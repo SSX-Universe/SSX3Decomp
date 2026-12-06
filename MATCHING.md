@@ -11,12 +11,12 @@ Snapshot as of 2026-12-06.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 10,252 | 67.87% |
+| Matching | 10,255 | 67.89% |
 | Partial | 334 | 2.21% |
-| Not started | 4,520 | 29.92% |
+| Not started | 4,517 | 29.90% |
 | **Total** | **15,106** | |
 
-Code matched: 1,873,832 of 3,333,236 bytes (56.22%).
+Code matched: 1,877,376 of 3,333,236 bytes (56.32%).
 
 ## Per-file summary
 
@@ -167,6 +167,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `camera/race/fromfrontchasealgo` | 18 | 0 | 0 | 18 |
 | `camera/trigger/cameratriggerlist` | 18 | 0 | 0 | 18 |
 | `fe/festateprofile` | 17 | 1 | 0 | 18 |
+| `object/rollermodifier` | 16 | 2 | 0 | 18 |
 | `ui/uithing` | 18 | 0 | 0 | 18 |
 | `visualfx/attachedemitterfx` | 18 | 0 | 1 | 19 |
 | `visualfx/transitionman` | 18 | 0 | 0 | 18 |
@@ -189,7 +190,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `bx/math3d` | 13 | 2 | 0 | 15 |
 | `camera/script/scriptalgorithms` | 15 | 0 | 0 | 15 |
 | `main/ssxapp` | 15 | 0 | 2 | 17 |
-| `object/rollermodifier` | 13 | 2 | 3 | 18 |
 | `replay/frameptr` | 15 | 0 | 0 | 15 |
 | `ui/uitext` | 15 | 0 | 1 | 16 |
 | `be/bedbreward` | 14 | 0 | 0 | 14 |
@@ -33790,17 +33790,20 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `object/rollermodifier`
 
-13 matching, 2 partial, 3 not started (18 total)
+16 matching, 2 partial, 0 not started (18 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cRigidBody::cRigidBody(void)` | Matching | 100.00% | 8 |
 | `cRigidBody::updateImplicit` | Matching | 100.00% | 184 |
 | `cRigidBody::applyImpulse(t4Vector const &, t4Vector const &)` | Matching | 100.00% | 248 |
+| `cRollerModifier::cRollerModifier(cBxReplayFrame *)` | Matching | 100.00% | 624 |
 | `cRollerModifier::writeToReplayFrame(cBxReplayFrame *)` | Matching | 100.00% | 104 |
 | `cRollerModifier::updateRootTransform` | Matching | 100.00% | 8 |
 | `cRollerModifier::translateMe(t4Vector const &)` | Matching | 100.00% | 56 |
-| `cRollerModifier::cRollerModifier(cBxReplayFrame *)` | Matching | 99.94% | 624 |
+| `cRollerModifier::update` | Matching | 99.98% | 1336 |
+| `cRollerModifier::updateMOI` | Matching | 99.70% | 1320 |
+| `cRollerModifier::cRollerModifier(tAddRollerData const &, tIntersectInfo const *, tCollideInfo const *)` | Matching | 99.54% | 888 |
 | `cRollerModifier::collide` | Matching | 99.46% | 752 |
 | `cRigidBody::setW(t4Vector const &)` | Matching | 99.40% | 664 |
 | `cRigidBody::stepMotion(float, t4Vector const &, t4Vector const &)` | Matching | 98.86% | 352 |

@@ -727,6 +727,97 @@ struct tBoundBox {
     /* 0x10 */ t4Vector MaxPoint;
 };
 
+// A 3x3 matrix (PSP t3Matrix / t3mat). Size 0x24.
+struct t3Matrix {
+    float* operator[](int row) { return m[row]; }
+    const float* operator[](int row) const { return m[row]; }
+    // The matrix times the x, y and z of v; w is passed through (PSP: t3mat::operator*(const t4vect&)).
+    t4Vector operator*(const t4Vector& v) const
+    {
+        t4Vector r;
+        r.x = m[0][0] * v.x + m[1][0] * v.y + m[2][0] * v.z;
+        r.y = m[0][1] * v.x + m[1][1] * v.y + m[2][1] * v.z;
+        r.z = m[0][2] * v.x + m[1][2] * v.y + m[2][2] * v.z;
+        r.w = v.w;
+        return r;
+    }
+    t3Matrix operator*(float scale) const
+    {
+        t3Matrix r;
+        r.m[0][0] = m[0][0] * scale;
+        r.m[0][1] = m[0][1] * scale;
+        r.m[0][2] = m[0][2] * scale;
+        r.m[1][0] = m[1][0] * scale;
+        r.m[1][1] = m[1][1] * scale;
+        r.m[1][2] = m[1][2] * scale;
+        r.m[2][0] = m[2][0] * scale;
+        r.m[2][1] = m[2][1] * scale;
+        r.m[2][2] = m[2][2] * scale;
+        return r;
+    }
+    // Replaces the matrix with its inverse: the adjugate over the determinant (PSP name).
+    // The product in the order the vector product uses: (a * b) * v = b * (a * v) (PSP: t3mat::operator*(const t3mat&)).
+    t3Matrix operator*(const t3Matrix& o) const
+    {
+        t3Matrix r;
+        r.m[0][0] = m[0][0] * o.m[0][0] + m[1][0] * o.m[0][1] + m[2][0] * o.m[0][2];
+        r.m[1][0] = m[0][0] * o.m[1][0] + m[1][0] * o.m[1][1] + m[2][0] * o.m[1][2];
+        r.m[2][0] = m[0][0] * o.m[2][0] + m[1][0] * o.m[2][1] + m[2][0] * o.m[2][2];
+        r.m[0][1] = m[0][1] * o.m[0][0] + m[1][1] * o.m[0][1] + m[2][1] * o.m[0][2];
+        r.m[1][1] = m[0][1] * o.m[1][0] + m[1][1] * o.m[1][1] + m[2][1] * o.m[1][2];
+        r.m[2][1] = m[0][1] * o.m[2][0] + m[1][1] * o.m[2][1] + m[2][1] * o.m[2][2];
+        r.m[0][2] = m[0][2] * o.m[0][0] + m[1][2] * o.m[0][1] + m[2][2] * o.m[0][2];
+        r.m[1][2] = m[0][2] * o.m[1][0] + m[1][2] * o.m[1][1] + m[2][2] * o.m[1][2];
+        r.m[2][2] = m[0][2] * o.m[2][0] + m[1][2] * o.m[2][1] + m[2][2] * o.m[2][2];
+        return r;
+    }
+    // Scales every element (PSP: t3mat::operator*=(float)).
+    t3Matrix& operator*=(float scale)
+    {
+        m[0][0] *= scale;
+        m[0][1] *= scale;
+        m[0][2] *= scale;
+        m[1][0] *= scale;
+        m[1][1] *= scale;
+        m[1][2] *= scale;
+        m[2][0] *= scale;
+        m[2][1] *= scale;
+        m[2][2] *= scale;
+        return *this;
+    }
+    // Swaps rows and columns (PSP name).
+    void transpose()
+    {
+        float t = m[0][1];
+        m[0][1] = m[1][0];
+        m[1][0] = t;
+        t = m[0][2];
+        m[0][2] = m[2][0];
+        m[2][0] = t;
+        t = m[1][2];
+        m[1][2] = m[2][1];
+        m[2][1] = t;
+    }
+    void invert()
+    {
+        t3Matrix adj;
+        adj.m[0][0] = m[1][1] * m[2][2] - m[1][2] * m[2][1];
+        adj.m[0][1] = m[2][1] * m[0][2] - m[2][2] * m[0][1];
+        adj.m[0][2] = m[0][1] * m[1][2] - m[0][2] * m[1][1];
+        adj.m[1][0] = m[2][0] * m[1][2] - m[2][2] * m[1][0];
+        adj.m[1][1] = m[0][0] * m[2][2] - m[0][2] * m[2][0];
+        adj.m[1][2] = m[1][0] * m[0][2] - m[1][2] * m[0][0];
+        adj.m[2][0] = m[1][0] * m[2][1] - m[1][1] * m[2][0];
+        adj.m[2][1] = m[2][0] * m[0][1] - m[2][1] * m[0][0];
+        adj.m[2][2] = m[0][0] * m[1][1] - m[0][1] * m[1][0];
+        float det = m[0][0] * adj.m[0][0] + m[1][0] * adj.m[0][1] + m[2][0] * adj.m[0][2];
+        det = 1.0f / det;
+        *this = adj * det;
+    }
+
+    float m[3][3];
+};
+
 // Only the size is declared so far: the PSP build derives t4Matrix from t4mat, whose rows aren't in its debug
 // info. Size 0x40, 16-byte aligned. The rows are plain floats: retail constructs matrices without the loop
 // that four t4Vectors would need.
@@ -972,6 +1063,21 @@ struct __attribute__((aligned(16))) t4Matrix {
 
     // The translation row (t4mat::getOffset in the PSP build).
     t4Vector getOffset() const { return *reinterpret_cast<const t4Vector*>(Unknown00[3]); }
+    // The rotation part (PSP name).
+    t3Matrix as3Matrix() const
+    {
+        t3Matrix r;
+        r.m[0][0] = Unknown00[0][0];
+        r.m[0][1] = Unknown00[0][1];
+        r.m[0][2] = Unknown00[0][2];
+        r.m[1][0] = Unknown00[1][0];
+        r.m[1][1] = Unknown00[1][1];
+        r.m[1][2] = Unknown00[1][2];
+        r.m[2][0] = Unknown00[2][0];
+        r.m[2][1] = Unknown00[2][1];
+        r.m[2][2] = Unknown00[2][2];
+        return r;
+    }
 
     // Sets the translation row (t4mat::setOffset in the PSP build).
     void setOffset(const t4Vector& offset) { *reinterpret_cast<t4Vector*>(Unknown00[3]) = offset; }

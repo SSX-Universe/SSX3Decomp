@@ -11884,6 +11884,7 @@ _vt$14cAnimComboNode = 0x0048EC28;
 _vt$12cRailManNode = 0x0048EDE0;
 _vt$13cParticleNode = 0x0048EE60; // size:0xF0
 _vt$7cSkyBox = 0x0048F008;
+_vt$15cRollerModifier = 0x0048F080;
 _vt$20cMultiSplineModifier = 0x0048F168;
 _vt$15cSplineModifier = 0x0048F250;
 _vt$15cMagnetModifier = 0x0048F420;

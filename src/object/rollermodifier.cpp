@@ -1,5 +1,7 @@
 #include "common.h"
 #include "object/rollermodifier.h"
+#include "eamath.h"
+#include "wscript/wscriptargs.h"
 #include "util/objectinterface.h"
 #include "world/world.h"
 #include "world/chunkresolve.h"
@@ -124,6 +126,37 @@ void cRigidBody::readFromReplayFrame(cBxReplayFrame* data)
 #endif
 
 INCLUDE_ASM("object/rollermodifier", __15cRollerModifierRC14tAddRollerDataPC14tIntersectInfoPC12tCollideInfo);
+#ifdef SKIP_ASM
+// Turns a hit instance into a loose roller: takes over the instance and its sphere tree, sets up the rigid body
+// about the tree's centre of mass, flags the instance as moving and gives it the collision's kick (PSP build).
+cRollerModifier::cRollerModifier(const tAddRollerData& data, const tIntersectInfo* intersect,
+                                 const tCollideInfo* collide)
+{
+    Life = 0.0f;
+    m_pInstance = intersect->Inst;
+    SphTree = *intersect->SphTree;
+    mMass = data.Mass;
+    mElast = data.Elast;
+    setM(mMass);
+    COMOffset = t4Vector(SphTree.treeInfo->centerOfMass, 0.0f);
+    __builtin_memcpy(&InvBodyMOI, SphTree.treeInfo->invMomentOfInertia, sizeof(InvBodyMOI));
+    InvBodyMOI *= 0.5f;
+    tPose pose(m_pInstance->m_fmTransform);
+    pose.translate(static_cast<const tquat&>(pose.Q).xform(COMOffset));
+    setPose(pose);
+    getBodyPose().matrix(Transform);
+    updateMOI();
+    updateImplicit();
+    ContactElastic = 0.1f;
+    ContactFriction = 0.4f;
+    StopContactSpeed = 277.77777f;
+    ViscousDrag = 0.0f;
+    m_pInstance->m_iFlags = (m_pInstance->m_iFlags & 0xFFFFFFDF) | 0x40;
+    m_pInstance->m_iFlags = (m_pInstance->m_iFlags & 0xFFFFFFFD) | 0x4;
+    m_pInstance->m_iFlags |= 0x1;
+    Collision(collide, intersect);
+}
+#endif
 
 INCLUDE_ASM("object/rollermodifier", Collision__15cRollerModifierPC12tCollideInfoPC14tIntersectInfo);
 #ifdef SKIP_ASM
@@ -155,17 +188,8 @@ cRollerModifier::cRollerModifier(cBxReplayFrame* frame)
     m_pInstance = frame->readReplayInstance();
     SphTree = *cObjectInterface::getWorld()->getSphereTreeInfo(m_pInstance)->getMeshTree(0);
     COMOffset = t4Vector(SphTree.treeInfo->centerOfMass, 0.0f);
-    __builtin_memcpy(InvBodyMOI, SphTree.treeInfo->invMomentOfInertia, sizeof(InvBodyMOI));
-    // t3mat::operator*=(0.5f) on the PSP
-    InvBodyMOI[0] *= 0.5f;
-    InvBodyMOI[1] *= 0.5f;
-    InvBodyMOI[2] *= 0.5f;
-    InvBodyMOI[3] *= 0.5f;
-    InvBodyMOI[4] *= 0.5f;
-    InvBodyMOI[5] *= 0.5f;
-    InvBodyMOI[6] *= 0.5f;
-    InvBodyMOI[7] *= 0.5f;
-    InvBodyMOI[8] *= 0.5f;
+    __builtin_memcpy(&InvBodyMOI, SphTree.treeInfo->invMomentOfInertia, sizeof(InvBodyMOI));
+    InvBodyMOI *= 0.5f;
     getBodyPose().matrix(Transform);
     SphTree.TransformAbs(Transform, 1.0f);
     updateMOI();
@@ -185,6 +209,19 @@ void cRollerModifier::writeToReplayFrame(cBxReplayFrame* data)
 #endif
 
 INCLUDE_ASM("object/rollermodifier", updateMOI__15cRollerModifier);
+#ifdef SKIP_ASM
+// The inverse moment of inertia in world space: the body's, turned by the pose's rotation (PSP name).
+void cRollerModifier::updateMOI()
+{
+    t4Matrix R4;
+    static_cast<const tquat&>(getPose().Q).matrix(R4);
+    t3Matrix R;
+    t3Matrix Rt;
+    R = Rt = R4.as3Matrix();
+    Rt.transpose();
+    setInvMOI(R * InvBodyMOI * Rt);
+}
+#endif
 
 INCLUDE_ASM("object/rollermodifier", getBodyPose__C15cRollerModifier);
 #ifdef SKIP_ASM
@@ -198,6 +235,42 @@ tPose cRollerModifier::getBodyPose() const
 #endif
 
 INCLUDE_ASM("object/rollermodifier", update__15cRollerModifier);
+#ifdef SKIP_ASM
+// One tick of a loose roller. It tumbles under gravity and drag until its smoothed energy runs low or it is ten
+// seconds old, then lies still; from sixteen seconds on it sinks into the ground (PSP name).
+void cRollerModifier::update()
+{
+    Life += 1.0f / 60.0f;
+    if (Life >= 11.0f) {
+        if (Life >= 16.0f) {
+            translateMe(t4Vector(0.0f, 0.0f, -10.0f, 0.0f));
+            getBodyPose().matrix(Transform);
+            SphTree.TransformAbs(Transform, 1.0f);
+        }
+        return;
+    }
+    mKineticEnergy = mKineticEnergy * 0.95f + getKineticEnergy() * 0.05f / getM();
+    if (mKineticEnergy < 10000.0f || Life >= 10.0f) {
+        Life = 11.0f;
+        setP(t4Vector(0.0f, 0.0f, 0.0f, 0.0f));
+        setL(t4Vector(0.0f, 0.0f, 0.0f, 0.0f));
+        return;
+    }
+    const float kGravity = -980.0f;
+    float kHitDecay = 1.0f / 6.0f; // not const: retail loads the 1.0f here
+    HitFrequency *= 1.0f - kHitDecay;
+    float drag = bracket(0.0f, HitFrequency * 10.0f, 2.0f) * (Life * 2.0f + 1.0f);
+    t4Vector f = t4Vector(0.0f, 0.0f, kGravity / getInvM(), 0.0f) - drag * getP();
+    t4Vector t = t4Vector(0.0f, 0.0f, 0.0f, 0.0f) - drag * getL();
+    stepMotion(1.0f / 60.0f, f, t);
+    updateMOI();
+    updateImplicit();
+    getBodyPose().matrix(Transform);
+    SphTree.TransformAbs(Transform, 1.0f);
+    collide();
+    getBodyPose().matrix(Transform);
+}
+#endif
 
 INCLUDE_ASM("object/rollermodifier", updateRootTransform__15cRollerModifier);
 #ifdef SKIP_ASM
@@ -248,5 +321,5 @@ void cRollerModifier::collide()
 }
 #endif
 
-INCLUDE_RODATA("object/rollermodifier", D_0048F080);
+INCLUDE_RODATA("object/rollermodifier", _vt$15cRollerModifier);
 
