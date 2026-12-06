@@ -18,6 +18,19 @@ void THREAD_yield(int ms);
 // thread.
 int THREAD_iscurrent(THREAD* thread);
 
+// Names from the PSP build and FIFA 2005's threads object (THREAD_testexit is FIFA's only).
+void THREAD_init(void);
+int THREAD_destroy(THREAD* thread);
+// Null means the main thread, (THREAD*)-1 the calling thread. Returns 1.
+int THREAD_setpriority(THREAD* thread, int priority);
+// Whether the thread has ended.
+int THREAD_testexit(THREAD* thread);
+// Waits up to ticks timer ticks (0 = for ever) for the thread to end; returns whether it has.
+int THREAD_waitexit(THREAD* thread, int ticks);
+// Unnamed (in no symbol table): calls THREAD_destroy; ends the calling thread (ExitDeleteThread).
+int func_003E5268(THREAD* thread);
+void func_003E5678(void);
+
 #ifdef __cplusplus
 }
 #endif

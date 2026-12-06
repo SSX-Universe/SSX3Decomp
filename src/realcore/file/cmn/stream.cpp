@@ -316,7 +316,7 @@ int STREAM_overhead(int requests, int filters, int taps)
 
 INCLUDE_ASM("realcore/file/cmn/stream", STREAM_create);
 
-INCLUDE_ASM("realcore/file/cmn/stream", func_003E0948);
+INCLUDE_ASM("realcore/file/cmn/stream", STREAM_setfilter);
 
 INCLUDE_ASM("realcore/file/cmn/stream", STREAM_destroy);
 #ifdef SKIP_ASM
@@ -343,13 +343,43 @@ void STREAM_destroy(int handle)
 }
 #endif
 
-INCLUDE_ASM("realcore/file/cmn/stream", func_003E0AD8);
-
-INCLUDE_ASM("realcore/file/cmn/stream", func_003E0B28);
-
-INCLUDE_ASM("realcore/file/cmn/stream", func_003E0B98);
+INCLUDE_ASM("realcore/file/cmn/stream", STREAM_setpriority);
 #ifdef SKIP_ASM
-void func_003E0B98(int handle, int greedy)
+void STREAM_setpriority(int handle, int low, int high)
+{
+    STREAMHEADERtag* stream;
+    TAPSTRUCTtag* tap;
+    if (validatehandle(handle, &stream, &tap) != 0) {
+        return;
+    }
+    stream->prioritylow = low;
+    stream->priorityhigh = high;
+}
+#endif
+
+INCLUDE_ASM("realcore/file/cmn/stream", STREAM_setgreedylevel);
+#ifdef SKIP_ASM
+// Sets the buffer usage below which the stream reads greedily, and switches the greedy state when the
+// current usage is on the other side of the new level.
+void STREAM_setgreedylevel(int handle, int level)
+{
+    STREAMHEADERtag* stream;
+    TAPSTRUCTtag* tap;
+    int old;
+    if (validatehandle(handle, &stream, &tap) != 0) {
+        return;
+    }
+    old = stream->greedylevel;
+    stream->greedylevel = level;
+    if ((stream->bufferusage < old) != (stream->bufferusage < level)) {
+        STREAM_setgreedystate(handle, stream->bufferusage < level);
+    }
+}
+#endif
+
+INCLUDE_ASM("realcore/file/cmn/stream", STREAM_setgreedystate);
+#ifdef SKIP_ASM
+void STREAM_setgreedystate(int handle, int greedy)
 {
     STREAMHEADERtag* stream;
     TAPSTRUCTtag* tap;
@@ -363,7 +393,20 @@ void func_003E0B98(int handle, int greedy)
 }
 #endif
 
-INCLUDE_ASM("realcore/file/cmn/stream", func_003E0BF8);
+INCLUDE_ASM("realcore/file/cmn/stream", STREAM_taphandle);
+#ifdef SKIP_ASM
+// The handle of the stream's tap number `tapnum` (1-based); 0 when there is no such tap.
+// 85.0%: same behaviour; the original branches over the "no such tap" return (docs/problematic_functions.md).
+int STREAM_taphandle(int handle, int tapnum)
+{
+    STREAMHEADERtag* stream;
+    TAPSTRUCTtag* tap;
+    if (validatehandle(handle, &stream, &tap) == 0 && tapnum > 0) {
+        return stream->taps < tapnum ? 0 : (int)&stream->tap[tapnum - 1];
+    }
+    return 0;
+}
+#endif
 
 INCLUDE_ASM("realcore/file/cmn/stream", func_003E0C58);
 #ifdef SKIP_ASM
@@ -416,7 +459,7 @@ int STREAM_queuefile(int handle, const char* fileName, int offset, int id)
 }
 #endif
 
-INCLUDE_ASM("realcore/file/cmn/stream", func_003E0D80);
+INCLUDE_ASM("realcore/file/cmn/stream", STREAM_queuemem);
 
 INCLUDE_ASM("realcore/file/cmn/stream", STREAM_cancelrequest);
 
@@ -500,9 +543,9 @@ void STREAM_release(int handle, void* chunk)
 }
 #endif
 
-INCLUDE_ASM("realcore/file/cmn/stream", func_003E14C8);
+INCLUDE_ASM("realcore/file/cmn/stream", STREAM_gettable);
 #ifdef SKIP_ASM
-int func_003E14C8(int handle)
+int STREAM_gettable(int handle)
 {
     STREAMHEADERtag* stream;
     TAPSTRUCTtag* tap;
@@ -513,9 +556,9 @@ int func_003E14C8(int handle)
 }
 #endif
 
-INCLUDE_ASM("realcore/file/cmn/stream", func_003E14F8);
+INCLUDE_ASM("realcore/file/cmn/stream", STREAM_state);
 #ifdef SKIP_ASM
-int func_003E14F8(int handle)
+int STREAM_state(int handle)
 {
     STREAMHEADERtag* stream;
     TAPSTRUCTtag* tap;
@@ -543,3 +586,34 @@ int STREAM_isendofstream(int handle)
     return result;
 }
 #endif
+
+INCLUDE_ASM("realcore/file/cmn/stream", STREAM_buffersize);
+#ifdef SKIP_ASM
+int STREAM_buffersize(int handle)
+{
+    STREAMHEADERtag* stream;
+    TAPSTRUCTtag* tap;
+    if (validatehandle(handle, &stream, &tap) != 0) {
+        return 0;
+    }
+    return stream->bufferend - stream->actualbufferstart;
+}
+#endif
+
+INCLUDE_ASM("realcore/file/cmn/stream", func_003E15B8);
+#ifdef SKIP_ASM
+// Not in the 2005 libraries. Returns how much of the buffer is in use.
+int func_003E15B8(int handle)
+{
+    STREAMHEADERtag* stream;
+    TAPSTRUCTtag* tap;
+    if (validatehandle(handle, &stream, &tap) != 0) {
+        return 0;
+    }
+    return stream->bufferusage;
+}
+#endif
+
+INCLUDE_ASM("realcore/file/cmn/stream", func_003E15E8);
+
+INCLUDE_ASM("realcore/file/cmn/stream", func_003E16B0);

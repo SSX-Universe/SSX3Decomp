@@ -19,16 +19,24 @@ unsigned char* STREAM_get(int handle);
 void STREAM_release(int handle, void* chunk);
 // Unnamed; nonzero when the queued file has been read to its end (see docs/unnamed_symbols.md).
 int STREAM_isendofstream(int handle);
-// Unnamed (not in the PSP build): sets a stream's greedystate; when it is set while the stream is reading, raises
-// its file operation to the stream's high priority.
-void func_003E0B98(int handle, int greedy);
-// Unnamed: stores a level at the stream's +0x44 and calls func_003E0B98 when the stream's +0x4C crosses it.
-void func_003E0B28(int handle, int level);
-// Unnamed accessors (not in the PSP build's older/newer API): the handle's tap number, its tap's gettable
-// count and its stream's state; 0 for a bad handle.
+// The names below are not in the PSP build; they come from FIFA 2005's and NASCAR 2005's stream object
+// (docs/notes/ea_symbol_sources.md).
+// The priorities of the stream's file operation: low normally, high while it reads greedily.
+void STREAM_setpriority(int handle, int low, int high);
+// Sets a stream's greedystate; when it is set while the stream is reading, raises its file operation to the
+// stream's high priority.
+void STREAM_setgreedystate(int handle, int greedy);
+// Sets the buffer usage below which the stream is greedy, and updates the greedy state when the usage is across it.
+void STREAM_setgreedylevel(int handle, int level);
+// The handle of tap number tapnum (1-based) of the handle's stream, or 0.
+int STREAM_taphandle(int handle, int tapnum);
+// The handle's tap's gettable count, its stream's state and its stream's buffer size; 0 for a bad handle.
+int STREAM_gettable(int handle);
+int STREAM_state(int handle);
+int STREAM_buffersize(int handle);
+// Unnamed (in no symbol table): the handle's tap number, and how much of the stream's buffer is in use.
 int func_003E0C58(int handle);
-int func_003E14C8(int handle);
-int func_003E14F8(int handle);
+int func_003E15B8(int handle);
 
 #ifdef __cplusplus
 }

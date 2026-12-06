@@ -34,10 +34,58 @@ goes in a comment instead.
   three-argument handle, bus, level chain), and `sstopall` SNDstopall (SNDstop under the critical section, between
   sstop and sover).
   Still unnamed there: 0x3B7DE8 and 0x3B7E10 (both call SNDSTRMI_queue; one is probably SNDSTRM_queuerequestid,
-  sstqreqi.o), 0x3B8010 -> 0x3B8700 -> 0x3C2EC8 (a byte value: highpass or drylevel), 0x3B8120 (passes the stream's
-  realcore handle to 0x3E0B28; candidate SNDSTRM_setgreedylevel), 0x3B8AD8, 0x3B8CC8 and 0x3B8D30 (voice controls
+  sstqreqi.o), 0x3B8010 -> 0x3B8700 -> 0x3C2EC8 (a byte value: highpass or drylevel), 0x3B8AD8, 0x3B8CC8 and 0x3B8D30 (voice controls
   over 0x3C4318, 0x3C5068, 0x3C5128), 0x3B5540 (calls SNDSYSI_100hzserver: timerservice or variabletimerservice),
   0x3B5860 / 0x3B5880 (wrap 0x3C3380 / 0x3C33E0; FIFA's Snd::DefaultMutexLockFn / UnlockFn, a later namespace).
+
+- **realcore** (2026-12-06), from FIFA 2005's `librealfilez` / `librealsystemz` objects, NASCAR 2005's stream
+  object and the PSP line table:
+  - `file/cmn/stream`: STREAM_setfilter, setpriority, setgreedylevel, setgreedystate, taphandle, queuemem,
+    gettable, state and buffersize. Both 2005 tables have the functions in our order (overhead, create, setfilter,
+    destroy, [setpriority,] setgreedylevel, setgreedystate, taphandle, queuefile, queuemem, cancelrequest, kill,
+    get, release, gettable, state, isendofstream, buffersize) and each does what its name says. The file now runs
+    to 0x3E1700: the four functions after isendofstream call the file's static `validatehandle`. Unnamed in it:
+    0x3E0C58 (tap number), 0x3E15B8 (buffer usage), 0x3E15E8, 0x3E16B0 (a request's state).
+  - `snd/cmn/sstsetgl`: SNDSTRM_setgreedylevel (calls STREAM_setgreedylevel on the stream's realcore handle;
+    FIFA's object name).
+  - `file/cmn/hlsfile` now runs 0x3E1700-0x3E1F48: FILE_exists, FILE_size and FILE_loadbigheader (FIFA's hlsfile
+    object; sizes agree: 0x24/0x28, 0x40, 0x44/0x40). Unnamed in it: the two atoms, the no-abort forms of size and
+    loadbigheader (0x3E17D8, 0x3E1F08), and a load-several-files group (0x3E1C00-0x3E1D68) that lies between
+    FILE_loadatz and the big-header atom.
+  - `system/cmn/realexit`: REAL_removeexit. `system/cmn/timer` now starts at TIMER_gettick, with
+    TIMER_elapsedticks and four unnamed timeout functions before TIMER_waitticks (they lie between functions both
+    FIFA and the PSP put in timer). New `system/ps2/inittmr`: TIMER_init, TIMER_restore and the interrupt handler
+    `tmrint` (PSP's static name).
+  - `system/ps2/threads` now runs 0x3E5018-0x3E5698: THREAD_init, createparam, destroy, setpriority, testexit
+    (FIFA only) and waitexit. Unnamed in it: 0x3E5068 (undoes init), 0x3E5098 (createparam with a null
+    parameter), 0x3E5268 (calls destroy), 0x3E5288 (empty), 0x3E5290 (iWakeupThread), 0x3E5498 (a thread's
+    current priority), 0x3E5678 (ExitDeleteThread).
+  - Not signals: 0x3E5F48-0x3E5FF0 before abortmsg are print channel/device functions (PRINTchannellist,
+    PRINTdevicelist). 0x3E5A10 after systask runs the sync tasks for a number of ticks.
+
+## How to do a library naming and split pass
+
+This is part of the normal naming and split process for library code (the game code uses the PSP map and the
+July 17 sections instead):
+
+1. List the unnamed functions of one library area in address order with their sizes and callees, and beside
+   them the object's functions from the FIFA map (sort them by address: the map lists them out of order), the
+   NASCAR table and the PSP line table (`psp_function_srcfiles.tsv`).
+2. Anchor on the functions that already have names. Between two anchors the order is the same in every build;
+   our 2003 libraries have extra functions the 2005 ones dropped and lack some they added, so never name by
+   count or position alone.
+3. For each candidate read the asm and check that it does what the name says, takes the right arguments and
+   calls the right functions (the SDK calls are the quickest check: AddIntcHandler for TIMER_init,
+   ReferThreadStatus for THREAD_testexit). Sizes in the GameCube tables are a hint only.
+4. Apply the name only when an official table has it and the function agrees. A name that only follows a
+   pattern (the `z` form of a FILE_ call, the `i` form of a wrapper) or comes from another decomp stays a
+   comment on the unnamed function.
+5. Files: a function goes into a unit when the official table puts the name in that object and it lies
+   against the unit, when it lies between two functions of the unit, or when it calls one of the unit's static
+   functions. Use `scripts/merge_unknown.py <unit> <start> <end> --apply` with `--prepend` / `--append`, or no
+   flag for a new unit named after the object. Libraries that aren't part of the game tree go under `src/lib/`.
+6. `python3 scripts/sort_symbols.py`, `python3 configure.py -a && ninja`, `cmp` the executable, then the full
+   verify. Write what was applied, with the evidence, in this file, and list what is still unnamed.
 
 ## What a first pass found for the rest (2026-12-06)
 
@@ -55,7 +103,8 @@ goes in a comment instead.
   position alone: each function has to be compared with the NFL Street 2 decomp's source or by what it calls.
   Automatic alignment found only two candidates (0x3B5860 / 0x3B5880 as the default mutex lock / unlock functions
   after sserver), not yet checked.
-- **realcore, shape, memcard**: the FIFA map lists these object by object; not compared yet.
+- **shape, memcard, the rest of realcore** (filedev, queue, mem, std): the FIFA map lists these object by
+  object; not compared yet.
 - **DirtySock / lobby** (about 120 unplaced functions at 0x3E6FC8-0x3F6C40): none of these tables has them. The
   PS2 NFL Street tables in the same repo (`irx_symbols.tsv`, `online_symbols.tsv`) are the IRX modules and the
   DNAS/SSL code only.

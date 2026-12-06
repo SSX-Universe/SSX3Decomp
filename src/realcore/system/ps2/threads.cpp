@@ -16,6 +16,37 @@ extern const char D_00495E20[];
 // The wakeup alarm handler (_UnknownLib/func_003E5290.c): wakes the thread passed as its argument.
 extern "C" int func_003E5290(int alarm, unsigned short time, int thread);
 
+INCLUDE_ASM("realcore/system/ps2/threads", THREAD_init);
+
+INCLUDE_ASM("realcore/system/ps2/threads", func_003E5068);
+
+INCLUDE_ASM("realcore/system/ps2/threads", func_003E5098);
+
+INCLUDE_ASM("realcore/system/ps2/threads", THREAD_createparam);
+
+INCLUDE_ASM("realcore/system/ps2/threads", THREAD_destroy);
+
+INCLUDE_ASM("realcore/system/ps2/threads", func_003E5268);
+#ifdef SKIP_ASM
+int func_003E5268(THREAD* thread)
+{
+    return THREAD_destroy(thread);
+}
+#endif
+
+INCLUDE_ASM("realcore/system/ps2/threads", func_003E5288__Fv);
+#ifdef SKIP_ASM
+void func_003E5288() {}
+#endif
+
+INCLUDE_ASM("realcore/system/ps2/threads", func_003E5290);
+#ifdef SKIP_ASM
+// An alarm handler: wakes the thread passed as its argument.
+int func_003E5290(int alarm, unsigned short time, int thread) {
+    return iWakeupThread(thread);
+}
+#endif
+
 INCLUDE_ASM("realcore/system/ps2/threads", THREAD_yieldticks);
 #ifdef SKIP_ASM
 void THREAD_yieldticks(int ticks)
@@ -81,3 +112,17 @@ int THREAD_iscurrent(THREAD* thread)
 
 INCLUDE_RODATA("realcore/system/ps2/threads", D_00495E20);
 
+INCLUDE_ASM("realcore/system/ps2/threads", func_003E5498);
+
+INCLUDE_ASM("realcore/system/ps2/threads", THREAD_setpriority);
+
+INCLUDE_ASM("realcore/system/ps2/threads", THREAD_testexit);
+
+INCLUDE_ASM("realcore/system/ps2/threads", THREAD_waitexit);
+
+INCLUDE_ASM("realcore/system/ps2/threads", func_003E5678);
+#ifdef SKIP_ASM
+void func_003E5678(void) {
+    ExitDeleteThread();
+}
+#endif

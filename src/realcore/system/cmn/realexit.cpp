@@ -50,3 +50,18 @@ void REAL_addexit(void (*func)(void))
     }
 }
 #endif
+
+INCLUDE_ASM("realcore/system/cmn/realexit", REAL_removeexit);
+#ifdef SKIP_ASM
+void REAL_removeexit(void (*func)(void))
+{
+    int i;
+
+    for (i = 0; i < 64; i++) {
+        if (exitfunctions[i] == func) {
+            exitfunctions[i] = 0;
+            break;
+        }
+    }
+}
+#endif

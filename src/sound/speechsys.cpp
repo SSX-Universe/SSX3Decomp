@@ -463,7 +463,7 @@ void cSpeechSys::func_002B0CE0()
     int size = SPCH_GetBankPtrMemSize(500);
     mBankMem = MEM_alloc("bank mem", size, 0);
     SPCH_InitBankMem(500, mBankMem);
-    SPCH_GetExtVecs()->spchGetTick = func_003E4E98;
+    SPCH_GetExtVecs()->spchGetTick = TIMER_gettick;
 }
 #endif
 

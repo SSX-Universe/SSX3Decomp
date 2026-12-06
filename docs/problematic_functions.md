@@ -1565,3 +1565,9 @@ of the two tests: all give either `sltu`/`sltiu` (93.3%) or one shared 1 with `m
   for setV early, uses a2 as the scratch of `/ 2.0f` and `* 10.0f`, and in the inlined setV stores P before V with
   a spare copy of P's value on the stack. Tried: a cRigidBody pointer or reference local, qualified calls, and
   five forms of setV (V first, a local for P declared or assigned, P from V).
+- `func_003E4F80` (realcore/system/cmn/timer, 71.67%, equivalent, first written 2026-12-06): "has the timeout
+  ended". Retail loads -1 into a1 and does `slt v0, a1, tick - end`; ours folds every form to `nor` / `srl 31`
+  (`>= 0`, `> -1`) or to `slti v0, end - tick, 1` (`end - tick <= 0`, 80.42% but 4 bytes short).
+- `STREAM_taphandle` (realcore/file/cmn/stream, 85.00%, equivalent, first written 2026-12-06): retail branches
+  with `beqz` to the pointer calculation and falls into `b end; v0 = 0`; ours uses `bnezl` and is 4 bytes
+  shorter. Tried: early returns, a result local (75.83%), and a `?:` return.

@@ -51,7 +51,7 @@ struct tUnknownStreamInfo {
 struct tUnknownSndStream {
     // Both handles are volatile: a read of one can't go into a delay slot and nothing after it can be moved
     // above it, which is what gives the stream setters their `beql v0, zero` / `li v0, -8` bad-handle test.
-    /* 0x00 */ volatile int Unknown00; // the realcore stream handle (func_003B8120 passes it to func_003E0B28)
+    /* 0x00 */ volatile int Unknown00; // the realcore stream handle (SNDSTRM_setgreedylevel passes it to STREAM_setgreedylevel)
     /* 0x04 */ volatile int Unknown04; // the voice handle SNDpitchmult takes
     /* 0x08 */ char Unknown08[0xC];
     /* 0x14 */ unsigned short Unknown014; // the sample rate of the playing request (SNDSTRM_requeststatus)
@@ -217,7 +217,7 @@ int SNDSTRM_autovol(int handle, int fadeTime, int volume); // volume fade
 int SNDSTRM_getprogvol(int handle);                           // the stream's volume
 int func_003B8010(int handle, int value);
 int SNDSTRM_fxlevel(int handle, int index, int value);
-int func_003B8120(int handle, int value);
+int SNDSTRM_setgreedylevel(int handle, int value);
 // The voice calls behind them (names unknown); each returns the voice, negative when the handle is not playing.
 int SNDCTRL_getprogvol(int handle); // the voice's volume
 int func_003B8700(int handle, int value);
@@ -275,7 +275,6 @@ void SPCH_InitBankMem(int numBanks, void* bankMem);
 void func_003C8A88(int voice, int pitch); // SNDPLATFORM_setpitch's path for voices that are neither kind it writes directly
 
 // Sound files
-void* func_003E1EC8(const char* path, int arg); // loads a sound file's header
 // Looks an entry up by name, or by number when name is null, and gives its offset in the file.
 
 #ifdef __cplusplus

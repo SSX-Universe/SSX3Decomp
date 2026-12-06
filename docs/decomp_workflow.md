@@ -115,6 +115,10 @@ GCC 2.95 mangling, in short:
 - Global `operator new` and `operator delete` are `__builtin_new` and `__builtin_delete`. A destructor's
   `delete this` calls `__builtin_delete`.
 
+Library functions (SND, SPCH, realcore, shape, memcard) that the PSP and July 17 builds don't name can take
+their names and files from other EA games' symbol tables: see
+[notes/ea_symbol_sources.md](notes/ea_symbol_sources.md), "How to do a library naming and split pass".
+
 `scripts/rename_symbol.py` does both edits: the `symbol_addrs.txt` entry and the matching `INCLUDE_ASM(...)` lines.
 Then run `python3 configure.py -c -o` so splat regenerates `asm/nonmatchings` under the new names.
 

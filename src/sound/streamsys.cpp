@@ -76,7 +76,7 @@ void cStreamInstance::SetBigFile(const char* path)
 {
     if (BXFILE_exists(path)) {
         strcpy(mFileName, path);
-        mFileHeader = func_003E1EC8(mFileName, Unknown7C);
+        mFileHeader = FILE_loadbigheader(mFileName, Unknown7C);
     }
 }
 #endif

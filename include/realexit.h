@@ -9,6 +9,8 @@ void REAL_restore(void);
 void REAL_exit(void);
 // Registers an exit function (up to 64; registering one twice does nothing).
 void REAL_addexit(void (*func)(void));
+// Takes an exit function out of the table (FIFA 2005's name).
+void REAL_removeexit(void (*func)(void));
 }
 
 #endif /* REALEXIT_H */

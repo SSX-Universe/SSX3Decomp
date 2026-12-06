@@ -142,6 +142,17 @@ int BXFILE_exists(const char* name);
 // A file's size (0 if it isn't found). PSP name.
 int BXFILE_size(const char* name);
 
+// hlsfile's whole-file calls (names from FIFA 2005's hlsfile object). The two unnamed ones are the forms of
+// FILE_size and FILE_loadbigheader that don't abort on failure.
+int FILE_exists(const char* name);
+int FILE_size(const char* name);
+int func_003E17D8(const char* name);
+void* FILE_loadbigheader(const char* name, int memFlags);
+void* func_003E1F08(const char* name, int memFlags);
+// Their atoms (static in the original): the size of a file, and a big file's header loaded into new memory.
+int func_003E1728(int priority, void* data);
+int func_003E1D68(int priority, void* data);
+
 // Loads a packed file into the caller's buffer of the given size.
 // Returns the number of bytes copied (0 if the file couldn't be read).
 int FILE_loadpackat(const char* name, void* buffer, int size);

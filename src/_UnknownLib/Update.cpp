@@ -19,7 +19,7 @@ INCLUDE_ASM("_UnknownLib/Update", Update__Q24RCMP11AV_MS_TIMER);
 // Adds the ticks since the last update, scaled by the speed, to the time.
 void RCMP::AV_MS_TIMER::Update()
 {
-    unsigned int now = func_003E4E98();
+    unsigned int now = TIMER_gettick();
     if (Unknown10 == 0x1000) {
         Unknown08 += (unsigned int)(now - Unknown00);
     } else {

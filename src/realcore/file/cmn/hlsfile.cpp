@@ -17,6 +17,39 @@ int loadfilesizeatom(int priority, void* data);
 // The hook the loads allocate their buffers with: alloc(name, size, flags).
 extern char* (*D_00450C14)(const char* name, int size, int flags);
 
+INCLUDE_ASM("realcore/file/cmn/hlsfile", FILE_exists);
+#ifdef SKIP_ASM
+int FILE_exists(const char* name)
+{
+    return FILESYS_existssync(name, sync_priority);
+}
+#endif
+
+INCLUDE_ASM("realcore/file/cmn/hlsfile", func_003E1728);
+
+INCLUDE_ASM("realcore/file/cmn/hlsfile", FILE_size);
+#ifdef SKIP_ASM
+int FILE_size(const char* name)
+{
+    FILEREQUEST req;
+    req.name = name;
+    req.abortflag = 1;
+    return FILESYS_atomic(func_003E1728, 0, sync_priority, &req);
+}
+#endif
+
+INCLUDE_ASM("realcore/file/cmn/hlsfile", func_003E17D8);
+#ifdef SKIP_ASM
+// FILE_size without the abort on failure (the "z" form of the other loads; no symbol table has its name).
+int func_003E17D8(const char* name)
+{
+    FILEREQUEST req;
+    req.name = name;
+    req.abortflag = 0;
+    return FILESYS_atomic(func_003E1728, 0, sync_priority, &req);
+}
+#endif
+
 INCLUDE_ASM("realcore/file/cmn/hlsfile", loadfileatom__FiPv);
 #ifdef SKIP_ASM
 // Loads a whole file into a buffer from the allocation hook; runs on the file system's thread.
@@ -178,5 +211,38 @@ int FILE_loadatz(const char* name, void* address, int maxsize)
     req.abortflag = 0;
     req.flags = 0;
     return FILESYS_atomic(loadfileatatom, 0, sync_priority, &req);
+}
+#endif
+
+INCLUDE_ASM("realcore/file/cmn/hlsfile", func_003E1C00);
+
+INCLUDE_ASM("realcore/file/cmn/hlsfile", func_003E1C98);
+
+INCLUDE_ASM("realcore/file/cmn/hlsfile", func_003E1D00);
+
+INCLUDE_ASM("realcore/file/cmn/hlsfile", func_003E1D68);
+
+INCLUDE_ASM("realcore/file/cmn/hlsfile", FILE_loadbigheader);
+#ifdef SKIP_ASM
+void* FILE_loadbigheader(const char* name, int memFlags)
+{
+    FILEREQUEST req;
+    req.name = name;
+    req.parm = memFlags;
+    req.abortflag = 1;
+    return (void*)FILESYS_atomic(func_003E1D68, 0, sync_priority, &req);
+}
+#endif
+
+INCLUDE_ASM("realcore/file/cmn/hlsfile", func_003E1F08);
+#ifdef SKIP_ASM
+// FILE_loadbigheader without the abort on failure (no symbol table has its name).
+void* func_003E1F08(const char* name, int memFlags)
+{
+    FILEREQUEST req;
+    req.name = name;
+    req.parm = memFlags;
+    req.abortflag = 0;
+    return (void*)FILESYS_atomic(func_003E1D68, 0, sync_priority, &req);
 }
 #endif

@@ -4142,7 +4142,7 @@ segments:
       - [0x2b9050, cpp, snd/cmn/sstfxlev]
       - [0x2b90a0, cpp, snd/cmn/sstlowp]
       - [0x2b90e0, cpp, snd/cmn/ssttmul]
-      - [0x2b9120, cpp, _UnknownLib/func_003B8120]  # needs to be sorted
+      - [0x2b9120, cpp, snd/cmn/sstsetgl]
       - [0x2b9160, cpp, snd/cmn/smasterv]
       - [0x2b9218, c, _UnknownLib/func_003B8218]  # needs to be sorted
       - [0x2b9290, c, _UnknownLib/func_003B8290]  # needs to be sorted
@@ -4647,21 +4647,7 @@ segments:
       - [0x2dfa48, cpp, realcore/file/cmn/syncfile]
       - [0x2dfe70, cpp, realcore/file/cmn/hlafile]
       - [0x2e0bd0, cpp, realcore/file/cmn/stream]
-      - [0x2e2580, c, _UnknownLib/func_003E1580]  # needs to be sorted
-      - [0x2e25b8, c, _UnknownLib/func_003E15B8]  # needs to be sorted
-      - [0x2e25e8, c, _UnknownLib/func_003E15E8]  # needs to be sorted
-      - [0x2e26b0, c, _UnknownLib/func_003E16B0]  # needs to be sorted
-      - [0x2e2700, c, _UnknownLib/func_003E1700]  # needs to be sorted
-      - [0x2e2728, c, _UnknownLib/func_003E1728]  # needs to be sorted
-      - [0x2e2798, c, _UnknownLib/func_003E1798]  # needs to be sorted
-      - [0x2e27d8, c, _UnknownLib/func_003E17D8]  # needs to be sorted
-      - [0x2e2810, cpp, realcore/file/cmn/hlsfile]
-      - [0x2e2c00, c, _UnknownLib/func_003E1C00]  # needs to be sorted
-      - [0x2e2c98, c, _UnknownLib/func_003E1C98]  # needs to be sorted
-      - [0x2e2d00, c, _UnknownLib/func_003E1D00]  # needs to be sorted
-      - [0x2e2d68, c, _UnknownLib/func_003E1D68]  # needs to be sorted
-      - [0x2e2ec8, c, _UnknownLib/func_003E1EC8]  # needs to be sorted
-      - [0x2e2f08, c, _UnknownLib/func_003E1F08]  # needs to be sorted
+      - [0x2e2700, cpp, realcore/file/cmn/hlsfile]
       - [0x2e2f48, c, _UnknownLib/func_003E1F48]  # needs to be sorted
       - [0x2e3030, c, _UnknownLib/func_003E2030]  # needs to be sorted
       - [0x2e3130, c, _UnknownLib/func_003E2130]  # needs to be sorted
@@ -4699,31 +4685,9 @@ segments:
       - [0x2e58d8, c, _UnknownLib/func_003E48D8]  # needs to be sorted
       - [0x2e5968, c, _UnknownLib/func_003E4968]  # needs to be sorted
       - [0x2e59b8, cpp, realcore/system/cmn/realexit]
-      - [0x2e5aa0, c, _UnknownLib/func_003E4AA0]  # needs to be sorted
-      - [0x2e5af0, c, _UnknownLib/func_003E4AF0]  # needs to be sorted
-      - [0x2e5d68, c, _UnknownLib/func_003E4D68]  # needs to be sorted
-      - [0x2e5db8, c, _UnknownLib/func_003E4DB8]  # needs to be sorted
-      - [0x2e5e98, c, _UnknownLib/func_003E4E98]  # needs to be sorted
-      - [0x2e5ea8, c, _UnknownLib/func_003E4EA8]  # needs to be sorted
-      - [0x2e5ee8, c, _UnknownLib/func_003E4EE8]  # needs to be sorted
-      - [0x2e5f08, c, _UnknownLib/func_003E4F08]  # needs to be sorted
-      - [0x2e5f40, c, _UnknownLib/func_003E4F40]  # needs to be sorted
-      - [0x2e5f80, c, _UnknownLib/func_003E4F80]  # needs to be sorted
-      - [0x2e5fb0, cpp, realcore/system/cmn/timer]
-      - [0x2e6018, c, _UnknownLib/func_003E5018]  # needs to be sorted
-      - [0x2e6068, c, _UnknownLib/func_003E5068]  # needs to be sorted
-      - [0x2e6098, c, _UnknownLib/func_003E5098]  # needs to be sorted
-      - [0x2e60c8, c, _UnknownLib/func_003E50C8]  # needs to be sorted
-      - [0x2e61a0, c, _UnknownLib/func_003E51A0]  # needs to be sorted
-      - [0x2e6268, c, _UnknownLib/func_003E5268]  # needs to be sorted
-      - [0x2e6288, cpp, _Unknown/func_003E5288]  # needs to be sorted
-      - [0x2e6290, c, _UnknownLib/func_003E5290]  # needs to be sorted
-      - [0x2e62b0, cpp, realcore/system/ps2/threads]
-      - [0x2e6498, c, _UnknownLib/func_003E5498]  # needs to be sorted
-      - [0x2e6508, c, _UnknownLib/func_003E5508]  # needs to be sorted
-      - [0x2e6580, c, _UnknownLib/func_003E5580]  # needs to be sorted
-      - [0x2e65e0, c, _UnknownLib/func_003E55E0]  # needs to be sorted
-      - [0x2e6678, c, _UnknownLib/func_003E5678]  # needs to be sorted
+      - [0x2e5af0, cpp, realcore/system/ps2/inittmr]
+      - [0x2e5e98, cpp, realcore/system/cmn/timer]
+      - [0x2e6018, cpp, realcore/system/ps2/threads]
       - [0x2e6698, cpp, realcore/system/cmn/mutex2]
       - [0x2e67d0, cpp, realcore/system/cmn/systask]
       - [0x2e6a10, c, _UnknownLib/func_003E5A10]  # needs to be sorted
