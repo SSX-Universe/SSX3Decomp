@@ -153,6 +153,23 @@ int cBEMissionInterface::getCurrentCollectForSection(int rider, eBELocationID lo
 #endif
 
 INCLUDE_ASM("be/beintmission", getCurrentCollectForPeak__C19cBEMissionInterfacei9eBEPeakID);
+#ifdef SKIP_ASM
+// How many of the peak's collectibles the rider's career has.
+int cBEMissionInterface::getCurrentCollectForPeak(int aiIndex, eBEPeakID peak) const
+{
+    int profile = cBELibrary::getProfileIndex(aiIndex);
+    int character = cBELibrary::getCharacterID(aiIndex);
+    int total = 0;
+    for (int kind = 0; kind < 1; kind++) {
+        for (int i = 0; i < 22; i++) {
+            if (cBELibrary::locationDB[i].segmentID == peak) {
+                total += cBELibrary::profileLib[profile][character].mCollectibles[i][kind].cTotalCollected;
+            }
+        }
+    }
+    return total;
+}
+#endif
 
 INCLUDE_ASM("be/beintmission", func_00153688__C19cBEMissionInterfacei13eBECharacters9eBEPeakID);
 #ifdef SKIP_ASM

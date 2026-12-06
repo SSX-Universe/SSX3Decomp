@@ -11,12 +11,12 @@ Snapshot as of 2026-12-06.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 10,197 | 67.50% |
-| Partial | 327 | 2.16% |
-| Not started | 4,582 | 30.33% |
+| Matching | 10,211 | 67.60% |
+| Partial | 328 | 2.17% |
+| Not started | 4,567 | 30.23% |
 | **Total** | **15,106** | |
 
-Code matched: 1,838,976 of 3,333,236 bytes (55.17%).
+Code matched: 1,840,680 of 3,333,236 bytes (55.22%).
 
 ## Per-file summary
 
@@ -35,8 +35,8 @@ Only files with at least one Matching or Partial function are listed here; files
 | `wscript/wscriptman` | 108 | 2 | 1 | 111 |
 | `sound/ssxSpeech` | 101 | 1 | 0 | 102 |
 | `be/beintreward` | 101 | 0 | 0 | 101 |
+| `sound/ssxSFX` | 93 | 5 | 22 | 120 |
 | `ai/rider` | 90 | 7 | 9 | 106 |
-| `sound/ssxSFX` | 88 | 5 | 27 | 120 |
 | `util/bxps2memcard` | 91 | 0 | 2 | 93 |
 | `fe/festatenetmainmenu` | 83 | 5 | 0 | 88 |
 | `fe/festatenetaccount` | 84 | 3 | 2 | 89 |
@@ -62,8 +62,8 @@ Only files with at least one Matching or Partial function are listed here; files
 | `sound/streamsys` | 57 | 0 | 0 | 57 |
 | `replay/replay` | 54 | 1 | 0 | 55 |
 | `fe/debugfe` | 52 | 1 | 0 | 53 |
+| `be/beintmission` | 52 | 0 | 0 | 52 |
 | `sharedlogin/sharedlogin` | 51 | 1 | 0 | 52 |
-| `be/beintmission` | 51 | 0 | 1 | 52 |
 | `fe/ovstatelodge` | 49 | 1 | 0 | 50 |
 | `camera/trigger/triggeralgorithms` | 49 | 0 | 5 | 54 |
 | `fe/fefullkeyboard` | 47 | 2 | 0 | 49 |
@@ -210,6 +210,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `util/huffwrite` | 13 | 0 | 0 | 13 |
 | `visualfx/cheatfx` | 13 | 0 | 0 | 13 |
 | `visualfx/lensfx` | 9 | 4 | 1 | 14 |
+| `world/wscriptcache` | 12 | 1 | 2 | 15 |
 | `ai/airpredictor` | 11 | 1 | 0 | 12 |
 | `be/be` | 12 | 0 | 0 | 12 |
 | `be/beintsavefile` | 11 | 1 | 0 | 12 |
@@ -297,7 +298,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `scripter/scriptobj` | 8 | 0 | 0 | 8 |
 | `scripter/scsndmgr` | 8 | 0 | 0 | 8 |
 | `visualfx/cutscenetransitionman` | 8 | 0 | 0 | 8 |
-| `world/wscriptcache` | 8 | 0 | 7 | 15 |
 | `wscript/wscriptmission` | 8 | 0 | 0 | 8 |
 | `ai/aigroup` | 7 | 0 | 0 | 7 |
 | `ai/control/handplantcontrol` | 5 | 2 | 0 | 7 |
@@ -353,6 +353,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `render/playerlights` | 5 | 0 | 0 | 5 |
 | `scripter/scriptobjevent` | 5 | 0 | 2 | 7 |
 | `shape/cmn/unpackf` | 3 | 2 | 0 | 5 |
+| `sound/controller` | 5 | 0 | 1 | 6 |
 | `sound/soundsys` | 5 | 0 | 0 | 5 |
 | `ui/uiprogress` | 5 | 0 | 0 | 5 |
 | `ui/uiscrollbar` | 5 | 0 | 0 | 5 |
@@ -381,7 +382,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `realcore/system/cmn/systask` | 4 | 0 | 0 | 4 |
 | `render/ps2scratchpad` | 4 | 0 | 2 | 6 |
 | `scripter/scriptentitycam` | 4 | 0 | 0 | 4 |
-| `sound/controller` | 4 | 0 | 2 | 6 |
 | `ui/uislider` | 4 | 0 | 0 | 4 |
 | `util/localefile` | 4 | 0 | 0 | 4 |
 | `visualfx/angerfx` | 4 | 0 | 1 | 5 |
@@ -790,6 +790,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/cVisualEffectsMan_construct` | 1 | 0 | 0 | 1 |
 | `_Unknown/cWScriptCacheEntry_getGlobalScripts` | 1 | 0 | 0 | 1 |
 | `_Unknown/cWScriptCacheEntry_getMissionScripts` | 1 | 0 | 0 | 1 |
+| `_Unknown/cWScriptCacheEntry_getNumGlobalScripts` | 1 | 0 | 0 | 1 |
 | `_Unknown/cWScriptCacheEntry_getNumMissionScripts` | 1 | 0 | 0 | 1 |
 | `_Unknown/cWScriptCacheEntry_getNumProcessScripts` | 1 | 0 | 0 | 1 |
 | `_Unknown/cWScriptCacheEntry_getProcessScripts` | 1 | 0 | 0 | 1 |
@@ -1404,6 +1405,8 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_002B9FB8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002B9FD8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002BACC8` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_002BACF0` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_002BACF8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002BBC38` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002C2200` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002C2208` | 1 | 0 | 0 | 1 |
@@ -5140,7 +5143,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/cWScriptCacheEntry_getNumGlobalScripts`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cWScriptCacheEntry::getNumGlobalScripts(void) const` | Matching | 91.67% | 48 |
 
 ### `_Unknown/cWScriptCacheEntry_getNumMissionScripts`
 
@@ -14432,11 +14439,19 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_002BACF0`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cSpeechSys::GetSpeechVolumeIdentifier(int, char *)` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_002BACF8`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cSpeechSys::UpdateSpeechVolume(int, int, int)` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_002BAD00`
 
@@ -28093,7 +28108,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `be/beintmission`
 
-51 matching, 0 partial, 1 not started (52 total)
+52 matching, 0 partial, 0 not started (52 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -28127,6 +28142,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cBERaceState::onEnter` | Matching | 99.56% | 72 |
 | `cBEMissionInterface::setBit(int, int, unsigned int)` | Matching | 98.88% | 392 |
 | `cBEMissionInterface::getPictureDBRecord(eBELocationID) const` | Matching | 98.28% | 232 |
+| `cBEMissionInterface::getCurrentCollectForPeak(int, eBEPeakID) const` | Matching | 98.00% | 200 |
 | `cBEMissionInterface::writeToReplayFrame(cReplayFramePtr *)` | Matching | 97.50% | 176 |
 | `cBEMissionInterface::readFromReplayFrame(cReplayFramePtr *)` | Matching | 97.50% | 176 |
 | `cBEMissionInterface::getCollectBits(int, unsigned int)` | Matching | 97.22% | 144 |
@@ -36266,13 +36282,14 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `sound/controller`
 
-4 matching, 0 partial, 2 not started (6 total)
+5 matching, 0 partial, 1 not started (6 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cMonitorInstance::Update(cController *)` | Matching | 100.00% | 192 |
 | `cController::MONITOR_Update` | Matching | 100.00% | 112 |
 | `cBankMonitorInstance::Update(cController *, float)` | Matching | 98.33% | 240 |
+| `cController::BANKMONITOR_Update(float)` | Matching | 97.06% | 136 |
 | `cController::~cController(void)` | Matching | 0.00% | 568 |
 
 ### `sound/crowdsys`
@@ -36716,7 +36733,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `sound/ssxSFX`
 
-88 matching, 5 partial, 27 not started (120 total)
+93 matching, 5 partial, 22 not started (120 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -36745,12 +36762,14 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cSSXAudio::StartTone` | Matching | 100.00% | 672 |
 | `cSSXAudio::UpdateTone` | Matching | 100.00% | 104 |
 | `cSSXAudio::BigChallengeComplete` | Matching | 100.00% | 720 |
+| `cSSXAudio::HandleAvalanche(cBankMonitorInstance *, float)` | Matching | 100.00% | 192 |
 | `cSSXAudio::AvalancheGroundHit(t4Vector const &)` | Matching | 100.00% | 8 |
 | `func_0029E568()` | Matching | 100.00% | 8 |
 | `func_0029E570()` | Matching | 100.00% | 8 |
 | `cSSXAudio::PlayWipeoutRecoverHit(cRider *, float)` | Matching | 100.00% | 992 |
 | `cSSXAudio::TurboDeny(cRider *)` | Matching | 99.92% | 720 |
 | `cSSXAudio::RailCarveProgram(cRider *, int &, int &)` | Matching | 99.89% | 424 |
+| `cSSXAudio::GetAvalancheVolume(tAvalanchePositionalData *)` | Matching | 99.88% | 104 |
 | `cSSXAudio::HardCarveProgram(cRider *, int &, int &)` | Matching | 99.83% | 528 |
 | `cSSXAudio::Surface(cRider *)` | Matching | 99.76% | 168 |
 | `cSSXAudio::ChatterProgram(cRider *, int &, int &)` | Matching | 99.73% | 296 |
@@ -36788,12 +36807,15 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cSSXAudio::GlideProgram(int, cRider *, int &, int &)` | Matching | 97.92% | 192 |
 | `cSSXAudio::AIGlideProgram(int, cRider *, int &, int &)` | Matching | 97.92% | 192 |
 | `cSSXAudio::CarveProgram(int, cRider *, int &, int &)` | Matching | 97.92% | 192 |
+| `cSSXAudio::DetachSound(tInstanceRecord *, int, int)` | Matching | 97.83% | 184 |
+| `cSSXAudio::UpdateLift` | Matching | 97.73% | 176 |
 | `cSSXAudio::MenuSound(eMenuSoundType)` | Matching | 97.50% | 176 |
 | `cSSXAudio::BeginRiderSound(cRider *)` | Matching | 97.37% | 152 |
 | `cSSXAudio::BigChallengeFailed(bool)` | Matching | 97.37% | 152 |
 | `cSSXAudio::TurboOff(cRider *)` | Matching | 97.22% | 144 |
 | `cSSXAudio::ResetAttachedSounds` | Matching | 97.06% | 136 |
 | `cSSXAudio::KnockdownSFX(cRider *)` | Matching | 97.06% | 136 |
+| `cSSXAudio::GetGruntVol(cRider *)` | Matching | 96.88% | 128 |
 | `cSSXAudio::BeginAllRiderSound` | Matching | 96.67% | 120 |
 | `cSSXAudio::ResumeSFX` | Matching | 96.12% | 104 |
 | `cSSXAudio::WipeoutSlideEnd(cRider *)` | Matching | 95.83% | 96 |
@@ -38629,18 +38651,23 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `world/wscriptcache`
 
-8 matching, 0 partial, 7 not started (15 total)
+12 matching, 1 partial, 2 not started (15 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cWScriptCache::update` | Matching | 100.00% | 96 |
 | `cWScriptCache::load(unsigned int, tScriptFileHeader *)` | Matching | 100.00% | 40 |
 | `cWScriptCache::getScriptBase(unsigned int) const` | Matching | 100.00% | 24 |
+| `cWScriptCacheEntry::unload` | Matching | 100.00% | 72 |
 | `cWScriptCache::~cWScriptCache(void)` | Matching | 99.97% | 144 |
 | `cWScriptCache::init(int)` | Matching | 99.83% | 240 |
+| `cWScriptCacheEntry::update` | Matching | 99.74% | 232 |
+| `cWScriptCacheEntry::load(cBXString const &)` | Matching | 96.84% | 152 |
+| `cWScriptCacheEntry::load(unsigned int, tScriptFileHeader *)` | Matching | 93.69% | 64 |
 | `cWScriptCache::cWScriptCache(cWorld *)` | Matching | 92.86% | 56 |
 | `cWScriptCache::load(unsigned int, cBXString const &)` | Matching | 91.67% | 48 |
 | `cWScriptCacheEntry::cWScriptCacheEntry(void)` | Matching | 87.50% | 32 |
+| `cWScriptCacheEntry::getWScriptHeaderId(tInstanceRecord const *, int) const` | Partial | 84.42% | 104 |
 
 ### `worldpainter/quadtree`
 

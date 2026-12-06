@@ -1294,7 +1294,6 @@ Tried: dividing by 130 (62%, a real div.s), the reciprocal literal (81.9%). 2026
 Same logic (skip key -1, walk the sorted chain, unlink the matching key, stop once past it). Retail re-reads `*link`
 when stepping (`v0 = *link; link = &v0->mHashLink`) and branches into the compare first. Tried:
 `link = &(*link)->mHashLink` (73%), a `for` loop with the early exit first (53%); the `while` kept is closest.
-| _Unknown/func_002980B0 | `ResetAttachedSounds__9cSSXAudio` | 84.21% | equivalent | Same loop over AttachedSounds[30] (stop the handle and clear `used` when it is 1). Our build reverses the loop into a down-counter with a pointer at 0x5A00; retail steps a byte offset from `this` up to 0x5A0 and loads with the 0x5A00 displacement. Tried int, unsigned and `<= 29` loop bounds. |
 | _Unknown/func_00236250 | `gainFocus__18cGFUserSelectStatei` | 93.55% | equivalent | Same calls and stores. Retail stores the startupFlag register into mOverlayDone inside `if (startupFlag == 1)` and rematerialises 1 for the compare; ours keeps a constant 1 in a saved register, which shifts the register allocation (and the frame by 0x10). Tried `= startupFlag`, `= true`, testing mMode instead, and a switch for the mode (the switch fixed the signed range test). |
 | _Unknown/func_00296088 | `CollisionSound__9cSSXAudioPC6cRiderP15tInstanceRecordi` | 98.91% | equivalent | Only register allocation: the clamp constant 127 and the instance's sound table swap a2/t1 (a5), and the fallback select comes out as movz instead of movn. Tried the fallback as an if in both directions and as a ternary, and loading the table before the clamp. |
 | _Unknown/cUIThing_ctor | `__8cUIThing` (and `__Q28cUIThing10tAttrThing`) | not attempted in source | - | Both match with an inline `tAttrThing()` that sets mOrientation, mActive, mEnabled, mVisible = 1 and mPivot = 9 (the rest 0), as #pragma implementation copies of ui/uithing.h. But adding that constructor makes cUIThing(cUIScreen*, cUIThing*) in ui/uithing stop matching (it would run it too), so it is left out for now. |
@@ -1539,3 +1538,8 @@ of the two tests: all give either `sltu`/`sltiu` (93.3%) or one shared 1 with `m
   gives 90.06%.
 - `func_001AF098__22cFEStateChallengePopupb` (94.50%): also tried a list-box local, the test inverted, early
   returns and a reference to the count.
+- `getWScriptHeaderId__C18cWScriptCacheEntryPC15tInstanceRecordi` (world/wscriptcache, 84.42%, equivalent, first
+  written 2026-12-06): retail tests the id with `nor v0, zero, id; beqz`, copies the header pointer to a0 and has
+  two copies of the `return 0xFFFFFFFF`. Tried: `tResourceID::Invalid()` and plain constants, nested ifs (right
+  size, 66.92%), locals for the collide record and the header, `~id == 0` (87.12%, 96 bytes).
+

@@ -383,6 +383,8 @@ example, when you replace a stub header they included).
   `bool alive = false; if (Type != 1) { alive = true; }` keeps the conditional move and shares the register
   holding 1 with later uses; `bool alive = true; if (Type == 1) { alive = false; }` folds into `sltu`
   (cBoostNode::update). It does not help when the 1 has no other use.
+- **A loop bound written `i <= 29` and `i < 30` compile differently.** With `<=` GCC counted
+  `cSSXAudio::ResetAttachedSounds`' loop down; with `i < 30` it steps the byte offset as retail does. Try both.
 - **When only the order of independent stores differs, script every permutation of the statements.** The 24
   orders of four stores took one run and two of them match (`cBENetworkInterface::func_0014EB08`).
 - **The order of the stores after a `new` says what the constructor does.** The scheduler is free to reorder

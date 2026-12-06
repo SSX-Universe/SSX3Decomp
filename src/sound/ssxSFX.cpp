@@ -55,6 +55,20 @@ float TABLE_Scale(int table, float value)
 #endif
 
 INCLUDE_ASM("sound/ssxSFX", GetGruntVol__9cSSXAudioP6cRider);
+#ifdef SKIP_ASM
+// The volume of a rider's grunts, from curve 3 by the rider's speed.
+int cSSXAudio::GetGruntVol(cRider* rider)
+{
+    int vol = (int)TABLE_Scale(3, ~rider->getVelocity());
+    if (vol > 127) {
+        vol = 127;
+    }
+    if (vol < 0) {
+        vol = 0;
+    }
+    return vol;
+}
+#endif
 
 INCLUDE_ASM("sound/ssxSFX", func_00290CC0);
 
@@ -740,6 +754,24 @@ void cSSXAudio::LiftWithAirTime(cRider* rider)
 #endif
 
 INCLUDE_ASM("sound/ssxSFX", UpdateLift__9cSSXAudio);
+#ifdef SKIP_ASM
+// Plays the lift sound for each rider that still needs it; a slot without a rider is cleared.
+void cSSXAudio::UpdateLift()
+{
+    for (int i = 0; i < 6; i++) {
+        if (mNeedLift[i] && i < cAudioInterface::getAI()->getNumRiders()) {
+            cRider* rider = cAudioInterface::getAI()->getRider(i);
+            if (rider) {
+                LiftWithAirTime(rider);
+            } else {
+                mNeedLift[i] = false;
+            }
+        } else {
+            mNeedLift[i] = false;
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("sound/ssxSFX", GetNeedLift__9cSSXAudioi);
 #ifdef SKIP_ASM
@@ -1006,6 +1038,18 @@ INCLUDE_ASM("sound/ssxSFX", WorldSound__9cSSXAudioP15tInstanceRecordi);
 INCLUDE_ASM("sound/ssxSFX", AttachSound__9cSSXAudioP15tInstanceRecordii);
 
 INCLUDE_ASM("sound/ssxSFX", DetachSound__9cSSXAudioP15tInstanceRecordii);
+#ifdef SKIP_ASM
+// Stops the sound attached to the instance. mesh is not looked at.
+void cSSXAudio::DetachSound(tInstanceRecord* inst, int soundId, int mesh)
+{
+    for (int i = 0; i < 30; i++) {
+        if (AttachedSounds[i].used == true && AttachedSounds[i].inst == inst && AttachedSounds[i].patch == soundId) {
+            GetStreamSys()->BANKMONITOR_StopHandle(AttachedSounds[i].handle, 0.0f, MONITOR_BANK);
+            AttachedSounds[i].used = false;
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("sound/ssxSFX", InitAttachedSounds__9cSSXAudio);
 #ifdef SKIP_ASM
@@ -1024,10 +1068,10 @@ INCLUDE_ASM("sound/ssxSFX", UpdateAttachedSounds__9cSSXAudio);
 
 INCLUDE_ASM("sound/ssxSFX", ResetAttachedSounds__9cSSXAudio);
 #ifdef SKIP_ASM
-// 84.2%: same behaviour; GCC counts the loop down here, retail steps a byte offset (docs/problematic_functions.md).
+// Stops every attached sound.
 void cSSXAudio::ResetAttachedSounds()
 {
-    for (int i = 0; i <= 29; i++) {
+    for (int i = 0; i < 30; i++) {
         if (AttachedSounds[i].used == true) {
             GetStreamSys()->BANKMONITOR_StopHandle(AttachedSounds[i].handle, 0.0f, MONITOR_BANK);
             AttachedSounds[i].used = false;
@@ -1865,9 +1909,29 @@ void cSSXAudio::HandPlantSound(cRider* rider)
 
 INCLUDE_ASM("sound/ssxSFX", Avalanche__9cSSXAudiob);
 
-INCLUDE_ASM("sound/ssxSFX", HandleAvalanche__9cSSXAudioP20cBankMonitorInstancef);
-
 INCLUDE_ASM("sound/ssxSFX", GetAvalancheVolume__9cSSXAudioP24tAvalanchePositionalData);
+#ifdef SKIP_ASM
+// The avalanche loop's volume: louder the nearer and the bigger the avalanche.
+int cSSXAudio::GetAvalancheVolume(tAvalanchePositionalData* avalancheData)
+{
+    float volume = (100.0f - avalancheData->m_distance * 0.01f) * 1.27f * avalancheData->m_averageScale;
+    volume = SNDOPTS_MAX(SNDOPTS_MIN((int)(volume * 8.466667f), 127), 0);
+    return (int)volume;
+}
+#endif
+
+INCLUDE_ASM("sound/ssxSFX", HandleAvalanche__9cSSXAudioP20cBankMonitorInstancef);
+#ifdef SKIP_ASM
+// Keeps the avalanche loop's volume up to date with the avalanche around the listening rider.
+void cSSXAudio::HandleAvalanche(cBankMonitorInstance* Inst, float Time)
+{
+    if (mpAvalancheRiderIndex < cAudioInterface::getAI()->getNumRiders()) {
+        cRider* pRider = cAudioInterface::getAI()->getRider(mpAvalancheRiderIndex);
+        mAvalancheData = cAvalanche::getAvalancheDataByPosition(t3Vector(pRider->getPosition()));
+        Inst->UpdateVol(GetAvalancheVolume(&mAvalancheData));
+    }
+}
+#endif
 
 INCLUDE_ASM("sound/ssxSFX", AvalancheGroundHit__9cSSXAudioRC8t4Vector);
 #ifdef SKIP_ASM

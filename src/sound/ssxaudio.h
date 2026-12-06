@@ -11,6 +11,7 @@
 #include "sound/musicsys.h"
 #include "sound/speechsys.h"
 #include "sound/controller.h"
+#include "visualfx/avalanche.h"
 
 struct t4Vector;
 
@@ -365,6 +366,9 @@ public:
     void func_0028C8C8();
     void PlayHistoryUpdate(); // PSP names (by order)
     void UpdateLift();
+    // PSP names; the avalanche loop's monitor callback and the volume it sets.
+    void HandleAvalanche(cBankMonitorInstance* Inst, float Time);
+    int GetAvalancheVolume(tAvalanchePositionalData* avalancheData);
     void UpdateAttachedSounds();
     void func_0028E100();
     void UpdateTrackBanks(); // PSP name (by order)
@@ -494,7 +498,9 @@ public:
     /* 0x6030 */ int Unknown6030[3];
     /* 0x603C */ int Unknown603C;
     /* 0x6040 */ int Unknown6040;
-    /* 0x6044 */ char Unknown6044[0x30];
+    /* 0x6044 */ char Unknown6044[0xC];
+    /* 0x6050 */ tAvalanchePositionalData mAvalancheData; // PSP 0x830
+    /* 0x6070 */ int mpAvalancheRiderIndex;               // PSP 0x850
     /* 0x6074 */ float mCurTrickPower[2]; // per view (SetCurTrickPower); ResetAudioVariables also stops a sound
                                           // with view 0's as the fade time
     /* 0x607C */ int mLastTimeLeft; // the seconds left UpdateTimedEvent saw last (descriptive name)

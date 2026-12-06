@@ -30,6 +30,18 @@ void cBankMonitorInstance::Update(cController* controller, float delta)
 #endif
 
 INCLUDE_ASM("sound/controller", BANKMONITOR_Update__11cControllerf);
+#ifdef SKIP_ASM
+// Updates every bank monitor instance; time stands still for them while the monitor is paused.
+void cController::BANKMONITOR_Update(float dt)
+{
+    if (mPaused) {
+        dt = 0.0f;
+    }
+    for (int i = 0; i < 64; i++) {
+        mBankMonitorInstance[i].Update(this, dt);
+    }
+}
+#endif
 
 INCLUDE_ASM("sound/controller", Update__16cMonitorInstanceP11cController);
 #ifdef SKIP_ASM
