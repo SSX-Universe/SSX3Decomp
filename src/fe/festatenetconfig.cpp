@@ -110,7 +110,7 @@ void func_001AAD50(cUIScreen* screen, int unknown, int quality);
 // Scrolls the chat window after a line is added (declared with int arguments; the callers pass unsigned shorts).
 void func_001A83D8(cUITextScroll* scroll, int width, int numLines, int oldLineSize, int oldSelected, int oldOffset,
                    int first, int step);
-int func_00265CB0(tUnknownLoginState* login);
+int func_00265CB0(cSharedLoginMan* login);
 void func_001AFA60(cUIScreen* screen, void* data);
 void func_001AF930(cUIScreen* screen); // blanks the other player's details
 void func_00256088();
@@ -676,17 +676,17 @@ void cFEStateNetConfig::func_001B55B0(cUIState* state, unsigned int event)
     case 0x14:
         Unknown6D8 = 1;
         Unknown6EC->setStatic(false);
-        if (!D_004A3328) {
+        if (!BuddyMan::mBuddyMan) {
             BuddyMan::func_00260F80();
         }
-        if (!D_004A3328->func_00261460()) {
-            D_004A3328->func_002613C8();
+        if (!BuddyMan::mBuddyMan->func_00261460()) {
+            BuddyMan::mBuddyMan->func_002613C8();
         }
-        if (!D_004A3328) {
-            D_004A3028->func_0025B800();
+        if (!BuddyMan::mBuddyMan) {
+            LobbyMan::mLobbyMan->func_0025B800();
         }
-        D_004A3328->func_00261408();
-        D_004A3028->func_0025B800();
+        BuddyMan::mBuddyMan->func_00261408();
+        LobbyMan::mLobbyMan->func_0025B800();
         func_002591B8()->func_002636F0(0);
         cFEStateNet::onPopupEvent(state, event);
         break;
@@ -711,17 +711,17 @@ INCLUDE_ASM("fe/festatenetconfig", func_001B5740__17cFEStateNetConfigP8cUIStateU
 void cFEStateNetConfig::func_001B5740(cUIState* state, unsigned int event)
 {
     if (event == 0xF || event == 0x14) {
-        if (!D_004A3328) {
+        if (!BuddyMan::mBuddyMan) {
             BuddyMan::func_00260F80();
         }
-        if (!D_004A3328->func_00261460()) {
-            D_004A3328->func_002613C8();
+        if (!BuddyMan::mBuddyMan->func_00261460()) {
+            BuddyMan::mBuddyMan->func_002613C8();
         }
-        if (!D_004A3328) {
-            D_004A3028->func_0025B800();
+        if (!BuddyMan::mBuddyMan) {
+            LobbyMan::mLobbyMan->func_0025B800();
         }
-        D_004A3328->func_00261408();
-        D_004A3028->func_0025B800();
+        BuddyMan::mBuddyMan->func_00261408();
+        LobbyMan::mLobbyMan->func_0025B800();
         func_002591B8()->func_002636F0(0);
         Unknown6EC->setStatic(false);
         cFEStateNet::onPopupEvent(state, event);
@@ -745,17 +745,17 @@ void cFEStateNetConfig::func_001B5830(cUIState* state, unsigned int event)
         cFEStateNet::onPopupEvent(state, 0x10);
         break;
     case 0x14:
-        if (!D_004A3328) {
+        if (!BuddyMan::mBuddyMan) {
             BuddyMan::func_00260F80();
         }
-        if (!D_004A3328->func_00261460()) {
-            D_004A3328->func_002613C8();
+        if (!BuddyMan::mBuddyMan->func_00261460()) {
+            BuddyMan::mBuddyMan->func_002613C8();
         }
-        if (!D_004A3328) {
-            D_004A3028->func_0025B800();
+        if (!BuddyMan::mBuddyMan) {
+            LobbyMan::mLobbyMan->func_0025B800();
         }
-        D_004A3328->func_00261408();
-        D_004A3028->func_0025B800();
+        BuddyMan::mBuddyMan->func_00261408();
+        LobbyMan::mLobbyMan->func_0025B800();
         func_002591B8()->func_002636F0(0);
         Unknown6D8 = 1;
         Unknown6EC->setStatic(false);
@@ -841,17 +841,17 @@ void cFEStateNetConfig::func_001B5A58(cUIState* state, unsigned int event)
     case 0x10:
     case 0x14:
         cFEStateNet::onPopupEvent(state, event);
-        if (!D_004A3328) {
+        if (!BuddyMan::mBuddyMan) {
             BuddyMan::func_00260F80();
         }
-        if (!D_004A3328->func_00261460()) {
-            D_004A3328->func_002613C8();
+        if (!BuddyMan::mBuddyMan->func_00261460()) {
+            BuddyMan::mBuddyMan->func_002613C8();
         }
-        if (!D_004A3328) {
-            D_004A3028->func_0025B800();
+        if (!BuddyMan::mBuddyMan) {
+            LobbyMan::mLobbyMan->func_0025B800();
         }
-        D_004A3328->func_00261408();
-        D_004A3028->func_0025B800();
+        BuddyMan::mBuddyMan->func_00261408();
+        LobbyMan::mLobbyMan->func_0025B800();
         func_002591B8()->func_002636F0(0);
         Unknown6EC->setStatic(false);
         break;
@@ -1552,21 +1552,21 @@ void cFEStateNetAccountMem::func_001B70D0(int arg)
     usprintf(number, D_004A12C0, 1);
     switch (arg) {
     case 1:
-        func_00265D08(D_004A33D0);
-        D_004A33D0->func_00265DF0();
+        func_00265D08(SharedLoginMan);
+        SharedLoginMan->func_00265DF0();
         sprintf(Unknown702, SSXApp->FELocale->getString("kT_MEMFECheckingCardPS2"), number);
         func_001B7650(0, 0, 0, 0, 0, Unknown702);
         break;
     case 6:
-        func_00265D08(D_004A33D0);
-        D_004A33D0->func_00265DF0();
+        func_00265D08(SharedLoginMan);
+        SharedLoginMan->func_00265DF0();
         sprintf(Unknown702, SSXApp->FELocale->getString("kT_MEMFECheckingCardPS2"), number);
         func_001B7650(0, 0, 0, 0, 0, Unknown702);
         break;
     case 7:
         Unknown6D8 = 0;
         UnknownB04 = 0;
-        func_00265D08(D_004A33D0);
+        func_00265D08(SharedLoginMan);
         sprintf(Unknown702, SSXApp->FELocale->getString("kT_MEMOVOverWriteFile"), login);
         func_001B7650(8, 1, GetHashValue32("kT_CMNYes"), GetHashValue32("kT_CMNNo"), 0, Unknown702);
         break;
@@ -1576,39 +1576,39 @@ void cFEStateNetAccountMem::func_001B70D0(int arg)
         if (Unknown6D8) {
             func_001B70D0(9);
         } else {
-            D_004A33D0->func_00265E00();
+            SharedLoginMan->func_00265E00();
             sprintf(Unknown702, SSXApp->FELocale->getString("kT_MEMOVSaveSavingPS2NGC"), number);
             func_001B7650(0, 0, 0, 0, 0, Unknown702);
         }
         break;
     case 0xC:
-        func_00265D08(D_004A33D0);
-        D_004A33D0->func_00265DF0();
+        func_00265D08(SharedLoginMan);
+        SharedLoginMan->func_00265DF0();
         sprintf(Unknown702, SSXApp->FELocale->getString("kT_MEMFECheckingCardPS2"), number);
         func_001B7650(0, 0, 0, 0, 0, Unknown702);
         break;
     case 0xD:
         UnknownB04 = 0;
         Unknown6D8 = 0;
-        func_00265D08(D_004A33D0);
+        func_00265D08(SharedLoginMan);
         sprintf(Unknown702, SSXApp->FELocale->getString("kT_MEMFormatCardPS2"), number);
         func_001B7650(0xE, 1, GetHashValue32("kT_CMNYes"), GetHashValue32("kT_CMNNo"), 0, Unknown702);
         break;
     case 0xE:
         UnknownB04 = 1;
-        D_004A33D0->func_00265E30();
+        SharedLoginMan->func_00265E30();
         sprintf(Unknown702, SSXApp->FELocale->getString("kT_MEMFormattingPS2"), number);
         func_001B7650(0, 0, 0, 0, 0, Unknown702);
         break;
     case 0x10:
         UnknownB04 = 0;
-        if (func_00265A38(D_004A33D0) <= 0x10) {
+        if (func_00265A38(SharedLoginMan) <= 0x10) {
             Unknown6D4 = 3;
             func_001B70D0(0x11);
         } else {
             UnknownB04 = 1;
             func_001B7778();
-            D_004A33D0->func_00265E10();
+            SharedLoginMan->func_00265E10();
             sprintf(Unknown702, SSXApp->FELocale->getString("kT_MEMOVSaveSavingPS2NGC"), number);
             func_001B7650(0, 0, 0, 0, 0, Unknown702);
         }
@@ -1622,15 +1622,15 @@ void cFEStateNetAccountMem::func_001B70D0(int arg)
         UnknownB04 = 0;
         break;
     case 0x14:
-        func_00265D08(D_004A33D0);
-        D_004A33D0->func_00265DF0();
+        func_00265D08(SharedLoginMan);
+        SharedLoginMan->func_00265DF0();
         sprintf(Unknown702, SSXApp->FELocale->getString("kT_MEMFECheckingCardPS2"), number);
         func_001B7650(0, 0, 0, 0, 0, Unknown702);
         break;
     case 0x15:
         UnknownB04 = 0;
         Unknown6D8 = 0;
-        func_00265D08(D_004A33D0);
+        func_00265D08(SharedLoginMan);
         strcpy(Unknown702, SSXApp->FELocale->getString("kT_POPUPTITLEDeleteAccount"));
         func_001B7650(0x16, 1, GetHashValue32("kT_CMNYes"), GetHashValue32("kT_CMNNo"), 0, Unknown702);
         break;
@@ -1639,7 +1639,7 @@ void cFEStateNetAccountMem::func_001B70D0(int arg)
         if (Unknown6D8) {
             func_001B70D0(0x17);
         } else {
-            D_004A33D0->func_00265E20();
+            SharedLoginMan->func_00265E20();
             strcpy(Unknown702, SSXApp->FELocale->getString("kT_MEMDeletingPS2"));
             func_001B7650(0, 0, 0, 0, 0, Unknown702);
         }
@@ -1655,7 +1655,7 @@ void cFEStateNetAccountMem::func_001B70D0(int arg)
     case 0x19:
         UnknownB04 = 0;
         Unknown6D8 = 0;
-        func_00265D08(D_004A33D0);
+        func_00265D08(SharedLoginMan);
         sprintf(Unknown702, SSXApp->FELocale->getString("kT_MEMOVDamagedDataPS2"), number);
         func_001B7650(0x1A, 1, GetHashValue32("kT_CMNYes"), GetHashValue32("kT_CMNNo"), 0, Unknown702);
         break;
@@ -1664,7 +1664,7 @@ void cFEStateNetAccountMem::func_001B70D0(int arg)
         if (Unknown6D8) {
             func_001B70D0(0x1C);
         } else {
-            D_004A33D0->func_00265E20();
+            SharedLoginMan->func_00265E20();
             sprintf(Unknown702, SSXApp->FELocale->getString("kT_MEMOVSaveSavingPS2NGC"), number);
             func_001B7650(0, 0, 0, 0, 0, Unknown702);
         }
@@ -1672,7 +1672,7 @@ void cFEStateNetAccountMem::func_001B70D0(int arg)
     case 0x1B:
         UnknownB04 = 1;
         func_001B7778();
-        D_004A33D0->func_00265E10();
+        SharedLoginMan->func_00265E10();
         sprintf(Unknown702, SSXApp->FELocale->getString("kT_MEMOVSaveSavingPS2NGC"), number);
         func_001B7650(0, 0, 0, 0, 0, Unknown702);
         break;
@@ -1749,7 +1749,7 @@ INCLUDE_ASM("fe/festatenetconfig", func_001B77C8__21cFEStateNetAccountMem);
 #ifdef SKIP_ASM
 void cFEStateNetAccountMem::func_001B77C8()
 {
-    int state = D_004A33D0->State;
+    int state = SharedLoginMan->State;
     bool done = state == 4;
     if (!done) {
         bool failed = state == 5;
@@ -1769,14 +1769,14 @@ INCLUDE_ASM("fe/festatenetconfig", func_001B7820__21cFEStateNetAccountMem);
 #ifdef SKIP_ASM
 void cFEStateNetAccountMem::func_001B7820()
 {
-    int state = D_004A33D0->State;
+    int state = SharedLoginMan->State;
     bool done = state == 4;
     if (done) {
         func_001B70D0(7);
     } else {
         bool failed = state == 5;
         if (failed) {
-            if (Unknown6D4 == 2 && func_00265CB0(D_004A33D0)) {
+            if (Unknown6D4 == 2 && func_00265CB0(SharedLoginMan)) {
                 func_001B70D0(0xD);
             } else if (Unknown6D4 == 1) {
                 func_001B70D0(0x10);
@@ -1796,7 +1796,7 @@ INCLUDE_ASM("fe/festatenetconfig", func_001B78F0__21cFEStateNetAccountMem);
 #ifdef SKIP_ASM
 void cFEStateNetAccountMem::func_001B78F0()
 {
-    int state = D_004A33D0->State;
+    int state = SharedLoginMan->State;
     bool done = state == 0x8;
     if (done) {
         func_001B70D0(0xA);
@@ -1813,14 +1813,14 @@ INCLUDE_ASM("fe/festatenetconfig", func_001B7938__21cFEStateNetAccountMem);
 #ifdef SKIP_ASM
 void cFEStateNetAccountMem::func_001B7938()
 {
-    int state = D_004A33D0->State;
+    int state = SharedLoginMan->State;
     bool done = state == 4;
     if (done) {
         func_001B70D0(7);
     } else {
         bool failed = state == 5;
         if (failed) {
-            if (Unknown6D4 == 2 && func_00265CB0(D_004A33D0)) {
+            if (Unknown6D4 == 2 && func_00265CB0(SharedLoginMan)) {
                 func_001B70D0(0xD);
             } else if (Unknown6D4 == 1) {
                 func_001B70D0(0x10);
@@ -1840,7 +1840,7 @@ INCLUDE_ASM("fe/festatenetconfig", func_001B7A08__21cFEStateNetAccountMem);
 #ifdef SKIP_ASM
 void cFEStateNetAccountMem::func_001B7A08()
 {
-    int state = D_004A33D0->State;
+    int state = SharedLoginMan->State;
     bool done = state == 0x15;
     if (done) {
         func_001B70D0(0x10);
@@ -1857,7 +1857,7 @@ INCLUDE_ASM("fe/festatenetconfig", func_001B7A50__21cFEStateNetAccountMem);
 #ifdef SKIP_ASM
 void cFEStateNetAccountMem::func_001B7A50()
 {
-    int state = D_004A33D0->State;
+    int state = SharedLoginMan->State;
     bool done = state == 0xC;
     if (done) {
         func_001B70D0(0x12);
@@ -1874,7 +1874,7 @@ INCLUDE_ASM("fe/festatenetconfig", func_001B7A98__21cFEStateNetAccountMem);
 #ifdef SKIP_ASM
 void cFEStateNetAccountMem::func_001B7A98()
 {
-    int state = D_004A33D0->State;
+    int state = SharedLoginMan->State;
     bool done = state == 4;
     if (done) {
         if (strcmp(D_00536760, Unknown6E0) == 0 && strcmp(D_00536760 + 0x11, Unknown6F1) == 0) {
@@ -1899,7 +1899,7 @@ void cFEStateNetAccountMem::func_001B7A98()
                 func_001B70D0(0x15);
             } else {
                 if (Unknown6D4 == 2) {
-                    if (func_00265CB0(D_004A33D0)) {
+                    if (func_00265CB0(SharedLoginMan)) {
                         UnknownB08 = 1;
                         Unknown6D4 = 0x18;
                     }
@@ -1916,7 +1916,7 @@ INCLUDE_ASM("fe/festatenetconfig", func_001B7BC0__21cFEStateNetAccountMem);
 #ifdef SKIP_ASM
 void cFEStateNetAccountMem::func_001B7BC0()
 {
-    int state = D_004A33D0->State;
+    int state = SharedLoginMan->State;
     bool done = state == 0x10;
     if (done) {
         func_001B70A8();
@@ -1934,7 +1934,7 @@ INCLUDE_ASM("fe/festatenetconfig", func_001B7C28__21cFEStateNetAccountMem);
 #ifdef SKIP_ASM
 void cFEStateNetAccountMem::func_001B7C28()
 {
-    int state = D_004A33D0->State;
+    int state = SharedLoginMan->State;
     bool done = state == 0x10;
     if (done) {
         func_001B70D0(0x1B);
@@ -1951,7 +1951,7 @@ INCLUDE_ASM("fe/festatenetconfig", func_001B7C70__21cFEStateNetAccountMem);
 #ifdef SKIP_ASM
 void cFEStateNetAccountMem::func_001B7C70()
 {
-    int state = D_004A33D0->State;
+    int state = SharedLoginMan->State;
     bool done = state == 0xC;
     if (done) {
         func_001B70D0(0x1D);
@@ -1968,9 +1968,9 @@ INCLUDE_ASM("fe/festatenetconfig", onUpdate__21cFEStateNetAccountMem);
 #ifdef SKIP_ASM
 void cFEStateNetAccountMem::onUpdate()
 {
-    func_00265A68(D_004A33D0);
-    Unknown6D4 = D_004A33D0->Unknown4;
-    if (func_00265D38(D_004A33D0)) {
+    func_00265A68(SharedLoginMan);
+    Unknown6D4 = SharedLoginMan->Unknown4;
+    if (func_00265D38(SharedLoginMan)) {
         Unknown6D8 = 1;
         if (Unknown6D4 == 0) {
             Unknown6D4 = 2;
@@ -2020,7 +2020,7 @@ void cFEStateNetAccountMem::onUpdate()
     case 0xD:
     case 0x15:
     case 0x19:
-        func_002659E8(D_004A33D0);
+        func_002659E8(SharedLoginMan);
         break;
     case 0x1A:
         func_001B7C28();

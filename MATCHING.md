@@ -27,7 +27,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `worldpainter/worldpainterquery` | 175 | 0 | 0 | 175 |
 | `util/menu` | 168 | 5 | 0 | 173 |
 | `scripter/ssxscriptengine` | 170 | 2 | 0 | 172 |
-| `online/lobbyman` | 149 | 7 | 56 | 212 |
+| `online/lobbyman` | 149 | 7 | 30 | 186 |
 | `fe/festatenetcreate` | 130 | 4 | 1 | 135 |
 | `inseq/inseq` | 130 | 2 | 0 | 132 |
 | `main/memcard` | 117 | 3 | 0 | 120 |
@@ -32535,7 +32535,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `online/lobbyman`
 
-149 matching, 7 partial, 56 not started (212 total)
+149 matching, 7 partial, 30 not started (186 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -32696,22 +32696,26 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `func_00259198()` | Matching | 75.00% | 16 |
 | `func_002591A8()` | Matching | 75.00% | 16 |
 
+### `online/setupman`
+
+0 matching, 0 partial, 26 not started (26 total)
+
 ### `online/sharedloginman`
 
 43 matching, 1 partial, 1 not started (45 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `tUnknownLoginState::tUnknownLoginState(void)` | Matching | 100.00% | 40 |
-| `tUnknownLoginState::func_00265D98` | Matching | 99.95% | 88 |
+| `cSharedLoginMan::cSharedLoginMan(void)` | Matching | 100.00% | 40 |
+| `cSharedLoginMan::func_00265D98` | Matching | 99.95% | 88 |
 | `func_002660C8(char const *, char const *, void const *, int)` | Matching | 99.94% | 128 |
 | `func_00265880()` | Matching | 99.93% | 56 |
 | `func_00266170(const char*, int, const void*)` | Matching | 99.92% | 104 |
 | `func_002661D8(char const *, char const *, void const *)` | Matching | 99.92% | 104 |
-| `func_00265D68(tUnknownLoginState*)` | Matching | 99.92% | 48 |
+| `func_00265D68(cSharedLoginMan*)` | Matching | 99.92% | 48 |
 | `func_00266240(const char*, const void*)` | Matching | 99.91% | 88 |
 | `func_002662E8(void*, int, int)` | Matching | 99.86% | 56 |
-| `func_002659E8(tUnknownLoginState*)` | Matching | 99.85% | 80 |
+| `func_002659E8(cSharedLoginMan*)` | Matching | 99.85% | 80 |
 | `func_002658B8()` | Matching | 99.80% | 40 |
 | `func_00266148()` | Matching | 99.80% | 40 |
 | `func_00266298(void*, char*, int)` | Matching | 99.80% | 40 |
@@ -32719,32 +32723,32 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `func_00266320()` | Matching | 99.80% | 40 |
 | `func_00266060(const void*)` | Matching | 99.75% | 64 |
 | `TibExtMemAlloc` | Matching | 99.29% | 56 |
-| `func_00265A68(tUnknownLoginState*)` | Matching | 99.16% | 584 |
+| `func_00265A68(cSharedLoginMan*)` | Matching | 99.16% | 584 |
 | `func_00266550(char*)` | Matching | 98.90% | 40 |
 | `func_00266358(int *, int *)` | Matching | 98.88% | 504 |
-| `tUnknownLoginState::func_00265950` | Matching | 95.79% | 112 |
+| `cSharedLoginMan::func_00265950` | Matching | 95.79% | 112 |
 | `func_00265F18(const char*)` | Matching | 95.00% | 80 |
 | `func_00265F68(const char*)` | Matching | 95.00% | 80 |
 | `func_00265FB8(const char*, const void*)` | Matching | 94.91% | 88 |
-| `tUnknownLoginState::~tUnknownLoginState(void)` | Matching | 94.44% | 72 |
-| `tUnknownLoginState::func_00265E80` | Matching | 94.39% | 72 |
-| `tUnknownLoginState::func_00265E40` | Matching | 93.69% | 64 |
-| `tUnknownLoginState::func_00265EC8` | Matching | 92.79% | 56 |
-| `func_00265A38(tUnknownLoginState*)` | Matching | 91.58% | 48 |
-| `func_00265D08(tUnknownLoginState*)` | Matching | 91.58% | 48 |
-| `func_00265D38(tUnknownLoginState*)` | Matching | 91.58% | 48 |
+| `cSharedLoginMan::~cSharedLoginMan(void)` | Matching | 94.44% | 72 |
+| `cSharedLoginMan::func_00265E80` | Matching | 94.39% | 72 |
+| `cSharedLoginMan::func_00265E40` | Matching | 93.69% | 64 |
+| `cSharedLoginMan::func_00265EC8` | Matching | 92.79% | 56 |
+| `func_00265A38(cSharedLoginMan*)` | Matching | 91.58% | 48 |
+| `func_00265D08(cSharedLoginMan*)` | Matching | 91.58% | 48 |
+| `func_00265D38(cSharedLoginMan*)` | Matching | 91.58% | 48 |
 | `TibExtMemFree` | Matching | 90.00% | 40 |
-| `tUnknownLoginState::func_002659C0` | Matching | 89.90% | 40 |
+| `cSharedLoginMan::func_002659C0` | Matching | 89.90% | 40 |
 | `func_00266010(const void*)` | Matching | 89.90% | 40 |
 | `func_00266038(const void*)` | Matching | 89.90% | 40 |
 | `func_002660A0(const void*)` | Matching | 89.90% | 40 |
-| `tUnknownLoginState::func_00265F00` | Matching | 83.17% | 24 |
+| `cSharedLoginMan::func_00265F00` | Matching | 83.17% | 24 |
 | `func_00266578(int)` | Partial | 76.69% | 432 |
-| `tUnknownLoginState::func_00265DF0` | Matching | 75.00% | 16 |
-| `tUnknownLoginState::func_00265E00` | Matching | 75.00% | 16 |
-| `tUnknownLoginState::func_00265E10` | Matching | 75.00% | 16 |
-| `tUnknownLoginState::func_00265E20` | Matching | 75.00% | 16 |
-| `tUnknownLoginState::func_00265E30` | Matching | 75.00% | 16 |
+| `cSharedLoginMan::func_00265DF0` | Matching | 75.00% | 16 |
+| `cSharedLoginMan::func_00265E00` | Matching | 75.00% | 16 |
+| `cSharedLoginMan::func_00265E10` | Matching | 75.00% | 16 |
+| `cSharedLoginMan::func_00265E20` | Matching | 75.00% | 16 |
+| `cSharedLoginMan::func_00265E30` | Matching | 75.00% | 16 |
 | `func_00266348()` | Matching | 74.75% | 16 |
 
 ### `online/usbkeyboard`

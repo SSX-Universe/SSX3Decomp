@@ -1090,18 +1090,18 @@ INCLUDE_ASM("network/gamecomm", gameStartRace__9cGameComm);
 void cGameComm::gameStartRace()
 {
     if (mState < kGameComm_GameOver) {
-        if (!D_004A3328) {
+        if (!BuddyMan::mBuddyMan) {
             BuddyMan::func_00260F80();
         }
-        if (!D_004A3328->func_00261460()) {
-            D_004A3328->func_002613C8();
+        if (!BuddyMan::mBuddyMan->func_00261460()) {
+            BuddyMan::mBuddyMan->func_002613C8();
         }
-        if (!D_004A3328) {
-            D_004A3028->func_0025B800();
+        if (!BuddyMan::mBuddyMan) {
+            LobbyMan::mLobbyMan->func_0025B800();
         }
-        BuddyMan* buddy = D_004A3328;
+        BuddyMan* buddy = BuddyMan::mBuddyMan;
         if (buddy) {
-            buddy->func_00262768(1, 9, D_004A3028->Unknown98, 0, 0);
+            buddy->func_00262768(1, 9, LobbyMan::mLobbyMan->Unknown98, 0, 0);
         }
         Unknown034 = SSXApp->TimerTick / SSXApp->TimerHz;
         mRaceInProgress = true;
@@ -1132,16 +1132,16 @@ INCLUDE_ASM("network/gamecomm", gameExit__9cGameComm);
 #ifdef SKIP_ASM
 void cGameComm::gameExit()
 {
-    if (!D_004A3328) {
+    if (!BuddyMan::mBuddyMan) {
         BuddyMan::func_00260F80();
     }
-    if (!D_004A3328->func_00261460()) {
-        D_004A3328->func_002613C8();
+    if (!BuddyMan::mBuddyMan->func_00261460()) {
+        BuddyMan::mBuddyMan->func_002613C8();
     }
-    if (!D_004A3328) {
-        D_004A3028->func_0025B800();
+    if (!BuddyMan::mBuddyMan) {
+        LobbyMan::mLobbyMan->func_0025B800();
     }
-    BuddyMan* buddy = D_004A3328;
+    BuddyMan* buddy = BuddyMan::mBuddyMan;
     if (buddy) {
         buddy->func_00262768(1, 0, 0, 0, 0);
     }

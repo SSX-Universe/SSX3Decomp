@@ -1276,7 +1276,7 @@ int cFEStateBraggingRights::func_001A8E40(int event, void* data)
         func_001AB288(event);
         break;
     case 0x10C:
-        if (D_004A3028->func_0025DA90()) {
+        if (LobbyMan::mLobbyMan->func_0025DA90()) {
             func_001A8A40(new ("cFEStateChatRoom", 0, 0) cFEStateChatRoom(getEngine()));
         } else {
             func_001A8A40(new ("cFEStateOnlineMainMenu", 0, 0) cFEStateOnlineMainMenu(getEngine()));

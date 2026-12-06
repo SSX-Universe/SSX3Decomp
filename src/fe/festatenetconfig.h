@@ -305,7 +305,7 @@ public:
     void func_001B70A8();
     void func_001B70D0(int arg);
     void func_001B7778();
-    // Steps that move on according to the memory card request's state (D_004A33D0->State).
+    // Steps that move on according to the memory card request's state (SharedLoginMan->State).
     void func_001B77A8();
     void func_001B77C8();
     void func_001B7820();

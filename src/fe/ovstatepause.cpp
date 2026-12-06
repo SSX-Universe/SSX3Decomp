@@ -901,7 +901,7 @@ void cOVState_PAUSE_ONLINE_ERROR::onCreateScreen()
         setContinueOptionVisible(false);
     }
     if (cGameComm::instance) {
-        cGameComm::instance->func_002583A8(D_004A3028->Unknown04, 3);
+        cGameComm::instance->func_002583A8(LobbyMan::mLobbyMan->Unknown04, 3);
         miStartPingTick = TheAppMan->TimerTick;
         enableCancelButton(false);
         cUIText* info = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("TextInfo")));

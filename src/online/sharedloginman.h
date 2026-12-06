@@ -7,10 +7,10 @@
 #include "sharedlogin.h"
 
 // Library routines (still asm); no confirmed names.
-struct tUnknownLoginState;
+struct cSharedLoginMan;
 class cPS2MemCard;
 
-extern tUnknownLoginState* D_004A33D0; // the object func_00265880 allocates
+extern cSharedLoginMan* SharedLoginMan; // the object func_00265880 allocates
 extern int D_004A33D4; // the state the callbacks below leave for the manager
 extern cPS2MemCard* D_004A33D8; // the memory card the functions below drive
 extern int D_004A33DC; // its device
@@ -28,10 +28,11 @@ extern tUnknownLoginConfig D_004A5B48;
 extern char D_00536760[]; // the request's work buffer; also the first of two 0x11-byte strings
 extern char D_00536771[];
 
-// The 8-byte object func_00265880 allocates; no source name. Its states have no confirmed meanings.
-struct tUnknownLoginState {
-    tUnknownLoginState();
-    ~tUnknownLoginState();
+// The 8-byte object func_00265880 allocates. Named from its allocation tag "cSharedLoginMan"; the instance's name
+// is from the July 17 prototype's assert "!SharedLoginMan" (online/sharedloginman.cpp). Its states have no confirmed meanings.
+struct cSharedLoginMan {
+    cSharedLoginMan();
+    ~cSharedLoginMan();
     // Unnamed (see docs/unnamed_symbols.md): set up and shut down.
     void func_00265950();
     void func_002659C0();
@@ -50,15 +51,15 @@ struct tUnknownLoginState {
     /* 0x4 */ int Unknown4;
 };
 
-void func_00265880(); // unnamed; allocates D_004A33D0
-void func_00265D08(tUnknownLoginState* login); // unnamed; ignores its argument
-int func_00265A38(tUnknownLoginState* login); // unnamed; ignores its argument
-void func_00265A68(tUnknownLoginState* login); // unnamed
-void func_002659E8(tUnknownLoginState* login); // unnamed; ignores its argument
-bool func_00265D38(tUnknownLoginState* login); // unnamed; ignores its argument
+void func_00265880(); // unnamed; allocates SharedLoginMan
+void func_00265D08(cSharedLoginMan* login); // unnamed; ignores its argument
+int func_00265A38(cSharedLoginMan* login); // unnamed; ignores its argument
+void func_00265A68(cSharedLoginMan* login); // unnamed
+void func_002659E8(cSharedLoginMan* login); // unnamed; ignores its argument
+bool func_00265D38(cSharedLoginMan* login); // unnamed; ignores its argument
 void func_002658B8(); // unnamed
-int func_00265CB0(tUnknownLoginState* login); // unnamed
-bool func_00265D68(tUnknownLoginState* login); // unnamed; ignores its argument
+int func_00265CB0(cSharedLoginMan* login); // unnamed
+bool func_00265D68(cSharedLoginMan* login); // unnamed; ignores its argument
 void func_00265768(int handle, int code); // unnamed
 void func_00265F18(const char* string);
 void func_00265F68(const char* string);

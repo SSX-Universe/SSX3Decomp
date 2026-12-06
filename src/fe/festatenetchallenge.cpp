@@ -112,7 +112,7 @@ void func_001AAD50(cUIScreen* screen, int unknown, int quality);
 // Scrolls the chat window after a line is added (declared with int arguments; the callers pass unsigned shorts).
 void func_001A83D8(cUITextScroll* scroll, int width, int numLines, int oldLineSize, int oldSelected, int oldOffset,
                    int first, int step);
-int func_00265CB0(tUnknownLoginState* login);
+int func_00265CB0(cSharedLoginMan* login);
 void func_001AFA60(cUIScreen* screen, void* data);
 void func_001AF930(cUIScreen* screen); // blanks the other player's details
 void func_00256088();
@@ -153,7 +153,7 @@ void cFEStateChallengePopup::onCreateScreen()
         newRace->submit();
         func_001AF728(newRace, mpScreen);
         func_001AF688();
-        D_004A3028->func_0025E6D0(D_004A3028->Unknown98);
+        LobbyMan::mLobbyMan->func_0025E6D0(LobbyMan::mLobbyMan->Unknown98);
         func_001AF930(mpScreen);
         if (!Unknown6D4) {
             static_cast<cUIMenu*>(mpScreen->getObjectByHashName(GetHashValue32("MenuChallenge")))->setSelectedByIndex(6);
@@ -161,7 +161,7 @@ void cFEStateChallengePopup::onCreateScreen()
             Unknown6D4 = 0;
         }
     }
-    if (!D_004A3028->Unknown00) {
+    if (!LobbyMan::mLobbyMan->Unknown00) {
         func_001A9930();
     }
 }
@@ -245,7 +245,7 @@ void cFEStateChallengePopup::onWidgetCreate(cUIThing* widget)
     if (widget->getHashName() == GetHashValue32("TextTitle")) {
         widget->setVisible(true);
     } else if (widget->getHashName() == GetHashValue32("TextPlayerName")) {
-        static_cast<cUIText*>(widget)->setAsciiString(D_004A3028->Unknown98);
+        static_cast<cUIText*>(widget)->setAsciiString(LobbyMan::mLobbyMan->Unknown98);
         widget->setVisible(true);
     } else if (widget->getHashName() == GetHashValue32("TextSelectPeakEvent")) {
         widget->setVisible(true);
@@ -422,19 +422,19 @@ void cFEStateChallengePopup::onWidgetEvent(cUIThing* widget, unsigned int event)
                         newRace->setNumberAI(reinterpret_cast<int>(Unknown6E0->getCurrentEntryData()));
                         newRace->submit();
                     }
-                    D_004A3028->func_0025F4C0(D_004A3028->Unknown98, mCurrentCtrl);
+                    LobbyMan::mLobbyMan->func_0025F4C0(LobbyMan::mLobbyMan->Unknown98, mCurrentCtrl);
                 }
                 break;
             case 10:
                 if (Unknown6D0) {
-                    D_004A3028->func_0025F628(0, 1);
+                    LobbyMan::mLobbyMan->func_0025F628(0, 1);
                 }
                 mpEngine->getStateStack()->popToFloor();
                 break;
             }
             break;
         case 6:
-            D_004A3028->func_0025F628(0, Unknown6D0);
+            LobbyMan::mLobbyMan->func_0025F628(0, Unknown6D0);
             mpEngine->getStateStack()->popToFloor();
             break;
         case 9:
@@ -479,16 +479,16 @@ INCLUDE_ASM("fe/festatenetchallenge", updateSkip__22cFEStateChallengePopup);
 #ifdef SKIP_ASM
 void cFEStateChallengePopup::updateSkip()
 {
-    if (!D_004A3328) {
+    if (!BuddyMan::mBuddyMan) {
         BuddyMan::func_00260F80();
     }
-    if (!D_004A3328->func_00261460()) {
-        D_004A3328->func_002613C8();
+    if (!BuddyMan::mBuddyMan->func_00261460()) {
+        BuddyMan::mBuddyMan->func_002613C8();
     }
-    if (!D_004A3328) {
-        D_004A3028->func_0025B800();
+    if (!BuddyMan::mBuddyMan) {
+        LobbyMan::mLobbyMan->func_0025B800();
     }
-    D_004A3328->func_00262768(1, 7, D_004A3028->Unknown98, 0, 0);
+    BuddyMan::mBuddyMan->func_00262768(1, 7, LobbyMan::mLobbyMan->Unknown98, 0, 0);
 }
 #endif
 
@@ -723,7 +723,7 @@ void cFEStateChallengePopup::func_001AF568()
         mpScreen->getObjectByHashName(GetHashValue32("staticTextSetchallenge")));
     if (title) {
         unsigned short message[0x200];
-        const char* player = D_004A3028->Unknown98;
+        const char* player = LobbyMan::mLobbyMan->Unknown98;
         sprintf(message, SSXApp->FELocale->getString("kT_240WaitingChallenge"), player);
         title->setUnicodeString(message);
         mpScreen->getObjectByHashName(GetHashValue32("TextSubmit"))->setStatic(true);
@@ -832,11 +832,11 @@ INCLUDE_ASM("fe/festatenetchallenge", func_001AFA60__FP9cUIScreenPv);
 #ifdef SKIP_ASM
 void func_001AFA60(cUIScreen* screen, void* data)
 {
-    cBXString player(D_004A3028->Unknown98);
+    cBXString player(LobbyMan::mLobbyMan->Unknown98);
     tUnknownPlayerReply* reply = static_cast<tUnknownPlayerReply*>(data);
     tUnknownPlayerStats& stats = reply->Stats;
-    D_004A3028->UnknownCC = reply->Stats;
-    D_004A3028->func_0025DD08(player, reply->Unknown14);
+    LobbyMan::mLobbyMan->UnknownCC = reply->Stats;
+    LobbyMan::mLobbyMan->func_0025DD08(player, reply->Unknown14);
     cUIText* text = static_cast<cUIText*>(screen->getObjectByHashName(GetHashValue32("TextPlayerName")));
     if (text) {
         text->setAsciiString(player);
@@ -912,10 +912,10 @@ void cFEStateChallengeReceivedPopup::onCreateScreen()
     if (mpScreen) {
         mpScreen->playFrame(0, static_cast<cUIThread::tType>(0));
         cChallenger* challenge = BuddyMan::func_unknownInstance()->func_00263270(mName);
-        D_004A3028->Unknown98 = mName;
-        D_004A3028->UnknownCC = challenge->Stats;
+        LobbyMan::mLobbyMan->Unknown98 = mName;
+        LobbyMan::mLobbyMan->UnknownCC = challenge->Stats;
         if (challenge) {
-            D_004A3028->Unknown8C = static_cast<const char*>(challenge->Unknown04);
+            LobbyMan::mLobbyMan->Unknown8C = static_cast<const char*>(challenge->Unknown04);
             MEM_fill(&cBERules::mRules, 0, sizeof(cBERules::mRules));
             cBERules::mRules.MyRules.UnknownBit6 = challenge->Unknown18;
             cBERules::mRules.MyRules.UnknownBit7 = challenge->Unknown24;
@@ -932,7 +932,7 @@ void cFEStateChallengeReceivedPopup::onCreateScreen()
             network->networkOpt.bIsRankedGame = challenge->Ranked;
             network->submit();
             func_001B0850(newRace, mpScreen);
-            D_004A3028->func_0025E6D0(D_004A3028->Unknown98);
+            LobbyMan::mLobbyMan->func_0025E6D0(LobbyMan::mLobbyMan->Unknown98);
             func_001AF930(mpScreen);
         }
     }
@@ -943,16 +943,16 @@ INCLUDE_ASM("fe/festatenetchallenge", updateSkip__30cFEStateChallengeReceivedPop
 #ifdef SKIP_ASM
 void cFEStateChallengeReceivedPopup::updateSkip()
 {
-    if (!D_004A3328) {
+    if (!BuddyMan::mBuddyMan) {
         BuddyMan::func_00260F80();
     }
-    if (!D_004A3328->func_00261460()) {
-        D_004A3328->func_002613C8();
+    if (!BuddyMan::mBuddyMan->func_00261460()) {
+        BuddyMan::mBuddyMan->func_002613C8();
     }
-    if (!D_004A3328) {
-        D_004A3028->func_0025B800();
+    if (!BuddyMan::mBuddyMan) {
+        LobbyMan::mLobbyMan->func_0025B800();
     }
-    D_004A3328->func_00262768(1, 8, mName, 0, 0);
+    BuddyMan::mBuddyMan->func_00262768(1, 8, mName, 0, 0);
 }
 #endif
 
@@ -978,7 +978,7 @@ void cFEStateChallengeReceivedPopup::onWidgetCreate(cUIThing* widget)
         widget->setMiscData(12);
         widget->setVisible(true);
     } else if (widget->getHashName() == GetHashValue32("TextPlayerName")) {
-        static_cast<cUIText*>(widget)->setAsciiString(D_004A3028->Unknown98);
+        static_cast<cUIText*>(widget)->setAsciiString(LobbyMan::mLobbyMan->Unknown98);
         widget->setVisible(true);
     } else if (widget->getHashName() == GetHashValue32("TextSelectPeakEvent")) {
         widget->setMiscData(7);
@@ -1051,7 +1051,7 @@ void cFEStateChallengeReceivedPopup::onWidgetEvent(cUIThing* widget, unsigned in
             case 0xB:
                 if (Unknown6D4 == 0) {
                     func_001B0C08();
-                    D_004A3028->func_0025FB58(D_004A3028->Unknown98, mCurrentCtrl);
+                    LobbyMan::mLobbyMan->func_0025FB58(LobbyMan::mLobbyMan->Unknown98, mCurrentCtrl);
                 }
                 break;
             case 0xC:
@@ -1180,16 +1180,16 @@ int cFEStateChallengeReceivedPopup::func_001A8E40(int event, void* data)
 {
     switch (event) {
     case 0xEF:
-        if (!D_004A3328) {
+        if (!BuddyMan::mBuddyMan) {
             BuddyMan::func_00260F80();
         }
-        if (!D_004A3328->func_00261460()) {
-            D_004A3328->func_002613C8();
+        if (!BuddyMan::mBuddyMan->func_00261460()) {
+            BuddyMan::mBuddyMan->func_002613C8();
         }
-        if (!D_004A3328) {
-            D_004A3028->func_0025B800();
+        if (!BuddyMan::mBuddyMan) {
+            LobbyMan::mLobbyMan->func_0025B800();
         }
-        D_004A3328->func_00263018(mName);
+        BuddyMan::mBuddyMan->func_00263018(mName);
         break;
     case 0x110:
         func_001AB108();
@@ -1364,29 +1364,29 @@ void cFEStateChallengeReceivedPopup::func_001B0E10()
 {
     func_001B0C08();
     if (Unknown6D4) {
-        D_004A3028->func_0025F740(0);
-        if (!D_004A3328) {
+        LobbyMan::mLobbyMan->func_0025F740(0);
+        if (!BuddyMan::mBuddyMan) {
             BuddyMan::func_00260F80();
         }
-        if (!D_004A3328->func_00261460()) {
-            D_004A3328->func_002613C8();
+        if (!BuddyMan::mBuddyMan->func_00261460()) {
+            BuddyMan::mBuddyMan->func_002613C8();
         }
-        if (!D_004A3328) {
-            D_004A3028->func_0025B800();
+        if (!BuddyMan::mBuddyMan) {
+            LobbyMan::mLobbyMan->func_0025B800();
         }
-        D_004A3328->func_00263018(D_004A3028->Unknown98);
+        BuddyMan::mBuddyMan->func_00263018(LobbyMan::mLobbyMan->Unknown98);
         func_00263BA8(func_002591D0(), 2);
     } else {
-        if (!D_004A3328) {
+        if (!BuddyMan::mBuddyMan) {
             BuddyMan::func_00260F80();
         }
-        if (!D_004A3328->func_00261460()) {
-            D_004A3328->func_002613C8();
+        if (!BuddyMan::mBuddyMan->func_00261460()) {
+            BuddyMan::mBuddyMan->func_002613C8();
         }
-        if (!D_004A3328) {
-            D_004A3028->func_0025B800();
+        if (!BuddyMan::mBuddyMan) {
+            LobbyMan::mLobbyMan->func_0025B800();
         }
-        D_004A3328->func_00263018(D_004A3028->Unknown98);
+        BuddyMan::mBuddyMan->func_00263018(LobbyMan::mLobbyMan->Unknown98);
     }
     mpParentState->onPopupEvent(this, 0x14);
 }
@@ -1624,7 +1624,7 @@ int cFEStateOnlineCharacterSelect::func_001A8E40(int event, void* data)
         func_001A8A40(new ("cFEStateBraggingRights", 0, 0) cFEStateBraggingRights(mpEngine));
         break;
     case 0x10C:
-        if (D_004A3028->func_0025DA90() && D_004A4E88 == 0) {
+        if (LobbyMan::mLobbyMan->func_0025DA90() && D_004A4E88 == 0) {
             func_001A8A40(new ("cFEStateChatRoom", 0, 0) cFEStateChatRoom(mpEngine));
         } else {
             func_001A8A40(new ("cFEStateOnlineMainMenu", 0, 0) cFEStateOnlineMainMenu(mpEngine));
@@ -1662,18 +1662,18 @@ void cFEStateOnlineCharacterSelect::func_001B1808()
     if (mpScreen) {
         cUIText* text = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("TextPlayerName")));
         if (text) {
-            text->setAsciiString(D_004A3028->Unknown80);
+            text->setAsciiString(LobbyMan::mLobbyMan->Unknown80);
             text->setVisible(true);
         }
         text = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("TextChallengerName")));
         if (text) {
-            text->setAsciiString(D_004A3028->Unknown98);
+            text->setAsciiString(LobbyMan::mLobbyMan->Unknown98);
             text->setVisible(true);
         }
         unsigned short rank[0x80];
         text = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("TextPlayerRank")));
         if (text) {
-            LobbyMan* lobby = D_004A3028;
+            LobbyMan* lobby = LobbyMan::mLobbyMan;
             unsigned short* label = SSXApp->FELocale->getString("kT_OVRCMNRanking");
             usprintf(rank, D_004A1A88, label, lobby->UnknownB8.Rank);
             text->setUnicodeString(rank);
@@ -1681,7 +1681,7 @@ void cFEStateOnlineCharacterSelect::func_001B1808()
         }
         text = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("TextChallengerRank")));
         if (text) {
-            LobbyMan* lobby = D_004A3028;
+            LobbyMan* lobby = LobbyMan::mLobbyMan;
             unsigned short* label = SSXApp->FELocale->getString("kT_OVRCMNRanking");
             usprintf(rank, D_004A1A88, label, lobby->UnknownCC.Rank);
             text->setUnicodeString(rank);
@@ -1844,7 +1844,7 @@ cFEStateChatRoom::cFEStateChatRoom(cUIEngine* engine)
     tARGB colour;
     colour.set(1.0f, 1.0f, 1.0f, 1.0f);
     Unknown72C = colour;
-    strcpy(Unknown70C, D_004A3028->Unknown80);
+    strcpy(Unknown70C, LobbyMan::mLobbyMan->Unknown80);
 }
 #endif
 
@@ -1864,7 +1864,7 @@ void cFEStateChatRoom::onCreateScreen()
     if (mpScreen) {
         mpScreen->playFrame(0, cUIThread::kTHREAD_PRIMARY);
         func_001B2378(1);
-        func_001B3978(D_004A3028->Unknown80);
+        func_001B3978(LobbyMan::mLobbyMan->Unknown80);
         Unknown6F0->mAttrTextScroll.mMode = 1;
         Unknown6F0->setInputMap(1);
         Unknown6F0->mSelectedColour = Unknown72C;
@@ -1893,17 +1893,17 @@ INCLUDE_ASM("fe/festatenetchallenge", updateSkip__16cFEStateChatRoom);
 #ifdef SKIP_ASM
 void cFEStateChatRoom::updateSkip()
 {
-    if (!D_004A3328) {
+    if (!BuddyMan::mBuddyMan) {
         BuddyMan::func_00260F80();
     }
-    if (!D_004A3328->func_00261460()) {
-        D_004A3328->func_002613C8();
+    if (!BuddyMan::mBuddyMan->func_00261460()) {
+        BuddyMan::mBuddyMan->func_002613C8();
     }
-    if (!D_004A3328) {
-        D_004A3028->func_0025B800();
+    if (!BuddyMan::mBuddyMan) {
+        LobbyMan::mLobbyMan->func_0025B800();
     }
-    BuddyMan* buddy = D_004A3328;
-    buddy->func_00262768(1, 3, D_004A3028->func_0025DA90(), 0, 0);
+    BuddyMan* buddy = BuddyMan::mBuddyMan;
+    buddy->func_00262768(1, 3, LobbyMan::mLobbyMan->func_0025DA90(), 0, 0);
 }
 #endif
 
@@ -1924,7 +1924,7 @@ INCLUDE_ASM("fe/festatenetchallenge", func_001B2378__16cFEStateChatRoomi);
 void cFEStateChatRoom::func_001B2378(int arg)
 {
     if (mpScreen) {
-        int count = D_004A3028->func_0025F1B0();
+        int count = LobbyMan::mLobbyMan->func_0025F1B0();
         func_001B3D20(-1, false);
         cUIMenu* menu = static_cast<cUIMenu*>(mpScreen->getObjectByHashName(GetHashValue32("PlayerListMenu")));
         if (menu->mScrollItemNum != count) {
@@ -1943,11 +1943,11 @@ void cFEStateChatRoom::func_001B2378(int arg)
             tARGB colour;
             item->setColour((colour.set(1.0f, 0.0f, 0.0f, 0.0f), colour));
             if (index < count) {
-                player = D_004A3028->func_0025F1E0(index, &flag);
+                player = LobbyMan::mLobbyMan->func_0025F1E0(index, &flag);
                 if (flag) {
                     unsigned short title[0x80];
-                    func_001B25E0(D_004A3028->func_0025DA90(), title);
-                    if (!D_004A3028->func_0025DA90()) {
+                    func_001B25E0(LobbyMan::mLobbyMan->func_0025DA90(), title);
+                    if (!LobbyMan::mLobbyMan->func_0025DA90()) {
                         func_001A8A40(new ("cFEStateLobbyMenu", 0, 0) cFEStateLobbyMenu(mpEngine));
                     }
                     static_cast<cUIText*>(Unknown6E8)->setUnicodeString(title);
@@ -2061,7 +2061,7 @@ void cFEStateChatRoom::onWidgetCreate(cUIThing* widget)
     } else if (hashName == GetHashValue32("PlayerListMenu")) {
         widget->mAttr.mWrap = 1;
         widget->setFocus(true);
-        int count = D_004A3028->func_0025F1B0();
+        int count = LobbyMan::mLobbyMan->func_0025F1B0();
         if (count <= 0) {
             static_cast<cUIMenu*>(widget)->setScrollableMenu(6);
         } else {
@@ -2194,8 +2194,8 @@ void cFEStateChatRoom::onWidgetEvent(cUIThing* widget, unsigned int event)
     switch (event) {
     case 5: {
         int index = widget->getMiscData();
-        if (!D_004A3028->func_0025F248(index)) {
-            func_001A9890(D_004A3028->func_0025F1E0(index, 0));
+        if (!LobbyMan::mLobbyMan->func_0025F248(index)) {
+            func_001A9890(LobbyMan::mLobbyMan->func_0025F1E0(index, 0));
             func_001AB370(func_001A98B0(), 1);
         }
         break;
@@ -2234,7 +2234,7 @@ void cFEStateChatRoom::onWidgetEvent(cUIThing* widget, unsigned int event)
         popup->info.setReceivePrevCommand(false);
         func_001A9BC0(popup);
         int room = -1;
-        D_004A3028->func_0025D800(room, 0);
+        LobbyMan::mLobbyMan->func_0025D800(room, 0);
         break;
     }
     case 8:
@@ -2258,19 +2258,19 @@ void cFEStateChatRoom::func_001B33D8()
 {
     switch (Unknown69C->miMiscData) {
     case 4:
-        D_004A3028->func_0025AAE0(static_cast<cKeyboardPopup*>(Unknown69C)->mszEditString);
+        LobbyMan::mLobbyMan->func_0025AAE0(static_cast<cKeyboardPopup*>(Unknown69C)->mszEditString);
         break;
     case 2: {
-        if (!D_004A3328) {
+        if (!BuddyMan::mBuddyMan) {
             BuddyMan::func_00260F80();
         }
-        if (!D_004A3328->func_00261460()) {
-            D_004A3328->func_002613C8();
+        if (!BuddyMan::mBuddyMan->func_00261460()) {
+            BuddyMan::mBuddyMan->func_002613C8();
         }
-        if (!D_004A3328) {
-            D_004A3028->func_0025B800();
+        if (!BuddyMan::mBuddyMan) {
+            LobbyMan::mLobbyMan->func_0025B800();
         }
-        BuddyMan* buddy = D_004A3328;
+        BuddyMan* buddy = BuddyMan::mBuddyMan;
         buddy->func_00262690(func_001A98B0(), static_cast<cKeyboardPopup*>(Unknown69C)->mszEditString);
         break;
     }
@@ -2291,7 +2291,7 @@ bool cFEStateChatRoom::onGainTransition(bool gain)
                 menus[i]->setFocus(true);
             }
         }
-        func_001B3978(D_004A3028->Unknown80);
+        func_001B3978(LobbyMan::mLobbyMan->Unknown80);
     }
     return false;
 }
@@ -2359,7 +2359,7 @@ void cFEStateChatRoom::func_001B35B0(cUIState* state, unsigned int event)
     }
     case 0x13: {
         Unknown6C4 = 0;
-        LobbyMan* lobby = D_004A3028;
+        LobbyMan* lobby = LobbyMan::mLobbyMan;
         lobby->func_0025DF00(func_001A98B0());
         cScreenPopup* popup = createPopup();
         popup->info.setPopupType(0);
@@ -2446,9 +2446,9 @@ void cFEStateChatRoom::func_001B3978(const char* name)
 {
     if (mpScreen) {
         int selected = -1;
-        int count = D_004A3028->func_0025F1B0();
+        int count = LobbyMan::mLobbyMan->func_0025F1B0();
         for (int i = 0; i < count; i++) {
-            if (strcmp(D_004A3028->func_0025F1E0(i, 0), name) == 0) {
+            if (strcmp(LobbyMan::mLobbyMan->func_0025F1E0(i, 0), name) == 0) {
                 selected = i;
                 break;
             }
@@ -2478,7 +2478,7 @@ int cFEStateChatRoom::func_001A8E40(int event, void* data)
         break;
     }
     case 0xDC:
-        if (!D_004A3028->func_0025DA90()) {
+        if (!LobbyMan::mLobbyMan->func_0025DA90()) {
             func_001A8A40(new ("cFEStateLobbyMenu", 0, 0) cFEStateLobbyMenu(mpEngine));
         } else {
             func_001B2378(1);
@@ -2525,19 +2525,19 @@ INCLUDE_ASM("fe/festatenetchallenge", func_001B3BF0__16cFEStateChatRoom);
 #ifdef SKIP_ASM
 void cFEStateChatRoom::func_001B3BF0()
 {
-    int numPlayers = D_004A3028->func_0025F1B0();
+    int numPlayers = LobbyMan::mLobbyMan->func_0025F1B0();
     for (int i = 0; i < 6; i++) {
         char name[0x20];
         int player = Unknown704[0] + i;
         sprintf(name, "PlayerListItem%02d", i);
         if (player < numPlayers) {
-            int hidden = D_004A3028->func_0025F248(player);
+            int hidden = LobbyMan::mLobbyMan->func_0025F248(player);
             Unknown6D0[i]->setVisible(true);
             if (hidden) {
                 Unknown6D0[i]->setVisible(false);
             } else {
                 tUnknownRoomPlayer info;
-                D_004A3028->func_0025F288(player, &info);
+                LobbyMan::mLobbyMan->func_0025F288(player, &info);
                 func_001AAD50(mpScreen, i, info.Unknown10);
             }
         } else {
@@ -2555,7 +2555,7 @@ void cFEStateChatRoom::func_001B3D20(int item, bool unknown)
         char name[0x20];
         sprintf(name, "PlayerListItem%02d", item);
         cUIThing* entry = mpScreen->getObjectByHashName(GetHashValue32(name));
-        Unknown6EC->setValues(Unknown704[0], 6, D_004A3028->func_0025F1B0());
+        Unknown6EC->setValues(Unknown704[0], 6, LobbyMan::mLobbyMan->func_0025F1B0());
         if (entry || item < 0 || item >= 6) {
             for (int i = 0; i < 6; i++) {
                 sprintf(name, "PlayerListItem%02d", i);

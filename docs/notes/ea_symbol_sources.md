@@ -152,3 +152,22 @@ Burnout 3's `lobbyapi.o` matches the run 0x3E76A8-0x3EAE68 (between protoping an
 `ListFindByName`, `RequestCB`, `CancelCB`, `Ping` (ProtoPingRequestServer), `Debug`, `RoomDefault`,
 `RoomEntry`, `Update`. Twelve are still unnamed (docs/unnamed_symbols.md): the 2003 copy's function set differs
 from Burnout 3's around the callbacks and the list lookups.
+
+## July 17 assert names for the online managers (2026-12-07)
+
+The July 17 prototype's assert strings around `d:/ssx/code/source/online/lobbyman.cpp`, `setupman.cpp` and
+`sharedloginman.cpp` (file offsets 0x3AEC98-0x3AF9C8 of `disc_july17/SLUS_207.72`) give these names:
+
+- Applied: the instances `LobbyMan::mLobbyMan` (was D_004A3028), `BuddyMan::mBuddyMan` (D_004A3328) and
+  `SharedLoginMan` (D_004A33D0), from "!mLobbyMan", "!mBuddyMan" and "!SharedLoginMan"; the class
+  `cSharedLoginMan` (was tUnknownLoginState; retail's allocation tag); the unit `online/setupman`
+  (0x264030-0x265880, from the "cSetupMan" allocation in its first function to sharedloginman).
+- Not applied yet: `cSetupMan::mSetupMan` (D_004A33CC, still an int in the fe files) and its member functions;
+  LobbyMan's `state` member (our Unknown00) and its values, named in asserts as awaiting_game,
+  awaiting_quickmatch, requesting_quickmatch, ready, creating_account, editing_account, requesting_lost_account,
+  requesting_lost_password, authenticating, selecting_persona, creating_persona, deleting_persona,
+  selecting_room, creating_room, reporting_abuse, retrieving_news, retrieving_rank_list, finding_player (each
+  value has to be mapped through the function that asserts it); `disconnected`, `numpersonas`, `max_personas`,
+  `getnumrooms()`, `idx`, `NewsChannel`, `kConfigNews`, `nNewsChannels`; BuddyMan's `state` (idle, connecting).
+  No assert names a file between lobbyman.cpp and setupman.cpp, so BuddyMan and the connection managers are
+  taken to be in lobbyman.cpp.

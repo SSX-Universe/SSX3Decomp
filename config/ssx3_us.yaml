@@ -1722,6 +1722,7 @@ segments:
       - [0x157bd8, cpp, _Unknown/func_00256BD8]  # needs to be sorted
       - [0x157bf8, cpp, network/gamecomm]
       - [0x15a098, cpp, online/lobbyman]
+      - [0x165030, cpp, online/setupman]
       - [0x166880, cpp, online/sharedloginman]
       - [0x167788, cpp, online/usbkeyboard]
       - [0x1678e8, cpp, _Unknown/func_002668E8]  # needs to be sorted
@@ -5106,6 +5107,7 @@ segments:
       - [0x381410, .rodata, online/dnasman]
       - [0x381448, rodata]
       - [0x381610, .rodata, online/lobbyman]
+      - [0x381f08, .rodata, online/setupman]
       - [0x381f30, .rodata, online/sharedloginman]
       - [0x382090, .rodata, online/usbkeyboard]
       - [0x3820a0, .rodata, online/voipman]

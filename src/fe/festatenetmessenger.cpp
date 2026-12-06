@@ -334,7 +334,7 @@ void cFEStateNetMessenger::func_001A4810(const char* name)
         popup->info.setLayerOffset(3);
         func_001A9BC0(popup);
         Unknown6D4 = name;
-        D_004A3028->func_0025E6D0(name);
+        LobbyMan::mLobbyMan->func_0025E6D0(name);
     }
 }
 #endif
@@ -344,7 +344,7 @@ INCLUDE_ASM("fe/festatenetmessenger", func_001A4928__20cFEStateNetMessengerP8cUI
 void cFEStateNetMessenger::func_001A4928(cUIState* popup, unsigned int event)
 {
     if (event == 0xF) {
-        if (strcasecmp(D_004A3028->Unknown80, Unknown6D0) != 0) {
+        if (strcasecmp(LobbyMan::mLobbyMan->Unknown80, Unknown6D0) != 0) {
             func_001A9890(Unknown6D0);
             func_001AB370(func_001A98B0(), 0);
         }
@@ -1332,7 +1332,7 @@ INCLUDE_ASM("fe/festatenetmessenger", func_001A7ED8__24cFEStateReadMessagePopupP
 void cFEStateReadMessagePopup::func_001A7ED8(const char* text)
 {
     func_001A7DD8(new ("cPrivateMessage", 0x20000000, 0) cPrivateMessage(
-        D_004A3028->Unknown80, text, ""));
+        LobbyMan::mLobbyMan->Unknown80, text, ""));
 }
 #endif
 

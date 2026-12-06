@@ -45,6 +45,9 @@ struct tUnknownBuddy {
 // The buddy list (names from the July 17 prototype). Only the methods used by decompiled code are declared.
 class BuddyMan {
 public:
+    // The instance (the July 17 prototype asserts "!mBuddyMan" before creating it).
+    static BuddyMan* mBuddyMan;
+
     // Members found by their callers passing the instance or their own this (argument types provisional, from
     // the registers read).
     void func_00261530();
@@ -68,10 +71,10 @@ public:
           UnknownE0(0), UnknownE4(0), UnknownE8(0)
     {
     }
-    // Creates the instance (allocation tag "BuddyMan", 0xF0 bytes) and stores it in D_004A3328; the constructor is
+    // Creates the instance (allocation tag "BuddyMan", 0xF0 bytes) and stores it in BuddyMan::mBuddyMan; the constructor is
     // inline (unnamed).
     static void func_00260F80();
-    // Shuts down and deletes the instance (D_004A3328), then clears it (unnamed).
+    // Shuts down and deletes the instance (BuddyMan::mBuddyMan), then clears it (unnamed).
     static void func_00261008();
     // The instance, made and reconnected when needed (inline in retail; no name known).
     static BuddyMan* func_unknownInstance();
@@ -304,9 +307,9 @@ public:
     int func_0025F430(); // unnamed; nonzero once the lobby is in a room
     void func_0025FD50(int unknown, int unknown2, int unknown3, int unknown4, int unknown5);
     LobbyMan();
-    // Creates the instance (allocation tag "LobbyMan", 0x300 bytes) and stores it in D_004A3028 (unnamed).
+    // Creates the instance (allocation tag "LobbyMan", 0x300 bytes) and stores it in LobbyMan::mLobbyMan (unnamed).
     static void func_0025B650();
-    // Resets and deletes the instance (D_004A3028), then destroys cGameComm if it exists (unnamed).
+    // Resets and deletes the instance (LobbyMan::mLobbyMan), then destroys cGameComm if it exists (unnamed).
     static void func_0025B688();
     void func_0025B800(); // unnamed; resets the connection state
     void func_0025B9C8(tUnknownNetAccount* account); // unnamed; submits the account
@@ -392,6 +395,9 @@ public:
         }
     };
 
+    // The instance (the July 17 prototype asserts "!mLobbyMan" before creating it).
+    static LobbyMan* mLobbyMan;
+
     /* 0x00 */ int Unknown00;
     /* 0x04 */ unsigned int Unknown04; // server address (cOVState_PAUSE_ONLINE_ERROR::onCreateScreen pings it)
     /* 0x08 */ int Unknown08;
@@ -458,21 +464,19 @@ void func_00259288(char* record, int reclen, const char* name, const char* value
 int func_002634C0(void* ref, void* arg, void* reca, void* recb);
 
 // The lobby and buddy managers' instances (unnamed globals).
-extern LobbyMan* D_004A3028;
-extern BuddyMan* D_004A3328;
 
 inline BuddyMan* BuddyMan::func_unknownInstance()
 {
-    if (!D_004A3328) {
+    if (!BuddyMan::mBuddyMan) {
         BuddyMan::func_00260F80();
     }
-    if (!D_004A3328->func_00261460()) {
-        D_004A3328->func_002613C8();
+    if (!BuddyMan::mBuddyMan->func_00261460()) {
+        BuddyMan::mBuddyMan->func_002613C8();
     }
-    if (!D_004A3328) {
-        D_004A3028->func_0025B800();
+    if (!BuddyMan::mBuddyMan) {
+        LobbyMan::mLobbyMan->func_0025B800();
     }
-    return D_004A3328;
+    return BuddyMan::mBuddyMan;
 }
 
 #endif /* ONLINE_LOBBYMAN_H */

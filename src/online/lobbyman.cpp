@@ -552,7 +552,7 @@ INCLUDE_ASM("online/lobbyman", func_0025B650__8LobbyMan);
 #ifdef SKIP_ASM
 void LobbyMan::func_0025B650()
 {
-    D_004A3028 = new ("LobbyMan", 0x20000000, 0) LobbyMan;
+    LobbyMan::mLobbyMan = new ("LobbyMan", 0x20000000, 0) LobbyMan;
 }
 #endif
 
@@ -1151,14 +1151,14 @@ void LobbyMan::onRanklistRetrieved(LobbyApiMsgT* msg)
         mEvents.push_back(new ("NetEvent", 0x20000000, 0) online::NewsEvent(msg->Data));
     } else if (msg->Error == 'new0') {
         Unknown0C = 1;
-        if (!D_004A3328->func_00261460()) {
+        if (!BuddyMan::mBuddyMan->func_00261460()) {
             char server[256];
             char resource[256];
             TagFieldGetString(TagFieldFind(msg->Data, "BUDDYSERVERNAME"), server, 256, "");
             int port = TagFieldGetNumber(TagFieldFind(msg->Data, "BUDDYPORT"), 13505);
             TagFieldGetString(TagFieldFind(msg->Data, "BUDDYRESOURCE"), resource, 256, "SSX-PS2-2004");
-            D_004A3328->UnknownA4 = TagFieldGetNumber(TagFieldFind(msg->Data, "BUDDYMSGTIMEOUT"), 864000);
-            D_004A3328->func_00261248(server, port, Unknown80, Unknown4C, resource);
+            BuddyMan::mBuddyMan->UnknownA4 = TagFieldGetNumber(TagFieldFind(msg->Data, "BUDDYMSGTIMEOUT"), 864000);
+            BuddyMan::mBuddyMan->func_00261248(server, port, Unknown80, Unknown4C, resource);
         }
         mEvents.push_back(new ("NetEvent", 0x20000000, 0) online::Event(0x111));
     }
@@ -1736,7 +1736,7 @@ INCLUDE_ASM("online/lobbyman", func_00260F80__8BuddyMan);
 #ifdef SKIP_ASM
 void BuddyMan::func_00260F80()
 {
-    D_004A3328 = new ("BuddyMan", 0x20000000, 0) BuddyMan;
+    BuddyMan::mBuddyMan = new ("BuddyMan", 0x20000000, 0) BuddyMan;
 }
 #endif
 
@@ -1744,12 +1744,12 @@ INCLUDE_ASM("online/lobbyman", func_00261008__8BuddyMan);
 #ifdef SKIP_ASM
 void BuddyMan::func_00261008()
 {
-    if (D_004A3328) {
-        D_004A3328->func_00261058();
-        D_004A3328->func_00261070();
-        D_004A3328->func_00261408();
-        delete D_004A3328;
-        D_004A3328 = 0;
+    if (BuddyMan::mBuddyMan) {
+        BuddyMan::mBuddyMan->func_00261058();
+        BuddyMan::mBuddyMan->func_00261070();
+        BuddyMan::mBuddyMan->func_00261408();
+        delete BuddyMan::mBuddyMan;
+        BuddyMan::mBuddyMan = 0;
     }
 }
 #endif
@@ -1902,7 +1902,7 @@ void BuddyMan::func_00261530()
     if (UnknownC8) {
         while (mChallengers.begin() != mChallengers.end()) {
             const cChallenger* challenger = mChallengers.back();
-            D_004A3028->func_0025FC28(challenger->Unknown00);
+            LobbyMan::mLobbyMan->func_0025FC28(challenger->Unknown00);
             mChallengers.pop_back();
             delete challenger;
         }
@@ -1953,7 +1953,7 @@ void BuddyMan::onconnect(BuddyApiMsgT* msg)
             UnknownD8 = 0;
             UnknownE0 = 1;
         } else {
-            LobbyMan* lobby = D_004A3028;
+            LobbyMan* lobby = LobbyMan::mLobbyMan;
             lobby->mEvents.push_back(new ("NetEvent", 0x20000000, 0) online::Event(0x104));
             int code = msg->Code;
             UnknownDC = 1;
@@ -1973,10 +1973,10 @@ void BuddyMan::onrosterupdate(BuddyApiMsgT* msg)
         int type = 0x107;
         func_002610D0();
         UnknownE8 = 1;
-        LobbyMan* lobby = D_004A3028;
+        LobbyMan* lobby = LobbyMan::mLobbyMan;
         lobby->mEvents.push_back(new ("NetEvent", 0x20000000, 0) online::Event(type));
     } else {
-        LobbyMan* lobby = D_004A3028;
+        LobbyMan* lobby = LobbyMan::mLobbyMan;
         lobby->mEvents.push_back(new ("NetEvent", 0x20000000, 0) online::Event(0x106));
     }
 }
@@ -1986,7 +1986,7 @@ INCLUDE_ASM("online/lobbyman", onBuddyAdd__8BuddyManP12BuddyApiMsgT);
 #ifdef SKIP_ASM
 void BuddyMan::onBuddyAdd(BuddyApiMsgT* msg)
 {
-    LobbyMan* lobby = D_004A3028;
+    LobbyMan* lobby = LobbyMan::mLobbyMan;
     lobby->mEvents.push_back(new ("NetEvent", 0x20000000, 0) online::Event(0x10A));
 }
 #endif
@@ -1995,7 +1995,7 @@ INCLUDE_ASM("online/lobbyman", onBuddyDelete__8BuddyManP12BuddyApiMsgT);
 #ifdef SKIP_ASM
 void BuddyMan::onBuddyDelete(BuddyApiMsgT* msg)
 {
-    LobbyMan* lobby = D_004A3028;
+    LobbyMan* lobby = LobbyMan::mLobbyMan;
     lobby->mEvents.push_back(new ("NetEvent", 0x20000000, 0) online::Event(0x10B));
 }
 #endif
@@ -2048,7 +2048,7 @@ void BuddyMan::onReceiveMessage(BuddyApiMsgT* msg)
         if (func_00262A08(user) >= 31) {
             func_unknownDropMessageFrom(user);
         }
-        LobbyMan* lobby = D_004A3028;
+        LobbyMan* lobby = LobbyMan::mLobbyMan;
         int event = 0x109;
         lobby->mEvents.push_back(new ("NetEvent", 0x20000000, 0) online::Event(event));
     }
@@ -2073,7 +2073,7 @@ void BuddyMan::func_00261CD0(const char* sender, const char* text, const char* t
             }
             func_002620D8(sender, 2, &result, 0);
             int event = 0x108;
-            LobbyMan* lobby = D_004A3028;
+            LobbyMan* lobby = LobbyMan::mLobbyMan;
             lobby->mEvents.push_back(new ("NetEvent", 0x20000000, 0) online::Event(event));
         }
     }
@@ -2150,7 +2150,7 @@ INCLUDE_ASM("online/lobbyman", func_002620D8__8BuddyManPCciPiP13tUnknownBuddy);
 int BuddyMan::func_002620D8(const char* name, int kind, int* result, tUnknownBuddy* existing)
 {
     tUnknownBuddy record;
-    if (strcasecmp(D_004A3028->Unknown80, name) == 0) {
+    if (strcasecmp(LobbyMan::mLobbyMan->Unknown80, name) == 0) {
         *result = 3;
         return 0;
     }
@@ -2475,7 +2475,7 @@ void BuddyMan::func_00262AF0(const char* player, int value0, int value1, int val
                              bool flag5, int value6, bool flag7, const char* text, int value8, int value9,
                              int value10, int value11)
 {
-    if (strcasecmp(D_004A3028->Unknown80, player) == 0) {
+    if (strcasecmp(LobbyMan::mLobbyMan->Unknown80, player) == 0) {
         return;
     }
     while (func_00263128(player)) {
@@ -2494,7 +2494,7 @@ void BuddyMan::func_00262AF0(const char* player, int value0, int value1, int val
             }
             func_002620D8(player, 2, &result, 0);
             int event = 0x108;
-            LobbyMan* lobby = D_004A3028;
+            LobbyMan* lobby = LobbyMan::mLobbyMan;
             lobby->mEvents.push_back(new ("NetEvent", 0x20000000, 0) online::Event(event));
         }
     } else if (func_002623E0(index)) {
@@ -2515,7 +2515,7 @@ void BuddyMan::func_00262AF0(const char* player, int value0, int value1, int val
     challenger->Stats.Rank = value11;
     const cChallenger* entry = challenger;
     mChallengers.push_back(entry);
-    LobbyMan* lobby = D_004A3028;
+    LobbyMan* lobby = LobbyMan::mLobbyMan;
     lobby->mEvents.push_back(new ("NetEvent", 0x20000000, 0) online::Event(0xEC));
 }
 #endif
@@ -2553,7 +2553,7 @@ void BuddyMan::func_00262EC0(int index)
                 }
             }
             if (func_00263128(name)) {
-                D_004A3028->func_0025FC28(name);
+                LobbyMan::mLobbyMan->func_0025FC28(name);
                 int challenge = func_00262E20(name);
                 mChallengers.erase(mChallengers.begin() + challenge);
             }
@@ -2568,7 +2568,7 @@ void BuddyMan::func_00263018(const char* player)
 {
     int index = func_00262E20(player);
     if (index >= 0) {
-        D_004A3028->func_0025FC28(player);
+        LobbyMan::mLobbyMan->func_0025FC28(player);
         const cChallenger** it = mChallengers.begin() + index;
         const cChallenger* challenger = *it;
         mChallengers.erase(it);
@@ -2754,12 +2754,12 @@ INCLUDE_ASM("online/lobbyman", func_002636F0__15tUnknownConnMani);
 void tUnknownConnMan::func_002636F0(int error)
 {
     BuddyMan::func_unknownInstance()->func_00261408();
-    D_004A3028->func_0025B800();
+    LobbyMan::mLobbyMan->func_0025B800();
     bool idle = cCommSystem::mCommSystem->mNetConnState == 1;
     if (!idle) {
         cCommSystem::mCommSystem->netConnDisconnect();
         if (error) {
-            LobbyMan* lobby = D_004A3028;
+            LobbyMan* lobby = LobbyMan::mLobbyMan;
             lobby->mEvents.push_back(new ("NetErrorEvent", 0x20000000, 0) online::NetErrorEvent(error));
         }
         Unknown0 = 0;
@@ -2787,58 +2787,6 @@ INCLUDE_ASM("online/lobbyman", func_002639E0);
 INCLUDE_ASM("online/lobbyman", func_00263BA8__FPvi);
 
 INCLUDE_ASM("online/lobbyman", func_00263CF0__12cGameConnMan);
-
-INCLUDE_ASM("online/lobbyman", func_00264030);
-
-INCLUDE_ASM("online/lobbyman", func_00264098);
-
-INCLUDE_ASM("online/lobbyman", func_002640C0);
-
-INCLUDE_ASM("online/lobbyman", func_00264138);
-
-INCLUDE_ASM("online/lobbyman", func_002642B8);
-
-INCLUDE_ASM("online/lobbyman", func_00264960);
-
-INCLUDE_ASM("online/lobbyman", func_00264990);
-
-INCLUDE_ASM("online/lobbyman", func_002649B0);
-
-INCLUDE_ASM("online/lobbyman", func_00264A58);
-
-INCLUDE_ASM("online/lobbyman", func_00264B20);
-
-INCLUDE_ASM("online/lobbyman", func_00264BE8);
-
-INCLUDE_ASM("online/lobbyman", func_00264CB8);
-
-INCLUDE_ASM("online/lobbyman", func_00264CF0);
-
-INCLUDE_ASM("online/lobbyman", func_00264D80);
-
-INCLUDE_ASM("online/lobbyman", func_00264E50);
-
-INCLUDE_ASM("online/lobbyman", func_00264F88__FiPv);
-
-INCLUDE_ASM("online/lobbyman", func_00265018__FiPv);
-
-INCLUDE_ASM("online/lobbyman", func_00265140__Fi);
-
-INCLUDE_ASM("online/lobbyman", func_00265190);
-
-INCLUDE_ASM("online/lobbyman", func_00265290);
-
-INCLUDE_ASM("online/lobbyman", func_00265398);
-
-INCLUDE_ASM("online/lobbyman", func_00265458__FiUc);
-
-INCLUDE_ASM("online/lobbyman", func_00265568__Fiii);
-
-INCLUDE_ASM("online/lobbyman", func_00265688__Fi);
-
-INCLUDE_ASM("online/lobbyman", func_00265700__Fi);
-
-INCLUDE_ASM("online/lobbyman", func_00265768__Fii);
 
 INCLUDE_RODATA("online/lobbyman", D_00480610);
 
@@ -3065,8 +3013,4 @@ INCLUDE_RODATA("online/lobbyman", D_00480ED0);
 INCLUDE_RODATA("online/lobbyman", D_00480EE0);
 
 INCLUDE_RODATA("online/lobbyman", D_00480EF0);
-
-INCLUDE_RODATA("online/lobbyman", D_00480F08);
-
-INCLUDE_RODATA("online/lobbyman", D_00480F18);
 
