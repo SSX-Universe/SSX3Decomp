@@ -273,6 +273,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `scripter/videngine` | 9 | 0 | 0 | 9 |
 | `sound/asyncsys` | 9 | 0 | 0 | 9 |
 | `sound/audiointerface` | 9 | 0 | 0 | 9 |
+| `world/ps2chunkresolve` | 8 | 1 | 0 | 9 |
 | `ai/dangerman` | 8 | 0 | 0 | 8 |
 | `ai/focusbox` | 8 | 0 | 1 | 9 |
 | `ai/motion/handplantmotion` | 7 | 1 | 0 | 8 |
@@ -296,7 +297,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `scripter/scriptobj` | 8 | 0 | 0 | 8 |
 | `scripter/scsndmgr` | 8 | 0 | 0 | 8 |
 | `visualfx/cutscenetransitionman` | 8 | 0 | 0 | 8 |
-| `world/ps2chunkresolve` | 7 | 1 | 0 | 8 |
 | `world/wscriptcache` | 8 | 0 | 7 | 15 |
 | `wscript/wscriptmission` | 8 | 0 | 0 | 8 |
 | `ai/aigroup` | 7 | 0 | 0 | 7 |
@@ -1809,7 +1809,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_003A6548` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003A65A0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003A6618` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_003ABE40` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003B11E8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003B5470` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003C2438` | 1 | 0 | 0 | 1 |
@@ -21967,14 +21966,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 0 matching, 0 partial, 1 not started (1 total)
 
-### `_Unknown/func_003ABE40`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cPS2ChunkResolve::resolveModel(tModelRecord *)` | Matching | 98.21% | 224 |
-
 ### `_Unknown/func_003AD188`
 
 0 matching, 0 partial, 1 not started (1 total)
@@ -38488,7 +38479,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `world/ps2chunkresolve`
 
-7 matching, 1 partial, 0 not started (8 total)
+8 matching, 1 partial, 0 not started (9 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -38496,6 +38487,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cPS2ChunkResolve::func_003AC048(tMeshContextRecord *, tModelRecord *, int)` | Matching | 100.00% | 608 |
 | `cPS2ChunkResolve::func_003AC438(tInstanceRecord *, tModelRecord *, tUnknownDmaTag *)` | Matching | 100.00% | 208 |
 | `cPS2ChunkResolve::func_003AC508(tInstanceRecord *, tModelRecord *, tUnknownDmaTag *)` | Partial | 99.15% | 704 |
+| `cPS2ChunkResolve::resolveModel(tModelRecord *)` | Matching | 98.21% | 224 |
 | `cPS2ChunkResolve::func_003AC358(tInstanceRecord *)` | Matching | 98.21% | 224 |
 | `cPS2ChunkResolve::resolveInstance(tInstanceRecord *)` | Matching | 97.73% | 176 |
 | `cPS2ChunkResolve::func_003ABFC0(tMeshRecord *, tModelRecord *)` | Matching | 97.06% | 136 |

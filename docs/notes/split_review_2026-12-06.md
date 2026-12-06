@@ -27,6 +27,15 @@ Seven functions that lie directly against a unit and are called only from it (or
 main/gamerender (0x229F30, 0x229F80, 0x229F88), scripter/scriptobjevent (0x281000), intersect/aifwddiff
 (0x327C68), object/keyframeanim (cAnimFrame's constructor, 0x351330) and ui/uiicon (0x398A60).
 
+## Second pass
+
+- world/ps2chunkresolve now starts at 0x3ABE40 with cPS2ChunkResolve::resolveModel: the PSP has
+  cPspChunkResolve::resolveModel in world/pspchunkresolve.cpp, it is not linkonce in July 17, and it lies directly
+  against the unit.
+- cPS2MemCard::GetDir (both overloads, 0x2C4198 and 0x2C41D8) stay unplaced: they lie between util/bxmemcard and
+  util/bxps2memcard, both of which hold cPS2MemCard code, and neither the PSP nor July 17 says which file has them.
+- propose_splits.py finds nothing else.
+
 ## Left as they are
 
 - The two functions before cFEStateNetHelpPopup (0x1D9CA8, 0x1D9D18; they redraw a cScreenPopup) and the three
