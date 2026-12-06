@@ -572,6 +572,16 @@ extern tBEHighScore kHighScoresDefault[26][5];
 class cBEInterface;
 extern cBEInterface* D_004A11C8;
 
+// One peak race's goals (PSP name and layout). Size 0x14.
+struct tBEPeakDB {
+    /* 0x00 */ short eventID;
+    /* 0x02 */ short round; // 1 to 3
+    /* 0x04 */ unsigned short goal;      // getPeakGoal
+    /* 0x06 */ unsigned short timeLimit; // getPeakTimeLimit, in seconds
+    /* 0x08 */ unsigned short splitGoals[5];
+    /* 0x12 */ unsigned short prize; // in hundreds
+};
+
 class cBELibrary {
 public:
     cBELibrary();
@@ -598,6 +608,7 @@ public:
     static cBERaceDB raceDB;
     static cBEPlayerDB playerDB[];
     static tBELocationDB locationDB[kMAX_LOCATIONS];
+    static tBEPeakDB peakDB[18];
     static tBESectionDB sectionDB[50];
     static tBEMissionInfoDB missionInfo[88]; // 52 in the PSP build
     static tBEPictureDB pictureDB[22];

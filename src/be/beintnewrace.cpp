@@ -416,7 +416,7 @@ INCLUDE_ASM("be/beintnewrace", getPeakGoal__C19cBENewRaceInterface12eBEGameEvent
 int cBENewRaceInterface::getPeakGoal(eBEGameEvent gameEvent, int difficulty) const
 {
     difficulty += (gameEvent - 6) * 3;
-    return D_00440D18[difficulty].Goal;
+    return cBELibrary::peakDB[difficulty].goal;
 }
 #endif
 
@@ -425,7 +425,7 @@ INCLUDE_ASM("be/beintnewrace", getPeakTimeLimit__C19cBENewRaceInterface12eBEGame
 int cBENewRaceInterface::getPeakTimeLimit(eBEGameEvent gameEvent, int difficulty) const
 {
     difficulty += (gameEvent - 6) * 3;
-    return D_00440D18[difficulty].TimeLimit;
+    return cBELibrary::peakDB[difficulty].timeLimit;
 }
 #endif
 
@@ -434,7 +434,7 @@ INCLUDE_ASM("be/beintnewrace", func_00145630__19cBENewRaceInterfaceii);
 int cBENewRaceInterface::func_00145630(int gameEvent, int difficulty)
 {
     difficulty += (gameEvent - 6) * 3;
-    return D_00440D18[difficulty].SplitPoints[5] * 100;
+    return cBELibrary::peakDB[difficulty].prize * 100;
 }
 #endif
 
@@ -444,7 +444,7 @@ INCLUDE_ASM("be/beintnewrace", getPeakSplitTimePoints__C19cBENewRaceInterface12e
 int cBENewRaceInterface::getPeakSplitTimePoints(eBEGameEvent gameEvent, int difficulty, int split) const
 {
     difficulty += (gameEvent - 6) * 3;
-    return D_00440D18[difficulty].SplitPoints[split];
+    return cBELibrary::peakDB[difficulty].splitGoals[split];
 }
 #endif
 

@@ -9,15 +9,6 @@
 #include "be/beintplayer.h"
 #include "bx/bxstring.h"
 
-// The points of one peak race's splits (no source name). Size 0x14.
-struct tUnknownPeakSplitPoints {
-    /* 0x00 */ short Unknown00; // a location
-    /* 0x02 */ short Unknown02; // 1 to 3
-    /* 0x04 */ unsigned short Goal;      // getPeakGoal
-    /* 0x06 */ unsigned short TimeLimit; // getPeakTimeLimit, in seconds
-    /* 0x08 */ unsigned short SplitPoints[6];
-};
-
 // One heat's time limit at a location (no source name). Size 0x10.
 struct tUnknownHeatTimeLimit {
     /* 0x00 */ short Location;
@@ -33,7 +24,6 @@ extern tUnknownHeatTimeLimit D_00440B38[30];
 extern char D_0043E7D0[7][0x3C];
 
 // [peak race game event - 6][difficulty]
-extern tUnknownPeakSplitPoints D_00440D18[18];
 
 // The platinum thresholds, four bytes per location (see getPlatinumGoal).
 struct tUnknownPlatinumGoal {

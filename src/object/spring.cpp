@@ -122,3 +122,5 @@ void cSpring::update()
 }
 #endif
 
+
+INCLUDE_ASM("object/spring", func_003545D8__7cSpringP14cBxReplayFrame);

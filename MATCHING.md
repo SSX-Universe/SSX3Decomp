@@ -337,7 +337,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `object/boostnode` | 6 | 0 | 2 | 8 |
 | `object/conveyornode` | 5 | 1 | 0 | 6 |
 | `object/physicsmodifier` | 6 | 0 | 0 | 6 |
-| `object/spring` | 5 | 1 | 0 | 6 |
+| `object/spring` | 5 | 1 | 1 | 7 |
 | `object/uvscrollmodifier` | 6 | 0 | 0 | 6 |
 | `path/basepath` | 6 | 0 | 0 | 6 |
 | `render/bxps2ds` | 4 | 2 | 9 | 15 |
@@ -17373,10 +17373,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 0 matching, 0 partial, 1 not started (1 total)
 
-### `_Unknown/func_003545D8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
 ### `_Unknown/func_00357820`
 
 0 matching, 0 partial, 1 not started (1 total)
@@ -32703,7 +32699,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `object/spring`
 
-5 matching, 1 partial, 0 not started (6 total)
+5 matching, 1 partial, 1 not started (7 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|

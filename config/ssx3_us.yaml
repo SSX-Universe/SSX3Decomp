@@ -2881,7 +2881,6 @@ segments:
       - [0x253aa8, cpp, object/modifierblock]
       - [0x254ac0, cpp, object/skybox]
       - [0x254da8, cpp, object/spring]
-      - [0x2555d8, cpp, _Unknown/func_003545D8]  # needs to be sorted
       - [0x255648, cpp, object/objnode]
       - [0x256280, cpp, object/movenode]
       - [0x257ff0, cpp, object/parentmodifier]
