@@ -55,9 +55,9 @@ INCLUDE_ASM("object/boostnode", update__10cBoostNode);
 // touches them.
 void cBoostNode::update()
 {
-    bool alive = true;
-    if (Type == 1) {
-        alive = false;
+    bool alive = false;
+    if (Type != 1) {
+        alive = true;
     }
     if (Time > 0) {
         if (--Time > 0) {
@@ -72,12 +72,12 @@ void cBoostNode::update()
                 continue;
             }
             if (being->isIntersecting(Instance)) {
+                alive = true;
                 if (Drag < 0.0f) {
                     applyDrag(being);
                 } else {
                     applyBoost(being);
                 }
-                alive = true;
             }
         }
     }

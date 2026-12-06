@@ -11,12 +11,12 @@ Snapshot as of 2026-12-06.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 10,196 | 67.50% |
-| Partial | 328 | 2.17% |
+| Matching | 10,197 | 67.50% |
+| Partial | 327 | 2.16% |
 | Not started | 4,582 | 30.33% |
 | **Total** | **15,106** | |
 
-Code matched: 1,838,560 of 3,333,236 bytes (55.16%).
+Code matched: 1,838,976 of 3,333,236 bytes (55.17%).
 
 ## Per-file summary
 
@@ -374,7 +374,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `main/occlude` | 4 | 0 | 0 | 4 |
 | `netgame/netgameutil` | 4 | 0 | 0 | 4 |
 | `network/commchannel` | 4 | 0 | 0 | 4 |
-| `object/boostnode` | 3 | 1 | 0 | 4 |
+| `object/boostnode` | 4 | 0 | 0 | 4 |
 | `online/voipman` | 4 | 0 | 0 | 4 |
 | `path/trackpath` | 4 | 0 | 0 | 4 |
 | `realcore/system/cmn/mutex2` | 4 | 0 | 0 | 4 |
@@ -33201,14 +33201,14 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `object/boostnode`
 
-3 matching, 1 partial, 0 not started (4 total)
+4 matching, 0 partial, 0 not started (4 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `cBoostNode::update` | Matching | 99.04% | 416 |
 | `cBoostNode::cBoostNode(int, tObjNodeType, tInstanceRecord *, tMakeBoostData *)` | Matching | 99.00% | 448 |
 | `cBoostNode::~cBoostNode(void)` | Matching | 99.00% | 40 |
 | `cBoostNode::cBoostNode(int, cBxReplayFrame *)` | Matching | 95.42% | 96 |
-| `cBoostNode::update` | Partial | 91.04% | 416 |
 
 ### `object/conveyornode`
 

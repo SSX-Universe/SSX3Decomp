@@ -379,6 +379,10 @@ example, when you replace a stub header they included).
   its own `return`; the compiler merges the tails (`cFEStateCreateStep2::func_001BBAC8`).
 - **An argument register set to 0 before a call that takes no such argument is an unused parameter.** Retail
   passes 0 in a1 to `cGameLoadScreen::loadTexture`, so it is `loadTexture(int)`.
+- **A flag built with `li r,1; move x,r; movz x,zero,test` where ours has `sltu`: write the flag from false.**
+  `bool alive = false; if (Type != 1) { alive = true; }` keeps the conditional move and shares the register
+  holding 1 with later uses; `bool alive = true; if (Type == 1) { alive = false; }` folds into `sltu`
+  (cBoostNode::update). It does not help when the 1 has no other use.
 - **When only the order of independent stores differs, script every permutation of the statements.** The 24
   orders of four stores took one run and two of them match (`cBENetworkInterface::func_0014EB08`).
 - **The order of the stores after a `new` says what the constructor does.** The scheduler is free to reorder
