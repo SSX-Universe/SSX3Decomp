@@ -1119,7 +1119,7 @@ void BuddyMan::func_00261248(const char* server, int port, const char* unknown3,
 {
     if (UnknownC8 == 0) {
         func_002614E8(resource);
-        func_003F0818(UnknownC8, resource, 'ssx3', func_00259198(), 0);
+        BuddyApiConfig(UnknownC8, resource, 'ssx3', func_00259198(), 0);
     }
     strcpy(Unknown00, server);
     Unknown40 = port;
@@ -1138,7 +1138,7 @@ void BuddyMan::func_00261248(const char* server, int port, const char* unknown3,
     path = "/cso/";
     path += resource;
     UnknownEC = resource;
-    func_003F08E8(UnknownC8, server, port, 30, key, path, BuddyFunctor<&BuddyMan::onconnect>::invoke, this);
+    BuddyApiConnect(UnknownC8, server, port, 30, key, path, BuddyFunctor<&BuddyMan::onconnect>::invoke, this);
 }
 #endif
 
@@ -1190,7 +1190,7 @@ INCLUDE_ASM("online/lobbyman", func_00261490__8BuddyMan);
 void BuddyMan::func_00261490()
 {
     if (UnknownC8) {
-        func_003F17D8(UnknownC8);
+        BuddyApiUpdate(UnknownC8);
         if (UnknownDC) {
             func_00261408();
             UnknownDC = 0;
@@ -1208,8 +1208,8 @@ INCLUDE_ASM("online/lobbyman", func_002614E8__8BuddyManPCc);
 #ifdef SKIP_ASM
 void BuddyMan::func_002614E8(const char* resource)
 {
-    UnknownC8 = func_003F0710(resource, "2003-10-20");
-    func_003F17C8(UnknownC8, BuddyFunctor<&BuddyMan::onReceiveMessage>::invoke, this);
+    UnknownC8 = BuddyApiCreate(resource, "2003-10-20");
+    BuddyApiRecv(UnknownC8, BuddyFunctor<&BuddyMan::onReceiveMessage>::invoke, this);
 }
 #endif
 
@@ -1225,8 +1225,8 @@ void BuddyMan::func_00261530()
             mChallengers.pop_back();
             delete challenger;
         }
-        func_003F0BE0(UnknownC8);
-        func_003F07A0(UnknownC8);
+        BuddyApiFlush(UnknownC8);
+        BuddyApiDestroy(UnknownC8);
         UnknownC8 = 0;
         UnknownCC = 0;
     }
@@ -1266,7 +1266,7 @@ void BuddyMan::onconnect(BuddyApiMsgT* msg)
         break;
     case 'auth':
         if (msg->Code == 0) {
-            UnknownCC = func_003F0C90(UnknownC8, BuddyFunctor<&BuddyMan::onrosterupdate>::invoke, this);
+            UnknownCC = BuddyApiRoster(UnknownC8, BuddyFunctor<&BuddyMan::onrosterupdate>::invoke, this);
             DispListSort(UnknownCC, 0, 0, func_002634C0);
             func_00262768(1, 0, 0, 0, 0);
             UnknownD8 = 0;
@@ -1405,7 +1405,7 @@ INCLUDE_ASM("online/lobbyman", func_00261EF8__8BuddyManPCciPi);
 #ifdef SKIP_ASM
 void BuddyMan::func_00261EF8(const char* name, int kind, int* result)
 {
-    tUnknownBuddy* buddy = static_cast<tUnknownBuddy*>(func_003F14D8(UnknownC8, name));
+    tUnknownBuddy* buddy = static_cast<tUnknownBuddy*>(BuddyApiFind(UnknownC8, name));
     if (buddy == 0) {
         func_002620D8(name, kind, result, 0);
         if (*result != 0) {
@@ -1413,7 +1413,7 @@ void BuddyMan::func_00261EF8(const char* name, int kind, int* result)
         }
     } else {
         int flags = buddy->Flags;
-        func_003F11F8(UnknownC8, buddy, BuddyFunctor<&BuddyMan::onBuddyDelete>::invoke, this, 600);
+        BuddyApiDel(UnknownC8, buddy, BuddyFunctor<&BuddyMan::onBuddyDelete>::invoke, this, 600);
         bool challenged = func_00263128(name);
         switch (kind) {
         case 0:
@@ -1513,7 +1513,7 @@ int BuddyMan::func_002620D8(const char* name, int kind, int* result, tUnknownBud
         break;
     }
     *result = 0;
-    return func_003F0E38(UnknownC8, &record, BuddyFunctor<&BuddyMan::onBuddyAdd>::invoke, this, 600);
+    return BuddyApiAdd(UnknownC8, &record, BuddyFunctor<&BuddyMan::onBuddyAdd>::invoke, this, 600);
 }
 #endif
 
@@ -1680,7 +1680,7 @@ void BuddyMan::func_00262690(const char* player, const char* message)
     TagFieldSetString(request, sizeof(request), "USER", player);
     func_00259288(request, sizeof(request), "BODY", message);
     TagFieldSetNumber(request, sizeof(request), "SECS", UnknownA4);
-    func_003F16D8(UnknownC8, request, BuddyFunctor<&BuddyMan::onBuddySend>::invoke, this, UnknownA4);
+    BuddyApiSend(UnknownC8, request, BuddyFunctor<&BuddyMan::onBuddySend>::invoke, this, UnknownA4);
 }
 #endif
 
@@ -1703,11 +1703,11 @@ void BuddyMan::func_00262768(int state, int detail, const char* text0, const cha
                 }
             }
         }
-        func_003F1538(UnknownC8);
-        func_003F1548(UnknownC8, fields);
-        func_003F1578(UnknownC8, "is playing SSX 3", D_004A2F18);
+        BuddyApiPresInit(UnknownC8);
+        BuddyApiPresSame(UnknownC8, fields);
+        BuddyApiPresDiff(UnknownC8, "is playing SSX 3", D_004A2F18);
         const char* resource = UnknownEC;
-        func_003F15C8(UnknownC8, resource, func_002628C0(state), 2000);
+        BuddyApiPresSend(UnknownC8, resource, func_002628C0(state), 2000);
     }
 }
 #endif
@@ -1862,7 +1862,7 @@ void BuddyMan::func_00262EC0(int index)
         tUnknownBuddy* buddy = func_002625C8(index);
         if (buddy) {
             cBXString name(buddy->Name);
-            func_003F11F8(UnknownC8, buddy, BuddyFunctor<&BuddyMan::onBuddyDelete>::invoke, this, 600);
+            BuddyApiDel(UnknownC8, buddy, BuddyFunctor<&BuddyMan::onBuddyDelete>::invoke, this, 600);
             if (func_00262A38(name)) {
                 for (int i = func_00262938() - 1; i >= 0; i--) {
                     cPrivateMessage* message = func_00263630(i);
@@ -1895,7 +1895,7 @@ void BuddyMan::func_00263018(const char* player)
         if (func_00262438(player) && !func_00262A38(player)) {
             tUnknownBuddy* buddy = func_002625C8(func_00262468(player));
             if (buddy) {
-                func_003F11F8(UnknownC8, buddy, BuddyFunctor<&BuddyMan::onBuddyDelete>::invoke, this, 600);
+                BuddyApiDel(UnknownC8, buddy, BuddyFunctor<&BuddyMan::onBuddyDelete>::invoke, this, 600);
             }
         }
     }

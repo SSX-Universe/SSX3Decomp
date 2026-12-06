@@ -130,3 +130,14 @@ memlist aren't in the known file list; the PSP has FREE_add in mem/cmn/memlist.h
 What is still unnamed is listed in docs/unnamed_symbols.md ("mem: realcore memory library leftovers").
 Still not compared: shape, memcard, filedev, queue, locale, font, graph.
 
+
+## DirtySock buddy API (2026-12-07)
+
+Burnout 3's symbol table has `libdirtysock.a buddyapi.o`. SSX 3's copy is the run 0x3EFE20-0x3F2220, between
+lobbyutf8's neighbours and cryptmd5, now the unit `dirtysock/buddyapi`. Named by order, size and the arguments
+BuddyMan passes: `_BuddyApiProd`, `_BuddyApiPrintfCode`, `_BuddyApiDebug`, `_BuddyApiTransact`, and the public
+`BuddyApiCreate`, `Destroy`, `Config`, `Connect`, `Disconnect` (sends 'DISC'), `Flush` (empties the roster),
+`Roster`, `RosterList`, `Add`, `Del`, `Find`, `PresInit`, `PresSame`, `PresDiff`, `PresSend`, `Send`, `Recv`,
+`Update`. Eight functions are still unnamed (see docs/unnamed_symbols.md): SSX 3's 2003 copy has fewer
+functions than Burnout 3's, so place alone doesn't settle them. The three functions before the unit
+(0x3EFC68-0x3EFD30, MD5-based) belong to another object.
