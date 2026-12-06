@@ -372,7 +372,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ui/uiprogress` | 5 | 0 | 0 | 5 |
 | `ui/uiscrollbar` | 5 | 0 | 0 | 5 |
 | `visualfx/airstreamer` | 5 | 0 | 0 | 5 |
-| `visualfx/aivisualeffectsman` | 5 | 0 | 0 | 5 |
+| `visualfx/aivisualeffectsman` | 5 | 0 | 2 | 7 |
 | `visualfx/crowdrender2d` | 5 | 0 | 3 | 8 |
 | `visualfx/punchfx` | 4 | 1 | 0 | 5 |
 | `visualfx/speedboostfx` | 3 | 2 | 1 | 6 |
@@ -15694,14 +15694,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 0 matching, 0 partial, 1 not started (1 total)
 
 ### `_Unknown/func_002F0360`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_002F04B0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_002F04E0`
 
 0 matching, 0 partial, 1 not started (1 total)
 
@@ -37131,7 +37123,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `visualfx/aivisualeffectsman`
 
-5 matching, 0 partial, 0 not started (5 total)
+5 matching, 0 partial, 2 not started (7 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|

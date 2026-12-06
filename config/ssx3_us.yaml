@@ -2440,8 +2440,6 @@ segments:
       - [0x1f0f98, cpp, visualfx/visualeffectsman]
       - [0x1f1360, cpp, _Unknown/func_002F0360]  # needs to be sorted
       - [0x1f1368, cpp, visualfx/aivisualeffectsman]
-      - [0x1f14b0, cpp, _Unknown/func_002F04B0]  # needs to be sorted
-      - [0x1f14e0, cpp, _Unknown/func_002F04E0]  # needs to be sorted
       - [0x1f1510, cpp, _Unknown/cVisualEffectsMan_construct]  # needs to be sorted
       - [0x1f1548, cpp, _Unknown/cPS2VisualEffectsMan_ctor]  # needs to be sorted
       - [0x1f1820, cpp, _Unknown/func_002F0820]  # needs to be sorted

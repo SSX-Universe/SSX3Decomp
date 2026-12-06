@@ -140,7 +140,7 @@ void cPS2BezierMan::AddPatch(tPatchRecord* patch, const unsigned char* lod, cons
 }
 #endif
 
-INCLUDE_ASM("render/ps2bezierman", func_0038B370);
+INCLUDE_ASM("render/ps2bezierman", DrawPatches__13cPS2BezierMan);
 
 INCLUDE_ASM("render/ps2bezierman", func_0038C590__FPC8t3VectorPC8t2Vectori);
 #ifdef SKIP_ASM

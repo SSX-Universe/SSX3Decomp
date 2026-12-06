@@ -24,4 +24,4 @@ cPS2LensFxMan::~cPS2LensFxMan()
 }
 #endif
 
-INCLUDE_ASM("visualfx/ps2lensfx", func_002EC478);
+INCLUDE_ASM("visualfx/ps2lensfx", sampleZBuffer__13cPS2LensFxManR10cLightHaloRf);

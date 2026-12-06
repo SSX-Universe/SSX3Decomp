@@ -41,3 +41,7 @@ cPS2AIVisualEffectsMan::~cPS2AIVisualEffectsMan()
 }
 #endif
 
+
+INCLUDE_ASM("visualfx/aivisualeffectsman", update__22cPS2AIVisualEffectsMan);
+
+INCLUDE_ASM("visualfx/aivisualeffectsman", render__22cPS2AIVisualEffectsMan);
