@@ -3065,7 +3065,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `cFECustom::cFECustom(cUIEngine *)` | Matching | 96.90% | 168 |
+| `cFECustom::cFECustom(cUIEngine *)` | Matching | 97.38% | 168 |
 
 ### `_Unknown/cFECustom_getNextState`
 
@@ -8709,7 +8709,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `cFEStateTransition::~cFEStateTransition(void)` | Matching | 99.00% | 40 |
+| `cFEStateTransition::~cFEStateTransition(void)` | Matching | 100.00% | 40 |
 
 ### `_Unknown/func_001DE690`
 
@@ -9533,7 +9533,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `cFEPopupSelectMultiplayerMode::~cFEPopupSelectMultiplayerMode(void)` | Matching | 99.00% | 40 |
+| `cFEPopupSelectMultiplayerMode::~cFEPopupSelectMultiplayerMode(void)` | Matching | 100.00% | 40 |
 
 ### `_Unknown/func_001E03F8`
 
@@ -19813,7 +19813,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `cPS2GraphicsMan::cPS2GraphicsMan(void)` | Partial | 91.19% | 144 |
+| `cPS2GraphicsMan::cPS2GraphicsMan(void)` | Partial | 91.47% | 144 |
 
 ### `_Unknown/func_00395318`
 
@@ -21033,7 +21033,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `cUIIcon::~cUIIcon(void)` | Matching | 99.00% | 40 |
+| `cUIIcon::~cUIIcon(void)` | Matching | 100.00% | 40 |
 
 ### `_Unknown/func_003A4EA8`
 
@@ -21213,7 +21213,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `cUIPair::~cUIPair(void)` | Matching | 99.44% | 72 |
+| `cUIPair::~cUIPair(void)` | Matching | 100.00% | 72 |
 
 ### `_Unknown/func_003A5500`
 
@@ -31534,11 +31534,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cUITemplate_MAP::onDestroyScreen` | Matching | 99.92% | 96 |
 | `cUITemplate_MAP::setupMapPic` | Matching | 99.90% | 200 |
 | `cUITemplate_MAP::showEventPath(char *)` | Matching | 99.70% | 3488 |
-| `cOVState_MAP::setupLocalSessionList` | Matching | 99.50% | 1288 |
+| `cOVState_MAP::setupLocalSessionList` | Matching | 99.57% | 1288 |
 | `cUITemplate_MAP::setupMenus` | Partial | 99.46% | 2360 |
 | `cUITemplate_MAP::onUpdate` | Matching | 99.44% | 688 |
 | `cUITemplate_MAP::setupMenuFocus(eMapState)` | Matching | 99.41% | 2288 |
-| `cOVState_MAP::setupPlayerIndicator` | Matching | 99.26% | 712 |
+| `cOVState_MAP::setupPlayerIndicator` | Matching | 99.32% | 712 |
 | `cUITemplate_MAP::setShowInfo(bool)` | Matching | 99.12% | 136 |
 | `cUITemplate_MAP::isMapEventCompleted(tMapLocation, eBEPeakID)` | Matching | 99.07% | 432 |
 | `cOVState_MAP::onGainTransition(bool)` | Matching | 99.05% | 784 |
@@ -36606,7 +36606,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cSpeechInstance::~cSpeechInstance(void)` | Matching | 99.96% | 336 |
 | `cSpeechInstance::func_002B0290` | Matching | 99.92% | 144 |
 | `cSpeechSys::func_002B1268(cMonitorInstance *)` | Matching | 99.70% | 224 |
-| `cSpeechSys::~cSpeechSys(void)` | Matching | 99.49% | 400 |
+| `cSpeechSys::~cSpeechSys(void)` | Matching | 99.59% | 400 |
 | `cSpeechInstance::func_002B0088(int, int, int)` | Matching | 99.45% | 520 |
 | `cSpeechInstance::func_002B04D8(int)` | Partial | 99.12% | 744 |
 | `func_002B03B8(const char*)` | Matching | 98.61% | 288 |
