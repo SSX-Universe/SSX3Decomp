@@ -20,6 +20,18 @@ typedef void (*LobbyApiCallbackT)(LobbyApiRefT* ref, LobbyApiMsgT* msg, void* us
 // request's id (0x3E8B10; the real name isn't known).
 int func_003E8B10(LobbyApiRefT* ref, int tag, const char* request, LobbyApiCallbackT callback, void* userData);
 
+// Unnamed: connects to the lobby server at an address and port; the callback gets the result (0x3E8260).
+int func_003E8260(LobbyApiRefT* ref, unsigned int address, int port, LobbyApiCallbackT callback, void* userData);
+// Starts looking up a host name (protoname); the result is polled through the returned record.
+struct HostentT;
+HostentT* ProtoNameAsync(const char* name, int timeout);
+
+// Unnamed: registers a callback for updates of one of the lobby's lists (LobbyMan passes kind 4 for the rank
+// list); returns a handle (0x3E85B0).
+int func_003E85B0(LobbyApiRefT* ref, int kind, LobbyApiCallbackT callback, void* userData);
+// Unnamed: cancels the request with this id (0x3E8D70).
+void func_003E8D70(LobbyApiRefT* ref, int request);
+
 // Handles a message for the lobby connection (0x3E8FD0; the real name isn't known).
 void func_003E8FD0(LobbyApiRefT* ref, LobbyApiMsgT* msg);
 

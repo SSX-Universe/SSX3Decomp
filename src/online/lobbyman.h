@@ -166,6 +166,8 @@ public:
 
 // One online account's details as the create screens edit them (no source name). Size 0x50.
 struct tUnknownNetAccount {
+    tUnknownNetAccount(); // out of line (0x268890)
+
     /* 0x00 */ cBXString Unknown00; // shown in EnterAccountName
     /* 0x04 */ cBXString Unknown04; // shown masked in EnterPassword
     /* 0x08 */ cBXString Unknown08; // shown masked in EnterConfirmPassword
@@ -249,7 +251,7 @@ public:
     // Unnamed: the text for a lobby error code (two codes have their own text, the rest print the code).
     cBXString func_00260E50(int error);
     void func_0025A650();
-    void func_0025E420(int unknown0, int unknown1, int unknown2);
+    void func_0025E420(int start, int range, int cancel); // unnamed; asks for part of the current rank list
     void func_0025FA48(const char* player); // unnamed; a "lockChal" from the challenged player in state 0x16
     void func_0025FAD0(const char* player); // unnamed; a "lockChal" in state 0x17
     void func_0025F858();
@@ -261,7 +263,7 @@ public:
     void func_0025E348(int unknown);
     void func_0025E0C8(int unknown); // unnamed; the news screen calls it with 1
     void func_0025EE20(int unknown, int unknown2);
-    void func_0025EED8(); // unnamed; unlocks the account after a quick match is aborted (posts an AcctLockedEvent)
+    void func_0025EED8(); // unnamed; asks for a quick match ('quik'), then state 1 and event 0xE7
     void func_0025F288(int player, tUnknownRoomPlayer* info); // unnamed; the shown player at index
     int func_0025F338(); // unnamed; the number of entries in the current list (0 with no connection)
     // Unnamed: the entry at index of the current list, or null. Stores its first field in *value and its
@@ -285,7 +287,11 @@ public:
     void func_0025D1B8(const char* persona); // unnamed
     void func_0025DAC0(const char* unknown, const char* name, const char* password); // unnamed; creates a room
     void func_0025D428(int persona); // unnamed
-    void func_0025F628(int unknown0, int unknown1); // unnamed
+    // Unnamed: backs out of a challenge (states 0x15, 0x16, 0x18: cancels the request, telling the other player
+    // when notify is set) or of a game (0x19), and posts event 0xEE when post is set.
+    void func_0025F628(int post, int notify);
+    void func_0025FC48(); // unnamed
+    void func_0025A948(); // unnamed; creates the lobby API
     void func_0025F4C0(const char* player, int controller); // unnamed; sends the challenge
     void func_0025FB58(const char* player, int unknown); // unnamed
     void func_0025FC28(const char* player); // unnamed
@@ -295,16 +301,16 @@ public:
     void func_0025D860(const char* room, const char* password); // unnamed; joins a room
     const char* func_0025F150(const char* room); // unnamed
     void func_0025AA98(); // unnamed; called while LobbyApi is set
-    void func_0025F740(int unknown); // unnamed
+    void func_0025F740(int event); // unnamed; in state 0x19 sends 'chal' with PERS=* and goes to state 1; posts event when nonzero
     int func_0025F120(); // unnamed; the number of rooms
     int func_0025F248(int player); // unnamed
     int func_0025F1B0();  // unnamed; the number of players shown in the room's list
     // Unnamed; the name of the shown player at index. When flag is given it gets one of the player's flag bits.
     const char* func_0025F1E0(int index, int* flag);
-    void func_0025E6D0(const char* name); // unnamed
+    void func_0025E6D0(const char* name); // unnamed; asks for a player's details ('user'); event 0x10E for our own name
     void func_00260F10(); // unnamed
     // Unnamed requests the account screens send.
-    void func_0025B6D8(int unknown);
+    void func_0025B6D8(int address); // unnamed; connects to the lobby (by address when nonzero, else looks the name up)
     // Sends a lobby request: sets the state (Unknown00) and the timeout, and keeps the request's id.
     void func_0025B608(int state, int tag, const char* request, LobbyApiCallbackT callback, float timeout);
     void func_0025C1E0(const char* email);
@@ -352,7 +358,7 @@ public:
     /* 0x08 */ int Unknown08;
     /* 0x0C */ int Unknown0C;
     /* 0x10 */ int Unknown10; // set when the lobby disconnects
-    /* 0x14 */ char Unknown14[0x4];
+    /* 0x14 */ int Unknown14;
     /* 0x18 */ int Unknown18; // set when the login reply had a CPAT field
     /* 0x1C */ char Unknown1C[0x24]; // the decoded CPAT field (up to 0x21 bytes)
     /* 0x40 */ int mRequestId; // what the lobby library returned for the last request (func_0025B608)
@@ -361,7 +367,11 @@ public:
     /* 0x4C */ cBXString Unknown4C;
     /* 0x50 */ int Unknown50; // the persona func_0025D428 logs in with (an index into Unknown70)
     /* 0x54 */ LobbyApiRefT* LobbyApi;
-    /* 0x58 */ char Unknown58[0x14];
+    /* 0x58 */ HostentT* Unknown58; // the lookup of the lobby server's name (UnknownE8)
+    /* 0x5C */ int Unknown5C;
+    /* 0x60 */ int Unknown60;
+    /* 0x64 */ int Unknown64;
+    /* 0x68 */ char Unknown68[0x4];
     /* 0x6C */ int Unknown6C; // the number of personas
     /* 0x70 */ cBXString Unknown70[4]; // their names
     /* 0x80 */ cBXString Unknown80; // the current room's name
@@ -386,8 +396,13 @@ public:
     /* 0xE8 */ cBXString UnknownE8;
     // The events the online screens read (each handler pushes a new online::Event; tag "NetEvent").
     /* 0xEC */ list<online::Event*, BXAllocator<online::Event*> > mEvents;
-    /* 0xF4 */ char UnknownF4[0x10];
-    /* 0x104 */ int Unknown104[0x57]; // by the reply's SEQN: its START plus RANGE (onPlayerFound); the count is a guess
+    /* 0xF4 */ int UnknownF4;
+    /* 0xF8 */ int UnknownF8; // the rank list in use: the index into the three arrays below, sent as INDEX and SEQN
+    /* 0xFC */ int UnknownFC;
+    /* 0x100 */ int Unknown100;
+    /* 0x104 */ int Unknown104[29]; // by the reply's SEQN: its START plus RANGE (onPlayerFound)
+    /* 0x178 */ int Unknown178[29]; // the id of each list's last 'snap' request
+    /* 0x1EC */ int Unknown1EC[29]; // each list's update-callback handle (func_003E85B0)
     /* 0x260 */ tUnknownNetAccount Unknown260;
     /* 0x2B0 */ tUnknownNetAccount Unknown2B0; // size of the instance is 0x300
 };

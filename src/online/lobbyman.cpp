@@ -16,6 +16,8 @@
 #include "netconn.h"
 
 // Data of this unit returned by address (unnamed; see docs/unnamed_symbols.md).
+extern unsigned int D_004A3018; // the lobby server's address when it is given directly (unnamed)
+extern int D_004A3180; // added to 4 for the CHAN field of a rank list request (unnamed)
 extern char D_004A2F18[]; // the language code sent as LANG
 extern char D_004A2F20[]; // the country code
 
@@ -82,6 +84,18 @@ INCLUDE_ASM("online/lobbyman", func_00259400);
 INCLUDE_ASM("online/lobbyman", func_00259468);
 
 INCLUDE_ASM("online/lobbyman", __8LobbyMan);
+#ifdef SKIP_ASM
+LobbyMan::LobbyMan()
+    : Unknown00(0), Unknown04(0), Unknown08(0), Unknown0C(0), Unknown10(0), Unknown14(0), Unknown18(0),
+      Unknown44(0), LobbyApi(0), Unknown58(0), Unknown5C(0), Unknown60(0), Unknown64(0), Unknown6C(0),
+      UnknownE8("ps2ssx04.ea.com"), UnknownF4(0), UnknownF8(0), UnknownFC(0), Unknown100(0)
+{
+    for (int i = 28; i >= 0; i--) {
+        Unknown1EC[i] = 0;
+    }
+    func_00260F10();
+}
+#endif
 
 INCLUDE_ASM("online/lobbyman", _$_8LobbyMan);
 #ifdef SKIP_ASM
@@ -331,7 +345,7 @@ INCLUDE_ASM("online/lobbyman", func_0025A850);
 
 INCLUDE_ASM("online/lobbyman", func_0025A8B0);
 
-INCLUDE_ASM("online/lobbyman", func_0025A948);
+INCLUDE_ASM("online/lobbyman", func_0025A948__8LobbyMan);
 
 INCLUDE_ASM("online/lobbyman", func_0025AA98__8LobbyMan);
 
@@ -356,6 +370,26 @@ INCLUDE_ASM("online/lobbyman", func_0025B650__8LobbyMan);
 INCLUDE_ASM("online/lobbyman", func_0025B688__8LobbyMan);
 
 INCLUDE_ASM("online/lobbyman", func_0025B6D8__8LobbyMani);
+#ifdef SKIP_ASM
+void LobbyMan::func_0025B6D8(int address)
+{
+    if (LobbyApi == 0) {
+        func_0025A948();
+    }
+    Unknown14 = address;
+    if (address) {
+        Unknown00 = 3;
+        mRequestTimeout = 30.0f;
+        Unknown04 = D_004A3018;
+        func_003E8260(LobbyApi, D_004A3018, 11000, LobbyFunctor<&LobbyMan::onlobbyconnect>::invoke, this);
+    } else {
+        Unknown00 = 2;
+        Unknown58 = ProtoNameAsync(UnknownE8, 0);
+    }
+    int type = 0xC8;
+    mEvents.push_back(new ("NetEvent", 0x20000000, 0) online::Event(type));
+}
+#endif
 
 INCLUDE_ASM("online/lobbyman", func_0025B800__8LobbyMan);
 #ifdef SKIP_ASM
@@ -883,6 +917,30 @@ void LobbyMan::onRanklistRetrieved(LobbyApiMsgT* msg)
 INCLUDE_ASM("online/lobbyman", func_0025E348__8LobbyMani);
 
 INCLUDE_ASM("online/lobbyman", func_0025E420__8LobbyManiii);
+#ifdef SKIP_ASM
+// Asks for a part of the current rank list ('snap'): registers for the list's updates the first time, cancels
+// the request stored at cancel, and remembers the new request's id.
+void LobbyMan::func_0025E420(int start, int range, int cancel)
+{
+    if (Unknown00 == 0) {
+        return;
+    }
+    if (Unknown1EC[UnknownF8] == 0) {
+        Unknown1EC[UnknownF8] =
+            func_003E85B0(LobbyApi, 4, LobbyFunctor<&LobbyMan::onranklistupdate>::invoke, this);
+    }
+    char request[0x100];
+    request[0] = 0;
+    TagFieldSetNumber(request, sizeof(request), "INDEX", UnknownF8);
+    TagFieldSetNumber(request, sizeof(request), "CHAN", D_004A3180 + 4);
+    TagFieldSetNumber(request, sizeof(request), "START", start);
+    TagFieldSetNumber(request, sizeof(request), "RANGE", range);
+    TagFieldSetNumber(request, sizeof(request), "SEQN", UnknownF8);
+    func_003E8D70(LobbyApi, Unknown178[cancel]);
+    func_0025B608(Unknown00, 'snap', request, LobbyFunctor<&LobbyMan::onPlayerFound>::invoke, 20.0f);
+    Unknown178[UnknownF8] = mRequestId;
+}
+#endif
 
 INCLUDE_ASM("online/lobbyman", onPlayerFound__8LobbyManP12LobbyApiMsgT);
 #ifdef SKIP_ASM
@@ -902,6 +960,24 @@ void LobbyMan::onPlayerFound(LobbyApiMsgT* msg)
 #endif
 
 INCLUDE_ASM("online/lobbyman", func_0025E6D0__8LobbyManPCc);
+#ifdef SKIP_ASM
+void LobbyMan::func_0025E6D0(const char* name)
+{
+    if (Unknown00 == 0) {
+        return;
+    }
+    if (strcasecmp(Unknown80, name) == 0) {
+        int type = 0x10E;
+        mEvents.push_back(new ("NetEvent", 0x20000000, 0) online::Event(type));
+    } else {
+        char request[0x100];
+        request[0] = 0;
+        TagFieldSetString(request, sizeof(request), "PERS", name);
+        Unknown44 = 1;
+        func_0025B608(Unknown00, 'user', request, LobbyFunctor<&LobbyMan::onQuickMatchResponse>::invoke, 20.0f);
+    }
+}
+#endif
 
 INCLUDE_ASM("online/lobbyman", onQuickMatchResponse__8LobbyManP12LobbyApiMsgT);
 #ifdef SKIP_ASM
@@ -974,6 +1050,31 @@ void LobbyMan::onchallengeresponse(LobbyApiMsgT* msg)
 INCLUDE_ASM("online/lobbyman", func_0025EE20__8LobbyManii);
 
 INCLUDE_ASM("online/lobbyman", func_0025EED8__8LobbyMan);
+#ifdef SKIP_ASM
+// Asks for a quick match ('quik' with KIND=*), or in state 0x19 leaves the game connection; then state 1 and
+// event 0xE7.
+void LobbyMan::func_0025EED8()
+{
+    if (Unknown00 == 0) {
+        return;
+    }
+    if (Unknown00 == 0x19) {
+        if (*static_cast<int*>(func_002591D0()) != 0) {
+            func_00263BA8(func_002591D0(), 2);
+        }
+    } else if (Unknown00 != 1) {
+        char request[0x100];
+        request[0] = 0;
+        TagFieldSetString(request, sizeof(request), "KIND", "*");
+        mRequestTimeout = 20.0f;
+        mRequestId = func_003E8B10(LobbyApi, 'quik', request,
+                                   LobbyFunctor<&LobbyMan::onresultsreportresponse>::invoke, this);
+    }
+    Unknown00 = 1;
+    int type = 0xE7;
+    mEvents.push_back(new ("NetEvent", 0x20000000, 0) online::Event(type));
+}
+#endif
 
 INCLUDE_ASM("online/lobbyman", onresultsreportresponse__8LobbyManP12LobbyApiMsgT);
 #ifdef SKIP_ASM
@@ -1015,10 +1116,79 @@ INCLUDE_ASM("online/lobbyman", func_0025F430__8LobbyMan);
 INCLUDE_ASM("online/lobbyman", func_0025F478);
 
 INCLUDE_ASM("online/lobbyman", func_0025F4C0__8LobbyManPCci);
+#ifdef SKIP_ASM
+// Challenges a player: sends them the "challenge" private message with the race set up in the back end, the
+// rules, this build's signature and our record, and goes to state 0x16.
+void LobbyMan::func_0025F4C0(const char* player, int controller)
+{
+    if (Unknown00 == 0) {
+        return;
+    }
+    char text[0x40];
+    UnknownB4 = true;
+    Unknown98 = player;
+    UnknownA4 = controller;
+    cBENetworkInterface* network = static_cast<cBENetworkInterface*>(SSXApp->getBE()->getInterface(kInt_Network));
+    cBENewRaceInterface* newRace = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
+    int location = newRace->getLocationID();
+    int gameMode = newRace->getGameMode();
+    int gameEvent = newRace->getGameEvent();
+    int ranked = network->getIsRankedGame();
+    bool rule6 = cBERules::getUnknownBit6();
+    bool rule8 = cBERules::getUnknownBit8();
+    int numberAI = newRace->getAIRiders_Num();
+    bool rule7 = cBERules::getUnknownBit7();
+    sprintf(text, "%s %d %d %d %d %d %d %d %d %s %d %d %d %d", "challenge", location, gameMode, gameEvent, ranked,
+            rule6, rule8, numberAI, rule7, cCommSystem::mCommSystem->getSignature(), UnknownB8.Wins,
+            UnknownB8.NumGames, UnknownB8.Disconnects, UnknownB8.Rank);
+    func_0025FB80(Unknown98, text);
+    Unknown00 = 0x16;
+}
+#endif
 
 INCLUDE_ASM("online/lobbyman", func_0025F628__8LobbyManii);
+#ifdef SKIP_ASM
+void LobbyMan::func_0025F628(int post, int notify)
+{
+    if (Unknown00 == 0) {
+        return;
+    }
+    if (Unknown00 == 0x15 || Unknown00 == 0x16 || Unknown00 == 0x18) {
+        if (notify) {
+            func_0025FC48();
+        }
+        func_003E8D70(LobbyApi, mRequestId);
+        func_0025F858();
+    } else if (Unknown00 == 0x19) {
+        func_0025F740(0);
+    }
+    if (post) {
+        int type = 0xEE;
+        mEvents.push_back(new ("NetEvent", 0x20000000, 0) online::Event(type));
+    }
+}
+#endif
 
 INCLUDE_ASM("online/lobbyman", func_0025F740__8LobbyMani);
+#ifdef SKIP_ASM
+void LobbyMan::func_0025F740(int event)
+{
+    if (Unknown00 == 0) {
+        return;
+    }
+    if (Unknown00 == 0x19) {
+        char request[0x100];
+        mRequestTimeout = 20.0f;
+        request[0] = 0;
+        TagFieldSetString(request, sizeof(request), "PERS", "*");
+        func_003E8B10(LobbyApi, 'chal', request, 0, 0);
+        Unknown00 = 1;
+    }
+    if (event) {
+        mEvents.push_back(new ("NetEvent", 0x20000000, 0) online::Event(event));
+    }
+}
+#endif
 
 INCLUDE_ASM("online/lobbyman", func_0025F858__8LobbyMan);
 
@@ -1039,7 +1209,7 @@ void func_0025FC20() {}
 
 INCLUDE_ASM("online/lobbyman", func_0025FC28__8LobbyManPCc);
 
-INCLUDE_ASM("online/lobbyman", func_0025FC48);
+INCLUDE_ASM("online/lobbyman", func_0025FC48__8LobbyMan);
 
 INCLUDE_ASM("online/lobbyman", func_0025FC70);
 
