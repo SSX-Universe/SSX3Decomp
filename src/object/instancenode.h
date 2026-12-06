@@ -202,6 +202,9 @@ class cDeadNode : public cInstanceNode {
 public:
     virtual ~cDeadNode();
     cDeadNode(tInstanceRecord* instance);
+    void expire(const bool runScript); // July 17 names (empty in retail)
+    void loseFocus();
+    void signal(int signal, float value);
 };
 
 // Hides an instance (type ATYPE_HIDE). Size 0x1C.

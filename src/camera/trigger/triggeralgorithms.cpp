@@ -383,9 +383,9 @@ INCLUDE_ASM("camera/trigger/triggeralgorithms", __12cCTVolumeBox);
 // cCTVolumeBox::cCTVolumeBox() is inline in cameratriggervolumes.h; emitted here by the pragma.
 #endif
 
-INCLUDE_ASM("camera/trigger/triggeralgorithms", func_001765F8__Fv);
+INCLUDE_ASM("camera/trigger/triggeralgorithms", purge__9cCTAction);
 #ifdef SKIP_ASM
-void func_001765F8() {}
+void cCTAction::purge() {}
 #endif
 
 INCLUDE_ASM("camera/trigger/triggeralgorithms", __18cCTBoundObjEllipse);

@@ -12595,7 +12595,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_00245DB8()` | Matching | 100.00% | 8 |
+| `cFELoadStateInLodge::onWidgetCreate(cUIThing *)` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_00245DC0`
 
@@ -17531,7 +17531,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_00360A50()` | Matching | 100.00% | 8 |
+| `cDeadNode::expire(bool)` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_00360A58`
 
@@ -17539,7 +17539,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_00360A58()` | Matching | 100.00% | 8 |
+| `cDeadNode::loseFocus` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_00360A60`
 
@@ -17547,7 +17547,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_00360A60()` | Matching | 100.00% | 8 |
+| `cDeadNode::signal(int, float)` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_00360A68`
 
@@ -28007,7 +28007,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cScriptPointAlgorithm::~cScriptPointAlgorithm(void)` | Matching | 100.00% | 48 |
 | `cScriptTargetAlgorithm::~cScriptTargetAlgorithm(void)` | Matching | 100.00% | 48 |
 | `cScriptRelativeAlgorithm::~cScriptRelativeAlgorithm(void)` | Matching | 100.00% | 48 |
-| `func_001765F8()` | Matching | 100.00% | 8 |
+| `cCTAction::purge` | Matching | 100.00% | 8 |
 | `cCTBoundObjLine::point1` | Matching | 100.00% | 8 |
 | `cCTBoundObjLine::point2` | Matching | 100.00% | 8 |
 | `cCTBoundObjPoint::limitPoint(t4Vector &)` | Matching | 100.00% | 56 |
@@ -32543,8 +32543,8 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_00360C58()` | Matching | 100.00% | 8 |
-| `func_00360C60()` | Matching | 100.00% | 8 |
+| `cPhysicsModifier::update` | Matching | 100.00% | 8 |
+| `cPhysicsModifier::signal(int, float)` | Matching | 100.00% | 8 |
 | `cPhysicsModifier::isActive(void) const` | Matching | 100.00% | 8 |
 | `cPhysicsModifier::getType(void) const` | Matching | 100.00% | 8 |
 | `cPhysicsModifier::cPhysicsModifier(void)` | Matching | 0.00% | 32 |

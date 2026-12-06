@@ -1,6 +1,7 @@
 #include "common.h"
+#include "object/instancenode.h"
 
-INCLUDE_ASM("_Unknown/func_00360A58", func_00360A58__Fv);
+INCLUDE_ASM("_Unknown/func_00360A58", loseFocus__9cDeadNode);
 #ifdef SKIP_ASM
-void func_00360A58() {}
+void cDeadNode::loseFocus() {}
 #endif

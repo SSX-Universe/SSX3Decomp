@@ -9,6 +9,7 @@ class cFELoadStateInLodge : public cUIState {
 public:
     cFELoadStateInLodge(cUIEngine* engine) : cUIState(engine) {} // allocated by cFELoadScreen::load; size 0x48
     virtual void onCreateScreen();
+    virtual void onWidgetCreate(cUIThing* widget); // July 17 name (empty in retail)
 };
 
 #endif /* FE_FELOADSTATEINLODGE_H */

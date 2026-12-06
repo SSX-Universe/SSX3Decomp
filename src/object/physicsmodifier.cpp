@@ -14,14 +14,14 @@ INCLUDE_ASM("object/physicsmodifier", _$_16cPhysicsModifier);
 // Emitted by #pragma implementation: cPhysicsModifier::~cPhysicsModifier() (inline in the header).
 #endif
 
-INCLUDE_ASM("object/physicsmodifier", func_00360C58__Fv);
+INCLUDE_ASM("object/physicsmodifier", update__16cPhysicsModifier);
 #ifdef SKIP_ASM
-void func_00360C58() {}
+void cPhysicsModifier::update() {}
 #endif
 
-INCLUDE_ASM("object/physicsmodifier", func_00360C60__Fv);
+INCLUDE_ASM("object/physicsmodifier", signal__16cPhysicsModifierif);
 #ifdef SKIP_ASM
-void func_00360C60() {}
+void cPhysicsModifier::signal(int signal, float value) {}
 #endif
 
 INCLUDE_ASM("object/physicsmodifier", isActive__C16cPhysicsModifier);
