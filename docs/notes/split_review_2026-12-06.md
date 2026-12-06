@@ -47,3 +47,16 @@ main/gamerender (0x229F30, 0x229F80, 0x229F88), scripter/scriptobjevent (0x28100
   cOVState_AUTOSAVE (0x212138), cPS2MemCard (0x2D37D8), cPS2BezierMan (0x394BC0), cPS2GraphicsMan (0x395288),
   cWScriptCacheEntry (0x3ADC50) and the library groups: see split_review_2026-12-05.md. The PSP evidence for
   them hasn't changed.
+
+## 2026-12-07: render/bxps2intc and render/bxps2ds
+
+The July 17 prototype's assert strings list the render files in the order bxps2intc.cpp, bxps2ds.cpp,
+bxps2deferman.cpp, bxps2tex.cpp. Retail has render/bxps2deferman at 0x364360 and bxps2tex after it, and the run
+before them was unplaced:
+
+- render/bxps2intc, 0x361E30-0x3623D8 (14 functions): the functions that call AddIntcHandler, AddDmacHandler and
+  their Remove/Enable/Disable calls on a table of 16 interrupt and 16 DMA ids (July 17 asserts
+  "mIntCID[Interrupt] == -1" and "mDMACID[Channel] == -1" in bxps2intc.cpp), plus the two handlers and their
+  FPU save/restore helpers. It starts after func_00361E10, the previous file's global constructor stub.
+- render/bxps2ds, 0x3623D8-0x364360 (15 functions): what lies between bxps2intc and bxps2deferman; its first
+  functions write GS draw-state registers into a packet.

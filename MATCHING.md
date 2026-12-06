@@ -11,12 +11,12 @@ Snapshot as of 2026-12-07.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 10,413 | 68.93% |
+| Matching | 10,422 | 68.99% |
 | Partial | 345 | 2.28% |
-| Not started | 4,348 | 28.78% |
+| Not started | 4,339 | 28.72% |
 | **Total** | **15,106** | |
 
-Code matched: 1,918,288 of 3,333,236 bytes (57.55%).
+Code matched: 1,919,032 of 3,333,236 bytes (57.57%).
 
 ## Per-file summary
 
@@ -262,6 +262,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `object/animobject` | 10 | 0 | 0 | 10 |
 | `object/flexbridgenode` | 6 | 4 | 2 | 12 |
 | `realcore/file/cmn/syncfile` | 10 | 0 | 0 | 10 |
+| `render/bxps2intc` | 10 | 0 | 4 | 14 |
 | `scripter/datamanager` | 10 | 0 | 0 | 10 |
 | `ui/uivector` | 9 | 1 | 0 | 10 |
 | `viewer/viewer` | 10 | 0 | 0 | 10 |
@@ -1699,7 +1700,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_00361D90` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00361DE0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00361E08` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_00361F90` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003695D8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00369FF0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00375A00` | 1 | 0 | 0 | 1 |
@@ -18345,126 +18345,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 0 matching, 0 partial, 1 not started (1 total)
 
-### `_Unknown/func_00361E30`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_00361E80`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_00361EB8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_00361F40`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_00361F60`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_00361F90`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_00361F90()` | Matching | 100.00% | 8 |
-
-### `_Unknown/func_00361F98`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_00362008`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_00362058`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_003620C8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_00362120`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_00362230`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_00362340`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_003623A8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_003623D8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_00362448`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_00362478`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_003625C0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_00362660`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_003626D8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_003627A8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_00362978`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_003629B8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_00362CC8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_00362DE8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_00363490`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_00363C20`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_00364050`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_00364240`
-
-0 matching, 0 partial, 1 not started (1 total)
-
 ### `_Unknown/func_003645B8`
 
 0 matching, 0 partial, 1 not started (1 total)
@@ -33228,6 +33108,27 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 ### `render/bxps2deferman`
 
 0 matching, 0 partial, 1 not started (1 total)
+
+### `render/bxps2ds`
+
+0 matching, 0 partial, 15 not started (15 total)
+
+### `render/bxps2intc`
+
+10 matching, 0 partial, 4 not started (14 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `func_00361F90()` | Matching | 100.00% | 8 |
+| `tUnknownPS2IntC::func_00361F98(int, int (*)(int), int)` | Matching | 100.00% | 112 |
+| `tUnknownPS2IntC::func_00362008(int)` | Matching | 100.00% | 80 |
+| `tUnknownPS2IntC::func_00362058(int, int (*)(int), int)` | Matching | 100.00% | 112 |
+| `tUnknownPS2IntC::func_00361EB8` | Matching | 97.06% | 136 |
+| `tUnknownPS2IntC::func_003620C8(int)` | Matching | 95.45% | 88 |
+| `tUnknownPS2IntC::func_00361E30` | Matching | 95.00% | 80 |
+| `tUnknownPS2IntC::func_00361E80` | Matching | 92.86% | 56 |
+| `tUnknownPS2IntC::func_00361F60` | Matching | 91.67% | 48 |
+| `tUnknownPS2IntC::func_00361F40` | Matching | 87.50% | 32 |
 
 ### `render/bxps2tex`
 
