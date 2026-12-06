@@ -17,7 +17,7 @@
 #include "main/gameobjnodes.h"
 #include "main/streampause.h"
 
-INCLUDE_ASM("_Unknown/func_00244330", func_00244330__5cGame);
+INCLUDE_ASM("_Unknown/func_00244330", getCrowdMan3d__C5cGame);
 #ifdef SKIP_ASM
 // Inline in main/game.h; emitted here by the #pragma implementation at the top of this file.
 #endif

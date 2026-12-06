@@ -14,6 +14,7 @@ class cGameModeMan;
 class cGameModeHandler {
 public:
     static cGameModeMan* pManager; // the game mode manager, set by cGameModeMan::getGM
+    static void setManager(cGameModeMan* manager) { pManager = manager; } // July 17 name
     cGameModeHandler() {}
     virtual ~cGameModeHandler() {}
     virtual void init();

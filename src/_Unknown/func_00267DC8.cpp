@@ -1,6 +1,7 @@
 #include "common.h"
+#include "network/commchannel.h"
 
-INCLUDE_ASM("_Unknown/func_00267DC8", func_00267DC8__Fv);
+INCLUDE_ASM("_Unknown/func_00267DC8", update__12cCommChannel);
 #ifdef SKIP_ASM
-void func_00267DC8() {}
+void cCommChannel::update() {}
 #endif

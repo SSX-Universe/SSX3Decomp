@@ -17,10 +17,5 @@
 #include "main/gameobjnodes.h"
 #include "main/streampause.h"
 
-INCLUDE_ASM("_Unknown/func_00244520", func_00244520__FP12cGameModeMan);
-#ifdef SKIP_ASM
-void func_00244520(cGameModeMan* manager)
-{
-    cGameModeHandler::pManager = manager;
-}
-#endif
+INCLUDE_ASM("_Unknown/func_00244520", setManager__16cGameModeHandlerP12cGameModeMan);
+// The inline setter's out-of-line copy (#pragma implementation of main/gamemodeman.h).

@@ -1,6 +1,7 @@
 #include "common.h"
+#include "_Unknown/cVisualEffect.h"
 
-INCLUDE_ASM("_Unknown/func_002F7C20", func_002F7C20__Fv);
+INCLUDE_ASM("_Unknown/func_002F7C20", update__13cVisualEffect);
 #ifdef SKIP_ASM
-void func_002F7C20() {}
+void cVisualEffect::update() {}
 #endif

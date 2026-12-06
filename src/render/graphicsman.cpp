@@ -26,9 +26,9 @@ int cGraphicsMan::GetScreenYOffset()
 }
 #endif
 
-INCLUDE_ASM("render/graphicsman", func_00394008__Fv);
+INCLUDE_ASM("render/graphicsman", SetAIUpdatesPerRender__12cGraphicsMani);
 #ifdef SKIP_ASM
-void func_00394008() {}
+void cGraphicsMan::SetAIUpdatesPerRender(int updates) {}
 #endif
 
 INCLUDE_ASM("render/graphicsman", IsRenderReady__12cGraphicsMan);

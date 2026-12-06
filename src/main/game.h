@@ -262,8 +262,8 @@ public:
     cVisualEffectsObjNode* getVisualEffectsObjNode() { return VisualEffectsMan; }
     cSnowFall* getSnowFall() { return SnowFall; }
     // Unnamed (see docs/unnamed_symbols.md).
-    cCrowdMan2d* func_00244328() { return Unknown38; }
-    void* func_00244330() { return Unknown3C; }
+    cCrowdMan2d* getCrowdMan2d() const { return Unknown38; } // July 17 names
+    cCrowdMan3d* getCrowdMan3d() const { return Unknown3C; }
     // Unnamed: updates the stream focus, and flags the stream as paused when it isn't ready.
     bool func_00244888();
     // Unnamed (not in the PSP build): pauses for a replay and starts it.

@@ -78,7 +78,7 @@ public:
     void setReadPos(const tFramePos& pos);
     tObjNodeType peekObjNodeType();
     // Unnamed inline copies emitted in replay/replaysaveload.
-    char* func_00272210();
+    char* getBlock();
     int func_00272238();
     int func_00272240();
 

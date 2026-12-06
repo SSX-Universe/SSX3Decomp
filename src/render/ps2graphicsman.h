@@ -205,6 +205,7 @@ public:
     void func_0037BD98(int unknown80, int unknown84, int unknown88, int unknown8C, int unknown90, int unknown94,
                        int unknown98, int unknown1, bool unknown2, bool unknown3, int unknownA0);
     void loadexecpurge(); // removes the GS and DMA interrupt handlers (slot 119)
+    void InitCharModelPart(tMdfModelHeader* header, int part, tMdfBlendedMatrix* table, const t4Matrix* matrices);
     void func_0037CBC8(int textureId, int value); // passes both on to the texture manager's func_003691B0
     void UpdateFullScreenEffects(int index); // slot 115: resets entry index of three tables (each in its own _Unknown unit)
     void RenderFullScreenEffects(int index); // slot 116: saves Unknown6AF0 and the scissor as entry index

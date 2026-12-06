@@ -462,9 +462,9 @@ INCLUDE_ASM("replay/replaysaveload", clearBlock__15cReplayFramePtr);
 // The out-of-line copy of the inline in replay/frameptr.h (#pragma implementation).
 #endif
 
-INCLUDE_ASM("replay/replaysaveload", func_00272210__15cReplayFramePtr);
+INCLUDE_ASM("replay/replaysaveload", getBlock__15cReplayFramePtr);
 #ifdef SKIP_ASM
-char* cReplayFramePtr::func_00272210()
+char* cReplayFramePtr::getBlock()
 {
     return Block;
 }

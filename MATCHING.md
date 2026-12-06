@@ -11863,7 +11863,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `cGame::func_00244328` | Matching | 0.00% | 8 |
+| `cGame::getCrowdMan2d(void) const` | Matching | 0.00% | 8 |
 
 ### `_Unknown/func_00244330`
 
@@ -11871,7 +11871,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `cGame::func_00244330` | Matching | 0.00% | 8 |
+| `cGame::getCrowdMan3d(void) const` | Matching | 0.00% | 8 |
 
 ### `_Unknown/func_00244338`
 
@@ -12047,7 +12047,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_00244520(cGameModeMan*)` | Matching | 99.50% | 8 |
+| `cGameModeHandler::setManager(cGameModeMan *)` | Matching | 0.00% | 8 |
 
 ### `_Unknown/func_00244528`
 
@@ -12935,7 +12935,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_00267DC8()` | Matching | 100.00% | 8 |
+| `cCommChannel::update` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_00267DD0`
 
@@ -15855,7 +15855,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_002F7C20()` | Matching | 100.00% | 8 |
+| `cVisualEffect::update` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_002F7C28`
 
@@ -15863,7 +15863,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_002F7C28()` | Matching | 100.00% | 8 |
+| `cVisualEffect::render` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_002F7C38`
 
@@ -17739,7 +17739,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_00360CF8()` | Matching | 100.00% | 8 |
+| `cEffectLink::writeToReplayFrame(cBxReplayFrame *)` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_00360D00`
 
@@ -19883,7 +19883,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_00395508()` | Matching | 100.00% | 8 |
+| `cPS2GraphicsMan::InitCharModelPart(tMdfModelHeader *, int, tMdfBlendedMatrix *, t4Matrix const *)` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_00395510`
 
@@ -33569,7 +33569,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_00394008()` | Matching | 100.00% | 8 |
+| `cGraphicsMan::SetAIUpdatesPerRender(int)` | Matching | 100.00% | 8 |
 | `cGraphicsMan::IsRenderReady` | Matching | 100.00% | 8 |
 | `cGraphicsMan::IsRenderIdle` | Matching | 100.00% | 8 |
 | `cGraphicsMan::SetNumViews(int)` | Matching | 100.00% | 8 |
@@ -34051,7 +34051,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cReplay::writeFrames` | Matching | 100.00% | 352 |
 | `cReplay::writeInputStart` | Matching | 100.00% | 48 |
 | `cReplay::writeCheckSumStart` | Matching | 100.00% | 24 |
-| `cReplayFramePtr::func_00272210` | Matching | 100.00% | 8 |
+| `cReplayFramePtr::getBlock` | Matching | 100.00% | 8 |
 | `cReplayFramePtr::func_00272238` | Matching | 100.00% | 8 |
 | `cReplayFramePtr::func_00272240` | Matching | 100.00% | 8 |
 | `func_002722C0` | Matching | 100.00% | 32 |

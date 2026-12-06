@@ -32,11 +32,11 @@
   <rect x="248.5" y="242" width="0.0" height="18" class="partial"/>
   <text x="24" y="278" class="detail">161,360 of 425,472 bytes of initialised data in C++ (.data, .rodata, .lit4, .sdata)</text>
   <text x="24" y="306" class="label">Function names</text>
-  <text x="616" y="306" class="pct" text-anchor="end">66.40%</text>
+  <text x="616" y="306" class="pct" text-anchor="end">66.46%</text>
   <rect x="24" y="316" width="592" height="18" rx="4" class="track"/>
-  <rect x="24" y="316" width="393.1" height="18" rx="4" class="done"/>
-  <rect x="417.1" y="316" width="0.0" height="18" class="partial"/>
-  <text x="24" y="352" class="detail">10,030 of 15,106 functions have real names (not func_ placeholders)</text>
+  <rect x="24" y="316" width="393.5" height="18" rx="4" class="done"/>
+  <rect x="417.5" y="316" width="0.0" height="18" class="partial"/>
+  <text x="24" y="352" class="detail">10,040 of 15,106 functions have real names (not func_ placeholders)</text>
   <text x="24" y="380" class="label">Variable names</text>
   <text x="616" y="380" class="pct" text-anchor="end">17.04%</text>
   <rect x="24" y="390" width="592" height="18" rx="4" class="track"/>

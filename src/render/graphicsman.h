@@ -266,7 +266,7 @@ public:
     virtual int GetScreenXOffset();             // slot 13 (retail vtable entry and PSP name)
     virtual int GetScreenYOffset();             // slot 14 (retail vtable entry and PSP name)
     virtual void SetScreenClearColour(const tRGB& colour);
-    virtual void UnknownVirtual16();
+    virtual void SetAIUpdatesPerRender(int updates); // slot 16 (July 17 and PSP name; empty on the PS2)
     virtual bool IsRenderReady(); // slot 17
     virtual bool IsRenderIdle(); // slot 18: the video driver waits until it returns true
     virtual void FlushRenderer(); // slot 19 (PSP name, from cGame::updateStreamLoading)
@@ -417,7 +417,8 @@ public:
     virtual void UnknownVirtual107();
     virtual void UnknownVirtual108();
     virtual void ResolveCharModel();
-    virtual void UnknownVirtual110();
+    virtual void InitCharModelPart(tMdfModelHeader* header, int part, tMdfBlendedMatrix* table,
+                                   const t4Matrix* matrices); // slot 110 (July 17 and PSP name)
     // slot 111 (PSP name and signature, just before PurgeCharModel as on the PSP; cAnimModel::render)
     virtual void GenerateBlendedMatrices(const t4Matrix* matrices, int* unknown, const tMdfBlendedMatrix* table,
                                          int count, t4Matrix* out);
