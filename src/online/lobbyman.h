@@ -227,7 +227,10 @@ public:
 
 // What LobbyMan::func_0025F288 fills in about one player of the room's list (no source name).
 struct tUnknownRoomPlayer {
-    /* 0x00 */ char Unknown00[0x10];
+    /* 0x00 */ int Rank;
+    /* 0x04 */ int Wins;
+    /* 0x08 */ int NumGames;
+    /* 0x0C */ int Disconnects;
     /* 0x10 */ int Unknown10; // the connection quality
     /* 0x14 */ char Unknown14[0xC];
 };
@@ -240,11 +243,22 @@ struct tUnknownRoom {
     /* 0x1C */ char Name[1];
 };
 
+// A player record of the room's player list (no source name).
+struct tUnknownLobbyUser {
+    /* 0x00 */ int Unknown00;
+    /* 0x04 */ int Flags; // bit 21 is read by func_0025F1E0 and func_0025F248
+    /* 0x08 */ char Name[0x20];
+    /* 0x28 */ char Unknown28[0xC]; // a number as text (the connection quality)
+    /* 0x34 */ int Unknown34; // the rank
+    /* 0x38 */ char Stat[1]; // the record's numbers as text (TagFieldGetStructure "l*")
+};
+
 // An entry of the current list of the lobby manager, as the results screen reads it (no source name).
 struct tUnknownListEntry {
     /* 0x00 */ int Unknown00;
     /* 0x04 */ int Rank;
-    /* 0x08 */ char Name[1]; // the player name, stored in place
+    /* 0x08 */ char Name[0x20]; // the player name
+    /* 0x28 */ char Stat[1]; // its numbers as text (TagFieldGetStructure "l*")
 };
 
 // Unnamed: hands a lobby event to the state on top of the UI state stack.
@@ -310,7 +324,9 @@ public:
     void func_0025D860(const char* room, const char* password); // unnamed; joins a room
     const char* func_0025F150(int room); // unnamed; the name of the room at index
     void func_0025CD50(const char* persona); // unnamed
-    void func_0025A8B0(); // unnamed
+    void func_0025A8B0(); // unnamed; frees the lobby lists and the name lookup
+    void func_0025A850(); // unnamed; frees the rank lists
+    void func_0025FC70(const char* player, int state); // unnamed; sends "lockChal", sets the state, posts event 0x110
     void func_0025AA98(); // unnamed; called while LobbyApi is set
     void func_0025F740(int event); // unnamed; in state 0x19 sends 'chal' with PERS=* and goes to state 1; posts event when nonzero
     int func_0025F120(); // unnamed; the number of rooms
@@ -381,7 +397,7 @@ public:
     /* 0x58 */ HostentT* Unknown58; // the lookup of the lobby server's name (UnknownE8)
     /* 0x5C */ DispListT* Unknown5C; // the rooms
     /* 0x60 */ DispListT* Unknown60; // the players shown in the room
-    /* 0x64 */ int Unknown64;
+    /* 0x64 */ DispListT* Unknown64;
     /* 0x68 */ char Unknown68[0x4];
     /* 0x6C */ int Unknown6C; // the number of personas
     /* 0x70 */ cBXString Unknown70[4]; // their names
@@ -413,7 +429,7 @@ public:
     /* 0x100 */ int Unknown100;
     /* 0x104 */ int Unknown104[29]; // by the reply's SEQN: its START plus RANGE (onPlayerFound)
     /* 0x178 */ int Unknown178[29]; // the id of each list's last 'snap' request
-    /* 0x1EC */ int Unknown1EC[29]; // each list's update-callback handle (LobbyApiListAlloc)
+    /* 0x1EC */ DispListT* Unknown1EC[29]; // each list's update-callback handle (LobbyApiListAlloc)
     /* 0x260 */ tUnknownNetAccount Unknown260;
     /* 0x2B0 */ tUnknownNetAccount Unknown2B0; // size of the instance is 0x300
 };

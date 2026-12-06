@@ -1628,3 +1628,12 @@ of the two tests: all give either `sltu`/`sltiu` (93.3%) or one shared 1 with `m
   addresses in the order 0x88, 0x94, 0x90, 0x8C, 0x84; ours 0x94, 0x90, 0x8C, 0x88, 0x84. The stack slots and
   everything else are the same.
 - **Tried (2):** the plain member list; the member at 0x88 wrapped in a one-string struct (no change).
+
+## online/lobbyman: LobbyMan::func_0025F338 (77.00%)
+
+- **Symbol:** `func_0025F338__8LobbyMan`. Same behaviour: 0 with no connection or no current rank list, else
+  DispListCount of Unknown1EC[UnknownF8].
+- **Differs:** retail keeps the "not connected" return apart from the "no list" return (`bnezl` over a `b` to
+  the epilogue); ours merges the two `return 0` paths into one `beqz`.
+- **Tried (4):** if/return for both tests; a ternary on the list; two early returns reading the array twice; a
+  local list pointer with a ternary.

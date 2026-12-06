@@ -28,7 +28,7 @@ void LobbyApiCancelCB(LobbyApiRefT* ref, int request);
 int LobbyApiConnect(LobbyApiRefT* ref, unsigned int address, int port, LobbyApiCallbackT callback, void* userData);
 // Makes one of the lobby's lists with a callback for its updates (LobbyMan passes kind 4 for a rank list);
 // returns a handle.
-int LobbyApiListAlloc(LobbyApiRefT* ref, int kind, LobbyApiCallbackT callback, void* userData);
+DispListT* LobbyApiListAlloc(LobbyApiRefT* ref, int kind, LobbyApiCallbackT callback, void* userData);
 // Closes the connection to the lobby server.
 void LobbyApiDisconnect(LobbyApiRefT* ref);
 void LobbyApiDestroy(LobbyApiRefT* ref);
@@ -37,11 +37,18 @@ int LobbyApiPing(LobbyApiRefT* ref, const char* name, unsigned int address, int 
                  void* userData);
 // Unnamed: the lobby's text for a four-letter tag ('pers' is the persona name).
 const char* func_003E8A70(LobbyApiRefT* ref, int tag);
+// Frees a list made by LobbyApiListAlloc.
+void LobbyApiListFree(LobbyApiRefT* ref, int kind, DispListT* list);
 // Prints a lobby message (the debug output is compiled out).
 void LobbyApiDebug(LobbyApiRefT* ref, LobbyApiMsgT* msg);
 
 // Starts looking up a host name (protoname); the result is polled through the returned record.
-struct HostentT;
+struct HostentT {
+    /* 0x0 */ int done;
+    /* 0x4 */ unsigned int addr;
+    /* 0x8 */ int (*Done)(HostentT* host);
+    /* 0xC */ void (*Free)(HostentT* host);
+};
 HostentT* ProtoNameAsync(const char* name, int timeout);
 
 // Decodes len characters of text into out (at most max bytes); LobbyMan::onauthentication uses it on the
@@ -49,5 +56,9 @@ HostentT* ProtoNameAsync(const char* name, int timeout);
 int func_003EFD30(const char* text, int len, char* out, int max);
 
 }
+
+// The lobby callback that hands a 'chal' reply to LobbyMan::func_0025F8A0 through the member pointer at
+// D_004A3248 (unnamed).
+void func_00268EA0(LobbyApiRefT* ref, LobbyApiMsgT* msg, void* userData);
 
 #endif /* DIRTYSOCK_LOBBYAPI_H */

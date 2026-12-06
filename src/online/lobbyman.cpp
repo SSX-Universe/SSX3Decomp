@@ -4,6 +4,7 @@
 #include "fe/fereal.h"
 #include <string.h>
 #include <stdio.h>
+#include <stdlib.h>
 #include "be/be.h"
 #include "be/beintnetwork.h"
 #include "be/beintnewrace.h"
@@ -18,6 +19,7 @@
 // Data of this unit returned by address (unnamed; see docs/unnamed_symbols.md).
 extern unsigned int D_004A3018; // the lobby server's address when it is given directly (unnamed)
 extern int D_004A3180; // added to 4 for the CHAN field of a rank list request (unnamed)
+extern float D_004A5154; // unnamed; set to 21 when a "lockChal" goes out
 extern char D_004A2F18[]; // the language code sent as LANG
 extern char D_004A2F20[]; // the country code
 
@@ -375,9 +377,42 @@ unsigned int LobbyMan::func_0025A730(const char* player, unsigned int address)
 
 INCLUDE_ASM("online/lobbyman", func_0025A778);
 
-INCLUDE_ASM("online/lobbyman", func_0025A850);
+INCLUDE_ASM("online/lobbyman", func_0025A850__8LobbyMan);
+#ifdef SKIP_ASM
+void LobbyMan::func_0025A850()
+{
+    for (int i = 0; i < 29; i++) {
+        if (Unknown1EC[i]) {
+            LobbyApiListFree(LobbyApi, 4, Unknown1EC[i]);
+            Unknown1EC[i] = 0;
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("online/lobbyman", func_0025A8B0__8LobbyMan);
+#ifdef SKIP_ASM
+void LobbyMan::func_0025A8B0()
+{
+    if (Unknown5C) {
+        LobbyApiListFree(LobbyApi, 0, Unknown5C);
+        Unknown5C = 0;
+    }
+    if (Unknown60) {
+        LobbyApiListFree(LobbyApi, 1, Unknown60);
+        Unknown60 = 0;
+    }
+    if (Unknown64) {
+        LobbyApiListFree(LobbyApi, 2, Unknown64);
+        Unknown64 = 0;
+    }
+    func_0025A850();
+    if (Unknown58) {
+        Unknown58->Free(Unknown58);
+        Unknown58 = 0;
+    }
+}
+#endif
 
 INCLUDE_ASM("online/lobbyman", func_0025A948__8LobbyMan);
 
@@ -749,6 +784,23 @@ void LobbyMan::func_0025CD28(int persona)
 #endif
 
 INCLUDE_ASM("online/lobbyman", func_0025CD50__8LobbyManPCc);
+#ifdef SKIP_ASM
+void LobbyMan::func_0025CD50(const char* persona)
+{
+    char request[0x200];
+    Unknown80 = persona;
+    request[0] = 0;
+    TagFieldSetString(request, sizeof(request), "PERS", persona);
+    TagFieldSetString(request, sizeof(request), "MID", NetConnMAC());
+    TagFieldSetString(request, sizeof(request), "PID", "SSX-PS2-2004");
+    if (Unknown18) {
+        TagFieldSetString(request, sizeof(request), "CDEV", Unknown1C);
+    }
+    func_0025B608(9, 'pers', request, LobbyFunctor<&LobbyMan::onpersonaselected>::invoke, 20.0f);
+    int type = 0xD9;
+    mEvents.push_back(new ("NetEvent", 0x20000000, 0) online::Event(type));
+}
+#endif
 
 INCLUDE_ASM("online/lobbyman", onpersonaselected__8LobbyManP12LobbyApiMsgT);
 #ifdef SKIP_ASM
@@ -1246,16 +1298,112 @@ int LobbyMan::func_0025F1B0()
 #endif
 
 INCLUDE_ASM("online/lobbyman", func_0025F1E0__8LobbyManiPi);
+#ifdef SKIP_ASM
+const char* LobbyMan::func_0025F1E0(int index, int* flag)
+{
+    if (Unknown00 == 0) {
+        return 0;
+    }
+    tUnknownLobbyUser* user = static_cast<tUnknownLobbyUser*>(DispListIndex(Unknown60, index));
+    if (user) {
+        if (flag) {
+            *flag = (user->Flags >> 21) & 1;
+        }
+        return user->Name;
+    }
+    return " ";
+}
+#endif
 
 INCLUDE_ASM("online/lobbyman", func_0025F248__8LobbyMani);
+#ifdef SKIP_ASM
+int LobbyMan::func_0025F248(int player)
+{
+    if (Unknown00 == 0) {
+        return 0;
+    }
+    tUnknownLobbyUser* user = static_cast<tUnknownLobbyUser*>(DispListIndex(Unknown60, player));
+    if (user) {
+        return (user->Flags >> 21) & 1;
+    }
+    return 0;
+}
+#endif
 
 INCLUDE_ASM("online/lobbyman", func_0025F288__8LobbyManiP18tUnknownRoomPlayer);
+#ifdef SKIP_ASM
+void LobbyMan::func_0025F288(int player, tUnknownRoomPlayer* info)
+{
+    int values[16];
+    if (Unknown00) {
+        tUnknownLobbyUser* user = static_cast<tUnknownLobbyUser*>(DispListIndex(Unknown60, player));
+        const char* stat;
+        if (user && user->Stat) {
+            stat = user->Stat;
+            info->Rank = user->Unknown34;
+            info->Unknown10 = atoi(user->Unknown28);
+        } else {
+            info->Rank = 0;
+            stat = 0;
+            info->Unknown10 = 0;
+        }
+        TagFieldGetStructure(stat, values, sizeof(values), "l*");
+        info->Wins = values[2];
+        info->NumGames = values[2] + values[3] + values[4];
+        info->Disconnects = values[6];
+    }
+}
+#endif
 
 INCLUDE_ASM("online/lobbyman", func_0025F338__8LobbyMan);
+#ifdef SKIP_ASM
+// Not matching: same behaviour, but retail keeps the two "return 0" paths apart (see docs/problematic_functions.md).
+int LobbyMan::func_0025F338()
+{
+    if (Unknown00 == 0) {
+        return 0;
+    }
+    DispListT* list = Unknown1EC[UnknownF8];
+    if (list == 0) {
+        return 0;
+    }
+    return DispListCount(list);
+}
+#endif
 
 INCLUDE_ASM("online/lobbyman", func_0025F388__8LobbyManiPiT2);
+#ifdef SKIP_ASM
+tUnknownListEntry* LobbyMan::func_0025F388(int index, int* value, int* rank)
+{
+    int values[2];
+    if (Unknown00 == 0) {
+        return 0;
+    }
+    tUnknownListEntry* entry = static_cast<tUnknownListEntry*>(DispListIndex(Unknown1EC[UnknownF8], index));
+    if (entry) {
+        TagFieldGetStructure(entry->Stat, values, sizeof(values), "l*");
+        *rank = values[1];
+        if (UnknownF8 == 0) {
+            *value = entry->Unknown00;
+        } else {
+            *value = values[0];
+        }
+    }
+    return entry;
+}
+#endif
 
 INCLUDE_ASM("online/lobbyman", func_0025F430__8LobbyMan);
+#ifdef SKIP_ASM
+int LobbyMan::func_0025F430()
+{
+    if (Unknown00 == 0) {
+        return 0;
+    }
+    const char* room = func_003E8A70(LobbyApi, 'room');
+    return room && *room;
+}
+#endif
 
 INCLUDE_ASM("online/lobbyman", func_0025F478);
 
@@ -1335,14 +1483,52 @@ void LobbyMan::func_0025F740(int event)
 #endif
 
 INCLUDE_ASM("online/lobbyman", func_0025F858__8LobbyMan);
+#ifdef SKIP_ASM
+void LobbyMan::func_0025F858()
+{
+    LobbyApiRequestCB(LobbyApi, 'chal', "", 0, 0);
+    Unknown00 = 1;
+}
+#endif
 
 INCLUDE_ASM("online/lobbyman", func_0025F8A0);
 
 INCLUDE_ASM("online/lobbyman", func_0025FA48__8LobbyManPCc);
+#ifdef SKIP_ASM
+void LobbyMan::func_0025FA48(const char* player)
+{
+    char request[0x100];
+    request[0] = 0;
+    TagFieldSetString(request, sizeof(request), "PERS", player);
+    TagFieldSetString(request, sizeof(request), "HOST", "1");
+    Unknown00 = 1;
+    func_0025B608(0x15, 'chal', request, func_00268EA0, 20.0f);
+}
+#endif
 
 INCLUDE_ASM("online/lobbyman", func_0025FAD0__8LobbyManPCc);
+#ifdef SKIP_ASM
+void LobbyMan::func_0025FAD0(const char* player)
+{
+    char request[0x100];
+    request[0] = 0;
+    TagFieldSetString(request, sizeof(request), "PERS", player);
+    TagFieldSetString(request, sizeof(request), "HOST", "0");
+    Unknown00 = 1;
+    func_0025B608(0x18, 'chal', request, func_00268EA0, 20.0f);
+}
+#endif
 
 INCLUDE_ASM("online/lobbyman", func_0025FB58__8LobbyManPCci);
+#ifdef SKIP_ASM
+void LobbyMan::func_0025FB58(const char* player, int unknown)
+{
+    if (Unknown00) {
+        UnknownA4 = unknown;
+        func_0025FC70(player, 0x17);
+    }
+}
+#endif
 
 INCLUDE_ASM("online/lobbyman", func_0025FB80__8LobbyManPCcT1);
 
@@ -1352,10 +1538,33 @@ void func_0025FC20() {}
 #endif
 
 INCLUDE_ASM("online/lobbyman", func_0025FC28__8LobbyManPCc);
+#ifdef SKIP_ASM
+void LobbyMan::func_0025FC28(const char* player)
+{
+    func_0025FB80(player, "decline");
+}
+#endif
 
 INCLUDE_ASM("online/lobbyman", func_0025FC48__8LobbyMan);
+#ifdef SKIP_ASM
+void LobbyMan::func_0025FC48()
+{
+    func_0025FB80(Unknown98, "abortChal");
+}
+#endif
 
-INCLUDE_ASM("online/lobbyman", func_0025FC70);
+INCLUDE_ASM("online/lobbyman", func_0025FC70__8LobbyManPCci);
+#ifdef SKIP_ASM
+void LobbyMan::func_0025FC70(const char* player, int state)
+{
+    func_0025FB80(player, "lockChal");
+    int type = 0x110;
+    Unknown00 = state;
+    mEvents.push_back(new ("NetEvent", 0x20000000, 0) online::Event(type));
+    mRequestTimeout = 20.0f;
+    D_004A5154 = 21.0f;
+}
+#endif
 
 INCLUDE_ASM("online/lobbyman", func_0025FD50__8LobbyManiiiii);
 
