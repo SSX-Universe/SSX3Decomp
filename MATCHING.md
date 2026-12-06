@@ -11,12 +11,12 @@ Snapshot as of 2026-12-06.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 10,228 | 67.71% |
+| Matching | 10,230 | 67.72% |
 | Partial | 331 | 2.19% |
-| Not started | 4,547 | 30.10% |
+| Not started | 4,545 | 30.09% |
 | **Total** | **15,106** | |
 
-Code matched: 1,851,976 of 3,333,236 bytes (55.56%).
+Code matched: 1,854,608 of 3,333,236 bytes (55.64%).
 
 ## Per-file summary
 
@@ -337,6 +337,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `snd/cmn/spktplay` | 5 | 1 | 4 | 10 |
 | `util/huffread` | 5 | 1 | 0 | 6 |
 | `visualfx/boardtrailfx` | 6 | 0 | 1 | 7 |
+| `ai/control/naturalaircontrol` | 5 | 0 | 0 | 5 |
 | `ai/control/prewindcontrol` | 5 | 0 | 0 | 5 |
 | `ai/control/resetcontrol` | 5 | 0 | 0 | 5 |
 | `be/beprofilelib` | 5 | 0 | 0 | 5 |
@@ -364,8 +365,8 @@ Only files with at least one Matching or Partial function are listed here; files
 | `visualfx/speedboostfx` | 3 | 2 | 1 | 6 |
 | `visualfx/sunfx` | 4 | 1 | 0 | 5 |
 | `visualfx/trickboostfx` | 4 | 1 | 0 | 5 |
+| `ai/control/cruisecontrol` | 4 | 0 | 0 | 4 |
 | `ai/control/finishlinecontrol` | 4 | 0 | 0 | 4 |
-| `ai/control/naturalaircontrol` | 4 | 0 | 1 | 5 |
 | `ai/control/ubergrindcontrol` | 4 | 0 | 0 | 4 |
 | `bx/md5` | 4 | 0 | 0 | 4 |
 | `fe/festaterelogin` | 4 | 0 | 2 | 6 |
@@ -389,7 +390,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `visualfx/playerindicatorfx` | 4 | 0 | 1 | 5 |
 | `worldpainter/worldpainterlayer` | 4 | 0 | 0 | 4 |
 | `ai/cmpturn` | 3 | 0 | 1 | 4 |
-| `ai/control/cruisecontrol` | 3 | 0 | 1 | 4 |
 | `bx/blockman` | 2 | 1 | 0 | 3 |
 | `bx/bx` | 3 | 0 | 0 | 3 |
 | `dirtysock/netconn` | 3 | 0 | 0 | 3 |
@@ -27032,10 +27032,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ai/control/cruisecontrol`
 
-3 matching, 0 partial, 1 not started (4 total)
+4 matching, 0 partial, 0 not started (4 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `cCruiseControl::update(tCruiseCmd const &)` | Matching | 99.96% | 1552 |
 | `cCruiseControl::loseFocus(eControlState)` | Matching | 97.19% | 144 |
 | `cCruiseControl::checkAirMotion` | Matching | 94.44% | 72 |
 | `cCruiseControl::gainFocus(eControlState)` | Matching | 83.33% | 24 |
@@ -27084,11 +27085,12 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ai/control/naturalaircontrol`
 
-4 matching, 0 partial, 1 not started (5 total)
+5 matching, 0 partial, 0 not started (5 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cNaturalAirControl::loseFocus(eControlState)` | Matching | 99.97% | 136 |
+| `cNaturalAirControl::update(tNaturalAirCmd const &)` | Matching | 99.97% | 1080 |
 | `cNaturalAirControl::gainFocus(eControlState)` | Matching | 99.93% | 272 |
 | `cNaturalAirControl::writeToReplayFrame(cReplayFramePtr *)` | Matching | 92.86% | 56 |
 | `cNaturalAirControl::readFromReplayFrame(cReplayFramePtr *)` | Matching | 92.86% | 56 |

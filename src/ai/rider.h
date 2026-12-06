@@ -527,6 +527,7 @@ public:
     bool isChangeFakieGround();
     bool checkForPrewind(bool pressed, bool force);
     bool checkForBoardPress(float amount);
+    bool checkForPunch(bool left, bool right);
     eControlState getControlState() const;
     int getMissionInt(eMissionQuery query) const;
     const char* getControlStateName() const;

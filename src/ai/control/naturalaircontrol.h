@@ -18,6 +18,8 @@ struct tNaturalAirCmd {
     /* 0x0 */ int CruiseTurn : 6;
     /* 0x4 */ int CruiseCrouch : 6;
 
+    float getCruiseTurn() const { return CruiseTurn * (1.0f / 31.0f); } // PSP names
+    float getCruiseCrouch() const { return CruiseCrouch * (1.0f / 31.0f); }
     void setCruiseTurn(float value) { CruiseTurn = static_cast<int>(value * 31.0f); }
 };
 

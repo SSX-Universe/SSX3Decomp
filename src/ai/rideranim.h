@@ -662,6 +662,21 @@ enum tAIAnimSequencerID {
 enum tAIAnimID {
     kAID_FinishStand = 3, // PSP name and value
     kAID_CruiseFwd = 5, // same value as the PSP build
+    // PSP names, placed by cCruiseControl::update choosing between them the same way in both builds.
+    kAID_CruiseCrouch = 6,
+    kAID_CruiseCrouchSlow = 7,
+    kAID_CruiseFast = 8,
+    kAID_CruiseAirFwd = 9,     // PSP names, from cNaturalAirControl::update
+    kAID_CruiseAirCrouch = 0xA,
+    kAID_CruiseBrake = 0xB,
+    kAID_CruiseBrakeStopTS = 0xC,
+    kAID_CruiseBrakeStopHS = 0xD,
+    kAID_CruiseIce = 0xE,
+    kAID_CruiseCrouchIce = 0xF,
+    kAID_CruiseBobbleHS = 0x10,
+    kAID_CruiseBobbleTS = 0x11,
+    kAID_ChangeFakie = 0x15,
+    kAID_GetGoing = 0x16,
     kAID_AirCycle = 0x11F,
     kAID_Invalid = 0x1B6, // no animation (0x29E in the PSP build)
 };

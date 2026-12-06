@@ -23,6 +23,10 @@ struct tCruiseCmd { // size 0x8
     int CruiseBrake : 6;
     int BoardPress : 6;
 
+    float getCruiseTurn() const { return CruiseTurn * (1.0f / 31.0f); } // PSP names
+    float getCruiseCrouch() const { return CruiseCrouch * (1.0f / 31.0f); }
+    float getCruiseBrake() const { return CruiseBrake * (1.0f / 31.0f); }
+    float getBoardPress() const { return BoardPress * (1.0f / 31.0f); }
     void setCruiseTurn(float turn) { CruiseTurn = static_cast<int>(turn * 31.0f); } // PSP name
     void setCruiseCrouch(float crouch) { CruiseCrouch = static_cast<int>(crouch * 31.0f); }
     void setCruiseBrake(float brake) { CruiseBrake = static_cast<int>(brake * 31.0f); } // PSP name

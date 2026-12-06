@@ -22,6 +22,78 @@ void cNaturalAirControl::gainFocus(eControlState prev)
 #endif
 
 INCLUDE_ASM("ai/control/naturalaircontrol", update__18cNaturalAirControlRC14tNaturalAirCmd);
+#ifdef SKIP_ASM
+// How fast the lean, crouch and brake follow the stick in natural air (PSP names): three sixtieths, which
+// rounds one bit above 0.05f.
+static const float kNaturalAirLeanRate = 3.0f * (1.0f / 60.0f);
+static const float kNaturalAirCrouchRate = 3.0f * (1.0f / 60.0f);
+static const float kNaturalAirBrakeRate = 3.0f * (1.0f / 60.0f);
+
+// In the air with no trick going: leans and crouches with the stick while it stays near where it was when the
+// air began (within 90 degrees and not let go), and moves on to the spin control once everything is level.
+void cNaturalAirControl::update(const tNaturalAirCmd& cmd)
+{
+    if (checkForReset(cmd.Reset, eAR_None)) {
+        return;
+    }
+    if (IsPunchHeld) {
+        IsPunchHeld = cmd.AttackLeft || cmd.AttackRight;
+        if (checkForPunch(cmd.AttackLeft, cmd.AttackRight)) {
+            return;
+        }
+    } else {
+        checkForPunch(false, false);
+    }
+    float desTurn = cmd.getCruiseTurn();
+    float desCrouch = cmd.getCruiseCrouch();
+    if (cmd.Handplant) {
+        if (checkHandplantCollisions(desCrouch > 0.5f)) {
+            return;
+        }
+        desCrouch = 1.0f;
+    }
+    if (checkRailBoardCollisions()) {
+        return;
+    }
+    setupBoostWarp(false, false);
+    if (IsGrabHeld && InitGrabHeld == -1) {
+        InitGrabHeld = cmd.GrabID;
+    }
+    if (cmd.GrabID != InitGrabHeld || cmd.GrabID == -1) {
+        IsGrabHeld = false;
+    }
+    if (!IsGrabHeld && InitGrabHeld != -1) {
+        LimitMag = -1.0f;
+    }
+    float desMag = desCrouch <= EA::Math::fAbs(desTurn) ? EA::Math::fAbs(desTurn) : desCrouch;
+    float desAng = EA::Math::fATan2(desCrouch, desTurn);
+    if (LimitMag < 0.0f || desMag <= ((LimitMag - 0.5f) >? 0.0f) ||
+        EA::Math::fAbs(minradian(desAng - LimitAng)) > deg2rad(90.0f)) {
+        desTurn = 0.0f;
+        desCrouch = 0.0f;
+        LimitMag = -1.0f;
+    }
+    Lean.RateSlide(desTurn, kNaturalAirLeanRate);
+    AnimLean.RateSlide(Lean.Value, kNaturalAirLeanRate);
+    Crouch.RateSlide(desCrouch, kNaturalAirCrouchRate);
+    Brake.RateSlide(0.0f, kNaturalAirBrakeRate);
+    tAIAnimID curID = RiderAnim->getCurrentAnimID(kSEQR_Body);
+    if (Crouch.Value == 0.0f && Brake.Value == 0.0f && Lean.Value == 0.0f && !IsGrabHeld) {
+        if (curID != kAID_AirCycle && RiderAnim->getCurrentAnimCategory(kSEQR_Body) != kANCAT_IntoAir) {
+            RiderAnim->play(kAID_AirCycle, false, -1.0f);
+        }
+        setControlState(CS_Spin);
+    } else if (RiderAnim->getCurrentAnimCategory(kSEQR_Body) != kANCAT_IntoAir) {
+        tAIAnimID desID = kAID_CruiseAirCrouch;
+        if (Crouch.Value <= (1.0f - EA::Math::fAbs(Lean.Value)) * 0.5f) {
+            desID = kAID_CruiseAirFwd;
+        }
+        if (desID != curID) {
+            RiderAnim->play(desID, false, -1.0f);
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("ai/control/naturalaircontrol", loseFocus__18cNaturalAirControl13eControlState);
 #ifdef SKIP_ASM
