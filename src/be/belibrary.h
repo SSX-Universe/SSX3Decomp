@@ -53,16 +53,17 @@ enum eBEGamePath {
     kGAMEPATH_NUM = 3,
 };
 
+// The PS2 numbering: the PSP build has a time trial mode (3) and event (4) that the PS2 game doesn't, so its
+// later values are one higher. cSectionMan::eventbegin pairs the modes with their events.
 enum eBEGameMode {
     kGAMEMODE_RACE = 0,
     kGAMEMODE_SLOPESTYLE = 1,
     kGAMEMODE_BIGAIR = 2,
-    kGAMEMODE_TIMETRIAL = 3,
-    kGAMEMODE_HALFPIPE = 4,
-    kGAMEMODE_FREERIDE = 5,
-    kGAMEMODE_TIMECHALLENGE = 6,
-    kGAMEMODE_PNTSCHALLENGE = 7,
-    kGAMEMODE_NUM = 8,
+    kGAMEMODE_HALFPIPE = 3,
+    kGAMEMODE_FREERIDE = 4,
+    kGAMEMODE_TIMECHALLENGE = 5,
+    kGAMEMODE_PNTSCHALLENGE = 6,
+    kGAMEMODE_NUM = 7,
 };
 
 enum eBEGameEvent {
@@ -70,18 +71,17 @@ enum eBEGameEvent {
     kGAMEEVENT_SLOPESTYLE = 1,
     kGAMEEVENT_SUPERPIPE = 2,
     kGAMEEVENT_BIGAIR = 3,
-    kGAMEEVENT_TIMETRIAL = 4,
-    kGAMEEVENT_RIVALTIME = 5,
-    kGAMEEVENT_RIVALPOINTS = 6,
-    kGAMEEVENT_TIME_PEAK1 = 7,
-    kGAMEEVENT_TIME_PEAK2 = 8,
-    kGAMEEVENT_TIME_PEAK3 = 9,
-    kGAMEEVENT_POINTS_PEAK1 = 10,
-    kGAMEEVENT_POINTS_PEAK2 = 11,
-    kGAMEEVENT_POINTS_PEAK3 = 12,
-    kGAMEEVENT_FREERIDE = 13,
-    kGAMEEVENT_MISSION = 14,
-    kGAMEEVENT_NUM = 15,
+    kGAMEEVENT_RIVALTIME = 4,
+    kGAMEEVENT_RIVALPOINTS = 5,
+    kGAMEEVENT_TIME_PEAK1 = 6,
+    kGAMEEVENT_TIME_PEAK2 = 7,
+    kGAMEEVENT_TIME_PEAK3 = 8,
+    kGAMEEVENT_POINTS_PEAK1 = 9,
+    kGAMEEVENT_POINTS_PEAK2 = 10,
+    kGAMEEVENT_POINTS_PEAK3 = 11,
+    kGAMEEVENT_FREERIDE = 12,
+    kGAMEEVENT_MISSION = 13,
+    kGAMEEVENT_NUM = 14,
 };
 
 // The goal getPlatinumGoal looks up. Its enumerators aren't known: callers pass a game event.

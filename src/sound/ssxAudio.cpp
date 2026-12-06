@@ -810,7 +810,7 @@ void cSSXAudio::func_002872A8()
     Unknown582C = cAudioInterface::getGame()->getAI()->getAITick();
     cBENewRaceInterface* race = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
     int mode = race->getGameMode();
-    if (mode == kGAMEMODE_FREERIDE || mode == kGAMEMODE_TIMECHALLENGE) {
+    if (mode == kGAMEMODE_TIMECHALLENGE || mode == kGAMEMODE_PNTSCHALLENGE) {
         cMusicSys* music = GetMusicSys();
         if (Unknown418) {
             music->unknownSlot4(0);
@@ -820,7 +820,7 @@ void cSSXAudio::func_002872A8()
         }
         if (!PlayHistoryExists(0, 0)) {
             int event = race->getGameEvent();
-            if (event == kGAMEEVENT_TIMETRIAL || event == kGAMEEVENT_RIVALTIME) {
+            if (event == kGAMEEVENT_RIVALTIME || event == kGAMEEVENT_RIVALPOINTS) {
                 if (race->getGamePath() != kGAMEPATH_MULTIPLAYER) {
                     Unknown5788 = 1;
                 } else {

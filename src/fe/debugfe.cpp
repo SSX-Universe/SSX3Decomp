@@ -128,18 +128,18 @@ bool cTrackFileMan::legalTrackMode(int location, eBEGameMode mode)
                 return true;
             }
             break;
-        case static_cast<eBEGameMode>(3):
+        case kGAMEMODE_HALFPIPE:
             if (id >= kLOCATION_BHP1 && id <= kLOCATION_EHP3) {
                 return true;
             }
             break;
-        case kGAMEMODE_FREERIDE:
         case kGAMEMODE_TIMECHALLENGE:
+        case kGAMEMODE_PNTSCHALLENGE:
             if (id >= kLOCATION_ABC1 && id <= kLOCATION_EBC3) {
                 return true;
             }
             break;
-        case static_cast<eBEGameMode>(4): {
+        case kGAMEMODE_FREERIDE: {
             cBENewRaceInterface* newRace =
                 static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
             if (newRace->getLocationType(id) == kLOCATIONTYPE_COURSE) {
@@ -474,11 +474,11 @@ cDebugMenuScreen::cDebugMenuScreen()
     CurrentHomo = 0;
     newRace->setNumberHumans(1);
     for (int i = 0; i < 3; i++) {
-        LastGamePathGameMode[i] = kGAMEMODE_HALFPIPE;
+        LastGamePathGameMode[i] = kGAMEMODE_FREERIDE;
     }
     newRace->setGamePath(kGAMEPATH_WORLDCIRCUIT);
-    newRace->setGameMode(kGAMEMODE_HALFPIPE);
-    newRace->setGameEvent(kGAMEEVENT_POINTS_PEAK3);
+    newRace->setGameMode(kGAMEMODE_FREERIDE);
+    newRace->setGameEvent(kGAMEEVENT_FREERIDE);
     currentLocation = 0;
     cBENetworkInterface::networkOpt.bIsNetworkGame = false;
     if (EnableOnline) {
@@ -647,7 +647,7 @@ void cDebugMenuScreen::update()
             cBENewRaceInterface* newRace =
                 static_cast<cBENewRaceInterface*>(SSXApp->getBE()->getInterface(kInt_Newrace));
             if (newRace->getGamePath() == kGAMEPATH_WORLDCIRCUIT) {
-                newRace->setGameMode(kGAMEMODE_HALFPIPE);
+                newRace->setGameMode(kGAMEMODE_FREERIDE);
                 newRace->setNumberAI(0);
                 newRace->submit();
             } else {
@@ -700,7 +700,7 @@ void cDebugMenuScreen::update()
                 static_cast<cBENewRaceInterface*>(SSXApp->getBE()->getInterface(kInt_Newrace));
             int event = newRace->getGameEvent();
             if (newRace->getGamePath() == kGAMEPATH_WORLDCIRCUIT) {
-                newRace->setGameMode(kGAMEMODE_HALFPIPE);
+                newRace->setGameMode(kGAMEMODE_FREERIDE);
                 newRace->setNumberAI(0);
             } else if (key == 3 || key == 2) {
                 do {
@@ -1144,14 +1144,14 @@ int cDebugMenuScreen::getMaxAIRiders(eBEGamePath path, eBEGameMode mode, eBEGame
     }
     switch (mode) {
     case kGAMEMODE_RACE:
-    case kGAMEMODE_HALFPIPE:
     case kGAMEMODE_FREERIDE:
     case kGAMEMODE_TIMECHALLENGE:
+    case kGAMEMODE_PNTSCHALLENGE:
         maxRiders = 0;
         break;
     case kGAMEMODE_SLOPESTYLE:
     case kGAMEMODE_BIGAIR:
-    case kGAMEMODE_TIMETRIAL:
+    case kGAMEMODE_HALFPIPE:
         maxRiders = 1;
         break;
     }
@@ -1506,7 +1506,7 @@ void cDebugLobbyScreen::func_0017DE70()
 {
     cBENewRaceInterface* race = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
     race->setGamePath(static_cast<eBEGamePath>(1));
-    race->setGameMode(static_cast<eBEGameMode>(4));
+    race->setGameMode(kGAMEMODE_FREERIDE);
     race->setNumberAI(0);
     race->setLocationID(0);
     race->submit();

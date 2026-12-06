@@ -2569,7 +2569,7 @@ void cSSXScriptEngine::AppendEndEventSequence()
 {
     cBENewRaceInterface* race = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
     eBEGameMode gameMode = race->getGameMode();
-    if (gameMode == kGAMEMODE_HALFPIPE) {
+    if (gameMode == kGAMEMODE_FREERIDE) {
         return;
     }
     if (!SSXApp->getGameManager()->bIsLastHeat) {
@@ -2620,7 +2620,7 @@ void cSSXScriptEngine::AppendEndEventSequence()
     if (race->getGamePath() != 0) {
         return;
     }
-    if (static_cast<unsigned int>(gameMode) >= kGAMEMODE_HALFPIPE) { // retail tests the range unsigned
+    if (static_cast<unsigned int>(gameMode) >= kGAMEMODE_FREERIDE) { // retail tests the range unsigned
         return;
     }
     cBENewPlayerInterface* player =

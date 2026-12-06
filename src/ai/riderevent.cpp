@@ -157,9 +157,9 @@ void cRider::flagEventPathEvent(const tPathEventNode* event, bool, bool)
     int location = race->getLocation()->locationID;
     bool isFinish = false;
     if (race->getGameMode() == kGAMEMODE_RACE || race->getGameMode() == kGAMEMODE_SLOPESTYLE
-        || race->getGameMode() == kGAMEMODE_TIMETRIAL || race->getGameMode() == kGAMEMODE_BIGAIR
-        || (race->getGameMode() == kGAMEMODE_FREERIDE && gameModeMan->bIsLastHeat)
+        || race->getGameMode() == kGAMEMODE_HALFPIPE || race->getGameMode() == kGAMEMODE_BIGAIR
         || (race->getGameMode() == kGAMEMODE_TIMECHALLENGE && gameModeMan->bIsLastHeat)
+        || (race->getGameMode() == kGAMEMODE_PNTSCHALLENGE && gameModeMan->bIsLastHeat)
         || location == kLOCATION_ASS1 || location == kLOCATION_DSS2 || location == kLOCATION_ESS3
         || location == kLOCATION_ABA1 || location == kLOCATION_CBA2 || location == kLOCATION_EBA3
         || location == kLOCATION_BHP1 || location == kLOCATION_CHP2 || location == kLOCATION_EHP3

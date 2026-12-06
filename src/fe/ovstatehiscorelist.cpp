@@ -35,14 +35,14 @@ void cOVStateHiScoreList::onCreateScreen()
         static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
     switch (newRace->getGameMode()) {
     case kGAMEMODE_RACE:
-    case kGAMEMODE_FREERIDE:
+    case kGAMEMODE_TIMECHALLENGE:
         showObjSafe("helptext02");
         break;
     case kGAMEMODE_SLOPESTYLE:
     case kGAMEMODE_BIGAIR:
-    case kGAMEMODE_TIMETRIAL:
     case kGAMEMODE_HALFPIPE:
-    case kGAMEMODE_TIMECHALLENGE:
+    case kGAMEMODE_FREERIDE:
+    case kGAMEMODE_PNTSCHALLENGE:
     default:
         hideObjSafe("helptext01");
         break;

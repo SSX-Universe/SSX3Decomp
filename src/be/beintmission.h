@@ -13,6 +13,7 @@
 // Back-end interface to the mission lists. Only the members decompiled so far are declared.
 class cBEMissionInterface : public cBEInterface {
 public:
+    void setNextSessionID(int id) { Unknown10 = id; } // PSP name
     virtual void submit();
     virtual void discard();
     virtual void readFromReplayFrame(cReplayFramePtr* frame);

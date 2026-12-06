@@ -108,6 +108,8 @@ public:
         return mMapStyle == kMAPSTYLE_FE_SELECTPEAKEVENT || mMapStyle == kMAPSTYLE_BE_SELECTPEAKEVENT;
     }
 
+    static void setMapStyle(eMapStyle style) { mMapStyle = style; } // PSP name
+
     static eMapStyle mMapStyle; // gp-0xB5C
     static eMapFEStartPoint mMapFEStart; // gp-0xB58
     static eMapState mMapState; // gp-0xB54

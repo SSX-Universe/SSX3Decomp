@@ -684,7 +684,7 @@ void cSSXAudio::func_0028E8C0(int code, int unknown)
                 cBENewRaceInterface* race =
                     static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
                 int mode = race->getGameMode();
-                if (mode != kGAMEMODE_FREERIDE && mode != kGAMEMODE_TIMECHALLENGE) {
+                if (mode != kGAMEMODE_TIMECHALLENGE && mode != kGAMEMODE_PNTSCHALLENGE) {
                     if (!Unknown6258) {
                         GetStreamSys()->MONITOR_Create(0, MUSIC_CALLBACK(func_0028E548), 0, 4,
                                                       GetMusicSys()->func_002B4908(), 0, 0);

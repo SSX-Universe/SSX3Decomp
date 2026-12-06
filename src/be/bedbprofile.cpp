@@ -365,10 +365,10 @@ bool cBECharProfileDB::func_00152460(eBELocationID location, eBEGameEvent event,
     }
     switch (event) {
         case kGAMEEVENT_RACE:
-        case kGAMEEVENT_TIMETRIAL:
-        case kGAMEEVENT_RIVALPOINTS:
+        case kGAMEEVENT_RIVALTIME:
         case kGAMEEVENT_TIME_PEAK1:
         case kGAMEEVENT_TIME_PEAK2:
+        case kGAMEEVENT_TIME_PEAK3:
         if (score < entry->uiHighScore) {
             entry->uiHighScore = score;
             return true;

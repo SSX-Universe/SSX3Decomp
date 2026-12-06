@@ -865,8 +865,8 @@ void cComputer::updateRiderDifficulty()
         mShouldTakeShortcuts = false;
     }
     cBENewRaceInterface* race = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
-    if (race->getGameMode() == kGAMEMODE_SLOPESTYLE || race->getGameMode() == kGAMEMODE_TIMECHALLENGE
-        || race->getGameMode() == kGAMEMODE_FREERIDE) {
+    if (race->getGameMode() == kGAMEMODE_SLOPESTYLE || race->getGameMode() == kGAMEMODE_PNTSCHALLENGE
+        || race->getGameMode() == kGAMEMODE_TIMECHALLENGE) {
         mShouldBeRandom = true;
     } else {
         mShouldBeRandom = false;
@@ -875,9 +875,9 @@ void cComputer::updateRiderDifficulty()
     setIndividualRiderDifficulty(
         level, static_cast<eBEDifficultyLevel>(player->getDifficultyLevel(race->getGameMode() == kGAMEMODE_RACE)));
     race = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
-    if (race->getGameEvent() == kGAMEEVENT_TIMETRIAL) {
+    if (race->getGameEvent() == kGAMEEVENT_RIVALTIME) {
         mPathDifficulty = 0;
-    } else if (race->getGameEvent() == kGAMEEVENT_RIVALTIME) {
+    } else if (race->getGameEvent() == kGAMEEVENT_RIVALPOINTS) {
         mPathDifficulty = 2;
     }
     bool superAI = cBERules::mRules.MyRules.UnknownBits2;

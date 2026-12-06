@@ -245,11 +245,11 @@ bool cUITemplate_MAP::isMapEventLocked(eBEGameEvent event, eBEPeakID peak)
     // nothing is locked on the selection maps
     if (isSelectPeakEvent())
         return false;
-    if (event == kGAMEEVENT_TIMETRIAL)
-        return player->isRivalEventLocked(0, static_cast<eBECharacters>(cBELibrary::getCharacterID(0)), peak, true);
     if (event == kGAMEEVENT_RIVALTIME)
+        return player->isRivalEventLocked(0, static_cast<eBECharacters>(cBELibrary::getCharacterID(0)), peak, true);
+    if (event == kGAMEEVENT_RIVALPOINTS)
         return player->isRivalEventLocked(0, static_cast<eBECharacters>(cBELibrary::getCharacterID(0)), peak, false);
-    if (event >= kGAMEEVENT_RIVALPOINTS && event <= kGAMEEVENT_POINTS_PEAK2)
+    if (event >= kGAMEEVENT_TIME_PEAK1 && event <= kGAMEEVENT_POINTS_PEAK3)
         return player->isEventLocked(0, static_cast<eBECharacters>(cBELibrary::getCharacterID(0)), event);
     return false;
 }
@@ -368,7 +368,7 @@ void cUITemplate_MAP::setupMenus()
                         text->setAsciiString(location.labelName);
                         text->setMiscData(index);
                     } else {
-                        if (location.gameEvent == kGAMEEVENT_TIMETRIAL) {
+                        if (location.gameEvent == kGAMEEVENT_RIVALTIME) {
                             strcpy(stringformat, "%S");
                             sprintf(string, stringformat, race->getLocationName(location.location));
                             text->setUnicodeString(string);
@@ -596,10 +596,10 @@ int cUITemplate_MAP::onWidgetEvent(cUIThing* widget, unsigned int event)
                     cGameModeMan* gameModeMan = SSXApp->getGameManager();
                     cBE::setState(0);
                     cBENewRaceInterface::mNextLocation = mSelectedLocation.location;
-                    race->setGameMode(static_cast<eBEGameMode>(4));
-                    race->setGameEvent(kGAMEEVENT_POINTS_PEAK3);
+                    race->setGameMode(kGAMEMODE_FREERIDE);
+                    race->setGameEvent(kGAMEEVENT_FREERIDE);
                     race->submit();
-                    gameModeMan->initGameMode(kGAMEEVENT_POINTS_PEAK3);
+                    gameModeMan->initGameMode(kGAMEEVENT_FREERIDE);
                     cGame* game = SSXApp->getGame();
                     if (game->getCurrentState() == 0xE) {
                         cGFUserSelectState* select = static_cast<cGFUserSelectState*>(game->getCurrentStateInstance());
@@ -671,8 +671,8 @@ int cUITemplate_MAP::onWidgetEvent(cUIThing* widget, unsigned int event)
                         cBENewRaceInterface* race =
                             static_cast<cBENewRaceInterface*>(SSXApp->getBE()->getInterface(kInt_Newrace));
                         cBE::setState(0);
-                        race->setGameMode(static_cast<eBEGameMode>(4));
-                        race->setGameEvent(kGAMEEVENT_POINTS_PEAK3);
+                        race->setGameMode(kGAMEMODE_FREERIDE);
+                        race->setGameEvent(kGAMEEVENT_FREERIDE);
                         race->submit();
                     }
                     if (static_cast<unsigned int>(mMapStyle - kMAPSTYLE_TRANSPORT) < 2) {

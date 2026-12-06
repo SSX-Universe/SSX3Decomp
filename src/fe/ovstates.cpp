@@ -1090,7 +1090,7 @@ void cOVTemplate_Dialog::onWidgetEvent(cUIThing* widget, unsigned int event)
                     static_cast<cBEMissionInterface*>(cBE::getBE()->getInterface(kInt_Mission));
                 cBE::setState(0);
                 race->setGameEvent(static_cast<eBEGameEvent>(0xC));
-                race->setGameMode(static_cast<eBEGameMode>(4));
+                race->setGameMode(kGAMEMODE_FREERIDE);
                 race->submit();
                 SSXApp->getGameManager()->initGameMode(0xC);
                 SSXApp->getGame()->getAI()->initFreeride();

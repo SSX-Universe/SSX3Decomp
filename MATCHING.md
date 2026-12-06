@@ -11,12 +11,12 @@ Snapshot as of 2026-12-06.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 10,214 | 67.62% |
-| Partial | 328 | 2.17% |
-| Not started | 4,564 | 30.21% |
+| Matching | 10,216 | 67.63% |
+| Partial | 330 | 2.18% |
+| Not started | 4,560 | 30.19% |
 | **Total** | **15,106** | |
 
-Code matched: 1,841,096 of 3,333,236 bytes (55.23%).
+Code matched: 1,842,840 of 3,333,236 bytes (55.29%).
 
 ## Per-file summary
 
@@ -45,9 +45,9 @@ Only files with at least one Matching or Partial function are listed here; files
 | `sound/ssxAudio` | 81 | 2 | 0 | 83 |
 | `fe/fepopup` | 79 | 3 | 1 | 83 |
 | `render/ps2graphicsman` | 71 | 11 | 48 | 130 |
+| `main/gamestate` | 77 | 3 | 3 | 83 |
 | `main/visualeffectsmenu` | 79 | 0 | 1 | 80 |
 | `fe/festatenetchallenge` | 71 | 7 | 1 | 79 |
-| `main/gamestate` | 75 | 1 | 7 | 83 |
 | `ai/ridermetrix` | 75 | 0 | 1 | 76 |
 | `visualfx/renderstateman` | 74 | 1 | 0 | 75 |
 | `fe/fememcard` | 67 | 0 | 0 | 67 |
@@ -32431,7 +32431,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `main/gamestate`
 
-75 matching, 1 partial, 7 not started (83 total)
+77 matching, 3 partial, 3 not started (83 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -32450,6 +32450,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cGFFinishlineState::cGFFinishlineState(void)` | Matching | 99.94% | 64 |
 | `cGFPreEventState::update` | Matching | 99.94% | 64 |
 | `cGFPodiumState::gainFocus(int)` | Matching | 99.93% | 56 |
+| `cGFFinishlineState::update` | Matching | 99.93% | 816 |
 | `cGFNextHeatState::gainFocus(int)` | Matching | 99.92% | 552 |
 | `cGFNextHeatState::update` | Matching | 99.91% | 600 |
 | `cGFEventStartState::gainFocus(int)` | Matching | 99.91% | 480 |
@@ -32459,16 +32460,19 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cGFEndState::gainFocus(int)` | Matching | 99.90% | 40 |
 | `cGFNextHeatState::loseFocus` | Matching | 99.90% | 40 |
 | `cGFEventStartState::loseFocus` | Matching | 99.88% | 448 |
+| `cGFGateState::gainFocus(int)` | Matching | 99.87% | 280 |
+| `cGFEventStartState::update` | Matching | 99.86% | 928 |
+| `cGFGateState::update` | Matching | 99.85% | 376 |
 | `cGFPreEventState::loseFocus` | Matching | 99.85% | 80 |
 | `cGFTrackStartState::preloadInit` | Matching | 99.83% | 320 |
 | `cGFTrackStartState::update` | Matching | 99.82% | 112 |
 | `cGFReplayStartState::loseFocus` | Matching | 99.80% | 40 |
-| `cGFGateState::update` | Matching | 99.74% | 376 |
-| `cGFGateState::gainFocus(int)` | Matching | 99.73% | 280 |
 | `cGFPreEventState::gainFocus(int)` | Matching | 99.58% | 152 |
+| `cGFUserSelectState::update` | Partial | 99.27% | 784 |
 | `cGFSectionLoadState::update` | Matching | 98.93% | 400 |
 | `cGFSessionTeleportState::gainFocus(int)` | Matching | 98.67% | 320 |
 | `cGFPostEventState::gainFocus(int)` | Matching | 97.85% | 192 |
+| `cGFTrackStartState::preloadUpdate` | Partial | 97.69% | 1264 |
 | `cGFFinishlineState::loseFocus` | Matching | 97.61% | 176 |
 | `cGFRidingState::gainFocus(int)` | Matching | 97.29% | 152 |
 | `cGFTrackStartState::writeToReplayFrame(cReplayFramePtr *)` | Matching | 97.06% | 136 |

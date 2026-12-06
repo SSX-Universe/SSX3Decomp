@@ -131,8 +131,8 @@ cFEStateChallengePopup::cFEStateChallengePopup(cUIEngine* engine, cUIState* pare
     cBENewRaceInterface* newRace =
         static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
     newRace->setLocationID(0);
-    newRace->setGameMode(static_cast<eBEGameMode>(0));
-    newRace->setGameEvent(static_cast<eBEGameEvent>(0));
+    newRace->setGameMode(kGAMEMODE_RACE);
+    newRace->setGameEvent(kGAMEEVENT_RACE);
     newRace->submit();
     Unknown6D4 = 1;
 }

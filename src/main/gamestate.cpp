@@ -34,6 +34,7 @@
 #include "visualfx/transitions.h"
 #include "fe/ovstates.h"
 #include "visualfx/cutscenetransitionman.h"
+#include "fe/ovstatemap.h"
 
 INCLUDE_ASM("main/gamestate", gotoNextState__10cGameState);
 #ifdef SKIP_ASM
@@ -136,6 +137,74 @@ void cGFFinishlineState::gainFocus(int startupFlag)
 #endif
 
 INCLUDE_ASM("main/gamestate", update__18cGFFinishlineState);
+#ifdef SKIP_ASM
+// Shows the finish overlay after its delay, waits for the players to stop, then plays the end-of-event sequence
+// and hides the overlay's results once it has loaded.
+void cGFFinishlineState::update()
+{
+    cBENewRaceInterface* newRace = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
+    if (mShowEventResultsDelay != 0 && --mShowEventResultsDelay == 0) {
+        if (!SSXApp->getGame()->getReplay()->isPlayback()) {
+            cOVStateManager::triggerFinishOverlay();
+            if (mSubState != 2) {
+                cUIState* overlay = SSXApp->getGame()->getUI()->getStateStack()->findState(GetHashValue32("finishov"));
+                if (overlay != 0) {
+                    overlay->handleEvent(0, 0);
+                }
+            }
+        }
+    }
+    switch (mSubState) {
+    case 0: {
+        cAI* pAI = SSXApp->getGame()->getAI();
+        int numPlayers = pAI->getNumPlayers();
+        cGameModeMan* pGameModeManager = SSXApp->getGameManager();
+        if (!D_005366A8[0]) {
+            for (int currPlayer = 0; currPlayer < numPlayers; currPlayer++) {
+                static const float kVelocityStopThresholdCPS = kph2cps(10.0f);
+                if (~pAI->getPlayer(currPlayer)->getVelocity() > kVelocityStopThresholdCPS) {
+                    return;
+                }
+            }
+        }
+        bool isEvent = newRace->getGameMode() != kGAMEMODE_FREERIDE;
+        bool waitForResults = isEvent && pGameModeManager->bIsLastHeat && !pGameModeManager->bAreResultsLocked;
+        if (waitForResults) {
+            return;
+        }
+        ScriptEngine->ResetNISList(keNISList_Main);
+        ScriptEngine->AppendEndEventSequence();
+        ScriptEngine->ReadyNISList(keNISList_Main);
+        if (ScriptEngine->GetNISListLength(keNISList_Main) > 0) {
+            mNextState = 12;
+        }
+        if (newRace->getGameMode() == kGAMEMODE_RACE) {
+            cBEAggressionInterface::getThis()->regressAggression();
+        }
+        mSubState = 1;
+        break;
+    }
+    case 1: {
+        if (ScriptEngine->GetNISListState(keNISList_Main) == 1) {
+            return;
+        }
+        cUIState* overlay = SSXApp->getGame()->getUI()->getStateStack()->findState(GetHashValue32("finishov"));
+        if (overlay != 0) {
+            overlay->handleEvent(1, 0);
+        }
+        SSXApp->getGame()->getLoadIndicator()->Hide(static_cast<cBXLoadIndicator::eLoadIndicator>(4));
+        mSubState = 2;
+        break;
+    }
+    case 2:
+        if (newRace->getGamePath() == kGAMEPATH_WORLDCIRCUIT
+            && newRace->getGameMode() == kGAMEMODE_FREERIDE) {
+            gotoNextState();
+        }
+        break;
+    }
+}
+#endif
 
 INCLUDE_ASM("main/gamestate", loseFocus__18cGFFinishlineState);
 #ifdef SKIP_ASM
@@ -178,7 +247,7 @@ INCLUDE_ASM("main/gamestate", __18cGFEventStartState);
 cGFEventStartState::cGFEventStartState()
 {
     mNextState = 2;
-    mSubState = 4;
+    mSubState = keEventStartSubState_Complete;
     mPurgeCPURiders = false;
     mHasTransitionNIS = false;
     mOverlayDone = false;
@@ -218,7 +287,7 @@ void cGFEventStartState::gainFocus(int startupFlag)
         ScriptEngine->ReadyNISList(keNISList_Main);
         break;
     case 1: {
-        bool halfpipe = race->getGameMode() == kGAMEMODE_HALFPIPE;
+        bool halfpipe = race->getGameMode() == kGAMEMODE_FREERIDE;
         if (!halfpipe) {
             ScriptEngine->ResetNISList(keNISList_Main);
             ScriptEngine->AppendStartSequence(static_cast<eNISStartSituation>(0));
@@ -227,13 +296,120 @@ void cGFEventStartState::gainFocus(int startupFlag)
         break;
     }
     }
-    mSubState = 0;
+    mSubState = keEventStartSubState_WaitNISTransition;
 }
 #endif
 
 INCLUDE_RODATA("main/gamestate", D_0047C010);
 
 INCLUDE_ASM("main/gamestate", update__18cGFEventStartState);
+#ifdef SKIP_ASM
+// Sets up an event behind the loading indicator: readies it, picks the ranking, loads the riders, then waits
+// for the start NIS before moving on.
+void cGFEventStartState::update()
+{
+    if (mSubState < keEventStartSubState_WaitNIS) {
+        SSXApp->getGame()->getLoadIndicator()->Show(cBXLoadIndicator::keLoadIndicator_Event);
+        if (ScriptEngine->GetNISListPlayState(keNISList_Main) == 4) {
+            ScriptEngine->PauseNISList(keNISList_Main, true);
+        }
+    } else {
+        if (ScriptEngine->GetNISListPlayState(keNISList_Main) == 3) {
+            ScriptEngine->PauseNISList(keNISList_Main, false);
+        }
+        SSXApp->getGame()->getLoadIndicator()->Hide(cBXLoadIndicator::keLoadIndicator_Event);
+    }
+    switch (mSubState) {
+    case keEventStartSubState_WaitNISTransition:
+        if (!ScriptEngine->IsActiveNISInTransition()) {
+            mSubState = keEventStartSubState_SetupEvent;
+        }
+        break;
+    case keEventStartSubState_SetupEvent: {
+        cBENewRaceInterface* newRace = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
+        ReadyEvent();
+        int gameMode = newRace->getGameMode();
+        int gamePath = newRace->getGamePath();
+        int gameEvent = newRace->getGameEvent();
+        if (gameMode == kGAMEMODE_FREERIDE || (gameMode == kGAMEMODE_TIMECHALLENGE && gameEvent != kGAMEEVENT_RIVALTIME)
+            || (gameMode == kGAMEMODE_PNTSCHALLENGE && gameEvent != kGAMEEVENT_RIVALPOINTS)) {
+            mpGame->getAI()->prepareToPurgeComputerRiders();
+            mpGame->getAI()->prepareToPurgeComputerActors();
+            mPurgeCPURiders = true;
+        } else if (gamePath == kGAMEPATH_WORLDCIRCUIT) {
+            mpGame->getAI()->initAIRiders();
+            if (mpGame->getAI()->NumberOfComputersAllocated == 0) {
+                if (gameMode == kGAMEMODE_RACE) {
+                    mpGame->getAI()->initAIActors(0);
+                } else {
+                    mpGame->getAI()->initAIActors(2);
+                }
+            }
+            mpGame->getAI()->ComputerActorsActive = false;
+        }
+        mpGame->getAI()->setRaceRankType(AI_RR_None);
+        if (gameMode == kGAMEMODE_TIMECHALLENGE || gameMode == kGAMEMODE_RACE) {
+            mpGame->getAI()->setRaceRankType(AI_RR_DistToFinish);
+        } else if (gameMode != kGAMEMODE_FREERIDE) {
+            mpGame->getAI()->setRaceRankType(AI_RR_TotalPoints);
+        }
+        mSubState = keEventStartSubState_WaitLoading;
+        break;
+    }
+    case keEventStartSubState_WaitLoading:
+        if (!mpGame->getAI()->isAILoadedAndReady()) {
+            mpGame->getAI()->loadRiders();
+            return;
+        }
+        mSubState = keEventStartSubState_WaitNIS;
+        break;
+    case keEventStartSubState_WaitNIS: {
+        if (ScriptEngine->GetNISListPlayState(keNISList_AuxTransition) != 0) {
+            return;
+        }
+        if (mpGame->getAI()->NumberOfActorsAllocated > 0) {
+            mpGame->getAI()->ComputerActorsActive = true;
+        }
+        if (mpGame->getAI()->NumberOfComputersAllocated > 0) {
+            mpGame->getAI()->ComputerRidersActive = true;
+        }
+        if (ScriptEngine->GetNISListState(keNISList_Main) == 2) {
+            ScriptEngine->PlayNISList(keNISList_Main, mHasTransitionNIS == false, true);
+            return;
+        }
+        int playState = ScriptEngine->GetNISListPlayState(keNISList_Main);
+        int category = ScriptEngine->GetNISListScriptCategory(keNISList_Main, 0);
+        bool playing = playState != 0 && category != keSSXScriptCategory_wcracestartframe;
+        if (playing) {
+            return;
+        }
+        cBENewRaceInterface* newRace = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
+        if (newRace->getGameMode() != kGAMEMODE_FREERIDE) {
+            mpGame->getAI()->resolveRace();
+            if (mpGame->getAI()->NumberOfComputersAllocated > 0) {
+                mpGame->getAI()->ComputerRidersActive = true;
+            }
+        }
+        if (mPurgeCPURiders) {
+            if (!mpGame->getAI()->isReadyToPurgeComputerRiders()) {
+                break;
+            }
+            if (!mpGame->getAI()->isReadyToPurgeComputerActors()) {
+                break;
+            }
+            mpGame->getAI()->cleanupAfterRace();
+            mpGame->getAI()->cleanupActors();
+            mPurgeCPURiders = false;
+        }
+        mSubState = keEventStartSubState_Complete;
+        gotoNextState();
+        break;
+    }
+    case keEventStartSubState_Complete:
+        break;
+    }
+}
+#endif
 
 INCLUDE_ASM("main/gamestate", loseFocus__18cGFEventStartState);
 #ifdef SKIP_ASM
@@ -251,14 +427,14 @@ void cGFEventStartState::loseFocus()
         mpGame->getAI()->initFreeride();
         mpGame->getReplay()->startRace();
     }
-    if (mode != kGAMEMODE_HALFPIPE) {
+    if (mode != kGAMEMODE_FREERIDE) {
         mpGame->getAI()->restart(AIS_PreRace);
         mpGame->getAI()->ComputerRidersActive = true;
     }
     mpGame->getAI()->setRaceRankType(AI_RR_None);
-    if (mode == kGAMEMODE_FREERIDE || mode == kGAMEMODE_RACE) {
+    if (mode == kGAMEMODE_TIMECHALLENGE || mode == kGAMEMODE_RACE) {
         mpGame->getAI()->setRaceRankType(AI_RR_DistToFinish);
-    } else if (mode != kGAMEMODE_HALFPIPE) {
+    } else if (mode != kGAMEMODE_FREERIDE) {
         mpGame->getAI()->setRaceRankType(AI_RR_TotalPoints);
     }
     cWScriptMan::TheWScriptMan->purgeMissions();
@@ -342,7 +518,7 @@ void cGFGateState::gainFocus(int)
     mpGame->getReplay()->startRace();
     cBENewRaceInterface* race = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
     eBEGameMode mode = race->getGameMode();
-    if (mode == kGAMEMODE_HALFPIPE || mode == kGAMEMODE_FREERIDE || mode == kGAMEMODE_TIMECHALLENGE) {
+    if (mode == kGAMEMODE_FREERIDE || mode == kGAMEMODE_TIMECHALLENGE || mode == kGAMEMODE_PNTSCHALLENGE) {
         gotoNextState();
     } else {
         mpGame->getAI()->setAIState(AIS_Countdown);
@@ -416,7 +592,7 @@ void cGFRidingState::gainFocus(int startupFlag)
 {
     mpGame->getAI()->setAIState(AIS_Race);
     if (static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace))->getGameMode()
-        != kGAMEMODE_HALFPIPE) {
+        != kGAMEMODE_FREERIDE) {
         mpGame->getAI()->ComputerRidersActive = true;
         mpGame->getAI()->ComputerActorsActive = false;
     }
@@ -499,6 +675,132 @@ INCLUDE_RODATA("main/gamestate", D_0047C038);
 INCLUDE_RODATA("main/gamestate", D_0047C048);
 
 INCLUDE_ASM("main/gamestate", preloadUpdate__18cGFTrackStartState);
+#ifdef SKIP_ASM
+// Preloads a track in steps: queues the arrival sequences once the track has loaded, waits for the NIS lists,
+// swaps the computer riders for the next event's, loads them and resolves the race.
+// 97.69%: same behaviour; see docs/problematic_functions.md.
+void cGFTrackStartState::preloadUpdate()
+{
+    mPreLoadTicks++;
+    switch (mPreLoadState) {
+    case 0: {
+        if (!ScriptEngine->IsLoadTrackComplete()) {
+            break;
+        }
+        ScriptEngine->ReadyNISList(keNISList_Main);
+        cSectionMan* sections = SSXApp->getGame()->getSectionMan();
+        int location = sections->mBELocationID;
+        bool isBackCountry = static_cast<unsigned int>(location - 14) < 3;
+        if (mPlayFirstTimeBCVideo) {
+            if (location == 14) {
+                ScriptEngine->func_00278E20(keNISList_AuxTransition, 29, 3);
+                cAudioInterface::bxAudio()->func_0028CD48();
+                cAudioInterface::bxAudio()->GetMusicSys()->func_002B3A70();
+                ScriptEngine->AddToNISListByScriptCategory(keNISList_AuxTransition, static_cast<eSSXScriptCategory>(0),
+                                                          3, false, -1, -1, -1);
+                ScriptEngine->AddToNISListByScriptCategory(keNISList_AuxTransition, static_cast<eSSXScriptCategory>(1),
+                                                          3, false, -1, -1, -1);
+            } else {
+                ScriptEngine->func_00278E20(keNISList_AuxTransition, location == 15 ? 30 : 31, 3);
+                ScriptEngine->AddToNISListByScriptCategory(keNISList_AuxTransition, static_cast<eSSXScriptCategory>(16),
+                                                          3, false, -1, -1, -1);
+                ScriptEngine->AddToNISListByScriptCategory(keNISList_AuxTransition, static_cast<eSSXScriptCategory>(17),
+                                                          3, false, -1, -1, -1);
+            }
+            ScriptEngine->ReadyNISList(keNISList_AuxTransition);
+        } else if (sections->mWaitTransport && isBackCountry) {
+            ScriptEngine->AddToNISListByScriptCategory(keNISList_AuxTransition, static_cast<eSSXScriptCategory>(16), 3,
+                                                      false, -1, -1, -1);
+            ScriptEngine->AddToNISListByScriptCategory(keNISList_AuxTransition, static_cast<eSSXScriptCategory>(17), 3,
+                                                      false, -1, -1, -1);
+        }
+        mPreLoadState = 1;
+        break;
+    }
+    case 1: {
+        bool listsLoaded = false;
+        bool mainLoaded = ScriptEngine->GetNISListState(keNISList_Main) != 1;
+        if (mainLoaded && ScriptEngine->GetNISListState(keNISList_AuxTransition) != 1) {
+            listsLoaded = true;
+        }
+        if (listsLoaded) {
+            mPreLoadState = 2;
+        }
+        break;
+    }
+    case 2: {
+        if (!mpGame->getAI()->isReadyToPurgeComputerRiders()) {
+            break;
+        }
+        if (!mpGame->getAI()->isReadyToPurgeComputerActors()) {
+            break;
+        }
+        cBENewRaceInterface* newRace = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
+        cBENewPlayerInterface* newPlayer =
+            static_cast<cBENewPlayerInterface*>(cBE::getBE()->getInterface(kInt_Newplayer));
+        cGameModeMan* pGameModeManager = SSXApp->getGameManager();
+        if (newRace->getGameEvent() < kGAMEEVENT_TIME_PEAK1 || newRace->getGameEvent() > kGAMEEVENT_POINTS_PEAK3) {
+            pGameModeManager->initGameMode(newRace->getGameEvent());
+        }
+        int numAI = pGameModeManager->iNumberAI - pGameModeManager->iSimAI;
+        int numPlayers = mpGame->getAI()->getNumPlayers();
+        newRace->setNumberAI(numAI);
+        newRace->submit();
+        for (int i = 0; i < numAI; i++) {
+            int iRider = i + numPlayers;
+            newPlayer->setRiderCharID(iRider, pGameModeManager->iCharacters[iRider]);
+            newPlayer->setRiderCheatCharID(iRider, pGameModeManager->iCheatCharacters[iRider]);
+        }
+        newPlayer->submit();
+        mpGame->getAI()->cleanupAfterRace();
+        mpGame->getAI()->cleanupActors();
+        bool isCircuitRace = false;
+        if (newRace->getGameMode() == kGAMEMODE_RACE && newRace->getGamePath() == kGAMEPATH_WORLDCIRCUIT) {
+            isCircuitRace = true;
+        }
+        mpGame->getAI()->initAIRiders();
+        if (numAI == 0 && isCircuitRace) {
+            if (newRace->getGameMode() == kGAMEMODE_RACE) {
+                mpGame->getAI()->initAIActors(0);
+            } else {
+                mpGame->getAI()->initAIActors(2);
+            }
+        }
+        mPreLoadState = 3;
+        break;
+    }
+    case 3:
+        if (mpGame->getAI()->isAILoadedAndReady()) {
+            cBENewRaceInterface* newRace = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
+            int gameMode = newRace->getGameMode();
+            if (gameMode == kGAMEMODE_RACE) {
+                mpGame->getAI()->resolveRace();
+                if (mpGame->getAI()->NumberOfComputersAllocated > 0) {
+                    mpGame->getAI()->ComputerRidersActive = true;
+                }
+                if (mpGame->getAI()->NumberOfActorsAllocated > 0) {
+                    mpGame->getAI()->ComputerActorsActive = true;
+                }
+            }
+            if (gameMode == kGAMEMODE_TIMECHALLENGE && newRace->getGamePath() == kGAMEPATH_WORLDCIRCUIT) {
+                mpGame->getAI()->initFreeride();
+            }
+            mPreLoadState = 4;
+        } else {
+            mpGame->getAI()->loadRiders();
+        }
+        break;
+    case 4:
+        if (mPlayFirstTimeBCVideo && mPreLoadTicks < 180) {
+            return;
+        }
+        mPreLoadState = 5;
+        break;
+    case 5:
+        break;
+    }
+}
+#endif
 
 INCLUDE_ASM("main/gamestate", preloadCancel__18cGFTrackStartState);
 #ifdef SKIP_ASM
@@ -777,7 +1079,7 @@ cGFUserSelectState::cGFUserSelectState()
     mNextState = 4;
     mNextLocation = 23;
     mOverlayDone = false;
-    mMode = 0;
+    mMode = keUserSelectMode_Lodge;
 }
 #endif
 
@@ -794,11 +1096,11 @@ void cGFUserSelectState::gainFocus(int startupFlag)
     mpGame->getAI()->setAIState(AIS_PreRace);
     mpGame->getAI()->getPlayer(0)->BoostPowerBar = 0.0f;
     mNextLocation = 0x17;
-    mCurrState = 0;
-    mMode = startupFlag;
+    mCurrState = US_WAITSTARTNIS;
+    mMode = static_cast<eUserSelectMode>(startupFlag);
     mOverlayDone = false;
     mWaitingForOverlay = false;
-    if (mMode == 1) {
+    if (mMode == keUserSelectMode_TransportPauseMenu) {
         mOverlayDone = true;
         cBE::getBE()->getInterface(kInt_Newrace);
         mNextLocation = cBENewRaceInterface::mNextLocation;
@@ -807,7 +1109,7 @@ void cGFUserSelectState::gainFocus(int startupFlag)
         SSXApp->getGame()->partialRestart();
     }
     switch (mMode) {
-    case 0:
+    case keUserSelectMode_Lodge:
         ScriptEngine->AddToNISListByScriptCategory(keNISList_AuxTransition, keSSXScriptCategory_wclodgearrive, 3, false,
                                                   -1, -1, -1);
         ScriptEngine->AddToNISListByScriptCategory(keNISList_AuxTransition, keSSXScriptCategory_wclodgeleave, 1, false,
@@ -815,22 +1117,117 @@ void cGFUserSelectState::gainFocus(int startupFlag)
         ScriptEngine->ReadyNISList(keNISList_AuxTransition);
         ScriptEngine->PlayNISList(keNISList_AuxTransition, true, false);
         break;
-    case 1:
-    case 2:
-    case 3:
-        if (mMode != 1) {
+    case keUserSelectMode_TransportPauseMenu:
+    case keUserSelectMode_Transport:
+    case keUserSelectMode_TransportNoTransitionIn:
+        if (mMode != keUserSelectMode_TransportPauseMenu) {
             ScriptEngine->AddToNISListByScriptCategory(keNISList_AuxTransition, keSSXScriptCategory_wctransportstart,
                                                       3, false, -1, -1, -1);
         }
         ScriptEngine->ReadyNISList(keNISList_AuxTransition);
         SSXApp->getGame()->getAI()->getPlayer(0)->initAlways();
-        ScriptEngine->PlayNISList(keNISList_AuxTransition, mMode == 2, false);
+        ScriptEngine->PlayNISList(keNISList_AuxTransition, mMode == keUserSelectMode_Transport, false);
         break;
     }
 }
 #endif
 
 INCLUDE_ASM("main/gamestate", update__18cGFUserSelectState);
+#ifdef SKIP_ASM
+// Runs the lodge or transport choice: waits for the transition NIS, shows the overlay, then plays the
+// transport sequence and loads the next location while it loops.
+// 99.27%: retail reads mMode again after the pause state pop (docs/problematic_functions.md).
+void cGFUserSelectState::update()
+{
+    switch (mCurrState) {
+    case US_WAITSTARTNIS: {
+        int playState = ScriptEngine->GetNISListPlayState(keNISList_AuxTransition);
+        if (playState != 4 && playState != 5 && playState != 0) {
+            return;
+        }
+        if (mMode == keUserSelectMode_Lodge) {
+            cOVStateManager::triggerOverlay(static_cast<tOVStateEnum>(31));
+            cPauseState::push(kPauseState_Menu);
+            mOverlayDone = false;
+        } else if (mMode == keUserSelectMode_Transport) {
+            bool isFreeride = false;
+            cBENewRaceInterface* race = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
+            bool isPeakLocation = race->getLocation()->locationID > 16;
+            if (isPeakLocation && race->getGameMode() == kGAMEMODE_FREERIDE) {
+                isFreeride = true;
+            }
+            if (isFreeride) {
+                cUITemplate_MAP::setMapStyle(kMAPSTYLE_TRANSPORT);
+            } else {
+                cUITemplate_MAP::setMapStyle(kMAPSTYLE_EOE_TRANSPORT);
+            }
+            cOVStateManager::triggerOverlay(static_cast<tOVStateEnum>(33));
+            cPauseState::push(kPauseState_Menu);
+            mOverlayDone = false;
+        }
+        mCurrState = US_WAITOVERLAY;
+        break;
+    }
+    case US_WAITOVERLAY: {
+        if (!mOverlayDone) {
+            return;
+        }
+        ScriptEngine->DisallowNISListSkip(30);
+        bool fromPauseMenu = mMode == keUserSelectMode_TransportPauseMenu;
+        if (!fromPauseMenu) {
+            cPauseState::pop();
+        }
+        if (mMode != keUserSelectMode_Lodge) {
+            cBENewRaceInterface* race = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
+            int currLocation = race->getLocation()->locationID;
+            bool isDestBackCountry = static_cast<unsigned int>(mNextLocation - 14) < 3;
+            bool isSourceBackCountry = static_cast<unsigned int>(currLocation - 14) < 3;
+            if (mNextLocation == currLocation && !isDestBackCountry) {
+                mCurrState = US_WAITEND;
+                cBEMissionInterface* mission =
+                    static_cast<cBEMissionInterface*>(cBE::getBE()->getInterface(kInt_Mission));
+                mission->setNextSessionID(1);
+                SSXApp->getGame()->setState(15, 0, false);
+                return;
+            }
+            if (isDestBackCountry && race->getGamePath() == kGAMEPATH_WORLDCIRCUIT) {
+                mOverlayDone = false;
+            }
+            ScriptEngine->PlayTransportSequence(!isDestBackCountry && !isSourceBackCountry, true);
+        }
+        mCurrState = US_WAITLEAVE;
+        break;
+    }
+    case US_WAITLEAVE:
+        if (mMode != keUserSelectMode_Lodge) {
+            int category = ScriptEngine->GetNISListScriptCategory(keNISList_AuxTransition, 0);
+            if (category == keSSXScriptCategory_wctransportheliintransitloop
+                || category == keSSXScriptCategory_wctransportgondolaintransitloop) {
+                if (!mOverlayDone) {
+                    if (!mWaitingForOverlay) {
+                        mWaitingForOverlay = true;
+                        mOverlayDone = true;
+                    }
+                    return;
+                }
+                mWaitingForOverlay = false;
+                SSXApp->getGame()->getSectionMan()->mWaitTransport = true;
+                SSXApp->getGame()->getSectionMan()->load(static_cast<eBELocationID>(mNextLocation), kSMMode_Default);
+            } else {
+                if (category == keSSXScriptCategory_wctransportheliintransitstart
+                    || category == keSSXScriptCategory_wctransportgondolaintransitstart) {
+                    SSXApp->getGame()->getLoadIndicator()->Show(cBXLoadIndicator::keLoadIndicator_Section);
+                }
+                return;
+            }
+        } else {
+            gotoNextState();
+        }
+        mCurrState = US_WAITEND;
+        break;
+    }
+}
+#endif
 
 INCLUDE_ASM("main/gamestate", writeToReplayFrame__18cGFUserSelectStateP15cReplayFramePtr);
 #ifdef SKIP_ASM
@@ -1022,7 +1419,7 @@ void cGFPreEventState::ResetGameState()
 {
     ScriptEngine->ResetNISList(keNISList_Main);
     bool isHalfpipe = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace))->getGameMode()
-                      == kGAMEMODE_HALFPIPE;
+                      == kGAMEMODE_FREERIDE;
     if (!isHalfpipe) {
         mpGame->getAI()->restart(AIS_PreRace);
         mpGame->getAI()->ComputerRidersActive = true;

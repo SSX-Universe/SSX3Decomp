@@ -331,12 +331,12 @@ bool cUnknownOVState4726A0::onGainTransition(bool gained)
         cBENewRaceInterface* race =
             static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
         int mode = race->getGameMode();
-        if (mode == kGAMEMODE_BIGAIR || mode == kGAMEMODE_TIMETRIAL) {
+        if (mode == kGAMEMODE_BIGAIR || mode == kGAMEMODE_HALFPIPE) {
             cUIThing* thing = mpScreen->getObjectByHashName(GetHashValue32("screendata"));
             t3Vector pos;
             thing->getPosition(pos);
             thing->setPosition(t3Vector(pos.x + 130.0f, pos.y, pos.z));
-        } else if (mode == kGAMEMODE_FREERIDE || mode == kGAMEMODE_TIMECHALLENGE) {
+        } else if (mode == kGAMEMODE_TIMECHALLENGE || mode == kGAMEMODE_PNTSCHALLENGE) {
             cUIThing* thing = mpScreen->getObjectByHashName(GetHashValue32("vsGroup"));
             t3Vector pos;
             thing->getPosition(pos);

@@ -70,10 +70,20 @@ public:
 // The state at the start of an event.
 class cGFEventStartState : public cGameState {
 public:
+    // PSP names.
+    enum eEventStartSubState {
+        keEventStartSubState_WaitNISTransition = 0,
+        keEventStartSubState_SetupEvent = 1,
+        keEventStartSubState_WaitLoading = 2,
+        keEventStartSubState_WaitNIS = 3,
+        keEventStartSubState_Complete = 4,
+    };
+
     cGFEventStartState();
     virtual ~cGFEventStartState() {}
     void ReadyEvent(); // PSP name
     virtual void gainFocus(int startupFlag);
+    virtual void update();
     virtual void loseFocus();
     void writeToReplayFrame(cReplayFramePtr* frame);
     void readFromReplayFrame(cReplayFramePtr* frame);
@@ -81,7 +91,7 @@ public:
     /* 0x10 */ bool mPurgeCPURiders;
     /* 0x14 */ bool mHasTransitionNIS;
     /* 0x18 */ bool mPauseOnLoad;
-    /* 0x1C */ int mSubState; // eEventStartSubState in the PSP build
+    /* 0x1C */ eEventStartSubState mSubState;
 };
 
 // The state before an event (no members of its own).
@@ -126,6 +136,7 @@ public:
     cGFFinishlineState();
     virtual ~cGFFinishlineState() {}
     virtual void gainFocus(int startupFlag);
+    virtual void update();
     virtual void loseFocus();
     void writeToReplayFrame(cReplayFramePtr* frame);
     void readFromReplayFrame(cReplayFramePtr* frame);
@@ -188,6 +199,7 @@ public:
     virtual void update();
     virtual void preloadCancel();
     virtual void preloadInit();
+    virtual void preloadUpdate();
 
     /* 0x10 */ int mPreLoadState; // 5 when preloading is done
     /* 0x14 */ bool mPlayFirstTimeBCVideo;
@@ -243,14 +255,30 @@ public:
 // The state choosing the next location.
 class cGFUserSelectState : public cGameState {
 public:
+    // PSP names.
+    enum eUserSelectStatus {
+        US_WAITSTARTNIS = 0,
+        US_WAITOVERLAY = 1,
+        US_WAITLEAVE = 2,
+        US_WAITEND = 3,
+    };
+    enum eUserSelectMode {
+        keUserSelectMode_Lodge = 0,
+        keUserSelectMode_TransportPauseMenu = 1,
+        keUserSelectMode_Transport = 2,
+        keUserSelectMode_TransportNoTransitionIn = 3,
+        keUserSelectMode_Num = 4,
+    };
+
     cGFUserSelectState();
     virtual void gainFocus(int startupFlag);
+    virtual void update();
     void setNextLocation(int location) { mNextLocation = location; } // PSP name
     void writeToReplayFrame(cReplayFramePtr* frame);
     void readFromReplayFrame(cReplayFramePtr* frame);
 
-    /* 0x10 */ int mCurrState; // eUserSelectStatus in the PSP build
-    /* 0x14 */ int mMode; // eUserSelectMode in the PSP build
+    /* 0x10 */ eUserSelectStatus mCurrState;
+    /* 0x14 */ eUserSelectMode mMode;
     /* 0x18 */ int mNextLocation;
     /* 0x1C */ bool mWaitingForOverlay;
     /* 0x20 */ bool mShowLoadMessage;

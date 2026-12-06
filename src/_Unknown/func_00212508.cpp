@@ -31,7 +31,7 @@ void cOVState_AUTOSAVE::onDestroyScreen()
         cBENewRaceInterface* race = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
         cBENewPlayerInterface* players =
             static_cast<cBENewPlayerInterface*>(cBE::getBE()->getInterface(kInt_Newplayer));
-        race->setGameMode(static_cast<eBEGameMode>(4));
+        race->setGameMode(kGAMEMODE_FREERIDE);
         race->setGameEvent(static_cast<eBEGameEvent>(0xC));
         race->setLocationID(players->getLastHub(0));
         race->submit();

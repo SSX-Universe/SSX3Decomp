@@ -684,7 +684,7 @@ void cOVState_PAUSE_OPTIONS::onPreRender2D()
             DisableTextWidget(label);
         }
     }
-    bool isHalfpipe = newRace->getGameMode() == kGAMEMODE_HALFPIPE;
+    bool isHalfpipe = newRace->getGameMode() == kGAMEMODE_FREERIDE;
     if (!isHalfpipe) {
         cUIThing* widget = mpScreen->getObjectByHashName(GetHashValue32("save"));
         if (widget) {

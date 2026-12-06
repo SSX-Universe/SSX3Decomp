@@ -409,7 +409,7 @@ INCLUDE_ASM("main/sectionman", eventbegin__11cSectionMan15eSectionManMode);
 void cSectionMan::eventbegin(eSectionManMode mode)
 {
     cBENewRaceInterface* race = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
-    bool skip = race->getGamePath() != 0 || race->getGameMode() != kGAMEMODE_HALFPIPE || isBackCountry()
+    bool skip = race->getGamePath() != 0 || race->getGameMode() != kGAMEMODE_FREERIDE || isBackCountry()
         || mode == kSMMode_Freeride;
     if (skip) {
         return;
@@ -420,34 +420,33 @@ void cSectionMan::eventbegin(eSectionManMode mode)
     }
     SSXApp->getGame()->getAI()->resetRidersStatTotals();
     SSXApp->getGame()->getAI()->EventTimerTick = 0;
-    // The mode and event values are raw: the PS2 numbering isn't confirmed against the PSP's.
     if (SSXApp->getGame()->getSectionMan()->isBackCountry()) {
-        race->setGameMode(static_cast<eBEGameMode>(4));
-        race->setGameEvent(static_cast<eBEGameEvent>(12));
+        race->setGameMode(kGAMEMODE_FREERIDE);
+        race->setGameEvent(kGAMEEVENT_FREERIDE);
     } else {
         switch (mode) {
         case kSMMode_None:
         case kSMMode_Freeride:
             break;
         case kSMMode_Race:
-            race->setGameMode(static_cast<eBEGameMode>(0));
-            race->setGameEvent(static_cast<eBEGameEvent>(0));
+            race->setGameMode(kGAMEMODE_RACE);
+            race->setGameEvent(kGAMEEVENT_RACE);
             break;
         case kSMMode_SlopeStype:
-            race->setGameMode(static_cast<eBEGameMode>(1));
-            race->setGameEvent(static_cast<eBEGameEvent>(1));
+            race->setGameMode(kGAMEMODE_SLOPESTYLE);
+            race->setGameEvent(kGAMEEVENT_SLOPESTYLE);
             break;
         case kSMMode_BigAir:
-            race->setGameMode(static_cast<eBEGameMode>(2));
-            race->setGameEvent(static_cast<eBEGameEvent>(3));
+            race->setGameMode(kGAMEMODE_BIGAIR);
+            race->setGameEvent(kGAMEEVENT_BIGAIR);
             break;
         case kSMMode_HalfPipe:
-            race->setGameMode(static_cast<eBEGameMode>(3));
-            race->setGameEvent(static_cast<eBEGameEvent>(2));
+            race->setGameMode(kGAMEMODE_HALFPIPE);
+            race->setGameEvent(kGAMEEVENT_SUPERPIPE);
             break;
         case kSMMode_TimeChallenge:
-            race->setGameMode(static_cast<eBEGameMode>(5));
-            race->setGameEvent(static_cast<eBEGameEvent>(4));
+            race->setGameMode(kGAMEMODE_TIMECHALLENGE);
+            race->setGameEvent(kGAMEEVENT_RIVALTIME);
             break;
         }
     }

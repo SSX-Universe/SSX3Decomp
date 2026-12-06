@@ -2212,7 +2212,7 @@ bool cRider::updateFinishTest()
 {
     if (isHuman() && !isPastFinishLine()) {
         cBENewRaceInterface* race = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
-        if (race->getGameMode() == kGAMEMODE_HALFPIPE) {
+        if (race->getGameMode() == kGAMEMODE_FREERIDE) {
             return isPastFinishLine();
         }
         if (SSXApp->getGameManager()->isTimed() && !cBERules::getNoCheckPoints()) {

@@ -273,7 +273,7 @@ bool cBENewPlayerInterface::isRivalEventLocked(int rider)
     int player = getPlayerID(rider);
     char character = tempPlayers[player].cCharacterID;
     eBEPeakID peak = cBELibrary::locationDB[cBELibrary::raceDB.iLocationIdx].segmentID;
-    if (cBELibrary::raceDB.cGameMode == kGAMEMODE_FREERIDE) {
+    if (cBELibrary::raceDB.cGameMode == kGAMEMODE_TIMECHALLENGE) {
         switch (peak) {
         case kPEAK_1:
             return cBELibrary::profileLib[profile][character].bPeak1TimeRCLocked;
@@ -337,17 +337,17 @@ bool cBENewPlayerInterface::isEventLocked(int rider, eBECharacters character, eB
 {
     int profile = cBELibrary::getProfileIndex(rider);
     switch (gameEvent) {
-    case static_cast<eBEGameEvent>(6): // time challenge, peak 1
+    case kGAMEEVENT_TIME_PEAK1: // time challenge, peak 1
         return cBELibrary::profileLib[profile][character].bPeak1TCLocked;
-    case static_cast<eBEGameEvent>(7): // time challenge, peak 2
+    case kGAMEEVENT_TIME_PEAK2: // time challenge, peak 2
         return cBELibrary::profileLib[profile][character].bPeak2TCLocked;
-    case static_cast<eBEGameEvent>(8): // time challenge, peak 3
+    case kGAMEEVENT_TIME_PEAK3: // time challenge, peak 3
         return cBELibrary::profileLib[profile][character].bPeak3TCLocked;
-    case static_cast<eBEGameEvent>(9): // freestyle challenge, peak 1
+    case kGAMEEVENT_POINTS_PEAK1: // freestyle challenge, peak 1
         return cBELibrary::profileLib[profile][character].bPeak1FCLocked;
-    case static_cast<eBEGameEvent>(10): // freestyle challenge, peak 2
+    case kGAMEEVENT_POINTS_PEAK2: // freestyle challenge, peak 2
         return cBELibrary::profileLib[profile][character].bPeak2FCLocked;
-    case static_cast<eBEGameEvent>(11): // freestyle challenge, peak 3
+    case kGAMEEVENT_POINTS_PEAK3: // freestyle challenge, peak 3
         return cBELibrary::profileLib[profile][character].bPeak3FCLocked;
     default:
         return false;
@@ -361,22 +361,22 @@ void cBENewPlayerInterface::setEventLocked(int rider, eBECharacters character, e
 {
     int profile = cBELibrary::getProfileIndex(rider);
     switch (gameEvent) {
-    case static_cast<eBEGameEvent>(6): // time challenge, peak 1
+    case kGAMEEVENT_TIME_PEAK1: // time challenge, peak 1
         cBELibrary::profileLib[profile][character].bPeak1TCLocked = locked;
         break;
-    case static_cast<eBEGameEvent>(7): // time challenge, peak 2
+    case kGAMEEVENT_TIME_PEAK2: // time challenge, peak 2
         cBELibrary::profileLib[profile][character].bPeak2TCLocked = locked;
         break;
-    case static_cast<eBEGameEvent>(8): // time challenge, peak 3
+    case kGAMEEVENT_TIME_PEAK3: // time challenge, peak 3
         cBELibrary::profileLib[profile][character].bPeak3TCLocked = locked;
         break;
-    case static_cast<eBEGameEvent>(9): // freestyle challenge, peak 1
+    case kGAMEEVENT_POINTS_PEAK1: // freestyle challenge, peak 1
         cBELibrary::profileLib[profile][character].bPeak1FCLocked = locked;
         break;
-    case static_cast<eBEGameEvent>(10): // freestyle challenge, peak 2
+    case kGAMEEVENT_POINTS_PEAK2: // freestyle challenge, peak 2
         cBELibrary::profileLib[profile][character].bPeak2FCLocked = locked;
         break;
-    case static_cast<eBEGameEvent>(11): // freestyle challenge, peak 3
+    case kGAMEEVENT_POINTS_PEAK3: // freestyle challenge, peak 3
         cBELibrary::profileLib[profile][character].bPeak3FCLocked = locked;
         break;
     default:

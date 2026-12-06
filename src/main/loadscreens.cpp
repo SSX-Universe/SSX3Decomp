@@ -504,7 +504,7 @@ void cGameLoadScreen::load()
     mpUI->setInput(new ("GLUIInput", 0x100, 0) cFEInput);
     cUIState* state;
     if (D_004A19D8 || (race->getGamePath() == kGAMEPATH_WORLDCIRCUIT &&
-                       (race->getGameMode() == kGAMEMODE_FREERIDE || race->getGameMode() == kGAMEMODE_TIMECHALLENGE))) {
+                       (race->getGameMode() == kGAMEMODE_TIMECHALLENGE || race->getGameMode() == kGAMEMODE_PNTSCHALLENGE))) {
         state = new ("cGameLoadStateOutLodge", 0, 0) cGameLoadStateOutLodge(mpUI);
         D_004A19D8 = 0;
     } else {
@@ -512,9 +512,9 @@ void cGameLoadScreen::load()
         // retail tests the modes with xori/beqz.
         bool worldCircuit = false;
         if (race->getGamePath() == kGAMEPATH_WORLDCIRCUIT) {
-            bool fromLodge = race->getGameMode() == kGAMEMODE_FREERIDE;
+            bool fromLodge = race->getGameMode() == kGAMEMODE_TIMECHALLENGE;
             if (!fromLodge) {
-                worldCircuit = race->getGameMode() != kGAMEMODE_TIMECHALLENGE;
+                worldCircuit = race->getGameMode() != kGAMEMODE_PNTSCHALLENGE;
             }
         }
         if (worldCircuit) {

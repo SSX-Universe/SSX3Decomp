@@ -261,7 +261,7 @@ bool cBENewRaceInterface::setGameMode(eBEGameMode mode)
         setNumberMission(0);
     }
     if (mode == 5) {
-        setGameEvent(static_cast<eBEGameEvent>(4));
+        setGameEvent(kGAMEEVENT_RIVALTIME);
     }
     return true;
 }
