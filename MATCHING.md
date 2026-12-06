@@ -11,12 +11,12 @@ Snapshot as of 2026-12-06.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 10,242 | 67.80% |
+| Matching | 10,243 | 67.81% |
 | Partial | 332 | 2.20% |
-| Not started | 4,532 | 30.00% |
+| Not started | 4,531 | 29.99% |
 | **Total** | **15,106** | |
 
-Code matched: 1,868,832 of 3,333,236 bytes (56.07%).
+Code matched: 1,869,696 of 3,333,236 bytes (56.09%).
 
 ## Per-file summary
 
@@ -365,6 +365,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `visualfx/speedboostfx` | 3 | 2 | 1 | 6 |
 | `visualfx/sunfx` | 4 | 1 | 0 | 5 |
 | `visualfx/trickboostfx` | 4 | 1 | 0 | 5 |
+| `ai/cmpturn` | 4 | 0 | 0 | 4 |
 | `ai/control/cruisecontrol` | 4 | 0 | 0 | 4 |
 | `ai/control/finishlinecontrol` | 4 | 0 | 0 | 4 |
 | `ai/control/ubergrindcontrol` | 4 | 0 | 0 | 4 |
@@ -389,7 +390,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `visualfx/boardsparkfx` | 4 | 0 | 1 | 5 |
 | `visualfx/playerindicatorfx` | 4 | 0 | 1 | 5 |
 | `worldpainter/worldpainterlayer` | 4 | 0 | 0 | 4 |
-| `ai/cmpturn` | 3 | 0 | 1 | 4 |
 | `bx/blockman` | 2 | 1 | 0 | 3 |
 | `bx/bx` | 3 | 0 | 0 | 3 |
 | `dirtysock/netconn` | 3 | 0 | 0 | 3 |
@@ -26933,10 +26933,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ai/cmpturn`
 
-3 matching, 0 partial, 1 not started (4 total)
+4 matching, 0 partial, 0 not started (4 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `cComputer::followPathCruise(tCruiseCmd &)` | Matching | 99.99% | 864 |
 | `cComputer::jumpSetupCruise(tCruiseCmd &)` | Matching | 99.98% | 432 |
 | `cComputer::calcTurn(t4Vector const &)` | Matching | 99.40% | 712 |
 | `cComputer::calculateTargetPos` | Matching | 96.39% | 112 |

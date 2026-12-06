@@ -1,5 +1,8 @@
 #include "common.h"
 #include "ai/computer.h"
+#include "ai/ai.h"
+#include "main/ssxapp.h"
+#include "main/game.h"
 #include "eamath.h"
 #include "replay/replaycache.h"
 
@@ -48,6 +51,72 @@ t4Vector cComputer::calculateTargetPos()
 #endif
 
 INCLUDE_ASM("ai/cmpturn", followPathCruise__9cComputerR10tCruiseCmd);
+#ifdef SKIP_ASM
+// Follows the path: steers at the target, keeps to a speed zone's speed, presses the board where the path asks
+// for it and boosts when it can. A jump event ahead switches to the jump setup; a target switches to the
+// chase or attack behaviour.
+void cComputer::followPathCruise(tCruiseCmd& cmd)
+{
+    const float kSpeedZoneTol = 138.8889f; // 5 km/h in cm/s; kph2cps(5.0f) loads it after mDesiredSpeed
+    cmd.setCruiseTurn(calcTurn(calculateTargetPos()));
+
+    bool isInZone;
+    bool isSpeedZone = checkForSpeedZone(mDesiredSpeed, isInZone);
+    if (isSpeedZone) {
+        float speed = ~Velocity;
+        if (speed > mDesiredSpeed + kSpeedZoneTol) {
+            if (isInZone) {
+                cmd.setCruiseBrake(1.0f);
+            }
+        } else if (speed < mDesiredSpeed - kSpeedZoneTol) {
+            if (isInZone) {
+                setupRecklessCrouch(cmd);
+            } else {
+                setupCrouch(cmd);
+            }
+        }
+    } else {
+        bool isReversed;
+        if (checkForBoardPress(isReversed)) {
+            float value = isReversed ? -1.0f : 1.0f;
+            if (mBoardPressTimer == 0) {
+                cmd.setBoardPress(-value);
+                mBoardPressTimer = 60;
+            } else if (mBoardPressTimer > 0) {
+                if (--mBoardPressTimer <= 0) {
+                    mBoardPressTimer = -1;
+                }
+                cmd.setBoardPress(-value);
+            } else {
+                cmd.setBoardPress(value);
+            }
+        } else {
+            mBoardPressTimer = 0;
+            if (BoostPowerBar >= 0.9f && UberStateSec > 0.0f && mRiderDifficulty > 50.0f) {
+                cmd.BoostHeld = true;
+            }
+            setupCrouch(cmd);
+        }
+    }
+
+    bool isPrewind;
+    bool toPipe;
+    bool toRail;
+    bool isSpin;
+    bool isFlip;
+    bool isAttack = false;
+    if (checkForJumpEvent(mDesiredSpeed, isPrewind, toPipe, toRail, isSpin, isFlip)) {
+        mTargetID = -1;
+        setCruiseLogic(0);
+    } else if (checkForTargets(isAttack)) {
+        if (isAttack) {
+            setCruiseLogic(3);
+        } else if (!SSXApp->Game->AI->getRider(mTargetID)->isHuman()) {
+            setCruiseLogic(2);
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("ai/cmpturn", jumpSetupCruise__9cComputerR10tCruiseCmd);
 #ifdef SKIP_ASM
