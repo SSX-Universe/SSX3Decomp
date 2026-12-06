@@ -3340,9 +3340,7 @@ segments:
       - [0x2914a0, cpp, _Unknown/func_003904A0]  # needs to be sorted
       - [0x2915e8, cpp, _Unknown/func_003905E8]  # needs to be sorted
       - [0x291c20, cpp, _Unknown/func_00390C20]  # needs to be sorted
-      - [0x291c60, cpp, _Unknown/func_00390C60]  # needs to be sorted
-      - [0x291ec8, cpp, _Unknown/func_00390EC8]  # needs to be sorted
-      - [0x291ef8, cpp, render/screentint]
+      - [0x291c60, cpp, render/screentint]
       - [0x291f20, cpp, _Unknown/func_00390F20]  # needs to be sorted
       - [0x2922a8, cpp, _Unknown/func_003912A8]  # needs to be sorted
       - [0x292360, cpp, _Unknown/func_00391360]  # needs to be sorted
@@ -5801,8 +5799,7 @@ segments:
       - [0x3a19c8, lit4]
       - [0x3a1a20, lit4, render/ps2bezierman]
       - [0x3a1a40, lit4, _Unknown/func_0038DC70]
-      - [0x3a1a48, lit4, _Unknown/func_00390C60]
-      - [0x3a1a58, lit4, _Unknown/func_00390EC8]
+      - [0x3a1a48, lit4, render/screentint]
       - [0x3a1a60, lit4, _Unknown/func_00393048]
       - [0x3a1b90, lit4, _Unknown/func_003948D0]
       - [0x3a1b98, lit4, _Unknown/func_00394AD8]
@@ -6040,6 +6037,8 @@ segments:
       - [0x3a4980, sdata, util/huffread]
       - [0x3a4998, sdata, util/menu]
       - [0x3a4a08, sdata]
+      - [0x3a4a30, .sdata, visualfx/avalanche]
+      - [0x3a4ac8, sdata]
       - [0x3a4b08, sdata, visualfx/lensfx]
       - [0x3a4b20, sdata, _Unknown/func_002EBC40]
       - [0x3a4b48, sdata, _Unknown/cLensFxMan_construct]
@@ -6086,9 +6085,8 @@ segments:
       - [0x3a5448, sdata, _Unknown/func_0038EE78]
       - [0x3a54c0, sdata, _Unknown/func_00390C20]
       - [0x3a54d0, sdata]
-      - [0x3a5610, sdata, _Unknown/func_00390C60]
-      - [0x3a5658, sdata]
-      - [0x3a5678, sdata, _Unknown/func_00390EC8]
+      - [0x3a55d8, .sdata, render/screentint]
+      - [0x3a56b8, sdata]
       - [0x3a56e0, sdata]
       - [0x3a56f8, sdata, render/font]
       - [0x3a5700, sdata]

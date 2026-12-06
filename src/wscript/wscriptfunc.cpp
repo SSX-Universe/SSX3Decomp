@@ -27,6 +27,7 @@
 #include "object/crowdman3d.h"
 #include "visualfx/avalanche.h"
 #include "visualfx/worldlightman.h"
+#include "render/screentint.h"
 #include "ai/dangerman.h"
 #include "be/berules.h"
 #include "be/beintnetwork.h"
@@ -1688,7 +1689,7 @@ luno::cLunoVar LightningFunc(int numArgs, luno::cLunoCArg* args)
     if (being != -1) {
         cBeing* rider = SSXApp->getGame()->AI->getRider(being);
         if (rider->isHuman()) {
-            func_00390EC8(0.0f);
+            cScreenTint::DoLightningFlash(0.0f);
         }
     }
     return D_004C9098;

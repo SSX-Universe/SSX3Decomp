@@ -34,6 +34,10 @@ PSEUDO_METHOD = re.compile(r"^(?:[a-z]+_)?[ct][A-Z][A-Za-z0-9]*_\w+$")
 PSEUDO_WRAPPER = re.compile(r"^(?:[a-z]+_)?[ct][A-Z][A-Za-z0-9]*_\w+?__F")
 DTOR = re.compile(r"^_\$_\d+[A-Za-z_]")                     # GCC 2.95 destructor, e.g. _$_6cRider
 PLACEHOLDER_DATA = re.compile(r"^(D_|lbl_|jtbl_|dat_|DAT_|unk_)[0-9A-Fa-f]{6,8}")
+# Data names the original build can't have had: string-literal labels (str_Snow_Jam; GCC never names a literal),
+# vtables as Class_vtbl (the real symbol is _vt$<class>), and static members or singletons as Class_member
+# (the real symbol is _<len><class>$<member>).
+PSEUDO_DATA = re.compile(r"^str_|_vtbl(_|$)|^(?:[a-z]+_)?[ct][A-Z][A-Za-z0-9]*_\w+$")
 
 
 def symbols(paths):
@@ -69,7 +73,7 @@ def splits(yaml_path):
     """[(start, kind, name, comment)] for the main code segment's subsegments."""
     out = []
     for line in open(yaml_path, encoding="utf-8", errors="replace"):
-        m = re.match(r"\s*- \[0x([0-9a-fA-F]+),\s*(\w+)(?:,\s*([^\]]+))?\]\s*(#.*)?", line)
+        m = re.match(r"\s*- \[0x([0-9a-fA-F]+),\s*([\w.]+)(?:,\s*([^\]]+))?\]\s*(#.*)?", line)
         if m:
             out.append((int(m.group(1), 16), m.group(2), (m.group(3) or "").strip(), m.group(4) or ""))
     return out
@@ -180,8 +184,70 @@ def name_table(funcs, data, total_funcs, total_data):
     for n in funcs.values():
         kinds[classify_func(n)] += 1
     unlisted = max(0, total_funcs - len(funcs))
-    named_data = sum(1 for n in data.values() if not PLACEHOLDER_DATA.match(n))
-    return kinds, unlisted, named_data
+    named = [n for n in data.values() if not PLACEHOLDER_DATA.match(n)]
+    invented = sum(1 for n in named if PSEUDO_DATA.search(n))
+    return kinds, unlisted, (len(named) - invented, invented)
+
+
+# The retail ELF's data sections: (name, file start, file end, vram start, vram end). File offsets come from
+# `readelf -S`; vram = offset + 0xFF000. .sbss and .bss have no file bytes, so they only appear in the name table.
+DATA_SECTIONS = [
+    (".data",   0x33DE00, 0x357900, 0x0043CE00, 0x00456900),   # with its .gnu.linkonce.d pieces
+    (".rodata", 0x357900, 0x39C018, 0x00456900, 0x0049B018),
+    (".lit4",   0x39C100, 0x3A1E58, 0x0049B100, 0x004A0E58),
+    (".sdata",  0x3A1E80, 0x3A5BF4, 0x004A0E80, 0x004A4BF4),
+    (".sbss",   None, None, 0x004A4C00, 0x004A5BBC),
+    (".bss",    None, None, 0x004A5C00, 0x0053EADC),
+]
+DATA_KINDS = ("data", "rodata", "sdata", "lit4", "bss", "sbss", "rodatabin", "databin")
+
+
+def data_ownership(yaml_path):
+    """Bytes of each file-backed data section by who owns them:
+    unit  - built from a C/C++ unit (splat's `.data`/`.rodata`/`.sdata` types: the unit's own definitions or its
+            INCLUDE_RODATA);
+    file  - assigned to a named source file but still a separate asm piece;
+    unk   - assigned to a placeholder file (`_Unknown/...`);
+    none  - unassigned asm."""
+    segs = sorted(splits(yaml_path))
+    out = {}
+    for name, fs, fe, _, _ in DATA_SECTIONS:
+        if fs is None:
+            continue
+        b = {"unit": 0, "file": 0, "unk": 0, "none": 0}
+        for i, (start, kind, unit, _) in enumerate(segs):
+            end = segs[i + 1][0] if i + 1 < len(segs) else fe
+            lo, hi = max(start, fs), min(end, fe)
+            if hi <= lo or kind.lstrip(".") not in DATA_KINDS:
+                continue
+            if kind.startswith("."):
+                b["unit"] += hi - lo
+            elif not unit:
+                b["none"] += hi - lo
+            elif unit.startswith("_Unknown") or re.search(r"func_[0-9A-Fa-f]{8}", unit):
+                b["unk"] += hi - lo
+            else:
+                b["file"] += hi - lo
+        out[name] = b
+    return out
+
+
+def data_names_by_section(data):
+    """Per section: (real, invented, placeholder) counts of the data symbols in the symbol files."""
+    out = {}
+    for name, _, _, vs, ve in DATA_SECTIONS:
+        real = inv = ph = 0
+        for addr, n in data.items():
+            if not (vs <= addr < ve):
+                continue
+            if PLACEHOLDER_DATA.match(n):
+                ph += 1
+            elif PSEUDO_DATA.search(n):
+                inv += 1
+            else:
+                real += 1
+        out[name] = (real, inv, ph)
+    return out
 
 
 def main():
@@ -209,6 +275,12 @@ def main():
     dev_k, dev_unlisted, dev_named_data = name_table(dev_f, dev_d, dev_total, 0)
     ours_u = unit_stats(os.path.join(ROOT, "config", "ssx3_us.yaml"))
     dev_u = unit_stats(os.path.join(devvy, "config", "ssx3_us.yaml"))
+    ours_do = data_ownership(os.path.join(ROOT, "config", "ssx3_us.yaml"))
+    dev_do = data_ownership(os.path.join(devvy, "config", "ssx3_us.yaml"))
+    ours_dn = data_names_by_section(ours_d)
+    dev_dn = data_names_by_section(dev_d)
+    owned = lambda o: sum(b["unit"] for b in o.values())
+    data_total = sum(sum(b.values()) for b in ours_do.values())
     ours_s, ours_files, ours_unk = style_counts(os.path.join(ROOT, "src"), True)
     dev_s, dev_files, dev_unk = style_counts(os.path.join(devvy, "src"), False)
 
@@ -234,12 +306,16 @@ def main():
     L.append(f"| Invented `Class_method` names (no signature) | {ours_k['pseudo']:,} | {dev_k['pseudo']:,} |")
     L.append(f"| Placeholder function names (`func_`, `lbl_`) or none | {ours_k['placeholder'] + ours_unlisted:,} | "
              f"{dev_k['placeholder'] + dev_unlisted:,} |")
-    L.append(f"| Data symbols with a real name | {ours_named_data:,} | {dev_named_data:,} |")
+    L.append(f"| Data symbols with a real name | {ours_named_data[0]:,} | {dev_named_data[0]:,} |")
+    L.append(f"| Invented data names (`str_` literals, `Class_vtbl`, `Class_member`) | {ours_named_data[1]:,} | "
+             f"{dev_named_data[1]:,} |")
     L.append(f"| C/C++ translation units | {ours_u['units']:,} | {dev_u['units']:,} |")
     L.append(f"| ...with a placeholder name (`_Unknown/`, `func_`, \"needs to be sorted\") | {ours_u['placeholder_units']:,} | "
              f"{dev_u['placeholder_units']:,} |")
     L.append(f"| .text bytes inside C/C++ units | {pct(ours_u['covered'], ours_u['covered'] + ours_u['loose'])} | "
              f"{pct(dev_u['covered'], dev_u['covered'] + dev_u['loose'])} |")
+    L.append(f"| Data-section bytes built from a C/C++ unit (.data, .rodata, .lit4, .sdata) | "
+             f"{pct(owned(ours_do), data_total)} | {pct(owned(dev_do), data_total)} |")
     L.append("")
     if ours_mk and dev_rebuilt:
         dm, dt, du, dk = dev_rebuilt
@@ -288,6 +364,16 @@ def main():
         L.append(f"| {label} | {ours_k[k]:,} | {dev_k[k]:,} |")
     L.append(f"| Not in the symbol file | {ours_unlisted:,} | {dev_unlisted:,} |")
     L.append("")
+    L.append("Data names get the same test. Real ones are GCC 2.95 symbols (`_vt$9cComputer` vtables,")
+    L.append("`_10cBELibrary$sectionDB` static members, `__ti` type info) or C globals (`gBankSys`). Invented ones are")
+    L.append("string-literal labels (`str_Snow_Jam`: GCC never names a literal), `Class_vtbl` vtables and `Class_member`")
+    L.append("statics or singletons, none of which the original build could have had.")
+    L.append("")
+    L.append("| Data names | This repo | DevvyDont |")
+    L.append("|---|---|---|")
+    L.append(f"| Real | {ours_named_data[0]:,} | {dev_named_data[0]:,} |")
+    L.append(f"| Invented | {ours_named_data[1]:,} | {dev_named_data[1]:,} |")
+    L.append("")
     L.append("## File splits")
     L.append("")
     L.append("Each C/C++ unit should be one of EA's original source files. This repo names units from the")
@@ -300,6 +386,40 @@ def main():
     L.append(f"| Placeholder units | {ours_u['placeholder_units']:,} | {dev_u['placeholder_units']:,} |")
     L.append(f"| .text bytes in C/C++ units | {ours_u['covered']:,} | {dev_u['covered']:,} |")
     L.append(f"| .text bytes left as plain asm | {ours_u['loose']:,} | {dev_u['loose']:,} |")
+    L.append("")
+    L.append("## Data sections")
+    L.append("")
+    L.append("The data counterpart of matching: whether each byte of the initialised data sections comes from the C/C++")
+    L.append("unit that owns it, as it did in the original build, or is still disassembled data. The whole ELF")
+    L.append("rebuilds byte-identical in both repos either way, so this measures structure, not correctness.")
+    L.append("")
+    L.append("- **Built from its unit**: splat's `.data`/`.rodata`/`.sdata` types. The bytes come out of the unit's")
+    L.append("  object: its own C++ definitions, or for .rodata its `INCLUDE_RODATA` pieces kept inside the unit.")
+    L.append("- **In its file, still asm**: assigned to the right source file but disassembled separately.")
+    L.append("- **In a placeholder file**: assigned to an `_Unknown/` unit.")
+    L.append("- **Unassigned asm**: part of a whole-section or unowned asm piece.")
+    L.append("")
+    L.append("| Section (bytes) | Built from its unit | In its file, still asm | In a placeholder file | Unassigned asm |")
+    L.append("|---|---|---|---|---|")
+    for label, o in (("This repo", ours_do), ("DevvyDont", dev_do)):
+        for sec, b in o.items():
+            t = sum(b.values())
+            L.append(f"| {label}: `{sec}` ({t:,}) | {b['unit']:,} ({pct(b['unit'], t)}) | {b['file']:,} ({pct(b['file'], t)}) | "
+                     f"{b['unk']:,} ({pct(b['unk'], t)}) | {b['none']:,} ({pct(b['none'], t)}) |")
+    for label, o in (("This repo", ours_do), ("DevvyDont", dev_do)):
+        tot = {k: sum(b[k] for b in o.values()) for k in ("unit", "file", "unk", "none")}
+        L.append(f"| **{label}: all ({data_total:,})** | **{tot['unit']:,} ({pct(tot['unit'], data_total)})** | "
+                 f"{tot['file']:,} ({pct(tot['file'], data_total)}) | {tot['unk']:,} ({pct(tot['unk'], data_total)}) | "
+                 f"{tot['none']:,} ({pct(tot['none'], data_total)}) |")
+    L.append("")
+    L.append("Names of the data symbols in each section (from the symbol files; `.sbss` and `.bss` have no file bytes")
+    L.append("but their globals are named the same way). Invented names are the patterns described under Names.")
+    L.append("")
+    L.append("| Section | This repo: real | This repo: invented | DevvyDont: real | DevvyDont: invented |")
+    L.append("|---|---|---|---|---|")
+    for sec, _, _, _, _ in DATA_SECTIONS:
+        o, d = ours_dn[sec], dev_dn[sec]
+        L.append(f"| `{sec}` | {o[0]:,} | {o[1]:,} | {d[0]:,} | {d[1]:,} |")
     L.append("")
     L.append("## Code style")
     L.append("")
@@ -322,6 +442,10 @@ def main():
              f"{dev_k['placeholder'] + dev_unlisted:,} have placeholders or no symbol; only {dev_k['mangled']:,} have "
              "a real mangled C++ name. This repo uses mangled names from the PSP build wherever the function exists "
              "there, and keeps `func_` otherwise instead of guessing.")
+    L.append(f"- **Data names.** {dev_named_data[1]:,} of their {sum(dev_named_data):,} named data symbols are invented "
+             "(`str_` literal labels, `Class_vtbl`, `Class_member`), and their data sections stay as four whole-section "
+             "asm files that no C/C++ unit owns. This repo names globals from the PSP build and moves each unit's "
+             ".rodata/.data into the unit.")
     L.append(f"- **Fake matches.** {dev_s[STYLE_MARKERS[0][0]]:,} FAKEMATCH markers: functions forced to match with "
              "code the original couldn't have had.")
     L.append(f"- **C-style code.** Most DevvyDont files are C-style: free functions on `void* self` pointers, "
@@ -341,6 +465,10 @@ def main():
              "(`_Unknown/`) waiting for their real file.")
     L.append(f"- **Placeholders.** {ours_k['placeholder'] + ours_unlisted:,} functions still have `func_` names "
              f"and {ours_unk:,} header fields are `UnknownXX` padding: unknown, but not invented.")
+    L.append(f"- **Data sections.** {pct(data_total - owned(ours_do), data_total)} of the initialised data is still "
+             f"asm outside its unit ({ours_do['.lit4']['unit']:,} bytes of .lit4 and "
+             f"{ours_do['.sdata']['unit']:,} of .sdata are built from units so far); most of the rest waits on types "
+             "(docs/data_sections.md).")
     ghidra = ours_s[STYLE_MARKERS[6][0]]
     if ghidra:
         L.append(f"- **Ghidra-style names.** {ghidra:,} `unkNN`/`param_N`/`local_N` names in decompiled code "
@@ -353,7 +481,12 @@ def main():
     L.append("- DevvyDont's symbol files don't list every function (their split creates many automatically), so their")
     L.append("  \"not in the symbol file\" count is high partly for that reason.")
     L.append("- The style markers are regular expressions; they count occurrences, not functions.")
-    L.append("- Data names aren't checked against the PSP build: a non-placeholder data name may still be invented.")
+    L.append("- Data names are classified by pattern, not checked against the PSP build: a C-style global name that")
+    L.append("  fits no invented pattern (e.g. `cd_discTrayOpenedFlag`) is still counted as real.")
+    L.append("- The per-section name table counts only symbols listed in the symbol files. Unnamed `D_` labels that")
+    L.append("  splat generates on its own aren't listed, so placeholders are left out of that table.")
+    L.append("- Data ownership is read from each repo's splat yaml (segment types and file names), clipped to the ELF's")
+    L.append("  section bounds; `.gcc_except_table` and the VU sections aren't counted.")
     if dev_rebuilt:
         L.append("- The summary's DevvyDont match count is their README graph; the rebuilt count above leaves out the units")
         L.append("  this repo's compilers can't build, so the two differ slightly.")

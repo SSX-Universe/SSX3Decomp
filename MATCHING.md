@@ -11,12 +11,12 @@ Snapshot as of 2026-12-06.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 10,213 | 67.61% |
+| Matching | 10,214 | 67.62% |
 | Partial | 328 | 2.17% |
-| Not started | 4,565 | 30.22% |
+| Not started | 4,564 | 30.21% |
 | **Total** | **15,106** | |
 
-Code matched: 1,841,048 of 3,333,236 bytes (55.23%).
+Code matched: 1,841,096 of 3,333,236 bytes (55.23%).
 
 ## Per-file summary
 
@@ -426,6 +426,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `realcore/system/cmn/abortmsg` | 2 | 0 | 0 | 2 |
 | `realcore/system/cmn/timer` | 2 | 0 | 0 | 2 |
 | `render/bezierman` | 2 | 0 | 0 | 2 |
+| `render/screentint` | 2 | 0 | 1 | 3 |
 | `shape/cmn/locatshp` | 2 | 0 | 0 | 2 |
 | `shape/cmn/shpdepth` | 2 | 0 | 0 | 2 |
 | `snd/cmn/sclnt100` | 2 | 0 | 0 | 2 |
@@ -2121,7 +2122,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `realcore/system/cmn/memmove` | 1 | 0 | 0 | 1 |
 | `render/2drender` | 1 | 0 | 0 | 1 |
 | `render/lightman` | 1 | 0 | 0 | 1 |
-| `render/screentint` | 1 | 0 | 0 | 1 |
 | `scripter/scriptobjgs` | 1 | 0 | 0 | 1 |
 | `shape/cmn/cluttype` | 1 | 0 | 0 | 1 |
 | `shape/cmn/shpdestroy` | 1 | 0 | 0 | 1 |
@@ -19133,14 +19133,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 0 matching, 0 partial, 1 not started (1 total)
 
-### `_Unknown/func_00390C60`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_00390EC8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
 ### `_Unknown/func_00390F20`
 
 0 matching, 0 partial, 1 not started (1 total)
@@ -34822,11 +34814,12 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `render/screentint`
 
-1 matching, 0 partial, 0 not started (1 total)
+2 matching, 0 partial, 1 not started (3 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cScreenTint::PlayThunder` | Matching | 99.70% | 40 |
+| `cScreenTint::DoLightningFlash(float)` | Matching | 99.50% | 48 |
 
 ### `render/tube`
 

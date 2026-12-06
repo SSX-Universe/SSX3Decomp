@@ -33,6 +33,45 @@
 #define AVALANCHE_MIN(a, b) ((a) < (b) ? (a) : (b))
 #endif
 
+int cAvalanche::m_Enable = 1;
+int cAvalanche::m_Recalc = 0;
+float cAvalanche::m_Brightness = 1.3f;
+int cAvalanche::m_UseLightMapColour = 1;
+int cAvalanche::m_UseEndColour = 0;
+int cAvalanche::m_SquareLerp = 1;
+int cAvalanche::m_Save = 0;
+int cAvalanche::m_Load = 0;
+float cAvalanche::m_MinImpactVelocity = 36.0f;
+int cAvalanche::m_RenderEmitters = 1;
+int cAvalanche::m_RenderLines = 0;
+int cAvalanche::m_Trigger = 0;
+int cAvalanche::m_Update = 1;
+float cAvalanche::m_UpdateTimeStep = 0.009f;
+float cAvalanche::m_RotationalVelocityScale = 7.0f;
+float cAvalanche::m_RandomBounceChance = 0.2f;
+float cAvalanche::m_RandomBounceVelocityScaleXY = 15.0f;
+float cAvalanche::m_RandomBounceVelocityScaleZ = 85.0f;
+float cAvalanche::m_RandomBounceVelocityScale = 1.0f;
+int cAvalanche::m_AvalancheId = 0;
+float cAvalanche::m_Gravity = 9.0f;
+float cAvalanche::m_VelocityDamping = 0.0f;
+float cAvalanche::m_NormalVelocityScale = 0.3f;
+float cAvalanche::m_ForwardVelocityScale = 1.0f;
+float cAvalanche::m_NormalToForwardScale = 1.0f;
+float cAvalanche::m_MaxVelocity = 7e+01f;
+float cAvalanche::m_Damping = 0.05f;
+int cAvalanche::m_NumParticles = 1;
+float cAvalanche::m_DefaultSize = 1.8e+02f;
+float cAvalanche::m_PatchColourScale = 1.0f;
+float cAvalanche::m_PatchColourScale2 = 1.0f;
+float cAvalanche::m_Seed = 2.0f;
+tAvalanche* cAvalanche::m_avalancheList = 0;
+void* cAvalanche::m_filedata = 0;
+bool cAvalanche::m_fileDataDeleteable = false;
+bool cAvalanche::m_resolved = false;
+int cAvalanche::m_numNodes = 0;
+bool cAvalanche::m_badCookie = false;
+
 INCLUDE_ASM("visualfx/avalanche", setPositionOffset__25tAvalanchePackedFrameDatafff);
 #ifdef SKIP_ASM
 void tAvalanchePackedFrameData::setPositionOffset(float x, float y, float z)

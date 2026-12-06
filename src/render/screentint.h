@@ -3,17 +3,12 @@
 
 #include "common.h"
 
-// Unnamed small-data floats used by the lightning colour getters. The three per-channel values are consecutive
-// and probably the PSP build's static members m_LightningColourR/G/B; D_004A469C is the factor they share.
-extern float D_004A469C;
-extern float D_004A46A0;
-extern float D_004A46A4;
-extern float D_004A46A8;
-
 // Screen tint and lightning flashes. Only the members decompiled so far are declared.
 class cScreenTint {
 public:
-    static bool PlayThunder(); // PSP name (doubtful; see cSSXAudio::Update)
+    void update();                              // PSP name; cVisualEffect's second virtual
+    static void DoLightningFlash(float distance); // PSP name
+    static bool PlayThunder();                  // PSP name (doubtful; see cSSXAudio::Update)
     static unsigned int Colour();
     static float LightningRedColour();
     static float LightningGreenColour();
@@ -64,6 +59,23 @@ public:
     static float m_GammaFillR;
     static float m_GammaFillG;
     static float m_GammaFillB;
+    static int m_OldGammaEnable;
+    static float m_OldGammaPower;
+    static float m_OldGammaColourR;
+    static float m_OldGammaColourG;
+    static float m_OldGammaColourB;
+    static float m_OldGammaFillR;
+    static float m_OldGammaFillG;
+    static float m_OldGammaFillB;
+    // The current flash (PSP names). The colour getters return m_lightningBrightness times a channel.
+    static int m_lightningFrame;
+    static float m_lightningBrightness;
+    static float m_redColour;
+    static float m_greenColour;
+    static float m_blueColour;
+    static int m_blendMode;
+    static float m_flashDistance;
+    static int m_timeTillThunder;
 };
 
 #endif /* RENDER_SCREENTINT_H */

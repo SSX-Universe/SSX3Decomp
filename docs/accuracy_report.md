@@ -14,10 +14,12 @@ it is also the original source, so this report measures those as well.
 | ...of which a full GCC 2.95 mangled C++ name | 8,366 | 634 |
 | Invented `Class_method` names (no signature) | 7 | 10,550 |
 | Placeholder function names (`func_`, `lbl_`) or none | 5,556 | 410 |
-| Data symbols with a real name | 1,016 | 7,243 |
+| Data symbols with a real name | 1,046 | 1,219 |
+| Invented data names (`str_` literals, `Class_vtbl`, `Class_member`) | 0 | 6,024 |
 | C/C++ translation units | 4,957 | 250 |
 | ...with a placeholder name (`_Unknown/`, `func_`, "needs to be sorted") | 4,481 | 0 |
 | .text bytes inside C/C++ units | 93.2% | 100.0% |
+| Data-section bytes built from a C/C++ unit (.data, .rodata, .lit4, .sdata) | 37.9% | 0.0% |
 
 ## Matching functions by name
 
@@ -58,6 +60,16 @@ all are counted as placeholders.
 | Placeholder | 1,887 | 120 |
 | Not in the symbol file | 3,669 | 290 |
 
+Data names get the same test. Real ones are GCC 2.95 symbols (`_vt$9cComputer` vtables,
+`_10cBELibrary$sectionDB` static members, `__ti` type info) or C globals (`gBankSys`). Invented ones are
+string-literal labels (`str_Snow_Jam`: GCC never names a literal), `Class_vtbl` vtables and `Class_member`
+statics or singletons, none of which the original build could have had.
+
+| Data names | This repo | DevvyDont |
+|---|---|---|
+| Real | 1,046 | 1,219 |
+| Invented | 0 | 6,024 |
+
 ## File splits
 
 Each C/C++ unit should be one of EA's original source files. This repo names units from the
@@ -70,6 +82,43 @@ functions whose file isn't known yet. Code outside any unit is still plain asm.
 | Placeholder units | 4,481 | 0 |
 | .text bytes in C/C++ units | 3,108,388 | 3,334,176 |
 | .text bytes left as plain asm | 225,788 | 0 |
+
+## Data sections
+
+The data counterpart of matching: whether each byte of the initialised data sections comes from the C/C++
+unit that owns it, as it did in the original build, or is still disassembled data. The whole ELF
+rebuilds byte-identical in both repos either way, so this measures structure, not correctness.
+
+- **Built from its unit**: splat's `.data`/`.rodata`/`.sdata` types. The bytes come out of the unit's
+  object: its own C++ definitions, or for .rodata its `INCLUDE_RODATA` pieces kept inside the unit.
+- **In its file, still asm**: assigned to the right source file but disassembled separately.
+- **In a placeholder file**: assigned to an `_Unknown/` unit.
+- **Unassigned asm**: part of a whole-section or unowned asm piece.
+
+| Section (bytes) | Built from its unit | In its file, still asm | In a placeholder file | Unassigned asm |
+|---|---|---|---|---|
+| This repo: `.data` (105,216) | 46,304 (44.0%) | 6,920 (6.6%) | 5,992 (5.7%) | 46,000 (43.7%) |
+| This repo: `.rodata` (280,344) | 114,608 (40.9%) | 0 (0.0%) | 0 (0.0%) | 165,736 (59.1%) |
+| This repo: `.lit4` (23,896) | 0 (0.0%) | 8,784 (36.8%) | 7,712 (32.3%) | 7,400 (31.0%) |
+| This repo: `.sdata` (15,732) | 72 (0.5%) | 6,464 (41.1%) | 2,472 (15.7%) | 6,724 (42.7%) |
+| DevvyDont: `.data` (105,216) | 0 (0.0%) | 0 (0.0%) | 0 (0.0%) | 105,216 (100.0%) |
+| DevvyDont: `.rodata` (280,344) | 0 (0.0%) | 0 (0.0%) | 0 (0.0%) | 280,344 (100.0%) |
+| DevvyDont: `.lit4` (23,896) | 0 (0.0%) | 0 (0.0%) | 0 (0.0%) | 23,896 (100.0%) |
+| DevvyDont: `.sdata` (15,732) | 0 (0.0%) | 0 (0.0%) | 0 (0.0%) | 15,732 (100.0%) |
+| **This repo: all (425,188)** | **160,984 (37.9%)** | 22,168 (5.2%) | 16,176 (3.8%) | 225,860 (53.1%) |
+| **DevvyDont: all (425,188)** | **0 (0.0%)** | 0 (0.0%) | 0 (0.0%) | 425,188 (100.0%) |
+
+Names of the data symbols in each section (from the symbol files; `.sbss` and `.bss` have no file bytes
+but their globals are named the same way). Invented names are the patterns described under Names.
+
+| Section | This repo: real | This repo: invented | DevvyDont: real | DevvyDont: invented |
+|---|---|---|---|---|
+| `.data` | 50 | 0 | 285 | 113 |
+| `.rodata` | 425 | 0 | 52 | 4,245 |
+| `.lit4` | 0 | 0 | 0 | 0 |
+| `.sdata` | 477 | 0 | 215 | 1,500 |
+| `.sbss` | 19 | 0 | 203 | 61 |
+| `.bss` | 75 | 0 | 456 | 105 |
 
 ## Code style
 
@@ -86,7 +135,7 @@ legitimate around real C libraries (both repos have some), so it only signals a 
 | goto statements | 54 | 272 |
 | raw offset accesses (*(T*)((char*)p + 0x..)) | 0 | 174 |
 | Ghidra-style param_N / local_N / unk names | 284 | 27 |
-| `UnknownXX[...]` padding fields in headers | 437 | 0 |
+| `UnknownXX[...]` padding fields in headers | 436 | 0 |
 
 ## Where DevvyDont falls behind
 
@@ -94,6 +143,7 @@ DevvyDont matches far more functions, so on raw coverage it is ahead. Where it i
 original source:
 
 - **Names.** 10,550 functions carry invented `Class_method` names and 410 have placeholders or no symbol; only 634 have a real mangled C++ name. This repo uses mangled names from the PSP build wherever the function exists there, and keeps `func_` otherwise instead of guessing.
+- **Data names.** 6,024 of their 7,243 named data symbols are invented (`str_` literal labels, `Class_vtbl`, `Class_member`), and their data sections stay as four whole-section asm files that no C/C++ unit owns. This repo names globals from the PSP build and moves each unit's .rodata/.data into the unit.
 - **Fake matches.** 121 FAKEMATCH markers: functions forced to match with code the original couldn't have had.
 - **C-style code.** Most DevvyDont files are C-style: free functions on `void* self` pointers, 17,148 `extern "C"` declarations and 6,226 C prototypes bound to mangled C++ symbols with `__asm__("...")` so that C code can call class methods; 174 raw offset accesses. The original was C++ classes; this repo writes those classes with their PSP member names.
 - **Compiler.** Both repos now build with the same vec_mark-patched SN V1.36 compiler (see docs/notes/compiler_versions.md), so this is no longer a difference.
@@ -102,7 +152,8 @@ original source:
 
 - **Coverage.** 10,213 matching functions against DevvyDont's 15,025; 6.8% of .text is still outside any C/C++ unit.
 - **File splits.** 4,481 of 4,957 units are placeholders (`_Unknown/`) waiting for their real file.
-- **Placeholders.** 5,556 functions still have `func_` names and 437 header fields are `UnknownXX` padding: unknown, but not invented.
+- **Placeholders.** 5,556 functions still have `func_` names and 436 header fields are `UnknownXX` padding: unknown, but not invented.
+- **Data sections.** 62.1% of the initialised data is still asm outside its unit (0 bytes of .lit4 and 72 of .sdata are built from units so far); most of the rest waits on types (docs/data_sections.md).
 - **Ghidra-style names.** 284 `unkNN`/`param_N`/`local_N` names in decompiled code (mostly struct fields in C library units); these should become real or `UnknownXX` names.
 
 ## Caveats
@@ -112,7 +163,12 @@ original source:
 - DevvyDont's symbol files don't list every function (their split creates many automatically), so their
   "not in the symbol file" count is high partly for that reason.
 - The style markers are regular expressions; they count occurrences, not functions.
-- Data names aren't checked against the PSP build: a non-placeholder data name may still be invented.
+- Data names are classified by pattern, not checked against the PSP build: a C-style global name that
+  fits no invented pattern (e.g. `cd_discTrayOpenedFlag`) is still counted as real.
+- The per-section name table counts only symbols listed in the symbol files. Unnamed `D_` labels that
+  splat generates on its own aren't listed, so placeholders are left out of that table.
+- Data ownership is read from each repo's splat yaml (segment types and file names), clipped to the ELF's
+  section bounds; `.gcc_except_table` and the VU sections aren't counted.
 - The summary's DevvyDont match count is their README graph; the rebuilt count above leaves out the units
   this repo's compilers can't build, so the two differ slightly.
 - This repo's matching names come from MATCHING.md, which lists them demangled; a member (`Class::f`) is

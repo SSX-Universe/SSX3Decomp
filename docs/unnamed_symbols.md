@@ -444,7 +444,6 @@ n- `0x00441138`, `0x00441188`: the string table paths (`const char*[]`) and thei
 No PSP or July 17 name for these; they are declared for their callers and not decompiled here.
 
 - `func_001E3510`: called by MessageCenterFunc with the title and message string IDs, offline only.
-- `func_00390EC8`: called by LightningFunc with 0.0f for a human player's script; probably starts a lightning flash.
 - `cBERules::getUnknownBit6/7/8`: bits 6-8 of tBEMyRules, which IsIconEnabledFunc tests for icons 0, 2 and 1.
 
 ## main/game: cGame::purge and cGame::update (2026-11-30)
@@ -688,9 +687,6 @@ No PSP or July 17 symbol (the retail game never builds a quad tree, so the PSP h
 - `0x0021F338` `cOVStateHUD1P::func_0021F338(const tHUDDef* defs, int count, int flags, const t2Vector* pos, const t2Vector* scaleMul, float alpha)` (fe/ovstatehud): draws `count` copies (1-5) of the icon of defs[16] side by side, tinted by a per-count colour (D_004C8568..D_004C85E8), centred on pos or placed at the element position.
 - `D_004C8668` (fe/ovstatehud): a tARGB, the wipeout meter fill colour; cOVStateHUD1P::renderWipeoutMeter copies it and scales its alpha. Function statics there: `D_004A5B28` / `D_004A5B2C` are the fill inset t2Vector (3, 3) and `D_004A4E98` its guard.
 - fe/fefullkeyboard: `func_001CC6E8__14cKeyboardPopupc` (0x001CC6E8) selects the key that types a given character (backtick gives the tilde key; `*` and a lone `@` are skipped) and returns whether allowSelection took it; called by onInputBegin. No PSP counterpart found yet, so no PSP name.
-
-## render/screentint thunder flag (2026-12-02, manager)
-- `D_004A46B4`: a file static of render/screentint (PSP 0x4ED214, no name in the map). cScreenTint::PlayThunder sets it to -1 when it queues a thunder clap and only fires while it's 0; something else clears it.
 
 ## Multiplayer mode choice (2026-12-03, manager)
 - `D_004A19D4` (`$gp`-0x171C): cFEPopupSelectMultiplayerMode::onWidgetEvent sets it to whether the accepted button's misc data is nonzero (button "2" of cFEStateSelectMultiplayerMode carries 1); cFECustom::getNextState reads it.
