@@ -253,10 +253,10 @@ void cAI::update()
             pRiderHandlers[iRider]->cBoardTrailFX::func_002E8938();
         }
         for (iRider = 0; iRider < nRiders; iRider++) {
-            pRiderHandlers[iRider]->cSpeedBoostFX::func_002E66B8();
+            pRiderHandlers[iRider]->cSpeedBoostFX::update();
         }
         for (iRider = 0; iRider < nRiders; iRider++) {
-            pRiderHandlers[iRider]->cTrickBoostFX::func_002EADD0();
+            pRiderHandlers[iRider]->cTrickBoostFX::update();
         }
         for (iRider = 0; iRider < nRiders; iRider++) {
             pRiderHandlers[iRider]->cAirStreamerFX::update();
@@ -265,7 +265,7 @@ void cAI::update()
             pRiderHandlers[iRider]->cAngerFX::func_002D4C08();
         }
         for (iRider = 0; iRider < nRiders; iRider++) {
-            pRiderHandlers[iRider]->cPlayerIndicatorFX::func_002E39D8();
+            pRiderHandlers[iRider]->cPlayerIndicatorFX::update();
         }
         for (iRider = 0; iRider < nRiders; iRider++) {
             pRiderHandlers[iRider]->cDynamicSprayFX::func_002DF920();
@@ -366,7 +366,7 @@ void cAI::render()
     }
     func_002EA538(trails, count);
     for (i = 0; i < count; i++) {
-        handlers[i]->cPlayerIndicatorFX::func_002E3AF8();
+        handlers[i]->cPlayerIndicatorFX::render();
     }
     for (i = 0; i < count; i++) {
         handlers[i]->cCheatFX::render();
@@ -378,10 +378,10 @@ void cAI::render()
         handlers[i]->cAirStreamerFX::render();
     }
     for (i = 0; i < count; i++) {
-        handlers[i]->cSpeedBoostFX::func_002E7A10();
+        handlers[i]->cSpeedBoostFX::render();
     }
     for (i = 0; i < count; i++) {
-        handlers[i]->cTrickBoostFX::func_002EB198();
+        handlers[i]->cTrickBoostFX::render();
     }
     for (i = 0; i < count; i++) {
         if (visible[i]) {
@@ -1095,7 +1095,7 @@ void cAI::loadAnims()
         cAnimDataBase::getAnimDataBase()->addSource(i, source);
         cGameAnimMap::TheGameAnimMap->addSource(i, source);
     }
-    cGameAnimMap::TheGameAnimMap->func_003150B0();
+    cGameAnimMap::TheGameAnimMap->testResolve();
     FILESYS_delbigsync(handle, 100);
 }
 #endif

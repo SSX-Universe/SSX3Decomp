@@ -13,10 +13,11 @@ public:
     // PSP names.
     cTrickBoostFX();
     ~cTrickBoostFX();
-    // Unnamed: what cRiderHandler::resetRiderFX, updateRiderFX, renderRiderFX call (see docs/unnamed_symbols.md).
-    void func_002EADC0(); // reset
-    void func_002EADD0(); // update (the PSP's takes the rider and a trail type; the PS2 uses its cRider base)
-    void func_002EB198(); // render
+    // PSP names, by their place after the destructor and their callers (cRiderHandler::resetRiderFX,
+    // updateRiderFX, renderRiderFX). The PSP versions take the rider; the PS2 uses its cRider base.
+    void reset();
+    void update();
+    void render();
     /* 0x004 */ int mAttachedLeftSparkleID; // PSP 0x0 (the PS2 shifts everything by the 4-byte cRider pointer)
     /* 0x008 */ int mAttachedRightSparkleID; // PSP 0x4
     /* 0x00C */ int mNumActiveBlurBuffers; // PSP 0x8

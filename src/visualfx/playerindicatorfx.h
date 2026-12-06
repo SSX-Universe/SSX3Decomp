@@ -14,10 +14,11 @@ public:
     // PSP names.
     cPlayerIndicatorFX();
     ~cPlayerIndicatorFX();
-    // Unnamed: what cRiderHandler::resetRiderFX, updateRiderFX, renderRiderFX call (see docs/unnamed_symbols.md).
-    void func_002E3930(); // reset
-    void func_002E39D8(); // update
-    void func_002E3AF8(); // render
+    // PSP names, by their place after the destructor and their callers (cRiderHandler::resetRiderFX,
+    // updateRiderFX, renderRiderFX). The PSP versions take the rider; the PS2 uses its cRider base.
+    void reset();
+    void update();
+    void render();
     /* 0x04 */ float PulseAng;
     /* 0x08 */ tARGB MinColor;
     /* 0x18 */ tARGB MaxColor;

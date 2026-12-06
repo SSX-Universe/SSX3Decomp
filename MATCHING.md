@@ -26378,7 +26378,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cGameAnimMap::setMap(unsigned int, tAnimID)` | Matching | 100.00% | 64 |
 | `cGameAnimMap::addSource(int, cAdfDataSource *)` | Matching | 100.00% | 184 |
 | `cGameAnimMap::func_00315070(tAnimID)` | Matching | 100.00% | 64 |
-| `cGameAnimMap::func_003150B0` | Matching | 100.00% | 8 |
+| `cGameAnimMap::testResolve` | Matching | 100.00% | 8 |
 | `cRiderAnimBase::getFrameRateFactor(void) const` | Matching | 100.00% | 8 |
 | `cRiderAnimBase::getGraftingMask(void) const` | Matching | 100.00% | 8 |
 | `cRiderAnimBase::getOrientationOffset(void) const` | Matching | 100.00% | 8 |
@@ -26610,7 +26610,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cBEBAGTInterface::getGrabCycleAnim(int, int) const` | Matching | 87.50% | 32 |
 | `cBEBAGTInterface::getGrabName(int, int) const` | Matching | 87.50% | 32 |
 | `cBEBAGTInterface::getTweakAnim(int, int) const` | Matching | 87.50% | 32 |
-| `cBEBAGTInterface::func_00150158(int, int) const` | Matching | 87.50% | 32 |
+| `cBEBAGTInterface::getTweakCycleAnim(int, int) const` | Matching | 87.50% | 32 |
 | `cBEBAGTInterface::getTweakName(int, int) const` | Matching | 87.50% | 32 |
 | `func_00150558(int, tUnknownBAGTData*)` | Partial | 86.94% | 896 |
 | `cBEBAGTInterface::func_0014FF90(int, int, int *) const` | Partial | 79.00% | 40 |
@@ -35634,7 +35634,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cMonitor::~cMonitor(void)` | Matching | 99.65% | 296 |
 | `cMonitor::cMonitor(int, eSOUNDDEF_MODE)` | Matching | 99.59% | 256 |
 | `cMonitor::MONITOR_Create(int, int (cController::*)(cController &, cMonitorInstance *), void *, int, int, int, int)` | Matching | 98.15% | 216 |
-| `cMonitor::func_002ADC30(int)` | Matching | 96.43% | 112 |
+| `cMonitor::MONITOR_GetFreeInstance(int)` | Matching | 96.43% | 112 |
 | `cMonitor::MONITOR_DestroyAll(int (cController::*)(cController &, cMonitorInstance *))` | Partial | 96.19% | 168 |
 | `MONITOR_Callback()` | Matching | 91.58% | 48 |
 | `cMonitorInstance::~cMonitorInstance(void)` | Matching | 90.00% | 40 |
@@ -37413,9 +37413,9 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cPlayerIndicatorFX::cPlayerIndicatorFX(int)` | Matching | 99.46% | 336 |
-| `cPlayerIndicatorFX::func_002E39D8` | Matching | 98.56% | 288 |
+| `cPlayerIndicatorFX::update` | Matching | 98.56% | 288 |
 | `cPlayerIndicatorFX::~cPlayerIndicatorFX(void)` | Matching | 98.35% | 352 |
-| `cPlayerIndicatorFX::func_002E3930` | Matching | 97.60% | 168 |
+| `cPlayerIndicatorFX::reset` | Matching | 97.60% | 168 |
 
 ### `visualfx/ps2lensfx`
 
@@ -37545,11 +37545,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `cSpeedBoostFX::func_002E66B8` | Partial | 99.49% | 1360 |
+| `cSpeedBoostFX::update` | Partial | 99.49% | 1360 |
 | `cSpeedBoostFX::cSpeedBoostFX(int)` | Matching | 99.47% | 416 |
 | `cSpeedBoostFX::~cSpeedBoostFX(void)` | Matching | 98.48% | 384 |
 | `cSpeedBoostFX::reset` | Matching | 96.67% | 120 |
-| `cSpeedBoostFX::func_002E7A10` | Partial | 83.31% | 2008 |
+| `cSpeedBoostFX::render` | Partial | 83.31% | 2008 |
 
 ### `visualfx/splashfx`
 
@@ -37631,11 +37631,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `cTrickBoostFX::func_002EB198` | Matching | 99.99% | 1880 |
-| `cTrickBoostFX::func_002EADD0` | Partial | 99.62% | 968 |
+| `cTrickBoostFX::render` | Matching | 99.99% | 1880 |
+| `cTrickBoostFX::update` | Partial | 99.62% | 968 |
 | `cTrickBoostFX::cTrickBoostFX(int)` | Matching | 99.53% | 384 |
 | `cTrickBoostFX::~cTrickBoostFX(void)` | Matching | 98.35% | 352 |
-| `cTrickBoostFX::func_002EADC0` | Matching | 75.00% | 16 |
+| `cTrickBoostFX::reset` | Matching | 75.00% | 16 |
 
 ### `visualfx/visualeffectsman`
 

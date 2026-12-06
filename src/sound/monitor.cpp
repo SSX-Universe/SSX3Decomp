@@ -130,9 +130,9 @@ void cMonitor::MONITOR_Update()
 }
 #endif
 
-INCLUDE_ASM("sound/monitor", func_002ADC30__8cMonitori);
+INCLUDE_ASM("sound/monitor", MONITOR_GetFreeInstance__8cMonitori);
 #ifdef SKIP_ASM
-int cMonitor::func_002ADC30(int nth)
+int cMonitor::MONITOR_GetFreeInstance(int nth)
 {
     for (int i = 0; i < 48; i++) {
         if (mMonitorInstance[i].IsFree()) {
@@ -151,7 +151,7 @@ INCLUDE_ASM("sound/monitor", MONITOR_Create__8cMonitoriPM11cControllerFP11cContr
 int cMonitor::MONITOR_Create(int delayMs, int (cController::*callback)(cController&, cMonitorInstance*), void* ptr,
                              int data1, int data2, int data3, int data4)
 {
-    int slot = func_002ADC30(++mReEntryCheck);
+    int slot = MONITOR_GetFreeInstance(++mReEntryCheck);
     if (slot >= 0) {
         mMonitorInstance[slot].Create(delayMs, callback, ptr, data1, data2, data3, data4);
     }

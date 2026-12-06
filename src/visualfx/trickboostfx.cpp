@@ -13,7 +13,7 @@ INCLUDE_ASM("visualfx/trickboostfx", __13cTrickBoostFXi);
 #ifdef SKIP_ASM
 cTrickBoostFX::cTrickBoostFX()
 {
-    func_002EADC0();
+    reset();
 }
 #endif
 
@@ -24,20 +24,20 @@ cTrickBoostFX::~cTrickBoostFX()
 }
 #endif
 
-INCLUDE_ASM("visualfx/trickboostfx", func_002EADC0__13cTrickBoostFX);
+INCLUDE_ASM("visualfx/trickboostfx", reset__13cTrickBoostFX);
 #ifdef SKIP_ASM
-void cTrickBoostFX::func_002EADC0()
+void cTrickBoostFX::reset()
 {
     mNumActiveBlurBuffers = 0;
     mCurrentBlurBuffer = 0;
 }
 #endif
 
-INCLUDE_ASM("visualfx/trickboostfx", func_002EADD0__13cTrickBoostFX);
+INCLUDE_ASM("visualfx/trickboostfx", update__13cTrickBoostFX);
 #ifdef SKIP_ASM
 // While a trick boost runs, lights the board in blue and, in the air, records the board's outline in a ring
 // of three buffers for render to draw as blur trails.
-void cTrickBoostFX::func_002EADD0()
+void cTrickBoostFX::update()
 {
     float boostSec = TrickBoostSec;
     if (cPowerUpFXToggles::m_TestTrickBoost) {
@@ -67,7 +67,7 @@ void cTrickBoostFX::func_002EADD0()
 }
 #endif
 
-INCLUDE_ASM("visualfx/trickboostfx", func_002EB198__13cTrickBoostFX);
+INCLUDE_ASM("visualfx/trickboostfx", render__13cTrickBoostFX);
 #ifdef SKIP_ASM
 // Writes one blur-trail vertex: an 8-bit colour from colour (alpha out of 128), UVs and a position.
 static inline void addVertex(tBxVertex* vertex, const tARGB& colour, float u, float v, const t4Vector& position)
@@ -83,7 +83,7 @@ static inline void addVertex(tBxVertex* vertex, const tARGB& colour, float u, fl
 }
 
 // Draws the blur trails as four triangle strips through the recorded board outlines (newest first).
-void cTrickBoostFX::func_002EB198()
+void cTrickBoostFX::render()
 {
     if (mNumActiveBlurBuffers < 2) {
         return;

@@ -266,7 +266,7 @@ void cRealFE::func_001A2B00()
         cAnimDataBase::TheAnimDataBase->DataSources[static_cast<unsigned char>(i)] = source;
         cGameAnimMap::TheGameAnimMap->addSource(i, source);
     }
-    cGameAnimMap::TheGameAnimMap->func_003150B0();
+    cGameAnimMap::TheGameAnimMap->testResolve();
     FILESYS_delbigsync(handle, 100);
 }
 #endif

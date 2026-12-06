@@ -58,7 +58,7 @@ public:
     static void setBAGTActive(bool value);
     int getGrabCycleAnim(int aiIndex, int grab) const;
     int getGrabName(int aiIndex, int grab) const;
-    int func_00150158(int aiIndex, int grab) const;
+    int getTweakCycleAnim(int aiIndex, int grab) const;
     int getTweakName(int aiIndex, int grab) const;
 };
 

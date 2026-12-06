@@ -50,7 +50,7 @@ public:
     const char* func_00315070(tAnimID anim);
     // Unnamed (see docs/unnamed_symbols.md).
     void addSource(int sourceID, cAdfDataSource* source);
-    void func_003150B0();
+    void testResolve();
 
     /* 0x0000 */ unsigned int GameAnimHashes[518];
     /* 0x0818 */ unsigned int GameAnimSort[518];

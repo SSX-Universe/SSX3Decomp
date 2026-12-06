@@ -17,9 +17,10 @@ struct tSpeedBoostTrailSeg {
 // follows at 0x3B0, so the members are 4 bytes further on than in the PSP build up to mSpeedBoostTrail.
 class cSpeedBoostFX : virtual public cRider {
 public:
-    // Unnamed: what cRiderHandler::updateRiderFX, renderRiderFX call (see docs/unnamed_symbols.md).
-    void func_002E66B8(); // update
-    void func_002E7A10(); // render
+    // PSP names, by their place after the destructor and their callers (cRiderHandler::resetRiderFX,
+    // updateRiderFX, renderRiderFX). The PSP versions take the rider; the PS2 uses its cRider base.
+    void update();
+    void render();
     void UpdateSpeedBoostTrail(); // PSP name (the PSP passes the rider and the trail type)
     // One streamer segment (PSP name and members).
     struct tSpeedBoostStreamerSeg {

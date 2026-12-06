@@ -51,11 +51,11 @@ void cSpeedBoostFX::reset()
 }
 #endif
 
-INCLUDE_ASM("visualfx/speedboostfx", func_002E66B8__13cSpeedBoostFX);
+INCLUDE_ASM("visualfx/speedboostfx", update__13cSpeedBoostFX);
 #ifdef SKIP_ASM
 // update (PSP cSpeedBoostFX::update(cRider*, eBoardTrailType)): the trail size and texture follow the boost and
 // the uber state, and the streamers run from the hands, behind the hips.
-void cSpeedBoostFX::func_002E66B8()
+void cSpeedBoostFX::update()
 {
     int air = getMotionState() == MS_Air;
     int on = 0;
@@ -142,10 +142,10 @@ void cSpeedBoostFX::func_002E66B8()
 
 INCLUDE_ASM("visualfx/speedboostfx", UpdateSpeedBoostTrail__13cSpeedBoostFX);
 
-INCLUDE_ASM("visualfx/speedboostfx", func_002E7A10__13cSpeedBoostFX);
+INCLUDE_ASM("visualfx/speedboostfx", render__13cSpeedBoostFX);
 #ifdef SKIP_ASM
 // render (PSP cSpeedBoostFX::render(cRider*)): the two streamers from the hands, then the trail ribbon.
-void cSpeedBoostFX::func_002E7A10()
+void cSpeedBoostFX::render()
 {
     if (!mStreamBufLen) {
         return;

@@ -159,9 +159,9 @@ tAIAnimID cBEBAGTInterface::getTweakAnim(int aiIndex, int grab) const
 }
 #endif
 
-INCLUDE_ASM("be/beintbagt", func_00150158__C16cBEBAGTInterfaceii);
+INCLUDE_ASM("be/beintbagt", getTweakCycleAnim__C16cBEBAGTInterfaceii);
 #ifdef SKIP_ASM
-int cBEBAGTInterface::func_00150158(int aiIndex, int grab) const
+int cBEBAGTInterface::getTweakCycleAnim(int aiIndex, int grab) const
 {
     return D_0045AEB8[grab].Unknown08;
 }

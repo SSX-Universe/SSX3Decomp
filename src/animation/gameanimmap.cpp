@@ -109,10 +109,10 @@ const char* cGameAnimMap::func_00315070(tAnimID anim)
 }
 #endif
 
-INCLUDE_ASM("animation/gameanimmap", func_003150B0__12cGameAnimMap);
+INCLUDE_ASM("animation/gameanimmap", testResolve__12cGameAnimMap);
 #ifdef SKIP_ASM
-// No PSP counterpart; DevvyDont calls it cGameAnimMap::testResolve (see docs/unnamed_symbols.md).
-void cGameAnimMap::func_003150B0() {}
+// PSP name: the PSP class has a void testResolve() after remSource; it is empty on the PS2.
+void cGameAnimMap::testResolve() {}
 #endif
 
 INCLUDE_ASM("animation/gameanimmap", func_003150B8__FPce);

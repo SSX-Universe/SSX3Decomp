@@ -898,7 +898,7 @@ Same instructions and order apart from the two copies of the line count. Retail 
 propagates the copy and uses one register for both, so the `addu` for the index and the `mtc1` read a5 instead of a6.
 Tried: either variable first, one local or two, a second read of the member, computing the overflow before or after the
 index, and `over = n + 2; over -= max` (matches retail's `(n + 2) - max` scheduling but not the registers).
-## visualfx/speedboostfx: `func_002E66B8__13cSpeedBoostFX` (update, 99.5%)
+## visualfx/speedboostfx: `update__13cSpeedBoostFX` (update, 99.5%)
 
 Same size and instructions apart from registers in the streamer section. Retail keeps the address of the side vector
 (`daddu a3, sp, zero`, in the delay slot of the toggle test) for the two dot products, where ours addresses it from sp,
@@ -906,7 +906,7 @@ and the three skeleton-matrix loads put the base and index in the other order (`
 a copy or a reference, `Transform.getXAxis()` or the row cast, `getAnimModel()`, pointer and reversed-index forms of
 the matrix lookups. The texture chain matches when each branch stores mCurrentTexture itself (PSP shape); the streamer
 count matches with the int rateslide (local in speedboostfx.cpp until eamath.h is free).
-## visualfx/speedboostfx: `func_002E7A10__13cSpeedBoostFX` (render, 83.3%)
+## visualfx/speedboostfx: `render__13cSpeedBoostFX` (render, 83.3%)
 
 Logic is complete. The two 42-pass loops after the draw state are the (empty) constructor loops of the two local
 `tUnknownMenuVertex[42]` streamer arrays, declared there in a block the trail locals don't share. The frame is still 0x10
@@ -1242,7 +1242,7 @@ store; ours uses a1 and hoists the address. Tried: a `count` local (helped: 96.6
 
 - `set__Q24luno10cLunoTableRCQ24luno8cLunoVarT1` (94.18%): one more saved register than retail. Retail reuses the register holding `index` for the `&entry->Value` pointer once `index` is dead and fills the head-match delay slot with the hoisted constant 4. Tried: early returns vs a single exit, a prev/entry for-loop vs while, setIndex/setValue inlines, reference locals for the assigned slot, `prev` declared first.
 | visualfx/punchfx | `render__8cPunchFX` | 83.31% | equivalent | Same instructions in the draw state setup; the sprite loop differs only in register allocation (retail keeps the three array pointers in s2/s1/s0 and the two UV addresses in s5/s4, reloads TheGraphicsMan into v0 at the end of the loop and fills the bgez delay slot with it; ours allocates the pointers in another order and loads the manager once more in the body). Tried: pointer-walking and indexed loops, up and down counters, do-while, declaration orders of size/uv0/uv1, a gm local. |
-| visualfx/trickboostfx | `func_002EADD0__13cTrickBoostFX` | 99.58% | equivalent | Same instructions; in the three board-bone matrix fetches (`AnimModel->SkelMatrices[BoardChildSkelIndex]`, reloaded each time) retail keeps the base pointer in a0/a1 and adds `base + (index << 6)`, ours picks v1/a0 and adds `(index << 6) + base`. Tried: array index, pointer-plus-index, a cached matrix reference (90%), a cached buffer pointer (95%). |
+| visualfx/trickboostfx | `update__13cTrickBoostFX` | 99.58% | equivalent | Same instructions; in the three board-bone matrix fetches (`AnimModel->SkelMatrices[BoardChildSkelIndex]`, reloaded each time) retail keeps the base pointer in a0/a1 and adds `base + (index << 6)`, ours picks v1/a0 and adds `(index << 6) + base`. Tried: array index, pointer-plus-index, a cached matrix reference (90%), a cached buffer pointer (95%). |
 ## shape/cmn/unpackf: DXT decoders (partial)
 - decodeAlpha__FPUiiPCUci (83.1%): logic checked against the asm (DXT3 nibble expand into the top byte with 64-bit `long` read-modify-writes, DXT5 8-value or 6-value alpha table, 3-bit indices through the jump table). Retail keeps the six interpolated alphas in t-registers and the stride/row counters in a different set than ours (frame 0x20 against our 0x30, one more saved register), and retail schedules the DXT3 second `ld` after the first `sd` with a single 0xFFFFFF mask register. Tried: `*src++` reads, a copied input pointer, `dst += 2` steps in place of an offset.
 - decodeRGB__FPUiiPCUc (89.13%): logic checked against the asm (565 endpoints widened in 64-bit lanes, `| 0x40204` rounding bits, 4-colour 5:3/3:5 or 3-colour average palette, alpha 0xFF000000, then each entry swapped to 1555 through an `unsigned short` read of its low half, rows unrolled with dst stepped by stride). Retail keeps the second endpoint in $a1 where ours puts it in $s0, which shifts the channel registers in both palette branches; the 1555 conversion schedules the `& 0x1F` before the shift. Tried: endpoint and palette store orders, declaring the endpoints first, six channel extraction orders, inline casts in the 3-colour sum, three forms of the 0x8000 OR (the `(short)` form gives the retail `addiu -0x8000`).

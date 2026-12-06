@@ -9,7 +9,7 @@ INCLUDE_ASM("visualfx/playerindicatorfx", __18cPlayerIndicatorFXi);
 #ifdef SKIP_ASM
 cPlayerIndicatorFX::cPlayerIndicatorFX()
 {
-    func_002E3930();
+    reset();
 }
 #endif
 
@@ -20,10 +20,10 @@ cPlayerIndicatorFX::~cPlayerIndicatorFX()
 }
 #endif
 
-INCLUDE_ASM("visualfx/playerindicatorfx", func_002E3930__18cPlayerIndicatorFX);
+INCLUDE_ASM("visualfx/playerindicatorfx", reset__18cPlayerIndicatorFX);
 #ifdef SKIP_ASM
 // PSP cPlayerIndicatorFX::reset.
-void cPlayerIndicatorFX::func_002E3930()
+void cPlayerIndicatorFX::reset()
 {
     MinColor = tARGB(0.5f, 1.0f, 0.0f, 0.0f);
     MaxColor = tARGB(0.7f, 1.0f, 0.7f, 0.7f);
@@ -32,10 +32,10 @@ void cPlayerIndicatorFX::func_002E3930()
 }
 #endif
 
-INCLUDE_ASM("visualfx/playerindicatorfx", func_002E39D8__18cPlayerIndicatorFX);
+INCLUDE_ASM("visualfx/playerindicatorfx", update__18cPlayerIndicatorFX);
 #ifdef SKIP_ASM
 // PSP cPlayerIndicatorFX::update: pulses CurColor between MinColor and MaxColor.
-void cPlayerIndicatorFX::func_002E39D8()
+void cPlayerIndicatorFX::update()
 {
     if (isHuman()) {
         PulseAng = minradian(PulseAng + D_004A55AC * (1.0f / 60.0f));
@@ -49,5 +49,5 @@ void cPlayerIndicatorFX::func_002E39D8()
 }
 #endif
 
-INCLUDE_ASM("visualfx/playerindicatorfx", func_002E3AF8__18cPlayerIndicatorFX);
+INCLUDE_ASM("visualfx/playerindicatorfx", render__18cPlayerIndicatorFX);
 
