@@ -556,6 +556,15 @@ struct tBEHighScore {
     /* 0x08 */ char strUserName[12];
 };
 
+// A character's two rivals (no source name). Size 0xC.
+struct tUnknownRivalPair {
+    /* 0x0 */ int Character;
+    /* 0x4 */ int Unknown4;
+    /* 0x8 */ int Unknown8;
+};
+extern tUnknownRivalPair D_004406F8[10];
+extern tBEEventDB D_0043E978[14]; // the game events (cBELibrary::gameEventDB in the PSP build)
+
 // The high score tables a new game starts with (PSP name).
 extern tBEHighScore kHighScoresDefault[26][5];
 
@@ -589,7 +598,7 @@ public:
     static cBERaceDB raceDB;
     static cBEPlayerDB playerDB[];
     static tBELocationDB locationDB[kMAX_LOCATIONS];
-    static tBESectionDB sectionDB[60];
+    static tBESectionDB sectionDB[50];
     static tBEMissionInfoDB missionInfo[88]; // 52 in the PSP build
     static tBEPictureDB pictureDB[22];
     static tBEPathDB gamePathDB[3];
@@ -597,7 +606,7 @@ public:
     // The most AI riders allowed, by game path and game mode (the PSP table has eight modes; its name is unknown).
     static unsigned int maxAIRiders[][7];
     // The collectibles on each location, one column per collectible kind (just one so far). The name is unknown.
-    static signed char locationCollectibles[][1];
+    static signed char locationCollectibles[23][1];
     // The five-entry high score table of an event at a location, or 0 (see docs/unnamed_symbols.md).
     static tBEHighScore* getHighScoreTable(int location, int gameEvent);
 };

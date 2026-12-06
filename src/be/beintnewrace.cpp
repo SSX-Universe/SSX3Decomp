@@ -298,7 +298,6 @@ void cBENewRaceInterface::setGamePath(eBEGamePath path)
 INCLUDE_ASM("be/beintnewrace", setGameEvent__19cBENewRaceInterface12eBEGameEvent);
 #ifdef SKIP_ASM
 // The game event table (see docs/unnamed_symbols.md).
-extern tBEEventDB D_0043E978[];
 
 bool cBENewRaceInterface::setGameEvent(eBEGameEvent gameEvent)
 {
@@ -323,7 +322,7 @@ INCLUDE_ASM("be/beintnewrace", getEventName__C19cBENewRaceInterface);
 #ifdef SKIP_ASM
 const char* cBENewRaceInterface::getEventName() const
 {
-    return D_0043E97C[newRace.cGameEvent];
+    return D_0043E978[newRace.cGameEvent].strEventName;
 }
 #endif
 
@@ -331,7 +330,7 @@ INCLUDE_ASM("be/beintnewrace", getEventName__C19cBENewRaceInterfacei);
 #ifdef SKIP_ASM
 const char* cBENewRaceInterface::getEventName(int gameEvent) const
 {
-    return D_0043E97C[gameEvent];
+    return D_0043E978[gameEvent].strEventName;
 }
 #endif
 

@@ -12,17 +12,7 @@
 #include "ai/ridermetrix.h"
 #include <string.h>
 
-// The value each challenge type needs for its three levels.
-short D_00440ED0[kMaxChallenges][3] = {
-    { 2500, 12000, 30000 },
-    { 3, 5, 8 },
-    { 5, 8, 9 },
-    { 3, 6, 10 },
-    { 5, 8, 10 },
-    { 5, 8, 10 },
-    { 1500, 5000, 10000 },
-    { 10, 20, 100 },
-};
+extern short D_00440ED0[kMaxChallenges][3]; // the value each challenge type needs for its three levels
 
 INCLUDE_ASM("be/beintscore", getThis__17cBEScoreInterface);
 #ifdef SKIP_ASM

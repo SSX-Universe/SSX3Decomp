@@ -7,13 +7,6 @@
 
 INCLUDE_ASM("be/bedbprofile", func_001513B8__13cBEProfileLib);
 #ifdef SKIP_ASM
-// A character's two entries of D_004406FC (no source name). Size 0xC.
-struct tUnknownRivalPair {
-    int Unknown0;
-    int Unknown4;
-    int Unknown8;
-};
-extern tUnknownRivalPair D_004406FC[];
 extern const tBERelationDB D_004A1218[];
 extern const char D_0045A7A8[];
 
@@ -81,10 +74,10 @@ void cBEProfileLib::func_001519E0(int character)
     tBERelationDB relation = D_004A1218[0];
     for (int i = 0; i < 10; i++) {
         mAggression[i] = relation;
-        if (i == D_004406FC[character].Unknown0) {
+        if (i == D_004406F8[character].Unknown4) {
             mAggression[i].aggState = 0;
             mAggression[i].aggLevel = 0;
-        } else if (i == D_004406FC[character].Unknown4) {
+        } else if (i == D_004406F8[character].Unknown8) {
             mAggression[i].aggState = 3;
             mAggression[i].aggLevel = 2;
         }

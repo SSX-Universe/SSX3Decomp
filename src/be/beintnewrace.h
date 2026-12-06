@@ -11,7 +11,8 @@
 
 // The points of one peak race's splits (no source name). Size 0x14.
 struct tUnknownPeakSplitPoints {
-    /* 0x00 */ char Unknown00[0x4];
+    /* 0x00 */ short Unknown00; // a location
+    /* 0x02 */ short Unknown02; // 1 to 3
     /* 0x04 */ unsigned short Goal;      // getPeakGoal
     /* 0x06 */ unsigned short TimeLimit; // getPeakTimeLimit, in seconds
     /* 0x08 */ unsigned short SplitPoints[6];
@@ -29,18 +30,17 @@ extern tUnknownHeatTimeLimit D_00440B38[30];
 
 // The event and game mode names, one per row (the tables they are part of aren't laid out; see
 // docs/unnamed_symbols.md).
-extern char D_0043E97C[][0x54];
-extern char D_0043E7D0[][0x3C];
+extern char D_0043E7D0[7][0x3C];
 
 // [peak race game event - 6][difficulty]
-extern tUnknownPeakSplitPoints D_00440D18[];
+extern tUnknownPeakSplitPoints D_00440D18[18];
 
 // The platinum thresholds, four bytes per location (see getPlatinumGoal).
 struct tUnknownPlatinumGoal {
     /* 0x00 */ short Unknown00;
     /* 0x02 */ short Value;
 };
-extern tUnknownPlatinumGoal D_00440E80[];
+extern tUnknownPlatinumGoal D_00440E80[20];
 
 // Back-end interface for setting up a new race. Only the members decompiled so far are declared.
 class cBENewRaceInterface : public cBEInterface {

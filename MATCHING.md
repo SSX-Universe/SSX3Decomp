@@ -28132,13 +28132,13 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cBEMissionInterface::getPictureFileName(eBELocationID) const` | Matching | 100.00% | 64 |
 | `cBEMissionInterface::addStreamData(unsigned int, tBEMissionInfoDB *, int)` | Matching | 100.00% | 8 |
 | `cBEMissionInterface::remStreamData(unsigned int)` | Matching | 100.00% | 8 |
+| `cBEMissionInterface::getNumberCompletedMissionsOnPeakByChar(int, eBECharacters, eBEPeakID) const` | Matching | 99.98% | 184 |
 | `cBEMissionInterface::getMissionName(unsigned int)` | Matching | 99.95% | 80 |
 | `cBEMissionInterface::getMissionNameID(unsigned int)` | Matching | 99.95% | 80 |
 | `cBEMissionInterface::getMissionLongDesc(unsigned int)` | Matching | 99.95% | 80 |
 | `cBEMissionInterface::setBits(int, unsigned int, unsigned int const *)` | Matching | 99.88% | 344 |
+| `cBEMissionInterface::getCurrentCollectForPeakByChar(int, eBECharacters, eBEPeakID) const` | Matching | 99.87% | 336 |
 | `cBEMissionInterface::isBitSet(int, int, unsigned int) const` | Matching | 99.79% | 192 |
-| `cBEMissionInterface::getNumberCompletedMissionsOnPeakByChar(int, eBECharacters, eBEPeakID) const` | Matching | 99.76% | 184 |
-| `cBEMissionInterface::getCurrentCollectForPeakByChar(int, eBECharacters, eBEPeakID) const` | Matching | 99.75% | 336 |
 | `cBERaceState::onEnter` | Matching | 99.56% | 72 |
 | `cBEMissionInterface::setBit(int, int, unsigned int)` | Matching | 98.88% | 392 |
 | `cBEMissionInterface::getPictureDBRecord(eBELocationID) const` | Matching | 98.28% | 232 |
@@ -28192,10 +28192,16 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `cBENewRaceInterface::getLocationName(void) const` | Matching | 100.00% | 32 |
+| `cBENewRaceInterface::getLocationShortName(void) const` | Matching | 100.00% | 32 |
+| `cBENewRaceInterface::getLocationBigFile(int) const` | Matching | 100.00% | 24 |
+| `cBENewRaceInterface::getLocationFile(int) const` | Matching | 100.00% | 24 |
+| `cBENewRaceInterface::getLocationName(int) const` | Matching | 100.00% | 24 |
 | `cBENewRaceInterface::getSectionFile(int) const` | Matching | 100.00% | 24 |
 | `cBENewRaceInterface::setGamePath(eBEGamePath)` | Matching | 100.00% | 224 |
 | `cBENewRaceInterface::getEventName(void) const` | Matching | 100.00% | 32 |
 | `cBENewRaceInterface::getEventName(int) const` | Matching | 100.00% | 24 |
+| `cBENewRaceInterface::getPathName(void) const` | Matching | 100.00% | 32 |
 | `cBENewRaceInterface::getModeName(void) const` | Matching | 100.00% | 32 |
 | `cBENewRaceInterface::getModeName(int) const` | Matching | 100.00% | 24 |
 | `cBENewRaceInterface::getRival(void) const` | Matching | 100.00% | 200 |
@@ -28203,17 +28209,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cBENewRaceInterface::setGameMode(eBEGameMode)` | Matching | 99.49% | 792 |
 | `cBENewRaceInterface::getLocation(void) const` | Matching | 99.38% | 32 |
 | `cBENewRaceInterface::setGameEvent(eBEGameEvent)` | Matching | 98.84% | 344 |
-| `cBENewRaceInterface::getLocationName(void) const` | Matching | 98.75% | 32 |
-| `cBENewRaceInterface::getLocationShortName(void) const` | Matching | 98.75% | 32 |
-| `cBENewRaceInterface::getPathName(void) const` | Matching | 98.75% | 32 |
 | `cBENewRaceInterface::func_001453D0(int, int, int)` | Matching | 98.54% | 296 |
-| `cBENewRaceInterface::getLocationBigFile(int) const` | Matching | 98.33% | 24 |
-| `cBENewRaceInterface::getLocationFile(int) const` | Matching | 98.33% | 24 |
-| `cBENewRaceInterface::getLocationName(int) const` | Matching | 98.33% | 24 |
 | `cBENewRaceInterface::submit` | Matching | 97.92% | 192 |
 | `cBENewRaceInterface::discard` | Matching | 97.92% | 192 |
 | `cBENewRaceInterface::getPlatinumGoal(eBELocationID, eBEEventGoal) const` | Matching | 97.73% | 176 |
-| `cBENewRaceInterface::setDebugLocationFile(char const *)` | Matching | 97.25% | 160 |
+| `cBENewRaceInterface::setDebugLocationFile(char const *)` | Matching | 97.50% | 160 |
 | `cBENewRaceInterface::setNumberHumans(int)` | Matching | 95.00% | 80 |
 | `cBENewRaceInterface::setNumberAI(unsigned int)` | Matching | 95.00% | 88 |
 | `cBENewRaceInterface::func_00145818(int)` | Matching | 95.00% | 88 |

@@ -100,17 +100,20 @@ cGameModeMan* cGameModeMan::instance = 0;
 Done so far (2026-12-06): main/gamemode, intersect/tree, object/effectmodifier, path/pathsys, path/basepath,
 render/particle, be/belibrary (kHighScoresDefault), be/beintscore, fe/feboltfilemanager,
 animation/rideranimbase (AnimPlayAttr), online/sharedloginman (the callback table and the save icon, kept as
-bytes in `sharedloginicon.inc`) and main/sectionman. Next candidates, all
+bytes in `sharedloginicon.inc`), main/sectionman, and be/belibrary's whole database block (0x0043D950 to
+0x00440F00: sixteen tables, including the ones be/beintnewrace, be/beintecon and be/beintscore read).
+
+Two sources of names worth knowing: the retail game animation name table (`D_0048CFC0` in
+animation/gameanimmap) gave every `tGameAnimDataID` its name, and the order of the PSP's `cBELibrary` tables in
+`data.jsonl` identifies most of the PS2 ones. Next candidates, all
 with declared variables and no strings: ai/control/prewindcontrol (needs tAIAnimID's enumerators), be/beintecon,
 render/bxps2tex, sound/monitor, inseq/inseq, replay/replay (camSubset is 36 of its 80 bytes).
 
 What blocks the larger pieces (they need the types worked out, not tooling):
 
-- **be/beintnewrace** (5,400): labels with no declaration yet, and strings inside its tables.
 - **render/ps2graphicsman** (1,424): the eight `tDisplayMode` entries end at 0x0044B960; the 96 zero bytes after
   them and `D_0044B9C0` (16 bytes, used by `cPS2GraphicsMan::func_00382760`) have no type yet.
 - **ai/control/prewindcontrol** (368): two `tAIAnimID` tables; the enum has 4 of its ~440 names.
-- **be/beintecon** (464): `D_004406FC` in its piece is used by be/bedbprofile, so the piece boundary is off.
 - Pointer tables to strings (fe/festaterewards, fe/ovstatepause, fe/festateruleselect, main/loadscreens...):
   their strings are `INCLUDE_RODATA` constants; they move when the unit's functions do.
 
