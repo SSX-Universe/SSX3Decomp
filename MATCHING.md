@@ -2,7 +2,7 @@
 
 Auto-generated from [objdiff](tools/objdiff) by diffing every unit's `obj/target` against `obj/current`. Regenerate with a dual build (`./configure.py -c -o && ninja`) followed by `python3 scripts/matching_report.py`; see [CONTRIBUTING.md](CONTRIBUTING.md).
 
-Snapshot as of 2026-12-06.
+Snapshot as of 2026-12-07.
 
 **Status definitions:**
 - **Matching**: the C++ compiles to the same instructions as retail, by the rules of `scripts/check_func.py` (it also counts a function whose only differences are the retail alignment nop after it, or the name of a data symbol that hasn't been split out yet).
@@ -11,12 +11,12 @@ Snapshot as of 2026-12-06.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 10,272 | 68.00% |
-| Partial | 336 | 2.22% |
-| Not started | 4,498 | 29.78% |
+| Matching | 10,274 | 68.01% |
+| Partial | 337 | 2.23% |
+| Not started | 4,495 | 29.76% |
 | **Total** | **15,106** | |
 
-Code matched: 1,881,800 of 3,333,236 bytes (56.46%).
+Code matched: 1,884,136 of 3,333,236 bytes (56.53%).
 
 ## Per-file summary
 
@@ -111,8 +111,8 @@ Only files with at least one Matching or Partial function are listed here; files
 | `camera/trigger/cameratriggerman` | 32 | 1 | 1 | 34 |
 | `sound/crowdsys` | 32 | 1 | 1 | 34 |
 | `fe/ovstateeventresults` | 29 | 3 | 2 | 34 |
+| `main/gamemodehandler` | 29 | 3 | 5 | 37 |
 | `bx/dlmall` | 31 | 0 | 0 | 31 |
-| `main/gamemodehandler` | 28 | 3 | 6 | 37 |
 | `main/sectionman` | 28 | 3 | 0 | 31 |
 | `sound/bankmanager` | 31 | 0 | 0 | 31 |
 | `object/flexrailnode` | 28 | 2 | 0 | 30 |
@@ -342,6 +342,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `scripter/scriptobjtransition` | 6 | 0 | 0 | 6 |
 | `shape/cmn/creates` | 5 | 1 | 0 | 6 |
 | `snd/cmn/spktplay` | 5 | 1 | 4 | 10 |
+| `sound/controller` | 5 | 1 | 0 | 6 |
 | `util/huffread` | 5 | 1 | 0 | 6 |
 | `visualfx/boardtrailfx` | 6 | 0 | 1 | 7 |
 | `ai/control/naturalaircontrol` | 5 | 0 | 0 | 5 |
@@ -362,7 +363,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `render/playerlights` | 5 | 0 | 0 | 5 |
 | `scripter/scriptobjevent` | 5 | 0 | 2 | 7 |
 | `shape/cmn/unpackf` | 3 | 2 | 0 | 5 |
-| `sound/controller` | 5 | 0 | 1 | 6 |
 | `sound/soundsys` | 5 | 0 | 0 | 5 |
 | `ui/uiprogress` | 5 | 0 | 0 | 5 |
 | `ui/uiscrollbar` | 5 | 0 | 0 | 5 |
@@ -444,6 +444,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `snd/cmn/sst` | 2 | 0 | 17 | 19 |
 | `snd/cmn/sstovrhd` | 2 | 0 | 0 | 2 |
 | `sound/midisys` | 2 | 0 | 0 | 2 |
+| `sound/sndplayopts` | 2 | 0 | 1 | 3 |
 | `util/noisefunctions` | 2 | 0 | 0 | 2 |
 | `util/surfprop` | 2 | 0 | 0 | 2 |
 | `visualfx/fxloader` | 2 | 0 | 0 | 2 |
@@ -2052,7 +2053,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `snd/cmn/ssttmul` | 1 | 0 | 0 | 1 |
 | `snd/cmn/sstvol` | 1 | 0 | 0 | 1 |
 | `snd/cmn/svol` | 1 | 0 | 0 | 1 |
-| `sound/sndplayopts` | 1 | 0 | 2 | 3 |
 | `system/cmn/assert` | 1 | 0 | 0 | 1 |
 | `ui/uiicon` | 1 | 0 | 2 | 3 |
 | `ui/uisound` | 1 | 0 | 0 | 1 |
@@ -31345,7 +31345,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `main/gamemodehandler`
 
-28 matching, 3 partial, 6 not started (37 total)
+29 matching, 3 partial, 5 not started (37 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -31357,6 +31357,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cGMPointHandler::raceFinish(int)` | Matching | 99.95% | 648 |
 | `cGMTimeHandler::init` | Matching | 99.93% | 512 |
 | `cGMMPSlopeHandler::init` | Matching | 99.92% | 320 |
+| `cGMRaceHandler::raceFinish(int)` | Matching | 99.92% | 1200 |
 | `cGMRivalTimeHandler::init` | Matching | 99.92% | 520 |
 | `cGMRivalPointHandler::init` | Matching | 99.92% | 544 |
 | `cGMRaceHandler::init` | Partial | 99.86% | 1000 |
@@ -35386,12 +35387,13 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `sound/controller`
 
-5 matching, 0 partial, 1 not started (6 total)
+5 matching, 1 partial, 0 not started (6 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cMonitorInstance::Update(cController *)` | Matching | 100.00% | 192 |
 | `cController::MONITOR_Update` | Matching | 100.00% | 112 |
+| `cController::cController(int, int, int, eSOUNDDEF_MODE)` | Partial | 99.81% | 632 |
 | `cBankMonitorInstance::Update(cController *, float)` | Matching | 98.33% | 240 |
 | `cController::BANKMONITOR_Update(float)` | Matching | 97.06% | 136 |
 | `cController::~cController(void)` | Matching | 0.00% | 568 |
@@ -35678,11 +35680,12 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `sound/sndplayopts`
 
-1 matching, 0 partial, 2 not started (3 total)
+2 matching, 0 partial, 1 not started (3 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cSndPlayOpts::OPTS_Radius(float, float)` | Matching | 100.00% | 80 |
+| `cSndPlayOpts::cSndPlayOpts(int, eSOUNDDEF_MODE)` | Matching | 99.45% | 1136 |
 
 ### `sound/soundsys`
 

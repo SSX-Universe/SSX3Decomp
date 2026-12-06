@@ -1571,3 +1571,9 @@ of the two tests: all give either `sltu`/`sltiu` (93.3%) or one shared 1 with `m
 - `STREAM_taphandle` (realcore/file/cmn/stream, 85.00%, equivalent, first written 2026-12-06): retail branches
   with `beqz` to the pointer calculation and falls into `b end; v0 = 0`; ours uses `bnezl` and is 4 bytes
   shorter. Tried: early returns, a result local (75.83%), and a `?:` return.
+- `__11cControlleriii14eSOUNDDEF_MODE` (sound/controller, 99.81%, equivalent, first written 2026-12-07): the code
+  is the same; only three vtable symbols differ. Retail stores the base classes' own `_vt$9cCrowdSys`,
+  `_vt$9cMusicSys` and `_vt$10cSpeechSys`, ours emits and stores `_vt$11cController`, `$9cMusicSys` and
+  `$10cSpeechSys`. Same cause as cMidiSys reusing `_vt$8cBankSys` (docs/notes/ssxaudio_layout.md): the compiler
+  reuses a base's vtable when the derived class changes nothing in it, and our class declarations don't yet give
+  that.

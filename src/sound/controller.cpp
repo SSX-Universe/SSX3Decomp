@@ -4,6 +4,16 @@
 #include "sound/monitor.h"
 
 INCLUDE_ASM("sound/controller", __11cControlleriii14eSOUNDDEF_MODE);
+#ifdef SKIP_ASM
+// 99.81%: same code; retail reuses the three base classes' primary vtables (docs/problematic_functions.md).
+cController::cController(int maxBanks, int numStreams, eSOUNDDEF_MODE mode)
+    : cSoundSys(mode), cBankManager(maxBanks, mode), cStreamSys(maxBanks, numStreams, mode),
+      cCrowdSys(maxBanks, numStreams, mode), cMusicSys(maxBanks, numStreams, mode),
+      cSpeechSys(maxBanks, numStreams, mode)
+{
+    Unknown5720 = 0;
+}
+#endif
 
 INCLUDE_ASM("sound/controller", _$_11cController);
 

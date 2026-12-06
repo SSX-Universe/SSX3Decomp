@@ -1,7 +1,33 @@
 #include "common.h"
 #include "sound/sndplayopts.h"
+#include "bx/memman.h"
 
 INCLUDE_ASM("sound/sndplayopts", __12cSndPlayOptsi14eSOUNDDEF_MODE);
+#ifdef SKIP_ASM
+// Allocates the four levels of every option, then fills the default options from the sound library's defaults.
+cSndPlayOpts::cSndPlayOpts(eSOUNDDEF_MODE mode) : cSoundSys(mode)
+{
+    mInst = -1;
+    mCurrent = new ("mCurrent", 0, 0) SNDPLAYOPTS[4];
+    mPosStatic = new ("mPosStatic", 0, 0) bool[4];
+    mBaseVol = new ("mBaseVol", 0, 0) int[4];
+    mVolControl = new ("mVolControl", 0, 0) float*[4];
+    mPtr = new ("mPtr", 0, 0) void*[4];
+    mViewport = new ("mViewport", 0, 0) int[4];
+    mVanish = new ("mVanish", 0, 0) float[4];
+    mRadius = new ("mRadius", 0, 0) float[4];
+    mDelay = new ("mDelay", 0, 0) cDelayOpts[4];
+    mExternalVol = new ("mExternalVol", 0, 0) bool[4];
+    mMapToMaxVol = new ("mMapToMaxVol", 0, 0) int[4];
+    mCloseOnEnd = new ("mCloseOnEnd", 0, 0) bool[4];
+    mTwoPlayerPan = new ("mTwoPlayerPan", 0, 0) bool[4];
+    mTwoPlayerSide = new ("mTwoPlayerSide", 0, 0) int[4];
+    OPTS_Open();
+    OPTS_LibDefault();
+    OPTS_SetDefault();
+    OPTS_Close();
+}
+#endif
 
 INCLUDE_ASM("sound/sndplayopts", _$_12cSndPlayOpts);
 

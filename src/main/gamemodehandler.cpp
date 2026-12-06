@@ -7,6 +7,7 @@
 #include "main/ssxapp.h"
 #include "main/game.h"
 #include "ai/ai.h"
+#include "ai/player.h"
 #include "ai/rider.h"
 #include "ai/ridermetrix.h"
 #include "be/beintnewrace.h"
@@ -479,6 +480,84 @@ void cGMRaceHandler::func_0023A668()
 #endif
 
 INCLUDE_ASM("main/gamemodehandler", raceFinish__14cGMRaceHandleri);
+#ifdef SKIP_ASM
+// Records the rider's time for this heat. When the player finishes, the riders still racing get estimated
+// times, the order is worked out and the next heat is chosen: the first three go on, the others repeat the heat.
+void cGMRaceHandler::raceFinish(int aiIndex)
+{
+    cBENewPlayerInterface* players = static_cast<cBENewPlayerInterface*>(cBE::getBE()->getInterface(kInt_Newplayer));
+    cBENewRaceInterface* race = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
+    int human = players->getHumanRider(false);
+    int heat = cGameModeHandler::pManager->iHeatNum - 1;
+    cAI* ai = SSXApp->Game->getAI();
+
+    if (!ai->isRaceFinished() || !SSXApp->Game->getAI()->getRider(aiIndex)->isComputer()) {
+        unsigned int tick = ai->getRider(aiIndex)->FinishTick;
+        if (SSXApp->Game->getAI()->getRider(aiIndex)->getDidNotFinish()) {
+            uiTime[heat][aiIndex] = 360000;
+            D_005366A8[aiIndex] = 1;
+        } else {
+            uiTime[heat][aiIndex] = tick;
+            D_005366A8[aiIndex] = 0;
+        }
+    }
+    if (ai->isRaceFinished() && SSXApp->Game->getAI()->getRider(aiIndex)->isHuman()) {
+        for (int i = 0; i < cGameModeHandler::pManager->iNumberAI + 1; i++) {
+            if (!ai->getRider(i)->isPastFinishLine()) {
+                uiTime[heat][i] = ai->getRider(i)->estimateFinishTick();
+            }
+            cGameModeMan::uiFinalScores[i] = uiTime[heat][i];
+        }
+        cGameModeHandler::pManager->sortTimes(10);
+        cGameModeHandler::pManager->iRestoreHeat = cGameModeHandler::pManager->iNextHeat;
+        if (D_00536730[human] < 3) {
+            cGameModeHandler::pManager->iNextHeat = cGameModeHandler::pManager->iHeatNum + 1;
+            SSXApp->Game->getAI()->getRider(aiIndex)->Unknown100 = 1;
+            if (cGameModeHandler::pManager->iHeatNum == 3) {
+                cGameModeHandler::pManager->Unknown84 = 1;
+                cGameModeHandler::pManager->iNextHeat = 3;
+            }
+            if (race->getGamePath() == 0) {
+                if (D_00536730[human] == 0) {
+                    if ((cGameModeHandler::pManager->iHeatNum < 2 &&
+                         cGameModeMan::uiFinalScores[1] - cGameModeMan::uiFinalScores[0] > 600) ||
+                        (cGameModeHandler::pManager->iHeatNum == 2 &&
+                         cGameModeMan::uiFinalScores[1] - cGameModeMan::uiFinalScores[0] > 300) ||
+                        (cGameModeHandler::pManager->iHeatNum == 3 &&
+                         cGameModeMan::uiFinalScores[1] - cGameModeMan::uiFinalScores[0] > 180)) {
+                        players->func_00147D20(1);
+                    }
+                }
+                if (cGameModeHandler::pManager->iHeatNum == 3) {
+                    cGameModeHandler::pManager->iRestoreHeat = cGameModeHandler::pManager->iNextHeat = 0;
+                }
+            }
+        } else {
+            cGameModeHandler::pManager->iNextHeat = cGameModeHandler::pManager->iHeatNum;
+            bHeat3Ready = bHeat2Ready = 1;
+            SSXApp->Game->getAI()->getRider(aiIndex)->Unknown100 = 0;
+            if (race->getGamePath() == 0) {
+                if (cGameModeHandler::pManager->iHeatNum < 2 ||
+                    (cGameModeHandler::pManager->iHeatNum == 2 && D_00536730[human] >= 4) ||
+                    (cGameModeHandler::pManager->iHeatNum == 3 && D_00536730[human] == 5)) {
+                    players->func_00147E18(1);
+                }
+            }
+        }
+        if (cGameModeHandler::pManager->iHeatNum == 3) {
+            cGameModeHandler::pManager->bAreResultsLocked = true;
+        }
+        // The player's place sets the boost bar the next heat starts with.
+        if (D_00536730[human] == 0) {
+            SSXApp->Game->getAI()->Players[0]->BoostPowerBar = 0.7f;
+        } else if (D_00536730[human] == 1) {
+            SSXApp->Game->getAI()->Players[0]->BoostPowerBar = 0.35f;
+        } else {
+            SSXApp->Game->getAI()->Players[0]->BoostPowerBar = 0.0f;
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("main/gamemodehandler", riderGateHit__14cGMRaceHandlerii);
 #ifdef SKIP_ASM
