@@ -3,6 +3,7 @@
 
 #include "common.h"
 #include "dirtysock/lobbyapi.h"
+#include "dirtysock/displist.h"
 #include "bx/bxstring.h"
 #include "bx/bxlist.h"
 #include "online/event.h"
@@ -40,6 +41,7 @@ public:
     // Members found by their callers passing the instance or their own this (argument types provisional, from
     // the registers read).
     void func_00261530();
+    void func_002610D0(); // unnamed; onrosterupdate calls it when the first roster has arrived
     void func_002628C0(int unknown0);
     void func_00261CD0(int unknown0, int unknown1);
     void func_00262A08();
@@ -113,10 +115,12 @@ public:
     /* 0xB4 */ char UnknownB4[0x8];
     /* 0xBC */ tUnknownBuddyNameList Unknown0BC;
     /* 0xC4 */ char UnknownC4[0x4];
-    /* 0xC8 */ int UnknownC8;
-    /* 0xCC */ char UnknownCC[0xC];
+    /* 0xC8 */ BuddyApiRefT* UnknownC8; // the buddy API
+    /* 0xCC */ DispListT* UnknownCC;    // the roster's display list
+    /* 0xD0 */ int UnknownD0;           // the connection's error: the 'auth' code, or 1
+    /* 0xD4 */ char UnknownD4[0x4];
     /* 0xD8 */ int UnknownD8;
-    /* 0xDC */ char UnknownDC[0x4];
+    /* 0xDC */ int UnknownDC; // set when the connection fails or closes
     /* 0xE0 */ int UnknownE0;
     /* 0xE4 */ char UnknownE4[0x4];
     /* 0xE8 */ int UnknownE8;
@@ -304,7 +308,7 @@ public:
     /* 0x10 */ int Unknown10; // set when the lobby disconnects
     /* 0x14 */ char Unknown14[0x2C];
     /* 0x40 */ int mRequestId; // what the lobby library returned for the last request (func_0025B608)
-    /* 0x44 */ char Unknown44[0x4];
+    /* 0x44 */ int Unknown44; // cleared when a find-player reply arrives
     /* 0x48 */ cBXString Unknown48; // the debug lobby's two account texts
     /* 0x4C */ cBXString Unknown4C;
     /* 0x50 */ int Unknown50; // the persona func_0025D428 logs in with (an index into Unknown70)
@@ -340,6 +344,9 @@ public:
 int* func_002591B8();
 void func_002636A8(int* data, int unknown);
 void func_002636F0(int* data, int unknown);
+
+// The buddy list's sort function (unnamed).
+int func_002634C0(void* ref, void* arg, void* reca, void* recb);
 
 // The lobby and buddy managers' instances (unnamed globals).
 extern LobbyMan* D_004A3028;

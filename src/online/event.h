@@ -78,7 +78,8 @@ public:
     /* 0x10 */ cBXString Unknown10;
 };
 
-// A player search result (type 0xE3). Size 0x2C; member names and the 0x18 block's contents aren't known.
+// A player search result (type 0xE3). Size 0x2C; member names aren't known. The 0x18 block is the player's lobby
+// record, laid out like tUnknownPlayerStats: rank, wins, games, disconnects, -1 (LobbyMan::onQuickMatchResponse).
 struct tUnknownFindPlayerData {
     int Unknown00[5];
 };
@@ -115,6 +116,29 @@ public:
     virtual Event* clone() const;
 
     /* 0x0C */ cBXString Unknown0C;
+};
+
+// A player's details from the lobby (type 0x10D; no source name). Size 0x164. LobbyMan::onchallengeresponse fills
+// it from the reply's M, N and A texts, its P and F numbers and the player's record.
+class tUnknownUserInfoEvent : public Event {
+public:
+    tUnknownUserInfoEvent(const char* text1, const char* text2, const char* text3, int value1, int value2,
+                          const tUnknownFindPlayerData& stats)
+        : Event(0x10D), Unknown148(value1), Unknown14C(value2)
+    {
+        strcpy(Unknown008, text1);
+        strcpy(Unknown028, text2);
+        strcpy(Unknown048, text3);
+        Unknown150 = stats;
+    }
+    virtual Event* clone() const;
+
+    /* 0x008 */ char Unknown008[0x20]; // the M field
+    /* 0x028 */ char Unknown028[0x20]; // the N field
+    /* 0x048 */ char Unknown048[0x100]; // the A field
+    /* 0x148 */ int Unknown148; // the P field
+    /* 0x14C */ int Unknown14C; // the F field
+    /* 0x150 */ tUnknownFindPlayerData Unknown150; // the record: rank, wins, games, disconnects, the F field
 };
 
 // A news event (type 0xE2). Size 0xC.

@@ -21,6 +21,19 @@ int func_003E8B10(LobbyApiRefT* ref, int tag, const char* request, LobbyApiCallb
 // Handles a message for the lobby connection (0x3E8FD0; the real name isn't known).
 void func_003E8FD0(LobbyApiRefT* ref, LobbyApiMsgT* msg);
 
+// The buddy API (also DirtySock). A buddy server message; only what decompiled code uses is declared.
+struct BuddyApiRefT;
+struct BuddyApiMsgT {
+    /* 0x0 */ int Type; // the four-letter tag ('auth', 'conn', 'endr', ...)
+    /* 0x4 */ int Kind; // for 'conn', the connection state
+    /* 0x8 */ int Code; // for 'auth', 0 on success
+};
+struct DispListT;
+typedef void (*BuddyApiCallbackT)(BuddyApiRefT* ref, BuddyApiMsgT* msg, void* userData);
+// Asks for the buddy roster with a callback for its updates; returns the roster's display list (0x3F0C90; the
+// real name isn't known).
+DispListT* func_003F0C90(BuddyApiRefT* ref, BuddyApiCallbackT callback, void* userData);
+
 }
 
 #endif /* DIRTYSOCK_LOBBYAPI_H */

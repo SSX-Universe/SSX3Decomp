@@ -154,6 +154,21 @@ void LobbyMan::func_0025B800()
 #endif
 
 INCLUDE_ASM("online/lobbyman", onlobbyconnect__8LobbyManP12LobbyApiMsgT);
+#ifdef SKIP_ASM
+// The lobby connection's reply: selects what the lobby sends and posts event 0xC9, or posts the error and
+// marks the lobby disconnected.
+void LobbyMan::onlobbyconnect(LobbyApiMsgT* msg)
+{
+    Unknown00 = 1;
+    if (msg->Error == 0) {
+        func_003E8B10(LobbyApi, 'sele', "ROOMS=1 USERS=1 RANKS=0 MESGS=1 GAMES=1", 0, 0);
+        mEvents.push_back(new ("NetEvent", 0x20000000, 0) online::Event(0xC9));
+    } else {
+        mEvents.push_back(new ("NetEvent", 0x20000000, 0) online::ErrorEvent(msg->Error));
+        Unknown10 = 1;
+    }
+}
+#endif
 
 INCLUDE_ASM("online/lobbyman", func_0025B9C8__8LobbyManP18tUnknownNetAccount);
 
@@ -511,10 +526,72 @@ void LobbyMan::onPlayerFound(LobbyApiMsgT* msg)
 INCLUDE_ASM("online/lobbyman", func_0025E6D0__8LobbyManPCc);
 
 INCLUDE_ASM("online/lobbyman", onQuickMatchResponse__8LobbyManP12LobbyApiMsgT);
+#ifdef SKIP_ASM
+// The reply to a player search: posts a FindPlayerEvent with the player's persona, room, address and record, or
+// the error.
+void LobbyMan::onQuickMatchResponse(LobbyApiMsgT* msg)
+{
+    Unknown44 = 0;
+    int error = msg->Error;
+    if (error == 0) {
+        char persona[256];
+        char room[256];
+        online::tUnknownFindPlayerData stats;
+        char stat[256];
+        int values[16];
+        TagFieldGetString(TagFieldFind(msg->Data, "PERS"), persona, 256, "");
+        TagFieldGetString(TagFieldFind(msg->Data, "STAT"), stat, 256, "");
+        TagFieldGetStructure(stat, values, sizeof(values), "l*");
+        stats.Unknown00[1] = values[2];
+        stats.Unknown00[2] = values[2] + values[3] + values[4];
+        stats.Unknown00[3] = values[6];
+        stats.Unknown00[0] = TagFieldGetNumber(TagFieldFind(msg->Data, "RANK"), -1);
+        stats.Unknown00[4] = -1;
+        int address = TagFieldGetNumber(TagFieldFind(msg->Data, "ADDR"), 0);
+        TagFieldGetString(TagFieldFind(msg->Data, "ROOM"), room, 256, "");
+        mEvents.push_back(new ("NetEvent", 0x20000000, 0)
+                              online::FindPlayerEvent(persona, room, address > 0, address, stats));
+    } else {
+        mEvents.push_back(new ("NetEvent", 0x20000000, 0) online::ErrorEvent(error));
+    }
+}
+#endif
 
 INCLUDE_ASM("online/lobbyman", func_0025EAA0);
 
 INCLUDE_ASM("online/lobbyman", onchallengeresponse__8LobbyManP12LobbyApiMsgT);
+#ifdef SKIP_ASM
+// The reply to a request for a player's details: posts a tUnknownUserInfoEvent, or the error unless it is 'uusr'.
+void LobbyMan::onchallengeresponse(LobbyApiMsgT* msg)
+{
+    int error = msg->Error;
+    if (error == 0) {
+        char text1[256];
+        char text2[256];
+        char text3[256];
+        char stat[32];
+        int values[16];
+        online::tUnknownFindPlayerData stats;
+        TagFieldGetString(TagFieldFind(msg->Data, "M"), text1, 256, "");
+        TagFieldGetString(TagFieldFind(msg->Data, "N"), text2, 256, "");
+        TagFieldGetString(TagFieldFind(msg->Data, "A"), text3, 256, "");
+        int flags = TagFieldGetNumber(TagFieldFind(msg->Data, "F"), -1);
+        int value = TagFieldGetNumber(TagFieldFind(msg->Data, "P"), -1);
+        TagFieldGetString(TagFieldFind(msg->Data, "S"), stat, 20, "");
+        int rank = TagFieldGetNumber(TagFieldFind(msg->Data, "R"), 0);
+        TagFieldGetStructure(stat, values, sizeof(values), "l*");
+        stats.Unknown00[0] = rank;
+        stats.Unknown00[1] = values[2];
+        stats.Unknown00[2] = values[2] + values[3] + values[4];
+        stats.Unknown00[3] = values[6];
+        stats.Unknown00[4] = flags;
+        mEvents.push_back(new ("NetEvent", 0x20000000, 0)
+                              online::tUnknownUserInfoEvent(text1, text2, text3, value, flags, stats));
+    } else if (error != 'uusr') {
+        mEvents.push_back(new ("NetEvent", 0x20000000, 0) online::ErrorEvent(error));
+    }
+}
+#endif
 
 INCLUDE_ASM("online/lobbyman", func_0025EE20__8LobbyManii);
 
@@ -613,7 +690,7 @@ void BuddyMan::func_00261058()
 
 INCLUDE_ASM("online/lobbyman", func_00261070__8BuddyMan);
 
-INCLUDE_ASM("online/lobbyman", func_002610D0);
+INCLUDE_ASM("online/lobbyman", func_002610D0__8BuddyMan);
 
 INCLUDE_ASM("online/lobbyman", func_00261248__8BuddyManPCciT1N21);
 
@@ -650,8 +727,72 @@ INCLUDE_ASM("online/lobbyman", func_002614E8);
 INCLUDE_ASM("online/lobbyman", func_00261530__8BuddyMan);
 
 INCLUDE_ASM("online/lobbyman", onconnect__8BuddyManP12BuddyApiMsgT);
+#ifdef SKIP_ASM
+// The buddy connection's messages. 'auth': on success asks for the roster, sorts it and sets the presence; on
+// failure posts event 0x104 and keeps the code. 'conn': a closed or failed connection is flagged.
+void BuddyMan::onconnect(BuddyApiMsgT* msg)
+{
+    switch (msg->Type) {
+    case 'conn':
+        if (msg->Kind == 2) {
+            UnknownDC = 1;
+            if (UnknownD0 == 0) {
+                UnknownD0 = 1;
+            }
+        } else if (msg->Kind == 6) {
+            UnknownE8 = 0;
+            UnknownDC = 1;
+            if (UnknownD0 == 0) {
+                UnknownD0 = 1;
+            }
+        } else if (msg->Kind == 4) {
+            UnknownDC = 1;
+            if (UnknownD0 == 0) {
+                UnknownD0 = 1;
+            }
+        } else if (msg->Kind == 3) {
+            UnknownDC = 1;
+            if (UnknownD0 == 0) {
+                UnknownD0 = 1;
+            }
+        }
+        break;
+    case 'auth':
+        if (msg->Code == 0) {
+            UnknownCC = func_003F0C90(UnknownC8, BuddyFunctor<&BuddyMan::onrosterupdate>::invoke, this);
+            DispListSort(UnknownCC, 0, 0, func_002634C0);
+            func_00262768(1, 0, 0, 0, 0);
+            UnknownD8 = 0;
+            UnknownE0 = 1;
+        } else {
+            LobbyMan* lobby = D_004A3028;
+            lobby->mEvents.push_back(new ("NetEvent", 0x20000000, 0) online::Event(0x104));
+            int code = msg->Code;
+            UnknownDC = 1;
+            UnknownD0 = code;
+        }
+        break;
+    }
+}
+#endif
 
 INCLUDE_ASM("online/lobbyman", onrosterupdate__8BuddyManP12BuddyApiMsgT);
+#ifdef SKIP_ASM
+// A roster update: the first 'endr' (end of roster) posts event 0x107, anything else 0x106.
+void BuddyMan::onrosterupdate(BuddyApiMsgT* msg)
+{
+    if (msg->Type == 'endr' && UnknownE8 == 0) {
+        int type = 0x107;
+        func_002610D0();
+        UnknownE8 = 1;
+        LobbyMan* lobby = D_004A3028;
+        lobby->mEvents.push_back(new ("NetEvent", 0x20000000, 0) online::Event(type));
+    } else {
+        LobbyMan* lobby = D_004A3028;
+        lobby->mEvents.push_back(new ("NetEvent", 0x20000000, 0) online::Event(0x106));
+    }
+}
+#endif
 
 INCLUDE_ASM("online/lobbyman", onBuddyAdd__8BuddyManP12BuddyApiMsgT);
 #ifdef SKIP_ASM
@@ -758,7 +899,7 @@ INCLUDE_ASM("online/lobbyman", func_002633F8__8BuddyMani);
 
 INCLUDE_ASM("online/lobbyman", func_00263490__8BuddyMan);
 
-INCLUDE_ASM("online/lobbyman", func_002634C0);
+INCLUDE_ASM("online/lobbyman", func_002634C0__FPvN30);
 
 INCLUDE_ASM("online/lobbyman", func_00263500);
 

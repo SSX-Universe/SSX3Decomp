@@ -861,3 +861,10 @@ Still placeholders, with no PSP method that fits (July 17: no cFERider sections)
 - `func_002525F8`, `func_002526B8`: mutex-guarded calls into cMemMan (internalBlockSize, func_00319BD8); `func_00252718` + `func_00252960` (mem/resize): resize a block in place.
 - `func_00252FC8` to `func_002530D0`: seven wrappers of MEM_allocaligna and func_00252A10 with fixed flags.
 
+
+## online/lobbyman: handlers batch (2026-12-07, manager)
+- `BuddyMan::func_002610D0()`: onrosterupdate calls it when the first full roster has arrived.
+- `func_002634C0(ref, arg, reca, recb)`: the buddy list's DispListSort compare function.
+- `func_003F0C90(BuddyApiRefT*, callback, userData)` (DirtySock buddy API): asks for the roster and returns its display list.
+- `online::tUnknownUserInfoEvent` (type 0x10D, 0x164 bytes, vtable 0x481110): a player's details (texts M, N, A; numbers P, F; record). July 17 has no such class.
+- LobbyMan `Unknown104[]`: onPlayerFound stores START + RANGE by SEQN; `Unknown44`: cleared by onQuickMatchResponse.
