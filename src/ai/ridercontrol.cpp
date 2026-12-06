@@ -1,5 +1,6 @@
 #include "common.h"
 #include "ai/rideranim.h"
+#include "animation/animsequencer.h"
 #include "visualfx/cheatfx.h"
 #include "util/surfprop.h"
 #include "ai/rider.h"
@@ -554,6 +555,100 @@ bool cRider::checkForFinishLine()
 #endif
 
 INCLUDE_ASM("ai/ridercontrol", checkForPunch__6cRiderbT1);
+#ifdef SKIP_ASM
+// Runs the block (both attack buttons) and the punches (one button): holds the block or wind-up pose while the
+// buttons stay down, lets it play out when they are released, and starts a new one. True while either plays.
+bool cRider::checkForPunch(bool isLeft, bool isRight)
+{
+    if (RiderAnim->getCurrentAnimCategory(kSEQR_Graft) == kANCAT_Block) {
+        if (isLeft && isRight) {
+            if (RiderAnim->getCurrentAnimSequence(kSEQR_Graft)->isEventJustSet(2)) {
+                RiderAnim->getCurrentAnimSequence(kSEQR_Graft)->setTimeScale(0.0f);
+                RiderAnim->GraftingMask = GraftFromLowerSpine;
+                RiderAnim->play(kAID_BlockCycle, false, -1.0f);
+                float weight = RiderAnim->getCurrentAnimSequence(kSEQR_Graft)->CurrentWeight;
+                float targetWeight = RiderAnim->getCurrentAnimSequence(kSEQR_Graft)->TargetWeight;
+                float time = RiderAnim->getCurrentAnimSequence(kSEQR_Graft)->WeightTimer;
+                RiderAnim->getCurrentAnimSequence(kSEQR_GraftCycle)->setWeight(weight);
+                if (time != 0.0f) {
+                    RiderAnim->getCurrentAnimSequence(kSEQR_GraftCycle)->fadeWeight(targetWeight, time);
+                }
+                RiderAnim->clearGraftingMask();
+            }
+        } else {
+            RiderAnim->getCurrentAnimSequence(kSEQR_Graft)->setTimeScale(1.0f);
+            RiderAnim->blendOutAll(kSEQR_GraftCycle, 0.1f);
+        }
+    }
+    if (RiderAnim->getCurrentAnimCategory(kSEQR_Graft) == kANCAT_Punch) {
+        tAIAnimID curID = RiderAnim->getCurrentAnimID(kSEQR_Graft);
+        bool isCurLeft = curID == (IsRidingFakie ? kAID_PunchTS : kAID_PunchHS);
+        if ((isLeft && !isRight && isCurLeft) || (!isLeft && isRight && !isCurLeft)) {
+            if (RiderAnim->getCurrentAnimSequence(kSEQR_Graft)->isEventJustSet(2)) {
+                RiderAnim->getCurrentAnimSequence(kSEQR_Graft)->setTimeScale(0.0f);
+                RiderAnim->GraftingMask = GraftFromLowerSpine;
+                if (curID == kAID_PunchTS) {
+                    RiderAnim->play(kAID_PunchTSCycle, false, -1.0f);
+                } else {
+                    RiderAnim->play(kAID_PunchHSCycle, false, -1.0f);
+                }
+                RiderAnim->clearGraftingMask();
+            }
+            if (RiderAnim->getCurrentAnimCategory(kSEQR_GraftCycle) == kANCAT_Punch) {
+                PunchStrength = rateslide(PunchStrength, 1.0f, TimeWarp * ((1.0f / 60.0f) * (1.0f / 1.5f)));
+                RiderAnim->getCurrentAnimSequence(kSEQR_GraftCycle)->setWeight(PunchStrength);
+            }
+            if (isCurLeft) {
+                PunchVect = -Transform.getXAxis();
+            } else {
+                PunchVect = Transform.getXAxis();
+            }
+        } else {
+            RiderAnim->getCurrentAnimSequence(kSEQR_Graft)->setTimeScale(1.0f);
+            RiderAnim->blendOutAll(kSEQR_GraftCycle, 0.1f);
+        }
+    }
+    if (isLeft && isRight) {
+        if (RiderAnim->getCurrentAnimCategory(kSEQR_Graft) == kANCAT_Punch &&
+            RiderAnim->getCurrentAnimSequence(kSEQR_Graft)->isEventSet(0) &&
+            !RiderAnim->getCurrentAnimSequence(kSEQR_Graft)->isEventSet(1)) {
+            return true;
+        }
+        if (RiderAnim->getCurrentAnimCategory(kSEQR_Graft) == kANCAT_Block &&
+            !RiderAnim->getCurrentAnimSequence(kSEQR_Graft)->isEventSet(1)) {
+            return true;
+        }
+        RiderAnim->GraftingMask = GraftFromLowerSpine;
+        RiderAnim->play(kAID_Block, true, -1.0f);
+        RiderAnim->clearGraftingMask();
+        PunchStrength = 0.0f;
+    } else if (isLeft || isRight) {
+        if (RiderAnim->getCurrentAnimCategory(kSEQR_Graft) == kANCAT_Block &&
+            RiderAnim->getCurrentAnimSequence(kSEQR_Graft)->isEventSet(0) &&
+            !RiderAnim->getCurrentAnimSequence(kSEQR_Graft)->isEventSet(1)) {
+            return true;
+        }
+        if (RiderAnim->getCurrentAnimCategory(kSEQR_Graft) == kANCAT_Punch &&
+            !RiderAnim->getCurrentAnimSequence(kSEQR_Graft)->isEventSet(1)) {
+            return true;
+        }
+        tAIAnimID desID;
+        if (isLeft) {
+            desID = IsRidingFakie ? kAID_PunchTS : kAID_PunchHS;
+            PunchVect = -Transform.getXAxis();
+        } else {
+            desID = IsRidingFakie ? kAID_PunchHS : kAID_PunchTS;
+            PunchVect = Transform.getXAxis();
+        }
+        RiderAnim->GraftingMask = GraftFromLowerSpine;
+        RiderAnim->play(desID, true, -1.0f);
+        RiderAnim->clearGraftingMask();
+        PunchStrength = 0.0f;
+    }
+    return RiderAnim->getCurrentAnimCategory(kSEQR_Graft) == kANCAT_Block ||
+           RiderAnim->getCurrentAnimCategory(kSEQR_Graft) == kANCAT_Punch;
+}
+#endif
 
 INCLUDE_ASM("ai/ridercontrol", verifyRailslideModeDEBUG__6cRider);
 #ifdef SKIP_ASM

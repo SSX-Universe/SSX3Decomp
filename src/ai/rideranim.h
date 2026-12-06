@@ -678,6 +678,13 @@ enum tAIAnimID {
     kAID_ChangeFakie = 0x15,
     kAID_GetGoing = 0x16,
     kAID_AirCycle = 0x11F,
+    // PSP names, from cRider::checkForPunch.
+    kAID_Block = 0x142,
+    kAID_PunchTS = 0x143,
+    kAID_PunchHS = 0x144,
+    kAID_BlockCycle = 0x145,
+    kAID_PunchTSCycle = 0x146,
+    kAID_PunchHSCycle = 0x147,
     kAID_Invalid = 0x1B6, // no animation (0x29E in the PSP build)
 };
 

@@ -11,12 +11,12 @@ Snapshot as of 2026-12-06.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 10,230 | 67.72% |
+| Matching | 10,231 | 67.73% |
 | Partial | 331 | 2.19% |
-| Not started | 4,545 | 30.09% |
+| Not started | 4,544 | 30.08% |
 | **Total** | **15,106** | |
 
-Code matched: 1,854,608 of 3,333,236 bytes (55.64%).
+Code matched: 1,856,016 of 3,333,236 bytes (55.68%).
 
 ## Per-file summary
 
@@ -144,12 +144,12 @@ Only files with at least one Matching or Partial function are listed here; files
 | `object/crowdman3d` | 18 | 3 | 1 | 22 |
 | `render/font` | 21 | 0 | 0 | 21 |
 | `render/irradiance` | 18 | 3 | 2 | 23 |
+| `ai/ridercontrol` | 18 | 2 | 1 | 21 |
 | `realcore/file/cmn/hlafile` | 20 | 0 | 0 | 20 |
 | `replay/playbackman` | 20 | 0 | 0 | 20 |
 | `visualfx/dynamicsprayfx` | 18 | 2 | 0 | 20 |
 | `visualfx/splashfx` | 14 | 6 | 0 | 20 |
 | `ai/control/boardpresscontrol` | 18 | 1 | 0 | 19 |
-| `ai/ridercontrol` | 17 | 2 | 2 | 21 |
 | `ai/riderevent` | 19 | 0 | 0 | 19 |
 | `camera/race/racecontroller` | 19 | 0 | 0 | 19 |
 | `dirtysock/displist` | 19 | 0 | 0 | 19 |
@@ -27513,7 +27513,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ai/ridercontrol`
 
-17 matching, 2 partial, 2 not started (21 total)
+18 matching, 2 partial, 1 not started (21 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -27525,6 +27525,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cRider::setupBoostWarp(bool, bool)` | Matching | 99.97% | 360 |
 | `cRider::isChangeFakieAir` | Matching | 99.94% | 944 |
 | `cRider::setupCrouchBrake(float, float)` | Matching | 99.92% | 424 |
+| `cRider::checkForPunch(bool, bool)` | Matching | 99.71% | 1408 |
 | `cRider::checkForProximityAction` | Matching | 99.54% | 984 |
 | `cRider::undoRailslideModeOrientation` | Matching | 99.35% | 632 |
 | `cRider::checkForReaction` | Matching | 99.19% | 496 |
