@@ -2,7 +2,11 @@
 """Write docs/accuracy_report.md: how close the decompilation is to the original source, compared with
 DevvyDont's SSX 3 decomp.
 
-    python3 scripts/accuracy_report.py [--devvy PATH]    (default PATH: ~/devvy-ssx3)
+    python3 scripts/accuracy_report.py [--devvy PATH] [--devvy-report JSON]    (default PATH: ~/devvy-ssx3)
+
+--devvy-report takes an `objdiff-cli report generate -f json` report from a dual build of DevvyDont's tree
+(`./configure.py -c -o && ninja` there). With it, the report uses that rebuilt match count instead of their
+README graph and breaks their matching functions down by name, as it does for this repo's.
 
 Run it after `python3 configure.py -c -o && ninja` and `scripts/matching_report.py` (it reads MATCHING.md
 for the match counts). Everything else comes from config/symbol_addrs.txt, config/ssx3_us.yaml and src/ of
@@ -23,7 +27,12 @@ TEXT_START, TEXT_END = 0x00100000, 0x0042E020
 ENTRY = re.compile(r"\s*([^\s=]+)\s*=\s*0x([0-9A-Fa-f]+)\s*;(.*)")
 MANGLED = re.compile(r"__(C?)(Q\d|\d+[A-Za-z_]|F|t\d)")      # GCC 2.95 member/function mangling
 PLACEHOLDER_FUNC = re.compile(r"^(func_|lbl_|sub_|FUN_)[0-9A-Fa-f]{6,8}")
-PSEUDO_METHOD = re.compile(r"^c[A-Z]\w*_\w+$")              # Class_method names with no signature
+# Class_method names with no signature: cRider_update, tEventFlags_clear1, luno_cLunoVM_execute
+PSEUDO_METHOD = re.compile(r"^(?:[a-z]+_)?[ct][A-Z][A-Za-z0-9]*_\w+$")
+# The same invented name given a C signature, e.g. cRider_isPipeJump__FPv: a free function on a void* self.
+# It mangles, but the original symbol was the member (isPipeJump__6cRider), so it isn't a real name either.
+PSEUDO_WRAPPER = re.compile(r"^(?:[a-z]+_)?[ct][A-Z][A-Za-z0-9]*_\w+?__F")
+DTOR = re.compile(r"^_\$_\d+[A-Za-z_]")                     # GCC 2.95 destructor, e.g. _$_6cRider
 PLACEHOLDER_DATA = re.compile(r"^(D_|lbl_|jtbl_|dat_|DAT_|unk_)[0-9A-Fa-f]{6,8}")
 
 
@@ -47,7 +56,9 @@ def symbols(paths):
 def classify_func(name):
     if PLACEHOLDER_FUNC.match(name):
         return "placeholder"
-    if MANGLED.search(name):
+    if PSEUDO_WRAPPER.match(name):
+        return "pseudo"
+    if DTOR.match(name) or MANGLED.search(name):
         return "mangled"
     if PSEUDO_METHOD.match(name):
         return "pseudo"
@@ -126,6 +137,40 @@ def style_counts(src_dir, decompiled_only):
     return counts, len(files), unknown_fields
 
 
+def ours_matched_names(path):
+    """Name kinds of this repo's Matching functions, from MATCHING.md's per-function rows (demangled names)."""
+    kinds = {"mangled": 0, "plain": 0, "pseudo": 0, "placeholder": 0}
+    if not os.path.exists(path):
+        return None
+    for line in open(path, encoding="utf-8", errors="replace"):
+        m = re.match(r"\| `(.+?)` \| Matching \|", line)
+        if not m:
+            continue
+        n = m.group(1)
+        if re.search(r"(^|::)(func_|lbl_|sub_)[0-9A-Fa-f]{6,8}", n):
+            kinds["placeholder"] += 1
+        elif PSEUDO_METHOD.match(n):
+            kinds["pseudo"] += 1
+        elif "::" in n or "(" in n:
+            kinds["mangled"] += 1
+        else:
+            kinds["plain"] += 1
+    return kinds
+
+
+def devvy_matched(report_path):
+    """(matched, total, matched name kinds) from an objdiff-cli JSON report of a DevvyDont dual build."""
+    import json
+    d = json.load(open(report_path))
+    kinds = {"mangled": 0, "plain": 0, "pseudo": 0, "placeholder": 0}
+    for u in d.get("units", []):
+        for f in u.get("functions", []):
+            if f.get("fuzzy_match_percent", 0) >= 100:
+                kinds[classify_func(f["name"])] += 1
+    m = d["measures"]
+    return int(m.get("matched_functions", 0)), int(m.get("total_functions", 0)), len(d.get("units", [])), kinds
+
+
 def pct(a, b):
     return f"{a / b * 100:.1f}%" if b else "n/a"
 
@@ -154,6 +199,10 @@ def main():
         m = re.search(r"([\d,]+) / ([\d,]+) functions", open(svg, errors="replace").read())
         if m:
             dev_m = (int(m.group(1).replace(",", "")), 0, int(m.group(2).replace(",", "")))
+    dev_rebuilt = None
+    if "--devvy-report" in sys.argv:
+        dev_rebuilt = devvy_matched(sys.argv[sys.argv.index("--devvy-report") + 1])
+    ours_mk = ours_matched_names(os.path.join(ROOT, "MATCHING.md"))
     ours_total = ours_m[2] if ours_m else len(ours_f)
     dev_total = dev_m[2] if dev_m else len(dev_f)
     ours_k, ours_unlisted, ours_named_data = name_table(ours_f, ours_d, ours_total, 0)
@@ -192,11 +241,43 @@ def main():
     L.append(f"| .text bytes inside C/C++ units | {pct(ours_u['covered'], ours_u['covered'] + ours_u['loose'])} | "
              f"{pct(dev_u['covered'], dev_u['covered'] + dev_u['loose'])} |")
     L.append("")
+    if ours_mk and dev_rebuilt:
+        dm, dt, du, dk = dev_rebuilt
+        om = sum(ours_mk.values())
+        dsum = sum(dk.values())
+        L.append("## Matching functions by name")
+        L.append("")
+        L.append("A match proves the instructions; the name decides whether the function is also EA's. This counts only")
+        L.append("matching functions: for this repo from MATCHING.md, for DevvyDont from a rebuild of their tree (below).")
+        L.append("")
+        L.append("| Matching functions | This repo | DevvyDont (rebuilt) |")
+        L.append("|---|---|---|")
+        L.append(f"| With a real mangled C++ name | {ours_mk['mangled']:,} ({pct(ours_mk['mangled'], om)}) | "
+                 f"{dk['mangled']:,} ({pct(dk['mangled'], dsum)}) |")
+        L.append(f"| With a C / library name | {ours_mk['plain']:,} ({pct(ours_mk['plain'], om)}) | "
+                 f"{dk['plain']:,} ({pct(dk['plain'], dsum)}) |")
+        L.append(f"| With an invented `Class_method` name | {ours_mk['pseudo']:,} ({pct(ours_mk['pseudo'], om)}) | "
+                 f"{dk['pseudo']:,} ({pct(dk['pseudo'], dsum)}) |")
+        L.append(f"| With a placeholder (`func_`) | {ours_mk['placeholder']:,} ({pct(ours_mk['placeholder'], om)}) | "
+                 f"{dk['placeholder']:,} ({pct(dk['placeholder'], dsum)}) |")
+        L.append(f"| **Matching with a name the original build could have had** | "
+                 f"**{ours_mk['mangled'] + ours_mk['plain']:,}** | **{dk['mangled'] + dk['plain']:,}** |")
+        L.append("")
+        L.append("## Independent check of DevvyDont's match count")
+        L.append("")
+        L.append(f"Their tree was rebuilt here (`./configure.py -c -o && ninja`, objdiff-cli report) with this repo's")
+        L.append(f"SN V1.36 compiler: {dm:,} of {dt:,} functions match ({pct(dm, dt)}) in the {du} units that built.")
+        L.append("Their README graph's count is close to that, so the coverage figure is real; what it doesn't show is")
+        L.append("the naming and code-style difference above and below. Units that need compilers this repo doesn't")
+        L.append("have (Sony ee-gcc 2.9 for their runtime-library units) are left out of the rebuilt count.")
+        L.append("")
     L.append("## Names")
     L.append("")
     L.append("A real name is one the original build used: a GCC 2.95 mangled C++ name (class, method and argument")
     L.append("types, taken from the PSP debug build's symbols and DWARF), or a C/library name. `Class_method` names")
-    L.append("record a guess at the class and method but no signature, so they can't be the original symbol.")
+    L.append("record a guess at the class and method but no signature, so they can't be the original symbol; the")
+    L.append("same names given a C signature (`cRider_isPipeJump__FPv`, a free function on a `void*`) mangle but are")
+    L.append("counted as invented too, since the original symbol was the member (`isPipeJump__6cRider`).")
     L.append("Placeholders (`func_XXXXXXXX`) carry no information. Functions with no entry in the symbol file at")
     L.append("all are counted as placeholders.")
     L.append("")
@@ -260,6 +341,10 @@ def main():
              "(`_Unknown/`) waiting for their real file.")
     L.append(f"- **Placeholders.** {ours_k['placeholder'] + ours_unlisted:,} functions still have `func_` names "
              f"and {ours_unk:,} header fields are `UnknownXX` padding: unknown, but not invented.")
+    ghidra = ours_s[STYLE_MARKERS[6][0]]
+    if ghidra:
+        L.append(f"- **Ghidra-style names.** {ghidra:,} `unkNN`/`param_N`/`local_N` names in decompiled code "
+                 "(mostly struct fields in C library units); these should become real or `UnknownXX` names.")
     L.append("")
     L.append("## Caveats")
     L.append("")
@@ -269,7 +354,13 @@ def main():
     L.append("  \"not in the symbol file\" count is high partly for that reason.")
     L.append("- The style markers are regular expressions; they count occurrences, not functions.")
     L.append("- Data names aren't checked against the PSP build: a non-placeholder data name may still be invented.")
-    L.append("- DevvyDont's match count comes from their README graph, which may be newer or older than their tree.")
+    if dev_rebuilt:
+        L.append("- The summary's DevvyDont match count is their README graph; the rebuilt count above leaves out the units")
+        L.append("  this repo's compilers can't build, so the two differ slightly.")
+    else:
+        L.append("- DevvyDont's match count comes from their README graph, which may be newer or older than their tree.")
+    L.append("- This repo's matching names come from MATCHING.md, which lists them demangled; a member (`Class::f`) is")
+    L.append("  counted as a real mangled name.")
     L.append("")
     open(OUT, "w", encoding="utf-8", newline="\n").write("\n".join(L) + "\n")
     print(f"Wrote {OUT}")

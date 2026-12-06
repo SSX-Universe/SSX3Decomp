@@ -9,31 +9,54 @@ it is also the original source, so this report measures those as well.
 
 | | This repo | DevvyDont |
 |---|---|---|
-| Functions matching | 7,625 of 15,107 (50.5%) | 15,024 of 15,107 (99.5%) |
-| Functions with a real name (mangled C++ or a library/C name) | 8,311 (55.0%) | 5,863 (38.8%) |
-| ...of which a full GCC 2.95 mangled C++ name | 7,034 | 1,535 |
-| Invented `Class_method` names (no signature) | 23 | 8,834 |
-| Placeholder function names (`func_`, `lbl_`) or none | 6,773 | 410 |
-| Data symbols with a real name | 821 | 6,482 |
-| C/C++ translation units | 4,697 | 250 |
-| ...with a placeholder name (`_Unknown/`, `func_`, "needs to be sorted") | 4,338 | 0 |
-| .text bytes inside C/C++ units | 84.4% | 100.0% |
+| Functions matching | 10,213 of 15,106 (67.6%) | 15,025 of 15,107 (99.5%) |
+| Functions with a real name (mangled C++ or a library/C name) | 9,543 (63.2%) | 4,147 (27.5%) |
+| ...of which a full GCC 2.95 mangled C++ name | 8,366 | 634 |
+| Invented `Class_method` names (no signature) | 7 | 10,550 |
+| Placeholder function names (`func_`, `lbl_`) or none | 5,556 | 410 |
+| Data symbols with a real name | 1,016 | 7,243 |
+| C/C++ translation units | 4,957 | 250 |
+| ...with a placeholder name (`_Unknown/`, `func_`, "needs to be sorted") | 4,481 | 0 |
+| .text bytes inside C/C++ units | 93.2% | 100.0% |
+
+## Matching functions by name
+
+A match proves the instructions; the name decides whether the function is also EA's. This counts only
+matching functions: for this repo from MATCHING.md, for DevvyDont from a rebuild of their tree (below).
+
+| Matching functions | This repo | DevvyDont (rebuilt) |
+|---|---|---|
+| With a real mangled C++ name | 7,917 (77.5%) | 630 (4.4%) |
+| With a C / library name | 447 (4.4%) | 2,761 (19.4%) |
+| With an invented `Class_method` name | 0 (0.0%) | 10,549 (74.2%) |
+| With a placeholder (`func_`) | 1,849 (18.1%) | 282 (2.0%) |
+| **Matching with a name the original build could have had** | **8,364** | **3,391** |
+
+## Independent check of DevvyDont's match count
+
+Their tree was rebuilt here (`./configure.py -c -o && ninja`, objdiff-cli report) with this repo's
+SN V1.36 compiler: 14,222 of 14,334 functions match (99.2%) in the 249 units that built.
+Their README graph's count is close to that, so the coverage figure is real; what it doesn't show is
+the naming and code-style difference above and below. Units that need compilers this repo doesn't
+have (Sony ee-gcc 2.9 for their runtime-library units) are left out of the rebuilt count.
 
 ## Names
 
 A real name is one the original build used: a GCC 2.95 mangled C++ name (class, method and argument
 types, taken from the PSP debug build's symbols and DWARF), or a C/library name. `Class_method` names
-record a guess at the class and method but no signature, so they can't be the original symbol.
+record a guess at the class and method but no signature, so they can't be the original symbol; the
+same names given a C signature (`cRider_isPipeJump__FPv`, a free function on a `void*`) mangle but are
+counted as invented too, since the original symbol was the member (`isPipeJump__6cRider`).
 Placeholders (`func_XXXXXXXX`) carry no information. Functions with no entry in the symbol file at
 all are counted as placeholders.
 
 | Function names | This repo | DevvyDont |
 |---|---|---|
-| Mangled C++ | 7,034 | 1,535 |
-| C / library | 1,277 | 4,328 |
-| `Class_method` (invented) | 23 | 8,834 |
-| Placeholder | 1,783 | 120 |
-| Not in the symbol file | 4,990 | 290 |
+| Mangled C++ | 8,366 | 634 |
+| C / library | 1,177 | 3,513 |
+| `Class_method` (invented) | 7 | 10,550 |
+| Placeholder | 1,887 | 120 |
+| Not in the symbol file | 3,669 | 290 |
 
 ## File splits
 
@@ -43,10 +66,10 @@ functions whose file isn't known yet. Code outside any unit is still plain asm.
 
 | | This repo | DevvyDont |
 |---|---|---|
-| C/C++ units | 4,697 | 250 |
-| Placeholder units | 4,338 | 0 |
-| .text bytes in C/C++ units | 2,815,264 | 3,334,176 |
-| .text bytes left as plain asm | 519,056 | 0 |
+| C/C++ units | 4,957 | 250 |
+| Placeholder units | 4,481 | 0 |
+| .text bytes in C/C++ units | 3,108,388 | 3,334,176 |
+| .text bytes left as plain asm | 225,788 | 0 |
 
 ## Code style
 
@@ -54,32 +77,33 @@ Markers of code that matches without being written the way the original was. Thi
 over its decompiled `#ifdef SKIP_ASM` blocks only; DevvyDont's over all of `src/`. `extern "C"` is
 legitimate around real C libraries (both repos have some), so it only signals a problem in game code.
 
-| Marker | This repo (4867 files) | DevvyDont (429 files) |
+| Marker | This repo (5085 files) | DevvyDont (429 files) |
 |---|---|---|
 | FAKEMATCH / fake-match comments | 0 | 121 |
-| extern "C" blocks | 1 | 18,071 |
-| asm symbol bindings on declarations (C prototype bound to a mangled name) | 0 | 5,149 |
-| asm statements (inline asm or symbol bindings) | 12 | 10,444 |
-| goto statements | 9 | 272 |
-| raw offset accesses (*(T*)((char*)p + 0x..)) | 0 | 275 |
-| Ghidra-style param_N / local_N / unk names | 0 | 40 |
-| `UnknownXX[...]` padding fields in headers | 475 | 0 |
+| extern "C" blocks | 1 | 17,148 |
+| asm symbol bindings on declarations (C prototype bound to a mangled name) | 0 | 6,226 |
+| asm statements (inline asm or symbol bindings) | 16 | 9,267 |
+| goto statements | 54 | 272 |
+| raw offset accesses (*(T*)((char*)p + 0x..)) | 0 | 174 |
+| Ghidra-style param_N / local_N / unk names | 284 | 27 |
+| `UnknownXX[...]` padding fields in headers | 437 | 0 |
 
 ## Where DevvyDont falls behind
 
 DevvyDont matches far more functions, so on raw coverage it is ahead. Where it is less accurate to the
 original source:
 
-- **Names.** 8,834 functions carry invented `Class_method` names and 410 have placeholders or no symbol; only 1,535 have a real mangled C++ name. This repo uses mangled names from the PSP build wherever the function exists there, and keeps `func_` otherwise instead of guessing.
+- **Names.** 10,550 functions carry invented `Class_method` names and 410 have placeholders or no symbol; only 634 have a real mangled C++ name. This repo uses mangled names from the PSP build wherever the function exists there, and keeps `func_` otherwise instead of guessing.
 - **Fake matches.** 121 FAKEMATCH markers: functions forced to match with code the original couldn't have had.
-- **C-style code.** Most DevvyDont files are C-style: free functions on `void* self` pointers, 18,071 `extern "C"` declarations and 5,149 C prototypes bound to mangled C++ symbols with `__asm__("...")` so that C code can call class methods; 275 raw offset accesses. The original was C++ classes; this repo writes those classes with their PSP member names.
+- **C-style code.** Most DevvyDont files are C-style: free functions on `void* self` pointers, 17,148 `extern "C"` declarations and 6,226 C prototypes bound to mangled C++ symbols with `__asm__("...")` so that C code can call class methods; 174 raw offset accesses. The original was C++ classes; this repo writes those classes with their PSP member names.
 - **Compiler.** Both repos now build with the same vec_mark-patched SN V1.36 compiler (see docs/notes/compiler_versions.md), so this is no longer a difference.
 
 ## Where this repo is behind
 
-- **Coverage.** 7,625 matching functions against DevvyDont's 15,024; 15.6% of .text is still outside any C/C++ unit.
-- **File splits.** 4,338 of 4,697 units are placeholders (`_Unknown/`) waiting for their real file.
-- **Placeholders.** 6,773 functions still have `func_` names and 475 header fields are `UnknownXX` padding: unknown, but not invented.
+- **Coverage.** 10,213 matching functions against DevvyDont's 15,025; 6.8% of .text is still outside any C/C++ unit.
+- **File splits.** 4,481 of 4,957 units are placeholders (`_Unknown/`) waiting for their real file.
+- **Placeholders.** 5,556 functions still have `func_` names and 437 header fields are `UnknownXX` padding: unknown, but not invented.
+- **Ghidra-style names.** 284 `unkNN`/`param_N`/`local_N` names in decompiled code (mostly struct fields in C library units); these should become real or `UnknownXX` names.
 
 ## Caveats
 
@@ -89,5 +113,8 @@ original source:
   "not in the symbol file" count is high partly for that reason.
 - The style markers are regular expressions; they count occurrences, not functions.
 - Data names aren't checked against the PSP build: a non-placeholder data name may still be invented.
-- DevvyDont's match count comes from their README graph, which may be newer or older than their tree.
+- The summary's DevvyDont match count is their README graph; the rebuilt count above leaves out the units
+  this repo's compilers can't build, so the two differ slightly.
+- This repo's matching names come from MATCHING.md, which lists them demangled; a member (`Class::f`) is
+  counted as a real mangled name.
 
