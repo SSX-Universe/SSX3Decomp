@@ -3981,7 +3981,7 @@ segments:
       - [0x2b64e0, cpp, snd/cmn/sserver]
       - [0x2b6910, cpp, snd/cmn/sclnt100]
       - [0x2b6a28, cpp, snd/cmn/susercb]
-      - [0x2b6b20, c, _UnknownLib/func_003B5B20]  # needs to be sorted
+      - [0x2b6b20, cpp, _UnknownLib/func_003B5B20]  # needs to be sorted
       - [0x2b6b68, c, _UnknownLib/func_003B5B68]  # needs to be sorted
       - [0x2b6ba0, cpp, snd/cmn/smemman]
       - [0x2b6f60, c, _UnknownLib/func_003B5F60]  # needs to be sorted

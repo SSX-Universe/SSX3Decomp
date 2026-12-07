@@ -139,7 +139,7 @@ void SNDSYS_vectortoreal(); // hooks the library up to realcore: abort message, 
 int SNDSYS_inited(void);     // nonzero once SNDSYSI_init has run
 void SNDSYS_service();      // runs the server clients
 void SNDSYS_restore();
-void SNDmemlimits(int low, int high); // limits where loads may go; (-1, top) is everything below top
+int SNDmemlimits(int low, int high);  // limits where loads may go; (-1, top) is everything below top; 0, or -8
 int func_003B5B68(int* base);          // returns the memory's size and stores its base address
 
 // System
@@ -589,5 +589,6 @@ void SNDI_freespkrtable(void);
 extern unsigned char* sndaztospkr_buf;
 extern unsigned char* sndaztospkr[6];
 void SNDVOICEI_free(int voice); // SNDPLATFORM_stop calls it for each voice it stops
+int SNDPLATFORM_memlimits(int low, int high); // sets the SPU memory limits; 0, or -8 if one is out of range
 
 #endif /* SND_H */
