@@ -16,6 +16,8 @@ cController::cController(int maxBanks, int numStreams, eSOUNDDEF_MODE mode)
 #endif
 
 INCLUDE_ASM("sound/controller", _$_11cController);
+// Matches as the implicit destructor the compiler emits with the constructor above: declaring it in the class
+// changes the vtables it stores (99.08%), so there is no body here.
 
 INCLUDE_ASM("sound/controller", Update__20cBankMonitorInstanceP11cControllerf);
 #ifdef SKIP_ASM
