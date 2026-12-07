@@ -172,6 +172,7 @@ public:
     float func_002B4920(); // the time left in the current beat, or 0
     void func_002B49C0(int value);
     int func_002B49E0();
+    int func_002B4AF0(); // 1 when the current song is marked in PlayedSongMask
     void func_002B4A08(int value);
     int func_002B4AA0(int force); // 1 when forced or the file load has finished
     int func_002B4AE8();
