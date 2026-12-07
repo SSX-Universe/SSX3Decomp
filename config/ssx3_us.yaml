@@ -4028,7 +4028,7 @@ segments:
       - [0x2b98c8, c, snd/cmn/sfxlevel]
       - [0x2b9978, cpp, snd/cmn/slowpass]
       - [0x2b99e0, cpp, snd/cmn/sstop]
-      - [0x2b9a38, c, snd/cmn/sstopall]
+      - [0x2b9a38, cpp, snd/cmn/sstopall]
       - [0x2b9ab8, cpp, snd/cmn/sover]
       - [0x2b9ad8, c, snd/cmn/stimerem]
       - [0x2b9c00, cpp, snd/cmn/s3dlow]
