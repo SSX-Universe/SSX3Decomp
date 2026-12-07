@@ -293,6 +293,23 @@ void LobbyApiListFree(LobbyApiRefT* ref, unsigned int kind, DispListT* list)
 INCLUDE_ASM("dirtysock/lobbyapi", LobbyApiListAdd);
 
 INCLUDE_ASM("dirtysock/lobbyapi", LobbyApiListDel);
+#ifdef SKIP_ASM
+// Equivalent, 97.7%: see docs/problematic_functions.md.
+int LobbyApiListDel(LobbyApiRefT* ref, unsigned int kind, const char* name)
+{
+    if (kind < 8 && ref->lists[kind].hasher != 0 && kind - 3 < 5) {
+        void* entry = HashStrFind(ref->lists[kind].hasher, name);
+
+        if (entry == 0) {
+            return 0;
+        }
+        HashStrDel(ref->lists[kind].hasher, name);
+        func_00259210(DispListDel(ref->lists[kind].list, entry));
+        return 1;
+    }
+    return -1;
+}
+#endif
 
 INCLUDE_ASM("dirtysock/lobbyapi", LobbyApiListFindByName);
 #ifdef SKIP_ASM
