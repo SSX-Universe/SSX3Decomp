@@ -2,6 +2,7 @@
 #include "object/fencenode.h"
 #include "replay/frameptr.h"
 #include "render/graphicsman.h"
+#include "argb.h"
 #include "eamath.h"
 #include "bx/memman.h"
 #include "world/worldcache.h"
@@ -157,6 +158,40 @@ void cFenceNode::update()
 INCLUDE_ASM("object/fencenode", updateGrid__10cFenceNode);
 
 INCLUDE_ASM("object/fencenode", setupFence__10cFenceNode);
+#ifdef SKIP_ASM
+// Builds the fence's 8 by 2 grid from the instance's first quad.
+void cFenceNode::setupFence()
+{
+    NextInstance = 0;
+    PrevInstance = 0;
+    Instance->m_iFlags = (Instance->m_iFlags & 0xFFFFFFFD) | 4;
+    cGraphicsMan* gfx = D_004A5B80;
+    GridMesh = gfx->CreateGridMesh(8, 2, 0x60000000);
+    t3Vector pos[4];
+    t2Vector quv[4];
+    tARGB qcol[4];
+    gfx->GetMeshQuad(Instance, 0, pos, quv, qcol);
+    t2Vector uv[16];
+    tARGB col[16];
+    for (int column = 0; column < 8; column++) {
+        Verts[column] = pos[0] + (pos[1] - pos[0]) * static_cast<float>(column) * (1.0f / 7.0f);
+        Verts[column + 8] = pos[2] + (pos[3] - pos[2]) * static_cast<float>(column) * (1.0f / 7.0f);
+        uv[column] = quv[0] + (quv[1] - quv[0]) * static_cast<float>(column) * (1.0f / 7.0f);
+        uv[column + 8] = quv[2] + (quv[3] - quv[2]) * static_cast<float>(column) * (1.0f / 7.0f);
+        col[column].A = 1.0f;
+        col[column].R = qcol[0].R + (qcol[1].R - qcol[0].R) * static_cast<float>(column) * (1.0f / 7.0f);
+        col[column].G = qcol[0].G + (qcol[1].G - qcol[0].G) * static_cast<float>(column) * (1.0f / 7.0f);
+        col[column].B = qcol[0].B + (qcol[1].B - qcol[0].B) * static_cast<float>(column) * (1.0f / 7.0f);
+        col[column + 8].A = 1.0f;
+        col[column + 8].R = qcol[2].R + (qcol[3].R - qcol[2].R) * static_cast<float>(column) * (1.0f / 7.0f);
+        col[column + 8].G = qcol[2].G + (qcol[3].G - qcol[2].G) * static_cast<float>(column) * (1.0f / 7.0f);
+        col[column + 8].B = qcol[2].B + (qcol[3].B - qcol[2].B) * static_cast<float>(column) * (1.0f / 7.0f);
+    }
+    // The positions passed are the four corners; updateGrid follows.
+    GridMesh->Update(pos, col, uv);
+    updateGrid();
+}
+#endif
 
 
 INCLUDE_ASM("object/fencenode", onCollide__10cFenceNodePC12tCollideInfoPC14tIntersectInfoP6cBeing);
