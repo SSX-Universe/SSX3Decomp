@@ -1673,3 +1673,4 @@ of the two tests: all give either `sltu`/`sltiu` (93.3%) or one shared 1 with `m
   cBERewardInterface::getThis also stores (`_vt$18cBERewardInterface`). `new cBERewardInterface` gives the right
   vtable and the wrong size (0x18); `new cBEBoltInterface` the right size and its own vtable.
 - **Tried (2):** both classes. Needs the two classes' real relationship before it can be written.
+| snd/cmn/sst | `SNDSTRM_destroy` | 93.38% | equivalent | Same instructions and logic; only the registers and order around the final flag test differ: retail holds the flag byte (0x11) in a0 and builds the table slot in v0/v1, ours holds it in v0 and builds the slot in v1/a0. Tried: all orders of the flag read, handle read and table store (reading the handle first scores 94.75% but reverses retail's two volatile reads), a slot pointer or table local, no flag local, signed char/const char/int flag, == 0 and early-return forms. |

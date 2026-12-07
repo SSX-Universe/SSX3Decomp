@@ -47,13 +47,31 @@ struct tUnknownStreamInfo {
     /* 0x28 */ char Unknown28[0x8];
 };
 
+// A sample format (name unknown); a stream keeps one at 0x14.
+struct tUnknownSndFormat {
+    /* 0x0 */ unsigned short Unknown0; // the sample rate
+    /* 0x2 */ unsigned char Unknown2;  // the channel count
+    /* 0x3 */ unsigned char Unknown3;  // the codec
+};
+
+// An entry of a stream's table at 0x104 (name unknown); SNDSTRMI_startstream passes each one in use to func_003B8CC8.
+struct tUnknownSndStreamEntry {
+    /* 0x00 */ char Unknown00[0x10];
+    /* 0x10 */ int Unknown10; // nonzero when in use
+    /* 0x14 */ char Unknown14[0x4];
+};
+
 // A stream (no known name; the PSP build's layout differs). Only the fields decompiled code uses.
 struct tUnknownSndStream {
     // Both handles are volatile: a read of one can't go into a delay slot and nothing after it can be moved
     // above it, which is what gives the stream setters their `beql v0, zero` / `li v0, -8` bad-handle test.
     /* 0x00 */ volatile int Unknown00; // the realcore stream handle (SNDSTRM_setgreedylevel passes it to STREAM_setgreedylevel)
     /* 0x04 */ volatile int Unknown04; // the voice handle SNDpitchmult takes
-    /* 0x08 */ char Unknown08[0xC];
+    /* 0x08 */ volatile int Unknown08; // the packet player handle (SNDSTRM_destroy passes it to SNDPKTPLAY_destroy)
+    /* 0x0C */ char Unknown0C[0x4];
+    /* 0x10 */ char Unknown10; // SNDSTRMI_startstream sets it
+    /* 0x11 */ volatile char Unknown11; // nonzero when SNDSTRM_destroy leaves the realcore stream alone
+    /* 0x12 */ char Unknown12[0x2];
     /* 0x14 */ unsigned short Unknown014; // the sample rate of the playing request (SNDSTRM_requeststatus)
     /* 0x16 */ char Unknown016[0x2];
     /* 0x18 */ unsigned short Unknown018; // the sample rate of the queued requests
@@ -69,8 +87,12 @@ struct tUnknownSndStream {
     /* 0xFA */ unsigned short Unknown0FA; // the value SNDSTRM_timemult last set
     /* 0xFC */ char Unknown0FC[0x4];
     /* 0x100 */ unsigned short Unknown100; // the value SNDSTRM_lowpass last set
-    /* 0x102 */ char Unknown102[0x1A];
+    /* 0x102 */ char Unknown102[0x2];
+    /* 0x104 */ struct tUnknownSndStreamEntry Unknown104[1];
     /* 0x11C */ struct tUnknownSndRequest* Unknown11C; // the stream's request list (PSP: +0x120)
+    /* 0x120 */ char Unknown120[0x8];                  // the rest of that list (tail and count)
+    /* 0x128 */ char Unknown128[0xC];                  // the free request list (head, tail, count)
+    /* 0x134 */ struct tUnknownSndRequest* Unknown134; // SNDSTRMI_removerequest clears it with its request
 };
 
 // A queued stream request (no known name); a stream's requests form a list. Only the fields decompiled code uses.
@@ -199,6 +221,26 @@ int SNDSTRM_overhead(int requests, int priority);
 // Creates a stream in buffer; returns its handle.
 int SNDSTRM_create(SNDPLAYOPTS* opts, int requests, int priority, void* buffer, int size);
 int SNDSTRM_destroy(int handle);                                             // destroys a stream
+// SNDSTRM_create is this with the last two arguments 0 (their meaning is unknown).
+int SNDSTRMI_create(SNDPLAYOPTS* opts, int requests, int priority, void* buffer, int size, int arg5, int arg6);
+int SNDSTRMI_numcreated();                        // how many streams are in the table
+int SNDSTRMI_destroyall();                        // destroys every stream; 0
+void SNDSTRMI_removerequest(int request);         // moves a request to its stream's free list
+void SNDSTRMI_releasecallback(void* frames);      // the packet player's release function
+void SNDSTRMI_service();                          // the streams' server client
+int SNDSTRMI_calcdatarate(tUnknownSndFormat* format); // the data rate of a format
+void SNDSTRMI_startstream(tUnknownSndStream* stream); // starts the stream's packet player
+// Handles a stream chunk: 1, or 0 for a header chunk.
+int SNDSTRMI_parsechunk(int handle, void* chunk);
+void SNDSTRMI_parsedata(tUnknownSndStream* stream, void* chunk);
+void SNDSTRMI_parseheader(int handle, void* chunk);
+void func_003B8CC8(int voice, tUnknownSndStreamEntry* entry);
+int SNDPKTPLAY_destroy(int channel);
+// Starts a packet player and returns its voice handle (the argument types aren't confirmed).
+int SNDPKTPLAY_start(int channel, void* format, void* attributes, void* opts);
+// Doubly linked list helpers (names unknown): push node onto the front, and unlink it.
+void func_003C6288(void* list, void* node);
+void func_003C6320(void* list, void* node);
 int SNDSTRMI_queue(int handle, int priority, const char* name, int offset, int flags); // queues a file (SNDSTRM_queuefile passes flags 0)
 int SNDSTRM_queuefile(int handle, int priority, const char* name, int offset); // queues a file
 int SNDSTRM_status(int handle, tUnknownStreamStatus* status);
@@ -301,7 +343,8 @@ struct SNDGLOBALSTATE {
     /* 0x1C8 */ void (*userdataclient[4])(struct SNDUSERDATACBINFO* info); // PSP name; 4 entries in the PSP build
     /* 0x1D8 */ char Unknown1D8[0xC];
     /* 0x1E4 */ int (*bankremove)(int handle); // PSP name; SNDbankadd installs SNDbankremove here
-    /* 0x1E8 */ char Unknown1E8[0x8];
+    /* 0x1E8 */ char Unknown1E8[0x4];
+    /* 0x1EC */ int Unknown1EC; // SNDSTRM_destroy clears it with the last stream
     /* 0x1F0 */ struct CHANPUB* chan; // PSP name; indexed by key (iSNDpatchkey)
     /* 0x1F4 */ struct BANKLIST* banklist; // indexed by bank handle
     /* 0x1F8 */ char Unknown1F8[0xE8];
@@ -446,6 +489,9 @@ extern void (*D_0044C470)();
 // The library's internal (...I_) functions are C++-mangled on the PS2, so they're declared outside extern "C".
 // Sets the sound system up on a heap of size bytes; 0, or the negative error from SNDSYS_getopts or the platform.
 int SNDSYSI_init(void* heap, int size, int flags);
+// The stream table, indexed by handle (name unknown; declared without a size so it's reached by address).
+extern tUnknownSndStream* D_0050A0A0[];
+void iSNDserverremoveclient(void (*client)());
 tUnknownSndStream* SNDSTRMI_getstreamptr(int handle); // the stream for a handle, or null when it is out of range
 // The request with this handle (the stream is its low byte), or null.
 tUnknownSndRequest* SNDSTRMI_getrequestptr(int handle);
