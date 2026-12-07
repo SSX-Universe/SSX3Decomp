@@ -420,8 +420,11 @@ struct tUnknownSndPlatformState {
     /* 0xCB0 */ tUnknownSndVoiceTable* Unknown0CB0;
     /* 0xCB4 */ char Unknown0CB4[0xE5C];
     /* 0x1B10 */ int Unknown1B10; // the sound library's mutex semaphore (SNDI_mutexfree deletes it)
+    /* 0x1B14 */ int Unknown1B14; // the thread holding the mutex, -1 when free
+    /* 0x1B18 */ int Unknown1B18; // how many times that thread has locked it
 };
 extern tUnknownSndPlatformState D_0050AD00;
+extern struct SemaParam D_0050ACE0; // the parameters the mutex semaphore is created with (unnamed)
 
 // One channel (PSP type name; the PS2 entry is 0x8C bytes). Only the members used by decompiled code are
 // declared.
