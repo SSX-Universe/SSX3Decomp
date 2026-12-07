@@ -524,18 +524,24 @@ int LobbyApiListAdd(LobbyApiRefT* ref, unsigned int kind, const char* record)
 
 INCLUDE_ASM("dirtysock/lobbyapi", LobbyApiListDel);
 #ifdef SKIP_ASM
-// Equivalent, 97.7%: see docs/problematic_functions.md.
+// The no-hasher test is its own early return. Joined into the kind 3..7 test with &&, it branched to the
+// shared -1 block; retail branches to the return with -1 in the delay slot.
 int LobbyApiListDel(LobbyApiRefT* ref, unsigned int kind, const char* name)
 {
-    if (kind < 8 && ref->lists[kind].hasher != 0 && kind - 3 < 5) {
-        void* entry = HashStrFind(ref->lists[kind].hasher, name);
-
-        if (entry == 0) {
-            return 0;
+    if (kind < 8) {
+        if (ref->lists[kind].hasher == 0) {
+            return -1;
         }
-        HashStrDel(ref->lists[kind].hasher, name);
-        func_00259210(DispListDel(ref->lists[kind].list, entry));
-        return 1;
+        if (kind - 3 < 5) {
+            void* entry = HashStrFind(ref->lists[kind].hasher, name);
+
+            if (entry == 0) {
+                return 0;
+            }
+            HashStrDel(ref->lists[kind].hasher, name);
+            func_00259210(DispListDel(ref->lists[kind].list, entry));
+            return 1;
+        }
     }
     return -1;
 }
