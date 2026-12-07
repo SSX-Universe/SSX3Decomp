@@ -83,7 +83,7 @@ INCLUDE_ASM("main/inputsync", preupdate__10cInputSync);
 // 92.6%: same logic; retail keeps latency + 1 unfolded in the queue test. See docs/problematic_functions.md.
 void cInputSync::preupdate()
 {
-    if (cGameComm::instance->mState < 14)
+    if (cGameComm::mGameComm->mState < 14)
         return;
     for (int i = 0; i < numsyncedpads; i++) {
         SyncedPad& pad = syncedpads[i];
@@ -91,13 +91,13 @@ void cInputSync::preupdate()
         CompressedSample compressed;
         if (!pad.sourcepad) {
             bool connected = false;
-            if (cGameComm::instance->m_bInGame) {
-                if (!cGameComm::instance->mError)
-                    connected = cGameComm::instance->mConnected != 0;
+            if (cGameComm::mGameComm->m_bInGame) {
+                if (!cGameComm::mGameComm->mError)
+                    connected = cGameComm::mGameComm->mConnected != 0;
             }
             if (connected) {
                 while (pad.writepos - pad.readpos < latency + 1 - numsamples) {
-                    if (!cGameComm::instance->readPacket(0, &compressed, sizeof(compressed)))
+                    if (!cGameComm::mGameComm->readPacket(0, &compressed, sizeof(compressed)))
                         break;
                     decompressinput(sample, compressed);
                     for (int j = 0; j < numsamples; j++) {
@@ -131,7 +131,7 @@ void cInputSync::preupdate()
                     pad.writepos++;
                 }
                 // send far enough ahead to cover the connection's latency, in whole samples
-                int delay = static_cast<int>(cGameComm::instance->getLatency() / SSXApp->TimerPeriod);
+                int delay = static_cast<int>(cGameComm::mGameComm->getLatency() / SSXApp->TimerPeriod);
                 if (delay < 2)
                     delay = 2;
                 sendlimit = delay * numsamples;
@@ -152,7 +152,7 @@ INCLUDE_ASM("main/inputsync", aiinputready__C10cInputSync);
 #ifdef SKIP_ASM
 bool cInputSync::aiinputready() const
 {
-    cGameComm* comm = cGameComm::instance;
+    cGameComm* comm = cGameComm::mGameComm;
     if (comm->mState < 14)
         return false;
     bool unpausing = comm->mUnPauseFlag != 0 || comm->mUnPauseTimer > 0;
@@ -172,7 +172,7 @@ INCLUDE_ASM("main/inputsync", aiupdate__10cInputSync);
 #ifdef SKIP_ASM
 bool cInputSync::aiupdate()
 {
-    if (cGameComm::instance->mState < 14)
+    if (cGameComm::mGameComm->mState < 14)
         return false;
     if (!aiinputready())
         return false;
@@ -195,12 +195,12 @@ void cInputSync::sendClientInput(PadSample& sample)
     // the local copy gets the same rounding as the one the other machine receives
     decompressinput(sample, compressed);
     bool connected = false;
-    if (cGameComm::instance->m_bInGame) {
-        if (!cGameComm::instance->mError)
-            connected = cGameComm::instance->mConnected != 0;
+    if (cGameComm::mGameComm->m_bInGame) {
+        if (!cGameComm::mGameComm->mError)
+            connected = cGameComm::mGameComm->mConnected != 0;
     }
     if (connected)
-        cGameComm::instance->writePacket(0, &compressed, size);
+        cGameComm::mGameComm->writePacket(0, &compressed, size);
 }
 #endif
 

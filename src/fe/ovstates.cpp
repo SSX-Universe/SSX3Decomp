@@ -135,8 +135,8 @@ bool cOVState::func_0020A4E0()
     bool added = false;
     cBENetworkInterface* network =
         static_cast<cBENetworkInterface*>(SSXApp->BE->getInterface(static_cast<eBE_Interface>(7)));
-    if (network->getIsNetworkGame() && mpScreen && cGameComm::instance && cGameComm::instance->mConnected) {
-        if (cGameComm::instance->func_00258160(mszChatBuff, 0x41)) {
+    if (network->getIsNetworkGame() && mpScreen && cGameComm::mGameComm && cGameComm::mGameComm->mConnected) {
+        if (cGameComm::mGameComm->func_00258160(mszChatBuff, 0x41)) {
             cUIThing* help = mpScreen->getObjectByHashName(GetHashValue32("helptext"));
             if (help) {
                 help->setVisible(false);
@@ -315,7 +315,7 @@ void cOVStateManager::gotoOverlay(eGFState state)
             SSXApp->getGame()->getReplay()->startAutoReplay();
         }
         if (cBENetworkInterface::networkOpt.bIsNetworkGame) {
-            cGameComm::instance->startOverlayTimeout(600);
+            cGameComm::mGameComm->startOverlayTimeout(600);
         }
         break;
     }
@@ -602,13 +602,13 @@ void cOVStateManager::func_0020CA10()
     cBENetworkInterface* network =
         static_cast<cBENetworkInterface*>(SSXApp->BE->getInterface(static_cast<eBE_Interface>(7)));
     if (network->getIsNetworkGame()) {
-        if (cGameComm::instance) {
+        if (cGameComm::mGameComm) {
             if (SSXApp->Game && SSXApp->Game->ControllerUnplugged) {
-                cGameComm::instance->func_00258C00();
+                cGameComm::mGameComm->func_00258C00();
             }
-            cGameComm::instance->sendPauseCmd(true);
-            cGameComm::instance->mPauseTimeout = 0xE10;
-            cGameComm::instance->mOverlayTimeout = 0x708;
+            cGameComm::mGameComm->sendPauseCmd(true);
+            cGameComm::mGameComm->mPauseTimeout = 0xE10;
+            cGameComm::mGameComm->mOverlayTimeout = 0x708;
         }
         triggerOverlay(static_cast<tOVStateEnum>(6));
     } else if (cWScriptMan::TheWScriptMan->isLocalMissionActive()) {
@@ -730,8 +730,8 @@ void cOVStateManager::gotoNextOverlay()
             cBENetworkInterface* network =
                 static_cast<cBENetworkInterface*>(SSXApp->BE->getInterface(static_cast<eBE_Interface>(7)));
             if (network->getIsNetworkGame()) {
-                if (cGameComm::instance) {
-                    cGameComm::instance->localDisconnected(false);
+                if (cGameComm::mGameComm) {
+                    cGameComm::mGameComm->localDisconnected(false);
                 }
                 SSXApp->Game->exit(false);
             } else {
@@ -1051,8 +1051,8 @@ void cOVTemplate_Dialog::onWidgetEvent(cUIThing* widget, unsigned int event)
                 SSXApp->getGame()->getReplay()->stopAutoReplay();
                 mRemovePDA = false;
                 cBE::getBE()->getInterface(kInt_Option); // the PSP build asserts this and asks it getUseAutoLoad()
-                if (cGameComm::instance) {
-                    cGameComm::instance->localDisconnected(false);
+                if (cGameComm::mGameComm) {
+                    cGameComm::mGameComm->localDisconnected(false);
                 }
                 bool autoLoad = false; // retail has no getUseAutoLoad() call, so the auto-save branch is dead
                 cBENetworkInterface* network =
@@ -1147,7 +1147,7 @@ INCLUDE_ASM("fe/ovstates", onUpdate__18cOVTemplate_Dialog);
 void cOVTemplate_Dialog::onUpdate()
 {
     cOVState::onUpdate();
-    if (cGameComm::instance != 0 && cGameComm::instance->isPauseTimeout()) {
+    if (cGameComm::mGameComm != 0 && cGameComm::mGameComm->isPauseTimeout()) {
         int frame = mpScreen->getFrameByLabel(GetHashValue32("TransitionOut"));
         if (frame != 0xFFFF) {
             mpScreen->playFrame(frame, cUIThread::kTHREAD_NORMAL);

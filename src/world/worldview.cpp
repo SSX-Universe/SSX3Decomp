@@ -484,7 +484,7 @@ INCLUDE_ASM("world/worldview", refreshStreamFocus__10cWorldView14eStreamFocusID)
 void cWorldView::refreshStreamFocus(eStreamFocusID id)
 {
     if (m_StreamFocus[id].m_bActive) {
-        int tick = TheAppMan->TimerTick;
+        int tick = cAppMan::TheAppMan->TimerTick;
         m_StreamFocus[id].m_fSafeTestRadius = m_StreamFocus[id].m_fSafeRadius = m_StreamFocus[id].m_fLoadRadius;
         for (unsigned int i = 0; i < mp_Hdr->m_uiNumSections; i++) {
             int state = mp_SectionState[i].state;

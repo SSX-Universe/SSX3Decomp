@@ -33,7 +33,7 @@ INCLUDE_ASM("network/gamecomm", construct__9cGameCommii);
 #ifdef SKIP_ASM
 void cGameComm::construct(int playerID, int numPlayers)
 {
-    instance = new ("cGameComm", 0x20000000, 0) cGameComm(playerID, numPlayers);
+    mGameComm = new ("cGameComm", 0x20000000, 0) cGameComm(playerID, numPlayers);
 }
 #endif
 
@@ -41,9 +41,9 @@ INCLUDE_ASM("network/gamecomm", destroy__9cGameComm);
 #ifdef SKIP_ASM
 void cGameComm::destroy()
 {
-    if (instance) {
-        delete instance;
-        instance = 0;
+    if (mGameComm) {
+        delete mGameComm;
+        mGameComm = 0;
     }
 }
 #endif
@@ -759,7 +759,7 @@ void cGameComm::updateCmdQueue()
         case 5: // the other machine left
             mRemoteExitGame = true;
             if (!Unknown03C) {
-                cAppMan* app = SSXApp; // retail reads -0x848(gp) = SSXApp, not TheAppMan
+                cAppMan* app = SSXApp; // retail reads -0x848(gp) = SSXApp, not cAppMan::TheAppMan
                 Unknown03C = app->TimerTick / app->TimerHz;
             }
             mPauseMenu[1] = false;

@@ -102,17 +102,17 @@ INCLUDE_ASM("fe/fereal", load__7cRealFE);
 #ifdef SKIP_ASM
 void cRealFE::load()
 {
-    TheAppMan->LoadTimer.startload(3.5f);
-    TheAppMan->LoadTimer.setnextpercent(20.0f);
+    cAppMan::TheAppMan->LoadTimer.startload(3.5f);
+    cAppMan::TheAppMan->LoadTimer.setnextpercent(20.0f);
     cBEBoltInterface* bolts = static_cast<cBEBoltInterface*>(cBE::getBE()->getInterface(static_cast<eBE_Interface>(9)));
     bolts->func_0014BD78();
     bolts->func_0014AF10();
     SSXApp->FELocale->loadFE();
-    TheAppMan->LoadTimer.setnextpercent(50.0f);
+    cAppMan::TheAppMan->LoadTimer.setnextpercent(50.0f);
     cGraphicsMan::TheGraphicsMan->InitTextures(0);
     const char path[11] = "data/ui/fe";
     mpUIEngine->loadFile(path);
-    TheAppMan->LoadTimer.setnextpercent(75.0f);
+    cAppMan::TheAppMan->LoadTimer.setnextpercent(75.0f);
     func_001A2B00();
     mBoltFiles.func_0019CE68();
     mRiders.init();
@@ -123,7 +123,7 @@ void cRealFE::load()
     cSimpleCamera* camera = &apt->mCamera;
     camera->Pose = pose;
     camera->update();
-    TheAppMan->LoadTimer.setnextpercent(99.0f);
+    cAppMan::TheAppMan->LoadTimer.setnextpercent(99.0f);
     mpUIEngine->setInput(new ("FEUIInput", 0, 0) cFEInput());
     cFECustom* custom = new ("FEUICustom", 0, 0) cFECustom(mpUIEngine);
     mpUIEngine->mpCustomInterface = custom;
@@ -410,7 +410,7 @@ void cRealFE::loadStartState()
         D_004A19D8 = 0;
         cFEStateRelogin* relogin = new ("cFEStateRelogin", 0, 0) cFEStateRelogin(mpUIEngine);
         mpUIEngine->getStateStack()->push(relogin);
-        cCommSystem::mCommSystem->closeChannel(cGameComm::instance->mChannel);
+        cCommSystem::mCommSystem->closeChannel(cGameComm::mGameComm->mChannel);
         func_00266E88(D_004A33F4);
         func_00266DF8(D_004A33F4);
         LobbyMan::mLobbyMan->func_0025B6D8(1);

@@ -191,7 +191,7 @@ INCLUDE_ASM("object/animobject", signal__15cAnimObjectNodeif);
 void cAnimObjectNode::signal(int signal, float value)
 {
     if (signal == 100) {
-        Delay = static_cast<int>(value * TheAppMan->TimerHz);
+        Delay = static_cast<int>(value * cAppMan::TheAppMan->TimerHz);
     } else if (signal == 101) {
         value *= 1.0f / 30.0f;
         if (value >= FromTime && value <= ToTime) {

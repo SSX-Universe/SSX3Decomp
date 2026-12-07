@@ -465,7 +465,6 @@ INCLUDE_ASM("main/sectionman", update__11cSectionMan);
 extern const char D_0047B470[]; // "data/worlds/_"
 extern const char D_0047B480[]; // "data/worlds/"
 extern const char D_004A2A18[]; // the section file name format
-extern float D_0044C208[];      // the load priority for each tSectionMap::Priority
 
 // Steps the queued section events through their states (numbers as in loadSection), starts the queued loads
 // when nothing is unloading, then picks the streaming rate and advances the mode preload.
@@ -565,13 +564,13 @@ void cSectionMan::update()
             int* state = &mSectionMap[id].State;
             if (*state == 3) {
                 if (mpGame->getWorld()->m_pWorldCache->m_WorldView.loadSection(
-                        worldSection, D_0044C208[mSectionMap[id].Priority])) {
+                        worldSection, cWorldCache::m_SectionLoadPriority[mSectionMap[id].Priority])) {
                     *state = 6;
                     busy = true;
                 }
             } else if (*state == 4) {
                 if (mpGame->getWorld()->m_pWorldCache->m_WorldView.loadSection(
-                        worldSection, D_0044C208[mSectionMap[id].Priority])) {
+                        worldSection, cWorldCache::m_SectionLoadPriority[mSectionMap[id].Priority])) {
                     *state = 8;
                     busy = true;
                     activating = true;

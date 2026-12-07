@@ -6,7 +6,6 @@
 
 // Back-end interface for the characters' static data. Only the members decompiled so far are declared.
 // Name strings for fields 10 to 29 (unnamed; see docs/unnamed_symbols.md).
-extern char cheatCharacterDB[20][8];
 
 // One character's name record (no source name). Size 0x88.
 struct tUnknownCharacterNames {

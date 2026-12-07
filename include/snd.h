@@ -367,7 +367,7 @@ void iSNDcalcpitch(int key);
 int iSNDdetunetolinear(int detune); // a detune in cents as a linear pitch (0x1000 = unchanged)
 // The fractional semitone steps iSNDdetunetolinear scales by (256 entries for 0 to +1200 cents, then 256 for
 // -1200 to 0; each is the pitch ratio minus one, in 256ths).
-extern unsigned char D_0044C480[];
+extern unsigned char sndcents[];
 int SNDPLATFORM_setpitch(int key); // sends a channel's finalpitch to its voices; returns 0
 void SNDPLATFORM_lowpass(int key, int cutoff); // sets the cutoff of a channel's voices (rendermode 4)
 int SNDPLATFORM_timemult(int key, int timemult); // sets a channel's voices' time multiplier (rendermode 4); returns 0

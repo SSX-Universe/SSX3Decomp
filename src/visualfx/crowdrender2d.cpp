@@ -86,7 +86,7 @@ void* func_002DB9C8(void* memory, void* data)
     anim->Unknown0C = 0;
     anim->Unknown10 = D_00445DD0[0];
     anim->Unknown00 = 0;
-    anim->Unknown18 = TheAppMan->Tick;
+    anim->Unknown18 = cAppMan::TheAppMan->Tick;
     anim->Unknown14 = 3;
     return memory;
 }

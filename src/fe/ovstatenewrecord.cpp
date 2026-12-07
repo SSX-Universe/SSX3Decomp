@@ -160,8 +160,8 @@ void cOVState_HEAT_PREEVENT::onGainFocus(cUIState* previous)
         triggerTextFade(name, "@TextPulseWhiteOrange");
     }
 
-    if (cGameComm::instance) {
-        cGameComm::instance->mOverlayTimeout = 1200;
+    if (cGameComm::mGameComm) {
+        cGameComm::mGameComm->mOverlayTimeout = 1200;
     }
 }
 #endif
@@ -170,8 +170,8 @@ INCLUDE_ASM("fe/ovstatenewrecord", onLoseFocus__22cOVState_HEAT_PREEVENTP8cUISta
 #ifdef SKIP_ASM
 void cOVState_HEAT_PREEVENT::onLoseFocus(cUIState* next)
 {
-    if (cGameComm::instance) {
-        cGameComm::instance->mOverlayTimeout = -1;
+    if (cGameComm::mGameComm) {
+        cGameComm::mGameComm->mOverlayTimeout = -1;
     }
 }
 #endif
@@ -181,8 +181,8 @@ INCLUDE_ASM("fe/ovstatenewrecord", onUpdate__22cOVState_HEAT_PREEVENT);
 void cOVState_HEAT_PREEVENT::onUpdate()
 {
     cOVState::onUpdate();
-    if (cGameComm::instance && cGameComm::instance->isOverlayTimeout()) {
-        cGameComm::instance->mOverlayTimeout = -1;
+    if (cGameComm::mGameComm && cGameComm::mGameComm->isOverlayTimeout()) {
+        cGameComm::mGameComm->mOverlayTimeout = -1;
         cOVStateManager::setStatus(kOVSTATUS_GOTONEXT);
     }
 }
@@ -376,8 +376,8 @@ INCLUDE_ASM("fe/ovstatenewrecord", onGainFocus__21cUnknownOVState4726A0P8cUIStat
 void cUnknownOVState4726A0::onGainFocus(cUIState* previous)
 {
     cUIState::onGainFocus(previous);
-    if (cGameComm::instance) {
-        cGameComm::instance->mOverlayTimeout = 1200;
+    if (cGameComm::mGameComm) {
+        cGameComm::mGameComm->mOverlayTimeout = 1200;
     }
     cAudioInterface::bxAudio()->MenuSound(keMenuSoundType_IGOverlayPopup);
 }
@@ -387,8 +387,8 @@ INCLUDE_ASM("fe/ovstatenewrecord", onLoseFocus__21cUnknownOVState4726A0P8cUIStat
 #ifdef SKIP_ASM
 void cUnknownOVState4726A0::onLoseFocus(cUIState* next)
 {
-    if (cGameComm::instance) {
-        cGameComm::instance->mOverlayTimeout = -1;
+    if (cGameComm::mGameComm) {
+        cGameComm::mGameComm->mOverlayTimeout = -1;
     }
     cAudioInterface::bxAudio()->func_002872A8();
 }
@@ -399,8 +399,8 @@ INCLUDE_ASM("fe/ovstatenewrecord", onUpdate__21cUnknownOVState4726A0);
 void cUnknownOVState4726A0::onUpdate()
 {
     cOVState::onUpdate();
-    if (cGameComm::instance && cGameComm::instance->isOverlayTimeout()) {
-        cGameComm::instance->mOverlayTimeout = -1;
+    if (cGameComm::mGameComm && cGameComm::mGameComm->isOverlayTimeout()) {
+        cGameComm::mGameComm->mOverlayTimeout = -1;
         cOVStateManager::setStatus(kOVSTATUS_GOTONEXT);
     }
 }

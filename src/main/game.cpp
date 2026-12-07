@@ -283,8 +283,8 @@ void cGame::load()
     // the start).
     cTransitionMan** transitions = TransitionMan;
     cSplashManager** splashes = SplashManager;
-    TheAppMan->LoadTimer.startload(13.2f);
-    TheAppMan->LoadTimer.setnextpercent(43.5f);
+    cAppMan::TheAppMan->LoadTimer.startload(13.2f);
+    cAppMan::TheAppMan->LoadTimer.setnextpercent(43.5f);
     SSXApp->FELocale->loadOV();
     cGraphicsMan::TheGraphicsMan->InitTextures(0);
     IsStreamPaused = 0;
@@ -293,8 +293,8 @@ void cGame::load()
     BXNash = new ("Nash", 0, 0) cBXNash;
     cBENewRaceInterface* race = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
     DebugFont = new ("DebugFont", 0, 0) cFont("data/fonts/debugfnt.sfn", 0);
-    if (cGameComm::instance) {
-        cGameComm::instance->syncGame();
+    if (cGameComm::mGameComm) {
+        cGameComm::mGameComm->syncGame();
     }
     static_cast<cBEBoltInterface*>(cBE::getBE()->getInterface(kInt_Unknown9))->func_0014BD98();
     TheBucketMan.init(9);
@@ -320,15 +320,15 @@ void cGame::load()
     if (network->getIsNetworkGame()) {
         // Enough queued ticks to cover the latency and the samples in flight.
         int bufferTicks = static_cast<int>((cBENetworkInterface::networkOpt.fLatency +
-                                            cGameComm::instance->mNumSamples * SSXApp->TimerPeriod) /
+                                            cGameComm::mGameComm->mNumSamples * SSXApp->TimerPeriod) /
                                            SSXApp->TimerPeriod) + 2;
-        InputSync = new ("InputSync", 0, 0) cInputSync(bufferTicks, cGameComm::instance->mNumSamples);
+        InputSync = new ("InputSync", 0, 0) cInputSync(bufferTicks, cGameComm::mGameComm->mNumSamples);
     } else {
         GMsrand(BXrand());
     }
     AI = new ("AI", 0, 0) cAI;
     AI->init();
-    TheAppMan->LoadTimer.setnextpercent(55.0f);
+    cAppMan::TheAppMan->LoadTimer.setnextpercent(55.0f);
     PlaybackMan = new ("PlaybackMan", 0x20000000, 0) cPlaybackMan(40);
     Replay->init();
 
@@ -381,7 +381,7 @@ void cGame::load()
     Unknown220 = boxTexture;
     MenuSys->BoxTexture = boxTexture;
     delete[] menuShapes;
-    TheAppMan->LoadTimer.setnextpercent(93.0f);
+    cAppMan::TheAppMan->LoadTimer.setnextpercent(93.0f);
 
     for (unsigned int i = 0; i < 2; i++) {
         transitions[i] = new ("cTransitionMan", 0, 0) cTransitionMan(3, i);
@@ -392,7 +392,7 @@ void cGame::load()
     SnowFall = new ("SnowFall", 0, 0) cSnowFall(2);
     mUpdateTick = 0;
     gSSXAudio->InGameLoad();
-    TheAppMan->LoadTimer.setnextpercent(99.0f);
+    cAppMan::TheAppMan->LoadTimer.setnextpercent(99.0f);
 
     UI = new ("UIEngine", 0, 0) cUIEngine;
     UI->setLocaleInterface(SSXApp->FELocale);
@@ -424,8 +424,8 @@ void cGame::load()
             updateState();
             THREAD_yield(0);
         } while (!isPreloadedStateReady());
-        if (cGameComm::instance) {
-            cGameComm::instance->syncWait();
+        if (cGameComm::mGameComm) {
+            cGameComm::mGameComm->syncWait();
         }
         if (race->getGamePath() == 0) {
             setState(10, 0, false);
@@ -688,8 +688,8 @@ void cGame::exit(bool restart)
 {
     getReplay()->stopAutoReplay();
     setState(6, 0, false);
-    if (cGameComm::instance) {
-        cGameComm::instance->gameExit();
+    if (cGameComm::mGameComm) {
+        cGameComm::mGameComm->gameExit();
     }
     if (D_004A33F4) {
         func_00266DF8(D_004A33F4);
@@ -757,8 +757,8 @@ INCLUDE_ASM("main/game", update__5cGame);
 // game.h implementation unit.
 inline void cGame::preUpdateOnline()
 {
-    if (cGameComm::instance) {
-        cGameComm::instance->update();
+    if (cGameComm::mGameComm) {
+        cGameComm::mGameComm->update();
     }
 }
 
@@ -1467,7 +1467,7 @@ INCLUDE_ASM("main/game", activatePauseMenu__5cGameb);
 // Never during an online race. Returns whether the pause menu should open.
 bool cGame::activatePauseMenu(bool activate)
 {
-    if (cGameComm::instance && cGameComm::instance->mDisplayError > 0) {
+    if (cGameComm::mGameComm && cGameComm::mGameComm->mDisplayError > 0) {
         return false;
     }
     unsigned int unplugged = 0;

@@ -1106,7 +1106,7 @@ INCLUDE_ASM("ai/ai", finishRemotePlayer__3cAI);
 void cAI::finishRemotePlayer()
 {
     if (CurrentAIState == AIS_Race) {
-        cGameComm::instance->setFinishRaceAlone();
+        cGameComm::mGameComm->setFinishRaceAlone();
         for (int i = 0; i < NumberOfPlayersAllocated; i++) {
             cPlayer* player = Players[i];
             if (!player->isLocal()) {
@@ -1315,8 +1315,8 @@ void cAI::onlineAICheck()
         } else {
             if (AITick < 54060 && !isRaceFinished()) {
                 for (int i = 0; i < NumberOfPlayersAllocated; i++) {
-                    if (Players[i]->isPastFinishLine() && !cGameComm::instance->mRemoteEndGame
-                        && !cGameComm::instance->mAlone) {
+                    if (Players[i]->isPastFinishLine() && !cGameComm::mGameComm->mRemoteEndGame
+                        && !cGameComm::mGameComm->mAlone) {
                         int ticks = 54180 - AITick;
                         if (ticks > 7200) {
                             ticks = 7200;
@@ -1338,7 +1338,7 @@ void cAI::onlineAICheck()
         }
     }
     if (!SSXApp->getGame()->getReplay()->isPlayback() && AITick % 60 == 0) {
-        cGameComm::instance->func_00258F20(AITick, checkSum);
+        cGameComm::mGameComm->func_00258F20(AITick, checkSum);
     }
 }
 #endif

@@ -24,8 +24,8 @@
 #include "fe/festatecharequip.h"
 
 // The award names by award, and the reward kind names (no source names).
-extern const char* D_00441C68[];
-extern const char* D_00441CE8[];
+extern const char* gAwardCategoryName[];
+extern const char* gAwardType[];
 
 INCLUDE_ASM("fe/ovstaterewardslist", onCreateScreen__16cOVState_REWARDS);
 #ifdef SKIP_ASM
@@ -137,7 +137,7 @@ void cOVState_REWARDS::checkRewardList(unsigned short* rewards, int index)
                     if (number >= 10) {
                         line++;
                         if (target == line) {
-                            strcpy(text, SSXApp->FELocale->getStringByHash(GetHashValue32(D_00441CE8[8])));
+                            strcpy(text, SSXApp->FELocale->getStringByHash(GetHashValue32(gAwardType[8])));
                             sprintf(value, text, db->getRewardName(8, number - 10));
                             sprintf(rewards, "      %s", value);
                             return;
@@ -170,7 +170,7 @@ void cOVState_REWARDS::checkRewardList(unsigned short* rewards, int index)
                             if (target == line) {
                                 if (kind != 2) {
                                     strcpy(value, SSXApp->FELocale->getStringByHash(
-                                                      GetHashValue32(D_00441CE8[kind])));
+                                                      GetHashValue32(gAwardType[kind])));
                                     usprintf(text, "      %s", value);
                                     sprintf(rewards, text, db->getRewardName(kind, used[kind]));
                                     return;
@@ -200,7 +200,7 @@ void cOVState_REWARDS::checkRewardList(unsigned short* rewards, int index)
                         return;
                     }
                     sprintf(rewards, format,
-                            SSXApp->FELocale->getStringByHash(GetHashValue32(D_00441C68[award])));
+                            SSXApp->FELocale->getStringByHash(GetHashValue32(gAwardCategoryName[award])));
                     return;
                 }
                 count = line;

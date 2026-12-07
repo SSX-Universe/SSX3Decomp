@@ -27,7 +27,7 @@ INCLUDE_ASM("animation/gameanimmap", initMap__12cGameAnimMap);
 void cGameAnimMap::initMap()
 {
     for (int i = 0; i < 518; i++) {
-        GameAnimHashes[i] = GetHashValue32(D_0048CFC0[i]);
+        GameAnimHashes[i] = GetHashValue32(GameAnimNames[i]);
         GameAnimSort[i] = i;
     }
     D_004A3E78 = GameAnimHashes;
@@ -106,7 +106,7 @@ const char* cGameAnimMap::func_00315070(tAnimID anim)
 {
     for (int i = 0; i < 518; i++) {
         if (anim == GameAnimMap[i]) {
-            return D_0048CFC0[i];
+            return GameAnimNames[i];
         }
     }
     return D_0048A4C0;
@@ -229,5 +229,5 @@ INCLUDE_ASM("animation/gameanimmap", func_00315A00);
 // GCC's _GLOBAL_$I$ stub for the static initialiser (named through config/static_inits.txt).
 #endif
 
-INCLUDE_RODATA("animation/gameanimmap", D_0048CFC0);
+INCLUDE_RODATA("animation/gameanimmap", _12cGameAnimMap$GameAnimNames);
 

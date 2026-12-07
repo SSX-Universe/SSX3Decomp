@@ -760,7 +760,7 @@ INCLUDE_ASM("fe/festatenetaccount", func_001AA9B0__11cFEStateNet);
 // Blinks the challenge and message hints: off for the first 31 frames of every 60.
 void cFEStateNet::func_001AA9B0()
 {
-    unsigned int frame = TheAppMan->TimerTick;
+    unsigned int frame = cAppMan::TheAppMan->TimerTick;
     cUIThing* icon = mpScreen->getObjectByHashName(GetHashValue32("IconChallengeHint"));
     if (icon) {
         if (Unknown54) {
@@ -793,7 +793,7 @@ INCLUDE_ASM("fe/festatenetaccount", func_001AAB68__11cFEStateNet);
 void cFEStateNet::func_001AAB68()
 {
     if (mpScreen && func_001DE870()) {
-        int frame = TheAppMan->TimerTick;
+        int frame = cAppMan::TheAppMan->TimerTick;
         if (static_cast<unsigned int>(frame - Unknown4C - 1) >= 59) {
             Unknown4C = frame;
             int messages = BuddyMan::func_unknownInstance()->func_00262938();

@@ -15,8 +15,6 @@ extern tAnimID D_004A5950;
 extern tAnimID D_004A4C08;
 // The name hashes func_00314D60 compares, set while initMap sorts (see docs/unnamed_symbols.md).
 extern unsigned int* D_004A3E78;
-// The slot names, in slot order.
-extern const char* D_0048CFC0[518];
 // The name returned for an animation that no slot uses.
 extern const char D_0048A4C0[];
 
@@ -39,6 +37,8 @@ char* func_003150B8(char* buffer, ...);
 
 class cGameAnimMap {
 public:
+    // The slot names, in slot order (PSP name; the PSP table is longer).
+    static const char* GameAnimNames[518];
     cGameAnimMap();
     // Hashes the slot names, sorts the slots by hash and unmaps every slot.
     void initMap();

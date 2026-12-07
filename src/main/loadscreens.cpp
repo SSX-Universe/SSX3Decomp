@@ -39,7 +39,7 @@ INCLUDE_ASM("main/loadscreens", loseFocus__11cLoadScreen);
 #ifdef SKIP_ASM
 bool cLoadScreen::loseFocus()
 {
-    if (TheAppMan->LoadTimer.loadpercent == 100.0f)
+    if (cAppMan::TheAppMan->LoadTimer.loadpercent == 100.0f)
         return cFadeScreen::loseFocus();
     return false;
 }

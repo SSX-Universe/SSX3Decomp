@@ -97,7 +97,7 @@ INCLUDE_ASM("fe/festatenetmessenger", onUpdate__20cFEStateNetMessenger);
 // Refreshes the buddy list once a second.
 void cFEStateNetMessenger::onUpdate()
 {
-    int frame = TheAppMan->TimerTick;
+    int frame = cAppMan::TheAppMan->TimerTick;
     if (static_cast<unsigned int>(frame - Unknown6DC - 1) < 59) {
         cFEStateNet::onUpdate();
     } else {

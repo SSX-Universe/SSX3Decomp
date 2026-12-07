@@ -50,7 +50,7 @@ INCLUDE_ASM("be/beintcharacter", getShortNameByCharacter__21cBECharacterInterfac
 const char* cBECharacterInterface::getShortNameByCharacter(int character, int field)
 {
     if (field >= 10 && field < 30) {
-        return cheatCharacterDB[field - 10];
+        return cBELibrary::cheatCharacterDB[field - 10];
     }
     return D_00530990[character].Name;
 }

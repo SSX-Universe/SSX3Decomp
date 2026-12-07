@@ -6,9 +6,9 @@
 ## Matched by order (identical code at n nearby places for n names; paired in reverse prototype order)
 
 ## Conflicts with an existing name (check by hand)
-0x0021CB70  __8t2Vectorff                             Reset__15tRadarRiderInfo
 0x002B92D8  OPTS_GetMapToMaxVol__12cSndPlayOpts       OPTS_GetCloseOnEnd__12cSndPlayOpts
 0x002B9D28  OPTS_MapToMaxVol__12cSndPlayOptsi         OPTS_CloseOnEnd__12cSndPlayOptsb
+0x002D37E0  IsInvalid__11cPS2MemCard                  IsAvailable__11cPS2MemCard
 
 ## Ambiguous (fingerprint found at several addresses or shared by several names)
 ASYNCSYS_CancelAll__9cAsyncSys  (7 instr)  2 places: 0016D1D8 002B9E90

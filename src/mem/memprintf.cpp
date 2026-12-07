@@ -60,3 +60,16 @@ void MEM_printclassf(int classID, const char* format, void (*print)(const char* 
     print("--------------------------------------------------------------------------------------\n");
 }
 #endif
+
+INCLUDE_RODATA("mem/memprintf", D_004800E0);
+
+INCLUDE_RODATA("mem/memprintf", D_00480140);
+
+INCLUDE_RODATA("mem/memprintf", D_00480198);
+
+INCLUDE_RODATA("mem/memprintf", D_004801B0);
+
+INCLUDE_RODATA("mem/memprintf", D_004801C0);
+
+INCLUDE_RODATA("mem/memprintf", D_004801E8);
+

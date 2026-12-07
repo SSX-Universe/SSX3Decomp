@@ -115,7 +115,7 @@ INCLUDE_ASM("fe/fefullkeyboard", onUpdate__14cKeyboardPopup);
 void cKeyboardPopup::onUpdate()
 {
     cUIState::onUpdate();
-    if (cGameComm::instance && cGameComm::instance->isOverlayTimeout() && SSXApp->getGame()) {
+    if (cGameComm::mGameComm && cGameComm::mGameComm->isOverlayTimeout() && SSXApp->getGame()) {
         getEngine()->getStateStack()->pop(1);
     }
     if (mbCallParentsUpdate && mpParentState) {

@@ -2505,7 +2505,7 @@ INCLUDE_ASM("ai/rider", doFinishEvent__6cRider);
 // and the finish sound.
 void cRider::doFinishEvent()
 {
-    cGameComm* gameComm = cGameComm::instance;
+    cGameComm* gameComm = cGameComm::mGameComm;
     if (gameComm != 0 && !DidNotFinish && Human) {
         if (Local) {
             gameComm->mLocalFinishedRace = true;

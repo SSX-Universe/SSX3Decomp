@@ -188,8 +188,8 @@ INCLUDE_ASM("ai/aistate", OnGainState__12cRaceHandlerR3cAI);
 #ifdef SKIP_ASM
 void cRaceHandler::OnGainState(cAI& ai)
 {
-    if (cGameComm::instance != 0) {
-        cGameComm::instance->gameStartRace();
+    if (cGameComm::mGameComm != 0) {
+        cGameComm::mGameComm->gameStartRace();
     }
 }
 #endif
@@ -210,8 +210,8 @@ INCLUDE_ASM("ai/aistate", OnGainState__15cEndRaceHandlerR3cAI);
 #ifdef SKIP_ASM
 void cEndRaceHandler::OnGainState(cAI& ai)
 {
-    if (cGameComm::instance != 0) {
-        cGameComm::instance->gameEnded();
+    if (cGameComm::mGameComm != 0) {
+        cGameComm::mGameComm->gameEnded();
     }
 }
 #endif

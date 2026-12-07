@@ -1,3 +1,3 @@
 #include "common.h"
 
-INCLUDE_ASM("_Unknown/func_00256BA8", func_00256BA8);
+INCLUDE_ASM("_Unknown/func_00256BA8", getLatency__C13cDSockChannel);

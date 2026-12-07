@@ -252,6 +252,8 @@ public:
 
 class cWorldCache {
 public:
+    // The load priority for each tSectionMap::Priority (PSP name).
+    static float m_SectionLoadPriority[3];
     // True when the resource is loaded; section 0xFF is the shared table (PSP name and spelling).
     bool isValidResouce(eBxStreamDataType type, tResourceID id)
     {

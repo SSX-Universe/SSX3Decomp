@@ -89,7 +89,7 @@ tBEPathDB cBELibrary::gamePathDB[3] = {
 };
 
 // The name of each game mode.
-char D_0043E7D0[7][0x3C] = {
+char cBELibrary::gameModeDB[7][0x3C] = {
     "Race",
     "Slope Style",
     "Big Air",
@@ -99,7 +99,7 @@ char D_0043E7D0[7][0x3C] = {
     "Points Challenge"
 };
 
-tBEEventDB D_0043E978[14] = {
+tBEEventDB cBELibrary::gameEventDB[14] = {
     { 0, "Race" },
     { 1, "Slope Style" },
     { 3, "Half Pipe" },
@@ -214,7 +214,7 @@ signed char cBELibrary::locationCollectibles[23][1] = {
 };
 
 // Twenty short names (riders and the hidden characters); nothing decompiled reads them yet.
-char cheatCharacterDB[20][8] = {
+char cBELibrary::cheatCharacterDB[20][8] = {
     "Brodi", "Eddie", "JP", "Luther", "Marisol",
     "Marty", "Seeiah", "Hiro", "Jurgen", "Luther",
     "Stretch", "Cudmore", "Bun San", "Churchl", "Gutless",
@@ -353,7 +353,7 @@ tBEPeakDB cBELibrary::peakDB[18] = {
     { 11, 2, 14000, 2100, { 2500, 5000, 7500, 9800, 11500 }, 500 }, { 11, 3, 17500, 2100, { 2750, 6250, 8500, 12000, 15000 }, 1000 }
 };
 
-tUnknownPlatinumGoal D_00440E80[20] = {
+tUnknownPlatinumGoal cBELibrary::platinumDB[20] = {
     { 0, 150 }, { 1, 150 }, { 2, 160 }, { 3, 165 }, { 4, 160 },
     { 5, 10000 }, { 6, 10000 }, { 7, 12000 }, { 8, 2000 }, { 9, 2000 },
     { 10, 2000 }, { 11, 7000 }, { 12, 8000 }, { 13, 9000 }, { 14, 165 },
@@ -361,7 +361,7 @@ tUnknownPlatinumGoal D_00440E80[20] = {
 };
 
 // The value each challenge type needs for its three levels.
-short highlightLevel[kMaxChallenges][3] = {
+short cBELibrary::highlightLevel[kMaxChallenges][3] = {
     { 2500, 12000, 30000 }, { 3, 5, 8 }, { 5, 8, 9 }, { 3, 6, 10 },
     { 5, 8, 10 }, { 5, 8, 10 }, { 1500, 5000, 10000 }, { 10, 20, 100 }
 };

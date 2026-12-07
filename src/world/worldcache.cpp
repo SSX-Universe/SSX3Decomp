@@ -257,7 +257,7 @@ cWorldCache::cWorldCache()
     m_pSharedCacheTable = 0;
     m_pSectionCacheTable = 0;
     // A page untouched for a tenth of a second is stale.
-    m_iTouchStaleAge = (int)(TheAppMan->TimerHz * 0.1f);
+    m_iTouchStaleAge = (int)(cAppMan::TheAppMan->TimerHz * 0.1f);
 }
 #endif
 
@@ -452,7 +452,7 @@ INCLUDE_ASM("world/worldcache", flushPage__11cWorldCacheUi);
 void cWorldCache::flushPage(unsigned int page)
 {
     m_HullPages[page].m_bLock = false;
-    m_HullPages[page].m_iTouchTick = TheAppMan->Tick - m_iTouchStaleAge;
+    m_HullPages[page].m_iTouchTick = cAppMan::TheAppMan->Tick - m_iTouchStaleAge;
 }
 #endif
 

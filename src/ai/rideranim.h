@@ -11,7 +11,7 @@ class cAnimSequencer;
 class cReplayFramePtr;
 class cAnimSequence;
 
-// A rider animation's data slot. The names are the retail name table's (gameanimmap's D_0048CFC0), which the PSP
+// A rider animation's data slot. The names are the retail name table's (cGameAnimMap::GameAnimNames), which the PSP
 // enumerators agree with.
 enum tGameAnimDataID {
     kGAD_G_GATEROCK = 0,

@@ -19,18 +19,7 @@ struct tUnknownHeatTimeLimit {
 
 extern tUnknownHeatTimeLimit D_00440B38[30];
 
-// The event and game mode names, one per row (the tables they are part of aren't laid out; see
-// docs/unnamed_symbols.md).
-extern char D_0043E7D0[7][0x3C];
-
 // [peak race game event - 6][difficulty]
-
-// The platinum thresholds, four bytes per location (see getPlatinumGoal).
-struct tUnknownPlatinumGoal {
-    /* 0x00 */ short Unknown00;
-    /* 0x02 */ short Value;
-};
-extern tUnknownPlatinumGoal D_00440E80[20];
 
 // Back-end interface for setting up a new race. Only the members decompiled so far are declared.
 class cBENewRaceInterface : public cBEInterface {

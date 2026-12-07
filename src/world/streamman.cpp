@@ -133,7 +133,7 @@ void cStreamMan::setBandWidthLimit(int bytesPerSecond)
     int rate = bytesPerSecond < 0x8000 ? 0x8000 : bytesPerSecond;
     m_iDataRatePerSecond = rate;
     // Timer ticks to spend on each 32 KB chunk.
-    m_fTicksPerChunk = (float)TheAppMan->TimerHz / ((float)rate * (1.0f / 32768.0f));
+    m_fTicksPerChunk = (float)cAppMan::TheAppMan->TimerHz / ((float)rate * (1.0f / 32768.0f));
 }
 #endif
 
@@ -151,7 +151,7 @@ void cStreamMan::update()
         }
     }
     if (m_bLimitBandWidth) {
-        int tick = TheAppMan->TimerTick;
+        int tick = cAppMan::TheAppMan->TimerTick;
         if (m_iLastTimerTick != tick) {
             m_fTicksLeft -= tick - m_iLastTimerTick;
             m_iLastTimerTick = tick;

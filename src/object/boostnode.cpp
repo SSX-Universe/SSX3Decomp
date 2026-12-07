@@ -13,7 +13,7 @@ cBoostNode::cBoostNode(const int id, const tObjNodeType type, tInstanceRecord* i
     : cInstanceNode(id, type, instance)
 {
     Type = static_cast<short>(data->Type); // retail loads only the low half
-    BoostTime = static_cast<int>(data->BoostTime * TheAppMan->TimerHz);
+    BoostTime = static_cast<int>(data->BoostTime * cAppMan::TheAppMan->TimerHz);
     if (data->BoostX == 0.0f && data->BoostY == 0.0f && data->BoostZ == 0.0f) {
         if (Type == 2) {
             Boost = t4Vector::YAxis;

@@ -308,7 +308,7 @@ INCLUDE_ASM("be/beintnewrace", setGameEvent__19cBENewRaceInterface12eBEGameEvent
 
 bool cBENewRaceInterface::setGameEvent(eBEGameEvent gameEvent)
 {
-    tBEEventDB event = D_0043E978[gameEvent];
+    tBEEventDB event = cBELibrary::gameEventDB[gameEvent];
     newRace.cGameEvent = gameEvent;
     // 4 and 5 are rival time and rival points on the PS2 (the PSP's enum has one more value before them).
     switch (static_cast<int>(gameEvent)) {
@@ -329,7 +329,7 @@ INCLUDE_ASM("be/beintnewrace", getEventName__C19cBENewRaceInterface);
 #ifdef SKIP_ASM
 const char* cBENewRaceInterface::getEventName() const
 {
-    return D_0043E978[newRace.cGameEvent].strEventName;
+    return cBELibrary::gameEventDB[newRace.cGameEvent].strEventName;
 }
 #endif
 
@@ -337,7 +337,7 @@ INCLUDE_ASM("be/beintnewrace", getEventName__C19cBENewRaceInterfacei);
 #ifdef SKIP_ASM
 const char* cBENewRaceInterface::getEventName(int gameEvent) const
 {
-    return D_0043E978[gameEvent].strEventName;
+    return cBELibrary::gameEventDB[gameEvent].strEventName;
 }
 #endif
 
@@ -353,7 +353,7 @@ INCLUDE_ASM("be/beintnewrace", getModeName__C19cBENewRaceInterface);
 #ifdef SKIP_ASM
 const char* cBENewRaceInterface::getModeName() const
 {
-    return D_0043E7D0[newRace.cGameMode];
+    return cBELibrary::gameModeDB[newRace.cGameMode];
 }
 #endif
 
@@ -361,7 +361,7 @@ INCLUDE_ASM("be/beintnewrace", getModeName__C19cBENewRaceInterfacei);
 #ifdef SKIP_ASM
 const char* cBENewRaceInterface::getModeName(int mode) const
 {
-    return D_0043E7D0[mode];
+    return cBELibrary::gameModeDB[mode];
 }
 #endif
 
@@ -466,16 +466,16 @@ int cBENewRaceInterface::getPlatinumGoal(eBELocationID location, eBEEventGoal go
     }
     if (location < 14) {
         if (goal == 0) {
-            return D_00440E80[static_cast<short>(location)].Value;
+            return cBELibrary::platinumDB[static_cast<short>(location)].Value;
         }
-        return D_00440E80[static_cast<short>(location)].Value * 100;
+        return cBELibrary::platinumDB[static_cast<short>(location)].Value * 100;
     }
     if (goal == 4) {
-        return D_00440E80[static_cast<short>(location)].Value;
+        return cBELibrary::platinumDB[static_cast<short>(location)].Value;
     }
     if (goal == 5) {
         // The points goal of these locations is three entries further on.
-        return D_00440E80[static_cast<short>(location) + 3].Value * 100;
+        return cBELibrary::platinumDB[static_cast<short>(location) + 3].Value * 100;
     }
     return -1;
 }

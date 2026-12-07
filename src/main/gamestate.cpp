@@ -137,8 +137,8 @@ void cGFFinishlineState::gainFocus(int startupFlag)
     mSubState = 0;
     mShowEventResultsDelay = 180;
     SSXApp->getGame()->getLoadIndicator()->Show(static_cast<cBXLoadIndicator::eLoadIndicator>(4));
-    if (cGameComm::instance) {
-        cGameComm::instance->finishLine();
+    if (cGameComm::mGameComm) {
+        cGameComm::mGameComm->finishLine();
     }
 }
 #endif
@@ -513,8 +513,8 @@ INCLUDE_ASM("main/gamestate", gainFocus__12cGFGateStatei);
 void cGFGateState::gainFocus(int)
 {
     mpGame->getAI()->ComputerActorsActive = false;
-    if (cGameComm::instance != 0) {
-        cGameComm::instance->gameStartGate();
+    if (cGameComm::mGameComm != 0) {
+        cGameComm::mGameComm->gameStartGate();
     }
     cBE::setState(0);
     SSXApp->getBE()->getInterface(kInt_Network);
@@ -1438,7 +1438,7 @@ INCLUDE_ASM("main/gamestate", gainFocus__16cGFPreEventStatei);
 void cGFPreEventState::gainFocus(int startupFlag)
 {
     mOverlayDone = false;
-    if (cGameComm::instance && cGameComm::instance->mError) {
+    if (cGameComm::mGameComm && cGameComm::mGameComm->mError) {
         SSXApp->getGame()->getCutSceneTransitionman()->ForceToRegularMode();
         cBE::setState(0);
         return;
@@ -1455,7 +1455,7 @@ INCLUDE_ASM("main/gamestate", update__16cGFPreEventState);
 // Moves on once the overlay is done, unless the network game has an error.
 void cGFPreEventState::update()
 {
-    if (cGameComm::instance == 0 || !cGameComm::instance->mError) {
+    if (cGameComm::mGameComm == 0 || !cGameComm::mGameComm->mError) {
         if (mOverlayDone == true) {
             gotoNextState();
         }

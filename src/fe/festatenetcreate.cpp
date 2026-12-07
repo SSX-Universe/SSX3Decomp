@@ -3509,7 +3509,7 @@ void cFEStateOnlineMainMenu::onCreateScreen()
     if (!LobbyMan::mLobbyMan->Unknown00) {
         func_001A9930();
     }
-    if (cGameComm::instance) {
+    if (cGameComm::mGameComm) {
         cGameComm::destroy();
     }
     cAudioInterface::bxAudio()->func_0028F140(1);

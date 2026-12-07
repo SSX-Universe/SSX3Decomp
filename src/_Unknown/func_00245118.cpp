@@ -6,8 +6,8 @@ INCLUDE_ASM("_Unknown/func_00245118", preUpdateOnline__5cGame);
 #ifdef SKIP_ASM
 void cGame::preUpdateOnline()
 {
-    if (cGameComm::instance) {
-        cGameComm::instance->update();
+    if (cGameComm::mGameComm) {
+        cGameComm::mGameComm->update();
     }
 }
 #endif

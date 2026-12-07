@@ -93,7 +93,7 @@ void cSnowBox::update(const tWorldPainterSnowfallParameters& params)
         mWindScale = params.mFluffWindRatio * 250.0f;
         break;
     }
-    float timeDiff = 1.0f / static_cast<float>(TheAppMan->TimerHz);
+    float timeDiff = 1.0f / static_cast<float>(cAppMan::TheAppMan->TimerHz);
     mCurrentTimeToWindChange -= timeDiff;
     if (mCurrentTimeToWindChange < 0.0f) {
         mWindLast = mWindNext;

@@ -566,7 +566,11 @@ struct tUnknownRivalPair {
     /* 0x8 */ int Unknown8;
 };
 extern tUnknownRivalPair D_004406F8[10];
-extern tBEEventDB D_0043E978[14]; // the game events (cBELibrary::gameEventDB in the PSP build)
+// The platinum thresholds, four bytes per location (see getPlatinumGoal; PSP's tBEPlatinumDB is six bytes).
+struct tUnknownPlatinumGoal {
+    /* 0x00 */ short Unknown00;
+    /* 0x02 */ short Value;
+};
 
 // The high score tables a new game starts with (PSP name).
 extern tBEHighScore kHighScoresDefault[26][5];
@@ -619,6 +623,13 @@ public:
     static tBEGrabPointsDB grabPointsDB[85];
     // The collectibles on each location, one column per collectible kind (just one so far). The name is unknown.
     static signed char locationCollectibles[23][1];
+    // The static tables below carry their PSP names (SSX On Tour debug map, cBELibrary::); their place in the
+    // PSP's table order matches retail's.
+    static char gameModeDB[7][0x3C];         // the name of each game mode
+    static tBEEventDB gameEventDB[14];        // the game events
+    static char cheatCharacterDB[20][8];      // the short names of the cheat characters
+    static tUnknownPlatinumGoal platinumDB[20];
+    static short highlightLevel[8][3];        // the value each challenge type needs for its three levels
     // The five-entry high score table of an event at a location, or 0 (see docs/unnamed_symbols.md).
     static tBEHighScore* getHighScoreTable(int location, int gameEvent);
 };

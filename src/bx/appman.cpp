@@ -22,7 +22,7 @@ cAppMan::cAppMan()
     FracTick = 0.0f;
     FrameRate = 0.0f;
     AIUpdatesPerRender = 0;
-    TheAppMan = this;
+    cAppMan::TheAppMan = this;
 }
 #endif
 
@@ -30,7 +30,7 @@ INCLUDE_ASM("bx/appman", _$_7cAppMan);
 #ifdef SKIP_ASM
 cAppMan::~cAppMan()
 {
-    TheAppMan = 0;
+    cAppMan::TheAppMan = 0;
 }
 #endif
 
@@ -237,7 +237,7 @@ INCLUDE_ASM("bx/appman", timerFunction__13cExecutionMan);
 #ifdef SKIP_ASM
 void cExecutionMan::timerFunction()
 {
-    TheAppMan->timerFunction();
+    cAppMan::TheAppMan->timerFunction();
 }
 #endif
 
@@ -245,7 +245,7 @@ INCLUDE_ASM("bx/appman", getTheExecutionMan__13cExecutionMan);
 #ifdef SKIP_ASM
 cExecutionMan* cExecutionMan::getTheExecutionMan()
 {
-    return TheAppMan->ExecutionMan;
+    return cAppMan::TheAppMan->ExecutionMan;
 }
 #endif
 

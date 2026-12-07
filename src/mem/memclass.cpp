@@ -3,6 +3,11 @@
 #include <string.h>
 #include "realmem.h"
 
+#ifndef SKIP_ASM
+// This unit's .sdata string literals, for its functions linked from asm.
+char D_004A2E38[] = "%s LOW";
+#endif
+
 INCLUDE_ASM("mem/memclass", MEMCLASS_create);
 #ifdef SKIP_ASM
 // Links a block into its class's free list, which is kept in address order, searching from the nearer end

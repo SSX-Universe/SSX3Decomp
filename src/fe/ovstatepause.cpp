@@ -62,7 +62,7 @@ char D_004A24E8[] = "save";
 INCLUDE_ASM("fe/ovstatepause", onCreateScreen__21cOVTemplate_PauseMenu);
 #ifdef SKIP_ASM
 // The menu entry texts by option, and the entry the menu was last on (both unnamed).
-extern const char* D_00441BC0[];
+extern const char* gPauseOptionStrings[];
 
 void cOVTemplate_PauseMenu::onCreateScreen()
 {
@@ -81,11 +81,11 @@ void cOVTemplate_PauseMenu::onCreateScreen()
         cUIThing* entry = UnknownC0->getObjectByHashName(GetHashValue32(name));
         if (entry) {
             if (i < mPauseMenuNumOptions) {
-                unsigned int hash = GetHashValue32(D_00441BC0[mPauseMenuOptions[i]]);
+                unsigned int hash = GetHashValue32(gPauseOptionStrings[mPauseMenuOptions[i]]);
                 if (getEngine()->getLocaleInterface()->getStringByHash(hash)) {
                     static_cast<cUIText*>(entry)->setUnicodeStringByID(hash);
                 } else {
-                    static_cast<cUIText*>(entry)->setAsciiString(D_00441BC0[mPauseMenuOptions[i]]);
+                    static_cast<cUIText*>(entry)->setAsciiString(gPauseOptionStrings[mPauseMenuOptions[i]]);
                 }
                 entry->setMiscData(mPauseMenuOptions[i]);
             } else {
@@ -235,9 +235,9 @@ void cOVTemplate_PauseMenu::onUpdate()
         }
     }
     cOVState::onUpdate();
-    if (cGameComm::instance != 0 && cGameComm::instance->isPauseTimeout()) {
-        cGameComm::instance->sendPauseCmd(false);
-        cGameComm::instance->stopPauseTimeout();
+    if (cGameComm::mGameComm != 0 && cGameComm::mGameComm->isPauseTimeout()) {
+        cGameComm::mGameComm->sendPauseCmd(false);
+        cGameComm::mGameComm->stopPauseTimeout();
         int frame = UnknownC0->getFrameByLabel(GetHashValue32("trans_out"));
         UnknownC0->playFrame(frame, cUIThread::kTHREAD_NORMAL);
         mScreenExiting = true;
@@ -283,7 +283,7 @@ INCLUDE_RODATA("fe/ovstatepause", D_0046F860);
 INCLUDE_ASM("fe/ovstatepause", onWidgetEvent__21cOVTemplate_PauseMenuP8cUIThingUi);
 #ifdef SKIP_ASM
 // The pause menu's help text names by option (unnamed).
-extern const char* D_00441BF8[];
+extern const char* gPauseHelpStrings[];
 
 // Runs the chosen option, resumes on back, and updates the colours, icon and help text on highlight changes.
 void cOVTemplate_PauseMenu::onWidgetEvent(cUIThing* widget, unsigned int event)
@@ -310,9 +310,9 @@ void cOVTemplate_PauseMenu::onWidgetEvent(cUIThing* widget, unsigned int event)
         mScreenExiting = true;
         switch (widget->mMiscData) {
         case 1:
-            if (cGameComm::instance) {
-                cGameComm::instance->sendPauseCmd(false);
-                cGameComm::instance->stopPauseTimeout();
+            if (cGameComm::mGameComm) {
+                cGameComm::mGameComm->sendPauseCmd(false);
+                cGameComm::mGameComm->stopPauseTimeout();
             }
             cOVStateManager::removePDATemplate();
             getEngine()->getStateStack()->pop(1);
@@ -363,9 +363,9 @@ void cOVTemplate_PauseMenu::onWidgetEvent(cUIThing* widget, unsigned int event)
         break;
     }
     case 6:
-        if (cGameComm::instance) {
-            cGameComm::instance->sendPauseCmd(false);
-            cGameComm::instance->stopPauseTimeout();
+        if (cGameComm::mGameComm) {
+            cGameComm::mGameComm->sendPauseCmd(false);
+            cGameComm::mGameComm->stopPauseTimeout();
         }
         cOVStateManager::removePDATemplate();
         cPauseState::pop();
@@ -382,7 +382,7 @@ void cOVTemplate_PauseMenu::onWidgetEvent(cUIThing* widget, unsigned int event)
         {
             cUIText* help = static_cast<cUIText*>(UnknownC0->getObjectByHashName(GetHashValue32("help0")));
             if (help) {
-                help->setUnicodeStringByID(GetHashValue32(D_00441BF8[widget->mMiscData]));
+                help->setUnicodeStringByID(GetHashValue32(gPauseHelpStrings[widget->mMiscData]));
             }
         }
         break;
@@ -794,7 +794,7 @@ INCLUDE_ASM("fe/ovstatepause", onUpdate__22cOVState_PAUSE_OPTIONS);
 void cOVState_PAUSE_OPTIONS::onUpdate()
 {
     cOVState::onUpdate();
-    if (cGameComm::instance && cGameComm::instance->isPauseTimeout()) {
+    if (cGameComm::mGameComm && cGameComm::mGameComm->isPauseTimeout()) {
         int frame = mpScreen->getFrameByLabel(GetHashValue32("TransitionOut"));
         if (frame != 0xFFFF) {
             mpScreen->playFrame(frame, cUIThread::kTHREAD_NORMAL);
@@ -857,7 +857,7 @@ void cOVState_PAUSE_ONLINE_ERROR::onCreateScreen()
     if (errorText) {
         errorText->setVisible(true);
         errorText->setWrap(true);
-        cGameComm* comm = cGameComm::instance;
+        cGameComm* comm = cGameComm::mGameComm;
         int localCheating = comm->mCheating[0];
         int one = 1;
         if (localCheating) {
@@ -894,7 +894,7 @@ void cOVState_PAUSE_ONLINE_ERROR::onCreateScreen()
         }
         cUIText* widget = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("Text_CancelGame")));
         if (widget) {
-            if (cGameComm::instance->mLocalFinishedRace) {
+            if (cGameComm::mGameComm->mLocalFinishedRace) {
                 widget->setUnicodeStringByID(GetHashValue32("kT_BTNOK"));
             } else {
                 widget->setUnicodeStringByID(GetHashValue32("kT_OVRCancelEvent"));
@@ -920,9 +920,9 @@ void cOVState_PAUSE_ONLINE_ERROR::onCreateScreen()
         }
         setContinueOptionVisible(false);
     }
-    if (cGameComm::instance) {
-        cGameComm::instance->func_002583A8(LobbyMan::mLobbyMan->Unknown04, 3);
-        miStartPingTick = TheAppMan->TimerTick;
+    if (cGameComm::mGameComm) {
+        cGameComm::mGameComm->func_002583A8(LobbyMan::mLobbyMan->Unknown04, 3);
+        miStartPingTick = cAppMan::TheAppMan->TimerTick;
         enableCancelButton(false);
         cUIText* info = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("TextInfo")));
         if (info) {
@@ -948,7 +948,7 @@ INCLUDE_ASM("fe/ovstatepause", onUpdate__27cOVState_PAUSE_ONLINE_ERROR);
 void cOVState_PAUSE_ONLINE_ERROR::onUpdate()
 {
     cOVState::onUpdate();
-    cGameComm* comm = cGameComm::instance;
+    cGameComm* comm = cGameComm::mGameComm;
     if (comm && miStartPingTick) {
         bool timedOut = comm->mPingTimer <= 0 && comm->Unknown13C == 0;
         if (timedOut) {

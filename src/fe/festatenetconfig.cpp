@@ -179,7 +179,7 @@ void cFEStateNetConfig::onCreateScreen()
     if (mpScreen) {
         mpScreen->playFrame(0, cUIThread::kTHREAD_PRIMARY);
     }
-    if (cGameComm::instance) {
+    if (cGameComm::mGameComm) {
         cGameComm::destroy();
     }
     func_001B5268(0);

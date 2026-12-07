@@ -8,6 +8,11 @@
 #include "world/worldcache.h"
 #include "render/ps2gridmesh.h"
 
+#ifndef SKIP_ASM
+// This unit's .sdata string literals, for its functions linked from asm.
+char D_004A4018[] = "Fence";
+#endif
+
 INCLUDE_ASM("object/fencenode", __10cFenceNodeiP15tInstanceRecordP14tMakeFenceDataPC12tCollideInfo);
 #ifdef SKIP_ASM
 cFenceNode::cFenceNode(const int id, tInstanceRecord* instance, tMakeFenceData* data, const tCollideInfo* collide)

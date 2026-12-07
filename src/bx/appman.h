@@ -80,6 +80,8 @@ public:
     unsigned int getCurrentThreadId();
     void wait();
     static cAppMan* getAppMan();
+    // The application manager (small data, PSP name).
+    static cAppMan* TheAppMan;
     void func_00317308(void (*callback)(void* data), void* data);
     int getTick() { return Tick; }
     int getTimerHz() { return TimerHz; }
@@ -104,8 +106,6 @@ public:
     // vtable pointer at 0x5C
 };
 
-// The application manager (small data, PSP name).
-extern cAppMan* TheAppMan;
 inline cAppMan* cAppMan::getAppMan() { return TheAppMan; }
 
 #endif /* BX_APPMAN_H */

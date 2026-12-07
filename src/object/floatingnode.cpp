@@ -205,7 +205,7 @@ INCLUDE_ASM("object/floatingnode", updateNode__13cFloatingNode);
 // to level, each pushed by the force and torque gathered since the last step; the tilts stay within 80 degrees.
 bool cFloatingNode::updateNode()
 {
-    float dt = 1.0f / (float)TheAppMan->getTimerHz();
+    float dt = 1.0f / (float)cAppMan::TheAppMan->getTimerHz();
     float zAccel = -ZSpring * (Z - Zo) + ForceScale * Force + -ZDamp * Vel;
     Z += Vel * dt;
     Vel += zAccel * dt;

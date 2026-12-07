@@ -1792,7 +1792,7 @@ void cSSXAudio::ApplyRMSData()
             int frame = mRMSFrameTick * mRMSDataFrameRate;
             mRMSStepFrame = 0;
             mRMSCurValue = mRMSFinalValue;
-            int index = (int)((float)frame / TheAppMan->FrameRate);
+            int index = (int)((float)frame / cAppMan::TheAppMan->FrameRate);
             if (index < mRMSSize) {
                 int level = mRMSData[index];
                 if (level > 0) {

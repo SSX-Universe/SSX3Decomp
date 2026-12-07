@@ -247,7 +247,7 @@ INCLUDE_ASM("object/movenode", setDebounce__9cMoveNodef);
 // Debounce is kept in timer ticks.
 void cMoveNode::setDebounce(float time)
 {
-    Debounce = static_cast<int>(TheAppMan->TimerHz * time);
+    Debounce = static_cast<int>(cAppMan::TheAppMan->TimerHz * time);
 }
 #endif
 

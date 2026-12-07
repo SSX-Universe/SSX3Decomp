@@ -502,9 +502,9 @@ INCLUDE_ASM("fe/festatebigradio", onWidgetCreate__19cFEStateRequestLineP8cUIThin
 #ifdef SKIP_ASM
 // The widget names of the eight song rows ("songs0".."songs7"), their check boxes ("0box".."7box") and the six
 // free song markers ("0free".."5free"), and of the two button icons ("ps2x", "ps2sq"). Unnamed.
-extern const char* D_004411A0[8];
+extern const char* gSongWidgetNames[8];
 extern const char* D_004411C0[8];
-extern const char* D_00441200[6];
+extern const char* gFreeSongMarkerNames[6];
 extern const char* D_004A18A0;
 extern const char* D_004A18A4;
 
@@ -583,7 +583,7 @@ void cFEStateRequestLine::onWidgetCreate(cUIThing* widget)
     } else {
         int i;
         for (i = 0; i < 8; i++) {
-            if (hash == GetHashValue32(D_004411A0[i])) {
+            if (hash == GetHashValue32(gSongWidgetNames[i])) {
                 mpSongTitles[i] = static_cast<cUIText*>(widget);
                 widget->setVisible(false);
                 break;
@@ -599,7 +599,7 @@ void cFEStateRequestLine::onWidgetCreate(cUIThing* widget)
             return;
         }
         for (i = 0; i < 6; i++) {
-            if (hash == GetHashValue32(D_00441200[i])) {
+            if (hash == GetHashValue32(gFreeSongMarkerNames[i])) {
                 mpFreeSongMarker[i] = widget;
                 if (mInStore && 6 - i > getNumOwnedSongs()) {
                     widget->setVisible(true);

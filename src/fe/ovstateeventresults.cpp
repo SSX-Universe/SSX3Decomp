@@ -288,7 +288,7 @@ void cOVState_FINAL_STANDINGS::onGainFocus(cUIState* previous)
         triggerTextFade(name, "@TextPulseWhiteOrange");
     }
     SSXApp->BE->getInterface(kInt_Network);
-    if (cBENetworkInterface::networkOpt.bIsNetworkGame && cGameComm::instance && cGameComm::instance->mConnected) {
+    if (cBENetworkInterface::networkOpt.bIsNetworkGame && cGameComm::mGameComm && cGameComm::mGameComm->mConnected) {
         cUIThing* group = mpScreen->getObjectByHashName(GetHashValue32("ChatGroup"));
         if (group) {
             group->setVisible(true);
@@ -324,8 +324,8 @@ INCLUDE_ASM("fe/ovstateeventresults", onUpdate__24cOVState_FINAL_STANDINGS);
 void cOVState_FINAL_STANDINGS::onUpdate()
 {
     cOVState::onUpdate();
-    if (cGameComm::instance) {
-        if (cGameComm::instance->mConnected) {
+    if (cGameComm::mGameComm) {
+        if (cGameComm::mGameComm->mConnected) {
             if (func_0020A4E0()) {
                 cUIThing* help = mpScreen->getObjectByHashName(GetHashValue32("helptext"));
                 if (help) {
@@ -337,7 +337,7 @@ void cOVState_FINAL_STANDINGS::onUpdate()
                 }
             }
         }
-        if (TheAppMan->TimerTick % 30 == 0 && !cGameComm::instance->mConnected) {
+        if (cAppMan::TheAppMan->TimerTick % 30 == 0 && !cGameComm::mGameComm->mConnected) {
             cUIThing* group = mpScreen->getObjectByHashName(GetHashValue32("ChatGroup"));
             if (group) {
                 group->setVisible(false);
@@ -347,8 +347,8 @@ void cOVState_FINAL_STANDINGS::onUpdate()
                 text->setUnicodeStringByID(GetHashValue32("kT_POPUP235Chat"));
             }
         }
-        if (cGameComm::instance->isOverlayTimeout()) {
-            cGameComm::instance->mOverlayTimeout = -1;
+        if (cGameComm::mGameComm->isOverlayTimeout()) {
+            cGameComm::mGameComm->mOverlayTimeout = -1;
             cOVStateManager::mMiscData = 8;
             cOVStateManager::setStatus(kOVSTATUS_GOTONEXT);
         }
@@ -366,7 +366,7 @@ bool cOVState_FINAL_STANDINGS::onInputBegin(cUIInput* input)
         SSXApp->getGame()->getReplay()->setReplayPadNum(input->mPadNum);
     }
     if (static_cast<cBENetworkInterface*>(SSXApp->BE->getInterface(kInt_Network))->getIsNetworkGame() &&
-        cGameComm::instance && cGameComm::instance->mConnected && input->isLShift1()) {
+        cGameComm::mGameComm && cGameComm::mGameComm->mConnected && input->isLShift1()) {
         cOVStateManager::triggerOverlay(static_cast<tOVStateEnum>(0x28));
     }
     return false;

@@ -230,7 +230,7 @@ public:
     /* 0x410 */ unsigned int Unknown410[60]; // the checksums sent, one per second
     /* 0x500 */ unsigned int Unknown500[60]; // the checksums received, one per second
 
-    static cGameComm* instance;
+    static cGameComm* mGameComm; // PSP name
 };
 
 #endif /* NETWORK_GAMECOMM_H */

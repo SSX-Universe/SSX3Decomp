@@ -17,3 +17,6 @@ void MEM_print()
     MEM_printclass(mb_default);
 }
 #endif
+
+INCLUDE_RODATA("mem/memprint", D_004800A8);
+

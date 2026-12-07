@@ -25,7 +25,7 @@ cAnimTeeterNode::cAnimTeeterNode(const int id, tInstanceRecord* instance, const 
     ToTime = data->ToTime < 0.0f ? model->m_fAnimTime : data->ToTime * (1.0f / 30.0f);
     BounceFactor = data->BounceFactor;
     TorqueScale = data->TorqueScale * 1.0e-6f;
-    MaxAnimSpeed = data->MaxSpeed * (1.0f / 30.0f) / (float)TheAppMan->getTimerHz();
+    MaxAnimSpeed = data->MaxSpeed * (1.0f / 30.0f) / (float)cAppMan::TheAppMan->getTimerHz();
     AnimSign = data->AnimSign;
     PivotTime = data->PivotTime * (1.0f / 30.0f);
     Damp = data->Damp;

@@ -42,16 +42,16 @@ void cMeshAnimNode::init()
         Axis[i] = !Axis[i];
     }
     for (int j = 0; j < model->m_iNumMeshes; j++) {
-        float vx = frandScaled(Disperse.x) * (1.0f / (float)TheAppMan->TimerHz);
+        float vx = frandScaled(Disperse.x) * (1.0f / (float)cAppMan::TheAppMan->TimerHz);
         if (BXrand() & 1) {
             vx = -vx;
         }
-        float vy = frandScaled(Disperse.y) * (1.0f / (float)TheAppMan->TimerHz);
+        float vy = frandScaled(Disperse.y) * (1.0f / (float)cAppMan::TheAppMan->TimerHz);
         if (BXrand() & 1) {
             vy = -vy;
         }
-        float vz = frandScaled(Disperse.z) * (1.0f / (float)TheAppMan->TimerHz);
-        Vel[j] = InitVel * TheAppMan->TimerPeriod;
+        float vz = frandScaled(Disperse.z) * (1.0f / (float)cAppMan::TheAppMan->TimerHz);
+        Vel[j] = InitVel * cAppMan::TheAppMan->TimerPeriod;
         Vel[j] += t4Vector(vx, vy, vz, 0.0f);
     }
 }
@@ -63,7 +63,7 @@ INCLUDE_ASM("object/meshanimnode", update__13cMeshAnimNode);
 void cMeshAnimNode::update()
 {
     if (Life > 0.0f) {
-        Life -= TheAppMan->TimerPeriod;
+        Life -= cAppMan::TheAppMan->TimerPeriod;
         if (Life <= 0.0f) {
             expire(true);
             return;
@@ -81,7 +81,7 @@ void cMeshAnimNode::update()
         }
         for (int i = 0; i < model->m_iNumMeshes; i++) {
             Pos[i] += Vel[i];
-            Vel[i] += t4Vector(0.0f, 0.0f, Drag * -980.0f * TheAppMan->TimerPeriod, 0.0f);
+            Vel[i] += t4Vector(0.0f, 0.0f, Drag * -980.0f * cAppMan::TheAppMan->TimerPeriod, 0.0f);
         }
     }
 }

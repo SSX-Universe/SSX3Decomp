@@ -2,7 +2,7 @@
 
 Auto-generated from [objdiff](tools/objdiff) by diffing every unit's `obj/target` against `obj/current`. Regenerate with a dual build (`./configure.py -c -o && ninja`) followed by `python3 scripts/matching_report.py`; see [CONTRIBUTING.md](CONTRIBUTING.md).
 
-Snapshot as of 2026-12-07.
+Snapshot as of 2026-12-08.
 
 **Status definitions:**
 - **Matching**: the C++ compiles to the same instructions as retail, by the rules of `scripts/check_func.py` (it also counts a function whose only differences are the retail alignment nop after it, or the name of a data symbol that hasn't been split out yet).
@@ -32530,7 +32530,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `MEMCLASS_purge` | Matching | 100.00% | 120 |
 | `MEMCLASS_getfree` | Matching | 100.00% | 64 |
-| `MEMCLASS_create` | Matching | 99.25% | 640 |
+| `MEMCLASS_create` | Matching | 99.31% | 640 |
 | `MEMCLASS_remove` | Partial | 92.86% | 112 |
 
 ### `mem/memcontain`
@@ -32575,8 +32575,8 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `MEM_printclass` | Matching | 100.00% | 40 |
 | `MEM_print` | Matching | 99.88% | 32 |
-| `MEM_printclass` | Matching | 99.00% | 40 |
 
 ### `mem/memprintf`
 
@@ -32584,7 +32584,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `MEM_printclassf` | Matching | 98.84% | 568 |
+| `MEM_printclassf` | Matching | 99.26% | 568 |
 
 ### `mem/memstd`
 
@@ -33022,8 +33022,8 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFenceNode::~cFenceNode(void)` | Matching | 99.96% | 104 |
 | `cFenceNode::setupFence` | Matching | 99.64% | 1128 |
 | `cFenceNode::render` | Matching | 99.16% | 488 |
+| `cFenceNode::makeNeighbour(tInstanceRecord *, bool)` | Matching | 98.87% | 360 |
 | `cFenceNode::update` | Matching | 98.77% | 336 |
-| `cFenceNode::makeNeighbour(tInstanceRecord *, bool)` | Matching | 98.76% | 360 |
 | `cFenceNode::cFenceNode(int, tInstanceRecord *, tMakeFenceData *, tCollideInfo const *)` | Partial | 98.34% | 464 |
 | `cFenceNode::cFenceNode(int, tInstanceRecord *, tMakeFenceData *, bool, float)` | Matching | 98.00% | 200 |
 | `cFenceNode::onCollide(tCollideInfo const *, tIntersectInfo const *, cBeing *)` | Matching | 97.47% | 160 |

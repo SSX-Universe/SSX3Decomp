@@ -12,7 +12,7 @@ void func_001E1458()
             D_004A20C8 = 1;
             func_001E12F0();
         }
-        int tick = TheAppMan->Tick;
+        int tick = cAppMan::TheAppMan->Tick;
         if (tick - D_004A20BC > 600) {
             func_001E14C0(1);
             D_004A20BC = tick;

@@ -1913,7 +1913,7 @@ INCLUDE_ASM("fe/festatenetchallenge", onUpdate__16cFEStateChatRoom);
 #ifdef SKIP_ASM
 void cFEStateChatRoom::onUpdate()
 {
-    if (TheAppMan->TimerTick % 10000 == 0) {
+    if (cAppMan::TheAppMan->TimerTick % 10000 == 0) {
         func_001B3BF0();
     }
     cFEStateNet::onUpdate();
