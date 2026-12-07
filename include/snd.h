@@ -360,13 +360,13 @@ struct SNDGLOBALSTATE {
     /* 0x175 */ signed char Unknown175; // the master volume SNDmastervol sets (0 to 127)
     /* 0x176 */ volatile signed char incritical;
     /* 0x177 */ signed char numserverclients100hz;
-    /* 0x178 */ char Unknown178;
+    /* 0x178 */ signed char numserverclients; // clients in serverclient, run by SNDSYS_service
     /* 0x179 */ signed char numuserdataclients; // PSP name
     /* 0x17A */ char Unknown17A[0x4];
     /* 0x17E */ short Unknown17E; // the number of channels in chan
     /* 0x180 */ volatile unsigned int audiotick; // PSP name; counts SNDSYSI_100hzserver runs
     /* 0x184 */ SNDSERVERCLIENT serverclient100hz[6];
-    /* 0x19C */ char Unknown19C[0x18];
+    /* 0x19C */ SNDSERVERCLIENT serverclient[6];
     /* 0x1B4 */ struct tUnknownSndTimerClient* Unknown1B4; // list SNDSYSI_variabletimerservice calls
     /* 0x1B8 */ char Unknown1B8[0x8];
     /* 0x1C0 */ int Unknown1C0; // the list is called once each time this changes
@@ -550,6 +550,7 @@ extern void (*D_0044C470)();
 int SNDSYSI_init(void* heap, int size, int flags);
 // The stream table, indexed by handle (name unknown; declared without a size so it's reached by address).
 extern tUnknownSndStream* D_0050A0A0[];
+void iSNDserveraddclient(void (*client)()); // adds a client SNDSYS_service runs
 void iSNDserverremoveclient(void (*client)());
 tUnknownSndStream* SNDSTRMI_getstreamptr(int handle); // the stream for a handle, or null when it is out of range
 // The request with this handle (the stream is its low byte), or null.
