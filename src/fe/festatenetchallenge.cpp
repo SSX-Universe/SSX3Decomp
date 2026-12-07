@@ -58,6 +58,11 @@ extern const char* D_004A1A60;
 extern const char* D_004A1A64;
 extern const char* D_004A1A68;
 extern const char* D_004A1A6C;
+extern const char* D_004A1B30; // "%s %d", for the ranking
+extern const char* D_004A1B34; // "%s %d", for the games played
+extern const char* D_004A1B38; // the win ratio line's format
+extern const char* D_004A1B3C; // "%s %d", for the disconnects
+extern const char* D_004A1B40; // "%s %d", for the overall ranking
 extern char D_004A1390[]; // an empty string
 extern const char D_004A12C0[]; // "%d"
 extern const char D_004A1B98[]; // "%d: "
@@ -2002,6 +2007,99 @@ void func_001B25E0(const char* source, unsigned short* dest)
 #endif
 
 INCLUDE_ASM("fe/festatenetchallenge", func_001B27B0__16cFEStateChatRoomi);
+#ifdef SKIP_ASM
+// Shows the listed player's name and record; the texts are blank when there is no such player.
+void cFEStateChatRoom::func_001B27B0(int player)
+{
+    int flag = 0;
+    cBXString name(LobbyMan::mLobbyMan->func_0025F1E0(player, &flag));
+    strcpy(Unknown70C, name);
+    if (!mpScreen) {
+        return;
+    }
+    int show = 0;
+    if (LobbyMan::mLobbyMan->func_0025F1B0() > 0) {
+        show = player < LobbyMan::mLobbyMan->func_0025F1B0();
+    }
+
+    cUIText* nameText = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("TextPlayerName")));
+    if (nameText) {
+        cUIThing* select = mpScreen->getObjectByHashName(GetHashValue32("Txt_Select"));
+        cUIThing* button = mpScreen->getObjectByHashName(GetHashValue32("ps2X"));
+        if (select && button) {
+            if (flag) {
+                button->setVisible(false);
+                select->setVisible(false);
+            } else {
+                button->setVisible(true);
+                select->setVisible(true);
+            }
+        }
+        if (show && name.length() > 0) {
+            nameText->setAsciiString(name);
+        } else {
+            nameText->setAsciiString(" ");
+        }
+    }
+
+    unsigned short text[0x200];
+    tUnknownRoomPlayer info;
+    LobbyMan::mLobbyMan->func_0025F288(player, &info);
+
+    cUIText* item = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("TextRanking")));
+    if (item) {
+        if (show) {
+            sprintf(text, D_004A1B30, SSXApp->getFELocale()->getString("kT_CMNRaceRanking"), info.Rank);
+            item->setUnicodeString(text);
+        } else {
+            item->setAsciiString("");
+        }
+    }
+    item = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("TextGamesPlayed")));
+    if (item) {
+        if (show) {
+            sprintf(text, D_004A1B34, SSXApp->getFELocale()->getString("kT_CMNGamesPlayed"), info.NumGames);
+            item->setUnicodeString(text);
+        } else {
+            item->setAsciiString("");
+        }
+    }
+    item = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("TextWinRatio")));
+    if (item) {
+        if (show) {
+            float ratio = 0.0f;
+            if (info.Wins < info.NumGames) {
+                ratio = static_cast<float>(info.Wins) / static_cast<float>(info.NumGames) * 100.0f;
+            } else if (info.Wins) {
+                ratio = 100.0f;
+            }
+            sprintf(text, D_004A1B38, SSXApp->getFELocale()->getString("kT_CMNWinRatio"), info.Wins, info.NumGames,
+                    ratio);
+            item->setUnicodeString(text);
+        } else {
+            item->setAsciiString("");
+        }
+    }
+    item = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("TextDisconnects")));
+    if (item) {
+        if (show) {
+            sprintf(text, D_004A1B3C, SSXApp->getFELocale()->getString("kT_CMNDisconnects"), info.Disconnects);
+            item->setUnicodeString(text);
+        } else {
+            item->setAsciiString("");
+        }
+    }
+    item = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("TextOverallRanking")));
+    if (item) {
+        if (show) {
+            sprintf(text, D_004A1B40, SSXApp->getFELocale()->getString("kT_235OverallRanking"), info.Rank);
+            item->setUnicodeString(text);
+        } else {
+            item->setAsciiString("");
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/festatenetchallenge", func_001B2CD0__16cFEStateChatRoomP19tUnknownChatMessage);
 #ifdef SKIP_ASM
