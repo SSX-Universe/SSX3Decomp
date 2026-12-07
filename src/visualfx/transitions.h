@@ -16,8 +16,13 @@ extern float gVEnd;
 extern float gVHeight;
 
 struct tRect;
+struct tBxVertex;
 // Draws the transition texture over pos (screen units) with the texture rectangle uv, at depth z.
 void drawRect(const tRect& pos, const tRect& uv, const tARGB& colour, float z);
+
+// PSP name: fills a vertex at screen position (x, y), its UVs the transition texture's there. The colour is
+// scaled to 128, or to 255 for red, green and blue with no texture set.
+void InitVertex(tBxVertex& vertex, float x, float y, const tARGB& colour);
 
 // A screen fade in one colour. Only the members used by decompiled code are declared.
 class cFade_TObj : public cTransitionObj {
