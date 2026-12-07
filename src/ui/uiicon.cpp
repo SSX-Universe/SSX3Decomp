@@ -5,6 +5,17 @@
 #include "ui/uiengine.h"
 
 INCLUDE_ASM("ui/uiicon", setUIData__7cUIIconP13tUIBaseObject);
+#ifdef SKIP_ASM
+void cUIIcon::setUIData(tUIBaseObject* data)
+{
+    cUIThing::setUIData(data);
+    tUIIcon* icon = static_cast<tUIIcon*>(data);
+    mAttrIcon.mIconFlip = (icon->mIconFlags >> 2) & 1;
+    mAttrIcon.mIconRotate = static_cast<unsigned char>(icon->mIconFlags) & 3;
+    mpTextureElem = mpScreen->mpState->mpEngine->mTextureBank.getElementByHashname(icon->mTextureID);
+    setTileUV(icon->mTiledU * 0.01f, icon->mTiledV * 0.01f);
+}
+#endif
 
 INCLUDE_ASM("ui/uiicon", func_00398A60__FRfT0);
 #ifdef SKIP_ASM

@@ -6,6 +6,14 @@
 
 class cTextureElement;
 
+// An icon's record in the screen data (PSP layout).
+struct tUIIcon : public tUIBaseObject {
+    /* 0x20 */ unsigned int mIconFlags; // bits 0-1: rotation; bit 2: flip
+    /* 0x24 */ unsigned int mTextureID; // the texture's name hash
+    /* 0x28 */ unsigned short mTiledU;  // hundredths
+    /* 0x2A */ unsigned short mTiledV;
+};
+
 // A UI element that draws a texture from the engine's texture bank. The PSP build has the members 0xC
 // bytes further on. Only the members used by decompiled code are declared.
 class cUIIcon : public cUIThing {
@@ -20,6 +28,7 @@ public:
 
     virtual ~cUIIcon();
     virtual char getType();
+    virtual void setUIData(tUIBaseObject* data);
 
     // Inline in the PSP build too.
     cUIIcon(cUIScreen* screen, cUIThing* parent) : cUIThing(screen, parent)
@@ -29,6 +38,7 @@ public:
     }
 
     void setTextureByHashValue(int hashValue);
+    void setTileUV(float u, float v) { mTileUV = t2Vector(u, v); } // PSP name
     void setElement(const cTextureElement* element)
     {
         mTextureID = -1;
