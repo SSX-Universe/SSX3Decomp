@@ -4,6 +4,84 @@
 #include "render/graphicsman.h"
 #include "render/ps2graphicsman.h"
 #include "render/bxps2tex.h"
+#include "render/bezierman.h"
+#include "visualfx/splashfx.h"
+#include "render/depthfog.h"
+#include "render/detailsystem.h"
+
+// The settings of the effects defined in this file (PSP names) and the bone-bounds limits, in retail .sdata order.
+cBezierMan* cBezierMan::TheBezierMan = 0;
+int cSplashToggles::m_Enable = 1;
+int cSplashToggles::m_Render = 1;
+int cSplashToggles::m_NumDrops = 30;
+int cSplashToggles::m_NumIceCrystals = 24;
+float cSplashToggles::m_PercentageIceCrystal = 0.6f;
+float cSplashToggles::m_PercentageIceCrystalSpawnChance = 0.01f;
+int cSplashToggles::m_IceCrystalMinGrouping = 1;
+int cSplashToggles::m_IceCrystalMaxGrouping = 3;
+int cSplashToggles::m_MaxSpawnPerCrystal = 2;
+float cSplashToggles::m_FarthestImpactDistance = 450.0f;
+float cSplashToggles::m_LowestImpactItensity = 105.0f;
+float cSplashToggles::m_MinimumSnowfallForImpacts = 1.0f;
+float cSplashToggles::m_ImpactMultiplier = 1.1f;
+float cSplashToggles::m_LowestSnowfallAmount = 1.5f;
+float cSplashToggles::m_SnowfallMultiplier = 0.015f;
+float cSplashToggles::m_MinVelocityForPushoff = 50.0f;
+float cSplashToggles::m_DropMinLifeSpan = 6.0f;
+float cSplashToggles::m_DropMaxLifeSpan = 9.0f;
+float cSplashToggles::m_DropMinSize = 4.0f;
+float cSplashToggles::m_DropMaxSize = 6.0f;
+float cSplashToggles::m_DropMaxWidthHeightDifference = 10.0f;
+float cSplashToggles::m_DropMinVelocityJiggleX = -0.03f;
+float cSplashToggles::m_DropMaxVelocityJiggleX = 0.03f;
+float cSplashToggles::m_DropMinVelocityJiggleY = -0.01f;
+float cSplashToggles::m_DropMaxVelocityJiggleY = 0.04f;
+float cSplashToggles::m_DropMinSizeGrowth = -0.03f;
+float cSplashToggles::m_DropMaxSizeGrowth = 0.07f;
+float cSplashToggles::m_DropMinPushOffSpeed = 0.02f;
+float cSplashToggles::m_DropMaxPushOffSpeed = 0.07f;
+float cSplashToggles::m_DropMaxVelocity = 6.0f;
+float cSplashToggles::m_DropMinVelocityUsage = 0.0f;
+float cSplashToggles::m_DropMaxVelocityUsage = 1.0f;
+float cSplashToggles::m_DropMaxRotationChange = 360.0f;
+float cSplashToggles::m_CrystalGroupSpacingX = 18.0f;
+float cSplashToggles::m_CrystalGroupSpacingY = 14.0f;
+float cSplashToggles::m_CrystalMinLifeSpan = 8.0f;
+float cSplashToggles::m_CrystalMaxLifeSpan = 12.0f;
+float cSplashToggles::m_CrystalMinSize = 6.0f;
+float cSplashToggles::m_CrystalMaxSize = 10.0f;
+float cSplashToggles::m_CrystalMaxWidthHeightDifference = 15.0f;
+float cSplashToggles::m_CrystalMinVelocityJiggleX = -0.01f;
+float cSplashToggles::m_CrystalMaxVelocityJiggleX = 0.01f;
+float cSplashToggles::m_CrystalMinVelocityJiggleY = 0.0f;
+float cSplashToggles::m_CrystalMaxVelocityJiggleY = 0.025f;
+float cSplashToggles::m_CrystalMinJiggleTime = 1.5f;
+float cSplashToggles::m_CrystalMaxJiggleTime = 4.0f;
+float cSplashToggles::m_CrystalMinSizeGrowth = -0.05f;
+float cSplashToggles::m_CrystalMaxSizeGrowth = 0.1f;
+float cSplashToggles::m_CrystalMinPushOffSpeed = 0.02f;
+float cSplashToggles::m_CrystalMaxPushOffSpeed = 0.02f;
+float cSplashToggles::m_CrystalMaxVelocity = 5.0f;
+float cSplashToggles::m_CrystalMaxRotationChange = 360.0f;
+float D_004A431C = 3.4028235e+38f; // FLT_MAX: the starting minimum of the bone bounds
+float D_004A4320 = -3.4028235e+38f; // -FLT_MAX: the starting maximum
+int cDepthFog::m_Enable = 1;
+int cDepthFog::m_OverrideWP = 0;
+float cDepthFog::m_NearPlane = 8500.0f;
+float cDepthFog::m_FarPlane = 30000.0f;
+int cDepthFog::m_Exponent = 1;
+float cDepthFog::m_Density = 5.0f;
+float cDepthFog::m_XBoxDensityScale = 0.8f;
+int cDetailSystem::m_Enable = 1;
+float cDetailSystem::m_SpinScale = -0.0045f;
+float cDetailSystem::m_PS2SparkleCount = 8.0f;
+float cDetailSystem::m_PS2SparkleSize = 10.0f;
+float cDetailSystem::m_PS2MinSparkleSize = 0.0f;
+float cDetailSystem::m_PS2MaxSparkleSize = 3.0f;
+float cDetailSystem::m_XBoxNumSparkles = 8.0f;
+float cDetailSystem::m_XBoxSize = 10.0f;
+float cDetailSystem::m_XBoxMinSize = 0.0f;
+float cDetailSystem::m_XBoxMaxSize = 3.0f;
 
 INCLUDE_ASM("render/bxshadow", InitBones__13cPlayerShadowiiiiii);
 #ifdef SKIP_ASM
@@ -20,8 +98,6 @@ void cPlayerShadow::InitBones(int bone0, int bone1, int bone2, int bone3, int bo
 
 INCLUDE_ASM("render/bxshadow", CalculateShadowProjection__13cPlayerShadowRC8t3VectorN21PC8t4MatrixPC8t4Vector);
 #ifdef SKIP_ASM
-extern float D_004A431C[]; // FLT_MAX: the starting minimum of the bone bounds
-extern float D_004A4320[]; // -FLT_MAX: the starting maximum
 
 // The matrix times a column vector, in plain floats. The PSP's t4mat::operator*(const t4vect&) is the VU0 row
 // form in vector.h, so these two stay local (no PSP counterpart found).
@@ -82,12 +158,12 @@ void cPlayerShadow::CalculateShadowProjection(const t3Vector& pos, const t3Vecto
     mProjMat.Unknown00[1][3] = -trans.y;
     mProjMat.Unknown00[2][3] = -trans.z;
 
-    float minX = D_004A431C[0];
-    float minY = D_004A431C[0];
-    float minZ = D_004A431C[0];
-    float maxX = D_004A4320[0];
-    float maxY = D_004A4320[0];
-    float maxZ = D_004A4320[0];
+    float minX = D_004A431C;
+    float minY = D_004A431C;
+    float minZ = D_004A431C;
+    float maxX = D_004A4320;
+    float maxY = D_004A4320;
+    float maxZ = D_004A4320;
     for (int i = 0; i < 6; i++) {
         t4Vector bone = skelMatrices[ShadowBone[i]].getOffset();
         t4Vector p = transform(mProjMat, bone);

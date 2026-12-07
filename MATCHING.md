@@ -12,8 +12,8 @@ Snapshot as of 2026-12-07.
 | | Count | % of total |
 |---|---|---|
 | Matching | 10,940 | 72.42% |
-| Partial | 363 | 2.40% |
-| Not started | 3,803 | 25.18% |
+| Partial | 364 | 2.41% |
+| Not started | 3,802 | 25.17% |
 | **Total** | **15,106** | |
 
 Code matched: 1,989,272 of 3,333,236 bytes (59.68%).
@@ -200,6 +200,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `bx/math3d` | 13 | 2 | 0 | 15 |
 | `camera/script/scriptalgorithms` | 15 | 0 | 0 | 15 |
 | `main/ssxapp` | 15 | 0 | 2 | 17 |
+| `render/ps2bezierman` | 11 | 4 | 4 | 19 |
 | `replay/frameptr` | 15 | 0 | 0 | 15 |
 | `ui/uitext` | 15 | 0 | 1 | 16 |
 | `world/wscriptcache` | 14 | 1 | 0 | 15 |
@@ -211,7 +212,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `main/gamerender` | 13 | 1 | 9 | 23 |
 | `object/animnode` | 14 | 0 | 0 | 14 |
 | `object/keyframeanim` | 12 | 2 | 0 | 14 |
-| `render/ps2bezierman` | 11 | 3 | 5 | 19 |
 | `snd/cmn/spktplay` | 13 | 1 | 1 | 15 |
 | `ui/uimenu` | 13 | 1 | 0 | 14 |
 | `worldpainter/worldpainterman` | 14 | 0 | 0 | 14 |
@@ -33960,7 +33960,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `cPlayerShadow::AddShadow` | Matching | 99.96% | 104 |
 | `cPlayerShadow::~cPlayerShadow(void)` | Matching | 99.93% | 120 |
-| `cPlayerShadow::CalculateShadowProjection(t3Vector const &, t3Vector const &, t3Vector const &, t4Matrix const *, t4Vector const *)` | Partial | 97.26% | 2960 |
+| `cPlayerShadow::CalculateShadowProjection(t3Vector const &, t3Vector const &, t3Vector const &, t4Matrix const *, t4Vector const *)` | Partial | 96.57% | 2960 |
 | `cPlayerShadow::InitBones(int, int, int, int, int, int)` | Matching | 87.50% | 32 |
 | `cPlayerShadow::cPlayerShadow(void)` | Matching | 87.50% | 32 |
 
@@ -34159,7 +34159,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `render/ps2bezierman`
 
-11 matching, 3 partial, 5 not started (19 total)
+11 matching, 4 partial, 4 not started (19 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -34173,6 +34173,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cPS2BezierMan::func_0038C788(int, int)` | Matching | 99.34% | 640 |
 | `cPS2BezierMan::AddPatch(tPatchRecord *, unsigned char const *, int const *, bool, tLightMats *)` | Matching | 99.06% | 424 |
 | `cPS2BezierMan::func_0038D168(tUnknownBezierCacheEntry const *, tPatchRecord const *, int, tUnknownVifCacheEntry *, tUnknownPatchEntry const *, unsigned long *&)` | Partial | 98.69% | 736 |
+| `cPS2BezierMan::func_0038D690(tPatchRecord const *, tUnknownPatchEntry const *, unsigned long *&)` | Partial | 96.02% | 728 |
 | `cPS2BezierMan::func_0038D448(int, tUnknownVifCacheEntry *, tUnknownPatchEntry const *, int, unsigned long *&)` | Partial | 93.71% | 496 |
 | `func_0038D668(float*)` | Matching | 90.00% | 40 |
 | `cPS2BezierMan::Reset` | Matching | 87.50% | 32 |
