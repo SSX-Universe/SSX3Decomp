@@ -15,7 +15,7 @@ public:
     virtual void update();
     virtual bool isConnected() const;
     virtual float getLatency();
-    virtual int getChannelType();
+    virtual int getChannelType() const;
     virtual int readPacket(void* data, int size);
     virtual int writePacket(const void* data, int size);
     void channelOpen();
