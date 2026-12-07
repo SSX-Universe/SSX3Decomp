@@ -140,7 +140,7 @@ struct tRealMemFuncs {
 };
 
 extern tRealMemFuncs D_00509430; // the movie player's memory callbacks (name unknown; size 0xC)
-extern const char D_004A2E98[];  // the empty allocation name
+extern char D_004A2E98[];  // the empty allocation name (an array: movieplayer.cpp defines it)
 
 inline void RCMP::CODEC::operator delete(void* ptr)
 {

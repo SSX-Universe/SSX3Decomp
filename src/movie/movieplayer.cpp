@@ -6,6 +6,11 @@
 #include "thread.h"
 #include "cfm_sav.h"
 
+#ifndef SKIP_ASM
+// This unit's .sdata string literals, for its functions linked from asm.
+char D_004A2E98[] = "";
+#endif
+
 INCLUDE_ASM("movie/movieplayer", SetDefaults__17tMoviePlayOptions);
 #ifdef SKIP_ASM
 void tMoviePlayOptions::SetDefaults()

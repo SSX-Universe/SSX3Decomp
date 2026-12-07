@@ -8,6 +8,9 @@
 #include "render/font.h"
 #include "util/menu.h"
 
+// The new-line character (small data); its real name isn't known.
+unsigned short D_004A47A8 = '\\';
+
 INCLUDE_ASM("ui/uitext", __7cUITextP9cUIScreenP8cUIThing);
 #ifdef SKIP_ASM
 // The colour new text widgets start with (static and disabled); see docs/unnamed_symbols.md.
@@ -104,9 +107,6 @@ void cUIText::deleteText()
 
 INCLUDE_ASM("ui/uitext", getNumTextLines__7cUIText);
 #ifdef SKIP_ASM
-// The new-line character (small data); its real name isn't known.
-extern unsigned short D_004A47A8;
-
 char cUIText::getNumTextLines()
 {
     if (!mpString)

@@ -114,6 +114,13 @@ struct CODEXABOUT {
     }\
 }\
 
+#ifndef SKIP_ASM
+// This unit's .sdata string literals, for its functions linked from asm.
+char D_004A3980[] = "1.03";
+char D_004A3988[] = "huf";
+char D_004A3990[] = "Huffman";
+#endif
+
 INCLUDE_ASM("util/huffread", HUFF_decompress__FPUcT0);
 #ifdef SKIP_ASM
 // 99.49%: same behaviour, stack slots and registers differ (docs/problematic_functions.md).

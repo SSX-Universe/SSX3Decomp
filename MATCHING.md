@@ -38302,8 +38302,8 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `HUFF_about` | Matching | 100.00% | 288 |
 | `HUFF_size` | Matching | 100.00% | 80 |
-| `HUFF_about` | Matching | 99.58% | 288 |
 | `HUFF_decompress(unsigned char *, unsigned char *)` | Partial | 99.49% | 3208 |
 | `HUFF_is` | Matching | 97.73% | 176 |
 | `ggetm(const void*, int)` | Matching | 92.86% | 56 |
