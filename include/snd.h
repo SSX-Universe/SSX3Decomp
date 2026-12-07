@@ -432,20 +432,21 @@ struct ENVELOPE {
 struct CHANPUB {
     /* 0x00 */ int handle; // PSP name; negative when the channel is free
     /* 0x04 */ short voices[6];            // PSP name
-    /* 0x10 */ char Unknown10[0x2];
+    /* 0x10 */ unsigned short patnum;         // PSP name
     /* 0x12 */ short bhandle;                 // PSP name; the bank the channel's sound is from
-    /* 0x14 */ char Unknown14[0x8];
+    /* 0x14 */ unsigned int frames;           // PSP name
+    /* 0x18 */ int sustainend;                // PSP name
     /* 0x1C */ unsigned short azimuth;        // PSP name
     /* 0x1E */ short elevation;               // PSP name
     /* 0x20 */ unsigned short samplerate;     // PSP name
-    /* 0x22 */ char Unknown22;
+    /* 0x22 */ unsigned char samplerep;       // PSP name
     /* 0x23 */ unsigned char numchan;         // PSP name; the number of voices in voices
     /* 0x24 */ unsigned short rendermode;     // PSP name
     /* 0x26 */ unsigned char patchkey;      // PSP name; nonzero for the voices of a multi-key patch (iSNDpatchkey)
     /* 0x27 */ unsigned char ismaster;         // PSP name
     /* 0x28 */ short masterchan;               // PSP name; the channel holding a multi-channel sound's handle
     /* 0x2A */ unsigned char priority;         // PSP name
-    /* 0x2B */ char Unknown2B;
+    /* 0x2B */ signed char builtinvol;         // PSP name
     /* 0x2C */ unsigned int timestamp;         // PSP name; audiotick when the channel was last taken or freed
     /* 0x30 */ int fadePer100Hz;              // PSP name (a float there; 16.16 fixed point on the PS2)
     /* 0x34 */ int fadeTargetVol;             // PSP name (a float there); SNDautovol stores volume << 16
@@ -455,10 +456,14 @@ struct CHANPUB {
     /* 0x44 */ int envduration;               // 100 Hz ticks left in the current envelope step
     /* 0x48 */ char Unknown48[0x4];
     /* 0x4C */ unsigned short builtinazimuth; // PSP name; SND3dpos adds the azimuth to it
-    /* 0x4E */ char Unknown4E[0xE];
+    /* 0x4E */ char Unknown4E[0x2];
+    /* 0x50 */ unsigned short azimuthOffsets[6]; // PSP name
     /* 0x5C */ signed char numenvelopes;      // PSP name
     /* 0x5D */ signed char curenvelope;       // PSP name
-    /* 0x5E */ char Unknown5E[0x4];
+    /* 0x5E */ signed char releaseenvelope;   // PSP name
+    /* 0x5F */ signed char drylevel;          // PSP name
+    /* 0x60 */ signed char Unknown60;         // the patch's fx level
+    /* 0x61 */ signed char progfxlevel;       // PSP name; SNDfxlevel stores the level here
     /* 0x62 */ short Unknown62;               // SNDvol calls SNDPLATFORM_setfxlevel on voices[0] when this is above 0
     /* 0x64 */ signed char pitchbend;          // PSP name; from 0x64 on, each PSP offset is 4 more
     /* 0x65 */ unsigned char vollfolength;    // PSP name
@@ -466,9 +471,9 @@ struct CHANPUB {
     /* 0x67 */ unsigned char curvollfoentry;  // PSP name
     /* 0x68 */ unsigned char curpitchlfoentry;  // PSP name
     /* 0x69 */ signed char status;            // PSP name; 1 while the channel plays
-    /* 0x6A */ char Unknown6A[0x2];
+    /* 0x6A */ unsigned short timemult;         // PSP name; SNDCTRL_timemult
     /* 0x6C */ struct ENVELOPE* paenvelope;   // PSP name
-    /* 0x70 */ char Unknown70[0x4];
+    /* 0x70 */ signed char* pvoltable;          // PSP name (a SCALINGTABLE* there)
     /* 0x74 */ signed char* pbendtable;         // PSP name (a SCALINGTABLE* there)
     /* 0x78 */ signed char* pvollfo;           // PSP name (a SCALINGTABLE* there)
     /* 0x7C */ signed char* ppitchlfo;          // PSP name (a SCALINGTABLE* there)
@@ -577,12 +582,48 @@ tUnknownSndRequest* SNDSTRMI_getrequestptr(int handle);
 // PS2's stack).
 struct SNDIPATCHHEADER {
     /* 0x00 */ short masterranddetune;
-    /* 0x02 */ char Unknown02[0x6];
+    /* 0x02 */ unsigned char platformver;
+    /* 0x03 */ signed char numchan;
+    /* 0x04 */ short detune;
+    /* 0x06 */ short randdetune;
     /* 0x08 */ signed char velmin;
     /* 0x09 */ signed char velmax;
     /* 0x0A */ signed char keymin;
     /* 0x0B */ signed char keymax;
-    /* 0x0C */ char Unknown0C[0xC4];
+    /* 0x0C */ signed char priority;
+    /* 0x0D */ signed char basekey;
+    /* 0x0E */ signed char releaseenvelope;
+    /* 0x0F */ signed char numenvelopes;
+    /* 0x10 */ signed char bendrange;
+    /* 0x11 */ signed char pan;
+    /* 0x12 */ signed char randpan;
+    /* 0x13 */ unsigned char samplerep;
+    /* 0x14 */ signed char vol;
+    /* 0x15 */ signed char randvol;
+    /* 0x16 */ signed char fxlevel0;
+    /* 0x17 */ unsigned char numuserdata;
+    /* 0x18 */ unsigned short rendermode;
+    /* 0x1A */ signed char initialenvvol;
+    /* 0x1B */ unsigned char lfovollength;
+    /* 0x1C */ signed char lfovolrand;
+    /* 0x1D */ unsigned char lfopitchlength;
+    /* 0x1E */ unsigned char lfopitchrand;
+    /* 0x1F */ signed char panmult;
+    /* 0x20 */ signed char* pvoltable;
+    /* 0x24 */ signed char* pbendtable;
+    /* 0x28 */ ENVELOPE* penvelope;
+    /* 0x2C */ signed char* plfovol;
+    /* 0x30 */ signed char* plfopitch;
+    /* 0x34 */ char Unknown34[0x20];
+    /* 0x54 */ short lfopitchdepth;
+    /* 0x56 */ unsigned short samplerate;
+    /* 0x58 */ unsigned int totalframes;
+    /* 0x5C */ int sustainstart;
+    /* 0x60 */ int sustainend;
+    /* 0x64 */ char Unknown64[0x58];
+    /* 0xBC */ unsigned short azimuth[6];
+    /* 0xC8 */ void* ptimbre;
+    /* 0xCC */ char UnknownCC[0x4];
 };
 // The start of a tagged patch in a bank (PSP type and field names); its timbres' tags follow.
 struct TAGGEDPATCH {
@@ -594,7 +635,14 @@ int SNDBANKI_findfreekey(void);
 int SNDBANKI_playtimbre(int a, int b, void* bank, SNDPLAYOPTS* options, SNDIPATCHHEADER* patch, int keynum,
                         int velocity, int detune);
 int SNDBANKI_playpatch(void* bank, TAGGEDPATCH* patch, int a, int b, SNDPLAYOPTS* options);
+extern "C" void SNDI_calcfxlevel(int bus, int voice);
 int randrange(int range);
+int SNDVOICEI_alloc(int numchan, int priority, int* handle, int first, int end);
+// The next render mode of the patch to play, or 0; *index starts at 0.
+int SNDI_validrendermode(int* index, SNDIPATCHHEADER* patch);
+void SNDPLATFORM_getvoicerange(int rendermode, int* first, int* end);
+int SNDPLATFORM_playtimbre(SNDIPATCHHEADER* patch, void* bank, int voice, int timemult, int unknown, int lowpasscutoff,
+                           int highpasscutoff);
 // The last patch key SNDBANKI_findfreekey gave out (the PSP's freekey, a static of that function).
 extern unsigned char freekey;
 int SNDI_mutexlock();
