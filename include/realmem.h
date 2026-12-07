@@ -109,6 +109,8 @@ int MEM_totalunused(int classID);
 int MEM_validate(void);
 // The size of an allocated block's data.
 int MEM_size(void* ptr);
+// The data of the first block, in any class, whose name matches (ignoring case); null when none does.
+void* func_00251C38(const char* name);
 // Resizes an allocated block in place to size bytes (-1: as large as it can get) and returns its data.
 void* func_00252718(void* data, int size);
 // The info size of the class in the low bits of a block type (the first argument is unused).
