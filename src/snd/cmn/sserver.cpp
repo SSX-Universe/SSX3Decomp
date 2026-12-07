@@ -126,9 +126,9 @@ int DefaultMutexLockFn()
 INCLUDE_ASM("snd/cmn/sserver", DefaultMutexUnlockFn__3Sndv);
 #ifdef SKIP_ASM
 namespace Snd {
-int DefaultMutexUnlockFn()
+void DefaultMutexUnlockFn()
 {
-    return SNDI_mutexunlock();
+    SNDI_mutexunlock();
 }
 }
 #endif
