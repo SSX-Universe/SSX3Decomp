@@ -394,4 +394,32 @@ INCLUDE_RODATA("be/bedbreward", D_0045AB78);
 INCLUDE_ASM("be/bedbreward", func_0015AEC0);
 
 INCLUDE_ASM("be/bedbreward", getRewardName__C11cBERewardDBii);
+#ifdef SKIP_ASM
+const char* cBERewardDB::getRewardName(int rewardType, int rewardIndex) const
+{
+    switch (rewardType) {
+    case 0:
+        return getTrophy(rewardIndex)->mNameStringID;
+    case 1:
+        return getMedal(rewardIndex)->mNameStringID;
+    case 2:
+        return getPeakPass(rewardIndex)->mNameStringID;
+    case 3:
+        return getPoster(rewardIndex)->mNameStringID;
+    case 4:
+        return getTradingCard(rewardIndex)->mNameStringID;
+    case 5:
+        return getConceptArt(rewardIndex)->mNameStringID;
+    case 6:
+        return getVideo(rewardIndex)->mNameStringID;
+    case 7:
+        return getToy(rewardIndex)->mNameStringID;
+    case 8:
+        return getCheatChar(rewardIndex)->mNameStringID;
+    case 9:
+        break;
+    }
+    return 0;
+}
+#endif
 

@@ -11,12 +11,12 @@ Snapshot as of 2026-12-08.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 11,185 | 74.04% |
+| Matching | 11,190 | 74.08% |
 | Partial | 368 | 2.44% |
-| Not started | 3,553 | 23.52% |
+| Not started | 3,548 | 23.49% |
 | **Total** | **15,106** | |
 
-Code matched: 2,074,864 of 3,333,248 bytes (62.25%).
+Code matched: 2,075,976 of 3,333,248 bytes (62.28%).
 
 ## Per-file summary
 
@@ -201,13 +201,13 @@ Only files with at least one Matching or Partial function are listed here; files
 | `realcore/file/cmn/locatbig` | 15 | 1 | 0 | 16 |
 | `realcore/system/ps2/threads` | 16 | 0 | 0 | 16 |
 | `ui/uidef` | 16 | 0 | 0 | 16 |
+| `be/bedbreward` | 15 | 0 | 1 | 16 |
 | `bx/math3d` | 13 | 2 | 0 | 15 |
 | `camera/script/scriptalgorithms` | 15 | 0 | 0 | 15 |
 | `replay/frameptr` | 15 | 0 | 0 | 15 |
 | `snd/cmn/spktplay` | 13 | 2 | 0 | 15 |
 | `ui/uitext` | 15 | 0 | 1 | 16 |
 | `world/wscriptcache` | 14 | 1 | 0 | 15 |
-| `be/bedbreward` | 14 | 0 | 2 | 16 |
 | `be/beintnetwork` | 14 | 0 | 0 | 14 |
 | `be/belibrary` | 12 | 2 | 0 | 14 |
 | `camera/script/scriptcontroller` | 14 | 0 | 0 | 14 |
@@ -1574,6 +1574,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_002D3DF8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002D3EA8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002D3F78` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_002E3578` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002E3668` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002F7A60` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002F7A70` | 1 | 0 | 0 | 1 |
@@ -1831,6 +1832,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_0036A1C0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0036A1E8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0036A290` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_0036A2C0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0036ABA0` | 0 | 1 | 0 | 1 |
 | `_Unknown/func_0036C740` | 0 | 1 | 0 | 1 |
 | `_Unknown/func_00375A00` | 1 | 0 | 0 | 1 |
@@ -1843,6 +1845,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_0038DC58` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0038DC60` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0038DC68` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_0038F2A8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0038F7F8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00390458` | 0 | 1 | 0 | 1 |
 | `_Unknown/func_00393FA8` | 1 | 0 | 0 | 1 |
@@ -1915,6 +1918,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_00395C70` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00395CF0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00395D28` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00395D60` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00395FA0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00396190` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00396198` | 1 | 0 | 0 | 1 |
@@ -15824,7 +15828,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_002E3578`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cLensFxMan::beginDrawFrame` | Matching | 99.98% | 240 |
 
 ### `_Unknown/func_002E3668`
 
@@ -18920,7 +18928,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_0036A2C0`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cGraphicsMan::DeformMeshMatrix(t4Matrix &)` | Matching | 98.33% | 240 |
 
 ### `_Unknown/func_0036A3B0`
 
@@ -19192,7 +19204,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_0038F2A8`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cPlants::getDeformationMatrix(t4Vector const &)` | Matching | 99.95% | 88 |
 
 ### `_Unknown/func_0038F7B0`
 
@@ -20188,7 +20204,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_00395D60`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cPS2GraphicsMan::RotateView(float, t4Vector const &)` | Matching | 100.00% | 376 |
 
 ### `_Unknown/func_00395ED8`
 
@@ -27324,7 +27344,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `be/bedbreward`
 
-14 matching, 0 partial, 2 not started (16 total)
+15 matching, 0 partial, 1 not started (16 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -27335,6 +27355,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cBEUserAwards::getAwardBits(int) const` | Matching | 100.00% | 16 |
 | `cBERewardDB::cBERewardDB(void)` | Matching | 100.00% | 88 |
 | `cBERewardDB::init(bool)` | Matching | 99.90% | 168 |
+| `cBERewardDB::getRewardName(int, int) const` | Matching | 99.76% | 168 |
 | `cBERewardDB::initRewards(char *)` | Matching | 99.70% | 1344 |
 | `cBERewardDB::purge` | Matching | 97.90% | 192 |
 | `cBEUserAwards::getTotalNumAwards(void) const` | Matching | 95.83% | 96 |

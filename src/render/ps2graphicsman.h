@@ -140,6 +140,7 @@ public:
     // Slots 21-23 (PSP names and order: PushViewport, PopViewport, SetViewportWindow).
     virtual void PushViewport();
     virtual void PopViewport();
+    virtual void RotateView(float angle, const t4Vector& axis);
     virtual void SetViewportWindow(float x, float y, float w, float h, bool flag);
     virtual void SetViewportZBias(float bias, const t4Vector& pos); // slot 27 (PSP name and signature)
     virtual int ClipBoundBox(const t4Vector& min, const t4Vector& max, const t4Matrix& transform); // slot 93

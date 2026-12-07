@@ -909,3 +909,4 @@ No symbol table has names for these (config/symbol_addrs.txt, the PSP map and Ju
 - world/chunkresolve: `func_002105D0__FPc`, which takes a loaded chunk of stream data type 21.
 - object/fencenode: `D_0044AFD0`, float[8] sin(i·π/7), the half sine wave cFenceNode::updateGrid bends the fence grid by.
 - _Unknown/func_00329CE0: `func_00329CE0__C16cRiderSphereTreeR9tBoundBox`, the box around every collision sphere ignoring the mask; nothing in retail calls it and the PSP build has no counterpart.
+- render/plants: `D_00504D80`, t4Matrix[8], the plant sway matrices cPlants::getDeformationMatrix picks from (PSP keeps them at 0x228830, unnamed in the map).

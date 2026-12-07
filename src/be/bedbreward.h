@@ -150,6 +150,9 @@ public:
     void init(bool bAsync);
     void initRewards(char* data);
     void purge();
+    tTrophyInfo* getTrophy(int index) const { return &mpTrophies[index]; }
+    tMedalInfo* getMedal(int index) const { return &mpMedals[index]; }
+    tPeakPassInfo* getPeakPass(int index) const { return &mpPeakPasses[index]; }
     tPosterInfo* getPoster(int index) const { return &mpPosters[index]; }
     tTradingCardInfo* getTradingCard(int index) const { return &mpTradingCards[index]; }
     tConceptArtInfo* getConceptArt(int index) const { return &mpConceptArts[index]; }

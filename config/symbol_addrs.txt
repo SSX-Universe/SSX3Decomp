@@ -9897,6 +9897,7 @@ func_0038DC58__Fv = 0x0038DC58; //type:func
 func_0038DC60__Fv = 0x0038DC60; //type:func
 func_0038DC68__Fv = 0x0038DC68; //type:func
 drawRect__9c2DRenderRC8t2VectorT1RC5tARGBf = 0x0038EC40; //type:func
+getDeformationMatrix__7cPlantsRC8t4Vector = 0x0038F2A8; //type:func
 func_0038F300__22tUnknownScratchpadRingi = 0x0038F300; //type:func
 func_0038F460__22tUnknownScratchpadRingPcii = 0x0038F460; //type:func
 func_0038F4F8__22tUnknownScratchpadRingPcii = 0x0038F4F8; //type:func
