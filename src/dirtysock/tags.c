@@ -1,6 +1,7 @@
 #include "common.h"
 #include "dirtysock/tags.h"
 #include <string.h>
+#include <stdio.h>
 #include <time.h>
 
 // The leap days from year 0 through the end of year y.
@@ -177,6 +178,34 @@ const char* TagFieldSkip(const char* record)
 #endif
 
 INCLUDE_ASM("dirtysock/tags", TagFieldDelete);
+#ifdef SKIP_ASM
+// 85.2%: same behaviour, see docs/problematic_functions.md.
+// Removes the named field (its whole line) from the record; returns -1 when it isn't there.
+int TagFieldDelete(char* record, const char* name)
+{
+    unsigned char* field = (unsigned char*)TagFieldFind(record, name);
+    unsigned char* start;
+
+    if (field == 0) {
+        return -1;
+    }
+    start = field;
+    while ((start != (unsigned char*)record) && (start[-1] > 0x20)) {
+        start--;
+    }
+    while (*field >= 0x20) {
+        field++;
+    }
+    while ((unsigned char)(*field - 1) < 0x1F) {
+        field++;
+    }
+    while (*field != 0) {
+        *start++ = *field++;
+    }
+    *start = 0;
+    return 0;
+}
+#endif
 
 INCLUDE_ASM("dirtysock/tags", TagFieldRename);
 
@@ -234,8 +263,64 @@ int TagFieldSetBulk(char* record, int reclen, const char* value)
 #endif
 
 INCLUDE_ASM("dirtysock/tags", TagFieldSetRecord);
+#ifdef SKIP_ASM
+extern char D_004A4A80[]; // "~~=\n"
+
+// Ends the record's last field with the divider and starts the "~~" record field; returns -1 when there is no
+// room.
+int TagFieldSetRecord(char* pRecord, int reclen)
+{
+    unsigned char* record = (unsigned char*)pRecord;
+    const char* tag = D_004A4A80;
+    int result = -1;
+    int len;
+
+    for (len = 0; record[len] != 0; len++) {
+    }
+    if ((len > 0) && (record[len - 1] >= 0x20) && (record[len - 1] != D_004A4A70) &&
+        (len < reclen - 1)) {
+        record[len++] = D_004A4A70;
+        record[len] = 0;
+    }
+    if (len + 4 < reclen) {
+        while (*tag != 0) {
+            record[len++] = *tag++;
+        }
+        record[len] = 0;
+        result = 0;
+    }
+    return result;
+}
+#endif
 
 INCLUDE_ASM("dirtysock/tags", TagFieldSetNumber);
+#ifdef SKIP_ASM
+int TagFieldSetNumber(char* record, int reclen, const char* name, int value)
+{
+    char data[0x120];
+    char* end = _TagFieldNametag(record, data, (char*)name);
+    unsigned char* digits;
+
+    if (value < 0) {
+        *end++ = '-';
+        value = -value;
+    }
+    digits = (unsigned char*)end + 31;
+    end[31] = 0;
+    while (value > 0) {
+        *--digits = (value % 10) + '0';
+        value /= 10;
+    }
+    if (*digits == 0) {
+        *--digits = '0';
+    }
+    do {
+        *end++ = *digits++;
+    } while (*digits != 0);
+    *end = 0;
+    return _TagFieldInsert(record, reclen, data);
+}
+#endif
 
 INCLUDE_ASM("dirtysock/tags", TagFieldSetFlags);
 #ifdef SKIP_ASM
@@ -307,6 +392,30 @@ INCLUDE_ASM("dirtysock/tags", TagFieldSetStructure);
 INCLUDE_ASM("dirtysock/tags", TagFieldSetCrypt);
 
 INCLUDE_ASM("dirtysock/tags", TagFieldSetEpoch);
+#ifdef SKIP_ASM
+int func_003EF088(void);
+extern const char D_00496A40[]; // "%d.%d.%d %d:%02d:%02d"
+
+// Sets a field to a date and time ("y.m.d h:mm:ss"); a time of 0 means now.
+int TagFieldSetEpoch(char* record, int reclen, const char* name, unsigned int epoch)
+{
+    struct tm time;
+    char data[0x120];
+    struct tm* parts;
+    unsigned long secs = epoch;
+
+    if (secs == 0) {
+        secs = (unsigned int)func_003EF088();
+    }
+    parts = _SecsToTime(&time, secs);
+    if (parts == 0) {
+        return -1;
+    }
+    sprintf(_TagFieldNametag(record, data, (char*)name), D_00496A40, parts->tm_year + 1900,
+            parts->tm_mon + 1, parts->tm_mday, parts->tm_hour, parts->tm_min, parts->tm_sec);
+    return _TagFieldInsert(record, reclen, data);
+}
+#endif
 
 INCLUDE_ASM("dirtysock/tags", TagFieldSetDate);
 
@@ -329,6 +438,31 @@ int TagFieldSetCopy(char* record, int reclen, const char* name, const char* sour
 #endif
 
 INCLUDE_ASM("dirtysock/tags", TagFieldSetMerge);
+#ifdef SKIP_ASM
+// 99.8%: same behaviour, see docs/problematic_functions.md.
+// Inserts every "name=value" line of source into the record, up to the "=" or ":" that starts a bulk or record
+// field; returns how many were inserted.
+int TagFieldSetMerge(char* record, int reclen, const char* source)
+{
+    int count = 0;
+    unsigned char c;
+
+    while ((c = *source) != 0) {
+        if (c <= 0x20) {
+            source++;
+            continue;
+        }
+        if ((c == '=') || (c == ':')) {
+            break;
+        }
+        count = (_TagFieldInsert(record, reclen, source) > 0) + count;
+        while ((unsigned char)*source >= 0x20) {
+            source++;
+        }
+    }
+    return count;
+}
+#endif
 
 INCLUDE_ASM("dirtysock/tags", TagFieldPrintf);
 
@@ -433,6 +567,30 @@ INCLUDE_ASM("dirtysock/tags", TagFieldGetEpoch);
 INCLUDE_ASM("dirtysock/tags", TagFieldGetDate);
 
 INCLUDE_ASM("dirtysock/tags", TagFieldGetPackedDate);
+#ifdef SKIP_ASM
+// Reads a date field (moved by offset seconds) into packed year<<16|month<<8|day and hour<<16|minute<<8|second.
+int TagFieldGetPackedDate(const char* data, int* date, int* clock, int offset)
+{
+    struct tm time;
+    struct tm* parts;
+    unsigned int secs = TagFieldGetEpoch(data, 1);
+
+    if (secs < 2) {
+        return -1;
+    }
+    parts = _SecsToTime(&time, secs + offset);
+    if (parts == 0) {
+        return -1;
+    }
+    if (date != 0) {
+        *date = ((parts->tm_year + 1900) << 16) | ((parts->tm_mon + 1) << 8) | parts->tm_mday;
+    }
+    if (clock != 0) {
+        *clock = (parts->tm_hour << 16) | (parts->tm_min << 8) | parts->tm_sec;
+    }
+    return 0;
+}
+#endif
 
 INCLUDE_RODATA("dirtysock/tags", D_00495FC0);
 

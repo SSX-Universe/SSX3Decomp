@@ -918,3 +918,4 @@ No symbol table has names for these (config/symbol_addrs.txt, the PSP map and Ju
 - dirtysock/protoname-e: `D_0051F000`, `D_0051F010`, `D_0051F020`, the RpcCallT bindings of _SocketLookupDone, _SocketLookupFree and _SocketLookup (probably function statics).
 - dirtysock/protoping-e: `D_0051EEE8`, ProtoPingResponse's RpcCallT binding.
 - dirtysock/rpc-e: `D_004A5B00` (gp+0x2A10), volatile, set while RpcDone waits on the queue semaphore.
+- dirtysock/tags: `func_003EF088`, returns 0; TagFieldSetEpoch calls it for the current time when given 0 (a stubbed-out clock, DirtySock's time call).

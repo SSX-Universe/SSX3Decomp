@@ -11,12 +11,12 @@ Snapshot as of 2026-12-08.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 11,261 | 74.55% |
-| Partial | 381 | 2.52% |
-| Not started | 3,464 | 22.93% |
+| Matching | 11,265 | 74.57% |
+| Partial | 383 | 2.54% |
+| Not started | 3,458 | 22.89% |
 | **Total** | **15,106** | |
 
-Code matched: 2,083,584 of 3,333,344 bytes (62.51%).
+Code matched: 2,084,448 of 3,333,344 bytes (62.53%).
 
 ## Per-file summary
 
@@ -133,6 +133,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `online/setupman` | 26 | 0 | 0 | 26 |
 | `ui/uiscreen` | 26 | 0 | 1 | 27 |
 | `util/objectinterface` | 26 | 0 | 0 | 26 |
+| `dirtysock/tags` | 23 | 2 | 20 | 45 |
 | `movie/ps2/ps2videodriver` | 23 | 2 | 0 | 25 |
 | `object/particlenode` | 25 | 0 | 0 | 25 |
 | `animation/animmodel` | 22 | 2 | 3 | 27 |
@@ -161,7 +162,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `be/bedbprofile` | 17 | 2 | 0 | 19 |
 | `camera/race/racecontroller` | 19 | 0 | 0 | 19 |
 | `dirtysock/displist` | 19 | 0 | 0 | 19 |
-| `dirtysock/tags` | 19 | 0 | 26 | 45 |
 | `fe/ovstatereplay` | 17 | 2 | 0 | 19 |
 | `movie/movieplayer` | 18 | 1 | 0 | 19 |
 | `realcore/file/cmn/hlsfile` | 19 | 0 | 0 | 19 |
@@ -29315,7 +29315,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `dirtysock/tags`
 
-19 matching, 0 partial, 26 not started (45 total)
+23 matching, 2 partial, 20 not started (45 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -29326,17 +29326,23 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `TagFieldFind2` | Matching | 100.00% | 120 |
 | `TagFieldDupl` | Matching | 100.00% | 72 |
 | `TagFieldSetBulk` | Matching | 100.00% | 192 |
+| `TagFieldSetNumber` | Matching | 100.00% | 232 |
 | `TagFieldSetToken` | Matching | 100.00% | 136 |
 | `TagFieldGetFlags` | Matching | 100.00% | 72 |
 | `TagFieldGetAddress` | Matching | 100.00% | 120 |
 | `TagFieldCmpString` | Matching | 100.00% | 216 |
+| `TagFieldSetRecord` | Matching | 99.96% | 208 |
+| `TagFieldSetMerge` | Partial | 99.81% | 216 |
 | `_SecsToTime` | Matching | 99.15% | 472 |
+| `TagFieldSetEpoch` | Matching | 98.15% | 216 |
+| `TagFieldGetPackedDate` | Matching | 98.08% | 208 |
 | `TagFieldSetBinary` | Matching | 97.92% | 192 |
 | `TagFieldSetFlags` | Matching | 97.12% | 160 |
 | `TagFieldGetToken` | Matching | 97.06% | 136 |
 | `TagFieldGetNumber` | Matching | 96.88% | 128 |
 | `TagFieldSetCopy` | Matching | 96.67% | 120 |
 | `TagFieldSkip` | Matching | 95.42% | 96 |
+| `TagFieldDelete` | Partial | 85.19% | 208 |
 | `TagFieldDivider` | Matching | 74.50% | 16 |
 
 ### `fe/debugfe`
