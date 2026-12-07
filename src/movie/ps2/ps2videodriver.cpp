@@ -30,9 +30,9 @@ RCMP::VIDEO_DRIVER* RCMP::SSX_VD_create(DECODER* decoder, FRAME* frame, cGraphic
 }
 #endif
 
-INCLUDE_ASM("movie/ps2/ps2videodriver", func_002543F0__25SSX_VD_PS2_SINGLE_BUFFERDfff);
+INCLUDE_ASM("movie/ps2/ps2videodriver", SetPosition__25SSX_VD_PS2_SINGLE_BUFFERDfff);
 #ifdef SKIP_ASM
-void SSX_VD_PS2_SINGLE_BUFFERD::func_002543F0(float x, float y, float z)
+void SSX_VD_PS2_SINGLE_BUFFERD::SetPosition(float x, float y, float z)
 {
     Unknown40 = x;
     Unknown44 = y;
@@ -40,9 +40,9 @@ void SSX_VD_PS2_SINGLE_BUFFERD::func_002543F0(float x, float y, float z)
 }
 #endif
 
-INCLUDE_ASM("movie/ps2/ps2videodriver", func_00254400__25SSX_VD_PS2_SINGLE_BUFFERDff);
+INCLUDE_ASM("movie/ps2/ps2videodriver", SetScale__25SSX_VD_PS2_SINGLE_BUFFERDff);
 #ifdef SKIP_ASM
-void SSX_VD_PS2_SINGLE_BUFFERD::func_00254400(float x, float y)
+void SSX_VD_PS2_SINGLE_BUFFERD::SetScale(float x, float y)
 {
     Unknown4C = x;
     Unknown50 = y;
@@ -57,7 +57,7 @@ SSX_VD_PS2_SINGLE_BUFFERD::SSX_VD_PS2_SINGLE_BUFFERD(RCMP::DECODER* decoder, RCM
                                                      cGraphicsMan* graphics, eGMDrawLayer layer)
 {
     mDecoder = decoder;
-    mGraphicsMan = graphics;
+    m_pGrMan = graphics;
     Unknown10 = frame->m_Shp;
     const char* data = reinterpret_cast<const char*>(INLINESHAPE_data(Unknown10));
     int width = Unknown10->width;
@@ -74,31 +74,31 @@ SSX_VD_PS2_SINGLE_BUFFERD::SSX_VD_PS2_SINGLE_BUFFERD(RCMP::DECODER* decoder, RCM
     mNumTextures = Unknown1C * Unknown20;
     float imageHeight = height;
     float imageWidth = width;
-    mTextures = static_cast<tUnknownVDTexture**>(D_00509430.Alloc(
+    m_ppTex = static_cast<tUnknownVDTexture**>(D_00509430.Alloc(
         "VD::VD_TEXTURE_POINTER", mNumTextures * sizeof(tUnknownVDTexture), 0, 0, D_00509430.Unknown8));
     int index = 0;
     for (int row = 0; row < Unknown1C; row++) {
         int x = 0;
         for (int col = 0; col < Unknown20; col++) {
-            tUnknownVDTexture*& entry = mTextures[index++];
+            tUnknownVDTexture*& entry = m_ppTex[index++];
             tUnknownVDTexture* texture = static_cast<tUnknownVDTexture*>(
                 D_00509430.Alloc("", sizeof(tUnknownVDTexture), 0, 0, D_00509430.Unknown8));
             texture->Unknown8 = Unknown24[col];
             texture->Unknown4 = 16;
             cPS2GraphicsMan* gm = static_cast<cPS2GraphicsMan*>(D_004A5B80);
-            texture->mTextureId = gm->AddTexture(data + ((x << 6) + height * (row << 6)), "VIDTEX", texture->Unknown4,
+            texture->m_iTexID = gm->AddTexture(data + ((x << 6) + height * (row << 6)), "VIDTEX", texture->Unknown4,
                                                  texture->Unknown8, 0, 0, 0, 0, static_cast<eGMTexLockType>(0), false,
                                                  -1);
-            gm->func_0037D090(texture->mTextureId, 0, 0, 0, 0);
+            gm->func_0037D090(texture->m_iTexID, 0, 0, 0, 0);
             entry = texture;
             x += Unknown24[col];
         }
     }
     mFrame = 0;
-    float screenWidth = mGraphicsMan->GetScreenWidth();
-    float screenHeight = mGraphicsMan->GetScreenHeight();
-    func_002543F0((screenWidth - imageWidth) * 0.5f, (screenHeight - imageHeight) * 0.5f, -0.0f);
-    func_00254400(1.0f, 1.0f);
+    float screenWidth = m_pGrMan->GetScreenWidth();
+    float screenHeight = m_pGrMan->GetScreenHeight();
+    SetPosition((screenWidth - imageWidth) * 0.5f, (screenHeight - imageHeight) * 0.5f, -0.0f);
+    SetScale(1.0f, 1.0f);
     Unknown3C = layer;
 }
 #endif
@@ -110,17 +110,17 @@ INCLUDE_ASM("movie/ps2/ps2videodriver", _$_25SSX_VD_PS2_SINGLE_BUFFERD);
 SSX_VD_PS2_SINGLE_BUFFERD::~SSX_VD_PS2_SINGLE_BUFFERD()
 {
     for (int i = 0; i < mNumTextures; i++) {
-        tUnknownVDTexture* texture = mTextures[i];
+        tUnknownVDTexture* texture = m_ppTex[i];
         if (texture) {
-            D_004A5B80->RemoveTexture(texture->mTextureId);
-            texture->mTextureId = -1;
+            D_004A5B80->RemoveTexture(texture->m_iTexID);
+            texture->m_iTexID = -1;
             D_00509430.Free(texture);
         }
     }
-    if (mTextures) {
-        delete[] mTextures;
+    if (m_ppTex) {
+        delete[] m_ppTex;
     }
-    mTextures = 0;
+    m_ppTex = 0;
     if (mFrame) {
         mDecoder->ReleaseFrame(mFrame);
         mFrame = 0;
@@ -135,13 +135,13 @@ INCLUDE_ASM("movie/ps2/ps2videodriver", func_002548D0__25SSX_VD_PS2_SINGLE_BUFFE
 // docs/problematic_functions.md).
 void SSX_VD_PS2_SINGLE_BUFFERD::func_002548D0()
 {
-    while (!mGraphicsMan->IsRenderReady()) {
+    while (!m_pGrMan->IsRenderReady()) {
     }
-    float screenWidth = mGraphicsMan->GetScreenWidth();
-    float screenHeight = mGraphicsMan->GetScreenHeight();
-    mGraphicsMan->SetViewportOrthographic(0.0f, 0.0f, screenWidth, screenHeight, 0.0f, 1.0f, false, false);
-    mGraphicsMan->SetView(t4Matrix::Identity);
-    mGraphicsMan->m_pCurrentDrawState->setDrawLayer(Unknown3C);
+    float screenWidth = m_pGrMan->GetScreenWidth();
+    float screenHeight = m_pGrMan->GetScreenHeight();
+    m_pGrMan->SetViewportOrthographic(0.0f, 0.0f, screenWidth, screenHeight, 0.0f, 1.0f, false, false);
+    m_pGrMan->SetView(t4Matrix::Identity);
+    m_pGrMan->m_pCurrentDrawState->setDrawLayer(Unknown3C);
 
     tUnknownMenuVertex vertices[4];
     for (int i = 0; i < 4; i++) {
@@ -170,7 +170,7 @@ void SSX_VD_PS2_SINGLE_BUFFERD::func_002548D0()
             float height = Unknown24[j] * Unknown50;
             float top = Unknown44 + 0.5f + offset;
             float bottom = top + height;
-            D_004A5B80->SetTexture(mTextures[tile]->mTextureId, 0);
+            D_004A5B80->SetTexture(m_ppTex[tile]->m_iTexID, 0);
             t4Vector position;
             position.x = left;
             position.y = top;
@@ -185,7 +185,7 @@ void SSX_VD_PS2_SINGLE_BUFFERD::func_002548D0()
             vertices[2].Position = position;
             position.x = right;
             vertices[3].Position = position;
-            mGraphicsMan->UnknownVirtual71(4, vertices, 0);
+            m_pGrMan->UnknownVirtual71(4, vertices, 0);
             tile++;
         }
         left += width;
@@ -194,10 +194,10 @@ void SSX_VD_PS2_SINGLE_BUFFERD::func_002548D0()
 }
 #endif
 
-INCLUDE_ASM("movie/ps2/ps2videodriver", func_00254C48__25SSX_VD_PS2_SINGLE_BUFFERDPQ24RCMP5FRAME);
+INCLUDE_ASM("movie/ps2/ps2videodriver", Draw__25SSX_VD_PS2_SINGLE_BUFFERDPQ24RCMP5FRAME);
 #ifdef SKIP_ASM
 // Takes the new frame and copies its pixels into the tiles' textures, a row of tiles at a time, then draws it.
-void SSX_VD_PS2_SINGLE_BUFFERD::func_00254C48(RCMP::FRAME* frame)
+void SSX_VD_PS2_SINGLE_BUFFERD::Draw(RCMP::FRAME* frame)
 {
     if (frame) {
         mFrame = frame;
@@ -216,8 +216,8 @@ void SSX_VD_PS2_SINGLE_BUFFERD::func_00254C48(RCMP::FRAME* frame)
     for (int row = 0; row < Unknown1C; row++) {
         int x = 0;
         for (int col = 0; col < Unknown20; col++) {
-            tUnknownVDTexture* texture = mTextures[index++];
-            D_004A5B80->SetNewTextureData(texture->mTextureId, data + ((x << 6) + stride * (row << 6)),
+            tUnknownVDTexture* texture = m_ppTex[index++];
+            D_004A5B80->SetNewTextureData(texture->m_iTexID, data + ((x << 6) + stride * (row << 6)),
                                           texture->Unknown4, texture->Unknown8, 0, 0, 0, 0, false);
             x += Unknown24[col];
         }
@@ -226,9 +226,9 @@ void SSX_VD_PS2_SINGLE_BUFFERD::func_00254C48(RCMP::FRAME* frame)
 }
 #endif
 
-INCLUDE_ASM("movie/ps2/ps2videodriver", func_00254DA0__25SSX_VD_PS2_SINGLE_BUFFERD);
+INCLUDE_ASM("movie/ps2/ps2videodriver", ReDraw__25SSX_VD_PS2_SINGLE_BUFFERD);
 #ifdef SKIP_ASM
-void SSX_VD_PS2_SINGLE_BUFFERD::func_00254DA0()
+void SSX_VD_PS2_SINGLE_BUFFERD::ReDraw()
 {
     func_002548D0();
 }
@@ -238,7 +238,7 @@ INCLUDE_ASM("movie/ps2/ps2videodriver", CompleteDraw__25SSX_VD_PS2_SINGLE_BUFFER
 #ifdef SKIP_ASM
 void SSX_VD_PS2_SINGLE_BUFFERD::CompleteDraw()
 {
-    while (!mGraphicsMan->IsRenderIdle()) {
+    while (!m_pGrMan->IsRenderIdle()) {
     }
     if (mFrame) {
         mDecoder->ReleaseFrame(mFrame);

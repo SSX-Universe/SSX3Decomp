@@ -814,6 +814,11 @@ slot loop retail indexes each field from the slot address (`i*6 + data`, then +2
 registers; this build hoists `data+2`/`data+4` out of the loop. Tried: unsigned short/int/unsigned int mask
 locals, for and do-while loops, the count in a local, a slot reference or pointer (85.99%), and four forms
 of the final mask (`~((1 << UberVar[1]) | 3)` is best). Best: a `slots` pointer local.
+July 17's copy (0x0014E9D0-ish, found with the retail-to-July map) reads `kGrabDB[i].numUbers` before clearing
+the two masks, then reloads both masks from memory inside the `numUbers != 0` block; this build forwards the
+zero stores instead. It also recomputes `i*6` per access with the stride in separate registers. Tried
+(2026-12-08): every access as `data->Slots[i]` with in-memory `|=` (79-82%), the final mask as two `&=` or
+one expression, stores and loads through different expressions (`ubers` local vs `data->Slots`, 83-86.6%).
 
 ## be/beintbagt: `func_0014FF90__C16cBEBAGTInterfaceiiPi` (79.00%) 2026-12-06: four more orders of the two reads and the store (45.00–75.50%).
 

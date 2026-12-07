@@ -24,11 +24,12 @@ struct tUnknownGrabAnimEntry {
     /* 0x06 */ unsigned short TweakAnim; // a tAIAnimID
     /* 0x08 */ unsigned short Unknown08;
     /* 0x0A */ unsigned short Unknown0A;
-    /* 0x0C */ unsigned short NumUberVars;
+    /* 0x0C */ unsigned short numUbers;
     /* 0x0E */ unsigned short Unknown0E;
     /* 0x10 */ tUnknownUberVar* UberVars;
 };
-extern tUnknownGrabAnimEntry D_0045AEB8[];
+// The grab table (name from a July 17 assert, "kGrabDB[i].numUbers < 8 * sizeof(ubers[i].canBuyMask)").
+extern tUnknownGrabAnimEntry kGrabDB[];
 
 // Back-end interface to the BAGT trick tables. Only the members decompiled so far are declared.
 class cBEBAGTInterface : public cBEInterface {

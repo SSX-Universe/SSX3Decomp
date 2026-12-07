@@ -82,7 +82,7 @@ INCLUDE_ASM("be/beintbagt", chooseUberVar__C16cBEBAGTInterfaceiib);
 #ifdef SKIP_ASM
 int cBEBAGTInterface::chooseUberVar(int rider, int grab, bool secondUber) const
 {
-    if (D_0045AEB8[grab].NumUberVars == 0)
+    if (kGrabDB[grab].numUbers == 0)
         return -1;
     int profile = cBELibrary::getProfileIndex(rider);
     int character = cBELibrary::getCharacterID(rider);
@@ -100,8 +100,8 @@ INCLUDE_ASM("be/beintbagt", func_0014FF90__C16cBEBAGTInterfaceiiPi);
 // 79.00%: retail computes the entry's address twice in other registers (docs/problematic_functions.md).
 tUnknownUberVar* cBEBAGTInterface::func_0014FF90(int rider, int grab, int* count) const
 {
-    tUnknownUberVar* vars = D_0045AEB8[grab].UberVars;
-    int num = D_0045AEB8[grab].NumUberVars;
+    tUnknownUberVar* vars = kGrabDB[grab].UberVars;
+    int num = kGrabDB[grab].numUbers;
     *count = num;
     return vars;
 }
@@ -131,7 +131,7 @@ INCLUDE_ASM("be/beintbagt", getGrabAnim__C16cBEBAGTInterfaceii);
 #ifdef SKIP_ASM
 tAIAnimID cBEBAGTInterface::getGrabAnim(int aiIndex, int grab) const
 {
-    return (tAIAnimID)D_0045AEB8[grab].Anim;
+    return (tAIAnimID)kGrabDB[grab].Anim;
 }
 #endif
 
@@ -139,7 +139,7 @@ INCLUDE_ASM("be/beintbagt", getGrabCycleAnim__C16cBEBAGTInterfaceii);
 #ifdef SKIP_ASM
 int cBEBAGTInterface::getGrabCycleAnim(int aiIndex, int grab) const
 {
-    return D_0045AEB8[grab].Unknown02;
+    return kGrabDB[grab].Unknown02;
 }
 #endif
 
@@ -147,7 +147,7 @@ INCLUDE_ASM("be/beintbagt", getGrabName__C16cBEBAGTInterfaceii);
 #ifdef SKIP_ASM
 int cBEBAGTInterface::getGrabName(int aiIndex, int grab) const
 {
-    return D_0045AEB8[grab].Unknown04;
+    return kGrabDB[grab].Unknown04;
 }
 #endif
 
@@ -155,7 +155,7 @@ INCLUDE_ASM("be/beintbagt", getTweakAnim__C16cBEBAGTInterfaceii);
 #ifdef SKIP_ASM
 tAIAnimID cBEBAGTInterface::getTweakAnim(int aiIndex, int grab) const
 {
-    return static_cast<tAIAnimID>(D_0045AEB8[grab].TweakAnim);
+    return static_cast<tAIAnimID>(kGrabDB[grab].TweakAnim);
 }
 #endif
 
@@ -163,7 +163,7 @@ INCLUDE_ASM("be/beintbagt", getTweakCycleAnim__C16cBEBAGTInterfaceii);
 #ifdef SKIP_ASM
 int cBEBAGTInterface::getTweakCycleAnim(int aiIndex, int grab) const
 {
-    return D_0045AEB8[grab].Unknown08;
+    return kGrabDB[grab].Unknown08;
 }
 #endif
 
@@ -171,7 +171,7 @@ INCLUDE_ASM("be/beintbagt", getTweakName__C16cBEBAGTInterfaceii);
 #ifdef SKIP_ASM
 int cBEBAGTInterface::getTweakName(int aiIndex, int grab) const
 {
-    return D_0045AEB8[grab].Unknown0A;
+    return kGrabDB[grab].Unknown0A;
 }
 #endif
 
@@ -202,7 +202,7 @@ tAIAnimID cBEBAGTInterface::getUberAnim(int rider, int grab, bool secondUber) co
         }
     }
     int variant = chooseUberVar(rider, grab, secondUber);
-    return variant >= 0 ? static_cast<tAIAnimID>(D_0045AEB8[grab].UberVars[variant].Anim) : static_cast<tAIAnimID>(0x1B6);
+    return variant >= 0 ? static_cast<tAIAnimID>(kGrabDB[grab].UberVars[variant].Anim) : static_cast<tAIAnimID>(0x1B6);
 }
 #endif
 
@@ -233,7 +233,7 @@ tAIAnimID cBEBAGTInterface::getUberCycleAnim(int rider, int grab, bool secondUbe
         }
     }
     int variant = chooseUberVar(rider, grab, secondUber);
-    return variant >= 0 ? static_cast<tAIAnimID>(D_0045AEB8[grab].UberVars[variant].CycleAnim) : static_cast<tAIAnimID>(0x1B6);
+    return variant >= 0 ? static_cast<tAIAnimID>(kGrabDB[grab].UberVars[variant].CycleAnim) : static_cast<tAIAnimID>(0x1B6);
 }
 #endif
 
@@ -264,7 +264,7 @@ eTrickNameGrab cBEBAGTInterface::getUberName(int rider, int grab, bool secondUbe
         }
     }
     int variant = chooseUberVar(rider, grab, secondUber);
-    return variant >= 0 ? static_cast<eTrickNameGrab>(D_0045AEB8[grab].UberVars[variant].Name) : static_cast<eTrickNameGrab>(0);
+    return variant >= 0 ? static_cast<eTrickNameGrab>(kGrabDB[grab].UberVars[variant].Name) : static_cast<eTrickNameGrab>(0);
 }
 #endif
 
@@ -438,10 +438,10 @@ void func_00150558(int character, tUnknownBAGTData* data)
     for (int i = 0; i < 15; i++) {
         slots[i].Unknown4 = 0;
         slots[i].Unknown2 = 0;
-        if (D_0045AEB8[i].NumUberVars != 0) {
+        if (kGrabDB[i].numUbers != 0) {
             int u2 = slots[i].Unknown2;
             int u4 = slots[i].Unknown4;
-            for (int j = 0; j < D_0045AEB8[i].NumUberVars; j++) {
+            for (int j = 0; j < kGrabDB[i].numUbers; j++) {
                 u2 |= 1 << j;
                 u4 |= 1 << j;
             }

@@ -8,7 +8,7 @@
 // One texture tile of the movie frame (the constructor allocates the pointer table under the tag
 // "VD::VD_TEXTURE_POINTER"; the record itself is unnamed). Size 0xC.
 struct tUnknownVDTexture {
-    /* 0x0 */ int mTextureId; // from cGraphicsMan::AddTexture; -1 once removed
+    /* 0x0 */ int m_iTexID; // from cGraphicsMan::AddTexture; -1 once removed
     /* 0x4 */ int Unknown4;   // 16, the texture's width
     /* 0x8 */ int Unknown8;   // the tile's width (an Unknown24 entry), the texture's height
 };
@@ -39,18 +39,18 @@ public:
     void operator delete[](void* ptr, void* place) {}
 
     virtual ~SSX_VD_PS2_SINGLE_BUFFERD();
-    virtual void func_002543F0(float x, float y, float z);
-    virtual void func_00254400(float x, float y);
-    virtual void func_00254C48(RCMP::FRAME* frame); // unnamed; takes the new frame
-    virtual void func_00254DA0();
+    virtual void SetPosition(float x, float y, float z);
+    virtual void SetScale(float x, float y);
+    virtual void Draw(RCMP::FRAME* frame); // PSP names for these four (SSX_VD_PSP_ONE_TEXTURE)
+    virtual void ReDraw();
     virtual void CompleteDraw();
 
     void func_002548D0(); // draws the frame
 
-    /* 0x08 */ cGraphicsMan* mGraphicsMan;
+    /* 0x08 */ cGraphicsMan* m_pGrMan;
     /* 0x0C */ RCMP::FRAME* mFrame; // released by CompleteDraw
     /* 0x10 */ SHAPE* Unknown10; // the current frame's image
-    /* 0x14 */ tUnknownVDTexture** mTextures;
+    /* 0x14 */ tUnknownVDTexture** m_ppTex;
     /* 0x18 */ int mNumTextures;
     /* 0x1C */ int Unknown1C; // rows of tiles
     /* 0x20 */ int Unknown20; // tiles per row

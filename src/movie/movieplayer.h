@@ -27,15 +27,15 @@ struct FRAME {
 };
 
 // The movie library's video driver (the July 17 prototype's name and vtable: slots 2-5 are pure, slot 6 is
-// CompleteDraw). The func_ names are those of the PS2 driver's overrides.
+// CompleteDraw). SetPosition, SetScale, Draw and ReDraw are the PSP driver's names.
 struct VIDEO_DRIVER {
     /* 0x0 */ DECODER* mDecoder;
     /* 0x4 */ // vtable pointer
     virtual ~VIDEO_DRIVER() {} // inline: SSX_VD_PS2_SINGLE_BUFFERD destructor inlines it
-    virtual void func_002543F0(float x, float y, float z) = 0;
-    virtual void func_00254400(float x, float y) = 0;
-    virtual void func_00254C48(FRAME* frame) = 0; // cMoviePlayer::asyncRender passes the new frame
-    virtual void func_00254DA0() = 0;
+    virtual void SetPosition(float x, float y, float z) = 0;
+    virtual void SetScale(float x, float y) = 0;
+    virtual void Draw(FRAME* frame) = 0; // cMoviePlayer::asyncRender passes the new frame
+    virtual void ReDraw() = 0;
     virtual void CompleteDraw();
 };
 }

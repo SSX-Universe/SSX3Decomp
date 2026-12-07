@@ -258,7 +258,7 @@ n- `0x00441138`, `0x00441188`: the string table paths (`const char*[]`) and thei
 - `D_004A3488`: 4, the bytes cScriptMemOp keeps in front of each block for its cScriptHeap pointer.
 - network/gamecomm: `D_004A3ED0` (int) makes `cGameComm::checkActive` set mCheating[0] = 1 and show the network error.
 - be/beintbagt: `getUberCycleAnim` and `getUberName` take their names from the PSP order after `getUberAnim`; each reads the same field of the variant as the PSP body (+2, +4). `chooseUberVar` matches the PSP body (-1 with no variants); the PS2 one drops a bool argument. The other new cBEBAGTInterface `func_` members have no PSP or July 17 counterpart (checked both).
-- be/beintbagt: `D_0045AEB8`, the grab table cBEBAGTInterface::getGrabAnim reads (0x14-byte entries, an unsigned short animation first); the PSP has two (one per stance), seven entries each.
+- be/beintbagt: `kGrabDB` (named), the grab table cBEBAGTInterface::getGrabAnim reads (0x14-byte entries, an unsigned short animation first); the PSP has two (one per stance), seven entries each.
 - be/beintreward: `D_004C3E98`, the cBERewardDB that cBERewardInterface::getDB returns.
 - be/belibrary: `D_00440F00`, ten tBEStatDB (all zero) that cBELibrary::loadData adds 5 to for each character's starting levels. No PSP name found.
 - be/beintreward: `D_0045B018` and `D_0045AFE8` (int[][4]), the per-location medal targets that cBERewardInterface::getChallengesMedalTarget and getCollectibleMedalTarget read (row = location, column = eBEMedalID).

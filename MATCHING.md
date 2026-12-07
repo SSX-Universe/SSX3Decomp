@@ -32953,10 +32953,10 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `func_00254350(int)` | Matching | 100.00% | 24 |
-| `SSX_VD_PS2_SINGLE_BUFFERD::func_002543F0(float, float, float)` | Matching | 100.00% | 16 |
+| `SSX_VD_PS2_SINGLE_BUFFERD::SetPosition(float, float, float)` | Matching | 100.00% | 16 |
 | `RCMP::VIDEO_DRIVER::CompleteDraw` | Matching | 100.00% | 8 |
 | `func_002557C0` | Matching | 100.00% | 32 |
-| `SSX_VD_PS2_SINGLE_BUFFERD::func_00254C48(RCMP::FRAME *)` | Matching | 99.99% | 344 |
+| `SSX_VD_PS2_SINGLE_BUFFERD::Draw(RCMP::FRAME *)` | Matching | 99.99% | 344 |
 | `SSX_VD_PS2_SINGLE_BUFFERD::~SSX_VD_PS2_SINGLE_BUFFERD(void)` | Matching | 98.13% | 280 |
 | `func_00254E60` | Matching | 97.73% | 2008 |
 | `SSX_VD_PS2_SINGLE_BUFFERD::func_002548D0` | Partial | 97.14% | 888 |
@@ -32964,8 +32964,8 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `SSX_VD_PS2_SINGLE_BUFFERD::CompleteDraw` | Matching | 95.83% | 96 |
 | `func_00254E20(const char*, ...)` | Matching | 93.75% | 64 |
 | `SSX_VD_PS2_SINGLE_BUFFERD::SSX_VD_PS2_SINGLE_BUFFERD(RCMP::DECODER *, RCMP::FRAME *, cGraphicsMan *, eGMDrawLayer)` | Partial | 92.06% | 936 |
-| `SSX_VD_PS2_SINGLE_BUFFERD::func_00254DA0` | Matching | 87.50% | 32 |
-| `SSX_VD_PS2_SINGLE_BUFFERD::func_00254400(float, float)` | Matching | 75.00% | 16 |
+| `SSX_VD_PS2_SINGLE_BUFFERD::ReDraw` | Matching | 87.50% | 32 |
+| `SSX_VD_PS2_SINGLE_BUFFERD::SetScale(float, float)` | Matching | 75.00% | 16 |
 | `RCMP::VIDEO_DRIVER::~VIDEO_DRIVER(void)` | Matching | 0.00% | 48 |
 | `SSX_VD_PS2_SINGLE_BUFFERD::operator new(unsigned int)` | Matching | 0.00% | 64 |
 | `SSX_VD_PS2_SINGLE_BUFFERD::operator new [](unsigned int)` | Matching | 0.00% | 64 |
