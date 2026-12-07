@@ -13,7 +13,7 @@ int SNDmastervol(int volume)
     for (i = 0; i < D_0050A8E8.Unknown17E; i++) {
         CHANPUB* chan = &D_0050A8E8.chan[i];
 
-        if (chan->Unknown69 == 1 && chan->handle >= 0) {
+        if (chan->status == 1 && chan->handle >= 0) {
             iSNDcalcvol(i);
             SNDPLATFORM_setvol(i);
         }

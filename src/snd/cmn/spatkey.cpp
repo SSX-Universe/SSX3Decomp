@@ -14,7 +14,7 @@ int iSNDpatchkey(int voice, int* key)
         (*key)++;
         while (*key < D_0050A8E8.Unknown17E) {
             chan = &D_0050A8E8.chan[*key];
-            if (chan->patchkey == patchkey && chan->Unknown69 == 1 && chan->handle >= 0) {
+            if (chan->patchkey == patchkey && chan->status == 1 && chan->handle >= 0) {
                 return 1;
             }
             (*key)++;

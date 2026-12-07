@@ -328,6 +328,14 @@ int SNDPLATFORM_packetplaycreate(int handle, void* mem);
 
 // The sound system's global state (PSP type and field names; the PS2's older layout from the asm, only the
 // fields decompiled code uses). The instance is D_0050A8E8 until its name is known.
+// A node of the list SNDSYSI_variabletimerservice walks (the PSP's is a CListDNode with the same two
+// links; the struct's name is unknown).
+struct tUnknownSndTimerClient {
+    /* 0x0 */ struct tUnknownSndTimerClient* pnext;
+    /* 0x4 */ struct tUnknownSndTimerClient* pprev;
+    /* 0x8 */ void (*func)(void* data);
+    /* 0xC */ void* data;
+};
 struct SNDGLOBALSTATE {
     /* 0x000 */ SNDSYSOPTS sso;     // PSP name; the options SNDSYS_setopts applied
     /* 0x0D4 */ SNDSYSSET prevset; // PSP name; a copy of sso.set, kept by SNDSYS_setopts
@@ -339,9 +347,13 @@ struct SNDGLOBALSTATE {
     /* 0x179 */ signed char numuserdataclients; // PSP name
     /* 0x17A */ char Unknown17A[0x4];
     /* 0x17E */ short Unknown17E; // the number of channels in chan
-    /* 0x180 */ int Unknown180; // SNDSYSI_init clears it
+    /* 0x180 */ volatile unsigned int audiotick; // PSP name; counts SNDSYSI_100hzserver runs
     /* 0x184 */ SNDSERVERCLIENT serverclient100hz[6];
-    /* 0x19C */ char Unknown19C[0x2C];
+    /* 0x19C */ char Unknown19C[0x18];
+    /* 0x1B4 */ struct tUnknownSndTimerClient* Unknown1B4; // list SNDSYSI_variabletimerservice calls
+    /* 0x1B8 */ char Unknown1B8[0x8];
+    /* 0x1C0 */ int Unknown1C0; // the list is called once each time this changes
+    /* 0x1C4 */ char Unknown1C4[0x4];
     /* 0x1C8 */ void (*userdataclient[4])(struct SNDUSERDATACBINFO* info); // PSP name; 4 entries in the PSP build
     /* 0x1D8 */ char Unknown1D8[0xC];
     /* 0x1E4 */ int (*bankremove)(int handle); // PSP name; SNDbankadd installs SNDbankremove here
@@ -352,7 +364,8 @@ struct SNDGLOBALSTATE {
     /* 0x1F8 */ char Unknown1F8[0xE8];
     /* 0x2E0 */ unsigned short srcchancfg3d[6][6]; // PSP name; speaker azimuths by channel count (SNDSYSI_init)
     /* 0x328 */ char Unknown328[0x8];
-    /* 0x330 */ int Unknown330; // SNDSYSI_init clears it
+    /* 0x330 */ volatile unsigned int servertick;  // PSP name; counts SNDSYSI_timerservice calls
+    /* 0x334 */ volatile short currenttimerhz;     // PSP name; the rate servertick counts at
 };
 extern SNDGLOBALSTATE D_0050A8E8;
 
@@ -379,6 +392,12 @@ extern tUnknownSndPlatformState D_0050AD00;
 
 // One channel (PSP type name; the PS2 entry is 0x8C bytes). Only the members used by decompiled code are
 // declared.
+// One step of a volume envelope (PSP type and field names).
+struct ENVELOPE {
+    /* 0x0 */ int duration; // 100 Hz ticks; negative holds for ever
+    /* 0x4 */ int targetvol;
+};
+
 struct CHANPUB {
     /* 0x00 */ int handle; // PSP name; negative when the channel is free
     /* 0x04 */ short voices[6];            // PSP name
@@ -396,17 +415,27 @@ struct CHANPUB {
     /* 0x30 */ int fadePer100Hz;              // PSP name (a float there; 16.16 fixed point on the PS2)
     /* 0x34 */ int fadeTargetVol;             // PSP name (a float there); SNDautovol stores volume << 16
     /* 0x38 */ int programmedVol;             // PSP name (a float there); SNDvol stores volume << 16
-    /* 0x3C */ char Unknown3C[0x10];
+    /* 0x3C */ int envpertick;                // PSP names (0x3C to 0x47); added to envvol at 100 Hz
+    /* 0x40 */ int envvol;                    // 16.16 fixed point
+    /* 0x44 */ int envduration;               // 100 Hz ticks left in the current envelope step
+    /* 0x48 */ char Unknown48[0x4];
     /* 0x4C */ unsigned short builtinazimuth; // PSP name; SND3dpos adds the azimuth to it
-    /* 0x4E */ char Unknown4E[0x14];
+    /* 0x4E */ char Unknown4E[0xE];
+    /* 0x5C */ signed char numenvelopes;      // PSP name
+    /* 0x5D */ signed char curenvelope;       // PSP name
+    /* 0x5E */ char Unknown5E[0x4];
     /* 0x62 */ short Unknown62;               // SNDvol calls SNDPLATFORM_setfxlevel on voices[0] when this is above 0
     /* 0x64 */ signed char pitchbend;          // PSP name; from 0x64 on, each PSP offset is 4 more
-    /* 0x65 */ char Unknown65[0x3];
+    /* 0x65 */ unsigned char vollfolength;    // PSP name
+    /* 0x66 */ unsigned char pitchlfolength;  // PSP name
+    /* 0x67 */ unsigned char curvollfoentry;  // PSP name
     /* 0x68 */ unsigned char curpitchlfoentry;  // PSP name
-    /* 0x69 */ signed char Unknown69; // SNDmastervol updates the channels where this is 1
-    /* 0x6A */ char Unknown6A[0xA];
+    /* 0x69 */ signed char status;            // PSP name; 1 while the channel plays
+    /* 0x6A */ char Unknown6A[0x2];
+    /* 0x6C */ struct ENVELOPE* paenvelope;   // PSP name
+    /* 0x70 */ char Unknown70[0x4];
     /* 0x74 */ signed char* pbendtable;         // PSP name (a SCALINGTABLE* there)
-    /* 0x78 */ char Unknown78[0x4];
+    /* 0x78 */ signed char* pvollfo;           // PSP name (a SCALINGTABLE* there)
     /* 0x7C */ signed char* ppitchlfo;          // PSP name (a SCALINGTABLE* there)
     /* 0x80 */ short pitchlfodepth;             // PSP name
     /* 0x82 */ short bendrange;                 // PSP name
@@ -519,6 +548,10 @@ void SNDI_mutexalloc(void);
 int SNDPLATFORM_init(void); // negative on failure
 void SNDPLATFORM_restore(void);
 void SNDI_mutexfree(void);
+void iSNDserve(void);
+void SNDSYSI_100hzserver(void);
+void SNDSYSI_timerservice(int hz);
+void SNDSYSI_variabletimerservice(void);
 void SNDI_precalcaztospkrvol(void);
 void SNDVOICEI_free(int voice); // SNDPLATFORM_stop calls it for each voice it stops
 
