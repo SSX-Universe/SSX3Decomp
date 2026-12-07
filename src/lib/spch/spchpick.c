@@ -122,6 +122,137 @@ end:
 #endif
 
 INCLUDE_ASM("lib/spch/spchpick", iSPCH_ChooseSamples);
+#ifdef SKIP_ASM
+
+int iSPCHBank_GetSampleTimeInQueue(VOXBANKHDR* s, int sample);
+
+/* The next five are inlined copies of functions whose out-of-line copies are at the end of the file
+   (Unk_postMatchParm and Unk_postMatchParm2 are both iSPCH_PostMatchParmValue; the loop copy needs the
+   rounded word offset to get retail's mask register). */
+static __inline__ int Unk_hasMatchParmToPost(VoxPhrase* pat) {
+    int i = 0;
+    int result = 0;
+    int n = pat->count;
+
+    for (; i < n; i++) {
+        if (pat->ids[i] == 0xFE) {
+            result = 1;
+            break;
+        }
+    }
+    return result;
+}
+
+static __inline__ int Unk_bankHasValidSamples(VoxPhrase* pat, VOXBANKHDR* s, int* masks) {
+    int n = s->flags & 0xF;
+    int result = 1;
+    int i = 0;
+    unsigned int* words = (unsigned int*)((unsigned char*)s + ((s->width * (n + 2) + 15) & 0x3FFC));
+
+    for (; i < n; i++) {
+        int id = pat->ids[i];
+        if (id == 0 || id == 0xFF) {
+            continue;
+        }
+        if (id != 0xFE) {
+            if (!(words[i] & masks[id])) {
+                result = 0;
+                goto end;
+            }
+        }
+    }
+end:
+    return result;
+}
+
+static __inline__ int Unk_addToValidPicks(SentencePickInfo* q, int value) {
+    int result = 0;
+
+    if (q->used < 200) {
+        result = 1;
+        q->buf[q->used] = value;
+        q->used++;
+    }
+    return result;
+}
+
+static __inline__ void Unk_postMatchParm(VoxSentence* r, VoxPhrase* pat, unsigned char* bits) {
+    int i = 0;
+    unsigned int* words =
+        (unsigned int*)((unsigned char*)r + ((((r->b4 >> 2) + 3) & 0xFFFFFFFC) + 8) + ((r->b6 * 4 + 3) & 0xFFFFFFFC));
+    int n = pat->count;
+
+    for (; i < n; i++) {
+        if (pat->ids[i] == 0xFE) {
+            unsigned int c = pat->idx[i];
+            if (c & 0x80) {
+                words[c & 0x7F] |= 1 << bits[i];
+            }
+        }
+    }
+}
+
+static __inline__ void Unk_postMatchParm2(VoxSentence* r, VoxPhrase* pat, unsigned char* bits) {
+    int i = 0;
+    unsigned int* words =
+        RECORD_WORDS(r);
+    int n = pat->count;
+
+    for (; i < n; i++) {
+        if (pat->ids[i] == 0xFE) {
+            unsigned int c = pat->idx[i];
+            if (c & 0x80) {
+                words[c & 0x7F] |= 1 << bits[i];
+            }
+        }
+    }
+}
+
+int iSPCH_ChooseSamples(SentencePickInfo* q, VoxSentence* r, PhrasePickInfo* e, VoxPhrase* pat, int* data) {
+    int count = 0;
+    int width;
+    int bestTime = 0;
+    int best = -1;
+    int stride;
+    int hasPost = Unk_hasMatchParmToPost(pat);
+    VOXBANKHDR* s = D_004A4824[e->id];
+
+    width = s->width;
+    if (Unk_bankHasValidSamples(pat, s, data)) {
+        unsigned char* rows = s->rows;
+        unsigned char* p = rows + 2;
+        int i;
+
+        stride = (s->flags & 0xF) + 2;
+        for (i = 0; i < width; i++) {
+            if (iSPCH_MatchSample(r, pat, data, p) && iSPCH_SampleExists(e, s, i)) {
+                int time = iSPCHBank_GetSampleTimeInQueue(s, i);
+
+                if (time > 0) {
+                    if (time > bestTime) {
+                        bestTime = time;
+                        best = i;
+                    }
+                } else {
+                    count += Unk_addToValidPicks(q, i);
+                    if (hasPost) {
+                        Unk_postMatchParm(r, pat, p);
+                    }
+                }
+            }
+            p += stride;
+        }
+        if (count == 0 && best != -1) {
+            count = Unk_addToValidPicks(q, best);
+            if (hasPost) {
+                p = rows + best * stride + 2;
+                Unk_postMatchParm2(r, pat, p);
+            }
+        }
+    }
+    return count;
+}
+#endif
 
 INCLUDE_ASM("lib/spch/spchpick", iSPCH_OrderSentences);
 #ifdef SKIP_ASM
