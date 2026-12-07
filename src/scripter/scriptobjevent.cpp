@@ -7,6 +7,7 @@
 #include "sound/bankmonitor.h"
 #include "sound/speechsys.h"
 #include "scripter/scriptentity.h"
+#include "scripter/scsndmgr.h"
 #include "wscript/wscriptman.h"
 #include "visualfx/renderstateman.h"
 
@@ -113,5 +114,12 @@ bool cScriptObjEvent::IsMatchingEntity(cScriptPlayerEntity* entity, int type)
 
 INCLUDE_ASM("scripter/scriptobjevent", OnInSeqKeyEvent__15cScriptObjEventP19cScriptPlayerEntityifi);
 
-INCLUDE_ASM("scripter/scriptobjevent", func_00281000);
+INCLUDE_ASM("scripter/scriptobjevent", ScriptSoundIDToGameSoundInfo__15cScriptObjEventiRiT2);
+#ifdef SKIP_ASM
+void cScriptObjEvent::ScriptSoundIDToGameSoundInfo(int scriptSound, int& sound, int& bankNum)
+{
+    bankNum = mpSoundBankInfo->bankNum;
+    sound = scriptSound;
+}
+#endif
 
