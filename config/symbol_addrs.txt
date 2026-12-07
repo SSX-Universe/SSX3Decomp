@@ -1268,6 +1268,7 @@ _$_11cBERewardDB = 0x0015A7D0; //type:func
 initRewards__11cBERewardDBPc = 0x0015A818; //type:func
 init__11cBERewardDBb = 0x0015AD58; //type:func
 purge__11cBERewardDB = 0x0015AE00; //type:func
+getRewardName__C11cBERewardDBii = 0x0015AF40; //type:func
 submit__18cBERewardInterface = 0x0015BB00; //type:func
 discard__18cBERewardInterface = 0x0015BB08; //type:func
 writeToReplayFrame__12cBEInterfaceP15cReplayFramePtr = 0x0015BB10; //type:func
