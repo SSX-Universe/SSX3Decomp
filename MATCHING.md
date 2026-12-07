@@ -11,12 +11,12 @@ Snapshot as of 2026-12-08.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 11,260 | 74.54% |
-| Partial | 380 | 2.52% |
-| Not started | 3,466 | 22.94% |
+| Matching | 11,261 | 74.55% |
+| Partial | 381 | 2.52% |
+| Not started | 3,464 | 22.93% |
 | **Total** | **15,106** | |
 
-Code matched: 2,083,424 of 3,333,344 bytes (62.50%).
+Code matched: 2,083,584 of 3,333,344 bytes (62.51%).
 
 ## Per-file summary
 
@@ -270,6 +270,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `camera/trigger/cameratriggervolumes` | 8 | 2 | 0 | 10 |
 | `checksum/checksumcrc32` | 10 | 0 | 0 | 10 |
 | `dirtysock/protoaries-e` | 10 | 0 | 0 | 10 |
+| `dirtysock/rpc-e` | 7 | 3 | 5 | 15 |
 | `object/animcombo` | 9 | 1 | 0 | 10 |
 | `object/animobject` | 10 | 0 | 0 | 10 |
 | `realcore/file/cmn/syncfile` | 10 | 0 | 0 | 10 |
@@ -301,7 +302,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ai/player` | 8 | 0 | 2 | 10 |
 | `be/beintcharacter` | 8 | 0 | 0 | 8 |
 | `crypt/cryptxor` | 8 | 0 | 0 | 8 |
-| `dirtysock/rpc-e` | 6 | 2 | 7 | 15 |
 | `fe/festatecharselect` | 8 | 0 | 0 | 8 |
 | `fe/festateriderbio` | 8 | 0 | 0 | 8 |
 | `input/padcache` | 8 | 0 | 0 | 8 |
@@ -29298,16 +29298,18 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `dirtysock/rpc-e`
 
-6 matching, 2 partial, 7 not started (15 total)
+7 matching, 3 partial, 5 not started (15 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `_RpcAlarm` | Matching | 100.00% | 176 |
 | `RpcSync` | Matching | 100.00% | 128 |
+| `RpcPeek` | Matching | 100.00% | 160 |
 | `RpcStopEE` | Matching | 99.97% | 120 |
 | `_RpcThread` | Matching | 99.83% | 48 |
 | `RpcCall` | Partial | 99.50% | 48 |
 | `RpcAliveEE` | Matching | 99.50% | 8 |
+| `RpcDone` | Partial | 99.19% | 496 |
 | `RpcBind` | Partial | 91.60% | 208 |
 | `RpcBuffer` | Matching | 87.50% | 32 |
 

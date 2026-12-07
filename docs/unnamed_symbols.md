@@ -917,3 +917,4 @@ No symbol table has names for these (config/symbol_addrs.txt, the PSP map and Ju
 - dirtysock/cryptmd5: `D_004A4B98` (gp+0x1AA8), pointer to the hex digit string CryptMD5Final writes with.
 - dirtysock/protoname-e: `D_0051F000`, `D_0051F010`, `D_0051F020`, the RpcCallT bindings of _SocketLookupDone, _SocketLookupFree and _SocketLookup (probably function statics).
 - dirtysock/protoping-e: `D_0051EEE8`, ProtoPingResponse's RpcCallT binding.
+- dirtysock/rpc-e: `D_004A5B00` (gp+0x2A10), volatile, set while RpcDone waits on the queue semaphore.
