@@ -4056,7 +4056,7 @@ segments:
       - [0x2bd000, cpp, snd/cmn/satospkr]
       - [0x2bd570, c, snd/cmn/spantoaz]
       - [0x2bd588, cpp, snd/cmn/srandom]
-      - [0x2bd6b8, c, _UnknownLib/func_003BC6B8]  # needs to be sorted
+      - [0x2bd6b8, cpp, _UnknownLib/func_003BC6B8]  # needs to be sorted
       - [0x2bd770, cpp, snd/cmn/SNDI_sin]
       - [0x2bd840, cpp, snd/cmn/SNDI_cos]
       - [0x2bd910, c, snd/cmn/sexithndl]
