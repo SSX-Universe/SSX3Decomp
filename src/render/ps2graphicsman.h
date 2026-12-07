@@ -141,6 +141,12 @@ public:
     virtual void PushViewport();
     virtual void PopViewport();
     virtual void RotateView(float angle, const t4Vector& axis);
+    virtual bool GetDTV() const;
+    virtual bool IsRenderReady();
+    virtual bool IsRenderIdle();
+    virtual cIrradiance& GetIrradiance();
+    // The draw state last sent to the GS (cGraphicsMan::ActiveDrawState in the PSP build).
+    const sDrawState* ActiveDrawState() const;
     virtual void SetViewportWindow(float x, float y, float w, float h, bool flag);
     virtual void SetViewportZBias(float bias, const t4Vector& pos); // slot 27 (PSP name and signature)
     virtual int ClipBoundBox(const t4Vector& min, const t4Vector& max, const t4Matrix& transform); // slot 93
@@ -264,7 +270,7 @@ public:
     void SetShadowCharMatrices(const t4Matrix& matrix, const t4Vector& v1, const t4Vector& v2); // slot 101
     void func_0037D668(unsigned long*& packet, int fbMask, int which); // a FRAME_1/FRAME_2 packet
     int func_0037BC40(int width, int height, int psm1, int psm2, int zpsm); // GS memory for the buffers, in blocks
-    int func_003826E0();
+    bool func_003826E0();
     bool func_00382730();
     void func_00382740();
     void func_00382760();
@@ -326,7 +332,8 @@ public:
     /* 0x5A38 */ char Unknown5A38[0x4];
     /* 0x5A3C */ unsigned int Unknown5A3C; // the frame buffer's PSM (FRAME register)
     /* 0x5A40 */ int Unknown5A40; // a GS z buffer format (0x31 is PSMZ24)
-    /* 0x5A44 */ char Unknown5A44[0xC];
+    /* 0x5A44 */ char Unknown5A44[0x8];
+    /* 0x5A4C */ bool mDTV; // GetDTV returns it
     /* 0x5A50 */ unsigned int Unknown5A50; // the frame buffer's width in 64-pixel units (FRAME register)
     /* 0x5A54 */ char Unknown5A54[0x20];
     /* 0x5A74 */ int Unknown5A74; // getCurrentFrameCount returns it
@@ -357,7 +364,8 @@ public:
     /* 0x6B80 */ t4Vector Unknown6B80;
     /* 0x6B90 */ int Unknown6B90; // PopViewport clears it
     /* 0x6B94 */ tTVDisplayFormat mTVDisplayFormat;
-    /* 0x6BA8 */ char Unknown6BA8[0xBC];
+    /* 0x6BA8 */ char Unknown6BA8[0x8];
+    /* 0x6BB0 */ char mIrradiance[0xB4]; // the cIrradiance GetIrradiance returns (size not checked)
     // Per-view copies of the effect statics (func_0036ABA0, func_00390458, func_0036C740).
     /* 0x6C64 */ struct tUnknownDepthFogState {
         float NearPlane;

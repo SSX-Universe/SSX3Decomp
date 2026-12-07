@@ -1461,7 +1461,7 @@ void cPS2GraphicsMan::func_00382688()
 
 INCLUDE_ASM("render/ps2graphicsman", func_003826E0__15cPS2GraphicsMan);
 #ifdef SKIP_ASM
-int cPS2GraphicsMan::func_003826E0()
+bool cPS2GraphicsMan::func_003826E0()
 {
     // volatile is a matching device (retail reads the entry again for each test); interrupt handlers change it.
     volatile int* state = Unknown5A90;

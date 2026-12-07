@@ -1,5 +1,6 @@
 #ifndef NETWORK_COMMCHANNEL_H
 #define NETWORK_COMMCHANNEL_H
+#pragma interface
 
 #include "common.h"
 
@@ -14,14 +15,15 @@ public:
     virtual void disconnect();
     virtual void update();
     virtual bool isConnected() const;
-    virtual float getLatency();
+    virtual float getLatency() const;
     virtual int getChannelType() const;
     virtual int readPacket(void* data, int size);
     virtual int writePacket(const void* data, int size);
     void channelOpen();
     void channelClose();
+    bool isChannelOpen() const { return mChannelOpen; } // PSP names and order
+    void setError() { mError = true; }
     bool getError() const { return mError; }
-    bool isChannelOpen() const { return mChannelOpen; }
 
     /* 0x0 */ bool mChannelOpen;
     /* 0x4 */ bool mError;

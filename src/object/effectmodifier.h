@@ -38,6 +38,7 @@ public:
     cEffectModifier(tInstanceRecord* instance);
     cEffectModifier(cBxReplayFrame* data);
     ~cEffectModifier();
+    int getType();
     virtual void update();
     virtual void render();
     virtual void signal(int signal, float value);

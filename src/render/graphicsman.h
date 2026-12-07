@@ -75,6 +75,7 @@ enum eGMDrawLayer {
     GM_DRAWLAYER_MAX = 38,
 };
 
+class cIrradiance;
 class cFont;
 struct tARGB;
 struct tSnowBoxData;
@@ -260,7 +261,7 @@ public:
     virtual void UnknownVirtual06();
     virtual void UnknownVirtual07();
     virtual void SetDTV(bool dtv); // slot 8 (PSP name)
-    virtual bool GetDTV(); // slot 9 (PSP name and order)
+    virtual bool GetDTV() const; // slot 9 (PSP name and order)
     virtual unsigned int GetScreenWidth();  // slot 10 (PSP name)
     virtual unsigned int GetScreenHeight(); // slot 11 (PSP name)
     virtual void SetScreenOffset(int x, int y); // slot 12 (retail vtable entry and PSP name)
@@ -337,8 +338,8 @@ public:
                                       float value, int textureId);
     virtual void UnknownVirtual68();
     // slot 69: PSP name, placed by its use (cFERider::render passes a lighting set).
-    virtual void SetIrradiance(const class cIrradiance& irradiance, int unknown);
-    virtual void GetIrradiance();
+    virtual void SetIrradiance(const cIrradiance& irradiance, int unknown);
+    virtual cIrradiance& GetIrradiance();
     // slot 71: draws a list of the menu system's vertices as a strip (name unknown).
     virtual void UnknownVirtual71(int numVertices, const struct tUnknownMenuVertex* vertices, int unknown);
     // slot 72 (PSP name and signature): the PSP cUIVector::render2D calls cGraphicsMan::RenderIndexedTriList(int, int,

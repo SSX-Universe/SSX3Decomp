@@ -385,6 +385,7 @@ public:
     ~cPS2ChunkResolve();
     virtual void init(nash::Nash* nash);
     virtual char* resolve(eBxStreamDataType type, tResourceID id, char* data);
+    virtual bool resolveMeshContext(tMeshContextRecord* context, tModelRecord* model);
     virtual bool resolveModel(tModelRecord* model);
     bool func_003ABF20(tModelRecord* model); // relocates the model's offset at +0x24
     void purge();
