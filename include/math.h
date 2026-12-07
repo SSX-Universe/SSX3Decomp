@@ -9,6 +9,7 @@ extern "C" {
 
 float expf(float x);
 float logf(float x);
+double log(double x);
 float sqrtf(float x);
 float fabsf(float x);
 float fmodf(float x, float y);

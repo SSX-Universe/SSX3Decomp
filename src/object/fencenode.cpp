@@ -161,6 +161,37 @@ void cFenceNode::update()
 #endif
 
 INCLUDE_ASM("object/fencenode", updateGrid__10cFenceNode);
+#ifdef SKIP_ASM
+extern float D_0044AFD0[8];
+
+// Bends the grid into a half sine wave across its eight columns, scaled by the force and the fence's flexibility.
+// A type 1 fence moves both rows; any other moves only the first (the second stays fixed).
+void cFenceNode::updateGrid()
+{
+    if (GridMesh) {
+        t4Vector amplitude(200.0f, 0.0f, 0.0f, 0.0f);
+        amplitude *= Force * FenceData.Flexibility;
+        t4Vector offsets[8];
+        t4Vector* offset = offsets;
+        for (int i = 0; i < 8; i++) {
+            *offset++ = amplitude * D_0044AFD0[i];
+        }
+        t3Vector verts[16];
+        if (FenceData.Type == 1) {
+            for (int i = 0; i < 8; i++) {
+                verts[i] = Verts[i] + reinterpret_cast<const t3Vector&>(offsets[i]);
+                verts[i + 8] = Verts[i + 8] + reinterpret_cast<const t3Vector&>(offsets[i]);
+            }
+        } else {
+            for (int i = 0; i < 8; i++) {
+                verts[i] = Verts[i] + reinterpret_cast<const t3Vector&>(offsets[i]);
+                verts[i + 8] = Verts[i + 8];
+            }
+        }
+        GridMesh->Update(verts);
+    }
+}
+#endif
 
 INCLUDE_ASM("object/fencenode", setupFence__10cFenceNode);
 #ifdef SKIP_ASM

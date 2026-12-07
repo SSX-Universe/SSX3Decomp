@@ -6,6 +6,9 @@
 #include "render/mdfblendedmatrix.h"
 #include "world/chunkresolve.h"
 #include "eamath.h"
+#include "math.h"
+#include "shape.h"
+#include "refpack.h"
 #include "vu0micro.h"
 #include "realmem.h"
 #include "bx/memman.h"
@@ -13,6 +16,9 @@
 #include "render/bxps2tex.h"
 #include "render/ps2defermanager.h"
 #include "visualfx/transitionman.h"
+#include "render/rendertoggles.h"
+#include "render/ps2scratchpad.h"
+#include "render/particle.h"
 
 #ifdef SKIP_ASM
 void func_00369FF0();
@@ -677,6 +683,57 @@ void cPS2GraphicsMan::SetTextureMemType(int memType)
 #endif
 
 INCLUDE_ASM("render/ps2graphicsman", AddTexture__15cPS2GraphicsManPC5SHAPEPCc14eGMTexLockTypebi);
+#ifdef SKIP_ASM
+// 98.59%: the LOD clamp's minimum (registers only). See docs/problematic_functions.md.
+// Makes a texture from a shape: 4 and 8 bit shapes take their palette from the attached palette shape. A shape
+// with mipmaps and a mip distance set gets its LOD K from that distance.
+int cPS2GraphicsMan::AddTexture(const SHAPE* shape, const char* name, eGMTexLockType lockType, bool flag, int index)
+{
+    int texelFormat = 0;
+    int clutFormat = 0;
+    const char* clut = 0;
+    switch (static_cast<unsigned int>(*reinterpret_cast<const unsigned char*>(shape))) {
+    case 1: {
+        int next = shape->Unknown00 >> 8;
+        const SHAPE* palette = next ? reinterpret_cast<const SHAPE*>(reinterpret_cast<const char*>(shape) + next) : 0;
+        texelFormat = (shape->Unknown0C & 0x2000) ? 0xC : 0xB;
+        clutFormat = 1;
+        if (palette->Unknown0C & 0x1000) {
+            clut = reinterpret_cast<const char*>(palette) + *reinterpret_cast<const int*>(palette + 1);
+        } else {
+            clut = reinterpret_cast<const char*>(palette + 1);
+        }
+        break;
+    }
+    case 2: {
+        int next = shape->Unknown00 >> 8;
+        const SHAPE* palette = next ? reinterpret_cast<const SHAPE*>(reinterpret_cast<const char*>(shape) + next) : 0;
+        texelFormat = (shape->Unknown0C & 0x2000) ? 0xA : 0x9;
+        clutFormat = 1;
+        if (palette->Unknown0C & 0x1000) {
+            clut = reinterpret_cast<const char*>(palette) + *reinterpret_cast<const int*>(palette + 1);
+        } else {
+            clut = reinterpret_cast<const char*>(palette + 1);
+        }
+        break;
+    }
+    case 3:
+        texelFormat = 2;
+        break;
+    case 5:
+        texelFormat = 0;
+        break;
+    }
+    int id = AddTexture(static_cast<const char*>(INLINESHAPE_data(shape)), name, shape->width, shape->height,
+                        shape->Unknown0C >> 28, texelFormat, clutFormat, clut, lockType, flag, index);
+    if ((shape->Unknown0C & 0xF0000000) && *reinterpret_cast<const short*>(shape->Unknown08) != 0) {
+        float distance = *reinterpret_cast<const short*>(shape->Unknown08) * (1.0f / 16384.0f);
+        int k = static_cast<int>(-(log(240.0f / distance) * 1.4426950408889634) * 16.0);
+        func_0037D090(id, 5, 1, 0, bracket(-0x7FF, k, -0x87));
+    }
+    return id;
+}
+#endif
 
 INCLUDE_ASM("render/ps2graphicsman", AddTexture__15cPS2GraphicsManPCcT1UiUiUiiiT114eGMTexLockTypebi);
 #ifdef SKIP_ASM
@@ -747,6 +804,72 @@ void cPS2GraphicsMan::func_0037D090(int textureId, int mmin, int mmag, int l, in
 #endif
 
 INCLUDE_ASM("render/ps2graphicsman", SetNewTextureData__15cPS2GraphicsManiPC5SHAPEb);
+#ifdef SKIP_ASM
+// Replaces a texture's pixels with a shape's, as AddTexture makes them. A refpacked shape is unpacked into a
+// temporary copy first.
+void cPS2GraphicsMan::SetNewTextureData(int textureId, const SHAPE* shape, bool copy)
+{
+    int texelFormat = 0;
+    const char* clut = 0;
+    int clutFormat = 0;
+    switch (static_cast<unsigned int>(*reinterpret_cast<const unsigned char*>(shape))) {
+    case 1: {
+        int next = shape->Unknown00 >> 8;
+        const SHAPE* palette = next ? reinterpret_cast<const SHAPE*>(reinterpret_cast<const char*>(shape) + next) : 0;
+        texelFormat = (shape->Unknown0C & 0x2000) ? 0xC : 0xB;
+        clutFormat = 1;
+        if (palette->Unknown0C & 0x1000) {
+            clut = reinterpret_cast<const char*>(palette) + *reinterpret_cast<const int*>(palette + 1);
+        } else {
+            clut = reinterpret_cast<const char*>(palette + 1);
+        }
+        break;
+    }
+    case 2: {
+        int next = shape->Unknown00 >> 8;
+        const SHAPE* palette = next ? reinterpret_cast<const SHAPE*>(reinterpret_cast<const char*>(shape) + next) : 0;
+        texelFormat = (shape->Unknown0C & 0x2000) ? 0xA : 0x9;
+        clutFormat = 1;
+        if (palette->Unknown0C & 0x1000) {
+            clut = reinterpret_cast<const char*>(palette) + *reinterpret_cast<const int*>(palette + 1);
+        } else {
+            clut = reinterpret_cast<const char*>(palette + 1);
+        }
+        break;
+    }
+    case 3:
+        texelFormat = 2;
+        break;
+    case 5:
+        texelFormat = 0;
+        break;
+    }
+    bool unpacked = false;
+    SHAPE* buffer = 0;
+    const unsigned char* packed = reinterpret_cast<const unsigned char*>(shape + 1);
+    const char* data;
+    if (packed[0] == 0x10 && packed[1] == 0xFB) {
+        int size = (packed[2] << 16) | (packed[3] << 8) | packed[4];
+        unpacked = true;
+        buffer = reinterpret_cast<SHAPE*>(new ("unpack", 0x80000100, 0) char[size + 0x10]);
+        MEM_move(buffer, shape, 0x10);
+        unpack(packed, buffer + 1);
+        *reinterpret_cast<unsigned char*>(buffer) &= 0x7F;
+        if (buffer->Unknown0C & 0x1000) {
+            data = reinterpret_cast<const char*>(buffer) + *reinterpret_cast<const int*>(buffer + 1);
+        } else {
+            data = reinterpret_cast<const char*>(buffer + 1);
+        }
+    } else {
+        data = static_cast<const char*>(INLINESHAPE_data(shape));
+    }
+    SetNewTextureData(textureId, data, shape->width, shape->height, shape->Unknown0C >> 28, texelFormat, clutFormat,
+                      clut, copy);
+    if (unpacked) {
+        MEM_free(buffer);
+    }
+}
+#endif
 
 INCLUDE_ASM("render/ps2graphicsman", SetNewTextureData__15cPS2GraphicsManiPCcUiUiUiiiT2b);
 #ifdef SKIP_ASM
@@ -1148,8 +1271,85 @@ void cPS2GraphicsMan::func_0037E120(const t4Matrix& matrix, const t4Vector* rows
 INCLUDE_ASM("render/ps2graphicsman", RenderModel__15cPS2GraphicsManPC15tInstanceRecordPC20tMaterialBlockRecordRC8t4MatrixfPC8t4MatrixT5i);
 
 INCLUDE_ASM("render/ps2graphicsman", GetMeshQuad__15cPS2GraphicsManPC15tInstanceRecordiP8t3VectorP8t2VectorP5tARGB);
+#ifdef SKIP_ASM
+// Unpacks the four corners of a mesh's first context: positions (shorts scaled by the model's vertex scale), UVs
+// (4.12 fixed point) and the instance's 5-5-5-1 vertex colours.
+void cPS2GraphicsMan::GetMeshQuad(const tInstanceRecord* instance, int mesh, t3Vector* pos, t2Vector* uv,
+                                  tARGB* rgb)
+{
+    tModelRecord* model = instance->m_pModel;
+    tMeshHeirarchyRecord* heirarchy = reinterpret_cast<tMeshHeirarchyRecord*>(model->m_MeshHeirarchy);
+    int packet = heirarchy[mesh].m_Mesh.m_pMesh->m_pContexts[0].m_pContext->m_iPacketData;
+    char* data = *reinterpret_cast<char**>(packet + model->m_iPacketData + 4);
+    unsigned short* colours =
+        reinterpret_cast<unsigned short*>(*reinterpret_cast<char**>(packet + instance->m_iPacketData + 0x14) + 0x10);
+    short* uvs = reinterpret_cast<short*>(data + 0x80);
+    short* verts = reinterpret_cast<short*>(data + 0xA0);
+    t3Vector scale = t3Vector(model->m_fvVertexScale) * (1.0f / 32767.0f);
+    for (int i = 0; i < 4; i++) {
+        pos[i].x = verts[0] * scale.x;
+        pos[i].y = verts[1] * scale.y;
+        pos[i].z = verts[2] * scale.z;
+        verts += 3;
+        uv[i].x = uvs[0] * (1.0f / 4096.0f);
+        uv[i].y = uvs[1] * (1.0f / 4096.0f);
+        uvs += 2;
+        rgb[i].R = (*colours & 0x1F) * (1.0f / 31.0f);
+        rgb[i].G = ((*colours >> 5) & 0x1F) * (1.0f / 31.0f);
+        rgb[i].B = ((*colours >> 10) & 0x1F) * (1.0f / 31.0f);
+        rgb[i].A = *colours++ >> 15;
+    }
+}
+#endif
 
 INCLUDE_ASM("render/ps2graphicsman", RenderParticleEmitter__15cPS2GraphicsManRC16tParticleEmitter);
+#ifdef SKIP_ASM
+extern char D_0[]; // VU1 micro address 0: the particle microprogram (absolute in retail, no relocation)
+
+// Copies n quadwords from source to p and moves p past them.
+static inline void RenderParticleEmitter_copy(unsigned long*& p, const void* source, int n)
+{
+    tQuadWord* dest = reinterpret_cast<tQuadWord*>(p);
+    tQuadWord* end = dest + n;
+    const tQuadWord* src = static_cast<const tQuadWord*>(source);
+    while (dest != end) {
+        *dest++ = *src++;
+    }
+    p = reinterpret_cast<unsigned long*>(dest);
+}
+
+// 98.40%: registers in the AddDMAToWorld inline, as in DrawSprite. See docs/problematic_functions.md.
+// Queues a packet that uploads the emitter to VU1 and runs the particle microprogram on it, drawn in layer 7
+// with alpha sort mode 2.
+void cPS2GraphicsMan::RenderParticleEmitter(const tParticleEmitter& emitter)
+{
+    if (cRenderToggles::m_DisableStaticEmitters) {
+        return;
+    }
+    PushDrawState();
+    CurrentDrawState()->Unknown0[0] = (CurrentDrawState()->Unknown0[0] & ~0x3C0) | 0x100;
+    CurrentDrawState()->UnknownC &= 0xC0000000;
+    SetAlphaSort(2, 0);
+    SetDrawLayer(7);
+    unsigned long* start = Unknown5A00;
+    unsigned long* q = reinterpret_cast<unsigned long*>(D_004A4474->func_0038F460(reinterpret_cast<char*>(start), -1, 0));
+    q[0] = 0x10000017;
+    q[1] = 0;
+    q[2] = 0;
+    q[3] = 0x6C15800000000000;
+    q += 4;
+    RenderParticleEmitter_copy(q, &emitter, 21);
+    q[0] = (unsigned long)((reinterpret_cast<unsigned int>(D_0) >> 3) | 0x14000000) << 32; // VIF MSCAL
+    q[1] = 0x1100000000000000;
+    q += 2;
+    Unknown5A00 = reinterpret_cast<unsigned long*>(D_004A4474->func_0038F668(reinterpret_cast<char*>(q), 4));
+    if (Unknown6B90 == 0) {
+        func_0037D968();
+    }
+    AddDMAToWorld(start, Unknown5A00, false);
+    PopDrawState();
+}
+#endif
 
 INCLUDE_ASM("render/ps2graphicsman", RenderDynamicParticleEmitter__15cPS2GraphicsManPC15cDynamicEmitter);
 
@@ -1558,6 +1758,52 @@ void cPS2GridMesh::Render(const t4Matrix* instanceMatrix, const tMaterialBlockRe
 #endif
 
 INCLUDE_ASM("render/ps2graphicsman", Render__12cPS2GridMeshPC8t4MatrixiP8t4Matrix);
+#ifdef SKIP_ASM
+// 97.09%: registers in the deferred packet code, as in the AddDMAToWorld users. See docs/problematic_functions.md.
+// Flips to the strip buffer just updated, then queues the grid: the transform packet (the instance matrix scaled
+// by the mesh's scale) and a call into the current strip buffer.
+void cPS2GridMesh::Render(const t4Matrix* instanceMatrix, int texture, t4Matrix* textureMatrix)
+{
+    if (m_bUpdate) {
+        m_bUpdate = 0;
+        Unknown1A0 = (Unknown1A0 + 1) & 1;
+    }
+    if (m_pGfxMan->Unknown6B90 == 0) {
+        m_pGfxMan->func_0037D968();
+    }
+    m_pGfxMan->CurrentDrawState()->Unknown0[0] = (m_pGfxMan->CurrentDrawState()->Unknown0[0] & ~0x3C0) | 0xC0;
+    m_pGfxMan->CurrentDrawState()->UnknownC &= 0xC0000000;
+    m_pGfxMan->SetTexture(texture, 0);
+    unsigned long* start = m_pGfxMan->Unknown5A00;
+    t4Matrix matrix = *instanceMatrix;
+    t4Vector scale(Scale, Scale, Scale, 1.0f);
+    t4Matrix scaled = instanceMatrix->scale(scale);
+    unsigned long* packet =
+        reinterpret_cast<unsigned long*>(D_004A4474->func_0038F460(reinterpret_cast<char*>(start), -1, 0));
+    m_pGfxMan->func_0037E120(scaled, reinterpret_cast<const t4Vector*>(&matrix), reinterpret_cast<int>(&scale),
+                             textureMatrix, 0, textureMatrix ? 0x22 : 0x20, packet);
+    packet[0] = static_cast<unsigned long>(reinterpret_cast<unsigned int>(Unknown1AC[Unknown1A0])) << 32 | 0x50000000;
+    packet[1] = 0;
+    packet += 2;
+    unsigned long* end = reinterpret_cast<unsigned long*>(D_004A4474->func_0038F668(reinterpret_cast<char*>(packet), 4));
+    cPS2DeferManager* deferMan = m_pGfxMan->mpDeferMan;
+    unsigned long* current = m_pGfxMan->Unknown5A00;
+    sDrawState* state = m_pGfxMan->m_currentDrawState;
+    if (deferMan->NumPackets < 0xA28) {
+        state->Unknown8 = (state->Unknown8 & ~0x1F) | (deferMan->Unknown69CC4 & 0x1F);
+        int unknown = deferMan->Unknown69CC0;
+        tUnknownDeferPacket* packets =
+            reinterpret_cast<tUnknownDeferPacket*>(0x30000000 | reinterpret_cast<unsigned int>(deferMan->Packets));
+        tUnknownDeferPacket* deferPacket = &packets[deferMan->NumPackets++];
+        deferPacket->DrawState = *state;
+        deferPacket->Start = current;
+        deferPacket->Unknown1C = unknown;
+        deferPacket->Flag = false;
+        deferPacket->End = end;
+    }
+    m_pGfxMan->Unknown5A00 = end + 2;
+}
+#endif
 
 INCLUDE_ASM("render/ps2graphicsman", func_00385EB0__12cPS2GridMeshii);
 

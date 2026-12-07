@@ -11,12 +11,12 @@ Snapshot as of 2026-12-08.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 11,170 | 73.94% |
-| Partial | 363 | 2.40% |
-| Not started | 3,573 | 23.65% |
+| Matching | 11,174 | 73.97% |
+| Partial | 366 | 2.42% |
+| Not started | 3,566 | 23.61% |
 | **Total** | **15,106** | |
 
-Code matched: 2,070,416 of 3,333,248 bytes (62.11%).
+Code matched: 2,072,816 of 3,333,248 bytes (62.19%).
 
 ## Per-file summary
 
@@ -38,10 +38,10 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ai/rider` | 97 | 7 | 2 | 106 |
 | `sound/ssxSpeech` | 101 | 1 | 0 | 102 |
 | `be/beintreward` | 101 | 0 | 0 | 101 |
+| `render/ps2graphicsman` | 76 | 17 | 40 | 133 |
 | `util/bxps2memcard` | 91 | 0 | 2 | 93 |
 | `fe/festatenetaccount` | 85 | 3 | 1 | 89 |
 | `fe/festatenetmainmenu` | 83 | 5 | 0 | 88 |
-| `render/ps2graphicsman` | 74 | 14 | 45 | 133 |
 | `wscript/wscriptfunc` | 80 | 6 | 0 | 86 |
 | `sound/musicsys` | 84 | 1 | 1 | 86 |
 | `fe/fepopup` | 80 | 3 | 0 | 83 |
@@ -226,6 +226,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/festatenethelppopup` | 13 | 0 | 0 | 13 |
 | `fe/festatetitle` | 13 | 0 | 0 | 13 |
 | `fe/ovstateprofile` | 12 | 1 | 0 | 13 |
+| `object/fencenode` | 12 | 1 | 0 | 13 |
 | `snd/cmn/smidi` | 11 | 2 | 0 | 13 |
 | `util/huffwrite` | 13 | 0 | 0 | 13 |
 | `visualfx/cheatfx` | 13 | 0 | 0 | 13 |
@@ -238,7 +239,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `intersect/intersect` | 12 | 0 | 0 | 12 |
 | `intersect/worldsphere` | 11 | 1 | 0 | 12 |
 | `main/aivisualeffectsmenu` | 12 | 0 | 0 | 12 |
-| `object/fencenode` | 11 | 1 | 1 | 13 |
 | `object/flexbridgenode` | 8 | 4 | 0 | 12 |
 | `object/floatingnode` | 12 | 0 | 0 | 12 |
 | `object/railmodifier` | 10 | 2 | 0 | 12 |
@@ -304,6 +304,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `input/padcache` | 8 | 0 | 0 | 8 |
 | `input/ps2pad` | 8 | 0 | 0 | 8 |
 | `intersect/aifwddiff` | 6 | 2 | 1 | 9 |
+| `intersect/worldline` | 8 | 0 | 1 | 9 |
 | `intersect/worldsphtree` | 8 | 0 | 0 | 8 |
 | `lib/spch/spchinit` | 8 | 0 | 0 | 8 |
 | `object/boostnode` | 8 | 0 | 0 | 8 |
@@ -324,7 +325,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/festatemainmenu` | 6 | 1 | 1 | 8 |
 | `fe/ovstateautosave` | 7 | 0 | 0 | 7 |
 | `fe/ovstatehiscorelist` | 7 | 0 | 0 | 7 |
-| `intersect/worldline` | 7 | 0 | 2 | 9 |
 | `network/dsockchannel` | 7 | 0 | 0 | 7 |
 | `object/boostmodifier` | 6 | 1 | 0 | 7 |
 | `object/debouncenode` | 7 | 0 | 0 | 7 |
@@ -31594,13 +31594,14 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `intersect/worldline`
 
-7 matching, 0 partial, 2 not started (9 total)
+8 matching, 0 partial, 1 not started (9 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cWorldLine::UnTransform` | Matching | 100.00% | 24 |
 | `cWorldLine::IsSphTreeInt(bxSphereTree *, tIntersectInfo *, int) const` | Matching | 100.00% | 8 |
 | `cWorldLine::IsTriInt(t4Vector const &, t4Vector const &, t4Vector const &, t4Vector const &, t4Vector &, t4Vector &, float &) const` | Matching | 99.97% | 280 |
+| `cWorldLine::IsBoxInt(t3Vector const &, t3Vector const &, tIntersectInfo *, int) const` | Matching | 99.30% | 784 |
 | `cWorldLine::cWorldLine(t4Vector const &, t4Vector const &, float, tIntPrecision)` | Matching | 98.98% | 392 |
 | `cWorldLine::Transform(t4Matrix const &, float)` | Matching | 98.61% | 288 |
 | `cWorldLine::IsInBoxTransformed(t3Vector const &, t3Vector const &) const` | Matching | 98.53% | 272 |
@@ -33015,12 +33016,13 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `object/fencenode`
 
-11 matching, 1 partial, 1 not started (13 total)
+12 matching, 1 partial, 0 not started (13 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cFenceNode::~cFenceNode(void)` | Matching | 99.96% | 104 |
 | `cFenceNode::setupFence` | Matching | 99.64% | 1128 |
+| `cFenceNode::updateGrid` | Matching | 99.32% | 592 |
 | `cFenceNode::render` | Matching | 99.16% | 488 |
 | `cFenceNode::makeNeighbour(tInstanceRecord *, bool)` | Matching | 98.87% | 360 |
 | `cFenceNode::update` | Matching | 98.77% | 336 |
@@ -34727,7 +34729,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `render/ps2graphicsman`
 
-74 matching, 14 partial, 45 not started (133 total)
+76 matching, 17 partial, 40 not started (133 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -34763,15 +34765,19 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cPS2GraphicsMan::SetScreenClearColour(tRGB const &)` | Matching | 100.00% | 128 |
 | `cPS2GraphicsMan::loadexecpurge` | Matching | 100.00% | 72 |
 | `cPS2GraphicsMan::SetViewportZBias(float, t4Vector const &)` | Matching | 99.98% | 480 |
+| `cPS2GraphicsMan::GetMeshQuad(tInstanceRecord const *, int, t3Vector *, t2Vector *, tARGB *)` | Matching | 99.98% | 408 |
 | `cPS2GridMesh::Update(t3Vector *)` | Partial | 99.73% | 296 |
 | `cPS2GridMesh::Update(t2Vector *)` | Partial | 99.72% | 288 |
+| `cPS2GraphicsMan::SetNewTextureData(int, SHAPE const *, bool)` | Matching | 99.29% | 616 |
 | `cPS2GraphicsMan::func_0037D968` | Partial | 99.24% | 640 |
 | `cPS2GraphicsMan::PopViewport` | Matching | 99.14% | 464 |
 | `cPS2GraphicsMan::DrawSprite(t4Vector const &, t2Vector const &, t2Vector const &, t2Vector const &, tARGB const &)` | Partial | 98.79% | 1200 |
 | `cPS2GraphicsMan::GetOutCode(t4Vector const &)` | Matching | 98.72% | 312 |
+| `cPS2GraphicsMan::AddTexture(SHAPE const *, char const *, eGMTexLockType, bool, int)` | Partial | 98.63% | 568 |
 | `cPS2GraphicsMan::GenerateBlendedMatrices(t4Matrix const *, int *, tMdfBlendedMatrix const *, int, t4Matrix *)` | Matching | 98.61% | 288 |
 | `cPS2GridMesh::Update(t3Vector *, tARGB *)` | Partial | 98.57% | 392 |
 | `cPS2GridMesh::func_00385AA0(short *, int, tARGB const &)` | Matching | 98.44% | 256 |
+| `cPS2GraphicsMan::RenderParticleEmitter(tParticleEmitter const &)` | Partial | 98.40% | 648 |
 | `cPS2GraphicsMan::func_0037C638` | Matching | 98.28% | 232 |
 | `cPS2GraphicsMan::func_0037BC40(int, int, int, int, int)` | Matching | 98.06% | 248 |
 | `cPS2GraphicsMan::func_0037C570(tRGB const &)` | Matching | 98.00% | 200 |
@@ -34785,6 +34791,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cLineBuilder::func_00384DC0` | Matching | 97.22% | 144 |
 | `cLineBuilder::func_003850A8(tUnknownLineVertex const &, t4Vector const &)` | Matching | 97.22% | 144 |
 | `cPS2GraphicsMan::RestoreFrameLock` | Partial | 97.20% | 536 |
+| `cPS2GridMesh::Render(t4Matrix const *, int, t4Matrix *)` | Partial | 97.09% | 672 |
 | `cPS2GraphicsMan::GetViewportWindow` | Matching | 96.88% | 128 |
 | `cPS2GraphicsMan::RemoveScreenGrabTexture(tScreenGrabHandle &)` | Matching | 96.15% | 104 |
 | `cPS2GraphicsMan::LockFrameToTexture(int, bool)` | Partial | 95.98% | 264 |

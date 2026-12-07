@@ -1,5 +1,6 @@
 #include "common.h"
 #include "intersect/worldinttypes.h"
+#include "intersect/intersectinfo.h"
 
 INCLUDE_ASM("intersect/worldline", __10cWorldLineRC8t4VectorT1f13tIntPrecision);
 #ifdef SKIP_ASM
@@ -98,6 +99,65 @@ int cWorldLine::IsSphTreeInt(bxSphereTree* tree, tIntersectInfo* info, int max) 
 #endif
 
 INCLUDE_ASM("intersect/worldline", IsBoxInt__C10cWorldLineRC8t3VectorT1P14tIntersectInfoi);
+#ifdef SKIP_ASM
+// Slab test of the segment against the box (PSP names): up to two hits, where it enters and where it leaves,
+// each with the face's axis normal.
+int cWorldLine::IsBoxInt(const t3Vector& bMin, const t3Vector& bMax, tIntersectInfo* ti, int num) const
+{
+    const float* pMin = &bMin.x;
+    const float* pMax = &bMax.x;
+    const float* pdp = &dp.x;
+    const float* pp0 = &p0.x;
+    int nmin = -1;
+    int nmax = -1;
+    float tmin = -1.0f;
+    float tmax = 2.0f;
+    for (int i = 0; i < 3; i++, pMin++, pMax++, pdp++, pp0++) {
+        if (fabsf(*pdp) > 1.0e-10f) {
+            float t0 = (*pMin - *pp0) / *pdp;
+            float t1 = (*pMax - *pp0) / *pdp;
+            int m = i * 2;
+            if (t1 < t0) {
+                float t = t0;
+                m++;
+                t0 = t1;
+                t1 = t;
+            }
+            if (t0 > tmin) {
+                tmin = t0;
+                nmin = m;
+            }
+            if (t1 < tmax) {
+                tmax = t1;
+                nmax = m ^ 1;
+            }
+            if (tmax < tmin || tmax < 0.0f || tmin > 1.0f) {
+                return 0;
+            }
+        }
+    }
+    static const t4Vector norms[6] = {
+        t4Vector(-1.0f, 0.0f, 0.0f, 0.0f), t4Vector(1.0f, 0.0f, 0.0f, 0.0f), t4Vector(0.0f, -1.0f, 0.0f, 0.0f),
+        t4Vector(0.0f, 1.0f, 0.0f, 0.0f),  t4Vector(0.0f, 0.0f, -1.0f, 0.0f), t4Vector(0.0f, 0.0f, 1.0f, 0.0f),
+    };
+    int idx = 0;
+    if (tmin >= 0.0f) {
+        ti[idx].Init();
+        ti[idx].Inorm = norms[nmin];
+        ti[idx].Ipos = p0 + dp * tmin;
+        ti[idx].Iparam = tmin;
+        idx++;
+    }
+    if (tmax < 1.0f) {
+        ti[idx].Init();
+        ti[idx].Inorm = norms[nmax];
+        ti[idx].Ipos = p0 + dp * tmax;
+        ti[idx].Iparam = tmax;
+        idx++;
+    }
+    return idx;
+}
+#endif
 
 INCLUDE_ASM("intersect/worldline", IntersectSubPatch__C10cWorldLinePC12tPatchRecordRfT2R8t4VectorT4T2);
 

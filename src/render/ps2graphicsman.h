@@ -162,6 +162,8 @@ public:
                                          int count, t4Matrix* out); // slot 111
     virtual int GetOutCode(const t4Vector& pos);
     virtual t4Vector GetScreenCoord(const t4Vector& pos);
+    virtual void GetMeshQuad(const tInstanceRecord* instance, int mesh, t3Vector* verts, t2Vector* uvs, tARGB* colours);
+    virtual void RenderParticleEmitter(const tParticleEmitter& emitter);
     // July 17 prototype inline: queues the packet from start to end with the current draw state and scissor.
     // Retail skips it when the queue is full (the prototype asserts) and then steps past a quadword.
     void AddDMAToWorld(unsigned long* start, unsigned long* end, bool flag)
@@ -199,9 +201,11 @@ public:
     // Texture slots (PSP names, placed by the vtable).
     virtual void InitTextures(int memType);
     virtual void SetTextureMemType(int memType);
+    virtual int AddTexture(const SHAPE* shape, const char* name, eGMTexLockType lockType, bool flag, int index);
     virtual int AddTexture(const char* data, const char* name, unsigned int width, unsigned int height,
                            unsigned int unknown, int texelFormat, int clutFormat, const char* clut,
                            eGMTexLockType lockType, bool flag, int index);
+    virtual void SetNewTextureData(int textureId, const SHAPE* shape, bool copy);
     virtual void SetNewTextureData(int textureId, const char* data, unsigned int width, unsigned int height,
                                    unsigned int depth, int texelFormat, int clutFormat, const char* clut, bool copy);
     virtual void RemoveTexture(int textureId);
