@@ -351,7 +351,7 @@ bool cGame::render()
         renderVideo();
         return true;
     }
-    func_0036A1E8();
+    cGarbageMan::Update();
     cGraphicsMan* gfx = cGraphicsMan::TheGraphicsMan;
     gfx->mSpecTexID = gfx->getEffectTexMap(gfx->m_SpecularTextureId[eRSCamera0]);
     gfx->mPatchSpecTexID = gfx->getEffectTexMap(gfx->m_PatchSpecularTextureId[eRSCamera0]);

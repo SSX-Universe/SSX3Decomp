@@ -1,12 +1,12 @@
 #include "common.h"
-#include "render/graphicsman.h"
+#include "render/garbageman.h"
 
-INCLUDE_ASM("_Unknown/func_0036A290", func_0036A290__Fv);
+INCLUDE_ASM("_Unknown/func_0036A290", Purge__11cGarbageMan);
 #ifdef SKIP_ASM
-void func_0036A290()
+void cGarbageMan::Purge()
 {
     for (int i = 3; i >= 0; i--) {
-        func_0036A1E8();
+        Update();
     }
 }
 #endif
