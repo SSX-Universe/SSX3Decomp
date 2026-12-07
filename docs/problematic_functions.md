@@ -1695,11 +1695,14 @@ in lib/spch, but only when it reaches MATCH. Functions that already match withou
 - `SNDI_midiparsenoteon__FiP11SNDMIDICHANii` (snd/cmn/smidi, 92.57%, equivalent, first written 2026-12-07): one
   `addiu` of the partial table address is scheduled later, and the option stores use other registers and load order.
   Tried: option store order, operand order, an `unsigned short` azimuth local and casts, loop forms.
-- `func_00252A10` (mem/memalloc, 85.72%, equivalent, first written 2026-12-07): same logic, calls and size.
-  Retail spills size, align and offset to a 0xD0 frame where ours keeps them in registers (0xB0), and its
-  largest-block search reloads the found block's size instead of reusing the compared value. The searches and the
-  free-list insert are inline bodies of FREE_find, FREE_findlargest, FREE_remove and FREE_add. Tried: local inline
-  helpers (same code), search loop forms, a `fromTop` local, a `freehead` local, retry loop and flag default forms.
+- `func_00252A10` (mem/memalloc, 91.56%, equivalent, first written 2026-12-07): same logic and calls, 32 bytes
+  shorter. Reusing the found block's variable for the block handed out (retail keeps both in s0) brings the
+  saved registers and the size/align/offset spills in line (85.72% to 91.56%). Still different: retail also
+  spills the block's next and prev (sp+0x8/0xC, so its frame is 0xD0 against our 0xC0) and copies the handed-out
+  block into s3 for the final MEM_initblock while reading prev/next through s0. The searches and the free-list
+  insert are inline bodies of FREE_find, FREE_findlargest, FREE_remove and FREE_add. Tried: a separate `used`
+  for the final call (folded back, 85.72%), block or next/prev declared function-wide, local inline helpers
+  (same code), search loop forms, a `fromTop` local, a `freehead` local, retry loop and flag default forms.
 | snd/cmn/sst | `SNDSTRMI_parseheader` | 78.41% | equivalent | Same calls, stores and tests. Retail loads the two request pointers and sets up the format/attribute addresses in another order and allocates the saved registers differently, notably in the user-data loop. Tried: ternary and if/else for the next request; volatile on the request pointers (volatile next gives 82% but breaks SNDSTRMI_getrequestptr). |
 | snd/cmn/sst | `SNDSTRMI_parsedata` | 95.33% | equivalent | Same logic. The second inlined byte swap gets its own stack slots (0x38/0x3C) where retail reuses the first one's result slot at 0x30, which shifts the registers around it. Tried: union, array, unsigned and const-reference forms of the swap, shared locals for the two swaps (91%), and a conditional expression. |
 | snd/cmn/sst | `SNDSTRMI_service` | 96.87% | equivalent | Same instructions apart from register choice: the frames left to submit and the 'more' flag are in s2/s1 where retail has s1/s2. Tried: declaration order, for/do loop forms, where the counter is decremented. |

@@ -117,15 +117,17 @@ void* func_00252A10(const char* name, int size, int align, int offset, int flags
                 result = reinterpret_cast<char*>(
                     ((reinterpret_cast<int>(block) + header + offset) & ~blockmask) - offset);
             }
-            MEMBLOCK* used = reinterpret_cast<MEMBLOCK*>(result) - 1;
-            used->next = next;
-            used->prev = prev;
+            // The block handed out reuses `block`: retail keeps the found block and this one in the same saved
+            // register (s0), which also spills size, align and offset as it does.
+            block = reinterpret_cast<FREEBLOCK*>(reinterpret_cast<MEMBLOCK*>(result) - 1);
+            block->next = next;
+            block->prev = prev;
             if (blocksize - need > alignmask + 0x30) {
                 if (fromTop) {
-                    rest->next->prev = used;
-                    used->prev = rest;
-                    used->next = rest->next;
-                    MEM_initblock(rest, 0, 0, 0, 0, rest->prev, used);
+                    rest->next->prev = reinterpret_cast<MEMBLOCK*>(block);
+                    block->prev = rest;
+                    block->next = rest->next;
+                    MEM_initblock(rest, 0, 0, 0, 0, rest->prev, reinterpret_cast<MEMBLOCK*>(block));
                     FREEBLOCK* free = reinterpret_cast<FREEBLOCK*>(rest);
                     FREEBLOCK* after = &mem->freehead;
                     FREEBLOCK* before = after;
@@ -153,9 +155,9 @@ void* func_00252A10(const char* name, int size, int align, int offset, int flags
                 } else {
                     rest = reinterpret_cast<MEMBLOCK*>(
                         (reinterpret_cast<int>(result) + length + alignmask) & ~alignmask);
-                    used->next->prev = rest;
-                    used->prev->next = used;
-                    MEM_initblock(rest, 0, 0, 0, 0, used, used->next);
+                    block->next->prev = rest;
+                    block->prev->next = reinterpret_cast<MEMBLOCK*>(block);
+                    MEM_initblock(rest, 0, 0, 0, 0, reinterpret_cast<MEMBLOCK*>(block), block->next);
                     FREEBLOCK* free = reinterpret_cast<FREEBLOCK*>(rest);
                     FREEBLOCK* after = &mem->freehead;
                     FREEBLOCK* before = after;
@@ -180,13 +182,13 @@ void* func_00252A10(const char* name, int size, int align, int offset, int flags
                     after->prevfree = free;
                     free->signature = 0x4246;
                     free->type |= 0x4000;
-                    used->next = rest;
+                    block->next = rest;
                 }
             } else {
-                used->next->prev = used;
-                used->prev->next = used;
+                block->next->prev = reinterpret_cast<MEMBLOCK*>(block);
+                block->prev->next = reinterpret_cast<MEMBLOCK*>(block);
             }
-            MEM_initblock(used, 0, size, mem->infosize, type, used->prev, used->next);
+            MEM_initblock(reinterpret_cast<MEMBLOCK*>(block), 0, size, mem->infosize, type, block->prev, block->next);
         } else if (D_004A2E7C) {
             retry = D_004A2E7C(0, size, type);
         }
