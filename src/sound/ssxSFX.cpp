@@ -920,6 +920,77 @@ void cSSXAudio::ResetLift()
 #endif
 
 INCLUDE_ASM("sound/ssxSFX", Land__9cSSXAudioP6cRiderf);
+#ifdef SKIP_ASM
+// A rider landed. For the rider being listened to the crowd reacts to the landing speed; the landing sound for
+// the surface then replaces the last one when the rider is a local human or a camera is in range, its volume
+// from the rider's last landing speed.
+void cSSXAudio::Land(cRider* rider, float speed)
+{
+    int view = -1;
+    if (ReplayMode()) {
+        view = 0;
+    } else if (rider->isLocalHuman()) {
+        view = rider->ViewIndex;
+    }
+    if (GetFocusRider(view) == rider) {
+        if (speed <= 0.0f) {
+            reinterpret_cast<cCrowdSys*>(this)->func_002A7438(view);
+        } else if (speed < 0.25f) {
+            reinterpret_cast<cCrowdSys*>(this)->func_002A73A8(0, view);
+        } else if (speed < 0.65f) {
+            reinterpret_cast<cCrowdSys*>(this)->func_002A73A8(1, view);
+        } else {
+            reinterpret_cast<cCrowdSys*>(this)->func_002A73A8(2, view);
+        }
+    }
+    if (rider->isComputer() || !rider->isLocal()) {
+        if (CameraInRange(rider->getPosition(), 100.0f) < 0) {
+            return;
+        }
+    }
+    AudioTable volTable = {
+        { 100.0f, 300.0f, 800.0f, 1200.0f, 2000.0f },
+        { 10.0f, 28.0f, 34.0f, 80.0f, 127.0f },
+    };
+    int vol = (int)TABLE_Scale(&volTable, rider->LastLandSpeed);
+    if (vol > 127) {
+        vol = 127;
+    }
+    if (vol < 0) {
+        vol = 0;
+    }
+    int patch;
+    if (rider->isLocalHuman()) {
+        patch = Surface(rider) * 8 + 1;
+    } else {
+        patch = Surface(rider) * 8 + 5;
+    }
+    SNDSYS_entercritical();
+    bool over = SNDover(mCharLandHandle) != 0;
+    SNDSYS_leavecritical();
+    if (!over) {
+        GetStreamSys()->BANKMONITOR_StopHandle(mCharLandHandle, 0.0f, MONITOR_BANK);
+    }
+    bool twoPlayer = false;
+    if (rider->isLocalHuman()) {
+        cBE::getBE()->getInterface(kInt_Newrace);
+        if (cBENewRaceInterface::newRace.cGamePath == 2) {
+            twoPlayer = ReplayMode() == 0;
+        }
+    }
+    static_cast<cBankSys*>(this)->SFX_Begin(10, patch);
+    GetStreamSys()->OPTS_Vol(vol);
+    GetStreamSys()->OPTS_VolControl(GetCurrAppliedVolumePtr(keVolumeControl_Board, 0));
+    GetStreamSys()->OPTS_Radius(30.0f, -1.0f);
+    GetStreamSys()->OPTS_Position(&rider->Orientation.P);
+    GetStreamSys()->OPTS_Viewport(GetClosestCamera(rider));
+    if (twoPlayer) {
+        GetStreamSys()->mTwoPlayerPan[GetStreamSys()->mInst] = true;
+        GetStreamSys()->mTwoPlayerSide[GetStreamSys()->mInst] = rider->ViewIndex;
+    }
+    mCharLandHandle = func_002906B8();
+}
+#endif
 
 INCLUDE_ASM("sound/ssxSFX", PlayPauseSound__9cSSXAudio);
 #ifdef SKIP_ASM

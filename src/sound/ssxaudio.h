@@ -483,7 +483,7 @@ public:
     /* 0x5FAC */ int mPointsEventHandle; // PSP name
     /* 0x5FB0 */ bool mSFXPaused;
     /* 0x5FB4 */ bool mAudioPaused;
-    /* 0x5FB8 */ char Unknown5FB8[0x4];
+    /* 0x5FB8 */ int mCharLandHandle; // the last landing sound (PSP name, PSP 0x794)
     /* 0x5FBC */ int mCharLiftHandle; // the last takeoff sound (PSP name, PSP 0x798)
     /* 0x5FC0 */ tResourceID mLastPatchRID; // PSP name (PSP 0x7A0); InGameInit sets its section to 50
     /* 0x5FC4 */ int mPlayingTone; // PSP name: the tone UpdateTone and StopTone look after
