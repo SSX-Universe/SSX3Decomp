@@ -89,8 +89,39 @@ void cBoostNode::update()
 #endif
 
 INCLUDE_ASM("object/boostnode", applyDrag__10cBoostNodeP6cBeing);
+#ifdef SKIP_ASM
+void cBoostNode::applyDrag(cBeing* being)
+{
+    t4Vector drag = being->getVelocity() * (Drag + 1.0f) * cObjectInterface::getUpdateTime();
+    being->applyBoost(drag);
+}
+#endif
 
 INCLUDE_ASM("object/boostnode", applyBoost__10cBoostNodeP6cBeing);
+#ifdef SKIP_ASM
+// Pushes along Boost, or along the velocity when it has no direction. Type 2 pushes only a being not moving against
+// it; the others push up to MaxSpeed.
+void cBoostNode::applyBoost(cBeing* being)
+{
+    t4Vector velocity = being->getVelocity();
+    t4Vector boost = Boost;
+
+    if (boost.x == 0.0f && boost.y == 0.0f && boost.z == 0.0f) {
+        boost = !velocity;
+    }
+    float along = velocity * boost;
+    float shortfall = MaxSpeed - along;
+    if (Type == 2) {
+        if (along >= 0.0f) {
+            t4Vector push = boost * MaxSpeed * Drag * cObjectInterface::getUpdateTime();
+            being->applyBoost(push);
+        }
+    } else if (shortfall > 0.0f) {
+        t4Vector push = boost * shortfall * Drag * cObjectInterface::getUpdateTime();
+        being->applyBoost(push);
+    }
+}
+#endif
 
 INCLUDE_ASM("object/boostnode", signal__10cBoostNodeif);
 #ifdef SKIP_ASM
