@@ -102,6 +102,10 @@ int MEM_totalunused(int classID);
 int MEM_validate(void);
 // The size of an allocated block's data.
 int MEM_size(void* ptr);
+// Resizes an allocated block in place to size bytes (-1: as large as it can get) and returns its data.
+void* func_00252718(void* data, int size);
+// The info size of the class in the low bits of a block type (the first argument is unused).
+int func_00252960(const char* unknown, int type);
 }
 
 // The common allocator behind MEM_alloc and MEM_allocalign (C++ linkage). MEM_alloc passes true
