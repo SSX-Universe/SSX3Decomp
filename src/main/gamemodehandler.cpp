@@ -75,7 +75,6 @@ INCLUDE_ASM("main/gamemodehandler", init__19cGMFreestyleHandler);
 #ifdef SKIP_ASM
 // Sets up a freestyle event's heat: the manager's heat state, then the final scores so far (the third heat's,
 // the first two heats' sum, or the first heat's) sorted into the standings.
-// 99.50%: only where the first-heat block stores iNumberAI (docs/problematic_functions.md).
 void cGMFreestyleHandler::init()
 {
     cBENewRaceInterface* race = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
@@ -116,12 +115,16 @@ void cGMFreestyleHandler::init()
     switch (cGameModeHandler::pManager->iNextHeat) {
     case 0:
     case 1:
-        cGameModeHandler::pManager->iSimAI = 5;
-        cGameModeHandler::pManager->iNextLocation = -1;
-        cGameModeHandler::pManager->iHeatNum = 1;
-        cGameModeHandler::pManager->iNextHeat = 1;
-        cGameModeHandler::pManager->iRestoreHeat = 1;
-        cGameModeHandler::pManager->iNumberAI = 5;
+        // The local is an equivalent form that gives retail's store order.
+        {
+            int number = 5;
+            cGameModeHandler::pManager->iNextLocation = -1;
+            cGameModeHandler::pManager->iHeatNum = 1;
+            cGameModeHandler::pManager->iNextHeat = 1;
+            cGameModeHandler::pManager->iRestoreHeat = 1;
+            cGameModeHandler::pManager->iNumberAI = number;
+            cGameModeHandler::pManager->iSimAI = number;
+        }
         cGameModeHandler::pManager->bIsTimedEvent = true;
         cGameModeHandler::pManager->Unknown90 = 0;
         cGameModeHandler::pManager->bAreResultsLocked = false;
@@ -180,6 +183,118 @@ void cGMFreestyleHandler::init()
 #endif
 
 INCLUDE_ASM("main/gamemodehandler", raceFinish__19cGMFreestyleHandleri);
+#ifdef SKIP_ASM
+// Records the rider's score for the heat; once the race is over, builds the standings for the heat and picks
+// the next one. The player's place sets the boost bar the next heat starts with.
+void cGMFreestyleHandler::raceFinish(int aiIndex)
+{
+    cBENewRaceInterface* race = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
+    cBENewPlayerInterface* players = static_cast<cBENewPlayerInterface*>(cBE::getBE()->getInterface(kInt_Newplayer));
+    eBEGamePath gamePath = race->getGamePath();
+    int human = players->getHumanRider(false);
+    tRiderStats stats = SSXApp->Game->getAI()->getRider(aiIndex)->RiderMetrix->getTotals();
+    if (SSXApp->Game->getAI()->getRider(aiIndex)->getDidNotFinish()) {
+        uiScore[cGameModeHandler::pManager->iHeatNum - 1][aiIndex] = 0;
+        cGameModeMan::bDidNotFinish[aiIndex] = 1;
+    } else {
+        uiScore[cGameModeHandler::pManager->iHeatNum - 1][aiIndex] = stats.TotalPoints;
+        cGameModeMan::bDidNotFinish[aiIndex] = 0;
+    }
+    if (SSXApp->Game->getAI()->isRaceFinished()) {
+        switch (cGameModeHandler::pManager->iHeatNum) {
+        case 1:
+            cGameModeHandler::pManager->iRestoreHeat = cGameModeHandler::pManager->iNextHeat;
+            for (int i = 0; i < cGameModeHandler::pManager->iNumberAI + 1; i++) {
+                cGameModeMan::uiFinalScores[i] = uiScore[0][i] + uiScore[1][i];
+            }
+            cGameModeHandler::pManager->sortScores(cGameModeHandler::pManager->iNumberAI + 1);
+            if (cGameModeMan::iRanking[aiIndex] < 3) {
+                cGameModeHandler::pManager->iNextHeat = 3;
+            } else {
+                cGameModeHandler::pManager->iNextHeat = cGameModeHandler::pManager->iHeatNum + 1;
+            }
+            for (int i = 0; i < cGameModeHandler::pManager->iNumberAI + 1; i++) {
+                cGameModeMan::uiFinalScores[i] = uiScore[0][i];
+            }
+            if (cGameModeMan::iRanking[aiIndex] >= 3) {
+                cGameModeHandler::pManager->sortScores(cGameModeHandler::pManager->iNumberAI + 1);
+                if (cGameModeMan::iRanking[aiIndex] >= 3) {
+                    SSXApp->Game->getAI()->getRider(aiIndex)->Unknown100 = 0;
+                    break;
+                }
+            }
+            SSXApp->Game->getAI()->getRider(aiIndex)->Unknown100 = 1;
+            break;
+        case 2:
+            for (int i = 0; i < cGameModeHandler::pManager->iNumberAI + 1; i++) {
+                cGameModeMan::uiFinalScores[i] = uiScore[0][i] + uiScore[1][i];
+            }
+            cGameModeHandler::pManager->sortScores(cGameModeHandler::pManager->iNumberAI + 1);
+            for (int i = 0; i < cGameModeHandler::pManager->iNumberAI + 1; i++) {
+                cGameModeMan::uiFinalScores[i] = uiScore[1][i];
+            }
+            cGameModeHandler::pManager->iRestoreHeat = cGameModeHandler::pManager->iNextHeat;
+            if (cGameModeMan::iRanking[aiIndex] < 3) {
+                cGameModeHandler::pManager->iNextHeat = 3;
+                SSXApp->Game->getAI()->getRider(aiIndex)->Unknown100 = 1;
+                if (gamePath == kGAMEPATH_WORLDCIRCUIT && cGameModeMan::iRanking[aiIndex] == 0) {
+                    players->func_00147D20(0);
+                }
+            } else {
+                cGameModeHandler::pManager->iNextHeat = 1;
+                SSXApp->Game->getAI()->getRider(aiIndex)->Unknown100 = 0;
+                if (gamePath == kGAMEPATH_WORLDCIRCUIT) {
+                    players->func_00147E18(0);
+                }
+            }
+            break;
+        case 3: {
+            cGameModeHandler::pManager->bAreResultsLocked = true;
+            int computers = SSXApp->Game->getAI()->NumberOfComputersAllocated;
+            for (int i = 0; i < computers + 1; i++) {
+                if (!SSXApp->Game->getAI()->getRider(i)->isPastFinishLine()) {
+                    uiScore[2][i] = SSXApp->Game->getAI()->getRider(i)->estimateFinishScore();
+                }
+            }
+            for (int i = 0; i < cGameModeHandler::pManager->iNumberAI + 1; i++) {
+                cGameModeMan::uiFinalScores[i] = uiScore[2][i];
+            }
+            cGameModeHandler::pManager->sortScores(cGameModeHandler::pManager->iNumberAI + 1);
+            cGameModeHandler::pManager->iRestoreHeat = cGameModeHandler::pManager->iNextHeat;
+            bool failed = cGameModeMan::iRanking[aiIndex] >= 3;
+            if (gamePath == kGAMEPATH_WORLDCIRCUIT) {
+                if (!failed) {
+                    cGameModeHandler::pManager->iRestoreHeat = cGameModeHandler::pManager->iNextHeat = 0;
+                } else {
+                    cGameModeHandler::pManager->iNextHeat = 3;
+                }
+            } else {
+                cGameModeHandler::pManager->iNextHeat = 3;
+            }
+            if (failed) {
+                SSXApp->Game->getAI()->getRider(aiIndex)->Unknown100 = 0;
+                if (gamePath == kGAMEPATH_WORLDCIRCUIT) {
+                    players->func_00147E18(0);
+                }
+            } else {
+                SSXApp->Game->getAI()->getRider(aiIndex)->Unknown100 = 1;
+                if (gamePath == kGAMEPATH_WORLDCIRCUIT) {
+                    players->func_00147D20(0);
+                }
+            }
+            break;
+        }
+        }
+        if (cGameModeMan::iRanking[human] == 0) {
+            SSXApp->Game->getAI()->Players[0]->BoostPowerBar = 0.7f;
+        } else if (cGameModeMan::iRanking[human] == 1) {
+            SSXApp->Game->getAI()->Players[0]->BoostPowerBar = 0.35f;
+        } else {
+            SSXApp->Game->getAI()->Players[0]->BoostPowerBar = 0.0f;
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("main/gamemodehandler", riderCheckpointHit__19cGMFreestyleHandlerii);
 #ifdef SKIP_ASM
@@ -201,8 +316,72 @@ bool cGMFreestyleHandler::riderCheckpointHit(int aiIndex, int checkpoint)
 #endif
 
 INCLUDE_ASM("main/gamemodehandler", func_00239938__19cGMFreestyleHandler);
+#ifdef SKIP_ASM
+// A new freestyle event's riders: the player, the rival and then the other characters in a random order.
+void cGMFreestyleHandler::func_00239938()
+{
+    cBENewPlayerInterface* players = static_cast<cBENewPlayerInterface*>(cBE::getBE()->getInterface(kInt_Newplayer));
+    cBENewRaceInterface* race = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
+    int human = players->getHumanRider(false);
+    int humanChar = players->getRiderCharID(human);
+    int rivalChar = race->getRival();
+    int roster[10];
+    int count = 0;
+    for (int i = 0; i < 10; i++) {
+        if (i != humanChar && i != rivalChar) {
+            roster[count] = i;
+            count++;
+        }
+    }
+    func_0023C770(roster, count);
+    cGameModeHandler::pManager->iCharacters[0] = humanChar;
+    cGameModeHandler::pManager->iCheatCharacters[0] = players->getRiderCheatCharID(human);
+    cGameModeHandler::pManager->iCharacters[1] = rivalChar;
+    cGameModeHandler::pManager->iCheatCharacters[1] = 0;
+    for (int j = 0; j < count && j + 2 < 10; j++) {
+        cGameModeHandler::pManager->iCharacters[j + 2] = roster[j];
+        cGameModeHandler::pManager->iCheatCharacters[j + 2] = 0;
+    }
+    if (race->getGamePath() != kGAMEPATH_WORLDCIRCUIT) {
+        cGameModeHandler::pManager->iCharacters[1] = roster[count - 1];
+    }
+}
+#endif
 
 INCLUDE_ASM("main/gamemodehandler", func_00239AA0__19cGMFreestyleHandler);
+#ifdef SKIP_ASM
+// Starts the heats' scores: the humans' are cleared, the computer riders get posted scores for each heat
+// (outside the world circuit, the first heat's score for all three).
+void cGMFreestyleHandler::func_00239AA0()
+{
+    cBENewRaceInterface* race = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
+    cBENewPlayerInterface* players = static_cast<cBENewPlayerInterface*>(cBE::getBE()->getInterface(kInt_Newplayer));
+    int simAI = cGameModeHandler::pManager->iSimAI;
+    int others = cGameModeHandler::pManager->iNumberAI - simAI;
+    int rider = 0;
+    for (int i = 0; i < others + 1; i++, rider++) {
+        cGameModeMan::iRanking[i] = 5 - i;
+        for (int heat = 2; heat >= 0; heat--) {
+            uiScore[heat][i] = 0;
+        }
+        cGameModeMan::uiFinalScores[i] = uiScore[0][i];
+    }
+    int humans = others + 1;
+    for (int j = 0; j < simAI; j++, rider++) {
+        for (int heat = 0; heat < 3; heat++) {
+            bool copy = race->getGamePath() != kGAMEPATH_WORLDCIRCUIT && heat != 0;
+            if (copy) {
+                uiScore[heat][rider] = uiScore[0][rider];
+            } else {
+                uiScore[heat][rider] = race->func_001453D0(heat + 1, j, players->getDifficultyLevel(false));
+            }
+        }
+        cGameModeMan::uiFinalScores[rider] = uiScore[0][rider];
+        cGameModeMan::iRanking[rider] = j;
+    }
+    cGameModeHandler::pManager->sortScores(humans + simAI);
+}
+#endif
 
 INCLUDE_ASM("main/gamemodehandler", getHeatScore__19cGMFreestyleHandlerii);
 #ifdef SKIP_ASM
@@ -281,8 +460,8 @@ void cGMMPSlopeHandler::raceFinish(int aiIndex)
         cGameModeMan::bDidNotFinish[aiIndex] = 0;
     }
     if (ai->isRaceFinished()) {
-        cGameModeHandler::pManager->bAreResultsLocked = true;
         cGameModeHandler::pManager->Unknown84 = 1;
+        cGameModeHandler::pManager->bAreResultsLocked = true;
         cGameModeHandler::pManager->sortScores(2);
         if (cGameModeMan::iRanking[aiIndex] > 0) {
             SSXApp->Game->getAI()->getRider(aiIndex)->Unknown100 = 0;
@@ -323,10 +502,12 @@ inline void cGMRaceHandler::addQualifiers(int* slots, int human)
         int rider = cGameModeMan::iCharRank[i];
         if (rider != human) {
             int id = cGameModeHandler::pManager->iCheatCharacters[rider];
-            if (id == 0) {
-                id = cGameModeHandler::pManager->iCharacters[rider];
+            if (!id) {
+                *slots = cGameModeHandler::pManager->iCharacters[rider];
+            } else {
+                *slots = id;
             }
-            *slots++ = id;
+            slots++;
         }
     }
 }
