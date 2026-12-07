@@ -124,3 +124,11 @@ void cSpring::update()
 
 
 INCLUDE_ASM("object/spring", writeToReplayFrame__7cSpringP14cBxReplayFrame);
+#ifdef SKIP_ASM
+// Writes the saved state and then the nodes.
+void cSpring::writeToReplayFrame(cBxReplayFrame* data)
+{
+    data->write(reinterpret_cast<const char*>(static_cast<cSpringState*>(this)), sizeof(cSpringState));
+    data->write(reinterpret_cast<const char*>(Nodes), Width * sizeof(tSpringNode));
+}
+#endif
