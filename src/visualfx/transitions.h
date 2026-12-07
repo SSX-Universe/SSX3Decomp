@@ -7,6 +7,18 @@
 #include "argb.h"
 #include "visualfx/transitionman.h"
 
+// The transition texture's UV rectangle (PSP names, in small data).
+extern float gUStart;
+extern float gUEnd;
+extern float gUWidth;
+extern float gVStart;
+extern float gVEnd;
+extern float gVHeight;
+
+struct tRect;
+// Draws the transition texture over pos (screen units) with the texture rectangle uv, at depth z.
+void drawRect(const tRect& pos, const tRect& uv, const tARGB& colour, float z);
+
 // A screen fade in one colour. Only the members used by decompiled code are declared.
 class cFade_TObj : public cTransitionObj {
 public:
@@ -49,6 +61,7 @@ public:
 class cCircle_TObj : public cTransitionObj {
 public:
     cCircle_TObj(tARGB screenColour);
+    cCircle_TObj(tARGB screenColour, float originX, float originY); // not in the PSP build
     virtual ~cCircle_TObj();
     virtual void Draw(float alpha);
 

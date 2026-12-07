@@ -760,7 +760,6 @@ Still placeholders, with no PSP method that fits (July 17: no cFERider sections)
   for review.
 
 ## Transition UVs (2026-12-04, manager)
-- `D_004A3B3C`, `D_004A3B40`, `D_004A3B44` (small data, floats; $gp+0xA4C/0xA50/0xA54): FigureOutTransitionUVs sets them from the TV display format: mfTVYOffset, mfTVYScale + mfTVYOffset, and their difference. The PSP has them as file statics with no map names.
 - Note (2026-12-04): `nextSegment__12cAnimChannelRif` (0x351A80, was func_00351A80) is the PSP's cAnimChannel::nextSegment(int&, const float), the one out-of-line helper of cAnimFrame::update/getDeriv on the PS2. The PSP's cAnimChannel/cAnimSegment wrap tChannelRecord/tSegmentRecord; their getSegment/checkTime/getDeriv are inline on the PS2. Declaring those classes is what's left before update/getDeriv can be written.
 - replay/replaycache (w3, 2026-12-04): `0x0026D390` `func_0026D390__12cReplayCacheUi(unsigned int frame)` truncates the recording at a frame: the covering command's Count becomes total - frame + 1 and RecordCursor ends after it. Checked PSP + July 17, none found (the PSP cReplayCache has no such method; no July 17 sections).
 - ai/control/wipeoutcontrol (w6, 2026-12-04): `D_004A4C08` (small data, a tAnimID; $gp+0x1B18) is the animation ID that cWipeoutControl::playWipeoutStuckAnim and cRider::flagEventWipeout pass as getAIAnimFrame's last argument. The PSP loads the same argument from 0x4C6300, which its map labels kPathRenderOffset (size 0x10, so not a real name for it). Checked PSP + July 17, none found.
