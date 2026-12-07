@@ -1677,3 +1677,10 @@ returns it by reference; indexing `getSkelMatrices()[i]` directly puts the multi
 no such accessor. Ruling: a `static inline` helper local to the `.cpp` (never in a header, never a new class member)
 with a descriptive name and a one-line comment saying it has no PSP counterpart is allowed, like the `Unk*` helpers
 in lib/spch, but only when it reaches MATCH. Functions that already match without it aren't rewritten to use it.
+- `restartstream__FP15STREAMHEADERtagi` (realcore/file/cmn/stream, 97.80%, equivalent, first written
+  2026-12-07): same size and calls; registers only in the first loop (retail loads `datastart` and copies it to the
+  chunk pointer, ours loads the chunk pointer directly), in the order of two loads and in the end-chunk stores.
+  Tried: `datatail` and chunk locals, switch / continue / `for (;;)` loop forms, direct field expressions.
+- `STREAM_create` (realcore/file/cmn/stream, 99.88%, equivalent, first written 2026-12-07): only the registers of
+  the constants -0x40 and 50 are swapped (a3 / a4). Tried: the order of the priority, free list and buffer end
+  stores, and other forms of the 0x40 alignment.

@@ -9,10 +9,12 @@ extern "C" {
 
 int STREAM_overhead(int, int, int);
 int STREAM_create(int, int, int, void* buffer, int bufferSize);
+void STREAM_setfilter(int handle, int filternum, int mask, int value, int tapnum);
 void STREAM_destroy(int handle);
 // PSP name; ends with the stream state at 0. STREAM_destroy calls it first.
 void STREAM_kill(int handle);
 int STREAM_queuefile(int handle, const char* fileName, int offset, int id);
+int STREAM_queuemem(int handle, void* data, int size, int id);
 void STREAM_cancelrequest(int handle, int request);
 // The next chunk that has arrived, or 0; it is held until released.
 unsigned char* STREAM_get(int handle);
@@ -37,6 +39,9 @@ int STREAM_buffersize(int handle);
 // Unnamed (in no symbol table): the handle's tap number, and how much of the stream's buffer is in use.
 int func_003E0C58(int handle);
 int func_003E15B8(int handle);
+// Unnamed: the id of the request the tap's next chunk belongs to, and the state of a request.
+int func_003E15E8(int handle);
+int func_003E16B0(int handle, int request);
 
 #ifdef __cplusplus
 }
