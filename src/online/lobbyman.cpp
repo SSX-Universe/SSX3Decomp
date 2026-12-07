@@ -12,6 +12,9 @@
 #include "main/ssxapp.h"
 #include "network/commsystem.h"
 #include "network/gamecomm.h"
+#include "ui/uiengine.h"
+#include "ui/uistatestack.h"
+#include "ui/uistate.h"
 #include "online/usbkeyboard.h"
 #include "online/voipman.h"
 #include "netconn.h"
@@ -64,6 +67,15 @@ INCLUDE_ASM("online/lobbyman", func_002591E8);
 INCLUDE_ASM("online/lobbyman", func_00259210);
 
 INCLUDE_ASM("online/lobbyman", func_00259230__FPQ26online5Event);
+#ifdef SKIP_ASM
+void func_00259230(online::Event* event)
+{
+    cRealFE* fe = SSXApp->m_pAptFE;
+    if (fe != 0) {
+        fe->mpUIEngine->getStateStack()->func_0039FAE8()->handleEvent(event->Type, event);
+    }
+}
+#endif
 
 INCLUDE_ASM("online/lobbyman", func_00259288__FPciPCcT2);
 #ifdef SKIP_ASM
@@ -557,6 +569,19 @@ void LobbyMan::func_0025B650()
 #endif
 
 INCLUDE_ASM("online/lobbyman", func_0025B688__8LobbyMan);
+#ifdef SKIP_ASM
+void LobbyMan::func_0025B688()
+{
+    if (mLobbyMan != 0) {
+        mLobbyMan->func_0025B800();
+        delete mLobbyMan;
+        mLobbyMan = 0;
+    }
+    if (cGameComm::mGameComm != 0) {
+        cGameComm::destroy();
+    }
+}
+#endif
 
 INCLUDE_ASM("online/lobbyman", func_0025B6D8__8LobbyMani);
 #ifdef SKIP_ASM
@@ -804,7 +829,16 @@ void LobbyMan::func_0025C610()
 }
 #endif
 
-INCLUDE_ASM("online/lobbyman", func_0025C878);
+INCLUDE_ASM("online/lobbyman", func_0025C878__8LobbyMan);
+#ifdef SKIP_ASM
+// Unnamed and uncalled: cancels the pending request while in state 8.
+void LobbyMan::func_0025C878()
+{
+    if (Unknown00 == 8) {
+        LobbyApiCancelCB(LobbyApi, mRequestId);
+    }
+}
+#endif
 
 INCLUDE_ASM("online/lobbyman", onauthentication__8LobbyManP12LobbyApiMsgT);
 #ifdef SKIP_ASM
@@ -1263,7 +1297,19 @@ void LobbyMan::onQuickMatchResponse(LobbyApiMsgT* msg)
 }
 #endif
 
-INCLUDE_ASM("online/lobbyman", func_0025EAA0);
+INCLUDE_ASM("online/lobbyman", func_0025EAA0__8LobbyManPCc);
+#ifdef SKIP_ASM
+// Unnamed and uncalled: asks the lobby whether the persona is online ('onln'); the answer goes to
+// onchallengeresponse.
+void LobbyMan::func_0025EAA0(const char* persona)
+{
+    char request[0x100];
+
+    request[0] = 0;
+    TagFieldSetString(request, sizeof(request), "PERS", persona);
+    LobbyApiRequestCB(LobbyApi, 'onln', request, LobbyFunctor<&LobbyMan::onchallengeresponse>::invoke, this);
+}
+#endif
 
 INCLUDE_ASM("online/lobbyman", onchallengeresponse__8LobbyManP12LobbyApiMsgT);
 #ifdef SKIP_ASM
@@ -1498,7 +1544,14 @@ int LobbyMan::func_0025F430()
 }
 #endif
 
-INCLUDE_ASM("online/lobbyman", func_0025F478);
+INCLUDE_ASM("online/lobbyman", func_0025F478__8LobbyManii);
+#ifdef SKIP_ASM
+// Unnamed and uncalled: challenges the player at index.
+void LobbyMan::func_0025F478(int index, int controller)
+{
+    func_0025F4C0(func_0025F1E0(index, 0), controller);
+}
+#endif
 
 INCLUDE_ASM("online/lobbyman", func_0025F4C0__8LobbyManPCci);
 #ifdef SKIP_ASM
@@ -2316,6 +2369,15 @@ int BuddyMan::func_002624F8(const cBXString* name)
 #endif
 
 INCLUDE_ASM("online/lobbyman", func_00262598__8BuddyMan);
+#ifdef SKIP_ASM
+int BuddyMan::func_00262598()
+{
+    if (UnknownCC == 0) {
+        return 0;
+    }
+    return DispListCount(UnknownCC);
+}
+#endif
 
 INCLUDE_ASM("online/lobbyman", func_002625C8__8BuddyMani);
 #ifdef SKIP_ASM
@@ -2465,7 +2527,19 @@ bool BuddyMan::func_00262A38(const char* name)
 }
 #endif
 
-INCLUDE_ASM("online/lobbyman", func_00262AB0);
+INCLUDE_ASM("online/lobbyman", func_00262AB0__8BuddyManRC9cBXString);
+#ifdef SKIP_ASM
+// Unnamed and uncalled: true when there is a message. It compares the first sender with name but ignores the
+// result.
+bool BuddyMan::func_00262AB0(const cBXString& name)
+{
+    for (const cPrivateMessage** it = mMessages.begin(); it != mMessages.end(); it++) {
+        strcmp((*it)->Unknown00, name);
+        return true;
+    }
+    return false;
+}
+#endif
 
 INCLUDE_ASM("online/lobbyman", func_00262AF0__8BuddyManPCciiibN25iT5T1iiii);
 #ifdef SKIP_ASM

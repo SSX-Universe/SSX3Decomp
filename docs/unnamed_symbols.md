@@ -919,3 +919,4 @@ No symbol table has names for these (config/symbol_addrs.txt, the PSP map and Ju
 - dirtysock/protoping-e: `D_0051EEE8`, ProtoPingResponse's RpcCallT binding.
 - dirtysock/rpc-e: `D_004A5B00` (gp+0x2A10), volatile, set while RpcDone waits on the queue semaphore.
 - dirtysock/tags: `func_003EF088`, returns 0; TagFieldSetEpoch calls it for the current time when given 0 (a stubbed-out clock, DirtySock's time call).
+- online/lobbyman (uncalled members, argument types from the registers): `LobbyMan::func_0025C878()` cancels the pending request in state 8; `LobbyMan::func_0025EAA0(const char*)` sends an 'onln' request for a persona with onchallengeresponse as the callback; `LobbyMan::func_0025F478(int, int)` challenges the player at an index; `BuddyMan::func_00262AB0(const cBXString&)` is true when there is any message (it compares the first sender but ignores the result).

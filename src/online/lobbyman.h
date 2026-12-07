@@ -90,6 +90,7 @@ public:
     void func_00261058(); // unnamed; handleEvent calls it before func_00261408 on event 0x115
     void func_00261408(); // unnamed; resets the buddy connection state (func_00262768, func_00261530)
     bool func_00262A38(const char* name); // unnamed; true when name is in the list at 0xAC
+    bool func_00262AB0(const cBXString& name); // unnamed and uncalled
     // Unnamed: makes the named player a buddy (kind 0), blocked (1; a blocked player becomes a temporary buddy
     // instead) or a temporary buddy (2), replacing the roster record they have. *result is func_002620D8's.
     void func_00261EF8(const char* name, int kind, int* result);
@@ -328,6 +329,9 @@ public:
     void func_0025FC48(); // unnamed
     void func_0025A948(); // unnamed; creates the lobby API
     void func_0025F4C0(const char* player, int controller); // unnamed; sends the challenge
+    void func_0025C878(); // unnamed and uncalled
+    void func_0025EAA0(const char* persona); // unnamed and uncalled
+    void func_0025F478(int index, int controller); // unnamed and uncalled
     void func_0025FB58(const char* player, int unknown); // unnamed
     void func_0025FC28(const char* player); // unnamed
     void func_0025D770(int room); // unnamed; asks about the room at index ('peek'; -1 sends an empty name)
