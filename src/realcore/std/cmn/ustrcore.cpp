@@ -29,6 +29,19 @@ int func_003DBCD8(const unsigned short* str, unsigned short ch)
 #endif
 
 INCLUDE_ASM("realcore/std/cmn/ustrcore", func_003DBD18);
+#ifdef SKIP_ASM
+int func_003DBD18(const unsigned short* str, const unsigned short* sub)
+{
+    int length = USTR_length(sub);
+    int index;
+    for (index = 0; str[index] != 0; index++) {
+        if (USTR_ncompare(&str[index], sub, length) == 0) {
+            return index;
+        }
+    }
+    return 0xFFFF;
+}
+#endif
 
 INCLUDE_ASM("realcore/std/cmn/ustrcore", USTR_compare);
 #ifdef SKIP_ASM
