@@ -144,9 +144,39 @@ void cUIState::addScreen(cUIScreen* screen)
 }
 #endif
 
-INCLUDE_ASM("ui/uistate", func_0039E778);
+INCLUDE_ASM("ui/uistate", hideScreens__8cUIState);
+#ifdef SKIP_ASM
+void cUIState::hideScreens()
+{
+    cUIScreen* screen = static_cast<cUIScreen*>(mScreens.first());
+    if (screen != 0) {
+        do {
+            cUIThing* root = &screen->mRootGroup;
+            if (root->isVisible()) {
+                root->setVisible(false);
+            }
+            screen = static_cast<cUIScreen*>(screen->next());
+        } while (!screen->isSentinel());
+    }
+}
+#endif
 
-INCLUDE_ASM("ui/uistate", func_0039E7F0);
+INCLUDE_ASM("ui/uistate", showScreens__8cUIState);
+#ifdef SKIP_ASM
+void cUIState::showScreens()
+{
+    cUIScreen* screen = static_cast<cUIScreen*>(mScreens.first());
+    if (screen != 0) {
+        do {
+            cUIThing* root = &screen->mRootGroup;
+            if (root->isVisible()) {
+                root->setVisible(true);
+            }
+            screen = static_cast<cUIScreen*>(screen->next());
+        } while (!screen->isSentinel());
+    }
+}
+#endif
 
 INCLUDE_ASM("ui/uistate", updateScreens__8cUIState);
 #ifdef SKIP_ASM
