@@ -114,6 +114,7 @@ public:
                         t4Vector& point, t4Vector& hitNormal, float& t) const;
     bool IsInBoxTransformed(const t3Vector& min, const t3Vector& max) const;
     float GetIdealParam() const;
+    int IsSphTreeInt(bxSphereTree* tree, tIntersectInfo* info, int max) const;
 
     /* 0x60 */ t4Vector p0;
     /* 0x70 */ t4Vector dp;
