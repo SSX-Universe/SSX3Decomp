@@ -971,16 +971,23 @@ t4Vector cPS2GraphicsMan::GetScreenCoord(const t4Vector& pos)
     float& rx = p.x;
     float& wx = p.x;
     wx = (float)(int)(rx - (2048.0f - (float)(Unknown5A30 >> 1)));
-    float& z = p.z;
     float& y = p.y;
     y = (float)(int)(y - (2048.0f - (float)(Unknown5A34 >> 1)));
-    int depth = (int)p.z;
-    if (depth < 0) {
-        depth = 0;
-    } else if (depth > 0xFFFFFF) {
-        depth = 0xFFFFFF;
+    float& z = p.z;
+    int depth = (int)z;
+    // A separate clamped value and the limit held in a variable keep retail's registers (the limit is loaded
+    // before the sign test).
+    int maxDepth = 0xFFFFFF;
+    int clamped;
+    if (depth >= 0) {
+        clamped = depth;
+        if (clamped > maxDepth) {
+            clamped = maxDepth;
+        }
+    } else {
+        clamped = 0;
     }
-    z = (float)depth;
+    z = (float)clamped;
     return p;
 }
 #endif
