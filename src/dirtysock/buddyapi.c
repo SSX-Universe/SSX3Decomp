@@ -33,6 +33,13 @@ typedef struct BuddySlotT {
     /* 0x10 */ BuddyCallbackT callback;
 } BuddySlotT;
 
+// A product's name in one language; the table ends with product 0. Size 0xC.
+typedef struct BuddyProdT {
+    /* 0x0 */ int product;
+    /* 0x4 */ short language;
+    /* 0x8 */ const char* text;
+} BuddyProdT;
+
 // The buddy API's state. Only what decompiled code uses is declared.
 struct BuddyApiRefT {
     /* 0x000 */ BuddyHostT* host;
@@ -76,10 +83,12 @@ void HasherDestroy(void* hasher);
 void* func_002591E8(int size); // DirtySock's alloc
 void func_00259210(void* ptr); // DirtySock's free
 int func_003F5D88(ProtoAriesRefT* ref); // the connection's millisecond tick
+extern BuddyProdT D_004512D8[];         // the product names
 extern int D_004512B0[];                // the tag of each request slot: 'addu', 'delu', 'send'
 extern const char* D_004512C0[];        // the SHOW text of each presence state
 
 void _BuddyApiDebug(BuddyApiRefT* ref, const char* prefix, BuddyMsgT* msg);
+void _BuddyApiPrintfCode(BuddyApiRefT* ref, const char* format, ...);
 void func_003F0568(BuddyApiRefT* ref);
 void func_003F0658(BuddyApiRefT* ref, int slot, BuddyCallbackT callback, void* userData, int timeout);
 void func_003F0610(BuddyApiRefT* ref, int state);
@@ -87,6 +96,25 @@ void BuddyApiFlush(BuddyApiRefT* ref);
 int BuddyApiDisconnect(BuddyApiRefT* ref);
 
 INCLUDE_ASM("dirtysock/buddyapi", _BuddyApiProd);
+#ifdef SKIP_ASM
+int _BuddyApiProd(BuddyApiRefT* ref, int product, const short* languages, int count, char* buffer, int size)
+{
+    int i;
+    int j;
+
+    for (i = 0; D_004512D8[i].product != 0; i++) {
+        if (D_004512D8[i].product == product) {
+            for (j = 0; j < count; j++) {
+                if (languages[j] == D_004512D8[i].language) {
+                    TagFieldDupl(buffer, size, D_004512D8[i].text);
+                    return D_004512D8[i].language;
+                }
+            }
+        }
+    }
+    return 0;
+}
+#endif
 
 INCLUDE_ASM("dirtysock/buddyapi", _BuddyApiPrintfCode);
 #ifdef SKIP_ASM
@@ -105,6 +133,46 @@ void _BuddyApiPrintfCode(BuddyApiRefT* ref, const char* format, ...)
 #endif
 
 INCLUDE_ASM("dirtysock/buddyapi", _BuddyApiDebug);
+#ifdef SKIP_ASM
+void _BuddyApiDebug(BuddyApiRefT* ref, const char* prefix, BuddyMsgT* msg)
+{
+    int kind = msg->kind;
+    int code = msg->code != 0 ? msg->code : '----';
+    const char* data = msg->data;
+    int length;
+    int binary;
+
+    if (kind == -1) {
+        kind = '****';
+        if (code == -1) {
+            code = 'conn';
+        } else if (code == 0xFEFEFEFE) {
+            code = 'disc';
+        } else {
+            code = '----';
+        }
+    }
+    _BuddyApiPrintfCode(ref, "%s%c%c%c%c/%c%c%c%c\n", prefix, kind >> 24, kind >> 16, kind >> 8, kind, code >> 24,
+                        code >> 16, code >> 8, code);
+    length = 0;
+    binary = 0;
+    for (; data[length] != 0 && data[length] < 0x7F; length++) {
+        if (data[length] < ' ' && (data[length] != '\t' && data[length] != '\n') && data[length] != '\r') {
+            binary = 1;
+            break;
+        }
+    }
+    if (length == 0) {
+        _BuddyApiPrintfCode(ref, " [null data]\n");
+    } else if (binary == 1) {
+        _BuddyApiPrintfCode(ref, " [binary data]\n");
+    } else if (length > 0x200) {
+        _BuddyApiPrintfCode(ref, " [long data]\n");
+    } else {
+        _BuddyApiPrintfCode(ref, "%s\n", data);
+    }
+}
+#endif
 
 INCLUDE_ASM("dirtysock/buddyapi", _BuddyApiTransact);
 #ifdef SKIP_ASM
