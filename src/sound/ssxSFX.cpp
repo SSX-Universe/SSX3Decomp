@@ -1124,8 +1124,6 @@ void cSSXAudio::CollisionSound(const cRider* rider, tInstanceRecord* inst, int m
 INCLUDE_ASM("sound/ssxSFX", Wipeout__9cSSXAudioP6cRiderf);
 #ifdef SKIP_ASM
 // The rider being listened to wiped out: the crowd reacts to how much boost was lost.
-// 95.70%: retail loads the 0.0f before the abs.s of the first test, this build after it (see
-// docs/problematic_functions.md).
 void cSSXAudio::Wipeout(cRider* rider, float boost)
 {
     int view = -1;
@@ -1135,11 +1133,11 @@ void cSSXAudio::Wipeout(cRider* rider, float boost)
         view = rider->ViewIndex;
     }
     if (GetFocusRider(view) == rider) {
-        if (fabsf(boost) <= 0.0f) {
+        if (EA::Math::fAbs(boost) <= 0.0f) {
             reinterpret_cast<cCrowdSys*>(this)->func_002A7438(view);
-        } else if (fabsf(boost) < 0.25f) {
+        } else if (EA::Math::fAbs(boost) < 0.25f) {
             reinterpret_cast<cCrowdSys*>(this)->func_002A73D8(0, view);
-        } else if (fabsf(boost) < 0.65f) {
+        } else if (EA::Math::fAbs(boost) < 0.65f) {
             reinterpret_cast<cCrowdSys*>(this)->func_002A73D8(1, view);
         } else {
             reinterpret_cast<cCrowdSys*>(this)->func_002A73D8(2, view);
