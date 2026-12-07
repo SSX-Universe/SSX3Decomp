@@ -130,6 +130,109 @@ found:
 #endif
 
 INCLUDE_ASM("snd/cmn/spktplay", SNDPKTPLAY_start);
+#ifdef SKIP_ASM
+// Sets a voice up for the channel's packets and starts it, trying each render mode until one plays.
+// Returns the sound's handle, or a negative error.
+// 89.71%, see docs/problematic_functions.md.
+int SNDPKTPLAY_start(int channel, void* format, void* attributes, void* opts)
+{
+    SNDSAMPLEFORMAT* sampleformat = (SNDSAMPLEFORMAT*)format;
+    SNDSAMPLEATTR* attr = (SNDSAMPLEATTR*)attributes;
+    SNDPLAYOPTS* options = (SNDPLAYOPTS*)opts;
+    SNDIPATCHHEADER patch;
+    int first;
+    int end;
+    int handle;
+    int index;
+    SNDPACKETCHAN* pc;
+    int numchan;
+    int rendermode;
+    int i = 0;
+
+    patch.numchan = sampleformat->channels;
+    patch.rendermode = attr->rendermode;
+    pc = sndpps.ppc[channel];
+    numchan = sampleformat->channels;
+    index = 0;
+    pc->sampleformat = *sampleformat;
+    pc->lastpackethandle = 0;
+    pc->totalframes = 0;
+    pc->outstandingframes = 0;
+    pc->masterCurrentPacket = 0;
+    pc->masterReleasePacket = 0;
+    pc->submitpacket = 0;
+    pc->releasepacket = 0;
+    for (; i < pc->sampleformat.channels; i++) {
+        pc->numPacketsProcessed[i] = 0;
+        pc->outstandingpackets[i] = 0;
+        pc->playpacket[i] = 0;
+        pc->ptsdata[i] = attr->ptsdata[i];
+    }
+
+    while ((rendermode = SNDI_validrendermode(&index, &patch)) != 0) {
+        SNDPLATFORM_getvoicerange(rendermode, &first, &end);
+        int voice = SNDVOICEI_alloc(numchan, 0x65, &handle, first, end);
+        if (voice < 0) {
+            pc->shandle = -9;
+        } else {
+        pc->shandle = handle;
+        pc->masterpacketchan = SNDPKTPLAYI_gethighchannel(voice, sampleformat->channels);
+
+        CHANPUB* chan = &D_0050A8E8.chan[voice];
+        chan->builtinazimuth = 0;
+        chan->bhandle = -1;
+        chan->azimuth = options->azimuth;
+        chan->initialdetune = attr->detune;
+        chan->progpitch = options->pitchmult;
+        chan->fadePer100Hz = 0;
+        chan->programmedVol = options->vol << 16;
+        chan->envduration = 0x7FFFFFFF;
+        chan->envvol = 0x7F0000;
+        chan->envpertick = 0;
+        chan->builtinvol = attr->vol;
+        chan->pitchbend = options->bend;
+        chan->numenvelopes = 1;
+        chan->curenvelope = 0;
+        chan->releaseenvelope = 0;
+        chan->Unknown60[0] = attr->fxlevel0;
+        chan->drylevel = options->drylevel;
+        chan->progfxlevel[0] = options->fxlevel0;
+        chan->bendrange = attr->bendrange * 100;
+        chan->patchkey = 0;
+        chan->ismaster = 0;
+        chan->paenvelope = 0;
+        chan->pvoltable = 0;
+        chan->pbendtable = 0;
+        chan->pvollfo = 0;
+        chan->ppitchlfo = 0;
+        for (i = 0; i < sampleformat->channels; i++) {
+            chan->azimuthOffsets[i] = attr->azimuth[i];
+        }
+        chan->frames = 0;
+        chan->sustainend = -1;
+        chan->samplerate = sampleformat->samplerate;
+        chan->samplerep = sampleformat->samplerep;
+        chan->rendermode = rendermode;
+        chan->numchan = sampleformat->channels;
+        chan->detunepitch = 0;
+        iSNDcalcpitch(voice);
+        iSNDcalcvol(voice);
+        SNDI_calcfxlevel(0, voice);
+
+        int error = SNDPLATFORM_packetplay(channel, voice, options->timemult, options->pad2, options->lowpasscutoff,
+                                           options->highpasscutoff, sampleformat, attr);
+        if (error >= 0) {
+            break;
+        }
+        for (i = 0; i < numchan; i++) {
+            SNDVOICEI_free(D_0050A8E8.chan[voice].voices[i]);
+        }
+        pc->shandle = error;
+        }
+    }
+    return pc->shandle;
+}
+#endif
 
 INCLUDE_ASM("snd/cmn/spktplay", SNDPKTPLAY_submit);
 #ifdef SKIP_ASM

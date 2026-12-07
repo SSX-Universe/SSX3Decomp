@@ -726,6 +726,9 @@ int SNDPKTPLAYI_gethighchannel(int key, int numchan);
 void* SNDPKTPLAYI_get(int chan, int platchan, int* numframes, int* continuation);
 void SNDPKTPLAYI_freeframes(int chan, int platchan, int frames);
 void SNDPLATFORM_packetplaydestroy(int chan);
+// Starts the voice on a packet channel; negative on failure.
+int SNDPLATFORM_packetplay(int chan, int voice, int timemult, int pad2, int lowpasscutoff, int highpasscutoff,
+                           SNDSAMPLEFORMAT* format, SNDSAMPLEATTR* attributes);
 void SNDMEMI_free(void* handle); // SNDPKTPLAY_stop calls it on each of a channel's buffers
 void SNDPLATFORM_set3dpos(int channel); // SND3dpos calls it for each channel it moves
 void iSNDcalcvol(int channel); // SNDmastervol calls these two for each channel it updates
