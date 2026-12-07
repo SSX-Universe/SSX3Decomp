@@ -53,7 +53,8 @@ struct BuddyApiRefT {
     /* 0x30C */ short languages[4];
     /* 0x314 */ char resource[0x40];
     /* 0x354 */ char date[0x40];
-    /* 0x394 */ char unk394[0x110];
+    /* 0x394 */ char unk394[0x100];
+    /* 0x494 */ char listResource[0x10];
     /* 0x4A4 */ void* hasher;
     /* 0x4A8 */ DispListT* roster;
     /* 0x4AC */ void* recvData;
@@ -69,6 +70,7 @@ struct BuddyApiRefT {
 };
 
 // dirtysock/lobbyhasher (not decompiled)
+void* HasherCreate(int size, int max);
 void* HasherFlush(void* hasher);
 void* HashStrFind(void* hasher, const char* name);
 void HasherDestroy(void* hasher);
@@ -142,6 +144,40 @@ void func_003F0150(char* name)
 #endif
 
 INCLUDE_ASM("dirtysock/buddyapi", func_003F0198);
+#ifdef SKIP_ASM
+// Splits a received message's USER address into USER, DOMN and RSRC and hands it on as 'chat'.
+void func_003F0198(BuddyApiRefT* ref, BuddyMsgT* msg)
+{
+    char record[0x800];
+    char user[0x100];
+    char* part;
+    char* split;
+
+    TagFieldDupl(record, sizeof(record), msg->data);
+    TagFieldGetString(TagFieldFind(record, "USER"), user, sizeof(user), "");
+    part = user;
+    TagFieldDelete(record, "USER");
+    split = strchr(part, '@');
+    if (split != 0) {
+        *split = 0;
+    }
+    TagFieldSetString(record, sizeof(record), "USER", part);
+    if (split != 0) {
+        part = split + 1;
+        split = strchr(part, '/');
+        if (split != 0) {
+            *split = 0;
+        }
+        TagFieldSetString(record, sizeof(record), "DOMN", part);
+        if (split != 0) {
+            TagFieldSetString(record, sizeof(record), "RSRC", split + 1);
+        }
+    }
+    msg->data = record;
+    msg->type = 'chat';
+    ref->recvCallback(ref, msg, ref->recvData);
+}
+#endif
 
 INCLUDE_ASM("dirtysock/buddyapi", func_003F02D0);
 
@@ -338,6 +374,36 @@ void BuddyApiFlush(BuddyApiRefT* ref)
 #endif
 
 INCLUDE_ASM("dirtysock/buddyapi", BuddyApiRoster);
+#ifdef SKIP_ASM
+DispListT* BuddyApiRoster(BuddyApiRefT* ref, BuddyCallbackT callback, void* userData)
+{
+    if (ref->roster == 0) {
+        char record[0x100];
+
+        ref->rosterCallback = callback;
+        ref->rosterData = userData;
+        ref->hasher = HasherCreate(1000, 2000);
+        ref->roster = DispListCreate(100, 100, 0);
+
+        record[0] = 0;
+        TagFieldSetString(record, sizeof(record), "LRSC", ref->listResource);
+        TagFieldSetString(record, sizeof(record), "LIST", "B");
+        TagFieldSetString(record, sizeof(record), "PRES", "Y");
+        TagFieldSetNumber(record, sizeof(record), "ID", 1);
+        _BuddyApiTransact(ref, 'RGET', record);
+
+        record[0] = 0;
+        TagFieldSetString(record, sizeof(record), "LRSC", ref->listResource);
+        TagFieldSetString(record, sizeof(record), "LIST", "I");
+        TagFieldSetString(record, sizeof(record), "PRES", "Y");
+        TagFieldSetNumber(record, sizeof(record), "ID", 2);
+        _BuddyApiTransact(ref, 'RGET', record);
+
+        DispListDirty(ref->roster, 1);
+    }
+    return ref->roster;
+}
+#endif
 
 INCLUDE_ASM("dirtysock/buddyapi", BuddyApiRosterList);
 #ifdef SKIP_ASM
