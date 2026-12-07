@@ -2,6 +2,7 @@
 #define BE_BEINTBAGT_H
 
 #include "common.h"
+#include "be/belibrary.h"
 #include "be/beintplayer.h"
 #include "ai/ridermetrix.h"
 #include "ai/rideranim.h"
@@ -61,5 +62,8 @@ public:
     int getTweakCycleAnim(int aiIndex, int grab) const;
     int getTweakName(int aiIndex, int grab) const;
 };
+
+// Sets up a character's default uber variant choices (unnamed).
+void func_00150558(int character, tUnknownBAGTData* data);
 
 #endif /* BE_BEINTBAGT_H */

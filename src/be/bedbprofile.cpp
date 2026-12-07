@@ -1,7 +1,9 @@
 #include "common.h"
+#include <string.h>
 #include "be/bedbprofile.h"
 #include "be/bedbbolt.h"
 #include "be/beintbolt.h"
+#include "be/beintbagt.h"
 #include "realmem.h"
 #include "bx/memman.h"
 
@@ -66,6 +68,87 @@ void cBEProfileLib::func_001515B8()
 #endif
 
 INCLUDE_ASM("be/bedbprofile", func_00151600__13cBEProfileLibii);
+#ifdef SKIP_ASM
+// Resets one character's career record; with resetSlots, the bolt slot table too.
+void cBEProfileLib::func_00151600(int character, int resetSlots)
+{
+    if (resetSlots) {
+        func_00151A88(character);
+    }
+    bPeak1RivalPtsChallengePlayed = 0;
+    bPeak2RivalPtsChallengePlayed = 0;
+    bPeak3RivalPtsChallengePlayed = 0;
+    bPeak1RivalTimeChallengePlayed = 0;
+    bPeak2RivalTimeChallengePlayed = 0;
+    bPeak3RivalTimeChallengePlayed = 0;
+    bPeak2Locked = 1;
+    bPeak3Locked = 1;
+    bPeak1TimeRCLocked = 1;
+    bPeak2TimeRCLocked = 1;
+    bPeak3TimeRCLocked = 1;
+    bPeak1FreeRCLocked = 1;
+    bPeak2FreeRCLocked = 1;
+    bPeak3FreeRCLocked = 1;
+    bPeak1TCLocked = 1;
+    bPeak2TCLocked = 1;
+    bPeak3TCLocked = 1;
+    bPeak1FCLocked = 1;
+    bPeak2FCLocked = 1;
+    bPeak3FCLocked = 1;
+    bFirstTimeWorldCircuit = true;
+    RaceDifficulty = 1;
+    RaceDifference = 0;
+    FreestyleDifficulty = 1;
+    FreestyleDifference = 0;
+    mVisitLocFlags = 0;
+    int i; // one counter for the first three loops, as retail's register use shows
+    memset(mPeakMainEventMedals, 0, sizeof(mPeakMainEventMedals));
+    tBETrackScore score;
+    memset(&score, 0, sizeof(score));
+    score.BestMedal = -1;
+    // Retail writes all the scores 17 times over.
+    for (i = 0; i < 17; i++) {
+        for (int j = 0; j < 26; j++) {
+            mScoreStats[j] = score;
+        }
+    }
+    for (i = 0; i < 1; i++) {
+        for (int location = 0; location < 23; location++) {
+            memset(mCollectibles[location][i].uiCollectedBits, 0,
+                sizeof(mCollectibles[location][i].uiCollectedBits));
+            mCollectibles[location][i].cTotalCollected = 0;
+        }
+    }
+    for (i = 0; i < 88; i++) {
+        mMissions[i].bIsLocked = cBELibrary::missionInfo[i].bStartLocked;
+        mMissions[i].bIsReady = 1;
+        mMissions[i].bIsAvailable = 0;
+        mMissions[i].bIsCompleted = 0;
+        mMissions[i].bIsShowIcon = cBELibrary::missionInfo[i].bStartShowIcon;
+    }
+    memset(&statDB, 1, sizeof(statDB));
+    statDB = cBELibrary::statDefault[character].start;
+    mMoney = 0;
+    mTotalMoneyEarned = 0;
+    func_001519E0(UnknownBC0);
+    func_00150558(UnknownBC0, &UnknownBE6);
+    memset(mCareerHighlights, 0, sizeof(mCareerHighlights));
+    memset(&mCareerBests, 0, sizeof(mCareerBests));
+    Messages.Count = 0;
+    for (int message = 0; message < 25; message++) {
+        tUnknownMessageEntry& entry = Messages.Entries[message]; // the reference gives retail's code
+        entry.Item = 0;
+        Messages.ReadFlags &= ~(1 << message);
+    }
+    for (int flag = 0; flag < 61; flag++) {
+        setFlag(flag, false);
+    }
+    MEM_fill(UnknownF28, 0, 4);
+    MEM_fill(bPosters, 0, 0x50);
+    mRadioMode = 0;
+    locLastHub = kLOCATION_HUB_A;
+}
+#endif
 
 INCLUDE_ASM("be/bedbprofile", func_001519E0__13cBEProfileLibi);
 #ifdef SKIP_ASM
