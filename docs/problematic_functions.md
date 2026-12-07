@@ -1700,6 +1700,14 @@ in lib/spch, but only when it reaches MATCH. Functions that already match withou
   largest-block search reloads the found block's size instead of reusing the compared value. The searches and the
   free-list insert are inline bodies of FREE_find, FREE_findlargest, FREE_remove and FREE_add. Tried: local inline
   helpers (same code), search loop forms, a `fromTop` local, a `freehead` local, retry loop and flag default forms.
+- `func_00251BB0` (mem/memcontain, 97.06%, equivalent, first written 2026-12-07): 4 bytes shorter. Only the
+  alignment nop before the block loop's test is missing; branches and registers match. Retail's loop keeps its
+  exit test at the top on an aligned label (so it had a loop note there); our `for`/`while` forms get the same
+  top test without the alignment and load the bottom block into v0 (93.82%, w5's form). The goto loop with
+  `block = mem->bottomblock; block = block->next;` fixes the registers. A `while (block != 0 && (address <
+  (data = ...) || ...))` loop gets the aligned label but keeps a second `block != 0` test after the loop
+  (92.21%). Tried: for, while, `for (;;)` with break, the PSP done-flag loop, continue forms, function-wide
+  locals, goto inside `for (;;)` or `do { } while (0)` (86%).
 | snd/cmn/sst | `SNDSTRMI_parseheader` | 78.41% | equivalent | Same calls, stores and tests. Retail loads the two request pointers and sets up the format/attribute addresses in another order and allocates the saved registers differently, notably in the user-data loop. Tried: ternary and if/else for the next request; volatile on the request pointers (volatile next gives 82% but breaks SNDSTRMI_getrequestptr). |
 | snd/cmn/sst | `SNDSTRMI_parsedata` | 95.33% | equivalent | Same logic. The second inlined byte swap gets its own stack slots (0x38/0x3C) where retail reuses the first one's result slot at 0x30, which shifts the registers around it. Tried: union, array, unsigned and const-reference forms of the swap, shared locals for the two swaps (91%), and a conditional expression. |
 | snd/cmn/sst | `SNDSTRMI_service` | 96.87% | equivalent | Same instructions apart from register choice: the frames left to submit and the 'more' flag are in s2/s1 where retail has s1/s2. Tried: declaration order, for/do loop forms, where the counter is decremented. |
