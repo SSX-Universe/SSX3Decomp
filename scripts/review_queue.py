@@ -435,6 +435,10 @@ def renamed_in_batch(lost, before):
     out = set()
     for name in lost:
         core = name.split("(")[0]
+        auto = re.match(r"func_([0-9A-Fa-f]{8})$", core)
+        if auto and core not in old and new_at.get(auto.group(1).upper(), core) != core:
+            out.add(name)                      # an auto-named placeholder (no symbol_addrs entry) now named
+            continue
         prefixes = [core + "__"]
         if "::" in core:                       # a demangled member: also its GCC 2.95 prefix, method__<len>Class
             cls, meth = core.rsplit("::", 1)
