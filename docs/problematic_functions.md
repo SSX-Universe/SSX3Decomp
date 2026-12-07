@@ -1694,3 +1694,9 @@ in lib/spch, but only when it reaches MATCH. Functions that already match withou
   formed and the registers after them differ. Tried: forms of the inlined `SNDI_ftoiround`, a channel-count local,
   `continue` for the one-channel case, the position of the `angle` assignment, a reassigned `turn` local (needed
   for retail's `subu`).
+- `SNDI_midiprocesstick__Fi` (snd/cmn/smidi, 98.65%, equivalent, first written 2026-12-07): same size; registers only
+  (retail keeps the status byte in a0 and masks it in place, with the channel in a4; ours differ), plus the order of
+  two argument moves. Tried: status / channel / mask variables of different scopes and types, statement order.
+- `SNDI_midiparsenoteon__FiP11SNDMIDICHANii` (snd/cmn/smidi, 92.57%, equivalent, first written 2026-12-07): one
+  `addiu` of the partial table address is scheduled later, and the option stores use other registers and load order.
+  Tried: option store order, operand order, an `unsigned short` azimuth local and casts, loop forms.
