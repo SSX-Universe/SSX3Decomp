@@ -11,12 +11,12 @@ Snapshot as of 2026-12-08.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 11,233 | 74.36% |
-| Partial | 371 | 2.46% |
-| Not started | 3,502 | 23.18% |
+| Matching | 11,238 | 74.39% |
+| Partial | 377 | 2.50% |
+| Not started | 3,491 | 23.11% |
 | **Total** | **15,106** | |
 
-Code matched: 2,079,208 of 3,333,268 bytes (62.38%).
+Code matched: 2,079,880 of 3,333,344 bytes (62.40%).
 
 ## Per-file summary
 
@@ -247,6 +247,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `sound/ps2soundman` | 12 | 0 | 0 | 12 |
 | `ui/uianimation` | 12 | 0 | 0 | 12 |
 | `worldpainter/quadtree` | 12 | 0 | 0 | 12 |
+| `dirtysock/lobbyutf8` | 5 | 6 | 0 | 11 |
 | `fe/feridermanager` | 10 | 1 | 0 | 11 |
 | `fe/festateeventselect` | 11 | 0 | 0 | 11 |
 | `fe/ovstatemission` | 11 | 0 | 0 | 11 |
@@ -29194,7 +29195,21 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `dirtysock/lobbyutf8`
 
-0 matching, 0 partial, 11 not started (11 total)
+5 matching, 6 partial, 0 not started (11 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `Utf8DecodeToUCS2` | Matching | 100.00% | 176 |
+| `Utf8TranslateTo8Bit` | Matching | 100.00% | 200 |
+| `Utf8EncodeFrom8Bit` | Partial | 97.38% | 168 |
+| `Utf8EncodeFromUCS2` | Matching | 97.22% | 144 |
+| `_Utf8Translate` | Partial | 97.11% | 152 |
+| `Utf8StrLen` | Matching | 96.67% | 120 |
+| `Utf8Strip` | Matching | 87.50% | 32 |
+| `_Utf8EncodeFromUCS2` | Partial | 76.60% | 120 |
+| `_Utf8DecodeToUCS2` | Partial | 69.87% | 184 |
+| `_Utf8GetNumBytes` | Partial | 63.44% | 64 |
+| `Utf8Replace` | Partial | 52.91% | 280 |
 
 ### `dirtysock/netconn`
 

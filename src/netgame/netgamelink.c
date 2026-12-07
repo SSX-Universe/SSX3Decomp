@@ -42,8 +42,8 @@ struct NetGameLinkRefT {
 
 // DirtySock rpc helpers (unplaced, see docs/notes/dirtysock_names.md): the first fills a call header with the
 // module and command tags, the second makes the call (synchronously when sync is 1).
-int func_003F4C98(void* call, int module, int command);
-int func_003F4C68(void* call, int sync, int arg0, int arg1, int arg2, int arg3, int arg4, int arg5, int arg6,
+int RpcBind(void* call, int module, int command);
+int RpcCall(void* call, int sync, int arg0, int arg1, int arg2, int arg3, int arg4, int arg5, int arg6,
                    void* arg7);
 int RpcPeek(void* buffer, int* size);
 void NetFree(void* ptr);
@@ -58,8 +58,8 @@ INCLUDE_ASM("netgame/netgamelink", NetGameLinkDestroy);
 #ifdef SKIP_ASM
 void NetGameLinkDestroy(NetGameLinkRefT* link)
 {
-    func_003F4C98(D_0051EE98, 'gmlk', 'dest');
-    func_003F4C68(D_0051EE98, 0, link->handle, 0, 0, 0, 0, 0, 1, 0);
+    RpcBind(D_0051EE98, 'gmlk', 'dest');
+    RpcCall(D_0051EE98, 0, link->handle, 0, 0, 0, 0, 0, 1, 0);
     NetFree(link);
 }
 #endif
@@ -89,12 +89,12 @@ NetGameLinkStatusT* NetGameLinkStatus(NetGameLinkRefT* link)
     }
     if (link->statusBusy == 0) {
         link->statusBusy = 1;
-        func_003F4C98(D_0051EEA8, 'gmlk', 'stat');
+        RpcBind(D_0051EEA8, 'gmlk', 'stat');
         if (!sync) {
-            func_003F4C68(D_0051EEA8, 0, link->handle, 0, 0, 0, (int)link->statusBuf, 0x150, (int)func_003E6878,
+            RpcCall(D_0051EEA8, 0, link->handle, 0, 0, 0, (int)link->statusBuf, 0x150, (int)func_003E6878,
                           link);
         } else {
-            func_003F4C68(D_0051EEA8, 1, link->handle, 0, 0, 0, (int)link->statusBuf, 0x150, 1, 0);
+            RpcCall(D_0051EEA8, 1, link->handle, 0, 0, 0, (int)link->statusBuf, 0x150, 1, 0);
             func_003E6878(0, 0, 0, 0, 0, 0, 0, 0, link);
         }
     }
@@ -150,8 +150,8 @@ int NetGameLinkRecv(NetGameLinkRefT* link, void* packet, int len)
         link->recvPos = 0;
         link->recvLen = -1;
         link->recvTime = RpcElapsed();
-        func_003F4C98(D_0051EEB8, 'gmlk', 'recv');
-        func_003F4C68(D_0051EEB8, 1, link->handle, (int)link->recvBuf, 0, 0, 0, 0, 0, 0);
+        RpcBind(D_0051EEB8, 'gmlk', 'recv');
+        RpcCall(D_0051EEB8, 1, link->handle, (int)link->recvBuf, 0, 0, 0, 0, 0, 0);
     }
     return result;
 }
@@ -172,8 +172,8 @@ int NetGameLinkSend(NetGameLinkRefT* link, void* packet, int len)
         return 0;
     }
     link->sendPos += len;
-    func_003F4C98(D_0051EEC8, 'gmlk', 'send');
-    func_003F4C68(D_0051EEC8, 1, link->handle, 0, (int)packet, len, 0, 0, 0, 0);
+    RpcBind(D_0051EEC8, 'gmlk', 'send');
+    RpcCall(D_0051EEC8, 1, link->handle, 0, (int)packet, len, 0, 0, 0, 0);
     return 1;
 }
 #endif

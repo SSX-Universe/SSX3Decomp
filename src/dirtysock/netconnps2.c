@@ -4,8 +4,8 @@
 
 // DirtySock rpc helpers (unplaced, see docs/notes/dirtysock_names.md): the first fills a call header with the
 // module and command tags, the second makes the call (sync 1 waits; 5 also passes a buffer and its size).
-int func_003F4C98(void* call, int module, int command);
-int func_003F4C68(void* call, int sync, int arg0, int arg1, int arg2, int arg3, int arg4, int arg5, int arg6,
+int RpcBind(void* call, int module, int command);
+int RpcCall(void* call, int sync, int arg0, int arg1, int arg2, int arg3, int arg4, int arg5, int arg6,
                    void* arg7);
 int RpcAliveEE(void);
 void RpcStartEE(int arg);
@@ -29,8 +29,8 @@ int NetConnStartup(const char* params)
         RpcStartEE(0);
         RpcSync();
     }
-    func_003F4C98(call, 'netw', 'crea');
-    func_003F4C68(call, 1, 0, '1731', (int)params, -1, 0, 0, 1, &D_004A4BA4);
+    RpcBind(call, 'netw', 'crea');
+    RpcCall(call, 1, 0, '1731', (int)params, -1, 0, 0, 1, &D_004A4BA4);
     D_004A4BA0 = 1;
     return 0;
 }
@@ -43,8 +43,8 @@ int NetConnQuery(const char* device, NetConfigRecT* list, int size)
     char call[0x10];
     int result;
 
-    func_003F4C98(call, 'netw', 'list');
-    func_003F4C68(call, 5, D_004A4BA4, 0, (int)device, -1, (int)list, size << 8, 1, &result);
+    RpcBind(call, 'netw', 'list');
+    RpcCall(call, 5, D_004A4BA4, 0, (int)device, -1, (int)list, size << 8, 1, &result);
     return result;
 }
 #endif
@@ -60,8 +60,8 @@ int NetConnConnect(const NetConfigRecT* config, const char* param)
     if (param == 0) {
         param = "";
     }
-    func_003F4C98(call, 'netw', 'star');
-    func_003F4C68(call, 1, D_004A4BA4, 0, (int)config, -1, 0, 0, 1, &result);
+    RpcBind(call, 'netw', 'star');
+    RpcCall(call, 1, D_004A4BA4, 0, (int)config, -1, 0, 0, 1, &result);
     return result;
 }
 #endif
@@ -78,33 +78,33 @@ int NetConnStatus(int kind, int data, void* buf)
         return D_004A4BA0;
     }
     if (kind == 'onln') {
-        func_003F4C98(call, 'netw', 'stat');
-        func_003F4C68(call, 1, D_004A4BA4, 'host', 0, 0, 0, 0, 1, &result);
+        RpcBind(call, 'netw', 'stat');
+        RpcCall(call, 1, D_004A4BA4, 'host', 0, 0, 0, 0, 1, &result);
         return result != 0;
     }
     if (kind == 'conn') {
-        func_003F4C98(call, 'netw', 'stat');
-        func_003F4C68(call, 5, D_004A4BA4, 'conn', 0, 0, data, (int)buf, 1, &result);
+        RpcBind(call, 'netw', 'stat');
+        RpcCall(call, 5, D_004A4BA4, 'conn', 0, 0, data, (int)buf, 1, &result);
         return result;
     }
     if (kind == 'host') {
-        func_003F4C98(call, 'netw', 'stat');
-        func_003F4C68(call, 1, D_004A4BA4, 'host', 0, 0, 0, 0, 1, &value);
+        RpcBind(call, 'netw', 'stat');
+        RpcCall(call, 1, D_004A4BA4, 'host', 0, 0, 0, 0, 1, &value);
         return value;
     }
     if (kind == 'addr') {
-        func_003F4C98(call, 'netw', 'stat');
-        func_003F4C68(call, 1, D_004A4BA4, 'addr', 0, 0, 0, 0, 1, &value);
+        RpcBind(call, 'netw', 'stat');
+        RpcCall(call, 1, D_004A4BA4, 'addr', 0, 0, 0, 0, 1, &value);
         return value;
     }
     if (kind == 'macx') {
-        func_003F4C98(call, 'netw', 'stat');
-        func_003F4C68(call, 5, D_004A4BA4, 'macx', 0, 0, data, (int)buf, 1, 0);
+        RpcBind(call, 'netw', 'stat');
+        RpcCall(call, 5, D_004A4BA4, 'macx', 0, 0, data, (int)buf, 1, 0);
         return 0;
     }
     if (kind == 'bbnd' || kind == 'type') {
-        func_003F4C98(call, 'netw', 'stat');
-        func_003F4C68(call, 1, D_004A4BA4, 'type', 0, 0, data, (int)buf, 1, &result);
+        RpcBind(call, 'netw', 'stat');
+        RpcCall(call, 1, D_004A4BA4, 'type', 0, 0, data, (int)buf, 1, &result);
         if (kind == 'bbnd') {
             result = (result >> 2) & 1;
         }
@@ -148,8 +148,8 @@ int NetConnDisconnect(void)
 {
     char call[0x10];
 
-    func_003F4C98(call, 'netw', 'shut');
-    func_003F4C68(call, 1, D_004A4BA4, 0, 0, 0, 0, 0, 1, 0);
+    RpcBind(call, 'netw', 'shut');
+    RpcCall(call, 1, D_004A4BA4, 0, 0, 0, 0, 0, 1, 0);
     return 0;
 }
 #endif
@@ -164,8 +164,8 @@ int NetConnShutdown(void)
         return -1;
     }
     NetConnDisconnect();
-    func_003F4C98(call, 'netw', 'dest');
-    func_003F4C68(call, 1, D_004A4BA4, 0, 0, 0, 0, 0, 1, 0);
+    RpcBind(call, 'netw', 'dest');
+    RpcCall(call, 1, D_004A4BA4, 0, 0, 0, 0, 0, 1, 0);
     D_004A4BA0 = 0;
     return 0;
 }

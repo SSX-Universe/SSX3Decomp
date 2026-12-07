@@ -3,8 +3,8 @@
 
 // DirtySock rpc helpers (unplaced, see docs/notes/dirtysock_names.md): the first fills a call header with the
 // module and command tags, the second makes the call with up to six arguments and stores the result.
-int func_003F4C98(void* call, int module, int command);
-int func_003F4C68(void* call, int arg0, int arg1, int arg2, int arg3, int arg4, int arg5, int arg6, int arg7,
+int RpcBind(void* call, int module, int command);
+int RpcCall(void* call, int arg0, int arg1, int arg2, int arg3, int arg4, int arg5, int arg6, int arg7,
                    int* result);
 
 INCLUDE_ASM("netgame/netgameutil", NetGameUtilCreate);
@@ -14,8 +14,8 @@ NetGameUtilRefT* NetGameUtilCreate(void)
     char call[0x10];
     int result;
 
-    func_003F4C98(call, 'gmut', 'crea');
-    func_003F4C68(call, 1, 0, 0, 0, 0, 0, 0, 1, &result);
+    RpcBind(call, 'gmut', 'crea');
+    RpcCall(call, 1, 0, 0, 0, 0, 0, 0, 1, &result);
     return (NetGameUtilRefT*)result;
 }
 #endif
@@ -26,8 +26,8 @@ void NetGameUtilDestroy(NetGameUtilRefT* ref)
 {
     char call[0x10];
 
-    func_003F4C98(call, 'gmut', 'dest');
-    func_003F4C68(call, 1, (int)ref, 0, 0, 0, 0, 0, 1, 0);
+    RpcBind(call, 'gmut', 'dest');
+    RpcCall(call, 1, (int)ref, 0, 0, 0, 0, 0, 1, 0);
 }
 #endif
 
@@ -38,8 +38,8 @@ void NetGameUtilReset(NetGameUtilRefT* ref)
 {
     char call[0x10];
 
-    func_003F4C98(call, 'gmut', 'rset');
-    func_003F4C68(call, 1, (int)ref, 0, 0, 0, 0, 0, 1, 0);
+    RpcBind(call, 'gmut', 'rset');
+    RpcCall(call, 1, (int)ref, 0, 0, 0, 0, 0, 1, 0);
 }
 #endif
 
@@ -50,8 +50,8 @@ int NetGameUtilConnect(NetGameUtilRefT* ref, int flags, const char* address)
     char call[0x10];
     int result;
 
-    func_003F4C98(call, 'gmut', 'conn');
-    func_003F4C68(call, 1, (int)ref, flags, (int)address, -1, 0, 0, 1, &result);
+    RpcBind(call, 'gmut', 'conn');
+    RpcCall(call, 1, (int)ref, flags, (int)address, -1, 0, 0, 1, &result);
     return result;
 }
 #endif

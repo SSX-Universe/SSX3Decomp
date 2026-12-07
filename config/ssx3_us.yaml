@@ -4537,7 +4537,7 @@ segments:
       - [0x2e81b0, c, _UnknownLib/func_003E71B0]  # needs to be sorted
       - [0x2e8218, c, _UnknownLib/func_003E7218]  # needs to be sorted
       - [0x2e82a0, c, _UnknownLib/func_003E72A0]  # needs to be sorted
-      - [0x2e8340, asm, dirtysock/protoping-e]
+      - [0x2e8340, c, dirtysock/protoping-e]
       - [0x2e86a8, c, dirtysock/lobbyapi]
       - [0x2ebe68, c, dirtysock/tags]
       - [0x2ef028, c, dirtysock/displist]
@@ -4545,19 +4545,19 @@ segments:
       - [0x2f0088, c, _UnknownLib/func_003EF088]  # needs to be sorted
       - [0x2f0090, c, _UnknownLib/func_003EF090]  # needs to be sorted
       - [0x2f0210, c, _UnknownLib/func_003EF210]  # needs to be sorted
-      - [0x2f0600, asm, dirtysock/lobbyutf8]
+      - [0x2f0600, c, dirtysock/lobbyutf8]
       - [0x2f0c68, c, _UnknownLib/func_003EFC68]  # needs to be sorted
       - [0x2f0cd8, c, _UnknownLib/func_003EFCD8]  # needs to be sorted
       - [0x2f0d30, c, _UnknownLib/func_003EFD30]  # needs to be sorted
       - [0x2f0e20, c, dirtysock/buddyapi]
-      - [0x2f3220, asm, dirtysock/cryptmd5]
-      - [0x2f43b0, asm, dirtysock/cryptssc2]
-      - [0x2f4860, asm, dirtysock/protoname-e]
+      - [0x2f3220, c, dirtysock/cryptmd5]
+      - [0x2f43b0, c, dirtysock/cryptssc2]
+      - [0x2f4860, c, dirtysock/protoname-e]
       - [0x2f4b18, c, dirtysock/netconnps2]
       - [0x2f5210, c, dirtysock/netconn]
       - [0x2f5330, c, dirtysock/dirtylibps2]
       - [0x2f53d0, c, _UnknownLib/func_003F43D0]  # needs to be sorted
-      - [0x2f5410, asm, dirtysock/rpc-e]
+      - [0x2f5410, c, dirtysock/rpc-e]
       - [0x2f6478, c, dirtysock/protoaries-e]
       - [0x2f6d88, c, _UnknownLib/func_003F5D88]  # needs to be sorted
       - [0x2f6da8, c, _UnknownLib/func_003F5DA8]  # needs to be sorted

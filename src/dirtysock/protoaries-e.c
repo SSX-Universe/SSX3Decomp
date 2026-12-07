@@ -31,8 +31,8 @@ typedef struct ProtoAriesVecT {
 
 // DirtySock rpc helpers (unplaced, see docs/notes/dirtysock_names.md): the first fills a call header with the
 // module and command tags, the second makes the call.
-int func_003F4C98(void* call, int module, int command);
-int func_003F4C68(void* call, int sync, int arg0, int arg1, int arg2, int arg3, int arg4, int arg5, int arg6,
+int RpcBind(void* call, int module, int command);
+int RpcCall(void* call, int sync, int arg0, int arg1, int arg2, int arg3, int arg4, int arg5, int arg6,
                    void* arg7);
 void* RpcAlloc(int size);
 void NetFree(void* ptr);
@@ -77,8 +77,8 @@ ProtoAriesRefT* ProtoAriesCreate(int size)
     SyncDCache(ref->sa, (char*)ref->sa + 0x20);
     SyncDCache(ref->recvBuf, ref->recvBuf + ref->bufSize);
     FlushCache(0);
-    func_003F4C98(D_00525F00, 'sess', 'crea');
-    func_003F4C68(D_00525F00, 1, 0, size, 0, 0, 0, 0, 1, ref);
+    RpcBind(D_00525F00, 'sess', 'crea');
+    RpcCall(D_00525F00, 1, 0, size, 0, 0, 0, 0, 1, ref);
     if (ref->handle == 0) {
         NetFree(ref);
         ref = 0;
@@ -91,8 +91,8 @@ INCLUDE_ASM("dirtysock/protoaries-e", ProtoAriesDestroy);
 #ifdef SKIP_ASM
 void ProtoAriesDestroy(ProtoAriesRefT* ref)
 {
-    func_003F4C98(D_00525F10, 'sess', 'dest');
-    func_003F4C68(D_00525F10, 1, ref->handle, 0, 0, 0, 0, 0, 1, 0);
+    RpcBind(D_00525F10, 'sess', 'dest');
+    RpcCall(D_00525F10, 1, ref->handle, 0, 0, 0, 0, 0, 1, 0);
     NetFree(ref);
 }
 #endif
@@ -122,8 +122,8 @@ int ProtoAriesListen(ProtoAriesRefT* ref, unsigned int addr, int port)
         ((unsigned char*)ref->sa)[4] = (unsigned char)val;
     }
     SyncDCache(ref->sa, (char*)ref->sa + 0x20);
-    func_003F4C98(D_00525F20, 'sess', 'conn');
-    func_003F4C68(D_00525F20, 0, ref->handle, 0, (int)ref->sa, 0x10, 0, 0, 0, 0);
+    RpcBind(D_00525F20, 'sess', 'conn');
+    RpcCall(D_00525F20, 0, ref->handle, 0, (int)ref->sa, 0x10, 0, 0, 0, 0);
     ref->recvLen = 0;
     return 0;
 }
@@ -133,8 +133,8 @@ INCLUDE_ASM("dirtysock/protoaries-e", ProtoAriesUnlisten);
 #ifdef SKIP_ASM
 int ProtoAriesUnlisten(ProtoAriesRefT* ref)
 {
-    func_003F4C98(D_00525F30, 'sess', 'disc');
-    func_003F4C68(D_00525F30, 0, ref->handle, 0, 0, 0, 0, 0, 0, 0);
+    RpcBind(D_00525F30, 'sess', 'disc');
+    RpcCall(D_00525F30, 0, ref->handle, 0, 0, 0, 0, 0, 0, 0);
     memset(ref->sa, 0, 0x20);
     ref->recvLen = 0;
     return 0;
@@ -145,8 +145,8 @@ INCLUDE_ASM("dirtysock/protoaries-e", ProtoAriesStatus);
 #ifdef SKIP_ASM
 int ProtoAriesStatus(ProtoAriesRefT* ref, int kind)
 {
-    func_003F4C98(D_00525F40, 'sess', 'stat');
-    func_003F4C68(D_00525F40, 0, ref->handle, 0, 0, 0, (int)ref->sa, 0x20, 1, 0);
+    RpcBind(D_00525F40, 'sess', 'stat');
+    RpcCall(D_00525F40, 0, ref->handle, 0, 0, 0, (int)ref->sa, 0x20, 1, 0);
     if (kind == 'port') {
         return GET16((unsigned char*)ref->sa + 2);
     }
@@ -202,8 +202,8 @@ int ProtoAriesSend(ProtoAriesRefT* ref, int kind, int tag, const char* data, int
     vec[1].len = size - 0xC;
     vec[1].data = data;
     vec[2].len = 0;
-    func_003F4C98(D_00525F50, 'sess', 'send');
-    func_003F4C68(D_00525F50, 2, ref->handle, 0, (int)vec, 0, 0, 0, 0, 0);
+    RpcBind(D_00525F50, 'sess', 'send');
+    RpcCall(D_00525F50, 2, ref->handle, 0, (int)vec, 0, 0, 0, 0, 0);
     return 0;
 }
 #endif
@@ -236,8 +236,8 @@ int ProtoAriesPeek(ProtoAriesRefT* ref, int* kind, int* tag, char** data)
                 ref->recvLen = 0;
                 ref->recvPos = ref->recvLen;
             }
-            func_003F4C98(D_00525F60, 'sess', 'recv');
-            func_003F4C68(D_00525F60, 0, ref->handle, 0, 0, 0, (int)ref->recvBuf, ref->bufSize,
+            RpcBind(D_00525F60, 'sess', 'recv');
+            RpcCall(D_00525F60, 0, ref->handle, 0, 0, 0, (int)ref->recvBuf, ref->bufSize,
                           (int)ProtoAriesRecvCB, ref);
         }
         return -1;
@@ -285,8 +285,8 @@ int ProtoAriesRecv(ProtoAriesRefT* ref, int* kind, int* tag, char* buf, int size
                 ref->recvLen = 0;
                 ref->recvPos = ref->recvLen;
             }
-            func_003F4C98(D_00525F70, 'sess', 'recv');
-            func_003F4C68(D_00525F70, 0, ref->handle, 0, 0, 0, (int)ref->recvBuf, ref->bufSize,
+            RpcBind(D_00525F70, 'sess', 'recv');
+            RpcCall(D_00525F70, 0, ref->handle, 0, 0, 0, (int)ref->recvBuf, ref->bufSize,
                           (int)ProtoAriesRecvCB, ref);
         }
     }

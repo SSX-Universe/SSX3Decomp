@@ -48,7 +48,7 @@ INCLUDE_ASM("dirtysock/netconn", NetConnIdle);
 #ifdef SKIP_ASM
 extern int D_004A4BA0;          // gp+0x1AB0: set once NetConnStartup (netconnps2) has run
 extern unsigned int D_004A4BAC; // gp+0x1ABC: when the rpc layer may next run
-void func_003F4A78(void);       // the rpc layer update (unplaced, see docs/notes/dirtysock_names.md)
+void RpcDone(void);       // the rpc layer update (unplaced, see docs/notes/dirtysock_names.md)
 
 void NetConnIdle(void)
 {
@@ -61,7 +61,7 @@ void NetConnIdle(void)
         }
         D_004A4BAC = RpcElapsed() + 5;
     }
-    func_003F4A78();
+    RpcDone();
     for (i = 15, idle = _NetConn_Idle; i >= 0; i--, idle++) {
         if (idle->func != 0) {
             idle->func(idle->ref, RpcElapsed());
