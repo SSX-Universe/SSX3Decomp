@@ -47,11 +47,41 @@ struct tUnknownStreamInfo {
     /* 0x28 */ char Unknown28[0x8];
 };
 
-// A sample format (name unknown); a stream keeps one at 0x14.
-struct tUnknownSndFormat {
-    /* 0x0 */ unsigned short Unknown0; // the sample rate
-    /* 0x2 */ unsigned char Unknown2;  // the channel count
-    /* 0x3 */ unsigned char Unknown3;  // the codec
+// Sample format, attributes, description and packet (PSP types and field names).
+struct SNDSAMPLEFORMAT {
+    /* 0x0 */ unsigned short samplerate;
+    /* 0x2 */ unsigned char channels;
+    /* 0x3 */ unsigned char samplerep; // the codec
+};
+
+struct SNDSAMPLEATTR {
+    /* 0x00 */ short detune;
+    /* 0x02 */ signed char priority;
+    /* 0x03 */ signed char vol;
+    /* 0x04 */ signed char pan;
+    /* 0x05 */ signed char fxlevel0;
+    /* 0x06 */ signed char bendrange;
+    /* 0x07 */ unsigned char platformver;
+    /* 0x08 */ unsigned short rendermode;
+    /* 0x0A */ char padchar[2];
+    /* 0x0C */ unsigned short azimuth[6];
+    /* 0x18 */ void* ptsdata[6];
+    /* 0x30 */ int tsdatasize[6];
+    /* 0x48 */ void* puserdata[4];
+    /* 0x58 */ int userdatasize[4];
+};
+
+struct SNDSAMPLEDESC {
+    /* 0x0 */ unsigned int totalframes;
+    /* 0x4 */ void* psamples[6];
+};
+
+struct SNDPACKET {
+    /* 0x00 */ SNDSAMPLEFORMAT ssf;
+    /* 0x04 */ unsigned int numframes : 31;
+    /* 0x04 */ unsigned int continuation : 1;
+    /* 0x08 */ int sizeofsamples;
+    /* 0x0C */ void* psamples[6];
 };
 
 // An entry of a stream's table at 0x104 (name unknown); SNDSTRMI_startstream passes each one in use to func_003B8CC8.
@@ -68,14 +98,14 @@ struct tUnknownSndStream {
     /* 0x00 */ volatile int Unknown00; // the realcore stream handle (SNDSTRM_setgreedylevel passes it to STREAM_setgreedylevel)
     /* 0x04 */ volatile int Unknown04; // the voice handle SNDpitchmult takes
     /* 0x08 */ volatile int Unknown08; // the packet player handle (SNDSTRM_destroy passes it to SNDPKTPLAY_destroy)
-    /* 0x0C */ char Unknown0C[0x4];
-    /* 0x10 */ char Unknown10; // SNDSTRMI_startstream sets it
+    /* 0x0C */ volatile int Unknown0C; // the request counter SNDSTRMI_queue builds request handles from
+    /* 0x10 */ volatile signed char Unknown10; // 1 once the packet player runs; 2 when it must restart with a new format
     /* 0x11 */ volatile char Unknown11; // nonzero when SNDSTRM_destroy leaves the realcore stream alone
     /* 0x12 */ char Unknown12[0x2];
-    /* 0x14 */ unsigned short Unknown014; // the sample rate of the playing request (SNDSTRM_requeststatus)
-    /* 0x16 */ char Unknown016[0x2];
-    /* 0x18 */ unsigned short Unknown018; // the sample rate of the queued requests
-    /* 0x1A */ char Unknown01A[0xD2];
+    /* 0x14 */ SNDSAMPLEFORMAT Unknown014; // the format of the playing request
+    /* 0x18 */ SNDSAMPLEFORMAT Unknown018; // the format of the queued requests
+    /* 0x1C */ SNDSAMPLEATTR Unknown01C;   // the playing request's attributes
+    /* 0x84 */ SNDSAMPLEATTR Unknown084;   // the queued requests' attributes
     /* 0xEC */ signed char Unknown0EC;   // the volume SNDSTRM_vol / SNDSTRM_autovol last set
     /* 0xED */ char Unknown0ED[0x3];
     /* 0xF0 */ unsigned char Unknown0F0; // the value func_003B8010 last set
@@ -90,22 +120,26 @@ struct tUnknownSndStream {
     /* 0x102 */ char Unknown102[0x2];
     /* 0x104 */ struct tUnknownSndStreamEntry Unknown104[1];
     /* 0x11C */ struct tUnknownSndRequest* Unknown11C; // the stream's request list (PSP: +0x120)
-    /* 0x120 */ char Unknown120[0x8];                  // the rest of that list (tail and count)
-    /* 0x128 */ char Unknown128[0xC];                  // the free request list (head, tail, count)
-    /* 0x134 */ struct tUnknownSndRequest* Unknown134; // SNDSTRMI_removerequest clears it with its request
+    /* 0x120 */ char Unknown120[0x4];                  // that list's tail
+    /* 0x124 */ int Unknown124;                        // that list's count
+    /* 0x128 */ char Unknown128[0x8];                  // the free request list (head, tail)
+    /* 0x130 */ int Unknown130;                        // the free request list's count
+    /* 0x134 */ struct tUnknownSndRequest* volatile Unknown134; // SNDSTRMI_removerequest clears it with its request
 };
 
 // A queued stream request (no known name); a stream's requests form a list. Only the fields decompiled code uses.
 struct tUnknownSndRequest {
     /* 0x0 */ tUnknownSndRequest* next;
-    /* 0x4 */ char Unknown04[0x8];
-    /* 0xC */ int handle;
-    /* 0x10 */ char Unknown10[0x4];
-    /* 0x14 */ unsigned int Unknown14; // samples played
-    /* 0x18 */ unsigned int Unknown18; // samples in the request
-    /* 0x1C */ unsigned int Unknown1C; // samples buffered
-    /* 0x20 */ int Unknown20; // SNDSTRM_modifyhold sets it
+    /* 0x4 */ char Unknown04[0x4];
+    /* 0x8 */ int Unknown08; // the realcore stream request
+    /* 0xC */ volatile int handle;
+    /* 0x10 */ unsigned int Unknown10; // the data rate
+    /* 0x14 */ volatile unsigned int Unknown14; // samples played
+    /* 0x18 */ volatile unsigned int Unknown18; // samples in the request
+    /* 0x1C */ volatile unsigned int Unknown1C; // samples buffered
+    /* 0x20 */ volatile int Unknown20; // the milliseconds to buffer before it plays; negative holds it (SNDSTRM_modifyhold sets it)
     /* 0x24 */ unsigned char Unknown24; // zero until the request has started
+    /* 0x25 */ unsigned char Unknown25[0x3]; // nonzero first byte: the data's words are byte-swapped
 };
 
 #include "sndsysopts.h"
@@ -223,7 +257,7 @@ int SNDseqstop(int handle); // stops a MIDI sequence and its notes; 0 on success
 int SNDSTRM_requeststatus(int handle, SNDREQUESTSTATUS* status);
 int SNDSTRM_pitchmult(int handle, int pitch); // 0, or -8 for a bad handle
 int SNDSTRM_setazimuth(int handle, int azimuth, int elevation); // 0, or -8 for a bad handle
-void SNDSTRM_purge(int handle);
+int SNDSTRM_purge(int handle); // 0, or -8 for a bad handle
 int SNDSTRM_overhead(int requests, int priority);
 // Creates a stream in buffer; returns its handle.
 int SNDSTRM_create(SNDPLAYOPTS* opts, int requests, int priority, void* buffer, int size);
@@ -235,18 +269,24 @@ int SNDSTRMI_destroyall();                        // destroys every stream; 0
 void SNDSTRMI_removerequest(int request);         // moves a request to its stream's free list
 void SNDSTRMI_releasecallback(void* frames);      // the packet player's release function
 void SNDSTRMI_service();                          // the streams' server client
-int SNDSTRMI_calcdatarate(tUnknownSndFormat* format); // the data rate of a format
+// The packet player's frames function; clientdata is the stream.
+void SNDSTRMI_framescallback(int channel, unsigned int frames, void* clientdata);
+int SNDSTRMI_isheld(tUnknownSndStream* stream);   // whether the stream waits for more data
+int SNDSTRMI_calcdatarate(SNDSAMPLEFORMAT* format); // the data rate of a format
 void SNDSTRMI_startstream(tUnknownSndStream* stream); // starts the stream's packet player
 // Handles a stream chunk: 1, or 0 for a header chunk.
 int SNDSTRMI_parsechunk(int handle, void* chunk);
 void SNDSTRMI_parsedata(tUnknownSndStream* stream, void* chunk);
-void SNDSTRMI_parseheader(int handle, void* chunk);
+int SNDSTRMI_parseheader(int handle, void* chunk); // 0
 void func_003B8CC8(int voice, tUnknownSndStreamEntry* entry);
 int SNDPKTPLAY_destroy(int channel);
 // Starts a packet player and returns its voice handle (the argument types aren't confirmed).
 int SNDPKTPLAY_start(int channel, void* format, void* attributes, void* opts);
 // Doubly linked list helpers (names unknown): push node onto the front, and unlink it.
 void func_003C6288(void* list, void* node);
+void func_003C6278(void* list); // empties a list
+void func_003C62B8(void* list, void* node);
+void* func_003C62E8(void* list); // takes the list's first node, or 0
 void func_003C6320(void* list, void* node);
 int SNDSTRMI_queue(int handle, int priority, const char* name, int offset, int flags); // queues a file (SNDSTRM_queuefile passes flags 0)
 int SNDSTRM_queuefile(int handle, int priority, const char* name, int offset); // queues a file
@@ -638,6 +678,9 @@ struct TAGGEDPATCH {
     /* 0x2 */ unsigned char platform;
     /* 0x3 */ unsigned char flags;
 };
+// Reads a tagged patch's header.
+void SNDI_patchtohdr(void* bank, TAGGEDPATCH* patch, SNDSAMPLEFORMAT* format, SNDSAMPLEATTR* attributes,
+                     SNDSAMPLEDESC* description, unsigned char* flags);
 int SNDBANKI_findfreekey(void);
 int SNDBANKI_playtimbre(int a, int b, void* bank, SNDPLAYOPTS* options, SNDIPATCHHEADER* patch, int keynum,
                         int velocity, int detune);

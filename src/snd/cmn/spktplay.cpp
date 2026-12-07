@@ -1,22 +1,6 @@
 #include "common.h"
 #include "snd.h"
 
-// A sample format (PSP type and field names). Size 0x4.
-struct SNDSAMPLEFORMAT {
-    /* 0x0 */ unsigned short samplerate;
-    /* 0x2 */ unsigned char channels;
-    /* 0x3 */ unsigned char samplerep;
-};
-
-// A packet the client submits (PSP type and field names).
-struct SNDPACKET {
-    /* 0x00 */ SNDSAMPLEFORMAT ssf;
-    /* 0x04 */ unsigned int numframes : 31;
-    /* 0x04 */ unsigned int continuation : 1;
-    /* 0x08 */ int sizeofsamples;
-    /* 0x0C */ void* psamples[6];
-};
-
 // A queued packet (PSP type and field names). Size 0x20.
 struct SNDPACKETENTRY {
     /* 0x00 */ int handle;

@@ -24,10 +24,10 @@ int SNDSTRM_requeststatus(int handle, SNDREQUESTSTATUS* status)
         } else {
             if (stream->Unknown11C == request) {
                 status->state = 2;
-                rate = stream->Unknown014;
+                rate = stream->Unknown014.samplerate;
             } else {
                 status->state = 1;
-                rate = stream->Unknown018;
+                rate = stream->Unknown018.samplerate;
             }
             status->currenttime = func_003C64A8(func_003C6380(request->Unknown14, 1000), rate);
             status->timetoend = func_003C64A8(func_003C6380(request->Unknown18 - request->Unknown14, 1000), rate);
