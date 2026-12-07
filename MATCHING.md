@@ -11,12 +11,12 @@ Snapshot as of 2026-12-07.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 11,148 | 73.80% |
+| Matching | 11,152 | 73.82% |
 | Partial | 367 | 2.43% |
-| Not started | 3,591 | 23.77% |
+| Not started | 3,587 | 23.75% |
 | **Total** | **15,106** | |
 
-Code matched: 2,048,160 of 3,333,248 bytes (61.45%).
+Code matched: 2,051,776 of 3,333,248 bytes (61.55%).
 
 ## Per-file summary
 
@@ -47,8 +47,8 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/fepopup` | 80 | 3 | 0 | 83 |
 | `sound/ssxAudio` | 82 | 1 | 0 | 83 |
 | `main/gamestate` | 79 | 3 | 1 | 83 |
+| `fe/festatenetchallenge` | 72 | 7 | 0 | 79 |
 | `main/visualeffectsmenu` | 79 | 0 | 1 | 80 |
-| `fe/festatenetchallenge` | 71 | 7 | 1 | 79 |
 | `ai/ridermetrix` | 76 | 0 | 0 | 76 |
 | `visualfx/renderstateman` | 74 | 1 | 0 | 75 |
 | `fe/fememcard` | 67 | 0 | 0 | 67 |
@@ -157,6 +157,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `visualfx/splashfx` | 14 | 6 | 0 | 20 |
 | `ai/control/boardpresscontrol` | 18 | 1 | 0 | 19 |
 | `ai/riderevent` | 19 | 0 | 0 | 19 |
+| `be/bedbprofile` | 17 | 2 | 0 | 19 |
 | `camera/race/racecontroller` | 19 | 0 | 0 | 19 |
 | `dirtysock/displist` | 19 | 0 | 0 | 19 |
 | `dirtysock/tags` | 19 | 0 | 26 | 45 |
@@ -172,7 +173,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ai/control/wipeoutcontrol` | 17 | 1 | 0 | 18 |
 | `ai/motion/wipeoutmotion` | 16 | 2 | 0 | 18 |
 | `ai/riderhandler` | 17 | 1 | 0 | 18 |
-| `be/bedbprofile` | 16 | 2 | 1 | 19 |
 | `bx/appman` | 18 | 0 | 0 | 18 |
 | `camera/race/fromfrontchasealgo` | 18 | 0 | 0 | 18 |
 | `camera/trigger/cameratriggerlist` | 18 | 0 | 0 | 18 |
@@ -237,6 +237,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `intersect/intersect` | 12 | 0 | 0 | 12 |
 | `intersect/worldsphere` | 11 | 1 | 0 | 12 |
 | `main/aivisualeffectsmenu` | 12 | 0 | 0 | 12 |
+| `object/fencenode` | 11 | 1 | 1 | 13 |
 | `object/flexbridgenode` | 8 | 4 | 0 | 12 |
 | `object/floatingnode` | 12 | 0 | 0 | 12 |
 | `object/railmodifier` | 10 | 2 | 0 | 12 |
@@ -249,7 +250,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/festateeventselect` | 11 | 0 | 0 | 11 |
 | `fe/ovstatemission` | 11 | 0 | 0 | 11 |
 | `main/inputsync` | 10 | 1 | 0 | 11 |
-| `object/fencenode` | 10 | 1 | 2 | 13 |
 | `online/dnasman` | 10 | 1 | 0 | 11 |
 | `realcore/system/cmn/printstr` | 11 | 0 | 0 | 11 |
 | `replay/replaycache` | 11 | 0 | 0 | 11 |
@@ -2068,6 +2068,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_UnknownLib/func_003C15D8` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003C2440` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003C25E0` | 1 | 0 | 0 | 1 |
+| `_UnknownLib/func_003C3010` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003C3178` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003C3300` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003C3358` | 1 | 0 | 0 | 1 |
@@ -23311,7 +23312,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_UnknownLib/func_003C3010`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `SNDPLATFORM_timemult(int, int)` | Matching | 97.83% | 184 |
 
 ### `_UnknownLib/func_003C30C8`
 
@@ -27421,7 +27426,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `be/bedbprofile`
 
-16 matching, 2 partial, 1 not started (19 total)
+17 matching, 2 partial, 0 not started (19 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -27433,6 +27438,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cBEProfileLib::setLocationVisited(eBELocationID, bool)` | Matching | 100.00% | 48 |
 | `cBECharProfileDB::func_00152460(eBELocationID, eBEGameEvent, unsigned int)` | Matching | 100.00% | 200 |
 | `cBEProfileLib::func_00151A88(int)` | Matching | 99.96% | 328 |
+| `cBEProfileLib::func_00151600(int, int)` | Matching | 99.60% | 992 |
 | `cBEProfileLib::func_001513B8` | Matching | 99.22% | 512 |
 | `cBEProfileLib::func_001521F0` | Matching | 98.81% | 336 |
 | `cBEProfileLib::func_001520E8(int *)` | Matching | 98.48% | 264 |
@@ -30074,7 +30080,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/festatenetchallenge`
 
-71 matching, 7 partial, 1 not started (79 total)
+72 matching, 7 partial, 0 not started (79 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -30105,6 +30111,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFEStateChatRoom::onInputBegin(cUIInput *)` | Matching | 99.52% | 168 |
 | `cFEStateChallengeReceivedPopup::func_001B0C08` | Matching | 99.39% | 296 |
 | `cFEStateChallengePopup::func_001AF688` | Matching | 99.25% | 160 |
+| `cFEStateChatRoom::func_001B27B0(int)` | Matching | 99.22% | 1312 |
 | `cFEStateChallengeReceivedPopup::onCreateScreen` | Matching | 99.16% | 592 |
 | `cFEStateChallengePopup::onWidgetEvent(cUIThing *, unsigned int)` | Partial | 99.09% | 1104 |
 | `cFEStateOnlineCharacterSelect::onWidgetEvent(cUIThing *, unsigned int)` | Matching | 99.03% | 600 |
@@ -33173,11 +33180,12 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `object/fencenode`
 
-10 matching, 1 partial, 2 not started (13 total)
+11 matching, 1 partial, 1 not started (13 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cFenceNode::~cFenceNode(void)` | Matching | 99.96% | 104 |
+| `cFenceNode::setupFence` | Matching | 99.64% | 1128 |
 | `cFenceNode::render` | Matching | 99.16% | 488 |
 | `cFenceNode::update` | Matching | 98.77% | 336 |
 | `cFenceNode::makeNeighbour(tInstanceRecord *, bool)` | Matching | 98.76% | 360 |
