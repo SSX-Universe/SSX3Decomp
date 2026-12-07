@@ -22,6 +22,9 @@ class cUIFontInterface;
 class cBE;
 class cInput;
 class cConsoleConfig;
+class cAnimDataBase;
+class cGameAnimMap;
+class cInputMap;
 
 class cSSXApp : public cAppMan {
 public:
@@ -35,6 +38,7 @@ public:
     void parseCommandLine(int argc, char** argv);
     void startGameLoad();
     void initload();
+    cInputMap* loadInputMap(const char* name);
     void initLocale();
     void activateBEOptions();
     void startFELoad();
@@ -69,7 +73,9 @@ public:
     /* 0x84 */ cGame* Game;
     /* 0x88 */ cUIFontInterface* FontInterface; // PSP name from its destructor call
     /* 0x8C */ cFELocale* FELocale; // PSP 0x90
-    /* 0x90 */ char Unknown90[0xC];
+    /* 0x90 */ cAnimDataBase* AnimDataBase; // these two: PSP names
+    /* 0x94 */ cGameAnimMap* GameAnimMap;
+    /* 0x98 */ char Unknown98[0x4];
     /* 0x9C */ cConsoleConfig* ConsoleConfig; // PSP name from its accessor
     /* 0xA0 */ int LoadIconTextureID; // PSP 0xA4
     /* 0xA4 */ cLoadIndicator* LoadIndicator; // PSP name from its accessor
@@ -81,14 +87,15 @@ public:
     /* 0xC8 */ cBXString Password;
     /* 0xCC */ cBXString CommandLineTrack;
     /* 0xD0 */ int UnknownD0;
-    /* 0xD4 */ int UnknownD4;
-    /* 0xD8 */ int UnknownD8;
-    /* 0xDC */ int UnknownDC;
-    /* 0xE0 */ int UnknownE0;
-    /* 0xE4 */ int UnknownE4;
-    /* 0xE8 */ int UnknownE8;
-    /* 0xEC */ int UnknownEC[11];
-    /* 0x118 */ int Unknown118;
+    // The loaded big files. PSP names, except that the PS2 keeps one texture file per character set.
+    /* 0xD4 */ int mAudioBigFile;
+    /* 0xD8 */ int mMusicBigFile;
+    /* 0xDC */ int mMusic2BigFile;
+    /* 0xE0 */ int mSpeechBigFile;
+    /* 0xE4 */ int mScriptDataBigFile;
+    /* 0xE8 */ int mModelBigFile;
+    /* 0xEC */ int mTextureBigFile[11];
+    /* 0x118 */ int mRewardsBigFile;
     /* 0x11C */ cFEAsyncManager* FEAsyncManager; // PSP name from its accessor
 };
 
@@ -100,5 +107,13 @@ extern int D_004A4540;
 extern bool EnableOnline;
 // Loads the IOP modules for the network adaptor, modem, USB keyboard and DirtySock, and sets EnableOnline.
 void initOnline();
+// The model, rewards and character texture big files initload adds (see docs/unnamed_symbols.md).
+extern const char* D_004A29C8;
+extern const char* D_004A29CC;
+extern const char* D_00442100[11];
+// Adds one more big file of its own (unnamed).
+void func_00256188();
+// Run by initload between starting the audio and setting its volumes (unnamed).
+void func_0031A6B8();
 
 #endif /* MAIN_SSXAPP_H */
