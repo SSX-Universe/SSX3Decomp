@@ -1597,6 +1597,16 @@ of the two tests: all give either `sltu`/`sltiu` (93.3%) or one shared 1 with `m
   or `return` (98.5%, the form kept); an early return for a blocked sender; a signed loop index; the event
   type local before or after the lobby pointer.
 
+## online/lobbyman: LobbyMan::onauthentication (96.10%)
+
+- **Symbol:** `onauthentication__8LobbyManP12LobbyApiMsgT`
+- **Best:** 96.10%; same behaviour, same size (1152 bytes).
+- **Differs:** register allocation of the addresses computed before the persona loop. Retail keeps
+  `&Unknown48` in fp and spills the SPAM buffer's address to the stack; ours keeps the buffer's address in fp
+  and spills `&Unknown48`, which shifts the three stack slots after it. Retail also sets up
+  func_003EFD30's length argument before its text argument, and uses v0 where ours uses v1 for the 1 stored in
+  Unknown18.
+- **Tried:** the strlen result in a local, a 3-byte and a 16-byte SPAM buffer.
 
 ## online/lobbyman: LobbyMan::~LobbyMan (99.92%)
 

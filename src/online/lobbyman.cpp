@@ -2023,8 +2023,9 @@ inline void BuddyMan::func_unknownDropMessageFrom(const char* name)
 // A message from another player. Unless the sender is blocked: joins the subject and body, formats the time,
 // stores the message, drops an older message from the same sender when func_00262A08 says there are too many
 // (over 30), and posts event 0x109.
-// 98.52%: see docs/problematic_functions.md (online/lobbyman BuddyMan::onReceiveMessage)
-void BuddyMan::onReceiveMessage(BuddyApiMsgT* msg)
+// Inline: its only use is the BuddyFunctor address passed to BuddyApiRecv, so retail emits it as a deferred
+// inline (bulletin 374), which gives its register allocation.
+inline void BuddyMan::onReceiveMessage(BuddyApiMsgT* msg)
 {
     char body[0x800];
     char text[0x8D0];
