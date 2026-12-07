@@ -4,6 +4,7 @@
 #include "common.h"
 #include "object/instancenode.h"
 #include "wscript/wscriptargs.h"
+#include "intersect/intersectinfo.h"
 
 // A fence's replay state (PSP name and layout). Size 0x24.
 class cFenceNodeState {
@@ -22,9 +23,21 @@ class cGridMesh;
 // members used by decompiled code are declared. Size 0x10C on the PS2.
 class cFenceNode : public cInstanceNode, public cFenceNodeState {
 public:
+    // A fence a neighbour's wave reaches (PSP signature).
+    cFenceNode(const int id, tInstanceRecord* instance, tMakeFenceData* data, bool next, float force);
+    // A fence that something hit (PS2 only).
+    cFenceNode(const int id, tInstanceRecord* instance, tMakeFenceData* data, const tCollideInfo* collide);
     cFenceNode(const int id, cBxReplayFrame* data);
     virtual ~cFenceNode();
+    virtual void update();
+    virtual void render();
+    virtual void onCollide(const tCollideInfo* collide, const tIntersectInfo* intersect, cBeing* being);
+    virtual void writeToReplayFrame(cBxReplayFrame* data);
     void setupFence();
+    void updateGrid();
+    void makeNeighbour(tInstanceRecord* instance, bool next);
+    void neighbourCollide(bool next, float force);
+    void setForce(float force);
 
     /* 0x040 */ cGridMesh* GridMesh;
     /* 0x044 */ t3Vector Verts[16];
