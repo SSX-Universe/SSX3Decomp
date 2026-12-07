@@ -101,6 +101,12 @@ cGameModeMan* cGameModeMan::instance = 0;
   arrays named after their `D_` labels (each is 8 bytes or less and lands 8-aligned, as retail's do), inside
   `#ifndef SKIP_ASM` like `INCLUDE_RODATA`: the C++ bodies keep their own literals, so the arrays go away with the
   asm at the end. Don't give them invented names. First used for ai/aistate (ruling of 2026-12-07).
+  When typed words sit between the strings, keep address order with several such guarded blocks, each with
+  the same comment.
+- Literals in inline functions of included headers are emitted into every includer's `.sdata`, used or not
+  (fe/ovstates.h's cOVState constructor puts `" "` there). Before owning a piece, check that retail's piece has
+  such a literal where the build will put it. Drop an include only when the unit doesn't need it (fe/fereal); if
+  retail's piece lacks the literal and the unit does need the header, leave the piece in asm and report it.
 - int and enum arrays are aligned to 8, so a 4-byte gap after an array is alignment, not another variable.
 - Check with `scripts/verify_build.sh`. If the build differs, look for where `D_` names stop matching their
   addresses in `out/SLUS_207.72.map`: that's the piece with the wrong size.

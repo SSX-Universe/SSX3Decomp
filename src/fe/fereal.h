@@ -10,9 +10,6 @@
 
 class cUIEngine;
 
-// Flags of the front end's movies to play (small data; see docs/unnamed_symbols.md).
-extern unsigned int D_004A19CC;
-
 // A 0xC-byte connection manager embedded in cRealFE; its real class name is not known. Its constructor
 // clears 0x0 and sets a vtable (D_004810C8) at 0x8.
 struct tUnknownConnMan {
@@ -64,7 +61,7 @@ public:
     virtual void update();
     virtual bool render();
     virtual void loadStartState();
-    static void playAttractMovie() { D_004A19CC |= 4; }
+    static void playAttractMovie() { mMovieList |= 4; }
     // Loads the front end's character animations into the animation database and the game's map.
     void func_001A2B00();
     void purgeCharAnimations();
@@ -72,6 +69,8 @@ public:
     tUnknownConnMan* getConnMan();
 
     static int mStartState;
+    // The movies still to play, as movie play flags (PSP name).
+    static unsigned int mMovieList;
 
     cGameConnMan* getGameConnMan();
 

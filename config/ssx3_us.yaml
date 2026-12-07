@@ -5502,7 +5502,7 @@ segments:
       - [0x3a2968, .sdata, fe/feboltfilemanager]
       - [0x3a2970, sdata]
       - [0x3a29a8, sdata, _Unknown/cGraphicsMan_GetTextureID]
-      - [0x3a29b8, sdata, fe/fereal]
+      - [0x3a29b8, .sdata, fe/fereal]
       - [0x3a29e8, sdata, fe/feasyncfile]
       - [0x3a2a20, sdata, fe/festatenetaccount]
       - [0x3a2a80, sdata]

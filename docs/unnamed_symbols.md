@@ -166,8 +166,6 @@ n- `0x00441138`, `0x00441188`: the string table paths (`const char*[]`) and thei
   `cMenuItem::textRender` uses for a focused / unfocused item.
 - `func_00195BE0__9cFELocale`, `func_00195DE0__9cFELocale` (fe/felocale): called by cFELocale::setLanguage after the common table is reloaded, the first when the byte at 0x58 is 1.
 
-- `D_004A19CC` (small data): movie flags of cRealFE; the inline cRealFE::playAttractMovie sets bit 4. Probably
-  cRealFE::mMovieList, not confirmed.
 
 - `cAnimModel::func_0030EA80(int partID, int lod)` (0x0030EA80, was mislabelled delbigsync__14Bigfile_Loaderii):
   disables a part's level of detail (all four when lod < 0); the part leaves AllEnabledPartsMask once none is

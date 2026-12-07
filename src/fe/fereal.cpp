@@ -32,7 +32,6 @@
 #include "be/beintnetwork.h"
 #include "fe/festatebackground.h"
 #include "fe/festatelodge.h"
-#include "fe/festateoptions.h"
 #include "fe/festaterelogin.h"
 #include "fe/festatetitle.h"
 #include "network/commsystem.h"
@@ -47,6 +46,22 @@ extern const char D_004612D0[];
 extern const char D_004612E8[];
 extern const char D_00461308[];
 const char* D_00441248[4] = { D_004612B8, D_004612D0, D_004612E8, D_00461308 };
+
+// This unit's small data, in retail order (see docs/unnamed_symbols.md). D_00460B68 is the front end's character
+// animation list file ("|data/char/fe.afl"); D_004A1408 is the empty string in fe/festatecharsetup's small data.
+extern const char D_00460B68[];
+extern const char D_004A1408[];
+bool D_004A19B8 = false;
+const char* D_004A19C0[1] = { D_00460B68 };
+int cRealFE::mStartState = 0;
+int D_004A19C8 = 1; // no users
+unsigned int cRealFE::mMovieList = 7;
+int D_004A19D0 = 0; // the movie being played, as a movie play flag
+int D_004A19D4 = 0;
+int D_004A19D8 = 0;
+int D_004A19DC = 0;
+const char* D_004A19E0 = D_004A1408; // the last movie's two sound tracks
+const char* D_004A19E4 = D_004A1408;
 
 INCLUDE_ASM("fe/fereal", _$_7cRealFE);
 #ifdef SKIP_ASM
@@ -136,7 +151,7 @@ bool cRealFE::loseFocus()
         mpMoviePlayer = 0;
     }
     mMovieSkippable = false;
-    D_004A19CC = 0;
+    mMovieList = 0;
     mWaitRenderNum = 0;
     gFlowState.purge();
     return true;
@@ -162,12 +177,6 @@ INCLUDE_ASM("fe/fereal", render__7cRealFE);
 
 INCLUDE_ASM("fe/fereal", update__7cRealFE);
 #ifdef SKIP_ASM
-// The movie being played (as a movie play flag) and the last movie's two sound tracks (see
-// docs/unnamed_symbols.md).
-extern int D_004A19D0;
-extern const char* D_004A19E0;
-extern const char* D_004A19E4;
-
 // Starts and runs the movies the front end was asked to play; without one, updates the UI and the scene.
 void cRealFE::update()
 {
@@ -175,21 +184,21 @@ void cRealFE::update()
         return;
     }
     cFadeScreen::update();
-    if (mpMoviePlayer == 0 && D_004A19CC != 0) {
+    if (mpMoviePlayer == 0 && mMovieList != 0) {
         mpMoviePlayer = new ("MoviePlayer", 0x100, 0) cMoviePlayer;
         cAudioInterface::bxAudio()->GetMusicSys()->func_002B3A70();
         tMoviePlayOptions options;
         options.SetDefaults();
         mMovieSkippable = false;
-        if (D_004A19CC & 1) {
+        if (mMovieList & 1) {
             options.sVideoFileName = D_00441248[0];
-            D_004A19CC &= ~1u;
+            mMovieList &= ~1u;
             D_004A19D0 = 1;
-        } else if (D_004A19CC & 2) {
+        } else if (mMovieList & 2) {
             options.sVideoFileName = D_00441248[1];
-            D_004A19CC &= ~2u;
+            mMovieList &= ~2u;
             D_004A19D0 = 2;
-        } else if (D_004A19CC & 4) {
+        } else if (mMovieList & 4) {
             cBE::getBE()->getInterface(kInt_Option);
             int language = cBEOptionInterface::mOption.iLanguage;
             if (language == 0 && cAudioInterface::bxAudio()->func_00289DE0()) {
@@ -199,7 +208,7 @@ void cRealFE::update()
                 options.sVideoFileName = D_00441248[3];
                 options.sAudioFileName = D_004A19E4;
             }
-            D_004A19CC &= ~4u;
+            mMovieList &= ~4u;
             D_004A19D0 = 4;
             mMovieSkippable = true;
         }
@@ -228,7 +237,7 @@ void cRealFE::update()
             mWaitRenderNum = 1;
             mpMoviePlayer = 0;
             mMovieSkippable = false;
-            if (D_004A19CC == 0) {
+            if (mMovieList == 0) {
                 func_002B3A98(cAudioInterface::bxAudio()->GetMusicSys());
             }
         }
@@ -258,9 +267,6 @@ void cRealFE::update()
 
 INCLUDE_ASM("fe/fereal", func_001A2B00__7cRealFE);
 #ifdef SKIP_ASM
-// Small data (unnamed; see docs/unnamed_symbols.md).
-extern const char* D_004A19C0[1];
-
 void cRealFE::func_001A2B00()
 {
     int handle;
