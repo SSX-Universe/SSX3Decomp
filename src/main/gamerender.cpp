@@ -27,15 +27,20 @@
 #include "scripter/ssxscriptengine.h"
 #include "sound/ssxaudio.h"
 #include "sound/icepick/worldtriggermanager.h"
+#include "render/bezierman.h"
+#include "render/depthfog.h"
+#include "object/objnode.h"
 
-INCLUDE_ASM("main/gamerender", func_00229F30);
+// func_00229F30 and func_00229F88 are hand-written VU0 asm in the original: left as asm
+// (docs/problematic_functions.md).
+INCLUDE_ASM("main/gamerender", func_00229F30__FRC8t4MatrixT0);
 
 INCLUDE_ASM("main/gamerender", func_00229F80__Fv);
 #ifdef SKIP_ASM
 void func_00229F80() {}
 #endif
 
-INCLUDE_ASM("main/gamerender", func_00229F88);
+INCLUDE_ASM("main/gamerender", func_00229F88__FiRC8t4VectorRC8t4Matrix);
 
 // Whether the instance can be drawn: both low flag bits set and its section and hull page loaded (PSP name).
 inline bool FrustumIntersector::instancetest(tInstanceRecord* instance)
@@ -451,13 +456,127 @@ void cGame::renderModels(const FrustumIntersector& frustum)
 }
 #endif
 
-INCLUDE_ASM("main/gamerender", func_0022C1B0);
+// The terrain patch pass of one view (PS2 only, no known name): empties the Bezier manager's patch lists, takes each
+// visible patch with a level of detail for its four edges, and draws them all when it goes out of scope.
+class cUnknownPatchPass {
+public:
+    cUnknownPatchPass();
+    ~cUnknownPatchPass();
+    void func_0022C410(tPatchRecord* patch, bool crossing);
 
-INCLUDE_ASM("main/gamerender", func_0022C3B8);
+    /* 0x00 */ cBezierMan* Unknown00;  // the Bezier manager
+    /* 0x10 */ t4Vector Unknown10;     // the camera position
+    /* 0x20 */ float Unknown20;        // level scale: level = this * (the two corners' squared distances) + Unknown24
+    /* 0x24 */ float Unknown24;        // level bias
+    /* 0x28 */ float Unknown28;        // the lowest level
+    /* 0x2C */ float Unknown2C;        // the highest level
+};
 
-INCLUDE_ASM("main/gamerender", func_0022C410);
+// The edge level of detail for each whole level (unnamed).
+extern unsigned char D_004A2A10[4];
+
+INCLUDE_ASM("main/gamerender", __17cUnknownPatchPass);
+#ifdef SKIP_ASM
+// The camera position from the view matrix, and the linear map from two corners' squared distances to a level: 3 at
+// the near distance, 1 at the far one.
+cUnknownPatchPass::cUnknownPatchPass() : Unknown00(cBezierMan::TheBezierMan)
+{
+    Unknown10 = -cGraphicsMan::TheGraphicsMan->GetView().getOffset();
+    const t4Matrix& view = cGraphicsMan::TheGraphicsMan->GetView();
+    Unknown10 = t4Vector(
+        Unknown10.x * view.Unknown00[0][0] + Unknown10.y * view.Unknown00[0][1] +
+            Unknown10.z * view.Unknown00[0][2] + Unknown10.w * view.Unknown00[0][3],
+        Unknown10.x * view.Unknown00[1][0] + Unknown10.y * view.Unknown00[1][1] +
+            Unknown10.z * view.Unknown00[1][2] + Unknown10.w * view.Unknown00[1][3],
+        Unknown10.x * view.Unknown00[2][0] + Unknown10.y * view.Unknown00[2][1] +
+            Unknown10.z * view.Unknown00[2][2] + Unknown10.w * view.Unknown00[2][3],
+        Unknown10.x * view.Unknown00[3][0] + Unknown10.y * view.Unknown00[3][1] +
+            Unknown10.z * view.Unknown00[3][2] + Unknown10.w * view.Unknown00[3][3]);
+    Unknown10.w = 1.0f;
+    Unknown28 = 1.0f;
+    Unknown2C = 3.0f;
+    float nearLOD = Unknown00->GetNearLOD();
+    float farLOD = Unknown00->GetFarLOD();
+    nearLOD = 2.0f * (nearLOD * nearLOD);
+    farLOD = 2.0f * (farLOD * farLOD);
+    Unknown20 = (Unknown28 - Unknown2C) / (farLOD - nearLOD);
+    Unknown24 = Unknown2C - Unknown20 * nearLOD;
+    Unknown00->ClearPatches();
+}
+#endif
+
+INCLUDE_ASM("main/gamerender", _$_17cUnknownPatchPass);
+#ifdef SKIP_ASM
+cUnknownPatchPass::~cUnknownPatchPass()
+{
+    Unknown00->DrawPatches();
+}
+#endif
+
+INCLUDE_ASM("main/gamerender", func_0022C410__17cUnknownPatchPassP12tPatchRecordb);
+#ifdef SKIP_ASM
+// Adds a patch with a level of detail for each edge, from the distances of the edge's two corners.
+void cUnknownPatchPass::func_0022C410(tPatchRecord* patch, bool crossing)
+{
+    const t3Vector* corners = reinterpret_cast<const t3Vector*>(patch->Unknown40 + 0x130);
+    float x;
+    float y;
+    float z;
+    x = Unknown10.x - corners[0].x;
+    y = Unknown10.y - corners[0].y;
+    z = Unknown10.z - corners[0].z;
+    float dist0 = x * x + y * y + z * z;
+    x = Unknown10.x - corners[1].x;
+    y = Unknown10.y - corners[1].y;
+    z = Unknown10.z - corners[1].z;
+    float dist1 = x * x + y * y + z * z;
+    x = Unknown10.x - corners[2].x;
+    y = Unknown10.y - corners[2].y;
+    z = Unknown10.z - corners[2].z;
+    float dist2 = x * x + y * y + z * z;
+    x = Unknown10.x - corners[3].x;
+    y = Unknown10.y - corners[3].y;
+    z = Unknown10.z - corners[3].z;
+    float dist3 = x * x + y * y + z * z;
+    float level0 = Unknown24 + Unknown20 * (dist0 + dist1);
+    float level1 = Unknown24 + Unknown20 * (dist2 + dist3);
+    float level2 = Unknown24 + Unknown20 * (dist0 + dist2);
+    float level3 = Unknown24 + Unknown20 * (dist1 + dist3);
+    level0 = bracket(Unknown28, level0, Unknown2C);
+    level1 = bracket(Unknown28, level1, Unknown2C);
+    level2 = bracket(Unknown28, level2, Unknown2C);
+    level3 = bracket(Unknown28, level3, Unknown2C);
+    unsigned char lod[4];
+    lod[0] = D_004A2A10[static_cast<int>(level0)];
+    lod[1] = D_004A2A10[static_cast<int>(level1)];
+    lod[2] = D_004A2A10[static_cast<int>(level2)];
+    lod[3] = D_004A2A10[static_cast<int>(level3)];
+    int indices[2];
+    indices[0] = *reinterpret_cast<const short*>(patch->Unknown40 + 0x160);
+    indices[1] = *reinterpret_cast<const short*>(patch->Unknown40 + 0x162);
+    Unknown00->AddPatch(patch, lod, indices, crossing);
+}
+#endif
 
 INCLUDE_ASM("main/gamerender", renderPatches__5cGameRC18FrustumIntersector);
+#ifdef SKIP_ASM
+void cGame::renderPatches(const FrustumIntersector& frustum)
+{
+    cUnknownPatchPass pass;
+    int count;
+    tPatchRecord* const* patches = frustum.getpatchesinside(count);
+    for (int i = 0; i < count; i++) {
+        pass.func_0022C410(patches[i], false);
+    }
+    patches = frustum.getpatchescrossing(count);
+    for (int j = 0; j < count; j++) {
+        pass.func_0022C410(patches[j], true);
+    }
+    if (ViewMan->m_uiCurrentView == 0) {
+        cBezierMan::TheBezierMan->UpdatePatchesCache();
+    }
+}
+#endif
 
 INCLUDE_ASM("main/gamerender", renderFogVolumes__5cGameRC18FrustumIntersector);
 #ifdef SKIP_ASM
@@ -497,3 +616,49 @@ void cGame::renderLightHalos(const FrustumIntersector& frustum, int view)
 #endif
 
 INCLUDE_ASM("main/gamerender", renderVideo__5cGame);
+#ifdef SKIP_ASM
+// Draws a frame while the script engine plays a video: only bucket 3 of the world in each view, then the 2D layers.
+void cGame::renderVideo()
+{
+    for (unsigned int view = 0; view < ViewMan->getNumView(); view++) {
+        ViewMan->m_uiCurrentView = view;
+        cCamera* camera = ViewMan->getCurrentView();
+        cGraphicsMan::TheGraphicsMan->SetViewportWindow(ViewMan->m_ViewRect[view], true);
+        cGraphicsMan::TheGraphicsMan->SetViewportPerspective(camera->View, camera->Near, camera->Far);
+        cGraphicsMan::TheGraphicsMan->SetView(camera->CamMat);
+        cGraphicsMan::TheGraphicsMan->SetTexture(
+            cGraphicsMan::TheGraphicsMan->getEffectTexMap(cGraphicsMan::TheGraphicsMan->m_SpecularTextureId[eRSCamera0]), 1);
+        cGraphicsMan::TheGraphicsMan->CurrentDrawState()->Unknown0[1] =
+            (cGraphicsMan::TheGraphicsMan->CurrentDrawState()->Unknown0[1] & ~0xF80) | 0x380;
+        cGraphicsMan::TheGraphicsMan->CurrentDrawState()->Unknown0[0] |= 0x30;
+        cGraphicsMan::TheGraphicsMan->SetPixelTest(1, 3, 0xD);
+        cGraphicsMan::TheGraphicsMan->SetDrawLayer(4);
+        TheBucketMan.renderBucket(3);
+    }
+    cGraphicsMan::TheGraphicsMan->SetViewportWindow(0.0f, 0.0f, (float)cGraphicsMan::TheGraphicsMan->GetScreenWidth(),
+                                                    (float)cGraphicsMan::TheGraphicsMan->GetScreenHeight(), true);
+    cGraphicsMan::TheGraphicsMan->SetViewportOrthographic(0.0f, 0.0f, 640.0f, 480.0f, 0.0f, 1.0f, false, false);
+    cGraphicsMan::TheGraphicsMan->SetView(t4Matrix::Identity);
+    cGraphicsMan::TheGraphicsMan->SetDrawLayer(24);
+    cGraphicsMan::TheGraphicsMan->SetBlendMode(5);
+    DebugFont->setScale(0.8f, 0.8f);
+    DebugFont->setShadowOffset(t2Vector(2.0f, 2.0f));
+    DebugFont->setColor(tARGB(1.0f, 0.8f, 0.8f, 0.0f));
+    ScriptEngine->Render();
+    UI->render2D();
+    LoadIndicator->Render();
+    if (MenuSys->isActive()) {
+        MenuSys->render();
+        DebugFont->setShadowOffset(t2Vector(2.0f, 2.0f));
+        DebugFont->setColor(tARGB(1.0f, 0.8f, 0.8f, 0.0f));
+    }
+    cGraphicsMan::TheGraphicsMan->SetScreenClearColour(tRGB(0.0f, 0.0f, 0.0f));
+    int depthFog = cDepthFog::Enable();
+    cDepthFog::Enable() = 0;
+    cGraphicsMan::TheGraphicsMan->DrawFrame();
+    cDepthFog::Enable() = depthFog;
+    gSSXAudio->Update((float)mUpdateTick * (1.0f / 60.0f), true);
+    gWorldTriggerManager->Update();
+    mUpdateTick = 0;
+}
+#endif

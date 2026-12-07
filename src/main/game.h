@@ -61,6 +61,16 @@ public:
         count = numinstancescrossing;
         return instancescrossing;
     }
+    tPatchRecord* const* getpatchesinside(int& count) const
+    {
+        count = numpatchesinside;
+        return patchesinside;
+    }
+    tPatchRecord* const* getpatchescrossing(int& count) const
+    {
+        count = numpatchescrossing;
+        return patchescrossing;
+    }
     tParticleInstanceRecord* const* getfogvolumesinside(int& count) const
     {
         count = numfogvolumesinside;
