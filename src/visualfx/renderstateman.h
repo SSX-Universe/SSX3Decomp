@@ -101,8 +101,8 @@ public:
     virtual const float& SnowFluffColourR();
     virtual const float& SnowFluffColourG();
     virtual const float& SnowFluffColourB();
-    virtual const int& Level();       // return types of these two not checked
-    virtual const int& PointRate();
+    virtual const int& Level();
+    virtual const float& PointRate();
     virtual void writeToReplayFrame(cReplayFramePtr* frame) const;
     virtual void readFromReplayFrame(cReplayFramePtr* frame);
     // blend() calls debugBlend() (slot 67) before and after it moves the values towards data by t squared.
