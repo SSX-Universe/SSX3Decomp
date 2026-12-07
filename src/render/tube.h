@@ -26,6 +26,7 @@ public:
     cSimpleTube(int numSegments);
     virtual ~cSimpleTube();
     static void updateColours();
+    void setPosition(int index, t4Vector& position);
 
     static tBxVertex m_vertices[262];
     static int m_initialized;
