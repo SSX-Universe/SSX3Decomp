@@ -25,6 +25,25 @@
 #include "ui/uiicon.h"
 #include "bx/memman.h"
 
+#ifndef SKIP_ASM
+// This unit's .sdata string literals, for its functions linked from asm.
+char D_004A20D8[] = "folder";
+char D_004A20E0[] = "btext3";
+char D_004A20E8[] = "btext1";
+char D_004A20F0[] = "arr_up";
+char D_004A20F8[] = "From%d";
+char D_004A2100[] = "+";
+char D_004A2108[] = "-";
+char D_004A2110[] = " >";
+char D_004A2118[] = "%d.";
+char D_004A2120[] = "From";
+char D_004A2128[] = "Subject";
+char D_004A2130[] = "Number";
+char D_004A2138[] = "%d";
+char D_004A2140[] = "%s - %s";
+char D_004A2148[] = "title";
+#endif
+
 INCLUDE_ASM("fe/messagecenter", func_001E2BB8__Fib);
 #ifdef SKIP_ASM
 // The number of message slots in the categories of one type: a category counts all its records when `flag` is set

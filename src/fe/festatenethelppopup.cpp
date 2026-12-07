@@ -15,6 +15,19 @@
 #include "ustr.h"
 #include "util/bxustr.h"
 
+#ifndef SKIP_ASM
+// This unit's .sdata string literals, for its functions linked from asm.
+char D_004A2040[] = "TopText";
+char D_004A2048[] = "xselect";
+char D_004A2050[] = "ps2l1";
+char D_004A2058[] = "ps2r1";
+char D_004A2060[] = "actrl";
+char D_004A2068[] = "ps2sel";
+char D_004A2070[] = "";
+char D_004A2078[] = "";
+char D_004A2080[] = "";
+#endif
+
 INCLUDE_ASM("fe/festatenethelppopup", __20cFEStateNetHelpPopupP9cUIEngineP8cUIState);
 #ifdef SKIP_ASM
 cFEStateNetHelpPopup::cFEStateNetHelpPopup(cUIEngine* engine, cUIState* parentState)

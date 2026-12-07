@@ -30,6 +30,23 @@
 #include "sound/audiointerface.h"
 #include "sound/ssxaudio.h"
 
+#ifndef SKIP_ASM
+// This unit's .sdata string literals, for its functions linked from asm.
+char D_004A2150[] = "total";
+char D_004A2158[] = "heat1";
+char D_004A2160[] = "DNF";
+char D_004A2168[] = "- - -";
+char D_004A2170[] = "rider%d";
+char D_004A2178[] = "rank%d";
+char D_004A2180[] = "gold";
+char D_004A2188[] = "silver";
+char D_004A2190[] = "bronze";
+char D_004A2198[] = "place%d";
+char D_004A21A0[] = "3D Ov";
+char D_004A21A8[] = "place6";
+char D_004A21B0[] = "title1";
+#endif
+
 INCLUDE_ASM("fe/ovstateeventresults", onCreateScreen__23cOVState_HEAT_STANDINGS);
 
 INCLUDE_ASM("fe/ovstateeventresults", onUpdate__23cOVState_HEAT_STANDINGS);

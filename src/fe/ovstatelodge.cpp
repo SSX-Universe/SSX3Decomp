@@ -44,6 +44,35 @@
 #include "fe/ovstates.h"
 #include "be/beintscore.h"
 
+#ifndef SKIP_ASM
+// This unit's .sdata string literals, for its functions linked from asm.
+char D_004A2318[] = "28lodge";
+char D_004A2320[] = "Buy_yes";
+char D_004A2328[] = "Buy_no";
+char D_004A2330[] = "hl left";
+char D_004A2338[] = "lvl%d";
+char D_004A2340[] = "%d.%d";
+char D_004A2348[] = "cost%d";
+char D_004A2350[] = "under%d";
+char D_004A2358[] = "hll";
+char D_004A2360[] = "hlr";
+char D_004A2368[] = "high up";
+char D_004A2370[] = "race up";
+char D_004A2378[] = "free up";
+char D_004A2380[] = "hl%d";
+char D_004A2388[] = "%s%d";
+char D_004A2390[] = "hlsec%d";
+char D_004A2398[] = "%d / %d";
+char D_004A23A0[] = "%s Race";
+char D_004A23A8[] = "time%d";
+char D_004A23B0[] = "%s Jam";
+char D_004A23B8[] = "ko";
+char D_004A23C0[] = "[%s]";
+char D_004A23C8[] = "%d sec.";
+char D_004A23D0[] = "ubers";
+char D_004A23D8[] = "airtime";
+#endif
+
 INCLUDE_ASM("fe/ovstatelodge", __13cFEStateLodgeP9cUIEngine);
 #ifdef SKIP_ASM
 // The lodge belongs to player 0: their controller becomes the state's (and the front end's) control mask.

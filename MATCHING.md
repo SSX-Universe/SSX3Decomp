@@ -30379,10 +30379,10 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `cFEStateNetHelpPopup::handleEvent(int, void *)` | Matching | 100.00% | 72 |
 | `cFEStateNetHelpPopup::onInputBegin(cUIInput *)` | Matching | 100.00% | 8 |
+| `cFEStateNetHelpPopup::onWidgetCreate(cUIThing *)` | Matching | 100.00% | 472 |
 | `cFEStateNetHelpPopup::func_001DA510(int, unsigned int, int)` | Matching | 100.00% | 24 |
 | `cFEStateNetHelpPopup::func_001DA528(int)` | Matching | 100.00% | 8 |
 | `cFEStateNetHelpPopup::func_001DA530(int, unsigned int)` | Matching | 100.00% | 16 |
-| `cFEStateNetHelpPopup::onWidgetCreate(cUIThing *)` | Matching | 99.49% | 472 |
 | `cFEStateNetHelpPopup::onGainTransition(bool)` | Matching | 99.31% | 576 |
 | `cFEStateNetHelpPopup::createAndSetDescriptionString` | Matching | 98.50% | 296 |
 | `cFEStateNetHelpPopup::onUpdate` | Matching | 97.96% | 200 |
@@ -36880,8 +36880,8 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cBankSys::Play2DCallback(cMonitorInstance *)` | Matching | 99.50% | 832 |
+| `cBankSys::cBankSys(int, int, eSOUNDDEF_MODE)` | Matching | 98.84% | 416 |
 | `cBankSys::~cBankSys(void)` | Matching | 98.71% | 376 |
-| `cBankSys::cBankSys(int, int, eSOUNDDEF_MODE)` | Matching | 98.64% | 416 |
 
 ### `sound/controller`
 
@@ -36947,19 +36947,19 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `FileParser::FindEOL` | Matching | 100.00% | 120 |
 | `FileParser::FindSection(char const *)` | Matching | 100.00% | 112 |
 | `FileParser::func_002A7C68(char const *)` | Matching | 100.00% | 136 |
+| `FileParser::GetString` | Matching | 100.00% | 176 |
 | `FileParser::ExpectToken(char const *)` | Matching | 100.00% | 160 |
 | `FileParser::IsEOF` | Matching | 100.00% | 104 |
-| `FileParser::AssignString(char const *, char *)` | Matching | 99.67% | 120 |
-| `FileParser::GetString` | Matching | 99.66% | 176 |
-| `FileParser::FindNextSection` | Matching | 98.17% | 240 |
+| `FileParser::AssignString(char const *, char *)` | Matching | 100.00% | 120 |
+| `FileParser::FindNextSection` | Matching | 98.33% | 240 |
 | `FileParser::SkipSpace` | Matching | 98.08% | 208 |
 | `FileParser::GetName` | Matching | 97.92% | 192 |
 | `FileParser::FileParser(char const *, int)` | Matching | 97.37% | 152 |
 | `FileParser::func_002A7A20` | Matching | 96.43% | 112 |
-| `FileParser::AssignFloat(char const *, float *)` | Matching | 95.77% | 104 |
-| `FileParser::AssignInt(char const *, int *)` | Matching | 95.77% | 104 |
-| `FileParser::GetFloat` | Matching | 93.89% | 72 |
-| `FileParser::GetInt` | Matching | 93.89% | 72 |
+| `FileParser::AssignFloat(char const *, float *)` | Matching | 96.15% | 104 |
+| `FileParser::AssignInt(char const *, int *)` | Matching | 96.15% | 104 |
+| `FileParser::GetFloat` | Matching | 94.44% | 72 |
+| `FileParser::GetInt` | Matching | 94.44% | 72 |
 | `FileParser::GetChar` | Matching | 83.33% | 24 |
 
 ### `sound/icepick/worldsound`
@@ -37185,7 +37185,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cSndPlayOpts::OPTS_Radius(float, float)` | Matching | 100.00% | 80 |
-| `cSndPlayOpts::cSndPlayOpts(int, eSOUNDDEF_MODE)` | Matching | 99.45% | 1136 |
+| `cSndPlayOpts::cSndPlayOpts(int, eSOUNDDEF_MODE)` | Matching | 99.60% | 1136 |
 | `cSndPlayOpts::~cSndPlayOpts(void)` | Matching | 98.99% | 456 |
 
 ### `sound/soundsys`
@@ -38869,8 +38869,8 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cPS2LensFxMan::~cPS2LensFxMan(void)` | Matching | 100.00% | 40 |
+| `cLensFxMan::construct` | Matching | 92.86% | 56 |
 | `cPS2LensFxMan::cPS2LensFxMan(void)` | Matching | 92.86% | 56 |
-| `cLensFxMan::construct` | Matching | 92.14% | 56 |
 
 ### `visualfx/punchfx`
 

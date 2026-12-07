@@ -22,6 +22,12 @@
 #include "realmem.h"
 #include "shape.h"
 
+#ifndef SKIP_ASM
+// This unit's .sdata string literals, for its functions linked from asm.
+char D_004A19A8[] = "";
+char D_004A19B0[] = "charshp";
+#endif
+
 INCLUDE_ASM("fe/ferider", __8cFERider);
 #ifdef SKIP_ASM
 cFERider::cFERider()

@@ -2,6 +2,14 @@
 #include "sound/sndplayopts.h"
 #include "bx/memman.h"
 
+#ifndef SKIP_ASM
+// This unit's .sdata string literals, for its functions linked from asm.
+char D_004A3750[] = "mPtr";
+char D_004A3758[] = "mVanish";
+char D_004A3760[] = "mRadius";
+char D_004A3768[] = "mDelay";
+#endif
+
 INCLUDE_ASM("sound/sndplayopts", __12cSndPlayOptsi14eSOUNDDEF_MODE);
 #ifdef SKIP_ASM
 // Allocates the four levels of every option, then fills the default options from the sound library's defaults.

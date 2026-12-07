@@ -5,6 +5,15 @@
 #include <string.h>
 #include <stdio.h>
 
+#ifndef SKIP_ASM
+// This unit's .sdata string literals, for its functions linked from asm.
+char D_004A3720[] = "]";
+char D_004A3728[] = "\"";
+char D_004A3730[] = "%f";
+char D_004A3738[] = "%d";
+char D_004A3740[] = "=";
+#endif
+
 INCLUDE_ASM("sound/fileparser", __10FileParserPCci);
 #ifdef SKIP_ASM
 FileParser::FileParser(const char* name, int memFlags)

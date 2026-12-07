@@ -7,6 +7,12 @@
 // The one bank system (set by its constructor).
 extern cBankSys* gBankSys;
 
+#ifndef SKIP_ASM
+// This unit's .sdata string literals, for its functions linked from asm.
+char D_004A3668[] = "mBank";
+char D_004A3670[] = "mPath";
+#endif
+
 INCLUDE_ASM("sound/banksys", __8cBankSysii14eSOUNDDEF_MODE);
 
 #ifdef SKIP_ASM
