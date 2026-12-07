@@ -307,6 +307,109 @@ void cPS2GraphicsMan::SetTVDisplayFormat(const tTVDisplayFormat& format)
 INCLUDE_ASM("render/ps2graphicsman", DrawFrame__15cPS2GraphicsMan);
 
 INCLUDE_ASM("render/ps2graphicsman", DrawSprite__15cPS2GraphicsManRC8t4VectorRC8t2VectorN22RC5tARGB);
+#ifdef SKIP_ASM
+// A screen-facing sprite of size around position: skipped when both corners are outside the same side of the
+// clip bounds, otherwise a GS SPRITE packet (ST, RGBAQ and XYZ2 for each corner) queued with the draw state.
+void cPS2GraphicsMan::DrawSprite(const t4Vector& position, const t2Vector& size, const t2Vector& uv0,
+                                 const t2Vector& uv1, const tARGB& colour)
+{
+    if (Unknown6B90 == 0) {
+        func_0037D968();
+    }
+    t4Vector centre = Unknown6B30 * position;
+    t4Vector half;
+    float invw = 1.0f / centre.w;
+    half.x = Unknown6AF0.Unknown00[0][0] * size.x;
+    half.y = Unknown6AF0.Unknown00[1][1] * size.y;
+    half.z = 0.0f;
+    half.w = 0.0f;
+    centre.y *= invw;
+    half.y *= invw;
+    centre.x *= invw;
+    half.x *= invw;
+    centre.w = invw;
+    t4Vector lo = centre - half;
+    t4Vector hi = centre + half;
+    int loCode = 0;
+    if (lo.x < Unknown6B70.x) {
+        loCode = 2;
+    }
+    if (Unknown6B80.x < lo.x) {
+        loCode |= 1;
+    }
+    if (lo.y < Unknown6B70.y) {
+        loCode |= 8;
+    }
+    if (Unknown6B80.y < lo.y) {
+        loCode |= 4;
+    }
+    float z = lo.z;
+    if (lo.w < 0.0f) {
+        loCode ^= 0x2F;
+    } else {
+        if (Unknown6B70.z < z) {
+            loCode |= 0x20;
+        }
+        if (z < Unknown6B80.z) {
+            loCode |= 0x10;
+        }
+    }
+    int hiCode = 0;
+    if (hi.x < Unknown6B70.x) {
+        hiCode = 2;
+    }
+    if (Unknown6B80.x < hi.x) {
+        hiCode |= 1;
+    }
+    if (hi.y < Unknown6B70.y) {
+        hiCode |= 8;
+    }
+    if (Unknown6B80.y < hi.y) {
+        hiCode |= 4;
+    }
+    z = hi.z;
+    if (hi.w < 0.0f) {
+        hiCode ^= 0x2F;
+    } else {
+        if (Unknown6B70.z < z) {
+            hiCode |= 0x20;
+        }
+        if (z < Unknown6B80.z) {
+            hiCode |= 0x10;
+        }
+    }
+    if ((loCode & hiCode) != 0) {
+        return;
+    }
+    unsigned long* start = Unknown5A00;
+    unsigned long* p = reinterpret_cast<unsigned long*>(reinterpret_cast<unsigned int>(start) | 0x30000000);
+    *reinterpret_cast<unsigned long long*>(p) = 0x10000005; // DMA cnt, 5 quadwords
+    p[2] = 0;                                                 // VIF NOP
+    p[3] = 0x5000000400000000;                                // VIF DIRECT, 4 quadwords
+    p[4] = 0x6400000000008001;                                // GIF tag: 6 registers, end of packet
+    p[5] = 0x525120;                                          // PRIM, ST, RGBAQ, XYZ2, ST, XYZ2
+    p[6] = 0x5E;                                              // PRIM: textured sprite
+    p[7] = *reinterpret_cast<const int*>(&uv0.x) |
+           (static_cast<unsigned long>(*reinterpret_cast<const int*>(&uv0.y)) << 32);
+    {
+        float q = 1.0f;
+        p[8] = static_cast<unsigned long>((int)(colour.R * 128.0f)) |
+               (static_cast<unsigned long>((int)(colour.G * 128.0f)) << 8) |
+               (static_cast<unsigned long>((int)(colour.B * 128.0f)) << 16) |
+               (static_cast<unsigned long>((int)(colour.A * 128.0f)) << 24) |
+               (static_cast<unsigned long>(*reinterpret_cast<unsigned int*>(&q)) << 32);
+    }
+    p[9] = static_cast<unsigned long>((int)lo.x) | (static_cast<unsigned long>((int)lo.y) << 16) |
+           (static_cast<unsigned long>((int)(lo.z * lo.w)) << 32);
+    p[10] = *reinterpret_cast<const int*>(&uv1.x) |
+            (static_cast<unsigned long>(*reinterpret_cast<const int*>(&uv1.y)) << 32);
+    p[11] = static_cast<unsigned long>((int)hi.x) | (static_cast<unsigned long>((int)hi.y) << 16) |
+            (static_cast<unsigned long>((int)(hi.z * hi.w)) << 32);
+    p += 12;
+    Unknown5A00 = reinterpret_cast<unsigned long*>(reinterpret_cast<unsigned int>(p) & 0x0FFFFFFF);
+    AddDMAToWorld(start, Unknown5A00, false);
+}
+#endif
 
 INCLUDE_ASM("render/ps2graphicsman", DrawRotatedSprite__15cPS2GraphicsManRC8t4VectorRC8t2VectorN22RC5tARGBfi);
 
@@ -796,6 +899,20 @@ unsigned int cPS2GraphicsMan::GetTextureHeight(int textureId)
 #endif
 
 INCLUDE_ASM("render/ps2graphicsman", func_0037D968__15cPS2GraphicsMan);
+#ifdef SKIP_ASM
+// Rebuilds the clip transform (Unknown6B30) and the view products Unknown5800 and Unknown58A0 from the current
+// view, then hands the matrices to the defer manager.
+void cPS2GraphicsMan::func_0037D968()
+{
+    Unknown6B90 = 1;
+    const t4Matrix& other = Unknown6AF0;
+    Unknown6B30 = *CurrentView * other;
+    Unknown5780 = *CurrentView;
+    Unknown5800 = Unknown5780 * Unknown57C0;
+    Unknown58A0 = Unknown5780 * Unknown5860;
+    mpDeferMan->func_003645B8(&Unknown5780);
+}
+#endif
 
 INCLUDE_ASM("render/ps2graphicsman", GetOutCode__15cPS2GraphicsManRC8t4Vector);
 #ifdef SKIP_ASM
@@ -840,6 +957,33 @@ int cPS2GraphicsMan::GetOutCode(const t4Vector& pos)
 #endif
 
 INCLUDE_ASM("render/ps2graphicsman", GetScreenCoord__15cPS2GraphicsManRC8t4Vector);
+#ifdef SKIP_ASM
+// pos in whole screen pixels from the frame buffer's top left (the GS window is centred on 2048, 2048), with the
+// depth clamped to 24 bits.
+t4Vector cPS2GraphicsMan::GetScreenCoord(const t4Vector& pos)
+{
+    if (Unknown6B90 == 0) {
+        func_0037D968();
+    }
+    t4Vector p = func_0037DEE0(pos);
+    // The references stand in for the PSP build's t4vect::x()/y()/z() accessors (float&), which retail
+    // reads and writes through.
+    float& rx = p.x;
+    float& wx = p.x;
+    wx = (float)(int)(rx - (2048.0f - (float)(Unknown5A30 >> 1)));
+    float& z = p.z;
+    float& y = p.y;
+    y = (float)(int)(y - (2048.0f - (float)(Unknown5A34 >> 1)));
+    int depth = (int)p.z;
+    if (depth < 0) {
+        depth = 0;
+    } else if (depth > 0xFFFFFF) {
+        depth = 0xFFFFFF;
+    }
+    z = (float)depth;
+    return p;
+}
+#endif
 
 INCLUDE_ASM("render/ps2graphicsman", ClipBoundBox__15cPS2GraphicsManRC8t4VectorT1RC8t4Matrix);
 #ifdef SKIP_ASM
