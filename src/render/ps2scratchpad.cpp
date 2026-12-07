@@ -3,8 +3,34 @@
 #include "render/ps2scratchpad.h"
 
 INCLUDE_ASM("render/ps2scratchpad", func_0038F460__22tUnknownScratchpadRingPcii);
+#ifdef SKIP_ASM
+char* tUnknownScratchpadRing::func_0038F460(char* dest, int size, int flags)
+{
+    if (flags & 4) {
+        func_0038F768();
+    }
+    if (size < 0) {
+        size = DefaultSize;
+    } else {
+        size >>= 4;
+    }
+    int slot = Unknown08++;
+    Unknown08 %= BufferCount;
+    DestAddrs[slot] = dest;
+    Sizes[slot] = size;
+    return ScratchpadBuffers[slot];
+}
+#endif
 
-INCLUDE_ASM("render/ps2scratchpad", func_0038F4F8);
+INCLUDE_ASM("render/ps2scratchpad", func_0038F4F8__22tUnknownScratchpadRingPcii);
+#ifdef SKIP_ASM
+char* tUnknownScratchpadRing::func_0038F4F8(char* source, int size, int flags)
+{
+    char* buffer = func_0038F460(source, size, 0);
+    func_00371D10(source, buffer, size >> 4, flags);
+    return buffer;
+}
+#endif
 
 INCLUDE_ASM("render/ps2scratchpad", func_0038F560__22tUnknownScratchpadRingi);
 #ifdef SKIP_ASM
