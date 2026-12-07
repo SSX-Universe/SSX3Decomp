@@ -29,6 +29,9 @@ int TagFieldGetString(const char* data, char* buffer, int buflen, const char* de
 // Reads a field value into the binary structure that pattern describes ("l*" is a run of ints).
 int TagFieldGetStructure(const char* data, void* buf, int length, const char* pattern);
 
+// Sets a field to the binary structure that pattern describes.
+int TagFieldSetStructure(char* record, int reclen, const char* name, const void* data, int length, const char* pattern);
+
 // Returns the value text of the named field, or null.
 const char* TagFieldFind(const char* record, const char* name);
 

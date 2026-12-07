@@ -694,7 +694,34 @@ void LobbyMan::func_0025B9C8(tUnknownNetAccount* account)
 }
 #endif
 
-INCLUDE_ASM("online/lobbyman", func_0025BC48__8LobbyMani);
+INCLUDE_ASM("online/lobbyman", func_0025BC48__8LobbyManP12LobbyApiMsgT);
+#ifdef SKIP_ASM
+// Takes the account names the lobby offers in place of a taken one (its OPTS field, comma separated, at most 4).
+void LobbyMan::func_0025BC48(LobbyApiMsgT* msg)
+{
+    char options[0x100];
+    char* cursor;
+    char* start;
+
+    TagFieldGetString(TagFieldFind(msg->Data, "OPTS"), options, sizeof(options), "");
+    cursor = options;
+    Unknown260.Unknown24 = 0;
+    if (options[0] != 0) {
+        do {
+            start = cursor;
+            if (*cursor != 0) {
+                while ((*cursor != 0) && (*cursor != ',')) {
+                    cursor++;
+                }
+                if (*cursor != 0) {
+                    *cursor++ = 0;
+                }
+            }
+            Unknown260.Unknown14[Unknown260.Unknown24++] = start;
+        } while ((*cursor != 0) && (Unknown260.Unknown24 < 4));
+    }
+}
+#endif
 
 INCLUDE_ASM("online/lobbyman", onaccountcreated__8LobbyManP12LobbyApiMsgT);
 #ifdef SKIP_ASM
@@ -711,7 +738,7 @@ void LobbyMan::onaccountcreated(LobbyApiMsgT* msg)
         mEvents.push_back(new ("NetEvent", 0x20000000, 0) online::AcctTooYoungEvent(age));
     } else {
         if (error == 'dupl') {
-            func_0025BC48(reinterpret_cast<int>(msg));
+            func_0025BC48(msg);
         }
         mEvents.push_back(new ("NetEvent", 0x20000000, 0) online::ErrorEvent(msg->Error));
     }
@@ -1032,7 +1059,7 @@ void LobbyMan::onpersonadeleted(LobbyApiMsgT* msg)
         mEvents.push_back(new ("NetEvent", 0x20000000, 0) online::Event(0xD6));
     } else {
         if (error == 'dupl') {
-            func_0025BC48(reinterpret_cast<int>(msg));
+            func_0025BC48(msg);
         }
         mEvents.push_back(new ("NetEvent", 0x20000000, 0) online::ErrorEvent(msg->Error));
     }
@@ -1105,6 +1132,21 @@ void LobbyMan::func_0025D800(int room, const char* password)
 #endif
 
 INCLUDE_ASM("online/lobbyman", func_0025D860__8LobbyManPCcT1);
+#ifdef SKIP_ASM
+void LobbyMan::func_0025D860(const char* room, const char* password)
+{
+    char request[0x100];
+
+    if (Unknown00) {
+        request[0] = 0;
+        TagFieldSetString(request, sizeof(request), "NAME", room);
+        if (password != 0) {
+            TagFieldSetString(request, sizeof(request), "PASS", password);
+        }
+        func_0025B608(0xC, 'move', request, LobbyFunctor<&LobbyMan::onRoomCreated>::invoke, 20.0f);
+    }
+}
+#endif
 
 INCLUDE_ASM("online/lobbyman", onRoomCreated__8LobbyManP12LobbyApiMsgT);
 #ifdef SKIP_ASM
@@ -1141,6 +1183,23 @@ const char* LobbyMan::func_0025DA90()
 #endif
 
 INCLUDE_ASM("online/lobbyman", func_0025DAC0__8LobbyManPCcN21);
+#ifdef SKIP_ASM
+void LobbyMan::func_0025DAC0(const char* unknown, const char* name, const char* password)
+{
+    char request[0x100];
+    char room[0x100];
+
+    if (Unknown00) {
+        sprintf(room, "%s.%s", unknown, name);
+        request[0] = 0;
+        TagFieldSetString(request, sizeof(request), "NAME", room);
+        if (password != 0) {
+            TagFieldSetString(request, sizeof(request), "PASS", password);
+        }
+        func_0025B608(0x11, 'room', request, LobbyFunctor<&LobbyMan::onPingReceived>::invoke, 20.0f);
+    }
+}
+#endif
 
 INCLUDE_ASM("online/lobbyman", onPingReceived__8LobbyManP12LobbyApiMsgT);
 #ifdef SKIP_ASM
@@ -1205,6 +1264,19 @@ void LobbyMan::onAbuseReportReceived(LobbyApiMsgT* msg)
 #endif
 
 INCLUDE_ASM("online/lobbyman", func_0025DF00__8LobbyManPCc);
+#ifdef SKIP_ASM
+void LobbyMan::func_0025DF00(const char* player)
+{
+    char request[0x100];
+
+    if (Unknown00) {
+        request[0] = 0;
+        TagFieldSetString(request, sizeof(request), "PERS", player);
+        TagFieldSetString(request, sizeof(request), "LANG", func_00259198());
+        func_0025B608(0x10, 'rept', request, LobbyFunctor<&LobbyMan::onNewsRetrieved>::invoke, 20.0f);
+    }
+}
+#endif
 
 INCLUDE_ASM("online/lobbyman", onNewsRetrieved__8LobbyManP12LobbyApiMsgT);
 #ifdef SKIP_ASM
@@ -1261,6 +1333,27 @@ void LobbyMan::onRanklistRetrieved(LobbyApiMsgT* msg)
 #endif
 
 INCLUDE_ASM("online/lobbyman", func_0025E348__8LobbyMani);
+#ifdef SKIP_ASM
+// Switches to another rank list: frees the old one's list and asks for the first 100 entries, or rebuilds the
+// shown list when it already has them all.
+void LobbyMan::func_0025E348(int list)
+{
+    if (Unknown00) {
+        int old = UnknownF8;
+        UnknownF8 = list;
+        Unknown100 = func_003E8F08(LobbyApi, 'slot');
+        if (func_0025F338() < Unknown104[list]) {
+            if (Unknown1EC[UnknownF8] != 0) {
+                LobbyApiListFree(LobbyApi, 4, Unknown1EC[UnknownF8]);
+                Unknown1EC[UnknownF8] = 0;
+            }
+            func_0025E420(0, 100, old);
+        } else {
+            onranklistupdate(0);
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("online/lobbyman", func_0025E420__8LobbyManiii);
 #ifdef SKIP_ASM
@@ -1405,7 +1498,27 @@ void LobbyMan::onchallengeresponse(LobbyApiMsgT* msg)
 }
 #endif
 
-INCLUDE_ASM("online/lobbyman", func_0025EE20__8LobbyManii);
+INCLUDE_ASM("online/lobbyman", func_0025EE20__8LobbyManPPvi);
+#ifdef SKIP_ASM
+// 89.5%: same behaviour, see docs/problematic_functions.md.
+// Asks for a quick match ('quik') of the "DeathRace" kind with the five picked options; only in state 1.
+void LobbyMan::func_0025EE20(void** options, int controller)
+{
+    char request[0x100];
+
+    int state = Unknown00;
+    if (state == 0) {
+        return;
+    }
+    if (state == 1) {
+        UnknownA4 = controller;
+        request[0] = 0;
+        TagFieldSetString(request, sizeof(request), "KIND", "DeathRace");
+        TagFieldSetStructure(request, sizeof(request), "QMFP", options, 5 * sizeof(void*), "l*");
+        func_0025B608(0x12, 'quik', request, LobbyFunctor<&LobbyMan::onresultsreportresponse>::invoke, 20.0f);
+    }
+}
+#endif
 
 INCLUDE_ASM("online/lobbyman", func_0025EED8__8LobbyMan);
 #ifdef SKIP_ASM
@@ -2869,7 +2982,21 @@ int func_002634C0(void* ref, void* arg, void* reca, void* recb)
 }
 #endif
 
-INCLUDE_ASM("online/lobbyman", func_00263500);
+INCLUDE_ASM("online/lobbyman", func_00263500__8BuddyManPC15cPrivateMessage);
+#ifdef SKIP_ASM
+// Unnamed and uncalled: removes and deletes the message. The search starts at end() itself, one past the last.
+void BuddyMan::func_00263500(const cPrivateMessage* message)
+{
+    for (const cPrivateMessage** it = mMessages.end(); it != mMessages.begin(); it--) {
+        const cPrivateMessage* entry = *it;
+        if (entry == message) {
+            mMessages.erase(it);
+            delete entry;
+            return;
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("online/lobbyman", func_002635A8__8BuddyMani);
 #ifdef SKIP_ASM

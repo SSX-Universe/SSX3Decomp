@@ -92,6 +92,7 @@ public:
     bool func_00262A38(const char* name); // unnamed; true when name is in the list at 0xAC
     bool func_00262AB0(const cBXString& name); // unnamed and uncalled
     bool func_002631E0(const cBXString& name); // unnamed and uncalled
+    void func_00263500(const cPrivateMessage* message); // unnamed and uncalled; removes a message
     // Unnamed: makes the named player a buddy (kind 0), blocked (1; a blocked player becomes a temporary buddy
     // instead) or a temporary buddy (2), replacing the roster record they have. *result is func_002620D8's.
     void func_00261EF8(const char* name, int kind, int* result);
@@ -284,7 +285,7 @@ class LobbyMan {
 public:
     // Members found by their callers passing the instance or their own this (argument types provisional, from
     // the registers read).
-    void func_0025BC48(int unknown0);
+    void func_0025BC48(LobbyApiMsgT* msg); // unnamed; takes the offered account names (OPTS)
     // Unnamed: onplaymsg passes a player's name and the address the lobby sent for them; returns the address to use.
     unsigned int func_0025A730(const char* player, unsigned int address);
     // Unnamed: the text for a lobby error code (two codes have their own text, the rest print the code).
@@ -299,9 +300,9 @@ public:
     ~LobbyMan(); // calls func_0025B800
     void func_0025DD08(const char* player, int address); // unnamed; pings the player
     void func_0025DF00(const char* player); // unnamed; reports the player
-    void func_0025E348(int unknown);
+    void func_0025E348(int list); // unnamed; switches rank list
     void func_0025E0C8(int unknown); // unnamed; the news screen calls it with 1
-    void func_0025EE20(int unknown, int unknown2);
+    void func_0025EE20(void** options, int controller); // unnamed; asks for a quick match
     void func_0025EED8(); // unnamed; asks for a quick match ('quik'), then state 1 and event 0xE7
     void func_0025F288(int player, tUnknownRoomPlayer* info); // unnamed; the shown player at index
     int func_0025F338(); // unnamed; the number of entries in the current list (0 with no connection)

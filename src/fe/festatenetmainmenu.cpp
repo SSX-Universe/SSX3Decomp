@@ -686,7 +686,7 @@ void cFEStateNetQuickPlayPopup::onWidgetEvent(cUIThing* widget, unsigned int eve
         Unknown6D0[2] = static_cast<cUIListBox*>(Unknown6F8[7])->getCurrentEntryData();
         Unknown6D0[3] = static_cast<cUIListBox*>(Unknown6F8[8])->getCurrentEntryData();
         Unknown6D0[4] = static_cast<cUIListBox*>(Unknown6F8[9])->getCurrentEntryData();
-        LobbyMan::mLobbyMan->func_0025EE20(reinterpret_cast<int>(Unknown6D0), mCurrentCtrl);
+        LobbyMan::mLobbyMan->func_0025EE20(Unknown6D0, mCurrentCtrl);
         Unknown6E4->setVisible(true);
         Unknown6F4->setUnicodeStringByID(GetHashValue32("kT_BTNCancel"));
         Unknown6E8 = 0x1E;
