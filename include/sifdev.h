@@ -7,6 +7,7 @@
 extern "C" {
 #endif
 
+int sceClose(int fd);
 int sceLseek(int fd, int offset, int whence);
 int sceWrite(int fd, const void* buf, int nbyte);
 int sceSifLoadModule(const char* filename, int args, const char* argp);
