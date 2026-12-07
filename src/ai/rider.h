@@ -622,7 +622,7 @@ public:
     /* 0x75C */ float AudioSpeed; // PSP 0x136C
     /* 0x760 */ int LastMotionType[2]; // PSP 0x1370
     /* 0x768 */ int LastSnowType[2]; // PSP 0x1378
-    /* 0x770 */ char Unknown770[0x4];
+    /* 0x770 */ float LastLandSpeed; // PSP 0x1380; cSSXAudio::Land's volume follows it
     /* 0x774 */ int mWipeoutSlideHandle;  // PSP 0x1384
     /* 0x778 */ int mWipeoutTumbleHandle; // PSP 0x1388
     /* 0x77C */ cRiderHandler* RiderHandler; // PSP 0x138C
