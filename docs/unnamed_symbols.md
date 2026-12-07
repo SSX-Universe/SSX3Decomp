@@ -913,3 +913,5 @@ No symbol table has names for these (config/symbol_addrs.txt, the PSP map and Ju
   PS2's calls this.
 - main/ssxapp: `D_004A29C8` and `D_004A29CC` (the model and rewards big file names) and `D_00442100` (the 11 character texture big file names) that cSSXApp::initload adds.
 - main/ssxapp: `func_00256188__Fv` (adds data from D_004803D0 as one more big file) and `func_0031A6B8__Fv`, both called by cSSXApp::initload.
+- world/chunkresolve: `func_003AD188__Fv` (returns the running game) and `func_003AD198__Fv` (returns its occlusion manager), called by cPS2ChunkResolve::resolve.
+- world/chunkresolve: `func_002105D0__FPc`, which takes a loaded chunk of stream data type 21.

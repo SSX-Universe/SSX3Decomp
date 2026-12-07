@@ -138,7 +138,7 @@ void FrustumIntersector::crossingfogvolume(tParticleInstanceRecord* volume, unsi
         t4Vector min(volume->m_fvMin, 1.0f);
         t4Vector max(volume->m_fvMax, 1.0f);
         code = vu0MicroDB8Result();
-        vu0MicroDB8(min, max, *reinterpret_cast<const t4Vector*>(volume->Unknown00 + 0x50), visMask);
+        vu0MicroDB8(min, max, *reinterpret_cast<const t4Vector*>(volume->m_fvBSphere), visMask);
     } else {
         code = vu0MicroDB8Result();
     }
@@ -272,7 +272,7 @@ void FrustumIntersector::AddAllPatchesInside(CellClipT* cells, int count)
 // the planes in visMask (PSP: cOcclusionMan::isSphereOccluded; VU0 micro subroutine 0xEF0 on the PS2).
 inline void FrustumIntersector::insidefogvolume(tParticleInstanceRecord* volume, unsigned int visMask)
 {
-    if (visMask != 0 && vu0MicroEF0(*reinterpret_cast<const t4Vector*>(volume->Unknown00 + 0x50), visMask) == 2) {
+    if (visMask != 0 && vu0MicroEF0(*reinterpret_cast<const t4Vector*>(volume->m_fvBSphere), visMask) == 2) {
         return;
     }
     fogvolumesinside[numfogvolumesinside++] = volume;

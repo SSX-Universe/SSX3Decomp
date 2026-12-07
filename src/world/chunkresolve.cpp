@@ -7,6 +7,22 @@
 #include "bx/memman.h"
 #include "realmem.h"
 #include "intersect/tree.h"
+#include "intersect/nash.h"
+#include "render/graphicsman.h"
+#include "sound/audiointerface.h"
+#include "sound/icepick/worldsound.h"
+#include "sound/ssxaudio.h"
+#include "camera/trigger/cameratriggerman.h"
+#include "worldpainter/worldpainterman.h"
+#include "world/wscriptcache.h"
+#include "main/game.h"
+#include "main/ssxapp.h"
+#include "scripter/ssxscriptengine.h"
+#include "be/be.h"
+#include "be/beintmission.h"
+#include "main/occlude.h"
+#include "ai/ai.h"
+#include "visualfx/avalanche.h"
 
 INCLUDE_ASM("world/chunkresolve", __13cChunkResolve);
 #ifdef SKIP_ASM
@@ -424,6 +440,129 @@ INCLUDE_RODATA("world/chunkresolve", D_00494F88);
 INCLUDE_RODATA("world/chunkresolve", D_00494F98);
 
 INCLUDE_ASM("world/chunkresolve", resolve__16cPS2ChunkResolve17eBxStreamDataTypeG11tResourceIDPc);
+#ifdef SKIP_ASM
+// Resolves one streamed resource by its type, adds the placed ones to the octree and hands the rest to their
+// owners.
+// 99.01%, see docs/problematic_functions.md.
+char* cPS2ChunkResolve::resolve(eBxStreamDataType type, tResourceID id, char* data)
+{
+    switch (type) {
+    case 1: {
+        tPatchRecord* patch = reinterpret_cast<tPatchRecord*>(data);
+        patch->m_sTextures[1] += Unknown10;
+        tBoundBox box(patch->m_fvMin, patch->m_fvMax);
+        UnknownC->addnode(nash::kNodeType1, reinterpret_cast<nash::Node*>(patch), box);
+        break;
+    }
+    case 9:
+        D_004A5B80->AddTexture(reinterpret_cast<const SHAPE*>(data), "strm_tex", static_cast<eGMTexLockType>(0), false,
+                               id.m_Index);
+        break;
+    case 10:
+        D_004A5B80->AddTexture(reinterpret_cast<const SHAPE*>(data), "strm_lpg", static_cast<eGMTexLockType>(0), false,
+                               id.m_Index + Unknown10);
+        break;
+    case 3: {
+        tInstanceRecord* instance = reinterpret_cast<tInstanceRecord*>(data);
+        resolveInstance(instance);
+        tBoundBox box(instance->m_fvMin, instance->m_fvMax);
+        UnknownC->addnode(nash::instance, reinterpret_cast<nash::Node*>(instance), box);
+        break;
+    }
+    case 2:
+        resolveModel(reinterpret_cast<tModelRecord*>(data));
+        break;
+    case 0:
+        resolveMaterial(reinterpret_cast<tMaterialRecord*>(data));
+        break;
+    case 6: {
+        tLightRecord* light = reinterpret_cast<tLightRecord*>(data);
+        if (resolveLight(light)) {
+            light->m_iIntersect[2] = 6;
+            tBoundBox box(light->m_fvMin, light->m_fvMax);
+            UnknownC->addnode(nash::kNodeType2, reinterpret_cast<nash::Node*>(light), box);
+        }
+        break;
+    }
+    case 7: {
+        tHaloRecord* halo = reinterpret_cast<tHaloRecord*>(data);
+        resolveHalo(halo);
+        halo->m_iIntersect[2] = 8;
+        tBoundBox box(halo->m_fvMin, halo->m_fvMax);
+        UnknownC->addnode(nash::kNodeType2, reinterpret_cast<nash::Node*>(halo), box);
+        break;
+    }
+    case 8: {
+        tSplineRecord* spline = reinterpret_cast<tSplineRecord*>(data);
+        resolveSpline(spline);
+        cSplineSegment* segment = spline->mpStartSegment;
+        for (int i = 0; i < spline->mNumSegments; i++) {
+            reinterpret_cast<tSplineSegmentRecord*>(segment)->m_iIntersect[2] = 1;
+            tBoundBox box(segment->mBoxMin, segment->mBoxMax);
+            UnknownC->addnode(nash::kNodeType2, reinterpret_cast<nash::Node*>(segment), box);
+            segment = segment->mpNext;
+        }
+        break;
+    }
+    case 5: {
+        tParticleInstanceRecord* particle = reinterpret_cast<tParticleInstanceRecord*>(data);
+        resolveParticleInstance(particle);
+        particle->m_iIntersect[2] = 7;
+        tBoundBox box(particle->m_fvMin, particle->m_fvMax);
+        UnknownC->addnode(nash::kNodeType2, reinterpret_cast<nash::Node*>(particle), box);
+        break;
+    }
+    case 4:
+        resolveParticleModel(reinterpret_cast<tParticleModelRecord*>(data));
+        break;
+    case 12:
+        resolveCollideModel(id, reinterpret_cast<tCollideModelRecord*>(data));
+        break;
+    case 13:
+        cAudioInterface::getGame()->getWorldSound()->InitWorldAudioFile(data, id);
+        break;
+    case 17:
+        gCamTriggerMan_resolve(id, data);
+        break;
+    case 15:
+        if (cWorld::m_pTheWorld) {
+            cWorld::m_pTheWorld->m_pWorldPainterMan->load(id.m_Section, reinterpret_cast<tWPHeader*>(data));
+        }
+        break;
+    case 16:
+        if (cWorld::m_pTheWorld) {
+            cWorld::m_pTheWorld->getWScriptCache()->load(id.m_Section, reinterpret_cast<tScriptFileHeader*>(data));
+            func_003AD188()->loadWScriptManSection(id.m_Section);
+        }
+        break;
+    case 18:
+        ScriptEngine->AttachAnchorDataTable(id.m_Section, data);
+        break;
+    case 20:
+        cAudioInterface::bxAudio()->AttachAudioBank(id, data);
+        break;
+    case 19:
+        static_cast<cBEMissionInterface*>(cBE::getBE()->getInterface(kInt_Mission))
+            ->addStreamData(id.m_Section, reinterpret_cast<tBEMissionInfoDB*>(data + 4), *reinterpret_cast<int*>(data));
+        break;
+    case 21:
+        func_002105D0(data);
+        break;
+    case 11:
+        func_003AD198()->addVisCurtain(reinterpret_cast<tVisCurtainRecord*>(data));
+        break;
+    case 14:
+        if (!SSXApp->getGame()->getAI()->swaploadInjectedPathFile(id.m_Section, id.m_Index, data)) {
+            delete[] data;
+        }
+        break;
+    case 22:
+        cAvalanche::resolve(data);
+        break;
+    }
+    return data;
+}
+#endif
 
 INCLUDE_ASM("world/chunkresolve", unresolve__16cPS2ChunkResolve17eBxStreamDataTypeG11tResourceIDPc);
 

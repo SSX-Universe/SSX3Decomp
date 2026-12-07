@@ -74,7 +74,7 @@ struct tTexFlipMaterialBlockRecord {
 // A light halo. Names from the PSP build (the PS2 offsets differ). Only the members used by decompiled code
 // are declared.
 struct tHaloRecord {
-    /* 0x00 */ char Unknown00[0xC];
+    /* 0x00 */ int m_iIntersect[3]; // as in tLightRecord; the third is the octree's object kind
     /* 0x0C */ unsigned int m_iFlags; // bits 4-6 pick the radius
     /* 0x10 */ t3Vector m_fvColor; // PSP name
     /* 0x1C */ t3Vector m_fvWorldPos;
@@ -111,6 +111,14 @@ struct tLightRecord {
     /* 0x64 */ char m_cDecayRate;
     /* 0x65 */ char m_cDropOff;
 };
+
+class cGame;
+class cOcclusionMan;
+// The running game and its occlusion manager (unnamed accessors).
+cGame* func_003AD188();
+cOcclusionMan* func_003AD198();
+// Takes a loaded chunk of stream data type 21 (unnamed).
+void func_002105D0(char* data);
 
 // Turns the offsets in a loaded world chunk into pointers. Only the members used by decompiled code are
 // declared.
@@ -307,7 +315,12 @@ struct tInstCollideRecord {
 // The PS2 particle instance record (PSP tParticleInstanceRecord, size 0x90). Only the members used by decompiled
 // code are declared.
 struct tParticleInstanceRecord {
-    /* 0x00 */ char Unknown00[0x64]; // m_iIntersect, m_iFlags, m_fmTransform, m_fvBSphere and m_RID in the PSP build
+    /* 0x00 */ int m_iIntersect[3];
+    // PSP names; the matrix and the bounding sphere are kept as bytes so the record's alignment is unchanged.
+    /* 0x0C */ int m_iFlags;
+    /* 0x10 */ char m_fmTransform[0x40];
+    /* 0x50 */ char m_fvBSphere[0x10];
+    /* 0x60 */ char m_RID[0x4];
     // The model's resource ID in the file; a pointer once the chunk is resolved (PSP tParticleModelID).
     union {
         /* 0x64 */ _tResourceID m_ModelRID;
@@ -356,9 +369,9 @@ public:
     virtual bool resolveSpline(tSplineRecord* spline);
     virtual bool resolveCollideModel(tResourceID id, tCollideModelRecord* model);
 
-    bool resolveHalo(tHaloRecord* halo);
-    bool resolveLight(tLightRecord* light);
-    bool unresolveLight(tLightRecord* light);
+    virtual bool resolveHalo(tHaloRecord* halo);
+    virtual bool resolveLight(tLightRecord* light);
+    virtual bool unresolveLight(tLightRecord* light);
 
     /* 0x0 */ cWorld* mp_World;
     /* 0x4 */ tCollideRecord* m_pDummyCollideRecord;
@@ -371,6 +384,7 @@ public:
     cPS2ChunkResolve() {}
     ~cPS2ChunkResolve();
     virtual void init(nash::Nash* nash);
+    virtual char* resolve(eBxStreamDataType type, tResourceID id, char* data);
     virtual bool resolveModel(tModelRecord* model);
     bool func_003ABF20(tModelRecord* model); // relocates the model's offset at +0x24
     void purge();
