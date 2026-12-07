@@ -635,6 +635,16 @@ void SNDI_freespkrtable(void);
 // The azimuth-to-speaker volume tables (PSP names): one 256-byte table per speaker, all in sndaztospkr_buf.
 extern unsigned char* sndaztospkr_buf;
 extern unsigned char* sndaztospkr[6];
+// A pair of speaker gains (PSP type and field names).
+struct SNDGAINPAIR {
+    /* 0x0 */ float gain1;
+    /* 0x4 */ float gain2;
+};
+// The equal-power gains for azimuth az between the speakers at az1 and az2 (65535 is a full turn).
+void SNDI_equalpower(struct SNDGAINPAIR* gains, int az1, int az2, int az);
+void SNDI_aztospkrvol(int az, float* vol); // each output channel's volume (0 to 1) for an azimuth
+float SNDI_sin(float angle);
+float SNDI_cos(float angle);
 void SNDVOICEI_free(int voice); // SNDPLATFORM_stop calls it for each voice it stops
 int SNDPLATFORM_memlimits(int low, int high); // sets the SPU memory limits; 0, or -8 if one is out of range
 
