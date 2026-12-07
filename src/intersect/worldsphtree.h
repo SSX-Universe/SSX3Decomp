@@ -16,6 +16,8 @@ public:
     ~cWorldSphTree();
     // Goes back to the tree the shape was built from.
     void UnTransform();
+    int IsSphTreeInt(bxSphereTree* tree, tIntersectInfo* ti, int num) const;
+    int IsBoxInt(const t3Vector& bMin, const t3Vector& bMax, tIntersectInfo* ti, int num) const;
     bool IsTriInt(const t4Vector& p0, const t4Vector& p1, const t4Vector& p2, const t4Vector& normal,
                   t4Vector& point, t4Vector& hitNormal, float& t) const;
     bool Is2SidedTriInt(const t4Vector& p0, const t4Vector& p1, const t4Vector& p2, const t4Vector& normal,

@@ -908,3 +908,4 @@ No symbol table has names for these (config/symbol_addrs.txt, the PSP map and Ju
 - world/chunkresolve: `func_003AD188__Fv` (returns the running game) and `func_003AD198__Fv` (returns its occlusion manager), called by cPS2ChunkResolve::resolve.
 - world/chunkresolve: `func_002105D0__FPc`, which takes a loaded chunk of stream data type 21.
 - object/fencenode: `D_0044AFD0`, float[8] sin(i·π/7), the half sine wave cFenceNode::updateGrid bends the fence grid by.
+- _Unknown/func_00329CE0: `func_00329CE0__C16cRiderSphereTreeR9tBoundBox`, the box around every collision sphere ignoring the mask; nothing in retail calls it and the PSP build has no counterpart.

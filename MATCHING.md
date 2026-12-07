@@ -11,12 +11,12 @@ Snapshot as of 2026-12-08.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 11,175 | 73.98% |
+| Matching | 11,185 | 74.04% |
 | Partial | 368 | 2.44% |
-| Not started | 3,563 | 23.59% |
+| Not started | 3,553 | 23.52% |
 | **Total** | **15,106** | |
 
-Code matched: 2,073,376 of 3,333,248 bytes (62.20%).
+Code matched: 2,074,864 of 3,333,248 bytes (62.25%).
 
 ## Per-file summary
 
@@ -1655,12 +1655,22 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_00320B08` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00327808` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00328360` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00329CE0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00329DC8` | 0 | 1 | 0 | 1 |
 | `_Unknown/func_00329F98` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0032B460` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0032F650` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0032F708` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_0032F760` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_0032F840` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0032F8B0` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_0032F8C0` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_0032F8F0` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_0032F990` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_0032FA30` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_0032FAC0` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_003308C8` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00330950` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00338920` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00339598` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0033A3D8` | 1 | 0 | 0 | 1 |
@@ -17238,7 +17248,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_00329CE0`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cRiderSphereTree::func_00329CE0(tBoundBox &) const` | Matching | 100.00% | 232 |
 
 ### `_Unknown/func_00329DC8`
 
@@ -17298,11 +17312,19 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_0032F760`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cWorldRider::IsInBoxTransformed(t3Vector const &, t3Vector const &) const` | Matching | 98.21% | 224 |
 
 ### `_Unknown/func_0032F840`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cWorldRider::Transform(t4Matrix const &, float)` | Matching | 96.43% | 112 |
 
 ### `_Unknown/func_0032F8B0`
 
@@ -17314,31 +17336,59 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_0032F8C0`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cWorldRider::GetIdealParam(void) const` | Matching | 91.67% | 48 |
 
 ### `_Unknown/func_0032F8F0`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cWorldRider::IsTriInt(t4Vector const &, t4Vector const &, t4Vector const &, t4Vector const &, t4Vector &, t4Vector &, float &) const` | Matching | 100.00% | 160 |
 
 ### `_Unknown/func_0032F990`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cWorldRider::Is2SidedTriInt(t4Vector const &, t4Vector const &, t4Vector const &, t4Vector const &, t4Vector &, t4Vector &, float &) const` | Matching | 100.00% | 160 |
 
 ### `_Unknown/func_0032FA30`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cWorldRider::IsSphTreeInt(bxSphereTree *, tIntersectInfo *, int) const` | Matching | 97.22% | 144 |
 
 ### `_Unknown/func_0032FAC0`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cWorldRider::IsBoxInt(t3Vector const &, t3Vector const &, tIntersectInfo *, int) const` | Matching | 97.06% | 136 |
 
 ### `_Unknown/func_003308C8`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cWorldSphTree::IsSphTreeInt(bxSphereTree *, tIntersectInfo *, int) const` | Matching | 97.06% | 136 |
 
 ### `_Unknown/func_00330950`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cWorldSphTree::IsBoxInt(t3Vector const &, t3Vector const &, tIntersectInfo *, int) const` | Matching | 97.06% | 136 |
 
 ### `_Unknown/func_00337A48`
 
