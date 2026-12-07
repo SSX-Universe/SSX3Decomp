@@ -260,6 +260,138 @@ end:
 #endif
 
 INCLUDE_ASM("lib/spch/spchpick", iSPCH_SentenceGetChoices);
+#ifdef SKIP_ASM
+
+int func_003DB3B8(unsigned char value, unsigned char ignore, EventSpec* key);
+int iSPCH_FindBank(unsigned short id);
+int iSPCH_FindSubBank(unsigned short id, unsigned short subId);
+int iSPCH_TestSubBankBounds(int index, unsigned int value);
+int iSPCH_ChooseSamples(SentencePickInfo* q, VoxSentence* r, PhrasePickInfo* e, VoxPhrase* pat, int* data);
+
+/* The record's words, as RECORD_WORDS but with the b6 words' size rounded up too. */
+static __inline__ unsigned int* Unk_words(VoxSentence* r) {
+    return (unsigned int*)((unsigned char*)r + ((((r->b4 >> 2) + 3) & ~3) + 8) + ((r->b6 * 4 + 3) & ~3));
+}
+
+/* The sentence's kind (b4 & 3) against the filter mode: 1 = only mode 2, 2 = never mode 2. */
+static __inline__ int Unk_modeAllows(unsigned int kind, int mode) {
+    return ((kind == 1 && mode == 2) || (kind == 2 && mode != 2)) ? 1 : kind == 0;
+}
+
+/* The first two fields of a PhrasePickInfo. */
+typedef struct {
+    short slot;
+    short sub;
+} UnkBankRef;
+
+/* iSPCH_GetPhraseBank, inlined here: the out-of-line copy is at the end of the file. */
+static __inline__ int Unk_getPhraseBank(EventSpec* key, int* table, UnkBankRef* out) {
+    unsigned int sel = key->b2;
+    unsigned int mode = key->b3;
+    unsigned int id = key->id;
+    int slot;
+    int none = -1;
+
+    out->sub = none;
+    out->slot = none;
+    switch (mode) {
+    case 0:
+        out->slot = iSPCH_FindBank(id);
+        break;
+    case 1:
+        if (sel >= 20) {
+            out->slot = none;
+        } else {
+            out->slot = iSPCH_FindSubBank(id, *(unsigned short*)&table[sel]);
+        }
+        break;
+    case 2:
+        slot = iSPCH_FindBank(id);
+        if (iSPCH_TestSubBankBounds(slot, table[sel])) {
+            out->sub = *(unsigned short*)&table[sel];
+        } else {
+            slot = -1;
+        }
+        out->slot = slot;
+        break;
+    }
+    if (out->slot > -1) {
+        return 1;
+    }
+    return 0;
+}
+
+int iSPCH_SentenceGetChoices(SentencePickInfo* q, VoxSentence* r, int* data, int settings, int missed, int mode) {
+    int result = 1;
+    int done;
+    int tries;
+    int n = r->b4 >> 2;
+    int i;
+
+    tries = 200;
+    if (n > 12 || !Unk_modeAllows(r->b4 & 3, mode) || !func_003DB3B8(settings, missed, (EventSpec*)r)) {
+    fail:
+        result = 0;
+        goto end;
+    }
+    {
+        unsigned int* words = RECORD_WORDS(r);
+        int k;
+
+        for (k = 0; k < r->count; k++) {
+            words[k] = 0;
+        }
+    }
+    q->b60 = n;
+    do {
+        done = 1;
+        tries--;
+        for (i = 0; i < n; i++) {
+            PhrasePickInfo* e = &q->entries[i];
+            VoxPhrase* pat = (VoxPhrase*)((unsigned char*)r + r->hdr[i] * 4);
+            int ok = 1;
+            int j;
+
+            for (j = 0; j < pat->count; j++) {
+                if (pat->ids[j] == 0xFF) {
+                    int idx = pat->idx[j];
+
+                    if (idx != 0xFF && (idx & 0x80)) {
+                        unsigned int* words = Unk_words(r);
+
+                        if (words != 0 && words[idx & 0x7F] == 0) {
+                            ok = 0;
+                            break;
+                        }
+                    }
+                }
+            }
+            if (!ok) {
+                done = 0;
+            } else if (e->flag == 0) {
+                int count;
+
+                e->start = q->used;
+                if (!Unk_getPhraseBank((EventSpec*)pat, data, (UnkBankRef*)e)) {
+                    goto fail;
+                }
+                count = iSPCH_ChooseSamples(q, r, e, pat, data);
+                if (count == 0) {
+                    result = 0;
+                    goto end;
+                }
+                e->count = count;
+                e->flag = 1;
+            }
+        }
+    } while (!done && tries > 0);
+    if (tries == 0) {
+        result = 0;
+    }
+end:
+    return result;
+}
+#endif
 
 INCLUDE_ASM("lib/spch/spchpick", iSPCH_ChooseSentenceIteratively);
 #ifdef SKIP_ASM
