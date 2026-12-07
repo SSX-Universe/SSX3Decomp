@@ -11,12 +11,12 @@ Snapshot as of 2026-12-07.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 10,527 | 69.69% |
+| Matching | 10,528 | 69.69% |
 | Partial | 351 | 2.32% |
-| Not started | 4,228 | 27.99% |
+| Not started | 4,227 | 27.98% |
 | **Total** | **15,106** | |
 
-Code matched: 1,927,936 of 3,333,236 bytes (57.84%).
+Code matched: 1,928,248 of 3,333,236 bytes (57.85%).
 
 ## Per-file summary
 
@@ -43,8 +43,8 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/festatenetaccount` | 84 | 3 | 2 | 89 |
 | `wscript/wscriptfunc` | 80 | 6 | 0 | 86 |
 | `sound/musicsys` | 84 | 1 | 0 | 85 |
+| `render/ps2graphicsman` | 73 | 11 | 46 | 130 |
 | `fe/fepopup` | 80 | 3 | 0 | 83 |
-| `render/ps2graphicsman` | 72 | 11 | 47 | 130 |
 | `sound/ssxAudio` | 81 | 2 | 0 | 83 |
 | `main/gamestate` | 78 | 3 | 2 | 83 |
 | `main/visualeffectsmenu` | 79 | 0 | 1 | 80 |
@@ -33480,7 +33480,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `render/ps2graphicsman`
 
-72 matching, 11 partial, 47 not started (130 total)
+73 matching, 11 partial, 46 not started (130 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -33518,6 +33518,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cPS2GridMesh::Update(t3Vector *)` | Partial | 99.73% | 296 |
 | `cPS2GridMesh::Update(t2Vector *)` | Partial | 99.72% | 288 |
 | `cPS2GraphicsMan::PopViewport` | Matching | 99.14% | 464 |
+| `cPS2GraphicsMan::GetOutCode(t4Vector const &)` | Matching | 98.72% | 312 |
 | `cPS2GraphicsMan::GenerateBlendedMatrices(t4Matrix const *, int *, tMdfBlendedMatrix const *, int, t4Matrix *)` | Matching | 98.61% | 288 |
 | `cPS2GridMesh::Update(t3Vector *, tARGB *)` | Partial | 98.57% | 392 |
 | `cPS2GridMesh::func_00385AA0(short *, int, tARGB const &)` | Matching | 98.44% | 256 |
