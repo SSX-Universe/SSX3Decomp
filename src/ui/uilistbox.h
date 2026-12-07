@@ -28,9 +28,11 @@ public:
     virtual void setUIData(tUIBaseObject* data);
     virtual bool onInput(const cUIInput* input);
     virtual void updateLocale();
+    virtual void render2D(float x, float y);
     virtual char getType();
     virtual void setShadow(bool shadow);
     bool hasShadow() const { return mAttrListBox.mShadow; }
+    bool getUseStaticColour() const { return mAttrListBox.mStaticColour; }
     bool isWrapping() const;
     void setFontIndex(unsigned char font) { mAttrListBox.mFont = font; }
     void setShadowColour(tARGB* colour) { mShadowColour = *colour; }
