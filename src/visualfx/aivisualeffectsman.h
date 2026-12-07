@@ -29,6 +29,7 @@ class cPS2AIVisualEffectsMan : public cAIVisualEffectsMan {
 public:
     cPS2AIVisualEffectsMan();
     virtual ~cPS2AIVisualEffectsMan();
+    virtual void update();
 };
 
 #endif /* VISUALFX_AIVISUALEFFECTSMAN_H */

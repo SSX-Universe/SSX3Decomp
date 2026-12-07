@@ -43,5 +43,11 @@ cPS2AIVisualEffectsMan::~cPS2AIVisualEffectsMan()
 
 
 INCLUDE_ASM("visualfx/aivisualeffectsman", update__22cPS2AIVisualEffectsMan);
+#ifdef SKIP_ASM
+void cPS2AIVisualEffectsMan::update()
+{
+    m_Avalanche->update();
+}
+#endif
 
 INCLUDE_ASM("visualfx/aivisualeffectsman", render__22cPS2AIVisualEffectsMan);
