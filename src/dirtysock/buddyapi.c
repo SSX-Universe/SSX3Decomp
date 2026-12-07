@@ -43,7 +43,11 @@ typedef struct BuddyProdT {
 // A player on the roster. Size 0xB8.
 typedef struct BuddyRosterT {
     /* 0x00 */ char name[0x20];
-    /* 0x20 */ char group[0x88];
+    /* 0x20 */ char group[0x20];
+    /* 0x40 */ char title[0x14];
+    /* 0x54 */ char status[0x50];
+    /* 0xA4 */ char language[3];
+    /* 0xA7 */ char show;
     /* 0xA8 */ int flags;
     /* 0xAC */ int requestId;
     /* 0xB0 */ int unkB0[2];
@@ -54,7 +58,8 @@ struct BuddyApiRefT {
     /* 0x000 */ BuddyHostT* host;
     /* 0x004 */ ProtoAriesRefT* aries;
     /* 0x008 */ int state;
-    /* 0x00C */ char unk00C[0x8];
+    /* 0x00C */ int connExpires;
+    /* 0x010 */ int port;
     /* 0x014 */ int lastId;
     /* 0x018 */ int unk018;
     /* 0x01C */ int productCode;
@@ -69,7 +74,7 @@ struct BuddyApiRefT {
     /* 0x30C */ short languages[4];
     /* 0x314 */ char resource[0x40];
     /* 0x354 */ char date[0x40];
-    /* 0x394 */ char unk394[0x100];
+    /* 0x394 */ char connRecord[0x100];
     /* 0x494 */ char listResource[0x10];
     /* 0x4A4 */ void* hasher;
     /* 0x4A8 */ DispListT* roster;
@@ -103,6 +108,7 @@ extern const char* D_004512C0[];        // the SHOW text of each presence state
 void _BuddyApiDebug(BuddyApiRefT* ref, const char* prefix, BuddyMsgT* msg);
 void _BuddyApiPrintfCode(BuddyApiRefT* ref, const char* format, ...);
 void func_003F0568(BuddyApiRefT* ref);
+BuddyHostT* ProtoNameAsync(const char* name, int timeout); // dirtysock/protoname
 void func_003F0658(BuddyApiRefT* ref, int slot, BuddyCallbackT callback, void* userData, int timeout);
 void func_003F0610(BuddyApiRefT* ref, int state);
 void BuddyApiFlush(BuddyApiRefT* ref);
@@ -259,6 +265,76 @@ void func_003F0198(BuddyApiRefT* ref, BuddyMsgT* msg)
 #endif
 
 INCLUDE_ASM("dirtysock/buddyapi", func_003F02D0);
+#ifdef SKIP_ASM
+void func_003F02D0(BuddyApiRefT* ref, BuddyMsgT* msg, BuddyRosterT* player)
+{
+    char key[3];
+    char text[0x100];
+    short language;
+    int i;
+    int code;
+    const char* field;
+
+    player->show = 0;
+    player->language[0] = 0;
+    player->status[0] = 0;
+    player->title[0] = 0;
+
+    TagFieldGetString(TagFieldFind(msg->data, "SHOW"), text, sizeof(text), "");
+    for (i = 0; i < 6; i++) {
+        if (strcmp(D_004512C0[i], text) == 0) {
+            player->show = i;
+            break;
+        }
+    }
+
+    field = TagFieldFind(msg->data, "PROD");
+    if (field != 0) {
+        player->flags |= 0x2000;
+    }
+    TagFieldGetString(field, player->status, sizeof(player->status), "");
+
+    if (player->status[0] != 0) {
+        _BuddyApiProd(ref, ref->productCode, ref->languages, 1, player->title, sizeof(player->title));
+        player->language[0] = (unsigned short)ref->languages[0] >> 8;
+        code = ref->languages[0];
+        player->language[1] = code;
+        player->language[2] = 0;
+    } else {
+        int product;
+
+        TagFieldGetString(TagFieldFind(msg->data, "STAT"), text, sizeof(text), "");
+        product = TagFieldGetToken(TagFieldFind(text, "P"), 0);
+        for (i = 0; i < ref->languageCount; i++) {
+            short letters = ref->languages[i];
+
+            key[0] = letters >> 8;
+            key[1] = letters;
+            key[2] = 0;
+            field = TagFieldFind(text, key);
+            if (field != 0) {
+                TagFieldGetString(field, player->status, sizeof(player->status), "");
+                player->language[0] = key[0];
+                player->language[1] = key[1];
+                player->language[2] = 0;
+                language = (key[0] << 8) | key[1];
+                _BuddyApiProd(ref, product, &language, 1, player->title, sizeof(player->title));
+                break;
+            }
+        }
+        if (player->language[0] == 0) {
+            int result = _BuddyApiProd(ref, product, ref->languages, ref->languageCount, player->title,
+                                       sizeof(player->title));
+            short value = result;
+
+            player->language[2] = 0;
+            language = result;
+            player->language[0] = value >> 8;
+            player->language[1] = value;
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("dirtysock/buddyapi", func_003F0568);
 #ifdef SKIP_ASM
@@ -402,6 +478,63 @@ int BuddyApiConfig(BuddyApiRefT* ref, const char* resource, int productCode, con
 #endif
 
 INCLUDE_ASM("dirtysock/buddyapi", BuddyApiConnect);
+#ifdef SKIP_ASM
+int BuddyApiConnect(BuddyApiRefT* ref, const char* server, int port, int timeout, const char* auth, const char* resource,
+                    BuddyCallbackT callback, void* userData)
+{
+    char* split;
+
+    BuddyApiDisconnect(ref);
+    ref->connData = userData;
+    ref->connCallback = callback;
+    ref->port = port;
+    ref->connRecord[0] = 0;
+    TagFieldSetString(ref->connRecord, sizeof(ref->connRecord), "PROD", ref->resource);
+    TagFieldSetString(ref->connRecord, sizeof(ref->connRecord), "VERS", ref->date);
+    TagFieldSetString(ref->connRecord, sizeof(ref->connRecord), "PRES", ref->product);
+
+    if (strchr(auth, ':') == 0) {
+        TagFieldSetString(ref->connRecord, sizeof(ref->connRecord), "USER", resource);
+        TagFieldSetString(ref->connRecord, sizeof(ref->connRecord), "LKEY", auth);
+    } else {
+        char user[0x100];
+        char buffer[0x100];
+
+        strncpy(buffer, auth, sizeof(buffer) - 1);
+        buffer[sizeof(buffer) - 1] = 0;
+        split = strchr(buffer, ':');
+        if (split != 0) {
+            *split = 0;
+            TagFieldDupl(user, sizeof(user), buffer);
+            split++;
+            if (strlen(user) + strlen(resource) < sizeof(user)) {
+                strcat(user, resource);
+            }
+            TagFieldSetString(ref->connRecord, sizeof(ref->connRecord), "USER", user);
+            if (*split == '$') {
+                TagFieldSetString(ref->connRecord, sizeof(ref->connRecord), "LKEY", split + 1);
+            } else {
+                TagFieldSetString(ref->connRecord, sizeof(ref->connRecord), "PASS", split);
+            }
+        }
+    }
+
+    TagFieldDupl(ref->listResource, sizeof(ref->listResource), resource);
+    if (ref->listResource[0] == '/') {
+        strcpy(ref->listResource, ref->listResource + 1);
+    }
+    split = strchr(ref->listResource, '/');
+    if (split != 0) {
+        *split = 0;
+    }
+
+    ref->host = ProtoNameAsync(server, timeout * 1000);
+    func_003F0610(ref, 1);
+    ref->connExpires = func_003F5D88(ref->aries) + timeout * 1000;
+    ref->presState = -1;
+    return 0;
+}
+#endif
 
 INCLUDE_ASM("dirtysock/buddyapi", BuddyApiDisconnect);
 #ifdef SKIP_ASM
