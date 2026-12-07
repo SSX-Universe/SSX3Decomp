@@ -9,6 +9,10 @@
 // Debug-menu settings of the screen splashes. Only the settings used by decompiled code are declared.
 class cSplashToggles {
 public:
+    static int& Enable() { return m_Enable; }
+    static float& LowestSnowfallAmount() { return m_LowestSnowfallAmount; }
+    static int& Render() { return m_Render; }
+    static float& SnowfallMultiplier() { return m_SnowfallMultiplier; }
     static int m_Enable;
     static int m_Render;
     static int& NumDrops() { return m_NumDrops; }

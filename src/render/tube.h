@@ -10,6 +10,12 @@ struct t4Vector;
 // The tube effect. Only the settings used by decompiled code are declared (PSP names).
 class cTube : public cVisualEffect {
 public:
+    static int& B() { return m_B; }
+    static int& Enable() { return m_Enable; }
+    static int& G() { return m_G; }
+    static int& R() { return m_R; }
+    static float& ScaleHeight() { return m_ScaleHeight; }
+    static float& ScaleWidth() { return m_ScaleWidth; }
     virtual void update(); // PSP name; refreshes the shared tube colours
 
     static int m_Enable;

@@ -8,6 +8,12 @@
 // The texture columns the board trails are drawn with (PSP names).
 class cBoardTrail {
 public:
+    static float& Depth2HeightScale() { return m_Depth2HeightScale; }
+    static float& HeightScale() { return m_HeightScale; }
+    static float& InnerPositionJitter() { return m_InnerPositionJitter; }
+    static float& InnerWidthScale() { return m_InnerWidthScale; }
+    static int& NumFadeSegments() { return m_NumFadeSegments; }
+    static float& OuterWidthScale() { return m_OuterWidthScale; }
     static int& Texture() { return m_Texture; } // PSP name
     static int m_Texture;
     static float& BaseU() { return m_BaseU; }

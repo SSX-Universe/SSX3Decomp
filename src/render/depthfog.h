@@ -7,6 +7,12 @@
 // The depth fog. Only the settings used by decompiled code are declared (PSP names).
 class cDepthFog {
 public:
+    static tARGB& Colour() { return m_Colour; }
+    static float& Density() { return m_Density; }
+    static int& Exponent() { return m_Exponent; }
+    static float& FarPlane() { return m_FarPlane; }
+    static float& NearPlane() { return m_NearPlane; }
+    static int& OverrideWP() { return m_OverrideWP; }
     static int& Enable() { return m_Enable; }
     static int m_Enable;
     static int m_OverrideWP;

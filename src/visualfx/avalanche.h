@@ -108,6 +108,11 @@ struct tActiveAvalancheNode {
 // The path arrow effect (PSP name). Only the switch cAvalanche::render reads is declared.
 class cPathArrow {
 public:
+    static int& A() { return m_A; }
+    static int& B() { return m_B; }
+    static int& Enable() { return m_Enable; }
+    static int& G() { return m_G; }
+    static int& R() { return m_R; }
     static int m_Enable;
     static float m_ScaleForwardWidth;
     static float m_ScaleMiddleWidth;
@@ -202,6 +207,32 @@ struct tAvalanchePositionalData {
 // cVisualEffect's). Only what decompiled code uses is declared.
 class cAvalanche : public cVisualEffect {
 public:
+    static int& AvalancheId() { return m_AvalancheId; }
+    static float& Brightness() { return m_Brightness; }
+    static int& Enable() { return m_Enable; }
+    static float& ForwardVelocityScale() { return m_ForwardVelocityScale; }
+    static float& Gravity() { return m_Gravity; }
+    static int& Load() { return m_Load; }
+    static float& MaxVelocity() { return m_MaxVelocity; }
+    static float& MinImpactVelocity() { return m_MinImpactVelocity; }
+    static float& NormalToForwardScale() { return m_NormalToForwardScale; }
+    static float& NormalVelocityScale() { return m_NormalVelocityScale; }
+    static float& PatchColourScale() { return m_PatchColourScale; }
+    static float& PatchColourScale2() { return m_PatchColourScale2; }
+    static float& RandomBounceChance() { return m_RandomBounceChance; }
+    static float& RandomBounceVelocityScale() { return m_RandomBounceVelocityScale; }
+    static float& RandomBounceVelocityScaleXY() { return m_RandomBounceVelocityScaleXY; }
+    static float& RandomBounceVelocityScaleZ() { return m_RandomBounceVelocityScaleZ; }
+    static int& Recalc() { return m_Recalc; }
+    static int& RenderEmitters() { return m_RenderEmitters; }
+    static int& RenderLines() { return m_RenderLines; }
+    static float& RotationalVelocityScale() { return m_RotationalVelocityScale; }
+    static int& Save() { return m_Save; }
+    static int& SquareLerp() { return m_SquareLerp; }
+    static int& Trigger() { return m_Trigger; }
+    static int& Update() { return m_Update; }
+    static float& UpdateTimeStep() { return m_UpdateTimeStep; }
+    static float& VelocityDamping() { return m_VelocityDamping; }
     cAvalanche() { init(); }
     virtual ~cAvalanche();
     virtual void update();

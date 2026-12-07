@@ -6,6 +6,14 @@
 // Debug-menu settings of the power-up effects (PSP names).
 class cPowerUpFXToggles {
 public:
+    static int& EnableSpeedBoostFX() { return m_EnableSpeedBoostFX; }
+    static int& EnableSpeedBoostStreamers() { return m_EnableSpeedBoostStreamers; }
+    static int& SuperUberStateTest() { return m_SuperUberStateTest; }
+    static int& TestOrangeRibbon() { return m_TestOrangeRibbon; }
+    static int& TestRedRibbon() { return m_TestRedRibbon; }
+    static int& TestSpeedBoostRibbon() { return m_TestSpeedBoostRibbon; }
+    static int& TestTrickBoost() { return m_TestTrickBoost; }
+    static int& UberStateTest() { return m_UberStateTest; }
     static int m_EnableSpeedBoostStreamers;
     static int m_EnableSpeedBoostScreenBlur;
     static float m_SpeedBoostScreenBlurMaxPercent;

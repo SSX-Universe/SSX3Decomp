@@ -6,6 +6,31 @@
 // Debug-menu render switches (PSP names).
 class cRenderToggles {
 public:
+    static int& AIUpdatesPerRender() { return m_AIUpdatesPerRender; }
+    static int& DebugGameModeInfo() { return m_DebugGameModeInfo; }
+    static int& DebugInfo() { return m_DebugInfo; }
+    static int& DebugNISMemInfo() { return m_DebugNISMemInfo; }
+    static int& Disable3DSprites() { return m_Disable3DSprites; }
+    static int& DisableAIVisualFX() { return m_DisableAIVisualFX; }
+    static int& DisableBoardTrail() { return m_DisableBoardTrail; }
+    static int& DisableBoardWake() { return m_DisableBoardWake; }
+    static int& DisableBoundingBoxes() { return m_DisableBoundingBoxes; }
+    static int& DisableDynamicColourEmitters() { return m_DisableDynamicColourEmitters; }
+    static int& DisableDynamicEmitters() { return m_DisableDynamicEmitters; }
+    static int& DisableHUD() { return m_DisableHUD; }
+    static int& DisableLineStrips() { return m_DisableLineStrips; }
+    static int& DisableMeshes() { return m_DisableMeshes; }
+    static int& DisablePatches() { return m_DisablePatches; }
+    static int& DisablePlayerStrips() { return m_DisablePlayerStrips; }
+    static int& DisableSkyBox() { return m_DisableSkyBox; }
+    static int& DisableSnowFall() { return m_DisableSnowFall; }
+    static int& DisableSprites() { return m_DisableSprites; }
+    static int& DisableStaticEmitters() { return m_DisableStaticEmitters; }
+    static int& DisableTriStrips() { return m_DisableTriStrips; }
+    static int& DisplayRenderStats() { return m_DisplayRenderStats; }
+    static int& ProfileIndividualFX() { return m_ProfileIndividualFX; }
+    static int& ResetStats() { return m_ResetStats; }
+    static int& TestSurfaceTypes() { return m_TestSurfaceTypes; }
     // Passes m_AIUpdatesPerRender to the graphics manager and clears m_ResetStats (the PS2 build has no stats reset).
     static void update();
 

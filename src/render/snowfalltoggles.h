@@ -7,6 +7,18 @@
 // The snowfall's debug settings (PSP names).
 class cSnowfallToggles {
 public:
+    static int& EnableTest() { return m_EnableTest; }
+    static tARGB& SnowFlakeColour() { return m_SnowFlakeColour; }
+    static tARGB& SnowFluffColour() { return m_SnowFluffColour; }
+    static float& SnowFluffItensity() { return m_SnowFluffItensity; }
+    static float& SnowFluffWindIntensity() { return m_SnowFluffWindIntensity; }
+    static float& SnowGravityMultiplier() { return m_SnowGravityMultiplier; }
+    static int& TestAdditive() { return m_TestAdditive; }
+    static float& TestFlakeSize() { return m_TestFlakeSize; }
+    static float& TestSnowFlurries() { return m_TestSnowFlurries; }
+    static float& TestSnowIntensity() { return m_TestSnowIntensity; }
+    static float& TestWindIntensity() { return m_TestWindIntensity; }
+    static float& TestWindRotation() { return m_TestWindRotation; }
     static int m_EnableTest;
     static float m_TestSnowIntensity;
     static float m_TestWindIntensity;

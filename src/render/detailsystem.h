@@ -6,6 +6,7 @@
 // The sparkling detail system. Only the settings used by decompiled code are declared (PSP names).
 class cDetailSystem {
 public:
+    static int& Enable() { return m_Enable; }
     static int m_Enable;
     static float m_SpinScale;
     static float m_PS2SparkleCount;

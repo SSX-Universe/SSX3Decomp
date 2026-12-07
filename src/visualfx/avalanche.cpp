@@ -874,7 +874,7 @@ void tActiveAvalancheNode::renderLines()
     t4Matrix rotation = t4Matrix::Identity;
     cGraphicsMan::TheGraphicsMan->PushDrawState();
     cGraphicsMan::TheGraphicsMan->SetBlendMode(1);
-    if (cAvalanche::m_RenderLines) {
+    if (cAvalanche::RenderLines()) {
         int i = 0;
         t4Vector position = m_node->m_start;
         for (; i < static_cast<int>(m_node->m_life); i++) {

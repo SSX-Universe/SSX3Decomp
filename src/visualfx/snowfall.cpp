@@ -252,31 +252,29 @@ cSnowFall::~cSnowFall()
 
 INCLUDE_ASM("visualfx/snowfall", update__9cSnowFall);
 #ifdef SKIP_ASM
-// 94.4%: same code; retail keeps the two colour globals' addresses in saved registers across the loop (see
-// docs/problematic_functions.md).
 // Reads each view's snowfall settings (the debug toggles when their test is on, else the render state of the
 // view's camera), reports the snow to the view's splashes and updates every box with its view's settings.
 void cSnowFall::update()
 {
     tWorldPainterSnowfallParameters params[2];
     for (unsigned int view = 0; view < SSXApp->Game->ViewMan->getNumView(); view++) {
-        if (cSnowfallToggles::m_EnableTest) {
-            params[view].mFlakeRatio = cSnowfallToggles::m_TestSnowIntensity;
-            params[view].mFlakeWindRatio = cSnowfallToggles::m_TestWindIntensity;
-            params[view].mFluffRatio = cSnowfallToggles::m_SnowFluffItensity;
-            params[view].mFluffWindRatio = cSnowfallToggles::m_SnowFluffWindIntensity;
-            params[view].mFlakeSize = cSnowfallToggles::m_TestFlakeSize;
-            params[view].mWindRotation = cSnowfallToggles::m_TestWindRotation;
-            params[view].mSnowFlurries = cSnowfallToggles::m_TestSnowFlurries;
-            params[view].mGravityMultiplier = cSnowfallToggles::m_SnowGravityMultiplier;
-            params[view].mFlakeColourA = cSnowfallToggles::m_SnowFlakeColour.A;
-            params[view].mFlakeColourR = cSnowfallToggles::m_SnowFlakeColour.R;
-            params[view].mFlakeColourG = cSnowfallToggles::m_SnowFlakeColour.G;
-            params[view].mFlakeColourB = cSnowfallToggles::m_SnowFlakeColour.B;
-            params[view].mFluffColourA = cSnowfallToggles::m_SnowFluffColour.A;
-            params[view].mFluffColourR = cSnowfallToggles::m_SnowFluffColour.R;
-            params[view].mFluffColourG = cSnowfallToggles::m_SnowFluffColour.G;
-            params[view].mFluffColourB = cSnowfallToggles::m_SnowFluffColour.B;
+        if (cSnowfallToggles::EnableTest()) {
+            params[view].mFlakeRatio = cSnowfallToggles::TestSnowIntensity();
+            params[view].mFlakeWindRatio = cSnowfallToggles::TestWindIntensity();
+            params[view].mFluffRatio = cSnowfallToggles::SnowFluffItensity();
+            params[view].mFluffWindRatio = cSnowfallToggles::SnowFluffWindIntensity();
+            params[view].mFlakeSize = cSnowfallToggles::TestFlakeSize();
+            params[view].mWindRotation = cSnowfallToggles::TestWindRotation();
+            params[view].mSnowFlurries = cSnowfallToggles::TestSnowFlurries();
+            params[view].mGravityMultiplier = cSnowfallToggles::SnowGravityMultiplier();
+            params[view].mFlakeColourA = cSnowfallToggles::SnowFlakeColour().A;
+            params[view].mFlakeColourR = cSnowfallToggles::SnowFlakeColour().R;
+            params[view].mFlakeColourG = cSnowfallToggles::SnowFlakeColour().G;
+            params[view].mFlakeColourB = cSnowfallToggles::SnowFlakeColour().B;
+            params[view].mFluffColourA = cSnowfallToggles::SnowFluffColour().A;
+            params[view].mFluffColourR = cSnowfallToggles::SnowFluffColour().R;
+            params[view].mFluffColourG = cSnowfallToggles::SnowFluffColour().G;
+            params[view].mFluffColourB = cSnowfallToggles::SnowFluffColour().B;
         } else {
             eRenderStateQueryId id = view == 0 ? eRSCamera0 : eRSCamera1;
             params[view].mFlakeRatio = cRenderStateMan::SnowIntensity(id);
@@ -308,13 +306,12 @@ void cSnowFall::update()
 
 INCLUDE_ASM("visualfx/snowfall", render__9cSnowFall);
 #ifdef SKIP_ASM
-// 95.4%: same code; retail's frame is 0x10 smaller (it reuses a dead vector temporary's slot) and it loads the
-// additive toggle later (see docs/problematic_functions.md).
+// 99.26%: same behaviour, see docs/problematic_functions.md.
 // Draws the current view's boxes: moves them by how far the camera went since last frame, then renders them in
 // the view with the snow texture (additive when the toggle asks for it).
 void cSnowFall::render()
 {
-    if (cRenderToggles::m_DisableSnowFall) {
+    if (cRenderToggles::DisableSnowFall()) {
         return;
     }
     cGameViewMan* views = SSXApp->Game->ViewMan;
@@ -328,7 +325,7 @@ void cSnowFall::render()
     graphics->SetDefaultDrawState();
     graphics->SetDepthMask(1);
     graphics->SetDrawLayer(7);
-    if (cSnowfallToggles::m_TestAdditive) {
+    if (cSnowfallToggles::TestAdditive()) {
         graphics->SetBlendMode(7);
     } else {
         graphics->SetBlendMode(5);

@@ -6,6 +6,31 @@
 // Screen tint and lightning flashes. Only the members decompiled so far are declared.
 class cScreenTint {
 public:
+    static float& ColourB() { return m_ColourB; }
+    static float& ColourG() { return m_ColourG; }
+    static float& ColourR() { return m_ColourR; }
+    static int& DisplayValues() { return m_DisplayValues; }
+    static float& FillB() { return m_FillB; }
+    static float& FillG() { return m_FillG; }
+    static float& FillR() { return m_FillR; }
+    static int& FrameId() { return m_FrameId; }
+    static float& LightningColour2B() { return m_LightningColour2B; }
+    static float& LightningColour2G() { return m_LightningColour2G; }
+    static float& LightningColour2R() { return m_LightningColour2R; }
+    static float& LightningColour3B() { return m_LightningColour3B; }
+    static float& LightningColour3G() { return m_LightningColour3G; }
+    static float& LightningColour3R() { return m_LightningColour3R; }
+    static float& LightningColourB() { return m_LightningColourB; }
+    static float& LightningColourG() { return m_LightningColourG; }
+    static float& LightningColourR() { return m_LightningColourR; }
+    static int& LightningFadeIn() { return m_LightningFadeIn; }
+    static int& LightningFadeIn2() { return m_LightningFadeIn2; }
+    static int& LightningFadeIn3() { return m_LightningFadeIn3; }
+    static int& LightningFadeOut() { return m_LightningFadeOut; }
+    static float& LightningScale() { return m_LightningScale; }
+    static float& LightningScale2() { return m_LightningScale2; }
+    static float& LightningScale3() { return m_LightningScale3; }
+    static int& OverrideWP() { return m_OverrideWP; }
     void update();                              // PSP name; cVisualEffect's second virtual
     static void DoLightningFlash(float distance); // PSP name
     static bool PlayThunder();                  // PSP name (doubtful; see cSSXAudio::Update)

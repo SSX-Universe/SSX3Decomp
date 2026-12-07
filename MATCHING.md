@@ -11,12 +11,12 @@ Snapshot as of 2026-12-08.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 11,315 | 74.90% |
-| Partial | 373 | 2.47% |
+| Matching | 11,320 | 74.94% |
+| Partial | 368 | 2.44% |
 | Not started | 3,418 | 22.63% |
 | **Total** | **15,106** | |
 
-Code matched: 2,091,672 of 3,333,344 bytes (62.75%).
+Code matched: 2,092,616 of 3,333,344 bytes (62.78%).
 
 ## Per-file summary
 
@@ -156,7 +156,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `realcore/file/cmn/hlafile` | 20 | 0 | 0 | 20 |
 | `replay/playbackman` | 20 | 0 | 0 | 20 |
 | `visualfx/dynamicsprayfx` | 18 | 2 | 0 | 20 |
-| `visualfx/splashfx` | 14 | 6 | 0 | 20 |
+| `visualfx/splashfx` | 15 | 5 | 0 | 20 |
 | `ai/control/boardpresscontrol` | 18 | 1 | 0 | 19 |
 | `ai/riderevent` | 19 | 0 | 0 | 19 |
 | `be/bedbprofile` | 17 | 2 | 0 | 19 |
@@ -260,7 +260,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `util/bxustr` | 11 | 0 | 0 | 11 |
 | `util/consoleconfig` | 11 | 0 | 0 | 11 |
 | `util/ssxstatsman` | 11 | 0 | 0 | 11 |
-| `visualfx/snowfall` | 8 | 3 | 0 | 11 |
+| `visualfx/snowfall` | 9 | 2 | 0 | 11 |
 | `visualfx/worldlightman` | 10 | 1 | 1 | 12 |
 | `world/streamman` | 11 | 0 | 0 | 11 |
 | `ai/control/gatecontrol` | 10 | 0 | 0 | 10 |
@@ -1856,8 +1856,8 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_0036A1E8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0036A290` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0036A2C0` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_0036ABA0` | 0 | 1 | 0 | 1 |
-| `_Unknown/func_0036C740` | 0 | 1 | 0 | 1 |
+| `_Unknown/func_0036ABA0` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_0036C740` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00375A00` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00375A08` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0038AE28` | 1 | 0 | 0 | 1 |
@@ -1870,7 +1870,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_0038DC68` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0038F2A8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0038F7F8` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_00390458` | 0 | 1 | 0 | 1 |
+| `_Unknown/func_00390458` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00393FA8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003942C0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003942C8` | 1 | 0 | 0 | 1 |
@@ -19048,11 +19048,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_0036ABA0`
 
-0 matching, 1 partial, 0 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `cPS2GraphicsMan::func_0036ABA0(int)` | Partial | 44.08% | 96 |
+| `cPS2GraphicsMan::func_0036ABA0(int)` | Matching | 95.67% | 96 |
 
 ### `_Unknown/func_0036AC00`
 
@@ -19084,11 +19084,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_0036C740`
 
-0 matching, 1 partial, 0 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `cPS2GraphicsMan::func_0036C740(int)` | Partial | 33.15% | 80 |
+| `cPS2GraphicsMan::func_0036C740(int)` | Matching | 94.65% | 80 |
 
 ### `_Unknown/func_0036C790`
 
@@ -19348,11 +19348,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_00390458`
 
-0 matching, 1 partial, 0 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `cPS2GraphicsMan::func_00390458(int)` | Partial | 36.83% | 72 |
+| `cPS2GraphicsMan::func_00390458(int)` | Matching | 94.11% | 72 |
 
 ### `_Unknown/func_003904A0`
 
@@ -30505,7 +30505,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFEStateNetCreateRoomPopup::onUpdate` | Matching | 87.50% | 32 |
 | `cFEStateLogin::onUpdate` | Matching | 87.50% | 32 |
 | `cFEStateOnlineMainMenu::onUpdate` | Matching | 87.50% | 32 |
-| `cFEStateCreateStep1::func_001BA110` | Partial | 67.12% | 104 |
+| `cFEStateCreateStep1::func_001BA110` | Partial | 76.15% | 104 |
 | `cFEStateCreateStep1::func_001B9558` | Partial | 59.62% | 104 |
 
 ### `fe/festatenethelppopup`
@@ -38844,6 +38844,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cAvalanche::SaveData(bool, char const *)` | Matching | 99.95% | 1048 |
 | `cAvalanche::addAvalancheNode(int, tInstanceRecord *, int, float, float, float, float)` | Matching | 99.91% | 616 |
 | `tActiveAvalanche::render` | Matching | 99.90% | 648 |
+| `tActiveAvalancheNode::renderLines` | Partial | 99.88% | 1192 |
 | `cAvalanche::writeData(bool, int, int, char *, int, int)` | Matching | 99.86% | 280 |
 | `tActiveAvalanche::update` | Matching | 99.84% | 696 |
 | `cAvalanche::reset` | Matching | 99.83% | 192 |
@@ -38856,7 +38857,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cAvalanche::resolveDataPointers` | Matching | 98.98% | 408 |
 | `cAvalanche::render` | Matching | 98.96% | 416 |
 | `cAvalanche::setAvalancheNodeEmitterData(tInstanceRecord *, tParticleData *)` | Matching | 98.64% | 296 |
-| `tActiveAvalancheNode::renderLines` | Partial | 98.48% | 1192 |
 | `tAvalancheNode::calculate(tAvalanche *)` | Partial | 98.41% | 5472 |
 | `cAvalanche::writeToReplayFrame(cReplayFramePtr *)` | Matching | 97.83% | 184 |
 | `cAvalanche::getTransform(tInstanceRecord *, t4Matrix &)` | Matching | 97.73% | 176 |
@@ -39158,19 +39158,19 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `visualfx/snowfall`
 
-8 matching, 3 partial, 0 not started (11 total)
+9 matching, 2 partial, 0 not started (11 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cSnowBox::cSnowBox(int, eSnowBoxType, float, float, float, float)` | Matching | 100.00% | 392 |
 | `cSnowFall::~cSnowFall(void)` | Matching | 100.00% | 136 |
+| `cSnowFall::update` | Matching | 99.92% | 616 |
 | `cSnowBox::update(tWorldPainterSnowfallParameters const &)` | Matching | 99.64% | 1248 |
 | `cSnowFall::cSnowFall(int)` | Matching | 99.55% | 1016 |
+| `cSnowFall::render` | Partial | 99.26% | 704 |
 | `cSnowBox::updateForCameraPosition(t4Vector const &)` | Matching | 99.06% | 424 |
 | `cSnowBox::render(t4Matrix &, float, float, float)` | Partial | 98.28% | 840 |
 | `cSnowFall::readFromReplayFrame(cBxReplayFrame *)` | Matching | 95.45% | 88 |
-| `cSnowFall::render` | Partial | 95.36% | 704 |
-| `cSnowFall::update` | Partial | 94.44% | 616 |
 | `cSnowBox::~cSnowBox(void)` | Matching | 90.00% | 40 |
 | `cSnowBox::resetWind` | Matching | 83.33% | 24 |
 
@@ -39188,7 +39188,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `visualfx/splashfx`
 
-14 matching, 6 partial, 0 not started (20 total)
+15 matching, 5 partial, 0 not started (20 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -39209,7 +39209,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cSplashManager::update` | Partial | 97.15% | 1096 |
 | `cSplashManager::ReportImpact(t4Vector const &, float)` | Matching | 97.11% | 144 |
 | `tDrop::render(t2Vector &)` | Partial | 96.87% | 304 |
-| `cSplashManager::ReportSnowfall(float)` | Partial | 81.90% | 80 |
+| `cSplashManager::ReportSnowfall(float)` | Matching | 94.85% | 80 |
 | `tDrop::tDrop(void)` | Matching | 75.00% | 16 |
 | `tCrystal::tCrystal(void)` | Matching | 75.00% | 16 |
 

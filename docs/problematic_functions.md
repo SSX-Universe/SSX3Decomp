@@ -1047,6 +1047,11 @@ intersect/worldsphtree and object/movenode, so it stays volatile. Statement orde
   loaded with 1 near the top (`li a2,1` / `li s1,1`), which is what stops that fold. A shared `bool yes = true;`
   local used as each stage's value reproduces retail's `li s1,1` and `movn` (but not the result registers), so the
   original has some shared true value there; what it was in the source is not known.
+- 2026-12-08, func_001BA110 at 76.15%: `bool ok = a(); if (ok) { ok = false; if (b()) ok = true; } if (ok) { ok =
+  false; if (c()) ok = true; }` (the cMoviePlayer::init flag form) gives the shared `li s1,1` and the first `movn`;
+  the last stage comes out as `movz s1` and the first test as `beqzl`. Retail starts with `ok = false` and copies the
+  first stages' result (`v0 = v1`) before testing it, as if each stage were an inline returning bool. Tried: separate
+  result bools per stage, `?:` per stage (74%), the redundant `ok = false` inside the first if (61%), `ok2 = ok`.
 ## bx/cubicspline: evaluate__15cCSICubicSplinef 2026-12-06: with `linear = C * dx + D` and `quadratic = B * dx2` locals it is 93.00%: all registers match and only the loads of D and A are in the other order. Ten more orderings of the locals and operands (88.31–93.00%) don't swap them.
 
 - **Best:** 91.1% (`dx = x - X0; dx2 = dx * dx; return dx * A * dx2 + (C * dx + D + B * dx2);`).
@@ -1104,17 +1109,11 @@ locals; the engine's sound interface read once or twice, with an if or a conditi
 - 2026-12-06: five more loop forms (`path[i++]` in a while or for, a char local, `i` declared outside the for,
   `i + 1` in the three uses): 91.8-98.33%, none better.
 
-## visualfx/snowfall: update__9cSnowFall (94.44%)
-
-- **Differs:** retail hoists the %hi of cSnowfallToggles::m_SnowFlakeColour/m_SnowFluffColour out of the view loop
-  into s7/s6 (two more saved registers, a 0x20-bigger frame); ours rebuilds them inside the toggles branch. Same
-  loads, stores and calls in the same order.
-- **Tried:** a reference to params[view] (92.0%), indexing params[view] directly (94.4%, kept), references to the two
-  colours taken before the loop (92.0%).
-## visualfx/snowfall: render__9cSnowFall (95.36%)
+## visualfx/snowfall: render__9cSnowFall (99.26%)
 
 - **Differs:** retail's frame is 0xF0 (ours 0x100): it puts the camera direction copy in the slot of the dead
-  camera-delta temporary; and it loads cSnowfallToggles::m_TestAdditive after the draw-layer store, ours before.
+  camera-delta temporary. Reading the toggles through their PSP accessors (cSnowfallToggles::TestAdditive()) fixed
+  the m_TestAdditive load order (95.36% -> 99.26%).
   Same draw-state settings, calls and box loop.
 - **Tried:** the direction copy in its own block scope (no change).
 ## visualfx/snowfall: render__8cSnowBoxR8t4Matrixfff (80.78%)
@@ -1229,7 +1228,7 @@ The code is right. The only differences are `lui v0, 0x50` / `addiu a2, v0, 0x4a
 in asm/data/397A58.rodata.s then refers to `gBezierUvGrid6x6`, which splat leaves out of undefined_syms_auto.txt
 (even after `configure.py -c`), so ld reports an undefined reference. The names stay in the C++ only until splat
 defines them (or the .bss split gives them a home); then this matches through the raw-%hi/%lo rules.
-| visualfx/avalanche | `renderLines__20tActiveAvalancheNode` | 98.48% | equivalent | Same instructions, registers and stack offsets up to 0xD0; retail's frame is 0x40 bigger (0x1D0 vs 0x190), so fSinCos's s/c slots sit at 0x110/0x114 instead of 0xD0/0xD4: one unused t4Matrix-sized slot after preRotate's saved offset. Tried: the copy-constructed rotation (PSP form), position declared first, the axis as a named local or a temporary, a named angle local. Unused locals are dropped, so a dummy can't fill it. |
+| visualfx/avalanche | `renderLines__20tActiveAvalancheNode` | 99.88% | equivalent | Same instructions, registers and stack offsets up to 0xD0; retail's frame is 0x40 bigger (0x1D0 vs 0x190), so fSinCos's s/c slots sit at 0x110/0x114 instead of 0xD0/0xD4: one unused t4Matrix-sized slot after preRotate's saved offset. Tried: the copy-constructed rotation (PSP form), position declared first, the axis as a named local or a temporary, a named angle local. Unused locals are dropped, so a dummy can't fill it. |
 | visualfx/avalanche | `getFrameData__20tActiveAvalancheNodef` | 96.20% | equivalent | Same control flow, frame size and stack layout; register allocation only. Our inner emitter loop keeps the 30.0f constant in a callee-saved register (an extra fs7 save) where retail reloads it in the loop test, and `this` lands in s0 instead of s1, which renames registers throughout. Tried: do-while with an explicit precheck, while, for(;;) with a break, frameTime assigned in the test or carried between iterations (drops fs7 but CSEs the int frame), the test operands swapped, 30.0f * time, a local rate variable, passing true for the emitter's bool, one history pointer. The time/nextTime split (retail's mov.s fs3, fs0) needs nextTime as its own local. |
 | visualfx/avalanche | `calculate__14tAvalancheNodeP10tAvalanche` | 98.41% | equivalent | Two causes. (1) Retail hoists the 0.5f of the history offset (`(position - lastPosition) / 2.0f`) into fs8 before the frame loop (so it saves fs8 and has a 0x3E0 frame); our build loads it in the loop (0x3D0 frame). A `float half = 0.5f` local before the loop gives the right frame and 99.50%, but sets it before the loop guard, so it isn't the source. (2) `velocity *= 1.0f - m_VelocityDamping; fixVelocity(velocity);` twice: our assembler moves operator*='s sqc2 into the jal delay slot; wrapping that asm in `.set push/.set noreorder` (as operator+= does) fixes both (98.92% with it), but it turns cRailslideMotion::getRailUpNorm from MATCH to 99.3%, so it is not applied (bulletin 193): the wrap would cost getRailUpNorm its match. Also left: the three hoisted inner-loop addresses (&position, &info, &sphere) come out in another order (same slots, other temp registers). Tried: `* 0.5f`, a temporary cWorldSphere (won't bind to the non-const reference), loop forms for the colour blend (the `k < i - lastColourFrame` form matches) |
 | visualfx/dynamicsprayfx | `func_002DFE88__15cDynamicSprayFX` | 99.49% | equivalent | Only the 1.0 of the three clamps: retail keeps it in its own temporary (ft3) and the `across` value in ft4; ours folds it into the saved 1.0 (fs0) one register lower. The chance is `braking < clamp(carve) ? clamp(carve) : braking` with the clamp evaluated twice, as retail does (a single local gives 83%, `>?` 79%). Tried: if/else, ternary and minf forms of the `across` cap (99.26-99.49%). DevvyDont's body only matches with a fake `if (self)` branch. |
@@ -1259,11 +1258,6 @@ result code (3 when unknown). Same switch tables and values as retail, but retai
 `return 9`, one `return 3`, reached by jumps from several states) and tests with branches, where ours makes separate
 returns or movn/movz conditional moves. Tried: nested switches everywhere, `if` chains, `!=` forms for the -2 test, and
 `break` vs `return 3` for the default states 1/3/10.
-
-## visualfx/splashfx: `ReportSnowfall__14cSplashManagerf` (81.90%)
-Same result (`mNumSplashesToAdd += intensity * (mLastCameraSpeed + 10) * (multiplier * (1/130))`). Retail stores
-mLastSnowfallIntensity first and loads the multiplier after the compare; GCC moves the store into the branch delay.
-Tried: dividing by 130 (62%, a real div.s), the reciprocal literal (81.9%). 2026-12-06: the store inside the condition, the scaled multiplier as a local before or inside the if, the member read back, and both toggles in locals: 55.35–81.90%.
 
 ## intersect: `RemoveFromHash__15cAIFwdDiffCacheP10tAIFwdDiff` (94.69%)
 Same logic and the same instructions. Only registers differ: retail keeps `cur` in v1 (ours a2) and re-loads
@@ -1635,18 +1629,6 @@ chained assignment in both directions.
 - **Tried (3):** a local loaded before the test (current; matches the small pools); testing FreeList and loading
   the local afterwards (small pools still match, large ones unchanged); if/else assigning one result (breaks the
   small pools).
-
-## _Unknown: cPS2GraphicsMan::func_0036ABA0, func_00390458, func_0036C740 (44%, 37%, 33%)
-
-- **Symbols:** `func_0036ABA0__15cPS2GraphicsMani`, `func_00390458__15cPS2GraphicsMani`,
-  `func_0036C740__15cPS2GraphicsMani`. Same behaviour: copy the cDepthFog, cScreenTint and cLightGlow statics
-  into the manager's per-view entry (Unknown6C64, Unknown6CA4, Unknown6CD4).
-- **Differs:** retail loads each static right before its store, alternating $f1 and $f0; ours loads them all
-  first (the scheduler treats the loads as independent of the stores).
-- **Tried (6):** a pointer to the entry (current); direct `Unknown6CA4[index].x` members (loads partly
-  interleaved, address not shared); an inline setter taking the six values; an inline filling a reference to the
-  entry (47%); `Unknown6C64 + index`. Retail acts as if each store may alias the next static's load (a volatile-like
-  order) while our alias analysis separates the `this`-based entry from the gp statics.
 
 ## _Unknown: func_0014ABE0 (94%, left as a stub)
 

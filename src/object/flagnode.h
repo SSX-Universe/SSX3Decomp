@@ -20,6 +20,7 @@ struct tMaterialBlockRecord;
 // The debug switches for flags. Only what decompiled code uses is declared.
 class cFlags {
 public:
+    static int& EnableRender() { return m_EnableRender; }
     static int EnableUpdate() { return m_EnableUpdate; }
     static int m_EnableUpdate;
     static int m_EnableRender;

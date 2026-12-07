@@ -6,6 +6,14 @@
 // The light glow effect. Only the members used by decompiled code are declared.
 class cLightGlow {
 public:
+    static int& OverrideWP() { return m_OverrideWP; }
+    static float& PS2CopyIntensity() { return m_PS2CopyIntensity; }
+    static float& PS2FrameDstScale() { return m_PS2FrameDstScale; }
+    static float& PS2FrameSrcScale() { return m_PS2FrameSrcScale; }
+    static float& PS2IntensityTex2() { return m_PS2IntensityTex2; }
+    static float& PS2IntensityTex3() { return m_PS2IntensityTex3; }
+    static float& PS2MinIntensity() { return m_PS2MinIntensity; }
+    static float& PS2ModIntensity() { return m_PS2ModIntensity; }
     static int& Enable() { return m_Enable; }
     static int& Texture() { return m_Texture; } // PSP name
     static int m_Texture;
