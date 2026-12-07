@@ -28,6 +28,9 @@
 #include <stdio.h>
 #include <string.h>
 #include "fe/felocale.h"
+#include "render/font.h"
+#include "dirtysock/lobbyutf8.h"
+#include "dirtysock/tags.h"
 #include "bx/appman.h"
 #include "sound/audiointerface.h"
 #include "sound/ssxaudio.h"
@@ -1162,6 +1165,105 @@ INCLUDE_RODATA("fe/festatenetmessenger", D_00461930);
 INCLUDE_RODATA("fe/festatenetmessenger", D_00461950);
 
 INCLUDE_ASM("fe/festatenetmessenger", func_001A7390__20cFEStateNetMessengerPCcb);
+#ifdef SKIP_ASM
+// Shows a buddy's presence in the location text; offline, the name and its extra text split across both.
+void cFEStateNetMessenger::func_001A7390(const char* record, bool unknown)
+{
+    unsigned short text[0x50];
+    char sz1[0x20];
+    char sz2[0x20];
+    char sz3[0x20];
+
+    if (!mpScreen || !record) {
+        return;
+    }
+    cUIThing* nameText = mpScreen->getObjectByHashName(GetHashValue32("TextBuddyName"));
+    cUIText* location = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("TextBuddyLocation")));
+    if (!location) {
+        return;
+    }
+    const char* presence = record + 0x54;
+    int state = TagFieldGetNumber(TagFieldFind(presence, "LOCID"), -1);
+    TagFieldGetNumber(TagFieldFind(presence, "SSX3ID"), -1);
+    TagFieldGetString(TagFieldFind(presence, "SZ1"), sz1, sizeof(sz1), "");
+    TagFieldGetString(TagFieldFind(presence, "SZ2"), sz2, sizeof(sz2), "");
+    TagFieldGetString(TagFieldFind(presence, "SZ3"), sz3, sizeof(sz3), "");
+
+    if (!unknown) {
+        char buffer[0x60];
+        unsigned short wide[0x60];
+        unsigned short limited[0x60];
+        t3Vector size;
+        t3Vector scale;
+
+        strcpy(buffer, record);
+        strcat(buffer, " ");
+        strcat(buffer, presence);
+        Utf8DecodeToUCS2(wide, 0x60, buffer);
+        nameText->getSize(size);
+        static_cast<cUIText*>(nameText)->getScale(scale);
+        const unsigned short* rest =
+            static_cast<cUIText*>(nameText)->getFont()->textSmartLimit(scale.x, wide, size.x, limited, 0x30);
+        static_cast<cUIText*>(nameText)->setUnicodeString(limited);
+        if (rest) {
+            location->setUnicodeString(rest);
+        } else {
+            location->setAsciiString(" ");
+        }
+        return;
+    }
+
+    switch (state) {
+    case 1:
+        location->setUnicodeStringByID(GetHashValue32("kT_279PresenceOffline"));
+        break;
+    case 0:
+        location->setUnicodeStringByID(GetHashValue32("kT_279PresenceOnline"));
+        break;
+    case 2:
+        location->setUnicodeStringByID(GetHashValue32("kT_279PresenceLobby"));
+        break;
+    case 4:
+        location->setUnicodeStringByID(GetHashValue32("kT_279PresenceNews"));
+        break;
+    case 5:
+        location->setUnicodeStringByID(GetHashValue32("kT_279PresenceStats"));
+        break;
+    case 10:
+        location->setUnicodeStringByID(GetHashValue32("kT_279PresenceMessenger"));
+        break;
+    case 6:
+        location->setUnicodeStringByID(GetHashValue32("kT_279PresenceSelecting"));
+        break;
+    case 3: {
+        unsigned short* label = SSXApp->getFELocale()->getString("kT_279PresenceRoom");
+        unsigned short room[0x40];
+        char space[] = " ";
+        unsigned short wideSpace[2];
+
+        UIAsciiToUnicode(wideSpace, space);
+        func_001B25E0(sz1, room);
+        strcpy(text, label);
+        func_002C2688(text, wideSpace);
+        func_002C2688(text, room);
+        location->setUnicodeString(text);
+        break;
+    }
+    case 8:
+        sprintf(text, SSXApp->getFELocale()->getString("kT_279PresenceBeingChallenged"), sz1);
+        location->setUnicodeString(text);
+        break;
+    case 7:
+        sprintf(text, SSXApp->getFELocale()->getString("kT_279PresenceChallenging"), sz1);
+        location->setUnicodeString(text);
+        break;
+    case 9:
+        sprintf(text, SSXApp->getFELocale()->getString("kT_279PresenceRacing"), sz1);
+        location->setUnicodeString(text);
+        break;
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/festatenetmessenger", __24cFEStateReadMessagePopupP9cUIEngineP8cUIStatePCc);
 #ifdef SKIP_ASM
