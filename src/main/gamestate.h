@@ -44,6 +44,8 @@ public:
     }
     virtual ~cGameState() {} // inline: derived destructors store the base vtable (0x0047D6E8)
     void gotoNextState();
+    // Preloads for nextState (name from the PSP method list; the signature is inferred).
+    void preloadNextState(int nextState);
     void overlayDone() { mOverlayDone = true; }
     virtual void preloadInit();
     virtual void preloadUpdate();

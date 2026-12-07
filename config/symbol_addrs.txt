@@ -4143,6 +4143,7 @@ purge__13cFELoadScreen = 0x00233930; //type:func
 render__13cFELoadScreen = 0x002339F8; //type:func
 update__13cFELoadScreen = 0x00233A70; //type:func
 gotoNextState__10cGameState = 0x00233AA0; //type:func
+preloadNextState__10cGameStatei = 0x00233AD0; //type:func
 writeToReplayFrame__10cGameStateP15cReplayFramePtr = 0x00233AF0; //type:func
 readFromReplayFrame__10cGameStateP15cReplayFramePtr = 0x00233B28; //type:func
 gainFocus__11cGFEndStatei = 0x00233B60; //type:func
