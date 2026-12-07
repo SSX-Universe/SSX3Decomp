@@ -136,6 +136,7 @@ public:
     virtual bool LockFrameToTexture(int textureId, bool flag);
     virtual bool RestoreFrameLock();
     virtual void ShadowClearLockTexture(int textureId, const tARGB& colour);
+    virtual int GetOutCode(const t4Vector& pos);
     // July 17 prototype inline: queues the packet from start to end with the current draw state and scissor.
     // Retail skips it when the queue is full (the prototype asserts) and then steps past a quadword.
     void AddDMAToWorld(unsigned long* start, unsigned long* end, bool flag)
@@ -299,7 +300,7 @@ public:
     /* 0x6AE0 */ unsigned int ScreenClearColour; // 0xBBGGRR
     /* 0x6AE4 */ char Unknown6AE4[0xC];
     /* 0x6AF0 */ t4Matrix Unknown6AF0;
-    /* 0x6B30 */ char Unknown6B30[0x40];
+    /* 0x6B30 */ t4Matrix Unknown6B30; // the clip transform GetOutCode uses (func_0037D968 builds it)
     /* 0x6B70 */ t4Vector Unknown6B70;
     /* 0x6B80 */ t4Vector Unknown6B80;
     /* 0x6B90 */ int Unknown6B90; // PopViewport clears it

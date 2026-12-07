@@ -797,6 +797,46 @@ unsigned int cPS2GraphicsMan::GetTextureHeight(int textureId)
 INCLUDE_ASM("render/ps2graphicsman", func_0037D968__15cPS2GraphicsMan);
 
 INCLUDE_ASM("render/ps2graphicsman", GetOutCode__15cPS2GraphicsManRC8t4Vector);
+#ifdef SKIP_ASM
+// The clip outcode of pos: bits for each side of the bounds Unknown6B70 to Unknown6B80 that pos falls outside
+// after the clip transform (x: 2 and 1, y: 8 and 4, z: 0x20 and 0x10). A point behind the eye (w < 0) gets the
+// x and y bits flipped, plus 0x20, and no z test.
+int cPS2GraphicsMan::GetOutCode(const t4Vector& pos)
+{
+    if (Unknown6B90 == 0) {
+        func_0037D968();
+    }
+    t4Vector p = Unknown6B30 * pos;
+    int code = 0;
+    p.w = 1.0f / p.w;
+    p.x *= p.w;
+    p.y *= p.w;
+    if (p.x < Unknown6B70.x) {
+        code |= 2;
+    }
+    if (Unknown6B80.x < p.x) {
+        code |= 1;
+    }
+    if (p.y < Unknown6B70.y) {
+        code |= 8;
+    }
+    if (Unknown6B80.y < p.y) {
+        code |= 4;
+    }
+    float z = p.z;
+    if (p.w < 0.0f) {
+        code ^= 0x2F;
+    } else {
+        if (Unknown6B70.z < z) {
+            code |= 0x20;
+        }
+        if (z < Unknown6B80.z) {
+            code |= 0x10;
+        }
+    }
+    return code;
+}
+#endif
 
 INCLUDE_ASM("render/ps2graphicsman", GetScreenCoord__15cPS2GraphicsManRC8t4Vector);
 
