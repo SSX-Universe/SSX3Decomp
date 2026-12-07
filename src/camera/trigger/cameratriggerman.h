@@ -114,6 +114,8 @@ public:
     /* 0x1C */ cCameraTriggerStack CameraTriggerStack[2];
 };
 
+// Resolve callback for camera trigger chunks.
+void gCamTriggerMan_resolve(tResourceID resourceId, char* fileBuffer);
 // Unresolve callback for camera trigger chunks (PSP name).
 void gCamTriggerMan_unresolve(tResourceID resourceId);
 

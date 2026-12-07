@@ -914,3 +914,5 @@ No symbol table has names for these (config/symbol_addrs.txt, the PSP map and Ju
   keeping the handle in `Unknown5FCC`.
 - `cSSXAudio::func_002906B8`: lead, not applied. The PSP's SFX_Play2D calls `cBankSys::SFX_End()` where the
   PS2's calls this.
+- world/chunkresolve: `func_003AD188__Fv` (returns the running game) and `func_003AD198__Fv` (returns its occlusion manager), called by cPS2ChunkResolve::resolve.
+- world/chunkresolve: `func_002105D0__FPc`, which takes a loaded chunk of stream data type 21.
