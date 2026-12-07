@@ -11,12 +11,12 @@ Snapshot as of 2026-12-07.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 11,023 | 72.97% |
+| Matching | 11,024 | 72.98% |
 | Partial | 368 | 2.44% |
-| Not started | 3,715 | 24.59% |
+| Not started | 3,714 | 24.59% |
 | **Total** | **15,106** | |
 
-Code matched: 2,006,024 of 3,333,248 bytes (60.18%).
+Code matched: 2,006,168 of 3,333,248 bytes (60.19%).
 
 ## Per-file summary
 
@@ -1375,6 +1375,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_00245E78` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00245EC0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00245F00` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00251AC0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00251B50` | 0 | 1 | 0 | 1 |
 | `_Unknown/func_00251D00` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00253100` | 1 | 0 | 0 | 1 |
@@ -12928,7 +12929,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_00251AC0`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `MEM_largestunused` | Matching | 99.97% | 144 |
 
 ### `_Unknown/func_00251B50`
 
