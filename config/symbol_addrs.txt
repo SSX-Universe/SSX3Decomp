@@ -13243,6 +13243,7 @@ _19cIrradianceDataBase$TheDataBase = 0x005047F8; // size:0x10
 _11cIrradiance$kv4White = 0x00504810; // size:0x10
 _16cSnowfallToggles$m_SnowFlakeColour = 0x005059B8; // size:0x4
 _16cSnowfallToggles$m_SnowFluffColour = 0x005059C8; // size:0x4
+sndms = 0x0050A120; // size:0x7C4
 sndaztospkr_buf = 0x0050AC30;
 sndaztospkr = 0x0050AC38; // size:0x18
 sndpps = 0x005157B8; // size:0x384

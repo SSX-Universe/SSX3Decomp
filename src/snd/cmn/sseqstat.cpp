@@ -10,7 +10,7 @@ int SNDseqstatus(int handle)
 
     status = SNDI_midigetseqindex(handle);
     if (status >= 0) {
-        seq = &D_0050A120.ssi[status];
+        seq = &sndms.ssi[status];
         status = seq->status;
         if (seq->status == 3 && seq->fadepertick) {
             status = 6;

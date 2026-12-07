@@ -557,7 +557,9 @@ struct SNDMIDISTATE {
     /* 0x7C0 */ int lasthandle;
 };
 // The MIDI player's state (the PSP build's instance name isn't known).
-extern SNDMIDISTATE D_0050A120;
+extern SNDMIDISTATE sndms;
+// The last partial SNDI_midiparsenoteon used (name unknown; unsized so that it is not gp-relative).
+extern int D_0044C474[];
 // The MIDI player's internals (PSP names).
 int SNDI_midiupdatefade(int seqindex); // non-zero when the fade stopped the sequence
 int SNDI_midiseqover(int seqindex);    // 1 once none of the sequence's notes is still sounding
