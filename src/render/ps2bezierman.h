@@ -67,6 +67,9 @@ public:
     tUnknownVifCacheEntry* GetVifCache(int entry, int buffer);
     // Unnamed: queues the snow sparkles of a patch, as many as its size and the sparkle settings ask for.
     void func_0038D690(const tPatchRecord* patch, const tUnknownPatchEntry* entry, unsigned long*& packet);
+    // Unnamed: sets up the sparkle draw state and queues the sparkles of patch list 3 and of the mixed list's
+    // entries with a type above 0 (DrawPatches).
+    void func_0038D968(unsigned long*& packet);
     // Unnamed: writes a cache entry's VIF packet (DrawPatches).
     void func_0038C788(int level, int index);
     // Unnamed: queues a pass that uploads the cache entry's normals and Unknown360, then calls the cached VIF

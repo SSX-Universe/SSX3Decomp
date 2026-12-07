@@ -7,6 +7,7 @@
 #include "world/worldcache.h"
 #include "render/detailsystem.h"
 #include "render/ps2scratchpad.h"
+#include "render/bxps2tex.h"
 
 INCLUDE_ASM("render/ps2bezierman", Init__13cPS2BezierMan);
 #ifdef SKIP_ASM
@@ -503,7 +504,41 @@ void cPS2BezierMan::func_0038D690(const tPatchRecord* patch, const tUnknownPatch
 }
 #endif
 
-INCLUDE_ASM("render/ps2bezierman", func_0038D968);
+INCLUDE_ASM("render/ps2bezierman", func_0038D968__13cPS2BezierManRPUl);
+#ifdef SKIP_ASM
+void cPS2BezierMan::func_0038D968(unsigned long*& packet)
+{
+    if (cRenderToggles::m_DisableSparkles == 0) {
+        cPS2GraphicsMan* graphics = static_cast<cPS2GraphicsMan*>(D_004A5B80);
+        graphics->PushDrawState();
+        graphics->SetTexture(graphics->getEffectTexMap(graphics->m_SnowSparkleTextureId[eRSCamera0]), 0);
+        graphics->SetBlendMode(0x15);
+        graphics->SetDrawLayer(4);
+        graphics->SetPixelTest(1, 3, 0x5C);
+        graphics->SetDepthMask(1);
+        if (graphics->Unknown6B90 == 0) {
+            graphics->func_0037D968();
+        }
+        graphics->m_currentDrawState->Unknown0[0] = (graphics->m_currentDrawState->Unknown0[0] & ~0x3C0) | 0x100;
+        graphics->m_currentDrawState->UnknownC &= 0xC0000000;
+        graphics->SetAlphaSort(2, 0);
+        for (int i = 0; i < Unknown4A60; i++) {
+            const tUnknownPatchEntry* entry = &Unknown4A64[i];
+            tPatchRecord* patch = static_cast<tPatchRecord*>(func_0038F708(entry->Patch, 0x1B0, 2));
+            func_0038D690(patch, entry, packet);
+        }
+        for (int i = 0; i < Unknown4D84; i++) {
+            const tUnknownMixedPatchEntry* entry = &Unknown4D88[i];
+            if (entry->Type > 0) {
+                tPatchRecord* patch = static_cast<tPatchRecord*>(func_0038F708(entry->Patch, 0x1B0, 2));
+                // The mixed entries begin like tUnknownPatchEntry.
+                func_0038D690(patch, reinterpret_cast<const tUnknownPatchEntry*>(entry), packet);
+            }
+        }
+        graphics->PopDrawState();
+    }
+}
+#endif
 
 INCLUDE_RODATA("render/ps2bezierman", D_00492EB0);
 
