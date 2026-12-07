@@ -1224,6 +1224,60 @@ void func_00296308() {}
 #endif
 
 INCLUDE_ASM("sound/ssxSFX", WipeoutHit__9cSSXAudioP6cRider);
+#ifdef SKIP_ASM
+// A wiping-out rider hit the ground: when the rider is a local human or a camera is in range, a hit sound with
+// the volume from the rider's last landing speed; powder snow has its own sound, anything else one of three
+// random ones.
+// Equivalent, 99.89%: retail keeps bank in s7 and patch in s6, ours the other way round (see
+// docs/problematic_functions.md).
+void cSSXAudio::WipeoutHit(cRider* rider)
+{
+    if (rider->isComputer() || !rider->isLocal()) {
+        if (CameraInRange(rider->getPosition(), 100.0f) < 0) {
+            return;
+        }
+    }
+    AudioTable volTable = {
+        { 100.0f, 800.0f, 1200.0f, 1400.0f, 1600.0f },
+        { 127.0f, 127.0f, 127.0f, 127.0f, 127.0f },
+    };
+    int vol = (int)TABLE_Scale(&volTable, rider->LastLandSpeed);
+    if (vol > 127) {
+        vol = 127;
+    }
+    if (vol < 0) {
+        vol = 0;
+    }
+    int bank = 0;
+    int patch;
+    if (rider->SurfaceType == eST_Snow_Powder) {
+        patch = 9;
+        bank = 10;
+    } else if (rider->SurfaceType == eST_Snow_DeepPowder) {
+        patch = 9;
+        bank = 10;
+    } else {
+        patch = (GetStreamSys()->SndRand() & 0x7FFF) * 3 / 0x7FFFu + 0x30;
+    }
+    bool twoPlayer = false;
+    if (rider->isLocalHuman()) {
+        cBE::getBE()->getInterface(kInt_Newrace);
+        if (cBENewRaceInterface::newRace.cGamePath == 2) {
+            twoPlayer = ReplayMode() == 0;
+        }
+    }
+    static_cast<cBankSys*>(this)->SFX_Begin(bank, patch);
+    GetStreamSys()->OPTS_Vol(vol);
+    GetStreamSys()->OPTS_VolControl(GetCurrAppliedVolumePtr(keVolumeControl_SFX, 0));
+    GetStreamSys()->OPTS_Position(&rider->Orientation.P);
+    GetStreamSys()->OPTS_Viewport(GetClosestCamera(rider));
+    if (twoPlayer) {
+        GetStreamSys()->mTwoPlayerPan[GetStreamSys()->mInst] = true;
+        GetStreamSys()->mTwoPlayerSide[GetStreamSys()->mInst] = rider->ViewIndex;
+    }
+    func_002906B8();
+}
+#endif
 
 INCLUDE_ASM("sound/ssxSFX", WipeoutSlideStart__9cSSXAudioP15cWipeoutControl);
 
