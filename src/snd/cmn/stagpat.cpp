@@ -121,8 +121,8 @@ int SNDBANKI_playtimbre(int bhandle, int patnum, void* bank, SNDPLAYOPTS* option
                 chan->azimuthOffsets[i] = patch->azimuth[i];
             }
             chan->drylevel = options->drylevel;
-            chan->progfxlevel = fxlevel;
-            chan->Unknown60 = patch->fxlevel0;
+            chan->progfxlevel[0] = fxlevel;
+            chan->Unknown60[0] = patch->fxlevel0;
             SNDI_calcfxlevel(0, voice);
             iSNDcalcvol(voice);
             if (SNDPLATFORM_playtimbre(patch, bank, voice, options->timemult, options->pad2, options->lowpasscutoff,
