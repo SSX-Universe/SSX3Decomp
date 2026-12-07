@@ -20,7 +20,7 @@ public:
     virtual void init();
     virtual void purge();
     virtual void cleanRiderRanksPoints(); // PSP name, from the call in cGMFreerideHandler::init
-    virtual void unknownSlot5();
+    virtual void cleanRiderRanksTime(); // PSP name
     virtual bool riderCheckpointHit(int aiIndex, int checkpoint); // slot 6
     // Slots 7-11 (PSP names and order; the PS2 has no getEventGoal and later slots).
     virtual void riderGateHit(int aiIndex, int gate);
@@ -178,7 +178,7 @@ public:
     int getCurrentHeat() const { return iHeatNum; } // PSP name
     // Deletes the mode handlers and the manager.
     void purgeGM();
-    // Clears the rider's D_00536730 entry to -1 (unnamed; perhaps the PSP riderDNF, which has no PS2 match yet).
+    // Clears the rider's iRanking entry to -1 (unnamed; perhaps the PSP riderDNF, which has no PS2 match yet).
     void riderDNF(int rider);
     void restartHeat();
     // Switches to the mode handler for a game event.
@@ -201,6 +201,10 @@ public:
 
     static cGameModeMan* instance;
     static unsigned int uiFinalScores[10];
+    // PSP names (62 entries each there).
+    static int iCharRank[10]; // sortScores/sortTimes order it by score or time
+    static int iRanking[10]; // ordered by iCharRank (cmpRanks); the results screens read a medal 0-2 from it
+    static bool bDidNotFinish[10];
     static cGameModeHandler* aHandler[10];
     static bool bGiveUp[6]; // 4 in the PSP build
 
@@ -230,13 +234,5 @@ public:
 
 // Shuffles an array of ints with GMrand.
 void func_0023C770(int* values, int count);
-
-// Per-rider flag set when a multiplayer slopestyle rider didn't finish.
-extern int D_005366A8[10];
-// Per-rider values; a rider with a value above 0 doesn't celebrate at the finish (see ssxaudio.h).
-extern int D_00536730[];
-
-// The AI order filled by sortScores/sortTimes.
-extern int D_00536708[10];
 
 #endif /* MAIN_GAMEMODEMAN_H */

@@ -40,7 +40,7 @@ A `$gp` offset is relative to `gp = 0x004A30F0`. Negative offsets near `-0x4000`
 
 - fe/festatecareerstats: `func_001F6F30__19cFEStateCareerStats` and `func_001F5A38__19cFEStateCareerStats`, the two members cFEStateCareerStats::onCreateScreen calls after clearing the statistics.
 - ai/rider PS2-only methods with no PSP counterpart (placeholders by position): `0x00120EB8` `cRider::func_00120EB8(bool)` forwards to cRiderHandler::updateRiderFX (between updateSplitMiscFX and updateSplitPaused); `0x00122638` `cRider::func_00122638()` renders Unknown88C's cAttachedEmitterFX (called from cAI::render); `0x0011B678` `func_0011B678(const char*, const char*)` is a strcasecmp wrapper used by the part loaders func_0011BD60/func_0011BE88.
-| 44 | `func_0012A1F0__3cAIi` | 0x0012A1F0 | ai/ai | Whether the rider's `cGameModeMan::iCharacters` entry is among the first six values of D_00536708. |
+| 44 | `func_0012A1F0__3cAIi` | 0x0012A1F0 | ai/ai | Whether the rider's `cGameModeMan::iCharacters` entry is among the first six values of `cGameModeMan::iCharRank`. |
 | 54 | `func_002F6B48__Fie` | 0x002F6B48 | visualfx/cheatfx (no caller found) | Variadic function that returns its first argument, like #43; probably a compiled-out debug print. Last function in the cCheatFX range. No PSP name. |
 | 55 | `func_001762B8__Fv` | 0x001762B8 | camera/trigger/triggeralgorithms (no caller found) | Returns pi/4. Looks like a camera-base default. |
 | - | `func_00311860__15cAIAnimEventMap9tAIAnimID` | 0x00311860 | animation/rideranimbase | An AI animation's name; retail always returns "--error--" (called by cRiderAnimBase::getAIAnimName). |
@@ -265,7 +265,6 @@ n- `0x00441138`, `0x00441188`: the string table paths (`const char*[]`) and thei
 - network/gamecomm: `D_004A3ED0` (int) makes `cGameComm::checkActive` set mCheating[0] = 1 and show the network error.
 - be/beintbagt: `getUberCycleAnim` and `getUberName` take their names from the PSP order after `getUberAnim`; each reads the same field of the variant as the PSP body (+2, +4). `chooseUberVar` matches the PSP body (-1 with no variants); the PS2 one drops a bool argument. The other new cBEBAGTInterface `func_` members have no PSP or July 17 counterpart (checked both).
 - be/beintbagt: `D_0045AEB8`, the grab table cBEBAGTInterface::getGrabAnim reads (0x14-byte entries, an unsigned short animation first); the PSP has two (one per stance), seven entries each.
-- main/gamemode: `D_00536708` and `D_00536730` (int[10]), the two orders cGameModeMan::sortScores/sortTimes fill with 0..9 and qsort (the first by cmpScores/cmpTimes, the second by cmpRanks, which compares `D_00536708[*a]`). The PSP calls its arrays iRanking and iCharRank (62 ints each); which is which isn't settled.
 - be/beintreward: `D_004C3E98`, the cBERewardDB that cBERewardInterface::getDB returns.
 - be/beintreward: `D_0045B018` and `D_0045AFE8` (int[][4]), the per-location medal targets that cBERewardInterface::getChallengesMedalTarget and getCollectibleMedalTarget read (row = location, column = eBEMedalID).
 - sound/bankmonitor: `D_00483B48` is the vtable cBankMonitor's constructor stores, so probably `_vt$12cBankMonitor`. The cBankManager and cStreamSys constructors store it too, where their C++ (counted as matching) stores the derived classes' secondary vtables (`_vt$12cBankManager$12cBankMonitor`, `_vt$10cStreamSys$12cBankMonitor`); naming it would turn both into 98% partials. Settle the constructors first.
@@ -465,7 +464,6 @@ method names from the vtable slots. Neither the PSP build nor July 17 names thes
   characters 10-16 and the rest of 0-9 other than the rival, shuffled.
 - `cGMRaceHandler::func_0023A668()` copies the current heat's roster into the game mode manager's character slots.
 - `func_0023C770(int*, int)` shuffles an int array with GMrand.
-- `D_005366A8`: per-rider "did not finish" flags set by the multiplayer finishes.
 - `cGMRaceHandler::addQualifiers` is a descriptive name for an inline (retail has it only inlined into init).
 
 

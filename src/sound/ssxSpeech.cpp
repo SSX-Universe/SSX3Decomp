@@ -1182,7 +1182,7 @@ int cSSXAudio::func_002A1E68(cRider* rider)
             bit = rider->RaceRanking == 0 ? 0x1 : 0x2;
         }
     } else {
-        bit = placeBit(D_00536730[0]);
+        bit = placeBit(cGameModeMan::iRanking[0]);
     }
     return bit;
 }
@@ -1773,7 +1773,7 @@ void cSSXAudio::func_002A3860()
         int index = 0;
         cBE::getBE()->getInterface(kInt_Newrace);
         if (cBENewRaceInterface::newRace.cGamePath == 2) {
-            index = D_00536730[1] < D_00536730[0];
+            index = cGameModeMan::iRanking[1] < cGameModeMan::iRanking[0];
         }
         if (GetSpeechSys()->func_002B1458(0, 0x20C7, 0, 0xB, 0.0f, 0, false)) {
             int speaker = func_0029F198();
@@ -1784,7 +1784,7 @@ void cSSXAudio::func_002A3860()
             if (cBENewRaceInterface::newRace.cGamePath != 2 && rewards->mLastEventMedal == 0) {
                 place = 8;
             } else {
-                place = resultBit(D_00536730[index]);
+                place = resultBit(cGameModeMan::iRanking[index]);
             }
             D_004A482C(SPCH_MakeEventSpec(1, 0, 0x20C7), 3, speaker, identity, place);
         }
@@ -2224,7 +2224,7 @@ void cSSXAudio::func_002A45C0()
     if (SSXApp->GameModeMan->iHeatNum == 1) {
         func_002A4590(0);
     }
-    int value = D_00536730[0];
+    int value = cGameModeMan::iRanking[0];
     cRider* rider = cAudioInterface::getAI()->getRider(0);
     int frags = func_002A4078() ? rider->RiderMetrix->getTotals().NumFrags : 0;
     int ubers = rider->RiderMetrix->getTotals().NumUberTricks;

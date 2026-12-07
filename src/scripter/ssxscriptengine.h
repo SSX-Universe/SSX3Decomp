@@ -551,7 +551,6 @@ extern const char* D_004A349C;
 extern const eBESectionID D_00482660[23];
 
 // The AI index of the rider in each place of the last race (unnamed; cGameModeMan::iCharRank in the PSP build).
-extern int D_00536708[10];
 
 // The roleBits index of each actor role, or -1 for none (unnamed table in .rodata).
 extern const int D_00482608[22];

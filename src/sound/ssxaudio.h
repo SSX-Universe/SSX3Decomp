@@ -86,7 +86,6 @@ void func_002B11B0(void* speech, int index);
 // A rider's speech identity bit (sound/ssxSpeech).
 int func_0029F330(cRider* rider);
 // Passed to cSSXAudio::func_002A4660 after each race (unnamed).
-extern int D_00536730[];
 void SSXAUDIO_DeInit();
 // Brings the sound system up in a speaker mode (eSOUNDDEF_MODE).
 void SSXAUDIO_Init(int mode);

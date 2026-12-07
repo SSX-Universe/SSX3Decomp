@@ -2582,7 +2582,7 @@ void cSSXScriptEngine::AppendEndEventSequence()
     cAI* ai = SSXApp->getGame()->getAI();
     if (race->getGamePath() == 0) {
         for (int i = 0; i < ai->NumberOfPlayersAllocated; i++) {
-            if (D_00536730[ai->Players[i]->getAIIndex()] < 3) {
+            if (cGameModeMan::iRanking[ai->Players[i]->getAIIndex()] < 3) {
                 podium = true;
                 break;
             }
@@ -2592,7 +2592,7 @@ void cSSXScriptEngine::AppendEndEventSequence()
         int riders[3];
         int bestPlace = 3;
         for (int place = 0; place < 3; place++) {
-            int aiIndex = D_00536708[place];
+            int aiIndex = cGameModeMan::iCharRank[place];
             riders[place] = aiIndex;
             if (aiIndex >= ai->NumberOfRidersAllocated) {
                 riders[place] = -1;
