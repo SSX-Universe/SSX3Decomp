@@ -219,8 +219,8 @@ The July 17 prototype's assert strings around `d:/ssx/code/source/online/lobbyma
   `SharedLoginMan` (D_004A33D0), from "!mLobbyMan", "!mBuddyMan" and "!SharedLoginMan"; the class
   `cSharedLoginMan` (was tUnknownLoginState; retail's allocation tag); the unit `online/setupman`
   (0x264030-0x265880, from the "cSetupMan" allocation in its first function to sharedloginman).
-- Not applied yet: `cSetupMan::mSetupMan` (D_004A33CC, still an int in the fe files) and its member functions;
-  LobbyMan's `state` member (our Unknown00) and its values, named in asserts as awaiting_game,
+- Applied with the unit's decompilation (2026-12-07): `cSetupMan::mSetupMan` (was D_004A33CC).
+- Not applied yet: LobbyMan's `state` member (our Unknown00) and its values, named in asserts as awaiting_game,
   awaiting_quickmatch, requesting_quickmatch, ready, creating_account, editing_account, requesting_lost_account,
   requesting_lost_password, authenticating, selecting_persona, creating_persona, deleting_persona,
   selecting_room, creating_room, reporting_abuse, retrieving_news, retrieving_rank_list, finding_player (each

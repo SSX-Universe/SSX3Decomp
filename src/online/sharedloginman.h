@@ -60,7 +60,6 @@ bool func_00265D38(cSharedLoginMan* login); // unnamed; ignores its argument
 void func_002658B8(); // unnamed
 int func_00265CB0(cSharedLoginMan* login); // unnamed
 bool func_00265D68(cSharedLoginMan* login); // unnamed; ignores its argument
-void func_00265768(int handle, int code); // unnamed
 void func_00265F18(const char* string);
 void func_00265F68(const char* string);
 int func_00266010(const void* source);

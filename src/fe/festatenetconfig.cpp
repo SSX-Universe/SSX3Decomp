@@ -48,9 +48,9 @@
 #include "be/beintstat.h"
 #include "render/font.h"
 #include "dirtysock/lobbyutf8.h"
+#include "online/setupman.h"
 
 #ifdef SKIP_ASM
-extern int D_004A33CC;
 // The room-name level prefixes func_001B25E0 looks for (small data).
 extern const char* D_004A1A60;
 extern const char* D_004A1A64;
@@ -114,9 +114,6 @@ int func_00265CB0(cSharedLoginMan* login);
 void func_001AFA60(cUIScreen* screen, void* data);
 void func_001AF930(cUIScreen* screen); // blanks the other player's details
 void func_00256088();
-void func_00264F88(int handle, void* character);
-void func_00265018(int handle, void* character);
-void func_00265140(int handle);
 #endif
 
 INCLUDE_ASM("fe/festatenetconfig", __17cFEStateNetConfigP9cUIEngine);
