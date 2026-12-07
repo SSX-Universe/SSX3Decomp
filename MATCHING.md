@@ -11,12 +11,12 @@ Snapshot as of 2026-12-07.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 10,519 | 69.63% |
-| Partial | 350 | 2.32% |
-| Not started | 4,237 | 28.05% |
+| Matching | 10,527 | 69.69% |
+| Partial | 351 | 2.32% |
+| Not started | 4,228 | 27.99% |
 | **Total** | **15,106** | |
 
-Code matched: 1,927,176 of 3,333,236 bytes (57.82%).
+Code matched: 1,927,936 of 3,333,236 bytes (57.84%).
 
 ## Per-file summary
 
@@ -245,6 +245,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `realcore/system/cmn/printstr` | 11 | 0 | 0 | 11 |
 | `replay/replaycache` | 11 | 0 | 0 | 11 |
 | `sharedfileio/llsharedfileio` | 11 | 0 | 0 | 11 |
+| `snd/cmn/sst` | 10 | 1 | 8 | 19 |
 | `ui/uipair` | 10 | 1 | 0 | 11 |
 | `util/bxustr` | 11 | 0 | 0 | 11 |
 | `util/consoleconfig` | 11 | 0 | 0 | 11 |
@@ -449,7 +450,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `shape/cmn/shpdepth` | 2 | 0 | 0 | 2 |
 | `snd/cmn/sclcptch` | 2 | 0 | 0 | 2 |
 | `snd/cmn/sclnt100` | 2 | 0 | 0 | 2 |
-| `snd/cmn/sst` | 2 | 0 | 17 | 19 |
 | `snd/cmn/sstovrhd` | 2 | 0 | 0 | 2 |
 | `snd/cmn/ssysreal` | 2 | 0 | 1 | 3 |
 | `sound/midisys` | 2 | 0 | 0 | 2 |
@@ -34992,11 +34992,20 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `snd/cmn/sst`
 
-2 matching, 0 partial, 17 not started (19 total)
+10 matching, 1 partial, 8 not started (19 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `SNDSTRMI_getstreamptr(int)` | Matching | 100.00% | 56 |
+| `SNDSTRMI_removerequest` | Matching | 100.00% | 104 |
+| `SNDSTRMI_releasecallback` | Matching | 100.00% | 56 |
+| `SNDSTRMI_parsechunk` | Matching | 100.00% | 120 |
+| `SNDSTRM_create` | Matching | 100.00% | 32 |
+| `SNDSTRMI_getstreamptr(int)` | Matching | 99.29% | 56 |
+| `SNDSTRMI_startstream` | Matching | 97.22% | 144 |
+| `SNDSTRMI_calcdatarate` | Matching | 97.22% | 144 |
+| `SNDSTRMI_destroyall` | Matching | 95.83% | 96 |
+| `SNDSTRM_destroy` | Partial | 93.38% | 160 |
+| `SNDSTRMI_numcreated` | Matching | 93.12% | 64 |
 | `SNDSTRM_queuefile` | Matching | 87.50% | 32 |
 
 ### `snd/cmn/sst3dpos`
