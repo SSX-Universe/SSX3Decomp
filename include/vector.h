@@ -988,6 +988,8 @@ struct __attribute__((aligned(16))) t4Matrix {
     inline void preRotate(const t4Vector& axis, float angle);
 
     // Moves the offset row to this * v, on VU0 (t4mat::translate in the PSP build; v.w is 1).
+    // The offset row is passed as an input, not an output: cse then leaves the operand addresses alone, so a
+    // v whose address is already in a register is read through it (cLookAtChaseAlgorithm::calcPose).
     void translate(const t4Vector& v)
     {
         asm volatile("lqc2 $vf4, %1
@@ -1009,8 +1011,9 @@ struct __attribute__((aligned(16))) t4Matrix {
             "vmaddw.xyzw $vf12, $vf7, $vf8w
 "
             "sqc2 $vf12, %0"
-            : "=m"(*reinterpret_cast<t4Vector*>(Unknown00[3]))
-            : "m"(*reinterpret_cast<const t4Vector*>(Unknown00[0])),
+            :
+            : "m"(*reinterpret_cast<t4Vector*>(Unknown00[3])),
+              "m"(*reinterpret_cast<const t4Vector*>(Unknown00[0])),
               "m"(*reinterpret_cast<const t4Vector*>(Unknown00[1])),
               "m"(*reinterpret_cast<const t4Vector*>(Unknown00[2])),
               "m"(*reinterpret_cast<const t4Vector*>(Unknown00[3])), "m"(v)

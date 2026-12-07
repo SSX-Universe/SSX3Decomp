@@ -1340,9 +1340,12 @@ INCLUDE_ASM("camera/race/racealgorithms", calcPose__21cLookAtChaseAlgorithm);
 void cLookAtChaseAlgorithm::calcPose()
 {
     t4Matrix m;
-    Position.w = 1.0f;
+    // The reference is taken before setIdentity: retail forms &Position first and reads it through that
+    // register in translate (combine cannot merge the address back across the volatile asm of setIdentity).
+    t4Vector& position = Position;
+    position.w = 1.0f;
     m.setIdentity();
-    m.translate(Position);
+    m.translate(position);
     m.preRotate(t4Vector::YAxis, -Pitch);
     m.preRotate(t4Vector::ZAxis, -Heading);
     CalculatedPose = tPose(m);
