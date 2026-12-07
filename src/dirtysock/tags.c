@@ -9,6 +9,9 @@
 
 extern const int D_004969E0[2][12]; // the days in each month, of a leap year and of a common year
 extern const unsigned char D_004963C0[256]; // the upper-case form of every character
+// The high and low hex digit of every byte value (unnamed; see docs/unnamed_symbols.md).
+extern const unsigned char D_00495FC0[256];
+extern const unsigned char D_004960C0[256];
 
 INCLUDE_ASM("dirtysock/tags", _ParseNumber);
 #ifdef SKIP_ASM
@@ -139,6 +142,61 @@ char TagFieldDivider(char divider)
 INCLUDE_ASM("dirtysock/tags", TagFieldFormat);
 
 INCLUDE_ASM("dirtysock/tags", TagFieldFind);
+#ifdef SKIP_ASM
+// 0.0%: same behaviour, see docs/problematic_functions.md.
+const char* TagFieldFind(const char* record, const char* name)
+{
+    const unsigned char* data = (const unsigned char*)record;
+    const unsigned char* key = (const unsigned char*)name;
+    const unsigned char* last;
+    const unsigned char* cursor;
+    const unsigned char* src;
+    const unsigned char* match;
+    const unsigned char* value;
+    unsigned char next;
+
+    if ((data == 0) || (*data == 0) || (key == 0) || (*key == 0)) {
+        return 0;
+    }
+    for (last = key; *last != 0; last++) {
+    }
+    last--;
+    for (cursor = data; *cursor != 0; cursor++) {
+        if ((*cursor != '=') && (*cursor != ':')) {
+            continue;
+        }
+        next = cursor[1];
+        if ((next < 0x20) && (cursor[-1] <= 0x20)) {
+            return 0;
+        }
+        src = cursor - 1;
+        if (src < data) {
+            continue;
+        }
+        match = last;
+        if (D_004963C0[*src] != D_004963C0[*match]) {
+            continue;
+        }
+        value = (next == ' ') ? cursor + 2 : cursor + 1;
+        for (;;) {
+            if (match == key) {
+                if ((src == data) || (src[-1] <= 0x20)) {
+                    return (const char*)value;
+                }
+            }
+            src--;
+            if (src < data) {
+                break;
+            }
+            match--;
+            if (D_004963C0[*src] != D_004963C0[*match]) {
+                break;
+            }
+        }
+    }
+    return 0;
+}
+#endif
 
 INCLUDE_ASM("dirtysock/tags", TagFieldFind2);
 #ifdef SKIP_ASM
@@ -208,6 +266,51 @@ int TagFieldDelete(char* record, const char* name)
 #endif
 
 INCLUDE_ASM("dirtysock/tags", TagFieldRename);
+#ifdef SKIP_ASM
+// Renames a field; returns -1 when it is missing or the record has no room.
+int TagFieldRename(char* record, int reclen, const char* name, const char* newname)
+{
+    unsigned char* end = (unsigned char*)TagFieldFind(record, name);
+    unsigned char* start;
+    unsigned char* scan;
+    int diff;
+
+    if (end == 0) {
+        return -1;
+    }
+    if (end[-1] == ' ') {
+        end--;
+    }
+    end--;
+    start = end;
+    while ((start != (unsigned char*)record) && (start[-1] > 0x20)) {
+        start--;
+    }
+    diff = strlen(newname) - (end - start);
+    if (diff < 0) {
+        // Never advances: retail spins here once a shorter name meets a non-empty tail.
+        while (*end != 0) {
+            end[diff] = *end;
+        }
+        *end = 0;
+    }
+    if (diff > 0) {
+        for (scan = end; *scan != 0; scan++) {
+        }
+        if (scan - (unsigned char*)record < reclen - diff) {
+            return -1;
+        }
+        while (scan != end) {
+            scan[diff] = *scan;
+            scan--;
+        }
+    }
+    while (*newname != 0) {
+        *start++ = *newname++;
+    }
+    return 0;
+}
+#endif
 
 INCLUDE_ASM("dirtysock/tags", TagFieldDupl);
 #ifdef SKIP_ASM
@@ -343,6 +446,42 @@ int TagFieldSetFlags(char* record, int reclen, char* name, int value)
 #endif
 
 INCLUDE_ASM("dirtysock/tags", TagFieldSetAddress);
+#ifdef SKIP_ASM
+// Sets a field to a dotted address ("a.b.c.d").
+int TagFieldSetAddress(char* record, int reclen, char* name, unsigned int addr)
+{
+    unsigned char quad[4];
+    char data[0x120];
+    char* end = _TagFieldNametag(record, data, name);
+    unsigned char part;
+    int i;
+
+    quad[3] = addr;
+    addr >>= 8;
+    quad[2] = addr;
+    addr >>= 8;
+    quad[1] = addr;
+    addr >>= 8;
+    quad[0] = addr;
+    for (i = 0; i < 4; i++) {
+        part = quad[i];
+        if (i > 0) {
+            *end++ = '.';
+        }
+        if (part >= 10) {
+            if (part >= 100) {
+                *end++ = (part / 100) + '0';
+                part %= 100;
+            }
+            *end++ = (part / 10) + '0';
+            part %= 10;
+        }
+        *end++ = part + '0';
+    }
+    *end = 0;
+    return _TagFieldInsert(record, reclen, data);
+}
+#endif
 
 INCLUDE_ASM("dirtysock/tags", TagFieldSetToken);
 #ifdef SKIP_ASM
@@ -362,12 +501,47 @@ int TagFieldSetToken(char* record, int reclen, char* name, int value)
 #endif
 
 INCLUDE_ASM("dirtysock/tags", TagFieldSetString);
+#ifdef SKIP_ASM
+// 93.0%: same behaviour, see docs/problematic_functions.md.
+// Sets a field to a text value: quoted when it has a space, with control and special characters as "%xx".
+// A null value deletes the field.
+int TagFieldSetString(char* record, int reclen, const char* name, const char* value)
+{
+    char data[0xA00];
+    const unsigned char* src = (const unsigned char*)value;
+    const unsigned char* scan;
+    char* end;
+    unsigned char c;
+
+    if (src == 0) {
+        TagFieldDelete(record, name);
+        return 0;
+    }
+    end = _TagFieldNametag(record, data, (char*)name);
+    for (scan = src; (*scan != 0) && (*scan != ' '); scan++) {
+    }
+    if (*scan == ' ') {
+        *end++ = '"';
+    }
+    for (; (c = *src) != 0; src++) {
+        if ((c < 0x20) || (c > 0x7E) || (c == '=') || (c == '"') || (c == ':') || (c == '%')) {
+            *end++ = '%';
+            *end++ = D_00495FC0[*src];
+            *end++ = D_004960C0[*src];
+        } else {
+            *end++ = c;
+        }
+    }
+    if (*scan == ' ') {
+        *end++ = '"';
+    }
+    *end = 0;
+    return _TagFieldInsert(record, reclen, data);
+}
+#endif
 
 INCLUDE_ASM("dirtysock/tags", TagFieldSetBinary);
 #ifdef SKIP_ASM
-// The high and low hex digit of every byte value (unnamed; see docs/unnamed_symbols.md).
-extern const unsigned char D_00495FC0[256];
-extern const unsigned char D_004960C0[256];
 
 // Sets a field to '$' followed by two hex digits per byte of value.
 int TagFieldSetBinary(char* record, int reclen, char* name, const void* value, int length)

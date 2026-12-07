@@ -11,12 +11,12 @@ Snapshot as of 2026-12-08.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 11,268 | 74.59% |
-| Partial | 386 | 2.56% |
-| Not started | 3,452 | 22.85% |
+| Matching | 11,270 | 74.61% |
+| Partial | 388 | 2.57% |
+| Not started | 3,448 | 22.83% |
 | **Total** | **15,106** | |
 
-Code matched: 2,085,184 of 3,333,344 bytes (62.56%).
+Code matched: 2,085,864 of 3,333,344 bytes (62.58%).
 
 ## Per-file summary
 
@@ -104,6 +104,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `realcore/file/cmn/stream` | 33 | 3 | 0 | 36 |
 | `be/beintbolt` | 34 | 1 | 0 | 35 |
 | `camera/cameraalgorithms` | 34 | 1 | 0 | 35 |
+| `dirtysock/tags` | 28 | 7 | 10 | 45 |
 | `fe/festateruleselect` | 35 | 0 | 0 | 35 |
 | `replay/replaysaveload` | 35 | 0 | 0 | 35 |
 | `be/bedbbolt` | 32 | 2 | 1 | 35 |
@@ -117,7 +118,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/ovstateeventresults` | 29 | 3 | 2 | 34 |
 | `bx/dlmall` | 31 | 0 | 0 | 31 |
 | `dirtysock/lobbyapi` | 31 | 0 | 4 | 35 |
-| `dirtysock/tags` | 26 | 5 | 14 | 45 |
 | `main/sectionman` | 28 | 3 | 0 | 31 |
 | `sound/bankmanager` | 31 | 0 | 0 | 31 |
 | `dirtysock/buddyapi` | 30 | 0 | 0 | 30 |
@@ -29315,7 +29315,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `dirtysock/tags`
 
-26 matching, 5 partial, 14 not started (45 total)
+28 matching, 7 partial, 10 not started (45 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -29324,9 +29324,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `func_003EB190` | Matching | 100.00% | 8 |
 | `_TagFieldNametag` | Matching | 100.00% | 72 |
 | `TagFieldFind2` | Matching | 100.00% | 120 |
+| `TagFieldRename` | Matching | 100.00% | 376 |
 | `TagFieldDupl` | Matching | 100.00% | 72 |
 | `TagFieldSetBulk` | Matching | 100.00% | 192 |
 | `TagFieldSetNumber` | Matching | 100.00% | 232 |
+| `TagFieldSetAddress` | Matching | 100.00% | 304 |
 | `TagFieldSetToken` | Matching | 100.00% | 136 |
 | `TagFieldSetDate` | Matching | 100.00% | 232 |
 | `TagFieldGetFlags` | Matching | 100.00% | 72 |
@@ -29345,11 +29347,13 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `TagFieldGetNumber` | Matching | 96.88% | 128 |
 | `TagFieldSetCopy` | Matching | 96.67% | 120 |
 | `TagFieldSkip` | Matching | 95.42% | 96 |
+| `TagFieldSetString` | Partial | 92.96% | 384 |
 | `TagFieldSetCrypt` | Partial | 88.49% | 272 |
 | `TagFieldGetBinary` | Partial | 86.41% | 256 |
 | `TagFieldDelete` | Partial | 85.19% | 208 |
 | `TagFieldDivider` | Matching | 74.50% | 16 |
 | `TagFieldGetBulk` | Partial | 8.27% | 248 |
+| `TagFieldFind` | Partial | 0.00% | 360 |
 
 ### `fe/debugfe`
 
