@@ -17,6 +17,7 @@ public:
     virtual ~cFEPopupScreenPos();
     virtual void onCreateScreen();
     virtual bool onLoseTransition();
+    virtual void onUpdate();
     virtual void* getData(int index);
 
     /* 0x48 */ int mX; // PSP names
