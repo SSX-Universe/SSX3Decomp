@@ -125,6 +125,7 @@ Add new entries at the bottom of the table, and put details in a section below i
 
 <!--
 Template for the details section of an entry:
+| render/bxps2ds | `func_00363490__16cPS2DeferManagerPPUlPUiPPcT3` | 95.38% | equivalent | Builds the frame's DMA chain layer by layer. Same logic; retail keeps this in fp, spills texMan to sp+0x3C, keeps current in t2 with sq/lq saves (frame 0x110), forms &Unknown69CA8 separately, and has an extra nop in the reset loop. The {6, 9} layer table and the lit4 differences are relocations only. |
 
 ## <unit>: <mangled symbol>
 

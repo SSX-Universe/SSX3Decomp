@@ -171,6 +171,7 @@ INCLUDE_ASM("render/bxps2ds", func_00362DE8__16cPS2DeferManager);
 
 INCLUDE_ASM("render/bxps2ds", func_00363490__16cPS2DeferManagerPPUlPUiPPcT3);
 #ifdef SKIP_ASM
+// 95.38%, equivalent: register allocation only; see docs/problematic_functions.md.
 void cPS2DeferManager::func_00363490(unsigned long** chain, unsigned int* head, char** upload, char** uploadHead)
 {
     func_00362DE8();

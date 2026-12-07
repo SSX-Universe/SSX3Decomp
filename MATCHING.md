@@ -11,12 +11,12 @@ Snapshot as of 2026-12-07.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 10,877 | 72.00% |
-| Partial | 359 | 2.38% |
-| Not started | 3,870 | 25.62% |
+| Matching | 10,879 | 72.02% |
+| Partial | 360 | 2.38% |
+| Not started | 3,867 | 25.60% |
 | **Total** | **15,106** | |
 
-Code matched: 1,976,456 of 3,333,236 bytes (59.30%).
+Code matched: 1,978,152 of 3,333,236 bytes (59.35%).
 
 ## Per-file summary
 
@@ -124,12 +124,12 @@ Only files with at least one Matching or Partial function are listed here; files
 | `lib/spch/spchevnt` | 26 | 3 | 0 | 29 |
 | `object/splinemodifier` | 29 | 0 | 0 | 29 |
 | `object/modifierblock` | 28 | 0 | 0 | 28 |
+| `dirtysock/buddyapi` | 27 | 0 | 3 | 30 |
 | `luno/lunotable` | 26 | 1 | 0 | 27 |
 | `object/flagnode` | 26 | 1 | 0 | 27 |
 | `world/worldview` | 26 | 1 | 0 | 27 |
 | `online/setupman` | 26 | 0 | 0 | 26 |
 | `ui/uiscreen` | 26 | 0 | 1 | 27 |
-| `dirtysock/buddyapi` | 25 | 0 | 5 | 30 |
 | `object/particlenode` | 25 | 0 | 0 | 25 |
 | `util/objectinterface` | 25 | 0 | 1 | 26 |
 | `animation/animmodel` | 22 | 2 | 3 | 27 |
@@ -326,6 +326,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `object/spring` | 6 | 1 | 0 | 7 |
 | `realcore/std/cmn/ustrcore` | 7 | 0 | 1 | 8 |
 | `realcore/system/cmn/timer` | 6 | 1 | 1 | 8 |
+| `render/bxps2ds` | 4 | 3 | 8 | 15 |
 | `scripter/scriptentity` | 7 | 0 | 0 | 7 |
 | `shape/cmn/shpgetoffset` | 3 | 4 | 0 | 7 |
 | `snd/cmn/sserver` | 7 | 0 | 0 | 7 |
@@ -348,7 +349,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `object/physicsmodifier` | 6 | 0 | 0 | 6 |
 | `object/uvscrollmodifier` | 6 | 0 | 0 | 6 |
 | `path/basepath` | 6 | 0 | 0 | 6 |
-| `render/bxps2ds` | 4 | 2 | 9 | 15 |
 | `render/ps2scratchpad` | 6 | 0 | 0 | 6 |
 | `scripter/scriptobjrider` | 6 | 0 | 1 | 7 |
 | `scripter/scriptobjtransition` | 6 | 0 | 0 | 6 |
@@ -28133,7 +28133,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `dirtysock/buddyapi`
 
-25 matching, 0 partial, 5 not started (30 total)
+27 matching, 0 partial, 3 not started (30 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -28145,6 +28145,8 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `BuddyApiDisconnect` | Matching | 99.58% | 144 |
 | `BuddyApiSend` | Matching | 99.50% | 240 |
 | `func_003F0198` | Matching | 99.49% | 312 |
+| `BuddyApiAdd` | Matching | 99.42% | 960 |
+| `BuddyApiDel` | Matching | 98.64% | 736 |
 | `_BuddyApiDebug` | Matching | 98.53% | 408 |
 | `BuddyApiRoster` | Matching | 98.37% | 416 |
 | `BuddyApiPresSend` | Matching | 98.24% | 272 |
@@ -33617,7 +33619,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `render/bxps2ds`
 
-4 matching, 2 partial, 9 not started (15 total)
+4 matching, 3 partial, 8 not started (15 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -33625,6 +33627,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `tUnknownGSPacket::func_003625C0(int, int)` | Matching | 100.00% | 160 |
 | `tUnknownGSPacket::func_00362660(int, int, int, int)` | Matching | 100.00% | 120 |
 | `tUnknownDMAChainer::func_00362978(unsigned int, unsigned int)` | Matching | 100.00% | 64 |
+| `cPS2DeferManager::func_00363490(unsigned long **, unsigned int *, char **, char **)` | Partial | 95.38% | 1936 |
 | `tUnknownGSPacket::func_003626D8(int, int, int, int)` | Partial | 92.79% | 208 |
 | `tUnknownGSPacket::func_003623D8(int, int, int, int)` | Partial | 79.29% | 112 |
 
