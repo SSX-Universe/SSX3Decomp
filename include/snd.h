@@ -213,7 +213,7 @@ int SNDmastervol(int volume); // sets the master volume (0 to 127); returns 0
 int SNDseqstatus(int handle);
 int SNDseqpause(int handle); // pauses a playing sequence and stops its notes; returns its status, or a negative error
 int SNDseqresume(int handle); // resumes a paused sequence; returns its status, or a negative error
-void SNDseqvol(int handle, int volume);
+int SNDseqvol(int handle, int volume); // 0, -1 if it is not playing, or the bad handle error
 int SNDseqautovol(int handle, int fadeTime, int volume); // 0, or the negative error for a bad handle
 int SNDMIDI_azimuth(int handle, int azimuth); // 0, or -1 when the sequence isn't playing
 int SNDMIDI_pitchmult(int handle, int pitch); // 0, or -1 when the sequence isn't playing
