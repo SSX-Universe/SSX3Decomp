@@ -4021,7 +4021,7 @@ segments:
       - [0x2b94e0, c, _UnknownLib/func_003B84E0]  # needs to be sorted
       - [0x2b9530, cpp, snd/cmn/sautovol]
       - [0x2b95f0, cpp, snd/cmn/svol]
-      - [0x2b96c0, c, snd/cmn/sgetpvol]
+      - [0x2b96c0, cpp, snd/cmn/sgetpvol]
       - [0x2b9700, c, _UnknownLib/func_003B8700]  # needs to be sorted
       - [0x2b9790, cpp, snd/cmn/spitch]
       - [0x2b9838, c, snd/cmn/stimemul]
@@ -4207,11 +4207,11 @@ segments:
       - [0x2c7320, c, _UnknownLib/func_003C6320]  # needs to be sorted
       - [0x2c7380, c, _UnknownLib/func_003C6380]  # needs to be sorted
       - [0x2c74a8, c, _UnknownLib/func_003C64A8]  # needs to be sorted
-      - [0x2c7500, c, snd/cmn/sballoc]
+      - [0x2c7500, cpp, snd/cmn/sballoc]
       - [0x2c7580, cpp, snd/cmn/spktplay]
       - [0x2c8138, c, _UnknownLib/func_003C7138]  # needs to be sorted
       - [0x2c8218, c, _UnknownLib/func_003C7218]  # needs to be sorted
-      - [0x2c82a0, c, snd/cmn/srrange]
+      - [0x2c82a0, cpp, snd/cmn/srrange]
       - [0x2c82f8, c, snd/cmn/sgetdata]
       - [0x2c8388, c, snd/cmn/sgettag]
       - [0x2c8480, c, _UnknownLib/func_003C7480]  # needs to be sorted

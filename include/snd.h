@@ -582,6 +582,8 @@ void SNDMEMI_init(void* heap, int size);
 void SNDMEMI_constrain(unsigned int* addr, int* size); // cuts a gap off at the end of the heap
 void* SNDMEMI_allocz(int size); // allocates from the sound heap
 void SNDI_randomseed(unsigned int seed);
+unsigned int iSNDrandom(void);
+int randrange(int range); // a random number from -range to range
 void SNDI_mutexalloc(void);
 int SNDPLATFORM_init(void); // negative on failure
 void SNDPLATFORM_restore(void);
