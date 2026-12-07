@@ -50,9 +50,9 @@
 #include "dirtysock/lobbyutf8.h"
 #include "fe/festatenetbase.h"
 #include "ui/uithing.h"
+#include "online/setupman.h"
 
 #ifdef SKIP_ASM
-extern int D_004A33CC;
 // The room-name level prefixes func_001B25E0 looks for (small data).
 extern const char* D_004A1A60;
 extern const char* D_004A1A64;
@@ -116,9 +116,6 @@ int func_00265CB0(cSharedLoginMan* login);
 void func_001AFA60(cUIScreen* screen, void* data);
 void func_001AF930(cUIScreen* screen); // blanks the other player's details
 void func_00256088();
-void func_00264F88(int handle, void* character);
-void func_00265018(int handle, void* character);
-void func_00265140(int handle);
 #endif
 
 INCLUDE_ASM("fe/festatenetchallenge", __22cFEStateChallengePopupP9cUIEngineP8cUIState);
@@ -1495,15 +1492,15 @@ void cFEStateOnlineCharacterSelect::onWidgetEvent(cUIThing* widget, unsigned int
     if (widget) {
         switch (event) {
         case 5:
-            if (Unknown6DC == 0 && D_004A33CC) {
+            if (Unknown6DC == 0 && cSetupMan::mSetupMan) {
                 if (Unknown6E0 != reinterpret_cast<int>(Unknown6D0->getCurrentEntryData())) {
                     cBENewPlayerInterface* player = static_cast<cBENewPlayerInterface*>(
                         SSXApp->getBE()->getInterface(kInt_Newplayer));
                     player->setPlayerCheatCharID(0, 0);
                     player->submit();
                 }
-                int handle = D_004A33CC;
-                func_00265018(handle, Unknown6D0->getCurrentEntryData());
+                cSetupMan* setup = cSetupMan::mSetupMan;
+                setup->func_00265018(Unknown6D0->getCurrentEntryData());
                 Unknown6D8 = mCurrentCtrl;
                 widget->setStatic(true);
                 func_001B1A08(true, false);
@@ -1521,7 +1518,7 @@ void cFEStateOnlineCharacterSelect::onWidgetEvent(cUIThing* widget, unsigned int
                 popup->info.setDefaultOption(1);
                 func_001A9BC0(popup);
             } else {
-                func_00265140(D_004A33CC);
+                cSetupMan::mSetupMan->func_00265140();
                 widget->setStatic(false);
                 func_001B1A08(false, false);
                 Unknown6DC = 0;
@@ -1529,8 +1526,8 @@ void cFEStateOnlineCharacterSelect::onWidgetEvent(cUIThing* widget, unsigned int
             break;
         case 9:
             if (widget->getHashName() == GetHashValue32("LBChallengerSelect")) {
-                int handle = D_004A33CC;
-                func_00264F88(handle, Unknown6D0->getCurrentEntryData());
+                cSetupMan* setup = cSetupMan::mSetupMan;
+                setup->func_00264F88(Unknown6D0->getCurrentEntryData());
                 func_001B1B10(reinterpret_cast<int>(Unknown6D0->getCurrentEntryData()), 0);
             }
         default:
@@ -1559,7 +1556,7 @@ INCLUDE_ASM("fe/festatenetchallenge", onInputBegin__29cFEStateOnlineCharacterSel
 #ifdef SKIP_ASM
 bool cFEStateOnlineCharacterSelect::onInputBegin(cUIInput* input)
 {
-    if (Unknown6DC != 0 || D_004A33CC == 0) {
+    if (Unknown6DC != 0 || cSetupMan::mSetupMan == 0) {
         return !input->isPrevious();
     }
     return false;
@@ -1817,8 +1814,8 @@ INCLUDE_ASM("fe/festatenetchallenge", func_001B1F18__29cFEStateOnlineCharacterSe
 void cFEStateOnlineCharacterSelect::func_001B1F18(cUIState* state, unsigned int event)
 {
     if (event == 0xF) {
-        if (D_004A33CC) {
-            func_00265768(D_004A33CC, 0xF9);
+        if (cSetupMan::mSetupMan) {
+            cSetupMan::mSetupMan->func_00265768(0xF9);
         }
         cFEStateNet::onPopupEvent(state, 0xF);
     } else {

@@ -28,6 +28,7 @@
 #include "realmem.h"
 #include "ui/uitext.h"
 #include "be/beintnewrace.h"
+#include "online/setupman.h"
 #include <string.h>
 
 INCLUDE_RODATA("fe/festateruleselect", D_0045FA80);
@@ -861,7 +862,7 @@ void cFEStateBraggingRights::onUpdate()
             }
             bool wasOnline = D_004A1A70 == 1;
             if (wasOnline) {
-                func_00265700(D_004A33CC);
+                cSetupMan::mSetupMan->func_00265700();
             }
         }
     }
@@ -980,7 +981,7 @@ void cFEStateBraggingRights::onWidgetEvent(cUIThing* widget, unsigned int event)
             if (mMenuCtrl[i].findListBoxP(listBox) != -1) {
                 bool online = D_004A1A70 == 1;
                 if (online && i == 0) {
-                    func_00265688(D_004A33CC);
+                    cSetupMan::mSetupMan->func_00265688();
                 }
                 mMenuCtrl[i].setConfirmed(true);
                 func_00194080();
@@ -1033,9 +1034,9 @@ void cFEStateBraggingRights::onWidgetEvent(cUIThing* widget, unsigned int event)
         cUIListBox* listBox = static_cast<cUIListBox*>(widget);
         bool online = D_004A1A70 == 1;
         if (online) {
-            int handle = D_004A33CC;
+            cSetupMan* setup = cSetupMan::mSetupMan;
             int row = mMenuCtrl[0].findListBoxP(listBox);
-            func_00265568(handle, row, reinterpret_cast<int>(listBox->getCurrentEntryData()));
+            setup->func_00265568(row, reinterpret_cast<int>(listBox->getCurrentEntryData()));
         } else {
             player = widget->getMiscData();
             int row = mMenuCtrl[player].findListBoxP(listBox);
@@ -1102,7 +1103,7 @@ int cFEStateBraggingRights::onWidgetMenu(cUIMenu* menu, unsigned int event, unsi
     case 5: {
         bool online = D_004A1A70 == 1;
         if (online && first) {
-            func_00265458(D_004A33CC, menu->mScrollItemCurrent);
+            cSetupMan::mSetupMan->func_00265458(menu->mScrollItemCurrent);
         }
         menuCtrl->func_001927B0();
         return 0x101;
@@ -1310,8 +1311,8 @@ INCLUDE_ASM("fe/festateruleselect", func_00194440__22cFEStateBraggingRightsP8cUI
 void cFEStateBraggingRights::func_00194440(cUIState* state, unsigned int event)
 {
     if (event == 0xF) {
-        if (D_004A33CC != 0) {
-            func_00265768(D_004A33CC, 0xF9);
+        if (cSetupMan::mSetupMan != 0) {
+            cSetupMan::mSetupMan->func_00265768(0xF9);
         }
         func_001A94D8();
     } else {

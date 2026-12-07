@@ -72,12 +72,6 @@ public:
     /* 0x738 */ signed char* mpGameEventMapping; // PSP name: the option each row shows, -1 for none
 };
 
-// Unnamed (in the online/lobbyman unit); the bragging rights screen passes D_004A33CC and its menu's row.
-void func_00265458(int handle, unsigned char row);
-void func_00265568(int handle, int row, int value); // a row's new setting
-void func_00265688(int handle);                     // player 1 confirmed
-void func_00265700(int handle);                     // player 1 took it back
-
 // The data of the bragging rights screen's online events (no source name).
 struct tUnknownBraggingEvent {
     /* 0x00 */ char Unknown00[0x8]; // online::Event
@@ -85,8 +79,6 @@ struct tUnknownBraggingEvent {
     /* 0x0C */ int mRow;
     /* 0x10 */ void* mData;
 };
-// Unnamed global.
-extern int D_004A33CC;
 
 // The rule selection screen (PSP and July 17 class name). Only what decompiled code uses is declared.
 class cFEStateRuleSelect : public cFEState {
