@@ -11980,6 +11980,7 @@ sceSifSendCmd = 0x004261B0; //type:func
 isceSifSendCmd = 0x004261F0; //type:func
 _sceSifCmdIntrHdlr = 0x00426230; //type:func
 sceSifWriteBackDCache = 0x00426358; //type:func
+sceSifCallRpc = 0x00426D18; //type:func
 sceSifCheckStatRpc = 0x00426F08; //type:func
 sceSifSetRpcQueue = 0x00426F48; //type:func
 sceSifRegisterRpc = 0x00426FE0; //type:func
