@@ -10,6 +10,8 @@ address and, when it is a C string, compares it with the compiled bytes at the C
     python3 scripts/check_strings.py                 every unit with decompiled functions
     python3 scripts/check_strings.py <unit> [...]    only these units (e.g. fe/festaterewards)
 
+It also checks member-function pointer constants (check_pmfs.py).
+
 Run after `python3 configure.py -c -o && ninja` (it reads obj/current). Prints one line per wrong literal
 and exits non-zero if there is any.
 """
@@ -17,6 +19,7 @@ import glob, json, os, re, struct, subprocess, sys, tempfile
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import match_rules
+import check_pmfs
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OBJDIFF = os.path.join(ROOT, "tools", "objdiff", "objdiff-cli")
@@ -124,6 +127,7 @@ def check_unit(unit, objdiff_units, retail):
     data = json.load(open(out))
     os.unlink(out)
     secs = sections(u["base_path"])
+    obj = check_pmfs.Obj(u["base_path"])
     right = {s["name"]: s for s in data["right"]["symbols"] if s.get("kind") == "SYMBOL_FUNCTION"}
     problems = []
     for left in data["left"]["symbols"]:
@@ -131,6 +135,7 @@ def check_unit(unit, objdiff_units, retail):
         if left.get("kind") != "SYMBOL_FUNCTION" or r is None or not r.get("instructions"):
             continue
         problems += [f"{unit}: {left['name']}: {p}" for p in wrong_literals(left, r, secs, retail)]
+        problems += [f"{unit}: {left['name']}: {p}" for p in check_pmfs.wrong_pmfs(left, r, obj, retail)]
     return problems
 
 
@@ -146,7 +151,7 @@ def main():
             print(f"...{i + 1}/{len(units)} units", file=sys.stderr)
     for p in problems:
         print(p)
-    print(f"{len(problems)} wrong string literal(s) in {len(units)} unit(s)")
+    print(f"{len(problems)} wrong string literal(s) or member-function pointer(s) in {len(units)} unit(s)")
     sys.exit(1 if problems else 0)
 
 

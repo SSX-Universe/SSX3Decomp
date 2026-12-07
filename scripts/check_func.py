@@ -12,7 +12,8 @@ Usage (from the repo root, venv active, after `python3 configure.py -c -o`):
 Prints MATCH, or the objdiff match percentage plus a side-by-side listing (target = retail on the left,
 current = your C++ on the right) with the rows objdiff marks as different flagged `!!`.
 A function whose only differences are the retail alignment nop after it, or the name of a data
-symbol (retail D_XXXXXXXX vs. data your C++ defines, e.g. a static table), counts as a MATCH.
+symbol (retail D_XXXXXXXX vs. data your C++ defines, e.g. a static table), counts as a MATCH, unless that data
+is a string literal, a float constant or a member-function pointer whose contents differ from retail.
 Branch targets print as section offsets, so they can differ between the columns without being a diff.
 Exit status 0 only on a MATCH.
 """
@@ -21,6 +22,7 @@ import json, os, re, subprocess, sys, tempfile
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import match_rules
 import check_strings
+import check_pmfs
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OBJDIFF = os.path.join(ROOT, "tools", "objdiff", "objdiff-cli")
@@ -93,6 +95,11 @@ def main():
     if wrongf:
         matched = False
         notes = ["WRONG FLOAT CONSTANT: " + "; ".join(wrongf)] + notes
+    # ...and a member-function pointer naming the wrong function: pmf constants are data too.
+    wrongp = check_pmfs.wrong_pmfs(left, right, check_pmfs.Obj(unit["base_path"]), retail)
+    if wrongp:
+        matched = False
+        notes = ["WRONG MEMBER FUNCTION POINTER: " + "; ".join(wrongp)] + notes
     lr, rr = match_rules.rows(left), match_rules.rows(right)
     note = f" ({'; '.join(notes)})" if notes else ""
     print(f"{symbol}: {'MATCH' if matched else f'{pct:.2f}%'}{note}  (target {left.get('size')} bytes, current {right.get('size')} bytes)")
@@ -111,6 +118,7 @@ def check_unit(data, unit):
     """Prints every function the C++ defines that also exists in the retail object. Returns the exit status."""
     right = {s["name"]: s for s in data["right"]["symbols"] if s.get("kind") == "SYMBOL_FUNCTION"}
     secs = check_strings.sections(unit["base_path"])
+    obj = check_pmfs.Obj(unit["base_path"])
     retail = open(check_strings.ELF, "rb").read()
     total = matched_count = 0
     for left in data["left"]["symbols"]:
@@ -124,6 +132,9 @@ def check_unit(data, unit):
         if matched and check_strings.wrong_literals(left, r, secs, retail):
             matched = False
             print(f"WRONG STRING LITERAL in {left['name']} (see check_strings.py)")
+        if matched and check_pmfs.wrong_pmfs(left, r, obj, retail):
+            matched = False
+            print(f"WRONG MEMBER FUNCTION POINTER in {left['name']} (see check_pmfs.py)")
         matched_count += matched
         print(f"{'MATCH ' if matched else f'{pct:5.1f}%'}  {left['name']}")
     print(f"{matched_count} of {total} decompiled functions match")

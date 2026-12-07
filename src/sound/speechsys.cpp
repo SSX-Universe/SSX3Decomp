@@ -626,7 +626,7 @@ int cSpeechSys::func_002B1268(cMonitorInstance* instance)
     cSpeechInstance* channel = static_cast<cSpeechInstance*>(instance->mPtr);
     if (STREAM_GetCurrActiveSampleHandle(D_004A37B4->func_002B1220(channel->mIndex)) != instance->mData1) {
         D_004A37B4->MONITOR_Create(
-            200, reinterpret_cast<int (cController::*)(cController&, cMonitorInstance*)>(&cSpeechSys::func_002B1268),
+            200, reinterpret_cast<int (cController::*)(cController&, cMonitorInstance*)>(&cSpeechSys::func_002B1348),
             instance->mPtr, instance->mData1, instance->mData2, 0, 0);
         return 1;
     }

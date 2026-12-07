@@ -11,12 +11,12 @@ Snapshot as of 2026-12-07.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 10,505 | 69.54% |
-| Partial | 352 | 2.33% |
+| Matching | 10,506 | 69.55% |
+| Partial | 351 | 2.32% |
 | Not started | 4,249 | 28.13% |
 | **Total** | **15,106** | |
 
-Code matched: 1,923,168 of 3,333,236 bytes (57.70%).
+Code matched: 1,923,344 of 3,333,236 bytes (57.70%).
 
 ## Per-file summary
 
@@ -27,7 +27,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `worldpainter/worldpainterquery` | 175 | 0 | 0 | 175 |
 | `util/menu` | 168 | 5 | 0 | 173 |
 | `scripter/ssxscriptengine` | 170 | 2 | 0 | 172 |
-| `online/lobbyman` | 149 | 7 | 30 | 186 |
+| `online/lobbyman` | 150 | 6 | 30 | 186 |
 | `fe/festatenetcreate` | 130 | 4 | 1 | 135 |
 | `inseq/inseq` | 130 | 2 | 0 | 132 |
 | `main/memcard` | 117 | 3 | 0 | 120 |
@@ -32457,7 +32457,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `online/lobbyman`
 
-149 matching, 7 partial, 30 not started (186 total)
+150 matching, 6 partial, 30 not started (186 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -32603,7 +32603,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `LobbyMan::func_0025AA98` | Matching | 94.44% | 72 |
 | `LobbyMan::func_0025B608(int, int, char const *, void (*)(LobbyApiRefT *, LobbyApiMsgT *, void *), float)` | Matching | 94.44% | 72 |
 | `LobbyMan::func_0025B800` | Matching | 94.44% | 72 |
-| `LobbyMan::onroomlistupdate(LobbyApiMsgT *)` | Partial | 94.09% | 176 |
 | `LobbyMan::func_0025A730(char const *, unsigned int)` | Matching | 93.89% | 72 |
 | `BuddyMan::func_00262400(int)` | Matching | 92.86% | 56 |
 | `LobbyMan::func_0025F150(int)` | Matching | 91.67% | 48 |
@@ -32617,6 +32616,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `LobbyMan::func_0025F338` | Partial | 77.00% | 80 |
 | `func_00259198()` | Matching | 75.00% | 16 |
 | `func_002591A8()` | Matching | 75.00% | 16 |
+| `LobbyMan::onroomlistupdate(LobbyApiMsgT *)` | Matching | 0.00% | 176 |
 
 ### `online/setupman`
 
