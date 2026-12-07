@@ -4,6 +4,7 @@
 #include "common.h"
 #include "movie/ps2/ps2videodriver.h"
 #include "render/graphicsman.h"
+#include "util/menu.h"
 #include "cfm_sav.h"
 #include "render/ps2graphicsman.h"
 
@@ -128,6 +129,70 @@ SSX_VD_PS2_SINGLE_BUFFERD::~SSX_VD_PS2_SINGLE_BUFFERD()
 #endif
 
 INCLUDE_ASM("movie/ps2/ps2videodriver", func_002548D0__25SSX_VD_PS2_SINGLE_BUFFERD);
+#ifdef SKIP_ASM
+// Draws the frame's tiles as textured quads, column by column, over an orthographic screen-sized viewport.
+// 97.14%: retail holds 1.0 in f22 and loads mGraphicsMan after the vertex copies (see
+// docs/problematic_functions.md).
+void SSX_VD_PS2_SINGLE_BUFFERD::func_002548D0()
+{
+    while (!mGraphicsMan->IsRenderReady()) {
+    }
+    float screenWidth = mGraphicsMan->GetScreenWidth();
+    float screenHeight = mGraphicsMan->GetScreenHeight();
+    mGraphicsMan->SetViewportOrthographic(0.0f, 0.0f, screenWidth, screenHeight, 0.0f, 1.0f, false, false);
+    mGraphicsMan->SetView(t4Matrix::Identity);
+    mGraphicsMan->m_currentDrawState->setDrawLayer(Unknown3C);
+
+    tUnknownMenuVertex vertices[4];
+    for (int i = 0; i < 4; i++) {
+        vertices[i].A = 128;
+        vertices[i].R = 128;
+        vertices[i].G = 128;
+        vertices[i].B = 128;
+        vertices[i].Uv.z = 1.0f;
+    }
+    float width = Unknown4C * 16.0f;
+    float left = Unknown40 + 0.5f;
+    float right = left + width;
+    vertices[0].Uv.x = 0.0f;
+    vertices[0].Uv.y = 0.0f;
+    vertices[1].Uv.x = 1.0f;
+    vertices[1].Uv.y = 0.0f;
+    vertices[2].Uv.x = 0.0f;
+    vertices[2].Uv.y = 1.0f;
+    vertices[3].Uv.x = 1.0f;
+    vertices[3].Uv.y = 1.0f;
+
+    int tile = 0;
+    for (int row = 0; row < Unknown1C; row++) {
+        float offset = 0.0f;
+        for (int j = 0; j < Unknown20; j++) {
+            float height = Unknown24[j] * Unknown50;
+            float top = Unknown44 + 0.5f + offset;
+            float bottom = top + height;
+            D_004A5B80->SetTexture(mTextures[tile]->mTextureId, 0);
+            t4Vector position;
+            position.x = left;
+            position.y = top;
+            position.z = Unknown48;
+            position.w = 1.0f;
+            offset += height;
+            vertices[0].Position = position;
+            position.x = right;
+            vertices[1].Position = position;
+            position.x = left;
+            position.y = bottom;
+            vertices[2].Position = position;
+            position.x = right;
+            vertices[3].Position = position;
+            mGraphicsMan->UnknownVirtual71(4, vertices, 0);
+            tile++;
+        }
+        left += width;
+        right += width;
+    }
+}
+#endif
 
 INCLUDE_ASM("movie/ps2/ps2videodriver", func_00254C48__25SSX_VD_PS2_SINGLE_BUFFERDPQ24RCMP5FRAME);
 #ifdef SKIP_ASM

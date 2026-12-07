@@ -45,7 +45,7 @@ public:
     virtual void func_00254DA0();
     virtual void CompleteDraw();
 
-    void func_002548D0(); // draws the frame (not decompiled yet)
+    void func_002548D0(); // draws the frame
 
     /* 0x08 */ cGraphicsMan* mGraphicsMan;
     /* 0x0C */ RCMP::FRAME* mFrame; // released by CompleteDraw
