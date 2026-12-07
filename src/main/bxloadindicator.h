@@ -10,6 +10,7 @@ public:
     void Init(); // PSP name, from the call order in cGame::gainFocus
     void DeInit();
     void Update(); // PSP name (end of cGame::update)
+    void Render(); // PSP name (cGame::render)
     // What is loading; each kind sets its own bit of mLoadIndicators (PSP names).
     enum eLoadIndicator {
         keLoadIndicator_Section = 0,

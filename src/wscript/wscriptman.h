@@ -163,6 +163,7 @@ public:
     void writeReplayProcessList(const cProcessList& list, cReplayFramePtr* frame);
     void readReplayProcessList(cProcessList& list, cReplayFramePtr* frame);
     void eventTrick(const tTrickNameDef* trick);
+    void render(); // PSP name (empty; cGame::render calls it)
     void eventCollide(tResourceID instId);
     void eventJump();
     void doOnCollideScript(const tCollideInfo* collide, const tIntersectInfo* intersect, cBeing* being);
@@ -266,6 +267,5 @@ public:
     // vtable pointer at 0x494
 };
 
-void func_0030B4B8();
 
 #endif /* WSCRIPT_WSCRIPTMAN_H */

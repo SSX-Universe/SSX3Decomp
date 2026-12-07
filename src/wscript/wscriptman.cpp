@@ -1392,9 +1392,9 @@ cWScriptMission* cWScriptMan::func_0030B458(unsigned int processId)
 }
 #endif
 
-INCLUDE_ASM("wscript/wscriptman", func_0030B4B8__Fv);
+INCLUDE_ASM("wscript/wscriptman", render__11cWScriptMan);
 #ifdef SKIP_ASM
-void func_0030B4B8()
+void cWScriptMan::render()
 {
 }
 #endif

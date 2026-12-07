@@ -8,6 +8,25 @@
 #include "world/chunkresolve.h"
 #include "visualfx/fogparticleman.h"
 #include "visualfx/lensfx.h"
+#include "render/graphicsman.h"
+#include "intersect/bxnash.h"
+#include "main/bxloadindicator.h"
+#include "render/font.h"
+#include "render/rendertoggles.h"
+#include "camera/camera.h"
+#include "bx/math3d.h"
+#include "object/skybox.h"
+#include "object/crowdman3d.h"
+#include "object/particlenode.h"
+#include "main/crowdman2d.h"
+#include "main/streampause.h"
+#include "ai/ai.h"
+#include "ui/uiengine.h"
+#include "util/menu.h"
+#include "wscript/wscriptman.h"
+#include "scripter/ssxscriptengine.h"
+#include "sound/ssxaudio.h"
+#include "sound/icepick/worldtriggermanager.h"
 
 INCLUDE_ASM("main/gamerender", func_00229F30);
 
@@ -277,8 +296,137 @@ INCLUDE_ASM("main/gamerender", func_0022A830);
 INCLUDE_ASM("main/gamerender", __18FrustumIntersectorPQ24nash4NashR13cOcclusionManRC9tBoundBoxP6cWorld);
 
 INCLUDE_ASM("main/gamerender", render__5cGame);
+#ifdef SKIP_ASM
+// The box around the view frustum between nearPlane and farPlane: the eight corners of the inverse view's
+// axes at the two distances (PSP name; out of line in the PSP build).
+static inline void calcboundboxfromfrustum(tBoundBox& box, const t4Matrix& view, float nearPlane, float farPlane)
+{
+    t4Matrix inverse(view);
+    reinterpret_cast<t4mat*>(&inverse)->invert();
+    t4Vector x = inverse.getXAxis();
+    t4Vector y = inverse.getYAxis();
+    t4Vector z = inverse.getZAxis();
+    t4Vector offset = inverse.getOffset();
+    t4Vector corner;
+    corner = nearPlane * (offset - z + x + y);
+    corner.w = 1.0f;
+    box.MinPoint = corner;
+    box.MaxPoint = corner;
+    corner = nearPlane * (offset - z + x - y);
+    corner.w = 1.0f;
+    box.add(corner);
+    corner = nearPlane * (offset - z - x + y);
+    corner.w = 1.0f;
+    box.add(corner);
+    corner = nearPlane * (offset - z - x - y);
+    corner.w = 1.0f;
+    box.add(corner);
+    corner = farPlane * (offset + z - x - y);
+    corner.w = 1.0f;
+    box.add(corner);
+    corner = farPlane * (offset + z - x + y);
+    corner.w = 1.0f;
+    box.add(corner);
+    corner = farPlane * (offset + z + x - y);
+    corner.w = 1.0f;
+    box.add(corner);
+    corner = farPlane * (offset + z + x + y);
+    corner.w = 1.0f;
+    box.add(corner);
+}
 
-INCLUDE_ASM("main/gamerender", func_0022C078);
+bool cGame::render()
+{
+    if (!cGraphicsMan::TheGraphicsMan->IsRenderReady()) {
+        return false;
+    }
+    cGraphicsMan::TheGraphicsMan->RenderFullScreenEffects(-1);
+    if (!StreamPause->StreamFocusRender(func_00244888())) {
+        return true;
+    }
+    if (drawFade()) {
+        return true;
+    }
+    if (ScriptEngine->mIsPlaying) {
+        renderVideo();
+        return true;
+    }
+    func_0036A1E8();
+    cGraphicsMan* gfx = cGraphicsMan::TheGraphicsMan;
+    gfx->mSpecTexID = gfx->getEffectTexMap(gfx->m_SpecularTextureId[eRSCamera0]);
+    gfx->mPatchSpecTexID = gfx->getEffectTexMap(gfx->m_PatchSpecularTextureId[eRSCamera0]);
+    LensFxMan->mNumViews = ViewMan->getNumView();
+    gfx->mNumViews = ViewMan->getNumView();
+    for (unsigned int view = 0; view < ViewMan->getNumView(); view++) {
+        cGraphicsMan::TheGraphicsMan->mViewIndex = view;
+        cGraphicsMan::TheGraphicsMan->ClearProjTextures();
+        ViewMan->m_uiCurrentView = view;
+        cCamera* camera = ViewMan->getCurrentView();
+        cGraphicsMan::TheGraphicsMan->SetViewportWindow(ViewMan->m_ViewRect[view], true);
+        cGraphicsMan::TheGraphicsMan->SetView(camera->CamMat);
+        cGraphicsMan::TheGraphicsMan->SetViewportPerspective(camera->View, 1.0f, camera->Far);
+        cGraphicsMan::TheGraphicsMan->SetPixelTest(1, 3, 0xD);
+        SkyBox->render();
+        cGraphicsMan::TheGraphicsMan->SetViewportPerspective(camera->View, camera->Near, camera->Far);
+        cGraphicsMan::TheGraphicsMan->RenderFullScreenEffects(view);
+        cGraphicsMan::TheGraphicsMan->SetDrawLayer(4);
+        cGraphicsMan::TheGraphicsMan->SetTexture(
+            cGraphicsMan::TheGraphicsMan->getEffectTexMap(cGraphicsMan::TheGraphicsMan->m_SpecularTextureId[eRSCamera0]), 1);
+        cGraphicsMan::TheGraphicsMan->CurrentDrawState()->Unknown0[1] =
+            (cGraphicsMan::TheGraphicsMan->CurrentDrawState()->Unknown0[1] & ~0xF80) | 0x380;
+        cGraphicsMan::TheGraphicsMan->CurrentDrawState()->Unknown0[0] |= 0x30;
+        cGraphicsMan::TheGraphicsMan->SetPixelTest(1, 3, 0xD);
+        cGraphicsMan::TheGraphicsMan->SetDrawLayer(4);
+        tBoundBox box;
+        calcboundboxfromfrustum(box, cGraphicsMan::TheGraphicsMan->GetNetMatrix(), camera->Near, camera->Far);
+        FrustumIntersector frustum(BXNash, *OcclusionMan, box, World);
+        renderBuckets();
+        Unknown38->func_00229BA8();
+        Unknown3C->func_00344138();
+        MultiParticleMan->render();
+        cGraphicsMan::TheGraphicsMan->SetDrawLayer(4);
+        AI->render();
+        renderModels(frustum);
+        renderFogVolumes(frustum);
+        renderLightHalos(frustum, view);
+        cGraphicsMan::TheGraphicsMan->SetDrawLayer(2);
+        renderPatches(frustum);
+    }
+    cGraphicsMan::TheGraphicsMan->SetViewportWindow(0.0f, 0.0f, (float)cGraphicsMan::TheGraphicsMan->GetScreenWidth(),
+                                                    (float)cGraphicsMan::TheGraphicsMan->GetScreenHeight(), true);
+    cGraphicsMan::TheGraphicsMan->SetViewportOrthographic(0.0f, 0.0f, 640.0f, 480.0f, 0.0f, 1.0f, false, false);
+    cGraphicsMan::TheGraphicsMan->SetView(t4Matrix::Identity);
+    cGraphicsMan::TheGraphicsMan->SetDrawLayer(24);
+    cGraphicsMan::TheGraphicsMan->SetBlendMode(5);
+    DebugFont->setScale(0.8f, 0.8f);
+    DebugFont->setShadowOffset(t2Vector(2.0f, 2.0f));
+    DebugFont->setColor(tARGB(1.0f, 0.8f, 0.8f, 0.0f));
+    if (MenuSys->isActive()) {
+        MenuSys->render();
+        DebugFont->setShadowOffset(t2Vector(2.0f, 2.0f));
+        DebugFont->setColor(tARGB(1.0f, 0.8f, 0.8f, 0.0f));
+    }
+    cGraphicsMan::TheGraphicsMan->SetDefaultDrawState();
+    cGraphicsMan::TheGraphicsMan->SetDrawLayer(24);
+    cGraphicsMan::TheGraphicsMan->SetBlendMode(5);
+    DebugFont->setShadowOffset(t2Vector(2.0f, 2.0f));
+    DebugFont->setColor(tARGB(1.0f, 0.8f, 0.8f, 0.0f));
+    if (!cRenderToggles::m_DisableHUD) {
+        DebugFont->clearShadowOffset();
+        UI->render2D();
+        WScriptMan->render();
+    }
+    ScriptEngine->Render();
+    LoadIndicator->Render();
+    cGraphicsMan::TheGraphicsMan->DrawFrame();
+    gSSXAudio->Update((float)mUpdateTick * (1.0f / 60.0f), true);
+    gWorldTriggerManager->Update();
+    mUpdateTick = 0;
+    return true;
+}
+#endif
+
+INCLUDE_ASM("main/gamerender", renderModels__5cGameRC18FrustumIntersector);
 
 INCLUDE_ASM("main/gamerender", func_0022C1B0);
 
@@ -286,7 +434,7 @@ INCLUDE_ASM("main/gamerender", func_0022C3B8);
 
 INCLUDE_ASM("main/gamerender", func_0022C410);
 
-INCLUDE_ASM("main/gamerender", func_0022C620);
+INCLUDE_ASM("main/gamerender", renderPatches__5cGameRC18FrustumIntersector);
 
 INCLUDE_ASM("main/gamerender", renderFogVolumes__5cGameRC18FrustumIntersector);
 #ifdef SKIP_ASM

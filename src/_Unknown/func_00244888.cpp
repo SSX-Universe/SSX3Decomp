@@ -18,18 +18,3 @@
 #include "main/streampause.h"
 
 INCLUDE_ASM("_Unknown/func_00244888", func_00244888__5cGame);
-#ifdef SKIP_ASM
-bool cGame::func_00244888()
-{
-    ViewMan->updateStreamFocus();
-    if (IsStreamPaused) {
-        return false;
-    }
-    if (!ViewMan->isStreamReady()) {
-        IsStreamPaused = 1;
-        m_bFlushStreamer = 1;
-        return false;
-    }
-    return true;
-}
-#endif

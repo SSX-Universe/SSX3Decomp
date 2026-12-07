@@ -14,8 +14,11 @@ struct tInstanceRecord;
 struct tPatchRecord;
 namespace nash {
 class Cell;
+class Nash;
 }
 class cWorld;
+class cOcclusionMan;
+struct tBoundBox;
 
 // A cell the frustum touches and which of its clip planes it crosses (PSP name and layout). Size 0x8.
 struct CellClipT {
@@ -27,6 +30,8 @@ struct CellClipT {
 // Only the fog volume and light halo lists are declared; the cells, instances and patches come before them.
 class FrustumIntersector {
 public:
+    FrustumIntersector(nash::Nash* nash, cOcclusionMan& occlusionMan, const tBoundBox& box,
+                       cWorld* world); // PSP name and signature
     // PSP names.
     void crossinginstance(tInstanceRecord* instance, unsigned int visMask);
     inline bool instancetest(tInstanceRecord* instance);                         // defined where used
@@ -214,6 +219,8 @@ public:
     void updateAI(); // PSP name
     void renderFogVolumes(const FrustumIntersector& frustum); // PSP name
     void renderLightHalos(const FrustumIntersector& frustum, int view); // PSP name
+    void renderModels(const FrustumIntersector& frustum); // PSP name
+    void renderPatches(const FrustumIntersector& frustum); // PSP name
     bool updateStreamLoading(); // PSP name
     bool updateUI(); // PSP name
     void preUpdateOnline(); // PSP name
@@ -265,7 +272,19 @@ public:
     cCrowdMan2d* getCrowdMan2d() const { return Unknown38; } // July 17 names
     cCrowdMan3d* getCrowdMan3d() const { return Unknown3C; }
     // Unnamed: updates the stream focus, and flags the stream as paused when it isn't ready.
-    bool func_00244888();
+    bool func_00244888()
+    {
+        ViewMan->updateStreamFocus();
+        if (IsStreamPaused) {
+            return false;
+        }
+        if (!ViewMan->isStreamReady()) {
+            IsStreamPaused = 1;
+            m_bFlushStreamer = 1;
+            return false;
+        }
+        return true;
+    }
     // Unnamed (not in the PSP build): pauses for a replay and starts it.
     void startReplay();
     // Unnamed (not in the PSP build): drops a pending preload and cancels the one in progress.
