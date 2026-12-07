@@ -203,6 +203,8 @@ public:
     int GetSurfaceProgramType(int surface, class cRider* rider); // PSP name
     int TurboUseCheck(class cMonitorInstance* instance);
     void EndWind(); // PSP name
+    void BeginWind(); // PSP name
+    int SFX_Play2D(int bank, int patch); // PSP name; in the primary vtable on the PS2
     void HandleWipeoutSlide(cBankMonitorInstance* instance, float value);
     void Avalanche(bool active);
     // Empty in retail (PSP name; the PSP tActiveAvalanche::update calls it).
@@ -363,8 +365,9 @@ public:
     void func_00291438(float value);
     void func_0028C8C8();
     void PlayHistoryUpdate(); // PSP names (by order)
+    void PlayHistoryTimeout(int instance); // PSP name (by order)
     // Unnamed: CountdownGateDrop calls it with (0, counter + 50, 0).
-    void func_00295950(int unknown1, int time, int unknown3);
+    void PlayHistoryUpdateTime(int instance, int time, int mesh); // PSP name (by order)
     void UpdateLift();
     // PSP names; the avalanche loop's monitor callback and the volume it sets.
     void HandleAvalanche(cBankMonitorInstance* Inst, float Time);
@@ -455,8 +458,8 @@ public:
     /* 0x5824 */ int Unknown5824; // compared with the game mode manager's next heat
     /* 0x5828 */ int Unknown5828; // while set, resuming audio also resets the speech state
     /* 0x582C */ int Unknown582C; // the AI tick at the start of the event
-    /* 0x5830 */ int Unknown5830; // cleared once every rider's sounds have started
-    /* 0x5834 */ int Unknown5834; // cleared with Unknown5830 by EndWind
+    /* 0x5830 */ float mWindVolume; // PSP name: the volume the wind loop plays at
+    /* 0x5834 */ bool mWindPlaying; // PSP name: set by BeginWind, cleared by EndWind
     /* 0x5838 */ char Unknown5838[0x40]; // the attached audio bank's name (AttachAudioBank); emptied by InGameLoad
     /* 0x5878 */ int Unknown5878;
     /* 0x587C */ char Unknown587C[0x80]; // the WORLD banks' base path (InGameLoad, AttachAudioBank)
@@ -483,7 +486,7 @@ public:
     /* 0x5FC0 */ tResourceID mLastPatchRID; // PSP name (PSP 0x7A0); InGameInit sets its section to 50
     /* 0x5FC4 */ int mPlayingTone; // PSP name: the tone UpdateTone and StopTone look after
     /* 0x5FC8 */ int mToneHandle;  // its bank handle, or -1
-    /* 0x5FCC */ char Unknown5FCC[0x4];
+    /* 0x5FCC */ int Unknown5FCC; // the bank handle of the sound func_00291438 plays
     /* 0x5FD0 */ int mCurBigChallengeType; // eBEAudioType of the mission (PSP name)
     /* 0x5FD4 */ int mInBigChallenge; // PSP name; while this or the next is set, func_0028D630 ignores music codes
     /* 0x5FD8 */ int mBigChallengeStarting; // PSP name
@@ -670,6 +673,7 @@ public:
     int func_0029F198(); // the speaker bit for the announcer option
     int func_0029F378(cRider* rider);
     cRider* GetFocusRider(int unknown); // PSP name
+    int func_00290FD0(int view); // unnamed: how far a trick is charged, for the air sounds
     int func_002A1028(int value); // ends the current speech stream if its monitor holds value
     void func_002A16B0(int identity);
     void func_002A1778(int identity);
