@@ -134,6 +134,7 @@ int func_003C7138(int handle); // starts a bank sound's release envelope (MIDI n
 
 // Memory (the heap the library loads sound banks into; names unknown)
 void func_003BC930();
+int func_003C6240(); // SNDMEMI_restore returns it
 void SNDSYS_vectortoreal(); // hooks the library up to realcore: abort message, system task and exit handler
 int SNDSYS_inited(void);     // nonzero once SNDSYSI_init has run
 void SNDSYS_service();      // runs the server clients
@@ -337,6 +338,21 @@ struct tUnknownSndTimerClient {
     /* 0x8 */ void (*func)(void* data);
     /* 0xC */ void* data;
 };
+// One allocation of the sound heap (PSP type and field names; the PSP's record also has a name).
+struct SNDMEMREC {
+    /* 0x0 */ unsigned int addr; // offset from pheap
+    /* 0x4 */ int size;
+};
+// The sound heap's header, at the start of the memory SNDMEMI_init is given (PSP type and field names).
+struct SNDMEMSTATE {
+    /* 0x00 */ char* pheap;
+    /* 0x04 */ struct SNDMEMREC* r;   // the last record; r[0], r[-1], ... in address order
+    /* 0x08 */ int heapsize;
+    /* 0x0C */ unsigned int endaddr;  // offset the records start at, so allocations end below it
+    /* 0x10 */ int lowmark;           // the least space left so far
+    /* 0x14 */ int nummallocs;        // minus the number of records
+};
+
 struct SNDGLOBALSTATE {
     /* 0x000 */ SNDSYSOPTS sso;     // PSP name; the options SNDSYS_setopts applied
     /* 0x0D4 */ SNDSYSSET prevset; // PSP name; a copy of sso.set, kept by SNDSYS_setopts
@@ -362,7 +378,9 @@ struct SNDGLOBALSTATE {
     /* 0x1EC */ int Unknown1EC; // SNDSTRM_destroy clears it with the last stream
     /* 0x1F0 */ struct CHANPUB* chan; // PSP name; indexed by key (iSNDpatchkey)
     /* 0x1F4 */ struct BANKLIST* banklist; // indexed by bank handle
-    /* 0x1F8 */ char Unknown1F8[0xE8];
+    /* 0x1F8 */ char Unknown1F8[0x3C];
+    /* 0x234 */ struct SNDMEMSTATE* mm; // PSP name; the sound heap
+    /* 0x238 */ char Unknown238[0xA8];
     /* 0x2E0 */ unsigned short srcchancfg3d[6][6]; // PSP name; speaker azimuths by channel count (SNDSYSI_init)
     /* 0x328 */ char Unknown328[0x8];
     /* 0x330 */ volatile unsigned int servertick;  // PSP name; counts SNDSYSI_timerservice calls
@@ -547,11 +565,12 @@ void SNDBANKI_userdatacallback(SNDIPATCHHEADER* patch, int event); // tells the 
 void SNDpitchbend(int handle, int bend); // sets a playing sound's pitch bend
 int SNDBANKI_alloc(void);
 void SNDPKTPLAYI_flushcallbackdata(void);
-int SNDMEMI_free(void* handle); // SNDPKTPLAY_stop calls it on each of a channel's buffers
+void SNDMEMI_free(void* handle); // SNDPKTPLAY_stop calls it on each of a channel's buffers
 void SNDPLATFORM_set3dpos(int channel); // SND3dpos calls it for each channel it moves
 void iSNDcalcvol(int channel); // SNDmastervol calls these two for each channel it updates
 void SNDPLATFORM_setvol(int channel);
 void SNDMEMI_init(void* heap, int size);
+void SNDMEMI_constrain(unsigned int* addr, int* size); // cuts a gap off at the end of the heap
 void* SNDMEMI_allocz(int size); // allocates from the sound heap
 void SNDI_randomseed(unsigned int seed);
 void SNDI_mutexalloc(void);
@@ -562,6 +581,7 @@ void iSNDserve(void);
 void SNDSYSI_100hzserver(void);
 void SNDSYSI_timerservice(int hz);
 void SNDSYSI_variabletimerservice(void);
+int SNDMEMI_restore(void);
 void SNDI_precalcaztospkrvol(void);
 void SNDVOICEI_free(int voice); // SNDPLATFORM_stop calls it for each voice it stops
 
