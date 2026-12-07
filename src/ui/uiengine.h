@@ -24,6 +24,7 @@ struct tUnknownUIFontTableEntry {
 
 // The UI's fonts. Only the font table is declared; each entry is 0xC bytes (hash, file name, font).
 struct cUIFontEntry {
+    cUIFontEntry() : mHashID(0), mpFileName(0), mpFont(0) {}
     cFont* getFont() { return mpFont; }
     unsigned int getHashName() const { return mHashID; }
     const char* getFileName() const { return mpFileName; }
@@ -38,6 +39,7 @@ struct cUIFontEntry {
 
 class cUIFontInterface {
 public:
+    cUIFontInterface() : mpFontTableHeader(0), mFontCount(0), mpEngine(0), mpFontPath(0), mpFontExt(0) {}
     ~cUIFontInterface() { purgeFonts(); }
     void setData(tUIFontTableHeader* header); // PSP name
     cFont* getFont(unsigned char index) { return mFontEntry[index].getFont(); }
@@ -50,6 +52,9 @@ public:
     /* 0x00 */ tUIFontTableHeader* mpFontTableHeader;
     /* 0x04 */ cUIFontEntry mFontEntry[4];
     /* 0x34 */ char mFontCount;
+    /* 0x38 */ cUIEngine* mpEngine;
+    /* 0x3C */ char* mpFontPath;
+    /* 0x40 */ char* mpFontExt;
 };
 
 // Localised string lookup used by the UI. Size 0x8, vtable pointer at 0x4. The virtual order is from the

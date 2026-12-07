@@ -3,6 +3,13 @@
 #include "main/ssxapp.h"
 #include "main/game.h"
 #include "main/gamemodeman.h"
+#include "bx/hashname.h"
+#include "sound/audiointerface.h"
+#include "be/beintnewrace.h"
+#include "ai/rideranim.h"
+#include "animation/animdatabase.h"
+#include "animation/gameanimmap.h"
+#include "input/input.h"
 #include "bx/memman.h"
 #include "fe/fereal.h"
 #include "fe/debugfe.h"
@@ -51,16 +58,16 @@ INCLUDE_ASM("main/ssxapp", __7cSSXApp);
 #ifdef SKIP_ASM
 cSSXApp::cSSXApp()
 {
-    UnknownD4 = 0;
-    UnknownD8 = 0;
-    UnknownDC = 0;
-    UnknownE0 = 0;
-    UnknownE4 = 0;
-    UnknownE8 = 0;
+    mAudioBigFile = 0;
+    mMusicBigFile = 0;
+    mMusic2BigFile = 0;
+    mSpeechBigFile = 0;
+    mScriptDataBigFile = 0;
+    mModelBigFile = 0;
     for (int i = 0; i < 11; i++) {
-        UnknownEC[i] = 0;
+        mTextureBigFile[i] = 0;
     }
-    Unknown118 = 0;
+    mRewardsBigFile = 0;
     Unknown74 = 0;
     Unknown68 = 0;
     Unknown6C = 0;
@@ -242,33 +249,33 @@ void cSSXApp::purge()
     cGraphicsMan::TheGraphicsMan->Purge();
     delete cGraphicsMan::TheGraphicsMan;
     cGraphicsMan::TheGraphicsMan = 0;
-    if (UnknownE4) {
-        FILESYS_delbigsync(UnknownE4, 100);
+    if (mScriptDataBigFile) {
+        FILESYS_delbigsync(mScriptDataBigFile, 100);
     }
-    if (UnknownE8) {
-        FILESYS_delbigsync(UnknownE8, 100);
+    if (mModelBigFile) {
+        FILESYS_delbigsync(mModelBigFile, 100);
     }
     for (int i = 0; i < 11; i++) {
-        if (UnknownEC[i]) {
-            FILESYS_delbigsync(UnknownEC[i], 100);
+        if (mTextureBigFile[i]) {
+            FILESYS_delbigsync(mTextureBigFile[i], 100);
         }
     }
-    if (Unknown118) {
-        FILESYS_delbigsync(Unknown118, 100);
+    if (mRewardsBigFile) {
+        FILESYS_delbigsync(mRewardsBigFile, 100);
     }
     WORLDTRIGGERMANAGER_DeInit();
     SSXAUDIO_DeInit();
-    if (UnknownD4) {
-        FILESYS_delbigsync(UnknownD4, 100);
+    if (mAudioBigFile) {
+        FILESYS_delbigsync(mAudioBigFile, 100);
     }
-    if (UnknownD8) {
-        FILESYS_delbigsync(UnknownD8, 100);
+    if (mMusicBigFile) {
+        FILESYS_delbigsync(mMusicBigFile, 100);
     }
-    if (UnknownDC) {
-        FILESYS_delbigsync(UnknownDC, 100);
+    if (mMusic2BigFile) {
+        FILESYS_delbigsync(mMusic2BigFile, 100);
     }
-    if (UnknownE0) {
-        FILESYS_delbigsync(UnknownE0, 100);
+    if (mSpeechBigFile) {
+        FILESYS_delbigsync(mSpeechBigFile, 100);
     }
     if (BE) {
         BE->purgeBE();
@@ -308,6 +315,69 @@ void cSSXApp::startFELoad()
 #endif
 
 INCLUDE_ASM("main/ssxapp", initload__7cSSXApp);
+#ifdef SKIP_ASM
+// Adds the big files, then builds the script engine, inputs, fonts, locale, animation tables and audio.
+void cSSXApp::initload()
+{
+    initOnline();
+    if (BXFILE_exists("data/audio/music.big")) {
+        FILESYS_addbigsync("data/audio/music.big", 0, 100, &mMusicBigFile);
+    }
+    if (BXFILE_exists("data/audio/music2.big")) {
+        FILESYS_addbigsync("data/audio/music2.big", 0, 100, &mMusic2BigFile);
+    }
+    if (BXFILE_exists("data/audio/audio.big")) {
+        FILESYS_addbigsync("data/audio/audio.big", 0, 100, &mAudioBigFile);
+    }
+    if (BXFILE_exists("data/audio/speech.big")) {
+        FILESYS_addbigsync("data/audio/speech.big", 0, 100, &mSpeechBigFile);
+    }
+    func_00256188();
+    FILESYS_addbigsync("data/scripts/scdat.big", 0, 100, &mScriptDataBigFile);
+    FILESYS_addbigsync(D_004A29C8, 0, 100, &mModelBigFile);
+    for (int i = 0; i < 11; i++) {
+        FILESYS_addbigsync(D_00442100[i], 0, 100, &mTextureBigFile[i]);
+    }
+    FILESYS_addbigsync(D_004A29CC, 0, 100, &mRewardsBigFile);
+
+    ScriptEngine = new ("ScriptEngine", 0, 0) cSSXScriptEngine;
+    ScriptEngine->InitOnce();
+
+    InputMaps[0] = loadInputMap("data/config/input.map");
+    InputMaps[1] = loadInputMap("data/config/input2.map");
+    for (int pad = 0; pad < 2; pad++) {
+        Inputs[pad] = new ("Input", 0, 0) cInput(InputPads[pad], static_cast<cInputMap*>(InputMaps[0]));
+    }
+
+    FontInterface = new ("cUIFontInterface", 0, 0) cUIFontInterface;
+    FontInterface->addFontEntry(0, "data/fonts/fefont.sfn", GetHashValue32("fefont"));
+    FontInterface->addFontEntry(1, "data/fonts/hudfont.sfn", GetHashValue32("hudfont"));
+    FontInterface->loadFonts();
+
+    BE = cBE::getBE();
+    activateBEOptions();
+    initLocale();
+    cRiderAnimBase::initAIAnimEventMap();
+    GameAnimMap = new ("GameAnimMap", 0, 0) cGameAnimMap;
+    GameAnimMap->initMap();
+    AnimDataBase = new ("AnimDataBase", 0, 0) cAnimDataBase;
+
+    cBEOptionInterface* option = static_cast<cBEOptionInterface*>(cBE::getBE()->getInterface(kInt_Option));
+    SSXAUDIO_Init(cAudioInterface::bxAudio()->BEAudioModeToAudioMode(cBEOptionInterface::mOption.iSoundMode));
+    func_0031A6B8();
+    cAudioInterface::bxAudio()->func_00287410(option->getOptions().iRadioBigVolume);
+    cAudioInterface::bxAudio()->SetSFXVolume(option->getOptions().iSFXVolume);
+    cAudioInterface::bxAudio()->func_00287520(option->getOptions().iCharVolume);
+    cAudioInterface::bxAudio()->func_00287558(option->getOptions().iUseDJSpeech);
+    cAudioInterface::bxAudio()->SetArcadeSFX(option->getOptions().iUseArcadeSFX);
+    WORLDTRIGGERMANAGER_Init();
+
+    if (strcmp(CommandLineTrack, "") != 0) {
+        cBENewRaceInterface* newRace = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
+        newRace->commandLineTrack = static_cast<const char*>(CommandLineTrack);
+    }
+}
+#endif
 
 INCLUDE_ASM("main/ssxapp", initLocale__7cSSXApp);
 #ifdef SKIP_ASM

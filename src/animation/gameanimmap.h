@@ -39,6 +39,7 @@ char* func_003150B8(char* buffer, ...);
 
 class cGameAnimMap {
 public:
+    cGameAnimMap();
     // Hashes the slot names, sorts the slots by hash and unmaps every slot.
     void initMap();
     tAnimID getMap(int id) const { return GameAnimMap[id]; }

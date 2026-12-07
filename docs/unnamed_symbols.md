@@ -914,3 +914,5 @@ No symbol table has names for these (config/symbol_addrs.txt, the PSP map and Ju
   keeping the handle in `Unknown5FCC`.
 - `cSSXAudio::func_002906B8`: lead, not applied. The PSP's SFX_Play2D calls `cBankSys::SFX_End()` where the
   PS2's calls this.
+- main/ssxapp: `D_004A29C8` and `D_004A29CC` (the model and rewards big file names) and `D_00442100` (the 11 character texture big file names) that cSSXApp::initload adds.
+- main/ssxapp: `func_00256188__Fv` (adds data from D_004803D0 as one more big file) and `func_0031A6B8__Fv`, both called by cSSXApp::initload.
