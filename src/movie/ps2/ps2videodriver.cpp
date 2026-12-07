@@ -5,6 +5,7 @@
 #include "movie/ps2/ps2videodriver.h"
 #include "render/graphicsman.h"
 #include "cfm_sav.h"
+#include "render/ps2graphicsman.h"
 
 
 INCLUDE_ASM("movie/ps2/ps2videodriver", func_00254350__Fi);
@@ -48,6 +49,58 @@ void SSX_VD_PS2_SINGLE_BUFFERD::func_00254400(float x, float y)
 #endif
 
 INCLUDE_ASM("movie/ps2/ps2videodriver", __25SSX_VD_PS2_SINGLE_BUFFERDPQ24RCMP7DECODERPQ24RCMP5FRAMEP12cGraphicsMan12eGMDrawLayer);
+#ifdef SKIP_ASM
+// Cuts the frame into textures (16 pixels wide, down the image in power-of-two heights) and centres the picture
+// on the screen.
+SSX_VD_PS2_SINGLE_BUFFERD::SSX_VD_PS2_SINGLE_BUFFERD(RCMP::DECODER* decoder, RCMP::FRAME* frame,
+                                                     cGraphicsMan* graphics, eGMDrawLayer layer)
+{
+    mDecoder = decoder;
+    mGraphicsMan = graphics;
+    Unknown10 = frame->m_Shp;
+    const char* data = reinterpret_cast<const char*>(INLINESHAPE_data(Unknown10));
+    int width = Unknown10->width;
+    int height = Unknown10->height;
+    Unknown20 = 0;
+    Unknown1C = width / 16;
+    int remaining = height;
+    int size;
+    while (remaining != (size = 1 << func_00254350(remaining))) {
+        Unknown24[Unknown20] = size;
+        remaining -= Unknown24[Unknown20++];
+    }
+    Unknown24[Unknown20++] = remaining;
+    mNumTextures = Unknown1C * Unknown20;
+    float imageHeight = height;
+    float imageWidth = width;
+    mTextures = static_cast<tUnknownVDTexture**>(D_00509430.Alloc(
+        "VD::VD_TEXTURE_POINTER", mNumTextures * sizeof(tUnknownVDTexture), 0, 0, D_00509430.Unknown8));
+    int index = 0;
+    for (int row = 0; row < Unknown1C; row++) {
+        int x = 0;
+        for (int col = 0; col < Unknown20; col++) {
+            tUnknownVDTexture*& entry = mTextures[index++];
+            tUnknownVDTexture* texture = static_cast<tUnknownVDTexture*>(
+                D_00509430.Alloc("", sizeof(tUnknownVDTexture), 0, 0, D_00509430.Unknown8));
+            texture->Unknown8 = Unknown24[col];
+            texture->Unknown4 = 16;
+            cPS2GraphicsMan* gm = static_cast<cPS2GraphicsMan*>(D_004A5B80);
+            texture->mTextureId = gm->AddTexture(data + ((x << 6) + height * (row << 6)), "VIDTEX", texture->Unknown4,
+                                                 texture->Unknown8, 0, 0, 0, 0, static_cast<eGMTexLockType>(0), false,
+                                                 -1);
+            gm->func_0037D090(texture->mTextureId, 0, 0, 0, 0);
+            entry = texture;
+            x += Unknown24[col];
+        }
+    }
+    mFrame = 0;
+    float screenWidth = mGraphicsMan->GetScreenWidth();
+    float screenHeight = mGraphicsMan->GetScreenHeight();
+    func_002543F0((screenWidth - imageWidth) * 0.5f, (screenHeight - imageHeight) * 0.5f, -0.0f);
+    func_00254400(1.0f, 1.0f);
+    Unknown3C = layer;
+}
+#endif
 
 INCLUDE_ASM("movie/ps2/ps2videodriver", _$_25SSX_VD_PS2_SINGLE_BUFFERD);
 #ifdef SKIP_ASM
