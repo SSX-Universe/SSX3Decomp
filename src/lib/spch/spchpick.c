@@ -538,6 +538,83 @@ void iSPCH_SaveChosenSentence(SentencePickInfo* q, int key, int w0, VoxSentence*
 #endif
 
 INCLUDE_ASM("lib/spch/spchpick", iSPCH_PlayChosen);
+#ifdef SKIP_ASM
+
+void iSPCH_RuleSet(EventSpec* key, void* table, int which, int* args);
+int iSPCH_GetRuleID(void* table, unsigned int index);
+
+/* iSPCH_ConstantRuleSet, inlined here: the out-of-line copy is at the end of the file. */
+static __inline__ void Unk_constantRuleSet(EventSpec* key, void* table, VoxSentence* rec, int first) {
+    int keyVal;
+    int n;
+    int i;
+
+    if (D_0044FF90[2] == 0) {
+        return;
+    }
+    iSPCH_GetDatID(key, &keyVal);
+    n = rec->b4 >> 2;
+    for (i = 0; i < n; i++) {
+        unsigned char* ids = (unsigned char*)rec + rec->hdr[i] * 4 + 0xC;
+        int j;
+
+        for (j = 0; j < 4; j++) {
+            UnkSpan span;
+            unsigned char c = ids[j];
+            int v;
+            int r;
+            long bits;
+
+            if (c == 0xFF) {
+                continue;
+            }
+            r = iSPCH_GetRuleID(table, c);
+            v = (unsigned short)STATE.entries[i + first].c;
+            if (iSPCH_GetSampleSizeData(D_004A4824[STATE.entries[i + first].a], v, &span)) {
+                bits = 1 << span.ids[j];
+                ((void (*)(EventSpec*, int, int, int))D_0044FF90[2])(key, r, (int)bits, keyVal);
+            }
+        }
+    }
+}
+
+static __inline__ int Unk_oneChosen(int a) {
+    int result = 0;
+
+    if (D_00450700[0] == a) {
+        result = D_00450700[1] > 0;
+    }
+    return result;
+}
+
+int iSPCH_PlayChosen(int a) {
+    int total = 0;
+
+    if (Unk_oneChosen(a)) {
+        int n = STATE.value;
+        int i;
+
+        for (i = 0; i < n; i++) {
+            EventSpec key = *(EventSpec*)STATE.records[i].data;
+
+            iSPCH_RuleSet(&key, (void*)STATE.records[i].w0, (unsigned char)STATE.records[i].b8, STATE.records[i].data);
+            Unk_constantRuleSet(&key, (void*)STATE.records[i].w0, (VoxSentence*)STATE.records[i].w4, total);
+            iSPCH_MakeSampleRequests((VoxSentence*)STATE.records[i].w4, &key, total);
+            total += ((VoxSentence*)STATE.records[i].w4)->b4 >> 2;
+            if (i == 0) {
+                if (key.id == D_00450660[a].id) {
+                    D_00450660[a].value++;
+                } else {
+                    *(EventSpec*)&D_00450660[a] = key;
+                    D_00450660[a].value = 1;
+                }
+            }
+        }
+    }
+    iSPCH_InitSentenceChoice();
+    return total;
+}
+#endif
 
 INCLUDE_ASM("lib/spch/spchpick", iSPCH_SentenceIsContextMatch);
 #ifdef SKIP_ASM

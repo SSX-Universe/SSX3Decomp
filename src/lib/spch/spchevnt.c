@@ -776,3 +776,14 @@ int iSPCH_EventInFollowGroup(unsigned short id, UnkIdList* list) {
 #endif
 
 INCLUDE_ASM("lib/spch/spchevnt", func_003D8598);
+#ifdef SKIP_ASM
+int func_003D8598(int a) {
+    int (*cb)(int) = (int (*)(int))D_0044FF9C[0];
+    int result = 1;
+
+    if (cb != 0) {
+        result = cb(a);
+    }
+    return result;
+}
+#endif
