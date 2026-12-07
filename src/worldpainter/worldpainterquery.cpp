@@ -12,131 +12,511 @@
 #include "worldpainter/worldpainterman.h"
 #include "worldpainter/worldpainterquery.h"
 
+// tWPInGameData's base getters. The PSP debug build's body is a bxFailAssert followed by `move v0, zero`:
+// an assert and a null-reference return. Retail has the assert compiled out, leaving only the return.
 INCLUDE_ASM("worldpainter/worldpainterquery", Type__13tWPInGameData);
+#ifdef SKIP_ASM
+const int& tWPInGameData::Type()
+{
+    return *(const int*)0;
+}
+#endif
 
 INCLUDE_ASM("worldpainter/worldpainterquery", Value__13tWPInGameData);
+#ifdef SKIP_ASM
+const int& tWPInGameData::Value()
+{
+    return *(const int*)0;
+}
+#endif
 
 INCLUDE_ASM("worldpainter/worldpainterquery", MixPreset__13tWPInGameData);
+#ifdef SKIP_ASM
+const int& tWPInGameData::MixPreset()
+{
+    return *(const int*)0;
+}
+#endif
 
 INCLUDE_ASM("worldpainter/worldpainterquery", BankID__13tWPInGameData);
+#ifdef SKIP_ASM
+const int& tWPInGameData::BankID()
+{
+    return *(const int*)0;
+}
+#endif
 
 INCLUDE_ASM("worldpainter/worldpainterquery", SpeechID__13tWPInGameData);
+#ifdef SKIP_ASM
+const int& tWPInGameData::SpeechID()
+{
+    return *(const int*)0;
+}
+#endif
 
 INCLUDE_ASM("worldpainter/worldpainterquery", DrawDistance__13tWPInGameData);
+#ifdef SKIP_ASM
+const float& tWPInGameData::DrawDistance()
+{
+    return *(const float*)0;
+}
+#endif
 
 INCLUDE_ASM("worldpainter/worldpainterquery", FogDensity__13tWPInGameData);
+#ifdef SKIP_ASM
+const float& tWPInGameData::FogDensity()
+{
+    return *(const float*)0;
+}
+#endif
 
 INCLUDE_ASM("worldpainter/worldpainterquery", FogNear__13tWPInGameData);
+#ifdef SKIP_ASM
+const float& tWPInGameData::FogNear()
+{
+    return *(const float*)0;
+}
+#endif
 
 INCLUDE_ASM("worldpainter/worldpainterquery", FogFar__13tWPInGameData);
+#ifdef SKIP_ASM
+const float& tWPInGameData::FogFar()
+{
+    return *(const float*)0;
+}
+#endif
 
 INCLUDE_ASM("worldpainter/worldpainterquery", FogColourR__13tWPInGameData);
+#ifdef SKIP_ASM
+const float& tWPInGameData::FogColourR()
+{
+    return *(const float*)0;
+}
+#endif
 
 INCLUDE_ASM("worldpainter/worldpainterquery", FogColourG__13tWPInGameData);
+#ifdef SKIP_ASM
+const float& tWPInGameData::FogColourG()
+{
+    return *(const float*)0;
+}
+#endif
 
 INCLUDE_ASM("worldpainter/worldpainterquery", FogColourB__13tWPInGameData);
+#ifdef SKIP_ASM
+const float& tWPInGameData::FogColourB()
+{
+    return *(const float*)0;
+}
+#endif
 
 INCLUDE_ASM("worldpainter/worldpainterquery", LightGlowCutoff__13tWPInGameData);
+#ifdef SKIP_ASM
+const float& tWPInGameData::LightGlowCutoff()
+{
+    return *(const float*)0;
+}
+#endif
 
 INCLUDE_ASM("worldpainter/worldpainterquery", LightGlowCutoffScale__13tWPInGameData);
+#ifdef SKIP_ASM
+const float& tWPInGameData::LightGlowCutoffScale()
+{
+    return *(const float*)0;
+}
+#endif
 
 INCLUDE_ASM("worldpainter/worldpainterquery", LightGlowCopyIntensity__13tWPInGameData);
+#ifdef SKIP_ASM
+const float& tWPInGameData::LightGlowCopyIntensity()
+{
+    return *(const float*)0;
+}
+#endif
 
 INCLUDE_ASM("worldpainter/worldpainterquery", LightGlowSourceIntensity__13tWPInGameData);
+#ifdef SKIP_ASM
+const float& tWPInGameData::LightGlowSourceIntensity()
+{
+    return *(const float*)0;
+}
+#endif
 
 INCLUDE_ASM("worldpainter/worldpainterquery", LightGlowFrameIntensity__13tWPInGameData);
+#ifdef SKIP_ASM
+const float& tWPInGameData::LightGlowFrameIntensity()
+{
+    return *(const float*)0;
+}
+#endif
 
 INCLUDE_ASM("worldpainter/worldpainterquery", LightGlowBlend2__13tWPInGameData);
+#ifdef SKIP_ASM
+const float& tWPInGameData::LightGlowBlend2()
+{
+    return *(const float*)0;
+}
+#endif
 
 INCLUDE_ASM("worldpainter/worldpainterquery", LightGlowBlend3__13tWPInGameData);
+#ifdef SKIP_ASM
+const float& tWPInGameData::LightGlowBlend3()
+{
+    return *(const float*)0;
+}
+#endif
 
 INCLUDE_ASM("worldpainter/worldpainterquery", ScreenTintScaleR__13tWPInGameData);
+#ifdef SKIP_ASM
+const float& tWPInGameData::ScreenTintScaleR()
+{
+    return *(const float*)0;
+}
+#endif
 
 INCLUDE_ASM("worldpainter/worldpainterquery", ScreenTintScaleG__13tWPInGameData);
+#ifdef SKIP_ASM
+const float& tWPInGameData::ScreenTintScaleG()
+{
+    return *(const float*)0;
+}
+#endif
 
 INCLUDE_ASM("worldpainter/worldpainterquery", ScreenTintScaleB__13tWPInGameData);
+#ifdef SKIP_ASM
+const float& tWPInGameData::ScreenTintScaleB()
+{
+    return *(const float*)0;
+}
+#endif
 
 INCLUDE_ASM("worldpainter/worldpainterquery", ScreenTintOffsetR__13tWPInGameData);
+#ifdef SKIP_ASM
+const float& tWPInGameData::ScreenTintOffsetR()
+{
+    return *(const float*)0;
+}
+#endif
 
 INCLUDE_ASM("worldpainter/worldpainterquery", ScreenTintOffsetG__13tWPInGameData);
+#ifdef SKIP_ASM
+const float& tWPInGameData::ScreenTintOffsetG()
+{
+    return *(const float*)0;
+}
+#endif
 
 INCLUDE_ASM("worldpainter/worldpainterquery", ScreenTintOffsetB__13tWPInGameData);
+#ifdef SKIP_ASM
+const float& tWPInGameData::ScreenTintOffsetB()
+{
+    return *(const float*)0;
+}
+#endif
 
 INCLUDE_ASM("worldpainter/worldpainterquery", SkyBoxRotation__13tWPInGameData);
+#ifdef SKIP_ASM
+const float& tWPInGameData::SkyBoxRotation()
+{
+    return *(const float*)0;
+}
+#endif
 
 INCLUDE_ASM("worldpainter/worldpainterquery", SunPitchOffset__13tWPInGameData);
+#ifdef SKIP_ASM
+const float& tWPInGameData::SunPitchOffset()
+{
+    return *(const float*)0;
+}
+#endif
 
 INCLUDE_ASM("worldpainter/worldpainterquery", SunYawOffset__13tWPInGameData);
+#ifdef SKIP_ASM
+const float& tWPInGameData::SunYawOffset()
+{
+    return *(const float*)0;
+}
+#endif
 
 INCLUDE_ASM("worldpainter/worldpainterquery", SunColorR__13tWPInGameData);
+#ifdef SKIP_ASM
+const float& tWPInGameData::SunColorR()
+{
+    return *(const float*)0;
+}
+#endif
 
 INCLUDE_ASM("worldpainter/worldpainterquery", SunColorG__13tWPInGameData);
+#ifdef SKIP_ASM
+const float& tWPInGameData::SunColorG()
+{
+    return *(const float*)0;
+}
+#endif
 
 INCLUDE_ASM("worldpainter/worldpainterquery", SunColorB__13tWPInGameData);
+#ifdef SKIP_ASM
+const float& tWPInGameData::SunColorB()
+{
+    return *(const float*)0;
+}
+#endif
 
 INCLUDE_ASM("worldpainter/worldpainterquery", SunIntensity__13tWPInGameData);
+#ifdef SKIP_ASM
+const float& tWPInGameData::SunIntensity()
+{
+    return *(const float*)0;
+}
+#endif
 
 INCLUDE_ASM("worldpainter/worldpainterquery", SunType__13tWPInGameData);
+#ifdef SKIP_ASM
+const int& tWPInGameData::SunType()
+{
+    return *(const int*)0;
+}
+#endif
 
 INCLUDE_ASM("worldpainter/worldpainterquery", LensIntensity__13tWPInGameData);
+#ifdef SKIP_ASM
+const float& tWPInGameData::LensIntensity()
+{
+    return *(const float*)0;
+}
+#endif
 
 INCLUDE_ASM("worldpainter/worldpainterquery", SunRadius__13tWPInGameData);
+#ifdef SKIP_ASM
+const float& tWPInGameData::SunRadius()
+{
+    return *(const float*)0;
+}
+#endif
 
 INCLUDE_ASM("worldpainter/worldpainterquery", SnowSparkleDensity__13tWPInGameData);
+#ifdef SKIP_ASM
+const float& tWPInGameData::SnowSparkleDensity()
+{
+    return *(const float*)0;
+}
+#endif
 
 INCLUDE_ASM("worldpainter/worldpainterquery", LightIrradianceName__13tWPInGameData);
+#ifdef SKIP_ASM
+const tWPNameField& tWPInGameData::LightIrradianceName()
+{
+    return *(const tWPNameField*)0;
+}
+#endif
 
 INCLUDE_ASM("worldpainter/worldpainterquery", ShadowIrradianceName__13tWPInGameData);
+#ifdef SKIP_ASM
+const tWPNameField& tWPInGameData::ShadowIrradianceName()
+{
+    return *(const tWPNameField*)0;
+}
+#endif
 
 INCLUDE_ASM("worldpainter/worldpainterquery", TunnelIrradianceName__13tWPInGameData);
+#ifdef SKIP_ASM
+const tWPNameField& tWPInGameData::TunnelIrradianceName()
+{
+    return *(const tWPNameField*)0;
+}
+#endif
 
 INCLUDE_ASM("worldpainter/worldpainterquery", ObjectIrradianceName__13tWPInGameData);
+#ifdef SKIP_ASM
+const tWPNameField& tWPInGameData::ObjectIrradianceName()
+{
+    return *(const tWPNameField*)0;
+}
+#endif
 
 INCLUDE_ASM("worldpainter/worldpainterquery", AmbientLightIntensityOffset__13tWPInGameData);
+#ifdef SKIP_ASM
+const float& tWPInGameData::AmbientLightIntensityOffset()
+{
+    return *(const float*)0;
+}
+#endif
 
 INCLUDE_ASM("worldpainter/worldpainterquery", RimLightIntensityOffset__13tWPInGameData);
+#ifdef SKIP_ASM
+const float& tWPInGameData::RimLightIntensityOffset()
+{
+    return *(const float*)0;
+}
+#endif
 
 INCLUDE_ASM("worldpainter/worldpainterquery", SnowIntensity__13tWPInGameData);
+#ifdef SKIP_ASM
+const float& tWPInGameData::SnowIntensity()
+{
+    return *(const float*)0;
+}
+#endif
 
 INCLUDE_ASM("worldpainter/worldpainterquery", FlakeSize__13tWPInGameData);
+#ifdef SKIP_ASM
+const float& tWPInGameData::FlakeSize()
+{
+    return *(const float*)0;
+}
+#endif
 
 INCLUDE_ASM("worldpainter/worldpainterquery", WindIntensity__13tWPInGameData);
+#ifdef SKIP_ASM
+const float& tWPInGameData::WindIntensity()
+{
+    return *(const float*)0;
+}
+#endif
 
 INCLUDE_ASM("worldpainter/worldpainterquery", WindRotation__13tWPInGameData);
+#ifdef SKIP_ASM
+const float& tWPInGameData::WindRotation()
+{
+    return *(const float*)0;
+}
+#endif
 
 INCLUDE_ASM("worldpainter/worldpainterquery", PlayerWindIntensity__13tWPInGameData);
+#ifdef SKIP_ASM
+const float& tWPInGameData::PlayerWindIntensity()
+{
+    return *(const float*)0;
+}
+#endif
 
 INCLUDE_ASM("worldpainter/worldpainterquery", Temperature__13tWPInGameData);
+#ifdef SKIP_ASM
+const float& tWPInGameData::Temperature()
+{
+    return *(const float*)0;
+}
+#endif
 
 INCLUDE_ASM("worldpainter/worldpainterquery", SnowFlurries__13tWPInGameData);
+#ifdef SKIP_ASM
+const float& tWPInGameData::SnowFlurries()
+{
+    return *(const float*)0;
+}
+#endif
 
 INCLUDE_ASM("worldpainter/worldpainterquery", SnowGravityMultiplier__13tWPInGameData);
+#ifdef SKIP_ASM
+const float& tWPInGameData::SnowGravityMultiplier()
+{
+    return *(const float*)0;
+}
+#endif
 
 INCLUDE_ASM("worldpainter/worldpainterquery", SnowFluffItensity__13tWPInGameData);
+#ifdef SKIP_ASM
+const float& tWPInGameData::SnowFluffItensity()
+{
+    return *(const float*)0;
+}
+#endif
 
 INCLUDE_ASM("worldpainter/worldpainterquery", SnowFluffWindIntensity__13tWPInGameData);
+#ifdef SKIP_ASM
+const float& tWPInGameData::SnowFluffWindIntensity()
+{
+    return *(const float*)0;
+}
+#endif
 
 INCLUDE_ASM("worldpainter/worldpainterquery", LightningChance__13tWPInGameData);
+#ifdef SKIP_ASM
+const float& tWPInGameData::LightningChance()
+{
+    return *(const float*)0;
+}
+#endif
 
 INCLUDE_ASM("worldpainter/worldpainterquery", SnowFlakeColourA__13tWPInGameData);
+#ifdef SKIP_ASM
+const float& tWPInGameData::SnowFlakeColourA()
+{
+    return *(const float*)0;
+}
+#endif
 
 INCLUDE_ASM("worldpainter/worldpainterquery", SnowFlakeColourR__13tWPInGameData);
+#ifdef SKIP_ASM
+const float& tWPInGameData::SnowFlakeColourR()
+{
+    return *(const float*)0;
+}
+#endif
 
 INCLUDE_ASM("worldpainter/worldpainterquery", SnowFlakeColourG__13tWPInGameData);
+#ifdef SKIP_ASM
+const float& tWPInGameData::SnowFlakeColourG()
+{
+    return *(const float*)0;
+}
+#endif
 
 INCLUDE_ASM("worldpainter/worldpainterquery", SnowFlakeColourB__13tWPInGameData);
+#ifdef SKIP_ASM
+const float& tWPInGameData::SnowFlakeColourB()
+{
+    return *(const float*)0;
+}
+#endif
 
 INCLUDE_ASM("worldpainter/worldpainterquery", SnowFluffColourA__13tWPInGameData);
+#ifdef SKIP_ASM
+const float& tWPInGameData::SnowFluffColourA()
+{
+    return *(const float*)0;
+}
+#endif
 
 INCLUDE_ASM("worldpainter/worldpainterquery", SnowFluffColourR__13tWPInGameData);
+#ifdef SKIP_ASM
+const float& tWPInGameData::SnowFluffColourR()
+{
+    return *(const float*)0;
+}
+#endif
 
 INCLUDE_ASM("worldpainter/worldpainterquery", SnowFluffColourG__13tWPInGameData);
+#ifdef SKIP_ASM
+const float& tWPInGameData::SnowFluffColourG()
+{
+    return *(const float*)0;
+}
+#endif
 
 INCLUDE_ASM("worldpainter/worldpainterquery", SnowFluffColourB__13tWPInGameData);
+#ifdef SKIP_ASM
+const float& tWPInGameData::SnowFluffColourB()
+{
+    return *(const float*)0;
+}
+#endif
 
 INCLUDE_ASM("worldpainter/worldpainterquery", Level__13tWPInGameData);
+#ifdef SKIP_ASM
+const int& tWPInGameData::Level()
+{
+    return *(const int*)0;
+}
+#endif
 
 INCLUDE_ASM("worldpainter/worldpainterquery", PointRate__13tWPInGameData);
+#ifdef SKIP_ASM
+const float& tWPInGameData::PointRate()
+{
+    return *(const float*)0;
+}
+#endif
 
 INCLUDE_ASM("worldpainter/worldpainterquery", __26tWPInGameData_MusicTrigger);
 #ifdef SKIP_ASM
