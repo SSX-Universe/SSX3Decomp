@@ -4030,7 +4030,7 @@ segments:
       - [0x2b99e0, cpp, snd/cmn/sstop]
       - [0x2b9a38, cpp, snd/cmn/sstopall]
       - [0x2b9ab8, cpp, snd/cmn/sover]
-      - [0x2b9ad8, c, snd/cmn/stimerem]
+      - [0x2b9ad8, cpp, snd/cmn/stimerem]
       - [0x2b9c00, cpp, snd/cmn/s3dlow]
       - [0x2b9cc8, c, _UnknownLib/func_003B8CC8]  # needs to be sorted
       - [0x2b9d30, c, _UnknownLib/func_003B8D30]  # needs to be sorted

@@ -55,7 +55,7 @@ struct SNDSYSSET {
 struct SNDSYSVEC {
     /* 0x00 */ void* aramalloc;
     /* 0x04 */ void* aramfree;
-    /* 0x08 */ void* abortmsg;
+    /* 0x08 */ void (*abortmsg)(char* msg);
     /* 0x0C */ void* profileenter;
     /* 0x10 */ void* profileleave;
 };

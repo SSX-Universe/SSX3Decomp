@@ -3,16 +3,6 @@
 #include "stream.h"
 #include <string.h>
 
-// What a user data client is given (PSP type and field names). The game's copy is in sound/ssxaudio.h, which snd.h
-// can't share a definition with yet.
-struct SNDUSERDATACBINFO {
-    /* 0x00 */ int type;
-    /* 0x04 */ void* pdata;
-    /* 0x08 */ int size;
-    /* 0x0C */ int shandle;
-    /* 0x10 */ int sndstrmrequest;
-};
-
 INCLUDE_ASM("snd/cmn/sst", SNDSTRMI_startstream);
 #ifdef SKIP_ASM
 void SNDSTRMI_startstream(tUnknownSndStream* stream)
