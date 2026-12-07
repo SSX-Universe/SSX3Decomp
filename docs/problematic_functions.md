@@ -464,7 +464,6 @@ stride local, a cached loop bound, and the order of the statements before the lo
   local, const local, reference or the global at each use; a temporary matrix. A matrix local before the call
   is much worse (82% or less).
 
-## cDeadFadeNode::render (object/instancenode, 0x00350CB8) - 85.59%
 ## cPathSys::getNearAIPaths (path/pathsys, 0x0026AFB8) - 95.90%
 
 - **Differs:** only the setup of numWanted. Retail loads NumAIPaths into v0, compares it with maxPaths, copies it
@@ -483,6 +482,13 @@ components must be assigned member by member.
 Tried: constructed box locals, the vectors inline in the call, a tBoundBox local, the manager as a reference,
 const pointer, early local or the global at each use, and a local for the clip result.
 const pointer, early local or the global at each use, a local for the clip result, the offset as a named local.
+## cConveyorNode::render (object/conveyornode, render__13cConveyorNode) - 89.0%
+
+Same behaviour. The cDeadFadeNode::render pattern again: retail loads the graphics manager's vtable pointer (s1) and
+ClipBoundBox's adjusted this (s0) before it stores the box and calls GetNetMatrix; ours does the vtable lookup after
+GetNetMatrix, which also renumbers the saved registers. The box as one `t4Vector box[2]` (as cDeadFadeNode); two
+separate locals gave 85.81%.
+
 ## cFlagSet::render (object/flagnode, render__8cFlagSet) - 94.52%
 
 Same behaviour. The cDeadFadeNode::render pattern again: retail loads the graphics manager's vtable pointer (s1) and
