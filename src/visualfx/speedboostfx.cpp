@@ -100,7 +100,9 @@ void cSpeedBoostFX::update()
     }
 
     if (cPowerUpFXToggles::m_EnableSpeedBoostStreamers) {
-        t4Vector side = Transform.getXAxis();
+        // A reference bound to the returned copy: retail keeps its address in a register for the two dot
+        // products below.
+        const t4Vector& side = Transform.getXAxis();
         if (on) {
             int prev = mStreamBufHead++;
             mStreamBufHead %= 20;
@@ -117,10 +119,15 @@ void cSpeedBoostFX::update()
             mStreamBufLen = rateslide(mStreamBufLen, 0, 1);
         }
         if (mStreamBufLen > 0) {
-            t4Vector hip = AnimModel->SkelMatrices[HipSkelIndex].getOffset();
-            t4Vector lHand = AnimModel->SkelMatrices[LHandSkelIndex].getOffset();
-            t4Vector rHand = AnimModel->SkelMatrices[RHandSkelIndex].getOffset();
-            if (rHand * side > lHand * side) {
+            // One reference per bone matrix, as in cTrickBoostFX::update (retail recomputes each address with
+            // the buffer as the first addu operand).
+            const t4Matrix& hipMatrix = AnimModel->SkelMatrices[HipSkelIndex];
+            t4Vector hip = hipMatrix.getOffset();
+            const t4Matrix& lHandMatrix = AnimModel->SkelMatrices[LHandSkelIndex];
+            t4Vector lHand = lHandMatrix.getOffset();
+            const t4Matrix& rHandMatrix = AnimModel->SkelMatrices[RHandSkelIndex];
+            t4Vector rHand = rHandMatrix.getOffset();
+            if (lHand * side < rHand * side) {
                 mStreamBuf[mStreamBufHead].l = lHand - hip * 0.7f;
                 mStreamBuf[mStreamBufHead].r = rHand - hip * 0.7f;
             } else {
