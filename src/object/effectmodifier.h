@@ -149,6 +149,7 @@ public:
     cHaloModifier(cBxReplayFrame* data);
     ~cHaloModifier();
     virtual int getType();
+    virtual void update();
 
     static int HaloCount;
 };
