@@ -529,9 +529,9 @@ void cPS2GraphicsMan::SetShadowCharMatrices(const t4Matrix& matrix, const t4Vect
     *reinterpret_cast<t4Vector*>(p + 14) = v2;
     p += 16;
     VifPtr = reinterpret_cast<unsigned long*>(reinterpret_cast<unsigned int>(p) & 0x0FFFFFFF);
-    m_currentDrawState->Unknown0[0] = (m_currentDrawState->Unknown0[0] & ~0x3C0) | 0x1C0;
-    m_currentDrawState->UnknownC =
-        (m_currentDrawState->UnknownC & 0xC0000000) | (reinterpret_cast<unsigned int>(start) & 0x3FFFFFFF);
+    m_pCurrentDrawState->Unknown0[0] = (m_pCurrentDrawState->Unknown0[0] & ~0x3C0) | 0x1C0;
+    m_pCurrentDrawState->UnknownC =
+        (m_pCurrentDrawState->UnknownC & 0xC0000000) | (reinterpret_cast<unsigned int>(start) & 0x3FFFFFFF);
 }
 #endif
 
@@ -1840,7 +1840,7 @@ void cPS2GridMesh::Render(const t4Matrix* instanceMatrix, int texture, t4Matrix*
     unsigned long* end = reinterpret_cast<unsigned long*>(D_004A4474->func_0038F668(reinterpret_cast<char*>(packet), 4));
     cPS2DeferManager* deferMan = m_pGfxMan->mpDeferMan;
     unsigned long* current = m_pGfxMan->VifPtr;
-    sDrawState* state = m_pGfxMan->m_currentDrawState;
+    sDrawState* state = m_pGfxMan->m_pCurrentDrawState;
     if (deferMan->mNumSubmitDMA < 0xA28) {
         state->Unknown8 = (state->Unknown8 & ~0x1F) | (deferMan->mActivePortIndex & 0x1F);
         int unknown = deferMan->Unknown69CC0;

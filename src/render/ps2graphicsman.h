@@ -102,13 +102,9 @@ public:
         /* 0x200 */ t4Vector Unknown200; // cPS2GraphicsMan::Unknown58E0
         /* 0x210 */ t4Vector Unknown210; // cPS2GraphicsMan::Unknown58F0
         /* 0x220 */ tUnknownScissor Scissor;
-        /* 0x228 */ int ScissorIndex; // the defer manager's Unknown69CC4
+        /* 0x228 */ int ScissorIndex; // the defer manager's mActivePortIndex
     };
 
-    // Unnamed (see docs/unnamed_symbols.md): sets two texture settings and empties the extra texture list.
-    void func_00369890(int unknown1, int unknown2);
-    // Unnamed: copies count texture references into that list.
-    void func_00369690(int count, const struct tTextureRef* refs);
     cPS2GraphicsMan(); // cGraphicsMan::construct allocates it (0x75E0 bytes, tag "PS2GraphicsMan")
     void PageFlip(bool flag);
     int GS_ID();
@@ -187,7 +183,7 @@ public:
     void AddDMAToWorld(unsigned long* start, unsigned long* end, bool flag)
     {
         cPS2DeferManager* deferMan = mpDeferMan;
-        sDrawState* drawState = m_currentDrawState;
+        sDrawState* drawState = m_pCurrentDrawState;
         if (deferMan->mNumSubmitDMA < 0xA28) {
             drawState->Unknown8 = (drawState->Unknown8 & ~0x1F) | (deferMan->mActivePortIndex & 0x1F);
             int unknown = deferMan->Unknown69CC0;

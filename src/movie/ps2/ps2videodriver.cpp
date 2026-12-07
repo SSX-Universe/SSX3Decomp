@@ -141,7 +141,7 @@ void SSX_VD_PS2_SINGLE_BUFFERD::func_002548D0()
     float screenHeight = mGraphicsMan->GetScreenHeight();
     mGraphicsMan->SetViewportOrthographic(0.0f, 0.0f, screenWidth, screenHeight, 0.0f, 1.0f, false, false);
     mGraphicsMan->SetView(t4Matrix::Identity);
-    mGraphicsMan->m_currentDrawState->setDrawLayer(Unknown3C);
+    mGraphicsMan->m_pCurrentDrawState->setDrawLayer(Unknown3C);
 
     tUnknownMenuVertex vertices[4];
     for (int i = 0; i < 4; i++) {

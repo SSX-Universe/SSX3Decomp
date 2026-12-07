@@ -198,7 +198,7 @@ void cPS2BezierMan::DrawPatches()
     unsigned long*& packet = graphics->VifPtr;
     Unknown5364 = 0;
     graphics->SetTextureClamp(0);
-    graphics->m_currentDrawState->Unknown0[0] |= 0x30;
+    graphics->m_pCurrentDrawState->Unknown0[0] |= 0x30;
     cPS2DeferManager* deferMan = graphics->mpDeferMan;
     if (graphics->Unknown6B90 == 0) {
         graphics->func_0037D968();
@@ -243,7 +243,7 @@ void cPS2BezierMan::DrawPatches()
     graphics->SetAlphaSort(0, 0);
     graphics->SetPixelTest(1, 0, 0x14);
     graphics->SetBlendMode(1);
-    graphics->m_currentDrawState->Unknown0[1] = (graphics->m_currentDrawState->Unknown0[1] & ~0xF80) | 0x400;
+    graphics->m_pCurrentDrawState->Unknown0[1] = (graphics->m_pCurrentDrawState->Unknown0[1] & ~0xF80) | 0x400;
     mCache.func_00374A88(Unknown458, Unknown45C, 0, viewIndex);
     mCache.func_00374A88(Unknown3C9C, Unknown3CA0, 1, viewIndex);
     mCache.func_00374A88(Unknown4A60, Unknown4A64, 2, viewIndex);
@@ -251,11 +251,11 @@ void cPS2BezierMan::DrawPatches()
     if (viewIndex == 0) {
         mCache.func_00374B38();
     }
-    graphics->m_currentDrawState->Unknown0[0] = (graphics->m_currentDrawState->Unknown0[0] & ~0x3C0) | 0x40;
-    graphics->m_currentDrawState->UnknownC &= 0xC0000000;
-    graphics->m_currentDrawState->Unknown8 =
-        (graphics->m_currentDrawState->Unknown8 & ~0x1F) | (deferMan->mActivePortIndex & 0x1F);
-    sDrawState* state = graphics->m_currentDrawState;
+    graphics->m_pCurrentDrawState->Unknown0[0] = (graphics->m_pCurrentDrawState->Unknown0[0] & ~0x3C0) | 0x40;
+    graphics->m_pCurrentDrawState->UnknownC &= 0xC0000000;
+    graphics->m_pCurrentDrawState->Unknown8 =
+        (graphics->m_pCurrentDrawState->Unknown8 & ~0x1F) | (deferMan->mActivePortIndex & 0x1F);
+    sDrawState* state = graphics->m_pCurrentDrawState;
     const cDrawStateList* list = deferMan->func_00394ED0(
         state, DrawPatches_hash(state->Unknown0[0] ^ state->Unknown0[1] ^ state->Unknown8 ^ state->UnknownC));
 
@@ -293,8 +293,8 @@ void cPS2BezierMan::DrawPatches()
         }
         func_0038CA70(0, entry->Unknown0C, entry, packet);
     }
-    graphics->m_currentDrawState->Unknown0[0] = (graphics->m_currentDrawState->Unknown0[0] & ~0x3C0) | 0x80;
-    graphics->m_currentDrawState->UnknownC &= 0xC0000000;
+    graphics->m_pCurrentDrawState->Unknown0[0] = (graphics->m_pCurrentDrawState->Unknown0[0] & ~0x3C0) | 0x80;
+    graphics->m_pCurrentDrawState->UnknownC &= 0xC0000000;
     for (i = 0; i < Unknown4D84; i++) {
         tUnknownMixedPatchEntry* entry = &Unknown4D88[i];
         tPatchRecord* patch = entry->Patch;
@@ -312,7 +312,7 @@ void cPS2BezierMan::DrawPatches()
         graphics->SetTexture(Unknown5368[0].Textures[0], 0);
         graphics->SetTexture(Unknown5368[0].Textures[1], 1);
         graphics->SetTextureClamp(0);
-        graphics->m_currentDrawState->Unknown0[0] |= 0x30;
+        graphics->m_pCurrentDrawState->Unknown0[0] |= 0x30;
         tUnknownDeferEntry* deferEntry = DrawPatches_find(deferMan, list, key, DrawPatches_texHash(list, key), unknown);
         unsigned long* start = packet;
         unsigned long* p = reinterpret_cast<unsigned long*>(reinterpret_cast<unsigned int>(start) | 0x30000000);
@@ -351,8 +351,8 @@ void cPS2BezierMan::DrawPatches()
     graphics->PopDrawState();
     graphics->SetTexture(-1, 0);
     graphics->SetTexture(-1, 1);
-    graphics->m_currentDrawState->Unknown0[0] &= ~0x3C0;
-    graphics->m_currentDrawState->UnknownC &= 0xC0000000;
+    graphics->m_pCurrentDrawState->Unknown0[0] &= ~0x3C0;
+    graphics->m_pCurrentDrawState->UnknownC &= 0xC0000000;
     func_0038D968(packet);
 }
 #endif
@@ -556,7 +556,7 @@ void cPS2BezierMan::func_0038CA70(int level, int index, const tUnknownPatchEntry
         packet = end;
         bool flag = false;
         cPS2DeferManager* deferMan = graphics->mpDeferMan;
-        sDrawState* state = graphics->m_currentDrawState;
+        sDrawState* state = graphics->m_pCurrentDrawState;
         if (deferMan->mNumSubmitDMA < 0xA28) {
             state->Unknown8 = (state->Unknown8 & ~0x1F) | (deferMan->mActivePortIndex & 0x1F);
             int unknown = deferMan->Unknown69CC0;
@@ -648,7 +648,7 @@ void cPS2BezierMan::func_0038CE20(int index, const tUnknownPatchEntry* entry, co
     packet = end;
     bool flag = false;
     cPS2DeferManager* deferMan = graphics->mpDeferMan;
-    sDrawState* state = graphics->m_currentDrawState;
+    sDrawState* state = graphics->m_pCurrentDrawState;
     if (deferMan->mNumSubmitDMA < 0xA28) {
         state->Unknown8 = (state->Unknown8 & ~0x1F) | (deferMan->mActivePortIndex & 0x1F);
         int unknown = deferMan->Unknown69CC0;
@@ -697,17 +697,17 @@ void cPS2BezierMan::func_0038D168(const tUnknownBezierCacheEntry* cacheEntry, co
         normals = 0;
         break;
     }
-    graphics->m_currentDrawState->m_textureState.m_texid[0] = -1;
+    graphics->m_pCurrentDrawState->m_textureState.m_texid[0] = -1;
     int textureId = patch->m_sTextures[2];
     if (textureId < 0) {
         textureId = graphics->mSpecTexID;
     }
-    graphics->m_currentDrawState->m_textureState.m_texid[1] = textureId;
-    graphics->m_currentDrawState->Unknown0[0] |= 0x30;
+    graphics->m_pCurrentDrawState->m_textureState.m_texid[1] = textureId;
+    graphics->m_pCurrentDrawState->Unknown0[0] |= 0x30;
     if (patch->m_iFlags & 0x400000) {
-        graphics->m_currentDrawState->Unknown0[1] = (graphics->m_currentDrawState->Unknown0[1] & ~0xF80) | 0x880;
+        graphics->m_pCurrentDrawState->Unknown0[1] = (graphics->m_pCurrentDrawState->Unknown0[1] & ~0xF80) | 0x880;
     } else {
-        graphics->m_currentDrawState->Unknown0[1] = (graphics->m_currentDrawState->Unknown0[1] & ~0xF80) | 0x100;
+        graphics->m_pCurrentDrawState->Unknown0[1] = (graphics->m_pCurrentDrawState->Unknown0[1] & ~0xF80) | 0x100;
     }
     int n = level * 2 + 4;
     int count = n * n;
@@ -732,7 +732,7 @@ void cPS2BezierMan::func_0038D168(const tUnknownBezierCacheEntry* cacheEntry, co
     packet = end;
     bool flag = true;
     cPS2DeferManager* deferMan = graphics->mpDeferMan;
-    sDrawState* state = graphics->m_currentDrawState;
+    sDrawState* state = graphics->m_pCurrentDrawState;
     if (deferMan->mNumSubmitDMA < 0xA28) {
         state->Unknown8 = (state->Unknown8 & ~0x1F) | (deferMan->mActivePortIndex & 0x1F);
         int unknown = deferMan->Unknown69CC0;
@@ -766,7 +766,7 @@ void cPS2BezierMan::func_0038D448(int type, const int* programs, const tUnknownP
             unsigned long* start = packet;
             graphics->SetTexture(info->TextureId, 1);
             unsigned long* p = reinterpret_cast<unsigned long*>(reinterpret_cast<unsigned int>(start) | 0x30000000);
-            sDrawState* drawState = graphics->m_currentDrawState;
+            sDrawState* drawState = graphics->m_pCurrentDrawState;
             drawState->Unknown0[0] = (drawState->Unknown0[0] & ~0x30) | 0x30;
             p[0] = 0x10000006;
             p[1] = 0;
@@ -780,7 +780,7 @@ void cPS2BezierMan::func_0038D448(int type, const int* programs, const tUnknownP
             unsigned long* end = reinterpret_cast<unsigned long*>(reinterpret_cast<unsigned int>(p) & 0x0FFFFFFF);
             packet = end;
             cPS2DeferManager* deferMan = graphics->mpDeferMan;
-            sDrawState* state = graphics->m_currentDrawState;
+            sDrawState* state = graphics->m_pCurrentDrawState;
             if (deferMan->mNumSubmitDMA < 0xA28) {
                 state->Unknown8 = (deferMan->mActivePortIndex & 0x1F) | (state->Unknown8 & ~0x1F);
                 int unknown = deferMan->Unknown69CC0;
@@ -873,7 +873,7 @@ void cPS2BezierMan::func_0038D690(const tPatchRecord* patch, const tUnknownPatch
             packet = end;
             bool flag = false;
             cPS2DeferManager* deferMan = graphics->mpDeferMan;
-            sDrawState* state = graphics->m_currentDrawState;
+            sDrawState* state = graphics->m_pCurrentDrawState;
             if (deferMan->mNumSubmitDMA < 0xA28) {
                 state->Unknown8 = (state->Unknown8 & ~0x1F) | (deferMan->mActivePortIndex & 0x1F);
                 int unknown = deferMan->Unknown69CC0;
@@ -907,8 +907,8 @@ void cPS2BezierMan::func_0038D968(unsigned long*& packet)
         if (graphics->Unknown6B90 == 0) {
             graphics->func_0037D968();
         }
-        graphics->m_currentDrawState->Unknown0[0] = (graphics->m_currentDrawState->Unknown0[0] & ~0x3C0) | 0x100;
-        graphics->m_currentDrawState->UnknownC &= 0xC0000000;
+        graphics->m_pCurrentDrawState->Unknown0[0] = (graphics->m_pCurrentDrawState->Unknown0[0] & ~0x3C0) | 0x100;
+        graphics->m_pCurrentDrawState->UnknownC &= 0xC0000000;
         graphics->SetAlphaSort(2, 0);
         for (int i = 0; i < Unknown4A60; i++) {
             const tUnknownPatchEntry* entry = &Unknown4A64[i];

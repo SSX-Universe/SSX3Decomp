@@ -107,7 +107,7 @@ INCLUDE_ASM("visualfx/transitions", InitVertex__FR9tBxVertexffRC5tARGB);
 #ifdef SKIP_ASM
 void InitVertex(tBxVertex& vertex, float x, float y, const tARGB& colour)
 {
-    if (D_004A5B80->m_currentDrawState->m_textureState.m_texid[0] != -1) {
+    if (D_004A5B80->m_pCurrentDrawState->m_textureState.m_texid[0] != -1) {
         vertex.r = static_cast<int>(colour.R * 128.0f);
         vertex.g = static_cast<int>(colour.G * 128.0f);
         vertex.b = static_cast<int>(colour.B * 128.0f);

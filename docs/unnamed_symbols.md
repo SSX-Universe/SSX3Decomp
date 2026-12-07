@@ -524,7 +524,7 @@ No PSP or July 17 symbol (the retail game never builds a quad tree, so the PSP h
 
 - `cFERider::func_0019ED80()` runs once the models and textures are loaded: hands the texture references to the graphics manager, compiles the model, creates the front-end `cRiderAnim` (animation 0x1B2), poses both parts at the identity and fills the bone map. Now `compileModel__8cFERider` (2026-12-04 cFERider entry).
 - `cFERider::render()` is the PSP name, placed by what it does. `cGraphicsMan` slot 69 is named `SetIrradiance` (PSP method name) from the same use.
-- `cPS2GraphicsMan::func_00369890(int, int)` stores its two arguments at 0x278 and 0x27C and clears the count at 0xE80; `func_00369690(int, const tTextureRef*)` copies that many texture references to 0x280 and stores the count.
+- `cGraphicsMan::func_00369690(int, const tTextureRef*)` copies that many texture references into mTexRefs and sets mNumTexRefs (no PSP counterpart; the PSP's InitTextureFiles, now named, sits next to it).
 - `cIrradianceDataBase::func_0038AC20(const char*)` returns `Get(GetIDByName(name))`.
 - `cBEBoltInterface::func_0014B988(profile, character, bolt, path)` writes a bolt-on\x27s model file name; nonzero when there is one.
 - `cRiderAnim::linkToFERider` (0x00104D50) is the PSP name: it clears Rider and sets FERider.

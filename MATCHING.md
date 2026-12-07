@@ -18928,7 +18928,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `cPS2GraphicsMan::func_00369690(int, tTextureRef const *)` | Matching | 100.00% | 56 |
+| `cGraphicsMan::func_00369690(int, tTextureRef const *)` | Matching | 100.00% | 56 |
 
 ### `_Unknown/func_003696C8`
 
@@ -18940,7 +18940,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `cPS2GraphicsMan::func_00369890(int, int)` | Matching | 100.00% | 16 |
+| `cGraphicsMan::InitTextureFiles(int, char const **)` | Matching | 100.00% | 16 |
 
 ### `_Unknown/func_003698A0`
 

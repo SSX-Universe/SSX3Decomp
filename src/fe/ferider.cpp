@@ -337,8 +337,8 @@ inline cRiderAnim::cRiderAnim()
 void cFERider::compileModel()
 {
     mCompiledModel = true;
-    static_cast<cPS2GraphicsMan*>(cGraphicsMan::TheGraphicsMan)->func_00369890(0, 0);
-    static_cast<cPS2GraphicsMan*>(cGraphicsMan::TheGraphicsMan)->func_00369690(mNumTextureRefs, mTextureRefs);
+    cGraphicsMan::TheGraphicsMan->InitTextureFiles(0, 0);
+    cGraphicsMan::TheGraphicsMan->func_00369690(mNumTextureRefs, mTextureRefs);
     mpAnimModel->compile(true);
     mpRiderAnim = new ("RiderAnim", 0, 0) cRiderAnim;
     mpRiderAnim->linkToFERider(this);

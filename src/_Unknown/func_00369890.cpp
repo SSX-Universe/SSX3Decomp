@@ -1,12 +1,12 @@
 #include "common.h"
 #include "render/ps2graphicsman.h"
 
-INCLUDE_ASM("_Unknown/func_00369890", func_00369890__15cPS2GraphicsManii);
+INCLUDE_ASM("_Unknown/func_00369890", InitTextureFiles__12cGraphicsManiPPCc);
 #ifdef SKIP_ASM
-void cPS2GraphicsMan::func_00369890(int unknown1, int unknown2)
+void cGraphicsMan::InitTextureFiles(int numFiles, const char** files)
 {
-    Unknown27C = unknown2;
-    Unknown278 = unknown1;
-    UnknownE80 = 0;
+    mTextureFiles = files;
+    mNumTextureFiles = numFiles;
+    mNumTexRefs = 0;
 }
 #endif

@@ -637,7 +637,7 @@ inline void cOVStateHUD1P::renderGlow(const tARGB& colour, t2Vector& pos, t2Vect
     size.x += dw;
     size.y += dh;
     int id = mGlow.mSourceShape;
-    sDrawState* ds = cGraphicsMan::TheGraphicsMan->m_currentDrawState;
+    sDrawState* ds = cGraphicsMan::TheGraphicsMan->m_pCurrentDrawState;
     ds->m_textureState.m_texid[0] = id;
     if (size.x > 72.0f) {
         float mid = (mGlow.mLeft + mGlow.mRight) * 0.5f;

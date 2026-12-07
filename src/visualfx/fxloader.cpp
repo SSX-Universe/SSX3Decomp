@@ -52,7 +52,7 @@ cFXLoader::cFXLoader(bool particlesOnly)
         MEM_free(files[i]);
     }
     for (int i = 0; i < 10; i++) {
-        graphicsMan->Unknown10B0[i] = graphicsMan->getEffectTexMap(71 + i);
+        graphicsMan->mCharSpecTexID[i] = graphicsMan->getEffectTexMap(71 + i);
     }
 }
 #endif

@@ -223,13 +223,16 @@ public:
     float getScreenTintOffsetG(eRenderStateQueryId id) const;
     void setScreenTintOffsetB(float value, eRenderStateQueryId id);
     float getScreenTintOffsetB(eRenderStateQueryId id) const;
+    void InitTextureFiles(int numFiles, const char** files);
+    // Unnamed (see docs/unnamed_symbols.md): copies count texture references into mTexRefs.
+    void func_00369690(int count, const struct tTextureRef* refs);
     void PushDrawState()
     {
-        m_currentDrawState[1] = m_currentDrawState[0];
-        m_currentDrawState++;
+        m_pCurrentDrawState[1] = m_pCurrentDrawState[0];
+        m_pCurrentDrawState++;
     }
-    void PopDrawState() { m_currentDrawState--; }
-    sDrawState* CurrentDrawState() { return m_currentDrawState; }
+    void PopDrawState() { m_pCurrentDrawState--; }
+    sDrawState* CurrentDrawState() { return m_pCurrentDrawState; }
     void SetDrawLayer(int layer) { CurrentDrawState()->setDrawLayer(layer); }
     void SetPixelTest(int depthTest, int alphaTest, unsigned int alphaRef)
     {
@@ -245,8 +248,8 @@ public:
     }
     void SetDepthMask(int mode) { CurrentDrawState()->depthMaskMode(mode); }
     void SetTextureClamp(int mode) { CurrentDrawState()->textureClampMode(mode); }
-    void SetTexture(int textureId, unsigned int stage) { short* texid = m_currentDrawState->m_textureState.m_texid; texid[stage] = textureId; }
-    void SetDrawState(const sDrawState& state) { *m_currentDrawState = state; }
+    void SetTexture(int textureId, unsigned int stage) { short* texid = m_pCurrentDrawState->m_textureState.m_texid; texid[stage] = textureId; }
+    void SetDrawState(const sDrawState& state) { *m_pCurrentDrawState = state; }
     void SetDefaultDrawState() { SetDrawState(sDrawState::s_defaultDrawState); }
     int getEffectTexMap(int effect) const { return m_EffectTexMap[effect]; }
     void setEffectTexMap(int effect, int textureId) { m_EffectTexMap[effect] = textureId; }
@@ -512,12 +515,12 @@ public:
     /* 0x26C */ float mFarPlane;
     /* 0x270 */ int mNumViews;
     /* 0x274 */ int mViewIndex;
-    /* 0x278 */ int Unknown278; // set by cPS2GraphicsMan::func_00369890
-    /* 0x27C */ int Unknown27C;
-    /* 0x280 */ char Unknown280[0xC00]; // 256 tTextureRef (ai/rideranim.h), copied in by cPS2GraphicsMan::func_00369690
-    /* 0xE80 */ int UnknownE80; // how many of Unknown280 are set
-    /* 0xE84 */ sDrawState* m_currentDrawState; // the top of the draw state stack
-    /* 0xE88 */ char UnknownE88[0x50];
+    /* 0x278 */ int mNumTextureFiles; // PSP names from here to m_drawStateStack (0x20 later there)
+    /* 0x27C */ const char** mTextureFiles;
+    /* 0x280 */ char mTexRefs[0xC00]; // 256 tTextureRef (ai/rideranim.h), copied in by func_00369690
+    /* 0xE80 */ int mNumTexRefs;
+    /* 0xE84 */ sDrawState* m_pCurrentDrawState; // the top of the draw state stack
+    /* 0xE88 */ sDrawState m_drawStateStack[4];
     /* 0xED8 */ int m_activeDrawState[6]; // the sDrawState last sent to the GS (constructed elsewhere, so raw words)
     /* 0xEF0 */ char UnknownEF0[0x54];
     /* 0xF44 */ bool mSkipNextPageFlip; // PSP name (0xF50 there, also just before m_blendedMatrixHistory)
@@ -527,7 +530,7 @@ public:
     /* 0xF50 */ int m_EffectTexMap[86]; // _EffectTexMap[86] in the PSP build
     /* 0x10A8 */ int mSpecTexID;          // PSP names; the PSP has them right after _EffectTexMap too
     /* 0x10AC */ int mPatchSpecTexID;
-    /* 0x10B0 */ int Unknown10B0[10]; // cFXLoader copies m_EffectTexMap[71..80] here
+    /* 0x10B0 */ int mCharSpecTexID[10]; // PSP name; // cFXLoader copies m_EffectTexMap[71..80] here
     // vtable pointer at 0x10D8
 };
 
