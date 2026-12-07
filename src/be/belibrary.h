@@ -314,6 +314,9 @@ struct tBEStatDB {
     /* 0x6 */ signed char cStability;
 };
 
+// The attribute levels loadData adds 5 to for each character's start (unnamed; retail .data).
+extern tBEStatDB D_00440F00[10];
+
 // A character's starting attribute levels and the highest level of each. Size 0xF, same as the PSP build.
 struct tBEStatDefault {
     /* 0x0 */ signed char eCharacterID;
@@ -613,7 +616,7 @@ public:
     static tBEMissionInfoDB missionInfo[88]; // 52 in the PSP build
     static tBEPictureDB pictureDB[22];
     static tBEPathDB gamePathDB[3];
-    static tBEGrabPointsDB grabPointsDB[81];
+    static tBEGrabPointsDB grabPointsDB[85];
     // The collectibles on each location, one column per collectible kind (just one so far). The name is unknown.
     static signed char locationCollectibles[23][1];
     // The five-entry high score table of an event at a location, or 0 (see docs/unnamed_symbols.md).

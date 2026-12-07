@@ -16,9 +16,6 @@
 #include "sound/musicsys.h"
 
 #ifdef SKIP_ASM
-// The reward table (see docs/unnamed_symbols.md).
-extern cBERewardDB D_004C3E98;
-
 // The medal target tables (see docs/unnamed_symbols.md).
 extern int D_0045AFE8[][4];
 extern int D_0045B018[][4];
