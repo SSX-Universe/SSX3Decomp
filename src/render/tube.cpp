@@ -41,6 +41,14 @@ float cSimpleTube::m_lastG = -1.0f;
 float cSimpleTube::m_lastB = -1.0f;
 int cPathArrow::m_initialized = 0;
 
+INCLUDE_ASM("render/tube", update__5cTube);
+#ifdef SKIP_ASM
+void cTube::update()
+{
+    cSimpleTube::updateColours();
+}
+#endif
+
 INCLUDE_ASM("render/tube", __11cSimpleTubei);
 #ifdef SKIP_ASM
 cSimpleTube::cSimpleTube(int numSegments)
@@ -83,3 +91,6 @@ cSimpleTube::~cSimpleTube() {
     delete[] m_positions;
 }
 #endif
+
+INCLUDE_ASM("render/tube", render__11cSimpleTube);
+

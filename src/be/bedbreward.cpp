@@ -391,3 +391,7 @@ void cBERewardDB::purge()
 
 INCLUDE_RODATA("be/bedbreward", D_0045AB78);
 
+INCLUDE_ASM("be/bedbreward", func_0015AEC0);
+
+INCLUDE_ASM("be/bedbreward", getRewardName__C11cBERewardDBii);
+

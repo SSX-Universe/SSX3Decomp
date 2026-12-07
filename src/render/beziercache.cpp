@@ -418,3 +418,11 @@ INCLUDE_RODATA("render/beziercache", D_00492858);
 
 INCLUDE_RODATA("render/beziercache", D_00492868);
 
+INCLUDE_ASM("render/beziercache", func_003747A0__19tUnknownBezierCachePC12tPatchRecordiib);
+
+INCLUDE_ASM("render/beziercache", func_00374A88__19tUnknownBezierCacheiPC18tUnknownPatchEntryii);
+
+INCLUDE_ASM("render/beziercache", func_00374AE0__19tUnknownBezierCacheiPC23tUnknownMixedPatchEntryii);
+
+INCLUDE_ASM("render/beziercache", func_00374B38__19tUnknownBezierCache);
+

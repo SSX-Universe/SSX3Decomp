@@ -1,6 +1,9 @@
 #include "common.h"
+#include "render/bxps2tex.h"
 #include "eeasm.h"
 #include "render/ps2scratchpad.h"
+
+INCLUDE_ASM("render/ps2scratchpad", func_0038F300__22tUnknownScratchpadRingi);
 
 INCLUDE_ASM("render/ps2scratchpad", func_0038F460__22tUnknownScratchpadRingPcii);
 #ifdef SKIP_ASM
@@ -75,6 +78,35 @@ INCLUDE_ASM("render/ps2scratchpad", func_0038F6A8__22tUnknownScratchpadRing);
 void tUnknownScratchpadRing::func_0038F6A8()
 {
     CurBuffer = (CurBuffer + 1) % BufferCount;
+}
+#endif
+
+INCLUDE_ASM("render/ps2scratchpad", func_0038F6D0);
+
+INCLUDE_ASM("render/ps2scratchpad", func_0038F708__FPvii);
+#ifdef SKIP_ASM
+void* func_0038F708(void* ptr, int size, int mode)
+{
+    func_00371D10(ptr, D_004A5B84, size >> 4, mode);
+    return D_004A5B84;
+}
+#endif
+
+INCLUDE_ASM("render/ps2scratchpad", func_0038F738__FPvii);
+#ifdef SKIP_ASM
+void func_0038F738(void* ptr, int size, int mode)
+{
+    func_00371DD8(D_004A5B84, ptr, size >> 4, mode);
+}
+#endif
+
+INCLUDE_ASM("render/ps2scratchpad", func_0038F768__Fv);
+#ifdef SKIP_ASM
+void func_0038F768()
+{
+    // D8_CHCR: wait for the channel's STR bit to clear.
+    while (*reinterpret_cast<volatile int*>(0x1000D000) & 0x100) {
+    }
 }
 #endif
 

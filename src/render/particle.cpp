@@ -10,7 +10,8 @@
 // Unnamed: the graphics blend mode for each emitter BlendMode (see docs/unnamed_symbols.md).
 #include "bx/bxutil.h"
 
-int D_0044B420[4] = { 7, 5, 9, 0 };
+// The draw-state blend mode for each emitter BlendMode (July 17 assert and PSP DWARF name; PSP has int[3]).
+int gBlendTable[4] = { 7, 5, 9, 0 };
 
 INCLUDE_ASM("render/particle", init__16tParticleEmitteriiffRC8t4Vectorf);
 #ifdef SKIP_ASM
@@ -342,7 +343,7 @@ void cStaticEmitter::render()
     if (!m_initialized) {
         return;
     }
-    int blendMode = D_0044B420[BlendMode];
+    int blendMode = gBlendTable[BlendMode];
     graphics->PushDrawState();
     graphics->SetDrawLayer(7);
     graphics->SetDepthMask(1);
@@ -593,7 +594,7 @@ void cDynamicEmitter::render(eGMDrawLayer layer)
         int textureId = graphics->getEffectTexMap(TextureId + static_cast<int>(mCurrentFlipTexture));
         if (textureId >= 0) {
             // sDrawState::blendMode and setDrawLayer written out, as in cDynamicColourEmitter::render.
-            mDrawState.Unknown0[1] = (mDrawState.Unknown0[1] & ~0x7C) | ((D_0044B420[BlendMode] << 2) & 0x7C);
+            mDrawState.Unknown0[1] = (mDrawState.Unknown0[1] & ~0x7C) | ((gBlendTable[BlendMode] << 2) & 0x7C);
             mDrawState.Unknown8 = (mDrawState.Unknown8 & ~0x3E0) | ((layer << 5) & 0x3E0);
             mDrawState.m_textureState.m_texid[0] = textureId;
             graphics->PushDrawState();
@@ -669,7 +670,7 @@ void cDynamicColourEmitter::render(eGMDrawLayer layer)
         if (textureId >= 0) {
             // sDrawState::blendMode and setDrawLayer written out: through the inline methods retail's load order
             // does not come out.
-            mDrawState.Unknown0[1] = (mDrawState.Unknown0[1] & ~0x7C) | ((D_0044B420[BlendMode] << 2) & 0x7C);
+            mDrawState.Unknown0[1] = (mDrawState.Unknown0[1] & ~0x7C) | ((gBlendTable[BlendMode] << 2) & 0x7C);
             mDrawState.Unknown8 = (mDrawState.Unknown8 & ~0x3E0) | ((layer << 5) & 0x3E0);
             mDrawState.m_textureState.m_texid[0] = textureId;
             graphics->PushDrawState();

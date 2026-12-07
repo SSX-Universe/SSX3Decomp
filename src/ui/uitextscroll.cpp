@@ -421,3 +421,14 @@ INCLUDE_RODATA("ui/uitextscroll", D_004940A8);
 
 INCLUDE_RODATA("ui/uitextscroll", D_004940B8);
 
+INCLUDE_ASM("ui/uitextscroll", getStringByIndex__13cUITextScrolli);
+#ifdef SKIP_ASM
+unsigned short* cUITextScroll::getStringByIndex(int index)
+{
+    if (mpLineOffset && index >= 0 && index < mLineSize) {
+        return mpLineOffset[index];
+    }
+    return 0;
+}
+#endif
+

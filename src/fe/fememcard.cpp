@@ -1710,3 +1710,29 @@ void cFEPopupConfirm::setButtonText(unsigned short* text, unsigned int button)
 }
 #endif
 
+INCLUDE_ASM("fe/fememcard", setMessage__15cFEPopupConfirmPUs);
+#ifdef SKIP_ASM
+// Copies a non-empty message and shows it, redrawing the popup if it is already on screen.
+void cFEPopupConfirm::setMessage(unsigned short* message)
+{
+    if (message != 0 && strlen(message) != 0) {
+        strcpy(mDisplayText, message);
+        info.setPopupMessage(mDisplayText);
+        if (mpScreen != 0) {
+            redrawPopup();
+        }
+    }
+}
+#endif
+
+INCLUDE_ASM("fe/fememcard", setDefaultButton__15cFEPopupConfirmUi);
+#ifdef SKIP_ASM
+void cFEPopupConfirm::setDefaultButton(unsigned int button)
+{
+    info.setDefaultOption(button);
+    if (mpScreen != 0) {
+        redrawPopup();
+    }
+}
+#endif
+

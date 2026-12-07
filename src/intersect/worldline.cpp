@@ -88,3 +88,16 @@ bool cWorldLine::Is2SidedTriInt(const t4Vector& v0, const t4Vector& v1, const t4
 }
 #endif
 
+INCLUDE_ASM("intersect/worldline", IsSphTreeInt__C10cWorldLineP12bxSphereTreeP14tIntersectInfoi);
+#ifdef SKIP_ASM
+// Line tests don't hit sphere trees.
+int cWorldLine::IsSphTreeInt(bxSphereTree* tree, tIntersectInfo* info, int max) const
+{
+    return 0;
+}
+#endif
+
+INCLUDE_ASM("intersect/worldline", IsBoxInt__C10cWorldLineRC8t3VectorT1P14tIntersectInfoi);
+
+INCLUDE_ASM("intersect/worldline", IntersectSubPatch__C10cWorldLinePC12tPatchRecordRfT2R8t4VectorT4T2);
+

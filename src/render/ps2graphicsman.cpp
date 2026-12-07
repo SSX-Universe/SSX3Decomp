@@ -19,6 +19,12 @@ void func_00369FF0();
 extern tDisplayMode D_0044B440[8]; // the PS2 display modes (EnumerateDisplayModes)
 #endif
 
+INCLUDE_ASM("render/ps2graphicsman", Init__15cPS2GraphicsMan);
+
+INCLUDE_ASM("render/ps2graphicsman", Purge__15cPS2GraphicsMan);
+
+INCLUDE_ASM("render/ps2graphicsman", func_003762F8);
+
 INCLUDE_ASM("render/ps2graphicsman", SetDisplayMode__15cPS2GraphicsManiiiiii);
 #ifdef SKIP_ASM
 // Switches to the mode with these properties, if there is one.

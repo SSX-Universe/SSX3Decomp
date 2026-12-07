@@ -18,6 +18,10 @@ static tWorldPainterRegionType UnknownInvalidRegionType(0xFF, 0xFFFFFF);
 
 #include "cfm_sav.h"
 
+INCLUDE_ASM("animation/gameanimmap", __12cGameAnimMap);
+
+INCLUDE_ASM("animation/gameanimmap", func_00314DB0);
+
 INCLUDE_ASM("animation/gameanimmap", initMap__12cGameAnimMap);
 #ifdef SKIP_ASM
 void cGameAnimMap::initMap()

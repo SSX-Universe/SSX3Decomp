@@ -137,6 +137,6 @@ public:
 };
 
 // The crowd system (small data).
-extern cCrowdSys* D_004A36F8;
+extern cCrowdSys* gpCrowdSys;
 
 #endif /* SOUND_CROWDSYS_H */

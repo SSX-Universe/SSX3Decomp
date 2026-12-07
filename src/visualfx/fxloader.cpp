@@ -11,7 +11,8 @@ struct tUnknownEffectShape {
     /* 0x8 */ eGMTexLockType LockType;
 };
 
-extern tUnknownEffectShape D_004891B0[];
+// The effect shapes the loader looks up by name (July 17 fxloader.cpp assert: strlen(gFXShape[i].Name) == 4).
+extern tUnknownEffectShape gFXShape[];
 
 INCLUDE_ASM("visualfx/fxloader", __9cFXLoaderb);
 #ifdef SKIP_ASM
@@ -36,14 +37,14 @@ cFXLoader::cFXLoader(bool particlesOnly)
     for (int effect = 0; effect < 81; effect++) {
         shape = 0;
         for (int i = 0; i < numFiles; i++) {
-            shape = SHAPE_locatez(files[i], D_004891B0[effect].Name);
+            shape = SHAPE_locatez(files[i], gFXShape[effect].Name);
             if (shape) {
                 break;
             }
         }
         textureId = -1;
         if (shape) {
-            textureId = D_004A5B80->AddTexture(shape, D_004891B0[effect].Name, D_004891B0[effect].LockType, true, -1);
+            textureId = D_004A5B80->AddTexture(shape, gFXShape[effect].Name, gFXShape[effect].LockType, true, -1);
         }
         graphicsMan->setEffectTexMap(effect, textureId);
     }

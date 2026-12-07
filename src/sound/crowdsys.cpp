@@ -151,19 +151,19 @@ int tUnknownCrowdInstance::func_002A5D08(cSndPlayOpts& opts, int sound)
         }
         slot->mSound->mPosition = *slot->mPosition;
         int bank = mBank;
-        cCrowdSys* crowd = D_004A36F8;
+        cCrowdSys* crowd = gpCrowdSys;
         crowd->OPTS_Open();
         crowd->mBank[crowd->mInst] = bank;
         crowd->mPatch[crowd->mInst] = sound;
-        D_004A36F8->OPTS_Position(&slot->mSound->mPosition);
-        D_004A36F8->OPTS_Vol(slot->Unknown4);
-        D_004A36F8->OPTS_VolControl(mVolControl);
-        D_004A36F8->OPTS_ExternalVol(true);
-        D_004A36F8->OPTS_Viewport(Unknown000);
-        D_004A36F8->OPTS_Callback(reinterpret_cast<tSndPlayCallback>(&tUnknownCrowdInstance::func_002A68B0));
-        D_004A36F8->OPTS_Ptr(this);
-        D_004A36F8->OPTS_CloseOnEnd(false);
-        slot->mSound->mHandle = reinterpret_cast<cSSXAudio*>(D_004A36F8)->func_002906B8();
+        gpCrowdSys->OPTS_Position(&slot->mSound->mPosition);
+        gpCrowdSys->OPTS_Vol(slot->Unknown4);
+        gpCrowdSys->OPTS_VolControl(mVolControl);
+        gpCrowdSys->OPTS_ExternalVol(true);
+        gpCrowdSys->OPTS_Viewport(Unknown000);
+        gpCrowdSys->OPTS_Callback(reinterpret_cast<tSndPlayCallback>(&tUnknownCrowdInstance::func_002A68B0));
+        gpCrowdSys->OPTS_Ptr(this);
+        gpCrowdSys->OPTS_CloseOnEnd(false);
+        slot->mSound->mHandle = reinterpret_cast<cSSXAudio*>(gpCrowdSys)->func_002906B8();
     }
     return index;
 }
@@ -180,7 +180,7 @@ void tUnknownCrowdInstance::func_002A62F0(int slot, float fadeTime)
         mSlots[slot].mSound = 0;
         if (--sound->mRefCount == 0) {
             if (sound->mHandle >= 0)
-                D_004A36F8->BANKMONITOR_StopHandle(sound->mHandle, fadeTime, MONITOR_BANK);
+                gpCrowdSys->BANKMONITOR_StopHandle(sound->mHandle, fadeTime, MONITOR_BANK);
             sound->mHandle = -1;
             sound->Unknown00 = -1;
             Unknown18C = 0;
@@ -191,7 +191,7 @@ void tUnknownCrowdInstance::func_002A62F0(int slot, float fadeTime)
                 Unknown188 = 0.25f;
             if (mHandle >= 0) {
                 if (fadeTime == 0.0f)
-                    D_004A36F8->BANKMONITOR_StopHandle(mHandle, fadeTime, MONITOR_MIDI);
+                    gpCrowdSys->BANKMONITOR_StopHandle(mHandle, fadeTime, MONITOR_MIDI);
                 mHandle = -1;
                 if (mState == 2)
                     mState = 1;
@@ -221,17 +221,17 @@ void tUnknownCrowdInstance::func_002A64A0(int intensity)
     func_002A6848();
     if (mNumActive != 0) {
         mIntensity = intensity;
-        tUnknownCrowdData* data = &D_004A36F8->CrowdData[intensity];
+        tUnknownCrowdData* data = &gpCrowdSys->CrowdData[intensity];
         Unknown188 = data->mAttack + data->mDecay;
         char* name = data->mTrick.func_002A4CA0();
         if (name) {
-            D_004A36F8->func_002A8450(mBank, name);
-            D_004A36F8->OPTS_Position(&mPosition);
-            D_004A36F8->OPTS_Vol(mVolume);
-            D_004A36F8->OPTS_VolControl(mVolControl);
-            D_004A36F8->OPTS_ExternalVol(true);
-            D_004A36F8->OPTS_Viewport(Unknown000);
-            mHandle = D_004A36F8->func_002A86B8();
+            gpCrowdSys->func_002A8450(mBank, name);
+            gpCrowdSys->OPTS_Position(&mPosition);
+            gpCrowdSys->OPTS_Vol(mVolume);
+            gpCrowdSys->OPTS_VolControl(mVolControl);
+            gpCrowdSys->OPTS_ExternalVol(true);
+            gpCrowdSys->OPTS_Viewport(Unknown000);
+            mHandle = gpCrowdSys->func_002A86B8();
             Unknown18C = intensity + 1;
         }
     }
@@ -245,17 +245,17 @@ void tUnknownCrowdInstance::func_002A6648(int intensity)
     func_002A6848();
     if (mNumActive != 0) {
         mIntensity = intensity;
-        tUnknownCrowdData* data = &D_004A36F8->CrowdData[intensity];
+        tUnknownCrowdData* data = &gpCrowdSys->CrowdData[intensity];
         Unknown188 = data->mAttack + data->mDecay;
         char* name = data->mFall.func_002A4CA0();
         if (name) {
-            D_004A36F8->func_002A8450(mBank, name);
-            D_004A36F8->OPTS_Position(&mPosition);
-            D_004A36F8->OPTS_Vol(mVolume);
-            D_004A36F8->OPTS_VolControl(mVolControl);
-            D_004A36F8->OPTS_ExternalVol(true);
-            D_004A36F8->OPTS_Viewport(Unknown000);
-            mHandle = D_004A36F8->func_002A86B8();
+            gpCrowdSys->func_002A8450(mBank, name);
+            gpCrowdSys->OPTS_Position(&mPosition);
+            gpCrowdSys->OPTS_Vol(mVolume);
+            gpCrowdSys->OPTS_VolControl(mVolControl);
+            gpCrowdSys->OPTS_ExternalVol(true);
+            gpCrowdSys->OPTS_Viewport(Unknown000);
+            mHandle = gpCrowdSys->func_002A86B8();
             Unknown18C = ~intensity;
         }
     }
@@ -289,7 +289,7 @@ void tUnknownCrowdInstance::func_002A6848()
         Unknown188 = 0.25f;
     mState = 0;
     if (mHandle >= 0) {
-        D_004A36F8->BANKMONITOR_StopHandle(mHandle, 0.0f, MONITOR_MIDI);
+        gpCrowdSys->BANKMONITOR_StopHandle(mHandle, 0.0f, MONITOR_MIDI);
         mHandle = -1;
     }
 }
@@ -306,7 +306,7 @@ void tUnknownCrowdInstance::func_002A68B0(cBankMonitorInstance* monitor, float d
     if (Unknown188 <= 0.0f)
         return;
     Unknown188 -= delta;
-    tUnknownCrowdData* data = &D_004A36F8->CrowdData[mIntensity];
+    tUnknownCrowdData* data = &gpCrowdSys->CrowdData[mIntensity];
     int bend = 64;
     if (Unknown188 > data->mDecay)
         bend = static_cast<int>(data->mMaxBend * (data->mAttack - (Unknown188 - data->mDecay)) / data->mAttack) + 64;
@@ -320,11 +320,11 @@ void tUnknownCrowdInstance::func_002A68B0(cBankMonitorInstance* monitor, float d
 
 INCLUDE_ASM("sound/crowdsys", __9cCrowdSysiii14eSOUNDDEF_MODE);
 #ifdef SKIP_ASM
-// The crowd system (the third argument is unused); it sets D_004A36F8 to itself.
+// The crowd system (the third argument is unused); it sets gpCrowdSys to itself.
 cCrowdSys::cCrowdSys(int maxBanks, int unknown, eSOUNDDEF_MODE mode)
     : cSoundSys(mode), cBankManager(maxBanks, mode), cMidiSys(maxBanks, mode), mNumInstances(0), mInstances(0)
 {
-    D_004A36F8 = this;
+    gpCrowdSys = this;
 }
 #endif
 
@@ -333,7 +333,7 @@ INCLUDE_ASM("sound/crowdsys", _$_9cCrowdSys);
 cCrowdSys::~cCrowdSys()
 {
     func_002A6F38();
-    D_004A36F8 = 0;
+    gpCrowdSys = 0;
 }
 #endif
 
