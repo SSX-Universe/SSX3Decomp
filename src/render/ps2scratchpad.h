@@ -15,6 +15,8 @@ struct tUnknownScratchpadRing {
     // Hands out the next buffer of the ring for output that will go to dest; size in bytes (negative for the
     // default size), flags bit 2 waits for the previous copy first (unnamed; its stub is in _Unknown).
     char* func_0038F460(char* dest, int size, int flags);
+    // func_0038F460 for source, then a toSPR copy of source into the buffer.
+    char* func_0038F4F8(char* source, int size, int flags);
     // Copies out the current buffer using the size recorded for it.
     char* func_0038F560(int flags);
     // Copies size bytes of the current buffer out and moves on; returns the end of the destination.
