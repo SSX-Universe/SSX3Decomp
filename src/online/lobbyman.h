@@ -298,6 +298,19 @@ public:
     void func_0025AB40(const char* player, const char* text); // unnamed; takes a chat line
     void func_0025FB80(const char* player, const char* reply); // unnamed; answers a private message ("ignore", "abortChal", "badversion")
     ~LobbyMan(); // calls func_0025B800
+    // Posts a new event of the given type (no source name). An inline: its type stays in a saved register across
+    // the allocation, where a constant written straight into the constructor call is rebuilt after it. Defined in
+    // lobbyman.cpp (its string literal would otherwise be emitted by every unit that includes this header).
+    inline void postEvent(int type);
+    // The current rank list's update handle, or 0 when not connected (no source name; an inline, from
+    // func_0025F338's branch shape).
+    DispListT* getCurrentRankList()
+    {
+        if (Unknown00 == 0) {
+            return 0;
+        }
+        return Unknown1EC[UnknownF8];
+    }
     void func_0025DD08(const char* player, int address); // unnamed; pings the player
     void func_0025DF00(const char* player); // unnamed; reports the player
     void func_0025E348(int list); // unnamed; switches rank list

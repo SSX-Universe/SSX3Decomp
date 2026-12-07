@@ -254,7 +254,6 @@ void cWScriptCacheEntry::resolve(cWorld* world, unsigned int section)
 
 INCLUDE_ASM("world/wscriptcache", getWScriptHeaderId__C18cWScriptCacheEntryPC15tInstanceRecordi);
 #ifdef SKIP_ASM
-// 84.42%: same behaviour; retail keeps a second copy of the invalid return. See docs/problematic_functions.md.
 // The id of script number index of the instance's script header, or the invalid id.
 tResourceID cWScriptCacheEntry::getWScriptHeaderId(const tInstanceRecord* instance, int index) const
 {
@@ -262,10 +261,10 @@ tResourceID cWScriptCacheEntry::getWScriptHeaderId(const tInstanceRecord* instan
         return tResourceID::Invalid();
     }
     tResourceID id = instance->m_pCollideRecord->InstanceScriptId;
-    if (id != tResourceID::Invalid()) {
-        return mpScriptHeader->Unknown1C[id.m_ID >> 8].Ids[index];
+    if (id == tResourceID::Invalid()) {
+        return tResourceID::Invalid();
     }
-    return tResourceID::Invalid();
+    return mpScriptHeader->Unknown1C[id.m_ID >> 8].Ids[index];
 }
 #endif
 

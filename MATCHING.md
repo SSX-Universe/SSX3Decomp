@@ -11,12 +11,12 @@ Snapshot as of 2026-12-08.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 11,311 | 74.88% |
-| Partial | 377 | 2.50% |
+| Matching | 11,314 | 74.90% |
+| Partial | 374 | 2.48% |
 | Not started | 3,418 | 22.63% |
 | **Total** | **15,106** | |
 
-Code matched: 2,090,848 of 3,333,344 bytes (62.73%).
+Code matched: 2,091,336 of 3,333,344 bytes (62.74%).
 
 ## Per-file summary
 
@@ -25,7 +25,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | File | Matching | Partial | Not started | Total |
 |---|---|---|---|---|
 | `worldpainter/worldpainterquery` | 238 | 0 | 0 | 238 |
-| `online/lobbyman` | 172 | 5 | 9 | 186 |
+| `online/lobbyman` | 173 | 4 | 9 | 186 |
 | `util/menu` | 168 | 5 | 0 | 173 |
 | `scripter/ssxscriptengine` | 170 | 2 | 0 | 172 |
 | `fe/festatenetcreate` | 130 | 4 | 1 | 135 |
@@ -208,7 +208,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `replay/frameptr` | 15 | 0 | 0 | 15 |
 | `snd/cmn/spktplay` | 13 | 2 | 0 | 15 |
 | `ui/uitext` | 15 | 0 | 1 | 16 |
-| `world/wscriptcache` | 14 | 1 | 0 | 15 |
+| `world/wscriptcache` | 15 | 0 | 0 | 15 |
 | `be/beintnetwork` | 14 | 0 | 0 | 14 |
 | `be/belibrary` | 12 | 2 | 0 | 14 |
 | `camera/script/scriptcontroller` | 14 | 0 | 0 | 14 |
@@ -307,7 +307,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/festateriderbio` | 8 | 0 | 0 | 8 |
 | `input/padcache` | 8 | 0 | 0 | 8 |
 | `input/ps2pad` | 8 | 0 | 0 | 8 |
-| `intersect/aifwddiff` | 6 | 2 | 1 | 9 |
+| `intersect/aifwddiff` | 7 | 1 | 1 | 9 |
 | `intersect/worldline` | 8 | 0 | 1 | 9 |
 | `intersect/worldsphtree` | 8 | 0 | 0 | 8 |
 | `lib/spch/spchinit` | 8 | 0 | 0 | 8 |
@@ -31750,18 +31750,18 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `intersect/aifwddiff`
 
-6 matching, 2 partial, 1 not started (9 total)
+7 matching, 1 partial, 1 not started (9 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cAIFwdDiffCache::cAIFwdDiffCache(void)` | Matching | 100.00% | 24 |
+| `cAIFwdDiffCache::AddToHash(tAIFwdDiff *)` | Matching | 100.00% | 80 |
 | `cAIFwdDiffCache::Init(int)` | Matching | 98.50% | 320 |
 | `cAIFwdDiffCache::GetFwdDiff(tPatchRecord const &, tAIFwdDiff **)` | Matching | 98.33% | 240 |
 | `cAIFwdDiffCache::MoveToAgeQueueTail(tAIFwdDiff *)` | Matching | 96.43% | 112 |
 | `cAIFwdDiffCache::~cAIFwdDiffCache(void)` | Matching | 96.15% | 104 |
 | `cAIFwdDiffCache::InitializeCache(tAIFwdDiff *)` | Matching | 95.75% | 96 |
-| `cAIFwdDiffCache::AddToHash(tAIFwdDiff *)` | Partial | 89.70% | 80 |
-| `cAIFwdDiffCache::RemoveFromHash(tAIFwdDiff *)` | Partial | 78.91% | 128 |
+| `cAIFwdDiffCache::RemoveFromHash(tAIFwdDiff *)` | Partial | 94.69% | 128 |
 
 ### `intersect/bxtree`
 
@@ -33921,7 +33921,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `online/lobbyman`
 
-172 matching, 5 partial, 9 not started (186 total)
+173 matching, 4 partial, 9 not started (186 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -34040,6 +34040,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `BuddyMan::func_00262768(int, int, char const *, char const *, char const *)` | Matching | 98.02% | 344 |
 | `BuddyMan::onrosterupdate(BuddyApiMsgT *)` | Matching | 98.01% | 336 |
 | `LobbyMan::onPlayerFound(LobbyApiMsgT *)` | Matching | 98.00% | 320 |
+| `LobbyMan::onNewsRetrieved(LobbyApiMsgT *)` | Matching | 97.96% | 304 |
 | `LobbyMan::onpersonaselected(LobbyApiMsgT *)` | Matching | 97.89% | 304 |
 | `LobbyMan::onresultsreportresponse(LobbyApiMsgT *)` | Matching | 97.83% | 240 |
 | `BuddyMan::func_00262950(int)` | Matching | 97.83% | 184 |
@@ -34081,6 +34082,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `LobbyMan::func_00260F10` | Partial | 95.11% | 112 |
 | `BuddyMan::func_00261490` | Matching | 95.00% | 80 |
 | `BuddyMan::func_00261008` | Matching | 94.70% | 80 |
+| `LobbyMan::func_0025F338` | Partial | 94.50% | 80 |
 | `LobbyMan::func_0025AA98` | Matching | 94.44% | 72 |
 | `LobbyMan::func_0025B608(int, int, char const *, void (*)(LobbyApiRefT *, LobbyApiMsgT *, void *), float)` | Matching | 94.44% | 72 |
 | `LobbyMan::func_0025B800` | Matching | 94.44% | 72 |
@@ -34095,8 +34097,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `BuddyMan::func_00261460` | Partial | 86.67% | 48 |
 | `func_002593D8(void *, void *, void *)` | Matching | 83.33% | 24 |
 | `BuddyMan::func_00262938` | Matching | 83.33% | 24 |
-| `LobbyMan::onNewsRetrieved(LobbyApiMsgT *)` | Partial | 79.53% | 304 |
-| `LobbyMan::func_0025F338` | Partial | 77.00% | 80 |
 | `func_00259198()` | Matching | 75.00% | 16 |
 | `func_002591A8()` | Matching | 75.00% | 16 |
 | `LobbyMan::onauthentication(LobbyApiMsgT *)` | Matching | 0.00% | 1152 |
@@ -39487,7 +39487,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `world/wscriptcache`
 
-14 matching, 1 partial, 0 not started (15 total)
+15 matching, 0 partial, 0 not started (15 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -39500,12 +39500,12 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cWScriptCacheEntry::update` | Matching | 99.74% | 232 |
 | `cWScriptCacheEntry::resolve(cWorld *, unsigned int)` | Matching | 99.64% | 1096 |
 | `cWScriptCacheEntry::load(cBXString const &)` | Matching | 96.84% | 152 |
+| `cWScriptCacheEntry::getWScriptHeaderId(tInstanceRecord const *, int) const` | Matching | 96.15% | 104 |
 | `cWScriptCacheEntry::~cWScriptCacheEntry(void)` | Matching | 95.83% | 96 |
 | `cWScriptCacheEntry::load(unsigned int, tScriptFileHeader *)` | Matching | 93.69% | 64 |
 | `cWScriptCache::cWScriptCache(cWorld *)` | Matching | 92.86% | 56 |
 | `cWScriptCache::load(unsigned int, cBXString const &)` | Matching | 91.67% | 48 |
 | `cWScriptCacheEntry::cWScriptCacheEntry(void)` | Matching | 87.50% | 32 |
-| `cWScriptCacheEntry::getWScriptHeaderId(tInstanceRecord const *, int) const` | Partial | 84.42% | 104 |
 
 ### `worldpainter/quadtree`
 

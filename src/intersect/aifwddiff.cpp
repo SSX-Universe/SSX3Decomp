@@ -103,7 +103,7 @@ void cAIFwdDiffCache::MoveToAgeQueueTail(tAIFwdDiff* diff)
 
 INCLUDE_ASM("intersect/aifwddiff", RemoveFromHash__15cAIFwdDiffCacheP10tAIFwdDiff);
 #ifdef SKIP_ASM
-// 78.91%: same logic; retail re-reads *link before stepping on. See docs/problematic_functions.md.
+// 94.69%: same behaviour, see docs/problematic_functions.md.
 // Unlinks the entry with diff's key from its sorted hash chain (unused entries have key -1).
 void cAIFwdDiffCache::RemoveFromHash(tAIFwdDiff* diff)
 {
@@ -112,16 +112,17 @@ void cAIFwdDiffCache::RemoveFromHash(tAIFwdDiff* diff)
         return;
     }
     tAIFwdDiff** link = &mPatchHash[key % mHashSize];
-    tAIFwdDiff* cur = *link;
-    if (cur == 0) {
+    tAIFwdDiff* first = *link;
+    if (first == 0) {
         return;
     }
+    tAIFwdDiff* cur = first;
     while (!(key < cur->mKey)) {
         if (cur->mKey == key) {
             *link = cur->mHashLink;
             return;
         }
-        link = &cur->mHashLink;
+        link = &(*link)->mHashLink;
         cur = *link;
         if (cur == 0) {
             return;
@@ -132,17 +133,21 @@ void cAIFwdDiffCache::RemoveFromHash(tAIFwdDiff* diff)
 
 INCLUDE_ASM("intersect/aifwddiff", AddToHash__15cAIFwdDiffCacheP10tAIFwdDiff);
 #ifdef SKIP_ASM
-// 89.70%: same code, but GCC rotates the loop (an extra b/lw before it). See docs/problematic_functions.md.
 // Each hash chain is kept sorted by key.
 void cAIFwdDiffCache::AddToHash(tAIFwdDiff* diff)
 {
-    tAIFwdDiff** link = &mPatchHash[diff->mKey % mHashSize];
+    unsigned int key = diff->mKey;
+    tAIFwdDiff** link = &mPatchHash[key % mHashSize];
     tAIFwdDiff* cur;
-    while ((cur = *link) != 0 && !(diff->mKey < cur->mKey)) {
+    for (;;) {
+        cur = *link;
+        if (cur == 0 || key < cur->mKey) {
+            *link = diff;
+            diff->mHashLink = cur;
+            return;
+        }
         link = &cur->mHashLink;
     }
-    *link = diff;
-    diff->mHashLink = cur;
 }
 #endif
 

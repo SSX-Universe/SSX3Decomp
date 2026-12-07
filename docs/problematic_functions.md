@@ -854,7 +854,7 @@ their vectors with the "o" (offsettable memory) constraint, so a global's addres
 - Not attempted: `CalcAudioVolumeBox` (246 instructions, oriented-box cross products) and `TriggerGridAudioNode` (546).
 
 ## sound/ssxmusic: one partial and one operator match
-- `func_0028F108__9cSSXAudioP6cRider` (76.79%): retail keeps the level in v1 and returns 1 or the call's own 0; no form tried gives that shape. 2026-12-06: six more forms (an int level with early return, a zero local for the store, result reassigned to 1): 52.50–70.36%, the bool form stays best.
+- `func_0028F108__9cSSXAudioP6cRider` (76.79%): retail keeps the level in v1 and returns 1 or the call's own 0; no form tried gives that shape. 2026-12-06: six more forms (an int level with early return, a zero local for the store, result reassigned to 1): 52.50–70.36%, the bool form stays best. 2026-12-08: retail stores a zero held in a0 (set in a branch delay slot) and returns the level itself when it is 0. An early `return 1` with or without a level local gives 52.5%. |
 - `func_0028F000__9cSSXAudio`: matches only with the g++ `<?` and `>?` operators for the 0 to 1 clamp (fMin and fMax leave other registers).
 
 ## render/particle: the other tParticleEmitter and cBaseClass_DynamicEmitter partials
@@ -1050,14 +1050,6 @@ intersect/worldsphtree and object/movenode, so it stays volatile. Statement orde
 - **Differs:** float register allocation only: retail loads D into $f4 before A and B and keeps dx*dx in $f2;
   ours swaps which of $f1/$f4 hold B and dx*dx. Same loads, multiplies and adds in the same order.
 - **Tried:** the plain polynomial `A*dx*dx*dx + B*dx*dx + C*dx + D`, `dx2 * B`, reusing `x` for dx.
-## online/lobbyman: onNewsRetrieved__8LobbyManP12LobbyApiMsgT
-
-- **Best:** 79.5% (the onaccountedited shape with the error code read into a local first).
-- **Differs:** retail is 0x130 bytes, ours 0x108: retail keeps both list inserts nearly whole (the success branch
-  jumps into the error branch's tail one instruction late) and holds the type 0xE8 in $s0; the near-identical
-  onaccountedited/onpersonaselected match, so something in this function's source differs (maybe a second local
-  or a different event constructor).
-- **Tried:** a `type` local (78%), one push_back of an Event* chosen in the branches (44%).
 ## camera/trigger/triggeralgorithms: second copies of cCameraAlgorithm inlines (func_00176270 ... func_001765F8)
 
 - **What they are:** byte-identical second copies of header inlines whose first copy already has the real name
@@ -1271,19 +1263,18 @@ result code (3 when unknown). Same switch tables and values as retail, but retai
 returns or movn/movz conditional moves. Tried: nested switches everywhere, `if` chains, `!=` forms for the -2 test, and
 `break` vs `return 3` for the default states 1/3/10.
 
-## intersect: `AddToHash__15cAIFwdDiffCacheP10tAIFwdDiff` (89.70%)
-A sorted insert into the hash chain. Retail's loop starts with the load at its top; GCC rotates the `while` (an extra
-`b`/`lw` in front). Tried: `for (;;)` with a break (53.5%, worse) and the `while` form (89.7%, kept). 2026-12-06: `for (;;)` with one or two breaks (53.50%), `while (1)` with an else break (73.25%), a for with the read in init and step (89.70%) and `do ... while (1)` (73.25%) don't remove the rotation.
-
 ## visualfx/splashfx: `ReportSnowfall__14cSplashManagerf` (81.90%)
 Same result (`mNumSplashesToAdd += intensity * (mLastCameraSpeed + 10) * (multiplier * (1/130))`). Retail stores
 mLastSnowfallIntensity first and loads the multiplier after the compare; GCC moves the store into the branch delay.
 Tried: dividing by 130 (62%, a real div.s), the reciprocal literal (81.9%). 2026-12-06: the store inside the condition, the scaled multiplier as a local before or inside the if, the member read back, and both toggles in locals: 55.35–81.90%.
 
-## intersect: `RemoveFromHash__15cAIFwdDiffCacheP10tAIFwdDiff` (78.91%)
-Same logic (skip key -1, walk the sorted chain, unlink the matching key, stop once past it). Retail re-reads `*link`
-when stepping (`v0 = *link; link = &v0->mHashLink`) and branches into the compare first. Tried:
-`link = &(*link)->mHashLink` (73%), a `for` loop with the early exit first (53%); the `while` kept is closest.
+## intersect: `RemoveFromHash__15cAIFwdDiffCacheP10tAIFwdDiff` (94.69%)
+Same logic and the same instructions. Only registers differ: retail keeps `cur` in v1 (ours a2) and re-loads
+`cur->mKey` in the `beqzl` delay slot of the loop test, where ours reuses the loaded key and leaves a nop. The
+`first` copy and `link = &(*link)->mHashLink` give the entry branch into the compare. Tried: `key == cur->mKey`,
+`<=`/`>=` loop tests, an if/else body, `if (*link == 0)` before taking `cur`, `for`/`while ((cur = *link))` forms
+(83-93%).
+
 | _Unknown/func_00236250 | `gainFocus__18cGFUserSelectStatei` | 93.55% | equivalent | Same calls and stores. Retail stores the startupFlag register into mOverlayDone inside `if (startupFlag == 1)` and rematerialises 1 for the compare; ours keeps a constant 1 in a saved register, which shifts the register allocation (and the frame by 0x10). Tried `= startupFlag`, `= true`, testing mMode instead, and a switch for the mode (the switch fixed the signed range test). |
 | _Unknown/func_00296088 | `CollisionSound__9cSSXAudioPC6cRiderP15tInstanceRecordi` | 98.91% | equivalent | Only register allocation: the clamp constant 127 and the instance's sound table swap a2/t1 (a5), and the fallback select comes out as movz instead of movn. Tried the fallback as an if in both directions and as a ternary, and loading the table before the clamp. |
 | _Unknown/cUIThing_ctor | `__8cUIThing` (and `__Q28cUIThing10tAttrThing`) | not attempted in source | - | Both match with an inline `tAttrThing()` that sets mOrientation, mActive, mEnabled, mVisible = 1 and mPivot = 9 (the rest 0), as #pragma implementation copies of ui/uithing.h. But adding that constructor makes cUIThing(cUIScreen*, cUIThing*) in ui/uithing stop matching (it would run it too), so it is left out for now. |
@@ -1460,14 +1451,14 @@ chained assignment in both directions.
 - **Tried:** element minus rider with the radius squared first, last or inline (98.19%), rider minus element (98.30%,
   kept), negated rider minus element (95.52%), squares named per axis (96.14%), a pointer to the element position
   (98.19%), a `t3Vector` difference (79.31%), and re-fetching the position in the loop (75.32%).
-| sharedfileio/sharedfileio | `SFIOGetNumDevices` | 77.9% | equivalent | Same loop. Retail zeroes count, then copies it into device (daddu a1, a2); ours zeroes both separately. Tried: count = 0 at the declaration, device = count = 0 2026-12-06: eight more forms (device = count in the for init, separate inits in either order, do/while, `count += (bit != 0)`, unsigned and short counters, count = device) all zero both registers separately; cse folds the copy every time. Seven more: an empty `do {} while (0);` between the two inits or before the `for`, the whole loop inside a `do {} while (0)`, and `count += (devices >> device) & 1` (shorter code) change nothing in the two zeroing instructions. `_SLoginStepCurrentStartup` has the same leftover (loop counter copied from the zeroed result), so it is one idiom of this library. A copy written in the source (`device = count`) is folded by cse1, by gcse across a join label and by cse2, so the copy is made by a later pass or the zero is not a plain constant in the original. Checked without result: cse_set_around_loop (cse.c), combine_movables and the reversal code (loop.c). |
+| sharedfileio/sharedfileio | `SFIOGetNumDevices` | 77.9% | equivalent | Same loop. Retail zeroes count, then copies it into device (daddu a1, a2); ours zeroes both separately. Tried: count = 0 at the declaration, device = count = 0 2026-12-06: eight more forms (device = count in the for init, separate inits in either order, do/while, `count += (bit != 0)`, unsigned and short counters, count = device) all zero both registers separately; cse folds the copy every time. Seven more: an empty `do {} while (0);` between the two inits or before the `for`, the whole loop inside a `do {} while (0)`, and `count += (devices >> device) & 1` (shorter code) change nothing in the two zeroing instructions. `_SLoginStepCurrentStartup` has the same leftover (loop counter copied from the zeroed result), so it is one idiom of this library. A copy written in the source (`device = count`) is folded by cse1, by gcse across a join label and by cse2, so the copy is made by a later pass or the zero is not a plain constant in the original. Checked without result: cse_set_around_loop (cse.c), combine_movables and the reversal code (loop.c). 2026-12-08: `count = 0; device = count` and `count = device = 0` (78.2%) don't give retail's copy of count into device. |
 | tagfile/tagfile | `_TagFileAddTagToMap` | 91.3% | equivalent | Same stores and result. Retail copies the entry pointer with a daddu and reloads _TagFileData after storing the value at +0xC; ours keeps it in a register. Tried: a pointer-typed value field (no change). 2026-12-06: the reload position is an alias rule: GCC 2.95 lets a struct-member store through a pointer skip a fixed-address scalar like `_TagFileData`, so retail's store at +0xC is not a member store. With `memcpy(&entry->unk0C, value, 4)` or a cast (`*(int*)&entry->unk0C`) the reload moves after the store as in retail, but the registers shift (67.8%). The `daddu a3, v0` copy at the join stays unexplained: a second variable copied after the `if` is removed by copy propagation; also tried an index variable and reassigning `entry` inside the `if` (78.8%) |
 | tagfile/tagfile | `TagFileProcess` | 97.7% | equivalent | Same state machine, calls and results. Retail loads `*state` again for the `!= 2` test after the `== 0` test; ours keeps the first load. Tried: an if chain for the open step's error (89.5%; the switch fixed the layout), store order of the reset. 2026-12-06: the real difference is the scheduler: ours moves the first `*state` load above `error = v0` (so the load lands in v1 and the second load is dropped), retail keeps source order (load in v0). An empty `do {} while (0);` between the call and the test (a compiled-out assert would look like this) pins the order and gives 99.48%, but its loop note aligns the next label and adds one nop retail does not have, so it is not the answer and was not kept. Also tried: nested ifs, comma expression, `state[0]`, a switch on `*state`, the loop around the call alone (same nop), around the size check and call (97.1%), around both checks (97.6%), around everything (96.1%), and the rest of the function in `do { ... break; } while (0)` (loop pass hoists constants, frame grows) |
 | dirtysock/dirtyelf | `DirtyElfGetSymbolAddrByIndex` | 91.8% | equivalent | Same checks, strcpy and address. Retail moves `index` into s0 on entry and loads the symbol table into a1; ours keeps `index` in a1 until the shift. Tried: early return (79.3%), pointer arithmetic written out (no change) 2026-12-08: byte-offset indexing, `symbols + index`, an index *= 16 temporary, a symbols local (all 91.8%) and reusing the symbol local (80.3%) don't move index into s0. |
 | dirtysock/dirtyelf | `_DirtyElfRelocateSection` | 90.5% | equivalent | Same R_MIPS_32/26/HI16/LO16 handling, import remap and HI16 queue (31 entries). Register allocation and the placement of the loop increments differ. One try |
 | _UnknownLib/func_003B5158 | `SNDSYSI_init__FPvii` | 97.4% | equivalent | Same install check, heap set-up, getopts/setopts, chan and banklist allocation, platform init with its failure path and srcchancfg3d table. Only the li 0x7F for Unknown175 is scheduled before the Unknown330 store instead of after it. Tried: every order of the four stores after SNDSYS_leavecritical, unsigned or volatile field types, a void* Unknown330, a local SNDGLOBALSTATE pointer (91.1%) |
 | sharedlogin/sharedlogin | `_SLoginStepCurrentStartup` | 97.4% | equivalent | Same step reset, step copy into `previous`, empty three-pass loop and switch. Retail reuses the `result` register (a1) for the loop counter; ours gives the counter its own register. Tried: loop before the copy (80.0%), loop before `step.current = 4` (78.3%), while loop, signed counter (94.9%), declaration order (no change). 2026-12-06: seven more loop forms (`result == 0` in the condition in either order, `result = 0` or a `result != 0` break in the body, do/while, `i = result` in the init) give the same code; see `SFIOGetNumDevices`, which has the same copy of a zeroed register into the counter. |
-| realcore/codec/cmn/unpack | `unpackz` | 82.4% | equivalent | Same 0xFB check and RefPack (0x10/0x90) decode; the other formats (0x18, 0x1C, 0x46, 0x98, 0x9E) are compiled out. Retail keeps every empty case label in the compare tree; our build drops 0x1C and 0x9E. Tried: each case on its own, other case orders, `default: break` (no change), `default: len = 0` (83.5%, but bigger), `default: return 0` (70.5%) |
+| realcore/codec/cmn/unpack | `unpackz` | 82.4% | equivalent | Same 0xFB check and RefPack (0x10/0x90) decode; the other formats (0x18, 0x1C, 0x46, 0x98, 0x9E) are compiled out. Retail keeps every empty case label in the compare tree; our build drops 0x1C and 0x9E. Tried: each case on its own, other case orders, `default: break` (no change), `default: len = 0` (83.5%, but bigger), `default: return 0` (70.5%). 2026-12-08: `len = 0` in the 0x1C/0x9E case or in all three empty cases (79%, 208 bytes, the store stays), `len = len` (no change), `return len` there (67%), and moving the 0x1C/0x9E group before 0x18 or after 0x46 (no change) |
 | dirtysock/dirtydnas | `DirtyDnasExecute` | 99.1% | equivalent | Same loop and calls. Only s1/s2 are swapped: retail keeps `callback` in s1 and the loop's constant 1 in s2. The allocator orders them by live length, and here the constant's (14 insns) is one shorter than `callback`'s (15), so it is placed first; retail's constant must be loaded earlier in the pre-loop block. Ten loop forms (while, do/while, for with break, a status local, a busy local, the constant on the left, inline Start/Update/Stop wrappers) all give the same code. |
 | realcore/file/cmn/locatbig | `BIG_locateentryz` | 99.1% | equivalent | Same code; in the index loop retail computes the name address (entry + offsetbytes + sizebytes) before copying entry + offsetbytes to its own register, ours copies first. Tried for/while, i++ placement, compare order, a fields variable and several spellings of the name address |
 | lib/spch/spchbank | `iSPCH_SetCycleBits` | 99.76% | equivalent | Same loads, divides and bit loop. Retail computes r*width twice (written as `(r + 1) * width`, which got it from 84%), then forms the bitmap pointer as `(first >> 3) + 1` added to data after the `remaining > 0` test; ours does the +1 before the test and adds in the other operand order (one addiu/addu pair). Tried: the pointer inside the if (80.41%), a byte local (89.43%), `&data[(first >> 3) + 1]`, `data + 1 + (first >> 3)` and `(first >> 3) + 1 + data` (95.41%), `data + (first >> 3) + 1` (best) 2026-12-08: computing `first = (first >> 3) + 1` before the remaining test and `p = data + first` inside it gives 99.76%; only the final addu's operand order differs (data + first, first + data, &first[data] and an unsigned add are the same). |
@@ -1524,10 +1515,6 @@ of the two tests: all give either `sltu`/`sltiu` (93.3%) or one shared 1 with `m
   gives 90.06%.
 - `func_001AF098__22cFEStateChallengePopupb` (94.50%): also tried a list-box local, the test inverted, early
   returns and a reference to the count.
-- `getWScriptHeaderId__C18cWScriptCacheEntryPC15tInstanceRecordi` (world/wscriptcache, 84.42%, equivalent, first
-  written 2026-12-06): retail tests the id with `nor v0, zero, id; beqz`, copies the header pointer to a0 and has
-  two copies of the `return 0xFFFFFFFF`. Tried: `tResourceID::Invalid()` and plain constants, nested ifs (right
-  size, 66.92%), locals for the collide record and the header, `~id == 0` (87.12%, 96 bytes).
 - `TMemContainer<TMemBlock<64|128|256|512>, N>::alloc` (0x320368, 0x3203B8, 0x320408, 0x320448; not started): the
   explicit instantiations of the template in bx/memblockman.h (which match for the 16- and 32-byte pools) give 60
   bytes against 64/80. Retail tests FreeList, puts the cMemBlockMan::alloc call first and reads FreeList again on
@@ -1620,14 +1607,16 @@ of the two tests: all give either `sltu`/`sltiu` (93.3%) or one shared 1 with `m
   everything else are the same.
 - **Tried (2):** the plain member list; the member at 0x88 wrapped in a one-string struct (no change).
 
-## online/lobbyman: LobbyMan::func_0025F338 (77.00%)
+## online/lobbyman: LobbyMan::func_0025F338 (94.50%)
 
 - **Symbol:** `func_0025F338__8LobbyMan`. Same behaviour: 0 with no connection or no current rank list, else
   DispListCount of Unknown1EC[UnknownF8].
-- **Differs:** retail keeps the "not connected" return apart from the "no list" return (`bnezl` over a `b` to
-  the epilogue); ours merges the two `return 0` paths into one `beqz`.
-- **Tried (4):** if/return for both tests; a ternary on the list; two early returns reading the array twice; a
-  local list pointer with a ternary.
+- **Differs:** with the not-connected test in an inline (LobbyMan::getCurrentRankList) the branch shape matches
+  (`bnezl` over a `b`); only the zero set in that branch's delay slot differs: retail clears v0 (the result),
+  ours a0 (the inline's list).
+- **Tried (12):** if/return for both tests; a ternary on the list; two early returns reading the array twice; a
+  local list pointer with a ternary; a count local; if/else forms; an inline count helper; the inline plus the
+  outer test; the whole body as an inline (64-77%).
 
 ## render/bxps2ds: tUnknownGSPacket::func_003623D8 (79.29%)
 

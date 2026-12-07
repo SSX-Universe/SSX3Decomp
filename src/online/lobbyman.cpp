@@ -28,6 +28,13 @@ extern float D_004A2F10; // 180: the timeout otherwise (unnamed)
 extern char D_004A2F18[]; // the language code sent as LANG
 extern char D_004A2F20[]; // the country code
 
+#ifdef SKIP_ASM
+inline void LobbyMan::postEvent(int type)
+{
+    mEvents.push_back(new ("NetEvent", 0x20000000, 0) online::Event(type));
+}
+#endif
+
 INCLUDE_ASM("online/lobbyman", func_00259098__FPvii);
 
 INCLUDE_ASM("online/lobbyman", func_00259198__Fv);
@@ -1280,14 +1287,12 @@ void LobbyMan::func_0025DF00(const char* player)
 
 INCLUDE_ASM("online/lobbyman", onNewsRetrieved__8LobbyManP12LobbyApiMsgT);
 #ifdef SKIP_ASM
-// 79.5%: same calls and stores; retail keeps the error code and event type in other saved registers and
-// doesn't share the list-insert tail; see docs/problematic_functions.md
 void LobbyMan::onNewsRetrieved(LobbyApiMsgT* msg)
 {
     Unknown00 = 1;
     int error = msg->Error;
     if (error == 0)
-        mEvents.push_back(new ("NetEvent", 0x20000000, 0) online::Event(0xE8));
+        postEvent(0xE8);
     else
         mEvents.push_back(new ("NetEvent", 0x20000000, 0) online::ErrorEvent(error));
 }
@@ -1669,13 +1674,10 @@ void LobbyMan::func_0025F288(int player, tUnknownRoomPlayer* info)
 
 INCLUDE_ASM("online/lobbyman", func_0025F338__8LobbyMan);
 #ifdef SKIP_ASM
-// Not matching: same behaviour, but retail keeps the two "return 0" paths apart (see docs/problematic_functions.md).
+// 94.50%: same behaviour, see docs/problematic_functions.md.
 int LobbyMan::func_0025F338()
 {
-    if (Unknown00 == 0) {
-        return 0;
-    }
-    DispListT* list = Unknown1EC[UnknownF8];
+    DispListT* list = getCurrentRankList();
     if (list == 0) {
         return 0;
     }
