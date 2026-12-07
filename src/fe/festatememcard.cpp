@@ -111,6 +111,25 @@ void cFEStateMemCard::func_00186C98()
 #endif
 
 INCLUDE_ASM("fe/festatememcard", func_00186D60__15cFEStateMemCard);
+#ifdef SKIP_ASM
+// Reports that no memory card was found at start up, with the space a profile needs, and offers to continue or
+// retry.
+void cFEStateMemCard::func_00186D60()
+{
+    cMCOverlayManager* manager = SSXApp->getMCManager();
+    unsigned short deviceName[16];
+    unsigned short message[800];
+    manager->getDeviceNumberString(deviceName, manager->mSelectedDevice);
+    cBE::getBE()->getInterface(kInt_Save);
+    int size = manager->mpMemCard->SpaceRequired(cBESaveInterface::getSaveProfileSize());
+    sprintf(message, SSXApp->getFELocale()->getString("kT_MEMFENotDetectedStartUpPS2"), deviceName, size);
+    mInstance->mPopupType = 9;
+    mInstance->getPopup(message, false, false, 0, false, false);
+    mInstance->mStatusPopup->setButtonText(SSXApp->getFELocale()->getString("kT_CMNYes"), 0);
+    mInstance->mStatusPopup->setButtonText(SSXApp->getFELocale()->getString("kT_MEMOVRetry"), 1);
+    mInstance->mStatusPopup->setDefaultButton(1);
+}
+#endif
 
 INCLUDE_ASM("fe/festatememcard", callbackAcknowledgeCardStatusChange__15cFEStateMemCard);
 #ifdef SKIP_ASM
@@ -415,6 +434,55 @@ void cFEStateMemCard::startSettingsRead()
 #endif
 
 INCLUDE_ASM("fe/festatememcard", updateFreeSpaceCheckState__15cFEStateMemCard);
+#ifdef SKIP_ASM
+// Steps the card's file checks (settings, profile, replay), clearing each file's missing flag when the card has
+// one, and keeps card 1's result.
+void cFEStateMemCard::updateFreeSpaceCheckState()
+{
+    cMCOverlayManager* manager = SSXApp->getMCManager();
+    cMemCard* memCard = manager->mpMemCard;
+    if (manager->hasCardStatusCriticalError()) {
+        mStage = 3;
+    }
+    switch (mStage) {
+    case 0:
+        if (memCard->GetNumFiles()) {
+            mMissingSavedFileTypeFlags &= ~2;
+        }
+        manager->readSetFileType(kMCFileType_Profile);
+        manager->SetState(kMCOverlay_InitFileCheck);
+        mStage++;
+        mType = 0;
+        break;
+    case 1:
+        if (memCard->GetNumFiles()) {
+            mMissingSavedFileTypeFlags &= ~1;
+        }
+        if (manager->mSelectedDevice == 0) {
+            mProfileFile = manager->mpMemCard->GetLastSavedFile();
+            if (mProfileFile == -1) {
+                mProfileFile = 0;
+            }
+        }
+        manager->readSetFileType(kMCFileType_Replay);
+        manager->SetState(kMCOverlay_InitFileCheck);
+        mStage++;
+        mType = 1;
+        break;
+    case 2:
+        if (memCard->GetNumFiles()) {
+            mMissingSavedFileTypeFlags &= ~4;
+        }
+        mStage++;
+    case 3:
+        if (manager->mSelectedDevice == 0) {
+            mCard1MissingSavedFileTypeFlags = mMissingSavedFileTypeFlags;
+        }
+        mFreespaceCheckDone = false;
+        break;
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/festatememcard", onInputBegin__15cFEStateMemCardP8cUIInput);
 #ifdef SKIP_ASM
