@@ -195,7 +195,7 @@ static inline tUnknownDeferEntry* DrawPatches_find(cPS2DeferManager* deferMan, c
 void cPS2BezierMan::DrawPatches()
 {
     cPS2GraphicsMan* graphics = static_cast<cPS2GraphicsMan*>(D_004A5B80);
-    unsigned long*& packet = graphics->Unknown5A00;
+    unsigned long*& packet = graphics->VifPtr;
     Unknown5364 = 0;
     graphics->SetTextureClamp(0);
     graphics->m_currentDrawState->Unknown0[0] |= 0x30;
@@ -254,7 +254,7 @@ void cPS2BezierMan::DrawPatches()
     graphics->m_currentDrawState->Unknown0[0] = (graphics->m_currentDrawState->Unknown0[0] & ~0x3C0) | 0x40;
     graphics->m_currentDrawState->UnknownC &= 0xC0000000;
     graphics->m_currentDrawState->Unknown8 =
-        (graphics->m_currentDrawState->Unknown8 & ~0x1F) | (deferMan->Unknown69CC4 & 0x1F);
+        (graphics->m_currentDrawState->Unknown8 & ~0x1F) | (deferMan->mActivePortIndex & 0x1F);
     sDrawState* state = graphics->m_currentDrawState;
     const cDrawStateList* list = deferMan->func_00394ED0(
         state, DrawPatches_hash(state->Unknown0[0] ^ state->Unknown0[1] ^ state->Unknown8 ^ state->UnknownC));
@@ -557,12 +557,12 @@ void cPS2BezierMan::func_0038CA70(int level, int index, const tUnknownPatchEntry
         bool flag = false;
         cPS2DeferManager* deferMan = graphics->mpDeferMan;
         sDrawState* state = graphics->m_currentDrawState;
-        if (deferMan->NumPackets < 0xA28) {
-            state->Unknown8 = (state->Unknown8 & ~0x1F) | (deferMan->Unknown69CC4 & 0x1F);
+        if (deferMan->mNumSubmitDMA < 0xA28) {
+            state->Unknown8 = (state->Unknown8 & ~0x1F) | (deferMan->mActivePortIndex & 0x1F);
             int unknown = deferMan->Unknown69CC0;
             tUnknownDeferPacket* packets = reinterpret_cast<tUnknownDeferPacket*>(
                 reinterpret_cast<unsigned int>(deferMan->Packets) | 0x30000000);
-            tUnknownDeferPacket* deferPacket = &packets[deferMan->NumPackets++];
+            tUnknownDeferPacket* deferPacket = &packets[deferMan->mNumSubmitDMA++];
             deferPacket->DrawState = *state;
             deferPacket->Start = start;
             deferPacket->End = end;
@@ -649,12 +649,12 @@ void cPS2BezierMan::func_0038CE20(int index, const tUnknownPatchEntry* entry, co
     bool flag = false;
     cPS2DeferManager* deferMan = graphics->mpDeferMan;
     sDrawState* state = graphics->m_currentDrawState;
-    if (deferMan->NumPackets < 0xA28) {
-        state->Unknown8 = (state->Unknown8 & ~0x1F) | (deferMan->Unknown69CC4 & 0x1F);
+    if (deferMan->mNumSubmitDMA < 0xA28) {
+        state->Unknown8 = (state->Unknown8 & ~0x1F) | (deferMan->mActivePortIndex & 0x1F);
         int unknown = deferMan->Unknown69CC0;
         tUnknownDeferPacket* packets =
             reinterpret_cast<tUnknownDeferPacket*>(reinterpret_cast<unsigned int>(deferMan->Packets) | 0x30000000);
-        tUnknownDeferPacket* deferPacket = &packets[deferMan->NumPackets++];
+        tUnknownDeferPacket* deferPacket = &packets[deferMan->mNumSubmitDMA++];
         deferPacket->DrawState = *state;
         deferPacket->Start = start;
         deferPacket->End = end;
@@ -733,12 +733,12 @@ void cPS2BezierMan::func_0038D168(const tUnknownBezierCacheEntry* cacheEntry, co
     bool flag = true;
     cPS2DeferManager* deferMan = graphics->mpDeferMan;
     sDrawState* state = graphics->m_currentDrawState;
-    if (deferMan->NumPackets < 0xA28) {
-        state->Unknown8 = (state->Unknown8 & ~0x1F) | (deferMan->Unknown69CC4 & 0x1F);
+    if (deferMan->mNumSubmitDMA < 0xA28) {
+        state->Unknown8 = (state->Unknown8 & ~0x1F) | (deferMan->mActivePortIndex & 0x1F);
         int unknown = deferMan->Unknown69CC0;
         tUnknownDeferPacket* packets =
             reinterpret_cast<tUnknownDeferPacket*>(reinterpret_cast<unsigned int>(deferMan->Packets) | 0x30000000);
-        tUnknownDeferPacket* deferPacket = &packets[deferMan->NumPackets++];
+        tUnknownDeferPacket* deferPacket = &packets[deferMan->mNumSubmitDMA++];
         deferPacket->DrawState = *state;
         deferPacket->Start = start;
         deferPacket->End = end;
@@ -781,12 +781,12 @@ void cPS2BezierMan::func_0038D448(int type, const int* programs, const tUnknownP
             packet = end;
             cPS2DeferManager* deferMan = graphics->mpDeferMan;
             sDrawState* state = graphics->m_currentDrawState;
-            if (deferMan->NumPackets < 0xA28) {
-                state->Unknown8 = (deferMan->Unknown69CC4 & 0x1F) | (state->Unknown8 & ~0x1F);
+            if (deferMan->mNumSubmitDMA < 0xA28) {
+                state->Unknown8 = (deferMan->mActivePortIndex & 0x1F) | (state->Unknown8 & ~0x1F);
                 int unknown = deferMan->Unknown69CC0;
                 tUnknownDeferPacket* packets = reinterpret_cast<tUnknownDeferPacket*>(
                     reinterpret_cast<unsigned int>(deferMan->Packets) | 0x30000000);
-                tUnknownDeferPacket* deferPacket = &packets[deferMan->NumPackets++];
+                tUnknownDeferPacket* deferPacket = &packets[deferMan->mNumSubmitDMA++];
                 deferPacket->DrawState = *state;
                 deferPacket->Start = start;
                 deferPacket->End = end;
@@ -874,12 +874,12 @@ void cPS2BezierMan::func_0038D690(const tPatchRecord* patch, const tUnknownPatch
             bool flag = false;
             cPS2DeferManager* deferMan = graphics->mpDeferMan;
             sDrawState* state = graphics->m_currentDrawState;
-            if (deferMan->NumPackets < 0xA28) {
-                state->Unknown8 = (state->Unknown8 & ~0x1F) | (deferMan->Unknown69CC4 & 0x1F);
+            if (deferMan->mNumSubmitDMA < 0xA28) {
+                state->Unknown8 = (state->Unknown8 & ~0x1F) | (deferMan->mActivePortIndex & 0x1F);
                 int unknown = deferMan->Unknown69CC0;
                 tUnknownDeferPacket* packets = reinterpret_cast<tUnknownDeferPacket*>(
                     reinterpret_cast<unsigned int>(deferMan->Packets) | 0x30000000);
-                tUnknownDeferPacket* deferPacket = &packets[deferMan->NumPackets++];
+                tUnknownDeferPacket* deferPacket = &packets[deferMan->mNumSubmitDMA++];
                 deferPacket->DrawState = *state;
                 deferPacket->Start = start;
                 deferPacket->End = end;

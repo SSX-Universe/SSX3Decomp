@@ -11,12 +11,12 @@ Snapshot as of 2026-12-08.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 11,321 | 74.94% |
-| Partial | 367 | 2.43% |
+| Matching | 11,322 | 74.95% |
+| Partial | 366 | 2.42% |
 | Not started | 3,418 | 22.63% |
 | **Total** | **15,106** | |
 
-Code matched: 2,093,216 of 3,333,344 bytes (62.80%).
+Code matched: 2,093,952 of 3,333,344 bytes (62.82%).
 
 ## Per-file summary
 
@@ -38,7 +38,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ai/rider` | 97 | 7 | 2 | 106 |
 | `sound/ssxSpeech` | 101 | 1 | 0 | 102 |
 | `be/beintreward` | 101 | 0 | 0 | 101 |
-| `render/ps2graphicsman` | 77 | 19 | 37 | 133 |
+| `render/ps2graphicsman` | 78 | 18 | 37 | 133 |
 | `util/bxps2memcard` | 91 | 0 | 2 | 93 |
 | `fe/festatenetaccount` | 85 | 3 | 1 | 89 |
 | `fe/festatenetmainmenu` | 83 | 5 | 0 | 88 |
@@ -35056,7 +35056,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `render/ps2graphicsman`
 
-77 matching, 19 partial, 37 not started (133 total)
+78 matching, 18 partial, 37 not started (133 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -35095,6 +35095,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cPS2GraphicsMan::GetMeshQuad(tInstanceRecord const *, int, t3Vector *, t2Vector *, tARGB *)` | Matching | 99.98% | 408 |
 | `cPS2GridMesh::Update(t3Vector *)` | Partial | 99.73% | 296 |
 | `cPS2GridMesh::Update(t2Vector *)` | Partial | 99.72% | 288 |
+| `cPS2GraphicsMan::DrawFrame` | Matching | 99.46% | 736 |
 | `cPS2GraphicsMan::SetNewTextureData(int, SHAPE const *, bool)` | Matching | 99.29% | 616 |
 | `cPS2GraphicsMan::func_0037D968` | Partial | 99.24% | 640 |
 | `cPS2GraphicsMan::PopViewport` | Matching | 99.14% | 464 |
@@ -35114,7 +35115,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cPS2GraphicsMan::func_0037DF88(t4Vector const &, t4Vector const &)` | Matching | 97.83% | 184 |
 | `cPS2GraphicsMan::SetShadowCharMatrices(t4Matrix const &, t4Vector const &, t4Vector const &)` | Matching | 97.71% | 192 |
 | `cPS2GridMesh::func_00385A38(short *, int, t3Vector const &)` | Partial | 97.69% | 104 |
-| `cPS2GraphicsMan::DrawFrame` | Partial | 97.67% | 736 |
 | `cPS2GraphicsMan::func_00386DD0(tUnknownStrip const *, int, int, int, bool)` | Matching | 97.62% | 168 |
 | `cPS2GraphicsMan::func_00383770(int, int, int, int, int)` | Matching | 97.37% | 152 |
 | `cPS2GraphicsMan::Purge` | Matching | 97.22% | 144 |

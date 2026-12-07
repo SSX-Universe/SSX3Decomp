@@ -81,7 +81,7 @@ struct tUnknownCrowdInstance {
     /* 0x0D8 */ int mBank;
     /* 0x0DC */ char Unknown0DC[0x4];
     /* 0x0E0 */ tUnknownCrowdEntry mEntries[3];
-    /* 0x170 */ int Unknown170;
+    /* 0x170 */ int mNumCrowdAmbience;
     /* 0x174 */ int mHandle;
     /* 0x178 */ int mVolume;
     /* 0x17C */ float* mVolControl;
@@ -132,7 +132,7 @@ public:
     // cMidiSys up to 0x14: cBankSys::mBank and mPatch (per play-options level: the bank and sound id of the
     // sound being started) at 0x4 and 0x8.
     /* 0x14 */ int mNumInstances;
-    /* 0x18 */ tUnknownCrowdInstance* mInstances;
+    /* 0x18 */ tUnknownCrowdInstance* mpCrowdInstances;
     /* 0x1C */ tUnknownCrowdData CrowdData[3];
 };
 

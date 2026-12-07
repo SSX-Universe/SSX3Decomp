@@ -102,7 +102,7 @@ void cPS2GraphicsMan::PushViewport()
 {
     sViewportStack& top = ViewportStack[mViewportStackIdx];
     top.Scissor = Scissor;
-    top.ScissorIndex = mpDeferMan->Unknown69CC4;
+    top.ScissorIndex = mpDeferMan->mActivePortIndex;
     top.Unknown024 = Unknown590C;
     top.Unknown028 = Unknown5908;
     top.Unknown060 = Unknown6AF0;
@@ -135,7 +135,7 @@ void cPS2GraphicsMan::PopViewport()
     if (top.ScissorIndex == -1) {
         mpDeferMan->func_00364B88(Scissor);
     } else {
-        mpDeferMan->Unknown69CC4 = top.ScissorIndex;
+        mpDeferMan->mActivePortIndex = top.ScissorIndex;
     }
     Unknown590C = top.Unknown024;
     Unknown5908 = top.Unknown028;
@@ -336,35 +336,32 @@ void cPS2GraphicsMan::SetTVDisplayFormat(const tTVDisplayFormat& format)
 
 INCLUDE_ASM("render/ps2graphicsman", DrawFrame__15cPS2GraphicsMan);
 #ifdef SKIP_ASM
-// 97.67%: registers and the order of the buffer swap's stores. See docs/problematic_functions.md.
 // Ends the frame: builds the DMA chain from the deferred packets, hands it to the interrupt handlers, then
 // switches to the other packet and upload buffers and resets the draw state for the next frame.
 void cPS2GraphicsMan::DrawFrame()
 {
     static_cast<cGraphicsMan*>(this)->SetViewportWindow(tRect(0.0f, 0.0f, GetScreenWidth(), GetScreenHeight()), true);
     RestoreFrameLock();
-    unsigned long* chain = Unknown5A00;
-    char* upload = Unknown5A14;
+    unsigned long* chain = VifPtr;
+    char* upload = GifPtr;
     char* uploadHead;
     unsigned int head;
-    mpDeferMan->func_00363490(&Unknown5A00, &head, &Unknown5A14, &uploadHead);
+    mpDeferMan->func_00363490(&VifPtr, &head, &GifPtr, &uploadHead);
     WaitSema(Unknown5ACC);
     Unknown5AA4 = Unknown5A10;
-    Unknown5AAC = head;
-    Unknown5AB4 = uploadHead;
     Unknown5AA8 = chain;
+    Unknown5AAC = head;
     Unknown5AB0 = upload;
+    Unknown5AB4 = uploadHead;
     Unknown5A90[Unknown5AA4] = 2;
     SignalSema(Unknown5ACC);
     SignalSema(SemaId);
     Unknown5A10 = !Unknown5A10;
     Unknown5A24 = !Unknown5A24;
-    unsigned long* packets = reinterpret_cast<unsigned long*>(Unknown5A0C + Unknown5A10 * 0xCCC80);
-    Unknown5A14 = Unknown5A20 + Unknown5A24 * 0x26600;
-    Unknown5A00 = Unknown5A04 = packets;
-    Unknown5A18 = Unknown5A14;
-    InvalidDCache(packets, reinterpret_cast<char*>(packets) + 0xCCC80);
-    InvalidDCache(Unknown5A14, Unknown5A14 + 0x26600);
+    VifPtr = VifBuff = reinterpret_cast<unsigned long*>(Unknown5A0C + Unknown5A10 * 0xCCC80);
+    GifPtr = GifBuff = Unknown5A20 + Unknown5A24 * 0x26600;
+    InvalidDCache(VifPtr, reinterpret_cast<char*>(VifPtr) + 0xCCC80);
+    InvalidDCache(GifPtr, GifPtr + 0x26600);
     SetDefaultDrawState();
     mpDeferMan->func_00362CC8();
     mpTexMan->func_003673D0();
@@ -448,7 +445,7 @@ void cPS2GraphicsMan::DrawSprite(const t4Vector& position, const t2Vector& size,
     if ((loCode & hiCode) != 0) {
         return;
     }
-    unsigned long* start = Unknown5A00;
+    unsigned long* start = VifPtr;
     unsigned long* p = reinterpret_cast<unsigned long*>(reinterpret_cast<unsigned int>(start) | 0x30000000);
     *reinterpret_cast<unsigned long long*>(p) = 0x10000005; // DMA cnt, 5 quadwords
     p[2] = 0;                                                 // VIF NOP
@@ -473,8 +470,8 @@ void cPS2GraphicsMan::DrawSprite(const t4Vector& position, const t2Vector& size,
     p[11] = static_cast<unsigned long>((int)hi.x) | (static_cast<unsigned long>((int)hi.y) << 16) |
             (static_cast<unsigned long>((int)(hi.z * hi.w)) << 32);
     p += 12;
-    Unknown5A00 = reinterpret_cast<unsigned long*>(reinterpret_cast<unsigned int>(p) & 0x0FFFFFFF);
-    AddDMAToWorld(start, Unknown5A00, false);
+    VifPtr = reinterpret_cast<unsigned long*>(reinterpret_cast<unsigned int>(p) & 0x0FFFFFFF);
+    AddDMAToWorld(start, VifPtr, false);
 }
 #endif
 
@@ -521,7 +518,7 @@ INCLUDE_ASM("render/ps2graphicsman", SetShadowCharMatrices__15cPS2GraphicsManRC8
 // uncached segment and points the current draw state at it.
 void cPS2GraphicsMan::SetShadowCharMatrices(const t4Matrix& matrix, const t4Vector& v1, const t4Vector& v2)
 {
-    unsigned long* start = Unknown5A00;
+    unsigned long* start = VifPtr;
     unsigned long* p = reinterpret_cast<unsigned long*>(reinterpret_cast<unsigned int>(start) | 0x30000000);
     p[0] = 0x60000007;
     p[1] = 0;
@@ -531,7 +528,7 @@ void cPS2GraphicsMan::SetShadowCharMatrices(const t4Matrix& matrix, const t4Vect
     *reinterpret_cast<t4Vector*>(p + 12) = v1;
     *reinterpret_cast<t4Vector*>(p + 14) = v2;
     p += 16;
-    Unknown5A00 = reinterpret_cast<unsigned long*>(reinterpret_cast<unsigned int>(p) & 0x0FFFFFFF);
+    VifPtr = reinterpret_cast<unsigned long*>(reinterpret_cast<unsigned int>(p) & 0x0FFFFFFF);
     m_currentDrawState->Unknown0[0] = (m_currentDrawState->Unknown0[0] & ~0x3C0) | 0x1C0;
     m_currentDrawState->UnknownC =
         (m_currentDrawState->UnknownC & 0xC0000000) | (reinterpret_cast<unsigned int>(start) & 0x3FFFFFFF);
@@ -942,11 +939,11 @@ INCLUDE_ASM("render/ps2graphicsman", LockFrameToTexture__15cPS2GraphicsManib);
 // Points the GS at a texture so later drawing goes into it. flag is unused on the PS2.
 bool cPS2GraphicsMan::LockFrameToTexture(int textureId, bool flag)
 {
-    unsigned long* start = Unknown5A00;
+    unsigned long* start = VifPtr;
     unsigned long* packet = reinterpret_cast<unsigned long*>(reinterpret_cast<unsigned int>(start) | 0x30000000);
     mpTexMan->func_00367DB8(textureId, packet);
-    Unknown5A00 = reinterpret_cast<unsigned long*>(reinterpret_cast<unsigned int>(packet) & 0x0FFFFFFF);
-    AddDMAToWorld(start, Unknown5A00, false);
+    VifPtr = reinterpret_cast<unsigned long*>(reinterpret_cast<unsigned int>(packet) & 0x0FFFFFFF);
+    AddDMAToWorld(start, VifPtr, false);
     return true;
 }
 #endif
@@ -956,7 +953,7 @@ INCLUDE_ASM("render/ps2graphicsman", RestoreFrameLock__15cPS2GraphicsMan);
 // Points the GS back at the frame buffer.
 bool cPS2GraphicsMan::RestoreFrameLock()
 {
-    unsigned long* start = Unknown5A00;
+    unsigned long* start = VifPtr;
     unsigned long* p = reinterpret_cast<unsigned long*>(reinterpret_cast<unsigned int>(start) | 0x30000000);
     p[0] = 0x10000006;         // DMA cnt, 6 quadwords
     p[1] = 0;                  // VIF NOP
@@ -992,8 +989,8 @@ bool cPS2GraphicsMan::RestoreFrameLock()
             (static_cast<unsigned long>((0x800 - (Unknown5A34 >> 1)) << 4) << 32);
     p[13] = 0x18;
     p += 14;
-    Unknown5A00 = reinterpret_cast<unsigned long*>(reinterpret_cast<unsigned int>(p) & 0x0FFFFFFF);
-    AddDMAToWorld(start, Unknown5A00, true);
+    VifPtr = reinterpret_cast<unsigned long*>(reinterpret_cast<unsigned int>(p) & 0x0FFFFFFF);
+    AddDMAToWorld(start, VifPtr, true);
     return false;
 }
 #endif
@@ -1058,11 +1055,11 @@ INCLUDE_ASM("render/ps2graphicsman", ShadowClearLockTexture__15cPS2GraphicsManiR
 // Fills a locked texture with a colour.
 void cPS2GraphicsMan::ShadowClearLockTexture(int textureId, const tARGB& colour)
 {
-    unsigned long* start = Unknown5A00;
+    unsigned long* start = VifPtr;
     unsigned long* packet = reinterpret_cast<unsigned long*>(reinterpret_cast<unsigned int>(start) | 0x30000000);
     mpTexMan->func_00367F18(textureId, colour, packet);
-    Unknown5A00 = reinterpret_cast<unsigned long*>(reinterpret_cast<unsigned int>(packet) & 0x0FFFFFFF);
-    AddDMAToWorld(start, Unknown5A00, true);
+    VifPtr = reinterpret_cast<unsigned long*>(reinterpret_cast<unsigned int>(packet) & 0x0FFFFFFF);
+    AddDMAToWorld(start, VifPtr, true);
 }
 #endif
 
@@ -1386,7 +1383,7 @@ void cPS2GraphicsMan::RenderParticleEmitter(const tParticleEmitter& emitter)
     CurrentDrawState()->UnknownC &= 0xC0000000;
     SetAlphaSort(2, 0);
     SetDrawLayer(7);
-    unsigned long* start = Unknown5A00;
+    unsigned long* start = VifPtr;
     unsigned long* q = reinterpret_cast<unsigned long*>(D_004A4474->func_0038F460(reinterpret_cast<char*>(start), -1, 0));
     q[0] = 0x10000017;
     q[1] = 0;
@@ -1397,11 +1394,11 @@ void cPS2GraphicsMan::RenderParticleEmitter(const tParticleEmitter& emitter)
     q[0] = (unsigned long)((reinterpret_cast<unsigned int>(D_0) >> 3) | 0x14000000) << 32; // VIF MSCAL
     q[1] = 0x1100000000000000;
     q += 2;
-    Unknown5A00 = reinterpret_cast<unsigned long*>(D_004A4474->func_0038F668(reinterpret_cast<char*>(q), 4));
+    VifPtr = reinterpret_cast<unsigned long*>(D_004A4474->func_0038F668(reinterpret_cast<char*>(q), 4));
     if (Unknown6B90 == 0) {
         func_0037D968();
     }
-    AddDMAToWorld(start, Unknown5A00, false);
+    AddDMAToWorld(start, VifPtr, false);
     PopDrawState();
 }
 #endif
@@ -1829,7 +1826,7 @@ void cPS2GridMesh::Render(const t4Matrix* instanceMatrix, int texture, t4Matrix*
     m_pGfxMan->CurrentDrawState()->Unknown0[0] = (m_pGfxMan->CurrentDrawState()->Unknown0[0] & ~0x3C0) | 0xC0;
     m_pGfxMan->CurrentDrawState()->UnknownC &= 0xC0000000;
     m_pGfxMan->SetTexture(texture, 0);
-    unsigned long* start = m_pGfxMan->Unknown5A00;
+    unsigned long* start = m_pGfxMan->VifPtr;
     t4Matrix matrix = *instanceMatrix;
     t4Vector scale(Scale, Scale, Scale, 1.0f);
     t4Matrix scaled = instanceMatrix->scale(scale);
@@ -1842,21 +1839,21 @@ void cPS2GridMesh::Render(const t4Matrix* instanceMatrix, int texture, t4Matrix*
     packet += 2;
     unsigned long* end = reinterpret_cast<unsigned long*>(D_004A4474->func_0038F668(reinterpret_cast<char*>(packet), 4));
     cPS2DeferManager* deferMan = m_pGfxMan->mpDeferMan;
-    unsigned long* current = m_pGfxMan->Unknown5A00;
+    unsigned long* current = m_pGfxMan->VifPtr;
     sDrawState* state = m_pGfxMan->m_currentDrawState;
-    if (deferMan->NumPackets < 0xA28) {
-        state->Unknown8 = (state->Unknown8 & ~0x1F) | (deferMan->Unknown69CC4 & 0x1F);
+    if (deferMan->mNumSubmitDMA < 0xA28) {
+        state->Unknown8 = (state->Unknown8 & ~0x1F) | (deferMan->mActivePortIndex & 0x1F);
         int unknown = deferMan->Unknown69CC0;
         tUnknownDeferPacket* packets =
             reinterpret_cast<tUnknownDeferPacket*>(0x30000000 | reinterpret_cast<unsigned int>(deferMan->Packets));
-        tUnknownDeferPacket* deferPacket = &packets[deferMan->NumPackets++];
+        tUnknownDeferPacket* deferPacket = &packets[deferMan->mNumSubmitDMA++];
         deferPacket->DrawState = *state;
         deferPacket->Start = current;
         deferPacket->Unknown1C = unknown;
         deferPacket->Flag = false;
         deferPacket->End = end;
     }
-    m_pGfxMan->Unknown5A00 = end + 2;
+    m_pGfxMan->VifPtr = end + 2;
 }
 #endif
 
@@ -2033,12 +2030,12 @@ void cPS2GraphicsMan::RenderBoardWake(tBoardWakeVertex** verts, int numSegs, int
     if (Unknown6B90 == 0) {
         func_0037D968();
     }
-    unsigned long* start = Unknown5A00;
+    unsigned long* start = VifPtr;
     MEM_fill(D_004A5B84, 0, 0x30);
     for (int i = 0; i < numSegs - 1; i++) {
         func_003885E0(verts, currentLine, maxLines, numLines, i, i + 1, taperStart, taperStep);
     }
-    AddDMAToWorld(start, Unknown5A00, false);
+    AddDMAToWorld(start, VifPtr, false);
     CurrentDrawState()->Unknown0[0] &= ~0x3C0;
     CurrentDrawState()->UnknownC &= 0xC0000000;
     SetDefaultDrawState();

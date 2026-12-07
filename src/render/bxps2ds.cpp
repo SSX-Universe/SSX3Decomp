@@ -225,7 +225,7 @@ void cPS2DeferManager::func_00363490(unsigned long** chain, unsigned int* head, 
             ends[k] = hi;
         }
         ends[2] = NumSortSlots;
-        Unknown69CC4 = -1;
+        mActivePortIndex = -1;
         const cDrawStateList* current = 0;
         index = 0;
         for (int seg = 0; seg < 3; seg++) {
@@ -257,7 +257,7 @@ void cPS2DeferManager::func_00363490(unsigned long** chain, unsigned int* head, 
                 for (int i = 0; i < gfx->NumPathEventsCur0; i++) {
                     gfx->func_0036AC00(i, &p, upload);
                 }
-                Unknown69CC4 = -1;
+                mActivePortIndex = -1;
                 Unknown69CA8 = sDrawState::s_defaultDrawState;
                 current = 0;
                 func_00364360(&p);
@@ -282,7 +282,7 @@ void cPS2DeferManager::func_00363490(unsigned long** chain, unsigned int* head, 
                 for (int i = 0; i < gfx->NumPathEventsCur0; i++) {
                     gfx->func_003904A0(i, &p, upload);
                 }
-                Unknown69CC4 = -1;
+                mActivePortIndex = -1;
                 Unknown69CA8 = sDrawState::s_defaultDrawState;
                 current = 0;
                 func_00364360(&p);

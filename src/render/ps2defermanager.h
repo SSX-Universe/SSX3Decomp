@@ -52,7 +52,7 @@ struct tUnknownDeferSortSlot {
 
 class cPS2DeferManager {
 public:
-    /* 0x00000 */ int NumPackets;
+    /* 0x00000 */ int mNumSubmitDMA; // the queued packets (July 17 asserts: mNumSubmitDMA < kMaxSubmitDMA, mActivePortIndex >= 0)
     /* 0x00004 */ char Unknown00004[0x7C];
     /* 0x00080 */ tUnknownDeferPacket Packets[0xA28];
     /* 0x51480 */ char Unknown51480[0x57494 - 0x51480];
@@ -67,11 +67,11 @@ public:
     /* 0x69CA8 */ sDrawState Unknown69CA8;              // the draw state the chain was last set to
     char Unknown69CBC[0x69CC0 - 0x69CBC];
     /* 0x69CC0 */ int Unknown69CC0;
-    /* 0x69CC4 */ int Unknown69CC4; // the current scissor's index in a table; -1 for none (func_00364B88)
+    /* 0x69CC4 */ int mActivePortIndex; // the current scissor's index in a table; -1 for none (func_00364B88)
 
     tUnknownDeferEntry* Find(const cDrawStateList* drawStateList, cTexKey texKey, unsigned char hash,
                              int unknown);
-    // Unnamed: finds the scissor in its table or adds it, and makes it current (Unknown69CC4).
+    // Unnamed: finds the scissor in its table or adds it, and makes it current (mActivePortIndex).
     void func_00364B88(const tUnknownScissor& scissor);
     // Takes the graphics manager's view matrices (from cPS2GraphicsMan::Unknown5780; it compares 0xE0 bytes in).
     void func_003645B8(const t4Matrix* matrices);

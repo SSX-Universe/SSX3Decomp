@@ -23,9 +23,9 @@ INCLUDE_ASM("render/beziercache", func_00372B78__19tUnknownBezierCacheiiiiii);
 void tUnknownBezierCache::func_00372B78(int num0, int num1, int num2, int blocks0, int blocks1, int blocks2)
 {
     float u;
-    Unknown000[0] = num0;
-    Unknown000[1] = num1;
-    Unknown000[2] = num2;
+    mCacheSize[0] = num0;
+    mCacheSize[1] = num1;
+    mCacheSize[2] = num2;
     Unknown00C[0] = new ("4x4CacheRecord", 0, 0) char[num0 * sizeof(tUnknownBezierCacheEntry)];
     Unknown00C[1] = new ("6x6CacheRecord", 0, 0) char[num1 * sizeof(tUnknownBezierCacheEntry)];
     Unknown00C[2] = new ("8x8CacheRecord", 0, 0) char[num2 * sizeof(tUnknownBezierCacheEntry)];
@@ -42,17 +42,17 @@ void tUnknownBezierCache::func_00372B78(int num0, int num1, int num2, int blocks
     Unknown030[0] = Unknown024[0];
     Unknown030[1] = Unknown024[1];
     Unknown030[2] = Unknown024[2];
-    Unknown03C[0] = 0;
-    Unknown03C[1] = 0;
-    Unknown03C[2] = 0;
+    mFreeListSP[0] = 0;
+    mFreeListSP[1] = 0;
+    mFreeListSP[2] = 0;
     for (int i = 0; i < num0; i++) {
-        Unknown030[0][Unknown03C[0]++] = i;
+        Unknown030[0][mFreeListSP[0]++] = i;
     }
     for (int i = 0; i < num1; i++) {
-        Unknown030[1][Unknown03C[1]++] = i;
+        Unknown030[1][mFreeListSP[1]++] = i;
     }
     for (int i = 0; i < num2; i++) {
-        Unknown030[2][Unknown03C[2]++] = i;
+        Unknown030[2][mFreeListSP[2]++] = i;
     }
 
     Unknown048[0] = (new ("4x4PosCache", 0, 0) tUnknownBezierGrid<t3Vector, 4>[num0])->V[0];
@@ -83,12 +83,12 @@ void tUnknownBezierCache::func_00372B78(int num0, int num1, int num2, int blocks
     Unknown19C[0] = 4;
     Unknown19C[1] = 6;
     Unknown19C[2] = 8;
-    Unknown1A8[0] = blocks0;
-    Unknown1A8[1] = blocks1;
-    Unknown1A8[2] = blocks2;
+    mNrmCacheSize[0] = blocks0;
+    mNrmCacheSize[1] = blocks1;
+    mNrmCacheSize[2] = blocks2;
 
     for (int level = 0; level < 3; level++) {
-        for (int i = 0; i < Unknown000[level]; i++) {
+        for (int i = 0; i < mCacheSize[level]; i++) {
             Unknown018[level][i].Unknown8 = -1;
         }
     }
@@ -114,17 +114,17 @@ void tUnknownBezierCache::func_00372B78(int num0, int num1, int num2, int blocks
     Unknown1CC[0] = Unknown1C0[0];
     Unknown1CC[1] = Unknown1C0[1];
     Unknown1CC[2] = Unknown1C0[2];
-    Unknown1D8[0] = 0;
-    Unknown1D8[1] = 0;
-    Unknown1D8[2] = 0;
+    mFreeNrmListSP[0] = 0;
+    mFreeNrmListSP[1] = 0;
+    mFreeNrmListSP[2] = 0;
     for (int i = 0; i < blocks0; i++) {
-        Unknown1CC[0][Unknown1D8[0]++] = i;
+        Unknown1CC[0][mFreeNrmListSP[0]++] = i;
     }
     for (int i = 0; i < blocks1; i++) {
-        Unknown1CC[1][Unknown1D8[1]++] = i;
+        Unknown1CC[1][mFreeNrmListSP[1]++] = i;
     }
     for (int i = 0; i < blocks2; i++) {
-        Unknown1CC[2][Unknown1D8[2]++] = i;
+        Unknown1CC[2][mFreeNrmListSP[2]++] = i;
     }
 
     for (int i = 0; i < 4; i++) {
@@ -242,45 +242,45 @@ INCLUDE_ASM("render/beziercache", func_003739D0__19tUnknownBezierCache);
 // Empties every level's tables and refills the free lists.
 void tUnknownBezierCache::func_003739D0()
 {
-    int num0 = Unknown000[0];
-    int num1 = Unknown000[1];
-    int num2 = Unknown000[2];
+    int num0 = mCacheSize[0];
+    int num1 = mCacheSize[1];
+    int num2 = mCacheSize[2];
     MEM_fill(Unknown00C[0], 0, num0 * 12);
     MEM_fill(Unknown00C[1], 0, num1 * 12);
     MEM_fill(Unknown00C[2], 0, num2 * 12);
-    Unknown03C[0] = 0;
-    Unknown03C[1] = 0;
-    Unknown03C[2] = 0;
+    mFreeListSP[0] = 0;
+    mFreeListSP[1] = 0;
+    mFreeListSP[2] = 0;
     for (int i = 0; i < num0; i++) {
-        Unknown030[0][Unknown03C[0]++] = i;
+        Unknown030[0][mFreeListSP[0]++] = i;
     }
     for (int i = 0; i < num1; i++) {
-        Unknown030[1][Unknown03C[1]++] = i;
+        Unknown030[1][mFreeListSP[1]++] = i;
     }
     for (int i = 0; i < num2; i++) {
-        Unknown030[2][Unknown03C[2]++] = i;
+        Unknown030[2][mFreeListSP[2]++] = i;
     }
-    int blocks0 = Unknown1A8[0];
-    int blocks1 = Unknown1A8[1];
-    int blocks2 = Unknown1A8[2];
+    int blocks0 = mNrmCacheSize[0];
+    int blocks1 = mNrmCacheSize[1];
+    int blocks2 = mNrmCacheSize[2];
     for (int level = 0; level < 3; level++) {
-        for (int i = 0; i < Unknown000[level]; i++) {
+        for (int i = 0; i < mCacheSize[level]; i++) {
             Unknown018[level][i].Unknown8 = -1;
             Unknown018[level][i].Unknown4 = 0;
             Unknown018[level][i].Patch = 0;
         }
     }
-    Unknown1D8[0] = 0;
-    Unknown1D8[1] = 0;
-    Unknown1D8[2] = 0;
+    mFreeNrmListSP[0] = 0;
+    mFreeNrmListSP[1] = 0;
+    mFreeNrmListSP[2] = 0;
     for (int i = 0; i < blocks0; i++) {
-        Unknown1CC[0][Unknown1D8[0]++] = i;
+        Unknown1CC[0][mFreeNrmListSP[0]++] = i;
     }
     for (int i = 0; i < blocks1; i++) {
-        Unknown1CC[1][Unknown1D8[1]++] = i;
+        Unknown1CC[1][mFreeNrmListSP[1]++] = i;
     }
     for (int i = 0; i < blocks2; i++) {
-        Unknown1CC[2][Unknown1D8[2]++] = i;
+        Unknown1CC[2][mFreeNrmListSP[2]++] = i;
     }
 }
 #endif

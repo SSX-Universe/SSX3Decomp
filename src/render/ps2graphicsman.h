@@ -188,19 +188,19 @@ public:
     {
         cPS2DeferManager* deferMan = mpDeferMan;
         sDrawState* drawState = m_currentDrawState;
-        if (deferMan->NumPackets < 0xA28) {
-            drawState->Unknown8 = (drawState->Unknown8 & ~0x1F) | (deferMan->Unknown69CC4 & 0x1F);
+        if (deferMan->mNumSubmitDMA < 0xA28) {
+            drawState->Unknown8 = (drawState->Unknown8 & ~0x1F) | (deferMan->mActivePortIndex & 0x1F);
             int unknown = deferMan->Unknown69CC0;
             tUnknownDeferPacket* packets = reinterpret_cast<tUnknownDeferPacket*>(
                 reinterpret_cast<unsigned int>(deferMan->Packets) | 0x30000000);
-            tUnknownDeferPacket* packet = &packets[deferMan->NumPackets++];
+            tUnknownDeferPacket* packet = &packets[deferMan->mNumSubmitDMA++];
             packet->DrawState = *drawState;
             packet->Start = start;
             packet->End = end;
             packet->Unknown1C = unknown;
             packet->Flag = flag;
         }
-        Unknown5A00 += 2;
+        VifPtr += 2;
     }
     // Unnamed: fits the window to the screen and stores it in Scissor.
     void func_00376938(float x, float y, float w, float h);
@@ -321,13 +321,13 @@ public:
     /* 0x59EC */ unsigned int Unknown59EC[3]; // an RGB scale, 128 is 1.0 (func_0037C570/func_0037C638)
     /* 0x59F8 */ unsigned int ScreenFade; // 128 is black, 0 full brightness
     /* 0x59FC */ char Unknown59FC[0x4];
-    /* 0x5A00 */ unsigned long* Unknown5A00; // where the next DMA packet is written
-    /* 0x5A04 */ unsigned long* Unknown5A04; // the start of this frame's packet buffer
+    /* 0x5A00 */ unsigned long* VifPtr; // where the next DMA packet is written (VifPtr, VifBuff, GifPtr, GifBuff: July 17 asserts "VifPtr - VifBuff <= kVifBuffSize")
+    /* 0x5A04 */ unsigned long* VifBuff; // the start of this frame's packet buffer
     /* 0x5A08 */ char Unknown5A08[0x4];
     /* 0x5A0C */ char* Unknown5A0C; // two 0xCCC80-byte packet buffers, one per frame (DrawFrame swaps them)
     /* 0x5A10 */ int Unknown5A10;   // which packet buffer this frame writes
-    /* 0x5A14 */ char* Unknown5A14; // where the next texture upload is written (cPS2DeferManager::func_00363490)
-    /* 0x5A18 */ char* Unknown5A18; // the start of this frame's upload buffer
+    /* 0x5A14 */ char* GifPtr; // where the next texture upload is written (cPS2DeferManager::func_00363490)
+    /* 0x5A18 */ char* GifBuff; // the start of this frame's upload buffer
     /* 0x5A1C */ char Unknown5A1C[0x4];
     /* 0x5A20 */ char* Unknown5A20; // two 0x26600-byte texture upload buffers
     /* 0x5A24 */ int Unknown5A24;   // which upload buffer this frame writes

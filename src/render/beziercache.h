@@ -46,12 +46,12 @@ struct tUnknownBezierCache {
     void func_00374AE0(int count, const tUnknownMixedPatchEntry* entries, int level, int view);
     void func_00374B38(); // unnamed; DrawPatches calls it in view 0
 
-    /* 0x000 */ int Unknown000[3];                     // entries per level
+    /* 0x000 */ int mCacheSize[3];                     // entries per level
     /* 0x00C */ char* Unknown00C[3];                   // the entry buffers ("4x4CacheRecord" etc.), 12 bytes per entry
     /* 0x018 */ tUnknownBezierCacheEntry* Unknown018[3]; // the same buffers as entries
     /* 0x024 */ int* Unknown024[3];                    // "4x4FreeList" etc.
     /* 0x030 */ int* Unknown030[3];                    // the same: free entry indices
-    /* 0x03C */ int Unknown03C[3];                     // number of free entry indices
+    /* 0x03C */ int mFreeListSP[3];                     // number of free entry indices
     /* 0x048 */ t3Vector* Unknown048[3];               // "4x4PosCache" etc.: a 4x4/6x6/8x8 grid per entry
     /* 0x054 */ t2Vector* Unknown054[3];               // "4x4UVCache" etc.: a grid per entry
     /* 0x060 */ t2Vector* Unknown060[3];               // "4x4LMUVCache" etc.: a grid per entry
@@ -61,11 +61,11 @@ struct tUnknownBezierCache {
     /* 0x110 */ t4Vector Unknown110[8];
     /* 0x190 */ t4Vector* Unknown190[3];               // Unknown070, Unknown0B0 and Unknown110
     /* 0x19C */ int Unknown19C[3];                     // grid vertices along one side: 4, 6 and 8
-    /* 0x1A8 */ int Unknown1A8[3];                     // blocks per level
+    /* 0x1A8 */ int mNrmCacheSize[3];                     // blocks per level
     /* 0x1B4 */ t3Vector* Unknown1B4[3];               // "4x4NrmCache" etc.: a grid per block
     /* 0x1C0 */ int* Unknown1C0[3];                    // "4x4FreeNrmList" etc.
     /* 0x1CC */ int* Unknown1CC[3];                    // the same: free block indices
-    /* 0x1D8 */ int Unknown1D8[3];                     // number of free block indices
+    /* 0x1D8 */ int mFreeNrmListSP[3];                     // number of free block indices
     // Per level, the derivative rows (3u^2, 2u, 1, 0).
     /* 0x1F0 */ t4Vector Unknown1F0[4];
     /* 0x230 */ t4Vector Unknown230[6];
