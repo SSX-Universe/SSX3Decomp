@@ -369,6 +369,10 @@ struct SNDGLOBALSTATE {
     /* 0x334 */ volatile short currenttimerhz;     // PSP name; the rate servertick counts at
 };
 extern SNDGLOBALSTATE D_0050A8E8;
+// The channels SNDVOICEI_alloc has picked so far (name unknown).
+extern short D_0050AC20[];
+// The count in the high bytes of the last handle given out (the PSP's lasthandle, a static of SNDVOICEI_alloc).
+extern int lasthandle;
 
 // What D_0050AD00's pointer at 0xCB0 points to (layout from SNDPLATFORM_stop; names unknown).
 struct tUnknownSndVoiceTable {
@@ -412,7 +416,11 @@ struct CHANPUB {
     /* 0x23 */ unsigned char numchan;         // PSP name; the number of voices in voices
     /* 0x24 */ unsigned short rendermode;     // PSP name
     /* 0x26 */ unsigned char patchkey;      // PSP name; nonzero for the voices of a multi-key patch (iSNDpatchkey)
-    /* 0x27 */ char Unknown27[0x9];
+    /* 0x27 */ unsigned char ismaster;         // PSP name
+    /* 0x28 */ short masterchan;               // PSP name; the channel holding a multi-channel sound's handle
+    /* 0x2A */ unsigned char priority;         // PSP name
+    /* 0x2B */ char Unknown2B;
+    /* 0x2C */ unsigned int timestamp;         // PSP name; audiotick when the channel was last taken or freed
     /* 0x30 */ int fadePer100Hz;              // PSP name (a float there; 16.16 fixed point on the PS2)
     /* 0x34 */ int fadeTargetVol;             // PSP name (a float there); SNDautovol stores volume << 16
     /* 0x38 */ int programmedVol;             // PSP name (a float there); SNDvol stores volume << 16
