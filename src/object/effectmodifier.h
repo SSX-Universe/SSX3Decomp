@@ -148,6 +148,7 @@ public:
     cHaloModifier(const tAddHaloData& data, tInstanceRecord* instance);
     cHaloModifier(cBxReplayFrame* data);
     ~cHaloModifier();
+    virtual int getType();
 
     static int HaloCount;
 };
