@@ -36,6 +36,14 @@ struct tUnknownMixedPatchEntry {
     /* 0x10 */ unsigned char Lod[4];
 };
 
+// A patch func_0038CA70 queued without a pass (no source name).
+struct tUnknownQueuedPatch {
+    /* 0x0 */ short Textures[2]; // the patch's m_sTextures[0] and [1]
+    /* 0x4 */ int Level;
+    /* 0x8 */ tUnknownVifCacheEntry* Vif;
+    /* 0xC */ const tUnknownPatchEntry* Entry;
+};
+
 // The PS2 patch renderer (the PSP's cPSPBezierMan). Size 0x9C90. Only the members used by decompiled code are
 // declared.
 class cPS2BezierMan : public cBezierMan {
@@ -67,14 +75,17 @@ public:
     tUnknownVifCacheEntry* GetVifCache(int entry, int buffer);
     // Unnamed: queues the snow sparkles of a patch, as many as its size and the sparkle settings ask for.
     void func_0038D690(const tPatchRecord* patch, const tUnknownPatchEntry* entry, unsigned long*& packet);
+    // Unnamed: queues a patch whose cache entry is ready: a call of its cached VIF data and the passes the patch
+    // asks for, or, with none, records it in Unknown5368 (DrawPatches).
+    void func_0038CA70(int level, int index, const tUnknownPatchEntry* entry, unsigned long*& packet);
     // Unnamed: writes a cache entry's VIF packet (DrawPatches).
     void func_0038C788(int level, int index);
-    // Unnamed: queues a pass that uploads the cache entry's normals and Unknown360, then calls the cached VIF
-    // data (DrawPatches).
+    // Unnamed: queues the reflection pass, which uploads the cache entry's normals and Unknown360, then starts a
+    // VU1 program from programs (D_0044B9D0[level]) (DrawPatches).
     void func_0038D168(const tUnknownBezierCacheEntry* cacheEntry, const tPatchRecord* patch, int level,
-                       tUnknownVifCacheEntry* vif, const tUnknownPatchEntry* entry, unsigned long*& packet);
-    // Unnamed: adds a pass for each projective texture in mask over the patch's cached VIF data.
-    void func_0038D448(int type, tUnknownVifCacheEntry* vif, const tUnknownPatchEntry* entry, int mask,
+                       const int* programs, const tUnknownPatchEntry* entry, unsigned long*& packet);
+    // Unnamed: adds a pass for each projective texture in mask, each starting a VU1 program from programs.
+    void func_0038D448(int type, const int* programs, const tUnknownPatchEntry* entry, int mask,
                        unsigned long*& packet);
 
     /* 0x0008 */ char Unknown008[0x8];
@@ -109,8 +120,15 @@ public:
     /* 0x4A64 */ tUnknownPatchEntry Unknown4A64[50];
     /* 0x4D84 */ int Unknown4D84;
     /* 0x4D88 */ tUnknownMixedPatchEntry Unknown4D88[75];
-    /* 0x5364 */ char Unknown5364[0x492C];
+    /* 0x5364 */ int Unknown5364;
+    // Patches func_0038CA70 queued without a pass (the count isn't known; the array is sized to fill the class).
+    /* 0x5368 */ tUnknownQueuedPatch Unknown5368[1170];
+    char Unknown9C88[0x8];
 };
+
+// Per level, the VU1 program addresses the patch passes start (filled by func_00393048; pairs of words, of which
+// the passes read the first).
+extern int* D_0044B9D0[4];
 
 // Unnamed: see docs/unnamed_symbols.md.
 void func_0038C590(const t3Vector* points, const t2Vector* uvs, int n);
