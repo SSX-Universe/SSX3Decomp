@@ -151,6 +151,9 @@ void* FILE_loadbigheader(const char* name, int memFlags);
 void* func_003E1F08(const char* name, int memFlags);
 // Their atoms (static in the original): the size of a file, and a big file's header loaded into new memory.
 int func_003E1728(int priority, void* data);
+int func_003E1C00(int priority, void* data); // the atom of the two list loads below
+int func_003E1C98(int count, const char** names, void** results, int memFlags);
+int func_003E1D00(int count, const char** names, void** results, int memFlags);
 int func_003E1D68(int priority, void* data);
 
 // Loads a packed file into the caller's buffer of the given size.
