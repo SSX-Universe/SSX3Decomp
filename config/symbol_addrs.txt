@@ -6647,6 +6647,7 @@ func_002B4A08__9cMusicSysi = 0x002B4A08; //type:func
 func_002B4A20__9cMusicSysPCci = 0x002B4A20; //type:func
 func_002B4AA0__9cMusicSysi = 0x002B4AA0; //type:func
 func_002B4AE8__9cMusicSys = 0x002B4AE8; //type:func
+func_002B4AF0__9cMusicSys = 0x002B4AF0; //type:func
 WORLDTRIGGERMANAGER_Init__Fv = 0x002B4B08; //type:func
 WORLDTRIGGERMANAGER_DeInit__Fv = 0x002B4B48; //type:func
 __21cWorldTriggerInstance = 0x002B4B70; //type:func
