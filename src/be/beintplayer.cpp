@@ -823,5 +823,67 @@ int cBENewPlayerInterface::getDifficultyLevel(bool race) const
 #endif
 
 INCLUDE_ASM("be/beintplayer", func_00147D20__21cBENewPlayerInterfacei);
+#ifdef SKIP_ASM
+// Counts the difference up; at 2 the difficulty goes up a level (at most 2) and the count restarts.
+void cBENewPlayerInterface::func_00147D20(int race)
+{
+    int profile = 0;
+    int character = cBELibrary::getCharacterID(0);
+    short difficulty;
+    short difference;
+    if (race) {
+        difficulty = cBELibrary::profileLib[profile][character].RaceDifficulty;
+        difference = cBELibrary::profileLib[profile][character].RaceDifference;
+    } else {
+        difficulty = cBELibrary::profileLib[profile][character].FreestyleDifficulty;
+        difference = cBELibrary::profileLib[profile][character].FreestyleDifference;
+    }
+    difference++;
+    if (difference > 1) {
+        if (difficulty < 2) {
+            difficulty++;
+        }
+        difference = 0;
+    }
+    if (race) {
+        cBELibrary::profileLib[profile][character].RaceDifficulty = difficulty;
+        cBELibrary::profileLib[profile][character].RaceDifference = difference;
+    } else {
+        cBELibrary::profileLib[profile][character].FreestyleDifficulty = difficulty;
+        cBELibrary::profileLib[profile][character].FreestyleDifference = difference;
+    }
+}
+#endif
 
 INCLUDE_ASM("be/beintplayer", func_00147E18__21cBENewPlayerInterfacei);
+#ifdef SKIP_ASM
+// Counts the difference down; below -1 the difficulty goes down a level (at least 0) and the count restarts.
+void cBENewPlayerInterface::func_00147E18(int race)
+{
+    int profile = 0;
+    int character = cBELibrary::getCharacterID(0);
+    short difficulty;
+    short difference;
+    if (race) {
+        difficulty = cBELibrary::profileLib[profile][character].RaceDifficulty;
+        difference = cBELibrary::profileLib[profile][character].RaceDifference;
+    } else {
+        difficulty = cBELibrary::profileLib[profile][character].FreestyleDifficulty;
+        difference = cBELibrary::profileLib[profile][character].FreestyleDifference;
+    }
+    difference--;
+    if (difference < -1) {
+        if (difficulty != 0) {
+            difficulty--;
+        }
+        difference = 0;
+    }
+    if (race) {
+        cBELibrary::profileLib[profile][character].RaceDifficulty = difficulty;
+        cBELibrary::profileLib[profile][character].RaceDifference = difference;
+    } else {
+        cBELibrary::profileLib[profile][character].FreestyleDifficulty = difficulty;
+        cBELibrary::profileLib[profile][character].FreestyleDifference = difference;
+    }
+}
+#endif
