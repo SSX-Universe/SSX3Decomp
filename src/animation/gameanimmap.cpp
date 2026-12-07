@@ -19,8 +19,21 @@ static tWorldPainterRegionType UnknownInvalidRegionType(0xFF, 0xFFFFFF);
 #include "cfm_sav.h"
 
 INCLUDE_ASM("animation/gameanimmap", __12cGameAnimMap);
+#ifdef SKIP_ASM
+// 49.8%: same behaviour, see docs/problematic_functions.md.
+cGameAnimMap::cGameAnimMap()
+{
+    TheGameAnimMap = this;
+}
+#endif
 
-INCLUDE_ASM("animation/gameanimmap", func_00314DB0);
+INCLUDE_ASM("animation/gameanimmap", _$_12cGameAnimMap);
+#ifdef SKIP_ASM
+cGameAnimMap::~cGameAnimMap()
+{
+    TheGameAnimMap = 0;
+}
+#endif
 
 INCLUDE_ASM("animation/gameanimmap", initMap__12cGameAnimMap);
 #ifdef SKIP_ASM

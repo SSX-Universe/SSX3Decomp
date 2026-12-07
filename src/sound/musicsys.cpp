@@ -1346,4 +1346,10 @@ INCLUDE_RODATA("sound/musicsys", D_00483550);
 INCLUDE_RODATA("sound/musicsys", D_00483560);
 
 INCLUDE_ASM("sound/musicsys", func_002B4AF0__9cMusicSys);
+#ifdef SKIP_ASM
+unsigned long cMusicSys::func_002B4AF0()
+{
+    return (PlayedSongMask >> CurrentSong) & 1;
+}
+#endif
 

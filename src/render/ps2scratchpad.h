@@ -24,6 +24,9 @@ struct tUnknownScratchpadRing {
     // Copies out the current buffer up to end (a pointer into it), rounded up to a quadword.
     char* func_0038F668(char* end, int flags);
     void func_0038F6A8();
+    // The main-memory address that end (a pointer into the current buffer) copies out to, rounded up to a
+    // quadword (unnamed; see docs/unnamed_symbols.md).
+    char* func_0038F6D0(char* end);
     void func_0038F300(int mode); // unnamed: switches Unknown00 to mode
 };
 

@@ -277,7 +277,14 @@ float func_001762B8()
 }
 #endif
 
-INCLUDE_ASM("camera/trigger/triggeralgorithms", func_001762C8);
+INCLUDE_ASM("camera/trigger/triggeralgorithms", func_001762C8__Fv);
+#ifdef SKIP_ASM
+// Uncalled copy of cCameraAlgorithm::getTargetPos (docs/unnamed_symbols.md).
+t4Vector func_001762C8()
+{
+    return t4Vector::Zero;
+}
+#endif
 
 INCLUDE_ASM("camera/trigger/triggeralgorithms", func_001762E0__Fv);
 #ifdef SKIP_ASM
@@ -296,7 +303,14 @@ INCLUDE_ASM("camera/trigger/triggeralgorithms", func_00176318__Fv);
 void func_00176318() {}
 #endif
 
-INCLUDE_ASM("camera/trigger/triggeralgorithms", func_00176320);
+INCLUDE_ASM("camera/trigger/triggeralgorithms", func_00176320__Fv);
+#ifdef SKIP_ASM
+// Uncalled copy of a camera-base default that returns false (docs/unnamed_symbols.md).
+int func_00176320()
+{
+    return 0;
+}
+#endif
 
 INCLUDE_ASM("camera/trigger/triggeralgorithms", _$_16cScriptAlgorithm);
 #ifdef SKIP_ASM

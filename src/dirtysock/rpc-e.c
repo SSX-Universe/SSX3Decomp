@@ -190,10 +190,11 @@ int RpcDone(void)
 
 INCLUDE_ASM("dirtysock/rpc-e", RpcCall);
 #ifdef SKIP_ASM
-// 99.5%: same behaviour, see docs/problematic_functions.md.
 int RpcCall(RpcCallT* pCall, int iFlags, int iArg0, int iArg1, int iArg2, int iArg3, int iArg4, int iArg5, int iArg6,
             int* pResult)
 {
+    // Unused, but retail's frame has room for it (0x30 bytes).
+    int aUnused[12];
     return _RpcCall(pCall, iFlags, iArg0, iArg1, iArg2, iArg3, iArg4, iArg5, iArg6, pResult, iArg1);
 }
 #endif

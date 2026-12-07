@@ -391,7 +391,20 @@ void cBERewardDB::purge()
 
 INCLUDE_RODATA("be/bedbreward", D_0045AB78);
 
-INCLUDE_ASM("be/bedbreward", func_0015AEC0);
+INCLUDE_ASM("be/bedbreward", func_0015AEC0__11cBERewardDB);
+#ifdef SKIP_ASM
+void cBERewardDB::func_0015AEC0()
+{
+    if (mRewardFileIndex >= 0) {
+        tUnknownBoltFileManager* files = &SSXApp->m_pAptFE->mBoltFiles;
+        if (files->func_0019E238(0, mRewardFileIndex)) {
+            initRewards((char*)files->func_0019E330(0, mRewardFileIndex));
+            files->func_0019DC20(0, mRewardFileIndex);
+            mRewardFileIndex = -1;
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("be/bedbreward", getRewardName__C11cBERewardDBii);
 #ifdef SKIP_ASM

@@ -40,6 +40,7 @@ public:
     // The slot names, in slot order (PSP name; the PSP table is longer).
     static const char* GameAnimNames[518];
     cGameAnimMap();
+    ~cGameAnimMap();
     // Hashes the slot names, sorts the slots by hash and unmaps every slot.
     void initMap();
     tAnimID getMap(int id) const { return GameAnimMap[id]; }

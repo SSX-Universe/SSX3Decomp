@@ -81,7 +81,14 @@ void tUnknownScratchpadRing::func_0038F6A8()
 }
 #endif
 
-INCLUDE_ASM("render/ps2scratchpad", func_0038F6D0);
+INCLUDE_ASM("render/ps2scratchpad", func_0038F6D0__22tUnknownScratchpadRingPc);
+#ifdef SKIP_ASM
+char* tUnknownScratchpadRing::func_0038F6D0(char* end)
+{
+    int size = end - ScratchpadBuffers[CurBuffer];
+    return DestAddrs[CurBuffer] + ((size + (-size & 0xF)) >> 4 << 4);
+}
+#endif
 
 INCLUDE_ASM("render/ps2scratchpad", func_0038F708__FPvii);
 #ifdef SKIP_ASM

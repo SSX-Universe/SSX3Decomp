@@ -2,6 +2,7 @@
 #ifdef SKIP_ASM
 #include "realmem.h"
 #include "render/beziercache.h"
+#include "render/ps2bezierman.h"
 #include "world/worldcache.h"
 #endif
 
@@ -421,8 +422,34 @@ INCLUDE_RODATA("render/beziercache", D_00492868);
 INCLUDE_ASM("render/beziercache", func_003747A0__19tUnknownBezierCachePC12tPatchRecordiib);
 
 INCLUDE_ASM("render/beziercache", func_00374A88__19tUnknownBezierCacheiPC18tUnknownPatchEntryii);
+#ifdef SKIP_ASM
+void tUnknownBezierCache::func_00374A88(int count, const tUnknownPatchEntry* entries, int level, int view)
+{
+    unsigned int mask = (1 << view) | 0xC;
+    for (int i = 0; i < count; i++) {
+        int index = entries[i].Unknown0C;
+        if (index >= 0) {
+            tUnknownBezierCacheEntry* entry = Unknown018[level] + index;
+            entry->Unknown4 |= mask;
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("render/beziercache", func_00374AE0__19tUnknownBezierCacheiPC23tUnknownMixedPatchEntryii);
+#ifdef SKIP_ASM
+void tUnknownBezierCache::func_00374AE0(int count, const tUnknownMixedPatchEntry* entries, int level, int view)
+{
+    unsigned int mask = (1 << view) | 0xC;
+    for (int i = 0; i < count; i++) {
+        int index = entries[i].Unknown0C;
+        if (index >= 0) {
+            tUnknownBezierCacheEntry* entry = Unknown018[level] + index;
+            entry->Unknown4 |= mask;
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("render/beziercache", func_00374B38__19tUnknownBezierCache);
 

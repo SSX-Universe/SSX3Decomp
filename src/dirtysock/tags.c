@@ -716,7 +716,7 @@ INCLUDE_ASM("dirtysock/tags", TagFieldPrintf);
 
 INCLUDE_ASM("dirtysock/tags", TagFieldGetBulk);
 #ifdef SKIP_ASM
-// 8.3%: same behaviour, see docs/problematic_functions.md.
+// 93.8%: same behaviour, see docs/problematic_functions.md.
 // Copies the record's bulk text (what follows the "=" or ":" ending a line) into buffer, or defval when there is
 // none; returns the bulk text, or null.
 const char* TagFieldGetBulk(const char* record, const char* name, char* buffer, int buflen, const char* defval)
@@ -727,25 +727,36 @@ const char* TagFieldGetBulk(const char* record, const char* name, char* buffer, 
 
     for (; *data != 0; data++) {
         if (((*data == '=') || (*data == ':')) && (data[1] < 0x20)) {
-            break;
-        }
-    }
-    if ((*data != 0) && (data[1] != 0)) {
-        data += 2;
-        if (buffer != 0) {
-            buflen--;
-            src = data;
-            for (i = 0; (i < buflen) && (*src != 0); i++) {
-                buffer[i] = *src++;
+            if (data[1] == 0) {
+                break;
             }
-            buffer[i] = 0;
+            data += 2;
+            if (buffer != 0) {
+                buflen--;
+                i = 0;
+                if ((buflen > 0) && (*data != 0)) {
+                    src = data;
+                    do {
+                        buffer[i++] = *src++;
+                    } while ((i < buflen) && (*src != 0));
+                }
+                buffer[i] = 0;
+            }
+            return (const char*)data;
         }
-        return (const char*)data;
     }
     if ((buffer != 0) && (defval != 0)) {
         buflen--;
-        for (i = 0; (i < buflen) && (*defval != 0); i++) {
-            buffer[i] = *defval++;
+        i = 0;
+        if (buflen > 0) {
+            do {
+                if (*defval == 0) {
+                    break;
+                }
+                buffer[i] = *defval;
+                i++;
+                defval++;
+            } while (i < buflen);
         }
         buffer[i] = 0;
     }
