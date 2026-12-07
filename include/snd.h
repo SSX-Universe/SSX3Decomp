@@ -702,7 +702,7 @@ int SNDPLATFORM_playtimbre(SNDIPATCHHEADER* patch, void* bank, int voice, int ti
                            int highpasscutoff);
 // The last patch key SNDBANKI_findfreekey gave out (the PSP's freekey, a static of that function).
 extern unsigned char freekey;
-int SNDI_mutexlock();
+void SNDI_mutexlock();
 void SNDI_mutexunlock();
 void* SNDBANKI_getppatch(BANKVER5* header, int patch); // a patch of a bank
 int SNDI_parsetimbre(void** cursor, SNDIPATCHHEADER* patch); // reads the next timbre; 0 after the last
