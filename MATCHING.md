@@ -12500,7 +12500,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `cGame::updateUI` | Matching | 99.63% | 792 |
+| `cGame::updateUI` | Matching | 99.83% | 792 |
 
 ### `_Unknown/func_00244E60`
 
@@ -29993,7 +29993,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cOVState_REPLAY::onWidgetCreate(cUIThing *)` | Matching | 99.45% | 224 |
 | `cOVStateManager::replayOverlayActive` | Matching | 99.39% | 72 |
 | `cOVStateManager::pauseOverlayActive` | Matching | 99.39% | 72 |
-| `cOVState_REPLAY::onInputBegin(cUIInput *)` | Matching | 99.34% | 1528 |
+| `cOVState_REPLAY::onInputBegin(cUIInput *)` | Matching | 99.36% | 1528 |
 | `cOVStateManager::gotoOverlay(eGFState)` | Matching | 99.25% | 600 |
 | `cOVState_REPLAY::onCreateScreen` | Matching | 99.16% | 456 |
 | `func_0020A1A8(int)` | Matching | 99.15% | 472 |
@@ -30759,11 +30759,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cGame::canUserActivatePauseMenu` | Matching | 99.95% | 152 |
 | `cGameViewMan::updateViewState` | Matching | 99.94% | 480 |
 | `cGame::cGame(void)` | Matching | 99.92% | 608 |
+| `cGame::startReplay` | Matching | 99.89% | 112 |
 | `cGame::loseFocus` | Matching | 99.86% | 168 |
 | `cGame::partialRestart` | Matching | 99.82% | 296 |
 | `cGame::gainFocus` | Matching | 99.72% | 160 |
-| `cGame::update` | Matching | 99.58% | 2008 |
-| `cGame::startReplay` | Matching | 99.54% | 112 |
+| `cGame::update` | Matching | 99.66% | 2008 |
 | `cGame::exit(bool)` | Matching | 99.52% | 208 |
 | `cGame::loadTrack` | Matching | 99.51% | 1000 |
 | `cGame::readFromReplayFrame(cReplayFramePtr *)` | Matching | 99.45% | 880 |
@@ -30897,11 +30897,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cGFEventStartState::update` | Matching | 99.86% | 928 |
 | `cGFGateState::update` | Matching | 99.85% | 376 |
 | `cGFPreEventState::loseFocus` | Matching | 99.85% | 80 |
+| `cGFPreEventState::gainFocus(int)` | Matching | 99.84% | 152 |
 | `cGFTrackStartState::preloadInit` | Matching | 99.83% | 320 |
 | `cGFTrackStartState::update` | Matching | 99.82% | 112 |
 | `cGFReplayStartState::loseFocus` | Matching | 99.80% | 40 |
-| `cGFPreEventState::gainFocus(int)` | Matching | 99.58% | 152 |
-| `cGFUserSelectState::update` | Partial | 99.27% | 784 |
+| `cGFUserSelectState::update` | Partial | 99.32% | 784 |
 | `cGFTrackStartState::gainFocus(int)` | Matching | 99.22% | 568 |
 | `cGFSectionLoadState::update` | Matching | 98.93% | 400 |
 | `cGFSessionTeleportState::gainFocus(int)` | Matching | 98.67% | 320 |
@@ -31564,8 +31564,8 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cGameComm::checkActive` | Matching | 99.95% | 344 |
 | `cGameComm::update` | Matching | 99.93% | 1336 |
 | `cGameComm::calcLatency` | Matching | 99.92% | 48 |
+| `cGameComm::updateDisplayError` | Matching | 99.91% | 184 |
 | `cGameComm::destroy` | Matching | 99.80% | 40 |
-| `cGameComm::updateDisplayError` | Matching | 99.70% | 184 |
 | `cGameComm::construct(int, int)` | Matching | 99.50% | 88 |
 | `cGameComm::updateCmdQueue` | Matching | 99.03% | 456 |
 | `cGameComm::readPacket(int, void *, int)` | Matching | 98.44% | 256 |
@@ -34400,7 +34400,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cVidEngine::RenderVideo` | Matching | 100.00% | 128 |
 | `cVidEngine::PauseVideo(bool)` | Matching | 100.00% | 64 |
 | `cVidEngine::IsVideoOnLastFrame` | Matching | 100.00% | 40 |
-| `cVidEngine::PlayVideo` | Matching | 98.13% | 248 |
+| `cVidEngine::PlayVideo` | Matching | 98.29% | 248 |
 | `cVidEngine::ResetVideoEngine` | Matching | 97.98% | 208 |
 | `cVidEngine::ReadyVideo(char const *)` | Matching | 97.71% | 192 |
 | `cVidEngine::UpdateVideo` | Matching | 95.45% | 88 |

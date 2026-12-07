@@ -199,7 +199,8 @@ public:
         Flags = FlagsTable[Stack[StackIdx]];
     }
 
-    static unsigned int FlagsTable[kPauseState_Num];
+    // One more entry than the PSP: state 13 is the PS2 network error state (see cGameComm::updateDisplayError).
+    static unsigned int FlagsTable[kPauseState_Num + 1];
     static unsigned int Flags;
     static int StackIdx;
     static tPauseState Stack[8];

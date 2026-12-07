@@ -4,8 +4,8 @@
 #include "sound/soundsys.h"
 
 cMonitor* gMonitor = 0;
-// The sound system (the PSP's SoundSys), set by cSoundSys's constructor.
-cSoundSys* D_004A377C = 0;
+// The sound system, set by cSoundSys's constructor (PSP name).
+cSoundSys* SoundSys = 0;
 
 INCLUDE_ASM("sound/monitor", __16cMonitorInstance);
 #ifdef SKIP_ASM

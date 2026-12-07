@@ -4764,7 +4764,7 @@ segments:
       - [0x343100, data, main/ssxapp]
       - [0x343130, data, _Unknown/func_0022A830]
       - [0x343150, .data, main/sectionman]
-      - [0x3438d8, data, main/game]
+      - [0x3438d8, .data, main/game]
       - [0x343928, data, main/loadscreens]
       - [0x343a18, .data, online/sharedloginman]
       - [0x3463d0, .data, path/basepath]

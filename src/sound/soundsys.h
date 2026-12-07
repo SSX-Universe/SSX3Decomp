@@ -52,6 +52,6 @@ public:
 };
 
 // The one cSoundSys (set by its constructor; see docs/unnamed_symbols.md).
-extern cSoundSys* D_004A377C;
+extern cSoundSys* SoundSys;
 
 #endif /* SOUND_SOUNDSYS_H */

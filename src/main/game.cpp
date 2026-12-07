@@ -96,6 +96,12 @@
 #include "main/gamemode.h"
 #include "bx/bxutil.h"
 
+// The order the object buckets are drawn in; the real name isn't known.
+int D_004428D8[6] = { 1, 5, 6, 2, 3, 4 };
+unsigned int cPauseState::FlagsTable[kPauseState_Num + 1] = {
+    0, 0xFFFFFFDB, 0xFFFFFFDF, 0xFFFFFFDF, 9, 0xFFFFFFDF, 0, 9, 0, 1, 0xFFFFFFD7, 0, 0xFFFFFFDF, 0xFFFFFFFF,
+};
+
 
 INCLUDE_ASM("main/game", __12cGameViewManUi);
 #ifdef SKIP_ASM
@@ -705,9 +711,6 @@ void cGame::stopReplay()
 
 INCLUDE_ASM("main/game", renderBuckets__5cGame);
 #ifdef SKIP_ASM
-// The order the object buckets are drawn in; the real name isn't known.
-extern const int D_004428D8[6];
-
 void cGame::renderBuckets()
 {
     cBucketMan& buckets = TheBucketMan;

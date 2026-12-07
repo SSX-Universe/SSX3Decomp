@@ -280,7 +280,7 @@ INCLUDE_ASM("sound/musicsys", func_002B24C0__19tUnknownMusicStream);
 #ifdef SKIP_ASM
 int tUnknownMusicStream::func_002B24C0()
 {
-    return D_004A377C->SndRand() % Song->Unknown40;
+    return SoundSys->SndRand() % Song->Unknown40;
 }
 #endif
 
@@ -288,7 +288,7 @@ INCLUDE_ASM("sound/musicsys", func_002B2500__19tUnknownMusicStream);
 #ifdef SKIP_ASM
 int tUnknownMusicStream::func_002B2500()
 {
-    unsigned int index = D_004A377C->SndRand() % (Song->Unknown6C - 1);
+    unsigned int index = SoundSys->SndRand() % (Song->Unknown6C - 1);
     return index * Song->Unknown74;
 }
 #endif
