@@ -11,12 +11,12 @@ Snapshot as of 2026-12-08.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 11,314 | 74.90% |
-| Partial | 374 | 2.48% |
+| Matching | 11,315 | 74.90% |
+| Partial | 373 | 2.47% |
 | Not started | 3,418 | 22.63% |
 | **Total** | **15,106** | |
 
-Code matched: 2,091,336 of 3,333,344 bytes (62.74%).
+Code matched: 2,091,672 of 3,333,344 bytes (62.75%).
 
 ## Per-file summary
 
@@ -163,7 +163,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `camera/race/racecontroller` | 19 | 0 | 0 | 19 |
 | `dirtysock/displist` | 19 | 0 | 0 | 19 |
 | `fe/ovstatereplay` | 17 | 2 | 0 | 19 |
-| `movie/movieplayer` | 18 | 1 | 0 | 19 |
+| `movie/movieplayer` | 19 | 0 | 0 | 19 |
 | `realcore/file/cmn/hlsfile` | 19 | 0 | 0 | 19 |
 | `render/ps2bezierman` | 12 | 7 | 0 | 19 |
 | `scripter/scriptdbobject` | 18 | 1 | 0 | 19 |
@@ -32922,11 +32922,12 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `movie/movieplayer`
 
-18 matching, 1 partial, 0 not started (19 total)
+19 matching, 0 partial, 0 not started (19 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cMoviePlayer::init(char const *)` | Matching | 100.00% | 72 |
+| `cMoviePlayer::init(tMoviePlayOptions &)` | Matching | 100.00% | 336 |
 | `cMoviePlayer::asyncUpdate` | Matching | 100.00% | 168 |
 | `cMoviePlayer::asyncPause` | Matching | 100.00% | 96 |
 | `cMoviePlayer::SSXAllocMemFunc(char const *, int, int, int, int)` | Matching | 100.00% | 40 |
@@ -32940,7 +32941,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cMoviePlayer::cMoviePlayer(void)` | Matching | 95.00% | 80 |
 | `cMoviePlayer::~cMoviePlayer(void)` | Matching | 94.44% | 72 |
 | `func_00253B18(const char*, ...)` | Matching | 93.75% | 64 |
-| `cMoviePlayer::init(tMoviePlayOptions &)` | Partial | 93.36% | 336 |
 | `tMoviePlayOptions::SetDefaults` | Matching | 92.86% | 56 |
 | `cMoviePlayer::asyncPlay` | Matching | 91.67% | 48 |
 | `cMoviePlayer::SetSSXREALDefaults` | Matching | 91.67% | 48 |

@@ -640,6 +640,9 @@ registers differ. Tried: `x != 0` / `!x`, `x ? 1 : 0` / `x ? 0 : 1`, `? true : f
 is not. Twelve forms with bool locals (two `true` locals cleared by ifs in either order, one copied from the other,
 a shared `yes` local in the two ternaries: best 80.25%, which still zeroes one flag first and then `movn`s the 1 in).
 Same family as `func_00261460__8BuddyMan`.
+2026-12-08: the form that matched cMoviePlayer::init (`bool a = false; bool b = true; if (x) a = true; if (x) b =
+false;` before the call) gives 74.88-76.75% here: retail reloads 0x9C after the first flag's stack store, so the
+flags look like expressions in the argument list.
 
 ## render/ps2graphicsman: `EnumerateDisplayModes__15cPS2GraphicsMan` (83.87%)
 
@@ -1146,12 +1149,6 @@ declaration orders and split declarations for the two endpoints, a reference to 
 extension with the compound operators; the others move the stack slots or add copies.
 
 
-## movie/movieplayer: cMoviePlayer::init(tMoviePlayOptions&)
-
-`init__12cMoviePlayerR17tMoviePlayOptions` (93.36%, equivalent): retail sets both constructor flags to 1 before
-copying the options (one register copied into a second) and clears them with `movz`/`movn`; ours builds them with
-`sltu`/`sltiu` and saves one register fewer. Tried: int and bool flags initialised first (either order, chained or
-copied from each other) and cleared with `if` or a ternary, which reach 91.70%.
 ## be/belibrary: `writeToData__10cBELibraryPv` (93.24%) and `readFromData__10cBELibraryPv` (89.98%)
 Same copies, sizes, order and calls. The differences are in how the registers of the inlined `memcpy` copies are
 allocated (retail keeps the buffer pointer in a1 for the first copy; ours uses another register, and in
@@ -1483,13 +1480,6 @@ chained assignment in both directions.
 | sound/ssxSFX | `WipeoutHit__9cSSXAudioP6cRider` | 99.89% | equivalent | Same code and size; registers only: retail keeps the bank in s7 and the patch in s6, ours the reverse. The two powder surfaces are an if/else-if pair with the same body (`== 2 || == 3` folds to a range test, 97.61%; a switch gives 98.50%). Tried: patch declared first, bank declared late, at the top or set in the else branch (99.23-99.31%), an unsigned patch, `0x30 +` first, a pick local, patch initialised, the declarations before the table or after vol, the inverted test (96.46%), a default-first switch (96.80%). |
 | sound/ssxSFX | `WipeoutTumbleStart__9cSSXAudioP15cWipeoutControl` | 99.08% | equivalent | Same code; ours loads the patch constant 0x34 with OPTS_Open's constants (0x7F, 1) after the memset, retail just before the mPatch store (4 bytes shorter here). `SFX_Begin(0, 0x34)` keeps the constant in a saved register across the memset (97.79%), so OPTS_Open and the two stores are written out. Tried: 52, a patch local (97.79%), the two-player test elsewhere. The callback is retail's D_004A36B8 = &cSSXAudio::HandleWipeoutTumble (checked). |
 
-## movie/movieplayer: `init__12cMoviePlayerR17tMoviePlayOptions` attempts, 2026-12-06
-
-Retail loads 1 into s3 before `purge()`, copies it to s2 after the call, then clears s2 with `movz` when bPreLoad
-is 0 and s3 with `movn` when bSoundOn is set. Tried the two flags as locals starting at 1 (int and bool) declared
-before the call, after it, one on each side, chained (`a = b = 1`) and one copied from the other, with both orders
-of the two tests: all give either `sltu`/`sltiu` (93.3%) or one shared 1 with `movn s0, s2, v0` (91.7%).
-
 ## Attempts, 2026-12-06 (second round)
 
 - `func_0028F108__9cSSXAudioP6cRider` (sound/ssxmusic, 76.79%): retail copies the level to v1, loads 0 into a0 in
@@ -1653,8 +1643,10 @@ of the two tests: all give either `sltu`/`sltiu` (93.3%) or one shared 1 with `m
   into the manager's per-view entry (Unknown6C64, Unknown6CA4, Unknown6CD4).
 - **Differs:** retail loads each static right before its store, alternating $f1 and $f0; ours loads them all
   first (the scheduler treats the loads as independent of the stores).
-- **Tried (3):** a pointer to the entry (current); direct `Unknown6CA4[index].x` members (loads partly
-  interleaved, address not shared); an inline setter taking the six values.
+- **Tried (6):** a pointer to the entry (current); direct `Unknown6CA4[index].x` members (loads partly
+  interleaved, address not shared); an inline setter taking the six values; an inline filling a reference to the
+  entry (47%); `Unknown6C64 + index`. Retail acts as if each store may alias the next static's load (a volatile-like
+  order) while our alias analysis separates the `this`-based entry from the gp statics.
 
 ## _Unknown: func_0014ABE0 (94%, left as a stub)
 

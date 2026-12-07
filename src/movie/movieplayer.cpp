@@ -64,13 +64,18 @@ bool cMoviePlayer::init(const char* videoFile)
 
 INCLUDE_ASM("movie/movieplayer", init__12cMoviePlayerR17tMoviePlayOptions);
 #ifdef SKIP_ASM
-// Partial: see problematic_functions.md.
 bool cMoviePlayer::init(tMoviePlayOptions& options)
 {
     purge();
     m_PlayOp = options;
-    int preload = m_PlayOp.bPreLoad ? 1 : 0;
-    int noSound = m_PlayOp.bSoundOn ? 0 : 1;
+    bool preload = false;
+    bool noSound = true;
+    if (m_PlayOp.bPreLoad) {
+        preload = true;
+    }
+    if (m_PlayOp.bSoundOn) {
+        noSound = false;
+    }
     m_fSpeed = m_PlayOp.fPlaySpeed;
     if (m_PlayOp.sAudioFileName && *m_PlayOp.sAudioFileName) {
         m_pPlayer = new RCMP::PspAvPlayer(m_PlayOp.sVideoFileName, 0x60000, m_PlayOp.sAudioFileName, 0x20000,
