@@ -13,6 +13,7 @@ public:
     cFELocale();
     virtual ~cFELocale();
     virtual void setLanguage(char language);
+    virtual unsigned short* getStringByHash(unsigned int hash);
     virtual unsigned short* getStringByIndex(unsigned int index);
     // Not in the PSP build; setLanguage calls one or the other, by Unknown58.
     void loadFE();
@@ -29,7 +30,8 @@ public:
 
     /* 0x08 */ cLocaleFile* mpLocaleFile[20]; // 6 in the PSP build
     /* 0x58 */ char Unknown58; // cleared by the constructor
-    /* 0x59 */ char Unknown59[0x67]; // cSSXApp::initLocale allocates 0xC0 bytes
+    /* 0x59 */ char Unknown59;
+    /* 0x5A */ unsigned short TempString[50]; // PSP name; cSSXApp::initLocale allocates 0xC0 bytes
 };
 
 #endif /* FE_FELOCALE_H */
