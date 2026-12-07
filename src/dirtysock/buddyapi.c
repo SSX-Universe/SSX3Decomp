@@ -33,6 +33,15 @@ typedef struct BuddySlotT {
     /* 0x10 */ BuddyCallbackT callback;
 } BuddySlotT;
 
+// A player on the roster. Size 0xB8.
+typedef struct BuddyRosterT {
+    /* 0x00 */ char name[0x20];
+    /* 0x20 */ char group[0x88];
+    /* 0xA8 */ int flags;
+    /* 0xAC */ int requestId;
+    /* 0xB0 */ int unkB0[2];
+} BuddyRosterT;
+
 // The buddy API's state. Only what decompiled code uses is declared.
 struct BuddyApiRefT {
     /* 0x000 */ BuddyHostT* host;
@@ -53,7 +62,8 @@ struct BuddyApiRefT {
     /* 0x30C */ short languages[4];
     /* 0x314 */ char resource[0x40];
     /* 0x354 */ char date[0x40];
-    /* 0x394 */ char unk394[0x110];
+    /* 0x394 */ char unk394[0x100];
+    /* 0x494 */ char listResource[0x10];
     /* 0x4A4 */ void* hasher;
     /* 0x4A8 */ DispListT* roster;
     /* 0x4AC */ void* recvData;
@@ -72,6 +82,8 @@ struct BuddyApiRefT {
 void* HasherFlush(void* hasher);
 void* HashStrFind(void* hasher, const char* name);
 void HasherDestroy(void* hasher);
+void HashStrAdd(void* hasher, const char* name, void* value);
+void HashStrDel(void* hasher, const char* name);
 
 void* func_002591E8(int size); // DirtySock's alloc
 void func_00259210(void* ptr); // DirtySock's free
@@ -352,8 +364,136 @@ int BuddyApiRosterList(const Func003F0E30Obj* obj) {
 #endif
 
 INCLUDE_ASM("dirtysock/buddyapi", BuddyApiAdd);
+#ifdef SKIP_ASM
+int BuddyApiAdd(BuddyApiRefT* ref, const BuddyRosterT* buddy, BuddyCallbackT callback, void* userData, int timeout)
+{
+    void* entry;
+    BuddyRosterT* player;
+    char record[0x100];
+
+    if (buddy == 0 || buddy->flags == 0 || buddy->name[0] == 0) {
+        return -3;
+    }
+    if (strchr(buddy->name, '/') != 0) {
+        return -3;
+    }
+    if (strchr(buddy->name, '@') != 0) {
+        return -3;
+    }
+    if (ref->unk018 == 0) {
+        if (strchr(buddy->name, '.') != 0) {
+            return -3;
+        }
+    }
+    func_003F0658(ref, 0, callback, userData, timeout);
+    if (ref->roster == 0) {
+        return 0;
+    }
+
+    entry = HashStrFind(ref->hasher, buddy->name);
+    if (entry == 0) {
+        player = func_002591E8(sizeof(BuddyRosterT));
+        *player = *buddy;
+        HashStrAdd(ref->hasher, player->name, DispListAdd(ref->roster, player));
+    } else {
+        player = DispListGet(ref->roster, entry);
+        player->flags |= buddy->flags;
+    }
+    player->requestId = 0;
+
+    if (buddy->flags & 4) {
+        record[0] = 0;
+        TagFieldSetString(record, sizeof(record), "LRSC", ref->listResource);
+        TagFieldSetNumber(record, sizeof(record), "ID", ref->slots[0].id);
+        TagFieldSetString(record, sizeof(record), "LIST", "B");
+        TagFieldSetString(record, sizeof(record), "PRES", "Y");
+        TagFieldSetString(record, sizeof(record), "USER", buddy->name);
+        TagFieldSetString(record, sizeof(record), "GROUP", buddy->group);
+        _BuddyApiTransact(ref, 'RADD', record);
+        player->flags |= 0x10000;
+        player->requestId = ref->lastId;
+    }
+    if (buddy->flags & 0x200) {
+        record[0] = 0;
+        TagFieldSetString(record, sizeof(record), "LRSC", ref->listResource);
+        TagFieldSetNumber(record, sizeof(record), "ID", ref->slots[0].id);
+        TagFieldSetString(record, sizeof(record), "LIST", "I");
+        TagFieldSetString(record, sizeof(record), "USER", buddy->name);
+        _BuddyApiTransact(ref, 'RADD', record);
+        player->flags |= 0x10000;
+        player->requestId = ref->lastId;
+    }
+    if (buddy->flags & 0x800000) {
+        record[0] = 0;
+        TagFieldSetString(record, sizeof(record), "USER", buddy->name);
+        _BuddyApiTransact(ref, 'PADD', record);
+    }
+    return 0;
+}
+#endif
 
 INCLUDE_ASM("dirtysock/buddyapi", BuddyApiDel);
+#ifdef SKIP_ASM
+int BuddyApiDel(BuddyApiRefT* ref, const BuddyRosterT* buddy, BuddyCallbackT callback, void* userData, int timeout)
+{
+    int result = -2;
+
+    if (buddy != 0 && ref->roster != 0) {
+        void* entry;
+        BuddyRosterT* player;
+        int removed;
+        char record[0x100];
+
+        if (strchr(buddy->name, '/') != 0) {
+            return -3;
+        }
+        if (strchr(buddy->name, '@') != 0) {
+            return -3;
+        }
+        if (ref->unk018 == 0 && strchr(buddy->name, '.') != 0) {
+            return -3;
+        }
+        func_003F0658(ref, 1, callback, userData, timeout);
+        entry = HashStrFind(ref->hasher, buddy->name);
+        if (entry != 0) {
+            player = DispListGet(ref->roster, entry);
+            removed = player->flags & buddy->flags;
+            player->flags ^= removed;
+
+            if (removed & 4) {
+                record[0] = 0;
+                TagFieldSetNumber(record, sizeof(record), "ID", ref->slots[1].id);
+                TagFieldSetString(record, sizeof(record), "LRSC", ref->listResource);
+                TagFieldSetString(record, sizeof(record), "LIST", "B");
+                TagFieldSetString(record, sizeof(record), "PRES", "Y");
+                TagFieldSetString(record, sizeof(record), "USER", buddy->name);
+                TagFieldSetString(record, sizeof(record), "GROUP", buddy->group);
+                _BuddyApiTransact(ref, 'RDEL', record);
+            }
+            if (removed & 0x200) {
+                record[0] = 0;
+                TagFieldSetNumber(record, sizeof(record), "ID", ref->slots[1].id);
+                TagFieldSetString(record, sizeof(record), "LRSC", ref->listResource);
+                TagFieldSetString(record, sizeof(record), "LIST", "I");
+                TagFieldSetString(record, sizeof(record), "USER", buddy->name);
+                _BuddyApiTransact(ref, 'RDEL', record);
+            }
+            if (removed & 0x800000) {
+                record[0] = 0;
+                TagFieldSetString(record, sizeof(record), "LRSC", ref->listResource);
+                TagFieldSetString(record, sizeof(record), "USER", buddy->name);
+                _BuddyApiTransact(ref, 'PDEL', record);
+            }
+            if ((player->flags & 0x100204) == 0) {
+                HashStrDel(ref->hasher, buddy->name);
+                func_00259210(DispListDel(ref->roster, entry));
+            }
+            result = 0;
+        }
+    }
+    return result;
+}
+#endif
 
 INCLUDE_ASM("dirtysock/buddyapi", BuddyApiFind);
 #ifdef SKIP_ASM
