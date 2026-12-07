@@ -37,8 +37,15 @@ int SNDBANKI_playtimbre(int bhandle, int patnum, void* bank, SNDPLAYOPTS* option
     int fxlevel = options->fxlevel0;
     int rendermode;
     int i;
+    int done = 0;
 
-    while ((rendermode = SNDI_validrendermode(&index, patch)) != 0) {
+    // The PSP debug build has this loop: a done flag that nothing sets, left by break or return. It keeps
+    // retail's registers (0x7F in a saved register, &index formed at each call).
+    while (!done) {
+        rendermode = SNDI_validrendermode(&index, patch);
+        if (rendermode == 0) {
+            break;
+        }
         SNDPLATFORM_getvoicerange(rendermode, &first, &end);
         int voice = SNDVOICEI_alloc(patch->numchan, patch->priority, &handle, first, end);
         if (voice >= 0) {
@@ -115,14 +122,14 @@ int SNDBANKI_playtimbre(int bhandle, int patnum, void* bank, SNDPLAYOPTS* option
             chan->frames = patch->totalframes;
             chan->samplerate = patch->samplerate;
             chan->samplerep = patch->samplerep;
-            chan->rendermode = rendermode;
             chan->numchan = patch->numchan;
+            chan->rendermode = rendermode;
             for (i = 0; i < patch->numchan; i++) {
                 chan->azimuthOffsets[i] = patch->azimuth[i];
             }
             chan->drylevel = options->drylevel;
-            chan->progfxlevel[0] = fxlevel;
             chan->Unknown60[0] = patch->fxlevel0;
+            chan->progfxlevel[0] = fxlevel;
             SNDI_calcfxlevel(0, voice);
             iSNDcalcvol(voice);
             if (SNDPLATFORM_playtimbre(patch, bank, voice, options->timemult, options->pad2, options->lowpasscutoff,
