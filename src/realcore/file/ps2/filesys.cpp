@@ -17,6 +17,17 @@ HANDLE_def* reservehandle();
 void iFILE_perror(FILEOPERATION_def* fop);
 
 INCLUDE_ASM("realcore/file/ps2/filesys", FILESYS_init);
+#ifdef SKIP_ASM
+// Allocates the file system's memory and sets it up (FILESYS_initadr). Returns 0 if it was already set up.
+int FILESYS_init(int handles, int names, int ops)
+{
+    if (D_00519AB0.Unknown00 == 0) {
+        D_00519AE8[0] = D_00450C10.malloc(D_00495D28, FILESYS_overhead(handles, names, ops), 0x100);
+        return FILESYS_initadr(handles, names, ops, D_00519AE8[0]);
+    }
+    return 0;
+}
+#endif
 
 INCLUDE_ASM("realcore/file/ps2/filesys", FILESYS_initadr);
 #ifdef SKIP_ASM
@@ -76,6 +87,26 @@ int FILESYS_overhead(int handles, int names, int ops)
 #endif
 
 INCLUDE_ASM("realcore/file/ps2/filesys", FILESYS_restore);
+#ifdef SKIP_ASM
+// Shuts the file system down: frees and closes the added big files, destroys the lock, clears the state and frees
+// the memory in D_00519AE8.
+void FILESYS_restore()
+{
+    FILEBIG_def* big;
+
+    func_003E44B0();
+    for (big = D_00519AB0.Unknown34; big != 0; big = big->next) {
+        D_00450C10.free(big->header);
+        FILESYS_closesync(big->handle->info.fh, 0);
+    }
+    MUTEX_destroy(&D_00519AB0.Unknown14);
+    MEM_clear(&D_00519AB0, sizeof(D_00519AB0));
+    if (D_00519AE8[0] != 0) {
+        D_00450C10.free(D_00519AE8[0]);
+        D_00519AE8[0] = 0;
+    }
+}
+#endif
 
 INCLUDE_ASM("realcore/file/ps2/filesys", FILESYS_opstatus);
 #ifdef SKIP_ASM
@@ -90,8 +121,22 @@ int FILESYS_opstatus(int op)
 #endif
 
 INCLUDE_ASM("realcore/file/ps2/filesys", func_003DCF10);
+#ifdef SKIP_ASM
+// An operation's error code.
+int func_003DCF10(int op)
+{
+    return D_00519AB0.Unknown28[((OP_def*)&op)->sep.index].error;
+}
+#endif
 
 INCLUDE_ASM("realcore/file/ps2/filesys", func_003DCF40);
+#ifdef SKIP_ASM
+// An operation's userdata.
+void* func_003DCF40(int op)
+{
+    return D_00519AB0.Unknown28[((OP_def*)&op)->sep.index].userdata;
+}
+#endif
 
 INCLUDE_ASM("realcore/file/ps2/filesys", FILESYS_callbackop);
 #ifdef SKIP_ASM
@@ -395,12 +440,98 @@ int FILESYS_size(int handle, int priority, void* userdata)
 #endif
 
 INCLUDE_ASM("realcore/file/ps2/filesys", func_003DD878);
+#ifdef SKIP_ASM
+// Queues an operation that does nothing (FOPTYPE_null); handle is not used.
+int func_003DD878(int handle, int priority, void* userdata)
+{
+    FILEOPERATION_def* fop = reserveop();
+    fop->userdata = userdata;
+    fop->priority = priority;
+    fop->op.sep.type = FOPTYPE_null;
+    iFILESYS_ExecCommand(fop);
+    return fop->op.id;
+}
+#endif
 
 INCLUDE_ASM("realcore/file/ps2/filesys", iFILE_addbigreadcallback);
+#ifdef SKIP_ASM
+// The read of a big file's header finished. A header longer than what was read is read again in full; else the big
+// file joins the list and the addbig operation runs.
+void iFILE_addbigreadcallback(int op, int result, void* userdata)
+{
+    FILEOPERATION_def* fop = &D_00519AB0.Unknown28[((OP_def*)&op)->sep.index];
+    FILEBIG_def* big = static_cast<FILEBIG_def*>(userdata);
+    int priority = fop->priority;
+    int size;
+
+    big->fop->handle = big->handle = fop->handle;
+    FILESYS_completeop(op);
+    if (!BIG_typeofheader(big->header)) {
+        D_00450C10.free(big->header);
+    }
+    size = BIG_sizeofheader(big->header);
+    if (size > big->headersize) {
+        D_00450C10.free(big->header);
+        big->headersize = size;
+        big->header = D_00450C10.malloc(D_00495D68, size, big->memflags);
+        op = FILESYS_read(reinterpret_cast<int>(big->handle), 0, big->header, size, priority, big);
+        FILESYS_callbackop(op, iFILE_addbigreadcallback);
+    } else {
+        big->next = D_00519AB0.Unknown34;
+        D_00519AB0.Unknown34 = big;
+        iFILESYS_ExecCommand(big->fop);
+    }
+}
+#endif
 
 INCLUDE_ASM("realcore/file/ps2/filesys", iFILE_addbigopencallback);
+#ifdef SKIP_ASM
+// The open of a big file finished: reads its header, or fails the addbig operation with error 4.
+void iFILE_addbigopencallback(int op, int result, void* userdata)
+{
+    FILEBIG_def* big = static_cast<FILEBIG_def*>(userdata);
+    int priority = D_00519AB0.Unknown28[((OP_def*)&op)->sep.index].priority;
+    int handle = FILESYS_completeop(op);
+
+    if (result != 1) {
+        big->fop->error = 4;
+        iFILESYS_ExecCommand(big->fop);
+    } else {
+        op = FILESYS_read(handle, 0, big->header, 0x800, priority, big);
+        FILESYS_callbackop(op, iFILE_addbigreadcallback);
+    }
+}
+#endif
 
 INCLUDE_ASM("realcore/file/ps2/filesys", FILESYS_addbig);
+#ifdef SKIP_ASM
+// Queues adding a big file. A name already added reuses its handle. Returns the operation (for a name already
+// added, retail returns the operation's address instead).
+int FILESYS_addbig(const char* name, int memFlags, int priority, void* userdata)
+{
+    FILEBIG_def* big = D_00519AB0.Unknown34;
+    FILEOPERATION_def* fop = reserveop();
+
+    fop->op.sep.type = FOPTYPE_addbig;
+    fop->userdata = userdata;
+    fop->priority = priority;
+    while (big != 0) {
+        if (strncmp(name, big->handle->name, 0x100) == 0) {
+            fop->handle = big->handle;
+            iFILESYS_ExecCommand(fop);
+            return reinterpret_cast<int>(fop);
+        }
+        big = big->next;
+    }
+    big = reinterpret_cast<FILEBIG_def*>(D_00450C10.malloc(name, sizeof(FILEBIG_def), memFlags));
+    big->fop = fop;
+    big->headersize = 0x800;
+    big->memflags = memFlags;
+    big->header = D_00450C10.malloc(D_00495D68, 0x800, memFlags);
+    FILESYS_callbackop(FILESYS_open(name, 1, priority, big), iFILE_addbigopencallback);
+    return fop->op.id;
+}
+#endif
 
 INCLUDE_ASM("realcore/file/ps2/filesys", iFILE_delbigclosecallback);
 #ifdef SKIP_ASM
@@ -473,10 +604,54 @@ int FILESYS_atomic(FILESYS_ATOM atom, int flags, int priority, void* data)
 #endif
 
 INCLUDE_ASM("realcore/file/ps2/filesys", func_003DDE50);
+#ifdef SKIP_ASM
+// Sets the priority limit (Unknown08) and starts any operation that can now run.
+void func_003DDE50(int priority)
+{
+    D_00519AB0.Unknown08 = priority;
+    iFILESYS_ExecCommand(0);
+}
+#endif
 
 INCLUDE_ASM("realcore/file/ps2/filesys", func_003DDE78);
+#ifdef SKIP_ASM
+// Sets the current directory. A leading disc or host prefix also selects that device, and nothing changes when
+// that device can't be used. A '/' is added at the end when there is none.
+void func_003DDE78(const char* path)
+{
+    int length = strlen(D_00450C50[0]);
+
+    if (strncmp(path, D_00450C08[0], 3) == 0) {
+        if ((D_00450C48 & 3) == 2) {
+            return;
+        }
+        D_00450C44 = 1;
+        path += 3;
+    } else if (strncmp(path, D_00450C50[0], length) == 0) {
+        if (!(D_00450C48 & 2)) {
+            return;
+        }
+        D_00450C44 = 2;
+        path += length;
+    }
+    strcpy(D_00519AF0, path);
+    if (D_00519AF0[0xFF] == 0) {
+        int end = strlen(D_00519AF0);
+        if (end > 0 && D_00519AF0[end - 1] != '/') {
+            strcat(D_00519AF0, D_00495D78);
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("realcore/file/ps2/filesys", func_003DDF80);
+#ifdef SKIP_ASM
+// Copies the current directory (at most 0x100 characters).
+void func_003DDF80(char* dest)
+{
+    strncpy(dest, D_00519AF0, 0x100);
+}
+#endif
 
 INCLUDE_RODATA("realcore/file/ps2/filesys", D_00495D68);
 
@@ -632,6 +807,32 @@ void iFILESYS_ExecCommand(FILEOPERATION_def* command)
 #endif
 
 INCLUDE_ASM("realcore/file/ps2/filesys", iFILESYS_CommandCompleteCallback);
+#ifdef SKIP_ASM
+// Finishes the running operation: sets its status (1, -2 on failure, -1 if cancelled), calls its callback and,
+// when no completion is still being handled, starts the next operation.
+void iFILESYS_CommandCompleteCallback(int success)
+{
+    FILEOPERATION_def* fop;
+
+    D_00519AB0.Unknown10++;
+    fop = D_00519AB0.Unknown24;
+    if (fop != 0) {
+        if (fop->cancelled) {
+            fop->status = -1;
+        } else {
+            fop->status = success ? 1 : -2;
+        }
+        D_00519AB0.Unknown24 = 0;
+        if (fop->callback != 0) {
+            fop->callback(fop->op.id, fop->status, fop->userdata);
+        }
+        D_00519AB0.Unknown10--;
+        if (D_00519AB0.Unknown10 == 0) {
+            iFILESYS_ExecCommand(0);
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("realcore/file/ps2/filesys", func_003DE4C8__Fv);
 #ifdef SKIP_ASM

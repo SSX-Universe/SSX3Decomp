@@ -127,6 +127,9 @@ void iFILESYS_ExecCommand(struct FILEOPERATION_def* command);
 // The callback FILESYS_delbig sets on its close: finishes the close, then runs the queued operation passed as
 // userdata (PSP name and signature).
 void iFILE_delbigclosecallback(int op, int result, void* userdata);
+// FILESYS_addbig's callbacks for its open and header reads.
+void iFILE_addbigopencallback(int op, int result, void* userdata);
+void iFILE_addbigreadcallback(int op, int result, void* userdata);
 
 // A function FILESYS_atomic runs on the file system's thread: atom(priority, data).
 typedef int (*FILESYS_ATOM)(int priority, void* data);
@@ -225,6 +228,21 @@ int func_003E3538(int fd);
 void iFILESYS_CommandCompleteCallback(int success);
 
 // The sync task FILEDEV_init starts: does a pending device read (sceLseek and sceRead). Unnamed; it is where the
+// Allocates the file system's memory and sets it up (0 handles, names or ops pick the defaults).
+int FILESYS_init(int handles, int names, int ops);
+void FILESYS_restore(void);
+// An operation's error code and userdata.
+int func_003DCF10(int op);
+void* func_003DCF40(int op);
+// Queues an operation that does nothing.
+int func_003DD878(int handle, int priority, void* userdata);
+// Sets the priority limit of the operations that may start.
+void func_003DDE50(int priority);
+// Set and copy the current directory.
+void func_003DDE78(const char* path);
+void func_003DDF80(char* dest);
+// Called first by FILESYS_restore (unnamed).
+void func_003E44B0(void);
 // PSP build starts FILEDEV_readexec.
 void func_003E33B0(void);
 
@@ -236,6 +254,17 @@ void func_003E33B0(void);
 // use (1 for the disc, 2 for the host). Unnamed globals (the PSP keeps the same pair).
 extern int D_00450C48;
 extern int D_00450C44;
+// The disc and host path prefixes func_003DDE78 recognises, the current directory it keeps, its "/" and the
+// memory FILESYS_restore frees. Declared without sizes so they are reached by address, not $gp.
+extern const char* D_00450C08[];
+extern const char* D_00450C50[];
+extern char D_00519AF0[];
+extern char D_00495D78[];
+extern char* D_00519AE8[];
+// The names FILESYS_init and the big file headers are allocated under.
+extern char D_00495D28[];
+extern char D_00495D68[];
+
 
 // The file device layer. PSP names with C++ linkage, as in the PSP map. Some PS2 versions take fewer arguments
 // than the PSP's (their bodies and callers use only these), so each mangled name follows the PS2 arguments and
@@ -265,10 +294,10 @@ int BIG_debuginfo(const void* data, int* version, unsigned int* stamp);
 // fop and next; the PS2 has one word fewer before handle. Size 0x18.
 struct FILEBIG_def {
     /* 0x00 */ void* header;
-    /* 0x04 */ int Unknown04;
-    /* 0x08 */ int Unknown08;
+    /* 0x04 */ int headersize;
+    /* 0x08 */ int memflags;
     /* 0x0C */ HANDLE_def* handle; // the big file's own open file
-    /* 0x10 */ int Unknown10;
+    /* 0x10 */ struct FILEOPERATION_def* fop; // the addbig operation
     /* 0x14 */ FILEBIG_def* next;
 };
 
@@ -293,7 +322,7 @@ struct tUnknown00519AB0 {
     /* 0x04 */ int Unknown04;   // open-file slots (FILESYS_initadr's handles)
     /* 0x08 */ int Unknown08;   // set to 0xFF at init
     /* 0x0C */ int Unknown0C;
-    /* 0x10 */ int Unknown10;
+    /* 0x10 */ volatile int Unknown10;
     /* 0x14 */ MUTEX Unknown14; // the file system lock
     /* 0x24 */ FILEOPERATION_def* Unknown24; // the operation being run
     /* 0x28 */ FILEOPERATION_def* Unknown28; // Unknown00 operations, then Unknown04 handles
