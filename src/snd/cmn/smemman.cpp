@@ -38,11 +38,18 @@ int SNDMEMI_restore()
 INCLUDE_ASM("snd/cmn/smemman", SNDMEMI_allocz__Fi);
 #ifdef SKIP_ASM
 // Takes the highest gap between two allocations that is big enough, else the space above the last one.
+// The PSP debug build has this shape: rec and prev are function-wide (the block after the loop reuses prev, found
+// reuses rec), and both failures go to one fail block (which the PSP fills with an out-of-memory dump).
 void* SNDMEMI_allocz(int size)
 {
-    unsigned int addr;
+    SNDMEMREC* rec;
+    SNDMEMREC* prev;
+    char* result;
     int space;
+    unsigned int addr;
+    int left;
     int i = 0;
+    int j;
 
     size += 15;
     size &= ~15;
@@ -50,49 +57,51 @@ void* SNDMEMI_allocz(int size)
         addr = 0;
         space = D_0050A8E8.mm->endaddr;
         SNDMEMI_constrain(&addr, &space);
-        if (space < size) {
-            return 0;
+        if (space >= size) {
+            goto found;
         }
+        goto fail;
     } else {
         for (i = 0; i > D_0050A8E8.mm->nummallocs; i--) {
-            SNDMEMREC* rec = &D_0050A8E8.mm->r[i];
+            rec = &D_0050A8E8.mm->r[i];
             if (i == 0) {
                 addr = 0;
-                space = rec->addr;
+                space = rec->addr - addr;
             } else {
-                SNDMEMREC* prev = D_0050A8E8.mm->r + (i + 1);
+                prev = &D_0050A8E8.mm->r[i + 1];
                 addr = prev->addr + prev->size;
                 space = rec->addr - addr;
             }
             SNDMEMI_constrain(&addr, &space);
             if (space >= size) {
-                for (int j = D_0050A8E8.mm->nummallocs; j < i; j++) {
+                for (j = D_0050A8E8.mm->nummallocs; j < i; j++) {
                     D_0050A8E8.mm->r[j] = D_0050A8E8.mm->r[j + 1];
                 }
                 goto found;
             }
         }
-        SNDMEMREC* prev = D_0050A8E8.mm->r + (i + 1);
+        prev = &D_0050A8E8.mm->r[i + 1];
         addr = prev->addr + prev->size;
         space = D_0050A8E8.mm->endaddr - addr;
         SNDMEMI_constrain(&addr, &space);
-        if (space >= size) {
-            goto found;
+        if (space < size) {
+            goto fail;
         }
-        return 0;
     }
 found:
-    SNDMEMREC* slot = D_0050A8E8.mm->r + i;
-    slot->addr = addr;
-    slot->size = size;
+    rec = &D_0050A8E8.mm->r[i];
+    rec->addr = addr;
+    rec->size = size;
     D_0050A8E8.mm->nummallocs--;
     D_0050A8E8.mm->endaddr -= sizeof(SNDMEMREC);
-    char* result = D_0050A8E8.mm->pheap + addr;
-    int left = D_0050A8E8.mm->endaddr - (addr + size);
+    result = D_0050A8E8.mm->pheap + addr;
+    left = D_0050A8E8.mm->endaddr - (addr + size);
     if (left < D_0050A8E8.mm->lowmark) {
         D_0050A8E8.mm->lowmark = left;
     }
     return result;
+fail:
+    return 0;
 }
 #endif
 
