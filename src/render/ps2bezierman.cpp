@@ -279,16 +279,110 @@ unsigned int cPS2BezierMan::func_0038CA08(tPatchRecord* patch)
 }
 #endif
 
-INCLUDE_ASM("render/ps2bezierman", func_0038CA70);
+INCLUDE_ASM("render/ps2bezierman", func_0038CA70__13cPS2BezierManiiPC18tUnknownPatchEntryRPUl);
+#ifdef SKIP_ASM
+void cPS2BezierMan::func_0038CA70(int level, int index, const tUnknownPatchEntry* entry, unsigned long*& packet)
+{
+    bool queued = false;
+    tUnknownBezierCacheEntry* cacheEntry = &mCache.Unknown018[level][index];
+    tPatchRecord* patch = static_cast<tPatchRecord*>(func_0038F708(entry->Patch, 0x1B0, 2));
+    tUnknownVifCacheEntry* vif = &VifCache[level][index];
+    int n = level * 2 + 4;
+    cPS2GraphicsMan* graphics = static_cast<cPS2GraphicsMan*>(D_004A5B80);
+    bool reflection = (patch->m_iFlags & 0x600000) && n;
+    if (reflection) {
+        if (cRenderToggles::m_DisablePatchReflection != 0) {
+            reflection = false;
+        } else {
+            queued |= reflection;
+        }
+    }
+    unsigned int shadowMask = 0;
+    if (level == 2) {
+        shadowMask = func_0038CA08(patch);
+    }
+    bool shadows = shadowMask != 0;
+    if (shadows) {
+        if (cRenderToggles::m_DisablePatchShadow != 0) {
+            shadows = false;
+        } else {
+            queued |= shadows;
+        }
+    }
+    switch (patch->m_iFlags & 0x180000) {
+    case 0x80000:
+        graphics->SetTextureClamp(2);
+        queued = true;
+        break;
+    case 0x100000:
+        graphics->SetTextureClamp(1);
+        queued = true;
+        break;
+    case 0x180000:
+        graphics->SetTextureClamp(3);
+        queued = true;
+        break;
+    default:
+        graphics->SetTextureClamp(0);
+        break;
+    }
+    if (queued) {
+        unsigned long call = static_cast<unsigned long>(reinterpret_cast<unsigned int>(vif)) << 32 | 0x50000000;
+        graphics->SetTexture(patch->m_sTextures[0], 0);
+        graphics->SetTexture(patch->m_sTextures[1], 1);
+        unsigned long* start = packet;
+        unsigned long* p = reinterpret_cast<unsigned long*>(reinterpret_cast<unsigned int>(start) | 0x30000000);
+        p[0] = call; // DMA call
+        p[1] = 0;
+        p[2] = 0x10000001;
+        p[3] = 0;
+        p[4] = 0;
+        const int* programs = D_0044B9D0[level];
+        p[5] = (unsigned long)(programs[entry->Flag * 2 + 4] | 0x14000000) << 32; // VIF MSCAL
+        p += 6;
+        unsigned long* end = reinterpret_cast<unsigned long*>(reinterpret_cast<unsigned int>(p) & 0x0FFFFFFF);
+        packet = end;
+        bool flag = false;
+        cPS2DeferManager* deferMan = graphics->mpDeferMan;
+        sDrawState* state = graphics->m_currentDrawState;
+        if (deferMan->NumPackets < 0xA28) {
+            state->Unknown8 = (state->Unknown8 & ~0x1F) | (deferMan->Unknown69CC4 & 0x1F);
+            int unknown = deferMan->Unknown69CC0;
+            tUnknownDeferPacket* packets = reinterpret_cast<tUnknownDeferPacket*>(
+                reinterpret_cast<unsigned int>(deferMan->Packets) | 0x30000000);
+            tUnknownDeferPacket* deferPacket = &packets[deferMan->NumPackets++];
+            deferPacket->DrawState = *state;
+            deferPacket->Start = start;
+            deferPacket->End = end;
+            deferPacket->Unknown1C = unknown;
+            deferPacket->Flag = flag;
+        }
+        packet += 2;
+        if (reflection) {
+            func_0038D168(cacheEntry, patch, level, programs, entry, packet);
+        }
+        if (shadows) {
+            func_0038D448(level, programs, entry, shadowMask, packet);
+        }
+    } else {
+        Unknown5368[Unknown5364].Textures[0] = patch->m_sTextures[0];
+        Unknown5368[Unknown5364].Textures[1] = patch->m_sTextures[1];
+        Unknown5368[Unknown5364].Level = level;
+        Unknown5368[Unknown5364].Vif = vif;
+        Unknown5368[Unknown5364].Entry = entry;
+        Unknown5364++;
+    }
+}
+#endif
 
 INCLUDE_ASM("render/ps2bezierman", func_0038CE20);
 
-INCLUDE_ASM("render/ps2bezierman", func_0038D168__13cPS2BezierManPC24tUnknownBezierCacheEntryPC12tPatchRecordiP21tUnknownVifCacheEntryPC18tUnknownPatchEntryRPUl);
+INCLUDE_ASM("render/ps2bezierman", func_0038D168__13cPS2BezierManPC24tUnknownBezierCacheEntryPC12tPatchRecordiPCiPC18tUnknownPatchEntryRPUl);
 #ifdef SKIP_ASM
 // Queues a pass over the patch with its texture 2 (or the specular texture): a packet that unpacks the cache
 // entry's normal grid (mCache.Unknown1B4), loads Unknown360 and calls the cached VIF data.
 void cPS2BezierMan::func_0038D168(const tUnknownBezierCacheEntry* cacheEntry, const tPatchRecord* patch, int level,
-                                  tUnknownVifCacheEntry* vif, const tUnknownPatchEntry* entry,
+                                  const int* programs, const tUnknownPatchEntry* entry,
                                   unsigned long*& packet)
 {
     cPS2GraphicsMan* graphics = static_cast<cPS2GraphicsMan*>(D_004A5B80);
@@ -336,7 +430,7 @@ void cPS2BezierMan::func_0038D168(const tUnknownBezierCacheEntry* cacheEntry, co
     p[8] = 0x20000000;
     p[9] = (unsigned long)0x6C048080 << 32;
     *reinterpret_cast<t4Matrix*>(&p[10]) = Unknown360;
-    const int* cached = reinterpret_cast<const int*>(entry->Flag * 8 + reinterpret_cast<unsigned int>(vif));
+    const int* cached = reinterpret_cast<const int*>(entry->Flag * 8 + reinterpret_cast<unsigned int>(programs));
     p[18] = 0;
     p[19] = (unsigned long)(cached[16] | 0x14000000) << 32;
     p += 20;
@@ -362,16 +456,16 @@ void cPS2BezierMan::func_0038D168(const tUnknownBezierCacheEntry* cacheEntry, co
 }
 #endif
 
-INCLUDE_ASM("render/ps2bezierman", func_0038D448__13cPS2BezierManiP21tUnknownVifCacheEntryPC18tUnknownPatchEntryiRPUl);
+INCLUDE_ASM("render/ps2bezierman", func_0038D448__13cPS2BezierManiPCiPC18tUnknownPatchEntryiRPUl);
 #ifdef SKIP_ASM
 // Adds one pass over the patch for each projective texture in mask: a packet that loads the texture's matrix and
 // calls the cached VIF data, queued with the defer manager like cPS2GraphicsMan::AddDMAToWorld (the callers pass 2
 // as type).
-void cPS2BezierMan::func_0038D448(int type, tUnknownVifCacheEntry* vif, const tUnknownPatchEntry* entry,
+void cPS2BezierMan::func_0038D448(int type, const int* programs, const tUnknownPatchEntry* entry,
                                   int mask, unsigned long*& packet)
 {
     cPS2GraphicsMan* graphics = static_cast<cPS2GraphicsMan*>(D_004A5B80);
-    const int* cached = reinterpret_cast<const int*>(&vif->Unknown00[entry->Flag * 8]);
+    const int* cached = &programs[entry->Flag * 2];
     for (unsigned int i = 0; i < (unsigned int)graphics->NumProjTextures; i++) {
         if ((mask >> i) & 1) {
             tUnknownProjTexInfo* info = &graphics->ProjTextures[i];
