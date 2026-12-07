@@ -592,6 +592,181 @@ int iSPCH_SentenceIsContextMatch(UnkTable* t, VoxSentence* r, unsigned int* mask
 #endif
 
 INCLUDE_ASM("lib/spch/spchpick", iSPCH_ChooseSentence);
+#ifdef SKIP_ASM
+
+/* An event record as iSPCH_ChooseSentence reads it: count sentences, then the 20 context bits and one u16 per sentence. */
+typedef struct {
+    unsigned short id;       /* 0x0 */
+    char pad2[4];
+    unsigned char count;     /* 0x6: sentences */
+    signed char extra;       /* 0x7: two nibble counts of 3-byte entries before the context data */
+    signed char need;        /* 0x8: repeat limit */
+    char pad9;
+    unsigned char flags;     /* 0xA: 0x1, 0x8 = has context data */
+    char padB;
+    unsigned short index[1]; /* 0xC: count entries, word offsets of the sentences */
+} UnkEventRec;
+
+/* The context data after the sentence offsets and the two groups of 3-byte entries. */
+static __inline__ char* Unk_context(UnkEventRec* rec) {
+    char* p = (char*)rec + (((rec->count * 2 + 3) & 0x3FC) + 0xC);
+
+    p += ((rec->extra & 0xF) * 3 + 3) & ~3;
+    p += ((rec->extra >> 4) * 3 + 3) & ~3;
+    return p;
+}
+
+extern int D_004506A0[];
+
+unsigned short* iSPCH_FindEvent(EventSpec* key);
+int iSPCH_FindEventChannel(EventSpec* key, int* channel);
+unsigned short iSPCH_GetFilterLength(EventSpec* key);
+int iSPCH_GetRuleSettings(EventSpec* key, UnkEventRec* rec, int* data, unsigned char* missed);
+void iSPCH_OrderSentences(UnkWeights* w, unsigned char* out);
+int iSPCH_SentenceIsContextMatch();
+int iSPCH_SentenceGetChoices(SentencePickInfo* q, unsigned char* sentence, int* data, int settings, int missed, int mode);
+int iSPCH_SentenceMakeChoice();
+void iSPCH_SaveChosenSentence();
+
+/* iSPCH_RepeatEvent, inlined here: the out-of-line copy is at the end of the file. */
+static __inline__ int Unk_repeatEvent(UnkEventRec* rec, int channel) {
+    int result = 1;
+
+    if (rec->id == D_00450660[channel].id) {
+        int need = rec->need;
+        if (need > 0 && D_00450660[channel].value >= need) {
+            result = 0;
+        }
+    }
+    return result;
+}
+
+/* The chance roll against the sentence's weight byte; keeps pass or clears it. */
+static __inline__ int Unk_roll(int pass, unsigned char* sentence) {
+    if (iSPCH_Rand(100, -1) >= sentence[1]) {
+        pass = 0;
+    }
+    return pass;
+}
+
+int iSPCH_ChooseSentence(int* data) {
+    unsigned char order[100];
+    SentencePickInfo q;
+    EventSpec key;
+    unsigned char missed = 0;
+    int channel;
+    int n;
+    int result = 0;
+    int settings;
+    unsigned int mask = 0;
+    int hasContext;
+    int filterLength = 0;
+    UnkEventRec* rec;
+    int mode;
+    int ok;
+    int i = 0;
+
+    key = *(EventSpec*)data;
+    rec = (UnkEventRec*)iSPCH_FindEvent(&key);
+    if (rec == 0) {
+        goto end;
+    }
+    if (!iSPCH_FindEventChannel(&key, &channel)) {
+        goto end;
+    }
+    if (!Unk_repeatEvent(rec, channel)) {
+        goto end;
+    }
+    mode = D_004506A0[channel];
+    if (!(rec->flags & 1) && mode == 1) {
+        mode = 0;
+    }
+    if (mode != 0) {
+        filterLength = iSPCH_GetFilterLength(&key);
+    }
+    settings = iSPCH_GetRuleSettings(&key, rec, data, &missed);
+    iSPCH_OrderSentences((UnkWeights*)rec, order);
+    n = rec->count;
+    if (n <= 0) {
+        result = -1;
+        goto end;
+    }
+    ok = 1;
+    hasContext = (rec->flags >> 3) & 1;
+    if (hasContext) {
+        unsigned int word = *(unsigned int*)Unk_context(rec);
+        unsigned int bits = 0;
+        unsigned short bit = 1;
+        int j;
+
+        for (j = 0; j < 20; j++) {
+            int v = data[j + 1];
+            int match = 0;
+
+            switch ((word >> (j * 2)) & 3) {
+            case 1:
+                match = 1;
+                if (v == 0) {
+                    match = 0;
+                }
+                break;
+            case 2:
+                match = 1;
+                if (~v == 0) {
+                    match = 0;
+                }
+                break;
+            }
+            if (match) {
+                bits |= bit;
+            }
+            bit <<= 1;
+        }
+        mask = bits;
+    }
+    if (ok) {
+        result = 0;
+        while (1) {
+            int index = order[i];
+            unsigned char* sentence;
+            int pass = 1;
+            int use;
+
+            if (index < 0 || index >= n) {
+                break;
+            }
+            sentence = (unsigned char*)rec + rec->index[index] * 4;
+            use = Unk_roll(pass, sentence);
+            if (use && iSPCH_SentenceIsContextMatch(rec, sentence, data)) {
+                if (hasContext && ((unsigned short*)(Unk_context(rec) + 4))[index] != mask) {
+                    pass = 0;
+                }
+                if (pass) {
+                    int j;
+
+                    q.used = 0;
+                    q.b60 = 0;
+                    for (j = 0; j < 12; j++) {
+                        q.entries[j].flag = 0;
+                    }
+                    if (iSPCH_SentenceGetChoices(&q, sentence, data, settings, missed, mode) > 0) {
+                        result = iSPCH_SentenceMakeChoice(&key, &q, sentence, mode, filterLength);
+                        if (result != 0) {
+                            iSPCH_SaveChosenSentence(&q, channel, rec, sentence, index, data);
+                        }
+                    }
+                }
+            }
+            i++;
+            if (result != 0 || i >= n) {
+                break;
+            }
+        }
+    }
+end:
+    return result;
+}
+#endif
 
 INCLUDE_ASM("lib/spch/spchpick", SPCH_GetEventDatInfo);
 #ifdef SKIP_ASM
@@ -646,11 +821,11 @@ typedef struct {
 
 extern UnkVoiceData D_0045006C[];
 
-int iSPCH_ChooseSentence(UnkVoiceData* v);
+int iSPCH_ChooseSentence(int* data);
 
 int iSPCH_ChooseSingleSentence(unsigned int index) {
     UnkVoiceData* v = &D_0045006C[index];
-    int result = iSPCH_ChooseSentence(v);
+    int result = iSPCH_ChooseSentence(v->words);
 
     if (result == 0 && D_0044FF90[4] != 0) {
         int i = 0;
@@ -658,7 +833,7 @@ int iSPCH_ChooseSingleSentence(unsigned int index) {
         do {
             status = ((int (*)(int, UnkVoiceData*))D_0044FF90[4])(i, v);
             if (status >= 0) {
-                result = iSPCH_ChooseSentence(v);
+                result = iSPCH_ChooseSentence(v->words);
             }
             i++;
         } while (result == 0 && status > 0);
