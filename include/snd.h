@@ -500,7 +500,7 @@ struct CHANPUB {
     /* 0x3C */ int envpertick;                // PSP names (0x3C to 0x47); added to envvol at 100 Hz
     /* 0x40 */ int envvol;                    // 16.16 fixed point
     /* 0x44 */ int envduration;               // 100 Hz ticks left in the current envelope step
-    /* 0x48 */ char Unknown48[0x4];
+    /* 0x48 */ float finalvol;                 // PSP name; iSNDcalcvol works it out
     /* 0x4C */ unsigned short builtinazimuth; // PSP name; SND3dpos adds the azimuth to it
     /* 0x4E */ char Unknown4E[0x2];
     /* 0x50 */ unsigned short azimuthOffsets[6]; // PSP name
