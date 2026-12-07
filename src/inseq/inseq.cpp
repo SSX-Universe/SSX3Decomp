@@ -8,6 +8,9 @@
 #include "inseq/scriptplayerchannelevent.h"
 #include "scripter/ssxscriptengine.h"
 
+// The bytes kept in front of each block for its heap pointer (unnamed; see docs/unnamed_symbols.md).
+int D_004A3488 = 4;
+
 INCLUDE_ASM("inseq/inseq", __11cScriptHeapPci);
 #ifdef SKIP_ASM
 cScriptHeap::cScriptHeap(char* heap, int heapSize)
@@ -138,9 +141,6 @@ void* operator new[](unsigned int size, cScriptHeap& heap)
 
 INCLUDE_ASM("inseq/inseq", __dl__12cScriptMemOpPv);
 #ifdef SKIP_ASM
-// The bytes kept in front of each block for its heap pointer (unnamed; see docs/unnamed_symbols.md).
-extern int D_004A3488;
-
 void cScriptMemOp::operator delete(void* memory)
 {
     char* block = static_cast<char*>(memory) - D_004A3488;
