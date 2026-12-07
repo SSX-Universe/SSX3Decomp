@@ -61,6 +61,8 @@ int MEM_initadr(char* mem, int size);
 void MEM_clear(void* dest, int count);
 // The 16-bit CRC of size bytes, starting from crc.
 int MEM_crc16(const void* data, int size, int crc);
+// Whether the address can be read; size and flags are ignored on PS2.
+int MEMSYS_validaddress(const void* address, int size, int flags);
 void SORT_shell(int count, int* keys, int* order); // sorts order[] by keys[] (PSP BXSORT_shell)
 // Allocates a named block of main memory.
 void* MEM_alloc(const char* name, int size, int flags);
