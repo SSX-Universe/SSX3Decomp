@@ -6,6 +6,7 @@
 #include "ui/uiscreen.h"
 #include "ui/uithread.h"
 #include "ui/uithing.h"
+#include "ui/uitext.h"
 #include "bx/hashname.h"
 #include "be/be.h"
 #include "be/beintsavefile.h"
@@ -95,6 +96,19 @@ void cFEStateMemCard::onUpdate()
 #endif
 
 INCLUDE_ASM("fe/festatememcard", func_00186C98__15cFEStateMemCard);
+#ifdef SKIP_ASM
+// Reports that the selected card is not formatted, naming the card.
+void cFEStateMemCard::func_00186C98()
+{
+    cMCOverlayManager* manager = SSXApp->getMCManager();
+    unsigned short message[800];
+    unsigned short deviceName[16];
+    manager->getDeviceNumberString(deviceName, manager->mSelectedDevice);
+    sprintf(message, SSXApp->getFELocale()->getString("kT_MEMOVNotFormattedPS2"), deviceName);
+    mInstance->mPopupType = 4;
+    mInstance->getPopup(message, true, true, 0, false, false);
+}
+#endif
 
 INCLUDE_ASM("fe/festatememcard", func_00186D60__15cFEStateMemCard);
 
@@ -147,7 +161,7 @@ void cFEStateMemCard::callbackLoadReady()
             return;
         }
     }
-    mInstance->func_00187270();
+    mInstance->terminateFreeSpaceCheck();
 }
 #endif
 
@@ -165,7 +179,7 @@ INCLUDE_ASM("fe/festatememcard", callbackFileChecked__15cFEStateMemCard);
 void cFEStateMemCard::callbackFileChecked()
 {
     cFEMemCard::callbackFileChecked();
-    mInstance->func_00187A38();
+    mInstance->updateFreeSpaceCheckState();
 }
 #endif
 
@@ -200,9 +214,39 @@ void cFEStateMemCard::callbackSysRecheckFile()
 }
 #endif
 
-INCLUDE_ASM("fe/festatememcard", func_00187270__15cFEStateMemCard);
+INCLUDE_ASM("fe/festatememcard", terminateFreeSpaceCheck__15cFEStateMemCard);
+#ifdef SKIP_ASM
+// With the card checks done, goes to whichever of card 1's two missing files is next, or finishes.
+void cFEStateMemCard::terminateFreeSpaceCheck()
+{
+    mFreespaceCheckDone = true;
+    cMCOverlayManager* manager = SSXApp->getMCManager();
+    if (!(mCard1MissingSavedFileTypeFlags & 2)) {
+        manager->selectDevice(0);
+        manager->setSelectedDevice();
+        startSettingsRead();
+    } else if (!(mCard1MissingSavedFileTypeFlags & 1)) {
+        manager->selectDevice(0);
+        manager->setSelectedDevice();
+        startProfileRead();
+    } else {
+        exitScreen();
+    }
+}
+#endif
 
-INCLUDE_ASM("fe/festatememcard", func_00187318__15cFEStateMemCard);
+INCLUDE_ASM("fe/festatememcard", exitScreen__15cFEStateMemCard);
+#ifdef SKIP_ASM
+// Ends the screen (state 6), starting the front end load the first time.
+void cFEStateMemCard::exitScreen()
+{
+    mState = 6;
+    if (!mIsDone) {
+        SSXApp->startFELoad();
+    }
+    mIsDone = true;
+}
+#endif
 
 INCLUDE_ASM("fe/festatememcard", callbackConfirmNoFreeBlocks__15cFEStateMemCard);
 #ifdef SKIP_ASM
@@ -225,6 +269,22 @@ void cFEStateMemCard::callbackConfirmNoFreeBlocks()
 #endif
 
 INCLUDE_ASM("fe/festatememcard", updateDone__15cFEStateMemCard);
+#ifdef SKIP_ASM
+void cFEStateMemCard::updateDone()
+{
+    if (!mIsDone) {
+        cMCOverlayManager* manager = SSXApp->getMCManager();
+        if (!manager->func_00244790()) {
+            if (mStage == 4 && !(mCard1MissingSavedFileTypeFlags & 1)) {
+                manager->ReturnToDevSelectScreen();
+                startProfileRead();
+            } else {
+                exitScreen();
+            }
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/festatememcard", onPopupEvent__15cFEStateMemCardP8cUIStateUi);
 #ifdef SKIP_ASM
@@ -237,27 +297,27 @@ void cFEStateMemCard::onPopupEvent(cUIState* popup, unsigned int event)
         manager->selectDevice(0);
         manager->setSelectedDevice();
         if (!(mCard1MissingSavedFileTypeFlags & 2)) {
-            func_00187920();
+            startSettingsRead();
             return;
         }
         if (!(mCard1MissingSavedFileTypeFlags & 1)) {
-            func_001877B0();
+            startProfileRead();
             return;
         }
-        func_00187318();
+        exitScreen();
     } else {
         if (mPopupType == 0xA && event == 0xF) {
-            func_00187318();
+            exitScreen();
             return;
         }
         if (mPopupType == 4) {
-            func_00187318();
+            exitScreen();
         } else if (event - 0xF < 2 && mPopupType == 0x14) {
             bool cancelled = event != 0x10;
             if (cancelled) {
                 cancel();
                 SSXApp->getMCManager()->update();
-                func_00187270();
+                terminateFreeSpaceCheck();
             } else {
                 mIsRetryPressed = true;
             }
@@ -267,12 +327,94 @@ void cFEStateMemCard::onPopupEvent(cUIState* popup, unsigned int event)
 #endif
 
 INCLUDE_ASM("fe/festatememcard", displayStatus__15cFEStateMemCard);
+#ifdef SKIP_ASM
+// Shows the manager's message while it is loading or checking the card, and hides the text otherwise.
+void cFEStateMemCard::displayStatus()
+{
+    cUIText* text = static_cast<cUIText*>(mInstance->mpScreen->getObjectByHashName(GetHashValue32("mc messages")));
+    cMCOverlayManager* manager = SSXApp->getMCManager();
+    tMCOverlayManagerState state = manager->GetState();
 
-INCLUDE_ASM("fe/festatememcard", func_001877B0__15cFEStateMemCard);
+    if (state == kMCOverlay_LoadStart || state == kMCOverlay_LoadClosing || state == kMCOverlay_LoadProgress ||
+        state == kMCOverlay_LoadDoneWait || state == kMCOverlay_InitCardsCheck ||
+        state == kMCOverlay_InitCardsCheckDone || state == kMCOverlay_InitFileCheck ||
+        state == kMCOverlay_InitFileCheckWait || state == kMCOverlay_InitFileCheckDevice ||
+        state == kMCOverlay_InitFileCheckDone || state == kMCOverlay_CheckCardsWait ||
+        state == kMCOverlay_CheckCards || state == kMCOverlay_ReadingCard) {
+        unsigned short message[800];
+        manager->GetMessage(message, 800);
+        text->setUnicodeStringWrap(message);
+        text->setVisible(true);
+    } else {
+        text->setVisible(false);
+    }
+}
+#endif
 
-INCLUDE_ASM("fe/festatememcard", func_00187920__15cFEStateMemCard);
+INCLUDE_ASM("fe/festatememcard", startProfileRead__15cFEStateMemCard);
+#ifdef SKIP_ASM
+// Starts loading the chosen profile file (stage 5), with the loading animation.
+void cFEStateMemCard::startProfileRead()
+{
+    mStage = 5;
+    mInstance->mState = 5;
+    cBE::getBE()->getInterface(kInt_Save);
+    cMCOverlayManager* manager = SSXApp->getMCManager();
+    mInstance->mType = 0;
+    mStage = 5;
+    manager->readSetSize(cBESaveInterface::getSaveProfileSize());
+    manager->readSetFileType(kMCFileType_Profile);
+    manager->mFileCursor = mProfileFile;
+    mInstance->mSlot = mProfileFile;
+    mInstance->mType = 0;
+    manager->SetState(kMCOverlay_InitFileCheckWait);
+    unsigned short fileName[20];
+    unsigned short deviceName[16];
+    unsigned short format[8];
+    manager->getFileName(kMCFileType_Profile, fileName, 20);
+    strcpy(format, "%s-%s*");
+    func_00241AA0(deviceName, 16);
+    sprintf(mInstance->mFileName, format, deviceName, fileName);
+    mInstance->SetLoadPressed(true);
+    mInstance->mIsProcessing = true;
+    cUIThing* exclam = mInstance->mpScreen->getObjectByHashName(GetHashValue32("exclam"));
+    if (exclam) {
+        cUIAnimation* anim = mInstance->mpEngine->getAnimBank()->getAnimationByHashName(GetHashValue32("@loadanim"));
+        if (anim) {
+            exclam->playAnimation(anim, 9, 0, false);
+        }
+    }
+}
+#endif
 
-INCLUDE_ASM("fe/festatememcard", func_00187A38__15cFEStateMemCard);
+INCLUDE_ASM("fe/festatememcard", startSettingsRead__15cFEStateMemCard);
+#ifdef SKIP_ASM
+// Starts loading the save game file (stage 4), with the loading animation.
+void cFEStateMemCard::startSettingsRead()
+{
+    mStage = 4;
+    mInstance->mState = 5;
+    cBE::getBE()->getInterface(kInt_Save);
+    cMCOverlayManager* manager = SSXApp->getMCManager();
+    mInstance->mType = 2;
+    mInstance->mSlot = 0;
+    manager->readSetSize(cBESaveInterface::getSaveGameSize());
+    manager->readSetFileType(kMCFileType_Settings);
+    manager->SetState(kMCOverlay_InitFileCheckWait);
+    mInstance->mType = 2;
+    cUIThing* exclam = mInstance->mpScreen->getObjectByHashName(GetHashValue32("exclam"));
+    if (exclam) {
+        cUIAnimation* anim = mInstance->mpEngine->getAnimBank()->getAnimationByHashName(GetHashValue32("@loadanim"));
+        if (anim) {
+            exclam->playAnimation(anim, 9, 0, false);
+        }
+    }
+    mInstance->SetLoadPressed(true);
+    mInstance->mIsProcessing = true;
+}
+#endif
+
+INCLUDE_ASM("fe/festatememcard", updateFreeSpaceCheckState__15cFEStateMemCard);
 
 INCLUDE_ASM("fe/festatememcard", onInputBegin__15cFEStateMemCardP8cUIInput);
 #ifdef SKIP_ASM
