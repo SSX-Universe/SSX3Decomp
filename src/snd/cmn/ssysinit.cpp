@@ -63,9 +63,9 @@ int SNDSYSI_init(void* heap, int size, int flags)
     D_0050A8E8.chan = (CHANPUB*)SNDMEMI_allocz(D_0050A8E8.Unknown17E * sizeof(CHANPUB));
     D_0050A8E8.banklist = (BANKLIST*)SNDMEMI_allocz(D_0050A8E8.sso.set.maxbanks * sizeof(BANKLIST));
     SNDSYS_leavecritical();
-    D_0050A8E8.Unknown330 = 0;
+    D_0050A8E8.servertick = 0;
     D_0050A8E8.Unknown175 = 127;
-    D_0050A8E8.Unknown180 = 0;
+    D_0050A8E8.audiotick = 0;
     D_0050A8E8.numuserdataclients = 0;
     D_0050A8E8.numserverclients100hz = 0;
     D_0050A8E8.Unknown178 = 0;

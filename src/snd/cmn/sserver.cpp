@@ -1,11 +1,116 @@
 #include "common.h"
 #include "snd.h"
 
+// The Unknown1C0 value SNDSYSI_variabletimerservice last saw.
+extern int D_0044C468;
+
 INCLUDE_ASM("snd/cmn/sserver", SNDSYSI_variabletimerservice__Fv);
+#ifdef SKIP_ASM
+void SNDSYSI_variabletimerservice()
+{
+    if (D_0050A8E8.Unknown1C0 != D_0044C468) {
+        D_0044C468 = D_0050A8E8.Unknown1C0;
+        for (tUnknownSndTimerClient* client = D_0050A8E8.Unknown1B4; client; client = client->pnext) {
+            client->func(client->data);
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("snd/cmn/sserver", SNDSYSI_timerservice__Fi);
+#ifdef SKIP_ASM
+// Runs the 100 Hz server as often as needed to keep up with a timer calling this at hz.
+void SNDSYSI_timerservice(int hz)
+{
+    if (D_0050A8E8.installed) {
+        if (hz != D_0050A8E8.currenttimerhz) {
+            D_0050A8E8.currenttimerhz = hz;
+            D_0050A8E8.audiotick = 0;
+            D_0050A8E8.servertick = 0;
+        }
+        D_0050A8E8.servertick++;
+        unsigned int target = D_0050A8E8.servertick * 100 / hz;
+        while (target >= D_0050A8E8.audiotick) {
+            SNDSYSI_100hzserver();
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("snd/cmn/sserver", SNDSYSI_100hzserver__Fv);
+#ifdef SKIP_ASM
+// Runs the 100 Hz clients, then steps every playing channel's LFOs, fade and envelope.
+void SNDSYSI_100hzserver()
+{
+    D_0050A8E8.audiotick++;
+    iSNDserve();
+    for (int client = 0; client < D_0050A8E8.numserverclients100hz; client++) {
+        D_0050A8E8.serverclient100hz[client]();
+    }
+    for (int i = 0; i < D_0050A8E8.Unknown17E; i++) {
+        CHANPUB* chan = &D_0050A8E8.chan[i];
+        if (chan->status == 1 && chan->handle >= 0) {
+            if (chan->ppitchlfo) {
+                if (++chan->curpitchlfoentry >= chan->pitchlfolength) {
+                    chan->curpitchlfoentry = 0;
+                }
+                chan->detunepitch = 0;
+                iSNDcalcpitch(i);
+                SNDPLATFORM_setpitch(i);
+            }
+            int update = 0;
+            if (chan->pvollfo) {
+                update = 1;
+                if (++chan->curvollfoentry >= chan->vollfolength) {
+                    chan->curvollfoentry = 0;
+                }
+            }
+            if (chan->fadePer100Hz != 0) {
+                chan->programmedVol += chan->fadePer100Hz;
+                update = 1;
+                if (chan->fadePer100Hz < 0) {
+                    if (chan->programmedVol <= chan->fadeTargetVol) {
+                        chan->programmedVol = chan->fadeTargetVol;
+                        chan->fadePer100Hz = 0;
+                    }
+                } else {
+                    if (chan->programmedVol >= chan->fadeTargetVol) {
+                        chan->programmedVol = chan->fadeTargetVol;
+                        chan->fadePer100Hz = 0;
+                    }
+                }
+                if (chan->programmedVol < 0) {
+                    SNDstop(chan->handle);
+                    continue;
+                }
+            }
+            chan->envduration--;
+            if (chan->envpertick != 0) {
+                chan->envvol += chan->envpertick;
+                update = 1;
+            }
+            if (chan->envduration == 0) {
+                if (++chan->curenvelope >= chan->numenvelopes) {
+                    SNDstop(chan->handle);
+                    continue;
+                }
+                ENVELOPE* envelope = &chan->paenvelope[chan->curenvelope];
+                chan->envduration = envelope->duration;
+                if (chan->envduration < 0) {
+                    chan->envduration = 0x7FFFFFFF;
+                }
+                chan->envpertick = ((envelope->targetvol << 16) - chan->envvol) / chan->envduration;
+            }
+            if (update) {
+                iSNDcalcvol(i);
+                if (chan->handle >= 0) {
+                    SNDPLATFORM_setvol(i);
+                }
+            }
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("snd/cmn/sserver", DefaultMutexLockFn__3Sndv);
 #ifdef SKIP_ASM

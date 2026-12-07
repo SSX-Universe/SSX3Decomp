@@ -18,7 +18,7 @@ int SNDVOICEI_get(int handle)
         return -8;
     }
     CHANPUB* chan = &D_0050A8E8.chan[voice];
-    if (chan->Unknown69 == 0 || chan->handle != handle) {
+    if (chan->status == 0 || chan->handle != handle) {
         voice = -8;
     }
     return voice;
