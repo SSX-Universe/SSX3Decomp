@@ -11,12 +11,12 @@ Snapshot as of 2026-12-07.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 10,579 | 70.03% |
+| Matching | 10,594 | 70.13% |
 | Partial | 349 | 2.31% |
-| Not started | 4,178 | 27.66% |
+| Not started | 4,163 | 27.56% |
 | **Total** | **15,106** | |
 
-Code matched: 1,936,752 of 3,333,236 bytes (58.10%).
+Code matched: 1,938,192 of 3,333,236 bytes (58.15%).
 
 ## Per-file summary
 
@@ -190,6 +190,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `main/gamemode` | 16 | 0 | 0 | 16 |
 | `object/parentmodifier` | 15 | 1 | 0 | 16 |
 | `realcore/file/cmn/locatbig` | 15 | 1 | 0 | 16 |
+| `realcore/system/ps2/threads` | 16 | 0 | 0 | 16 |
 | `ui/uidef` | 16 | 0 | 0 | 16 |
 | `ui/uitextscroll` | 16 | 0 | 0 | 16 |
 | `bx/math3d` | 13 | 2 | 0 | 15 |
@@ -318,7 +319,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `object/debouncenode` | 7 | 0 | 0 | 7 |
 | `realcore/std/cmn/ustrcore` | 7 | 0 | 1 | 8 |
 | `realcore/system/cmn/timer` | 6 | 1 | 1 | 8 |
-| `realcore/system/ps2/threads` | 7 | 0 | 9 | 16 |
 | `scripter/scriptentity` | 7 | 0 | 0 | 7 |
 | `shape/cmn/shpgetoffset` | 3 | 4 | 0 | 7 |
 | `snd/cmn/spktplay` | 6 | 1 | 8 | 15 |
@@ -451,6 +451,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `shape/cmn/shpdepth` | 2 | 0 | 0 | 2 |
 | `snd/cmn/sclcptch` | 2 | 0 | 0 | 2 |
 | `snd/cmn/sclnt100` | 2 | 0 | 0 | 2 |
+| `snd/cmn/srandom` | 2 | 0 | 0 | 2 |
 | `snd/cmn/sstovrhd` | 2 | 0 | 0 | 2 |
 | `snd/cmn/ssysreal` | 2 | 0 | 1 | 3 |
 | `sound/midisys` | 2 | 0 | 0 | 2 |
@@ -1374,6 +1375,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_00267468` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00267DC8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00267DF0` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00267DF8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00267E18` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00267E98` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00267EC8` | 1 | 0 | 0 | 1 |
@@ -1614,6 +1616,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_00329DC8` | 0 | 1 | 0 | 1 |
 | `_Unknown/func_00329F98` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0032B460` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_0032E688` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0032F650` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0032F708` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0032F8B0` | 1 | 0 | 0 | 1 |
@@ -1871,6 +1874,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_003A4DE0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003A4DE8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003A4E80` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_003A4EA8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003A5068` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003A54B8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003A5508` | 1 | 0 | 0 | 1 |
@@ -2122,6 +2126,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `snd/cmn/sstlowp` | 1 | 0 | 0 | 1 |
 | `snd/cmn/sstop` | 1 | 0 | 0 | 1 |
 | `snd/cmn/sstpmult` | 1 | 0 | 0 | 1 |
+| `snd/cmn/sstqreqi` | 1 | 0 | 0 | 1 |
 | `snd/cmn/sstrstat` | 1 | 0 | 0 | 1 |
 | `snd/cmn/sstsetgl` | 1 | 0 | 0 | 1 |
 | `snd/cmn/ssttmul` | 1 | 0 | 0 | 1 |
@@ -12967,7 +12972,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_00267DF8`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cCommChannel::writePacket(void const *, int)` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_00267E10`
 
@@ -16903,7 +16912,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_0032E688`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cWorldLine::IsSphTreeInt(bxSphereTree *, tIntersectInfo *, int) const` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_0032E690`
 
@@ -20823,7 +20836,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_003A4EA8`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cUIIcon::getType` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_003A4EB0`
 
@@ -32942,14 +32959,23 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `realcore/system/ps2/threads`
 
-7 matching, 0 partial, 9 not started (16 total)
+16 matching, 0 partial, 0 not started (16 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `func_003E5068` | Matching | 100.00% | 48 |
+| `THREAD_destroy` | Matching | 100.00% | 200 |
 | `func_003E5288()` | Matching | 100.00% | 8 |
 | `THREAD_yield` | Matching | 100.00% | 168 |
+| `THREAD_testexit` | Matching | 100.00% | 96 |
+| `THREAD_waitexit` | Matching | 100.00% | 152 |
+| `THREAD_setpriority` | Matching | 99.67% | 120 |
 | `THREAD_yieldticks` | Matching | 98.28% | 232 |
-| `THREAD_iscurrent` | Matching | 95.45% | 88 |
+| `THREAD_createparam` | Matching | 97.78% | 216 |
+| `func_003E5498` | Matching | 96.07% | 112 |
+| `THREAD_init` | Matching | 95.00% | 80 |
+| `THREAD_iscurrent` | Matching | 95.00% | 88 |
+| `func_003E5098` | Matching | 91.67% | 48 |
 | `func_003E5268` | Matching | 87.50% | 32 |
 | `func_003E5290` | Matching | 87.50% | 32 |
 | `func_003E5678` | Matching | 87.50% | 32 |
@@ -34759,7 +34785,12 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `snd/cmn/srandom`
 
-0 matching, 0 partial, 2 not started (2 total)
+2 matching, 0 partial, 0 not started (2 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `iSNDrandom()` | Matching | 98.33% | 240 |
+| `SNDI_randomseed(unsigned int)` | Matching | 93.75% | 64 |
 
 ### `snd/cmn/srrange`
 
@@ -34920,7 +34951,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `snd/cmn/sstqreqi`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `SNDSTRM_queuerequestid` | Matching | 90.00% | 40 |
 
 ### `snd/cmn/sstrstat`
 
