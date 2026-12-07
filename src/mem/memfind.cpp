@@ -2,9 +2,9 @@
 #include <string.h>
 #include "realmem.h"
 
-INCLUDE_ASM("mem/memfind", func_00251C38);
+INCLUDE_ASM("mem/memfind", MEM_find);
 #ifdef SKIP_ASM
-void* func_00251C38(const char* name)
+void* MEM_find(const char* name)
 {
     for (int i = 0; i < 64; i++) {
         MEMCLASS* mem = D_004D2438[i & 0x3F];

@@ -13,7 +13,7 @@ void SNDPLATFORM_lowpass(int key, int cutoff)
         float ratio = cutoff * (1.0f / (D_0050A8E8.sso.set.outputrate * 0.5f));
 
         for (i = 0; i < chan->numchan; i++) {
-            func_003C8D00(chan->voices[i] - (D_0050A8E8.sso.set.voicesspu + D_0050A8E8.sso.set.voicesiopcpu), ratio);
+            MIX_setlowpass(chan->voices[i] - (D_0050A8E8.sso.set.voicesspu + D_0050A8E8.sso.set.voicesiopcpu), ratio);
         }
     }
 }

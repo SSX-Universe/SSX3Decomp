@@ -6,7 +6,7 @@ INCLUDE_ASM("_UnknownLib/func_003C25E0", SNDPLATFORM_setpitch__Fi);
 // The voice pitch is samplerate scaled to the output rate (4096 = 1.0), times finalpitch. SPU voices (rendermode 8,
 // at 48000 Hz, clamped to 0x3FFF; the second core's copy too when outputspdifmode is 2) and rendermode 0x100 voices
 // (at outputrateiopcpu) are written straight into the voice table; the rest (at outputrate) go through
-// func_003C8A88.
+// MIX_setpitch.
 int SNDPLATFORM_setpitch(int key)
 {
     CHANPUB* chan = &D_0050A8E8.chan[key];
@@ -32,7 +32,7 @@ int SNDPLATFORM_setpitch(int key)
     } else {
         pitch = (unsigned int)((chan->samplerate << 12) / D_0050A8E8.sso.set.outputrate * chan->finalpitch) >> 8;
         for (i = 0; i < chan->numchan; i++) {
-            func_003C8A88(chan->voices[i] - (D_0050A8E8.sso.set.voicesspu + D_0050A8E8.sso.set.voicesiopcpu), pitch);
+            MIX_setpitch(chan->voices[i] - (D_0050A8E8.sso.set.voicesspu + D_0050A8E8.sso.set.voicesiopcpu), pitch);
         }
     }
     return 0;

@@ -13,11 +13,11 @@ void* MEM_allocaligna(const char* name, int size, int align, int offset, int fla
 }
 #endif
 
-INCLUDE_ASM("mem/memalloc", func_00252A10);
+INCLUDE_ASM("mem/memalloc", _MEM_allocaligna);
 #ifdef SKIP_ASM
 // Finds a free block (first fit, or with flag 0x200 the largest; flag 0x100 works from the top), places an
 // aligned block in it and frees what is left over.
-void* func_00252A10(const char* name, int size, int align, int offset, int flags, bool unknown)
+void* _MEM_allocaligna(const char* name, int size, int align, int offset, int flags, bool unknown)
 {
     int type = flags ? flags : mb_default;
     MEMCLASS* mem = D_004D2438[type & 0x3F];
@@ -44,7 +44,7 @@ void* func_00252A10(const char* name, int size, int align, int offset, int flags
         } else {
             blockmask = align - 1;
         }
-        int info = func_00252960(0, type);
+        int info = MEM_tailsize(0, type);
         int header = blockmask + sizeof(MEMBLOCK);
         int length = size + info;
         if (length < 8) {
@@ -208,11 +208,11 @@ void* MEM_allocalign(const char* name, int size, int align, int offset, int flag
 }
 #endif
 
-INCLUDE_ASM("mem/memalloc", func_00252F80);
+INCLUDE_ASM("mem/memalloc", _MEM_allocalign);
 #ifdef SKIP_ASM
-void* func_00252F80(const char* name, int size, int align, int offset, int flags)
+void* _MEM_allocalign(const char* name, int size, int align, int offset, int flags)
 {
-    return func_00252A10(name, size, align, offset, flags, true);
+    return _MEM_allocaligna(name, size, align, offset, flags, true);
 }
 #endif
 

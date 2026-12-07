@@ -840,14 +840,11 @@ Still placeholders, with no PSP method that fits (July 17: no cFERider sections)
 
 ## mem: realcore memory library leftovers (2026-12-07, manager)
 - `func_002516F0` (after mem/memblock): clears the class table D_004D2438.
-- `func_00251A08` (mem/memclass, between MEMCLASS_remove and MEMCLASS_getfree): calls MEM_free; perhaps a class destroy. Not in the FIFA or PSP tables.
-- `func_00251BB0` (mem/memcontain): the data address of the block that contains an address, searching every class.
-- `func_00251C38` (mem/memfind): compares names with strcasecmp; a lookup by name.
 - `func_00252650` (mem/memstd): returns the block header's type word. FIFA's memstd.o has MEM_name in this place, but a name isn't a type, so it stays unnamed.
 - `func_00252688` (mem/memstd): sets the text pointer func_00252660 reads.
 - `func_002523D0` (after mem/memfree): the library's own free (locks the class mutex, merges free neighbours); MEM_free itself only calls operator delete[].
-- `func_002525F8`, `func_002526B8`: mutex-guarded calls into cMemMan (internalBlockSize, func_00319BD8); `func_00252718` + `func_00252960` (mem/resize): resize a block in place.
-- `func_00252FC8` to `func_002530D0`: seven wrappers of MEM_allocaligna and func_00252A10 with fixed flags.
+- `func_002525F8`, `func_002526B8`: mutex-guarded calls into cMemMan (internalBlockSize, func_00319BD8).
+- `func_00252FC8` to `func_002530D0`: seven wrappers of MEM_allocaligna and _MEM_allocaligna with fixed flags.
 
 
 ## online/lobbyman: handlers batch (2026-12-07, manager)
@@ -903,14 +900,12 @@ No symbol table has names for these (config/symbol_addrs.txt, the PSP map and Ju
   returns that request's state (`REQUESTSTRUCTtag::active`; 0 when the id is not queued). `Unknown114` (new) is the
   memory pointer of a `STREAM_queuemem` request.
 - `D_0044C474` (snd library, src/snd/cmn/smidi.cpp): int, the index into sndms.smp of the partial SNDI_midiparsenoteon used last; it searches round robin from the next one. Checked the PSP data export and July 17: no name found.
-- `func_00252A10`, `func_00252F80` (mem/memalloc): the library's block allocator under MEM_allocaligna's flags (0x100
-  from the top, 0x200 largest block, 0x400 the class's other alignment), and its wrapper passing true as the last
-  argument. `D_004A2E7C` is the out-of-memory handler it calls (return 1 to retry). Checked PSP and July 17: no names.
+- `D_004A2E7C` (mem/memalloc): the out-of-memory handler `_MEM_allocaligna` calls (return 1 to retry). Checked PSP and July 17: no name.
 
 ## sound/ssxSFX: leftovers (2026-12-07, w3; PSP map, psp_class --methods and July 17 checked, no names)
 - `cSSXAudio::func_00290FD0(int view)`: second slot of `_vt$9cSSXAudio` (July 17 has the same two-slot table,
   unnamed). 3 normally; in the air with at most 3 seconds left, 0 to 2 by the view's trick power.
 - `cSSXAudio::func_00291438(float)`: a per-frame step of Update; replays patch 16 of bank 8 on volume control 5,
   keeping the handle in `Unknown5FCC`.
-- `cSSXAudio::func_002906B8`: lead, not applied. The PSP's SFX_Play2D calls `cBankSys::SFX_End()` where the
-  PS2's calls this.
+- `cSSXAudio::func_002906B8`: is the PSP's `cBankSys::SFX_End()` (same callers and calls; touches only cBankSys's
+  members). Not applied: sound/banksys was claimed when this was checked.

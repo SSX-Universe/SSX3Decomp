@@ -102,9 +102,9 @@ int MEMCLASS_remove(int classID)
 }
 #endif
 
-INCLUDE_ASM("mem/memclass", func_00251A08);
+INCLUDE_ASM("mem/memclass", MEMCLASS_purge);
 #ifdef SKIP_ASM
-int func_00251A08(int classID)
+int MEMCLASS_purge(int classID)
 {
     int result = 1;
     for (MEMBLOCK* block = D_004D2438[classID & 0x3F]->bottomblock; block && result; block = block->next) {

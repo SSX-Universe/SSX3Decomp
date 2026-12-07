@@ -1,10 +1,10 @@
 #include "common.h"
 #include "realmem.h"
 
-INCLUDE_ASM("mem/resize", func_00252718);
+INCLUDE_ASM("mem/resize", _MEM_resize);
 #ifdef SKIP_ASM
 // Absorbs a free block that follows, moves the info after the data to the new end and frees what is left over.
-void* func_00252718(void* data, int size)
+void* _MEM_resize(void* data, int size)
 {
     MEMBLOCK* block = reinterpret_cast<MEMBLOCK*>(data) - 1;
     int type = block->type;
@@ -34,7 +34,7 @@ void* func_00252718(void* data, int size)
             used = 8;
         }
     }
-    int info = func_00252960(0, type);
+    int info = MEM_tailsize(0, type);
     int largest = reinterpret_cast<char*>(next) - reinterpret_cast<char*>(block) - sizeof(MEMBLOCK);
     used = ((used + info + 0xF + mem->defaultalign) & -mem->defaultalign) - sizeof(MEMBLOCK);
     if (largest < used) {
@@ -80,9 +80,9 @@ void* func_00252718(void* data, int size)
 }
 #endif
 
-INCLUDE_ASM("mem/resize", func_00252960);
+INCLUDE_ASM("mem/resize", MEM_tailsize);
 #ifdef SKIP_ASM
-int func_00252960(const char* unknown, int type)
+int MEM_tailsize(const char* unknown, int type)
 {
     return D_004D2438[type & 0x3F]->infosize;
 }

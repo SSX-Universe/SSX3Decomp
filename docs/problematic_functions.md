@@ -1711,7 +1711,7 @@ in lib/spch, but only when it reaches MATCH. Functions that already match withou
 - `SNDI_midiparsenoteon__FiP11SNDMIDICHANii` (snd/cmn/smidi, 92.57%, equivalent, first written 2026-12-07): one
   `addiu` of the partial table address is scheduled later, and the option stores use other registers and load order.
   Tried: option store order, operand order, an `unsigned short` azimuth local and casts, loop forms.
-- `func_00252A10` (mem/memalloc, 91.56%, equivalent, first written 2026-12-07): same logic and calls, 32 bytes
+- `_MEM_allocaligna` (mem/memalloc, 91.56%, equivalent, first written 2026-12-07): same logic and calls, 32 bytes
   shorter. Reusing the found block's variable for the block handed out (retail keeps both in s0) brings the
   saved registers and the size/align/offset spills in line (85.72% to 91.56%). Still different: retail also
   spills the block's next and prev (sp+0x8/0xC, so its frame is 0xD0 against our 0xC0) and copies the handed-out
@@ -1719,12 +1719,7 @@ in lib/spch, but only when it reaches MATCH. Functions that already match withou
   insert are inline bodies of FREE_find, FREE_findlargest, FREE_remove and FREE_add. Tried: a separate `used`
   for the final call (folded back, 85.72%), block or next/prev declared function-wide, local inline helpers
   (same code), search loop forms, a `fromTop` local, a `freehead` local, retry loop and flag default forms.
-- `func_00252A10` (mem/memalloc, 85.72%, equivalent, first written 2026-12-07): same logic, calls and size.
-  Retail spills size, align and offset to a 0xD0 frame where ours keeps them in registers (0xB0), and its
-  largest-block search reloads the found block's size instead of reusing the compared value. The searches and the
-  free-list insert are inline bodies of FREE_find, FREE_findlargest, FREE_remove and FREE_add. Tried: local inline
-  helpers (same code), search loop forms, a `fromTop` local, a `freehead` local, retry loop and flag default forms.
-- `func_00251BB0` (mem/memcontain, 97.06%, equivalent, first written 2026-12-07): 4 bytes shorter. Only the
+- `MEM_findcontaining` (mem/memcontain, 97.06%, equivalent, first written 2026-12-07): 4 bytes shorter. Only the
   alignment nop before the block loop's test is missing; branches and registers match. Retail's loop keeps its
   exit test at the top on an aligned label (so it had a loop note there); our `for`/`while` forms get the same
   top test without the alignment and load the bottom block into v0 (93.82%, w5's form). The goto loop with

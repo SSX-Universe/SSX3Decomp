@@ -345,9 +345,9 @@ void SPCH_Deinit(void);
 void SPCH_Init(int (*sampleRequest)(int), int gameSeed, int sampleDataRate);
 int SPCH_GetBankPtrMemSize(int numBanks);
 void SPCH_InitBankMem(int numBanks, void* bankMem);
-void func_003C8A88(int voice, int pitch); // SNDPLATFORM_setpitch's path for voices that are neither kind it writes directly
-void func_003C8D00(int voice, float ratio); // SNDPLATFORM_lowpass's per-voice call; ratio is cutoff / half the output rate
-void func_003C8B40(int voice, int timemult); // SNDPLATFORM_timemult's per-voice call (the PSP calls MIX_settimemult)
+void MIX_setpitch(int voice, int pitch); // SNDPLATFORM_setpitch's path for voices that are neither kind it writes directly
+void MIX_setlowpass(int voice, float ratio); // SNDPLATFORM_lowpass's per-voice call; ratio is cutoff / half the output rate
+void MIX_settimemult(int voice, int timemult); // SNDPLATFORM_timemult's per-voice call
 
 // Sound files
 // Looks an entry up by name, or by number when name is null, and gives its offset in the file.
