@@ -51,6 +51,16 @@ public:
     // Adds a light halo to the inside list (the PSP asserts there is room for it).
     void crossinglighthalo(tHaloRecord* halo) { lighthalosinside[numlighthalosinside++] = halo; }
     void insidelighthalo(tHaloRecord* halo) { lighthalosinside[numlighthalosinside++] = halo; }
+    tInstanceRecord* const* getinstancesinside(int& count) const
+    {
+        count = numinstancesinside;
+        return instancesinside;
+    }
+    tInstanceRecord* const* getinstancescrossing(int& count) const
+    {
+        count = numinstancescrossing;
+        return instancescrossing;
+    }
     tParticleInstanceRecord* const* getfogvolumesinside(int& count) const
     {
         count = numfogvolumesinside;

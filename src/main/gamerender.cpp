@@ -427,6 +427,29 @@ bool cGame::render()
 #endif
 
 INCLUDE_ASM("main/gamerender", renderModels__5cGameRC18FrustumIntersector);
+#ifdef SKIP_ASM
+// Draws the instances the frustum test found, with the camera's specular texture; flag 0x20 marks the ones
+// crossing the frustum.
+void cGame::renderModels(const FrustumIntersector& frustum)
+{
+    cGraphicsMan::TheGraphicsMan->SetTexture(
+        cGraphicsMan::TheGraphicsMan->getEffectTexMap(cGraphicsMan::TheGraphicsMan->m_SpecularTextureId[eRSCamera0]), 1);
+    cGraphicsMan::TheGraphicsMan->CurrentDrawState()->Unknown0[1] =
+        (cGraphicsMan::TheGraphicsMan->CurrentDrawState()->Unknown0[1] & ~0xF80) | 0x880;
+    cGraphicsMan::TheGraphicsMan->CurrentDrawState()->Unknown0[0] |= 0x30;
+
+    int flags = ViewMan->getNumView() >= 2 ? 0x400 : 0xC00;
+    int count;
+    tInstanceRecord* const* instances = frustum.getinstancesinside(count);
+    for (int i = 0; i < count; i++) {
+        cGraphicsMan::TheGraphicsMan->RenderModel(instances[i], 0, 0, flags);
+    }
+    instances = frustum.getinstancescrossing(count);
+    for (int j = 0; j < count; j++) {
+        cGraphicsMan::TheGraphicsMan->RenderModel(instances[j], 0, 0, flags | 0x20);
+    }
+}
+#endif
 
 INCLUDE_ASM("main/gamerender", func_0022C1B0);
 
