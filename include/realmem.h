@@ -101,6 +101,8 @@ void* func_00252F80(const char* name, int size, int align, int offset, int flags
 void MEM_print(void);
 // Removes a memory class: destroys its mutex, clears it and frees its class ID. Returns 1, or 0 if there is none.
 int MEMCLASS_remove(int classID);
+// Frees every allocated block of a class, stopping if MEM_free fails; returns its last result (1 with none).
+int func_00251A08(int classID);
 // The first unused class ID from 2 up (64 when all are used).
 int MEMCLASS_getfree(void);
 // The largest free block of a class, and the class's total free memory (class 0 means the default class).
