@@ -11,12 +11,12 @@ Snapshot as of 2026-12-08.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 11,298 | 74.79% |
-| Partial | 390 | 2.58% |
+| Matching | 11,306 | 74.84% |
+| Partial | 382 | 2.53% |
 | Not started | 3,418 | 22.63% |
 | **Total** | **15,106** | |
 
-Code matched: 2,088,688 of 3,333,344 bytes (62.66%).
+Code matched: 2,090,120 of 3,333,344 bytes (62.70%).
 
 ## Per-file summary
 
@@ -104,7 +104,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `realcore/file/cmn/stream` | 33 | 3 | 0 | 36 |
 | `be/beintbolt` | 34 | 1 | 0 | 35 |
 | `camera/cameraalgorithms` | 34 | 1 | 0 | 35 |
-| `dirtysock/tags` | 28 | 7 | 10 | 45 |
+| `dirtysock/tags` | 29 | 6 | 10 | 45 |
 | `fe/festateruleselect` | 35 | 0 | 0 | 35 |
 | `replay/replaysaveload` | 35 | 0 | 0 | 35 |
 | `be/bedbbolt` | 32 | 2 | 1 | 35 |
@@ -247,7 +247,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `sound/ps2soundman` | 12 | 0 | 0 | 12 |
 | `ui/uianimation` | 12 | 0 | 0 | 12 |
 | `worldpainter/quadtree` | 12 | 0 | 0 | 12 |
-| `dirtysock/lobbyutf8` | 5 | 6 | 0 | 11 |
+| `dirtysock/lobbyutf8` | 11 | 0 | 0 | 11 |
 | `fe/feridermanager` | 10 | 1 | 0 | 11 |
 | `fe/festateeventselect` | 11 | 0 | 0 | 11 |
 | `fe/ovstatemission` | 11 | 0 | 0 | 11 |
@@ -270,7 +270,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `camera/trigger/cameratriggervolumes` | 8 | 2 | 0 | 10 |
 | `checksum/checksumcrc32` | 10 | 0 | 0 | 10 |
 | `dirtysock/protoaries-e` | 10 | 0 | 0 | 10 |
-| `dirtysock/rpc-e` | 8 | 2 | 5 | 15 |
+| `dirtysock/rpc-e` | 9 | 1 | 5 | 15 |
 | `object/animcombo` | 9 | 1 | 0 | 10 |
 | `object/animobject` | 10 | 0 | 0 | 10 |
 | `realcore/file/cmn/syncfile` | 10 | 0 | 0 | 10 |
@@ -29218,21 +29218,21 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `dirtysock/lobbyutf8`
 
-5 matching, 6 partial, 0 not started (11 total)
+11 matching, 0 partial, 0 not started (11 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `_Utf8EncodeFromUCS2` | Matching | 100.00% | 120 |
 | `Utf8DecodeToUCS2` | Matching | 100.00% | 176 |
 | `Utf8TranslateTo8Bit` | Matching | 100.00% | 200 |
-| `Utf8EncodeFrom8Bit` | Partial | 97.38% | 168 |
+| `Utf8Replace` | Matching | 98.57% | 280 |
+| `_Utf8DecodeToUCS2` | Matching | 97.83% | 184 |
+| `Utf8EncodeFrom8Bit` | Matching | 97.62% | 168 |
+| `_Utf8Translate` | Matching | 97.37% | 152 |
 | `Utf8EncodeFromUCS2` | Matching | 97.22% | 144 |
-| `_Utf8Translate` | Partial | 97.11% | 152 |
 | `Utf8StrLen` | Matching | 96.67% | 120 |
+| `_Utf8GetNumBytes` | Matching | 93.75% | 64 |
 | `Utf8Strip` | Matching | 87.50% | 32 |
-| `_Utf8EncodeFromUCS2` | Partial | 76.60% | 120 |
-| `_Utf8DecodeToUCS2` | Partial | 69.87% | 184 |
-| `_Utf8GetNumBytes` | Partial | 63.44% | 64 |
-| `Utf8Replace` | Partial | 52.91% | 280 |
 
 ### `dirtysock/netconn`
 
@@ -29303,7 +29303,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `dirtysock/rpc-e`
 
-8 matching, 2 partial, 5 not started (15 total)
+9 matching, 1 partial, 5 not started (15 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -29315,12 +29315,12 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `_RpcThread` | Matching | 99.83% | 48 |
 | `RpcAliveEE` | Matching | 99.50% | 8 |
 | `RpcDone` | Partial | 99.19% | 496 |
-| `RpcBind` | Partial | 91.60% | 208 |
+| `RpcBind` | Matching | 98.08% | 208 |
 | `RpcBuffer` | Matching | 87.50% | 32 |
 
 ### `dirtysock/tags`
 
-28 matching, 7 partial, 10 not started (45 total)
+29 matching, 6 partial, 10 not started (45 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -29338,6 +29338,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `TagFieldSetDate` | Matching | 100.00% | 232 |
 | `TagFieldGetFlags` | Matching | 100.00% | 72 |
 | `TagFieldGetAddress` | Matching | 100.00% | 120 |
+| `TagFieldGetBinary` | Matching | 100.00% | 256 |
 | `TagFieldCmpString` | Matching | 100.00% | 216 |
 | `TagFieldSetRecord` | Matching | 99.96% | 208 |
 | `TagFieldSetMerge` | Partial | 99.81% | 216 |
@@ -29351,14 +29352,13 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `TagFieldGetToken` | Matching | 97.06% | 136 |
 | `TagFieldGetNumber` | Matching | 96.88% | 128 |
 | `TagFieldSetCopy` | Matching | 96.67% | 120 |
+| `TagFieldSetString` | Partial | 96.14% | 384 |
 | `TagFieldSkip` | Matching | 95.42% | 96 |
 | `TagFieldGetBulk` | Partial | 93.79% | 248 |
-| `TagFieldSetString` | Partial | 92.96% | 384 |
 | `TagFieldSetCrypt` | Partial | 88.49% | 272 |
-| `TagFieldGetBinary` | Partial | 86.41% | 256 |
 | `TagFieldDelete` | Partial | 85.19% | 208 |
 | `TagFieldDivider` | Matching | 74.50% | 16 |
-| `TagFieldFind` | Partial | 0.00% | 360 |
+| `TagFieldFind` | Partial | 18.96% | 360 |
 
 ### `fe/debugfe`
 

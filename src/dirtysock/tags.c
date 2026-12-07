@@ -143,7 +143,7 @@ INCLUDE_ASM("dirtysock/tags", TagFieldFormat);
 
 INCLUDE_ASM("dirtysock/tags", TagFieldFind);
 #ifdef SKIP_ASM
-// 0.0%: same behaviour, see docs/problematic_functions.md.
+// 19.0%: same behaviour, see docs/problematic_functions.md.
 const char* TagFieldFind(const char* record, const char* name)
 {
     const unsigned char* data = (const unsigned char*)record;
@@ -158,7 +158,7 @@ const char* TagFieldFind(const char* record, const char* name)
     if ((data == 0) || (*data == 0) || (key == 0) || (*key == 0)) {
         return 0;
     }
-    for (last = key; *last != 0; last++) {
+    for (last = key + 1; *last != 0; last++) {
     }
     last--;
     for (cursor = data; *cursor != 0; cursor++) {
@@ -174,7 +174,7 @@ const char* TagFieldFind(const char* record, const char* name)
             continue;
         }
         match = last;
-        if (D_004963C0[*src] != D_004963C0[*match]) {
+        if (D_004963C0[cursor[-1]] != D_004963C0[*match]) {
             continue;
         }
         value = (next == ' ') ? cursor + 2 : cursor + 1;
@@ -502,7 +502,7 @@ int TagFieldSetToken(char* record, int reclen, char* name, int value)
 
 INCLUDE_ASM("dirtysock/tags", TagFieldSetString);
 #ifdef SKIP_ASM
-// 93.0%: same behaviour, see docs/problematic_functions.md.
+// 96.1%: same behaviour, see docs/problematic_functions.md.
 // Sets a field to a text value: quoted when it has a space, with control and special characters as "%xx".
 // A null value deletes the field.
 int TagFieldSetString(char* record, int reclen, const char* name, const char* value)
@@ -511,7 +511,6 @@ int TagFieldSetString(char* record, int reclen, const char* name, const char* va
     const unsigned char* src = (const unsigned char*)value;
     const unsigned char* scan;
     char* end;
-    unsigned char c;
 
     if (src == 0) {
         TagFieldDelete(record, name);
@@ -523,13 +522,13 @@ int TagFieldSetString(char* record, int reclen, const char* name, const char* va
     if (*scan == ' ') {
         *end++ = '"';
     }
-    for (; (c = *src) != 0; src++) {
-        if ((c < 0x20) || (c > 0x7E) || (c == '=') || (c == '"') || (c == ':') || (c == '%')) {
+    for (; *src != 0; src++) {
+        if ((*src < 0x20) || (*src > 0x7E) || (*src == '=') || (*src == '"') || (*src == ':') || (*src == '%')) {
             *end++ = '%';
             *end++ = D_00495FC0[*src];
             *end++ = D_004960C0[*src];
         } else {
-            *end++ = c;
+            *end++ = *src;
         }
     }
     if (*scan == ' ') {
@@ -854,7 +853,6 @@ INCLUDE_ASM("dirtysock/tags", TagFieldGetString);
 
 INCLUDE_ASM("dirtysock/tags", TagFieldGetBinary);
 #ifdef SKIP_ASM
-// 86.4%: same behaviour, see docs/problematic_functions.md.
 extern const unsigned char D_004961C0[256]; // the high nibble each hex digit character stands for
 extern const unsigned char D_004962C0[256]; // the low nibble
 
@@ -866,25 +864,25 @@ int TagFieldGetBinary(const char* data, void* buffer, int buflen)
     unsigned char* dst = (unsigned char*)buffer;
     int count;
 
-    if ((data != 0) && (*data == '$')) {
-        count = 0;
-        if (dst == 0) {
-            for (src = (const unsigned char*)data + 1; (src[0] >= '0') && (src[1] >= '0'); src += 2) {
-                count++;
-            }
-            return count;
-        }
-        if (buflen > 0) {
-            src = (const unsigned char*)data + 1;
-            while ((count < buflen) && (src[0] >= '0') && (src[1] >= '0')) {
-                count++;
-                *dst++ = D_004961C0[src[0]] | D_004962C0[src[1]];
-                src += 2;
-            }
-            return count;
-        }
+    if ((data == 0) || (*data != '$')) {
+        return -1;
     }
-    return -1;
+    if (dst == 0) {
+        count = 0;
+        for (src = (const unsigned char*)data + 1; (src[0] >= '0') && (src[1] >= '0'); src += 2) {
+            count++;
+        }
+        return count;
+    }
+    if (buflen <= 0) {
+        return -1;
+    }
+    src = (const unsigned char*)data + 1;
+    for (count = 0; (count < buflen) && (src[0] >= '0') && (src[1] >= '0'); count++) {
+        *dst++ = D_004961C0[src[0]] | D_004962C0[src[1]];
+        src += 2;
+    }
+    return count;
 }
 #endif
 

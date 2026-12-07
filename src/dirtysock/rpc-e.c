@@ -201,7 +201,6 @@ int RpcCall(RpcCallT* pCall, int iFlags, int iArg0, int iArg1, int iArg2, int iA
 
 INCLUDE_ASM("dirtysock/rpc-e", RpcBind);
 #ifdef SKIP_ASM
-// 91.6%: same behaviour, see docs/problematic_functions.md.
 // Binds pCall to the IOP's iModule/iCommand. Returns 0 when it was already bound, 1 when it was bound now and -1
 // when the IOP has no such command.
 int RpcBind(RpcCallT* pCall, int iModule, int iCommand)
@@ -211,22 +210,24 @@ int RpcBind(RpcCallT* pCall, int iModule, int iCommand)
 
     if ((iModule == pCall->iModule) && (iCommand == pCall->iCommand)) {
         int iIndex = pCall->iIndex;
-        if ((iIndex >= 0) && (iIndex <= 0x80) && (pState->pTable[iIndex].iSerial == pCall->iSerial) &&
-            (pState->pTable[iIndex].iModule == iModule)) {
-            return 0;
+        if (iIndex >= 0) {
+            if ((iIndex <= 0x80) && (pState->pTable[iIndex].iSerial == pCall->iSerial) &&
+                (pState->pTable[iIndex].iModule == iModule)) {
+                return 0;
+            }
         }
     }
     pCall->iCommand = iCommand;
     pCall->iModule = iModule;
     for (pEntry = pState->pTable; pEntry != pState->pTableEnd; pEntry++) {
-        if ((pEntry->iModule == iModule) && (pEntry->iCommand == pCall->iCommand)) {
+        if ((pEntry->iModule == pCall->iModule) && (pEntry->iCommand == pCall->iCommand)) {
             pCall->iIndex = pEntry->iIndex;
             pCall->iSerial = pEntry->iSerial;
             return 1;
         }
     }
-    pCall->iSerial = 0;
     pCall->iIndex = 0;
+    pCall->iSerial = 0;
     return -1;
 }
 #endif
