@@ -40,6 +40,17 @@ INCLUDE_ASM("snd/cmn/smidi", SNDI_midiserver__Fv);
 INCLUDE_ASM("snd/cmn/smidi", SNDmidiinit);
 
 INCLUDE_ASM("snd/cmn/smidi", SNDmidirestore);
+#ifdef SKIP_ASM
+int SNDmidirestore()
+{
+    SNDSYS_entercritical();
+    SNDmidistopall();
+    SNDSYS_remove100hzclient(SNDI_midiserver);
+    D_0050A8E8.Unknown1E8 = 0;
+    SNDSYS_leavecritical();
+    return 0;
+}
+#endif
 
 INCLUDE_ASM("snd/cmn/smidi", SNDmidistopall);
 

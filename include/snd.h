@@ -104,9 +104,10 @@ struct tUnknownSndU64 {
 tUnknownSndU64 func_003C6380(unsigned int a, unsigned int b);
 unsigned int func_003C64A8(tUnknownSndU64 value, unsigned int divisor);
 
-// Called by cMidiSys's constructor and destructor.
-void SNDmidiinit();
-void SNDmidirestore();
+// Called by cMidiSys's constructor and destructor; they return 0.
+int SNDmidiinit();
+int SNDmidirestore();
+int SNDmidistopall(); // SNDseqstop on every sequence slot; returns 0
 
 // Memory (the heap the library loads sound banks into; names unknown)
 void func_003BC930();
@@ -279,6 +280,7 @@ extern unsigned char D_0044C480[];
 int SNDPLATFORM_setpitch(int key); // sends a channel's finalpitch to its voices; returns 0
 // MIDI sequences: the slot index of a sequence handle, or -8 when the handle is invalid (PSP name and signature).
 int SNDI_midigetseqindex(int handle);
+void SNDI_midiserver(); // the 100 Hz client that runs the sequences
 int SNDPLATFORM_packetoverhead();
 int SNDPLATFORM_packetplaycreate(int handle, void* mem);
 
@@ -301,7 +303,8 @@ struct SNDGLOBALSTATE {
     /* 0x1C8 */ void (*userdataclient[4])(struct SNDUSERDATACBINFO* info); // PSP name; 4 entries in the PSP build
     /* 0x1D8 */ char Unknown1D8[0xC];
     /* 0x1E4 */ int (*bankremove)(int handle); // PSP name; SNDbankadd installs SNDbankremove here
-    /* 0x1E8 */ char Unknown1E8[0x8];
+    /* 0x1E8 */ int (*Unknown1E8)(); // SNDmidiinit installs SNDmidirestore here
+    /* 0x1EC */ char Unknown1EC[0x4];
     /* 0x1F0 */ struct CHANPUB* chan; // PSP name; indexed by key (iSNDpatchkey)
     /* 0x1F4 */ struct BANKLIST* banklist; // indexed by bank handle
     /* 0x1F8 */ char Unknown1F8[0xE8];
