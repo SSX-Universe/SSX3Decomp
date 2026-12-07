@@ -161,6 +161,12 @@ per-file build emits them once per includer, so the constructor is guarded with 
 (ruling of 2026-12-07). The final cleanup has to rebuild those unity groups (or an equivalent) when the guards come
 off.
 
+A sweep of every object for header-emitted data (2026-12-07) found no other cross-unit case. One per-unit case:
+movie/ps2/ps2videodriver.h's inline operator new/new[] passes "" to Alloc, and its only includer's retail piece
+starts with that "" (D_004A2EA0), so the compiler emits it there: that unit's strings block starts at "VIDTEX"
+(D_004A2EA8) and must not define D_004A2EA0. Retail has about 50 per-unit "bad_alloc" copies, so the code outside
+fe was built file by file.
+
 ## Plans
 
 `python3 scripts/split_data.py rodata --all` (or `lit4`, `data`, `sdata`) prints what it would still split.

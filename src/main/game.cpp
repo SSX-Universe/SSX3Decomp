@@ -103,6 +103,21 @@ unsigned int cPauseState::FlagsTable[kPauseState_Num + 1] = {
 };
 
 
+#ifndef SKIP_ASM
+// This unit's .sdata string literals, for its functions linked from asm.
+char D_004A2A58[] = "Nash";
+char D_004A2A60[] = "World";
+char D_004A2A68[] = "BigFile";
+char D_004A2A70[] = "Replay";
+char D_004A2A78[] = "AI";
+char D_004A2A80[] = "MenuSys";
+char D_004A2A88[] = "menu";
+char D_004A2A90[] = ".big";
+char D_004A2A98[] = "SkyBox";
+char D_004A2AA0[] = "|";
+char D_004A2AA8[] = ".cam";
+#endif
+
 INCLUDE_ASM("main/game", __12cGameViewManUi);
 #ifdef SKIP_ASM
 // Makes the players' cameras; split screen draws less far.

@@ -5,6 +5,13 @@
 #include "ai/rideranim.h"
 #include "animation/animmodel.h"
 
+tUnknownAttachedEmitterType* D_004A3BB0 = 0;
+int D_004A3BB4 = 0;
+#ifndef SKIP_ASM
+// This unit's .sdata string literals, for its functions linked from asm.
+char D_004A3BB8[] = "head";
+#endif
+
 INCLUDE_ASM("visualfx/attachedemitterfx", __23cAttachedDynamicEmitter);
 #ifdef SKIP_ASM
 cAttachedDynamicEmitter::cAttachedDynamicEmitter()

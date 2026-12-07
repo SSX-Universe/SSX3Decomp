@@ -39,6 +39,26 @@
 #include "util/bxustr.h"
 #include <string.h>
 
+#ifndef SKIP_ASM
+// This unit's .sdata string literals, for its functions linked from asm.
+char D_004A2470[] = "Menu";
+char D_004A2478[] = "NewMail";
+char D_004A2480[] = "help0";
+char D_004A2488[] = "%s_S";
+char D_004A2490[] = "%s_R";
+char D_004A2498[] = "0lb";
+char D_004A24A0[] = "1lb";
+char D_004A24A8[] = "2lb";
+char D_004A24B0[] = "4sl";
+char D_004A24B8[] = "5sl";
+char D_004A24C0[] = "6sl";
+char D_004A24C8[] = "7lb";
+char D_004A24D0[] = "8lb";
+char D_004A24D8[] = "EATalk";
+char D_004A24E0[] = "2";
+char D_004A24E8[] = "save";
+#endif
+
 INCLUDE_ASM("fe/ovstatepause", onCreateScreen__21cOVTemplate_PauseMenu);
 #ifdef SKIP_ASM
 // The menu entry texts by option, and the entry the menu was last on (both unnamed).

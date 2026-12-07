@@ -29,6 +29,22 @@
 char cKeyboardPopup::m_KeyValues[eKeyboard_Count + 1] = "@***@@@@@@@@@@~1234567890-=@@QWERTYUIOP[]\\@ASDFGHJKL;'*@@ZXCVBNM,./**@@**** @**@***@";
 char cKeyboardPopup::m_AltValues[eKeyboard_Count + 1] = "@***@@@@@@@@@@~!@#$%^&*()_+@@qwertyuiop{}|@asdfghjkl:\"*@@zxcvbnm<>?**@@**** @**@***@";
 
+#ifndef SKIP_ASM
+// This unit's .sdata string literals, for its functions linked from asm.
+char D_004A1C80[] = "caps";
+char D_004A1C88[] = "Lshift";
+char D_004A1C90[] = "clear";
+char D_004A1C98[] = "tab";
+char D_004A1CA0[] = "enter";
+char D_004A1CA8[] = "arrUp";
+char D_004A1CB0[] = "arrDown";
+char D_004A1CB8[] = "space";
+char D_004A1CC0[] = "ESC";
+char D_004A1CC8[] = "Q%d";
+char D_004A1CD0[] = "regular";
+char D_004A1CD8[] = "compact";
+#endif
+
 INCLUDE_ASM("fe/fefullkeyboard", __14cKeyboardPopupP9cUIEngineP8cUIStatebUc);
 #ifdef SKIP_ASM
 

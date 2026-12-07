@@ -24,6 +24,22 @@
 #include "ui/uithread.h"
 #include <stdio.h>
 
+#ifndef SKIP_ASM
+// This unit's .sdata string literals, for its functions linked from asm.
+char D_004A24F0[] = "%s (%s)";
+char D_004A24F8[] = "topTime";
+char D_004A2500[] = "bullet1";
+char D_004A2508[] = "p0rider";
+char D_004A2510[] = "p0run1";
+char D_004A2518[] = "p1rider";
+char D_004A2520[] = "name";
+char D_004A2528[] = "obj1";
+char D_004A2530[] = "obj2";
+char D_004A2538[] = "bullet2";
+char D_004A2540[] = "vs";
+char D_004A2548[] = "vsGroup";
+#endif
+
 INCLUDE_ASM("fe/ovstatenewrecord", onCreateScreen__22cOVState_HEAT_PREEVENT);
 #ifdef SKIP_ASM
 void cOVState_HEAT_PREEVENT::onCreateScreen()

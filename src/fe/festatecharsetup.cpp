@@ -43,6 +43,43 @@ extern cUISoundInterface D_004A5A58; // the silent default sound interface
 
 // The character at each place in the names menu (see docs/unnamed_symbols.md).
 extern char D_00440F68[10];
+#ifndef SKIP_ASM
+// This unit's .sdata string literals, for its functions linked from asm.
+char D_004A13A8[] = "0pb";
+char D_004A13B0[] = "%.1f";
+char D_004A13B8[] = "overall";
+char D_004A13C0[] = "macface";
+char D_004A13C8[] = "zoeface";
+char D_004A13D0[] = "pic1";
+char D_004A13D8[] = "pic2";
+char D_004A13E0[] = "pic3";
+char D_004A13E8[] = "pic4";
+char D_004A13F0[] = "pic5";
+char D_004A13F8[] = "pic6";
+char D_004A1400[] = "6pics";
+char D_004A1408[] = "";
+char D_004A1410[] = "title";
+char D_004A1418[] = "ck%02d";
+char D_004A1420[] = "bsl2";
+char D_004A1428[] = "bsl1";
+char D_004A1430[] = "bsr1";
+char D_004A1438[] = "bsr2";
+char D_004A1440[] = "inst0";
+char D_004A1448[] = "inst1";
+char D_004A1450[] = "inst2";
+char D_004A1458[] = "btext5";
+char D_004A1460[] = "ps2sq";
+char D_004A1468[] = "mute";
+char D_004A1470[] = "Mute";
+char D_004A1478[] = "indy";
+char D_004A1480[] = "Indy";
+char D_004A1488[] = "method";
+char D_004A1490[] = "Method";
+char D_004A1498[] = "nose";
+char D_004A14A0[] = "tail";
+char D_004A14A8[] = "done";
+#endif
+
 INCLUDE_ASM("fe/festatecharsetup", onWidgetEvent__18cFEStateCharSelectP8cUIThingUi);
 #ifdef SKIP_ASM
 void cFEStateCharSelect::onWidgetEvent(cUIThing* widget, unsigned int event)
@@ -136,7 +173,7 @@ void cFEStateCharSelect::onWidgetEvent(cUIThing* widget, unsigned int event)
 #endif
 
 // "%.1f", the stat format (unnamed small data; retail reads it gp-relative).
-extern const char D_004A13B0[5];
+extern char D_004A13B0[5];
 
 INCLUDE_ASM("fe/festatecharsetup", updateWidget__18cFEStateCharSelectcc);
 #ifdef SKIP_ASM

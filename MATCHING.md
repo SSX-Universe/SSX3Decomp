@@ -29651,7 +29651,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFEStateUberTrick::func_00183B08` | Matching | 99.38% | 256 |
 | `cFEStateUberTrick::func_00183C08` | Matching | 99.38% | 256 |
 | `cFEStateCharSetup::onCreateScreen` | Matching | 99.36% | 736 |
-| `cFEStateCharSelect::updateWidget(char, char)` | Matching | 99.28% | 800 |
+| `cFEStateCharSelect::updateWidget(char, char)` | Matching | 99.33% | 800 |
 | `cFEStateCharSelect::updateCharacter3DPos` | Partial | 98.95% | 816 |
 | `cFEStateCheatCharSelect::onWidgetCreate(cUIThing *)` | Matching | 98.85% | 520 |
 | `cFEStateUberTrick::onWidgetCreate(cUIThing *)` | Matching | 98.73% | 488 |
@@ -31023,15 +31023,15 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cOVTemplate_PauseMenu::setPDAIconColor(int, bool)` | Matching | 99.66% | 232 |
 | `cOVState_PAUSE_ONLINE_ERROR::onWidgetEvent(cUIThing *, unsigned int)` | Matching | 99.58% | 192 |
 | `cOVTemplate_PauseMenu::onWidgetEvent(cUIThing *, unsigned int)` | Matching | 99.38% | 1192 |
-| `cOVTemplate_PauseMenu::onCreateScreen` | Matching | 99.21% | 736 |
+| `cOVTemplate_PauseMenu::onCreateScreen` | Matching | 99.26% | 736 |
 | `cOVTemplate_PauseMenu::onUpdate` | Matching | 98.83% | 448 |
 | `cOVState_PAUSE_ONLINE_ERROR::onCreateScreen` | Matching | 98.61% | 1008 |
 | `cOVState_PAUSE_ONLINE_ERROR::setContinueHighLight(bool)` | Matching | 98.29% | 304 |
 | `cOVState_PAUSE_ONLINE_ERROR::setCancelHighLight(bool)` | Matching | 98.29% | 304 |
 | `cOVState_PAUSE_OPTIONS::onPreRender2D` | Matching | 98.06% | 312 |
 | `cOVState_PAUSE_ONLINE_ERROR::doContinueCancel(cUIThing *, unsigned int)` | Matching | 97.81% | 192 |
+| `cOVState_PAUSE_ONLINE_ERROR::setContinueOptionVisible(bool)` | Matching | 97.68% | 224 |
 | `cOVState_PAUSE_ONLINE_ERROR::enableCancelButton(bool)` | Matching | 97.60% | 200 |
-| `cOVState_PAUSE_ONLINE_ERROR::setContinueOptionVisible(bool)` | Matching | 97.59% | 224 |
 | `cOVState_PAUSE_ONLINE::onCreateScreen` | Matching | 97.20% | 160 |
 | `cOVState_PAUSE_ONLINE_ERROR::displayPingReceived` | Matching | 97.00% | 160 |
 | `cOVState_PAUSE_ONLINE_ERROR::displayPingTimedOut` | Matching | 96.84% | 152 |
@@ -38375,7 +38375,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cAttachedEmitterFX::func_002F1A00` | Matching | 100.00% | 8 |
 | `cAttachedEmitterFX::func_002F2268(int)` | Matching | 100.00% | 24 |
 | `cAttachedEmitterFX::func_002F22B0(int)` | Matching | 100.00% | 24 |
-| `cAttachedEmitterFX::func_002F22C8` | Matching | 98.69% | 704 |
+| `cAttachedEmitterFX::func_002F22C8` | Matching | 98.75% | 704 |
 | `cAttachedEmitterFX::func_002F2130(int, int)` | Matching | 98.09% | 232 |
 | `cAttachedEmitterFX::~cAttachedEmitterFX(void)` | Matching | 97.68% | 176 |
 | `cAttachedEmitterFX::func_002F2088` | Matching | 97.62% | 168 |

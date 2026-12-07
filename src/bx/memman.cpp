@@ -4,6 +4,14 @@
 #include "realmem.h"
 #include <string.h>
 
+#ifndef SKIP_ASM
+// This unit's .sdata string literals, for its functions linked from asm.
+char D_004A3EB0[] = "dev9";
+#endif
+int cMemMan::m_initialized = 0;
+void* cMemMan::m_heap = 0;
+unsigned int cMemMan::m_heapSize = 0;
+
 INCLUDE_ASM("bx/memman", initialize__7cMemManPvUi);
 #ifdef SKIP_ASM
 void cMemMan::initialize(void* heap, unsigned int size)

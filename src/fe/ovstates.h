@@ -66,6 +66,11 @@ class cOVState : public cUIState {
 public:
     virtual ~cOVState() {} // inline: derived destructors expand it
     cOVState() {} // for the derived classes whose constructors aren't declared yet
+    // Retail built the front end as unity translation units: all of fe has only two copies of this " "
+    // (D_004A1390 and D_004A2088, each loaded by lhu from many units). Built file by file, every includer would
+    // emit its own copy into .sdata. The real build links every function from asm, so it only needs the
+    // declaration; the objdiff build keeps the body (docs/data_sections.md).
+#ifdef SKIP_ASM
     cOVState(cUIEngine* engine, tOVStateEnum id) : cUIState(engine)
     {
         mOVID = id;
@@ -74,6 +79,9 @@ public:
         mRemovePDA = false;
         strcpy(mszChatBuff, " ");
     }
+#else
+    cOVState(cUIEngine* engine, tOVStateEnum id);
+#endif
     void onWidgetEvent(cUIThing* widget, unsigned int event);
     void onCreateScreen();
     void onDestroyScreen();
