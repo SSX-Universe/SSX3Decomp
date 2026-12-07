@@ -326,4 +326,4 @@ INCLUDE_ASM("render/bxps2ds", func_00363C20__16cPS2DeferManagerPC14cDrawStateLis
 
 INCLUDE_ASM("render/bxps2ds", func_00364050__16cPS2DeferManager);
 
-INCLUDE_ASM("render/bxps2ds", func_00364240);
+INCLUDE_ASM("render/bxps2ds", func_00364240__FPC14cDrawStateListG7cTexKey);

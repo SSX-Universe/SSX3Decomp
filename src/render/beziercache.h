@@ -6,6 +6,8 @@
 #include "vector.h"
 
 struct tPatchRecord;
+struct tUnknownPatchEntry;
+struct tUnknownMixedPatchEntry;
 
 // One 12-byte entry of the cache's per-level tables (no source name).
 struct tUnknownBezierCacheEntry {
@@ -36,6 +38,13 @@ struct tUnknownBezierCache {
     void func_00373EA8(const t4Vector& u, const float (*m)[4][4], const t4Vector& v, t3Vector& out);
     void func_00374298(const tPatchRecord* patch, t2Vector* out, int level);
     void func_00374440(const tPatchRecord* patch, t2Vector* out, int level);
+    // Unnamed (cPS2BezierMan::DrawPatches): gets the patch a cache entry at level and returns its index (-1 if
+    // none is free).
+    int func_003747A0(const tPatchRecord* patch, int level, int view, bool flag);
+    // Unnamed: marks the cache entries of count list entries as used in this view (bit view, and 0xC).
+    void func_00374A88(int count, const tUnknownPatchEntry* entries, int level, int view);
+    void func_00374AE0(int count, const tUnknownMixedPatchEntry* entries, int level, int view);
+    void func_00374B38(); // unnamed; DrawPatches calls it in view 0
 
     /* 0x000 */ int Unknown000[3];                     // entries per level
     /* 0x00C */ char* Unknown00C[3];                   // the entry buffers ("4x4CacheRecord" etc.), 12 bytes per entry

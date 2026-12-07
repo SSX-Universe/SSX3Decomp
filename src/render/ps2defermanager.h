@@ -55,7 +55,11 @@ public:
     /* 0x00000 */ int NumPackets;
     /* 0x00004 */ char Unknown00004[0x7C];
     /* 0x00080 */ tUnknownDeferPacket Packets[0xA28];
-    /* 0x51480 */ char Unknown51480[0x678A0 - 0x51480];
+    /* 0x51480 */ char Unknown51480[0x57494 - 0x51480];
+    /* 0x57494 */ int Unknown57494; // used entries of Unknown57498
+    /* 0x57498 */ tUnknownDeferEntry Unknown57498[0x800]; // the hash chain entries (DrawPatches adds them)
+    char Unknown67498[0x674A0 - 0x67498];
+    /* 0x674A0 */ cDrawStateList* Unknown674A0[256]; // func_00394ED0's hash chains of draw state lists
     /* 0x678A0 */ tUnknownDeferEntry* Buckets[256];
     /* 0x67CA0 */ int Unknown67CA0;
     /* 0x67CA4 */ int NumSortSlots;                     // used slots of SortSlots, in draw layer order
@@ -77,6 +81,11 @@ public:
     void func_00363C20(const cDrawStateList* drawStateList, int unknown, unsigned long** chain); // unnamed
     void func_00364050();                                                          // unnamed
     void func_00364360(unsigned long** chain);                                     // unnamed
+    // Unnamed: finds the draw state list for the state in Unknown674A0[hash], or adds it.
+    const cDrawStateList* func_00394ED0(const sDrawState* state, unsigned char hash);
 };
+
+// Unnamed (render/bxps2ds): the key an entry is sorted by, from its draw state list's layer and settings.
+int func_00364240(const cDrawStateList* drawStateList, cTexKey texKey);
 
 #endif

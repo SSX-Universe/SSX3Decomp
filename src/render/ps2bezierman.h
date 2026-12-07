@@ -22,17 +22,13 @@ struct tUnknownPatchEntry {
     /* 0x0 */ tPatchRecord* Patch;
     /* 0x4 */ int Flag; // the bool AddPatch is given
     /* 0x8 */ int Type; // which list: 0, 1 or 2
-    /* 0xC */ unsigned short Unknown0C;
+    /* 0xC */ short Unknown0C; // the patch's cache entry at its level; -1 until DrawPatches gets one
     /* 0xE */ char Unknown0E[0x2];
 };
 
-// An entry of the list for patches whose four lod bytes do not agree on one of those three levels.
-struct tUnknownMixedPatchEntry {
-    /* 0x00 */ tPatchRecord* Patch;
-    /* 0x04 */ int Flag;
-    /* 0x08 */ int Type; // 2 if any lod byte is 8, else 0
-    /* 0x0C */ unsigned short Unknown0C;
-    /* 0x0E */ char Unknown0E[0x2];
+// An entry of the list for patches whose four lod bytes do not agree on one of those three levels. Type is 2 if
+// any lod byte is 8, else 0. DrawPatches passes it to func_0038CE20 as a tUnknownPatchEntry.
+struct tUnknownMixedPatchEntry : public tUnknownPatchEntry {
     /* 0x10 */ unsigned char Lod[4];
 };
 
@@ -65,6 +61,7 @@ public:
     virtual bool IsLightMapsEnabled();
     virtual bool IsShadowsEnabled();
     virtual void ClearPatches();
+    virtual void DrawPatches();
     virtual void AddPatch(tPatchRecord* patch, const unsigned char* lod, const int* indices, bool flag);
     virtual void AddPatch(tPatchRecord* patch, const unsigned char* lod, const int* indices, bool flag,
                           tLightMats* lights);
@@ -81,6 +78,9 @@ public:
     // Unnamed: queues a patch whose cache entry is ready: a call of its cached VIF data and the passes the patch
     // asks for, or, with none, records it in Unknown5368 (DrawPatches).
     void func_0038CA70(int level, int index, const tUnknownPatchEntry* entry, unsigned long*& packet);
+    // Unnamed: func_0038CA70 for a level 2 patch, with an optional upload of the patch's four lod bytes and
+    // control points first (DrawPatches passes the mixed list's).
+    void func_0038CE20(int index, const tUnknownPatchEntry* entry, const unsigned char* lod, unsigned long*& packet);
     // Unnamed: writes a cache entry's VIF packet (DrawPatches).
     void func_0038C788(int level, int index);
     // Unnamed: queues the reflection pass, which uploads the cache entry's normals and Unknown360, then starts a
@@ -107,7 +107,8 @@ public:
     // VU1 parameters that func_0038D690 copies into the sparkle packet.
     /* 0x03E0 */ t4Matrix Unknown3E0;
     /* 0x0420 */ t4Vector Unknown420;
-    /* 0x0430 */ char Unknown430[0xC];
+    // cDetailSystem::m_PS2SparkleSize, m_PS2MinSparkleSize and m_PS2MaxSparkleSize (DrawPatches).
+    /* 0x0430 */ float Unknown430[3];
     /* 0x043C */ int Unknown43C; // the sparkle count, sent with Unknown420's quadword pair
     // Three buffers that Purge frees; their element types aren't known.
     /* 0x0440 */ tUnknownVifCacheEntry* Unknown440; // 900 entries
@@ -132,6 +133,12 @@ public:
 // Per level, the VU1 program addresses the patch passes start (filled by func_00393048; pairs of words, of which
 // the passes read the first).
 extern int* D_0044B9D0[4];
+// The fourth of those tables (D_0044B9D0[3]), which func_0038CE20 uses directly.
+extern int D_00504960[24];
+// The matrix DrawPatches multiplies its camera-driven rotation by for Unknown360 (bss).
+extern t4Matrix D_005049C0;
+// The scale DrawPatches gives the camera position for the angles of that rotation (-0.0005).
+extern float D_004A4440;
 
 // Unnamed: see docs/unnamed_symbols.md.
 void func_0038C590(const t3Vector* points, const t2Vector* uvs, int n);

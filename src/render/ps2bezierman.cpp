@@ -8,6 +8,7 @@
 #include "render/detailsystem.h"
 #include "render/ps2scratchpad.h"
 #include "render/bxps2tex.h"
+#include "render/bxps2ds.h"
 
 INCLUDE_ASM("render/ps2bezierman", Init__13cPS2BezierMan);
 #ifdef SKIP_ASM
@@ -144,6 +145,217 @@ void cPS2BezierMan::AddPatch(tPatchRecord* patch, const unsigned char* lod, cons
 #endif
 
 INCLUDE_ASM("render/ps2bezierman", DrawPatches__13cPS2BezierMan);
+#ifdef SKIP_ASM
+// The angle in [0, 2 pi) of x radians, as DrawPatches wraps it.
+static inline float DrawPatches_wrap(float x)
+{
+    float turns = x * 0.15915494f;
+    turns -= static_cast<int>(turns);
+    x = turns * 6.2831855f;
+    return x;
+}
+
+// The byte hash of a key that the defer manager's tables use.
+static inline unsigned char DrawPatches_hash(int key)
+{
+    return ((key << 5) + key) ^ ((((key >> 8) << 5) + key) >> 8) ^ ((((key >> 16) << 5) + key) >> 16) ^
+           ((((key >> 24) << 5) + key) >> 24);
+}
+
+static inline unsigned char DrawPatches_texHash(const cDrawStateList* list, cTexKey key)
+{
+    int texHash = static_cast<short>(key.Value) | (((static_cast<int>(key.Value) >> 16) + 2) << 16);
+    return DrawPatches_hash(reinterpret_cast<int>(list) ^ texHash);
+}
+
+// Finds the defer entry for the draw state list and textures, or adds it.
+static inline tUnknownDeferEntry* DrawPatches_find(cPS2DeferManager* deferMan, const cDrawStateList* list,
+                                                   cTexKey key, unsigned char hash, int unknown)
+{
+    tUnknownDeferEntry* entry = deferMan->Find(list, key, hash, unknown);
+    if (entry != 0) {
+        return entry;
+    }
+    tUnknownDeferEntry* newEntry = &deferMan->Unknown57498[deferMan->Unknown57494++];
+    newEntry->DrawStateList = list;
+    newEntry->TexKey = key;
+    newEntry->Unknown08 = unknown;
+    newEntry->Unknown0C = 0;
+    newEntry->Unknown14 = 0;
+    newEntry->SortNext = 0;
+    entry = newEntry;
+    int sortKey = func_00364240(list, key);
+    entry->Next = deferMan->Buckets[hash];
+    deferMan->Buckets[hash] = entry;
+    deferMan->SortSlots[deferMan->NumSortSlots].Unknown0 = sortKey;
+    deferMan->SortSlots[deferMan->NumSortSlots++].Head = entry;
+    return entry;
+}
+
+void cPS2BezierMan::DrawPatches()
+{
+    cPS2GraphicsMan* graphics = static_cast<cPS2GraphicsMan*>(D_004A5B80);
+    unsigned long*& packet = graphics->Unknown5A00;
+    Unknown5364 = 0;
+    graphics->SetTextureClamp(0);
+    graphics->m_currentDrawState->Unknown0[0] |= 0x30;
+    cPS2DeferManager* deferMan = graphics->mpDeferMan;
+    if (graphics->Unknown6B90 == 0) {
+        graphics->func_0037D968();
+    }
+    int unknown = deferMan->Unknown69CC0;
+    t4Matrix view = graphics->GetView();
+    int viewIndex = graphics->mViewIndex;
+    t4Matrix camera = view;
+    camera.transposeInverse();
+    t4Vector position = camera.getOffset();
+
+    float angleA = DrawPatches_wrap(position.y * D_004A4440);
+    float angleB = DrawPatches_wrap(position.x * D_004A4440);
+    float sinA, cosA, sinB, cosB;
+    EA::Math::fSinCos(angleA, sinA, cosA);
+    EA::Math::fSinCos(angleB, sinB, cosB);
+    {
+        t4Matrix a(1.0f, 0.0f, 0.0f, 0.0f, 0.0f, sinA, -cosA, 0.0f, 0.0f, cosA, sinA, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f);
+        t4Matrix b(sinB, 0.0f, cosB, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, -cosB, 0.0f, sinB, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f);
+        t4Matrix rotation = b * a;
+        Unknown360 = rotation * D_005049C0;
+    }
+
+    float spinX = DrawPatches_wrap(position.y * cDetailSystem::m_SpinScale);
+    float spinY = DrawPatches_wrap(position.x * cDetailSystem::m_SpinScale);
+    float spinZ = DrawPatches_wrap(position.z * cDetailSystem::m_SpinScale);
+    float sinX, cosX, sinY, cosY, sinZ, cosZ;
+    EA::Math::fSinCos(spinX, sinX, cosX);
+    EA::Math::fSinCos(spinY, sinY, cosY);
+    EA::Math::fSinCos(spinZ, sinZ, cosZ);
+    Unknown3E0.setIdentity();
+    Unknown3E0.rotate(t4Vector::XAxis, spinX);
+    Unknown3E0.rotate(t4Vector::YAxis, spinY);
+    Unknown3E0.rotate(t4Vector::ZAxis, spinZ);
+    Unknown430[0] = cDetailSystem::m_PS2SparkleSize;
+    Unknown430[1] = cDetailSystem::m_PS2MinSparkleSize;
+    Unknown430[2] = cDetailSystem::m_PS2MaxSparkleSize;
+    Unknown420 = t4Vector(128.0f, 128.0f, 128.0f, 128.0f);
+
+    graphics->PushDrawState();
+    graphics->SetDrawLayer(2);
+    graphics->SetAlphaSort(0, 0);
+    graphics->SetPixelTest(1, 0, 0x14);
+    graphics->SetBlendMode(1);
+    graphics->m_currentDrawState->Unknown0[1] = (graphics->m_currentDrawState->Unknown0[1] & ~0xF80) | 0x400;
+    mCache.func_00374A88(Unknown458, Unknown45C, 0, viewIndex);
+    mCache.func_00374A88(Unknown3C9C, Unknown3CA0, 1, viewIndex);
+    mCache.func_00374A88(Unknown4A60, Unknown4A64, 2, viewIndex);
+    mCache.func_00374AE0(Unknown4D84, Unknown4D88, 2, viewIndex);
+    if (viewIndex == 0) {
+        mCache.func_00374B38();
+    }
+    graphics->m_currentDrawState->Unknown0[0] = (graphics->m_currentDrawState->Unknown0[0] & ~0x3C0) | 0x40;
+    graphics->m_currentDrawState->UnknownC &= 0xC0000000;
+    graphics->m_currentDrawState->Unknown8 =
+        (graphics->m_currentDrawState->Unknown8 & ~0x1F) | (deferMan->Unknown69CC4 & 0x1F);
+    sDrawState* state = graphics->m_currentDrawState;
+    const cDrawStateList* list = deferMan->func_00394ED0(
+        state, DrawPatches_hash(state->Unknown0[0] ^ state->Unknown0[1] ^ state->Unknown8 ^ state->UnknownC));
+
+    int i;
+    for (i = 0; i < Unknown4A60; i++) {
+        tUnknownPatchEntry* entry = &Unknown4A64[i];
+        tPatchRecord* patch = entry->Patch;
+        if (entry->Unknown0C < 0) {
+            entry->Unknown0C = mCache.func_003747A0(patch, 2, viewIndex, (patch->m_iFlags & 0x600000) != 0);
+            if (entry->Unknown0C >= 0) {
+                func_0038C788(2, entry->Unknown0C);
+            }
+        }
+        func_0038CA70(2, entry->Unknown0C, entry, packet);
+    }
+    for (i = 0; i < Unknown3C9C; i++) {
+        tUnknownPatchEntry* entry = &Unknown3CA0[i];
+        tPatchRecord* patch = entry->Patch;
+        if (entry->Unknown0C < 0) {
+            entry->Unknown0C = mCache.func_003747A0(patch, 1, viewIndex, (patch->m_iFlags & 0x600000) != 0);
+            if (entry->Unknown0C >= 0) {
+                func_0038C788(1, entry->Unknown0C);
+            }
+        }
+        func_0038CA70(1, entry->Unknown0C, entry, packet);
+    }
+    for (i = 0; i < Unknown458; i++) {
+        tUnknownPatchEntry* entry = &Unknown45C[i];
+        tPatchRecord* patch = entry->Patch;
+        if (entry->Unknown0C < 0) {
+            entry->Unknown0C = mCache.func_003747A0(patch, 0, viewIndex, false);
+            if (entry->Unknown0C >= 0) {
+                func_0038C788(0, entry->Unknown0C);
+            }
+        }
+        func_0038CA70(0, entry->Unknown0C, entry, packet);
+    }
+    graphics->m_currentDrawState->Unknown0[0] = (graphics->m_currentDrawState->Unknown0[0] & ~0x3C0) | 0x80;
+    graphics->m_currentDrawState->UnknownC &= 0xC0000000;
+    for (i = 0; i < Unknown4D84; i++) {
+        tUnknownMixedPatchEntry* entry = &Unknown4D88[i];
+        tPatchRecord* patch = entry->Patch;
+        if (entry->Unknown0C < 0) {
+            entry->Unknown0C = mCache.func_003747A0(patch, 2, viewIndex, (patch->m_iFlags & 0x600000) != 0);
+            if (entry->Unknown0C >= 0) {
+                func_0038C788(2, entry->Unknown0C);
+            }
+        }
+        func_0038CE20(entry->Unknown0C, entry, entry->Lod, packet);
+    }
+
+    if (Unknown5364 != 0) {
+        cTexKey key = *reinterpret_cast<const cTexKey*>(Unknown5368[0].Textures);
+        graphics->SetTexture(Unknown5368[0].Textures[0], 0);
+        graphics->SetTexture(Unknown5368[0].Textures[1], 1);
+        graphics->SetTextureClamp(0);
+        graphics->m_currentDrawState->Unknown0[0] |= 0x30;
+        tUnknownDeferEntry* deferEntry = DrawPatches_find(deferMan, list, key, DrawPatches_texHash(list, key), unknown);
+        unsigned long* start = packet;
+        unsigned long* p = reinterpret_cast<unsigned long*>(reinterpret_cast<unsigned int>(start) | 0x30000000);
+        for (int n = 0; n < Unknown5364; n++) {
+            tUnknownQueuedPatch* queued = &Unknown5368[n];
+            cTexKey textures = *reinterpret_cast<const cTexKey*>(queued->Textures);
+            if (!(textures == key)) {
+                unsigned long* end = reinterpret_cast<unsigned long*>(reinterpret_cast<unsigned int>(p) & 0x0FFFFFFF);
+                packet = end;
+                reinterpret_cast<tUnknownDMAChainer*>(deferEntry)
+                    ->func_00362978(reinterpret_cast<unsigned int>(start), reinterpret_cast<unsigned int>(end));
+                packet += 2;
+                start = packet;
+                p = reinterpret_cast<unsigned long*>(reinterpret_cast<unsigned int>(start) | 0x30000000);
+                graphics->SetTexture(queued->Textures[0], 0);
+                graphics->SetTexture(queued->Textures[1], 1);
+                deferEntry = DrawPatches_find(deferMan, list, textures, DrawPatches_texHash(list, textures), unknown);
+                key = textures;
+            }
+            p[0] = static_cast<unsigned long>(reinterpret_cast<unsigned int>(queued->Vif)) << 32 | 0x50000000; // DMA call
+            p[1] = 0;
+            p[2] = 0x10000001;
+            p[3] = 0;
+            const int* programs = D_0044B9D0[queued->Level];
+            int flag = queued->Entry->Flag;
+            p[4] = 0;
+            p[5] = static_cast<unsigned long>(programs[(flag + 2) * 2] | 0x14000000) << 32; // VIF MSCAL
+            p += 6;
+        }
+        unsigned long* end = reinterpret_cast<unsigned long*>(reinterpret_cast<unsigned int>(p) & 0x0FFFFFFF);
+        packet = end;
+        reinterpret_cast<tUnknownDMAChainer*>(deferEntry)
+            ->func_00362978(reinterpret_cast<unsigned int>(start), reinterpret_cast<unsigned int>(end));
+        packet += 2;
+    }
+    graphics->PopDrawState();
+    graphics->SetTexture(-1, 0);
+    graphics->SetTexture(-1, 1);
+    graphics->m_currentDrawState->Unknown0[0] &= ~0x3C0;
+    graphics->m_currentDrawState->UnknownC &= 0xC0000000;
+    func_0038D968(packet);
+}
+#endif
 
 INCLUDE_ASM("render/ps2bezierman", func_0038C590__FPC8t3VectorPC8t2Vectori);
 #ifdef SKIP_ASM
@@ -375,7 +587,89 @@ void cPS2BezierMan::func_0038CA70(int level, int index, const tUnknownPatchEntry
 }
 #endif
 
-INCLUDE_ASM("render/ps2bezierman", func_0038CE20);
+INCLUDE_ASM("render/ps2bezierman", func_0038CE20__13cPS2BezierManiPC18tUnknownPatchEntryPCUcRPUl);
+#ifdef SKIP_ASM
+void cPS2BezierMan::func_0038CE20(int index, const tUnknownPatchEntry* entry, const unsigned char* lod,
+                                  unsigned long*& packet)
+{
+    tUnknownBezierCacheEntry* cacheEntry = &mCache.Unknown018[2][index];
+    tPatchRecord* patch = static_cast<tPatchRecord*>(func_0038F708(entry->Patch, 0x1B0, 2));
+    tUnknownVifCacheEntry* vif = &VifCache[2][index];
+    cPS2GraphicsMan* graphics = static_cast<cPS2GraphicsMan*>(D_004A5B80);
+    bool reflection = (patch->m_iFlags & 0x600000) != 0;
+    if (reflection) {
+        if (cRenderToggles::m_DisablePatchReflection != 0) {
+            reflection = false;
+        }
+    }
+    unsigned int shadowMask = func_0038CA08(patch);
+    bool shadows = shadowMask != 0;
+    if (cRenderToggles::m_DisablePatchShadow != 0) {
+        shadows = false;
+    }
+    graphics->SetTexture(patch->m_sTextures[0], 0);
+    graphics->SetTexture(patch->m_sTextures[1], 1);
+    switch (patch->m_iFlags & 0x180000) {
+    case 0x80000:
+        graphics->SetTextureClamp(2);
+        break;
+    case 0x100000:
+        graphics->SetTextureClamp(1);
+        break;
+    case 0x180000:
+        graphics->SetTextureClamp(3);
+        break;
+    default:
+        graphics->SetTextureClamp(0);
+        break;
+    }
+    unsigned long* start = packet;
+    unsigned long* p = reinterpret_cast<unsigned long*>(reinterpret_cast<unsigned int>(start) | 0x30000000);
+    if (lod != 0) {
+        p[0] = 0x10000002;
+        p[1] = 0;
+        p[2] = static_cast<unsigned long>(*reinterpret_cast<const int*>(lod)) << 32 | 0x6E0180D0;
+        p[3] = 0;
+        p[4] = 0;
+        p[5] = (unsigned long)0x6C1080C0 << 32;
+        p[6] = static_cast<unsigned long>(reinterpret_cast<unsigned int>(entry->Patch->Unknown40)) << 32 | 0x30000010;
+        p[7] = 0;
+        p += 8;
+    }
+    unsigned long call = static_cast<unsigned long>(reinterpret_cast<unsigned int>(vif)) << 32 | 0x50000000;
+    p[0] = call; // DMA call
+    p[1] = 0;
+    p[2] = 0x10000001;
+    p[3] = 0;
+    p[4] = 0;
+    p[5] = (unsigned long)(D_00504960[(entry->Flag + 2) * 2] | 0x14000000) << 32; // VIF MSCAL
+    p += 6;
+    unsigned long* end = reinterpret_cast<unsigned long*>(reinterpret_cast<unsigned int>(p) & 0x0FFFFFFF);
+    packet = end;
+    bool flag = false;
+    cPS2DeferManager* deferMan = graphics->mpDeferMan;
+    sDrawState* state = graphics->m_currentDrawState;
+    if (deferMan->NumPackets < 0xA28) {
+        state->Unknown8 = (state->Unknown8 & ~0x1F) | (deferMan->Unknown69CC4 & 0x1F);
+        int unknown = deferMan->Unknown69CC0;
+        tUnknownDeferPacket* packets =
+            reinterpret_cast<tUnknownDeferPacket*>(reinterpret_cast<unsigned int>(deferMan->Packets) | 0x30000000);
+        tUnknownDeferPacket* deferPacket = &packets[deferMan->NumPackets++];
+        deferPacket->DrawState = *state;
+        deferPacket->Start = start;
+        deferPacket->End = end;
+        deferPacket->Unknown1C = unknown;
+        deferPacket->Flag = flag;
+    }
+    packet += 2;
+    if (reflection) {
+        func_0038D168(cacheEntry, patch, 2, D_00504960, entry, packet);
+    }
+    if (shadows) {
+        func_0038D448(2, D_00504960, entry, shadowMask, packet);
+    }
+}
+#endif
 
 INCLUDE_ASM("render/ps2bezierman", func_0038D168__13cPS2BezierManPC24tUnknownBezierCacheEntryPC12tPatchRecordiPCiPC18tUnknownPatchEntryRPUl);
 #ifdef SKIP_ASM
