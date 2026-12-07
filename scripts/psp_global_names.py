@@ -22,7 +22,7 @@ Proposals are leads: the PSP is a later game, so check the type and a few uses b
     python3 scripts/psp_global_names.py --min-funcs 1   also take pairs seen in a single shared function
 Run `python3 configure.py -c -o` first (it reads asm/).
 """
-import bisect, json, os, re, struct, sys
+import bisect, json, os, re, struct, subprocess, sys
 from collections import defaultdict
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -30,7 +30,26 @@ sys.path.insert(0, os.path.join(ROOT, "scripts"))
 import psp_disasm as pd  # noqa: E402
 import psp_align_names as pan  # noqa: E402
 
-EXPORT = "/mnt/c/Ghidra/agent_export/SSXOnTour_PSP/data.jsonl"
+EXPORT_NAME = os.path.join("disc_psp", "agent_export", "data.jsonl")
+
+
+def find_export():
+    """The PSP Ghidra data export (SSXOnTour_PSP/data.jsonl): $PSP_DATA_EXPORT, this checkout's
+    disc_psp/agent_export/, the main checkout's (for worktrees), or the manager PC's C:\\Ghidra export."""
+    paths = [os.environ.get("PSP_DATA_EXPORT"), os.path.join(ROOT, EXPORT_NAME)]
+    try:
+        common = subprocess.run(["git", "rev-parse", "--git-common-dir"], cwd=ROOT, capture_output=True,
+                                text=True).stdout.strip()
+        if common:
+            paths.append(os.path.join(os.path.dirname(os.path.abspath(os.path.join(ROOT, common))), EXPORT_NAME))
+    except OSError:
+        pass
+    paths.append("/mnt/c/Ghidra/agent_export/SSXOnTour_PSP/data.jsonl")
+    for path in paths:
+        if path and os.path.exists(path):
+            return path
+    sys.exit("PSP data export not found; copy SSXOnTour_PSP/data.jsonl to one of:\n  "
+             + "\n  ".join(p for p in paths if p))
 GP = 0x004A30F0
 DATA_SECTIONS = [(0x0043CE00, 0x0043CE00 + 0x19A0C), (0x004A0E80, 0x004A0E80 + 0x3D74),
                  (0x004A4C00, 0x004A4C00 + 0xFBC), (0x004A5C00, 0x004A5C00 + 0x98EDC)]
@@ -55,7 +74,7 @@ def psp_variable_name(sym):
 
 def load_psp():
     objs = []
-    for line in open(EXPORT, encoding="utf-8", errors="replace"):
+    for line in open(find_export(), encoding="utf-8", errors="replace"):
         x = json.loads(line)
         if x.get("section") not in (".data", ".bss", ".linkonce.d") or GHIDRA_AUTO.match(x["name"]):
             continue
