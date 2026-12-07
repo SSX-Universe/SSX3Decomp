@@ -302,6 +302,7 @@ void cFlagSet::update()
 
 INCLUDE_ASM("object/flagnode", render__8cFlagSet);
 #ifdef SKIP_ASM
+// 99.23%: only the over-saturate mask constants' registers differ (see docs/problematic_functions.md).
 // Draws every flag of the set that is loaded and on screen, with the scrolled texture matrix.
 void cFlagSet::render()
 {
@@ -321,27 +322,16 @@ void cFlagSet::render()
     for (int i = 0; i < mCurrentNumInstances; i++) {
         tInstanceRecord* instance = mInstances[i];
         if (cWorld::getTheWorld()->isValid(instance)) {
-            int clipped;
-            {
-                t4Vector boxMin;
-                t4Vector boxMax;
-                boxMin.x = instance->m_fvMin.x;
-                boxMin.y = instance->m_fvMin.y;
-                boxMin.z = instance->m_fvMin.z;
-                boxMin.w = 1.0f;
-                boxMax.x = instance->m_fvMax.x;
-                boxMax.y = instance->m_fvMax.y;
-                boxMax.z = instance->m_fvMax.z;
-                boxMax.w = 1.0f;
-                clipped = gfx->ClipBoundBox(boxMin, boxMax, gfx->GetNetMatrix());
-            }
+            int clipped = gfx->ClipBoundBox(t4Vector(instance->m_fvMin, 1.0f), t4Vector(instance->m_fvMax, 1.0f),
+                                            gfx->GetNetMatrix());
             if (clipped != 1) {
+                const t4Matrix& transform = instance->m_fmTransform;
                 t4Matrix texMatrix;
                 texMatrix.setIdentity();
                 texMatrix.Unknown00[3][0] = mScrollU;
                 texMatrix.Unknown00[3][1] = mScrollV;
                 if (mGridMesh != 0) {
-                    mGridMesh->Render(&instance->m_fmTransform, (const tMaterialBlockRecord*)instance->m_MaterialBlock,
+                    mGridMesh->Render(&transform, (const tMaterialBlockRecord*)instance->m_MaterialBlock,
                                       &texMatrix);
                 } else {
                     gfx->RenderModel(instance, 0, 0, 0);

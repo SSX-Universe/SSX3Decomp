@@ -490,15 +490,18 @@ ClipBoundBox's adjusted this (s0) before it stores the box and calls GetNetMatri
 GetNetMatrix, which also renumbers the saved registers. The box as one `t4Vector box[2]` (as cDeadFadeNode); two
 separate locals gave 85.81%.
 
-## cFlagSet::render (object/flagnode, render__8cFlagSet) - 94.52%
+## cFlagSet::render (object/flagnode, render__8cFlagSet) - 99.23%
 
-Same behaviour. The cDeadFadeNode::render pattern again: retail loads the graphics manager's vtable pointer (s1) and
-ClipBoundBox's adjusted this (s0) before it stores the box and calls GetNetMatrix; ours does the vtable lookup after
-GetNetMatrix. Two separate t4Vector locals for the box give the frame and stack slots (an array gave a constructor
-loop and 82%); the draw-state alpha mask also takes its two constants in the other register order (v1/a0 swapped).
+Same behaviour. Only the over-saturate alpha mask differs: retail loads its two constants (0xFFF00FFF and
+0xFF000) into v1 and a0, ours into a0 and v1. The box goes to ClipBoundBox as temporaries,
+`t4Vector(instance->m_fvMin, 1.0f)` (w1's cFenceNode::render form, #4443), which fixed the vtable lookup
+around GetNetMatrix (94.52% to 97.74%). A `const t4Matrix& transform` taken at the top of the `clipped != 1` block
+puts its address in the branch's delay slot as retail does (99.23%).
 
-Tried: box as t4Vector[2] (loop, 82-87%), a t4Matrix local for the net matrix (copy, 82%), box and texture matrix
-in sibling or nested blocks, continue instead of nested if, the mask as `~0xFF000u` and as a shifted constant.
+Tried for the mask: `~0xFF000u`, a shifted constant, 0xFFF00FFF written out, operands swapped, a local for
+the word, the cleared value or 0xFF, a pointer to the word, and `gfx` or `state` in place of D_004A5B80 for the
+two draw-state uses (worse). Earlier: box as t4Vector[2] (loop, 82-87%), a t4Matrix local for the net matrix
+(copy, 82%), box and texture matrix in sibling or nested blocks, continue instead of nested if.
 
 ## cFXLoader::cFXLoader (visualfx/fxloader, __9cFXLoaderb)
 
