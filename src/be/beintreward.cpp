@@ -28,6 +28,10 @@ extern int gEarningsMedalLevel[];
 extern const tUnknownTrophyEvent D_0045AAD8[3][4][5];
 #endif
 
+// The next collectibles and big challenges counts that earn a reward (0: none left).
+int gNextCollectiblesLimit[3] = { 0, 0, 0 };
+int gNextBigChallengesLimit[3] = { 0, 0, 0 };
+
 INCLUDE_ASM("be/beintreward", getThis__18cBERewardInterface);
 #ifdef SKIP_ASM
 cBERewardInterface* cBERewardInterface::getThis()

@@ -4738,7 +4738,7 @@ segments:
       - [0x33e8f8, data, be/beintnewrace]
       - [0x33e950, .data, be/belibrary]
       - [0x341f00, data]
-      - [0x341f48, data, be/beintreward]
+      - [0x341f48, .data, be/beintreward]
       - [0x341f68, data]
       - [0x341f78, data, fe/festatecharsetup]
       - [0x341fb8, data, fe/festateoptions]
