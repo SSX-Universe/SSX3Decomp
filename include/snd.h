@@ -307,7 +307,6 @@ void SNDPLATFORM_timemult(int channel, int value);
 int SNDfxlevel(int handle, int index, int value);
 int SNDtimeremaining(int handle);
 int SNDCTRL_lowpass(int handle, int value);
-void SNDPLATFORM_lowpass(int channel, int value);
 int SNDbankinuse(int handle); // 1 while a bank sound is playing
 int SNDSTRM_lowpass(int handle, int value);
 int SNDSTRM_timemult(int handle, int value);
@@ -348,6 +347,7 @@ void SPCH_Init(int (*sampleRequest)(int), int gameSeed, int sampleDataRate);
 int SPCH_GetBankPtrMemSize(int numBanks);
 void SPCH_InitBankMem(int numBanks, void* bankMem);
 void func_003C8A88(int voice, int pitch); // SNDPLATFORM_setpitch's path for voices that are neither kind it writes directly
+void func_003C8D00(int voice, float ratio); // SNDPLATFORM_lowpass's per-voice call; ratio is cutoff / half the output rate
 
 // Sound files
 // Looks an entry up by name, or by number when name is null, and gives its offset in the file.
@@ -369,6 +369,7 @@ int iSNDdetunetolinear(int detune); // a detune in cents as a linear pitch (0x10
 // -1200 to 0; each is the pitch ratio minus one, in 256ths).
 extern unsigned char D_0044C480[];
 int SNDPLATFORM_setpitch(int key); // sends a channel's finalpitch to its voices; returns 0
+void SNDPLATFORM_lowpass(int key, int cutoff); // sets the cutoff of a channel's voices (rendermode 4)
 // MIDI sequences: the slot index of a sequence handle, or -8 when the handle is invalid (PSP name and signature).
 int SNDI_midigetseqindex(int handle);
 void SNDI_midiserver(); // the 100 Hz client that runs the sequences
