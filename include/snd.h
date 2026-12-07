@@ -467,9 +467,9 @@ struct CHANPUB {
     /* 0x5D */ signed char curenvelope;       // PSP name
     /* 0x5E */ signed char releaseenvelope;   // PSP name
     /* 0x5F */ signed char drylevel;          // PSP name
-    /* 0x60 */ signed char Unknown60;         // the patch's fx level
-    /* 0x61 */ signed char progfxlevel;       // PSP name; SNDfxlevel stores the level here
-    /* 0x62 */ short Unknown62;               // SNDvol calls SNDPLATFORM_setfxlevel on voices[0] when this is above 0
+    /* 0x60 */ signed char Unknown60[1];      // the patch's fx level, per fx bus
+    /* 0x61 */ signed char progfxlevel[1];    // PSP name; SNDfxlevel stores the level here, per fx bus
+    /* 0x62 */ short Unknown62[1];            // the level SNDI_calcfxlevel works out, per fx bus; SNDvol calls SNDPLATFORM_setfxlevel on voices[0] when this is above 0
     /* 0x64 */ signed char pitchbend;          // PSP name; from 0x64 on, each PSP offset is 4 more
     /* 0x65 */ unsigned char vollfolength;    // PSP name
     /* 0x66 */ unsigned char pitchlfolength;  // PSP name
@@ -643,6 +643,13 @@ int SNDBANKI_playtimbre(int a, int b, void* bank, SNDPLAYOPTS* options, SNDIPATC
                         int velocity, int detune);
 int SNDBANKI_playpatch(void* bank, TAGGEDPATCH* patch, int a, int b, SNDPLAYOPTS* options);
 extern "C" void SNDI_calcfxlevel(int bus, int voice);
+// One fx bus of one render mode (name unknown).
+struct tUnknownSndFxBus {
+    /* 0x00 */ char Unknown00[0x2];
+    /* 0x02 */ signed char Unknown02; // a level SNDI_calcfxlevel scales by
+    /* 0x03 */ char Unknown03[0x11];
+};
+extern "C" tUnknownSndFxBus* func_003B8218(int bus, int rendermode);
 int randrange(int range);
 int SNDVOICEI_alloc(int numchan, int priority, int* handle, int first, int end);
 // The next render mode of the patch to play, or 0; *index starts at 0.

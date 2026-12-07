@@ -4025,7 +4025,7 @@ segments:
       - [0x2b9700, c, _UnknownLib/func_003B8700]  # needs to be sorted
       - [0x2b9790, cpp, snd/cmn/spitch]
       - [0x2b9838, cpp, snd/cmn/stimemul]
-      - [0x2b98c8, c, snd/cmn/sfxlevel]
+      - [0x2b98c8, cpp, snd/cmn/sfxlevel]
       - [0x2b9978, cpp, snd/cmn/slowpass]
       - [0x2b99e0, cpp, snd/cmn/sstop]
       - [0x2b9a38, cpp, snd/cmn/sstopall]
@@ -4045,7 +4045,7 @@ segments:
       - [0x2bafc8, cpp, snd/cmn/sseqstat]
       - [0x2bb020, cpp, snd/cmn/splysdef]
       - [0x2bb078, cpp, snd/cmn/salloc]
-      - [0x2bb740, c, snd/cmn/scalcfx]
+      - [0x2bb740, cpp, snd/cmn/scalcfx]
       - [0x2bb7b0, c, snd/cmn/slib]
       - [0x2bb888, cpp, snd/cmn/sclcptch]
       - [0x2bba00, cpp, snd/cmn/spatkey]
