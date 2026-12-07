@@ -284,8 +284,8 @@ public:
 
     // The object is 0x75E0 bytes.
     // cGraphicsMan is 0x10DC bytes, its vtable pointer at 0x10D8.
-    /* 0x10DC */ int CurrentViewport;
-    /* 0x10E0 */ t4Matrix mViewMatrixStack[12]; // descriptive name (the July 17 asserts call its size kViewMatrixStackSize); CurrentView points into it; the constructor builds 12
+    /* 0x10DC */ int mViewportStackIdx; // July 17 assert "mViewportStackIdx < kViewportStackSize - 1" (the PSP keeps a pointer, CurrentViewport)
+    /* 0x10E0 */ t4Matrix ViewStack[12]; // PSP name (the July 17 asserts call its size kViewMatrixStackSize); CurrentView points into it; the constructor builds 12
     /* 0x13E0 */ int mViewStackIdx; // the view stack depth; named by the July 17 assert "mViewStackIdx < kViewMatrixStackSize" (0x810 in its PushView/PopView)
     /* 0x13E4 */ t4Matrix* CurrentView; // PSP name; GetView in the July 17 prototype returns it
     /* 0x13E8 */ t4Matrix* Unknown13E8; // where GenerateBlendedMatrices writes when given no output

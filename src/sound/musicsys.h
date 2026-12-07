@@ -18,7 +18,8 @@ int* func_002ADFB0(int index);
 extern int* D_004D3E98[];
 
 // One song's configuration (name from the July 17 prototype's _vt$18cSongConfiguration; mSongConfigurations
-// there). Size 0xAC. Only the members used by decompiled code are declared.
+// there). Size 0xAC. Only the members used by decompiled code are declared. mNumBankData is named by a July 17
+// assert; the other member names are descriptive, taken from the music.inf key each one is read from.
 class cSongConfiguration {
 public:
     cSongConfiguration();
@@ -189,7 +190,7 @@ public:
     /* 0x124 */ char SongNames[64][11];
     /* 0x3E4 */ int mNumSongs; // the number of songs stepped through
     /* 0x3E8 */ int mNumActiveSongs;
-    /* 0x3EC */ int mNumFESongs; // the number of entries in mSongConfigurations
+    /* 0x3EC */ int mNumFESongs; // the ADDTOFE songs; name inferred from the MUSIC_GetNumFESongs linkonce, not an assert
     /* 0x3F0 */ int CurrentSong;
     /* 0x3F4 */ char Unknown3F4[0x4];
     /* 0x3F8 */ unsigned long PlayedSongMask;

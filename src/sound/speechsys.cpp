@@ -105,7 +105,7 @@ cSpeechInstance::~cSpeechInstance()
         if (mBanks[i])
             delete mBanks[i];
     }
-    D_004A37B8 -= mNumBanks;
+    mNumTotalBanks -= mNumBanks;
     for (i = 0; i < mNumSlots; i++) {
         for (int j = 0; j < 2; j++) {
             if (mSlotData[i][j])
@@ -297,7 +297,7 @@ void cSpeechInstance::func_002B0348(const char* name, int unknown, void* data)
     mBanks[mNumBanks] = func_002AF960(name, unknown, data);
     if (mBanks[mNumBanks]) {
         mNumBanks++;
-        D_004A37B8++;
+        mNumTotalBanks++;
     }
 }
 #endif

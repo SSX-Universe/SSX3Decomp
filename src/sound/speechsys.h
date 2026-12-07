@@ -31,6 +31,8 @@ class cSpeechInstance {
 public:
     cSpeechInstance(int index, int stream, int unknown1, int unknown2, int unknown3, int unknown4);
     ~cSpeechInstance();
+    // The number of banks loaded by all channels (name from a July 17 assert).
+    static int mNumTotalBanks;
     // Starts a library speech request (an SPCHType_SampleRequestData*) on this channel's stream: the handle, or -1.
     int func_002B04D8(int unknown);
     void func_002AFC88(int index);
@@ -76,9 +78,6 @@ int func_002AF8A8(int range);
 
 // Set while func_002B1128 silences a channel (small data).
 extern int D_004A37BC;
-
-// The number of banks loaded by all channels (small data).
-extern int D_004A37B8;
 
 // One of the speech system's ten entries (no source name). Size 0x20.
 struct tUnknownSpeechEntry {

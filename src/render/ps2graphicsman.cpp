@@ -100,7 +100,7 @@ INCLUDE_ASM("render/ps2graphicsman", PushViewport__15cPS2GraphicsMan);
 // Saves the view state into the top of the viewport stack, then pushes a copy of it.
 void cPS2GraphicsMan::PushViewport()
 {
-    sViewportStack& top = ViewportStack[CurrentViewport];
+    sViewportStack& top = ViewportStack[mViewportStackIdx];
     top.Scissor = Scissor;
     top.ScissorIndex = mpDeferMan->Unknown69CC4;
     top.Unknown024 = Unknown590C;
@@ -119,8 +119,8 @@ void cPS2GraphicsMan::PushViewport()
     top.Unknown210 = Unknown58F0;
     top.Unknown02C = Unknown5910;
     top.Unknown050 = Unknown5920;
-    CurrentViewport++;
-    ViewportStack[CurrentViewport] = top;
+    mViewportStackIdx++;
+    ViewportStack[mViewportStackIdx] = top;
 }
 #endif
 
@@ -129,8 +129,8 @@ INCLUDE_ASM("render/ps2graphicsman", PopViewport__15cPS2GraphicsMan);
 // Pops the viewport stack and restores the view state saved in the new top.
 void cPS2GraphicsMan::PopViewport()
 {
-    CurrentViewport--;
-    sViewportStack& top = ViewportStack[CurrentViewport];
+    mViewportStackIdx--;
+    sViewportStack& top = ViewportStack[mViewportStackIdx];
     Scissor = top.Scissor;
     if (top.ScissorIndex == -1) {
         mpDeferMan->func_00364B88(Scissor);
@@ -218,10 +218,10 @@ void cPS2GraphicsMan::SetViewportWindow(float x, float y, float w, float h, bool
         }
     }
     }
-    ViewportStack[CurrentViewport].Window.X = x;
-    ViewportStack[CurrentViewport].Window.Y = y;
-    ViewportStack[CurrentViewport].Window.W = w;
-    ViewportStack[CurrentViewport].Window.H = h;
+    ViewportStack[mViewportStackIdx].Window.X = x;
+    ViewportStack[mViewportStackIdx].Window.Y = y;
+    ViewportStack[mViewportStackIdx].Window.W = w;
+    ViewportStack[mViewportStackIdx].Window.H = h;
     func_00376938(x, y, w, h);
     mpDeferMan->func_00364B88(Scissor);
 }
@@ -232,7 +232,7 @@ INCLUDE_ASM("render/ps2graphicsman", GetViewportWindow__15cPS2GraphicsMan);
 // The current viewport's window, in whole pixels.
 tRect cPS2GraphicsMan::GetViewportWindow()
 {
-    tRect& window = ViewportStack[CurrentViewport].Window;
+    tRect& window = ViewportStack[mViewportStackIdx].Window;
     return tRect((int)window.X, (int)window.Y, (int)window.W, (int)window.H);
 }
 #endif
@@ -241,7 +241,7 @@ INCLUDE_ASM("render/ps2graphicsman", GetViewportFOV__15cPS2GraphicsMan);
 #ifdef SKIP_ASM
 float cPS2GraphicsMan::GetViewportFOV()
 {
-    return ViewportStack[CurrentViewport].FOV;
+    return ViewportStack[mViewportStackIdx].FOV;
 }
 #endif
 
@@ -249,7 +249,7 @@ INCLUDE_ASM("render/ps2graphicsman", GetViewportPerspective__15cPS2GraphicsManRf
 #ifdef SKIP_ASM
 void cPS2GraphicsMan::GetViewportPerspective(float& fov, float& nearZ, float& farZ)
 {
-    sViewportStack* viewport = &ViewportStack[CurrentViewport];
+    sViewportStack* viewport = &ViewportStack[mViewportStackIdx];
     fov = viewport->FOV;
     nearZ = viewport->NearZ;
     farZ = viewport->FarZ;
@@ -263,7 +263,7 @@ INCLUDE_ASM("render/ps2graphicsman", SetViewportZBias__15cPS2GraphicsManfRC8t4Ve
 // Offsets the top viewport's depth by how far bias moves pos along the view's z axis, in z buffer units.
 void cPS2GraphicsMan::SetViewportZBias(float bias, const t4Vector& pos)
 {
-    sViewportStack* viewport = &ViewportStack[CurrentViewport];
+    sViewportStack* viewport = &ViewportStack[mViewportStackIdx];
     if (Unknown6B90 == 0) {
         func_0037D968();
     }
