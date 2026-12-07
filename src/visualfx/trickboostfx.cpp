@@ -52,9 +52,14 @@ void cTrickBoostFX::update()
         mCurrentBlurBuffer = (mCurrentBlurBuffer + 2) % 3;
         int count = mNumActiveBlurBuffers + 1;
         mNumActiveBlurBuffers = count < 4 ? count : 3;
-        t4Vector position = AnimModel->SkelMatrices[BoardChildSkelIndex].getOffset();
-        t4Vector forward = AnimModel->SkelMatrices[BoardChildSkelIndex].getXAxis();
-        t4Vector side = AnimModel->SkelMatrices[BoardChildSkelIndex].getZAxis();
+        // Each row goes through its own reference to the board bone matrix, as in cDynamicSprayFX: retail
+        // recomputes the matrix address per row with the buffer as the first addu operand.
+        const t4Matrix& boardOffset = AnimModel->SkelMatrices[BoardChildSkelIndex];
+        t4Vector position = boardOffset.getOffset();
+        const t4Matrix& boardX = AnimModel->SkelMatrices[BoardChildSkelIndex];
+        t4Vector forward = boardX.getXAxis();
+        const t4Matrix& boardZ = AnimModel->SkelMatrices[BoardChildSkelIndex];
+        t4Vector side = boardZ.getZAxis();
         mConnectVertLeft = position - side * 12.0f;
         mConnectVertRight = position + side * 12.0f;
         mPositionBuffer[mCurrentBlurBuffer][0] = position + forward * 70.0f - side * 18.0f;
