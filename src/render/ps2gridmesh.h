@@ -26,6 +26,7 @@ public:
     virtual void Render(const t4Matrix* instanceMatrix, int texture, t4Matrix* textureMatrix);
     void SetScale(float scale);
     // Unnamed; see docs/unnamed_symbols.md.
+    void func_003856B8(t3Vector* verts, tARGB* colours, t2Vector* uvs); // updates all three
     void func_00385A38(short* verts, int index, const t3Vector& pos); // packs a vertex to 16-bit fixed point
     void func_00385AA0(short* colours, int index, const tARGB& colour); // packs a colour to 16-bit (RGBA 5551)
     void func_00385BA0(short* uvs, int index, const t2Vector& uv);    // packs a UV to 4.12 fixed point

@@ -9791,6 +9791,7 @@ _$_12cPS2GridMesh = 0x00385290; //type:func
 Update__12cPS2GridMeshP8t3Vector = 0x003852E8; //type:func
 Update__12cPS2GridMeshP8t2Vector = 0x00385410; //type:func
 Update__12cPS2GridMeshP8t3VectorP5tARGB = 0x00385530; //type:func
+func_003856B8__12cPS2GridMeshP8t3VectorP5tARGBP8t2Vector = 0x003856B8; //type:func
 func_00385A38__12cPS2GridMeshPsiRC8t3Vector = 0x00385A38; //type:func
 func_00385AA0__12cPS2GridMeshPsiRC5tARGB = 0x00385AA0; //type:func
 func_00385BA0__12cPS2GridMeshPsiRC8t2Vector = 0x00385BA0; //type:func
