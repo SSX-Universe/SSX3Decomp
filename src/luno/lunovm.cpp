@@ -5,6 +5,12 @@
 #include "bx/memman.h"
 
 INCLUDE_ASM("luno/lunovm", func_002224A0);
+#ifdef SKIP_ASM
+extern "C" int func_002224A0()
+{
+    return 0;
+}
+#endif
 
 INCLUDE_ASM("luno/lunovm", __Q24luno7cLunoVM);
 #ifdef SKIP_ASM

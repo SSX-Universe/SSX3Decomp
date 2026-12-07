@@ -2,20 +2,19 @@
 #include <common.h>
 #include "bx/memman.h"
 #include "bx/appman.h"
+#include "filesys.h"
+#include "realmem.h"
+#include "render/graphicsman.h"
 
 // The functions in this file have no PSP counterpart, so they keep func_ names (DevvyDont calls them
 // cCrowdRender2D/cCrowdAnim2D methods; see docs/unnamed_symbols.md). They take the object as a plain pointer
 // until the class is known.
 
-void func_002DB748();
-int func_002DB890(int* object);
-void* func_002DB9C8(void* memory, void* data);
-
 INCLUDE_ASM("visualfx/crowdrender2d", func_002DB6D8__FPv);
 #ifdef SKIP_ASM
 void* func_002DB6D8(void* object)
 {
-    func_002DB748();
+    func_002DB748(static_cast<tUnknownCrowdRender2D*>(object));
     return object;
 }
 #endif
@@ -24,16 +23,45 @@ INCLUDE_ASM("visualfx/crowdrender2d", func_002DB700__FPvi);
 #ifdef SKIP_ASM
 void func_002DB700(void* object, int flags)
 {
-    func_002DB890(static_cast<int*>(object));
+    func_002DB890(static_cast<tUnknownCrowdRender2D*>(object));
     if ((flags & 1) != 0) {
         operator delete(object);
     }
 }
 #endif
 
-INCLUDE_ASM("visualfx/crowdrender2d", func_002DB748__Fv);
+INCLUDE_ASM("visualfx/crowdrender2d", func_002DB748__FP21tUnknownCrowdRender2D);
+#ifdef SKIP_ASM
+// Loads the shape file and adds a texture for every shape of every set.
+void func_002DB748(tUnknownCrowdRender2D* crowd)
+{
+    crowd->Unknown00 = FILE_load(D_004875C0, 0x5000000);
+    for (int i = 0; i < 1; i++) {
+        for (int j = 0; j < D_00445D38[i].Unknown04; j++) {
+            D_00445D38[i].Unknown58[j] = SHAPE_locate(crowd->Unknown00, D_00445D38[i].Unknown08[j]);
+            D_00445D38[i].Unknown98[j] = D_004A5B80->AddTexture(
+                D_00445D38[i].Unknown58[j], D_00445D38[i].Unknown08[j], static_cast<eGMTexLockType>(0), false, -1);
+        }
+    }
+    SHAPE* shape = D_00445D38[0].Unknown58[0];
+    crowd->Unknown04 = shape->width;
+    crowd->Unknown08 = shape->height;
+    crowd->Unknown0C = *reinterpret_cast<unsigned char*>(shape);
+}
+#endif
 
-INCLUDE_ASM("visualfx/crowdrender2d", func_002DB890__FPi);
+INCLUDE_ASM("visualfx/crowdrender2d", func_002DB890__FP21tUnknownCrowdRender2D);
+#ifdef SKIP_ASM
+void func_002DB890(tUnknownCrowdRender2D* crowd)
+{
+    for (int i = 0; i < 1; i++) {
+        for (int j = 0; j < D_00445D38[i].Unknown04; j++) {
+            D_004A5B80->RemoveTexture(D_00445D38[i].Unknown98[j]);
+        }
+    }
+    MEM_free(crowd->Unknown00);
+}
+#endif
 
 INCLUDE_ASM("visualfx/crowdrender2d", func_002DB980__FPv);
 #ifdef SKIP_ASM
