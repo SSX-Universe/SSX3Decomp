@@ -16,15 +16,15 @@
   <text x="24" y="84" class="label">Total matching</text>
   <text x="616" y="84" class="pct" text-anchor="end">59.35%</text>
   <rect x="24" y="94" width="592" height="18" rx="4" class="track"/>
-  <rect x="24" y="94" width="351.3" height="18" rx="4" class="done"/>
-  <rect x="375.3" y="94" width="51.5" height="18" class="partial"/>
-  <text x="24" y="130" class="detail">1,978,152 of 3,333,236 bytes of code matched</text>
+  <rect x="24" y="94" width="351.4" height="18" rx="4" class="done"/>
+  <rect x="375.4" y="94" width="51.7" height="18" class="partial"/>
+  <text x="24" y="130" class="detail">1,978,408 of 3,333,236 bytes of code matched</text>
   <text x="24" y="158" class="label">Functions</text>
   <text x="616" y="158" class="pct" text-anchor="end">72.02%</text>
   <rect x="24" y="168" width="592" height="18" rx="4" class="track"/>
-  <rect x="24" y="168" width="426.3" height="18" rx="4" class="done"/>
-  <rect x="450.3" y="168" width="14.1" height="18" class="partial"/>
-  <text x="24" y="204" class="detail">10,879 of 15,106 functions matched · 360 partial</text>
+  <rect x="24" y="168" width="426.4" height="18" rx="4" class="done"/>
+  <rect x="450.4" y="168" width="14.2" height="18" class="partial"/>
+  <text x="24" y="204" class="detail">10,880 of 15,106 functions matched · 362 partial</text>
   <text x="24" y="232" class="label">Data</text>
   <text x="616" y="232" class="pct" text-anchor="end">38.01%</text>
   <rect x="24" y="242" width="592" height="18" rx="4" class="track"/>
@@ -38,9 +38,9 @@
   <rect x="422.3" y="316" width="0.0" height="18" class="partial"/>
   <text x="24" y="352" class="detail">10,164 of 15,106 functions have real names (not func_ placeholders)</text>
   <text x="24" y="380" class="label">Variable names</text>
-  <text x="616" y="380" class="pct" text-anchor="end">17.36%</text>
+  <text x="616" y="380" class="pct" text-anchor="end">17.38%</text>
   <rect x="24" y="390" width="592" height="18" rx="4" class="track"/>
-  <rect x="24" y="390" width="102.8" height="18" rx="4" class="done"/>
-  <rect x="126.8" y="390" width="0.0" height="18" class="partial"/>
-  <text x="24" y="426" class="detail">1,108 of 6,381 variables have real names (globals the code uses, named in symbol_addrs.txt)</text>
+  <rect x="24" y="390" width="102.9" height="18" rx="4" class="done"/>
+  <rect x="126.9" y="390" width="0.0" height="18" class="partial"/>
+  <text x="24" y="426" class="detail">1,109 of 6,380 variables have real names (globals the code uses, named in symbol_addrs.txt)</text>
 </svg>

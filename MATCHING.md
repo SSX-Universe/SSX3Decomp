@@ -11,12 +11,12 @@ Snapshot as of 2026-12-07.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 10,879 | 72.02% |
-| Partial | 360 | 2.38% |
-| Not started | 3,867 | 25.60% |
+| Matching | 10,880 | 72.02% |
+| Partial | 362 | 2.40% |
+| Not started | 3,864 | 25.58% |
 | **Total** | **15,106** | |
 
-Code matched: 1,978,152 of 3,333,236 bytes (59.35%).
+Code matched: 1,978,408 of 3,333,236 bytes (59.35%).
 
 ## Per-file summary
 
@@ -223,6 +223,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/ovstateprofile` | 12 | 1 | 0 | 13 |
 | `main/gamerender` | 12 | 1 | 10 | 23 |
 | `render/ps2bezierman` | 11 | 2 | 6 | 19 |
+| `snd/cmn/smidi` | 11 | 2 | 0 | 13 |
 | `util/huffwrite` | 13 | 0 | 0 | 13 |
 | `visualfx/cheatfx` | 13 | 0 | 0 | 13 |
 | `visualfx/lensfx` | 9 | 4 | 1 | 14 |
@@ -271,7 +272,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `object/fencenode` | 9 | 1 | 3 | 13 |
 | `realcore/file/cmn/syncfile` | 10 | 0 | 0 | 10 |
 | `scripter/datamanager` | 10 | 0 | 0 | 10 |
-| `snd/cmn/smidi` | 10 | 0 | 3 | 13 |
 | `ui/uivector` | 9 | 1 | 0 | 10 |
 | `viewer/viewer` | 10 | 0 | 0 | 10 |
 | `ai/control/railslidecontrol` | 9 | 0 | 0 | 9 |
@@ -35346,20 +35346,23 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `snd/cmn/smidi`
 
-10 matching, 0 partial, 3 not started (13 total)
+11 matching, 2 partial, 0 not started (13 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `SNDI_midiparsenoteoff(int, int, int)` | Matching | 100.00% | 160 |
 | `SNDI_midiparsecontrol(int, SNDMIDICHAN*, int, int)` | Matching | 100.00% | 488 |
 | `SNDI_midiserver()` | Matching | 100.00% | 288 |
-| `SNDmidiinit` | Matching | 99.76% | 168 |
+| `SNDmidiinit` | Matching | 100.00% | 168 |
 | `SNDmidirestore` | Matching | 99.38% | 64 |
+| `SNDI_midiprocesstick(int)` | Partial | 98.65% | 520 |
+| `SNDI_midiupdatefade(int)` | Matching | 98.44% | 256 |
 | `SNDI_midiparsepitchbend(int, SNDMIDICHAN*, int, int)` | Matching | 98.28% | 232 |
 | `SNDseqstop` | Matching | 98.21% | 224 |
-| `SNDI_midiseqover(int)` | Matching | 96.94% | 144 |
+| `SNDI_midiseqover(int)` | Matching | 97.22% | 144 |
 | `SNDmidistopall` | Matching | 95.83% | 96 |
 | `SNDI_midigetseqindex(int)` | Matching | 95.00% | 80 |
+| `SNDI_midiparsenoteon(int, SNDMIDICHAN*, int, int)` | Partial | 92.57% | 456 |
 
 ### `snd/cmn/smidplay`
 
