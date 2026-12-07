@@ -1,5 +1,6 @@
 #include "common.h"
 #include "render/rendertoggles.h"
+#include "render/graphicsman.h"
 #include "visualfx/boardtrailfx.h"
 
 // File name from the prototype builds' file list. cRenderToggles::update matches the PSP's step for step (the PS2 build
@@ -78,3 +79,12 @@ int cBoardTrail::m_UseSliceCaps = 0;
 int cBoardTrail::m_Texture = 0;
 
 INCLUDE_ASM("render/renderToggles", update__14cRenderToggles);
+#ifdef SKIP_ASM
+void cRenderToggles::update()
+{
+    D_004A5B80->SetAIUpdatesPerRender(m_AIUpdatesPerRender);
+    if (m_ResetStats) {
+        m_ResetStats = 0;
+    }
+}
+#endif
