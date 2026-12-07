@@ -1,6 +1,8 @@
 #include "common.h"
 #include "visualfx/avalanche.h"
 #include "util/objectinterface.h"
+#include "argb.h"
+#include "render/graphicsman.h"
 #include "be/be.h"
 #include "be/beintnewrace.h"
 #include "ai/being.h"
@@ -218,6 +220,39 @@ void cObjectInterface::getAvaSplineTransform(tInstanceRecord* instance, t4Matrix
 #endif
 
 INCLUDE_ASM("util/objectinterface", func_002D1D10);
+#ifdef SKIP_ASM
+// A spinning halo of type 1 or 4 gets a second sprite turning the other way. The degrees-to-radians factor is
+// one bit above 0.0174532925f in retail, so its exact value is spelled out.
+extern "C" void func_002D1D10(const t4Vector& position, const t4Vector& colour, int type, float size, float rotation)
+{
+    if (!cGraphicsMan::TheGraphicsMan->GetOutCode(position)) {
+        tARGB argb(colour.w, colour.x, colour.y, colour.z);
+        cGraphicsMan* graphics = D_004A5B80;
+        graphics->PushDrawState();
+        graphics->SetDrawState(sDrawState::s_defaultDrawState);
+        graphics->CurrentDrawState()->depthMaskMode(1);
+        graphics->CurrentDrawState()->alphaSortMode(0);
+        graphics->CurrentDrawState()->alphaSortRef(0);
+        graphics->CurrentDrawState()->blendMode(7);
+        graphics->CurrentDrawState()->setDrawLayer(8);
+        graphics->CurrentDrawState()->depthTestMode(1);
+        graphics->CurrentDrawState()->alphaTestMode(0);
+        graphics->CurrentDrawState()->alphaTestRef(0x14);
+        graphics->SetTexture(graphics->getEffectTexMap(type + 37), 0);
+        if (rotation != 0.0f) {
+            graphics->DrawRotatedSprite(position, t2Vector(size, size), t2Vector(0.0f, 0.0f), t2Vector(1.0f, 1.0f),
+                                        argb, 1, rotation * 0.0174532942f);
+            if (type == 1 || type == 4) {
+                graphics->DrawRotatedSprite(position, t2Vector(size, size), t2Vector(0.0f, 0.0f),
+                                            t2Vector(1.0f, 1.0f), argb, 1, -rotation * 0.0174532942f);
+            }
+        } else {
+            graphics->DrawSprite(position, t2Vector(size, size), t2Vector(0.0f, 0.0f), t2Vector(1.0f, 1.0f), argb);
+        }
+        graphics->PopDrawState();
+    }
+}
+#endif
 
 INCLUDE_ASM("util/objectinterface", isSphereOccluded__16cObjectInterfaceRC8t4Vector);
 #ifdef SKIP_ASM
