@@ -900,3 +900,7 @@ No symbol table has names for these (config/symbol_addrs.txt, the PSP map and Ju
 - `func_003E5098`: THREAD_createparam with a null thread argument.
 - `func_003E5498`: a thread's current priority (null = main thread, -1 = calling thread).
 - `D_00450DF8`: the main THREAD (PSP static s_PspMainThread). `D_0051ED88`: the mutex THREAD_init creates.
+- realcore/file/cmn/stream (2026-12-07; July 17 checked, no names): `func_003E15E8(handle)` returns the id of the
+  request that the tap's next chunk belongs to (0 when the tap has nothing to get); `func_003E16B0(handle, request)`
+  returns that request's state (`REQUESTSTRUCTtag::active`; 0 when the id is not queued). `Unknown114` (new) is the
+  memory pointer of a `STREAM_queuemem` request.

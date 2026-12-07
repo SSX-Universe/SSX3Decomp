@@ -5,8 +5,21 @@
 #include "string.h"
 #include "thread.h"
 #include "synctask.h"
+#include "realmem.h"
 
 int validatehandle(int handle, STREAMHEADERtag** stream, TAPSTRUCTtag** tap);
+
+#ifdef SKIP_ASM
+int inbetween(char* start, char* end, char* ptr);
+void decbufferusage(STREAMHEADERtag* stream, int size);
+REQUESTSTRUCTtag* getfreerequest(STREAMHEADERtag* stream);
+void queuerequest(STREAMHEADERtag* stream, REQUESTSTRUCTtag* req);
+REQUESTSTRUCTtag* locaterequest(STREAMHEADERtag* stream, int id);
+void freerequest(STREAMHEADERtag* stream, REQUESTSTRUCTtag* req);
+void startnextrequest(STREAMHEADERtag* stream, int priority);
+int filterchunk(STREAMHEADERtag* stream, STREAMCHUNKHDR* chunk);
+void readcallback(int op, int result, void* data);
+#endif
 
 INCLUDE_ASM("realcore/file/cmn/stream", validatehandle__FiPP15STREAMHEADERtagPP12TAPSTRUCTtag);
 #ifdef SKIP_ASM
@@ -172,6 +185,78 @@ int filterchunk(STREAMHEADERtag* stream, STREAMCHUNKHDR* chunk)
 #endif
 
 INCLUDE_ASM("realcore/file/cmn/stream", parsechunks__FP15STREAMHEADERtag);
+#ifdef SKIP_ASM
+// Hands the complete chunks that have been read to their taps. Returns 1 after the chunk that ends the current
+// request (its type is the request's Unknown11C); 0 when more data is needed or the request was cancelled.
+int parsechunks(STREAMHEADERtag* stream)
+{
+    REQUESTSTRUCTtag* req = stream->curreq;
+    STREAMCHUNKHDR* chunk;
+    int size;
+    int tapnum;
+    int cancelled;
+
+    while (stream->dataend - stream->datatail >= 8) {
+        chunk = reinterpret_cast<STREAMCHUNKHDR*>(stream->datatail);
+        size = chunk->size;
+        if ((size & 0xFF000000) != 0) {
+            chunk->type = req->Unknown11C;
+            size = 8;
+            chunk->size = size;
+        }
+        if (stream->datatail + size > stream->dataend) {
+            break;
+        }
+        if (chunk->type == req->Unknown11C) {
+            int offset = reinterpret_cast<int>(stream->datatail) & 0x3F;
+            size = ((size + offset + 0x3F) & ~0x3F) - offset;
+        }
+        tapnum = filterchunk(stream, chunk);
+        if (tapnum < 0) {
+            MUTEX_lock(&stream->mutex);
+            cancelled = req->active == 4;
+            if (!cancelled) {
+                chunk->type = -2;
+                stream->datatail += size;
+            }
+            MUTEX_unlock(&stream->mutex);
+        } else {
+            chunk->size = size | (tapnum << 24);
+            MUTEX_lock(&stream->mutex);
+            cancelled = req->active == 4;
+            if (!cancelled) {
+                TAPSTRUCTtag* tap = &stream->tap[tapnum - 1];
+                int oldusage;
+                int usage;
+                tap->gettable += size;
+                if (tap->gettable == size) {
+                    tap->getptr = reinterpret_cast<char*>(chunk);
+                }
+                oldusage = stream->bufferusage;
+                usage = oldusage + size;
+                stream->bufferusage = usage;
+                stream->datatail += size;
+                if (oldusage < stream->greedylevel && usage >= stream->greedylevel) {
+                    stream->greedystate = 0;
+                }
+            }
+            MUTEX_unlock(&stream->mutex);
+        }
+        if (cancelled) {
+            if (chunk->type != req->Unknown11C) {
+                int offset = reinterpret_cast<int>(stream->datatail) & 0x3F;
+                size = ((size + offset + 0x3F) & ~0x3F) - offset;
+                chunk->size = size | (tapnum << 24);
+            }
+            break;
+        }
+        if (chunk->type == req->Unknown11C) {
+            return 1;
+        }
+    }
+    return 0;
+}
+#endif
 
 INCLUDE_ASM("realcore/file/cmn/stream", opencallback__FiiPv);
 #ifdef SKIP_ASM
@@ -303,6 +388,106 @@ void startnextrequest(STREAMHEADERtag* stream, int priority)
 #endif
 
 INCLUDE_ASM("realcore/file/cmn/stream", restartstream__FP15STREAMHEADERtagi);
+#ifdef SKIP_ASM
+// Reclaims the released chunks and the requests behind them, then reads the next block. When too little is left at
+// the end of the buffer, the unparsed bytes move back to its start. With no room the stream stops (state 2).
+// 97.80%: same behaviour, registers differ (docs/problematic_functions.md).
+void restartstream(STREAMHEADERtag* stream, int priority)
+{
+    REQUESTSTRUCTtag* req;
+    REQUESTSTRUCTtag* next;
+    char* datastart;
+    char* dataend;
+    int space;
+    int partial;
+
+    while (stream->datastart != stream->datatail) {
+        STREAMCHUNKHDR* chunk = reinterpret_cast<STREAMCHUNKHDR*>(stream->datastart);
+        if (chunk->type == -1) {
+            stream->datastart = stream->bufferstart;
+        } else if (chunk->type == -2) {
+            stream->datastart = reinterpret_cast<char*>(chunk) + chunk->size;
+        } else {
+            break;
+        }
+    }
+    MUTEX_lock(&stream->mutex);
+    for (;;) {
+        req = stream->firstreq;
+        next = req->nextreq;
+        if (next == 0 || next->active == 1
+            || inbetween(stream->datastart, stream->dataend, next->Unknown120 - 1)) {
+            break;
+        }
+        freerequest(stream, req);
+    }
+    MUTEX_unlock(&stream->mutex);
+    if (stream->datastart > stream->dataend) {
+        space = stream->datastart - stream->dataend - 0x41;
+    } else {
+        datastart = stream->datastart;
+        dataend = stream->dataend;
+        space = stream->bufferend - stream->dataend - 0x40;
+        if (space >= stream->readblocksize) {
+            goto read;
+        }
+        partial = dataend - stream->datatail;
+        if (stream->curreq->Unknown10 == 1) {
+            if (datastart - stream->bufferstart < partial + 1) {
+                stream->state = 2;
+                return;
+            }
+        } else {
+            if (datastart - stream->bufferstart - 0x40 < partial + 1) {
+                stream->state = 2;
+                return;
+            }
+        }
+        if (partial % 0x40 == 0 || stream->curreq->Unknown10 == 1) {
+            stream->bufferstart = stream->actualbufferstart;
+        } else {
+            stream->bufferstart = stream->actualbufferstart + 0x40 - partial % 0x40;
+        }
+        MEM_copy(stream->bufferstart, stream->datatail, partial);
+        {
+            STREAMCHUNKHDR* chunk = reinterpret_cast<STREAMCHUNKHDR*>(stream->datatail);
+            chunk->type = -1;
+            chunk->size = 8;
+        }
+        stream->datatail = stream->bufferstart;
+        stream->dataend = stream->bufferstart + partial;
+        if (reinterpret_cast<STREAMCHUNKHDR*>(stream->datastart)->type == -1) {
+            stream->datastart = stream->bufferstart;
+            space = stream->bufferend - stream->dataend - 0x40;
+        } else {
+            space = stream->datastart - stream->dataend - 1;
+        }
+    }
+    if (space < stream->readblocksize) {
+        stream->state = 2;
+        return;
+    }
+read:
+    req = stream->curreq;
+    if (req->Unknown10 == 1) {
+        if (req->Unknown118 < stream->foffset + space) {
+            stream->readsize = req->Unknown118 - stream->foffset;
+        } else {
+            stream->readsize = space;
+        }
+        MEM_copy(stream->dataend, req->Unknown114, stream->readsize);
+        req->Unknown114 += stream->readsize;
+        readcallback(0, 0, stream);
+    } else {
+        stream->readsize = stream->readblocksize;
+        stream->fop = FILESYS_read(stream->fhandle, stream->foffset, stream->dataend, stream->readsize, priority,
+                                   stream);
+        if (stream->fop != 0) {
+            FILESYS_callbackop(stream->fop, readcallback);
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("realcore/file/cmn/stream", STREAM_overhead);
 #ifdef SKIP_ASM
@@ -315,8 +500,117 @@ int STREAM_overhead(int requests, int filters, int taps)
 #endif
 
 INCLUDE_ASM("realcore/file/cmn/stream", STREAM_create);
+#ifdef SKIP_ASM
+// Builds a stream in the caller's buffer: the header, its requests, filters and taps, then the data buffer on a
+// 0x40 boundary. The block size read depends on how much data room is left. Returns the first tap's handle, or 0
+// when the arguments are out of range.
+// 99.88%: two registers swapped (docs/problematic_functions.md).
+int STREAM_create(int requests, int filters, int taps, void* buffer, int bufferSize)
+{
+    STREAMHEADERtag* stream;
+    char* data;
+    int size;
+    int i;
+
+    size = bufferSize - STREAM_overhead(requests, filters, taps);
+    if (size < 0x1800) {
+        return 0;
+    }
+    if (requests < 2) {
+        return 0;
+    }
+    if (requests > 0x100) {
+        return 0;
+    }
+    if (filters < 1 || filters > 16) {
+        return 0;
+    }
+    if (taps < 1 || taps > filters) {
+        return 0;
+    }
+    stream = static_cast<STREAMHEADERtag*>(buffer);
+    stream->id = 0x4D525453;
+    MUTEX_create(&stream->mutex);
+    stream->requests = requests;
+    stream->filters = filters;
+    stream->taps = taps;
+    stream->request = reinterpret_cast<REQUESTSTRUCTtag*>(stream + 1);
+    stream->filter = reinterpret_cast<FILTERSTRUCTtag*>(stream->request + requests);
+    stream->tap = reinterpret_cast<TAPSTRUCTtag*>(stream->filter + filters);
+    data = reinterpret_cast<char*>((reinterpret_cast<int>(stream->tap + taps) & ~0x3F) + 0x40);
+    stream->state = 0;
+    stream->greedylevel = 0;
+    stream->greedystate = 0;
+    stream->bufferusage = 0;
+    stream->firstreq = 0;
+    stream->curreq = 0;
+    stream->lastreq = 0;
+    stream->actualbufferstart = data;
+    stream->bufferstart = data;
+    stream->datastart = data;
+    stream->datatail = data;
+    stream->dataend = data;
+    stream->prioritylow = 150;
+    stream->priorityhigh = 50;
+    stream->bufferend = static_cast<char*>(buffer) + bufferSize;
+    stream->freereq = stream->request;
+    MEM_clear(stream->fname, sizeof(stream->fname));
+    stream->fhandle = 0;
+    if (size < 0x4000) {
+        stream->readblocksize = 0x800;
+    } else if (size < 0x8000) {
+        stream->readblocksize = 0x1000;
+    } else if (size < 0x10000) {
+        stream->readblocksize = 0x2000;
+    } else if (size < 0x20000) {
+        stream->readblocksize = 0x4000;
+    } else {
+        stream->readblocksize = 0x8000;
+    }
+    for (i = 0; i < requests; i++) {
+        REQUESTSTRUCTtag* req = &stream->request[i];
+        req->id = i;
+        req->active = 0;
+        req->nextreq = &stream->request[i + 1];
+    }
+    stream->request[requests - 1].nextreq = 0;
+    for (i = 0; i < filters; i++) {
+        FILTERSTRUCTtag* f = &stream->filter[i];
+        f->mask = 0;
+        f->value = 0;
+        f->tapnum = 1;
+    }
+    for (i = 0; i < taps; i++) {
+        TAPSTRUCTtag* t = &stream->tap[i];
+        t->stream = stream;
+        t->tapnum = i + 1;
+        t->gettable = 0;
+    }
+    return reinterpret_cast<int>(stream->tap);
+}
+#endif
 
 INCLUDE_ASM("realcore/file/cmn/stream", STREAM_setfilter);
+#ifdef SKIP_ASM
+// Sets filter number `filternum` (1-based) while the stream is idle. Tap numbers -1 and -2 are allowed besides
+// the stream's taps, and the last filter takes only a mask and value of 0.
+void STREAM_setfilter(int handle, int filternum, int mask, int value, int tapnum)
+{
+    STREAMHEADERtag* stream;
+    TAPSTRUCTtag* tap;
+
+    if (validatehandle(handle, &stream, &tap) != 0) {
+        return;
+    }
+    if (filternum > 0 && filternum <= stream->filters && (filternum != stream->filters || (mask | value) == 0)
+        && (tapnum > 0 || tapnum == -1 || tapnum == -2) && tapnum <= stream->taps && stream->state == 0) {
+        FILTERSTRUCTtag* filter = &stream->filter[filternum - 1];
+        filter->mask = mask;
+        filter->value = value;
+        filter->tapnum = tapnum;
+    }
+}
+#endif
 
 INCLUDE_ASM("realcore/file/cmn/stream", STREAM_destroy);
 #ifdef SKIP_ASM
@@ -460,10 +754,180 @@ int STREAM_queuefile(int handle, const char* fileName, int offset, int id)
 #endif
 
 INCLUDE_ASM("realcore/file/cmn/stream", STREAM_queuemem);
+#ifdef SKIP_ASM
+// Queues chunks already in memory on the stream; returns the request's id (0 on failure). A size of 0 is worked
+// out by walking the chunks up to the one of type `id`.
+int STREAM_queuemem(int handle, void* data, int size, int id)
+{
+    STREAMHEADERtag* stream;
+    TAPSTRUCTtag* tap;
+    REQUESTSTRUCTtag* req;
+    int state;
+
+    if (validatehandle(handle, &stream, &tap) != 0) {
+        return 0;
+    }
+    req = getfreerequest(stream);
+    if (req == 0) {
+        return 0;
+    }
+    if (size == 0) {
+        STREAMCHUNKHDR* chunk = static_cast<STREAMCHUNKHDR*>(data);
+        while (chunk->type != id) {
+            size += chunk->size;
+            chunk = reinterpret_cast<STREAMCHUNKHDR*>(reinterpret_cast<char*>(chunk) + chunk->size);
+        }
+        size += chunk->size;
+    }
+    req->Unknown118 = size;
+    req->Unknown114 = static_cast<char*>(data);
+    req->Unknown11C = id;
+    req->Unknown10 = 1;
+    queuerequest(stream, req);
+    MUTEX_lock(&stream->mutex);
+    state = stream->state;
+    if (state == 0) {
+        stream->state = 1;
+    }
+    MUTEX_unlock(&stream->mutex);
+    if (state == 0) {
+        startnextrequest(stream, 0);
+    }
+    return req->id;
+}
+#endif
 
 INCLUDE_ASM("realcore/file/cmn/stream", STREAM_cancelrequest);
+#ifdef SKIP_ASM
+// Cancels a request. One that is only queued is freed; otherwise it is marked cancelled (4) and the chunks it
+// has already put in the buffer are dropped from every tap.
+void STREAM_cancelrequest(int handle, int request)
+{
+    STREAMHEADERtag* stream;
+    TAPSTRUCTtag* tap;
+    REQUESTSTRUCTtag* req;
+    char* datastart = 0;
+    char* reqstart = 0;
+    char* reqend = 0;
+    int done;
+    int i;
+
+    if (validatehandle(handle, &stream, &tap) != 0) {
+        return;
+    }
+    MUTEX_lock(&stream->mutex);
+    req = locaterequest(stream, request);
+    if (req == 0 || req->active == 4) {
+        done = 1;
+    } else if (req->active == 1) {
+        freerequest(stream, req);
+        done = 1;
+    } else {
+        req->active = 4;
+        datastart = stream->datastart;
+        reqstart = req == stream->firstreq ? datastart : req->Unknown120;
+        req = req->nextreq;
+        reqend = req == 0 || req->active == 1 ? stream->datatail : req->Unknown120;
+        done = 0;
+    }
+    MUTEX_unlock(&stream->mutex);
+    if (done != 0) {
+        return;
+    }
+    for (i = 0; i < stream->taps; i++) {
+        tap = &stream->tap[i];
+        if (tap->gettable > 0) {
+            if (inbetween(datastart, reqstart, tap->getptr)) {
+                STREAMCHUNKHDR* chunk = reinterpret_cast<STREAMCHUNKHDR*>(reqstart);
+                int mask = tap->tapnum << 24;
+                while (reinterpret_cast<char*>(chunk) != reqend) {
+                    if (chunk->type == -1) {
+                        chunk = reinterpret_cast<STREAMCHUNKHDR*>(stream->bufferstart);
+                    } else {
+                        int size = chunk->size & 0xFFFFFF;
+                        if ((chunk->size & 0xFF000000) == mask) {
+                            MUTEX_lock(&stream->mutex);
+                            tap->gettable -= size;
+                            MUTEX_unlock(&stream->mutex);
+                            decbufferusage(stream, size);
+                            chunk->type = -2;
+                            chunk->size = size;
+                        }
+                        chunk = reinterpret_cast<STREAMCHUNKHDR*>(reinterpret_cast<char*>(chunk) + size);
+                    }
+                }
+            } else if (inbetween(reqstart, reqend, tap->getptr)) {
+                do {
+                    unsigned char* got = STREAM_get(reinterpret_cast<int>(tap));
+                    STREAM_release(reinterpret_cast<int>(tap), got);
+                } while (tap->gettable > 0 && inbetween(reqstart, reqend, tap->getptr));
+            }
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("realcore/file/cmn/stream", STREAM_kill);
+#ifdef SKIP_ASM
+// Cancels every running request, frees the finished ones and empties the buffer. A stream stopped on a full
+// buffer (state 2) goes idle.
+void STREAM_kill(int handle)
+{
+    // Retail reloads every field here and keeps those loads and stores out of delay slots.
+    volatile STREAMHEADERtag* stream;
+    TAPSTRUCTtag* tap;
+    STREAMCHUNKHDR* chunk;
+    REQUESTSTRUCTtag* req;
+    int size = 0;
+    int i;
+
+    if (validatehandle(handle, const_cast<STREAMHEADERtag**>(&stream), &tap) != 0) {
+        return;
+    }
+    req = stream->lastreq;
+    if (req == 0) {
+        return;
+    }
+    while (req->active == 1 || req->active == 2) {
+        STREAM_cancelrequest(handle, req->id);
+        req = stream->lastreq;
+    }
+    while (stream->firstreq != stream->curreq) {
+        freerequest(const_cast<STREAMHEADERtag*>(stream), stream->firstreq);
+    }
+    stream->curreq->active = 4;
+    for (i = 0; i < stream->taps; i++) {
+        stream->tap[i].gettable = 0;
+    }
+    decbufferusage(const_cast<STREAMHEADERtag*>(stream), stream->bufferusage);
+    chunk = reinterpret_cast<STREAMCHUNKHDR*>(stream->datastart);
+    while (reinterpret_cast<char*>(chunk) != stream->datatail) {
+        if (chunk->type == -1) {
+            chunk = reinterpret_cast<STREAMCHUNKHDR*>(stream->bufferstart);
+        } else {
+            size = chunk->size & 0xFFFFFF;
+            chunk->type = -2;
+            chunk->size = size;
+            chunk = reinterpret_cast<STREAMCHUNKHDR*>(reinterpret_cast<char*>(chunk) + size);
+        }
+    }
+    if (stream->state == 2) {
+        if (reinterpret_cast<char*>(chunk) == stream->bufferstart) {
+            stream->bufferstart = stream->datatail = stream->actualbufferstart;
+        } else {
+            int pad = 0x40 - (reinterpret_cast<int>(stream->datatail) & 0x3F);
+            if (pad == 0x40) {
+                pad = 0;
+            }
+            chunk = reinterpret_cast<STREAMCHUNKHDR*>(stream->datatail - size);
+            size += pad;
+            chunk->size = size;
+            stream->datatail += pad;
+        }
+        stream->state = 0;
+    }
+}
+#endif
 
 INCLUDE_ASM("realcore/file/cmn/stream", STREAM_get);
 #ifdef SKIP_ASM
@@ -615,5 +1079,56 @@ int func_003E15B8(int handle)
 #endif
 
 INCLUDE_ASM("realcore/file/cmn/stream", func_003E15E8);
+#ifdef SKIP_ASM
+// Not in the 2005 libraries. Returns the id of the request that the tap's next chunk belongs to (0 when the tap
+// has nothing to get).
+int func_003E15E8(int handle)
+{
+    STREAMHEADERtag* stream;
+    TAPSTRUCTtag* tap;
+    REQUESTSTRUCTtag* req;
+    char* start;
+    char* ptr;
+
+    if (validatehandle(handle, &stream, &tap) != 0) {
+        return 0;
+    }
+    if (tap->gettable == 0) {
+        return 0;
+    }
+    MUTEX_lock(&stream->mutex);
+    ptr = tap->getptr;
+    req = stream->firstreq;
+    start = stream->datastart;
+    while (req->nextreq != 0 && req->nextreq->active != 1) {
+        char* end = req->nextreq->Unknown120;
+        if (inbetween(start, end, ptr)) {
+            break;
+        }
+        start = end;
+        req = req->nextreq;
+    }
+    MUTEX_unlock(&stream->mutex);
+    return req->id;
+}
+#endif
 
 INCLUDE_ASM("realcore/file/cmn/stream", func_003E16B0);
+#ifdef SKIP_ASM
+// Not in the 2005 libraries. Returns the state of a request (0 when the id is not queued).
+int func_003E16B0(int handle, int request)
+{
+    STREAMHEADERtag* stream;
+    TAPSTRUCTtag* tap;
+    REQUESTSTRUCTtag* req;
+
+    if (validatehandle(handle, &stream, &tap) != 0) {
+        return 0;
+    }
+    req = locaterequest(stream, request);
+    if (req == 0) {
+        return 0;
+    }
+    return req->active;
+}
+#endif
