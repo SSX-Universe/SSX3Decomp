@@ -14,6 +14,6 @@ INCLUDE_ASM("mem/memprint", MEM_print);
 #ifdef SKIP_ASM
 void MEM_print()
 {
-    MEM_printclass(D_004A2E78);
+    MEM_printclass(mb_default);
 }
 #endif
