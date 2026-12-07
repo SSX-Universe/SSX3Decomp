@@ -3993,7 +3993,7 @@ segments:
       - [0x2b75d0, cpp, snd/cmn/sbnkuse]
       - [0x2b7670, c, _UnknownLib/func_003B6670]  # needs to be sorted
       - [0x2b7788, c, _UnknownLib/func_003B6788]  # needs to be sorted
-      - [0x2b7820, c, snd/cmn/sbplay]
+      - [0x2b7820, cpp, snd/cmn/sbplay]
       - [0x2b78b8, cpp, snd/cmn/sst]
       - [0x2b8a70, cpp, snd/cmn/sstgetrp]
       - [0x2b8ac8, cpp, snd/cmn/sstovrhd]
@@ -4212,8 +4212,8 @@ segments:
       - [0x2c8138, c, _UnknownLib/func_003C7138]  # needs to be sorted
       - [0x2c8218, c, _UnknownLib/func_003C7218]  # needs to be sorted
       - [0x2c82a0, cpp, snd/cmn/srrange]
-      - [0x2c82f8, c, snd/cmn/sgetdata]
-      - [0x2c8388, c, snd/cmn/sgettag]
+      - [0x2c82f8, cpp, snd/cmn/sgetdata]
+      - [0x2c8388, cpp, snd/cmn/sgettag]
       - [0x2c8480, c, _UnknownLib/func_003C7480]  # needs to be sorted
       - [0x2c8600, c, _UnknownLib/func_003C7600]  # needs to be sorted
       - [0x2c8828, c, _UnknownLib/func_003C7828]  # needs to be sorted

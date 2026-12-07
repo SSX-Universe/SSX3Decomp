@@ -703,6 +703,18 @@ struct SNDGAINPAIR {
 // The equal-power gains for azimuth az between the speakers at az1 and az2 (65535 is a full turn).
 void SNDI_equalpower(struct SNDGAINPAIR* gains, int az1, int az2, int az);
 void SNDI_aztospkrvol(int az, float* vol); // each output channel's volume (0 to 1) for an azimuth
+// One tag of a tagged patch header; SNDI_gettag steps through them (PSP names).
+struct SNDTAGINFO {
+    /* 0x00 */ unsigned char* ptag;
+    /* 0x04 */ int tagtype;
+    /* 0x08 */ int tagval; // the value, for a tag of 4 bytes or less
+    /* 0x0C */ void* tagptr;
+    /* 0x10 */ unsigned int tagsize;
+};
+// A big-endian signed value of 1 to 4 bytes.
+int SNDI_getb(void* data, int size);
+// Reads the next tag; returns 0 at the end of the list.
+int SNDI_gettag(SNDTAGINFO* info);
 float SNDI_sin(float angle);
 float SNDI_cos(float angle);
 void SNDVOICEI_free(int voice); // SNDPLATFORM_stop calls it for each voice it stops
