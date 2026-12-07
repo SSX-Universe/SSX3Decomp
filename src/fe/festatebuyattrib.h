@@ -36,7 +36,7 @@ public:
     /* 0x84 */ int mPotentialExperience[7];
     /* 0xA0 */ int mTotalCost;
     /* 0xA4 */ int mBank;
-    /* 0xA8 */ int UnknownA8; // cleared when the screen opens
+    /* 0xA8 */ int mBuyPrompt; // cleared when the screen opens
     /* 0xAC */ cUIThing* mpAttribMenu; // the "AttribMenu" widget
 };
 

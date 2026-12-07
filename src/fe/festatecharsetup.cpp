@@ -843,7 +843,7 @@ cFEStateUberTrick::cFEStateUberTrick(cUIEngine* engine, char userNum) : cFEState
     mCtrlBits = static_cast<cFECustom*>(getEngine()->getCustomInterface())->getPlayerCtrlMask(userNum);
     mpMainMenu = 0;
     mpTrickMenu = 0;
-    Unknown048 = 0;
+    mbModelVisible = 0;
 }
 #endif
 
@@ -1328,7 +1328,7 @@ INCLUDE_ASM("fe/festatecharsetup", onUpdate__17cFEStateUberTrick);
 #ifdef SKIP_ASM
 void cFEStateUberTrick::onUpdate()
 {
-    if (!Unknown048) {
+    if (!mbModelVisible) {
         cFERider* rider = SSXApp->m_pAptFE->mRiders.getHuman(mUserNum);
         if (rider->isLoaded()) {
             rider->mAnimateBoard = true;
@@ -1344,7 +1344,7 @@ void cFEStateUberTrick::onUpdate()
             tQuaternion rotation(1.0f, 0.0f, 0.0f, 0.0f);
             tPose pose;
             pose.P = t4Vector(-228.0f, -205.0f, 63.0f, 1.0f);
-            Unknown048 = 1;
+            mbModelVisible = 1;
             rotation.rotate(xAxis, 0.0f);
             rotation.rotate(yAxis, 0.0f);
             rotation.rotate(zAxis, deg2rad(62.0f));
@@ -1540,7 +1540,7 @@ void cFEStateUberTrick::onWidgetEvent(cUIThing* widget, unsigned int event)
             char grab = grabItem->getMiscData();
             int count = 0;
             tUnknownUberVar* vars = bagt->func_0014FF90(mUserNum, grab, &count);
-            if (Unknown048) {
+            if (mbModelVisible) {
                 SSXApp->m_pAptFE->mRiders.getHuman(mUserNum)->mpRiderAnim->play(
                     static_cast<tAIAnimID>(vars[trick].Anim), false, -1.0f);
             }

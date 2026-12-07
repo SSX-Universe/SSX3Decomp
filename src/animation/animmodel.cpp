@@ -111,8 +111,8 @@ void cAnimModel::addModelPartLOD(int lod, tMdfModelHeader* header, int variant)
     ModelRefs[NumModelParts].Unknown40 = data + header->mOffsetVerts;
     ModelRefs[NumModelParts].HotSpots = reinterpret_cast<tUnknownHotSpot*>(data + header->mOffsetHotSpots);
     ModelRefs[NumModelParts].NumBones = header->mNumBones;
-    ModelRefs[NumModelParts].Unknown48 = header->Unknown4E;
-    ModelRefs[NumModelParts].Unknown4C = header->Unknown50;
+    ModelRefs[NumModelParts].NumHotSpots = header->Unknown4E;
+    ModelRefs[NumModelParts].NumMorphTargs = header->Unknown50;
     ModelRefs[NumModelParts].Variant = variant;
     NumModelParts++;
 }
@@ -439,8 +439,8 @@ unsigned long cAnimModel::getGraftMask(int partID, const char* names)
             end++;
         }
         int length = end - token;
-        if (part->Unknown0C >= 0 && strncmp(token, "morph", length) == 0) {
-            mask |= 1UL << (part->Unknown0C + TotalBones);
+        if (part->PartMorphIndex >= 0 && strncmp(token, "morph", length) == 0) {
+            mask |= 1UL << (part->PartMorphIndex + TotalBones);
         } else {
             const tMdfBone* bones = part->Bones;
             for (int i = 0; i < part->NumBones; i++) {

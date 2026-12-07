@@ -21,8 +21,8 @@ cWorld::cWorld()
     m_pWorldCache = new ("cWorldCache", 0, 0) cWorldCache;
     m_pWScriptCache = new ("cWScriptCache", 0, 0) cWScriptCache(this);
     m_pWorldPainterMan = new ("cWorldPainterMan", 0, 0) cWorldPainterMan;
-    Unknown010 = 0;
-    Unknown014 = 0;
+    m_pHashMap = 0;
+    m_pSphTrees = 0;
     SphereTree::initCache(10, 4, 2, 5);
 }
 #endif

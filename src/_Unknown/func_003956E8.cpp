@@ -7,6 +7,6 @@ void cPS2GraphicsMan::PushView()
 {
     CurrentView[1] = CurrentView[0];
     CurrentView++;
-    Unknown13E0++;
+    mViewStackIdx++;
 }
 #endif

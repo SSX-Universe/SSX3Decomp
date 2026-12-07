@@ -87,15 +87,15 @@ public:
     /* 0x054 */ cUIThing* mpButtonIcon; // the switch-mode button's icon
     /* 0x058 */ cUIText* mpHeadingText;
     /* 0x05C */ cUIMenu* mpMenu;
-    /* 0x060 */ cUIThing* Unknown060;
+    /* 0x060 */ cUIThing* mpMoneyGroup;
     /* 0x064 */ cUIText* mpPriceText;
     /* 0x068 */ cUIText* mpItemCostText;
-    /* 0x06C */ cUIThing* Unknown06C;
+    /* 0x06C */ cUIThing* mpPointsGroup;
     /* 0x070 */ cUIThing* mpScrollThumb;
     /* 0x074 */ cUIThing* mpOutfitBar;
-    /* 0x078 */ cUIThing* Unknown078;
-    /* 0x07C */ cUIThing* Unknown07C;
-    /* 0x080 */ cUIThing* Unknown080;
+    /* 0x078 */ cUIThing* mpPointsBarValue;
+    /* 0x07C */ cUIThing* mpPointsCost;
+    /* 0x080 */ cUIThing* mpSmallIconPreviewGroup;
     /* 0x084 */ cUIIcon* mpIcon;
     /* 0x088 */ cUIIcon* mpPreviewIcon;
     /* 0x08C */ cUIText* mpRowText[6];
@@ -104,7 +104,7 @@ public:
     /* 0x0C0 */ int mPrice;
     /* 0x0C4 */ int mScrollValue;
     /* 0x0C8 */ int mMode; // 1 while equipping
-    /* 0x0CC */ int Unknown0CC; // -1, or the value an item's byte 2 must have
+    /* 0x0CC */ int mStoreNum; // -1, or the value an item's byte 2 must have
     /* 0x0D0 */ int mFolderStack[20]; // the folders opened, from the root (D_004A11D0)
     /* 0x120 */ int mCurrentStackPos; // PSP name
     /* 0x124 */ tUnknownEquipItem* mItems[525];

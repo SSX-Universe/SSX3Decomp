@@ -178,8 +178,8 @@ void cReplay::reset()
     InstantReplayFrame = 0;
     NextCandidate = 0;
     SaveFrame = 0;
-    Unknown01C = 0;
-    Unknown020 = 0;
+    SkipFrameTicks = 0;
+    SkipFrame = 0;
     Cmd = 0;
     AutoReplay = false;
     InstantReplay = false;
@@ -272,7 +272,7 @@ void cReplay::update()
         setReplayState(kPlaybackInput);
     }
     if (State != kPlaybackInput && State != kPlaybackStep) {
-        Unknown020 = 0;
+        SkipFrame = 0;
     }
     switch (State) {
     case kStartRace:
@@ -511,19 +511,19 @@ bool cReplay::updateInput(bool stop)
     int cmd = 0;
     if (!AutoReplay && !InstantReplay) {
         if (input->getState(kIS_ReplayStepForward)) {
-            Unknown01C = 10;
-            Unknown020 = 0;
+            SkipFrameTicks = 10;
+            SkipFrame = 0;
             if (!isPlaybackInput()) {
                 cmd = 7;
             } else if (!isEndOfPlayback()) {
                 cmd = 5;
             }
         } else if (input->getState(kIS_ReplayStepSlow)) {
-            if (Unknown01C > 0) {
-                Unknown01C--;
+            if (SkipFrameTicks > 0) {
+                SkipFrameTicks--;
             }
-            Unknown020 ^= 1;
-            if (Unknown01C <= 0 && !Unknown020) {
+            SkipFrame ^= 1;
+            if (SkipFrameTicks <= 0 && !SkipFrame) {
                 if (!isPlaybackInput()) {
                     cmd = 7;
                 } else if (!isEndOfPlayback()) {

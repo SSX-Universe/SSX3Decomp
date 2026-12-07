@@ -100,7 +100,7 @@ public:
     virtual void onWidgetEvent(cUIThing* widget, unsigned int event);
     virtual int onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int item);
 
-    /* 0x48 */ int Unknown048;
+    /* 0x48 */ int mbModelVisible;
     /* 0x4C */ cUIMenu* mpMainMenu;
     /* 0x50 */ cUIMenu* mpTrickMenu;
     /* 0x54 */ cTextureElement* mpCheckboxElem; // "checkbox"

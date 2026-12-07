@@ -226,8 +226,8 @@ public:
     /* 0x010 */ int MaxChapters;
     /* 0x014 */ int FrameBlockSize;
     /* 0x018 */ int SaveFrameTicks;
-    /* 0x01C */ int Unknown01C; // countdown for slow stepping while the step button is held
-    /* 0x020 */ int Unknown020; // toggles while slow stepping
+    /* 0x01C */ int SkipFrameTicks; // countdown for slow stepping while the step button is held
+    /* 0x020 */ int SkipFrame; // toggles while slow stepping
     /* 0x024 */ char Unknown024[0x4];
     /* 0x028 */ int PadNum; // PSP 0x24
     /* 0x02C */ cReplayFrame Frames[16];

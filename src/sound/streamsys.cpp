@@ -16,9 +16,9 @@ cStreamInstance::cStreamInstance(cSndPlayOpts* opts, int memflags, int size)
 {
     mFileHeader = 0;
     mHandle = -1;
-    Unknown78 = 0;
-    Unknown7C = memflags;
-    Unknown80 = 0;
+    mBigHandle = 0;
+    mMemAllocType = memflags;
+    mQueuedTimeout = 0;
     mVolumeScale = opts->OPTS_GetVolControl();
     mBaseVol = opts->OPTS_GetVol();
     if (mVolumeScale) {
@@ -54,7 +54,7 @@ cStreamInstance::cStreamInstance(int handle)
     mHandle = handle;
     mBuffer = 0;
     mFileHeader = 0;
-    Unknown78 = 0;
+    mBigHandle = 0;
 }
 #endif
 
@@ -81,7 +81,7 @@ void cStreamInstance::SetBigFile(const char* path)
 {
     if (BXFILE_exists(path)) {
         strcpy(mFileName, path);
-        mFileHeader = FILE_loadbigheader(mFileName, Unknown7C);
+        mFileHeader = FILE_loadbigheader(mFileName, mMemAllocType);
     }
 }
 #endif
@@ -118,9 +118,9 @@ INCLUDE_ASM("sound/streamsys", Update__15cStreamInstance);
 #ifdef SKIP_ASM
 void cStreamInstance::Update()
 {
-    if (func_0028B240() * 2 < Unknown80) {
+    if (func_0028B240() * 2 < mQueuedTimeout) {
         Purge();
-        Unknown80 = 0;
+        mQueuedTimeout = 0;
     } else if (mVolumeScale) {
         int volume = static_cast<int>(mBaseVol * *mVolumeScale);
         if (volume > 127) {

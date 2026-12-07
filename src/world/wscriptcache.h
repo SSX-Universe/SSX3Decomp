@@ -22,7 +22,7 @@ struct tScriptFileHeader {
     /* 0x0C */ int WorldCheckSum;
     /* 0x10 */ int NumGlobalScriptData;
     /* 0x14 */ const tWScriptGlobalData* Unknown14; // the global script data (getGlobalScripts)
-    /* 0x18 */ int Unknown18;
+    /* 0x18 */ int NumInstanceScriptData;
     /* 0x1C */ const struct tWScriptHeader* Unknown1C; // the instance script headers (getWScriptHeaderId)
     /* 0x20 */ int NumMissionScriptData; // PSP name (tScriptFileHeader)
     /* 0x24 */ const tWScriptMissionData* Unknown24; // the mission script data (getMissionScripts)

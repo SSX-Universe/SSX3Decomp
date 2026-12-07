@@ -128,13 +128,13 @@ cFEStateCharEquip::cFEStateCharEquip(cUIEngine* engine, char userNum, bool equip
     mpButtonIcon = 0;
     mpHeadingText = 0;
     mpMenu = 0;
-    Unknown060 = 0;
+    mpMoneyGroup = 0;
     mpPriceText = 0;
     mpItemCostText = 0;
-    Unknown06C = 0;
+    mpPointsGroup = 0;
     mpScrollThumb = 0;
-    Unknown078 = 0;
-    Unknown07C = 0;
+    mpPointsBarValue = 0;
+    mpPointsCost = 0;
     mBoardRotation = 0;
     mOldPreviewTexture = -1;
     mCameraState = 1;
@@ -150,7 +150,7 @@ cFEStateCharEquip::cFEStateCharEquip(cUIEngine* engine, char userNum, bool equip
         mpRowIcon[i] = 0;
         mRowWidth[i] = 0xFFFE7961;
     }
-    Unknown080 = 0;
+    mpSmallIconPreviewGroup = 0;
     mpIcon = 0;
     mpPreviewIcon = 0;
     mpAffordElement = getEngine()->mTextureBank.getElementByHashname(GetHashValue32("dollargreen"));
@@ -187,9 +187,9 @@ cFEStateCharEquip::cFEStateCharEquip(cUIEngine* engine, char userNum, bool equip
             store = 1;
             break;
         }
-        Unknown0CC = store;
+        mStoreNum = store;
     } else {
-        Unknown0CC = -1;
+        mStoreNum = -1;
     }
     func_0019B180(D_004A11D0);
     const char* iconFile = bolts->func_0014B700(mCategory);
@@ -318,7 +318,7 @@ void cFEStateCharEquip::onWidgetCreate(cUIThing* widget)
         mpMenu = static_cast<cUIMenu*>(widget);
         mpMenu->setScrollableMenu(mNumItems);
     } else if (hashName == GetHashValue32("buytotals")) {
-        Unknown060 = widget;
+        mpMoneyGroup = widget;
         bool equipping = mMode == 1;
         if (!equipping)
             widget->setVisible(false);
@@ -331,7 +331,7 @@ void cFEStateCharEquip::onWidgetCreate(cUIThing* widget)
     } else if (hashName == GetHashValue32("bolt01")) {
         mpIcon = static_cast<cUIIcon*>(widget);
     } else if (hashName == GetHashValue32("barandpoints")) {
-        Unknown06C = widget;
+        mpPointsGroup = widget;
         widget->setVisible(false);
     } else if (hashName == GetHashValue32("overbar")) {
         mpScrollThumb = widget;
@@ -340,12 +340,12 @@ void cFEStateCharEquip::onWidgetCreate(cUIThing* widget)
         mpOutfitBar = widget;
         widget->setVisible(false);
     } else if (hashName == GetHashValue32("equip points")) {
-        Unknown078 = widget;
+        mpPointsBarValue = widget;
     } else if (hashName == GetHashValue32("equip btm left")) {
-        Unknown080 = widget;
+        mpSmallIconPreviewGroup = widget;
         widget->setVisible(false);
     } else if (hashName == GetHashValue32("points")) {
-        Unknown07C = widget;
+        mpPointsCost = widget;
         static_cast<cUIText*>(widget)->setAsciiString("");
     } else if (hashName == GetHashValue32("largeshape")) {
         mpPreviewIcon = static_cast<cUIIcon*>(widget);
@@ -670,12 +670,12 @@ void cFEStateCharEquip::func_0019A238()
 {
     if (mpTitleText)
         mpTitleText->setUnicodeStringByID(GetHashValue32("kT_CMNEquipGear"));
-    if (Unknown060)
-        Unknown060->setVisible(false);
+    if (mpMoneyGroup)
+        mpMoneyGroup->setVisible(false);
     if (mpPreviewIcon)
         mpPreviewIcon->setVisible(false);
-    if (Unknown080)
-        Unknown080->setVisible(true);
+    if (mpSmallIconPreviewGroup)
+        mpSmallIconPreviewGroup->setVisible(true);
     SSXApp->m_pAptFE->mRiders.getHuman(mUserNum)->setVisible(true);
     mCameraState = 1;
 }
@@ -687,13 +687,13 @@ void cFEStateCharEquip::func_0019A308()
 {
     if (mpTitleText)
         mpTitleText->setUnicodeStringByID(GetHashValue32("kT_CMNBuyGear"));
-    if (Unknown080)
-        Unknown080->setVisible(false);
-    if (Unknown06C)
-        Unknown06C->setVisible(false);
+    if (mpSmallIconPreviewGroup)
+        mpSmallIconPreviewGroup->setVisible(false);
+    if (mpPointsGroup)
+        mpPointsGroup->setVisible(false);
     SSXApp->m_pAptFE->mRiders.getHuman(mUserNum)->setVisible(false);
-    if (Unknown060)
-        Unknown060->setVisible(true);
+    if (mpMoneyGroup)
+        mpMoneyGroup->setVisible(true);
 }
 #endif
 
@@ -881,19 +881,19 @@ INCLUDE_ASM("fe/festatecharequip", func_0019AA08__17cFEStateCharEquip);
 void cFEStateCharEquip::func_0019AA08()
 {
     if (mpMenu) {
-        if (Unknown06C)
-            Unknown06C->setVisible(false);
+        if (mpPointsGroup)
+            mpPointsGroup->setVisible(false);
         if (mpIcon)
             mpIcon->setVisible(false);
-        if (Unknown07C)
-            Unknown07C->setVisible(false);
+        if (mpPointsCost)
+            mpPointsCost->setVisible(false);
         int index = static_cast<unsigned char>(mpMenu->getSelectedIndex());
         int width = 0;
         if (index < mNumItems) {
             tUnknownEquipItem* item = mItems[index];
             if (item->mFlags & 4) {
                 if (!(item->mFlags & 0x20)) {
-                    Unknown06C->setVisible(true);
+                    mpPointsGroup->setVisible(true);
                     width = mRowWidth[index - mpMenu->mScrollItemOffset];
                     if (mpIcon && item->mpPreviewName && mLoaded) {
                         mpIcon->setVisible(true);
@@ -1024,7 +1024,7 @@ int cFEStateCharEquip::func_0019B098(cUnknownBoltDB* db, cBEProfileLib* profile,
         if (bolt->Unknown34 & 4) {
             int slot = profile->Unknown288[bolt->BoltID];
             tBEProfileSlot* entry = slot >= 0 ? &profile->Unknown290[slot] : 0;
-            if (!(entry->Unknown2 & 2) && bolt->Unknown02[0] == Unknown0CC && !(bolt->Unknown34 & 0x20))
+            if (!(entry->Unknown2 & 2) && bolt->Unknown02[0] == mStoreNum && !(bolt->Unknown34 & 0x20))
                 return 0;
         }
     }
@@ -1059,7 +1059,7 @@ int cFEStateCharEquip::func_0019B180(int folder)
                 mItems[mNumItems] = reinterpret_cast<tUnknownEquipItem*>(bolt);
                 mNumItems++;
             } else if (!(bolt->Unknown34 & 0x20) && !(entry->Unknown2 & 2)
-                       && (Unknown0CC == -1 || Unknown0CC == bolt->Unknown02[0])) {
+                       && (mStoreNum == -1 || mStoreNum == bolt->Unknown02[0])) {
                 mItems[mNumItems] = reinterpret_cast<tUnknownEquipItem*>(bolt);
                 mNumItems++;
             }

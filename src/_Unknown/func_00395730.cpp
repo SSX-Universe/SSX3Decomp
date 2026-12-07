@@ -7,7 +7,7 @@ INCLUDE_ASM("_Unknown/func_00395730", PopView__15cPS2GraphicsMan);
 void cPS2GraphicsMan::PopView()
 {
     CurrentView--;
-    Unknown13E0--;
+    mViewStackIdx--;
     Unknown6B90 = 0;
 }
 #endif

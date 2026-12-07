@@ -517,7 +517,7 @@ void cFEStateBuyAttrib::onCreateScreen()
     }
     cBEEconInterface* econ = static_cast<cBEEconInterface*>(cBE::getBE()->getInterface(kInt_Economy));
     mBank = econ->getMoney(0, static_cast<eBECharacters>(cBELibrary::getCharacterID(0)));
-    UnknownA8 = 0;
+    mBuyPrompt = 0;
     mTotalCost = 0;
     updateTotalCost();
     updateLevels();
@@ -623,8 +623,8 @@ void cFEStateBuyAttrib::onWidgetEvent(cUIThing* widget, unsigned int event)
         }
         break;
     case 6:
-        if (UnknownA8 != 0) {
-            UnknownA8 = 0;
+        if (mBuyPrompt != 0) {
+            mBuyPrompt = 0;
             hideObjSafe("PopupGroup");
             mpAttribMenu->setFocus(true);
         } else {
@@ -653,7 +653,7 @@ void cFEStateBuyAttrib::onInputAlways(cUIInput* input)
     cUIState::onInputAlways(input);
     cBEEconInterface* econ = static_cast<cBEEconInterface*>(cBE::getBE()->getInterface(kInt_Economy));
     int attrib = static_cast<cUIMenu*>(mpScreen->getObjectByHashName(GetHashValue32("AttribMenu")))->mScrollItemCurrent;
-    if (UnknownA8 == 0) {
+    if (mBuyPrompt == 0) {
         if (input->isLeft()) {
             changed = true;
             if (mPotentialExperience[attrib] > 0) {
@@ -800,7 +800,7 @@ void cFEStateBuyAttrib::func_001F5300()
     mBank -= mTotalCost;
     mTotalCost = 0;
     updateTotalCost();
-    UnknownA8 = 0;
+    mBuyPrompt = 0;
     hideObjSafe("PopupGroup");
     mpAttribMenu->setFocus(true);
     cBEEconInterface* econ = static_cast<cBEEconInterface*>(cBE::getBE()->getInterface(kInt_Economy));

@@ -113,15 +113,15 @@ struct tModelPartRef {
     /* 0x00 */ int PartID;
     /* 0x04 */ int PartBoneOffset;
     /* 0x08 */ char Unknown08[0x4];
-    /* 0x0C */ int Unknown0C; // the part's morph bit above TotalBones, or negative (see getGraftMask)
+    /* 0x0C */ int PartMorphIndex; // the part's morph bit above TotalBones, or negative (see getGraftMask)
     /* 0x10 */ unsigned long PartMask; // 64-bit
     /* 0x18 */ tModelPartData ModelLOD[4];
     /* 0x38 */ tMdfBone* Bones;
     /* 0x3C */ tUnknownHotSpot* HotSpots;
     /* 0x40 */ char* Unknown40; // the model data at the header's mOffsetVerts
     /* 0x44 */ int NumBones;
-    /* 0x48 */ int Unknown48;
-    /* 0x4C */ int Unknown4C;
+    /* 0x48 */ int NumHotSpots;
+    /* 0x4C */ int NumMorphTargs;
     /* 0x50 */ int Variant;
     /* 0x54 */ char Unknown54[0x4];
 };
