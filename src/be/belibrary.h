@@ -614,8 +614,6 @@ public:
     static tBEPictureDB pictureDB[22];
     static tBEPathDB gamePathDB[3];
     static tBEGrabPointsDB grabPointsDB[81];
-    // The most AI riders allowed, by game path and game mode (the PSP table has eight modes; its name is unknown).
-    static unsigned int maxAIRiders[][7];
     // The collectibles on each location, one column per collectible kind (just one so far). The name is unknown.
     static signed char locationCollectibles[23][1];
     // The five-entry high score table of an event at a location, or 0 (see docs/unnamed_symbols.md).

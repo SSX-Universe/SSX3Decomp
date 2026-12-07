@@ -4,6 +4,13 @@
 #include "bx/memman.h"
 #include "main/gamemode.h"
 
+// The most AI riders allowed, by game path and game mode (the PSP table has eight modes; its name is unknown).
+unsigned int D_0043D8F8[3][7] = {
+    { 5, 0, 0, 0, 0, 1, 1 },
+    { 5, 0, 0, 0, 0, 1, 1 },
+    { 0, 0, 0, 0, 0, 0, 0 },
+};
+
 INCLUDE_ASM("be/beintnewrace", getThis__19cBENewRaceInterface);
 #ifdef SKIP_ASM
 // The singleton, created on first use (bIsActive cleared as in the PSP build).
@@ -203,7 +210,7 @@ bool cBENewRaceInterface::setNumberAI(unsigned int number)
 {
     newRace.iNumberAI = number;
     newRace.iNumberRiders = newRace.iNumberHumans + number + newRace.iNumberMissionRiders;
-    return number <= cBELibrary::maxAIRiders[newRace.cGamePath][newRace.cGameMode];
+    return number <= D_0043D8F8[newRace.cGamePath][newRace.cGameMode];
 }
 #endif
 

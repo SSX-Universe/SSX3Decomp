@@ -26586,8 +26586,8 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cBENewRaceInterface::discard` | Matching | 97.92% | 192 |
 | `cBENewRaceInterface::getPlatinumGoal(eBELocationID, eBEEventGoal) const` | Matching | 97.73% | 176 |
 | `cBENewRaceInterface::setDebugLocationFile(char const *)` | Matching | 97.50% | 160 |
+| `cBENewRaceInterface::setNumberAI(unsigned int)` | Matching | 95.45% | 88 |
 | `cBENewRaceInterface::setNumberHumans(int)` | Matching | 95.00% | 80 |
-| `cBENewRaceInterface::setNumberAI(unsigned int)` | Matching | 95.00% | 88 |
 | `cBENewRaceInterface::func_00145818(int)` | Matching | 95.00% | 88 |
 | `cBENewRaceInterface::func_00145870(int)` | Matching | 95.00% | 88 |
 | `cBENewRaceInterface::getThis` | Matching | 94.35% | 80 |

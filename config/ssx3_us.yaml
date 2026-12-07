@@ -4735,7 +4735,7 @@ segments:
       - [0x33df40, data, _Unknown/gGenTrickName]
       - [0x33e388, .data, ai/ridermetrix]
       - [0x33e788, data, ai/control/prewindcontrol]
-      - [0x33e8f8, data, be/beintnewrace]
+      - [0x33e8f8, .data, be/beintnewrace]
       - [0x33e950, .data, be/belibrary]
       - [0x341f00, data]
       - [0x341f48, .data, be/beintreward]
