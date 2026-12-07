@@ -902,3 +902,6 @@ No symbol table has names for these (config/symbol_addrs.txt, the PSP map and Ju
   returns that request's state (`REQUESTSTRUCTtag::active`; 0 when the id is not queued). `Unknown114` (new) is the
   memory pointer of a `STREAM_queuemem` request.
 - `D_0044C474` (snd library, src/snd/cmn/smidi.cpp): int, the index into sndms.smp of the partial SNDI_midiparsenoteon used last; it searches round robin from the next one. Checked the PSP data export and July 17: no name found.
+- `func_00252A10`, `func_00252F80` (mem/memalloc): the library's block allocator under MEM_allocaligna's flags (0x100
+  from the top, 0x200 largest block, 0x400 the class's other alignment), and its wrapper passing true as the last
+  argument. `D_004A2E7C` is the out-of-memory handler it calls (return 1 to retry). Checked PSP and July 17: no names.
