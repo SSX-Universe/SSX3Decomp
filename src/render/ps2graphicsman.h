@@ -121,6 +121,22 @@ public:
     const char* GetDisplayModeName(int mode);
     void SetTVDisplayFormat(const tTVDisplayFormat& format);
     float GetViewportFOV();
+    // One-line overrides, each in its own _Unknown unit.
+    int GetNumDisplayModes();
+    int GetDisplayMode();
+    unsigned int GetScreenWidth();
+    unsigned int GetScreenHeight();
+    const tTVDisplayFormat& GetTVDisplayFormat();
+    int getCurrentFrameCount();
+    void SetShinyBoarder(bool shiny);
+    void PushView();
+    void PopView();
+    void SetView(const t4Matrix& view);
+    const t4Matrix& GetView();
+    void AppendView(const t4Matrix& view);
+    void IdentityView();
+    void TranslateView(const t4Vector& translation);
+    void ClearProjTextures();
     // Slots 21-23 (PSP names and order: PushViewport, PopViewport, SetViewportWindow).
     virtual void PushViewport();
     virtual void PopViewport();
@@ -295,7 +311,9 @@ public:
     /* 0x5A40 */ int Unknown5A40; // a GS z buffer format (0x31 is PSMZ24)
     /* 0x5A44 */ char Unknown5A44[0xC];
     /* 0x5A50 */ unsigned int Unknown5A50; // the frame buffer's width in 64-pixel units (FRAME register)
-    /* 0x5A54 */ char Unknown5A54[0x30];
+    /* 0x5A54 */ char Unknown5A54[0x20];
+    /* 0x5A74 */ int Unknown5A74; // getCurrentFrameCount returns it
+    /* 0x5A78 */ char Unknown5A78[0xC];
     /* 0x5A84 */ unsigned int Unknown5A84; // the frame buffer's base page (FRAME register)
     /* 0x5A88 */ char Unknown5A88[0x4];
     /* 0x5A8C */ volatile int Unknown5A8C; // a state the interrupt handlers move on
@@ -343,7 +361,8 @@ public:
     } Unknown6CD4[2];
     /* 0x6D0C */ int Unknown6D0C;
     /* 0x6D10 */ int Unknown6D10;
-    /* 0x6D14 */ char Unknown6D14[0xC];
+    /* 0x6D14 */ int Unknown6D14; // SetShinyBoarder sets it
+    /* 0x6D18 */ char Unknown6D18[0x8];
     /* 0x6D20 */ sViewportStack ViewportStack[4]; // PSP name
     /* 0x75E0 */ char Unknown75E0[0x0];
 };
