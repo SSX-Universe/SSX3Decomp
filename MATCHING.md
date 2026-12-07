@@ -11,12 +11,12 @@ Snapshot as of 2026-12-07.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 10,506 | 69.55% |
-| Partial | 351 | 2.32% |
-| Not started | 4,249 | 28.13% |
+| Matching | 10,519 | 69.63% |
+| Partial | 350 | 2.32% |
+| Not started | 4,237 | 28.05% |
 | **Total** | **15,106** | |
 
-Code matched: 1,923,344 of 3,333,236 bytes (57.70%).
+Code matched: 1,927,176 of 3,333,236 bytes (57.82%).
 
 ## Per-file summary
 
@@ -27,7 +27,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `worldpainter/worldpainterquery` | 175 | 0 | 0 | 175 |
 | `util/menu` | 168 | 5 | 0 | 173 |
 | `scripter/ssxscriptengine` | 170 | 2 | 0 | 172 |
-| `online/lobbyman` | 150 | 6 | 30 | 186 |
+| `online/lobbyman` | 152 | 4 | 30 | 186 |
 | `fe/festatenetcreate` | 130 | 4 | 1 | 135 |
 | `inseq/inseq` | 130 | 2 | 0 | 132 |
 | `main/memcard` | 117 | 3 | 0 | 120 |
@@ -44,8 +44,8 @@ Only files with at least one Matching or Partial function are listed here; files
 | `wscript/wscriptfunc` | 80 | 6 | 0 | 86 |
 | `sound/musicsys` | 84 | 1 | 0 | 85 |
 | `fe/fepopup` | 80 | 3 | 0 | 83 |
+| `render/ps2graphicsman` | 72 | 11 | 47 | 130 |
 | `sound/ssxAudio` | 81 | 2 | 0 | 83 |
-| `render/ps2graphicsman` | 71 | 11 | 48 | 130 |
 | `main/gamestate` | 78 | 3 | 2 | 83 |
 | `main/visualeffectsmenu` | 79 | 0 | 1 | 80 |
 | `fe/festatenetchallenge` | 71 | 7 | 1 | 79 |
@@ -95,10 +95,10 @@ Only files with at least one Matching or Partial function are listed here; files
 | `sound/icepick/worldtriggermanager` | 40 | 0 | 0 | 40 |
 | `sound/ssxmusic` | 39 | 1 | 0 | 40 |
 | `animation/animsequencer` | 38 | 0 | 0 | 38 |
+| `lib/spch/spchpick` | 29 | 9 | 2 | 40 |
 | `object/instancenode` | 35 | 3 | 0 | 38 |
 | `fe/ovstates` | 37 | 0 | 0 | 37 |
 | `main/game` | 37 | 0 | 0 | 37 |
-| `lib/spch/spchpick` | 28 | 8 | 4 | 40 |
 | `be/beintbolt` | 34 | 1 | 0 | 35 |
 | `camera/cameraalgorithms` | 34 | 1 | 0 | 35 |
 | `fe/festateruleselect` | 35 | 0 | 0 | 35 |
@@ -119,8 +119,8 @@ Only files with at least one Matching or Partial function are listed here; files
 | `object/flexrailnode` | 28 | 2 | 0 | 30 |
 | `object/objnode` | 30 | 0 | 0 | 30 |
 | `fe/ovstatehud` | 27 | 2 | 0 | 29 |
+| `lib/spch/spchevnt` | 26 | 3 | 0 | 29 |
 | `object/splinemodifier` | 29 | 0 | 0 | 29 |
-| `lib/spch/spchevnt` | 25 | 3 | 1 | 29 |
 | `object/modifierblock` | 28 | 0 | 0 | 28 |
 | `luno/lunotable` | 26 | 1 | 0 | 27 |
 | `object/flagnode` | 26 | 1 | 0 | 27 |
@@ -158,6 +158,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `dirtysock/tags` | 19 | 0 | 26 | 45 |
 | `fe/ovstatereplay` | 17 | 2 | 0 | 19 |
 | `movie/movieplayer` | 18 | 1 | 0 | 19 |
+| `realcore/file/cmn/hlsfile` | 19 | 0 | 0 | 19 |
 | `scripter/scriptdbobject` | 18 | 1 | 0 | 19 |
 | `sound/fileparser` | 19 | 0 | 0 | 19 |
 | `world/world` | 19 | 0 | 0 | 19 |
@@ -205,7 +206,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/ovstatenewrecord` | 13 | 1 | 2 | 16 |
 | `object/animnode` | 14 | 0 | 0 | 14 |
 | `object/keyframeanim` | 12 | 2 | 0 | 14 |
-| `realcore/file/cmn/hlsfile` | 14 | 0 | 5 | 19 |
 | `ui/uimenu` | 13 | 1 | 0 | 14 |
 | `worldpainter/worldpainterman` | 14 | 0 | 0 | 14 |
 | `ai/motion/groundmotion` | 12 | 1 | 0 | 13 |
@@ -425,6 +425,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `shape/cmn/shpclone` | 3 | 0 | 0 | 3 |
 | `shape/cmn/shpsize` | 1 | 2 | 0 | 3 |
 | `shape/cmn/shpsubs` | 0 | 3 | 0 | 3 |
+| `snd/cmn/smidi` | 3 | 0 | 10 | 13 |
 | `sound/banksys` | 3 | 0 | 0 | 3 |
 | `util/bxmemcard` | 3 | 0 | 0 | 3 |
 | `util/comm/commendian` | 3 | 0 | 0 | 3 |
@@ -448,7 +449,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `shape/cmn/shpdepth` | 2 | 0 | 0 | 2 |
 | `snd/cmn/sclcptch` | 2 | 0 | 0 | 2 |
 | `snd/cmn/sclnt100` | 2 | 0 | 0 | 2 |
-| `snd/cmn/smidi` | 2 | 0 | 11 | 13 |
 | `snd/cmn/sst` | 2 | 0 | 17 | 19 |
 | `snd/cmn/sstovrhd` | 2 | 0 | 0 | 2 |
 | `snd/cmn/ssysreal` | 2 | 0 | 1 | 3 |
@@ -1371,6 +1371,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_002672C8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00267468` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00267DC8` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00267DF0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00267E18` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00267E98` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00267EC8` | 1 | 0 | 0 | 1 |
@@ -1707,6 +1708,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_00361580` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00361588` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00361590` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00361598` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003615A0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00361750` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00361768` | 1 | 0 | 0 | 1 |
@@ -12946,7 +12948,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_00267DF0`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cCommChannel::readPacket(void *, int)` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_00267DF8`
 
@@ -18126,7 +18132,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_00361598`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cFlexRailNode::getMesh(int)` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_003615A0`
 
@@ -30572,7 +30582,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `lib/spch/spchevnt`
 
-25 matching, 3 partial, 1 not started (29 total)
+26 matching, 3 partial, 0 not started (29 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -30600,6 +30610,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `iSPCH_AddEvent` | Partial | 95.23% | 728 |
 | `iSPCH_InitEventDat` | Matching | 92.86% | 56 |
 | `iSPCH_CheckLastEventIndex` | Matching | 91.67% | 48 |
+| `func_003D8598` | Matching | 91.67% | 48 |
 | `SPCH_MakeEventSpec` | Matching | 87.50% | 32 |
 | `SPCH_ChooseSpeech` | Matching | 87.50% | 32 |
 | `iSPCH_ClearOldEvents` | Partial | 86.74% | 368 |
@@ -30622,7 +30633,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `lib/spch/spchpick`
 
-28 matching, 8 partial, 4 not started (40 total)
+29 matching, 9 partial, 2 not started (40 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -30639,6 +30650,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `iSPCH_ConstantRuleSet` | Matching | 99.79% | 392 |
 | `SPCH_SetPreLoadTicks` | Matching | 99.50% | 8 |
 | `iSPCH_SentenceMakeChoice` | Matching | 99.36% | 632 |
+| `iSPCH_PlayChosen` | Matching | 99.10% | 760 |
 | `iSPCH_OrderSentences` | Matching | 99.06% | 424 |
 | `iSPCH_ChooseSentenceIteratively` | Partial | 98.25% | 504 |
 | `iSPCH_ChooseSingleSentence` | Matching | 98.00% | 200 |
@@ -30662,6 +30674,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `iSPCH_TestMatchParms` | Partial | 89.79% | 560 |
 | `iSPCH_MatchSample` | Partial | 84.66% | 440 |
 | `SPCH_GetEventDatInfo` | Matching | 83.33% | 24 |
+| `iSPCH_ChooseSentence` | Partial | 74.30% | 1016 |
 
 ### `lib/spch/spchrand`
 
@@ -32457,7 +32470,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `online/lobbyman`
 
-150 matching, 6 partial, 30 not started (186 total)
+152 matching, 4 partial, 30 not started (186 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -32554,7 +32567,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `LobbyMan::onQuickMatchResponse(LobbyApiMsgT *)` | Matching | 98.66% | 688 |
 | `LobbyMan::func_0025C610` | Matching | 98.62% | 616 |
 | `LobbyMan::LobbyMan(void)` | Matching | 98.58% | 344 |
-| `BuddyMan::onReceiveMessage(BuddyApiMsgT *)` | Partial | 98.52% | 680 |
 | `BuddyMan::func_00263018(char const *)` | Matching | 98.51% | 272 |
 | `LobbyMan::func_0025E420(int, int, int)` | Matching | 98.36% | 368 |
 | `tUnknownConnMan::tUnknownConnMan(void)` | Matching | 98.33% | 24 |
@@ -32591,7 +32603,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `BuddyMan::func_00262A38(char const *)` | Matching | 96.67% | 120 |
 | `BuddyMan::func_00262280` | Matching | 96.43% | 112 |
 | `BuddyMan::func_002622F0` | Matching | 96.43% | 112 |
-| `LobbyMan::onauthentication(LobbyApiMsgT *)` | Partial | 96.10% | 1152 |
 | `LobbyMan::func_0025DD08(char const *, int)` | Matching | 95.83% | 96 |
 | `BuddyMan::func_00261070` | Matching | 95.83% | 96 |
 | `func_00259400(void *, void *, void *, void *)` | Matching | 95.77% | 104 |
@@ -32616,7 +32627,9 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `LobbyMan::func_0025F338` | Partial | 77.00% | 80 |
 | `func_00259198()` | Matching | 75.00% | 16 |
 | `func_002591A8()` | Matching | 75.00% | 16 |
+| `LobbyMan::onauthentication(LobbyApiMsgT *)` | Matching | 0.00% | 1152 |
 | `LobbyMan::onroomlistupdate(LobbyApiMsgT *)` | Matching | 0.00% | 176 |
+| `BuddyMan::onReceiveMessage(BuddyApiMsgT *)` | Matching | 0.00% | 680 |
 
 ### `online/setupman`
 
@@ -32838,7 +32851,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `realcore/file/cmn/hlsfile`
 
-14 matching, 0 partial, 5 not started (19 total)
+19 matching, 0 partial, 0 not started (19 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -32848,8 +32861,13 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `FILE_loadsize` | Matching | 100.00% | 96 |
 | `loadfileatatom(int, void*)` | Matching | 100.00% | 152 |
 | `FILE_loadatz` | Matching | 100.00% | 72 |
+| `func_003E1C98` | Matching | 100.00% | 104 |
+| `func_003E1D00` | Matching | 100.00% | 104 |
+| `func_003E1D68` | Matching | 100.00% | 352 |
 | `FILE_loadbigheader` | Matching | 100.00% | 64 |
 | `loadfilesizeatom(int, void*)` | Matching | 98.00% | 200 |
+| `func_003E1C00` | Matching | 97.37% | 152 |
+| `func_003E1728` | Matching | 96.43% | 112 |
 | `FILE_loadsizez` | Matching | 95.83% | 96 |
 | `FILE_loadat` | Matching | 95.00% | 80 |
 | `FILE_size` | Matching | 93.75% | 64 |
@@ -33462,7 +33480,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `render/ps2graphicsman`
 
-71 matching, 11 partial, 48 not started (130 total)
+72 matching, 11 partial, 47 not started (130 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -33500,6 +33518,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cPS2GridMesh::Update(t3Vector *)` | Partial | 99.73% | 296 |
 | `cPS2GridMesh::Update(t2Vector *)` | Partial | 99.72% | 288 |
 | `cPS2GraphicsMan::PopViewport` | Matching | 99.14% | 464 |
+| `cPS2GraphicsMan::GenerateBlendedMatrices(t4Matrix const *, int *, tMdfBlendedMatrix const *, int, t4Matrix *)` | Matching | 98.61% | 288 |
 | `cPS2GridMesh::Update(t3Vector *, tARGB *)` | Partial | 98.57% | 392 |
 | `cPS2GridMesh::func_00385AA0(short *, int, tARGB const &)` | Matching | 98.44% | 256 |
 | `cPS2GraphicsMan::func_0037C638` | Matching | 98.28% | 232 |
@@ -34838,10 +34857,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `snd/cmn/smidi`
 
-2 matching, 0 partial, 11 not started (13 total)
+3 matching, 0 partial, 10 not started (13 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `SNDmidirestore` | Matching | 99.38% | 64 |
 | `SNDseqstop` | Matching | 98.21% | 224 |
 | `SNDI_midigetseqindex(int)` | Matching | 95.00% | 80 |
 
