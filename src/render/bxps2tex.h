@@ -83,6 +83,7 @@ struct tUnknownTexUsage {
 };
 
 // Indexed by texture ID (2000 entries, as cPS2TexMan::TexSlots).
+void func_003666F8(); // unnamed (bxps2tex)
 extern tUnknownTexUsage D_0053AB80[2000];
 
 // A texture memory manager (no source name). Size 0x23F0; only what decompiled code uses is declared. The
@@ -181,6 +182,7 @@ public:
     // Makes sure the textures of both GS contexts are in GS memory, queueing their uploads in the scratchpad
     // ring, then adds their register settings to the chain (unnamed).
     void func_00368660(int id, int otherId, int level, unsigned long*& chain, char*& upload);
+    void func_00396128(); // unnamed: sets Unknown1F4C and Unknown1F54 to -1
     void func_00369098(int id);
     void func_00369130(int id, int mmin, int mmag, int l, int k); // sets the texture's TEX1 filtering
 
