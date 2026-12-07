@@ -11,12 +11,12 @@ Snapshot as of 2026-12-08.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 11,265 | 74.57% |
-| Partial | 383 | 2.54% |
-| Not started | 3,458 | 22.89% |
+| Matching | 11,268 | 74.59% |
+| Partial | 386 | 2.56% |
+| Not started | 3,452 | 22.85% |
 | **Total** | **15,106** | |
 
-Code matched: 2,084,448 of 3,333,344 bytes (62.53%).
+Code matched: 2,085,184 of 3,333,344 bytes (62.56%).
 
 ## Per-file summary
 
@@ -117,6 +117,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/ovstateeventresults` | 29 | 3 | 2 | 34 |
 | `bx/dlmall` | 31 | 0 | 0 | 31 |
 | `dirtysock/lobbyapi` | 31 | 0 | 4 | 35 |
+| `dirtysock/tags` | 26 | 5 | 14 | 45 |
 | `main/sectionman` | 28 | 3 | 0 | 31 |
 | `sound/bankmanager` | 31 | 0 | 0 | 31 |
 | `dirtysock/buddyapi` | 30 | 0 | 0 | 30 |
@@ -133,7 +134,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `online/setupman` | 26 | 0 | 0 | 26 |
 | `ui/uiscreen` | 26 | 0 | 1 | 27 |
 | `util/objectinterface` | 26 | 0 | 0 | 26 |
-| `dirtysock/tags` | 23 | 2 | 20 | 45 |
 | `movie/ps2/ps2videodriver` | 23 | 2 | 0 | 25 |
 | `object/particlenode` | 25 | 0 | 0 | 25 |
 | `animation/animmodel` | 22 | 2 | 3 | 27 |
@@ -29315,7 +29315,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `dirtysock/tags`
 
-23 matching, 2 partial, 20 not started (45 total)
+26 matching, 5 partial, 14 not started (45 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -29328,12 +29328,15 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `TagFieldSetBulk` | Matching | 100.00% | 192 |
 | `TagFieldSetNumber` | Matching | 100.00% | 232 |
 | `TagFieldSetToken` | Matching | 100.00% | 136 |
+| `TagFieldSetDate` | Matching | 100.00% | 232 |
 | `TagFieldGetFlags` | Matching | 100.00% | 72 |
 | `TagFieldGetAddress` | Matching | 100.00% | 120 |
 | `TagFieldCmpString` | Matching | 100.00% | 216 |
 | `TagFieldSetRecord` | Matching | 99.96% | 208 |
 | `TagFieldSetMerge` | Partial | 99.81% | 216 |
 | `_SecsToTime` | Matching | 99.15% | 472 |
+| `TagFieldGetDate` | Matching | 98.53% | 272 |
+| `TagFieldSetPackedDate` | Matching | 98.28% | 232 |
 | `TagFieldSetEpoch` | Matching | 98.15% | 216 |
 | `TagFieldGetPackedDate` | Matching | 98.08% | 208 |
 | `TagFieldSetBinary` | Matching | 97.92% | 192 |
@@ -29342,8 +29345,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `TagFieldGetNumber` | Matching | 96.88% | 128 |
 | `TagFieldSetCopy` | Matching | 96.67% | 120 |
 | `TagFieldSkip` | Matching | 95.42% | 96 |
+| `TagFieldSetCrypt` | Partial | 88.49% | 272 |
+| `TagFieldGetBinary` | Partial | 86.41% | 256 |
 | `TagFieldDelete` | Partial | 85.19% | 208 |
 | `TagFieldDivider` | Matching | 74.50% | 16 |
+| `TagFieldGetBulk` | Partial | 8.27% | 248 |
 
 ### `fe/debugfe`
 

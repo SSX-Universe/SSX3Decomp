@@ -390,6 +390,41 @@ int TagFieldSetBinary(char* record, int reclen, char* name, const void* value, i
 INCLUDE_ASM("dirtysock/tags", TagFieldSetStructure);
 
 INCLUDE_ASM("dirtysock/tags", TagFieldSetCrypt);
+#ifdef SKIP_ASM
+// 88.5%: same behaviour, see docs/problematic_functions.md.
+extern char D_004A4A88[]; // the default key
+
+// Sets a field to '$' and the hex of value, each byte mixed with the key and the previous output byte.
+int TagFieldSetCrypt(char* record, int reclen, const char* name, const char* key, const char* value)
+{
+    char data[0x1100];
+    const unsigned char* src = (const unsigned char*)value;
+    const unsigned char* cursor;
+    char* end;
+    unsigned int mix;
+    unsigned char prev = 0;
+    unsigned char c;
+
+    if ((key == 0) || (*(const unsigned char*)key == 0)) {
+        key = D_004A4A88;
+    }
+    end = _TagFieldNametag(record, data, (char*)name);
+    *end++ = '$';
+    cursor = (const unsigned char*)key;
+    while ((c = *src) != 0) {
+        mix = c ^ prev;
+        prev = *cursor++ ^ ((mix << 3) | (mix >> 5));
+        src++;
+        if (*cursor == 0) {
+            cursor = (const unsigned char*)key;
+        }
+        *end++ = D_00495FC0[prev];
+        *end++ = D_004960C0[prev];
+    }
+    *end = 0;
+    return _TagFieldInsert(record, reclen, data);
+}
+#endif
 
 INCLUDE_ASM("dirtysock/tags", TagFieldSetEpoch);
 #ifdef SKIP_ASM
@@ -418,8 +453,47 @@ int TagFieldSetEpoch(char* record, int reclen, const char* name, unsigned int ep
 #endif
 
 INCLUDE_ASM("dirtysock/tags", TagFieldSetDate);
+#ifdef SKIP_ASM
+// Sets a field to the given date and time, moved back by offset seconds.
+int TagFieldSetDate(char* record, int reclen, const char* name, int year, int month, int day, int hour, int minute,
+                    int second, int offset)
+{
+    struct tm time;
+    int secs;
+
+    memset(&time, 0, sizeof(time));
+    time.tm_isdst = -1;
+    time.tm_year = year - 1900;
+    time.tm_mon = month - 1;
+    time.tm_mday = day;
+    time.tm_hour = hour;
+    time.tm_min = minute;
+    time.tm_sec = second;
+    secs = _TimeToSecs(&time);
+    return TagFieldSetEpoch(record, reclen, name, (secs != 0) ? secs - offset : 0);
+}
+#endif
 
 INCLUDE_ASM("dirtysock/tags", TagFieldSetPackedDate);
+#ifdef SKIP_ASM
+// TagFieldSetDate with the date packed as year<<16|month<<8|day and the time as hour<<16|minute<<8|second.
+int TagFieldSetPackedDate(char* record, int reclen, const char* name, int date, int clock, int offset)
+{
+    struct tm time;
+    int secs;
+
+    memset(&time, 0, sizeof(time));
+    time.tm_isdst = -1;
+    time.tm_year = ((unsigned int)date >> 16) - 1900;
+    time.tm_mon = ((date >> 8) & 0xFF) - 1;
+    time.tm_mday = date & 0xFF;
+    time.tm_hour = (clock >> 16) & 0xFF;
+    time.tm_min = (clock >> 8) & 0xFF;
+    time.tm_sec = clock & 0xFF;
+    secs = _TimeToSecs(&time);
+    return TagFieldSetEpoch(record, reclen, name, (secs != 0) ? secs - offset : 0);
+}
+#endif
 
 INCLUDE_ASM("dirtysock/tags", TagFieldSetCopy);
 #ifdef SKIP_ASM
@@ -467,6 +541,43 @@ int TagFieldSetMerge(char* record, int reclen, const char* source)
 INCLUDE_ASM("dirtysock/tags", TagFieldPrintf);
 
 INCLUDE_ASM("dirtysock/tags", TagFieldGetBulk);
+#ifdef SKIP_ASM
+// 8.3%: same behaviour, see docs/problematic_functions.md.
+// Copies the record's bulk text (what follows the "=" or ":" ending a line) into buffer, or defval when there is
+// none; returns the bulk text, or null.
+const char* TagFieldGetBulk(const char* record, const char* name, char* buffer, int buflen, const char* defval)
+{
+    const unsigned char* data = (const unsigned char*)record;
+    const unsigned char* src;
+    int i;
+
+    for (; *data != 0; data++) {
+        if (((*data == '=') || (*data == ':')) && (data[1] < 0x20)) {
+            break;
+        }
+    }
+    if ((*data != 0) && (data[1] != 0)) {
+        data += 2;
+        if (buffer != 0) {
+            buflen--;
+            src = data;
+            for (i = 0; (i < buflen) && (*src != 0); i++) {
+                buffer[i] = *src++;
+            }
+            buffer[i] = 0;
+        }
+        return (const char*)data;
+    }
+    if ((buffer != 0) && (defval != 0)) {
+        buflen--;
+        for (i = 0; (i < buflen) && (*defval != 0); i++) {
+            buffer[i] = *defval++;
+        }
+        buffer[i] = 0;
+    }
+    return 0;
+}
+#endif
 
 INCLUDE_ASM("dirtysock/tags", TagFieldGetNumber);
 #ifdef SKIP_ASM
@@ -557,6 +668,40 @@ INCLUDE_ASM("dirtysock/tags", TagFieldGetDelim);
 INCLUDE_ASM("dirtysock/tags", TagFieldGetString);
 
 INCLUDE_ASM("dirtysock/tags", TagFieldGetBinary);
+#ifdef SKIP_ASM
+// 86.4%: same behaviour, see docs/problematic_functions.md.
+extern const unsigned char D_004961C0[256]; // the high nibble each hex digit character stands for
+extern const unsigned char D_004962C0[256]; // the low nibble
+
+// Reads a "$" hex field into buffer (at most buflen bytes); with no buffer, returns how many bytes it holds.
+// Returns -1 when the field is missing or not hex.
+int TagFieldGetBinary(const char* data, void* buffer, int buflen)
+{
+    const unsigned char* src;
+    unsigned char* dst = (unsigned char*)buffer;
+    int count;
+
+    if ((data != 0) && (*data == '$')) {
+        count = 0;
+        if (dst == 0) {
+            for (src = (const unsigned char*)data + 1; (src[0] >= '0') && (src[1] >= '0'); src += 2) {
+                count++;
+            }
+            return count;
+        }
+        if (buflen > 0) {
+            src = (const unsigned char*)data + 1;
+            while ((count < buflen) && (src[0] >= '0') && (src[1] >= '0')) {
+                count++;
+                *dst++ = D_004961C0[src[0]] | D_004962C0[src[1]];
+                src += 2;
+            }
+            return count;
+        }
+    }
+    return -1;
+}
+#endif
 
 INCLUDE_ASM("dirtysock/tags", TagFieldGetStructure);
 
@@ -565,6 +710,42 @@ INCLUDE_ASM("dirtysock/tags", TagFieldGetCrypt);
 INCLUDE_ASM("dirtysock/tags", TagFieldGetEpoch);
 
 INCLUDE_ASM("dirtysock/tags", TagFieldGetDate);
+#ifdef SKIP_ASM
+int TagFieldGetDate(const char* data, int* year, int* month, int* day, int* hour, int* minute, int* second,
+                    int offset)
+{
+    struct tm time;
+    struct tm* parts;
+    unsigned int secs = TagFieldGetEpoch(data, 1);
+
+    if (secs < 2) {
+        return -1;
+    }
+    parts = _SecsToTime(&time, secs + offset);
+    if (parts == 0) {
+        return -1;
+    }
+    if (year != 0) {
+        *year = parts->tm_year + 1900;
+    }
+    if (month != 0) {
+        *month = parts->tm_mon + 1;
+    }
+    if (day != 0) {
+        *day = parts->tm_mday;
+    }
+    if (hour != 0) {
+        *hour = parts->tm_hour;
+    }
+    if (minute != 0) {
+        *minute = parts->tm_min;
+    }
+    if (second != 0) {
+        *second = parts->tm_sec;
+    }
+    return 0;
+}
+#endif
 
 INCLUDE_ASM("dirtysock/tags", TagFieldGetPackedDate);
 #ifdef SKIP_ASM

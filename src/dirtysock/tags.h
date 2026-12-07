@@ -21,7 +21,7 @@ int TagFieldGetEpoch(const char* data, int defval);
 
 // Parses a date and time field value into its parts; the last argument is 0 at the one call seen.
 int TagFieldGetDate(const char* data, int* year, int* month, int* day, int* hour, int* minute, int* second,
-                    int unknown);
+                    int offset);
 
 // Copies a field value into buffer (at most buflen bytes), or defval when the field is missing.
 int TagFieldGetString(const char* data, char* buffer, int buflen, const char* defval);
