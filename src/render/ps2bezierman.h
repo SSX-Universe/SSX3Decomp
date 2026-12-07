@@ -65,6 +65,8 @@ public:
     // Unnamed: func_0037DF88 for the bounding box of the patch.
     unsigned int func_0038CA08(tPatchRecord* patch);
     tUnknownVifCacheEntry* GetVifCache(int entry, int buffer);
+    // Unnamed: writes a cache entry's VIF packet (DrawPatches).
+    void func_0038C788(int level, int index);
     // Unnamed: adds a pass for each projective texture in mask over the patch's cached VIF data.
     void func_0038D448(int type, tUnknownVifCacheEntry* vif, const tUnknownPatchEntry* entry, int mask,
                        unsigned long*& packet);

@@ -9817,6 +9817,7 @@ AddPatch__13cPS2BezierManP12tPatchRecordPCUcPCibP10tLightMats = 0x0038B190; //ty
 AddPatch__13cPS2BezierManP12tPatchRecordPCUcPCib = 0x0038B338; //type:func
 DrawPatches__13cPS2BezierMan = 0x0038B370; //type:func
 func_0038C590__FPC8t3VectorPC8t2Vectori = 0x0038C590; //type:func
+func_0038C788__13cPS2BezierManii = 0x0038C788; //type:func
 func_0038CA08__13cPS2BezierManP12tPatchRecord = 0x0038CA08; //type:func
 func_0038D448__13cPS2BezierManiP21tUnknownVifCacheEntryPC18tUnknownPatchEntryiRPUl = 0x0038D448; //type:func
 func_0038D638__13cPS2BezierMan = 0x0038D638; //type:func

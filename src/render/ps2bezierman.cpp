@@ -183,7 +183,89 @@ void func_0038C590(const t3Vector* points, const t2Vector* uvs, int n)
 }
 #endif
 
-INCLUDE_ASM("render/ps2bezierman", func_0038C788);
+INCLUDE_ASM("render/ps2bezierman", func_0038C788__13cPS2BezierManii);
+#ifdef SKIP_ASM
+// Writes cache entry index's VIF packet for a level: DMA references that unpack the entry's position, UV and
+// lightmap UV grids (mCache.Unknown048/054/060) into VU memory, then a DMA return.
+void cPS2BezierMan::func_0038C788(int level, int index)
+{
+    int n = level * 2 + 4;
+    t3Vector* pos;
+    switch (level) {
+    case 0:
+        pos = mCache.Unknown048[0] + index * 16;
+        break;
+    case 1:
+        pos = mCache.Unknown048[1] + index * 36;
+        break;
+    case 2:
+        pos = mCache.Unknown048[2] + index * 64;
+        break;
+    default:
+        pos = 0;
+        break;
+    }
+    t2Vector* uv;
+    switch (level) {
+    case 0:
+        uv = mCache.Unknown054[0] + index * 16;
+        break;
+    case 1:
+        uv = mCache.Unknown054[1] + index * 36;
+        break;
+    case 2:
+        uv = mCache.Unknown054[2] + index * 64;
+        break;
+    default:
+        uv = 0;
+        break;
+    }
+    t2Vector* lmuv;
+    switch (level) {
+    case 0:
+        lmuv = mCache.Unknown060[0] + index * 16;
+        break;
+    case 1:
+        lmuv = mCache.Unknown060[1] + index * 36;
+        break;
+    case 2:
+        lmuv = mCache.Unknown060[2] + index * 64;
+        break;
+    default:
+        lmuv = 0;
+        break;
+    }
+    int count = n * n;
+    unsigned long* p =
+        reinterpret_cast<unsigned long*>(reinterpret_cast<unsigned int>(&VifCache[level][index]) | 0x30000000);
+    p[0] = 0x10000003; // DMA cnt
+    p[1] = 0;
+    p[2] = 0x3000000005000000;
+    p[3] = 0;
+    p[4] = 0x3F8000003F800000;
+    p[5] = 0x4040404020000000;
+    p[6] = 0;
+    p[7] = static_cast<unsigned long>(count << 16 | 0x78008000) << 32;
+    p[8] = ((count * 3) >> 2 | 0x30000000) | static_cast<unsigned long>(reinterpret_cast<unsigned int>(pos)) << 32; // DMA ref
+    p[9] = 0;
+    p[10] = 0x10000001;
+    p[11] = 0;
+    p[12] = 0x5050505020000000;
+    p[13] = static_cast<unsigned long>(count << 16 | 0x74008040) << 32;
+    p[14] = (count >> 1 | 0x30000000) | static_cast<unsigned long>(reinterpret_cast<unsigned int>(uv)) << 32;
+    p[15] = 0;
+    p += 16;
+    p[0] = 0x10000001;
+    p[1] = 0;
+    p[2] = 0x5050505020000000;
+    p[3] = static_cast<unsigned long>(count << 16 | 0x74008080) << 32;
+    p[4] = (count >> 1 | 0x30000000) | static_cast<unsigned long>(reinterpret_cast<unsigned int>(lmuv)) << 32;
+    p[5] = 0;
+    p += 6;
+    p[0] = 0x60000000; // DMA ret
+    p[1] = 0;
+}
+#endif
 
 INCLUDE_ASM("render/ps2bezierman", func_0038CA08__13cPS2BezierManP12tPatchRecord);
 #ifdef SKIP_ASM
