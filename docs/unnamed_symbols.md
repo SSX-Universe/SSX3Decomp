@@ -47,7 +47,6 @@ A `$gp` offset is relative to `gp = 0x004A30F0`. Negative offsets near `-0x4000`
 | 56 | `func_00371EA0__FPvi` | 0x00371EA0 | render/dmautil | Starts a VIF1 (DMA channel 1) chain transfer from data (scratchpad addresses above 0x70000000 get the SPR bit): flags 1 sets TTE, 2 waits for the end, 4 waits for the channel first. |
 | 57 | `func_00371F98__FPvi` | 0x00371F98 | render/dmautil (caller func_00383808__15cPS2GraphicsManiiiiiiii) | The same for the GIF (DMA channel 2), after setting GIF_MODE to 4. |
 | 58 | `func_00372098__Fi` | 0x00372098 | render/dmautil | Sets (after touching D_PCR, then writing 1 to it) or clears the DMA controller enable bit in D_CTRL. |
-| 59 | `func_00187A38__15cFEStateMemCard` | 0x00187A38 | fe/festatememcard (cFEStateMemCard::callbackFileChecked) | A member (this = mInstance) that steps the profile/settings file reads through mStage, calling cMCOverlayManager::readSetFileType and hasCardStatusCriticalError. Possibly one of the PSP's startProfileRead, startSettingsRead or updateFreeSpaceCheckState, but nothing proves which; the PSP map has no cFEStateMemCard methods and July 17 has only its ctor, dtor and onWidgetEvent (checked PSP + July 17). |
 
 ## Data
 

@@ -4,7 +4,7 @@
 #include "common.h"
 #include "fe/fememcard.h"
 
-// The front end's memory card state, a cFEMemCard. Named after its vtable's owner; the PSP has no such class.
+// The front end's memory card state, a cFEMemCard. The PSP name (its debug info lists the class and its members).
 class cFEStateMemCard : public cFEMemCard {
 public:
     cFEStateMemCard(cUIEngine* engine); // allocated as "cFEStateMemCard" (cStartScreen::load)
@@ -14,6 +14,8 @@ public:
     virtual int onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int item);
     virtual bool onInputBegin(cUIInput* input);
     virtual void onPopupEvent(cUIState* popup, unsigned int event);
+    virtual void displayStatus();
+    virtual void updateDone();
 
     // PSP names; bool is 4 bytes here. Size 0x248 (cStartScreen::load allocates it).
     /* 0x22C */ int mMissingSavedFileTypeFlags;
@@ -36,14 +38,14 @@ public:
     static void callbackSysRecheckFile();
     static void func_00186C98();
     static void func_00186D60();
-    // Unnamed: steps the file reads through mStage (it calls readSetFileType); callbackFileChecked runs it on
-    // mInstance.
-    void func_00187A38();
-    // Unnamed steps onPopupEvent takes: two statics that work on mInstance and mStage, and two methods.
-    static void func_00187920();
-    static void func_001877B0();
-    void func_00187318();
-    void func_00187270();
+    // The screen's steps. The names are the PSP class's, matched by order and behaviour: the PSP map has no code for
+    // this class. updateFreeSpaceCheckState steps the file reads through mStage (callbackFileChecked runs it on
+    // mInstance); the two start...Read statics work on mInstance and mStage.
+    static void startProfileRead();
+    static void startSettingsRead();
+    void updateFreeSpaceCheckState();
+    void terminateFreeSpaceCheck();
+    void exitScreen();
 
     // PSP statics, in PSP order. mStage is the screen's step (callbackAcknowledgeCardStatusChange checks it is at
     // least 4); mProfileFile is the chosen profile file; mInstance is set by the constructor and cleared by the
