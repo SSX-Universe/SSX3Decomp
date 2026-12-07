@@ -114,7 +114,6 @@ void cUIPair::destroyPair()
 
 INCLUDE_ASM("ui/uipair", onInput__7cUIPairPC8cUIInput);
 #ifdef SKIP_ASM
-// 89.53%, see docs/problematic_functions.md.
 // Left and right go to the screen's state, which says whether to play the pair's keyframe and which sound;
 // anything else goes to the value widget.
 bool cUIPair::onInput(const cUIInput* input)
@@ -136,6 +135,8 @@ bool cUIPair::onInput(const cUIInput* input)
             soundID = getSound(1);
         else if (flags & 0x10)
             soundID = getSound(0);
+        if (sound)
+            sound->playSound(soundID);
     } else if (input->isPrevious()) {
         mpScreen->mpState->onWidgetEvent(this, 6);
         int flags = mpScreen->mpState->onWidgetPair(this, 1);
@@ -150,18 +151,13 @@ bool cUIPair::onInput(const cUIInput* input)
             soundID = getSound(0);
         if (sound)
             sound->playSound(soundID);
-        return true;
+    } else if (input->isSelect()) {
+        mpScreen->mpState->onWidgetEvent(this, 4);
     } else {
-        if (input->isSelect()) {
-            mpScreen->mpState->onWidgetEvent(this, 4);
-            return true;
-        }
         if (mpWidget)
             return mpWidget->onInput(input);
         return false;
     }
-    if (sound)
-        sound->playSound(soundID);
     return true;
 }
 #endif

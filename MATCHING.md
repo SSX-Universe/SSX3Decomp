@@ -11,12 +11,12 @@ Snapshot as of 2026-12-08.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 11,320 | 74.94% |
-| Partial | 368 | 2.44% |
+| Matching | 11,321 | 74.94% |
+| Partial | 367 | 2.43% |
 | Not started | 3,418 | 22.63% |
 | **Total** | **15,106** | |
 
-Code matched: 2,092,616 of 3,333,344 bytes (62.78%).
+Code matched: 2,093,216 of 3,333,344 bytes (62.80%).
 
 ## Per-file summary
 
@@ -256,7 +256,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `realcore/system/cmn/printstr` | 11 | 0 | 0 | 11 |
 | `replay/replaycache` | 11 | 0 | 0 | 11 |
 | `sharedfileio/llsharedfileio` | 11 | 0 | 0 | 11 |
-| `ui/uipair` | 10 | 1 | 0 | 11 |
+| `ui/uipair` | 11 | 0 | 0 | 11 |
 | `util/bxustr` | 11 | 0 | 0 | 11 |
 | `util/consoleconfig` | 11 | 0 | 0 | 11 |
 | `util/ssxstatsman` | 11 | 0 | 0 | 11 |
@@ -38065,7 +38065,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ui/uipair`
 
-10 matching, 1 partial, 0 not started (11 total)
+11 matching, 0 partial, 0 not started (11 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -38074,11 +38074,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cUIPair::traverseFlat(cListOperator *)` | Matching | 100.00% | 48 |
 | `cUIPair::updateLocale` | Matching | 100.00% | 96 |
 | `cUIPair::destroyPair` | Matching | 100.00% | 104 |
+| `cUIPair::onInput(cUIInput const *)` | Matching | 99.99% | 600 |
 | `cUIPair::traverseRecurse(cListOperator *)` | Matching | 97.62% | 168 |
 | `cUIPair::render2D(float, float)` | Matching | 97.37% | 152 |
 | `cUIPair::setVisible(bool)` | Matching | 97.06% | 136 |
 | `cUIPair::update(unsigned short)` | Matching | 96.67% | 120 |
-| `cUIPair::onInput(cUIInput const *)` | Partial | 89.53% | 600 |
 | `cUIPair::setUIData(tUIBaseObject *)` | Matching | 87.50% | 32 |
 
 ### `ui/uiprogress`
