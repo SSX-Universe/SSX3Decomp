@@ -1587,17 +1587,6 @@ of the two tests: all give either `sltu`/`sltiu` (93.3%) or one shared 1 with `m
   filled the way ours is), so ours is 4 bytes shorter.
 - **Tried:** a while loop and a for loop over the free list.
 
-## online/lobbyman: LobbyMan::onauthentication (96.10%)
-
-- **Symbol:** `onauthentication__8LobbyManP12LobbyApiMsgT`
-- **Best:** 96.10%; same behaviour, same size (1152 bytes).
-- **Differs:** register allocation of the addresses computed before the persona loop. Retail keeps
-  `&Unknown48` in fp and spills the SPAM buffer's address to the stack; ours keeps the buffer's address in fp
-  and spills `&Unknown48`, which shifts the three stack slots after it. Retail also sets up
-  func_003EFD30's length argument before its text argument, and uses v0 where ours uses v1 for the 1 stored in
-  Unknown18.
-- **Tried:** the strlen result in a local, a 3-byte and a 16-byte SPAM buffer.
-
 ## online/lobbyman: BuddyMan::onReceiveMessage (98.52%)
 
 - **Symbol:** `onReceiveMessage__8BuddyManP12BuddyApiMsgT`

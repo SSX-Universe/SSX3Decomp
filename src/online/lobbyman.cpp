@@ -812,8 +812,9 @@ INCLUDE_ASM("online/lobbyman", onauthentication__8LobbyManP12LobbyApiMsgT);
 // e-mail and its two SPAM flags, copies the login texts into the edited account, decodes the CPAT field if there
 // is one and posts event 0xD4. A locked account posts an AcctLockedEvent with the reply's DATE and INTRO; any
 // other error is posted as it is.
-// 96.10%: see docs/problematic_functions.md (online/lobbyman onauthentication)
-void LobbyMan::onauthentication(LobbyApiMsgT* msg)
+// Inline: its only use is the LobbyFunctor address in func_0025C610, so retail emits it as a deferred
+// inline (as onroomlistupdate), which gives its register allocation.
+inline void LobbyMan::onauthentication(LobbyApiMsgT* msg)
 {
     Unknown00 = 1;
     int error = msg->Error;
