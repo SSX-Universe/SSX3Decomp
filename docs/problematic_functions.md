@@ -1673,3 +1673,4 @@ of the two tests: all give either `sltu`/`sltiu` (93.3%) or one shared 1 with `m
   cBERewardInterface::getThis also stores (`_vt$18cBERewardInterface`). `new cBERewardInterface` gives the right
   vtable and the wrong size (0x18); `new cBEBoltInterface` the right size and its own vtable.
 - **Tried (2):** both classes. Needs the two classes' real relationship before it can be written.
+| lib/spch/spchpick | `iSPCH_ChooseSamples` | 94.89% | equivalent | Same logic and calls, 8 bytes long. Registers only for the most part: retail keeps q in s2 and the row pointer in s1 (ours swaps them), and puts the next-row pointer at 0x1C and s + 0xC at 0x20 (ours swaps them). Tried: declaration orders, a rows local against s->rows, pointer step in the for header, mask constants (~3 and 0xFFFFFFFC), one and two copies of the post helper. |
