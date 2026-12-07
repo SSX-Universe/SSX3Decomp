@@ -1672,3 +1672,4 @@ of the two tests: all give either `sltu`/`sltiu` (93.3%) or one shared 1 with `m
   cBERewardInterface::getThis also stores (`_vt$18cBERewardInterface`). `new cBERewardInterface` gives the right
   vtable and the wrong size (0x18); `new cBEBoltInterface` the right size and its own vtable.
 - **Tried (2):** both classes. Needs the two classes' real relationship before it can be written.
+| lib/spch/spchpick | `iSPCH_ChooseSentence` | 74.30% | equivalent | Same logic and calls, 44 bytes short. Retail keeps the sentence count on the stack (frame 0x280; ours 0x270 with it in s7), keeps the flag t4 = 1 and tests it before the loop (ours folds it away), builds the context match flags with movz (ours sltu), and has the loop's hoisted rec+0xC and &q spilled. Tried: do/while, for and while(1) loops, flag forms for the two switch cases, an inline chance roll, an inline context-mask helper, the context pointer as a macro and as an inline. |
