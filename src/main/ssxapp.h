@@ -94,6 +94,8 @@ public:
 
 // The running application (small data, PSP name).
 extern cSSXApp* SSXApp;
+// Nonzero when Unknown64 was zero at startup (name unknown).
+extern int D_004A4540;
 // Whether the online features are on (PSP name).
 extern bool EnableOnline;
 // Loads the IOP modules for the network adaptor, modem, USB keyboard and DirtySock, and sets EnableOnline.
