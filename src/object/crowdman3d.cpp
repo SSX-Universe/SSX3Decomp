@@ -341,6 +341,50 @@ void tUnknownCrowd3DSection::func_003449F0()
 #endif
 
 INCLUDE_ASM("object/crowdman3d", func_00344AA0__22tUnknownCrowd3DSection);
+#ifdef SKIP_ASM
+// Builds every mesh's matrix, as cAnimNode::makeAnimMats does but with no root: an animated mesh takes its next
+// animation frame's matrix, and every translation is scaled by the scale of the block's own instance (InstanceId).
+void tUnknownCrowd3DSection::func_00344AA0()
+{
+    tMeshHeirarchyRecord* mesh = reinterpret_cast<tMeshHeirarchyRecord*>(Model->m_MeshHeirarchy);
+    float s = cObjectInterface::getWorld()->getInstanceResource(InstanceId)->m_fScale;
+    t4Vector scale;
+    scale.x = s;
+    scale.y = s;
+    scale.z = s;
+    scale.w = 1.0f;
+    int frame = 0;
+    for (int i = 0; i < Model->m_iNumMeshes; i++, mesh++) {
+        if (mesh->m_MeshAnim.m_pAnim) {
+            if (mesh->m_iParentID != -1) {
+                AnimMats[i] = animscalemult(AnimMats[mesh->m_iParentID], AnimFrames[frame++].getFrameMatrix(), scale);
+            } else {
+                AnimMats[i] = AnimFrames[frame++].getFrameMatrix();
+                t4Vector scaled;
+                t4Vector offset = AnimMats[i].getOffset();
+                scaled.x = offset.x * scale.x;
+                scaled.y = offset.y * scale.y;
+                scaled.z = offset.z * scale.z;
+                scaled.w = offset.w * scale.w;
+                AnimMats[i].setOffset(scaled);
+            }
+        } else {
+            if (mesh->m_iParentID != -1) {
+                AnimMats[i] = animscalemult(AnimMats[mesh->m_iParentID], *mesh->m_MeshMatrix.m_pMatrix, scale);
+            } else {
+                AnimMats[i] = *mesh->m_MeshMatrix.m_pMatrix;
+                t4Vector scaled;
+                t4Vector offset = AnimMats[i].getOffset();
+                scaled.x = offset.x * scale.x;
+                scaled.y = offset.y * scale.y;
+                scaled.z = offset.z * scale.z;
+                scaled.w = offset.w * scale.w;
+                AnimMats[i].setOffset(scaled);
+            }
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("object/crowdman3d", func_00344E18__22tUnknownCrowd3DSection);
 #ifdef SKIP_ASM
