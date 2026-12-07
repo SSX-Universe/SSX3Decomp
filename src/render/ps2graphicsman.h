@@ -136,9 +136,12 @@ public:
     virtual bool LockFrameToTexture(int textureId, bool flag);
     virtual bool RestoreFrameLock();
     virtual void ShadowClearLockTexture(int textureId, const tARGB& colour);
+    virtual void DrawSprite(const t4Vector& position, const t2Vector& size, const t2Vector& uv0, const t2Vector& uv1,
+                            const tARGB& colour);
     virtual void GenerateBlendedMatrices(const t4Matrix* matrices, int* unknown, const tMdfBlendedMatrix* table,
                                          int count, t4Matrix* out); // slot 111
     virtual int GetOutCode(const t4Vector& pos);
+    virtual t4Vector GetScreenCoord(const t4Vector& pos);
     // July 17 prototype inline: queues the packet from start to end with the current draw state and scissor.
     // Retail skips it when the queue is full (the prototype asserts) and then steps past a quadword.
     void AddDMAToWorld(unsigned long* start, unsigned long* end, bool flag)

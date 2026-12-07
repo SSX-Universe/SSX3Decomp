@@ -58,6 +58,8 @@ public:
                              int unknown);
     // Unnamed: finds the scissor in its table or adds it, and makes it current (Unknown69CC4).
     void func_00364B88(const tUnknownScissor& scissor);
+    // Takes the graphics manager's view matrices (from cPS2GraphicsMan::Unknown5780; it compares 0xE0 bytes in).
+    void func_003645B8(const t4Matrix* matrices);
 };
 
 #endif

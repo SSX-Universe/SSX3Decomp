@@ -9518,6 +9518,7 @@ func_003625C0__16tUnknownGSPacketii = 0x003625C0; //type:func
 func_00362660__16tUnknownGSPacketiiii = 0x00362660; //type:func
 func_003626D8__16tUnknownGSPacketiiii = 0x003626D8; //type:func
 func_00362978__18tUnknownDMAChainerUiUi = 0x00362978; //type:func
+func_003645B8__16cPS2DeferManagerPC8t4Matrix = 0x003645B8; //type:func
 func_00364B88__16cPS2DeferManagerRC15tUnknownScissor = 0x00364B88; //type:func
 func_00365E40__17tUnknownTexMemManiiP11tPS2TexSlot = 0x00365E40; //type:func
 func_00365F68__17tUnknownTexMemMan = 0x00365F68; //type:func
