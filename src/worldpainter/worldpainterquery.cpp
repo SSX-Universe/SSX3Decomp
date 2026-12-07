@@ -12,6 +12,132 @@
 #include "worldpainter/worldpainterman.h"
 #include "worldpainter/worldpainterquery.h"
 
+INCLUDE_ASM("worldpainter/worldpainterquery", Type__13tWPInGameData);
+
+INCLUDE_ASM("worldpainter/worldpainterquery", Value__13tWPInGameData);
+
+INCLUDE_ASM("worldpainter/worldpainterquery", MixPreset__13tWPInGameData);
+
+INCLUDE_ASM("worldpainter/worldpainterquery", BankID__13tWPInGameData);
+
+INCLUDE_ASM("worldpainter/worldpainterquery", SpeechID__13tWPInGameData);
+
+INCLUDE_ASM("worldpainter/worldpainterquery", DrawDistance__13tWPInGameData);
+
+INCLUDE_ASM("worldpainter/worldpainterquery", FogDensity__13tWPInGameData);
+
+INCLUDE_ASM("worldpainter/worldpainterquery", FogNear__13tWPInGameData);
+
+INCLUDE_ASM("worldpainter/worldpainterquery", FogFar__13tWPInGameData);
+
+INCLUDE_ASM("worldpainter/worldpainterquery", FogColourR__13tWPInGameData);
+
+INCLUDE_ASM("worldpainter/worldpainterquery", FogColourG__13tWPInGameData);
+
+INCLUDE_ASM("worldpainter/worldpainterquery", FogColourB__13tWPInGameData);
+
+INCLUDE_ASM("worldpainter/worldpainterquery", LightGlowCutoff__13tWPInGameData);
+
+INCLUDE_ASM("worldpainter/worldpainterquery", LightGlowCutoffScale__13tWPInGameData);
+
+INCLUDE_ASM("worldpainter/worldpainterquery", LightGlowCopyIntensity__13tWPInGameData);
+
+INCLUDE_ASM("worldpainter/worldpainterquery", LightGlowSourceIntensity__13tWPInGameData);
+
+INCLUDE_ASM("worldpainter/worldpainterquery", LightGlowFrameIntensity__13tWPInGameData);
+
+INCLUDE_ASM("worldpainter/worldpainterquery", LightGlowBlend2__13tWPInGameData);
+
+INCLUDE_ASM("worldpainter/worldpainterquery", LightGlowBlend3__13tWPInGameData);
+
+INCLUDE_ASM("worldpainter/worldpainterquery", ScreenTintScaleR__13tWPInGameData);
+
+INCLUDE_ASM("worldpainter/worldpainterquery", ScreenTintScaleG__13tWPInGameData);
+
+INCLUDE_ASM("worldpainter/worldpainterquery", ScreenTintScaleB__13tWPInGameData);
+
+INCLUDE_ASM("worldpainter/worldpainterquery", ScreenTintOffsetR__13tWPInGameData);
+
+INCLUDE_ASM("worldpainter/worldpainterquery", ScreenTintOffsetG__13tWPInGameData);
+
+INCLUDE_ASM("worldpainter/worldpainterquery", ScreenTintOffsetB__13tWPInGameData);
+
+INCLUDE_ASM("worldpainter/worldpainterquery", SkyBoxRotation__13tWPInGameData);
+
+INCLUDE_ASM("worldpainter/worldpainterquery", SunPitchOffset__13tWPInGameData);
+
+INCLUDE_ASM("worldpainter/worldpainterquery", SunYawOffset__13tWPInGameData);
+
+INCLUDE_ASM("worldpainter/worldpainterquery", SunColorR__13tWPInGameData);
+
+INCLUDE_ASM("worldpainter/worldpainterquery", SunColorG__13tWPInGameData);
+
+INCLUDE_ASM("worldpainter/worldpainterquery", SunColorB__13tWPInGameData);
+
+INCLUDE_ASM("worldpainter/worldpainterquery", SunIntensity__13tWPInGameData);
+
+INCLUDE_ASM("worldpainter/worldpainterquery", SunType__13tWPInGameData);
+
+INCLUDE_ASM("worldpainter/worldpainterquery", LensIntensity__13tWPInGameData);
+
+INCLUDE_ASM("worldpainter/worldpainterquery", SunRadius__13tWPInGameData);
+
+INCLUDE_ASM("worldpainter/worldpainterquery", SnowSparkleDensity__13tWPInGameData);
+
+INCLUDE_ASM("worldpainter/worldpainterquery", LightIrradianceName__13tWPInGameData);
+
+INCLUDE_ASM("worldpainter/worldpainterquery", ShadowIrradianceName__13tWPInGameData);
+
+INCLUDE_ASM("worldpainter/worldpainterquery", TunnelIrradianceName__13tWPInGameData);
+
+INCLUDE_ASM("worldpainter/worldpainterquery", ObjectIrradianceName__13tWPInGameData);
+
+INCLUDE_ASM("worldpainter/worldpainterquery", AmbientLightIntensityOffset__13tWPInGameData);
+
+INCLUDE_ASM("worldpainter/worldpainterquery", RimLightIntensityOffset__13tWPInGameData);
+
+INCLUDE_ASM("worldpainter/worldpainterquery", SnowIntensity__13tWPInGameData);
+
+INCLUDE_ASM("worldpainter/worldpainterquery", FlakeSize__13tWPInGameData);
+
+INCLUDE_ASM("worldpainter/worldpainterquery", WindIntensity__13tWPInGameData);
+
+INCLUDE_ASM("worldpainter/worldpainterquery", WindRotation__13tWPInGameData);
+
+INCLUDE_ASM("worldpainter/worldpainterquery", PlayerWindIntensity__13tWPInGameData);
+
+INCLUDE_ASM("worldpainter/worldpainterquery", Temperature__13tWPInGameData);
+
+INCLUDE_ASM("worldpainter/worldpainterquery", SnowFlurries__13tWPInGameData);
+
+INCLUDE_ASM("worldpainter/worldpainterquery", SnowGravityMultiplier__13tWPInGameData);
+
+INCLUDE_ASM("worldpainter/worldpainterquery", SnowFluffItensity__13tWPInGameData);
+
+INCLUDE_ASM("worldpainter/worldpainterquery", SnowFluffWindIntensity__13tWPInGameData);
+
+INCLUDE_ASM("worldpainter/worldpainterquery", LightningChance__13tWPInGameData);
+
+INCLUDE_ASM("worldpainter/worldpainterquery", SnowFlakeColourA__13tWPInGameData);
+
+INCLUDE_ASM("worldpainter/worldpainterquery", SnowFlakeColourR__13tWPInGameData);
+
+INCLUDE_ASM("worldpainter/worldpainterquery", SnowFlakeColourG__13tWPInGameData);
+
+INCLUDE_ASM("worldpainter/worldpainterquery", SnowFlakeColourB__13tWPInGameData);
+
+INCLUDE_ASM("worldpainter/worldpainterquery", SnowFluffColourA__13tWPInGameData);
+
+INCLUDE_ASM("worldpainter/worldpainterquery", SnowFluffColourR__13tWPInGameData);
+
+INCLUDE_ASM("worldpainter/worldpainterquery", SnowFluffColourG__13tWPInGameData);
+
+INCLUDE_ASM("worldpainter/worldpainterquery", SnowFluffColourB__13tWPInGameData);
+
+INCLUDE_ASM("worldpainter/worldpainterquery", Level__13tWPInGameData);
+
+INCLUDE_ASM("worldpainter/worldpainterquery", PointRate__13tWPInGameData);
+
 INCLUDE_ASM("worldpainter/worldpainterquery", __26tWPInGameData_MusicTrigger);
 #ifdef SKIP_ASM
 tWPInGameData_MusicTrigger::tWPInGameData_MusicTrigger()
