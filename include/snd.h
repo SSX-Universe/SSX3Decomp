@@ -263,8 +263,10 @@ int SNDSTRM_setgreedylevel(int handle, int value);
 int SNDCTRL_getprogvol(int handle); // the voice's volume
 int func_003B8700(int handle, int value);
 int SNDCTRL_timemult(int handle, int value);
+void SNDPLATFORM_timemult(int channel, int value);
 int SNDfxlevel(int handle, int index, int value);
 int SNDCTRL_lowpass(int handle, int value);
+void SNDPLATFORM_lowpass(int channel, int value);
 int SNDbankinuse(int handle); // 1 while a bank sound is playing
 int SNDSTRM_lowpass(int handle, int value);
 int SNDSTRM_timemult(int handle, int value);
@@ -466,7 +468,7 @@ struct CHANPUB {
     /* 0x67 */ unsigned char curvollfoentry;  // PSP name
     /* 0x68 */ unsigned char curpitchlfoentry;  // PSP name
     /* 0x69 */ signed char status;            // PSP name; 1 while the channel plays
-    /* 0x6A */ char Unknown6A[0x2];
+    /* 0x6A */ unsigned short timemult;         // PSP name; SNDCTRL_timemult
     /* 0x6C */ struct ENVELOPE* paenvelope;   // PSP name
     /* 0x70 */ char Unknown70[0x4];
     /* 0x74 */ signed char* pbendtable;         // PSP name (a SCALINGTABLE* there)

@@ -4024,9 +4024,9 @@ segments:
       - [0x2b96c0, cpp, snd/cmn/sgetpvol]
       - [0x2b9700, c, _UnknownLib/func_003B8700]  # needs to be sorted
       - [0x2b9790, cpp, snd/cmn/spitch]
-      - [0x2b9838, c, snd/cmn/stimemul]
+      - [0x2b9838, cpp, snd/cmn/stimemul]
       - [0x2b98c8, c, snd/cmn/sfxlevel]
-      - [0x2b9978, c, snd/cmn/slowpass]
+      - [0x2b9978, cpp, snd/cmn/slowpass]
       - [0x2b99e0, cpp, snd/cmn/sstop]
       - [0x2b9a38, c, snd/cmn/sstopall]
       - [0x2b9ab8, cpp, snd/cmn/sover]
