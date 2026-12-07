@@ -24,10 +24,10 @@ void tParticleEmitter::init(int numParticles, int numBlur, float endTime, float 
     NumBlur = numBlur;
     TimeStep = endTime / numParticles;
     Force = force / damp / damp;
+    BlurStep = blurStep;
     Damp = damp;
     BlurAlpha = 1.0f / NumBlur;
     UpperUV = zero;
-    BlurStep = blurStep;
     LowerUV = t4Vector(1.0f, 1.0f, 0.0f, 0.0f);
 }
 #endif
@@ -226,6 +226,37 @@ cStaticEmitter::cStaticEmitter()
 #endif
 
 INCLUDE_ASM("render/particle", setupEmitter__16tParticleEmitterRC8t4MatrixPC13tParticleDataR9tBoundBoxf);
+#ifdef SKIP_ASM
+// Sets the emitter up from a particle effect's data, in the space of transform. A seed below 0 picks random seeds;
+// otherwise it becomes SeedX0. An effect with a negative Duration starts at its average life.
+void tParticleEmitter::setupEmitter(const t4Matrix& transform, const tParticleData* data, tBoundBox& box,
+                                    float seed)
+{
+    setSize(data->Size, data->SizeFinal, data->SizeR);
+    setLife(data->Life - data->LifeR * 0.5f, data->Life + data->LifeR * 0.5f);
+    if (seed < 0.0f) {
+        randomize();
+    } else {
+        SeedX0 = seed;
+    }
+    stopMotion();
+    Position = transform * t4Vector(data->OffX, data->OffY, data->OffZ, 1.0f);
+    Xr0 = transform * t4Vector(data->R0X, data->R0Y, data->R0Z, 0.0f);
+    Xr1 = transform * t4Vector(data->R1X, data->R1Y, data->R1Z, 0.0f);
+    Position -= (Xr0 + Xr1) * 1.5f;
+    V0 = transform * t4Vector(data->VelX, data->VelY, data->VelZ, 0.0f) / data->Damp;
+    Vr0 = transform * t4Vector(data->R0VX, data->R0VY, data->R0VZ, 0.0f) / data->Damp;
+    Vr1 = transform * t4Vector(data->R1VX, data->R1VY, data->R1VZ, 0.0f) / data->Damp;
+    Vr2 = transform * t4Vector(data->R2VX, data->R2VY, data->R2VZ, 0.0f) / data->Damp;
+    V0 -= (Vr0 + Vr1 + Vr2) * 1.5f;
+    setColour(128.0f * t4Vector(data->StartColR, data->StartColG, data->StartColB, data->StartColA),
+              128.0f * t4Vector(data->EndColR, data->EndColG, data->EndColB, data->EndColA),
+              128.0f * t4Vector(data->R0R, data->R0G, data->R0B, data->R0A),
+              128.0f * t4Vector(data->R1R, data->R1G, data->R1B, data->R1A), data->Life + data->LifeR * 0.5f);
+    setTime(data->Duration < 0.0f ? data->Life + data->LifeR * 0.5f : 0.0f);
+    calcBoundBox(box);
+}
+#endif
 
 INCLUDE_ASM("render/particle", setupEmitter__14cStaticEmitterRC8t4MatrixPC13tParticleData);
 #ifdef SKIP_ASM

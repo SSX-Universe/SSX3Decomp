@@ -57,7 +57,6 @@ Add new entries at the bottom of the table, and put details in a section below i
 | util/menu | `renderUpArrow__5cMenuRC5tRect` | 96.04% | equivalent | FPU register numbering while building the six vertex positions, and where the graphics manager is reloaded before the draw call |
 | util/menu | `renderDownArrow__5cMenuRC5tRect` | 91.02% | equivalent | As renderUpArrow, plus the order of the coordinate calculations |
 | util/menu | `input__13cTextMenuItem` | 97.74% | equivalent | Only the address of `Text[CursorPos]` before the two shoulder-key loops: retail adds CursorPos to this, then 0x18; ours adds 0x18 to CursorPos first. Tried: a char reference or pointer (several spellings), an index local, an array reference (uses the Text base register instead) |
-| intersect/worldline | `__10cWorldLineRC8t4VectorT1f13tIntPrecision` | 96.73% | equivalent | Only where the returned this is copied into v0: retail does it before the volatile vector divide, ours after, so the two quadword copies before it use v0 instead of v1. Tried (3): a named sum local, an explicit operator/ call |
 | intersect/overlaplist | `gettyped__12cOverlapListRC9tBoundBox` | 99.98% | equivalent | Same code; only the stack slots of four spilled octant addresses differ (retail 0x18-0x24 in one order, ours two pairs swapped). Tried: either order of the two invalidating stores, deletecount after the callback, a local nash pointer |
 | intersect/overlaplist | `getpatchesandinstances__12cOverlapListRC9tBoundBox` | 99.99% | equivalent | Same code; only the stack slots of four spilled octant addresses are rotated (retail 0x28-0x34, ours starts at 0x34) |
 | intersect/overlaplist | `staticObjectIntersect__12cOverlapListR19cWorldIntersectTypeP14tIntersectInfoib` | 96.01% | equivalent | Registers of flags, info and max are rotated (retail s7/s6/s5). Tried: a ternary, flags before count, unsigned flags, flags set inside the loop or in the call |
@@ -161,6 +160,7 @@ fact.** Review these when more evidence turns up (another EA game's source or he
   t3Vector(const t4Vector&) (PSP t3Vector(const t4vect&)), added for the same function.
 - vector.h: `operator/=(t4Vector&, float)` (in-place VU0 vdiv into vf5), added for cGroundMotion::step.
 - vector.h: `operator/=(t4Vector&, float)` is no longer volatile (opus-1, 2026-12-02): retail hoists constant loads above the `v /= ~v` normalise, which volatile asm (a scheduling barrier) prevents. It matched cMatrixChaseAlgorithm::update, cRelativeChaseAlgorithm::update and cManualChaseAlgorithm::update (95.98% before).
+- vector.h: `operator/(const t4Vector&, float)` is no longer volatile; it keeps its "memory" clobber (opus-1, task 5968, 2026-12-07, as for operator/= on 12-02). Retail schedules constant loads, scalar stores and call-argument setup above the VU0 divides, and the volatile barrier stopped that. tParticleEmitter::setMotion and setVelocity(v, r0, r1, r2) now match, init goes from 71.19% to 99.54% and setupEmitter from 92.76% to 97.58%. A full dependents run (1250 units) lost no matches.
 - vector.h: t4Matrix::translate passes its offset row as an input operand, so the asm has no output (partials worker, task 5899, 2026-12-07). cse only folds the operand addresses of an asm that is the source of a SET; with no output the `v` operand keeps the register it was given. cLookAtChaseAlgorithm::calcPose then matches (with a reference to Position taken before setIdentity, whose volatile asm stops combine merging the address back); cScriptManualAlgorithm::getPose, which passes a stack temporary, still matches. A full dependents run (1238 units) lost no matches.
 - vector.h: `t4Matrix::transpose()` (PSP t4mat::transpose; EE MMI lq/pextlw/pextuw/pcpyld/pcpyud/sq in place,
   rows and temporaries as "=&r" 128-bit operands so GCC picks each call site's registers, volatile with a "memory"
@@ -607,6 +607,13 @@ pointer (92.60%), two pointers (87.08%).
 ## main/gamerender: `func_00229F30` and `func_00229F88` (hand-written VU0 asm, left as asm)
 
 - Tasks 9955 (`func_00229F30__FRC8t4MatrixT0`) and 11397 (`func_00229F88__FiRC8t4VectorRC8t4Matrix`): each copies quadwords to VU0 data memory, and a C++ body would be one `asm volatile` block and nothing else, so the originals were hand-written asm (bulletin 398). They stay as INCLUDE_ASM and the tasks are stuck.
+## render/bxps2intc: `func_00362120` and `func_00362230` (hand-written asm, left as asm)
+
+- Tasks 9514 (`func_00362120`) and 12062 (`func_00362230`), 68 instructions each: the save and restore of all 32 FPU
+  registers (64 bits each: `por v0`, then `mfc1`/`sd` or `ld`/`mtc1` per register) that the VIF1 and VU1 interrupt
+  handlers (`func_00362340`, `func_003623A8`) call around their work. Hand-written asm in the original, so they stay
+  INCLUDE_ASM (manager ruling on #4448, bulletin 398); a single `asm volatile` body matched both but was rejected as
+  policy. The tasks are stuck; at the final cleanup these become .s files.
 
 ## render/ps2graphicsman: `func_003826E0__15cPS2GraphicsMan` (MATCH, only with `volatile`)
 
@@ -857,19 +864,17 @@ the pending vector.h constraint changes.
 
 - `setupEmitter__25cBaseClass_DynamicEmitterPC13tParticleDataf` (97.53%): retail converts `fCeil(life * 60.0f)` to
   an int a second time for the store; GCC reuses the first conversion.
-- `setVelocity__16tParticleEmitterRC8t4VectorN31` (94.59%): one `lq` and the reload of Damp are ordered differently
-  after the first division.
-- `setVelocity__16tParticleEmitterRC8t4Vectorf` (90.33%): retail loads Zero's address and the 1.5 factor after the
-  normalise, and stores Vr1 before its stack copy.
-- `setMotion__16tParticleEmitterRC8t4Vectorf` (85.00%): retail reads Damp between the `lq` and `sq` that copy the
-  scaled vector. 2026-12-06: ten more forms: a `step` vector local in four spellings (80.75–84.88%), a float divisor before or after it (69.83–84.88%), two assignments to Xi (90.92%, right size but no stack copy), `/=` (69.50%).
-- `init__16tParticleEmitteriiffRC8t4Vectorf` (71.19%, was 63.29%): same statements in the PSP order (Force from
-  the damp argument, not setForce, which reads Damp before it is stored). Left: retail schedules the 1.0f load, the
-  NumParticles store and the t4Vector::Zero address (in a1) before the two VU0 divides, and the BlurStep store first
-  after them; our volatile, memory-clobbering operator/ acts as a barrier, so those land after it (t0 holds Zero).
-  Tried every order of the scalar stores before and after the divides, UpperUV/LowerUV/BlurStep orders (UpperUV,
-  BlurStep, LowerUV is best), a 1.0f local, a LowerUV local, a force temporary and setForce. Probably needs a
-  non-volatile operator/ (vector.h queue).
+- `setVelocity__16tParticleEmitterRC8t4Vectorf` (92.14%, 90.33% before the non-volatile operator/): retail loads
+  Zero's address and the 1.5 factor after the normalise (ours now hoists them above it), and stores Vr1 before its
+  stack copy.
+- `setupEmitter__16tParticleEmitterRC8t4MatrixPC13tParticleDataR9tBoundBoxf` (97.58%): the PSP statements in order
+  (setSize, setLife, seed or randomize, stopMotion, Position/Xr0/Xr1 from transform, V0/Vr0-Vr2 divided by Damp,
+  setColour with 128 * the colours, setTime, calcBoundBox). Left: the loads of the second and fourth colour vectors
+  are scheduled in a different order. 92.76% with a volatile operator/. Tried `v * 128.0f`, a `scale` local
+  (both 97.58%) and a `life` local for setColour's duration (97.43%).
+- `init__16tParticleEmitteriiffRC8t4Vectorf` (99.54%, 71.19% with the volatile operator/): the PSP statements, with
+  BlurStep stored right after Force. Left: the Damp store and the stack store of LowerUV's first 1.0f are swapped.
+  Tried each position of the BlurStep store (91.19–99.54%) and of the Damp store (91.19–99.54%).
 ## fe/ferider: `__8cFERider` (99.56%)
 
 The cFERider constructor. Same instructions; retail loads the -1 for the texture refs (`li a0,-1`) before taking
@@ -1735,3 +1740,4 @@ in lib/spch, but only when it reaches MATCH. Functions that already match withou
 | fe/festatemainmenu | `onWidgetEvent__16cFEStateMainMenuP8cUIThingUi` | 98.57% | equivalent | Same code. Only the second half of the popup vtable address load is scheduled two instructions later. Tried: the multi-mode member set in or after the constructor, setters, a constructor argument, a stack local, and store orders. |
 | movie/ps2/ps2videodriver | `func_002548D0__25SSX_VD_PS2_SINGLE_BUFFERD` | 97.14% | equivalent | Same calls and stores, one instruction short. Retail keeps the constant 1.0 in f22 (so the column offset and width are f23 and f24), adds `top + height` before advancing the offset, and loads mGraphicsMan for the draw call after the four vertex copies; ours loads it before them. Found: the texture is set after the height and position are computed, through cGraphicsMan::SetTexture. Tried: statement order of height, top, bottom and offset; the position declared outside the loops or built by a constructor; 1.0 in a local; the tile counter in the for or the subscript. |
 | world/chunkresolve | `resolve__16cPS2ChunkResolve17eBxStreamDataTypeG11tResourceIDPc` | 99.01% | equivalent | Same code. Only the float registers that carry the bound box corners and 1.0 into the stack box differ (retail starts at ft3 with 1.0 in ft4, ours at ft4 with 1.0 in ft2), in each of the six boxes. Tried: t4Vector temporaries (80%), member-by-member assignment, the two-corner tBoundBox constructor, the box passed to addnode as a temporary. |
+| render/particle | `setupEmitter__16tParticleEmitterRC8t4MatrixPC13tParticleDataR9tBoundBoxf` | 97.58% | equivalent | The PSP statements in order; only the load order of two colour vectors before setColour differs. See "render/particle: the other tParticleEmitter and cBaseClass_DynamicEmitter partials" |
