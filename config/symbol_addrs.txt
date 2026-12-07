@@ -12113,6 +12113,7 @@ _15cWorldMemoryMan$m_BlockMemType = 0x0044C1E0; // size:0x24
 shapetypetobpp = 0x0044C3D0; // size:0x80
 SHAPE_memalloc = 0x0044C450; // size:0x4
 lasthandle = 0x0044C478; // size:0x4
+freekey = 0x0044C588; // size:0x1
 sync_priority = 0x00450C38; // size:0x4
 exitfunctions = 0x00450C78; // size:0x100
 TIMERhz = 0x00450DC8; // size:0x4
