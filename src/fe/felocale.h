@@ -13,6 +13,7 @@ public:
     cFELocale();
     virtual ~cFELocale();
     virtual void setLanguage(char language);
+    virtual unsigned short* getStringByIndex(unsigned int index);
     // Not in the PSP build; setLanguage calls one or the other, by Unknown58.
     void loadFE();
     void loadOV();
