@@ -19,6 +19,7 @@ public:
     };
 
     virtual ~cUIIcon();
+    virtual char getType();
 
     // Inline in the PSP build too.
     cUIIcon(cUIScreen* screen, cUIThing* parent) : cUIThing(screen, parent)
