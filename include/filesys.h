@@ -254,6 +254,9 @@ void func_003E33B0(void);
 // use (1 for the disc, 2 for the host). Unnamed globals (the PSP keeps the same pair).
 extern int D_00450C48;
 extern int D_00450C44;
+// A host file descriptor FILEDEV_close resets to -1 when it closes that file (unnamed).
+// Declared without a size so it is reached by address, not $gp.
+extern int D_00450C40[];
 // The disc and host path prefixes func_003DDE78 recognises, the current directory it keeps, its "/" and the
 // memory FILESYS_restore frees. Declared without sizes so they are reached by address, not $gp.
 extern const char* D_00450C08[];
