@@ -10,6 +10,8 @@ class cWorldRider : public cWorldIntersectType {
 public:
     cWorldRider(cRiderSphereTree* tree, bool isLow);
     ~cWorldRider();
+    // Goes back to the rider tree the shape was built from (PSP name).
+    void UnTransform();
 
     /* 0x60 */ cRiderSphereTree* st;
     /* 0x64 */ cRiderSphereTree* origSt;
