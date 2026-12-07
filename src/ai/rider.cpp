@@ -1737,6 +1737,13 @@ INCLUDE_ASM("ai/rider", func_00122680);
 
 INCLUDE_ASM("ai/rider", RenderShadow__6cRider);
 #ifdef SKIP_ASM
+// One skeleton matrix of a model, by reference. No PSP counterpart (the PSP calls getSkelMatrices() and indexes
+// it); a reference-returning inline is needed for the matrix address retail forms (buffer first) in RenderShadow.
+static inline const t4Matrix& SkelMatrix(const cAnimModel* model, int index)
+{
+    return model->SkelMatrices[index];
+}
+
 // Once a frame (UnknownAA4), projects the rider into the shadow's lock texture from between the feet, then adds
 // the shadow to the world.
 void cRider::RenderShadow()
@@ -1745,8 +1752,8 @@ void cRider::RenderShadow()
         UnknownAA4 = 1;
         cGraphicsMan::TheGraphicsMan->PushDrawState();
         t3Vector pos(
-            (AnimModel->SkelMatrices[LeftLeg.FootSkelIndex].getOffset() +
-             AnimModel->SkelMatrices[RightLeg.FootSkelIndex].getOffset()) *
+            (SkelMatrix(AnimModel, LeftLeg.FootSkelIndex).getOffset() +
+             SkelMatrix(AnimModel, RightLeg.FootSkelIndex).getOffset()) *
             0.5f);
         static t3Vector sLightDir(0.0f, 0.0f, -1.0f);
         t3Vector up(getUp());
