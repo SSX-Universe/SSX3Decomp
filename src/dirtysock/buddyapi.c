@@ -96,7 +96,7 @@ void* HasherFlush(void* hasher);
 void* HashStrFind(void* hasher, const char* name);
 void HasherDestroy(void* hasher);
 void HashStrAdd(void* hasher, const char* name, void* value);
-void HashStrDel(void* hasher, const char* name);
+void* HashStrDel(void* hasher, const char* name);
 
 void* func_002591E8(int size); // DirtySock's alloc
 void func_00259210(void* ptr); // DirtySock's free
@@ -870,3 +870,244 @@ void BuddyApiRecv(Func003F17C8Obj* obj, int value4B0, int value4AC) {
 #endif
 
 INCLUDE_ASM("dirtysock/buddyapi", BuddyApiUpdate);
+#ifdef SKIP_ASM
+void BuddyApiUpdate(BuddyApiRefT* ref)
+{
+    unsigned int now = func_003F5D88(ref->aries);
+    char name[0x20];
+    BuddyMsgT msg;
+    char* data;
+    int i;
+    int id;
+    void* entry;
+    BuddyRosterT* player;
+
+    ProtoAriesUpdate(ref->aries);
+    memset(&msg, 0, sizeof(msg));
+
+    if (ref->connCallback != 0 && ref->host != 0) {
+        i = ref->host->Done(ref->host);
+        if (i != 0) {
+            if (i > 0) {
+                ProtoAriesListen(ref->aries, ref->host->addr, ref->port);
+                _BuddyApiPrintfCode(ref, "connecting to %08x:%d\n", ref->host->addr, ref->port);
+                _BuddyApiTransact(ref, 'AUTH', ref->connRecord);
+            }
+            if (i < 0) {
+                func_003F0610(ref, 2);
+                ref->connCallback = 0;
+            }
+            ref->host->Free(ref->host);
+            ref->host = 0;
+        }
+    }
+
+    if (ref->connExpires != 0 && ref->connExpires < now) {
+        func_003F0610(ref, 3);
+        ref->connCallback = 0;
+    }
+
+    if (ref->state == 5) {
+        if (ref->presDirty != 0 && now >= ref->presDirty) {
+            func_003F0568(ref);
+        }
+    }
+
+    if (ref->state == 5) {
+        for (i = 0; i < 3; i++) {
+            if (ref->slots[i].callback != 0 && ref->slots[i].expires != 0 && ref->slots[i].expires < now) {
+                ProtoAriesUnlisten(ref->aries);
+                func_003F0610(ref, 6);
+                break;
+            }
+        }
+    }
+
+    if (ref->state == 6 || ref->state == 3) {
+        for (i = 0; i < 3; i++) {
+            if (ref->slots[i].callback != 0) {
+                msg.type = ref->slots[i].tag;
+                msg.code = -4;
+                ref->slots[i].callback(ref, &msg, ref->slots[i].userData);
+                ref->slots[i].callback = 0;
+            }
+        }
+    }
+
+    while (ProtoAriesPeek(ref->aries, &msg.kind, &msg.code, &data) >= 0) {
+        int rosterEnd = 0;
+
+        msg.data = data;
+        if (ref->print != 0) {
+            _BuddyApiDebug(ref, "recv: ", &msg);
+        }
+        if (msg.kind == -1 && msg.code == -1) {
+            func_003F0610(ref, 5);
+        }
+        if (msg.kind == -1 && msg.code == 0xFEFEFEFE) {
+            func_003F0610(ref, 6);
+        }
+        if (msg.kind == 'PING') {
+            ProtoAriesSend(ref->aries, 'PING', msg.code, msg.data, -1);
+        }
+        if (msg.kind == 'AUTH') {
+            msg.type = 'auth';
+            ref->connCallback(ref, &msg, ref->connData);
+            ref->connExpires = 0;
+            if (msg.code != 0) {
+                BuddyApiDisconnect(ref);
+            }
+        }
+        if (msg.kind == 'RECV') {
+            if (ref->recvCallback != 0) {
+                func_003F0198(ref, &msg);
+            }
+        }
+        if (msg.kind == 'SEND') {
+            if (ref->slots[2].callback != 0) {
+                msg.type = 'send';
+                ref->slots[2].callback(ref, &msg, ref->slots[2].userData);
+                ref->slots[2].callback = 0;
+            }
+        }
+        if (msg.kind == 'ADMN') {
+            if (ref->recvCallback != 0) {
+                msg.type = 'admn';
+                ref->recvCallback(ref, &msg, ref->recvData);
+            }
+        }
+        if (msg.kind == 'RGET') {
+            if (TagFieldGetNumber(TagFieldFind(msg.data, "ID"), 0) == 2) {
+                ref->unk4BC = TagFieldGetNumber(TagFieldFind(msg.data, "SIZE"), 0);
+                rosterEnd = ref->unk4BC == 0;
+            }
+        }
+        if (msg.kind == 'ROST') {
+            if (ref->roster != 0) {
+                int list = 4;
+
+                id = TagFieldGetNumber(TagFieldFind(msg.data, "ID"), 0);
+                if (id != 1) {
+                    list = 0;
+                }
+                if (id == 2) {
+                    list = 0x200;
+                }
+                if (list == 0x200) {
+                    ref->unk4BC--;
+                    if (ref->unk4BC == 0) {
+                        rosterEnd = 1;
+                    }
+                }
+                TagFieldGetString(TagFieldFind(msg.data, "USER"), name, sizeof(name), "");
+                func_003F0150(name);
+                if (ref->unk018 != 0 || strchr(name, '.') == 0) {
+                    entry = HashStrFind(ref->hasher, name);
+                    if (entry == 0) {
+                        if (strlen(name) < sizeof(name)) {
+                            player = func_002591E8(sizeof(BuddyRosterT));
+                            memset(player, 0, sizeof(BuddyRosterT));
+                            strcpy(player->name, name);
+                            entry = DispListAdd(ref->roster, player);
+                            HashStrAdd(ref->hasher, player->name, entry);
+                        }
+                    }
+                    if (entry != 0) {
+                        player = DispListGet(ref->roster, entry);
+                        if (player != 0) {
+                            TagFieldGetString(TagFieldFind(msg.data, "GROUP"), player->group, sizeof(player->group), "");
+                            if (list != 0) {
+                                player->flags = (player->flags | list) & ~0x100000;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        if (msg.kind == 'PGET') {
+            if (ref->roster != 0) {
+                TagFieldGetString(TagFieldFind(msg.data, "USER"), name, sizeof(name), "");
+                func_003F0150(name);
+                entry = HashStrFind(ref->hasher, name);
+                if (entry != 0) {
+                    BuddyRosterT old;
+
+                    player = DispListGet(ref->roster, entry);
+                    old = *player;
+                    func_003F02D0(ref, &msg, player);
+                    if (memcmp(&old, player, sizeof(BuddyRosterT)) != 0) {
+                        DispListDirty(ref->roster, 1);
+                        _BuddyApiPrintfCode(ref, "PRES: buddy=%s, show=%d, prod=%s, pres=%s, lang=%s\n", player->name,
+                                            player->show, player->title, player->status, player->language);
+                    }
+                }
+            }
+        }
+        if (msg.kind == 'RADD') {
+            if (ref->roster != 0) {
+                msg.type = 'addu';
+                id = TagFieldGetNumber(TagFieldFind(msg.data, "ID"), 0);
+                for (i = 0; (player = DispListIndex(ref->roster, i)) != 0; i++) {
+                    if ((player->flags & 0x10000) && player->requestId == id) {
+                        if (msg.code != 0) {
+                            if (ref->slots[0].callback != 0) {
+                                msg.code = -2;
+                                msg.data = (const void*)player;
+                                ref->slots[0].callback(ref, &msg, ref->slots[0].userData);
+                            }
+                            DispListDel(ref->roster, HashStrDel(ref->hasher, player->name));
+                            func_00259210(player);
+                        } else {
+                            TagFieldGetString(TagFieldFind(msg.data, "FUSR"), name, sizeof(name), "");
+                            func_003F0150(name);
+                            if (name[0] != 0 && strlen(name) < sizeof(name)) {
+                                entry = HashStrDel(ref->hasher, player->name);
+                                TagFieldDupl(player->name, sizeof(player->name), name);
+                                HashStrAdd(ref->hasher, player->name, entry);
+                            }
+                            if (ref->slots[0].callback != 0) {
+                                msg.code = 0;
+                                msg.data = (const void*)player;
+                                ref->slots[0].callback(ref, &msg, ref->slots[0].userData);
+                            }
+                            player->requestId = 0;
+                            player->flags ^= 0x10000;
+                        }
+                        break;
+                    }
+                }
+                DispListDirty(ref->roster, 1);
+            }
+        }
+        if (msg.kind == 'RDEL') {
+            if (ref->slots[1].callback != 0) {
+                if (TagFieldGetNumber(TagFieldFind(msg.data, "ID"), 0) == ref->slots[1].id) {
+                    msg.type = 'delu';
+                    ref->slots[1].callback(ref, &msg, ref->slots[1].userData);
+                    ref->slots[1].callback = 0;
+                }
+            }
+        }
+        if (rosterEnd != 0) {
+            if (ref->rosterCallback != 0) {
+                msg.type = 'endr';
+                msg.kind = 0;
+                msg.code = 0;
+                msg.data = 0;
+                ref->rosterCallback(ref, &msg, ref->rosterData);
+            }
+        }
+        ProtoAriesRecv(ref->aries, 0, 0, 0, 0);
+    }
+
+    if (ref->rosterCallback != 0) {
+        if (DispListOrder(ref->roster) > 0) {
+            msg.type = 'rost';
+            msg.kind = 0;
+            msg.code = 0;
+            msg.data = ref->roster;
+            ref->rosterCallback(ref, &msg, ref->rosterData);
+        }
+    }
+}
+#endif
