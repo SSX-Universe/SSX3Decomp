@@ -1500,7 +1500,6 @@ void LobbyMan::onchallengeresponse(LobbyApiMsgT* msg)
 
 INCLUDE_ASM("online/lobbyman", func_0025EE20__8LobbyManPPvi);
 #ifdef SKIP_ASM
-// 89.5%: same behaviour, see docs/problematic_functions.md.
 // Asks for a quick match ('quik') of the "DeathRace" kind with the five picked options; only in state 1.
 void LobbyMan::func_0025EE20(void** options, int controller)
 {
@@ -1510,7 +1509,8 @@ void LobbyMan::func_0025EE20(void** options, int controller)
     if (state == 0) {
         return;
     }
-    if (state == 1) {
+    bool idle = state == 1;
+    if (idle) {
         UnknownA4 = controller;
         request[0] = 0;
         TagFieldSetString(request, sizeof(request), "KIND", "DeathRace");

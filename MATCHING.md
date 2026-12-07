@@ -11,12 +11,12 @@ Snapshot as of 2026-12-08.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 11,306 | 74.84% |
-| Partial | 382 | 2.53% |
+| Matching | 11,308 | 74.86% |
+| Partial | 380 | 2.52% |
 | Not started | 3,418 | 22.63% |
 | **Total** | **15,106** | |
 
-Code matched: 2,090,120 of 3,333,344 bytes (62.70%).
+Code matched: 2,090,328 of 3,333,344 bytes (62.71%).
 
 ## Per-file summary
 
@@ -25,7 +25,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | File | Matching | Partial | Not started | Total |
 |---|---|---|---|---|
 | `worldpainter/worldpainterquery` | 238 | 0 | 0 | 238 |
-| `online/lobbyman` | 171 | 6 | 9 | 186 |
+| `online/lobbyman` | 172 | 5 | 9 | 186 |
 | `util/menu` | 168 | 5 | 0 | 173 |
 | `scripter/ssxscriptengine` | 170 | 2 | 0 | 172 |
 | `fe/festatenetcreate` | 130 | 4 | 1 | 135 |
@@ -137,7 +137,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `movie/ps2/ps2videodriver` | 23 | 2 | 0 | 25 |
 | `object/particlenode` | 25 | 0 | 0 | 25 |
 | `animation/animmodel` | 22 | 2 | 3 | 27 |
-| `animation/gameanimmap` | 22 | 2 | 0 | 24 |
+| `animation/gameanimmap` | 23 | 1 | 0 | 24 |
 | `intersect/tree` | 24 | 0 | 0 | 24 |
 | `world/chunkresolve` | 22 | 2 | 1 | 25 |
 | `be/beintscore` | 23 | 0 | 0 | 23 |
@@ -27293,7 +27293,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `animation/gameanimmap`
 
-22 matching, 2 partial, 0 not started (24 total)
+23 matching, 1 partial, 0 not started (24 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -27317,7 +27317,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `func_003150B8(char*, ...)` | Matching | 93.75% | 64 |
 | `tUnknownAnimFlags::func_003159B8(int)` | Matching | 91.67% | 48 |
 | `cRiderAnimBase::setOrientationOffset(tPose const &)` | Matching | 83.33% | 24 |
-| `cGameAnimMap::cGameAnimMap(void)` | Partial | 49.83% | 24 |
+| `cGameAnimMap::cGameAnimMap(void)` | Matching | 83.17% | 24 |
 | `cRiderAnimBase::setIsFlipped(bool)` | Matching | 0.00% | 8 |
 | `cRiderAnimBase::setHeadingOffset(float)` | Matching | 0.00% | 160 |
 | `cRiderAnimBase::clearGraftingMask` | Matching | 0.00% | 16 |
@@ -33921,7 +33921,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `online/lobbyman`
 
-171 matching, 6 partial, 9 not started (186 total)
+172 matching, 5 partial, 9 not started (186 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -34054,6 +34054,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `LobbyMan::onranklistupdate(LobbyApiMsgT *)` | Matching | 97.05% | 176 |
 | `BuddyMan::onBuddyAdd(BuddyApiMsgT *)` | Matching | 97.02% | 176 |
 | `BuddyMan::onBuddyDelete(BuddyApiMsgT *)` | Matching | 97.02% | 176 |
+| `LobbyMan::func_0025EE20(void **, int)` | Matching | 96.96% | 184 |
 | `func_00259310(char const *, char *, int, char const *)` | Matching | 96.88% | 128 |
 | `LobbyMan::func_0025D860(char const *, char const *)` | Matching | 96.84% | 152 |
 | `LobbyMan::func_0025DF00(char const *)` | Matching | 96.84% | 152 |
@@ -34089,7 +34090,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `BuddyMan::func_00262400(int)` | Matching | 92.86% | 56 |
 | `LobbyMan::func_0025F150(int)` | Matching | 91.67% | 48 |
 | `LobbyMan::func_0025CD28(int)` | Matching | 90.00% | 40 |
-| `LobbyMan::func_0025EE20(void **, int)` | Partial | 89.46% | 184 |
 | `LobbyMan::func_0025FC48` | Matching | 89.00% | 40 |
 | `LobbyMan::onincomingmsg(LobbyApiMsgT *)` | Matching | 87.50% | 32 |
 | `BuddyMan::func_00261460` | Partial | 86.67% | 48 |
