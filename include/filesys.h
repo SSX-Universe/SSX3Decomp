@@ -247,6 +247,8 @@ void func_003DDF80(char* dest);
 void func_003E44B0(void);
 // PSP build starts FILEDEV_readexec.
 void func_003E33B0(void);
+// Reads from a disc file: what FILEDEV_readreq calls for device 1 (unnamed).
+int func_003E4648(int fd, void* data, int offset, int size);
 
 #ifdef __cplusplus
 }
@@ -256,6 +258,15 @@ void func_003E33B0(void);
 // use (1 for the disc, 2 for the host). Unnamed globals (the PSP keeps the same pair).
 extern int D_00450C48;
 extern int D_00450C44;
+// The host read FILEDEV_readreq queues for the sync task func_003E33B0 (unnamed).
+typedef struct tUnknownFileDevReadReq {
+    /* 0x00 */ int Unknown00; // 1 while a read is pending
+    /* 0x04 */ int fd;
+    /* 0x08 */ void* data;
+    /* 0x0C */ int offset;
+    /* 0x10 */ int size;
+} tUnknownFileDevReadReq;
+extern volatile tUnknownFileDevReadReq D_00519C20;
 // A host file descriptor FILEDEV_close resets to -1 when it closes that file (unnamed).
 // Declared without a size so it is reached by address, not $gp.
 extern int D_00450C40[];
@@ -285,7 +296,7 @@ int FILEDEV_getsize(int fd);
 int FILEDEV_close(int fd);
 // Queue a read or write of size bytes at offset. PSP: FILEDEV_readreq(int, void*, int, int, bool) and
 // FILEDEV_write(int, void*, int, int).
-void FILEDEV_readreq(int fd, void* data, int offset, int size);
+int FILEDEV_readreq(int fd, void* data, int offset, int size); // 1 if queued
 int FILEDEV_write(int fd, void* data, int offset, int size); // returns 0
 
 // C++ linkage, as in the PSP map (BIG_debuginfo__FPCvPiPUi).
