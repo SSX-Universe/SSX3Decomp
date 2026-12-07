@@ -50,6 +50,7 @@ public:
     void func_00229820(tResourceID id, int mesh, int context); // gives a mesh context the crowd material
     void func_00229910(int slot, tResourceID id);          // puts an instance in a slot
     void func_00229B90(int slot);                          // frees a slot
+    void func_00229BA8();                                  // draws the crowd (cGame::render)
     void func_00229E20(cReplayFramePtr* data);             // saves to a replay frame
     void func_00229E58(cReplayFramePtr* data);             // restores from a replay frame
 

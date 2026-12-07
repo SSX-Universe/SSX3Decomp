@@ -229,7 +229,7 @@ void cCrowdMan2d::func_00229B90(int slot)
 }
 #endif
 
-INCLUDE_ASM("main/crowdman2d", func_00229BA8);
+INCLUDE_ASM("main/crowdman2d", func_00229BA8__11cCrowdMan2d);
 
 INCLUDE_ASM("main/crowdman2d", func_00229E20__11cCrowdMan2dP15cReplayFramePtr);
 #ifdef SKIP_ASM
