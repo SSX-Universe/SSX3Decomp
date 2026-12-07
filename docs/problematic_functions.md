@@ -1673,3 +1673,4 @@ of the two tests: all give either `sltu`/`sltiu` (93.3%) or one shared 1 with `m
   cBERewardInterface::getThis also stores (`_vt$18cBERewardInterface`). `new cBERewardInterface` gives the right
   vtable and the wrong size (0x18); `new cBEBoltInterface` the right size and its own vtable.
 - **Tried (2):** both classes. Needs the two classes' real relationship before it can be written.
+| lib/spch/spchpick | `iSPCH_SentenceGetChoices` | 93.30% | equivalent | Same logic and calls, 12 bytes short. Retail hoists the phrase-offset pointer (r + 8) before the inner loop and spills it (ours indexes r + 8 each time; a hdr local makes it 4-16 bytes long), uses other registers in the word-check loop, and keeps the ChooseSamples failure store separate from the shared fail block. Tried: mode-check forms (if chain, switch, ternary), unsigned switch value, goto placement, -1 compare forms, GetPhraseBank inlined (93.30%), hdr locals, tail forms. |
