@@ -47,6 +47,16 @@ typedef struct LobbyNameRecordT {
     /* 0x8 */ char name[0x130];
 } LobbyNameRecordT;
 
+// A room in list 0. Only what decompiled code uses is declared.
+typedef struct LobbyRoomT {
+    /* 0x00 */ int unk0[2];
+    /* 0x08 */ int flags;
+    /* 0x0C */ int limit;
+    /* 0x10 */ int count;
+    /* 0x14 */ int unk14[2];
+    /* 0x1C */ char name[0x20];
+} LobbyRoomT;
+
 // The lobby API's state. Only what decompiled code uses is declared.
 struct LobbyApiRefT {
     /* 0x000 */ ProtoAriesRefT* aries;
@@ -56,7 +66,7 @@ struct LobbyApiRefT {
     /* 0x010 */ int expires;
     /* 0x014 */ int startTime;
     /* 0x018 */ unsigned int pingTime;
-    /* 0x01C */ int pingValue;
+    /* 0x01C */ unsigned int pingValue;
     /* 0x020 */ int pingFails;
     /* 0x024 */ char sessionKey[0x10];
     /* 0x034 */ char config[0x100];
@@ -118,7 +128,7 @@ void* func_002591E8(int size); // DirtySock's alloc
 void func_00259210(void* ptr); // DirtySock's free
 void func_003E94F0();          // the callback for the server ping
 void _LobbyApiPrintfCode(LobbyApiRefT* ref, const char* format, ...);
-void func_003E7F58();          // resets the server ping
+void _LobbyApiResetServerIcmpPingState(); // resets the server ping
 int _LobbyApiDequeueRequestCallback(LobbyApiRefT* ref, void* request, int tag);
 void LobbyApiDisconnect(LobbyApiRefT* ref);
 int LobbyApiPing(LobbyApiRefT* ref, const char* name, unsigned int address, int timeout, void (*callback)(),
@@ -239,10 +249,10 @@ void _LobbyApiPopul(LobbyApiRefT* ref, int key, int count)
 }
 #endif
 
-INCLUDE_ASM("dirtysock/lobbyapi", func_003E7BA0);
+INCLUDE_ASM("dirtysock/lobbyapi", _LobbyApiUpdateDispLists);
 #ifdef SKIP_ASM
 // Tells each list's callback when the list has changed.
-void func_003E7BA0(LobbyApiRefT* ref)
+void _LobbyApiUpdateDispLists(LobbyApiRefT* ref)
 {
     int i;
 
@@ -266,19 +276,13 @@ void func_003E7BA0(LobbyApiRefT* ref)
 
 INCLUDE_ASM("dirtysock/lobbyapi", func_003E7C40);
 
-INCLUDE_ASM("dirtysock/lobbyapi", func_003E7F58);
+INCLUDE_ASM("dirtysock/lobbyapi", _LobbyApiResetServerIcmpPingState);
 #ifdef SKIP_ASM
-typedef struct Func003E7F58Obj {
-    /* 0x00 */ char unk00[0x18];
-    /* 0x18 */ int unk18;
-    /* 0x1C */ unsigned int unk1C;
-    /* 0x20 */ int unk20;
-} Func003E7F58Obj;
-
-void func_003E7F58(Func003E7F58Obj* obj) {
-    obj->unk18 = 0;
-    obj->unk1C = 0xFFFFFFFF;
-    obj->unk20 = 0;
+void _LobbyApiResetServerIcmpPingState(LobbyApiRefT* ref)
+{
+    ref->pingTime = 0;
+    ref->pingValue = 0xFFFFFFFF;
+    ref->pingFails = 0;
 }
 #endif
 
@@ -289,7 +293,7 @@ void func_003E7F70(LobbyApiRefT* ref, int error, int flags)
 {
     ref->status = 'term';
     ref->flags |= flags;
-    func_003E7F58(ref);
+    _LobbyApiResetServerIcmpPingState(ref);
     if (ref->connCallback != 0) {
         LobbyApiMsgT msg;
 
@@ -350,7 +354,7 @@ void LobbyApiDisconnect(LobbyApiRefT* ref)
         ref->queue = request->next;
         func_00259210(request);
     }
-    func_003E7F58(ref);
+    _LobbyApiResetServerIcmpPingState(ref);
     ref->unk540 = 0;
     ref->nextId = 0;
 }
@@ -401,7 +405,7 @@ int LobbyApiConnect(LobbyApiRefT* ref, unsigned int address, int port, void* cal
     ref->unk3B0 = port;
     _LobbyApiClearQueue(ref);
     ref->unk50C = 0;
-    func_003E7F58(ref);
+    _LobbyApiResetServerIcmpPingState(ref);
     if (_LobbyApiEnqueueRequestCallback(ref, 'skey', callback, userData) == 0) {
         return -1;
     }
@@ -548,10 +552,10 @@ int LobbyApiListFindByName(LobbyApiRefT* ref, unsigned int kind, const char* nam
 }
 #endif
 
-INCLUDE_ASM("dirtysock/lobbyapi", func_003E8A70);
+INCLUDE_ASM("dirtysock/lobbyapi", LobbyApiInfoPtr);
 #ifdef SKIP_ASM
 // The lobby's text for a four-letter tag.
-const char* func_003E8A70(LobbyApiRefT* ref, int tag)
+const char* LobbyApiInfoPtr(LobbyApiRefT* ref, int tag)
 {
     if (tag == 'user' || tag == 'acct') {
         return ref->user;
@@ -740,6 +744,44 @@ INCLUDE_ASM("dirtysock/lobbyapi", LobbyApiDebug);
 INCLUDE_ASM("dirtysock/lobbyapi", func_003E9160);
 
 INCLUDE_ASM("dirtysock/lobbyapi", LobbyApiRoomDefault);
+#ifdef SKIP_ASM
+int LobbyApiRoomDefault(LobbyApiRefT* ref, int maxPercent, int mask, int flags, const char* prefix, int fallback)
+{
+    int result = fallback;
+    int emptiest = fallback;
+    int best = -1;
+    int least = 999;
+    int i;
+
+    if (prefix == 0) {
+        prefix = "";
+    }
+    if (ref->lists[0].hasher != 0) {
+        DispListDirty(ref->lists[0].list, DispListOrder(ref->lists[0].list));
+        for (i = 0; i < DispListShown(ref->lists[0].list); i++) {
+            LobbyRoomT* room = DispListIndex(ref->lists[0].list, i);
+
+            if ((room->flags & mask) == flags && strncmp(room->name, prefix, strlen(prefix)) == 0) {
+                int percent = room->count * 100 / room->limit;
+
+                if (percent < maxPercent && percent > best) {
+                    result = i;
+                    best = percent;
+                }
+                if (percent < least) {
+                    least = percent;
+                    emptiest = i;
+                }
+            }
+        }
+        if (best >= 0) {
+            return result;
+        }
+        result = emptiest;
+    }
+    return result;
+}
+#endif
 
 INCLUDE_ASM("dirtysock/lobbyapi", func_003E94F0);
 #ifdef SKIP_ASM

@@ -393,10 +393,10 @@ INCLUDE_ASM("online/lobbyman", func_0025A650__8LobbyMan);
 void LobbyMan::func_0025A650()
 {
     if (Unknown0C && UnknownF4 == 0) {
-        if (func_003E8A70(LobbyApi, 'pers') && *func_003E8A70(LobbyApi, 'pers')) {
+        if (LobbyApiInfoPtr(LobbyApi, 'pers') && *LobbyApiInfoPtr(LobbyApi, 'pers')) {
             UnknownF4 = NetGameUtilCreate();
             if (UnknownF4) {
-                func_003E7120(UnknownF4, "SSX-PS2-2004", func_003E8A70(LobbyApi, 'pers'));
+                func_003E7120(UnknownF4, "SSX-PS2-2004", LobbyApiInfoPtr(LobbyApi, 'pers'));
             }
         }
     }
@@ -1493,7 +1493,7 @@ int LobbyMan::func_0025F430()
     if (Unknown00 == 0) {
         return 0;
     }
-    const char* room = func_003E8A70(LobbyApi, 'room');
+    const char* room = LobbyApiInfoPtr(LobbyApi, 'room');
     return room && *room;
 }
 #endif
