@@ -322,7 +322,7 @@ struct tUnknown00519AB0 {
     /* 0x04 */ int Unknown04;   // open-file slots (FILESYS_initadr's handles)
     /* 0x08 */ int Unknown08;   // set to 0xFF at init
     /* 0x0C */ int Unknown0C;
-    /* 0x10 */ volatile int Unknown10;
+    /* 0x10 */ volatile int Unknown10; // volatile: iFILESYS_CommandCompleteCallback updates it while the caller polls
     /* 0x14 */ MUTEX Unknown14; // the file system lock
     /* 0x24 */ FILEOPERATION_def* Unknown24; // the operation being run
     /* 0x28 */ FILEOPERATION_def* Unknown28; // Unknown00 operations, then Unknown04 handles
