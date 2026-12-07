@@ -22,6 +22,7 @@ public:
     };
 
     virtual ~cUIPair();
+    virtual char getType();
     virtual void* traverseFlat(cListOperator* op);
     virtual void* traverseRecurse(cListOperator* op);
     virtual void setActive(bool active);
