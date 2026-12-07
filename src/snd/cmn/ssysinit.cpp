@@ -68,7 +68,7 @@ int SNDSYSI_init(void* heap, int size, int flags)
     D_0050A8E8.audiotick = 0;
     D_0050A8E8.numuserdataclients = 0;
     D_0050A8E8.numserverclients100hz = 0;
-    D_0050A8E8.Unknown178 = 0;
+    D_0050A8E8.numserverclients = 0;
     result = SNDPLATFORM_init();
     if (result < 0) {
         SNDPLATFORM_restore();
