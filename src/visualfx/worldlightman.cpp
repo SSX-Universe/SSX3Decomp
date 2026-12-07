@@ -123,25 +123,14 @@ tOverlapListNode* cWorldLightMan::func_002F5A70(int tick)
 {
     tOverlapListNode* result = 0;
     int oldestTick = tick + 1;
-    unsigned int i = 0;
-    tOverlapListNode* node = &OverlapNodeList[0];
-    if (~node->RID.m_ID == 0) {
-        result = node;
-    } else {
-        for (;;) {
-            if (node->iTick < oldestTick) {
-                oldestTick = node->iTick;
-                result = &OverlapNodeList[i];
-            }
-            i++;
-            node++;
-            if (i >= 8) {
-                break;
-            }
-            if (node->RID.m_ID == 0xFFFFFFFF) {
-                result = &OverlapNodeList[i];
-                break;
-            }
+    for (unsigned int i = 0; i < 8; i++) {
+        if (OverlapNodeList[i].RID == tResourceID::Invalid()) {
+            result = &OverlapNodeList[i];
+            break;
+        }
+        if (OverlapNodeList[i].iTick < oldestTick) {
+            oldestTick = OverlapNodeList[i].iTick;
+            result = &OverlapNodeList[i];
         }
     }
     return result;
