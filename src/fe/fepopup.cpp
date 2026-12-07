@@ -21,23 +21,35 @@
 #include "ustr.h"
 
 // "Start", in retail small data (shared, so not a literal here).
-extern const char D_004A1C48[];
-// '\\': two in a row are a line break in popup text.
-extern char D_004A1C38;
+extern char D_004A1C48[];
 // "...", in retail small data (shared, so not a literal here).
 extern const char D_004A1BD0[];
 // UI object names in retail small data.
-extern const char D_004A1C60[]; // "whitefg"
-extern const char D_004A1C68[]; // "redbg"
-extern const char D_004A1C70[]; // "Shadow"
-extern const char D_004A1C78[]; // "buttons"
-extern const char D_004A1C50[];
-extern const char D_004A1C58[];
+extern char D_004A1C60[]; // "whitefg"
+extern char D_004A1C68[]; // "redbg"
+extern char D_004A1C70[]; // "Shadow"
+extern char D_004A1C78[]; // "buttons"
+extern char D_004A1C50[];
+extern char D_004A1C58[];
 extern const char D_004A15E0[];
 // Front-end colours set up by the static initialiser around 0x001DBC98.
 extern tARGB gPopupWhite;
 extern tARGB gPopupBlack;
 extern tARGB D_004C67A8;
+
+// '\\': two in a row are a line break in popup text.
+char D_004A1C38 = '\\';
+#ifndef SKIP_ASM
+// This unit's .sdata string literals, for its functions linked from asm.
+char D_004A1C40[] = "popup";
+char D_004A1C48[] = "Start";
+char D_004A1C50[] = "ngca";
+char D_004A1C58[] = "xba";
+char D_004A1C60[] = "whitefg";
+char D_004A1C68[] = "redbg";
+char D_004A1C70[] = "Shadow";
+char D_004A1C78[] = "buttons";
+#endif
 
 INCLUDE_ASM("fe/fepopup", setPopupOptionNames__10cPopupInfoiPCc);
 #ifdef SKIP_ASM

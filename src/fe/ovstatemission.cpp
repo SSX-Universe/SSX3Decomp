@@ -13,6 +13,12 @@
 #include "sound/audiointerface.h"
 #include "sound/ssxaudio.h"
 
+#ifndef SKIP_ASM
+// This unit's .sdata string literals, for its functions linked from asm.
+char D_004A23F0[] = "ObjText";
+char D_004A23F8[] = "info";
+#endif
+
 INCLUDE_ASM("fe/ovstatemission", onCreateScreen__27cOVState_BIGCHALLENGE_START);
 #ifdef SKIP_ASM
 void cOVState_BIGCHALLENGE_START::onCreateScreen()

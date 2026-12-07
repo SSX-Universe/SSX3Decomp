@@ -20,6 +20,13 @@
 #include "util/bxustr.h"
 #include "string.h"
 
+int cFEStateProfileLoad::mScreenAction = 0;
+#ifndef SKIP_ASM
+// This unit's .sdata string literals, for its functions linked from asm.
+char D_004A15F0[] = "date%d";
+char D_004A15F8[] = "time%d";
+#endif
+
 INCLUDE_ASM("fe/festateprofile", __19cFEStateProfileLoadP9cUIEngineiUc);
 #ifdef SKIP_ASM
 cFEStateProfileLoad::cFEStateProfileLoad(cUIEngine* engine, int screenAction, unsigned char ctrlBits)

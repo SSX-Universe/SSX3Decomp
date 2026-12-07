@@ -48,6 +48,15 @@ INCLUDE_RODATA("fe/festatenetcreate", D_004644F0);
 
 INCLUDE_RODATA("fe/festatenetcreate", D_00464508);
 
+#ifndef SKIP_ASM
+// This unit's .sdata string literals, for its functions linked from asm.
+char D_004A1BD8[] = "LBMonth";
+char D_004A1BE0[] = "LBDay";
+char D_004A1BE8[] = "LBYear";
+char D_004A1BF0[] = "3inroom";
+char D_004A1BF8[] = "%s %S";
+#endif
+
 INCLUDE_ASM("fe/festatenetcreate", func_001B7E40__21cFEStateNetAccountMemi);
 #ifdef SKIP_ASM
 // 94%: same calls; register allocation and where retail loads sprintf's destination differ. See
@@ -856,7 +865,7 @@ void cFEStateCreateStep1::func_001B9820()
 INCLUDE_ASM("fe/festatenetcreate", func_001B9950__19cFEStateCreateStep1P7cUITextPCc);
 #ifdef SKIP_ASM
 // The retail "%s %S" (unnamed; addressed without $gp).
-extern const char D_004A1BF8[];
+extern char D_004A1BF8[];
 // Defined in _Unknown/usprintf.cpp.
 void usprintf(unsigned short* dest, const char* format, ...);
 

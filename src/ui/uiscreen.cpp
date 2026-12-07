@@ -8,6 +8,14 @@
 #include "refpack.h"
 #include "realmem.h"
 
+#ifndef SKIP_ASM
+// This unit's .sdata string literals, for its functions linked from asm.
+char D_004A4788[] = "UIIcon";
+char D_004A4790[] = "UIMenu";
+char D_004A4798[] = "UIPair";
+char D_004A47A0[] = "UIText";
+#endif
+
 INCLUDE_ASM("ui/uiscreen", deleteThread__9cUIThread);
 #ifdef SKIP_ASM
 void cUIThread::deleteThread()

@@ -2,6 +2,8 @@
 #include "util/ssxstatsman.h"
 #include "bx/memman.h"
 
+cSSXStatsMan* gSSXStatsMan = 0; // PSP name: the instance the constructor registers
+
 INCLUDE_ASM("util/ssxstatsman", construct__12cSSXStatsMan);
 #ifdef SKIP_ASM
 cSSXStatsMan* cSSXStatsMan::construct()
@@ -80,12 +82,10 @@ void cSSXStatsMan::render()
 
 INCLUDE_ASM("util/ssxstatsman", __12cSSXStatsMan);
 #ifdef SKIP_ASM
-// The one stats manager (small data; unnamed, see docs/unnamed_symbols.md).
-extern cSSXStatsMan* D_004A3A00;
-
+// The constructor registers the one stats manager in gSSXStatsMan (PSP name).
 cSSXStatsMan::cSSXStatsMan()
 {
-    D_004A3A00 = this;
+    gSSXStatsMan = this;
 }
 #endif
 

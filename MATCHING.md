@@ -29494,9 +29494,9 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cScreenPopup::redrawPopup` | Matching | 96.88% | 128 |
 | `cBuyPopupInfo::initBuySong(char const *, int, int)` | Matching | 96.84% | 152 |
 | `cBuyPopupInfo::initBuyBolt(char const *, int, int)` | Matching | 96.84% | 152 |
+| `cScreenPopup::onCreateScreen` | Matching | 96.43% | 112 |
 | `cBuyPopupInfo::initBuySongByCredit(char const *, int)` | Matching | 96.25% | 128 |
 | `cScreenPopup::adjustButtonPosition` | Matching | 96.15% | 104 |
-| `cScreenPopup::onCreateScreen` | Matching | 96.07% | 112 |
 | `cScreenPopup::func_001CA0F0(int, bool)` | Matching | 95.83% | 96 |
 | `cBuyPopupInfo::clear` | Matching | 95.83% | 96 |
 | `cUIStateBuyPopup::onCreateScreen` | Matching | 95.77% | 104 |
@@ -31084,7 +31084,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cOVState_BIGCHALLENGE_FAIL::onWidgetMenu(cUIMenu *, unsigned int, unsigned int)` | Matching | 100.00% | 16 |
 | `cOVState_BIGCHALLENGE_START::getChallengeData` | Matching | 99.89% | 72 |
 | `cOVState_BIGCHALLENGE_START::onWidgetEvent(cUIThing *, unsigned int)` | Matching | 99.81% | 280 |
-| `cOVState_BIGCHALLENGE_START::onGainTransition(bool)` | Matching | 99.70% | 200 |
+| `cOVState_BIGCHALLENGE_START::onGainTransition(bool)` | Matching | 99.80% | 200 |
 | `cOVState_BIGCHALLENGE_FAIL::onWidgetCreate(cUIThing *)` | Matching | 99.06% | 128 |
 | `cOVState_BIGCHALLENGE_FAIL::onWidgetEvent(cUIThing *, unsigned int)` | Matching | 98.63% | 344 |
 | `cOVState_BIGCHALLENGE_FAIL::onCreateScreen` | Matching | 96.88% | 128 |
@@ -32652,7 +32652,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `MEM_printclassf` | Matching | 98.49% | 568 |
+| `MEM_printclassf` | Matching | 98.84% | 568 |
 
 ### `mem/memstd`
 

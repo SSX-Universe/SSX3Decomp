@@ -11,6 +11,23 @@
 #include <stdlib.h>
 #include <string.h>
 
+#ifndef SKIP_ASM
+// This unit's .sdata string literals, for its functions linked from asm.
+char D_004A3998[] = "%.4f";
+char D_004A39A0[] = "%.3f";
+char D_004A39A8[] = "%.2f";
+char D_004A39B0[] = "%.1f";
+char D_004A39B8[] = "%.0f";
+char D_004A39C0[] = "%.3g";
+char D_004A39C8[] = "%3.2f";
+char D_004A39D0[] = "_";
+char D_004A39D8[] = "X";
+char D_004A39E0[] = "Y";
+char D_004A39E8[] = "Z";
+char D_004A39F0[] = ",";
+char D_004A39F8[] = "buffer";
+#endif
+
 INCLUDE_ASM("util/menu", __9cMenuItemi);
 #ifdef SKIP_ASM
 cMenuItem::cMenuItem(int id)

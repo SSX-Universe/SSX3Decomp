@@ -1,6 +1,14 @@
 #include "common.h"
 #include "realmem.h"
 
+#ifndef SKIP_ASM
+// This unit's .sdata string literals, for its functions linked from asm.
+char D_004A2E58[] = "";
+char D_004A2E60[] = "FREE";
+char D_004A2E68[] = "unknown";
+char D_004A2E70[] = "\n";
+#endif
+
 INCLUDE_ASM("mem/memprintf", MEM_printclassf);
 #ifdef SKIP_ASM
 // Block status names by func_002522B0's result ("BAD", "ok", ...; unnamed table).

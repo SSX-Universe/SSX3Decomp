@@ -44,6 +44,17 @@ INCLUDE_RODATA("fe/festatenetmainmenu", D_00465510);
 
 INCLUDE_RODATA("fe/festatenetmainmenu", D_00465530);
 
+#ifndef SKIP_ASM
+// This unit's .sdata string literals, for its functions linked from asm.
+char D_004A1C00[] = "LBRace";
+char D_004A1C08[] = "Q%d: ";
+char D_004A1C10[] = "rankhl";
+char D_004A1C18[] = "slider";
+char D_004A1C20[] = "% 3d:";
+char D_004A1C28[] = "Race_hl";
+char D_004A1C30[] = "252News";
+#endif
+
 INCLUDE_ASM("fe/festatenetmainmenu", onWidgetEvent__22cFEStateOnlineMainMenuP8cUIThingUi);
 #ifdef SKIP_ASM
 void cFEStateOnlineMainMenu::onWidgetEvent(cUIThing* widget, unsigned int event)
