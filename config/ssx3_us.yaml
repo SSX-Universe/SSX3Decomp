@@ -4551,7 +4551,9 @@ segments:
       - [0x2e7188, cpp, realcore/system/cmn/memmove]
       - [0x2e71f8, c, _UnknownLib/func_003E61F8]  # needs to be sorted
       - [0x2e7220, cpp, realcore/system/cmn/memclear]
-      - [0x2e7240, asm, dirtysock/lobbycheat]
+      - [0x2e7240, cpp, realcore/system/cmn/validadr]
+      - [0x2e72d0, cpp, realcore/system/cmn/crc]
+      - [0x2e7328, cpp, realcore/system/cmn/ssort]
       - [0x2e7428, c, _UnknownLib/func_003E6428]  # needs to be sorted
       - [0x2e7448, cpp, realcore/system/cmn/memfill]
       - [0x2e7574, asm]  # MEM_copy + func_003E665C: the second branches into the first

@@ -9,7 +9,7 @@ INCLUDE_ASM("_UnknownLib/func_003E3020", FILEDEV_init__Fii);
 void FILEDEV_init(int handles, int names)
 {
     D_00450C48 = 0;
-    SYNCTASK_add((void*)func_003E33B0, 0, 0);
+    SYNCTASK_add((void*)FILEDEV_readexec, 0, 0);
     D_00450C48 |= 2;
     if (names != 0) {
         D_00450C48 |= 1;

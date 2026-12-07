@@ -107,9 +107,9 @@ extern const char* D_004512C0[];        // the SHOW text of each presence state
 
 void _BuddyApiDebug(BuddyApiRefT* ref, const char* prefix, BuddyMsgT* msg);
 void _BuddyApiPrintfCode(BuddyApiRefT* ref, const char* format, ...);
-void func_003F0568(BuddyApiRefT* ref);
+void _BuddyApiPresSend(BuddyApiRefT* ref);
 BuddyHostT* ProtoNameAsync(const char* name, int timeout); // dirtysock/protoname
-void func_003F0658(BuddyApiRefT* ref, int slot, BuddyCallbackT callback, void* userData, int timeout);
+void _BuddyApiSetCallback(BuddyApiRefT* ref, int slot, BuddyCallbackT callback, void* userData, int timeout);
 void func_003F0610(BuddyApiRefT* ref, int state);
 void BuddyApiFlush(BuddyApiRefT* ref);
 int BuddyApiDisconnect(BuddyApiRefT* ref);
@@ -210,10 +210,10 @@ void _BuddyApiTransact(BuddyApiRefT* ref, int kind, const char* data)
 }
 #endif
 
-INCLUDE_ASM("dirtysock/buddyapi", func_003F0150);
+INCLUDE_ASM("dirtysock/buddyapi", _BuddyApiTruncUsername);
 #ifdef SKIP_ASM
 // Cuts a player's address down to the name before the '@' or '/'.
-void func_003F0150(char* name)
+void _BuddyApiTruncUsername(char* name)
 {
     char* end;
 
@@ -228,10 +228,10 @@ void func_003F0150(char* name)
 }
 #endif
 
-INCLUDE_ASM("dirtysock/buddyapi", func_003F0198);
+INCLUDE_ASM("dirtysock/buddyapi", _BuddyApiRecv);
 #ifdef SKIP_ASM
 // Splits a received message's USER address into USER, DOMN and RSRC and hands it on as 'chat'.
-void func_003F0198(BuddyApiRefT* ref, BuddyMsgT* msg)
+void _BuddyApiRecv(BuddyApiRefT* ref, BuddyMsgT* msg)
 {
     char record[0x800];
     char user[0x100];
@@ -264,9 +264,9 @@ void func_003F0198(BuddyApiRefT* ref, BuddyMsgT* msg)
 }
 #endif
 
-INCLUDE_ASM("dirtysock/buddyapi", func_003F02D0);
+INCLUDE_ASM("dirtysock/buddyapi", _BuddyApiPresRecv);
 #ifdef SKIP_ASM
-void func_003F02D0(BuddyApiRefT* ref, BuddyMsgT* msg, BuddyRosterT* player)
+void _BuddyApiPresRecv(BuddyApiRefT* ref, BuddyMsgT* msg, BuddyRosterT* player)
 {
     char key[3];
     char text[0x100];
@@ -336,10 +336,10 @@ void func_003F02D0(BuddyApiRefT* ref, BuddyMsgT* msg, BuddyRosterT* player)
 }
 #endif
 
-INCLUDE_ASM("dirtysock/buddyapi", func_003F0568);
+INCLUDE_ASM("dirtysock/buddyapi", _BuddyApiPresSend);
 #ifdef SKIP_ASM
 // Sends the presence set up by the BuddyApiPres functions.
-void func_003F0568(BuddyApiRefT* ref)
+void _BuddyApiPresSend(BuddyApiRefT* ref)
 {
     char record[0x200];
 
@@ -376,10 +376,10 @@ void func_003F0610(BuddyApiRefT* ref, int state)
 }
 #endif
 
-INCLUDE_ASM("dirtysock/buddyapi", func_003F0658);
+INCLUDE_ASM("dirtysock/buddyapi", _BuddyApiSetCallback);
 #ifdef SKIP_ASM
 // Fills a request slot and gives the request the next id.
-void func_003F0658(BuddyApiRefT* ref, int slot, BuddyCallbackT callback, void* userData, int timeout)
+void _BuddyApiSetCallback(BuddyApiRefT* ref, int slot, BuddyCallbackT callback, void* userData, int timeout)
 {
     int expires = 0;
 
@@ -651,7 +651,7 @@ int BuddyApiAdd(BuddyApiRefT* ref, const BuddyRosterT* buddy, BuddyCallbackT cal
             return -3;
         }
     }
-    func_003F0658(ref, 0, callback, userData, timeout);
+    _BuddyApiSetCallback(ref, 0, callback, userData, timeout);
     if (ref->roster == 0) {
         return 0;
     }
@@ -719,7 +719,7 @@ int BuddyApiDel(BuddyApiRefT* ref, const BuddyRosterT* buddy, BuddyCallbackT cal
         if (ref->unk018 == 0 && strchr(buddy->name, '.') != 0) {
             return -3;
         }
-        func_003F0658(ref, 1, callback, userData, timeout);
+        _BuddyApiSetCallback(ref, 1, callback, userData, timeout);
         entry = HashStrFind(ref->hasher, buddy->name);
         if (entry != 0) {
             player = DispListGet(ref->roster, entry);
@@ -835,7 +835,7 @@ int BuddyApiPresSend(BuddyApiRefT* ref, const char* resource, int state, int del
         ref->presDirty = now;
     }
     if (now >= ref->presDirty) {
-        func_003F0568(ref);
+        _BuddyApiPresSend(ref);
     }
     return 0;
 }
@@ -847,7 +847,7 @@ int BuddyApiSend(BuddyApiRefT* ref, const char* message, BuddyCallbackT callback
 {
     if (TagFieldGetString(TagFieldFind(message, "BODY"), 0, 0, "") < 0x40 &&
         TagFieldGetString(TagFieldFind(message, "SUBJ"), 0, 0, "") <= 0) {
-        func_003F0658(ref, 2, callback, userData, timeout);
+        _BuddyApiSetCallback(ref, 2, callback, userData, timeout);
         _BuddyApiTransact(ref, 'SEND', message);
         return 0;
     }
@@ -909,7 +909,7 @@ void BuddyApiUpdate(BuddyApiRefT* ref)
 
     if (ref->state == 5) {
         if (ref->presDirty != 0 && now >= ref->presDirty) {
-            func_003F0568(ref);
+            _BuddyApiPresSend(ref);
         }
     }
 
@@ -960,7 +960,7 @@ void BuddyApiUpdate(BuddyApiRefT* ref)
         }
         if (msg.kind == 'RECV') {
             if (ref->recvCallback != 0) {
-                func_003F0198(ref, &msg);
+                _BuddyApiRecv(ref, &msg);
             }
         }
         if (msg.kind == 'SEND') {
@@ -1000,7 +1000,7 @@ void BuddyApiUpdate(BuddyApiRefT* ref)
                     }
                 }
                 TagFieldGetString(TagFieldFind(msg.data, "USER"), name, sizeof(name), "");
-                func_003F0150(name);
+                _BuddyApiTruncUsername(name);
                 if (ref->unk018 != 0 || strchr(name, '.') == 0) {
                     entry = HashStrFind(ref->hasher, name);
                     if (entry == 0) {
@@ -1027,14 +1027,14 @@ void BuddyApiUpdate(BuddyApiRefT* ref)
         if (msg.kind == 'PGET') {
             if (ref->roster != 0) {
                 TagFieldGetString(TagFieldFind(msg.data, "USER"), name, sizeof(name), "");
-                func_003F0150(name);
+                _BuddyApiTruncUsername(name);
                 entry = HashStrFind(ref->hasher, name);
                 if (entry != 0) {
                     BuddyRosterT old;
 
                     player = DispListGet(ref->roster, entry);
                     old = *player;
-                    func_003F02D0(ref, &msg, player);
+                    _BuddyApiPresRecv(ref, &msg, player);
                     if (memcmp(&old, player, sizeof(BuddyRosterT)) != 0) {
                         DispListDirty(ref->roster, 1);
                         _BuddyApiPrintfCode(ref, "PRES: buddy=%s, show=%d, prod=%s, pres=%s, lang=%s\n", player->name,
@@ -1059,7 +1059,7 @@ void BuddyApiUpdate(BuddyApiRefT* ref)
                             func_00259210(player);
                         } else {
                             TagFieldGetString(TagFieldFind(msg.data, "FUSR"), name, sizeof(name), "");
-                            func_003F0150(name);
+                            _BuddyApiTruncUsername(name);
                             if (name[0] != 0 && strlen(name) < sizeof(name)) {
                                 entry = HashStrDel(ref->hasher, player->name);
                                 TagFieldDupl(player->name, sizeof(player->name), name);

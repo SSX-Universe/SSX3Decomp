@@ -188,6 +188,11 @@ What is still unnamed is listed in docs/unnamed_symbols.md ("mem: realcore memor
 Still not compared: shape, memcard, filedev, queue, locale, font, graph.
 
 
+0x3E6240 is `MEMSYS_validaddress` (FIFA 2005's `librealsystemz.a` `validadr.cpp.obj`, in the same cluster as
+our MEM_crc16, MEM_clear, MEM_move and SORT_shell). It tests the PS2 address ranges and memvalid calls it. It
+replaces `_CheatParseHex`, from the false lobbycheat size match. The asm at 0x2E7240 is now three units,
+realcore/system/cmn/validadr, crc and ssort (FIFA 2005's object names).
+
 ## DirtySock buddy API (2026-12-07)
 
 Burnout 3's symbol table has `libdirtysock.a buddyapi.o`. SSX 3's copy is the run 0x3EFE20-0x3F2220, between
@@ -195,8 +200,10 @@ lobbyutf8's neighbours and cryptmd5, now the unit `dirtysock/buddyapi`. Named by
 BuddyMan passes: `_BuddyApiProd`, `_BuddyApiPrintfCode`, `_BuddyApiDebug`, `_BuddyApiTransact`, and the public
 `BuddyApiCreate`, `Destroy`, `Config`, `Connect`, `Disconnect` (sends 'DISC'), `Flush` (empties the roster),
 `Roster`, `RosterList`, `Add`, `Del`, `Find`, `PresInit`, `PresSame`, `PresDiff`, `PresSend`, `Send`, `Recv`,
-`Update`. Eight functions are still unnamed (see docs/unnamed_symbols.md): SSX 3's 2003 copy has fewer
-functions than Burnout 3's, so place alone doesn't settle them. The three functions before the unit
+`Update`. Five more by order and behaviour: `_BuddyApiTruncUsername` (cuts at '@' and '/'), `_BuddyApiRecv`
+(the 'RECV' handler), `_BuddyApiPresRecv` (the 'PGET' handler), `_BuddyApiPresSend` (sends 'PSET') and
+`_BuddyApiSetCallback` (fills a request slot). Three are still unnamed (see docs/unnamed_symbols.md): SSX 3's
+2003 copy has fewer functions than Burnout 3's, so place alone doesn't settle them. The three functions before the unit
 (0x3EFC68-0x3EFD30, MD5-based) belong to another object.
 
 ## DirtySock lobby API (2026-12-07)

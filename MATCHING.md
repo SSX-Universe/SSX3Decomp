@@ -16,7 +16,7 @@ Snapshot as of 2026-12-07.
 | Not started | 3,762 | 24.90% |
 | **Total** | **15,106** | |
 
-Code matched: 1,998,520 of 3,333,236 bytes (59.96%).
+Code matched: 1,998,520 of 3,333,248 bytes (59.96%).
 
 ## Per-file summary
 
@@ -28483,7 +28483,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_003F0658` | Matching | 100.00% | 184 |
+| `_BuddyApiSetCallback` | Matching | 100.00% | 184 |
 | `func_003F0800` | Matching | 100.00% | 8 |
 | `BuddyApiRosterList` | Matching | 100.00% | 8 |
 | `BuddyApiFind` | Matching | 100.00% | 96 |
@@ -28491,10 +28491,10 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `BuddyApiUpdate` | Matching | 99.61% | 2632 |
 | `BuddyApiDisconnect` | Matching | 99.58% | 144 |
 | `BuddyApiSend` | Matching | 99.50% | 240 |
-| `func_003F0198` | Matching | 99.49% | 312 |
+| `_BuddyApiRecv` | Matching | 99.49% | 312 |
 | `BuddyApiConnect` | Matching | 99.48% | 616 |
 | `BuddyApiAdd` | Matching | 99.42% | 960 |
-| `func_003F02D0` | Matching | 99.04% | 664 |
+| `_BuddyApiPresRecv` | Matching | 99.04% | 664 |
 | `BuddyApiDel` | Matching | 98.64% | 736 |
 | `_BuddyApiDebug` | Matching | 98.53% | 408 |
 | `BuddyApiRoster` | Matching | 98.37% | 416 |
@@ -28503,11 +28503,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `_BuddyApiProd` | Matching | 97.73% | 176 |
 | `BuddyApiFlush` | Matching | 97.73% | 176 |
 | `BuddyApiCreate` | Matching | 97.22% | 144 |
-| `func_003F0568` | Matching | 96.90% | 168 |
+| `_BuddyApiPresSend` | Matching | 96.90% | 168 |
 | `_BuddyApiPrintfCode` | Matching | 96.43% | 112 |
 | `BuddyApiDestroy` | Matching | 95.83% | 96 |
 | `BuddyApiPresDiff` | Matching | 95.00% | 80 |
-| `func_003F0150` | Matching | 94.44% | 72 |
+| `_BuddyApiTruncUsername` | Matching | 94.44% | 72 |
 | `func_003F0610` | Matching | 94.44% | 72 |
 | `BuddyApiPresSame` | Matching | 91.67% | 48 |
 | `func_003F0808` | Matching | 75.00% | 16 |
@@ -28620,10 +28620,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `LobbyApiDestroy` | Matching | 96.88% | 128 |
 | `_LobbyApiPrintfCode` | Matching | 96.43% | 112 |
 | `LobbyApiRoomEntry` | Matching | 92.14% | 56 |
-
-### `dirtysock/lobbycheat`
-
-0 matching, 0 partial, 4 not started (4 total)
 
 ### `dirtysock/lobbyhasher`
 
@@ -33830,6 +33826,10 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `REAL_abortmessage` | Matching | 100.00% | 120 |
 | `SYSTEM_abortmessage` | Matching | 99.88% | 160 |
 
+### `realcore/system/cmn/crc`
+
+0 matching, 0 partial, 1 not started (1 total)
+
 ### `realcore/system/cmn/memclear`
 
 1 matching, 0 partial, 0 not started (1 total)
@@ -33894,6 +33894,10 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `REAL_removeexit` | Matching | 100.00% | 80 |
 | `REAL_restore` | Matching | 95.45% | 88 |
 
+### `realcore/system/cmn/ssort`
+
+0 matching, 0 partial, 1 not started (1 total)
+
 ### `realcore/system/cmn/systask`
 
 4 matching, 0 partial, 0 not started (4 total)
@@ -33918,6 +33922,10 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `func_003E4F40` | Matching | 93.75% | 64 |
 | `TIMER_getfrequency` | Matching | 75.00% | 16 |
 | `func_003E4F80` | Partial | 71.67% | 48 |
+
+### `realcore/system/cmn/validadr`
+
+0 matching, 0 partial, 2 not started (2 total)
 
 ### `realcore/system/ps2/inittmr`
 

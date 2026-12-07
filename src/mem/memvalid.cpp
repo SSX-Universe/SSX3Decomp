@@ -2,8 +2,8 @@
 #include "realmem.h"
 
 extern "C" {
-// Called with a block pointer, the header's size and 0; non-zero when the address is usable (the name looks wrong).
-int _CheatParseHex(const void* address, int size, int flags);
+// Called with a block pointer, the header's size and 0; non-zero when the address is usable.
+int MEMSYS_validaddress(const void* address, int size, int flags);
 }
 // Why the last block check failed: 1 bad free link, 2 allocated-class header, 3 no end mark, 4 unknown signature.
 extern int D_004A2E74;
@@ -16,7 +16,7 @@ int func_00252248(MEMBLOCK* block)
 {
     int valid = 0;
 
-    if (_CheatParseHex(block, sizeof(FREEBLOCK), 0) &&
+    if (MEMSYS_validaddress(block, sizeof(FREEBLOCK), 0) &&
         (block->signature == 0x4246 || block->signature == 0x4253)) {
         valid = 1;
     } else {

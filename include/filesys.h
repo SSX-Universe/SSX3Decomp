@@ -245,8 +245,8 @@ void func_003DDE78(const char* path);
 void func_003DDF80(char* dest);
 // Called first by FILESYS_restore (unnamed).
 void func_003E44B0(void);
-// PSP build starts FILEDEV_readexec.
-void func_003E33B0(void);
+// The pending device read: sceLseek, sceRead, then iFILESYS_CommandCompleteCallback (PSP name).
+void FILEDEV_readexec(void);
 // Reads from a disc file: what FILEDEV_readreq calls for device 1 (unnamed).
 int func_003E4648(int fd, void* data, int offset, int size);
 
@@ -258,7 +258,7 @@ int func_003E4648(int fd, void* data, int offset, int size);
 // use (1 for the disc, 2 for the host). Unnamed globals (the PSP keeps the same pair).
 extern int D_00450C48;
 extern int D_00450C44;
-// The host read FILEDEV_readreq queues for the sync task func_003E33B0 (unnamed).
+// The host read FILEDEV_readreq queues for the sync task FILEDEV_readexec (the struct's name is unknown).
 typedef struct tUnknownFileDevReadReq {
     /* 0x00 */ int Unknown00; // 1 while a read is pending
     /* 0x04 */ int fd;

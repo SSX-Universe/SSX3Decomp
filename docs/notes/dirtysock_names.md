@@ -11,9 +11,13 @@ alignment padding). A function was named when its size matches exactly, or when 
 two exact matches (one or two functions). The matched objects lie together between 0x3E6000 and 0x3FF000,
 in roughly Burnout 3's library order.
 
-Named: lobbycheat, protoping, lobbytagfield (`dirtysock/tags`), the displist object (`DispList*`),
+Named: protoping, lobbytagfield (`dirtysock/tags`), the displist object (`DispList*`),
 lobbyhasher, lobbyutf8, cryptmd5, cryptssc2, protoname, netconn (part), dirtylibps2 (part), rpc (part),
 protoaries.
+
+**Withdrawn (2026-12-07):** the lobbycheat match (0x3E6240-0x3E6428, three functions by size alone) was
+false. Those functions are the memory library's address check (`MEMSYS_validaddress`), `MEM_crc16` and
+`SORT_shell`, now realcore/system/cmn/validadr, crc and ssort; see docs/notes/ea_symbol_sources.md.
 
 **Left unnamed** (the sizes don't settle it; SSX 3's DirtySock is an older version):
 - rpc: `_RpcCall`, `RpcDone`, `RpcCall` (0x3F4528-0x3F4D68 doesn't line up).
