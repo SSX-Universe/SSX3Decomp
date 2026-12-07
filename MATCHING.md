@@ -11,12 +11,12 @@ Snapshot as of 2026-12-07.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 10,629 | 70.36% |
+| Matching | 10,654 | 70.53% |
 | Partial | 352 | 2.33% |
-| Not started | 4,125 | 27.31% |
+| Not started | 4,100 | 27.14% |
 | **Total** | **15,106** | |
 
-Code matched: 1,945,600 of 3,333,236 bytes (58.37%).
+Code matched: 1,950,040 of 3,333,236 bytes (58.50%).
 
 ## Per-file summary
 
@@ -143,6 +143,8 @@ Only files with at least one Matching or Partial function are listed here; files
 | `camera/camera` | 19 | 3 | 1 | 23 |
 | `camera/race/allspinchasealgo` | 22 | 0 | 0 | 22 |
 | `ai/aistate` | 21 | 0 | 0 | 21 |
+| `dirtysock/buddyapi` | 21 | 0 | 9 | 30 |
+| `fe/festatememcard` | 20 | 1 | 2 | 23 |
 | `network/commsystem` | 21 | 0 | 0 | 21 |
 | `object/crowdman3d` | 18 | 3 | 1 | 22 |
 | `render/font` | 21 | 0 | 0 | 21 |
@@ -205,7 +207,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `be/beintnetwork` | 14 | 0 | 0 | 14 |
 | `camera/script/scriptcontroller` | 14 | 0 | 0 | 14 |
 | `fe/feasyncfile` | 14 | 0 | 0 | 14 |
-| `fe/festatememcard` | 13 | 1 | 9 | 23 |
 | `fe/ovstatenewrecord` | 13 | 1 | 2 | 16 |
 | `object/animnode` | 14 | 0 | 0 | 14 |
 | `object/keyframeanim` | 12 | 2 | 0 | 14 |
@@ -302,6 +303,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `input/ps2pad` | 8 | 0 | 0 | 8 |
 | `intersect/worldsphtree` | 8 | 0 | 0 | 8 |
 | `lib/spch/spchinit` | 8 | 0 | 0 | 8 |
+| `object/boostnode` | 8 | 0 | 0 | 8 |
 | `object/meshanimnode` | 7 | 1 | 1 | 9 |
 | `object/railmannode` | 8 | 0 | 0 | 8 |
 | `object/texflipmodifier` | 8 | 0 | 0 | 8 |
@@ -341,7 +343,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `intersect/worldline` | 5 | 1 | 0 | 6 |
 | `netgame/netgamelink` | 6 | 0 | 0 | 6 |
 | `object/animteeter` | 6 | 0 | 0 | 6 |
-| `object/boostnode` | 6 | 0 | 2 | 8 |
 | `object/conveyornode` | 5 | 1 | 0 | 6 |
 | `object/physicsmodifier` | 6 | 0 | 0 | 6 |
 | `object/spring` | 5 | 1 | 1 | 7 |
@@ -361,7 +362,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `be/beprofilelib` | 5 | 0 | 0 | 5 |
 | `bx/bigfile` | 5 | 0 | 0 | 5 |
 | `camera/cameraalgolist` | 5 | 0 | 0 | 5 |
-| `dirtysock/buddyapi` | 5 | 0 | 25 | 30 |
 | `dirtysock/dirtydnas` | 4 | 1 | 0 | 5 |
 | `lib/spch/spchrslv` | 5 | 0 | 0 | 5 |
 | `lib/spch/spchrule` | 5 | 0 | 0 | 5 |
@@ -27618,12 +27618,28 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `dirtysock/buddyapi`
 
-5 matching, 0 partial, 25 not started (30 total)
+21 matching, 0 partial, 9 not started (30 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `func_003F0658` | Matching | 100.00% | 184 |
 | `func_003F0800` | Matching | 100.00% | 8 |
 | `BuddyApiRosterList` | Matching | 100.00% | 8 |
+| `BuddyApiFind` | Matching | 100.00% | 96 |
+| `_BuddyApiTransact` | Matching | 99.67% | 120 |
+| `BuddyApiDisconnect` | Matching | 99.58% | 144 |
+| `BuddyApiSend` | Matching | 99.50% | 240 |
+| `BuddyApiPresSend` | Matching | 98.24% | 272 |
+| `BuddyApiConfig` | Matching | 98.08% | 208 |
+| `BuddyApiFlush` | Matching | 97.73% | 176 |
+| `BuddyApiCreate` | Matching | 97.22% | 144 |
+| `func_003F0568` | Matching | 96.90% | 168 |
+| `_BuddyApiPrintfCode` | Matching | 96.43% | 112 |
+| `BuddyApiDestroy` | Matching | 95.83% | 96 |
+| `BuddyApiPresDiff` | Matching | 95.00% | 80 |
+| `func_003F0150` | Matching | 94.44% | 72 |
+| `func_003F0610` | Matching | 94.44% | 72 |
+| `BuddyApiPresSame` | Matching | 91.67% | 48 |
 | `func_003F0808` | Matching | 75.00% | 16 |
 | `BuddyApiPresInit` | Matching | 75.00% | 16 |
 | `BuddyApiRecv` | Matching | 75.00% | 16 |
@@ -28517,22 +28533,29 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/festatememcard`
 
-13 matching, 1 partial, 9 not started (23 total)
+20 matching, 1 partial, 2 not started (23 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cFEStateMemCard::onWidgetMenu(cUIMenu *, unsigned int, unsigned int)` | Matching | 100.00% | 8 |
 | `cFEStateMemCard::onInputBegin(cUIInput *)` | Matching | 100.00% | 8 |
+| `cFEStateMemCard::updateDone` | Matching | 99.95% | 152 |
 | `cFEStateMemCard::callbackLoadReady` | Matching | 99.91% | 440 |
 | `cFEStateMemCard::callbackFileNotFound` | Matching | 99.86% | 56 |
 | `cFEStateMemCard::onPopupEvent(cUIState *, unsigned int)` | Partial | 99.84% | 296 |
 | `cFEStateMemCard::callbackSysRecheckFile` | Matching | 99.81% | 64 |
 | `cFEStateMemCard::callbackConfirmNoFreeBlocks` | Matching | 99.72% | 392 |
+| `cFEStateMemCard::startSettingsRead` | Matching | 99.60% | 280 |
 | `cFEStateMemCard::cFEStateMemCard(cUIEngine *)` | Matching | 98.47% | 272 |
+| `cFEStateMemCard::startProfileRead` | Matching | 98.47% | 368 |
+| `cFEStateMemCard::displayStatus` | Matching | 98.45% | 264 |
+| `cFEStateMemCard::func_00186C98` | Matching | 97.94% | 200 |
+| `cFEStateMemCard::terminateFreeSpaceCheck` | Matching | 97.60% | 168 |
 | `cFEStateMemCard::onCreateScreen` | Matching | 97.47% | 160 |
 | `cFEStateMemCard::onUpdate` | Matching | 97.12% | 168 |
 | `cFEStateMemCard::callbackCardsChecked` | Matching | 96.94% | 136 |
 | `cFEStateMemCard::callbackAcknowledgeCardStatusChange` | Matching | 94.90% | 80 |
+| `cFEStateMemCard::exitScreen` | Matching | 94.39% | 72 |
 | `cFEStateMemCard::~cFEStateMemCard(void)` | Matching | 91.58% | 48 |
 | `cFEStateMemCard::callbackFileChecked` | Matching | 89.90% | 40 |
 
@@ -31593,13 +31616,15 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `object/boostnode`
 
-6 matching, 0 partial, 2 not started (8 total)
+8 matching, 0 partial, 0 not started (8 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cBoostNode::~cBoostNode(void)` | Matching | 100.00% | 40 |
+| `cBoostNode::applyBoost(cBeing *)` | Matching | 99.25% | 536 |
 | `cBoostNode::cBoostNode(int, tObjNodeType, tInstanceRecord *, tMakeBoostData *)` | Matching | 99.09% | 448 |
 | `cBoostNode::update` | Matching | 99.04% | 416 |
+| `cBoostNode::applyDrag(cBeing *)` | Matching | 97.62% | 168 |
 | `cBoostNode::cBoostNode(int, cBxReplayFrame *)` | Matching | 95.83% | 96 |
 | `cBoostNode::writeToReplayFrame(cBxReplayFrame *)` | Matching | 95.00% | 80 |
 | `cBoostNode::signal(int, float)` | Matching | 87.50% | 32 |
