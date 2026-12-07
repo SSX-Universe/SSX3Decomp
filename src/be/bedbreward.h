@@ -180,4 +180,7 @@ public:
     /* 0x50 */ int mNumCheatChars;
 };
 
+// The reward database (see docs/unnamed_symbols.md).
+extern cBERewardDB D_004C3E98;
+
 #endif /* BE_BEDBREWARD_H */

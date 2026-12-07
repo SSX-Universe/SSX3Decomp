@@ -1,6 +1,8 @@
 #include "common.h"
 #include "be/belibrary.h"
 #include "be/berules.h"
+#include "be/bedbreward.h"
+#include "be/bedbbolt.h"
 #include "be/beintnewrace.h"
 #include "be/beintplayer.h"
 #include "be/beintcharacter.h"
@@ -21,6 +23,7 @@ void func_0014ABE0();
 #include "main/ssxapp.h"
 #include "util/bxustr.h"
 #include <string.h>
+#include "filesys.h"
 #include <stdio.h>
 
 // The instance of the interface at slot 9 (see docs/unnamed_symbols.md).
@@ -443,6 +446,222 @@ void cBELibrary::newProfile(char profile)
 #endif
 
 INCLUDE_ASM("be/belibrary", loadData__10cBELibrary);
+#ifdef SKIP_ASM
+// The back end's tables as a new game has them.
+void cBELibrary::loadData()
+{
+    int i;
+
+    D_004A6750.func_0014C6A0();
+    D_004C3E98.init(false);
+
+    memset(&raceDB, 0, sizeof(raceDB));
+    for (i = 0; i < 6; i++) {
+        raceDB.playerID[i] = i;
+        raceDB.riderID[i] = i;
+    }
+
+    memset(playerDB, 0, 6 * sizeof(cBEPlayerDB));
+    for (i = 0; i < 6; i++) {
+        playerDB[i].strUserName[0] = 0;
+        playerDB[i].iUseDualShock = 1;
+        playerDB[i].cCharacterID = 4;
+    }
+
+    char* data = FILE_load("data/be/charDB.dbl", 0x100);
+    // An int local: a constant size would give an inline block copy.
+    int size = 10 * sizeof(tBECharacterDB);
+    memcpy(characterDB, data, size);
+    delete[] data;
+
+    for (i = 0; i < 10; i++) {
+        statDefault[i].eCharacterID = i;
+        statDefault[i].start.cSpeed = D_00440F00[i].cSpeed + 5;
+        statDefault[i].start.cAccel = D_00440F00[i].cAccel + 5;
+        statDefault[i].start.cTrick = D_00440F00[i].cTrick + 5;
+        statDefault[i].start.cEdging = D_00440F00[i].cEdging + 5;
+        statDefault[i].start.cSpin = D_00440F00[i].cSpin + 5;
+        statDefault[i].start.cToughness = D_00440F00[i].cToughness + 5;
+        statDefault[i].start.cStability = D_00440F00[i].cStability + 5;
+        statDefault[i].cMaxAccel = 11;
+        statDefault[i].cMaxEdging = 11;
+        statDefault[i].cMaxSpeed = 11;
+        statDefault[i].cMaxSpin = 11;
+        statDefault[i].cMaxStability = 11;
+        statDefault[i].cMaxToughness = 11;
+        statDefault[i].cMaxTrick = 11;
+    }
+
+    memset(&D_00535898, 0, sizeof(D_00535898));
+    for (int profile = 0; profile < 3; profile++) {
+        profileLib[profile][0].func_001567B8(1);
+    }
+
+    // From 35 on, the entries are listed in the order retail stores them.
+    grabPointsDB[0].pointsPerGrab = 0;
+    grabPointsDB[0].pointsPerSec = 0;
+    grabPointsDB[3].pointsPerGrab = 200;
+    grabPointsDB[3].pointsPerSec = 400;
+    grabPointsDB[4].pointsPerGrab = 200;
+    grabPointsDB[4].pointsPerSec = 400;
+    grabPointsDB[5].pointsPerGrab = 200;
+    grabPointsDB[5].pointsPerSec = 400;
+    grabPointsDB[6].pointsPerGrab = 200;
+    grabPointsDB[6].pointsPerSec = 400;
+    grabPointsDB[7].pointsPerGrab = 250;
+    grabPointsDB[7].pointsPerSec = 400;
+    grabPointsDB[8].pointsPerGrab = 250;
+    grabPointsDB[8].pointsPerSec = 400;
+    grabPointsDB[9].pointsPerGrab = 250;
+    grabPointsDB[9].pointsPerSec = 400;
+    grabPointsDB[10].pointsPerGrab = 300;
+    grabPointsDB[10].pointsPerSec = 400;
+    grabPointsDB[11].pointsPerGrab = 300;
+    grabPointsDB[11].pointsPerSec = 400;
+    grabPointsDB[12].pointsPerGrab = 300;
+    grabPointsDB[12].pointsPerSec = 400;
+    grabPointsDB[13].pointsPerGrab = 300;
+    grabPointsDB[13].pointsPerSec = 400;
+    grabPointsDB[14].pointsPerGrab = 350;
+    grabPointsDB[14].pointsPerSec = 400;
+    grabPointsDB[15].pointsPerGrab = 300;
+    grabPointsDB[15].pointsPerSec = 400;
+    grabPointsDB[16].pointsPerGrab = 300;
+    grabPointsDB[16].pointsPerSec = 400;
+    grabPointsDB[17].pointsPerGrab = 300;
+    grabPointsDB[17].pointsPerSec = 400;
+    grabPointsDB[19].pointsPerGrab = 200;
+    grabPointsDB[19].pointsPerSec = 500;
+    grabPointsDB[20].pointsPerGrab = 200;
+    grabPointsDB[20].pointsPerSec = 500;
+    grabPointsDB[21].pointsPerGrab = 200;
+    grabPointsDB[21].pointsPerSec = 500;
+    grabPointsDB[22].pointsPerGrab = 200;
+    grabPointsDB[22].pointsPerSec = 500;
+    grabPointsDB[23].pointsPerGrab = 200;
+    grabPointsDB[23].pointsPerSec = 500;
+    grabPointsDB[24].pointsPerGrab = 200;
+    grabPointsDB[24].pointsPerSec = 500;
+    grabPointsDB[25].pointsPerGrab = 200;
+    grabPointsDB[25].pointsPerSec = 500;
+    grabPointsDB[26].pointsPerGrab = 200;
+    grabPointsDB[26].pointsPerSec = 500;
+    grabPointsDB[27].pointsPerGrab = 200;
+    grabPointsDB[27].pointsPerSec = 500;
+    grabPointsDB[28].pointsPerGrab = 200;
+    grabPointsDB[28].pointsPerSec = 500;
+    grabPointsDB[29].pointsPerGrab = 200;
+    grabPointsDB[29].pointsPerSec = 500;
+    grabPointsDB[30].pointsPerGrab = 200;
+    grabPointsDB[30].pointsPerSec = 500;
+    grabPointsDB[31].pointsPerGrab = 200;
+    grabPointsDB[31].pointsPerSec = 500;
+    grabPointsDB[32].pointsPerGrab = 200;
+    grabPointsDB[32].pointsPerSec = 500;
+    grabPointsDB[33].pointsPerGrab = 200;
+    grabPointsDB[33].pointsPerSec = 500;
+    grabPointsDB[41].pointsPerGrab = 1000;
+    grabPointsDB[41].pointsPerSec = 3000;
+    grabPointsDB[43].pointsPerGrab = 2000;
+    grabPointsDB[43].pointsPerSec = 3000;
+    grabPointsDB[45].pointsPerGrab = 2500;
+    grabPointsDB[45].pointsPerSec = 3000;
+    grabPointsDB[42].pointsPerGrab = 1000;
+    grabPointsDB[42].pointsPerSec = 3000;
+    grabPointsDB[44].pointsPerGrab = 2000;
+    grabPointsDB[44].pointsPerSec = 3000;
+    grabPointsDB[46].pointsPerGrab = 2500;
+    grabPointsDB[46].pointsPerSec = 3000;
+    grabPointsDB[47].pointsPerGrab = 1000;
+    grabPointsDB[47].pointsPerSec = 3000;
+    grabPointsDB[49].pointsPerGrab = 2000;
+    grabPointsDB[49].pointsPerSec = 3000;
+    grabPointsDB[51].pointsPerGrab = 2500;
+    grabPointsDB[51].pointsPerSec = 3000;
+    grabPointsDB[48].pointsPerGrab = 1000;
+    grabPointsDB[48].pointsPerSec = 3000;
+    grabPointsDB[50].pointsPerGrab = 2000;
+    grabPointsDB[50].pointsPerSec = 3000;
+    grabPointsDB[52].pointsPerGrab = 2500;
+    grabPointsDB[52].pointsPerSec = 3000;
+    grabPointsDB[53].pointsPerGrab = 1000;
+    grabPointsDB[53].pointsPerSec = 3000;
+    grabPointsDB[55].pointsPerGrab = 2000;
+    grabPointsDB[55].pointsPerSec = 3000;
+    grabPointsDB[57].pointsPerGrab = 2500;
+    grabPointsDB[57].pointsPerSec = 3000;
+    grabPointsDB[54].pointsPerGrab = 1000;
+    grabPointsDB[54].pointsPerSec = 3000;
+    grabPointsDB[56].pointsPerGrab = 2000;
+    grabPointsDB[56].pointsPerSec = 3000;
+    grabPointsDB[58].pointsPerGrab = 2500;
+    grabPointsDB[58].pointsPerSec = 3000;
+    grabPointsDB[35].pointsPerGrab = 1000;
+    grabPointsDB[35].pointsPerSec = 3000;
+    grabPointsDB[37].pointsPerGrab = 2000;
+    grabPointsDB[37].pointsPerSec = 3000;
+    grabPointsDB[39].pointsPerGrab = 2500;
+    grabPointsDB[39].pointsPerSec = 3000;
+    grabPointsDB[36].pointsPerGrab = 1000;
+    grabPointsDB[36].pointsPerSec = 3000;
+    grabPointsDB[38].pointsPerGrab = 2000;
+    grabPointsDB[38].pointsPerSec = 3000;
+    grabPointsDB[40].pointsPerGrab = 2500;
+    grabPointsDB[40].pointsPerSec = 3000;
+    grabPointsDB[65].pointsPerGrab = 1000;
+    grabPointsDB[65].pointsPerSec = 3000;
+    grabPointsDB[67].pointsPerGrab = 2000;
+    grabPointsDB[67].pointsPerSec = 3000;
+    grabPointsDB[69].pointsPerGrab = 2500;
+    grabPointsDB[69].pointsPerSec = 3000;
+    grabPointsDB[66].pointsPerGrab = 1000;
+    grabPointsDB[66].pointsPerSec = 3000;
+    grabPointsDB[68].pointsPerGrab = 2000;
+    grabPointsDB[68].pointsPerSec = 3000;
+    grabPointsDB[70].pointsPerGrab = 2500;
+    grabPointsDB[70].pointsPerSec = 3000;
+    grabPointsDB[59].pointsPerGrab = 1000;
+    grabPointsDB[59].pointsPerSec = 3000;
+    grabPointsDB[61].pointsPerGrab = 2000;
+    grabPointsDB[61].pointsPerSec = 3000;
+    grabPointsDB[63].pointsPerGrab = 2500;
+    grabPointsDB[63].pointsPerSec = 3000;
+    grabPointsDB[60].pointsPerGrab = 1000;
+    grabPointsDB[60].pointsPerSec = 3000;
+    grabPointsDB[62].pointsPerGrab = 2000;
+    grabPointsDB[62].pointsPerSec = 3000;
+    grabPointsDB[64].pointsPerGrab = 2500;
+    grabPointsDB[64].pointsPerSec = 3000;
+    grabPointsDB[71].pointsPerGrab = 3000;
+    grabPointsDB[71].pointsPerSec = 4000;
+    grabPointsDB[72].pointsPerGrab = 3000;
+    grabPointsDB[72].pointsPerSec = 4000;
+    grabPointsDB[73].pointsPerGrab = 3000;
+    grabPointsDB[73].pointsPerSec = 4000;
+    grabPointsDB[74].pointsPerGrab = 3000;
+    grabPointsDB[74].pointsPerSec = 4000;
+    grabPointsDB[75].pointsPerGrab = 3000;
+    grabPointsDB[75].pointsPerSec = 4000;
+    grabPointsDB[76].pointsPerGrab = 3000;
+    grabPointsDB[76].pointsPerSec = 4000;
+    grabPointsDB[77].pointsPerGrab = 3000;
+    grabPointsDB[77].pointsPerSec = 4000;
+    grabPointsDB[78].pointsPerGrab = 3000;
+    grabPointsDB[78].pointsPerSec = 4000;
+    grabPointsDB[79].pointsPerGrab = 3000;
+    grabPointsDB[79].pointsPerSec = 4000;
+    grabPointsDB[80].pointsPerGrab = 3000;
+    grabPointsDB[80].pointsPerSec = 4000;
+    grabPointsDB[81].pointsPerGrab = 5000;
+    grabPointsDB[81].pointsPerSec = 5000;
+    grabPointsDB[82].pointsPerGrab = 5000;
+    grabPointsDB[82].pointsPerSec = 5000;
+    grabPointsDB[83].pointsPerGrab = 5000;
+    grabPointsDB[83].pointsPerSec = 5000;
+    grabPointsDB[84].pointsPerGrab = 5000;
+    grabPointsDB[84].pointsPerSec = 5000;
+}
+#endif
 
 INCLUDE_ASM("be/belibrary", debugReloadData__10cBELibrary);
 #ifdef SKIP_ASM
