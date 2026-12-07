@@ -3,6 +3,7 @@
 #include "object/effectmodifier.h"
 #include "replay/frameptr.h"
 #include "object/instancenode.h"
+#include "util/objectinterface.h"
 
 int cParticleModifier::ParticleCount = 0;
 int cDynamicParticleModifier::DynamicParticleCount = 0;
@@ -348,6 +349,21 @@ void cHaloModifier::update()
 #endif
 
 INCLUDE_ASM("object/effectmodifier", render__13cHaloModifier);
+#ifdef SKIP_ASM
+void cHaloModifier::render()
+{
+    t4Matrix transform;
+    cInstanceNode::buildMeshMat(Instance, Mesh, transform);
+    cObjectInterface::renderSimpleLightHalo(transform.getOffset(), Color, Type, Radius, Angle);
+}
+#endif
 
 INCLUDE_ASM("object/effectmodifier", writeToReplayFrame__13cHaloModifierP14cBxReplayFrame);
+#ifdef SKIP_ASM
+void cHaloModifier::writeToReplayFrame(cBxReplayFrame* data)
+{
+    cEffectModifier::writeToReplayFrame(data);
+    data->write(reinterpret_cast<const char*>(static_cast<cHaloModifierState*>(this)), sizeof(cHaloModifierState));
+}
+#endif
 

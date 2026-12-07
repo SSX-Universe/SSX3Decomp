@@ -49,10 +49,10 @@ public:
     static void runCollideScript(const tCollideInfo* collide, const tIntersectInfo* intersect, cBeing* being);
     static const t4Vector& getCameraPosition(int view);
     static bool isSphereOccluded(const t4Vector& sphere);
+    // Draws a halo sprite at a point unless it is out of view (PSP name). The colour is x red, y green, z blue,
+    // w alpha; type picks the effect texture; rotation is in degrees.
+    static void renderSimpleLightHalo(const t4Vector& position, const t4Vector& colour, int type, float size,
+                                      float rotation);
 };
-
-// Draws a halo sprite at a point unless it is out of view (name unknown; cHaloModifier::render calls it). The
-// colour is x red, y green, z blue, w alpha; type picks the effect texture; rotation is in degrees.
-extern "C" void func_002D1D10(const t4Vector& position, const t4Vector& colour, int type, float size, float rotation);
 
 #endif /* UTIL_OBJECTINTERFACE_H */

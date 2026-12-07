@@ -219,11 +219,12 @@ void cObjectInterface::getAvaSplineTransform(tInstanceRecord* instance, t4Matrix
 }
 #endif
 
-INCLUDE_ASM("util/objectinterface", func_002D1D10);
+INCLUDE_ASM("util/objectinterface", renderSimpleLightHalo__16cObjectInterfaceRC8t4VectorT1iff);
 #ifdef SKIP_ASM
 // A spinning halo of type 1 or 4 gets a second sprite turning the other way. The degrees-to-radians factor is
 // one bit above 0.0174532925f in retail, so its exact value is spelled out.
-extern "C" void func_002D1D10(const t4Vector& position, const t4Vector& colour, int type, float size, float rotation)
+void cObjectInterface::renderSimpleLightHalo(const t4Vector& position, const t4Vector& colour, int type, float size,
+                                             float rotation)
 {
     if (!cGraphicsMan::TheGraphicsMan->GetOutCode(position)) {
         tARGB argb(colour.w, colour.x, colour.y, colour.z);

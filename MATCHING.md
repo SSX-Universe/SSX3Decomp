@@ -11,12 +11,12 @@ Snapshot as of 2026-12-08.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 11,215 | 74.24% |
+| Matching | 11,218 | 74.26% |
 | Partial | 368 | 2.44% |
-| Not started | 3,523 | 23.32% |
+| Not started | 3,520 | 23.30% |
 | **Total** | **15,106** | |
 
-Code matched: 2,077,088 of 3,333,248 bytes (62.31%).
+Code matched: 2,077,408 of 3,333,248 bytes (62.32%).
 
 ## Per-file summary
 
@@ -38,7 +38,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ai/rider` | 97 | 7 | 2 | 106 |
 | `sound/ssxSpeech` | 101 | 1 | 0 | 102 |
 | `be/beintreward` | 101 | 0 | 0 | 101 |
-| `render/ps2graphicsman` | 76 | 19 | 38 | 133 |
+| `render/ps2graphicsman` | 77 | 19 | 37 | 133 |
 | `util/bxps2memcard` | 91 | 0 | 2 | 93 |
 | `fe/festatenetaccount` | 85 | 3 | 1 | 89 |
 | `fe/festatenetmainmenu` | 83 | 5 | 0 | 88 |
@@ -127,13 +127,13 @@ Only files with at least one Matching or Partial function are listed here; files
 | `object/splinemodifier` | 29 | 0 | 0 | 29 |
 | `object/modifierblock` | 28 | 0 | 0 | 28 |
 | `luno/lunotable` | 26 | 1 | 0 | 27 |
+| `object/effectmodifier` | 27 | 0 | 0 | 27 |
 | `object/flagnode` | 26 | 1 | 0 | 27 |
 | `world/worldview` | 26 | 1 | 0 | 27 |
 | `online/setupman` | 26 | 0 | 0 | 26 |
 | `ui/uiscreen` | 26 | 0 | 1 | 27 |
 | `util/objectinterface` | 26 | 0 | 0 | 26 |
 | `movie/ps2/ps2videodriver` | 23 | 2 | 0 | 25 |
-| `object/effectmodifier` | 25 | 0 | 2 | 27 |
 | `object/particlenode` | 25 | 0 | 0 | 25 |
 | `animation/animmodel` | 22 | 2 | 3 | 27 |
 | `intersect/tree` | 24 | 0 | 0 | 24 |
@@ -33181,7 +33181,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `object/effectmodifier`
 
-25 matching, 0 partial, 2 not started (27 total)
+27 matching, 0 partial, 0 not started (27 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -33204,7 +33204,9 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cParticleModifier::update` | Matching | 97.00% | 136 |
 | `cParticleModifier::~cParticleModifier(void)` | Matching | 96.36% | 112 |
 | `cDynamicParticleModifier::~cDynamicParticleModifier(void)` | Matching | 96.36% | 112 |
+| `cHaloModifier::render` | Matching | 95.83% | 96 |
 | `cEffectModifier::cEffectModifier(cBxReplayFrame *)` | Matching | 95.75% | 96 |
+| `cHaloModifier::writeToReplayFrame(cBxReplayFrame *)` | Matching | 95.00% | 80 |
 | `cEffectLink::append(cEffectLink *)` | Matching | 93.75% | 64 |
 | `cEffectLink::unlink` | Matching | 92.86% | 56 |
 | `cDynamicParticleModifier::render` | Matching | 91.67% | 48 |
@@ -34926,7 +34928,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `render/ps2graphicsman`
 
-76 matching, 19 partial, 38 not started (133 total)
+77 matching, 19 partial, 37 not started (133 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -34987,6 +34989,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cPS2GraphicsMan::DrawFrame` | Partial | 97.67% | 736 |
 | `cPS2GraphicsMan::func_00386DD0(tUnknownStrip const *, int, int, int, bool)` | Matching | 97.62% | 168 |
 | `cPS2GraphicsMan::func_00383770(int, int, int, int, int)` | Matching | 97.37% | 152 |
+| `cPS2GraphicsMan::Purge` | Matching | 97.22% | 144 |
 | `cLineBuilder::func_00384DC0` | Matching | 97.22% | 144 |
 | `cLineBuilder::func_003850A8(tUnknownLineVertex const &, t4Vector const &)` | Matching | 97.22% | 144 |
 | `cPS2GraphicsMan::RestoreFrameLock` | Partial | 97.20% | 536 |
@@ -38560,7 +38563,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cObjectInterface::getAIIndex(cBeing *)` | Matching | 100.00% | 40 |
-| `func_002D1D10` | Matching | 99.99% | 840 |
+| `cObjectInterface::renderSimpleLightHalo(t4Vector const &, t4Vector const &, int, float, float)` | Matching | 99.99% | 840 |
 | `cObjectInterface::runCollideScript(tCollideInfo const *, tIntersectInfo const *, cBeing *)` | Matching | 99.92% | 48 |
 | `cObjectInterface::runScript(tResourceID const &, tInstanceRecord *)` | Matching | 99.90% | 40 |
 | `cObjectInterface::runExpireScript(tInstanceRecord *)` | Matching | 99.89% | 72 |

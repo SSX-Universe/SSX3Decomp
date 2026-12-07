@@ -29,6 +29,23 @@ extern tDisplayMode D_0044B440[8]; // the PS2 display modes (EnumerateDisplayMod
 INCLUDE_ASM("render/ps2graphicsman", Init__15cPS2GraphicsMan);
 
 INCLUDE_ASM("render/ps2graphicsman", Purge__15cPS2GraphicsMan);
+#ifdef SKIP_ASM
+void cPS2GraphicsMan::Purge()
+{
+    DisableIntc(2); // the GS interrupt
+    RemoveIntcHandler(2, IntcHandlerId);
+    DisableDmac(1); // DMA channel 1 (VIF1)
+    RemoveDmacHandler(0, DmacHandlerId);
+    TerminateThread(ThreadId);
+    DeleteThread(ThreadId);
+    DeleteSema(SemaId);
+    DeleteSema(Unknown5ACC);
+    delete mpDeferMan;
+    mpTexMan->func_00367360();
+    delete mpTexMan;
+    D_005059D8.func_00361F40();
+}
+#endif
 
 INCLUDE_ASM("render/ps2graphicsman", func_003762F8);
 

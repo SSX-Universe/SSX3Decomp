@@ -140,6 +140,7 @@ public:
     // Slots 21-23 (PSP names and order: PushViewport, PopViewport, SetViewportWindow).
     virtual void PushViewport();
     virtual void PopViewport();
+    virtual void Purge();
     virtual void RotateView(float angle, const t4Vector& axis);
     virtual bool GetDTV() const;
     virtual bool IsRenderReady();
@@ -359,7 +360,8 @@ public:
     /* 0x5AC4 */ int DmacHandlerId; // the DMA channel 0 handler
     /* 0x5AC8 */ int SemaId; // signalled from the interrupt handlers
     /* 0x5ACC */ int Unknown5ACC; // a semaphore guarding the frame hand-over (DrawFrame)
-    /* 0x5AD0 */ char Unknown5AD0[0x1010];
+    /* 0x5AD0 */ int ThreadId; // the render thread
+    /* 0x5AD4 */ char Unknown5AD4[0x100C];
     /* 0x6AE0 */ unsigned int ScreenClearColour; // 0xBBGGRR
     /* 0x6AE4 */ char Unknown6AE4[0xC];
     /* 0x6AF0 */ t4Matrix Unknown6AF0;
