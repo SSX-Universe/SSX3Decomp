@@ -8,6 +8,12 @@
 #include "bx/bxstring.h"
 #include "filesys.h"
 
+tWorldBlockMemType cWorldMemoryMan::m_BlockMemType[kWBlockMem_Num] = {
+    { kWBlockMem_16k, 2, 0x4000 },
+    { kWBlockMem_32k, 0, 0x8000 },
+    { kWBlockMem_128k, 0x35, 0x20000 },
+};
+
 INCLUDE_ASM("world/worldcache", init__20cWorldBlockAllocatorUiUi);
 #ifdef SKIP_ASM
 // Makes the blocks and their memory and chains them all into the free list.

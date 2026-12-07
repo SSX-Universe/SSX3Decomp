@@ -10,6 +10,9 @@
 // File name from the prototype builds' file list (src/readme.md); the range is cCheatFX's methods
 // (the PSP has eleven, from the constructor to resetStates). See docs/notes/unconfirmed_file_names.md.
 
+// The count the cheat input must reach at each of its nine steps (see cCheatFX::updateState).
+char cCheatFX::m_cheatStateEnterCounts[9] = { 5, 1, 0, 4, 1, 0, 3, 1, 0 };
+
 INCLUDE_ASM("visualfx/cheatfx", __8cCheatFXi);
 #ifdef SKIP_ASM
 cCheatFX::cCheatFX()
