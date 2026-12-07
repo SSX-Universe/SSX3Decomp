@@ -20,7 +20,10 @@ typedef struct LobbyListT {
 typedef struct LobbyRequestT {
     /* 0x00 */ int id;
     /* 0x04 */ int tag;
-    /* 0x08 */ char unk08[0x30];
+    /* 0x08 */ unsigned int address;
+    /* 0x0C */ int expires;
+    /* 0x10 */ char unk10[0x8];
+    /* 0x18 */ char name[0x20];
     /* 0x38 */ void* callback;
     /* 0x3C */ void* userData;
     /* 0x40 */ struct LobbyRequestT* next;
@@ -34,17 +37,28 @@ typedef struct LobbyApiMsgT {
     /* 0xC */ const void* data;
 } LobbyApiMsgT;
 
+// The records LobbyApiListAdd copies into a list, keyed by name. Sizes 0xA8 and 0x138.
+typedef struct LobbyRecordT {
+    /* 0x0 */ int unk0[2];
+    /* 0x8 */ char name[0xA0];
+} LobbyRecordT;
+typedef struct LobbyNameRecordT {
+    /* 0x0 */ int unk0[2];
+    /* 0x8 */ char name[0x130];
+} LobbyNameRecordT;
+
 // The lobby API's state. Only what decompiled code uses is declared.
 struct LobbyApiRefT {
     /* 0x000 */ ProtoAriesRefT* aries;
     /* 0x004 */ ProtoPingRefT* ping;
     /* 0x008 */ int flags;
     /* 0x00C */ int status;
-    /* 0x010 */ char unk010[0x8];
+    /* 0x010 */ int expires;
+    /* 0x014 */ int startTime;
     /* 0x018 */ unsigned int pingTime;
     /* 0x01C */ int pingValue;
     /* 0x020 */ int pingFails;
-    /* 0x024 */ char unk024[0x10];
+    /* 0x024 */ char sessionKey[0x10];
     /* 0x034 */ char config[0x100];
     /* 0x134 */ char user[0x40];
     /* 0x174 */ char persona[0x48];
@@ -56,11 +70,14 @@ struct LobbyApiRefT {
     /* 0x310 */ LobbyListT lists[8];
     /* 0x3B0 */ int unk3B0;
     /* 0x3B4 */ unsigned int serverAddress;
-    /* 0x3B8 */ char down[0x144];
+    /* 0x3B8 */ char down[0x100];
+    /* 0x4B8 */ int passMask;
+    /* 0x4BC */ char passKey[0x40];
     /* 0x4FC */ int extAddress;
     /* 0x500 */ int localAddress;
     /* 0x504 */ int more;
-    /* 0x508 */ char unk508[0x8];
+    /* 0x508 */ int unk508;
+    /* 0x50C */ int unk50C;
     /* 0x510 */ int slot;
     /* 0x514 */ char unk514[0x18];
     /* 0x52C */ void (*connCallback)(struct LobbyApiRefT* ref, struct LobbyApiMsgT* msg, void* userData);
@@ -88,6 +105,14 @@ void* HashNumFind(void* hasher, int key);
 void* HashStrDel(void* hasher, const char* name);
 void HasherDestroy(void* hasher);
 void* HashStrFind(void* hasher, const char* name);
+int func_003F5D88(ProtoAriesRefT* ref); // the connection's millisecond tick
+int TagFieldSetAddress(char* record, int reclen, const char* name, unsigned int address);
+LobbyRequestT* _LobbyApiEnqueueRequestCallback(LobbyApiRefT* ref, int tag, void* callback, void* userData);
+void _LobbyApiClearQueue(LobbyApiRefT* ref);
+void HashStrAdd(void* hasher, const char* name, void* value);
+int TagFieldSetMerge(char* record, int reclen, const char* source);
+int TagFieldSetCrypt(char* record, int reclen, const char* name, const char* key, const char* value);
+void CryptSSC2StringEncrypt(char* out, int outlen, const char* in, const char* key, int keylen, int rounds);
 
 void* func_002591E8(int size); // DirtySock's alloc
 void func_00259210(void* ptr); // DirtySock's free
@@ -142,8 +167,46 @@ LobbyRequestT* _LobbyApiEnqueueRequestCallback(LobbyApiRefT* ref, int tag, void*
 #endif
 
 INCLUDE_ASM("dirtysock/lobbyapi", _LobbyApiDequeueRequestCallback);
+#ifdef SKIP_ASM
+// Takes the first queued request if it has this tag ('DQUE' for any); returns whether more are queued.
+int _LobbyApiDequeueRequestCallback(LobbyApiRefT* ref, void* out, int tag)
+{
+    LobbyRequestT* request;
+
+    memset(out, 0, sizeof(LobbyRequestT));
+    request = ref->queue;
+    if (request != 0 && (request->tag == tag || tag == 'DQUE')) {
+        ref->queue = request->next;
+        *(LobbyRequestT*)out = *request;
+        func_00259210(request);
+    }
+    return ref->queue != 0;
+}
+#endif
 
 INCLUDE_ASM("dirtysock/lobbyapi", _LobbyApiDequeuePingRequest);
+#ifdef SKIP_ASM
+int _LobbyApiDequeuePingRequest(LobbyApiRefT* ref, LobbyRequestT* out, const char* name, int address, int now)
+{
+    LobbyRequestT** link;
+
+    for (link = &ref->queue; *link != 0; link = &(*link)->next) {
+        LobbyRequestT* request = *link;
+
+        if (request->tag == 'ping') {
+            if ((request->address == address && strcmp(name, request->name) == 0) ||
+                (address == -1 && request->expires < now)) {
+                *link = request->next;
+                *out = *request;
+                func_00259210(request);
+                ref->unk540--;
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+#endif
 
 INCLUDE_ASM("dirtysock/lobbyapi", _LobbyApiClearQueue);
 #ifdef SKIP_ASM
@@ -265,6 +328,33 @@ LobbyApiRefT* LobbyApiCreate(const char* config, void* printData, void (*print)(
 #endif
 
 INCLUDE_ASM("dirtysock/lobbyapi", LobbyApiDisconnect);
+#ifdef SKIP_ASM
+void LobbyApiDisconnect(LobbyApiRefT* ref)
+{
+    int i;
+
+    ref->status = 'offl';
+    ProtoAriesUnlisten(ref->aries);
+    for (i = 0; i < 8; i++) {
+        if (ref->lists[i].hasher != 0) {
+            void* entry;
+
+            while ((entry = HasherFlush(ref->lists[i].hasher)) != 0) {
+                func_00259210(DispListDel(ref->lists[i].list, entry));
+            }
+        }
+    }
+    while (ref->queue != 0) {
+        LobbyRequestT* request = ref->queue;
+
+        ref->queue = request->next;
+        func_00259210(request);
+    }
+    func_003E7F58(ref);
+    ref->unk540 = 0;
+    ref->nextId = 0;
+}
+#endif
 
 INCLUDE_ASM("dirtysock/lobbyapi", LobbyApiDestroy);
 #ifdef SKIP_ASM
@@ -304,6 +394,33 @@ void func_003E8248(Func003E8248Obj* obj, int index, int value0, int value4) {
 #endif
 
 INCLUDE_ASM("dirtysock/lobbyapi", LobbyApiConnect);
+#ifdef SKIP_ASM
+int LobbyApiConnect(LobbyApiRefT* ref, unsigned int address, int port, void* callback, void* userData)
+{
+    ref->serverAddress = address;
+    ref->unk3B0 = port;
+    _LobbyApiClearQueue(ref);
+    ref->unk50C = 0;
+    func_003E7F58(ref);
+    if (_LobbyApiEnqueueRequestCallback(ref, 'skey', callback, userData) == 0) {
+        return -1;
+    }
+    ProtoAriesUnlisten(ref->aries);
+    ProtoAriesListen(ref->aries, ref->serverAddress, ref->unk3B0);
+    _LobbyApiPrintfCode(ref, "connecting to %08x:%d\n", ref->serverAddress, ref->unk3B0);
+    {
+        char config[0x100];
+
+        TagFieldDupl(config, sizeof(config), ref->config);
+        ProtoAriesSend(ref->aries, '@dir', 0, config, -1);
+    }
+    ref->status = 'rdir';
+    ref->expires = func_003F5D88(ref->aries) + 120000;
+    ref->startTime = func_003F5D88(ref->aries);
+    ref->down[0] = 0;
+    return 0;
+}
+#endif
 
 INCLUDE_ASM("dirtysock/lobbyapi", func_003E8368);
 
@@ -364,6 +481,42 @@ void LobbyApiListFree(LobbyApiRefT* ref, unsigned int kind, DispListT* list)
 #endif
 
 INCLUDE_ASM("dirtysock/lobbyapi", LobbyApiListAdd);
+#ifdef SKIP_ASM
+int LobbyApiListAdd(LobbyApiRefT* ref, unsigned int kind, const char* record)
+{
+    if (kind < 8) {
+        if (ref->lists[kind].hasher == 0) {
+            return -1;
+        }
+        if (kind == 3) {
+            LobbyNameRecordT* entry;
+
+            if (HashStrFind(ref->lists[3].hasher, record) != 0) {
+                return 0;
+            }
+            entry = func_002591E8(sizeof(LobbyNameRecordT));
+            memset(entry, 0, sizeof(LobbyNameRecordT));
+            strcpy(entry->name, record);
+            HashStrAdd(ref->lists[3].hasher, entry->name, DispListAdd(ref->lists[3].list, entry));
+        } else if (kind - 4 < 4) {
+            LobbyRecordT* entry;
+            void* item;
+
+            if (HashStrFind(ref->lists[kind].hasher, ((const LobbyRecordT*)record)->name) != 0) {
+                return 0;
+            }
+            entry = func_002591E8(sizeof(LobbyRecordT));
+            *entry = *(const LobbyRecordT*)record;
+            item = DispListAdd(ref->lists[kind].list, entry);
+            HashStrAdd(ref->lists[kind].hasher, entry->name, item);
+        } else {
+            return -1;
+        }
+        return 1;
+    }
+    return -1;
+}
+#endif
 
 INCLUDE_ASM("dirtysock/lobbyapi", LobbyApiListDel);
 #ifdef SKIP_ASM
@@ -434,6 +587,54 @@ void func_003E8AF8(Func003E8AF8Obj* obj, int tag) {
 #endif
 
 INCLUDE_ASM("dirtysock/lobbyapi", LobbyApiRequestCB);
+#ifdef SKIP_ASM
+int LobbyApiRequestCB(LobbyApiRefT* ref, int tag, const char* request, void* callback, void* userData)
+{
+    LobbyRequestT* queued;
+    char record[0x200];
+    char password[0x20];
+
+    if (ref->status != 'idle' && ref->status != 'auth' && ref->status != 'acct' && ref->status != 'skey') {
+        return -1;
+    }
+    queued = _LobbyApiEnqueueRequestCallback(ref, tag, callback, userData);
+    if (queued == 0) {
+        return -2;
+    }
+
+    if (tag == 'auth' || tag == 'acct' || tag == 'pass') {
+        TagFieldDupl(record, sizeof(record), request);
+        TagFieldSetMerge(record, sizeof(record), ref->config);
+        TagFieldGetString(TagFieldFind(record, "PASS"), password + 1, sizeof(password) - 1, "");
+        if (ref->sessionKey[0] == 0) {
+            TagFieldSetCrypt(record, sizeof(record), "PASS", ref->passKey, password + 1);
+            TagFieldSetNumber(record, sizeof(record), "MASK", ref->passMask);
+        } else {
+            password[0] = '~';
+            CryptSSC2StringEncrypt(password + 1, sizeof(password) - 1, password + 1, ref->sessionKey, 0x10, 0x10);
+            TagFieldSetString(record, sizeof(record), "PASS", password);
+        }
+        request = record;
+    }
+
+    if (tag == 'snap') {
+        unsigned int kind = TagFieldGetNumber(TagFieldFind(request, "CHAN"), 0);
+
+        if (kind - 4 < 4 && ref->lists[kind].hasher != 0) {
+            void* entry;
+
+            while ((entry = HasherFlush(ref->lists[kind].hasher)) != 0) {
+                func_00259210(DispListDel(ref->lists[kind].list, entry));
+            }
+        }
+        ref->unk508 = 0;
+        ref->unk50C++;
+    }
+
+    ProtoAriesSend(ref->aries, tag, 0, request, -1);
+    return queued->id;
+}
+#endif
 
 INCLUDE_ASM("dirtysock/lobbyapi", LobbyApiCancelCB);
 #ifdef SKIP_ASM
@@ -453,6 +654,38 @@ int LobbyApiCancelCB(LobbyApiRefT* ref, int id)
 #endif
 
 INCLUDE_ASM("dirtysock/lobbyapi", LobbyApiPing);
+#ifdef SKIP_ASM
+int LobbyApiPing(LobbyApiRefT* ref, const char* name, unsigned int address, int timeout, void (*callback)(),
+                 void* userData)
+{
+    LobbyRequestT* request;
+    char record[0x100];
+
+    if (ref->status != 'conn' && ref->status != 'idle' && ref->status != 'auth' && ref->status != 'acct') {
+        return -1;
+    }
+    if (ref->ping == 0) {
+        return -2;
+    }
+    if (ref->unk540 >= 0x40) {
+        return -3;
+    }
+    request = _LobbyApiEnqueueRequestCallback(ref, 'ping', callback, userData);
+    if (request == 0) {
+        return -4;
+    }
+    request->address = address;
+    request->expires = func_003F5D88(ref->aries) + timeout;
+    strncpy(request->name, name, sizeof(request->name) - 1);
+
+    record[0] = 0;
+    TagFieldSetString(record, sizeof(record), "NAME", name);
+    TagFieldSetAddress(record, sizeof(record), "ADDR", address);
+    ProtoPingRequestServer(ref->ping, address, record, sizeof(record));
+    ref->unk540++;
+    return request->id;
+}
+#endif
 
 INCLUDE_ASM("dirtysock/lobbyapi", func_003E8F08);
 #ifdef SKIP_ASM
