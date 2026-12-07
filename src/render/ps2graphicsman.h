@@ -148,6 +148,10 @@ public:
     // The draw state last sent to the GS (cGraphicsMan::ActiveDrawState in the PSP build).
     const sDrawState* ActiveDrawState() const;
     virtual void SetViewportWindow(float x, float y, float w, float h, bool flag);
+    virtual void SetViewportWindow(const tRect& rect, bool flag);
+    virtual t4Matrix GetNetMatrix();
+    // Rebuilds the screen transforms when the view changed (PSP name).
+    void ComputeNetMatrix();
     virtual void SetViewportZBias(float bias, const t4Vector& pos); // slot 27 (PSP name and signature)
     virtual int ClipBoundBox(const t4Vector& min, const t4Vector& max, const t4Matrix& transform); // slot 93
     // Unnamed: the cSpeedBoostFX render fills numVertices strip vertices in the returned buffer, then calls

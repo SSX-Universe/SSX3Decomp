@@ -80,6 +80,8 @@ public:
     unsigned int getCurrentThreadId();
     void wait();
     static cAppMan* getAppMan();
+    void prepause() { ExecutionMan->prepause(); } // PSP names
+    void postpause() { ExecutionMan->postpause(); }
     // The application manager (small data, PSP name).
     static cAppMan* TheAppMan;
     void func_00317308(void (*callback)(void* data), void* data);

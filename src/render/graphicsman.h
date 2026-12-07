@@ -271,6 +271,8 @@ public:
     virtual void SetAIUpdatesPerRender(int updates); // slot 16 (July 17 and PSP name; empty on the PS2)
     virtual bool IsRenderReady(); // slot 17
     virtual bool IsRenderIdle(); // slot 18: the video driver waits until it returns true
+    // Sends a draw state to the GS whatever was sent last (PSP name).
+    void ForceActiveDrawState(const sDrawState& state);
     virtual void FlushRenderer(); // slot 19 (PSP name, from cGame::updateStreamLoading)
     virtual void DrawFrame(); // slot 20 (PSP name)
     virtual void PushViewport(); // slot 21 (PSP name)
@@ -328,7 +330,7 @@ public:
     virtual void RemoveScreenGrabTexture(tScreenGrabHandle& handle); // slot 60 (PSP name)
     // slot 61 (PSP name, from the PSP call in cTransitionMan::render)
     virtual void TakeScreenGrab(const tScreenGrabHandle& handle);
-    virtual void UnknownVirtual62();
+    virtual void SetActiveDrawState(const sDrawState& state); // slot 62 (PSP name)
     virtual void UnknownVirtual63();
     virtual void UnknownVirtual64();
     virtual void UnknownVirtual65();
@@ -515,7 +517,9 @@ public:
     /* 0x280 */ char Unknown280[0xC00]; // 256 tTextureRef (ai/rideranim.h), copied in by cPS2GraphicsMan::func_00369690
     /* 0xE80 */ int UnknownE80; // how many of Unknown280 are set
     /* 0xE84 */ sDrawState* m_currentDrawState; // the top of the draw state stack
-    /* 0xE88 */ char UnknownE88[0xBC];
+    /* 0xE88 */ char UnknownE88[0x50];
+    /* 0xED8 */ int m_activeDrawState[6]; // the sDrawState last sent to the GS (constructed elsewhere, so raw words)
+    /* 0xEF0 */ char UnknownEF0[0x54];
     /* 0xF44 */ bool mSkipNextPageFlip; // PSP name (0xF50 there, also just before m_blendedMatrixHistory)
     // The blended matrices seen so far (PSP names), so that near-equal ones share their weights.
     /* 0xF48 */ tMdfBlendedMatrix* m_blendedMatrixHistory;

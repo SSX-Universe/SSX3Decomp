@@ -20,6 +20,9 @@ public:
     virtual int writePacket(const void* data, int size);
     void listen(char* host, unsigned short port);
     void connect(char* host, unsigned short port);
+    virtual void update();
+    void updateConnecting(); // PSP names
+    void updateConnected();
 
     /* 0x0C */ int mState;
     /* 0x10 */ float mLatency;
