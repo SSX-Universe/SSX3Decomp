@@ -116,6 +116,12 @@ tMonsterTrick D_0043D608[24] = {
     { 24, 20000, 2, 3, 0, 0, 0, 3, 70 },
 };
 
+#ifndef SKIP_ASM
+// This unit's .sdata string literals, for its functions linked from asm.
+char D_004A1070[] = "%d";
+char D_004A1078[] = "cHUDFX";
+#endif
+
 INCLUDE_ASM("ai/ridermetrix", gGenTrickName__FPcPC13tTrickNameDefi);
 #ifdef SKIP_ASM
 // Appends a string to the name being built (the terminator is written once, at the end).

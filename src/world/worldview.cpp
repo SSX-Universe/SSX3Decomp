@@ -16,6 +16,15 @@ static inline bool isOverlaping(const tBoundBox& box, const t4Vector& min, const
 }
 #endif
 
+#ifndef SKIP_ASM
+// This unit's .sdata string literals, for its functions linked from asm.
+char D_004A47E8[] = "ASKY";
+char D_004A47F0[] = "BSKY";
+char D_004A47F8[] = "CSKY";
+char D_004A4800[] = "DSKY";
+char D_004A4808[] = "ESKY";
+#endif
+
 INCLUDE_ASM("world/worldview", __10cWorldView);
 #ifdef SKIP_ASM
 cWorldView::cWorldView()

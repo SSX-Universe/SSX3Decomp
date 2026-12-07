@@ -19,6 +19,46 @@
 #include "cfm_sav.h"
 #include "worldpainter/worldpainterquery.h"
 
+#ifndef SKIP_ASM
+// This unit's .sdata string literals, for its functions linked from asm.
+char D_004A2CD0[] = "PROG2 x";
+char D_004A2CD8[] = "PROG2 y";
+char D_004A2CE0[] = "PROG2 z";
+char D_004A2CE8[] = "PROG2 w";
+char D_004A2CF0[] = "Size X";
+char D_004A2CF8[] = "Size Y";
+char D_004A2D00[] = "Scale X";
+char D_004A2D08[] = "Scale Y";
+char D_004A2D10[] = "Alpha";
+char D_004A2D18[] = "Red";
+char D_004A2D20[] = "Green";
+char D_004A2D28[] = "Blue";
+char D_004A2D30[] = "Enable";
+char D_004A2D38[] = "Size";
+char D_004A2D40[] = "Cutoff";
+char D_004A2D48[] = "Density";
+char D_004A2D50[] = "Colour";
+char D_004A2D58[] = "XN Lerp";
+char D_004A2D60[] = "Length";
+char D_004A2D68[] = "End UV";
+char D_004A2D70[] = "Base";
+char D_004A2D78[] = "Bump";
+char D_004A2D80[] = "Noise";
+char D_004A2D88[] = "Base U";
+char D_004A2D90[] = "Inner U";
+char D_004A2D98[] = "Outer U";
+char D_004A2DA0[] = "Render";
+char D_004A2DA8[] = "R";
+char D_004A2DB0[] = "G";
+char D_004A2DB8[] = "B";
+char D_004A2DC0[] = "Height";
+char D_004A2DC8[] = "A";
+char D_004A2DD0[] = "Path Id";
+char D_004A2DD8[] = "Plants";
+char D_004A2DE0[] = "Shadow";
+char D_004A2DE8[] = "Flags";
+#endif
+
 INCLUDE_ASM("main/visualeffectsmenu", __18cRenderTogglesMenu);
 #ifdef SKIP_ASM
 cRenderTogglesMenu::cRenderTogglesMenu()

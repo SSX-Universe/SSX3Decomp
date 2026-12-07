@@ -43,6 +43,51 @@
 extern cUISoundInterface D_004A5A58; // the silent default sound interface
 #endif
 
+#ifndef SKIP_ASM
+// This unit's .sdata string literals, for its functions linked from asm.
+char D_004A1EE0[] = "%S";
+char D_004A1EE8[] = "slash";
+char D_004A1EF0[] = "/";
+char D_004A1EF8[] = "R1_ps2";
+char D_004A1F00[] = "L1_ps2";
+char D_004A1F08[] = "Numb 1";
+char D_004A1F10[] = "Numb 2";
+char D_004A1F18[] = "Numb 3";
+char D_004A1F20[] = "Front";
+char D_004A1F28[] = "peak1";
+char D_004A1F30[] = "peak2";
+char D_004A1F38[] = "peak3";
+char D_004A1F40[] = "pass";
+char D_004A1F48[] = "mdl_0";
+char D_004A1F50[] = "mdl_1";
+char D_004A1F58[] = "mdl_2";
+char D_004A1F60[] = "mdl_3";
+char D_004A1F68[] = "mdl_4";
+char D_004A1F70[] = "1check";
+char D_004A1F78[] = "2check";
+char D_004A1F80[] = "3check";
+char D_004A1F88[] = "4check";
+char D_004A1F90[] = "5check";
+char D_004A1F98[] = "race";
+char D_004A1FA0[] = "explore";
+char D_004A1FA8[] = "check";
+char D_004A1FB0[] = "nocheck";
+char D_004A1FB8[] = "trophy";
+char D_004A1FC0[] = "event_0";
+char D_004A1FC8[] = "event_1";
+char D_004A1FD0[] = "event_2";
+char D_004A1FD8[] = "event_3";
+char D_004A1FE0[] = "event_4";
+char D_004A1FE8[] = "bitmap";
+char D_004A1FF0[] = "stats";
+char D_004A1FF8[] = "trph";
+char D_004A2000[] = "art";
+char D_004A2008[] = "video";
+char D_004A2010[] = "poster";
+char D_004A2018[] = "toys";
+char D_004A2020[] = "%d / %d";
+#endif
+
 INCLUDE_ASM("fe/festaterewards", func_001CE6F0__Fii);
 #ifdef SKIP_ASM
 // The table's size and element meaning are unknown; only the sign of each pair's first byte is read here.
@@ -56,7 +101,7 @@ extern tARGB D_004C6808;
 // The tint given to the icons of a gallery row.
 extern tARGB D_004C6818;
 // A format string retail loads by absolute address (it is the single conversion for the dollar string).
-extern const char D_004A1EE0[];
+extern char D_004A1EE0[];
 
 int func_001CE6F0(int a, int b)
 {
@@ -565,8 +610,8 @@ extern const char D_00466258[];
 extern const char D_00466270[];
 extern const char D_00466288[];
 extern const char D_004A12C0[];
-extern const char D_004A1EE8[];
-extern const char D_004A1EF0[];
+extern char D_004A1EE8[];
+extern char D_004A1EF0[];
 extern const char D_004A1408[];
 // The help text widget name (helptext).
 extern const char D_00460488[];
@@ -2011,10 +2056,10 @@ void cFEStateMountainRoom::onGainFocus(cUIState* state)
 INCLUDE_ASM("fe/festaterewards", onWidgetCreate__20cFEStateMountainRoomP8cUIThing);
 #ifdef SKIP_ASM
 // The widget names "Front" and "peak1" to "peak3", loaded by absolute address.
-extern const char D_004A1F20[];
-extern const char D_004A1F28[];
-extern const char D_004A1F30[];
-extern const char D_004A1F38[];
+extern char D_004A1F20[];
+extern char D_004A1F28[];
+extern char D_004A1F30[];
+extern char D_004A1F38[];
 
 void cFEStateMountainRoom::onWidgetCreate(cUIThing* widget)
 {
@@ -2351,8 +2396,8 @@ void cFEStatePeakRoom::onCreateScreen()
 INCLUDE_ASM("fe/festaterewards", onWidgetCreate__16cFEStatePeakRoomP8cUIThing);
 #ifdef SKIP_ASM
 // The widget names "check" and "nocheck", loaded by absolute address.
-extern const char D_004A1FA8[];
-extern const char D_004A1FB0[];
+extern char D_004A1FA8[];
+extern char D_004A1FB0[];
 // The widget names of the four trophy rows and of their icons.
 extern const char* D_004415E0[4];
 extern const char* D_004415F0[4];
@@ -2601,8 +2646,8 @@ void cFEStateTrophyRoom::onGainFocus(cUIState* state)
 INCLUDE_ASM("fe/festaterewards", onWidgetCreate__18cFEStateTrophyRoomP8cUIThing);
 #ifdef SKIP_ASM
 // The widget names "bitmap" and "stats", loaded by absolute address.
-extern const char D_004A1FE8[];
-extern const char D_004A1FF0[];
+extern char D_004A1FE8[];
+extern char D_004A1FF0[];
 // The names of the title row and the five event rows, and of their "<n>text blocks" backgrounds.
 extern const char* D_00441600[6];
 extern const char* D_00441618[6];

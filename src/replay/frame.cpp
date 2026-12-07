@@ -42,6 +42,19 @@
 
 // Crowd managers (see docs/unnamed_symbols.md) and their replay save and restore.
 
+#ifndef SKIP_ASM
+// This unit's .sdata string literals, for its functions linked from asm.
+char D_004A3440[] = "Counter";
+char D_004A3448[] = "Boost";
+char D_004A3450[] = "Fence";
+char D_004A3458[] = "Flag";
+char D_004A3460[] = "RailMan";
+char D_004A3468[] = "Restore";
+char D_004A3470[] = "Hide";
+char D_004A3478[] = "Object";
+char D_004A3480[] = " ";
+#endif
+
 INCLUDE_ASM("replay/frame", __12cReplayFrame);
 #ifdef SKIP_ASM
 cReplayFrame::cReplayFrame()

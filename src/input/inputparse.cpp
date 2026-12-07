@@ -7,6 +7,34 @@
 #include <stdio.h>
 #include <string.h>
 
+#ifndef SKIP_ASM
+// This unit's .sdata string literals, for its functions linked from asm.
+char D_004A3EF0[] = "button";
+char D_004A3EF8[] = "value";
+char D_004A3F00[] = "held";
+char D_004A3F08[] = "pressed";
+char D_004A3F10[] = "repeat";
+char D_004A3F18[] = "padtype";
+char D_004A3F20[] = "arg";
+char D_004A3F28[] = "config";
+char D_004A3F30[] = "max";
+char D_004A3F38[] = "min";
+char D_004A3F40[] = "pow";
+char D_004A3F48[] = "atan2";
+char D_004A3F50[] = "atan";
+char D_004A3F58[] = "sin";
+char D_004A3F60[] = "cos";
+char D_004A3F68[] = "exp";
+char D_004A3F70[] = "log";
+char D_004A3F78[] = "floor";
+char D_004A3F80[] = "ceil";
+char D_004A3F88[] = "abs";
+char D_004A3F90[] = "sqrt";
+char D_004A3F98[] = "%f";
+char D_004A3FA0[] = "%s%s";
+char D_004A3FA8[] = "include";
+#endif
+
 INCLUDE_ASM("input/inputparse", __15cInputMapParserPCci);
 #ifdef SKIP_ASM
 cInputMapParser::cInputMapParser(const char* file, int length)

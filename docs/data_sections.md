@@ -103,6 +103,11 @@ cGameModeMan* cGameModeMan::instance = 0;
   asm at the end. Don't give them invented names. First used for ai/aistate (ruling of 2026-12-07).
   When typed words sit between the strings, keep address order with several such guarded blocks, each with
   the same comment.
+  Some SKIP_ASM bodies load such a string by absolute address (`%hi/%lo`, not `$gp`) and so refer to it by its
+  `D_` name through an unsized `extern char D_X[]` (fe/festaterewards). Retail's code says those strings were
+  global char arrays in the original, not literals. At the final cleanup they must stay defined (unguarded), placed
+  after their users or kept unsized where the users see them, so the loads stay absolute. Until then they stay
+  in the guarded block.
 - Literals in inline functions of included headers are emitted into every includer's `.sdata`, used or not
   (fe/ovstates.h's cOVState constructor puts `" "` there). Before owning a piece, check that retail's piece has
   such a literal where the build will put it. Drop an include only when the unit doesn't need it (fe/fereal); if

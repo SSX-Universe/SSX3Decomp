@@ -9,6 +9,12 @@
 #include "util/objectinterface.h"
 #include "world/worldcache.h"
 
+#ifndef SKIP_ASM
+// This unit's .sdata string literals, for its functions linked from asm.
+char D_004A4030[] = "InstIds";
+char D_004A4038[] = "Emitter";
+#endif
+
 INCLUDE_ASM("object/particlenode", __13cParticleNodeiP15tInstanceRecordP17tMakeParticleDataP13cInstanceNode);
 #ifdef SKIP_ASM
 // Takes over the instance from the node that drove it before, then starts the particles.

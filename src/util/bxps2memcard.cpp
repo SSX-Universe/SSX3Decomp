@@ -8,6 +8,15 @@
 #include <stdio.h>
 #include "util/bxustr.h"
 
+#ifndef SKIP_ASM
+// This unit's .sdata string literals, for its functions linked from asm.
+char D_004A3948[] = "/%s/%s";
+char D_004A3950[] = "/%s";
+char D_004A3958[] = "%s/%s";
+char D_004A3960[] = "PS2D";
+char D_004A3968[] = " ";
+#endif
+
 INCLUDE_ASM("util/bxps2memcard", func_002C4210__11cPS2MemCard);
 #ifdef SKIP_ASM
 // Starts listing the save directory (up to 6 entries).

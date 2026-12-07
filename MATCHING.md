@@ -12,8 +12,8 @@ Snapshot as of 2026-12-07.
 | | Count | % of total |
 |---|---|---|
 | Matching | 11,023 | 72.97% |
-| Partial | 367 | 2.43% |
-| Not started | 3,716 | 24.60% |
+| Partial | 368 | 2.44% |
+| Not started | 3,715 | 24.59% |
 | **Total** | **15,106** | |
 
 Code matched: 2,006,024 of 3,333,248 bytes (60.18%).
@@ -182,6 +182,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `visualfx/transitionman` | 18 | 0 | 0 | 18 |
 | `ai/control/spincontrol` | 17 | 0 | 2 | 19 |
 | `be/beintoption` | 17 | 0 | 0 | 17 |
+| `render/ps2bezierman` | 12 | 5 | 2 | 19 |
 | `scripter/scriptobjcammgr` | 17 | 0 | 0 | 17 |
 | `sound/icepick/worldsound` | 16 | 1 | 0 | 17 |
 | `ui/uiengine` | 17 | 0 | 0 | 17 |
@@ -196,7 +197,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `object/parentmodifier` | 15 | 1 | 0 | 16 |
 | `realcore/file/cmn/locatbig` | 15 | 1 | 0 | 16 |
 | `realcore/system/ps2/threads` | 16 | 0 | 0 | 16 |
-| `render/ps2bezierman` | 12 | 4 | 3 | 19 |
 | `ui/uidef` | 16 | 0 | 0 | 16 |
 | `ui/uitextscroll` | 16 | 0 | 0 | 16 |
 | `bx/math3d` | 13 | 2 | 0 | 15 |
@@ -26739,17 +26739,17 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cRiderMetrix::evReset(bool)` | Matching | 99.93% | 120 |
 | `cRiderMetrix::updateStaticHUD` | Matching | 99.86% | 4120 |
 | `cRiderMetrix::buildTrickName(tTrickNameDef &, bool, bool, int, int)` | Matching | 99.82% | 2272 |
+| `cHUDFX::set(eHUDFXID, int, float, int)` | Matching | 99.72% | 144 |
 | `cRiderMetrix::earnNameAndPoints(bool, bool, int, int, bool)` | Matching | 99.70% | 1408 |
 | `gGenTrickName(char*, const tTrickNameDef*, int)` | Matching | 99.67% | 1208 |
 | `cRiderMetrix::update` | Matching | 99.55% | 952 |
-| `cHUDFX::set(eHUDFXID, int, float, int)` | Matching | 99.44% | 144 |
 | `gGenMonsterTrickReqName(char*, int, int)` | Matching | 99.04% | 416 |
 | `cRiderMetrix::addToHistory(tTrickNameDef const *)` | Matching | 98.61% | 288 |
 | `cRiderMetrix::losePoints` | Matching | 98.61% | 288 |
 | `cRiderMetrix::updateBonusLevelAndCalcPoints(int &, float, tHoldBonusDB const *, eHUDFXID)` | Matching | 98.44% | 256 |
 | `cRiderMetrix::evAddPoints(int)` | Matching | 98.42% | 256 |
 | `cRiderMetrix::evCheckpoint(int)` | Matching | 98.26% | 232 |
-| `cRiderMetrix::linkToRider(cRider *)` | Matching | 97.96% | 216 |
+| `cRiderMetrix::linkToRider(cRider *)` | Matching | 98.15% | 216 |
 | `cRiderMetrix::evReleaseGrab(eTrickNameGrab)` | Matching | 97.92% | 192 |
 | `cRiderMetrix::evTakeoff(bool, bool)` | Matching | 97.92% | 192 |
 | `cRiderMetrix::addToComboChain(int)` | Matching | 97.90% | 192 |
@@ -26760,9 +26760,9 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cRiderMetrix::addHUDfx(eHUDFXID, int, float, int)` | Matching | 97.50% | 160 |
 | `cRiderMetrix::evUberGrindEnd(int)` | Matching | 97.50% | 160 |
 | `cRiderMetrix::evPressEnd` | Matching | 97.50% | 160 |
+| `cHUDFX::setAsync(eHUDFXID, int, float, int)` | Matching | 97.25% | 160 |
 | `cRiderMetrix::allocHUDfx(eHUDFXID)` | Matching | 97.22% | 144 |
 | `cRiderMetrix::addGrab(eTrickNameGrab)` | Matching | 97.06% | 136 |
-| `cHUDFX::setAsync(eHUDFXID, int, float, int)` | Matching | 97.00% | 160 |
 | `cRiderMetrix::evCollectMultiplier(float)` | Matching | 96.67% | 120 |
 | `cHUDFX::setAsync(eHUDFXID, char const *, float, int)` | Matching | 96.43% | 112 |
 | `cRiderMetrix::addTrick(tTrickNameDef const *, bool)` | Matching | 96.39% | 112 |
@@ -30367,6 +30367,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFEStateRewardGalleryBase::purgeIcons` | Matching | 97.88% | 192 |
 | `cFEStateRewardGalleryBase::loadRewards` | Matching | 97.83% | 184 |
 | `cFEStateRewardGalleryBase::loadIcons` | Matching | 97.70% | 176 |
+| `cFEStateMountainRoom::onCreateScreen` | Matching | 97.50% | 256 |
 | `cFEStatePreviewReward::~cFEStatePreviewReward(void)` | Matching | 97.45% | 160 |
 | `cFEStateRewardsRoom::func_001D4F90(int, cUIThing *)` | Matching | 97.38% | 168 |
 | `cFEStateMountainRoom::cFEStateMountainRoom(cUIEngine *, char)` | Partial | 97.38% | 640 |
@@ -30376,7 +30377,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFEStateRewardGalleryVideos::allocRewards` | Matching | 97.37% | 152 |
 | `cFEStateRewardGalleryToys::allocRewards` | Matching | 97.37% | 152 |
 | `cFEStateRewardGalleryCheatChars::allocRewards` | Matching | 97.37% | 152 |
-| `cFEStateMountainRoom::onCreateScreen` | Matching | 97.34% | 256 |
 | `cFEStateMountainRoom::~cFEStateMountainRoom(void)` | Matching | 97.32% | 152 |
 | `cFEStateRewardGalleryBase::getIconID(char const *)` | Matching | 97.22% | 144 |
 | `cFEStateRewardsRoom::cFEStateRewardsRoom(cUIEngine *, char, int)` | Matching | 97.11% | 152 |
@@ -31036,7 +31036,10 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cInputMapParser::skipPastSemicolon` | Matching | 100.00% | 104 |
 | `cInputMapParser::newParseNode` | Matching | 100.00% | 64 |
 | `cInputMapParser::freeParseNode(cInputMapParser::tParseNode *)` | Matching | 100.00% | 176 |
+| `cInputMapParser::lookupButtonName(char const *)` | Matching | 100.00% | 232 |
+| `cInputMapParser::lookupModifierName(char const *)` | Matching | 100.00% | 176 |
 | `cInputMapParser::configToRegister(int)` | Matching | 100.00% | 8 |
+| `cInputMapParser::readToken` | Matching | 100.00% | 5544 |
 | `cInputMapParser::parseStatement` | Matching | 100.00% | 392 |
 | `cInputMapParser::parseAnd` | Matching | 100.00% | 408 |
 | `cInputMapParser::parseCompare` | Matching | 100.00% | 552 |
@@ -31055,20 +31058,17 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cInputPreProcessor::error(cInputPreProcessor::tInputSource &, char const *, char const *, char const *)` | Matching | 100.00% | 8 |
 | `cInputMapParser::compileParseNode(cInputMapParser::tParseNode *, int &, tInputOpCode *, int, eButtonModifiers)` | Matching | 99.99% | 2128 |
 | `cInputMapParser::parseUnaryFunc(cInputMapParser::eNodeType)` | Matching | 99.98% | 528 |
-| `cInputMapParser::readToken` | Matching | 99.90% | 5544 |
-| `cInputPreProcessor::readCmdLine(cInputPreProcessor::tInputSource &, char const *, char const *)` | Matching | 99.88% | 824 |
+| `cInputPreProcessor::readCmdLine(cInputPreProcessor::tInputSource &, char const *, char const *)` | Matching | 99.98% | 824 |
+| `cInputMapParser::lookupConfigName(char const *)` | Matching | 99.91% | 448 |
 | `cInputExec::execute(cInputPad *, tInputOpCode *)` | Matching | 99.85% | 2808 |
-| `cInputMapParser::lookupButtonName(char const *)` | Matching | 99.83% | 232 |
-| `cInputMapParser::lookupConfigName(char const *)` | Matching | 99.64% | 448 |
 | `cInputMapParser::parseBinaryFunc(cInputMapParser::eNodeType)` | Matching | 99.32% | 608 |
-| `cInputMapParser::lookupModifierName(char const *)` | Matching | 99.09% | 176 |
 | `cInputMapParser::parseOr` | Matching | 98.98% | 392 |
 | `cInputMapParser::compileUnaryNode(cInputMapParser::tParseNode *, int &, tInputOpCode *, int, eInputOpCodes, eButtonModifiers)` | Matching | 98.94% | 376 |
 | `cInputMapParser::parseExpression` | Matching | 98.81% | 336 |
+| `cInputPreProcessor::readFile(char const *, char const *)` | Matching | 98.15% | 216 |
 | `cInputMapParser::compileStatement(char const *, tInputOpCode *, int, eButtonModifiers)` | Matching | 98.08% | 208 |
 | `cInputPreProcessor::writeChar(char)` | Matching | 98.08% | 208 |
 | `cInputMapParser::cInputMapParser(char const *, int)` | Matching | 98.06% | 216 |
-| `cInputPreProcessor::readFile(char const *, char const *)` | Matching | 97.96% | 216 |
 | `cInputMapParser::lookupIdentifierName(char const *)` | Matching | 97.22% | 144 |
 | `cInputExec::getRegister(int)` | Matching | 97.06% | 136 |
 | `cInputPreProcessor::writeString(char const *)` | Matching | 95.45% | 88 |
@@ -32208,25 +32208,25 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `func_002501A8` | Matching | 100.00% | 32 |
 | `func_002501C8` | Matching | 100.00% | 32 |
+| `cSplashTogglesMenu::cSplashTogglesMenu(void)` | Matching | 99.93% | 3392 |
+| `cRenderTogglesMenu::cRenderTogglesMenu(void)` | Matching | 99.92% | 2832 |
+| `cLightGlowMenu::cLightGlowMenu(void)` | Matching | 99.92% | 1880 |
 | `cSnowfallTogglesMenu::cSnowfallTogglesMenu(void)` | Matching | 99.91% | 888 |
 | `cPowerUpFXTogglesMenu::cPowerUpFXTogglesMenu(void)` | Matching | 99.90% | 1048 |
-| `cSplashTogglesMenu::cSplashTogglesMenu(void)` | Matching | 99.90% | 3392 |
-| `cRenderTogglesMenu::cRenderTogglesMenu(void)` | Matching | 99.86% | 2832 |
-| `cLightGlowMenu::cLightGlowMenu(void)` | Matching | 99.85% | 1880 |
-| `cDetailSystemMenu::cDetailSystemMenu(void)` | Matching | 99.85% | 792 |
+| `cPathArrowMenu::cPathArrowMenu(void)` | Matching | 99.90% | 1088 |
+| `cVisualEffectsTestMenu::cVisualEffectsTestMenu(void)` | Matching | 99.90% | 1112 |
+| `cDetailSystemMenu::cDetailSystemMenu(void)` | Matching | 99.90% | 792 |
+| `cDepthFogMenu::cDepthFogMenu(void)` | Matching | 99.89% | 648 |
+| `cShadowMenu::cShadowMenu(void)` | Matching | 99.88% | 728 |
 | `cFlagsMenu::cFlagsMenu(void)` | Matching | 99.81% | 256 |
-| `cScreenTintMenu::cScreenTintMenu(void)` | Matching | 99.72% | 2448 |
-| `cShadowMenu::cShadowMenu(void)` | Matching | 99.72% | 728 |
-| `cDepthFogMenu::cDepthFogMenu(void)` | Matching | 99.70% | 648 |
-| `cPathArrowMenu::cPathArrowMenu(void)` | Matching | 99.65% | 1088 |
-| `cVisualEffectsTestMenu::cVisualEffectsTestMenu(void)` | Matching | 99.62% | 1112 |
-| `cBoardTrailMenu::cBoardTrailMenu(void)` | Matching | 99.54% | 1512 |
-| `cPlantsMenu::cPlantsMenu(void)` | Matching | 99.41% | 896 |
-| `cShellRendererMenu::cShellRendererMenu(void)` | Matching | 99.24% | 680 |
-| `cSnowSurfaceMenu::cSnowSurfaceMenu(void)` | Matching | 98.95% | 600 |
-| `cTubeMenu::cTubeMenu(void)` | Matching | 98.82% | 528 |
+| `cScreenTintMenu::cScreenTintMenu(void)` | Matching | 99.75% | 2448 |
+| `cBoardTrailMenu::cBoardTrailMenu(void)` | Matching | 99.65% | 1512 |
+| `cPlantsMenu::cPlantsMenu(void)` | Matching | 99.45% | 896 |
+| `cShellRendererMenu::cShellRendererMenu(void)` | Matching | 99.29% | 680 |
+| `cSnowSurfaceMenu::cSnowSurfaceMenu(void)` | Matching | 99.22% | 600 |
+| `cTubeMenu::cTubeMenu(void)` | Matching | 99.12% | 528 |
 | `func_0024E8D8` | Matching | 98.59% | 3560 |
-| `cHeightFogMenu::cHeightFogMenu(void)` | Matching | 98.41% | 320 |
+| `cHeightFogMenu::cHeightFogMenu(void)` | Matching | 98.54% | 320 |
 | `func_0024D6D0(int, ...)` | Matching | 93.75% | 64 |
 | `cVisualEffectsMainMenu::onGainFocus(cMenuSys *)` | Matching | 87.50% | 32 |
 | `cVisualEffectsMainMenu::onLoseFocus` | Matching | 87.50% | 32 |
@@ -33171,7 +33171,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cMultiParticleMan::~cMultiParticleMan(void)` | Matching | 99.97% | 120 |
 | `cMultiParticle::update` | Matching | 99.88% | 32 |
 | `cMultiParticle::cMultiParticle(cBxReplayFrame *)` | Matching | 98.61% | 288 |
-| `cMultiParticle::setupMultiParticle` | Matching | 98.12% | 256 |
+| `cMultiParticle::setupMultiParticle` | Matching | 98.44% | 256 |
 | `cMultiParticleMan::readFromReplayFrame(cBxReplayFrame *)` | Matching | 97.73% | 176 |
 | `cMultiParticle::cMultiParticle(tParticleData *, int)` | Matching | 97.62% | 168 |
 | `cMultiParticle::~cMultiParticle(void)` | Matching | 96.88% | 128 |
@@ -34454,7 +34454,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `render/ps2bezierman`
 
-12 matching, 4 partial, 3 not started (19 total)
+12 matching, 5 partial, 2 not started (19 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -34468,9 +34468,10 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cPS2BezierMan::func_0038C788(int, int)` | Matching | 99.34% | 640 |
 | `cPS2BezierMan::func_0038D968(unsigned long *&)` | Matching | 99.34% | 616 |
 | `cPS2BezierMan::AddPatch(tPatchRecord *, unsigned char const *, int const *, bool, tLightMats *)` | Matching | 99.06% | 424 |
-| `cPS2BezierMan::func_0038D168(tUnknownBezierCacheEntry const *, tPatchRecord const *, int, tUnknownVifCacheEntry *, tUnknownPatchEntry const *, unsigned long *&)` | Partial | 98.69% | 736 |
+| `cPS2BezierMan::func_0038D168(tUnknownBezierCacheEntry const *, tPatchRecord const *, int, int const *, tUnknownPatchEntry const *, unsigned long *&)` | Partial | 98.69% | 736 |
+| `cPS2BezierMan::func_0038CA70(int, int, tUnknownPatchEntry const *, unsigned long *&)` | Partial | 97.40% | 944 |
 | `cPS2BezierMan::func_0038D690(tPatchRecord const *, tUnknownPatchEntry const *, unsigned long *&)` | Partial | 96.02% | 728 |
-| `cPS2BezierMan::func_0038D448(int, tUnknownVifCacheEntry *, tUnknownPatchEntry const *, int, unsigned long *&)` | Partial | 93.71% | 496 |
+| `cPS2BezierMan::func_0038D448(int, int const *, tUnknownPatchEntry const *, int, unsigned long *&)` | Partial | 93.71% | 496 |
 | `func_0038D668(float*)` | Matching | 90.00% | 40 |
 | `cPS2BezierMan::Reset` | Matching | 87.50% | 32 |
 | `cPS2BezierMan::ClearPatches` | Matching | 83.33% | 24 |
@@ -34638,7 +34639,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cReplay::restoreBucket(int, cReplayFramePtr *)` | Matching | 99.97% | 152 |
 | `cReplay::saveFrame(cReplayFramePtr *)` | Matching | 99.90% | 368 |
 | `cReplay::restoreFrame(cReplayFramePtr *)` | Matching | 99.89% | 464 |
-| `cReplay::restoreObject(int, cReplayFramePtr *)` | Matching | 99.36% | 1128 |
+| `cReplay::restoreObject(int, cReplayFramePtr *)` | Matching | 99.65% | 1128 |
 | `cReplayHighlight::begin(cReplayFrame *, tRiderStats const *)` | Matching | 98.57% | 280 |
 | `cReplay::restoreDeadBucket(cReplayFramePtr *)` | Matching | 98.47% | 264 |
 | `cReplay::saveBucket(cReplayFramePtr *, int)` | Matching | 98.42% | 256 |
@@ -37357,15 +37358,15 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cUITextureBank::getTextureByHashname(unsigned int)` | Matching | 100.00% | 56 |
 | `cUIFontInterface::getFontByHashName(unsigned int)` | Matching | 100.00% | 72 |
 | `cUIFontInterface::addFontEntry(int, char *, unsigned int)` | Matching | 100.00% | 56 |
-| `cUIFontInterface::loadFonts` | Matching | 99.77% | 176 |
-| `cUITextureBank::setData(char const *, char *)` | Matching | 99.24% | 584 |
+| `cUIFontInterface::loadFonts` | Matching | 100.00% | 176 |
+| `cUITextureBank::setData(char const *, char *)` | Matching | 99.31% | 584 |
 | `cUIEngine::render2D` | Matching | 99.19% | 544 |
 | `cUIEngine::addScreenByHashName(cUIState *, unsigned int, cUIScreen *)` | Matching | 98.46% | 312 |
 | `cUIEngine::~cUIEngine(void)` | Matching | 98.08% | 208 |
 | `cUITextureBank::~cUITextureBank(void)` | Matching | 97.88% | 192 |
+| `cUIEngine::loadFile(char const *)` | Matching | 96.88% | 128 |
 | `cUIFontInterface::setData(tUIFontTableHeader *)` | Matching | 96.88% | 128 |
 | `cUIFontInterface::purgeFonts` | Matching | 96.67% | 120 |
-| `cUIEngine::loadFile(char const *)` | Matching | 96.56% | 128 |
 | `cUIEngine::render3D` | Matching | 87.50% | 32 |
 
 ### `ui/uigroup`
@@ -37692,9 +37693,13 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cPS2MemCard::DeleteFileSlot(int)` | Matching | 100.00% | 32 |
 | `cPS2MemCard::GetDataSize` | Matching | 100.00% | 8 |
 | `cPS2MemCard::SetDataSize(int)` | Matching | 100.00% | 8 |
+| `cPS2MemCard::func_002C4410` | Matching | 100.00% | 112 |
+| `cPS2MemCard::StartFileSlotWrite(unsigned short const *, char *, int)` | Matching | 100.00% | 120 |
+| `cPS2MemCard::StartFileSlotWrite(char const *, char *, int)` | Matching | 100.00% | 120 |
 | `cPS2MemCard::StartFileSlotWrite(int, char *, int)` | Matching | 100.00% | 96 |
 | `cPS2MemCard::WriteData(char *, int)` | Matching | 100.00% | 40 |
 | `cPS2MemCard::IsWriteWaiting` | Matching | 100.00% | 16 |
+| `cPS2MemCard::func_002C4788(char const *, char *, int)` | Matching | 100.00% | 120 |
 | `cPS2MemCard::ReadData(char *, int)` | Matching | 100.00% | 40 |
 | `cPS2MemCard::IsReadWaiting` | Matching | 100.00% | 16 |
 | `cPS2MemCard::IsBusy` | Matching | 100.00% | 40 |
@@ -37740,23 +37745,19 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cPS2MemCard::func_002C6B00` | Matching | 99.95% | 80 |
 | `cPS2MemCard::func_002C6A28` | Matching | 99.93% | 56 |
 | `cPS2MemCard::CleanUp` | Matching | 99.91% | 136 |
-| `cPS2MemCard::StartFileSlotWrite(unsigned short const *, char *, int)` | Matching | 99.67% | 120 |
-| `cPS2MemCard::StartFileSlotWrite(char const *, char *, int)` | Matching | 99.67% | 120 |
-| `cPS2MemCard::func_002C4788(char const *, char *, int)` | Matching | 99.67% | 120 |
-| `cPS2MemCard::func_002C4410` | Matching | 99.64% | 112 |
 | `cPS2MemCard::GetDeviceName(int, unsigned short *, int)` | Matching | 99.52% | 176 |
 | `cPS2MemCard::func_002C53E0(int, unsigned short *)` | Matching | 99.40% | 240 |
 | `cPS2MemCard::GetTitleString(int, unsigned short *)` | Matching | 98.30% | 344 |
 | `cPS2MemCard::func_002C6280` | Matching | 98.21% | 224 |
-| `cPS2MemCard::func_002C42B0` | Matching | 97.59% | 184 |
+| `cPS2MemCard::func_002C42B0` | Matching | 97.80% | 184 |
 | `cPS2MemCard::GetNumFiles` | Matching | 96.67% | 120 |
 | `cPS2MemCard::func_002C69A0` | Matching | 96.12% | 104 |
 | `cPS2MemCard::CheckDevice(int)` | Matching | 95.83% | 96 |
 | `cPS2MemCard::func_002C50E0` | Matching | 95.58% | 96 |
+| `cPS2MemCard::CreateFileSlot(char const *)` | Matching | 95.45% | 88 |
+| `cPS2MemCard::CreateFileSlot(unsigned short const *)` | Matching | 95.45% | 88 |
 | `cPS2MemCard::StartFileSlotRead(int, char *, int)` | Matching | 95.45% | 88 |
 | `cPS2MemCard::func_002C4388` | Matching | 95.41% | 88 |
-| `cPS2MemCard::CreateFileSlot(char const *)` | Matching | 95.00% | 88 |
-| `cPS2MemCard::CreateFileSlot(unsigned short const *)` | Matching | 95.00% | 88 |
 | `cPS2MemCard::ClearCardChanged` | Matching | 93.75% | 64 |
 | `cPS2MemCard::func_002C6CE0(char const *)` | Matching | 92.86% | 56 |
 | `cPS2MemCard::func_002C54D0(int, char *)` | Matching | 91.67% | 48 |
@@ -38835,8 +38836,8 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cWorldView::activateSection(unsigned int)` | Matching | 100.00% | 112 |
 | `cWorldView::deactivateSection(unsigned int)` | Matching | 100.00% | 72 |
 | `cWorldView::getWorldBoundBox` | Matching | 100.00% | 8 |
+| `cWorldView::update` | Matching | 99.99% | 768 |
 | `cWorldView::recursiveTreeFocus(tBxBSPNode *, eStreamFocusID, bool)` | Matching | 99.99% | 688 |
-| `cWorldView::update` | Matching | 99.73% | 768 |
 | `cWorldView::getDistanceToBox(t4Vector const &, t4Vector const &, t4Vector const &)` | Matching | 99.15% | 472 |
 | `cWorldView::recursiveIsValid(tBxBSPNode *, tBoundBox const &, bool &)` | Matching | 99.06% | 424 |
 | `cWorldView::refreshStreamFocus(eStreamFocusID)` | Matching | 98.32% | 240 |
