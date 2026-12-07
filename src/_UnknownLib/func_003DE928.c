@@ -1,3 +1,44 @@
 #include "common.h"
 
 INCLUDE_ASM("_UnknownLib/func_003DE928", func_003DE928);
+#ifdef SKIP_ASM
+void MEM_clear(void* dest, int count);
+void MEM_copy(void* dest, const void* source, int count);
+
+typedef struct {
+    int Unknown00; // the size
+    char Unknown04[8];
+    int Unknown0C;
+    int Unknown10;
+    int Unknown14;
+    int Unknown18;
+    int Unknown1C;
+    char Unknown20[4];
+} tUnknown00450C10;
+
+typedef struct {
+    int Unknown0;
+    int Unknown4;
+    int Unknown8;
+    int UnknownC;
+} tUnknown00450C58;
+
+extern tUnknown00450C10 D_00450C10;
+extern int D_00450C50[];
+extern tUnknown00450C58 D_00450C58;
+
+// Writes the settings back into a block that starts with its size.
+int func_003DE928(int* settings)
+{
+    int size = *settings;
+    if (size > 0x24) {
+        MEM_clear(settings, size);
+    }
+    D_00450C10.Unknown18 = D_00450C58.Unknown0;
+    D_00450C10.Unknown10 = D_00450C58.Unknown4;
+    D_00450C10.Unknown14 = D_00450C58.UnknownC != 0;
+    D_00450C10.Unknown1C = D_00450C50[0];
+    MEM_copy(settings, &D_00450C10, size);
+    return 1;
+}
+#endif
