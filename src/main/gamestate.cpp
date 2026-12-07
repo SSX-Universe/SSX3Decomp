@@ -48,7 +48,13 @@ void cGameState::gotoNextState()
 }
 #endif
 
-INCLUDE_ASM("main/gamestate", func_00233AD0);
+INCLUDE_ASM("main/gamestate", preloadNextState__10cGameStatei);
+#ifdef SKIP_ASM
+void cGameState::preloadNextState(int nextState)
+{
+    mpGame->setPreloadState(nextState);
+}
+#endif
 
 INCLUDE_ASM("main/gamestate", writeToReplayFrame__10cGameStateP15cReplayFramePtr);
 #ifdef SKIP_ASM
