@@ -8592,6 +8592,7 @@ MoveToAgeQueueTail__15cAIFwdDiffCacheP10tAIFwdDiff = 0x00327AC0; //type:func
 RemoveFromHash__15cAIFwdDiffCacheP10tAIFwdDiff = 0x00327B30; //type:func
 AddToHash__15cAIFwdDiffCacheP10tAIFwdDiff = 0x00327BB0; //type:func
 TesselatePatch__15cAIFwdDiffCacheRC12tPatchRecordP10tAIFwdDiff = 0x00327C00; //type:func
+InitializeCache__15cAIFwdDiffCacheP10tAIFwdDiff = 0x00327C68; //type:func
 __as__12bxSphereTreeRC12bxSphereTree = 0x00327CC8; //type:func
 Load__12bxSphereTreePUci = 0x00327DA8; //type:func
 IsRiderTreeCollision__12bxSphereTreePC16cRiderSphereTreeR8t4VectorT2 = 0x00327F18; //type:func
