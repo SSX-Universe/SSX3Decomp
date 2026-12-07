@@ -1738,24 +1738,27 @@ luno::cLunoVar MiniAvalancheFunc(int numArgs, luno::cLunoCArg* args)
     tMiniAvalancheData* params = &data;
     GET_SCRIPT_ARGS(params, &sDefaults, sTypes, numArgs, args);
 
-    int id = params->Id;
-    _tResourceID* instIds = params->InstId;
+    // The declaration order below and the read of Id through p (p is then the InstId pointer) give
+    // retail registers and its ori for the InstId pointer; see docs/problematic_functions.md.
+    int* p = &params->Id;
+    int id = *p++;
     int* types = params->Type;
-    float* life = params->Life;
-    float* fadeIn = params->FadeIn;
-    float* fadeOut = params->FadeOut;
     float* speed = params->Speed;
+    float* fadeOut = params->FadeOut;
+    float* fadeIn = params->FadeIn;
+    float* life = params->Life;
+    _tResourceID* instIds = (_tResourceID*)p;
     for (int i = 0; i < 8; i++) {
         if (instIds->m_ID != 0xFFFFFFFF) {
             tInstanceRecord* inst = cWorld::getTheWorld()->getInstanceResource(*instIds);
             cAvalanche::addAvalancheNode(id, inst, *types, *life, *fadeIn, *fadeOut, *speed);
         }
-        instIds++;
         types++;
-        life++;
-        fadeIn++;
-        fadeOut++;
         speed++;
+        fadeOut++;
+        fadeIn++;
+        life++;
+        instIds++;
     }
     return D_004C9098;
 }
