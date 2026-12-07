@@ -718,7 +718,7 @@ struct SNDUSERDATACBINFO {
     /* 0x10 */ int sndstrmrequest;
 };
 void SNDBANKI_userdatacallback(SNDIPATCHHEADER* patch, int event); // tells the user-data clients
-void SNDpitchbend(int handle, int bend); // sets a playing sound's pitch bend
+int SNDpitchbend(int handle, int bend); // returns the voice, 0 if the bend is unchanged or unused, or negative if not playing
 int SNDBANKI_alloc(void);
 void SNDPKTPLAYI_flushcallbackdata(void);
 int SNDPKTPLAYI_gethighchannel(int key, int numchan);
