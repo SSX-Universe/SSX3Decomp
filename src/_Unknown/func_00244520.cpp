@@ -18,4 +18,6 @@
 #include "main/streampause.h"
 
 INCLUDE_ASM("_Unknown/func_00244520", setManager__16cGameModeHandlerP12cGameModeMan);
+#ifdef SKIP_ASM
 // The inline setter's out-of-line copy (#pragma implementation of main/gamemodeman.h).
+#endif
