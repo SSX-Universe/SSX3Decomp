@@ -2,6 +2,7 @@
 #include "render/playerlights.h"
 #include "ai/airpredictor.h"
 #include "render/graphicsman.h"
+#include "render/font.h"
 #include "render/irradiance.h"
 #include "eamath.h"
 #include "be/beintstat.h"
@@ -1734,6 +1735,39 @@ void cRider::flushActiveLights()
 #endif
 
 INCLUDE_ASM("ai/rider", func_00122680);
+#ifdef SKIP_ASM
+// Sets up screen space for debug text unless D_004A4540 is set. Nothing is drawn now: only the state changes of
+// whatever printed here are left. The do-while gives retail's alignment of the exit label, and the second shadow
+// offset stores y first in source to get retail's store order.
+extern "C" void func_00122680()
+{
+    if (D_004A4540) {
+        return;
+    }
+    do {
+        cFont* font = SSXApp->getGame()->getDebugFont();
+        font->clearScale();
+        cGraphicsMan::TheGraphicsMan->PushViewport();
+        cGraphicsMan::TheGraphicsMan->PushView();
+        cGraphicsMan::TheGraphicsMan->PushDrawState();
+        cGraphicsMan::TheGraphicsMan->SetDrawState(sDrawState::s_defaultDrawState);
+        cGraphicsMan::TheGraphicsMan->SetTexture(-1, 0);
+        cGraphicsMan::TheGraphicsMan->SetViewportOrthographic(0.0f, 0.0f, 640.0f, 480.0f, 0.0f, 1.0f, false, false);
+        cGraphicsMan::TheGraphicsMan->SetView(t4Matrix::Identity);
+        cGraphicsMan::TheGraphicsMan->CurrentDrawState()->setDrawLayer(24);
+        cGraphicsMan::TheGraphicsMan->CurrentDrawState()->blendMode(5);
+        font->setShadowOffset(t2Vector(2.0f, 2.0f));
+        t2Vector none;
+        none.y = 0.0f;
+        none.x = 0.0f;
+        font->setShadowOffset(none);
+        tARGB colour; // unused: retail's frame has room for it
+        cGraphicsMan::TheGraphicsMan->PopView();
+        cGraphicsMan::TheGraphicsMan->PopViewport();
+        cGraphicsMan::TheGraphicsMan->PopDrawState();
+    } while (0);
+}
+#endif
 
 INCLUDE_ASM("ai/rider", RenderShadow__6cRider);
 #ifdef SKIP_ASM

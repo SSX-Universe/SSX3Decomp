@@ -39,7 +39,6 @@
 void func_002668E8(void* object);
 
 // Set when the command line turns the HUD off.
-extern int D_004A4540;
 
 // The 2D renderer object (one byte; created here, its class isn't named yet).
 extern void* D_004A28AC;
