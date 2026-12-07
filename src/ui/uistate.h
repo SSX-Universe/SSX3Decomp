@@ -82,6 +82,9 @@ public:
 
     // Show or hide the named screen object, if there is one.
     void updateScreens();
+    // Set the visibility of every screen whose root group is visible (PSP names; inlined there).
+    void hideScreens();
+    void showScreens();
     void showObjSafe(char* name);
     void hideObjSafe(char* name);
     void addScreen(cUIScreen* screen);
