@@ -2,6 +2,7 @@
 #define CROWDRENDER2D_H
 
 #include "common.h"
+#include "shape.h"
 
 // How a 2D crowd animation steps through its frames (PSP names).
 enum eAnimPlayType {
@@ -28,12 +29,34 @@ struct tUnknownCrowdAnim2D {
 // A table of 0xFFFFFFFF words in .data; only its first word is read (by func_002DB9C8).
 extern int D_00445DD0[];
 
+// What the 2D crowd renderer keeps (name unknown); func_002DB748 fills it. Size 0x10.
+struct tUnknownCrowdRender2D {
+    /* 0x0 */ char* Unknown00; // the loaded shape file
+    /* 0x4 */ int Unknown04;   // width of the first shape
+    /* 0x8 */ int Unknown08;   // height of the first shape
+    /* 0xC */ int Unknown0C; // the first byte of the shape's header
+};
+
+// One set of crowd textures (name unknown). Size 0xD8.
+struct tUnknownCrowdTexSet {
+    /* 0x00 */ int Unknown00;
+    /* 0x04 */ int Unknown04;          // number of shapes in the set
+    /* 0x08 */ char Unknown08[16][5];  // their names in the shape file
+    /* 0x58 */ SHAPE* Unknown58[16];   // the located shapes
+    /* 0x98 */ int Unknown98[16];      // their texture IDs in the graphics manager
+};
+
+// The texture sets in .data (one).
+extern tUnknownCrowdTexSet D_00445D38[1];
+// The shape file's name.
+extern const char D_004875C0[];
+
 // 2D crowd rendering. These functions have no PSP counterpart and keep func_ names until the class is known
 // (see docs/unnamed_symbols.md).
 void* func_002DB6D8(void* object);
 void func_002DB700(void* object, int flags);
-void func_002DB748();
-int func_002DB890(int* object);
+void func_002DB748(tUnknownCrowdRender2D* crowd);
+void func_002DB890(tUnknownCrowdRender2D* crowd);
 void* func_002DB980(void* data);
 void func_002DBAC0(void* anim); // advances a crowd animation
 void* func_002DB9C8(void* memory, void* data);

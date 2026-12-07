@@ -105,6 +105,12 @@ void cFEStateMPCircuit::func_001A34A8()
 #endif
 
 INCLUDE_ASM("fe/festatempcircuit", func_001A34B0);
+#ifdef SKIP_ASM
+extern "C" int func_001A34B0()
+{
+    return -1;
+}
+#endif
 
 // The most locked peaks (of peaks 1 and 2) either human rider has (unnamed; no callers in code, no PSP counterpart).
 INCLUDE_ASM("fe/festatempcircuit", func_001A34B8__Fv);
