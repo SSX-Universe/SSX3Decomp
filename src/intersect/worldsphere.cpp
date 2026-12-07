@@ -1,4 +1,5 @@
 #include "common.h"
+#include "eamath.h"
 #include "intersect/worldsphere.h"
 #include "intersect/intersectinfo.h"
 #include "intersect/tree.h"
@@ -188,6 +189,6 @@ bool cWorldSphere::isIntersectingPlane(const t4Vector& normal, const t4Vector& p
 {
     float offset = func_003300F8(normal, point);
     dist = normal * cen + offset;
-    return fabsf(dist) < rad;
+    return EA::Math::fAbs(dist) < rad;
 }
 #endif
