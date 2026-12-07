@@ -9,6 +9,9 @@
 #include "ui/uimenu.h"
 #include "ui/uitextscroll.h"
 #include "bx/hashname.h"
+#include "render/font.h"
+#include "render/graphicsman.h"
+#include "util/menu.h"
 
 INCLUDE_ASM("fe/festatecredits", __17cFEOptionsCreditsP9cUIEngine);
 #ifdef SKIP_ASM
@@ -139,6 +142,88 @@ INCLUDE_RODATA("fe/festatecredits", D_0045DC30);
 INCLUDE_RODATA("fe/festatecredits", D_0045DC40);
 
 INCLUDE_ASM("fe/festatecredits", onRender2D__17cFEOptionsCredits);
+#ifdef SKIP_ASM
+// Draws the visible credits lines centred, scrolled by mScrollPos. A "~" line shows the icon, a "^" line is drawn
+// white at the scroll's scale, the rest in its colour slightly smaller. The scroll position wraps at either end.
+void cFEOptionsCredits::onRender2D()
+{
+    if (Unknown5C) {
+        t3Vector pos = Unknown5C->mPosition;
+        t3Vector scale = Unknown5C->mScale;
+        t3Vector size;
+        Unknown5C->getSize(size);
+        cFont* font = Unknown5C->getFont();
+        if (font) {
+            float charHeight = font->getMaxCharHeight();
+            float lineScale = scale.y;
+            float areaHeight = size.y;
+            tARGB headerColour(1.0f, 1.0f, 1.0f, 1.0f);
+            tARGB colour = Unknown5C->mColour;
+            bool iconShown = false;
+            cGraphicsMan::TheGraphicsMan->SetDrawLayer(21);
+            char lineHeight = static_cast<int>(lineScale * charHeight) + 3;
+            int firstLine = mScrollPos / lineHeight;
+            int offset = mScrollPos % lineHeight;
+            char numLines = static_cast<int>(areaHeight / lineHeight);
+            if (offset < 0) {
+                offset = -mScrollPos % lineHeight;
+            }
+            for (int i = 0; i < numLines; i++) {
+                unsigned short* string = Unknown5C->getStringByIndex(i + firstLine);
+                if (string) {
+                    while (*string == ' ') {
+                        string++;
+                    }
+                    t3Vector linePos = pos;
+                    if (mScrollPos > 0) {
+                        linePos.y -= offset;
+                    } else {
+                        linePos.y += offset;
+                    }
+                    if (*string == '~' && Unknown58) {
+                        t3Vector iconSize;
+                        Unknown58->getSize(iconSize);
+                        iconShown = true;
+                        linePos.x = (640.0f - iconSize.x) * 0.5f;
+                        Unknown58->setPosition(linePos);
+                        Unknown58->setVisible(true);
+                    } else {
+                        t2Vector textScale(scale.x, scale.y);
+                        if (*string == '^') {
+                            font->setColor(headerColour);
+                            string++;
+                        } else {
+                            font->setColor(colour);
+                            textScale.x -= 0.1f;
+                            textScale.y -= 0.1f;
+                        }
+                        tRect rect;
+                        font->textExtent(textScale.x, textScale.y, string, &rect, false);
+                        float x = linePos.x = (640.0f - rect.W) * 0.5f;
+                        float y = linePos.y;
+                        font->setScale(textScale);
+                        font->text(x, y, string);
+                        font->Scale = font->BaseScale;
+                    }
+                }
+                pos.y += lineHeight;
+            }
+            if (!iconShown && Unknown58) {
+                Unknown58->setVisible(false);
+            }
+            int height = numLines * lineHeight;
+            int end = Unknown5C->mLineSize * lineHeight + height;
+            if (mScrollPos < -height && mScrollSpeed < 0) {
+                mScrollPos = end;
+            }
+            if (end < mScrollPos && mScrollSpeed > 0) {
+                mScrollPos = -height;
+            }
+        }
+    }
+    cUIState::onRender2D();
+}
+#endif
 
 INCLUDE_ASM("fe/festatecredits", onUpdate__17cFEOptionsCredits);
 #ifdef SKIP_ASM

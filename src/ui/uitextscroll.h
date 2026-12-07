@@ -29,6 +29,7 @@ public:
     void addAsciiString(const char* text);
     void setAsciiString(const char* text);
     void deleteLineByIndex(int index);
+    unsigned short* getStringByIndex(int index); // PSP name; out of line in an _Unknown unit
     virtual void updateLocale();
     virtual void setUIData(tUIBaseObject* data);
     void setFontIndex(unsigned char font);

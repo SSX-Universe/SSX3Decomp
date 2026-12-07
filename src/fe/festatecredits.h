@@ -35,8 +35,8 @@ public:
 
     /* 0x48 */ int Unknown48;
     /* 0x4C */ char Unknown4C[0xC];
-    /* 0x58 */ int Unknown58;
-    /* 0x5C */ int Unknown5C;
+    /* 0x58 */ cUIIcon* Unknown58;       // shown on the "~" line, hidden when no line asks for it
+    /* 0x5C */ cUITextScroll* Unknown5C; // the credits lines
     /* 0x60 */ int mScrollPos;   // advanced by mScrollSpeed every update; starts at -100
     /* 0x64 */ int mScrollSpeed; // up and down change it within -8..8
 };
