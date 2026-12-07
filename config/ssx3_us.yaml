@@ -4053,7 +4053,7 @@ segments:
       - [0x2bc0c8, c, snd/cmn/stagpat]
       - [0x2bc820, c, _UnknownLib/func_003BB820]  # needs to be sorted
       - [0x2bcda0, c, _UnknownLib/func_003BBDA0]  # needs to be sorted
-      - [0x2bd000, c, snd/cmn/satospkr]
+      - [0x2bd000, cpp, snd/cmn/satospkr]
       - [0x2bd570, c, snd/cmn/spantoaz]
       - [0x2bd588, cpp, snd/cmn/srandom]
       - [0x2bd6b8, c, _UnknownLib/func_003BC6B8]  # needs to be sorted
