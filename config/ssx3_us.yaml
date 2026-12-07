@@ -5462,7 +5462,7 @@ segments:
 
       # --- .sdata (it and the tail after it were inside the lit4 segment)
       - [0x3a1e80, sdata]
-      - [0x3a1e90, sdata, ai/aistate]
+      - [0x3a1e90, .sdata, ai/aistate]
       - [0x3a1ea8, sdata, ai/ridercontrol]
       - [0x3a1eb8, sdata]
       - [0x3a2070, sdata, ai/ridermetrix]

@@ -25755,7 +25755,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cCountdownHandler::OnLoseState(cAI &)` | Matching | 100.00% | 8 |
 | `cEndRaceHandler::OnUpdate(cAI &)` | Matching | 100.00% | 8 |
 | `cEndRaceHandler::OnLoseState(cAI &)` | Matching | 100.00% | 8 |
-| `cAI::forceAIState(tAIState)` | Matching | 97.41% | 216 |
+| `cAI::forceAIState(tAIState)` | Matching | 97.96% | 216 |
 | `cAI::AIStateUpdate` | Matching | 97.37% | 152 |
 | `cRaceHandler::OnUpdate(cAI &)` | Matching | 96.12% | 104 |
 | `cAI::setAIState(tAIState)` | Matching | 92.86% | 56 |

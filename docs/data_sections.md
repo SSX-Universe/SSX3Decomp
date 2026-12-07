@@ -97,6 +97,10 @@ cGameModeMan* cGameModeMan::instance = 0;
 - spimdisasm doesn't label gp-relative uses, so before moving a piece scan the asm for `N($gp)` accesses
   that land in its range (`$gp` is 0x004A30F0). A variable used only that way has no `D_` label but still
   belongs to whichever unit's functions use it, which can put a split point inside the piece.
+- `.sdata` string literals of functions still linked from asm can be owned by defining them as global char
+  arrays named after their `D_` labels (each is 8 bytes or less and lands 8-aligned, as retail's do), inside
+  `#ifndef SKIP_ASM` like `INCLUDE_RODATA`: the C++ bodies keep their own literals, so the arrays go away with the
+  asm at the end. Don't give them invented names. First used for ai/aistate (ruling of 2026-12-07).
 - int and enum arrays are aligned to 8, so a 4-byte gap after an array is alignment, not another variable.
 - Check with `scripts/verify_build.sh`. If the build differs, look for where `D_` names stop matching their
   addresses in `out/SLUS_207.72.map`: that's the piece with the wrong size.

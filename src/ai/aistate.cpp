@@ -4,6 +4,14 @@
 #include "main/game.h"
 #include "network/gamecomm.h"
 
+#ifndef SKIP_ASM
+// The .sdata literals of forceAIState, which is still linked from asm and reaches them by name. Like
+// INCLUDE_RODATA, they exist only while the asm is linked: the C++ bodies emit their own literals.
+char D_004A0E90[] = "PreRace";
+char D_004A0E98[] = "Race";
+char D_004A0EA0[] = "EndRace";
+#endif
+
 INCLUDE_ASM("ai/aistate", setAIState__3cAI8tAIState);
 #ifdef SKIP_ASM
 void cAI::setAIState(tAIState state)
