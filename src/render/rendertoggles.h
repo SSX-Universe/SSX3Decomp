@@ -6,6 +6,9 @@
 // Debug-menu render switches (PSP names).
 class cRenderToggles {
 public:
+    // Passes m_AIUpdatesPerRender to the graphics manager and clears m_ResetStats (the PS2 build has no stats reset).
+    static void update();
+
     static int m_AIUpdatesPerRender;
     static int m_DisplayRenderStats;
     static int m_ResetStats;

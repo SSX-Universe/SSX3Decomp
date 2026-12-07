@@ -19060,10 +19060,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 0 matching, 0 partial, 1 not started (1 total)
 
-### `_Unknown/func_00390C20`
-
-0 matching, 0 partial, 1 not started (1 total)
-
 ### `_Unknown/func_00390F20`
 
 0 matching, 0 partial, 1 not started (1 total)
@@ -33783,6 +33779,10 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `tUnknownScratchpadRing::func_0038F668(char *, int)` | Matching | 93.75% | 64 |
 | `tUnknownScratchpadRing::func_0038F560(int)` | Matching | 92.86% | 56 |
 | `tUnknownScratchpadRing::func_0038F6A8` | Matching | 90.00% | 40 |
+
+### `render/renderToggles`
+
+0 matching, 0 partial, 1 not started (1 total)
 
 ### `render/screentint`
 

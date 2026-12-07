@@ -3224,7 +3224,7 @@ segments:
       - [0x291458, cpp, _Unknown/func_00390458]  # needs to be sorted
       - [0x2914a0, cpp, _Unknown/func_003904A0]  # needs to be sorted
       - [0x2915e8, cpp, _Unknown/func_003905E8]  # needs to be sorted
-      - [0x291c20, cpp, _Unknown/func_00390C20]  # needs to be sorted
+      - [0x291c20, cpp, render/renderToggles]
       - [0x291c60, cpp, render/screentint]
       - [0x291f20, cpp, _Unknown/func_00390F20]  # needs to be sorted
       - [0x2922a8, cpp, _Unknown/func_003912A8]  # needs to be sorted
@@ -5441,7 +5441,7 @@ segments:
       - [0x3a1858, lit4]
       - [0x3a1880, lit4, render/particle]
       - [0x3a18e0, lit4, render/beziercache]
-      - [0x3a18f8, lit4, _Unknown/func_00374D00]
+      - [0x3a18f8, lit4, render/bxshadow]
       - [0x3a1908, lit4]
       - [0x3a1928, lit4, render/ps2graphicsman]
       - [0x3a19c8, lit4]
@@ -5723,21 +5723,16 @@ segments:
       - [0x3a5058, sdata, _Unknown/func_00363490]
       - [0x3a5060, sdata, render/bxps2tex]
       - [0x3a51a0, sdata, _Unknown/func_003696C8]
-      - [0x3a51b0, sdata]
-      - [0x3a5228, sdata, render/tube]
+      - [0x3a51b0, sdata, render/tube]
       - [0x3a5240, sdata]
-      - [0x3a5318, sdata, _Unknown/func_00374D00]
-      - [0x3a5328, sdata]
-      - [0x3a5368, sdata, _Unknown/func_00375A40]
-      - [0x3a5390, sdata]
+      - [0x3a5248, sdata, render/bxshadow]
+      - [0x3a5368, sdata, render/ps2graphicsman]
       - [0x3a53c0, sdata, render/irradiance]
       - [0x3a53c8, sdata]
       - [0x3a5448, sdata, _Unknown/func_0038EE78]
-      - [0x3a54c0, sdata, _Unknown/func_00390C20]
-      - [0x3a54d0, sdata]
+      - [0x3a54c0, sdata, render/renderToggles]
       - [0x3a55d8, .sdata, render/screentint]
       - [0x3a56b8, sdata]
-      - [0x3a56e0, sdata]
       - [0x3a56f8, sdata, render/font]
       - [0x3a5700, sdata]
       - [0x3a5768, sdata, ui/uianimation]

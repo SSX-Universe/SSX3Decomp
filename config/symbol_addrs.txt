@@ -9841,6 +9841,7 @@ func_0038F768__Fv = 0x0038F768; //type:func
 func_0038F7F8__Fv = 0x0038F7F8; //type:func
 func_00390198__10cPS2TexManiiPcT3 = 0x00390198; //type:func
 func_00390458__15cPS2GraphicsMani = 0x00390458; //type:func
+update__14cRenderToggles = 0x00390C20; //type:func
 update__11cScreenTint = 0x00390C60; //type:func
 DoLightningFlash__11cScreenTintf = 0x00390EC8; //type:func
 PlayThunder__11cScreenTint = 0x00390EF8; //type:func
