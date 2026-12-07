@@ -24,27 +24,27 @@ public:
     cSongConfiguration();
     virtual ~cSongConfiguration();
 
-    /* 0x00 */ char Unknown00[0x20];
-    /* 0x20 */ char Unknown20[0x20];
-    /* 0x40 */ unsigned int Unknown40;
-    /* 0x44 */ char Unknown44[1][0x20];
-    /* 0x64 */ int Unknown64;
-    /* 0x68 */ int Unknown68;
-    /* 0x6C */ unsigned int Unknown6C;
-    /* 0x70 */ int Unknown70;
-    /* 0x74 */ int Unknown74;
-    /* 0x78 */ int Unknown78; // delay count
-    /* 0x7C */ int Unknown7C; // delay feedback
-    /* 0x80 */ int Unknown80; // delay time
-    /* 0x84 */ int Unknown84;
-    /* 0x88 */ int Unknown88;
-    /* 0x8C */ int Unknown8C;
-    /* 0x90 */ float Unknown90; // divides 60.0f in func_002B2690: a tempo in beats per minute
-    /* 0x94 */ int Unknown94;
-    /* 0x98 */ int Unknown98;
-    /* 0x9C */ int Unknown9C;
-    /* 0xA0 */ int UnknownA0;
-    /* 0xA4 */ int UnknownA4;
+    /* 0x00 */ char mPathData[0x20];
+    /* 0x20 */ char mMusData[0x20];
+    /* 0x40 */ unsigned int mNumBankData;
+    /* 0x44 */ char mLoopData[1][0x20];
+    /* 0x64 */ int mBeatsPerMeasure;
+    /* 0x68 */ int mMeasuresPerBar;
+    /* 0x6C */ unsigned int mPhrasesPerBank;
+    /* 0x70 */ int mBeatsPerPhrase;
+    /* 0x74 */ int mPhraseAlign;
+    /* 0x78 */ int mDelayCount; // delay count
+    /* 0x7C */ int mDelayFeedback; // delay feedback
+    /* 0x80 */ int mDelayTime; // delay time
+    /* 0x84 */ int mDelayLevel;
+    /* 0x88 */ int mPathLevel;
+    /* 0x8C */ int mAsyncLevel;
+    /* 0x90 */ float mBPM; // divides 60.0f in func_002B2690: a tempo in beats per minute
+    /* 0x94 */ int mDuckToLoops;
+    /* 0x98 */ int mSEDValue;
+    /* 0x9C */ int mLowPass;
+    /* 0xA0 */ int mPreview;
+    /* 0xA4 */ int mSongBig;
     // vtable pointer at 0xA8
 };
 
@@ -184,12 +184,12 @@ public:
     virtual int unknownSlot4(int value);
 
     // virtual base pointer (cStreamSys) at 0x000
-    /* 0x004 */ cSongConfiguration* Songs[64];
-    /* 0x104 */ char Unknown104[0x20];
+    /* 0x004 */ cSongConfiguration* mSongConfigurations[64];
+    /* 0x104 */ char mBasePath[0x20];
     /* 0x124 */ char SongNames[64][11];
-    /* 0x3E4 */ int Unknown3E4; // the number of songs stepped through
-    /* 0x3E8 */ int NumPlayedSongs;
-    /* 0x3EC */ int NumSongs; // the number of entries in Songs
+    /* 0x3E4 */ int mNumSongs; // the number of songs stepped through
+    /* 0x3E8 */ int mNumActiveSongs;
+    /* 0x3EC */ int mNumFESongs; // the number of entries in mSongConfigurations
     /* 0x3F0 */ int CurrentSong;
     /* 0x3F4 */ char Unknown3F4[0x4];
     /* 0x3F8 */ unsigned long PlayedSongMask;
@@ -202,9 +202,9 @@ public:
     /* 0x41C */ int Unknown41C;
     /* 0x420 */ int SongGroups[64][5];
     /* 0x920 */ int GroupPlayCounts[5];
-    /* 0x934 */ char DisplaySongName[64][100];
-    /* 0x2234 */ char DisplaySongArtist[64][100];
-    /* 0x3B34 */ char DisplaySongAlbum[64][100];
+    /* 0x934 */ char mDisplaySongName[64][100];
+    /* 0x2234 */ char mDisplaySongArtist[64][100];
+    /* 0x3B34 */ char mDisplaySongAlbum[64][100];
     /* 0x5434 */ int Unknown5434;
     /* 0x5438 */ int FileHandle;
     /* 0x543C */ int Unknown543C;

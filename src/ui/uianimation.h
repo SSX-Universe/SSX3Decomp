@@ -54,7 +54,7 @@ struct tUIAnimKey {
 // A channel's data in the animation file. Only the members used by decompiled code are declared.
 class tUIAnimChannel {
 public:
-    /* 0x0 */ char Unknown0[0x2];
+    /* 0x0 */ unsigned short mTag;
     /* 0x2 */ unsigned short mType;
     /* 0x4 */ unsigned short mByteSize; // the next channel starts this far on
     /* 0x6 */ unsigned short mNumKeys;

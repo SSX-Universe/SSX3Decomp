@@ -175,7 +175,7 @@ INCLUDE_ASM("sound/ssxmusic", func_0028D488__9cSSXAudio);
 void cSSXAudio::func_0028D488()
 {
     int previous = Unknown62A4;
-    int numSongs = GetMusicSys()->NumSongs;
+    int numSongs = GetMusicSys()->mNumFESongs;
     GetMusicSys()->CurrentSong = (GetStreamSys()->SndRand() & 0x7FFF) * numSongs / 0x7FFFu;
     int steps = (GetStreamSys()->SndRand() & 0x7FFF) * 10 / 0x7FFFu + 1;
     for (int i = 0; i < steps; i++) {

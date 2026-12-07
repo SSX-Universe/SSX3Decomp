@@ -22,6 +22,14 @@ prototypes. What is known so far:
 - 0x3F0: the current song index. func_002B40F0(index) / func_002B4120(index) return the title / artist row of
   `index`, or of the current song when index < 0 (0 when there is none).
 
+## Members named from July 17 (2026-12-08)
+The July 17 asserts read the same offsets as retail up to 0x420: `mBasePath` 0x104 (`strlen < MUSIC_PATHLEN`, 32),
+`mNumSongs` 0x3E4 (the loader's counter), `mNumActiveSongs` 0x3E8 (asserted 0 when the 64-bit mask at 0x3F8 is
+empty), `mSongConfigurations[]` 0x4, and `cSongConfiguration::mNumBankData` 0x40. 0x3EC counts the ADDTOFE songs
+and is named `mNumFESongs` after the MUSIC_GetNumFESongs linkonce. The other cSongConfiguration members take
+the music.inf key each one is read from (mBeatsPerMeasure, mDelayCount, mBPM, ...). The display rows sit at 0xA38
+in July 17 (0x934 in retail), so the offsets past 0x420 differ.
+
 ## Names from linkonce sections (inline in the header; short ones are ambiguous to place)
 IsSongPlaying, SetShortcut(int), GetOnShortcut, MUSIC_SetDelay, MUSIC_GetCurrentSongNum, MUSIC_Current,
 MUSIC_GetDefaultActiveMap, MUSIC_StoreDefaultActiveMap, MUSIC_GetNumActiveSongs, MUSIC_GetNumFESongs,

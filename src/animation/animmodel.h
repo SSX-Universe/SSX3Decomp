@@ -112,7 +112,7 @@ struct tMdfBone { // PSP names. Size 0x50.
 struct tModelPartRef {
     /* 0x00 */ int PartID;
     /* 0x04 */ int PartBoneOffset;
-    /* 0x08 */ char Unknown08[0x4];
+    /* 0x08 */ int PartMorphOffset;
     /* 0x0C */ int PartMorphIndex; // the part's morph bit above TotalBones, or negative (see getGraftMask)
     /* 0x10 */ unsigned long PartMask; // 64-bit
     /* 0x18 */ tModelPartData ModelLOD[4];

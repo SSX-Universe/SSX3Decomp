@@ -83,7 +83,7 @@ public:
     /* 0x0 */ cWorldCache* m_pWorldCache;
     /* 0x4 */ cWScriptCache* m_pWScriptCache;
     /* 0x8 */ cWorldPainterMan* m_pWorldPainterMan;
-    /* 0xC */ char Unknown00C[0x4];
+    /* 0xC */ char* m_pDataMaster;
     /* 0x10 */ int m_pHashMap; // cleared by the constructor
     /* 0x14 */ int m_pSphTrees; // cleared by the constructor
 };

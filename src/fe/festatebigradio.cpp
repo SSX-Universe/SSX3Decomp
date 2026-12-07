@@ -431,7 +431,7 @@ cFEStateRequestLine::cFEStateRequestLine(cUIEngine* engine, char userNum, bool i
     cBERewardInterface* reward = static_cast<cBERewardInterface*>(cBE::getBE()->getInterface(kInt_Reward));
     mOwnedSong = reward->getOwnedSongList(mUserNum, mCharID);
     mPlaylist = reward->getPlayList(mUserNum, mCharID);
-    mNumSongs = cAudioInterface::bxAudio()->GetMusicSys()->NumSongs;
+    mNumSongs = cAudioInterface::bxAudio()->GetMusicSys()->mNumFESongs;
     generatePlayList();
 }
 #endif
@@ -852,7 +852,7 @@ void cFEStateRequestLine::updateCurrentlyPlaying()
         return;
     }
     int song = cAudioInterface::bxAudio()->GetMusicSys()->CurrentSong;
-    if (song < cAudioInterface::bxAudio()->GetMusicSys()->NumSongs) {
+    if (song < cAudioInterface::bxAudio()->GetMusicSys()->mNumFESongs) {
         const char* title = cAudioInterface::bxAudio()->GetMusicSys()->func_002B40F0(song);
         const char* artist = cAudioInterface::bxAudio()->GetMusicSys()->func_002B4120(song);
         if (strlen(title) != 0) {

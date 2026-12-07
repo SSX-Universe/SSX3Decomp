@@ -27,28 +27,28 @@ INCLUDE_ASM("sound/musicsys", __18cSongConfiguration);
 #ifdef SKIP_ASM
 cSongConfiguration::cSongConfiguration()
 {
-    Unknown40 = 0;
-    Unknown64 = 4;
-    Unknown68 = 2;
-    Unknown6C = 4;
-    Unknown70 = 8;
-    Unknown74 = 16;
-    Unknown78 = 0;
-    Unknown7C = 90;
-    Unknown80 = 100;
-    Unknown84 = 50;
-    Unknown88 = 100;
-    Unknown8C = 100;
-    Unknown90 = 120.0f;
-    Unknown94 = 1;
-    Unknown98 = -1;
-    Unknown9C = 0xFFFF;
-    UnknownA0 = -1;
-    UnknownA4 = 1;
-    strcpy(Unknown00, "");
-    strcpy(Unknown20, "");
+    mNumBankData = 0;
+    mBeatsPerMeasure = 4;
+    mMeasuresPerBar = 2;
+    mPhrasesPerBank = 4;
+    mBeatsPerPhrase = 8;
+    mPhraseAlign = 16;
+    mDelayCount = 0;
+    mDelayFeedback = 90;
+    mDelayTime = 100;
+    mDelayLevel = 50;
+    mPathLevel = 100;
+    mAsyncLevel = 100;
+    mBPM = 120.0f;
+    mDuckToLoops = 1;
+    mSEDValue = -1;
+    mLowPass = 0xFFFF;
+    mPreview = -1;
+    mSongBig = 1;
+    strcpy(mPathData, "");
+    strcpy(mMusData, "");
     for (int i = 0; i < 1; i++) {
-        strcpy(Unknown44[i], "");
+        strcpy(mLoopData[i], "");
     }
 }
 #endif
@@ -83,8 +83,8 @@ tUnknownMusicStream::tUnknownMusicStream(const char* path, const char* name, cSo
     Unknown44 = monitor->OPTS_Current()->lowpasscutoff;
     Unknown24 = new ("PathfinderStream", 0, 0) char[0x37000];
     Unknown28 = new ("PathfinderOverlay", 0, 0) char[func_003D3058(1, 0)];
-    monitor->OPTS_ScaleVol(song->Unknown88 * 0.01f);
-    if (song->UnknownA4 == 1) {
+    monitor->OPTS_ScaleVol(song->mPathLevel * 0.01f);
+    if (song->mSongBig == 1) {
         sprintf(Unknown60, D_004A3588, D_004A3590, "audio/music.big", path);
     } else {
         sprintf(Unknown60, D_004A3588, D_004A3590, "audio/music2.big", path);
@@ -92,7 +92,7 @@ tUnknownMusicStream::tUnknownMusicStream(const char* path, const char* name, cSo
     Song = song;
     Unknown04 = *monitor->OPTS_Current();
     char buf[0x100];
-    sprintf(buf, "%s%s", Unknown60, song->Unknown00);
+    sprintf(buf, "%s%s", Unknown60, song->mPathData);
     gMusicSys->func_002B4A20(buf, load);
     if (load) {
         func_002B21E0(1);
@@ -106,7 +106,7 @@ tUnknownMusicStream::~tUnknownMusicStream()
 {
     gMusicSys->GetStreamSys()->ASYNCSYS_Cancel(Unknown34);
     func_003D2A68(0x11000001);
-    if (static_cast<int>(Song->Unknown40) > 0) {
+    if (static_cast<int>(Song->mNumBankData) > 0) {
         func_003D2A68(0x11000002);
     }
     delete[] Unknown24;
@@ -205,11 +205,11 @@ void tUnknownMusicStream::func_002B21E0(int value)
             Unknown2C = 1;
             char path[0x100];
             func_003D2350(gMusicSys->func_002B4AE8());
-            sprintf(path, "%s%s", Unknown60, Song->Unknown20);
+            sprintf(path, "%s%s", Unknown60, Song->mMusData);
             Unknown1C =
                 func_003D25F0(0x11000001, path, 500, &Unknown04, 2, 0x96, Unknown24, 0x37000);
-            if (static_cast<int>(Song->Unknown40) > 0) {
-                sprintf(path, "%s%s", Unknown60, Song->Unknown44[0]);
+            if (static_cast<int>(Song->mNumBankData) > 0) {
+                sprintf(path, "%s%s", Unknown60, Song->mLoopData[0]);
                 Unknown20 =
                     func_003D25F0(0x11000002, path, 10, &Unknown04, 1, 0, Unknown28, 0x6A400);
             }
@@ -219,13 +219,13 @@ void tUnknownMusicStream::func_002B21E0(int value)
             }
         }
     } else {
-        func_002B2160(Song->Unknown9C);
+        func_002B2160(Song->mLowPass);
         if (Unknown48 == 0 && Unknown54 != 0) {
             float volume;
             if (Unknown3C) {
-                volume = Unknown40 * 0.01f * Song->Unknown88 * *Unknown3C;
+                volume = Unknown40 * 0.01f * Song->mPathLevel * *Unknown3C;
             } else {
-                volume = Unknown40 * 0.01f * Song->Unknown88;
+                volume = Unknown40 * 0.01f * Song->mPathLevel;
             }
             volume *= D_004A3508;
             SNDSYS_entercritical();
@@ -280,7 +280,7 @@ INCLUDE_ASM("sound/musicsys", func_002B24C0__19tUnknownMusicStream);
 #ifdef SKIP_ASM
 int tUnknownMusicStream::func_002B24C0()
 {
-    return SoundSys->SndRand() % Song->Unknown40;
+    return SoundSys->SndRand() % Song->mNumBankData;
 }
 #endif
 
@@ -288,8 +288,8 @@ INCLUDE_ASM("sound/musicsys", func_002B2500__19tUnknownMusicStream);
 #ifdef SKIP_ASM
 int tUnknownMusicStream::func_002B2500()
 {
-    unsigned int index = SoundSys->SndRand() % (Song->Unknown6C - 1);
-    return index * Song->Unknown74;
+    unsigned int index = SoundSys->SndRand() % (Song->mPhrasesPerBank - 1);
+    return index * Song->mPhraseAlign;
 }
 #endif
 
@@ -354,7 +354,7 @@ INCLUDE_ASM("sound/musicsys", func_002B2690__19tUnknownMusicStream);
 #ifdef SKIP_ASM
 float tUnknownMusicStream::func_002B2690()
 {
-    return 60.0f / Song->Unknown90 * 1000.0f;
+    return 60.0f / Song->mBPM * 1000.0f;
 }
 #endif
 
@@ -362,7 +362,7 @@ INCLUDE_ASM("sound/musicsys", func_002B26B8__19tUnknownMusicStream);
 #ifdef SKIP_ASM
 float tUnknownMusicStream::func_002B26B8()
 {
-    return func_002B2690() * Song->Unknown64 * Song->Unknown68;
+    return func_002B2690() * Song->mBeatsPerMeasure * Song->mMeasuresPerBar;
 }
 #endif
 
@@ -431,9 +431,9 @@ static inline void setDelayTime(cBankManager* opts, int time)
 
 void tUnknownMusicStream::func_002B2850(cMusicSys* sys)
 {
-    setDelayCount(sys->GetBankManager(), Song->Unknown78);
-    setDelayFeedback(sys->GetBankManager(), Song->Unknown7C);
-    setDelayTime(sys->GetBankManager(), Song->Unknown80);
+    setDelayCount(sys->GetBankManager(), Song->mDelayCount);
+    setDelayFeedback(sys->GetBankManager(), Song->mDelayFeedback);
+    setDelayTime(sys->GetBankManager(), Song->mDelayTime);
 }
 #endif
 
@@ -445,9 +445,9 @@ INCLUDE_ASM("sound/musicsys", __9cMusicSysiii14eSOUNDDEF_MODE);
 cMusicSys::cMusicSys(int maxBanks, int numStreams, eSOUNDDEF_MODE mode)
     : cSoundSys(mode), cBankManager(maxBanks, mode), cStreamSys(maxBanks, numStreams, mode)
 {
-    Unknown3E4 = 0;
-    NumPlayedSongs = 0;
-    NumSongs = 0;
+    mNumSongs = 0;
+    mNumActiveSongs = 0;
+    mNumFESongs = 0;
     CurrentSong = 0;
     PlayedSongMask = 0;
     Unknown408 = 0;
@@ -465,9 +465,9 @@ cMusicSys::cMusicSys(int maxBanks, int numStreams, eSOUNDDEF_MODE mode)
         GroupPlayCounts[j] = 0;
     }
     for (int i = 0; i < 64; i++) {
-        *DisplaySongName[i] = *D_004A35A8;
-        *DisplaySongArtist[i] = *D_004A35A8;
-        *DisplaySongAlbum[i] = *D_004A35A8;
+        *mDisplaySongName[i] = *D_004A35A8;
+        *mDisplaySongArtist[i] = *D_004A35A8;
+        *mDisplaySongAlbum[i] = *D_004A35A8;
     }
 
     FileParser parser(D_004A37E8, 0x100);
@@ -480,103 +480,103 @@ cMusicSys::cMusicSys(int maxBanks, int numStreams, eSOUNDDEF_MODE mode)
     if (parser.FindSection(D_004A3570)) {
         while (!parser.IsEOF()) {
             parser.GetName();
-            parser.AssignString("BASEPATH", Unknown104);
+            parser.AssignString("BASEPATH", mBasePath);
         }
     }
     parser.rewind();
-    Unknown3E4 = 0;
-    NumSongs = 0;
+    mNumSongs = 0;
+    mNumFESongs = 0;
     char* section;
-    while (Unknown3E4 < 64 && (section = parser.FindNextSection()) != 0) {
+    while (mNumSongs < 64 && (section = parser.FindNextSection()) != 0) {
         if (strcasecmp(section, D_004A3570) == 0) {
             continue;
         }
-        PlayedSongMask |= 1L << Unknown3E4;
-        strcpy(SongNames[Unknown3E4], section);
+        PlayedSongMask |= 1L << mNumSongs;
+        strcpy(SongNames[mNumSongs], section);
         cSongConfiguration* song = new ("cSongConfiguration", 0, 0) cSongConfiguration;
-        Songs[Unknown3E4] = song;
+        mSongConfigurations[mNumSongs] = song;
         while (!parser.IsEOF()) {
             char* key = parser.GetName();
             if (strcasecmp(key, "TITLE") == 0) {
-                parser.AssignString("TITLE", DisplaySongName[Unknown3E4]);
+                parser.AssignString("TITLE", mDisplaySongName[mNumSongs]);
             } else if (strcasecmp(key, "ARTIST") == 0) {
-                parser.AssignString("ARTIST", DisplaySongArtist[Unknown3E4]);
+                parser.AssignString("ARTIST", mDisplaySongArtist[mNumSongs]);
             } else if (strcasecmp(key, "ALBUM") == 0) {
-                parser.AssignString("ALBUM", DisplaySongAlbum[Unknown3E4]);
+                parser.AssignString("ALBUM", mDisplaySongAlbum[mNumSongs]);
             } else if (strcasecmp(key, "ADDTOFE") == 0) {
                 parser.AssignInt("ADDTOFE", &addToFE);
                 if (addToFE == 1) {
-                    NumSongs++;
+                    mNumFESongs++;
                 }
             } else if (strcasecmp(key, "CATEGORY") == 0) {
                 parser.AssignInt("CATEGORY", &category);
                 if (category < 5) {
-                    SongGroups[Unknown3E4][category] = 1;
+                    SongGroups[mNumSongs][category] = 1;
                 }
             } else if (strcasecmp(key, "PATHDATA") == 0) {
                 parser.AssignString("PATHDATA", path);
-                strcpy(Songs[Unknown3E4]->Unknown00, path);
+                strcpy(mSongConfigurations[mNumSongs]->mPathData, path);
             } else if (strcasecmp(key, "MUSDATA") == 0) {
                 parser.AssignString("MUSDATA", path);
-                strcpy(Songs[Unknown3E4]->Unknown20, path);
+                strcpy(mSongConfigurations[mNumSongs]->mMusData, path);
             } else if (strcasecmp(key, "LOOPDATA") == 0) {
                 parser.AssignString("LOOPDATA", path);
-                strcpy(Songs[Unknown3E4]->Unknown44[Songs[Unknown3E4]->Unknown40], path);
-                Songs[Unknown3E4]->Unknown40++;
+                strcpy(mSongConfigurations[mNumSongs]->mLoopData[mSongConfigurations[mNumSongs]->mNumBankData], path);
+                mSongConfigurations[mNumSongs]->mNumBankData++;
             } else if (strcasecmp(key, "BeatsPerMeasure") == 0) {
                 parser.AssignInt("BeatsPerMeasure", &value);
-                Songs[Unknown3E4]->Unknown64 = value;
+                mSongConfigurations[mNumSongs]->mBeatsPerMeasure = value;
             } else if (strcasecmp(key, "MeasuresPerBar") == 0) {
                 parser.AssignInt("MeasuresPerBar", &value);
-                Songs[Unknown3E4]->Unknown68 = value;
+                mSongConfigurations[mNumSongs]->mMeasuresPerBar = value;
             } else if (strcasecmp(key, "PhrasesPerBank") == 0) {
                 parser.AssignInt("PhrasesPerBank", &value);
-                Songs[Unknown3E4]->Unknown6C = value;
+                mSongConfigurations[mNumSongs]->mPhrasesPerBank = value;
             } else if (strcasecmp(key, "BeatsPerPhrase") == 0) {
                 parser.AssignInt("BeatsPerPhrase", &value);
-                Songs[Unknown3E4]->Unknown70 = value;
+                mSongConfigurations[mNumSongs]->mBeatsPerPhrase = value;
             } else if (strcasecmp(key, "PhraseAlign") == 0) {
                 parser.AssignInt("PhraseAlign", &value);
-                Songs[Unknown3E4]->Unknown74 = value;
+                mSongConfigurations[mNumSongs]->mPhraseAlign = value;
             } else if (strcasecmp(key, "DelayCount") == 0) {
                 parser.AssignInt("DelayCount", &value);
-                Songs[Unknown3E4]->Unknown78 = value;
+                mSongConfigurations[mNumSongs]->mDelayCount = value;
             } else if (strcasecmp(key, "DelayFeedback") == 0) {
                 parser.AssignInt("DelayFeedback", &value);
-                Songs[Unknown3E4]->Unknown7C = value;
+                mSongConfigurations[mNumSongs]->mDelayFeedback = value;
             } else if (strcasecmp(key, "DelayTime") == 0) {
                 parser.AssignInt("DelayTime", &value);
-                Songs[Unknown3E4]->Unknown80 = value;
+                mSongConfigurations[mNumSongs]->mDelayTime = value;
             } else if (strcasecmp(key, "DelayLevel") == 0) {
                 parser.AssignInt("DelayLevel", &value);
-                Songs[Unknown3E4]->Unknown84 = value;
+                mSongConfigurations[mNumSongs]->mDelayLevel = value;
             } else if (strcasecmp(key, "Pathlevel") == 0) {
                 parser.AssignInt("Pathlevel", &value);
-                Songs[Unknown3E4]->Unknown88 = value;
+                mSongConfigurations[mNumSongs]->mPathLevel = value;
             } else if (strcasecmp(key, "Asynclevel") == 0) {
                 parser.AssignInt("Asynclevel", &value);
-                Songs[Unknown3E4]->Unknown8C = value;
+                mSongConfigurations[mNumSongs]->mAsyncLevel = value;
             } else if (strcasecmp(key, "BPM") == 0) {
                 parser.AssignFloat("BPM", &fvalue);
-                Songs[Unknown3E4]->Unknown90 = fvalue;
+                mSongConfigurations[mNumSongs]->mBPM = fvalue;
             } else if (strcasecmp(key, "SEDVALUE") == 0) {
                 parser.AssignInt("SEDVALUE", &value);
-                Songs[Unknown3E4]->Unknown98 = value;
+                mSongConfigurations[mNumSongs]->mSEDValue = value;
             } else if (strcasecmp(key, "LOWPASS") == 0) {
                 parser.AssignInt("LOWPASS", &value);
-                Songs[Unknown3E4]->Unknown9C = value;
+                mSongConfigurations[mNumSongs]->mLowPass = value;
             } else if (strcasecmp(key, "DUCKTOLOOPS") == 0) {
                 parser.AssignInt("DUCKTOLOOPS", &value);
-                Songs[Unknown3E4]->Unknown94 = value;
+                mSongConfigurations[mNumSongs]->mDuckToLoops = value;
             } else if (strcasecmp(key, "PREVIEW") == 0) {
                 parser.AssignInt("PREVIEW", &value);
-                Songs[Unknown3E4]->UnknownA0 = value;
+                mSongConfigurations[mNumSongs]->mPreview = value;
             } else if (strcasecmp(key, "SONGBIG") == 0) {
                 parser.AssignInt("SONGBIG", &value);
-                Songs[Unknown3E4]->UnknownA4 = value;
+                mSongConfigurations[mNumSongs]->mSongBig = value;
             }
         }
-        Unknown3E4++;
+        mNumSongs++;
     }
 }
 #endif
@@ -586,9 +586,9 @@ INCLUDE_ASM("sound/musicsys", _$_9cMusicSys);
 // Deletes the song configurations, the buffer and the stream.
 cMusicSys::~cMusicSys()
 {
-    for (int i = 0; i < Unknown3E4; i++) {
-        if (Songs[i]) {
-            delete Songs[i];
+    for (int i = 0; i < mNumSongs; i++) {
+        if (mSongConfigurations[i]) {
+            delete mSongConfigurations[i];
         }
     }
     if (Unknown5434) {
@@ -627,14 +627,14 @@ void cMusicSys::func_002B3838(const char* name, int bank, int load)
         banks->OPTS_Vol(static_cast<signed char>((volume * *volControl) <? 127.0f >? 0.0f));
     }
     if (name) {
-        int i = Unknown3E4 - 1;
+        int i = mNumSongs - 1;
         while (i >= 0 && strcmp(SongNames[i], name) != 0) {
             i--;
         }
         CurrentSong = i;
-        Unknown408 = func_002B1B98(Unknown104, name, Songs[i], this, volume, volControl, bank, load);
+        Unknown408 = func_002B1B98(mBasePath, name, mSongConfigurations[i], this, volume, volControl, bank, load);
     } else {
-        Unknown408 = func_002B1B98(Unknown104, SongNames[CurrentSong], Songs[CurrentSong], this, volume, volControl,
+        Unknown408 = func_002B1B98(mBasePath, SongNames[CurrentSong], mSongConfigurations[CurrentSong], this, volume, volControl,
                                    bank, load);
     }
     func_002B43D8();
@@ -811,7 +811,7 @@ INCLUDE_ASM("sound/musicsys", func_002B3EB0__9cMusicSys);
 void cMusicSys::func_002B3EB0()
 {
     PlayedSongMask = 0;
-    NumPlayedSongs = 0;
+    mNumActiveSongs = 0;
     for (int i = 0; i < 5; i++) {
         GroupPlayCounts[i] = 0;
     }
@@ -823,11 +823,11 @@ INCLUDE_ASM("sound/musicsys", func_002B3EE8__9cMusicSysPCc);
 // Marks the first song whose name contains the text as played.
 void cMusicSys::func_002B3EE8(const char* song)
 {
-    if (NumPlayedSongs < 0x40) {
-        for (int i = 0; i < Unknown3E4; i++) {
+    if (mNumActiveSongs < 0x40) {
+        for (int i = 0; i < mNumSongs; i++) {
             if (strstr(SongNames[i], song) != 0) {
                 PlayedSongMask |= 1L << i;
-                NumPlayedSongs++;
+                mNumActiveSongs++;
                 for (int j = 0; j < 5; j++) {
                     if (SongGroups[i][j] != 0) {
                         GroupPlayCounts[j]++;
@@ -844,9 +844,9 @@ INCLUDE_ASM("sound/musicsys", func_002B3FE8__9cMusicSysi);
 #ifdef SKIP_ASM
 void cMusicSys::func_002B3FE8(int song)
 {
-    if (NumPlayedSongs < 0x40) {
+    if (mNumActiveSongs < 0x40) {
         PlayedSongMask |= 1L << song;
-        NumPlayedSongs++;
+        mNumActiveSongs++;
         for (int i = 0; i < 5; i++) {
             if (SongGroups[song][i]) {
                 GroupPlayCounts[i]++;
@@ -876,7 +876,7 @@ INCLUDE_ASM("sound/musicsys", func_002B4070__9cMusicSysUl);
 void cMusicSys::func_002B4070(unsigned long songs)
 {
     func_002B3EB0();
-    for (int i = 0; i < NumSongs; i++) {
+    for (int i = 0; i < mNumFESongs; i++) {
         if (static_cast<int>((songs >> i) & 1)) {
             func_002B3FE8(i);
         }
@@ -895,7 +895,7 @@ char* cMusicSys::func_002B40F0(int song)
             return 0;
         }
     }
-    return DisplaySongName[song];
+    return mDisplaySongName[song];
 }
 #endif
 
@@ -909,7 +909,7 @@ char* cMusicSys::func_002B4120(int song)
             return 0;
         }
     }
-    return DisplaySongArtist[song];
+    return mDisplaySongArtist[song];
 }
 #endif
 
@@ -923,7 +923,7 @@ char* cMusicSys::func_002B4150(int song)
             return 0;
         }
     }
-    return DisplaySongAlbum[song];
+    return mDisplaySongAlbum[song];
 }
 #endif
 
@@ -946,13 +946,13 @@ void cMusicSys::func_002B41E8(int a, int group)
     if (!a || !GroupPlayCounts[group]) {
         do {
             if (--CurrentSong < 0) {
-                CurrentSong = Unknown3E4 - 1;
+                CurrentSong = mNumSongs - 1;
             }
         } while (!(static_cast<int>(PlayedSongMask >> CurrentSong) & 1));
     } else {
         do {
             if (--CurrentSong < 0) {
-                CurrentSong = Unknown3E4 - 1;
+                CurrentSong = mNumSongs - 1;
             }
         } while (!(static_cast<int>(PlayedSongMask >> CurrentSong) & 1) || !SongGroups[CurrentSong][group]);
     }
@@ -965,13 +965,13 @@ void cMusicSys::func_002B42B8(int a, int group)
 {
     if (!a || !GroupPlayCounts[group]) {
         do {
-            if (++CurrentSong >= Unknown3E4) {
+            if (++CurrentSong >= mNumSongs) {
                 CurrentSong = 0;
             }
         } while (!(static_cast<int>(PlayedSongMask >> CurrentSong) & 1));
     } else {
         do {
-            if (++CurrentSong >= Unknown3E4) {
+            if (++CurrentSong >= mNumSongs) {
                 CurrentSong = 0;
             }
         } while (!(static_cast<int>(PlayedSongMask >> CurrentSong) & 1) || !SongGroups[CurrentSong][group]);
@@ -999,10 +999,10 @@ void cMusicSys::func_002B43D8()
     tUnknownMusicStream* stream = Unknown408;
     if (stream) {
         int bank = stream->Unknown34;
-        if (stream->Song->Unknown40) {
+        if (stream->Song->mNumBankData) {
             int index = stream->func_002B24C0();
             char path[256];
-            sprintf(path, "%s%s", Unknown408->Unknown60, Unknown408->Song->Unknown44[index]);
+            sprintf(path, "%s%s", Unknown408->Unknown60, Unknown408->Song->mLoopData[index]);
             GetStreamSys()->BANK_AsyncLoad(bank, path, 0x100);
             Unknown408->Unknown38 = 1;
         }
@@ -1163,7 +1163,7 @@ INCLUDE_ASM("sound/musicsys", func_002B4868__19tUnknownMusicStream);
 #ifdef SKIP_ASM
 int tUnknownMusicStream::func_002B4868()
 {
-    return Song->Unknown94;
+    return Song->mDuckToLoops;
 }
 #endif
 
@@ -1182,7 +1182,7 @@ INCLUDE_ASM("sound/musicsys", func_002B48B8__19tUnknownMusicStream);
 #ifdef SKIP_ASM
 int tUnknownMusicStream::func_002B48B8()
 {
-    return Song->Unknown98;
+    return Song->mSEDValue;
 }
 #endif
 
@@ -1201,7 +1201,7 @@ INCLUDE_ASM("sound/musicsys", func_002B4908__9cMusicSys);
 #ifdef SKIP_ASM
 int cMusicSys::func_002B4908()
 {
-    return Songs[CurrentSong]->Unknown98;
+    return mSongConfigurations[CurrentSong]->mSEDValue;
 }
 #endif
 
@@ -1224,8 +1224,8 @@ INCLUDE_ASM("sound/musicsys", func_002B4978__FPvi);
 void func_002B4978(void* music, int song)
 {
     cMusicSys* sys = static_cast<cMusicSys*>(music);
-    if (sys->Songs[song]->UnknownA0 >= 0) {
-        sys->unknownSlot3(sys->Songs[song]->UnknownA0);
+    if (sys->mSongConfigurations[song]->mPreview >= 0) {
+        sys->unknownSlot3(sys->mSongConfigurations[song]->mPreview);
     }
 }
 #endif

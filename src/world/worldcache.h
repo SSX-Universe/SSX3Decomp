@@ -221,7 +221,8 @@ struct tBxBSPHull {
     /* 0x00 */ unsigned short m_uiNumChunk;
     /* 0x02 */ unsigned short m_uiHullIndex;
     /* 0x04 */ unsigned int m_uiOffset; // of the hull's chunks in the stream file
-    /* 0x08 */ char Unknown08[0x3C];
+    /* 0x08 */ unsigned int m_uiTotalDataSize;
+    /* 0x0C */ unsigned short m_usNumData[28];
 };
 
 // The pages of streamed data that one hull needs. Size 0x14 in the PSP build.

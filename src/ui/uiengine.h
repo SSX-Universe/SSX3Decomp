@@ -124,7 +124,8 @@ struct tUnknownUITextureEntry {
 
 // The start of a loaded .lui file: where its blocks are, from the start of the file.
 struct tUIHeaderBlock {
-    /* 0x00 */ char Unknown00[0x8];
+    /* 0x00 */ char mSignature[4];
+    /* 0x04 */ float mCookie;
     /* 0x08 */ int mAnimBlockOffset;
     /* 0x0C */ unsigned int mScreenBlockOffset;
     /* 0x10 */ int mTextureBlockOffset;

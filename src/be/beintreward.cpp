@@ -370,7 +370,7 @@ INCLUDE_ASM("be/beintreward", getTotalNumSongs__C18cBERewardInterface);
 #ifdef SKIP_ASM
 int cBERewardInterface::getTotalNumSongs() const
 {
-    return cAudioInterface::bxAudio()->GetMusicSys()->NumSongs;
+    return cAudioInterface::bxAudio()->GetMusicSys()->mNumFESongs;
 }
 #endif
 
