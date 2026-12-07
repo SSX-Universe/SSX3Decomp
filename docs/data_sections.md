@@ -94,6 +94,10 @@ cGameModeMan* cGameModeMan::instance = 0;
 - A piece can only move as a whole. It can't move while it holds string literals of functions still linked
   from asm (short strings land in `.sdata`), pointer tables to strings in an `INCLUDE_RODATA` piece, or data
   whose type isn't known yet. `const` data is in `.rodata`, so drop a `const` an old `extern` guessed.
+- spimdisasm doesn't label gp-relative uses, so before moving a piece scan the asm for `N($gp)` accesses
+  that land in its range (`$gp` is 0x004A30F0). A variable used only that way has no `D_` label but still
+  belongs to whichever unit's functions use it, which can put a split point inside the piece.
+- int and enum arrays are aligned to 8, so a 4-byte gap after an array is alignment, not another variable.
 - Check with `scripts/verify_build.sh`. If the build differs, look for where `D_` names stop matching their
   addresses in `out/SLUS_207.72.map`: that's the piece with the wrong size.
 
@@ -104,12 +108,15 @@ bytes in `sharedloginicon.inc`), main/sectionman, and be/belibrary's whole datab
 0x00440F00: sixteen tables, including the ones be/beintnewrace, be/beintecon and be/beintscore read),
 ai/ridermetrix (special trick and monster trick tables), fe/fefullkeyboard, shape/cmn/shpdepth and
 render/bxps2tex (its GS packet), visualfx/avalanche and render/screentint (their class statics in `.sdata`).
+On 2026-12-07 replay/replay's `.data` moved (camSubset and instantReplayCams), and inseq/inseq's and
+sound/monitor's `.sdata` pieces were cut at 0x3A4490 and 0x3A4780: the bytes after them are used by
+cSSXScriptEngine's FILE_loadz pointers and by unplaced functions after sound/soundsys.
 
 Two sources of names worth knowing: the retail game animation name table (`D_0048CFC0` in
 animation/gameanimmap) gave every `tGameAnimDataID` its name, and the order of the PSP's `cBELibrary` tables in
 `data.jsonl` identifies most of the PS2 ones. Next candidates, all
-with declared variables and no strings: ai/control/prewindcontrol (needs tAIAnimID's enumerators), be/beintecon,
-render/bxps2tex, sound/monitor, inseq/inseq, replay/replay (camSubset is 36 of its 80 bytes).
+with declared variables and no strings: ai/control/prewindcontrol (needs tAIAnimID's enumerators),
+sound/monitor, inseq/inseq. (be/beintecon has no piece of its own: its tables are in be/belibrary's block.)
 
 What blocks the larger pieces (they need the types worked out, not tooling):
 
