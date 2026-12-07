@@ -342,6 +342,38 @@ void tUnknownTexMemMan::func_00366618()
 #endif
 
 INCLUDE_ASM("render/bxps2tex", func_003666F8__Fv);
+#ifdef SKIP_ASM
+// The bytes of scratchpad from D_004A5B84 to its end (retail has this twice).
+static inline unsigned int scratchpadBytesLeft()
+{
+    return D_004A5B84 ? 0x70004000 - reinterpret_cast<unsigned int>(D_004A5B84) : 0;
+}
+
+// Resets every texture usage entry to never used: fills the scratchpad with empty entries and DMAs them out.
+void func_003666F8()
+{
+    union {
+        unsigned long entries[2];
+        u_long128 quad;
+    } empty;
+    empty.entries[1] = empty.entries[0] = 0xFFFFFFFF;
+    u_long128 quad = empty.quad;
+    InvalidDCache(D_0053AB80, reinterpret_cast<char*>(D_0053AB80) + sizeof(D_0053AB80) - 1);
+    u_long128* out = static_cast<u_long128*>(D_004A5B84);
+    for (unsigned int n = scratchpadBytesLeft() / sizeof(u_long128); n != 0; n--) {
+        *out++ = quad;
+    }
+    int count = scratchpadBytesLeft() / sizeof(tUnknownTexUsage);
+    int i = 0;
+    do {
+        if (2000 - i < count) {
+            count = 2000 - i;
+        }
+        func_0038F738(&D_0053AB80[i], count * sizeof(tUnknownTexUsage), 2);
+        i += count;
+    } while (i < 2000);
+}
+#endif
 
 INCLUDE_ASM("render/bxps2tex", func_003667F8__17tUnknownTexMemMani);
 #ifdef SKIP_ASM
