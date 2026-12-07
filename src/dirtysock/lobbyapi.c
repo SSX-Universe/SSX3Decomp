@@ -57,6 +57,13 @@ typedef struct LobbyRoomT {
     /* 0x1C */ char name[0x20];
 } LobbyRoomT;
 
+// An entry of list 2, which func_003E9160 renumbers (no source name; its size isn't known).
+typedef struct LobbyUnknownEntryT {
+    /* 0x0 */ int unk0;      // a rank from 1 to 0x1FFF (func_003E9160 sets 500 for others, 0 to drop it)
+    /* 0x4 */ int unk4;      // its place, which func_003E9160 fills
+    /* 0x8 */ char name[0x20]; // the hash key (the length isn't known)
+} LobbyUnknownEntryT;
+
 // The lobby API's state. Only what decompiled code uses is declared.
 struct LobbyApiRefT {
     /* 0x000 */ ProtoAriesRefT* aries;
@@ -748,6 +755,71 @@ unsigned int func_003E8FB8(Func003E8FB8Obj* obj) {
 INCLUDE_ASM("dirtysock/lobbyapi", LobbyApiDebug);
 
 INCLUDE_ASM("dirtysock/lobbyapi", func_003E9160);
+#ifdef SKIP_ASM
+// Unnamed: renumbers list 2 by rank (unk0, counted in a table) into unk4, drops the entries below the best max and
+// returns how many are left. By order this is Burnout 3's LobbyApiRerank, but that one is 0x19C bytes and comes
+// with a qsort comparator (_LobbyApiRerankSort) that this copy does not have.
+int func_003E9160(LobbyApiRefT* ref, int max)
+{
+    DispListT* list = ref->lists[2].list;
+    void* hasher = ref->lists[2].hasher;
+    short* ranks;
+    LobbyUnknownEntryT* entry;
+    int i;
+    int total;
+    int count;
+
+    if (hasher == 0 || list == 0) {
+        return -1;
+    }
+    ranks = func_002591E8(0x2000 * sizeof(short));
+    memset(ranks, 0, 0x2000 * sizeof(short));
+
+    for (i = 0; (entry = DispListIndex(list, i)) != 0; i++) {
+        if ((unsigned int)(entry->unk0 - 1) >= 0x1FFF) {
+            entry->unk0 = 500;
+            strcpy(entry->name, "bogus");
+        }
+        ranks[entry->unk0]++;
+    }
+
+    total = 1;
+    for (i = 0x1FFF; i >= 0; i--) {
+        count = ranks[i];
+        ranks[i] = total;
+        total += count;
+        if (total > max) {
+            if (DispListCount(list) >= total) {
+                for (total = 0; (entry = DispListIndex(list, total)) != 0; total++) {
+                    if (entry->unk0 <= i) {
+                        entry->unk0 = 0;
+                    }
+                }
+            }
+            break;
+        }
+    }
+
+    count = 0;
+    for (i = 0; (entry = DispListIndex(list, i)) != 0; i++) {
+        if (entry->unk0 > 0) {
+            count++;
+            entry->unk4 = ranks[entry->unk0];
+        }
+    }
+
+    for (i = 0; (entry = DispListIndex(list, i)) != 0;) {
+        if (entry->unk0 == 0) {
+            func_00259210(DispListDel(list, HashStrDel(hasher, entry->name)));
+        } else {
+            i++;
+        }
+    }
+
+    func_00259210(ranks);
+    return count;
+}
+#endif
 
 INCLUDE_ASM("dirtysock/lobbyapi", LobbyApiRoomDefault);
 #ifdef SKIP_ASM
