@@ -33,4 +33,10 @@ public:
 int func_00362340(int cause);
 int func_003623A8(int cause);
 
+extern tUnknownPS2IntC D_005059D8;
+
+// Save and restore the 32 FPU registers (hand-written asm in this unit).
+extern "C" void func_00362120(unsigned long* registers);
+extern "C" void func_00362230(const unsigned long* registers);
+
 #endif /* RENDER_BXPS2INTC_H */
