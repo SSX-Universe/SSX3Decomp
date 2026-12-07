@@ -40,6 +40,14 @@
 #include "online/voipman.h"
 #include "ui/uistatestack.h"
 
+// The files of the movies the front end plays: [0] and [1] for play flags 1 and 2, [2] and [3] the two for flag 4
+// (see docs/unnamed_symbols.md). The strings are this unit's INCLUDE_RODATA constants.
+extern const char D_004612B8[];
+extern const char D_004612D0[];
+extern const char D_004612E8[];
+extern const char D_00461308[];
+const char* D_00441248[4] = { D_004612B8, D_004612D0, D_004612E8, D_00461308 };
+
 INCLUDE_ASM("fe/fereal", _$_7cRealFE);
 #ifdef SKIP_ASM
 cRealFE::~cRealFE()
@@ -154,13 +162,9 @@ INCLUDE_ASM("fe/fereal", render__7cRealFE);
 
 INCLUDE_ASM("fe/fereal", update__7cRealFE);
 #ifdef SKIP_ASM
-// The movie being played (as a movie play flag), the files of the movies the front end plays and the last
-// one's two sound tracks (see docs/unnamed_symbols.md).
+// The movie being played (as a movie play flag) and the last movie's two sound tracks (see
+// docs/unnamed_symbols.md).
 extern int D_004A19D0;
-extern const char* D_00441248[];
-extern const char* D_0044124C[];
-extern const char* D_00441250[];
-extern const char* D_00441254[];
 extern const char* D_004A19E0;
 extern const char* D_004A19E4;
 
@@ -182,17 +186,17 @@ void cRealFE::update()
             D_004A19CC &= ~1u;
             D_004A19D0 = 1;
         } else if (D_004A19CC & 2) {
-            options.sVideoFileName = D_0044124C[0];
+            options.sVideoFileName = D_00441248[1];
             D_004A19CC &= ~2u;
             D_004A19D0 = 2;
         } else if (D_004A19CC & 4) {
             cBE::getBE()->getInterface(kInt_Option);
             int language = cBEOptionInterface::mOption.iLanguage;
             if (language == 0 && cAudioInterface::bxAudio()->func_00289DE0()) {
-                options.sVideoFileName = D_00441250[0];
+                options.sVideoFileName = D_00441248[2];
                 options.sAudioFileName = D_004A19E0;
             } else {
-                options.sVideoFileName = D_00441254[0];
+                options.sVideoFileName = D_00441248[3];
                 options.sAudioFileName = D_004A19E4;
             }
             D_004A19CC &= ~4u;

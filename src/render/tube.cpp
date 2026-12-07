@@ -1,5 +1,45 @@
 #include "render/tube.h"
 #include "common.h"
+#include "render/shadow.h"
+#include "visualfx/avalanche.h"
+
+// The settings of the effects defined in this file (PSP names), in retail .sdata order.
+int cShadow::m_Enable = 1;
+int cShadow::m_ShowShadowPolys = 0;
+float cShadow::m_ShadowDirX = 0.7f;
+float cShadow::m_ShadowDirY = 0.3f;
+float cShadow::m_ShadowDirZ = -0.4f;
+float cShadow::m_Length = 100000.0f;
+float cShadow::m_Intensity = 0.5f;
+float cShadow::m_StartUV = 0.0042f;
+float cShadow::m_EndUV = 1.808f;
+int cTube::m_Enable = 1;
+float cTube::m_ScaleWidth = 2.5f;
+float cTube::m_ScaleHeight = 5.0f;
+int cTube::m_R = 96;
+int cTube::m_G = 96;
+int cTube::m_B = 96;
+int cPathArrow::m_Enable = 0;
+float cPathArrow::m_ScaleForwardWidth = 20.0f;
+float cPathArrow::m_ScaleMiddleWidth = 10.0f;
+float cPathArrow::m_ScaleRearWidth = 10.0f;
+float cPathArrow::m_ScaleFowardLength = 20.0f;
+float cPathArrow::m_ScaleRearLength = 30.0f;
+float cPathArrow::m_ScaleHeight = 30.0f;
+int cPathArrow::m_R = 0;
+int cPathArrow::m_G = 0;
+int cPathArrow::m_B = 255;
+int cPathArrow::m_A = 255;
+float cPathArrow::m_MoveSpeed = 20.0f;
+float cPathArrow::m_DrawSpeed = 1.0f;
+float cPathArrow::m_Distance = 200.0f;
+int cPathArrow::m_PathId = 2;
+int cPathArrow::m_MaxTick = 90;
+int cSimpleTube::m_initialized = 0;
+float cSimpleTube::m_lastR = -1.0f;
+float cSimpleTube::m_lastG = -1.0f;
+float cSimpleTube::m_lastB = -1.0f;
+int cPathArrow::m_initialized = 0;
 
 INCLUDE_ASM("render/tube", __11cSimpleTubei);
 #ifdef SKIP_ASM

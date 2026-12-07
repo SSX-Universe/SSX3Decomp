@@ -124,6 +124,7 @@ public:
     static float m_Distance;
     static int m_PathId;
     static int m_MaxTick;
+    static int m_initialized; // set once the arrow's vertices are built (PSP name)
 };
 
 // A playing avalanche (PSP layout). Only the members used by decompiled code are declared.
