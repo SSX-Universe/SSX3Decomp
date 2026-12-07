@@ -93,6 +93,19 @@ void func_00259288(char* record, int reclen, const char* name, const char* value
 #endif
 
 INCLUDE_ASM("online/lobbyman", func_00259310__FPCcPciT0);
+#ifdef SKIP_ASM
+void func_00259310(const char* field, char* buffer, int length, const char* defval)
+{
+    char text[length + 1];
+
+    TagFieldGetString(field, text, length + 1, defval);
+    if (text[0] == '`') {
+        strcpy(buffer, text + 1);
+    } else {
+        strcpy(buffer, text);
+    }
+}
+#endif
 
 INCLUDE_ASM("online/lobbyman", func_00259390__Fv);
 #ifdef SKIP_ASM
@@ -148,7 +161,19 @@ int func_00259400(void* ref, void* arg, void* reca, void* recb)
 }
 #endif
 
-INCLUDE_ASM("online/lobbyman", func_00259468);
+INCLUDE_ASM("online/lobbyman", func_00259468__FPvN30);
+#ifdef SKIP_ASM
+// Sorts the player list by connection quality (the first number of each player's quality text), lowest first.
+int func_00259468(void* ref, void* arg, void* reca, void* recb)
+{
+    int a[2];
+    int b[2];
+
+    TagFieldGetStructure(static_cast<tUnknownLobbyUser*>(reca)->Unknown28, a, sizeof(a), "l*");
+    TagFieldGetStructure(static_cast<tUnknownLobbyUser*>(recb)->Unknown28, b, sizeof(b), "l*");
+    return a[0] - b[0];
+}
+#endif
 
 INCLUDE_ASM("online/lobbyman", __8LobbyMan);
 #ifdef SKIP_ASM
@@ -944,6 +969,16 @@ void LobbyMan::onpersonaselected(LobbyApiMsgT* msg)
 #endif
 
 INCLUDE_ASM("online/lobbyman", func_0025CFE0__8LobbyMan);
+#ifdef SKIP_ASM
+void LobbyMan::func_0025CFE0()
+{
+    char request[0x200];
+
+    request[0] = 0;
+    TagFieldSetString(request, sizeof(request), "PERS", Unknown80);
+    func_0025B608(0x1B, 'onln', request, LobbyFunctor<&LobbyMan::onpersonacreated>::invoke, 20.0f);
+}
+#endif
 
 INCLUDE_ASM("online/lobbyman", onpersonacreated__8LobbyManP12LobbyApiMsgT);
 #ifdef SKIP_ASM
@@ -1137,7 +1172,20 @@ void LobbyMan::func_0025DD08(const char* player, int address)
 }
 #endif
 
-INCLUDE_ASM("online/lobbyman", func_0025DD68);
+INCLUDE_ASM("online/lobbyman", func_0025DD68__8LobbyMani);
+#ifdef SKIP_ASM
+// Unnamed and uncalled: pings the shown player at index.
+void LobbyMan::func_0025DD68(int index)
+{
+    if (Unknown00) {
+        tUnknownLobbyUser* user = static_cast<tUnknownLobbyUser*>(DispListIndex(Unknown60, index));
+        if (user != 0) {
+            LobbyApiPing(LobbyApi, user->Name, func_0025A730(user->Name, user->Unknown30), 5000,
+                         LobbyFunctor<&LobbyMan::onAbuseReportReceived>::invoke, this);
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("online/lobbyman", onAbuseReportReceived__8LobbyManP12LobbyApiMsgT);
 #ifdef SKIP_ASM
@@ -1174,6 +1222,18 @@ void LobbyMan::onNewsRetrieved(LobbyApiMsgT* msg)
 #endif
 
 INCLUDE_ASM("online/lobbyman", func_0025E0C8__8LobbyMani);
+#ifdef SKIP_ASM
+void LobbyMan::func_0025E0C8(int unknown)
+{
+    char request[0x100];
+
+    if (Unknown00) {
+        request[0] = 0;
+        TagFieldSetNumber(request, sizeof(request), "NAME", unknown);
+        func_0025B608(0xE, 'news', request, LobbyFunctor<&LobbyMan::onRanklistRetrieved>::invoke, 20.0f);
+    }
+}
+#endif
 
 INCLUDE_ASM("online/lobbyman", onRanklistRetrieved__8LobbyManP12LobbyApiMsgT);
 #ifdef SKIP_ASM
@@ -1785,6 +1845,25 @@ cBXString LobbyMan::func_00260E50(int error)
 #endif
 
 INCLUDE_ASM("online/lobbyman", func_00260F10__8LobbyMan);
+#ifdef SKIP_ASM
+// 95.1%: same behaviour, see docs/problematic_functions.md.
+// Clears the account being entered and sets its defaults (born 1 January 1985).
+void LobbyMan::func_00260F10()
+{
+    Unknown260.Unknown00.release();
+    Unknown260.Unknown04.release();
+    Unknown260.Unknown08.release();
+    Unknown260.Unknown0C.release();
+    Unknown260.Unknown10.release();
+    Unknown260.Unknown2C = 1;
+    Unknown260.Unknown30 = 1985;
+    Unknown260.Unknown40 = 0;
+    Unknown260.Unknown38 = 1;
+    Unknown260.Unknown3C = 1;
+    Unknown260.Unknown28 = 1;
+    Unknown260.Unknown34 = 0;
+}
+#endif
 
 INCLUDE_ASM("online/lobbyman", func_00260F80__8BuddyMan);
 #ifdef SKIP_ASM
@@ -2677,7 +2756,22 @@ bool BuddyMan::func_00263128(const char* name)
 }
 #endif
 
-INCLUDE_ASM("online/lobbyman", func_002631E0);
+INCLUDE_ASM("online/lobbyman", func_002631E0__8BuddyManRC9cBXString);
+#ifdef SKIP_ASM
+// Unnamed and uncalled: true when this player has challenged (func_00263128 with a cBXString).
+bool BuddyMan::func_002631E0(const cBXString& name)
+{
+    if (mChallengers.size() == 0) {
+        return false;
+    }
+    for (const cChallenger** it = mChallengers.begin(); it != mChallengers.end(); it++) {
+        if (strcmp((*it)->Unknown00, name) == 0) {
+            return true;
+        }
+    }
+    return false;
+}
+#endif
 
 INCLUDE_ASM("online/lobbyman", func_00263270__8BuddyManPCc);
 #ifdef SKIP_ASM

@@ -11,12 +11,12 @@ Snapshot as of 2026-12-08.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 11,277 | 74.65% |
-| Partial | 388 | 2.57% |
-| Not started | 3,441 | 22.78% |
+| Matching | 11,283 | 74.69% |
+| Partial | 389 | 2.58% |
+| Not started | 3,434 | 22.73% |
 | **Total** | **15,106** | |
 
-Code matched: 2,086,360 of 3,333,344 bytes (62.59%).
+Code matched: 2,087,072 of 3,333,344 bytes (62.61%).
 
 ## Per-file summary
 
@@ -27,7 +27,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `worldpainter/worldpainterquery` | 238 | 0 | 0 | 238 |
 | `util/menu` | 168 | 5 | 0 | 173 |
 | `scripter/ssxscriptengine` | 170 | 2 | 0 | 172 |
-| `online/lobbyman` | 159 | 4 | 23 | 186 |
+| `online/lobbyman` | 165 | 5 | 16 | 186 |
 | `fe/festatenetcreate` | 130 | 4 | 1 | 135 |
 | `inseq/inseq` | 130 | 2 | 0 | 132 |
 | `main/memcard` | 117 | 3 | 0 | 120 |
@@ -33916,7 +33916,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `online/lobbyman`
 
-159 matching, 4 partial, 23 not started (186 total)
+165 matching, 5 partial, 16 not started (186 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -34038,28 +34038,35 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `LobbyMan::func_0025F288(int, tUnknownRoomPlayer *)` | Matching | 97.50% | 176 |
 | `BuddyMan::func_002624F8(cBXString const *)` | Matching | 97.50% | 160 |
 | `LobbyMan::func_0025F388(int, int *, int *)` | Matching | 97.38% | 168 |
+| `BuddyMan::func_002631E0(cBXString const &)` | Matching | 97.22% | 144 |
 | `BuddyMan::func_00263338(int)` | Matching | 97.22% | 144 |
 | `func_00259288(char *, int, char const *, char const *)` | Matching | 97.06% | 136 |
 | `LobbyMan::onuserlistupdate(LobbyApiMsgT *)` | Matching | 97.05% | 176 |
 | `LobbyMan::onranklistupdate(LobbyApiMsgT *)` | Matching | 97.05% | 176 |
 | `BuddyMan::onBuddyAdd(BuddyApiMsgT *)` | Matching | 97.02% | 176 |
 | `BuddyMan::onBuddyDelete(BuddyApiMsgT *)` | Matching | 97.02% | 176 |
+| `func_00259310(char const *, char *, int, char const *)` | Matching | 96.88% | 128 |
 | `BuddyMan::func_002633F8(int)` | Matching | 96.84% | 152 |
 | `LobbyMan::func_0025FB80(char const *, char const *)` | Matching | 96.75% | 160 |
 | `BuddyMan::func_00260F80` | Matching | 96.71% | 136 |
 | `LobbyMan::func_0025D770(int)` | Matching | 96.67% | 144 |
+| `LobbyMan::func_0025DD68(int)` | Matching | 96.67% | 120 |
 | `BuddyMan::func_002628C0(int)` | Matching | 96.67% | 120 |
 | `BuddyMan::func_00262A38(char const *)` | Matching | 96.67% | 120 |
 | `BuddyMan::func_00262280` | Matching | 96.43% | 112 |
 | `BuddyMan::func_002622F0` | Matching | 96.43% | 112 |
+| `LobbyMan::func_0025E0C8(int)` | Matching | 96.07% | 112 |
 | `LobbyMan::func_0025DD08(char const *, int)` | Matching | 95.83% | 96 |
 | `BuddyMan::func_00261070` | Matching | 95.83% | 96 |
 | `func_00259400(void *, void *, void *, void *)` | Matching | 95.77% | 104 |
+| `func_00259468(void *, void *, void *, void *)` | Matching | 95.77% | 104 |
+| `LobbyMan::func_0025CFE0` | Matching | 95.77% | 104 |
 | `BuddyMan::func_00261408` | Matching | 95.45% | 88 |
 | `BuddyMan::func_002625C8(int)` | Matching | 95.45% | 88 |
 | `LobbyMan::func_0025D800(int, char const *)` | Matching | 95.42% | 96 |
 | `LobbyMan::func_0025EAA0(char const *)` | Matching | 95.42% | 96 |
 | `func_00259230(online::Event*)` | Matching | 95.41% | 88 |
+| `LobbyMan::func_00260F10` | Partial | 95.11% | 112 |
 | `BuddyMan::func_00261490` | Matching | 95.00% | 80 |
 | `BuddyMan::func_00261008` | Matching | 94.70% | 80 |
 | `LobbyMan::func_0025AA98` | Matching | 94.44% | 72 |

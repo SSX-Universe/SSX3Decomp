@@ -91,6 +91,7 @@ public:
     void func_00261408(); // unnamed; resets the buddy connection state (func_00262768, func_00261530)
     bool func_00262A38(const char* name); // unnamed; true when name is in the list at 0xAC
     bool func_00262AB0(const cBXString& name); // unnamed and uncalled
+    bool func_002631E0(const cBXString& name); // unnamed and uncalled
     // Unnamed: makes the named player a buddy (kind 0), blocked (1; a blocked player becomes a temporary buddy
     // instead) or a temporary buddy (2), replacing the roster record they have. *result is func_002620D8's.
     void func_00261EF8(const char* name, int kind, int* result);
@@ -253,7 +254,8 @@ struct tUnknownLobbyUser {
     /* 0x00 */ int Unknown00;
     /* 0x04 */ int Flags; // bit 21 is read by func_0025F1E0 and func_0025F248
     /* 0x08 */ char Name[0x20];
-    /* 0x28 */ char Unknown28[0xC]; // a number as text (the connection quality)
+    /* 0x28 */ char Unknown28[0x8]; // a number as text (the connection quality)
+    /* 0x30 */ unsigned int Unknown30; // the address the lobby sent (func_0025DD68 pings it)
     /* 0x34 */ int Unknown34; // the rank
     /* 0x38 */ char Stat[1]; // the record's numbers as text (TagFieldGetStructure "l*")
 };
@@ -271,6 +273,7 @@ int func_00259398(void* ref, void* arg, void* reca, void* recb);
 int func_002593B8(void* ref, void* arg, void* reca, void* recb);
 int func_002593D8(void* ref, void* arg, void* rec);
 int func_002593F0(void* ref, void* arg, void* reca, void* recb);
+int func_00259468(void* ref, void* arg, void* reca, void* recb); // unnamed and uncalled
 int func_00259400(void* ref, void* arg, void* reca, void* recb);
 void func_00259390(); // empty; passed to LobbyApiCreate
 
@@ -332,6 +335,7 @@ public:
     void func_0025C878(); // unnamed and uncalled
     void func_0025EAA0(const char* persona); // unnamed and uncalled
     void func_0025F478(int index, int controller); // unnamed and uncalled
+    void func_0025DD68(int index); // unnamed and uncalled
     void func_0025FB58(const char* player, int unknown); // unnamed
     void func_0025FC28(const char* player); // unnamed
     void func_0025D770(int room); // unnamed; asks about the room at index ('peek'; -1 sends an empty name)
