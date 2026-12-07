@@ -41,6 +41,8 @@ public:
     virtual void OnEndObjectUse(int playerId);
     void Update();
     bool IsMatchingEntity(cScriptPlayerEntity* entity, int type);
+    // The sound at a script index and the number of the bank it comes from (PSP name).
+    void ScriptSoundIDToGameSoundInfo(int scriptSound, int& sound, int& bankNum);
 
     /* 0x1C */ tScriptObjEventWSAbort mAbortWorldScripts[20];
     /* 0xBC */ tScriptObjEventSound mSounds[4];

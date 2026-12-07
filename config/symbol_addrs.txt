@@ -5765,6 +5765,7 @@ OnStartObjectUse__15cScriptObjEventi = 0x00280730; //type:func
 OnEndObjectUse__15cScriptObjEventi = 0x002807B0; //type:func
 IsMatchingEntity__15cScriptObjEventP19cScriptPlayerEntityi = 0x002808D8; //type:func
 OnInSeqKeyEvent__15cScriptObjEventP19cScriptPlayerEntityifi = 0x002808E8; //type:func
+ScriptSoundIDToGameSoundInfo__15cScriptObjEventiRiT2 = 0x00281000; //type:func
 __23cScriptObjCameraManager = 0x00281018; //type:func
 Update__23cScriptObjCameraManager = 0x00281100; //type:func
 SetViewIndex__23cScriptObjCameraManageri = 0x00281160; //type:func
