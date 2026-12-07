@@ -1,5 +1,7 @@
 #include "common.h"
 #include "snd.h"
+#include "synctask.h"
+#include "realexit.h"
 
 INCLUDE_ASM("snd/cmn/ssysreal", SNDREAL_systemtask__Fii);
 #ifdef SKIP_ASM
@@ -17,3 +19,15 @@ void SNDREAL_abortmsg(char*) {}
 #endif
 
 INCLUDE_ASM("snd/cmn/ssysreal", SNDSYS_vectortoreal);
+#ifdef SKIP_ASM
+int SNDSYS_vectortoreal()
+{
+    D_0050A8E8.sso.vec.abortmsg = SNDREAL_abortmsg;
+    if (D_0044C464 == 0) {
+        SYNCTASK_add(SNDREAL_systemtask, 0, 1);
+        D_0044C464 = 1;
+    }
+    REAL_addexit(SNDREAL_exithandler);
+    return 0;
+}
+#endif

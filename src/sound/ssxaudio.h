@@ -2,6 +2,7 @@
 #define SOUND_SSXAUDIO_H
 
 #include "common.h"
+#include "snd.h" // SNDUSERDATACBINFO
 #include "sound/soundsys.h"
 #include "sound/sndplayopts.h"
 #include "sound/asyncsys.h"
@@ -21,11 +22,6 @@ class tWPInGameData;
 class cWorldPainterQuery;
 struct tResourceID;
 class cBankMonitorInstance;
-
-// A chunk of user data met in a stream. Only its type is known.
-struct SNDUSERDATACBINFO {
-    int Type;
-};
 
 enum eVolumeControl {
     keVolumeControl_All = -1,

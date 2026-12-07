@@ -135,7 +135,7 @@ int func_003C7138(int handle); // starts a bank sound's release envelope (MIDI n
 // Memory (the heap the library loads sound banks into; names unknown)
 void func_003BC930();
 int func_003C6240(); // SNDMEMI_restore returns it
-void SNDSYS_vectortoreal(); // hooks the library up to realcore: abort message, system task and exit handler
+int SNDSYS_vectortoreal(); // hooks the library up to realcore: abort message, system task and exit handler
 int SNDSYS_inited(void);     // nonzero once SNDSYSI_init has run
 void SNDSYS_service();      // runs the server clients
 int SNDSYS_restore();       // -14 when not inited, else what SNDMEMI_restore returns
@@ -265,6 +265,7 @@ int func_003B8700(int handle, int value);
 int SNDCTRL_timemult(int handle, int value);
 void SNDPLATFORM_timemult(int channel, int value);
 int SNDfxlevel(int handle, int index, int value);
+int SNDtimeremaining(int handle);
 int SNDCTRL_lowpass(int handle, int value);
 void SNDPLATFORM_lowpass(int channel, int value);
 int SNDbankinuse(int handle); // 1 while a bank sound is playing
@@ -608,7 +609,7 @@ struct SNDIPATCHHEADER {
     /* 0x14 */ signed char vol;
     /* 0x15 */ signed char randvol;
     /* 0x16 */ signed char fxlevel0;
-    /* 0x17 */ unsigned char numuserdata;
+    /* 0x17 */ signed char numuserdata;
     /* 0x18 */ unsigned short rendermode;
     /* 0x1A */ signed char initialenvvol;
     /* 0x1B */ unsigned char lfovollength;
@@ -621,7 +622,8 @@ struct SNDIPATCHHEADER {
     /* 0x28 */ ENVELOPE* penvelope;
     /* 0x2C */ signed char* plfovol;
     /* 0x30 */ signed char* plfopitch;
-    /* 0x34 */ char Unknown34[0x20];
+    /* 0x34 */ void* puserdata[4];
+    /* 0x44 */ int userdatasize[4];
     /* 0x54 */ short lfopitchdepth;
     /* 0x56 */ unsigned short samplerate;
     /* 0x58 */ unsigned int totalframes;
@@ -651,6 +653,7 @@ struct tUnknownSndFxBus {
 };
 extern "C" tUnknownSndFxBus* func_003B8218(int bus, int rendermode);
 int randrange(int range);
+int SNDPLATFORM_getcurframe(int voice);
 int SNDVOICEI_alloc(int numchan, int priority, int* handle, int first, int end);
 // The next render mode of the patch to play, or 0; *index starts at 0.
 int SNDI_validrendermode(int* index, SNDIPATCHHEADER* patch);
@@ -663,6 +666,14 @@ int SNDI_mutexlock();
 void SNDI_mutexunlock();
 void* SNDBANKI_getppatch(BANKVER5* header, int patch); // a patch of a bank
 int SNDI_parsetimbre(void** cursor, SNDIPATCHHEADER* patch); // reads the next timbre; 0 after the last
+// What a user-data client is told (PSP names).
+struct SNDUSERDATACBINFO {
+    /* 0x00 */ int type;
+    /* 0x04 */ void* pdata;
+    /* 0x08 */ int size;
+    /* 0x0C */ int shandle;
+    /* 0x10 */ int sndstrmrequest;
+};
 void SNDBANKI_userdatacallback(SNDIPATCHHEADER* patch, int event); // tells the user-data clients
 void SNDpitchbend(int handle, int bend); // sets a playing sound's pitch bend
 int SNDBANKI_alloc(void);
@@ -715,6 +726,9 @@ struct SNDTAGINFO {
 int SNDI_getb(void* data, int size);
 // Reads the next tag; returns 0 at the end of the list.
 int SNDI_gettag(SNDTAGINFO* info);
+void SNDREAL_exithandler();
+// Whether SNDSYS_vectortoreal has added its system task (name unknown).
+extern int D_0044C464;
 float SNDI_sin(float angle);
 float SNDI_cos(float angle);
 void SNDVOICEI_free(int voice); // SNDPLATFORM_stop calls it for each voice it stops

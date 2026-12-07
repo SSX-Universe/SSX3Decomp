@@ -1769,7 +1769,7 @@ INCLUDE_ASM("sound/ssxAudio", HandleUserChunk__9cSSXAudioP17SNDUSERDATACBINFO);
 #ifdef SKIP_ASM
 void cSSXAudio::HandleUserChunk(SNDUSERDATACBINFO* info)
 {
-    if (info->Type == 3) {
+    if (info->type == 3) {
         gSSXAudio->HandleStreamChunk(info);
     }
 }
