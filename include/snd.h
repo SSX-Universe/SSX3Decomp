@@ -108,6 +108,7 @@ unsigned int func_003C64A8(tUnknownSndU64 value, unsigned int divisor);
 int SNDmidiinit();
 int SNDmidirestore();
 int SNDmidistopall(); // SNDseqstop on every sequence slot; returns 0
+int func_003C7138(int handle); // starts a bank sound's release envelope (MIDI note off); returns its voice
 
 // Memory (the heap the library loads sound banks into; names unknown)
 void func_003BC930();
@@ -442,6 +443,15 @@ struct SNDMIDISTATE {
 };
 // The MIDI player's state (the PSP build's instance name isn't known).
 extern SNDMIDISTATE D_0050A120;
+// The MIDI player's internals (PSP names).
+int SNDI_midiupdatefade(int seqindex); // non-zero when the fade stopped the sequence
+int SNDI_midiseqover(int seqindex);    // 1 once none of the sequence's notes is still sounding
+void SNDI_midiparsenoteon(int seqindex, SNDMIDICHAN* smc, int channel, int key);
+void SNDI_midiparsenoteoff(int seqindex, int channel, int key);
+void SNDI_midiparsecontrol(int seqindex, SNDMIDICHAN* smc, int channel, int control);
+void SNDI_midiparsepitchbend(int seqindex, SNDMIDICHAN* smc, int channel, int lsb);
+void SNDI_midiprocesstick(int seqindex);
+int SNDI_pantoazimuth(int pan);
 // The lock and unlock hooks SNDSYS_entercritical/leavecritical call (PSP: Snd::gMutexLockFn, gMutexUnlockFn).
 extern void (*D_0044C46C)();
 extern void (*D_0044C470)();
