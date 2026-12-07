@@ -1238,6 +1238,91 @@ void cFEStateNet::func_001AB3D0(const char* name, int unknown)
 #endif
 
 INCLUDE_ASM("fe/festatenetaccount", func_001AB478__11cFEStateNetP12cScreenPopupPCcii);
+#ifdef SKIP_ASM
+// Fills the options popup for another player: the challenge entry, messages, the buddy list, blocking and,
+// when unknown is set, reporting.
+void cFEStateNet::func_001AB478(cScreenPopup* popup, const char* name, int unknown, int selected)
+{
+    if (!popup) {
+        return;
+    }
+    bool flag = BuddyMan::func_unknownInstance()->func_00263490(name);
+    int state = BuddyMan::func_unknownInstance()->func_002633C8(name);
+    {
+        LobbyMan* lobby = LobbyMan::mLobbyMan;
+        cBXString player(name);
+        lobby->Unknown98 = player;
+    }
+    int option = 0;
+    cPopupInfo* info = &popup->info;
+    info->setPopupTitle(name);
+    info->setLayerOffset(3);
+    if (unknown) {
+        info->setPopupType(5);
+        info->miMiscData = 0x80B;
+        info->clearPopupConfirmation(0);
+        if (BuddyMan::func_unknownInstance()->func_00263128(name)) {
+            info->setPopupOptionNames(0, GetHashValue32("kT_TITLEChallengeReceived"));
+        } else {
+            info->setPopupOptionNames(0, GetHashValue32("kT_TITLEChallenge"));
+        }
+        option = 1;
+    } else if (state && (flag || BuddyMan::func_unknownInstance()->func_00263128(name))) {
+        info->setPopupType(4);
+        info->clearPopupConfirmation(0);
+        if (BuddyMan::func_unknownInstance()->func_00263128(name)) {
+            info->setPopupOptionNames(0, GetHashValue32("kT_TITLEChallengeReceived"));
+        } else {
+            info->setPopupOptionNames(0, GetHashValue32("kT_TITLEChallenge"));
+        }
+        info->miMiscData = 0x80B;
+        option = 1;
+    } else {
+        info->setPopupType(3);
+        info->miMiscData = 0x80C;
+    }
+    if (BuddyMan::func_unknownInstance()->func_00262A38(name)) {
+        info->clearPopupConfirmation(option);
+        info->setPopupOptionNames(option++, GetHashValue32("kT_POPUP235ReadMessage"));
+    } else {
+        info->clearPopupConfirmation(option);
+        info->setPopupOptionNames(option++, GetHashValue32("kT_POPUP235SendMessage"));
+    }
+    if (BuddyMan::func_unknownInstance()->func_00262360(name)) {
+        unsigned short* message = reinterpret_cast<unsigned short*>(&Unknown09C[0x400]);
+        sprintf(message, SSXApp->FELocale->getString("kT_POPUP279ConfirmRemoveMessenger"), name);
+        info->setPopupConfirmation(option, message, 0);
+        info->setPopupOptionNames(option, GetHashValue32("kT_POPUP235RemoveMessenger"));
+        option++;
+    } else {
+        unsigned short* message = reinterpret_cast<unsigned short*>(&Unknown09C[0x400]);
+        sprintf(message, SSXApp->FELocale->getString("kT_POPUP279ConfirmAddMessenger"), name);
+        info->setPopupConfirmation(option, message, 0);
+        info->setPopupOptionNames(option, GetHashValue32("kT_POPUP235AddMessenger"));
+        option++;
+    }
+    if (BuddyMan::func_unknownInstance()->func_002623B0(name)) {
+        unsigned short* message = reinterpret_cast<unsigned short*>(&Unknown09C[0x500]);
+        sprintf(message, SSXApp->FELocale->getString("kT_POPUP235RemoveBlockConfirm"), name);
+        info->setPopupConfirmation(option, message, 0);
+        info->setPopupOptionNames(option, GetHashValue32("kT_POPUP235UnblockUser"));
+        option++;
+    } else {
+        unsigned short* message = reinterpret_cast<unsigned short*>(&Unknown09C[0x500]);
+        sprintf(message, SSXApp->FELocale->getString("kT_POPUP235BlockAllConfirm"), name);
+        info->setPopupConfirmation(option, message, 0);
+        info->setPopupOptionNames(option, GetHashValue32("kT_POPUP235BlockUser"));
+        option++;
+    }
+    if (unknown) {
+        info->clearPopupConfirmation(option);
+        info->setPopupOptionNames(option, GetHashValue32("kT_235ReportAbuse"));
+    }
+    info->setDefaultOption(selected);
+    info->mbCenterOptions = true;
+    func_001A9BC0(popup);
+}
+#endif
 
 INCLUDE_ASM("fe/festatenetaccount", func_001ABB30__11cFEStateNetPCcP8cUIStateUi);
 #ifdef SKIP_ASM
