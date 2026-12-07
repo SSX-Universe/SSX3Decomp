@@ -24,6 +24,11 @@
 #include "util/bxustr.h"
 #include "realmem.h"
 
+#ifndef SKIP_ASM
+// This unit's .sdata string literals, for its functions linked from asm.
+char D_004A2EF0[] = "hud";
+#endif
+
 INCLUDE_ASM("network/gamecomm", construct__9cGameCommii);
 #ifdef SKIP_ASM
 void cGameComm::construct(int playerID, int numPlayers)

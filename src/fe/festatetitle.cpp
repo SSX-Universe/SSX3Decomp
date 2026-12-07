@@ -16,6 +16,13 @@
 #include "sound/audiointerface.h"
 #include "sound/ssxaudio.h"
 
+#ifndef SKIP_ASM
+// This unit's .sdata string literals, for its functions linked from asm.
+char D_004A17B8[] = "start";
+#endif
+// The frames left before the title menu takes focus (small data; real name unknown).
+int D_004A17C0 = 300;
+
 INCLUDE_ASM("fe/festatetitle", DisableTextWidget__FP8cUIThing);
 #ifdef SKIP_ASM
 // Greys out a widget: it stops taking focus and is drawn at no more than half alpha.
@@ -114,9 +121,6 @@ void cFEStateTitle::onCreateScreen()
 
 INCLUDE_ASM("fe/festatetitle", onGainTransition__13cFEStateTitleb);
 #ifdef SKIP_ASM
-// The frames left before the title menu takes focus (small data; real name unknown).
-extern int D_004A17C0;
-
 bool cFEStateTitle::onGainTransition(bool gained)
 {
     if (D_004A17C0 != 0) {

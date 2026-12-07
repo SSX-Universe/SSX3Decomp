@@ -19,6 +19,11 @@
 #include "ui/uimenu.h"
 #include "ui/uithing.h"
 
+#ifndef SKIP_ASM
+// This unit's .sdata string literals, for its functions linked from asm.
+char D_004A17E8[] = "4online";
+#endif
+
 INCLUDE_ASM("fe/festatemainmenu", __16cFEStateMainMenuP9cUIEngine);
 #ifdef SKIP_ASM
 cFEStateMainMenu::cFEStateMainMenu(cUIEngine* engine) : cFEState(engine)

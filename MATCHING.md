@@ -28096,7 +28096,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `cBERaceState::getState(eBE_State)` | Matching | 99.41% | 88 |
+| `cBERaceState::getState(eBE_State)` | Matching | 99.86% | 88 |
 | `cBERaceState::getInterface(eBE_Interface)` | Matching | 98.61% | 288 |
 
 ### `bx/appman`

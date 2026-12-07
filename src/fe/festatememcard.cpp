@@ -14,6 +14,17 @@
 #include "fe/fepopup.h"
 #include "util/bxustr.h"
 
+cFEStateMemCard* cFEStateMemCard::mInstance = 0;
+int cFEStateMemCard::mStage = 0;
+#ifndef SKIP_ASM
+// This unit's .sdata string literals, for its functions linked from asm.
+char D_004A14C0[] = "exclam";
+#else
+// Retail built fe as unity translation units: mProfileFile (0x004A14B4) shares 8 bytes with festateeventselect's
+// "Map". The real build reaches it by its gp offset, and the zero padding after "Map" is its value.
+int cFEStateMemCard::mProfileFile = 0;
+#endif
+
 INCLUDE_ASM("fe/festatememcard", __15cFEStateMemCardP9cUIEngine);
 
 #ifdef SKIP_ASM

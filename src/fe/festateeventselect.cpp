@@ -8,6 +8,11 @@
 #include "ui/uithing.h"
 #include "ui/uimenu.h"
 
+#ifndef SKIP_ASM
+// This unit's .sdata string literals, for its functions linked from asm.
+char D_004A14B0[] = "Map";
+#endif
+
 INCLUDE_ASM("fe/festateeventselect", __19cFEStateEventSelectP9cUIEnginec);
 #ifdef SKIP_ASM
 cFEStateEventSelect::cFEStateEventSelect(cUIEngine* engine, char flag) : cFEState(engine)
