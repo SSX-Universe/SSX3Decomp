@@ -90,10 +90,10 @@ void* RpcAlloc(int size);
 // Frees a block from RpcAlloc (the PSP build calls MEM_free).
 void NetFree(void* ptr);
 // The memory flags (class ID) MEM_print prints and allocations use (0x004A2E78).
-extern int D_004A2E78;
+extern int mb_default;
 // Called when an allocation finds no block; returning 1 retries it (0x004A2E7C).
 extern int (*D_004A2E7C)(const char* name, int size, int flags);
-// Takes a block from the memory class in flags (0: D_004A2E78) whose data plus offset is a multiple of align;
+// Takes a block from the memory class in flags (0: mb_default) whose data plus offset is a multiple of align;
 // null when there is none. The name and the last argument are unused on the PS2.
 void* func_00252A10(const char* name, int size, int align, int offset, int flags, bool unknown);
 // func_00252A10 with true for the last argument.

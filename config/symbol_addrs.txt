@@ -12721,6 +12721,7 @@ _12cGameModeMan$instance = 0x004A2C6C; // size:0x4
 _16cGameModeHandler$pManager = 0x004A2C70;
 _17cMCOverlayManager$instance = 0x004A2C74;
 _17cMCOverlayManager$mSaveInProgress = 0x004A2C78;
+mb_default = 0x004A2E78;
 _12cMoviePlayer$m_isPlaying = 0x004A2E9C;
 _11cCommSystem$mCommSystem = 0x004A2EB8;
 _11cCommSystem$mNumNetConn = 0x004A2EBC;

@@ -8,7 +8,7 @@ INCLUDE_ASM("_Unknown/func_00251B50", MEM_totalunused);
 int MEM_totalunused(int classID)
 {
     if (classID == 0) {
-        classID = D_004A2E78;
+        classID = mb_default;
     }
     FREEBLOCK* block = D_004D2438[classID & 0x3F]->freehead.nextfree;
     int total;

@@ -19,7 +19,7 @@ INCLUDE_ASM("mem/memalloc", func_00252A10);
 // aligned block in it and frees what is left over.
 void* func_00252A10(const char* name, int size, int align, int offset, int flags, bool unknown)
 {
-    int type = flags ? flags : D_004A2E78;
+    int type = flags ? flags : mb_default;
     MEMCLASS* mem = D_004D2438[type & 0x3F];
     char* result = 0;
     int retry;
