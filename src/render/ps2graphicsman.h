@@ -132,6 +132,10 @@ public:
     struct tUnknownMenuVertex* func_0037A260(int numVertices);
     void func_0037A430();
     void func_0037D968();
+    // Unnamed: called for each saved entry while the defer manager chains layers 6 and 9.
+    void func_0036AC00(int index, unsigned long** chain, char** upload);
+    void func_0036C790(int index, unsigned long** chain, char** upload);
+    void func_003904A0(int index, unsigned long** chain, char** upload);
     // Slots 53-55 (PSP names and order).
     virtual bool LockFrameToTexture(int textureId, bool flag);
     virtual bool RestoreFrameLock();
@@ -282,7 +286,8 @@ public:
     /* 0x5A00 */ unsigned long* Unknown5A00; // where the next DMA packet is written
     /* 0x5A04 */ char Unknown5A04[0xC];
     /* 0x5A10 */ int Unknown5A10;
-    /* 0x5A14 */ char Unknown5A14[0x1C];
+    /* 0x5A14 */ char* Unknown5A14; // where the next texture upload is written (cPS2DeferManager::func_00363490)
+    char Unknown5A18[0x18];
     /* 0x5A30 */ unsigned int Unknown5A30; // the frame buffer's width in pixels (XYOFFSET centres on it)
     /* 0x5A34 */ unsigned int Unknown5A34; // its height
     /* 0x5A38 */ char Unknown5A38[0x4];

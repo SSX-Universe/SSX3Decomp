@@ -1,5 +1,9 @@
 #include "common.h"
 #include "render/bxps2ds.h"
+#include "render/ps2defermanager.h"
+#include "render/ps2graphicsman.h"
+#include "render/bxps2tex.h"
+#include "render/ps2scratchpad.h"
 
 INCLUDE_ASM("render/bxps2ds", func_003623D8__16tUnknownGSPacketiiii);
 #ifdef SKIP_ASM
@@ -163,12 +167,162 @@ INCLUDE_ASM("render/bxps2ds", func_003629B8);
 
 INCLUDE_ASM("render/bxps2ds", func_00362CC8);
 
-INCLUDE_ASM("render/bxps2ds", func_00362DE8);
+INCLUDE_ASM("render/bxps2ds", func_00362DE8__16cPS2DeferManager);
 
-INCLUDE_ASM("render/bxps2ds", func_00363490);
+INCLUDE_ASM("render/bxps2ds", func_00363490__16cPS2DeferManagerPPUlPUiPPcT3);
+#ifdef SKIP_ASM
+void cPS2DeferManager::func_00363490(unsigned long** chain, unsigned int* head, char** upload, char** uploadHead)
+{
+    func_00362DE8();
+    *head = 0;
+    *uploadHead = 0;
+    unsigned long* p = reinterpret_cast<unsigned long*>(reinterpret_cast<unsigned int>(*chain) | 0x30000000);
+    Unknown69CA8 = sDrawState::s_defaultDrawState;
+    func_00364360(&p);
+    func_00364050();
+    func_003666F8();
+    tUnknownScratchpadRing* ring = D_004A4474;
+    int mode = ring->Unknown00;
+    ring->func_0038F300(5);
+    cPS2GraphicsMan* gfx = static_cast<cPS2GraphicsMan*>(D_004A5B80);
+    cPS2TexMan* texMan = gfx->mpTexMan;
+    texMan->func_00396128();
+    texMan->mTexMem.func_00365F68();
+    if (NumSortSlots != 0) {
+        int index = 0;
+        for (int i = 0; i < NumSortSlots; i++) {
+            for (tUnknownDeferEntry* entry = SortSlots[i].Head; entry != 0; entry = entry->SortNext) {
+                short id = reinterpret_cast<short*>(&entry->TexKey)[0];
+                if (id >= 0) {
+                    D_0053AB80[id].Frame = index;
+                    D_0053AB80[id].Count++;
+                }
+                id = reinterpret_cast<short*>(&entry->TexKey)[1];
+                if (id >= 0) {
+                    D_0053AB80[id].Frame = index;
+                    D_0053AB80[id].Count++;
+                }
+                index++;
+            }
+        }
+        int layers[2] = {6, 9};
+        int ends[3];
+        for (int k = 0; k < 2; k++) {
+            int lo = k != 0 ? ends[k - 1] : 0;
+            int hi = NumSortSlots;
+            ends[k] = 0;
+            while (hi - lo >= 2) {
+                int mid = (lo + hi) >> 1;
+                ends[k] = mid;
+                if (reinterpret_cast<const sDrawState*>(SortSlots[mid].Head->DrawStateList)->getDrawLayer() >=
+                    layers[k]) {
+                    hi = mid;
+                } else {
+                    lo = mid;
+                }
+            }
+            ends[k] = hi;
+        }
+        ends[2] = NumSortSlots;
+        Unknown69CC4 = -1;
+        const cDrawStateList* current = 0;
+        index = 0;
+        for (int seg = 0; seg < 3; seg++) {
+            int start = seg != 0 ? ends[seg - 1] : 0;
+            int end = ends[seg];
+            for (int i = start; i < end; i++) {
+                for (tUnknownDeferEntry* entry = SortSlots[i].Head; entry != 0; entry = entry->SortNext) {
+                    const cDrawStateList* drawStateList = entry->DrawStateList;
+                    if (drawStateList != current) {
+                        func_00363C20(drawStateList, entry->Unknown08, &p);
+                        current = drawStateList;
+                    }
+                    cTexKey key = entry->TexKey;
+                    texMan->func_00368660(reinterpret_cast<short*>(&key)[0], reinterpret_cast<short*>(&key)[1],
+                                          index++, p, *upload);
+                    if (entry->Unknown0C != 0) {
+                        p[0] = (static_cast<unsigned long>(entry->Unknown0C) << 32) | 0x50000000; // DMA call
+                        p[1] = 0;
+                        p += 2;
+                        unsigned long* ret = reinterpret_cast<unsigned long*>(
+                            reinterpret_cast<unsigned int>(entry->Unknown10) | 0x30000000);
+                        ret[0] = 0x60000000; // DMA ret
+                        ret[1] = 0;
+                    }
+                }
+            }
+            switch (layers[seg]) {
+            case 6:
+                for (int i = 0; i < gfx->NumPathEventsCur0; i++) {
+                    gfx->func_0036AC00(i, &p, upload);
+                }
+                Unknown69CC4 = -1;
+                Unknown69CA8 = sDrawState::s_defaultDrawState;
+                current = 0;
+                func_00364360(&p);
+                for (int i = 1; i >= 0; i--) {
+                    texMan->Unknown1F4C[i] = -1;
+                }
+                texMan->Unknown1F54 = -1;
+                break;
+            case 9: {
+                p[0] = 0x70000000; // DMA end
+                p[1] = 0;
+                p += 2;
+                unsigned long* end = reinterpret_cast<unsigned long*>(reinterpret_cast<unsigned int>(*upload) | 0x20000000);
+                end[1] = 0;
+                end[0] = 0x70000000;
+                *upload += 0x10;
+                *head = reinterpret_cast<unsigned int>(p) & 0x0FFFFFFF;
+                *uploadHead = *upload;
+                for (int i = 0; i < gfx->NumPathEventsCur0; i++) {
+                    gfx->func_0036C790(i, &p, upload);
+                }
+                for (int i = 0; i < gfx->NumPathEventsCur0; i++) {
+                    gfx->func_003904A0(i, &p, upload);
+                }
+                Unknown69CC4 = -1;
+                Unknown69CA8 = sDrawState::s_defaultDrawState;
+                current = 0;
+                func_00364360(&p);
+                for (int i = 1; i >= 0; i--) {
+                    texMan->Unknown1F4C[i] = -1;
+                }
+                texMan->Unknown1F54 = -1;
+                break;
+            }
+            }
+        }
+    }
+    if (*head == 0) {
+        p[0] = 0x70000000;
+        p[1] = 0;
+        p += 2;
+        *head = reinterpret_cast<unsigned int>(p) & 0x0FFFFFFF;
+    }
+    if (*uploadHead == 0) {
+        unsigned long* end = reinterpret_cast<unsigned long*>(reinterpret_cast<unsigned int>(*upload) | 0x20000000);
+        end[0] = 0x70000000;
+        end[1] = 0;
+        *upload += 0x10;
+        *uploadHead = *upload;
+    }
+    unsigned long* end = reinterpret_cast<unsigned long*>(reinterpret_cast<unsigned int>(*upload) | 0x20000000);
+    end[1] = 0;
+    end[0] = 0x70000000;
+    *upload += 0x10;
+    p[0] = 0x70000000;
+    p[1] = 0;
+    p += 2;
+    *chain = reinterpret_cast<unsigned long*>(reinterpret_cast<unsigned int>(p) & 0x0FFFFFFF);
+    asm volatile("sync");
+    texMan->mTexMem.func_00365FA8();
+    ring->func_0038F300(mode);
+}
+#endif
 
-INCLUDE_ASM("render/bxps2ds", func_00363C20);
+INCLUDE_ASM("render/bxps2ds", func_00363C20__16cPS2DeferManagerPC14cDrawStateListiPPUl);
 
-INCLUDE_ASM("render/bxps2ds", func_00364050);
+INCLUDE_ASM("render/bxps2ds", func_00364050__16cPS2DeferManager);
 
 INCLUDE_ASM("render/bxps2ds", func_00364240);

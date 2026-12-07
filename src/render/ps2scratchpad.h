@@ -3,7 +3,7 @@
 
 // A ring of scratchpad output buffers, each copied back to main memory by fromSPR DMA. No source name is known.
 struct tUnknownScratchpadRing {
-    /* 0x00 */ char Unknown00[0x4];
+    /* 0x00 */ int Unknown00; // a mode func_0038F300 switches (cPS2DeferManager::func_00363490 sets 5, then restores it)
     /* 0x04 */ int BufferCount;
     /* 0x08 */ int Unknown08; // next slot handed out by func_0038F460
     /* 0x0C */ int CurBuffer; // the oldest slot still to be copied out
@@ -24,6 +24,7 @@ struct tUnknownScratchpadRing {
     // Copies out the current buffer up to end (a pointer into it), rounded up to a quadword.
     char* func_0038F668(char* end, int flags);
     void func_0038F6A8();
+    void func_0038F300(int mode); // unnamed: switches Unknown00 to mode
 };
 
 // The ring texture uploads are built in (unnamed gp data at 0x004A4474).

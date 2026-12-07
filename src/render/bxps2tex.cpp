@@ -341,7 +341,7 @@ void tUnknownTexMemMan::func_00366618()
 }
 #endif
 
-INCLUDE_ASM("render/bxps2tex", func_003666F8);
+INCLUDE_ASM("render/bxps2tex", func_003666F8__Fv);
 
 INCLUDE_ASM("render/bxps2tex", func_003667F8__17tUnknownTexMemMani);
 #ifdef SKIP_ASM

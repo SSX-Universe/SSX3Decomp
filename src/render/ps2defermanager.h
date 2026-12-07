@@ -18,9 +18,10 @@ struct tUnknownDeferEntry {
     /* 0x00 */ const cDrawStateList* DrawStateList;
     /* 0x04 */ cTexKey TexKey;
     /* 0x08 */ int Unknown08;               // compared with Find's int argument
-    char Unknown0C[0x14 - 0x0C];
+    /* 0x0C */ unsigned int Unknown0C;      // a DMA chain to call after the entry's textures (0: none)
+    /* 0x10 */ unsigned long* Unknown10;    // where that chain's return tag goes
     /* 0x14 */ int Unknown14;               // entries with a non-zero value are never found
-    char Unknown18[0x1C - 0x18];
+    /* 0x18 */ tUnknownDeferEntry* SortNext; // the next entry of the same sorted slot (func_00363490)
     /* 0x1C */ tUnknownDeferEntry* Next;
 
     bool hasKey(const cDrawStateList* drawStateList, cTexKey texKey, int unknown) const
@@ -43,6 +44,12 @@ struct tUnknownDeferPacket {
     /* 0x20 */ char Unknown20[0x60];
 };
 
+// One slot of cPS2DeferManager's draw-layer-sorted list (no source name).
+struct tUnknownDeferSortSlot {
+    /* 0x0 */ int Unknown0;
+    /* 0x4 */ tUnknownDeferEntry* Head;
+};
+
 class cPS2DeferManager {
 public:
     /* 0x00000 */ int NumPackets;
@@ -50,7 +57,11 @@ public:
     /* 0x00080 */ tUnknownDeferPacket Packets[0xA28];
     /* 0x51480 */ char Unknown51480[0x678A0 - 0x51480];
     /* 0x678A0 */ tUnknownDeferEntry* Buckets[256];
-    char Unknown67CA0[0x69CC0 - 0x67CA0];
+    /* 0x67CA0 */ int Unknown67CA0;
+    /* 0x67CA4 */ int NumSortSlots;                     // used slots of SortSlots, in draw layer order
+    /* 0x67CA8 */ tUnknownDeferSortSlot SortSlots[0x400];
+    /* 0x69CA8 */ sDrawState Unknown69CA8;              // the draw state the chain was last set to
+    char Unknown69CBC[0x69CC0 - 0x69CBC];
     /* 0x69CC0 */ int Unknown69CC0;
     /* 0x69CC4 */ int Unknown69CC4; // the current scissor's index in a table; -1 for none (func_00364B88)
 
@@ -60,6 +71,12 @@ public:
     void func_00364B88(const tUnknownScissor& scissor);
     // Takes the graphics manager's view matrices (from cPS2GraphicsMan::Unknown5780; it compares 0xE0 bytes in).
     void func_003645B8(const t4Matrix* matrices);
+    // Unnamed: builds the frame's DMA chain from the sorted entries, layer by layer (cPS2GraphicsMan::DrawFrame).
+    void func_00363490(unsigned long** chain, unsigned int* head, char** upload, char** uploadHead);
+    void func_00362DE8();                                                          // unnamed
+    void func_00363C20(const cDrawStateList* drawStateList, int unknown, unsigned long** chain); // unnamed
+    void func_00364050();                                                          // unnamed
+    void func_00364360(unsigned long** chain);                                     // unnamed
 };
 
 #endif
