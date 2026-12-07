@@ -1,6 +1,15 @@
 #include "common.h"
 #include "fe/festatemainmenu.h"
 #include "fe/ovstatepause.h"
+#include "fe/fepopupmultiplayermode.h"
+#include "fe/festateoptions.h"
+#include "fe/festatenetbase.h"
+#include "be/be.h"
+#include "be/beintnewrace.h"
+#include "network/commsystem.h"
+#include "online/lobbyman.h"
+#include "online/voipman.h"
+#include "ui/uistatestack.h"
 #include "bx/hashname.h"
 #include "main/ssxapp.h"
 #include "ui/uiscreen.h"
@@ -102,7 +111,111 @@ INCLUDE_RODATA("fe/festatemainmenu", D_00460080);
 
 INCLUDE_RODATA("fe/festatemainmenu", D_004600A0);
 
-INCLUDE_ASM("fe/festatemainmenu", cFEStateMainMenu_onWidgetEvent);
+INCLUDE_ASM("fe/festatemainmenu", onWidgetEvent__16cFEStateMainMenuP8cUIThingUi);
+#ifdef SKIP_ASM
+// 98.57%, see docs/problematic_functions.md.
+// Event 5 picks the option (multiplayer first asks for the mode), 6 goes back, 7 opens the options and 8 counts
+// towards lighting the locked options.
+void cFEStateMainMenu::onWidgetEvent(cUIThing* widget, unsigned int event)
+{
+    if (!widget) {
+        return;
+    }
+    switch (event) {
+    case 5: {
+        func_001A86E8(0);
+        cBENewRaceInterface* newRace = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
+        switch (widget->getMiscData()) {
+        case 0xB:
+            newRace->setGamePath(static_cast<eBEGamePath>(0));
+            mGoToNextState = true;
+            break;
+        case 9:
+            newRace->setGamePath(static_cast<eBEGamePath>(1));
+            mGoToNextState = true;
+            // The second store never changes anything; retail still has the test.
+            if (mHackCheatTotal < 7) {
+                mGoToNextState = true;
+            }
+            break;
+        case 0x16:
+            newRace->setGamePath(static_cast<eBEGamePath>(2));
+            mGoToNextState = true;
+            break;
+        case 0x31:
+            newRace->setGamePath(static_cast<eBEGamePath>(2));
+            cCommSystem::construct();
+            LobbyMan::func_0025B650();
+            BuddyMan::func_00260F80();
+            func_00266CA0();
+        case 5:
+            mGoToNextState = true;
+            break;
+        }
+        newRace->submit();
+        if (widget->getMiscData() == 0x16 && !mGoToNextState) {
+            mSaveCurrentCtrl = mCurrentCtrl;
+            cFEPopupSelectMultiplayerMode* popup =
+                new ("cFEPopupSelectMultiplayerMode", 0, 0) cFEPopupSelectMultiplayerMode(getEngine(), this);
+            popup->mCtrlBits = 1 << mSaveCurrentCtrl;
+            getEngine()->getStateStack()->pushPopup(popup);
+            mpSelectMultiModeWidget = widget;
+            cUIThing* thing = mpScreen->getObjectByHashName(GetHashValue32("hl"));
+            if (thing) {
+                thing->setVisible(false);
+            }
+            thing = mpScreen->getObjectByHashName(GetHashValue32("3 help multi"));
+            if (thing) {
+                thing->setVisible(false);
+            }
+            thing = mpScreen->getObjectByHashName(GetHashValue32("btext5"));
+            if (thing) {
+                thing->setVisible(false);
+            }
+            thing = mpScreen->getObjectByHashName(GetHashValue32("ps2sq"));
+            if (thing) {
+                thing->setVisible(false);
+            }
+        } else {
+            cUIState* next = getEngine()->mpCustomInterface->getNextState(this, widget->getMiscData());
+            if (next) {
+                getEngine()->getStateStack()->push(next);
+            }
+        }
+        break;
+    }
+    case 6: {
+        cUIState* prev = getEngine()->mpCustomInterface->getPrevState(this, widget->getMiscData());
+        if (prev) {
+            getEngine()->getStateStack()->push(prev);
+        }
+        break;
+    }
+    case 7: {
+        cFEStateOptions* options = new ("FEOptions", 0x100, 0) cFEStateOptions(getEngine(), true);
+        options->setMode(1);
+        getEngine()->getStateStack()->pushSpecial(options, false, false);
+        break;
+    }
+    case 8:
+        if (++mHackCheatTotal >= 7) {
+            cUIThing* thing = mpScreen->getObjectByHashName(GetHashValue32("2quick play"));
+            if (thing) {
+                thing->setStatic(false);
+            }
+            thing = mpScreen->getObjectByHashName(GetHashValue32("3multi play"));
+            if (thing) {
+                thing->setStatic(false);
+            }
+            thing = mpScreen->getObjectByHashName(GetHashValue32("4online"));
+            if (thing) {
+                thing->setStatic(false);
+            }
+        }
+        break;
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/festatemainmenu", onWidgetMenu__16cFEStateMainMenuP7cUIMenuUiUi);
 #ifdef SKIP_ASM
@@ -130,7 +243,7 @@ void cFEStateMainMenu::onPopupEvent(cUIState* popup, unsigned int event)
         break;
     case 0x16:
         if (popup->getData(0)) {
-            int ctrl = mSaveCurrentCtrl;
+            char ctrl = mSaveCurrentCtrl;
             mGoToNextState = true;
             mCurrentCtrl = ctrl;
             mpSelectMultiModeWidget->playKeyframerEvent(2);

@@ -6,6 +6,7 @@
 // The popup that picks the multiplayer mode. Only the parts used by decompiled code are declared.
 class cFEPopupSelectMultiplayerMode : public cUIState {
 public:
+    cFEPopupSelectMultiplayerMode(cUIEngine* engine, cUIState* parent) : cUIState(engine, parent) { mMultiMode = 0; }
     virtual ~cFEPopupSelectMultiplayerMode();
     virtual void onCreateScreen();
     virtual bool onGainTransition(bool gained);
