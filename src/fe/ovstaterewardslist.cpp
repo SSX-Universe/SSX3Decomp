@@ -1,4 +1,7 @@
 #include "common.h"
+#include "be/belibrary.h"
+#include "be/bedbbolt.h"
+#include "be/beintbolt.h"
 #include "bx/hashname.h"
 #include "fe/ovstaterewardslist.h"
 #include "ui/uiengine.h"
@@ -18,6 +21,11 @@
 #include "main/ssxapp.h"
 #include "ui/uithing.h"
 #include "ui/uistatestack.h"
+#include "fe/festatecharequip.h"
+
+// The award names by award, and the reward kind names (no source names).
+extern const char* D_00441C68[];
+extern const char* D_00441CE8[];
 
 INCLUDE_ASM("fe/ovstaterewardslist", onCreateScreen__16cOVState_REWARDS);
 #ifdef SKIP_ASM
@@ -93,6 +101,122 @@ int cOVState_REWARDS::onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned i
 #endif
 
 INCLUDE_ASM("fe/ovstaterewardslist", checkRewardList__16cOVState_REWARDSPUsi);
+#ifdef SKIP_ASM
+// Walks the lines of the awards list: the cash earned, then for each award a heading and the things it
+// gave. With an index it writes that line's text to rewards; with -1 it only counts the lines.
+void cOVState_REWARDS::checkRewardList(unsigned short* rewards, int index)
+{
+    int target = index + 1;
+    cBERewardDB* db;
+    int count = 0;
+    int line = 0;
+    cBERewardInterface* reward = static_cast<cBERewardInterface*>(cBE::getBE()->getInterface(kInt_Reward));
+    const cBEUserAwards* awards = reward->getUserAwards();
+    db = cBERewardInterface::getDB();
+    if (awards->getTotalNumAwards() != 0 || reward->mLastEventCashReward != 0) {
+        int used[10];
+        unsigned short text[104];
+        unsigned short value[104];
+        unsigned short label[104];
+        memset(used, 0, sizeof(used));
+        if (reward->mLastEventCashReward != 0) {
+            line++;
+            count++;
+            if (target == line) {
+                strcpy(text, SSXApp->FELocale->getStringByHash(GetHashValue32("kT_CMNCashEarnedNum")));
+                sprintf(rewards, text, getDollarString(reward->mLastEventCashReward));
+                return;
+            }
+        }
+        for (int award = 0; award < 32; award++) {
+            line++;
+            count++;
+            for (int kind = 0; kind < 10; kind++) {
+                int number = awards->getNumAwards(award, kind);
+                if (kind == 8) {
+                    if (number >= 10) {
+                        line++;
+                        if (target == line) {
+                            strcpy(text, SSXApp->FELocale->getStringByHash(GetHashValue32(D_00441CE8[8])));
+                            sprintf(value, text, db->getRewardName(8, number - 10));
+                            sprintf(rewards, "      %s", value);
+                            return;
+                        }
+                    }
+                } else if (kind == 9) {
+                    if (number > 0) {
+                        line++;
+                        if (target == line) {
+                            int character = cBELibrary::getCharacterID(cBELibrary::getRiderIndex(0));
+                            int boltID = awards->iCharBoltID;
+                            cUnknownBoltDB* bolts = cBEBoltInterface::func_0014BDB8();
+                            tUnknownCharBolt* bolt = bolts->getBoltAt(bolts->func_0014D448(character, boltID));
+                            if (bolt->Unknown34 & 0x800) {
+                                strcpy(label, SSXApp->FELocale->getStringByHash(GetHashValue32("kT_REWBoardGraphic")));
+                            } else {
+                                strcpy(label, SSXApp->FELocale->getStringByHash(GetHashValue32("kT_REWAccessory")));
+                            }
+                            usprintf(text, "      %s", label);
+                            sprintf(rewards, text, bolt->mName);
+                            return;
+                        }
+                    }
+                } else if (number > 0) {
+                    const unsigned char* bits = awards->getAwardBits(kind);
+                    do {
+                        if (awards->isBitSet(used[kind], bits)) {
+                            line++;
+                            number--;
+                            if (target == line) {
+                                if (kind != 2) {
+                                    strcpy(value, SSXApp->FELocale->getStringByHash(
+                                                      GetHashValue32(D_00441CE8[kind])));
+                                    usprintf(text, "      %s", value);
+                                    sprintf(rewards, text, db->getRewardName(kind, used[kind]));
+                                    return;
+                                }
+                                    sprintf(rewards, "      %s",
+                                            SSXApp->FELocale->getStringByHash(
+                                                GetHashValue32(db->getRewardName(2, used[2]))));
+                                return;
+                            }
+                        }
+                        used[kind]++;
+                    } while (number > 0);
+                }
+            }
+            if (count != line) {
+                if (count == target) {
+                    const char* format = "%s";
+                    int medal = -1;
+                    cBERewardInterface* result =
+                        static_cast<cBERewardInterface*>(cBE::getBE()->getInterface(kInt_Reward));
+                    if (result) {
+                        medal = result->mLastEventMedal;
+                    }
+                    if (award >= 17 && award <= 19 && medal == 0) {
+                        sprintf(rewards, format,
+                                SSXApp->FELocale->getStringByHash(GetHashValue32("kT_REWPlatEarned")));
+                        return;
+                    }
+                    sprintf(rewards, format,
+                            SSXApp->FELocale->getStringByHash(GetHashValue32(D_00441C68[award])));
+                    return;
+                }
+                count = line;
+            } else {
+                count--;
+                line = count;
+            }
+        }
+    }
+    if (index == -1) {
+        mItemSize = count;
+    } else {
+        sprintf(rewards, "");
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/ovstaterewardslist", updateMenu__16cOVState_REWARDSi);
 #ifdef SKIP_ASM

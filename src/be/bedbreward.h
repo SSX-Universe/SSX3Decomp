@@ -156,6 +156,8 @@ public:
     tVideoInfo* getVideo(int index) const { return &mpVideos[index]; }
     tToyInfo* getToy(int index) const { return &mpToys[index]; }
     tCheatCharInfo* getCheatChar(int index) const { return &mpCheatChars[index]; }
+    // The name of an entry of one reward kind (0-9), or 0.
+    const char* getRewardName(int kind, int index) const; // PSP name
 
     /* 0x00 */ int mRewardFileIndex;
     /* 0x04 */ char* mpRewardsFile;
