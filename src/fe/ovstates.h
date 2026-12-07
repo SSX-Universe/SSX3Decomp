@@ -224,6 +224,7 @@ class cOVState_TOPTIMES : public cOVState {
 public:
     cOVState_TOPTIMES(cUIEngine* engine, tOVStateEnum id) : cOVState(engine, id) {}
     virtual ~cOVState_TOPTIMES();
+    virtual void onCreateScreen();
     virtual void onWidgetCreate(cUIThing* thing);
     virtual void onWidgetEvent(cUIThing* thing, unsigned int event);
     virtual void handleNext(cUIThing* thing); // slot 26 (+0xD0)
