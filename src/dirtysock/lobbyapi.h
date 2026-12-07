@@ -22,8 +22,8 @@ typedef void (*LobbyApiCallbackT)(LobbyApiRefT* ref, LobbyApiMsgT* msg, void* us
 // Queues a request (a four-letter tag and its tag-field text) with a callback for the reply; returns the
 // request's id.
 int LobbyApiRequestCB(LobbyApiRefT* ref, int tag, const char* request, LobbyApiCallbackT callback, void* userData);
-// Cancels the request with this id.
-void LobbyApiCancelCB(LobbyApiRefT* ref, int request);
+// Cancels the request with this id (-1 for all); returns 1 if any was queued.
+int LobbyApiCancelCB(LobbyApiRefT* ref, int request);
 // Connects to the lobby server at an address and port; the callback gets the result.
 int LobbyApiConnect(LobbyApiRefT* ref, unsigned int address, int port, LobbyApiCallbackT callback, void* userData);
 // Makes one of the lobby's lists with a callback for its updates (LobbyMan passes kind 4 for a rank list);
