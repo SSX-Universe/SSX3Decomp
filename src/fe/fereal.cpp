@@ -28,6 +28,7 @@
 #include "sound/ssxaudio.h"
 #include "ui/uiengine.h"
 #include "visualfx/lightglow.h"
+#include "util/menu.h"
 #include "argb.h"
 #include "be/beintnetwork.h"
 #include "fe/festatebackground.h"
@@ -174,6 +175,90 @@ void cRealFE::purge()
 #endif
 
 INCLUDE_ASM("fe/fereal", render__7cRealFE);
+#ifdef SKIP_ASM
+// Draws the front end: a fade or the playing movie if one is up, a black screen while movies are still queued,
+// otherwise the riders and the UI.
+bool cRealFE::render()
+{
+    if (!cGraphicsMan::TheGraphicsMan->IsRenderReady()) {
+        return false;
+    }
+    if (mWaitRenderNum) {
+        mWaitRenderNum--;
+    }
+    if (drawFade()) {
+        cGraphicsMan::TheGraphicsMan->DrawFrame();
+        return true;
+    }
+    if (mpMoviePlayer) {
+        mpMoviePlayer->asyncRender(false);
+        cGraphicsMan::TheGraphicsMan->DrawFrame();
+        return true;
+    }
+    if (mMovieList) {
+        float width = cGraphicsMan::TheGraphicsMan->GetScreenWidth();
+        float height = cGraphicsMan::TheGraphicsMan->GetScreenHeight();
+        cGraphicsMan::TheGraphicsMan->PushViewport();
+        cGraphicsMan::TheGraphicsMan->PushView();
+        cGraphicsMan::TheGraphicsMan->PushDrawState();
+        cGraphicsMan::TheGraphicsMan->SetViewportOrthographic(0.0f, 0.0f, width, height, 0.0f, 1.0f, false, false);
+        cGraphicsMan::TheGraphicsMan->SetView(t4Matrix::Identity);
+        cGraphicsMan::TheGraphicsMan->SetDrawLayer(9);
+        tUnknownMenuVertex vertices[4];
+        for (int i = 0; i < 4; i++) {
+            vertices[i].A = 128;
+            vertices[i].R = 0;
+            vertices[i].G = 0;
+            vertices[i].B = 0;
+            vertices[i].Uv.z = 1.0f;
+        }
+        t4Vector position;
+        position.x = 0.0f;
+        position.y = 0.0f;
+        position.z = 0.0f;
+        position.w = 1.0f;
+        vertices[0].Position = position;
+        position.x = 0.0f;
+        position.y = width;
+        position.z = 0.0f;
+        vertices[1].Position = position;
+        position.x = 0.0f;
+        position.y = 0.0f;
+        position.z = height;
+        vertices[2].Position = position;
+        position.x = 0.0f;
+        position.y = width;
+        position.z = height;
+        vertices[3].Position = position;
+        cGraphicsMan::TheGraphicsMan->SetTexture(-1, 0);
+        cGraphicsMan::TheGraphicsMan->UnknownVirtual71(4, vertices, 0);
+        cGraphicsMan::TheGraphicsMan->PopViewport();
+        cGraphicsMan::TheGraphicsMan->PopView();
+        cGraphicsMan::TheGraphicsMan->PopDrawState();
+        cGraphicsMan::TheGraphicsMan->DrawFrame();
+        return true;
+    }
+    cGraphicsMan::TheGraphicsMan->PushViewport();
+    cGraphicsMan::TheGraphicsMan->PushView();
+    cGraphicsMan::TheGraphicsMan->SetViewportPerspective(mCamera.View, mCamera.Near, mCamera.Far);
+    cGraphicsMan::TheGraphicsMan->SetView(mCamera.CamMat);
+    cGraphicsMan::TheGraphicsMan->PushDrawState();
+    cGraphicsMan::TheGraphicsMan->SetDefaultDrawState();
+    cGraphicsMan::TheGraphicsMan->SetDepthMask(0);
+    cGraphicsMan::TheGraphicsMan->SetPixelTest(1, 3, 13);
+    cGraphicsMan::TheGraphicsMan->SetDrawLayer(21);
+    cGraphicsMan::TheGraphicsMan->SetBlendMode(5);
+    mpUIEngine->render3D();
+    mRiders.render();
+    cGraphicsMan::TheGraphicsMan->PopDrawState();
+    cGraphicsMan::TheGraphicsMan->PopView();
+    cGraphicsMan::TheGraphicsMan->PopViewport();
+    mpUIEngine->render2D();
+    cGraphicsMan::TheGraphicsMan->DrawFrame();
+    cAudioInterface::bxAudio()->Update(0.02f, false);
+    return true;
+}
+#endif
 
 INCLUDE_ASM("fe/fereal", update__7cRealFE);
 #ifdef SKIP_ASM
