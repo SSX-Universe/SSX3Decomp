@@ -53,6 +53,7 @@ public:
     cFlexBridgeNode(const int id, cBxReplayFrame* data);
     virtual ~cFlexBridgeNode();
     virtual void update();
+    virtual void render();
     virtual void* getNodeState();
     virtual bool hasIntersect() const;
     virtual bool hasBoundBox();

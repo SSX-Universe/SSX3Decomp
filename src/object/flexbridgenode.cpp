@@ -11,6 +11,7 @@
 #include "argb.h"
 #include "eamath.h"
 #include "bx/memman.h"
+#include "world/worldcache.h"
 
 INCLUDE_ASM("object/flexbridgenode", __15cFlexBridgeNodeiP15tInstanceRecordP19tMakeFlexBridgeData);
 #ifdef SKIP_ASM
@@ -289,6 +290,28 @@ void cFlexBridgeNode::updateGrid()
 #endif
 
 INCLUDE_ASM("object/flexbridgenode", render__15cFlexBridgeNode);
+#ifdef SKIP_ASM
+// Draws the bridge's grid mesh, or the instance's own model without one, unless its box is off screen.
+void cFlexBridgeNode::render()
+{
+    if (!cWorld::getTheWorld()->isValid(Instance)) {
+        return;
+    }
+    cGraphicsMan* graphics = D_004A5B80;
+    if (graphics->ClipBoundBox(BoundBox.MinPoint, BoundBox.MaxPoint, graphics->GetNetMatrix()) == 1) {
+        return;
+    }
+    const t4Matrix* transform = getRootTransform();
+    graphics->PushDrawState();
+    graphics->SetBlendMode(5);
+    if (GridMesh != 0) {
+        GridMesh->Render(transform, reinterpret_cast<const tMaterialBlockRecord*>(Instance->m_MaterialBlock), 0);
+    } else {
+        graphics->RenderModel(Instance, 0, 0, 0);
+    }
+    graphics->PopDrawState();
+}
+#endif
 
 INCLUDE_ASM("object/flexbridgenode", writeToReplayFrame__15cFlexBridgeNodeP14cBxReplayFrame);
 #ifdef SKIP_ASM
