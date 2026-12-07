@@ -4,6 +4,8 @@
 #include "render/graphicsman.h"
 #include "eamath.h"
 #include "bx/memman.h"
+#include "world/worldcache.h"
+#include "render/ps2gridmesh.h"
 
 INCLUDE_ASM("object/fencenode", __10cFenceNodeiP15tInstanceRecordP14tMakeFenceDataPC12tCollideInfo);
 #ifdef SKIP_ASM
@@ -197,6 +199,31 @@ void cFenceNode::setForce(float force)
 #endif
 
 INCLUDE_ASM("object/fencenode", render__10cFenceNode);
+#ifdef SKIP_ASM
+// Draws the fence grid mesh, or the instance model without one, unless its box is off screen.
+void cFenceNode::render()
+{
+    if (!cWorld::getTheWorld()->isValid(Instance)) {
+        return;
+    }
+    cGraphicsMan* graphics = D_004A5B80;
+    if (graphics->ClipBoundBox(t4Vector(Instance->m_fvMin, 1.0f), t4Vector(Instance->m_fvMax, 1.0f),
+                               graphics->GetNetMatrix()) == 1) {
+        return;
+    }
+    graphics->PushDrawState();
+    graphics->SetBlendMode(5);
+    tInstanceRecord* instance = Instance;
+    const t4Matrix* transform = &instance->m_fmTransform;
+    if (GridMesh != 0) {
+        GridMesh->Render(transform, reinterpret_cast<const tMaterialBlockRecord*>(instance->m_MaterialBlock),
+                         0);
+    } else {
+        graphics->RenderModel(instance, 0, 0, 0);
+    }
+    graphics->PopDrawState();
+}
+#endif
 
 INCLUDE_ASM("object/fencenode", writeToReplayFrame__10cFenceNodeP14cBxReplayFrame);
 #ifdef SKIP_ASM
