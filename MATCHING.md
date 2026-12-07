@@ -11,12 +11,12 @@ Snapshot as of 2026-12-07.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 10,755 | 71.20% |
+| Matching | 10,756 | 71.20% |
 | Partial | 351 | 2.32% |
-| Not started | 4,000 | 26.48% |
+| Not started | 3,999 | 26.47% |
 | **Total** | **15,106** | |
 
-Code matched: 1,957,896 of 3,333,236 bytes (58.74%).
+Code matched: 1,958,184 of 3,333,236 bytes (58.75%).
 
 ## Per-file summary
 
@@ -377,6 +377,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `scripter/scriptobjevent` | 5 | 0 | 2 | 7 |
 | `shape/cmn/unpackf` | 3 | 2 | 0 | 5 |
 | `snd/cmn/smemman` | 4 | 1 | 0 | 5 |
+| `snd/cmn/ssysinit` | 5 | 0 | 0 | 5 |
 | `sound/soundsys` | 5 | 0 | 0 | 5 |
 | `ui/uiprogress` | 5 | 0 | 0 | 5 |
 | `ui/uiscrollbar` | 5 | 0 | 0 | 5 |
@@ -406,7 +407,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `render/ps2scratchpad` | 4 | 0 | 2 | 6 |
 | `scripter/scriptentitycam` | 4 | 0 | 0 | 4 |
 | `snd/cmn/salloc` | 4 | 0 | 0 | 4 |
-| `snd/cmn/ssysinit` | 4 | 0 | 1 | 5 |
 | `ui/uislider` | 4 | 0 | 0 | 4 |
 | `util/localefile` | 4 | 0 | 0 | 4 |
 | `visualfx/angerfx` | 4 | 0 | 1 | 5 |
@@ -35174,10 +35174,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `snd/cmn/ssysinit`
 
-4 matching, 0 partial, 1 not started (5 total)
+5 matching, 0 partial, 0 not started (5 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `SNDSYS_restore` | Matching | 100.00% | 288 |
 | `SNDSYS_getopts` | Matching | 99.18% | 488 |
 | `SNDSYSI_init(void*, int, int)` | Matching | 99.12% | 456 |
 | `SNDSYS_setopts` | Matching | 98.73% | 408 |

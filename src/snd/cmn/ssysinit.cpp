@@ -107,6 +107,44 @@ int SNDSYSI_init(void* heap, int size, int flags)
 #endif
 
 INCLUDE_ASM("snd/cmn/ssysinit", SNDSYS_restore);
+#ifdef SKIP_ASM
+int SNDSYS_restore()
+{
+    if (!SNDSYS_inited()) {
+        return -14;
+    }
+    func_003B82B8(0, 0, 0, -1, -1);
+    if (D_0050A8E8.aemsrestore) {
+        D_0050A8E8.aemsrestore();
+    }
+    if (D_0050A8E8.aemsstreamrestore) {
+        D_0050A8E8.aemsstreamrestore();
+    }
+    if (D_0050A8E8.eventrestore) {
+        D_0050A8E8.eventrestore();
+    }
+    if (D_0050A8E8.streamrestore) {
+        D_0050A8E8.streamrestore();
+    }
+    if (D_0050A8E8.midirestore) {
+        D_0050A8E8.midirestore();
+    }
+    SNDI_freespkrtable();
+    SNDstopall();
+    if (D_0050A8E8.bankremove) {
+        D_0050A8E8.bankremove(-1);
+    }
+    SNDPLATFORM_restore();
+    SNDSYS_entercritical();
+    SNDMEMI_free(D_0050A8E8.chan);
+    SNDMEMI_free(D_0050A8E8.banklist);
+    SNDSYS_leavecritical();
+    int result = SNDMEMI_restore();
+    D_0050A8E8.installed = 0;
+    SNDI_mutexfree();
+    return result;
+}
+#endif
 
 INCLUDE_ASM("snd/cmn/ssysinit", SNDSYS_inited);
 #ifdef SKIP_ASM
