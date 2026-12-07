@@ -25,6 +25,12 @@ void USTR_strcpyA(unsigned short* dest, const char* src);
 // Copies a wide string into a byte string.
 void USTR_strcpyW(char* dest, const unsigned short* src);
 int USTR_vsprintf(unsigned short* dest, const unsigned short* format, va_list args);
+// USTR_vsprintf's number writers (unnamed): each writes backwards from end and returns the first
+// character. Unsigned, signed (magnitude only) and floating point.
+unsigned short* func_003DBFD8(unsigned short* end, unsigned int value, unsigned int base,
+                              const unsigned short* digits);
+unsigned short* func_003DC038(unsigned short* end, int value, unsigned int base, const unsigned short* digits);
+unsigned short* func_003DC068(unsigned short* end, double value, int precision);
 
 #ifdef __cplusplus
 }
