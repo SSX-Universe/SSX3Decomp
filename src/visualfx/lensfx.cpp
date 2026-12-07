@@ -145,8 +145,8 @@ cLensFxMan::cLensFxMan()
 {
     mbLocked = 1;
     for (int i = 0; i < 1; i++) {
-        mNumHalo[i * 2] = 0;
-        mNumHalo[i * 2 + 1] = 0;
+        mNumHalo[i][0] = 0;
+        mNumHalo[i][1] = 0;
     }
     D_004A5B80->SetLensFXCallBack(_drawFrameCallBack, this);
     cLensFxMan::mbDrawSun = 1;
@@ -157,7 +157,7 @@ INCLUDE_ASM("visualfx/lensfx", Reset__10cLensFxMani);
 #ifdef SKIP_ASM
 void cLensFxMan::Reset(int view)
 {
-    mNumHalo[view] = 0;
+    mNumHalo[0][view] = 0;
 }
 #endif
 
@@ -166,12 +166,12 @@ INCLUDE_ASM("visualfx/lensfx", AddHalo__10cLensFxManP11tHaloRecordi);
 // Adds a halo to the view's list, off screen and with no Z sample requested.
 void cLensFxMan::AddHalo(tHaloRecord* halo, int view)
 {
-    int n = mNumHalo[view];
+    int n = mNumHalo[0][view];
     mLightHalo[0][view][n].mpHalo = halo;
     mLightHalo[0][view][n].mbOnScreen = 0;
     mLightHalo[0][view][n].mbRequestZSample = 0;
     mLightHalo[0][view][n].mAngle = 0.0f;
-    mNumHalo[view]++;
+    mNumHalo[0][view]++;
 }
 #endif
 
@@ -212,6 +212,43 @@ void cLensFxMan::_drawFrameCallBack(void* data)
 #endif
 
 INCLUDE_ASM("visualfx/lensfx", SampleLens__10cLensFxMan);
+#ifdef SKIP_ASM
+// Samples the Z buffer for the halos that asked. A sample that fails takes the value from index 1 of the arrays,
+// past their one declared entry. Partial: retail has that entry's offset folded to a constant (0x6088), where
+// these locals multiply it out at run time.
+void cLensFxMan::SampleLens()
+{
+    if (!mbLocked) {
+        int last = 1;
+        int buffer = 0;
+        if (cLensFxMan::mbDrawSun) {
+            for (int i = 0; i < mNumViews; i++) {
+                if (mSunHalo[0][i].mbRequestZSample) {
+                    float depth = 0.0f;
+                    if (sampleZBuffer(mSunHalo[0][i], depth)) {
+                        mSunHalo[0][i].mfOcclude = depth;
+                    } else {
+                        mSunHalo[0][i].mfOcclude = mSunHalo[last][i].mfOcclude;
+                    }
+                }
+            }
+        }
+        for (int view = 0; view < mNumViews; view++) {
+            for (int j = 0; j < mNumHalo[buffer][view]; j++) {
+                if (mLightHalo[buffer][view][j].mbRequestZSample) {
+                    float depth = 0.0f;
+                    if (sampleZBuffer(mLightHalo[buffer][view][j], depth)) {
+                        mLightHalo[buffer][view][j].mpHalo->m_fOcclude[view] = depth;
+                    } else {
+                        mLightHalo[buffer][view][j].mpHalo->m_fOcclude[view] =
+                            mLightHalo[last][view][j].mpHalo->m_fOcclude[view];
+                    }
+                }
+            }
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("visualfx/lensfx", ProcessLens__10cLensFxMani);
 #ifdef SKIP_ASM
@@ -225,7 +262,7 @@ void cLensFxMan::ProcessLens(int view)
     cSunHalo* sun = mSunHalo[0];
     sun[view].Process(mViewInfo, view);
     cLightHalo (*lights)[256] = mLightHalo[0];
-    for (int i = 0; i < mNumHalo[view]; i++) {
+    for (int i = 0; i < mNumHalo[0][view]; i++) {
         lights[view][i].Process(mViewInfo);
     }
 }
@@ -240,7 +277,7 @@ void cLensFxMan::DrawLens(int view)
         sun[view].Render(mViewInfo, view);
     }
     beginDrawFrame();
-    for (int i = 0; i < mNumHalo[view]; i++) {
+    for (int i = 0; i < mNumHalo[0][view]; i++) {
         if (mLightHalo[0][view][i].mbOnScreen) {
             mLightHalo[0][view][i].Render(view);
         }

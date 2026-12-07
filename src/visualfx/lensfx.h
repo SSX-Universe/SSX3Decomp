@@ -66,7 +66,7 @@ public:
     virtual ~cLensFxMan();
     virtual void beginDrawFrame(); // PSP name, as are the next two (PSP order)
     virtual void endDrawFrame();
-    virtual bool sampleZBuffer(cLightHalo* halo, float* depth); // the signature is inferred from the caller
+    virtual bool sampleZBuffer(cLightHalo& halo, float& depth); // the signature of cPS2LensFxMan's
     static void _drawFrameCallBack(void* data); // the draw frame callback the constructor registers
     void SampleLens();                  // reads back the Z samples the halos asked for
     void render(int view);
@@ -84,7 +84,7 @@ public:
     void AddLightHalos(const tHaloRecord** halos, int numHalos, GMClipCodes clipCodes, int view);
 
     /* 0x00 */ tViewInfo mViewInfo;
-    /* 0x60 */ int mNumHalo[2];      // halos queued per view; a single int in the PSP build
+    /* 0x60 */ int mNumHalo[1][2];   // [0][view]: halos queued; a single int in the PSP build
     /* 0x68 */ cLightHalo mLightHalo[1][2][256]; // [0][view][halo]: the constructor loops over a leading 1
     /* 0x6068 */ char Unknown6068[0x8];
     /* 0x6070 */ cSunHalo mSunHalo[1][2]; // [0][view]
