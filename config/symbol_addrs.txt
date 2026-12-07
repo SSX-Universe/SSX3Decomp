@@ -10300,6 +10300,7 @@ setUnicodeStringWrap__13cUITextScrollPCUs = 0x003A1CF0; //type:func
 addUnicodeStringWrap__13cUITextScrollPCUs = 0x003A1D30; //type:func
 addUnicodeStringByID__13cUITextScrollUi = 0x003A1F18; //type:func
 deleteLineByIndex__13cUITextScrolli = 0x003A1F90; //type:func
+getStringByIndex__13cUITextScrolli = 0x003A2068; //type:func
 __9cUIVectorP9cUIScreenP8cUIThing = 0x003A3280; //type:func
 _$_9cUIVector = 0x003A32F0; //type:func
 setColour__9cUIVectorRC5tARGB = 0x003A3398; //type:func
