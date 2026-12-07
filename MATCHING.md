@@ -33109,14 +33109,14 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `THREAD_destroy` | Matching | 100.00% | 200 |
 | `func_003E5288()` | Matching | 100.00% | 8 |
 | `THREAD_yield` | Matching | 100.00% | 168 |
+| `THREAD_setpriority` | Matching | 100.00% | 120 |
 | `THREAD_testexit` | Matching | 100.00% | 96 |
 | `THREAD_waitexit` | Matching | 100.00% | 152 |
-| `THREAD_setpriority` | Matching | 99.67% | 120 |
 | `THREAD_yieldticks` | Matching | 98.28% | 232 |
 | `THREAD_createparam` | Matching | 97.78% | 216 |
-| `func_003E5498` | Matching | 96.07% | 112 |
+| `func_003E5498` | Matching | 96.43% | 112 |
+| `THREAD_iscurrent` | Matching | 95.45% | 88 |
 | `THREAD_init` | Matching | 95.00% | 80 |
-| `THREAD_iscurrent` | Matching | 95.00% | 88 |
 | `func_003E5098` | Matching | 91.67% | 48 |
 | `func_003E5268` | Matching | 87.50% | 32 |
 | `func_003E5290` | Matching | 87.50% | 32 |
@@ -34939,18 +34939,18 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `SNDPKTPLAY_overhead` | Matching | 100.00% | 48 |
+| `SNDPKTPLAY_submitspace` | Matching | 100.00% | 112 |
+| `func_003C6CC0` | Matching | 100.00% | 32 |
 | `SNDPKTPLAY_purge` | Matching | 100.00% | 8 |
-| `SNDPKTPLAYI_get(int, int, int *, int *)` | Matching | 99.79% | 560 |
-| `SNDPKTPLAY_submitspace` | Matching | 99.64% | 112 |
+| `SNDPKTPLAYI_get(int, int, int *, int *)` | Matching | 100.00% | 560 |
+| `SNDPKTPLAYI_flushcallbackdata()` | Matching | 100.00% | 184 |
 | `SNDPKTPLAYI_gethighchannel(int, int)` | Matching | 99.58% | 96 |
-| `SNDPKTPLAYI_flushcallbackdata()` | Matching | 99.24% | 184 |
-| `SNDPKTPLAY_submit` | Matching | 98.80% | 368 |
-| `func_003C6CC0` | Matching | 98.75% | 32 |
-| `SNDPKTPLAY_stop` | Matching | 97.61% | 184 |
-| `SNDPKTPLAYI_freeframes(int, int, int)` | Matching | 95.54% | 112 |
-| `SNDPKTPLAY_destroy` | Matching | 93.12% | 64 |
-| `SNDPKTPLAY_framesoutstanding` | Matching | 89.00% | 40 |
-| `SNDPKTPLAY_create` | Partial | 87.90% | 320 |
+| `SNDPKTPLAY_submit` | Matching | 98.91% | 368 |
+| `SNDPKTPLAY_stop` | Matching | 97.83% | 184 |
+| `SNDPKTPLAYI_freeframes(int, int, int)` | Matching | 96.43% | 112 |
+| `SNDPKTPLAY_destroy` | Matching | 93.75% | 64 |
+| `SNDPKTPLAY_framesoutstanding` | Matching | 90.00% | 40 |
+| `SNDPKTPLAY_create` | Partial | 88.03% | 320 |
 | `SNDPKTPLAYI_overhead(int)` | Matching | 75.00% | 16 |
 
 ### `snd/cmn/splysdef`
@@ -37582,7 +37582,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cWorldLightMan::IntersectLights(t4Vector const &, cOverlapList *, tLightRecord **, int)` | Matching | 99.12% | 456 |
 | `cWorldLightMan::initLightCache` | Matching | 98.43% | 280 |
 | `cWorldLightMan::evictHashTableEntry(int)` | Matching | 97.50% | 160 |
-| `cWorldLightMan::func_002F5A70(int)` | Matching | 96.88% | 128 |
+| `cWorldLightMan::evictOverlapNode(int)` | Matching | 96.88% | 128 |
 | `cWorldLightMan::func_002F5AF0(t4Vector const &, cOverlapList *, cIrradiance *, int)` | Matching | 96.67% | 120 |
 | `cWorldLightMan::purgeLightCache` | Matching | 95.00% | 80 |
 | `cWorldLightMan::flushOverlapCache` | Matching | 92.86% | 56 |

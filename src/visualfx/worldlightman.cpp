@@ -116,10 +116,10 @@ tLightCacheEntry* cWorldLightMan::evictHashTableEntry(int tick)
 }
 #endif
 
-INCLUDE_ASM("visualfx/worldlightman", func_002F5A70__14cWorldLightMani);
+INCLUDE_ASM("visualfx/worldlightman", evictOverlapNode__14cWorldLightMani);
 #ifdef SKIP_ASM
 // A free node, else the one last used before tick.
-tOverlapListNode* cWorldLightMan::func_002F5A70(int tick)
+tOverlapListNode* cWorldLightMan::evictOverlapNode(int tick)
 {
     tOverlapListNode* result = 0;
     int oldestTick = tick + 1;

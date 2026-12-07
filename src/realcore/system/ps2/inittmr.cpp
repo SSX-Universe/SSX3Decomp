@@ -99,9 +99,9 @@ int tmrint(int cause)
     D_00450DD0++;
     for (int i = 0; i < 8; i++) {
         if (D_00450DA8[i] != 0) {
-            D_00450DE4 = 1;
+            bInTimerSubroutine = 1;
             D_00450DA8[i]();
-            D_00450DE4 = 0;
+            bInTimerSubroutine = 0;
         }
     }
     asm volatile("sync\n"

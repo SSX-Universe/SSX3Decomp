@@ -6,14 +6,12 @@
 #include "mutex.h"
 #include "realmem.h"
 
-// The main thread (the PSP build's static s_PspMainThread; July 17 checked, no name).
-extern THREAD D_00450DF8;
+// The main thread (the PSP build's static s_PspMainThread, named for the PS2).
+extern THREAD s_Ps2MainThread;
 // The mutex THREAD_init creates; its use is not known yet.
 extern MUTEX D_0051ED88;
 // reserved[0] of a thread that was set up ('PS2T').
 #define THREAD_MAGIC 0x50533254
-// Nonzero while running in an interrupt handler (see realcore/system/cmn/mutex2).
-extern int D_00450DE4;
 // Alarm ticks (horizontal syncs) per second: 15750, 15625 or 28800, set by func_003E6690 for the video mode.
 extern int D_00450DA0;
 // "THREAD_yieldticks - ERROR SETTING WAKEUP ALARM." and a newline (unsplit .rodata).
@@ -28,8 +26,8 @@ void THREAD_init(void)
 {
     int id = GetThreadId();
 
-    D_00450DF8.reserved[0] = THREAD_MAGIC;
-    D_00450DF8.reserved[1] = id;
+    s_Ps2MainThread.reserved[0] = THREAD_MAGIC;
+    s_Ps2MainThread.reserved[1] = id;
     ChangeThreadPriority(id, 100);
     MUTEX_create(&D_0051ED88);
 }
@@ -41,7 +39,7 @@ INCLUDE_ASM("realcore/system/ps2/threads", func_003E5068);
 void func_003E5068(void)
 {
     MUTEX_destroy(&D_0051ED88);
-    MEM_clear(&D_00450DF8, sizeof(D_00450DF8));
+    MEM_clear(&s_Ps2MainThread, sizeof(s_Ps2MainThread));
 }
 #endif
 
@@ -116,13 +114,13 @@ int THREAD_destroy(THREAD* thread)
     } else {
         id = thread->reserved[1];
     }
-    if (D_00450DE4 != 0) {
+    if (bInTimerSubroutine != 0) {
         iReferThreadStatus(id, &status);
     } else {
         ReferThreadStatus(id, &status);
     }
     if (status.status & 0xF) {
-        if (D_00450DE4 != 0) {
+        if (bInTimerSubroutine != 0) {
             iTerminateThread(id);
         } else {
             TerminateThread(id);
@@ -168,7 +166,7 @@ void THREAD_yieldticks(int ticks)
             REAL_abortmessage(D_00495E20);
         }
         SleepThread();
-    } else if (D_00450DE4 != 0) {
+    } else if (bInTimerSubroutine != 0) {
         iReferThreadStatus(GetThreadId(), &status);
         iRotateThreadReadyQueue(status.currentPriority);
     } else {
@@ -191,7 +189,7 @@ void THREAD_yield(int ms)
             ticks = 1;
         }
         THREAD_yieldticks(ticks);
-    } else if (D_00450DE4 != 0) {
+    } else if (bInTimerSubroutine != 0) {
         iReferThreadStatus(GetThreadId(), &status);
         iRotateThreadReadyQueue(status.currentPriority);
     } else {
@@ -209,7 +207,7 @@ int THREAD_iscurrent(THREAD* thread)
 
     id = GetThreadId();
     if (thread == 0) {
-        return id == D_00450DF8.reserved[1];
+        return id == s_Ps2MainThread.reserved[1];
     }
     if (thread == (THREAD*)-1) {
         return 1;
@@ -229,13 +227,13 @@ int func_003E5498(THREAD* thread)
     int id;
 
     if (thread == 0) {
-        id = D_00450DF8.reserved[1];
+        id = s_Ps2MainThread.reserved[1];
     } else if (thread == (THREAD*)-1) {
         id = GetThreadId();
     } else {
         id = thread->reserved[1];
     }
-    if (D_00450DE4 != 0) {
+    if (bInTimerSubroutine != 0) {
         iReferThreadStatus(id, &status);
     } else {
         ReferThreadStatus(id, &status);
@@ -251,13 +249,13 @@ int THREAD_setpriority(THREAD* thread, int priority)
     int id;
 
     if (thread == 0) {
-        id = D_00450DF8.reserved[1];
+        id = s_Ps2MainThread.reserved[1];
     } else if (thread == (THREAD*)-1) {
         id = GetThreadId();
     } else {
         id = thread->reserved[1];
     }
-    if (D_00450DE4 != 0) {
+    if (bInTimerSubroutine != 0) {
         iChangeThreadPriority(id, priority);
     } else {
         ChangeThreadPriority(id, priority);
@@ -273,7 +271,7 @@ int THREAD_testexit(THREAD* thread)
     struct ThreadParam status;
     int ended;
 
-    if (D_00450DE4 != 0) {
+    if (bInTimerSubroutine != 0) {
         iReferThreadStatus(thread->reserved[1], &status);
     } else {
         ReferThreadStatus(thread->reserved[1], &status);

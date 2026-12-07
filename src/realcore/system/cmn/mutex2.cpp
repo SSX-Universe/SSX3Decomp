@@ -1,9 +1,7 @@
 #include "common.h"
 #include "mutex.h"
 #include "eekernel.h"
-
-// Nonzero while running in an interrupt handler (the thread code reads it too): signal with iSignalSema then.
-extern int D_00450DE4;
+#include "realtimer.h"
 
 INCLUDE_ASM("realcore/system/cmn/mutex2", MUTEX_create);
 #ifdef SKIP_ASM
@@ -53,7 +51,7 @@ void MUTEX_unlock(MUTEX* mutex)
         }
         mutex->reserved[1] = 0;
     }
-    if (D_00450DE4 != 0) {
+    if (bInTimerSubroutine != 0) {
         iSignalSema(mutex->reserved[3]);
     } else {
         SignalSema(mutex->reserved[3]);

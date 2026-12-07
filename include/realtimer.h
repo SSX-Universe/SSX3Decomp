@@ -8,13 +8,16 @@ int TIMER_init(int hz);
 void TIMER_restore(void);
 int tmrint(int cause);
 // hTimerId (a PSP name) is the AddIntcHandler id; timer 1's compare step; the two tick counts tmrint advances;
-// its eight client functions; nonzero while in an interrupt handler; horizontal blanks per second.
+// its eight client functions; horizontal blanks per second.
 extern int hTimerId;
 extern unsigned short D_00450DE0;
+// The tick counts are volatile: the timer interrupt advances them while other code waits on them.
 extern volatile int D_00450DCC[];
 extern volatile int D_00450DD0;
 extern void (*D_00450DA8[])(void);
-extern int D_00450DE4;
+// Nonzero while in a timer client or other interrupt handler; the thread and mutex code then uses the i... calls
+// (PSP name).
+extern int bInTimerSubroutine;
 extern int D_00450DA0;
 // Sets D_00450DA0 for a video mode (1, 2 or 3).
 void func_003E6690(int mode);
