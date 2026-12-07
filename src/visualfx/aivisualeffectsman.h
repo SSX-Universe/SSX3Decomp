@@ -30,6 +30,7 @@ public:
     cPS2AIVisualEffectsMan();
     virtual ~cPS2AIVisualEffectsMan();
     virtual void update();
+    virtual void render();
 };
 
 #endif /* VISUALFX_AIVISUALEFFECTSMAN_H */
