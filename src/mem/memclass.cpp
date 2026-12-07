@@ -103,6 +103,18 @@ int MEMCLASS_remove(int classID)
 #endif
 
 INCLUDE_ASM("mem/memclass", func_00251A08);
+#ifdef SKIP_ASM
+int func_00251A08(int classID)
+{
+    int result = 1;
+    for (MEMBLOCK* block = D_004D2438[classID & 0x3F]->bottomblock; block && result; block = block->next) {
+        if (!(block->type & 0xC000)) {
+            result = MEM_free(block + 1);
+        }
+    }
+    return result;
+}
+#endif
 
 INCLUDE_ASM("mem/memclass", MEMCLASS_getfree);
 #ifdef SKIP_ASM
