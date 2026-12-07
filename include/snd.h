@@ -388,6 +388,8 @@ struct tUnknownSndVoiceTable {
 struct tUnknownSndPlatformState {
     /* 0x000 */ char Unknown000[0xCB0];
     /* 0xCB0 */ tUnknownSndVoiceTable* Unknown0CB0;
+    /* 0xCB4 */ char Unknown0CB4[0xE5C];
+    /* 0x1B10 */ int Unknown1B10; // the sound library's mutex semaphore (SNDI_mutexfree deletes it)
 };
 extern tUnknownSndPlatformState D_0050AD00;
 
