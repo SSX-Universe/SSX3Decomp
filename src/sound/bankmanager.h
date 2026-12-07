@@ -62,7 +62,20 @@ public:
     int BANK_Handle(int Bank); // the bank's handle, or -1 while it isn't loaded
     // The same test, expanded in place (cSSXAudio::UnAttachAudioBank); no source name.
     bool isBankReady(int Bank) const { return mBank[Bank].mBankStatus == 1; }
-    int getBankHandle(int Bank) { return isBankReady(Bank) ? mBank[Bank].mBankHandle : -1; }
+    // One variable holds the ready flag and then the handle. That is what keeps retail's two-armed branch:
+    // with a separate result, GCC moves the -1 above the test (cSSXAudio::UpdateTrackBanks and
+    // UnAttachAudioBank then share one fade-time register instead of reloading it). An equivalent form,
+    // not a known original statement.
+    int getBankHandle(int Bank)
+    {
+        int handle = isBankReady(Bank);
+        if (handle) {
+            handle = mBank[Bank].mBankHandle;
+        } else {
+            handle = -1;
+        }
+        return handle;
+    }
     void stopBankSounds(int Bank, float fadeTime) { BANKMONITOR_StopBank(getBankHandle(Bank), fadeTime); }
 
     /* 0xAC8 */ int mMaxBanks;

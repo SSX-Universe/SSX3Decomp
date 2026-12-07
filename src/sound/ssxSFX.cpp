@@ -2185,8 +2185,6 @@ INCLUDE_ASM("sound/ssxSFX", UpdateTrackBanks__9cSSXAudio);
 // PSP name (a tweakable there). Retail 0x40A0F5A1; no natural expression found.
 static const float kTrackBankFadeTime = 5.029984f;
 
-// 74.14%: retail loads the fade time again before each call, this build keeps it in fs0 (see
-// docs/problematic_functions.md).
 // When the first rider moves onto a patch of another section: starts the tone in the first 22 sections, and
 // otherwise fades out the tone and the sounds of the two attached banks.
 void cSSXAudio::UpdateTrackBanks()
