@@ -148,7 +148,29 @@ void cAIFwdDiffCache::AddToHash(tAIFwdDiff* diff)
 
 INCLUDE_ASM("intersect/aifwddiff", TesselatePatch__15cAIFwdDiffCacheRC12tPatchRecordP10tAIFwdDiff);
 
-INCLUDE_ASM("intersect/aifwddiff", func_00327C68);
+INCLUDE_ASM("intersect/aifwddiff", InitializeCache__15cAIFwdDiffCacheP10tAIFwdDiff);
+#ifdef SKIP_ASM
+// Marks every cell of the patch as not yet computed.
+void cAIFwdDiffCache::InitializeCache(tAIFwdDiff* diff)
+{
+    tAIFwdInfo* info = &diff->mInfo[0][0];
+    int n = 80;
+    do {
+        info->mNorm0.x = 1.0e10f;
+        info->mNorm1.x = 1.0e10f;
+        info->mMin.x = 1.0e10f;
+        info++;
+    } while (n-- > 0);
+    info = &diff->mLowInfo[0][0];
+    n = 8;
+    do {
+        info->mNorm0.x = 1.0e10f;
+        info->mNorm1.x = 1.0e10f;
+        info->mMin.x = 1.0e10f;
+        info++;
+    } while (n-- > 0);
+}
+#endif
 
 INCLUDE_RODATA("intersect/aifwddiff", D_0048E508);
 

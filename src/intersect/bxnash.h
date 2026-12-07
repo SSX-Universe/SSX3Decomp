@@ -30,6 +30,7 @@ public:
     void MoveToAgeQueueTail(tAIFwdDiff* diff);
     void RemoveFromHash(tAIFwdDiff* diff);
     void AddToHash(tAIFwdDiff* diff);
+    void InitializeCache(tAIFwdDiff* diff);
     void TesselatePatch(const tPatchRecord& patch, tAIFwdDiff* diff);
     cAIFwdDiffCache();
     ~cAIFwdDiffCache();
