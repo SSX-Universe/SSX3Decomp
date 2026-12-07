@@ -1,10 +1,6 @@
 #include "common.h"
 #include "realmem.h"
 
-extern "C" {
-// Called with a block pointer, the header's size and 0; non-zero when the address is usable.
-int MEMSYS_validaddress(const void* address, int size, int flags);
-}
 // Why the last block check failed: 1 bad free link, 2 allocated-class header, 3 no end mark, 4 unknown signature.
 extern int D_004A2E74;
 extern "C" int func_00252248(MEMBLOCK* block);
