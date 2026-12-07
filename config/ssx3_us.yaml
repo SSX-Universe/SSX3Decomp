@@ -3999,7 +3999,7 @@ segments:
       - [0x2b8ac8, cpp, snd/cmn/sstovrhd]
       - [0x2b8b48, c, snd/cmn/sststat]
       - [0x2b8c40, cpp, snd/cmn/sstrstat]
-      - [0x2b8d80, c, snd/cmn/ssthold]
+      - [0x2b8d80, cpp, snd/cmn/ssthold]
       - [0x2b8de8, c, snd/cmn/sstqreqi]
       - [0x2b8e10, c, _UnknownLib/func_003B7E10]  # needs to be sorted
       - [0x2b8e38, c, snd/cmn/sstcrtap]
