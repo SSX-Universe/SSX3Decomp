@@ -913,3 +913,7 @@ No symbol table has names for these (config/symbol_addrs.txt, the PSP map and Ju
 - dirtysock/rpc-e: `D_0051F0C0`, RpcStateT, the rpc layer's state (command table, call queue, thread, alarms, vblank cycle count).
 - dirtysock/rpc-e: `D_004A4BB0` (gp+0x1AC0), set once RpcStartEE has run; RpcAliveEE returns it.
 - dirtysock/rpc-e: `D_004A5B04` (gp+0x2A14), volatile, set while _RpcThread sleeps.
+- dirtysock/cryptssc2: `D_004A4B9C` (gp+0x1AAC), set once the shared SSC2 state `D_0051EEF8` has been keyed from `D_00497008`; `D_00497018` is the second key CryptSSC2StringEncrypt mixes in.
+- dirtysock/cryptmd5: `D_004A4B98` (gp+0x1AA8), pointer to the hex digit string CryptMD5Final writes with.
+- dirtysock/protoname-e: `D_0051F000`, `D_0051F010`, `D_0051F020`, the RpcCallT bindings of _SocketLookupDone, _SocketLookupFree and _SocketLookup (probably function statics).
+- dirtysock/protoping-e: `D_0051EEE8`, ProtoPingResponse's RpcCallT binding.

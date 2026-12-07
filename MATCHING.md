@@ -11,12 +11,12 @@ Snapshot as of 2026-12-08.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 11,251 | 74.48% |
-| Partial | 379 | 2.51% |
-| Not started | 3,476 | 23.01% |
+| Matching | 11,260 | 74.54% |
+| Partial | 380 | 2.52% |
+| Not started | 3,466 | 22.94% |
 | **Total** | **15,106** | |
 
-Code matched: 2,081,080 of 3,333,344 bytes (62.43%).
+Code matched: 2,083,424 of 3,333,344 bytes (62.50%).
 
 ## Per-file summary
 
@@ -372,6 +372,8 @@ Only files with at least one Matching or Partial function are listed here; files
 | `bx/bigfile` | 5 | 0 | 0 | 5 |
 | `camera/cameraalgolist` | 5 | 0 | 0 | 5 |
 | `dirtysock/dirtydnas` | 4 | 1 | 0 | 5 |
+| `dirtysock/protoname-e` | 5 | 0 | 0 | 5 |
+| `dirtysock/protoping-e` | 5 | 0 | 0 | 5 |
 | `lib/spch/spchrslv` | 5 | 0 | 0 | 5 |
 | `lib/spch/spchrule` | 5 | 0 | 0 | 5 |
 | `luno/lunovm` | 3 | 2 | 1 | 6 |
@@ -400,6 +402,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ai/control/finishlinecontrol` | 4 | 0 | 0 | 4 |
 | `ai/control/ubergrindcontrol` | 4 | 0 | 0 | 4 |
 | `bx/md5` | 4 | 0 | 0 | 4 |
+| `dirtysock/cryptssc2` | 4 | 0 | 0 | 4 |
 | `fe/festateselectmultiplayermode` | 4 | 0 | 0 | 4 |
 | `intersect/bxtree` | 4 | 0 | 0 | 4 |
 | `main/occlude` | 4 | 0 | 0 | 4 |
@@ -423,6 +426,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `worldpainter/worldpainterlayer` | 4 | 0 | 0 | 4 |
 | `bx/blockman` | 2 | 1 | 0 | 3 |
 | `bx/bx` | 3 | 0 | 0 | 3 |
+| `dirtysock/cryptmd5` | 2 | 1 | 1 | 4 |
 | `dirtysock/netconn` | 3 | 0 | 0 | 3 |
 | `fe/festatelegal` | 3 | 0 | 0 | 3 |
 | `input/input` | 3 | 0 | 0 | 3 |
@@ -452,10 +456,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `be/bestatepost` | 2 | 0 | 0 | 2 |
 | `be/bestatepre` | 2 | 0 | 0 | 2 |
 | `be/bestaterace` | 2 | 0 | 0 | 2 |
-| `dirtysock/cryptmd5` | 2 | 0 | 2 | 4 |
 | `dirtysock/dirtylibps2` | 2 | 0 | 0 | 2 |
-| `dirtysock/protoname-e` | 2 | 0 | 3 | 5 |
-| `dirtysock/protoping-e` | 2 | 0 | 3 | 5 |
 | `fe/fe` | 2 | 0 | 0 | 2 |
 | `fe/fesound` | 2 | 0 | 0 | 2 |
 | `fe/festatedebug` | 2 | 0 | 0 | 2 |
@@ -2388,7 +2389,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `animation/dcmpmain` | 1 | 0 | 1 | 2 |
 | `apt/aptfe` | 1 | 0 | 0 | 1 |
 | `bx/meminfoman` | 1 | 0 | 0 | 1 |
-| `dirtysock/cryptssc2` | 1 | 0 | 3 | 4 |
 | `fe/ovstatetrophy` | 1 | 0 | 0 | 1 |
 | `input/inputpad` | 1 | 0 | 0 | 1 |
 | `intersect/runpacki` | 1 | 0 | 0 | 1 |
@@ -29066,20 +29066,24 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `dirtysock/cryptmd5`
 
-2 matching, 0 partial, 2 not started (4 total)
+2 matching, 1 partial, 1 not started (4 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `CryptMD5Init` | Matching | 100.00% | 56 |
 | `CryptMD5Update` | Matching | 100.00% | 208 |
+| `CryptMD5Final` | Partial | 99.39% | 440 |
 
 ### `dirtysock/cryptssc2`
 
-1 matching, 0 partial, 3 not started (4 total)
+4 matching, 0 partial, 0 not started (4 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `CryptSSC2Apply` | Matching | 100.00% | 160 |
+| `CryptSSC2StringEncrypt` | Matching | 100.00% | 376 |
+| `CryptSSC2StringDecrypt` | Matching | 100.00% | 280 |
+| `CryptSSC2Init` | Matching | 99.98% | 384 |
 
 ### `dirtysock/dirtydnas`
 
@@ -29270,21 +29274,27 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `dirtysock/protoname-e`
 
-2 matching, 0 partial, 3 not started (5 total)
+5 matching, 0 partial, 0 not started (5 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `_SocketLookupDone` | Matching | 100.00% | 224 |
+| `_SocketLookupFree` | Matching | 100.00% | 136 |
 | `ProtoNameSync` | Matching | 100.00% | 96 |
+| `_SocketLookup` | Matching | 98.08% | 208 |
 | `ProtoNameAsync` | Matching | 87.50% | 32 |
 
 ### `dirtysock/protoping-e`
 
-2 matching, 0 partial, 3 not started (5 total)
+5 matching, 0 partial, 0 not started (5 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `ProtoPingDestroy` | Matching | 100.00% | 112 |
 | `ProtoPingResponseCB` | Matching | 100.00% | 24 |
+| `ProtoPingResponse` | Matching | 99.06% | 424 |
+| `ProtoPingCreate` | Matching | 97.50% | 160 |
+| `ProtoPingRequestServer` | Matching | 97.37% | 152 |
 
 ### `dirtysock/rpc-e`
 
