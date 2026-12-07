@@ -11,12 +11,12 @@ Snapshot as of 2026-12-07.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 10,980 | 72.69% |
-| Partial | 364 | 2.41% |
+| Matching | 10,981 | 72.69% |
+| Partial | 363 | 2.40% |
 | Not started | 3,762 | 24.90% |
 | **Total** | **15,106** | |
 
-Code matched: 1,997,480 of 3,333,236 bytes (59.93%).
+Code matched: 1,998,520 of 3,333,236 bytes (59.96%).
 
 ## Per-file summary
 
@@ -32,7 +32,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `inseq/inseq` | 130 | 2 | 0 | 132 |
 | `main/memcard` | 117 | 3 | 0 | 120 |
 | `fe/festaterewards` | 116 | 3 | 0 | 119 |
-| `camera/race/racealgorithms` | 108 | 5 | 0 | 113 |
+| `camera/race/racealgorithms` | 109 | 4 | 0 | 113 |
 | `wscript/wscriptman` | 108 | 2 | 1 | 111 |
 | `sound/ssxSFX` | 101 | 8 | 11 | 120 |
 | `ai/rider` | 96 | 7 | 3 | 106 |
@@ -27884,15 +27884,15 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cSimpleCamera::getHeading` | Matching | 99.94% | 256 |
 | `cCamera::updateStreamFocus` | Matching | 99.92% | 304 |
 | `cCamera::init(float, float, float, int)` | Matching | 99.82% | 312 |
-| `cSimpleCamera::updateCamMat` | Partial | 98.96% | 408 |
+| `cSimpleCamera::updateCamMat` | Partial | 99.02% | 408 |
 | `cCamera::cCamera(int)` | Matching | 98.57% | 280 |
 | `cSimpleCamera::getPitch` | Matching | 97.62% | 168 |
 | `func_0015E2A8()` | Matching | 97.54% | 184 |
 | `cSimpleCamera::init(float, float, float, int)` | Matching | 96.88% | 128 |
 | `cSimpleCamera::cSimpleCamera(void)` | Matching | 96.15% | 104 |
+| `tUnknownFECamera::func_0015E050(t4Vector const &, t4Vector const &)` | Partial | 95.67% | 600 |
 | `cCamera::setCurrentController(eCamControllerType)` | Matching | 95.45% | 88 |
-| `cCamera::updateCamMat` | Partial | 95.15% | 1584 |
-| `tUnknownFECamera::func_0015E050(t4Vector const &, t4Vector const &)` | Partial | 95.13% | 600 |
+| `cCamera::updateCamMat` | Partial | 93.67% | 1584 |
 | `cCamera::snapResultAlgorithm` | Matching | 87.50% | 32 |
 | `cCamera::invalidateSafePosition` | Matching | 87.38% | 32 |
 
@@ -28100,7 +28100,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `camera/race/racealgorithms`
 
-108 matching, 5 partial, 0 not started (113 total)
+109 matching, 4 partial, 0 not started (113 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -28111,6 +28111,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `func_001635D8()` | Matching | 100.00% | 8 |
 | `func_001635E0()` | Matching | 100.00% | 8 |
 | `func_00164868()` | Matching | 100.00% | 8 |
+| `cLookAtChaseAlgorithm::calcPose` | Matching | 100.00% | 1040 |
 | `cLookAtChaseAlgorithm::getPose` | Matching | 100.00% | 24 |
 | `cBasicCameraAlgorithm::snap(int)` | Matching | 100.00% | 8 |
 | `cBasicCameraAlgorithm::snapCurrent` | Matching | 100.00% | 8 |
@@ -28162,7 +28163,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cLookAtChaseAlgorithm::updateAirCam(cChaseSetup const &, float, float, float, float)` | Matching | 99.74% | 3016 |
 | `cLookAtChaseAlgorithm::~cLookAtChaseAlgorithm(void)` | Matching | 99.72% | 144 |
 | `cLookAtChaseAlgorithm::updateHalfPipeCam(cChaseSetup const &, float)` | Partial | 99.67% | 3272 |
-| `cLookAtChaseAlgorithm::calcPose` | Partial | 99.59% | 1040 |
 | `cLookAtChaseAlgorithm::calcLookVectorFromPitchAndHeading(t4Vector *)` | Matching | 99.57% | 936 |
 | `cChaseAlgorithm::cChaseAlgorithm(void)` | Matching | 99.54% | 96 |
 | `cLookAtChaseAlgorithm::setupCamDirection(cChaseSetup &)` | Matching | 99.53% | 920 |
@@ -28384,8 +28384,8 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `get_cCTVolumeBox(char**, cCTVolumeBox&)` | Matching | 100.00% | 240 |
 | `get_camvolume(char**, cCTVolume*&)` | Matching | 99.82% | 456 |
 | `cCTVolumeEllipse::containsPoint(t4Vector const &)` | Matching | 99.73% | 1480 |
-| `cCTVolumeBox::containsPoint(t4Vector const &)` | Partial | 98.76% | 1312 |
 | `get_cCTVolumeEllipse(char**, cCTVolumeEllipse&)` | Matching | 98.33% | 240 |
+| `cCTVolumeBox::containsPoint(t4Vector const &)` | Partial | 97.78% | 1312 |
 | `get_camspline(char**, cCTSpline*&)` | Partial | 95.67% | 592 |
 | `func_001731C0(const t3Vector&)` | Matching | 94.44% | 72 |
 
