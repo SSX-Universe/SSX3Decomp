@@ -104,7 +104,7 @@ struct tUnknownSndRequest {
     /* 0x14 */ unsigned int Unknown14; // samples played
     /* 0x18 */ unsigned int Unknown18; // samples in the request
     /* 0x1C */ unsigned int Unknown1C; // samples buffered
-    /* 0x20 */ char Unknown20[0x4];
+    /* 0x20 */ int Unknown20; // SNDSTRM_modifyhold sets it
     /* 0x24 */ unsigned char Unknown24; // zero until the request has started
 };
 
@@ -251,7 +251,7 @@ void func_003C6320(void* list, void* node);
 int SNDSTRMI_queue(int handle, int priority, const char* name, int offset, int flags); // queues a file (SNDSTRM_queuefile passes flags 0)
 int SNDSTRM_queuefile(int handle, int priority, const char* name, int offset); // queues a file
 int SNDSTRM_status(int handle, tUnknownStreamStatus* status);
-void SNDSTRM_modifyhold(int request, int arg);
+int SNDSTRM_modifyhold(int request, int arg);
 // Stream setters (names unknown): each returns 0, or -8 for a bad handle.
 int SNDSTRM_vol(int handle, int volume);               // volume
 int SNDSTRM_autovol(int handle, int fadeTime, int volume); // volume fade
