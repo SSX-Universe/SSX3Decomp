@@ -5,6 +5,8 @@
 #include "util/menu.h"
 #include "eamath.h"
 #include "world/worldcache.h"
+#include "render/detailsystem.h"
+#include "render/ps2scratchpad.h"
 
 INCLUDE_ASM("render/ps2bezierman", Init__13cPS2BezierMan);
 #ifdef SKIP_ASM
@@ -353,7 +355,76 @@ void func_0038D668(float* value)
 }
 #endif
 
-INCLUDE_ASM("render/ps2bezierman", func_0038D690);
+INCLUDE_ASM("render/ps2bezierman", func_0038D690__13cPS2BezierManPC12tPatchRecordPC18tUnknownPatchEntryRPUl);
+#ifdef SKIP_ASM
+// The VU1 microprogram the sparkle packet starts (an address in VU1 micro memory).
+extern char D_1460[];
+
+// Copies n quadwords from source to p and moves p past them.
+static inline void func_0038D690_copy(unsigned long*& p, const void* source, int n)
+{
+    tQuadWord* dest = reinterpret_cast<tQuadWord*>(p);
+    tQuadWord* end = dest + n;
+    const tQuadWord* src = static_cast<const tQuadWord*>(source);
+    while (dest != end) {
+        *dest++ = *src++;
+    }
+    p = reinterpret_cast<unsigned long*>(dest);
+}
+
+// Queues a packet that runs the sparkle microprogram over the patch's control points (built in the scratchpad
+// ring), with a sparkle count from the patch's diagonal and the snow sparkle settings (half for the 4x4 and 6x6
+// levels).
+void cPS2BezierMan::func_0038D690(const tPatchRecord* patch, const tUnknownPatchEntry* entry,
+                                  unsigned long*& packet)
+{
+    if (patch->m_iFlags & 0x800000) {
+        t3Vector diagonal = patch->m_fvMin - patch->m_fvMax;
+        cPS2GraphicsMan* graphics = static_cast<cPS2GraphicsMan*>(D_004A5B80);
+        int count = (int)(diagonal * diagonal * (cDetailSystem::m_PS2SparkleCount * 3.3333333e-7f) *
+                          graphics->m_SnowSparkleDensity[eRSCamera0]);
+        if (entry->Type < 2) {
+            count /= 2;
+        }
+        if (count > 0) {
+            unsigned long* start = packet;
+            unsigned long* q = reinterpret_cast<unsigned long*>(
+                D_004A4474->func_0038F460(reinterpret_cast<char*>(start), -1, 0));
+            q[0] = 0x10000018;
+            q[1] = 0;
+            q[2] = 0;
+            q[3] = 0x6C16800000000000;
+            Unknown43C = count;
+            q += 4;
+            func_0038D690_copy(q, patch->Unknown40, 16);
+            func_0038D690_copy(q, &Unknown3E0, 4);
+            func_0038D690_copy(q, &Unknown420, 2);
+            q[0] = (unsigned long)((reinterpret_cast<unsigned int>(D_1460) >> 3) | 0x14000000) << 32; // VIF MSCAL
+            q[1] = 0x1100000000000000;
+            q += 2;
+            unsigned long* end =
+                reinterpret_cast<unsigned long*>(D_004A4474->func_0038F668(reinterpret_cast<char*>(q), 4));
+            packet = end;
+            bool flag = false;
+            cPS2DeferManager* deferMan = graphics->mpDeferMan;
+            sDrawState* state = graphics->m_currentDrawState;
+            if (deferMan->NumPackets < 0xA28) {
+                state->Unknown8 = (state->Unknown8 & ~0x1F) | (deferMan->Unknown69CC4 & 0x1F);
+                int unknown = deferMan->Unknown69CC0;
+                tUnknownDeferPacket* packets = reinterpret_cast<tUnknownDeferPacket*>(
+                    reinterpret_cast<unsigned int>(deferMan->Packets) | 0x30000000);
+                tUnknownDeferPacket* deferPacket = &packets[deferMan->NumPackets++];
+                deferPacket->DrawState = *state;
+                deferPacket->Start = start;
+                deferPacket->End = end;
+                deferPacket->Unknown1C = unknown;
+                deferPacket->Flag = flag;
+            }
+            packet += 2;
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("render/ps2bezierman", func_0038D968);
 
