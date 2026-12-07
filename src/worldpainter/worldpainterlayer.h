@@ -9,7 +9,7 @@ struct tWPData;
 // Which painted layer and region id a query is about. Size 0x4 (names from the PSP build).
 struct tWorldPainterRegionType {
     tWorldPainterRegionType() {}
-    tWorldPainterRegionType(unsigned int layer, unsigned int id)
+    tWorldPainterRegionType(int layer, int id)
     {
         m_layer = layer;
         m_id = id;

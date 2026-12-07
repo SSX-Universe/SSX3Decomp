@@ -12,8 +12,9 @@
 
 #ifdef SKIP_ASM
 // The unit's own file static: a region type with every bit set (layer 0xFF, id 0xFFFFFF), the same as
-// online/lobbyman's. No source name; a descriptive placeholder (docs/unnamed_symbols.md).
-static tWorldPainterRegionType UnknownInvalidRegionType(0xFF, 0xFFFFFF);
+// online/lobbyman's, but written with a layer of -1 (retail loads -1 and masks it). No source name; a
+// descriptive placeholder (docs/unnamed_symbols.md).
+static tWorldPainterRegionType UnknownInvalidRegionType(-1, 0xFFFFFF);
 #endif
 
 #include "cfm_sav.h"
