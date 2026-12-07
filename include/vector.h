@@ -446,7 +446,7 @@ inline t4Vector operator/(const t4Vector& a, float divisor)
 {
     t4Vector result;
     int bits; // a compiler-chosen scratch, as in operator*(t4Vector, float) (was a fixed $4)
-    asm volatile("mfc1 %1, %3\n"
+    asm("mfc1 %1, %3\n"
                  "qmtc2.ni %1, $vf3\n"
                  "vdiv Q, $vf0w, $vf3x\n"
                  "lqc2 $vf4, %2\n"
