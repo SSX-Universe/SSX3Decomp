@@ -12,8 +12,8 @@ Snapshot as of 2026-12-07.
 | | Count | % of total |
 |---|---|---|
 | Matching | 10,528 | 69.69% |
-| Partial | 351 | 2.32% |
-| Not started | 4,227 | 27.98% |
+| Partial | 353 | 2.34% |
+| Not started | 4,225 | 27.97% |
 | **Total** | **15,106** | |
 
 Code matched: 1,928,248 of 3,333,236 bytes (57.85%).
@@ -90,12 +90,12 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ai/rideranim` | 40 | 0 | 0 | 40 |
 | `be/beintnewrace` | 40 | 0 | 0 | 40 |
 | `fe/feboltfilemanager` | 35 | 5 | 0 | 40 |
+| `lib/spch/spchpick` | 29 | 11 | 0 | 40 |
 | `scripter/bxscriptengine` | 40 | 0 | 0 | 40 |
 | `sound/bankmonitor` | 40 | 0 | 0 | 40 |
 | `sound/icepick/worldtriggermanager` | 40 | 0 | 0 | 40 |
 | `sound/ssxmusic` | 39 | 1 | 0 | 40 |
 | `animation/animsequencer` | 38 | 0 | 0 | 38 |
-| `lib/spch/spchpick` | 29 | 9 | 2 | 40 |
 | `object/instancenode` | 35 | 3 | 0 | 38 |
 | `fe/ovstates` | 37 | 0 | 0 | 37 |
 | `main/game` | 37 | 0 | 0 | 37 |
@@ -30633,7 +30633,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `lib/spch/spchpick`
 
-29 matching, 9 partial, 2 not started (40 total)
+29 matching, 11 partial, 0 not started (40 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -30662,9 +30662,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `iSPCH_InitMatchParmIO` | Matching | 95.83% | 96 |
 | `iSPCH_SentenceIsContextMatch` | Partial | 95.09% | 224 |
 | `iSPCH_MakeSampleRequests` | Partial | 95.00% | 528 |
+| `iSPCH_ChooseSamples` | Partial | 94.89% | 1000 |
 | `iSPCH_RepeatEvent` | Matching | 94.44% | 72 |
 | `iSPCH_ShortRuleStatus` | Matching | 93.75% | 64 |
 | `iSPCH_PickPhraseSample` | Matching | 93.75% | 64 |
+| `iSPCH_SentenceGetChoices` | Partial | 93.30% | 824 |
 | `iSPCH_AddSampleToValidPicks` | Matching | 92.86% | 56 |
 | `iSPCH_InitSentencePickInfo` | Matching | 92.86% | 56 |
 | `iSPCH_CheckFrequency` | Matching | 92.86% | 56 |

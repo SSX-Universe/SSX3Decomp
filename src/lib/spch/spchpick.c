@@ -964,7 +964,7 @@ unsigned short iSPCH_GetFilterLength(EventSpec* key);
 int iSPCH_GetRuleSettings(EventSpec* key, UnkEventRec* rec, int* data, unsigned char* missed);
 void iSPCH_OrderSentences(UnkWeights* w, unsigned char* out);
 int iSPCH_SentenceIsContextMatch();
-int iSPCH_SentenceGetChoices(SentencePickInfo* q, unsigned char* sentence, int* data, int settings, int missed, int mode);
+int iSPCH_SentenceGetChoices(SentencePickInfo* q, VoxSentence* r, int* data, int settings, int missed, int mode);
 int iSPCH_SentenceMakeChoice();
 void iSPCH_SaveChosenSentence();
 
@@ -1089,7 +1089,7 @@ int iSPCH_ChooseSentence(int* data) {
                     for (j = 0; j < 12; j++) {
                         q.entries[j].flag = 0;
                     }
-                    if (iSPCH_SentenceGetChoices(&q, sentence, data, settings, missed, mode) > 0) {
+                    if (iSPCH_SentenceGetChoices(&q, (VoxSentence*)sentence, data, settings, missed, mode) > 0) {
                         result = iSPCH_SentenceMakeChoice(&key, &q, sentence, mode, filterLength);
                         if (result != 0) {
                             iSPCH_SaveChosenSentence(&q, channel, rec, sentence, index, data);
