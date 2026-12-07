@@ -40,7 +40,7 @@ void LobbyApiDestroy(LobbyApiRefT* ref);
 int LobbyApiPing(LobbyApiRefT* ref, const char* name, unsigned int address, int timeout, LobbyApiCallbackT callback,
                  void* userData);
 // Unnamed: the lobby's text for a four-letter tag ('pers' is the persona name).
-const char* func_003E8A70(LobbyApiRefT* ref, int tag);
+const char* LobbyApiInfoPtr(LobbyApiRefT* ref, int tag);
 // Frees a list made by LobbyApiListAlloc.
 void LobbyApiListFree(LobbyApiRefT* ref, int kind, DispListT* list);
 // Prints a lobby message (the debug output is compiled out).
