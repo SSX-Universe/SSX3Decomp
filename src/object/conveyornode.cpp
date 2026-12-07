@@ -89,19 +89,9 @@ void cConveyorNode::render()
         return;
     }
     cGraphicsMan* graphics = D_004A5B80;
-    {
-        t4Vector box[2];
-        box[0].x = Instance->m_fvMin.x;
-        box[0].y = Instance->m_fvMin.y;
-        box[0].z = Instance->m_fvMin.z;
-        box[0].w = 1.0f;
-        box[1].x = Instance->m_fvMax.x;
-        box[1].y = Instance->m_fvMax.y;
-        box[1].z = Instance->m_fvMax.z;
-        box[1].w = 1.0f;
-        if (graphics->ClipBoundBox(box[0], box[1], graphics->GetNetMatrix()) == 1) {
-            return;
-        }
+    if (graphics->ClipBoundBox(t4Vector(Instance->m_fvMin, 1.0f), t4Vector(Instance->m_fvMax, 1.0f),
+                               graphics->GetNetMatrix()) == 1) {
+        return;
     }
     t4Matrix textureMat;
     textureMat.setIdentity();
