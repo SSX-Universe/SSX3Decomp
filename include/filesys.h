@@ -224,6 +224,8 @@ int func_003E2490(const char* s1, const char* s2);
 int func_003E4040(int count, char* buffer);
 // Stored in a newly opened HANDLE_def at 0xC (the PSP stores DVDstartsector after bigoffset).
 int func_003E3538(int fd);
+// FILEDEV_getsize's size call for device 1 (the disc); the last three arguments are 0 there (unnamed).
+int func_003E48D8(int fd, int a, int b, int c);
 // Finishes the running operation with this success flag and starts the next (PSP name and signature).
 void iFILESYS_CommandCompleteCallback(int success);
 
