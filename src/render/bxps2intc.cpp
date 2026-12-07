@@ -2,6 +2,9 @@
 #include "render/bxps2intc.h"
 #include "eekernel.h"
 
+#define VIF1_STAT (*reinterpret_cast<int*>(0x10003C00))
+#define VIF1_FBRST (*reinterpret_cast<volatile int*>(0x10003C10))
+
 INCLUDE_ASM("render/bxps2intc", func_00361E30__15tUnknownPS2IntC);
 #ifdef SKIP_ASM
 void tUnknownPS2IntC::func_00361E30()
@@ -107,5 +110,36 @@ INCLUDE_ASM("render/bxps2intc", func_00362120);
 INCLUDE_ASM("render/bxps2intc", func_00362230);
 
 INCLUDE_ASM("render/bxps2intc", func_00362340__Fi);
+#ifdef SKIP_ASM
+// The VIF1 interrupt handler: restarts a stalled VIF1 and counts the interrupt.
+int func_00362340(int cause)
+{
+    unsigned long fpRegisters[32];
+
+    func_00362120(fpRegisters);
+    tUnknownPS2IntC* intc = &D_005059D8;
+    if (VIF1_STAT & 0x400) {
+        VIF1_FBRST = 8;
+    }
+    intc->Unknown80[0].Unknown0++;
+    func_00362230(fpRegisters);
+    asm volatile("sync\n"
+                 "ei");
+    return 1;
+}
+#endif
 
 INCLUDE_ASM("render/bxps2intc", func_003623A8__Fi);
+#ifdef SKIP_ASM
+// The VU1 interrupt handler: does nothing.
+int func_003623A8(int cause)
+{
+    unsigned long fpRegisters[32];
+
+    func_00362120(fpRegisters);
+    func_00362230(fpRegisters);
+    asm volatile("sync\n"
+                 "ei");
+    return 1;
+}
+#endif
