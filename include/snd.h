@@ -412,7 +412,11 @@ struct CHANPUB {
     /* 0x23 */ unsigned char numchan;         // PSP name; the number of voices in voices
     /* 0x24 */ unsigned short rendermode;     // PSP name
     /* 0x26 */ unsigned char patchkey;      // PSP name; nonzero for the voices of a multi-key patch (iSNDpatchkey)
-    /* 0x27 */ char Unknown27[0x9];
+    /* 0x27 */ unsigned char ismaster;         // PSP name
+    /* 0x28 */ short masterchan;               // PSP name; the channel holding a multi-channel sound's handle
+    /* 0x2A */ unsigned char priority;         // PSP name
+    /* 0x2B */ char Unknown2B;
+    /* 0x2C */ unsigned int timestamp;         // PSP name; audiotick when the channel was last taken or freed
     /* 0x30 */ int fadePer100Hz;              // PSP name (a float there; 16.16 fixed point on the PS2)
     /* 0x34 */ int fadeTargetVol;             // PSP name (a float there); SNDautovol stores volume << 16
     /* 0x38 */ int programmedVol;             // PSP name (a float there); SNDvol stores volume << 16
@@ -538,7 +542,30 @@ tUnknownSndStream* SNDSTRMI_getstreamptr(int handle); // the stream for a handle
 tUnknownSndRequest* SNDSTRMI_getrequestptr(int handle);
 
 // Named from the PSP map and other EA games' symbol tables (docs/notes/ea_symbol_sources.md).
-struct SNDIPATCHHEADER;
+// One timbre of a patch as SNDI_parsetimbre unpacks it (PSP type and field names; 0xCC there, 0xD0 on the
+// PS2's stack).
+struct SNDIPATCHHEADER {
+    /* 0x00 */ short masterranddetune;
+    /* 0x02 */ char Unknown02[0x6];
+    /* 0x08 */ signed char velmin;
+    /* 0x09 */ signed char velmax;
+    /* 0x0A */ signed char keymin;
+    /* 0x0B */ signed char keymax;
+    /* 0x0C */ char Unknown0C[0xC4];
+};
+// The start of a tagged patch in a bank (PSP type and field names); its timbres' tags follow.
+struct TAGGEDPATCH {
+    /* 0x0 */ short id;
+    /* 0x2 */ unsigned char platform;
+    /* 0x3 */ unsigned char flags;
+};
+int SNDBANKI_findfreekey(void);
+int SNDBANKI_playtimbre(int a, int b, void* bank, SNDPLAYOPTS* options, SNDIPATCHHEADER* patch, int keynum,
+                        int velocity, int detune);
+int SNDBANKI_playpatch(void* bank, TAGGEDPATCH* patch, int a, int b, SNDPLAYOPTS* options);
+int randrange(int range);
+// The last patch key SNDBANKI_findfreekey gave out (the PSP's freekey, a static of that function).
+extern unsigned char freekey;
 int SNDI_mutexlock();
 int SNDI_mutexunlock();
 void* SNDBANKI_getppatch(BANKVER5* header, int patch); // a patch of a bank
