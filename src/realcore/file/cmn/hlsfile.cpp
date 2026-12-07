@@ -1,5 +1,6 @@
 #include "common.h"
 #include "filesys.h"
+#include "realmem.h"
 
 // The parameters of a synchronous load (PSP layout). Size 0x14.
 struct FILEREQUEST {
@@ -8,6 +9,15 @@ struct FILEREQUEST {
     /* 0x08 */ int parm;
     /* 0x0C */ int abortflag;
     /* 0x10 */ int flags;
+};
+
+// The parameters of a load of several files (no symbol table has the struct's name). Size 0x14.
+struct tUnknownFileListRequest {
+    /* 0x00 */ int count;
+    /* 0x04 */ const char** names;
+    /* 0x08 */ void** results;
+    /* 0x0C */ int memFlags;
+    /* 0x10 */ int abortflag;
 };
 
 extern int sync_priority;
@@ -26,6 +36,24 @@ int FILE_exists(const char* name)
 #endif
 
 INCLUDE_ASM("realcore/file/cmn/hlsfile", func_003E1728);
+#ifdef SKIP_ASM
+// FILE_size's atom: the size of the request's file, 0 when it doesn't open.
+int func_003E1728(int priority, void* data)
+{
+    FILEREQUEST* req = (FILEREQUEST*)data;
+    int handle;
+    int size;
+    int pri;
+
+    if (FILESYS_opensync(req->name, 1, priority, &handle)) {
+        pri = priority - 1;
+        size = FILESYS_sizesync(handle, pri);
+        FILESYS_closesync(handle, pri);
+        return size;
+    }
+    return 0;
+}
+#endif
 
 INCLUDE_ASM("realcore/file/cmn/hlsfile", FILE_size);
 #ifdef SKIP_ASM
@@ -215,12 +243,102 @@ int FILE_loadatz(const char* name, void* address, int maxsize)
 #endif
 
 INCLUDE_ASM("realcore/file/cmn/hlsfile", func_003E1C00);
+#ifdef SKIP_ASM
+// Loads each file of a list request; returns 0 when any of them fails.
+int func_003E1C00(int priority, void* data)
+{
+    tUnknownFileListRequest* req = static_cast<tUnknownFileListRequest*>(data);
+    int ok = 1;
+
+    for (int i = 0; i < req->count; i++) {
+        req->results[i] = FILE_loadz(req->names[i], req->memFlags);
+        if (req->results[i] == 0) {
+            ok = 0;
+        }
+    }
+    return ok;
+}
+#endif
 
 INCLUDE_ASM("realcore/file/cmn/hlsfile", func_003E1C98);
+#ifdef SKIP_ASM
+// Loads a list of files into results on the file system's thread; true when all of them load.
+int func_003E1C98(int count, const char** names, void** results, int memFlags)
+{
+    if (count <= 0) {
+        return 0;
+    }
+    tUnknownFileListRequest req;
+    req.count = count;
+    req.names = names;
+    req.results = results;
+    req.memFlags = memFlags;
+    req.abortflag = 1;
+    return FILESYS_atomic(func_003E1C00, 0, sync_priority, &req) == 1;
+}
+#endif
 
 INCLUDE_ASM("realcore/file/cmn/hlsfile", func_003E1D00);
+#ifdef SKIP_ASM
+// func_003E1C98 without the abort on failure.
+int func_003E1D00(int count, const char** names, void** results, int memFlags)
+{
+    if (count <= 0) {
+        return 0;
+    }
+    tUnknownFileListRequest req;
+    req.count = count;
+    req.names = names;
+    req.results = results;
+    req.memFlags = memFlags;
+    req.abortflag = 0;
+    return FILESYS_atomic(func_003E1C00, 0, sync_priority, &req) == 1;
+}
+#endif
 
 INCLUDE_ASM("realcore/file/cmn/hlsfile", func_003E1D68);
+#ifdef SKIP_ASM
+// FILE_loadbigheader's atom: loads a big file's header into a buffer from the allocation hook, reading 0xA90 bytes
+// first and the rest when the header is larger.
+int func_003E1D68(int priority, void* data)
+{
+    FILEREQUEST* req = static_cast<FILEREQUEST*>(data);
+    int handle;
+    char* header;
+    int size;
+    char* full;
+
+    if (FILESYS_opensync(req->name, 1, priority, &handle)) {
+        header = D_00450C10.malloc(req->name, 0xA90, req->parm);
+        if (header != 0) {
+            FILESYS_readsync(handle, 0, header, 0xA90, priority - 1);
+            if (!BIG_typeofheader(header)) {
+                D_00450C10.free(header);
+                FILESYS_closesync(handle, priority - 1);
+                return 0;
+            }
+            size = BIG_sizeofheader(header);
+            if (size > 0xA90) {
+                full = D_00450C10.malloc(req->name, size, req->parm);
+                if (full == 0) {
+                    D_00450C10.free(header);
+                    FILESYS_closesync(handle, priority - 1);
+                    return 0;
+                }
+                MEM_copy(full, header, 0xA90);
+                D_00450C10.free(header);
+                header = full;
+                FILESYS_readsync(handle, 0xA90, header + 0xA90, size - 0xA90, priority - 1);
+            }
+            FILESYS_closesync(handle, priority - 1);
+            return reinterpret_cast<int>(header);
+        }
+        FILESYS_closesync(handle, priority - 1);
+        return 0;
+    }
+    return 0;
+}
+#endif
 
 INCLUDE_ASM("realcore/file/cmn/hlsfile", FILE_loadbigheader);
 #ifdef SKIP_ASM
