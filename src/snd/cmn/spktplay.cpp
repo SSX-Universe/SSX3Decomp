@@ -1,32 +1,92 @@
 #include "common.h"
 #include "snd.h"
 
-// A packet-player channel. PSP type and field names; only the fields used so far, at the PS2 offsets.
+// A sample format (PSP type and field names). Size 0x4.
+struct SNDSAMPLEFORMAT {
+    /* 0x0 */ unsigned short samplerate;
+    /* 0x2 */ unsigned char channels;
+    /* 0x3 */ unsigned char samplerep;
+};
+
+// A packet the client submits (PSP type and field names).
+struct SNDPACKET {
+    /* 0x00 */ SNDSAMPLEFORMAT ssf;
+    /* 0x04 */ unsigned int numframes : 31;
+    /* 0x04 */ unsigned int continuation : 1;
+    /* 0x08 */ int sizeofsamples;
+    /* 0x0C */ void* psamples[6];
+};
+
+// A queued packet (PSP type and field names). Size 0x20.
+struct SNDPACKETENTRY {
+    /* 0x00 */ int handle;
+    /* 0x04 */ int numframes : 31;
+    /* 0x04 */ int continuation : 1;
+    /* 0x08 */ void* psamples[6];
+};
+
+// A packet-player channel (PSP type and field names, at the PS2 offsets: the PS2 has no
+// outstandingplatformframes).
 struct SNDPACKETCHAN {
-    /* 0x00 */ volatile int shandle; // PSP name; the bank sound playing the channel
-    /* 0x04 */ char Unknown04[0x3C];
-    /* 0x40 */ volatile short maxpackets; // PSP name
-    /* 0x42 */ char Unknown42[0x6];
+    /* 0x00 */ volatile int shandle; // the bank sound playing the channel
+    /* 0x04 */ volatile int lastpackethandle;
+    /* 0x08 */ volatile unsigned int masterReleasePacket;
+    /* 0x0C */ volatile unsigned int masterCurrentPacket;
+    /* 0x10 */ volatile unsigned int numPacketsProcessed[6];
+    /* 0x28 */ volatile short playpacket[6];
+    /* 0x34 */ volatile short outstandingpackets[6];
+    /* 0x40 */ volatile short maxpackets;
+    /* 0x42 */ volatile signed char masterpacketchan;
+    /* 0x43 */ char pad;
+    /* 0x44 */ volatile short releasepacket;
+    /* 0x46 */ volatile short submitpacket;
     /* 0x48 */ volatile unsigned int totalframes;
     /* 0x4C */ volatile unsigned int outstandingframes;
-    /* 0x50 */ void* pplatformmem;  // PSP name (PSP 0x54; the PS2 has no outstandingplatformframes)
-    /* 0x54 */ void* preleasefunc;  // PSP name; a function
-    /* 0x58 */ void* pframesfunc;   // PSP name; a function
-    /* 0x5C */ void* pclientdata;   // PSP name
-    /* 0x60 */ char Unknown60[0x2];
-    /* 0x62 */ unsigned char Unknown62; // the number of entries in Unknown64
-    /* 0x63 */ char Unknown63;
-    /* 0x64 */ void* Unknown64[1];     // buffers SNDPKTPLAY_stop frees (SNDMEMI_free); the count is Unknown62
+    /* 0x50 */ void* pplatformmem;
+    /* 0x54 */ void (*preleasefunc)(void* data, void* clientdata);
+    /* 0x58 */ void (*pframesfunc)(int chan, int frames, void* clientdata);
+    /* 0x5C */ void* pclientdata;
+    /* 0x60 */ SNDSAMPLEFORMAT sampleformat;
+    /* 0x64 */ void* ptsdata[6]; // SNDPKTPLAY_stop frees these (SNDMEMI_free)
+    /* 0x7C */ SNDPACKETENTRY pe[1];
 };
 
-// The packet players' state (PSP type).
+// A callback the packet players queue for SNDPKTPLAYI_flushcallbackdata (PSP type and field names; the union's
+// member names are not in the DWARF). Size 0x8.
+struct SNDIPACKETCALLBACK {
+    /* 0x0 */ unsigned short type; // 0: frames freed; 1: a packet released
+    /* 0x2 */ unsigned short chan;
+    /* 0x4 */ union {
+        int frames;
+        void* data;
+    } u;
+};
+
+// The packet players' state (PSP type, field names and global name).
 struct SNDPACKETSTATE {
-    /* 0x000 */ char Unknown000[0x304];
+    /* 0x000 */ int callbackindex;
+    /* 0x004 */ SNDIPACKETCALLBACK spcb[96];
     /* 0x304 */ SNDPACKETCHAN* ppc[32];
 };
-extern SNDPACKETSTATE D_005157B8;
+extern SNDPACKETSTATE sndpps;
 
 INCLUDE_ASM("snd/cmn/spktplay", SNDPKTPLAYI_gethighchannel__Fii);
+#ifdef SKIP_ASM
+// The index of the highest-numbered voice among the first numchan of a channel.
+int SNDPKTPLAYI_gethighchannel(int key, int numchan)
+{
+    int high = -1;
+    int index = -1;
+
+    for (int i = 0; i < numchan; i++) {
+        if (D_0050A8E8.chan[key].voices[i] > high) {
+            high = D_0050A8E8.chan[key].voices[i];
+            index = i;
+        }
+    }
+    return index;
+}
+#endif
 
 INCLUDE_ASM("snd/cmn/spktplay", SNDPKTPLAYI_overhead__Fi);
 #ifdef SKIP_ASM
@@ -57,7 +117,7 @@ int SNDPKTPLAY_create(void* preleasefunc, void* pframesfunc, void* pclientdata, 
     i = 0;
     SNDSYS_entercritical();
     for (; i < D_0050A8E8.sso.set.maxstreams; i++) {
-        if (D_005157B8.ppc[i] == 0) {
+        if (sndpps.ppc[i] == 0) {
             goto found;
         }
     }
@@ -75,11 +135,11 @@ found:
     pc = (SNDPACKETCHAN*)mem;
     pc->maxpackets = (unsigned int)(memsize - 0x9C) >> 5;
     pc->pplatformmem = platformmem;
-    pc->preleasefunc = preleasefunc;
-    pc->pframesfunc = pframesfunc;
+    pc->preleasefunc = (void (*)(void*, void*))preleasefunc;
+    pc->pframesfunc = (void (*)(int, int, void*))pframesfunc;
     pc->pclientdata = pclientdata;
     pc->shandle = -1;
-    D_005157B8.ppc[i] = pc;
+    sndpps.ppc[i] = pc;
     SNDSYS_leavecritical();
     return i;
 }
@@ -88,14 +148,63 @@ found:
 INCLUDE_ASM("snd/cmn/spktplay", SNDPKTPLAY_start);
 
 INCLUDE_ASM("snd/cmn/spktplay", SNDPKTPLAY_submit);
+#ifdef SKIP_ASM
+// Queues a packet on every platform channel. Returns its handle, or -13 when a queue is full.
+int SNDPKTPLAY_submit(int chan, SNDPACKET* packet)
+{
+    SNDPACKETCHAN* pc = sndpps.ppc[chan];
+    SNDPACKETENTRY* pe;
+    int handle;
+    int i;
+
+    for (i = 0; i < pc->sampleformat.channels; i++) {
+        if (pc->outstandingpackets[i] >= pc->maxpackets - 1) {
+            handle = -13;
+            goto done;
+        }
+    }
+    pe = &pc->pe[pc->submitpacket];
+    pe->numframes = packet->numframes;
+    pe->continuation = packet->continuation;
+    pe->handle = pc->lastpackethandle;
+    for (i = 0; i < pc->sampleformat.channels; i++) {
+        pe->psamples[i] = packet->psamples[i];
+        pc->outstandingpackets[i]++;
+    }
+    pc->totalframes += packet->numframes;
+    handle = pc->lastpackethandle;
+    pc->lastpackethandle++;
+    pc->submitpacket++;
+    if (pc->submitpacket >= pc->maxpackets) {
+        pc->submitpacket = 0;
+    }
+done:
+    return handle;
+}
+#endif
 
 INCLUDE_ASM("snd/cmn/spktplay", SNDPKTPLAY_submitspace);
+#ifdef SKIP_ASM
+// How many more packets can be submitted.
+int SNDPKTPLAY_submitspace(int chan)
+{
+    SNDPACKETCHAN* pc = sndpps.ppc[chan];
+    int most = 0;
+
+    for (int i = 0; i < pc->sampleformat.channels; i++) {
+        if (pc->outstandingpackets[i] >= most) {
+            most = pc->outstandingpackets[i];
+        }
+    }
+    return pc->maxpackets - most - 1;
+}
+#endif
 
 INCLUDE_ASM("snd/cmn/spktplay", SNDPKTPLAY_framesoutstanding);
 #ifdef SKIP_ASM
 int SNDPKTPLAY_framesoutstanding(int chan)
 {
-    SNDPACKETCHAN* pc = D_005157B8.ppc[chan];
+    SNDPACKETCHAN* pc = sndpps.ppc[chan];
     return pc->totalframes + pc->outstandingframes;
 }
 #endif
@@ -104,7 +213,7 @@ INCLUDE_ASM("snd/cmn/spktplay", func_003C6CC0);
 #ifdef SKIP_ASM
 int func_003C6CC0(int chan)
 {
-    return D_005157B8.ppc[chan]->outstandingframes;
+    return sndpps.ppc[chan]->outstandingframes;
 }
 #endif
 
@@ -121,16 +230,16 @@ INCLUDE_ASM("snd/cmn/spktplay", SNDPKTPLAY_stop);
 #ifdef SKIP_ASM
 int SNDPKTPLAY_stop(int chan)
 {
-    SNDPACKETCHAN* pc = D_005157B8.ppc[chan];
+    SNDPACKETCHAN* pc = sndpps.ppc[chan];
     int i;
 
     SNDstop(pc->shandle);
     SNDPKTPLAYI_flushcallbackdata();
     SNDPKTPLAY_purge(chan, 0, 0x7FFFFFFF);
     pc->shandle = -1;
-    for (i = 0; i < pc->Unknown62; i++) {
-        if (pc->Unknown64[i] != 0) {
-            SNDMEMI_free(pc->Unknown64[i]);
+    for (i = 0; i < pc->sampleformat.channels; i++) {
+        if (pc->ptsdata[i] != 0) {
+            SNDMEMI_free(pc->ptsdata[i]);
         }
     }
     return 0;
@@ -138,9 +247,113 @@ int SNDPKTPLAY_stop(int chan)
 #endif
 
 INCLUDE_ASM("snd/cmn/spktplay", SNDPKTPLAY_destroy);
+#ifdef SKIP_ASM
+int SNDPKTPLAY_destroy(int chan)
+{
+    SNDPLATFORM_packetplaydestroy(chan);
+    sndpps.ppc[chan] = 0;
+    return 0;
+}
+#endif
 
 INCLUDE_ASM("snd/cmn/spktplay", SNDPKTPLAYI_get__FiiPiT2);
+#ifdef SKIP_ASM
+// Gives the platform channel its next packet: the samples (or -1 when the packet has none), their length and whether
+// they continue the last ones. Returns 0 when nothing is queued. First releases the oldest packet once every
+// channel is past it.
+void* SNDPKTPLAYI_get(int chan, int platchan, int* numframes, int* continuation)
+{
+    SNDPACKETCHAN* pc = sndpps.ppc[chan];
+    SNDPACKETENTRY* pe;
+    void* samples;
+    int released = 1;
+    int current = 1;
+    int i;
+
+    for (i = 0; i < pc->sampleformat.channels; i++) {
+        if (pc->numPacketsProcessed[i] <= pc->masterReleasePacket) {
+            released = 0;
+        }
+    }
+    if (released) {
+        SNDPACKETENTRY* old = &pc->pe[pc->releasepacket];
+        if (pc->preleasefunc != 0) {
+            SNDIPACKETCALLBACK* cb = &sndpps.spcb[sndpps.callbackindex];
+            cb->type = 1;
+            cb->chan = chan;
+            cb->u.data = old->psamples[0];
+            sndpps.callbackindex++;
+        }
+        pc->releasepacket++;
+        pc->masterReleasePacket++;
+        if (pc->releasepacket >= pc->maxpackets) {
+            pc->releasepacket = 0;
+        }
+    }
+    if (pc->outstandingpackets[platchan] == 0) {
+        return 0;
+    }
+    pe = &pc->pe[pc->playpacket[platchan]];
+    *numframes = pe->numframes;
+    *continuation = pe->continuation;
+    pc->playpacket[platchan]++;
+    pc->numPacketsProcessed[platchan]++;
+    i = 0;
+    do {
+        if (pc->numPacketsProcessed[i] <= pc->masterCurrentPacket) {
+            current = 0;
+        }
+        i++;
+    } while (current == 1 && i < pc->sampleformat.channels);
+    if (current) {
+        pc->masterCurrentPacket++;
+        pc->totalframes -= pe->numframes;
+        pc->outstandingframes += pe->numframes;
+    }
+    if (pc->playpacket[platchan] >= pc->maxpackets) {
+        pc->playpacket[platchan] = 0;
+    }
+    pc->outstandingpackets[platchan]--;
+    samples = pe->psamples[platchan];
+    return samples != 0 ? samples : reinterpret_cast<void*>(-1);
+}
+#endif
 
 INCLUDE_ASM("snd/cmn/spktplay", SNDPKTPLAYI_freeframes__Fiii);
+#ifdef SKIP_ASM
+// The platform played frames: counted (and queued for pframesfunc) for the master channel only.
+void SNDPKTPLAYI_freeframes(int chan, int platchan, int frames)
+{
+    SNDPACKETCHAN* pc = sndpps.ppc[chan];
+
+    if (platchan == pc->masterpacketchan) {
+        pc->outstandingframes -= frames;
+        if (pc->pframesfunc != 0) {
+            SNDIPACKETCALLBACK* cb = &sndpps.spcb[sndpps.callbackindex];
+            cb->u.frames = frames;
+            cb->chan = chan;
+            cb->type = 0;
+            sndpps.callbackindex++;
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("snd/cmn/spktplay", SNDPKTPLAYI_flushcallbackdata__Fv);
+#ifdef SKIP_ASM
+// Calls the queued callbacks.
+void SNDPKTPLAYI_flushcallbackdata(void)
+{
+    for (int i = 0; i < sndpps.callbackindex; i++) {
+        SNDIPACKETCALLBACK* cb = &sndpps.spcb[i];
+        SNDPACKETCHAN* pc = sndpps.ppc[cb->chan];
+
+        if (cb->type == 0) {
+            pc->pframesfunc(cb->chan, cb->u.frames, pc->pclientdata);
+        } else {
+            pc->preleasefunc(cb->u.data, pc->pclientdata);
+        }
+    }
+    sndpps.callbackindex = 0;
+}
+#endif

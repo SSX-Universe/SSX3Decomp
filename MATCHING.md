@@ -11,12 +11,12 @@ Snapshot as of 2026-12-07.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 10,756 | 71.20% |
+| Matching | 10,763 | 71.25% |
 | Partial | 351 | 2.32% |
-| Not started | 3,999 | 26.47% |
+| Not started | 3,992 | 26.43% |
 | **Total** | **15,106** | |
 
-Code matched: 1,958,184 of 3,333,236 bytes (58.75%).
+Code matched: 1,959,680 of 3,333,236 bytes (58.79%).
 
 ## Per-file summary
 
@@ -210,6 +210,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/ovstatenewrecord` | 13 | 1 | 2 | 16 |
 | `object/animnode` | 14 | 0 | 0 | 14 |
 | `object/keyframeanim` | 12 | 2 | 0 | 14 |
+| `snd/cmn/spktplay` | 13 | 1 | 1 | 15 |
 | `ui/uimenu` | 13 | 1 | 0 | 14 |
 | `worldpainter/worldpainterman` | 14 | 0 | 0 | 14 |
 | `ai/motion/groundmotion` | 12 | 1 | 0 | 13 |
@@ -327,7 +328,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `realcore/system/cmn/timer` | 6 | 1 | 1 | 8 |
 | `scripter/scriptentity` | 7 | 0 | 0 | 7 |
 | `shape/cmn/shpgetoffset` | 3 | 4 | 0 | 7 |
-| `snd/cmn/spktplay` | 6 | 1 | 8 | 15 |
 | `snd/cmn/sserver` | 7 | 0 | 0 | 7 |
 | `ui/uigroup` | 7 | 0 | 0 | 7 |
 | `visualfx/boardwakefx` | 5 | 2 | 1 | 8 |
@@ -34934,16 +34934,23 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `snd/cmn/spktplay`
 
-6 matching, 1 partial, 8 not started (15 total)
+13 matching, 1 partial, 1 not started (15 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `SNDPKTPLAY_overhead` | Matching | 100.00% | 48 |
-| `func_003C6CC0` | Matching | 100.00% | 32 |
 | `SNDPKTPLAY_purge` | Matching | 100.00% | 8 |
-| `SNDPKTPLAY_stop` | Matching | 97.83% | 184 |
-| `SNDPKTPLAY_framesoutstanding` | Matching | 90.00% | 40 |
-| `SNDPKTPLAY_create` | Partial | 88.03% | 320 |
+| `SNDPKTPLAYI_get(int, int, int *, int *)` | Matching | 99.79% | 560 |
+| `SNDPKTPLAY_submitspace` | Matching | 99.64% | 112 |
+| `SNDPKTPLAYI_gethighchannel(int, int)` | Matching | 99.58% | 96 |
+| `SNDPKTPLAYI_flushcallbackdata()` | Matching | 99.24% | 184 |
+| `SNDPKTPLAY_submit` | Matching | 98.80% | 368 |
+| `func_003C6CC0` | Matching | 98.75% | 32 |
+| `SNDPKTPLAY_stop` | Matching | 97.61% | 184 |
+| `SNDPKTPLAYI_freeframes(int, int, int)` | Matching | 95.54% | 112 |
+| `SNDPKTPLAY_destroy` | Matching | 93.12% | 64 |
+| `SNDPKTPLAY_framesoutstanding` | Matching | 89.00% | 40 |
+| `SNDPKTPLAY_create` | Partial | 87.90% | 320 |
 | `SNDPKTPLAYI_overhead(int)` | Matching | 75.00% | 16 |
 
 ### `snd/cmn/splysdef`

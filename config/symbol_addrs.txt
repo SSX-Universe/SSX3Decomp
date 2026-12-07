@@ -13196,6 +13196,7 @@ _16cSnowfallToggles$m_SnowFlakeColour = 0x005059B8; // size:0x4
 _16cSnowfallToggles$m_SnowFluffColour = 0x005059C8; // size:0x4
 sndaztospkr_buf = 0x0050AC30;
 sndaztospkr = 0x0050AC38; // size:0x18
+sndpps = 0x005157B8; // size:0x384
 freequeue = 0x00519BF8; // size:0x8
 __thenan_df = 0x0052ADC0;
 _10cBELibrary$raceDB = 0x005305B0; // size:0x4C

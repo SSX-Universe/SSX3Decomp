@@ -190,6 +190,8 @@ int SNDPKTPLAY_stop(int chan); // stops a packet-player channel and frees its bu
 int SNDPKTPLAY_framesoutstanding(int chan);
 int func_003C6CC0(int chan);
 int SNDPKTPLAY_purge(int chan, int a, int b); // SNDPKTPLAY_stop calls it with (chan, 0, 0x7FFFFFFF)
+int SNDPKTPLAY_submit(int chan, struct SNDPACKET* packet); // returns the packet handle, or -13 when full
+int SNDPKTPLAY_submitspace(int chan);
 int SNDSTRM_overheadtap(int taps, int channels);
 int SNDSTRM_overhead(int taps, int channels);
 int SND3dpos(int handle, int azimuth, int elevation); // returns the voice, or negative once the sound has finished
@@ -601,6 +603,10 @@ void SNDBANKI_userdatacallback(SNDIPATCHHEADER* patch, int event); // tells the 
 void SNDpitchbend(int handle, int bend); // sets a playing sound's pitch bend
 int SNDBANKI_alloc(void);
 void SNDPKTPLAYI_flushcallbackdata(void);
+int SNDPKTPLAYI_gethighchannel(int key, int numchan);
+void* SNDPKTPLAYI_get(int chan, int platchan, int* numframes, int* continuation);
+void SNDPKTPLAYI_freeframes(int chan, int platchan, int frames);
+void SNDPLATFORM_packetplaydestroy(int chan);
 void SNDMEMI_free(void* handle); // SNDPKTPLAY_stop calls it on each of a channel's buffers
 void SNDPLATFORM_set3dpos(int channel); // SND3dpos calls it for each channel it moves
 void iSNDcalcvol(int channel); // SNDmastervol calls these two for each channel it updates
