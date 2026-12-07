@@ -160,7 +160,7 @@ void cGFFinishlineState::update()
         cAI* pAI = SSXApp->getGame()->getAI();
         int numPlayers = pAI->getNumPlayers();
         cGameModeMan* pGameModeManager = SSXApp->getGameManager();
-        if (!D_005366A8[0]) {
+        if (!cGameModeMan::bDidNotFinish[0]) {
             for (int currPlayer = 0; currPlayer < numPlayers; currPlayer++) {
                 static const float kVelocityStopThresholdCPS = kph2cps(10.0f);
                 if (~pAI->getPlayer(currPlayer)->getVelocity() > kVelocityStopThresholdCPS) {

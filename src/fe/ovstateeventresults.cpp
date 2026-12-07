@@ -40,8 +40,6 @@ void cOVState_HEAT_STANDINGS::onUpdate()
 }
 #endif
 
-extern int D_00536730[10]; // medal of each finisher: 0, 1 or 2 (as in cGMTimeHandler::raceFinish)
-
 INCLUDE_ASM("fe/ovstateeventresults", onGainFocus__23cOVState_HEAT_STANDINGSP8cUIState);
 #ifdef SKIP_ASM
 void cOVState_HEAT_STANDINGS::onGainFocus(cUIState* previous)
@@ -51,7 +49,7 @@ void cOVState_HEAT_STANDINGS::onGainFocus(cUIState* previous)
     cBENewPlayerInterface* players =
         static_cast<cBENewPlayerInterface*>(cBE::getBE()->getInterface(kInt_Newplayer));
     int heat = modes->iHeatNum;
-    int medal = D_00536730[players->getHumanRider(false)] + 1;
+    int medal = cGameModeMan::iRanking[players->getHumanRider(false)] + 1;
     if (medal >= 7) {
         medal = 6;
     }
@@ -261,15 +259,15 @@ void cOVState_FINAL_STANDINGS::onGainFocus(cUIState* previous)
     }
     char name[0x20];
     if (firstRider) {
-        sprintf(name, "rider%d", D_00536730[players->getHumanRider(false)] + 1);
+        sprintf(name, "rider%d", cGameModeMan::iRanking[players->getHumanRider(false)] + 1);
         triggerTextFade(name, "@TextPulseWhiteOrange");
-        sprintf(name, "timePoints%d", D_00536730[players->getHumanRider(false)] + 1);
+        sprintf(name, "timePoints%d", cGameModeMan::iRanking[players->getHumanRider(false)] + 1);
         triggerTextFade(name, "@TextPulseWhiteOrange");
     }
     if (secondRider) {
-        sprintf(name, "rider%d", D_00536730[players->getHumanRider(true)] + 1);
+        sprintf(name, "rider%d", cGameModeMan::iRanking[players->getHumanRider(true)] + 1);
         triggerTextFade(name, "@TextPulseWhiteOrange");
-        sprintf(name, "timePoints%d", D_00536730[players->getHumanRider(true)] + 1);
+        sprintf(name, "timePoints%d", cGameModeMan::iRanking[players->getHumanRider(true)] + 1);
         triggerTextFade(name, "@TextPulseWhiteOrange");
     }
     SSXApp->BE->getInterface(kInt_Network);
@@ -407,7 +405,7 @@ void cUnknownOVState473E00::onCreateScreen()
     cBERewardInterface* rewards = static_cast<cBERewardInterface*>(cBE::getBE()->getInterface(kInt_Reward));
     int human = players->getHumanRider(false);
     int heat = modes->iHeatNum;
-    int medal = D_00536730[human];
+    int medal = cGameModeMan::iRanking[human];
     hideObjSafe("firstrun");
     hideObjSafe("secondrun");
     hideObjSafe("thirdrun");
@@ -582,7 +580,7 @@ void cUnknownOVState473D28::onCreateScreen()
     }
 
     int human = players->getHumanRider(false);
-    int medal = D_00536730[human];
+    int medal = cGameModeMan::iRanking[human];
     if (rewards->mLastEventMedal == 0 && (heat == 3 || cBENewRaceInterface::newRace.cGameEvent == 4
                                           || cBENewRaceInterface::newRace.cGameEvent == 5)) {
         D_004A213C = 1;
@@ -713,7 +711,6 @@ int cUnknownOVState473D28::handleEvent(int event, void* data)
 }
 #endif
 
-extern int D_005366A8[10]; // 1 for a rider that did not finish (set by the game mode handlers' raceFinish)
 extern const char* D_00441D10[]; // the overlay option label names (see unnamed_symbols.md)
 
 INCLUDE_ASM("fe/ovstateeventresults", onCreateScreen__21cUnknownOVState473ED8);
@@ -756,7 +753,7 @@ void cUnknownOVState473ED8::onCreateScreen()
         targetLabel->setUnicodeStringByID(GetHashValue32("kT_OVRCMNTimeToBeatColon"));
         label->setUnicodeStringByID(GetHashValue32("kT_OVRCMNYourTimeColon"));
         target->setAsciiString(func_0020A1A8(static_cast<unsigned int>(modes->uiTimeLimit * (1.0f / 60.0f))));
-        if (D_005366A8[0]) {
+        if (cGameModeMan::bDidNotFinish[0]) {
             result->setAsciiString("DNF");
         } else {
             result->setAsciiString(
@@ -768,7 +765,7 @@ void cUnknownOVState473ED8::onCreateScreen()
         char buffer[0x20];
         sprintf(buffer, "%d", modes->uiPointTarget);
         target->setAsciiString(buffer);
-        if (D_005366A8[0]) {
+        if (cGameModeMan::bDidNotFinish[0]) {
             result->setAsciiString("DNF");
         } else {
             sprintf(buffer, "%d", cGameModeMan::uiFinalScores[0]);
@@ -777,7 +774,7 @@ void cUnknownOVState473ED8::onCreateScreen()
     }
 
     cUIText* help = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("helptext")));
-    int medal = D_00536730[human];
+    int medal = cGameModeMan::iRanking[human];
     if (medal == 0 || medal == 1 || medal == 2 || medal == 3) {
         help->setUnicodeStringByID(GetHashValue32("kT_HELPCongratWonChal"));
     } else if (static_cast<unsigned int>(event - 6) < 3) {

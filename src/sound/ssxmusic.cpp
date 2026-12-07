@@ -51,9 +51,9 @@ void cSSXAudio::func_0028CDF8()
         return;
     }
     cGameModeMan* gameModeMan = SSXApp->GameModeMan;
-    if (gameModeMan->iHeatNum == 3 && D_00536730[0] < 3) {
+    if (gameModeMan->iHeatNum == 3 && cGameModeMan::iRanking[0] < 3) {
         int code = -1;
-        switch (gameModeMan->iCharacters[D_00536708[0]]) {
+        switch (gameModeMan->iCharacters[cGameModeMan::iCharRank[0]]) {
         case 0:
             code = 10;
             break;

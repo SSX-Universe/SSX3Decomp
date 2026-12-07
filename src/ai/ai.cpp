@@ -648,12 +648,12 @@ bool cAI::isAILoadedAndReady()
 
 INCLUDE_ASM("ai/ai", func_0012A1F0__3cAIi);
 #ifdef SKIP_ASM
-// Whether a rider's character is one of the first six in D_00536708.
+// Whether a rider's character is one of the first six in iCharRank.
 bool cAI::func_0012A1F0(int aiIndex)
 {
     bool found = false;
     for (int i = 0; i < 6; i++) {
-        if (SSXApp->getGameManager()->iCharacters[aiIndex] == D_00536708[i]) {
+        if (SSXApp->getGameManager()->iCharacters[aiIndex] == cGameModeMan::iCharRank[i]) {
             found = true;
         }
     }

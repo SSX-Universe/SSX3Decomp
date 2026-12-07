@@ -204,7 +204,7 @@ INCLUDE_ASM("main/gamemode", riderDNF__12cGameModeMani);
 #ifdef SKIP_ASM
 void cGameModeMan::riderDNF(int rider)
 {
-    D_00536730[rider] = -1;
+    cGameModeMan::iRanking[rider] = -1;
 }
 #endif
 
@@ -233,7 +233,6 @@ void cGameModeMan::restorePreviousHeat()
 
 INCLUDE_ASM("main/gamemode", raceFinish__12cGameModeManiPC11tRiderStats);
 #ifdef SKIP_ASM
-extern int D_00536730[10];
 
 // Passes the finish to the mode's handler; outside replays (and only at locations up to 16), records the rider's
 // stats and score, gives the conquest award when the player first conquers the mountain, and ranks the rider
@@ -263,7 +262,7 @@ void cGameModeMan::raceFinish(int aiIndex, const tRiderStats* stats)
         }
     }
     if (bAreResultsLocked) {
-        score->processRiderRanking(aiIndex, D_00536730[aiIndex], finalScore);
+        score->processRiderRanking(aiIndex, cGameModeMan::iRanking[aiIndex], finalScore);
     }
 }
 #endif
@@ -295,8 +294,6 @@ int cGameModeMan::getHeatScore(int aiIndex, int heat)
 INCLUDE_ASM("main/gamemode", writeToReplayFrame__12cGameModeManP15cReplayFramePtr);
 #ifdef SKIP_ASM
 // The two sort orders (PSP iRanking/iCharRank; which is which is unconfirmed). See docs/unnamed_symbols.md.
-extern int D_00536708[10];
-extern int D_00536730[10];
 #endif
 #ifdef SKIP_ASM
 void cGameModeMan::writeToReplayFrame(cReplayFramePtr* frame)
@@ -310,8 +307,8 @@ void cGameModeMan::writeToReplayFrame(cReplayFramePtr* frame)
     frame->write(reinterpret_cast<const char*>(&iLocation), sizeof(iLocation));
     frame->write(reinterpret_cast<const char*>(&iNextLocation), sizeof(iNextLocation));
     frame->write(reinterpret_cast<const char*>(&iNextHeat), sizeof(iNextHeat));
-    frame->write(reinterpret_cast<const char*>(D_00536730), sizeof(D_00536730));
-    frame->write(reinterpret_cast<const char*>(D_00536708), sizeof(D_00536708));
+    frame->write(reinterpret_cast<const char*>(cGameModeMan::iRanking), sizeof(cGameModeMan::iRanking));
+    frame->write(reinterpret_cast<const char*>(cGameModeMan::iCharRank), sizeof(cGameModeMan::iCharRank));
     frame->write(reinterpret_cast<const char*>(&uiTimeLimit), sizeof(uiTimeLimit));
     frame->write(reinterpret_cast<const char*>(&uiPointTarget), sizeof(uiPointTarget));
     frame->write(reinterpret_cast<const char*>(&bIsEventDone), sizeof(bIsEventDone));
@@ -340,8 +337,8 @@ void cGameModeMan::readFromReplayFrame(cReplayFramePtr* frame)
     frame->read(reinterpret_cast<char*>(&iLocation), sizeof(iLocation));
     frame->read(reinterpret_cast<char*>(&iNextLocation), sizeof(iNextLocation));
     frame->read(reinterpret_cast<char*>(&iNextHeat), sizeof(iNextHeat));
-    frame->read(reinterpret_cast<char*>(D_00536730), sizeof(D_00536730));
-    frame->read(reinterpret_cast<char*>(D_00536708), sizeof(D_00536708));
+    frame->read(reinterpret_cast<char*>(cGameModeMan::iRanking), sizeof(cGameModeMan::iRanking));
+    frame->read(reinterpret_cast<char*>(cGameModeMan::iCharRank), sizeof(cGameModeMan::iCharRank));
     frame->read(reinterpret_cast<char*>(&uiTimeLimit), sizeof(uiTimeLimit));
     frame->read(reinterpret_cast<char*>(&uiPointTarget), sizeof(uiPointTarget));
     frame->read(reinterpret_cast<char*>(&bIsEventDone), sizeof(bIsEventDone));
@@ -362,11 +359,11 @@ INCLUDE_ASM("main/gamemode", sortScores__12cGameModeMani);
 void cGameModeMan::sortScores(int count)
 {
     for (int i = 0; i < 10; i++) {
-        D_00536730[i] = i;
-        D_00536708[i] = i;
+        cGameModeMan::iRanking[i] = i;
+        cGameModeMan::iCharRank[i] = i;
     }
-    qsort(D_00536708, count, sizeof(int), cmpScores);
-    qsort(D_00536730, count, sizeof(int), cmpRanks);
+    qsort(cGameModeMan::iCharRank, count, sizeof(int), cmpScores);
+    qsort(cGameModeMan::iRanking, count, sizeof(int), cmpRanks);
 }
 #endif
 
@@ -375,11 +372,11 @@ INCLUDE_ASM("main/gamemode", sortTimes__12cGameModeMani);
 void cGameModeMan::sortTimes(int count)
 {
     for (int i = 0; i < 10; i++) {
-        D_00536730[i] = i;
-        D_00536708[i] = i;
+        cGameModeMan::iRanking[i] = i;
+        cGameModeMan::iCharRank[i] = i;
     }
-    qsort(D_00536708, count, sizeof(int), cmpTimes);
-    qsort(D_00536730, count, sizeof(int), cmpRanks);
+    qsort(cGameModeMan::iCharRank, count, sizeof(int), cmpTimes);
+    qsort(cGameModeMan::iRanking, count, sizeof(int), cmpRanks);
 }
 #endif
 
