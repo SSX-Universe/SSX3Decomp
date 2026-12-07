@@ -1,3 +1,62 @@
 #include "common.h"
 
 INCLUDE_ASM("_UnknownLib/func_003C9420", func_003C9420);
+#ifdef SKIP_ASM
+typedef struct {
+    int Unknown00;
+    char Unknown04[8];
+    int Unknown0C;
+    char Unknown10[0x14];
+    int Unknown24;
+    void (*Unknown28)();
+} tUnknown003C9420Params;
+
+typedef struct {
+    int (*Unknown00)();
+    void (*Unknown04)();
+    char Unknown08[0x14];
+    int Unknown1C;
+    int Unknown20;
+    int Unknown24;
+    int Unknown28;
+} tUnknown003C9420;
+
+typedef struct {
+    int Unknown00;
+    int Unknown04;
+    int Unknown08;
+} tUnknown003CE078;
+
+int func_003C9360();
+void func_003C93F8();
+void func_003C9358();
+int func_003CD1A8(int size);
+int func_003CDDB8(int memory);
+tUnknown003CE078 func_003CE078(int handle);
+void func_003CE0B8(int handle, tUnknown003CE078* request, int flags);
+void func_003CE0D8(int handle, int mode);
+void func_003CDDE8(int handle, int source, int size, int count);
+
+void func_003C9420(tUnknown003C9420* self, tUnknown003C9420Params* params)
+{
+    tUnknown003CE078 request;
+    tUnknown003CE078 status;
+    self->Unknown00 = func_003C9360;
+    self->Unknown1C = params->Unknown0C;
+    self->Unknown20 = 0;
+    self->Unknown24 = params->Unknown24;
+    params->Unknown28 = func_003C9358;
+    self->Unknown04 = func_003C93F8;
+    self->Unknown28 = func_003CDDB8(func_003CD1A8(0xD68));
+    status = func_003CE078(self->Unknown28);
+    request = status;
+    request.Unknown08 = 1;
+    func_003CE0B8(self->Unknown28, &request, 0);
+    if (self->Unknown24 < 3) {
+        func_003CE0D8(self->Unknown28, 0);
+    } else {
+        func_003CE0D8(self->Unknown28, 1);
+    }
+    func_003CDDE8(self->Unknown28, params->Unknown00, self->Unknown1C * 4, self->Unknown1C);
+}
+#endif
