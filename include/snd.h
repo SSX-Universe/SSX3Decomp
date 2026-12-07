@@ -137,7 +137,9 @@ void func_003BC930();
 void SNDSYS_vectortoreal(); // hooks the library up to realcore: abort message, system task and exit handler
 int SNDSYS_inited(void);     // nonzero once SNDSYSI_init has run
 void SNDSYS_service();      // runs the server clients
-void SNDSYS_restore();
+int SNDSYS_restore();       // -14 when not inited, else what SNDMEMI_restore returns
+void SNDstopall();
+int func_003B82B8(int mask, int unknown, int value, int a, int b); // SNDSYS_restore calls it with (0, 0, 0, -1, -1)
 void SNDmemlimits(int low, int high); // limits where loads may go; (-1, top) is everything below top
 int func_003B5B68(int* base);          // returns the memory's size and stores its base address
 
@@ -356,10 +358,12 @@ struct SNDGLOBALSTATE {
     /* 0x1C0 */ int Unknown1C0; // the list is called once each time this changes
     /* 0x1C4 */ char Unknown1C4[0x4];
     /* 0x1C8 */ void (*userdataclient[4])(struct SNDUSERDATACBINFO* info); // PSP name; 4 entries in the PSP build
-    /* 0x1D8 */ char Unknown1D8[0xC];
+    /* 0x1D8 */ void (*aemsrestore)(void);       // PSP names; SNDSYS_restore calls whichever of these hooks are set
+    /* 0x1DC */ void (*aemsstreamrestore)(void);
+    /* 0x1E0 */ void (*eventrestore)(void);
     /* 0x1E4 */ int (*bankremove)(int handle); // PSP name; SNDbankadd installs SNDbankremove here
-    /* 0x1E8 */ int (*Unknown1E8)(); // SNDmidiinit installs SNDmidirestore here
-    /* 0x1EC */ int Unknown1EC; // SNDSTRM_destroy clears it with the last stream
+    /* 0x1E8 */ int (*midirestore)();   // PSP name; SNDmidiinit installs SNDmidirestore here
+    /* 0x1EC */ int (*streamrestore)(); // PSP name; SNDSTRM_destroy clears it with the last stream
     /* 0x1F0 */ struct CHANPUB* chan; // PSP name; indexed by key (iSNDpatchkey)
     /* 0x1F4 */ struct BANKLIST* banklist; // indexed by bank handle
     /* 0x1F8 */ char Unknown1F8[0xE8];
@@ -562,6 +566,8 @@ void iSNDserve(void);
 void SNDSYSI_100hzserver(void);
 void SNDSYSI_timerservice(int hz);
 void SNDSYSI_variabletimerservice(void);
+void SNDI_freespkrtable(void);
+int SNDMEMI_restore(void);
 void SNDI_precalcaztospkrvol(void);
 void SNDVOICEI_free(int voice); // SNDPLATFORM_stop calls it for each voice it stops
 

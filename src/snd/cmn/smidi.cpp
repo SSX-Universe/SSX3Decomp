@@ -160,7 +160,7 @@ int SNDmidiinit()
         seq->status = 0;
     }
     SNDSYS_add100hzclient(SNDI_midiserver);
-    D_0050A8E8.Unknown1E8 = SNDmidirestore;
+    D_0050A8E8.midirestore = SNDmidirestore;
     SNDSYS_leavecritical();
     return 0;
 }
@@ -173,7 +173,7 @@ int SNDmidirestore()
     SNDSYS_entercritical();
     SNDmidistopall();
     SNDSYS_remove100hzclient(SNDI_midiserver);
-    D_0050A8E8.Unknown1E8 = 0;
+    D_0050A8E8.midirestore = 0;
     SNDSYS_leavecritical();
     return 0;
 }

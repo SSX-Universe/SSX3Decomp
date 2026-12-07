@@ -170,7 +170,7 @@ int SNDSTRM_destroy(int handle)
     SNDSTRM_purge(handle);
     if (SNDSTRMI_numcreated() == 1) {
         iSNDserverremoveclient(SNDSTRMI_service);
-        D_0050A8E8.Unknown1EC = 0;
+        D_0050A8E8.streamrestore = 0;
     }
     SNDPKTPLAY_destroy(stream->Unknown08);
     char keepStream = stream->Unknown11;
