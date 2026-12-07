@@ -3,6 +3,21 @@
 
 // EA realtimer library (C).
 extern "C" {
+// Start and stop timer 1 (names from the PSP build and FIFA 2005; tmrint is the PSP's static name).
+int TIMER_init(int hz);
+void TIMER_restore(void);
+int tmrint(int cause);
+// hTimerId (a PSP name) is the AddIntcHandler id; timer 1's compare step; the two tick counts tmrint advances;
+// its eight client functions; nonzero while in an interrupt handler; horizontal blanks per second.
+extern int hTimerId;
+extern unsigned short D_00450DE0;
+extern volatile int D_00450DCC[];
+extern volatile int D_00450DD0;
+extern void (*D_00450DA8[])(void);
+extern int D_00450DE4;
+extern int D_00450DA0;
+// Sets D_00450DA0 for a video mode (1, 2 or 3).
+void func_003E6690(int mode);
 void TIMER_waitticks(int ticks);
 // The timer's tick rate (PSP name; TIMER_init sets it).
 extern int TIMERhz;
