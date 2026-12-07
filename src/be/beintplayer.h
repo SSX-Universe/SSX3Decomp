@@ -92,8 +92,8 @@ public:
     void setCamera(int rider, int value);
     // Unnamed: cGMRaceHandler::raceFinish calls the first when the player wins a heat by a wide margin and the
     // second when the player goes out of the event early (both with 1).
-    void func_00147D20(int value);
-    void func_00147E18(int value);
+    void func_00147D20(int race);
+    void func_00147E18(int race);
     int func_00147718(int rider);
     void func_00147758(int rider, int value);
     int func_001477B0(int player);
