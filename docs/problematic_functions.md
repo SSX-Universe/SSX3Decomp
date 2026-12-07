@@ -1684,3 +1684,8 @@ in lib/spch, but only when it reaches MATCH. Functions that already match withou
 - `STREAM_create` (realcore/file/cmn/stream, 99.88%, equivalent, first written 2026-12-07): only the registers of
   the constants -0x40 and 50 are swapped (a3 / a4). Tried: the order of the priority, free list and buffer end
   stores, and other forms of the 0x40 alignment.
+- `SNDI_precalcaztospkrvol__Fv` (snd/cmn/satospkr, 72.86%, equivalent, first written 2026-12-07): 4 bytes longer.
+  Same calls and table writes; the rounding's result register, the order the loop's addresses and `az + 1` are
+  formed and the registers after them differ. Tried: forms of the inlined `SNDI_ftoiround`, a channel-count local,
+  `continue` for the one-channel case, the position of the `angle` assignment, a reassigned `turn` local (needed
+  for retail's `subu`).
