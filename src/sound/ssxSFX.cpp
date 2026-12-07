@@ -1,4 +1,6 @@
 #include "common.h"
+#include <stdio.h>
+#include <string.h>
 #include "sound/icepick/worldsound.h"
 #include "sound/icepick/worldtriggermanager.h"
 #include "object/instancenode.h"
@@ -71,7 +73,16 @@ int cSSXAudio::GetGruntVol(cRider* rider)
 }
 #endif
 
-INCLUDE_ASM("sound/ssxSFX", func_00290CC0);
+INCLUDE_ASM("sound/ssxSFX", SFX_Play2D__9cSSXAudioii);
+#ifdef SKIP_ASM
+// Plays a sound of the bank with no position, on volume control 5.
+int cSSXAudio::SFX_Play2D(int bank, int patch)
+{
+    static_cast<cBankSys*>(this)->SFX_Begin(bank, patch);
+    GetStreamSys()->OPTS_VolControl(GetCurrAppliedVolumePtr(static_cast<eVolumeControl>(5), 0));
+    return func_002906B8();
+}
+#endif
 
 INCLUDE_ASM("sound/ssxSFX", SetCurTrickPower__9cSSXAudioP6cRiderf);
 #ifdef SKIP_ASM
@@ -86,17 +97,58 @@ void cSSXAudio::SetCurTrickPower(cRider* rider, float power)
 }
 #endif
 
-INCLUDE_ASM("sound/ssxSFX", func_00290FD0);
+INCLUDE_ASM("sound/ssxSFX", func_00290FD0__9cSSXAudioi);
+#ifdef SKIP_ASM
+// 3 normally; in the air with at most 3 seconds left, 0 to 2 by how much trick power the view's rider has.
+int cSSXAudio::func_00290FD0(int view)
+{
+    int result = 3;
+    cRider* rider = GetFocusRider(view);
 
-INCLUDE_ASM("sound/ssxSFX", func_002910E0);
+    if (rider->getMotionState() != 1) {
+        return 3;
+    }
+    float power = mCurTrickPower[view];
+    float timeLeft = rider->AirPredictor->isSimDone() ? rider->AirPredictor->getAirTimeLeft() : 4.0f;
+    if (timeLeft <= 3.0f && power > 0.0f) {
+        if (power < 0.25f) {
+            result = 0;
+        } else if (power < 0.5f) {
+            result = 1;
+        } else {
+            result = 2;
+        }
+    }
+    return result;
+}
+#endif
+
+INCLUDE_ASM("sound/ssxSFX", BeginWind__9cSSXAudio);
+#ifdef SKIP_ASM
+// HandleWind as a play callback (a pointer to member kept in .sdata).
+extern tSndPlayCallback D_004A3680[];
+
+// Starts the wind loop once; its volume is mWindVolume.
+void cSSXAudio::BeginWind()
+{
+    if (!mWindPlaying) {
+        static_cast<cBankSys*>(this)->SFX_Begin(0, 32);
+        GetStreamSys()->OPTS_VolControl(&mWindVolume);
+        GetStreamSys()->OPTS_CloseOnEnd(false);
+        GetStreamSys()->OPTS_Callback(D_004A3680[0]);
+        func_002906B8();
+        mWindPlaying = true;
+    }
+}
+#endif
 
 INCLUDE_ASM("sound/ssxSFX", EndWind__9cSSXAudio);
 #ifdef SKIP_ASM
 void cSSXAudio::EndWind()
 {
     GetStreamSys()->BANKMONITOR_DestroyAll(reinterpret_cast<tSndPlayCallback>(&cSSXAudio::HandleWind));
-    Unknown5830 = 0;
-    Unknown5834 = 0;
+    mWindVolume = 0.0f;
+    mWindPlaying = false;
 }
 #endif
 
@@ -108,6 +160,21 @@ void cSSXAudio::HandleWind(cBankMonitorInstance* instance, float value)
 #endif
 
 INCLUDE_ASM("sound/ssxSFX", func_00291438__9cSSXAudiof);
+#ifdef SKIP_ASM
+// Plays patch 16 of bank 8 again, stopping the last one first if its record is still there.
+void cSSXAudio::func_00291438(float value)
+{
+    SNDSYS_entercritical();
+    bool over = SNDover(Unknown5FCC) != 0;
+    SNDSYS_leavecritical();
+    if (!over) {
+        GetStreamSys()->BANKMONITOR_StopHandle(Unknown5FCC, 0.0f, MONITOR_BANK);
+    }
+    static_cast<cBankSys*>(this)->SFX_Begin(8, 16);
+    GetStreamSys()->OPTS_VolControl(GetCurrAppliedVolumePtr(static_cast<eVolumeControl>(5), 0));
+    Unknown5FCC = func_002906B8();
+}
+#endif
 
 INCLUDE_ASM("sound/ssxSFX", Surface__9cSSXAudioP6cRider);
 
@@ -276,7 +343,7 @@ void cSSXAudio::BeginAllRiderSound()
     for (int i = 0; i < cAudioInterface::getAI()->getNumRiders(); i++) {
         BeginRiderSound(cAudioInterface::getAI()->getRider(i));
     }
-    Unknown5830 = 0;
+    mWindVolume = 0.0f;
 }
 #endif
 
@@ -1151,9 +1218,56 @@ void cSSXAudio::PlayHistoryAdd(int instance, int handle, int time, int unknown, 
 }
 #endif
 
-INCLUDE_ASM("sound/ssxSFX", func_00295950__9cSSXAudioiii);
+INCLUDE_ASM("sound/ssxSFX", PlayHistoryUpdateTime__9cSSXAudioiii);
+#ifdef SKIP_ASM
+// Gives the history entries of this instance and mesh a new time.
+void cSSXAudio::PlayHistoryUpdateTime(int instance, int time, int mesh)
+{
+    int count = mPlayHistory.Used(); // as retail: not divided by the 5 words of an entry
+    for (int i = 0; i < count; i++) {
+        int entryInstance = mPlayHistory.Pop();
+        int handle = mPlayHistory.Pop();
+        int entryTime = mPlayHistory.Pop();
+        int stop = mPlayHistory.Pop();
+        int entryMesh = mPlayHistory.Pop();
+        if (instance == entryInstance && mesh == entryMesh) {
+            entryTime = time;
+        }
+        mPlayHistory.Push(entryInstance);
+        mPlayHistory.Push(handle);
+        mPlayHistory.Push(entryTime);
+        mPlayHistory.Push(stop);
+        mPlayHistory.Push(entryMesh);
+    }
+}
+#endif
 
-INCLUDE_ASM("sound/ssxSFX", func_00295CC8);
+INCLUDE_ASM("sound/ssxSFX", PlayHistoryTimeout__9cSSXAudioi);
+#ifdef SKIP_ASM
+// Drops the history entries of this instance, stopping the sounds that ask for it.
+void cSSXAudio::PlayHistoryTimeout(int instance)
+{
+    int count = mPlayHistory.Used(); // as retail: not divided by the 5 words of an entry
+    for (int i = 0; i < count; i++) {
+        int entryInstance = mPlayHistory.Pop();
+        int handle = mPlayHistory.Pop();
+        int entryTime = mPlayHistory.Pop();
+        int stop = mPlayHistory.Pop();
+        int entryMesh = mPlayHistory.Pop();
+        if (instance == entryInstance) {
+            if (stop) {
+                GetStreamSys()->BANKMONITOR_StopHandle(handle, 0.0f, MONITOR_BANK);
+            }
+            continue;
+        }
+        mPlayHistory.Push(entryInstance);
+        mPlayHistory.Push(handle);
+        mPlayHistory.Push(entryTime);
+        mPlayHistory.Push(stop);
+        mPlayHistory.Push(entryMesh);
+    }
+}
+#endif
 
 INCLUDE_ASM("sound/ssxSFX", CollisionSound__9cSSXAudioPC6cRiderP15tInstanceRecordi);
 #ifdef SKIP_ASM
@@ -1943,6 +2057,46 @@ void cSSXAudio::LandedMonsterCombo(cRider* rider)
 #endif
 
 INCLUDE_ASM("sound/ssxSFX", func_0029B818__9cSSXAudioPcRi);
+#ifdef SKIP_ASM
+extern const char D_004A36C8[]; // ".bnk"
+extern const char D_004A3590[]; // "data/"
+extern const char D_004A35A8[]; // ""
+extern const char D_00482DC8[]; // "%s%s%s%s"
+
+// 93.22%: same code; the sprintf arguments are set up in a different order (docs/problematic_functions.md).
+// Loads the named bank from the world bank folder into bank 3; returns 1 once it is loaded, else -1.
+int cSSXAudio::func_0029B818(char* name, int& bank)
+{
+    bank = 3;
+    if (strcmp(name, Unknown5838)) {
+        switch (GetStreamSys()->mBank[bank].mBankStatus) {
+        case 0:
+        case 1:
+            Unknown5838[0] = D_004A35A8[0];
+            GetStreamSys()->BANK_UnLoad(bank);
+            break;
+        case 2:
+            return -1;
+        }
+    }
+    switch (GetStreamSys()->mBank[bank].mBankStatus) {
+    case 1:
+        return 1;
+    case 0: {
+        char path[200];
+        strcpy(Unknown5838, name);
+        sprintf(path, D_00482DC8, D_004A3590, Unknown587C, name, D_004A36C8);
+        GetStreamSys()->BANK_AsyncLoad(bank, path, 0x100);
+        break;
+    }
+    case 2:
+        break;
+    default:
+        return -1;
+    }
+    return -1;
+}
+#endif
 
 INCLUDE_ASM("sound/ssxSFX", SwapBankStopped__9cSSXAudioPc);
 #ifdef SKIP_ASM
@@ -2080,7 +2234,7 @@ void cSSXAudio::CountdownGateDrop()
             GetMusicSys()->unknownSlot4(37);
         }
     }
-    func_00295950(0, GetStreamSys()->mCounter + 50, 0);
+    PlayHistoryUpdateTime(0, GetStreamSys()->mCounter + 50, 0);
     Unknown5824 = SSXApp->GameModeMan->iHeatNum;
 }
 #endif

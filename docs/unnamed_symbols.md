@@ -837,7 +837,6 @@ Still placeholders, with no PSP method that fits (July 17: no cFERider sections)
 
 ## sound/ssxSFX: board loop starters (2026-12-07, manager)
 - `D_004A3688`, `D_004A3690`, `D_004A3698`, `D_004A36A0` (.sdata, 8 bytes each): pointers to member used as play callbacks by BeginChatter, BeginGlide (local human, then computer rider) and BeginCarve. Probably HandleChatter, HandleGlide, the computer riders' glide handler and HandleCarve; the values haven't been read back to confirm.
-- `cSSXAudio::func_00295950(int, int time, int)`: CountdownGateDrop calls it with (0, counter + 50, 0); it sits between PlayHistoryAdd and CollisionSound.
 
 ## mem: realcore memory library leftovers (2026-12-07, manager)
 - `func_002516F0` (after mem/memblock): clears the class table D_004D2438.
@@ -906,3 +905,11 @@ No symbol table has names for these (config/symbol_addrs.txt, the PSP map and Ju
 - `func_00252A10`, `func_00252F80` (mem/memalloc): the library's block allocator under MEM_allocaligna's flags (0x100
   from the top, 0x200 largest block, 0x400 the class's other alignment), and its wrapper passing true as the last
   argument. `D_004A2E7C` is the out-of-memory handler it calls (return 1 to retry). Checked PSP and July 17: no names.
+
+## sound/ssxSFX: leftovers (2026-12-07, w3; PSP map, psp_class --methods and July 17 checked, no names)
+- `cSSXAudio::func_00290FD0(int view)`: second slot of `_vt$9cSSXAudio` (July 17 has the same two-slot table,
+  unnamed). 3 normally; in the air with at most 3 seconds left, 0 to 2 by the view's trick power.
+- `cSSXAudio::func_00291438(float)`: a per-frame step of Update; replays patch 16 of bank 8 on volume control 5,
+  keeping the handle in `Unknown5FCC`.
+- `cSSXAudio::func_002906B8`: lead, not applied. The PSP's SFX_Play2D calls `cBankSys::SFX_End()` where the
+  PS2's calls this.

@@ -1557,6 +1557,10 @@ of the two tests: all give either `sltu`/`sltiu` (93.3%) or one shared 1 with `m
   loads the 80 of `OPTS_MapToMaxVol(80)` into v1 just before the store (which sits in the delay slot of the
   play call); ours loads it into a3 right after GetClosestCamera returns, and a1/a2 swap around it. Tried: the
   member written directly instead of through the inline, and the 80 in a local.
+- `func_0029B818__9cSSXAudioPcRi` (sound/ssxSFX, 93.22%, equivalent, first written 2026-12-07): same instructions;
+  retail sets up the `sprintf` call as ext (t1) low half first, then format and "data/", with the folder (a3) in
+  the delay slot; ours loads format and "data/" first and puts the ext low half in the delay slot. Tried: string
+  literals, locals for the folder, "data/" or the ext (92.85-93.22%), and non-const externs.
 
 ## mem/memclass: MEMCLASS_remove (92.86%)
 
