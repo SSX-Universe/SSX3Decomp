@@ -116,9 +116,9 @@ INCLUDE_ASM("snd/cmn/sserver", DefaultMutexLockFn__3Sndv);
 #ifdef SKIP_ASM
 // The default lock and unlock hooks of SNDSYS_entercritical and SNDSYS_leavecritical.
 namespace Snd {
-int DefaultMutexLockFn()
+void DefaultMutexLockFn()
 {
-    return SNDI_mutexlock();
+    SNDI_mutexlock();
 }
 }
 #endif
