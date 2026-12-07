@@ -910,3 +910,6 @@ No symbol table has names for these (config/symbol_addrs.txt, the PSP map and Ju
 - object/fencenode: `D_0044AFD0`, float[8] sin(i·π/7), the half sine wave cFenceNode::updateGrid bends the fence grid by.
 - _Unknown/func_00329CE0: `func_00329CE0__C16cRiderSphereTreeR9tBoundBox`, the box around every collision sphere ignoring the mask; nothing in retail calls it and the PSP build has no counterpart.
 - render/plants: `D_00504D80`, t4Matrix[8], the plant sway matrices cPlants::getDeformationMatrix picks from (PSP keeps them at 0x228830, unnamed in the map).
+- dirtysock/rpc-e: `D_0051F0C0`, RpcStateT, the rpc layer's state (command table, call queue, thread, alarms, vblank cycle count).
+- dirtysock/rpc-e: `D_004A4BB0` (gp+0x1AC0), set once RpcStartEE has run; RpcAliveEE returns it.
+- dirtysock/rpc-e: `D_004A5B04` (gp+0x2A14), volatile, set while _RpcThread sleeps.

@@ -1756,3 +1756,5 @@ in lib/spch, but only when it reaches MATCH. Functions that already match withou
 | dirtysock/lobbyutf8 | `_Utf8Translate` | 97.1% | equivalent | Same range search and replacement; one branch is laid out differently around the 0xFF test. |
 | dirtysock/lobbyutf8 | `Utf8Replace` | 52.9% | equivalent | Same copy of 7-bit characters and replacement of multi-byte ones; retail's loop keeps a separate end pointer and orders the length test differently. |
 | dirtysock/lobbyutf8 | `Utf8EncodeFrom8Bit` | 97.4% | equivalent | Same table lookup and encode; only register choice for the table pointer differs. |
+| dirtysock/rpc-e | `RpcCall` | 99.5% | equivalent | Same forwarding to _RpcCall (the third argument is also passed last). Retail's frame is 0x60 bytes where ours is 0x30, so only the stack offsets differ; the extra 0x30 may be an unused local or a wider _RpcCall prototype. |
+| dirtysock/rpc-e | `RpcBind` | 91.6% | equivalent | Same tests, stores and table search. Retail keeps pCall in a3 and adds the table base after the scaled index; ours keeps it in t0. Tried: `&pTable[i]`, `pTable + i`, a local index. |

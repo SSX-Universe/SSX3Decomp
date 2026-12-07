@@ -11,12 +11,12 @@ Snapshot as of 2026-12-08.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 11,238 | 74.39% |
-| Partial | 377 | 2.50% |
-| Not started | 3,491 | 23.11% |
+| Matching | 11,251 | 74.48% |
+| Partial | 379 | 2.51% |
+| Not started | 3,476 | 23.01% |
 | **Total** | **15,106** | |
 
-Code matched: 2,079,880 of 3,333,344 bytes (62.40%).
+Code matched: 2,081,080 of 3,333,344 bytes (62.43%).
 
 ## Per-file summary
 
@@ -301,6 +301,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ai/player` | 8 | 0 | 2 | 10 |
 | `be/beintcharacter` | 8 | 0 | 0 | 8 |
 | `crypt/cryptxor` | 8 | 0 | 0 | 8 |
+| `dirtysock/rpc-e` | 6 | 2 | 7 | 15 |
 | `fe/festatecharselect` | 8 | 0 | 0 | 8 |
 | `fe/festateriderbio` | 8 | 0 | 0 | 8 |
 | `input/padcache` | 8 | 0 | 0 | 8 |
@@ -451,7 +452,10 @@ Only files with at least one Matching or Partial function are listed here; files
 | `be/bestatepost` | 2 | 0 | 0 | 2 |
 | `be/bestatepre` | 2 | 0 | 0 | 2 |
 | `be/bestaterace` | 2 | 0 | 0 | 2 |
+| `dirtysock/cryptmd5` | 2 | 0 | 2 | 4 |
 | `dirtysock/dirtylibps2` | 2 | 0 | 0 | 2 |
+| `dirtysock/protoname-e` | 2 | 0 | 3 | 5 |
+| `dirtysock/protoping-e` | 2 | 0 | 3 | 5 |
 | `fe/fe` | 2 | 0 | 0 | 2 |
 | `fe/fesound` | 2 | 0 | 0 | 2 |
 | `fe/festatedebug` | 2 | 0 | 0 | 2 |
@@ -2384,6 +2388,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `animation/dcmpmain` | 1 | 0 | 1 | 2 |
 | `apt/aptfe` | 1 | 0 | 0 | 1 |
 | `bx/meminfoman` | 1 | 0 | 0 | 1 |
+| `dirtysock/cryptssc2` | 1 | 0 | 3 | 4 |
 | `fe/ovstatetrophy` | 1 | 0 | 0 | 1 |
 | `input/inputpad` | 1 | 0 | 0 | 1 |
 | `intersect/runpacki` | 1 | 0 | 0 | 1 |
@@ -29061,11 +29066,20 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `dirtysock/cryptmd5`
 
-0 matching, 0 partial, 4 not started (4 total)
+2 matching, 0 partial, 2 not started (4 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `CryptMD5Init` | Matching | 100.00% | 56 |
+| `CryptMD5Update` | Matching | 100.00% | 208 |
 
 ### `dirtysock/cryptssc2`
 
-0 matching, 0 partial, 4 not started (4 total)
+1 matching, 0 partial, 3 not started (4 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `CryptSSC2Apply` | Matching | 100.00% | 160 |
 
 ### `dirtysock/dirtydnas`
 
@@ -29256,15 +29270,36 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `dirtysock/protoname-e`
 
-0 matching, 0 partial, 5 not started (5 total)
+2 matching, 0 partial, 3 not started (5 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `ProtoNameSync` | Matching | 100.00% | 96 |
+| `ProtoNameAsync` | Matching | 87.50% | 32 |
 
 ### `dirtysock/protoping-e`
 
-0 matching, 0 partial, 5 not started (5 total)
+2 matching, 0 partial, 3 not started (5 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `ProtoPingDestroy` | Matching | 100.00% | 112 |
+| `ProtoPingResponseCB` | Matching | 100.00% | 24 |
 
 ### `dirtysock/rpc-e`
 
-0 matching, 0 partial, 15 not started (15 total)
+6 matching, 2 partial, 7 not started (15 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `_RpcAlarm` | Matching | 100.00% | 176 |
+| `RpcSync` | Matching | 100.00% | 128 |
+| `RpcStopEE` | Matching | 99.97% | 120 |
+| `_RpcThread` | Matching | 99.83% | 48 |
+| `RpcCall` | Partial | 99.50% | 48 |
+| `RpcAliveEE` | Matching | 99.50% | 8 |
+| `RpcBind` | Partial | 91.60% | 208 |
+| `RpcBuffer` | Matching | 87.50% | 32 |
 
 ### `dirtysock/tags`
 
