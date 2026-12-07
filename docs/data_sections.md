@@ -151,6 +151,16 @@ What blocks the larger pieces (they need the types worked out, not tooling):
 - Pointer tables to strings (fe/festaterewards, fe/ovstatepause, fe/festateruleselect, main/loadscreens...):
   their strings are `INCLUDE_RODATA` constants; they move when the unit's functions do.
 
+## The front end was built as unity translation units
+
+Retail has exactly two copies of the `" "` that fe/ovstates.h's inline cOVState constructor copies (D_004A1390,
+used by about 9 front-end units, and D_004A2088, used by about 44 overlay-side functions), and no unit that
+includes ovstates.h has its own. Together with literals such as `"%d"` and `""` shared across fe units, this says
+the fe files were compiled as at least two unity translation units, each emitting a header's literals once. Our
+per-file build emits them once per includer, so the constructor is guarded with `SKIP_ASM` in the header
+(ruling of 2026-12-07). The final cleanup has to rebuild those unity groups (or an equivalent) when the guards come
+off.
+
 ## Plans
 
 `python3 scripts/split_data.py rodata --all` (or `lit4`, `data`, `sdata`) prints what it would still split.
