@@ -65,6 +65,8 @@ public:
     // Unnamed: func_0037DF88 for the bounding box of the patch.
     unsigned int func_0038CA08(tPatchRecord* patch);
     tUnknownVifCacheEntry* GetVifCache(int entry, int buffer);
+    // Unnamed: queues the snow sparkles of a patch, as many as its size and the sparkle settings ask for.
+    void func_0038D690(const tPatchRecord* patch, const tUnknownPatchEntry* entry, unsigned long*& packet);
     // Unnamed: writes a cache entry's VIF packet (DrawPatches).
     void func_0038C788(int level, int index);
     // Unnamed: queues a pass that uploads the cache entry's normals and Unknown360, then calls the cached VIF
@@ -87,7 +89,12 @@ public:
     /* 0x0354 */ int mLmapStart;
     /* 0x0358 */ tUnknownBezierElement Unknown358[2];
     /* 0x0360 */ t4Matrix Unknown360; // loaded into VU1 for the normal pass (func_0038D168)
-    /* 0x03A0 */ char Unknown3A0[0xA0];
+    /* 0x03A0 */ char Unknown3A0[0x40];
+    // VU1 parameters that func_0038D690 copies into the sparkle packet.
+    /* 0x03E0 */ t4Matrix Unknown3E0;
+    /* 0x0420 */ t4Vector Unknown420;
+    /* 0x0430 */ char Unknown430[0xC];
+    /* 0x043C */ int Unknown43C; // the sparkle count, sent with Unknown420's quadword pair
     // Three buffers that Purge frees; their element types aren't known.
     /* 0x0440 */ tUnknownVifCacheEntry* Unknown440; // 900 entries
     /* 0x0444 */ tUnknownVifCacheEntry* Unknown444; // 220 entries

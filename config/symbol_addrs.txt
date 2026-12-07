@@ -9837,6 +9837,7 @@ func_0038D448__13cPS2BezierManiP21tUnknownVifCacheEntryPC18tUnknownPatchEntryiRP
 func_0038D638__13cPS2BezierMan = 0x0038D638; //type:func
 func_0038D660__Fv = 0x0038D660; //type:func
 func_0038D668__FPf = 0x0038D668; //type:func
+func_0038D690__13cPS2BezierManPC12tPatchRecordPC18tUnknownPatchEntryRPUl = 0x0038D690; //type:func
 construct__9cLightMan = 0x0038DBD0; //type:func
 func_0038DC20__Fv = 0x0038DC20; //type:func
 func_0038DC48__Fv = 0x0038DC48; //type:func
