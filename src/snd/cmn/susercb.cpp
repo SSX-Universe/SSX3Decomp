@@ -14,3 +14,19 @@ void SNDSYS_adduserdataclient(void (*callback)(struct SNDUSERDATACBINFO* info))
 #endif
 
 INCLUDE_ASM("snd/cmn/susercb", SNDSYS_removeuserdataclient);
+#ifdef SKIP_ASM
+void SNDSYS_removeuserdataclient(void (*callback)(struct SNDUSERDATACBINFO* info))
+{
+    SNDSYS_entercritical();
+    for (int i = 0; i < D_0050A8E8.numuserdataclients; i++) {
+        if (D_0050A8E8.userdataclient[i] == callback) {
+            D_0050A8E8.numuserdataclients--;
+            for (; i < D_0050A8E8.numuserdataclients; i++) {
+                D_0050A8E8.userdataclient[i] = D_0050A8E8.userdataclient[i + 1];
+            }
+            break;
+        }
+    }
+    SNDSYS_leavecritical();
+}
+#endif
