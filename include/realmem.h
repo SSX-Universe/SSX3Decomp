@@ -91,6 +91,13 @@ void* RpcAlloc(int size);
 void NetFree(void* ptr);
 // The memory flags (class ID) MEM_print prints and allocations use (0x004A2E78).
 extern int D_004A2E78;
+// Called when an allocation finds no block; returning 1 retries it (0x004A2E7C).
+extern int (*D_004A2E7C)(const char* name, int size, int flags);
+// Takes a block from the memory class in flags (0: D_004A2E78) whose data plus offset is a multiple of align;
+// null when there is none. The name and the last argument are unused on the PS2.
+void* func_00252A10(const char* name, int size, int align, int offset, int flags, bool unknown);
+// func_00252A10 with true for the last argument.
+void* func_00252F80(const char* name, int size, int align, int offset, int flags);
 void MEM_print(void);
 // Removes a memory class: destroys its mutex, clears it and frees its class ID. Returns 1, or 0 if there is none.
 int MEMCLASS_remove(int classID);
@@ -102,6 +109,10 @@ int MEM_totalunused(int classID);
 int MEM_validate(void);
 // The size of an allocated block's data.
 int MEM_size(void* ptr);
+// Resizes an allocated block in place to size bytes (-1: as large as it can get) and returns its data.
+void* func_00252718(void* data, int size);
+// The info size of the class in the low bits of a block type (the first argument is unused).
+int func_00252960(const char* unknown, int type);
 }
 
 // The common allocator behind MEM_alloc and MEM_allocalign (C++ linkage). MEM_alloc passes true

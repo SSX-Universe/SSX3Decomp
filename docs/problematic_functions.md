@@ -1700,3 +1700,8 @@ in lib/spch, but only when it reaches MATCH. Functions that already match withou
 - `SNDI_midiparsenoteon__FiP11SNDMIDICHANii` (snd/cmn/smidi, 92.57%, equivalent, first written 2026-12-07): one
   `addiu` of the partial table address is scheduled later, and the option stores use other registers and load order.
   Tried: option store order, operand order, an `unsigned short` azimuth local and casts, loop forms.
+- `func_00252A10` (mem/memalloc, 85.72%, equivalent, first written 2026-12-07): same logic, calls and size.
+  Retail spills size, align and offset to a 0xD0 frame where ours keeps them in registers (0xB0), and its
+  largest-block search reloads the found block's size instead of reusing the compared value. The searches and the
+  free-list insert are inline bodies of FREE_find, FREE_findlargest, FREE_remove and FREE_add. Tried: local inline
+  helpers (same code), search loop forms, a `fromTop` local, a `freehead` local, retry loop and flag default forms.

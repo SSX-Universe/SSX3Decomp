@@ -14,6 +14,189 @@ void* MEM_allocaligna(const char* name, int size, int align, int offset, int fla
 #endif
 
 INCLUDE_ASM("mem/memalloc", func_00252A10);
+#ifdef SKIP_ASM
+// Finds a free block (first fit, or with flag 0x200 the largest; flag 0x100 works from the top), places an
+// aligned block in it and frees what is left over.
+void* func_00252A10(const char* name, int size, int align, int offset, int flags, bool unknown)
+{
+    int type = flags ? flags : D_004A2E78;
+    MEMCLASS* mem = D_004D2438[type & 0x3F];
+    char* result = 0;
+    int retry;
+    int fromTop;
+
+    if (size < 0) {
+        return 0;
+    }
+    do {
+        retry = 0;
+        fromTop = type & 0x100;
+        if (mem->hasmutex) {
+            MUTEX_lock(&mem->mutex);
+        }
+        int alignmask = mem->defaultalign - 1;
+        int blockmask;
+        if (align == 0) {
+            blockmask = alignmask;
+            if (type & 0x400) {
+                blockmask = mem->align - 1;
+            }
+        } else {
+            blockmask = align - 1;
+        }
+        int info = func_00252960(0, type);
+        int header = blockmask + sizeof(MEMBLOCK);
+        int length = size + info;
+        if (length < 8) {
+            length = 8;
+        }
+        int need = length + header;
+        FREEBLOCK* head = &mem->freehead;
+        FREEBLOCK* block;
+        if (type & 0x200) {
+            int largest = need - 1;
+            if (largest < 0) {
+                largest = 0;
+            }
+            FREEBLOCK* found = 0;
+            if (!fromTop) {
+                FREEBLOCK* walk = mem->freehead.nextfree;
+                for (;;) {
+                    if (largest < walk->size - 16) {
+                        if (walk->signature == 0x4253) {
+                            break;
+                        }
+                        found = walk;
+                        largest = found->size - 16;
+                    }
+                    walk = walk->nextfree;
+                }
+            } else {
+                FREEBLOCK* walk = mem->freehead.prevfree;
+                for (;;) {
+                    if (largest < walk->size - 16) {
+                        if (walk->signature == 0x4253) {
+                            break;
+                        }
+                        found = walk;
+                        largest = found->size - 16;
+                    }
+                    walk = walk->prevfree;
+                }
+            }
+            block = found;
+        } else {
+            FREEBLOCK* walk = head;
+            if (!fromTop) {
+                do {
+                    walk = walk->nextfree;
+                } while (walk->size < need);
+            } else {
+                do {
+                    walk = walk->prevfree;
+                } while (walk->size < need);
+            }
+            block = walk->signature != 0x4253 ? walk : 0;
+        }
+        if (block) {
+            FREEBLOCK* prevfree = block->prevfree;
+            FREEBLOCK* nextfree = block->nextfree;
+            MEMBLOCK* rest = 0;
+            int blocksize = block->size;
+            prevfree->nextfree = nextfree;
+            nextfree->prevfree = prevfree;
+            block->signature = 0x424F;
+            block->type &= ~0x4000;
+            MEMBLOCK* next = block->next;
+            MEMBLOCK* prev = block->prev;
+            if (fromTop) {
+                rest = reinterpret_cast<MEMBLOCK*>(block);
+                result = reinterpret_cast<char*>(
+                    ((reinterpret_cast<int>(block) + blocksize - length + offset) & ~blockmask) - offset);
+            } else {
+                result = reinterpret_cast<char*>(
+                    ((reinterpret_cast<int>(block) + header + offset) & ~blockmask) - offset);
+            }
+            MEMBLOCK* used = reinterpret_cast<MEMBLOCK*>(result) - 1;
+            used->next = next;
+            used->prev = prev;
+            if (blocksize - need > alignmask + 0x30) {
+                if (fromTop) {
+                    rest->next->prev = used;
+                    used->prev = rest;
+                    used->next = rest->next;
+                    MEM_initblock(rest, 0, 0, 0, 0, rest->prev, used);
+                    FREEBLOCK* free = reinterpret_cast<FREEBLOCK*>(rest);
+                    FREEBLOCK* after = &mem->freehead;
+                    FREEBLOCK* before = after;
+                    int restsize = reinterpret_cast<char*>(rest->next) - reinterpret_cast<char*>(rest);
+                    char* first = reinterpret_cast<char*>(mem->freehead.nextfree);
+                    char* last = reinterpret_cast<char*>(mem->freehead.prevfree);
+                    if (first + (last - first) / 2 < reinterpret_cast<char*>(rest)) {
+                        do {
+                            before = before->prevfree;
+                        } while (free < before);
+                        after = before->nextfree;
+                    } else {
+                        do {
+                            after = after->nextfree;
+                        } while (after < free);
+                        before = after->prevfree;
+                    }
+                    free->size = restsize;
+                    free->nextfree = after;
+                    free->prevfree = before;
+                    before->nextfree = free;
+                    after->prevfree = free;
+                    free->signature = 0x4246;
+                    free->type |= 0x4000;
+                } else {
+                    rest = reinterpret_cast<MEMBLOCK*>(
+                        (reinterpret_cast<int>(result) + length + alignmask) & ~alignmask);
+                    used->next->prev = rest;
+                    used->prev->next = used;
+                    MEM_initblock(rest, 0, 0, 0, 0, used, used->next);
+                    FREEBLOCK* free = reinterpret_cast<FREEBLOCK*>(rest);
+                    FREEBLOCK* after = &mem->freehead;
+                    FREEBLOCK* before = after;
+                    int restsize = reinterpret_cast<char*>(rest->next) - reinterpret_cast<char*>(rest);
+                    char* first = reinterpret_cast<char*>(mem->freehead.nextfree);
+                    char* last = reinterpret_cast<char*>(mem->freehead.prevfree);
+                    if (first + (last - first) / 2 < reinterpret_cast<char*>(rest)) {
+                        do {
+                            before = before->prevfree;
+                        } while (free < before);
+                        after = before->nextfree;
+                    } else {
+                        do {
+                            after = after->nextfree;
+                        } while (after < free);
+                        before = after->prevfree;
+                    }
+                    free->size = restsize;
+                    free->nextfree = after;
+                    free->prevfree = before;
+                    before->nextfree = free;
+                    after->prevfree = free;
+                    free->signature = 0x4246;
+                    free->type |= 0x4000;
+                    used->next = rest;
+                }
+            } else {
+                used->next->prev = used;
+                used->prev->next = used;
+            }
+            MEM_initblock(used, 0, size, mem->infosize, type, used->prev, used->next);
+        } else if (D_004A2E7C) {
+            retry = D_004A2E7C(0, size, type);
+        }
+        if (mem->hasmutex) {
+            MUTEX_unlock(&mem->mutex);
+        }
+    } while (retry == 1);
+    return result;
+}
+#endif
 
 INCLUDE_ASM("mem/memalloc", MEM_allocalign);
 #ifdef SKIP_ASM
@@ -24,6 +207,12 @@ void* MEM_allocalign(const char* name, int size, int align, int offset, int flag
 #endif
 
 INCLUDE_ASM("mem/memalloc", func_00252F80);
+#ifdef SKIP_ASM
+void* func_00252F80(const char* name, int size, int align, int offset, int flags)
+{
+    return func_00252A10(name, size, align, offset, flags, true);
+}
+#endif
 
 INCLUDE_ASM("mem/memalloc", MEM_alloc);
 #ifdef SKIP_ASM
