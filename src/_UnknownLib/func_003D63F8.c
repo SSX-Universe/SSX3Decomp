@@ -1,3 +1,27 @@
 #include "common.h"
 
 INCLUDE_ASM("_UnknownLib/func_003D63F8", func_003D63F8);
+#ifdef SKIP_ASM
+typedef struct {
+    char Unknown00[0x10];
+    int Unknown10;
+    char Unknown14;
+    char Unknown15;
+    char Unknown16;
+    char Unknown17[0x3D];
+    int Unknown54;
+} tUnknown003D63F8;
+
+extern int D_0044F438[];
+int func_002AF4B0(int id);
+
+void func_003D63F8(tUnknown003D63F8* object, int value1, int value2)
+{
+    int result;
+    object->Unknown10 = D_0044F438[0];
+    object->Unknown15 = value2;
+    result = func_002AF4B0(object->Unknown54);
+    object->Unknown16 = value1;
+    object->Unknown14 = result;
+}
+#endif
