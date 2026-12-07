@@ -532,7 +532,7 @@ void cGame::purge()
     gSSXAudio->InGameDeInit();
     gSSXAudio->InGamePurge();
     ScriptEngine->Purge();
-    func_0036A290();
+    cGarbageMan::Purge();
     cPauseState::clear();
     cAppMan::getAppMan()->mLock30Fps = false;
 }

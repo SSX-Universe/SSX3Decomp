@@ -5,6 +5,7 @@
 #include <string.h>
 #include "vector.h"
 #include "argb.h"
+#include "render/garbageman.h"
 
 // Which player view or camera a render setting applies to.
 enum eRenderStateQueryId {
@@ -531,8 +532,5 @@ extern cGraphicsMan* D_004A5B80;
 // Unnamed (see docs/unnamed_symbols.md): follows UploadTextures; cGame::purge calls it where the PSP calls
 // cGraphicsMan::PurgeTextures.
 void func_0036A020(cGraphicsMan* graphics);
-// Unnamed: cGame::purge calls it where the PSP calls cGarbageMan::Purge (no such class on the PS2 yet).
-void func_0036A290();
-void func_0036A1E8(); // unnamed; func_0036A290 calls it four times
 
 #endif /* RENDER_GRAPHICSMAN_H */

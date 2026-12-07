@@ -12,6 +12,7 @@
 #include "argb.h"
 #include "wscript/wscriptman.h"
 #include "object/instancenode.h"
+#include "render/garbageman.h"
 
 struct tInstanceRecord;
 struct tMaterialBlockRecord;
@@ -26,9 +27,8 @@ public:
 
 // A grid of vertices drawn by the graphics manager (PSP size 0x8). Vtable pointer at 0x4; the virtual order is
 // the PSP build's.
-class cGridMesh {
+class cGridMesh : public cGarbageMan {
 public:
-    /* 0x0 */ char Unknown0[0x4];
     virtual ~cGridMesh();
     virtual bool IsOk();
     virtual void Update(t3Vector* verts);
