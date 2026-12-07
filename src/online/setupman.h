@@ -16,10 +16,10 @@ struct tUnknownSetupMsg {
     /* 0x0C */ unsigned char Attributes[7]; // the sending player's character attributes (type 0-3)
 };
 
-// The two events cSetupMan posts that carry data (no source names; vtables 0x00481150 and 0x00481130, allocation
-// tag "cSetupMan_Update").
+// The events cSetupMan posts that carry data (no source names; vtables 0x00481150, 0x00481130, 0x004813E0 and
+// 0x004813C0, allocation tag "cSetupMan_Update").
 struct tUnknownSetupRowEvent : public online::Event { // type 0xFB, size 0x10
-    tUnknownSetupRowEvent(int row) : online::Event(0xFB), Unknown08(0), Row(row) {}
+    tUnknownSetupRowEvent(int row, int value08 = 0) : online::Event(0xFB), Unknown08(value08), Row(row) {}
     virtual ~tUnknownSetupRowEvent() {}
     virtual online::Event* clone() const;
 
@@ -28,7 +28,8 @@ struct tUnknownSetupRowEvent : public online::Event { // type 0xFB, size 0x10
 };
 
 struct tUnknownSetupSettingEvent : public online::Event { // type 0xFC, size 0x14
-    tUnknownSetupSettingEvent(int row, int value) : online::Event(0xFC), Unknown08(0), Row(row), Value(value) {}
+    tUnknownSetupSettingEvent(int row, int value, int value08 = 0)
+        : online::Event(0xFC), Unknown08(value08), Row(row), Value(value) {}
     virtual ~tUnknownSetupSettingEvent() {}
     virtual online::Event* clone() const;
 
@@ -37,10 +38,26 @@ struct tUnknownSetupSettingEvent : public online::Event { // type 0xFC, size 0x1
     /* 0x10 */ int Value;
 };
 
+struct tUnknownSetupReadyEvent : public online::Event { // type 0xFD, size 0xC
+    tUnknownSetupReadyEvent(int value08) : online::Event(0xFD), Unknown08(value08) {}
+    virtual ~tUnknownSetupReadyEvent() {}
+    virtual online::Event* clone() const;
+
+    /* 0x08 */ int Unknown08;
+};
+
+struct tUnknownSetupUnreadyEvent : public online::Event { // type 0xFE, size 0xC
+    tUnknownSetupUnreadyEvent(int value08) : online::Event(0xFE), Unknown08(value08) {}
+    virtual ~tUnknownSetupUnreadyEvent() {}
+    virtual online::Event* clone() const;
+
+    /* 0x08 */ int Unknown08;
+};
+
 // The online race setup manager: the two machines of a challenge pick their characters and the rules. The class
 // name is its allocation tag ("cSetupMan"); the file and the instance's name are from the July 17 prototype's
 // assert ("!mSetupMan", d:/ssx/code/source/online/setupman.cpp). The methods have no source names.
-// func_002642B8 (the per-frame message handler) is not decompiled yet. Size 0x12C.
+// func_002642B8 is the per-frame message handler. Size 0x12C.
 class cSetupMan {
 public:
     static void func_00264030(int channel, bool isHost, bool isRanked); // creates the instance
@@ -49,7 +66,7 @@ public:
     ~cSetupMan();
     tGameCommPacket* func_00264960();                 // allocates a packet
     void func_00264990(tGameCommPacket* packet);      // frees one
-    int func_002649B0(void* data);                    // takes the next received packet's data
+    int func_002649B0(void* data, int size);          // takes the next received packet's data
     void func_00264A58();                             // moves received packets into the read queue
     void func_00264B20();                             // sends the queued packets
     bool func_00264BE8(const void* data, int size);   // sends data, or queues it
@@ -68,6 +85,27 @@ public:
     void func_00265688();                   // player 1 confirmed
     void func_00265700();                   // player 1 took it back
     void func_00265768(int event);
+    void func_002642B8();
+    // The handlers of the other machine's messages (each in its own _Unknown unit for now).
+    void func_00269008(int charID, int state);
+    void func_002690C8(int charID, int state);
+    void func_00269188(int state);
+    void func_00269240(int charID, int state, const unsigned char* attributes);
+    void func_00269300(int charID, int state);
+    void func_002693C0(int state);
+    void func_00269478(int row);
+    void func_00269538(int row, int value);
+    void func_00269608();
+    void func_002696F8();
+    void func_002697D0(int row);
+    void func_00269890(int row);
+    void func_00269948(int row, int value);
+    void func_00269A18(int row, int value);
+    void func_00269AE0(int state);
+    void func_00269B90(int state);
+    void func_00269C40(int state);
+    void func_00269CF0(int state);
+    void func_unknownCancel(); // inline; the other machine gave up (types 0xF8 and 0xFA)
 
     static cSetupMan* mSetupMan;
 
