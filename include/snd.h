@@ -583,6 +583,10 @@ void SNDSYSI_timerservice(int hz);
 void SNDSYSI_variabletimerservice(void);
 int SNDMEMI_restore(void);
 void SNDI_precalcaztospkrvol(void);
+void SNDI_freespkrtable(void);
+// The azimuth-to-speaker volume tables (PSP names): one 256-byte table per speaker, all in sndaztospkr_buf.
+extern unsigned char* sndaztospkr_buf;
+extern unsigned char* sndaztospkr[6];
 void SNDVOICEI_free(int voice); // SNDPLATFORM_stop calls it for each voice it stops
 
 #endif /* SND_H */
