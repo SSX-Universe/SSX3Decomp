@@ -214,7 +214,7 @@ signed char cBELibrary::locationCollectibles[23][1] = {
 };
 
 // Twenty short names (riders and the hidden characters); nothing decompiled reads them yet.
-char D_0043FA88[20][8] = {
+char cheatCharacterDB[20][8] = {
     "Brodi", "Eddie", "JP", "Luther", "Marisol",
     "Marty", "Seeiah", "Hiro", "Jurgen", "Luther",
     "Stretch", "Cudmore", "Bun San", "Churchl", "Gutless",
@@ -361,7 +361,7 @@ tUnknownPlatinumGoal D_00440E80[20] = {
 };
 
 // The value each challenge type needs for its three levels.
-short D_00440ED0[kMaxChallenges][3] = {
+short highlightLevel[kMaxChallenges][3] = {
     { 2500, 12000, 30000 }, { 3, 5, 8 }, { 5, 8, 9 }, { 3, 6, 10 },
     { 5, 8, 10 }, { 5, 8, 10 }, { 1500, 5000, 10000 }, { 10, 20, 100 }
 };

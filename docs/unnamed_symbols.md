@@ -129,7 +129,6 @@ n- `0x00441138`, `0x00441188`: the string table paths (`const char*[]`) and thei
 - `0x00259288` `func_00259288`: game-side wrapper that copies a string and sets two DirtySock tag fields with `TagFieldSetString`. Was `cDirtysock_tag_TagFieldSetUnk` (an invented name).
 - `0x00259310` `func_00259310`: the matching getter, reading a field with `TagFieldGetString` and copying the results out. Was `cDirtysock_tag_TagFieldGetUnk`.
 - `0x0028F768` `cSSXAudio::func_0028F768()`: starts the load screen's looping sound (bank 13, patch 0); called by `cGameLoadScreen::gainFocus`. Real name unknown.
-- `D_00440ED0` (be/beintscore): `short [8][3]`, the career highlight thresholds per eBEChallengeType, read by `cBEScoreInterface::processHighlight` (see docs/notes/data.md). No name known.
 - `LobbyApiDebug` (DirtySock lobby API, 0x3E8FD0): takes the lobby API reference and a `LobbyApiMsgT*`; `LobbyMan::onincomingmsg` forwards to it with the reference at +0x54. Real name unknown (declared `void` in dirtysock/lobbyapi.h).
 - `0x002F1A08` `func_002F1A08(void*)` (visualfx/attachedemitterfx): update on the object at cRider+0x88C, called by cRider::updateSplitMiscFX.
 - `0x002ECF78` `func_002ECF78(void*)`: update on the object at cRider+0x890, called by cRider::updateSplitMiscFX.
@@ -293,7 +292,6 @@ n- `0x00441138`, `0x00441188`: the string table paths (`const char*[]`) and thei
 - fe/festatecareerstats: `func_001F60E0` and `func_001F6490` (cFEStateCareerStats members): fill the race (page 1) and freestyle (page 2) lists; setupMenuFocus calls them.
 - `0x001D2638` `func_001D2638__19cFEStateVideoPlayer` (fe/festaterewards): called by `onUpdate` once the movie has finished or a stop was asked for.
 - fe (cFEStateMPCircuit): `func_001A34A0__17cFEStateMPCircuitP8cUIThing`, called by onCreateScreen with the screen's "ListBox" object.
-- `0x0043FA88` `D_0043FA88` (char[20][8]): the strings cBECharacterInterface::getShortNameByCharacter returns for fields 10-29.
 - `0x00530990` `D_00530990`: records of 0x88 bytes per character starting with a name string (tUnknownCharacterNames).
 - `0x002A41C8` `cSSXAudio::func_002A41C8(int location)` (sound/ssxSpeech): true when the location is 8, 9 or 10; the first test of func_002A4168.
 - `0x002A4238` `cSSXAudio::func_002A4238(int location)` (sound/ssxSpeech): true when the location is 11, 12 or 13; the first test of func_002A41D8.
@@ -690,7 +688,6 @@ No PSP or July 17 symbol (the retail game never builds a quad tree, so the PSP h
 - `func_0029B818__9cSSXAudioPcRi` (0x0029B818, 2026-12-05, was `AttachAudioBank__9cSSXAudioG11tResourceIDPc`): PS2-only cSSXAudio member that attaches a swap trigger's named bank: sets the bank out-parameter to 3, compares the name with 0x5838 and loads it into slot 3; cWorldTriggerInstance::Update starts the swap sound once it returns 1. Not the PSP's AttachAudioBank(tResourceID, char*) (that one builds a track path from cBENewRaceInterface); that name is on 0x00286CA8, right before UnAttachAudioBank. No July 17 string.
 - `D_004A37E8` (0x004A37E8, sound/musicsys, 2026-12-05): a `const char*` to "data/config/music.inf" (0x4833C8), the song list the cMusicSys constructor parses with FileParser. Its own word after the 8-byte member-pointer constant at 0x4A37E0 (the D_004A37E7 references are that constant's ldl). No PSP counterpart (no cMusicSys in the PSP build); no July 17 symbol.
 - `func_002854F8__9cSSXAudioiPCciP8t4VectoriPvfii` (0x002854F8, 2026-12-05, was `func_002854F8`; parameter order radius, pan, side fixed by 1811): cSSXAudio's override of cSpeechSys vtable slot 1 (`unknownSlot1`, in _vt$9cSSXAudio$10cSpeechSys, delta -0x5560); cSpeechInstance calls it to start a speech stream: STREAM_Queue, then a play-options level with radius, ptr, position/viewport and the two-player pan, then a MONITOR_STREAM instance with SetStream. Returns the stream handle. Not in the PSP build (no SetStream there); no July 17 name.
-- `D_00445898` (sound, 2026-12-03): the array of AudioTable curves that TABLE_Scale(int, float) indexes (cSSXAudio::CollisionSound uses curve 0).
 
 ## Network profile backup (2026-12-03, manager)
 - `D_004C4090` (0xF88 bytes): the character record cBEProfileLib::backupCharProfile saves and restoreCharProfile puts back (the PSP's static cBEProfileLib::BackupCharProfile).

@@ -21,9 +21,9 @@ int iSNDdetunetolinear(int detune)
         step = -0xFF;
     }
     if (step < 0) {
-        pitch = (pitch * (D_0044C480[step + 0x100] + 0x100)) >> 9;
+        pitch = (pitch * (sndcents[step + 0x100] + 0x100)) >> 9;
     } else {
-        pitch = (pitch * (D_0044C480[step] + 0x100)) >> 8;
+        pitch = (pitch * (sndcents[step] + 0x100)) >> 8;
     }
     return pitch;
 }

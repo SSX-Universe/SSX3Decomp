@@ -49,11 +49,11 @@ float TABLE_Scale(AudioTable* table, float value)
 
 INCLUDE_ASM("sound/ssxSFX", TABLE_Scale__Fif);
 #ifdef SKIP_ASM
-extern AudioTable D_00445898[]; // the numbered audio curves (see docs/unnamed_symbols.md)
+extern AudioTable gAudioTables[]; // the numbered audio curves (see docs/unnamed_symbols.md)
 
 float TABLE_Scale(int table, float value)
 {
-    return TABLE_Scale(&D_00445898[table], value);
+    return TABLE_Scale(&gAudioTables[table], value);
 }
 #endif
 

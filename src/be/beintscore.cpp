@@ -12,7 +12,7 @@
 #include "ai/ridermetrix.h"
 #include <string.h>
 
-extern short D_00440ED0[kMaxChallenges][3]; // the value each challenge type needs for its three levels
+extern short highlightLevel[kMaxChallenges][3]; // the value each challenge type needs for its three levels
 
 INCLUDE_ASM("be/beintscore", getThis__17cBEScoreInterface);
 #ifdef SKIP_ASM
@@ -329,7 +329,7 @@ void cBEScoreInterface::processHighlight(cBECharProfileDB* profile, eBEChallenge
     int current = profile->mCareerHighlights[type];
     int level = 0;
     for (int i = 2; i >= 0; i--) {
-        if (value >= D_00440ED0[type][i]) {
+        if (value >= highlightLevel[type][i]) {
             level = i + 1;
             break;
         }
