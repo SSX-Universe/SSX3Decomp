@@ -12,6 +12,8 @@ extern "C" {
 int USTR_length(const unsigned short* str);
 // Index of the first ch in str, or 0xFFFF (unnamed; not in the PSP build's ustrcore).
 int func_003DBCD8(const unsigned short* str, unsigned short ch);
+// Index of the first occurrence of sub in str, or 0xFFFF (unnamed).
+int func_003DBD18(const unsigned short* str, const unsigned short* sub);
 // Widens a byte string.
 void USTR_copycstr(unsigned short* dest, const char* src);
 // PSP names; compare is ncompare with no length limit (0x7FFFFFFF).
