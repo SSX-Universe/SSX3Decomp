@@ -406,6 +406,8 @@ struct tBETrackScore {
 // decompiled code are declared.
 class cBEProfileLib {
 public:
+    // The character record backupCharProfile saves (PSP name; a cBECharProfileDB there).
+    static char BackupCharProfile[];
     // On the PS2 this copies all ten characters of a profile row, starting at this record.
     void copy(const cBEProfileLib* source);
     // Save one character's record of this profile row, and put it back (PSP names; the PS2 passes the
@@ -589,6 +591,10 @@ struct tBEPeakDB {
     /* 0x12 */ unsigned short prize; // in hundreds
 };
 
+struct tBEOptionDB;
+class cBERewardDB;
+class cBEUserAwards;
+
 class cBELibrary {
 public:
     cBELibrary();
@@ -630,6 +636,9 @@ public:
     static char cheatCharacterDB[20][8];      // the short names of the cheat characters
     static tUnknownPlatinumGoal platinumDB[20];
     static short highlightLevel[8][3];        // the value each challenge type needs for its three levels
+    static tBEOptionDB optionDB;              // the options cBEOptionInterface::submit saves
+    static cBERewardDB rewardDB;
+    static cBEUserAwards userAwards;
     // The five-entry high score table of an event at a location, or 0 (see docs/unnamed_symbols.md).
     static tBEHighScore* getHighScoreTable(int location, int gameEvent);
 };

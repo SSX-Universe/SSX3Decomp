@@ -91,10 +91,7 @@ void tRenderState::blendToColour(const tARGB& colour, const tARGB& lightMapColou
 
 INCLUDE_ASM("visualfx/renderstateman", update__15cRenderStateMan19eRenderStateQueryIdfff);
 #ifdef SKIP_ASM
-// cRenderStateMan statics that only update uses (PSP names m_doColourReset and m_sectionId; the float's name
-// isn't known): see docs/unnamed_symbols.md.
-extern bool D_004A3B58; // m_doColourReset: snap the colour on the next ground patch
-extern unsigned int D_004A3B6C; // m_sectionId
+// A cRenderStateMan static that only update uses (the name isn't known; see docs/unnamed_symbols.md):
 extern float D_004A3B70; // the share of the new irradiance blended in each update
 // D_004FAB20, D_004FAB40: the colours an airborne rider starts from (set up by func_002F6B88).
 extern tARGB D_004FAB20;
@@ -115,9 +112,9 @@ void cRenderStateMan::update(eRenderStateQueryId id, float x, float y, float z)
         cSectionMan* sections = SSXApp->getGame()->getSectionMan();
         unsigned int section = sections->getWorldSectionIDFromBELocationID(sections->mBELocationID);
         if (SSXApp->getGame()->getWorld()->m_pWorldCache->m_WorldView.isSectionIDActive(section) &&
-            section != D_004A3B6C) {
+            section != m_sectionId) {
             cWorldPainterMan::m_iCurrSection = section;
-            D_004A3B6C = section;
+            m_sectionId = section;
         }
     }
     cRider* rider = SSXApp->getGame()->getAI()->getRider(id);
@@ -127,7 +124,7 @@ void cRenderStateMan::update(eRenderStateQueryId id, float x, float y, float z)
         patch = cWorld::getTheWorld()->getPatchResource(rider->PatchRID);
         if (id == eRSPlayer0) {
             cWorldPainterMan::m_iCurrSection = rider->PatchRID.m_Section;
-            D_004A3B6C = rider->PatchRID.m_Section;
+            m_sectionId = rider->PatchRID.m_Section;
         }
     } else {
         patch = 0;
@@ -160,16 +157,16 @@ void cRenderStateMan::update(eRenderStateQueryId id, float x, float y, float z)
             }
         }
         m_state[id].blendToColour(colour, lightMapColour, blend);
-        D_004A3B58 = true;
+        m_doColourReset = true;
     } else if (patch == 0 || !cWorld::getTheWorld()->isValid(patch)) {
-        D_004A3B58 = true;
+        m_doColourReset = true;
         m_state[id].blendToColour(tARGB(0.0f, 1.0f, 1.0f, 1.0f), D_004FAB40, false);
     } else if (rider->getMotionState() == MS_Railslide) {
-        D_004A3B58 = true;
+        m_doColourReset = true;
     } else {
         calculatePatchColour(patch, uv.x, uv.y, colour, lightMapColour);
-        m_state[id].blendToColour(colour, lightMapColour, D_004A3B58);
-        D_004A3B58 = false;
+        m_state[id].blendToColour(colour, lightMapColour, m_doColourReset);
+        m_doColourReset = false;
     }
 
     if (m_state[id].m_inTunnel > 0.1f) {

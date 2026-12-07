@@ -453,7 +453,7 @@ void cBELibrary::loadData()
     int i;
 
     D_004A6750.func_0014C6A0();
-    D_004C3E98.init(false);
+    cBELibrary::rewardDB.init(false);
 
     memset(&raceDB, 0, sizeof(raceDB));
     for (i = 0; i < 6; i++) {
@@ -492,7 +492,7 @@ void cBELibrary::loadData()
         statDefault[i].cMaxTrick = 11;
     }
 
-    memset(&D_00535898, 0, sizeof(D_00535898));
+    memset(&cBELibrary::optionDB, 0, sizeof(cBELibrary::optionDB));
     for (int profile = 0; profile < 3; profile++) {
         profileLib[profile][0].func_001567B8(1);
     }

@@ -25,6 +25,7 @@ struct tBENetworkSyncData {
 // Only the members used by decompiled code are declared.
 class cBENetworkInterface : public cBEInterface {
 public:
+    static cBEPlayerDB BackupPlayerDB[6]; // the players backupCharProfile saves (PSP name)
     virtual void submit();
     virtual void discard();
     cBENetworkInterface() : cBEInterface(kNoInit) {}

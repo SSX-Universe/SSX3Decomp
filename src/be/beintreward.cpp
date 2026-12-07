@@ -45,7 +45,7 @@ INCLUDE_ASM("be/beintreward", loadRewards__18cBERewardInterface);
 #ifdef SKIP_ASM
 void cBERewardInterface::loadRewards()
 {
-    D_004C3E98.init(true);
+    cBELibrary::rewardDB.init(true);
 }
 #endif
 
@@ -53,7 +53,7 @@ INCLUDE_ASM("be/beintreward", isRewardsLoaded__C18cBERewardInterface);
 #ifdef SKIP_ASM
 bool cBERewardInterface::isRewardsLoaded() const
 {
-    return D_004C3E98.mRewardFileIndex == -1 && D_004C3E98.mpRewardsFile != 0;
+    return cBELibrary::rewardDB.mRewardFileIndex == -1 && cBELibrary::rewardDB.mpRewardsFile != 0;
 }
 #endif
 
@@ -1122,7 +1122,7 @@ INCLUDE_ASM("be/beintreward", clearUserAwards__C18cBERewardInterface);
 // Clears the awards, finds the next medal levels for player one's rider and forgets the last event's result.
 void cBERewardInterface::clearUserAwards() const
 {
-    D_004C3EF0.clear();
+    cBELibrary::userAwards.clear();
 
     int profile = 0;
     int character = cBELibrary::getCharacterID(cBELibrary::getRiderIndex(profile));
@@ -1144,7 +1144,7 @@ INCLUDE_ASM("be/beintreward", getUserAwards__C18cBERewardInterface);
 #ifdef SKIP_ASM
 const cBEUserAwards* cBERewardInterface::getUserAwards() const
 {
-    return &D_004C3EF0;
+    return &cBELibrary::userAwards;
 }
 #endif
 
@@ -1152,7 +1152,7 @@ INCLUDE_ASM("be/beintreward", getTotalNumUserAwards__C18cBERewardInterface);
 #ifdef SKIP_ASM
 int cBERewardInterface::getTotalNumUserAwards() const
 {
-    return D_004C3EF0.getTotalNumAwards();
+    return cBELibrary::userAwards.getTotalNumAwards();
 }
 #endif
 
@@ -1160,7 +1160,7 @@ INCLUDE_ASM("be/beintreward", getAwardedCash__C18cBERewardInterface);
 #ifdef SKIP_ASM
 unsigned int cBERewardInterface::getAwardedCash() const
 {
-    return D_004C3EF0.mCash;
+    return cBELibrary::userAwards.mCash;
 }
 #endif
 
@@ -1168,7 +1168,7 @@ INCLUDE_ASM("be/beintreward", awardUserPeakPass__C18cBERewardInterfaceiii9eBEPea
 #ifdef SKIP_ASM
 void cBERewardInterface::awardUserPeakPass(int profile, int character, int award, eBEPeakID peak) const
 {
-    cBEUserAwards& awards = D_004C3EF0;
+    cBEUserAwards& awards = cBELibrary::userAwards;
     switch (peak) {
     case kPEAK_1:
         break;
@@ -1430,7 +1430,7 @@ INCLUDE_ASM("be/beintreward", awardUserCash__C18cBERewardInterfaceiiUi);
 void cBERewardInterface::awardUserCash(int profile, int character, unsigned int cash) const
 {
     cBEEconInterface* econ = static_cast<cBEEconInterface*>(cBE::getBE()->getInterface(kInt_Economy));
-    D_004C3EF0.mCash += cash;
+    cBELibrary::userAwards.mCash += cash;
     if (D_004A1260 != 0
         && econ->getTotalMoneyEarned(profile, static_cast<eBECharacters>(character)) + cash >= D_004A1260) {
         bool owned[3];
@@ -1507,7 +1507,7 @@ INCLUDE_ASM("be/beintreward", awardUser__C18cBERewardInterfaceiii);
 void cBERewardInterface::awardUser(int profile, int character, int award) const
 {
     cBEProfileLib& career = cBELibrary::profileLib[profile][character];
-    cBEUserAwards& awards = D_004C3EF0;
+    cBEUserAwards& awards = cBELibrary::userAwards;
     int cards[4] = { -1, -1, -1, -1 };
     int arts[2] = { -1, -1 };
     int bolt[1] = { -1 }; // an array: retail keeps it in memory
@@ -1709,6 +1709,6 @@ INCLUDE_ASM("be/beintreward", getDB__18cBERewardInterface);
 
 cBERewardDB* cBERewardInterface::getDB()
 {
-    return &D_004C3E98;
+    return &cBELibrary::rewardDB;
 }
 #endif

@@ -11,12 +11,12 @@ Snapshot as of 2026-12-08.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 11,170 | 73.94% |
-| Partial | 363 | 2.40% |
+| Matching | 11,169 | 73.94% |
+| Partial | 364 | 2.41% |
 | Not started | 3,573 | 23.65% |
 | **Total** | **15,106** | |
 
-Code matched: 2,070,416 of 3,333,248 bytes (62.11%).
+Code matched: 2,069,920 of 3,333,248 bytes (62.10%).
 
 ## Per-file summary
 
@@ -232,7 +232,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ai/airpredictor` | 11 | 1 | 0 | 12 |
 | `ai/riderpath` | 12 | 0 | 0 | 12 |
 | `be/be` | 12 | 0 | 0 | 12 |
-| `be/beintsavefile` | 11 | 1 | 0 | 12 |
+| `be/beintsavefile` | 10 | 2 | 0 | 12 |
 | `camera/race/midslightsidechasealgo` | 12 | 0 | 0 | 12 |
 | `fe/fereal` | 11 | 1 | 0 | 12 |
 | `intersect/intersect` | 12 | 0 | 0 | 12 |
@@ -27749,7 +27749,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `be/beintsavefile`
 
-11 matching, 1 partial, 0 not started (12 total)
+10 matching, 2 partial, 0 not started (12 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -27760,11 +27760,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cBESaveInterface::getThis` | Matching | 99.30% | 80 |
 | `cBESaveInterface::loadSaveProfile(char *, int)` | Matching | 99.29% | 624 |
 | `cBESaveInterface::generateSaveProfile(int)` | Matching | 99.15% | 600 |
-| `cBESaveInterface::generateSaveGame` | Matching | 99.09% | 496 |
 | `cBESaveInterface::loadSaveGame(char *)` | Partial | 96.94% | 560 |
 | `cBESaveInterface::getReplayBuffer` | Matching | 93.67% | 72 |
 | `cBESaveInterface::getGameReplayBuffer` | Matching | 91.58% | 48 |
 | `cBESaveInterface::releaseReplayBuffer` | Matching | 91.42% | 48 |
+| `cBESaveInterface::generateSaveGame` | Partial | 51.47% | 496 |
 
 ### `be/beintscore`
 

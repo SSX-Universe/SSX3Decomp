@@ -83,6 +83,5 @@ public:
 };
 
 // A second copy of the options, filled by submit (name unknown; see docs/unnamed_symbols.md).
-extern tBEOptionDB D_00535898;
 
 #endif /* BE_BEINTOPTION_H */

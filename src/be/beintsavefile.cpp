@@ -86,8 +86,8 @@ char* cBESaveInterface::generateSaveGame()
     releaseBuffer();
     buffer = new ("save file buffer", 0x100, 0) char[size];
     char* out = buffer;
-    memcpy(out, &D_00535898, sizeof(D_00535898));
-    out += sizeof(D_00535898);
+    memcpy(out, &cBELibrary::optionDB, sizeof(cBELibrary::optionDB));
+    out += sizeof(cBELibrary::optionDB);
     int highScoreSize = sizeof(cBELibrary::highScores);
     memcpy(out, cBELibrary::highScores, highScoreSize);
     out += highScoreSize;
@@ -168,8 +168,8 @@ bool cBESaveInterface::loadSaveGame(char* data)
     }
     char* in = data;
     cBEInterface* interface;
-    memcpy(&D_00535898, in, sizeof(D_00535898));
-    in += sizeof(D_00535898);
+    memcpy(&cBELibrary::optionDB, in, sizeof(cBELibrary::optionDB));
+    in += sizeof(cBELibrary::optionDB);
     interface = cBEOptionInterface::getThis();
     interface->discard();
     int highScoreSize = sizeof(cBELibrary::highScores);

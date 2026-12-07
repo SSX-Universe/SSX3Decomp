@@ -229,6 +229,7 @@ public:
     static void writeToReplayFrame(cReplayFramePtr* frame);
     static void readFromReplayFrame(cReplayFramePtr* frame);
     static bool m_initialized;
+    static bool m_doColourReset;     // snap the colour on the next ground patch (PSP name)
     static bool m_inNIS;
     static bool m_indoor;
     static bool isIndoor() { return m_indoor; }
@@ -236,6 +237,7 @@ public:
     static bool m_hasCustomIrradiance;
     // The far plane of the last camera update (PSP name; set by cCamera::updateCamMat).
     static float m_farPlane;
+    static unsigned int m_sectionId; // PSP name
     static void setFarPlane(float farPlane) { m_farPlane = farPlane; } // PSP name
     // A name that replaces the world painter's irradiance names while m_hasCustomIrradiance is set.
     static tWPNameField m_customIrradiance;

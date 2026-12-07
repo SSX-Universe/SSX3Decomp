@@ -53,7 +53,6 @@ A `$gp` offset is relative to `gp = 0x004A30F0`. Negative offsets near `-0x4000`
 - `gMenuItemIcons (was D_00441C30)` (const char*[], fe/ovstatepause): the pause menu icon names, indexed by icon in `cOVTemplate_PauseMenu::setPDAIconColor` (which appends _S or _R to look up frame labels).
 - `D_0044AF80` (const char*[6], animation/rideranimbase): the name of each tAIAnimSequencerID, returned by `cRiderAnimBase::getAIAnimSequencerName`.
 - `D_0048D808` (int[6], animation/rideranimbase): a priority per tAIAnimSequencerID, passed to `cRiderAnimBase::onInput` by `playFromAnimID` and `play` ({3, 2, 1, 0, 0, 0}).
-- `D_00535898` (tBEOptionDB, be/beintoption): the copy of cBEOptionInterface::mOption that submit fills.
 n- `0x00441138`, `0x00441188`: the string table paths (`const char*[]`) and their language numbers (`char[]`), indexed by file number in `cFELocale::addFile`.
 
 - `D_004A4A70` (char, dirtysock/tags): the tag field separator that TagFieldDivider swaps.
@@ -265,7 +264,6 @@ n- `0x00441138`, `0x00441188`: the string table paths (`const char*[]`) and thei
 - be/beintreward: `D_0045B018` and `D_0045AFE8` (int[][4]), the per-location medal targets that cBERewardInterface::getChallengesMedalTarget and getCollectibleMedalTarget read (row = location, column = eBEMedalID).
 - sound/bankmonitor: `D_00483B48` is the vtable cBankMonitor's constructor stores, so probably `_vt$12cBankMonitor`. The cBankManager and cStreamSys constructors store it too, where their C++ (counted as matching) stores the derived classes' secondary vtables (`_vt$12cBankManager$12cBankMonitor`, `_vt$10cStreamSys$12cBankMonitor`); naming it would turn both into 98% partials. Settle the constructors first.
 - main/gamestate: `D_004A2C68` (gp-0x488) is now `cGameState::mpGame` (PSP static name; the inline base constructor clears it).
-- `0x004C3EF0` `D_004C3EF0` (cBEUserAwards, 0x174 bytes): the user awards that cBERewardInterface::clearUserAwards clears.
 - `0x004A1260` `D_004A1260` (int, gp-0x1E90), `0x00440F48` `gNextCollectiblesLimit (was D_00440F48)` and `0x00440F58` `gNextBigChallengesLimit (was D_00440F58)` (int[3] each): the next earnings, collectibles and big challenge medal levels that clearUserAwards works out (statics in the PSP build too, unnamed there).
 - util/bxps2memcard: `func_002C53E0__11cPS2MemCardiPUs` (int device, unsigned short* text), a cPS2MemCard member that writes a device's status line (card state in Devices[device]). cPS2MemCard::GetStatus(unsigned short*) calls it with the current device (0x0C).
 - `0x004A2C70` `cGameModeHandler::pManager (was D_004A2C70)` (cGameModeMan*, gp-0x480): a second pointer to the game mode manager, set by cGameModeMan::getGM next to _12cGameModeMan$instance (0x004A2C6C); cGMFreestyleHandler::getHeatScore reads iHeatNum through it.
@@ -689,9 +687,7 @@ No PSP or July 17 symbol (the retail game never builds a quad tree, so the PSP h
 - `func_002854F8__9cSSXAudioiPCciP8t4VectoriPvfii` (0x002854F8, 2026-12-05, was `func_002854F8`; parameter order radius, pan, side fixed by 1811): cSSXAudio's override of cSpeechSys vtable slot 1 (`unknownSlot1`, in _vt$9cSSXAudio$10cSpeechSys, delta -0x5560); cSpeechInstance calls it to start a speech stream: STREAM_Queue, then a play-options level with radius, ptr, position/viewport and the two-player pan, then a MONITOR_STREAM instance with SetStream. Returns the stream handle. Not in the PSP build (no SetStream there); no July 17 name.
 
 ## Network profile backup (2026-12-03, manager)
-- `D_004C4090` (0xF88 bytes): the character record cBEProfileLib::backupCharProfile saves and restoreCharProfile puts back (the PSP's static cBEProfileLib::BackupCharProfile).
 - `D_004A125C` (signed char, `$gp`-0x1E94): which character of the row that record is.
-- `D_00534A88` (cBEPlayerDB[6]): the players cBENetworkInterface::backupCharProfile saves; restoreCharProfile puts back players 1-5.
 - `func_0014EBB8__19cBENetworkInterfacePCc` / `func_0014EBD8__19cBENetworkInterfacePCc` (PS2 only): copy a string into networkOpt's 16-byte fields at 0x498 and 0x488; LobbyMan's func_00259098 calls both with lobby strings.
 
 - main/ssxapp initOnline (w7, 2026-12-03): the IOP module loader is `tUnknownIopLoader` (bx/ps2main.h) through `D_004A3E94`; `func_00319718` loads a module with NUL-separated args, `func_003197D0` loads one more module, `func_00319930` starts a module looked up by name. DirtySock `func_003F6A40` (binds IOP RPC service 0x237) and `func_003F6AB0` (clears its bound flag) stay unnamed: they sit after protoaries (0x3F5D88 on), where SSX 3's older library has objects that don't line up with Burnout 3's by size (E_B3DEBUG_symbols.csv: no run of 0xE0/0x70/0x8/0x38 in libdirtysock.a).

@@ -29,7 +29,7 @@ INCLUDE_ASM("be/beintoption", submit__18cBEOptionInterface);
 #ifdef SKIP_ASM
 void cBEOptionInterface::submit()
 {
-    D_00535898 = mOption;
+    cBELibrary::optionDB = mOption;
 }
 #endif
 
@@ -37,7 +37,7 @@ INCLUDE_ASM("be/beintoption", discard__18cBEOptionInterface);
 #ifdef SKIP_ASM
 void cBEOptionInterface::discard()
 {
-    mOption = D_00535898;
+    mOption = cBELibrary::optionDB;
 }
 #endif
 
