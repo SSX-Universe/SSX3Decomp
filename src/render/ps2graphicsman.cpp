@@ -3,6 +3,7 @@
 #include <stdio.h>
 #include "render/ps2gridmesh.h"
 #include "render/irradiance.h"
+#include "render/mdfblendedmatrix.h"
 #include "world/chunkresolve.h"
 #include "eamath.h"
 #include "vu0micro.h"
@@ -1372,6 +1373,66 @@ void cPS2GraphicsMan::SetLensFXCallBack(void (*callback)(void* data), void* data
 INCLUDE_ASM("render/ps2graphicsman", ResolveCharModel__15cPS2GraphicsManP15tMdfModelHeaderPcPiRiP17tMdfBlendedMatrixPf);
 
 INCLUDE_ASM("render/ps2graphicsman", GenerateBlendedMatrices__15cPS2GraphicsManPC8t4MatrixPiPC17tMdfBlendedMatrixiP8t4Matrix);
+#ifdef SKIP_ASM
+// Builds each blended matrix as the weighted sum of its bone matrices (weights in hundredths) on VU0.
+void cPS2GraphicsMan::GenerateBlendedMatrices(const t4Matrix* matrices, int* unknown, const tMdfBlendedMatrix* table,
+                                              int count, t4Matrix* out)
+{
+    int i;
+
+    if (out == 0) {
+        out = Unknown13E8;
+    }
+    // I = 0.01f. The clobber "$21" (s5, presumably meant for vi21) is why retail saves and restores s5.
+    asm volatile("ctc2.ni %0, $vi21" : : "r"(0x3C23D70A) : "$21");
+    for (i = 0; i < count; i++) {
+        t4Matrix* dst = out++;
+        const tMdfBlendedMatrix* m = &table[i];
+        const tMdfBlendedMatrixComponent* c = m->m_matrixList;
+        int j;
+        asm volatile("qmtc2.ni %0, $vf5\n"
+                     "vitof0.x $vf5, $vf5\n"
+                     "lqc2 $vf1, 0x0(%1)\n"
+                     "lqc2 $vf2, 0x10(%1)\n"
+                     "vmuli.x $vf5, $vf5, I\n"
+                     "lqc2 $vf3, 0x20(%1)\n"
+                     "lqc2 $vf4, 0x30(%1)\n"
+                     "vmulx.xyzw $vf1, $vf1, $vf5x\n"
+                     "vmulx.xyzw $vf2, $vf2, $vf5x\n"
+                     "vmulx.xyzw $vf3, $vf3, $vf5x\n"
+                     "vmulx.xyzw $vf4, $vf4, $vf5x"
+                     :
+                     : "r"((int)c->m_iWeight), "r"(&matrices[c->m_iMatrixId]));
+        c++;
+        for (j = 1; j < m->m_iNumMatrices; j++) {
+            asm volatile("qmtc2.ni %0, $vf5\n"
+                         "vitof0.x $vf5, $vf5\n"
+                         "lqc2 $vf6, 0x0(%1)\n"
+                         "lqc2 $vf7, 0x10(%1)\n"
+                         "vmuli.x $vf5, $vf5, I\n"
+                         "lqc2 $vf8, 0x20(%1)\n"
+                         "lqc2 $vf9, 0x30(%1)\n"
+                         "vmulaw.xyzw ACC, $vf1, $vf0w\n"
+                         "vmaddx.xyzw $vf1, $vf6, $vf5x\n"
+                         "vmulaw.xyzw ACC, $vf2, $vf0w\n"
+                         "vmaddx.xyzw $vf2, $vf7, $vf5x\n"
+                         "vmulaw.xyzw ACC, $vf3, $vf0w\n"
+                         "vmaddx.xyzw $vf3, $vf8, $vf5x\n"
+                         "vmulaw.xyzw ACC, $vf4, $vf0w\n"
+                         "vmaddx.xyzw $vf4, $vf9, $vf5x"
+                         :
+                         : "r"((int)c->m_iWeight), "r"(&matrices[c->m_iMatrixId]));
+            c++;
+        }
+        asm volatile("sqc2 $vf1, 0x0(%0)\n"
+                     "sqc2 $vf2, 0x10(%0)\n"
+                     "sqc2 $vf3, 0x20(%0)\n"
+                     "sqc2 $vf4, 0x30(%0)"
+                     :
+                     : "r"(dst));
+    }
+}
+#endif
 
 INCLUDE_ASM("render/ps2graphicsman", update__15cPS2GraphicsMan);
 #ifdef SKIP_ASM
