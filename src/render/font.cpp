@@ -11,6 +11,11 @@
 #include "render/graphicsman.h"
 #include "util/menu.h"
 
+#ifndef SKIP_ASM
+// This unit's .sdata string literals, for its functions linked from asm.
+char D_004A46F8[] = "Glyphs";
+#endif
+
 INCLUDE_ASM("render/font", __5cFontPCci);
 #ifdef SKIP_ASM
 cFont::cFont(const char* fileName, int memFlags)

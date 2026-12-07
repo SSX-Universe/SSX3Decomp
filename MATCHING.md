@@ -11,12 +11,12 @@ Snapshot as of 2026-12-07.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 11,071 | 73.29% |
+| Matching | 11,074 | 73.31% |
 | Partial | 362 | 2.40% |
-| Not started | 3,673 | 24.31% |
+| Not started | 3,670 | 24.29% |
 | **Total** | **15,106** | |
 
-Code matched: 2,020,008 of 3,333,248 bytes (60.60%).
+Code matched: 2,020,664 of 3,333,248 bytes (60.62%).
 
 ## Per-file summary
 
@@ -435,6 +435,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `shape/cmn/shpclone` | 3 | 0 | 0 | 3 |
 | `shape/cmn/shpsize` | 1 | 2 | 0 | 3 |
 | `shape/cmn/shpsubs` | 0 | 3 | 0 | 3 |
+| `snd/cmn/ssysreal` | 3 | 0 | 0 | 3 |
 | `snd/cmn/ssysserv` | 3 | 0 | 0 | 3 |
 | `snd/cmn/stagpat` | 2 | 1 | 0 | 3 |
 | `sound/banksys` | 3 | 0 | 0 | 3 |
@@ -459,12 +460,12 @@ Only files with at least one Matching or Partial function are listed here; files
 | `render/bezierman` | 2 | 0 | 0 | 2 |
 | `shape/cmn/locatshp` | 2 | 0 | 0 | 2 |
 | `shape/cmn/shpdepth` | 2 | 0 | 0 | 2 |
+| `snd/cmn/sbadd` | 2 | 0 | 0 | 2 |
 | `snd/cmn/sballoc` | 2 | 0 | 0 | 2 |
 | `snd/cmn/sclcptch` | 2 | 0 | 0 | 2 |
 | `snd/cmn/sclnt100` | 2 | 0 | 0 | 2 |
 | `snd/cmn/srandom` | 2 | 0 | 0 | 2 |
 | `snd/cmn/sstovrhd` | 2 | 0 | 0 | 2 |
-| `snd/cmn/ssysreal` | 2 | 0 | 1 | 3 |
 | `snd/cmn/susercb` | 2 | 0 | 0 | 2 |
 | `sound/midisys` | 2 | 0 | 0 | 2 |
 | `sound/sndplayopts` | 2 | 0 | 1 | 3 |
@@ -2345,7 +2346,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `snd/cmn/SNDI_sin` | 1 | 0 | 0 | 1 |
 | `snd/cmn/s3dlow` | 1 | 0 | 0 | 1 |
 | `snd/cmn/sautovol` | 1 | 0 | 0 | 1 |
-| `snd/cmn/sbadd` | 1 | 0 | 1 | 2 |
 | `snd/cmn/sbhdrcpy` | 1 | 0 | 0 | 1 |
 | `snd/cmn/sbhdrsze` | 1 | 0 | 0 | 1 |
 | `snd/cmn/sbnkuse` | 1 | 0 | 0 | 1 |
@@ -2391,6 +2391,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `snd/cmn/ssttmul` | 1 | 0 | 0 | 1 |
 | `snd/cmn/sstvol` | 1 | 0 | 0 | 1 |
 | `snd/cmn/stimemul` | 1 | 0 | 0 | 1 |
+| `snd/cmn/stimerem` | 1 | 0 | 0 | 1 |
 | `snd/cmn/svol` | 1 | 0 | 0 | 1 |
 | `system/cmn/assert` | 1 | 0 | 0 | 1 |
 | `ui/uisound` | 1 | 0 | 0 | 1 |
@@ -32511,7 +32512,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `MEM_initadr` | Matching | 99.44% | 72 |
+| `MEM_initadr` | Matching | 100.00% | 72 |
 
 ### `mem/memlink`
 
@@ -33032,6 +33033,8 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `cFlexRailNode::cFlexRailNode(tObjNodeType, tInstanceRecord *, tMakeFlexRailData const *)` | Matching | 100.00% | 280 |
+| `cFlexRailNode::cFlexRailNode(int, cBxReplayFrame *)` | Matching | 100.00% | 232 |
 | `cFlexRailNode::update` | Matching | 100.00% | 80 |
 | `cFlexRailNode::updateSpaceHash` | Matching | 100.00% | 112 |
 | `cFloatRailNode::cFloatRailNode(int, cBxReplayFrame *)` | Matching | 100.00% | 272 |
@@ -33045,8 +33048,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cSpringRailNode::applyForce(tIntersectInfo const &, t4Vector const &)` | Matching | 100.00% | 720 |
 | `cFlexRailNode::splineIntersect(t4Vector const &, t4Vector const &, t4Vector const &, unsigned int, bool &, float &, tIntersectInfo *)` | Matching | 99.99% | 2224 |
 | `cFlexRailNode::render` | Matching | 99.89% | 456 |
-| `cFlexRailNode::cFlexRailNode(tObjNodeType, tInstanceRecord *, tMakeFlexRailData const *)` | Matching | 99.79% | 280 |
-| `cFlexRailNode::cFlexRailNode(int, cBxReplayFrame *)` | Matching | 99.74% | 232 |
 | `cFloatRailNode::updateMats` | Matching | 99.68% | 1264 |
 | `cFloatRailNode::cFloatRailNode(tInstanceRecord *, tMakeFloatRailData const *)` | Matching | 99.23% | 520 |
 | `cSpringRailNode::updateNodes` | Partial | 99.17% | 840 |
@@ -33275,13 +33276,13 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cTypeObjNode::cTypeObjNode(int, tObjNodeType)` | Matching | 100.00% | 104 |
 | `cSortObjNode::~cSortObjNode(void)` | Matching | 100.00% | 40 |
 | `cBucketMan::cBucketMan(void)` | Matching | 100.00% | 16 |
+| `cBucketMan::init(int)` | Matching | 100.00% | 344 |
 | `cBucketMan::remove(cObjNode *)` | Matching | 100.00% | 48 |
 | `cBucketMan::updateBucket(int)` | Matching | 100.00% | 144 |
 | `cBucketMan::setsortflag(int)` | Matching | 100.00% | 32 |
 | `cObjNode::~cObjNode(void)` | Matching | 99.95% | 88 |
 | `cObjNode::cObjNode(int)` | Matching | 99.94% | 64 |
 | `cObjNode::cObjNode(int, cBxReplayFrame *)` | Matching | 99.94% | 64 |
-| `cBucketMan::init(int)` | Matching | 99.88% | 344 |
 | `cSortObjNode::cSortObjNode(int, tObjNodeType)` | Matching | 99.86% | 112 |
 | `cBucketMan::mergeBucket(int)` | Matching | 99.07% | 432 |
 | `cBucketMan::purge` | Matching | 98.08% | 208 |
@@ -34462,9 +34463,9 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFont::vcentertextf(float, float, char const *, char *)` | Matching | 99.96% | 104 |
 | `cFont::vrighttextf(float, float, char const *, char *)` | Matching | 99.96% | 104 |
 | `cFont::textSmartLimit(float, unsigned short const *, float, unsigned short *, int) const` | Matching | 99.38% | 648 |
+| `cFont::linkFont(char const *, int)` | Matching | 99.34% | 608 |
 | `cFont::textExtent(float, float, char const *, tRect *, bool) const` | Matching | 99.31% | 576 |
 | `cFont::textExtent(float, float, unsigned short const *, tRect *, bool) const` | Matching | 99.31% | 576 |
-| `cFont::linkFont(char const *, int)` | Matching | 99.28% | 608 |
 | `cFont::downloadTexture(SHAPE const *)` | Matching | 99.21% | 512 |
 | `cFont::charAdvance(char) const` | Matching | 97.83% | 184 |
 | `cFont::charAdvance(unsigned short) const` | Matching | 97.83% | 184 |
@@ -35932,11 +35933,12 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `snd/cmn/sbadd`
 
-1 matching, 0 partial, 1 not started (2 total)
+2 matching, 0 partial, 0 not started (2 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `SNDbankadd` | Matching | 99.35% | 616 |
+| `SNDBANKI_userdatacallback(SNDIPATCHHEADER*, int)` | Matching | 98.44% | 256 |
 
 ### `snd/cmn/sballoc`
 
@@ -36450,12 +36452,13 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `snd/cmn/ssysreal`
 
-2 matching, 0 partial, 1 not started (3 total)
+3 matching, 0 partial, 0 not started (3 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `SNDREAL_systemtask(int, int)` | Matching | 100.00% | 32 |
 | `SNDREAL_abortmsg(char*)` | Matching | 100.00% | 8 |
+| `SNDSYS_vectortoreal` | Matching | 95.77% | 104 |
 
 ### `snd/cmn/ssysserv`
 
@@ -36487,7 +36490,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `snd/cmn/stimerem`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `SNDtimeremaining` | Matching | 100.00% | 296 |
 
 ### `snd/cmn/stpparse`
 
@@ -37371,6 +37378,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `cStreamInstance::cStreamInstance(cSndPlayOpts *, int, int)` | Matching | 100.00% | 552 |
 | `cStreamInstance::cStreamInstance(int)` | Matching | 100.00% | 24 |
 | `cStreamInstance::SetBigFile(char const *)` | Matching | 100.00% | 96 |
 | `cStreamInstance::SetBaseVolume(int)` | Matching | 100.00% | 8 |
@@ -37389,7 +37397,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cStreamSys::STREAM_IsRequestedDequeued(int)` | Matching | 100.00% | 88 |
 | `cStreamSys::STREAM_SetVolControl(int, float *)` | Matching | 100.00% | 32 |
 | `cStreamSys::STREAM_GetHandle(int)` | Matching | 100.00% | 40 |
-| `cStreamInstance::cStreamInstance(cSndPlayOpts *, int, int)` | Matching | 99.93% | 552 |
 | `cStreamInstance::cStreamInstance(cSndPlayOpts *, char *, int, int, int)` | Matching | 99.15% | 472 |
 | `cStreamSys::cStreamSys(int, int, int, eSOUNDDEF_MODE)` | Matching | 98.73% | 440 |
 | `cStreamSys::~cStreamSys(void)` | Matching | 98.68% | 424 |
@@ -37492,11 +37499,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cUIAnimationBank::setData(char *)` | Matching | 100.00% | 8 |
+| `cUIAnimationBank::getAnimationByHashName(unsigned int)` | Matching | 100.00% | 136 |
 | `cUIAnimationChannel::setAnimChanData(tUIAnimChannel *)` | Matching | 100.00% | 8 |
 | `cUIAnimation::isLastFrame(void) const` | Matching | 100.00% | 24 |
 | `cUIAnimation::updateFrame(unsigned char)` | Matching | 100.00% | 304 |
 | `cUIAnimation::updateThing(cUIThing *, unsigned char, unsigned short)` | Matching | 100.00% | 312 |
-| `cUIAnimationBank::getAnimationByHashName(unsigned int)` | Matching | 99.71% | 136 |
 | `cUIAnimation::cUIAnimation(tUIAnimation *)` | Matching | 98.48% | 264 |
 | `cUIAnimationChannel::evalAtFrameFloat(int) const` | Matching | 97.73% | 176 |
 | `cUIAnimation::~cUIAnimation(void)` | Matching | 97.37% | 152 |
@@ -38049,7 +38056,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cLocaleFile::~cLocaleFile(void)` | Matching | 100.00% | 80 |
-| `cLocaleFile::InitLocale(char const *, char)` | Matching | 98.04% | 224 |
+| `cLocaleFile::InitLocale(char const *, char)` | Matching | 98.21% | 224 |
 | `cLocaleFile::getStringByHash(unsigned int)` | Matching | 97.83% | 184 |
 | `cLocaleFile::getStringByIndex(unsigned int)` | Matching | 87.50% | 32 |
 
@@ -38915,7 +38922,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cStreamMan::processChunk(int &, char *&)` | Matching | 99.53% | 864 |
 | `cStreamMan::update` | Matching | 98.95% | 384 |
 | `cStreamMan::cancelStreamRequest(unsigned int)` | Matching | 94.44% | 72 |
-| `cStreamMan::init(char const *, cWorldCache *)` | Matching | 92.50% | 64 |
+| `cStreamMan::init(char const *, cWorldCache *)` | Matching | 93.75% | 64 |
 | `cStreamMan::decompressChunk(char *, int, char const *)` | Matching | 87.50% | 32 |
 
 ### `world/world`

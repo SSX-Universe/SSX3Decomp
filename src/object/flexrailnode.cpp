@@ -45,6 +45,11 @@ static inline void growBoundBox(tBoundBox& box, const t4Vector& point)
     }
 }
 
+#ifndef SKIP_ASM
+// This unit's .sdata string literals, for its functions linked from asm.
+char D_004A4008[] = "Tube";
+#endif
+
 INCLUDE_ASM("object/flexrailnode", __13cFlexRailNode12tObjNodeTypeP15tInstanceRecordPC17tMakeFlexRailData);
 #ifdef SKIP_ASM
 cFlexRailNode::cFlexRailNode(tObjNodeType type, tInstanceRecord* instance, const tMakeFlexRailData* data)

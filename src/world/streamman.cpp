@@ -7,6 +7,12 @@
 #include "realmem.h"
 #include <stdio.h>
 
+#ifndef SKIP_ASM
+// This unit's .sdata string literals, for its functions linked from asm.
+char D_004A47D8[] = "|%s%s";
+char D_004A47E0[] = ".ssb";
+#endif
+
 INCLUDE_ASM("world/streamman", __10cStreamMan);
 #ifdef SKIP_ASM
 cStreamMan::cStreamMan()

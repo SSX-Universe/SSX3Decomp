@@ -3,6 +3,11 @@
 #include "ui/uithing.h"
 #include "bx/memman.h"
 
+#ifndef SKIP_ASM
+// This unit's .sdata string literals, for its functions linked from asm.
+char D_004A4768[] = "UIAnim";
+#endif
+
 INCLUDE_ASM("ui/uianimation", setData__16cUIAnimationBankPc);
 #ifdef SKIP_ASM
 void cUIAnimationBank::setData(char* pData)

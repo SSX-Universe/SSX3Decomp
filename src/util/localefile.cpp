@@ -4,6 +4,11 @@
 #include "filesys.h"
 #include <string.h>
 
+#ifndef SKIP_ASM
+// This unit's .sdata string literals, for its functions linked from asm.
+char D_004A3978[] = "LOCT";
+#endif
+
 INCLUDE_ASM("util/localefile", _$_11cLocaleFile);
 #ifdef SKIP_ASM
 cLocaleFile::~cLocaleFile()

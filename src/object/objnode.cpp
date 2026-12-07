@@ -3,6 +3,11 @@
 #include "object/objnode.h"
 #include "bx/memman.h"
 
+#ifndef SKIP_ASM
+// This unit's .sdata string literals, for its functions linked from asm.
+char D_004A4020[] = "Buckets";
+#endif
+
 INCLUDE_ASM("object/objnode", __8cObjNodei);
 #ifdef SKIP_ASM
 cObjNode::cObjNode(const int id)

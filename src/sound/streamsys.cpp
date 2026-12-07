@@ -4,6 +4,11 @@
 #include "realmem.h"
 #include "string.h"
 
+#ifndef SKIP_ASM
+// This unit's .sdata string literals, for its functions linked from asm.
+char D_004A3770[] = "Stream";
+#endif
+
 INCLUDE_ASM("sound/streamsys", __15cStreamInstanceP12cSndPlayOptsii);
 #ifdef SKIP_ASM
 // A stream that allocates its own buffer: the library's overhead plus size bytes.
