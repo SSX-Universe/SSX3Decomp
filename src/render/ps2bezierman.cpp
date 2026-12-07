@@ -280,7 +280,84 @@ INCLUDE_ASM("render/ps2bezierman", func_0038CA70);
 
 INCLUDE_ASM("render/ps2bezierman", func_0038CE20);
 
-INCLUDE_ASM("render/ps2bezierman", func_0038D168);
+INCLUDE_ASM("render/ps2bezierman", func_0038D168__13cPS2BezierManPC24tUnknownBezierCacheEntryPC12tPatchRecordiP21tUnknownVifCacheEntryPC18tUnknownPatchEntryRPUl);
+#ifdef SKIP_ASM
+// Queues a pass over the patch with its texture 2 (or the specular texture): a packet that unpacks the cache
+// entry's normal grid (mCache.Unknown1B4), loads Unknown360 and calls the cached VIF data.
+void cPS2BezierMan::func_0038D168(const tUnknownBezierCacheEntry* cacheEntry, const tPatchRecord* patch, int level,
+                                  tUnknownVifCacheEntry* vif, const tUnknownPatchEntry* entry,
+                                  unsigned long*& packet)
+{
+    cPS2GraphicsMan* graphics = static_cast<cPS2GraphicsMan*>(D_004A5B80);
+    graphics->PushDrawState();
+    int index = cacheEntry->Unknown8;
+    t3Vector* normals;
+    switch (level) {
+    case 0:
+        normals = mCache.Unknown1B4[0] + index * 16;
+        break;
+    case 1:
+        normals = mCache.Unknown1B4[1] + index * 36;
+        break;
+    case 2:
+        normals = mCache.Unknown1B4[2] + index * 64;
+        break;
+    default:
+        normals = 0;
+        break;
+    }
+    graphics->m_currentDrawState->m_textureState.m_texid[0] = -1;
+    int textureId = patch->m_sTextures[2];
+    if (textureId < 0) {
+        textureId = graphics->mSpecTexID;
+    }
+    graphics->m_currentDrawState->m_textureState.m_texid[1] = textureId;
+    graphics->m_currentDrawState->Unknown0[0] |= 0x30;
+    if (patch->m_iFlags & 0x400000) {
+        graphics->m_currentDrawState->Unknown0[1] = (graphics->m_currentDrawState->Unknown0[1] & ~0xF80) | 0x880;
+    } else {
+        graphics->m_currentDrawState->Unknown0[1] = (graphics->m_currentDrawState->Unknown0[1] & ~0xF80) | 0x100;
+    }
+    int n = level * 2 + 4;
+    int count = n * n;
+    unsigned long* start = packet;
+    unsigned long* p = reinterpret_cast<unsigned long*>(reinterpret_cast<unsigned int>(start) | 0x30000000);
+    p[0] = 0x10000001;
+    p[1] = 0;
+    p[2] = 0x4040404020000000;
+    p[3] = static_cast<unsigned long>(count << 16 | 0x78008040) << 32;
+    p[4] = ((count * 3) >> 2 | 0x30000000) | static_cast<unsigned long>(reinterpret_cast<unsigned int>(normals)) << 32;
+    p[5] = 0;
+    p[6] = 0x10000006;
+    p[7] = 0;
+    p[8] = 0x20000000;
+    p[9] = (unsigned long)0x6C048080 << 32;
+    *reinterpret_cast<t4Matrix*>(&p[10]) = Unknown360;
+    const int* cached = reinterpret_cast<const int*>(entry->Flag * 8 + reinterpret_cast<unsigned int>(vif));
+    p[18] = 0;
+    p[19] = (unsigned long)(cached[16] | 0x14000000) << 32;
+    p += 20;
+    unsigned long* end = reinterpret_cast<unsigned long*>(reinterpret_cast<unsigned int>(p) & 0x0FFFFFFF);
+    packet = end;
+    bool flag = true;
+    cPS2DeferManager* deferMan = graphics->mpDeferMan;
+    sDrawState* state = graphics->m_currentDrawState;
+    if (deferMan->NumPackets < 0xA28) {
+        state->Unknown8 = (state->Unknown8 & ~0x1F) | (deferMan->Unknown69CC4 & 0x1F);
+        int unknown = deferMan->Unknown69CC0;
+        tUnknownDeferPacket* packets =
+            reinterpret_cast<tUnknownDeferPacket*>(reinterpret_cast<unsigned int>(deferMan->Packets) | 0x30000000);
+        tUnknownDeferPacket* deferPacket = &packets[deferMan->NumPackets++];
+        deferPacket->DrawState = *state;
+        deferPacket->Start = start;
+        deferPacket->End = end;
+        deferPacket->Unknown1C = unknown;
+        deferPacket->Flag = flag;
+    }
+    packet += 2;
+    graphics->PopDrawState();
+}
+#endif
 
 INCLUDE_ASM("render/ps2bezierman", func_0038D448__13cPS2BezierManiP21tUnknownVifCacheEntryPC18tUnknownPatchEntryiRPUl);
 #ifdef SKIP_ASM

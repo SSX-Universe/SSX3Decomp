@@ -67,6 +67,10 @@ public:
     tUnknownVifCacheEntry* GetVifCache(int entry, int buffer);
     // Unnamed: writes a cache entry's VIF packet (DrawPatches).
     void func_0038C788(int level, int index);
+    // Unnamed: queues a pass that uploads the cache entry's normals and Unknown360, then calls the cached VIF
+    // data (DrawPatches).
+    void func_0038D168(const tUnknownBezierCacheEntry* cacheEntry, const tPatchRecord* patch, int level,
+                       tUnknownVifCacheEntry* vif, const tUnknownPatchEntry* entry, unsigned long*& packet);
     // Unnamed: adds a pass for each projective texture in mask over the patch's cached VIF data.
     void func_0038D448(int type, tUnknownVifCacheEntry* vif, const tUnknownPatchEntry* entry, int mask,
                        unsigned long*& packet);
@@ -82,7 +86,8 @@ public:
     /* 0x0350 */ bool mShadowsEnabled;
     /* 0x0354 */ int mLmapStart;
     /* 0x0358 */ tUnknownBezierElement Unknown358[2];
-    /* 0x0360 */ char Unknown360[0xE0];
+    /* 0x0360 */ t4Matrix Unknown360; // loaded into VU1 for the normal pass (func_0038D168)
+    /* 0x03A0 */ char Unknown3A0[0xA0];
     // Three buffers that Purge frees; their element types aren't known.
     /* 0x0440 */ tUnknownVifCacheEntry* Unknown440; // 900 entries
     /* 0x0444 */ tUnknownVifCacheEntry* Unknown444; // 220 entries
