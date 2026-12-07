@@ -11,12 +11,12 @@ Snapshot as of 2026-12-08.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 11,218 | 74.26% |
-| Partial | 368 | 2.44% |
-| Not started | 3,520 | 23.30% |
+| Matching | 11,233 | 74.36% |
+| Partial | 371 | 2.46% |
+| Not started | 3,502 | 23.18% |
 | **Total** | **15,106** | |
 
-Code matched: 2,077,408 of 3,333,248 bytes (62.32%).
+Code matched: 2,079,208 of 3,333,268 bytes (62.38%).
 
 ## Per-file summary
 
@@ -176,6 +176,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `bx/appman` | 18 | 0 | 0 | 18 |
 | `camera/race/fromfrontchasealgo` | 18 | 0 | 0 | 18 |
 | `camera/trigger/cameratriggerlist` | 18 | 0 | 0 | 18 |
+| `dirtysock/lobbyhasher` | 15 | 3 | 0 | 18 |
 | `fe/festateprofile` | 17 | 1 | 0 | 18 |
 | `object/rollermodifier` | 18 | 0 | 0 | 18 |
 | `sound/monitor` | 17 | 1 | 0 | 18 |
@@ -29168,7 +29169,28 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `dirtysock/lobbyhasher`
 
-0 matching, 0 partial, 18 not started (18 total)
+15 matching, 3 partial, 0 not started (18 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `HasherCreate` | Matching | 100.00% | 168 |
+| `HasherDestroy` | Matching | 100.00% | 88 |
+| `HasherSetStrCompareFunc` | Matching | 100.00% | 8 |
+| `HasherClear` | Matching | 100.00% | 128 |
+| `HashStrCmp` | Matching | 100.00% | 120 |
+| `HashStrAdd` | Matching | 100.00% | 200 |
+| `HashStrReplace` | Matching | 100.00% | 144 |
+| `HashStrFind` | Matching | 100.00% | 128 |
+| `HashStrDel` | Matching | 100.00% | 152 |
+| `HashNumAdd` | Matching | 100.00% | 224 |
+| `HashNumFind` | Matching | 100.00% | 88 |
+| `HashNumDel` | Matching | 100.00% | 120 |
+| `HasherExpand` | Partial | 99.45% | 160 |
+| `HashStrHash` | Matching | 96.43% | 112 |
+| `HashNumReplace` | Matching | 96.15% | 104 |
+| `HasherFlush` | Partial | 76.90% | 168 |
+| `HasherEnum` | Partial | 76.46% | 192 |
+| `HasherEnumInit` | Matching | 75.00% | 16 |
 
 ### `dirtysock/lobbyutf8`
 

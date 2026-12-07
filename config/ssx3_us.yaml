@@ -4541,7 +4541,7 @@ segments:
       - [0x2e86a8, c, dirtysock/lobbyapi]
       - [0x2ebe68, c, dirtysock/tags]
       - [0x2ef028, c, dirtysock/displist]
-      - [0x2ef778, asm, dirtysock/lobbyhasher]
+      - [0x2ef778, c, dirtysock/lobbyhasher]
       - [0x2f0088, c, _UnknownLib/func_003EF088]  # needs to be sorted
       - [0x2f0090, c, _UnknownLib/func_003EF090]  # needs to be sorted
       - [0x2f0210, c, _UnknownLib/func_003EF210]  # needs to be sorted
