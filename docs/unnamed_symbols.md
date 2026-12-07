@@ -895,3 +895,9 @@ No symbol table has names for these (config/symbol_addrs.txt, the PSP map and Ju
 - `func_003DDE78` / `func_003DDF80`: set / copy the current directory (`D_00519AF0`, 0x100 bytes). A leading disc
   (`D_00450C08`, 3 characters) or host (`D_00450C50`) prefix also selects the device.
 - `D_00519AE8`: the memory FILESYS_init allocates and FILESYS_restore frees.
+## realcore/system/ps2/threads: unnamed functions and data
+
+- `func_003E5068`: undoes THREAD_init.
+- `func_003E5098`: THREAD_createparam with a null thread argument.
+- `func_003E5498`: a thread's current priority (null = main thread, -1 = calling thread).
+- `D_00450DF8`: the main THREAD (PSP static s_PspMainThread). `D_0051ED88`: the mutex THREAD_init creates.
