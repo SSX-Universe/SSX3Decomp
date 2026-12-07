@@ -45,6 +45,11 @@ int CreateThread(struct ThreadParam* param);
 int DeleteThread(int threadId);
 int StartThread(int threadId, void* arg);
 int TerminateThread(int threadId);
+int iTerminateThread(int threadId);
+int ChangeThreadPriority(int threadId, int priority);
+int iChangeThreadPriority(int threadId, int priority);
+// The linker's $gp value, for ThreadParam.gpReg.
+extern int _gp;
 int SuspendThread(int threadId);
 int SleepThread(void);
 int WakeupThread(int threadId);
