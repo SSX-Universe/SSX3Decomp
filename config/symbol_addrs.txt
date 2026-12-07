@@ -3122,6 +3122,7 @@ onCreateScreen__15cFEStateRelogin = 0x001D5078; //type:func
 onWidgetCreate__15cFEStateReloginP8cUIThing = 0x001D50E0; //type:func
 func_001A8E40__15cFEStateReloginiPv = 0x001D5138; //type:func
 onPopupEvent__15cFEStateReloginP8cUIStateUi = 0x001D5240; //type:func
+func_001BF378__15cFEStateReloginP8cUIStateUi = 0x001D5280; //type:func
 __10cFEMemCardP9cUIEnginei12tOVStateEnum = 0x001D5330; //type:func
 __10cFEMemCardP9cUIEnginei = 0x001D53B0; //type:func
 _$_10cFEMemCard = 0x001D5428; //type:func

@@ -4,6 +4,15 @@
 #include "ui/uiscreen.h"
 #include "ui/uitext.h"
 #include "bx/hashname.h"
+#include "bx/memman.h"
+#include "be/be.h"
+#include "be/beintnetwork.h"
+#include "be/belibrary.h"
+#include "fe/festatenetaccount.h"
+#include "fe/festatenetconfig.h"
+#include "fe/fereal.h"
+#include "main/ssxapp.h"
+#include "online/lobbyman.h"
 
 INCLUDE_ASM("fe/festaterelogin", __15cFEStateReloginP9cUIEngine);
 #ifdef SKIP_ASM
@@ -35,6 +44,34 @@ void cFEStateRelogin::onWidgetCreate(cUIThing* widget)
 #endif
 
 INCLUDE_ASM("fe/festaterelogin", func_001A8E40__15cFEStateReloginiPv);
+#ifdef SKIP_ASM
+// The online screens' events: the ones the reconnection handles itself.
+int cFEStateRelogin::func_001A8E40(int event, void* data)
+{
+    switch (event) {
+    case 0xC9:
+        LobbyMan::mLobbyMan->func_0025C610();
+        break;
+    case 0xD4:
+        LobbyMan::mLobbyMan->func_0025CD50(LobbyMan::mLobbyMan->Unknown80);
+        break;
+    case 0x101:
+        func_001A8A40(new ("cFEStateOnlineMainMenu", 0, 0) cFEStateOnlineMainMenu(mpEngine));
+        break;
+    case 0x111: {
+        SSXApp->BE->getInterface(kInt_Network);
+        tBENetworkDB& options = cBENetworkInterface::networkOpt;
+        LobbyMan::mLobbyMan->func_0025FD50(options.bIsRankedGame, options.bIsHost == false, options.bIsHost != false,
+                                           reinterpret_cast<int>(&options.Unknown330),
+                                           reinterpret_cast<int>(&options.Unknown3DC));
+        break;
+    }
+    default:
+        return cFEStateLogin::func_001A8E40(event, data);
+    }
+    return 0;
+}
+#endif
 
 INCLUDE_ASM("fe/festaterelogin", onPopupEvent__15cFEStateReloginP8cUIStateUi);
 #ifdef SKIP_ASM
@@ -49,7 +86,22 @@ void cFEStateRelogin::onPopupEvent(cUIState* popup, unsigned int event)
 }
 #endif
 
-INCLUDE_ASM("fe/festaterelogin", func_001D5280);
+INCLUDE_ASM("fe/festaterelogin", func_001BF378__15cFEStateReloginP8cUIStateUi);
+#ifdef SKIP_ASM
+// Accepting the popup drops back and opens the network configuration.
+void cFEStateRelogin::func_001BF378(cUIState* popup, unsigned int event)
+{
+    if (event == 0xF || event == 0x14) {
+        cFEStateNet::onPopupEvent(popup, event);
+        mpEngine->getStateStack()->func_0039F698();
+        mpEngine->getStateStack()->getCurrentState()->setPendingDelete(true);
+        func_002591B8()->func_002636F0(0);
+        func_001A8A40(new ("cFEStateNetConfig", 0, 0) cFEStateNetConfig(mpEngine));
+    } else {
+        cFEStateNet::onPopupEvent(popup, event);
+    }
+}
+#endif
 
 INCLUDE_RODATA("fe/festaterelogin", D_00467778);
 
