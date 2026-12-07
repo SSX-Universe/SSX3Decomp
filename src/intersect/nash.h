@@ -49,6 +49,25 @@ struct CellKey {
                box.MaxPoint.y <= ((y + 1) + 0.2f) * size && box.MaxPoint.z <= ((z + 1) + 0.2f) * size;
     }
 
+    // The same cell at the same level (PSP name).
+    bool operator==(const CellKey& other) const
+    {
+        return level == other.level && x == other.x && y == other.y && z == other.z;
+    }
+
+    // Whether the other key's cell is this one or lies inside it (PSP name).
+    bool ischildorself(const CellKey& other) const
+    {
+        int shift = level - other.level;
+        if (shift < 0) {
+            return false;
+        }
+        if (shift == 0) {
+            return other.x == x && other.y == y && other.z == z;
+        }
+        return (other.x >> shift) == x && (other.y >> shift) == y && (other.z >> shift) == z;
+    }
+
     // The key of the cell one level up that holds this one (PSP name).
     CellKey parent() const
     {
@@ -105,9 +124,19 @@ public:
 class Cell {
 public:
     Cell() { MEM_fill(children, 0, sizeof(children)); }
+    // A cell at key with one child already in place, the cell at childKey (PSP signature).
+    Cell(const CellKey& childKey, Cell* child, const CellKey& key)
+    {
+        int x = childKey.x - key.x * 2;
+        int y = childKey.y - key.y * 2;
+        int z = childKey.z - key.z * 2;
+        MEM_fill(children, 0, sizeof(children));
+        children[x][y][z] = child;
+    }
 
     void addnode(NodeType type, Node* node, const CellKey& key, const CellKey& cellKey);
     void remnode(NodeType type, Node* node, const CellKey& key, const CellKey& cellKey);
+    void movenode(NodeType type, Node* node, const CellKey& oldKey, const CellKey& newKey, const CellKey& cellKey);
 
     // Calls the callback on this cell and on the cells below it.
     template <class T> void descend(const T& callback) const;
@@ -273,6 +302,18 @@ public:
         if (rootcell->empty()) {
             delete rootcell;
             rootcell = 0;
+        }
+    }
+
+    // Moves a node between two cells of this tree, rebuilding the path when the tree does not reach the new one
+    // (PSP name).
+    void movenode(NodeType type, Node* node, const CellKey& oldKey, const CellKey& newKey)
+    {
+        if (!rootkey.ischildorself(newKey)) {
+            remnode(type, node, oldKey);
+            addnode(type, node, newKey);
+        } else {
+            rootcell->movenode(type, node, oldKey, newKey, rootkey);
         }
     }
 
