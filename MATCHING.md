@@ -11,12 +11,12 @@ Snapshot as of 2026-12-07.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 10,654 | 70.53% |
-| Partial | 352 | 2.33% |
-| Not started | 4,100 | 27.14% |
+| Matching | 10,718 | 70.95% |
+| Partial | 351 | 2.32% |
+| Not started | 4,037 | 26.72% |
 | **Total** | **15,106** | |
 
-Code matched: 1,950,040 of 3,333,236 bytes (58.50%).
+Code matched: 1,950,672 of 3,333,236 bytes (58.52%).
 
 ## Per-file summary
 
@@ -24,7 +24,7 @@ Only files with at least one Matching or Partial function are listed here; files
 
 | File | Matching | Partial | Not started | Total |
 |---|---|---|---|---|
-| `worldpainter/worldpainterquery` | 175 | 0 | 63 | 238 |
+| `worldpainter/worldpainterquery` | 238 | 0 | 0 | 238 |
 | `util/menu` | 168 | 5 | 0 | 173 |
 | `scripter/ssxscriptengine` | 170 | 2 | 0 | 172 |
 | `online/lobbyman` | 152 | 4 | 30 | 186 |
@@ -256,7 +256,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `util/consoleconfig` | 11 | 0 | 0 | 11 |
 | `util/ssxstatsman` | 11 | 0 | 0 | 11 |
 | `visualfx/snowfall` | 8 | 3 | 0 | 11 |
-| `visualfx/worldlightman` | 9 | 2 | 1 | 12 |
+| `visualfx/worldlightman` | 10 | 1 | 1 | 12 |
 | `world/streamman` | 11 | 0 | 0 | 11 |
 | `ai/control/gatecontrol` | 10 | 0 | 0 | 10 |
 | `animation/animdatabase` | 10 | 0 | 0 | 10 |
@@ -37442,7 +37442,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `visualfx/worldlightman`
 
-9 matching, 2 partial, 1 not started (12 total)
+10 matching, 1 partial, 1 not started (12 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -37453,10 +37453,10 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cWorldLightMan::IntersectLights(t4Vector const &, cOverlapList *, tLightRecord **, int)` | Matching | 99.12% | 456 |
 | `cWorldLightMan::initLightCache` | Matching | 98.43% | 280 |
 | `cWorldLightMan::evictHashTableEntry(int)` | Matching | 97.50% | 160 |
+| `cWorldLightMan::func_002F5A70(int)` | Matching | 96.88% | 128 |
 | `cWorldLightMan::func_002F5AF0(t4Vector const &, cOverlapList *, cIrradiance *, int)` | Matching | 96.67% | 120 |
 | `cWorldLightMan::purgeLightCache` | Matching | 95.00% | 80 |
 | `cWorldLightMan::flushOverlapCache` | Matching | 92.86% | 56 |
-| `cWorldLightMan::func_002F5A70(int)` | Partial | 72.34% | 128 |
 
 ### `world/chunkresolve`
 
@@ -37713,10 +37713,73 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `worldpainter/worldpainterquery`
 
-175 matching, 0 partial, 63 not started (238 total)
+238 matching, 0 partial, 0 not started (238 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `tWPInGameData::Type` | Matching | 100.00% | 8 |
+| `tWPInGameData::Value` | Matching | 100.00% | 8 |
+| `tWPInGameData::MixPreset` | Matching | 100.00% | 8 |
+| `tWPInGameData::BankID` | Matching | 100.00% | 8 |
+| `tWPInGameData::SpeechID` | Matching | 100.00% | 8 |
+| `tWPInGameData::DrawDistance` | Matching | 100.00% | 8 |
+| `tWPInGameData::FogDensity` | Matching | 100.00% | 8 |
+| `tWPInGameData::FogNear` | Matching | 100.00% | 8 |
+| `tWPInGameData::FogFar` | Matching | 100.00% | 8 |
+| `tWPInGameData::FogColourR` | Matching | 100.00% | 8 |
+| `tWPInGameData::FogColourG` | Matching | 100.00% | 8 |
+| `tWPInGameData::FogColourB` | Matching | 100.00% | 8 |
+| `tWPInGameData::LightGlowCutoff` | Matching | 100.00% | 8 |
+| `tWPInGameData::LightGlowCutoffScale` | Matching | 100.00% | 8 |
+| `tWPInGameData::LightGlowCopyIntensity` | Matching | 100.00% | 8 |
+| `tWPInGameData::LightGlowSourceIntensity` | Matching | 100.00% | 8 |
+| `tWPInGameData::LightGlowFrameIntensity` | Matching | 100.00% | 8 |
+| `tWPInGameData::LightGlowBlend2` | Matching | 100.00% | 8 |
+| `tWPInGameData::LightGlowBlend3` | Matching | 100.00% | 8 |
+| `tWPInGameData::ScreenTintScaleR` | Matching | 100.00% | 8 |
+| `tWPInGameData::ScreenTintScaleG` | Matching | 100.00% | 8 |
+| `tWPInGameData::ScreenTintScaleB` | Matching | 100.00% | 8 |
+| `tWPInGameData::ScreenTintOffsetR` | Matching | 100.00% | 8 |
+| `tWPInGameData::ScreenTintOffsetG` | Matching | 100.00% | 8 |
+| `tWPInGameData::ScreenTintOffsetB` | Matching | 100.00% | 8 |
+| `tWPInGameData::SkyBoxRotation` | Matching | 100.00% | 8 |
+| `tWPInGameData::SunPitchOffset` | Matching | 100.00% | 8 |
+| `tWPInGameData::SunYawOffset` | Matching | 100.00% | 8 |
+| `tWPInGameData::SunColorR` | Matching | 100.00% | 8 |
+| `tWPInGameData::SunColorG` | Matching | 100.00% | 8 |
+| `tWPInGameData::SunColorB` | Matching | 100.00% | 8 |
+| `tWPInGameData::SunIntensity` | Matching | 100.00% | 8 |
+| `tWPInGameData::SunType` | Matching | 100.00% | 8 |
+| `tWPInGameData::LensIntensity` | Matching | 100.00% | 8 |
+| `tWPInGameData::SunRadius` | Matching | 100.00% | 8 |
+| `tWPInGameData::SnowSparkleDensity` | Matching | 100.00% | 8 |
+| `tWPInGameData::LightIrradianceName` | Matching | 100.00% | 8 |
+| `tWPInGameData::ShadowIrradianceName` | Matching | 100.00% | 8 |
+| `tWPInGameData::TunnelIrradianceName` | Matching | 100.00% | 8 |
+| `tWPInGameData::ObjectIrradianceName` | Matching | 100.00% | 8 |
+| `tWPInGameData::AmbientLightIntensityOffset` | Matching | 100.00% | 8 |
+| `tWPInGameData::RimLightIntensityOffset` | Matching | 100.00% | 8 |
+| `tWPInGameData::SnowIntensity` | Matching | 100.00% | 8 |
+| `tWPInGameData::FlakeSize` | Matching | 100.00% | 8 |
+| `tWPInGameData::WindIntensity` | Matching | 100.00% | 8 |
+| `tWPInGameData::WindRotation` | Matching | 100.00% | 8 |
+| `tWPInGameData::PlayerWindIntensity` | Matching | 100.00% | 8 |
+| `tWPInGameData::Temperature` | Matching | 100.00% | 8 |
+| `tWPInGameData::SnowFlurries` | Matching | 100.00% | 8 |
+| `tWPInGameData::SnowGravityMultiplier` | Matching | 100.00% | 8 |
+| `tWPInGameData::SnowFluffItensity` | Matching | 100.00% | 8 |
+| `tWPInGameData::SnowFluffWindIntensity` | Matching | 100.00% | 8 |
+| `tWPInGameData::LightningChance` | Matching | 100.00% | 8 |
+| `tWPInGameData::SnowFlakeColourA` | Matching | 100.00% | 8 |
+| `tWPInGameData::SnowFlakeColourR` | Matching | 100.00% | 8 |
+| `tWPInGameData::SnowFlakeColourG` | Matching | 100.00% | 8 |
+| `tWPInGameData::SnowFlakeColourB` | Matching | 100.00% | 8 |
+| `tWPInGameData::SnowFluffColourA` | Matching | 100.00% | 8 |
+| `tWPInGameData::SnowFluffColourR` | Matching | 100.00% | 8 |
+| `tWPInGameData::SnowFluffColourG` | Matching | 100.00% | 8 |
+| `tWPInGameData::SnowFluffColourB` | Matching | 100.00% | 8 |
+| `tWPInGameData::Level` | Matching | 100.00% | 8 |
+| `tWPInGameData::PointRate` | Matching | 100.00% | 8 |
 | `tWPInGameData_MusicTrigger::blend(tWPData const *, float)` | Matching | 100.00% | 200 |
 | `tWPInGameData_Camera::blend(tWPData const *, float)` | Matching | 100.00% | 144 |
 | `tWPInGameData_Fog::blend(tWPData const *, float)` | Matching | 100.00% | 304 |
