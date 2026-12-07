@@ -1,6 +1,8 @@
 #include "common.h"
 #include "main/game.h"
 #include "intersect/nash.h"
+#include "main/occlude.h"
+#include "render/ps2graphicsman.h"
 #include "object/flexrailnode.h"
 #include "object/instancenode.h"
 #include "world/worldcache.h"
@@ -33,11 +35,16 @@
 
 // func_00229F30 and func_00229F88 are hand-written VU0 asm in the original: left as asm
 // (docs/problematic_functions.md).
+// Sets VU0 up for the frustum tests with the clip and guard band matrices (unnamed).
+void func_00229F30(const t4Matrix& clipmatrix, const t4Matrix& guardbandmat);
+// Empty on the PS2; called with the camera box (unnamed).
+void func_00229F80(const tBoundBox& box);
+
 INCLUDE_ASM("main/gamerender", func_00229F30__FRC8t4MatrixT0);
 
-INCLUDE_ASM("main/gamerender", func_00229F80__Fv);
+INCLUDE_ASM("main/gamerender", func_00229F80__FRC9tBoundBox);
 #ifdef SKIP_ASM
-void func_00229F80() {}
+void func_00229F80(const tBoundBox& box) {}
 #endif
 
 INCLUDE_ASM("main/gamerender", func_00229F88__FiRC8t4VectorRC8t4Matrix);
@@ -296,9 +303,42 @@ void FrustumIntersector::AddAllTypedInside(CellClipT* cells, int count)
 }
 #endif
 
-INCLUDE_ASM("main/gamerender", func_0022A830);
+INCLUDE_ASM("main/gamerender", __cl__C15FrustumCallbackRCQ24nash4CellRCQ24nash7CellKey);
 
 INCLUDE_ASM("main/gamerender", __18FrustumIntersectorPQ24nash4NashR13cOcclusionManRC9tBoundBoxP6cWorld);
+#ifdef SKIP_ASM
+// Sorts the world's cells, then their patches, instances and typed nodes, into inside and crossing the view
+// frustum (PSP name and parameters).
+FrustumIntersector::FrustumIntersector(nash::Nash* nash, cOcclusionMan& om, const tBoundBox& b, cWorld* w)
+    : occlusionman(om), camerabox(b), world(w)
+{
+    numcellsinside = 0;
+    numcellscrossing = 0;
+    numinstancesinside = 0;
+    numinstancescrossing = 0;
+    numpatchesinside = 0;
+    numpatchescrossing = 0;
+    numfogvolumesinside = 0;
+    numfogvolumescrossing = 0;
+    numlighthalosinside = 0;
+    numlighthaloscrossing = 0;
+    lastinstance = 0;
+    lastpatch = 0;
+    lastfogvolume = 0;
+    clipmatrix = cGraphicsMan::TheGraphicsMan->GetNetMatrix();
+    guardbandmat = static_cast<cPS2GraphicsMan*>(cGraphicsMan::TheGraphicsMan)->Unknown5800;
+    occlusionman.updateView(camerabox);
+    func_00229F30(clipmatrix, guardbandmat);
+    func_00229F80(camerabox);
+    nash->traverse(FrustumCallback(*this, occlusionman, occlusionman.getVisMask(), false));
+    AddAllPatchesInside(cellsinside, numcellsinside);
+    AddAllInstancesInside(cellsinside, numcellsinside);
+    AddAllTypedInside(cellsinside, numcellsinside);
+    AddAllPatchesCrossing(cellscrossing, numcellscrossing);
+    AddAllInstancesCrossing(cellscrossing, numcellscrossing);
+    AddAllTypedCrossing(cellscrossing, numcellscrossing);
+}
+#endif
 
 INCLUDE_ASM("main/gamerender", render__5cGame);
 #ifdef SKIP_ASM

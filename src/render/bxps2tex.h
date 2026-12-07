@@ -130,6 +130,7 @@ void func_0038F738(void* ptr, int size, int mode);
 // array inside cPSPGraphicsMan). Only the members used by decompiled code are declared.
 class cPS2TexMan {
 public:
+    void func_003673D0(); // unnamed; empty on the PS2 (cPS2GraphicsMan::DrawFrame calls it)
     void NewBindTexID(int id);
     int NewNonBindTexID();
     void DeleteNonBindTexID(int id);

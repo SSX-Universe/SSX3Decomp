@@ -148,6 +148,9 @@ public:
     struct tUnknownMenuVertex* func_0037A260(int numVertices);
     void func_0037A430();
     void func_0037D968();
+    // Unnamed: draws one wake segment, between lines seg and nextSeg (RenderBoardWake calls it per segment).
+    void func_003885E0(tBoardWakeVertex** verts, int currentLine, int maxLines, int numLines, int seg, int nextSeg,
+                       float taperStart, float taperStep);
     // Unnamed: called for each saved entry while the defer manager chains layers 6 and 9.
     void func_0036AC00(int index, unsigned long** chain, char** upload);
     void func_0036C790(int index, unsigned long** chain, char** upload);
@@ -164,6 +167,9 @@ public:
     virtual t4Vector GetScreenCoord(const t4Vector& pos);
     virtual void GetMeshQuad(const tInstanceRecord* instance, int mesh, t3Vector* verts, t2Vector* uvs, tARGB* colours);
     virtual void RenderParticleEmitter(const tParticleEmitter& emitter);
+    virtual void DrawFrame();
+    virtual void RenderBoardWake(tBoardWakeVertex** verts, int numSegs, int currentLine, int maxLines, int numLines,
+                                 float taperStart, float taperStep);
     // July 17 prototype inline: queues the packet from start to end with the current draw state and scissor.
     // Retail skips it when the queue is full (the prototype asserts) and then steps past a quadword.
     void AddDMAToWorld(unsigned long* start, unsigned long* end, bool flag)
@@ -304,10 +310,16 @@ public:
     /* 0x59F8 */ unsigned int ScreenFade; // 128 is black, 0 full brightness
     /* 0x59FC */ char Unknown59FC[0x4];
     /* 0x5A00 */ unsigned long* Unknown5A00; // where the next DMA packet is written
-    /* 0x5A04 */ char Unknown5A04[0xC];
-    /* 0x5A10 */ int Unknown5A10;
+    /* 0x5A04 */ unsigned long* Unknown5A04; // the start of this frame's packet buffer
+    /* 0x5A08 */ char Unknown5A08[0x4];
+    /* 0x5A0C */ char* Unknown5A0C; // two 0xCCC80-byte packet buffers, one per frame (DrawFrame swaps them)
+    /* 0x5A10 */ int Unknown5A10;   // which packet buffer this frame writes
     /* 0x5A14 */ char* Unknown5A14; // where the next texture upload is written (cPS2DeferManager::func_00363490)
-    char Unknown5A18[0x18];
+    /* 0x5A18 */ char* Unknown5A18; // the start of this frame's upload buffer
+    /* 0x5A1C */ char Unknown5A1C[0x4];
+    /* 0x5A20 */ char* Unknown5A20; // two 0x26600-byte texture upload buffers
+    /* 0x5A24 */ int Unknown5A24;   // which upload buffer this frame writes
+    /* 0x5A28 */ char Unknown5A28[0x8];
     /* 0x5A30 */ unsigned int Unknown5A30; // the frame buffer's width in pixels (XYOFFSET centres on it)
     /* 0x5A34 */ unsigned int Unknown5A34; // its height
     /* 0x5A38 */ char Unknown5A38[0x4];
@@ -321,14 +333,21 @@ public:
     /* 0x5A84 */ unsigned int Unknown5A84; // the frame buffer's base page (FRAME register)
     /* 0x5A88 */ char Unknown5A88[0x4];
     /* 0x5A8C */ volatile int Unknown5A8C; // a state the interrupt handlers move on
-    /* 0x5A90 */ int Unknown5A90[2];
-    /* 0x5A98 */ char Unknown5A98[0x20];
+    /* 0x5A90 */ volatile int Unknown5A90[2];
+    /* 0x5A98 */ char Unknown5A98[0xC];
+    // The frame handed to the interrupt handlers by DrawFrame.
+    /* 0x5AA4 */ volatile int Unknown5AA4;   // its packet buffer index (read by the interrupt handlers)
+    /* 0x5AA8 */ unsigned long* Unknown5AA8; // its packet chain start
+    /* 0x5AAC */ unsigned int Unknown5AAC;   // the chain head func_00363490 returns
+    /* 0x5AB0 */ char* Unknown5AB0;          // its upload buffer start
+    /* 0x5AB4 */ char* Unknown5AB4;          // the upload head func_00363490 returns
     /* 0x5AB8 */ int Unknown5AB8; // GS interrupts to wait for while Unknown5A8C is 4
     /* 0x5ABC */ int Unknown5ABC; // GS interrupts counted so far
     /* 0x5AC0 */ int IntcHandlerId; // the GS interrupt handler
     /* 0x5AC4 */ int DmacHandlerId; // the DMA channel 0 handler
     /* 0x5AC8 */ int SemaId; // signalled from the interrupt handlers
-    /* 0x5ACC */ char Unknown5ACC[0x1014];
+    /* 0x5ACC */ int Unknown5ACC; // a semaphore guarding the frame hand-over (DrawFrame)
+    /* 0x5AD0 */ char Unknown5AD0[0x1010];
     /* 0x6AE0 */ unsigned int ScreenClearColour; // 0xBBGGRR
     /* 0x6AE4 */ char Unknown6AE4[0xC];
     /* 0x6AF0 */ t4Matrix Unknown6AF0;

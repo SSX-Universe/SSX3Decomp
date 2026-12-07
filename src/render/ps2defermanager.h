@@ -77,6 +77,7 @@ public:
     void func_003645B8(const t4Matrix* matrices);
     // Unnamed: builds the frame's DMA chain from the sorted entries, layer by layer (cPS2GraphicsMan::DrawFrame).
     void func_00363490(unsigned long** chain, unsigned int* head, char** upload, char** uploadHead);
+    void func_00362CC8(); // unnamed: clears the packet queue and invalidates the hash tables (start of a frame)
     void func_00362DE8();                                                          // unnamed
     void func_00363C20(const cDrawStateList* drawStateList, int unknown, unsigned long** chain); // unnamed
     void func_00364050();                                                          // unnamed

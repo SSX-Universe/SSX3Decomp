@@ -7,6 +7,7 @@
 class tUnknownPS2IntC {
 public:
     enum { kMaxInterrupts = 16, kMaxDMAs = 16 };
+    void func_00361F90(); // unnamed; empty on the PS2 (cPS2GraphicsMan::DrawFrame calls it)
 
     void func_00361E30(); // unnamed; installs the VIF1 (5) and VU1 (7) interrupt handlers
     void func_00361E80(); // unnamed; removes them

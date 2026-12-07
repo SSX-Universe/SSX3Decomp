@@ -58,9 +58,9 @@ void tUnknownPS2IntC::func_00361F60()
 }
 #endif
 
-INCLUDE_ASM("render/bxps2intc", func_00361F90__Fv);
+INCLUDE_ASM("render/bxps2intc", func_00361F90__15tUnknownPS2IntC);
 #ifdef SKIP_ASM
-void func_00361F90() {}
+void tUnknownPS2IntC::func_00361F90() {}
 #endif
 
 INCLUDE_ASM("render/bxps2intc", func_00361F98__15tUnknownPS2IntCiPFi_ii);

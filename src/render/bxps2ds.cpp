@@ -165,7 +165,7 @@ void tUnknownDMAChainer::func_00362978(unsigned int address, unsigned int tail)
 
 INCLUDE_ASM("render/bxps2ds", func_003629B8);
 
-INCLUDE_ASM("render/bxps2ds", func_00362CC8);
+INCLUDE_ASM("render/bxps2ds", func_00362CC8__16cPS2DeferManager);
 
 INCLUDE_ASM("render/bxps2ds", func_00362DE8__16cPS2DeferManager);
 

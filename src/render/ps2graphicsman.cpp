@@ -14,6 +14,7 @@
 #include "bx/memman.h"
 #include "eekernel.h"
 #include "render/bxps2tex.h"
+#include "render/bxps2intc.h"
 #include "render/ps2defermanager.h"
 #include "visualfx/transitionman.h"
 #include "render/rendertoggles.h"
@@ -317,6 +318,43 @@ void cPS2GraphicsMan::SetTVDisplayFormat(const tTVDisplayFormat& format)
 #endif
 
 INCLUDE_ASM("render/ps2graphicsman", DrawFrame__15cPS2GraphicsMan);
+#ifdef SKIP_ASM
+// 97.67%: registers and the order of the buffer swap's stores. See docs/problematic_functions.md.
+// Ends the frame: builds the DMA chain from the deferred packets, hands it to the interrupt handlers, then
+// switches to the other packet and upload buffers and resets the draw state for the next frame.
+void cPS2GraphicsMan::DrawFrame()
+{
+    static_cast<cGraphicsMan*>(this)->SetViewportWindow(tRect(0.0f, 0.0f, GetScreenWidth(), GetScreenHeight()), true);
+    RestoreFrameLock();
+    unsigned long* chain = Unknown5A00;
+    char* upload = Unknown5A14;
+    char* uploadHead;
+    unsigned int head;
+    mpDeferMan->func_00363490(&Unknown5A00, &head, &Unknown5A14, &uploadHead);
+    WaitSema(Unknown5ACC);
+    Unknown5AA4 = Unknown5A10;
+    Unknown5AAC = head;
+    Unknown5AB4 = uploadHead;
+    Unknown5AA8 = chain;
+    Unknown5AB0 = upload;
+    Unknown5A90[Unknown5AA4] = 2;
+    SignalSema(Unknown5ACC);
+    SignalSema(SemaId);
+    Unknown5A10 = !Unknown5A10;
+    Unknown5A24 = !Unknown5A24;
+    unsigned long* packets = reinterpret_cast<unsigned long*>(Unknown5A0C + Unknown5A10 * 0xCCC80);
+    Unknown5A14 = Unknown5A20 + Unknown5A24 * 0x26600;
+    Unknown5A00 = Unknown5A04 = packets;
+    Unknown5A18 = Unknown5A14;
+    InvalidDCache(packets, reinterpret_cast<char*>(packets) + 0xCCC80);
+    InvalidDCache(Unknown5A14, Unknown5A14 + 0x26600);
+    SetDefaultDrawState();
+    mpDeferMan->func_00362CC8();
+    mpTexMan->func_003673D0();
+    static_cast<cGraphicsMan*>(this)->SetViewportWindow(tRect(0.0f, 0.0f, GetScreenWidth(), GetScreenHeight()), true);
+    D_005059D8.func_00361F90();
+}
+#endif
 
 INCLUDE_ASM("render/ps2graphicsman", DrawSprite__15cPS2GraphicsManRC8t4VectorRC8t2VectorN22RC5tARGB);
 #ifdef SKIP_ASM
@@ -1967,8 +2005,30 @@ INCLUDE_ASM("render/ps2graphicsman", RenderMultipleBoardTrails__15cPS2GraphicsMa
 INCLUDE_ASM("render/ps2graphicsman", func_00387EC0__15cPS2GraphicsManPCvT1iiibff);
 
 INCLUDE_ASM("render/ps2graphicsman", RenderBoardWake__15cPS2GraphicsManPP16tBoardWakeVertexiiiiff);
+#ifdef SKIP_ASM
+// 98.00%: registers in the AddDMAToWorld inline. See docs/problematic_functions.md.
+// Draws the wake strips segment by segment into one packet, then restores the default draw state.
+void cPS2GraphicsMan::RenderBoardWake(tBoardWakeVertex** verts, int numSegs, int currentLine, int maxLines,
+                                      int numLines, float taperStart, float taperStep)
+{
+    CurrentDrawState()->Unknown0[0] = (CurrentDrawState()->Unknown0[0] & ~0x3C0) | 0xC0;
+    CurrentDrawState()->UnknownC &= 0xC0000000;
+    if (Unknown6B90 == 0) {
+        func_0037D968();
+    }
+    unsigned long* start = Unknown5A00;
+    MEM_fill(D_004A5B84, 0, 0x30);
+    for (int i = 0; i < numSegs - 1; i++) {
+        func_003885E0(verts, currentLine, maxLines, numLines, i, i + 1, taperStart, taperStep);
+    }
+    AddDMAToWorld(start, Unknown5A00, false);
+    CurrentDrawState()->Unknown0[0] &= ~0x3C0;
+    CurrentDrawState()->UnknownC &= 0xC0000000;
+    SetDefaultDrawState();
+}
+#endif
 
-INCLUDE_ASM("render/ps2graphicsman", func_003885E0);
+INCLUDE_ASM("render/ps2graphicsman", func_003885E0__15cPS2GraphicsManPP16tBoardWakeVertexiiiiiff);
 
 INCLUDE_ASM("render/ps2graphicsman", GetTexel__15cPS2GraphicsManUiff13eGMFilterMode);
 

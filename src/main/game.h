@@ -14,6 +14,7 @@ struct tInstanceRecord;
 struct tPatchRecord;
 namespace nash {
 class Cell;
+struct CellKey;
 class Nash;
 }
 class cWorld;
@@ -24,6 +25,24 @@ struct tBoundBox;
 struct CellClipT {
     /* 0x0 */ const nash::Cell* pCell;
     /* 0x4 */ unsigned int uVisMask;
+};
+
+class FrustumIntersector;
+
+// Walks the cells of a Nash tree for a FrustumIntersector, sorting them into inside and crossing (PSP name and
+// members). Size 0x10.
+class FrustumCallback {
+public:
+    FrustumCallback(FrustumIntersector& fi, cOcclusionMan& om, unsigned int visMask, bool flag)
+        : frustumintersector(fi), occlusionman(om), vismask(visMask), unknown(flag)
+    {
+    }
+    void operator()(const nash::Cell& cell, const nash::CellKey& key) const;
+
+    /* 0x0 */ FrustumIntersector& frustumintersector;
+    /* 0x4 */ cOcclusionMan& occlusionman;
+    /* 0x8 */ unsigned int vismask;
+    /* 0xC */ int unknown; // a bool in the PSP build; stored as a word here
 };
 
 // What the camera frustum contains (PSP name and members; the PS2 layout is 0x40 shorter before the halo lists).
@@ -92,7 +111,12 @@ public:
         return lighthaloscrossing;
     }
 
-    /* 0x0000 */ char Unknown0000[0x90]; // occlusionman, camerabox and the two frustum intersectors in the PSP build
+    /* 0x0000 */ cOcclusionMan& occlusionman; // PSP name
+    /* 0x0004 */ const tBoundBox& camerabox;  // PSP name
+    /* 0x0008 */ char Unknown0008[0x8];
+    // The PS2 keeps two matrices where the PSP has its two PSPFrustumAABBIntersectors (VFIntersect, GFIntersect).
+    /* 0x0010 */ t4Matrix clipmatrix;   // the graphics manager's net matrix (PSP local name)
+    /* 0x0050 */ t4Matrix guardbandmat; // cPS2GraphicsMan::Unknown5800 (PSP local name)
     /* 0x0090 */ cWorld* world;           // PSP 0xD0
     /* 0x0094 */ int numcellsinside;
     /* 0x0098 */ CellClipT cellsinside[512];

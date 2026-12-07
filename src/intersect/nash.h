@@ -296,6 +296,14 @@ public:
 
     void addnode(NodeType type, Node* node, const CellKey& key);
 
+    // Calls the callback on the root cell, if the tree has one (PSP name; the callback walks the cells itself).
+    template <class T> void traverse(const T& callback) const
+    {
+        if (rootcell) {
+            callback(*rootcell, rootkey);
+        }
+    }
+
     // Takes a node out of the tree, freeing the root cell once nothing is left in it.
     void remnode(NodeType type, Node* node, const CellKey& key)
     {
@@ -343,6 +351,19 @@ public:
         octant[1][0][1].query(crossingcallback, insidecallback, test);
         octant[1][1][0].query(crossingcallback, insidecallback, test);
         octant[1][1][1].query(crossingcallback, insidecallback, test);
+    }
+
+    // Calls the callback on all eight trees (PSP name).
+    template <class T> void traverse(const T& callback) const
+    {
+        octant[0][0][0].traverse(callback);
+        octant[0][0][1].traverse(callback);
+        octant[0][1][0].traverse(callback);
+        octant[0][1][1].traverse(callback);
+        octant[1][0][0].traverse(callback);
+        octant[1][0][1].traverse(callback);
+        octant[1][1][0].traverse(callback);
+        octant[1][1][1].traverse(callback);
     }
 
     // Moves a node from the cells its old bounds covered to those of its new bounds.

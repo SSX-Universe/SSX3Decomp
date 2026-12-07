@@ -711,9 +711,9 @@ void cPS2TexMan::func_00367360()
 }
 #endif
 
-INCLUDE_ASM("render/bxps2tex", func_003673D0__Fv);
+INCLUDE_ASM("render/bxps2tex", func_003673D0__10cPS2TexMan);
 #ifdef SKIP_ASM
-void func_003673D0() {}
+void cPS2TexMan::func_003673D0() {}
 #endif
 
 INCLUDE_ASM("render/bxps2tex", func_003673D8__10cPS2TexMani);

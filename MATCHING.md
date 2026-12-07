@@ -11,12 +11,12 @@ Snapshot as of 2026-12-08.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 11,174 | 73.97% |
-| Partial | 366 | 2.42% |
-| Not started | 3,566 | 23.61% |
+| Matching | 11,175 | 73.98% |
+| Partial | 368 | 2.44% |
+| Not started | 3,563 | 23.59% |
 | **Total** | **15,106** | |
 
-Code matched: 2,072,816 of 3,333,248 bytes (62.19%).
+Code matched: 2,073,376 of 3,333,248 bytes (62.20%).
 
 ## Per-file summary
 
@@ -38,7 +38,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ai/rider` | 97 | 7 | 2 | 106 |
 | `sound/ssxSpeech` | 101 | 1 | 0 | 102 |
 | `be/beintreward` | 101 | 0 | 0 | 101 |
-| `render/ps2graphicsman` | 76 | 17 | 40 | 133 |
+| `render/ps2graphicsman` | 76 | 19 | 38 | 133 |
 | `util/bxps2memcard` | 91 | 0 | 2 | 93 |
 | `fe/festatenetaccount` | 85 | 3 | 1 | 89 |
 | `fe/festatenetmainmenu` | 83 | 5 | 0 | 88 |
@@ -151,6 +151,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `render/font` | 21 | 0 | 0 | 21 |
 | `render/irradiance` | 18 | 3 | 2 | 23 |
 | `ai/ridercontrol` | 18 | 2 | 1 | 21 |
+| `main/gamerender` | 17 | 3 | 3 | 23 |
 | `realcore/file/cmn/hlafile` | 20 | 0 | 0 | 20 |
 | `replay/playbackman` | 20 | 0 | 0 | 20 |
 | `visualfx/dynamicsprayfx` | 18 | 2 | 0 | 20 |
@@ -162,7 +163,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `dirtysock/displist` | 19 | 0 | 0 | 19 |
 | `dirtysock/tags` | 19 | 0 | 26 | 45 |
 | `fe/ovstatereplay` | 17 | 2 | 0 | 19 |
-| `main/gamerender` | 16 | 3 | 4 | 23 |
 | `movie/movieplayer` | 18 | 1 | 0 | 19 |
 | `realcore/file/cmn/hlsfile` | 19 | 0 | 0 | 19 |
 | `render/ps2bezierman` | 12 | 7 | 0 | 19 |
@@ -32023,17 +32023,18 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `main/gamerender`
 
-16 matching, 3 partial, 4 not started (23 total)
+17 matching, 3 partial, 3 not started (23 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_00229F80()` | Matching | 100.00% | 8 |
+| `func_00229F80(const tBoundBox&)` | Matching | 100.00% | 8 |
 | `FrustumIntersector::crossinginstance(tInstanceRecord *, unsigned int)` | Matching | 100.00% | 352 |
 | `FrustumIntersector::AddAllTypedCrossing(CellClipT *, int)` | Matching | 100.00% | 248 |
 | `FrustumIntersector::AddAllTypedInside(CellClipT *, int)` | Matching | 100.00% | 192 |
 | `cUnknownPatchPass::~cUnknownPatchPass(void)` | Matching | 100.00% | 88 |
 | `cUnknownPatchPass::cUnknownPatchPass(void)` | Matching | 99.98% | 520 |
 | `cGame::renderModels(FrustumIntersector const &)` | Matching | 99.92% | 312 |
+| `FrustumIntersector::FrustumIntersector(nash::Nash *, cOcclusionMan &, tBoundBox const &, cWorld *)` | Matching | 99.27% | 560 |
 | `FrustumIntersector::crossingpatch(tPatchRecord *, unsigned int)` | Matching | 98.78% | 328 |
 | `cUnknownPatchPass::func_0022C410(tPatchRecord *, bool)` | Partial | 98.43% | 528 |
 | `FrustumIntersector::crossingfogvolume(tParticleInstanceRecord *, unsigned int)` | Matching | 98.39% | 248 |
@@ -34426,7 +34427,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_00361F90()` | Matching | 100.00% | 8 |
+| `tUnknownPS2IntC::func_00361F90` | Matching | 100.00% | 8 |
 | `tUnknownPS2IntC::func_00361F98(int, int (*)(int), int)` | Matching | 100.00% | 112 |
 | `tUnknownPS2IntC::func_00362008(int)` | Matching | 100.00% | 80 |
 | `tUnknownPS2IntC::func_00362058(int, int (*)(int), int)` | Matching | 100.00% | 112 |
@@ -34456,7 +34457,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `tUnknownTexMemMan::func_00366E30(int)` | Matching | 100.00% | 96 |
 | `cPS2TexMan::func_00366FE0(int)` | Matching | 100.00% | 8 |
 | `cPS2TexMan::func_00367340(int, int)` | Matching | 100.00% | 32 |
-| `func_003673D0()` | Matching | 100.00% | 8 |
+| `cPS2TexMan::func_003673D0` | Matching | 100.00% | 8 |
 | `cPS2TexMan::func_00367BC0(int)` | Matching | 100.00% | 272 |
 | `cPS2TexMan::func_00368138(unsigned long *&)` | Matching | 100.00% | 56 |
 | `cPS2TexMan::func_003691B0(int, int)` | Matching | 100.00% | 72 |
@@ -34729,7 +34730,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `render/ps2graphicsman`
 
-76 matching, 17 partial, 40 not started (133 total)
+76 matching, 19 partial, 38 not started (133 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -34781,11 +34782,13 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cPS2GraphicsMan::func_0037C638` | Matching | 98.28% | 232 |
 | `cPS2GraphicsMan::func_0037BC40(int, int, int, int, int)` | Matching | 98.06% | 248 |
 | `cPS2GraphicsMan::func_0037C570(tRGB const &)` | Matching | 98.00% | 200 |
+| `cPS2GraphicsMan::RenderBoardWake(tBoardWakeVertex **, int, int, int, int, float, float)` | Partial | 98.00% | 552 |
 | `cPS2GraphicsMan::func_00386D10(tUnknownStrip const *, int, int, int, bool, float, float)` | Matching | 97.92% | 192 |
 | `cPS2GraphicsMan::CreateGridMesh(int, int, int)` | Matching | 97.88% | 208 |
 | `cPS2GraphicsMan::func_0037DF88(t4Vector const &, t4Vector const &)` | Matching | 97.83% | 184 |
 | `cPS2GraphicsMan::SetShadowCharMatrices(t4Matrix const &, t4Vector const &, t4Vector const &)` | Matching | 97.71% | 192 |
 | `cPS2GridMesh::func_00385A38(short *, int, t3Vector const &)` | Partial | 97.69% | 104 |
+| `cPS2GraphicsMan::DrawFrame` | Partial | 97.67% | 736 |
 | `cPS2GraphicsMan::func_00386DD0(tUnknownStrip const *, int, int, int, bool)` | Matching | 97.62% | 168 |
 | `cPS2GraphicsMan::func_00383770(int, int, int, int, int)` | Matching | 97.37% | 152 |
 | `cLineBuilder::func_00384DC0` | Matching | 97.22% | 144 |
