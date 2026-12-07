@@ -243,6 +243,13 @@ struct tquat : public t4Vector {
 struct tQuaternion : public tquat {
     tQuaternion() {}
     tQuaternion(const tquat& q) { *static_cast<tquat*>(this) = q; } // PSP signature
+    tQuaternion(float w_, const t3Vector& v) // PSP signature and order
+    {
+        w = w_;
+        x = v.x;
+        y = v.y;
+        z = v.z;
+    }
     tQuaternion(float w_, float x_, float y_, float z_) // PSP signature: w first
     {
         w = w_;

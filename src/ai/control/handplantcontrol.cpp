@@ -181,12 +181,12 @@ void cHandplantControl::loseFocus(eControlState next)
 
 INCLUDE_ASM("ai/control/handplantcontrol", playHandplantAnim__17cHandplantControl14eHandplantModeQ222cHandplantControlState14eHandplantType);
 #ifdef SKIP_ASM
-// 96.56% (same behaviour): see docs/problematic_functions.md.
+// The half turn is built as the PSP build does: a t3Vector of the up axis, then tQuaternion(float, const t3Vector&).
 void cHandplantControl::playHandplantAnim(eHandplantMode mode, cHandplantControlState::eHandplantType type)
 {
     if (D_00459FC8[mode][type].TurnRound) {
         // Half a turn about the up axis.
-        tquat orientation = tquat(0.0f, getUp()) * Orientation.Q;
+        tquat orientation = tQuaternion(0.0f, t3Vector(getUp())) * Orientation.Q;
         Orientation.Q = orientation;
         updateOrientationImplicit();
         RiderAnim->changeHeadingOffset(EA::Math::kPi);
