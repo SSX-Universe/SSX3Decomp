@@ -11,12 +11,12 @@ Snapshot as of 2026-12-07.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 10,594 | 70.13% |
-| Partial | 349 | 2.31% |
-| Not started | 4,163 | 27.56% |
+| Matching | 10,629 | 70.36% |
+| Partial | 352 | 2.33% |
+| Not started | 4,125 | 27.31% |
 | **Total** | **15,106** | |
 
-Code matched: 1,938,192 of 3,333,236 bytes (58.15%).
+Code matched: 1,945,600 of 3,333,236 bytes (58.37%).
 
 ## Per-file summary
 
@@ -34,7 +34,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/festaterewards` | 116 | 3 | 0 | 119 |
 | `camera/race/racealgorithms` | 108 | 5 | 0 | 113 |
 | `wscript/wscriptman` | 108 | 2 | 1 | 111 |
-| `sound/ssxSFX` | 100 | 6 | 14 | 120 |
+| `sound/ssxSFX` | 101 | 8 | 11 | 120 |
 | `ai/rider` | 95 | 8 | 3 | 106 |
 | `sound/ssxSpeech` | 101 | 1 | 0 | 102 |
 | `be/beintreward` | 101 | 0 | 0 | 101 |
@@ -185,6 +185,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `be/beintecon` | 16 | 0 | 0 | 16 |
 | `bx/ps2main` | 16 | 0 | 0 | 16 |
 | `camera/cameracontroller` | 16 | 0 | 0 | 16 |
+| `dirtysock/lobbyapi` | 16 | 0 | 19 | 35 |
 | `lib/spch/spchbank` | 14 | 2 | 0 | 16 |
 | `main/crowdman2d` | 16 | 0 | 1 | 17 |
 | `main/gamemode` | 16 | 0 | 0 | 16 |
@@ -233,6 +234,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `main/gamerender` | 12 | 0 | 11 | 23 |
 | `object/floatingnode` | 12 | 0 | 0 | 12 |
 | `object/railmodifier` | 10 | 2 | 0 | 12 |
+| `render/bxps2intc` | 12 | 0 | 2 | 14 |
 | `render/ps2bezierman` | 10 | 2 | 7 | 19 |
 | `sound/ps2soundman` | 12 | 0 | 0 | 12 |
 | `ui/uianimation` | 12 | 0 | 0 | 12 |
@@ -264,9 +266,10 @@ Only files with at least one Matching or Partial function are listed here; files
 | `dirtysock/protoaries-e` | 10 | 0 | 0 | 10 |
 | `object/animcombo` | 9 | 1 | 0 | 10 |
 | `object/animobject` | 10 | 0 | 0 | 10 |
+| `object/fencenode` | 9 | 1 | 3 | 13 |
 | `realcore/file/cmn/syncfile` | 10 | 0 | 0 | 10 |
-| `render/bxps2intc` | 10 | 0 | 4 | 14 |
 | `scripter/datamanager` | 10 | 0 | 0 | 10 |
+| `snd/cmn/smidi` | 10 | 0 | 3 | 13 |
 | `ui/uivector` | 9 | 1 | 0 | 10 |
 | `viewer/viewer` | 10 | 0 | 0 | 10 |
 | `ai/control/railslidecontrol` | 9 | 0 | 0 | 9 |
@@ -386,7 +389,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ai/control/finishlinecontrol` | 4 | 0 | 0 | 4 |
 | `ai/control/ubergrindcontrol` | 4 | 0 | 0 | 4 |
 | `bx/md5` | 4 | 0 | 0 | 4 |
-| `dirtysock/lobbyapi` | 4 | 0 | 31 | 35 |
 | `fe/festaterelogin` | 4 | 0 | 2 | 6 |
 | `fe/festateselectmultiplayermode` | 4 | 0 | 0 | 4 |
 | `intersect/bxtree` | 4 | 0 | 0 | 4 |
@@ -420,6 +422,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `mem/memclass` | 2 | 1 | 1 | 4 |
 | `path/patheditmenu` | 3 | 0 | 0 | 3 |
 | `realcore/codec/cmn/unpack` | 2 | 1 | 0 | 3 |
+| `realcore/system/ps2/inittmr` | 3 | 0 | 0 | 3 |
 | `render/dmautil` | 3 | 0 | 0 | 3 |
 | `render/ps2lightman` | 3 | 0 | 0 | 3 |
 | `render/screentint` | 3 | 0 | 0 | 3 |
@@ -427,7 +430,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `shape/cmn/shpclone` | 3 | 0 | 0 | 3 |
 | `shape/cmn/shpsize` | 1 | 2 | 0 | 3 |
 | `shape/cmn/shpsubs` | 0 | 3 | 0 | 3 |
-| `snd/cmn/smidi` | 3 | 0 | 10 | 13 |
 | `sound/banksys` | 3 | 0 | 0 | 3 |
 | `util/bxmemcard` | 3 | 0 | 0 | 3 |
 | `util/comm/commendian` | 3 | 0 | 0 | 3 |
@@ -1854,6 +1856,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_00396198` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003961A0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003968C8` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_003968D0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00396918` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00396920` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00396958` | 1 | 0 | 0 | 1 |
@@ -1967,6 +1970,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_UnknownLib/func_003B1270` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003B2360` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003B2380` | 1 | 0 | 0 | 1 |
+| `_UnknownLib/func_003B7E10` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003B8010` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003C2440` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003C25E0` | 1 | 0 | 0 | 1 |
@@ -2080,7 +2084,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `mem/meminit` | 1 | 0 | 0 | 1 |
 | `mem/memprintf` | 1 | 0 | 0 | 1 |
 | `mem/memvalid` | 1 | 0 | 2 | 3 |
-| `object/fencenode` | 1 | 0 | 12 | 13 |
 | `realcore/codec/cmn/refsize` | 1 | 0 | 0 | 1 |
 | `realcore/system/cmn/memclear` | 1 | 0 | 0 | 1 |
 | `realcore/system/cmn/memfill` | 1 | 0 | 0 | 1 |
@@ -20216,7 +20219,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_003968D0`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cSimpleTube::setPosition(int, t4Vector &)` | Matching | 100.00% | 24 |
 
 ### `_Unknown/func_003968E8`
 
@@ -22372,7 +22379,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_UnknownLib/func_003B7E10`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `SNDSTRM_queuemem` | Matching | 90.00% | 40 |
 
 ### `_UnknownLib/func_003B8010`
 
@@ -27690,14 +27701,26 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `dirtysock/lobbyapi`
 
-4 matching, 0 partial, 31 not started (35 total)
+16 matching, 0 partial, 19 not started (35 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `_LobbyApiClearQueue` | Matching | 100.00% | 64 |
 | `func_003E7F58` | Matching | 100.00% | 24 |
 | `func_003E8248` | Matching | 100.00% | 24 |
+| `LobbyApiListCallback` | Matching | 100.00% | 56 |
+| `LobbyApiListFindByName` | Matching | 100.00% | 72 |
 | `func_003E8AF8` | Matching | 100.00% | 24 |
+| `LobbyApiCancelCB` | Matching | 100.00% | 80 |
 | `func_003E8FB8` | Matching | 100.00% | 24 |
+| `_LobbyApiPopul` | Matching | 99.75% | 160 |
+| `LobbyApiListFree` | Matching | 98.33% | 240 |
+| `_LobbyApiEnqueueRequestCallback` | Matching | 98.15% | 216 |
+| `LobbyApiCreate` | Matching | 97.88% | 208 |
+| `LobbyApiListAlloc` | Matching | 97.50% | 160 |
+| `LobbyApiDestroy` | Matching | 96.88% | 128 |
+| `_LobbyApiPrintfCode` | Matching | 96.43% | 112 |
+| `LobbyApiRoomEntry` | Matching | 92.14% | 56 |
 
 ### `dirtysock/lobbycheat`
 
@@ -31681,11 +31704,20 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `object/fencenode`
 
-1 matching, 0 partial, 12 not started (13 total)
+9 matching, 1 partial, 3 not started (13 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `cFenceNode::~cFenceNode(void)` | Matching | 99.96% | 104 |
+| `cFenceNode::update` | Matching | 98.77% | 336 |
+| `cFenceNode::makeNeighbour(tInstanceRecord *, bool)` | Matching | 98.76% | 360 |
+| `cFenceNode::cFenceNode(int, tInstanceRecord *, tMakeFenceData *, tCollideInfo const *)` | Partial | 98.34% | 464 |
+| `cFenceNode::cFenceNode(int, tInstanceRecord *, tMakeFenceData *, bool, float)` | Matching | 98.00% | 200 |
+| `cFenceNode::onCollide(tCollideInfo const *, tIntersectInfo const *, cBeing *)` | Matching | 97.47% | 160 |
 | `cFenceNode::cFenceNode(int, cBxReplayFrame *)` | Matching | 97.37% | 152 |
+| `cFenceNode::setForce(float)` | Matching | 96.97% | 136 |
+| `cFenceNode::neighbourCollide(bool, float)` | Matching | 95.83% | 96 |
+| `cFenceNode::writeToReplayFrame(cBxReplayFrame *)` | Matching | 95.00% | 80 |
 
 ### `object/flagnode`
 
@@ -32955,7 +32987,13 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `realcore/system/ps2/inittmr`
 
-0 matching, 0 partial, 3 not started (3 total)
+3 matching, 0 partial, 0 not started (3 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `TIMER_restore` | Matching | 100.00% | 80 |
+| `TIMER_init` | Matching | 99.27% | 632 |
+| `tmrint` | Matching | 98.21% | 224 |
 
 ### `realcore/system/ps2/threads`
 
@@ -33031,7 +33069,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `render/bxps2intc`
 
-10 matching, 0 partial, 4 not started (14 total)
+12 matching, 0 partial, 2 not started (14 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -33039,7 +33077,9 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `tUnknownPS2IntC::func_00361F98(int, int (*)(int), int)` | Matching | 100.00% | 112 |
 | `tUnknownPS2IntC::func_00362008(int)` | Matching | 100.00% | 80 |
 | `tUnknownPS2IntC::func_00362058(int, int (*)(int), int)` | Matching | 100.00% | 112 |
+| `func_003623A8(int)` | Matching | 100.00% | 48 |
 | `tUnknownPS2IntC::func_00361EB8` | Matching | 97.06% | 136 |
+| `func_00362340(int)` | Matching | 96.15% | 104 |
 | `tUnknownPS2IntC::func_003620C8(int)` | Matching | 95.45% | 88 |
 | `tUnknownPS2IntC::func_00361E30` | Matching | 95.00% | 80 |
 | `tUnknownPS2IntC::func_00361E80` | Matching | 92.86% | 56 |
@@ -34705,12 +34745,19 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `snd/cmn/smidi`
 
-3 matching, 0 partial, 10 not started (13 total)
+10 matching, 0 partial, 3 not started (13 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `SNDI_midiparsenoteoff(int, int, int)` | Matching | 100.00% | 160 |
+| `SNDI_midiparsecontrol(int, SNDMIDICHAN*, int, int)` | Matching | 100.00% | 488 |
+| `SNDI_midiserver()` | Matching | 100.00% | 288 |
+| `SNDmidiinit` | Matching | 99.76% | 168 |
 | `SNDmidirestore` | Matching | 99.38% | 64 |
+| `SNDI_midiparsepitchbend(int, SNDMIDICHAN*, int, int)` | Matching | 98.28% | 232 |
 | `SNDseqstop` | Matching | 98.21% | 224 |
+| `SNDI_midiseqover(int)` | Matching | 96.94% | 144 |
+| `SNDmidistopall` | Matching | 95.83% | 96 |
 | `SNDI_midigetseqindex(int)` | Matching | 95.00% | 80 |
 
 ### `snd/cmn/smidplay`
@@ -35634,7 +35681,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `sound/ssxSFX`
 
-100 matching, 6 partial, 14 not started (120 total)
+101 matching, 8 partial, 11 not started (120 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -35675,8 +35722,10 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `func_0029E570()` | Matching | 100.00% | 8 |
 | `cSSXAudio::PlayWipeoutRecoverHit(cRider *, float)` | Matching | 100.00% | 992 |
 | `cSSXAudio::CountdownGateDrop` | Matching | 99.99% | 1272 |
+| `cSSXAudio::Land(cRider *, float)` | Matching | 99.99% | 1656 |
 | `cSSXAudio::HardCarveProgram(cRider *, int &, int &)` | Matching | 99.98% | 528 |
 | `cSSXAudio::RailCarveProgram(cRider *, int &, int &)` | Matching | 99.98% | 424 |
+| `cSSXAudio::WipeoutHit(cRider *)` | Partial | 99.92% | 1368 |
 | `cSSXAudio::TurboDeny(cRider *)` | Matching | 99.92% | 720 |
 | `cSSXAudio::GetAvalancheVolume(tAvalanchePositionalData *)` | Matching | 99.88% | 104 |
 | `cSSXAudio::RiderCollision(cRider *, cRider *)` | Matching | 99.70% | 1312 |
@@ -35700,6 +35749,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cSSXAudio::RailGlideProgram(cRider *, int &, int &)` | Matching | 99.18% | 520 |
 | `cSSXAudio::SoftCarveProgram(cRider *, int &, int &)` | Matching | 99.18% | 520 |
 | `cSSXAudio::PlayHistoryExists(int, int)` | Matching | 99.17% | 480 |
+| `cSSXAudio::WipeoutTumbleStart(cWipeoutControl *)` | Partial | 99.11% | 1456 |
 | `cSSXAudio::WorldSound(tInstanceRecord *, int)` | Partial | 98.90% | 1200 |
 | `cSSXAudio::CollisionSound(cRider const *, tInstanceRecord *, int)` | Partial | 98.88% | 360 |
 | `cSSXAudio::StopAllRiderSounds` | Matching | 98.86% | 368 |
@@ -35719,7 +35769,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cSSXAudio::CarveProgram(int, cRider *, int &, int &)` | Matching | 97.92% | 192 |
 | `cSSXAudio::DetachSound(tInstanceRecord *, int, int)` | Matching | 97.83% | 184 |
 | `cSSXAudio::UpdateLift` | Matching | 97.73% | 176 |
-| `cSSXAudio::MenuSound(eMenuSoundType)` | Matching | 97.50% | 176 |
+| `cSSXAudio::MenuSound(eMenuSoundType)` | Matching | 97.73% | 176 |
 | `cSSXAudio::BeginRiderSound(cRider *)` | Matching | 97.37% | 152 |
 | `cSSXAudio::BigChallengeFailed(bool)` | Matching | 97.37% | 152 |
 | `cSSXAudio::TurboOff(cRider *)` | Matching | 97.22% | 144 |
@@ -37899,6 +37949,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `Crowd2dFunc(int, luno::cLunoCArg*)` | Partial | 98.70% | 488 |
 | `RailFunc(int, luno::cLunoCArg*)` | Matching | 98.57% | 344 |
 | `MissionFunc(int, luno::cLunoCArg*)` | Matching | 98.52% | 336 |
+| `MiniAvalancheFunc(int, luno::cLunoCArg*)` | Partial | 98.48% | 744 |
 | `ReplayFunc(int, luno::cLunoCArg*)` | Matching | 98.46% | 280 |
 | `AIEventFunc(int, luno::cLunoCArg*)` | Matching | 98.43% | 344 |
 | `EndMissionFunc(int, luno::cLunoCArg*)` | Matching | 98.43% | 272 |
@@ -37906,7 +37957,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `TriggerMiniAvalancheFunc(int, luno::cLunoCArg*)` | Matching | 98.38% | 264 |
 | `RiderDistanceFunc(int, luno::cLunoCArg*)` | Matching | 97.85% | 192 |
 | `func_003034F8(int, luno::cLunoCArg*)` | Matching | 97.45% | 160 |
-| `MiniAvalancheFunc(int, luno::cLunoCArg*)` | Partial | 97.24% | 744 |
 | `UpdateDisplayHeightFunc(int, luno::cLunoCArg*)` | Partial | 96.64% | 392 |
 | `RiderInTunnelFunc(int, luno::cLunoCArg*)` | Matching | 96.36% | 112 |
 | `CurrentInstanceFunc(int, luno::cLunoCArg*)` | Matching | 95.79% | 96 |
