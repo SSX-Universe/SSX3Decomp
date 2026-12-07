@@ -11,12 +11,12 @@ Snapshot as of 2026-12-08.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 11,308 | 74.86% |
-| Partial | 380 | 2.52% |
+| Matching | 11,311 | 74.88% |
+| Partial | 377 | 2.50% |
 | Not started | 3,418 | 22.63% |
 | **Total** | **15,106** | |
 
-Code matched: 2,090,328 of 3,333,344 bytes (62.71%).
+Code matched: 2,090,848 of 3,333,344 bytes (62.73%).
 
 ## Per-file summary
 
@@ -176,7 +176,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `bx/appman` | 18 | 0 | 0 | 18 |
 | `camera/race/fromfrontchasealgo` | 18 | 0 | 0 | 18 |
 | `camera/trigger/cameratriggerlist` | 18 | 0 | 0 | 18 |
-| `dirtysock/lobbyhasher` | 15 | 3 | 0 | 18 |
+| `dirtysock/lobbyhasher` | 18 | 0 | 0 | 18 |
 | `fe/festateprofile` | 17 | 1 | 0 | 18 |
 | `object/rollermodifier` | 18 | 0 | 0 | 18 |
 | `sound/monitor` | 17 | 1 | 0 | 18 |
@@ -29193,7 +29193,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `dirtysock/lobbyhasher`
 
-15 matching, 3 partial, 0 not started (18 total)
+18 matching, 0 partial, 0 not started (18 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -29201,6 +29201,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `HasherDestroy` | Matching | 100.00% | 88 |
 | `HasherSetStrCompareFunc` | Matching | 100.00% | 8 |
 | `HasherClear` | Matching | 100.00% | 128 |
+| `HasherExpand` | Matching | 100.00% | 160 |
 | `HashStrCmp` | Matching | 100.00% | 120 |
 | `HashStrAdd` | Matching | 100.00% | 200 |
 | `HashStrReplace` | Matching | 100.00% | 144 |
@@ -29209,11 +29210,10 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `HashNumAdd` | Matching | 100.00% | 224 |
 | `HashNumFind` | Matching | 100.00% | 88 |
 | `HashNumDel` | Matching | 100.00% | 120 |
-| `HasherExpand` | Partial | 99.45% | 160 |
+| `HasherEnum` | Matching | 97.92% | 192 |
+| `HasherFlush` | Matching | 97.62% | 168 |
 | `HashStrHash` | Matching | 96.43% | 112 |
 | `HashNumReplace` | Matching | 96.15% | 104 |
-| `HasherFlush` | Partial | 76.90% | 168 |
-| `HasherEnum` | Partial | 76.46% | 192 |
 | `HasherEnumInit` | Matching | 75.00% | 16 |
 
 ### `dirtysock/lobbyutf8`
@@ -31959,6 +31959,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `SPCH_GetBankPtrMemSize` | Matching | 100.00% | 8 |
 | `iSPCH_FindSubBank` | Matching | 99.93% | 120 |
 | `iSPCH_TestSubBankBounds` | Matching | 99.93% | 56 |
+| `iSPCH_SetCycleBits` | Partial | 99.76% | 184 |
 | `SPCH_InitBankMem` | Matching | 99.69% | 64 |
 | `iSPCHBank_GetSampleTimeInQueue` | Matching | 97.83% | 184 |
 | `iSPCHBank_AddToQueue` | Matching | 97.37% | 152 |
@@ -31967,7 +31968,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `iSPCH_ClearCycleBits` | Matching | 96.67% | 120 |
 | `iSPCH_FindBank` | Matching | 96.08% | 104 |
 | `iSPCH_FindInsertPosition` | Matching | 95.75% | 96 |
-| `iSPCH_SetCycleBits` | Partial | 95.52% | 184 |
 | `SPCH_GetBankPtr` | Matching | 92.71% | 56 |
 | `SPCH_FreeBank` | Matching | 87.38% | 32 |
 | `iSPCH_DisposeBanks` | Matching | 74.50% | 16 |

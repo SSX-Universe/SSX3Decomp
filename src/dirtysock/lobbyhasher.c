@@ -32,7 +32,6 @@ void func_00259210(void* ptr); // DirtySock's free
 // The key folding table: 1 for ignored characters, otherwise the character's sort value (unnamed).
 extern unsigned char D_00496A58[];
 
-// 99.5%: same behaviour, see docs/problematic_functions.md.
 int HasherExpand(HasherRefT* pRef, int iCount);
 int HashStrCmp(const char* pStr1, const char* pStr2);
 
@@ -101,6 +100,7 @@ INCLUDE_ASM("dirtysock/lobbyhasher", HasherExpand);
 int HasherExpand(HasherRefT* pRef, int iCount)
 {
     int iBytes;
+    int iResult;
     HashElemT* pBlock;
     HashElemT* pElem;
     HashElemT* pEnd;
@@ -117,25 +117,24 @@ int HasherExpand(HasherRefT* pRef, int iCount)
     pBlock->pNext = pRef->pBlocks;
     pRef->pBlocks = pBlock;
     pEnd = (HashElemT*)((char*)pBlock + iBytes);
+    iResult = iCount - 1;
     for (pElem = pBlock + 1; pElem != pEnd; pElem++) {
         pElem->pNext = pRef->pFree;
         pRef->pFree = pElem;
     }
-    return iCount - 1;
+    return iResult;
 }
 #endif
 
 INCLUDE_ASM("dirtysock/lobbyhasher", HasherFlush);
 #ifdef SKIP_ASM
-// 76.9%: same behaviour, see docs/problematic_functions.md.
 void* HasherFlush(HasherRefT* pRef)
 {
     HashElemT* pElem;
     if (pRef->iCount == 0) {
         return 0;
     }
-    while (pRef->ppTable[pRef->iFlushIdx] == 0) {
-        pRef->iFlushIdx = (pRef->iFlushIdx + 1) % pRef->iSize;
+    for (; pRef->ppTable[pRef->iFlushIdx] == 0; pRef->iFlushIdx = (pRef->iFlushIdx + 1) % pRef->iSize) {
     }
     pElem = pRef->ppTable[pRef->iFlushIdx];
     pRef->ppTable[pRef->iFlushIdx] = pElem->pNext;
@@ -346,7 +345,6 @@ void HasherEnumInit(HasherRefT* pRef)
 INCLUDE_ASM("dirtysock/lobbyhasher", HasherEnum);
 #ifdef SKIP_ASM
 // The next element's data, its key in *pKey, or 0 when every element has been seen.
-// 76.5%: same behaviour, see docs/problematic_functions.md.
 void* HasherEnum(HasherRefT* pRef, const char** pKey)
 {
     HashElemT* pElem;
@@ -354,13 +352,7 @@ void* HasherEnum(HasherRefT* pRef, const char** pKey)
         return 0;
     }
     if (pRef->pEnumElem == 0) {
-        if (pRef->iEnumIdx >= pRef->iSize) {
-            return 0;
-        }
-        while (pRef->ppTable[pRef->iEnumIdx] == 0) {
-            if (++pRef->iEnumIdx >= pRef->iSize) {
-                return 0;
-            }
+        for (; (pRef->iEnumIdx < pRef->iSize) && (pRef->ppTable[pRef->iEnumIdx] == 0); ++pRef->iEnumIdx) {
         }
         if (pRef->iEnumIdx >= pRef->iSize) {
             return 0;
