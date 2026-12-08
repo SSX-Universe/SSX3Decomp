@@ -33,6 +33,7 @@ extern tUnknownEventOptions D_00441268; // the first per-event table
 // The challenge popup (retail vtable 0x00468E38; allocation tag "cFEStateChallengePopup").
 class cFEStateChallengePopup : public cFEStateNet {
 public:
+    cFEStateChallengePopup(); // the default constructor (never called)
     cFEStateChallengePopup(cUIEngine* engine, cUIState* parentState);
     virtual ~cFEStateChallengePopup();
     virtual void onCreateScreen();
@@ -70,6 +71,7 @@ public:
 // The challenge-received popup (retail vtable 0x00468D20, size 0x6D8).
 class cFEStateChallengeReceivedPopup : public cFEStateNet {
 public:
+    cFEStateChallengeReceivedPopup(); // the default constructor (never called)
     cFEStateChallengeReceivedPopup(cUIEngine* engine, cUIState* parentState, const char* name);
     virtual ~cFEStateChallengeReceivedPopup();
     virtual void onCreateScreen();
@@ -97,6 +99,7 @@ public:
 // The online character select screen (retail vtable 0x00468C10, size 0x6E4).
 class cFEStateOnlineCharacterSelect : public cFEStateNet {
 public:
+    cFEStateOnlineCharacterSelect(); // the default constructor (never called)
     virtual ~cFEStateOnlineCharacterSelect();
     cFEStateOnlineCharacterSelect(cUIEngine* engine);
     virtual void onCreateScreen();
@@ -127,6 +130,7 @@ public:
 // The online chat room (retail vtable 0x0046AE58, size 0x73C).
 class cFEStateChatRoom : public cFEStateNet {
 public:
+    cFEStateChatRoom(); // the default constructor (never called)
     cFEStateChatRoom(cUIEngine* engine); // allocation tag "cFEStateChatRoom"
     virtual ~cFEStateChatRoom();
     virtual void onMenuGainFocus(cUIGroup* group);
@@ -170,6 +174,7 @@ public:
 // The DNAS authentication error screen (retail vtable 0x004688E0, size 0x6E8).
 class cFEStateAuthDNASError : public cFEStateNet {
 public:
+    cFEStateAuthDNASError(); // the default constructor (never called)
     cFEStateAuthDNASError(cUIEngine* engine, cUIState* parentState, const unsigned short* body,
                           const unsigned short* footer, const unsigned short* title);
     virtual ~cFEStateAuthDNASError();
@@ -194,6 +199,7 @@ public:
 // The DNAS authentication screen (retail vtable 0x004689F0).
 class cFEStateAuthDNAS : public cFEStateNet {
 public:
+    cFEStateAuthDNAS(); // the default constructor (never called)
     virtual bool func_001DE870(); // false
     virtual void updateSkip(); // empty in retail
     cFEStateAuthDNAS(cUIEngine* engine, cUIState* parentState);
@@ -223,6 +229,7 @@ public:
 // The network configuration screen (retail vtable 0x00468B00, size 0x91C).
 class cFEStateNetConfig : public cFEStateNet {
 public:
+    cFEStateNetConfig(); // the default constructor (never called)
     virtual void updateSkip(); // empty in retail
     virtual bool func_001DE870(); // false
     cFEStateNetConfig(cUIEngine* engine);
@@ -268,7 +275,7 @@ public:
     /* 0x6E4 */ cUIListBox* Unknown6E4;
     /* 0x6E8 */ cUIListBox* Unknown6E8;
     /* 0x6EC */ cUIThing* Unknown6EC;
-    /* 0x6F0 */ char Unknown6F0[0x4];
+    /* 0x6F0 */ int Unknown6F0;
     /* 0x6F4 */ cUIMenu* Unknown6F4;
     /* 0x6F8 */ cUIThing* Unknown6F8;
     /* 0x6FC */ cUIThing* Unknown6FC;

@@ -1,5 +1,5 @@
 // Out-of-line copies of the inlines in ovstaterewardslist.h (see docs/decomp_workflow.md, "Inline copies"). In retail they
-// follow _Unknown/func_002220C0.
+// follow inline/ovstatereplay_222030.
 // The default constructors (never called) pass no engine and state 0 to the base constructor.
 #include "common.h"
 #ifdef SKIP_ASM

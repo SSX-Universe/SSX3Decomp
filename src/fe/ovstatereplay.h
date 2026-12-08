@@ -8,6 +8,7 @@
 // are cFEMemCard's.
 class cOVState_SAVEREPLAY : public cFEMemCard {
 public:
+    cOVState_SAVEREPLAY(); // the default constructor (never called)
     cOVState_SAVEREPLAY(cUIEngine* engine, tOVStateEnum state);
     virtual ~cOVState_SAVEREPLAY();
     virtual void onCreateScreen();
@@ -27,6 +28,7 @@ public:
 
 class cOVState_SAVEOPTIONS : public cFEMemCard {
 public:
+    cOVState_SAVEOPTIONS(); // the default constructor (never called)
     cOVState_SAVEOPTIONS(cUIEngine* engine, tOVStateEnum state);
     virtual ~cOVState_SAVEOPTIONS();
     virtual void onCreateScreen();

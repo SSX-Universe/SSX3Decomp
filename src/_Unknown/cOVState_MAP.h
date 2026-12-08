@@ -1,5 +1,6 @@
 #ifndef COVSTATE_MAP_H
 #define COVSTATE_MAP_H
+#pragma interface
 
 #include "common.h"
 #include "fe/ovstates.h"
@@ -15,6 +16,7 @@ class cUIInput;
 
 class cOVState_MAP : public cOVState {
 public:
+    cOVState_MAP() : cOVState(0, (tOVStateEnum)0) {} // never called; only #pragma implementation emits it
     cOVState_MAP(cUIEngine* engine, tOVStateEnum id) : cOVState(engine, id) {}
     virtual ~cOVState_MAP();
     virtual void onUpdate();

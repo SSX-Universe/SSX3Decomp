@@ -46,6 +46,7 @@ public:
 // The radio song-request screen. Members from the PSP build (mCharID at 0x48, mSongOrder[64], mNumSongs).
 class cFEStateRequestLine : public cFEState {
 public:
+    cFEStateRequestLine() {} // never called; only #pragma implementation emits it
     cFEStateRequestLine(cUIEngine* engine, char userNum, bool inStore);
     virtual ~cFEStateRequestLine();
     virtual void onCreateScreen();

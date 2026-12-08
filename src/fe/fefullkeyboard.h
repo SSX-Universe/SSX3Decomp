@@ -110,6 +110,7 @@ enum eScreenFullKeyboard {
 // The on-screen full keyboard. Only the members used by decompiled code are declared.
 class cKeyboardPopup : public cUIState {
 public:
+    cKeyboardPopup() : cUIState(0, 0) { miMaxCharacters = 63; } // never called; only #pragma implementation emits it
     cKeyboardPopup(cUIEngine* engine, cUIState* parentState, bool password, unsigned char ctrlBits);
     void fillSelectableKeys();
     void setClearOnFirstCharacter(bool clear) { mbClearOnFirst = clear; } // PSP name

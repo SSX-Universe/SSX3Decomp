@@ -1,11 +1,13 @@
 #ifndef FE_FESTATETRANSITION_H
 #define FE_FESTATETRANSITION_H
+#pragma interface
 
 #include "ui/uistate.h"
 
 // Only the parts used by decompiled code are declared.
 class cFEStateTransition : public cUIState {
 public:
+    cFEStateTransition() : cUIState(0) {} // never called; only #pragma implementation emits it
     virtual ~cFEStateTransition();
     // Inline in retail (cFECustom's constructor expands it). Size 0x50.
     cFEStateTransition(cUIEngine* engine) : cUIState(engine)

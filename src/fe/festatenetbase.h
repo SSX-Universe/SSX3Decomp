@@ -133,7 +133,7 @@ void func_001A86E8(int path);
 // 0x001ABF70; no source name). It shows the "Blank" screen and overrides func_001DE870 and updateSkip.
 class cUnknownFEStateNet46B6F8 : public cFEStateNet {
 protected:
-    cUnknownFEStateNet46B6F8() {} // for the derived classes whose constructors aren't declared yet
+    cUnknownFEStateNet46B6F8() : cFEStateNet(0, 0) {} // for the derived classes whose constructors aren't declared yet
 
 public:
     cUnknownFEStateNet46B6F8(cUIEngine* engine, cUIState* parentState);

@@ -126,6 +126,7 @@ void func_001A83D8(cUITextScroll* scroll, int width, int numLines, int oldLineSi
 // "cFEUseExistingAccount" (retail vtable 0x00469068, constructor 0x001AC010).
 class cFEUseExistingAccount : public cFEStateNet {
 public:
+    cFEUseExistingAccount(); // the default constructor (never called)
     virtual bool func_001DE870(); // false
     cFEUseExistingAccount(cUIEngine* engine);
     virtual ~cFEUseExistingAccount();
@@ -159,6 +160,7 @@ public:
 // "cFEStateSelectPersona" (retail vtable 0x00468F50, constructor 0x001AD130), 0x6D8 bytes.
 class cFEStateSelectPersona : public cFEStateNet {
 public:
+    cFEStateSelectPersona(); // the default constructor (never called)
     virtual void updateSkip(); // empty in retail
     virtual bool func_001DE870(); // false
     cFEStateSelectPersona(cUIEngine* engine);

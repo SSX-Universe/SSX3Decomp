@@ -1,12 +1,11 @@
 // Out-of-line copies of the inlines in festateoptions.h (see docs/decomp_workflow.md, "Inline copies"). In retail they
-// follow inline/fepopup_1DDEE0.
+// follow inline/fepopup_1DDE78.
 #include "common.h"
 #ifdef SKIP_ASM
 #pragma implementation "festateoptions.h"
 #endif
 #include "fe/festateoptions.h"
 
-// The default constructor (never called).
 INCLUDE_ASM("inline/festateoptions_1DDEE8", __15cFEStateOptions);
 
 INCLUDE_ASM("inline/festateoptions_1DDEE8", _$_15cFEStateOptions);
@@ -16,7 +15,6 @@ cFEStateOptions::~cFEStateOptions()
 }
 #endif
 
-// The default constructor (never called).
 INCLUDE_ASM("inline/festateoptions_1DDEE8", __19cFEStateOptionsGame);
 
 INCLUDE_ASM("inline/festateoptions_1DDEE8", _$_19cFEStateOptionsGame);
@@ -33,7 +31,6 @@ void cFEStateOptionsGame::onLoseFocus(cUIState* state)
 }
 #endif
 
-// The default constructor (never called).
 INCLUDE_ASM("inline/festateoptions_1DDEE8", __20cFEStateOptionsSound);
 
 INCLUDE_ASM("inline/festateoptions_1DDEE8", _$_20cFEStateOptionsSound);
@@ -50,7 +47,6 @@ void cFEStateOptionsSound::onLoseFocus(cUIState* state)
 }
 #endif
 
-// The default constructor (never called).
 INCLUDE_ASM("inline/festateoptions_1DDEE8", __18cFEStateOptionsHUD);
 
 INCLUDE_ASM("inline/festateoptions_1DDEE8", _$_18cFEStateOptionsHUD);
@@ -67,7 +63,8 @@ void cFEStateOptionsHUD::onLoseFocus(cUIState* state)
 }
 #endif
 
-INCLUDE_ASM("inline/festateoptions_1DDEE8", func_001DE080);
+// The default constructor (never called).
+INCLUDE_ASM("inline/festateoptions_1DDEE8", __25cFEStateOptionsController);
 
 INCLUDE_ASM("inline/festateoptions_1DDEE8", _$_25cFEStateOptionsController);
 #ifdef SKIP_ASM
@@ -83,7 +80,6 @@ void cFEStateOptionsController::onLoseFocus(cUIState* state)
 }
 #endif
 
-// The default constructor (never called).
 INCLUDE_ASM("inline/festateoptions_1DDEE8", __23cFEStateOptionsSaveLoad);
 
 INCLUDE_ASM("inline/festateoptions_1DDEE8", _$_23cFEStateOptionsSaveLoad);
@@ -100,4 +96,5 @@ cFEStateOptionsDeviceSelect::~cFEStateOptionsDeviceSelect()
 }
 #endif
 
-INCLUDE_ASM("inline/festateoptions_1DDEE8", func_001DE178);
+// The default constructor (never called).
+INCLUDE_ASM("inline/festateoptions_1DDEE8", __27cFEStateOptionsDeviceSelect);

@@ -423,6 +423,7 @@ public:
 // The confirmation popup. Only what decompiled code uses is declared.
 class cFEPopupConfirm : public cScreenPopup {
 public:
+    cFEPopupConfirm() : cScreenPopup(0, 0) {} // never called; only #pragma implementation emits it
     cFEPopupConfirm(cUIEngine* engine, cUIState* parentState, unsigned short* message, bool a, bool b, int c, bool d,
                     bool e);
     virtual ~cFEPopupConfirm();

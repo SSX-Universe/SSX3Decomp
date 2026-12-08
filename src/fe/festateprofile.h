@@ -8,6 +8,7 @@
 // isn't declared yet.
 class cFEStateProfileLoad : public cFEMemCard {
 public:
+    cFEStateProfileLoad(); // the default constructor (never called)
     cFEStateProfileLoad(cUIEngine* engine, int screenAction, unsigned char ctrlBits);
     virtual ~cFEStateProfileLoad();
     virtual void onCreateScreen();
