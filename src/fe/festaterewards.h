@@ -236,6 +236,11 @@ public:
     virtual void updateCounter();
     virtual void updateHighlither(); // PSP spelling
     virtual void updateArrows();
+    // PSP names (out-of-line copies next to the gallery destructors).
+    int getStoreNum();
+    bool isInStore();
+    bool isIconsLoaded();
+    bool isRewardsLoaded();
     // The ID of the icon with this name, or -1.
     int getIconID(const char* name);
     // PSP names; each body does what its name says.
@@ -284,6 +289,11 @@ class cFEStateRewardGalleryPosters : public cFEStateRewardGalleryBase {
 public:
     cFEStateRewardGalleryPosters(cUIEngine* engine, char userNum, bool inStore);
     virtual ~cFEStateRewardGalleryPosters();
+    // PSP names (overrides of the base's slots).
+    virtual const void* getReward(int index);
+    virtual int getRewardCost(const void* reward);
+    virtual int getRewardStoreNum(const void* reward);
+    virtual const char* getRewardName(const void* reward);
     virtual const char* getIconsFileName();
     virtual int getIconID(int index);
     virtual void allocRewards();
@@ -298,6 +308,11 @@ class cFEStateRewardGalleryTradingCards : public cFEStateRewardGalleryBase {
 public:
     cFEStateRewardGalleryTradingCards(cUIEngine* engine, char userNum, bool inStore);
     virtual ~cFEStateRewardGalleryTradingCards();
+    // PSP names (overrides of the base's slots).
+    virtual const void* getReward(int index);
+    virtual int getRewardCost(const void* reward);
+    virtual int getRewardStoreNum(const void* reward);
+    virtual const char* getRewardName(const void* reward);
     virtual const char* getIconsFileName();
     virtual int getIconID(int index);
     virtual void allocRewards();
@@ -312,6 +327,11 @@ class cFEStateRewardGalleryConceptArts : public cFEStateRewardGalleryBase {
 public:
     cFEStateRewardGalleryConceptArts(cUIEngine* engine, char userNum, bool inStore);
     virtual ~cFEStateRewardGalleryConceptArts();
+    // PSP names (overrides of the base's slots).
+    virtual const void* getReward(int index);
+    virtual int getRewardCost(const void* reward);
+    virtual int getRewardStoreNum(const void* reward);
+    virtual const char* getRewardName(const void* reward);
     virtual const char* getIconsFileName();
     virtual int getIconID(int index);
     virtual const cTextureElement* getTextureElement(int index);
@@ -327,6 +347,11 @@ class cFEStateRewardGalleryVideos : public cFEStateRewardGalleryBase {
 public:
     cFEStateRewardGalleryVideos(cUIEngine* engine, char userNum, bool inStore);
     virtual ~cFEStateRewardGalleryVideos();
+    // PSP names (overrides of the base's slots).
+    virtual const void* getReward(int index);
+    virtual int getRewardCost(const void* reward);
+    virtual int getRewardStoreNum(const void* reward);
+    virtual const char* getRewardName(const void* reward);
     virtual const char* getIconsFileName();
     virtual int getIconID(int index);
     virtual void allocRewards();
@@ -341,6 +366,11 @@ class cFEStateRewardGalleryToys : public cFEStateRewardGalleryBase {
 public:
     cFEStateRewardGalleryToys(cUIEngine* engine, char userNum, bool inStore);
     virtual ~cFEStateRewardGalleryToys();
+    // PSP names (overrides of the base's slots).
+    virtual const void* getReward(int index);
+    virtual int getRewardCost(const void* reward);
+    virtual int getRewardStoreNum(const void* reward);
+    virtual const char* getRewardName(const void* reward);
     virtual const char* getIconsFileName();
     virtual int getIconID(int index);
     virtual void allocRewards();
@@ -355,6 +385,11 @@ class cFEStateRewardGalleryCheatChars : public cFEStateRewardGalleryBase {
 public:
     cFEStateRewardGalleryCheatChars(cUIEngine* engine, char userNum, bool inStore);
     virtual ~cFEStateRewardGalleryCheatChars();
+    // PSP names (overrides of the base's slots).
+    virtual const void* getReward(int index);
+    virtual int getRewardCost(const void* reward);
+    virtual int getRewardStoreNum(const void* reward);
+    virtual const char* getRewardName(const void* reward);
     virtual int getIconID(int index);
     virtual const cTextureElement* getTextureElement(int index);
     virtual void allocRewards();

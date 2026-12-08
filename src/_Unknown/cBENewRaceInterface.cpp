@@ -56,11 +56,11 @@ int cBENewRaceInterface::getRaceTime() const
 }
 #endif
 
-INCLUDE_ASM("_Unknown/cBENewRaceInterface", func_0015BBA8);
+INCLUDE_ASM("_Unknown/cBENewRaceInterface", getGameMode__C19cBENewRaceInterface);
 
-INCLUDE_ASM("_Unknown/cBENewRaceInterface", func_0015BBB8);
+INCLUDE_ASM("_Unknown/cBENewRaceInterface", getGameEvent__C19cBENewRaceInterface);
 
-INCLUDE_ASM("_Unknown/cBENewRaceInterface", func_0015BBC8);
+INCLUDE_ASM("_Unknown/cBENewRaceInterface", getGamePath__C19cBENewRaceInterface);
 
 INCLUDE_ASM("_Unknown/cBENewRaceInterface", setLocationID__19cBENewRaceInterfacei);
 

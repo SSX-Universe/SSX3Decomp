@@ -1,4 +1,7 @@
 #include "common.h"
+#ifdef SKIP_ASM
+#pragma implementation "beintnetwork.h"
+#endif
 #include "be/beintnetwork.h"
 #include <string.h>
 
@@ -19,7 +22,7 @@ void cBENetworkInterface::setIsNetworkGame(bool value)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/cBENetworkInterface", func_0015C288);
+INCLUDE_ASM("_Unknown/cBENetworkInterface", getIsNetworkGame__C19cBENetworkInterface);
 
 INCLUDE_ASM("_Unknown/cBENetworkInterface", setIsRankedGame__19cBENetworkInterfaceb);
 #ifdef SKIP_ASM
@@ -29,7 +32,7 @@ void cBENetworkInterface::setIsRankedGame(bool value)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/cBENetworkInterface", func_0015C2A8);
+INCLUDE_ASM("_Unknown/cBENetworkInterface", getIsRankedGame__C19cBENetworkInterface);
 
 INCLUDE_ASM("_Unknown/cBENetworkInterface", setIsHost__19cBENetworkInterfaceb);
 #ifdef SKIP_ASM
@@ -39,7 +42,7 @@ void cBENetworkInterface::setIsHost(bool value)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/cBENetworkInterface", func_0015C2C8);
+INCLUDE_ASM("_Unknown/cBENetworkInterface", getIsHost__C19cBENetworkInterface);
 
 INCLUDE_ASM("_Unknown/cBENetworkInterface", setPort__19cBENetworkInterfacei);
 #ifdef SKIP_ASM

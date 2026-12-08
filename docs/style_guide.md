@@ -76,8 +76,11 @@ Magic numbers that have a known meaning become named enumerators or are explaine
 
 ## Unknown names
 
-- Keep `func_XXXXXXXX` / `D_XXXXXXXX` names until there is evidence for a real one. Don't invent names to make
-  code look finished.
+- Look for a real name first, every time: the PSP map and DWARF types, the July 17 prototype (and the other
+  prototypes' asserts), and the EA symbol maps for library code ([notes/ea_symbol_sources.md](notes/ea_symbol_sources.md)).
+  A name found there always wins over a descriptive one, and replaces it when it turns up later.
+- Keep `func_XXXXXXXX` / `D_XXXXXXXX` while you don't yet know what the function or global does. Give a
+  descriptive name (below) only once the code shows its purpose; don't invent names to make code look finished.
 - When you must name something yourself (a local variable, a parameter, a member the PSP build doesn't have),
   pick a plain descriptive name in the style above. For a member whose purpose is unknown, use its offset:
   `int Unknown94;` or `char Unknown04[0xA8];`, with a comment saying what is known.
@@ -86,8 +89,33 @@ Magic numbers that have a known meaning become named enumerators or are explaine
   names confirm). Name the PS2 function after the PSP one with `PSP` turned into `PS2`, never with `PSP` kept,
   and say in a comment (or the commit) that the class name comes from this rule. A PS2 class name with direct
   evidence (type-info strings, asserts) always wins.
-- A PS2-only function (one the PSP build doesn't have) keeps its `func_` name until something names it. In
-  particular, a wrapper doesn't take the PSP name of the function it calls.
+- A wrapper doesn't take the PSP name of the function it calls.
+
+### Descriptive names
+
+A PS2-only function (or one whose PSP and July 17 copies have no name) may get a descriptive name once its
+purpose is clear. It must look like a name the original programmers would have written, so derive it from the
+real names around it:
+
+- **Follow the class's own style**, as its PSP or July 17 methods show it: camelCase (`getFocus`) in most
+  classes, PascalCase (`GetSFXPaused`, `SetPreset`) in audio, graphics, the script engines and the other
+  subsystems listed under Functions. When the class has no real methods, use its base class's or its
+  siblings' style.
+- **Reuse the verbs and nouns of real sibling names.** A getter for a setter the PSP names takes the same noun
+  (`SetPreset` gives `GetPreset`, `SetAudioUpdateState` gives `GetAudioUpdateState`); a method that does for one
+  class what a named method does for its sibling takes that name (`cEnumMenuItem::setEnum` gives
+  `cIntMenuItem::setInt`, `cBoolMenuItem::setBool`).
+- **Accessors are named after the member they read or write**, without its prefix: `mpState` gives
+  `getState`/`getParentState`, `Caption` gives `setCaption`/`getCaption`, `m_currPatchDist` gives `GetPatchDist`.
+  Use `isX`/`hasX` (or `IsX`) for flags.
+- **Use the common verbs listed under Functions** (`init`, `purge`, `reset`, `update`, `render`, `add`/`rem`,
+  `create`/`destroy`) rather than synonyms.
+- **Classes and structs** without a real name are `cUnknown...` / `tUnknown...` plus what they are
+  (`cUnknownMessageMenu`, `tUnknownMenuVertex`), with "(The real name isn't known.)" in the comment above them.
+- **Mark every descriptive name** with a `// descriptive name` comment on its declaration (a comment heading a
+  group of them, such as `// Descriptive names (no PSP or prototype names)`, covers the group). This is how a
+  later pass finds them to check against new sources, so don't leave it out.
+- Data members whose purpose is still unknown keep the offset name (`Unknown94`) as above.
 - Record unnamed functions and globals in [unnamed_symbols.md](unnamed_symbols.md).
 
 ## Code layout
