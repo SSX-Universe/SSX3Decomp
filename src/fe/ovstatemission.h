@@ -1,5 +1,6 @@
 #ifndef FE_OVSTATEMISSION_H
 #define FE_OVSTATEMISSION_H
+#pragma interface
 
 #include "common.h"
 #include "fe/ovstates.h"

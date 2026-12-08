@@ -36,9 +36,9 @@ bool cFECustom::onScreenEvent(cUIScreen* screen, unsigned int event)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/cFECustom", cFECustom_getNextState);
+INCLUDE_ASM("_Unknown/cFECustom", getNextState__9cFECustomP8cUIStatei);
 
-INCLUDE_ASM("_Unknown/cFECustom", func_001A16C0);
+INCLUDE_ASM("_Unknown/cFECustom", getPrevState__9cFECustomP8cUIStatei);
 
 INCLUDE_ASM("_Unknown/cFECustom", setPlayerCtrlMask__9cFECustomcUc);
 #ifdef SKIP_ASM

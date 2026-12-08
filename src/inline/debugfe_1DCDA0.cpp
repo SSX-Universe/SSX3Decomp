@@ -16,6 +16,10 @@ template class AccountDetailsMenu<cDebugLobbyScreen::OnCreate>;
 #endif
 
 INCLUDE_ASM("inline/debugfe_1DCDA0", _$_t11AccountMenu2ZQ217cDebugLobbyScreen8OnCreateZQ217cDebugLobbyScreen7OnLogin);
+#ifdef SKIP_ASM
+// The compiler-generated destructor (no vtable store), emitted with the class.
+template class AccountMenu<cDebugLobbyScreen::OnCreate, cDebugLobbyScreen::OnLogin>;
+#endif
 
 INCLUDE_ASM("inline/debugfe_1DCDA0", _$_t17DeletePersonaMenu1ZQ217cDebugLobbyScreen15OnDeletePersona);
 #ifdef SKIP_ASM
@@ -24,6 +28,10 @@ template class DeletePersonaMenu<cDebugLobbyScreen::OnDeletePersona>;
 #endif
 
 INCLUDE_ASM("inline/debugfe_1DCDA0", _$_t17CreatePersonaMenu1ZQ217cDebugLobbyScreen15OnCreatePersona);
+#ifdef SKIP_ASM
+// The compiler-generated destructor (no vtable store), emitted with the class.
+template class CreatePersonaMenu<cDebugLobbyScreen::OnCreatePersona>;
+#endif
 
 INCLUDE_ASM("inline/debugfe_1DCDA0", _$_t11PersonaMenu3ZQ217cDebugLobbyScreen15OnSelectPersonaZQ217cDebugLobbyScreen15OnCreatePersonaZQ217cDebugLobbyScreen15OnDeletePersona);
 #ifdef SKIP_ASM
@@ -33,6 +41,10 @@ template class PersonaMenu<cDebugLobbyScreen::OnSelectPersona, cDebugLobbyScreen
 #endif
 
 INCLUDE_ASM("inline/debugfe_1DCDA0", _$_t9LobbyMenu1ZQ217cDebugLobbyScreen12OnSelectRoom);
+#ifdef SKIP_ASM
+// The compiler-generated destructor (no vtable store), emitted with the class.
+template class LobbyMenu<cDebugLobbyScreen::OnSelectRoom>;
+#endif
 
 INCLUDE_ASM("inline/debugfe_1DCDA0", _$_t8RoomMenu2ZQ217cDebugLobbyScreen12OnSelectUserZQ217cDebugLobbyScreen6OnChat);
 #ifdef SKIP_ASM
@@ -53,3 +65,7 @@ template class ChallengeResponseMenu<cDebugLobbyScreen::OnAcceptChallenge, cDebu
 #endif
 
 INCLUDE_ASM("inline/debugfe_1DCDA0", _$_t9AbortMenu1ZQ217cDebugLobbyScreen16OnAbortChallenge);
+#ifdef SKIP_ASM
+// The compiler-generated destructor (no vtable store), emitted with the class.
+template class AbortMenu<cDebugLobbyScreen::OnAbortChallenge>;
+#endif

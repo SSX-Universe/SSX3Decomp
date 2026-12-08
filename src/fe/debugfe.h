@@ -277,6 +277,7 @@ template <class TCallback>
 class ChatMenu : public cMenu {
 public:
     ChatMenu(const TCallback& callback);
+    virtual tMIR onCommand(cMenuItem* item, int command);
 
     // Item types from the constructor; plain descriptive names.
     /* 0x130 */ TCallback Callback;

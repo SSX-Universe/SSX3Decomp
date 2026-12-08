@@ -725,7 +725,7 @@ Anticipation is armed when air > 2 s (`0x00290FD0`). ATTACK/DECAY/MAXBEND bend t
 The state is `140audio` in the front end and `142audio_pda` in game, where the pause menu creates it (`0x001F8B3C`
 inside `0x001F8948` `cOVTemplate_PauseMenu_onWidgetEvent`). The front end opens it from Setup Character → Music
 (career flow, `0x001A181C` inside `0x001A16C0`) and from the lodge (`0x001A1360` inside `0x001A0830`
-`cFECustom_getNextState`). It sends charsel event 4 on entry.
+`cFECustom::getNextState`). It sends charsel event 4 on entry.
 
 - `0x00196540` sets the item values: radio big 0, big mountain 2, request line 1, playlist 3, edit 4.
 - Cross on a mode (`0x00196770` inside `0x001966E0` `cFEStateAudioOptions_onWidgetEvent`) moves the check sprite

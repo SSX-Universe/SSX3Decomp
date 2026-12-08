@@ -10,6 +10,7 @@ class cFEStateMainMenu : public cFEState {
 public:
     cFEStateMainMenu(cUIEngine* engine);
     virtual ~cFEStateMainMenu();
+    virtual void onCreateScreen();
     virtual void onWidgetCreate(cUIThing* widget);
     virtual void onUpdate();
     virtual void onWidgetEvent(cUIThing* widget, unsigned int event);

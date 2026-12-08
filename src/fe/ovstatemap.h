@@ -1,5 +1,6 @@
 #ifndef FE_OVSTATEMAP_H
 #define FE_OVSTATEMAP_H
+#pragma interface
 
 #include "common.h"
 #include "be/belibrary.h"

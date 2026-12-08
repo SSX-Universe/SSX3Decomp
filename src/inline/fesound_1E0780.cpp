@@ -1,5 +1,5 @@
 // Out-of-line copies of the inlines in fesound.h (see docs/decomp_workflow.md, "Inline copies"). In retail they
-// follow _Unknown/func_001E0778.
+// follow _Unknown/tUnknownFEUISound.
 #include "common.h"
 #include "fe/fesound.h"
 

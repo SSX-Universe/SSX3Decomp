@@ -1,5 +1,6 @@
 #ifndef FE_FESTATEREWARDS_H
 #define FE_FESTATEREWARDS_H
+#pragma interface
 
 #include "common.h"
 #include "ui/uistate.h"

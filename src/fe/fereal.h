@@ -42,7 +42,10 @@ class cMoviePlayer;
 class tUnknownFEUISound : public cUISoundInterface {
 public:
     tUnknownFEUISound();
+    virtual ~tUnknownFEUISound();
     virtual void playSound(int sound);
+    virtual void soundInitialize();
+    virtual void soundShutdown();
 
     /* 0x4 */ int Unknown04;
 };
