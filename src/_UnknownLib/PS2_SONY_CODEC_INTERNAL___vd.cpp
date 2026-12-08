@@ -12,6 +12,6 @@ INCLUDE_ASM("_UnknownLib/PS2_SONY_CODEC_INTERNAL___vd", __vd__23PS2_SONY_CODEC_I
 // Frees through the movie library's memory hooks.
 void PS2_SONY_CODEC_INTERNAL::operator delete[](void* ptr)
 {
-    D_00509430.Free(ptr);
+    RCMP::rcmp_sys.Free(ptr);
 }
 #endif

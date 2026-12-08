@@ -74,15 +74,15 @@ SSX_VD_PS2_SINGLE_BUFFERD::SSX_VD_PS2_SINGLE_BUFFERD(RCMP::DECODER* decoder, RCM
     mNumTextures = Unknown1C * Unknown20;
     float imageHeight = height;
     float imageWidth = width;
-    m_ppTex = static_cast<tUnknownVDTexture**>(D_00509430.Alloc(
-        "VD::VD_TEXTURE_POINTER", mNumTextures * sizeof(tUnknownVDTexture), 0, 0, D_00509430.Unknown8));
+    m_ppTex = static_cast<tUnknownVDTexture**>(RCMP::rcmp_sys.Alloc(
+        "VD::VD_TEXTURE_POINTER", mNumTextures * sizeof(tUnknownVDTexture), 0, 0, RCMP::rcmp_sys.Unknown8));
     int index = 0;
     for (int row = 0; row < Unknown1C; row++) {
         int x = 0;
         for (int col = 0; col < Unknown20; col++) {
             tUnknownVDTexture*& entry = m_ppTex[index++];
             tUnknownVDTexture* texture = static_cast<tUnknownVDTexture*>(
-                D_00509430.Alloc("", sizeof(tUnknownVDTexture), 0, 0, D_00509430.Unknown8));
+                RCMP::rcmp_sys.Alloc("", sizeof(tUnknownVDTexture), 0, 0, RCMP::rcmp_sys.Unknown8));
             texture->Unknown8 = Unknown24[col];
             texture->Unknown4 = 16;
             cPS2GraphicsMan* gm = static_cast<cPS2GraphicsMan*>(D_004A5B80);
@@ -114,7 +114,7 @@ SSX_VD_PS2_SINGLE_BUFFERD::~SSX_VD_PS2_SINGLE_BUFFERD()
         if (texture) {
             D_004A5B80->RemoveTexture(texture->m_iTexID);
             texture->m_iTexID = -1;
-            D_00509430.Free(texture);
+            RCMP::rcmp_sys.Free(texture);
         }
     }
     if (m_ppTex) {

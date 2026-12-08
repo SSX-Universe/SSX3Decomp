@@ -5,6 +5,6 @@ INCLUDE_ASM("_UnknownLib/func_0042E418", __nw__Q24RCMP7DECODERUi);
 #ifdef SKIP_ASM
 void* RCMP::DECODER::operator new(unsigned int size)
 {
-    return D_00509430.Alloc("", size, 0, 0, D_00509430.Unknown8);
+    return RCMP::rcmp_sys.Alloc("", size, 0, 0, RCMP::rcmp_sys.Unknown8);
 }
 #endif

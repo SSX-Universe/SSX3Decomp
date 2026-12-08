@@ -12020,7 +12020,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `PS2_SONY_CODEC_INTERNAL::operator delete(void *)` | Matching | 89.00% | 40 |
+| `PS2_SONY_CODEC_INTERNAL::operator delete(void *)` | Matching | 90.00% | 40 |
 
 ### `_UnknownLib/PS2_SONY_CODEC_INTERNAL___nw`
 
@@ -12048,7 +12048,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `PS2_SONY_CODEC_INTERNAL::operator delete [](void *)` | Matching | 89.00% | 40 |
+| `PS2_SONY_CODEC_INTERNAL::operator delete [](void *)` | Matching | 90.00% | 40 |
 
 ### `_UnknownLib/PS2_SONY_CODEC_INTERNAL___vn`
 
@@ -12132,7 +12132,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `RCMP::CODEC::~CODEC(void)` | Matching | 99.29% | 56 |
+| `RCMP::CODEC::~CODEC(void)` | Matching | 100.00% | 56 |
 
 ### `_UnknownLib/func_003ADDC0`
 
@@ -15908,7 +15908,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `RCMP::DECODER::operator delete [](void *)` | Matching | 89.00% | 40 |
+| `RCMP::DECODER::operator delete [](void *)` | Matching | 90.00% | 40 |
 
 ### `_UnknownLib/func_0042E350`
 
@@ -15916,7 +15916,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `RCMP::DECODER::operator delete(void *)` | Matching | 89.00% | 40 |
+| `RCMP::DECODER::operator delete(void *)` | Matching | 90.00% | 40 |
 
 ### `_UnknownLib/func_0042E378`
 
@@ -23971,7 +23971,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `RCMP::VIDEO_DRIVER::CompleteDraw` | Matching | 100.00% | 8 |
 | `func_002557C0` | Matching | 100.00% | 32 |
 | `SSX_VD_PS2_SINGLE_BUFFERD::Draw(RCMP::FRAME *)` | Matching | 99.99% | 344 |
-| `SSX_VD_PS2_SINGLE_BUFFERD::~SSX_VD_PS2_SINGLE_BUFFERD(void)` | Matching | 98.13% | 280 |
+| `SSX_VD_PS2_SINGLE_BUFFERD::~SSX_VD_PS2_SINGLE_BUFFERD(void)` | Matching | 98.27% | 280 |
 | `func_00254E60` | Matching | 97.73% | 2008 |
 | `SSX_VD_PS2_SINGLE_BUFFERD::func_002548D0` | Partial | 97.14% | 888 |
 | `RCMP::SSX_VD_create(RCMP::DECODER *, RCMP::FRAME *, cGraphicsMan *, eGMDrawLayer)` | Matching | 96.76% | 136 |

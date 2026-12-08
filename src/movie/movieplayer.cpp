@@ -244,9 +244,9 @@ INCLUDE_ASM("movie/movieplayer", SetSSXREALDefaults__12cMoviePlayer);
 // Points the movie library's memory hooks at the player's allocators.
 void cMoviePlayer::SetSSXREALDefaults()
 {
-    D_00509430.Alloc = SSXAllocMemFunc;
-    D_00509430.Free = SSXFreeMemFunc;
-    D_00509430.Unknown8 = 0x400;
+    RCMP::rcmp_sys.Alloc = SSXAllocMemFunc;
+    RCMP::rcmp_sys.Free = SSXFreeMemFunc;
+    RCMP::rcmp_sys.Unknown8 = 0x400;
 }
 #endif
 
