@@ -36,3 +36,8 @@ void RoomMenu<TSelect, TChat>::updateusers(LobbyMan* lobby)
 
 template void RoomMenu<cDebugLobbyScreen::OnSelectUser, cDebugLobbyScreen::OnChat>::updateusers(LobbyMan* lobby);
 #endif
+
+INCLUDE_RODATA("inline/debugfe_1DB528", D_00467DE8);
+
+INCLUDE_RODATA("inline/debugfe_1DB528", D_00467E00);
+
