@@ -8,3 +8,5 @@
 
 // The implicit destructor's out-of-line copy (#pragma implementation of fe/ovstates.h).
 INCLUDE_ASM("inline/ovstates_21CA88", _$_12cPDATemplate);
+
+INCLUDE_ASM("inline/ovstates_21CA88", __12cPDATemplateP9cUIEngine);

@@ -11,12 +11,12 @@ Snapshot as of 2026-12-08.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 11,812 | 78.19% |
+| Matching | 11,815 | 78.21% |
 | Partial | 368 | 2.44% |
-| Not started | 2,926 | 19.37% |
+| Not started | 2,923 | 19.35% |
 | **Total** | **15,106** | |
 
-Code matched: 2,102,160 of 3,333,344 bytes (63.06%).
+Code matched: 2,102,344 of 3,333,344 bytes (63.07%).
 
 ## Per-file summary
 
@@ -572,6 +572,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/fe` | 2 | 0 | 0 | 2 |
 | `fe/fesound` | 2 | 0 | 0 | 2 |
 | `fe/festatedebug` | 2 | 0 | 0 | 2 |
+| `inline/ovstates_21CA88` | 2 | 0 | 0 | 2 |
 | `luno/lunofunc` | 2 | 0 | 0 | 2 |
 | `mem/memprint` | 2 | 0 | 0 | 2 |
 | `mem/resize` | 2 | 0 | 0 | 2 |
@@ -1203,7 +1204,9 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_003A5508` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003A5B48` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003A6000` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_003A60E0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003A6168` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_003A6190` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003A6220` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003ADC48` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003B11E8` | 1 | 0 | 0 | 1 |
@@ -1677,7 +1680,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `inline/menu_2D3ED0` | 1 | 0 | 0 | 1 |
 | `inline/menu_2D3F78` | 1 | 0 | 0 | 1 |
 | `inline/ovstates_21C950` | 1 | 0 | 0 | 1 |
-| `inline/ovstates_21CA88` | 1 | 0 | 0 | 1 |
 | `inline/player_1446D0` | 1 | 0 | 0 | 1 |
 | `inline/player_1446F8` | 1 | 0 | 0 | 1 |
 | `inline/railmodifier_360D40` | 1 | 0 | 0 | 1 |
@@ -7512,10 +7514,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 0 matching, 0 partial, 1 not started (1 total)
 
-### `_Unknown/func_0021CAA8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
 ### `_Unknown/func_0021CAE0`
 
 1 matching, 0 partial, 0 not started (1 total)
@@ -13014,7 +13012,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_003A60E0`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cUIProgress::cUIProgress(void)` | Matching | 93.75% | 64 |
 
 ### `_Unknown/func_003A6120`
 
@@ -13046,7 +13048,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_003A6190`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cUISlider::cUISlider(void)` | Matching | 93.75% | 64 |
 
 ### `_Unknown/func_003A61D0`
 
@@ -23303,11 +23309,12 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `inline/ovstates_21CA88`
 
-1 matching, 0 partial, 0 not started (1 total)
+2 matching, 0 partial, 0 not started (2 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cPDATemplate::~cPDATemplate(void)` | Matching | 0.00% | 32 |
+| `cPDATemplate::cPDATemplate(cUIEngine *)` | Matching | 0.00% | 56 |
 
 ### `inline/plants_3964F8`
 

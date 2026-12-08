@@ -7,6 +7,7 @@
 // A progress bar. PSP names; the PS2 cUIThing is 0xC smaller than the PSP one.
 class cUIProgress : public cUIThing {
 public:
+    cUIProgress();
     virtual ~cUIProgress();
     virtual char getType();
     virtual void setUIData(tUIBaseObject* data);

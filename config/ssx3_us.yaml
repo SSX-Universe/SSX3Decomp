@@ -857,7 +857,6 @@ segments:
       - [0x11da38, cpp, _Unknown/func_0021CA38]  # needs to be sorted
       - [0x11da60, cpp, _Unknown/func_0021CA60]  # needs to be sorted
       - [0x11da88, cpp, inline/ovstates_21CA88]  # needs to be sorted
-      - [0x11daa8, cpp, _Unknown/func_0021CAA8]  # needs to be sorted
       - [0x11dae0, cpp, _Unknown/func_0021CAE0]  # needs to be sorted
       - [0x11db08, cpp, _Unknown/func_0021CB08]  # needs to be sorted
       - [0x11db40, cpp, _Unknown/func_0021CB40]  # needs to be sorted

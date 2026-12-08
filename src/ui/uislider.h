@@ -8,6 +8,7 @@
 // declared (the destructor isn't: symbol_addrs.txt gives its name to a class in online/lobbyman).
 class cUISlider : public cUIThing {
 public:
+    cUISlider();
     virtual ~cUISlider();
     virtual char getType();
     virtual void setUIData(tUIBaseObject* data);
