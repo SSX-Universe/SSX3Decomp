@@ -9,42 +9,70 @@
 
 class cRider;
 
-// What a camera follows. The virtual order is the PSP build's; only the slots used by decompiled code are
-// named.
+// What a camera follows. Names and virtual order from the PSP build.
 class cCameraTarget {
 public:
-    virtual t4Vector getPosition();
-    virtual void unknownSlot2(); // getRotation in the PSP build
-    virtual t4Vector getVelocity();
-    virtual t4Vector getFront(); // slot 4; the following slots are in the PSP method order too
-    virtual void unknownSlot5(); // getSide
-    virtual void unknownSlot6(); // getUp
-    virtual void unknownSlot7(); // getLean
-    virtual void unknownSlot8(); // getNormal
-    virtual t4Vector getLastGroundNormal();
-    virtual const t4Vector& getHandplantSplineTangent(); // slot 10 (PSP name)
-    virtual void unknownSlot11(); // getHandplantTarget
-    virtual float getTotalAirTime(); // slot 12 (PSP name)
-    virtual void unknownSlot13(); // getRemainingAirTime
-    virtual void unknownSlot14(); // getApexPos
-    virtual void unknownSlot15(); // getApexTime
-    virtual const t4Vector& getHalfPipeNormal(); // slot 16 (PSP name)
-    virtual float getBoostWarp(); // slot 17
-    virtual float getCrouch();
-    virtual bool isAirPredictorDone();
-    virtual eSurfaceType getSurfaceType(); // slot 20
-    virtual float getVerticalJump();
-    virtual bool didPop();
-    virtual float getLandingAngle();
-    virtual bool isRidingFlexRail(); // slot 24
+    virtual t4Vector getPosition() const;
+    virtual t4Vector getRotation() const;
+    virtual t4Vector getVelocity() const;
+    virtual t4Vector getFront() const; // slot 4
+    virtual t4Vector getSide() const;
+    virtual t4Vector getUp() const;
+    virtual float getLean() const;
+    virtual t4Vector getNormal() const;
+    virtual t4Vector getLastGroundNormal() const;
+    virtual const t4Vector& getHandplantSplineTangent() const; // slot 10
+    virtual const t4Vector& getHandplantTarget() const;
+    virtual float getTotalAirTime() const; // slot 12
+    virtual float getRemainingAirTime() const;
+    virtual const t4Vector& getApexPos() const;
+    virtual float getApexTime() const;
+    virtual const t4Vector& getHalfPipeNormal() const; // slot 16
+    virtual float getBoostWarp() const; // slot 17
+    virtual float getCrouch() const;
+    virtual bool isAirPredictorDone() const;
+    virtual eSurfaceType getSurfaceType() const; // slot 20
+    virtual float getVerticalJump() const;
+    virtual bool didPop() const;
+    virtual float getLandingAngle() const;
+    virtual bool isRidingFlexRail() const; // slot 24
+    virtual const t4Vector& getLandingNormal() const;
+    virtual const t4Vector& getLandingVelocity() const;
     // vtable pointer at 0x0
 };
 
-// What a rider camera follows. Only the members used by decompiled code are declared.
+// What a rider camera follows: answers each query from its rider. The overrides are defined in camera.cpp,
+// whose data holds the vtable.
 class cRiderCameraTarget : public cCameraTarget {
 public:
     void setRider(cRider* rider) { Rider = rider; }
     cRider* getRider() { return Rider; }
+    t4Vector getPosition() const;
+    t4Vector getRotation() const;
+    t4Vector getVelocity() const;
+    t4Vector getFront() const;
+    t4Vector getSide() const;
+    t4Vector getUp() const;
+    float getLean() const;
+    t4Vector getNormal() const;
+    t4Vector getLastGroundNormal() const;
+    const t4Vector& getHandplantSplineTangent() const;
+    const t4Vector& getHandplantTarget() const;
+    float getTotalAirTime() const;
+    float getRemainingAirTime() const;
+    float getApexTime() const;
+    const t4Vector& getApexPos() const;
+    const t4Vector& getHalfPipeNormal() const;
+    float getBoostWarp() const;
+    float getCrouch() const;
+    bool isAirPredictorDone() const;
+    eSurfaceType getSurfaceType() const;
+    float getVerticalJump() const;
+    bool didPop() const;
+    float getLandingAngle() const;
+    bool isRidingFlexRail() const;
+    const t4Vector& getLandingNormal() const;
+    const t4Vector& getLandingVelocity() const;
 
     /* 0x04 */ cRider* Rider;
 };

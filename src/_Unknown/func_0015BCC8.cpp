@@ -1,6 +1,7 @@
 #include "common.h"
+#include "be/beintmission.h"
 
-INCLUDE_ASM("_Unknown/func_0015BCC8", func_0015BCC8__Fv);
+INCLUDE_ASM("_Unknown/func_0015BCC8", discard__19cBEMissionInterface);
 #ifdef SKIP_ASM
-void func_0015BCC8() {}
+void cBEMissionInterface::discard() {}
 #endif

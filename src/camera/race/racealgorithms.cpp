@@ -1561,10 +1561,8 @@ bool cLookAtChaseAlgorithm::shouldSnapOnUpdate()
 }
 #endif
 
-INCLUDE_ASM("camera/race/racealgorithms", func_00167FB8__Fv);
-#ifdef SKIP_ASM
-void func_00167FB8() {}
-#endif
+INCLUDE_ASM("camera/race/racealgorithms", update__17cCameraController);
+// Out-of-line copy of the camera/cameracontroller.h inline (#pragma implementation).
 
 INCLUDE_ASM("camera/race/racealgorithms", setAlgorithmType__16cCameraAlgorithm12eCamAlgoType);
 #ifdef SKIP_ASM

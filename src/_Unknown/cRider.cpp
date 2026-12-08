@@ -31,12 +31,6 @@ INCLUDE_ASM("_Unknown/cRider", getSphereTree__6cRider);
 INCLUDE_ASM("_Unknown/cRider", getFront__C6cRider);
 
 INCLUDE_ASM("_Unknown/cRider", getSide__C6cRider);
-#ifdef SKIP_ASM
-t4Vector cRider::getSide() const
-{
-    return Transform.getXAxis();
-}
-#endif
 
 INCLUDE_ASM("_Unknown/cRider", getUp__C6cRider);
 
@@ -45,13 +39,10 @@ INCLUDE_ASM("_Unknown/cRider", func_001408F0);
 INCLUDE_ASM("_Unknown/cRider", func_001408F8);
 
 INCLUDE_ASM("_Unknown/cRider", getRotation__C6cRider);
-#ifdef SKIP_ASM
-t4Vector cRider::getRotation() const {
-    return Orientation.Q;
-}
-#endif
 
 INCLUDE_ASM("_Unknown/cRider", getVelocity__C6cRider);
+// const t4Vector& cRider::getVelocity() const { return Velocity; } (name from July 17). Not declared: it would hide
+// cBeing's non-const virtual getVelocity, which the callers use.
 
 INCLUDE_ASM("_Unknown/cRider", setVelocity__6cRiderRC8t4Vector);
 

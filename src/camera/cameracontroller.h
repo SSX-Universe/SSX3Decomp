@@ -24,7 +24,7 @@ class cCameraController {
 public:
     cCameraController(cCamera* camera);
     virtual ~cCameraController();
-    virtual void update();
+    virtual void update() {} // PSP name (empty on the base)
     virtual void snap(int);
     virtual void snapCurrent();
 

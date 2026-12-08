@@ -43,8 +43,8 @@ Segment `0x0015DC18`-`0x00168FE8`.
   - `0x0015F0C8`: Passes preferred fraction F12 = 0.5 to the kind-2 `0x0032E100` query, so hits are ranked by distance to the probe midpoint. *[static]*
   - `0x0015F160`: Loads 150.0 (0x43160000), the first large-push rejection cutoff; the second site is `0x0015F198`. *[static]*
   - `0x0015F198`: Loads 150.0 (0x43160000), the second large-push rejection cutoff. *[static]*
-- **`0x0015F710`** - Camera target slot 0x90 (through `0x0015F718`): returns the pose controller's filtered crouch rider+0x220. *[PS2]*
-- **`0x0015F780`** - Camera landing-angle getter (target slot 0xB8): uses asin `0x0031C128` on the trajectory vectors *(rider+0x788)+0x10/+0x20 and the velocity. *[static]*
+- **`0x0015F710`** - `cRiderCameraTarget::getCrouch` (PSP name; slot 0x90): returns the pose controller's filtered crouch rider+0x220. *[PS2]*
+- **`0x0015F780`** - `cRiderCameraTarget::getLandingAngle` (PSP name; slot 0xB8): uses asin `0x0031C128` on the trajectory vectors *(rider+0x788)+0x10/+0x20 and the velocity. *[static]*
 - **`0x00160028`** - Camera-director node that draws from the visual RNG (not during races). *[static]*
 - **`0x00160130`** - Camera-director node that draws from the visual RNG (not during races). *[static]*
 - **`0x00161950`** - Part of the default DEFAULT_3 Mid chase camera (with `0x001673F8`). *[PS2]*
