@@ -41,6 +41,9 @@ options:
   asm_function_alt_macro: alabel
   asm_jtbl_label_macro: jlabel
   asm_data_macro: dlabel
+  # splat 0.35+: keep our own include/macro.inc and include_asm.h, and no endlabel after functions
+  generate_asm_macros_files: False
+  asm_end_label: ""
 
 segments:
   - name: elf_header
