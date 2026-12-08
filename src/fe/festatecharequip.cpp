@@ -37,6 +37,13 @@ INCLUDE_RODATA("fe/festatecharequip", D_004607A8);
 
 INCLUDE_RODATA("fe/festatecharequip", D_004607B8);
 
+// This unit's .data: the widget names of the six equipment slots and their check marks. The strings are
+// .sdata literals of fe/festateoptions ("1" to "6") and of the unplaced piece after fe/festatebigradio's.
+extern char D_004A14F8[], D_004A1500[], D_004A1508[], D_004A1510[], D_004A1518[], D_004A1520[];
+extern char D_004A18E0[], D_004A18E8[], D_004A18F0[], D_004A18F8[], D_004A1900[], D_004A1908[];
+const char* D_00441218[6] = { D_004A14F8, D_004A1500, D_004A1508, D_004A1510, D_004A1518, D_004A1520 };
+const char* D_00441230[6] = { D_004A18E0, D_004A18E8, D_004A18F0, D_004A18F8, D_004A1900, D_004A1908 };
+
 INCLUDE_ASM("fe/festatecharequip", getDollarString__Fi);
 #ifdef SKIP_ASM
 // The amount with the currency sign and thousands separator of the chosen language: "$ 1,234", "$ 1.234"

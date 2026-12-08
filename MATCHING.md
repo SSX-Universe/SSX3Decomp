@@ -3493,7 +3493,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `cScreenKeyboard::initScreenKeyboard(cUIScreen *)` | Matching | 99.01% | 912 |
+| `cScreenKeyboard::initScreenKeyboard(cUIScreen *)` | Matching | 99.19% | 912 |
 
 ### `_Unknown/cScreenTint`
 
@@ -19255,7 +19255,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cOVState_REWARDS::onGainTransition(bool)` | Matching | 99.26% | 672 |
 | `cOVState_REWARDS::updateMenu(int)` | Matching | 99.24% | 624 |
 | `cOVStateRewardsList::onWidgetEvent(cUIThing *, unsigned int)` | Matching | 98.44% | 256 |
-| `cOVState_REWARDS::onCreateScreen` | Matching | 98.06% | 320 |
+| `cOVState_REWARDS::onCreateScreen` | Matching | 98.12% | 320 |
 | `cOVStateRewardsList::onCreateScreen` | Matching | 96.07% | 112 |
 | `cOVState_REWARDS::onWidgetEvent(cUIThing *, unsigned int)` | Matching | 94.39% | 72 |
 

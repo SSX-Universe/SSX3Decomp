@@ -10,6 +10,14 @@ void func_001809B0(cScreenKeyboard* keyboard, int key, char* name); // a key's t
 void func_00180A90(cScreenKeyboard* keyboard, int key, char* name); // a key's other widget name (hidden here)
 }
 
+#ifndef SKIP_ASM
+// This unit's .sdata string literals, for its functions linked from asm.
+char D_004A1370[] = "<-";
+char D_004A1378[] = "->";
+char D_004A1380[] = "END";
+char D_004A1388[] = "mypro1";
+#endif
+
 INCLUDE_ASM("_Unknown/cScreenKeyboard_initScreenKeyboard", initScreenKeyboard__15cScreenKeyboardP9cUIScreen);
 #ifdef SKIP_ASM
 // Labels the arrow and end keys, the 26 letters (keys 10 to 35) and the 10 digits, hides the cursors and shows

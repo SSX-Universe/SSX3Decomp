@@ -5,6 +5,20 @@
 #include "util/localefile.h"
 #include <string.h>
 
+// This unit's .data: the string table paths and their language numbers, by file number (the real names aren't
+// known). The paths are in the unplaced .rodata piece before this unit's.
+extern char D_00460210[], D_00460228[], D_00460240[], D_00460258[], D_00460270[];
+extern char D_00460288[], D_004602A0[], D_004602B8[], D_004602D0[], D_004602E8[];
+extern char D_00460300[], D_00460318[], D_00460330[], D_00460348[], D_00460360[];
+extern char D_00460378[], D_00460390[], D_004603A8[], D_004603C0[], D_004603D8[];
+const char* D_00441138[20] = {
+    D_00460210, D_00460228, D_00460240, D_00460258, D_00460270,
+    D_00460288, D_004602A0, D_004602B8, D_004602D0, D_004602E8,
+    D_00460300, D_00460318, D_00460330, D_00460348, D_00460360,
+    D_00460378, D_00460390, D_004603A8, D_004603C0, D_004603D8,
+};
+char D_00441188[20] = { 0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3 };
+
 INCLUDE_ASM("fe/felocale", __9cFELocale);
 #ifdef SKIP_ASM
 cFELocale::cFELocale()

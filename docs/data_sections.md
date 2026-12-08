@@ -126,6 +126,17 @@ render/bxps2tex (its GS packet), visualfx/avalanche and render/screentint (their
 On 2026-12-07 replay/replay's `.data` moved (camSubset and instantReplayCams), and inseq/inseq's and
 sound/monitor's `.sdata` pieces were cut at 0x3A4490 and 0x3A4780: the bytes after them are used by
 cSSXScriptEngine's FILE_loadz pointers and by unplaced functions after sound/soundsys.
+On 2026-12-09 fourteen pieces moved: the `.sdata` of be/beintscore, be/bedbbolt, fe/fememcard,
+fe/ovstaterewardslist, path/pathsys, scripter/scriptdbobject (with `cBXScriptEngine::mpScriptEngine`, renamed
+from mpInstance to its PSP name), _Unknown/func_001E1458 (the message centre's words), _Unknown/func_002AE4C0
+(the speech system instance), _Unknown/func_002560B0, _Unknown/cOVStateHUD1P_renderTime and
+_Unknown/cScreenKeyboard_initScreenKeyboard, and the `.data` of fe/feasyncfile, fe/felocale and
+fe/festatecharequip. Pointers to strings inside a larger `.rodata` symbol are written as `D_xxxxxxxx + offset`
+(path/pathsys, the speech system's config file name). Left for later: fe/festatecharsetup's tables (their
+strings have no labels), fe/festateriderbio's `.sdata` (its last 24 bytes are fe/festateruleselect's
+`D_004A1690`/`98`/`A0` mappings, so the split point needs moving first), main/sectionman's and main/memcard's
+unlabelled tail words, and the pieces that start with a `0xFFFF0000, function` pointer-to-member constant
+(sound/ssxSFX, sound/crowdsys and the _Unknown pieces after LobbyMan).
 
 Two sources of names worth knowing: the retail game animation name table (`D_0048CFC0` in
 animation/gameanimmap) gave every `tGameAnimDataID` its name, and the order of the PSP's `cBELibrary` tables in

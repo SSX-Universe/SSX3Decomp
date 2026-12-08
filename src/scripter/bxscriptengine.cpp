@@ -9,7 +9,7 @@ INCLUDE_ASM("scripter/bxscriptengine", __15cBXScriptEngine);
 #ifdef SKIP_ASM
 cBXScriptEngine::cBXScriptEngine()
 {
-    mpInstance = this;
+    mpScriptEngine = this;
     mpScriptDatabase = 0;
     mScriptDatabaseSize = 0;
     ResetInstVars();
@@ -21,7 +21,7 @@ INCLUDE_ASM("scripter/bxscriptengine", _$_15cBXScriptEngine);
 cBXScriptEngine::~cBXScriptEngine()
 {
     PurgeBXEngine();
-    mpInstance = 0;
+    mpScriptEngine = 0;
 }
 #endif
 
@@ -371,7 +371,7 @@ INCLUDE_ASM("scripter/bxscriptengine", GetScriptEngine__15cBXScriptEngine);
 #ifdef SKIP_ASM
 cBXScriptEngine* cBXScriptEngine::GetScriptEngine()
 {
-    return mpInstance;
+    return mpScriptEngine;
 }
 #endif
 

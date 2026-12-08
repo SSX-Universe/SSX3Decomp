@@ -101,7 +101,7 @@ public:
     void PurgeBXEngine();
     void ResetInstVars();
     // The one engine (small data).
-    static cBXScriptEngine* mpInstance;
+    static cBXScriptEngine* mpScriptEngine; // PSP name
     int GetScriptDatabaseSize();
     virtual void Update();
     virtual bool ForcePlayUpdate(int requestHandle);

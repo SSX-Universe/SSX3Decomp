@@ -2,6 +2,21 @@
 #include "scripter/scriptobj.h"
 #include "scripter/scriptentity.h"
 #include "scripter/scriptdbobject.h"
+#include "scripter/ssxscriptengine.h"
+
+#ifndef SKIP_ASM
+// This unit's .sdata string literals, for its functions linked from asm.
+char D_004A34D8[] = "snd";
+#endif
+
+cScriptDatabaseObject* cScriptDatabaseObject::mpDatabaseObject = 0;
+
+#ifndef SKIP_ASM
+// This unit's .sdata string literals, for its functions linked from asm.
+char D_004A34E0[] = "buffer";
+#endif
+
+cBXScriptEngine* cBXScriptEngine::mpScriptEngine = 0;
 
 INCLUDE_ASM("scripter/scriptdbobject", __21cScriptDatabaseObject);
 #ifdef SKIP_ASM
