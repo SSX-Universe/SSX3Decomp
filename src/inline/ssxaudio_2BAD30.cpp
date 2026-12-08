@@ -28,7 +28,7 @@ INCLUDE_ASM("inline/ssxaudio_2BAD30", func_002BAD98);
 
 INCLUDE_ASM("inline/ssxaudio_2BAD30", func_002BADA0);
 
-INCLUDE_ASM("inline/ssxaudio_2BAD30", GetMode__9cSSXAudio);
+INCLUDE_ASM("inline/ssxaudio_2BAD30", GetAudioMode__9cSSXAudio);
 
 INCLUDE_ASM("inline/ssxaudio_2BAD30", GetUseDJSpeech__9cSSXAudio);
 

@@ -273,7 +273,7 @@ public:
     void SetRailSurface(int surface) { Unknown598C = surface; } // PSP name
     bool GetArcadeSFX() { return mArcadeSFX; } // PSP name
     // Descriptive names (the PSP has only the setters).
-    int GetMode() { return mAudioMode; }
+    int GetAudioMode() { return mAudioMode; }
     bool GetUseDJSpeech() { return mUseDJSpeech; }
     int GetPreset() { return mPreset; }
     eUpdateState GetAudioUpdateState() { return mUpdateState; }

@@ -16,7 +16,7 @@ Snapshot as of 2026-12-08.
 | Not started | 2,611 | 17.28% |
 | **Total** | **15,106** | |
 
-Code matched: 2,108,848 of 3,333,344 bytes (63.27%).
+Code matched: 2,108,848 of 3,333,504 bytes (63.26%).
 
 ## Per-file summary
 
@@ -1709,10 +1709,6 @@ Only files with at least one Matching or Partial function are listed here; files
 ## Full per-file breakdown
 
 Every unit, including ones with no progress yet. Matching and Partial functions are listed individually with their match percentage; Not Started functions are only counted (there's nothing to report per-function until an implementation is attempted).
-
-### `2AEDC0`
-
-0 matching, 0 partial, 84 not started (84 total)
 
 ### `2C61E8`
 
@@ -11990,6 +11986,14 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `RCMP::DECODER::GetCodecIData` | Matching | 100.00% | 8 |
 
+### `_UnknownLib/GetFirstFrame`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_UnknownLib/GetFrame`
+
+0 matching, 0 partial, 1 not started (1 total)
+
 ### `_UnknownLib/HasCodec`
 
 1 matching, 0 partial, 0 not started (1 total)
@@ -11997,6 +12001,14 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `RCMP::DECODER::HasCodec` | Matching | 75.00% | 16 |
+
+### `_UnknownLib/IsAudioFinished`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_UnknownLib/IsTimeForDecode`
+
+0 matching, 0 partial, 1 not started (1 total)
 
 ### `_UnknownLib/PS2_SONY_CODEC_INTERNAL_CreateFrame`
 
@@ -12058,6 +12070,10 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 0 matching, 0 partial, 1 not started (1 total)
 
+### `_UnknownLib/Pause`
+
+0 matching, 0 partial, 1 not started (1 total)
+
 ### `_UnknownLib/REF_decode`
 
 1 matching, 0 partial, 0 not started (1 total)
@@ -12065,6 +12081,10 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `REF_decode(void*, const void*, int*)` | Matching | 100.00% | 816 |
+
+### `_UnknownLib/ReleaseFrame`
+
+0 matching, 0 partial, 1 not started (1 total)
 
 ### `_UnknownLib/SNDPLATFORM_packetoverhead`
 
@@ -12082,6 +12102,10 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `SNDPLATFORM_packetplaycreate(int, void*)` | Matching | 100.00% | 8 |
 
+### `_UnknownLib/UnPause`
+
+0 matching, 0 partial, 1 not started (1 total)
+
 ### `_UnknownLib/Update`
 
 1 matching, 0 partial, 0 not started (1 total)
@@ -12089,6 +12113,10 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `RCMP::AV_MS_TIMER::Update` | Matching | 94.12% | 136 |
+
+### `_UnknownLib/___Q24RCMP11PspAvPlayer`
+
+0 matching, 0 partial, 1 not started (1 total)
 
 ### `_UnknownLib/___Q24RCMP11RCMP_SYSTEM`
 
@@ -12105,6 +12133,310 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `RCMP::CODEC::~CODEC(void)` | Matching | 99.29% | 56 |
+
+### `_UnknownLib/func_003ADDC0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_UnknownLib/func_003ADE08`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_UnknownLib/func_003ADE58`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_UnknownLib/func_003ADE90`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_UnknownLib/func_003ADEC8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_UnknownLib/func_003AE2F8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_UnknownLib/func_003AE718`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_UnknownLib/func_003AE888`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_UnknownLib/func_003AE978`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_UnknownLib/func_003AE9A0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_UnknownLib/func_003AEAD0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_UnknownLib/func_003AECB8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_UnknownLib/func_003AECE0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_UnknownLib/func_003AED20`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_UnknownLib/func_003AED40`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_UnknownLib/func_003AEE30`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_UnknownLib/func_003AEE98`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_UnknownLib/func_003AEEF8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_UnknownLib/func_003AEF48`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_UnknownLib/func_003AEFA8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_UnknownLib/func_003AF010`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_UnknownLib/func_003AF020`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_UnknownLib/func_003AF0C8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_UnknownLib/func_003AF230`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_UnknownLib/func_003AF258`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_UnknownLib/func_003AF2F8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_UnknownLib/func_003AF300`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_UnknownLib/func_003AF378`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_UnknownLib/func_003AF428`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_UnknownLib/func_003AF560`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_UnknownLib/func_003AF670`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_UnknownLib/func_003AF7F0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_UnknownLib/func_003B0340`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_UnknownLib/func_003B03A8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_UnknownLib/func_003B03B0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_UnknownLib/func_003B03B8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_UnknownLib/func_003B03C0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_UnknownLib/func_003B03C8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_UnknownLib/func_003B03D0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_UnknownLib/func_003B03D8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_UnknownLib/func_003B03E0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_UnknownLib/func_003B03E8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_UnknownLib/func_003B03F0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_UnknownLib/func_003B03F8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_UnknownLib/func_003B0400`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_UnknownLib/func_003B0408`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_UnknownLib/func_003B0410`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_UnknownLib/func_003B0430`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_UnknownLib/func_003B04A0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_UnknownLib/func_003B04F8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_UnknownLib/func_003B0538`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_UnknownLib/func_003B0580`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_UnknownLib/func_003B05C0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_UnknownLib/func_003B0600`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_UnknownLib/func_003B06B0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_UnknownLib/func_003B06F8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_UnknownLib/func_003B0720`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_UnknownLib/func_003B0738`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_UnknownLib/func_003B0758`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_UnknownLib/func_003B0770`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_UnknownLib/func_003B07B8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_UnknownLib/func_003B07D8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_UnknownLib/func_003B07F8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_UnknownLib/func_003B08E0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_UnknownLib/func_003B0948`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_UnknownLib/func_003B09A0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_UnknownLib/func_003B0B10`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_UnknownLib/func_003B0B40`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_UnknownLib/func_003B0C58`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_UnknownLib/func_003B0FA0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_UnknownLib/func_003B0FA8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_UnknownLib/func_003B0FB8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_UnknownLib/func_003B1050`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_UnknownLib/func_003B10D0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_UnknownLib/func_003B1140`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_UnknownLib/func_003B11A0`
+
+0 matching, 0 partial, 1 not started (1 total)
 
 ### `_UnknownLib/func_003B11F0`
 
@@ -21800,7 +22132,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `cSSXAudio::SetRailSurface(int)` | Matching | 0.00% | 8 |
 | `cSSXAudio::GetSFXPaused(void) const` | Matching | 0.00% | 8 |
-| `cSSXAudio::GetMode` | Matching | 0.00% | 8 |
+| `cSSXAudio::GetAudioMode` | Matching | 0.00% | 8 |
 | `cSSXAudio::GetUseDJSpeech` | Matching | 0.00% | 8 |
 | `cSSXAudio::GetArcadeSFX` | Matching | 0.00% | 8 |
 | `cSSXAudio::GetPreset` | Matching | 0.00% | 8 |
