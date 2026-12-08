@@ -1,5 +1,5 @@
 // Out-of-line copies of the inlines in streampause.h (see docs/decomp_workflow.md, "Inline copies"). In retail they
-// follow _Unknown/cGameModeMan.
+// follow inline/gamemodeman_245E30.
 #include "common.h"
 #ifdef SKIP_ASM
 #pragma implementation "streampause.h"

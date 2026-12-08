@@ -1,5 +1,5 @@
 // Out-of-line copies of the inlines in game.h (see docs/decomp_workflow.md, "Inline copies"). In retail they
-// follow _Unknown/cGMMPSlopeHandler.
+// follow inline/gamemodeman_2445F0.
 #ifdef SKIP_ASM
 #pragma implementation "game.h"
 #pragma implementation "memcard.h"

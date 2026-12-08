@@ -1,5 +1,5 @@
 // Out-of-line copies of the inlines in debugfe.h (see docs/decomp_workflow.md, "Inline copies"). In retail they
-// follow _Unknown/func_001DCCF8.
+// follow inline/uiinput_1DCCF8.
 #include "common.h"
 #ifdef SKIP_ASM
 #pragma implementation "debugfe.h"

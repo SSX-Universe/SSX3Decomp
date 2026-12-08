@@ -1,5 +1,5 @@
 // Out-of-line copies of the inlines in feinput.h (see docs/decomp_workflow.md, "Inline copies"). In retail they
-// follow _Unknown/___t9AbortMenu1ZQ217cDebugLobbyScreen16OnAbortChallenge.
+// follow inline/debugfe_1DCDA0.
 #include "common.h"
 #ifdef SKIP_ASM
 #pragma implementation "feinput.h"

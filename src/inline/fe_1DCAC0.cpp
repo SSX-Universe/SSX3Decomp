@@ -1,6 +1,6 @@
 // Out-of-line copies of the inlines in fe/fe.h (see docs/decomp_workflow.md, "Inline copies"): tUnknownFECamera's
 // implicit destructor, then cPrivateMessage's destructor (defined here), then cFE's accessors. In retail they
-// follow _Unknown/cFont.
+// follow inline/font_1DC9D0.
 #include "common.h"
 #ifdef SKIP_ASM
 #pragma implementation "fe.h"

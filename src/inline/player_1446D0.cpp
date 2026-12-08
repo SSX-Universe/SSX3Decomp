@@ -1,5 +1,5 @@
 // Out-of-line copies of the inlines in player.h (see docs/decomp_workflow.md, "Inline copies"). In retail they
-// follow _Unknown/isJustChanged.
+// follow inline/animsequencer_144670.
 #include "common.h"
 #ifdef SKIP_ASM
 #pragma implementation "player.h"

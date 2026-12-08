@@ -108,7 +108,7 @@ segments:
       - [0x40ad8, cpp, _Unknown/mergesort]  # needs to be sorted
       - [0x40b20, cpp, _Unknown/func_0013FB20]  # needs to be sorted
       - [0x41680, cpp, inline/being_140680]
-      - [0x41738, cpp, _Unknown/func_00140738]  # needs to be sorted
+      - [0x41738, cpp, inline/rider_140738]  # needs to be sorted
       - [0x41868, cpp, _Unknown/cRider]
       - [0x41d80, cpp, _Unknown/func_00140D80]  # needs to be sorted
       - [0x41ee0, cpp, _Unknown/func_00140EE0]  # needs to be sorted
@@ -119,7 +119,7 @@ segments:
       - [0x421b8, cpp, _Unknown/func_001411B8]  # needs to be sorted
       - [0x421c0, cpp, _Unknown/func_001411C0]  # needs to be sorted
       - [0x42320, cpp, _Unknown/func_00141320]  # needs to be sorted
-      - [0x42480, cpp, _Unknown/func_00141480]  # needs to be sorted
+      - [0x42480, cpp, inline/handplantmotion_141480]  # needs to be sorted
       - [0x425c8, cpp, _Unknown/func_001415C8]  # needs to be sorted
       - [0x42728, cpp, _Unknown/func_00141728]  # needs to be sorted
       - [0x42888, cpp, _Unknown/func_00141888]  # needs to be sorted
@@ -130,12 +130,12 @@ segments:
       - [0x42f68, cpp, _Unknown/func_00141F68]  # needs to be sorted
       - [0x430c8, cpp, _Unknown/func_001420C8]  # needs to be sorted
       - [0x43228, cpp, _Unknown/func_00142228]  # needs to be sorted
-      - [0x43388, cpp, _Unknown/func_00142388]  # needs to be sorted
+      - [0x43388, cpp, inline/wipeoutcontrol_142388]  # needs to be sorted
       - [0x434d0, cpp, _Unknown/func_001424D0]  # needs to be sorted
       - [0x43630, cpp, _Unknown/func_00142630]  # needs to be sorted
       - [0x43790, cpp, _Unknown/func_00142790]  # needs to be sorted
       - [0x438f0, cpp, _Unknown/func_001428F0]  # needs to be sorted
-      - [0x43a50, cpp, _Unknown/func_00142A50]  # needs to be sorted
+      - [0x43a50, cpp, inline/riderhandler_142A50]  # needs to be sorted
       - [0x44ff0, cpp, inline/computer_143FF0]
       - [0x45068, cpp, _Unknown/func_00144068]  # needs to be sorted
       - [0x45070, cpp, _Unknown/cAI]
@@ -143,14 +143,12 @@ segments:
       - [0x451b8, cpp, _Unknown/func_001441B8]  # needs to be sorted
       - [0x45368, cpp, _Unknown/FocusCallback___cl]  # needs to be sorted
       - [0x45610, cpp, inline/rideranim_144610]  # needs to be sorted
-      - [0x45630, cpp, _Unknown/cRiderAnim_ctor]  # needs to be sorted
-      - [0x45670, cpp, _Unknown/clear]  # needs to be sorted
-      - [0x456a0, cpp, _Unknown/isSet]  # needs to be sorted
-      - [0x456b8, cpp, _Unknown/isJustChanged]  # needs to be sorted
+      - [0x45630, cpp, inline/rideranim_144630]  # needs to be sorted
+      - [0x45670, cpp, inline/animsequencer_144670]  # needs to be sorted
       - [0x456d0, cpp, inline/player_1446D0]  # needs to be sorted
-      - [0x456e8, cpp, _Unknown/func_001446E8]  # needs to be sorted
+      - [0x456e8, cpp, inline/player_1446E8]  # needs to be sorted
       - [0x456f8, cpp, inline/player_1446F8]  # needs to be sorted
-      - [0x458a8, cpp, _Unknown/cPlaybackMan_isRecord]  # needs to be sorted
+      - [0x458a8, cpp, inline/playbackman_1448A8]  # needs to be sorted
       - [0x458b8, cpp, _Unknown/func_001448B8]  # needs to be sorted
       - [0x458d8, cpp, be/beintnewrace]
       - [0x468c8, cpp, _Unknown/func_001458C8]  # needs to be sorted
@@ -193,41 +191,30 @@ segments:
       - [0x5c028, cpp, _Unknown/func_0015B028]  # needs to be sorted
       - [0x5cb00, cpp, _Unknown/func_0015BB00]  # needs to be sorted
       - [0x5cb08, cpp, _Unknown/func_0015BB08]  # needs to be sorted
-      - [0x5cb10, cpp, _Unknown/func_0015BB10]  # needs to be sorted
-      - [0x5cb18, cpp, _Unknown/func_0015BB18]  # needs to be sorted
-      - [0x5cb20, cpp, _Unknown/cBENewRaceInterface]
+      - [0x5cb10, cpp, inline/beintplayer_15BB10]  # needs to be sorted
+      - [0x5cb20, cpp, inline/beintnewrace_15BB20]
       - [0x5cc70, cpp, inline/beintnewrace_15BC70]
-      - [0x5cc88, cpp, _Unknown/func_0015BC88]  # needs to be sorted
-      - [0x5ccb0, cpp, _Unknown/func_0015BCB0]  # needs to be sorted
+      - [0x5cc88, cpp, inline/beintplayer_15BC88]  # needs to be sorted
       - [0x5ccc0, cpp, _Unknown/func_0015BCC0]  # needs to be sorted
       - [0x5ccc8, cpp, _Unknown/func_0015BCC8]  # needs to be sorted
       - [0x5ccd0, cpp, _Unknown/cBEMissionInterface]
       - [0x5cd18, cpp, _Unknown/func_0015BD18]  # needs to be sorted
       - [0x5cd30, cpp, _Unknown/cBEOptionInterface]
       - [0x5d210, cpp, _Unknown/func_0015C210]  # needs to be sorted
-      - [0x5d228, cpp, _Unknown/cBERules_reset]  # needs to be sorted
+      - [0x5d228, cpp, inline/berules_15C228]  # needs to be sorted
       - [0x5d250, cpp, _Unknown/cBENetworkInterface]
-      - [0x5d660, cpp, _Unknown/func_0015C660]  # needs to be sorted
-      - [0x5d678, cpp, _Unknown/func_0015C678]  # needs to be sorted
-      - [0x5d6a0, cpp, _Unknown/func_0015C6A0]  # needs to be sorted
-      - [0x5d6b0, cpp, _Unknown/func_0015C6B0]  # needs to be sorted
-      - [0x5d6c8, cpp, _Unknown/func_0015C6C8]  # needs to be sorted
-      - [0x5d6d0, cpp, _Unknown/func_0015C6D0]  # needs to be sorted
-      - [0x5d6d8, cpp, _Unknown/func_0015C6D8]  # needs to be sorted
-      - [0x5d6e0, cpp, _Unknown/func_0015C6E0]  # needs to be sorted
-      - [0x5d6e8, cpp, _Unknown/func_0015C6E8]  # needs to be sorted
-      - [0x5d710, cpp, _Unknown/func_0015C710]  # needs to be sorted
-      - [0x5d720, cpp, _Unknown/func_0015C720]  # needs to be sorted
-      - [0x5d738, cpp, _Unknown/func_0015C738]  # needs to be sorted
+      - [0x5d660, cpp, inline/beintnetwork_15C660]  # needs to be sorted
+      - [0x5d678, cpp, inline/beintstat_15C678]  # needs to be sorted
+      - [0x5d6c8, cpp, inline/beintcharacter_15C6C8]  # needs to be sorted
+      - [0x5d6d8, cpp, inline/beintsavefile_15C6D8]  # needs to be sorted
+      - [0x5d6e8, cpp, inline/beintbagt_15C6E8]  # needs to be sorted
+      - [0x5d738, cpp, inline/beintscore_15C738]  # needs to be sorted
       - [0x5d760, cpp, _Unknown/func_0015C760]  # needs to be sorted
       - [0x5d788, cpp, _Unknown/func_0015C788]  # needs to be sorted
       - [0x5d7b0, cpp, _Unknown/func_0015C7B0]  # needs to be sorted
-      - [0x5d7c0, cpp, _Unknown/func_0015C7C0]  # needs to be sorted
-      - [0x5d7d0, cpp, _Unknown/func_0015C7D0]  # needs to be sorted
-      - [0x5d7d8, cpp, _Unknown/func_0015C7D8]  # needs to be sorted
-      - [0x5d7e0, cpp, _Unknown/func_0015C7E0]  # needs to be sorted
-      - [0x5d808, cpp, _Unknown/func_0015C808]  # needs to be sorted
-      - [0x5d818, cpp, _Unknown/func_0015C818]  # needs to be sorted
+      - [0x5d7c0, cpp, inline/beintscore_15C7C0]  # needs to be sorted
+      - [0x5d7d0, cpp, inline/beintecon_15C7D0]  # needs to be sorted
+      - [0x5d7e0, cpp, inline/beintaggression_15C7E0]  # needs to be sorted
       - [0x5d830, cpp, be/bestatepre]
       - [0x5d870, cpp, inline/bestaterace_15C870]
       - [0x5d8b0, cpp, be/bestatepost]
@@ -378,160 +365,130 @@ segments:
       - [0xdc2b0, cpp, _Unknown/func_001DB2B0]  # needs to be sorted
       - [0xdc330, cpp, _Unknown/func_001DB330]  # needs to be sorted
       - [0xdc418, cpp, _Unknown/func_001DB418]  # needs to be sorted
-      - [0xdc528, cpp, _Unknown/updaterooms]  # needs to be sorted
-      - [0xdc620, cpp, _Unknown/updateusers]  # needs to be sorted
-      - [0xdc718, cpp, _Unknown/func_001DB718]  # needs to be sorted
+      - [0xdc528, cpp, inline/debugfe_1DB528]  # needs to be sorted
+      - [0xdc718, cpp, inline/bxlist_1DB718]  # needs to be sorted
       - [0xdc778, cpp, _Unknown/func_001DB778]  # needs to be sorted
-      - [0xdc918, cpp, _Unknown/func_001DB918]  # needs to be sorted
-      - [0xdcab8, cpp, _Unknown/onCommand]  # needs to be sorted
-      - [0xdcad8, cpp, _Unknown/onCommand_001DBAD8]  # needs to be sorted
-      - [0xdcb20, cpp, _Unknown/onCommand_001DBB20]  # needs to be sorted
-      - [0xdcb48, cpp, _Unknown/onCommand_001DBB48]  # needs to be sorted
-      - [0xdcb90, cpp, _Unknown/onCommand_001DBB90]  # needs to be sorted
-      - [0xdcbc0, cpp, _Unknown/onCommand_001DBBC0]  # needs to be sorted
-      - [0xdcbe8, cpp, _Unknown/onCommand_001DBBE8]  # needs to be sorted
-      - [0xdcc10, cpp, _Unknown/onCommand_001DBC10]  # needs to be sorted
-      - [0xdcc38, cpp, _Unknown/onCommand_001DBC38]  # needs to be sorted
-      - [0xdcc68, cpp, _Unknown/onCommand_001DBC68]  # needs to be sorted
+      - [0xdc918, cpp, inline/bxvector_1DB918]  # needs to be sorted
+      - [0xdcab8, cpp, inline/debugfe_1DBAB8]  # needs to be sorted
       - [0xdcc98, cpp, _Unknown/func_001DBC98]  # needs to be sorted
       - [0xdd900, cpp, _Unknown/cAppModule]
       - [0xdd970, cpp, _Unknown/func_001DC970]  # needs to be sorted
       - [0xdd978, cpp, _Unknown/func_001DC978]  # needs to be sorted
       - [0xdd980, cpp, _Unknown/func_001DC980]  # needs to be sorted
       - [0xdd990, cpp, _Unknown/func_001DC990]  # needs to be sorted
-      - [0xdd9d0, cpp, _Unknown/cFont]
+      - [0xdd9d0, cpp, inline/font_1DC9D0]
       - [0xddac0, cpp, inline/fe_1DCAC0]
       - [0xddbd8, cpp, _Unknown/cUILocaleInterface]
       - [0xddc60, cpp, _Unknown/func_001DCC60]  # needs to be sorted
-      - [0xddc78, cpp, _Unknown/func_001DCC78]  # needs to be sorted
+      - [0xddc78, cpp, inline/fecustom_1DCC78]  # needs to be sorted
       - [0xddca8, cpp, _Unknown/func_001DCCA8]  # needs to be sorted
       - [0xddcb0, cpp, _Unknown/func_001DCCB0]  # needs to be sorted
       - [0xddcb8, cpp, _Unknown/func_001DCCB8]  # needs to be sorted
       - [0xddcc0, cpp, _Unknown/func_001DCCC0]  # needs to be sorted
       - [0xddcc8, cpp, _Unknown/func_001DCCC8]  # needs to be sorted
-      - [0xddcd8, cpp, _Unknown/cRealFE_getConnMan]  # needs to be sorted
-      - [0xddce8, cpp, _Unknown/cRealFE_getGameConnMan]  # needs to be sorted
-      - [0xddcf8, cpp, _Unknown/func_001DCCF8]  # needs to be sorted
+      - [0xddcd8, cpp, inline/fereal_1DCCD8]  # needs to be sorted
+      - [0xddcf8, cpp, inline/uiinput_1DCCF8]  # needs to be sorted
       - [0xddd00, cpp, inline/debugfe_1DCD00]  # needs to be sorted
-      - [0xddda0, cpp, _Unknown/___t18AccountDetailsMenu1ZQ217cDebugLobbyScreen7OnLogin]  # needs to be sorted
-      - [0xdde20, cpp, _Unknown/___t18AccountDetailsMenu1ZQ217cDebugLobbyScreen8OnCreate]  # needs to be sorted
-      - [0xddea0, cpp, _Unknown/func_001DCEA0]  # needs to be sorted
-      - [0xddfc8, cpp, _Unknown/func_001DCFC8]  # needs to be sorted
-      - [0xde060, cpp, _Unknown/func_001DD060]  # needs to be sorted
-      - [0xde0c8, cpp, _Unknown/func_001DD0C8]  # needs to be sorted
-      - [0xde258, cpp, _Unknown/___t9LobbyMenu1ZQ217cDebugLobbyScreen12OnSelectRoom]  # needs to be sorted
-      - [0xde2f0, cpp, _Unknown/func_001DD2F0]  # needs to be sorted
-      - [0xde398, cpp, _Unknown/___t8ChatMenu1ZQ217cDebugLobbyScreen9OnMessage]  # needs to be sorted
-      - [0xde440, cpp, _Unknown/func_001DD440]  # needs to be sorted
-      - [0xde4c0, cpp, _Unknown/___t9AbortMenu1ZQ217cDebugLobbyScreen16OnAbortChallenge]  # needs to be sorted
+      - [0xddda0, cpp, inline/debugfe_1DCDA0]  # needs to be sorted
       - [0xde508, cpp, inline/feinput_1DD508]
       - [0xde6a8, cpp, inline/festate_1DD6A8]  # needs to be sorted
       - [0xde778, cpp, _Unknown/func_001DD778]  # needs to be sorted
       - [0xde800, cpp, _Unknown/func_001DD800]  # needs to be sorted
-      - [0xde840, cpp, _Unknown/func_001DD840]  # needs to be sorted
-      - [0xde868, cpp, _Unknown/func_001DD868]  # needs to be sorted
+      - [0xde840, cpp, inline/festatecharselect_1DD840]  # needs to be sorted
+      - [0xde868, cpp, inline/festatecharsetup_1DD868]  # needs to be sorted
       - [0xde890, cpp, _Unknown/func_001DD890]  # needs to be sorted
       - [0xde898, cpp, _Unknown/func_001DD898]  # needs to be sorted
       - [0xde8a0, cpp, inline/festatecharsetup_1DD8A0]  # needs to be sorted
       - [0xde8c8, cpp, _Unknown/func_001DD8C8]  # needs to be sorted
-      - [0xde8f0, cpp, _Unknown/func_001DD8F0]  # needs to be sorted
-      - [0xde918, cpp, _Unknown/func_001DD918]  # needs to be sorted
+      - [0xde8f0, cpp, inline/festatecharsetup_1DD8F0]  # needs to be sorted
       - [0xde920, cpp, _Unknown/cPopupInfo]
       - [0xdebc0, cpp, inline/fepopup_1DDBC0]
       - [0xded28, cpp, _Unknown/cFEMemCard]
       - [0xdee18, cpp, _Unknown/func_001DDE18]  # needs to be sorted
       - [0xdee78, cpp, _Unknown/func_001DDE78]  # needs to be sorted
-      - [0xdeeb8, cpp, _Unknown/func_001DDEB8]  # needs to be sorted
+      - [0xdeeb8, cpp, inline/fepopup_1DDEB8]  # needs to be sorted
       - [0xdeee0, cpp, inline/fepopup_1DDEE0]
       - [0xdeee8, cpp, _Unknown/func_001DDEE8]  # needs to be sorted
-      - [0xdef20, cpp, _Unknown/func_001DDF20]  # needs to be sorted
+      - [0xdef20, cpp, inline/festateoptions_1DDF20]  # needs to be sorted
       - [0xdef48, cpp, _Unknown/func_001DDF48]  # needs to be sorted
-      - [0xdef80, cpp, _Unknown/func_001DDF80]  # needs to be sorted
+      - [0xdef80, cpp, inline/festateoptions_1DDF80]  # needs to be sorted
       - [0xdefa8, cpp, _Unknown/func_001DDFA8]  # needs to be sorted
       - [0xdefb0, cpp, _Unknown/func_001DDFB0]  # needs to be sorted
-      - [0xdefe8, cpp, _Unknown/func_001DDFE8]  # needs to be sorted
+      - [0xdefe8, cpp, inline/festateoptions_1DDFE8]  # needs to be sorted
       - [0xdf010, cpp, _Unknown/func_001DE010]  # needs to be sorted
       - [0xdf018, cpp, _Unknown/func_001DE018]  # needs to be sorted
-      - [0xdf050, cpp, _Unknown/func_001DE050]  # needs to be sorted
+      - [0xdf050, cpp, inline/festateoptions_1DE050]  # needs to be sorted
       - [0xdf078, cpp, _Unknown/func_001DE078]  # needs to be sorted
       - [0xdf080, cpp, _Unknown/func_001DE080]  # needs to be sorted
-      - [0xdf0c0, cpp, _Unknown/func_001DE0C0]  # needs to be sorted
+      - [0xdf0c0, cpp, inline/festateoptions_1DE0C0]  # needs to be sorted
       - [0xdf0e8, cpp, _Unknown/func_001DE0E8]  # needs to be sorted
       - [0xdf0f0, cpp, _Unknown/func_001DE0F0]  # needs to be sorted
-      - [0xdf128, cpp, _Unknown/func_001DE128]  # needs to be sorted
-      - [0xdf150, cpp, _Unknown/func_001DE150]  # needs to be sorted
+      - [0xdf128, cpp, inline/festateoptions_1DE128]  # needs to be sorted
       - [0xdf178, cpp, _Unknown/func_001DE178]  # needs to be sorted
       - [0xdf1b8, cpp, _Unknown/func_001DE1B8]  # needs to be sorted
-      - [0xdf1f0, cpp, _Unknown/func_001DE1F0]  # needs to be sorted
-      - [0xdf218, cpp, _Unknown/func_001DE218]  # needs to be sorted
+      - [0xdf1f0, cpp, inline/festateprofileselect_1DE1F0]  # needs to be sorted
+      - [0xdf218, cpp, inline/festateprofile_1DE218]  # needs to be sorted
       - [0xdf240, cpp, _Unknown/func_001DE240]  # needs to be sorted
       - [0xdf280, cpp, _Unknown/func_001DE280]  # needs to be sorted
       - [0xdf288, cpp, _Unknown/func_001DE288]  # needs to be sorted
       - [0xdf2d8, cpp, inline/fefullkeyboard_1DE2D8]
       - [0xdf4b0, cpp, _Unknown/func_001DE4B0]  # needs to be sorted
       - [0xdf4e8, cpp, _Unknown/func_001DE4E8]  # needs to be sorted
-      - [0xdf528, cpp, _Unknown/func_001DE528]  # needs to be sorted
-      - [0xdf550, cpp, _Unknown/func_001DE550]  # needs to be sorted
+      - [0xdf528, cpp, inline/festateeventselect_1DE528]  # needs to be sorted
       - [0xdf558, cpp, _Unknown/func_001DE558]  # needs to be sorted
       - [0xdf590, cpp, _Unknown/func_001DE590]  # needs to be sorted
-      - [0xdf5c8, cpp, _Unknown/func_001DE5C8]  # needs to be sorted
+      - [0xdf5c8, cpp, inline/festatebackground_1DE5C8]  # needs to be sorted
       - [0xdf5f0, cpp, _Unknown/func_001DE5F0]  # needs to be sorted
       - [0xdf628, cpp, _Unknown/func_001DE628]  # needs to be sorted
       - [0xdf668, cpp, _Unknown/func_001DE668]  # needs to be sorted
       - [0xdf690, cpp, _Unknown/func_001DE690]  # needs to be sorted
-      - [0xdf6c8, cpp, _Unknown/cFEStateTitle_dtor]  # needs to be sorted
+      - [0xdf6c8, cpp, inline/festatetitle_1DE6C8]  # needs to be sorted
       - [0xdf6f0, cpp, _Unknown/func_001DE6F0]  # needs to be sorted
-      - [0xdf728, cpp, _Unknown/func_001DE728]  # needs to be sorted
+      - [0xdf728, cpp, inline/festatemainmenu_1DE728]  # needs to be sorted
       - [0xdf750, cpp, _Unknown/func_001DE750]  # needs to be sorted
-      - [0xdf788, cpp, _Unknown/func_001DE788]  # needs to be sorted
+      - [0xdf788, cpp, inline/festatebonusmaterial_1DE788]  # needs to be sorted
       - [0xdf7b0, cpp, _Unknown/func_001DE7B0]  # needs to be sorted
       - [0xdf860, cpp, _Unknown/cFEStateNet]
       - [0xdf8c8, cpp, _Unknown/func_001DE8C8]  # needs to be sorted
       - [0xdf908, cpp, _Unknown/cUnknownFEStateNet46B6F8]
-      - [0xdf940, cpp, _Unknown/func_001DE940]  # needs to be sorted
+      - [0xdf940, cpp, inline/festatememcard_1DE940]  # needs to be sorted
       - [0xdf948, cpp, _Unknown/func_001DE948]  # needs to be sorted
       - [0xdf950, cpp, _Unknown/func_001DE950]  # needs to be sorted
       - [0xdf990, cpp, _Unknown/func_001DE990]  # needs to be sorted
-      - [0xdf9c8, cpp, _Unknown/func_001DE9C8]  # needs to be sorted
-      - [0xdf9f0, cpp, _Unknown/func_001DE9F0]  # needs to be sorted
+      - [0xdf9c8, cpp, inline/festatelegal_1DE9C8]  # needs to be sorted
       - [0xdf9f8, cpp, _Unknown/cFEPopupOptionReset]
       - [0xdfb58, cpp, _Unknown/cFEPopupVideoCalibration]
-      - [0xdfde8, cpp, _Unknown/cFEPopupScreenPos]
+      - [0xdfde8, cpp, inline/fepopupscreenpos_1DEDE8]
       - [0xe0380, cpp, _Unknown/func_001DF380]  # needs to be sorted
-      - [0xe03b8, cpp, _Unknown/func_001DF3B8]  # needs to be sorted
+      - [0xe03b8, cpp, inline/festateriderbio_1DF3B8]  # needs to be sorted
       - [0xe03e0, cpp, _Unknown/func_001DF3E0]  # needs to be sorted
-      - [0xe0418, cpp, _Unknown/func_001DF418]  # needs to be sorted
-      - [0xe0440, cpp, _Unknown/cBraggingRightsMenu_dtor]  # needs to be sorted
+      - [0xe0418, cpp, inline/festateruleselect_1DF418]  # needs to be sorted
       - [0xe0470, cpp, _Unknown/func_001DF470]  # needs to be sorted
-      - [0xe04e8, cpp, _Unknown/func_001DF4E8]  # needs to be sorted
-      - [0xe0578, cpp, _Unknown/func_001DF578]  # needs to be sorted
+      - [0xe04e8, cpp, inline/festateruleselect_1DF4E8]  # needs to be sorted
       - [0xe0580, cpp, _Unknown/func_001DF580]  # needs to be sorted
-      - [0xe05c0, cpp, _Unknown/func_001DF5C0]  # needs to be sorted
+      - [0xe05c0, cpp, inline/festatenetconfig_1DF5C0]  # needs to be sorted
       - [0xe05c8, cpp, _Unknown/func_001DF5C8]  # needs to be sorted
-      - [0xe0608, cpp, _Unknown/func_001DF608]  # needs to be sorted
-      - [0xe0630, cpp, _Unknown/func_001DF630]  # needs to be sorted
+      - [0xe0608, cpp, inline/festatenetmainmenu_1DF608]  # needs to be sorted
       - [0xe0638, cpp, _Unknown/func_001DF638]  # needs to be sorted
-      - [0xe0678, cpp, _Unknown/func_001DF678]  # needs to be sorted
-      - [0xe06a0, cpp, _Unknown/func_001DF6A0]  # needs to be sorted
+      - [0xe0678, cpp, inline/festatenetmainmenu_1DF678]  # needs to be sorted
       - [0xe06a8, cpp, _Unknown/func_001DF6A8]  # needs to be sorted
       - [0xe06e8, cpp, _Unknown/func_001DF6E8]  # needs to be sorted
       - [0xe0710, cpp, _Unknown/func_001DF710]  # needs to be sorted
       - [0xe0750, cpp, _Unknown/func_001DF750]  # needs to be sorted
       - [0xe0778, cpp, _Unknown/func_001DF778]  # needs to be sorted
       - [0xe0780, cpp, _Unknown/func_001DF780]  # needs to be sorted
-      - [0xe07c8, cpp, _Unknown/func_001DF7C8]  # needs to be sorted
+      - [0xe07c8, cpp, inline/festatenetcreate_1DF7C8]  # needs to be sorted
       - [0xe0828, cpp, inline/festatenetcreate_1DF828]  # needs to be sorted
       - [0xe0900, cpp, _Unknown/cFEStateNetHelpPopup]  # needs to be sorted
       - [0xe09b0, cpp, _Unknown/cFEStateCharEquip_1DF9B0]  # needs to be sorted
       - [0xe09d8, cpp, _Unknown/func_001DF9D8]  # needs to be sorted
-      - [0xe0a10, cpp, _Unknown/func_001DFA10]  # needs to be sorted
+      - [0xe0a10, cpp, inline/festaterewards_1DFA10]  # needs to be sorted
       - [0xe0a70, cpp, _Unknown/cFEStateRewardGallery]
       - [0xe0fd0, cpp, _Unknown/func_001DFFD0]  # needs to be sorted
       - [0xe1008, cpp, _Unknown/func_001E0008]  # needs to be sorted
       - [0xe1010, cpp, _Unknown/func_001E0010]  # needs to be sorted
       - [0xe1018, cpp, _Unknown/func_001E0018]  # needs to be sorted
-      - [0xe1020, cpp, _Unknown/func_001E0020]  # needs to be sorted
-      - [0xe1028, cpp, _Unknown/func_001E0028]  # needs to be sorted
+      - [0xe1020, cpp, inline/festaterewards_1E0020]  # needs to be sorted
       - [0xe1030, cpp, _Unknown/func_001E0030]  # needs to be sorted
       - [0xe1038, cpp, _Unknown/func_001E0038]  # needs to be sorted
       - [0xe1040, cpp, _Unknown/func_001E0040]  # needs to be sorted
@@ -542,40 +499,38 @@ segments:
       - [0xe1110, cpp, _Unknown/func_001E0110]  # needs to be sorted
       - [0xe1130, cpp, _Unknown/func_001E0130]  # needs to be sorted
       - [0xe1178, cpp, _Unknown/func_001E0178]  # needs to be sorted
-      - [0xe11b0, cpp, _Unknown/func_001E01B0]  # needs to be sorted
+      - [0xe11b0, cpp, inline/festaterewards_1E01B0]  # needs to be sorted
       - [0xe11d8, cpp, _Unknown/func_001E01D8]  # needs to be sorted
-      - [0xe1210, cpp, _Unknown/func_001E0210]  # needs to be sorted
+      - [0xe1210, cpp, inline/festaterewards_1E0210]  # needs to be sorted
       - [0xe1268, cpp, _Unknown/func_001E0268]  # needs to be sorted
-      - [0xe12a0, cpp, _Unknown/func_001E02A0]  # needs to be sorted
+      - [0xe12a0, cpp, inline/festaterewards_1E02A0]  # needs to be sorted
       - [0xe12c8, cpp, _Unknown/func_001E02C8]  # needs to be sorted
-      - [0xe12d0, cpp, _Unknown/cFEPopupSelectMultiplayerMode]
+      - [0xe12d0, cpp, inline/fepopupmultiplayermode_1E02D0]
       - [0xe1510, cpp, _Unknown/func_001E0510]  # needs to be sorted
-      - [0xe1548, cpp, _Unknown/cFEStateAudioOptions_dtor]  # needs to be sorted
+      - [0xe1548, cpp, inline/festatebigradio_1E0548]  # needs to be sorted
       - [0xe1570, cpp, _Unknown/func_001E0570]  # needs to be sorted
       - [0xe1578, cpp, _Unknown/func_001E0578]  # needs to be sorted
       - [0xe15b0, cpp, _Unknown/cFEStateRequestLine]
       - [0xe1740, cpp, _Unknown/func_001E0740]  # needs to be sorted
       - [0xe1770, cpp, _Unknown/func_001E0770]  # needs to be sorted
       - [0xe1778, cpp, _Unknown/func_001E0778]  # needs to be sorted
-      - [0xe1780, cpp, _Unknown/cOVSound]
+      - [0xe1780, cpp, inline/fesound_1E0780]
       - [0xe17c0, cpp, _Unknown/func_001E07C0]  # needs to be sorted
-      - [0xe17f8, cpp, _Unknown/func_001E07F8]  # needs to be sorted
+      - [0xe17f8, cpp, inline/festateselectmultiplayermode_1E07F8]  # needs to be sorted
       - [0xe1820, cpp, _Unknown/func_001E0820]  # needs to be sorted
-      - [0xe1858, cpp, _Unknown/func_001E0858]  # needs to be sorted
+      - [0xe1858, cpp, inline/festatempcircuit_1E0858]  # needs to be sorted
       - [0xe1880, cpp, _Unknown/func_001E0880]  # needs to be sorted
       - [0xe18d0, cpp, _Unknown/func_001E08D0]  # needs to be sorted
       - [0xe18d8, cpp, _Unknown/func_001E08D8]  # needs to be sorted
-      - [0xe1918, cpp, _Unknown/func_001E0918]  # needs to be sorted
+      - [0xe1918, cpp, inline/festatenetaccount_1E0918]  # needs to be sorted
       - [0xe1940, cpp, _Unknown/func_001E0940]  # needs to be sorted
       - [0xe1948, cpp, _Unknown/func_001E0948]  # needs to be sorted
       - [0xe1950, cpp, _Unknown/func_001E0950]  # needs to be sorted
-      - [0xe19a0, cpp, _Unknown/func_001E09A0]  # needs to be sorted
-      - [0xe1a00, cpp, _Unknown/func_001E0A00]  # needs to be sorted
+      - [0xe19a0, cpp, inline/festatenetconfig_1E09A0]  # needs to be sorted
       - [0xe1a08, cpp, _Unknown/func_001E0A08]  # needs to be sorted
-      - [0xe1a50, cpp, _Unknown/func_001E0A50]  # needs to be sorted
-      - [0xe1ab8, cpp, _Unknown/func_001E0AB8]  # needs to be sorted
+      - [0xe1a50, cpp, inline/festatenetconfig_1E0A50]  # needs to be sorted
       - [0xe1ac0, cpp, _Unknown/func_001E0AC0]  # needs to be sorted
-      - [0xe1b00, cpp, _Unknown/func_001E0B00]  # needs to be sorted
+      - [0xe1b00, cpp, inline/festatenetconfig_1E0B00]  # needs to be sorted
       - [0xe1b28, cpp, _Unknown/func_001E0B28]  # needs to be sorted
       - [0xe1ba0, cpp, _Unknown/func_001E0BA0]  # needs to be sorted
       - [0xe1ba8, cpp, _Unknown/func_001E0BA8]  # needs to be sorted
@@ -583,8 +538,7 @@ segments:
       - [0xe1c10, cpp, _Unknown/cFEStateAuthDNAS]
       - [0xe1c30, cpp, _Unknown/func_001E0C30]  # needs to be sorted
       - [0xe1c78, cpp, _Unknown/cFEStateAuthDNASError]
-      - [0xe1c90, cpp, _Unknown/func_001E0C90]  # needs to be sorted
-      - [0xe1c98, cpp, _Unknown/func_001E0C98]  # needs to be sorted
+      - [0xe1c90, cpp, inline/festatenetconfig_1E0C90]  # needs to be sorted
       - [0xe1ca0, cpp, inline/festatenetcreate_1E0CA0]  # needs to be sorted
       - [0xe1e98, cpp, _Unknown/cFEStateStats_1E0E98]  # needs to be sorted
       - [0xe2048, cpp, inline/uisound_1E1048]
@@ -667,7 +621,7 @@ segments:
       - [0x1137e8, cpp, _Unknown/func_002127E8]  # needs to be sorted
       - [0x11d640, cpp, inline/ovstates_21C640]
       - [0x11dae0, cpp, _Unknown/cOVState_MESSAGECENTER_21CAE0]  # needs to be sorted
-      - [0x11db70, cpp, _Unknown/t2Vector_ctor_0021CB70]  # needs to be sorted
+      - [0x11db70, cpp, inline/radarriderinfo_21CB70]  # needs to be sorted
       - [0x11db90, cpp, _Unknown/func_0021CB90]  # needs to be sorted
       - [0x11db98, cpp, _Unknown/func_0021CB98]  # needs to be sorted
       - [0x11dba0, cpp, fe/ovstatehud]
@@ -677,22 +631,22 @@ segments:
       - [0x1214a0, cpp, _Unknown/func_002204A0]  # needs to be sorted
       - [0x121ad0, cpp, _Unknown/func_00220AD0]  # needs to be sorted
       - [0x121d38, cpp, _Unknown/func_00220D38]  # needs to be sorted
-      - [0x121d70, cpp, _Unknown/cFEStateLodge_dtor]  # needs to be sorted
+      - [0x121d70, cpp, inline/festatelodge_220D70]  # needs to be sorted
       - [0x121d98, cpp, _Unknown/func_00220D98]  # needs to be sorted
       - [0x121dd0, cpp, _Unknown/func_00220DD0]  # needs to be sorted
       - [0x121df8, cpp, _Unknown/func_00220DF8]  # needs to be sorted
-      - [0x121e30, cpp, _Unknown/func_00220E30]  # needs to be sorted
+      - [0x121e30, cpp, inline/festatebuyattrib_220E30]  # needs to be sorted
       - [0x121e58, cpp, _Unknown/func_00220E58]  # needs to be sorted
-      - [0x121e90, cpp, _Unknown/func_00220E90]  # needs to be sorted
-      - [0x121eb8, cpp, _Unknown/cOVState_ENTERLODGE_dtor]  # needs to be sorted
+      - [0x121e90, cpp, inline/festatecareerstats_220E90]  # needs to be sorted
+      - [0x121eb8, cpp, inline/ovstatelodge_220EB8]  # needs to be sorted
       - [0x121ee0, cpp, _Unknown/func_00220EE0]  # needs to be sorted
       - [0x121f48, cpp, _Unknown/func_00220F48]  # needs to be sorted
       - [0x121fa8, cpp, _Unknown/func_00220FA8]  # needs to be sorted
-      - [0x122018, cpp, _Unknown/cOVState_BIGCHALLENGE_START_dtor]  # needs to be sorted
+      - [0x122018, cpp, inline/ovstatemission_221018]  # needs to be sorted
       - [0x122040, cpp, _Unknown/func_00221040]  # needs to be sorted
       - [0x1220a0, cpp, _Unknown/func_002210A0]  # needs to be sorted
-      - [0x122110, cpp, _Unknown/func_00221110]  # needs to be sorted
-      - [0x122138, cpp, _Unknown/cOVState_TOPTIMES_dtor]  # needs to be sorted
+      - [0x122110, cpp, inline/ovstatemission_221110]  # needs to be sorted
+      - [0x122138, cpp, inline/ovstates_221138]  # needs to be sorted
       - [0x122160, cpp, _Unknown/func_00221160]  # needs to be sorted
       - [0x1221c8, cpp, _Unknown/func_002211C8]  # needs to be sorted
       - [0x122228, cpp, _Unknown/func_00221228]  # needs to be sorted
@@ -700,8 +654,7 @@ segments:
       - [0x1222c0, cpp, _Unknown/func_002212C0]  # needs to be sorted
       - [0x1222c8, cpp, _Unknown/func_002212C8]  # needs to be sorted
       - [0x122350, cpp, _Unknown/func_00221350]  # needs to be sorted
-      - [0x1223d8, cpp, _Unknown/cOVState_MAP_dtor]  # needs to be sorted
-      - [0x122400, cpp, _Unknown/cOVState_MAP_onMenuGainFocus]  # needs to be sorted
+      - [0x1223d8, cpp, inline/cOVState_MAP_2213D8]  # needs to be sorted
       - [0x122408, cpp, _Unknown/func_00221408]  # needs to be sorted
       - [0x122468, cpp, _Unknown/func_00221468]  # needs to be sorted
       - [0x1224d0, cpp, _Unknown/func_002214D0]  # needs to be sorted
@@ -710,27 +663,27 @@ segments:
       - [0x1225c8, cpp, inline/cOVTemplate_PauseMenu_2215C8]  # needs to be sorted
       - [0x1225f0, cpp, _Unknown/func_002215F0]  # needs to be sorted
       - [0x122658, cpp, _Unknown/func_00221658]  # needs to be sorted
-      - [0x1226c8, cpp, _Unknown/func_002216C8]  # needs to be sorted
+      - [0x1226c8, cpp, inline/ovstatepause_2216C8]  # needs to be sorted
       - [0x1226f0, cpp, _Unknown/func_002216F0]  # needs to be sorted
       - [0x122758, cpp, _Unknown/func_00221758]  # needs to be sorted
-      - [0x1227c8, cpp, _Unknown/func_002217C8]  # needs to be sorted
+      - [0x1227c8, cpp, inline/ovstatepause_2217C8]  # needs to be sorted
       - [0x1227f0, cpp, _Unknown/func_002217F0]  # needs to be sorted
       - [0x122858, cpp, _Unknown/func_00221858]  # needs to be sorted
-      - [0x1228c8, cpp, _Unknown/func_002218C8]  # needs to be sorted
+      - [0x1228c8, cpp, inline/ovstatepause_2218C8]  # needs to be sorted
       - [0x1228f0, cpp, _Unknown/func_002218F0]  # needs to be sorted
       - [0x122958, cpp, _Unknown/func_00221958]  # needs to be sorted
-      - [0x1229c8, cpp, _Unknown/func_002219C8]  # needs to be sorted
+      - [0x1229c8, cpp, inline/ovstatepause_2219C8]  # needs to be sorted
       - [0x1229f0, cpp, _Unknown/func_002219F0]  # needs to be sorted
       - [0x122a58, cpp, _Unknown/func_00221A58]  # needs to be sorted
-      - [0x122ac8, cpp, _Unknown/func_00221AC8]  # needs to be sorted
+      - [0x122ac8, cpp, inline/ovstatepause_221AC8]  # needs to be sorted
       - [0x122af0, cpp, _Unknown/func_00221AF0]  # needs to be sorted
       - [0x122b58, cpp, _Unknown/func_00221B58]  # needs to be sorted
       - [0x122bc8, cpp, _Unknown/func_00221BC8]  # needs to be sorted
-      - [0x122bf0, cpp, _Unknown/cOVState_PAUSE_OPTIONS_dtor]  # needs to be sorted
+      - [0x122bf0, cpp, inline/ovstatepause_221BF0]  # needs to be sorted
       - [0x122c18, cpp, _Unknown/func_00221C18]  # needs to be sorted
       - [0x122c80, cpp, _Unknown/func_00221C80]  # needs to be sorted
       - [0x122ce0, cpp, _Unknown/func_00221CE0]  # needs to be sorted
-      - [0x122d58, cpp, _Unknown/cOVState_PAUSE_ONLINE_ERROR_dtor]  # needs to be sorted
+      - [0x122d58, cpp, inline/ovstatepause_221D58]  # needs to be sorted
       - [0x122d80, cpp, _Unknown/cOVState_PAUSE_ONLINE_ERROR_onMenuGainFocus]  # needs to be sorted
       - [0x122d88, cpp, _Unknown/func_00221D88]  # needs to be sorted
       - [0x122db0, cpp, _Unknown/func_00221DB0]  # needs to be sorted
@@ -742,16 +695,15 @@ segments:
       - [0x122f38, cpp, _Unknown/func_00221F38]  # needs to be sorted
       - [0x122fa0, cpp, _Unknown/func_00221FA0]  # needs to be sorted
       - [0x122fc8, cpp, _Unknown/func_00221FC8]  # needs to be sorted
-      - [0x123030, cpp, _Unknown/func_00222030]  # needs to be sorted
+      - [0x123030, cpp, inline/ovstatereplay_222030]  # needs to be sorted
       - [0x123058, cpp, _Unknown/func_00222058]  # needs to be sorted
       - [0x123098, cpp, _Unknown/func_00222098]  # needs to be sorted
       - [0x1230c0, cpp, _Unknown/func_002220C0]  # needs to be sorted
       - [0x123100, cpp, _Unknown/func_00222100]  # needs to be sorted
       - [0x123160, cpp, _Unknown/func_00222160]  # needs to be sorted
-      - [0x1231c8, cpp, _Unknown/func_002221C8]  # needs to be sorted
-      - [0x1231f0, cpp, _Unknown/cOVState_REWARDS_dtor]  # needs to be sorted
+      - [0x1231c8, cpp, inline/ovstaterewardslist_2221C8]  # needs to be sorted
       - [0x123218, cpp, fe/ovstateautosave]
-      - [0x1233c0, cpp, _Unknown/func_002223C0]  # needs to be sorted
+      - [0x1233c0, cpp, inline/ovstatetrophy_2223C0]  # needs to be sorted
       - [0x1233e8, cpp, _Unknown/func_002223E8]  # needs to be sorted
       - [0x123428, cpp, _Unknown/func_00222428]  # needs to be sorted
       - [0x123448, cpp, _Unknown/func_00222448]  # needs to be sorted
@@ -796,31 +748,29 @@ segments:
       - [0x144ad8, cpp, _Unknown/func_00243AD8]  # needs to be sorted
       - [0x144ae8, cpp, inline/loadscreens_243AE8]  # needs to be sorted
       - [0x144bf0, cpp, _Unknown/func_00243BF0]  # needs to be sorted
-      - [0x144c00, cpp, _Unknown/func_00243C00]  # needs to be sorted
+      - [0x144c00, cpp, inline/loadscreens_243C00]  # needs to be sorted
       - [0x144c30, cpp, inline/loadscreens_243C30]  # needs to be sorted
       - [0x144c70, cpp, _Unknown/func_00243C70]  # needs to be sorted
-      - [0x144c80, cpp, _Unknown/cGameState]
+      - [0x144c80, cpp, inline/gamestate_243C80]
       - [0x144cf0, cpp, inline/gamestate_243CF0]
       - [0x1451f8, cpp, _Unknown/func_002441F8]  # needs to be sorted
       - [0x145230, cpp, _Unknown/func_00244230]  # needs to be sorted
       - [0x145238, cpp, _Unknown/func_00244238]  # needs to be sorted
-      - [0x145240, cpp, _Unknown/func_00244240]
+      - [0x145240, cpp, inline/game_244240]
       - [0x145278, cpp, _Unknown/cGame_244278]
       - [0x1453c0, cpp, _Unknown/cGenericStreamPause]
-      - [0x145400, cpp, _Unknown/func_00244400]
-      - [0x145408, cpp, _Unknown/func_00244408]
-      - [0x145410, cpp, _Unknown/cVisualEffectsObjNode]
-      - [0x1454d8, cpp, _Unknown/cGameModeHandler]
+      - [0x145400, cpp, inline/input_244400]
+      - [0x145410, cpp, inline/gameobjnodes_244410]
+      - [0x1454d8, cpp, inline/gamemodeman_2444D8]
       - [0x145560, cpp, inline/game_244560]
-      - [0x1455f0, cpp, _Unknown/cGMMPSlopeHandler]
+      - [0x1455f0, cpp, inline/gamemodeman_2445F0]
       - [0x145630, cpp, inline/game_244630]
-      - [0x145660, cpp, _Unknown/func_00244660]
+      - [0x145660, cpp, inline/gamemodeman_244660]
       - [0x145690, cpp, inline/game_244690]
       - [0x145750, cpp, _Unknown/cMCOverlayManager]
       - [0x145880, cpp, _Unknown/func_00244880]
       - [0x145888, cpp, inline/game_244888]
-      - [0x1458e0, cpp, _Unknown/cAIVisualEffectsObjNode]
-      - [0x1459a8, cpp, _Unknown/cSSXStatsObjNode]
+      - [0x1458e0, cpp, inline/gameobjnodes_2448E0]
       - [0x145a38, cpp, _Unknown/func_00244A38]  # needs to be sorted
       - [0x145a40, cpp, _Unknown/cGame_244A40]
       - [0x146140, cpp, _Unknown/func_00245140]  # needs to be sorted
@@ -828,14 +778,14 @@ segments:
       - [0x1461b0, cpp, _Unknown/func_002451B0]  # needs to be sorted
       - [0x146228, cpp, _Unknown/cFEStateProgressive]  # needs to be sorted
       - [0x1463f0, cpp, _Unknown/cGameLoadState_2453F0]  # needs to be sorted
-      - [0x146e30, cpp, _Unknown/cGameModeMan]
+      - [0x146e30, cpp, inline/gamemodeman_245E30]
       - [0x146f00, cpp, inline/streampause_245F00]  # needs to be sorted
       - [0x146f30, cpp, _Unknown/cFEStateProgressiveVerifyPS2]  # needs to be sorted
-      - [0x147278, cpp, _Unknown/func_00246278]  # needs to be sorted
+      - [0x147278, cpp, inline/cGameLoadState_246278]  # needs to be sorted
       - [0x1474e8, cpp, _Unknown/func_002464E8]  # needs to be sorted
       - [0x147cf8, cpp, _Unknown/func_00246CF8]  # needs to be sorted
       - [0x1482c0, cpp, _Unknown/cFELoadState_InitwidgetMultiP]  # needs to be sorted
-      - [0x148ab0, cpp, _Unknown/cFELoadState_widgetCreateQP]  # needs to be sorted
+      - [0x148ab0, cpp, inline/festateload_247AB0]  # needs to be sorted
       - [0x148e20, cpp, _Unknown/func_00247E20]  # needs to be sorted
       - [0x148e40, cpp, _Unknown/func_00247E40]  # needs to be sorted
       - [0x148e60, cpp, main/visualeffectsmenu]
@@ -910,33 +860,32 @@ segments:
       - [0x168068, cpp, _Unknown/func_00267068]  # needs to be sorted
       - [0x1680c8, cpp, _Unknown/func_002670C8]  # needs to be sorted
       - [0x168128, cpp, _Unknown/func_00267128]  # needs to be sorted
-      - [0x1682c8, cpp, _Unknown/func_002672C8]  # needs to be sorted
+      - [0x1682c8, cpp, inline/bxvector_2672C8]  # needs to be sorted
       - [0x168468, cpp, _Unknown/func_00267468]  # needs to be sorted
-      - [0x168d88, cpp, _Unknown/cCommChannel]
-      - [0x168e00, cpp, _Unknown/cDSockChannel_isConnected]  # needs to be sorted
-      - [0x168e10, cpp, _Unknown/func_00267E10]  # needs to be sorted
+      - [0x168d88, cpp, inline/commchannel_267D88]
+      - [0x168e00, cpp, inline/dsockchannel_267E00]  # needs to be sorted
       - [0x168e18, cpp, inline/event_267E18]  # needs to be sorted
-      - [0x168e48, cpp, _Unknown/clone]  # needs to be sorted
+      - [0x168e48, cpp, inline/event_267E48]  # needs to be sorted
       - [0x168e98, cpp, inline/event_267E98]  # needs to be sorted
-      - [0x168ec8, cpp, _Unknown/func_00267EC8]  # needs to be sorted
+      - [0x168ec8, cpp, inline/event_267EC8]  # needs to be sorted
       - [0x168f28, cpp, inline/event_267F28]  # needs to be sorted
-      - [0x168f58, cpp, _Unknown/func_00267F58]  # needs to be sorted
+      - [0x168f58, cpp, inline/event_267F58]  # needs to be sorted
       - [0x168fb8, cpp, inline/event_267FB8]  # needs to be sorted
-      - [0x168fe8, cpp, _Unknown/func_00267FE8]  # needs to be sorted
+      - [0x168fe8, cpp, inline/event_267FE8]  # needs to be sorted
       - [0x169048, cpp, inline/event_268048]  # needs to be sorted
       - [0x1690a8, cpp, _Unknown/func_002680A8]  # needs to be sorted
       - [0x169158, cpp, inline/event_268158]  # needs to be sorted
-      - [0x1691b0, cpp, _Unknown/clone_002681B0]  # needs to be sorted
+      - [0x1691b0, cpp, inline/event_2681B0]  # needs to be sorted
       - [0x169210, cpp, inline/event_268210]  # needs to be sorted
-      - [0x169240, cpp, _Unknown/func_00268240]  # needs to be sorted
+      - [0x169240, cpp, inline/event_268240]  # needs to be sorted
       - [0x1692a8, cpp, inline/event_2682A8]  # needs to be sorted
-      - [0x169308, cpp, _Unknown/func_00268308]  # needs to be sorted
+      - [0x169308, cpp, inline/event_268308]  # needs to be sorted
       - [0x169398, cpp, inline/event_268398]  # needs to be sorted
       - [0x1693f0, cpp, _Unknown/func_002683F0]  # needs to be sorted
       - [0x169460, cpp, inline/event_268460]  # needs to be sorted
-      - [0x1694c0, cpp, _Unknown/func_002684C0]  # needs to be sorted
+      - [0x1694c0, cpp, inline/event_2684C0]  # needs to be sorted
       - [0x169588, cpp, inline/event_268588]  # needs to be sorted
-      - [0x1695e0, cpp, _Unknown/clone_002685E0]  # needs to be sorted
+      - [0x1695e0, cpp, inline/event_2685E0]  # needs to be sorted
       - [0x169658, cpp, _Unknown/tUnknownSetupRowEvent]  # needs to be sorted
       - [0x169790, cpp, inline/event_268790]  # needs to be sorted
       - [0x1697c0, cpp, _Unknown/func_002687C0]  # needs to be sorted
@@ -946,36 +895,11 @@ segments:
       - [0x1699b8, cpp, _Unknown/func_002689B8]  # needs to be sorted
       - [0x169a80, cpp, _Unknown/func_00268A80]  # needs to be sorted
       - [0x169a88, cpp, _Unknown/func_00268A88]  # needs to be sorted
-      - [0x169a90, cpp, _Unknown/LobbyMan_invoke__Q28LobbyMant12LobbyFunctor1PM8LobbyManFP8LobbyManP12LobbyApiMsgT_v0_m1_42onroomlistupdate]  # needs to be sorted
-      - [0x169ab8, cpp, _Unknown/LobbyMan_invoke__Q28LobbyMant12LobbyFunctor1PM8LobbyManFP8LobbyManP12LobbyApiMsgT_v0_m1_42onuserlistupdate]  # needs to be sorted
-      - [0x169ae0, cpp, _Unknown/LobbyMan_invoke__Q28LobbyMant12LobbyFunctor1PM8LobbyManFP8LobbyManP12LobbyApiMsgT_v0_m1_42onranklistupdate]  # needs to be sorted
-      - [0x169b08, cpp, _Unknown/LobbyMan_invoke__Q28LobbyMant12LobbyFunctor1PM8LobbyManFP8LobbyManP12LobbyApiMsgT_v0_m1_39onincomingmsg]  # needs to be sorted
-      - [0x169b30, cpp, _Unknown/LobbyMan_invoke__Q28LobbyMant12LobbyFunctor1PM8LobbyManFP8LobbyManP12LobbyApiMsgT_v0_m1_35onchatmsg]  # needs to be sorted
-      - [0x169b58, cpp, _Unknown/LobbyMan_invoke__Q28LobbyMant12LobbyFunctor1PM8LobbyManFP8LobbyManP12LobbyApiMsgT_v0_m1_41onconnectionmsg]  # needs to be sorted
-      - [0x169b80, cpp, _Unknown/LobbyMan_invoke__Q28LobbyMant12LobbyFunctor1PM8LobbyManFP8LobbyManP12LobbyApiMsgT_v0_m1_35onplaymsg]  # needs to be sorted
-      - [0x169ba8, cpp, _Unknown/LobbyMan_invoke__Q28LobbyMant12LobbyFunctor1PM8LobbyManFP8LobbyManP12LobbyApiMsgT_v0_m1_40onlobbyconnect]  # needs to be sorted
-      - [0x169bd0, cpp, _Unknown/LobbyMan_invoke__Q28LobbyMant12LobbyFunctor1PM8LobbyManFP8LobbyManP12LobbyApiMsgT_v0_m1_42onaccountcreated]  # needs to be sorted
-      - [0x169bf8, cpp, _Unknown/LobbyMan_invoke__Q28LobbyMant12LobbyFunctor1PM8LobbyManFP8LobbyManP12LobbyApiMsgT_v0_m1_41onaccountedited]  # needs to be sorted
-      - [0x169c20, cpp, _Unknown/LobbyMan_invoke__Q28LobbyMant12LobbyFunctor1PM8LobbyManFP8LobbyManP12LobbyApiMsgT_v0_m1_50onlostaccountrequestsent]  # needs to be sorted
-      - [0x169c48, cpp, _Unknown/LobbyMan_invoke__Q28LobbyMant12LobbyFunctor1PM8LobbyManFP8LobbyManP12LobbyApiMsgT_v0_m1_51onlostpasswordrequestsent]  # needs to be sorted
-      - [0x169c70, cpp, _Unknown/LobbyMan_invoke__Q28LobbyMant12LobbyFunctor1PM8LobbyManFP8LobbyManP12LobbyApiMsgT_v0_m1_42onauthentication]  # needs to be sorted
-      - [0x169c98, cpp, _Unknown/LobbyMan_invoke__Q28LobbyMant12LobbyFunctor1PM8LobbyManFP8LobbyManP12LobbyApiMsgT_v0_m1_43onpersonaselected]  # needs to be sorted
-      - [0x169cc0, cpp, _Unknown/LobbyMan_invoke__Q28LobbyMant12LobbyFunctor1PM8LobbyManFP8LobbyManP12LobbyApiMsgT_v0_m1_42onpersonacreated]  # needs to be sorted
-      - [0x169ce8, cpp, _Unknown/LobbyMan_invoke__Q28LobbyMant12LobbyFunctor1PM8LobbyManFP8LobbyManP12LobbyApiMsgT_v0_m1_42onpersonadeleted]  # needs to be sorted
-      - [0x169d10, cpp, _Unknown/LobbyMan_invoke__Q28LobbyMant12LobbyFunctor1PM8LobbyManFP8LobbyManP12LobbyApiMsgT_v0_m1_40onroomselected]  # needs to be sorted
-      - [0x169d38, cpp, _Unknown/LobbyMan_invoke__Q28LobbyMant12LobbyFunctor1PM8LobbyManFP8LobbyManP12LobbyApiMsgT_v0_m1_39onRoomCreated]  # needs to be sorted
-      - [0x169d60, cpp, _Unknown/LobbyMan_invoke__Q28LobbyMant12LobbyFunctor1PM8LobbyManFP8LobbyManP12LobbyApiMsgT_v0_m1_40onPingReceived]  # needs to be sorted
-      - [0x169d88, cpp, _Unknown/LobbyMan_invoke__Q28LobbyMant12LobbyFunctor1PM8LobbyManFP8LobbyManP12LobbyApiMsgT_v0_m1_47onAbuseReportReceived]  # needs to be sorted
-      - [0x169db0, cpp, _Unknown/LobbyMan_invoke__Q28LobbyMant12LobbyFunctor1PM8LobbyManFP8LobbyManP12LobbyApiMsgT_v0_m1_41onNewsRetrieved]  # needs to be sorted
-      - [0x169dd8, cpp, _Unknown/LobbyMan_invoke__Q28LobbyMant12LobbyFunctor1PM8LobbyManFP8LobbyManP12LobbyApiMsgT_v0_m1_45onRanklistRetrieved]  # needs to be sorted
-      - [0x169e00, cpp, _Unknown/LobbyMan_invoke__Q28LobbyMant12LobbyFunctor1PM8LobbyManFP8LobbyManP12LobbyApiMsgT_v0_m1_39onPlayerFound]  # needs to be sorted
-      - [0x169e28, cpp, _Unknown/LobbyMan_invoke__Q28LobbyMant12LobbyFunctor1PM8LobbyManFP8LobbyManP12LobbyApiMsgT_v0_m1_46onQuickMatchResponse]  # needs to be sorted
-      - [0x169e50, cpp, _Unknown/LobbyMan_invoke__Q28LobbyMant12LobbyFunctor1PM8LobbyManFP8LobbyManP12LobbyApiMsgT_v0_m1_45onchallengeresponse]  # needs to be sorted
-      - [0x169e78, cpp, _Unknown/LobbyMan_invoke__Q28LobbyMant12LobbyFunctor1PM8LobbyManFP8LobbyManP12LobbyApiMsgT_v0_m1_49onresultsreportresponse]  # needs to be sorted
+      - [0x169a90, cpp, inline/lobbyman_268A90]  # needs to be sorted
       - [0x169ea0, cpp, _Unknown/func_00268EA0]  # needs to be sorted
       - [0x169ec8, cpp, _Unknown/func_00268EC8]  # needs to be sorted
       - [0x169ef0, cpp, _Unknown/func_00268EF0]  # needs to be sorted
-      - [0x169f18, cpp, _Unknown/BuddyMan]
+      - [0x169f18, cpp, inline/lobbyman_268F18]
       - [0x16a008, cpp, _Unknown/cSetupMan]
       - [0x16ada0, cpp, _Unknown/tUnknownSetupReadyEvent]  # needs to be sorted
       - [0x16aea0, cpp, _Unknown/func_00269EA0]  # needs to be sorted
@@ -1008,44 +932,22 @@ segments:
       - [0x184450, cpp, scripter/scsndmgr]
       - [0x184798, cpp, scripter/videngine]
       - [0x184be0, cpp, _Unknown/func_00283BE0]  # needs to be sorted
-      - [0x184c20, cpp, _Unknown/Reset]  # needs to be sorted
-      - [0x184c30, cpp, _Unknown/func_00283C30]  # needs to be sorted
-      - [0x184c58, cpp, _Unknown/IsFull]  # needs to be sorted
-      - [0x184c60, cpp, _Unknown/IncBufferIndex]  # needs to be sorted
-      - [0x184c80, cpp, _Unknown/AddToTail]  # needs to be sorted
-      - [0x184d28, cpp, _Unknown/GetNumEntries]  # needs to be sorted
+      - [0x184c20, cpp, inline/ssxscriptengine_283C20]  # needs to be sorted
       - [0x184d70, cpp, _Unknown/func_00283D70]  # needs to be sorted
-      - [0x184da0, cpp, _Unknown/IsEmpty]  # needs to be sorted
-      - [0x184dc0, cpp, _Unknown/RemoveFromHead]  # needs to be sorted
+      - [0x184da0, cpp, inline/ssxscriptengine_283DA0]  # needs to be sorted
       - [0x184e60, cpp, _Unknown/func_00283E60]  # needs to be sorted
-      - [0x1857a8, cpp, _Unknown/func_002847A8]  # needs to be sorted
-      - [0x1857b0, cpp, _Unknown/func_002847B0]  # needs to be sorted
-      - [0x1857b8, cpp, _Unknown/func_002847B8]  # needs to be sorted
-      - [0x1857c0, cpp, _Unknown/func_002847C0]  # needs to be sorted
+      - [0x1857a8, cpp, inline/datamanager_2847A8]  # needs to be sorted
       - [0x1857c8, cpp, inline/scriptobj_2847C8]  # needs to be sorted
-      - [0x1857e8, cpp, _Unknown/func_002847E8]  # needs to be sorted
-      - [0x1857f0, cpp, _Unknown/func_002847F0]  # needs to be sorted
-      - [0x1857f8, cpp, _Unknown/func_002847F8]  # needs to be sorted
-      - [0x185800, cpp, _Unknown/func_00284800]  # needs to be sorted
-      - [0x185808, cpp, _Unknown/func_00284808]  # needs to be sorted
-      - [0x185810, cpp, _Unknown/func_00284810]  # needs to be sorted
-      - [0x185818, cpp, _Unknown/func_00284818]  # needs to be sorted
-      - [0x185820, cpp, _Unknown/func_00284820]  # needs to be sorted
-      - [0x185828, cpp, _Unknown/func_00284828]  # needs to be sorted
-      - [0x185830, cpp, _Unknown/func_00284830]  # needs to be sorted
-      - [0x185838, cpp, _Unknown/func_00284838]  # needs to be sorted
-      - [0x185840, cpp, _Unknown/func_00284840]  # needs to be sorted
-      - [0x185848, cpp, _Unknown/func_00284848]  # needs to be sorted
+      - [0x1857e8, cpp, inline/ssxscriptengine_2847E8]  # needs to be sorted
       - [0x185850, cpp, inline/scriptentity_284850]  # needs to be sorted
       - [0x185878, cpp, _Unknown/func_00284878]  # needs to be sorted
       - [0x185880, cpp, _Unknown/func_00284880]  # needs to be sorted
-      - [0x185888, cpp, _Unknown/func_00284888]  # needs to be sorted
+      - [0x185888, cpp, inline/scriptentity_284888]  # needs to be sorted
       - [0x185890, cpp, inline/scriptentity_284890]  # needs to be sorted
-      - [0x1858a0, cpp, _Unknown/cScriptObjCameraManager_dtor]  # needs to be sorted
-      - [0x1858d0, cpp, _Unknown/func_002848D0]  # needs to be sorted
+      - [0x1858a0, cpp, inline/scriptobjcammgr_2848A0]  # needs to be sorted
       - [0x1858d8, cpp, scripter/scriptobjgs]
       - [0x185950, cpp, inline/scriptobjevent_284950]
-      - [0x1859c8, cpp, _Unknown/cSSXScriptEngine_2849C8]  # needs to be sorted
+      - [0x1859c8, cpp, inline/ssxscriptengine_2849C8]  # needs to be sorted
       - [0x185a28, cpp, _Unknown/cScriptObjCamera]
       - [0x185aa8, cpp, inline/scriptobjtransition_284AA8]  # needs to be sorted
       - [0x185ae8, cpp, inline/scriptobjrider_284AE8]  # needs to be sorted
