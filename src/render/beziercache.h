@@ -1,4 +1,3 @@
-//Known file in project
 #ifndef RENDER_BEZIERCACHE_H
 #define RENDER_BEZIERCACHE_H
 

@@ -32,3 +32,7 @@ INCLUDE_ASM("inline/uiicon_3A4E80", setElement__7cUIIconPC15cTextureElement);
 INCLUDE_ASM("inline/uiicon_3A4E80", getTexture__C7cUIIcon);
 
 INCLUDE_ASM("inline/uiicon_3A4E80", setTexture__7cUIIconi);
+
+INCLUDE_ASM("inline/uiicon_3A4E80", getTileUV__7cUIIcon);
+
+INCLUDE_ASM("inline/uiicon_3A4E80", setTileUV__7cUIIconG8t2Vector);

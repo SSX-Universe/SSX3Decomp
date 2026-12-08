@@ -77,6 +77,8 @@ public:
     void OPTS_ExternalVol(bool external);
     void OPTS_MapToMaxVol(int vol);
     void OPTS_CloseOnEnd(bool close);
+    void OPTS_TwoPlayerPan(bool pan);
+    void OPTS_TwoPlayerSide(int side);
     // Sets mRadius, and mVanish to vanish, or to radius when vanish is negative (unnamed; _Unknown/OPTS_Radius).
     void OPTS_Radius(float radius, float vanish);
 
@@ -367,6 +369,16 @@ inline void cSndPlayOpts::OPTS_MapToMaxVol(int vol)
 inline void cSndPlayOpts::OPTS_CloseOnEnd(bool close)
 {
     mCloseOnEnd[mInst] = close;
+}
+
+inline void cSndPlayOpts::OPTS_TwoPlayerPan(bool pan)
+{
+    mTwoPlayerPan[mInst] = pan;
+}
+
+inline void cSndPlayOpts::OPTS_TwoPlayerSide(int side)
+{
+    mTwoPlayerSide[mInst] = side;
 }
 
 #endif /* SOUND_SNDPLAYOPTS_H */

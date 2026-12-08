@@ -60,6 +60,8 @@ public:
     void setIconRotate(bool rotate) { mAttrIcon.mIconRotate = rotate; }
     const cTextureElement* getElement() const { return mpTextureElem; }
     int getTexture() const { return mTextureID; }
+    t2Vector getTileUV() { return mTileUV; }            // PSP and July 17 name
+    void setTileUV(t2Vector uv) { mTileUV = uv; }      // PSP and July 17 name
 
     /* 0x74 */ tAttrIcon mAttrIcon;
     /* 0x78 */ int mTextureID;

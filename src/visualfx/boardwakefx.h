@@ -1,10 +1,13 @@
 #ifndef VISUALFX_BOARDWAKEFX_H
 #define VISUALFX_BOARDWAKEFX_H
 
+#pragma interface
+
 #include "common.h"
 #include "vector.h"
 #include "argb.h"
 #include "ai/rider.h"
+class cReplayFramePtr;
 
 // One vertex of a wake strip. The PSP's tBoardWakeVertex is 0x20; the PS2 one has tBxVertex's layout and
 // member names (0x30), so the PSP names aren't used.
@@ -53,10 +56,14 @@ public:
     cBoardWakeFX();
     virtual ~cBoardWakeFX();
     void reset();
+    // July 17 names (.gnu.linkonce.t); nothing calls them in retail.
+    void writeToReplayFrame(cReplayFramePtr* frame) {}
+    void readFromReplayFrame(cReplayFramePtr* frame) { reset(); }
     void createSeg(const tSurfData* surface, const t4Vector& pos);
     void fillCurrentSeg(const t4Vector& pos, const t4Vector& unused, float extraVelocityFactor);
-    bool IsWakeActive();
-    t4Vector GetChunkySprayVelocity();
+    bool IsWakeActive() { return mNumWakeLines > 0; }
+    // The current wake line's last segment velocity.
+    t4Vector GetChunkySprayVelocity() { return mWakeLines[mCurrentWakeLine].mVel[mWakeLineSegs - 1]; }
 
     /* 0x04 */ int mNumWakeLines;
     /* 0x08 */ int mCurrentWakeLine;

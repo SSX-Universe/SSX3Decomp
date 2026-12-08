@@ -235,3 +235,7 @@ INCLUDE_ASM("inline/sndplayopts_2B9140", OPTS_MapToMaxVol__12cSndPlayOptsi);
 #endif
 
 INCLUDE_ASM("inline/sndplayopts_2B9140", OPTS_CloseOnEnd__12cSndPlayOptsb);
+
+INCLUDE_ASM("inline/sndplayopts_2B9140", OPTS_TwoPlayerPan__12cSndPlayOptsb);
+
+INCLUDE_ASM("inline/sndplayopts_2B9140", OPTS_TwoPlayerSide__12cSndPlayOptsi);

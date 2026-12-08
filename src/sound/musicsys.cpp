@@ -396,15 +396,7 @@ INCLUDE_ASM("sound/musicsys", func_002B27C0__19tUnknownMusicStreamP12cBankManage
 int tUnknownMusicStream::func_002B27C0(cBankManager* banks)
 {
     if (!Unknown4C) {
-        int bank = Unknown34;
-        SNDSYS_entercritical();
-        int playing = 0;
-        bool loaded = banks->mBank[bank].mBankStatus == 1;
-        if (loaded) {
-            playing = SNDbankinuse(banks->BANK_Handle(bank)) == 1;
-        }
-        SNDSYS_leavecritical();
-        if (!playing) {
+        if (!banks->BANK_InUse(Unknown34)) {
             return 0;
         }
     }
@@ -1143,15 +1135,7 @@ INCLUDE_ASM("sound/musicsys", func_002B47C0__9cMusicSysR11cControllerP16cMonitor
 int cMusicSys::func_002B47C0(cController& controller, cMonitorInstance* instance)
 {
     int bank = Unknown408->Unknown34;
-    cBankManager* banks = GetBankManager();
-    SNDSYS_entercritical();
-    int playing = 0;
-    bool loaded = banks->mBank[bank].mBankStatus == 1;
-    if (loaded) {
-        playing = SNDbankinuse(banks->BANK_Handle(bank)) == 1;
-    }
-    SNDSYS_leavecritical();
-    if (playing) {
+    if (GetBankManager()->BANK_InUse(bank)) {
         return 0;
     }
     Unknown408->Unknown4C = 0;

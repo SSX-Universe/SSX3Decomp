@@ -1,9 +1,12 @@
 #ifndef VISUALFX_SPEEDBOOSTFX_H
 #define VISUALFX_SPEEDBOOSTFX_H
 
+#pragma interface
+
 #include "common.h"
 #include "vector.h"
 #include "ai/rider.h"
+class cReplayFramePtr;
 
 // One segment of the speed boost trail. The PSP build has t4Vector edges (0x30 bytes); the PS2 is 0x1C.
 struct tSpeedBoostTrailSeg {
@@ -32,6 +35,9 @@ public:
     cSpeedBoostFX();
     ~cSpeedBoostFX();
     void reset();
+    // July 17 names (.gnu.linkonce.t); nothing calls them in retail.
+    void writeToReplayFrame(cReplayFramePtr* frame) {}
+    void readFromReplayFrame(cReplayFramePtr* frame) { reset(); }
 
     // virtual base pointer (cRider) at 0x0
     /* 0x004 */ float mTrailLength;
