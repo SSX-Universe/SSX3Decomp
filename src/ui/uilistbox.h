@@ -23,23 +23,24 @@ struct tUIListBox : public tUIBaseObject {
 // declared.
 class cUIListBox : public cUIThing {
 public:
-    unsigned char getCurrentEntryIndex() const { return mCurrentEntry; } // PSP name
-    unsigned char getNumEntries() const { return mNumEntries; }          // PSP name
     cUIListBox(cUIScreen* screen, cUIThing* parent);
-    virtual ~cUIListBox();
+    virtual ~cUIListBox() { deleteAllEntries(); }
+    virtual char getType() { return 0x12; }
     virtual void setUIData(tUIBaseObject* data);
+    void setFontIndex(unsigned char font) { mAttrListBox.mFont = font; }
+    bool hasShadow() const { return mAttrListBox.mShadow; }
+    virtual void setShadow(bool shadow) { mAttrListBox.mShadow = shadow != 0; }
+    bool getUseStaticColour() const { return mAttrListBox.mStaticColour; }
+    virtual void setUseStaticColour(bool use) { mAttrListBox.mStaticColour = use ? 1 : 0; }
+    bool isWrapping() const { return isWrap(); }
+    void setWrapping(bool wrap) { setWrap(wrap != 0); }
+    void setShadowColour(tARGB* colour) { mShadowColour = *colour; }
+    void setStaticColour(tARGB* colour) { mStaticColour = *colour; }
     virtual bool onInput(const cUIInput* input);
     virtual void updateLocale();
     virtual void render2D(float x, float y);
-    virtual char getType();
-    virtual void setShadow(bool shadow);
-    bool hasShadow() const { return mAttrListBox.mShadow; }
-    bool getUseStaticColour() const { return mAttrListBox.mStaticColour; }
-    bool isWrapping() const;
-    void setFontIndex(unsigned char font) { mAttrListBox.mFont = font; }
-    void setShadowColour(tARGB* colour) { mShadowColour = *colour; }
-    void setWrapping(bool wrap);
-    virtual void setUseStaticColour(bool use);
+    unsigned char getCurrentEntryIndex() const { return mCurrentEntry; } // PSP name
+    unsigned char getNumEntries() const { return mNumEntries; }          // PSP name
     cFont* getFont();
     unsigned char addEntryByAsciiString(const char* ascii, void* data);
     void setEntryByAsciiString(unsigned char index, const char* ascii, void* data);

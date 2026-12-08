@@ -1051,9 +1051,7 @@ segments:
       - [0x20e3e0, cpp, _Unknown/func_0030D3E0]  # needs to be sorted
       - [0x20e400, cpp, _Unknown/func_0030D400]  # needs to be sorted
       - [0x20e420, cpp, wscript/wscripttask]
-      - [0x20e450, cpp, _Unknown/func_0030D450]  # needs to be sorted
-      - [0x20e460, cpp, _Unknown/func_0030D460]  # needs to be sorted
-      - [0x20e468, cpp, inline/wscripttask_30D468]  # needs to be sorted
+      - [0x20e450, cpp, inline/wscripttask_30D450]  # needs to be sorted
       - [0x20e478, cpp, _Unknown/func_0030D478]  # needs to be sorted
       - [0x20e480, cpp, inline/wscriptmission_30D480]  # needs to be sorted
       - [0x20e498, cpp, _Unknown/func_0030D498]  # needs to be sorted
@@ -1230,10 +1228,6 @@ segments:
       - [0x261700, cpp, inline/objnode_360700]
       - [0x2617e8, cpp, _Unknown/func_003607E8]  # needs to be sorted
       - [0x261800, cpp, inline/objnode_360800]
-      - [0x2618c8, cpp, _Unknown/func_003608C8]  # needs to be sorted
-      - [0x2618d0, cpp, _Unknown/func_003608D0]  # needs to be sorted
-      - [0x2618d8, cpp, _Unknown/func_003608D8]  # needs to be sorted
-      - [0x2618e0, cpp, _Unknown/func_003608E0]  # needs to be sorted
       - [0x2618e8, cpp, _Unknown/cInstanceNode]
       - [0x261a28, cpp, inline/instancenode_360A28]
       - [0x261af0, cpp, inline/boostnode_360AF0]  # needs to be sorted
@@ -1516,10 +1510,7 @@ segments:
       - [0x2a6580, cpp, _Unknown/func_003A5580]  # needs to be sorted
       - [0x2a6588, cpp, _Unknown/func_003A5588]  # needs to be sorted
       - [0x2a65d8, cpp, _Unknown/func_003A55D8]  # needs to be sorted
-      - [0x2a6658, cpp, _Unknown/cUIListBox_3A5658]
-      - [0x2a6758, cpp, _Unknown/func_003A5758]  # needs to be sorted
-      - [0x2a6780, cpp, _Unknown/func_003A5780]  # needs to be sorted
-      - [0x2a67a8, cpp, inline/uilistbox_3A57A8]
+      - [0x2a6658, cpp, inline/uilistbox_3A5658]
       - [0x2a67b8, cpp, _Unknown/func_003A57B8]  # needs to be sorted
       - [0x2a6800, cpp, inline/uistate_3A5800]
       - [0x2a6aa8, cpp, _Unknown/cUIState]

@@ -11,12 +11,12 @@ Snapshot as of 2026-12-09.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 12,554 | 83.11% |
+| Matching | 12,565 | 83.18% |
 | Partial | 373 | 2.47% |
-| Not started | 2,179 | 14.42% |
+| Not started | 2,168 | 14.35% |
 | **Total** | **15,106** | |
 
-Code matched: 2,138,512 of 3,333,504 bytes (64.15%).
+Code matched: 2,138,712 of 3,333,504 bytes (64.16%).
 
 ## Per-file summary
 
@@ -279,6 +279,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/ovstateprofile` | 12 | 1 | 0 | 13 |
 | `inline/instancenode_360A28` | 13 | 0 | 0 | 13 |
 | `inline/ssxscriptengine_2847E8` | 13 | 0 | 0 | 13 |
+| `inline/uilistbox_3A5658` | 13 | 0 | 0 | 13 |
 | `luno/lunotable` | 12 | 1 | 0 | 13 |
 | `object/fencenode` | 12 | 1 | 0 | 13 |
 | `snd/cmn/smidi` | 11 | 2 | 0 | 13 |
@@ -342,6 +343,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `inline/festatenetmainmenu_1DF5C8` | 10 | 0 | 1 | 11 |
 | `inline/gamemodeman_2444D8` | 10 | 0 | 0 | 10 |
 | `inline/keyframeanim_361248` | 10 | 0 | 0 | 10 |
+| `inline/objnode_360800` | 10 | 0 | 0 | 10 |
 | `inline/splinemodifier_361B18` | 10 | 0 | 0 | 10 |
 | `object/animcombo` | 9 | 1 | 0 | 10 |
 | `object/animobject` | 10 | 0 | 0 | 10 |
@@ -438,7 +440,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/cMultiSplineModifier` | 6 | 0 | 1 | 7 |
 | `_Unknown/cOVStateHUD1P` | 5 | 1 | 3 | 9 |
 | `_Unknown/cOVState_TOPTIMES` | 6 | 0 | 0 | 6 |
-| `_Unknown/cUIListBox_3A5658` | 6 | 0 | 3 | 9 |
 | `bx/hashname` | 6 | 0 | 0 | 6 |
 | `bx/memblockman` | 6 | 0 | 0 | 6 |
 | `bx/memman` | 6 | 0 | 0 | 6 |
@@ -454,7 +455,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `inline/flexrailnode_361578` | 6 | 0 | 0 | 6 |
 | `inline/gameobjnodes_2448E0` | 6 | 0 | 0 | 6 |
 | `inline/lobbyman_268F18` | 6 | 0 | 0 | 6 |
-| `inline/objnode_360800` | 6 | 0 | 0 | 6 |
 | `inline/ovstatemission_220F48` | 6 | 0 | 0 | 6 |
 | `inline/scriptobjrider_284B50` | 6 | 0 | 0 | 6 |
 | `inline/ssxscriptengine_283C20` | 6 | 0 | 0 | 6 |
@@ -609,6 +609,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `inline/scriptobj_2847C8` | 3 | 0 | 0 | 3 |
 | `inline/scriptobjevent_284950` | 3 | 0 | 0 | 3 |
 | `inline/uipair_3A54B8` | 3 | 0 | 0 | 3 |
+| `inline/wscripttask_30D450` | 3 | 0 | 0 | 3 |
 | `input/input` | 3 | 0 | 0 | 3 |
 | `lib/spch/spchrand` | 3 | 0 | 0 | 3 |
 | `lib/spch/spchsamp` | 2 | 1 | 0 | 3 |
@@ -702,7 +703,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `inline/transitions_2F80D8` | 2 | 0 | 0 | 2 |
 | `inline/trickboostfx_2F7EC8` | 2 | 0 | 0 | 2 |
 | `inline/uianimation_3A4778` | 2 | 0 | 1 | 3 |
-| `inline/uilistbox_3A57A8` | 2 | 0 | 0 | 2 |
 | `inline/uilistbox_3A65A0` | 2 | 0 | 0 | 2 |
 | `inline/uiscreen_3A5D48` | 2 | 0 | 0 | 2 |
 | `inline/wscriptmission_30D480` | 2 | 0 | 0 | 2 |
@@ -1414,7 +1414,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `inline/visualeffectsman_2F8310` | 1 | 0 | 0 | 1 |
 | `inline/wipeoutcontrol_142388` | 1 | 0 | 0 | 1 |
 | `inline/worldinttypes_340A10` | 1 | 0 | 0 | 1 |
-| `inline/wscripttask_30D468` | 1 | 0 | 0 | 1 |
 | `input/inputpad` | 1 | 0 | 0 | 1 |
 | `intersect/runpacki` | 1 | 0 | 0 | 1 |
 | `intersect/treedef` | 1 | 0 | 0 | 1 |
@@ -2878,19 +2877,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cUIGroup::getByIndex(int)` | Matching | 0.00% | 32 |
 | `cUIGroup::addToFront(cListNode *)` | Matching | 0.00% | 32 |
 | `cUIGroup::addToEnd(cListNode *)` | Matching | 0.00% | 32 |
-
-### `_Unknown/cUIListBox_3A5658`
-
-6 matching, 0 partial, 3 not started (9 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cUIListBox::~cUIListBox(void)` | Matching | 100.00% | 72 |
-| `cUIListBox::getType` | Matching | 100.00% | 8 |
-| `cUIListBox::setShadow(bool)` | Matching | 100.00% | 32 |
-| `cUIListBox::setUseStaticColour(bool)` | Matching | 100.00% | 32 |
-| `cUIListBox::isWrapping(void) const` | Matching | 100.00% | 16 |
-| `cUIListBox::setWrapping(bool)` | Matching | 100.00% | 32 |
 
 ### `_Unknown/cUILocaleInterface`
 
@@ -5339,14 +5325,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 0 matching, 0 partial, 1 not started (1 total)
 
-### `_Unknown/func_0030D450`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_0030D460`
-
-0 matching, 0 partial, 1 not started (1 total)
-
 ### `_Unknown/func_0030D478`
 
 0 matching, 0 partial, 1 not started (1 total)
@@ -5804,22 +5782,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 0 matching, 0 partial, 1 not started (1 total)
 
 ### `_Unknown/func_003607E8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_003608C8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_003608D0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_003608D8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_003608E0`
 
 0 matching, 0 partial, 1 not started (1 total)
 
@@ -6644,14 +6606,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 0 matching, 0 partial, 1 not started (1 total)
 
 ### `_Unknown/func_003A55D8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_003A5758`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_003A5780`
 
 0 matching, 0 partial, 1 not started (1 total)
 
@@ -18357,16 +18311,20 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `inline/objnode_360800`
 
-6 matching, 0 partial, 0 not started (6 total)
+10 matching, 0 partial, 0 not started (10 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `cSortObjNode::compare(cObjNode *) const` | Matching | 100.00% | 64 |
-| `cSortObjNode::equal(cObjNode *) const` | Matching | 100.00% | 64 |
-| `cSortObjNode::getSortIndex(void) const` | Matching | 100.00% | 8 |
-| `cSortObjNode::init` | Matching | 99.50% | 16 |
+| `cSortObjNode::compare(cObjNode *) const` | Matching | 0.00% | 64 |
+| `cSortObjNode::equal(cObjNode *) const` | Matching | 0.00% | 64 |
+| `cSortObjNode::getSortIndex(void) const` | Matching | 0.00% | 8 |
+| `cSortObjNode::init` | Matching | 0.00% | 16 |
 | `cSortObjNode::nextSortIndex` | Matching | 0.00% | 24 |
 | `cSortObjNode::nextNoSortIndex` | Matching | 0.00% | 24 |
+| `cSortObjNode::getStaticSortIndex` | Matching | 0.00% | 8 |
+| `cSortObjNode::getStaticNoSortIndex` | Matching | 0.00% | 8 |
+| `cSortObjNode::setStaticSortIndex(int)` | Matching | 0.00% | 8 |
+| `cSortObjNode::setStaticNoSortIndex(int)` | Matching | 0.00% | 8 |
 
 ### `inline/ovstatelodge_220EB8`
 
@@ -19320,12 +19278,23 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `cUIInput::setKey(int)` | Matching | 100.00% | 8 |
 
-### `inline/uilistbox_3A57A8`
+### `inline/uilistbox_3A5658`
 
-2 matching, 0 partial, 0 not started (2 total)
+13 matching, 0 partial, 0 not started (13 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `cUIListBox::~cUIListBox(void)` | Matching | 0.00% | 72 |
+| `cUIListBox::getType` | Matching | 0.00% | 8 |
+| `cUIListBox::setFontIndex(unsigned char)` | Matching | 0.00% | 32 |
+| `cUIListBox::hasShadow(void) const` | Matching | 0.00% | 16 |
+| `cUIListBox::setShadow(bool)` | Matching | 0.00% | 32 |
+| `cUIListBox::getUseStaticColour(void) const` | Matching | 0.00% | 16 |
+| `cUIListBox::setUseStaticColour(bool)` | Matching | 0.00% | 32 |
+| `cUIListBox::isWrapping(void) const` | Matching | 0.00% | 16 |
+| `cUIListBox::setWrapping(bool)` | Matching | 0.00% | 32 |
+| `cUIListBox::setShadowColour(tARGB *)` | Matching | 0.00% | 40 |
+| `cUIListBox::setStaticColour(tARGB *)` | Matching | 0.00% | 40 |
 | `cUIListBox::getCurrentEntryIndex(void) const` | Matching | 0.00% | 8 |
 | `cUIListBox::getNumEntries(void) const` | Matching | 0.00% | 8 |
 
@@ -19778,12 +19747,14 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cWScriptProcess::getProcessId(void) const` | Matching | 0.00% | 8 |
 | `cWScriptProcess::isMission(void) const` | Matching | 0.00% | 8 |
 
-### `inline/wscripttask_30D468`
+### `inline/wscripttask_30D450`
 
-1 matching, 0 partial, 0 not started (1 total)
+3 matching, 0 partial, 0 not started (3 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `cWScriptTask::getLocalTable` | Matching | 0.00% | 16 |
+| `cWScriptTask::getTaskId(void) const` | Matching | 0.00% | 8 |
 | `cWScriptTask::abortTask` | Matching | 0.00% | 16 |
 
 ### `input/input`

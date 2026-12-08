@@ -5,6 +5,7 @@
 #pragma interface
 
 #include "common.h"
+#include "wscript/wscriptprocess.h"
 
 class cWScriptProcess;
 struct tWScriptTaskData;
@@ -51,6 +52,7 @@ public:
 
     void writeToReplayFrame(cReplayFramePtr* frame);
     void readFromReplayFrame(cReplayFramePtr* frame);
+    luno::cLunoTable* getLocalTable() { return Process->getLocalTable(); } // PSP name
     unsigned int getTaskId() const { return TaskId; }
     void abortTask() { State = kTaskState_End; }
 
