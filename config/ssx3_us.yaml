@@ -568,8 +568,6 @@ segments:
       - [0x146f00, cpp, inline/streampause_245F00]  # needs to be sorted
       - [0x146f30, cpp, _Unknown/cFEStateProgressiveVerifyPS2]  # needs to be sorted
       - [0x147278, cpp, inline/cGameLoadState_246278]  # needs to be sorted
-      - [0x1474e8, cpp, _Unknown/func_002464E8]  # needs to be sorted
-      - [0x147cf8, cpp, _Unknown/func_00246CF8]  # needs to be sorted
       - [0x1482c0, cpp, _Unknown/cFELoadState_InitwidgetMultiP]  # needs to be sorted
       - [0x148ab0, cpp, inline/festateload_247AB0]  # needs to be sorted
       - [0x148e20, cpp, _Unknown/func_00247E20]  # needs to be sorted

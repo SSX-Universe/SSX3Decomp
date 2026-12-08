@@ -23,7 +23,7 @@ class cFEStatePeakRoom : public cFEState {
 public:
     cFEStatePeakRoom() {} // never called; only #pragma implementation emits it
     cFEStatePeakRoom(cUIEngine* engine, char userNum, int peakNum);
-    virtual ~cFEStatePeakRoom();
+    virtual ~cFEStatePeakRoom() {}
     virtual void onCreateScreen();
     virtual void onWidgetCreate(cUIThing* widget);
     virtual void onGainFocus(cUIState* state);
@@ -98,7 +98,7 @@ class cFEStateRewardsRoom : public cFEState {
 public:
     cFEStateRewardsRoom() {} // never called; only #pragma implementation emits it
     cFEStateRewardsRoom(cUIEngine* engine, char userNum, int arg);
-    virtual ~cFEStateRewardsRoom();
+    virtual ~cFEStateRewardsRoom() {}
     virtual void onCreateScreen();
     virtual void onWidgetEvent(cUIThing* widget, unsigned int event);
     virtual void onWidgetCreate(cUIThing* widget);
@@ -115,7 +115,7 @@ class cFEStateTrophyRoom : public cFEState {
 public:
     cFEStateTrophyRoom() {} // never called; only #pragma implementation emits it
     cFEStateTrophyRoom(cUIEngine* engine, char userNum, int peakNum, int trophyType);
-    virtual ~cFEStateTrophyRoom();
+    virtual ~cFEStateTrophyRoom() { purgeTextures(); }
     virtual void onCreateScreen();
     virtual void onWidgetCreate(cUIThing* widget);
     virtual void onGainFocus(cUIState* state);
@@ -183,9 +183,9 @@ public:
     virtual void onCreateScreen();
     void func_001D25E8(); // unnamed; see docs/unnamed_symbols.md
     virtual void onDestroyScreen();
-    virtual bool onLoseTransition();
+    virtual bool onLoseTransition() { return true; }
     virtual void onRender2D();
-    virtual bool onGainTransition(bool gained);
+    virtual bool onGainTransition(bool gained) { return true; }
     virtual void onUpdate();
     virtual bool onInputBegin(cUIInput* input);
     void func_001D2638(); // unnamed; called once the movie is to be closed

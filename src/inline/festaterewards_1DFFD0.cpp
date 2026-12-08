@@ -16,20 +16,8 @@ INCLUDE_ASM("inline/festaterewards_1DFFD0", isRewardVertical__21cFEStatePreviewR
 INCLUDE_ASM("inline/festaterewards_1DFFD0", isRewardSquare__21cFEStatePreviewReward);
 
 INCLUDE_ASM("inline/festaterewards_1DFFD0", onGainTransition__19cFEStateVideoPlayerb);
-#ifdef SKIP_ASM
-bool cFEStateVideoPlayer::onGainTransition(bool gained)
-{
-    return true;
-}
-#endif
 
 INCLUDE_ASM("inline/festaterewards_1DFFD0", onLoseTransition__19cFEStateVideoPlayer);
-#ifdef SKIP_ASM
-bool cFEStateVideoPlayer::onLoseTransition()
-{
-    return true;
-}
-#endif
 
 INCLUDE_ASM("inline/festaterewards_1DFFD0", setInterruptible__19cFEStateVideoPlayerb);
 
@@ -53,27 +41,11 @@ INCLUDE_ASM("inline/festaterewards_1DFFD0", isPassFrontVisible__20cFEStateMounta
 INCLUDE_ASM("inline/festaterewards_1DFFD0", __16cFEStatePeakRoom);
 
 INCLUDE_ASM("inline/festaterewards_1DFFD0", _$_16cFEStatePeakRoom);
-#ifdef SKIP_ASM
-cFEStatePeakRoom::~cFEStatePeakRoom()
-{
-}
-#endif
 
 INCLUDE_ASM("inline/festaterewards_1DFFD0", __18cFEStateTrophyRoom);
 
 INCLUDE_ASM("inline/festaterewards_1DFFD0", _$_18cFEStateTrophyRoom);
-#ifdef SKIP_ASM
-cFEStateTrophyRoom::~cFEStateTrophyRoom()
-{
-    purgeTextures();
-}
-#endif
 
 INCLUDE_ASM("inline/festaterewards_1DFFD0", __19cFEStateRewardsRoom);
 
 INCLUDE_ASM("inline/festaterewards_1DFFD0", _$_19cFEStateRewardsRoom);
-#ifdef SKIP_ASM
-cFEStateRewardsRoom::~cFEStateRewardsRoom()
-{
-}
-#endif

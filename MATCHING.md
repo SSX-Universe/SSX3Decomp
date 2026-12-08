@@ -11,12 +11,12 @@ Snapshot as of 2026-12-09.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 12,504 | 82.78% |
-| Partial | 372 | 2.46% |
-| Not started | 2,230 | 14.76% |
+| Matching | 12,520 | 82.88% |
+| Partial | 373 | 2.47% |
+| Not started | 2,213 | 14.65% |
 | **Total** | **15,106** | |
 
-Code matched: 2,135,736 of 3,333,504 bytes (64.07%).
+Code matched: 2,137,704 of 3,333,504 bytes (64.13%).
 
 ## Per-file summary
 
@@ -168,15 +168,16 @@ Only files with at least one Matching or Partial function are listed here; files
 | `world/chunkresolve` | 22 | 2 | 1 | 25 |
 | `be/beintscore` | 23 | 0 | 0 | 23 |
 | `fe/festatememcard` | 22 | 1 | 0 | 23 |
+| `inline/ssxapp_2438F0` | 23 | 0 | 0 | 23 |
 | `ui/uistatestack` | 23 | 0 | 0 | 23 |
 | `_Unknown/cMCOverlayManager` | 22 | 0 | 0 | 22 |
 | `be/beintbagt` | 20 | 2 | 0 | 22 |
 | `camera/race/allspinchasealgo` | 22 | 0 | 0 | 22 |
 | `inline/festatenetconfig_1E0950` | 22 | 0 | 0 | 22 |
 | `inline/ovstates_21C640` | 22 | 0 | 0 | 22 |
-| `inline/ssxapp_2438F0` | 22 | 0 | 1 | 23 |
 | `object/crowdman3d` | 19 | 3 | 0 | 22 |
 | `ai/aistate` | 21 | 0 | 0 | 21 |
+| `inline/festaterewards_1DFFD0` | 21 | 0 | 0 | 21 |
 | `inline/objnode_360700` | 21 | 0 | 0 | 21 |
 | `network/commsystem` | 21 | 0 | 0 | 21 |
 | `render/font` | 21 | 0 | 0 | 21 |
@@ -339,7 +340,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `inline/debugfe_1DBAB8` | 10 | 0 | 0 | 10 |
 | `inline/detailsystem_396960` | 10 | 0 | 0 | 10 |
 | `inline/festatenetmainmenu_1DF5C8` | 10 | 0 | 1 | 11 |
-| `inline/festaterewards_1DFFD0` | 10 | 0 | 11 | 21 |
 | `inline/gamemodeman_2444D8` | 10 | 0 | 0 | 10 |
 | `inline/keyframeanim_361248` | 10 | 0 | 0 | 10 |
 | `inline/splinemodifier_361B18` | 10 | 0 | 0 | 10 |
@@ -358,8 +358,10 @@ Only files with at least one Matching or Partial function are listed here; files
 | `be/bestate` | 9 | 0 | 0 | 9 |
 | `dirtysock/dirtyelf` | 7 | 2 | 0 | 9 |
 | `dirtysock/netconnps2` | 9 | 0 | 0 | 9 |
+| `fe/festatecharselect` | 9 | 0 | 0 | 9 |
 | `fe/festatecredits` | 9 | 0 | 0 | 9 |
 | `fe/festatempcircuit` | 9 | 0 | 0 | 9 |
+| `fe/festateriderbio` | 9 | 0 | 0 | 9 |
 | `fe/ovstaterewardslist` | 9 | 0 | 0 | 9 |
 | `inline/gamestate_243C80` | 9 | 0 | 0 | 9 |
 | `inline/magnetmodifier_3619E0` | 9 | 0 | 0 | 9 |
@@ -383,9 +385,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ai/motion/railslidemotion` | 7 | 1 | 1 | 9 |
 | `ai/player` | 8 | 0 | 2 | 10 |
 | `crypt/cryptxor` | 8 | 0 | 0 | 8 |
-| `fe/festatecharselect` | 8 | 0 | 0 | 8 |
 | `fe/festatemainmenu` | 7 | 1 | 0 | 8 |
-| `fe/festateriderbio` | 8 | 0 | 0 | 8 |
 | `inline/fepopupmultiplayermode_1E02D0` | 8 | 0 | 0 | 8 |
 | `inline/festatenetcreate_1DF780` | 8 | 0 | 0 | 8 |
 | `inline/ovstatenewrecord_221DF0` | 8 | 0 | 0 | 8 |
@@ -434,6 +434,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `visualfx/crowdrender2d` | 7 | 0 | 1 | 8 |
 | `_Unknown/cBXLoadIndicator` | 6 | 0 | 1 | 7 |
 | `_Unknown/cMultiSplineModifier` | 6 | 0 | 1 | 7 |
+| `_Unknown/cOVStateHUD1P` | 5 | 1 | 3 | 9 |
 | `_Unknown/cOVState_TOPTIMES` | 6 | 0 | 0 | 6 |
 | `_Unknown/cUIListBox_3A5658` | 6 | 0 | 3 | 9 |
 | `bx/hashname` | 6 | 0 | 0 | 6 |
@@ -471,7 +472,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/cFEPopupOptionReset` | 5 | 0 | 0 | 5 |
 | `_Unknown/cFEPopupVideoCalibration` | 5 | 0 | 0 | 5 |
 | `_Unknown/cFEStateProgressiveVerifyPS2` | 5 | 0 | 0 | 5 |
-| `_Unknown/cOVStateHUD1P` | 5 | 0 | 4 | 9 |
 | `_Unknown/cUILocaleInterface` | 5 | 0 | 0 | 5 |
 | `_Unknown/cUIScreen` | 5 | 0 | 3 | 8 |
 | `_Unknown/cUIText` | 5 | 0 | 0 | 5 |
@@ -737,6 +737,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/cMoveNode_getTransformModifier` | 1 | 0 | 0 | 1 |
 | `_Unknown/cMoveNode_hasMaterialBlock` | 1 | 0 | 0 | 1 |
 | `_Unknown/cMoveNode_hasTextureMat` | 1 | 0 | 0 | 1 |
+| `_Unknown/cOVStateHUD1P_renderTime` | 1 | 0 | 0 | 1 |
 | `_Unknown/cPS2BezierMan_ctor` | 1 | 0 | 0 | 1 |
 | `_Unknown/cPreStartScreen_dtor` | 1 | 0 | 0 | 1 |
 | `_Unknown/cPreStartScreen_load` | 1 | 0 | 0 | 1 |
@@ -1330,6 +1331,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `inline/bxlist_1DB718` | 1 | 0 | 0 | 1 |
 | `inline/bxvector_1DB918` | 1 | 0 | 0 | 1 |
 | `inline/bxvector_2672C8` | 1 | 0 | 0 | 1 |
+| `inline/cGameLoadState_246278` | 1 | 0 | 2 | 3 |
 | `inline/counternode_361530` | 1 | 0 | 0 | 1 |
 | `inline/crowdsys_2BAD18` | 1 | 0 | 0 | 1 |
 | `inline/event_267E18` | 1 | 0 | 0 | 1 |
@@ -1951,7 +1953,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFEStateNet::func_001DE870` | Matching | 100.00% | 8 |
 | `cFEStateNet::func_001DE8A0(int)` | Matching | 100.00% | 8 |
 | `cFEStateNet::fePathIsOnline` | Matching | 99.75% | 16 |
-| `cFEStateNet::func_001DE878` | Matching | 99.50% | 8 |
+| `cFEStateNet::getFEPath` | Matching | 99.50% | 8 |
 | `cFEStateNet::func_001DE8A8` | Matching | 87.50% | 32 |
 | `cFEStateNet::func_001DE890` | Matching | 75.00% | 16 |
 
@@ -2102,7 +2104,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cGameLoadState::~cGameLoadState(void)` | Matching | 100.00% | 40 |
-| `cGameLoadState::onWidgetCreate(cUIThing *)` | Matching | 100.00% | 104 |
 | `cGameLoadStateOutLodge::~cGameLoadStateOutLodge(void)` | Matching | 100.00% | 40 |
 | `cGameLoadStateOutLodge::onWidgetCreate(cUIThing *)` | Matching | 100.00% | 8 |
 | `cGameLoadStateConquer::~cGameLoadStateConquer(void)` | Matching | 100.00% | 40 |
@@ -2125,6 +2126,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cGameLoadStateConquer::onCreateScreen` | Matching | 98.44% | 384 |
 | `cGameLoadStateOutLodge::onCreateScreen` | Matching | 95.77% | 104 |
 | `cFELoadStateInLodge::onCreateScreen` | Matching | 95.77% | 104 |
+| `cGameLoadState::onWidgetCreate(cUIThing *)` | Matching | 0.00% | 104 |
 
 ### `_Unknown/cGame_244278`
 
@@ -2386,7 +2388,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/cOVStateHUD1P`
 
-5 matching, 0 partial, 4 not started (9 total)
+5 matching, 1 partial, 3 not started (9 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -2395,10 +2397,15 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cOVStateHUD1P::renderQuad(t2Vector const &, t2Vector const &, t2Vector const &, tARGB const &)` | Matching | 98.91% | 376 |
 | `cOVStateHUD1P::cOVStateHUD1P(cUIEngine *, int)` | Matching | 97.50% | 160 |
 | `cOVStateHUD1P::calcElemPos(t2Vector &, t2Vector const &, t2Vector const &, t2Vector const &, int, int, int)` | Matching | 97.37% | 152 |
+| `cOVStateHUD1P::handleEvent(int, void *)` | Partial | 95.51% | 520 |
 
 ### `_Unknown/cOVStateHUD1P_renderTime`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cOVStateHUD1P::renderTime(int, int, int, int, int, t2Vector const &, t2Vector const &, tARGB const &, int, int, int)` | Matching | 99.23% | 752 |
 
 ### `_Unknown/cOVState_AUTOSAVE`
 
@@ -3454,10 +3461,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 0 matching, 0 partial, 1 not started (1 total)
 
-### `_Unknown/func_00181090`
-
-0 matching, 0 partial, 1 not started (1 total)
-
 ### `_Unknown/func_0018EB40`
 
 1 matching, 0 partial, 0 not started (1 total)
@@ -3465,10 +3468,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cFEStateProfileSelect::onWidgetEvent(cUIThing *, unsigned int)` | Matching | 100.00% | 352 |
-
-### `_Unknown/func_00190858`
-
-0 matching, 0 partial, 1 not started (1 total)
 
 ### `_Unknown/func_001DA540`
 
@@ -4079,14 +4078,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 0 matching, 0 partial, 1 not started (1 total)
 
 ### `_Unknown/func_002451B0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_002464E8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_00246CF8`
 
 0 matching, 0 partial, 1 not started (1 total)
 
@@ -14993,7 +14984,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/festatecharselect`
 
-8 matching, 0 partial, 0 not started (8 total)
+9 matching, 0 partial, 0 not started (9 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -15001,6 +14992,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFEStateCharSelect::onInputBegin(cUIInput *)` | Matching | 99.12% | 464 |
 | `cFEStateCharSelect::onWidgetCreate(cUIThing *)` | Matching | 98.99% | 456 |
 | `cFEStateCharSelect::onGainFocus(cUIState *)` | Matching | 98.18% | 248 |
+| `cFEStateCharSelect::cFEStateCharSelect(cUIEngine *, char)` | Matching | 97.83% | 184 |
 | `cFEStateCharSelect::onDestroyScreen` | Matching | 96.39% | 112 |
 | `cFEStateCharSelect::onGainTransition(bool)` | Matching | 95.83% | 96 |
 | `cFEStateCharSelect::onUpdate` | Matching | 91.67% | 48 |
@@ -15246,7 +15238,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFEStateNet::func_001A9AB8(cUIListBox *, int)` | Matching | 97.00% | 160 |
 | `cFEStateNet::func_001ABED8` | Matching | 96.84% | 152 |
 | `cFEUseExistingAccount::onCreateScreen` | Matching | 96.79% | 152 |
-| `func_001A86E8(int)` | Matching | 96.59% | 128 |
+| `setFEPath(int)` | Matching | 96.59% | 128 |
 | `cFEStateSelectPersona::onPopupEvent(cUIState *, unsigned int)` | Matching | 96.43% | 112 |
 | `cFEStateSelectPersona::func_001AD9C8(cUIState *, unsigned int)` | Matching | 96.12% | 104 |
 | `cFEStateNet::createPopup` | Matching | 96.07% | 112 |
@@ -15979,7 +15971,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/festateriderbio`
 
-8 matching, 0 partial, 0 not started (8 total)
+9 matching, 0 partial, 0 not started (9 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -15991,6 +15983,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFEStateRiderBio::func_00190A08` | Matching | 99.56% | 720 |
 | `cFEStateRiderBio::fillFavesInfo` | Matching | 98.78% | 376 |
 | `cFEStateRiderBio::func_00191228` | Matching | 97.62% | 168 |
+| `cFEStateRiderBio::cFEStateRiderBio(cUIEngine *, char)` | Matching | 95.77% | 104 |
 
 ### `fe/festateruleselect`
 
@@ -16936,7 +16929,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `inline/cGameLoadState_246278`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 2 not started (3 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cGameLoadState::widgetCreateMultiP(cUIThing *)` | Matching | 0.00% | 624 |
 
 ### `inline/cOVState_MAP_2212C8`
 
@@ -17820,20 +17817,31 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `inline/festaterewards_1DFFD0`
 
-10 matching, 0 partial, 11 not started (21 total)
+21 matching, 0 partial, 0 not started (21 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `cFEStateVideoPlayer::onGainTransition(bool)` | Matching | 100.00% | 8 |
-| `cFEStateVideoPlayer::onLoseTransition` | Matching | 100.00% | 8 |
-| `cFEStatePeakRoom::~cFEStatePeakRoom(void)` | Matching | 100.00% | 40 |
-| `cFEStateRewardsRoom::~cFEStateRewardsRoom(void)` | Matching | 100.00% | 40 |
-| `cFEStateTrophyRoom::~cFEStateTrophyRoom(void)` | Matching | 95.45% | 88 |
 | `cFEStatePreviewReward::cFEStatePreviewReward(void)` | Matching | 0.00% | 56 |
+| `cFEStatePreviewReward::isRewardHorizontal` | Matching | 0.00% | 8 |
+| `cFEStatePreviewReward::isRewardVertical` | Matching | 0.00% | 8 |
+| `cFEStatePreviewReward::isRewardSquare` | Matching | 0.00% | 8 |
+| `cFEStateVideoPlayer::onGainTransition(bool)` | Matching | 0.00% | 8 |
+| `cFEStateVideoPlayer::onLoseTransition` | Matching | 0.00% | 8 |
+| `cFEStateVideoPlayer::setInterruptible(bool)` | Matching | 0.00% | 8 |
+| `cFEStateVideoPlayer::setFullScreen(bool)` | Matching | 0.00% | 8 |
+| `cFEStateVideoPlayer::setSound(bool)` | Matching | 0.00% | 8 |
+| `cFEStateVideoPlayer::setOptions(tMoviePlayOptions *)` | Matching | 0.00% | 80 |
 | `cFEStateMountainRoom::cFEStateMountainRoom(void)` | Matching | 0.00% | 56 |
+| `cFEStateMountainRoom::isPeakPassLoaded` | Matching | 0.00% | 16 |
+| `cFEStateMountainRoom::hidePass` | Matching | 0.00% | 48 |
+| `cFEStateMountainRoom::isPassVisible` | Matching | 0.00% | 32 |
+| `cFEStateMountainRoom::isPassFrontVisible` | Matching | 0.00% | 72 |
 | `cFEStatePeakRoom::cFEStatePeakRoom(void)` | Matching | 0.00% | 56 |
+| `cFEStatePeakRoom::~cFEStatePeakRoom(void)` | Matching | 0.00% | 40 |
 | `cFEStateTrophyRoom::cFEStateTrophyRoom(void)` | Matching | 0.00% | 56 |
+| `cFEStateTrophyRoom::~cFEStateTrophyRoom(void)` | Matching | 0.00% | 88 |
 | `cFEStateRewardsRoom::cFEStateRewardsRoom(void)` | Matching | 0.00% | 56 |
+| `cFEStateRewardsRoom::~cFEStateRewardsRoom(void)` | Matching | 0.00% | 40 |
 
 ### `inline/festateriderbio_1DF380`
 
@@ -19184,7 +19192,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `inline/ssxapp_2438F0`
 
-22 matching, 0 partial, 1 not started (23 total)
+23 matching, 0 partial, 0 not started (23 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -19200,6 +19208,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cSSXApp::getGameManager` | Matching | 0.00% | 8 |
 | `cSSXApp::getUserName` | Matching | 0.00% | 8 |
 | `cSSXApp::getPassword` | Matching | 0.00% | 8 |
+| `cSSXApp::getNetMan` | Matching | 0.00% | 8 |
 | `cSSXApp::getConsoleConfig` | Matching | 0.00% | 8 |
 | `cSSXApp::getLoadIndicator` | Matching | 0.00% | 8 |
 | `cSSXApp::getNumInputs(void) const` | Matching | 0.00% | 8 |
