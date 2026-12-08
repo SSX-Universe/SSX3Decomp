@@ -11,12 +11,12 @@ Snapshot as of 2026-12-09.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 12,472 | 82.56% |
+| Matching | 12,504 | 82.78% |
 | Partial | 372 | 2.46% |
-| Not started | 2,262 | 14.97% |
+| Not started | 2,230 | 14.76% |
 | **Total** | **15,106** | |
 
-Code matched: 2,135,352 of 3,333,504 bytes (64.06%).
+Code matched: 2,135,736 of 3,333,504 bytes (64.07%).
 
 ## Per-file summary
 
@@ -53,10 +53,10 @@ Only files with at least one Matching or Partial function are listed here; files
 | `main/visualeffectsmenu` | 79 | 0 | 1 | 80 |
 | `ai/ridermetrix` | 76 | 0 | 0 | 76 |
 | `visualfx/renderstateman` | 74 | 1 | 0 | 75 |
+| `inline/menu_2D39F8` | 71 | 0 | 0 | 71 |
 | `fe/fememcard` | 69 | 0 | 0 | 69 |
 | `fe/festatenetconfig` | 64 | 2 | 0 | 66 |
 | `be/beintplayer` | 65 | 0 | 0 | 65 |
-| `inline/menu_2D39F8` | 64 | 0 | 7 | 71 |
 | `fe/messagecenter` | 60 | 2 | 0 | 62 |
 | `object/movenode` | 61 | 0 | 0 | 61 |
 | `ai/ai` | 59 | 1 | 0 | 60 |
@@ -139,6 +139,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `main/sectionman` | 28 | 3 | 0 | 31 |
 | `sound/bankmanager` | 31 | 0 | 0 | 31 |
 | `dirtysock/buddyapi` | 30 | 0 | 0 | 30 |
+| `inline/wscriptman_30D258` | 30 | 0 | 0 | 30 |
 | `object/flexrailnode` | 28 | 2 | 0 | 30 |
 | `object/objnode` | 30 | 0 | 0 | 30 |
 | `fe/ovstatehud` | 27 | 2 | 0 | 29 |
@@ -245,7 +246,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `camera/script/scriptalgorithms` | 15 | 0 | 0 | 15 |
 | `inline/being_140680` | 15 | 0 | 0 | 15 |
 | `inline/fepopup_1DDBC0` | 15 | 0 | 0 | 15 |
-| `inline/wscriptman_30D258` | 15 | 0 | 15 | 30 |
 | `replay/frameptr` | 15 | 0 | 0 | 15 |
 | `snd/cmn/spktplay` | 13 | 2 | 0 | 15 |
 | `ui/uitext` | 15 | 0 | 1 | 16 |
@@ -259,6 +259,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/ovstatenewrecord` | 13 | 1 | 2 | 16 |
 | `inline/parentmodifier_3618C8` | 14 | 0 | 0 | 14 |
 | `inline/particle_3965C0` | 14 | 0 | 0 | 14 |
+| `inline/ssxaudio_2BAD30` | 14 | 0 | 2 | 16 |
 | `inline/uitextscroll_3A63E0` | 14 | 0 | 0 | 14 |
 | `object/animnode` | 14 | 0 | 0 | 14 |
 | `object/keyframeanim` | 12 | 2 | 0 | 14 |
@@ -416,7 +417,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `inline/animnode_361060` | 7 | 0 | 0 | 7 |
 | `inline/avasplinemodifier_361AA8` | 7 | 0 | 0 | 7 |
 | `inline/floatingnode_361768` | 7 | 0 | 0 | 7 |
-| `inline/ssxaudio_2BAD30` | 7 | 0 | 9 | 16 |
 | `inline/uithing_3A47D8` | 7 | 0 | 0 | 7 |
 | `inline/wscriptcache_3ADC50` | 7 | 0 | 0 | 7 |
 | `network/dsockchannel` | 7 | 0 | 0 | 7 |
@@ -489,6 +489,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `inline/lightman_394C40` | 5 | 0 | 0 | 5 |
 | `inline/memcard_2D3788` | 5 | 0 | 0 | 5 |
 | `inline/scriptobjtransition_284AA8` | 5 | 0 | 0 | 5 |
+| `inline/uilistbox_3A5DF8` | 5 | 0 | 0 | 5 |
 | `inline/uiprogress_3A60E0` | 5 | 0 | 0 | 5 |
 | `lib/spch/spchrslv` | 5 | 0 | 0 | 5 |
 | `lib/spch/spchrule` | 5 | 0 | 0 | 5 |
@@ -602,7 +603,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `inline/ovstates_221408` | 3 | 0 | 0 | 3 |
 | `inline/scriptobj_2847C8` | 3 | 0 | 0 | 3 |
 | `inline/scriptobjevent_284950` | 3 | 0 | 0 | 3 |
-| `inline/uilistbox_3A5DF8` | 3 | 0 | 2 | 5 |
 | `inline/uipair_3A54B8` | 3 | 0 | 0 | 3 |
 | `inline/uislider_3A6190` | 3 | 0 | 0 | 3 |
 | `input/input` | 3 | 0 | 0 | 3 |
@@ -848,6 +848,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_002C4198` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002C41D8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002D2790` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_002D39D8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002D39E0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002E3578` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002E3668` | 1 | 0 | 0 | 1 |
@@ -5099,7 +5100,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_002D39D8`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cPS2MemCard::GetState` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_002D39E0`
 
@@ -5107,7 +5112,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_002D39E0()` | Matching | 100.00% | 8 |
+| `cPS2MemCard::UnMount` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_002D39E8`
 
@@ -18363,15 +18368,20 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `inline/menu_2D39F8`
 
-64 matching, 0 partial, 7 not started (71 total)
+71 matching, 0 partial, 0 not started (71 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cMenuItem::zeroValue` | Matching | 0.00% | 8 |
+| `cMenuItem::setID(int)` | Matching | 0.00% | 8 |
 | `cMenuItem::getID` | Matching | 0.00% | 8 |
+| `cMenuItem::setArg(void *)` | Matching | 0.00% | 8 |
+| `cMenuItem::getArg` | Matching | 0.00% | 8 |
+| `cMenu::getNumItems` | Matching | 0.00% | 8 |
 | `cMenu::getItem(int)` | Matching | 0.00% | 16 |
 | `cMenuItem::getMenu` | Matching | 0.00% | 8 |
 | `cMenu::getMenuSys` | Matching | 0.00% | 8 |
+| `cMenu::getFont` | Matching | 0.00% | 16 |
 | `cMenuItem::getFont` | Matching | 0.00% | 16 |
 | `cBoolMenuItem::~cBoolMenuItem(void)` | Matching | 0.00% | 32 |
 | `cBoolMenuItem::setBool(bool *)` | Matching | 0.00% | 8 |
@@ -18430,6 +18440,8 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cVectorTitleMenuItem::setCaption(char const *)` | Matching | 0.00% | 8 |
 | `cVectorMenuItem::~cVectorMenuItem(void)` | Matching | 0.00% | 120 |
 | `cVectorMenuItem::setCaption(char const *)` | Matching | 0.00% | 8 |
+| `cUnknownGraphMenuItem::~cUnknownGraphMenuItem(void)` | Matching | 0.00% | 32 |
+| `cUnknownGraphMenuItem::setCaption(char const *)` | Matching | 0.00% | 8 |
 | `cErrorMenu::~cErrorMenu(void)` | Matching | 0.00% | 96 |
 
 ### `inline/movenode_361038`
@@ -19201,12 +19213,19 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `inline/ssxaudio_2BAD30`
 
-7 matching, 0 partial, 9 not started (16 total)
+14 matching, 0 partial, 2 not started (16 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `cSSXAudio::GetFirstTimeOnPeak` | Matching | 0.00% | 8 |
 | `cSSXAudio::SetRailSurface(int)` | Matching | 0.00% | 8 |
 | `cSSXAudio::GetSFXPaused(void) const` | Matching | 0.00% | 8 |
+| `cSSXAudio::GetRadioModeID` | Matching | 0.00% | 8 |
+| `cSSXAudio::GetRadioPlayList` | Matching | 0.00% | 8 |
+| `cSSXAudio::GetNumPlayLists` | Matching | 0.00% | 8 |
+| `cSSXAudio::GetPlayListName(int)` | Matching | 0.00% | 24 |
+| `cSSXAudio::GetPlayListIndex` | Matching | 0.00% | 8 |
+| `cSSXAudio::PathfinderCanChangeVolume` | Matching | 0.00% | 8 |
 | `cSSXAudio::GetAudioMode` | Matching | 0.00% | 8 |
 | `cSSXAudio::GetUseDJSpeech` | Matching | 0.00% | 8 |
 | `cSSXAudio::GetArcadeSFX` | Matching | 0.00% | 8 |
@@ -19383,11 +19402,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cUIIcon::~cUIIcon(void)` | Matching | 0.00% | 40 |
 | `cUIIcon::getType` | Matching | 0.00% | 8 |
 | `cUIIcon::isTiled(void) const` | Matching | 0.00% | 16 |
-| `cUIIcon::setTiled(int)` | Matching | 0.00% | 32 |
-| `cUIIcon::isFlipped(void) const` | Matching | 0.00% | 16 |
-| `cUIIcon::setFlipped(int)` | Matching | 0.00% | 32 |
-| `cUIIcon::isRotated(void) const` | Matching | 0.00% | 16 |
-| `cUIIcon::setRotated(int)` | Matching | 0.00% | 32 |
+| `cUIIcon::setTiled(bool)` | Matching | 0.00% | 32 |
+| `cUIIcon::isIconFlip(void) const` | Matching | 0.00% | 16 |
+| `cUIIcon::setIconFlip(bool)` | Matching | 0.00% | 32 |
+| `cUIIcon::isIconRotate(void) const` | Matching | 0.00% | 16 |
+| `cUIIcon::setIconRotate(bool)` | Matching | 0.00% | 32 |
 | `cUIIcon::getElement(void) const` | Matching | 0.00% | 8 |
 | `cUIIcon::setElement(cTextureElement const *)` | Matching | 0.00% | 16 |
 | `cUIIcon::getTexture(void) const` | Matching | 0.00% | 8 |
@@ -19411,12 +19430,14 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `inline/uilistbox_3A5DF8`
 
-3 matching, 0 partial, 2 not started (5 total)
+5 matching, 0 partial, 0 not started (5 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cUIListBox::setFontIndex(unsigned char)` | Matching | 0.00% | 32 |
 | `cUIListBox::hasShadow(void) const` | Matching | 0.00% | 16 |
+| `cUIListBox::isUnicode(void) const` | Matching | 0.00% | 16 |
+| `cUIListBox::hasCallback(void) const` | Matching | 0.00% | 16 |
 | `cUIListBox::getUseStaticColour(void) const` | Matching | 0.00% | 16 |
 
 ### `inline/uilistbox_3A5F08`
@@ -19806,12 +19827,24 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `inline/wscriptman_30D258`
 
-15 matching, 0 partial, 15 not started (30 total)
+30 matching, 0 partial, 0 not started (30 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `tResourceID::tResourceID(void)` | Matching | 0.00% | 8 |
 | `cWScriptMan::setTrickDef(tTrickNameDef const *)` | Matching | 0.00% | 8 |
+| `cWScriptMan::isPointsEnabled` | Matching | 0.00% | 8 |
+| `cWScriptMan::getNumPointsCurr` | Matching | 0.00% | 8 |
+| `cWScriptMan::getNumPointsGoal` | Matching | 0.00% | 8 |
+| `cWScriptMan::isCountEnabled` | Matching | 0.00% | 8 |
+| `cWScriptMan::getCountCurr` | Matching | 0.00% | 8 |
+| `cWScriptMan::getCountMax` | Matching | 0.00% | 8 |
+| `cWScriptMan::isClockEnabled` | Matching | 0.00% | 8 |
+| `cWScriptMan::getClockTicksCurr` | Matching | 0.00% | 8 |
+| `cWScriptMan::getClockTicksDir` | Matching | 0.00% | 8 |
+| `cWScriptMan::isHeightEnabled` | Matching | 0.00% | 8 |
+| `cWScriptMan::isTrickEnabled` | Matching | 0.00% | 8 |
+| `cWScriptMan::getTrickCurr` | Matching | 0.00% | 8 |
 | `cWScriptMan::setLocalMissionId(unsigned int)` | Matching | 0.00% | 8 |
 | `cWScriptMan::getLocalMissionId(void) const` | Matching | 0.00% | 8 |
 | `cWScriptMan::getTheWScriptMan` | Matching | 0.00% | 8 |
@@ -19824,6 +19857,9 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cWScriptMan::getCurrentTask` | Matching | 0.00% | 8 |
 | `cWScriptMan::setCurrentTask(cWScriptTask *)` | Matching | 0.00% | 8 |
 | `cWScriptMan::getCurrentProcess` | Matching | 0.00% | 8 |
+| `cWScriptMan::isMenuQueueReady` | Matching | 0.00% | 24 |
+| `cWScriptMan::popMenuQueueEntry` | Matching | 0.00% | 32 |
+| `cWScriptMan::getMenuQueueEntry` | Matching | 0.00% | 32 |
 | `cWScriptMan::setBeing(int)` | Matching | 0.00% | 8 |
 
 ### `inline/wscriptmission_30D480`

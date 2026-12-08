@@ -11,8 +11,8 @@ INCLUDE_ASM("inline/uilistbox_3A5DF8", setFontIndex__10cUIListBoxUc);
 
 INCLUDE_ASM("inline/uilistbox_3A5DF8", hasShadow__C10cUIListBox);
 
-INCLUDE_ASM("inline/uilistbox_3A5DF8", func_003A5E28);
+INCLUDE_ASM("inline/uilistbox_3A5DF8", isUnicode__C10cUIListBox);
 
-INCLUDE_ASM("inline/uilistbox_3A5DF8", func_003A5E38);
+INCLUDE_ASM("inline/uilistbox_3A5DF8", hasCallback__C10cUIListBox);
 
 INCLUDE_ASM("inline/uilistbox_3A5DF8", getUseStaticColour__C10cUIListBox);

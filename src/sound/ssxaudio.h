@@ -277,6 +277,14 @@ public:
     bool GetUseDJSpeech() { return mUseDJSpeech; }
     int GetPreset() { return mPreset; }
     eUpdateState GetAudioUpdateState() { return mUpdateState; }
+    // July 17 names (.gnu.linkonce.t sections).
+    int GetFirstTimeOnPeak() { return Unknown5790; }
+    int GetRadioModeID() { return Unknown608C; }
+    unsigned long GetRadioPlayList() { return Unknown6098; }
+    int GetNumPlayLists() { return Unknown6234; }
+    char* GetPlayListName(int index) { return Unknown60A4[index]; }
+    int GetPlayListIndex() { return Unknown6238; }
+    int PathfinderCanChangeVolume() { return Unknown6280; }
     void LandedMonsterCombo(class cRider* rider); // PSP name (same call in the PSP's cRiderMetrix::earnName)
     void func_002A3DE0(class cRider* rider, int unknown); // see docs/unnamed_symbols.md
     void func_002A3CE8(class cRider* rider, int unknown); // plays checkpoint speech; see docs/unnamed_symbols.md

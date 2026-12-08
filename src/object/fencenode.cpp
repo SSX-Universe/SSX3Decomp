@@ -8,6 +8,10 @@
 #include "world/worldcache.h"
 #include "render/ps2gridmesh.h"
 
+// .data
+// Half a sine wave sampled across the eight grid columns (sin 0 to sin 180 degrees, skipping the peak).
+float D_0044AFD0[8] = {0.0f, 0.38266998529434204f, 0.707099974155426f, 0.9238700270652771f, 0.9238700270652771f, 0.707099974155426f, 0.38266998529434204f, 0.0f};
+
 #ifndef SKIP_ASM
 // This unit's .sdata string literals, for its functions linked from asm.
 char D_004A4018[] = "Fence";
@@ -162,7 +166,6 @@ void cFenceNode::update()
 
 INCLUDE_ASM("object/fencenode", updateGrid__10cFenceNode);
 #ifdef SKIP_ASM
-extern float D_0044AFD0[8];
 
 // Bends the grid into a half sine wave across its eight columns, scaled by the force and the fence's flexibility.
 // A type 1 fence moves both rows; any other moves only the first (the second stays fixed).

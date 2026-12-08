@@ -10,23 +10,23 @@ INCLUDE_ASM("inline/ssxaudio_2BAD30", func_002BAD30);
 
 INCLUDE_ASM("inline/ssxaudio_2BAD30", func_002BAD48);
 
-INCLUDE_ASM("inline/ssxaudio_2BAD30", func_002BAD50);
+INCLUDE_ASM("inline/ssxaudio_2BAD30", GetFirstTimeOnPeak__9cSSXAudio);
 
 INCLUDE_ASM("inline/ssxaudio_2BAD30", SetRailSurface__9cSSXAudioi);
 
 INCLUDE_ASM("inline/ssxaudio_2BAD30", GetSFXPaused__C9cSSXAudio);
 
-INCLUDE_ASM("inline/ssxaudio_2BAD30", func_002BAD68);
+INCLUDE_ASM("inline/ssxaudio_2BAD30", GetRadioModeID__9cSSXAudio);
 
-INCLUDE_ASM("inline/ssxaudio_2BAD30", func_002BAD70);
+INCLUDE_ASM("inline/ssxaudio_2BAD30", GetRadioPlayList__9cSSXAudio);
 
-INCLUDE_ASM("inline/ssxaudio_2BAD30", func_002BAD78);
+INCLUDE_ASM("inline/ssxaudio_2BAD30", GetNumPlayLists__9cSSXAudio);
 
-INCLUDE_ASM("inline/ssxaudio_2BAD30", func_002BAD80);
+INCLUDE_ASM("inline/ssxaudio_2BAD30", GetPlayListName__9cSSXAudioi);
 
-INCLUDE_ASM("inline/ssxaudio_2BAD30", func_002BAD98);
+INCLUDE_ASM("inline/ssxaudio_2BAD30", GetPlayListIndex__9cSSXAudio);
 
-INCLUDE_ASM("inline/ssxaudio_2BAD30", func_002BADA0);
+INCLUDE_ASM("inline/ssxaudio_2BAD30", PathfinderCanChangeVolume__9cSSXAudio);
 
 INCLUDE_ASM("inline/ssxaudio_2BAD30", GetAudioMode__9cSSXAudio);
 

@@ -15,15 +15,15 @@ INCLUDE_ASM("inline/uiicon_3A4E80", func_003A4EB0);
 
 INCLUDE_ASM("inline/uiicon_3A4E80", isTiled__C7cUIIcon);
 
-INCLUDE_ASM("inline/uiicon_3A4E80", setTiled__7cUIIconi);
+INCLUDE_ASM("inline/uiicon_3A4E80", setTiled__7cUIIconb);
 
-INCLUDE_ASM("inline/uiicon_3A4E80", isFlipped__C7cUIIcon);
+INCLUDE_ASM("inline/uiicon_3A4E80", isIconFlip__C7cUIIcon);
 
-INCLUDE_ASM("inline/uiicon_3A4E80", setFlipped__7cUIIconi);
+INCLUDE_ASM("inline/uiicon_3A4E80", setIconFlip__7cUIIconb);
 
-INCLUDE_ASM("inline/uiicon_3A4E80", isRotated__C7cUIIcon);
+INCLUDE_ASM("inline/uiicon_3A4E80", isIconRotate__C7cUIIcon);
 
-INCLUDE_ASM("inline/uiicon_3A4E80", setRotated__7cUIIconi);
+INCLUDE_ASM("inline/uiicon_3A4E80", setIconRotate__7cUIIconb);
 
 INCLUDE_ASM("inline/uiicon_3A4E80", getElement__C7cUIIcon);
 

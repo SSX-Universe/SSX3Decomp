@@ -11,29 +11,29 @@ INCLUDE_ASM("inline/wscriptman_30D258", __11tResourceID);
 
 INCLUDE_ASM("inline/wscriptman_30D258", setTrickDef__11cWScriptManPC13tTrickNameDef);
 
-INCLUDE_ASM("inline/wscriptman_30D258", func_0030D268);
+INCLUDE_ASM("inline/wscriptman_30D258", isPointsEnabled__11cWScriptMan);
 
-INCLUDE_ASM("inline/wscriptman_30D258", func_0030D270);
+INCLUDE_ASM("inline/wscriptman_30D258", getNumPointsCurr__11cWScriptMan);
 
-INCLUDE_ASM("inline/wscriptman_30D258", func_0030D278);
+INCLUDE_ASM("inline/wscriptman_30D258", getNumPointsGoal__11cWScriptMan);
 
-INCLUDE_ASM("inline/wscriptman_30D258", func_0030D280);
+INCLUDE_ASM("inline/wscriptman_30D258", isCountEnabled__11cWScriptMan);
 
-INCLUDE_ASM("inline/wscriptman_30D258", func_0030D288);
+INCLUDE_ASM("inline/wscriptman_30D258", getCountCurr__11cWScriptMan);
 
-INCLUDE_ASM("inline/wscriptman_30D258", func_0030D290);
+INCLUDE_ASM("inline/wscriptman_30D258", getCountMax__11cWScriptMan);
 
-INCLUDE_ASM("inline/wscriptman_30D258", func_0030D298);
+INCLUDE_ASM("inline/wscriptman_30D258", isClockEnabled__11cWScriptMan);
 
-INCLUDE_ASM("inline/wscriptman_30D258", func_0030D2A0);
+INCLUDE_ASM("inline/wscriptman_30D258", getClockTicksCurr__11cWScriptMan);
 
-INCLUDE_ASM("inline/wscriptman_30D258", func_0030D2A8);
+INCLUDE_ASM("inline/wscriptman_30D258", getClockTicksDir__11cWScriptMan);
 
-INCLUDE_ASM("inline/wscriptman_30D258", func_0030D2B0);
+INCLUDE_ASM("inline/wscriptman_30D258", isHeightEnabled__11cWScriptMan);
 
-INCLUDE_ASM("inline/wscriptman_30D258", func_0030D2B8);
+INCLUDE_ASM("inline/wscriptman_30D258", isTrickEnabled__11cWScriptMan);
 
-INCLUDE_ASM("inline/wscriptman_30D258", func_0030D2C0);
+INCLUDE_ASM("inline/wscriptman_30D258", getTrickCurr__11cWScriptMan);
 
 INCLUDE_ASM("inline/wscriptman_30D258", setLocalMissionId__11cWScriptManUi);
 
@@ -59,10 +59,10 @@ INCLUDE_ASM("inline/wscriptman_30D258", setCurrentTask__11cWScriptManP12cWScript
 
 INCLUDE_ASM("inline/wscriptman_30D258", getCurrentProcess__11cWScriptMan);
 
-INCLUDE_ASM("inline/wscriptman_30D258", func_0030D330);
+INCLUDE_ASM("inline/wscriptman_30D258", isMenuQueueReady__11cWScriptMan);
 
-INCLUDE_ASM("inline/wscriptman_30D258", func_0030D348);
+INCLUDE_ASM("inline/wscriptman_30D258", popMenuQueueEntry__11cWScriptMan);
 
-INCLUDE_ASM("inline/wscriptman_30D258", func_0030D368);
+INCLUDE_ASM("inline/wscriptman_30D258", getMenuQueueEntry__11cWScriptMan);
 
 INCLUDE_ASM("inline/wscriptman_30D258", setBeing__11cWScriptMani);

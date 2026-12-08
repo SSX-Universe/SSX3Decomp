@@ -216,6 +216,19 @@ public:
     void setLocalMissionId(unsigned int id) { LocalMissionId = id; }
     // Inlines named from the PS2 demo's linkonce sections.
     void setTrickDef(const tTrickNameDef* trickDef) { TrickDef = trickDef; }
+    // July 17 names, except getNumPointsGoal and getClockTicksDir (descriptive: fields July 17 doesn't have).
+    bool isPointsEnabled() { return MissionPointsEnable; }
+    int getNumPointsCurr() { return MissionPoints; }
+    int getNumPointsGoal() { return MissionPointsGoal; }
+    bool isCountEnabled() { return MissionCountEnable; }
+    int getCountCurr() { return MissionCount; }
+    int getCountMax() { return MissionCountMax; }
+    bool isClockEnabled() { return MissionTicksEnable; }
+    int getClockTicksCurr() { return MissionTicks; }
+    int getClockTicksDir() { return MissionTicksDir; }
+    bool isHeightEnabled() { return MissionHeightEnable; }
+    bool isTrickEnabled() { return MissionTrickEnable; }
+    tTrickNameDef* getTrickCurr() { return &MissionTrick; }
     unsigned int getLocalMissionId() const { return LocalMissionId; }
     static cWScriptMan* getTheWScriptMan() { return TheWScriptMan; }
     tInstanceRecord* getInst() { return Inst; }
@@ -227,6 +240,9 @@ public:
     cWScriptTask* getCurrentTask() { return CurrentTask; }
     void setCurrentTask(cWScriptTask* task) { CurrentTask = task; }
     cWScriptProcess* getCurrentProcess() { return CurrentProcess; }
+    bool isMenuQueueReady() { return MissionMenuQueue.Current != MissionMenuQueue.Next; }
+    tMissionMenuQueueEntry* popMenuQueueEntry() { return MissionMenuQueue.getNextEntry(); }
+    tMissionMenuQueueEntry* getMenuQueueEntry() { return MissionMenuQueue.getEntry(); }
     void setBeing(int being) { Being = being; }
     void quitLocalMission();
     void failActiveLocalMission();

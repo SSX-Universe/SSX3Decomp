@@ -51,13 +51,13 @@ public:
         mTextureID = textureID;
         mpTextureElem = 0;
     }
-    // Descriptive names (no PSP or prototype counterpart): the other accessors of this header.
+    // PSP and July 17 names.
     bool isTiled() const { return mAttrIcon.mIconTiled; }
-    void setTiled(int tiled) { mAttrIcon.mIconTiled = tiled != 0; }
-    bool isFlipped() const { return mAttrIcon.mIconFlip; }
-    void setFlipped(int flip) { mAttrIcon.mIconFlip = flip != 0; }
-    bool isRotated() const { return mAttrIcon.mIconRotate != 0; }
-    void setRotated(int rotate) { mAttrIcon.mIconRotate = rotate != 0; }
+    void setTiled(bool tiled) { mAttrIcon.mIconTiled = tiled; }
+    bool isIconFlip() const { return mAttrIcon.mIconFlip; }
+    void setIconFlip(bool flip) { mAttrIcon.mIconFlip = flip; }
+    bool isIconRotate() const { return mAttrIcon.mIconRotate != 0; }
+    void setIconRotate(bool rotate) { mAttrIcon.mIconRotate = rotate; }
     const cTextureElement* getElement() const { return mpTextureElem; }
     int getTexture() const { return mTextureID; }
 

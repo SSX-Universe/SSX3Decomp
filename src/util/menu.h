@@ -125,7 +125,10 @@ public:
     bool getRightShift();
     cFont& getFont();  // inline, defined at the end of this file
 
+    void setID(int id) { ID = id; }
     int getID() { return ID; }
+    void setArg(void* arg) { Arg = arg; }
+    void* getArg() { return Arg; }
     cMenu& getMenu() { return *Menu; }
 
     /* 0x00 */ cMenu* Menu;
@@ -457,6 +460,7 @@ public:
     void setFocus(int item);
     int getFocus();
     cMenuItem* getItem(int index) { return Items[index]; }
+    int getNumItems() { return NumItems; }
     cMenuItem* getFocusItem();
     void checkFocus();
     void renderUpArrow(const tRect& rect);
@@ -466,6 +470,7 @@ public:
     void prevFocus();
 
     cMenuSys* getMenuSys() { return MenuSys; }
+    cFont& getFont();  // inline, defined at the end of this file
 
     /* 0x000 */ int NumItems;
     /* 0x004 */ int FocusItem;
@@ -621,6 +626,7 @@ public:
     tRect preRender();
     void render(const tRect& rect);
     void gainFocus(tMIGainFocus from);
+    void setCaption(const char* caption) { Caption = caption; }  // descriptive name, as the other items
 
     /* 0x14 */ const char* Caption;
     /* 0x18 */ int NumPoints;
@@ -637,6 +643,11 @@ public:
 inline cFont& cMenuItem::getFont()
 {
     return *Menu->MenuSys->Font;
+}
+
+inline cFont& cMenu::getFont()
+{
+    return *MenuSys->Font;
 }
 
 #endif /* UTIL_MENU_H */
