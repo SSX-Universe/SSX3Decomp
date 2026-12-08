@@ -2880,6 +2880,8 @@ segments:
       - [0x3689a0, .rodata, fe/festatenethelppopup]
       - [0x368a20, .rodata, path/patheditmenu]
       - [0x368a70, rodata]
+      - [0x368de8, .rodata, inline/debugfe_1DB528]
+      - [0x368e18, rodata]
       - [0x36ee60, .rodata, fe/messagecenter]
       - [0x36f340, rodata]
       - [0x36f360, .rodata, fe/ovstateeventresults]
