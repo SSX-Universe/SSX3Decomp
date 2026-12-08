@@ -11,12 +11,12 @@ Snapshot as of 2026-12-09.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 12,287 | 81.34% |
+| Matching | 12,302 | 81.44% |
 | Partial | 368 | 2.44% |
-| Not started | 2,451 | 16.23% |
+| Not started | 2,436 | 16.13% |
 | **Total** | **15,106** | |
 
-Code matched: 2,117,128 of 3,333,504 bytes (63.51%).
+Code matched: 2,119,376 of 3,333,504 bytes (63.58%).
 
 ## Per-file summary
 
@@ -40,8 +40,8 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ai/rider` | 97 | 7 | 2 | 106 |
 | `sound/ssxSpeech` | 101 | 1 | 0 | 102 |
 | `be/beintreward` | 101 | 0 | 0 | 101 |
+| `_Unknown/cRider` | 98 | 0 | 1 | 99 |
 | `render/ps2graphicsman` | 78 | 18 | 37 | 133 |
-| `_Unknown/cRider` | 95 | 0 | 4 | 99 |
 | `util/bxps2memcard` | 91 | 0 | 2 | 93 |
 | `fe/festatenetaccount` | 85 | 3 | 1 | 89 |
 | `fe/festatenetmainmenu` | 83 | 5 | 0 | 88 |
@@ -363,6 +363,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `sound/audiointerface` | 9 | 0 | 0 | 9 |
 | `world/ps2chunkresolve` | 8 | 1 | 0 | 9 |
 | `_Unknown/cOVState_AUTOSAVE` | 8 | 0 | 0 | 8 |
+| `_Unknown/cUnknownOVState473248` | 8 | 0 | 0 | 8 |
 | `ai/dangerman` | 8 | 0 | 0 | 8 |
 | `ai/focusbox` | 8 | 0 | 1 | 9 |
 | `ai/motion/handplantmotion` | 7 | 1 | 0 | 8 |
@@ -628,6 +629,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `inline/boardwakefx_2F7A70` | 2 | 0 | 0 | 2 |
 | `inline/boostnode_360AF0` | 2 | 0 | 0 | 2 |
 | `inline/cOVState_MAP_2213D8` | 2 | 0 | 0 | 2 |
+| `inline/cOVTemplate_PauseMenu_2214F8` | 2 | 0 | 1 | 3 |
 | `inline/conveyornode_361500` | 2 | 0 | 0 | 2 |
 | `inline/cutscenetransitionman_2F81B8` | 2 | 0 | 0 | 2 |
 | `inline/debouncenode_3614D0` | 2 | 0 | 0 | 2 |
@@ -650,6 +652,8 @@ Only files with at least one Matching or Partial function are listed here; files
 | `inline/input_244400` | 2 | 0 | 0 | 2 |
 | `inline/lensfx_2F7BD0` | 2 | 0 | 0 | 2 |
 | `inline/ovstaterewardslist_2221C8` | 2 | 0 | 0 | 2 |
+| `inline/ovstates_221138` | 2 | 0 | 0 | 2 |
+| `inline/ovstates_221408` | 2 | 0 | 1 | 3 |
 | `inline/player_1446D0` | 2 | 0 | 0 | 2 |
 | `inline/ps2gridmesh_396108` | 2 | 0 | 0 | 2 |
 | `inline/ps2main_320AD8` | 2 | 0 | 0 | 2 |
@@ -1312,7 +1316,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `inline/bxlist_1DB718` | 1 | 0 | 0 | 1 |
 | `inline/bxvector_1DB918` | 1 | 0 | 0 | 1 |
 | `inline/bxvector_2672C8` | 1 | 0 | 0 | 1 |
-| `inline/cOVTemplate_PauseMenu_2215C8` | 1 | 0 | 0 | 1 |
 | `inline/counternode_361530` | 1 | 0 | 0 | 1 |
 | `inline/crowdsys_2BAD18` | 1 | 0 | 0 | 1 |
 | `inline/debugfe_1DB528` | 1 | 0 | 1 | 2 |
@@ -1397,7 +1400,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `inline/ovstatepause_221BF0` | 1 | 0 | 0 | 1 |
 | `inline/ovstatepause_221D58` | 1 | 0 | 0 | 1 |
 | `inline/ovstatereplay_222030` | 1 | 0 | 0 | 1 |
-| `inline/ovstates_221138` | 1 | 0 | 0 | 1 |
 | `inline/ovstatetrophy_2223C0` | 1 | 0 | 0 | 1 |
 | `inline/particlenode_361D50` | 1 | 0 | 0 | 1 |
 | `inline/playbackman_1448A8` | 1 | 0 | 0 | 1 |
@@ -2632,7 +2634,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/cRider`
 
-95 matching, 0 partial, 4 not started (99 total)
+98 matching, 0 partial, 1 not started (99 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -2657,6 +2659,8 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cRider::getFront(void) const` | Matching | 0.00% | 16 |
 | `cRider::getSide(void) const` | Matching | 0.00% | 16 |
 | `cRider::getUp(void) const` | Matching | 0.00% | 16 |
+| `cRider::getPosition` | Matching | 0.00% | 8 |
+| `cRider::getPositionPointer(void) const` | Matching | 0.00% | 8 |
 | `cRider::getRotation(void) const` | Matching | 0.00% | 16 |
 | `cRider::setVelocity(t4Vector const &)` | Matching | 0.00% | 16 |
 | `cRider::getRoot(void) const` | Matching | 0.00% | 48 |
@@ -2664,6 +2668,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cRider::getAnimModel` | Matching | 0.00% | 8 |
 | `cRider::getRiderAnim` | Matching | 0.00% | 8 |
 | `cRider::getRiderHandler` | Matching | 0.00% | 8 |
+| `cRider::getPatchRID` | Matching | 0.00% | 8 |
 | `cRider::getSectionID` | Matching | 0.00% | 8 |
 | `cRider::isOnRaceCourse` | Matching | 0.00% | 16 |
 | `cRider::isOnHalfPipeCourse` | Matching | 0.00% | 16 |
@@ -3033,6 +3038,21 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cUnknownFEStateNet46B6F8::func_001DE870` | Matching | 100.00% | 8 |
 | `cUnknownFEStateNet46B6F8::updateSkip` | Matching | 100.00% | 8 |
 | `cUnknownFEStateNet46B6F8::~cUnknownFEStateNet46B6F8(void)` | Matching | 0.00% | 40 |
+
+### `_Unknown/cUnknownOVState473248`
+
+8 matching, 0 partial, 0 not started (8 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cUnknownOVState473248::onPopupEvent(cUIState *, unsigned int)` | Matching | 100.00% | 32 |
+| `cUnknownOVState473248::func_00210F40(int, char const *, char const *, bool, int, int)` | Matching | 100.00% | 96 |
+| `cUnknownOVState473248::func_00210FA0(int, bool, int, int)` | Matching | 99.83% | 232 |
+| `cUnknownOVState473248::onGainTransition(bool)` | Matching | 99.66% | 128 |
+| `cUnknownOVState473248::onCreateScreen` | Matching | 99.47% | 536 |
+| `cUnknownOVState473248::onWidgetEvent(cUIThing *, unsigned int)` | Matching | 98.67% | 336 |
+| `cUnknownOVState473248::func_00210BD8(char const *, bool)` | Matching | 98.40% | 328 |
+| `cUnknownOVState473248::onUpdate` | Matching | 97.68% | 176 |
 
 ### `_Unknown/cVisualEffectsMan_construct`
 
@@ -4323,38 +4343,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 0 matching, 0 partial, 1 not started (1 total)
 
-### `_Unknown/func_00210940`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_00210B58`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_00210BD8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_00210D20`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_00210DD0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_00210DF0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_00210F40`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_00210FA0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
 ### `_Unknown/func_00212680`
 
 0 matching, 0 partial, 1 not started (1 total)
@@ -4447,10 +4435,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 0 matching, 0 partial, 1 not started (1 total)
 
-### `_Unknown/func_00221160`
-
-0 matching, 0 partial, 1 not started (1 total)
-
 ### `_Unknown/func_002211C8`
 
 0 matching, 0 partial, 1 not started (1 total)
@@ -4480,26 +4464,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 0 matching, 0 partial, 1 not started (1 total)
 
 ### `_Unknown/func_00221350`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_00221408`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_00221468`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_002214D0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_002214F8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_00221558`
 
 0 matching, 0 partial, 1 not started (1 total)
 
@@ -17690,12 +17654,13 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cOVState_MAP::~cOVState_MAP(void)` | Matching | 100.00% | 40 |
 | `cOVState_MAP::onMenuGainFocus(cUIGroup *)` | Matching | 100.00% | 8 |
 
-### `inline/cOVTemplate_PauseMenu_2215C8`
+### `inline/cOVTemplate_PauseMenu_2214F8`
 
-1 matching, 0 partial, 0 not started (1 total)
+2 matching, 0 partial, 1 not started (3 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `cOVTemplate_PauseMenu::cOVTemplate_PauseMenu(cUIEngine *, tOVStateEnum)` | Matching | 0.00% | 112 |
 | `cOVTemplate_PauseMenu::~cOVTemplate_PauseMenu(void)` | Matching | 0.00% | 40 |
 
 ### `inline/cVisualEffect_2F7BF0`
@@ -19375,11 +19340,21 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `inline/ovstates_221138`
 
-1 matching, 0 partial, 0 not started (1 total)
+2 matching, 0 partial, 0 not started (2 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cOVState_TOPTIMES::~cOVState_TOPTIMES(void)` | Matching | 100.00% | 40 |
+| `cOVState_TOPTIMES::cOVState_TOPTIMES(cUIEngine *, tOVStateEnum)` | Matching | 0.00% | 104 |
+
+### `inline/ovstates_221408`
+
+2 matching, 0 partial, 1 not started (3 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cUnknownOVState473248::~cUnknownOVState473248(void)` | Matching | 100.00% | 40 |
+| `cUnknownOVState473248::cUnknownOVState473248(cUIEngine *, tOVStateEnum)` | Matching | 0.00% | 104 |
 
 ### `inline/ovstatetrophy_2223C0`
 

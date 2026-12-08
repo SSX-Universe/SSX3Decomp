@@ -576,14 +576,7 @@ segments:
       - [0x111618, cpp, _Unknown/func_00210618]  # needs to be sorted
       - [0x111820, cpp, _Unknown/func_00210820]  # needs to be sorted
       - [0x1118f8, cpp, _Unknown/func_002108F8]  # needs to be sorted
-      - [0x111940, cpp, _Unknown/func_00210940]  # needs to be sorted
-      - [0x111b58, cpp, _Unknown/func_00210B58]  # needs to be sorted
-      - [0x111bd8, cpp, _Unknown/func_00210BD8]  # needs to be sorted
-      - [0x111d20, cpp, _Unknown/func_00210D20]  # needs to be sorted
-      - [0x111dd0, cpp, _Unknown/func_00210DD0]  # needs to be sorted
-      - [0x111df0, cpp, _Unknown/func_00210DF0]  # needs to be sorted
-      - [0x111f40, cpp, _Unknown/func_00210F40]  # needs to be sorted
-      - [0x111fa0, cpp, _Unknown/func_00210FA0]  # needs to be sorted
+      - [0x111940, cpp, _Unknown/cUnknownOVState473248]
       - [0x112088, cpp, fe/ovstateprofile]
       - [0x113138, cpp, _Unknown/cOVState_AUTOSAVE]
       - [0x113680, cpp, _Unknown/func_00212680]  # needs to be sorted
@@ -619,7 +612,6 @@ segments:
       - [0x1220a0, cpp, _Unknown/func_002210A0]  # needs to be sorted
       - [0x122110, cpp, inline/ovstatemission_221110]  # needs to be sorted
       - [0x122138, cpp, inline/ovstates_221138]  # needs to be sorted
-      - [0x122160, cpp, _Unknown/func_00221160]  # needs to be sorted
       - [0x1221c8, cpp, _Unknown/func_002211C8]  # needs to be sorted
       - [0x122228, cpp, _Unknown/func_00221228]  # needs to be sorted
       - [0x122298, cpp, _Unknown/func_00221298]  # needs to be sorted
@@ -627,12 +619,8 @@ segments:
       - [0x1222c8, cpp, _Unknown/func_002212C8]  # needs to be sorted
       - [0x122350, cpp, _Unknown/func_00221350]  # needs to be sorted
       - [0x1223d8, cpp, inline/cOVState_MAP_2213D8]  # needs to be sorted
-      - [0x122408, cpp, _Unknown/func_00221408]  # needs to be sorted
-      - [0x122468, cpp, _Unknown/func_00221468]  # needs to be sorted
-      - [0x1224d0, cpp, _Unknown/func_002214D0]  # needs to be sorted
-      - [0x1224f8, cpp, _Unknown/func_002214F8]  # needs to be sorted
-      - [0x122558, cpp, _Unknown/func_00221558]  # needs to be sorted
-      - [0x1225c8, cpp, inline/cOVTemplate_PauseMenu_2215C8]  # needs to be sorted
+      - [0x122408, cpp, inline/ovstates_221408]  # needs to be sorted
+      - [0x1224f8, cpp, inline/cOVTemplate_PauseMenu_2214F8]  # needs to be sorted
       - [0x1225f0, cpp, _Unknown/func_002215F0]  # needs to be sorted
       - [0x122658, cpp, _Unknown/func_00221658]  # needs to be sorted
       - [0x1226c8, cpp, inline/ovstatepause_2216C8]  # needs to be sorted

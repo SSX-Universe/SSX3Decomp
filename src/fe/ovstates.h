@@ -30,6 +30,8 @@ enum tOVStateEnum {
     kOVSTATE_NULL = 0,
 };
 
+class cKeyboardPopup;
+
 // A time in seconds as text (unnamed).
 char* func_0020A1A8(int time);
 
@@ -185,8 +187,21 @@ class cUnknownOVState473248 : public cOVState {
 public:
     cUnknownOVState473248(cUIEngine* engine, tOVStateEnum id) : cOVState(engine, id) {}
     virtual ~cUnknownOVState473248();
+    void onCreateScreen();
+    bool onGainTransition(bool firstTime);
+    void onUpdate();
+    void onPopupEvent(cUIState* state, unsigned int event);
+    void onWidgetEvent(cUIThing* widget, unsigned int event);
+    // Adds a chat line with this player's name (local) or the other player's (unnamed).
+    void func_00210BD8(const char* text, bool local);
+    // Opens the keyboard with a title and starting text (unnamed).
+    void func_00210F40(int unknown, const char* title, const char* input, bool password, int miscData, int maxChars);
+    // Pushes the on-screen keyboard (unnamed).
+    void func_00210FA0(int unknown, bool password, int miscData, int maxChars);
 
-    /* 0x9C */ char Unknown9C[0x48];
+    /* 0x9C */ char mszChatText[0x40]; // a chat line from the other console
+    /* 0xDC */ int Unknown0DC; // func_00210FA0's first argument
+    /* 0xE0 */ cKeyboardPopup* mpKeyboard;
 };
 
 // An overlay with no state of its own (name from the July 17 prototype; retail vtable 0x00474D30). Only what
