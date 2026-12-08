@@ -1399,7 +1399,6 @@ segments:
       - [0x1ba100, cpp, _Unknown/bxLogPrint]  # needs to be sorted
       - [0x1ba138, cpp, _Unknown/func_002B9138]  # needs to be sorted
       - [0x1ba140, cpp, inline/sndplayopts_2B9140]
-      - [0x1ba150, cpp, inline/sndplayopts_2B9150]
       - [0x1bad58, cpp, _Unknown/func_002B9D58]  # needs to be sorted
       - [0x1bad70, cpp, _Unknown/func_002B9D70]  # needs to be sorted
       - [0x1bad88, cpp, _Unknown/func_002B9D88]  # needs to be sorted
@@ -1675,7 +1674,6 @@ segments:
       - [0x20e248, cpp, _Unknown/func_0030D248]  # needs to be sorted
       - [0x20e250, cpp, _Unknown/func_0030D250]  # needs to be sorted
       - [0x20e258, cpp, inline/wscriptman_30D258]
-      - [0x20e260, cpp, inline/wscriptman_30D260]
       - [0x20e390, cpp, inline/wscriptprocess_30D390]
       - [0x20e3e0, cpp, _Unknown/func_0030D3E0]  # needs to be sorted
       - [0x20e400, cpp, _Unknown/func_0030D400]  # needs to be sorted
@@ -1685,7 +1683,6 @@ segments:
       - [0x20e468, cpp, inline/wscripttask_30D468]  # needs to be sorted
       - [0x20e478, cpp, _Unknown/func_0030D478]  # needs to be sorted
       - [0x20e480, cpp, inline/wscriptmission_30D480]  # needs to be sorted
-      - [0x20e488, cpp, inline/wscriptmission_30D488]  # needs to be sorted
       - [0x20e498, cpp, _Unknown/func_0030D498]  # needs to be sorted
       - [0x20e4b8, cpp, animation/animmodel]
       - [0x211f18, cpp, animation/animdatabase]
@@ -1904,15 +1901,6 @@ segments:
       - [0x261c08, cpp, object/physicsmodifier]
       - [0x261c78, cpp, _Unknown/func_00360C78]  # needs to be sorted
       - [0x261c98, cpp, inline/effectmodifier_360C98]  # needs to be sorted
-      - [0x261ce8, cpp, _Unknown/func_00360CE8]  # needs to be sorted
-      - [0x261cf0, cpp, _Unknown/func_00360CF0]  # needs to be sorted
-      - [0x261cf8, cpp, _Unknown/func_00360CF8]  # needs to be sorted
-      - [0x261d00, cpp, _Unknown/cEffectModifier]
-      - [0x261d18, cpp, _Unknown/func_00360D18]  # needs to be sorted
-      - [0x261d20, cpp, _Unknown/func_00360D20]  # needs to be sorted
-      - [0x261d28, cpp, _Unknown/func_00360D28]  # needs to be sorted
-      - [0x261d30, cpp, _Unknown/func_00360D30]  # needs to be sorted
-      - [0x261d38, cpp, _Unknown/func_00360D38]  # needs to be sorted
       - [0x261d40, cpp, inline/railmodifier_360D40]  # needs to be sorted
       - [0x261d90, cpp, _Unknown/func_00360D90]  # needs to be sorted
       - [0x261d98, cpp, inline/frame_360D98]  # needs to be sorted
@@ -1940,10 +1928,7 @@ segments:
       - [0x262248, cpp, _Unknown/cMeshAnimFrame]
       - [0x262300, cpp, _Unknown/cCamAnimFrame]
       - [0x262400, cpp, _Unknown/cAnimTeeterNode]
-      - [0x262488, cpp, _Unknown/func_00361488]  # needs to be sorted
-      - [0x2624b8, cpp, _Unknown/func_003614B8]  # needs to be sorted
-      - [0x2624c0, cpp, _Unknown/func_003614C0]  # needs to be sorted
-      - [0x2624c8, cpp, _Unknown/func_003614C8]  # needs to be sorted
+      - [0x262488, cpp, inline/physicsmodifier_361488]  # needs to be sorted
       - [0x2624d0, cpp, _Unknown/cDebounceNode_dtor]  # needs to be sorted
       - [0x2624f8, cpp, _Unknown/func_003614F8]  # needs to be sorted
       - [0x262500, cpp, _Unknown/func_00361500]  # needs to be sorted
@@ -2290,7 +2275,6 @@ segments:
       - [0x2a7540, cpp, _Unknown/cUIVector_getType]  # needs to be sorted
       - [0x2a7548, cpp, inline/uithing_3A6548]  # needs to be sorted
       - [0x2a75a0, cpp, inline/uilistbox_3A65A0]  # needs to be sorted
-      - [0x2a75b8, cpp, inline/uilistbox_3A65B8]  # needs to be sorted
       - [0x2a75d8, cpp, _Unknown/func_003A65D8]  # needs to be sorted
       - [0x2a75e8, cpp, _Unknown/func_003A65E8]  # needs to be sorted
       - [0x2a7600, cpp, _Unknown/func_003A6600]  # needs to be sorted
