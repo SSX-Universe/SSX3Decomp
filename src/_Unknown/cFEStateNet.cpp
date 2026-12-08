@@ -25,7 +25,13 @@ bool cFEStateNet::func_001DE870()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/cFEStateNet", func_001DE878);
+INCLUDE_ASM("_Unknown/cFEStateNet", func_001DE878__11cFEStateNet);
+#ifdef SKIP_ASM
+int cFEStateNet::func_001DE878()
+{
+    return D_004A1A70;
+}
+#endif
 
 INCLUDE_ASM("_Unknown/cFEStateNet", fePathIsOnline__11cFEStateNet);
 #ifdef SKIP_ASM
@@ -35,9 +41,21 @@ bool cFEStateNet::fePathIsOnline()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/cFEStateNet", func_001DE890);
+INCLUDE_ASM("_Unknown/cFEStateNet", func_001DE890__11cFEStateNet);
+#ifdef SKIP_ASM
+void cFEStateNet::func_001DE890()
+{
+    Unknown6B0 = 1;
+}
+#endif
 
-INCLUDE_ASM("_Unknown/cFEStateNet", func_001DE8A0);
+INCLUDE_ASM("_Unknown/cFEStateNet", func_001DE8A0__11cFEStateNeti);
+#ifdef SKIP_ASM
+void cFEStateNet::func_001DE8A0(int value)
+{
+    Unknown6C4 = value;
+}
+#endif
 
 INCLUDE_ASM("_Unknown/cFEStateNet", func_001DE8A8__11cFEStateNet);
 #ifdef SKIP_ASM

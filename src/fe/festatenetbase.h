@@ -31,6 +31,10 @@ protected:
 public:
     // True on the online path (D_004A1A70 == 1).
     bool fePathIsOnline();
+    // Unnamed, with no callers (see docs/unnamed_symbols.md).
+    static int func_001DE878(); // the front end's path (D_004A1A70)
+    void func_001DE890();       // sets Unknown6B0
+    void func_001DE8A0(int value); // sets Unknown6C4
     cFEStateNet(cUIEngine* engine, cUIState* parentState);
     virtual ~cFEStateNet();
     virtual void onCreateScreen();

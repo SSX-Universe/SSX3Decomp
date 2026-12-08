@@ -1,3 +1,61 @@
 #include "common.h"
+#include "be/belibrary.h"
+#include "be/be.h"
+#include "be/beintplayer.h"
+#include "be/beintreward.h"
+#include "bx/bxutil.h"
+#include "fe/messagecenter.h"
+#include "main/ssxapp.h"
+#include "main/game.h"
+#include "replay/replay.h"
 
 INCLUDE_ASM("_Unknown/func_001E1DD0", func_001E1DD0__Fiii);
+#ifdef SKIP_ASM
+// For game events 6-11, sets the event's flag (or the one after it when unknown is set) unless the event's
+// category flag is already set.
+void func_001E1DD0(int peak, int gameEvent, int unknown)
+{
+    if (SSXApp->getGame()->getReplay()->isPlayback()) {
+        return;
+    }
+    int flag = 0;
+    switch (gameEvent) {
+    case 6:
+        if (!func_001E3A30(0x22)) {
+            flag = 0x28;
+        }
+        break;
+    case 7:
+        if (!func_001E3A30(0x24)) {
+            flag = 0x2C;
+        }
+        break;
+    case 8:
+        if (!func_001E3A30(0x26)) {
+            flag = 0x30;
+        }
+        break;
+    case 9:
+        if (!func_001E3A30(0x23)) {
+            flag = 0x2A;
+        }
+        break;
+    case 10:
+        if (!func_001E3A30(0x25)) {
+            flag = 0x2E;
+        }
+        break;
+    case 11:
+        if (!func_001E3A30(0x27)) {
+            flag = 0x32;
+        }
+        break;
+    }
+    if (flag) {
+        if (unknown) {
+            flag++;
+        }
+        func_001E3A78(flag, true);
+    }
+}
+#endif

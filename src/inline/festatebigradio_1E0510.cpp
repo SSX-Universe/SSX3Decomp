@@ -15,7 +15,7 @@ cFEStateAudioOptions::~cFEStateAudioOptions()
 }
 #endif
 
-INCLUDE_ASM("inline/festatebigradio_1E0510", func_001E0570);
+INCLUDE_ASM("inline/festatebigradio_1E0510", isInStore__C20cFEStateAudioOptions);
 
 // The default constructor (never called).
 INCLUDE_ASM("inline/festatebigradio_1E0510", __19cFEStateRequestLine);

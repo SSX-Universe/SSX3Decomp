@@ -8,15 +8,15 @@
 
 INCLUDE_ASM("inline/menu_2D39F8", zeroValue__9cMenuItem);
 
-INCLUDE_ASM("inline/menu_2D39F8", func_002D3A00);
+INCLUDE_ASM("inline/menu_2D39F8", setID__9cMenuItemi);
 
 INCLUDE_ASM("inline/menu_2D39F8", getID__9cMenuItem);
 
-INCLUDE_ASM("inline/menu_2D39F8", func_002D3A10);
+INCLUDE_ASM("inline/menu_2D39F8", setArg__9cMenuItemPv);
 
-INCLUDE_ASM("inline/menu_2D39F8", func_002D3A18);
+INCLUDE_ASM("inline/menu_2D39F8", getArg__9cMenuItem);
 
-INCLUDE_ASM("inline/menu_2D39F8", func_002D3A20);
+INCLUDE_ASM("inline/menu_2D39F8", getNumItems__5cMenu);
 
 INCLUDE_ASM("inline/menu_2D39F8", getItem__5cMenui);
 
@@ -24,7 +24,7 @@ INCLUDE_ASM("inline/menu_2D39F8", getMenu__9cMenuItem);
 
 INCLUDE_ASM("inline/menu_2D39F8", getMenuSys__5cMenu);
 
-INCLUDE_ASM("inline/menu_2D39F8", func_002D3A48);
+INCLUDE_ASM("inline/menu_2D39F8", getFont__5cMenu);
 
 INCLUDE_ASM("inline/menu_2D39F8", getFont__9cMenuItem);
 
@@ -142,8 +142,8 @@ INCLUDE_ASM("inline/menu_2D39F8", _$_15cVectorMenuItem);
 
 INCLUDE_ASM("inline/menu_2D39F8", setCaption__15cVectorMenuItemPCc);
 
-INCLUDE_ASM("inline/menu_2D39F8", func_002D3F50);
+INCLUDE_ASM("inline/menu_2D39F8", _$_21cUnknownGraphMenuItem);
 
-INCLUDE_ASM("inline/menu_2D39F8", func_002D3F70);
+INCLUDE_ASM("inline/menu_2D39F8", setCaption__21cUnknownGraphMenuItemPCc);
 
 INCLUDE_ASM("inline/menu_2D39F8", _$_10cErrorMenu);

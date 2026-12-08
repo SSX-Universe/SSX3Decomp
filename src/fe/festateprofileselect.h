@@ -9,6 +9,7 @@
 class cFEStateProfileSelect : public cFEState {
 public:
     cFEStateProfileSelect() {} // never called; only #pragma implementation emits it
+    cFEStateProfileSelect(cUIEngine* engine);
     virtual ~cFEStateProfileSelect();
     virtual void onCreateScreen();
     virtual void onWidgetEvent(cUIThing* widget, unsigned int event);

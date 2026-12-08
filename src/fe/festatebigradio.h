@@ -72,6 +72,7 @@ public:
     void updateCash();
     void unselectSong(int song);
     bool isEmptyPlaylist() { return mPlaylist == 0; }
+    bool isInStore() { return mInStore; } // PSP name
     void updateFreeSongMarkers();
     void buySong(int song);
     // Asks the player to buy the song: with a free credit while fewer than six songs are owned.

@@ -162,13 +162,6 @@ segments:
       - [0x4ec80, cpp, be/be]
       - [0x4f0e0, cpp, be/beintnetwork]
       - [0x4fdd8, cpp, be/beintcharacter]
-      - [0x50100, cpp, _Unknown/func_0014F100]  # needs to be sorted
-      - [0x50108, cpp, _Unknown/func_0014F108]  # needs to be sorted
-      - [0x50138, cpp, _Unknown/func_0014F138]  # needs to be sorted
-      - [0x50170, cpp, _Unknown/func_0014F170]  # needs to be sorted
-      - [0x501b0, cpp, _Unknown/func_0014F1B0]  # needs to be sorted
-      - [0x501e0, cpp, _Unknown/func_0014F1E0]  # needs to be sorted
-      - [0x50210, cpp, _Unknown/func_0014F210]  # needs to be sorted
       - [0x50250, cpp, be/beintoption]
       - [0x50900, cpp, be/beintbagt]
       - [0x518d8, cpp, be/beintecon]
@@ -196,9 +189,7 @@ segments:
       - [0x5ccc0, cpp, _Unknown/func_0015BCC0]  # needs to be sorted
       - [0x5ccc8, cpp, _Unknown/func_0015BCC8]  # needs to be sorted
       - [0x5ccd0, cpp, _Unknown/cBEMissionInterface]
-      - [0x5cd18, cpp, _Unknown/func_0015BD18]  # needs to be sorted
       - [0x5cd30, cpp, _Unknown/cBEOptionInterface]
-      - [0x5d210, cpp, _Unknown/func_0015C210]  # needs to be sorted
       - [0x5d228, cpp, inline/berules_15C228]  # needs to be sorted
       - [0x5d250, cpp, _Unknown/cBENetworkInterface]
       - [0x5d660, cpp, inline/beintnetwork_15C660]  # needs to be sorted
@@ -274,8 +265,7 @@ segments:
       - [0x87a08, cpp, fe/festatememcard]
       - [0x88c18, cpp, fe/festatelegal]
       - [0x88d38, cpp, fe/festateoptions]
-      - [0x8fa98, cpp, _Unknown/func_0018EA98]  # needs to be sorted
-      - [0x8fad8, cpp, _Unknown/cFEStateProfileSelect_onCreateScreen]  # needs to be sorted
+      - [0x8fa98, cpp, _Unknown/cFEStateProfileSelect_onCreateScreen]  # needs to be sorted
       - [0x8fb40, cpp, _Unknown/func_0018EB40]  # needs to be sorted
       - [0x8fca0, cpp, fe/festateprofile]
       - [0x91858, cpp, _Unknown/func_00190858]  # needs to be sorted
@@ -335,12 +325,10 @@ segments:
       - [0xdd970, cpp, _Unknown/func_001DC970]  # needs to be sorted
       - [0xdd978, cpp, _Unknown/func_001DC978]  # needs to be sorted
       - [0xdd980, cpp, _Unknown/func_001DC980]  # needs to be sorted
-      - [0xdd990, cpp, _Unknown/func_001DC990]  # needs to be sorted
-      - [0xdd9d0, cpp, inline/font_1DC9D0]
+      - [0xdd990, cpp, inline/font_1DC990]  # needs to be sorted
       - [0xddac0, cpp, inline/fe_1DCAC0]
       - [0xddbd8, cpp, _Unknown/cUILocaleInterface]
-      - [0xddc60, cpp, _Unknown/func_001DCC60]  # needs to be sorted
-      - [0xddc78, cpp, inline/fecustom_1DCC78]  # needs to be sorted
+      - [0xddc60, cpp, inline/fecustom_1DCC60]  # needs to be sorted
       - [0xddcb0, cpp, _Unknown/func_001DCCB0]  # needs to be sorted
       - [0xddcb8, cpp, _Unknown/func_001DCCB8]  # needs to be sorted
       - [0xddcc0, cpp, _Unknown/func_001DCCC0]  # needs to be sorted
@@ -551,12 +539,6 @@ segments:
       - [0x144a80, cpp, _Unknown/cPreStartScreen_dtor]  # needs to be sorted
       - [0x144ab0, cpp, _Unknown/cPreStartScreen_load]  # needs to be sorted
       - [0x144ab8, cpp, inline/loadscreens_243AB8]  # needs to be sorted
-      - [0x144ad8, cpp, _Unknown/func_00243AD8]  # needs to be sorted
-      - [0x144ae8, cpp, inline/loadscreens_243AE8]  # needs to be sorted
-      - [0x144bf0, cpp, _Unknown/func_00243BF0]  # needs to be sorted
-      - [0x144c00, cpp, inline/loadscreens_243C00]  # needs to be sorted
-      - [0x144c30, cpp, inline/loadscreens_243C30]  # needs to be sorted
-      - [0x144c70, cpp, _Unknown/func_00243C70]  # needs to be sorted
       - [0x144c80, cpp, inline/gamestate_243C80]
       - [0x144cf0, cpp, inline/gamestate_243CF0]
       - [0x1451f8, cpp, _Unknown/func_002441F8]  # needs to be sorted
@@ -2755,7 +2737,7 @@ segments:
       - [0x37d538, rodata]
       - [0x37e008, rodata]
       - [0x37e070, rodata]
-      - [0x37e818, .rodata, inline/loadscreens_243AE8]
+      - [0x37e818, .rodata, inline/loadscreens_243AB8]
       - [0x37e860, rodata]
       - [0x37ebf8, .rodata, main/visualeffectsmenu]
       - [0x380d80, .rodata, main/aivisualeffectsmenu]

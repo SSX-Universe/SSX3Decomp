@@ -1,6 +1,7 @@
 #include "common.h"
 #include "online/lobbyman.h"
 #include "dirtysock/tags.h"
+#include "dirtysock.h"
 #include "fe/fereal.h"
 #include <string.h>
 #include <stdio.h>
@@ -70,8 +71,20 @@ cGameConnMan* func_002591D0()
 #endif
 
 INCLUDE_ASM("online/lobbyman", func_002591E8);
+#ifdef SKIP_ASM
+void* func_002591E8(int size)
+{
+    return new ("Lobby", 0x20000000, 0) char[size];
+}
+#endif
 
 INCLUDE_ASM("online/lobbyman", func_00259210);
+#ifdef SKIP_ASM
+void func_00259210(void* ptr)
+{
+    delete[] (char*)ptr;
+}
+#endif
 
 INCLUDE_ASM("online/lobbyman", func_00259230__FPQ26online5Event);
 #ifdef SKIP_ASM

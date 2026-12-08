@@ -1,3 +1,38 @@
 #include "common.h"
+#include "be/belibrary.h"
+#include "be/be.h"
+#include "be/beintplayer.h"
+#include "be/beintreward.h"
+#include "bx/bxutil.h"
+#include "fe/messagecenter.h"
+#include "main/ssxapp.h"
+#include "main/game.h"
+#include "replay/replay.h"
 
 INCLUDE_ASM("_Unknown/func_001E2A08", func_001E2A08__Fii);
+#ifdef SKIP_ASM
+// For another rider's character: once tick passes a random 15-22, posts a random message of the character's
+// category and sets its flag; if the flag is set already, clears it again while tick is below 5.
+void func_001E2A08(int character, int tick)
+{
+    if (SSXApp->getGame()->getReplay()->isPlayback()) {
+        return;
+    }
+    cBENewPlayerInterface* players = static_cast<cBENewPlayerInterface*>(cBE::getBE()->getInterface(kInt_Newplayer));
+    if (players->getRiderCharID(players->getHumanRider(false)) == character) {
+        return;
+    }
+    int index = func_001E2B38(character);
+    tUnknownMessageCategory* category = &D_00441630[index];
+    if (func_001E3A30(index)) {
+        if (tick < 5) {
+            func_001E3A78(index, false);
+        }
+        return;
+    }
+    if ((int)(BXrand() & 7) + 15 < tick) {
+        func_001E2FE0(category->FirstItem + BXrand() % category->Count, 0);
+        func_001E3A78(index, true);
+    }
+}
+#endif

@@ -37,6 +37,7 @@ public:
     void resetAllQuickKeys();
     void setHUDDetail(int detail);
 
+    cBEOptionInterface() : cBEInterface(kNoInit) {}
     static cBEOptionInterface* getThis();
     tBEOptionDB getOptions() const { return mOption; }
     void setOptions(const tBEOptionDB& options) { mOption = options; } // descriptive: no PSP copy

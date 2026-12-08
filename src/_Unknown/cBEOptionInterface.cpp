@@ -242,3 +242,6 @@ void cBEOptionInterface::setOptionActive(bool value)
     instance->bIsActive = value;
 }
 #endif
+
+// The default constructor, an out-of-line copy (#pragma implementation).
+INCLUDE_ASM("_Unknown/cBEOptionInterface", __18cBEOptionInterface);
