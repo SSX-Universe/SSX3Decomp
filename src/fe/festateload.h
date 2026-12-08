@@ -12,7 +12,9 @@ class cFELoadScreen;
 class cFELoadState : public cUIState {
 public:
     cFELoadState(cUIEngine* engine) : cUIState(engine) { mpParentModule = 0; } // allocated by cFELoadScreen::load
+    virtual ~cFELoadState();
     virtual void onCreateScreen();
+    virtual bool onGainTransition(bool firstTime);
     virtual void onWidgetCreate(cUIThing* thing);
     void InitwidgetMultiP(int player); // descriptive name
     void widgetCreateQP(cUIThing* thing); // descriptive name; used outside multiplayer

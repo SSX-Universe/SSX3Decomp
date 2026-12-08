@@ -61,12 +61,20 @@ class cGameLoadScreen;
 class cGameLoadStateOutLodge : public cUIState {
 public:
     cGameLoadStateOutLodge(cUIEngine* engine) : cUIState(engine) {}
+    virtual ~cGameLoadStateOutLodge();
+    virtual void onCreateScreen();
+    virtual bool onGainTransition(bool firstTime);
+    virtual void onWidgetCreate(cUIThing* widget); // empty in retail
 };
 
 // Going to a world circuit event. Size 0x48.
 class cGameLoadStateConquer : public cUIState {
 public:
     cGameLoadStateConquer(cUIEngine* engine) : cUIState(engine) {}
+    virtual ~cGameLoadStateConquer();
+    virtual void onCreateScreen();
+    virtual bool onGainTransition(bool firstTime);
+    virtual void onWidgetCreate(cUIThing* widget); // empty in retail
 };
 
 // The loading screen shown while the game loads (retail vtable 0x0047D788). Only the members used by
@@ -130,6 +138,9 @@ enum eStartScreenType {
 class cFEStateProgressive : public cUIState {
 public:
     cFEStateProgressive(cUIEngine* engine) : cUIState(engine) {}
+    virtual void onCreateScreen();
+    virtual void onWidgetEvent(cUIThing* widget, unsigned int event);
+    virtual int onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int item); // 0x101 for event 6
 };
 
 class cStartScreen : public cLoadScreen {

@@ -9,7 +9,10 @@ class cFELoadScreen;
 class cFELoadHintState : public cUIState {
 public:
     cFELoadHintState(cUIEngine* engine) : cUIState(engine) { mpParentModule = 0; } // allocated by cFELoadScreen::load
+    virtual ~cFELoadHintState();
     virtual void onCreateScreen();
+    virtual bool onGainTransition(bool firstTime);
+    virtual void onWidgetCreate(cUIThing* widget); // empty in retail
 
     /* 0x48 */ cFELoadScreen* mpParentModule;
 };

@@ -133,6 +133,7 @@ public:
 // cUIState's.
 class cOVState_ViewPopup : public cUIState {
 public:
+    cOVState_ViewPopup();
     cOVState_ViewPopup(cUIEngine* engine, cUIState* parent, int item, int row);
     virtual ~cOVState_ViewPopup();
     virtual void onCreateScreen();
