@@ -7,3 +7,5 @@
 #include "ui/uilistbox.h"
 
 INCLUDE_ASM("inline/uilistbox_3A57A8", getCurrentEntryIndex__C10cUIListBox);
+
+INCLUDE_ASM("inline/uilistbox_3A57A8", getNumEntries__C10cUIListBox);

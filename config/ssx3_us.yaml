@@ -1520,7 +1520,6 @@ segments:
       - [0x2a6758, cpp, _Unknown/func_003A5758]  # needs to be sorted
       - [0x2a6780, cpp, _Unknown/func_003A5780]  # needs to be sorted
       - [0x2a67a8, cpp, inline/uilistbox_3A57A8]
-      - [0x2a67b0, cpp, _Unknown/func_003A57B0]  # needs to be sorted
       - [0x2a67b8, cpp, _Unknown/func_003A57B8]  # needs to be sorted
       - [0x2a6800, cpp, inline/uistate_3A5800]
       - [0x2a6aa8, cpp, _Unknown/cUIState]
@@ -1551,10 +1550,6 @@ segments:
       - [0x2a7180, cpp, _Unknown/func_003A6180]  # needs to be sorted
       - [0x2a7188, cpp, inline/uiprogress_3A6188]  # needs to be sorted
       - [0x2a7190, cpp, inline/uislider_3A6190]  # needs to be sorted
-      - [0x2a7228, cpp, _Unknown/func_003A6228]  # needs to be sorted
-      - [0x2a7230, cpp, _Unknown/func_003A6230]  # needs to be sorted
-      - [0x2a7238, cpp, _Unknown/func_003A6238]  # needs to be sorted
-      - [0x2a7240, cpp, inline/uislider_3A6240]  # needs to be sorted
       - [0x2a7250, cpp, _Unknown/func_003A6250]  # needs to be sorted
       - [0x2a72a0, cpp, inline/uitextscroll_3A62A0]
       - [0x2a73e0, cpp, inline/uitextscroll_3A63E0]

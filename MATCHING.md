@@ -11,12 +11,12 @@ Snapshot as of 2026-12-09.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 12,550 | 83.08% |
+| Matching | 12,554 | 83.11% |
 | Partial | 373 | 2.47% |
-| Not started | 2,183 | 14.45% |
+| Not started | 2,179 | 14.42% |
 | **Total** | **15,106** | |
 
-Code matched: 2,138,480 of 3,333,504 bytes (64.15%).
+Code matched: 2,138,512 of 3,333,504 bytes (64.15%).
 
 ## Per-file summary
 
@@ -389,6 +389,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `inline/fepopupmultiplayermode_1E02D0` | 8 | 0 | 0 | 8 |
 | `inline/festatenetcreate_1DF780` | 8 | 0 | 0 | 8 |
 | `inline/ovstatenewrecord_221DF0` | 8 | 0 | 0 | 8 |
+| `inline/uislider_3A6190` | 8 | 0 | 0 | 8 |
 | `inline/uitext_3A5DA8` | 8 | 0 | 0 | 8 |
 | `inline/uitextscroll_3A62A0` | 8 | 0 | 0 | 8 |
 | `input/padcache` | 8 | 0 | 0 | 8 |
@@ -608,7 +609,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `inline/scriptobj_2847C8` | 3 | 0 | 0 | 3 |
 | `inline/scriptobjevent_284950` | 3 | 0 | 0 | 3 |
 | `inline/uipair_3A54B8` | 3 | 0 | 0 | 3 |
-| `inline/uislider_3A6190` | 3 | 0 | 0 | 3 |
 | `input/input` | 3 | 0 | 0 | 3 |
 | `lib/spch/spchrand` | 3 | 0 | 0 | 3 |
 | `lib/spch/spchsamp` | 2 | 1 | 0 | 3 |
@@ -702,9 +702,9 @@ Only files with at least one Matching or Partial function are listed here; files
 | `inline/transitions_2F80D8` | 2 | 0 | 0 | 2 |
 | `inline/trickboostfx_2F7EC8` | 2 | 0 | 0 | 2 |
 | `inline/uianimation_3A4778` | 2 | 0 | 1 | 3 |
+| `inline/uilistbox_3A57A8` | 2 | 0 | 0 | 2 |
 | `inline/uilistbox_3A65A0` | 2 | 0 | 0 | 2 |
 | `inline/uiscreen_3A5D48` | 2 | 0 | 0 | 2 |
-| `inline/uislider_3A6240` | 2 | 0 | 0 | 2 |
 | `inline/wscriptmission_30D480` | 2 | 0 | 0 | 2 |
 | `luno/lunofunc` | 2 | 0 | 0 | 2 |
 | `mem/memprint` | 2 | 0 | 0 | 2 |
@@ -1398,7 +1398,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `inline/transitions_2F8060` | 1 | 0 | 0 | 1 |
 | `inline/uiengine_1411A8` | 1 | 0 | 0 | 1 |
 | `inline/uiinput_1DCCF8` | 1 | 0 | 0 | 1 |
-| `inline/uilistbox_3A57A8` | 1 | 0 | 0 | 1 |
 | `inline/uimenu_3A4888` | 1 | 0 | 0 | 1 |
 | `inline/uimenu_3A5420` | 1 | 0 | 0 | 1 |
 | `inline/uiprogress_3A6188` | 1 | 0 | 0 | 1 |
@@ -6656,10 +6655,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 0 matching, 0 partial, 1 not started (1 total)
 
-### `_Unknown/func_003A57B0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
 ### `_Unknown/func_003A57B8`
 
 0 matching, 0 partial, 1 not started (1 total)
@@ -6775,18 +6770,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cUIProgress::getValue` | Matching | 100.00% | 8 |
-
-### `_Unknown/func_003A6228`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_003A6230`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_003A6238`
-
-0 matching, 0 partial, 1 not started (1 total)
 
 ### `_Unknown/func_003A6250`
 
@@ -19339,11 +19322,12 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `inline/uilistbox_3A57A8`
 
-1 matching, 0 partial, 0 not started (1 total)
+2 matching, 0 partial, 0 not started (2 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cUIListBox::getCurrentEntryIndex(void) const` | Matching | 0.00% | 8 |
+| `cUIListBox::getNumEntries(void) const` | Matching | 0.00% | 8 |
 
 ### `inline/uilistbox_3A65A0`
 
@@ -19411,22 +19395,18 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `inline/uislider_3A6190`
 
-3 matching, 0 partial, 0 not started (3 total)
+8 matching, 0 partial, 0 not started (8 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `cUISlider::getType` | Matching | 100.00% | 8 |
-| `cUISlider::cUISlider(cUIScreen *, cUIThing *)` | Matching | 95.00% | 80 |
-| `cUISlider::cUISlider(void)` | Matching | 93.75% | 64 |
-
-### `inline/uislider_3A6240`
-
-2 matching, 0 partial, 0 not started (2 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cUISlider::setBackgroundObject(cUIThing *)` | Matching | 100.00% | 8 |
-| `cUISlider::setKnobObject(cUIThing *)` | Matching | 100.00% | 8 |
+| `cUISlider::cUISlider(void)` | Matching | 0.00% | 64 |
+| `cUISlider::cUISlider(cUIScreen *, cUIThing *)` | Matching | 0.00% | 80 |
+| `cUISlider::getType` | Matching | 0.00% | 8 |
+| `cUISlider::getValue(void) const` | Matching | 0.00% | 8 |
+| `cUISlider::setValue(int)` | Matching | 0.00% | 8 |
+| `cUISlider::setNumValues(int)` | Matching | 0.00% | 8 |
+| `cUISlider::setBackgroundObject(cUIThing *)` | Matching | 0.00% | 8 |
+| `cUISlider::setKnobObject(cUIThing *)` | Matching | 0.00% | 8 |
 
 ### `inline/uisound_1E1048`
 
