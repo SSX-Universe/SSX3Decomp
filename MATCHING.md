@@ -11,12 +11,12 @@ Snapshot as of 2026-12-08.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 11,820 | 78.25% |
+| Matching | 11,851 | 78.45% |
 | Partial | 368 | 2.44% |
-| Not started | 2,918 | 19.32% |
+| Not started | 2,887 | 19.11% |
 | **Total** | **15,106** | |
 
-Code matched: 2,102,384 of 3,333,344 bytes (63.07%).
+Code matched: 2,103,056 of 3,333,344 bytes (63.09%).
 
 ## Per-file summary
 
@@ -126,12 +126,14 @@ Only files with at least one Matching or Partial function are listed here; files
 | `sound/crowdsys` | 32 | 1 | 1 | 34 |
 | `_Unknown/cInstanceNode` | 32 | 0 | 0 | 32 |
 | `fe/ovstateeventresults` | 29 | 3 | 2 | 34 |
+| `inline/uistate_3A5800` | 32 | 0 | 0 | 32 |
 | `_Unknown/cBENetworkInterface` | 31 | 0 | 3 | 34 |
 | `_Unknown/cPS2GraphicsMan_395288` | 31 | 0 | 27 | 58 |
 | `bx/dlmall` | 31 | 0 | 0 | 31 |
 | `dirtysock/lobbyapi` | 31 | 0 | 4 | 35 |
 | `main/sectionman` | 28 | 3 | 0 | 31 |
 | `sound/bankmanager` | 31 | 0 | 0 | 31 |
+| `_Unknown/cPopupInfo` | 30 | 0 | 19 | 49 |
 | `dirtysock/buddyapi` | 30 | 0 | 0 | 30 |
 | `object/flexrailnode` | 28 | 2 | 0 | 30 |
 | `object/objnode` | 30 | 0 | 0 | 30 |
@@ -145,7 +147,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `object/effectmodifier` | 27 | 0 | 0 | 27 |
 | `object/flagnode` | 26 | 1 | 0 | 27 |
 | `world/worldview` | 26 | 1 | 0 | 27 |
-| `_Unknown/cPopupInfo` | 26 | 0 | 18 | 44 |
 | `online/setupman` | 26 | 0 | 0 | 26 |
 | `ui/uiscreen` | 26 | 0 | 1 | 27 |
 | `util/objectinterface` | 26 | 0 | 0 | 26 |
@@ -410,7 +411,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/festatebonusmaterial` | 6 | 0 | 0 | 6 |
 | `fe/festaterelogin` | 6 | 0 | 0 | 6 |
 | `inline/tube_396868` | 6 | 0 | 0 | 6 |
-| `inline/uistate_3A5800` | 6 | 0 | 0 | 6 |
 | `intersect/nash` | 5 | 1 | 0 | 6 |
 | `netgame/netgamelink` | 6 | 0 | 0 | 6 |
 | `object/animteeter` | 6 | 0 | 0 | 6 |
@@ -802,6 +802,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_001DE1F0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001DE218` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001DE340` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_001DE348` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001DE528` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001DE550` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001DE5C8` | 1 | 0 | 0 | 1 |
@@ -3721,12 +3722,15 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/cPopupInfo`
 
-26 matching, 0 partial, 18 not started (44 total)
+30 matching, 0 partial, 19 not started (49 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cPopupInfo::getOffset` | Matching | 100.00% | 32 |
 | `cPopupInfo::setOffset(t3Vector)` | Matching | 93.75% | 64 |
+| `cPopupInfo::setPopupType(int)` | Matching | 0.00% | 8 |
+| `cPopupInfo::getPopupType` | Matching | 0.00% | 8 |
+| `cPopupInfo::getMiscData` | Matching | 0.00% | 8 |
 | `cPopupInfo::setPassUpdate(bool)` | Matching | 0.00% | 8 |
 | `cPopupInfo::setDefaultOption(int)` | Matching | 0.00% | 8 |
 | `cPopupInfo::setReceivePrevCommand(bool)` | Matching | 0.00% | 8 |
@@ -3751,6 +3755,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cPopupInfo::setPopupPostPending(unsigned short const *)` | Matching | 0.00% | 16 |
 | `cPopupInfo::setPopupPostPending(unsigned int)` | Matching | 0.00% | 16 |
 | `cPopupInfo::setPopupPostPending(tPopupElement const *)` | Matching | 0.00% | 24 |
+| `cPopupInfo::getPopupPostPending` | Matching | 0.00% | 8 |
 
 ### `_Unknown/cPositionModifier`
 
@@ -5758,26 +5763,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `cFEStateUberTrick::onMenuGainFocus(cUIGroup *)` | Matching | 100.00% | 8 |
 
-### `_Unknown/func_001DD920`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001DD928`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001DD930`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001DD938`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001DDBB8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
 ### `_Unknown/func_001DDBC0`
 
 0 matching, 0 partial, 1 not started (1 total)
@@ -6048,7 +6033,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_001DE348`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cKeyboardPopup::setDisableSpaceForFirst(bool)` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_001DE350`
 
@@ -12815,110 +12804,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 0 matching, 0 partial, 1 not started (1 total)
 
 ### `_Unknown/func_003A57B8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_003A5830`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_003A5838`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_003A5840`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_003A5848`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_003A5858`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_003A5878`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_003A5888`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_003A58A8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_003A58B8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_003A58D8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_003A58E8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_003A5908`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_003A5918`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_003A5940`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_003A5950`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_003A5970`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_003A5980`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_003A59A0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_003A59B0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_003A59C0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_003A59E0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_003A5A10`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_003A5A48`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_003A5A58`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_003A5A78`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_003A5A88`
 
 0 matching, 0 partial, 1 not started (1 total)
 
@@ -23704,7 +23589,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `inline/uistate_3A5800`
 
-6 matching, 0 partial, 0 not started (6 total)
+32 matching, 0 partial, 0 not started (32 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -23714,6 +23599,32 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cUIState::setCurrentCtrl(char)` | Matching | 0.00% | 8 |
 | `cUIState::getCurrentCtrl` | Matching | 0.00% | 8 |
 | `cUIState::setAllCtrlBits(char)` | Matching | 0.00% | 8 |
+| `cUIState::getCtrlBitMask(void) const` | Matching | 0.00% | 8 |
+| `cUIState::getMiscData(void) const` | Matching | 0.00% | 8 |
+| `cUIState::setMiscData(unsigned int)` | Matching | 0.00% | 8 |
+| `cUIState::getMode(void) const` | Matching | 0.00% | 16 |
+| `cUIState::setMode(unsigned char)` | Matching | 0.00% | 32 |
+| `cUIState::isFirstTime(void) const` | Matching | 0.00% | 16 |
+| `cUIState::setFirstTime(bool)` | Matching | 0.00% | 32 |
+| `cUIState::isEnabled(void) const` | Matching | 0.00% | 16 |
+| `cUIState::setEnabled(bool)` | Matching | 0.00% | 32 |
+| `cUIState::isPushCheck(void) const` | Matching | 0.00% | 16 |
+| `cUIState::setPushCheck(bool)` | Matching | 0.00% | 32 |
+| `cUIState::isPopFloor(void) const` | Matching | 0.00% | 16 |
+| `cUIState::setPopFloor(bool)` | Matching | 0.00% | 40 |
+| `cUIState::isExplicit(void) const` | Matching | 0.00% | 16 |
+| `cUIState::setExplicit(bool)` | Matching | 0.00% | 32 |
+| `cUIState::isPendingDelete(void) const` | Matching | 0.00% | 16 |
+| `cUIState::setPendingDelete(bool)` | Matching | 0.00% | 32 |
+| `cUIState::hasPopup(void) const` | Matching | 0.00% | 16 |
+| `cUIState::getPopupCount(void) const` | Matching | 0.00% | 16 |
+| `cUIState::setPopupCount(unsigned char)` | Matching | 0.00% | 32 |
+| `cUIState::incrementPopup` | Matching | 0.00% | 48 |
+| `cUIState::decrementPopup` | Matching | 0.00% | 56 |
+| `cUIState::isPopup(void) const` | Matching | 0.00% | 16 |
+| `cUIState::setPopup(bool)` | Matching | 0.00% | 32 |
+| `cUIState::isVisible(void) const` | Matching | 0.00% | 16 |
+| `cUIState::setVisible(bool)` | Matching | 0.00% | 32 |
 
 ### `inline/uithing_3A47A8`
 

@@ -66,6 +66,10 @@ public:
     void setEnabled(bool enabled) { mAttrState.mEnabled = enabled; }
     void setFirstTime(bool firstTime) { mAttrState.mFirstTime = firstTime; }
     void setVisible(bool visible) { mAttrState.mVisible = visible; }
+    // PSP names; retail emits their copies in inline/uistate_3A5800.
+    unsigned char getCtrlBitMask() const { return mCtrlBits; }
+    void setMiscData(unsigned int data) { miMiscData = data; }
+    bool hasPopup() const { return mAttrState.mHasPopup != 0; }
     bool isVisible() const { return mAttrState.mVisible; }
     void setExplicit(bool isExplicit) { mAttrState.mExplicit = isExplicit; }
     void setMode(unsigned char mode) { mAttrState.mMode = mode; }
@@ -75,6 +79,16 @@ public:
     bool isPopup() const { return mAttrState.mIsPopup; }
     void setPopup(bool isPopup) { mAttrState.mIsPopup = isPopup; }
     void incrementPopup() { mAttrState.mHasPopup++; }
+    // Descriptive names (no PSP or July 17 name): the popup count and the pop-floor bit's setter.
+    void decrementPopup()
+    {
+        if (mAttrState.mHasPopup) {
+            mAttrState.mHasPopup--;
+        }
+    }
+    unsigned char getPopupCount() const { return mAttrState.mHasPopup; }
+    void setPopupCount(unsigned char count) { mAttrState.mHasPopup = count; }
+    void setPopFloor(bool popFloor) { mAttrState.mPopFloor = popFloor; }
     bool isEnabled() const { return mAttrState.mEnabled; }
     bool isExplicit() const { return mAttrState.mExplicit; }
     void setPushCheck(bool pushCheck) { mAttrState.mPushCheck = pushCheck; }

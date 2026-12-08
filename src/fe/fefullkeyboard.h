@@ -111,6 +111,7 @@ public:
     cKeyboardPopup(cUIEngine* engine, cUIState* parentState, bool password, unsigned char ctrlBits);
     void fillSelectableKeys();
     void setClearOnFirstCharacter(bool clear); // PSP name
+    void setDisableSpaceForFirst(bool disable); // PSP name
     void setStatic(const unsigned short* string);
     void setStatic(unsigned int stringID);
     void setStatic(const char* string);

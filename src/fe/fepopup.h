@@ -79,6 +79,9 @@ public:
     void setPopupConfirmation(int index, unsigned int stringID, int defaultOption);
     void setPopupConfirmation(int index, const tConfirmElement* element);
     void setPopupType(int type) { meType = type; }
+    int getPopupType() { return meType; } // PSP name
+    int getMiscData() { return miMiscData; } // PSP name
+    tPopupElement* getPopupPostPending() { return &mtPostPending; } // PSP name
     void setDefaultOption(int option) { miDefaultOption = option; }
     void setPassUpdate(bool passUpdate) { mbPassUpdate = passUpdate; }
     void setReceivePrevCommand(bool receive) { mbReceivePrev = receive; }

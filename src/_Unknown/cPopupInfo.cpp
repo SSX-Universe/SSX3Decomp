@@ -5,6 +5,14 @@
 #include "fe/fepopup.h"
 
 // Out-of-line copies of the inlines in fe/fepopup.h (#pragma implementation).
+INCLUDE_ASM("_Unknown/cPopupInfo", setPopupType__10cPopupInfoi);
+
+INCLUDE_ASM("_Unknown/cPopupInfo", getPopupType__10cPopupInfo);
+
+INCLUDE_ASM("_Unknown/cPopupInfo", func_001DD930);
+
+INCLUDE_ASM("_Unknown/cPopupInfo", getMiscData__10cPopupInfo);
+
 INCLUDE_ASM("_Unknown/cPopupInfo", setPassUpdate__10cPopupInfob);
 
 INCLUDE_ASM("_Unknown/cPopupInfo", func_001DD948);
@@ -104,3 +112,5 @@ INCLUDE_ASM("_Unknown/cPopupInfo", setPopupPostPending__10cPopupInfoPCUs);
 INCLUDE_ASM("_Unknown/cPopupInfo", setPopupPostPending__10cPopupInfoUi);
 
 INCLUDE_ASM("_Unknown/cPopupInfo", setPopupPostPending__10cPopupInfoPC13tPopupElement);
+
+INCLUDE_ASM("_Unknown/cPopupInfo", getPopupPostPending__10cPopupInfo);
