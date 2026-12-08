@@ -132,7 +132,7 @@ INCLUDE_ASM("inline/menu_2D39F8", setCaption__17cRGBTitleMenuItemPCc);
 
 INCLUDE_ASM("inline/menu_2D39F8", _$_13cARGBMenuItem);
 
-INCLUDE_ASM("inline/menu_2D39F8", func_002D3EA0);
+INCLUDE_ASM("inline/menu_2D39F8", setCaption__13cARGBMenuItemPCc);
 
 INCLUDE_ASM("inline/menu_2D39F8", _$_20cVectorTitleMenuItem);
 
@@ -140,7 +140,7 @@ INCLUDE_ASM("inline/menu_2D39F8", setCaption__20cVectorTitleMenuItemPCc);
 
 INCLUDE_ASM("inline/menu_2D39F8", _$_15cVectorMenuItem);
 
-INCLUDE_ASM("inline/menu_2D39F8", func_002D3F48);
+INCLUDE_ASM("inline/menu_2D39F8", setCaption__15cVectorMenuItemPCc);
 
 INCLUDE_ASM("inline/menu_2D39F8", func_002D3F50);
 

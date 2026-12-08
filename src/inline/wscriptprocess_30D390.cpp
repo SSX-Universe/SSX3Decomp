@@ -9,7 +9,7 @@
 // Out-of-line copies of the inlines in wscript/wscriptprocess.h (#pragma implementation).
 INCLUDE_ASM("inline/wscriptprocess_30D390", isProcessEvent__15cWScriptProcessi);
 
-INCLUDE_ASM("inline/wscriptprocess_30D390", func_0030D398);
+INCLUDE_ASM("inline/wscriptprocess_30D390", clearState__15cWScriptProcess);
 
 INCLUDE_ASM("inline/wscriptprocess_30D390", getNext__C15cWScriptProcess);
 

@@ -12,11 +12,11 @@ int cMusicSys::MUSIC_GetStreamHandle()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/cMusicSys", func_002BAC60);
+INCLUDE_ASM("_Unknown/cMusicSys", MUSIC_GetNumSongs__9cMusicSys);
 
-INCLUDE_ASM("_Unknown/cMusicSys", func_002BAC68);
+INCLUDE_ASM("_Unknown/cMusicSys", MUSIC_GetNumActiveSongs__9cMusicSys);
 
-INCLUDE_ASM("_Unknown/cMusicSys", func_002BAC70);
+INCLUDE_ASM("_Unknown/cMusicSys", MUSIC_GetNumFESongs__9cMusicSys);
 
 INCLUDE_ASM("_Unknown/cMusicSys", MUSIC_SongName__9cMusicSys);
 #ifdef SKIP_ASM
@@ -26,7 +26,7 @@ char* cMusicSys::MUSIC_SongName()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/cMusicSys", func_002BAC90);
+INCLUDE_ASM("_Unknown/cMusicSys", MUSIC_GetCurrentSongNum__9cMusicSys);
 
 INCLUDE_ASM("_Unknown/cMusicSys", MUSIC_SetDelay__9cMusicSys);
 
@@ -37,7 +37,7 @@ void cMusicSys::MUSIC_SetDelay()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/cMusicSys", func_002BACB8);
+INCLUDE_ASM("_Unknown/cMusicSys", IsSongPlaying__9cMusicSys);
 
 INCLUDE_ASM("_Unknown/cMusicSys", func_002BACC0);
 

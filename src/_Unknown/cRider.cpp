@@ -51,7 +51,7 @@ t4Vector cRider::getRotation() const {
 }
 #endif
 
-INCLUDE_ASM("_Unknown/cRider", func_00140910);
+INCLUDE_ASM("_Unknown/cRider", getVelocity__C6cRider);
 
 INCLUDE_ASM("_Unknown/cRider", setVelocity__6cRiderRC8t4Vector);
 

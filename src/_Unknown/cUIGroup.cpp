@@ -7,7 +7,7 @@
 // Out-of-line copies of the inlines in ui/uimenu.h (#pragma implementation).
 INCLUDE_ASM("_Unknown/cUIGroup", _$_8cUIGroup);
 
-INCLUDE_ASM("_Unknown/cUIGroup", func_003A50F8);
+INCLUDE_ASM("_Unknown/cUIGroup", getType__8cUIGroup);
 
 INCLUDE_ASM("_Unknown/cUIGroup", func_003A5100);
 
