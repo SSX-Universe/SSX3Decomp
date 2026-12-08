@@ -1967,8 +1967,6 @@ segments:
       - [0x255648, cpp, object/objnode]
       - [0x256280, cpp, object/movenode]
       - [0x257ff0, cpp, object/parentmodifier]
-      - [0x258820, cpp, _Unknown/func_00357820]  # needs to be sorted
-      - [0x258848, cpp, _Unknown/func_00357848]  # needs to be sorted
       - [0x2588a8, cpp, object/particlenode]
       - [0x259468, cpp, _Unknown/func_00358468]  # needs to be sorted
       - [0x2594b8, cpp, _Unknown/func_003584B8]  # needs to be sorted
@@ -2059,13 +2057,7 @@ segments:
       - [0x262988, cpp, _Unknown/cParentModifier]
       - [0x2629d8, cpp, _Unknown/func_003619D8]  # needs to be sorted
       - [0x2629e0, cpp, _Unknown/cMagnetModifier]
-      - [0x262aa8, cpp, _Unknown/func_00361AA8]  # needs to be sorted
-      - [0x262ad8, cpp, _Unknown/func_00361AD8]  # needs to be sorted
-      - [0x262ae0, cpp, _Unknown/cAvaSplineModifier_setBoundBox]  # needs to be sorted
-      - [0x262af8, cpp, _Unknown/func_00361AF8]  # needs to be sorted
-      - [0x262b00, cpp, _Unknown/func_00361B00]  # needs to be sorted
-      - [0x262b08, cpp, _Unknown/func_00361B08]  # needs to be sorted
-      - [0x262b10, cpp, _Unknown/func_00361B10]  # needs to be sorted
+      - [0x262aa8, cpp, inline/avasplinemodifier_361AA8]
       - [0x262b18, cpp, _Unknown/cSplineModifier]
       - [0x262be0, cpp, _Unknown/cMultiSplineModifier]
       - [0x262c78, cpp, _Unknown/cRollerModifier]
@@ -2280,8 +2272,6 @@ segments:
       - [0x295c60, cpp, _Unknown/func_00394C60]  # needs to be sorted
       - [0x295c68, cpp, _Unknown/func_00394C68]  # needs to be sorted
       - [0x295c88, cpp, render/ps2lightman]
-      - [0x295d10, cpp, _Unknown/func_00394D10]  # needs to be sorted
-      - [0x295d18, cpp, _Unknown/func_00394D18]  # needs to be sorted
       - [0x295d30, cpp, _Unknown/func_00394D30]  # needs to be sorted
       - [0x295d38, cpp, _Unknown/func_00394D38]  # needs to be sorted
       - [0x295d40, cpp, _Unknown/func_00394D40]  # needs to be sorted

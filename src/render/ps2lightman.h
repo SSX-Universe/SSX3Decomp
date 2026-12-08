@@ -17,6 +17,8 @@ public:
     virtual cLightInst** GetLightObj(int index);
     virtual void Purge();
     virtual void Init(int numLights);
+    void ResetDynamicLights();
+    int GetDynamicLight();
 
     /* 0x00 */ // vtable pointer
     /* 0x04 */ cLightInst** m_pLights;

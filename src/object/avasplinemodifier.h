@@ -1,5 +1,6 @@
 #ifndef OBJECT_AVASPLINEMODIFIER_H
 #define OBJECT_AVASPLINEMODIFIER_H
+#pragma interface
 
 #include "common.h"
 #include "object/transformmodifier.h"
@@ -10,7 +11,15 @@ class cAvaSplineModifier : public cTransformModifier {
 public:
     cAvaSplineModifier(tInstanceRecord* instance);
     cAvaSplineModifier(class cBxReplayFrame* frame);
-    virtual void setBoundBox(const tBoundBox& box);
+    virtual ~cAvaSplineModifier() {}
+    virtual void update();
+    virtual const tBoundBox* getBoundBox() const { return &BoundBox; }
+    virtual void setBoundBox(const tBoundBox& box) { BoundBox = box; }
+    virtual float getRadius() const { return Radius; }
+    virtual void setRadius(float radius) { Radius = radius; }
+    virtual int getTransformType() const { return 7; }
+    virtual const t4Matrix* getRootTransform() { return &Transform; }
+    virtual void writeToReplayFrame(class cBxReplayFrame* frame);
 
     /* 0x10 */ tBoundBox BoundBox;
     /* 0x30 */ float Radius; // PSP name (getRadius/setRadius)

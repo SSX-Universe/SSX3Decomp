@@ -11,12 +11,12 @@ Snapshot as of 2026-12-08.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 11,796 | 78.09% |
+| Matching | 11,809 | 78.17% |
 | Partial | 367 | 2.43% |
-| Not started | 2,943 | 19.48% |
+| Not started | 2,930 | 19.40% |
 | **Total** | **15,106** | |
 
-Code matched: 2,101,592 of 3,333,344 bytes (63.05%).
+Code matched: 2,101,872 of 3,333,344 bytes (63.06%).
 
 ## Per-file summary
 
@@ -198,6 +198,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `camera/trigger/cameratriggerlist` | 18 | 0 | 0 | 18 |
 | `dirtysock/lobbyhasher` | 18 | 0 | 0 | 18 |
 | `fe/festateprofile` | 17 | 1 | 0 | 18 |
+| `object/parentmodifier` | 17 | 1 | 0 | 18 |
 | `object/rollermodifier` | 18 | 0 | 0 | 18 |
 | `sound/monitor` | 17 | 1 | 0 | 18 |
 | `ui/uilistbox` | 16 | 2 | 0 | 18 |
@@ -219,7 +220,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `main/crowdman2d` | 16 | 0 | 1 | 17 |
 | `main/gamemode` | 16 | 0 | 0 | 16 |
 | `main/ssxapp` | 16 | 0 | 1 | 17 |
-| `object/parentmodifier` | 15 | 1 | 0 | 16 |
 | `realcore/file/cmn/locatbig` | 15 | 1 | 0 | 16 |
 | `realcore/system/ps2/threads` | 16 | 0 | 0 | 16 |
 | `ui/uidef` | 16 | 0 | 0 | 16 |
@@ -377,6 +377,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/festatemainmenu` | 6 | 1 | 1 | 8 |
 | `fe/ovstateautosave` | 7 | 0 | 0 | 7 |
 | `fe/ovstatehiscorelist` | 7 | 0 | 0 | 7 |
+| `inline/avasplinemodifier_361AA8` | 7 | 0 | 0 | 7 |
 | `network/dsockchannel` | 7 | 0 | 0 | 7 |
 | `object/boostmodifier` | 6 | 1 | 0 | 7 |
 | `object/debouncenode` | 7 | 0 | 0 | 7 |
@@ -454,6 +455,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `path/aipath` | 5 | 0 | 0 | 5 |
 | `render/bxshadow` | 4 | 1 | 0 | 5 |
 | `render/playerlights` | 5 | 0 | 0 | 5 |
+| `render/ps2lightman` | 5 | 0 | 0 | 5 |
 | `shape/cmn/unpackf` | 3 | 2 | 0 | 5 |
 | `snd/cmn/smemman` | 5 | 0 | 0 | 5 |
 | `snd/cmn/ssysinit` | 5 | 0 | 0 | 5 |
@@ -542,7 +544,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `realcore/codec/cmn/unpack` | 2 | 1 | 0 | 3 |
 | `realcore/system/ps2/inittmr` | 3 | 0 | 0 | 3 |
 | `render/dmautil` | 3 | 0 | 0 | 3 |
-| `render/ps2lightman` | 3 | 0 | 0 | 3 |
 | `render/screentint` | 3 | 0 | 0 | 3 |
 | `shape/cmn/shpclone` | 3 | 0 | 0 | 3 |
 | `shape/cmn/shpsize` | 1 | 2 | 0 | 3 |
@@ -641,7 +642,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/bxLogPrint` | 1 | 0 | 0 | 1 |
 | `_Unknown/cAppModule_gainFocus` | 1 | 0 | 0 | 1 |
 | `_Unknown/cAppModule_purge` | 1 | 0 | 0 | 1 |
-| `_Unknown/cAvaSplineModifier_setBoundBox` | 1 | 0 | 0 | 1 |
 | `_Unknown/cBERules_reset` | 1 | 0 | 0 | 1 |
 | `_Unknown/cBXString_cBXString` | 1 | 0 | 0 | 1 |
 | `_Unknown/cBezierMan_construct` | 1 | 0 | 0 | 1 |
@@ -824,6 +824,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_001DF8E0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001DF960` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001DF988` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_001DFA88` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001DFAA0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001DFAA8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001DFAC0` | 1 | 0 | 0 | 1 |
@@ -1003,8 +1004,10 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_002C4198` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002C41D8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002D2790` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_002D37B8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002D37C0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002D37C8` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_002D37D0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002D39E0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002D3A28` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002D3AB8` | 1 | 0 | 0 | 1 |
@@ -2392,14 +2395,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cAsyncSys::ASYNCSYS_GetCurrOperationUserHandle` | Matching | 94.44% | 72 |
 | `cAsyncSys::ASYNCSYS_CancelCurrent` | Matching | 87.50% | 32 |
 | `cAsyncSys::ASYNCSYS_CancelAll` | Matching | 0.00% | 32 |
-
-### `_Unknown/cAvaSplineModifier_setBoundBox`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cAvaSplineModifier::setBoundBox(tBoundBox const &)` | Matching | 83.33% | 24 |
 
 ### `_Unknown/cAvalanche`
 
@@ -6460,7 +6455,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_001DFA88`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cFEStateRewardGalleryBase::getIconsFileName` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_001DFA90`
 
@@ -9728,7 +9727,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_002D37B8`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cMemCard::IsDeviceChanged(int)` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_002D37C0`
 
@@ -9748,7 +9751,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_002D37D0`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cMemCard::FileExistsError` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_002D39D8`
 
@@ -10986,14 +10993,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 0 matching, 0 partial, 1 not started (1 total)
 
-### `_Unknown/func_00357820`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_00357848`
-
-0 matching, 0 partial, 1 not started (1 total)
-
 ### `_Unknown/func_00358468`
 
 0 matching, 0 partial, 1 not started (1 total)
@@ -11271,30 +11270,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 0 matching, 0 partial, 1 not started (1 total)
 
 ### `_Unknown/func_003619D8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_00361AA8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_00361AD8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_00361AF8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_00361B00`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_00361B08`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_00361B10`
 
 0 matching, 0 partial, 1 not started (1 total)
 
@@ -12259,14 +12234,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cLightMan::ClearChannel(int)` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_00394C68`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_00394D10`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_00394D18`
 
 0 matching, 0 partial, 1 not started (1 total)
 
@@ -22440,6 +22407,20 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `cAvalanche::cAvalanche(void)` | Matching | 0.00% | 56 |
 
+### `inline/avasplinemodifier_361AA8`
+
+7 matching, 0 partial, 0 not started (7 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cAvaSplineModifier::~cAvaSplineModifier(void)` | Matching | 0.00% | 48 |
+| `cAvaSplineModifier::getBoundBox(void) const` | Matching | 0.00% | 8 |
+| `cAvaSplineModifier::setBoundBox(tBoundBox const &)` | Matching | 0.00% | 24 |
+| `cAvaSplineModifier::getRadius(void) const` | Matching | 0.00% | 8 |
+| `cAvaSplineModifier::setRadius(float)` | Matching | 0.00% | 8 |
+| `cAvaSplineModifier::getTransformType(void) const` | Matching | 0.00% | 8 |
+| `cAvaSplineModifier::getRootTransform` | Matching | 0.00% | 8 |
+
 ### `inline/being_140680`
 
 15 matching, 0 partial, 0 not started (15 total)
@@ -26001,7 +25982,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `object/parentmodifier`
 
-15 matching, 1 partial, 0 not started (16 total)
+17 matching, 1 partial, 0 not started (18 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -26010,6 +25991,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cMagnetModifier::cMagnetModifier(cBxReplayFrame *)` | Matching | 100.00% | 160 |
 | `cMagnetModifier::update` | Matching | 100.00% | 304 |
 | `cMagnetModifier::updateRootTransform` | Matching | 100.00% | 16 |
+| `cAvaSplineModifier::writeToReplayFrame(cBxReplayFrame *)` | Matching | 100.00% | 96 |
 | `cMagnetModifier::cMagnetModifier(tInstanceRecord *, t4Matrix const &, float, float)` | Matching | 99.97% | 120 |
 | `cAvaSplineModifier::cAvaSplineModifier(cBxReplayFrame *)` | Matching | 99.71% | 136 |
 | `cAvaSplineModifier::cAvaSplineModifier(tInstanceRecord *)` | Matching | 99.44% | 72 |
@@ -26021,6 +26003,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cParentModifier::updateIntersectInfo(tIntersectInfo &)` | Matching | 96.15% | 104 |
 | `cParentModifier::writeToReplayFrame(cBxReplayFrame *)` | Matching | 96.15% | 104 |
 | `cPositionModifier::writeToReplayFrame(cBxReplayFrame *)` | Matching | 92.86% | 56 |
+| `cAvaSplineModifier::update` | Matching | 90.00% | 40 |
 
 ### `object/particlenode`
 
@@ -27490,12 +27473,14 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `render/ps2lightman`
 
-3 matching, 0 partial, 0 not started (3 total)
+5 matching, 0 partial, 0 not started (5 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cPS2LightMan::GetLightObj(int)` | Matching | 100.00% | 16 |
 | `cPS2LightMan::Purge` | Matching | 100.00% | 40 |
+| `cPS2LightMan::ResetDynamicLights` | Matching | 100.00% | 8 |
+| `cPS2LightMan::GetDynamicLight` | Matching | 100.00% | 24 |
 | `cPS2LightMan::Init(int)` | Matching | 99.50% | 80 |
 
 ### `render/ps2scratchpad`

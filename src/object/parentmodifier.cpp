@@ -231,3 +231,19 @@ cAvaSplineModifier::cAvaSplineModifier(cBxReplayFrame* frame)
 }
 #endif
 
+INCLUDE_ASM("object/parentmodifier", update__18cAvaSplineModifier);
+#ifdef SKIP_ASM
+void cAvaSplineModifier::update()
+{
+    cObjectInterface::getAvaSplineTransform(Instance, Transform);
+}
+#endif
+
+INCLUDE_ASM("object/parentmodifier", writeToReplayFrame__18cAvaSplineModifierP14cBxReplayFrame);
+#ifdef SKIP_ASM
+void cAvaSplineModifier::writeToReplayFrame(cBxReplayFrame* frame)
+{
+    frame->writeReplayInstance(Instance);
+    frame->write(reinterpret_cast<const char*>(&BoundBox), 0x30);
+}
+#endif

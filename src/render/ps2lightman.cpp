@@ -29,3 +29,19 @@ void cPS2LightMan::Purge()
 }
 #endif
 
+INCLUDE_ASM("render/ps2lightman", ResetDynamicLights__12cPS2LightMan);
+#ifdef SKIP_ASM
+void cPS2LightMan::ResetDynamicLights()
+{
+    m_iDynLight = 0;
+}
+#endif
+
+INCLUDE_ASM("render/ps2lightman", GetDynamicLight__12cPS2LightMan);
+#ifdef SKIP_ASM
+// Hands out the next dynamic light slot.
+int cPS2LightMan::GetDynamicLight()
+{
+    return m_iStartDynLight + m_iDynLight++;
+}
+#endif
