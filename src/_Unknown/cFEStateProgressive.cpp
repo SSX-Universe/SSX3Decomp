@@ -7,6 +7,8 @@
 #include "ui/uiengine.h"
 #include "ui/uiscreen.h"
 #include "ui/uitext.h"
+#include "render/graphicsman.h"
+#include "bx/memman.h"
 
 // The start screen's progressive scan question (allocation tag "cFEStateProgressive"; retail vtable 0x0047CA18).
 
@@ -29,6 +31,22 @@ void cFEStateProgressive::onCreateScreen()
 #endif
 
 INCLUDE_ASM("_Unknown/cFEStateProgressive", onWidgetEvent__19cFEStateProgressiveP8cUIThingUi);
+#ifdef SKIP_ASM
+// "yes" switches to progressive scan; either answer opens the confirmation.
+void cFEStateProgressive::onWidgetEvent(cUIThing* widget, unsigned int event)
+{
+    if (widget && event == 5) {
+        if (widget->getHashName() == GetHashValue32("yes")) {
+            cUIState* verify = new ("cFEStateProgressiveVerifyPS2", 0, 0) cFEStateProgressiveVerifyPS2(getEngine(), false);
+            getEngine()->getStateStack()->push(verify);
+            D_004A5B80->SetDTV(true);
+        } else {
+            cUIState* verify = new ("cFEStateProgressiveVerifyPS2", 0, 0) cFEStateProgressiveVerifyPS2(getEngine(), true);
+            getEngine()->getStateStack()->push(verify);
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("_Unknown/cFEStateProgressive", onWidgetMenu__19cFEStateProgressiveP7cUIMenuUiUi);
 #ifdef SKIP_ASM

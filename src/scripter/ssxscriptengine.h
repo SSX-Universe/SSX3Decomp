@@ -139,6 +139,7 @@ public:
     bool OnInSeqLoop(cScriptPlayerMain* pPlayer);
     void OnInSeqRemoteDisconnect();
     void OnInSeqRemoteMessageSend(const char* message, int size);
+    bool IsInSeqReadyForRemotePlayCommands(int&); // PSP name; always true
     void OnInSeqRemoteScriptPlayerReady(cScriptPlayerMain* pPlayer);
     void OnInSeqRemoteScriptPlayerDiscard(cScriptPlayerMain* pPlayer);
     tScriptRequestInfo* CreateNewRequest(eScriptRequestType type);
@@ -178,6 +179,7 @@ public:
     void PauseVideo(bool pause);
     bool IsVideoOnLastFrame();
     bool IsVideoEngineBusy();
+    int IsVideoEnginePlaying(); // PSP name
 
     // The PSP build packs the bools into one word each of 1 byte; the PS2 ones are 4 bytes.
     /* 0x00 */ cMoviePlayer* mpPlayer;
@@ -480,6 +482,8 @@ public:
     void OnInSeqStop(cScriptPlayerMain* pPlayer);
     int PlayNISList(eNISList list, bool arg0, bool arg1);
     bool IsNISActive() { return mPlayingNISList != keNISList_Num; } // PSP name; inline on the PS2
+    int GetActiveNIS(); // PSP name; the eNISList playing
+    bool IsBankAvailable(int bank); // PSP name
     bool IsActiveNISSkippable();
     bool IsInTransportSequence();
     bool EndTransportSequence();

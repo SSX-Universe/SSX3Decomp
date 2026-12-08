@@ -830,11 +830,7 @@ segments:
       - [0x1463f0, cpp, _Unknown/cGameLoadState_2453F0]  # needs to be sorted
       - [0x146e30, cpp, _Unknown/cGameModeMan]
       - [0x146f00, cpp, inline/streampause_245F00]  # needs to be sorted
-      - [0x146f30, cpp, _Unknown/func_00245F30]  # needs to be sorted
-      - [0x146f50, cpp, _Unknown/func_00245F50]  # needs to be sorted
-      - [0x147098, cpp, _Unknown/func_00246098]  # needs to be sorted
-      - [0x1471e0, cpp, _Unknown/func_002461E0]  # needs to be sorted
-      - [0x147268, cpp, _Unknown/func_00246268]  # needs to be sorted
+      - [0x146f30, cpp, _Unknown/cFEStateProgressiveVerifyPS2]  # needs to be sorted
       - [0x147278, cpp, _Unknown/func_00246278]  # needs to be sorted
       - [0x1474e8, cpp, _Unknown/func_002464E8]  # needs to be sorted
       - [0x147cf8, cpp, _Unknown/func_00246CF8]  # needs to be sorted
@@ -941,10 +937,7 @@ segments:
       - [0x1694c0, cpp, _Unknown/func_002684C0]  # needs to be sorted
       - [0x169588, cpp, inline/event_268588]  # needs to be sorted
       - [0x1695e0, cpp, _Unknown/clone_002685E0]  # needs to be sorted
-      - [0x169658, cpp, _Unknown/func_00268658]  # needs to be sorted
-      - [0x169688, cpp, _Unknown/func_00268688]  # needs to be sorted
-      - [0x1696f0, cpp, _Unknown/func_002686F0]  # needs to be sorted
-      - [0x169720, cpp, _Unknown/func_00268720]  # needs to be sorted
+      - [0x169658, cpp, _Unknown/tUnknownSetupRowEvent]  # needs to be sorted
       - [0x169790, cpp, inline/event_268790]  # needs to be sorted
       - [0x1697c0, cpp, _Unknown/func_002687C0]  # needs to be sorted
       - [0x169890, cpp, _Unknown/cBXString_cBXString]  # needs to be sorted
@@ -984,10 +977,7 @@ segments:
       - [0x169ef0, cpp, _Unknown/func_00268EF0]  # needs to be sorted
       - [0x169f18, cpp, _Unknown/BuddyMan]
       - [0x16a008, cpp, _Unknown/cSetupMan]
-      - [0x16ada0, cpp, _Unknown/func_00269DA0]  # needs to be sorted
-      - [0x16adc0, cpp, _Unknown/func_00269DC0]  # needs to be sorted
-      - [0x16ae20, cpp, _Unknown/func_00269E20]  # needs to be sorted
-      - [0x16ae40, cpp, _Unknown/func_00269E40]  # needs to be sorted
+      - [0x16ada0, cpp, _Unknown/tUnknownSetupReadyEvent]  # needs to be sorted
       - [0x16aea0, cpp, _Unknown/func_00269EA0]  # needs to be sorted
       - [0x16aec0, cpp, path/aipath]
       - [0x16b070, cpp, path/trackpath]
@@ -1012,8 +1002,6 @@ segments:
       - [0x182018, cpp, scripter/scriptobjcammgr]
       - [0x182e80, cpp, scripter/bxscriptengine]
       - [0x183cd0, cpp, scripter/scriptobjtransition]
-      - [0x183f00, cpp, _Unknown/func_00282F00]  # needs to be sorted
-      - [0x183f30, cpp, _Unknown/func_00282F30]  # needs to be sorted
       - [0x183f60, cpp, scripter/scriptentity]
       - [0x184088, cpp, scripter/scriptentitycam]
       - [0x184200, cpp, scripter/scriptobj]
@@ -1034,9 +1022,7 @@ segments:
       - [0x1857b0, cpp, _Unknown/func_002847B0]  # needs to be sorted
       - [0x1857b8, cpp, _Unknown/func_002847B8]  # needs to be sorted
       - [0x1857c0, cpp, _Unknown/func_002847C0]  # needs to be sorted
-      - [0x1857c8, cpp, _Unknown/func_002847C8]  # needs to be sorted
-      - [0x1857d0, cpp, inline/scriptentity_2847D0]
-      - [0x1857d8, cpp, _Unknown/func_002847D8]  # needs to be sorted
+      - [0x1857c8, cpp, inline/scriptobj_2847C8]  # needs to be sorted
       - [0x1857e8, cpp, _Unknown/func_002847E8]  # needs to be sorted
       - [0x1857f0, cpp, _Unknown/func_002847F0]  # needs to be sorted
       - [0x1857f8, cpp, _Unknown/func_002847F8]  # needs to be sorted
@@ -1050,41 +1036,20 @@ segments:
       - [0x185838, cpp, _Unknown/func_00284838]  # needs to be sorted
       - [0x185840, cpp, _Unknown/func_00284840]  # needs to be sorted
       - [0x185848, cpp, _Unknown/func_00284848]  # needs to be sorted
-      - [0x185850, cpp, _Unknown/func_00284850]  # needs to be sorted
-      - [0x185858, cpp, _Unknown/func_00284858]  # needs to be sorted
-      - [0x185860, cpp, _Unknown/func_00284860]  # needs to be sorted
-      - [0x185868, cpp, _Unknown/func_00284868]  # needs to be sorted
+      - [0x185850, cpp, inline/scriptentity_284850]  # needs to be sorted
       - [0x185878, cpp, _Unknown/func_00284878]  # needs to be sorted
       - [0x185880, cpp, _Unknown/func_00284880]  # needs to be sorted
       - [0x185888, cpp, _Unknown/func_00284888]  # needs to be sorted
-      - [0x185890, cpp, _Unknown/func_00284890]  # needs to be sorted
-      - [0x185898, cpp, _Unknown/func_00284898]  # needs to be sorted
+      - [0x185890, cpp, inline/scriptentity_284890]  # needs to be sorted
       - [0x1858a0, cpp, _Unknown/cScriptObjCameraManager_dtor]  # needs to be sorted
       - [0x1858d0, cpp, _Unknown/func_002848D0]  # needs to be sorted
       - [0x1858d8, cpp, scripter/scriptobjgs]
-      - [0x185940, cpp, _Unknown/func_00284940]  # needs to be sorted
-      - [0x185948, cpp, _Unknown/func_00284948]  # needs to be sorted
       - [0x185950, cpp, inline/scriptobjevent_284950]
-      - [0x1859b8, cpp, _Unknown/func_002849B8]  # needs to be sorted
-      - [0x1859c0, cpp, _Unknown/func_002849C0]  # needs to be sorted
-      - [0x1859c8, cpp, _Unknown/func_002849C8]  # needs to be sorted
-      - [0x1859d8, cpp, _Unknown/func_002849D8]  # needs to be sorted
-      - [0x1859e0, cpp, _Unknown/func_002849E0]  # needs to be sorted
-      - [0x1859f0, cpp, _Unknown/func_002849F0]  # needs to be sorted
-      - [0x1859f8, cpp, _Unknown/func_002849F8]  # needs to be sorted
+      - [0x1859c8, cpp, _Unknown/cSSXScriptEngine_2849C8]  # needs to be sorted
       - [0x185a28, cpp, _Unknown/cScriptObjCamera]
       - [0x185aa8, cpp, inline/scriptobjtransition_284AA8]  # needs to be sorted
-      - [0x185ac8, cpp, _Unknown/func_00284AC8]  # needs to be sorted
-      - [0x185ad0, cpp, _Unknown/func_00284AD0]  # needs to be sorted
-      - [0x185ad8, cpp, _Unknown/func_00284AD8]  # needs to be sorted
-      - [0x185ae0, cpp, _Unknown/func_00284AE0]  # needs to be sorted
       - [0x185ae8, cpp, inline/scriptobjrider_284AE8]  # needs to be sorted
-      - [0x185b50, cpp, inline/scriptobjevent_284B50]
-      - [0x185b58, cpp, _Unknown/func_00284B58]  # needs to be sorted
-      - [0x185b60, cpp, _Unknown/func_00284B60]  # needs to be sorted
-      - [0x185b68, cpp, _Unknown/func_00284B68]  # needs to be sorted
-      - [0x185b70, cpp, _Unknown/func_00284B70]  # needs to be sorted
-      - [0x185b78, cpp, _Unknown/func_00284B78]  # needs to be sorted
+      - [0x185b50, cpp, inline/scriptobjrider_284B50]
       - [0x185b80, cpp, _Unknown/func_00284B80]  # needs to be sorted
       - [0x185ba0, cpp, sound/ssxAudio]
       - [0x18ad60, cpp, _Unknown/cSSXAudio_289D60]

@@ -143,6 +143,21 @@ public:
     virtual int onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int item); // 0x101 for event 6
 };
 
+// Confirms a display mode switch (allocation tag "cFEStateProgressiveVerifyPS2"; retail vtable 0x0047DA58).
+// Size 0x50. Unless it is confirmed in time, a switch to progressive scan goes back to interlaced.
+class cFEStateProgressiveVerifyPS2 : public cUIState {
+public:
+    cFEStateProgressiveVerifyPS2(cUIEngine* engine, bool interlaced) : cUIState(engine) { mInterlaced = interlaced; }
+    virtual void onCreateScreen();
+    virtual void onUpdate();
+    virtual void onWidgetEvent(cUIThing* widget, unsigned int event);
+    virtual int onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int item); // 0x101 for event 6
+
+    // Descriptive names (no PSP or prototype names).
+    /* 0x48 */ char mInterlaced; // the mode now shown (a byte, unlike the 4-byte bools)
+    /* 0x4C */ int mTimer;       // frames left to confirm progressive scan
+};
+
 class cStartScreen : public cLoadScreen {
 public:
     cStartScreen(eStartScreenType type);

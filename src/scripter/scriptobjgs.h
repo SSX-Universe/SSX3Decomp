@@ -17,6 +17,9 @@ public:
     virtual ~cScriptObjGS() {}
     virtual bool IsMatchingEntity(cScriptPlayerEntity* pEntity, int type);
     virtual void OnEndObjectUse(int playerId);
+    // PSP names; the out-of-line copies follow the destructor in scripter/scriptobjgs.
+    virtual int GetNumScriptEntities() { return 1; }
+    virtual cScriptEntity* GetScriptEntity(int index) { return this; }
     // Probably virtual; its slot isn't confirmed.
     void OnInSeqKeyEvent(cScriptPlayerEntity* pEntity, int channel, float time, int flags);
 };

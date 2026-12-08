@@ -50,7 +50,11 @@ public:
                        float outTime, float inTime, float holdTime);
     void SetCameraManager(cScriptObjCameraManager* pManager);
     bool IsInUseByPlayer(int playerID);
+    // Out-of-line copies in inline/scriptobjtransition_284AA8, in this order (PSP names).
     tScriptObjTransitionInfo* GetTransitionInfo() { return &mInfo; }
+    cScriptObjCameraManager* GetCameraManager() { return mpCameraManager; }
+    virtual int GetNumScriptEntities() { return 0; }
+    virtual cScriptEntity* GetScriptEntity(int index) { return 0; }
 
     /* 0x10 */ cScriptObjCameraManager* mpCameraManager;
     /* 0x14 */ int mPlayerID;

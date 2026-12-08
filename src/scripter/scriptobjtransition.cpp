@@ -1,5 +1,6 @@
 #include "common.h"
 #include "scripter/scriptobjtransition.h"
+#include "scripter/scriptobjcammgr.h"
 
 INCLUDE_ASM("scripter/scriptobjtransition", __20cScriptObjTransition);
 #ifdef SKIP_ASM
@@ -87,3 +88,18 @@ bool cScriptObjTransition::IsInUseByPlayer(int playerID)
 }
 #endif
 
+INCLUDE_ASM("scripter/scriptobjtransition", PauseObjScript__20cScriptObjTransition);
+#ifdef SKIP_ASM
+void cScriptObjTransition::PauseObjScript()
+{
+    mpCameraManager->PauseObjScript();
+}
+#endif
+
+INCLUDE_ASM("scripter/scriptobjtransition", ResumeObjScript__20cScriptObjTransition);
+#ifdef SKIP_ASM
+void cScriptObjTransition::ResumeObjScript()
+{
+    mpCameraManager->ResumeObjScript();
+}
+#endif

@@ -173,6 +173,8 @@ public:
     virtual bool IsMatchingEntity(cScriptPlayerEntity* pEntity, int type);
     cScriptPlayerEntity* GetPlayer() { return mpEntity; }
     int GetDatabaseID() { return mDBID; }
+    void SetDatabaseID(int id) { mDBID = id; }   // PSP name
+    void ClearDatabaseID() { mDBID = -1; }      // PSP name
 
     /* 0x0 */ // vtable pointer
     /* 0x4 */ int mDBID;
@@ -265,6 +267,7 @@ public:
     void OnInSeqRelease(cScriptPlayerEntity* pEntity, int type);
     bool IsMatchingEntity(cScriptPlayerEntity* pEntity, int type);
     void SetCameraManager(cScriptObjCameraManager* manager) { mpCamManager = manager; }
+    int GetSubType() { return mSubType; } // PSP name
 
     /* 0x0C */ int mSubType;
     /* 0x10 */ cScriptObjCameraManager* mpCamManager;
