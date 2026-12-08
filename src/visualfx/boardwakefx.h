@@ -5,6 +5,7 @@
 #include "vector.h"
 #include "argb.h"
 #include "ai/rider.h"
+class cReplayFramePtr;
 
 // One vertex of a wake strip. The PSP's tBoardWakeVertex is 0x20; the PS2 one has tBxVertex's layout and
 // member names (0x30), so the PSP names aren't used.
@@ -53,6 +54,9 @@ public:
     cBoardWakeFX();
     virtual ~cBoardWakeFX();
     void reset();
+    // Inline in July 17 (.gnu.linkonce.t); nothing calls them in retail.
+    void writeToReplayFrame(cReplayFramePtr* frame);
+    void readFromReplayFrame(cReplayFramePtr* frame);
     void createSeg(const tSurfData* surface, const t4Vector& pos);
     void fillCurrentSeg(const t4Vector& pos, const t4Vector& unused, float extraVelocityFactor);
     bool IsWakeActive();

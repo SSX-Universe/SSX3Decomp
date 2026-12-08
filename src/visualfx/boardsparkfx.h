@@ -4,6 +4,7 @@
 #include "common.h"
 #include "ai/rider.h"
 #include "render/graphicsman.h"
+class cReplayFramePtr;
 
 class cDynamicColourEmitter;
 struct tParticleData;
@@ -19,6 +20,9 @@ public:
     cBoardSparkFX();
     virtual ~cBoardSparkFX();
     void reset();
+    // Inline in July 17 (.gnu.linkonce.t); nothing calls them in retail.
+    void writeToReplayFrame(cReplayFramePtr* frame);
+    void readFromReplayFrame(cReplayFramePtr* frame);
     void update();
     void render();
 

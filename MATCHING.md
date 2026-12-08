@@ -11,12 +11,12 @@ Snapshot as of 2026-12-09.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 12,504 | 82.78% |
+| Matching | 12,513 | 82.83% |
 | Partial | 372 | 2.46% |
-| Not started | 2,230 | 14.76% |
+| Not started | 2,221 | 14.70% |
 | **Total** | **15,106** | |
 
-Code matched: 2,135,736 of 3,333,504 bytes (64.07%).
+Code matched: 2,136,024 of 3,333,504 bytes (64.08%).
 
 ## Per-file summary
 
@@ -535,6 +535,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `bx/md5` | 4 | 0 | 0 | 4 |
 | `dirtysock/cryptssc2` | 4 | 0 | 0 | 4 |
 | `fe/festateselectmultiplayermode` | 4 | 0 | 0 | 4 |
+| `inline/boardwakefx_2F7A70` | 4 | 0 | 0 | 4 |
 | `inline/cOVState_MAP_2212C8` | 4 | 0 | 0 | 4 |
 | `inline/cVisualEffect_2F7BF0` | 4 | 0 | 0 | 4 |
 | `inline/datamanager_2847A8` | 4 | 0 | 0 | 4 |
@@ -642,6 +643,8 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/fe` | 2 | 0 | 0 | 2 |
 | `fe/fesound` | 2 | 0 | 0 | 2 |
 | `fe/festatedebug` | 2 | 0 | 0 | 2 |
+| `inline/airstreamer_2F7B78` | 2 | 0 | 0 | 2 |
+| `inline/angerfx_2F7B28` | 2 | 0 | 0 | 2 |
 | `inline/animdelta_361DE0` | 2 | 0 | 0 | 2 |
 | `inline/banksys_2B9FB8` | 2 | 0 | 0 | 2 |
 | `inline/beintcharacter_15C6C8` | 2 | 0 | 0 | 2 |
@@ -650,7 +653,8 @@ Only files with at least one Matching or Partial function are listed here; files
 | `inline/beintplayer_15BC88` | 2 | 0 | 0 | 2 |
 | `inline/beintsavefile_15C6D8` | 2 | 0 | 0 | 2 |
 | `inline/bestaterace_15C870` | 2 | 0 | 0 | 2 |
-| `inline/boardwakefx_2F7A70` | 2 | 0 | 0 | 2 |
+| `inline/boardsparkfx_2F7AD8` | 2 | 0 | 0 | 2 |
+| `inline/boardtrailfx_2F7B00` | 2 | 0 | 0 | 2 |
 | `inline/boostnode_360AF0` | 2 | 0 | 0 | 2 |
 | `inline/conveyornode_361500` | 2 | 0 | 0 | 2 |
 | `inline/cutscenetransitionman_2F81B8` | 2 | 0 | 0 | 2 |
@@ -683,13 +687,17 @@ Only files with at least one Matching or Partial function are listed here; files
 | `inline/ovstateprofile_221D88` | 2 | 0 | 0 | 2 |
 | `inline/ovstates_221138` | 2 | 0 | 0 | 2 |
 | `inline/player_1446D0` | 2 | 0 | 0 | 2 |
+| `inline/playerindicatorfx_2F7B50` | 2 | 0 | 0 | 2 |
 | `inline/ps2gridmesh_396108` | 2 | 0 | 0 | 2 |
 | `inline/ps2main_320AD8` | 2 | 0 | 0 | 2 |
+| `inline/punchfx_2F7BA0` | 2 | 0 | 0 | 2 |
 | `inline/scriptentity_284890` | 2 | 0 | 0 | 2 |
 | `inline/scriptobjcammgr_2848A0` | 2 | 0 | 0 | 2 |
 | `inline/speechsys_2BACF0` | 2 | 0 | 0 | 2 |
+| `inline/speedboostfx_2F7EA0` | 2 | 0 | 0 | 2 |
 | `inline/ssxscriptengine_283DA0` | 2 | 0 | 0 | 2 |
 | `inline/transitions_2F80D8` | 2 | 0 | 0 | 2 |
+| `inline/trickboostfx_2F7EC8` | 2 | 0 | 0 | 2 |
 | `inline/uianimation_3A4778` | 2 | 0 | 1 | 3 |
 | `inline/uilistbox_3A65A0` | 2 | 0 | 0 | 2 |
 | `inline/uiscreen_3A5D48` | 2 | 0 | 0 | 2 |
@@ -853,15 +861,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_002E3578` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002E3668` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002F7A60` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_002F7AB0` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_002F7AD8` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_002F7B00` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_002F7B28` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_002F7B50` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_002F7B78` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_002F7BA0` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_002F7EA0` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_002F7EC8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002F7EF0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002F7EF8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002F7FC8` | 1 | 0 | 0 | 1 |
@@ -5214,115 +5213,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `func_002F7A60()` | Matching | 100.00% | 8 |
 
-### `_Unknown/func_002F7AB0`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_002F7AB0()` | Matching | 100.00% | 8 |
-
-### `_Unknown/func_002F7AB8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_002F7AD8`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_002F7AD8()` | Matching | 100.00% | 8 |
-
-### `_Unknown/func_002F7AE0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_002F7B00`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_002F7B00()` | Matching | 100.00% | 8 |
-
-### `_Unknown/func_002F7B08`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_002F7B28`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_002F7B28()` | Matching | 100.00% | 8 |
-
-### `_Unknown/func_002F7B30`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_002F7B50`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_002F7B50()` | Matching | 100.00% | 8 |
-
-### `_Unknown/func_002F7B58`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_002F7B78`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_002F7B78()` | Matching | 100.00% | 8 |
-
-### `_Unknown/func_002F7B80`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_002F7BA0`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_002F7BA0()` | Matching | 100.00% | 8 |
-
-### `_Unknown/func_002F7BA8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
 ### `_Unknown/func_002F7BC8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_002F7EA0`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_002F7EA0()` | Matching | 100.00% | 8 |
-
-### `_Unknown/func_002F7EA8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_002F7EC8`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_002F7EC8()` | Matching | 100.00% | 8 |
-
-### `_Unknown/func_002F7ED0`
 
 0 matching, 0 partial, 1 not started (1 total)
 
@@ -16560,6 +16451,15 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `tAIFwdDiff::tAIFwdDiff(void)` | Matching | 100.00% | 152 |
 
+### `inline/airstreamer_2F7B78`
+
+2 matching, 0 partial, 0 not started (2 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cAirStreamerFX::writeToReplayFrame(cReplayFramePtr *)` | Matching | 100.00% | 8 |
+| `cAirStreamerFX::readFromReplayFrame(cReplayFramePtr *)` | Matching | 87.50% | 32 |
+
 ### `inline/aivisualeffectsman_2F8340`
 
 1 matching, 0 partial, 0 not started (1 total)
@@ -16567,6 +16467,15 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cAIVisualEffectsMan::~cAIVisualEffectsMan(void)` | Matching | 0.00% | 48 |
+
+### `inline/angerfx_2F7B28`
+
+2 matching, 0 partial, 0 not started (2 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cAngerFX::writeToReplayFrame(cReplayFramePtr *)` | Matching | 100.00% | 8 |
+| `cAngerFX::readFromReplayFrame(cReplayFramePtr *)` | Matching | 87.50% | 32 |
 
 ### `inline/animcombo_361D88`
 
@@ -16884,13 +16793,33 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cBezierMan::GetPatchDist` | Matching | 100.00% | 8 |
 | `cBezierMan::AddPatch(tPatchRecord *, unsigned char const *, int const *, bool, tLightMats *)` | Matching | 100.00% | 40 |
 
-### `inline/boardwakefx_2F7A70`
+### `inline/boardsparkfx_2F7AD8`
 
 2 matching, 0 partial, 0 not started (2 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `cBoardSparkFX::writeToReplayFrame(cReplayFramePtr *)` | Matching | 100.00% | 8 |
+| `cBoardSparkFX::readFromReplayFrame(cReplayFramePtr *)` | Matching | 87.50% | 32 |
+
+### `inline/boardtrailfx_2F7B00`
+
+2 matching, 0 partial, 0 not started (2 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cBoardTrailFX::writeToReplayFrame(cReplayFramePtr *)` | Matching | 100.00% | 8 |
+| `cBoardTrailFX::readFromReplayFrame(cReplayFramePtr *)` | Matching | 87.50% | 32 |
+
+### `inline/boardwakefx_2F7A70`
+
+4 matching, 0 partial, 0 not started (4 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
 | `cBoardWakeFX::GetChunkySprayVelocity` | Matching | 100.00% | 48 |
+| `cBoardWakeFX::writeToReplayFrame(cReplayFramePtr *)` | Matching | 100.00% | 8 |
+| `cBoardWakeFX::readFromReplayFrame(cReplayFramePtr *)` | Matching | 87.50% | 32 |
 | `cBoardWakeFX::IsWakeActive` | Matching | 75.00% | 16 |
 
 ### `inline/boltonfxinterface_2F81E0`
@@ -18787,6 +18716,15 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `cMissionRider::~cMissionRider(void)` | Matching | 0.00% | 432 |
 
+### `inline/playerindicatorfx_2F7B50`
+
+2 matching, 0 partial, 0 not started (2 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cPlayerIndicatorFX::writeToReplayFrame(cReplayFramePtr *)` | Matching | 100.00% | 8 |
+| `cPlayerIndicatorFX::readFromReplayFrame(cReplayFramePtr *)` | Matching | 87.50% | 32 |
+
 ### `inline/ps2bezierman_394BC0`
 
 12 matching, 0 partial, 2 not started (14 total)
@@ -18846,6 +18784,15 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `cPS2ExecutionMan::~cPS2ExecutionMan(void)` | Matching | 100.00% | 48 |
 | `cPS2ExecutionMan::getCurrentThreadId` | Matching | 87.50% | 32 |
+
+### `inline/punchfx_2F7BA0`
+
+2 matching, 0 partial, 0 not started (2 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cPunchFX::writeToReplayFrame(cReplayFramePtr *)` | Matching | 100.00% | 8 |
+| `cPunchFX::readFromReplayFrame(cReplayFramePtr *)` | Matching | 87.50% | 32 |
 
 ### `inline/radarriderinfo_21CB70`
 
@@ -19157,6 +19104,15 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cSpeechSys::GetSpeechVolumeIdentifier(int, char *)` | Matching | 100.00% | 8 |
 | `cSpeechSys::UpdateSpeechVolume(int, int, int)` | Matching | 100.00% | 8 |
 
+### `inline/speedboostfx_2F7EA0`
+
+2 matching, 0 partial, 0 not started (2 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cSpeedBoostFX::writeToReplayFrame(cReplayFramePtr *)` | Matching | 100.00% | 8 |
+| `cSpeedBoostFX::readFromReplayFrame(cReplayFramePtr *)` | Matching | 87.50% | 32 |
+
 ### `inline/splinemodifier_361B18`
 
 10 matching, 0 partial, 0 not started (10 total)
@@ -19359,6 +19315,15 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `cWipe_TObj::~cWipe_TObj(void)` | Matching | 100.00% | 48 |
 | `cCircle_TObj::~cCircle_TObj(void)` | Matching | 100.00% | 48 |
+
+### `inline/trickboostfx_2F7EC8`
+
+2 matching, 0 partial, 0 not started (2 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cTrickBoostFX::writeToReplayFrame(cReplayFramePtr *)` | Matching | 100.00% | 8 |
+| `cTrickBoostFX::readFromReplayFrame(cReplayFramePtr *)` | Matching | 87.50% | 32 |
 
 ### `inline/tube_396838`
 

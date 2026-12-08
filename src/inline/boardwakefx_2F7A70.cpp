@@ -18,3 +18,18 @@ t4Vector cBoardWakeFX::GetChunkySprayVelocity()
     return mWakeLines[mCurrentWakeLine].mVel[mWakeLineSegs - 1];
 }
 #endif
+
+INCLUDE_ASM("inline/boardwakefx_2F7A70", writeToReplayFrame__12cBoardWakeFXP15cReplayFramePtr);
+#ifdef SKIP_ASM
+void cBoardWakeFX::writeToReplayFrame(cReplayFramePtr* frame)
+{
+}
+#endif
+
+INCLUDE_ASM("inline/boardwakefx_2F7A70", readFromReplayFrame__12cBoardWakeFXP15cReplayFramePtr);
+#ifdef SKIP_ASM
+void cBoardWakeFX::readFromReplayFrame(cReplayFramePtr* frame)
+{
+    reset();
+}
+#endif

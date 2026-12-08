@@ -4,6 +4,7 @@
 #include "common.h"
 #include "ai/rider.h"
 #include "argb.h"
+class cReplayFramePtr;
 
 // The pulsing indicator over a player (PSP name). The PSP's members (PulseAng, MinColor, MaxColor,
 // CurColor) aren't mapped to the PS2 yet.
@@ -17,6 +18,9 @@ public:
     // PSP names, by their place after the destructor and their callers (cRiderHandler::resetRiderFX,
     // updateRiderFX, renderRiderFX). The PSP versions take the rider; the PS2 uses its cRider base.
     void reset();
+    // Inline in July 17 (.gnu.linkonce.t); nothing calls them in retail.
+    void writeToReplayFrame(cReplayFramePtr* frame);
+    void readFromReplayFrame(cReplayFramePtr* frame);
     void update();
     void render();
     /* 0x04 */ float PulseAng;

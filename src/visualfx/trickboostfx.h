@@ -3,6 +3,7 @@
 
 #include "common.h"
 #include "ai/rider.h"
+class cReplayFramePtr;
 
 // The blur trails of a trick boost (PSP name; the PSP's cRiderHandler holds two as members, the PS2 derives
 // from one). Only mPositionBuffer of the PSP's members is mapped to the PS2 so far.
@@ -16,6 +17,9 @@ public:
     // PSP names, by their place after the destructor and their callers (cRiderHandler::resetRiderFX,
     // updateRiderFX, renderRiderFX). The PSP versions take the rider; the PS2 uses its cRider base.
     void reset();
+    // Inline in July 17 (.gnu.linkonce.t); nothing calls them in retail.
+    void writeToReplayFrame(cReplayFramePtr* frame);
+    void readFromReplayFrame(cReplayFramePtr* frame);
     void update();
     void render();
     /* 0x004 */ int mAttachedLeftSparkleID; // PSP 0x0 (the PS2 shifts everything by the 4-byte cRider pointer)

@@ -999,29 +999,19 @@ segments:
       - [0x1f8a60, cpp, _Unknown/func_002F7A60]  # needs to be sorted
       - [0x1f8a68, cpp, _Unknown/tParticleEmitter_ctor]  # needs to be sorted
       - [0x1f8a70, cpp, inline/boardwakefx_2F7A70]  # needs to be sorted
-      - [0x1f8ab0, cpp, _Unknown/func_002F7AB0]  # needs to be sorted
-      - [0x1f8ab8, cpp, _Unknown/func_002F7AB8]  # needs to be sorted
-      - [0x1f8ad8, cpp, _Unknown/func_002F7AD8]  # needs to be sorted
-      - [0x1f8ae0, cpp, _Unknown/func_002F7AE0]  # needs to be sorted
-      - [0x1f8b00, cpp, _Unknown/func_002F7B00]  # needs to be sorted
-      - [0x1f8b08, cpp, _Unknown/func_002F7B08]  # needs to be sorted
-      - [0x1f8b28, cpp, _Unknown/func_002F7B28]  # needs to be sorted
-      - [0x1f8b30, cpp, _Unknown/func_002F7B30]  # needs to be sorted
-      - [0x1f8b50, cpp, _Unknown/func_002F7B50]  # needs to be sorted
-      - [0x1f8b58, cpp, _Unknown/func_002F7B58]  # needs to be sorted
-      - [0x1f8b78, cpp, _Unknown/func_002F7B78]  # needs to be sorted
-      - [0x1f8b80, cpp, _Unknown/func_002F7B80]  # needs to be sorted
-      - [0x1f8ba0, cpp, _Unknown/func_002F7BA0]  # needs to be sorted
-      - [0x1f8ba8, cpp, _Unknown/func_002F7BA8]  # needs to be sorted
+      - [0x1f8ad8, cpp, inline/boardsparkfx_2F7AD8]
+      - [0x1f8b00, cpp, inline/boardtrailfx_2F7B00]
+      - [0x1f8b28, cpp, inline/angerfx_2F7B28]
+      - [0x1f8b50, cpp, inline/playerindicatorfx_2F7B50]
+      - [0x1f8b78, cpp, inline/airstreamer_2F7B78]
+      - [0x1f8ba0, cpp, inline/punchfx_2F7BA0]
       - [0x1f8bc8, cpp, _Unknown/func_002F7BC8]  # needs to be sorted
       - [0x1f8bd0, cpp, inline/lensfx_2F7BD0]  # needs to be sorted
       - [0x1f8be0, cpp, inline/replay_2F7BE0]  # needs to be sorted
       - [0x1f8bf0, cpp, inline/cVisualEffect_2F7BF0]
       - [0x1f8c38, cpp, inline/avalanche_2F7C38]
-      - [0x1f8ea0, cpp, _Unknown/func_002F7EA0]  # needs to be sorted
-      - [0x1f8ea8, cpp, _Unknown/func_002F7EA8]  # needs to be sorted
-      - [0x1f8ec8, cpp, _Unknown/func_002F7EC8]  # needs to be sorted
-      - [0x1f8ed0, cpp, _Unknown/func_002F7ED0]  # needs to be sorted
+      - [0x1f8ea0, cpp, inline/speedboostfx_2F7EA0]
+      - [0x1f8ec8, cpp, inline/trickboostfx_2F7EC8]
       - [0x1f8ef0, cpp, _Unknown/func_002F7EF0]  # needs to be sorted
       - [0x1f8ef8, cpp, _Unknown/func_002F7EF8]  # needs to be sorted
       - [0x1f8f00, cpp, _Unknown/func_002F7F00]  # needs to be sorted
