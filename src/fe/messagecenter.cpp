@@ -379,10 +379,10 @@ INCLUDE_ASM("fe/messagecenter", func_001E34D8__Fi);
 // The record after this one when it is in the same category, else -1.
 int func_001E34D8(int item)
 {
+    const tUnknownMessageRecord* a = &D_004C6C08[item];
     int next = item + 1;
     int result = -1;
     const tUnknownMessageRecord* b = &D_004C6C08[next];
-    const tUnknownMessageRecord* a = &D_004C6C08[item];
     if (b->Category == a->Category) {
         result = next;
     }

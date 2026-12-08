@@ -837,12 +837,18 @@ void cSSXAudio::func_0028F000()
 
 INCLUDE_ASM("sound/ssxmusic", func_0028F108__9cSSXAudioP6cRider);
 #ifdef SKIP_ASM
+// 63.93%, see docs/problematic_functions.md. Retail clears Unknown628C on both paths (the store sits after the
+// branch's label), with a 0 held in a0, and returns 1 or the level's own 0. The earlier best form (76.79%) only
+// cleared it when the level was non-zero, which is not what retail does:
+//     bool restart = GetCharacterLevel(rider) != 0;
+//     if (restart) {
+//         Unknown628C = 0;
+//     }
+//     return restart;
 int cSSXAudio::func_0028F108(cRider* rider)
 {
     bool restart = GetCharacterLevel(rider) != 0;
-    if (restart) {
-        Unknown628C = 0;
-    }
+    Unknown628C = 0;
     return restart;
 }
 #endif

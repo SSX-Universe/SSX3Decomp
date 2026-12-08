@@ -8,7 +8,6 @@ void* MEM_findcontaining(const void* address);
 
 INCLUDE_ASM("mem/memcontain", MEM_findcontaining);
 #ifdef SKIP_ASM
-// 97.06%: only retail's alignment nop before the block loop is missing (see docs/problematic_functions.md).
 // The goto loop and the separate bottom-block load give retail's branches and registers.
 void* MEM_findcontaining(const void* address)
 {
@@ -17,6 +16,9 @@ void* MEM_findcontaining(const void* address)
         if (mem) {
             MEMBLOCK* block = mem->bottomblock;
             block = block->next;
+            // An empty do/while(0), as a compiled-out macro would leave: it aligns the loop label as retail does.
+            do {
+            } while (0);
         next:
             if (block != 0) {
                 char* data = reinterpret_cast<char*>(block + 1);

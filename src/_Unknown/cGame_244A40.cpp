@@ -253,8 +253,7 @@ void cGame::updateAI()
     }
     TheBucketMan.updateBucket(4);
     // Not in the PSP build: the views stay put while an input replay plays back.
-    bool inputPlayback = Replay->isPlayback() && Replay->State == kPlaybackInput;
-    if (!inputPlayback) {
+    if (!(Replay->isPlayback() && Replay->isPlaybackInput())) {
         ViewMan->updateAll();
     }
     mUpdateTick++;
