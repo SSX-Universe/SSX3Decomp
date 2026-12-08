@@ -1063,7 +1063,7 @@ void cFEStateNetConfig::onWidgetEvent(cUIThing* widget, unsigned int event)
             func_001B5268(0);
             break;
         case 6:
-            func_001A86E8(0);
+            setFEPath(0);
             func_001A8A40(new ("cFEStateMainMenu", 0, 0) cFEStateMainMenu(mpEngine));
             break;
         default:

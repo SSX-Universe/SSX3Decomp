@@ -32,7 +32,7 @@ public:
     // True on the online path (D_004A1A70 == 1).
     bool fePathIsOnline();
     // Unnamed, with no callers (see docs/unnamed_symbols.md).
-    static int func_001DE878(); // the front end's path (D_004A1A70)
+    static int getFEPath(); // July 17 name; returns the front end's path (D_004A1A70)
     void func_001DE890();       // sets Unknown6B0
     void func_001DE8A0(int value); // sets Unknown6C4
     cFEStateNet(cUIEngine* engine, cUIState* parentState);
@@ -130,8 +130,9 @@ public:
     /* 0x6C8 */ list<const online::Event*, BXAllocator<online::Event*> > Unknown6C8; // events held back
 };
 
-// Stores the front-end path (D_004A1A70); path 0 also resets the buddy connection (unnamed).
-void func_001A86E8(int path);
+// Stores the front-end path (D_004A1A70; getFEPath reads it); path 0 also resets the buddy connection.
+// descriptive name
+void setFEPath(int path);
 
 // An online screen between cFEStateNet and cFEStateNetAccountMem (retail vtable 0x0046B6F8, constructor
 // 0x001ABF70; no source name). It shows the "Blank" screen and overrides func_001DE870 and updateSkip.

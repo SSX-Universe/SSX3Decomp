@@ -32,7 +32,7 @@ INCLUDE_ASM("inline/ssxapp_2438F0", getUserName__7cSSXApp);
 
 INCLUDE_ASM("inline/ssxapp_2438F0", getPassword__7cSSXApp);
 
-INCLUDE_ASM("inline/ssxapp_2438F0", func_002439B8);
+INCLUDE_ASM("inline/ssxapp_2438F0", getNetMan__7cSSXApp);
 
 INCLUDE_ASM("inline/ssxapp_2438F0", getConsoleConfig__7cSSXApp);
 

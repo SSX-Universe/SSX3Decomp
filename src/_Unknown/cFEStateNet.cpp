@@ -25,9 +25,9 @@ bool cFEStateNet::func_001DE870()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/cFEStateNet", func_001DE878__11cFEStateNet);
+INCLUDE_ASM("_Unknown/cFEStateNet", getFEPath__11cFEStateNet);
 #ifdef SKIP_ASM
-int cFEStateNet::func_001DE878()
+int cFEStateNet::getFEPath()
 {
     return D_004A1A70;
 }

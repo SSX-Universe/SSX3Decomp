@@ -5,10 +5,15 @@
 #include "util/menu.h"
 #include "render/font.h"
 #include "string.h"
+#include "util/bxustr.h"
+#include "bx/hashname.h"
+#include "sound/audiointerface.h"
+#include "sound/ssxaudio.h"
+#include "sound/musicsys.h"
 
 INCLUDE_ASM("_Unknown/cOVStateHUD1P", __13cOVStateHUD1PP9cUIEnginei);
 #ifdef SKIP_ASM
-cOVStateHUD1P::cOVStateHUD1P(cUIEngine* engine, int unknown) : cUIState(engine), Unknown3D4(0), Unknown3D8(0)
+cOVStateHUD1P::cOVStateHUD1P(cUIEngine* engine, int unknown) : cUIState(engine), mbHideHUD(0), mHideHUDOV(0)
 {
 }
 #endif
@@ -18,6 +23,92 @@ INCLUDE_ASM("_Unknown/cOVStateHUD1P", onCreateScreen__13cOVStateHUD1P);
 INCLUDE_ASM("_Unknown/cOVStateHUD1P", onUpdate__13cOVStateHUD1P);
 
 INCLUDE_ASM("_Unknown/cOVStateHUD1P", handleEvent__13cOVStateHUD1PiPv);
+#ifdef SKIP_ASM
+// The HUD's events (numbers have no names): hiding the HUD, the current song title, the event state, the on-screen
+// message and the network status line.
+// 95.51%: see docs/problematic_functions.md (_Unknown/cOVStateHUD1P).
+int cOVStateHUD1P::handleEvent(int event, void* data)
+{
+    switch (event) {
+    case 0:
+        mbHideHUD = 1;
+        break;
+    case 1:
+        mbHideHUD = 0;
+        break;
+    case 2:
+        mHideHUDOV = 0;
+        break;
+    case 3:
+        mHideHUDOV++;
+        break;
+    case 4:
+        if (mHideHUDOV > 0) {
+            mHideHUDOV--;
+        }
+        break;
+    case 12:
+        mRenderFlags |= 0x20000;
+        mMessageFrame = 0;
+        strcpy(mMessage, (const unsigned short*)data);
+        break;
+    case 13:
+        mMessage[0] = 0;
+        mMessageFrame = 0;
+        mRenderFlags &= ~0x20000;
+        break;
+    case 14:
+        mRenderFlags |= 0x40000;
+        strcpy(mNetStatusMessage, (const unsigned short*)data);
+        break;
+    case 15:
+        mNetStatusMessage[0] = 0;
+        mRenderFlags &= ~0x40000;
+        break;
+    case 5: {
+        mRenderFlags &= ~0x10000;
+        const char* title = cAudioInterface::bxAudio()->GetMusicSys()->func_002B40F0(-1);
+        unsigned int hash = 0xF0000000;
+        if (title && title[0]) {
+            mRenderFlags |= 0x10000;
+            hash = GetHashValue32(title);
+        }
+        if (!(mRenderFlags & 0x10000) || hash != mLastSongNameHashId) {
+            mLastSongNameHashId = hash;
+            mBigRadioAnimFrame = -1.0f;
+            mBigRadioBkgdAnimFrame = 0;
+            mBigRadioTextAnimFrame = 0;
+            mBigRadioTextLinesNum = 0;
+            mBigRadioTextLineSongIndexMax = 0;
+        }
+        break;
+    }
+    case 6:
+        mEventStateHFX = 0;
+        mEventStateData = 8;
+        mEventStateAdditionalData = 0;
+        break;
+    case 7:
+        mRenderFlags &= 0xFFBDC3FF;
+        mLastMissionID = 0xFFFFFFFF;
+        mEventStateData = 0x50;
+        mEventStateHFX = 0;
+        mMessageFrame = 0;
+        mMessage[0] = 0;
+        break;
+    case 8:
+        Unknown168 = 0;
+        Unknown160 = 1;
+        break;
+    case 9:
+        Unknown160 = 0;
+        Unknown168 = 0;
+        Unknown164 = 0;
+        break;
+    }
+    return 0;
+}
+#endif
 
 INCLUDE_ASM("_Unknown/cOVStateHUD1P", onRender2D__13cOVStateHUD1P);
 

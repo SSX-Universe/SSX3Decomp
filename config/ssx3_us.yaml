@@ -256,8 +256,7 @@ segments:
       - [0x7afc8, cpp, fe/debugfe]
       - [0x80df0, cpp, fe/feinput]
       - [0x81508, cpp, _Unknown/cScreenKeyboard]  # needs to be sorted
-      - [0x82090, cpp, _Unknown/func_00181090]  # needs to be sorted
-      - [0x82148, cpp, fe/festatecharselect]
+      - [0x82090, cpp, fe/festatecharselect]
       - [0x827e8, cpp, fe/festatecharsetup]
       - [0x86a18, cpp, fe/festatecredits]
       - [0x87518, cpp, fe/festatedebug]
@@ -268,8 +267,7 @@ segments:
       - [0x8fa98, cpp, _Unknown/cFEStateProfileSelect_onCreateScreen]  # needs to be sorted
       - [0x8fb40, cpp, _Unknown/func_0018EB40]  # needs to be sorted
       - [0x8fca0, cpp, fe/festateprofile]
-      - [0x91858, cpp, _Unknown/func_00190858]  # needs to be sorted
-      - [0x918c0, cpp, fe/festateriderbio]
+      - [0x91858, cpp, fe/festateriderbio]
       - [0x92360, cpp, fe/festateruleselect]
       - [0x95498, cpp, fe/festatetitle]
       - [0x95a60, cpp, fe/festatemainmenu]
@@ -569,8 +567,6 @@ segments:
       - [0x146f00, cpp, inline/streampause_245F00]  # needs to be sorted
       - [0x146f30, cpp, _Unknown/cFEStateProgressiveVerifyPS2]  # needs to be sorted
       - [0x147278, cpp, inline/cGameLoadState_246278]  # needs to be sorted
-      - [0x1474e8, cpp, _Unknown/func_002464E8]  # needs to be sorted
-      - [0x147cf8, cpp, _Unknown/func_00246CF8]  # needs to be sorted
       - [0x1482c0, cpp, _Unknown/cFELoadState_InitwidgetMultiP]  # needs to be sorted
       - [0x148ab0, cpp, inline/festateload_247AB0]  # needs to be sorted
       - [0x148e20, cpp, _Unknown/func_00247E20]  # needs to be sorted

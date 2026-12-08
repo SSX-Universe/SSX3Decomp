@@ -11,6 +11,17 @@
 #include <stdio.h>
 #include "ui/uitext.h"
 #include "fe/fereal.h"
+#include "fe/fecustom.h"
+
+INCLUDE_ASM("fe/festateriderbio", __16cFEStateRiderBioP9cUIEnginec);
+#ifdef SKIP_ASM
+cFEStateRiderBio::cFEStateRiderBio(cUIEngine* engine, char userNum) : cFEState(engine)
+{
+    setHashName(0xF);
+    mUserNum = userNum;
+    mCtrlBits = static_cast<cFECustom*>(getEngine()->getCustomInterface())->getPlayerCtrlMask(userNum);
+}
+#endif
 
 INCLUDE_ASM("fe/festateriderbio", onCreateScreen__16cFEStateRiderBio);
 #ifdef SKIP_ASM
