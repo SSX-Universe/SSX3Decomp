@@ -11,12 +11,12 @@ Snapshot as of 2026-12-08.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 11,671 | 77.26% |
+| Matching | 11,762 | 77.86% |
 | Partial | 366 | 2.42% |
-| Not started | 3,069 | 20.32% |
+| Not started | 2,978 | 19.71% |
 | **Total** | **15,106** | |
 
-Code matched: 2,098,824 of 3,333,344 bytes (62.96%).
+Code matched: 2,101,176 of 3,333,344 bytes (63.04%).
 
 ## Per-file summary
 
@@ -81,6 +81,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/cSndPlayOpts` | 46 | 0 | 0 | 46 |
 | `fe/festatecharequip` | 42 | 4 | 1 | 47 |
 | `wscript/wscriptprocess` | 46 | 0 | 0 | 46 |
+| `_Unknown/cUIInput` | 45 | 0 | 0 | 45 |
 | `input/inputparse` | 45 | 0 | 0 | 45 |
 | `network/gamecomm` | 41 | 4 | 0 | 45 |
 | `render/particle` | 40 | 5 | 1 | 46 |
@@ -88,6 +89,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `online/sharedloginman` | 43 | 1 | 1 | 45 |
 | `sound/speechsys` | 40 | 3 | 0 | 43 |
 | `path/pathsys` | 42 | 0 | 0 | 42 |
+| `fe/feinput` | 41 | 0 | 0 | 41 |
 | `tagfile/tagfile` | 39 | 2 | 0 | 41 |
 | `visualfx/avalanche` | 38 | 3 | 0 | 41 |
 | `world/worldcache` | 40 | 1 | 0 | 41 |
@@ -420,6 +422,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `sound/controller` | 5 | 1 | 0 | 6 |
 | `util/huffread` | 5 | 1 | 0 | 6 |
 | `visualfx/boardtrailfx` | 6 | 0 | 1 | 7 |
+| `_Unknown/cFEInput` | 5 | 0 | 0 | 5 |
 | `_Unknown/cFEPopupOptionReset` | 5 | 0 | 0 | 5 |
 | `_Unknown/cFEPopupScreenPos` | 5 | 0 | 0 | 5 |
 | `_Unknown/cFEPopupVideoCalibration` | 5 | 0 | 0 | 5 |
@@ -800,6 +803,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_001DB778` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001DB918` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001DCCA8` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_001DCCF8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001DCFC8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001DD0C8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001DD2F0` | 1 | 0 | 0 | 1 |
@@ -906,7 +910,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_001E1080` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001E1088` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001E10E8` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_001E12A8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001E1450` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001E1458` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001E1548` | 1 | 0 | 0 | 1 |
@@ -2879,6 +2882,18 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFEFlowState::setNumStates(char)` | Matching | 95.77% | 104 |
 | `cFEFlowState::purge` | Matching | 93.75% | 64 |
 
+### `_Unknown/cFEInput`
+
+5 matching, 0 partial, 0 not started (5 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cFEInput::cFEInput(void)` | Matching | 0.00% | 40 |
+| `cFEInput::~cFEInput(void)` | Matching | 0.00% | 48 |
+| `cFEInput::getKeyReady(void) const` | Matching | 0.00% | 8 |
+| `cFEInput::getVKey(void) const` | Matching | 0.00% | 8 |
+| `cFEInput::getAsciiKey(void) const` | Matching | 0.00% | 8 |
+
 ### `_Unknown/cFELoadHintState_onCreateScreen`
 
 1 matching, 0 partial, 0 not started (1 total)
@@ -4539,6 +4554,58 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cUIGroup::traverseRecurse(cListOperator *)` | Matching | 100.00% | 96 |
 | `cUIGroup::~cUIGroup(void)` | Matching | 0.00% | 144 |
 
+### `_Unknown/cUIInput`
+
+45 matching, 0 partial, 0 not started (45 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cUIInput::~cUIInput(void)` | Matching | 0.00% | 48 |
+| `cUIInput::getState(char) const` | Matching | 0.00% | 8 |
+| `cUIInput::isStart(void) const` | Matching | 0.00% | 8 |
+| `cUIInput::isSelect(void) const` | Matching | 0.00% | 8 |
+| `cUIInput::isNext(void) const` | Matching | 0.00% | 8 |
+| `cUIInput::isPrevious(void) const` | Matching | 0.00% | 8 |
+| `cUIInput::isOption(void) const` | Matching | 0.00% | 8 |
+| `cUIInput::isMisc(void) const` | Matching | 0.00% | 8 |
+| `cUIInput::isNextHeld(void) const` | Matching | 0.00% | 8 |
+| `cUIInput::isPreviousHeld(void) const` | Matching | 0.00% | 8 |
+| `cUIInput::isOptionHeld(void) const` | Matching | 0.00% | 8 |
+| `cUIInput::isMiscHeld(void) const` | Matching | 0.00% | 8 |
+| `cUIInput::isNextReleased(void) const` | Matching | 0.00% | 8 |
+| `cUIInput::isPreviousReleased(void) const` | Matching | 0.00% | 8 |
+| `cUIInput::isOptionReleased(void) const` | Matching | 0.00% | 8 |
+| `cUIInput::isMiscReleased(void) const` | Matching | 0.00% | 8 |
+| `cUIInput::isUp(void) const` | Matching | 0.00% | 8 |
+| `cUIInput::isDown(void) const` | Matching | 0.00% | 8 |
+| `cUIInput::isLeft(void) const` | Matching | 0.00% | 8 |
+| `cUIInput::isRight(void) const` | Matching | 0.00% | 8 |
+| `cUIInput::isUpHeld(void) const` | Matching | 0.00% | 8 |
+| `cUIInput::isDownHeld(void) const` | Matching | 0.00% | 8 |
+| `cUIInput::isLeftHeld(void) const` | Matching | 0.00% | 8 |
+| `cUIInput::isRightHeld(void) const` | Matching | 0.00% | 8 |
+| `cUIInput::isRShift1(void) const` | Matching | 0.00% | 8 |
+| `cUIInput::isRShift2(void) const` | Matching | 0.00% | 8 |
+| `cUIInput::isLShift1(void) const` | Matching | 0.00% | 8 |
+| `cUIInput::isLShift2(void) const` | Matching | 0.00% | 8 |
+| `cUIInput::isRShift1Held(void) const` | Matching | 0.00% | 8 |
+| `cUIInput::isRShift2Held(void) const` | Matching | 0.00% | 8 |
+| `cUIInput::isLShift1Held(void) const` | Matching | 0.00% | 8 |
+| `cUIInput::isLShift2Held(void) const` | Matching | 0.00% | 8 |
+| `cUIInput::isCamZoom(void) const` | Matching | 0.00% | 8 |
+| `cUIInput::isCamPan(void) const` | Matching | 0.00% | 8 |
+| `cUIInput::isCamRotate(void) const` | Matching | 0.00% | 8 |
+| `cUIInput::getCamZoom(void) const` | Matching | 0.00% | 16 |
+| `cUIInput::getCamPan(void) const` | Matching | 0.00% | 16 |
+| `cUIInput::getCamRotate(void) const` | Matching | 0.00% | 16 |
+| `cUIInput::keyPressed(void) const` | Matching | 0.00% | 8 |
+| `cUIInput::getKeyReady(void) const` | Matching | 0.00% | 8 |
+| `cUIInput::getVKey(void) const` | Matching | 0.00% | 8 |
+| `cUIInput::getAsciiKey(void) const` | Matching | 0.00% | 8 |
+| `cUIInput::setPadNum(unsigned char)` | Matching | 0.00% | 8 |
+| `cUIInput::isActive` | Matching | 0.00% | 8 |
+| `cUIInput::update` | Matching | 0.00% | 8 |
+
 ### `_Unknown/cUIListBox_3A5658`
 
 6 matching, 0 partial, 3 not started (9 total)
@@ -5861,170 +5928,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 0 matching, 0 partial, 1 not started (1 total)
 
-### `_Unknown/func_0017FDF0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_0017FE80`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_0017FEA0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_0017FEC0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_0017FEE0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_0017FF00`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_0017FF20`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_0017FF40`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_0017FF60`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_0017FF80`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_0017FFA0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_0017FFC0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_0017FFE0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_00180000`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_00180020`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_00180040`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_00180060`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_00180080`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001800A0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001800C0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001800E0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_00180100`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_00180120`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_00180140`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_00180160`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_00180180`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001801A0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001801C0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001801E0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_00180200`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_00180220`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_00180240`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_00180260`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_00180280`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001802A0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001802C0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001802E0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_00180300`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_00180478`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_00180498`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001804B8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
 ### `_Unknown/func_00180508`
 
 0 matching, 0 partial, 1 not started (1 total)
@@ -6295,7 +6198,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_001DCCF8`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cUIInput::setKey(int)` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_001DCEA0`
 
@@ -6336,26 +6243,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `ChallengeResponseMenu<cDebugLobbyScreen::OnAcceptChallenge, cDebugLobbyScreen::OnDeclineChallenge>::~ChallengeResponseMenu(void)` | Matching | 0.00% | 128 |
-
-### `_Unknown/func_001DD508`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001DD530`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001DD560`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001DD568`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001DD570`
-
-0 matching, 0 partial, 1 not started (1 total)
 
 ### `_Unknown/func_001DD578`
 
@@ -7952,190 +7839,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 ### `_Unknown/func_001E1100`
 
 0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001E1108`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001E1138`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001E1140`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001E1148`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001E1150`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001E1158`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001E1160`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001E1168`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001E1170`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001E1178`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001E1180`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001E1188`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001E1190`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001E1198`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001E11A0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001E11A8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001E11B0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001E11B8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001E11C0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001E11C8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001E11D0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001E11D8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001E11E0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001E11E8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001E11F0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001E11F8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001E1200`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001E1208`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001E1210`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001E1218`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001E1220`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001E1228`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001E1230`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001E1238`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001E1240`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001E1248`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001E1258`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001E1268`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001E1278`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001E1280`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001E1288`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001E1290`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001E1298`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001E12A0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001E12A8`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_001E12A8()` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_001E12B0`
 
@@ -22293,6 +21996,54 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cKeyboardPopup::onGainFocus(cUIState *)` | Matching | 95.45% | 88 |
 | `cKeyboardPopup::setScale(cUIText *)` | Matching | 95.45% | 88 |
 | `cKeyboardPopup::setIncludeKey(eScreenFullKeyboard, bool, eKeyStateType)` | Matching | 93.75% | 64 |
+
+### `fe/feinput`
+
+41 matching, 0 partial, 0 not started (41 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cFEInput::isStart(void) const` | Matching | 100.00% | 32 |
+| `cFEInput::isSelect(void) const` | Matching | 100.00% | 32 |
+| `cFEInput::isNext(void) const` | Matching | 100.00% | 32 |
+| `cFEInput::isPrevious(void) const` | Matching | 100.00% | 32 |
+| `cFEInput::isOption(void) const` | Matching | 100.00% | 32 |
+| `cFEInput::isMisc(void) const` | Matching | 100.00% | 32 |
+| `cFEInput::isNextHeld(void) const` | Matching | 100.00% | 32 |
+| `cFEInput::isPreviousHeld(void) const` | Matching | 100.00% | 32 |
+| `cFEInput::isOptionHeld(void) const` | Matching | 100.00% | 32 |
+| `cFEInput::isMiscHeld(void) const` | Matching | 100.00% | 32 |
+| `cFEInput::isNextReleased(void) const` | Matching | 100.00% | 32 |
+| `cFEInput::isPreviousReleased(void) const` | Matching | 100.00% | 32 |
+| `cFEInput::isOptionReleased(void) const` | Matching | 100.00% | 32 |
+| `cFEInput::isMiscReleased(void) const` | Matching | 100.00% | 32 |
+| `cFEInput::isUp(void) const` | Matching | 100.00% | 32 |
+| `cFEInput::isDown(void) const` | Matching | 100.00% | 32 |
+| `cFEInput::isLeft(void) const` | Matching | 100.00% | 32 |
+| `cFEInput::isRight(void) const` | Matching | 100.00% | 32 |
+| `cFEInput::isUpHeld(void) const` | Matching | 100.00% | 32 |
+| `cFEInput::isDownHeld(void) const` | Matching | 100.00% | 32 |
+| `cFEInput::isLeftHeld(void) const` | Matching | 100.00% | 32 |
+| `cFEInput::isRightHeld(void) const` | Matching | 100.00% | 32 |
+| `cFEInput::isRShift1(void) const` | Matching | 100.00% | 32 |
+| `cFEInput::isRShift2(void) const` | Matching | 100.00% | 32 |
+| `cFEInput::isLShift1(void) const` | Matching | 100.00% | 32 |
+| `cFEInput::isLShift2(void) const` | Matching | 100.00% | 32 |
+| `cFEInput::isRShift1Held(void) const` | Matching | 100.00% | 32 |
+| `cFEInput::isRShift2Held(void) const` | Matching | 100.00% | 32 |
+| `cFEInput::isLShift1Held(void) const` | Matching | 100.00% | 32 |
+| `cFEInput::isLShift2Held(void) const` | Matching | 100.00% | 32 |
+| `cFEInput::isCamZoom(void) const` | Matching | 100.00% | 32 |
+| `cFEInput::isCamPan(void) const` | Matching | 100.00% | 32 |
+| `cFEInput::isCamRotate(void) const` | Matching | 100.00% | 32 |
+| `cFEInput::getCamZoom(void) const` | Matching | 100.00% | 32 |
+| `cFEInput::getCamPan(void) const` | Matching | 100.00% | 32 |
+| `cFEInput::getCamRotate(void) const` | Matching | 100.00% | 32 |
+| `cFEInput::isActive` | Matching | 100.00% | 32 |
+| `cFEInput::update` | Matching | 99.95% | 80 |
+| `cFEInput::setPadNum(unsigned char)` | Matching | 99.88% | 32 |
+| `cFEInput::keyPressed(void) const` | Matching | 98.94% | 376 |
+| `cFEInput::getState(char) const` | Matching | 96.94% | 144 |
 
 ### `fe/felocale`
 

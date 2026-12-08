@@ -73,7 +73,7 @@ void cFEStateNetHelpPopup::onUpdate()
     bool held = false;
     for (int i = 0; i < 2; i++) {
         cInput* input = SSXApp->getInput(i);
-        if (input->isActive() && input->getValue(kIS_UIUpHeld) != 0.0f) {
+        if (input->isActive() && input->getValue(kIS_UIOptionHeld) != 0.0f) {
             held = true;
         }
     }

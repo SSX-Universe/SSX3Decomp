@@ -126,7 +126,7 @@ float cInputMap::func_00321010(cInputPad* pad, int state, eButtonModifiers modif
 
 INCLUDE_ASM("input/inputmap", getState__9cInputMapP9cInputPadi);
 #ifdef SKIP_ASM
-int cInputMap::getState(cInputPad* pad, int state)
+bool cInputMap::getState(cInputPad* pad, int state)
 {
     cInputExec exec;
     return exec.execute(pad, &OpCodeBuf[MapOffset[state]]) != 0.0f;

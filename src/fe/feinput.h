@@ -1,13 +1,16 @@
 #ifndef FE_FEINPUT_H
 #define FE_FEINPUT_H
 
+#pragma interface
+
 #include "common.h"
 #include "ui/uiinput.h"
 
 class cInput;
 
 // The front end's UI input, read from a cInput (PSP name and members; July 17 has _vt$8cFEInput). Size 0x1C.
-// Only what decompiled code uses is declared.
+// Retail vtable 0x0046D1D0. The inlines are emitted once (#pragma implementation in _Unknown/cFEInput); the
+// overrides read the UI input states of the pad's cInput.
 class cFEInput : public cUIInput {
 public:
     cFEInput()
@@ -17,7 +20,51 @@ public:
         miVKey = 0;
         miAsciiKey = 0;
     }
-    virtual ~cFEInput();
+    virtual ~cFEInput() {}
+    virtual bool getState(char key) const;
+    virtual bool isStart() const;
+    virtual bool isSelect() const;
+    virtual bool isNext() const;
+    virtual bool isPrevious() const;
+    virtual bool isOption() const;
+    virtual bool isMisc() const;
+    virtual bool isNextHeld() const;
+    virtual bool isPreviousHeld() const;
+    virtual bool isOptionHeld() const;
+    virtual bool isMiscHeld() const;
+    virtual bool isNextReleased() const;
+    virtual bool isPreviousReleased() const;
+    virtual bool isOptionReleased() const;
+    virtual bool isMiscReleased() const;
+    virtual bool isUp() const;
+    virtual bool isDown() const;
+    virtual bool isLeft() const;
+    virtual bool isRight() const;
+    virtual bool isUpHeld() const;
+    virtual bool isDownHeld() const;
+    virtual bool isLeftHeld() const;
+    virtual bool isRightHeld() const;
+    virtual bool isRShift1() const;
+    virtual bool isRShift2() const;
+    virtual bool isLShift1() const;
+    virtual bool isLShift2() const;
+    virtual bool isRShift1Held() const;
+    virtual bool isRShift2Held() const;
+    virtual bool isLShift1Held() const;
+    virtual bool isLShift2Held() const;
+    virtual bool isCamZoom() const;
+    virtual bool isCamPan() const;
+    virtual bool isCamRotate() const;
+    virtual float getCamZoom() const;
+    virtual float getCamPan() const;
+    virtual float getCamRotate() const;
+    virtual bool keyPressed() const;
+    virtual bool getKeyReady() const { return mbKeyReady; }
+    virtual int getVKey() const { return miVKey; }
+    virtual int getAsciiKey() const { return miAsciiKey; }
+    virtual void setPadNum(unsigned char padNum);
+    virtual bool isActive();
+    virtual void update();
 
     /* 0x0C */ bool mbKeyReady;
     /* 0x10 */ int miVKey;

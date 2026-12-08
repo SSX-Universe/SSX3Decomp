@@ -1256,15 +1256,14 @@ bool cOVState_REPLAY::onInputBegin(cUIInput* input)
     if (input->getPadNum() != SSXApp->getGame()->getReplay()->PadNum) {
         return true;
     }
-    // The PS2's input states 0xCA-0xCC are the PSP's kIS_ReplayMenuUp, kIS_ReplayMenuDown and kIS_ReplayTimeLine.
-    if (!mShowPopupMenu && SSXApp->getInput(input->getPadNum())->getState(static_cast<eInputStates>(0xCA))) {
+    if (!mShowPopupMenu && SSXApp->getInput(input->getPadNum())->getState(kIS_ReplayMenuUp)) {
         if (mBottom_y == mMaxBottom_y || mBottom_ydiff == 4) {
             sound->playSound(2);
         }
         mBottom_ydiff = -4;
         return true;
     }
-    if (!mShowPopupMenu && SSXApp->getInput(input->getPadNum())->getState(static_cast<eInputStates>(0xCB))) {
+    if (!mShowPopupMenu && SSXApp->getInput(input->getPadNum())->getState(kIS_ReplayMenuDown)) {
         if (mBottom_y == mMinBottom_y || mBottom_ydiff == -4) {
             sound->playSound(2);
         }
@@ -1319,7 +1318,7 @@ bool cOVState_REPLAY::onInputBegin(cUIInput* input)
         menu->mDisableDirSound = true;
         return true;
     }
-    if (!mShowPopupMenu && SSXApp->getInput(input->getPadNum())->getState(static_cast<eInputStates>(0xCC))) {
+    if (!mShowPopupMenu && SSXApp->getInput(input->getPadNum())->getState(kIS_ReplayTimeLine)) {
         sound->playSound(6);
         mTimeLineHidden = !mTimeLineHidden;
         if (mTimeLineHidden) {

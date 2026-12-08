@@ -227,9 +227,9 @@ void cManualChaseAlgorithm::update()
     cChaseSetup setup;
     setupChaseData(setup, 0.27136135f, 0.9f, 0.29420722f, 0.851393f, 0.85f, 0.97f, 0.1f, 0.6f);
     cInput* input = SSXApp->getInput(SSXApp->getGame()->getReplay()->PadNum);
-    float forward = input->getValue(kIS_TestCameraFB);
-    float side = input->getValue(kIS_TestCameraLR);
-    float zoom = -input->getValue(kIS_TestCameraOnOff);
+    float forward = input->getValue(kIS_ChaseManualCamHeading);
+    float side = input->getValue(kIS_ChaseManualCamPitch);
+    float zoom = -input->getValue(kIS_ChaseManualCamStrafe);
     forward *= EA::Math::fAbs(forward);
     side *= EA::Math::fAbs(side);
     zoom *= EA::Math::fAbs(zoom);

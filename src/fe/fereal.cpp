@@ -309,8 +309,8 @@ void cRealFE::update()
                 for (int i = 0; i < 2; i++) {
                     cInput* input = SSXApp->Inputs[i];
                     if (input->isActive()
-                        && (input->getState(static_cast<eInputStates>(0x70))
-                            || input->getState(static_cast<eInputStates>(0x7A)))) {
+                        && (input->getState(kIS_UIStart)
+                            || input->getState(kIS_UINext))) {
                         finished = true;
                         break;
                     }

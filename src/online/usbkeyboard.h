@@ -27,6 +27,9 @@ extern cUsbKeyboard* D_004A33F0;
 // Create and destroy D_004A33F0 (unnamed; see docs/unnamed_symbols.md).
 void func_00266788();
 void func_002667C0();
+// Reads a key from a keyboard (unnamed; see docs/unnamed_symbols.md): true when one was ready, with its
+// Windows virtual key and ASCII code.
+bool func_00266BA8(void* keyboard, int port, int* vkey, int* asciiKey);
 // The library's per-keyboard callback (unnamed; see docs/unnamed_symbols.md).
 void func_002668A8(int keyboard, int unknown);
 
