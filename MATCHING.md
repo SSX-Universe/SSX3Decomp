@@ -11,12 +11,12 @@ Snapshot as of 2026-12-09.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 12,428 | 82.27% |
+| Matching | 12,440 | 82.35% |
 | Partial | 369 | 2.44% |
-| Not started | 2,309 | 15.29% |
+| Not started | 2,297 | 15.21% |
 | **Total** | **15,106** | |
 
-Code matched: 2,130,832 of 3,333,504 bytes (63.92%).
+Code matched: 2,131,168 of 3,333,504 bytes (63.93%).
 
 ## Per-file summary
 
@@ -257,6 +257,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/felocale` | 14 | 0 | 0 | 14 |
 | `fe/ovstatenewrecord` | 13 | 1 | 2 | 16 |
 | `inline/parentmodifier_3618C8` | 14 | 0 | 0 | 14 |
+| `inline/particle_3965C0` | 14 | 0 | 0 | 14 |
 | `inline/uitextscroll_3A63E0` | 14 | 0 | 0 | 14 |
 | `object/animnode` | 14 | 0 | 0 | 14 |
 | `object/keyframeanim` | 12 | 2 | 0 | 14 |
@@ -924,8 +925,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_00396190` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00396198` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003961A0` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_003965F8` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_00396600` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00396918` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00396920` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00396958` | 1 | 0 | 0 | 1 |
@@ -6633,62 +6632,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 0 matching, 0 partial, 1 not started (1 total)
 
 ### `_Unknown/func_003965B8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_003965C0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_003965C8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_003965D0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_003965E0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_003965F0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_003965F8`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cDynamicEmitter::subEmitterId(void) const` | Matching | 100.00% | 8 |
-
-### `_Unknown/func_00396600`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cDynamicEmitter::enabled(void) const` | Matching | 100.00% | 8 |
-
-### `_Unknown/func_00396608`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_00396618`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_00396658`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_00396698`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_003966D8`
 
 0 matching, 0 partial, 1 not started (1 total)
 
@@ -18735,13 +18678,26 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cParentModifier::~cParentModifier(void)` | Matching | 0.00% | 48 |
 | `cParentModifier::setParent(tInstanceRecord *)` | Matching | 0.00% | 8 |
 
-### `inline/particle_3965E8`
+### `inline/particle_3965C0`
 
-0 matching, 0 partial, 1 not started (1 total)
+14 matching, 0 partial, 0 not started (14 total)
 
-### `inline/particle_396610`
-
-0 matching, 0 partial, 1 not started (1 total)
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cStaticEmitter::getBoundBox(void) const` | Matching | 0.00% | 8 |
+| `cStaticEmitter::getPosition(void) const` | Matching | 0.00% | 8 |
+| `cStaticEmitter::setPosition(t4Vector const &)` | Matching | 0.00% | 16 |
+| `cBaseClass_DynamicEmitter::getBaseEmitter(void) const` | Matching | 0.00% | 8 |
+| `cBaseClass_DynamicEmitter::setSeed(float)` | Matching | 0.00% | 8 |
+| `cBaseClass_DynamicEmitter::numSubEmitters(void) const` | Matching | 0.00% | 8 |
+| `cBaseClass_DynamicEmitter::subEmitterId(void) const` | Matching | 0.00% | 8 |
+| `cBaseClass_DynamicEmitter::enabled(void) const` | Matching | 0.00% | 8 |
+| `cBaseClass_DynamicEmitter::setEnabled(bool)` | Matching | 0.00% | 8 |
+| `cBaseClass_DynamicEmitter::getEnabledCount(void) const` | Matching | 0.00% | 8 |
+| `cBaseClass_DynamicEmitter::getSubEmitterPosition(int) const` | Matching | 0.00% | 64 |
+| `cBaseClass_DynamicEmitter::getSubEmitterVelocity(int) const` | Matching | 0.00% | 64 |
+| `cBaseClass_DynamicEmitter::getSubEmitterPositionVelocity(int, t4Vector const *&, t4Vector const *&) const` | Matching | 0.00% | 64 |
+| `cBaseClass_DynamicEmitter::getSubEmitterPositionVelocity(int, t4Vector &, t4Vector &) const` | Matching | 0.00% | 72 |
 
 ### `inline/particlenode_361D50`
 
