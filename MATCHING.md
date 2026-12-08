@@ -11,12 +11,12 @@ Snapshot as of 2026-12-08.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 11,964 | 79.20% |
+| Matching | 11,979 | 79.30% |
 | Partial | 368 | 2.44% |
-| Not started | 2,774 | 18.36% |
+| Not started | 2,759 | 18.26% |
 | **Total** | **15,106** | |
 
-Code matched: 2,106,424 of 3,333,344 bytes (63.19%).
+Code matched: 2,106,720 of 3,333,344 bytes (63.20%).
 
 ## Per-file summary
 
@@ -240,6 +240,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/feasyncfile` | 14 | 0 | 0 | 14 |
 | `fe/felocale` | 14 | 0 | 0 | 14 |
 | `fe/ovstatenewrecord` | 13 | 1 | 2 | 16 |
+| `inline/uitextscroll_3A63E0` | 14 | 0 | 0 | 14 |
 | `inline/wscriptman_30D260` | 14 | 0 | 15 | 29 |
 | `object/animnode` | 14 | 0 | 0 | 14 |
 | `object/keyframeanim` | 12 | 2 | 0 | 14 |
@@ -343,6 +344,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/cFEPopupSelectMultiplayerMode` | 8 | 0 | 0 | 8 |
 | `_Unknown/cOVState_AUTOSAVE` | 8 | 0 | 0 | 8 |
 | `_Unknown/cTypeObjNode` | 8 | 0 | 0 | 8 |
+| `_Unknown/cUITextScroll` | 8 | 0 | 0 | 8 |
 | `ai/dangerman` | 8 | 0 | 0 | 8 |
 | `ai/focusbox` | 8 | 0 | 1 | 9 |
 | `ai/motion/handplantmotion` | 7 | 1 | 0 | 8 |
@@ -373,7 +375,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/cAnimNode` | 7 | 0 | 0 | 7 |
 | `_Unknown/cFloatingNode` | 7 | 0 | 0 | 7 |
 | `_Unknown/cListNode` | 7 | 0 | 0 | 7 |
-| `_Unknown/cUITextScroll` | 7 | 0 | 1 | 8 |
 | `_Unknown/cWScriptCacheEntry` | 7 | 0 | 0 | 7 |
 | `ai/aigroup` | 7 | 0 | 0 | 7 |
 | `ai/control/handplantcontrol` | 6 | 1 | 0 | 7 |
@@ -4321,7 +4322,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/cUITextScroll`
 
-7 matching, 0 partial, 1 not started (8 total)
+8 matching, 0 partial, 0 not started (8 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -4332,6 +4333,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cUITextScroll::setUnicode(bool)` | Matching | 100.00% | 32 |
 | `cUITextScroll::setShadowColour(tARGB *)` | Matching | 100.00% | 40 |
 | `cUITextScroll::~cUITextScroll(void)` | Matching | 99.72% | 144 |
+| `cUITextScroll::hasShadow(void) const` | Matching | 0.00% | 16 |
 
 ### `_Unknown/cUIText_dtor`
 
@@ -12443,62 +12445,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cUISlider::setKnobObject(cUIThing *)` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_003A6250`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_003A63E0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_003A6400`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_003A6420`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_003A6440`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_003A6460`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_003A6480`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_003A6490`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_003A64A0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_003A64C8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_003A64D0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_003A64D8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_003A64E0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_003A64E8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_003A64F0`
 
 0 matching, 0 partial, 1 not started (1 total)
 
@@ -23148,6 +23094,27 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cUIState::setPopup(bool)` | Matching | 0.00% | 32 |
 | `cUIState::isVisible(void) const` | Matching | 0.00% | 16 |
 | `cUIState::setVisible(bool)` | Matching | 0.00% | 32 |
+
+### `inline/uitextscroll_3A63E0`
+
+14 matching, 0 partial, 0 not started (14 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cUITextScroll::first` | Matching | 0.00% | 32 |
+| `cUITextScroll::last` | Matching | 0.00% | 32 |
+| `cUITextScroll::getByIndex(int)` | Matching | 0.00% | 32 |
+| `cUITextScroll::addToFront(cListNode *)` | Matching | 0.00% | 32 |
+| `cUITextScroll::addToEnd(cListNode *)` | Matching | 0.00% | 32 |
+| `cUITextScroll::setChatWindowMode` | Matching | 0.00% | 16 |
+| `cUITextScroll::isChatWindowMode(void) const` | Matching | 0.00% | 16 |
+| `cUITextScroll::setSelectedColour(tARGB const &)` | Matching | 0.00% | 40 |
+| `cUITextScroll::setScrollBar(cUIScrollBar *)` | Matching | 0.00% | 8 |
+| `cUITextScroll::setLinesOffset(unsigned short)` | Matching | 0.00% | 8 |
+| `cUITextScroll::getLinesOffset(void) const` | Matching | 0.00% | 8 |
+| `cUITextScroll::getLineSize(void) const` | Matching | 0.00% | 8 |
+| `cUITextScroll::setSelectedIndex(unsigned short)` | Matching | 0.00% | 8 |
+| `cUITextScroll::getSelectedIndex(void) const` | Matching | 0.00% | 8 |
 
 ### `inline/uithing_3A47A8`
 

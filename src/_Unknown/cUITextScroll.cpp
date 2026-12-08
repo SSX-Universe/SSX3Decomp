@@ -1,3 +1,7 @@
+// Mixed unit: hasShadow is the out-of-line copy of an inline in ui/uitextscroll.h (see src/inline/README.md).
+#ifdef SKIP_ASM
+#pragma implementation "uitextscroll.h"
+#endif
 #include "common.h"
 #include "ui/uitextscroll.h"
 
@@ -25,7 +29,7 @@ void cUITextScroll::setFontIndex(unsigned char font)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/cUITextScroll", func_003A6358);
+INCLUDE_ASM("_Unknown/cUITextScroll", hasShadow__C13cUITextScroll);
 
 INCLUDE_ASM("_Unknown/cUITextScroll", isUnicode__C13cUITextScroll);
 #ifdef SKIP_ASM
