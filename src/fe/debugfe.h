@@ -90,7 +90,7 @@ public:
 // A page of the debug front end.
 class cDebugScreen {
 public:
-    virtual ~cDebugScreen() {} // inline on the PS2 (no out-of-line copy)
+    virtual ~cDebugScreen() {} // out-of-line copy in _Unknown/cAppModule (#pragma implementation)
     virtual void update();
     virtual void draw();
 };

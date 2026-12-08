@@ -55,7 +55,7 @@ INCLUDE_ASM("_Unknown/cRider", func_00140910);
 
 INCLUDE_ASM("_Unknown/cRider", setVelocity__6cRiderRC8t4Vector);
 
-INCLUDE_ASM("_Unknown/cRider", func_00140928);
+INCLUDE_ASM("_Unknown/cRider", getRoot__C6cRider);
 
 INCLUDE_ASM("_Unknown/cRider", getGroundNormal__C6cRider);
 
@@ -101,9 +101,9 @@ INCLUDE_ASM("_Unknown/cRider", setPreviousRanking__6cRideri);
 
 INCLUDE_ASM("_Unknown/cRider", getPreviousRanking__6cRider);
 
-INCLUDE_ASM("_Unknown/cRider", func_00140AC0);
+INCLUDE_ASM("_Unknown/cRider", setRaceUnfinished__6cRider);
 
-INCLUDE_ASM("_Unknown/cRider", func_00140AD0);
+INCLUDE_ASM("_Unknown/cRider", setFinishedRace__6cRider);
 
 INCLUDE_ASM("_Unknown/cRider", isPastFinishLine__C6cRider);
 

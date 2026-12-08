@@ -409,6 +409,7 @@ public:
     void initPath(bool unknown);
     void updateBoundBox(t4Vector* box);
     void setVelocity(const t4Vector& velocity) { Velocity = velocity; }
+    t4Matrix getRoot() const { return RiderRoot; } // PSP name
     int getLaunchDelaySecs() { return mLaunchDelaySecs; }
     bool isLocal() const { return Local; }
     bool isLocalHuman() const { return Human && Local; } // PSP inline
@@ -574,6 +575,13 @@ public:
     void setTotalPathDistance(float distance) { TotalPathDistance = distance; }
     void setPreviousRanking(int ranking) { PrevRanking = ranking; }
     int getPreviousRanking() { return PrevRanking; } // descriptive
+    void setRaceUnfinished() { PostFinishSec = -1.0f; } // PSP name
+    void setFinishedRace() // PSP name
+    {
+        if (PostFinishSec < 0.0f) {
+            PostFinishSec = 0.0f;
+        }
+    }
     void setStartTick(int tick) { StartTick = tick; } // descriptive
     int getStartTick() { return StartTick; } // descriptive
     void setFinishTick(int tick) { FinishTick = tick; }

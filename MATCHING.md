@@ -11,12 +11,12 @@ Snapshot as of 2026-12-08.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 12,025 | 79.60% |
+| Matching | 12,070 | 79.91% |
 | Partial | 367 | 2.43% |
-| Not started | 2,714 | 17.97% |
-| **Total** | **15,106** | |
+| Not started | 2,668 | 17.66% |
+| **Total** | **15,105** | |
 
-Code matched: 2,107,184 of 3,333,344 bytes (63.22%).
+Code matched: 2,108,056 of 3,333,024 bytes (63.25%).
 
 ## Per-file summary
 
@@ -41,7 +41,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `sound/ssxSpeech` | 101 | 1 | 0 | 102 |
 | `be/beintreward` | 101 | 0 | 0 | 101 |
 | `render/ps2graphicsman` | 78 | 18 | 37 | 133 |
-| `_Unknown/cRider` | 92 | 0 | 7 | 99 |
+| `_Unknown/cRider` | 95 | 0 | 4 | 99 |
 | `util/bxps2memcard` | 91 | 0 | 2 | 93 |
 | `fe/festatenetaccount` | 85 | 3 | 1 | 89 |
 | `fe/festatenetmainmenu` | 83 | 5 | 0 | 88 |
@@ -88,6 +88,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `render/particle` | 40 | 5 | 1 | 46 |
 | `fe/festatecharsetup` | 41 | 3 | 0 | 44 |
 | `online/sharedloginman` | 43 | 1 | 1 | 45 |
+| `_Unknown/cFEStateRewardGallery` | 43 | 0 | 6 | 49 |
 | `sound/speechsys` | 40 | 3 | 0 | 43 |
 | `path/pathsys` | 42 | 0 | 0 | 42 |
 | `fe/feinput` | 41 | 0 | 0 | 41 |
@@ -116,6 +117,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `dirtysock/tags` | 29 | 6 | 10 | 45 |
 | `fe/festateruleselect` | 35 | 0 | 0 | 35 |
 | `replay/replaysaveload` | 35 | 0 | 0 | 35 |
+| `_Unknown/cBENetworkInterface` | 34 | 0 | 0 | 34 |
 | `be/bedbbolt` | 32 | 2 | 1 | 35 |
 | `fe/ferider` | 29 | 5 | 0 | 34 |
 | `fe/festatebigradio` | 32 | 2 | 0 | 34 |
@@ -128,7 +130,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/cInstanceNode` | 32 | 0 | 0 | 32 |
 | `fe/ovstateeventresults` | 29 | 3 | 2 | 34 |
 | `inline/uistate_3A5800` | 32 | 0 | 0 | 32 |
-| `_Unknown/cBENetworkInterface` | 31 | 0 | 3 | 34 |
 | `_Unknown/cPS2GraphicsMan_395288` | 31 | 0 | 27 | 58 |
 | `bx/dlmall` | 31 | 0 | 0 | 31 |
 | `dirtysock/lobbyapi` | 31 | 0 | 4 | 35 |
@@ -192,6 +193,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `snd/cmn/sst` | 14 | 5 | 0 | 19 |
 | `sound/fileparser` | 19 | 0 | 0 | 19 |
 | `world/world` | 19 | 0 | 0 | 19 |
+| `_Unknown/cBENewRaceInterface` | 18 | 0 | 0 | 18 |
 | `_Unknown/cFEMemCard` | 18 | 0 | 1 | 19 |
 | `_Unknown/cSetupMan` | 18 | 0 | 0 | 18 |
 | `ai/control/wipeoutcontrol` | 17 | 1 | 0 | 18 |
@@ -228,7 +230,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `realcore/file/cmn/locatbig` | 15 | 1 | 0 | 16 |
 | `realcore/system/ps2/threads` | 16 | 0 | 0 | 16 |
 | `ui/uidef` | 16 | 0 | 0 | 16 |
-| `_Unknown/cBENewRaceInterface` | 15 | 0 | 3 | 18 |
 | `bx/math3d` | 13 | 2 | 0 | 15 |
 | `camera/script/scriptalgorithms` | 15 | 0 | 0 | 15 |
 | `inline/being_140680` | 15 | 0 | 0 | 15 |
@@ -290,6 +291,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/feridermanager` | 10 | 1 | 0 | 11 |
 | `fe/festateeventselect` | 11 | 0 | 0 | 11 |
 | `fe/ovstatemission` | 11 | 0 | 0 | 11 |
+| `inline/fe_1DCAC0` | 11 | 0 | 0 | 11 |
 | `main/inputsync` | 10 | 1 | 0 | 11 |
 | `online/dnasman` | 10 | 1 | 0 | 11 |
 | `realcore/system/cmn/printstr` | 11 | 0 | 0 | 11 |
@@ -333,7 +335,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/festatecredits` | 9 | 0 | 0 | 9 |
 | `fe/festatempcircuit` | 9 | 0 | 0 | 9 |
 | `fe/ovstaterewardslist` | 9 | 0 | 0 | 9 |
-| `inline/fe_1DCB60` | 9 | 0 | 0 | 9 |
 | `input/inputmap` | 9 | 0 | 0 | 9 |
 | `intersect/overlaplist` | 5 | 4 | 0 | 9 |
 | `intersect/riderspheretree` | 9 | 0 | 0 | 9 |
@@ -477,6 +478,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `visualfx/sunfx` | 4 | 1 | 0 | 5 |
 | `visualfx/trickboostfx` | 5 | 0 | 0 | 5 |
 | `_Unknown/cAnimObjectNode` | 4 | 0 | 0 | 4 |
+| `_Unknown/cAppModule` | 4 | 0 | 0 | 4 |
 | `_Unknown/cBEMissionInterface` | 4 | 0 | 0 | 4 |
 | `_Unknown/cDSockChannel` | 4 | 0 | 0 | 4 |
 | `_Unknown/cDeadNode` | 4 | 0 | 0 | 4 |
@@ -655,8 +657,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/alloc_00320408` | 0 | 1 | 0 | 1 |
 | `_Unknown/alloc_00320448` | 0 | 1 | 0 | 1 |
 | `_Unknown/bxLogPrint` | 1 | 0 | 0 | 1 |
-| `_Unknown/cAppModule_gainFocus` | 1 | 0 | 0 | 1 |
-| `_Unknown/cAppModule_purge` | 1 | 0 | 0 | 1 |
 | `_Unknown/cBERules_reset` | 1 | 0 | 0 | 1 |
 | `_Unknown/cBXString_cBXString` | 1 | 0 | 0 | 1 |
 | `_Unknown/cBezierMan_construct` | 1 | 0 | 0 | 1 |
@@ -841,17 +841,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_001DF8E0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001DF960` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001DF988` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_001DFA88` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_001DFAA0` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_001DFAA8` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_001DFAC0` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_001DFAC8` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_001DFB28` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_001DFBF8` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_001DFCC8` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_001DFD98` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_001DFE68` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_001DFF38` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001E0020` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001E0028` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001E01B0` | 1 | 0 | 0 | 1 |
@@ -2338,21 +2327,16 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cAppMan::getAppMan` | Matching | 0.00% | 8 |
 | `cAppMan::lockThirtyFps(bool)` | Matching | 0.00% | 8 |
 
-### `_Unknown/cAppModule_gainFocus`
+### `_Unknown/cAppModule`
 
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cAppModule::gainFocus` | Matching | 100.00% | 8 |
-
-### `_Unknown/cAppModule_purge`
-
-1 matching, 0 partial, 0 not started (1 total)
+4 matching, 0 partial, 0 not started (4 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cAppModule::purge` | Matching | 100.00% | 8 |
+| `cAppModule::gainFocus` | Matching | 100.00% | 8 |
+| `cAppModule::~cAppModule(void)` | Matching | 0.00% | 48 |
+| `cDebugScreen::~cDebugScreen(void)` | Matching | 0.00% | 48 |
 
 ### `_Unknown/cAsyncSys`
 
@@ -2417,7 +2401,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/cBENetworkInterface`
 
-31 matching, 0 partial, 3 not started (34 total)
+34 matching, 0 partial, 0 not started (34 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -2452,10 +2436,13 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cBENetworkInterface::func_0015C5B8` | Matching | 75.00% | 16 |
 | `cBENetworkInterface::getOpponentAttributes(void) const` | Matching | 75.00% | 16 |
 | `cBENetworkInterface::setNetworkActive(bool)` | Matching | 74.75% | 16 |
+| `cBENetworkInterface::getIsNetworkGame(void) const` | Matching | 0.00% | 16 |
+| `cBENetworkInterface::getIsRankedGame(void) const` | Matching | 0.00% | 16 |
+| `cBENetworkInterface::getIsHost(void) const` | Matching | 0.00% | 16 |
 
 ### `_Unknown/cBENewRaceInterface`
 
-15 matching, 0 partial, 3 not started (18 total)
+18 matching, 0 partial, 0 not started (18 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -2473,6 +2460,9 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cBENewRaceInterface::getRaceTime(void) const` | Matching | 75.00% | 16 |
 | `cBENewRaceInterface::setNewRaceActive(bool)` | Matching | 74.75% | 16 |
 | `cBENewRaceInterface::getAIRiders_Num(void) const` | Matching | 0.00% | 16 |
+| `cBENewRaceInterface::getGameMode(void) const` | Matching | 0.00% | 16 |
+| `cBENewRaceInterface::getGameEvent(void) const` | Matching | 0.00% | 16 |
+| `cBENewRaceInterface::getGamePath(void) const` | Matching | 0.00% | 16 |
 | `cBENewRaceInterface::setLocationID(int)` | Matching | 0.00% | 24 |
 
 ### `_Unknown/cBEOptionInterface`
@@ -2900,6 +2890,56 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFEStateRequestLine::isSongOwned(int)` | Matching | 0.00% | 32 |
 | `cFEStateRequestLine::ownSong(int)` | Matching | 0.00% | 24 |
 | `cFEStateRequestLine::getNumOwnedSongs` | Matching | 0.00% | 56 |
+
+### `_Unknown/cFEStateRewardGallery`
+
+43 matching, 0 partial, 6 not started (49 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cFEStateRewardGalleryBase::getStoreNum` | Matching | 100.00% | 8 |
+| `cFEStateRewardGalleryBase::isInStore` | Matching | 100.00% | 16 |
+| `cFEStateRewardGalleryBase::getIconsFileName` | Matching | 100.00% | 8 |
+| `cFEStateRewardGalleryBase::isIconsLoaded` | Matching | 100.00% | 16 |
+| `cFEStateRewardGalleryCheatChars::getIconID(int)` | Matching | 100.00% | 8 |
+| `cFEStateRewardGalleryConceptArts::getTextureElement(int)` | Matching | 100.00% | 8 |
+| `cFEStateRewardGalleryBase::isRewardsLoaded` | Matching | 100.00% | 16 |
+| `cFEStateRewardGalleryBase::allocRewards` | Matching | 100.00% | 8 |
+| `cFEStateRewardGalleryBase::purgeRewards` | Matching | 100.00% | 8 |
+| `cFEStateRewardGalleryBase::getReward(int)` | Matching | 100.00% | 8 |
+| `cFEStateRewardGalleryBase::getRewardCost(void const *)` | Matching | 100.00% | 8 |
+| `cFEStateRewardGalleryBase::getRewardStoreNum(void const *)` | Matching | 100.00% | 8 |
+| `cFEStateRewardGalleryBase::getRewardName(void const *)` | Matching | 100.00% | 8 |
+| `cFEStateRewardGalleryPosters::getReward(int)` | Matching | 100.00% | 16 |
+| `cFEStateRewardGalleryPosters::getRewardCost(void const *)` | Matching | 100.00% | 24 |
+| `cFEStateRewardGalleryPosters::getRewardStoreNum(void const *)` | Matching | 100.00% | 8 |
+| `cFEStateRewardGalleryPosters::getRewardName(void const *)` | Matching | 100.00% | 8 |
+| `cFEStateRewardGalleryTradingCards::getReward(int)` | Matching | 100.00% | 16 |
+| `cFEStateRewardGalleryTradingCards::getRewardCost(void const *)` | Matching | 100.00% | 24 |
+| `cFEStateRewardGalleryTradingCards::getRewardStoreNum(void const *)` | Matching | 100.00% | 8 |
+| `cFEStateRewardGalleryTradingCards::getRewardName(void const *)` | Matching | 100.00% | 8 |
+| `cFEStateRewardGalleryConceptArts::getReward(int)` | Matching | 100.00% | 16 |
+| `cFEStateRewardGalleryConceptArts::getRewardCost(void const *)` | Matching | 100.00% | 24 |
+| `cFEStateRewardGalleryConceptArts::getRewardStoreNum(void const *)` | Matching | 100.00% | 8 |
+| `cFEStateRewardGalleryConceptArts::getRewardName(void const *)` | Matching | 100.00% | 8 |
+| `cFEStateRewardGalleryVideos::getReward(int)` | Matching | 100.00% | 16 |
+| `cFEStateRewardGalleryVideos::getRewardCost(void const *)` | Matching | 100.00% | 24 |
+| `cFEStateRewardGalleryVideos::getRewardStoreNum(void const *)` | Matching | 100.00% | 8 |
+| `cFEStateRewardGalleryVideos::getRewardName(void const *)` | Matching | 100.00% | 8 |
+| `cFEStateRewardGalleryToys::getReward(int)` | Matching | 100.00% | 16 |
+| `cFEStateRewardGalleryToys::getRewardCost(void const *)` | Matching | 100.00% | 24 |
+| `cFEStateRewardGalleryToys::getRewardStoreNum(void const *)` | Matching | 100.00% | 8 |
+| `cFEStateRewardGalleryToys::getRewardName(void const *)` | Matching | 100.00% | 8 |
+| `cFEStateRewardGalleryCheatChars::getReward(int)` | Matching | 100.00% | 16 |
+| `cFEStateRewardGalleryCheatChars::getRewardCost(void const *)` | Matching | 100.00% | 24 |
+| `cFEStateRewardGalleryCheatChars::getRewardStoreNum(void const *)` | Matching | 100.00% | 8 |
+| `cFEStateRewardGalleryCheatChars::getRewardName(void const *)` | Matching | 100.00% | 8 |
+| `cFEStateRewardGalleryPosters::~cFEStateRewardGalleryPosters(void)` | Matching | 95.42% | 96 |
+| `cFEStateRewardGalleryTradingCards::~cFEStateRewardGalleryTradingCards(void)` | Matching | 95.42% | 96 |
+| `cFEStateRewardGalleryConceptArts::~cFEStateRewardGalleryConceptArts(void)` | Matching | 95.42% | 96 |
+| `cFEStateRewardGalleryVideos::~cFEStateRewardGalleryVideos(void)` | Matching | 95.42% | 96 |
+| `cFEStateRewardGalleryToys::~cFEStateRewardGalleryToys(void)` | Matching | 95.42% | 96 |
+| `cFEStateRewardGalleryCheatChars::~cFEStateRewardGalleryCheatChars(void)` | Matching | 95.42% | 96 |
 
 ### `_Unknown/cFEStateTitle_dtor`
 
@@ -3796,7 +3836,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/cRider`
 
-92 matching, 0 partial, 7 not started (99 total)
+95 matching, 0 partial, 4 not started (99 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -3823,6 +3863,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cRider::getFront(void) const` | Matching | 0.00% | 16 |
 | `cRider::getUp(void) const` | Matching | 0.00% | 16 |
 | `cRider::setVelocity(t4Vector const &)` | Matching | 0.00% | 16 |
+| `cRider::getRoot(void) const` | Matching | 0.00% | 48 |
 | `cRider::getGroundNormal(void) const` | Matching | 0.00% | 16 |
 | `cRider::getAnimModel` | Matching | 0.00% | 8 |
 | `cRider::getRiderAnim` | Matching | 0.00% | 8 |
@@ -3840,6 +3881,8 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cRider::setTotalPathDistance(float)` | Matching | 0.00% | 8 |
 | `cRider::setPreviousRanking(int)` | Matching | 0.00% | 8 |
 | `cRider::getPreviousRanking` | Matching | 0.00% | 8 |
+| `cRider::setRaceUnfinished` | Matching | 0.00% | 16 |
+| `cRider::setFinishedRace` | Matching | 0.00% | 32 |
 | `cRider::isPastFinishLine(void) const` | Matching | 0.00% | 40 |
 | `cRider::isFinishedRace(void) const` | Matching | 0.00% | 40 |
 | `cRider::setStartTick(int)` | Matching | 0.00% | 8 |
@@ -5454,14 +5497,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 0 matching, 0 partial, 1 not started (1 total)
 
-### `_Unknown/func_001DC900`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001DC940`
-
-0 matching, 0 partial, 1 not started (1 total)
-
 ### `_Unknown/func_001DC970`
 
 0 matching, 0 partial, 1 not started (1 total)
@@ -5475,14 +5510,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 0 matching, 0 partial, 1 not started (1 total)
 
 ### `_Unknown/func_001DC990`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001DCAC0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001DCAF0`
 
 0 matching, 0 partial, 1 not started (1 total)
 
@@ -6198,246 +6225,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 0 matching, 0 partial, 1 not started (1 total)
 
-### `_Unknown/func_001DFA70`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001DFA78`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001DFA88`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cFEStateRewardGalleryBase::getIconsFileName` | Matching | 100.00% | 8 |
-
-### `_Unknown/func_001DFA90`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001DFAA0`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cFEStateRewardGalleryCheatChars::getIconID(int)` | Matching | 100.00% | 8 |
-
-### `_Unknown/func_001DFAA8`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cFEStateRewardGalleryConceptArts::getTextureElement(int)` | Matching | 100.00% | 8 |
-
-### `_Unknown/func_001DFAB0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001DFAC0`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cFEStateRewardGalleryBase::allocRewards` | Matching | 100.00% | 8 |
-
-### `_Unknown/func_001DFAC8`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cFEStateRewardGalleryBase::purgeRewards` | Matching | 100.00% | 8 |
-
-### `_Unknown/func_001DFAD0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001DFAD8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001DFAE0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001DFAE8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001DFAF0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001DFB28`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cFEStateRewardGalleryPosters::~cFEStateRewardGalleryPosters(void)` | Matching | 95.42% | 96 |
-
-### `_Unknown/func_001DFB88`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001DFB98`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001DFBB0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001DFBB8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001DFBC0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001DFBF8`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cFEStateRewardGalleryTradingCards::~cFEStateRewardGalleryTradingCards(void)` | Matching | 95.42% | 96 |
-
-### `_Unknown/func_001DFC58`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001DFC68`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001DFC80`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001DFC88`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001DFC90`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001DFCC8`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cFEStateRewardGalleryConceptArts::~cFEStateRewardGalleryConceptArts(void)` | Matching | 95.42% | 96 |
-
-### `_Unknown/func_001DFD28`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001DFD38`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001DFD50`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001DFD58`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001DFD60`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001DFD98`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cFEStateRewardGalleryVideos::~cFEStateRewardGalleryVideos(void)` | Matching | 95.42% | 96 |
-
-### `_Unknown/func_001DFDF8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001DFE08`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001DFE20`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001DFE28`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001DFE30`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001DFE68`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cFEStateRewardGalleryToys::~cFEStateRewardGalleryToys(void)` | Matching | 95.42% | 96 |
-
-### `_Unknown/func_001DFEC8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001DFED8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001DFEF0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001DFEF8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001DFF00`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001DFF38`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cFEStateRewardGalleryCheatChars::~cFEStateRewardGalleryCheatChars(void)` | Matching | 95.42% | 96 |
-
-### `_Unknown/func_001DFF98`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001DFFA8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001DFFC0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001DFFC8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
 ### `_Unknown/func_001DFFD0`
 
 0 matching, 0 partial, 1 not started (1 total)
@@ -6983,10 +6770,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `func_001E1550()` | Matching | 100.00% | 1248 |
 
 ### `_Unknown/func_001E1A30`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001E1AD0`
 
 0 matching, 0 partial, 1 not started (1 total)
 
@@ -21860,12 +21643,14 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `cFadeScreen::~cFadeScreen(void)` | Matching | 0.00% | 48 |
 
-### `inline/fe_1DCB60`
+### `inline/fe_1DCAC0`
 
-9 matching, 0 partial, 0 not started (9 total)
+11 matching, 0 partial, 0 not started (11 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `cPrivateMessage::~cPrivateMessage(void)` | Matching | 100.00% | 112 |
+| `tUnknownFECamera::~tUnknownFECamera(void)` | Matching | 0.00% | 48 |
 | `cFE::getCamera(void) const` | Matching | 0.00% | 8 |
 | `cFE::getCamera` | Matching | 0.00% | 8 |
 | `cFE::getHuman(int) const` | Matching | 0.00% | 32 |
