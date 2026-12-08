@@ -534,12 +534,7 @@ segments:
       - [0xe0778, cpp, _Unknown/func_001DF778]  # needs to be sorted
       - [0xe0780, cpp, _Unknown/func_001DF780]  # needs to be sorted
       - [0xe07c8, cpp, _Unknown/func_001DF7C8]  # needs to be sorted
-      - [0xe0828, cpp, _Unknown/func_001DF828]  # needs to be sorted
-      - [0xe0878, cpp, inline/festatenetcreate_1DF878]  # needs to be sorted
-      - [0xe08e0, cpp, _Unknown/func_001DF8E0]  # needs to be sorted
-      - [0xe08e8, cpp, _Unknown/func_001DF8E8]  # needs to be sorted
-      - [0xe08f0, cpp, _Unknown/func_001DF8F0]  # needs to be sorted
-      - [0xe08f8, cpp, _Unknown/func_001DF8F8]  # needs to be sorted
+      - [0xe0828, cpp, inline/festatenetcreate_1DF828]  # needs to be sorted
       - [0xe0900, cpp, _Unknown/func_001DF900]  # needs to be sorted
       - [0xe0960, cpp, _Unknown/func_001DF960]  # needs to be sorted
       - [0xe0988, cpp, _Unknown/func_001DF988]  # needs to be sorted

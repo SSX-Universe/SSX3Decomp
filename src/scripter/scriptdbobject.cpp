@@ -244,13 +244,14 @@ void cScriptDatabaseObject::MarkEntityAsUnreserved(cScriptEntity* pEntity)
 
 INCLUDE_ASM("scripter/scriptdbobject", GetAvailableEntities__21cScriptDatabaseObjectiPP13cScriptEntityi);
 #ifdef SKIP_ASM
-// 88.39%: register allocation differs. See docs/problematic_functions.md.
+// 93.18%: the record pointer increment lands at the top of the loop. See docs/problematic_functions.md.
 // Lists up to maxEntities entities that aren't in use and aren't reserved for another player.
 int cScriptDatabaseObject::GetAvailableEntities(int playerID, cScriptEntity** pEntities, int maxEntities)
 {
     int count = 0;
-    tScriptEntityRecord* record = mEntityDatabase;
-    for (int i = 0; i < 30 && count != maxEntities; i++, record++) {
+    tScriptEntityRecord* next = mEntityDatabase;
+    for (int i = 0; i < 30 && count != maxEntities; i++) {
+        tScriptEntityRecord* record = next++;
         if (record->pEntity != 0 && record->relation != keScriptEntityRelation_InUse) {
             if (record->reservedPlayerID < 0 || record->reservedPlayerID == playerID) {
                 *pEntities++ = record->pEntity;

@@ -11,12 +11,12 @@ Snapshot as of 2026-12-08.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 12,128 | 80.29% |
-| Partial | 367 | 2.43% |
-| Not started | 2,611 | 17.28% |
+| Matching | 12,136 | 80.34% |
+| Partial | 363 | 2.40% |
+| Not started | 2,607 | 17.26% |
 | **Total** | **15,106** | |
 
-Code matched: 2,108,848 of 3,333,504 bytes (63.26%).
+Code matched: 2,109,936 of 3,333,504 bytes (63.29%).
 
 ## Per-file summary
 
@@ -56,7 +56,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/fememcard` | 69 | 0 | 0 | 69 |
 | `fe/festatenetconfig` | 64 | 2 | 0 | 66 |
 | `be/beintplayer` | 65 | 0 | 0 | 65 |
-| `fe/messagecenter` | 59 | 3 | 0 | 62 |
+| `fe/messagecenter` | 60 | 2 | 0 | 62 |
 | `inline/menu_2D39F8` | 62 | 0 | 9 | 71 |
 | `object/movenode` | 61 | 0 | 0 | 61 |
 | `ai/ai` | 59 | 1 | 0 | 60 |
@@ -422,6 +422,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/festatebonusmaterial` | 6 | 0 | 0 | 6 |
 | `fe/festaterelogin` | 6 | 0 | 0 | 6 |
 | `inline/computer_143FF0` | 6 | 0 | 0 | 6 |
+| `inline/festatenetcreate_1DF828` | 6 | 0 | 0 | 6 |
 | `inline/tube_396868` | 6 | 0 | 0 | 6 |
 | `intersect/nash` | 5 | 1 | 0 | 6 |
 | `netgame/netgamelink` | 6 | 0 | 0 | 6 |
@@ -492,7 +493,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/cFEFlowState` | 4 | 0 | 0 | 4 |
 | `_Unknown/cFEStateAuthDNAS` | 4 | 0 | 0 | 4 |
 | `_Unknown/cFlexBridgeNode` | 4 | 0 | 0 | 4 |
-| `_Unknown/cGame_244A40` | 3 | 1 | 0 | 4 |
+| `_Unknown/cGame_244A40` | 4 | 0 | 0 | 4 |
 | `_Unknown/cMeshAnimFrame` | 4 | 0 | 0 | 4 |
 | `_Unknown/cMusicSys` | 4 | 0 | 6 | 10 |
 | `_Unknown/cParentModifier` | 4 | 0 | 0 | 4 |
@@ -843,7 +844,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_001DF6E8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001DF750` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001DF7C8` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_001DF8E0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001DF960` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001DF988` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001E0020` | 1 | 0 | 0 | 1 |
@@ -937,7 +937,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_00245B50` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00245DB8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00251AC0` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_00251B50` | 0 | 1 | 0 | 1 |
+| `_Unknown/func_00251B50` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00251D00` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00253100` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00253170` | 1 | 0 | 0 | 1 |
@@ -1579,7 +1579,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `inline/fepopup_1DDEE0` | 1 | 0 | 0 | 1 |
 | `inline/festate_1DD750` | 1 | 0 | 0 | 1 |
 | `inline/festatecharsetup_1DD8A0` | 1 | 0 | 0 | 1 |
-| `inline/festatenetcreate_1DF878` | 1 | 0 | 0 | 1 |
 | `inline/festatenetcreate_1E0CF8` | 1 | 0 | 0 | 1 |
 | `inline/festatenetcreate_1E0DA8` | 1 | 0 | 0 | 1 |
 | `inline/festatenetcreate_1E0E18` | 1 | 0 | 0 | 1 |
@@ -1625,7 +1624,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `intersect/worldrider` | 1 | 0 | 0 | 1 |
 | `main/streampause` | 1 | 0 | 0 | 1 |
 | `mem/memblock` | 1 | 0 | 0 | 1 |
-| `mem/memcontain` | 0 | 1 | 0 | 1 |
+| `mem/memcontain` | 1 | 0 | 0 | 1 |
 | `mem/memfind` | 1 | 0 | 0 | 1 |
 | `mem/memfree` | 1 | 0 | 0 | 1 |
 | `mem/meminit` | 1 | 0 | 0 | 1 |
@@ -3055,13 +3054,13 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/cGame_244A40`
 
-3 matching, 1 partial, 0 not started (4 total)
+4 matching, 0 partial, 0 not started (4 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cGame::updateStreamLoading` | Matching | 99.98% | 264 |
 | `cGame::updateUI` | Matching | 99.83% | 792 |
-| `cGame::updateAI` | Partial | 97.81% | 696 |
+| `cGame::updateAI` | Matching | 99.33% | 696 |
 | `cGame::preUpdateOnline` | Matching | 89.90% | 40 |
 
 ### `_Unknown/cGarbageMan`
@@ -6060,30 +6059,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `cFEStateLobbyMenu::~cFEStateLobbyMenu(void)` | Matching | 95.83% | 96 |
 
-### `_Unknown/func_001DF828`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001DF8E0`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cFEStateNetCreateRoomPopup::onLoseTransition` | Matching | 100.00% | 8 |
-
-### `_Unknown/func_001DF8E8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001DF8F0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001DF8F8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
 ### `_Unknown/func_001DF900`
 
 0 matching, 0 partial, 1 not started (1 total)
@@ -7702,11 +7677,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_00251B50`
 
-0 matching, 1 partial, 0 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `MEM_totalunused` | Partial | 95.79% | 96 |
+| `MEM_totalunused` | Matching | 99.96% | 96 |
 
 ### `_Unknown/func_00251CF0`
 
@@ -20721,7 +20696,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/messagecenter`
 
-59 matching, 3 partial, 0 not started (62 total)
+60 matching, 2 partial, 0 not started (62 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -20732,6 +20707,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `func_001E31B8(int)` | Matching | 100.00% | 176 |
 | `func_001E3268(int)` | Matching | 100.00% | 96 |
 | `func_001E33E8()` | Matching | 100.00% | 32 |
+| `func_001E34D8(int)` | Matching | 100.00% | 56 |
 | `func_001E3570()` | Matching | 100.00% | 128 |
 | `func_001E3620(int)` | Matching | 100.00% | 48 |
 | `func_001E3650(int)` | Matching | 100.00% | 48 |
@@ -20786,7 +20762,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cOVState_MESSAGECENTER::func_001E4C78(int, int, int, unsigned char)` | Partial | 88.44% | 760 |
 | `func_001E2C60(int)` | Matching | 87.50% | 32 |
 | `cOVState_ViewPopup::onUpdate` | Matching | 87.50% | 32 |
-| `func_001E34D8(int)` | Partial | 81.43% | 56 |
 
 ### `fe/ovstateautosave`
 
@@ -21487,8 +21462,8 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFE::getHuman(int)` | Matching | 0.00% | 32 |
 | `cFE::getRiderManager(void) const` | Matching | 0.00% | 8 |
 | `cFE::getRiderManager` | Matching | 0.00% | 8 |
-| `cFE::getBoltFileManager(void) const` | Matching | 0.00% | 8 |
-| `cFE::getBoltFileManager` | Matching | 0.00% | 8 |
+| `cFE::getBoltFiles(void) const` | Matching | 0.00% | 8 |
+| `cFE::getBoltFiles` | Matching | 0.00% | 8 |
 | `cFE::getUI` | Matching | 0.00% | 8 |
 
 ### `inline/fefullkeyboard_1DE2D8`
@@ -21582,13 +21557,18 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `cFEStateCharSetup::~cFEStateCharSetup(void)` | Matching | 0.00% | 40 |
 
-### `inline/festatenetcreate_1DF878`
+### `inline/festatenetcreate_1DF828`
 
-1 matching, 0 partial, 0 not started (1 total)
+6 matching, 0 partial, 0 not started (6 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `cFEStateNetCreateRoomPopup::cFEStateNetCreateRoomPopup(void)` | Matching | 0.00% | 80 |
 | `cFEStateNetCreateRoomPopup::~cFEStateNetCreateRoomPopup(void)` | Matching | 0.00% | 104 |
+| `cFEStateNetCreateRoomPopup::onLoseTransition` | Matching | 0.00% | 8 |
+| `cFEStateNetCreateRoomPopup::getRoomName` | Matching | 0.00% | 8 |
+| `cFEStateNetCreateRoomPopup::getChannelName` | Matching | 0.00% | 8 |
+| `cFEStateNetCreateRoomPopup::getPassword` | Matching | 0.00% | 8 |
 
 ### `inline/festatenetcreate_1E0CF8`
 
@@ -23852,11 +23832,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `mem/memcontain`
 
-0 matching, 1 partial, 0 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `MEM_findcontaining` | Partial | 97.06% | 136 |
+| `MEM_findcontaining` | Matching | 100.00% | 136 |
 
 ### `mem/memfind`
 
@@ -26761,7 +26741,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cScriptDatabaseObject::MarkObjectAsUnreserved(int)` | Matching | 97.50% | 160 |
 | `cScriptDatabaseObject::MarkEntityAsUsed(cScriptEntity *, int)` | Matching | 97.50% | 160 |
 | `cScriptDatabaseObject::AddEntity(int, cScriptEntity *)` | Matching | 95.83% | 96 |
-| `cScriptDatabaseObject::GetAvailableEntities(int, cScriptEntity **, int)` | Partial | 88.39% | 112 |
+| `cScriptDatabaseObject::GetAvailableEntities(int, cScriptEntity **, int)` | Partial | 93.18% | 112 |
 | `cScriptDatabaseObject::IsEntityInUseByPlayer(int, int)` | Matching | 87.50% | 32 |
 | `cScriptDatabaseObject::MarkEntityAsUnreserved(cScriptEntity *)` | Matching | 87.50% | 32 |
 
@@ -28887,8 +28867,8 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cSSXAudio::func_0028F520` | Matching | 92.86% | 56 |
 | `cSSXAudio::func_0028F700` | Matching | 91.58% | 48 |
 | `cSSXAudio::func_0028DEF0(int)` | Matching | 83.33% | 24 |
-| `cSSXAudio::func_0028F108(cRider *)` | Partial | 76.79% | 56 |
 | `cSSXAudio::func_0028DF08` | Matching | 75.00% | 16 |
+| `cSSXAudio::func_0028F108(cRider *)` | Partial | 63.93% | 56 |
 
 ### `sound/streamsys`
 

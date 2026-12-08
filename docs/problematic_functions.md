@@ -261,12 +261,12 @@ Returns (640 - mvCurSize.x) / 2 - mvPosTitle.x unless mbCenterText, else 0. Reta
 computation to a shared `return 0`; the closest so far keeps the result in a local initialised to 0. A plain
 if/return was 52%.
 
-## scripter/scriptdbobject: GetAvailableEntities__21cScriptDatabaseObjectiPP13cScriptEntityi (88.39%)
+## scripter/scriptdbobject: GetAvailableEntities__21cScriptDatabaseObjectiPP13cScriptEntityi (93.18%)
 
 Copies up to maxEntities entities that aren't in use and aren't reserved for another player into the output
 array and returns how many. Same behaviour and structure; retail allocates the loop's registers differently
 (and keeps both a record pointer and its next value). Tried: indexing `mEntityDatabase[i]` (86%), walking a
-record pointer (88.4%).
+record pointer (88.4%). Now `record = next++` at the top of the body (93.18%, right size): retail increments `next` at the bottom, in the `i < 30` test's delay slot, and copies it to `record` in the loop branch's; ours increments at the top. `next = record + 1` at the bottom and `next++` in the for header fold the two pointers back into one (88.39%).
 
 ## fe/ovstateprofile: displayOn__16cOVState_PROFILE (98.60%)
 
@@ -355,7 +355,6 @@ doesn't compare .lit4 constants, so any rewrite must be checked against the reta
 | render/bxps2tex | `AddTexture__10cPS2TexManPCcT1UiUiUi14eGMTexelFormat13eGMClutFormatT114eGMTexLockTypebi` | 89.77% | equivalent | Same logic and switches; retail spills `&info->mTex0` and the TEX0 inputs to a 0xE0 frame (ours 0xF0, saved registers assigned in another order), and its 256-byte minimum is a movz. Tried store orders, the minimum as if/ternary/`>?`, and a pointer for the TEX0 store |
 | world/ps2chunkresolve | `func_003AC508__16cPS2ChunkResolveP15tInstanceRecordP12tModelRecordP14tUnknownDmaTag` | 99.15% | equivalent | In the branch for a chain that ends after one pair, the block address is built in the other register (retail a0, ours v1), which also swaps the registers of the packed tag stores. Tried: int, unsigned and pointer locals, either operand order, a two-step add, reusing the address pointer |
 | fe/fereal | `load__7cRealFE` | 98.27% | equivalent | Only the store order of the second camera vector (0, 1, 0, 1) differs: retail stores y, w, x, z, ours w, x, y, z (same temp, same copies). Tried: t4Vector ctor forms (floats, t2/t3 helpers), a local for 1.0f, member assignment orders, a tPose local copied into the camera, setters and direct stores |
-| fe/messagecenter | `func_001E34D8__Fi` | 81.43% | equivalent | Same instructions; retail forms the two record addresses with the multiplies in item-then-next order and reuses a0 for the first address, ours allocates different registers and sets -1 one instruction earlier. Ternary, if/else, `int result = -1`, and swapped pointer declaration orders were tried. |
 | fe/messagecenter | `func_001E48B0__22cOVState_MESSAGECENTER` | 98.04% | equivalent | Same instructions; the message-count sum is kept in a saved register by retail (`s0`, then copied to the count in the first show call's delay slot), ours keeps it in `v0`, and the last two stores (`mScrollItemCurrent`, then `mScrollItemOffset` from `mFirstRow`) load the menu pointer and the byte in the opposite order. Tried: sum local, two-step count, a local menu pointer, int/uchar locals. |
 | fe/messagecenter | `func_001E4C78__22cOVState_MESSAGECENTERiiiUc` | 88.44% | equivalent | Same instructions and string order; retail uses nine saved registers (this, item, row, record, variant, entry, info, row*4 and the FAQIcon array base `this + 0xBC`), computing row*4 before the `Folder` test and the base in its branch delay slot, and ours merges the base into the load offsets and orders the saved registers differently. Tried: `category` local or none, entry/info pointers, a `cUIIcon** icons = mFAQIcon` local at either level. |
 
@@ -862,7 +861,7 @@ their vectors with the "o" (offsettable memory) constraint, so a global's addres
 - Not attempted: `CalcAudioVolumeBox` (246 instructions, oriented-box cross products) and `TriggerGridAudioNode` (546).
 
 ## sound/ssxmusic: one partial and one operator match
-- `func_0028F108__9cSSXAudioP6cRider` (76.79%): retail keeps the level in v1 and returns 1 or the call's own 0; no form tried gives that shape. 2026-12-06: six more forms (an int level with early return, a zero local for the store, result reassigned to 1): 52.50–70.36%, the bool form stays best. 2026-12-08: retail stores a zero held in a0 (set in a branch delay slot) and returns the level itself when it is 0. An early `return 1` with or without a level local gives 52.5%. |
+- `func_0028F108__9cSSXAudioP6cRider` (63.93%, different behaviour fixed 2026-12-08): retail clears Unknown628C on both paths: the store follows the branch label, with 0 in a0 from the delay slot, and v0 is 1 or the level's own 0. The old 76.79% form cleared it only for a non-zero level and is kept commented out in the source. The correct form `bool restart = level != 0; Unknown628C = 0; return restart;` gives `sltu` and `sw zero` (63.93%). Tried: if/else bool and int results, a merged zero local, `restart - restart`.
 - `func_0028F000__9cSSXAudio`: matches only with the g++ `<?` and `>?` operators for the 0 to 1 clamp (fMin and fMax leave other registers).
 
 ## render/particle: the other tParticleEmitter and cBaseClass_DynamicEmitter partials
@@ -1476,10 +1475,6 @@ chained assignment in both directions.
 
 ## Attempts, 2026-12-06 (second round)
 
-- `func_0028F108__9cSSXAudioP6cRider` (sound/ssxmusic, 76.79%): retail copies the level to v1, loads 0 into a0 in
-  the branch's delay slot, and in the taken path sets v0 to 1 and stores a0 to Unknown628C; the other path returns
-  the level left in v0. Tried: an int level with early returns on either side, a result local starting at 0 or at
-  the level, and storing the result local before setting it to 1 (best 70.36%, right size, `sw zero`).
 - `func_002562D0__16tUnknownDNASAuth` (online/dnasman, 97.74%): retail reads the 8-byte key straight off gp
   (`ldl -0x211(gp)`), ours takes its address first. Tried memcpy over the struct and over its bytes,
   `__builtin_memcpy`, a const reference, a local copy and a 64-bit load: same or worse.
@@ -1489,7 +1484,7 @@ chained assignment in both directions.
 - `func_001A89B0__11cFEStateNetP8cUIState` (94.42%): only where the copy of `state` to a2 is scheduled. Tried a
   result local, clearing the parameter instead of returning 0, nested ifs, an early return, one hash local and a
   switch.
-- `GetAvailableEntities__21cScriptDatabaseObjectiPP13cScriptEntityi` (88.39%): retail keeps the walking record
+- `GetAvailableEntities__21cScriptDatabaseObjectiPP13cScriptEntityi` (93.18% with `record = next++`, 2026-12-08; was 88.39%): retail keeps the walking record
   pointer in a4 and copies it to a0 for each pass (a0 is then reused for reservedPlayerID). Tried: indexing
   `mEntityDatabase[i]`, a second pointer copied at the top with the increment at the bottom or in the for header,
   `record = next++` (93.18%, right size, but the increment lands at the top), locals for the entity and the
@@ -1551,14 +1546,6 @@ chained assignment in both directions.
 - **Differs:** retail adds `%lo(D_004D2438)` to the table address two instructions earlier (before saving ra); ours
   does it after the shift.
 - **Tried:** `&D_004D2438[classID & 0x3F]`, `D_004D2438 + (classID & 0x3F)`, masking classID in its own statement.
-
-## _Unknown/func_00251B50: MEM_totalunused (95.79%)
-
-- **Symbol:** `MEM_totalunused`
-- **Best:** 95.79%; same behaviour.
-- **Differs:** retail has a nop between the loop and the final `jr ra` (the loop's branch delay slot wasn't
-  filled the way ours is), so ours is 4 bytes shorter.
-- **Tried:** a while loop and a for loop over the free list.
 
 ## online/lobbyman: BuddyMan::onReceiveMessage (98.52%)
 
@@ -1692,14 +1679,6 @@ in lib/spch, but only when it reaches MATCH. Functions that already match withou
   insert are inline bodies of FREE_find, FREE_findlargest, FREE_remove and FREE_add. Tried: a separate `used`
   for the final call (folded back, 85.72%), block or next/prev declared function-wide, local inline helpers
   (same code), search loop forms, a `fromTop` local, a `freehead` local, retry loop and flag default forms.
-- `MEM_findcontaining` (mem/memcontain, 97.06%, equivalent, first written 2026-12-07): 4 bytes shorter. Only the
-  alignment nop before the block loop's test is missing; branches and registers match. Retail's loop keeps its
-  exit test at the top on an aligned label (so it had a loop note there); our `for`/`while` forms get the same
-  top test without the alignment and load the bottom block into v0 (93.82%, w5's form). The goto loop with
-  `block = mem->bottomblock; block = block->next;` fixes the registers. A `while (block != 0 && (address <
-  (data = ...) || ...))` loop gets the aligned label but keeps a second `block != 0` test after the loop
-  (92.21%). Tried: for, while, `for (;;)` with break, the PSP done-flag loop, continue forms, function-wide
-  locals, goto inside `for (;;)` or `do { } while (0)` (86%).
 | snd/cmn/sst | `SNDSTRMI_parseheader` | 78.41% | equivalent | Same calls, stores and tests. Retail loads the two request pointers and sets up the format/attribute addresses in another order and allocates the saved registers differently, notably in the user-data loop. Tried: ternary and if/else for the next request; volatile on the request pointers (volatile next gives 82% but breaks SNDSTRMI_getrequestptr). |
 | snd/cmn/sst | `SNDSTRMI_parsedata` | 95.33% | equivalent | Same logic. The second inlined byte swap gets its own stack slots (0x38/0x3C) where retail reuses the first one's result slot at 0x30, which shifts the registers around it. Tried: union, array, unsigned and const-reference forms of the swap, shared locals for the two swaps (91%), and a conditional expression. |
 | snd/cmn/sst | `SNDSTRMI_service` | 96.87% | equivalent | Same instructions apart from register choice: the frames left to submit and the 'more' flag are in s2/s1 where retail has s1/s2. Tried: declaration order, for/do loop forms, where the counter is decremented. |

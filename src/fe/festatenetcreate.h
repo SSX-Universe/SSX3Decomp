@@ -170,10 +170,11 @@ extern const char* D_004A1A68;
 // "cFEStateNetCreateRoomPopup", 0x6E8 bytes.
 class cFEStateNetCreateRoomPopup : public cFEStateNet {
 public:
+    cFEStateNetCreateRoomPopup() : cFEStateNet(0, 0) {}
     cFEStateNetCreateRoomPopup(cUIEngine* engine, cUIState* parentState);
     virtual ~cFEStateNetCreateRoomPopup() {}
     virtual void onCreateScreen();
-    virtual bool onLoseTransition();
+    virtual bool onLoseTransition() { return true; }
     virtual void onUpdate();
     virtual void onWidgetCreate(cUIThing* widget);
     virtual void onWidgetEvent(cUIThing* widget, unsigned int event);
@@ -182,13 +183,16 @@ public:
     virtual int func_001A8E40(int event, void* data);
 
     bool func_001BEC78(); // false, with a popup, while the room has no name (unnamed)
+    const char* getRoomName() { return Unknown6DC; }    // descriptive name
+    const char* getChannelName() { return Unknown6E0; } // descriptive name
+    const char* getPassword() { return Unknown6E4; }    // descriptive name
 
     /* 0x6D0 */ cUIThing* Unknown6D0; // "EnterRoomName"
     /* 0x6D4 */ cUIThing* Unknown6D4; // "EnterPassword"
     /* 0x6D8 */ cUIThing* Unknown6D8; // "LBChannelName"
-    /* 0x6DC */ cBXString Unknown6DC;
-    /* 0x6E0 */ cBXString Unknown6E0;
-    /* 0x6E4 */ cBXString Unknown6E4;
+    /* 0x6DC */ cBXString Unknown6DC; // the room name
+    /* 0x6E0 */ cBXString Unknown6E0; // the channel name, from the LBChannelName list
+    /* 0x6E4 */ cBXString Unknown6E4; // the room password
 };
 
 // The lobby menu (allocation tag "cFEStateLobbyMenu", 0xB84 bytes). Only what decompiled code uses is declared.

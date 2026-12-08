@@ -30,8 +30,8 @@ INCLUDE_ASM("inline/fe_1DCAC0", getRiderManager__C3cFE);
 
 INCLUDE_ASM("inline/fe_1DCAC0", getRiderManager__3cFE);
 
-INCLUDE_ASM("inline/fe_1DCAC0", getBoltFileManager__C3cFE);
+INCLUDE_ASM("inline/fe_1DCAC0", getBoltFiles__C3cFE);
 
-INCLUDE_ASM("inline/fe_1DCAC0", getBoltFileManager__3cFE);
+INCLUDE_ASM("inline/fe_1DCAC0", getBoltFiles__3cFE);
 
 INCLUDE_ASM("inline/fe_1DCAC0", getUI__3cFE);
