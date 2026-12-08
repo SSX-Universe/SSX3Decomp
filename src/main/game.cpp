@@ -537,7 +537,7 @@ void cGame::purge()
     delete LoadIndicator;
     delete DebugFont;
     delete BXNash;
-    cGraphicsMan::TheGraphicsMan->UnknownVirtual113(); // PurgeCharModels in the PSP's purge
+    cGraphicsMan::TheGraphicsMan->PurgeCharModels(); // PurgeCharModels in the PSP's purge
     cGraphicsMan::TheGraphicsMan->RemoveTexture(Unknown220);
     func_0036A020(cGraphicsMan::TheGraphicsMan);
     cIrradianceDataBase::GetTheDataBase().Purge();

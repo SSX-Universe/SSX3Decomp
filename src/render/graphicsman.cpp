@@ -1,4 +1,8 @@
+#ifdef SKIP_ASM
+#pragma implementation "graphicsman.h"
+#endif
 #include "common.h"
+#include "render/ps2graphicsman.h"
 #include "render/graphicsman.h"
 
 INCLUDE_ASM("render/graphicsman", SetScreenOffset__12cGraphicsManii);
@@ -392,3 +396,134 @@ tARGB cGraphicsMan::GetTexel(unsigned int texture, float u, float v, eGMFilterMo
 }
 #endif
 
+INCLUDE_ASM("render/graphicsman", RemoveScreenGrabTexture__12cGraphicsManR17tScreenGrabHandle);
+
+INCLUDE_ASM("render/graphicsman", TakeScreenGrab__12cGraphicsManRC17tScreenGrabHandle);
+
+INCLUDE_ASM("render/graphicsman", SetActiveDrawState__12cGraphicsManRC10sDrawState);
+
+INCLUDE_ASM("render/graphicsman", ActiveDrawState__C12cGraphicsMan);
+
+INCLUDE_ASM("render/graphicsman", SetActiveTexture__12cGraphicsManiUi);
+
+INCLUDE_ASM("render/graphicsman", SetDefaultDrawState__12cGraphicsMan);
+
+INCLUDE_ASM("render/graphicsman", SetDrawState__12cGraphicsManRC10sDrawState);
+
+INCLUDE_ASM("render/graphicsman", CurrentDrawState__12cGraphicsMan);
+
+INCLUDE_ASM("render/graphicsman", CurrentDrawState__C12cGraphicsMan);
+
+INCLUDE_ASM("render/graphicsman", SetDepthMask__12cGraphicsMani);
+
+INCLUDE_ASM("render/graphicsman", SetDrawLayer__12cGraphicsMani);
+
+INCLUDE_ASM("render/graphicsman", SetConstantColour__12cGraphicsManG5tARGBi);
+
+INCLUDE_ASM("render/graphicsman", func_00394418);
+
+INCLUDE_ASM("render/graphicsman", SetBlendMode__12cGraphicsManiUi);
+
+INCLUDE_ASM("render/graphicsman", SetAlphaSort__12cGraphicsManiUi);
+
+INCLUDE_ASM("render/graphicsman", SetTextureClamp__12cGraphicsManiUi);
+
+INCLUDE_ASM("render/graphicsman", SetAlphaSortKey__12cGraphicsManUi);
+
+INCLUDE_ASM("render/graphicsman", GetDrawLayer__C12cGraphicsMan);
+
+INCLUDE_ASM("render/graphicsman", GetBlendMode__C12cGraphicsMan);
+
+INCLUDE_ASM("render/graphicsman", GetAlphaSort__C12cGraphicsMan);
+
+INCLUDE_ASM("render/graphicsman", GetAlphaSortRef__C12cGraphicsMan);
+
+INCLUDE_ASM("render/graphicsman", ClearProjTextures__12cGraphicsMan);
+
+INCLUDE_ASM("render/graphicsman", AddProjectiveTexture__12cGraphicsManRC8t4VectorRC8t4MatrixT2fi);
+
+INCLUDE_ASM("render/graphicsman", RenderLineStrip__12cGraphicsManiPcf);
+
+INCLUDE_ASM("render/graphicsman", RenderBoardTrail__12cGraphicsManRC8t3VectorP15tColourUVVertexPUsiT3iT3i);
+
+INCLUDE_ASM("render/graphicsman", RenderMultipleBoardTrails__12cGraphicsManP15BoardTrailInfoTi);
+
+INCLUDE_ASM("render/graphicsman", RenderBoardWake__12cGraphicsManPP16tBoardWakeVertexiiiiff);
+
+INCLUDE_ASM("render/graphicsman", SetShinyBoarder__12cGraphicsManb);
+
+INCLUDE_ASM("render/graphicsman", GetNumTexRefs__C12cGraphicsMan);
+
+INCLUDE_ASM("render/graphicsman", GetTexRef__C12cGraphicsMani);
+
+INCLUDE_ASM("render/graphicsman", DrawCharShadowModel__12cGraphicsManPC15tMdfModelHeaderPCcRC5tARGB);
+
+INCLUDE_ASM("render/graphicsman", SectionLoaded__12cGraphicsManUi);
+
+INCLUDE_ASM("render/graphicsman", InitGlobalBuffer__12cGraphicsManP13tGlobalBufferPC11tResourceID);
+
+INCLUDE_ASM("render/graphicsman", PurgeGlobalBuffer__12cGraphicsManPC11tResourceID);
+
+INCLUDE_ASM("render/graphicsman", InitGlobalRGBBuffer__12cGraphicsManP13tGlobalBufferPC11tResourceID);
+
+INCLUDE_ASM("render/graphicsman", PurgeGlobalRGBBuffer__12cGraphicsManPC11tResourceID);
+
+INCLUDE_ASM("render/graphicsman", PurgeMeshData__12cGraphicsMan);
+
+INCLUDE_ASM("render/graphicsman", RemapModelMaterialId__12cGraphicsManP15tMdfModelHeaderPcT2i);
+
+INCLUDE_ASM("render/graphicsman", ResolveCharModel__12cGraphicsManP15tMdfModelHeaderPcPiRiP17tMdfBlendedMatrixPf);
+
+INCLUDE_ASM("render/graphicsman", InitCharModelPart__12cGraphicsManP15tMdfModelHeaderiP17tMdfBlendedMatrixPC8t4Matrix);
+
+INCLUDE_ASM("render/graphicsman", GenerateBlendedMatrices__12cGraphicsManPC8t4MatrixPiPC17tMdfBlendedMatrixiP8t4Matrix);
+
+INCLUDE_ASM("render/graphicsman", PurgeCharModel__12cGraphicsManP15tMdfModelHeader);
+
+INCLUDE_ASM("render/graphicsman", PurgeCharModels__12cGraphicsMan);
+
+INCLUDE_ASM("render/graphicsman", getCurrentFrameCount__12cGraphicsMan);
+
+INCLUDE_ASM("render/graphicsman", UpdateFullScreenEffects__12cGraphicsMani);
+
+INCLUDE_ASM("render/graphicsman", RenderFullScreenEffects__12cGraphicsMani);
+
+INCLUDE_ASM("render/graphicsman", getGraphicsMan__12cGraphicsMan);
+
+INCLUDE_ASM("render/graphicsman", SetSpecID__12cGraphicsMani);
+
+INCLUDE_ASM("render/graphicsman", GetSpecID__12cGraphicsMan);
+
+INCLUDE_ASM("render/graphicsman", SetCharSpecID__12cGraphicsManii);
+
+INCLUDE_ASM("render/graphicsman", GetCharSpecID__12cGraphicsMani);
+
+INCLUDE_ASM("render/graphicsman", SetPatchSpecID__12cGraphicsMani);
+
+INCLUDE_ASM("render/graphicsman", GetPatchSpecID__12cGraphicsMan);
+
+INCLUDE_ASM("render/graphicsman", SkipNextPageFlip__12cGraphicsMan);
+
+INCLUDE_ASM("render/graphicsman", loadexecpurge__12cGraphicsMan);
+
+INCLUDE_ASM("render/graphicsman", SetPixelTest__12cGraphicsManiiUi);
+
+INCLUDE_ASM("render/graphicsman", SetTexture__12cGraphicsManiUi);
+
+INCLUDE_ASM("render/graphicsman", PushDrawState__12cGraphicsMan);
+
+INCLUDE_ASM("render/graphicsman", PopDrawState__12cGraphicsMan);
+
+INCLUDE_ASM("render/graphicsman", DrawStateChanged__12cGraphicsMan);
+
+INCLUDE_ASM("render/graphicsman", setEffectTexMap__12cGraphicsManii);
+
+INCLUDE_ASM("render/graphicsman", getEffectTexMap__C12cGraphicsMani);
+
+INCLUDE_ASM("render/graphicsman", getIntensity__12cGraphicsManfi);
+
+INCLUDE_ASM("render/graphicsman", getIntensityInv__12cGraphicsManfi);
+
+INCLUDE_ASM("render/graphicsman", calcLightPowf__12cGraphicsManfi);
+
+INCLUDE_ASM("render/graphicsman", adjustDistanceIntensity__12cGraphicsManff);

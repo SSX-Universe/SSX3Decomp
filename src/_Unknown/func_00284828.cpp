@@ -1,6 +1,7 @@
 #include "common.h"
+#include "scripter/ssxscriptengine.h"
 
-INCLUDE_ASM("_Unknown/func_00284828", func_00284828__Fv);
+INCLUDE_ASM("_Unknown/func_00284828", OnPendingDataCancelled__15cBXScriptEnginei);
 #ifdef SKIP_ASM
-void func_00284828() {}
+void cBXScriptEngine::OnPendingDataCancelled(int dataIdentifier) {}
 #endif

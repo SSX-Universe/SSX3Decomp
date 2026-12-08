@@ -1,6 +1,7 @@
 #include "common.h"
+#include "scripter/ssxscriptengine.h"
 
-INCLUDE_ASM("_Unknown/func_00284808", func_00284808__Fv);
+INCLUDE_ASM("_Unknown/func_00284808", OnInSeqRemoteMessageSend__15cBXScriptEnginePCci);
 #ifdef SKIP_ASM
-void func_00284808() {}
+void cBXScriptEngine::OnInSeqRemoteMessageSend(const char* message, int size) {}
 #endif

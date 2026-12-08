@@ -31,7 +31,7 @@ INCLUDE_ASM("world/world", _$_6cWorld);
 #ifdef SKIP_ASM
 cWorld::~cWorld()
 {
-    D_004A5B80->UnknownVirtual107();
+    D_004A5B80->PurgeMeshData();
     delete m_pWorldCache;
     delete m_pWScriptCache;
     delete m_pWorldPainterMan;

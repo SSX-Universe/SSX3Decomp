@@ -1,7 +1,9 @@
 #ifndef FE_FEFULLKEYBOARD_H
 #define FE_FEFULLKEYBOARD_H
 
+#pragma interface
 #include "common.h"
+#include <string.h>
 #include "ui/uistate.h"
 #include "vector.h"
 #include "bx/bxstring.h"
@@ -110,8 +112,37 @@ class cKeyboardPopup : public cUIState {
 public:
     cKeyboardPopup(cUIEngine* engine, cUIState* parentState, bool password, unsigned char ctrlBits);
     void fillSelectableKeys();
-    void setClearOnFirstCharacter(bool clear); // PSP name
-    void setDisableSpaceForFirst(bool disable); // PSP name
+    void setClearOnFirstCharacter(bool clear) { mbClearOnFirst = clear; } // PSP name
+    void setDisableSpaceForFirst(bool disable) { mbDisableForFirst = disable; } // PSP name
+    const char* getInputText() const { return mszEditString; } // PSP name
+    void setCurrentKey(eScreenFullKeyboard key) { miCurrentKey = key; } // PSP name
+    void setIncludeSpace(bool include) { setIncludeKey(eKeyboard_SPACE, include, eKeyStateType_Both); } // PSP name
+    // Moves the cursor left (PSP name).
+    void cursorLeft()
+    {
+        if (miCursorPos > 0) {
+            miCursorPos--;
+        }
+    }
+    // Descriptive names (no PSP or prototype counterpart): the other accessors of this header.
+    int getInputTextLength() const { return strlen(mszEditString); }
+    int getCurrentKey() const { return miCurrentKey; }
+    void setType(int type) { meType = type; }
+    int getType() const { return meType; }
+    bool getPopOnEnd() const { return mbPopOnEnd; }
+    void setPopOnEnd(bool pop) { mbPopOnEnd = pop; }
+    void setPassword(bool password) { mbPassword = password; }
+    void setIncludeTab(bool include) { setIncludeKey(eKeyboard_TAB, include, eKeyStateType_Both); }
+    void setIncludeUpArrow(bool include) { setIncludeKey(eKeyboard_UARROW, include, eKeyStateType_Both); }
+    void setIncludeDownArrow(bool include) { setIncludeKey(eKeyboard_DARROW, include, eKeyStateType_Both); }
+    void setIncludeBackslash(bool include) { setIncludeKey(eKeyboard_BACKSLASH, include, eKeyStateType_Both); }
+    void setIncludeForwardSlash(bool include) { setIncludeKey(eKeyboard_FORWARDSLASH, include, eKeyStateType_Both); }
+    int getMinCharacters() const { return miMinCharacters; }
+    int getMaxCharacters() const { return miMaxCharacters; }
+    void setReferEventsToParent(bool refer) { mbReferEventsToParent = refer; }
+    bool getReferEventsToParent() const { return mbReferEventsToParent; }
+    void setCallParentsUpdate(bool call) { mbCallParentsUpdate = call; }
+    bool getAcceptText() const { return mbAcceptText; }
     void setStatic(const unsigned short* string);
     void setStatic(unsigned int stringID);
     void setStatic(const char* string);
@@ -120,7 +151,7 @@ public:
     virtual void onGainFocus(cUIState* previous);
     virtual bool onGainTransition(bool gain);
     virtual bool onInputBegin(cUIInput* input);
-    virtual bool onLoseTransition();
+    virtual bool onLoseTransition() { return true; }
     void onWidgetCreate(cUIThing* widget);
     virtual void onUpdate();
 

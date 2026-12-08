@@ -1,6 +1,8 @@
 #ifndef RENDER_GRAPHICSMAN_H
 #define RENDER_GRAPHICSMAN_H
 
+#pragma interface
+
 #include "common.h"
 #include <string.h>
 #include "vector.h"
@@ -153,6 +155,10 @@ enum eGMFilterMode {
 };
 
 struct tMdfModelHeader;
+struct tColourUVVertex;
+struct BoardTrailInfoT;
+struct tGlobalBuffer;
+struct tResourceID;
 
 // x to the integer power n (PSP name; out of line there).
 inline float ipowf(float x, int n)
@@ -232,7 +238,23 @@ public:
         m_pCurrentDrawState++;
     }
     void PopDrawState() { m_pCurrentDrawState--; }
+    // Descriptive name: true when the current draw state differs from the one last sent to the GS.
+    bool DrawStateChanged()
+    {
+        for (int i = 0; i < 4; i++) {
+            if (reinterpret_cast<int*>(CurrentDrawState())[i] != reinterpret_cast<const int*>(ActiveDrawState())[i]) {
+                return true;
+            }
+        }
+        for (unsigned int i = 0; i < 2; i++) {
+            if (CurrentDrawState()->m_textureState.m_texid[i] != ActiveDrawState()->m_textureState.m_texid[i]) {
+                return true;
+            }
+        }
+        return false;
+    }
     sDrawState* CurrentDrawState() { return m_pCurrentDrawState; }
+    const sDrawState* CurrentDrawState() const { return m_pCurrentDrawState; } // PSP name
     void SetDrawLayer(int layer) { CurrentDrawState()->setDrawLayer(layer); }
     void SetPixelTest(int depthTest, int alphaTest, unsigned int alphaRef)
     {
@@ -240,14 +262,55 @@ public:
         CurrentDrawState()->alphaTestMode(alphaTest);
         CurrentDrawState()->alphaTestRef(alphaRef);
     }
+    // PSP name; the PS2 packs five bits per context into the second word.
     void SetBlendMode(int mode) { CurrentDrawState()->blendMode(mode); }
+    void SetBlendMode(int mode, unsigned int context)
+    {
+        unsigned int shift = context * 5 + 2;
+        int* bits = &CurrentDrawState()->Unknown0[1];
+        *bits = (*bits & ~(0x1F << shift)) | ((mode << shift) & (0x1F << shift));
+    }
     void SetAlphaSort(int mode, unsigned int ref)
     {
         CurrentDrawState()->alphaSortMode(mode);
         CurrentDrawState()->alphaSortRef(ref);
     }
     void SetDepthMask(int mode) { CurrentDrawState()->depthMaskMode(mode); }
+    // PSP name; the PS2 packs two bits per texture stage into the first word.
     void SetTextureClamp(int mode) { CurrentDrawState()->textureClampMode(mode); }
+    void SetTextureClamp(int mode, unsigned int stage)
+    {
+        unsigned int shift = stage * 2 + 2;
+        int* bits = &CurrentDrawState()->Unknown0[0];
+        *bits = (*bits & ~(3 << shift)) | ((mode << shift) & (3 << shift));
+    }
+    void SetConstantColour(tARGB colour, int id) { m_constantColours[id] = colour; } // PSP name
+    int GetDrawLayer() const { return CurrentDrawState()->getDrawLayer(); } // PSP name
+    // Descriptive names (no PSP or prototype counterpart): the draw state's other packed settings.
+    void SetAlphaSortKey(unsigned int key)
+    {
+        CurrentDrawState()->UnknownC = (CurrentDrawState()->UnknownC & 0xC0000000) | (key & 0x3FFFFFFF);
+    }
+    int GetBlendMode() const { return static_cast<unsigned int>(CurrentDrawState()->Unknown0[1] & 0x7C) >> 2; }
+    int GetAlphaSort() const { return CurrentDrawState()->Unknown0[1] & 0x3; }
+    unsigned int GetAlphaSortRef() const
+    {
+        return static_cast<unsigned int>(CurrentDrawState()->Unknown8 & 0x1FFFFC00) >> 10;
+    }
+    int GetNumTexRefs() const { return mNumTexRefs; } // PSP name
+    // PSP name (tTextureRef is 0xC bytes)
+    const struct tTextureRef* GetTexRef(int index) const
+    {
+        return reinterpret_cast<const struct tTextureRef*>(&mTexRefs[index * 0xC]);
+    }
+    static cGraphicsMan* getGraphicsMan() { return TheGraphicsMan; } // PSP name
+    void SetSpecID(int id) { mSpecTexID = id; } // PSP name
+    void SetPatchSpecID(int id) { mPatchSpecTexID = id; } // PSP name
+    void SetCharSpecID(int index, int id) { mCharSpecTexID[index] = id; } // PSP name
+    // Descriptive names: the getters that go with the PSP setters above.
+    int GetSpecID() { return mSpecTexID; }
+    int GetPatchSpecID() { return mPatchSpecTexID; }
+    int GetCharSpecID(int index) { return mCharSpecTexID[index]; }
     void SetTexture(int textureId, unsigned int stage) { short* texid = m_pCurrentDrawState->m_textureState.m_texid; texid[stage] = textureId; }
     void SetDrawState(const sDrawState& state) { *m_pCurrentDrawState = state; }
     void SetDefaultDrawState() { SetDrawState(sDrawState::s_defaultDrawState); }
@@ -330,17 +393,18 @@ public:
     virtual tARGB GetTexel(unsigned int texture, float u, float v, eGMFilterMode filter); // slot 58 (vtable 0x00493950)
     virtual void CreateScreenGrabTexture(tScreenGrabHandle& handle, unsigned int width,
                                          unsigned int height); // slot 59 (PSP name)
-    virtual void RemoveScreenGrabTexture(tScreenGrabHandle& handle); // slot 60 (PSP name)
+    virtual void RemoveScreenGrabTexture(tScreenGrabHandle& handle) {} // slot 60 (PSP name)
     // slot 61 (PSP name, from the PSP call in cTransitionMan::render)
-    virtual void TakeScreenGrab(const tScreenGrabHandle& handle);
-    virtual void SetActiveDrawState(const sDrawState& state); // slot 62 (PSP name)
+    virtual void TakeScreenGrab(const tScreenGrabHandle& handle) {}
+    virtual void SetActiveDrawState(const sDrawState& state) {} // slot 62 (PSP name)
     virtual void UnknownVirtual63();
-    virtual void UnknownVirtual64();
-    virtual void UnknownVirtual65();
-    virtual void ClearProjTextures(); // slot 66 (July 17 prototype name)
+    // slot 64 (PSP name): the draw state last sent to the GS
+    virtual const sDrawState* ActiveDrawState() const { return reinterpret_cast<const sDrawState*>(m_activeDrawState); }
+    virtual void SetActiveTexture(int textureId, unsigned int stage) {} // slot 65 (PSP name and order)
+    virtual void ClearProjTextures() {} // slot 66 (July 17 prototype name)
     // slot 67 (PSP name): adds one projected texture's position, two matrices and values.
     virtual void AddProjectiveTexture(const t4Vector& position, const t4Matrix& matrix1, const t4Matrix& matrix2,
-                                      float value, int textureId);
+                                      float value, int textureId) {}
     virtual void UnknownVirtual68();
     // slot 69: PSP name, placed by its use (cFERider::render passes a lighting set).
     virtual void SetIrradiance(const cIrradiance& irradiance, int unknown);
@@ -358,7 +422,7 @@ public:
     // RenderSplineFast fits slots 71-75). The PSP takes a const tBxVertex* and a bool; tUnknownMenuVertex has the
     // tBxVertex layout.
     virtual void RenderLineStrip(int numVertices, const struct tUnknownMenuVertex* vertices, int unknown);
-    virtual void UnknownVirtual74();
+    virtual void RenderLineStrip(int numVertices, char* vertices, float width) {} // slot 74 (PSP name and signature)
     // slot 75 (the PSP's RenderSplineFast): draws a cubic segment as lines.
     virtual void RenderSplineFast(const t4Matrix& coefficients, const tARGB& colour, int steps);
     virtual cGridMesh* CreateGridMesh(int width, int height, int flags); // slot 76 (PSP name and signature)
@@ -386,12 +450,14 @@ public:
     virtual void RenderSnowBoxFlakes(const tSnowBoxData& data);
     virtual void RenderSnowBoxFluffs(const tSnowBoxData& data);
     virtual void DrawSphere();
-    virtual void UnknownVirtual88();
-    virtual void RenderMultipleBoardTrails();
+    // slots 88 and 89 (PSP names and signatures; empty in the base class on the PS2)
+    virtual void RenderBoardTrail(const t3Vector& offset, tColourUVVertex* verts, unsigned short* strip1, int count1,
+                                  unsigned short* strip2, int count2, unsigned short* strip3, int count3) {}
+    virtual void RenderMultipleBoardTrails(BoardTrailInfoT* trails, int count) {}
     // slot 90: draws the board wake strips (the PSP's RenderBoardWake is slot 88 there; cBoardWakeFX::render
     // calls this one, which takes no offset vector).
     virtual void RenderBoardWake(tBoardWakeVertex** verts, int numSegs, int currentLine, int maxLines, int numLines,
-                                 float taperStart, float taperStep);
+                                 float taperStart, float taperStep) {}
     // slots 91 and 92 (PSP names and order, after RenderBoardWakeWithOffset): nonzero when a point is outside the
     // view, and a point's screen position (cSunHalo::Process).
     virtual int GetOutCode(const t4Vector& pos);
@@ -409,39 +475,64 @@ public:
     // slot 97 (PSP name and signature): the corners, UVs and colours of one quad of an instance's mesh.
     virtual void GetMeshQuad(const tInstanceRecord* instance, int quad, t3Vector* verts, t2Vector* uvs,
                              tARGB* colours);
-    virtual void SetShinyBoarder(bool shiny);
+    virtual void SetShinyBoarder(bool shiny) {}
     // slot 99 (PSP name, called by cAnimModel::render; the PS2 passes no matrix list)
     virtual void DrawCharModel(const tMdfModelHeader* header, const char* data, float scale, bool flag, int unknown);
     // slot 100 (PSP name, next after DrawCharModel as on the PSP; cAnimModel::rendershadow).
-    virtual void DrawCharShadowModel(const tMdfModelHeader* header, const char* data, const tARGB& shade);
+    virtual void DrawCharShadowModel(const tMdfModelHeader* header, const char* data, const tARGB& shade) {}
     // slot 101 (PSP name and signature, next after DrawCharShadowModel as on the PSP; cRider::RenderShadow)
     virtual void SetShadowCharMatrices(const t4Matrix& uvProjMat, const t4Vector& uvScale, const t4Vector& uvTrans);
-    virtual void SectionLoaded(unsigned int section); // cWorldView::update: a section has loaded
-    virtual void UnknownVirtual103();
-    virtual void UnknownVirtual104();
-    virtual void UnknownVirtual105();
-    virtual void UnknownVirtual106();
-    virtual void UnknownVirtual107();
-    virtual void UnknownVirtual108();
-    virtual void ResolveCharModel();
+    virtual void SectionLoaded(unsigned int section) {} // cWorldView::update: a section has loaded
+    // slots 103-108 (PSP names and signatures, in the PSP order between SectionLoaded and ResolveCharModel)
+    virtual void InitGlobalBuffer(tGlobalBuffer* buffer, const tResourceID* id) {}
+    virtual void PurgeGlobalBuffer(const tResourceID* id) {}
+    virtual void InitGlobalRGBBuffer(tGlobalBuffer* buffer, const tResourceID* id) {}
+    virtual void PurgeGlobalRGBBuffer(const tResourceID* id) {}
+    virtual void PurgeMeshData() {}
+    virtual void RemapModelMaterialId(tMdfModelHeader* header, char* from, char* to, int count) {}
+    // slot 109 (PSP name and signature)
+    virtual void ResolveCharModel(tMdfModelHeader* header, char* data, int* parts, int& numParts,
+                                  tMdfBlendedMatrix* table, float* weights) {}
     virtual void InitCharModelPart(tMdfModelHeader* header, int part, tMdfBlendedMatrix* table,
-                                   const t4Matrix* matrices); // slot 110 (July 17 and PSP name)
+                                   const t4Matrix* matrices) {} // slot 110 (July 17 and PSP name)
     // slot 111 (PSP name and signature, just before PurgeCharModel as on the PSP; cAnimModel::render)
     virtual void GenerateBlendedMatrices(const t4Matrix* matrices, int* unknown, const tMdfBlendedMatrix* table,
-                                         int count, t4Matrix* out);
-    virtual void PurgeCharModel(tMdfModelHeader* header); // slot 112 (PSP name: ~cAnimModel calls it here)
-    virtual void UnknownVirtual113();
-    virtual int getCurrentFrameCount(); // slot 114 (PSP name)
-    virtual void UpdateFullScreenEffects(int view);
-    virtual void RenderFullScreenEffects(int view);
+                                         int count, t4Matrix* out) {}
+    virtual void PurgeCharModel(tMdfModelHeader* header) {} // slot 112 (PSP name: ~cAnimModel calls it here)
+    virtual void PurgeCharModels() {} // slot 113 (PSP name and order)
+    virtual int getCurrentFrameCount() { return 0; } // slot 114 (PSP name)
+    virtual void UpdateFullScreenEffects(int view) {}
+    virtual void RenderFullScreenEffects(int view) {}
     // slot 117: sets the function called with data as a frame is drawn; 0, 0 removes it (cLensFxMan)
     virtual void SetLensFXCallBack(void (*callback)(void* data), void* data);
     virtual void update();
-    virtual void loadexecpurge();
+    virtual void loadexecpurge() {}
     virtual void PlatformPurgeTextures(); // slot 120 (PSP name, the last two cGraphicsMan virtuals)
     virtual void PlatformUploadTextures(); // slot 121 (PSP name): what UploadTextures calls
 
     // Light falloff helpers (PSP names; inlined into cWorldLightMan::GetIntensity on the PS2).
+    // Descriptive name (the companion of the PSP's getIntensityInv): the falloff at a distance.
+    static float getIntensity(float distance, int decayRate)
+    {
+        switch (decayRate) {
+        case 1:
+            if (distance < 100.0f) {
+                return 1.0f;
+            }
+            return 100.0f / distance;
+        case 2:
+            if (distance < 100.0f) {
+                return 1.0f;
+            }
+            return 10000.0f / (distance * distance);
+        case 3:
+            if (distance < 100.0f) {
+                return 1.0f;
+            }
+            return 1000000.0f / (distance * distance * distance);
+        }
+        return 1.0f;
+    }
     static float getIntensityInv(float invDistance, int decayRate)
     {
         invDistance *= 100.0f;
@@ -522,7 +613,9 @@ public:
     /* 0xE84 */ sDrawState* m_pCurrentDrawState; // the top of the draw state stack
     /* 0xE88 */ sDrawState m_drawStateStack[4];
     /* 0xED8 */ int m_activeDrawState[6]; // the sDrawState last sent to the GS (constructed elsewhere, so raw words)
-    /* 0xEF0 */ char UnknownEF0[0x54];
+    /* 0xEF0 */ char UnknownEF0[0x14];
+    /* 0xF04 */ tARGB m_constantColours[2]; // PSP names
+    /* 0xF24 */ tARGB m_lastConstantColours[2];
     /* 0xF44 */ bool mSkipNextPageFlip; // PSP name (0xF50 there, also just before m_blendedMatrixHistory)
     // The blended matrices seen so far (PSP names), so that near-equal ones share their weights.
     /* 0xF48 */ tMdfBlendedMatrix* m_blendedMatrixHistory;

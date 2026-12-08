@@ -1,6 +1,7 @@
 #include "common.h"
+#include "scripter/ssxscriptengine.h"
 
-INCLUDE_ASM("_Unknown/func_00284800", func_00284800__Fv);
+INCLUDE_ASM("_Unknown/func_00284800", OnInSeqRemoteDisconnect__15cBXScriptEngine);
 #ifdef SKIP_ASM
-void func_00284800() {}
+void cBXScriptEngine::OnInSeqRemoteDisconnect() {}
 #endif

@@ -1,6 +1,7 @@
 #include "common.h"
+#include "scripter/ssxscriptengine.h"
 
-INCLUDE_ASM("_Unknown/func_00284848", func_00284848__Fv);
+INCLUDE_ASM("_Unknown/func_00284848", OnReleaseRequest__15cBXScriptEngineiPv);
 #ifdef SKIP_ASM
-void func_00284848() {}
+void cBXScriptEngine::OnReleaseRequest(int requestHandle, void* pUserData) {}
 #endif

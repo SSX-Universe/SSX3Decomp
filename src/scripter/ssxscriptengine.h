@@ -131,6 +131,14 @@ public:
     void* GetRequestUserData(int requestHandle);
     void OnInSeqPlay(cScriptPlayerMain* pPlayer);
     void OnInSeqStop(cScriptPlayerMain* pPlayer);
+    // The sequencer callbacks this class leaves empty (PSP names; OnInSeqRemoteDisconnect and
+    // OnInSeqRemoteMessageSend come between OnInSeqRequestEntityCommInterface and OnInSeqRemoteScriptPlayerReady in
+    // the PSP order, as in the retail vtable).
+    void OnInSeqUpdate(cScriptPlayerMain* pPlayer, float currFrame, float frameDelta);
+    void OnInSeqPlayStopping(cScriptPlayerMain* pPlayer);
+    bool OnInSeqLoop(cScriptPlayerMain* pPlayer);
+    void OnInSeqRemoteDisconnect();
+    void OnInSeqRemoteMessageSend(const char* message, int size);
     void OnInSeqRemoteScriptPlayerReady(cScriptPlayerMain* pPlayer);
     void OnInSeqRemoteScriptPlayerDiscard(cScriptPlayerMain* pPlayer);
     tScriptRequestInfo* CreateNewRequest(eScriptRequestType type);

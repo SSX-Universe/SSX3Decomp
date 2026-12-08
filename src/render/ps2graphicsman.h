@@ -142,8 +142,6 @@ public:
     virtual bool IsRenderReady();
     virtual bool IsRenderIdle();
     virtual cIrradiance& GetIrradiance();
-    // The draw state last sent to the GS (cGraphicsMan::ActiveDrawState in the PSP build).
-    const sDrawState* ActiveDrawState() const;
     virtual void SetViewportWindow(float x, float y, float w, float h, bool flag);
     virtual void SetViewportWindow(const tRect& rect, bool flag);
     virtual t4Matrix GetNetMatrix();
