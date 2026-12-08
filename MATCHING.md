@@ -18068,15 +18068,15 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `cStartScreen::~cStartScreen(void)` | Matching | 100.00% | 48 |
-| `cFELoadScreen::~cFELoadScreen(void)` | Matching | 100.00% | 48 |
 | `cInitLoadScreen::cInitLoadScreen(void)` | Matching | 0.00% | 32 |
 | `cInitLoadScreen::func_00243AD8` | Matching | 0.00% | 16 |
 | `cLoadScreen::~cLoadScreen(void)` | Matching | 0.00% | 48 |
 | `cLoadScreen::cLoadScreen(void)` | Matching | 0.00% | 56 |
+| `cStartScreen::~cStartScreen(void)` | Matching | 0.00% | 48 |
 | `cGameLoadScreen::~cGameLoadScreen(void)` | Matching | 0.00% | 48 |
 | `cGameLoadScreen::cGameLoadScreen(void)` | Matching | 0.00% | 64 |
 | `cGameLoadScreen::func_00243BF0(int)` | Matching | 0.00% | 16 |
+| `cFELoadScreen::~cFELoadScreen(void)` | Matching | 0.00% | 48 |
 | `cFELoadScreen::cFELoadScreen(void)` | Matching | 0.00% | 64 |
 | `cFELoadScreen::func_00243C70(int)` | Matching | 0.00% | 16 |
 

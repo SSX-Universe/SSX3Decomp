@@ -162,7 +162,7 @@ public:
 class cStartScreen : public cLoadScreen {
 public:
     cStartScreen(eStartScreenType type);
-    virtual ~cStartScreen();
+    virtual ~cStartScreen() {}
     virtual void load();
     void purge();
     bool loseFocus();
@@ -186,7 +186,7 @@ public:
         mTexID[0] = 0;
         mTexID[1] = 0;
     }
-    virtual ~cFELoadScreen();
+    virtual ~cFELoadScreen() {}
     virtual void load();
     // PSP names; the retail vtable (0x0047D740) has them in cAppModule's purge, gainFocus, update and render slots.
     void purge();

@@ -25,11 +25,6 @@ INCLUDE_ASM("inline/loadscreens_243AB8", __11cLoadScreen);
 #endif
 
 INCLUDE_ASM("inline/loadscreens_243AB8", _$_12cStartScreen);
-#ifdef SKIP_ASM
-cStartScreen::~cStartScreen()
-{
-}
-#endif
 
 INCLUDE_ASM("inline/loadscreens_243AB8", _$_15cGameLoadScreen);
 #ifdef SKIP_ASM
@@ -46,9 +41,6 @@ INCLUDE_RODATA("inline/loadscreens_243AB8", _vt$11cLoadScreen);
 INCLUDE_ASM("inline/loadscreens_243AB8", func_00243BF0__15cGameLoadScreeni);
 
 INCLUDE_ASM("inline/loadscreens_243AB8", _$_13cFELoadScreen);
-#ifdef SKIP_ASM
-cFELoadScreen::~cFELoadScreen() {}
-#endif
 
 INCLUDE_ASM("inline/loadscreens_243AB8", __13cFELoadScreen);
 #ifdef SKIP_ASM
