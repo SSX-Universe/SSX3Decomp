@@ -11,12 +11,12 @@ Snapshot as of 2026-12-09.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 12,537 | 82.99% |
+| Matching | 12,550 | 83.08% |
 | Partial | 373 | 2.47% |
-| Not started | 2,196 | 14.54% |
+| Not started | 2,183 | 14.45% |
 | **Total** | **15,106** | |
 
-Code matched: 2,138,304 of 3,333,504 bytes (64.15%).
+Code matched: 2,138,480 of 3,333,504 bytes (64.15%).
 
 ## Per-file summary
 
@@ -389,6 +389,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `inline/fepopupmultiplayermode_1E02D0` | 8 | 0 | 0 | 8 |
 | `inline/festatenetcreate_1DF780` | 8 | 0 | 0 | 8 |
 | `inline/ovstatenewrecord_221DF0` | 8 | 0 | 0 | 8 |
+| `inline/uitext_3A5DA8` | 8 | 0 | 0 | 8 |
 | `inline/uitextscroll_3A62A0` | 8 | 0 | 0 | 8 |
 | `input/padcache` | 8 | 0 | 0 | 8 |
 | `input/ps2pad` | 8 | 0 | 0 | 8 |
@@ -446,6 +447,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `camera/race/lookbackchasealgo` | 6 | 0 | 0 | 6 |
 | `fe/festatebonusmaterial` | 6 | 0 | 0 | 6 |
 | `fe/festaterelogin` | 6 | 0 | 0 | 6 |
+| `inline/bankmonitor_2B9DE0` | 6 | 0 | 0 | 6 |
 | `inline/computer_143FF0` | 6 | 0 | 0 | 6 |
 | `inline/festatenetaccount_1E0880` | 6 | 0 | 0 | 6 |
 | `inline/flexrailnode_361578` | 6 | 0 | 0 | 6 |
@@ -489,8 +491,8 @@ Only files with at least one Matching or Partial function are listed here; files
 | `inline/fepopupscreenpos_1DEDE8` | 5 | 0 | 0 | 5 |
 | `inline/lightman_394C40` | 5 | 0 | 0 | 5 |
 | `inline/memcard_2D3788` | 5 | 0 | 0 | 5 |
+| `inline/monitor_2B9D88` | 5 | 0 | 0 | 5 |
 | `inline/scriptobjtransition_284AA8` | 5 | 0 | 0 | 5 |
-| `inline/uilistbox_3A5DF8` | 5 | 0 | 0 | 5 |
 | `inline/uiprogress_3A60E0` | 5 | 0 | 0 | 5 |
 | `lib/spch/spchrslv` | 5 | 0 | 0 | 5 |
 | `lib/spch/spchrule` | 5 | 0 | 0 | 5 |
@@ -536,6 +538,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `bx/md5` | 4 | 0 | 0 | 4 |
 | `dirtysock/cryptssc2` | 4 | 0 | 0 | 4 |
 | `fe/festateselectmultiplayermode` | 4 | 0 | 0 | 4 |
+| `inline/asyncsys_2B9E20` | 4 | 0 | 0 | 4 |
 | `inline/boardwakefx_2F7A70` | 4 | 0 | 0 | 4 |
 | `inline/cOVState_MAP_2212C8` | 4 | 0 | 0 | 4 |
 | `inline/cVisualEffect_2F7BF0` | 4 | 0 | 0 | 4 |
@@ -582,7 +585,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `dirtysock/netconn` | 3 | 0 | 0 | 3 |
 | `fe/festatelegal` | 3 | 0 | 0 | 3 |
 | `inline/animsequencer_144670` | 3 | 0 | 0 | 3 |
-| `inline/asyncsys_2B9E28` | 3 | 0 | 0 | 3 |
 | `inline/beintaggression_15C7E0` | 3 | 0 | 0 | 3 |
 | `inline/beintbagt_15C6E8` | 3 | 0 | 0 | 3 |
 | `inline/beintstat_15C678` | 3 | 0 | 0 | 3 |
@@ -703,7 +705,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `inline/uilistbox_3A65A0` | 2 | 0 | 0 | 2 |
 | `inline/uiscreen_3A5D48` | 2 | 0 | 0 | 2 |
 | `inline/uislider_3A6240` | 2 | 0 | 0 | 2 |
-| `inline/uitext_3A5DA8` | 2 | 0 | 0 | 2 |
 | `inline/wscriptmission_30D480` | 2 | 0 | 0 | 2 |
 | `luno/lunofunc` | 2 | 0 | 0 | 2 |
 | `mem/memprint` | 2 | 0 | 0 | 2 |
@@ -1398,10 +1399,10 @@ Only files with at least one Matching or Partial function are listed here; files
 | `inline/uiengine_1411A8` | 1 | 0 | 0 | 1 |
 | `inline/uiinput_1DCCF8` | 1 | 0 | 0 | 1 |
 | `inline/uilistbox_3A57A8` | 1 | 0 | 0 | 1 |
-| `inline/uilistbox_3A5F08` | 1 | 0 | 0 | 1 |
 | `inline/uimenu_3A4888` | 1 | 0 | 0 | 1 |
 | `inline/uimenu_3A5420` | 1 | 0 | 0 | 1 |
 | `inline/uiprogress_3A6188` | 1 | 0 | 0 | 1 |
+| `inline/uitext_3A5F08` | 1 | 0 | 0 | 1 |
 | `inline/uithing_3A47A8` | 1 | 0 | 0 | 1 |
 | `inline/uithing_3A4CD0` | 1 | 0 | 0 | 1 |
 | `inline/uithing_3A4D00` | 1 | 0 | 0 | 1 |
@@ -4687,54 +4688,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `func_002B8818` | Matching | 97.79% | 2280 |
 
-### `_Unknown/func_002B9D88`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_002B9D98`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_002B9DA0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_002B9DA8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_002B9DB8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_002B9DE0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_002B9DF8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_002B9E00`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_002B9E08`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_002B9E10`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_002B9E18`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_002B9E20`
-
-0 matching, 0 partial, 1 not started (1 total)
-
 ### `_Unknown/func_002B9FF8`
 
 0 matching, 0 partial, 1 not started (1 total)
@@ -6720,10 +6673,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 0 matching, 0 partial, 1 not started (1 total)
 
 ### `_Unknown/func_003A5D60`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_003A5E58`
 
 0 matching, 0 partial, 1 not started (1 total)
 
@@ -16479,14 +16428,15 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `cExecutionMan::~cExecutionMan(void)` | Matching | 0.00% | 48 |
 
-### `inline/asyncsys_2B9E28`
+### `inline/asyncsys_2B9E20`
 
-3 matching, 0 partial, 0 not started (3 total)
+4 matching, 0 partial, 0 not started (4 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `cAsyncSys::ASYNCSYS_GetCurrOperationUserHandle` | Matching | 94.44% | 72 |
-| `cAsyncSys::ASYNCSYS_CancelCurrent` | Matching | 87.50% | 32 |
+| `cAsyncSys::ASYNCSYS_Busy` | Matching | 0.00% | 8 |
+| `cAsyncSys::ASYNCSYS_GetCurrOperationUserHandle` | Matching | 0.00% | 72 |
+| `cAsyncSys::ASYNCSYS_CancelCurrent` | Matching | 0.00% | 32 |
 | `cAsyncSys::ASYNCSYS_CancelAll` | Matching | 0.00% | 32 |
 
 ### `inline/avalanche_2F7C38`
@@ -16557,6 +16507,19 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cBankManager::BANK_Loading(int)` | Matching | 0.00% | 32 |
 | `cBankManager::BANK_InUse(int)` | Matching | 0.00% | 128 |
 | `cBankManager::BANK_Handle(int)` | Matching | 0.00% | 48 |
+
+### `inline/bankmonitor_2B9DE0`
+
+6 matching, 0 partial, 0 not started (6 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cBankMonitor::BANKMONITOR_GetInstance(int)` | Matching | 0.00% | 24 |
+| `cBankMonitor::BANKMONITOR_Paused` | Matching | 0.00% | 8 |
+| `cBankMonitor::BANKMONITOR_SetDoppler(bool)` | Matching | 0.00% | 8 |
+| `cBankMonitor::BANKMONITOR_SetPositional(bool)` | Matching | 0.00% | 8 |
+| `cBankMonitor::BANKMONITOR_DopplerEnabled` | Matching | 0.00% | 8 |
+| `cBankMonitor::BANKMONITOR_PositionalEnabled` | Matching | 0.00% | 8 |
 
 ### `inline/banksys_2B9FB8`
 
@@ -18345,6 +18308,18 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cUnknownGraphMenuItem::setCaption(char const *)` | Matching | 0.00% | 8 |
 | `cErrorMenu::~cErrorMenu(void)` | Matching | 0.00% | 96 |
 
+### `inline/monitor_2B9D88`
+
+5 matching, 0 partial, 0 not started (5 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cMonitor::MONITOR_Pause` | Matching | 0.00% | 16 |
+| `cMonitor::MONITOR_Resume` | Matching | 0.00% | 8 |
+| `cMonitor::MONITOR_Paused` | Matching | 0.00% | 8 |
+| `cMonitor::MONITOR_Counter` | Matching | 0.00% | 16 |
+| `cMonitor::MONITOR_Delta` | Matching | 0.00% | 40 |
+
 ### `inline/movenode_361038`
 
 1 matching, 0 partial, 0 not started (1 total)
@@ -19370,26 +19345,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `cUIListBox::getCurrentEntryIndex(void) const` | Matching | 0.00% | 8 |
 
-### `inline/uilistbox_3A5DF8`
-
-5 matching, 0 partial, 0 not started (5 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cUIListBox::setFontIndex(unsigned char)` | Matching | 0.00% | 32 |
-| `cUIListBox::hasShadow(void) const` | Matching | 0.00% | 16 |
-| `cUIListBox::isUnicode(void) const` | Matching | 0.00% | 16 |
-| `cUIListBox::hasCallback(void) const` | Matching | 0.00% | 16 |
-| `cUIListBox::getUseStaticColour(void) const` | Matching | 0.00% | 16 |
-
-### `inline/uilistbox_3A5F08`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cUIListBox::setShadowColour(tARGB *)` | Matching | 0.00% | 40 |
-
 ### `inline/uilistbox_3A65A0`
 
 2 matching, 0 partial, 0 not started (2 total)
@@ -19575,12 +19530,26 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `inline/uitext_3A5DA8`
 
-2 matching, 0 partial, 0 not started (2 total)
+8 matching, 0 partial, 0 not started (8 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `cUIText::~cUIText(void)` | Matching | 100.00% | 72 |
-| `cUIText::getType` | Matching | 100.00% | 8 |
+| `cUIText::~cUIText(void)` | Matching | 0.00% | 72 |
+| `cUIText::getType` | Matching | 0.00% | 8 |
+| `cUIText::setFontIndex(unsigned char)` | Matching | 0.00% | 32 |
+| `cUIText::hasShadow(void) const` | Matching | 0.00% | 16 |
+| `cUIText::isUnicode(void) const` | Matching | 0.00% | 16 |
+| `cUIText::getUseStaticColour(void) const` | Matching | 0.00% | 16 |
+| `cUIText::getUseDisabledColour(void) const` | Matching | 0.00% | 16 |
+| `cUIText::isEllipses(void) const` | Matching | 0.00% | 16 |
+
+### `inline/uitext_3A5F08`
+
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cUIText::setShadowColour(tARGB *)` | Matching | 0.00% | 40 |
 
 ### `inline/uitextscroll_3A62A0`
 
@@ -25676,8 +25645,8 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cMonitor::MONITOR_Update` | Matching | 100.00% | 32 |
 | `cMonitor::func_002ADD78(int)` | Matching | 100.00% | 40 |
 | `cBankMonitor::func_002ADDA0` | Matching | 100.00% | 64 |
-| `cMonitor::~cMonitor(void)` | Matching | 99.65% | 296 |
-| `cMonitor::cMonitor(int, eSOUNDDEF_MODE)` | Matching | 99.59% | 256 |
+| `cMonitor::~cMonitor(void)` | Matching | 99.78% | 296 |
+| `cMonitor::cMonitor(int, eSOUNDDEF_MODE)` | Matching | 99.75% | 256 |
 | `cMonitor::MONITOR_Create(int, int (cController::*)(cController &, cMonitorInstance *), void *, int, int, int, int)` | Matching | 98.15% | 216 |
 | `cMonitor::MONITOR_GetFreeInstance(int)` | Matching | 96.43% | 112 |
 | `cMonitor::MONITOR_DestroyAll(int (cController::*)(cController &, cMonitorInstance *))` | Partial | 96.19% | 168 |

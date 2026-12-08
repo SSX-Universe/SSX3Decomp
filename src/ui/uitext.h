@@ -1,6 +1,9 @@
 #ifndef UI_UITEXT_H
 #define UI_UITEXT_H
 
+// Inline methods have out-of-line copies in inline/uitext_* (#pragma implementation).
+#pragma interface
+
 #include "common.h"
 #include "ui/uithing.h"
 #include "argb.h"
@@ -36,9 +39,9 @@ protected:
 
 public:
     cUIText(cUIScreen* screen, cUIThing* parent);
-    virtual ~cUIText();
+    virtual ~cUIText() { deleteText(); }
     virtual void setUIData(tUIBaseObject* data);
-    virtual char getType();
+    virtual char getType() { return 0x17; }
     virtual void setShadow(bool shadow);
     virtual void setUnicode(bool unicode);
     virtual void setUseStaticColour(bool use);
@@ -69,6 +72,8 @@ public:
     };
 
     bool isUnicode() const { return mAttrText.mUnicode; }
+    bool getUseStaticColour() const { return mAttrText.mStaticColour; }
+    bool getUseDisabledColour() const { return mAttrText.mDisabledColour; }
 
     cFont* getFont();
     void func_003A1030(t3Vector& size); // the text's width and height (unnamed, see docs/unnamed_symbols.md)

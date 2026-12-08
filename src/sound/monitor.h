@@ -1,6 +1,8 @@
 #ifndef SOUND_MONITOR_H
 #define SOUND_MONITOR_H
 
+#pragma interface
+
 #include "common.h"
 #include "sound/sndplayopts.h"
 
@@ -40,7 +42,19 @@ public:
     ~cMonitor();
     virtual void MONITOR_Update(); // the vtable's one new slot (0x483BA8)
     void MONITOR_BeginMonitoring();
-    int MONITOR_Paused() { return mPaused; } // PSP name; a July 17 linkonce, so inline
+    // PSP names; July 17 linkonces, so inline.
+    void MONITOR_Pause() { mPaused = 1; }
+    void MONITOR_Resume() { mPaused = 0; }
+    int MONITOR_Paused() { return mPaused; }
+    int MONITOR_Counter() { return mCounter; }
+    // Seconds since the last call (the counter runs at 100 Hz).
+    float MONITOR_Delta()
+    {
+        int counter = mCounter;
+        int last = mLastCounter;
+        mLastCounter = counter;
+        return (counter - last) * 0.01f;
+    }
     // The index of the nth free callback slot, or -1.
     int MONITOR_GetFreeInstance(int nth);
     void func_002ADD78(int slot); // resets one instance (unnamed)

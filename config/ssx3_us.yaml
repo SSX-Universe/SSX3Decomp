@@ -825,19 +825,9 @@ segments:
       - [0x1ba100, cpp, _Unknown/bxLogPrint]  # needs to be sorted
       - [0x1ba138, cpp, inline/soundsys_2B9138]
       - [0x1ba140, cpp, inline/sndplayopts_2B9140]
-      - [0x1bad88, cpp, _Unknown/func_002B9D88]  # needs to be sorted
-      - [0x1bad98, cpp, _Unknown/func_002B9D98]  # needs to be sorted
-      - [0x1bada0, cpp, _Unknown/func_002B9DA0]  # needs to be sorted
-      - [0x1bada8, cpp, _Unknown/func_002B9DA8]  # needs to be sorted
-      - [0x1badb8, cpp, _Unknown/func_002B9DB8]  # needs to be sorted
-      - [0x1bade0, cpp, _Unknown/func_002B9DE0]  # needs to be sorted
-      - [0x1badf8, cpp, _Unknown/func_002B9DF8]  # needs to be sorted
-      - [0x1bae00, cpp, _Unknown/func_002B9E00]  # needs to be sorted
-      - [0x1bae08, cpp, _Unknown/func_002B9E08]  # needs to be sorted
-      - [0x1bae10, cpp, _Unknown/func_002B9E10]  # needs to be sorted
-      - [0x1bae18, cpp, _Unknown/func_002B9E18]  # needs to be sorted
-      - [0x1bae20, cpp, _Unknown/func_002B9E20]  # needs to be sorted
-      - [0x1bae28, cpp, inline/asyncsys_2B9E28]
+      - [0x1bad88, cpp, inline/monitor_2B9D88]
+      - [0x1bade0, cpp, inline/bankmonitor_2B9DE0]
+      - [0x1bae20, cpp, inline/asyncsys_2B9E20]
       - [0x1baeb0, cpp, inline/bankmanager_2B9EB0]
       - [0x1bafb8, cpp, inline/banksys_2B9FB8]
       - [0x1baff8, cpp, _Unknown/func_002B9FF8]  # needs to be sorted
@@ -1541,10 +1531,8 @@ segments:
       - [0x2a6d48, cpp, inline/uiscreen_3A5D48]
       - [0x2a6d60, cpp, _Unknown/func_003A5D60]  # needs to be sorted
       - [0x2a6da8, cpp, inline/uitext_3A5DA8]  # needs to be sorted
-      - [0x2a6df8, cpp, inline/uilistbox_3A5DF8]
-      - [0x2a6e58, cpp, _Unknown/func_003A5E58]  # needs to be sorted
       - [0x2a6e68, cpp, _Unknown/cUIText]
-      - [0x2a6f08, cpp, inline/uilistbox_3A5F08]  # needs to be sorted
+      - [0x2a6f08, cpp, inline/uitext_3A5F08]  # needs to be sorted
       - [0x2a6f30, cpp, _Unknown/func_003A5F30]  # needs to be sorted
       - [0x2a6f58, cpp, inline/replay_3A5F58]  # needs to be sorted
       - [0x2a6f60, cpp, _Unknown/func_003A5F60]  # needs to be sorted

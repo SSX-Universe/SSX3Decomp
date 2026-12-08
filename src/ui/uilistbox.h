@@ -33,8 +33,6 @@ public:
     virtual char getType();
     virtual void setShadow(bool shadow);
     bool hasShadow() const { return mAttrListBox.mShadow; }
-    bool isUnicode() const { return mAttrListBox.mUnicode; }      // descriptive name
-    bool hasCallback() const { return mAttrListBox.mCallback; }   // descriptive name
     bool getUseStaticColour() const { return mAttrListBox.mStaticColour; }
     bool isWrapping() const;
     void setFontIndex(unsigned char font) { mAttrListBox.mFont = font; }

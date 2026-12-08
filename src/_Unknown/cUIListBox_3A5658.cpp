@@ -19,7 +19,7 @@ char cUIListBox::getType()
 
 INCLUDE_ASM("_Unknown/cUIListBox_3A5658", func_003A56A8);
 
-INCLUDE_ASM("_Unknown/cUIListBox_3A5658", func_003A56C8);
+INCLUDE_ASM("_Unknown/cUIListBox_3A5658", hasShadow__C10cUIListBox);
 
 INCLUDE_ASM("_Unknown/cUIListBox_3A5658", setShadow__10cUIListBoxb);
 #ifdef SKIP_ASM
@@ -29,7 +29,7 @@ void cUIListBox::setShadow(bool shadow)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/cUIListBox_3A5658", func_003A56F8);
+INCLUDE_ASM("_Unknown/cUIListBox_3A5658", getUseStaticColour__C10cUIListBox);
 
 INCLUDE_ASM("_Unknown/cUIListBox_3A5658", setUseStaticColour__10cUIListBoxb);
 #ifdef SKIP_ASM
