@@ -1,17 +1,7 @@
 #include "common.h"
-#include "ui/uiscreen.h"
+#include "fe/feinput.h"
 #include "ui/uitext.h"
 #include "bx/hashname.h"
-
-// An on-screen keyboard (retail only: neither the PSP nor July 17 has the class). Only what decompiled code uses
-// is declared.
-class cScreenKeyboard {
-public:
-    void initScreenKeyboard(cUIScreen* screen);
-
-    /* 0x00 */ char Unknown00[0xEC];
-    /* 0xEC */ char mProfileName[1]; // the length is unknown
-};
 
 // Unnamed members of cScreenKeyboard (this is the first argument).
 extern "C" {
@@ -95,7 +85,7 @@ void cScreenKeyboard::initScreenKeyboard(cUIScreen* screen)
     func_001805D8(this, "mypro1");
     thing = screen->getObjectByHashName(GetHashValue32("profilename"));
     if (thing) {
-        static_cast<cUIText*>(thing)->setAsciiString(mProfileName);
+        static_cast<cUIText*>(thing)->setAsciiString(mHiScoreName);
     }
 }
 #endif

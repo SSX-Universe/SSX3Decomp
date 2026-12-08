@@ -29,6 +29,7 @@ struct tUnknownUserReply {
 // "cFEStateNetMessenger" (retail vtable 0x00467F28, constructor 0x001A3DC8), 0x6FC bytes; July 17 name.
 class cFEStateNetMessenger : public cFEStateNet {
 public:
+    cFEStateNetMessenger();
     cFEStateNetMessenger(cUIEngine* engine, cUIState* parentState);
     virtual ~cFEStateNetMessenger();
     virtual void onCreateScreen();
@@ -91,6 +92,7 @@ public:
 // "cFEStateReadMessagePopup" (retail vtable 0x00467E18, constructor 0x001A77A0), 0x6FC bytes; July 17 name.
 class cFEStateReadMessagePopup : public cFEStateNet {
 public:
+    cFEStateReadMessagePopup();
     cFEStateReadMessagePopup(cUIEngine* engine, cUIState* parentState, const char* name);
     virtual ~cFEStateReadMessagePopup();
     virtual void onCreateScreen();

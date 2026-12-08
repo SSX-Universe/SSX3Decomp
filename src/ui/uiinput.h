@@ -6,7 +6,7 @@
 #include "common.h"
 
 // One pad's front-end input. The virtual order is the PSP build's, where the default bodies sit in that order.
-// The defaults are inline: retail emits them, and the vtable, once (#pragma implementation in inline/uiinput_1E1108).
+// The defaults are inline: retail emits them, and the vtable, once (#pragma implementation in inline/uisound_1E1048).
 // getPadNum is not virtual (setPadNum is slot 44 in both builds).
 class cUIInput {
 public:
