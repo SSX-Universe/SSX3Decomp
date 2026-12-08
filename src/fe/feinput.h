@@ -62,6 +62,7 @@ public:
     virtual bool getKeyReady() const { return mbKeyReady; }
     virtual int getVKey() const { return miVKey; }
     virtual int getAsciiKey() const { return miAsciiKey; }
+    cInput* getInput() const { return mpInput; } // PSP name
     virtual void setPadNum(unsigned char padNum);
     virtual bool isActive();
     virtual void update();

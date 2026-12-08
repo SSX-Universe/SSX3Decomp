@@ -10,8 +10,8 @@
 // Base class of the front-end states. Adds no members to cUIState (size 0x48).
 class cFEState : public cUIState {
 protected:
-    // For the derived classes whose constructors aren't declared yet.
-    cFEState() {}
+    // For the derived classes whose constructors aren't declared yet. The out-of-line copy passes no engine.
+    cFEState() : cUIState(0) {}
 
 public:
     cFEState(cUIEngine* engine) : cUIState(engine) {}

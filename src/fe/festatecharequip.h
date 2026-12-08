@@ -80,6 +80,11 @@ public:
     void func_0019BFE8();
     void func_0019C7E8(tUnknownEquipItem* item); // opens the buy popup
     void updateHeading(int unknown);
+    bool isEquipMode(); // descriptive name (mMode == 1), after switchEquipMode
+    // PSP names; the PSP's return bool, the PS2 copies pass the int members straight through.
+    int isIconsLoaded();
+    void setCanSwitchEquipMode(int canSwitch);
+    int canSwitchEquipMode();
 
     /* 0x048 */ cUIText* mpTitleText;
     /* 0x04C */ cUIText* mpHelpText;

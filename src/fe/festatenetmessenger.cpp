@@ -113,16 +113,16 @@ INCLUDE_ASM("fe/festatenetmessenger", func_001DE868__20cFEStateNetMessengerP8cUI
 void cFEStateNetMessenger::func_001DE868(cUIState* popup)
 {
     cFEStateNetHelpPopup* help = static_cast<cFEStateNetHelpPopup*>(popup);
-    help->func_001DA528(5);
+    help->setNumHelpOptions(5);
     help->muiScreenName = GetHashValue32("kT_BTNEAMessenger");
-    help->func_001DA530(0, GetHashValue32("kT_HELP279BuddiesOnline"));
-    help->func_001DA530(1, GetHashValue32("kT_HELP279ReadMessages"));
-    help->func_001DA530(2, GetHashValue32("kT_HELP279StoreBuddies"));
-    help->func_001DA510(0, GetHashValue32("kT_HELPCmnChangeHighlight"), 3);
-    help->func_001DA510(1, GetHashValue32("kT_HELP279SelectBuddy"), 0);
-    help->func_001DA510(2, GetHashValue32("kT_HELP279FindUser"), 2);
-    help->func_001DA510(3, GetHashValue32("kT_HELPCmnPrevious"), 1);
-    help->func_001DA510(4, GetHashValue32("kT_POPUPCMNNextChallenge"), 6);
+    help->setDescription(0, GetHashValue32("kT_HELP279BuddiesOnline"));
+    help->setDescription(1, GetHashValue32("kT_HELP279ReadMessages"));
+    help->setDescription(2, GetHashValue32("kT_HELP279StoreBuddies"));
+    help->setOption(0, GetHashValue32("kT_HELPCmnChangeHighlight"), 3);
+    help->setOption(1, GetHashValue32("kT_HELP279SelectBuddy"), 0);
+    help->setOption(2, GetHashValue32("kT_HELP279FindUser"), 2);
+    help->setOption(3, GetHashValue32("kT_HELPCmnPrevious"), 1);
+    help->setOption(4, GetHashValue32("kT_POPUPCMNNextChallenge"), 6);
 }
 #endif
 

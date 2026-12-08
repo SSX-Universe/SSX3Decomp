@@ -1585,16 +1585,16 @@ bool cKeyboardPopup::onInputBegin(cUIInput* input)
             if (!SSXApp->InGame()) {
                 cFEStateNetHelpPopup* help = new ("cFEStateNetHelpPopup", 0x100, 0) cFEStateNetHelpPopup(mpEngine, this);
                 play = true;
-                help->func_001DA528(6);
+                help->setNumHelpOptions(6);
                 help->muiScreenName = GetHashValue32("kT_HELPKeyboard");
-                help->func_001DA530(0, GetHashValue32("kT_HELPKeyboardMessage"));
+                help->setDescription(0, GetHashValue32("kT_HELPKeyboardMessage"));
                 const char* navigate = "kT_HELPKeyboardNavigateKeyboard";
-                help->func_001DA510(0, GetHashValue32(navigate), 4);
-                help->func_001DA510(1, GetHashValue32(navigate), 3);
-                help->func_001DA510(2, GetHashValue32("kT_HELPKeyboardCapsLock"), 5);
-                help->func_001DA510(3, GetHashValue32("kT_HELPKeyboardShift"), 6);
-                help->func_001DA510(4, GetHashValue32("kT_HELPKeyboardSelectCharacter"), 0);
-                help->func_001DA510(5, GetHashValue32("kT_HELPKeyboardCancel"), 1);
+                help->setOption(0, GetHashValue32(navigate), 4);
+                help->setOption(1, GetHashValue32(navigate), 3);
+                help->setOption(2, GetHashValue32("kT_HELPKeyboardCapsLock"), 5);
+                help->setOption(3, GetHashValue32("kT_HELPKeyboardShift"), 6);
+                help->setOption(4, GetHashValue32("kT_HELPKeyboardSelectCharacter"), 0);
+                help->setOption(5, GetHashValue32("kT_HELPKeyboardCancel"), 1);
                 mpEngine->mStateStack.pushPopup(help);
             }
         }

@@ -10,6 +10,7 @@ class cUIIcon;
 // The online help popup. Only what decompiled code uses is declared.
 class cFEStateNetHelpPopup : public cUIState {
 public:
+    cFEStateNetHelpPopup();
     virtual ~cFEStateNetHelpPopup();
     cFEStateNetHelpPopup(cUIEngine* engine, cUIState* parentState); // allocation tag "cFEStateNetHelpPopup", 0x140 bytes
     virtual void onCreateScreen();
@@ -22,10 +23,15 @@ public:
     virtual int handleEvent(int event, void* data);
 
     // PSP names and layout.
-    // Unnamed setters (kept out of line in retail).
-    void func_001DA510(int index, unsigned int stringID, int object); // an option line and its button picture
-    void func_001DA528(int numOptions);
-    void func_001DA530(int index, unsigned int stringID); // a line of the description
+    // PSP names; out of line in retail.
+    void setOption(int index, unsigned int stringID, int object); // an option line and its button picture
+    void setNumHelpOptions(int numOptions);
+    void setDescription(int index, unsigned int stringID); // a line of the description
+    void setScreenName(unsigned int stringID);
+    void setBottomText(unsigned int stringID);
+    // PSP names; the PSP's are bool, the PS2 copies pass the int member straight through.
+    void setReferEventsToParent(int refer);
+    int getReferEventsToParent();
     // Empties the screen name, description, bottom text and options (PSP name; the body clears those members).
     void clear();
     // Joins the description lines into one string for mpDescription (PSP name).

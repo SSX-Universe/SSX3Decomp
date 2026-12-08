@@ -495,11 +495,11 @@ INCLUDE_ASM("fe/festatenetmainmenu", func_001DE868__23cFEStateOnlineAgreementP8c
 void cFEStateOnlineAgreement::func_001DE868(cUIState* popup)
 {
     cFEStateNetHelpPopup* help = static_cast<cFEStateNetHelpPopup*>(popup);
-    help->func_001DA528(2);
+    help->setNumHelpOptions(2);
     help->muiScreenName = GetHashValue32("kT_HELP259MembershipAgreement");
-    help->func_001DA530(0, GetHashValue32("kT_HELP259MembershipAgreementMessage"));
-    help->func_001DA510(0, GetHashValue32("kT_HELP259ScrollAgreement"), 8);
-    help->func_001DA510(1, GetHashValue32("kT_HELPCmnPrevious"), 1);
+    help->setDescription(0, GetHashValue32("kT_HELP259MembershipAgreementMessage"));
+    help->setOption(0, GetHashValue32("kT_HELP259ScrollAgreement"), 8);
+    help->setOption(1, GetHashValue32("kT_HELPCmnPrevious"), 1);
 }
 #endif
 
@@ -641,13 +641,13 @@ INCLUDE_ASM("fe/festatenetmainmenu", func_001DE868__25cFEStateNetQuickPlayPopupP
 void cFEStateNetQuickPlayPopup::func_001DE868(cUIState* popup)
 {
     cFEStateNetHelpPopup* help = static_cast<cFEStateNetHelpPopup*>(popup);
-    help->func_001DA528(4);
+    help->setNumHelpOptions(4);
     help->muiScreenName = GetHashValue32("kT_HELP233QuickMatchup");
-    help->func_001DA530(0, GetHashValue32("kT_HELP233QuickMatchupMessage"));
-    help->func_001DA510(0, GetHashValue32("kT_HELPCmnChangeHighlight"), 3);
-    help->func_001DA510(1, GetHashValue32("kT_HELPCmnToggleHighlight"), 4);
-    help->func_001DA510(2, GetHashValue32("kT_HELPCmnSelectHighlight"), 0);
-    help->func_001DA510(3, GetHashValue32("kT_HELPCmnPrevious"), 1);
+    help->setDescription(0, GetHashValue32("kT_HELP233QuickMatchupMessage"));
+    help->setOption(0, GetHashValue32("kT_HELPCmnChangeHighlight"), 3);
+    help->setOption(1, GetHashValue32("kT_HELPCmnToggleHighlight"), 4);
+    help->setOption(2, GetHashValue32("kT_HELPCmnSelectHighlight"), 0);
+    help->setOption(3, GetHashValue32("kT_HELPCmnPrevious"), 1);
 }
 #endif
 
@@ -903,13 +903,13 @@ INCLUDE_ASM("fe/festatenetmainmenu", func_001DE868__19cFEStateNetSSXWorldP8cUISt
 void cFEStateNetSSXWorld::func_001DE868(cUIState* popup)
 {
     cFEStateNetHelpPopup* help = static_cast<cFEStateNetHelpPopup*>(popup);
-    help->func_001DA528(4);
+    help->setNumHelpOptions(4);
     help->muiScreenName = GetHashValue32("kT_HELP234SSXWorld");
-    help->func_001DA530(0, GetHashValue32("kT_HELP234SSXWorldMessage"));
-    help->func_001DA510(0, GetHashValue32("kT_HELPCmnChangeHighlight"), 3);
-    help->func_001DA510(1, GetHashValue32("kT_HELPCmnSelectHighlight"), 0);
-    help->func_001DA510(2, GetHashValue32("kT_BTNEAMessenger"), 2);
-    help->func_001DA510(3, GetHashValue32("kT_HELPCmnPrevious"), 1);
+    help->setDescription(0, GetHashValue32("kT_HELP234SSXWorldMessage"));
+    help->setOption(0, GetHashValue32("kT_HELPCmnChangeHighlight"), 3);
+    help->setOption(1, GetHashValue32("kT_HELPCmnSelectHighlight"), 0);
+    help->setOption(2, GetHashValue32("kT_BTNEAMessenger"), 2);
+    help->setOption(3, GetHashValue32("kT_HELPCmnPrevious"), 1);
 }
 #endif
 
@@ -1034,13 +1034,13 @@ INCLUDE_ASM("fe/festatenetmainmenu", func_001DE868__24cFEStateNetQuickMessagesP8
 void cFEStateNetQuickMessages::func_001DE868(cUIState* popup)
 {
     cFEStateNetHelpPopup* help = static_cast<cFEStateNetHelpPopup*>(popup);
-    help->func_001DA528(4);
+    help->setNumHelpOptions(4);
     help->muiScreenName = GetHashValue32("kT_HELP206QuickMessages");
-    help->func_001DA530(0, GetHashValue32("kT_HELP206QuickMessagesMessage"));
-    help->func_001DA510(0, GetHashValue32("kT_HELPCmnChangeHighlight"), 3);
-    help->func_001DA510(1, GetHashValue32("kT_HELP206EnterMessage"), 0);
-    help->func_001DA510(2, GetHashValue32("kT_HELPCmnPrevious"), 1);
-    help->func_001DA510(3, GetHashValue32("kT_206ResetMessages"), 7);
+    help->setDescription(0, GetHashValue32("kT_HELP206QuickMessagesMessage"));
+    help->setOption(0, GetHashValue32("kT_HELPCmnChangeHighlight"), 3);
+    help->setOption(1, GetHashValue32("kT_HELP206EnterMessage"), 0);
+    help->setOption(2, GetHashValue32("kT_HELPCmnPrevious"), 1);
+    help->setOption(3, GetHashValue32("kT_206ResetMessages"), 7);
 }
 #endif
 
@@ -1532,14 +1532,14 @@ INCLUDE_ASM("fe/festatenetmainmenu", func_001DE868__13cFEStateStatsP8cUIState);
 void cFEStateStats::func_001DE868(cUIState* popup)
 {
     cFEStateNetHelpPopup* help = static_cast<cFEStateNetHelpPopup*>(popup);
-    help->func_001DA528(5);
+    help->setNumHelpOptions(5);
     help->muiScreenName = GetHashValue32("kT_HELP249HighScore");
-    help->func_001DA530(0, GetHashValue32("kT_HELP249HighScoreMessages"));
-    help->func_001DA510(0, GetHashValue32("kT_HELPCmnChangeHighlight"), 3);
-    help->func_001DA510(1, GetHashValue32("kT_HELPCmnToggleHighlight"), 4);
-    help->func_001DA510(2, GetHashValue32("kT_BTNEAMessenger"), 2);
-    help->func_001DA510(3, GetHashValue32("kT_HELP249ScrollScore"), 8);
-    help->func_001DA510(4, GetHashValue32("kT_HELPCmnPrevious"), 1);
+    help->setDescription(0, GetHashValue32("kT_HELP249HighScoreMessages"));
+    help->setOption(0, GetHashValue32("kT_HELPCmnChangeHighlight"), 3);
+    help->setOption(1, GetHashValue32("kT_HELPCmnToggleHighlight"), 4);
+    help->setOption(2, GetHashValue32("kT_BTNEAMessenger"), 2);
+    help->setOption(3, GetHashValue32("kT_HELP249ScrollScore"), 8);
+    help->setOption(4, GetHashValue32("kT_HELPCmnPrevious"), 1);
 }
 #endif
 
@@ -2261,12 +2261,12 @@ INCLUDE_ASM("fe/festatenetmainmenu", func_001DE868__15cFEStateNetNewsP8cUIState)
 void cFEStateNetNews::func_001DE868(cUIState* popup)
 {
     cFEStateNetHelpPopup* help = static_cast<cFEStateNetHelpPopup*>(popup);
-    help->func_001DA528(3);
+    help->setNumHelpOptions(3);
     help->muiScreenName = GetHashValue32("kT_HELP252ServerNews");
-    help->func_001DA530(0, GetHashValue32("kT_HELP252ServerNewsMessage"));
-    help->func_001DA510(0, GetHashValue32("kT_HELP252ScrollNews"), 3);
-    help->func_001DA510(1, GetHashValue32("kT_HELPCmnPrevious"), 1);
-    help->func_001DA510(2, GetHashValue32("kT_BTNEAMessenger"), 2);
+    help->setDescription(0, GetHashValue32("kT_HELP252ServerNewsMessage"));
+    help->setOption(0, GetHashValue32("kT_HELP252ScrollNews"), 3);
+    help->setOption(1, GetHashValue32("kT_HELPCmnPrevious"), 1);
+    help->setOption(2, GetHashValue32("kT_BTNEAMessenger"), 2);
 }
 #endif
 
