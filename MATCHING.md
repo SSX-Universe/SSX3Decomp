@@ -11,12 +11,12 @@ Snapshot as of 2026-12-08.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 11,979 | 79.30% |
+| Matching | 12,008 | 79.49% |
 | Partial | 368 | 2.44% |
-| Not started | 2,759 | 18.26% |
+| Not started | 2,730 | 18.07% |
 | **Total** | **15,106** | |
 
-Code matched: 2,106,720 of 3,333,344 bytes (63.20%).
+Code matched: 2,107,016 of 3,333,344 bytes (63.21%).
 
 ## Per-file summary
 
@@ -57,6 +57,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/festatenetconfig` | 64 | 2 | 0 | 66 |
 | `be/beintplayer` | 65 | 0 | 0 | 65 |
 | `fe/messagecenter` | 59 | 3 | 0 | 62 |
+| `inline/menu_2D39F8` | 62 | 0 | 9 | 71 |
 | `object/movenode` | 61 | 0 | 0 | 61 |
 | `ai/ai` | 59 | 1 | 0 | 60 |
 | `fe/festateoptions` | 59 | 0 | 1 | 60 |
@@ -480,7 +481,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/cFEFlowState` | 4 | 0 | 0 | 4 |
 | `_Unknown/cFEStateAuthDNAS` | 4 | 0 | 0 | 4 |
 | `_Unknown/cFlexBridgeNode` | 4 | 0 | 0 | 4 |
-| `_Unknown/cFloatMenuItem` | 4 | 0 | 3 | 7 |
 | `_Unknown/cGame_244A40` | 3 | 1 | 0 | 4 |
 | `_Unknown/cMeshAnimFrame` | 4 | 0 | 0 | 4 |
 | `_Unknown/cMusicSys` | 4 | 0 | 6 | 10 |
@@ -677,7 +677,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/cListOpSetFocus_onListNode` | 1 | 0 | 0 | 1 |
 | `_Unknown/cMemCard_CreateInstance` | 1 | 0 | 0 | 1 |
 | `_Unknown/cMemCard_DeleteInstance` | 1 | 0 | 0 | 1 |
-| `_Unknown/cMenuItem_zeroValue` | 1 | 0 | 0 | 1 |
 | `_Unknown/cMoveNode_getMaterialBlock` | 1 | 0 | 0 | 1 |
 | `_Unknown/cMoveNode_getParentMesh` | 1 | 0 | 0 | 1 |
 | `_Unknown/cMoveNode_getTextureMat` | 1 | 0 | 0 | 1 |
@@ -709,7 +708,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/cScriptObjCameraManager_dtor` | 1 | 0 | 0 | 1 |
 | `_Unknown/cSnowFall_writeToReplayFrame` | 1 | 0 | 0 | 1 |
 | `_Unknown/cSpringRailNode_getMesh` | 1 | 0 | 0 | 1 |
-| `_Unknown/cTextMenuItem_settext` | 1 | 0 | 0 | 1 |
 | `_Unknown/cUIAnimation_ctor` | 1 | 0 | 0 | 1 |
 | `_Unknown/cUIStateBuyPopup_dtor` | 1 | 0 | 0 | 1 |
 | `_Unknown/cUIText_dtor` | 1 | 0 | 0 | 1 |
@@ -1022,8 +1020,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_002D37C8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002D37D0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002D39E0` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_002D3A28` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_002D3AB8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002E3578` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002E3668` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002F7A60` | 1 | 0 | 0 | 1 |
@@ -1652,31 +1648,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `inline/loadscreens_243B80` | 1 | 0 | 0 | 1 |
 | `inline/loadscreens_243BB0` | 1 | 0 | 0 | 1 |
 | `inline/loadscreens_243C30` | 1 | 0 | 0 | 1 |
-| `inline/menu_2D3A08` | 1 | 0 | 0 | 1 |
-| `inline/menu_2D3A38` | 1 | 0 | 0 | 1 |
-| `inline/menu_2D3A40` | 1 | 0 | 0 | 1 |
-| `inline/menu_2D3A58` | 1 | 0 | 0 | 1 |
-| `inline/menu_2D3A68` | 1 | 0 | 0 | 1 |
-| `inline/menu_2D3A88` | 1 | 0 | 0 | 1 |
-| `inline/menu_2D3A98` | 1 | 0 | 0 | 1 |
-| `inline/menu_2D3AE0` | 1 | 0 | 0 | 1 |
-| `inline/menu_2D3B00` | 1 | 0 | 0 | 1 |
-| `inline/menu_2D3B10` | 1 | 0 | 0 | 1 |
-| `inline/menu_2D3B38` | 1 | 0 | 0 | 1 |
-| `inline/menu_2D3B78` | 1 | 0 | 0 | 1 |
-| `inline/menu_2D3B80` | 1 | 0 | 0 | 1 |
-| `inline/menu_2D3BB0` | 1 | 0 | 0 | 1 |
-| `inline/menu_2D3BE0` | 1 | 0 | 0 | 1 |
-| `inline/menu_2D3C30` | 1 | 0 | 0 | 1 |
-| `inline/menu_2D3CE0` | 1 | 0 | 0 | 1 |
-| `inline/menu_2D3D20` | 1 | 0 | 0 | 1 |
-| `inline/menu_2D3D70` | 1 | 0 | 0 | 1 |
-| `inline/menu_2D3DB0` | 1 | 0 | 0 | 1 |
-| `inline/menu_2D3DF8` | 1 | 0 | 0 | 1 |
-| `inline/menu_2D3E20` | 1 | 0 | 0 | 1 |
-| `inline/menu_2D3EA8` | 1 | 0 | 0 | 1 |
-| `inline/menu_2D3ED0` | 1 | 0 | 0 | 1 |
-| `inline/menu_2D3F78` | 1 | 0 | 0 | 1 |
 | `inline/ovstates_21C950` | 1 | 0 | 0 | 1 |
 | `inline/player_1446D0` | 1 | 0 | 0 | 1 |
 | `inline/player_1446F8` | 1 | 0 | 0 | 1 |
@@ -2969,17 +2940,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFlexRailNode::getMesh(int)` | Matching | 100.00% | 8 |
 | `cFlexRailNode::isFlexRail(void) const` | Matching | 100.00% | 8 |
 
-### `_Unknown/cFloatMenuItem`
-
-4 matching, 0 partial, 3 not started (7 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cFloatMenuItem::setValueScale(float, float)` | Matching | 75.00% | 16 |
-| `cFloatMenuItem::~cFloatMenuItem(void)` | Matching | 0.00% | 32 |
-| `cFloatMenuItem::setValue(float)` | Matching | 0.00% | 16 |
-| `cFloatMenuItem::getValue` | Matching | 0.00% | 32 |
-
 ### `_Unknown/cFloatRailNode_getMesh`
 
 1 matching, 0 partial, 0 not started (1 total)
@@ -3311,14 +3271,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cMemCard::DeleteInstance(cMemCard *)` | Matching | 92.86% | 56 |
-
-### `_Unknown/cMenuItem_zeroValue`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cMenuItem::zeroValue` | Matching | 100.00% | 8 |
 
 ### `_Unknown/cMeshAnimFrame`
 
@@ -4149,14 +4101,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cSpringRailNode::getMesh(int)` | Matching | 100.00% | 24 |
-
-### `_Unknown/cTextMenuItem_settext`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cTextMenuItem::settext(char const *)` | Matching | 100.00% | 40 |
 
 ### `_Unknown/cTransformModifier`
 
@@ -9685,162 +9629,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 0 matching, 0 partial, 1 not started (1 total)
 
 ### `_Unknown/func_002D39F0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_002D3A00`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_002D3A10`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_002D3A18`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_002D3A20`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_002D3A28`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cMenu::getItem(int)` | Matching | 100.00% | 16 |
-
-### `_Unknown/func_002D3A48`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_002D3A90`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_002D3AB8`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cEnumMenuItem::setEnumTags(int, tCFMEnumTag const *)` | Matching | 75.00% | 16 |
-
-### `_Unknown/func_002D3AC8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_002D3AD0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_002D3AD8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_002D3B08`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_002D3B30`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_002D3B58`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_002D3B60`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_002D3B68`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_002D3B70`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_002D3BA0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_002D3BA8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_002D3BD0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_002D3BD8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_002D3C00`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_002D3C20`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_002D3C28`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_002D3C50`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_002D3C58`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_002D3D00`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_002D3D08`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_002D3D18`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_002D3D40`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_002D3D90`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_002D3E18`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_002D3EA0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_002D3EC8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_002D3F48`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_002D3F50`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_002D3F70`
 
 0 matching, 0 partial, 1 not started (1 total)
 
@@ -22435,204 +22223,73 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `cFELoadScreen::cFELoadScreen(void)` | Matching | 0.00% | 64 |
 
-### `inline/menu_2D3A08`
+### `inline/menu_2D39F8`
 
-1 matching, 0 partial, 0 not started (1 total)
+62 matching, 0 partial, 9 not started (71 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `cMenuItem::zeroValue` | Matching | 0.00% | 8 |
 | `cMenuItem::getID` | Matching | 0.00% | 8 |
-
-### `inline/menu_2D3A38`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
+| `cMenu::getItem(int)` | Matching | 0.00% | 16 |
 | `cMenuItem::getMenu` | Matching | 0.00% | 8 |
-
-### `inline/menu_2D3A40`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
 | `cMenu::getMenuSys` | Matching | 0.00% | 8 |
-
-### `inline/menu_2D3A58`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
 | `cMenuItem::getFont` | Matching | 0.00% | 16 |
-
-### `inline/menu_2D3A68`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
 | `cBoolMenuItem::~cBoolMenuItem(void)` | Matching | 0.00% | 32 |
-
-### `inline/menu_2D3A88`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cCommandMenuItem::setData(void *)` | Matching | 0.00% | 8 |
-
-### `inline/menu_2D3A98`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
+| `cBoolMenuItem::setBool(bool *)` | Matching | 0.00% | 8 |
+| `cBoolMenuItem::setCaption(char const *)` | Matching | 0.00% | 8 |
 | `cEnumMenuItem::~cEnumMenuItem(void)` | Matching | 0.00% | 32 |
-
-### `inline/menu_2D3AE0`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
+| `cEnumMenuItem::setEnumTags(int, tCFMEnumTag const *)` | Matching | 0.00% | 16 |
+| `cEnumMenuItem::setEnum(int *)` | Matching | 0.00% | 8 |
+| `cEnumMenuItem::setCaption(char const *)` | Matching | 0.00% | 8 |
+| `cEnumMenuItem::getCaption` | Matching | 0.00% | 8 |
 | `cSubMenuItem::~cSubMenuItem(void)` | Matching | 0.00% | 32 |
-
-### `inline/menu_2D3B00`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cCommandMenuItem::setStateText(char const *)` | Matching | 0.00% | 8 |
-
-### `inline/menu_2D3B10`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
+| `cSubMenuItem::setSubMenu(cMenu *)` | Matching | 0.00% | 8 |
+| `cSubMenuItem::getSubMenu` | Matching | 0.00% | 8 |
 | `cPopMenuItem::~cPopMenuItem(void)` | Matching | 0.00% | 32 |
-
-### `inline/menu_2D3B38`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
+| `cPopMenuItem::setCaption(char const *)` | Matching | 0.00% | 8 |
 | `cCommandMenuItem::~cCommandMenuItem(void)` | Matching | 0.00% | 32 |
-
-### `inline/menu_2D3B78`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
+| `cCommandMenuItem::setStateText(char const *)` | Matching | 0.00% | 8 |
+| `cCommandMenuItem::setCaption(char const *)` | Matching | 0.00% | 8 |
+| `cCommandMenuItem::getCaption` | Matching | 0.00% | 8 |
+| `cCommandMenuItem::setData(void *)` | Matching | 0.00% | 8 |
 | `cCommandMenuItem::getData` | Matching | 0.00% | 8 |
-
-### `inline/menu_2D3B80`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
 | `cCallbackMenuItem::~cCallbackMenuItem(void)` | Matching | 0.00% | 32 |
-
-### `inline/menu_2D3BB0`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
+| `cCallbackMenuItem::setCaption(char const *)` | Matching | 0.00% | 8 |
+| `cCallbackMenuItem::getCaption` | Matching | 0.00% | 8 |
 | `cNullMenuItem::~cNullMenuItem(void)` | Matching | 0.00% | 32 |
-
-### `inline/menu_2D3BE0`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
+| `cNullMenuItem::setCaption(char const *)` | Matching | 0.00% | 8 |
+| `cNullMenuItem::setStateText(char const *)` | Matching | 0.00% | 8 |
 | `cSpaceMenuItem::~cSpaceMenuItem(void)` | Matching | 0.00% | 32 |
-
-### `inline/menu_2D3C30`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
+| `cCharMenuItem::~cCharMenuItem(void)` | Matching | 0.00% | 32 |
+| `cCharMenuItem::setChar(char *)` | Matching | 0.00% | 8 |
+| `cCharMenuItem::setCaption(char const *)` | Matching | 0.00% | 8 |
 | `cIntMenuItem::~cIntMenuItem(void)` | Matching | 0.00% | 32 |
-
-### `inline/menu_2D3CE0`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
+| `cIntMenuItem::setInt(int *)` | Matching | 0.00% | 8 |
+| `cIntMenuItem::setCaption(char const *)` | Matching | 0.00% | 8 |
+| `cFloatMenuItem::~cFloatMenuItem(void)` | Matching | 0.00% | 32 |
+| `cFloatMenuItem::setFloat(float *)` | Matching | 0.00% | 8 |
+| `cFloatMenuItem::setMinMax(float, float)` | Matching | 0.00% | 16 |
+| `cFloatMenuItem::setCaption(char const *)` | Matching | 0.00% | 8 |
+| `cFloatMenuItem::setValueScale(float, float)` | Matching | 0.00% | 16 |
+| `cFloatMenuItem::setValue(float)` | Matching | 0.00% | 16 |
+| `cFloatMenuItem::getValue` | Matching | 0.00% | 32 |
 | `cAngleMenuItem::~cAngleMenuItem(void)` | Matching | 0.00% | 32 |
-
-### `inline/menu_2D3D20`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
+| `cAngleMenuItem::setAngle(float *)` | Matching | 0.00% | 8 |
+| `cAngleMenuItem::setMinMax(float, float)` | Matching | 0.00% | 16 |
+| `cAngleMenuItem::setCaption(char const *)` | Matching | 0.00% | 8 |
 | `cTextMenuItem::~cTextMenuItem(void)` | Matching | 0.00% | 32 |
-
-### `inline/menu_2D3D70`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
+| `cTextMenuItem::gettext` | Matching | 0.00% | 8 |
+| `cTextMenuItem::settext(char const *)` | Matching | 0.00% | 40 |
 | `cColorMenuItem::~cColorMenuItem(void)` | Matching | 0.00% | 32 |
-
-### `inline/menu_2D3DB0`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
+| `cExpandMenuItemMenu::~cExpandMenuItemMenu(void)` | Matching | 0.00% | 32 |
 | `cExpandMenuItem::~cExpandMenuItem(void)` | Matching | 0.00% | 72 |
-
-### `inline/menu_2D3DF8`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
 | `cRGBTitleMenuItem::~cRGBTitleMenuItem(void)` | Matching | 0.00% | 32 |
-
-### `inline/menu_2D3E20`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
+| `cRGBTitleMenuItem::setCaption(char const *)` | Matching | 0.00% | 8 |
 | `cARGBMenuItem::~cARGBMenuItem(void)` | Matching | 0.00% | 128 |
-
-### `inline/menu_2D3EA8`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
 | `cVectorTitleMenuItem::~cVectorTitleMenuItem(void)` | Matching | 0.00% | 32 |
-
-### `inline/menu_2D3ED0`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
+| `cVectorTitleMenuItem::setCaption(char const *)` | Matching | 0.00% | 8 |
 | `cVectorMenuItem::~cVectorMenuItem(void)` | Matching | 0.00% | 120 |
-
-### `inline/menu_2D3F78`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
 | `cErrorMenu::~cErrorMenu(void)` | Matching | 0.00% | 96 |
 
 ### `inline/ovstates_21C950`
