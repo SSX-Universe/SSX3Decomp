@@ -1445,9 +1445,6 @@ segments:
       - [0x1f8be0, cpp, inline/replay_2F7BE0]  # needs to be sorted
       - [0x1f8bf0, cpp, inline/cVisualEffect_2F7BF0]
       - [0x1f8c38, cpp, inline/avalanche_2F7C38]
-      - [0x1f8c70, cpp, _Unknown/cAvalanche]
-      - [0x1f8e90, cpp, _Unknown/func_002F7E90]  # needs to be sorted
-      - [0x1f8e98, cpp, _Unknown/func_002F7E98]  # needs to be sorted
       - [0x1f8ea0, cpp, _Unknown/func_002F7EA0]  # needs to be sorted
       - [0x1f8ea8, cpp, _Unknown/func_002F7EA8]  # needs to be sorted
       - [0x1f8ec8, cpp, _Unknown/func_002F7EC8]  # needs to be sorted
@@ -1968,10 +1965,7 @@ segments:
       - [0x297770, cpp, _Unknown/func_00396770]  # needs to be sorted
       - [0x2977d8, cpp, _Unknown/func_003967D8]  # needs to be sorted
       - [0x297820, cpp, _Unknown/func_00396820]  # needs to be sorted
-      - [0x297838, cpp, _Unknown/func_00396838]  # needs to be sorted
-      - [0x297868, cpp, inline/tube_396868]
-      - [0x2978c8, cpp, _Unknown/func_003968C8]  # needs to be sorted
-      - [0x2978d0, cpp, _Unknown/func_003968D0]  # needs to be sorted
+      - [0x297838, cpp, inline/tube_396838]  # needs to be sorted
       - [0x2978e8, cpp, _Unknown/func_003968E8]  # needs to be sorted
       - [0x297918, cpp, _Unknown/func_00396918]  # needs to be sorted
       - [0x297920, cpp, _Unknown/func_00396920]  # needs to be sorted

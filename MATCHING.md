@@ -11,12 +11,12 @@ Snapshot as of 2026-12-08.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 12,153 | 80.45% |
+| Matching | 12,156 | 80.47% |
 | Partial | 363 | 2.40% |
-| Not started | 2,590 | 17.15% |
+| Not started | 2,587 | 17.13% |
 | **Total** | **15,106** | |
 
-Code matched: 2,110,560 of 3,333,504 bytes (63.31%).
+Code matched: 2,110,624 of 3,333,504 bytes (63.32%).
 
 ## Per-file summary
 
@@ -111,6 +111,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `main/game` | 37 | 0 | 0 | 37 |
 | `main/gamemodehandler` | 37 | 0 | 0 | 37 |
 | `realcore/file/ps2/filesys` | 36 | 1 | 0 | 37 |
+| `inline/avalanche_2F7C38` | 36 | 0 | 0 | 36 |
 | `realcore/file/cmn/stream` | 33 | 3 | 0 | 36 |
 | `_Unknown/cGame_244278` | 35 | 0 | 0 | 35 |
 | `be/beintbolt` | 34 | 1 | 0 | 35 |
@@ -124,7 +125,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/festatebigradio` | 32 | 2 | 0 | 34 |
 | `fe/ovstatepause` | 34 | 0 | 0 | 34 |
 | `replay/frame` | 34 | 0 | 0 | 34 |
-| `_Unknown/cAvalanche` | 33 | 0 | 0 | 33 |
 | `animation/rideranimbase` | 33 | 0 | 0 | 33 |
 | `camera/trigger/cameratriggerman` | 32 | 1 | 1 | 34 |
 | `sound/crowdsys` | 32 | 1 | 1 | 34 |
@@ -339,6 +339,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/festatecredits` | 9 | 0 | 0 | 9 |
 | `fe/festatempcircuit` | 9 | 0 | 0 | 9 |
 | `fe/ovstaterewardslist` | 9 | 0 | 0 | 9 |
+| `inline/tube_396838` | 9 | 0 | 0 | 9 |
 | `input/inputmap` | 9 | 0 | 0 | 9 |
 | `intersect/overlaplist` | 5 | 4 | 0 | 9 |
 | `intersect/riderspheretree` | 9 | 0 | 0 | 9 |
@@ -426,7 +427,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `inline/computer_143FF0` | 6 | 0 | 0 | 6 |
 | `inline/feinput_1DD508` | 6 | 0 | 0 | 6 |
 | `inline/festatenetcreate_1DF828` | 6 | 0 | 0 | 6 |
-| `inline/tube_396868` | 6 | 0 | 0 | 6 |
 | `intersect/nash` | 5 | 1 | 0 | 6 |
 | `netgame/netgamelink` | 6 | 0 | 0 | 6 |
 | `object/animteeter` | 6 | 0 | 0 | 6 |
@@ -1150,8 +1150,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_003961A0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003965F8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00396600` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_003968C8` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_003968D0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00396918` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00396920` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00396958` | 1 | 0 | 0 | 1 |
@@ -1557,7 +1555,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/ovstatetrophy` | 1 | 0 | 0 | 1 |
 | `inline/aivisualeffectsman_2F8340` | 1 | 0 | 0 | 1 |
 | `inline/appman_320920` | 1 | 0 | 0 | 1 |
-| `inline/avalanche_2F7C38` | 1 | 0 | 0 | 1 |
 | `inline/beintnewrace_15BC70` | 1 | 0 | 0 | 1 |
 | `inline/cOVTemplate_PauseMenu_2215C8` | 1 | 0 | 0 | 1 |
 | `inline/event_267E18` | 1 | 0 | 0 | 1 |
@@ -2292,46 +2289,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cAsyncSys::ASYNCSYS_GetCurrOperationUserHandle` | Matching | 94.44% | 72 |
 | `cAsyncSys::ASYNCSYS_CancelCurrent` | Matching | 87.50% | 32 |
 | `cAsyncSys::ASYNCSYS_CancelAll` | Matching | 0.00% | 32 |
-
-### `_Unknown/cAvalanche`
-
-33 matching, 0 partial, 0 not started (33 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cAvalanche::unresolve` | Matching | 87.50% | 32 |
-| `cAvalanche::Enable` | Matching | 0.00% | 16 |
-| `cAvalanche::Recalc` | Matching | 0.00% | 16 |
-| `cAvalanche::Brightness` | Matching | 0.00% | 16 |
-| `cAvalanche::UseLightMapColour` | Matching | 0.00% | 16 |
-| `cAvalanche::UseEndColour` | Matching | 0.00% | 16 |
-| `cAvalanche::SquareLerp` | Matching | 0.00% | 16 |
-| `cAvalanche::Save` | Matching | 0.00% | 16 |
-| `cAvalanche::Load` | Matching | 0.00% | 16 |
-| `cAvalanche::MinImpactVelocity` | Matching | 0.00% | 16 |
-| `cAvalanche::RenderEmitters` | Matching | 0.00% | 16 |
-| `cAvalanche::RenderLines` | Matching | 0.00% | 16 |
-| `cAvalanche::Trigger` | Matching | 0.00% | 16 |
-| `cAvalanche::Update` | Matching | 0.00% | 16 |
-| `cAvalanche::UpdateTimeStep` | Matching | 0.00% | 16 |
-| `cAvalanche::RotationalVelocityScale` | Matching | 0.00% | 16 |
-| `cAvalanche::RandomBounceChance` | Matching | 0.00% | 16 |
-| `cAvalanche::RandomBounceVelocityScaleXY` | Matching | 0.00% | 16 |
-| `cAvalanche::RandomBounceVelocityScaleZ` | Matching | 0.00% | 16 |
-| `cAvalanche::RandomBounceVelocityScale` | Matching | 0.00% | 16 |
-| `cAvalanche::AvalancheId` | Matching | 0.00% | 16 |
-| `cAvalanche::Gravity` | Matching | 0.00% | 16 |
-| `cAvalanche::VelocityDamping` | Matching | 0.00% | 16 |
-| `cAvalanche::NormalVelocityScale` | Matching | 0.00% | 16 |
-| `cAvalanche::ForwardVelocityScale` | Matching | 0.00% | 16 |
-| `cAvalanche::NormalToForwardScale` | Matching | 0.00% | 16 |
-| `cAvalanche::MaxVelocity` | Matching | 0.00% | 16 |
-| `cAvalanche::Damping` | Matching | 0.00% | 16 |
-| `cAvalanche::NumParticles` | Matching | 0.00% | 16 |
-| `cAvalanche::DefaultSize` | Matching | 0.00% | 16 |
-| `cAvalanche::PatchColourScale` | Matching | 0.00% | 16 |
-| `cAvalanche::PatchColourScale2` | Matching | 0.00% | 16 |
-| `cAvalanche::Seed` | Matching | 0.00% | 16 |
 
 ### `_Unknown/cBEMissionInterface`
 
@@ -9185,14 +9142,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 0 matching, 0 partial, 1 not started (1 total)
 
-### `_Unknown/func_002F7E90`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_002F7E98`
-
-0 matching, 0 partial, 1 not started (1 total)
-
 ### `_Unknown/func_002F7EA0`
 
 1 matching, 0 partial, 0 not started (1 total)
@@ -11000,26 +10949,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 ### `_Unknown/func_00396820`
 
 0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_00396838`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_003968C8`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_003968C8()` | Matching | 100.00% | 8 |
-
-### `_Unknown/func_003968D0`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cSimpleTube::setPosition(int, t4Vector &)` | Matching | 100.00% | 24 |
 
 ### `_Unknown/func_003968E8`
 
@@ -21093,11 +21022,46 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `inline/avalanche_2F7C38`
 
-1 matching, 0 partial, 0 not started (1 total)
+36 matching, 0 partial, 0 not started (36 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cAvalanche::cAvalanche(void)` | Matching | 0.00% | 56 |
+| `cAvalanche::Enable` | Matching | 0.00% | 16 |
+| `cAvalanche::Recalc` | Matching | 0.00% | 16 |
+| `cAvalanche::Brightness` | Matching | 0.00% | 16 |
+| `cAvalanche::UseLightMapColour` | Matching | 0.00% | 16 |
+| `cAvalanche::UseEndColour` | Matching | 0.00% | 16 |
+| `cAvalanche::SquareLerp` | Matching | 0.00% | 16 |
+| `cAvalanche::Save` | Matching | 0.00% | 16 |
+| `cAvalanche::Load` | Matching | 0.00% | 16 |
+| `cAvalanche::MinImpactVelocity` | Matching | 0.00% | 16 |
+| `cAvalanche::RenderEmitters` | Matching | 0.00% | 16 |
+| `cAvalanche::RenderLines` | Matching | 0.00% | 16 |
+| `cAvalanche::Trigger` | Matching | 0.00% | 16 |
+| `cAvalanche::Update` | Matching | 0.00% | 16 |
+| `cAvalanche::UpdateTimeStep` | Matching | 0.00% | 16 |
+| `cAvalanche::RotationalVelocityScale` | Matching | 0.00% | 16 |
+| `cAvalanche::RandomBounceChance` | Matching | 0.00% | 16 |
+| `cAvalanche::RandomBounceVelocityScaleXY` | Matching | 0.00% | 16 |
+| `cAvalanche::RandomBounceVelocityScaleZ` | Matching | 0.00% | 16 |
+| `cAvalanche::RandomBounceVelocityScale` | Matching | 0.00% | 16 |
+| `cAvalanche::AvalancheId` | Matching | 0.00% | 16 |
+| `cAvalanche::Gravity` | Matching | 0.00% | 16 |
+| `cAvalanche::VelocityDamping` | Matching | 0.00% | 16 |
+| `cAvalanche::NormalVelocityScale` | Matching | 0.00% | 16 |
+| `cAvalanche::ForwardVelocityScale` | Matching | 0.00% | 16 |
+| `cAvalanche::NormalToForwardScale` | Matching | 0.00% | 16 |
+| `cAvalanche::MaxVelocity` | Matching | 0.00% | 16 |
+| `cAvalanche::Damping` | Matching | 0.00% | 16 |
+| `cAvalanche::NumParticles` | Matching | 0.00% | 16 |
+| `cAvalanche::DefaultSize` | Matching | 0.00% | 16 |
+| `cAvalanche::PatchColourScale` | Matching | 0.00% | 16 |
+| `cAvalanche::PatchColourScale2` | Matching | 0.00% | 16 |
+| `cAvalanche::Seed` | Matching | 0.00% | 16 |
+| `cAvalanche::unresolve` | Matching | 0.00% | 32 |
+| `cAvalanche::isFileDataDeleteable` | Matching | 0.00% | 8 |
+| `cAvalanche::isBadCookie` | Matching | 0.00% | 8 |
 
 ### `inline/avasplinemodifier_361AA8`
 
@@ -22035,18 +21999,21 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `cFade_TObj::cFade_TObj(tARGB)` | Matching | 0.00% | 120 |
 
-### `inline/tube_396868`
+### `inline/tube_396838`
 
-6 matching, 0 partial, 0 not started (6 total)
+9 matching, 0 partial, 0 not started (9 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `cTube::~cTube(void)` | Matching | 0.00% | 48 |
 | `cTube::Enable` | Matching | 0.00% | 16 |
 | `cTube::ScaleWidth` | Matching | 0.00% | 16 |
 | `cTube::ScaleHeight` | Matching | 0.00% | 16 |
 | `cTube::R` | Matching | 0.00% | 16 |
 | `cTube::G` | Matching | 0.00% | 16 |
 | `cTube::B` | Matching | 0.00% | 16 |
+| `cTube::render` | Matching | 0.00% | 8 |
+| `cSimpleTube::setPosition(int, t4Vector &)` | Matching | 0.00% | 24 |
 
 ### `inline/uiengine_1411A8`
 

@@ -270,11 +270,13 @@ public:
     static void getTransform(tInstanceRecord* instance, t4Matrix& matrix);
     static void reset();
     static void resolve(void* data);
-    static void unresolve();
+    static void unresolve() { reset(); }
     static void resolveDataPointers();
     static void* m_filedata;
     static bool m_fileDataDeleteable;
     static bool m_badCookie;
+    static bool isFileDataDeleteable() { return m_fileDataDeleteable; } // descriptive name
+    static bool isBadCookie() { return m_badCookie; } // PSP name
     static bool m_resolved;
     static int m_Enable;
     static int m_Recalc;

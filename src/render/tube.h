@@ -20,7 +20,9 @@ public:
     static int& R() { return m_R; }
     static int& G() { return m_G; }
     static int& B() { return m_B; }
+    virtual ~cTube() {} // PSP name
     virtual void update(); // PSP name; refreshes the shared tube colours
+    virtual void render() {} // PSP name; empty in cTube
 
     static int m_Enable;
     static float m_ScaleWidth;
@@ -36,7 +38,7 @@ public:
     cSimpleTube(int numSegments);
     virtual ~cSimpleTube();
     static void updateColours();
-    void setPosition(int index, t4Vector& position);
+    void setPosition(int index, t4Vector& position) { m_positions[index] = position; }
 
     static tBxVertex m_vertices[262];
     static int m_initialized;
