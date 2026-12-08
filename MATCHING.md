@@ -617,13 +617,14 @@ Only files with at least one Matching or Partial function are listed here; files
 | `inline/cutscenetransitionman_2F81B8` | 2 | 0 | 0 | 2 |
 | `inline/debouncenode_3614D0` | 2 | 0 | 0 | 2 |
 | `inline/debugfe_1DCD00` | 2 | 0 | 0 | 2 |
+| `inline/lensfx_2F7BD0` | 2 | 0 | 0 | 2 |
 | `inline/player_1446D0` | 2 | 0 | 0 | 2 |
 | `inline/ps2gridmesh_396108` | 2 | 0 | 0 | 2 |
 | `inline/ps2main_320AD8` | 2 | 0 | 0 | 2 |
 | `inline/scriptentity_284890` | 2 | 0 | 0 | 2 |
 | `inline/speechsys_2BACF0` | 2 | 0 | 0 | 2 |
 | `inline/transitions_2F80D8` | 2 | 0 | 0 | 2 |
-| `inline/uianimation_3A4778` | 2 | 0 | 0 | 2 |
+| `inline/uianimation_3A4778` | 2 | 0 | 1 | 3 |
 | `inline/uilistbox_3A65A0` | 2 | 0 | 0 | 2 |
 | `inline/uiscreen_3A5D48` | 2 | 0 | 0 | 2 |
 | `inline/uislider_3A6240` | 2 | 0 | 0 | 2 |
@@ -957,8 +958,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_002ADFB0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002AF8A8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002B8818` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_002BAC30` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_002BACD8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002BBC38` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002C2200` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002C2208` | 1 | 0 | 0 | 1 |
@@ -991,8 +990,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_002F7B50` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002F7B78` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002F7BA0` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_002F7BD0` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_002F7BD8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002F7EA0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002F7EC8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002F7EF0` | 1 | 0 | 0 | 1 |
@@ -1500,6 +1497,8 @@ Only files with at least one Matching or Partial function are listed here; files
 | `inline/loadscreens_243AB8` | 1 | 0 | 0 | 1 |
 | `inline/loadscreens_243C30` | 1 | 0 | 0 | 1 |
 | `inline/movenode_361038` | 1 | 0 | 0 | 1 |
+| `inline/musicsys_2BAC30` | 1 | 0 | 0 | 1 |
+| `inline/musicsys_2BACD8` | 1 | 0 | 0 | 1 |
 | `inline/particlenode_361D50` | 1 | 0 | 0 | 1 |
 | `inline/player_1446F8` | 1 | 0 | 0 | 1 |
 | `inline/ps2defermanager_395000` | 1 | 0 | 0 | 1 |
@@ -7400,22 +7399,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 0 matching, 0 partial, 1 not started (1 total)
 
-### `_Unknown/func_002BAC30`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cMusicSys::MUSIC_Current` | Matching | 100.00% | 8 |
-
-### `_Unknown/func_002BACD8`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cMusicSys::MUSIC_GetDefaultActiveMap` | Matching | 100.00% | 8 |
-
 ### `_Unknown/func_002BACE0`
 
 0 matching, 0 partial, 1 not started (1 total)
@@ -7923,22 +7906,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 ### `_Unknown/func_002F7BC8`
 
 0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_002F7BD0`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cLensFxMan::SetNumViews(int)` | Matching | 100.00% | 8 |
-
-### `_Unknown/func_002F7BD8`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cLensFxMan::Lock(bool)` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_002F7EA0`
 
@@ -8728,14 +8695,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 0 matching, 0 partial, 1 not started (1 total)
 
-### `_Unknown/func_00361760`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_003619D8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
 ### `_Unknown/func_00361D48`
 
 0 matching, 0 partial, 1 not started (1 total)
@@ -9316,10 +9275,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 0 matching, 0 partial, 1 not started (1 total)
 
-### `_Unknown/func_003965E8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
 ### `_Unknown/func_003965F0`
 
 0 matching, 0 partial, 1 not started (1 total)
@@ -9341,10 +9296,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cDynamicEmitter::enabled(void) const` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_00396608`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_00396610`
 
 0 matching, 0 partial, 1 not started (1 total)
 
@@ -9469,10 +9420,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 0 matching, 0 partial, 1 not started (1 total)
 
 ### `_Unknown/func_003A3F48`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_003A47A0`
 
 0 matching, 0 partial, 1 not started (1 total)
 
@@ -19939,6 +19886,10 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `cFlagSet::Empty` | Matching | 0.00% | 16 |
 
+### `inline/flagnode_361760`
+
+0 matching, 0 partial, 1 not started (1 total)
+
 ### `inline/flexbridgenode_361558`
 
 4 matching, 0 partial, 0 not started (4 total)
@@ -20138,6 +20089,15 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cCamAnimFrame::~cCamAnimFrame(void)` | Matching | 0.00% | 48 |
 | `cCamAnimFrame::setAnimRecord(tAnimRecord *, float)` | Matching | 0.00% | 8 |
 
+### `inline/lensfx_2F7BD0`
+
+2 matching, 0 partial, 0 not started (2 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cLensFxMan::SetNumViews(int)` | Matching | 100.00% | 8 |
+| `cLensFxMan::Lock(bool)` | Matching | 100.00% | 8 |
+
 ### `inline/lightman_394C40`
 
 5 matching, 0 partial, 0 not started (5 total)
@@ -20320,6 +20280,22 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `cObjectNode::~cObjectNode(void)` | Matching | 100.00% | 40 |
 
+### `inline/musicsys_2BAC30`
+
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cMusicSys::MUSIC_Current` | Matching | 100.00% | 8 |
+
+### `inline/musicsys_2BACD8`
+
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cMusicSys::MUSIC_GetDefaultActiveMap` | Matching | 100.00% | 8 |
+
 ### `inline/objnode_360700`
 
 21 matching, 0 partial, 0 not started (21 total)
@@ -20409,6 +20385,18 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cParentModifier::update` | Matching | 75.00% | 16 |
 | `cPositionModifier::~cPositionModifier(void)` | Matching | 0.00% | 48 |
 | `cParentModifier::~cParentModifier(void)` | Matching | 0.00% | 48 |
+
+### `inline/parentmodifier_3619D8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `inline/particle_3965E8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `inline/particle_396610`
+
+0 matching, 0 partial, 1 not started (1 total)
 
 ### `inline/particlenode_361D50`
 
@@ -20951,7 +20939,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `inline/uianimation_3A4778`
 
-2 matching, 0 partial, 0 not started (2 total)
+2 matching, 0 partial, 1 not started (3 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|

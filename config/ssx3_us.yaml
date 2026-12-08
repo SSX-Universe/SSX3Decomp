@@ -1166,9 +1166,9 @@ segments:
       - [0x1bb448, cpp, _Unknown/func_002BA448]  # needs to be sorted
       - [0x1bb6b0, cpp, _Unknown/func_002BA6B0]  # needs to be sorted
       - [0x1bb920, cpp, _Unknown/func_002BA920]  # needs to be sorted
-      - [0x1bbc30, cpp, _Unknown/func_002BAC30]  # needs to be sorted
+      - [0x1bbc30, cpp, inline/musicsys_2BAC30]  # needs to be sorted
       - [0x1bbc38, cpp, _Unknown/cMusicSys]
-      - [0x1bbcd8, cpp, _Unknown/func_002BACD8]  # needs to be sorted
+      - [0x1bbcd8, cpp, inline/musicsys_2BACD8]  # needs to be sorted
       - [0x1bbce0, cpp, _Unknown/func_002BACE0]  # needs to be sorted
       - [0x1bbce8, cpp, _Unknown/func_002BACE8]  # needs to be sorted
       - [0x1bbcf0, cpp, inline/speechsys_2BACF0]  # needs to be sorted
@@ -1324,8 +1324,7 @@ segments:
       - [0x1f8ba0, cpp, _Unknown/func_002F7BA0]  # needs to be sorted
       - [0x1f8ba8, cpp, _Unknown/func_002F7BA8]  # needs to be sorted
       - [0x1f8bc8, cpp, _Unknown/func_002F7BC8]  # needs to be sorted
-      - [0x1f8bd0, cpp, _Unknown/func_002F7BD0]  # needs to be sorted
-      - [0x1f8bd8, cpp, _Unknown/func_002F7BD8]  # needs to be sorted
+      - [0x1f8bd0, cpp, inline/lensfx_2F7BD0]  # needs to be sorted
       - [0x1f8be0, cpp, inline/replay_2F7BE0]  # needs to be sorted
       - [0x1f8bf0, cpp, inline/cVisualEffect_2F7BF0]
       - [0x1f8c38, cpp, inline/avalanche_2F7C38]
@@ -1619,10 +1618,10 @@ segments:
       - [0x2625c0, cpp, inline/springrailnode_3615C0]  # needs to be sorted
       - [0x2625d8, cpp, _Unknown/func_003615D8]  # needs to be sorted
       - [0x262750, cpp, inline/flagnode_361750]  # needs to be sorted
-      - [0x262760, cpp, _Unknown/func_00361760]  # needs to be sorted
+      - [0x262760, cpp, inline/flagnode_361760]  # needs to be sorted
       - [0x262768, cpp, inline/floatingnode_361768]
       - [0x2628c8, cpp, inline/parentmodifier_3618C8]
-      - [0x2629d8, cpp, _Unknown/func_003619D8]  # needs to be sorted
+      - [0x2629d8, cpp, inline/parentmodifier_3619D8]  # needs to be sorted
       - [0x2629e0, cpp, inline/magnetmodifier_3619E0]
       - [0x262aa8, cpp, inline/avasplinemodifier_361AA8]
       - [0x262b18, cpp, inline/splinemodifier_361B18]
@@ -1786,12 +1785,12 @@ segments:
       - [0x2975c8, cpp, _Unknown/func_003965C8]  # needs to be sorted
       - [0x2975d0, cpp, _Unknown/func_003965D0]  # needs to be sorted
       - [0x2975e0, cpp, _Unknown/func_003965E0]  # needs to be sorted
-      - [0x2975e8, cpp, _Unknown/func_003965E8]  # needs to be sorted
+      - [0x2975e8, cpp, inline/particle_3965E8]  # needs to be sorted
       - [0x2975f0, cpp, _Unknown/func_003965F0]  # needs to be sorted
       - [0x2975f8, cpp, _Unknown/func_003965F8]  # needs to be sorted
       - [0x297600, cpp, _Unknown/func_00396600]  # needs to be sorted
       - [0x297608, cpp, _Unknown/func_00396608]  # needs to be sorted
-      - [0x297610, cpp, _Unknown/func_00396610]  # needs to be sorted
+      - [0x297610, cpp, inline/particle_396610]  # needs to be sorted
       - [0x297618, cpp, _Unknown/func_00396618]  # needs to be sorted
       - [0x297658, cpp, _Unknown/func_00396658]  # needs to be sorted
       - [0x297698, cpp, _Unknown/func_00396698]  # needs to be sorted
@@ -1844,7 +1843,6 @@ segments:
       - [0x2a4f08, cpp, _Unknown/func_003A3F08]  # needs to be sorted
       - [0x2a4f48, cpp, _Unknown/func_003A3F48]  # needs to be sorted
       - [0x2a5778, cpp, inline/uianimation_3A4778]  # needs to be sorted
-      - [0x2a57a0, cpp, _Unknown/func_003A47A0]  # needs to be sorted
       - [0x2a57a8, cpp, inline/uithing_3A47A8]  # needs to be sorted
       - [0x2a57d8, cpp, inline/uithing_3A47D8]
       - [0x2a5888, cpp, inline/uimenu_3A4888]  # needs to be sorted

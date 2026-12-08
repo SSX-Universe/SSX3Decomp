@@ -17,3 +17,5 @@ unsigned int cUIAnimation::getHashName() const
     return mpAnimHeader->mHashID;
 }
 #endif
+
+INCLUDE_ASM("inline/uianimation_3A4778", setFrameNumber__12cUIAnimations);
