@@ -1,5 +1,6 @@
 #ifndef BE_BEINTOPTION_H
 #define BE_BEINTOPTION_H
+#pragma interface
 
 #include "common.h"
 #include "be/beintplayer.h"
@@ -38,6 +39,7 @@ public:
 
     static cBEOptionInterface* getThis();
     tBEOptionDB getOptions() const { return mOption; }
+    void setOptions(const tBEOptionDB& options) { mOption = options; } // descriptive: no PSP copy
 
     static cBEOptionInterface* instance;
     static tBEOptionDB mOption;

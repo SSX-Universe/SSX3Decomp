@@ -15,7 +15,7 @@ class cUIInput;
 
 class cFEMemCard : public cOVState {
 protected:
-    cFEMemCard() {} // for the derived classes whose constructors aren't declared yet
+    cFEMemCard(); // the default constructor (never called)
 
 public:
 

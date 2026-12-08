@@ -1,4 +1,7 @@
 #include "common.h"
+#ifdef SKIP_ASM
+#pragma implementation "beintoption.h"
+#endif
 #include "be/beintoption.h"
 #include <string.h>
 
@@ -11,9 +14,10 @@ void cBEOptionInterface::purgeInterface()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/cBEOptionInterface", func_0015BD58);
+// The two inlines below are out-of-line copies (#pragma implementation).
+INCLUDE_ASM("_Unknown/cBEOptionInterface", getOptions__C18cBEOptionInterface);
 
-INCLUDE_ASM("_Unknown/cBEOptionInterface", func_0015BE10);
+INCLUDE_ASM("_Unknown/cBEOptionInterface", setOptions__18cBEOptionInterfaceRC11tBEOptionDB);
 
 INCLUDE_ASM("_Unknown/cBEOptionInterface", setUseMetricUnits__18cBEOptionInterfaceb);
 #ifdef SKIP_ASM

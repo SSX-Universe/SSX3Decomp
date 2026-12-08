@@ -166,7 +166,7 @@ public:
     virtual bool IsDamaged();
     virtual bool IsAvailable(int device);
     virtual bool IsAvailable();
-    virtual bool unknownSlot54(int device); // cFEStateProfileLoad passes a device; no PSP name
+    virtual bool IsUsable(int device); // descriptive name: not invalid or damaged, formatted and available (no PSP name)
     virtual bool IsFormatted();
     virtual bool IsFormatted(int device);
     virtual bool IsEncodingCorrect(int device);

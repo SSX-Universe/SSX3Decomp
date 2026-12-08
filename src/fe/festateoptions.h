@@ -44,6 +44,7 @@ public:
 // The controller options screen (PSP class). Only what decompiled code uses is declared.
 class cFEStateOptionsController : public cFEState {
 public:
+    cFEStateOptionsController() { mVibrateOn = 0; } // never called; only #pragma implementation emits it
     cFEStateOptionsController(cUIEngine* engine);
     virtual ~cFEStateOptionsController();
     virtual void onLoseFocus(cUIState* state);
@@ -104,6 +105,7 @@ public:
 // declared.
 class cFEStateOptionsDeviceSelect : public cFEMemCard {
 public:
+    cFEStateOptionsDeviceSelect() : cFEMemCard(0, 0) {} // never called; only #pragma implementation emits it
     virtual ~cFEStateOptionsDeviceSelect();
     cFEStateOptionsDeviceSelect(cUIEngine* engine, int type, bool isSaveScreen, bool online);
 

@@ -1,5 +1,5 @@
 // Out-of-line copies of the inlines in ovstatenewrecord.h (see docs/decomp_workflow.md, "Inline copies"). In retail they
-// follow _Unknown/func_00221DB0.
+// follow inline/ovstateprofile_221D88.
 #include "common.h"
 #ifdef SKIP_ASM
 #pragma implementation "ovstatenewrecord.h"

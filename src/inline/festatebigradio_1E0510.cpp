@@ -6,7 +6,6 @@
 #endif
 #include "fe/festatebigradio.h"
 
-// The default constructor (never called).
 INCLUDE_ASM("inline/festatebigradio_1E0510", __20cFEStateAudioOptions);
 
 INCLUDE_ASM("inline/festatebigradio_1E0510", _$_20cFEStateAudioOptions);
@@ -15,3 +14,8 @@ cFEStateAudioOptions::~cFEStateAudioOptions()
 {
 }
 #endif
+
+INCLUDE_ASM("inline/festatebigradio_1E0510", func_001E0570);
+
+// The default constructor (never called).
+INCLUDE_ASM("inline/festatebigradio_1E0510", __19cFEStateRequestLine);

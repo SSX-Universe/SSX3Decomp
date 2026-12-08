@@ -95,6 +95,7 @@ public:
     virtual bool IsDamaged();
     virtual bool IsAvailable(int device);
     virtual bool IsAvailable();
+    virtual bool IsUsable(int device); // descriptive name
     virtual bool IsFormatted();
     virtual bool IsFormatted(int device);
     virtual bool IsEncodingCorrect(int device);

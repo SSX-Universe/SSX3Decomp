@@ -1,5 +1,5 @@
 // Out-of-line copies of the inlines in ovstatelodge.h (see docs/decomp_workflow.md, "Inline copies"). In retail they
-// follow inline/festatecareerstats_220E90.
+// follow inline/festatecareerstats_220E58.
 #include "common.h"
 #ifdef SKIP_ASM
 #pragma implementation "ovstatelodge.h"

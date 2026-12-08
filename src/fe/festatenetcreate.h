@@ -206,6 +206,7 @@ public:
 // The lobby menu (allocation tag "cFEStateLobbyMenu", 0xB84 bytes). Only what decompiled code uses is declared.
 class cFEStateLobbyMenu : public cFEStateNet {
 public:
+    cFEStateLobbyMenu() : cFEStateNet(0, 0) {} // never called; only #pragma implementation emits it
     cFEStateLobbyMenu(cUIEngine* engine);
     virtual ~cFEStateLobbyMenu();
     virtual void onCreateScreen();

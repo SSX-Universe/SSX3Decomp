@@ -25,7 +25,17 @@ bool cPS2MemCard::IsAvailable()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/cPS2MemCard", func_002D3840);
+INCLUDE_ASM("_Unknown/cPS2MemCard", IsUsable__11cPS2MemCardi);
+#ifdef SKIP_ASM
+bool cPS2MemCard::IsUsable(int device)
+{
+    bool usable = false;
+    if (!IsInvalid(device) && !IsDamaged(device) && IsFormatted(device)) {
+        usable = IsAvailable(device) != 0;
+    }
+    return usable;
+}
+#endif
 
 INCLUDE_ASM("_Unknown/cPS2MemCard", IsFormatted__11cPS2MemCard);
 #ifdef SKIP_ASM

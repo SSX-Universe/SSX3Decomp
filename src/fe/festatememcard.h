@@ -7,6 +7,7 @@
 // The front end's memory card state, a cFEMemCard. The PSP name (its debug info lists the class and its members).
 class cFEStateMemCard : public cFEMemCard {
 public:
+    cFEStateMemCard(); // the default constructor (never called)
     virtual void onWidgetEvent(cUIThing* widget, unsigned int event); // empty in retail
     virtual void hideActionButtons(bool hide); // empty in retail
     cFEStateMemCard(cUIEngine* engine); // allocated as "cFEStateMemCard" (cStartScreen::load)

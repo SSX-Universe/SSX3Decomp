@@ -104,7 +104,7 @@ int cFEStateProfileLoad::onWidgetMenu(cUIMenu* menu, unsigned int event, unsigne
     cMCOverlayManager* manager = SSXApp->getMCManager();
     switch (event) {
     case 6:
-        if (!manager->mpMemCard->unknownSlot54(manager->mSelectedDevice)) {
+        if (!manager->mpMemCard->IsUsable(manager->mSelectedDevice)) {
             return 0x100;
         }
         break;
@@ -235,7 +235,7 @@ void cFEStateProfileLoad::displayOn()
             sprintf(name, "time%d", i);
             text = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32(name)));
             text->setVisible(false);
-        } else if (manager->mpMemCard->unknownSlot54(manager->mSelectedDevice)) {
+        } else if (manager->mpMemCard->IsUsable(manager->mSelectedDevice)) {
             manager->mpMemCard->GetTitleString(slot, mTitle);
             text->setUnicodeString(mTitle);
             if (manager->mpMemCard->IsFileSlotDisabled(slot)) {
@@ -480,7 +480,7 @@ void cFEStateProfileLoad::onWidgetEvent(cUIThing* widget, unsigned int event)
             break;
         }
         cMCOverlayManager* manager = SSXApp->getMCManager();
-        if (!manager->mpMemCard->unknownSlot54(manager->mSelectedDevice)) {
+        if (!manager->mpMemCard->IsUsable(manager->mSelectedDevice)) {
             break;
         }
         manager->mFileCursor = mSlot = widget->getMiscData();

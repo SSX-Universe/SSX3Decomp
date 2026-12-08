@@ -51,6 +51,7 @@ public:
 // The mountain room screen (peak passes), derived from cFEState in the PSP build.
 class cFEStateMountainRoom : public cFEState {
 public:
+    cFEStateMountainRoom() {} // never called; only #pragma implementation emits it
     cFEStateMountainRoom(cUIEngine* engine, char userNum);
     virtual void onCreateScreen();
     virtual void onWidgetCreate(cUIThing* widget);
@@ -142,6 +143,7 @@ public:
 // The PS2 object is 0x78.
 class cFEStatePreviewReward : public cFEState {
 public:
+    cFEStatePreviewReward() {} // never called; only #pragma implementation emits it
     cFEStatePreviewReward(cUIEngine* engine, cUIState* parentState, char userNum);
     virtual void onCreateScreen();
     virtual void onWidgetCreate(cUIThing* widget);

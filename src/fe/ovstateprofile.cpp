@@ -151,7 +151,7 @@ void cOVState_PROFILE::displayOn()
                 player->setUseStaticColour(true);
                 player->setStatic(true);
             }
-        } else if (manager->mpMemCard->unknownSlot54(manager->mSelectedDevice)) {
+        } else if (manager->mpMemCard->IsUsable(manager->mSelectedDevice)) {
             if (manager->mpMemCard->IsFileSlotDisabled(slot)) {
                 player->setStatic(true);
                 player->setUseStaticColour(true);
@@ -262,7 +262,7 @@ int cOVState_PROFILE::onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned i
     switch (event) {
     case 6:
     case 8:
-        if (!manager->mpMemCard->unknownSlot54(manager->mSelectedDevice)) {
+        if (!manager->mpMemCard->IsUsable(manager->mSelectedDevice)) {
             return 0x100;
         }
         break;
@@ -376,7 +376,7 @@ void cOVState_PROFILE::onWidgetEvent(cUIThing* widget, unsigned int event)
             break;
         }
         cMCOverlayManager* manager = SSXApp->getMCManager();
-        if (!manager->mpMemCard->unknownSlot54(manager->mSelectedDevice)) {
+        if (!manager->mpMemCard->IsUsable(manager->mSelectedDevice)) {
             break;
         }
         manager->mFileCursor = mSlot = widget->getMiscData();

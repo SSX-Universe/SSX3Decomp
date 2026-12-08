@@ -8,6 +8,7 @@
 // cFEMemCard::displayStatus (vtable offset 0xD4); the virtual functions are not declared yet.
 class cOVState_PROFILE : public cFEMemCard {
 public:
+    cOVState_PROFILE(); // the default constructor (never called)
     cOVState_PROFILE(cUIEngine* engine, unsigned char ctrlBits, tOVStateEnum parentOV);
     virtual ~cOVState_PROFILE();
     void onCreateScreen();

@@ -12,6 +12,7 @@
 // and vtable are emitted in fe/festatenetcreate.
 class cFEStateOnlineMainMenu : public cFEStateNet {
 public:
+    cFEStateOnlineMainMenu(); // the default constructor (never called)
     virtual ~cFEStateOnlineMainMenu();
     cFEStateOnlineMainMenu(cUIEngine* engine);
     virtual void onCreateScreen();
@@ -55,6 +56,7 @@ public:
 // The quick play options popup ("cFEStateNetQuickPlayPopup", 0x734 bytes). Retail vtable 0x0046AB28.
 class cFEStateNetQuickPlayPopup : public cFEStateNet {
 public:
+    cFEStateNetQuickPlayPopup(); // the default constructor (never called)
     cFEStateNetQuickPlayPopup(cUIEngine* engine, cUIState* parent);
     virtual ~cFEStateNetQuickPlayPopup(); // inline (copy at 0x001DF678)
     virtual void onCreateScreen();
@@ -85,6 +87,7 @@ public:
 // "cFEStateNetSSXWorld", 0x6D0 bytes (no members of its own). Retail vtable 0x0046AA18.
 class cFEStateNetSSXWorld : public cFEStateNet {
 public:
+    cFEStateNetSSXWorld(); // the default constructor (never called)
     cFEStateNetSSXWorld(cUIEngine* engine);
     virtual ~cFEStateNetSSXWorld(); // inline (copy at 0x001DF6E8)
     virtual void onCreateScreen();
@@ -98,6 +101,7 @@ public:
 // 0x0046A908.
 class cFEStateNetQuickMessages : public cFEStateNet {
 public:
+    cFEStateNetQuickMessages(); // the default constructor (never called)
     cFEStateNetQuickMessages(cUIEngine* engine);
     virtual ~cFEStateNetQuickMessages(); // inline (copy at 0x001DF750)
     virtual void onCreateScreen();
