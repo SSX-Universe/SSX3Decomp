@@ -11121,6 +11121,7 @@ setFocus__9cUIScreenb = 0x003A5CD0; //type:func
 getRootGroup__9cUIScreen = 0x003A5D10; //type:func
 setVisible__9cUIScreenb = 0x003A5D18; //type:func
 isVisible__C9cUIScreen = 0x003A5D38; //type:func
+getEngine__9cUIScreen = 0x003A5D48; //type:func
 getParentState__9cUIScreen = 0x003A5D58; //type:func
 _$_7cUIText = 0x003A5DA8; //type:func
 getType__7cUIText = 0x003A5DF0; //type:func

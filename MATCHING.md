@@ -11,12 +11,12 @@ Snapshot as of 2026-12-08.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 12,016 | 79.54% |
+| Matching | 12,020 | 79.57% |
 | Partial | 368 | 2.44% |
-| Not started | 2,722 | 18.02% |
+| Not started | 2,718 | 17.99% |
 | **Total** | **15,106** | |
 
-Code matched: 2,107,080 of 3,333,344 bytes (63.21%).
+Code matched: 2,107,120 of 3,333,344 bytes (63.21%).
 
 ## Per-file summary
 
@@ -581,6 +581,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `inline/cutscenetransitionman_2F81B8` | 2 | 0 | 0 | 2 |
 | `inline/ovstates_21CA88` | 2 | 0 | 0 | 2 |
 | `inline/uilistbox_3A65A0` | 2 | 0 | 0 | 2 |
+| `inline/uiscreen_3A5D48` | 2 | 0 | 0 | 2 |
 | `inline/wscriptmission_30D480` | 2 | 0 | 0 | 2 |
 | `luno/lunofunc` | 2 | 0 | 0 | 2 |
 | `mem/memprint` | 2 | 0 | 0 | 2 |
@@ -1647,10 +1648,12 @@ Only files with at least one Matching or Partial function are listed here; files
 | `inline/replay_2F7BE0` | 1 | 0 | 0 | 1 |
 | `inline/replay_3A5F58` | 1 | 0 | 0 | 1 |
 | `inline/rideranim_144610` | 1 | 0 | 0 | 1 |
+| `inline/scriptentity_2847D0` | 1 | 0 | 0 | 1 |
 | `inline/scriptobjevent_284950` | 1 | 0 | 0 | 1 |
 | `inline/scriptobjevent_284B50` | 1 | 0 | 0 | 1 |
 | `inline/scriptobjrider_284AE8` | 1 | 0 | 0 | 1 |
 | `inline/scriptobjtransition_284AA8` | 1 | 0 | 0 | 1 |
+| `inline/soundsys_2B9138` | 1 | 0 | 0 | 1 |
 | `inline/streampause_245F00` | 1 | 0 | 0 | 1 |
 | `inline/transitionman_2F8000` | 1 | 0 | 0 | 1 |
 | `inline/transitions_2F8060` | 1 | 0 | 0 | 1 |
@@ -8516,10 +8519,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 0 matching, 0 partial, 1 not started (1 total)
 
-### `_Unknown/func_002847D0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
 ### `_Unknown/func_002847D8`
 
 0 matching, 0 partial, 1 not started (1 total)
@@ -9027,10 +9026,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `func_002B8818` | Matching | 97.79% | 2280 |
-
-### `_Unknown/func_002B9138`
-
-0 matching, 0 partial, 1 not started (1 total)
 
 ### `_Unknown/func_002B9D58`
 
@@ -11833,14 +11828,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 0 matching, 0 partial, 1 not started (1 total)
 
 ### `_Unknown/func_003A5C08`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_003A5D48`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_003A5D58`
 
 0 matching, 0 partial, 1 not started (1 total)
 
@@ -22272,6 +22259,14 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `cRiderAnim::~cRiderAnim(void)` | Matching | 0.00% | 32 |
 
+### `inline/scriptentity_2847D0`
+
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cScriptEntity::GetDatabaseID` | Matching | 0.00% | 8 |
+
 ### `inline/scriptobjevent_284950`
 
 1 matching, 0 partial, 0 not started (1 total)
@@ -22357,6 +22352,14 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cSndPlayOpts::OPTS_ExternalVol(bool)` | Matching | 0.00% | 24 |
 | `cSndPlayOpts::OPTS_MapToMaxVol(int)` | Matching | 0.00% | 24 |
 | `cSndPlayOpts::OPTS_CloseOnEnd(bool)` | Matching | 0.00% | 24 |
+
+### `inline/soundsys_2B9138`
+
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cSoundSys::GetSoundManager` | Matching | 0.00% | 8 |
 
 ### `inline/ssxapp_2438F0`
 
@@ -22554,6 +22557,15 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cUIGroup::cUIGroup(void)` | Matching | 0.00% | 72 |
+
+### `inline/uiscreen_3A5D48`
+
+2 matching, 0 partial, 0 not started (2 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cUIScreen::getEngine` | Matching | 0.00% | 16 |
+| `cUIScreen::getParentState` | Matching | 0.00% | 8 |
 
 ### `inline/uistate_3A5800`
 
@@ -22952,8 +22964,8 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cScriptPlayerChannelEvent::LoadNextScriptKey` | Matching | 93.75% | 64 |
 | `cScriptPlayerChannelObject::LoadNextScriptKey` | Matching | 93.75% | 64 |
 | `func_00272488(unsigned int, cScriptHeap&)` | Matching | 93.62% | 64 |
+| `cScriptPlayerChannelSpline::cScriptPlayerChannelSpline(void)` | Matching | 92.86% | 56 |
 | `cScriptPlayerEntity::cScriptPlayerEntity(void)` | Matching | 92.86% | 56 |
-| `cScriptPlayerChannelSpline::cScriptPlayerChannelSpline(void)` | Matching | 92.14% | 56 |
 | `cScriptPlayerChannelBlock::cScriptPlayerChannelBlock(void)` | Matching | 92.14% | 56 |
 | `cScriptPlayerChannelEvent::cScriptPlayerChannelEvent(void)` | Matching | 92.14% | 56 |
 | `cScriptPlayerChannelObject::cScriptPlayerChannelObject(void)` | Matching | 92.14% | 56 |
@@ -27012,11 +27024,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `cScriptEntity::cScriptEntity(void)` | Matching | 100.00% | 32 |
 | `cScriptEntity::DetachEntity` | Matching | 100.00% | 40 |
 | `cScriptEntity::OnInSeqLock(cScriptPlayerEntity *, int)` | Matching | 100.00% | 72 |
 | `cScriptEntity::PauseEntityScript` | Matching | 100.00% | 40 |
 | `cScriptEntity::ResumeEntityScript` | Matching | 100.00% | 40 |
-| `cScriptEntity::cScriptEntity(void)` | Matching | 98.75% | 32 |
 | `cScriptEntity::OnInSeqRelease(cScriptPlayerEntity *, int)` | Matching | 92.86% | 56 |
 | `cScriptEntity::IsPlaying` | Matching | 75.00% | 16 |
 
@@ -28707,8 +28719,8 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `func_002ADF58()` | Matching | 100.00% | 8 |
-| `cSoundSys::cSoundSys(eSOUNDDEF_MODE)` | Matching | 99.54% | 96 |
-| `cSoundSys::~cSoundSys(void)` | Matching | 96.04% | 112 |
+| `cSoundSys::cSoundSys(eSOUNDDEF_MODE)` | Matching | 99.96% | 96 |
+| `cSoundSys::~cSoundSys(void)` | Matching | 96.39% | 112 |
 | `cSoundSys::SetMode(eSOUNDDEF_MODE)` | Matching | 91.67% | 48 |
 | `cSoundSys::SndRand` | Matching | 87.50% | 32 |
 

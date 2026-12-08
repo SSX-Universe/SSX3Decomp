@@ -1259,7 +1259,7 @@ segments:
       - [0x1857b8, cpp, _Unknown/func_002847B8]  # needs to be sorted
       - [0x1857c0, cpp, _Unknown/func_002847C0]  # needs to be sorted
       - [0x1857c8, cpp, _Unknown/func_002847C8]  # needs to be sorted
-      - [0x1857d0, cpp, _Unknown/func_002847D0]  # needs to be sorted
+      - [0x1857d0, cpp, inline/scriptentity_2847D0]
       - [0x1857d8, cpp, _Unknown/func_002847D8]  # needs to be sorted
       - [0x1857e8, cpp, _Unknown/func_002847E8]  # needs to be sorted
       - [0x1857f0, cpp, _Unknown/func_002847F0]  # needs to be sorted
@@ -1397,7 +1397,7 @@ segments:
       - [0x1b93f8, cpp, _Unknown/func_002B83F8]  # needs to be sorted
       - [0x1b9818, cpp, _Unknown/func_002B8818]  # needs to be sorted
       - [0x1ba100, cpp, _Unknown/bxLogPrint]  # needs to be sorted
-      - [0x1ba138, cpp, _Unknown/func_002B9138]  # needs to be sorted
+      - [0x1ba138, cpp, inline/soundsys_2B9138]
       - [0x1ba140, cpp, inline/sndplayopts_2B9140]
       - [0x1bad58, cpp, _Unknown/func_002B9D58]  # needs to be sorted
       - [0x1bad70, cpp, _Unknown/func_002B9D70]  # needs to be sorted
@@ -2215,8 +2215,7 @@ segments:
       - [0x2a6b98, cpp, _Unknown/func_003A5B98]  # needs to be sorted
       - [0x2a6c08, cpp, _Unknown/func_003A5C08]  # needs to be sorted
       - [0x2a6c98, cpp, _Unknown/cUIScreen]
-      - [0x2a6d48, cpp, _Unknown/func_003A5D48]  # needs to be sorted
-      - [0x2a6d58, cpp, _Unknown/func_003A5D58]  # needs to be sorted
+      - [0x2a6d48, cpp, inline/uiscreen_3A5D48]
       - [0x2a6d60, cpp, _Unknown/func_003A5D60]  # needs to be sorted
       - [0x2a6da8, cpp, _Unknown/cUIText_dtor]  # needs to be sorted
       - [0x2a6df0, cpp, _Unknown/cUIText_getType]  # needs to be sorted

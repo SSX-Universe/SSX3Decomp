@@ -1,5 +1,6 @@
 #ifndef SOUND_SOUNDSYS_H
 #define SOUND_SOUNDSYS_H
+#pragma interface
 
 #include "common.h"
 #include "snd.h"
