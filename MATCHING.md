@@ -11,12 +11,12 @@ Snapshot as of 2026-12-09.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 12,246 | 81.07% |
+| Matching | 12,257 | 81.14% |
 | Partial | 367 | 2.43% |
-| Not started | 2,493 | 16.50% |
+| Not started | 2,482 | 16.43% |
 | **Total** | **15,106** | |
 
-Code matched: 2,115,896 of 3,333,504 bytes (63.47%).
+Code matched: 2,115,984 of 3,333,504 bytes (63.48%).
 
 ## Per-file summary
 
@@ -56,8 +56,8 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/fememcard` | 69 | 0 | 0 | 69 |
 | `fe/festatenetconfig` | 64 | 2 | 0 | 66 |
 | `be/beintplayer` | 65 | 0 | 0 | 65 |
+| `inline/menu_2D39F8` | 64 | 0 | 7 | 71 |
 | `fe/messagecenter` | 60 | 2 | 0 | 62 |
-| `inline/menu_2D39F8` | 62 | 0 | 9 | 71 |
 | `object/movenode` | 61 | 0 | 0 | 61 |
 | `ai/ai` | 59 | 1 | 0 | 60 |
 | `fe/festateoptions` | 59 | 0 | 1 | 60 |
@@ -337,6 +337,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `scripter/datamanager` | 10 | 0 | 0 | 10 |
 | `ui/uivector` | 9 | 1 | 0 | 10 |
 | `_Unknown/cGameState` | 9 | 0 | 0 | 9 |
+| `_Unknown/cMusicSys` | 9 | 0 | 1 | 10 |
 | `ai/control/railslidecontrol` | 9 | 0 | 0 | 9 |
 | `ai/motion/airmotion` | 7 | 2 | 1 | 10 |
 | `be/bestate` | 9 | 0 | 0 | 9 |
@@ -504,7 +505,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/cFEStateCharEquip_1DF9B0` | 4 | 0 | 0 | 4 |
 | `_Unknown/cFEStateProgressive` | 4 | 0 | 0 | 4 |
 | `_Unknown/cGame_244A40` | 4 | 0 | 0 | 4 |
-| `_Unknown/cMusicSys` | 4 | 0 | 6 | 10 |
 | `_Unknown/cOVState_MESSAGECENTER_21CAE0` | 4 | 0 | 0 | 4 |
 | `_Unknown/cSSXScriptEngine_2849C8` | 4 | 0 | 1 | 5 |
 | `_Unknown/cUIMenu` | 4 | 0 | 12 | 16 |
@@ -957,6 +957,8 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_002ADFB0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002AF8A8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002B8818` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_002BAC30` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_002BACD8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002BBC38` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002C2200` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002C2208` | 1 | 0 | 0 | 1 |
@@ -989,6 +991,8 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_002F7B50` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002F7B78` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002F7BA0` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_002F7BD0` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_002F7BD8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002F7EA0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002F7EC8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002F7EF0` | 1 | 0 | 0 | 1 |
@@ -2998,13 +3002,18 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/cMusicSys`
 
-4 matching, 0 partial, 6 not started (10 total)
+9 matching, 0 partial, 1 not started (10 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cMusicSys::MUSIC_GetStreamHandle` | Matching | 100.00% | 40 |
+| `cMusicSys::MUSIC_GetNumSongs` | Matching | 100.00% | 8 |
+| `cMusicSys::MUSIC_GetNumActiveSongs` | Matching | 100.00% | 8 |
+| `cMusicSys::MUSIC_GetNumFESongs` | Matching | 100.00% | 8 |
 | `cMusicSys::MUSIC_SongName` | Matching | 100.00% | 24 |
+| `cMusicSys::MUSIC_GetCurrentSongNum` | Matching | 100.00% | 8 |
 | `cMusicSys::MUSIC_SetDelay` | Matching | 100.00% | 32 |
+| `cMusicSys::IsSongPlaying` | Matching | 100.00% | 8 |
 | `cMusicSys::MUSIC_StoreDefaultActiveMap` | Matching | 75.00% | 16 |
 
 ### `_Unknown/cOVSound`
@@ -7393,11 +7402,19 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_002BAC30`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cMusicSys::MUSIC_Current` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_002BACD8`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cMusicSys::MUSIC_GetDefaultActiveMap` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_002BACE0`
 
@@ -7909,11 +7926,19 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_002F7BD0`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cLensFxMan::SetNumViews(int)` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_002F7BD8`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cLensFxMan::Lock(bool)` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_002F7EA0`
 
@@ -20218,7 +20243,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `inline/menu_2D39F8`
 
-62 matching, 0 partial, 9 not started (71 total)
+64 matching, 0 partial, 7 not started (71 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -20280,9 +20305,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cRGBTitleMenuItem::~cRGBTitleMenuItem(void)` | Matching | 0.00% | 32 |
 | `cRGBTitleMenuItem::setCaption(char const *)` | Matching | 0.00% | 8 |
 | `cARGBMenuItem::~cARGBMenuItem(void)` | Matching | 0.00% | 128 |
+| `cARGBMenuItem::setCaption(char const *)` | Matching | 0.00% | 8 |
 | `cVectorTitleMenuItem::~cVectorTitleMenuItem(void)` | Matching | 0.00% | 32 |
 | `cVectorTitleMenuItem::setCaption(char const *)` | Matching | 0.00% | 8 |
 | `cVectorMenuItem::~cVectorMenuItem(void)` | Matching | 0.00% | 120 |
+| `cVectorMenuItem::setCaption(char const *)` | Matching | 0.00% | 8 |
 | `cErrorMenu::~cErrorMenu(void)` | Matching | 0.00% | 96 |
 
 ### `inline/movenode_361038`

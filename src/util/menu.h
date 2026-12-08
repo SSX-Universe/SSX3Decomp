@@ -573,6 +573,7 @@ class cARGBMenuItem : public cExpandMenuItem {
 public:
     cARGBMenuItem(int id, const char* caption, tARGB* color);
     tMIR input();
+    void setCaption(const char* caption) { Title.setCaption(caption); }
 
     /* 0x5AC */ tARGB* Color;
     /* 0x5B0 */ cColorMenuItem Alpha;
@@ -587,6 +588,7 @@ class cVectorMenuItem : public cExpandMenuItem {
 public:
     cVectorMenuItem(int id, t3Vector* vector, float min, float max, const char* caption);
     tMIR input();
+    void setCaption(const char* caption) { Title.setCaption(caption); }
 
     /* 0x5AC */ t3Vector* Vector;
     /* 0x5B0 */ float Min; // not set by the PS2 constructor

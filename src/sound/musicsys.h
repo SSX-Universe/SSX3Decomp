@@ -123,6 +123,14 @@ public:
     void MUSIC_SetDelay();
     void MUSIC_StoreDefaultActiveMap(); // saves PlayedSongMask into Unknown400
     int MUSIC_GetStreamHandle(); // -1 without a stream
+    // Inline in the original (July 17 .gnu.linkonce.t copies); retail emits them out of line.
+    tUnknownMusicStream* MUSIC_Current();
+    int MUSIC_GetNumSongs();
+    int MUSIC_GetNumActiveSongs();
+    int MUSIC_GetNumFESongs();
+    int MUSIC_GetCurrentSongNum();
+    int IsSongPlaying();
+    unsigned long MUSIC_GetDefaultActiveMap();
 
     void func_002B3A70();
     // The body of vtable slot 2 (unknownSlot2): starts a song under its own play-options level with the volume control.

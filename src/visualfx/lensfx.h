@@ -73,6 +73,8 @@ public:
     void ProcessLens(int view);
     void DrawLens(int view);
     static cLensFxMan* construct(); // the platform's lens effect manager
+    void SetNumViews(int numViews); // inline in the original (July 17 .gnu.linkonce.t copy)
+    void Lock(bool lock);           // inline in the original (July 17 .gnu.linkonce.t copy)
     // The inline in lensfx.cpp (100/80/200; its callers pass unsigned flags) is a different radius whose PSP name
     // is not known.
     static float getHaloRadius(unsigned int type);
