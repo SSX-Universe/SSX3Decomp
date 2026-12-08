@@ -10,6 +10,7 @@
 class cFEStateRiderBio : public cFEState {
 public:
     cFEStateRiderBio() {} // never called; only #pragma implementation emits it
+    cFEStateRiderBio(cUIEngine* engine, char userNum);
     virtual ~cFEStateRiderBio();
     virtual void onCreateScreen();
     virtual void onWidgetEvent(cUIThing* widget, unsigned int event);

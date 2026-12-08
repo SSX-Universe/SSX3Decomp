@@ -166,7 +166,7 @@ void cFEStateMainMenu::onWidgetEvent(cUIThing* widget, unsigned int event)
     }
     switch (event) {
     case 5: {
-        func_001A86E8(0);
+        setFEPath(0);
         cBENewRaceInterface* newRace = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
         switch (widget->getMiscData()) {
         case 0xB:

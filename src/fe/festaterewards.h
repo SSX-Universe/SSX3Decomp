@@ -67,6 +67,9 @@ public:
     void showPassFront(); // shows the pass, and its front when that texture is loaded
     bool isPassVisible() { return mpPassGroup && mpPassGroup->isVisible(); }
     bool isPassFrontVisible() { return isPassVisible() && mpPassFrontGroup && mpPassFrontGroup->isVisible(); }
+    // July 17 names.
+    void hidePass() { mpPassGroup->setVisible(false); }
+    bool isPeakPassLoaded() { return mTextureFileIndex == -1; }
     void updateMarkers();
 
     /* 0x048 */ cUIThing* mpPassGroup;
@@ -154,6 +157,10 @@ public:
     virtual bool onInputBegin(cUIInput* input);
     // PSP names.
     void loadTexture(const char* textureFileName);
+    // July 17 names.
+    bool isRewardSquare() { return true; }
+    bool isRewardVertical() { return false; }
+    bool isRewardHorizontal() { return false; }
     void updateTextureLoad();
 
     /* 0x48 */ cUIIcon* mpIcon[3]; // by orientation
@@ -182,6 +189,11 @@ public:
     virtual void onUpdate();
     virtual bool onInputBegin(cUIInput* input);
     void func_001D2638(); // unnamed; called once the movie is to be closed
+    // July 17 names.
+    void setOptions(tMoviePlayOptions* options) { mOptions = *options; }
+    void setSound(bool sound) { mOptions.bSoundOn = sound; }
+    void setFullScreen(bool fullScreen) { mOptions.bFullScreen = fullScreen; }
+    void setInterruptible(bool interruptible) { mInterruptible = interruptible; }
 
     /* 0x048 */ char mVideoFileName[256];
     /* 0x148 */ char mAudioFileName[256]; // empty when there is no separate audio

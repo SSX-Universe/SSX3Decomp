@@ -14,6 +14,26 @@
 #include "ai/rideranim.h"
 #include "be/beintplayer.h"
 #include "eamath.h"
+#include "fe/fecustom.h"
+
+INCLUDE_ASM("fe/festatecharselect", __18cFEStateCharSelectP9cUIEnginec);
+#ifdef SKIP_ASM
+// Listens to every controller except those of the players before this one.
+cFEStateCharSelect::cFEStateCharSelect(cUIEngine* engine, char userNum) : cFEState(engine)
+{
+    setHashName(9);
+    mbIsFirst = true;
+    mUserNum = userNum;
+    mpSelectedCharWidget = 0;
+    mCheatCharID = 0;
+    cFECustom* custom = static_cast<cFECustom*>(getEngine()->getCustomInterface());
+    unsigned char mask = 0xFF;
+    for (int i = 0; i < userNum; i++) {
+        mask &= ~custom->getPlayerCtrlMask(i);
+    }
+    mCtrlBits = mask;
+}
+#endif
 
 // The character at each place in the names menu (see docs/unnamed_symbols.md).
 extern char D_00440F68[10];

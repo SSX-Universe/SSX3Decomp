@@ -82,6 +82,7 @@ public:
     cOVStateHUD1P();
     cOVStateHUD1P(cUIEngine* engine, int unknown);
     virtual ~cOVStateHUD1P();
+    virtual int handleEvent(int event, void* data);
     // The left edge of an element of the given width (July 17 name; retail takes int where July 17 has char, as no
     // sign extension is made, and has no trailing bool: neither caller sets a3). align is 0 for centred and positive
     // for right aligned; flags bit 0 mirrors the position, and bit 1 then keeps the alignment.
@@ -109,6 +110,10 @@ public:
                         const t2Vector& bkgdScale, int kind, int layer);
     // The rider's place (PSP name): the digit and its ordinal suffix, with "/ <number of riders>" under the suffix.
     void renderRank(const tHUDDef* defs, tHUDRiderInfo* info, int flags);
+    // Draws a time as three two-digit pairs (with flags bit 0 a fourth, ".ff") between dividers, signed with flags
+    // bit 1 ('-') or bit 2 ('+'), placed by calcElemPos with the last three arguments (PSP name and signature).
+    void renderTime(int hour, int min, int sec, int frac, int flags, const t2Vector& pos, const t2Vector& scale,
+                    const tARGB& colour, int alignX, int alignY, int alignFlags);
     // The wipeout recovery meter (PSP name): the square button icon, the capped bar and its fill, and with help the
     // RECOVER line. idx is the panel (its rider's controller mapping picks the icon) and the reflect flags.
     void renderWipeoutMeter(const tHUDDef* defs, const tBarConfig* bar, float fill, int idx, bool help, t2Vector& scale,
@@ -122,12 +127,40 @@ public:
                        float alpha);
 
     /* 0x048 */ tHUDRiderInfo mRiderInfo[2]; // PSP name (0x50 on the PSP)
-    /* 0x160 */ char Unknown160[0x274];
-    /* 0x3D4 */ int Unknown3D4; // cleared by the constructor
-    /* 0x3D8 */ int Unknown3D8;
+    /* 0x160 */ int Unknown160; // set to 1 by event 8; 0x160-0x168 are cleared by event 9 (no PSP equivalent)
+    /* 0x164 */ int Unknown164;
+    /* 0x168 */ int Unknown168;
+    // PSP names from here to 0x3B4 (PSP offsets 0x5C lower).
+    /* 0x16C */ float mTimeSeparatorWidth;
+    /* 0x170 */ float mTimeValueWidth;
+    /* 0x174 */ float mTimePrefixWidth;
+    /* 0x178 */ float mDigitOneOffsetX;
+    /* 0x17C */ int mTimeHour;
+    /* 0x180 */ int mTimeMin;
+    /* 0x184 */ int mTimeSec;
+    /* 0x188 */ int mTimeSecFrac;
+    /* 0x18C */ unsigned int mLastMissionID;
+    /* 0x190 */ float mBigRadioAnimFrame;
+    /* 0x194 */ float mBigRadioBkgdAnimFrame;
+    /* 0x198 */ float mBigRadioTextAnimFrame;
+    /* 0x19C */ char Unknown19C[0x208]; // mBigRadioText[5] in the PSP build (0x68 each)
+    /* 0x3A4 */ int mBigRadioTextLinesNum;
+    /* 0x3A8 */ int mBigRadioTextLineSongIndexMax;
+    /* 0x3AC */ char Unknown3AC[0x8]; // mBigRadioBkgdSize in the PSP build
+    /* 0x3B4 */ unsigned int mLastSongNameHashId;
+    // PSP names from here on (PSP offsets 0x58 lower; the PS2 has one field fewer before them).
+    /* 0x3B8 */ char Unknown3B8[0x8];
+    /* 0x3C0 */ int mEventStateHFX;
+    /* 0x3C4 */ int mEventStateData;
+    /* 0x3C8 */ int mEventStateAdditionalData;
+    /* 0x3CC */ unsigned int mRenderFlags; // 0x10000: a song title is showing, 0x20000: mMessage, 0x40000: mNetStatusMessage
+    /* 0x3D0 */ float mTimeAlertAnimFrame;
+    /* 0x3D4 */ int mbHideHUD; // bool in the PSP build
+    /* 0x3D8 */ int mHideHUDOV;
     /* 0x3DC */ char Unknown3DC[0x50];
     /* 0x42C */ cFont* mpHUDFont; // PSP name (PSP offset 0x3DC)
-    /* 0x430 */ char Unknown430[0x14];
+    /* 0x430 */ const char* mpTimeDivider; // drawn between the time's digit pairs (the PSP build has char dividers)
+    /* 0x434 */ char Unknown434[0x10];
     /* 0x444 */ cTextureElement* mpNumWhite[6];   // PSP name: the place digits "nm1w".."nm6w"
     /* 0x45C */ cTextureElement* mpNumOrdinal[4]; // PSP name: "st", "nd", "rd", "th"
     /* 0x46C */ cTextureElement* mpNumSlash;      // PSP name
@@ -143,7 +176,11 @@ public:
     /* 0x538 */ char Unknown538[0x174];
     /* 0x6AC */ tTextPictLine mTextRecoverHelp;    // PSP name: "RECOVER = @square" (controller mapping 0)
     /* 0x7F8 */ tTextPictLine mTextRecoverHelpAlt; // PSP name: the same line for the other mapping
-    /* 0x944 */ char Unknown944[0x354]; // size 0xC98 (cGame::load allocates it)
+    // PSP names (PSP offsets 0x20 higher).
+    /* 0x944 */ unsigned short mMessage[128];
+    /* 0xA44 */ float mMessageFrame;
+    /* 0xA48 */ unsigned short mNetStatusMessage[128];
+    /* 0xB48 */ char UnknownB48[0x150]; // mSkipMessage and mNISSkipMessageFrame; size 0xC98 (cGame::load allocates it)
 };
 
 #endif /* FE_OVSTATEHUD_H */

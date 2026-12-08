@@ -66,6 +66,7 @@ public:
     cInputMap* getInputMap(int index) { return static_cast<cInputMap*>(InputMaps[index]); } // PSP name
     cBXString& getUserName() { return UserName; }   // descriptive name
     cBXString& getPassword() { return Password; }   // descriptive name
+    void* getNetMan() { return NetMan; }            // July 17 name
     int getLoadIconTextureID() const { return LoadIconTextureID; } // PSP name
     void setLoadIconTextureID(int id) { LoadIconTextureID = id; } // PSP name
     void endGame() { Game = 0; }                    // PSP name
@@ -95,7 +96,7 @@ public:
     /* 0xC4 */ cBXString UserName; // these three: PSP names
     /* 0xC8 */ cBXString Password;
     /* 0xCC */ cBXString CommandLineTrack;
-    /* 0xD0 */ int UnknownD0;
+    /* 0xD0 */ void* NetMan; // July 17 name (from getNetMan; the type is unknown)
     // The loaded big files. PSP names, except that the PS2 keeps one texture file per character set.
     /* 0xD4 */ int mAudioBigFile;
     /* 0xD8 */ int mMusicBigFile;

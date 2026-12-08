@@ -8,6 +8,7 @@
 // The character select screen. Only the methods used by decompiled code are declared.
 class cFEStateCharSelect : public cFEState {
 public:
+    cFEStateCharSelect(cUIEngine* engine, char userNum);
     virtual ~cFEStateCharSelect();
     virtual void onCreateScreen();
     virtual void onDestroyScreen();

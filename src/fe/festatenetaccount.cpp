@@ -76,9 +76,9 @@ cFEStateNet::~cFEStateNet()
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetaccount", func_001A86E8__Fi);
+INCLUDE_ASM("fe/festatenetaccount", setFEPath__Fi);
 #ifdef SKIP_ASM
-void func_001A86E8(int path)
+void setFEPath(int path)
 {
     D_004A1A70 = path;
     if (path == 0) {
