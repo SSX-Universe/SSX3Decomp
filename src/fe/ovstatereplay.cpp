@@ -120,7 +120,7 @@ void cOVState_SAVEREPLAY::displayStatus()
                     text->setUseStaticColour(true);
                     text->setStatic(true);
                 }
-            } else if (manager->mpMemCard->unknownSlot54(manager->mSelectedDevice)) {
+            } else if (manager->mpMemCard->IsUsable(manager->mSelectedDevice)) {
                 if (manager->mpMemCard->IsFileSlotDisabled(i - 1)) {
                     text->setStatic(true);
                     text->setUseStaticColour(true);
@@ -241,7 +241,7 @@ void cOVState_SAVEREPLAY::onWidgetEvent(cUIThing* widget, unsigned int event)
     case 7:
         if (mState != 6) {
             cMCOverlayManager* manager = SSXApp->getMCManager();
-            if (manager->mpMemCard->unknownSlot54(manager->mSelectedDevice)) {
+            if (manager->mpMemCard->IsUsable(manager->mSelectedDevice)) {
                 mSlot = widget->getMiscData();
                 manager->mFileCursor = mSlot;
                 if (mState == 1 && manager->mpMemCard->HasFileName(mSlot)) {
@@ -372,7 +372,7 @@ void cOVState_SAVEOPTIONS::displayStatus()
             && manager->mpMemCard->IsFormatted()) {
             text->setUseStaticColour(false);
             text->setStatic(false);
-        } else if (manager->mpMemCard->unknownSlot54(manager->mSelectedDevice)) {
+        } else if (manager->mpMemCard->IsUsable(manager->mSelectedDevice)) {
             if (manager->mpMemCard->IsFileSlotDisabled(0)) {
                 text->setStatic(true);
                 text->setUseStaticColour(true);
@@ -484,7 +484,7 @@ void cOVState_SAVEOPTIONS::onWidgetEvent(cUIThing* widget, unsigned int event)
     case 7:
         if (mState != 6) {
             cMCOverlayManager* manager = SSXApp->getMCManager();
-            if (manager->mpMemCard->unknownSlot54(manager->mSelectedDevice)) {
+            if (manager->mpMemCard->IsUsable(manager->mSelectedDevice)) {
                 mSlot = widget->getMiscData();
                 manager->mFileCursor = mSlot;
                 if (mState == 1 && manager->mpMemCard->HasFileName(mSlot)) {

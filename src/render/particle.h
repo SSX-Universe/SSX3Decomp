@@ -1,6 +1,8 @@
 #ifndef RENDER_PARTICLE_H
 #define RENDER_PARTICLE_H
 
+#pragma interface
+
 #include "common.h"
 #include "vector.h"
 #include "render/graphicsman.h"
@@ -107,6 +109,9 @@ public:
     void render();
     // Draws with the bounding box and position replaced.
     void render(const tBoundBox& box, const t4Vector& position);
+    const tBoundBox& getBoundBox() const { return BoundBox; }
+    const t4Vector& getPosition() const { return Emitter.Position; }
+    void setPosition(const t4Vector& position) { Emitter.Position = position; }
 
     /* 0x000 */ float Duration;
     /* 0x004 */ int TextureId;
@@ -127,6 +132,33 @@ class cBaseClass_DynamicEmitter {
 public:
     cBaseClass_DynamicEmitter();
     void updateBASE(const t4Vector* position, const t4Vector* velocity, bool enabled, float time);
+    const tParticleEmitter& getBaseEmitter() const { return m_emitter; }
+    void setSeed(float seed) { m_emitter.SeedX0 = seed; }
+    // Sub-emitter i counted from the newest; updateBASE fills the ring backwards from m_subEmitterId.
+    t4Vector getSubEmitterPosition(int i) const
+    {
+        return m_positions[(i + m_subEmitterId + 1) % m_numSubEmitters];
+    }
+    t4Vector getSubEmitterVelocity(int i) const
+    {
+        return m_velocities[(i + m_subEmitterId + 1) % m_numSubEmitters];
+    }
+    void getSubEmitterPositionVelocity(int i, const t4Vector*& position, const t4Vector*& velocity) const
+    {
+        int index = (i + m_subEmitterId + 1) % m_numSubEmitters;
+        position = &m_positions[index];
+        velocity = &m_velocities[index];
+    }
+    void getSubEmitterPositionVelocity(int i, t4Vector& position, t4Vector& velocity) const
+    {
+        int index = (i + m_subEmitterId + 1) % m_numSubEmitters;
+        position = m_positions[index];
+        velocity = m_velocities[index];
+    }
+    int numSubEmitters() const { return m_numSubEmitters; }
+    int subEmitterId() const { return m_subEmitterId; }
+    bool enabled() const { return m_enabled; }
+    void setEnabled(bool enabled) { m_enabled = enabled; }
     int getEnabledCount() const { return m_enabledCount; }
     virtual void purge(bool full);
     virtual void reset();
@@ -169,8 +201,6 @@ public:
         updateBASE(position, velocity, enabled, time);
     }
     void render(eGMDrawLayer layer);
-    int subEmitterId() const;
-    bool enabled() const;
 };
 
 // A dynamic emitter whose particles each have a colour.

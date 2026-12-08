@@ -1518,11 +1518,11 @@ int cFEStateOptionsDeviceSelect::onWidgetMenu(cUIMenu* menu, unsigned int messag
     cMCOverlayManager* manager = SSXApp->getMCManager();
     switch (message) {
     case 8:
-        if (mIsSaveScreen && manager->mpMemCard->unknownSlot54(manager->mSelectedDevice)) {
+        if (mIsSaveScreen && manager->mpMemCard->IsUsable(manager->mSelectedDevice)) {
             break;
         }
     case 6:
-        if (manager->mpMemCard->unknownSlot54(manager->mSelectedDevice)) {
+        if (manager->mpMemCard->IsUsable(manager->mSelectedDevice)) {
             break;
         }
     case 9:
@@ -1582,7 +1582,7 @@ void cFEStateOptionsDeviceSelect::onWidgetEvent(cUIThing* widget, unsigned int e
     case 7:
         if (mIsProcessing != true && mState != 6 && mIsSaveScreen) {
             cMCOverlayManager* deleteManager = SSXApp->getMCManager();
-            if (deleteManager->mpMemCard->unknownSlot54(deleteManager->mSelectedDevice)) {
+            if (deleteManager->mpMemCard->IsUsable(deleteManager->mSelectedDevice)) {
                 mSlot = widget->getMiscData();
                 deleteManager->mFileCursor = mSlot;
                 if (mState == 1 && deleteManager->mpMemCard->HasFileName(mSlot)) {
@@ -1718,7 +1718,7 @@ void cFEStateOptionsDeviceSelect::displayStatus()
                     text->setUseStaticColour(true);
                     text->setStatic(true);
                 }
-            } else if (manager->mpMemCard->unknownSlot54(manager->mSelectedDevice)) {
+            } else if (manager->mpMemCard->IsUsable(manager->mSelectedDevice)) {
                 if (manager->mpMemCard->IsFileSlotDisabled(i - 1)) {
                     text->setStatic(true);
                     text->setUseStaticColour(true);
