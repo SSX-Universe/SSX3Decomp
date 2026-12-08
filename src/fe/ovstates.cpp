@@ -1141,10 +1141,10 @@ void cOVTemplate_Dialog::onWidgetEvent(cUIThing* widget, unsigned int event)
 }
 #endif
 
-INCLUDE_ASM("fe/ovstates", onUpdate__18cOVTemplate_Dialog);
+INCLUDE_ASM("fe/ovstates", onUpdate__13cOVState_QUIT);
 #ifdef SKIP_ASM
-// Closes the dialog when the online game's pause or overlay timer has run out.
-void cOVTemplate_Dialog::onUpdate()
+// Closes the quit dialog when the online game's pause or overlay timer has run out.
+void cOVState_QUIT::onUpdate()
 {
     cOVState::onUpdate();
     if (cGameComm::mGameComm != 0 && cGameComm::mGameComm->isPauseTimeout()) {

@@ -65,7 +65,7 @@ public:
 class cOVState : public cUIState {
 public:
     virtual ~cOVState() {} // inline: derived destructors expand it
-    cOVState() {} // for the derived classes whose constructors aren't declared yet
+    cOVState() : cUIState(0) {} // the out-of-line copy passes no engine
     // Retail built the front end as unity translation units: all of fe has only two copies of this " "
     // (D_004A1390 and D_004A2088, each loaded by lhu from many units). Built file by file, every includer would
     // emit its own copy into .sdata. The real build links every function from asm, so it only needs the
@@ -90,7 +90,7 @@ public:
     bool func_0020A4E0();
     virtual void onRender2D();
     virtual void onUpdate();
-    virtual bool allowPauseMenu(); // slot 25
+    virtual bool allowPauseMenu() { return mAllowPauseMenu; } // slot 25
 
     /* 0x48 */ bool mDoneTransition;
     /* 0x4C */ bool mAllowPauseMenu;
@@ -100,15 +100,15 @@ public:
     /* 0x98 */ tOVStateEnum mOVID;   // PSP 0x8C
 };
 
-// The yes/no dialog overlay. Only what decompiled code uses is declared.
+// The yes/no dialog overlay (retail vtable 0x00474C58). Only what decompiled code uses is declared.
 class cOVTemplate_Dialog : public cOVState {
 public:
     cOVTemplate_Dialog(cUIEngine* engine, tOVStateEnum id) : cOVState(engine, id) {}
-    virtual ~cOVTemplate_Dialog();
+    virtual ~cOVTemplate_Dialog() {}
     virtual void onCreateScreen();
     virtual void onWidgetCreate(cUIThing* widget);
     virtual void onWidgetEvent(cUIThing* widget, unsigned int event);
-    virtual void onUpdate();
+    virtual void onUpdate() { cOVState::onUpdate(); }
     virtual int onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int value);
 
     /* 0x9C */ int mDialogType; // PSP 0x90
@@ -121,13 +121,15 @@ public:
 class cOVState_RESTART : public cOVTemplate_Dialog {
 public:
     cOVState_RESTART(cUIEngine* engine, tOVStateEnum id) : cOVTemplate_Dialog(engine, id) { mDialogType = 0; }
-    virtual ~cOVState_RESTART();
+    virtual ~cOVState_RESTART() {}
 };
 
 class cOVState_QUIT : public cOVTemplate_Dialog {
 public:
     cOVState_QUIT(cUIEngine* engine, tOVStateEnum id) : cOVTemplate_Dialog(engine, id) { mDialogType = 1; }
-    virtual ~cOVState_QUIT();
+    virtual ~cOVState_QUIT() {}
+    // Closes the dialog when the online game's pause timer runs out (the other dialogs keep the default).
+    virtual void onUpdate();
 };
 
 class cOVState_RESTARTCHALLENGE : public cOVTemplate_Dialog {
@@ -136,7 +138,7 @@ public:
     {
         mDialogType = 2;
     }
-    virtual ~cOVState_RESTARTCHALLENGE();
+    virtual ~cOVState_RESTARTCHALLENGE() {}
 };
 
 class cOVState_QUITCHALLENGE : public cOVTemplate_Dialog {
@@ -145,7 +147,7 @@ public:
     {
         mDialogType = 3;
     }
-    virtual ~cOVState_QUITCHALLENGE();
+    virtual ~cOVState_QUITCHALLENGE() {}
 };
 
 class cOVState_QUITCOMPETITION : public cOVTemplate_Dialog {
@@ -154,19 +156,19 @@ public:
     {
         mDialogType = 4;
     }
-    virtual ~cOVState_QUITCOMPETITION();
+    virtual ~cOVState_QUITCOMPETITION() {}
 };
 
 class cOVState_GIVEUP : public cOVTemplate_Dialog {
 public:
     cOVState_GIVEUP(cUIEngine* engine, tOVStateEnum id) : cOVTemplate_Dialog(engine, id) { mDialogType = 5; }
-    virtual ~cOVState_GIVEUP();
+    virtual ~cOVState_GIVEUP() {}
 };
 
 class cOVState_SAVEPROMPT : public cOVTemplate_Dialog {
 public:
     cOVState_SAVEPROMPT(cUIEngine* engine, tOVStateEnum id) : cOVTemplate_Dialog(engine, id) { mDialogType = 6; }
-    virtual ~cOVState_SAVEPROMPT();
+    virtual ~cOVState_SAVEPROMPT() {}
 };
 
 // An overlay with no virtual functions of its own besides its destructor (unnamed; retail vtable 0x00474B80).
@@ -174,7 +176,7 @@ public:
 class cUnknownOVState474B80 : public cOVState {
 public:
     cUnknownOVState474B80(cUIEngine* engine, tOVStateEnum id) : cOVState(engine, id) {}
-    virtual ~cUnknownOVState474B80();
+    virtual ~cUnknownOVState474B80() {}
 };
 
 // An overlay built by cOVStateManager::triggerOverlay for state 0x28 (unnamed; retail vtable 0x00473248, size
@@ -187,11 +189,12 @@ public:
     /* 0x9C */ char Unknown9C[0x48];
 };
 
-// An overlay with no state of its own (name from the July 17 prototype). Only what decompiled code uses is
-// declared.
+// An overlay with no state of its own (name from the July 17 prototype; retail vtable 0x00474D30). Only what
+// decompiled code uses is declared.
 class cOVTemplate_Simple : public cOVState {
 public:
     cOVTemplate_Simple(cUIEngine* engine, tOVStateEnum id) : cOVState(engine, id) {}
+    virtual ~cOVTemplate_Simple() {}
     virtual void onCreateScreen();
     virtual void onWidgetEvent(cUIThing* widget, unsigned int event);
     virtual int onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int value);
@@ -201,7 +204,7 @@ public:
 class cOVState_REPLAY : public cOVState {
 public:
     cOVState_REPLAY(cUIEngine* engine, tOVStateEnum id) : cOVState(engine, id) {}
-    virtual ~cOVState_REPLAY();
+    virtual ~cOVState_REPLAY() {}
     virtual void onCreateScreen();
     virtual void onWidgetCreate(cUIThing* thing);
     virtual int onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int value);
