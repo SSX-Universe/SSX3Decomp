@@ -11,12 +11,12 @@ Snapshot as of 2026-12-09.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 12,341 | 81.70% |
+| Matching | 12,348 | 81.74% |
 | Partial | 369 | 2.44% |
-| Not started | 2,396 | 15.86% |
+| Not started | 2,389 | 15.81% |
 | **Total** | **15,106** | |
 
-Code matched: 2,124,616 of 3,333,504 bytes (63.74%).
+Code matched: 2,124,816 of 3,333,504 bytes (63.74%).
 
 ## Per-file summary
 
@@ -343,6 +343,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `scripter/datamanager` | 10 | 0 | 0 | 10 |
 | `ui/uivector` | 9 | 1 | 0 | 10 |
 | `_Unknown/cMusicSys` | 9 | 0 | 1 | 10 |
+| `_Unknown/cUIGroup` | 9 | 0 | 0 | 9 |
 | `ai/control/railslidecontrol` | 9 | 0 | 0 | 9 |
 | `ai/motion/airmotion` | 7 | 2 | 1 | 10 |
 | `be/beintaggression` | 9 | 0 | 0 | 9 |
@@ -395,6 +396,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `scripter/scriptobj` | 8 | 0 | 0 | 8 |
 | `scripter/scriptobjtransition` | 8 | 0 | 0 | 8 |
 | `scripter/scsndmgr` | 8 | 0 | 0 | 8 |
+| `ui/uigroup` | 8 | 0 | 0 | 8 |
 | `visualfx/cutscenetransitionman` | 8 | 0 | 0 | 8 |
 | `visualfx/transitions` | 8 | 0 | 1 | 9 |
 | `wscript/wscriptmission` | 8 | 0 | 0 | 8 |
@@ -418,7 +420,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `scripter/scriptentity` | 7 | 0 | 0 | 7 |
 | `shape/cmn/shpgetoffset` | 3 | 4 | 0 | 7 |
 | `snd/cmn/sserver` | 7 | 0 | 0 | 7 |
-| `ui/uigroup` | 7 | 0 | 0 | 7 |
 | `visualfx/aivisualeffectsman` | 7 | 0 | 0 | 7 |
 | `visualfx/boardwakefx` | 5 | 2 | 1 | 8 |
 | `visualfx/boltonfx` | 7 | 0 | 0 | 7 |
@@ -561,7 +562,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/cGarbageMan` | 3 | 0 | 0 | 3 |
 | `_Unknown/cGenericStreamPause` | 3 | 0 | 0 | 3 |
 | `_Unknown/cRiderSphereTree` | 2 | 1 | 3 | 6 |
-| `_Unknown/cUIGroup` | 3 | 0 | 6 | 9 |
 | `_Unknown/cUnknownFEStateNet46B6F8` | 3 | 0 | 0 | 3 |
 | `_Unknown/tUnknownFEUISound` | 3 | 0 | 0 | 3 |
 | `bx/blockman` | 2 | 1 | 0 | 3 |
@@ -2881,13 +2881,19 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/cUIGroup`
 
-3 matching, 0 partial, 6 not started (9 total)
+9 matching, 0 partial, 0 not started (9 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cUIGroup::traverseFlat(cListOperator *)` | Matching | 100.00% | 48 |
 | `cUIGroup::traverseRecurse(cListOperator *)` | Matching | 100.00% | 96 |
 | `cUIGroup::~cUIGroup(void)` | Matching | 0.00% | 144 |
+| `cUIGroup::getType` | Matching | 0.00% | 8 |
+| `cUIGroup::first` | Matching | 0.00% | 32 |
+| `cUIGroup::last` | Matching | 0.00% | 32 |
+| `cUIGroup::getByIndex(int)` | Matching | 0.00% | 32 |
+| `cUIGroup::addToFront(cListNode *)` | Matching | 0.00% | 32 |
+| `cUIGroup::addToEnd(cListNode *)` | Matching | 0.00% | 32 |
 
 ### `_Unknown/cUIListBox_3A5658`
 
@@ -7201,10 +7207,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 0 matching, 0 partial, 1 not started (1 total)
 
 ### `_Unknown/func_00397118`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_00398618`
 
 0 matching, 0 partial, 1 not started (1 total)
 
@@ -26913,7 +26915,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ui/uigroup`
 
-7 matching, 0 partial, 0 not started (7 total)
+8 matching, 0 partial, 0 not started (8 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -26924,6 +26926,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cUIGroup::render3D(cUIRenderContext *)` | Matching | 96.43% | 112 |
 | `cUIGroup::updateLocale` | Matching | 95.83% | 96 |
 | `cUIGroup::onInput(cUIInput const *)` | Matching | 95.42% | 96 |
+| `cUIGroup::setUIData(tUIBaseObject *)` | Matching | 87.50% | 32 |
 
 ### `ui/uiicon`
 

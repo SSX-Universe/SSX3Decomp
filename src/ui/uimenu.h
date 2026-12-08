@@ -45,6 +45,16 @@ public:
     virtual void render3D(cUIRenderContext* context);
     virtual bool onInput(const cUIInput* input);
     virtual void setFocus(bool focus);
+    virtual void setUIData(tUIBaseObject* data); // PSP name
+    virtual char getType() { return 0x10; } // PSP name
+
+    // Forwarders to mList. getByIndex and addToEnd are PSP names; first, last and addToFront are descriptive
+    // (after the cList methods they call).
+    cListNode* first() { return mList.first(); }
+    cListNode* last() { return mList.last(); }
+    cListNode* getByIndex(int index) { return mList.getByIndex(index); }
+    void addToFront(cListNode* node) { mList.addToFront(node); }
+    void addToEnd(cListNode* node) { mList.addToEnd(node); }
 
     /* 0x74 */ cList mList;
 };

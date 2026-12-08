@@ -7,17 +7,18 @@
 // Out-of-line copies of the inlines in ui/uimenu.h (#pragma implementation).
 INCLUDE_ASM("_Unknown/cUIGroup", _$_8cUIGroup);
 
+// An inline (ui/uimenu.h); this is its out-of-line copy.
 INCLUDE_ASM("_Unknown/cUIGroup", getType__8cUIGroup);
 
-INCLUDE_ASM("_Unknown/cUIGroup", func_003A5100);
+INCLUDE_ASM("_Unknown/cUIGroup", first__8cUIGroup);
 
-INCLUDE_ASM("_Unknown/cUIGroup", func_003A5120);
+INCLUDE_ASM("_Unknown/cUIGroup", last__8cUIGroup);
 
-INCLUDE_ASM("_Unknown/cUIGroup", func_003A5140);
+INCLUDE_ASM("_Unknown/cUIGroup", getByIndex__8cUIGroupi);
 
-INCLUDE_ASM("_Unknown/cUIGroup", func_003A5160);
+INCLUDE_ASM("_Unknown/cUIGroup", addToFront__8cUIGroupP9cListNode);
 
-INCLUDE_ASM("_Unknown/cUIGroup", func_003A5180);
+INCLUDE_ASM("_Unknown/cUIGroup", addToEnd__8cUIGroupP9cListNode);
 
 INCLUDE_ASM("_Unknown/cUIGroup", traverseFlat__8cUIGroupP13cListOperator);
 #ifdef SKIP_ASM

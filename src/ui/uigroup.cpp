@@ -1,6 +1,14 @@
 #include "common.h"
 #include "ui/uimenu.h"
 
+INCLUDE_ASM("ui/uigroup", setUIData__8cUIGroupP13tUIBaseObject);
+#ifdef SKIP_ASM
+void cUIGroup::setUIData(tUIBaseObject* data)
+{
+    cUIThing::setUIData(data);
+}
+#endif
+
 INCLUDE_ASM("ui/uigroup", setFocus__8cUIGroupb);
 #ifdef SKIP_ASM
 void cUIGroup::setFocus(bool focus)

@@ -1621,8 +1621,7 @@ segments:
       - [0x298138, cpp, ui/uianimation]
       - [0x298718, cpp, ui/uidef]
       - [0x298ad8, cpp, ui/uiengine]
-      - [0x299618, cpp, _Unknown/func_00398618]  # needs to be sorted
-      - [0x299638, cpp, ui/uigroup]
+      - [0x299618, cpp, ui/uigroup]
       - [0x299998, cpp, ui/uiicon]
       - [0x29a768, cpp, ui/uilistbox]
       - [0x29b928, cpp, ui/uimenu]
