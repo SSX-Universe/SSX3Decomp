@@ -6,6 +6,7 @@
 #include "fe/feloadstateinlodge.h"
 #include "be/be.h"
 #include "be/beintnewrace.h"
+#include "be/beintplayer.h"
 #include "bx/appman.h"
 #include "bx/hashname.h"
 #include "ui/uiengine.h"
@@ -23,6 +24,26 @@ cGameLoadState::~cGameLoadState() {}
 #endif
 
 INCLUDE_ASM("_Unknown/cGameLoadState_2453F0", onCreateScreen__14cGameLoadState);
+#ifdef SKIP_ASM
+// A multiplayer match and a quick-play event have screens of their own; both set up the two players.
+void cGameLoadState::onCreateScreen()
+{
+    cBENewRaceInterface* race = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
+    if (race->getGamePath() == kGAMEPATH_MULTIPLAYER) {
+        mpScreen = getEngine()->addScreenByHashName(this, GetHashValue32("102MPMatch"), 0);
+        if (mpScreen) {
+            mpScreen->playFrame(0, cUIThread::kTHREAD_PRIMARY);
+        }
+    } else {
+        mpScreen = getEngine()->addScreenByHashName(this, GetHashValue32("99QPEvent"), 0);
+        if (mpScreen) {
+            mpScreen->playFrame(0, cUIThread::kTHREAD_PRIMARY);
+        }
+    }
+    func_00246CF8(0);
+    func_00246CF8(1);
+}
+#endif
 
 INCLUDE_ASM("_Unknown/cGameLoadState_2453F0", onGainTransition__14cGameLoadStateb);
 #ifdef SKIP_ASM
@@ -101,6 +122,37 @@ cGameLoadStateConquer::~cGameLoadStateConquer() {}
 #endif
 
 INCLUDE_ASM("_Unknown/cGameLoadState_2453F0", onCreateScreen__21cGameLoadStateConquer);
+#ifdef SKIP_ASM
+// Shows the controller layout of the first player's mapping (0 is the default, otherwise pro).
+void cGameLoadStateConquer::onCreateScreen()
+{
+    mpScreen = getEngine()->addScreenByHashName(this, GetHashValue32("110ctrl_load"), 0);
+    if (mpScreen) {
+        mpScreen->playFrame(0, cUIThread::kTHREAD_PRIMARY);
+    }
+    const char* defaultCtrl = "CtrlPS2_default";
+    const char* proCtrl = "CtrlPS2_pro";
+    cBENewPlayerInterface* players = static_cast<cBENewPlayerInterface*>(cBE::getBE()->getInterface(kInt_Newplayer));
+    int mapping = players->getControllerMapping(0);
+    cUIThing* thing;
+    thing = mpScreen->getObjectByHashName(GetHashValue32(defaultCtrl));
+    if (thing) {
+        thing->setVisible(mapping == 0);
+    }
+    thing = mpScreen->getObjectByHashName(GetHashValue32("default text"));
+    if (thing) {
+        thing->setVisible(mapping == 0);
+    }
+    thing = mpScreen->getObjectByHashName(GetHashValue32(proCtrl));
+    if (thing) {
+        thing->setVisible(mapping != 0);
+    }
+    thing = mpScreen->getObjectByHashName(GetHashValue32("pro text"));
+    if (thing) {
+        thing->setVisible(mapping != 0);
+    }
+}
+#endif
 
 INCLUDE_ASM("_Unknown/cGameLoadState_2453F0", onWidgetCreate__21cGameLoadStateConquerP8cUIThing);
 #ifdef SKIP_ASM

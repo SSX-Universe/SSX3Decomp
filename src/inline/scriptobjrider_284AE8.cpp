@@ -1,5 +1,5 @@
 // Out-of-line copies of the inlines in scriptobjrider.h (see docs/decomp_workflow.md, "Inline copies"). In retail they
-// follow _Unknown/func_00284AE0.
+// follow inline/scriptobjtransition_284AA8.
 #include "common.h"
 #ifdef SKIP_ASM
 #pragma implementation "scriptobjrider.h"

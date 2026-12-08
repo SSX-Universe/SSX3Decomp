@@ -8,3 +8,15 @@
 
 // The implicit destructor's out-of-line copy (#pragma implementation of scripter/scriptobjtransition.h).
 INCLUDE_ASM("inline/scriptobjtransition_284AA8", _$_20cScriptObjTransition);
+
+INCLUDE_ASM("inline/scriptobjtransition_284AA8", GetTransitionInfo__20cScriptObjTransition);
+
+INCLUDE_ASM("inline/scriptobjtransition_284AA8", GetCameraManager__20cScriptObjTransition);
+
+INCLUDE_ASM("inline/scriptobjtransition_284AA8", GetNumScriptEntities__20cScriptObjTransition);
+
+INCLUDE_ASM("inline/scriptobjtransition_284AA8", GetScriptEntity__20cScriptObjTransitioni);
+#ifdef SKIP_ASM
+// The out-of-line copies of GetTransitionInfo, GetCameraManager, GetNumScriptEntities and GetScriptEntity
+// (scriptobjtransition.h).
+#endif

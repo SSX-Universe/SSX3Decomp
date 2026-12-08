@@ -1,5 +1,6 @@
 #ifndef SCRIPTER_SCRIPTOBJ_H
 #define SCRIPTER_SCRIPTOBJ_H
+#pragma interface
 
 #include "common.h"
 
@@ -18,9 +19,10 @@ public:
     virtual cScriptEntity* GetScriptEntity(int index);
     void InitScriptObject();
     void DeInitScriptObject();
-    bool IsInUse() const { return mInUse > 0; }
+    // Out-of-line copies in inline/scriptobj_2847C8, in this order (PSP names, not const there).
+    int GetObjectType() { return mObjType; }
     int GetObjectID() { return mObjID; }
-    int GetObjectType() const { return mObjType; }
+    bool IsInUse() { return mInUse > 0; }
 
     /* 0x0 */ int mObjType;
     /* 0x4 */ int mObjID;
