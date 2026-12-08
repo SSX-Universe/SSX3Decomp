@@ -192,9 +192,36 @@ public:
     void readFromReplayFrame(cReplayFramePtr* frame);
     void sortScores(int count);
     void sortTimes(int count);
-    static int cmpScores(const void* a, const void* b);
-    static int cmpTimes(const void* a, const void* b);
-    static int cmpRanks(const void* a, const void* b);
+    // Higher final score first.
+    static int cmpScores(const void* a, const void* b)
+    {
+        unsigned int scoreA = uiFinalScores[*(const int*)a];
+        unsigned int scoreB = uiFinalScores[*(const int*)b];
+        if (scoreA > scoreB) {
+            return -1;
+        }
+        return scoreA != scoreB;
+    }
+    // Lower final time first.
+    static int cmpTimes(const void* a, const void* b)
+    {
+        unsigned int timeA = uiFinalScores[*(const int*)a];
+        unsigned int timeB = uiFinalScores[*(const int*)b];
+        if (timeA < timeB) {
+            return -1;
+        }
+        return timeA != timeB;
+    }
+    // Orders by the ranks sortScores/sortTimes put in iCharRank.
+    static int cmpRanks(const void* a, const void* b)
+    {
+        int rankA = cGameModeMan::iCharRank[*(const int*)a];
+        int rankB = cGameModeMan::iCharRank[*(const int*)b];
+        if (rankA > rankB) {
+            return 1;
+        }
+        return -1;
+    }
 
     bool isTimed() const { return bIsTimedEvent; } // PSP name
     int getTimeLimitSec() const { return (unsigned int)(uiTimeLimit * (1.0f / 60.0f)); } // PSP name
