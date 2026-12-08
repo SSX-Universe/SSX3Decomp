@@ -138,9 +138,9 @@ public:
     virtual int SpaceRequired();
     virtual int GetBlockSize();
     virtual int GetFreeDirEntries();
-    virtual bool IsDeviceChanged(int device);    // the device parameter is from PS2 code
-    virtual void ClearDeviceChanges(int device); // the device parameter is from PS2 code
-    virtual void SetAllDevicesChanged();
+    virtual bool IsDeviceChanged(int device) { return true; } // the device parameter is from PS2 code
+    virtual void ClearDeviceChanges(int device) {} // the device parameter is from PS2 code
+    virtual void SetAllDevicesChanged() {}
     virtual void StartFileSlotRead(int slot, char* data, int size);
     virtual void ReadData(char* data, int size);
     virtual int IsReadWaiting();
@@ -186,7 +186,7 @@ public:
     virtual void GetDeviceNameRaw(int device, unsigned short* name, int size);
     virtual bool HasCustomDeviceName();
     virtual bool DidErrorOccur();
-    virtual bool FileExistsError();
+    virtual bool FileExistsError() { return false; }
     virtual bool unknownSlot75(); // cFEMemCard::displayFileOK needs it true; no PSP name
 };
 

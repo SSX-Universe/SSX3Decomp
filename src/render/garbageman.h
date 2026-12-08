@@ -1,5 +1,6 @@
 #ifndef RENDER_GARBAGEMAN_H
 #define RENDER_GARBAGEMAN_H
+#pragma interface
 
 #include "common.h"
 

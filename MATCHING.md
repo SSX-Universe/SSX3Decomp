@@ -11,12 +11,12 @@ Snapshot as of 2026-12-08.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 12,081 | 79.97% |
+| Matching | 12,083 | 79.99% |
 | Partial | 367 | 2.43% |
-| Not started | 2,658 | 17.60% |
+| Not started | 2,656 | 17.58% |
 | **Total** | **15,106** | |
 
-Code matched: 2,107,880 of 3,333,344 bytes (63.24%).
+Code matched: 2,107,976 of 3,333,344 bytes (63.24%).
 
 ## Per-file summary
 
@@ -456,6 +456,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `dirtysock/protoping-e` | 5 | 0 | 0 | 5 |
 | `inline/feinput_1DD508` | 5 | 0 | 0 | 5 |
 | `inline/loadscreens_243AE8` | 5 | 0 | 0 | 5 |
+| `inline/memcard_2D3788` | 5 | 0 | 0 | 5 |
 | `lib/spch/spchrslv` | 5 | 0 | 0 | 5 |
 | `lib/spch/spchrule` | 5 | 0 | 0 | 5 |
 | `luno/lunovm` | 3 | 2 | 1 | 6 |
@@ -1025,10 +1026,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_002C4198` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002C41D8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002D2790` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_002D37B8` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_002D37C0` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_002D37C8` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_002D37D0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002D39E0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002E3578` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002E3668` | 1 | 0 | 0 | 1 |
@@ -1605,6 +1602,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `inline/game_244630` | 1 | 0 | 0 | 1 |
 | `inline/game_244888` | 1 | 0 | 0 | 1 |
 | `inline/gamestate_243A70` | 1 | 0 | 0 | 1 |
+| `inline/garbageman_394B38` | 1 | 0 | 0 | 1 |
 | `inline/loadscreens_243AB8` | 1 | 0 | 0 | 1 |
 | `inline/loadscreens_243C30` | 1 | 0 | 0 | 1 |
 | `inline/ovstates_21C950` | 1 | 0 | 0 | 1 |
@@ -9319,42 +9317,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 0 matching, 0 partial, 1 not started (1 total)
 
-### `_Unknown/func_002D3788`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_002D37B8`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cMemCard::IsDeviceChanged(int)` | Matching | 100.00% | 8 |
-
-### `_Unknown/func_002D37C0`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cMemCard::ClearDeviceChanges(int)` | Matching | 100.00% | 8 |
-
-### `_Unknown/func_002D37C8`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cMemCard::SetAllDevicesChanged` | Matching | 100.00% | 8 |
-
-### `_Unknown/func_002D37D0`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cMemCard::FileExistsError` | Matching | 100.00% | 8 |
-
 ### `_Unknown/func_002D39D8`
 
 0 matching, 0 partial, 1 not started (1 total)
@@ -11140,10 +11102,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `func_00393FA8()` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_00393FB0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_00394B38`
 
 0 matching, 0 partial, 1 not started (1 total)
 
@@ -21653,6 +21611,14 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cGFPodiumState::cGFPodiumState(void)` | Matching | 0.00% | 56 |
 | `cGFReplayStartState::~cGFReplayStartState(void)` | Matching | 0.00% | 48 |
 
+### `inline/garbageman_394B38`
+
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cGarbageMan::~cGarbageMan(void)` | Matching | 0.00% | 48 |
+
 ### `inline/keyframeanim_3611A0`
 
 3 matching, 0 partial, 0 not started (3 total)
@@ -21690,6 +21656,18 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cFELoadScreen::cFELoadScreen(void)` | Matching | 0.00% | 64 |
+
+### `inline/memcard_2D3788`
+
+5 matching, 0 partial, 0 not started (5 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cMemCard::~cMemCard(void)` | Matching | 0.00% | 48 |
+| `cMemCard::IsDeviceChanged(int)` | Matching | 0.00% | 8 |
+| `cMemCard::ClearDeviceChanges(int)` | Matching | 0.00% | 8 |
+| `cMemCard::SetAllDevicesChanged` | Matching | 0.00% | 8 |
+| `cMemCard::FileExistsError` | Matching | 0.00% | 8 |
 
 ### `inline/menu_2D39F8`
 

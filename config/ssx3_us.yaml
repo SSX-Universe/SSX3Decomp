@@ -1446,11 +1446,7 @@ segments:
       - [0x1d3868, cpp, _Unknown/get_data]  # needs to be sorted
       - [0x1d3948, cpp, _Unknown/func_002D2948]  # needs to be sorted
       - [0x1d3988, cpp, _Unknown/func_002D2988]  # needs to be sorted
-      - [0x1d4788, cpp, _Unknown/func_002D3788]  # needs to be sorted
-      - [0x1d47b8, cpp, _Unknown/func_002D37B8]  # needs to be sorted
-      - [0x1d47c0, cpp, _Unknown/func_002D37C0]  # needs to be sorted
-      - [0x1d47c8, cpp, _Unknown/func_002D37C8]  # needs to be sorted
-      - [0x1d47d0, cpp, _Unknown/func_002D37D0]  # needs to be sorted
+      - [0x1d4788, cpp, inline/memcard_2D3788]  # needs to be sorted
       - [0x1d47d8, cpp, _Unknown/cPS2MemCard]
       - [0x1d49d8, cpp, _Unknown/func_002D39D8]  # needs to be sorted
       - [0x1d49e0, cpp, _Unknown/func_002D39E0]  # needs to be sorted
@@ -2000,7 +1996,7 @@ segments:
       - [0x294fa8, cpp, _Unknown/func_00393FA8]  # needs to be sorted
       - [0x294fb0, cpp, _Unknown/func_00393FB0]  # needs to be sorted
       - [0x294fb8, cpp, render/graphicsman]
-      - [0x295b38, cpp, _Unknown/func_00394B38]  # needs to be sorted
+      - [0x295b38, cpp, inline/garbageman_394B38]  # needs to be sorted
       - [0x295b68, cpp, _Unknown/func_00394B68]  # needs to be sorted
       - [0x295b70, cpp, _Unknown/func_00394B70]  # needs to be sorted
       - [0x295b78, cpp, _Unknown/func_00394B78]  # needs to be sorted
