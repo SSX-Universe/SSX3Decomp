@@ -1,5 +1,5 @@
 // Out-of-line copies of the inlines in be/beintnewrace.h (see src/inline/README.md). In retail they follow
-// _Unknown/cBENewRaceInterface.
+// inline/beintnewrace_15BB20.
 #ifdef SKIP_ASM
 #pragma implementation "beintnewrace.h"
 #endif

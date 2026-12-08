@@ -1,0 +1,55 @@
+// Out-of-line copies of the inlines in debugfe.h (see docs/decomp_workflow.md, "Inline copies"). In retail they
+// follow inline/debugfe_1DCD00.
+#include "common.h"
+#include "fe/debugfe.h"
+
+INCLUDE_ASM("inline/debugfe_1DCDA0", _$_t18AccountDetailsMenu1ZQ217cDebugLobbyScreen7OnLogin);
+#ifdef SKIP_ASM
+// The compiler-generated destructor (no vtable store, so not a user-declared one), emitted with the class.
+template class AccountDetailsMenu<cDebugLobbyScreen::OnLogin>;
+#endif
+
+INCLUDE_ASM("inline/debugfe_1DCDA0", _$_t18AccountDetailsMenu1ZQ217cDebugLobbyScreen8OnCreate);
+#ifdef SKIP_ASM
+// The compiler-generated destructor (no vtable store, so not a user-declared one), emitted with the class.
+template class AccountDetailsMenu<cDebugLobbyScreen::OnCreate>;
+#endif
+
+INCLUDE_ASM("inline/debugfe_1DCDA0", _$_t11AccountMenu2ZQ217cDebugLobbyScreen8OnCreateZQ217cDebugLobbyScreen7OnLogin);
+
+INCLUDE_ASM("inline/debugfe_1DCDA0", _$_t17DeletePersonaMenu1ZQ217cDebugLobbyScreen15OnDeletePersona);
+#ifdef SKIP_ASM
+// The compiler-generated destructor (no vtable store), emitted with the class.
+template class DeletePersonaMenu<cDebugLobbyScreen::OnDeletePersona>;
+#endif
+
+INCLUDE_ASM("inline/debugfe_1DCDA0", _$_t17CreatePersonaMenu1ZQ217cDebugLobbyScreen15OnCreatePersona);
+
+INCLUDE_ASM("inline/debugfe_1DCDA0", _$_t11PersonaMenu3ZQ217cDebugLobbyScreen15OnSelectPersonaZQ217cDebugLobbyScreen15OnCreatePersonaZQ217cDebugLobbyScreen15OnDeletePersona);
+#ifdef SKIP_ASM
+// The compiler-generated destructor (no vtable store), emitted with the class.
+template class PersonaMenu<cDebugLobbyScreen::OnSelectPersona, cDebugLobbyScreen::OnCreatePersona,
+                           cDebugLobbyScreen::OnDeletePersona>;
+#endif
+
+INCLUDE_ASM("inline/debugfe_1DCDA0", _$_t9LobbyMenu1ZQ217cDebugLobbyScreen12OnSelectRoom);
+
+INCLUDE_ASM("inline/debugfe_1DCDA0", _$_t8RoomMenu2ZQ217cDebugLobbyScreen12OnSelectUserZQ217cDebugLobbyScreen6OnChat);
+#ifdef SKIP_ASM
+// The implicit destructor, emitted with the class's vtable by the explicit instantiation.
+template class RoomMenu<cDebugLobbyScreen::OnSelectUser, cDebugLobbyScreen::OnChat>;
+#endif
+
+INCLUDE_ASM("inline/debugfe_1DCDA0", _$_t8ChatMenu1ZQ217cDebugLobbyScreen9OnMessage);
+#ifdef SKIP_ASM
+// The implicit destructor, emitted with the class's vtable by the explicit instantiation.
+template class ChatMenu<cDebugLobbyScreen::OnMessage>;
+#endif
+
+INCLUDE_ASM("inline/debugfe_1DCDA0", _$_t21ChallengeResponseMenu2ZQ217cDebugLobbyScreen17OnAcceptChallengeZQ217cDebugLobbyScreen18OnDeclineChallenge);
+#ifdef SKIP_ASM
+// The implicit destructor, emitted with the class's vtable by the explicit instantiation.
+template class ChallengeResponseMenu<cDebugLobbyScreen::OnAcceptChallenge, cDebugLobbyScreen::OnDeclineChallenge>;
+#endif
+
+INCLUDE_ASM("inline/debugfe_1DCDA0", _$_t9AbortMenu1ZQ217cDebugLobbyScreen16OnAbortChallenge);

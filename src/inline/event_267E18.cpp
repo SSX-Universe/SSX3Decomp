@@ -1,5 +1,5 @@
 // Out-of-line copies of the inlines in event.h (see docs/decomp_workflow.md, "Inline copies"). In retail they
-// follow _Unknown/func_00267E10.
+// follow inline/dsockchannel_267E00.
 #include "common.h"
 #ifdef SKIP_ASM
 #pragma implementation "event.h"

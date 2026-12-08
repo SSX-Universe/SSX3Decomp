@@ -1,5 +1,5 @@
 // Out-of-line copies of the inlines in riderhandler.h and computer.h (see docs/decomp_workflow.md, "Inline copies").
-// In retail they follow _Unknown/func_00142A50.
+// In retail they follow inline/riderhandler_142A50.
 #include "common.h"
 #ifdef SKIP_ASM
 #pragma implementation "riderhandler.h"
