@@ -23,6 +23,7 @@ struct tUIListBox : public tUIBaseObject {
 // declared.
 class cUIListBox : public cUIThing {
 public:
+    unsigned char getCurrentEntryIndex() const { return mCurrentEntry; } // PSP name
     cUIListBox(cUIScreen* screen, cUIThing* parent);
     virtual ~cUIListBox();
     virtual void setUIData(tUIBaseObject* data);

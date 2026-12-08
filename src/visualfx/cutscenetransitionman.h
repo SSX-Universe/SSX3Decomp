@@ -27,6 +27,8 @@ public:
     void ForceToRegularMode();
     void ForceToCutSceneMode();
 
+    eCurrentState GetCurrentState() { return mCurrentState; } // PSP name
+
     /* 0x10 */ eCurrentState mCurrentState;
     /* 0x14 */ float mfCurrentTime;
     /* 0x18 */ float mfLengthOfTime;

@@ -146,6 +146,7 @@ public:
     cInstanceNode(const int id, tObjNodeType type, tInstanceRecord* instance);
     cInstanceNode(const int id, cBxReplayFrame* data);
     virtual ~cInstanceNode();
+    tInstanceRecord* getInstance(); // PSP name
     virtual unsigned int getSectionId(); // cObjNode slot 11
     virtual void update();              // cObjNode slot 2
 

@@ -105,6 +105,7 @@ public:
     void setVisible(bool visible);
     cUIEngine* getEngine() { return mpState->getEngine(); }
     cUIState* getParentState() { return mpState; }
+    cUIGroup* getRootGroup(); // PSP name
     void parseObjectAnim(tUIFrameHeader* pHeader, tUIKCPBase* pKCP, cUIThread* pThread);
     void parseEventTrigger(tUIFrameHeader* pHeader, tUIKCPBase* pKCP, cUIThread* pThread);
     cUIThread* getPrimaryThread();

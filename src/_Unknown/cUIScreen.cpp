@@ -23,7 +23,13 @@ void cUIScreen::setFocus(bool focus)
 
 INCLUDE_ASM("_Unknown/cUIScreen", func_003A5CF0);
 
-INCLUDE_ASM("_Unknown/cUIScreen", func_003A5D10);
+INCLUDE_ASM("_Unknown/cUIScreen", getRootGroup__9cUIScreen);
+#ifdef SKIP_ASM
+cUIGroup* cUIScreen::getRootGroup()
+{
+    return &mRootGroup;
+}
+#endif
 
 INCLUDE_ASM("_Unknown/cUIScreen", setVisible__9cUIScreenb);
 #ifdef SKIP_ASM

@@ -8,3 +8,5 @@
 
 // The implicit destructor's out-of-line copy (#pragma implementation of visualfx/cutscenetransitionman.h).
 INCLUDE_ASM("inline/cutscenetransitionman_2F81B8", _$_22cCutSceneTransitionMan);
+
+INCLUDE_ASM("inline/cutscenetransitionman_2F81B8", GetCurrentState__22cCutSceneTransitionMan);

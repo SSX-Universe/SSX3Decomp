@@ -89,7 +89,13 @@ int cInstanceNode::getFocusCount() const
 }
 #endif
 
-INCLUDE_ASM("_Unknown/cInstanceNode", func_00360968);
+INCLUDE_ASM("_Unknown/cInstanceNode", getInstance__13cInstanceNode);
+#ifdef SKIP_ASM
+tInstanceRecord* cInstanceNode::getInstance()
+{
+    return Instance;
+}
+#endif
 
 INCLUDE_ASM("_Unknown/cInstanceNode", getRootTransform__13cInstanceNode);
 #ifdef SKIP_ASM

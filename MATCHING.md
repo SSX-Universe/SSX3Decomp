@@ -11,12 +11,12 @@ Snapshot as of 2026-12-08.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 11,815 | 78.21% |
+| Matching | 11,820 | 78.25% |
 | Partial | 368 | 2.44% |
-| Not started | 2,923 | 19.35% |
+| Not started | 2,918 | 19.32% |
 | **Total** | **15,106** | |
 
-Code matched: 2,102,344 of 3,333,344 bytes (63.07%).
+Code matched: 2,102,384 of 3,333,344 bytes (63.07%).
 
 ## Per-file summary
 
@@ -124,9 +124,9 @@ Only files with at least one Matching or Partial function are listed here; files
 | `animation/rideranimbase` | 33 | 0 | 0 | 33 |
 | `camera/trigger/cameratriggerman` | 32 | 1 | 1 | 34 |
 | `sound/crowdsys` | 32 | 1 | 1 | 34 |
+| `_Unknown/cInstanceNode` | 32 | 0 | 0 | 32 |
 | `fe/ovstateeventresults` | 29 | 3 | 2 | 34 |
 | `_Unknown/cBENetworkInterface` | 31 | 0 | 3 | 34 |
-| `_Unknown/cInstanceNode` | 31 | 0 | 1 | 32 |
 | `_Unknown/cPS2GraphicsMan_395288` | 31 | 0 | 27 | 58 |
 | `bx/dlmall` | 31 | 0 | 0 | 31 |
 | `dirtysock/lobbyapi` | 31 | 0 | 4 | 35 |
@@ -432,6 +432,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/cHideNode` | 5 | 0 | 0 | 5 |
 | `_Unknown/cOVStateHUD1P` | 5 | 0 | 4 | 9 |
 | `_Unknown/cUILocaleInterface` | 5 | 0 | 0 | 5 |
+| `_Unknown/cUIScreen` | 5 | 0 | 3 | 8 |
 | `_Unknown/cUIText` | 5 | 0 | 0 | 5 |
 | `ai/control/naturalaircontrol` | 5 | 0 | 0 | 5 |
 | `ai/control/prewindcontrol` | 5 | 0 | 0 | 5 |
@@ -481,7 +482,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/cMusicSys` | 4 | 0 | 6 | 10 |
 | `_Unknown/cParentModifier` | 4 | 0 | 0 | 4 |
 | `_Unknown/cUIMenu` | 4 | 0 | 12 | 16 |
-| `_Unknown/cUIScreen` | 4 | 0 | 4 | 8 |
 | `ai/cmpturn` | 4 | 0 | 0 | 4 |
 | `ai/control/cruisecontrol` | 4 | 0 | 0 | 4 |
 | `ai/control/finishlinecontrol` | 4 | 0 | 0 | 4 |
@@ -572,6 +572,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/fe` | 2 | 0 | 0 | 2 |
 | `fe/fesound` | 2 | 0 | 0 | 2 |
 | `fe/festatedebug` | 2 | 0 | 0 | 2 |
+| `inline/cutscenetransitionman_2F81B8` | 2 | 0 | 0 | 2 |
 | `inline/ovstates_21CA88` | 2 | 0 | 0 | 2 |
 | `luno/lunofunc` | 2 | 0 | 0 | 2 |
 | `mem/memprint` | 2 | 0 | 0 | 2 |
@@ -800,6 +801,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_001DE150` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001DE1F0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001DE218` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_001DE340` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001DE528` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001DE550` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001DE5C8` | 1 | 0 | 0 | 1 |
@@ -1585,7 +1587,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `inline/bestaterace_15C870` | 1 | 0 | 0 | 1 |
 | `inline/bestaterace_15C898` | 1 | 0 | 0 | 1 |
 | `inline/cOVTemplate_PauseMenu_2215C8` | 1 | 0 | 0 | 1 |
-| `inline/cutscenetransitionman_2F81B8` | 1 | 0 | 0 | 1 |
 | `inline/debugfe_1DCD00` | 1 | 0 | 0 | 1 |
 | `inline/debugfe_1DCD58` | 1 | 0 | 0 | 1 |
 | `inline/effectmodifier_360C98` | 1 | 0 | 0 | 1 |
@@ -1695,6 +1696,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `inline/transitionman_2F8000` | 1 | 0 | 0 | 1 |
 | `inline/transitions_2F8060` | 1 | 0 | 0 | 1 |
 | `inline/uiengine_1411A8` | 1 | 0 | 0 | 1 |
+| `inline/uilistbox_3A57A8` | 1 | 0 | 0 | 1 |
 | `inline/uilistbox_3A5F08` | 1 | 0 | 0 | 1 |
 | `inline/uilistbox_3A65A0` | 1 | 0 | 0 | 1 |
 | `inline/uilistbox_3A65B8` | 1 | 0 | 0 | 1 |
@@ -3177,7 +3179,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/cInstanceNode`
 
-31 matching, 0 partial, 1 not started (32 total)
+32 matching, 0 partial, 0 not started (32 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -3191,6 +3193,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cInstanceNode::incFocusCount(tInstanceRecord *)` | Matching | 100.00% | 8 |
 | `cInstanceNode::decFocusCount(tInstanceRecord *)` | Matching | 100.00% | 8 |
 | `cInstanceNode::getFocusCount(void) const` | Matching | 100.00% | 8 |
+| `cInstanceNode::getInstance` | Matching | 100.00% | 8 |
 | `cInstanceNode::hasAnimMats(void) const` | Matching | 100.00% | 8 |
 | `cInstanceNode::getAnimMats` | Matching | 100.00% | 8 |
 | `cInstanceNode::getInstAnimMats(tInstanceRecord *)` | Matching | 100.00% | 8 |
@@ -4267,10 +4270,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/cUIScreen`
 
-4 matching, 0 partial, 4 not started (8 total)
+5 matching, 0 partial, 3 not started (8 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `cUIScreen::getRootGroup` | Matching | 100.00% | 8 |
 | `cUIScreen::setVisible(bool)` | Matching | 100.00% | 32 |
 | `cUIScreen::isVisible(void) const` | Matching | 100.00% | 16 |
 | `cUIScreen::setFocus(bool)` | Matching | 87.50% | 32 |
@@ -6036,7 +6040,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_001DE340`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cKeyboardPopup::setClearOnFirstCharacter(bool)` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_001DE348`
 
@@ -10270,10 +10278,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 0 matching, 0 partial, 1 not started (1 total)
 
-### `_Unknown/func_002F81D8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
 ### `_Unknown/func_002F81E0`
 
 1 matching, 0 partial, 0 not started (1 total)
@@ -12803,10 +12807,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 0 matching, 0 partial, 1 not started (1 total)
 
 ### `_Unknown/func_003A5780`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_003A57A8`
 
 0 matching, 0 partial, 1 not started (1 total)
 
@@ -22510,11 +22510,12 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `inline/cutscenetransitionman_2F81B8`
 
-1 matching, 0 partial, 0 not started (1 total)
+2 matching, 0 partial, 0 not started (2 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cCutSceneTransitionMan::~cCutSceneTransitionMan(void)` | Matching | 0.00% | 32 |
+| `cCutSceneTransitionMan::GetCurrentState` | Matching | 0.00% | 8 |
 
 ### `inline/debugfe_1DCD00`
 
@@ -23642,6 +23643,14 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cUIInput::setPadNum(unsigned char)` | Matching | 0.00% | 8 |
 | `cUIInput::isActive` | Matching | 0.00% | 8 |
 | `cUIInput::update` | Matching | 0.00% | 8 |
+
+### `inline/uilistbox_3A57A8`
+
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cUIListBox::getCurrentEntryIndex(void) const` | Matching | 0.00% | 8 |
 
 ### `inline/uilistbox_3A5DF8`
 

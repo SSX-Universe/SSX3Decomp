@@ -1736,7 +1736,6 @@ segments:
       - [0x1f9170, cpp, _Unknown/func_002F8170]  # needs to be sorted
       - [0x1f9188, cpp, _Unknown/func_002F8188]  # needs to be sorted
       - [0x1f91b8, cpp, inline/cutscenetransitionman_2F81B8]  # needs to be sorted
-      - [0x1f91d8, cpp, _Unknown/func_002F81D8]  # needs to be sorted
       - [0x1f91e0, cpp, _Unknown/func_002F81E0]  # needs to be sorted
       - [0x1f91f0, cpp, _Unknown/func_002F81F0]  # needs to be sorted
       - [0x1f9220, cpp, _Unknown/func_002F8220]  # needs to be sorted
@@ -2426,7 +2425,7 @@ segments:
       - [0x2a6658, cpp, _Unknown/cUIListBox_3A5658]
       - [0x2a6758, cpp, _Unknown/func_003A5758]  # needs to be sorted
       - [0x2a6780, cpp, _Unknown/func_003A5780]  # needs to be sorted
-      - [0x2a67a8, cpp, _Unknown/func_003A57A8]  # needs to be sorted
+      - [0x2a67a8, cpp, inline/uilistbox_3A57A8]
       - [0x2a67b0, cpp, _Unknown/func_003A57B0]  # needs to be sorted
       - [0x2a67b8, cpp, _Unknown/func_003A57B8]  # needs to be sorted
       - [0x2a6800, cpp, inline/uistate_3A5800]
