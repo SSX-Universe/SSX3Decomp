@@ -6,6 +6,11 @@
 #include "bx/memman.h"
 #include "filesys.h"
 
+// This unit's .sdata. The bolt-on file's name is in the unplaced .rodata piece before this unit's.
+extern char D_0045A5E8[]; // "data/char/boltps2.dat"
+cBEInterface* D_004A11C8 = 0;
+const char* D_004A11CC = D_0045A5E8;
+
 INCLUDE_ASM("be/bedbbolt", func_0014BE70__14cUnknownBoltDB);
 #ifdef SKIP_ASM
 // Reads the tables: the slot count, then each table behind its record count, then the strings, whose

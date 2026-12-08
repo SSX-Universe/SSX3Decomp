@@ -27,6 +27,14 @@
 #include "util/bxustr.h"
 #include "fe/felocale.h"
 
+#ifndef SKIP_ASM
+// This unit's .sdata string literals, for its functions linked from asm.
+char D_004A2030[] = "off";
+char D_004A2038[] = "on";
+#endif
+
+bool cFEPopupConfirm::mUsePreFE = 1;
+
 INCLUDE_ASM("fe/fememcard", __10cFEMemCardP9cUIEnginei12tOVStateEnum);
 #ifdef SKIP_ASM
 cFEMemCard::cFEMemCard(cUIEngine* engine, int type, tOVStateEnum state) : cOVState(engine, state)

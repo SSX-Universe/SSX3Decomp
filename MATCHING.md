@@ -2,7 +2,7 @@
 
 Auto-generated from [objdiff](tools/objdiff) by diffing every unit's `obj/target` against `obj/current`. Regenerate with a dual build (`./configure.py -c -o && ninja`) followed by `python3 scripts/matching_report.py`; see [CONTRIBUTING.md](CONTRIBUTING.md).
 
-Snapshot as of 2026-12-08.
+Snapshot as of 2026-12-09.
 
 **Status definitions:**
 - **Matching**: the C++ compiles to the same instructions as retail, by the rules of `scripts/check_func.py` (it also counts a function whose only differences are the retail alignment nop after it, or the name of a data symbol that hasn't been split out yet).
@@ -3936,7 +3936,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `cScreenKeyboard::initScreenKeyboard(cUIScreen *)` | Matching | 99.01% | 912 |
+| `cScreenKeyboard::initScreenKeyboard(cUIScreen *)` | Matching | 99.19% | 912 |
 
 ### `_Unknown/cScreenTint`
 
@@ -20454,7 +20454,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cOVState_REWARDS::onGainTransition(bool)` | Matching | 99.26% | 672 |
 | `cOVState_REWARDS::updateMenu(int)` | Matching | 99.24% | 624 |
 | `cOVStateRewardsList::onWidgetEvent(cUIThing *, unsigned int)` | Matching | 98.44% | 256 |
-| `cOVState_REWARDS::onCreateScreen` | Matching | 98.06% | 320 |
+| `cOVState_REWARDS::onCreateScreen` | Matching | 98.12% | 320 |
 | `cOVStateRewardsList::onCreateScreen` | Matching | 96.07% | 112 |
 | `cOVState_REWARDS::onWidgetEvent(cUIThing *, unsigned int)` | Matching | 94.39% | 72 |
 

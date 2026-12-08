@@ -13,6 +13,10 @@
 #include <string.h>
 
 
+// This unit's .sdata: the name shown for an empty score entry.
+char D_004A1240[] = "---";
+char* D_004A1244 = D_004A1240;
+
 INCLUDE_ASM("be/beintscore", getThis__17cBEScoreInterface);
 #ifdef SKIP_ASM
 // The score interface singleton, created on first use. The PSP build also resets m_iBestScoreInEvent,

@@ -9,6 +9,12 @@
 #include "render/graphicsman.h"
 #include <string.h>
 #include <stdio.h>
+// This unit's .data: the peak map pictures, by peak (the strings are in an unplaced .rodata piece).
+extern char D_004613D8[]; // "|map_peakA"
+extern char D_004613E8[]; // "|map_peakB"
+extern char D_004613F8[]; // "|map_peakC"
+const char* D_00441258[] = { D_004613D8, D_004613E8, D_004613F8 };
+
 INCLUDE_ASM("fe/feasyncfile", __15cFEAsyncManager);
 #ifdef SKIP_ASM
 // Opens the map graphics big file when it exists.

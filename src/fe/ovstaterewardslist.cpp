@@ -27,6 +27,14 @@
 extern const char* gAwardCategoryName[];
 extern const char* gAwardType[];
 
+#ifndef SKIP_ASM
+// This unit's .sdata string literals, for its functions linked from asm.
+char D_004A2570[] = "up";
+char D_004A2578[] = "down";
+char D_004A2580[] = "0";
+char D_004A2588[] = "1text";
+#endif
+
 INCLUDE_ASM("fe/ovstaterewardslist", onCreateScreen__16cOVState_REWARDS);
 #ifdef SKIP_ASM
 void cOVState_REWARDS::onCreateScreen()
