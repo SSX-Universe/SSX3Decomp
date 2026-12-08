@@ -142,7 +142,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `object/modifierblock` | 28 | 0 | 0 | 28 |
 | `_Unknown/cAI` | 27 | 0 | 0 | 27 |
 | `_Unknown/cTransformModifier` | 27 | 0 | 0 | 27 |
-| `luno/lunotable` | 26 | 1 | 0 | 27 |
 | `object/effectmodifier` | 27 | 0 | 0 | 27 |
 | `object/flagnode` | 26 | 1 | 0 | 27 |
 | `world/worldview` | 26 | 1 | 0 | 27 |
@@ -253,6 +252,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/festatenethelppopup` | 13 | 0 | 0 | 13 |
 | `fe/festatetitle` | 13 | 0 | 0 | 13 |
 | `fe/ovstateprofile` | 12 | 1 | 0 | 13 |
+| `luno/lunotable` | 12 | 1 | 0 | 13 |
 | `object/fencenode` | 12 | 1 | 0 | 13 |
 | `snd/cmn/smidi` | 11 | 2 | 0 | 13 |
 | `util/huffwrite` | 13 | 0 | 0 | 13 |
@@ -268,6 +268,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/fereal` | 11 | 1 | 0 | 12 |
 | `intersect/intersect` | 12 | 0 | 0 | 12 |
 | `intersect/worldsphere` | 11 | 1 | 0 | 12 |
+| `luno/lunovar` | 12 | 0 | 0 | 12 |
 | `main/aivisualeffectsmenu` | 12 | 0 | 0 | 12 |
 | `object/flexbridgenode` | 8 | 4 | 0 | 12 |
 | `object/floatingnode` | 12 | 0 | 0 | 12 |
@@ -569,6 +570,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/fe` | 2 | 0 | 0 | 2 |
 | `fe/fesound` | 2 | 0 | 0 | 2 |
 | `fe/festatedebug` | 2 | 0 | 0 | 2 |
+| `luno/lunofunc` | 2 | 0 | 0 | 2 |
 | `mem/memprint` | 2 | 0 | 0 | 2 |
 | `mem/resize` | 2 | 0 | 0 | 2 |
 | `realcore/file/cmn/loadpack` | 2 | 0 | 0 | 2 |
@@ -24372,38 +24374,52 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 0 matching, 0 partial, 1 not started (1 total)
 
-### `luno/lunotable`
+### `luno/lunofunc`
 
-26 matching, 1 partial, 0 not started (27 total)
+2 matching, 0 partial, 0 not started (2 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `luno::cLunoFunc::writeToReplayFrame(cBxReplayFrame *, char const *) const` | Matching | 100.00% | 120 |
+| `luno::cLunoFunc::readFromReplayFrame(cBxReplayFrame *, char const *)` | Matching | 97.06% | 136 |
+
+### `luno/lunotable`
+
+12 matching, 1 partial, 0 not started (13 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `luno::cLunoTable::constructTable(int)` | Matching | 100.00% | 224 |
 | `luno::cLunoTable::destroyTable` | Matching | 100.00% | 56 |
+| `luno::cLunoTable::emptyTable` | Matching | 100.00% | 256 |
+| `luno::cLunoTable::readFromReplayFrame(cBxReplayFrame *, char const *)` | Matching | 100.00% | 488 |
+| `luno::cLunoTable::writeToReplayFrame(cBxReplayFrame *, char const *) const` | Matching | 99.12% | 456 |
+| `luno::cLunoTable::func_002250E0(unsigned int) const` | Matching | 98.89% | 360 |
+| `luno::cLunoTable::get(luno::cLunoVar const &) const` | Matching | 98.33% | 240 |
+| `luno::cLunoTableData::~cLunoTableData(void)` | Matching | 97.50% | 160 |
+| `luno::cLunoTable::operator=(luno::cLunoTable const &)` | Matching | 96.67% | 120 |
+| `luno::cLunoTable::~cLunoTable(void)` | Matching | 95.83% | 96 |
+| `luno::cLunoTable::set(luno::cLunoVar const &, luno::cLunoVar const &)` | Partial | 94.21% | 1192 |
+| `luno::cLunoTable::cLunoTable(int)` | Matching | 91.67% | 48 |
+| `luno::cLunoTable::func_00224DD0(luno::cLunoTable const &)` | Matching | 87.50% | 32 |
+
+### `luno/lunovar`
+
+12 matching, 0 partial, 0 not started (12 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
 | `luno::cLunoVar::castInt(void) const` | Matching | 100.00% | 8 |
 | `luno::cLunoVar::castFloat(void) const` | Matching | 100.00% | 8 |
 | `luno::cLunoVar::castIndex(void) const` | Matching | 100.00% | 8 |
 | `func_002267F0` | Matching | 100.00% | 32 |
 | `func_00226810` | Matching | 100.00% | 32 |
-| `luno::cLunoTable::readFromReplayFrame(cBxReplayFrame *, char const *)` | Matching | 99.92% | 488 |
-| `luno::cLunoTable::emptyTable` | Matching | 99.84% | 256 |
-| `luno::cLunoTable::constructTable(int)` | Matching | 99.82% | 224 |
-| `luno::cLunoTable::writeToReplayFrame(cBxReplayFrame *, char const *) const` | Matching | 99.12% | 456 |
-| `luno::cLunoTable::func_002250E0(unsigned int) const` | Matching | 98.89% | 360 |
 | `luno::cLunoVar::readFromReplayFrame(cBxReplayFrame *, char const *)` | Matching | 98.78% | 328 |
-| `luno::cLunoVar::operator+(luno::cLunoVar const &) const` | Matching | 98.62% | 320 |
-| `luno::cLunoTable::get(luno::cLunoVar const &) const` | Matching | 98.33% | 240 |
+| `luno::cLunoVar::operator+(luno::cLunoVar const &) const` | Matching | 98.69% | 320 |
 | `luno::cLunoVar::writeToReplayFrame(cBxReplayFrame *, char const *) const` | Matching | 97.83% | 184 |
-| `func_00225DE8` | Matching | 97.55% | 2072 |
-| `luno::cLunoTableData::~cLunoTableData(void)` | Matching | 97.50% | 160 |
-| `luno::cLunoFunc::readFromReplayFrame(cBxReplayFrame *, char const *)` | Matching | 97.06% | 136 |
+| `func_00225DE8` | Matching | 97.54% | 2072 |
 | `luno::cLunoTableEntry::~cLunoTableEntry(void)` | Matching | 96.76% | 136 |
-| `luno::cLunoTable::operator=(luno::cLunoTable const &)` | Matching | 96.67% | 120 |
-| `luno::cLunoTable::~cLunoTable(void)` | Matching | 95.83% | 96 |
 | `luno::cLunoVar::~cLunoVar(void)` | Matching | 95.45% | 88 |
-| `luno::cLunoTable::set(luno::cLunoVar const &, luno::cLunoVar const &)` | Partial | 94.18% | 1192 |
-| `luno::cLunoTable::cLunoTable(int)` | Matching | 91.67% | 48 |
-| `luno::cLunoTable::func_00224DD0(luno::cLunoTable const &)` | Matching | 87.50% | 32 |
 | `luno::cLunoFunc::init(char const *, int)` | Matching | 75.00% | 16 |
 
 ### `luno/lunovm`

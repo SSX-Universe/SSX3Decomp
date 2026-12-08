@@ -951,7 +951,9 @@ segments:
       - [0x123428, cpp, _Unknown/func_00222428]  # needs to be sorted
       - [0x123448, cpp, _Unknown/func_00222448]  # needs to be sorted
       - [0x1234a0, cpp, luno/lunovm]
-      - [0x125c00, cpp, luno/lunotable]
+      - [0x125c00, cpp, luno/lunofunc]
+      - [0x125d00, cpp, luno/lunotable]
+      - [0x126b90, cpp, luno/lunovar]
       - [0x127830, cpp, main/ssxapp]
       - [0x12a180, cpp, main/crowdman2d]
       - [0x12af30, cpp, main/gamerender]
@@ -3586,6 +3588,7 @@ segments:
       - [0x379078, rodata]
       - [0x37a780, .rodata, luno/lunovm]
       - [0x37a860, .rodata, luno/lunotable]
+      - [0x37a890, .rodata, luno/lunovar]
       - [0x37a918, .rodata, main/ssxapp]
       - [0x37c320, .rodata, main/crowdman2d]
       - [0x37c340, .rodata, main/gamerender]
@@ -3918,7 +3921,7 @@ segments:
       - [0x39edb8, lit4]
       - [0x39edc8, lit4, _Unknown/func_0021FD38]
       - [0x39edd0, lit4, _Unknown/func_002200C0]
-      - [0x39ede8, lit4, luno/lunotable]
+      - [0x39ede8, lit4, luno/lunovar]
       - [0x39ef00, lit4, main/crowdman2d]
       - [0x39ef08, lit4, _Unknown/cGame_render]
       - [0x39ef18, lit4, main/game]
