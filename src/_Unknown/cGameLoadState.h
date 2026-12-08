@@ -45,8 +45,50 @@ public:
 };
 
 // Its string literals would put a copy of them into .rodata of every file that includes this header, so the
-// real build (which links every function from asm) only gets the declaration (docs/data_sections.md).
+// real build (which links every function from asm) only gets the declaration (docs/data_sections.md). The out-of-line copies are in inline/loadscreens_2453F0.
 #ifdef SKIP_ASM
+#include "bx/appman.h"
+#include "ui/uiengine.h"
+#include "ui/uiscreen.h"
+#include <stdio.h>
+
+inline cGameLoadState::~cGameLoadState() {}
+
+// A multiplayer match and a quick-play event have screens of their own; both set up the two players.
+inline void cGameLoadState::onCreateScreen()
+{
+    cBENewRaceInterface* race = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
+    if (race->getGamePath() == kGAMEPATH_MULTIPLAYER) {
+        mpScreen = getEngine()->addScreenByHashName(this, GetHashValue32("102MPMatch"), 0);
+        if (mpScreen) {
+            mpScreen->playFrame(0, cUIThread::kTHREAD_PRIMARY);
+        }
+    } else {
+        mpScreen = getEngine()->addScreenByHashName(this, GetHashValue32("99QPEvent"), 0);
+        if (mpScreen) {
+            mpScreen->playFrame(0, cUIThread::kTHREAD_PRIMARY);
+        }
+    }
+    updateWidget(0);
+    updateWidget(1);
+}
+
+// Shows the load progress as a percentage, and on the first transition sets up both players.
+inline bool cGameLoadState::onGainTransition(bool firstTime)
+{
+    cUIText* text = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("%")));
+    if (text) {
+        unsigned short percent[0x68];
+        sprintf(percent, "%3d%%", (int)cAppMan::getAppMan()->getLoadTimer()->loadpercent);
+        text->setUnicodeString(percent);
+    }
+    if (firstTime) {
+        updateWidget(0);
+        updateWidget(1);
+    }
+    return false;
+}
+
 // The event's location text ("<peak name>-<location name>"), or shows the title of the event's game mode.
 inline void cGameLoadState::widgetCreateMultiP(cUIThing* widget)
 {

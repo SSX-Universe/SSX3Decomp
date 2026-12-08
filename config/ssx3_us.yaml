@@ -562,13 +562,7 @@ segments:
       - [0x146168, cpp, _Unknown/func_00245168]  # needs to be sorted
       - [0x1461b0, cpp, _Unknown/func_002451B0]  # needs to be sorted
       - [0x146228, cpp, _Unknown/cFEStateProgressive]  # needs to be sorted
-      - [0x1463f0, cpp, _Unknown/cGameLoadState_2453F0]  # needs to be sorted
-      - [0x146e30, cpp, inline/gamemodeman_245E30]
-      - [0x146f00, cpp, inline/streampause_245F00]  # needs to be sorted
-      - [0x146f30, cpp, _Unknown/cFEStateProgressiveVerifyPS2]  # needs to be sorted
-      - [0x147278, cpp, inline/cGameLoadState_246278]  # needs to be sorted
-      - [0x1482c0, cpp, _Unknown/cFELoadState_InitwidgetMultiP]  # needs to be sorted
-      - [0x148ab0, cpp, inline/festateload_247AB0]  # needs to be sorted
+      - [0x1463f0, cpp, inline/loadscreens_2453F0]  # needs to be sorted
       - [0x148e20, cpp, _Unknown/func_00247E20]  # needs to be sorted
       - [0x148e40, cpp, _Unknown/func_00247E40]  # needs to be sorted
       - [0x148e60, cpp, main/visualeffectsmenu]
@@ -3020,7 +3014,7 @@ segments:
       - [0x39ef98, lit4, main/gamemodehandler]
       - [0x39efa8, lit4, main/memcard]
       - [0x39efd8, lit4]
-      - [0x39f0e8, lit4, _Unknown/cFELoadState_InitwidgetMultiP]
+      - [0x39f0e8, lit4, inline/loadscreens_2453F0]
       - [0x39f0f0, lit4]
       - [0x39f230, lit4, main/aivisualeffectsmenu]
       - [0x39f348, lit4]

@@ -119,6 +119,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `camera/cameraalgorithms` | 34 | 1 | 0 | 35 |
 | `dirtysock/tags` | 29 | 6 | 10 | 45 |
 | `fe/festateruleselect` | 35 | 0 | 0 | 35 |
+| `inline/loadscreens_2453F0` | 35 | 0 | 3 | 38 |
 | `replay/replaysaveload` | 35 | 0 | 0 | 35 |
 | `_Unknown/cBENetworkInterface` | 34 | 0 | 0 | 34 |
 | `be/bedbbolt` | 32 | 2 | 1 | 35 |
@@ -160,7 +161,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `util/objectinterface` | 26 | 0 | 0 | 26 |
 | `movie/ps2/ps2videodriver` | 23 | 2 | 0 | 25 |
 | `object/particlenode` | 25 | 0 | 0 | 25 |
-| `_Unknown/cGameLoadState_2453F0` | 24 | 0 | 0 | 24 |
 | `animation/animmodel` | 22 | 2 | 3 | 27 |
 | `animation/gameanimmap` | 23 | 1 | 0 | 24 |
 | `inline/ovstatepause_2215F0` | 24 | 0 | 0 | 24 |
@@ -474,7 +474,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/cBEMissionInterface` | 5 | 0 | 0 | 5 |
 | `_Unknown/cFEPopupOptionReset` | 5 | 0 | 0 | 5 |
 | `_Unknown/cFEPopupVideoCalibration` | 5 | 0 | 0 | 5 |
-| `_Unknown/cFEStateProgressiveVerifyPS2` | 5 | 0 | 0 | 5 |
 | `_Unknown/cUILocaleInterface` | 5 | 0 | 0 | 5 |
 | `_Unknown/cUIScreen` | 5 | 0 | 3 | 8 |
 | `_Unknown/cUIText` | 5 | 0 | 0 | 5 |
@@ -601,7 +600,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `inline/font_1DC990` | 3 | 0 | 1 | 4 |
 | `inline/game_244560` | 3 | 0 | 0 | 3 |
 | `inline/gamemodeman_2445F0` | 3 | 0 | 0 | 3 |
-| `inline/gamemodeman_245E30` | 3 | 0 | 0 | 3 |
 | `inline/gameobjnodes_244410` | 3 | 0 | 0 | 3 |
 | `inline/keyframeanim_3611A0` | 3 | 0 | 0 | 3 |
 | `inline/ovstatemap_2211C8` | 3 | 0 | 0 | 3 |
@@ -1330,7 +1328,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `inline/bxlist_1DB718` | 1 | 0 | 0 | 1 |
 | `inline/bxvector_1DB918` | 1 | 0 | 0 | 1 |
 | `inline/bxvector_2672C8` | 1 | 0 | 0 | 1 |
-| `inline/cGameLoadState_246278` | 1 | 0 | 2 | 3 |
 | `inline/counternode_361530` | 1 | 0 | 0 | 1 |
 | `inline/crowdsys_2BAD18` | 1 | 0 | 0 | 1 |
 | `inline/event_267E18` | 1 | 0 | 0 | 1 |
@@ -1359,7 +1356,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `inline/festatecharselect_1DD840` | 1 | 0 | 0 | 1 |
 | `inline/festatecharsetup_1DD868` | 1 | 0 | 0 | 1 |
 | `inline/festatecharsetup_1DD8A0` | 1 | 0 | 0 | 1 |
-| `inline/festateload_247AB0` | 1 | 0 | 0 | 1 |
 | `inline/floatrailnode_3615A8` | 1 | 0 | 0 | 1 |
 | `inline/frame_360D98` | 1 | 0 | 0 | 1 |
 | `inline/game_243838` | 1 | 0 | 0 | 1 |
@@ -1392,7 +1388,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `inline/snowfall_2F8168` | 1 | 0 | 0 | 1 |
 | `inline/soundsys_2B9138` | 1 | 0 | 0 | 1 |
 | `inline/springrailnode_3615C0` | 1 | 0 | 0 | 1 |
-| `inline/streampause_245F00` | 1 | 0 | 0 | 1 |
 | `inline/transitionman_2F8000` | 1 | 0 | 0 | 1 |
 | `inline/transitions_2F8030` | 1 | 0 | 0 | 1 |
 | `inline/transitions_2F8060` | 1 | 0 | 0 | 1 |
@@ -1875,10 +1870,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFEFlowState::setNumStates(char)` | Matching | 95.77% | 104 |
 | `cFEFlowState::purge` | Matching | 93.75% | 64 |
 
-### `_Unknown/cFELoadState_InitwidgetMultiP`
-
-0 matching, 0 partial, 1 not started (1 total)
-
 ### `_Unknown/cFEMemCard`
 
 18 matching, 0 partial, 1 not started (19 total)
@@ -1988,18 +1979,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFEStateProgressive::onCreateScreen` | Matching | 99.17% | 144 |
 | `cFEStateProgressive::~cFEStateProgressive(void)` | Matching | 0.00% | 32 |
 
-### `_Unknown/cFEStateProgressiveVerifyPS2`
-
-5 matching, 0 partial, 0 not started (5 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cFEStateProgressiveVerifyPS2::onWidgetMenu(cUIMenu *, unsigned int, unsigned int)` | Matching | 100.00% | 16 |
-| `cFEStateProgressiveVerifyPS2::onUpdate` | Matching | 99.07% | 328 |
-| `cFEStateProgressiveVerifyPS2::onCreateScreen` | Matching | 97.74% | 328 |
-| `cFEStateProgressiveVerifyPS2::onWidgetEvent(cUIThing *, unsigned int)` | Matching | 96.47% | 136 |
-| `cFEStateProgressiveVerifyPS2::~cFEStateProgressiveVerifyPS2(void)` | Matching | 0.00% | 32 |
-
 ### `_Unknown/cFEStateRequestLine`
 
 12 matching, 0 partial, 0 not started (12 total)
@@ -2093,37 +2072,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFEStateNetMessenger::cFEStateNetMessenger(void)` | Matching | 99.95% | 88 |
 | `cFEStateReadMessagePopup::cFEStateReadMessagePopup(void)` | Matching | 99.95% | 80 |
 | `cFEStateNetMessenger::onGainTransition(bool)` | Matching | 91.67% | 48 |
-
-### `_Unknown/cGameLoadState_2453F0`
-
-24 matching, 0 partial, 0 not started (24 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cGameLoadState::~cGameLoadState(void)` | Matching | 100.00% | 40 |
-| `cGameLoadStateOutLodge::~cGameLoadStateOutLodge(void)` | Matching | 100.00% | 40 |
-| `cGameLoadStateOutLodge::onWidgetCreate(cUIThing *)` | Matching | 100.00% | 8 |
-| `cGameLoadStateConquer::~cGameLoadStateConquer(void)` | Matching | 100.00% | 40 |
-| `cGameLoadStateConquer::onWidgetCreate(cUIThing *)` | Matching | 100.00% | 8 |
-| `cFELoadHintState::~cFELoadHintState(void)` | Matching | 100.00% | 40 |
-| `cFELoadHintState::onWidgetCreate(cUIThing *)` | Matching | 100.00% | 8 |
-| `cFELoadState::~cFELoadState(void)` | Matching | 100.00% | 40 |
-| `cFELoadState::onWidgetCreate(cUIThing *)` | Matching | 100.00% | 88 |
-| `cFELoadStateInLodge::~cFELoadStateInLodge(void)` | Matching | 100.00% | 40 |
-| `cFELoadStateInLodge::onWidgetCreate(cUIThing *)` | Matching | 100.00% | 8 |
-| `cGameLoadState::onCreateScreen` | Matching | 99.64% | 224 |
-| `cFELoadState::onCreateScreen` | Matching | 99.64% | 224 |
-| `cGameLoadState::onGainTransition(bool)` | Matching | 99.47% | 160 |
-| `cGameLoadStateOutLodge::onGainTransition(bool)` | Matching | 99.25% | 112 |
-| `cGameLoadStateConquer::onGainTransition(bool)` | Matching | 99.25% | 112 |
-| `cFELoadHintState::onCreateScreen` | Matching | 99.25% | 400 |
-| `cFELoadHintState::onGainTransition(bool)` | Matching | 99.25% | 112 |
-| `cFELoadState::onGainTransition(bool)` | Matching | 99.25% | 112 |
-| `cFELoadStateInLodge::onGainTransition(bool)` | Matching | 99.25% | 112 |
-| `cGameLoadStateConquer::onCreateScreen` | Matching | 98.44% | 384 |
-| `cGameLoadStateOutLodge::onCreateScreen` | Matching | 95.77% | 104 |
-| `cFELoadStateInLodge::onCreateScreen` | Matching | 95.77% | 104 |
-| `cGameLoadState::onWidgetCreate(cUIThing *)` | Matching | 0.00% | 104 |
 
 ### `_Unknown/cGame_244278`
 
@@ -14103,7 +14051,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cTrackFileMan::getNextWCBAMStartLocation(int)` | Matching | 100.00% | 144 |
-| `cTrackFileMan::legalTrackMode(int, eBEGameMode)` | Matching | 100.00% | 200 |
 | `cTrackFileMan::getNextLocation(int, eBEGameMode)` | Matching | 100.00% | 168 |
 | `cTrackFileMan::scanTrackIndex(char const *)` | Matching | 100.00% | 704 |
 | `cTrackFileMan::checkLocation(char const *, char const *)` | Matching | 100.00% | 328 |
@@ -14126,6 +14073,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cDebugLobbyScreen::func_0017DE70` | Matching | 99.87% | 448 |
 | `cDebugLobbyScreen::func_0017DB18` | Matching | 99.85% | 856 |
 | `cDebugLobbyScreen::func_0017D6F0(online::Event *)` | Matching | 99.82% | 832 |
+| `cTrackFileMan::legalTrackMode(int, eBEGameMode)` | Matching | 99.80% | 200 |
 | `cDebugLobbyScreen::func_0017E030(char const *, char const *)` | Matching | 99.79% | 232 |
 | `cDebugLobbyScreen::func_0017DA30(int)` | Matching | 99.74% | 232 |
 | `cDebugFE::cDebugFE(void)` | Matching | 99.69% | 128 |
@@ -15549,8 +15497,8 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cFEStateProfileLoad::onDestroyScreen` | Matching | 100.00% | 40 |
-| `cFEStateProfileLoad::onCreateScreen` | Matching | 99.98% | 208 |
 | `cFEStateProfileLoad::displayOff` | Matching | 99.84% | 280 |
+| `cFEStateProfileLoad::onCreateScreen` | Matching | 99.79% | 208 |
 | `cFEStateProfileLoad::updateDone` | Matching | 99.76% | 384 |
 | `cFEStateProfileLoad::onWidgetEvent(cUIThing *, unsigned int)` | Matching | 99.55% | 1328 |
 | `cFEStateProfileLoad::hideMainButton(bool, bool)` | Matching | 99.54% | 272 |
@@ -16720,14 +16668,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `vector<cChallenger const *, BXAllocator<cChallenger *> >::_M_insert_aux(cChallenger const **, cChallenger const *const &)` | Matching | 0.00% | 416 |
 
-### `inline/cGameLoadState_246278`
-
-1 matching, 0 partial, 2 not started (3 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cGameLoadState::widgetCreateMultiP(cUIThing *)` | Matching | 0.00% | 624 |
-
 ### `inline/cOVState_MAP_2212C8`
 
 4 matching, 0 partial, 0 not started (4 total)
@@ -17400,14 +17340,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFEStateLegal::onGainTransition(bool)` | Matching | 100.00% | 8 |
 | `cFEStateLegal::cFEStateLegal(void)` | Matching | 0.00% | 56 |
 
-### `inline/festateload_247AB0`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cFELoadState::widgetCreateQP(cUIThing *)` | Matching | 99.20% | 880 |
-
 ### `inline/festatelodge_220D38`
 
 2 matching, 0 partial, 0 not started (2 total)
@@ -17857,16 +17789,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `cGMTimeHandler::~cGMTimeHandler(void)` | Matching | 99.17% | 48 |
 
-### `inline/gamemodeman_245E30`
-
-3 matching, 0 partial, 0 not started (3 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cGameModeMan::cmpScores(void const *, void const *)` | Matching | 94.44% | 72 |
-| `cGameModeMan::cmpTimes(void const *, void const *)` | Matching | 94.44% | 72 |
-| `cGameModeMan::cmpRanks(void const *, void const *)` | Matching | 93.75% | 64 |
-
 ### `inline/gameobjnodes_244410`
 
 3 matching, 0 partial, 0 not started (3 total)
@@ -18046,17 +17968,59 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `cStartScreen::~cStartScreen(void)` | Matching | 100.00% | 48 |
-| `cFELoadScreen::~cFELoadScreen(void)` | Matching | 100.00% | 48 |
 | `cInitLoadScreen::cInitLoadScreen(void)` | Matching | 0.00% | 32 |
 | `cInitLoadScreen::func_00243AD8` | Matching | 0.00% | 16 |
 | `cLoadScreen::~cLoadScreen(void)` | Matching | 0.00% | 48 |
 | `cLoadScreen::cLoadScreen(void)` | Matching | 0.00% | 56 |
+| `cStartScreen::~cStartScreen(void)` | Matching | 0.00% | 48 |
 | `cGameLoadScreen::~cGameLoadScreen(void)` | Matching | 0.00% | 48 |
 | `cGameLoadScreen::cGameLoadScreen(void)` | Matching | 0.00% | 64 |
 | `cGameLoadScreen::func_00243BF0(int)` | Matching | 0.00% | 16 |
+| `cFELoadScreen::~cFELoadScreen(void)` | Matching | 0.00% | 48 |
 | `cFELoadScreen::cFELoadScreen(void)` | Matching | 0.00% | 64 |
 | `cFELoadScreen::func_00243C70(int)` | Matching | 0.00% | 16 |
+
+### `inline/loadscreens_2453F0`
+
+35 matching, 0 partial, 3 not started (38 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cGameLoadState::~cGameLoadState(void)` | Matching | 0.00% | 40 |
+| `cGameLoadState::onCreateScreen` | Matching | 0.00% | 224 |
+| `cGameLoadState::onGainTransition(bool)` | Matching | 0.00% | 160 |
+| `cGameLoadState::onWidgetCreate(cUIThing *)` | Matching | 0.00% | 104 |
+| `cGameLoadStateOutLodge::~cGameLoadStateOutLodge(void)` | Matching | 0.00% | 40 |
+| `cGameLoadStateOutLodge::onCreateScreen` | Matching | 0.00% | 104 |
+| `cGameLoadStateOutLodge::onWidgetCreate(cUIThing *)` | Matching | 0.00% | 8 |
+| `cGameLoadStateOutLodge::onGainTransition(bool)` | Matching | 0.00% | 112 |
+| `cGameLoadStateConquer::~cGameLoadStateConquer(void)` | Matching | 0.00% | 40 |
+| `cGameLoadStateConquer::onCreateScreen` | Matching | 0.00% | 384 |
+| `cGameLoadStateConquer::onWidgetCreate(cUIThing *)` | Matching | 0.00% | 8 |
+| `cGameLoadStateConquer::onGainTransition(bool)` | Matching | 0.00% | 112 |
+| `cFELoadHintState::~cFELoadHintState(void)` | Matching | 0.00% | 40 |
+| `cFELoadHintState::onCreateScreen` | Matching | 0.00% | 400 |
+| `cFELoadHintState::onGainTransition(bool)` | Matching | 0.00% | 112 |
+| `cFELoadHintState::onWidgetCreate(cUIThing *)` | Matching | 0.00% | 8 |
+| `cFELoadState::~cFELoadState(void)` | Matching | 0.00% | 40 |
+| `cFELoadState::onCreateScreen` | Matching | 0.00% | 224 |
+| `cFELoadState::onGainTransition(bool)` | Matching | 0.00% | 112 |
+| `cFELoadState::onWidgetCreate(cUIThing *)` | Matching | 0.00% | 88 |
+| `cFELoadStateInLodge::~cFELoadStateInLodge(void)` | Matching | 0.00% | 40 |
+| `cFELoadStateInLodge::onCreateScreen` | Matching | 0.00% | 104 |
+| `cFELoadStateInLodge::onWidgetCreate(cUIThing *)` | Matching | 0.00% | 8 |
+| `cFELoadStateInLodge::onGainTransition(bool)` | Matching | 0.00% | 112 |
+| `cGameModeMan::cmpScores(void const *, void const *)` | Matching | 0.00% | 72 |
+| `cGameModeMan::cmpTimes(void const *, void const *)` | Matching | 0.00% | 72 |
+| `cGameModeMan::cmpRanks(void const *, void const *)` | Matching | 0.00% | 64 |
+| `cStreamPause::~cStreamPause(void)` | Matching | 0.00% | 48 |
+| `cFEStateProgressiveVerifyPS2::~cFEStateProgressiveVerifyPS2(void)` | Matching | 0.00% | 32 |
+| `cFEStateProgressiveVerifyPS2::onCreateScreen` | Matching | 0.00% | 328 |
+| `cFEStateProgressiveVerifyPS2::onUpdate` | Matching | 0.00% | 328 |
+| `cFEStateProgressiveVerifyPS2::onWidgetEvent(cUIThing *, unsigned int)` | Matching | 0.00% | 136 |
+| `cFEStateProgressiveVerifyPS2::onWidgetMenu(cUIMenu *, unsigned int, unsigned int)` | Matching | 0.00% | 16 |
+| `cGameLoadState::widgetCreateMultiP(cUIThing *)` | Matching | 0.00% | 624 |
+| `cFELoadState::widgetCreateQP(cUIThing *)` | Matching | 0.00% | 880 |
 
 ### `inline/lobbyman_268A90`
 
@@ -19131,14 +19095,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cSSXScriptEngine::GetActiveNIS` | Matching | 100.00% | 8 |
 | `cSSXScriptEngine::IsBankAvailable(int)` | Matching | 91.67% | 48 |
 | `cVidEngine::IsVideoEngineBusy` | Matching | 75.00% | 16 |
-
-### `inline/streampause_245F00`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cStreamPause::~cStreamPause(void)` | Matching | 0.00% | 48 |
 
 ### `inline/transformmodifier_360B00`
 
@@ -20519,10 +20475,10 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cGame::exit(bool)` | Matching | 99.52% | 208 |
 | `cGame::loadTrack` | Matching | 99.51% | 1000 |
 | `cGame::readFromReplayFrame(cReplayFramePtr *)` | Matching | 99.45% | 880 |
-| `cGame::load` | Matching | 99.40% | 2792 |
 | `cGame::updateState` | Matching | 99.37% | 784 |
+| `cGame::load` | Matching | 99.28% | 2792 |
 | `cGame::writeToReplayFrame(cReplayFramePtr *)` | Matching | 98.98% | 392 |
-| `cGameViewMan::cGameViewMan(unsigned int)` | Matching | 98.97% | 408 |
+| `cGameViewMan::cGameViewMan(unsigned int)` | Matching | 98.87% | 408 |
 | `cGame::sectionUnloading(unsigned int)` | Matching | 98.00% | 208 |
 | `cGameViewMan::~cGameViewMan(void)` | Matching | 97.37% | 152 |
 | `cGame::resetWorld` | Matching | 97.17% | 144 |
