@@ -11,12 +11,12 @@ Snapshot as of 2026-12-08.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 11,935 | 79.01% |
+| Matching | 11,964 | 79.20% |
 | Partial | 368 | 2.44% |
-| Not started | 2,803 | 18.56% |
+| Not started | 2,774 | 18.36% |
 | **Total** | **15,106** | |
 
-Code matched: 2,105,800 of 3,333,344 bytes (63.17%).
+Code matched: 2,106,424 of 3,333,344 bytes (63.19%).
 
 ## Per-file summary
 
@@ -270,6 +270,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `camera/race/midslightsidechasealgo` | 12 | 0 | 0 | 12 |
 | `fe/fereal` | 11 | 1 | 0 | 12 |
 | `inline/plants_3964F8` | 12 | 0 | 0 | 12 |
+| `inline/uiicon_3A4E80` | 12 | 0 | 1 | 13 |
 | `intersect/intersect` | 12 | 0 | 0 | 12 |
 | `intersect/worldsphere` | 11 | 1 | 0 | 12 |
 | `luno/lunovar` | 12 | 0 | 0 | 12 |
@@ -992,6 +993,8 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_002B9FD8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002BACF0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002BACF8` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_002BAD58` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_002BADB8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002BBC38` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002C2200` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002C2208` | 1 | 0 | 0 | 1 |
@@ -1177,17 +1180,32 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_003A4DD8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003A4DE0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003A4DE8` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_003A4E80` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_003A4EA8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003A54B8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003A5500` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003A5508` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003A5B48` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_003A5F60` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_003A5FA0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003A6000` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_003A6008` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_003A6010` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_003A6018` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_003A6020` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_003A6028` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_003A6030` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_003A60D8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003A60E0` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_003A6120` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003A6168` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_003A6170` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_003A6178` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_003A6180` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_003A6188` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003A6190` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_003A61D0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003A6220` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_003A6240` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_003A6248` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003ADC48` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003B11E8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003C2438` | 1 | 0 | 0 | 1 |
@@ -9258,7 +9276,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_002BAD58`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cSSXAudio::SetRailSurface(int)` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_002BAD60`
 
@@ -9298,7 +9320,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_002BADB8`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cSSXAudio::GetArcadeSFX` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_002BADC0`
 
@@ -12092,66 +12118,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 0 matching, 0 partial, 1 not started (1 total)
 
-### `_Unknown/func_003A4E80`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cUIIcon::~cUIIcon(void)` | Matching | 100.00% | 40 |
-
-### `_Unknown/func_003A4EA8`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cUIIcon::getType` | Matching | 100.00% | 8 |
-
-### `_Unknown/func_003A4EB0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_003A4EC8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_003A4ED8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_003A4EF8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_003A4F08`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_003A4F28`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_003A4F38`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_003A4F58`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_003A4F60`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_003A4F70`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_003A4F78`
-
-0 matching, 0 partial, 1 not started (1 total)
-
 ### `_Unknown/func_003A4F88`
 
 0 matching, 0 partial, 1 not started (1 total)
@@ -12282,11 +12248,19 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_003A5F60`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cUIScrollBar::cUIScrollBar(void)` | Matching | 93.75% | 64 |
 
 ### `_Unknown/func_003A5FA0`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cUIScrollBar::cUIScrollBar(cUIScreen *, cUIThing *)` | Matching | 100.00% | 96 |
 
 ### `_Unknown/func_003A6000`
 
@@ -12298,27 +12272,51 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_003A6008`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cUIScrollBar::setBackgroundObject(cUIThing *)` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_003A6010`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cUIScrollBar::setKnobObject(cUIThing *)` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_003A6018`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cUIScrollBar::setUpArrow(cUIThing *)` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_003A6020`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cUIScrollBar::setDownArrow(cUIThing *)` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_003A6028`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cUIScrollBar::setHideOnEmpty(cUIThing *)` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_003A6030`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cUIScrollBar::setHideState(int)` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_003A6038`
 
@@ -12330,7 +12328,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_003A60D8`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cUIScrollBar::getValue` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_003A60E0`
 
@@ -12342,7 +12344,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_003A6120`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cUIProgress::cUIProgress(cUIScreen *, cUIThing *)` | Matching | 100.00% | 72 |
 
 ### `_Unknown/func_003A6168`
 
@@ -12354,19 +12360,35 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_003A6170`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cUIProgress::setBackgroundObject(cUIThing *)` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_003A6178`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cUIProgress::setKnobObject(cUIThing *)` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_003A6180`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cUIProgress::getValue` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_003A6188`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cUIProgress::setNumValues(int)` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_003A6190`
 
@@ -12378,7 +12400,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_003A61D0`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cUISlider::cUISlider(cUIScreen *, cUIThing *)` | Matching | 95.00% | 80 |
 
 ### `_Unknown/func_003A6220`
 
@@ -12402,11 +12428,19 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_003A6240`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cUISlider::setBackgroundObject(cUIThing *)` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_003A6248`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cUISlider::setKnobObject(cUIThing *)` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_003A6250`
 
@@ -22946,6 +22980,25 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cUIEngine::getAnimBank` | Matching | 0.00% | 8 |
+
+### `inline/uiicon_3A4E80`
+
+12 matching, 0 partial, 1 not started (13 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cUIIcon::~cUIIcon(void)` | Matching | 0.00% | 40 |
+| `cUIIcon::getType` | Matching | 0.00% | 8 |
+| `cUIIcon::isTiled(void) const` | Matching | 0.00% | 16 |
+| `cUIIcon::setTiled(int)` | Matching | 0.00% | 32 |
+| `cUIIcon::isFlipped(void) const` | Matching | 0.00% | 16 |
+| `cUIIcon::setFlipped(int)` | Matching | 0.00% | 32 |
+| `cUIIcon::isRotated(void) const` | Matching | 0.00% | 16 |
+| `cUIIcon::setRotated(int)` | Matching | 0.00% | 32 |
+| `cUIIcon::getElement(void) const` | Matching | 0.00% | 8 |
+| `cUIIcon::setElement(cTextureElement const *)` | Matching | 0.00% | 16 |
+| `cUIIcon::getTexture(void) const` | Matching | 0.00% | 8 |
+| `cUIIcon::setTexture(int)` | Matching | 0.00% | 16 |
 
 ### `inline/uiinput_1E1108`
 

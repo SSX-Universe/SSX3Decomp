@@ -9,6 +9,9 @@
 class cUISlider : public cUIThing {
 public:
     cUISlider();
+    cUISlider(cUIScreen* screen, cUIThing* parent); // PSP name
+    void setBackgroundObject(cUIThing* object); // PSP name
+    void setKnobObject(cUIThing* object);       // PSP name
     virtual ~cUISlider();
     virtual char getType();
     virtual void setUIData(tUIBaseObject* data);

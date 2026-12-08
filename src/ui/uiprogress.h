@@ -8,6 +8,11 @@
 class cUIProgress : public cUIThing {
 public:
     cUIProgress();
+    cUIProgress(cUIScreen* screen, cUIThing* parent); // PSP name
+    void setBackgroundObject(cUIThing* object); // PSP name
+    void setKnobObject(cUIThing* object);       // PSP name
+    int getValue();                             // descriptive name
+    void setNumValues(int numValues);           // descriptive name
     virtual ~cUIProgress();
     virtual char getType();
     virtual void setUIData(tUIBaseObject* data);

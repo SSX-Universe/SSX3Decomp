@@ -1,6 +1,7 @@
 #ifndef UI_UIICON_H
 #define UI_UIICON_H
 
+#pragma interface
 #include "common.h"
 #include "ui/uithing.h"
 
@@ -26,8 +27,8 @@ public:
         unsigned char mIconRotate : 2;
     };
 
-    virtual ~cUIIcon();
-    virtual char getType();
+    virtual ~cUIIcon() {}
+    virtual char getType() { return 0x11; }
     virtual void setUIData(tUIBaseObject* data);
 
     // Inline in the PSP build too.
@@ -50,6 +51,15 @@ public:
         mTextureID = textureID;
         mpTextureElem = 0;
     }
+    // Descriptive names (no PSP or prototype counterpart): the other accessors of this header.
+    bool isTiled() const { return mAttrIcon.mIconTiled; }
+    void setTiled(int tiled) { mAttrIcon.mIconTiled = tiled != 0; }
+    bool isFlipped() const { return mAttrIcon.mIconFlip; }
+    void setFlipped(int flip) { mAttrIcon.mIconFlip = flip != 0; }
+    bool isRotated() const { return mAttrIcon.mIconRotate != 0; }
+    void setRotated(int rotate) { mAttrIcon.mIconRotate = rotate != 0; }
+    const cTextureElement* getElement() const { return mpTextureElem; }
+    int getTexture() const { return mTextureID; }
 
     /* 0x74 */ tAttrIcon mAttrIcon;
     /* 0x78 */ int mTextureID;

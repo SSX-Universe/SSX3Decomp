@@ -144,6 +144,16 @@ public:
 // A scroll bar. Only the overrides used by decompiled code are declared.
 class cUIScrollBar : public cUIThing {
 public:
+    cUIScrollBar();
+    cUIScrollBar(cUIScreen* screen, cUIThing* parent); // PSP name
+    void setBackgroundObject(cUIThing* object); // PSP name
+    void setKnobObject(cUIThing* object);       // PSP name
+    // Descriptive names (no PSP or prototype counterpart).
+    void setUpArrow(cUIThing* object);
+    void setDownArrow(cUIThing* object);
+    void setHideOnEmpty(cUIThing* object);
+    void setHideState(int state);
+    int getValue();
     virtual ~cUIScrollBar();
     virtual char getType();
     virtual void setUIData(tUIBaseObject* data);
