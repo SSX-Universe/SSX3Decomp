@@ -2766,6 +2766,25 @@ int cFEStateLobbyMenu::onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned 
 #endif
 
 INCLUDE_ASM("fe/festatenetcreate", onWidgetPair__17cFEStateLobbyMenuP7cUIPairUi);
+#ifdef SKIP_ASM
+// 22.68%: see docs/problematic_functions.md. Same behaviour; retail keeps a dead load of the list's entry count.
+int cFEStateLobbyMenu::onWidgetPair(cUIPair* pair, unsigned int event)
+{
+    if (event == 1) {
+        return 0x101;
+    }
+    if (event == 0) {
+        for (int i = 0; i < 4; i++) {
+            if (pair == Unknown718[i]) {
+                if (Unknown708[i]->mNumEntries) {
+                }
+                return 0x101;
+            }
+        }
+    }
+    return 0x101;
+}
+#endif
 
 INCLUDE_ASM("fe/festatenetcreate", func_001BDCF8__17cFEStateLobbyMenuP8cUIStateUi);
 #ifdef SKIP_ASM

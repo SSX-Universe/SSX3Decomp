@@ -14,14 +14,17 @@ public:
     virtual void SetChannel(int light, int channel); // empty in retail
     virtual void ClearChannel(int channel); // empty in retail
     cPS2LightMan() {}
-    virtual cLightInst** GetLightObj(int index);
+    virtual cLightInst* GetLightObj(int index);
+    virtual void CreateAmbient(int index, const tARGB& colour, float intensity);
+    virtual void CreateDirectional(int index, const tARGB& colour, const t3Vector& direction, float intensity);
+    virtual void CreatePoint(int index, const tARGB& colour, const t3Vector& position, float radius, int flags);
     virtual void Purge();
     virtual void Init(int numLights);
     void ResetDynamicLights();
     int GetDynamicLight();
 
     /* 0x00 */ // vtable pointer
-    /* 0x04 */ cLightInst** m_pLights;
+    /* 0x04 */ cLightInst* m_pLights;
     /* 0x08 */ int m_iStartDynLight;
     /* 0x0C */ int m_iDynLight;
     /* 0x10 */ int m_iMaxLights;

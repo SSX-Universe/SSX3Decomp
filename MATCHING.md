@@ -11,12 +11,12 @@ Snapshot as of 2026-12-08.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 11,809 | 78.17% |
-| Partial | 367 | 2.43% |
-| Not started | 2,930 | 19.40% |
+| Matching | 11,812 | 78.19% |
+| Partial | 368 | 2.44% |
+| Not started | 2,926 | 19.37% |
 | **Total** | **15,106** | |
 
-Code matched: 2,101,872 of 3,333,344 bytes (63.06%).
+Code matched: 2,102,160 of 3,333,344 bytes (63.06%).
 
 ## Per-file summary
 
@@ -28,7 +28,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `online/lobbyman` | 173 | 4 | 9 | 186 |
 | `util/menu` | 168 | 5 | 0 | 173 |
 | `scripter/ssxscriptengine` | 170 | 2 | 0 | 172 |
-| `fe/festatenetcreate` | 130 | 4 | 1 | 135 |
+| `fe/festatenetcreate` | 130 | 5 | 0 | 135 |
 | `inseq/inseq` | 130 | 2 | 0 | 132 |
 | `main/memcard` | 117 | 3 | 0 | 120 |
 | `fe/festaterewards` | 116 | 3 | 0 | 119 |
@@ -1134,6 +1134,9 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_0038DC58` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0038DC60` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0038DC68` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_0038DEE8` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_0038DF38` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_0038DF98` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0038F2A8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0038F7F8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00390458` | 1 | 0 | 0 | 1 |
@@ -11563,7 +11566,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_0038DC50()` | Matching | 100.00% | 8 |
+| `cLightInst::CreateAmbient(tARGB const &, float)` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_0038DC58`
 
@@ -11571,7 +11574,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_0038DC58()` | Matching | 100.00% | 8 |
+| `cLightInst::CreateDirectional(tARGB const &, t3Vector const &, float)` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_0038DC60`
 
@@ -11579,7 +11582,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_0038DC60()` | Matching | 100.00% | 8 |
+| `cLightInst::CreatePoint(tARGB const &, t3Vector const &, float, int)` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_0038DC68`
 
@@ -11587,7 +11590,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_0038DC68()` | Matching | 100.00% | 8 |
+| `cLightInst::CreateSpot(tARGB const &, t3Vector const &, t3Vector const &, float, float, int, float)` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_0038DC70`
 
@@ -11595,15 +11598,27 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_0038DEE8`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cPS2LightMan::CreateAmbient(int, tARGB const &, float)` | Matching | 100.00% | 80 |
 
 ### `_Unknown/func_0038DF38`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cPS2LightMan::CreateDirectional(int, tARGB const &, t3Vector const &, float)` | Matching | 100.00% | 96 |
 
 ### `_Unknown/func_0038DF98`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cPS2LightMan::CreatePoint(int, tARGB const &, t3Vector const &, float, int)` | Matching | 100.00% | 112 |
 
 ### `_Unknown/func_0038E008`
 
@@ -21259,7 +21274,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/festatenetcreate`
 
-130 matching, 4 partial, 1 not started (135 total)
+130 matching, 5 partial, 0 not started (135 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -21397,6 +21412,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFEStateOnlineMainMenu::onUpdate` | Matching | 87.50% | 32 |
 | `cFEStateCreateStep1::func_001BA110` | Partial | 76.15% | 104 |
 | `cFEStateCreateStep1::func_001B9558` | Partial | 59.62% | 104 |
+| `cFEStateLobbyMenu::onWidgetPair(cUIPair *, unsigned int)` | Partial | 22.68% | 88 |
 
 ### `fe/festatenethelppopup`
 

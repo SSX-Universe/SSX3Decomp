@@ -5,8 +5,19 @@
 #include "vector.h"
 #include "argb.h"
 
-class cLightInst;
 struct tLightRecord;
+
+// One light slot (PSP name). On PS2 its Create functions are empty; the light manager keeps an array of them.
+class cLightInst {
+public:
+    void CreateAmbient(const tARGB& colour, float intensity);
+    void CreateDirectional(const tARGB& colour, const t3Vector& direction, float intensity);
+    void CreatePoint(const tARGB& colour, const t3Vector& position, float radius, int flags);
+    void CreateSpot(const tARGB& colour, const t3Vector& position, const t3Vector& direction, float innerAngle,
+                    float outerAngle, int flags, float radius);
+
+    /* 0x0 */ int Unknown0;
+};
 
 // The light manager's interface. The vtable pointer is its only member on PS2; the virtual functions are in
 // retail vtable order (D_00493650 for cPS2LightMan). Parameter names are descriptive, the types are from the
@@ -15,7 +26,7 @@ class cLightMan {
 public:
     cLightMan();
     virtual ~cLightMan();
-    virtual cLightInst** GetLightObj(int index);
+    virtual cLightInst* GetLightObj(int index);
     virtual void Init(int numLights);
     virtual void Purge();
     virtual void CreateLights(tLightRecord* lights, int first, int count);
