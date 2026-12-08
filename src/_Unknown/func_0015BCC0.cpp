@@ -1,6 +1,7 @@
 #include "common.h"
+#include "be/beintmission.h"
 
-INCLUDE_ASM("_Unknown/func_0015BCC0", func_0015BCC0__Fv);
+INCLUDE_ASM("_Unknown/func_0015BCC0", submit__19cBEMissionInterface);
 #ifdef SKIP_ASM
-void func_0015BCC0() {}
+void cBEMissionInterface::submit() {}
 #endif

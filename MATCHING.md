@@ -11,12 +11,12 @@ Snapshot as of 2026-12-09.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 12,257 | 81.14% |
-| Partial | 367 | 2.43% |
-| Not started | 2,482 | 16.43% |
+| Matching | 12,284 | 81.32% |
+| Partial | 368 | 2.44% |
+| Not started | 2,454 | 16.25% |
 | **Total** | **15,106** | |
 
-Code matched: 2,115,984 of 3,333,504 bytes (63.48%).
+Code matched: 2,117,104 of 3,333,504 bytes (63.51%).
 
 ## Per-file summary
 
@@ -79,6 +79,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ai/computer` | 48 | 0 | 1 | 49 |
 | `be/beintstat` | 48 | 0 | 0 | 48 |
 | `bx/bxstring` | 48 | 0 | 0 | 48 |
+| `camera/camera` | 44 | 4 | 1 | 49 |
 | `sharedfileio/sharedfileio` | 47 | 1 | 0 | 48 |
 | `inline/rendertoggles_3961D8` | 47 | 0 | 0 | 47 |
 | `inline/sndplayopts_2B9140` | 47 | 0 | 0 | 47 |
@@ -168,7 +169,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ui/uistatestack` | 23 | 0 | 0 | 23 |
 | `_Unknown/cMCOverlayManager` | 22 | 0 | 0 | 22 |
 | `be/beintbagt` | 20 | 2 | 0 | 22 |
-| `camera/camera` | 19 | 3 | 1 | 23 |
 | `camera/race/allspinchasealgo` | 22 | 0 | 0 | 22 |
 | `inline/ovstates_21C640` | 22 | 0 | 0 | 22 |
 | `inline/ssxapp_2438F0` | 22 | 0 | 1 | 23 |
@@ -341,6 +341,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/cMusicSys` | 9 | 0 | 1 | 10 |
 | `ai/control/railslidecontrol` | 9 | 0 | 0 | 9 |
 | `ai/motion/airmotion` | 7 | 2 | 1 | 10 |
+| `be/beintaggression` | 9 | 0 | 0 | 9 |
 | `be/bestate` | 9 | 0 | 0 | 9 |
 | `dirtysock/dirtyelf` | 7 | 2 | 0 | 9 |
 | `dirtysock/netconnps2` | 9 | 0 | 0 | 9 |
@@ -394,7 +395,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/cFEStateNetHelpPopup` | 7 | 0 | 0 | 7 |
 | `ai/aigroup` | 7 | 0 | 0 | 7 |
 | `ai/control/handplantcontrol` | 6 | 1 | 0 | 7 |
-| `be/beintaggression` | 7 | 0 | 0 | 7 |
 | `fe/festatemainmenu` | 6 | 1 | 1 | 8 |
 | `fe/ovstateautosave` | 7 | 0 | 0 | 7 |
 | `fe/ovstatehiscorelist` | 7 | 0 | 0 | 7 |
@@ -2636,8 +2636,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `cRider::getSide(void) const` | Matching | 100.00% | 16 |
-| `cRider::getRotation(void) const` | Matching | 100.00% | 16 |
 | `cRider::vibrationReset` | Matching | 100.00% | 8 |
 | `cRider::vibrationBump(float)` | Matching | 100.00% | 8 |
 | `cRider::vibrationRumble(float)` | Matching | 100.00% | 8 |
@@ -2657,7 +2655,9 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cRider::getBoundBox` | Matching | 0.00% | 8 |
 | `cRider::getSphereTree` | Matching | 0.00% | 8 |
 | `cRider::getFront(void) const` | Matching | 0.00% | 16 |
+| `cRider::getSide(void) const` | Matching | 0.00% | 16 |
 | `cRider::getUp(void) const` | Matching | 0.00% | 16 |
+| `cRider::getRotation(void) const` | Matching | 0.00% | 16 |
 | `cRider::setVelocity(t4Vector const &)` | Matching | 0.00% | 16 |
 | `cRider::getRoot(void) const` | Matching | 0.00% | 48 |
 | `cRider::getGroundNormal(void) const` | Matching | 0.00% | 16 |
@@ -3311,14 +3311,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 0 matching, 0 partial, 1 not started (1 total)
 
-### `_Unknown/func_001560A0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001561B0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
 ### `_Unknown/func_0015AFE8`
 
 0 matching, 0 partial, 1 not started (1 total)
@@ -3349,7 +3341,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_0015BCC0()` | Matching | 100.00% | 8 |
+| `cBEMissionInterface::submit` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_0015BCC8`
 
@@ -3357,7 +3349,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_0015BCC8()` | Matching | 100.00% | 8 |
+| `cBEMissionInterface::discard` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_0015BD18`
 
@@ -3388,110 +3380,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 0 matching, 0 partial, 1 not started (1 total)
 
 ### `_Unknown/func_0015C910`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_0015F568`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_0015F598`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_0015F5B0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_0015F5F8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_0015F610`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_0015F628`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_0015F640`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_0015F650`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_0015F668`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_0015F680`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_0015F690`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_0015F6A0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_0015F6B0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_0015F6C8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_0015F6E0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_0015F6F0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_0015F700`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_0015F710`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_0015F720`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_0015F750`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_0015F760`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_0015F770`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_0015F780`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_0015F908`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_0015F918`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_0015F928`
 
 0 matching, 0 partial, 1 not started (1 total)
 
@@ -13338,14 +13226,16 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `be/beintaggression`
 
-7 matching, 0 partial, 0 not started (7 total)
+9 matching, 0 partial, 0 not started (9 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_00155AA0()` | Matching | 100.00% | 8 |
-| `func_00155AA8()` | Matching | 100.00% | 8 |
+| `cBEAggressionInterface::submit` | Matching | 100.00% | 8 |
+| `cBEAggressionInterface::discard` | Matching | 100.00% | 8 |
 | `cBEAggressionInterface::getState(int, int)` | Matching | 100.00% | 160 |
 | `cBEAggressionInterface::getAggression(int, int)` | Matching | 100.00% | 160 |
+| `cBEAggressionInterface::writeToReplayFrame(cReplayFramePtr *)` | Matching | 100.00% | 272 |
+| `cBEAggressionInterface::readFromReplayFrame(cReplayFramePtr *)` | Matching | 100.00% | 264 |
 | `cBEAggressionInterface::applyAggression(int, int, eBEAggBehaviors)` | Matching | 99.35% | 616 |
 | `cBEAggressionInterface::regressAggression` | Matching | 98.87% | 584 |
 | `cBEAggressionInterface::getThis` | Matching | 94.85% | 80 |
@@ -14259,22 +14149,33 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `camera/camera`
 
-19 matching, 3 partial, 1 not started (23 total)
+44 matching, 4 partial, 1 not started (49 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cCamera::~cCamera(void)` | Matching | 100.00% | 216 |
 | `cCamera::update` | Matching | 100.00% | 64 |
 | `cCamera::switchChaseControllerTargetRider(cRider *)` | Matching | 100.00% | 56 |
+| `cRiderCameraTarget::getVelocity(void) const` | Matching | 100.00% | 72 |
+| `cRiderCameraTarget::getHandplantSplineTangent(void) const` | Matching | 100.00% | 16 |
+| `cRiderCameraTarget::getHandplantTarget(void) const` | Matching | 100.00% | 16 |
+| `cRiderCameraTarget::getTotalAirTime(void) const` | Matching | 100.00% | 16 |
+| `cRiderCameraTarget::getRemainingAirTime(void) const` | Matching | 100.00% | 24 |
+| `cRiderCameraTarget::getApexTime(void) const` | Matching | 100.00% | 24 |
+| `cRiderCameraTarget::getApexPos(void) const` | Matching | 100.00% | 16 |
+| `cRiderCameraTarget::isAirPredictorDone(void) const` | Matching | 100.00% | 48 |
+| `cRiderCameraTarget::getLandingNormal(void) const` | Matching | 100.00% | 16 |
+| `cRiderCameraTarget::getLandingVelocity(void) const` | Matching | 100.00% | 16 |
 | `cCamera::shakeCamera(eCamShakeType, float, float)` | Matching | 99.98% | 256 |
 | `cCamera::onRestart` | Matching | 99.98% | 192 |
 | `cCamera::snapChaseControllers` | Matching | 99.97% | 120 |
 | `cCamera::applyCameraShake` | Matching | 99.96% | 520 |
 | `cCamera::resetChaseControllerSwitches` | Matching | 99.95% | 88 |
+| `cCamera::init(float, float, float, int)` | Matching | 99.95% | 312 |
 | `cSimpleCamera::getHeading` | Matching | 99.94% | 256 |
 | `cCamera::updateStreamFocus` | Matching | 99.92% | 304 |
-| `cCamera::init(float, float, float, int)` | Matching | 99.82% | 312 |
 | `cSimpleCamera::updateCamMat` | Partial | 99.02% | 408 |
+| `cRiderCameraTarget::getLandingAngle(void) const` | Partial | 98.60% | 392 |
 | `cCamera::cCamera(int)` | Matching | 98.57% | 280 |
 | `cSimpleCamera::getPitch` | Matching | 97.62% | 168 |
 | `func_0015E2A8()` | Matching | 97.54% | 184 |
@@ -14283,8 +14184,23 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `tUnknownFECamera::func_0015E050(t4Vector const &, t4Vector const &)` | Partial | 95.67% | 600 |
 | `cCamera::setCurrentController(eCamControllerType)` | Matching | 95.45% | 88 |
 | `cCamera::updateCamMat` | Partial | 93.67% | 1584 |
+| `cRiderCameraTarget::getPosition(void) const` | Matching | 91.67% | 48 |
 | `cCamera::snapResultAlgorithm` | Matching | 87.50% | 32 |
 | `cCamera::invalidateSafePosition` | Matching | 87.38% | 32 |
+| `cRiderCameraTarget::getRotation(void) const` | Matching | 83.33% | 24 |
+| `cRiderCameraTarget::getFront(void) const` | Matching | 83.33% | 24 |
+| `cRiderCameraTarget::getSide(void) const` | Matching | 83.33% | 24 |
+| `cRiderCameraTarget::getUp(void) const` | Matching | 83.33% | 24 |
+| `cRiderCameraTarget::getNormal(void) const` | Matching | 83.33% | 24 |
+| `cRiderCameraTarget::getLastGroundNormal(void) const` | Matching | 83.33% | 24 |
+| `cRiderCameraTarget::getLean(void) const` | Matching | 75.00% | 16 |
+| `cRiderCameraTarget::getHalfPipeNormal(void) const` | Matching | 75.00% | 16 |
+| `cRiderCameraTarget::getBoostWarp(void) const` | Matching | 75.00% | 16 |
+| `cRiderCameraTarget::getCrouch(void) const` | Matching | 75.00% | 16 |
+| `cRiderCameraTarget::getSurfaceType(void) const` | Matching | 75.00% | 16 |
+| `cRiderCameraTarget::getVerticalJump(void) const` | Matching | 75.00% | 16 |
+| `cRiderCameraTarget::didPop(void) const` | Matching | 75.00% | 16 |
+| `cRiderCameraTarget::isRidingFlexRail(void) const` | Matching | 75.00% | 16 |
 
 ### `camera/cameraalgolist`
 
@@ -14519,7 +14435,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cBasicCameraAlgorithm::getHeading` | Matching | 100.00% | 8 |
 | `cChaseAlgorithm::getTargetPos` | Matching | 100.00% | 16 |
 | `cLookAtChaseAlgorithm::shouldSnapOnUpdate` | Matching | 100.00% | 8 |
-| `func_00167FB8()` | Matching | 100.00% | 8 |
 | `cCameraAlgorithm::setAlgorithmType(eCamAlgoType)` | Matching | 100.00% | 8 |
 | `cCameraAlgorithm::getAlgorithmType` | Matching | 100.00% | 8 |
 | `func_00167FF8()` | Matching | 100.00% | 8 |
@@ -14591,6 +14506,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cManualCameraAlgorithm::~cManualCameraAlgorithm(void)` | Matching | 0.00% | 48 |
 | `cEditorCameraAlgorithm::~cEditorCameraAlgorithm(void)` | Matching | 0.00% | 48 |
 | `cChaseAlgorithm::~cChaseAlgorithm(void)` | Matching | 0.00% | 48 |
+| `cCameraController::update` | Matching | 0.00% | 8 |
 | `cCameraController::getType` | Matching | 0.00% | 8 |
 | `cCameraController::getBlendType` | Matching | 0.00% | 8 |
 | `cCameraController::getAlgorithmList` | Matching | 0.00% | 8 |

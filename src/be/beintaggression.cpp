@@ -3,6 +3,7 @@
 #include "bx/memman.h"
 #include "be/belibrary.h"
 #include "be/beintnewrace.h"
+#include "replay/frameptr.h"
 
 // Called when player one's rider gets angrier at a character (see docs/unnamed_symbols.md).
 void func_001E2A08(int character, int tick);
@@ -19,14 +20,14 @@ cBEAggressionInterface* cBEAggressionInterface::getThis()
 }
 #endif
 
-INCLUDE_ASM("be/beintaggression", func_00155AA0__Fv);
+INCLUDE_ASM("be/beintaggression", submit__22cBEAggressionInterface);
 #ifdef SKIP_ASM
-void func_00155AA0() {}
+void cBEAggressionInterface::submit() {}
 #endif
 
-INCLUDE_ASM("be/beintaggression", func_00155AA8__Fv);
+INCLUDE_ASM("be/beintaggression", discard__22cBEAggressionInterface);
 #ifdef SKIP_ASM
-void func_00155AA8() {}
+void cBEAggressionInterface::discard() {}
 #endif
 
 INCLUDE_ASM("be/beintaggression", getState__22cBEAggressionInterfaceii);
@@ -188,6 +189,42 @@ void cBEAggressionInterface::regressAggression()
             cBELibrary::profileLib[profile][character].mAggression[other].aggState = state;
             cBELibrary::profileLib[profile][character].mAggression[other].tick = tick;
             cBELibrary::profileLib[profile][character].mAggression[other].aggLevel = level;
+        }
+    }
+}
+#endif
+
+INCLUDE_ASM("be/beintaggression", writeToReplayFrame__22cBEAggressionInterfaceP15cReplayFramePtr);
+#ifdef SKIP_ASM
+// Saves the rider count, then every rider's feelings toward each character.
+void cBEAggressionInterface::writeToReplayFrame(cReplayFramePtr* frame)
+{
+    int numRiders = cBELibrary::raceDB.iNumberRiders;
+    frame->write(reinterpret_cast<const char*>(&numRiders), sizeof(numRiders));
+    for (int rider = 0; rider < numRiders; rider++) {
+        int profile = cBELibrary::getProfileIndex(rider);
+        for (int other = 0; other < 10; other++) {
+            int character = cBELibrary::getCharacterID(rider);
+            frame->write(reinterpret_cast<const char*>(&cBELibrary::profileLib[profile][character].mAggression[other]),
+                         sizeof(tBERelationDB));
+        }
+    }
+}
+#endif
+
+INCLUDE_ASM("be/beintaggression", readFromReplayFrame__22cBEAggressionInterfaceP15cReplayFramePtr);
+#ifdef SKIP_ASM
+// Loads what writeToReplayFrame saved.
+void cBEAggressionInterface::readFromReplayFrame(cReplayFramePtr* frame)
+{
+    int numRiders;
+    frame->read(reinterpret_cast<char*>(&numRiders), sizeof(numRiders));
+    for (int rider = 0; rider < numRiders; rider++) {
+        int profile = cBELibrary::getProfileIndex(rider);
+        for (int other = 0; other < 10; other++) {
+            int character = cBELibrary::getCharacterID(rider);
+            frame->read(reinterpret_cast<char*>(&cBELibrary::profileLib[profile][character].mAggression[other]),
+                        sizeof(tBERelationDB));
         }
     }
 }

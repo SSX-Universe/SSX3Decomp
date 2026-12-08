@@ -14,6 +14,9 @@
 #include "camera/cameracontroller.h"
 #include "camera/cameratarget.h"
 #include "ai/ai.h"
+#include "ai/rider.h"
+#include "ai/airpredictor.h"
+#include "ai/riderhandler.h"
 #include "camera/trigger/cameratriggerman.h"
 #include "visualfx/renderstateman.h"
 
@@ -552,6 +555,239 @@ void cCamera::switchChaseControllerTargetRider(cRider* rider)
 
 INCLUDE_ASM("camera/camera", avoidGround__7cCamera);
 
+INCLUDE_ASM("camera/camera", getPosition__C18cRiderCameraTarget);
+#ifdef SKIP_ASM
+t4Vector cRiderCameraTarget::getPosition() const
+{
+    return Rider->getHipPosition();
+}
+#endif
+
+INCLUDE_ASM("camera/camera", getRotation__C18cRiderCameraTarget);
+#ifdef SKIP_ASM
+t4Vector cRiderCameraTarget::getRotation() const
+{
+    return Rider->getRotation();
+}
+#endif
+
+INCLUDE_ASM("camera/camera", getVelocity__C18cRiderCameraTarget);
+#ifdef SKIP_ASM
+t4Vector cRiderCameraTarget::getVelocity() const
+{
+    return Rider->getVelocity();
+}
+#endif
+
+INCLUDE_ASM("camera/camera", getFront__C18cRiderCameraTarget);
+#ifdef SKIP_ASM
+t4Vector cRiderCameraTarget::getFront() const
+{
+    return Rider->getFront();
+}
+#endif
+
+INCLUDE_ASM("camera/camera", getSide__C18cRiderCameraTarget);
+#ifdef SKIP_ASM
+t4Vector cRiderCameraTarget::getSide() const
+{
+    return Rider->getSide();
+}
+#endif
+
+INCLUDE_ASM("camera/camera", getUp__C18cRiderCameraTarget);
+#ifdef SKIP_ASM
+t4Vector cRiderCameraTarget::getUp() const
+{
+    return Rider->getUp();
+}
+#endif
+
+INCLUDE_ASM("camera/camera", getLean__C18cRiderCameraTarget);
+#ifdef SKIP_ASM
+float cRiderCameraTarget::getLean() const
+{
+    return Rider->Lean.Value;
+}
+#endif
+
+INCLUDE_ASM("camera/camera", getNormal__C18cRiderCameraTarget);
+#ifdef SKIP_ASM
+t4Vector cRiderCameraTarget::getNormal() const
+{
+    return Rider->getGroundNormal();
+}
+#endif
+
+INCLUDE_ASM("camera/camera", getLastGroundNormal__C18cRiderCameraTarget);
+#ifdef SKIP_ASM
+t4Vector cRiderCameraTarget::getLastGroundNormal() const
+{
+    return Rider->LastGroundNormal;
+}
+#endif
+
+INCLUDE_ASM("camera/camera", getHandplantSplineTangent__C18cRiderCameraTarget);
+#ifdef SKIP_ASM
+const t4Vector& cRiderCameraTarget::getHandplantSplineTangent() const
+{
+    return Rider->getRiderHandler()->SplineDir;
+}
+#endif
+
+INCLUDE_ASM("camera/camera", getHandplantTarget__C18cRiderCameraTarget);
+#ifdef SKIP_ASM
+const t4Vector& cRiderCameraTarget::getHandplantTarget() const
+{
+    return Rider->getRiderHandler()->SplinePos;
+}
+#endif
+
+INCLUDE_ASM("camera/camera", getTotalAirTime__C18cRiderCameraTarget);
+#ifdef SKIP_ASM
+float cRiderCameraTarget::getTotalAirTime() const
+{
+    return Rider->getAirPredictor()->TotalAirTime;
+}
+#endif
+
+INCLUDE_ASM("camera/camera", getRemainingAirTime__C18cRiderCameraTarget);
+#ifdef SKIP_ASM
+float cRiderCameraTarget::getRemainingAirTime() const
+{
+    return Rider->getAirPredictor()->getAirTimeLeft();
+}
+#endif
+
+INCLUDE_ASM("camera/camera", getApexTime__C18cRiderCameraTarget);
+#ifdef SKIP_ASM
+float cRiderCameraTarget::getApexTime() const
+{
+    cAirPredictor* predictor = Rider->getAirPredictor();
+    return predictor->ApexTime - predictor->CurAirTime;
+}
+#endif
+
+INCLUDE_ASM("camera/camera", getApexPos__C18cRiderCameraTarget);
+#ifdef SKIP_ASM
+const t4Vector& cRiderCameraTarget::getApexPos() const
+{
+    return Rider->getAirPredictor()->ApexPos;
+}
+#endif
+
+INCLUDE_ASM("camera/camera", getHalfPipeNormal__C18cRiderCameraTarget);
+#ifdef SKIP_ASM
+const t4Vector& cRiderCameraTarget::getHalfPipeNormal() const
+{
+    return Rider->HalfPipeNormal;
+}
+#endif
+
+INCLUDE_ASM("camera/camera", getBoostWarp__C18cRiderCameraTarget);
+#ifdef SKIP_ASM
+float cRiderCameraTarget::getBoostWarp() const
+{
+    return Rider->BoostWarp;
+}
+#endif
+
+INCLUDE_ASM("camera/camera", getCrouch__C18cRiderCameraTarget);
+#ifdef SKIP_ASM
+float cRiderCameraTarget::getCrouch() const
+{
+    return Rider->Crouch.Value;
+}
+#endif
+
+INCLUDE_ASM("camera/camera", isAirPredictorDone__C18cRiderCameraTarget);
+#ifdef SKIP_ASM
+bool cRiderCameraTarget::isAirPredictorDone() const
+{
+    return Rider->getAirPredictor()->isSimDone();
+}
+#endif
+
+INCLUDE_ASM("camera/camera", getSurfaceType__C18cRiderCameraTarget);
+#ifdef SKIP_ASM
+eSurfaceType cRiderCameraTarget::getSurfaceType() const
+{
+    return Rider->SurfaceType;
+}
+#endif
+
+INCLUDE_ASM("camera/camera", getVerticalJump__C18cRiderCameraTarget);
+#ifdef SKIP_ASM
+float cRiderCameraTarget::getVerticalJump() const
+{
+    return Rider->getVerticalJump();
+}
+#endif
+
+INCLUDE_ASM("camera/camera", didPop__C18cRiderCameraTarget);
+#ifdef SKIP_ASM
+bool cRiderCameraTarget::didPop() const
+{
+    return Rider->didPop();
+}
+#endif
+
+INCLUDE_ASM("camera/camera", getLandingAngle__C18cRiderCameraTarget);
+#ifdef SKIP_ASM
+// 98.6%: the square root lands in another register (docs/problematic_functions.md).
+float cRiderCameraTarget::getLandingAngle() const
+{
+    cAirPredictor* predictor = Rider->getAirPredictor();
+    t4Vector normal = predictor->getLandNormal();
+    t4Vector velocity = predictor->getLandVelocity();
+    bool valid = false;
+    if (normal * normal > 0.0f && velocity * velocity > 0.0f) {
+        valid = true;
+    }
+    if (valid) {
+        t4Vector dir = velocity * -1.0f;
+        float dirSq = dir * dir;
+        float normalSq = normal * normal;
+        float length = EA::Math::fSqrt(normalSq * dirSq);
+        if (length < 0.001f) {
+            return 0.0f;
+        }
+        float sine = (normal * dir) / length;
+        if (-1.0f <= sine) {
+            sine = sine <? 1.0f;
+        } else {
+            sine = -1.0f;
+        }
+        return EA::Math::kPi / 2.0f - EA::Math::fASin(sine);
+    }
+    return 0.0f;
+}
+#endif
+
+INCLUDE_ASM("camera/camera", isRidingFlexRail__C18cRiderCameraTarget);
+#ifdef SKIP_ASM
+bool cRiderCameraTarget::isRidingFlexRail() const
+{
+    return Rider->isRidingFlexRail();
+}
+#endif
+
+INCLUDE_ASM("camera/camera", getLandingNormal__C18cRiderCameraTarget);
+#ifdef SKIP_ASM
+const t4Vector& cRiderCameraTarget::getLandingNormal() const
+{
+    return Rider->getAirPredictor()->getLandNormal();
+}
+#endif
+
+INCLUDE_ASM("camera/camera", getLandingVelocity__C18cRiderCameraTarget);
+#ifdef SKIP_ASM
+const t4Vector& cRiderCameraTarget::getLandingVelocity() const
+{
+    return Rider->getAirPredictor()->getLandVelocity();
+}
+#endif
+
 INCLUDE_RODATA("camera/camera", D_0045B748);
 
 INCLUDE_RODATA("camera/camera", D_0045B760);
@@ -560,7 +796,7 @@ INCLUDE_RODATA("camera/camera", D_0045B778);
 
 INCLUDE_RODATA("camera/camera", D_0045B790);
 
-INCLUDE_RODATA("camera/camera", D_0045B7A8);
+INCLUDE_RODATA("camera/camera", _vt$18cRiderCameraTarget);
 
 INCLUDE_RODATA("camera/camera", _vt$7cCamera);
 

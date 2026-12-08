@@ -22,6 +22,8 @@ public:
     cBEAggressionInterface() : cBEInterface(kNoInit) {}
     virtual void submit();
     virtual void discard();
+    void writeToReplayFrame(cReplayFramePtr* frame); // PSP name
+    void readFromReplayFrame(cReplayFramePtr* frame); // PSP name
     static cBEAggressionInterface* getThis();
     int getAggression(int attacker, int victim);
     int getState(int attacker, int victim); // unnamed (see docs/unnamed_symbols.md)

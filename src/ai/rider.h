@@ -512,8 +512,8 @@ public:
     int getViewIndex() const { return ViewIndex; }
     void cancelRiderTransitions();
     t4Vector getUp() const { return Transform.getZAxis(); }
-    t4Vector getSide() const;
-    t4Vector getRotation() const;
+    t4Vector getSide() const { return Transform.getXAxis(); }
+    t4Vector getRotation() const { return Orientation.Q; }
     cRiderHandler* getRiderHandler() { return RiderHandler; }
     cAirPredictor* getAirPredictor() { return AirPredictor; } // PSP name
     t4Vector getFront() const { return Transform.getYAxis(); }
