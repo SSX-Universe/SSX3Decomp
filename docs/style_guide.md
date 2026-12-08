@@ -119,6 +119,10 @@ real names around it:
   `descriptive` to its comment (`getUserName__7cSSXApp = 0x...; // type:func descriptive`). The progress
   graphic shows these names in blue and original names (PSP, July 17, EA sources) in green. Names containing
   `Unknown` count as created without the tag. When a real name replaces a descriptive one, drop the tag.
+  A rough check on 2026-12-08 also tagged every game-code name that none of the local sources confirm (PSP DWARF
+  members and map, the four prototype builds' strings, the NASCAR, GoldenEye, MOH, FIFA and Burnout 3 symbol
+  lists, overrides of a base class's virtual). Library units (EA and Sony libraries, the GCC runtime) were left
+  out. So the tag also means "check this name if a new source turns up"; drop it once one confirms the name.
 - Data members whose purpose is still unknown keep the offset name (`Unknown94`) as above.
 - Record unnamed functions and globals in [unnamed_symbols.md](unnamed_symbols.md).
 
