@@ -1,5 +1,6 @@
 #ifndef UI_UISCREEN_H
 #define UI_UISCREEN_H
+#pragma interface
 
 #include <string.h>
 #include "common.h"

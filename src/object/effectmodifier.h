@@ -16,8 +16,8 @@ public:
     cEffectLink() {}
     virtual ~cEffectLink() { unlink(); }
     virtual int getType();
-    virtual void fadeEffect();
-    virtual void writeToReplayFrame(cBxReplayFrame* data);
+    virtual void fadeEffect() {}
+    virtual void writeToReplayFrame(cBxReplayFrame* data) {}
     cEffectLink* getNext() const { return Next; }
     void clear()
     {
@@ -38,13 +38,14 @@ public:
     cEffectModifier(tInstanceRecord* instance);
     cEffectModifier(cBxReplayFrame* data);
     ~cEffectModifier();
-    int getType();
-    virtual void update();
-    virtual void render();
-    virtual void signal(int signal, float value);
+    int getType() { return 1; }
+    virtual void update() {}
+    virtual void render() {}
+    virtual void signal(int signal, float value) {}
     virtual void writeToReplayFrame(cBxReplayFrame* data);
 
     static int EffectCount;
+    static int getEffectCount() { return EffectCount; }  // descriptive name
 
     /* 0xC */ tInstanceRecord* Instance;
 };
@@ -58,7 +59,7 @@ public:
     cParticleModifier(tParticleData* data, tInstanceRecord* instance);
     cParticleModifier(cBxReplayFrame* data);
     ~cParticleModifier();
-    int getType();
+    int getType() { return 1; }
     void update();
     void render();
     void writeToReplayFrame(cBxReplayFrame* data);
@@ -88,7 +89,7 @@ public:
     cDynamicParticleModifier(tParticleData* data, tInstanceRecord* instance, int mesh, const t4Vector& offset);
     cDynamicParticleModifier(cBxReplayFrame* data);
     ~cDynamicParticleModifier();
-    int getType();
+    int getType() { return 2; }
     void fadeEffect();
     void update();
     void render();
@@ -96,6 +97,7 @@ public:
     void updatePosition();
 
     static int DynamicParticleCount;
+    static int getDynamicParticleCount() { return DynamicParticleCount; }  // descriptive name
 
     /* 0x060 */ cDynamicEmitter Emitter;
     /* 0x260 */ tParticleData* ParticleData;
@@ -149,7 +151,7 @@ public:
     cHaloModifier(const tAddHaloData& data, tInstanceRecord* instance);
     cHaloModifier(cBxReplayFrame* data);
     ~cHaloModifier();
-    virtual int getType();
+    virtual int getType() { return 3; }
     virtual void update();
     virtual void render();
     virtual void writeToReplayFrame(cBxReplayFrame* data);

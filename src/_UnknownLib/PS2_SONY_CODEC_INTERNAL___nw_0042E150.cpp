@@ -12,6 +12,6 @@ INCLUDE_ASM("_UnknownLib/PS2_SONY_CODEC_INTERNAL___nw_0042E150", __nw__23PS2_SON
 // Allocates through the movie library's memory hooks.
 void* PS2_SONY_CODEC_INTERNAL::operator new(unsigned int size, const char* name, int align, int offset, int flags)
 {
-    return D_00509430.Alloc(name, size, align, offset, flags);
+    return RCMP::rcmp_sys.Alloc(name, size, align, offset, flags);
 }
 #endif

@@ -1,5 +1,6 @@
 #ifndef SOUND_SSXAUDIO_H
 #define SOUND_SSXAUDIO_H
+#pragma interface
 
 #include "common.h"
 #include "snd.h" // SNDUSERDATACBINFO
@@ -269,8 +270,13 @@ public:
     void func_002A4550(); // clears the speech state at 0x5740-0x5788; see docs/unnamed_symbols.md
     void PauseSFX();
     void SetBigChallengeStarting(); // PSP name
-    void SetRailSurface(int surface); // PSP name
-    bool GetArcadeSFX(); // PSP name
+    void SetRailSurface(int surface) { Unknown598C = surface; } // PSP name
+    bool GetArcadeSFX() { return mArcadeSFX; } // PSP name
+    // Descriptive names (the PSP has only the setters).
+    int GetAudioMode() { return mAudioMode; }
+    bool GetUseDJSpeech() { return mUseDJSpeech; }
+    int GetPreset() { return mPreset; }
+    eUpdateState GetAudioUpdateState() { return mUpdateState; }
     void LandedMonsterCombo(class cRider* rider); // PSP name (same call in the PSP's cRiderMetrix::earnName)
     void func_002A3DE0(class cRider* rider, int unknown); // see docs/unnamed_symbols.md
     void func_002A3CE8(class cRider* rider, int unknown); // plays checkpoint speech; see docs/unnamed_symbols.md

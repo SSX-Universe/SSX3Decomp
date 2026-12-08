@@ -101,7 +101,7 @@ INCLUDE_ASM("_Unknown/cPS2GraphicsMan_395288", func_00395470);
 
 INCLUDE_ASM("_Unknown/cPS2GraphicsMan_395288", func_00395498);
 
-INCLUDE_ASM("_Unknown/cPS2GraphicsMan_395288", func_003954D0);
+INCLUDE_ASM("_Unknown/cPS2GraphicsMan_395288", SetIrradiance__15cPS2GraphicsManRC11cIrradiancei);
 
 INCLUDE_ASM("_Unknown/cPS2GraphicsMan_395288", GetIrradiance__15cPS2GraphicsMan);
 #ifdef SKIP_ASM

@@ -7,6 +7,7 @@
 #include "common.h"
 #include "bx/bxstring.h"
 #include "vector.h"
+#include <string.h>
 
 // Debug menu system (the in-game developer menus).
 // Layouts and names come from the SSX On Tour (PSP) debug info and were checked against the
@@ -101,7 +102,7 @@ public:
     virtual void render(const tRect& rect);
     virtual void gainFocus(tMIGainFocus from);
     virtual void loseFocus();
-    virtual void zeroValue();
+    virtual void zeroValue() {}
 
     tRect textPreRender(const char* caption, const char* value, const char* widest);
     void textRender(const tRect& rect, const char* caption, const char* value, const char* widest);
@@ -141,6 +142,8 @@ public:
     int canHaveFocus();
     tRect preRender();
     void render(const tRect& rect);
+    void setCaption(const char* caption) { Caption = caption; }  // PSP name
+    void setStateText(const char* state) { State = state; }  // descriptive name
 
     /* 0x14 */ const char* Caption;
     /* 0x18 */ const char* State;
@@ -164,6 +167,9 @@ public:
     tMIR input();
     tRect preRender();
     void render(const tRect& rect);
+    // Descriptive names (no PSP or prototype names); setEnum and setCaption follow cEnumMenuItem's PSP names.
+    void setSubMenu(cMenu* sub) { Sub = sub; }
+    cMenu* getSubMenu() { return Sub; }
 
     /* 0x14 */ const char* Caption;
     /* 0x18 */ cMenu* Sub;
@@ -176,6 +182,7 @@ public:
     tMIR input();
     tRect preRender();
     void render(const tRect& rect);
+    void setCaption(const char* caption) { Caption = caption; }  // descriptive name
 
     /* 0x14 */ const char* Caption;
 };
@@ -231,6 +238,7 @@ public:
     int canHaveFocus();
     tRect preRender();
     void render(const tRect& rect);
+    void setCaption(const char* caption) { Caption = caption; }  // descriptive name
 
     /* 0x14 */ tARGB* Color;
     /* 0x18 */ const char* Caption;
@@ -245,6 +253,7 @@ public:
     int canHaveFocus();
     tRect preRender();
     void render(const tRect& rect);
+    void setCaption(const char* caption) { Caption = caption; }  // descriptive name
 
     /* 0x14 */ t3Vector* Vector;
     /* 0x18 */ const char* Caption;
@@ -278,6 +287,9 @@ public:
     tMIR input();
     tRect preRender();
     void render(const tRect& rect);
+    // Descriptive names (no PSP or prototype names); setEnum and setCaption follow cEnumMenuItem's PSP names.
+    void setChar(char* value) { Value = value; }
+    void setCaption(const char* caption) { Caption = caption; }
 
     /* 0x14 */ const char* Caption;
     /* 0x18 */ char* Value;
@@ -299,6 +311,9 @@ public:
     tMIR input();
     tRect preRender();
     void render(const tRect& rect);
+    // Descriptive names (no PSP or prototype names); setEnum and setCaption follow cEnumMenuItem's PSP names.
+    void setInt(int* value) { Value = value; }
+    void setCaption(const char* caption) { Caption = caption; }
 
     /* 0x14 */ const char* Caption;
     /* 0x18 */ int* Value;
@@ -316,11 +331,15 @@ public:
     cFloatMenuItem(int id, float* value, float min, float max, const char* caption);
     float getValue() { return ValueScale * *Value + ValueOffset; }
     void setValue(float value) { *Value = value; }
-    void setValueScale(float scale, float offset);
+    void setValueScale(float scale, float offset) { ValueScale = scale; ValueOffset = offset; }
     void zeroValue();
     tMIR input();
     tRect preRender();
     void render(const tRect& rect);
+    // Descriptive names (no PSP or prototype names); setEnum and setCaption follow cEnumMenuItem's PSP names.
+    void setFloat(float* value) { Value = value; }
+    void setMinMax(float min, float max) { Min = min; Max = max; }
+    void setCaption(const char* caption) { Caption = caption; }
 
     /* 0x14 */ const char* Caption;
     /* 0x18 */ float* Value;
@@ -339,6 +358,10 @@ public:
     tMIR input();
     tRect preRender();
     void render(const tRect& rect);
+    // Descriptive names (no PSP or prototype names); setEnum and setCaption follow cEnumMenuItem's PSP names.
+    void setAngle(float* value) { Value = value; }
+    void setMinMax(float min, float max) { Min = min; Max = max; }
+    void setCaption(const char* caption) { Caption = caption; }
 
     /* 0x14 */ const char* Caption;
     /* 0x18 */ float* Value;
@@ -355,8 +378,8 @@ public:
     tMIR input();
     tRect preRender();
     void render(const tRect& rect);
-    const char* gettext();
-    void settext(const char* text);
+    const char* gettext() { return Text; }  // descriptive name
+    void settext(const char* text) { Text[0] = 0; strncat(Text, text, sizeof(Text) - 1); }
 
     /* 0x14 */ const char* Caption;
     /* 0x18 */ char Text[16];
@@ -373,6 +396,9 @@ public:
     tMIR input();
     tRect preRender();
     void render(const tRect& rect);
+    // Descriptive names (no PSP or prototype names); setEnum and setCaption follow cEnumMenuItem's PSP names.
+    void setBool(bool* flag) { Flag = flag; }
+    void setCaption(const char* caption) { Caption = caption; }
 
     /* 0x14 */ const char* Caption;
     /* 0x18 */ const char* OnText;
@@ -392,11 +418,14 @@ public:
     cEnumMenuItem();
     cEnumMenuItem(int id);
     cEnumMenuItem(int id, int* value, const char* caption, int numTags, const tCFMEnumTag* tags);
-    void setEnumTags(int numTags, const tCFMEnumTag* tags);
+    void setEnumTags(int numTags, const tCFMEnumTag* tags) { NumTags = numTags; Tags = tags; }
     void setEnumTagsNullTerm(const tCFMEnumTag* tags);
     tMIR input();
     tRect preRender();
     void render(const tRect& rect);
+    void setEnum(int* value) { Enum = value; }  // PSP name
+    void setCaption(const char* caption) { Caption = caption; }  // PSP name
+    const char* getCaption() { return Caption; }  // descriptive name
 
     /* 0x14 */ const char* Caption;
     /* 0x18 */ int NumTags;
@@ -427,7 +456,7 @@ public:
     void remAllItems();
     void setFocus(int item);
     int getFocus();
-    cMenuItem* getItem(int index);
+    cMenuItem* getItem(int index) { return Items[index]; }
     cMenuItem* getFocusItem();
     void checkFocus();
     void renderUpArrow(const tRect& rect);

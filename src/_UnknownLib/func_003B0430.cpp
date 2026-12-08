@@ -1,0 +1,3 @@
+#include "common.h"
+
+INCLUDE_ASM("_UnknownLib/func_003B0430", __Q24RCMP7DECODERPCQ24RCMP11CODEC_IDATA);

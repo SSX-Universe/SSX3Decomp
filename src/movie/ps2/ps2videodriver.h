@@ -21,18 +21,18 @@ public:
                               eGMDrawLayer layer);
 
     // Inline (the July 17 prototype has them as .gnu.linkonce copies); ps2videodriver.cpp emits the copies.
-    void* operator new(unsigned int size) { return D_00509430.Alloc("", size, 0, 0, D_00509430.Unknown8); }
-    void* operator new[](unsigned int size) { return D_00509430.Alloc("", size, 0, 0, D_00509430.Unknown8); }
+    void* operator new(unsigned int size) { return RCMP::rcmp_sys.Alloc("", size, 0, 0, RCMP::rcmp_sys.Unknown8); }
+    void* operator new[](unsigned int size) { return RCMP::rcmp_sys.Alloc("", size, 0, 0, RCMP::rcmp_sys.Unknown8); }
     void* operator new(unsigned int size, const char* name, int align, int offset, int flags)
     {
-        return D_00509430.Alloc(name, size, align, offset, flags);
+        return RCMP::rcmp_sys.Alloc(name, size, align, offset, flags);
     }
     void* operator new[](unsigned int size, const char* name, int align, int offset, int flags)
     {
-        return D_00509430.Alloc(name, size, align, offset, flags);
+        return RCMP::rcmp_sys.Alloc(name, size, align, offset, flags);
     }
-    void operator delete(void* ptr) { D_00509430.Free(ptr); }
-    void operator delete[](void* ptr) { D_00509430.Free(ptr); }
+    void operator delete(void* ptr) { RCMP::rcmp_sys.Free(ptr); }
+    void operator delete[](void* ptr) { RCMP::rcmp_sys.Free(ptr); }
     void* operator new(unsigned int size, void* ptr) { return ptr; }
     void operator delete(void* ptr, void* place) {}
     void* operator new[](unsigned int size, void* ptr) { return ptr; }

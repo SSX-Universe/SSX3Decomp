@@ -69,7 +69,7 @@ struct CODEC_IDATA {
 
 // PSP DWARF names and layout (size 0x1C there; only the members up to m_codec are known).
 struct DECODER {
-    // Allocation through the movie library memory callbacks (D_00509430); out of line in the library.
+    // Allocation through the movie library memory callbacks (RCMP::rcmp_sys); out of line in the library.
     static void* operator new(unsigned int size);
     static void* operator new[](unsigned int size);
     static void* operator new(unsigned int size, const char* name, int align, int offset, int flags);
@@ -139,17 +139,21 @@ struct tRealMemFuncs {
     /* 0x8 */ int Unknown8; // set to 0x400
 };
 
-extern tRealMemFuncs D_00509430; // the movie player's memory callbacks (name unknown; size 0xC)
+// RCMP::rcmp_sys (NASCAR 2005 symbols): the library system object; its first 0xC bytes are the memory callbacks,
+// the vtable pointer is at 0xC (RCMP_SYSTEM::RCMP_SYSTEM). Declared with the callback type only.
+namespace RCMP {
+extern tRealMemFuncs rcmp_sys;
+}
 extern char D_004A2E98[];  // the empty allocation name (an array: movieplayer.cpp defines it)
 
 inline void RCMP::CODEC::operator delete(void* ptr)
 {
-    D_00509430.Free(ptr);
+    RCMP::rcmp_sys.Free(ptr);
 }
 
 inline void* RCMP::PspAvPlayer::operator new(unsigned int size)
 {
-    return D_00509430.Alloc(D_004A2E98, size, 0, 0, D_00509430.Unknown8);
+    return RCMP::rcmp_sys.Alloc(D_004A2E98, size, 0, 0, RCMP::rcmp_sys.Unknown8);
 }
 
 // Plays an FMV. Only the members used by decompiled code are declared.

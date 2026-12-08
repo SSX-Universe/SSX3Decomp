@@ -28,6 +28,15 @@ at all (that cost 52 matches once). So each run of copies gets a unit of its own
 starts. One header's copies can land at several places (one per source file that emitted them first), so the
 address keeps the units apart. The comment at the top of each file names the unit the copies follow in retail.
 
+## One unit per run (build time)
+
+Every unit costs a compiler start and an object, so keep the count down: **all copies from one header that sit
+next to each other in retail go in one unit**, not one file per function. If the run is broken only by unmatched
+or unnamed stubs, or by a function that is really an inline of the same header, fold those into the same unit too
+(an `INCLUDE_ASM` without C++ is fine there; make the inline-looking function inline in the header if no caller
+`jal`s it). Only start a new unit where a real source file's code, or another header's copies, interrupt the run.
+When you find a header's copies already split over several small units, merge them.
+
 ## Adding one
 
 1. Define the function inline in its class header, with the PS2 signature (const or not exactly as the mangled

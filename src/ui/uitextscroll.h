@@ -1,6 +1,7 @@
 #ifndef UI_UITEXTSCROLL_H
 #define UI_UITEXTSCROLL_H
 
+#pragma interface
 #include "common.h"
 #include "argb.h"
 #include "ui/uiscreen.h"
@@ -63,6 +64,20 @@ public:
     // PSP inlines.
     bool isChatWindowMode() const { return mAttrTextScroll.mMode; }
     bool hasShadow() const { return mAttrTextScroll.mShadow; }
+    void addToEnd(cListNode* node) { mList.addToEnd(node); } // PSP name
+    // Descriptive names (no PSP or prototype counterpart): the other inlines of this header.
+    cListNode* first() { return mList.first(); }
+    cListNode* last() { return mList.last(); }
+    cListNode* getByIndex(int index) { return mList.getByIndex(index); }
+    void addToFront(cListNode* node) { mList.addToFront(node); }
+    void setChatWindowMode() { mAttrTextScroll.mMode = 1; }
+    void setSelectedColour(const tARGB& colour) { mSelectedColour = colour; }
+    void setScrollBar(cUIScrollBar* scrollBar) { mpScrollBar = scrollBar; }
+    void setLinesOffset(unsigned short offset) { mLinesOffset = offset; }
+    unsigned short getLinesOffset() const { return mLinesOffset; }
+    unsigned short getLineSize() const { return mLineSize; }
+    void setSelectedIndex(unsigned short index) { mSelectedIndex = index; }
+    unsigned short getSelectedIndex() const { return mSelectedIndex; }
     virtual bool onInput(const cUIInput* input);
     virtual void render2D(float x, float y);
     // The class's own slots, in retail vtable order (0x494278).

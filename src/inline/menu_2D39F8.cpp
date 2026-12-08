@@ -1,0 +1,149 @@
+// Out-of-line copies of the inlines in menu.h (see docs/decomp_workflow.md, "Inline copies"). In retail they
+// follow _Unknown/func_002D39F0. All of them come from util/menu.h through #pragma implementation.
+#include "common.h"
+#ifdef SKIP_ASM
+#pragma implementation "menu.h"
+#endif
+#include "util/menu.h"
+
+INCLUDE_ASM("inline/menu_2D39F8", zeroValue__9cMenuItem);
+
+INCLUDE_ASM("inline/menu_2D39F8", func_002D3A00);
+
+INCLUDE_ASM("inline/menu_2D39F8", getID__9cMenuItem);
+
+INCLUDE_ASM("inline/menu_2D39F8", func_002D3A10);
+
+INCLUDE_ASM("inline/menu_2D39F8", func_002D3A18);
+
+INCLUDE_ASM("inline/menu_2D39F8", func_002D3A20);
+
+INCLUDE_ASM("inline/menu_2D39F8", getItem__5cMenui);
+
+INCLUDE_ASM("inline/menu_2D39F8", getMenu__9cMenuItem);
+
+INCLUDE_ASM("inline/menu_2D39F8", getMenuSys__5cMenu);
+
+INCLUDE_ASM("inline/menu_2D39F8", func_002D3A48);
+
+INCLUDE_ASM("inline/menu_2D39F8", getFont__9cMenuItem);
+
+INCLUDE_ASM("inline/menu_2D39F8", _$_13cBoolMenuItem);
+
+INCLUDE_ASM("inline/menu_2D39F8", setBool__13cBoolMenuItemPb);
+
+INCLUDE_ASM("inline/menu_2D39F8", setCaption__13cBoolMenuItemPCc);
+
+INCLUDE_ASM("inline/menu_2D39F8", _$_13cEnumMenuItem);
+
+INCLUDE_ASM("inline/menu_2D39F8", setEnumTags__13cEnumMenuItemiPC11tCFMEnumTag);
+
+INCLUDE_ASM("inline/menu_2D39F8", setEnum__13cEnumMenuItemPi);
+
+INCLUDE_ASM("inline/menu_2D39F8", setCaption__13cEnumMenuItemPCc);
+
+INCLUDE_ASM("inline/menu_2D39F8", getCaption__13cEnumMenuItem);
+
+INCLUDE_ASM("inline/menu_2D39F8", _$_12cSubMenuItem);
+
+INCLUDE_ASM("inline/menu_2D39F8", setSubMenu__12cSubMenuItemP5cMenu);
+
+INCLUDE_ASM("inline/menu_2D39F8", getSubMenu__12cSubMenuItem);
+
+INCLUDE_ASM("inline/menu_2D39F8", _$_12cPopMenuItem);
+
+INCLUDE_ASM("inline/menu_2D39F8", setCaption__12cPopMenuItemPCc);
+
+INCLUDE_ASM("inline/menu_2D39F8", _$_16cCommandMenuItem);
+
+INCLUDE_ASM("inline/menu_2D39F8", setStateText__16cCommandMenuItemPCc);
+
+INCLUDE_ASM("inline/menu_2D39F8", setCaption__16cCommandMenuItemPCc);
+
+INCLUDE_ASM("inline/menu_2D39F8", getCaption__16cCommandMenuItem);
+
+INCLUDE_ASM("inline/menu_2D39F8", setData__16cCommandMenuItemPv);
+
+INCLUDE_ASM("inline/menu_2D39F8", getData__16cCommandMenuItem);
+
+INCLUDE_ASM("inline/menu_2D39F8", _$_17cCallbackMenuItem);
+
+INCLUDE_ASM("inline/menu_2D39F8", setCaption__17cCallbackMenuItemPCc);
+
+INCLUDE_ASM("inline/menu_2D39F8", getCaption__17cCallbackMenuItem);
+
+INCLUDE_ASM("inline/menu_2D39F8", _$_13cNullMenuItem);
+
+INCLUDE_ASM("inline/menu_2D39F8", setCaption__13cNullMenuItemPCc);
+
+INCLUDE_ASM("inline/menu_2D39F8", setStateText__13cNullMenuItemPCc);
+
+INCLUDE_ASM("inline/menu_2D39F8", _$_14cSpaceMenuItem);
+
+INCLUDE_ASM("inline/menu_2D39F8", _$_13cCharMenuItem);
+
+INCLUDE_ASM("inline/menu_2D39F8", setChar__13cCharMenuItemPc);
+
+INCLUDE_ASM("inline/menu_2D39F8", setCaption__13cCharMenuItemPCc);
+
+INCLUDE_ASM("inline/menu_2D39F8", _$_12cIntMenuItem);
+
+INCLUDE_ASM("inline/menu_2D39F8", setInt__12cIntMenuItemPi);
+
+INCLUDE_ASM("inline/menu_2D39F8", setCaption__12cIntMenuItemPCc);
+
+INCLUDE_ASM("inline/menu_2D39F8", _$_14cFloatMenuItem);
+
+INCLUDE_ASM("inline/menu_2D39F8", setFloat__14cFloatMenuItemPf);
+
+INCLUDE_ASM("inline/menu_2D39F8", setMinMax__14cFloatMenuItemff);
+
+INCLUDE_ASM("inline/menu_2D39F8", setCaption__14cFloatMenuItemPCc);
+
+INCLUDE_ASM("inline/menu_2D39F8", setValueScale__14cFloatMenuItemff);
+
+INCLUDE_ASM("inline/menu_2D39F8", setValue__14cFloatMenuItemf);
+
+INCLUDE_ASM("inline/menu_2D39F8", getValue__14cFloatMenuItem);
+
+INCLUDE_ASM("inline/menu_2D39F8", _$_14cAngleMenuItem);
+
+INCLUDE_ASM("inline/menu_2D39F8", setAngle__14cAngleMenuItemPf);
+
+INCLUDE_ASM("inline/menu_2D39F8", setMinMax__14cAngleMenuItemff);
+
+INCLUDE_ASM("inline/menu_2D39F8", setCaption__14cAngleMenuItemPCc);
+
+INCLUDE_ASM("inline/menu_2D39F8", _$_13cTextMenuItem);
+
+INCLUDE_ASM("inline/menu_2D39F8", gettext__13cTextMenuItem);
+
+INCLUDE_ASM("inline/menu_2D39F8", settext__13cTextMenuItemPCc);
+
+INCLUDE_ASM("inline/menu_2D39F8", _$_14cColorMenuItem);
+
+INCLUDE_ASM("inline/menu_2D39F8", _$_19cExpandMenuItemMenu);
+
+INCLUDE_ASM("inline/menu_2D39F8", _$_15cExpandMenuItem);
+
+INCLUDE_ASM("inline/menu_2D39F8", _$_17cRGBTitleMenuItem);
+
+INCLUDE_ASM("inline/menu_2D39F8", setCaption__17cRGBTitleMenuItemPCc);
+
+INCLUDE_ASM("inline/menu_2D39F8", _$_13cARGBMenuItem);
+
+INCLUDE_ASM("inline/menu_2D39F8", func_002D3EA0);
+
+INCLUDE_ASM("inline/menu_2D39F8", _$_20cVectorTitleMenuItem);
+
+INCLUDE_ASM("inline/menu_2D39F8", setCaption__20cVectorTitleMenuItemPCc);
+
+INCLUDE_ASM("inline/menu_2D39F8", _$_15cVectorMenuItem);
+
+INCLUDE_ASM("inline/menu_2D39F8", func_002D3F48);
+
+INCLUDE_ASM("inline/menu_2D39F8", func_002D3F50);
+
+INCLUDE_ASM("inline/menu_2D39F8", func_002D3F70);
+
+INCLUDE_ASM("inline/menu_2D39F8", _$_10cErrorMenu);

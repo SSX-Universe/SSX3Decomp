@@ -10,3 +10,8 @@ INCLUDE_ASM("inline/uilistbox_3A65A0", __Q210cUIListBox12tAttrListBox);
 #ifdef SKIP_ASM
 // The out-of-line copy of the inline in ui/uilistbox.h (#pragma implementation).
 #endif
+
+INCLUDE_ASM("inline/uilistbox_3A65A0", __Q210cUIListBox13tListBoxEntry);
+#ifdef SKIP_ASM
+// The out-of-line copy of the inline in ui/uilistbox.h (#pragma implementation).
+#endif

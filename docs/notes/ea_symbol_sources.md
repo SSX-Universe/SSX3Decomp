@@ -235,3 +235,24 @@ The July 17 prototype's assert strings around `d:/ssx/code/source/online/lobbyma
   `getnumrooms()`, `idx`, `NewsChannel`, `kConfigNews`, `nNewsChannels`; BuddyMan's `state` (idle, connecting).
   No assert names a file between lobbyman.cpp and setupman.cpp, so BuddyMan and the connection managers are
   taken to be in lobbyman.cpp.
+
+## RCMP movie library (applied 2026-12-08)
+
+The RCMP asm segment (0x3ADDC0-0x3B11E8) was carved into 84 `_UnknownLib` units. Names applied from the NASCAR 2005
+symbol table, each checked against the PS2 body:
+
+- `RCMP::rcmp_sys` (was `D_00509430`): the library system object; memory callbacks at 0x0-0x8, vtable at 0xC.
+- `RCMP_SYSTEM::RCMP_SYSTEM()` 0x3B0410 (sets the RCMP_SYSTEM vtable at 0xC).
+- `DECODER::DECODER(const CODEC_IDATA*)` 0x3B0430 (default-constructs the CODEC_IDATA at 0x4, then copies the
+  argument into it) and `DECODER::~DECODER()` 0x3B04A0 (calls FreeChosenCodec, frees through rcmp_sys).
+- `DECODER::ChooseCodec(CODEC*, CHUNK*)` 0x3B04F8, `FreeChosenCodec()` 0x3B0538 (deleting-dtor call on the codec
+  at 0x14), `GetChunk()` 0x3B06B0 (returns the cached chunk at 0x0, or calls the CODEC_IDATA get-chunk callback),
+  `ReleaseChunk(CHUNK*)` 0x3B06F8 (calls the release callback).
+- `CODEC_IDATA::CODEC_IDATA()` 0x3B0738, `CODEC_IDATA(STREAMER*, get-chunk fn, release fn, unsigned)` 0x3B0758,
+  `CHUNK::CHUNK()` 0x3B0720.
+
+Still unnamed: 0x3B0580 and 0x3B05C0 forward to the chosen codec's virtuals at +0x20 (returns a pointer) and +0x28
+(returns a float); they are probably `GetFrame(unsigned)` and `GetCurrentFrameNumber()`, but NASCAR's order differs, so
+they wait for evidence. 0x3B0600 is a larger DECODER method that gets a chunk when no codec is chosen. July 17's
+linkonce names (`AV_MS_TIMER::Update`, `VIDEO_DRIVER::CompleteDraw`, the DECODER and PS2_SONY_CODEC_INTERNAL operator
+new/delete overloads) are the other source for this library.

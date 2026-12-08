@@ -73,17 +73,18 @@ class cBeing;
 // A boost pad. Size 0x50.
 class cBoostModifier : public cPhysicsModifier, public cBoostModifierState {
 public:
-    virtual ~cBoostModifier();
+    virtual ~cBoostModifier() {}
     cBoostModifier(const tAddBoostData& data, tInstanceRecord* instance);
     cBoostModifier(class cBxReplayFrame* frame);
     virtual void update();
     virtual void signal(int signal, float value);
     virtual void writeToReplayFrame(class cBxReplayFrame* frame);
+    int getType() const { return 1; }
     // Slots 7-10, in the PSP order.
     virtual void applyBoost(cBeing* being);
     virtual void applyDrag(cBeing* being);
-    virtual void boostStart();
-    virtual void boostEnd();
+    virtual void boostStart() {}
+    virtual void boostEnd() {}
 
     /* 0x40 */ tInstanceRecord* Instance;
 };

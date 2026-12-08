@@ -1,0 +1,3 @@
+#include "common.h"
+
+INCLUDE_ASM("_UnknownLib/func_003B04F8", ChooseCodec__Q24RCMP7DECODERPQ24RCMP5CODECPQ24RCMP5CHUNK);

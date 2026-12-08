@@ -1,5 +1,6 @@
 #ifndef SCRIPTER_SCRIPTENTITY_H
 #define SCRIPTER_SCRIPTENTITY_H
+#pragma interface
 
 #include "common.h"
 #include "inseq/scriptplayermain.h"
