@@ -100,3 +100,5 @@ int cParentModifier::getTransformType() const
     return 4;
 }
 #endif
+
+INCLUDE_ASM("inline/parentmodifier_3618C8", setParent__15cParentModifierP15tInstanceRecord);

@@ -84,6 +84,7 @@ public:
     unsigned int getSectionId() { return SectionId; }
     void setTrickDef(const tTrickNameDef* trickDef) { Manager->setTrickDef(trickDef); }
     bool isProcessEvent(int event) { return (unsigned int)event < 10; }
+    void clearState() { State = 0; } // July 17 .gnu.linkonce.t name
     luno::cLunoTable* getLocalTable() const { return Local; }
     unsigned int getProcessId() const { return ProcessId; }
 

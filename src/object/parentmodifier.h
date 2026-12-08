@@ -56,6 +56,7 @@ public:
     void updateRootTransform();
     virtual void updateIntersectInfo(tIntersectInfo& info);
     virtual void writeToReplayFrame(cBxReplayFrame* frame);
+    void setParent(tInstanceRecord* parent) { ParentInst = parent; } // July 17 .gnu.linkonce.t name
 
     /* 0xA0 */ tInstanceRecord* ParentInst; // PSP 0x94
     /* 0xA4 */ char UnknownA4[0xC];

@@ -11,12 +11,12 @@ Snapshot as of 2026-12-09.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 12,257 | 81.14% |
+| Matching | 12,259 | 81.15% |
 | Partial | 367 | 2.43% |
-| Not started | 2,482 | 16.43% |
+| Not started | 2,480 | 16.42% |
 | **Total** | **15,106** | |
 
-Code matched: 2,115,984 of 3,333,504 bytes (63.48%).
+Code matched: 2,116,000 of 3,333,504 bytes (63.48%).
 
 ## Per-file summary
 
@@ -252,6 +252,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/feasyncfile` | 14 | 0 | 0 | 14 |
 | `fe/felocale` | 14 | 0 | 0 | 14 |
 | `fe/ovstatenewrecord` | 13 | 1 | 2 | 16 |
+| `inline/parentmodifier_3618C8` | 14 | 0 | 0 | 14 |
 | `inline/uitextscroll_3A63E0` | 14 | 0 | 0 | 14 |
 | `object/animnode` | 14 | 0 | 0 | 14 |
 | `object/keyframeanim` | 12 | 2 | 0 | 14 |
@@ -267,7 +268,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/festatetitle` | 13 | 0 | 0 | 13 |
 | `fe/ovstateprofile` | 12 | 1 | 0 | 13 |
 | `inline/instancenode_360A28` | 13 | 0 | 0 | 13 |
-| `inline/parentmodifier_3618C8` | 13 | 0 | 0 | 13 |
 | `inline/ssxscriptengine_2847E8` | 13 | 0 | 0 | 13 |
 | `luno/lunotable` | 12 | 1 | 0 | 13 |
 | `object/fencenode` | 12 | 1 | 0 | 13 |
@@ -351,6 +351,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `inline/gamestate_243C80` | 9 | 0 | 0 | 9 |
 | `inline/magnetmodifier_3619E0` | 9 | 0 | 0 | 9 |
 | `inline/tube_396838` | 9 | 0 | 0 | 9 |
+| `inline/wscriptprocess_30D390` | 9 | 0 | 0 | 9 |
 | `input/inputmap` | 9 | 0 | 0 | 9 |
 | `intersect/overlaplist` | 5 | 4 | 0 | 9 |
 | `intersect/riderspheretree` | 9 | 0 | 0 | 9 |
@@ -372,7 +373,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/festateriderbio` | 8 | 0 | 0 | 8 |
 | `inline/fepopupmultiplayermode_1E02D0` | 8 | 0 | 0 | 8 |
 | `inline/uitextscroll_3A62A0` | 8 | 0 | 0 | 8 |
-| `inline/wscriptprocess_30D390` | 8 | 0 | 1 | 9 |
 | `input/padcache` | 8 | 0 | 0 | 8 |
 | `input/ps2pad` | 8 | 0 | 0 | 8 |
 | `intersect/aifwddiff` | 7 | 1 | 1 | 9 |
@@ -19478,7 +19478,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `inline/parentmodifier_3618C8`
 
-13 matching, 0 partial, 0 not started (13 total)
+14 matching, 0 partial, 0 not started (14 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -19495,10 +19495,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cParentModifier::update` | Matching | 75.00% | 16 |
 | `cPositionModifier::~cPositionModifier(void)` | Matching | 0.00% | 48 |
 | `cParentModifier::~cParentModifier(void)` | Matching | 0.00% | 48 |
-
-### `inline/parentmodifier_3619D8`
-
-0 matching, 0 partial, 1 not started (1 total)
+| `cParentModifier::setParent(tInstanceRecord *)` | Matching | 0.00% | 8 |
 
 ### `inline/particle_3965E8`
 
@@ -20641,11 +20638,12 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `inline/wscriptprocess_30D390`
 
-8 matching, 0 partial, 1 not started (9 total)
+9 matching, 0 partial, 0 not started (9 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cWScriptProcess::isProcessEvent(int)` | Matching | 0.00% | 8 |
+| `cWScriptProcess::clearState` | Matching | 0.00% | 8 |
 | `cWScriptProcess::getNext(void) const` | Matching | 0.00% | 8 |
 | `cWScriptProcess::setNext(cWScriptProcess *)` | Matching | 0.00% | 8 |
 | `cWScriptProcess::getSectionId` | Matching | 0.00% | 8 |

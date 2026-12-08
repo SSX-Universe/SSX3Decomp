@@ -1523,7 +1523,6 @@ segments:
       - [0x262760, cpp, inline/flagnode_361760]  # needs to be sorted
       - [0x262768, cpp, inline/floatingnode_361768]
       - [0x2628c8, cpp, inline/parentmodifier_3618C8]
-      - [0x2629d8, cpp, inline/parentmodifier_3619D8]  # needs to be sorted
       - [0x2629e0, cpp, inline/magnetmodifier_3619E0]
       - [0x262aa8, cpp, inline/avasplinemodifier_361AA8]
       - [0x262b18, cpp, inline/splinemodifier_361B18]
