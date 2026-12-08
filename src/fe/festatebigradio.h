@@ -18,6 +18,7 @@ class cTextureElement;
 // The audio options screen. Only what decompiled code uses is declared.
 class cFEStateAudioOptions : public cFEState {
 public:
+    cFEStateAudioOptions() {} // never called; only #pragma implementation emits it
     cFEStateAudioOptions(cUIEngine* engine, char userNum, bool inStore);
     virtual ~cFEStateAudioOptions();
     virtual void onCreateScreen();

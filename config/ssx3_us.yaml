@@ -367,25 +367,8 @@ segments:
       - [0xdee78, cpp, _Unknown/func_001DDE78]  # needs to be sorted
       - [0xdeeb8, cpp, inline/fepopup_1DDEB8]  # needs to be sorted
       - [0xdeee0, cpp, inline/fepopup_1DDEE0]
-      - [0xdeee8, cpp, _Unknown/func_001DDEE8]  # needs to be sorted
-      - [0xdef20, cpp, inline/festateoptions_1DDF20]  # needs to be sorted
-      - [0xdef48, cpp, _Unknown/func_001DDF48]  # needs to be sorted
-      - [0xdef80, cpp, inline/festateoptions_1DDF80]  # needs to be sorted
-      - [0xdefa8, cpp, _Unknown/func_001DDFA8]  # needs to be sorted
-      - [0xdefb0, cpp, _Unknown/func_001DDFB0]  # needs to be sorted
-      - [0xdefe8, cpp, inline/festateoptions_1DDFE8]  # needs to be sorted
-      - [0xdf010, cpp, _Unknown/func_001DE010]  # needs to be sorted
-      - [0xdf018, cpp, _Unknown/func_001DE018]  # needs to be sorted
-      - [0xdf050, cpp, inline/festateoptions_1DE050]  # needs to be sorted
-      - [0xdf078, cpp, _Unknown/func_001DE078]  # needs to be sorted
-      - [0xdf080, cpp, _Unknown/func_001DE080]  # needs to be sorted
-      - [0xdf0c0, cpp, inline/festateoptions_1DE0C0]  # needs to be sorted
-      - [0xdf0e8, cpp, _Unknown/func_001DE0E8]  # needs to be sorted
-      - [0xdf0f0, cpp, _Unknown/func_001DE0F0]  # needs to be sorted
-      - [0xdf128, cpp, inline/festateoptions_1DE128]  # needs to be sorted
-      - [0xdf178, cpp, _Unknown/func_001DE178]  # needs to be sorted
-      - [0xdf1b8, cpp, _Unknown/func_001DE1B8]  # needs to be sorted
-      - [0xdf1f0, cpp, inline/festateprofileselect_1DE1F0]  # needs to be sorted
+      - [0xdeee8, cpp, inline/festateoptions_1DDEE8]  # needs to be sorted
+      - [0xdf1b8, cpp, inline/festateprofileselect_1DE1B8]  # needs to be sorted
       - [0xdf218, cpp, inline/festateprofile_1DE218]  # needs to be sorted
       - [0xdf240, cpp, _Unknown/func_001DE240]  # needs to be sorted
       - [0xdf280, cpp, _Unknown/func_001DE280]  # needs to be sorted
@@ -400,12 +383,9 @@ segments:
       - [0xdf5f0, cpp, _Unknown/func_001DE5F0]  # needs to be sorted
       - [0xdf628, cpp, _Unknown/func_001DE628]  # needs to be sorted
       - [0xdf668, cpp, _Unknown/func_001DE668]  # needs to be sorted
-      - [0xdf690, cpp, _Unknown/func_001DE690]  # needs to be sorted
-      - [0xdf6c8, cpp, inline/festatetitle_1DE6C8]  # needs to be sorted
-      - [0xdf6f0, cpp, _Unknown/func_001DE6F0]  # needs to be sorted
-      - [0xdf728, cpp, inline/festatemainmenu_1DE728]  # needs to be sorted
-      - [0xdf750, cpp, _Unknown/func_001DE750]  # needs to be sorted
-      - [0xdf788, cpp, inline/festatebonusmaterial_1DE788]  # needs to be sorted
+      - [0xdf690, cpp, inline/festatetitle_1DE690]  # needs to be sorted
+      - [0xdf6f0, cpp, inline/festatemainmenu_1DE6F0]  # needs to be sorted
+      - [0xdf750, cpp, inline/festatebonusmaterial_1DE750]  # needs to be sorted
       - [0xdf7b0, cpp, _Unknown/func_001DE7B0]  # needs to be sorted
       - [0xdf860, cpp, _Unknown/cFEStateNet]
       - [0xdf8c8, cpp, _Unknown/func_001DE8C8]  # needs to be sorted
@@ -413,15 +393,12 @@ segments:
       - [0xdf940, cpp, inline/festatememcard_1DE940]  # needs to be sorted
       - [0xdf948, cpp, _Unknown/func_001DE948]  # needs to be sorted
       - [0xdf950, cpp, _Unknown/func_001DE950]  # needs to be sorted
-      - [0xdf990, cpp, _Unknown/func_001DE990]  # needs to be sorted
-      - [0xdf9c8, cpp, inline/festatelegal_1DE9C8]  # needs to be sorted
+      - [0xdf990, cpp, inline/festatelegal_1DE990]  # needs to be sorted
       - [0xdf9f8, cpp, _Unknown/cFEPopupOptionReset]
       - [0xdfb58, cpp, _Unknown/cFEPopupVideoCalibration]
       - [0xdfde8, cpp, inline/fepopupscreenpos_1DEDE8]
-      - [0xe0380, cpp, _Unknown/func_001DF380]  # needs to be sorted
-      - [0xe03b8, cpp, inline/festateriderbio_1DF3B8]  # needs to be sorted
-      - [0xe03e0, cpp, _Unknown/func_001DF3E0]  # needs to be sorted
-      - [0xe0418, cpp, inline/festateruleselect_1DF418]  # needs to be sorted
+      - [0xe0380, cpp, inline/festateriderbio_1DF380]  # needs to be sorted
+      - [0xe03e0, cpp, inline/festateruleselect_1DF3E0]  # needs to be sorted
       - [0xe0470, cpp, _Unknown/func_001DF470]  # needs to be sorted
       - [0xe04e8, cpp, inline/festateruleselect_1DF4E8]  # needs to be sorted
       - [0xe0580, cpp, _Unknown/func_001DF580]  # needs to be sorted
@@ -440,8 +417,7 @@ segments:
       - [0xe0828, cpp, inline/festatenetcreate_1DF828]  # needs to be sorted
       - [0xe0900, cpp, _Unknown/cFEStateNetHelpPopup]  # needs to be sorted
       - [0xe09b0, cpp, _Unknown/cFEStateCharEquip_1DF9B0]  # needs to be sorted
-      - [0xe09d8, cpp, _Unknown/func_001DF9D8]  # needs to be sorted
-      - [0xe0a10, cpp, inline/festaterewards_1DFA10]  # needs to be sorted
+      - [0xe09d8, cpp, inline/festaterewards_1DF9D8]  # needs to be sorted
       - [0xe0a70, cpp, _Unknown/cFEStateRewardGallery]
       - [0xe0fd0, cpp, _Unknown/func_001DFFD0]  # needs to be sorted
       - [0xe1008, cpp, _Unknown/func_001E0008]  # needs to be sorted
@@ -457,25 +433,17 @@ segments:
       - [0xe10e0, cpp, _Unknown/func_001E00E0]  # needs to be sorted
       - [0xe1110, cpp, _Unknown/func_001E0110]  # needs to be sorted
       - [0xe1130, cpp, _Unknown/func_001E0130]  # needs to be sorted
-      - [0xe1178, cpp, _Unknown/func_001E0178]  # needs to be sorted
-      - [0xe11b0, cpp, inline/festaterewards_1E01B0]  # needs to be sorted
-      - [0xe11d8, cpp, _Unknown/func_001E01D8]  # needs to be sorted
-      - [0xe1210, cpp, inline/festaterewards_1E0210]  # needs to be sorted
-      - [0xe1268, cpp, _Unknown/func_001E0268]  # needs to be sorted
-      - [0xe12a0, cpp, inline/festaterewards_1E02A0]  # needs to be sorted
+      - [0xe1178, cpp, inline/festaterewards_1E0178]  # needs to be sorted
       - [0xe12c8, cpp, _Unknown/func_001E02C8]  # needs to be sorted
       - [0xe12d0, cpp, inline/fepopupmultiplayermode_1E02D0]
-      - [0xe1510, cpp, _Unknown/func_001E0510]  # needs to be sorted
-      - [0xe1548, cpp, inline/festatebigradio_1E0548]  # needs to be sorted
+      - [0xe1510, cpp, inline/festatebigradio_1E0510]  # needs to be sorted
       - [0xe1570, cpp, _Unknown/func_001E0570]  # needs to be sorted
       - [0xe1578, cpp, _Unknown/func_001E0578]  # needs to be sorted
       - [0xe15b0, cpp, _Unknown/cFEStateRequestLine]
       - [0xe1740, cpp, _Unknown/tUnknownFEUISound]  # needs to be sorted
       - [0xe1780, cpp, inline/fesound_1E0780]
-      - [0xe17c0, cpp, _Unknown/func_001E07C0]  # needs to be sorted
-      - [0xe17f8, cpp, inline/festateselectmultiplayermode_1E07F8]  # needs to be sorted
-      - [0xe1820, cpp, _Unknown/func_001E0820]  # needs to be sorted
-      - [0xe1858, cpp, inline/festatempcircuit_1E0858]  # needs to be sorted
+      - [0xe17c0, cpp, inline/festateselectmultiplayermode_1E07C0]  # needs to be sorted
+      - [0xe1820, cpp, inline/festatempcircuit_1E0820]  # needs to be sorted
       - [0xe1880, cpp, _Unknown/func_001E0880]  # needs to be sorted
       - [0xe18d0, cpp, _Unknown/func_001E08D0]  # needs to be sorted
       - [0xe18d8, cpp, _Unknown/func_001E08D8]  # needs to be sorted
@@ -580,14 +548,10 @@ segments:
       - [0x1210c0, cpp, _Unknown/func_002200C0]  # needs to be sorted
       - [0x1214a0, cpp, _Unknown/func_002204A0]  # needs to be sorted
       - [0x121ad0, cpp, _Unknown/func_00220AD0]  # needs to be sorted
-      - [0x121d38, cpp, _Unknown/func_00220D38]  # needs to be sorted
-      - [0x121d70, cpp, inline/festatelodge_220D70]  # needs to be sorted
-      - [0x121d98, cpp, _Unknown/func_00220D98]  # needs to be sorted
-      - [0x121dd0, cpp, _Unknown/func_00220DD0]  # needs to be sorted
-      - [0x121df8, cpp, _Unknown/func_00220DF8]  # needs to be sorted
-      - [0x121e30, cpp, inline/festatebuyattrib_220E30]  # needs to be sorted
-      - [0x121e58, cpp, _Unknown/func_00220E58]  # needs to be sorted
-      - [0x121e90, cpp, inline/festatecareerstats_220E90]  # needs to be sorted
+      - [0x121d38, cpp, inline/festatelodge_220D38]  # needs to be sorted
+      - [0x121d98, cpp, inline/festatelodgeriderdetail_220D98]  # needs to be sorted
+      - [0x121df8, cpp, inline/festatebuyattrib_220DF8]  # needs to be sorted
+      - [0x121e58, cpp, inline/festatecareerstats_220E58]  # needs to be sorted
       - [0x121eb8, cpp, inline/ovstatelodge_220EB8]  # needs to be sorted
       - [0x121f48, cpp, inline/ovstatemission_220F48]  # needs to be sorted
       - [0x122138, cpp, inline/ovstates_221138]  # needs to be sorted

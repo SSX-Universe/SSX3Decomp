@@ -1,5 +1,6 @@
 #ifndef FE_FESTATELODGE_H
 #define FE_FESTATELODGE_H
+#pragma interface
 
 #include "common.h"
 #include "fe/festate.h"
@@ -10,6 +11,7 @@ class cUIEngine;
 
 class cFEStateLodge : public cFEState {
 public:
+    cFEStateLodge() {} // never called; only #pragma implementation emits it
     cFEStateLodge(cUIEngine* engine);
     virtual ~cFEStateLodge();
     virtual void onCreateScreen();

@@ -1,5 +1,6 @@
 #ifndef FE_FESTATEOPTIONS_H
 #define FE_FESTATEOPTIONS_H
+#pragma interface
 
 #include "common.h"
 #include "ui/uistate.h"
@@ -10,6 +11,7 @@
 // is declared.
 class cFEStateOptionsSaveLoad : public cFEState {
 public:
+    cFEStateOptionsSaveLoad() {} // never called; only #pragma implementation emits it
     cFEStateOptionsSaveLoad(cUIEngine* engine);
     virtual ~cFEStateOptionsSaveLoad();
     virtual void onPreRender2D();
@@ -25,6 +27,7 @@ public:
 // The sound options screen (PSP class). Only what decompiled code uses is declared.
 class cFEStateOptionsSound : public cFEState {
 public:
+    cFEStateOptionsSound() {} // never called; only #pragma implementation emits it
     cFEStateOptionsSound(cUIEngine* engine);
     virtual ~cFEStateOptionsSound();
     virtual void onLoseFocus(cUIState* state);
@@ -64,6 +67,7 @@ public:
 // The game options screen (PSP class). Only what decompiled code uses is declared.
 class cFEStateOptionsGame : public cFEState {
 public:
+    cFEStateOptionsGame() {} // never called; only #pragma implementation emits it
     cFEStateOptionsGame(cUIEngine* engine);
     virtual ~cFEStateOptionsGame();
     virtual void onLoseFocus(cUIState* state);
@@ -84,6 +88,7 @@ public:
 // The heads-up display options screen (PSP class). Only what decompiled code uses is declared.
 class cFEStateOptionsHUD : public cFEState {
 public:
+    cFEStateOptionsHUD() {} // never called; only #pragma implementation emits it
     cFEStateOptionsHUD(cUIEngine* engine);
     virtual ~cFEStateOptionsHUD();
     virtual void onLoseFocus(cUIState* state);
@@ -162,6 +167,7 @@ public:
 // The options screen (retail vtable D_0046C7C0). Only the members used by decompiled code are declared.
 class cFEStateOptions : public cFEState {
 public:
+    cFEStateOptions() {} // never called; only #pragma implementation emits it
     cFEStateOptions(cUIEngine* engine, bool resetSelection);
     virtual ~cFEStateOptions();
     virtual bool onInputBegin(cUIInput* input);

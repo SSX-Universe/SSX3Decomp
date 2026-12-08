@@ -6,9 +6,8 @@
 #endif
 #include "_Unknown/cOVTemplate_PauseMenu.h"
 
-// Builds a cOVTemplate_PauseMenu with no engine and state 0, without clearing mpThread (unnamed; a constructor
-// with no arguments?).
-INCLUDE_ASM("inline/cOVTemplate_PauseMenu_2214F8", func_002214F8);
+// The default constructor (never called): cOVState with no engine and state 0, without clearing mpThread.
+INCLUDE_ASM("inline/cOVTemplate_PauseMenu_2214F8", __21cOVTemplate_PauseMenu);
 
 INCLUDE_ASM("inline/cOVTemplate_PauseMenu_2214F8", __21cOVTemplate_PauseMenuP9cUIEngine12tOVStateEnum);
 

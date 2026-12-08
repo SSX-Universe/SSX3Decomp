@@ -21,6 +21,7 @@ struct tShapeFile;
 // code uses is declared.
 class cFEStatePeakRoom : public cFEState {
 public:
+    cFEStatePeakRoom() {} // never called; only #pragma implementation emits it
     cFEStatePeakRoom(cUIEngine* engine, char userNum, int peakNum);
     virtual ~cFEStatePeakRoom();
     virtual void onCreateScreen();
@@ -91,6 +92,7 @@ public:
 // The rewards room screen (class name from the July 17 prototype's sections).
 class cFEStateRewardsRoom : public cFEState {
 public:
+    cFEStateRewardsRoom() {} // never called; only #pragma implementation emits it
     cFEStateRewardsRoom(cUIEngine* engine, char userNum, int arg);
     virtual ~cFEStateRewardsRoom();
     virtual void onCreateScreen();
@@ -107,6 +109,7 @@ public:
 // The trophy room screen of the rewards menus, derived from cFEState in the PSP build too.
 class cFEStateTrophyRoom : public cFEState {
 public:
+    cFEStateTrophyRoom() {} // never called; only #pragma implementation emits it
     cFEStateTrophyRoom(cUIEngine* engine, char userNum, int peakNum, int trophyType);
     virtual ~cFEStateTrophyRoom();
     virtual void onCreateScreen();
@@ -199,6 +202,7 @@ struct tIconInfo {
 class cFEStateRewardGalleryBase : public cFEState {
 public:
     cFEStateRewardGalleryBase(cUIEngine* engine, char userNum, bool inStore, int rewardType);
+    cFEStateRewardGalleryBase() {} // never called; only #pragma implementation emits it
     // PSP name. Inline: every gallery destructor has it inlined, with purgeRewards called directly.
     virtual ~cFEStateRewardGalleryBase()
     {
@@ -289,6 +293,7 @@ public:
 class cFEStateRewardGalleryPosters : public cFEStateRewardGalleryBase {
 public:
     cFEStateRewardGalleryPosters(cUIEngine* engine, char userNum, bool inStore);
+    cFEStateRewardGalleryPosters() {} // never called; only #pragma implementation emits it
     virtual ~cFEStateRewardGalleryPosters();
     // PSP names (overrides of the base's slots).
     virtual const void* getReward(int index);
@@ -308,6 +313,7 @@ public:
 class cFEStateRewardGalleryTradingCards : public cFEStateRewardGalleryBase {
 public:
     cFEStateRewardGalleryTradingCards(cUIEngine* engine, char userNum, bool inStore);
+    cFEStateRewardGalleryTradingCards() {} // never called; only #pragma implementation emits it
     virtual ~cFEStateRewardGalleryTradingCards();
     // PSP names (overrides of the base's slots).
     virtual const void* getReward(int index);
@@ -327,6 +333,7 @@ public:
 class cFEStateRewardGalleryConceptArts : public cFEStateRewardGalleryBase {
 public:
     cFEStateRewardGalleryConceptArts(cUIEngine* engine, char userNum, bool inStore);
+    cFEStateRewardGalleryConceptArts() {} // never called; only #pragma implementation emits it
     virtual ~cFEStateRewardGalleryConceptArts();
     // PSP names (overrides of the base's slots).
     virtual const void* getReward(int index);
@@ -347,6 +354,7 @@ public:
 class cFEStateRewardGalleryVideos : public cFEStateRewardGalleryBase {
 public:
     cFEStateRewardGalleryVideos(cUIEngine* engine, char userNum, bool inStore);
+    cFEStateRewardGalleryVideos() {} // never called; only #pragma implementation emits it
     virtual ~cFEStateRewardGalleryVideos();
     // PSP names (overrides of the base's slots).
     virtual const void* getReward(int index);
@@ -366,6 +374,7 @@ public:
 class cFEStateRewardGalleryToys : public cFEStateRewardGalleryBase {
 public:
     cFEStateRewardGalleryToys(cUIEngine* engine, char userNum, bool inStore);
+    cFEStateRewardGalleryToys() {} // never called; only #pragma implementation emits it
     virtual ~cFEStateRewardGalleryToys();
     // PSP names (overrides of the base's slots).
     virtual const void* getReward(int index);
@@ -385,6 +394,7 @@ public:
 class cFEStateRewardGalleryCheatChars : public cFEStateRewardGalleryBase {
 public:
     cFEStateRewardGalleryCheatChars(cUIEngine* engine, char userNum, bool inStore);
+    cFEStateRewardGalleryCheatChars() {} // never called; only #pragma implementation emits it
     virtual ~cFEStateRewardGalleryCheatChars();
     // PSP names (overrides of the base's slots).
     virtual const void* getReward(int index);

@@ -185,6 +185,7 @@ public:
 // 0xE4). Only what decompiled code uses is declared.
 class cUnknownOVState473248 : public cOVState {
 public:
+    cUnknownOVState473248() : cOVState(0, (tOVStateEnum)0) {} // never called; only #pragma implementation emits it
     cUnknownOVState473248(cUIEngine* engine, tOVStateEnum id) : cOVState(engine, id) {}
     virtual ~cUnknownOVState473248();
     void onCreateScreen();

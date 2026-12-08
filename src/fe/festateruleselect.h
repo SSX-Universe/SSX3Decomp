@@ -1,5 +1,6 @@
 #ifndef FE_FESTATERULESELECT_H
 #define FE_FESTATERULESELECT_H
+#pragma interface
 
 #include "common.h"
 #include "fe/festate.h"
@@ -84,6 +85,7 @@ struct tUnknownBraggingEvent {
 // The rule selection screen (PSP and July 17 class name). Only what decompiled code uses is declared.
 class cFEStateRuleSelect : public cFEState {
 public:
+    cFEStateRuleSelect() {} // never called; only #pragma implementation emits it
     cFEStateRuleSelect(cUIEngine* engine);
     virtual ~cFEStateRuleSelect();
     virtual void onCreateScreen();
