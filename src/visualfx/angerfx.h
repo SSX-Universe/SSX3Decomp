@@ -39,10 +39,11 @@ class cAngerFX : virtual public cRider {
 public:
     cAngerFX();
     ~cAngerFX();
-    // Unnamed: what cRiderHandler::resetRiderFX, updateRiderFX, renderRiderFX call (see docs/unnamed_symbols.md).
-    void func_002D4BE0(); // reset
-    void func_002D4C08(); // update
-    void func_002D5048(); // render
+    // Named like the other rider FX bases' reset, update and render (no PSP or July 17 name): what
+    // cRiderHandler::resetRiderFX, updateRiderFX and renderRiderFX call, in that order.
+    void reset();
+    void update();
+    void render();
     /* 0x04 */ tUnknownAngerStreamer* Unknown04;
     /* 0x08 */ char Unknown08[0x8];
 };

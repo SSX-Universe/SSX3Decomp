@@ -17,9 +17,9 @@ bool cFEStateAuthDNAS::onLoseTransition()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/cFEStateAuthDNAS", func_001E0C20__Fv);
+INCLUDE_ASM("_Unknown/cFEStateAuthDNAS", updateSkip__16cFEStateAuthDNAS);
 #ifdef SKIP_ASM
-void func_001E0C20() {}
+void cFEStateAuthDNAS::updateSkip() {}
 #endif
 
 INCLUDE_ASM("_Unknown/cFEStateAuthDNAS", func_001DE870__16cFEStateAuthDNAS);

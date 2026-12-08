@@ -157,6 +157,7 @@ public:
 // "cFEStateSelectPersona" (retail vtable 0x00468F50, constructor 0x001AD130), 0x6D8 bytes.
 class cFEStateSelectPersona : public cFEStateNet {
 public:
+    virtual void updateSkip(); // empty in retail
     virtual bool func_001DE870(); // false
     cFEStateSelectPersona(cUIEngine* engine);
     virtual ~cFEStateSelectPersona();

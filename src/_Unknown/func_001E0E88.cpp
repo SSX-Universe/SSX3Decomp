@@ -1,6 +1,9 @@
 #include "common.h"
+#include "fe/festatenetcreate.h"
 
-INCLUDE_ASM("_Unknown/func_001E0E88", func_001E0E88__Fv);
+INCLUDE_ASM("_Unknown/func_001E0E88", updateSkip__13cFEStateLogin);
 #ifdef SKIP_ASM
-void func_001E0E88() {}
+void cFEStateLogin::updateSkip()
+{
+}
 #endif

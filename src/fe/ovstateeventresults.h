@@ -35,6 +35,7 @@ public:
     virtual void onWidgetCreate(cUIThing* thing);
     virtual int onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int index);
     virtual void onWidgetEvent(cUIThing* thing, unsigned int event);
+    virtual void onLoseFocus(cUIState* next); // empty in retail
 
     /* 0x9C */ int Unknown9C; // 1 once the screen is up; onGainTransition clears it
 };

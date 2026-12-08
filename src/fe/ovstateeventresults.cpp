@@ -312,9 +312,9 @@ void cOVState_FINAL_STANDINGS::onGainFocus(cUIState* previous)
 }
 #endif
 
-INCLUDE_ASM("fe/ovstateeventresults", func_001E7920__Fv);
+INCLUDE_ASM("fe/ovstateeventresults", onLoseFocus__24cOVState_FINAL_STANDINGSP8cUIState);
 #ifdef SKIP_ASM
-void func_001E7920() {}
+void cOVState_FINAL_STANDINGS::onLoseFocus(cUIState*) {}
 #endif
 
 INCLUDE_ASM("fe/ovstateeventresults", onUpdate__24cOVState_FINAL_STANDINGS);

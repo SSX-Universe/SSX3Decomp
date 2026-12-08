@@ -9,6 +9,10 @@ class cLightInst;
 // The PS2 light manager (the PSP build's cPSPLightMan). Only the members used by decompiled code are declared.
 class cPS2LightMan : public cLightMan {
 public:
+    virtual void SetAmbient(const tARGB& colour); // empty in retail
+    virtual void LoadLight(int light, int channel); // empty in retail
+    virtual void SetChannel(int light, int channel); // empty in retail
+    virtual void ClearChannel(int channel); // empty in retail
     cPS2LightMan() {}
     virtual cLightInst** GetLightObj(int index);
     virtual void Purge();

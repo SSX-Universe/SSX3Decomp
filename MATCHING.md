@@ -11,12 +11,12 @@ Snapshot as of 2026-12-08.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 11,762 | 77.86% |
-| Partial | 366 | 2.42% |
-| Not started | 2,978 | 19.71% |
+| Matching | 11,770 | 77.92% |
+| Partial | 367 | 2.43% |
+| Not started | 2,969 | 19.65% |
 | **Total** | **15,106** | |
 
-Code matched: 2,101,176 of 3,333,344 bytes (63.04%).
+Code matched: 2,101,304 of 3,333,344 bytes (63.04%).
 
 ## Per-file summary
 
@@ -33,6 +33,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `main/memcard` | 117 | 3 | 0 | 120 |
 | `fe/festaterewards` | 116 | 3 | 0 | 119 |
 | `sound/ssxSFX` | 108 | 8 | 4 | 120 |
+| `wscript/wscriptfunc` | 109 | 6 | 0 | 115 |
 | `camera/race/racealgorithms` | 109 | 4 | 0 | 113 |
 | `wscript/wscriptman` | 108 | 2 | 1 | 111 |
 | `ai/rider` | 97 | 7 | 2 | 106 |
@@ -44,7 +45,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/festatenetaccount` | 85 | 3 | 1 | 89 |
 | `fe/festatenetmainmenu` | 83 | 5 | 0 | 88 |
 | `sound/musicsys` | 85 | 1 | 0 | 86 |
-| `wscript/wscriptfunc` | 80 | 6 | 0 | 86 |
 | `fe/fepopup` | 80 | 3 | 0 | 83 |
 | `sound/ssxAudio` | 82 | 1 | 0 | 83 |
 | `main/gamestate` | 79 | 3 | 1 | 83 |
@@ -69,11 +69,11 @@ Only files with at least one Matching or Partial function are listed here; files
 | `sharedlogin/sharedlogin` | 51 | 1 | 0 | 52 |
 | `camera/trigger/triggeralgorithms` | 51 | 0 | 3 | 54 |
 | `fe/ovstatelodge` | 49 | 1 | 0 | 50 |
+| `ai/computer` | 48 | 1 | 0 | 49 |
 | `fe/fefullkeyboard` | 47 | 2 | 0 | 49 |
 | `main/loadscreens` | 49 | 0 | 0 | 49 |
 | `render/bxps2tex` | 45 | 4 | 0 | 49 |
 | `render/graphicsman` | 49 | 0 | 0 | 49 |
-| `ai/computer` | 48 | 0 | 1 | 49 |
 | `be/beintstat` | 48 | 0 | 0 | 48 |
 | `bx/bxstring` | 48 | 0 | 0 | 48 |
 | `sharedfileio/sharedfileio` | 47 | 1 | 0 | 48 |
@@ -224,6 +224,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `realcore/file/cmn/locatbig` | 15 | 1 | 0 | 16 |
 | `realcore/system/ps2/threads` | 16 | 0 | 0 | 16 |
 | `ui/uidef` | 16 | 0 | 0 | 16 |
+| `_Unknown/cBeing` | 15 | 0 | 0 | 15 |
 | `bx/math3d` | 13 | 2 | 0 | 15 |
 | `camera/script/scriptalgorithms` | 15 | 0 | 0 | 15 |
 | `replay/frameptr` | 15 | 0 | 0 | 15 |
@@ -312,7 +313,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `render/ps2scratchpad` | 10 | 0 | 1 | 11 |
 | `scripter/datamanager` | 10 | 0 | 0 | 10 |
 | `ui/uivector` | 9 | 1 | 0 | 10 |
-| `viewer/viewer` | 10 | 0 | 0 | 10 |
 | `_Unknown/cGameState` | 9 | 0 | 0 | 9 |
 | `_Unknown/cMagnetModifier` | 9 | 0 | 0 | 9 |
 | `_Unknown/cPositionModifier` | 9 | 0 | 0 | 9 |
@@ -622,13 +622,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/LobbyMan_invoke__Q28LobbyMant12LobbyFunctor1PM8LobbyManFP8LobbyManP12LobbyApiMsgT_v0_m1_49onresultsreportresponse` | 1 | 0 | 0 | 1 |
 | `_Unknown/LobbyMan_invoke__Q28LobbyMant12LobbyFunctor1PM8LobbyManFP8LobbyManP12LobbyApiMsgT_v0_m1_50onlostaccountrequestsent` | 1 | 0 | 0 | 1 |
 | `_Unknown/LobbyMan_invoke__Q28LobbyMant12LobbyFunctor1PM8LobbyManFP8LobbyManP12LobbyApiMsgT_v0_m1_51onlostpasswordrequestsent` | 1 | 0 | 0 | 1 |
-| `_Unknown/MakeDeadFadeFunc` | 1 | 0 | 0 | 1 |
-| `_Unknown/MakeDeadFunc` | 1 | 0 | 0 | 1 |
-| `_Unknown/MakeDebounceFunc` | 1 | 0 | 0 | 1 |
-| `_Unknown/MakeFenceFunc` | 1 | 0 | 0 | 1 |
-| `_Unknown/MakeFlagFunc` | 1 | 0 | 0 | 1 |
-| `_Unknown/MakeFlexBridgeFunc` | 1 | 0 | 0 | 1 |
-| `_Unknown/MakeMeshAnimFunc` | 1 | 0 | 0 | 1 |
 | `_Unknown/RemoveFromHead` | 1 | 0 | 0 | 1 |
 | `_Unknown/Reset` | 1 | 0 | 0 | 1 |
 | `_Unknown/RpcAlloc` | 1 | 0 | 0 | 1 |
@@ -727,7 +720,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/cVisualEffectsMan_construct` | 1 | 0 | 0 | 1 |
 | `_Unknown/cWScriptMission_isMission` | 1 | 0 | 0 | 1 |
 | `_Unknown/cWScriptMission_isScopeLocal` | 1 | 0 | 0 | 1 |
-| `_Unknown/checkActiveNode` | 1 | 0 | 0 | 1 |
 | `_Unknown/clear` | 1 | 0 | 0 | 1 |
 | `_Unknown/clone` | 1 | 0 | 0 | 1 |
 | `_Unknown/clone_002681B0` | 1 | 0 | 0 | 1 |
@@ -746,13 +738,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_00113E78` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00116938` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0013F8F8` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_001406C8` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_00140708` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_00140710` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_00140718` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_00140720` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_00140728` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_00140730` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00140738` | 0 | 1 | 0 | 1 |
 | `_Unknown/func_001411A8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00141480` | 1 | 0 | 0 | 1 |
@@ -1153,16 +1138,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_002F9040` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002FA5F8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002FA640` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_002FB060` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_002FB270` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_002FB498` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_002FB6B8` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_002FB8D0` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_002FBAB0` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_002FBCB8` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_002FBEC8` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_002FC0D0` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_002FD250` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0030D468` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00314D60` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00316CC8` | 1 | 0 | 0 | 1 |
@@ -1358,7 +1333,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/isJustChanged` | 1 | 0 | 0 | 1 |
 | `_Unknown/isSet` | 1 | 0 | 0 | 1 |
 | `_Unknown/main` | 1 | 0 | 0 | 1 |
-| `_Unknown/makeDead` | 1 | 0 | 0 | 1 |
 | `_Unknown/mergesort` | 1 | 0 | 0 | 1 |
 | `_Unknown/onCommand` | 1 | 0 | 0 | 1 |
 | `_Unknown/onCommand_001DBAD8` | 1 | 0 | 0 | 1 |
@@ -2151,62 +2125,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `invoke__Q28LobbyMant12LobbyFunctor1PM8LobbyManFP8LobbyManP12LobbyApiMsgT_v0_m1_51onlostpasswordrequestsent__8LobbyManP12LobbyApiMsgTP12LobbyApiRefTP12LobbyApiMsgTPv` | Matching | 0.00% | 40 |
 
-### `_Unknown/MakeDeadFadeFunc`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `MakeDeadFadeFunc(int, luno::cLunoCArg*)` | Matching | 99.65% | 504 |
-
-### `_Unknown/MakeDeadFunc`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `MakeDeadFunc(int, luno::cLunoCArg*)` | Matching | 99.77% | 440 |
-
-### `_Unknown/MakeDebounceFunc`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `MakeDebounceFunc(int, luno::cLunoCArg*)` | Matching | 99.65% | 504 |
-
-### `_Unknown/MakeFenceFunc`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `MakeFenceFunc(int, luno::cLunoCArg*)` | Matching | 99.68% | 424 |
-
-### `_Unknown/MakeFlagFunc`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `MakeFlagFunc(int, luno::cLunoCArg*)` | Matching | 99.04% | 600 |
-
-### `_Unknown/MakeFlexBridgeFunc`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `MakeFlexBridgeFunc(int, luno::cLunoCArg*)` | Matching | 98.95% | 552 |
-
-### `_Unknown/MakeMeshAnimFunc`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `MakeMeshAnimFunc(int, luno::cLunoCArg*)` | Matching | 99.70% | 608 |
-
 ### `_Unknown/RemoveFromHead`
 
 1 matching, 0 partial, 0 not started (1 total)
@@ -2675,6 +2593,28 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `tUnknownNetAccount::tUnknownNetAccount(void)` | Matching | 94.95% | 80 |
 
+### `_Unknown/cBeing`
+
+15 matching, 0 partial, 0 not started (15 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cBeing::~cBeing(void)` | Matching | 0.00% | 48 |
+| `cBeing::getVelocity` | Matching | 0.00% | 16 |
+| `cBeing::isIntersecting(tInstanceRecord *) const` | Matching | 0.00% | 8 |
+| `cBeing::applyBoost(t4Vector const &)` | Matching | 0.00% | 8 |
+| `cBeing::getPosition` | Matching | 0.00% | 16 |
+| `cBeing::getTransform` | Matching | 0.00% | 16 |
+| `cBeing::getAIIndex(void) const` | Matching | 0.00% | 8 |
+| `cBeing::isHuman(void) const` | Matching | 0.00% | 8 |
+| `cBeing::isComputer(void) const` | Matching | 0.00% | 8 |
+| `cBeing::transport(t4Matrix const &)` | Matching | 0.00% | 8 |
+| `cBeing::resetToPath` | Matching | 0.00% | 8 |
+| `cBeing::initForMission(t4Matrix const &)` | Matching | 0.00% | 8 |
+| `cBeing::flagEventSpeedBoost(float)` | Matching | 0.00% | 8 |
+| `cBeing::flagEventTrickBoost(float)` | Matching | 0.00% | 8 |
+| `cBeing::flagEventTrickMultiplier(float)` | Matching | 0.00% | 8 |
+
 ### `_Unknown/cBezierMan`
 
 3 matching, 0 partial, 0 not started (3 total)
@@ -3030,7 +2970,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `cFEStateAuthDNAS::onGainTransition(bool)` | Matching | 100.00% | 8 |
 | `cFEStateAuthDNAS::onLoseTransition` | Matching | 100.00% | 8 |
-| `func_001E0C20()` | Matching | 100.00% | 8 |
+| `cFEStateAuthDNAS::updateSkip` | Matching | 100.00% | 8 |
 | `cFEStateAuthDNAS::func_001DE870` | Matching | 100.00% | 8 |
 
 ### `_Unknown/cFEStateAuthDNASError`
@@ -4924,14 +4864,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cWorldRider::Transform(t4Matrix const &, float)` | Matching | 96.43% | 112 |
 | `cWorldRider::GetIdealParam(void) const` | Matching | 91.67% | 48 |
 
-### `_Unknown/checkActiveNode`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `checkActiveNode(cInstanceNode*, int, void*)` | Matching | 99.70% | 552 |
-
 ### `_Unknown/clear`
 
 1 matching, 0 partial, 0 not started (1 total)
@@ -5107,94 +5039,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 ### `_Unknown/func_0013FB20`
 
 0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_00140680`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001406B0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001406C0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001406C8`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_001406C8()` | Matching | 100.00% | 8 |
-
-### `_Unknown/func_001406D0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001406E0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001406F0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001406F8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_00140700`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_00140708`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_00140708()` | Matching | 100.00% | 8 |
-
-### `_Unknown/func_00140710`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_00140710()` | Matching | 100.00% | 8 |
-
-### `_Unknown/func_00140718`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_00140718()` | Matching | 100.00% | 8 |
-
-### `_Unknown/func_00140720`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_00140720()` | Matching | 100.00% | 8 |
-
-### `_Unknown/func_00140728`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_00140728()` | Matching | 100.00% | 8 |
-
-### `_Unknown/func_00140730`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_00140730()` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_00140738`
 
@@ -6374,7 +6218,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_001DD918()` | Matching | 100.00% | 8 |
+| `cFEStateUberTrick::onMenuGainFocus(cUIGroup *)` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_001DD920`
 
@@ -6746,7 +6590,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_001DE550()` | Matching | 100.00% | 8 |
+| `cFEStateEventSelect::onMenuGainFocus(cUIGroup *)` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_001DE558`
 
@@ -6822,7 +6666,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_001DE940()` | Matching | 100.00% | 8 |
+| `cFEStateMemCard::onWidgetEvent(cUIThing *, unsigned int)` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_001DE948`
 
@@ -6830,7 +6674,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_001DE948()` | Matching | 100.00% | 8 |
+| `cFEStateMemCard::hideActionButtons(bool)` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_001DE950`
 
@@ -6898,7 +6742,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_001DF578()` | Matching | 100.00% | 8 |
+| `cFEStateBraggingRights::onMenuGainFocus(cUIGroup *)` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_001DF580`
 
@@ -7522,7 +7366,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_001E0948()` | Matching | 100.00% | 8 |
+| `cFEStateSelectPersona::updateSkip` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_001E0950`
 
@@ -7586,7 +7430,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_001E0BA0()` | Matching | 100.00% | 8 |
+| `cFEStateNetConfig::updateSkip` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_001E0BA8`
 
@@ -7690,7 +7534,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_001E0E88()` | Matching | 100.00% | 8 |
+| `cFEStateLogin::updateSkip` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_001E0E90`
 
@@ -9938,7 +9782,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_00284878()` | Matching | 100.00% | 8 |
+| `cScriptObjRider::OnInSeqKeyEvent(cScriptPlayerEntity *, int, float, int)` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_00284880`
 
@@ -9946,7 +9790,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_00284880()` | Matching | 100.00% | 8 |
+| `cScriptObjRider::OnInSeqUpdate(cScriptPlayerEntity *, int, float, float, int)` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_00284888`
 
@@ -10870,7 +10714,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_002D37C0()` | Matching | 100.00% | 8 |
+| `cMemCard::ClearDeviceChanges(int)` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_002D37C8`
 
@@ -10878,7 +10722,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_002D37C8()` | Matching | 100.00% | 8 |
+| `cMemCard::SetAllDevicesChanged` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_002D37D0`
 
@@ -11719,86 +11563,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 ### `_Unknown/func_002FAE18`
 
 0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_002FB060`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `MakeAnimDeltaFunc(int, luno::cLunoCArg*)` | Matching | 98.91% | 528 |
-
-### `_Unknown/func_002FB270`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `MakeAnimComboFunc(int, luno::cLunoCArg*)` | Matching | 98.96% | 552 |
-
-### `_Unknown/func_002FB498`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `MakeAnimTeeterFunc(int, luno::cLunoCArg*)` | Matching | 98.93% | 544 |
-
-### `_Unknown/func_002FB6B8`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `MakeConveyorFunc(int, luno::cLunoCArg*)` | Matching | 98.93% | 536 |
-
-### `_Unknown/func_002FB8D0`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `MakeCounterFunc(int, luno::cLunoCArg*)` | Matching | 98.88% | 480 |
-
-### `_Unknown/func_002FBAB0`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `MakeFloatingFunc(int, luno::cLunoCArg*)` | Matching | 98.88% | 520 |
-
-### `_Unknown/func_002FBCB8`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `MakeAnimObjectFunc(int, luno::cLunoCArg*)` | Matching | 99.67% | 528 |
-
-### `_Unknown/func_002FBEC8`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `MakeBoostFunc(int, luno::cLunoCArg*)` | Matching | 99.66% | 520 |
-
-### `_Unknown/func_002FC0D0`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `MakeObjectFunc(int, luno::cLunoCArg*)` | Matching | 98.84% | 496 |
-
-### `_Unknown/func_002FD250`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `AddRollerFunc(int, luno::cLunoCArg*)` | Matching | 99.69% | 464 |
 
 ### `_Unknown/func_00306E68`
 
@@ -13702,7 +13466,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_00394C48()` | Matching | 100.00% | 8 |
+| `cLightMan::CreateAmbient(int, tARGB const &, float)` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_00394C50`
 
@@ -13710,7 +13474,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_00394C50()` | Matching | 100.00% | 8 |
+| `cLightMan::LoadLight(int, int)` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_00394C58`
 
@@ -13718,7 +13482,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_00394C58()` | Matching | 100.00% | 8 |
+| `cLightMan::SetChannel(int, int)` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_00394C60`
 
@@ -13726,7 +13490,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_00394C60()` | Matching | 100.00% | 8 |
+| `cLightMan::ClearChannel(int)` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_00394C68`
 
@@ -13746,7 +13510,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_00394D30()` | Matching | 100.00% | 8 |
+| `cPS2LightMan::SetAmbient(tARGB const &)` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_00394D38`
 
@@ -13754,7 +13518,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_00394D38()` | Matching | 100.00% | 8 |
+| `cPS2LightMan::LoadLight(int, int)` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_00394D40`
 
@@ -13762,7 +13526,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_00394D40()` | Matching | 100.00% | 8 |
+| `cPS2LightMan::SetChannel(int, int)` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_00394D48`
 
@@ -13770,7 +13534,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_00394D48()` | Matching | 100.00% | 8 |
+| `cPS2LightMan::ClearChannel(int)` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_00394D50`
 
@@ -14927,14 +14691,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `main` | Matching | 99.68% | 136 |
-
-### `_Unknown/makeDead`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `makeDead(tInstanceRecord*, const tMakeDeadData*)` | Matching | 98.64% | 352 |
 
 ### `_Unknown/mergesort`
 
@@ -18879,7 +18635,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ai/computer`
 
-48 matching, 0 partial, 1 not started (49 total)
+48 matching, 1 partial, 0 not started (49 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -18931,6 +18687,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cComputer::checkForAttack(int)` | Matching | 90.00% | 40 |
 | `cComputer::func_00108F88` | Matching | 87.50% | 32 |
 | `cComputer::initRiderDifficulty` | Matching | 87.50% | 32 |
+| `cComputer::~cComputer(void)` | Partial | 0.00% | 6080 |
 
 ### `ai/control/boardpresscontrol`
 
@@ -22595,7 +22352,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_001A3300()` | Matching | 100.00% | 8 |
+| `cFEStateMPCircuit::onWidgetCreate(cUIThing *)` | Matching | 100.00% | 8 |
 | `cFEStateMPCircuit::func_001A34A0(cUIThing *)` | Matching | 100.00% | 8 |
 | `cFEStateMPCircuit::func_001A34A8` | Matching | 100.00% | 8 |
 | `func_001A34B0` | Matching | 100.00% | 8 |
@@ -23588,7 +23345,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cOVState_HEAT_STANDINGS::onWidgetMenu(cUIMenu *, unsigned int, unsigned int)` | Matching | 100.00% | 16 |
-| `func_001E7920()` | Matching | 100.00% | 8 |
+| `cOVState_FINAL_STANDINGS::onLoseFocus(cUIState *)` | Matching | 100.00% | 8 |
 | `cOVState_FINAL_STANDINGS::onWidgetMenu(cUIMenu *, unsigned int, unsigned int)` | Matching | 100.00% | 16 |
 | `cUnknownOVState473E00::onWidgetMenu(cUIMenu *, unsigned int, unsigned int)` | Matching | 100.00% | 32 |
 | `cUnknownOVState473E00::handleEvent(int, void *)` | Matching | 100.00% | 48 |
@@ -31238,23 +30995,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cSurfPropCache::purge` | Matching | 100.00% | 8 |
 | `cSurfPropCache::init` | Matching | 99.90% | 4232 |
 
-### `viewer/viewer`
-
-10 matching, 0 partial, 0 not started (10 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `AddParticleFunc(int, luno::cLunoCArg*)` | Matching | 99.83% | 1624 |
-| `MakeParticleFunc(int, luno::cLunoCArg*)` | Matching | 99.74% | 824 |
-| `AddMultiSplineFunc(int, luno::cLunoCArg*)` | Matching | 99.73% | 512 |
-| `AddSplineFunc(int, luno::cLunoCArg*)` | Matching | 99.73% | 496 |
-| `AddRiderPositionFunc(int, luno::cLunoCArg*)` | Matching | 99.19% | 672 |
-| `AddChildFunc(int, luno::cLunoCArg*)` | Matching | 99.13% | 624 |
-| `AddParentFunc(int, luno::cLunoCArg*)` | Matching | 99.12% | 616 |
-| `AddUVScrollFunc(int, luno::cLunoCArg*)` | Matching | 98.89% | 488 |
-| `AddBoostFunc(int, luno::cLunoCArg*)` | Matching | 98.86% | 472 |
-| `AddTexFlipFunc(int, luno::cLunoCArg*)` | Matching | 98.80% | 448 |
-
 ### `visualfx/airstreamer`
 
 5 matching, 0 partial, 0 not started (5 total)
@@ -31287,10 +31027,10 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `cAngerFX::func_002D4C08` | Matching | 99.60% | 1088 |
+| `cAngerFX::update` | Matching | 99.60% | 1088 |
 | `cAngerFX::~cAngerFX(void)` | Matching | 99.51% | 368 |
 | `cAngerFX::cAngerFX(int)` | Matching | 99.43% | 384 |
-| `cAngerFX::func_002D4BE0` | Matching | 90.00% | 40 |
+| `cAngerFX::reset` | Matching | 90.00% | 40 |
 
 ### `visualfx/attachedemitterfx`
 
@@ -31472,7 +31212,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `cDynamicSprayFX::func_002DF3B0` | Matching | 100.00% | 152 |
+| `cDynamicSprayFX::reset` | Matching | 100.00% | 152 |
 | `cDynamicSprayFX::func_002DF448` | Matching | 100.00% | 136 |
 | `cDynamicSprayFX::func_002E2550` | Matching | 100.00% | 360 |
 | `cDynamicSprayFX::func_002E26B8` | Matching | 100.00% | 304 |
@@ -31484,14 +31224,14 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cDynamicSprayFX::func_002DE398(t4Vector &)` | Matching | 99.91% | 272 |
 | `cDynamicSprayFX::cDynamicSprayFX(int)` | Matching | 99.89% | 3360 |
 | `cDynamicSprayFX::func_002E10B8` | Matching | 99.81% | 104 |
-| `cDynamicSprayFX::func_002DF920` | Matching | 99.70% | 1384 |
+| `cDynamicSprayFX::update` | Matching | 99.70% | 1384 |
 | `cDynamicSprayFX::~cDynamicSprayFX(void)` | Matching | 99.63% | 488 |
 | `cDynamicSprayFX::func_002DFE88` | Partial | 99.49% | 1072 |
 | `cDynamicSprayFX::func_002E2260` | Matching | 98.93% | 384 |
 | `cDynamicSprayFX::func_002DF4D0` | Matching | 98.84% | 1104 |
 | `cDynamicSprayFX::func_002E23E0(t4Vector const &, t4Vector const &, int, float, int)` | Matching | 98.33% | 240 |
 | `cDynamicSprayFX::func_002E02B8` | Partial | 97.73% | 3120 |
-| `cDynamicSprayFX::func_002E24D0` | Matching | 96.88% | 128 |
+| `cDynamicSprayFX::render` | Matching | 96.88% | 128 |
 
 ### `visualfx/fog`
 
@@ -32297,7 +32037,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `wscript/wscriptfunc`
 
-80 matching, 6 partial, 0 not started (86 total)
+109 matching, 6 partial, 0 not started (115 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -32322,22 +32062,35 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `AdvanceToTaskFunc(int, luno::cLunoCArg*)` | Matching | 99.89% | 248 |
 | `PassthroughGateFunc(int, luno::cLunoCArg*)` | Matching | 99.88% | 272 |
 | `UpdateDisplayTrickFunc(int, luno::cLunoCArg*)` | Matching | 99.86% | 968 |
+| `AddParticleFunc(int, luno::cLunoCArg*)` | Matching | 99.83% | 1624 |
 | `CameraShakeFunc(int, luno::cLunoCArg*)` | Matching | 99.83% | 904 |
 | `RemoveModifierFunc(int, luno::cLunoCArg*)` | Matching | 99.80% | 496 |
+| `MakeDeadFunc(int, luno::cLunoCArg*)` | Matching | 99.77% | 440 |
 | `FrameUpdateEventFunc(int, luno::cLunoCArg*)` | Matching | 99.77% | 448 |
 | `CollectFunc(int, luno::cLunoCArg*)` | Matching | 99.77% | 464 |
 | `HasActiveObjectFunc(int, luno::cLunoCArg*)` | Matching | 99.75% | 400 |
 | `EnableDangerZoneFunc(int, luno::cLunoCArg*)` | Matching | 99.75% | 408 |
 | `NISFunc(int, luno::cLunoCArg*)` | Matching | 99.74% | 432 |
+| `MakeParticleFunc(int, luno::cLunoCArg*)` | Matching | 99.74% | 824 |
+| `AddMultiSplineFunc(int, luno::cLunoCArg*)` | Matching | 99.73% | 512 |
+| `AddSplineFunc(int, luno::cLunoCArg*)` | Matching | 99.73% | 496 |
 | `CollectInstFunc(int, luno::cLunoCArg*)` | Matching | 99.72% | 464 |
 | `MakeSpringRailFunc(int, luno::cLunoCArg*)` | Matching | 99.71% | 616 |
 | `MakeFloatRailFunc(int, luno::cLunoCArg*)` | Matching | 99.71% | 600 |
+| `checkActiveNode(cInstanceNode*, int, void*)` | Matching | 99.70% | 552 |
 | `AddRailFunc(int, luno::cLunoCArg*)` | Matching | 99.70% | 456 |
+| `MakeMeshAnimFunc(int, luno::cLunoCArg*)` | Matching | 99.70% | 608 |
+| `AddRollerFunc(int, luno::cLunoCArg*)` | Matching | 99.69% | 464 |
 | `MovieFunc(int, luno::cLunoCArg*)` | Matching | 99.68% | 288 |
+| `MakeFenceFunc(int, luno::cLunoCArg*)` | Matching | 99.68% | 424 |
 | `DangerStartFunc(int, luno::cLunoCArg*)` | Matching | 99.68% | 432 |
 | `CollectPoolFunc(int, luno::cLunoCArg*)` | Matching | 99.68% | 296 |
 | `AIRandomFunc(int, luno::cLunoCArg*)` | Matching | 99.67% | 280 |
+| `MakeAnimObjectFunc(int, luno::cLunoCArg*)` | Matching | 99.67% | 528 |
+| `MakeBoostFunc(int, luno::cLunoCArg*)` | Matching | 99.66% | 520 |
 | `ProcessFunc(int, luno::cLunoCArg*)` | Matching | 99.66% | 280 |
+| `MakeDeadFadeFunc(int, luno::cLunoCArg*)` | Matching | 99.65% | 504 |
+| `MakeDebounceFunc(int, luno::cLunoCArg*)` | Matching | 99.65% | 504 |
 | `UpdateDisplayPointsFunc(int, luno::cLunoCArg*)` | Matching | 99.65% | 272 |
 | `UpdateDisplayCountFunc(int, luno::cLunoCArg*)` | Matching | 99.65% | 272 |
 | `UpdateDisplayTicksFunc(int, luno::cLunoCArg*)` | Matching | 99.65% | 272 |
@@ -32350,30 +32103,46 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `IsGameModeFunc(int, luno::cLunoCArg*)` | Partial | 99.34% | 248 |
 | `IsGameEventFunc(int, luno::cLunoCArg*)` | Partial | 99.34% | 248 |
 | `func_002FEE98(int, luno::cLunoCArg*)` | Matching | 99.29% | 816 |
+| `AddRiderPositionFunc(int, luno::cLunoCArg*)` | Matching | 99.19% | 672 |
 | `RiderMetricFunc(int, luno::cLunoCArg*)` | Matching | 99.18% | 576 |
 | `RiderActionFunc(int, luno::cLunoCArg*)` | Matching | 99.17% | 568 |
 | `SetAvalancheEmitterDataFunc(int, luno::cLunoCArg*)` | Matching | 99.15% | 624 |
+| `AddChildFunc(int, luno::cLunoCArg*)` | Matching | 99.13% | 624 |
+| `AddParentFunc(int, luno::cLunoCArg*)` | Matching | 99.12% | 616 |
 | `TransportFunc(int, luno::cLunoCArg*)` | Matching | 99.07% | 472 |
 | `SetupMissionRiderFunc(int, luno::cLunoCArg*)` | Matching | 99.07% | 472 |
 | `HideInstanceFunc(int, luno::cLunoCArg*)` | Matching | 99.05% | 520 |
+| `MakeFlagFunc(int, luno::cLunoCArg*)` | Matching | 99.04% | 600 |
 | `MultiParticleFunc(int, luno::cLunoCArg*)` | Matching | 99.02% | 544 |
 | `AnimFrameFunc(int, luno::cLunoCArg*)` | Matching | 99.00% | 432 |
 | `AddAvaSplineFunc(int, luno::cLunoCArg*)` | Matching | 99.00% | 432 |
+| `MakeAnimComboFunc(int, luno::cLunoCArg*)` | Matching | 98.96% | 552 |
+| `MakeFlexBridgeFunc(int, luno::cLunoCArg*)` | Matching | 98.95% | 552 |
+| `MakeAnimTeeterFunc(int, luno::cLunoCArg*)` | Matching | 98.93% | 544 |
+| `MakeConveyorFunc(int, luno::cLunoCArg*)` | Matching | 98.93% | 536 |
 | `ExpireFunc(int, luno::cLunoCArg*)` | Matching | 98.92% | 464 |
+| `MakeAnimDeltaFunc(int, luno::cLunoCArg*)` | Matching | 98.91% | 528 |
 | `AddMagnetFunc(int, luno::cLunoCArg*)` | Matching | 98.90% | 488 |
 | `LoseFocusFunc(int, luno::cLunoCArg*)` | Matching | 98.90% | 392 |
+| `AddUVScrollFunc(int, luno::cLunoCArg*)` | Matching | 98.89% | 488 |
 | `DisableDangerZoneFunc(int, luno::cLunoCArg*)` | Matching | 98.89% | 392 |
+| `MakeFloatingFunc(int, luno::cLunoCArg*)` | Matching | 98.88% | 520 |
 | `AddHaloFunc(int, luno::cLunoCArg*)` | Matching | 98.88% | 480 |
+| `MakeCounterFunc(int, luno::cLunoCArg*)` | Matching | 98.88% | 480 |
 | `AddFadeFunc(int, luno::cLunoCArg*)` | Matching | 98.86% | 440 |
 | `AddDebounceFunc(int, luno::cLunoCArg*)` | Matching | 98.86% | 440 |
+| `AddBoostFunc(int, luno::cLunoCArg*)` | Matching | 98.86% | 472 |
+| `MakeObjectFunc(int, luno::cLunoCArg*)` | Matching | 98.84% | 496 |
 | `Crowd3dFunc(int, luno::cLunoCArg*)` | Matching | 98.82% | 432 |
 | `PlayAudioFunc(int, luno::cLunoCArg*)` | Matching | 98.82% | 424 |
+| `AddTexFlipFunc(int, luno::cLunoCArg*)` | Matching | 98.80% | 448 |
 | `SetGameModeFunc(int, luno::cLunoCArg*)` | Matching | 98.80% | 456 |
 | `AttachAudioFunc(int, luno::cLunoCArg*)` | Matching | 98.78% | 440 |
 | `DetachAudioFunc(int, luno::cLunoCArg*)` | Matching | 98.78% | 440 |
 | `MultiParticleInstFunc(int, luno::cLunoCArg*)` | Matching | 98.76% | 440 |
 | `SignalFunc(int, luno::cLunoCArg*)` | Matching | 98.74% | 424 |
 | `Crowd2dFunc(int, luno::cLunoCArg*)` | Partial | 98.70% | 488 |
+| `makeDead(tInstanceRecord*, const tMakeDeadData*)` | Matching | 98.64% | 352 |
 | `RailFunc(int, luno::cLunoCArg*)` | Matching | 98.57% | 344 |
 | `MissionFunc(int, luno::cLunoCArg*)` | Matching | 98.52% | 336 |
 | `MiniAvalancheFunc(int, luno::cLunoCArg*)` | Partial | 98.48% | 744 |

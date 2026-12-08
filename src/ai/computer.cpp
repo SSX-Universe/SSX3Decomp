@@ -90,7 +90,7 @@ void cComputer::func_00108F88()
 }
 #endif
 
-INCLUDE_ASM("ai/computer", func_00108FA8);
+INCLUDE_ASM("ai/computer", _$_9cComputer);
 
 INCLUDE_ASM("ai/computer", getControlCmd__9cComputerR11tControlCmd);
 #ifdef SKIP_ASM

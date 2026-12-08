@@ -18,7 +18,7 @@ INCLUDE_ASM("visualfx/angerfx", __8cAngerFXi);
 cAngerFX::cAngerFX()
 {
     Unknown04 = new ("cAngerFX", 0, 0) tUnknownAngerStreamer[2];
-    func_002D4BE0();
+    reset();
 }
 #endif
 
@@ -32,19 +32,19 @@ cAngerFX::~cAngerFX()
 }
 #endif
 
-INCLUDE_ASM("visualfx/angerfx", func_002D4BE0__8cAngerFX);
+INCLUDE_ASM("visualfx/angerfx", reset__8cAngerFX);
 #ifdef SKIP_ASM
-void cAngerFX::func_002D4BE0()
+void cAngerFX::reset()
 {
     MEM_fill(Unknown04, 0, sizeof(tUnknownAngerStreamer) * 2);
 }
 #endif
 
-INCLUDE_ASM("visualfx/angerfx", func_002D4C08__8cAngerFX);
+INCLUDE_ASM("visualfx/angerfx", update__8cAngerFX);
 #ifdef SKIP_ASM
 // Updates the anger indicator of a computer rider for each viewing player: the aggression between the rider
 // that player's camera follows and this one picks a colour and drives the level and the glow pulses.
-void cAngerFX::func_002D4C08()
+void cAngerFX::update()
 {
     if (isHuman()) {
         return;
@@ -115,5 +115,5 @@ void cAngerFX::func_002D4C08()
 }
 #endif
 
-INCLUDE_ASM("visualfx/angerfx", func_002D5048__8cAngerFX);
+INCLUDE_ASM("visualfx/angerfx", render__8cAngerFX);
 

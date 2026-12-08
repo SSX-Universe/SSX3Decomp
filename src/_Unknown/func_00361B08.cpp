@@ -1,3 +1,3 @@
 #include "common.h"
 
-INCLUDE_ASM("_Unknown/func_00361B08", func_00361B08);
+INCLUDE_ASM("_Unknown/func_00361B08", getTransformType__C18cAvaSplineModifier);

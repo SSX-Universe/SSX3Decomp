@@ -34,9 +34,9 @@ void cFEStateMPCircuit::onCreateScreen()
 }
 #endif
 
-INCLUDE_ASM("fe/festatempcircuit", func_001A3300__Fv);
+INCLUDE_ASM("fe/festatempcircuit", onWidgetCreate__17cFEStateMPCircuitP8cUIThing);
 #ifdef SKIP_ASM
-void func_001A3300() {}
+void cFEStateMPCircuit::onWidgetCreate(cUIThing*) {}
 #endif
 
 INCLUDE_ASM("fe/festatempcircuit", onGainFocus__17cFEStateMPCircuitP8cUIState);

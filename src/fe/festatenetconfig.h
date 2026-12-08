@@ -195,6 +195,7 @@ public:
 class cFEStateAuthDNAS : public cFEStateNet {
 public:
     virtual bool func_001DE870(); // false
+    virtual void updateSkip(); // empty in retail
     cFEStateAuthDNAS(cUIEngine* engine, cUIState* parentState);
     virtual ~cFEStateAuthDNAS();
     virtual void onCreateScreen();
@@ -222,6 +223,7 @@ public:
 // The network configuration screen (retail vtable 0x00468B00, size 0x91C).
 class cFEStateNetConfig : public cFEStateNet {
 public:
+    virtual void updateSkip(); // empty in retail
     virtual bool func_001DE870(); // false
     cFEStateNetConfig(cUIEngine* engine);
     virtual void onCreateScreen();

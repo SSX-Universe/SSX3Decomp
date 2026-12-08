@@ -80,6 +80,7 @@ public:
 // The uber trick screen (July 17 class name). Only what decompiled code uses is declared.
 class cFEStateUberTrick : public cFEState {
 public:
+    virtual void onMenuGainFocus(cUIGroup* group); // empty in retail
     cFEStateUberTrick(cUIEngine* engine, char userNum);
     virtual ~cFEStateUberTrick();
     virtual void onCreateScreen();

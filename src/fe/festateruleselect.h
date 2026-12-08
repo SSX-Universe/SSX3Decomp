@@ -43,6 +43,7 @@ extern int D_004A1A70;
 // The bragging rights screen. Only what decompiled code uses is declared.
 class cFEStateBraggingRights : public cFEStateNet {
 public:
+    virtual void onMenuGainFocus(cUIGroup* group); // empty in retail
     cFEStateBraggingRights(cUIEngine* engine);
     virtual ~cFEStateBraggingRights();
     virtual void onGainFocus(cUIState* state);

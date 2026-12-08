@@ -1,6 +1,9 @@
 #include "common.h"
+#include "main/memcard.h"
 
-INCLUDE_ASM("_Unknown/func_002D37C8", func_002D37C8__Fv);
+INCLUDE_ASM("_Unknown/func_002D37C8", SetAllDevicesChanged__8cMemCard);
 #ifdef SKIP_ASM
-void func_002D37C8() {}
+void cMemCard::SetAllDevicesChanged()
+{
+}
 #endif

@@ -21,10 +21,11 @@ class cDynamicSprayFX : virtual public cRider {
 public:
     cDynamicSprayFX();
     virtual ~cDynamicSprayFX();
-    // Unnamed: what cRiderHandler::resetRiderFX, updateRiderFX, renderRiderFX call (see docs/unnamed_symbols.md).
-    void func_002DF3B0(); // reset
-    void func_002DF920(); // update
-    void func_002E24D0(); // render
+    // Named like the other rider FX bases' reset, update and render (no PSP or July 17 name): what
+    // cRiderHandler::resetRiderFX, updateRiderFX and renderRiderFX call, in that order.
+    void reset();
+    void update();
+    void render();
     // Unnamed: takes a landing (see docs/unnamed_symbols.md).
     void func_002E23E0(const t4Vector& pos, const t4Vector& normal, int surface, float speed, int unknown);
     // Unnamed: sets up each emitter from its particle data (see docs/unnamed_symbols.md).

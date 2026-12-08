@@ -647,7 +647,7 @@ cDynamicSprayFX::cDynamicSprayFX()
     Unknown7C = new ("BoneIndicies", 0, 0) int[30];
     func_002E26B8();
     func_002DF448();
-    func_002DF3B0();
+    reset();
 }
 #endif
 
@@ -661,9 +661,9 @@ cDynamicSprayFX::~cDynamicSprayFX()
 }
 #endif
 
-INCLUDE_ASM("visualfx/dynamicsprayfx", func_002DF3B0__15cDynamicSprayFX);
+INCLUDE_ASM("visualfx/dynamicsprayfx", reset__15cDynamicSprayFX);
 #ifdef SKIP_ASM
-void cDynamicSprayFX::func_002DF3B0()
+void cDynamicSprayFX::reset()
 {
     Unknown90 = t4Vector(1.0f, 1.0f, 1.0f, 1.0f);
     Unknown120 = 0.5f;
@@ -742,11 +742,11 @@ void cDynamicSprayFX::func_002DF4D0()
 }
 #endif
 
-INCLUDE_ASM("visualfx/dynamicsprayfx", func_002DF920__15cDynamicSprayFX);
+INCLUDE_ASM("visualfx/dynamicsprayfx", update__15cDynamicSprayFX);
 #ifdef SKIP_ASM
 // Reads the rider's state for this frame (lean side, speed, direction, board axes, surface, landings) and runs the
 // update of every enabled emitter.
-void cDynamicSprayFX::func_002DF920()
+void cDynamicSprayFX::update()
 {
     if (Unknown60) {
         func_002DF448();
@@ -1284,9 +1284,9 @@ void cDynamicSprayFX::func_002E23E0(const t4Vector& pos, const t4Vector& normal,
 }
 #endif
 
-INCLUDE_ASM("visualfx/dynamicsprayfx", func_002E24D0__15cDynamicSprayFX);
+INCLUDE_ASM("visualfx/dynamicsprayfx", render__15cDynamicSprayFX);
 #ifdef SKIP_ASM
-void cDynamicSprayFX::func_002E24D0()
+void cDynamicSprayFX::render()
 {
     if (mIsRiderOnScreen) {
         for (int i = 0; i < 10; i++) {

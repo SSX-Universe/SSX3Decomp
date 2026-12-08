@@ -1,6 +1,9 @@
 #include "common.h"
+#include "fe/festatememcard.h"
 
-INCLUDE_ASM("_Unknown/func_001DE948", func_001DE948__Fv);
+INCLUDE_ASM("_Unknown/func_001DE948", hideActionButtons__15cFEStateMemCardb);
 #ifdef SKIP_ASM
-void func_001DE948() {}
+void cFEStateMemCard::hideActionButtons(bool hide)
+{
+}
 #endif

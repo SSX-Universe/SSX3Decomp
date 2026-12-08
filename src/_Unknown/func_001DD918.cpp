@@ -1,6 +1,9 @@
 #include "common.h"
+#include "fe/festatecharsetup.h"
 
-INCLUDE_ASM("_Unknown/func_001DD918", func_001DD918__Fv);
+INCLUDE_ASM("_Unknown/func_001DD918", onMenuGainFocus__17cFEStateUberTrickP8cUIGroup);
 #ifdef SKIP_ASM
-void func_001DD918() {}
+void cFEStateUberTrick::onMenuGainFocus(cUIGroup* group)
+{
+}
 #endif

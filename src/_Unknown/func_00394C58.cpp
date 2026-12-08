@@ -1,6 +1,9 @@
 #include "common.h"
+#include "render/lightman.h"
 
-INCLUDE_ASM("_Unknown/func_00394C58", func_00394C58__Fv);
+INCLUDE_ASM("_Unknown/func_00394C58", SetChannel__9cLightManii);
 #ifdef SKIP_ASM
-void func_00394C58() {}
+void cLightMan::SetChannel(int light, int channel)
+{
+}
 #endif

@@ -1,6 +1,9 @@
 #include "common.h"
+#include "fe/festatememcard.h"
 
-INCLUDE_ASM("_Unknown/func_001DE940", func_001DE940__Fv);
+INCLUDE_ASM("_Unknown/func_001DE940", onWidgetEvent__15cFEStateMemCardP8cUIThingUi);
 #ifdef SKIP_ASM
-void func_001DE940() {}
+void cFEStateMemCard::onWidgetEvent(cUIThing* widget, unsigned int event)
+{
+}
 #endif

@@ -138,7 +138,7 @@ What blocks the larger pieces (they need the types worked out, not tooling):
 - **render/ps2graphicsman** (1,424): the eight `tDisplayMode` entries end at 0x0044B960; the 96 zero bytes after
   them and `D_0044B9C0` (16 bytes, used by `cPS2GraphicsMan::func_00382760`) have no type yet.
 - **ai/control/prewindcontrol** (368): two `tAIAnimID` tables; the enum has 4 of its ~440 names.
-- **Function-local statics** (viewer/viewer's ten argument type tables, the `sTypes` arrays of the wscript
+- **Function-local statics** (wscript/wscriptfunc's (formerly viewer/viewer) ten argument type tables, the `sTypes` arrays of the wscript
   `Make*Func`/`Add*Func` builders, luno/lunovm's piece): the compiler emits them with their function, so they
   move only when that function is linked from C++.
 - **Toggle statics in `.sdata`** (cRenderToggles, cBoardTrail, cScreenTint at 0x004A44D0; cSplashToggles at

@@ -107,21 +107,7 @@ segments:
       - [0x408f8, cpp, _Unknown/func_0013F8F8]  # needs to be sorted
       - [0x40ad8, cpp, _Unknown/mergesort]  # needs to be sorted
       - [0x40b20, cpp, _Unknown/func_0013FB20]  # needs to be sorted
-      - [0x41680, cpp, _Unknown/func_00140680]  # needs to be sorted
-      - [0x416b0, cpp, _Unknown/func_001406B0]  # needs to be sorted
-      - [0x416c0, cpp, _Unknown/func_001406C0]  # needs to be sorted
-      - [0x416c8, cpp, _Unknown/func_001406C8]  # needs to be sorted
-      - [0x416d0, cpp, _Unknown/func_001406D0]  # needs to be sorted
-      - [0x416e0, cpp, _Unknown/func_001406E0]  # needs to be sorted
-      - [0x416f0, cpp, _Unknown/func_001406F0]  # needs to be sorted
-      - [0x416f8, cpp, _Unknown/func_001406F8]  # needs to be sorted
-      - [0x41700, cpp, _Unknown/func_00140700]  # needs to be sorted
-      - [0x41708, cpp, _Unknown/func_00140708]  # needs to be sorted
-      - [0x41710, cpp, _Unknown/func_00140710]  # needs to be sorted
-      - [0x41718, cpp, _Unknown/func_00140718]  # needs to be sorted
-      - [0x41720, cpp, _Unknown/func_00140720]  # needs to be sorted
-      - [0x41728, cpp, _Unknown/func_00140728]  # needs to be sorted
-      - [0x41730, cpp, _Unknown/func_00140730]  # needs to be sorted
+      - [0x41680, cpp, _Unknown/cBeing]
       - [0x41738, cpp, _Unknown/func_00140738]  # needs to be sorted
       - [0x41868, cpp, _Unknown/cRider]
       - [0x41d80, cpp, _Unknown/func_00140D80]  # needs to be sorted
@@ -1771,27 +1757,7 @@ segments:
       - [0x1fb600, cpp, _Unknown/func_002FA600]  # needs to be sorted
       - [0x1fb640, cpp, _Unknown/func_002FA640]  # needs to be sorted
       - [0x1fbe18, cpp, _Unknown/func_002FAE18]  # needs to be sorted
-      - [0x1fbe38, cpp, _Unknown/checkActiveNode]  # needs to be sorted
-      - [0x1fc060, cpp, _Unknown/func_002FB060]  # needs to be sorted
-      - [0x1fc270, cpp, _Unknown/func_002FB270]  # needs to be sorted
-      - [0x1fc498, cpp, _Unknown/func_002FB498]  # needs to be sorted
-      - [0x1fc6b8, cpp, _Unknown/func_002FB6B8]  # needs to be sorted
-      - [0x1fc8d0, cpp, _Unknown/func_002FB8D0]  # needs to be sorted
-      - [0x1fcab0, cpp, _Unknown/func_002FBAB0]  # needs to be sorted
-      - [0x1fccb8, cpp, _Unknown/func_002FBCB8]  # needs to be sorted
-      - [0x1fcec8, cpp, _Unknown/func_002FBEC8]  # needs to be sorted
-      - [0x1fd0d0, cpp, _Unknown/func_002FC0D0]  # needs to be sorted
-      - [0x1fd2c0, cpp, _Unknown/makeDead]  # needs to be sorted
-      - [0x1fd420, cpp, _Unknown/MakeDeadFunc]  # needs to be sorted
-      - [0x1fd5d8, cpp, _Unknown/MakeDeadFadeFunc]  # needs to be sorted
-      - [0x1fd7d0, cpp, _Unknown/MakeDebounceFunc]  # needs to be sorted
-      - [0x1fd9c8, cpp, _Unknown/MakeFlagFunc]  # needs to be sorted
-      - [0x1fdc20, cpp, _Unknown/MakeFenceFunc]  # needs to be sorted
-      - [0x1fddc8, cpp, _Unknown/MakeFlexBridgeFunc]  # needs to be sorted
-      - [0x1fdff0, cpp, _Unknown/MakeMeshAnimFunc]  # needs to be sorted
-      - [0x1fe250, cpp, _Unknown/func_002FD250]  # needs to be sorted
-      - [0x1fe420, cpp, viewer/viewer]
-      - [0x1ffe98, cpp, wscript/wscriptfunc]
+      - [0x1fbe38, cpp, wscript/wscriptfunc]
       - [0x207e68, cpp, _Unknown/func_00306E68]  # needs to be sorted
       - [0x208020, cpp, _Unknown/func_00307020]  # needs to be sorted
       - [0x208128, cpp, wscript/wscriptmission]
@@ -3460,7 +3426,7 @@ segments:
       - [0x347038, data, _Unknown/MakeFlexBridgeFunc]
       - [0x347060, data, _Unknown/MakeMeshAnimFunc]
       - [0x3470a0, data, _Unknown/func_002FD250]
-      - [0x3470b0, data, viewer/viewer]
+      - [0x3470b0, data, wscript/wscriptfunc]
       - [0x347380, data]
       - [0x347970, data, _Unknown/func_00306CB0]
       - [0x347980, data, _Unknown/func_00306E68]
@@ -3712,8 +3678,7 @@ segments:
       - [0x3891d0, rodata]
       - [0x389bb8, .rodata, visualfx/boardtrailfx]
       - [0x389cb0, rodata]
-      - [0x38a718, .rodata, viewer/viewer]
-      - [0x38a750, .rodata, wscript/wscriptfunc]
+      - [0x38a718, .rodata, wscript/wscriptfunc]
       - [0x38a850, rodata]
       - [0x38aa30, .rodata, wscript/wscriptmission]
       - [0x38aae0, rodata]

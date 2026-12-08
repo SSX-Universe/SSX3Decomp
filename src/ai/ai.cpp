@@ -262,13 +262,13 @@ void cAI::update()
             pRiderHandlers[iRider]->cAirStreamerFX::update();
         }
         for (iRider = 0; iRider < nRiders; iRider++) {
-            pRiderHandlers[iRider]->cAngerFX::func_002D4C08();
+            pRiderHandlers[iRider]->cAngerFX::update();
         }
         for (iRider = 0; iRider < nRiders; iRider++) {
             pRiderHandlers[iRider]->cPlayerIndicatorFX::update();
         }
         for (iRider = 0; iRider < nRiders; iRider++) {
-            pRiderHandlers[iRider]->cDynamicSprayFX::func_002DF920();
+            pRiderHandlers[iRider]->cDynamicSprayFX::update();
         }
         for (iRider = 0; iRider < nRiders; iRider++) {
             pRiderHandlers[iRider]->cPunchFX::update();
@@ -390,12 +390,12 @@ void cAI::render()
     }
     for (i = 0; i < count; i++) {
         if (visible[i]) {
-            handlers[i]->cAngerFX::func_002D5048();
+            handlers[i]->cAngerFX::render();
         }
     }
     for (i = 0; i < count; i++) {
         if (visible[i]) {
-            handlers[i]->cDynamicSprayFX::func_002E24D0();
+            handlers[i]->cDynamicSprayFX::render();
         }
     }
     for (i = 0; i < count; i++) {

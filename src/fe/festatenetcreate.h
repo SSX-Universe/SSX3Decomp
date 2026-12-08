@@ -18,6 +18,7 @@ class cUIText;
 // "cFEStateLogin", 0x6D4 bytes.
 class cFEStateLogin : public cFEStateNet {
 public:
+    virtual void updateSkip(); // empty in retail
     virtual bool func_001DE870(); // false
     cFEStateLogin(cUIEngine* engine);
     virtual ~cFEStateLogin();
