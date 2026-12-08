@@ -1,6 +1,8 @@
 #ifndef VISUALFX_BOARDWAKEFX_H
 #define VISUALFX_BOARDWAKEFX_H
 
+#pragma interface
+
 #include "common.h"
 #include "vector.h"
 #include "argb.h"
@@ -54,13 +56,14 @@ public:
     cBoardWakeFX();
     virtual ~cBoardWakeFX();
     void reset();
-    // Inline in July 17 (.gnu.linkonce.t); nothing calls them in retail.
-    void writeToReplayFrame(cReplayFramePtr* frame);
-    void readFromReplayFrame(cReplayFramePtr* frame);
+    // July 17 names (.gnu.linkonce.t); nothing calls them in retail.
+    void writeToReplayFrame(cReplayFramePtr* frame) {}
+    void readFromReplayFrame(cReplayFramePtr* frame) { reset(); }
     void createSeg(const tSurfData* surface, const t4Vector& pos);
     void fillCurrentSeg(const t4Vector& pos, const t4Vector& unused, float extraVelocityFactor);
-    bool IsWakeActive();
-    t4Vector GetChunkySprayVelocity();
+    bool IsWakeActive() { return mNumWakeLines > 0; }
+    // The current wake line's last segment velocity.
+    t4Vector GetChunkySprayVelocity() { return mWakeLines[mCurrentWakeLine].mVel[mWakeLineSegs - 1]; }
 
     /* 0x04 */ int mNumWakeLines;
     /* 0x08 */ int mCurrentWakeLine;

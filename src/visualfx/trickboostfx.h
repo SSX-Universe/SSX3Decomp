@@ -1,6 +1,8 @@
 #ifndef VISUALFX_TRICKBOOSTFX_H
 #define VISUALFX_TRICKBOOSTFX_H
 
+#pragma interface
+
 #include "common.h"
 #include "ai/rider.h"
 class cReplayFramePtr;
@@ -17,9 +19,9 @@ public:
     // PSP names, by their place after the destructor and their callers (cRiderHandler::resetRiderFX,
     // updateRiderFX, renderRiderFX). The PSP versions take the rider; the PS2 uses its cRider base.
     void reset();
-    // Inline in July 17 (.gnu.linkonce.t); nothing calls them in retail.
-    void writeToReplayFrame(cReplayFramePtr* frame);
-    void readFromReplayFrame(cReplayFramePtr* frame);
+    // July 17 names (.gnu.linkonce.t); nothing calls them in retail.
+    void writeToReplayFrame(cReplayFramePtr* frame) {}
+    void readFromReplayFrame(cReplayFramePtr* frame) { reset(); }
     void update();
     void render();
     /* 0x004 */ int mAttachedLeftSparkleID; // PSP 0x0 (the PS2 shifts everything by the 4-byte cRider pointer)

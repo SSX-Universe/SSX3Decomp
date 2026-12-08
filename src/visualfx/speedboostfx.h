@@ -1,6 +1,8 @@
 #ifndef VISUALFX_SPEEDBOOSTFX_H
 #define VISUALFX_SPEEDBOOSTFX_H
 
+#pragma interface
+
 #include "common.h"
 #include "vector.h"
 #include "ai/rider.h"
@@ -33,9 +35,9 @@ public:
     cSpeedBoostFX();
     ~cSpeedBoostFX();
     void reset();
-    // Inline in July 17 (.gnu.linkonce.t); nothing calls them in retail.
-    void writeToReplayFrame(cReplayFramePtr* frame);
-    void readFromReplayFrame(cReplayFramePtr* frame);
+    // July 17 names (.gnu.linkonce.t); nothing calls them in retail.
+    void writeToReplayFrame(cReplayFramePtr* frame) {}
+    void readFromReplayFrame(cReplayFramePtr* frame) { reset(); }
 
     // virtual base pointer (cRider) at 0x0
     /* 0x004 */ float mTrailLength;

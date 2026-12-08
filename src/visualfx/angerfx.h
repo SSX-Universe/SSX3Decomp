@@ -1,6 +1,8 @@
 #ifndef VISUALFX_ANGERFX_H
 #define VISUALFX_ANGERFX_H
 
+#pragma interface
+
 #include "common.h"
 #include "ai/rider.h"
 #include "argb.h"
@@ -43,9 +45,9 @@ public:
     // Named like the other rider FX bases' reset, update and render (no PSP or July 17 name): what
     // cRiderHandler::resetRiderFX, updateRiderFX and renderRiderFX call, in that order.
     void reset();
-    // Inline in July 17 (.gnu.linkonce.t); nothing calls them in retail.
-    void writeToReplayFrame(cReplayFramePtr* frame);
-    void readFromReplayFrame(cReplayFramePtr* frame);
+    // July 17 names (.gnu.linkonce.t); nothing calls them in retail.
+    void writeToReplayFrame(cReplayFramePtr* frame) {}
+    void readFromReplayFrame(cReplayFramePtr* frame) { reset(); }
     void update();
     void render();
     /* 0x04 */ tUnknownAngerStreamer* Unknown04;

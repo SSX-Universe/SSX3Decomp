@@ -1,6 +1,8 @@
 #ifndef VISUALFX_BOARDTRAILFX_H
 #define VISUALFX_BOARDTRAILFX_H
 
+#pragma interface
+
 #include "common.h"
 #include "vector.h"
 #include "ai/rider.h"
@@ -71,9 +73,9 @@ public:
     void update();
     void render(); // PSP name; renderRiderFX calls it
     void reset();
-    // Inline in July 17 (.gnu.linkonce.t); nothing calls them in retail.
-    void writeToReplayFrame(cReplayFramePtr* frame);
-    void readFromReplayFrame(cReplayFramePtr* frame);
+    // July 17 names (.gnu.linkonce.t); nothing calls them in retail.
+    void writeToReplayFrame(cReplayFramePtr* frame) {}
+    void readFromReplayFrame(cReplayFramePtr* frame) { reset(); }
     // PSP names; the PSP passes the rider to both, which the PS2 reaches through its virtual base. shouldSample
     // takes the cosine of the turn since the last sample.
     bool shouldSample(float cosTurn);

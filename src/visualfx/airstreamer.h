@@ -1,6 +1,8 @@
 #ifndef VISUALFX_AIRSTREAMER_H
 #define VISUALFX_AIRSTREAMER_H
 
+#pragma interface
+
 #include "common.h"
 #include "ai/rider.h"
 class cReplayFramePtr;
@@ -24,9 +26,9 @@ public:
     // PSP names. The PSP's reset(cRider*), update(cRider*, eBoardTrailType) and render(cRider*) take the rider and
     // trail type; on the PS2 cRider is a virtual base, and every caller passes only this.
     void reset();
-    // Inline in July 17 (.gnu.linkonce.t); nothing calls them in retail.
-    void writeToReplayFrame(cReplayFramePtr* frame);
-    void readFromReplayFrame(cReplayFramePtr* frame);
+    // July 17 names (.gnu.linkonce.t); nothing calls them in retail.
+    void writeToReplayFrame(cReplayFramePtr* frame) {}
+    void readFromReplayFrame(cReplayFramePtr* frame) { reset(); }
     void update();
     void render();
     /* 0x04 */ tAirStreamerSeg* StreamBuf;

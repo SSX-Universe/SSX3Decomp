@@ -1,6 +1,8 @@
 #ifndef VISUALFX_PUNCHFX_H
 #define VISUALFX_PUNCHFX_H
 
+#pragma interface
+
 #include "common.h"
 #include "ai/rider.h"
 class cReplayFramePtr;
@@ -33,9 +35,9 @@ public:
     void update();
     // What cRiderHandler::resetRiderFX and renderRiderFX call.
     void reset(); // PSP name
-    // Inline in July 17 (.gnu.linkonce.t); nothing calls them in retail.
-    void writeToReplayFrame(cReplayFramePtr* frame);
-    void readFromReplayFrame(cReplayFramePtr* frame);
+    // July 17 names (.gnu.linkonce.t); nothing calls them in retail.
+    void writeToReplayFrame(cReplayFramePtr* frame) {}
+    void readFromReplayFrame(cReplayFramePtr* frame) { reset(); }
     void render(); // PSP name; placed by the PSP method order (ctor, dtor, reset, update, render)
     /* 0x10 */ t4Vector Unknown10[4];           // sprite positions
     /* 0x50 */ tUnknownPunchColor Unknown50[4]; // sprite colours

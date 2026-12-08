@@ -830,8 +830,6 @@ segments:
       - [0x1ba100, cpp, _Unknown/bxLogPrint]  # needs to be sorted
       - [0x1ba138, cpp, inline/soundsys_2B9138]
       - [0x1ba140, cpp, inline/sndplayopts_2B9140]
-      - [0x1bad58, cpp, _Unknown/func_002B9D58]  # needs to be sorted
-      - [0x1bad70, cpp, _Unknown/func_002B9D70]  # needs to be sorted
       - [0x1bad88, cpp, _Unknown/func_002B9D88]  # needs to be sorted
       - [0x1bad98, cpp, _Unknown/func_002B9D98]  # needs to be sorted
       - [0x1bada0, cpp, _Unknown/func_002B9DA0]  # needs to be sorted
@@ -1522,8 +1520,6 @@ segments:
       - [0x2a5df0, cpp, _Unknown/func_003A4DF0]  # needs to be sorted
       - [0x2a5e38, cpp, _Unknown/func_003A4E38]  # needs to be sorted
       - [0x2a5e80, cpp, inline/uiicon_3A4E80]
-      - [0x2a5f88, cpp, _Unknown/func_003A4F88]  # needs to be sorted
-      - [0x2a5fa0, cpp, _Unknown/func_003A4FA0]  # needs to be sorted
       - [0x2a5fb8, cpp, _Unknown/func_003A4FB8]  # needs to be sorted
       - [0x2a5fe0, cpp, _Unknown/func_003A4FE0]  # needs to be sorted
       - [0x2a6028, cpp, _Unknown/func_003A5028]  # needs to be sorted

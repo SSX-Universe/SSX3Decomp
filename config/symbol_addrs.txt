@@ -7461,6 +7461,8 @@ OPTS_Callback__12cSndPlayOptsPM11cControllerFP11cControllerP20cBankMonitorInstan
 OPTS_ExternalVol__12cSndPlayOptsb = 0x002B9D10; //type:func
 OPTS_MapToMaxVol__12cSndPlayOptsi = 0x002B9D28; //type:func
 OPTS_CloseOnEnd__12cSndPlayOptsb = 0x002B9D40; //type:func
+OPTS_TwoPlayerPan__12cSndPlayOptsb = 0x002B9D58; //type:func
+OPTS_TwoPlayerSide__12cSndPlayOptsi = 0x002B9D70; //type:func
 ASYNCSYS_GetCurrOperationUserHandle__9cAsyncSys = 0x002B9E28; //type:func
 ASYNCSYS_CancelCurrent__9cAsyncSys = 0x002B9E70; //type:func
 ASYNCSYS_CancelAll__9cAsyncSys = 0x002B9E90; //type:func
@@ -11508,6 +11510,8 @@ getElement__C7cUIIcon = 0x003A4F58; //type:func
 setElement__7cUIIconPC15cTextureElement = 0x003A4F60; //type:func
 getTexture__C7cUIIcon = 0x003A4F70; //type:func
 setTexture__7cUIIconi = 0x003A4F78; //type:func
+getTileUV__7cUIIcon = 0x003A4F88; //type:func
+setTileUV__7cUIIconG8t2Vector = 0x003A4FA0; //type:func
 _$_8cUIGroup = 0x003A5068; //type:func
 getType__8cUIGroup = 0x003A50F8; //type:func
 first__8cUIGroup = 0x003A5100; //type:func descriptive

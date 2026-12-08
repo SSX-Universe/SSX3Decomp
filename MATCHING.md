@@ -11,12 +11,12 @@ Snapshot as of 2026-12-09.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 12,513 | 82.83% |
+| Matching | 12,517 | 82.86% |
 | Partial | 372 | 2.46% |
-| Not started | 2,221 | 14.70% |
+| Not started | 2,217 | 14.68% |
 | **Total** | **15,106** | |
 
-Code matched: 2,136,024 of 3,333,504 bytes (64.08%).
+Code matched: 2,136,120 of 3,333,504 bytes (64.08%).
 
 ## Per-file summary
 
@@ -75,6 +75,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/cFEStateRewardGallery` | 49 | 0 | 0 | 49 |
 | `_Unknown/cPopupInfo` | 49 | 0 | 0 | 49 |
 | `fe/fefullkeyboard` | 47 | 2 | 0 | 49 |
+| `inline/sndplayopts_2B9140` | 49 | 0 | 0 | 49 |
 | `main/loadscreens` | 49 | 0 | 0 | 49 |
 | `render/bxps2tex` | 45 | 4 | 0 | 49 |
 | `ai/computer` | 48 | 0 | 1 | 49 |
@@ -83,7 +84,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `camera/camera` | 44 | 4 | 1 | 49 |
 | `sharedfileio/sharedfileio` | 47 | 1 | 0 | 48 |
 | `inline/rendertoggles_3961D8` | 47 | 0 | 0 | 47 |
-| `inline/sndplayopts_2B9140` | 47 | 0 | 0 | 47 |
 | `fe/festatecharequip` | 42 | 4 | 1 | 47 |
 | `wscript/wscriptprocess` | 46 | 0 | 0 | 46 |
 | `input/inputparse` | 45 | 0 | 0 | 45 |
@@ -260,6 +260,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `inline/parentmodifier_3618C8` | 14 | 0 | 0 | 14 |
 | `inline/particle_3965C0` | 14 | 0 | 0 | 14 |
 | `inline/ssxaudio_2BAD30` | 14 | 0 | 2 | 16 |
+| `inline/uiicon_3A4E80` | 14 | 0 | 1 | 15 |
 | `inline/uitextscroll_3A63E0` | 14 | 0 | 0 | 14 |
 | `object/animnode` | 14 | 0 | 0 | 14 |
 | `object/keyframeanim` | 12 | 2 | 0 | 14 |
@@ -295,7 +296,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `inline/plants_3964F8` | 12 | 0 | 0 | 12 |
 | `inline/ps2bezierman_394BC0` | 12 | 0 | 2 | 14 |
 | `inline/rollermodifier_361C78` | 12 | 0 | 0 | 12 |
-| `inline/uiicon_3A4E80` | 12 | 0 | 1 | 13 |
 | `intersect/intersect` | 12 | 0 | 0 | 12 |
 | `intersect/worldsphere` | 11 | 1 | 0 | 12 |
 | `luno/lunovar` | 12 | 0 | 0 | 12 |
@@ -4697,14 +4697,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `func_002B8818` | Matching | 97.79% | 2280 |
 
-### `_Unknown/func_002B9D58`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_002B9D70`
-
-0 matching, 0 partial, 1 not started (1 total)
-
 ### `_Unknown/func_002B9D88`
 
 0 matching, 0 partial, 1 not started (1 total)
@@ -6682,14 +6674,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 0 matching, 0 partial, 1 not started (1 total)
 
 ### `_Unknown/func_003A4E38`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_003A4F88`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_003A4FA0`
 
 0 matching, 0 partial, 1 not started (1 total)
 
@@ -16457,8 +16441,8 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `cAirStreamerFX::writeToReplayFrame(cReplayFramePtr *)` | Matching | 100.00% | 8 |
-| `cAirStreamerFX::readFromReplayFrame(cReplayFramePtr *)` | Matching | 87.50% | 32 |
+| `cAirStreamerFX::writeToReplayFrame(cReplayFramePtr *)` | Matching | 0.00% | 8 |
+| `cAirStreamerFX::readFromReplayFrame(cReplayFramePtr *)` | Matching | 0.00% | 32 |
 
 ### `inline/aivisualeffectsman_2F8340`
 
@@ -16474,8 +16458,8 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `cAngerFX::writeToReplayFrame(cReplayFramePtr *)` | Matching | 100.00% | 8 |
-| `cAngerFX::readFromReplayFrame(cReplayFramePtr *)` | Matching | 87.50% | 32 |
+| `cAngerFX::writeToReplayFrame(cReplayFramePtr *)` | Matching | 0.00% | 8 |
+| `cAngerFX::readFromReplayFrame(cReplayFramePtr *)` | Matching | 0.00% | 32 |
 
 ### `inline/animcombo_361D88`
 
@@ -16799,8 +16783,8 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `cBoardSparkFX::writeToReplayFrame(cReplayFramePtr *)` | Matching | 100.00% | 8 |
-| `cBoardSparkFX::readFromReplayFrame(cReplayFramePtr *)` | Matching | 87.50% | 32 |
+| `cBoardSparkFX::writeToReplayFrame(cReplayFramePtr *)` | Matching | 0.00% | 8 |
+| `cBoardSparkFX::readFromReplayFrame(cReplayFramePtr *)` | Matching | 0.00% | 32 |
 
 ### `inline/boardtrailfx_2F7B00`
 
@@ -16808,8 +16792,8 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `cBoardTrailFX::writeToReplayFrame(cReplayFramePtr *)` | Matching | 100.00% | 8 |
-| `cBoardTrailFX::readFromReplayFrame(cReplayFramePtr *)` | Matching | 87.50% | 32 |
+| `cBoardTrailFX::writeToReplayFrame(cReplayFramePtr *)` | Matching | 0.00% | 8 |
+| `cBoardTrailFX::readFromReplayFrame(cReplayFramePtr *)` | Matching | 0.00% | 32 |
 
 ### `inline/boardwakefx_2F7A70`
 
@@ -16817,10 +16801,10 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `cBoardWakeFX::GetChunkySprayVelocity` | Matching | 100.00% | 48 |
-| `cBoardWakeFX::writeToReplayFrame(cReplayFramePtr *)` | Matching | 100.00% | 8 |
-| `cBoardWakeFX::readFromReplayFrame(cReplayFramePtr *)` | Matching | 87.50% | 32 |
-| `cBoardWakeFX::IsWakeActive` | Matching | 75.00% | 16 |
+| `cBoardWakeFX::IsWakeActive` | Matching | 0.00% | 16 |
+| `cBoardWakeFX::GetChunkySprayVelocity` | Matching | 0.00% | 48 |
+| `cBoardWakeFX::writeToReplayFrame(cReplayFramePtr *)` | Matching | 0.00% | 8 |
+| `cBoardWakeFX::readFromReplayFrame(cReplayFramePtr *)` | Matching | 0.00% | 32 |
 
 ### `inline/boltonfxinterface_2F81E0`
 
@@ -18722,8 +18706,8 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `cPlayerIndicatorFX::writeToReplayFrame(cReplayFramePtr *)` | Matching | 100.00% | 8 |
-| `cPlayerIndicatorFX::readFromReplayFrame(cReplayFramePtr *)` | Matching | 87.50% | 32 |
+| `cPlayerIndicatorFX::writeToReplayFrame(cReplayFramePtr *)` | Matching | 0.00% | 8 |
+| `cPlayerIndicatorFX::readFromReplayFrame(cReplayFramePtr *)` | Matching | 0.00% | 32 |
 
 ### `inline/ps2bezierman_394BC0`
 
@@ -18791,8 +18775,8 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `cPunchFX::writeToReplayFrame(cReplayFramePtr *)` | Matching | 100.00% | 8 |
-| `cPunchFX::readFromReplayFrame(cReplayFramePtr *)` | Matching | 87.50% | 32 |
+| `cPunchFX::writeToReplayFrame(cReplayFramePtr *)` | Matching | 0.00% | 8 |
+| `cPunchFX::readFromReplayFrame(cReplayFramePtr *)` | Matching | 0.00% | 32 |
 
 ### `inline/radarriderinfo_21CB70`
 
@@ -19027,7 +19011,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `inline/sndplayopts_2B9140`
 
-47 matching, 0 partial, 0 not started (47 total)
+49 matching, 0 partial, 0 not started (49 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -19078,6 +19062,8 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cSndPlayOpts::OPTS_ExternalVol(bool)` | Matching | 0.00% | 24 |
 | `cSndPlayOpts::OPTS_MapToMaxVol(int)` | Matching | 0.00% | 24 |
 | `cSndPlayOpts::OPTS_CloseOnEnd(bool)` | Matching | 0.00% | 24 |
+| `cSndPlayOpts::OPTS_TwoPlayerPan(bool)` | Matching | 0.00% | 24 |
+| `cSndPlayOpts::OPTS_TwoPlayerSide(int)` | Matching | 0.00% | 24 |
 
 ### `inline/snowfall_2F8168`
 
@@ -19110,8 +19096,8 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `cSpeedBoostFX::writeToReplayFrame(cReplayFramePtr *)` | Matching | 100.00% | 8 |
-| `cSpeedBoostFX::readFromReplayFrame(cReplayFramePtr *)` | Matching | 87.50% | 32 |
+| `cSpeedBoostFX::writeToReplayFrame(cReplayFramePtr *)` | Matching | 0.00% | 8 |
+| `cSpeedBoostFX::readFromReplayFrame(cReplayFramePtr *)` | Matching | 0.00% | 32 |
 
 ### `inline/splinemodifier_361B18`
 
@@ -19322,8 +19308,8 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `cTrickBoostFX::writeToReplayFrame(cReplayFramePtr *)` | Matching | 100.00% | 8 |
-| `cTrickBoostFX::readFromReplayFrame(cReplayFramePtr *)` | Matching | 87.50% | 32 |
+| `cTrickBoostFX::writeToReplayFrame(cReplayFramePtr *)` | Matching | 0.00% | 8 |
+| `cTrickBoostFX::readFromReplayFrame(cReplayFramePtr *)` | Matching | 0.00% | 32 |
 
 ### `inline/tube_396838`
 
@@ -19360,7 +19346,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `inline/uiicon_3A4E80`
 
-12 matching, 0 partial, 1 not started (13 total)
+14 matching, 0 partial, 1 not started (15 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -19376,6 +19362,8 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cUIIcon::setElement(cTextureElement const *)` | Matching | 0.00% | 16 |
 | `cUIIcon::getTexture(void) const` | Matching | 0.00% | 8 |
 | `cUIIcon::setTexture(int)` | Matching | 0.00% | 16 |
+| `cUIIcon::getTileUV` | Matching | 0.00% | 24 |
+| `cUIIcon::setTileUV(t2Vector)` | Matching | 0.00% | 24 |
 
 ### `inline/uiinput_1DCCF8`
 
