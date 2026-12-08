@@ -1,5 +1,6 @@
 #ifndef AI_COMPUTER_H
 #define AI_COMPUTER_H
+#pragma interface
 
 #include "common.h"
 #include "vector.h"
@@ -127,6 +128,8 @@ public:
     bool checkForAttack(int aiIndex);
     int myOpponentIndex();
     cRider* getRival();
+    void setInput(cInput* input) { Input = input; } // PSP name
+    int getCurrentTarget() { return mTargetID; }    // PSP name
     bool isFarBehind();
     bool isFarAhead();
 

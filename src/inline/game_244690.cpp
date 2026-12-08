@@ -23,3 +23,18 @@ INCLUDE_ASM("inline/game_244690", _$_19cGMRivalTimeHandler);
 #ifdef SKIP_ASM
 cGMRivalTimeHandler::~cGMRivalTimeHandler() {}
 #endif
+
+INCLUDE_ASM("inline/game_244690", _$_20cGMRivalPointHandler);
+#ifdef SKIP_ASM
+cGMRivalPointHandler::~cGMRivalPointHandler() {}
+#endif
+
+INCLUDE_ASM("inline/game_244690", _$_15cGMPointHandler);
+#ifdef SKIP_ASM
+cGMPointHandler::~cGMPointHandler() {}
+#endif
+
+INCLUDE_ASM("inline/game_244690", _$_15cGMDebugHandler);
+#ifdef SKIP_ASM
+cGMDebugHandler::~cGMDebugHandler() {}
+#endif

@@ -10,3 +10,25 @@ INCLUDE_ASM("inline/loadscreens_243AE8", _$_11cLoadScreen);
 #ifdef SKIP_ASM
 // The out-of-line copy of the inline destructor of cLoadScreen in main/loadscreens.h (#pragma implementation).
 #endif
+
+INCLUDE_ASM("inline/loadscreens_243AE8", __11cLoadScreen);
+#ifdef SKIP_ASM
+// The out-of-line copy of the inline constructor of cLoadScreen in main/loadscreens.h (#pragma implementation).
+#endif
+
+INCLUDE_ASM("inline/loadscreens_243AE8", _$_12cStartScreen);
+#ifdef SKIP_ASM
+cStartScreen::~cStartScreen()
+{
+}
+#endif
+
+INCLUDE_ASM("inline/loadscreens_243AE8", _$_15cGameLoadScreen);
+#ifdef SKIP_ASM
+// The out-of-line copy of the implicit destructor of cGameLoadScreen in main/loadscreens.h (#pragma implementation).
+#endif
+
+INCLUDE_ASM("inline/loadscreens_243AE8", __15cGameLoadScreen);
+#ifdef SKIP_ASM
+// The out-of-line copy of the inline constructor of cGameLoadScreen in main/loadscreens.h (#pragma implementation).
+#endif

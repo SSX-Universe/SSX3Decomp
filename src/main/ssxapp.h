@@ -60,6 +60,15 @@ public:
     bool hasMCManager();
     cFELocale* getFELocale() { return FELocale; }
     cFEAsyncManager* GetFEAsyncManager() { return FEAsyncManager; }
+    cRealFE* getAptFE() { return m_pAptFE; }        // PSP name
+    cDebugFE* getDebugFE() { return DebugFE; }      // PSP name
+    cUIFontInterface* getFonts() { return FontInterface; } // PSP name
+    cInputMap* getInputMap(int index) { return static_cast<cInputMap*>(InputMaps[index]); } // PSP name
+    cBXString& getUserName() { return UserName; }   // descriptive name
+    cBXString& getPassword() { return Password; }   // descriptive name
+    int getLoadIconTextureID() const { return LoadIconTextureID; } // PSP name
+    void setLoadIconTextureID(int id) { LoadIconTextureID = id; } // PSP name
+    void endGame() { Game = 0; }                    // PSP name
 
     /* 0x60 */ bool UseRealFE; // PSP 0x62
     /* 0x64 */ int Unknown64; // cleared by -nohud (ShowHUD in the PSP build)

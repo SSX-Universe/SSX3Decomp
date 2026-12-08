@@ -1,5 +1,6 @@
 #ifndef FE_FE_H
 #define FE_FE_H
+#pragma interface
 
 #include "common.h"
 #include "vector.h"
@@ -43,6 +44,16 @@ class cFE : public cFadeScreen {
 public:
     cFE();
     virtual ~cFE();
+    // PSP names (DWARF method list), except the bolt file accessors, which only the PS2 has (descriptive names).
+    const tUnknownFECamera* getCamera() const { return &mCamera; }
+    tUnknownFECamera* getCamera() { return &mCamera; }
+    const cFERider* getHuman(int index) const { return mRiders.getHuman(index); }
+    cFERider* getHuman(int index) { return mRiders.getHuman(index); }
+    const cFERiderManager* getRiderManager() const { return &mRiders; }
+    cFERiderManager* getRiderManager() { return &mRiders; }
+    const tUnknownBoltFileManager* getBoltFileManager() const { return &mBoltFiles; }
+    tUnknownBoltFileManager* getBoltFileManager() { return &mBoltFiles; }
+    cUIEngine* getUI() { return mpUIEngine; }
 
     /* 0x0000C */ cUIEngine* mpUIEngine; // mpUI in the PSP build
     /* 0x00010 */ tUnknownFECamera mCamera;
