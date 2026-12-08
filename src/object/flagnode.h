@@ -193,6 +193,7 @@ public:
     void update();
     void AddFlag(tInstanceRecord* instance, tFlagState* state);
     void RemoveFlag(tInstanceRecord* instance);
+    float GetWindFactor() { return mCurrentWindFactor; } // July 17 .gnu.linkonce.t name
 
     /* 0x10 */ float mCurrentWindFactor;
     /* 0x14 */ float mWindBase;

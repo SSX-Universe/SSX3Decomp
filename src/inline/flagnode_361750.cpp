@@ -10,3 +10,5 @@ INCLUDE_ASM("inline/flagnode_361750", Empty__8cFlagSet);
 #ifdef SKIP_ASM
 // The out-of-line copy of the inline in object/flagnode.h (#pragma implementation).
 #endif
+
+INCLUDE_ASM("inline/flagnode_361750", GetWindFactor__12cFlagManager);

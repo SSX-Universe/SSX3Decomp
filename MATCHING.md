@@ -11,12 +11,12 @@ Snapshot as of 2026-12-09.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 12,286 | 81.33% |
+| Matching | 12,287 | 81.34% |
 | Partial | 368 | 2.44% |
-| Not started | 2,452 | 16.23% |
+| Not started | 2,451 | 16.23% |
 | **Total** | **15,106** | |
 
-Code matched: 2,117,120 of 3,333,504 bytes (63.51%).
+Code matched: 2,117,128 of 3,333,504 bytes (63.51%).
 
 ## Per-file summary
 
@@ -646,6 +646,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `inline/festaterewards_1E0020` | 2 | 0 | 0 | 2 |
 | `inline/festateruleselect_1DF418` | 2 | 0 | 0 | 2 |
 | `inline/festateruleselect_1DF4E8` | 2 | 0 | 0 | 2 |
+| `inline/flagnode_361750` | 2 | 0 | 0 | 2 |
 | `inline/input_244400` | 2 | 0 | 0 | 2 |
 | `inline/lensfx_2F7BD0` | 2 | 0 | 0 | 2 |
 | `inline/ovstaterewardslist_2221C8` | 2 | 0 | 0 | 2 |
@@ -1369,7 +1370,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `inline/festateriderbio_1DF3B8` | 1 | 0 | 0 | 1 |
 | `inline/festateselectmultiplayermode_1E07F8` | 1 | 0 | 0 | 1 |
 | `inline/festatetitle_1DE6C8` | 1 | 0 | 0 | 1 |
-| `inline/flagnode_361750` | 1 | 0 | 0 | 1 |
 | `inline/floatrailnode_3615A8` | 1 | 0 | 0 | 1 |
 | `inline/frame_360D98` | 1 | 0 | 0 | 1 |
 | `inline/game_243838` | 1 | 0 | 0 | 1 |
@@ -18620,15 +18620,12 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `inline/flagnode_361750`
 
-1 matching, 0 partial, 0 not started (1 total)
+2 matching, 0 partial, 0 not started (2 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cFlagSet::Empty` | Matching | 0.00% | 16 |
-
-### `inline/flagnode_361760`
-
-0 matching, 0 partial, 1 not started (1 total)
+| `cFlagManager::GetWindFactor` | Matching | 0.00% | 8 |
 
 ### `inline/flexbridgenode_361558`
 
