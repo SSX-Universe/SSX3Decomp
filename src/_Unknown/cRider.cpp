@@ -34,9 +34,9 @@ INCLUDE_ASM("_Unknown/cRider", getSide__C6cRider);
 
 INCLUDE_ASM("_Unknown/cRider", getUp__C6cRider);
 
-INCLUDE_ASM("_Unknown/cRider", func_001408F0);
+INCLUDE_ASM("_Unknown/cRider", getPosition__6cRider);
 
-INCLUDE_ASM("_Unknown/cRider", func_001408F8);
+INCLUDE_ASM("_Unknown/cRider", getPositionPointer__C6cRider);
 
 INCLUDE_ASM("_Unknown/cRider", getRotation__C6cRider);
 
@@ -64,7 +64,7 @@ INCLUDE_ASM("_Unknown/cRider", getRiderAnim__6cRider);
 
 INCLUDE_ASM("_Unknown/cRider", getRiderHandler__6cRider);
 
-INCLUDE_ASM("_Unknown/cRider", func_00140A40);
+INCLUDE_ASM("_Unknown/cRider", getPatchRID__6cRider);
 
 INCLUDE_ASM("_Unknown/cRider", getSectionID__6cRider);
 

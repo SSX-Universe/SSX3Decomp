@@ -514,6 +514,8 @@ public:
     t4Vector getUp() const { return Transform.getZAxis(); }
     t4Vector getSide() const { return Transform.getXAxis(); }
     t4Vector getRotation() const { return Orientation.Q; }
+    const t4Vector& getPosition() { return Orientation.P; } // slot 5 (cBeing); PSP name
+    const t4Vector* getPositionPointer() const { return &Orientation.P; } // PSP name
     cRiderHandler* getRiderHandler() { return RiderHandler; }
     cAirPredictor* getAirPredictor() { return AirPredictor; } // PSP name
     t4Vector getFront() const { return Transform.getYAxis(); }
@@ -669,6 +671,7 @@ public:
     float getDistanceLeft() const;
     bool isPastFinishLine() const { return PostFinishSec >= 0.0f; }
     // PSP inlines: the section of the patch under the rider (sections 0-16 are the race courses).
+    tResourceID getPatchRID() { return PatchRID; } // PSP name
     int getSectionID() { return SectionID; }
     bool isOnRaceCourse() { return getSectionID() < 17; }
     bool isOnHalfPipeCourse()

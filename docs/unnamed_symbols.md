@@ -655,7 +655,7 @@ No PSP or July 17 symbol (the retail game never builds a quad tree, so the PSP h
 
 ## shape/cmn/unpackf name strings (2026-12-02, w3)
 - `kUnpackedName` (D_004956E0, "unShp") and `kDxtName` (D_004956E8, "undxt"): file statics of shape/cmn/unpackf.cpp, the allocation names SHAPE_unpack passes to SHAPE_memalloc. Descriptive placeholders; no PSP or prototype name found.
-- fe/ovstates: `cUnknownOVState474B80` (overlay state 0xE; it overrides only its destructor, func_0021C848) and `cUnknownOVState473248` (state 0x28, 0xE4 bytes; destructor func_002214D0) are overlay classes named after their retail vtables; cOVStateManager::triggerOverlay builds them. Neither the PSP build nor July 17 names them.
+- fe/ovstates: `cUnknownOVState474B80` (overlay state 0xE; it overrides only its destructor, func_0021C848) and `cUnknownOVState473248` (state 0x28, 0xE4 bytes; destructor at 0x002214D0; it is the in-game read-private-message overlay, the counterpart of cFEStateReadMessagePopup, with its methods in _Unknown/cUnknownOVState473248) are overlay classes named after their retail vtables; cOVStateManager::triggerOverlay builds them. Neither the PSP build nor July 17 names them.
 - fe/ovstates: `func_0020BAB8__15cOVStateManager12tOVStateEnum` builds the overlay for an id exactly as triggerOverlay does and pushes it as a popup of the current state. Candidate PSP name: `cOVStateManager::triggerPopup` (it follows triggerOverlay, as triggerPopup does in the PSP class's method list), but the PSP build keeps no code for it and nothing calls it.
 
 ## ai/rider load-list builders (2026-12-02, opus-1)
