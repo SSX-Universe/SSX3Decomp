@@ -1,4 +1,3 @@
-//Known file in project
 #ifndef FE_FESTATELOAD_H
 #define FE_FESTATELOAD_H
 

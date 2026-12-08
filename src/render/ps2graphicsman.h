@@ -1,4 +1,3 @@
-//Known file in project
 #ifndef RENDER_PS2GRAPHICSMAN_H
 #define RENDER_PS2GRAPHICSMAN_H
 

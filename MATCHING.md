@@ -11,12 +11,12 @@ Snapshot as of 2026-12-09.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 12,517 | 82.86% |
+| Matching | 12,521 | 82.89% |
 | Partial | 372 | 2.46% |
-| Not started | 2,217 | 14.68% |
+| Not started | 2,213 | 14.65% |
 | **Total** | **15,106** | |
 
-Code matched: 2,136,120 of 3,333,504 bytes (64.08%).
+Code matched: 2,136,336 of 3,333,504 bytes (64.09%).
 
 ## Per-file summary
 
@@ -272,6 +272,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ai/ridercollide` | 10 | 3 | 3 | 16 |
 | `animation/mdfarchive` | 13 | 0 | 0 | 13 |
 | `camera/trigger/cameratriggeractions` | 13 | 0 | 0 | 13 |
+| `fe/fereal` | 12 | 1 | 0 | 13 |
 | `fe/festatenethelppopup` | 13 | 0 | 0 | 13 |
 | `fe/festatetitle` | 13 | 0 | 0 | 13 |
 | `fe/ovstateprofile` | 12 | 1 | 0 | 13 |
@@ -290,7 +291,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `be/be` | 12 | 0 | 0 | 12 |
 | `be/beintsavefile` | 11 | 1 | 0 | 12 |
 | `camera/race/midslightsidechasealgo` | 12 | 0 | 0 | 12 |
-| `fe/fereal` | 11 | 1 | 0 | 12 |
 | `inline/effectmodifier_360C98` | 12 | 0 | 0 | 12 |
 | `inline/festatenetcreate_1E0CA0` | 12 | 0 | 0 | 12 |
 | `inline/plants_3964F8` | 12 | 0 | 0 | 12 |
@@ -484,6 +484,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `dirtysock/dirtydnas` | 4 | 1 | 0 | 5 |
 | `dirtysock/protoname-e` | 5 | 0 | 0 | 5 |
 | `dirtysock/protoping-e` | 5 | 0 | 0 | 5 |
+| `inline/bankmanager_2B9EB0` | 5 | 0 | 0 | 5 |
 | `inline/bezierman_394B78` | 5 | 0 | 0 | 5 |
 | `inline/fepopupscreenpos_1DEDE8` | 5 | 0 | 0 | 5 |
 | `inline/lightman_394C40` | 5 | 0 | 0 | 5 |
@@ -1312,14 +1313,12 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_UnknownLib/func_0042E418` | 1 | 0 | 0 | 1 |
 | `ai/control/bumpcontrol` | 1 | 0 | 0 | 1 |
 | `animation/dcmpmain` | 1 | 0 | 1 | 2 |
-| `apt/aptfe` | 1 | 0 | 0 | 1 |
 | `bx/meminfoman` | 1 | 0 | 0 | 1 |
 | `fe/ovstatetrophy` | 1 | 0 | 0 | 1 |
 | `inline/aifwddiff_340970` | 1 | 0 | 0 | 1 |
 | `inline/aivisualeffectsman_2F8340` | 1 | 0 | 0 | 1 |
 | `inline/animcombo_361D88` | 1 | 0 | 0 | 1 |
 | `inline/appman_320920` | 1 | 0 | 0 | 1 |
-| `inline/bankmanager_2B9F88` | 1 | 0 | 0 | 1 |
 | `inline/beintnetwork_15C660` | 1 | 0 | 0 | 1 |
 | `inline/beintnewrace_15BC70` | 1 | 0 | 0 | 1 |
 | `inline/beintscore_15C738` | 1 | 0 | 0 | 1 |
@@ -4742,22 +4741,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 0 matching, 0 partial, 1 not started (1 total)
 
 ### `_Unknown/func_002B9E20`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_002B9EB0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_002B9EC8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_002B9EE8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_002B9F08`
 
 0 matching, 0 partial, 1 not started (1 total)
 
@@ -12231,14 +12214,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cRiderAnimBase::getAIAnimName(tAIAnimID) const` | Matching | 87.50% | 32 |
 | `cAIAnimEventMap::func_00311860(tAIAnimID)` | Matching | 72.50% | 16 |
 
-### `apt/aptfe`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cRealFE::cRealFE(void)` | Matching | 100.00% | 104 |
-
 ### `be/be`
 
 12 matching, 0 partial, 0 not started (12 total)
@@ -14674,10 +14649,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/fereal`
 
-11 matching, 1 partial, 0 not started (12 total)
+12 matching, 1 partial, 0 not started (13 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `cRealFE::cRealFE(void)` | Matching | 100.00% | 104 |
 | `tUnknownFEUISound::tUnknownFEUISound(void)` | Matching | 100.00% | 56 |
 | `cRealFE::loseFocus` | Matching | 99.92% | 104 |
 | `cRealFE::purgeCharAnimations` | Matching | 99.91% | 128 |
@@ -16577,13 +16553,17 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cAvaSplineModifier::getTransformType(void) const` | Matching | 0.00% | 8 |
 | `cAvaSplineModifier::getRootTransform` | Matching | 0.00% | 8 |
 
-### `inline/bankmanager_2B9F88`
+### `inline/bankmanager_2B9EB0`
 
-1 matching, 0 partial, 0 not started (1 total)
+5 matching, 0 partial, 0 not started (5 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `cBankManager::BANK_Handle(int)` | Matching | 100.00% | 48 |
+| `cBankManager::BANK_Status(int)` | Matching | 0.00% | 24 |
+| `cBankManager::BANK_Used(int)` | Matching | 0.00% | 32 |
+| `cBankManager::BANK_Loading(int)` | Matching | 0.00% | 32 |
+| `cBankManager::BANK_InUse(int)` | Matching | 0.00% | 128 |
+| `cBankManager::BANK_Handle(int)` | Matching | 0.00% | 48 |
 
 ### `inline/banksys_2B9FB8`
 

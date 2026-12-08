@@ -64,6 +64,16 @@ int D_004A19DC = 0;
 const char* D_004A19E0 = D_004A1408; // the last movie's two sound tracks
 const char* D_004A19E4 = D_004A1408;
 
+INCLUDE_ASM("fe/fereal", __7cRealFE);
+#ifdef SKIP_ASM
+cRealFE::cRealFE()
+{
+    mpMoviePlayer = 0;
+    mMovieSkippable = false;
+    mWaitRenderNum = 0;
+}
+#endif
+
 INCLUDE_ASM("fe/fereal", _$_7cRealFE);
 #ifdef SKIP_ASM
 cRealFE::~cRealFE()

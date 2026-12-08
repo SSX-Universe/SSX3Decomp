@@ -1,10 +1,19 @@
 #ifndef SOUND_BANKMANAGER_H
 #define SOUND_BANKMANAGER_H
 
+#pragma interface
+
 #include "common.h"
 #include "snd.h"
 #include "sound/asyncsys.h"
 #include "sound/bankmonitor.h"
+
+// PSP name and values.
+enum eBankStatus {
+    EMPTY = 0,
+    USED = 1,
+    LOADING = 2,
+};
 
 // One loaded sound bank. Size 0x60. Only the members used by decompiled code are declared.
 
@@ -59,16 +68,36 @@ public:
     void BANK_SyncLoad(int Bank, char* pFilename, int memflags);
     void BANK_DeallocMem(int Bank);
     void BANK_AsyncLoad(int Bank, char* pFilename, int memflags);
-    int BANK_Handle(int Bank); // the bank's handle, or -1 while it isn't loaded
-    // The same test, expanded in place (cSSXAudio::UnAttachAudioBank); no source name.
-    bool isBankReady(int Bank) const { return mBank[Bank].mBankStatus == 1; }
+    // PSP names; inline in July 17 too.
+    eBankStatus BANK_Status(int Bank) { return (eBankStatus)mBank[Bank].mBankStatus; }
+    int BANK_Used(int Bank) { return mBank[Bank].mBankStatus == USED; }
+    int BANK_Loading(int Bank) { return mBank[Bank].mBankStatus == LOADING; }
+    // Whether a sound from the loaded bank is still playing.
+    int BANK_InUse(int Bank)
+    {
+        SNDSYS_entercritical();
+        int inUse = 0;
+        if (BANK_Used(Bank)) {
+            inUse = SNDbankinuse(BANK_Handle(Bank)) == 1;
+        }
+        SNDSYS_leavecritical();
+        return inUse;
+    }
+    // The bank's handle, or -1 while it isn't loaded.
+    int BANK_Handle(int Bank)
+    {
+        if (BANK_Used(Bank)) {
+            return mBank[Bank].mBankHandle;
+        }
+        return -1;
+    }
     // One variable holds the ready flag and then the handle. That is what keeps retail's two-armed branch:
     // with a separate result, GCC moves the -1 above the test (cSSXAudio::UpdateTrackBanks and
     // UnAttachAudioBank then share one fade-time register instead of reloading it). An equivalent form,
     // not a known original statement.
     int getBankHandle(int Bank)
     {
-        int handle = isBankReady(Bank);
+        int handle = BANK_Used(Bank);
         if (handle) {
             handle = mBank[Bank].mBankHandle;
         } else {

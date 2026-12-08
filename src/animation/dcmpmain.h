@@ -1,4 +1,3 @@
-//Known file in project
 #ifndef ANIMATION_DCMPMAIN_H
 #define ANIMATION_DCMPMAIN_H
 

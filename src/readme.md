@@ -962,3 +962,72 @@ world/tDataFormatPSP.h                           -> world/tDataFormatPS2.h  (not
 ```
 
 </details>
+
+### Checked against the PS2 builds (2026-12-09)
+Each PSP name was checked against the PS2 builds (retail, July 17, September 11, the Korean demo, the PS2 demo). The checks were file-name strings, class names and our symbols. Only a handful of the PSP-specific files have a PS2 counterpart:
+
+```txt
+Same file on the PS2 (already in src):
+  bx/ps2main.cpp, input/ps2pad.cpp, movie/ps2/ps2videodriver.cpp, render/ps2bezierman.cpp/.h,
+  render/ps2graphicsman.cpp/.h, render/ps2lightman.cpp/.h, sound/ps2soundman.cpp/.h,
+  visualfx/ps2lensfx.cpp, world/ps2chunkresolve.cpp,
+  dirtysock/dirtylibps2.c, dirtysock/netconnps2.c (in dirtysock/, not dirtysock/ps2/)
+A PS2 counterpart under another name:
+  render/pspdeferman.cpp           -> render/bxps2deferman.cpp (retail path string; class cPS2DeferManager)
+  render/irradiance_psp.cpp/.h     -> render/irradiance.cpp/.h (no platform suffix on the PS2)
+  visualfx/pspvisualeffectsman.cpp -> visualfx/visualeffectsman.cpp (class cPS2VisualEffectsMan)
+  visualfx/pspaivisualeffectsman.cpp -> visualfx/aivisualeffectsman.cpp
+  decoder/psp/rcmp_psp_sony_codec.cpp -> the PS2 has class PS2_SONY_CODEC_INTERNAL; its file name isn't known
+  render/psptextureman.cpp         -> the PS2 has class cPS2TextureManager; its file name isn't known
+No PS2 counterpart found (treat as PSP-only):
+  av/psp/* (audio player, AV player, MPEG streamer), bx/pspPrxLoad.cpp, the other dirtysock/psp files
+  (dirtyaddr, dirtyerr, dirtynet, adhoc, inet), lib/psp/*, network/PSPLobbyLanMgr.cpp,
+  render/pspdetailsystem.cpp, render/pspgraphicsdefines.h, render/pspgraphicsutils.cpp,
+  render/pspscreentint.cpp, render/pspswclipmgr.cpp/.h, sceePspGu_List_inl.h, shape/psp/*,
+  world/tDataFormatPSP.h
+```
+The placeholder movie/ps2videodriver.cpp was deleted as well. Only the OPM demo has that path; retail uses movie/ps2/ps2videodriver.cpp.
+
+## Confirmed PSP-only files
+These names are listed in the PSP section above, but the files belong only to SSX On Tour, so they have no placeholder in `src`. The placeholders were deleted on 2026-12-09. For each one, its file name and its class and function names show up in the PSP binaries, and in none of the PS2 builds (retail, July 17, September 11, the Korean demo, the PS2 demo).
+
+```txt
+apt/aptcallbacks.cpp            Apt UI (On Tour's front end; the PS2 uses cUI)
+apt/aptcallbacks.h
+apt/aptfe.cpp                   PSP cAptFE; its PS2 counterpart is cRealFE in fe/fereal.cpp
+apt/aptfontmanager.cpp
+apt/aptfontmanager.h
+apt/aptingameui.cpp
+apt/aptingameui.h
+apt/aptloadingscreen.h
+apt/aptmanager.cpp
+apt/aptmanager.h
+apt/aptrendering.cpp
+apt/aptrendering.h
+apt/apturldecoder.cpp
+apt/apturldecoder.h
+apt/apturlencoder.cpp
+apt/apturlencoder.h
+av/cmn/avsubtitle.cpp           PSP video subtitles
+lib/cmn/interfaceimp.cpp        PSP library
+lib/cmn/interfaceimp.h
+lib/cmn/memcard_memvectors.cpp  PSP memory card library
+lib/cmn/memcard_utilities.cpp
+main/heatresults.cpp            On Tour's metagame (cMetaGame, heat results, the mg* game modes)
+main/metagame.h
+main/mgbestofx.cpp
+main/mgdblelimqlf.cpp
+main/mghelpers.cpp
+main/mgshrd.cpp
+main/mgshrd.h
+main/mgsngrace.cpp
+main/mgxrndtot.cpp
+network/LobbyLanMgr.cpp         PSP ad-hoc LAN lobby
+network/LobbyLanMgr.h
+sound/pocketdj/PocketDJ.h       PSP Pocket DJ
+sound/pocketdj/pocketDJ.cpp
+sound/pocketdj/pocketDJFifa.cpp
+trc/PowerMgr.cpp                PSP TRC (technical requirements) handling
+trc/ProductCode.cpp
+trc/trc.cpp
+```

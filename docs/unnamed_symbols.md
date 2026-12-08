@@ -516,7 +516,7 @@ No PSP or July 17 symbol (the retail game never builds a quad tree, so the PSP h
 - `cObjectInterface::func_002D1A78(tInstanceRecord*)` passes the instance to cWScriptMan::func_0030A610 (its init script); cInstanceNode::runInitScript calls it.
 ## cRealFE merge (2026-11-30)
 
-- `cAptFE` (an early PSP-mapped name) and `cRealFE` are one class, `cRealFE` (fe/fereal.h; manager ruling: the July 17 prototype has `_vt$7cRealFE` and the cRealFE inlines, and no cAptFE). Its constructor stays in the apt/aptfe unit.
+- `cAptFE` (an early PSP-mapped name) and `cRealFE` are one class, `cRealFE` (fe/fereal.h; manager ruling: the July 17 prototype has `_vt$7cRealFE` and the cRealFE inlines, and no cAptFE). Its constructor is the first function of fe/fereal (the apt/aptfe unit was merged into it on 2026-12-09).
 - 0x00245730 was named `cAptFE::getControlConfig`, but it is a UI state's screen setup in a cUIState vtable (D_0047C7A8), so it is back to `func_00245730`.
 - `func_003FF8F0` (include/libpad.h): pad library call that closes a port; cPS2PadDevice's destructor calls it.
 - `D_004A55B8` (t2Vector, .sbss, zero): the screen point that cSplashManager drops and crystals are pushed away from (tDrop::update, tCrystal::update).

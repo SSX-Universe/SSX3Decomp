@@ -283,8 +283,7 @@ segments:
       - [0xa13c0, cpp, fe/feridermanager]
       - [0xa1648, cpp, _Unknown/cFEFlowState]
       - [0xa1720, cpp, _Unknown/cFECustom]
-      - [0xa2ce8, cpp, apt/aptfe]
-      - [0xa2d50, cpp, fe/fereal]
+      - [0xa2ce8, cpp, fe/fereal]
       - [0xa3f38, cpp, fe/fesound]
       - [0xa4050, cpp, fe/festateselectmultiplayermode]
       - [0xa4218, cpp, fe/festatempcircuit]
@@ -843,11 +842,7 @@ segments:
       - [0x1bae18, cpp, _Unknown/func_002B9E18]  # needs to be sorted
       - [0x1bae20, cpp, _Unknown/func_002B9E20]  # needs to be sorted
       - [0x1bae28, cpp, inline/asyncsys_2B9E28]
-      - [0x1baeb0, cpp, _Unknown/func_002B9EB0]  # needs to be sorted
-      - [0x1baec8, cpp, _Unknown/func_002B9EC8]  # needs to be sorted
-      - [0x1baee8, cpp, _Unknown/func_002B9EE8]  # needs to be sorted
-      - [0x1baf08, cpp, _Unknown/func_002B9F08]  # needs to be sorted
-      - [0x1baf88, cpp, inline/bankmanager_2B9F88]  # needs to be sorted
+      - [0x1baeb0, cpp, inline/bankmanager_2B9EB0]
       - [0x1bafb8, cpp, inline/banksys_2B9FB8]
       - [0x1baff8, cpp, _Unknown/func_002B9FF8]  # needs to be sorted
       - [0x1bb208, cpp, _Unknown/func_002BA208]  # needs to be sorted
