@@ -247,26 +247,26 @@ void cFEStateNetHelpPopup::clear()
 }
 #endif
 
-INCLUDE_ASM("fe/festatenethelppopup", func_001DA510__20cFEStateNetHelpPopupiUii);
+INCLUDE_ASM("fe/festatenethelppopup", setOption__20cFEStateNetHelpPopupiUii);
 #ifdef SKIP_ASM
-void cFEStateNetHelpPopup::func_001DA510(int index, unsigned int stringID, int object)
+void cFEStateNetHelpPopup::setOption(int index, unsigned int stringID, int object)
 {
     muiOptions[index] = stringID;
     meObject[index] = object;
 }
 #endif
 
-INCLUDE_ASM("fe/festatenethelppopup", func_001DA528__20cFEStateNetHelpPopupi);
+INCLUDE_ASM("fe/festatenethelppopup", setNumHelpOptions__20cFEStateNetHelpPopupi);
 #ifdef SKIP_ASM
-void cFEStateNetHelpPopup::func_001DA528(int numOptions)
+void cFEStateNetHelpPopup::setNumHelpOptions(int numOptions)
 {
     miNumOptions = numOptions;
 }
 #endif
 
-INCLUDE_ASM("fe/festatenethelppopup", func_001DA530__20cFEStateNetHelpPopupiUi);
+INCLUDE_ASM("fe/festatenethelppopup", setDescription__20cFEStateNetHelpPopupiUi);
 #ifdef SKIP_ASM
-void cFEStateNetHelpPopup::func_001DA530(int index, unsigned int stringID)
+void cFEStateNetHelpPopup::setDescription(int index, unsigned int stringID)
 {
     muiDescription[index] = stringID;
 }

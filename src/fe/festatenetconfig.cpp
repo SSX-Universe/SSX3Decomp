@@ -653,14 +653,14 @@ INCLUDE_ASM("fe/festatenetconfig", func_001DE868__17cFEStateNetConfigP8cUIState)
 void cFEStateNetConfig::func_001DE868(cUIState* popup)
 {
     cFEStateNetHelpPopup* help = static_cast<cFEStateNetHelpPopup*>(popup);
-    help->func_001DA528(5);
+    help->setNumHelpOptions(5);
     help->muiScreenName = GetHashValue32("kT_HELP200NetworkConfig");
-    help->func_001DA530(0, GetHashValue32("kT_HELP200NetworkConfigMessage"));
-    help->func_001DA510(0, GetHashValue32("kT_HELPCmnChangeHighlight"), 3);
-    help->func_001DA510(1, GetHashValue32("kT_HELPCmnToggleHighlight"), 4);
-    help->func_001DA510(2, GetHashValue32("kT_HELPCmnSelectHighlight"), 0);
-    help->func_001DA510(3, GetHashValue32("kT_HELP200Refresh"), 2);
-    help->func_001DA510(4, GetHashValue32("kT_HELPCmnPrevious"), 1);
+    help->setDescription(0, GetHashValue32("kT_HELP200NetworkConfigMessage"));
+    help->setOption(0, GetHashValue32("kT_HELPCmnChangeHighlight"), 3);
+    help->setOption(1, GetHashValue32("kT_HELPCmnToggleHighlight"), 4);
+    help->setOption(2, GetHashValue32("kT_HELPCmnSelectHighlight"), 0);
+    help->setOption(3, GetHashValue32("kT_HELP200Refresh"), 2);
+    help->setOption(4, GetHashValue32("kT_HELPCmnPrevious"), 1);
 }
 #endif
 

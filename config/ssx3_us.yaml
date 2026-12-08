@@ -425,7 +425,6 @@ segments:
       - [0xde440, cpp, _Unknown/func_001DD440]  # needs to be sorted
       - [0xde4c0, cpp, _Unknown/___t9AbortMenu1ZQ217cDebugLobbyScreen16OnAbortChallenge]  # needs to be sorted
       - [0xde508, cpp, inline/feinput_1DD508]
-      - [0xde578, cpp, _Unknown/func_001DD578]  # needs to be sorted
       - [0xde580, cpp, _Unknown/func_001DD580]  # needs to be sorted
       - [0xde598, cpp, _Unknown/func_001DD598]  # needs to be sorted
       - [0xde5b8, cpp, _Unknown/func_001DD5B8]  # needs to be sorted
@@ -436,10 +435,7 @@ segments:
       - [0xde668, cpp, _Unknown/func_001DD668]  # needs to be sorted
       - [0xde670, cpp, _Unknown/func_001DD670]  # needs to be sorted
       - [0xde690, cpp, _Unknown/func_001DD690]  # needs to be sorted
-      - [0xde6a8, cpp, _Unknown/func_001DD6A8]  # needs to be sorted
-      - [0xde6e0, cpp, _Unknown/func_001DD6E0]  # needs to be sorted
-      - [0xde718, cpp, _Unknown/func_001DD718]  # needs to be sorted
-      - [0xde750, cpp, inline/festate_1DD750]  # needs to be sorted
+      - [0xde6a8, cpp, inline/festate_1DD6A8]  # needs to be sorted
       - [0xde778, cpp, _Unknown/func_001DD778]  # needs to be sorted
       - [0xde800, cpp, _Unknown/func_001DD800]  # needs to be sorted
       - [0xde840, cpp, _Unknown/func_001DD840]  # needs to be sorted
@@ -535,17 +531,8 @@ segments:
       - [0xe0780, cpp, _Unknown/func_001DF780]  # needs to be sorted
       - [0xe07c8, cpp, _Unknown/func_001DF7C8]  # needs to be sorted
       - [0xe0828, cpp, inline/festatenetcreate_1DF828]  # needs to be sorted
-      - [0xe0900, cpp, _Unknown/func_001DF900]  # needs to be sorted
-      - [0xe0960, cpp, _Unknown/func_001DF960]  # needs to be sorted
-      - [0xe0988, cpp, _Unknown/func_001DF988]  # needs to be sorted
-      - [0xe0990, cpp, _Unknown/func_001DF990]  # needs to be sorted
-      - [0xe0998, cpp, _Unknown/func_001DF998]  # needs to be sorted
-      - [0xe09a0, cpp, _Unknown/func_001DF9A0]  # needs to be sorted
-      - [0xe09a8, cpp, _Unknown/func_001DF9A8]  # needs to be sorted
-      - [0xe09b0, cpp, _Unknown/func_001DF9B0]  # needs to be sorted
-      - [0xe09c0, cpp, _Unknown/func_001DF9C0]  # needs to be sorted
-      - [0xe09c8, cpp, _Unknown/func_001DF9C8]  # needs to be sorted
-      - [0xe09d0, cpp, _Unknown/func_001DF9D0]  # needs to be sorted
+      - [0xe0900, cpp, _Unknown/cFEStateNetHelpPopup]  # needs to be sorted
+      - [0xe09b0, cpp, _Unknown/cFEStateCharEquip_1DF9B0]  # needs to be sorted
       - [0xe09d8, cpp, _Unknown/func_001DF9D8]  # needs to be sorted
       - [0xe0a10, cpp, _Unknown/func_001DFA10]  # needs to be sorted
       - [0xe0a70, cpp, _Unknown/cFEStateRewardGallery]
@@ -608,18 +595,7 @@ segments:
       - [0xe1c78, cpp, _Unknown/cFEStateAuthDNASError]
       - [0xe1c90, cpp, _Unknown/func_001E0C90]  # needs to be sorted
       - [0xe1c98, cpp, _Unknown/func_001E0C98]  # needs to be sorted
-      - [0xe1ca0, cpp, _Unknown/func_001E0CA0]  # needs to be sorted
-      - [0xe1cf8, cpp, inline/festatenetcreate_1E0CF8]  # needs to be sorted
-      - [0xe1d60, cpp, _Unknown/func_001E0D60]  # needs to be sorted
-      - [0xe1d68, cpp, _Unknown/func_001E0D68]  # needs to be sorted
-      - [0xe1da8, cpp, inline/festatenetcreate_1E0DA8]  # needs to be sorted
-      - [0xe1dd0, cpp, _Unknown/func_001E0DD0]  # needs to be sorted
-      - [0xe1dd8, cpp, _Unknown/func_001E0DD8]  # needs to be sorted
-      - [0xe1e18, cpp, inline/festatenetcreate_1E0E18]  # needs to be sorted
-      - [0xe1e40, cpp, _Unknown/func_001E0E40]  # needs to be sorted
-      - [0xe1e48, cpp, _Unknown/func_001E0E48]  # needs to be sorted
-      - [0xe1e88, cpp, _Unknown/func_001E0E88]  # needs to be sorted
-      - [0xe1e90, cpp, _Unknown/func_001E0E90]  # needs to be sorted
+      - [0xe1ca0, cpp, inline/festatenetcreate_1E0CA0]  # needs to be sorted
       - [0xe1e98, cpp, _Unknown/func_001E0E98]  # needs to be sorted
       - [0xe1ec0, cpp, _Unknown/func_001E0EC0]  # needs to be sorted
       - [0xe1ec8, cpp, _Unknown/func_001E0EC8]  # needs to be sorted

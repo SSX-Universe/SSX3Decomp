@@ -11,12 +11,12 @@ Snapshot as of 2026-12-08.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 12,136 | 80.34% |
+| Matching | 12,153 | 80.45% |
 | Partial | 363 | 2.40% |
-| Not started | 2,607 | 17.26% |
+| Not started | 2,590 | 17.15% |
 | **Total** | **15,106** | |
 
-Code matched: 2,109,936 of 3,333,504 bytes (63.29%).
+Code matched: 2,110,560 of 3,333,504 bytes (63.31%).
 
 ## Per-file summary
 
@@ -276,6 +276,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `camera/race/midslightsidechasealgo` | 12 | 0 | 0 | 12 |
 | `fe/fereal` | 11 | 1 | 0 | 12 |
 | `inline/effectmodifier_360C98` | 12 | 0 | 0 | 12 |
+| `inline/festatenetcreate_1E0CA0` | 12 | 0 | 0 | 12 |
 | `inline/plants_3964F8` | 12 | 0 | 0 | 12 |
 | `inline/uiicon_3A4E80` | 12 | 0 | 1 | 13 |
 | `intersect/intersect` | 12 | 0 | 0 | 12 |
@@ -379,6 +380,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `visualfx/transitions` | 8 | 0 | 1 | 9 |
 | `wscript/wscriptmission` | 8 | 0 | 0 | 8 |
 | `_Unknown/cAnimNode` | 7 | 0 | 0 | 7 |
+| `_Unknown/cFEStateNetHelpPopup` | 7 | 0 | 0 | 7 |
 | `_Unknown/cFloatingNode` | 7 | 0 | 0 | 7 |
 | `_Unknown/cListNode` | 7 | 0 | 0 | 7 |
 | `_Unknown/cWScriptCacheEntry` | 7 | 0 | 0 | 7 |
@@ -422,6 +424,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/festatebonusmaterial` | 6 | 0 | 0 | 6 |
 | `fe/festaterelogin` | 6 | 0 | 0 | 6 |
 | `inline/computer_143FF0` | 6 | 0 | 0 | 6 |
+| `inline/feinput_1DD508` | 6 | 0 | 0 | 6 |
 | `inline/festatenetcreate_1DF828` | 6 | 0 | 0 | 6 |
 | `inline/tube_396868` | 6 | 0 | 0 | 6 |
 | `intersect/nash` | 5 | 1 | 0 | 6 |
@@ -457,7 +460,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `dirtysock/dirtydnas` | 4 | 1 | 0 | 5 |
 | `dirtysock/protoname-e` | 5 | 0 | 0 | 5 |
 | `dirtysock/protoping-e` | 5 | 0 | 0 | 5 |
-| `inline/feinput_1DD508` | 5 | 0 | 0 | 5 |
 | `inline/loadscreens_243AE8` | 5 | 0 | 0 | 5 |
 | `inline/memcard_2D3788` | 5 | 0 | 0 | 5 |
 | `lib/spch/spchrslv` | 5 | 0 | 0 | 5 |
@@ -492,6 +494,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/cFECustom` | 4 | 0 | 2 | 6 |
 | `_Unknown/cFEFlowState` | 4 | 0 | 0 | 4 |
 | `_Unknown/cFEStateAuthDNAS` | 4 | 0 | 0 | 4 |
+| `_Unknown/cFEStateCharEquip_1DF9B0` | 4 | 0 | 0 | 4 |
 | `_Unknown/cFlexBridgeNode` | 4 | 0 | 0 | 4 |
 | `_Unknown/cGame_244A40` | 4 | 0 | 0 | 4 |
 | `_Unknown/cMeshAnimFrame` | 4 | 0 | 0 | 4 |
@@ -506,6 +509,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `dirtysock/cryptssc2` | 4 | 0 | 0 | 4 |
 | `fe/festateselectmultiplayermode` | 4 | 0 | 0 | 4 |
 | `inline/cVisualEffect_2F7BF0` | 4 | 0 | 0 | 4 |
+| `inline/festate_1DD6A8` | 4 | 0 | 0 | 4 |
 | `inline/game_244690` | 4 | 0 | 0 | 4 |
 | `inline/physicsmodifier_361488` | 4 | 0 | 0 | 4 |
 | `intersect/bxtree` | 4 | 0 | 0 | 4 |
@@ -844,8 +848,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_001DF6E8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001DF750` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001DF7C8` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_001DF960` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_001DF988` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001E0020` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001E0028` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001E01B0` | 1 | 0 | 0 | 1 |
@@ -868,11 +870,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_001E0BA8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001E0C90` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001E0C98` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_001E0D60` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_001E0DD0` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_001E0E40` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_001E0E88` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_001E0E90` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001E0E98` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001E0EC0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001E0EC8` | 1 | 0 | 0 | 1 |
@@ -1577,11 +1574,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `inline/event_268790` | 1 | 0 | 0 | 1 |
 | `inline/fadescreen_243A40` | 1 | 0 | 0 | 1 |
 | `inline/fepopup_1DDEE0` | 1 | 0 | 0 | 1 |
-| `inline/festate_1DD750` | 1 | 0 | 0 | 1 |
 | `inline/festatecharsetup_1DD8A0` | 1 | 0 | 0 | 1 |
-| `inline/festatenetcreate_1E0CF8` | 1 | 0 | 0 | 1 |
-| `inline/festatenetcreate_1E0DA8` | 1 | 0 | 0 | 1 |
-| `inline/festatenetcreate_1E0E18` | 1 | 0 | 0 | 1 |
 | `inline/flagnode_361750` | 1 | 0 | 0 | 1 |
 | `inline/frame_360D98` | 1 | 0 | 0 | 1 |
 | `inline/game_243838` | 1 | 0 | 0 | 1 |
@@ -2789,6 +2782,17 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFEStateAuthDNASError::updateSkip` | Matching | 100.00% | 8 |
 | `cFEStateAuthDNASError::func_001DE870` | Matching | 100.00% | 8 |
 
+### `_Unknown/cFEStateCharEquip_1DF9B0`
+
+4 matching, 0 partial, 0 not started (4 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cFEStateCharEquip::isEquipMode` | Matching | 100.00% | 16 |
+| `cFEStateCharEquip::isIconsLoaded` | Matching | 100.00% | 8 |
+| `cFEStateCharEquip::setCanSwitchEquipMode(int)` | Matching | 100.00% | 8 |
+| `cFEStateCharEquip::canSwitchEquipMode` | Matching | 100.00% | 8 |
+
 ### `_Unknown/cFEStateLodge_dtor`
 
 1 matching, 0 partial, 0 not started (1 total)
@@ -2808,6 +2812,20 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFEStateNet::func_001DE870` | Matching | 100.00% | 8 |
 | `cFEStateNet::fePathIsOnline` | Matching | 99.75% | 16 |
 | `cFEStateNet::func_001DE8A8` | Matching | 87.50% | 32 |
+
+### `_Unknown/cFEStateNetHelpPopup`
+
+7 matching, 0 partial, 0 not started (7 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cFEStateNetHelpPopup::~cFEStateNetHelpPopup(void)` | Matching | 100.00% | 40 |
+| `cFEStateNetHelpPopup::onLoseTransition` | Matching | 100.00% | 8 |
+| `cFEStateNetHelpPopup::setScreenName(unsigned int)` | Matching | 100.00% | 8 |
+| `cFEStateNetHelpPopup::setBottomText(unsigned int)` | Matching | 100.00% | 8 |
+| `cFEStateNetHelpPopup::setReferEventsToParent(int)` | Matching | 100.00% | 8 |
+| `cFEStateNetHelpPopup::getReferEventsToParent` | Matching | 100.00% | 8 |
+| `cFEStateNetHelpPopup::cFEStateNetHelpPopup(void)` | Matching | 95.83% | 96 |
 
 ### `_Unknown/cFEStateProfileSelect_onCreateScreen`
 
@@ -5511,10 +5529,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `ChallengeResponseMenu<cDebugLobbyScreen::OnAcceptChallenge, cDebugLobbyScreen::OnDeclineChallenge>::~ChallengeResponseMenu(void)` | Matching | 0.00% | 128 |
 
-### `_Unknown/func_001DD578`
-
-0 matching, 0 partial, 1 not started (1 total)
-
 ### `_Unknown/func_001DD580`
 
 1 matching, 0 partial, 0 not started (1 total)
@@ -5556,18 +5570,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 0 matching, 0 partial, 1 not started (1 total)
 
 ### `_Unknown/func_001DD690`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001DD6A8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001DD6E0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001DD718`
 
 0 matching, 0 partial, 1 not started (1 total)
 
@@ -6059,58 +6061,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `cFEStateLobbyMenu::~cFEStateLobbyMenu(void)` | Matching | 95.83% | 96 |
 
-### `_Unknown/func_001DF900`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001DF960`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cFEStateNetHelpPopup::~cFEStateNetHelpPopup(void)` | Matching | 100.00% | 40 |
-
-### `_Unknown/func_001DF988`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cFEStateNetHelpPopup::onLoseTransition` | Matching | 100.00% | 8 |
-
-### `_Unknown/func_001DF990`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001DF998`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001DF9A0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001DF9A8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001DF9B0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001DF9C0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001DF9C8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001DF9D0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
 ### `_Unknown/func_001DF9D8`
 
 0 matching, 0 partial, 1 not started (1 total)
@@ -6418,62 +6368,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cFEStateNetAccountMem::onLoseTransition` | Matching | 100.00% | 8 |
-
-### `_Unknown/func_001E0CA0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001E0D60`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cFEStateCreateStep1::func_001DE870` | Matching | 100.00% | 8 |
-
-### `_Unknown/func_001E0D68`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001E0DD0`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cFEStateCreateStep2::func_001DE870` | Matching | 100.00% | 8 |
-
-### `_Unknown/func_001E0DD8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001E0E40`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cFEStateCreateDuplicate::func_001DE870` | Matching | 100.00% | 8 |
-
-### `_Unknown/func_001E0E48`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001E0E88`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cFEStateLogin::updateSkip` | Matching | 100.00% | 8 |
-
-### `_Unknown/func_001E0E90`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cFEStateLogin::func_001DE870` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_001E0E98`
 
@@ -20205,9 +20099,9 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFEStateNetHelpPopup::handleEvent(int, void *)` | Matching | 100.00% | 72 |
 | `cFEStateNetHelpPopup::onInputBegin(cUIInput *)` | Matching | 100.00% | 8 |
 | `cFEStateNetHelpPopup::onWidgetCreate(cUIThing *)` | Matching | 100.00% | 472 |
-| `cFEStateNetHelpPopup::func_001DA510(int, unsigned int, int)` | Matching | 100.00% | 24 |
-| `cFEStateNetHelpPopup::func_001DA528(int)` | Matching | 100.00% | 8 |
-| `cFEStateNetHelpPopup::func_001DA530(int, unsigned int)` | Matching | 100.00% | 16 |
+| `cFEStateNetHelpPopup::setOption(int, unsigned int, int)` | Matching | 100.00% | 24 |
+| `cFEStateNetHelpPopup::setNumHelpOptions(int)` | Matching | 100.00% | 8 |
+| `cFEStateNetHelpPopup::setDescription(int, unsigned int)` | Matching | 100.00% | 16 |
 | `cFEStateNetHelpPopup::onGainTransition(bool)` | Matching | 99.31% | 576 |
 | `cFEStateNetHelpPopup::createAndSetDescriptionString` | Matching | 98.50% | 296 |
 | `cFEStateNetHelpPopup::onUpdate` | Matching | 97.96% | 200 |
@@ -21501,7 +21395,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `inline/feinput_1DD508`
 
-5 matching, 0 partial, 0 not started (5 total)
+6 matching, 0 partial, 0 not started (6 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -21510,6 +21404,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFEInput::getKeyReady(void) const` | Matching | 0.00% | 8 |
 | `cFEInput::getVKey(void) const` | Matching | 0.00% | 8 |
 | `cFEInput::getAsciiKey(void) const` | Matching | 0.00% | 8 |
+| `cFEInput::getInput(void) const` | Matching | 0.00% | 8 |
 
 ### `inline/fepopup_1DDBC0`
 
@@ -21541,12 +21436,15 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `cFEPopupConfirm::setUsePreFE(bool)` | Matching | 0.00% | 8 |
 
-### `inline/festate_1DD750`
+### `inline/festate_1DD6A8`
 
-1 matching, 0 partial, 0 not started (1 total)
+4 matching, 0 partial, 0 not started (4 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `cFEState::cFEState(void)` | Matching | 0.00% | 56 |
+| `cFEState::cFEState(cUIEngine *)` | Matching | 0.00% | 56 |
+| `cFEState::cFEState(cUIEngine *, cUIState *)` | Matching | 0.00% | 56 |
 | `cFEState::~cFEState(void)` | Matching | 0.00% | 40 |
 
 ### `inline/festatecharsetup_1DD8A0`
@@ -21570,29 +21468,24 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFEStateNetCreateRoomPopup::getChannelName` | Matching | 0.00% | 8 |
 | `cFEStateNetCreateRoomPopup::getPassword` | Matching | 0.00% | 8 |
 
-### `inline/festatenetcreate_1E0CF8`
+### `inline/festatenetcreate_1E0CA0`
 
-1 matching, 0 partial, 0 not started (1 total)
+12 matching, 0 partial, 0 not started (12 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `cFEStateCreateStep1::cFEStateCreateStep1(void)` | Matching | 0.00% | 88 |
 | `cFEStateCreateStep1::~cFEStateCreateStep1(void)` | Matching | 0.00% | 104 |
-
-### `inline/festatenetcreate_1E0DA8`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
+| `cFEStateCreateStep1::func_001DE870` | Matching | 0.00% | 8 |
+| `cFEStateCreateStep2::cFEStateCreateStep2(void)` | Matching | 0.00% | 64 |
 | `cFEStateCreateStep2::~cFEStateCreateStep2(void)` | Matching | 0.00% | 40 |
-
-### `inline/festatenetcreate_1E0E18`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
+| `cFEStateCreateStep2::func_001DE870` | Matching | 0.00% | 8 |
+| `cFEStateCreateDuplicate::cFEStateCreateDuplicate(void)` | Matching | 0.00% | 64 |
 | `cFEStateCreateDuplicate::~cFEStateCreateDuplicate(void)` | Matching | 0.00% | 40 |
+| `cFEStateCreateDuplicate::func_001DE870` | Matching | 0.00% | 8 |
+| `cFEStateLogin::cFEStateLogin(void)` | Matching | 0.00% | 64 |
+| `cFEStateLogin::updateSkip` | Matching | 0.00% | 8 |
+| `cFEStateLogin::func_001DE870` | Matching | 0.00% | 8 |
 
 ### `inline/flagnode_361750`
 

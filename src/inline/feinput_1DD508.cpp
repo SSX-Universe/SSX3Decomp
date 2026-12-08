@@ -6,7 +6,7 @@
 #endif
 #include "fe/feinput.h"
 
-// Out-of-line copies of the inlines in fe/feinput.h: cFEInput's constructor, destructor and key getters (#pragma implementation).
+// Out-of-line copies of the inlines in fe/feinput.h: cFEInput's constructor, destructor, key getters and getInput (#pragma implementation).
 INCLUDE_ASM("inline/feinput_1DD508", __8cFEInput);
 
 INCLUDE_ASM("inline/feinput_1DD508", _$_8cFEInput);
@@ -16,3 +16,5 @@ INCLUDE_ASM("inline/feinput_1DD508", getKeyReady__C8cFEInput);
 INCLUDE_ASM("inline/feinput_1DD508", getVKey__C8cFEInput);
 
 INCLUDE_ASM("inline/feinput_1DD508", getAsciiKey__C8cFEInput);
+
+INCLUDE_ASM("inline/feinput_1DD508", getInput__C8cFEInput);

@@ -1056,14 +1056,14 @@ INCLUDE_ASM("fe/festateruleselect", func_001DE868__22cFEStateBraggingRightsP8cUI
 void cFEStateBraggingRights::func_001DE868(cUIState* popup)
 {
     cFEStateNetHelpPopup* help = static_cast<cFEStateNetHelpPopup*>(popup);
-    help->func_001DA528(4);
+    help->setNumHelpOptions(4);
     help->muiScreenName = GetHashValue32("kT_HELP65BraggingRights");
-    help->func_001DA530(0, GetHashValue32("kT_HELP65BraggingRightsMessage"));
-    help->func_001DA530(1, GetHashValue32("kT_HELP65BraggingRightsMessage2"));
-    help->func_001DA510(0, GetHashValue32("kT_HELPCmnToggleHighlight"), 4);
-    help->func_001DA510(1, GetHashValue32("kT_HELPCmnChangeHighlight"), 3);
-    help->func_001DA510(2, GetHashValue32("kT_HELP65Confirm"), 0);
-    help->func_001DA510(3, GetHashValue32("kT_HELP65Cancel"), 1);
+    help->setDescription(0, GetHashValue32("kT_HELP65BraggingRightsMessage"));
+    help->setDescription(1, GetHashValue32("kT_HELP65BraggingRightsMessage2"));
+    help->setOption(0, GetHashValue32("kT_HELPCmnToggleHighlight"), 4);
+    help->setOption(1, GetHashValue32("kT_HELPCmnChangeHighlight"), 3);
+    help->setOption(2, GetHashValue32("kT_HELP65Confirm"), 0);
+    help->setOption(3, GetHashValue32("kT_HELP65Cancel"), 1);
 }
 #endif
 

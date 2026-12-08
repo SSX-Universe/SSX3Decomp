@@ -1599,12 +1599,12 @@ INCLUDE_ASM("fe/festatenetaccount", func_001DE868__21cFEUseExistingAccountP8cUIS
 void cFEUseExistingAccount::func_001DE868(cUIState* state)
 {
     cFEStateNetHelpPopup* popup = static_cast<cFEStateNetHelpPopup*>(state);
-    popup->func_001DA528(3);
+    popup->setNumHelpOptions(3);
     popup->muiScreenName = GetHashValue32("kT_HELP204UseAnotherAccount");
-    popup->func_001DA530(0, GetHashValue32("kT_HELP204UseAnotherAccountMessage"));
-    popup->func_001DA510(0, GetHashValue32("kT_HELPCmnChangeHighlight"), 3);
-    popup->func_001DA510(1, GetHashValue32("kT_HELPCmnSelectHighlight"), 0);
-    popup->func_001DA510(2, GetHashValue32("kT_HELPCmnPrevious"), 1);
+    popup->setDescription(0, GetHashValue32("kT_HELP204UseAnotherAccountMessage"));
+    popup->setOption(0, GetHashValue32("kT_HELPCmnChangeHighlight"), 3);
+    popup->setOption(1, GetHashValue32("kT_HELPCmnSelectHighlight"), 0);
+    popup->setOption(2, GetHashValue32("kT_HELPCmnPrevious"), 1);
 }
 #endif
 
@@ -2106,14 +2106,14 @@ INCLUDE_ASM("fe/festatenetaccount", func_001DE868__21cFEStateSelectPersonaP8cUIS
 void cFEStateSelectPersona::func_001DE868(cUIState* state)
 {
     cFEStateNetHelpPopup* popup = static_cast<cFEStateNetHelpPopup*>(state);
-    popup->func_001DA528(4);
+    popup->setNumHelpOptions(4);
     popup->muiScreenName = GetHashValue32("kT_HELP220Persona");
-    popup->func_001DA530(0, GetHashValue32("kT_HELP220CreateName"));
-    popup->func_001DA530(1, GetHashValue32("kT_HELP220SelectName"));
-    popup->func_001DA510(0, GetHashValue32("kT_HELPCmnChangeHighlight"), 3);
-    popup->func_001DA510(1, GetHashValue32("kT_HELP220DeleteName"), 2);
-    popup->func_001DA510(2, GetHashValue32("kT_HELPCmnSelectHighlight"), 0);
-    popup->func_001DA510(3, GetHashValue32("kT_HELPCmnPrevious"), 1);
+    popup->setDescription(0, GetHashValue32("kT_HELP220CreateName"));
+    popup->setDescription(1, GetHashValue32("kT_HELP220SelectName"));
+    popup->setOption(0, GetHashValue32("kT_HELPCmnChangeHighlight"), 3);
+    popup->setOption(1, GetHashValue32("kT_HELP220DeleteName"), 2);
+    popup->setOption(2, GetHashValue32("kT_HELPCmnSelectHighlight"), 0);
+    popup->setOption(3, GetHashValue32("kT_HELPCmnPrevious"), 1);
 }
 #endif
 

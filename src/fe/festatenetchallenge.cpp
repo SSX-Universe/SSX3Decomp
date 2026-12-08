@@ -1548,12 +1548,12 @@ INCLUDE_ASM("fe/festatenetchallenge", func_001DE868__29cFEStateOnlineCharacterSe
 void cFEStateOnlineCharacterSelect::func_001DE868(cUIState* popup)
 {
     cFEStateNetHelpPopup* help = static_cast<cFEStateNetHelpPopup*>(popup);
-    help->func_001DA528(3);
+    help->setNumHelpOptions(3);
     help->muiScreenName = GetHashValue32("kT_HELP245SelectCharacter");
-    help->func_001DA530(0, GetHashValue32("kT_HELP245SelectCharacterMessage"));
-    help->func_001DA510(0, GetHashValue32("kT_HELP245ChangeCharacter"), 4);
-    help->func_001DA510(1, GetHashValue32("kT_HELP245SelectCharacterButton"), 0);
-    help->func_001DA510(2, GetHashValue32("kT_HELPCmnPrevious"), 1);
+    help->setDescription(0, GetHashValue32("kT_HELP245SelectCharacterMessage"));
+    help->setOption(0, GetHashValue32("kT_HELP245ChangeCharacter"), 4);
+    help->setOption(1, GetHashValue32("kT_HELP245SelectCharacterButton"), 0);
+    help->setOption(2, GetHashValue32("kT_HELPCmnPrevious"), 1);
 }
 #endif
 
@@ -2124,15 +2124,15 @@ INCLUDE_ASM("fe/festatenetchallenge", func_001DE868__16cFEStateChatRoomP8cUIStat
 void cFEStateChatRoom::func_001DE868(cUIState* popup)
 {
     cFEStateNetHelpPopup* help = static_cast<cFEStateNetHelpPopup*>(popup);
-    help->func_001DA528(6);
+    help->setNumHelpOptions(6);
     help->muiScreenName = GetHashValue32("kT_HELP235ChatRoom");
-    help->func_001DA530(0, GetHashValue32("kT_HELP235InitiateChallenge"));
-    help->func_001DA510(0, GetHashValue32("kT_HELP235ChangePlayer"), 3);
-    help->func_001DA510(1, GetHashValue32("kT_HELP235PlayerOptions"), 0);
-    help->func_001DA510(2, GetHashValue32("kT_HELP235TypeMessages"), 6);
-    help->func_001DA510(3, GetHashValue32("kT_BTNEAMessenger"), 2);
-    help->func_001DA510(4, GetHashValue32("kT_HELPCmnPrevious"), 1);
-    help->func_001DA510(5, GetHashValue32("kT_HELP235ScrollChat"), 8);
+    help->setDescription(0, GetHashValue32("kT_HELP235InitiateChallenge"));
+    help->setOption(0, GetHashValue32("kT_HELP235ChangePlayer"), 3);
+    help->setOption(1, GetHashValue32("kT_HELP235PlayerOptions"), 0);
+    help->setOption(2, GetHashValue32("kT_HELP235TypeMessages"), 6);
+    help->setOption(3, GetHashValue32("kT_BTNEAMessenger"), 2);
+    help->setOption(4, GetHashValue32("kT_HELPCmnPrevious"), 1);
+    help->setOption(5, GetHashValue32("kT_HELP235ScrollChat"), 8);
 }
 #endif
 

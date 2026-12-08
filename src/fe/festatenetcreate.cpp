@@ -616,16 +616,16 @@ INCLUDE_ASM("fe/festatenetcreate", func_001DE868__19cFEStateCreateStep1P8cUIStat
 void cFEStateCreateStep1::func_001DE868(cUIState* popup)
 {
     cFEStateNetHelpPopup* help = static_cast<cFEStateNetHelpPopup*>(popup);
-    help->func_001DA528(5);
+    help->setNumHelpOptions(5);
     help->muiScreenName = GetHashValue32("kT_HELP211CreateNewAccount");
-    help->func_001DA530(0, GetHashValue32("kT_HELP211UniqueName"));
-    help->func_001DA530(1, GetHashValue32("kT_HELP211Password"));
-    help->func_001DA530(2, GetHashValue32("kT_HELP211ValidEmail"));
-    help->func_001DA510(0, GetHashValue32("kT_HELPCmnChangeHighlight"), 3);
-    help->func_001DA510(1, GetHashValue32("kT_HELPCmnToggleHighlight"), 4);
-    help->func_001DA510(2, GetHashValue32("kT_HELPCmnSelectHighlight"), 0);
-    help->func_001DA510(3, GetHashValue32("kT_HELPCmnPrevious"), 1);
-    help->func_001DA510(4, GetHashValue32("kT_HELPCmnMembershipAgreement"), 2);
+    help->setDescription(0, GetHashValue32("kT_HELP211UniqueName"));
+    help->setDescription(1, GetHashValue32("kT_HELP211Password"));
+    help->setDescription(2, GetHashValue32("kT_HELP211ValidEmail"));
+    help->setOption(0, GetHashValue32("kT_HELPCmnChangeHighlight"), 3);
+    help->setOption(1, GetHashValue32("kT_HELPCmnToggleHighlight"), 4);
+    help->setOption(2, GetHashValue32("kT_HELPCmnSelectHighlight"), 0);
+    help->setOption(3, GetHashValue32("kT_HELPCmnPrevious"), 1);
+    help->setOption(4, GetHashValue32("kT_HELPCmnMembershipAgreement"), 2);
     help->muiBottomText = GetHashValue32("kT_HELP211Note");
 }
 #endif
@@ -1267,16 +1267,16 @@ INCLUDE_ASM("fe/festatenetcreate", func_001DE868__19cFEStateCreateStep2P8cUIStat
 void cFEStateCreateStep2::func_001DE868(cUIState* popup)
 {
     cFEStateNetHelpPopup* help = static_cast<cFEStateNetHelpPopup*>(popup);
-    help->func_001DA528(5);
+    help->setNumHelpOptions(5);
     help->muiScreenName = GetHashValue32("kT_HELP211CreateNewAccount");
-    help->func_001DA530(0, GetHashValue32("kT_HELP211UniqueName"));
-    help->func_001DA530(1, GetHashValue32("kT_HELP211Password"));
-    help->func_001DA530(2, GetHashValue32("kT_HELP211ValidEmail"));
-    help->func_001DA510(0, GetHashValue32("kT_HELPCmnChangeHighlight"), 3);
-    help->func_001DA510(1, GetHashValue32("kT_HELPCmnToggleHighlight"), 4);
-    help->func_001DA510(2, GetHashValue32("kT_HELPCmnSelectHighlight"), 0);
-    help->func_001DA510(3, GetHashValue32("kT_HELPCmnPrevious"), 1);
-    help->func_001DA510(4, GetHashValue32("kT_HELPCmnMembershipAgreement"), 2);
+    help->setDescription(0, GetHashValue32("kT_HELP211UniqueName"));
+    help->setDescription(1, GetHashValue32("kT_HELP211Password"));
+    help->setDescription(2, GetHashValue32("kT_HELP211ValidEmail"));
+    help->setOption(0, GetHashValue32("kT_HELPCmnChangeHighlight"), 3);
+    help->setOption(1, GetHashValue32("kT_HELPCmnToggleHighlight"), 4);
+    help->setOption(2, GetHashValue32("kT_HELPCmnSelectHighlight"), 0);
+    help->setOption(3, GetHashValue32("kT_HELPCmnPrevious"), 1);
+    help->setOption(4, GetHashValue32("kT_HELPCmnMembershipAgreement"), 2);
     help->muiBottomText = GetHashValue32("kT_HELP211Note");
 }
 #endif
@@ -1929,17 +1929,17 @@ INCLUDE_ASM("fe/festatenetcreate", func_001DE868__23cFEStateCreateDuplicateP8cUI
 void cFEStateCreateDuplicate::func_001DE868(cUIState* popup)
 {
     cFEStateNetHelpPopup* help = static_cast<cFEStateNetHelpPopup*>(popup);
-    help->func_001DA528(3);
+    help->setNumHelpOptions(3);
     if (mpAccount) {
         help->muiScreenName = GetHashValue32("kT_HELP212DuplicateAccountName");
-        help->func_001DA530(0, GetHashValue32("kT_HELP212DuplicateAccountNameMessage"));
+        help->setDescription(0, GetHashValue32("kT_HELP212DuplicateAccountNameMessage"));
     } else {
         help->muiScreenName = GetHashValue32("kT_HELP212DuplicatePersona");
-        help->func_001DA530(0, GetHashValue32("kT_HELP212DuplicatePersonaMessage"));
+        help->setDescription(0, GetHashValue32("kT_HELP212DuplicatePersonaMessage"));
     }
-    help->func_001DA510(0, GetHashValue32("kT_HELPCmnChangeHighlight"), 3);
-    help->func_001DA510(1, GetHashValue32("kT_HELPCmnSelectHighlight"), 0);
-    help->func_001DA510(2, GetHashValue32("kT_HELPCmnPrevious"), 1);
+    help->setOption(0, GetHashValue32("kT_HELPCmnChangeHighlight"), 3);
+    help->setOption(1, GetHashValue32("kT_HELPCmnSelectHighlight"), 0);
+    help->setOption(2, GetHashValue32("kT_HELPCmnPrevious"), 1);
 }
 #endif
 
@@ -2837,15 +2837,15 @@ INCLUDE_ASM("fe/festatenetcreate", func_001DE868__17cFEStateLobbyMenuP8cUIState)
 void cFEStateLobbyMenu::func_001DE868(cUIState* popup)
 {
     cFEStateNetHelpPopup* help = static_cast<cFEStateNetHelpPopup*>(popup);
-    help->func_001DA528(6);
+    help->setNumHelpOptions(6);
     help->muiScreenName = GetHashValue32("kT_HELP231MainLobby");
-    help->func_001DA530(0, GetHashValue32("kT_HELP231LobbyMessage"));
-    help->func_001DA510(0, GetHashValue32("kT_HELPCmnChangeHighlight"), 3);
-    help->func_001DA510(1, GetHashValue32("kT_HELPCmnToggleHighlight"), 4);
-    help->func_001DA510(2, GetHashValue32("kT_HELP231ScrollUserList"), 8);
-    help->func_001DA510(3, GetHashValue32("kT_HELP231EnterRoom"), 0);
-    help->func_001DA510(4, GetHashValue32("kT_BTNEAMessenger"), 2);
-    help->func_001DA510(5, GetHashValue32("kT_HELPCmnPrevious"), 1);
+    help->setDescription(0, GetHashValue32("kT_HELP231LobbyMessage"));
+    help->setOption(0, GetHashValue32("kT_HELPCmnChangeHighlight"), 3);
+    help->setOption(1, GetHashValue32("kT_HELPCmnToggleHighlight"), 4);
+    help->setOption(2, GetHashValue32("kT_HELP231ScrollUserList"), 8);
+    help->setOption(3, GetHashValue32("kT_HELP231EnterRoom"), 0);
+    help->setOption(4, GetHashValue32("kT_BTNEAMessenger"), 2);
+    help->setOption(5, GetHashValue32("kT_HELPCmnPrevious"), 1);
 }
 #endif
 
@@ -3197,13 +3197,13 @@ INCLUDE_ASM("fe/festatenetcreate", func_001DE868__26cFEStateNetCreateRoomPopupP8
 void cFEStateNetCreateRoomPopup::func_001DE868(cUIState* popup)
 {
     cFEStateNetHelpPopup* help = static_cast<cFEStateNetHelpPopup*>(popup);
-    help->func_001DA528(4);
+    help->setNumHelpOptions(4);
     help->muiScreenName = GetHashValue32("kT_HELP232CreateRoom");
-    help->func_001DA530(0, GetHashValue32("kT_HELP232CreateRoomMessage"));
-    help->func_001DA510(0, GetHashValue32("kT_HELPCmnChangeHighlight"), 3);
-    help->func_001DA510(1, GetHashValue32("kT_HELPCmnToggleHighlight"), 4);
-    help->func_001DA510(2, GetHashValue32("kT_HELPCmnSelectHighlight"), 0);
-    help->func_001DA510(3, GetHashValue32("kT_HELPCmnPrevious"), 1);
+    help->setDescription(0, GetHashValue32("kT_HELP232CreateRoomMessage"));
+    help->setOption(0, GetHashValue32("kT_HELPCmnChangeHighlight"), 3);
+    help->setOption(1, GetHashValue32("kT_HELPCmnToggleHighlight"), 4);
+    help->setOption(2, GetHashValue32("kT_HELPCmnSelectHighlight"), 0);
+    help->setOption(3, GetHashValue32("kT_HELPCmnPrevious"), 1);
 }
 #endif
 
@@ -3512,13 +3512,13 @@ INCLUDE_ASM("fe/festatenetcreate", func_001DE868__13cFEStateLoginP8cUIState);
 void cFEStateLogin::func_001DE868(cUIState* popup)
 {
     cFEStateNetHelpPopup* help = static_cast<cFEStateNetHelpPopup*>(popup);
-    help->func_001DA528(4);
+    help->setNumHelpOptions(4);
     help->muiScreenName = GetHashValue32("kT_HELP201SelectLoginType");
-    help->func_001DA530(0, GetHashValue32("kT_HELP201SelectLoginTypeMessage"));
-    help->func_001DA510(0, GetHashValue32("kT_HELPCmnChangeHighlight"), 3);
-    help->func_001DA510(1, GetHashValue32("kT_HELPCmnSelectHighlight"), 0);
-    help->func_001DA510(2, GetHashValue32("kT_HELPCmnPrevious"), 1);
-    help->func_001DA510(3, GetHashValue32("kT_HELPCmnMembershipAgreement"), 2);
+    help->setDescription(0, GetHashValue32("kT_HELP201SelectLoginTypeMessage"));
+    help->setOption(0, GetHashValue32("kT_HELPCmnChangeHighlight"), 3);
+    help->setOption(1, GetHashValue32("kT_HELPCmnSelectHighlight"), 0);
+    help->setOption(2, GetHashValue32("kT_HELPCmnPrevious"), 1);
+    help->setOption(3, GetHashValue32("kT_HELPCmnMembershipAgreement"), 2);
 }
 #endif
 
@@ -3581,13 +3581,13 @@ INCLUDE_ASM("fe/festatenetcreate", func_001DE868__22cFEStateOnlineMainMenuP8cUIS
 void cFEStateOnlineMainMenu::func_001DE868(cUIState* popup)
 {
     cFEStateNetHelpPopup* help = static_cast<cFEStateNetHelpPopup*>(popup);
-    help->func_001DA528(4);
+    help->setNumHelpOptions(4);
     help->muiScreenName = GetHashValue32("kT_HELP230OnlineMainMenu");
-    help->func_001DA530(0, GetHashValue32("kT_HELP230OnlineMainMenuMessage"));
-    help->func_001DA510(0, GetHashValue32("kT_HELPCmnChangeHighlight"), 3);
-    help->func_001DA510(1, GetHashValue32("kT_HELPCmnSelectHighlight"), 0);
-    help->func_001DA510(2, GetHashValue32("kT_BTNEAMessenger"), 2);
-    help->func_001DA510(3, GetHashValue32("kT_HELP230ReturnToMainMenu"), 1);
+    help->setDescription(0, GetHashValue32("kT_HELP230OnlineMainMenuMessage"));
+    help->setOption(0, GetHashValue32("kT_HELPCmnChangeHighlight"), 3);
+    help->setOption(1, GetHashValue32("kT_HELPCmnSelectHighlight"), 0);
+    help->setOption(2, GetHashValue32("kT_BTNEAMessenger"), 2);
+    help->setOption(3, GetHashValue32("kT_HELP230ReturnToMainMenu"), 1);
 }
 #endif
 
