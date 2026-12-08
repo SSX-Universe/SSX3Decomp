@@ -1,6 +1,7 @@
 #ifndef UI_UISTATE_H
 #define UI_UISTATE_H
 
+#pragma interface
 #include "common.h"
 #include "ui/uithing.h"
 #include "ui/uimenu.h"
@@ -58,9 +59,9 @@ public:
     cUIState* getParentState();
     unsigned int getHashName() const { return mHashName; }
     void setHashName(unsigned int hashName) { mHashName = hashName; }
-    void setCurrentCtrl(char ctrl);
-    char getCurrentCtrl();
-    void setAllCtrlBits(char bits);
+    void setCurrentCtrl(char ctrl) { mCurrentCtrl = ctrl; }
+    char getCurrentCtrl() { return mCurrentCtrl; }
+    void setAllCtrlBits(char bits) { mCtrlBits = bits; }
     unsigned int getMiscData() const { return miMiscData; }
     void setEnabled(bool enabled) { mAttrState.mEnabled = enabled; }
     void setFirstTime(bool firstTime) { mAttrState.mFirstTime = firstTime; }

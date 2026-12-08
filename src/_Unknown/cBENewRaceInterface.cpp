@@ -30,7 +30,7 @@ int cBENewRaceInterface::getNumberHumans() const
 }
 #endif
 
-INCLUDE_ASM("_Unknown/cBENewRaceInterface", func_0015BB68);
+INCLUDE_ASM("_Unknown/cBENewRaceInterface", getAIRiders_Num__C19cBENewRaceInterface);
 
 INCLUDE_ASM("_Unknown/cBENewRaceInterface", getNumberMission__C19cBENewRaceInterface);
 #ifdef SKIP_ASM

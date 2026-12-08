@@ -39,6 +39,7 @@ public:
     virtual ~cScriptObjEvent() {}
     virtual void OnStartObjectUse(int playerId);
     virtual void OnEndObjectUse(int playerId);
+    virtual int GetNumScriptEntities() { return 1; }
     void Update();
     bool IsMatchingEntity(cScriptPlayerEntity* entity, int type);
     // The sound at a script index and the number of the bank it comes from (PSP name).

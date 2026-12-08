@@ -29,6 +29,7 @@ class cSndPlayOpts : virtual public cSoundSys {
 public:
     cSndPlayOpts(eSOUNDDEF_MODE mode);
     ~cSndPlayOpts();
+    int OPTS_Instance();
     SNDPLAYOPTS* OPTS_Current();
     const t4Vector* OPTS_GetPos();
     bool OPTS_GetStaticPos();
@@ -104,6 +105,11 @@ public:
 // calls one out of line. sound/sndplayopts emits the out-of-line copies.
 #define SNDOPTS_MIN(a, b) ((a) < (b) ? (a) : (b))
 #define SNDOPTS_MAX(a, b) ((a) >= (b) ? (a) : (b))
+
+inline int cSndPlayOpts::OPTS_Instance()
+{
+    return mInst;
+}
 
 inline SNDPLAYOPTS* cSndPlayOpts::OPTS_Current()
 {
