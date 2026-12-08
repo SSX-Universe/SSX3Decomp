@@ -8,3 +8,5 @@
 
 // The implicit destructor's out-of-line copy (#pragma implementation of fe/debugfe.h).
 INCLUDE_ASM("inline/debugfe_1DCD00", _$_16cDebugMenuScreen);
+
+INCLUDE_ASM("inline/debugfe_1DCD00", _$_12ContinueMenu);

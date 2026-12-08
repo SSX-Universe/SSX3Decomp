@@ -33,6 +33,7 @@ public:
         Input = input;
         Pad = pad;
     }
+    cInput* getInput() { return Input; } // PSP name
 
     /* 0xDF0 */ cInput* Input; // PSP 0x1870
     /* 0xDF4 */ cPadDevice* Pad; // PSP 0x1874

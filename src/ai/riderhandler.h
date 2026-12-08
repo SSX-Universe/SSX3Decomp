@@ -1,5 +1,6 @@
 #ifndef AI_RIDERHANDLER_H
 #define AI_RIDERHANDLER_H
+#pragma interface
 
 #include "common.h"
 #include "ai/riderstates.h"

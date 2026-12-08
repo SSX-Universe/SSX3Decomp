@@ -86,6 +86,26 @@ public:
     void setPassUpdate(bool passUpdate) { mbPassUpdate = passUpdate; }
     void setReceivePrevCommand(bool receive) { mbReceivePrev = receive; }
     void setLayerOffset(int offset) { miLayerOffset = offset; }
+    void setMiscData(int data) { miMiscData = data; } // descriptive name
+    bool getPassUpdate() { return mbPassUpdate; }      // PSP name
+    int getDefaultOption() { return miDefaultOption; } // PSP name
+    bool getReceivePrevCommand() { return mbReceivePrev; } // PSP name
+    int getLayerOffset() { return miLayerOffset; }     // PSP name
+    void setBackgroundType(ePopupBackground type) { meBackgroundType = type; } // PSP name
+    ePopupBackground getBackgroundType() { return meBackgroundType; }         // PSP name
+    void setMaxCharacters(int maxChars) { miMaxChars = maxChars; } // descriptive name
+    int getMaxCharacters() { return miMaxChars; }                  // PSP name
+    void setMinBackgroundSize(float size) { mfMinSize = size; }    // descriptive name
+    float getMinBackgroundSize() { return mfMinSize; }             // PSP name
+    void setUseCenterAlignedOptions(bool center) { mbCenterOptions = center; } // descriptive name
+    bool getUseCenterAlignedOptions() { return mbCenterOptions; }              // PSP name
+    void setUseCenterAlignedText(bool center) { mbCenterText = center; }       // descriptive name
+    bool getUseCenterAlignedText() { return mbCenterText; }                    // PSP name
+    void setDeferEventsFlag(bool defer) { mbDeferEventsFlag = defer; } // descriptive name
+    bool getDeferEventsFlag() { return mbDeferEventsFlag; }            // descriptive name
+    tPopupElement* getPopupMessage() { return &mtMessage; }                // PSP name
+    tPopupElement* getPopupEntryBoxTitle() { return &mtEntryBoxTitle; }    // PSP name
+    tPopupElement* getPopupEntryBoxInitial() { return &mtEntryBoxInitial; } // PSP name
     // Each sets one element to an ASCII string, a wide string or a string ID (retail linkonce names).
     void setPopupMessage(const char* text)
     {
@@ -246,6 +266,9 @@ public:
     void func_001CAFC0(int unknown, int cost, int cash); // buying attribute levels (unnamed)
     void initBuySong(const char* name, int cost, int cash) { mInfo.initBuySong(name, cost, cash); }
     void initBuySongByCredit(const char* name, int credits) { mInfo.initBuySongByCredit(name, credits); }
+    void initBuyReward(int kind, const char* name, int cost, int cash) { mInfo.initBuyReward(kind, name, cost, cash); }
+    cBuyPopupInfo* getPopupInfo() { return &mInfo; } // PSP name
+    bool isAccept() { return mAccept; }              // PSP name
 
     /* 0x48 */ cBuyPopupInfo mInfo;
     /* 0x6C */ bool mAccept;
@@ -256,7 +279,13 @@ public:
     // PSP names and signatures.
     void getTextBoxSize(cUIText* text, const unsigned short* string, t3Vector& size);
     void getTextBoxSize(cUIText* text, const char* string, t3Vector& size);
+    cScreenPopup() : cUIState(0, 0) {}
     cScreenPopup(cUIEngine* engine, cUIState* parentState);
+    cPopupInfo* getPopupInfo() { return &info; }           // PSP name
+    void setPassUpdate(bool passUpdate) { mbPassUpdate = passUpdate; } // PSP name
+    bool getPassUpdate() { return mbPassUpdate; }          // PSP name
+    const char* getEntryBoxText() { return mszInputText; } // PSP name
+    bool isShowing() { return mbShowing; }                 // PSP name
     virtual ~cScreenPopup();
     virtual void onCreateScreen();
     virtual void onGainFocus(cUIState* previous);

@@ -23,3 +23,13 @@ INCLUDE_ASM("inline/game_244560", _$_19cGMFreestyleHandler);
 #ifdef SKIP_ASM
 cGMFreestyleHandler::~cGMFreestyleHandler() {}
 #endif
+
+INCLUDE_ASM("inline/game_244560", _$_14cGMRaceHandler);
+#ifdef SKIP_ASM
+cGMRaceHandler::~cGMRaceHandler() {}
+#endif
+
+INCLUDE_ASM("inline/game_244560", _$_16cGMMPRaceHandler);
+#ifdef SKIP_ASM
+cGMMPRaceHandler::~cGMMPRaceHandler() {}
+#endif
