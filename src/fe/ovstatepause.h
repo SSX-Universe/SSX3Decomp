@@ -1,5 +1,6 @@
 #ifndef FE_OVSTATEPAUSE_H
 #define FE_OVSTATEPAUSE_H
+#pragma interface
 
 #include "common.h"
 

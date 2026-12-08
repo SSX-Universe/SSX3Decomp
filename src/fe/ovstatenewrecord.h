@@ -1,5 +1,6 @@
 #ifndef FE_OVSTATENEWRECORD_H
 #define FE_OVSTATENEWRECORD_H
+#pragma interface
 
 #include "common.h"
 #include "fe/ovstates.h"

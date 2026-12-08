@@ -9,6 +9,7 @@
 // The in-game rewards list overlay. Only what decompiled code uses is declared.
 class cOVStateRewardsList : public cOVState {
 public:
+    cOVStateRewardsList(cUIEngine* engine, tOVStateEnum id) : cOVState(engine, id) {}
     void onCreateScreen();
     virtual void onWidgetEvent(cUIThing* widget, unsigned int event);
     virtual ~cOVStateRewardsList();
