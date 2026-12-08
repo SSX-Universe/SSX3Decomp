@@ -5,6 +5,7 @@
 
 #include "common.h"
 #include "ui/uiinput.h"
+#include "ui/uiscreen.h"
 
 class cInput;
 
@@ -71,6 +72,46 @@ public:
     /* 0x10 */ int miVKey;
     /* 0x14 */ int miAsciiKey;
     /* 0x18 */ cInput* mpInput;
+};
+
+// An on-screen keyboard screen (PSP name and members from its DWARF; the PSP's bools are ints here). Size 0x174.
+// Retail vtable 0x0046D1A0. Its code follows cFEInput's in retail, so it shares this header.
+class cScreenKeyboard : public cUIScreen {
+public:
+    cScreenKeyboard() : cUIScreen(0) {}
+    cScreenKeyboard(cUIState* state);
+    virtual bool onInput(const cUIInput* input);
+    void initScreenKeyboard(cUIScreen* screen);
+    // Descriptive names, after the members and cKeyboardPopup's cursorLeft and cursorRight.
+    char* getHiScoreName() { return mHiScoreName; }
+    int getCurrentKey() { return mCurrentKey; }
+    void setIncludeNumbers(int include) { mIncludeNumbers = include; }
+    void setIncludeShift(int include) { mIncludeShift = include; }
+    void setIncludeSpace(int include) { mIncludeSpace = include; }
+    void cursorRight()
+    {
+        int pos = mCursorPos + 1;
+        if (pos < mMaxChars) {
+            mCursorPos = pos;
+        }
+    }
+    void cursorLeft()
+    {
+        if (mCursorPos > 0) {
+            mCursorPos--;
+        }
+    }
+
+    /* 0x0D4 */ int mMaxChars;
+    /* 0x0D8 */ int mIncludeNumbers;
+    /* 0x0DC */ int mIncludeShift;
+    /* 0x0E0 */ int mIncludeSpace;
+    /* 0x0E4 */ int mShiftOn;
+    /* 0x0E8 */ int mFirstKey;
+    /* 0x0EC */ char mHiScoreName[64];
+    /* 0x12C */ char mPasswordText[64];
+    /* 0x16C */ int mCursorPos;
+    /* 0x170 */ int mCurrentKey;
 };
 
 #endif /* FE_FEINPUT_H */

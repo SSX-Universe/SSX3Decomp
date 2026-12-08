@@ -9,11 +9,11 @@ INCLUDE_ASM("_Unknown/cUILocaleInterface", _$_18cUILocaleInterface);
 
 INCLUDE_ASM("_Unknown/cUILocaleInterface", setDisplayMode__18cUILocaleInterfacec);
 #ifdef SKIP_ASM
-// Mode 2 turns on whatever func_001E1090 switches.
+// Mode 2 turns on the text character-count option.
 void cUILocaleInterface::setDisplayMode(char mode)
 {
     mDisplayMode = mode;
-    func_001E1090(mode == 2);
+    setTextNumCharFlag(mode == 2);
 }
 #endif
 

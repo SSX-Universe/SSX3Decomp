@@ -9,6 +9,7 @@
 // is declared.
 class cFEStateRelogin : public cFEStateLogin {
 public:
+    cFEStateRelogin();
     cFEStateRelogin(cUIEngine* engine);
     virtual ~cFEStateRelogin();
     virtual bool onLoseTransition();

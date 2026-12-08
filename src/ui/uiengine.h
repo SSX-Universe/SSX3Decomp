@@ -77,8 +77,7 @@ public:
     virtual void setLanguage(char language);
     virtual unsigned short* getStringByHash(unsigned int hash);
     virtual unsigned short* getStringByIndex(unsigned int index);
-    // Unnamed (see docs/unnamed_symbols.md).
-    void func_001E1090(bool enable);
+    void setTextNumCharFlag(bool flag); // PSP name
 
     /* 0x0 */ char mDisplayMode;
     /* 0x1 */ char mLanguage;
@@ -165,11 +164,11 @@ public:
 class cUICustomInterface {
 public:
     cUICustomInterface(cUIEngine* engine) : mpEngine(engine) {}
-    virtual ~cUICustomInterface();
-    virtual void onUpdate();
-    virtual bool onScreenEvent(cUIScreen* screen, unsigned int event);
-    virtual cUIState* getNextState(cUIState* state, int id);
-    virtual cUIState* getPrevState(cUIState* state, int id);
+    virtual ~cUICustomInterface() {}
+    virtual void onUpdate() {}
+    virtual bool onScreenEvent(cUIScreen* screen, unsigned int event) { return false; }
+    virtual cUIState* getNextState(cUIState* state, int id) { return 0; }
+    virtual cUIState* getPrevState(cUIState* state, int id) { return 0; }
 
     /* 0x0 */ cUIEngine* mpEngine;
     // vtable pointer at 0x4
