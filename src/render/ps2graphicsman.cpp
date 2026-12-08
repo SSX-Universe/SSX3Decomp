@@ -1411,9 +1411,9 @@ INCLUDE_ASM("render/ps2graphicsman", RenderSnowBoxFlakes__15cPS2GraphicsManRC12t
 
 INCLUDE_ASM("render/ps2graphicsman", RenderSnowBoxFluffs__15cPS2GraphicsManRC12tSnowBoxData);
 
-INCLUDE_ASM("render/ps2graphicsman", func_00381AD0);
+INCLUDE_ASM("render/ps2graphicsman", RenderLineStrip__15cPS2GraphicsManiPC18tUnknownMenuVertexi);
 
-INCLUDE_ASM("render/ps2graphicsman", func_00381F10);
+INCLUDE_ASM("render/ps2graphicsman", RenderSplineFast__15cPS2GraphicsManRC8t4MatrixRC5tARGBi);
 
 INCLUDE_ASM("render/ps2graphicsman", DrawSphere__15cPS2GraphicsManRC8t4VectorCfRC5tARGBi);
 

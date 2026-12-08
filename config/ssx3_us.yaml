@@ -1999,9 +1999,7 @@ segments:
       - [0x295b38, cpp, inline/garbageman_394B38]  # needs to be sorted
       - [0x295b68, cpp, _Unknown/func_00394B68]  # needs to be sorted
       - [0x295b70, cpp, _Unknown/func_00394B70]  # needs to be sorted
-      - [0x295b78, cpp, _Unknown/func_00394B78]  # needs to be sorted
-      - [0x295b80, cpp, _Unknown/func_00394B80]  # needs to be sorted
-      - [0x295b88, cpp, _Unknown/cBezierMan]
+      - [0x295b78, cpp, _Unknown/cBezierMan]
       - [0x295bc0, cpp, _Unknown/cPS2BezierMan]
       - [0x295c30, cpp, _Unknown/func_00394C30]  # needs to be sorted
       - [0x295c38, cpp, _Unknown/func_00394C38]  # needs to be sorted

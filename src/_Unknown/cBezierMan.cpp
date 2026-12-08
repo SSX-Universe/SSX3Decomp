@@ -1,6 +1,16 @@
 #include "common.h"
 #include "render/ps2bezierman.h"
 
+INCLUDE_ASM("_Unknown/cBezierMan", Reset__10cBezierMan);
+#ifdef SKIP_ASM
+void cBezierMan::Reset() {}
+#endif
+
+INCLUDE_ASM("_Unknown/cBezierMan", UpdatePatchesCache__10cBezierMan);
+#ifdef SKIP_ASM
+void cBezierMan::UpdatePatchesCache() {}
+#endif
+
 INCLUDE_ASM("_Unknown/cBezierMan", SetPatchDist__10cBezierManf);
 #ifdef SKIP_ASM
 void cBezierMan::SetPatchDist(float dist)
