@@ -1,3 +1,10 @@
 #include "common.h"
+#ifdef SKIP_ASM
+#pragma implementation "ai.h"
+#endif
+#include "ai/ai.h"
 
-INCLUDE_ASM("_Unknown/func_00144080", func_00144080);
+INCLUDE_ASM("_Unknown/func_00144080", getNumPlayers__3cAI);
+#ifdef SKIP_ASM
+// The out-of-line copy of the inline in ai/ai.h (#pragma implementation).
+#endif

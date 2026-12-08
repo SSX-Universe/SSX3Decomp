@@ -1,3 +1,10 @@
 #include "common.h"
+#ifdef SKIP_ASM
+#pragma implementation "rendertoggles.h"
+#endif
+#include "render/rendertoggles.h"
 
-INCLUDE_ASM("_Unknown/func_00396308", func_00396308);
+INCLUDE_ASM("_Unknown/func_00396308", DisableTextureRects__14cRenderToggles);
+#ifdef SKIP_ASM
+// The out-of-line copy of the inline in render/rendertoggles.h (#pragma implementation).
+#endif

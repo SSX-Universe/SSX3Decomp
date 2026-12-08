@@ -1,3 +1,10 @@
 #include "common.h"
+#ifdef SKIP_ASM
+#pragma implementation "screentint.h"
+#endif
+#include "render/screentint.h"
 
-INCLUDE_ASM("_Unknown/func_00396D70", func_00396D70);
+INCLUDE_ASM("_Unknown/func_00396D70", OverrideWP__11cScreenTint);
+#ifdef SKIP_ASM
+// The out-of-line copy of the inline in render/screentint.h (#pragma implementation).
+#endif

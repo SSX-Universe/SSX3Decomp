@@ -1,3 +1,6 @@
+#ifdef SKIP_ASM
+#pragma implementation "tube.h" // emits the header's vtables here, as before the header got #pragma interface
+#endif
 #include "render/tube.h"
 #include "common.h"
 #include "render/shadow.h"

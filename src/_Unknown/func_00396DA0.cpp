@@ -1,3 +1,10 @@
 #include "common.h"
+#ifdef SKIP_ASM
+#pragma implementation "screentint.h"
+#endif
+#include "render/screentint.h"
 
-INCLUDE_ASM("_Unknown/func_00396DA0", func_00396DA0);
+INCLUDE_ASM("_Unknown/func_00396DA0", ColourG__11cScreenTint);
+#ifdef SKIP_ASM
+// The out-of-line copy of the inline in render/screentint.h (#pragma implementation).
+#endif

@@ -1,3 +1,10 @@
 #include "common.h"
+#ifdef SKIP_ASM
+#pragma implementation "rendertoggles.h"
+#endif
+#include "render/rendertoggles.h"
 
-INCLUDE_ASM("_Unknown/func_00396458", func_00396458);
+INCLUDE_ASM("_Unknown/func_00396458", Prog2z__14cRenderToggles);
+#ifdef SKIP_ASM
+// The out-of-line copy of the inline in render/rendertoggles.h (#pragma implementation).
+#endif

@@ -1,228 +1,279 @@
-# File placement plan (scripts/propose_splits.py): 32 of 3467 asm/_Unknown game functions placed
+# File placement plan (scripts/propose_splits.py): 31 of 3435 asm/_Unknown game functions placed
 # why: class = class name, constants = uses that file's constants, callers = only called from that
 # file, july17 = July 17 prototype alignment (--july17), between = lies between functions of that file
 
-gap between be/bedbreward and be/bestatepre:
-    0x0015AEC0 func_0015AEC0                                                be/bedbreward  between
-    0x0015AF40 getRewardName__C11cBERewardDBii                              be/bedbreward  class
-    0x0015AFE8 func_0015AFE8                                                -  
-    0x0015B028 func_0015B028                                                -  
-    0x0015BB00 submit__18cBERewardInterface                                 -  
-    0x0015BB08 discard__18cBERewardInterface                                -  
-    0x0015BB10 writeToReplayFrame__12cBEInterfaceP15cReplayFramePtr         -  
-    0x0015BB18 readFromReplayFrame__12cBEInterfaceP15cReplayFramePtr        -  
-    0x0015BB20 purgeInterface__19cBENewRaceInterface                        -  
-    0x0015BB48 getNumberRiders__C19cBENewRaceInterface                      -  
-    0x0015BB58 getNumberHumans__C19cBENewRaceInterface                      -  
-    0x0015BB68 func_0015BB68                                                -  
-    0x0015BB78 getNumberMission__C19cBENewRaceInterface                     -  
-    0x0015BB88 setRaceTime__19cBENewRaceInterfacei                          -  
-    0x0015BB98 getRaceTime__C19cBENewRaceInterface                          -  
-    0x0015BBA8 func_0015BBA8                                                -  
-    0x0015BBB8 func_0015BBB8                                                -  
-    0x0015BBC8 func_0015BBC8                                                -  
-    0x0015BBD8 setLocationID__19cBENewRaceInterfacei                        -  
-    0x0015BBF0 setNextLocationID__19cBENewRaceInterfacei                    -  
-    0x0015BBF8 getNextLocationID__19cBENewRaceInterface                     -  
-    0x0015BC00 isDebugBAMLocation__19cBENewRaceInterface                    -  
-    0x0015BC08 setDebugNonBAMLocation__19cBENewRaceInterface                -  
-    0x0015BC10 setCmdLineTrack__19cBENewRaceInterfacePCc                    -  
-    0x0015BC30 getCmdLineTrack__C19cBENewRaceInterface                      -  
-    0x0015BC60 setNewRaceActive__19cBENewRaceInterfaceb                     -  
-    0x0015BC70 func_0015BC70                                                -  
-    0x0015BC88 purgeInterface__21cBENewPlayerInterface                      -  
-    0x0015BCB0 setNewPlayerActive__21cBENewPlayerInterfaceb                 -  
-    0x0015BCC0 func_0015BCC0__Fv                                            -  
-    0x0015BCC8 func_0015BCC8__Fv                                            -  
-    0x0015BCD0 purgeInterface__19cBEMissionInterface                        -  
-    0x0015BCF8 getNextSessionID__C19cBEMissionInterface                     -  
-    0x0015BD00 setNextSessionID__19cBEMissionInterfaceUi                    -  
-    0x0015BD08 setMissionActive__19cBEMissionInterfaceb                     -  
-    0x0015BD18 func_0015BD18                                                -  
-    0x0015BD30 purgeInterface__18cBEOptionInterface                         -  
-    0x0015BD58 func_0015BD58                                                -  
-    0x0015BE10 func_0015BE10                                                -  
-    0x0015BEC0 setUseMetricUnits__18cBEOptionInterfaceb                     -  
-    0x0015BEE8 setUseWidescreen__18cBEOptionInterfaceUc                     -  
-    0x0015BF10 setLanguage__18cBEOptionInterfaceUc                          -  
-    0x0015BF38 setBrightness__18cBEOptionInterfaceUc                        -  
-    0x0015BF60 setReplayOption__18cBEOptionInterfaceUc                      -  
-    0x0015BF88 getUseAutoLoad__18cBEOptionInterface                         -  
-    0x0015BF90 getLanguage__18cBEOptionInterface                            -  
-    0x0015BFA8 setSoundMode__18cBEOptionInterfaceUc                         -  
-    0x0015BFD0 setAudioMix__18cBEOptionInterfaceUc                          -  
-    0x0015BFF8 setRadioBigVolume__18cBEOptionInterfaceUc                    -  
-    0x0015C018 setCharacterVolume__18cBEOptionInterfaceUc                   -  
-    0x0015C040 setSFXVolume__18cBEOptionInterfaceUc                         -  
-    0x0015C068 setUseArcadeSFX__18cBEOptionInterfaceb                       -  
-    0x0015C090 setUseDJSpeechSFX__18cBEOptionInterfaceb                     -  
-    0x0015C0B8 setUseVOIP__18cBEOptionInterfaceb                            -  
-    0x0015C0E0 getSoundMode__18cBEOptionInterface                           -  
-    0x0015C0F8 getAudioMix__18cBEOptionInterface                            -  
-    0x0015C110 getRadioBigVolume__18cBEOptionInterface                      -  
-    0x0015C120 getCharacterVolume__18cBEOptionInterface                     -  
-    0x0015C130 getSFXVolume__18cBEOptionInterface                           -  
-    0x0015C148 getUseArcadeSFX__18cBEOptionInterface                        -  
-    0x0015C158 getUseDJSpeechSFX__18cBEOptionInterface                      -  
-    0x0015C170 getUseVOIP__18cBEOptionInterface                             -  
-    0x0015C188 setQuickKeyMessage__18cBEOptionInterfaceiPCc                 -  
-    0x0015C1B8 setHUDDetail__18cBEOptionInterfacei                          -  
-    0x0015C1E0 setVtDelta__18cBEOptionInterfacei                            -  
-    0x0015C1F0 setHzDelta__18cBEOptionInterfacei                            -  
-    0x0015C200 setOptionActive__18cBEOptionInterfaceb                       -  
-    0x0015C210 func_0015C210                                                -  
-    0x0015C228 reset__8cBERules                                             -  
-    0x0015C250 purgeInterface__19cBENetworkInterface                        -  
-    0x0015C278 setIsNetworkGame__19cBENetworkInterfaceb                     -  
-    0x0015C288 func_0015C288                                                -  
-    0x0015C298 setIsRankedGame__19cBENetworkInterfaceb                      -  
-    0x0015C2A8 func_0015C2A8                                                -  
-    0x0015C2B8 setIsHost__19cBENetworkInterfaceb                            -  
-    0x0015C2C8 func_0015C2C8                                                -  
-    0x0015C2D8 setPort__19cBENetworkInterfacei                              -  
-    0x0015C2E8 getPort__C19cBENetworkInterface                              -  
-    0x0015C2F8 setLatency__19cBENetworkInterfacef                           -  
-    0x0015C308 getLatency__C19cBENetworkInterface                           -  
-    0x0015C318 setPlayerID__19cBENetworkInterfacei                          -  
-    0x0015C328 getPlayerID__C19cBENetworkInterface                          -  
-    0x0015C338 setHostName__19cBENetworkInterfacePCc                        -  
-    0x0015C358 getHostName__C19cBENetworkInterface                          -  
-    0x0015C368 setGameName__19cBENetworkInterfacePCc                        -  
-    0x0015C388 getGameName__C19cBENetworkInterface                          -  
-    0x0015C398 setPassword__19cBENetworkInterfacePCc                        -  
-    0x0015C3B8 getPassword__C19cBENetworkInterface                          -  
-    0x0015C3C8 setNetworkActive__19cBENetworkInterfaceb                     -  
-    0x0015C3D8 func_0015C3D8__19cBENetworkInterfacei                        -  
-    0x0015C3E8 func_0015C3E8__C19cBENetworkInterface                        -  
-    0x0015C3F8 func_0015C3F8__19cBENetworkInterfacei                        -  
-    0x0015C408 func_0015C408__C19cBENetworkInterface                        -  
-    0x0015C418 func_0015C418__19cBENetworkInterfaceRC21tUnknownNetworkRecord -  
-    0x0015C4D0 func_0015C4D0__C19cBENetworkInterface                        -  
-    0x0015C4E0 func_0015C4E0__19cBENetworkInterfaceRC21tUnknownNetworkRecord -  
-    0x0015C598 func_0015C598__C19cBENetworkInterface                        -  
-    0x0015C5A8 func_0015C5A8__19cBENetworkInterface                         -  
-    0x0015C5B8 func_0015C5B8__19cBENetworkInterface                         -  
-    0x0015C5C8 setOpponentAttributes__19cBENetworkInterfacePCUc             -  
-    0x0015C600 getOpponentAttributes__C19cBENetworkInterface                -  
-    0x0015C610 getRankedGameCharacterLevel__19cBENetworkInterface           -  
-    0x0015C618 getOverallOpponentLevel__C19cBENetworkInterface              -  
-    0x0015C660 func_0015C660                                                -  
-    0x0015C678 purgeInterface__16cBEStatInterface                           -  
-    0x0015C6A0 setStatActive__16cBEStatInterfaceb                           -  
-    0x0015C6B0 func_0015C6B0                                                -  
-    0x0015C6C8 func_0015C6C8__Fv                                            -  
-    0x0015C6D0 func_0015C6D0__Fv                                            -  
-    0x0015C6D8 func_0015C6D8__Fv                                            -  
-    0x0015C6E0 func_0015C6E0__Fv                                            -  
-    0x0015C6E8 purgeInterface__16cBEBAGTInterface                           -  
-    0x0015C710 setBAGTActive__16cBEBAGTInterfaceb                           -  
-    0x0015C720 func_0015C720                                                -  
-    0x0015C738 purgeInterface__17cBEScoreInterface                          -  
-    0x0015C760 func_0015C760                                                -  
-    0x0015C788 func_0015C788                                                -  
-    0x0015C7B0 func_0015C7B0                                                -  
-    0x0015C7C0 setScoreActive__17cBEScoreInterfaceb                         -  
-    0x0015C7D0 func_0015C7D0__Fv                                            -  
-    0x0015C7D8 func_0015C7D8__Fv                                            -  
-    0x0015C7E0 purgeInterface__22cBEAggressionInterface                     -  
-    0x0015C808 setAggressionActive__22cBEAggressionInterfaceb               -  
-    0x0015C818 func_0015C818                                                -  
+gap between main/occlude and main/streampause:
+    0x002425C0 updateView__13cOcclusionManRC9tBoundBox                      main/occlude  class
+    0x00242978 func_00242978                                                main/occlude  between
+    0x002429B0 func_002429B0                                                main/occlude  callers
 
-gap between fe/felocale and fe/festatebigradio:
-    0x00195EB8 getStringByHash__9cFELocaleUi                                fe/felocale  class
-    0x00195F70 getStringByIndex__9cFELocaleUi                               fe/felocale  class
+gap between network/dsockchannel and network/gamecomm:
+    0x00256A00 update__13cDSockChannel                                      network/dsockchannel  class
+    0x00256A58 updateConnecting__13cDSockChannel                            network/dsockchannel  class
+    0x00256AA8 updateConnected__13cDSockChannel                             network/dsockchannel  class
+    0x00256BA8 getLatency__C13cDSockChannel                                 network/dsockchannel  class
+    0x00256BB0 RpcAlloc                                                     -  
+    0x00256BD8 NetFree                                                      -  
 
-gap between fe/fememcard and fe/festatenethelppopup:
-    0x001D9CA8 setMessage__15cFEPopupConfirmPUs                             fe/fememcard  class
-    0x001D9D18 setDefaultButton__15cFEPopupConfirmUi                        fe/fememcard  class
+gap between intersect/worldsphtree and intersect/overlaplist:
+    0x003308C8 IsSphTreeInt__C13cWorldSphTreeP12bxSphereTreeP14tIntersectInfoi intersect/worldsphtree  class
+    0x00330950 IsBoxInt__C13cWorldSphTreeRC8t3VectorT1P14tIntersectInfoi    intersect/worldsphtree  class
 
-gap between sound/musicsys and sound/icepick/worldtriggermanager:
-    0x002B4AF0 func_002B4AF0__9cMusicSys                                    sound/musicsys  class
-
-gap between visualfx/transitions and visualfx/ps2lensfx:
-    0x002EBF48 InitVertex__FR9tBxVertexffRC5tARGB                           visualfx/transitions  callers
-    0x002EC060 Draw__12cCircle_TObjf                                        visualfx/transitions  class
-
-gap between animation/mdfarchive and animation/gameanimmap:
-    0x00314D60 func_00314D60__FPCvT0                                        -  
-    0x00314D98 __12cGameAnimMap                                             animation/gameanimmap  class
-    0x00314DB0 func_00314DB0                                                animation/gameanimmap  between
-
-gap between intersect/worldline and intersect/worldsphere:
-    0x0032E688 IsSphTreeInt__C10cWorldLineP12bxSphereTreeP14tIntersectInfoi intersect/worldline  class
-    0x0032E690 IsBoxInt__C10cWorldLineRC8t3VectorT1P14tIntersectInfoi       intersect/worldline  class
-    0x0032E9A0 IntersectSubPatch__C10cWorldLinePC12tPatchRecordRfT2R8t4VectorT4T2 intersect/worldline  class
-    0x0032F650 __11cWorldRiderP16cRiderSphereTreeb                          -  
-    0x0032F708 _$_11cWorldRider                                             -  
-    0x0032F760 IsInBoxTransformed__C11cWorldRiderRC8t3VectorT1              -  
-    0x0032F840 Transform__11cWorldRiderRC8t4Matrixf                         -  
-    0x0032F8B0 UnTransform__11cWorldRider                                   -  
-    0x0032F8C0 GetIdealParam__C11cWorldRider                                -  
-    0x0032F8F0 IsTriInt__C11cWorldRiderRC8t4VectorN31R8t4VectorT5Rf         -  
-    0x0032F990 Is2SidedTriInt__C11cWorldRiderRC8t4VectorN31R8t4VectorT5Rf   -  
-    0x0032FA30 IsSphTreeInt__C11cWorldRiderP12bxSphereTreeP14tIntersectInfoi -  
-    0x0032FAC0 IsBoxInt__C11cWorldRiderRC8t3VectorT1P14tIntersectInfoi      -  
-
-gap between object/effectmodifier and object/flexbridgenode:
-    0x00346258 update__13cHaloModifier                                      object/effectmodifier  class
-    0x003462A0 render__13cHaloModifier                                      object/effectmodifier  class
-    0x00346300 writeToReplayFrame__13cHaloModifierP14cBxReplayFrame         object/effectmodifier  class
-
-gap between render/dmautil and render/tube:
-    0x003720F0 func_003720F0                                                -  
-    0x00372198 func_00372198                                                -  
-    0x00372348 func_00372348                                                -  
-    0x00372500 update__5cTube                                               render/tube  class
-
-gap between render/tube and render/beziercache:
-    0x003726C8 render__11cSimpleTube                                        render/tube  class
-    0x00372AA0 func_00372AA0                                                -  
-    0x00372B20 func_00372B20                                                -  
-
-gap between render/beziercache and render/bezierman:
-    0x003747A0 func_003747A0__19tUnknownBezierCachePC12tPatchRecordiib      render/beziercache  class
-    0x00374A88 func_00374A88__19tUnknownBezierCacheiPC18tUnknownPatchEntryii render/beziercache  class
-    0x00374AE0 func_00374AE0__19tUnknownBezierCacheiPC23tUnknownMixedPatchEntryii render/beziercache  class
-    0x00374B38 func_00374B38__19tUnknownBezierCache                         render/beziercache  class
-
-gap between render/bxshadow and render/ps2graphicsman:
-    0x00375990 func_00375990                                                -  
-    0x003759E8 func_003759E8                                                -  
-    0x00375A00 func_00375A00__Fv                                            -  
-    0x00375A08 construct__12cGraphicsMan                                    -  
-    0x00375A40 Init__15cPS2GraphicsMan                                      render/ps2graphicsman  class
-    0x00376268 Purge__15cPS2GraphicsMan                                     render/ps2graphicsman  class
-    0x003762F8 func_003762F8                                                render/ps2graphicsman  between
-
-gap between render/2drender and render/ps2scratchpad:
-    0x0038ED90 func_0038ED90                                                -  
-    0x0038EE78 func_0038EE78                                                -  
-    0x0038F2A8 func_0038F2A8                                                -  
-    0x0038F300 func_0038F300__22tUnknownScratchpadRingi                     render/ps2scratchpad  class
-
-gap between render/ps2scratchpad and render/renderToggles:
-    0x0038F6D0 func_0038F6D0                                                render/ps2scratchpad  between
-    0x0038F708 func_0038F708__FPvii                                         render/ps2scratchpad  between
-    0x0038F738 func_0038F738__FPvii                                         render/ps2scratchpad  between
-    0x0038F768 func_0038F768__Fv                                            render/ps2scratchpad  callers
-    0x0038F7B0 func_0038F7B0                                                -  
-    0x0038F7F8 func_0038F7F8__Fv                                            -  
-    0x0038F800 func_0038F800                                                -  
-    0x0038F820 func_0038F820                                                -  
-    0x0038F930 func_0038F930                                                -  
-    0x0038F9C0 func_0038F9C0                                                -  
-    0x0038FC48 func_0038FC48                                                -  
-    0x0038FED0 func_0038FED0                                                -  
-    0x00390198 func_00390198__10cPS2TexManiiPcT3                            -  
-    0x00390458 func_00390458__15cPS2GraphicsMani                            -  
-    0x003904A0 func_003904A0__15cPS2GraphicsManiPPUlPPc                     -  
-    0x003905E8 func_003905E8                                                -  
-
-gap between ui/uitextscroll and ui/uivector:
-    0x003A2068 getStringByIndex__13cUITextScrolli                           ui/uitextscroll  class
-    0x003A20A0 func_003A20A0                                                -  
-    0x003A2220 func_003A2220                                                -  
-    0x003A23B8 func_003A23B8                                                -  
-    0x003A2A00 func_003A2A00                                                -  
-    0x003A2BC8 func_003A2BC8                                                -  
+gap between render/ps2lightman and ui/uianimation:
+    0x00394D10 func_00394D10                                                -  
+    0x00394D18 func_00394D18                                                -  
+    0x00394D30 func_00394D30__Fv                                            -  
+    0x00394D38 func_00394D38__Fv                                            -  
+    0x00394D40 func_00394D40__Fv                                            -  
+    0x00394D48 func_00394D48__Fv                                            -  
+    0x00394D50 func_00394D50                                                -  
+    0x00394ED0 func_00394ED0__16cPS2DeferManagerPC10sDrawStateUc            -  
+    0x00395000 Find__16cPS2DeferManagerPC14cDrawStateListG7cTexKeyUci       -  
+    0x003950C0 __as__Q215cPS2GraphicsMan14sViewportStackRCQ215cPS2GraphicsMan14sViewportStack -  
+    0x00395268 func_00395268                                                -  
+    0x00395288 __15cPS2GraphicsMan                                          -  
+    0x00395318 GetNumDisplayModes__15cPS2GraphicsMan                        -  
+    0x00395320 GetDTV__C15cPS2GraphicsMan                                   -  
+    0x00395328 GetDisplayMode__15cPS2GraphicsMan                            -  
+    0x00395330 GetScreenWidth__15cPS2GraphicsMan                            -  
+    0x00395350 GetScreenHeight__15cPS2GraphicsMan                           -  
+    0x00395370 SetViewportWindow__15cPS2GraphicsManRC5tRectb                -  
+    0x003953B0 GetTVDisplayFormat__15cPS2GraphicsMan                        -  
+    0x003953B8 GetNetMatrix__15cPS2GraphicsMan                              -  
+    0x00395418 func_00395418                                                -  
+    0x00395420 ClearProjTextures__15cPS2GraphicsMan                         -  
+    0x00395428 func_00395428                                                -  
+    0x00395430 func_00395430                                                -  
+    0x00395448 func_00395448                                                -  
+    0x00395470 func_00395470                                                -  
+    0x00395498 func_00395498                                                -  
+    0x003954D0 func_003954D0                                                -  
+    0x00395500 GetIrradiance__15cPS2GraphicsMan                             -  
+    0x00395508 InitCharModelPart__15cPS2GraphicsManP15tMdfModelHeaderiP17tMdfBlendedMatrixPC8t4Matrix -  
+    0x00395510 getCurrentFrameCount__15cPS2GraphicsMan                      -  
+    0x00395518 func_00395518                                                -  
+    0x00395520 func_00395520                                                -  
+    0x00395528 func_00395528                                                -  
+    0x00395530 func_00395530                                                -  
+    0x00395538 func_00395538                                                -  
+    0x00395540 func_00395540                                                -  
+    0x00395548 func_00395548                                                -  
+    0x00395550 func_00395550                                                -  
+    0x00395558 func_00395558                                                -  
+    0x00395560 func_00395560                                                -  
+    0x00395568 func_00395568                                                -  
+    0x00395578 func_00395578                                                -  
+    0x00395580 func_00395580                                                -  
+    0x003955A8 func_003955A8                                                -  
+    0x003955B0 func_003955B0                                                -  
+    0x00395658 func_00395658                                                -  
+    0x00395660 GS_Revision__15cPS2GraphicsMan                               -  
+    0x00395688 GS_ID__15cPS2GraphicsMan                                     -  
+    0x003956B0 ComputeNetMatrix__15cPS2GraphicsMan                          -  
+    0x003956D8 func_003956D8                                                -  
+    0x003956E0 SetShinyBoarder__15cPS2GraphicsManb                          -  
+    0x003956E8 PushView__15cPS2GraphicsMan                                  -  
+    0x00395730 PopView__15cPS2GraphicsMan                                   -  
+    0x00395750 SetView__15cPS2GraphicsManfffRC8t4Vector                     -  
+    0x00395C38 SetView__15cPS2GraphicsManRC8t4Matrix                        -  
+    0x00395C68 GetView__15cPS2GraphicsMan                                   -  
+    0x00395C70 AppendView__15cPS2GraphicsManRC8t4Matrix                     -  
+    0x00395CF0 IdentityView__15cPS2GraphicsMan                              -  
+    0x00395D28 TranslateView__15cPS2GraphicsManRC8t4Vector                  -  
+    0x00395D60 RotateView__15cPS2GraphicsManfRC8t4Vector                    -  
+    0x00395ED8 func_00395ED8                                                -  
+    0x00395F60 IsRenderReady__15cPS2GraphicsMan                             -  
+    0x00395F80 IsRenderIdle__15cPS2GraphicsMan                              -  
+    0x00395FA0 func_00395FA0__Fv                                            -  
+    0x00395FA8 func_00395FA8                                                -  
+    0x00396058 GetCurrentField__15cPS2GraphicsMan                           -  
+    0x00396080 WaitVSync__15cPS2GraphicsMan                                 -  
+    0x003960E8 PageFlip__15cPS2GraphicsManb                                 -  
+    0x00396108 func_00396108                                                -  
+    0x00396110 SetScale__12cPS2GridMeshf                                    -  
+    0x00396128 func_00396128__10cPS2TexMan                                  -  
+    0x00396160 func_00396160                                                -  
+    0x00396190 func_00396190__Fv                                            -  
+    0x00396198 func_00396198__Fv                                            -  
+    0x003961A0 func_003961A0__Fv                                            -  
+    0x003961A8 func_003961A8                                                -  
+    0x003961D8 AIUpdatesPerRender__14cRenderToggles                         -  
+    0x003961E8 DisplayRenderStats__14cRenderToggles                         -  
+    0x003961F8 ResetStats__14cRenderToggles                                 -  
+    0x00396208 UseSmallTexture0__14cRenderToggles                           -  
+    0x00396218 UseSmallTexture1__14cRenderToggles                           -  
+    0x00396228 DisablePatches__14cRenderToggles                             -  
+    0x00396238 DisablePatchReflection__14cRenderToggles                     -  
+    0x00396248 DisablePatchShadow__14cRenderToggles                         -  
+    0x00396258 DisableSparkles__14cRenderToggles                            -  
+    0x00396268 DisableLineStrips__14cRenderToggles                          -  
+    0x00396278 DisableTriStrips__14cRenderToggles                           -  
+    0x00396288 DisableTransformStrips__14cRenderToggles                     -  
+    0x00396298 DisableMeshes__14cRenderToggles                              -  
+    0x003962A8 DisableMeshReflection__14cRenderToggles                      -  
+    0x003962B8 DisableStaticEmitters__14cRenderToggles                      -  
+    0x003962C8 DisableDynamicEmitters__14cRenderToggles                     -  
+    0x003962D8 DisableDynamicColourEmitters__14cRenderToggles               -  
+    0x003962E8 DisableSprites__14cRenderToggles                             -  
+    0x003962F8 Disable3DSprites__14cRenderToggles                           -  
+    0x00396308 DisableTextureRects__14cRenderToggles                        -  
+    0x00396318 DisablePlayerStrips__14cRenderToggles                        -  
+    0x00396328 DisableShadows__14cRenderToggles                             -  
+    0x00396338 DisableBoardTrail__14cRenderToggles                          -  
+    0x00396348 DisableAIBoardTrail__14cRenderToggles                        -  
+    0x00396358 DisableVisibilityRects__14cRenderToggles                     -  
+    0x00396368 DisableSnowFall__14cRenderToggles                            -  
+    0x00396378 DisableBoardWake__14cRenderToggles                           -  
+    0x00396388 DisableSkyBox__14cRenderToggles                              -  
+    0x00396398 DisableCharacterSpecular__14cRenderToggles                   -  
+    0x003963A8 DisableAIVisualFX__14cRenderToggles                          -  
+    0x003963B8 DisableBoundingBoxes__14cRenderToggles                       -  
+    0x003963C8 UseReflectionVector__14cRenderToggles                        -  
+    0x003963D8 DisableHUD__14cRenderToggles                                 -  
+    0x003963E8 TestTunnel__14cRenderToggles                                 -  
+    0x003963F8 ParticleSizeScale__14cRenderToggles                          -  
+    0x00396408 TestSurfaceTypes__14cRenderToggles                           -  
+    0x00396418 SoftwareDynamicParticleSystems__14cRenderToggles             -  
+    0x00396428 TempInt__14cRenderToggles                                    -  
+    0x00396438 Prog2x__14cRenderToggles                                     -  
+    0x00396448 Prog2y__14cRenderToggles                                     -  
+    0x00396458 Prog2z__14cRenderToggles                                     -  
+    0x00396468 Prog2w__14cRenderToggles                                     -  
+    0x00396478 DebugInfo__14cRenderToggles                                  -  
+    0x00396488 DebugNISMemInfo__14cRenderToggles                            -  
+    0x00396498 DebugGameModeInfo__14cRenderToggles                          -  
+    0x003964A8 ProfileIndividualFX__14cRenderToggles                        -  
+    0x003964B8 ShowSurfaceTypes__14cRenderToggles                           -  
+    0x003964C8 func_003964C8                                                -  
+    0x003964F8 Enable__7cPlants                                             render/plants  class
+    0x00396508 SwayAmplitude__7cPlants                                      render/plants  class
+    0x00396518 SwayOffset__7cPlants                                         render/plants  class
+    0x00396528 BranchAmplitude__7cPlants                                    render/plants  class
+    0x00396538 RotationAmplitude__7cPlants                                  render/plants  class
+    0x00396548 PositionScale__7cPlants                                      render/plants  class
+    0x00396558 SwayFrequency__7cPlants                                      render/plants  class
+    0x00396568 RotationFrequency__7cPlants                                  render/plants  class
+    0x00396578 BranchFrequency__7cPlants                                    render/plants  class
+    0x00396588 BranchFrequency2__7cPlants                                   render/plants  class
+    0x00396598 SwayDirection__7cPlants                                      render/plants  class
+    0x003965A8 BranchDirection__7cPlants                                    render/plants  class
+    0x003965B8 func_003965B8                                                -  
+    0x003965C0 func_003965C0                                                -  
+    0x003965C8 func_003965C8                                                -  
+    0x003965D0 func_003965D0                                                -  
+    0x003965E0 func_003965E0                                                -  
+    0x003965E8 func_003965E8                                                -  
+    0x003965F0 func_003965F0                                                -  
+    0x003965F8 func_003965F8                                                -  
+    0x00396600 func_00396600                                                -  
+    0x00396608 func_00396608                                                -  
+    0x00396610 func_00396610                                                -  
+    0x00396618 func_00396618                                                -  
+    0x00396658 func_00396658                                                -  
+    0x00396698 func_00396698                                                -  
+    0x003966D8 func_003966D8                                                -  
+    0x00396720 func_00396720                                                -  
+    0x00396770 func_00396770                                                -  
+    0x003967D8 func_003967D8                                                -  
+    0x00396820 func_00396820                                                -  
+    0x00396838 func_00396838                                                -  
+    0x00396868 Enable__5cTube                                               -  
+    0x00396878 ScaleWidth__5cTube                                           -  
+    0x00396888 ScaleHeight__5cTube                                          -  
+    0x00396898 R__5cTube                                                    -  
+    0x003968A8 G__5cTube                                                    -  
+    0x003968B8 B__5cTube                                                    -  
+    0x003968C8 func_003968C8__Fv                                            -  
+    0x003968D0 setPosition__11cSimpleTubeiR8t4Vector                        -  
+    0x003968E8 func_003968E8                                                -  
+    0x00396918 func_00396918__Fv                                            -  
+    0x00396920 func_00396920__Fv                                            -  
+    0x00396928 func_00396928                                                -  
+    0x00396958 func_00396958__Fv                                            -  
+    0x00396960 Enable__13cDetailSystem                                      render/detailSystem  class
+    0x00396970 SpinScale__13cDetailSystem                                   render/detailSystem  class
+    0x00396980 PS2SparkleCount__13cDetailSystem                             render/detailSystem  class
+    0x00396990 PS2SparkleSize__13cDetailSystem                              render/detailSystem  class
+    0x003969A0 PS2MinSparkleSize__13cDetailSystem                           render/detailSystem  class
+    0x003969B0 PS2MaxSparkleSize__13cDetailSystem                           render/detailSystem  class
+    0x003969C0 XBoxNumSparkles__13cDetailSystem                             render/detailSystem  class
+    0x003969D0 XBoxSize__13cDetailSystem                                    render/detailSystem  class
+    0x003969E0 XBoxMinSize__13cDetailSystem                                 render/detailSystem  class
+    0x003969F0 XBoxMaxSize__13cDetailSystem                                 render/detailSystem  class
+    0x00396A00 func_00396A00                                                -  
+    0x00396A30 func_00396A30                                                -  
+    0x00396A40 func_00396A40                                                -  
+    0x00396A50 func_00396A50                                                -  
+    0x00396A60 func_00396A60                                                -  
+    0x00396A70 func_00396A70                                                -  
+    0x00396A80 func_00396A80                                                -  
+    0x00396A90 func_00396A90                                                -  
+    0x00396AA0 func_00396AA0                                                -  
+    0x00396AB0 func_00396AB0                                                -  
+    0x00396AC0 func_00396AC0                                                -  
+    0x00396AD0 func_00396AD0                                                -  
+    0x00396AE0 func_00396AE0                                                -  
+    0x00396AF0 func_00396AF0                                                -  
+    0x00396B00 func_00396B00                                                -  
+    0x00396B10 func_00396B10                                                -  
+    0x00396B20 func_00396B20                                                -  
+    0x00396B30 func_00396B30                                                -  
+    0x00396B40 func_00396B40                                                -  
+    0x00396C30 func_00396C30                                                -  
+    0x00396D30 func_00396D30                                                -  
+    0x00396D60 Enable__11cScreenTint                                        -  
+    0x00396D70 OverrideWP__11cScreenTint                                    -  
+    0x00396D80 DisplayValues__11cScreenTint                                 -  
+    0x00396D90 ColourR__11cScreenTint                                       -  
+    0x00396DA0 ColourG__11cScreenTint                                       -  
+    0x00396DB0 ColourB__11cScreenTint                                       -  
+    0x00396DC0 FillR__11cScreenTint                                         -  
+    0x00396DD0 FillG__11cScreenTint                                         -  
+    0x00396DE0 FillB__11cScreenTint                                         -  
+    0x00396DF0 XNColourR__11cScreenTint                                     -  
+    0x00396E00 XNColourG__11cScreenTint                                     -  
+    0x00396E10 XNColourB__11cScreenTint                                     -  
+    0x00396E20 XNLerp__11cScreenTint                                        -  
+    0x00396E30 LightningEnable__11cScreenTint                               -  
+    0x00396E40 FrameId__11cScreenTint                                       -  
+    0x00396E50 LightningChance__11cScreenTint                               -  
+    0x00396E60 LightningFadeIn__11cScreenTint                               -  
+    0x00396E70 LightningFadeOut__11cScreenTint                              -  
+    0x00396E80 LightningFadeIn2__11cScreenTint                              -  
+    0x00396E90 LightningFadeIn3__11cScreenTint                              -  
+    0x00396EA0 LightningScale__11cScreenTint                                -  
+    0x00396EB0 LightningScale2__11cScreenTint                               -  
+    0x00396EC0 LightningScale3__11cScreenTint                               -  
+    0x00396ED0 LightningColourR__11cScreenTint                              -  
+    0x00396EE0 LightningColourG__11cScreenTint                              -  
+    0x00396EF0 LightningColourB__11cScreenTint                              -  
+    0x00396F00 LightningColour2R__11cScreenTint                             -  
+    0x00396F10 LightningColour2G__11cScreenTint                             -  
+    0x00396F20 LightningColour2B__11cScreenTint                             -  
+    0x00396F30 LightningColour3R__11cScreenTint                             -  
+    0x00396F40 LightningColour3G__11cScreenTint                             -  
+    0x00396F50 LightningColour3B__11cScreenTint                             -  
+    0x00396F60 GammaEnable__11cScreenTint                                   -  
+    0x00396F70 GammaPower__11cScreenTint                                    -  
+    0x00396F80 GammaColourR__11cScreenTint                                  -  
+    0x00396F90 GammaColourG__11cScreenTint                                  -  
+    0x00396FA0 GammaColourB__11cScreenTint                                  -  
+    0x00396FB0 GammaFillR__11cScreenTint                                    -  
+    0x00396FC0 GammaFillG__11cScreenTint                                    -  
+    0x00396FD0 GammaFillB__11cScreenTint                                    -  
+    0x00396FE0 Colour__11cScreenTint                                        -  
+    0x00397038 LightningRedColour__11cScreenTint                            -  
+    0x00397048 LightningGreenColour__11cScreenTint                          -  
+    0x00397058 LightningBlueColour__11cScreenTint                           -  
+    0x00397068 Fill__11cScreenTintf                                         -  
+    0x00397078 OldGammaEnable__11cScreenTint                                -  
+    0x00397088 OldGammaPower__11cScreenTint                                 -  
+    0x00397098 OldGammaColourR__11cScreenTint                               -  
+    0x003970A8 OldGammaColourG__11cScreenTint                               -  
+    0x003970B8 OldGammaColourB__11cScreenTint                               -  
+    0x003970C8 OldGammaFillR__11cScreenTint                                 -  
+    0x003970D8 OldGammaFillG__11cScreenTint                                 -  
+    0x003970E8 OldGammaFillB__11cScreenTint                                 -  
+    0x003970F8 func_003970F8                                                -  
+    0x00397118 func_00397118                                                -  
 

@@ -1,6 +1,9 @@
 #ifndef RENDER_TUBE_H
 #define RENDER_TUBE_H
 
+// Inline methods have out-of-line copies in _Unknown units (#pragma implementation).
+#pragma interface
+
 #include "common.h"
 #include "ui/uivector.h"
 #include "_Unknown/cVisualEffect.h"
@@ -10,12 +13,13 @@ struct t4Vector;
 // The tube effect. Only the settings used by decompiled code are declared (PSP names).
 class cTube : public cVisualEffect {
 public:
-    static int& B() { return m_B; }
+    // Static accessors, in member order (their out-of-line copies are in _Unknown units).
     static int& Enable() { return m_Enable; }
-    static int& G() { return m_G; }
-    static int& R() { return m_R; }
-    static float& ScaleHeight() { return m_ScaleHeight; }
     static float& ScaleWidth() { return m_ScaleWidth; }
+    static float& ScaleHeight() { return m_ScaleHeight; }
+    static int& R() { return m_R; }
+    static int& G() { return m_G; }
+    static int& B() { return m_B; }
     virtual void update(); // PSP name; refreshes the shared tube colours
 
     static int m_Enable;

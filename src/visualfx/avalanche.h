@@ -1,6 +1,9 @@
 #ifndef VISUALFX_AVALANCHE_H
 #define VISUALFX_AVALANCHE_H
 
+// Inline methods have out-of-line copies in _Unknown units (#pragma implementation).
+#pragma interface
+
 #include "common.h"
 #include "object/instancenode.h"
 #include "render/particle.h"
@@ -207,32 +210,39 @@ struct tAvalanchePositionalData {
 // cVisualEffect's). Only what decompiled code uses is declared.
 class cAvalanche : public cVisualEffect {
 public:
-    static int& AvalancheId() { return m_AvalancheId; }
-    static float& Brightness() { return m_Brightness; }
+    // Static accessors, in member order (their out-of-line copies are in _Unknown units).
     static int& Enable() { return m_Enable; }
-    static float& ForwardVelocityScale() { return m_ForwardVelocityScale; }
-    static float& Gravity() { return m_Gravity; }
-    static int& Load() { return m_Load; }
-    static float& MaxVelocity() { return m_MaxVelocity; }
-    static float& MinImpactVelocity() { return m_MinImpactVelocity; }
-    static float& NormalToForwardScale() { return m_NormalToForwardScale; }
-    static float& NormalVelocityScale() { return m_NormalVelocityScale; }
-    static float& PatchColourScale() { return m_PatchColourScale; }
-    static float& PatchColourScale2() { return m_PatchColourScale2; }
-    static float& RandomBounceChance() { return m_RandomBounceChance; }
-    static float& RandomBounceVelocityScale() { return m_RandomBounceVelocityScale; }
-    static float& RandomBounceVelocityScaleXY() { return m_RandomBounceVelocityScaleXY; }
-    static float& RandomBounceVelocityScaleZ() { return m_RandomBounceVelocityScaleZ; }
     static int& Recalc() { return m_Recalc; }
+    static float& Brightness() { return m_Brightness; }
+    static int& UseLightMapColour() { return m_UseLightMapColour; } // named after the member like its siblings
+    static int& UseEndColour() { return m_UseEndColour; } // named after the member like its siblings
+    static int& SquareLerp() { return m_SquareLerp; }
+    static int& Save() { return m_Save; }
+    static int& Load() { return m_Load; }
+    static float& MinImpactVelocity() { return m_MinImpactVelocity; }
     static int& RenderEmitters() { return m_RenderEmitters; }
     static int& RenderLines() { return m_RenderLines; }
-    static float& RotationalVelocityScale() { return m_RotationalVelocityScale; }
-    static int& Save() { return m_Save; }
-    static int& SquareLerp() { return m_SquareLerp; }
     static int& Trigger() { return m_Trigger; }
     static int& Update() { return m_Update; }
     static float& UpdateTimeStep() { return m_UpdateTimeStep; }
+    static float& RotationalVelocityScale() { return m_RotationalVelocityScale; }
+    static float& RandomBounceChance() { return m_RandomBounceChance; }
+    static float& RandomBounceVelocityScaleXY() { return m_RandomBounceVelocityScaleXY; }
+    static float& RandomBounceVelocityScaleZ() { return m_RandomBounceVelocityScaleZ; }
+    static float& RandomBounceVelocityScale() { return m_RandomBounceVelocityScale; }
+    static int& AvalancheId() { return m_AvalancheId; }
+    static float& Gravity() { return m_Gravity; }
     static float& VelocityDamping() { return m_VelocityDamping; }
+    static float& NormalVelocityScale() { return m_NormalVelocityScale; }
+    static float& ForwardVelocityScale() { return m_ForwardVelocityScale; }
+    static float& NormalToForwardScale() { return m_NormalToForwardScale; }
+    static float& MaxVelocity() { return m_MaxVelocity; }
+    static float& Damping() { return m_Damping; } // named after the member like its siblings
+    static int& NumParticles() { return m_NumParticles; } // named after the member like its siblings
+    static float& DefaultSize() { return m_DefaultSize; } // named after the member like its siblings
+    static float& PatchColourScale() { return m_PatchColourScale; }
+    static float& PatchColourScale2() { return m_PatchColourScale2; }
+    static float& Seed() { return m_Seed; } // named after the member like its siblings
     cAvalanche() { init(); }
     virtual ~cAvalanche();
     virtual void update();

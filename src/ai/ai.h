@@ -152,6 +152,19 @@ public:
     void applyPlayerRulesCustom(cPlayer* player, int playerIndex);
     cPlayer* getPlayer(int index) { return Players[index]; }
     int getAITick() { return AITick; }
+    void setAITick(int tick) { AITick = tick; }
+    void setEventTimerTick(int tick) { EventTimerTick = tick; }
+    void setCountdownTicksLeft(int ticks) { CountdownTicksLeft = ticks; }
+    int getNumComputers() { return NumberOfComputersAllocated; }
+    int getNumActors() { return NumberOfActorsAllocated; }
+    int getNumMissionRiders() { return NumberOfMissionRidersLoaded; }
+    cComputer* getComputer(int index) { return Computers[index]; }
+    cComputer* getActor(int index) { return Actors[index]; } // descriptive
+    void setComputerRidersActive(bool active) { ComputerRidersActive = active; }
+    void setComputerActorsActive(bool active) { ComputerActorsActive = active; }
+    bool areComputerActorsActive() { return ComputerActorsActive; } // descriptive
+    void setPodiumActor(int index, eBECharacters character) { PodiumActorList[index] = character; } // descriptive
+    eBECharacters getPodiumActor(int index) { return PodiumActorList[index]; } // descriptive
     cDangerMan* getDangerMan() const { return DangerMan; }
     cRider* getRider(int index) { return Riders[index]; }
     int getNumRiders() const { return NumberOfRidersAllocated; }

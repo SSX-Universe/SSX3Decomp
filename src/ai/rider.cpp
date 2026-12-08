@@ -133,7 +133,7 @@ void cRider::updateTerminalVelocity()
         target = 3333.3335f;
     } else {
         target = (attrib * speeds[1] + (1.0f - attrib) * speeds[0]) * (100.0f / 3.6f);
-        Unknown5A0 = 0;
+        ConsecutiveAirFrames = 0;
         float blend = 0.9f;
         if (IsRidingFakie != IsGoofyStance && BoostWarp <= 0.0f) {
             target *= 0.98f;
@@ -534,11 +534,11 @@ void cRider::initAlways()
     NumPathEventsCur = 0;
     SpeedBoostSec = 0.0f;
     TrickBoostSec = 0.0f;
-    Unknown5A0 = 0;
+    ConsecutiveAirFrames = 0;
     vibrationReset();
     RiderHandler->resetRiderFX();
-    Unknown5A4 = 0;
-    Unknown5A8 = 0;
+    VerticalJump = 0.0f;
+    DidPop = false;
     RidingFlexRail = false;
     PissedOff = false;
     LastPunchTick = 0;

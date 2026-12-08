@@ -1,3 +1,10 @@
 #include "common.h"
+#ifdef SKIP_ASM
+#pragma implementation "ai.h"
+#endif
+#include "ai/ai.h"
 
-INCLUDE_ASM("_Unknown/func_001440A0", func_001440A0);
+INCLUDE_ASM("_Unknown/func_001440A0", getRider__3cAIi);
+#ifdef SKIP_ASM
+// The out-of-line copy of the inline in ai/ai.h (#pragma implementation).
+#endif

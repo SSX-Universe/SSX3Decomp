@@ -1,36 +1,63 @@
 #ifndef RENDER_SCREENTINT_H
 #define RENDER_SCREENTINT_H
 
+// Inline methods have out-of-line copies in _Unknown units (#pragma implementation).
+#pragma interface
+
 #include "common.h"
 
 // Screen tint and lightning flashes. Only the members decompiled so far are declared.
 class cScreenTint {
 public:
-    static float& ColourB() { return m_ColourB; }
-    static float& ColourG() { return m_ColourG; }
-    static float& ColourR() { return m_ColourR; }
+    // Static accessors, in member order (their out-of-line copies are in _Unknown units).
+    static int& Enable() { return m_Enable; }
+    static int& OverrideWP() { return m_OverrideWP; }
     static int& DisplayValues() { return m_DisplayValues; }
-    static float& FillB() { return m_FillB; }
-    static float& FillG() { return m_FillG; }
+    static float& ColourR() { return m_ColourR; }
+    static float& ColourG() { return m_ColourG; }
+    static float& ColourB() { return m_ColourB; }
     static float& FillR() { return m_FillR; }
+    static float& FillG() { return m_FillG; }
+    static float& FillB() { return m_FillB; }
+    static float& XNColourR() { return m_XNColourR; } // named after the member like its siblings
+    static float& XNColourG() { return m_XNColourG; } // named after the member like its siblings
+    static float& XNColourB() { return m_XNColourB; } // named after the member like its siblings
+    static float& XNLerp() { return m_XNLerp; } // named after the member like its siblings
+    static int& LightningEnable() { return m_LightningEnable; } // PSP name
     static int& FrameId() { return m_FrameId; }
-    static float& LightningColour2B() { return m_LightningColour2B; }
-    static float& LightningColour2G() { return m_LightningColour2G; }
-    static float& LightningColour2R() { return m_LightningColour2R; }
-    static float& LightningColour3B() { return m_LightningColour3B; }
-    static float& LightningColour3G() { return m_LightningColour3G; }
-    static float& LightningColour3R() { return m_LightningColour3R; }
-    static float& LightningColourB() { return m_LightningColourB; }
-    static float& LightningColourG() { return m_LightningColourG; }
-    static float& LightningColourR() { return m_LightningColourR; }
+    static float& LightningChance() { return m_LightningChance; } // PSP name
     static int& LightningFadeIn() { return m_LightningFadeIn; }
+    static int& LightningFadeOut() { return m_LightningFadeOut; }
     static int& LightningFadeIn2() { return m_LightningFadeIn2; }
     static int& LightningFadeIn3() { return m_LightningFadeIn3; }
-    static int& LightningFadeOut() { return m_LightningFadeOut; }
     static float& LightningScale() { return m_LightningScale; }
     static float& LightningScale2() { return m_LightningScale2; }
     static float& LightningScale3() { return m_LightningScale3; }
-    static int& OverrideWP() { return m_OverrideWP; }
+    static float& LightningColourR() { return m_LightningColourR; }
+    static float& LightningColourG() { return m_LightningColourG; }
+    static float& LightningColourB() { return m_LightningColourB; }
+    static float& LightningColour2R() { return m_LightningColour2R; }
+    static float& LightningColour2G() { return m_LightningColour2G; }
+    static float& LightningColour2B() { return m_LightningColour2B; }
+    static float& LightningColour3R() { return m_LightningColour3R; }
+    static float& LightningColour3G() { return m_LightningColour3G; }
+    static float& LightningColour3B() { return m_LightningColour3B; }
+    static int& GammaEnable() { return m_GammaEnable; } // named after the member like its siblings
+    static float& GammaPower() { return m_GammaPower; } // named after the member like its siblings
+    static float& GammaColourR() { return m_GammaColourR; } // named after the member like its siblings
+    static float& GammaColourG() { return m_GammaColourG; } // named after the member like its siblings
+    static float& GammaColourB() { return m_GammaColourB; } // named after the member like its siblings
+    static float& GammaFillR() { return m_GammaFillR; } // named after the member like its siblings
+    static float& GammaFillG() { return m_GammaFillG; } // named after the member like its siblings
+    static float& GammaFillB() { return m_GammaFillB; } // named after the member like its siblings
+    static int& OldGammaEnable() { return m_OldGammaEnable; } // named after the member like its siblings
+    static float& OldGammaPower() { return m_OldGammaPower; } // named after the member like its siblings
+    static float& OldGammaColourR() { return m_OldGammaColourR; } // named after the member like its siblings
+    static float& OldGammaColourG() { return m_OldGammaColourG; } // named after the member like its siblings
+    static float& OldGammaColourB() { return m_OldGammaColourB; } // named after the member like its siblings
+    static float& OldGammaFillR() { return m_OldGammaFillR; } // named after the member like its siblings
+    static float& OldGammaFillG() { return m_OldGammaFillG; } // named after the member like its siblings
+    static float& OldGammaFillB() { return m_OldGammaFillB; } // named after the member like its siblings
     void update();                              // PSP name; cVisualEffect's second virtual
     static void DoLightningFlash(float distance); // PSP name
     static bool PlayThunder();                  // PSP name (doubtful; see cSSXAudio::Update)
@@ -39,9 +66,6 @@ public:
     static float LightningGreenColour();
     static float LightningBlueColour();
     static void Fill(float value);
-    static int& Enable() { return m_Enable; }
-    static float& LightningChance() { return m_LightningChance; } // PSP name
-    static int& LightningEnable() { return m_LightningEnable; }   // PSP name
 
     static int m_Enable;
 

@@ -1,12 +1,25 @@
 #ifndef RENDER_DETAILSYSTEM_H
 #define RENDER_DETAILSYSTEM_H
 
+// Inline methods have out-of-line copies in _Unknown units (#pragma implementation).
+#pragma interface
+
 #include "common.h"
 
 // The sparkling detail system. Only the settings used by decompiled code are declared (PSP names).
 class cDetailSystem {
 public:
+    // Static accessors, in member order (their out-of-line copies are in _Unknown units).
     static int& Enable() { return m_Enable; }
+    static float& SpinScale() { return m_SpinScale; } // named after the member like its siblings
+    static float& PS2SparkleCount() { return m_PS2SparkleCount; } // named after the member like its siblings
+    static float& PS2SparkleSize() { return m_PS2SparkleSize; } // named after the member like its siblings
+    static float& PS2MinSparkleSize() { return m_PS2MinSparkleSize; } // named after the member like its siblings
+    static float& PS2MaxSparkleSize() { return m_PS2MaxSparkleSize; } // named after the member like its siblings
+    static float& XBoxNumSparkles() { return m_XBoxNumSparkles; } // named after the member like its siblings
+    static float& XBoxSize() { return m_XBoxSize; } // named after the member like its siblings
+    static float& XBoxMinSize() { return m_XBoxMinSize; } // named after the member like its siblings
+    static float& XBoxMaxSize() { return m_XBoxMaxSize; } // named after the member like its siblings
     static int m_Enable;
     static float m_SpinScale;
     static float m_PS2SparkleCount;

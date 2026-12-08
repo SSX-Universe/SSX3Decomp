@@ -1,3 +1,6 @@
+#ifdef SKIP_ASM
+#pragma implementation "wscriptman.h" // emits the header's vtables here, as before the header got #pragma interface
+#endif
 #include "common.h"
 #include "luno/lunofunc.h"
 #include "luno/lunovm.h"

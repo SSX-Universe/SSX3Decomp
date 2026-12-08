@@ -16,8 +16,8 @@ public:
     virtual void applyBoost(const t4Vector& boost);
     virtual const t4Vector& getPosition();
     virtual const t4Matrix& getTransform();
-    virtual int getAIIndex();
-    virtual bool isHuman();
+    virtual int getAIIndex() const;
+    virtual bool isHuman() const;
     virtual bool isComputer() const;
     // Names of slots 10 to 15 from the July 17 build's cBeing vtable.
     virtual void transport(const t4Matrix& mat);

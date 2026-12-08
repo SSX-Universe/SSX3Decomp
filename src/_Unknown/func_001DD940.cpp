@@ -1,3 +1,10 @@
 #include "common.h"
+#ifdef SKIP_ASM
+#pragma implementation "fepopup.h"
+#endif
+#include "fe/fepopup.h"
 
-INCLUDE_ASM("_Unknown/func_001DD940", func_001DD940);
+INCLUDE_ASM("_Unknown/func_001DD940", setPassUpdate__10cPopupInfob);
+#ifdef SKIP_ASM
+// The out-of-line copy of the inline in fe/fepopup.h (#pragma implementation).
+#endif

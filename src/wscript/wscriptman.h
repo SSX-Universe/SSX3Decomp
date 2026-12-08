@@ -1,6 +1,9 @@
 #ifndef WSCRIPT_WSCRIPTMAN_H
 #define WSCRIPT_WSCRIPTMAN_H
 
+// Inline methods have out-of-line copies in _Unknown units (#pragma implementation).
+#pragma interface
+
 #include "common.h"
 #include "ai/trickname.h"
 
@@ -211,6 +214,20 @@ public:
     void restartLocalMission();
     void cancelLocalMission();
     void setLocalMissionId(unsigned int id) { LocalMissionId = id; }
+    // Inlines named from the PS2 demo's linkonce sections.
+    void setTrickDef(const tTrickNameDef* trickDef) { TrickDef = trickDef; }
+    unsigned int getLocalMissionId() const { return LocalMissionId; }
+    static cWScriptMan* getTheWScriptMan() { return TheWScriptMan; }
+    tInstanceRecord* getInst() { return Inst; }
+    int getBeing() { return Being; }
+    const tCollideInfo* getCollideInfo() { return CollideInfo; }
+    const tIntersectInfo* getIntersectInfo() { return IntersectInfo; }
+    void setInst(tInstanceRecord* inst) { Inst = inst; }
+    luno::cLunoTable* getGlobalTable(int index) { return GlobalTables[index]; }
+    cWScriptTask* getCurrentTask() { return CurrentTask; }
+    void setCurrentTask(cWScriptTask* task) { CurrentTask = task; }
+    cWScriptProcess* getCurrentProcess() { return CurrentProcess; }
+    void setBeing(int being) { Being = being; }
     void quitLocalMission();
     void failActiveLocalMission();
     bool hasOnExpireScript(tInstanceRecord* instance) const;
@@ -227,7 +244,6 @@ public:
     void update();
     int checkGate(tResourceID from, tResourceID gate, tResourceID to);
     void updateMissionPoints(int points, int goal);
-    int getBeing() const { return Being; }
     bool isFunc(unsigned int sectionId, unsigned int funcId) const;
     void runFunc(unsigned int sectionId, unsigned int funcId);
     void purgeGlobalTables();

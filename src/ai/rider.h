@@ -348,9 +348,9 @@ public:
     /* 0x4D8 */ float TotalPathDistance;
     /* 0x4DC */ tPathEventNode PathEventsCur[12]; // the track path events checkTrackPathEvents found (count in NumPathEventsCur)
     /* 0x59C */ int NumPathEventsCur; // how many of PathEventsCur are set; 0x59C-0x5A8 are cleared by initAlways
-    /* 0x5A0 */ int Unknown5A0; // also cleared by updateTerminalVelocity on the ground
-    /* 0x5A4 */ int Unknown5A4;
-    /* 0x5A8 */ int Unknown5A8;
+    /* 0x5A0 */ int ConsecutiveAirFrames; // PSP 0x11B0; cleared by updateTerminalVelocity on the ground
+    /* 0x5A4 */ float VerticalJump; // PSP 0x11B4
+    /* 0x5A8 */ bool DidPop; // PSP 0x11B8
     /* 0x5AC */ bool RidingFlexRail; // PSP 0x11B9
     /* 0x5B0 */ int DangerLevel; // PSP 0x11BC
     /* 0x5B4 */ float VertAngle; // PSP 0x11C0
@@ -554,6 +554,59 @@ public:
     void setViewIndex(int index) { ViewIndex = index; }
     void addRiderMetrix();
     cRiderMetrix* getMetrix() { return RiderMetrix; }
+    // Inlines whose out-of-line copies sit in the cRider cluster (PSP names unless marked descriptive).
+    void setLocal(bool local) { Local = local; }
+    float getVerticalJump() { return VerticalJump; }
+    bool didPop() { return DidPop; }
+    bool isRidingFlexRail() { return RidingFlexRail; }
+    float getAudioBraking_0_to_1() const { return AudioBraking; }
+    float getAudioEdging_0_to_1() const { return AudioEdging; }
+    float getAudioPressure_0_to_1() const { return AudioPressure; }
+    tBoundBox* getBoundBox() { return &BoundBox; } // descriptive
+    cRiderSphereTree* getSphereTree() { return SphereTree; }
+    cRiderAnim* getRiderAnim() { return RiderAnim; }
+    t2Vector& getPatchUV() { return PatchUV; }
+    t4Vector& getPathPos() { return PathPos; }
+    t4Vector& getIntersectPos() { return IntersectPos; }
+    cTrackPath* getTrackPath() { return TrackPath; }
+    void setTrackPath(cTrackPath* path) { TrackPath = path; }
+    void setAIPath(cAIPath* path) { AIPath = path; }
+    void setTotalPathDistance(float distance) { TotalPathDistance = distance; }
+    void setPreviousRanking(int ranking) { PrevRanking = ranking; }
+    int getPreviousRanking() { return PrevRanking; } // descriptive
+    void setStartTick(int tick) { StartTick = tick; } // descriptive
+    int getStartTick() { return StartTick; } // descriptive
+    void setFinishTick(int tick) { FinishTick = tick; }
+    int getFinishTick() { return FinishTick; }
+    void setPenaltyTicks(int ticks) { PenaltyTick = ticks; }
+    int getPenaltyTicks() { return PenaltyTick; } // descriptive
+    virtual int getAIIndex() const { return AIIndex; } // cBeing slot
+    void setHuman() { Human = true; }
+    void setActor() { Actor = true; }
+    virtual bool isHuman() const { return Human; } // cBeing slot
+    bool isActor() const { return Actor; }
+    int getSafeRenderTick() const { return SafeRenderTick; }
+    bool isInTunnel() { return InTunnel; }
+    void setInTunnel(bool inTunnel) { InTunnel = inTunnel; }
+    int GetWipeoutSlideHandle() { return mWipeoutSlideHandle; }
+    void SetWipeoutSlideHandle(int handle) { mWipeoutSlideHandle = handle; }
+    int GetWipeoutTumbleHandle() { return mWipeoutTumbleHandle; }
+    void SetWipeoutTumbleHandle(int handle) { mWipeoutTumbleHandle = handle; }
+    int getRiderLOD() { return mRiderLOD; } // descriptive
+    cFocusBox* getFocusBox() { return FocusBox; }
+    cPlayerShadow* getBoarderShadow() { return mBoarderShadow; } // descriptive
+    float getVertAngle() { return VertAngle; } // descriptive
+    bool IsInNIS() { return mPlayingNIS; }
+    bool isRiderOnScreen() { return mIsRiderOnScreen; } // descriptive
+    void setWipeoutRecoveryMode(int mode) { mWipeoutRecoveryMode = mode; }
+    void setInitialBoost(float power) { mInitialBoostPower = power; }
+    void setBoostPowerSource(int sources) { mAllowedBoostPowerSources = sources; }
+    void setLaunchDelaySecs(int secs) { mLaunchDelaySecs = secs; }
+    void setForcedAttribLevel(int level) { mForcedAttribLevel = level; }
+    int getBoostMode() { return mBoostMode; }
+    int getWipeoutRecoveryMode() { return mWipeoutRecoveryMode; }
+    void setAllowNaturalAir(int allow) { mAllowNaturalAir = allow; } // descriptive
+    int getAllowNaturalAir() { return mAllowNaturalAir; } // descriptive
     void initAlways();
     void flagEventMissionStart();
     void flagEventMissionSuccess(int peak, int cash);

@@ -80,7 +80,10 @@ public:
     void readFromReplayFrame(cReplayFramePtr* frame);
 
     cWScriptProcess* getNext() const { return Next; }
-    void setNext(cWScriptProcess* next) { Next = next; }
+    void setNext(cWScriptProcess* next) { Next = next; } // demo linkonce names
+    unsigned int getSectionId() { return SectionId; }
+    void setTrickDef(const tTrickNameDef* trickDef) { Manager->setTrickDef(trickDef); }
+    bool isProcessEvent(int event) { return (unsigned int)event < 10; }
     luno::cLunoTable* getLocalTable() const { return Local; }
     unsigned int getProcessId() const { return ProcessId; }
 
