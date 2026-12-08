@@ -214,6 +214,10 @@ public:
     cHideNode(const int id, cBxReplayFrame* data);
     virtual ~cHideNode();
     virtual void writeToReplayFrame(cBxReplayFrame* data);
+    virtual void expire(const bool runScript); // empty in retail
+    virtual void loseFocus();
+    virtual void signal(int signal, float value);
+    virtual void onCollide(const tCollideInfo* collide, const tIntersectInfo* intersect, cBeing* being);
 };
 
 // Restores an instance that was hidden (PSP name). Size 0x1C.

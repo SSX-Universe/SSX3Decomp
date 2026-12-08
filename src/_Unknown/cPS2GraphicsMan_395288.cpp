@@ -1,0 +1,338 @@
+#include "common.h"
+#include "render/ps2graphicsman.h"
+#include "util/menu.h"
+#include "eamath.h"
+
+INCLUDE_ASM("_Unknown/cPS2GraphicsMan_395288", __15cPS2GraphicsMan);
+#ifdef SKIP_ASM
+cPS2GraphicsMan::cPS2GraphicsMan()
+{
+}
+#endif
+
+INCLUDE_ASM("_Unknown/cPS2GraphicsMan_395288", GetNumDisplayModes__15cPS2GraphicsMan);
+
+#ifdef SKIP_ASM
+int cPS2GraphicsMan::GetNumDisplayModes()
+{
+    return NumDisplayModes;
+}
+#endif
+
+INCLUDE_ASM("_Unknown/cPS2GraphicsMan_395288", GetDTV__C15cPS2GraphicsMan);
+#ifdef SKIP_ASM
+bool cPS2GraphicsMan::GetDTV() const
+{
+    return mDTV;
+}
+#endif
+
+INCLUDE_ASM("_Unknown/cPS2GraphicsMan_395288", GetDisplayMode__15cPS2GraphicsMan);
+
+#ifdef SKIP_ASM
+int cPS2GraphicsMan::GetDisplayMode()
+{
+    return CurrentDisplayMode;
+}
+#endif
+
+INCLUDE_ASM("_Unknown/cPS2GraphicsMan_395288", GetScreenWidth__15cPS2GraphicsMan);
+
+#ifdef SKIP_ASM
+unsigned int cPS2GraphicsMan::GetScreenWidth()
+{
+    return DisplayModes[CurrentDisplayMode].Unknown88;
+}
+#endif
+
+INCLUDE_ASM("_Unknown/cPS2GraphicsMan_395288", GetScreenHeight__15cPS2GraphicsMan);
+
+#ifdef SKIP_ASM
+unsigned int cPS2GraphicsMan::GetScreenHeight()
+{
+    return DisplayModes[CurrentDisplayMode].Unknown8C;
+}
+#endif
+
+INCLUDE_ASM("_Unknown/cPS2GraphicsMan_395288", SetViewportWindow__15cPS2GraphicsManRC5tRectb);
+#ifdef SKIP_ASM
+void cPS2GraphicsMan::SetViewportWindow(const tRect& rect, bool flag)
+{
+    SetViewportWindow(rect.X, rect.Y, rect.W, rect.H, flag);
+}
+#endif
+
+INCLUDE_ASM("_Unknown/cPS2GraphicsMan_395288", GetTVDisplayFormat__15cPS2GraphicsMan);
+
+#ifdef SKIP_ASM
+const tTVDisplayFormat& cPS2GraphicsMan::GetTVDisplayFormat()
+{
+    return mTVDisplayFormat;
+}
+#endif
+
+INCLUDE_ASM("_Unknown/cPS2GraphicsMan_395288", GetNetMatrix__15cPS2GraphicsMan);
+#ifdef SKIP_ASM
+t4Matrix cPS2GraphicsMan::GetNetMatrix()
+{
+    ComputeNetMatrix();
+    return Unknown58A0;
+}
+#endif
+
+INCLUDE_ASM("_Unknown/cPS2GraphicsMan_395288", func_00395418);
+
+INCLUDE_ASM("_Unknown/cPS2GraphicsMan_395288", ClearProjTextures__15cPS2GraphicsMan);
+
+#ifdef SKIP_ASM
+void cPS2GraphicsMan::ClearProjTextures()
+{
+    NumProjTextures = 0;
+}
+#endif
+
+INCLUDE_ASM("_Unknown/cPS2GraphicsMan_395288", func_00395428);
+
+INCLUDE_ASM("_Unknown/cPS2GraphicsMan_395288", func_00395430);
+
+INCLUDE_ASM("_Unknown/cPS2GraphicsMan_395288", func_00395448);
+
+INCLUDE_ASM("_Unknown/cPS2GraphicsMan_395288", func_00395470);
+
+INCLUDE_ASM("_Unknown/cPS2GraphicsMan_395288", func_00395498);
+
+INCLUDE_ASM("_Unknown/cPS2GraphicsMan_395288", func_003954D0);
+
+INCLUDE_ASM("_Unknown/cPS2GraphicsMan_395288", GetIrradiance__15cPS2GraphicsMan);
+#ifdef SKIP_ASM
+cIrradiance& cPS2GraphicsMan::GetIrradiance()
+{
+    return *reinterpret_cast<cIrradiance*>(mIrradiance);
+}
+#endif
+
+INCLUDE_ASM("_Unknown/cPS2GraphicsMan_395288", InitCharModelPart__15cPS2GraphicsManP15tMdfModelHeaderiP17tMdfBlendedMatrixPC8t4Matrix);
+#ifdef SKIP_ASM
+void cPS2GraphicsMan::InitCharModelPart(tMdfModelHeader* header, int part, tMdfBlendedMatrix* table,
+                                        const t4Matrix* matrices)
+{
+}
+#endif
+
+INCLUDE_ASM("_Unknown/cPS2GraphicsMan_395288", getCurrentFrameCount__15cPS2GraphicsMan);
+
+#ifdef SKIP_ASM
+int cPS2GraphicsMan::getCurrentFrameCount()
+{
+    return Unknown5A74;
+}
+#endif
+
+INCLUDE_ASM("_Unknown/cPS2GraphicsMan_395288", func_00395518);
+
+INCLUDE_ASM("_Unknown/cPS2GraphicsMan_395288", func_00395520);
+
+INCLUDE_ASM("_Unknown/cPS2GraphicsMan_395288", func_00395528);
+
+INCLUDE_ASM("_Unknown/cPS2GraphicsMan_395288", func_00395530);
+
+INCLUDE_ASM("_Unknown/cPS2GraphicsMan_395288", func_00395538);
+
+INCLUDE_ASM("_Unknown/cPS2GraphicsMan_395288", func_00395540);
+
+INCLUDE_ASM("_Unknown/cPS2GraphicsMan_395288", func_00395548);
+
+INCLUDE_ASM("_Unknown/cPS2GraphicsMan_395288", func_00395550);
+
+INCLUDE_ASM("_Unknown/cPS2GraphicsMan_395288", func_00395558);
+
+INCLUDE_ASM("_Unknown/cPS2GraphicsMan_395288", func_00395560);
+
+INCLUDE_ASM("_Unknown/cPS2GraphicsMan_395288", func_00395568);
+
+INCLUDE_ASM("_Unknown/cPS2GraphicsMan_395288", func_00395578);
+
+INCLUDE_ASM("_Unknown/cPS2GraphicsMan_395288", func_00395580);
+
+INCLUDE_ASM("_Unknown/cPS2GraphicsMan_395288", func_003955A8);
+
+INCLUDE_ASM("_Unknown/cPS2GraphicsMan_395288", func_003955B0);
+
+INCLUDE_ASM("_Unknown/cPS2GraphicsMan_395288", func_00395658);
+
+INCLUDE_ASM("_Unknown/cPS2GraphicsMan_395288", GS_Revision__15cPS2GraphicsMan);
+#ifdef SKIP_ASM
+// The GS chip's revision (GS_CSR bits 16-23).
+int cPS2GraphicsMan::GS_Revision()
+{
+    return (*reinterpret_cast<volatile unsigned long*>(0x12001000) >> 16) & 0xFF;
+}
+#endif
+
+INCLUDE_ASM("_Unknown/cPS2GraphicsMan_395288", GS_ID__15cPS2GraphicsMan);
+#ifdef SKIP_ASM
+// The GS chip's ID (GS_CSR bits 24-31).
+int cPS2GraphicsMan::GS_ID()
+{
+    return (*reinterpret_cast<volatile unsigned long*>(0x12001000) >> 24) & 0xFF;
+}
+#endif
+
+INCLUDE_ASM("_Unknown/cPS2GraphicsMan_395288", ComputeNetMatrix__15cPS2GraphicsMan);
+#ifdef SKIP_ASM
+void cPS2GraphicsMan::ComputeNetMatrix()
+{
+    if (!Unknown6B90) {
+        func_0037D968();
+    }
+}
+#endif
+
+INCLUDE_ASM("_Unknown/cPS2GraphicsMan_395288", func_003956D8);
+
+INCLUDE_ASM("_Unknown/cPS2GraphicsMan_395288", SetShinyBoarder__15cPS2GraphicsManb);
+
+#ifdef SKIP_ASM
+void cPS2GraphicsMan::SetShinyBoarder(bool shiny)
+{
+    Unknown6D14 = shiny;
+}
+#endif
+
+INCLUDE_ASM("_Unknown/cPS2GraphicsMan_395288", PushView__15cPS2GraphicsMan);
+#ifdef SKIP_ASM
+void cPS2GraphicsMan::PushView()
+{
+    CurrentView[1] = CurrentView[0];
+    CurrentView++;
+    mViewStackIdx++;
+}
+#endif
+
+INCLUDE_ASM("_Unknown/cPS2GraphicsMan_395288", PopView__15cPS2GraphicsMan);
+
+#ifdef SKIP_ASM
+void cPS2GraphicsMan::PopView()
+{
+    CurrentView--;
+    mViewStackIdx--;
+    Unknown6B90 = 0;
+}
+#endif
+
+INCLUDE_ASM("_Unknown/cPS2GraphicsMan_395288", SetView__15cPS2GraphicsManfffRC8t4Vector);
+
+INCLUDE_ASM("_Unknown/cPS2GraphicsMan_395288", SetView__15cPS2GraphicsManRC8t4Matrix);
+#ifdef SKIP_ASM
+void cPS2GraphicsMan::SetView(const t4Matrix& view)
+{
+    *CurrentView = view;
+    Unknown6B90 = 0;
+}
+#endif
+
+INCLUDE_ASM("_Unknown/cPS2GraphicsMan_395288", GetView__15cPS2GraphicsMan);
+
+#ifdef SKIP_ASM
+const t4Matrix& cPS2GraphicsMan::GetView()
+{
+    return *CurrentView;
+}
+#endif
+
+INCLUDE_ASM("_Unknown/cPS2GraphicsMan_395288", AppendView__15cPS2GraphicsManRC8t4Matrix);
+#ifdef SKIP_ASM
+void cPS2GraphicsMan::AppendView(const t4Matrix& view)
+{
+    *CurrentView *= view;
+    Unknown6B90 = 0;
+}
+#endif
+
+INCLUDE_ASM("_Unknown/cPS2GraphicsMan_395288", IdentityView__15cPS2GraphicsMan);
+#ifdef SKIP_ASM
+void cPS2GraphicsMan::IdentityView()
+{
+    *CurrentView = t4Matrix::Identity;
+    Unknown6B90 = 0;
+}
+#endif
+
+INCLUDE_ASM("_Unknown/cPS2GraphicsMan_395288", TranslateView__15cPS2GraphicsManRC8t4Vector);
+#ifdef SKIP_ASM
+void cPS2GraphicsMan::TranslateView(const t4Vector& translation)
+{
+    CurrentView->translate(translation);
+    Unknown6B90 = 0;
+}
+#endif
+
+INCLUDE_ASM("_Unknown/cPS2GraphicsMan_395288", RotateView__15cPS2GraphicsManfRC8t4Vector);
+#ifdef SKIP_ASM
+void cPS2GraphicsMan::RotateView(float angle, const t4Vector& axis)
+{
+    CurrentView->rotate(axis, angle);
+    Unknown6B90 = 0;
+}
+#endif
+
+INCLUDE_ASM("_Unknown/cPS2GraphicsMan_395288", func_00395ED8);
+
+INCLUDE_ASM("_Unknown/cPS2GraphicsMan_395288", IsRenderReady__15cPS2GraphicsMan);
+#ifdef SKIP_ASM
+bool cPS2GraphicsMan::IsRenderReady()
+{
+    return func_003826E0();
+}
+#endif
+
+INCLUDE_ASM("_Unknown/cPS2GraphicsMan_395288", IsRenderIdle__15cPS2GraphicsMan);
+#ifdef SKIP_ASM
+bool cPS2GraphicsMan::IsRenderIdle()
+{
+    return func_00382730();
+}
+#endif
+
+INCLUDE_ASM("_Unknown/cPS2GraphicsMan_395288", func_00395FA0__Fv);
+#ifdef SKIP_ASM
+void func_00395FA0() {}
+#endif
+
+INCLUDE_ASM("_Unknown/cPS2GraphicsMan_395288", func_00395FA8);
+
+INCLUDE_ASM("_Unknown/cPS2GraphicsMan_395288", GetCurrentField__15cPS2GraphicsMan);
+#ifdef SKIP_ASM
+// The GS control and status register (GS_CSR). Bit 13 is FIELD.
+int cPS2GraphicsMan::GetCurrentField()
+{
+    return (*reinterpret_cast<volatile unsigned long*>(0x12001000) >> 13) & 1;
+}
+#endif
+
+INCLUDE_ASM("_Unknown/cPS2GraphicsMan_395288", WaitVSync__15cPS2GraphicsMan);
+#ifdef SKIP_ASM
+// Waits for the next vertical sync and returns the field being displayed (GS_CSR bit 13).
+int cPS2GraphicsMan::WaitVSync()
+{
+    *reinterpret_cast<volatile unsigned long*>(0x12001000) = 8; // clear the VSync interrupt flag
+    if (!(*reinterpret_cast<volatile unsigned long*>(0x12001000) & 8)) {
+        unsigned long ready;
+        do {
+            ready = *reinterpret_cast<volatile unsigned long*>(0x12001000) & 8;
+            asm volatile("nop\n"
+                         "nop\n"
+                         "nop");
+        } while (!ready);
+    }
+    return (*reinterpret_cast<volatile unsigned long*>(0x12001000) >> 13) & 1;
+}
+#endif
+
+INCLUDE_ASM("_Unknown/cPS2GraphicsMan_395288", PageFlip__15cPS2GraphicsManb);
+#ifdef SKIP_ASM
+void cPS2GraphicsMan::PageFlip(bool flag)
+{
+    func_00382AF0(flag, true);
+}
+#endif
