@@ -11,12 +11,12 @@ Snapshot as of 2026-12-09.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 12,501 | 82.76% |
+| Matching | 12,504 | 82.78% |
 | Partial | 372 | 2.46% |
-| Not started | 2,233 | 14.78% |
+| Not started | 2,230 | 14.76% |
 | **Total** | **15,106** | |
 
-Code matched: 2,135,696 of 3,333,504 bytes (64.07%).
+Code matched: 2,135,736 of 3,333,504 bytes (64.07%).
 
 ## Per-file summary
 
@@ -489,6 +489,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `inline/lightman_394C40` | 5 | 0 | 0 | 5 |
 | `inline/memcard_2D3788` | 5 | 0 | 0 | 5 |
 | `inline/scriptobjtransition_284AA8` | 5 | 0 | 0 | 5 |
+| `inline/uilistbox_3A5DF8` | 5 | 0 | 0 | 5 |
 | `inline/uiprogress_3A60E0` | 5 | 0 | 0 | 5 |
 | `lib/spch/spchrslv` | 5 | 0 | 0 | 5 |
 | `lib/spch/spchrule` | 5 | 0 | 0 | 5 |
@@ -602,7 +603,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `inline/ovstates_221408` | 3 | 0 | 0 | 3 |
 | `inline/scriptobj_2847C8` | 3 | 0 | 0 | 3 |
 | `inline/scriptobjevent_284950` | 3 | 0 | 0 | 3 |
-| `inline/uilistbox_3A5DF8` | 3 | 0 | 2 | 5 |
 | `inline/uipair_3A54B8` | 3 | 0 | 0 | 3 |
 | `inline/uislider_3A6190` | 3 | 0 | 0 | 3 |
 | `input/input` | 3 | 0 | 0 | 3 |
@@ -848,6 +848,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_002C4198` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002C41D8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002D2790` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_002D39D8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002D39E0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002E3578` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002E3668` | 1 | 0 | 0 | 1 |
@@ -5099,7 +5100,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_002D39D8`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cPS2MemCard::GetState` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_002D39E0`
 
@@ -5107,7 +5112,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_002D39E0()` | Matching | 100.00% | 8 |
+| `cPS2MemCard::UnMount` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_002D39E8`
 
@@ -19397,11 +19402,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cUIIcon::~cUIIcon(void)` | Matching | 0.00% | 40 |
 | `cUIIcon::getType` | Matching | 0.00% | 8 |
 | `cUIIcon::isTiled(void) const` | Matching | 0.00% | 16 |
-| `cUIIcon::setTiled(int)` | Matching | 0.00% | 32 |
-| `cUIIcon::isFlipped(void) const` | Matching | 0.00% | 16 |
-| `cUIIcon::setFlipped(int)` | Matching | 0.00% | 32 |
-| `cUIIcon::isRotated(void) const` | Matching | 0.00% | 16 |
-| `cUIIcon::setRotated(int)` | Matching | 0.00% | 32 |
+| `cUIIcon::setTiled(bool)` | Matching | 0.00% | 32 |
+| `cUIIcon::isIconFlip(void) const` | Matching | 0.00% | 16 |
+| `cUIIcon::setIconFlip(bool)` | Matching | 0.00% | 32 |
+| `cUIIcon::isIconRotate(void) const` | Matching | 0.00% | 16 |
+| `cUIIcon::setIconRotate(bool)` | Matching | 0.00% | 32 |
 | `cUIIcon::getElement(void) const` | Matching | 0.00% | 8 |
 | `cUIIcon::setElement(cTextureElement const *)` | Matching | 0.00% | 16 |
 | `cUIIcon::getTexture(void) const` | Matching | 0.00% | 8 |
@@ -19425,12 +19430,14 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `inline/uilistbox_3A5DF8`
 
-3 matching, 0 partial, 2 not started (5 total)
+5 matching, 0 partial, 0 not started (5 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cUIListBox::setFontIndex(unsigned char)` | Matching | 0.00% | 32 |
 | `cUIListBox::hasShadow(void) const` | Matching | 0.00% | 16 |
+| `cUIListBox::isUnicode(void) const` | Matching | 0.00% | 16 |
+| `cUIListBox::hasCallback(void) const` | Matching | 0.00% | 16 |
 | `cUIListBox::getUseStaticColour(void) const` | Matching | 0.00% | 16 |
 
 ### `inline/uilistbox_3A5F08`
