@@ -277,8 +277,21 @@ def name_progress(final):
     variable named only in C++ counts once its data entry is added there."""
     import re
     placeholder_func = re.compile(r"^func_[0-9A-Fa-f]{8}")
+    # Created (descriptive) names: tagged `descriptive` in symbol_addrs.txt, or naming an unknown class or
+    # member (cUnknown..., tUnknown..., UnknownXX). Everything else non-placeholder is an original name.
+    descriptive = set()
+    for line in (ROOT / "config" / "symbol_addrs.txt").read_text(errors="replace").splitlines():
+        m = re.match(r"\s*(\S+)\s*=\s*0x[0-9A-Fa-f]+\s*;(.*)", line)
+        if m and re.search(r"\bdescriptive\b", m.group(2)):
+            descriptive.add(m.group(1))
+
+    def created(name):
+        return name in descriptive or "Unknown" in name
+
     funcs_total = len(final)
-    funcs_named = sum(1 for r in final if not placeholder_func.match(r[1]))
+    named_funcs = [r[1] for r in final if not placeholder_func.match(r[1])]
+    funcs_named = len(named_funcs)
+    funcs_created = sum(1 for n in named_funcs if created(n))
     placeholder = re.compile(r"^(D|jtbl|lit|literal)_[0-9A-Fa-f]{8}$")
 
     def in_data(a):
@@ -320,8 +333,10 @@ def name_progress(final):
         elif RODATA[0] <= a < RODATA[1] and a in names and not placeholder.match(names[a]):
             objects.add(a)                      # named rodata: vtables, tables
     data_total = len(objects)
-    data_named = sum(1 for a in objects if a in names and not placeholder.match(names[a]))
-    return funcs_named, funcs_total, data_named, data_total
+    named_objs = [names[a] for a in objects if a in names and not placeholder.match(names[a])]
+    data_named = len(named_objs)
+    data_created = sum(1 for n in named_objs if created(n))
+    return funcs_named, funcs_created, funcs_total, data_named, data_created, data_total
 
 
 def write_graphic(final, snapshot_date):
@@ -334,19 +349,19 @@ def write_graphic(final, snapshot_date):
     partial_bytes = sum(r[3] for r in final if r[4] == "Partial")
 
     data_done, data_total = data_progress()
-    funcs_named, funcs_total, vars_named, vars_total = name_progress(final)
+    funcs_named, funcs_created, funcs_total, vars_named, vars_created, vars_total = name_progress(final)
     width, bar_x, bar_w = 640, 24, 592
 
-    def bar(y, label, done, part, whole, detail):
+    def bar(y, label, done, part, whole, detail, part_class="partial", pct_of_both=False):
         done_w = max(0.0, bar_w * done / whole)
         part_w = max(0.0, bar_w * part / whole)
-        pct = done / whole * 100
+        pct = (done + part if pct_of_both else done) / whole * 100
         return f"""
   <text x="{bar_x}" y="{y}" class="label">{label}</text>
   <text x="{bar_x + bar_w}" y="{y}" class="pct" text-anchor="end">{pct:.2f}%</text>
   <rect x="{bar_x}" y="{y + 10}" width="{bar_w}" height="18" rx="4" class="track"/>
   <rect x="{bar_x}" y="{y + 10}" width="{done_w:.1f}" height="18" rx="4" class="done"/>
-  <rect x="{bar_x + done_w:.1f}" y="{y + 10}" width="{part_w:.1f}" height="18" class="partial"/>
+  <rect x="{bar_x + done_w:.1f}" y="{y + 10}" width="{part_w:.1f}" height="18" class="{part_class}"/>
   <text x="{bar_x}" y="{y + 46}" class="detail">{detail}</text>"""
 
     height = 458
@@ -361,10 +376,11 @@ def write_graphic(final, snapshot_date):
     .track {{ fill: #21262d; }}
     .done {{ fill: #3fb950; }}
     .partial {{ fill: #d29922; }}
+    .created {{ fill: #388bfd; }}
   </style>
   <rect width="{width}" height="{height}" rx="10" class="bg"/>
   <text x="24" y="34" class="title">SSX 3 decompilation progress</text>
-  <text x="24" y="54" class="sub">NTSC-U SLUS_207.72 · matching C++ · updated {snapshot_date}</text>{bar(84, "Total matching", matched_bytes, partial_bytes, total_bytes, f"{matched_bytes:,} of {total_bytes:,} bytes of code matched")}{bar(158, "Functions", matching, partial, total, f"{matching:,} of {total:,} functions matched · {partial:,} partial")}{bar(232, "Data", data_done, 0, data_total, f"{data_done:,} of {data_total:,} bytes of initialised data in C++ (.data, .rodata, .lit4, .sdata)")}{bar(306, "Function names", funcs_named, 0, funcs_total, f"{funcs_named:,} of {funcs_total:,} functions have real names (not func_ placeholders)")}{bar(380, "Variable names", vars_named, 0, vars_total, f"{vars_named:,} of {vars_total:,} variables have real names (globals the code uses, named in symbol_addrs.txt)")}
+  <text x="24" y="54" class="sub">NTSC-U SLUS_207.72 · matching C++ · updated {snapshot_date}</text>{bar(84, "Total matching", matched_bytes, partial_bytes, total_bytes, f"{matched_bytes:,} of {total_bytes:,} bytes of code matched")}{bar(158, "Functions", matching, partial, total, f"{matching:,} of {total:,} functions matched · {partial:,} partial")}{bar(232, "Data", data_done, 0, data_total, f"{data_done:,} of {data_total:,} bytes of initialised data in C++ (.data, .rodata, .lit4, .sdata)")}{bar(306, "Function names", funcs_named - funcs_created, funcs_created, funcs_total, f"{funcs_named:,} of {funcs_total:,} functions named · {funcs_named - funcs_created:,} original (green) · {funcs_created:,} created (blue)", "created", True)}{bar(380, "Variable names", vars_named - vars_created, vars_created, vars_total, f"{vars_named:,} of {vars_total:,} variables named · {vars_named - vars_created:,} original (green) · {vars_created:,} created (blue)", "created", True)}
 </svg>
 """
     GRAPHIC.parent.mkdir(exist_ok=True)
