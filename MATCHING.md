@@ -11,12 +11,12 @@ Snapshot as of 2026-12-08.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 12,011 | 79.51% |
+| Matching | 12,016 | 79.54% |
 | Partial | 368 | 2.44% |
-| Not started | 2,727 | 18.05% |
+| Not started | 2,722 | 18.02% |
 | **Total** | **15,106** | |
 
-Code matched: 2,107,040 of 3,333,344 bytes (63.21%).
+Code matched: 2,107,080 of 3,333,344 bytes (63.21%).
 
 ## Per-file summary
 
@@ -385,6 +385,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/ovstateautosave` | 7 | 0 | 0 | 7 |
 | `fe/ovstatehiscorelist` | 7 | 0 | 0 | 7 |
 | `inline/avasplinemodifier_361AA8` | 7 | 0 | 0 | 7 |
+| `inline/ssxaudio_2BAD30` | 7 | 0 | 9 | 16 |
 | `network/dsockchannel` | 7 | 0 | 0 | 7 |
 | `object/boostmodifier` | 6 | 1 | 0 | 7 |
 | `object/debouncenode` | 7 | 0 | 0 | 7 |
@@ -995,8 +996,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_002B9FD8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002BACF0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002BACF8` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_002BAD58` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_002BADB8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002BBC38` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002C2200` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002C2208` | 1 | 0 | 0 | 1 |
@@ -9182,78 +9181,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cSpeechSys::UpdateSpeechVolume(int, int, int)` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_002BAD00`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_002BAD30`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_002BAD48`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_002BAD50`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_002BAD58`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cSSXAudio::SetRailSurface(int)` | Matching | 100.00% | 8 |
-
-### `_Unknown/func_002BAD60`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_002BAD68`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_002BAD70`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_002BAD78`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_002BAD80`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_002BAD98`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_002BADA0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_002BADA8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_002BADB0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_002BADB8`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cSSXAudio::GetArcadeSFX` | Matching | 100.00% | 8 |
-
-### `_Unknown/func_002BADC0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_002BADC8`
 
 0 matching, 0 partial, 1 not started (1 total)
 
@@ -22446,6 +22373,20 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cSSXApp::InGame` | Matching | 0.00% | 16 |
 | `cSSXApp::InFE` | Matching | 0.00% | 40 |
 | `cSSXApp::GetFEAsyncManager` | Matching | 0.00% | 8 |
+
+### `inline/ssxaudio_2BAD30`
+
+7 matching, 0 partial, 9 not started (16 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cSSXAudio::SetRailSurface(int)` | Matching | 0.00% | 8 |
+| `cSSXAudio::GetSFXPaused(void) const` | Matching | 0.00% | 8 |
+| `cSSXAudio::GetMode` | Matching | 0.00% | 8 |
+| `cSSXAudio::GetUseDJSpeech` | Matching | 0.00% | 8 |
+| `cSSXAudio::GetArcadeSFX` | Matching | 0.00% | 8 |
+| `cSSXAudio::GetPreset` | Matching | 0.00% | 8 |
+| `cSSXAudio::GetAudioUpdateState` | Matching | 0.00% | 8 |
 
 ### `inline/streampause_245F00`
 

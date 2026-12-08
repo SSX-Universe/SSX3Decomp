@@ -1,0 +1,39 @@
+// Out-of-line copies of the inlines in ssxaudio.h (see docs/decomp_workflow.md, "Inline copies"). In retail they
+// follow _Unknown/cCrowdSys_CROWD_GetData.
+#include "common.h"
+#ifdef SKIP_ASM
+#pragma implementation "ssxaudio.h"
+#endif
+#include "sound/ssxaudio.h"
+
+INCLUDE_ASM("inline/ssxaudio_2BAD30", func_002BAD30);
+
+INCLUDE_ASM("inline/ssxaudio_2BAD30", func_002BAD48);
+
+INCLUDE_ASM("inline/ssxaudio_2BAD30", func_002BAD50);
+
+INCLUDE_ASM("inline/ssxaudio_2BAD30", SetRailSurface__9cSSXAudioi);
+
+INCLUDE_ASM("inline/ssxaudio_2BAD30", GetSFXPaused__C9cSSXAudio);
+
+INCLUDE_ASM("inline/ssxaudio_2BAD30", func_002BAD68);
+
+INCLUDE_ASM("inline/ssxaudio_2BAD30", func_002BAD70);
+
+INCLUDE_ASM("inline/ssxaudio_2BAD30", func_002BAD78);
+
+INCLUDE_ASM("inline/ssxaudio_2BAD30", func_002BAD80);
+
+INCLUDE_ASM("inline/ssxaudio_2BAD30", func_002BAD98);
+
+INCLUDE_ASM("inline/ssxaudio_2BAD30", func_002BADA0);
+
+INCLUDE_ASM("inline/ssxaudio_2BAD30", GetMode__9cSSXAudio);
+
+INCLUDE_ASM("inline/ssxaudio_2BAD30", GetUseDJSpeech__9cSSXAudio);
+
+INCLUDE_ASM("inline/ssxaudio_2BAD30", GetArcadeSFX__9cSSXAudio);
+
+INCLUDE_ASM("inline/ssxaudio_2BAD30", GetPreset__9cSSXAudio);
+
+INCLUDE_ASM("inline/ssxaudio_2BAD30", GetAudioUpdateState__9cSSXAudio);
