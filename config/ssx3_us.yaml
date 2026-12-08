@@ -264,19 +264,7 @@ segments:
       - [0x7afa8, cpp, _Unknown/func_00179FA8]  # needs to be sorted
       - [0x7afc8, cpp, fe/debugfe]
       - [0x80df0, cpp, fe/feinput]
-      - [0x81508, cpp, _Unknown/func_00180508]  # needs to be sorted
-      - [0x815d8, cpp, _Unknown/func_001805D8]  # needs to be sorted
-      - [0x81618, cpp, _Unknown/func_00180618]  # needs to be sorted
-      - [0x81678, cpp, _Unknown/func_00180678]  # needs to be sorted
-      - [0x816d8, cpp, _Unknown/func_001806D8]  # needs to be sorted
-      - [0x81768, cpp, _Unknown/func_00180768]  # needs to be sorted
-      - [0x817c8, cpp, _Unknown/func_001807C8]  # needs to be sorted
-      - [0x817d8, cpp, _Unknown/func_001807D8]  # needs to be sorted
-      - [0x81840, cpp, _Unknown/func_00180840]  # needs to be sorted
-      - [0x819b0, cpp, _Unknown/func_001809B0]  # needs to be sorted
-      - [0x81a90, cpp, _Unknown/func_00180A90]  # needs to be sorted
-      - [0x81b60, cpp, _Unknown/cScreenKeyboard_initScreenKeyboard]  # needs to be sorted
-      - [0x81ef0, cpp, _Unknown/func_00180EF0]  # needs to be sorted
+      - [0x81508, cpp, _Unknown/cScreenKeyboard]  # needs to be sorted
       - [0x82090, cpp, _Unknown/func_00181090]  # needs to be sorted
       - [0x82148, cpp, fe/festatecharselect]
       - [0x827e8, cpp, fe/festatecharsetup]
@@ -353,7 +341,6 @@ segments:
       - [0xddbd8, cpp, _Unknown/cUILocaleInterface]
       - [0xddc60, cpp, _Unknown/func_001DCC60]  # needs to be sorted
       - [0xddc78, cpp, inline/fecustom_1DCC78]  # needs to be sorted
-      - [0xddca8, cpp, _Unknown/func_001DCCA8]  # needs to be sorted
       - [0xddcb0, cpp, _Unknown/func_001DCCB0]  # needs to be sorted
       - [0xddcb8, cpp, _Unknown/func_001DCCB8]  # needs to be sorted
       - [0xddcc0, cpp, _Unknown/func_001DCCC0]  # needs to be sorted
@@ -483,9 +470,7 @@ segments:
       - [0xe1570, cpp, _Unknown/func_001E0570]  # needs to be sorted
       - [0xe1578, cpp, _Unknown/func_001E0578]  # needs to be sorted
       - [0xe15b0, cpp, _Unknown/cFEStateRequestLine]
-      - [0xe1740, cpp, _Unknown/func_001E0740]  # needs to be sorted
-      - [0xe1770, cpp, _Unknown/func_001E0770]  # needs to be sorted
-      - [0xe1778, cpp, _Unknown/func_001E0778]  # needs to be sorted
+      - [0xe1740, cpp, _Unknown/tUnknownFEUISound]  # needs to be sorted
       - [0xe1780, cpp, inline/fesound_1E0780]
       - [0xe17c0, cpp, _Unknown/func_001E07C0]  # needs to be sorted
       - [0xe17f8, cpp, inline/festateselectmultiplayermode_1E07F8]  # needs to be sorted
@@ -3404,8 +3389,7 @@ segments:
       - [0x3a2258, sdata, be/beintreward]
       - [0x3a2278, sdata, camera/cameraalgorithms]
       - [0x3a2290, sdata, fe/debugfe]
-      - [0x3a2350, sdata]
-      - [0x3a2370, .sdata, _Unknown/cScreenKeyboard_initScreenKeyboard]
+      - [0x3a2350, .sdata, _Unknown/cScreenKeyboard]
       - [0x3a2390, sdata]
       - [0x3a23a8, .sdata, fe/festatecharsetup]
       - [0x3a24b0, .sdata, fe/festateeventselect]

@@ -214,7 +214,7 @@ Segment `0x001A0720`-`0x001A3090`.
 
 - **`0x001A0720`** `cFECustom_cFECustom` - CTM free-ride start: a new career starts at Happiness (14), dropped from the plane; later starts use the last lodge (profile `+0x27C`, 17 at first). *[static]*
   - Possible mismatch with the current name: The decomp name marks this as the cFECustom constructor, but the records describe it only as the CTM free-ride start-location selection.
-- **`0x001A0830`** `cFECustom_getNextState` - FE screen-flow routine: chooses the next screen and drives the transition page (case 0). *[static]*
+- **`0x001A0830`** `cFECustom::getNextState` - FE screen-flow routine: chooses the next screen and drives the transition page (case 0). *[static]*
   - `0x001A1360`: Lodge -> Music opens the audio options with flag 1. *[static]*
 - **`0x001A16C0`** - Contains FE screen-flow handling for Setup Character -> Music in the career flow. *[static]*
   - `0x001A181C`: Setup Character -> Music opens the audio options with the CTM flag (career flow). *[static]*

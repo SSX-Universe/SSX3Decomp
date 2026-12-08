@@ -18,6 +18,13 @@
 #include "ui/uiinput.h"
 #include "ui/uimenu.h"
 #include "ui/uithing.h"
+#include "ui/uithread.h"
+#include "be/berules.h"
+#include "be/beintnetwork.h"
+#include "network/gamecomm.h"
+#include "sound/ssxaudio.h"
+#include "sound/audiointerface.h"
+#include "realmem.h"
 
 #ifndef SKIP_ASM
 // This unit's .sdata string literals, for its functions linked from asm.
@@ -34,7 +41,38 @@ cFEStateMainMenu::cFEStateMainMenu(cUIEngine* engine) : cFEState(engine)
 }
 #endif
 
-INCLUDE_ASM("fe/festatemainmenu", cFEStateMainMenu_onCreateScreen);
+INCLUDE_ASM("fe/festatemainmenu", onCreateScreen__16cFEStateMainMenu);
+#ifdef SKIP_ASM
+// Back at the main menu: clears the rules and shuts down everything online, then counts the pads plugged in.
+void cFEStateMainMenu::onCreateScreen()
+{
+    cUIEngine* engine = mpEngine;
+    mpScreen = engine->addScreenByHashName(this, GetHashValue32("07main_men"), 0);
+    if (mpScreen) {
+        mpScreen->playFrame(0, cUIThread::kTHREAD_PRIMARY);
+    }
+    MEM_fill(&cBERules::mRules, 0, sizeof(cBERules::mRules));
+    mGoToNextState = false;
+    mHackCheatTotal = 0;
+    func_00266CD8();
+    BuddyMan::func_00261008();
+    LobbyMan::func_0025B688();
+    cGameComm::destroy();
+    cCommSystem::destroy();
+    cBENetworkInterface* network = static_cast<cBENetworkInterface*>(SSXApp->BE->getInterface(kInt_Network));
+    cBENetworkInterface::networkOpt.bIsNetworkGame = false;
+    network->submit();
+    cAudioInterface::bxAudio()->func_0028F140(1);
+    cUIInput* input = mpEngine->mpInput;
+    mNumOfCtrl = 0;
+    for (int i = 0; i < 2; i++) {
+        input->setPadNum(i);
+        if (input->isActive()) {
+            mNumOfCtrl++;
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/festatemainmenu", onPreRender2D__16cFEStateMainMenu);
 #ifdef SKIP_ASM

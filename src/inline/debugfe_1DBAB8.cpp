@@ -34,6 +34,17 @@ template tMIR ChallengeResponseMenu<cDebugLobbyScreen::OnAcceptChallenge,
 #endif
 
 INCLUDE_ASM("inline/debugfe_1DBAB8", onCommand__t8ChatMenu1ZQ217cDebugLobbyScreen9OnMessageP9cMenuItemi);
+#ifdef SKIP_ASM
+// Each message item sends its caption.
+template <class TCallback>
+tMIR ChatMenu<TCallback>::onCommand(cMenuItem* item, int command)
+{
+    Callback.Screen->func_0017E418(static_cast<cCommandMenuItem*>(item)->getCaption());
+    return MIR_Null;
+}
+
+template tMIR ChatMenu<cDebugLobbyScreen::OnMessage>::onCommand(cMenuItem* item, int command);
+#endif
 
 INCLUDE_ASM("inline/debugfe_1DBAB8", onCommand__t8RoomMenu2ZQ217cDebugLobbyScreen12OnSelectUserZQ217cDebugLobbyScreen6OnChatP9cMenuItemi);
 #ifdef SKIP_ASM

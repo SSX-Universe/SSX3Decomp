@@ -130,7 +130,7 @@ On 2026-12-09 fourteen pieces moved: the `.sdata` of be/beintscore, be/bedbbolt,
 fe/ovstaterewardslist, path/pathsys, scripter/scriptdbobject (with `cBXScriptEngine::mpScriptEngine`, renamed
 from mpInstance to its PSP name), _Unknown/func_001E1458 (the message centre's words), _Unknown/func_002AE4C0
 (the speech system instance), _Unknown/func_002560B0, _Unknown/cOVStateHUD1P_renderTime and
-_Unknown/cScreenKeyboard_initScreenKeyboard, and the `.data` of fe/feasyncfile, fe/felocale and
+_Unknown/cScreenKeyboard, and the `.data` of fe/feasyncfile, fe/felocale and
 fe/festatecharequip. Pointers to strings inside a larger `.rodata` symbol are written as `D_xxxxxxxx + offset`
 (path/pathsys, the speech system's config file name). Left for later: fe/festatecharsetup's tables (their
 strings have no labels), fe/festateriderbio's `.sdata` (its last 24 bytes are fe/festateruleselect's

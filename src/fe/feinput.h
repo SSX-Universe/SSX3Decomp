@@ -82,6 +82,17 @@ public:
     cScreenKeyboard(cUIState* state);
     virtual bool onInput(const cUIInput* input);
     void initScreenKeyboard(cUIScreen* screen);
+    // Unnamed (no PSP or July 17 copy); see _Unknown/cScreenKeyboard.
+    void func_001805D8(const char* text);       // sets the text, cursor at its end
+    void func_00180618();                       // selection left
+    void func_00180678();                       // selection right
+    void func_001806D8();                       // selection up
+    void func_00180768();                       // selection down
+    void func_001807C8();                       // toggles shift
+    char* func_001807D8();                      // the text masked with '*'
+    void func_00180840();                       // presses the selected key
+    void func_001809B0(int key, char* name);    // a key's text widget name
+    void func_00180A90(int key, char* name);    // a key's cursor widget name
     // Descriptive names, after the members and cKeyboardPopup's cursorLeft and cursorRight.
     char* getHiScoreName() { return mHiScoreName; }
     int getCurrentKey() { return mCurrentKey; }
