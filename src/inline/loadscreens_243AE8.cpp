@@ -32,3 +32,8 @@ INCLUDE_ASM("inline/loadscreens_243AE8", __15cGameLoadScreen);
 #ifdef SKIP_ASM
 // The out-of-line copy of the inline constructor of cGameLoadScreen in main/loadscreens.h (#pragma implementation).
 #endif
+
+
+
+INCLUDE_RODATA("inline/loadscreens_243AE8", _vt$11cLoadScreen);
+

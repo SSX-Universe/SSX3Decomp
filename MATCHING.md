@@ -18677,7 +18677,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFEInput::update` | Matching | 99.95% | 80 |
 | `cFEInput::setPadNum(unsigned char)` | Matching | 99.88% | 32 |
 | `cFEInput::keyPressed(void) const` | Matching | 98.94% | 376 |
-| `cFEInput::getState(char) const` | Matching | 96.94% | 144 |
+| `cFEInput::getState(char) const` | Matching | 97.22% | 144 |
 
 ### `fe/felocale`
 

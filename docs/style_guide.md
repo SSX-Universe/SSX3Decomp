@@ -115,6 +115,10 @@ real names around it:
 - **Mark every descriptive name** with a `// descriptive name` comment on its declaration (a comment heading a
   group of them, such as `// Descriptive names (no PSP or prototype names)`, covers the group). This is how a
   later pass finds them to check against new sources, so don't leave it out.
+- **Tag a descriptive function or variable name in `config/symbol_addrs.txt`** too: add the bare word
+  `descriptive` to its comment (`getUserName__7cSSXApp = 0x...; // type:func descriptive`). The progress
+  graphic shows these names in blue and original names (PSP, July 17, EA sources) in green. Names containing
+  `Unknown` count as created without the tag. When a real name replaces a descriptive one, drop the tag.
 - Data members whose purpose is still unknown keep the offset name (`Unknown94`) as above.
 - Record unnamed functions and globals in [unnamed_symbols.md](unnamed_symbols.md).
 
