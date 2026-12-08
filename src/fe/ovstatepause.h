@@ -10,12 +10,14 @@
 class cOVState_PAUSE_COMPETE : public cOVTemplate_PauseMenu {
 public:
     virtual ~cOVState_PAUSE_COMPETE();
+    cOVState_PAUSE_COMPETE() : cOVTemplate_PauseMenu(0, (tOVStateEnum)0) {} // never called; only #pragma implementation emits it
     cOVState_PAUSE_COMPETE(cUIEngine* engine, tOVStateEnum id) : cOVTemplate_PauseMenu(engine, id) {}
     void onCreateScreen();
 };
 
 class cOVState_PAUSE_BIGCHAL : public cOVTemplate_PauseMenu {
 public:
+    cOVState_PAUSE_BIGCHAL() : cOVTemplate_PauseMenu(0, (tOVStateEnum)0) {} // never called; only #pragma implementation emits it
     cOVState_PAUSE_BIGCHAL(cUIEngine* engine, tOVStateEnum id) : cOVTemplate_PauseMenu(engine, id) {}
     virtual ~cOVState_PAUSE_BIGCHAL();
     void onCreateScreen();
@@ -24,6 +26,7 @@ public:
 class cOVState_PAUSE_FREERIDE : public cOVTemplate_PauseMenu {
 public:
     virtual ~cOVState_PAUSE_FREERIDE();
+    cOVState_PAUSE_FREERIDE() : cOVTemplate_PauseMenu(0, (tOVStateEnum)0) {} // never called; only #pragma implementation emits it
     cOVState_PAUSE_FREERIDE(cUIEngine* engine, tOVStateEnum id) : cOVTemplate_PauseMenu(engine, id) {}
     void onCreateScreen();
 };
@@ -31,6 +34,7 @@ public:
 class cOVState_PAUSE_SPOKE : public cOVTemplate_PauseMenu {
 public:
     virtual ~cOVState_PAUSE_SPOKE();
+    cOVState_PAUSE_SPOKE() : cOVTemplate_PauseMenu(0, (tOVStateEnum)0) {} // never called; only #pragma implementation emits it
     cOVState_PAUSE_SPOKE(cUIEngine* engine, tOVStateEnum id) : cOVTemplate_PauseMenu(engine, id) {}
     void onCreateScreen();
 };
@@ -38,6 +42,7 @@ public:
 class cOVState_PAUSE_ONLINE : public cOVTemplate_PauseMenu {
 public:
     virtual ~cOVState_PAUSE_ONLINE();
+    cOVState_PAUSE_ONLINE() : cOVTemplate_PauseMenu(0, (tOVStateEnum)0) {} // never called; only #pragma implementation emits it
     cOVState_PAUSE_ONLINE(cUIEngine* engine, tOVStateEnum id) : cOVTemplate_PauseMenu(engine, id) {}
     void onCreateScreen();
 };
@@ -61,6 +66,7 @@ public:
 // PSP layout: derives from cOVState directly (members 0xC further on in the PS2; PS2 bools are 4 bytes).
 class cOVState_PAUSE_ONLINE_ERROR : public cOVState {
 public:
+    cOVState_PAUSE_ONLINE_ERROR() : cOVState(0, (tOVStateEnum)0) {} // never called; only #pragma implementation emits it
     cOVState_PAUSE_ONLINE_ERROR(cUIEngine* engine, tOVStateEnum id) : cOVState(engine, id) { mbShouldDisplayAuxInfo = true; miStartPingTick = 0; }
     virtual ~cOVState_PAUSE_ONLINE_ERROR();
     virtual void onCreateScreen();
@@ -82,6 +88,7 @@ public:
 
 class cOVState_PAUSE_QUICKPLAY : public cOVTemplate_PauseMenu {
 public:
+    cOVState_PAUSE_QUICKPLAY() : cOVTemplate_PauseMenu(0, (tOVStateEnum)0) {} // never called; only #pragma implementation emits it
     cOVState_PAUSE_QUICKPLAY(cUIEngine* engine, tOVStateEnum id) : cOVTemplate_PauseMenu(engine, id) {}
     virtual ~cOVState_PAUSE_QUICKPLAY();
     void onCreateScreen();

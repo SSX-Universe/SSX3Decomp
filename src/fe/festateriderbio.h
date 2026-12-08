@@ -1,5 +1,6 @@
 #ifndef FE_FESTATERIDERBIO_H
 #define FE_FESTATERIDERBIO_H
+#pragma interface
 
 #include "common.h"
 #include "fe/festate.h"
@@ -8,6 +9,7 @@
 // decompiled code are declared.
 class cFEStateRiderBio : public cFEState {
 public:
+    cFEStateRiderBio() {} // never called; only #pragma implementation emits it
     virtual ~cFEStateRiderBio();
     virtual void onCreateScreen();
     virtual void onWidgetEvent(cUIThing* widget, unsigned int event);

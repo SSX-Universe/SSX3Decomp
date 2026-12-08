@@ -1,5 +1,6 @@
 #ifndef FE_FESTATETITLE_H
 #define FE_FESTATETITLE_H
+#pragma interface
 
 #include "common.h"
 
@@ -10,6 +11,7 @@ class cUIThing;
 // The title screen's front-end state. Only the methods decompiled so far are declared.
 class cFEStateTitle : public cFEState {
 public:
+    cFEStateTitle() {} // never called; only #pragma implementation emits it
     cFEStateTitle(cUIEngine* engine);
     virtual void onCreateScreen();
     virtual bool onGainTransition(bool gained);

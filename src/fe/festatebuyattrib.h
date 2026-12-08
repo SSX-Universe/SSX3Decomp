@@ -1,5 +1,6 @@
 #ifndef FE_FESTATEBUYATTRIB_H
 #define FE_FESTATEBUYATTRIB_H
+#pragma interface
 
 #include "common.h"
 #include "fe/festate.h"
@@ -13,6 +14,7 @@ class cUIInput;
 // The attribute-buying screen (PSP class and member names). Only what decompiled code uses is declared.
 class cFEStateBuyAttrib : public cFEState {
 public:
+    cFEStateBuyAttrib() {} // never called; only #pragma implementation emits it
     cFEStateBuyAttrib(cUIEngine* engine);
     virtual ~cFEStateBuyAttrib();
     virtual bool onGainTransition(bool firstTime);

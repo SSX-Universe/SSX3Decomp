@@ -1,5 +1,6 @@
 #ifndef FE_FESTATELODGERIDERDETAIL_H
 #define FE_FESTATELODGERIDERDETAIL_H
+#pragma interface
 
 #include "common.h"
 #include "fe/festate.h"
@@ -11,6 +12,7 @@ class cUIEngine;
 
 class cFEStateLodgeRiderDetail : public cFEState {
 public:
+    cFEStateLodgeRiderDetail() {} // never called; only #pragma implementation emits it
     cFEStateLodgeRiderDetail(cUIEngine* engine);
     virtual ~cFEStateLodgeRiderDetail();
     virtual void onPreRender2D();

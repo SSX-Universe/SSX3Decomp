@@ -1,5 +1,6 @@
 #ifndef FE_FESTATEMAINMENU_H
 #define FE_FESTATEMAINMENU_H
+#pragma interface
 
 #include "fe/festate.h"
 #include "ui/uithing.h"
@@ -8,6 +9,7 @@
 // Vtable at 0x0046B9E8.
 class cFEStateMainMenu : public cFEState {
 public:
+    cFEStateMainMenu() {} // never called; only #pragma implementation emits it
     cFEStateMainMenu(cUIEngine* engine);
     virtual ~cFEStateMainMenu();
     virtual void onCreateScreen();

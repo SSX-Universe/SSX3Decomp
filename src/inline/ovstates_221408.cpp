@@ -6,8 +6,7 @@
 #endif
 #include "fe/ovstates.h"
 
-// Builds the overlay with no engine and state 0 (unnamed; a constructor with no arguments?).
-INCLUDE_ASM("inline/ovstates_221408", func_00221408);
+INCLUDE_ASM("inline/ovstates_221408", __21cUnknownOVState473248);
 
 INCLUDE_ASM("inline/ovstates_221408", __21cUnknownOVState473248P9cUIEngine12tOVStateEnum);
 

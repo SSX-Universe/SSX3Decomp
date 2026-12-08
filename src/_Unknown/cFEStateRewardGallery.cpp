@@ -1,4 +1,7 @@
 #include "common.h"
+#ifdef SKIP_ASM
+#pragma implementation "festaterewards.h"
+#endif
 #include "fe/festaterewards.h"
 
 INCLUDE_ASM("_Unknown/cFEStateRewardGallery", getStoreNum__25cFEStateRewardGalleryBase);
@@ -101,7 +104,7 @@ const char* cFEStateRewardGalleryBase::getRewardName(const void* reward)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/cFEStateRewardGallery", func_001DFAF0);
+INCLUDE_ASM("_Unknown/cFEStateRewardGallery", __28cFEStateRewardGalleryPosters);
 
 INCLUDE_ASM("_Unknown/cFEStateRewardGallery", _$_28cFEStateRewardGalleryPosters);
 #ifdef SKIP_ASM
@@ -142,7 +145,7 @@ const char* cFEStateRewardGalleryPosters::getRewardName(const void* reward)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/cFEStateRewardGallery", func_001DFBC0);
+INCLUDE_ASM("_Unknown/cFEStateRewardGallery", __33cFEStateRewardGalleryTradingCards);
 
 INCLUDE_ASM("_Unknown/cFEStateRewardGallery", _$_33cFEStateRewardGalleryTradingCards);
 #ifdef SKIP_ASM
@@ -183,7 +186,7 @@ const char* cFEStateRewardGalleryTradingCards::getRewardName(const void* reward)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/cFEStateRewardGallery", func_001DFC90);
+INCLUDE_ASM("_Unknown/cFEStateRewardGallery", __32cFEStateRewardGalleryConceptArts);
 
 INCLUDE_ASM("_Unknown/cFEStateRewardGallery", _$_32cFEStateRewardGalleryConceptArts);
 #ifdef SKIP_ASM
@@ -224,7 +227,7 @@ const char* cFEStateRewardGalleryConceptArts::getRewardName(const void* reward)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/cFEStateRewardGallery", func_001DFD60);
+INCLUDE_ASM("_Unknown/cFEStateRewardGallery", __27cFEStateRewardGalleryVideos);
 
 INCLUDE_ASM("_Unknown/cFEStateRewardGallery", _$_27cFEStateRewardGalleryVideos);
 #ifdef SKIP_ASM
@@ -265,7 +268,7 @@ const char* cFEStateRewardGalleryVideos::getRewardName(const void* reward)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/cFEStateRewardGallery", func_001DFE30);
+INCLUDE_ASM("_Unknown/cFEStateRewardGallery", __25cFEStateRewardGalleryToys);
 
 INCLUDE_ASM("_Unknown/cFEStateRewardGallery", _$_25cFEStateRewardGalleryToys);
 #ifdef SKIP_ASM
@@ -306,7 +309,7 @@ const char* cFEStateRewardGalleryToys::getRewardName(const void* reward)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/cFEStateRewardGallery", func_001DFF00);
+INCLUDE_ASM("_Unknown/cFEStateRewardGallery", __31cFEStateRewardGalleryCheatChars);
 
 INCLUDE_ASM("_Unknown/cFEStateRewardGallery", _$_31cFEStateRewardGalleryCheatChars);
 #ifdef SKIP_ASM

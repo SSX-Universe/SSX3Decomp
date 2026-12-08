@@ -1,11 +1,13 @@
 #ifndef FE_FESTATEBONUSMATERIAL_H
 #define FE_FESTATEBONUSMATERIAL_H
+#pragma interface
 
 #include "fe/festate.h"
 
 // Only the parts used by decompiled code are declared.
 class cFEStateBonusMaterial : public cFEState {
 public:
+    cFEStateBonusMaterial() {} // never called; only #pragma implementation emits it
     cFEStateBonusMaterial(cUIEngine* engine);
     virtual ~cFEStateBonusMaterial();
     virtual void onCreateScreen();

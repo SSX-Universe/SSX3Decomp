@@ -11,6 +11,7 @@ class cUIThing;
 // The big challenge start screen. Only what decompiled code uses is declared.
 class cOVState_BIGCHALLENGE_START : public cOVState {
 public:
+    cOVState_BIGCHALLENGE_START() : cOVState(0, (tOVStateEnum)0) {} // never called; only #pragma implementation emits it
     cOVState_BIGCHALLENGE_START(cUIEngine* engine, tOVStateEnum id) : cOVState(engine, id) { getChallengeData(); }
     // Reads the mission id of the queued (or current) big challenge (PSP name; the PSP constructor calls it).
     void getChallengeData();
@@ -27,6 +28,7 @@ public:
 // The screen after a big challenge is failed: retry, quit, or look at the challenge's info.
 class cOVState_BIGCHALLENGE_FAIL : public cOVState {
 public:
+    cOVState_BIGCHALLENGE_FAIL() : cOVState(0, (tOVStateEnum)0) {} // never called; only #pragma implementation emits it
     cOVState_BIGCHALLENGE_FAIL(cUIEngine* engine, tOVStateEnum id) : cOVState(engine, id) { getChallengeData(); }
     void getChallengeData(); // PSP name; the PSP constructor calls it
     void onCreateScreen();

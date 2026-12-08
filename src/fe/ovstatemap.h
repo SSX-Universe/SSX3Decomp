@@ -140,6 +140,7 @@ public:
 class cOVState_TRANSPORT : public cOVState {
 public:
     virtual ~cOVState_TRANSPORT();
+    cOVState_TRANSPORT() : cOVState(0, (tOVStateEnum)0) {} // never called; only #pragma implementation emits it
     cOVState_TRANSPORT(cUIEngine* engine, tOVStateEnum id) : cOVState(engine, id) { mMap.init(); }
     virtual void onCreateScreen();
     virtual void onDestroyScreen();

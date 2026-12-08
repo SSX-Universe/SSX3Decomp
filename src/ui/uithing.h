@@ -105,6 +105,8 @@ public:
     virtual void update(unsigned short FrameNum);
     virtual void getSize(t3Vector& size);
     virtual void setSize(const t3Vector& size);
+    // The last slot: pure here (the retail cUIThing vtable has __pure_virtual), each kind returns its own number.
+    virtual char getType() = 0;
 
     // PSP name: the position with every parent's added.
     void getAbsPosition(t3Vector& pos) const;

@@ -1,5 +1,6 @@
 #ifndef FE_FESTATECAREERSTATS_H
 #define FE_FESTATECAREERSTATS_H
+#pragma interface
 
 #include "common.h"
 #include "fe/festate.h"
@@ -12,6 +13,7 @@ class cUIInput;
 
 class cFEStateCareerStats : public cFEState {
 public:
+    cFEStateCareerStats() {} // never called; only #pragma implementation emits it
     cFEStateCareerStats(cUIEngine* engine);
     virtual ~cFEStateCareerStats();
     virtual bool onGainTransition(bool firstTime);
