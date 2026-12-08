@@ -16,6 +16,7 @@ class cScriptObjCameraManager : public cScriptObject, public cScriptEntity {
 public:
     cScriptObjCameraManager();
     virtual ~cScriptObjCameraManager();
+    int GetViewIndex();
     virtual void OnStartObjectUse(int playerId);
     virtual void OnEndObjectUse(int playerId);
     virtual int GetNumScriptEntities();

@@ -37,7 +37,7 @@ bool cTypeObjNode::isType(int type) const
 }
 #endif
 
-INCLUDE_ASM("_Unknown/cTypeObjNode", func_003607B0);
+INCLUDE_ASM("_Unknown/cTypeObjNode", getType__C12cTypeObjNode);
 
 INCLUDE_ASM("_Unknown/cTypeObjNode", setRootTransformDirty__12cTypeObjNode);
 

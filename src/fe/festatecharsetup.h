@@ -1,7 +1,7 @@
 #ifndef FE_FESTATECHARSETUP_H
 #define FE_FESTATECHARSETUP_H
 // ~cFEStateCharSetup is inline (cFEStateRiderDetail::~cFEStateRiderDetail expands it); its out-of-line copy is
-// in _Unknown/func_001DD8A0 (#pragma implementation).
+// in inline/festatecharsetup_1DD8A0 (#pragma implementation).
 #pragma interface
 
 #include "common.h"

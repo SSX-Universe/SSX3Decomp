@@ -20,7 +20,7 @@ If you were given a worktree and told to take tasks from the task server, follow
 
 | Path | Contents |
 |---|---|
-| `src/` | C++ sources and headers, one `.cpp` per original translation unit. Each function is an `INCLUDE_ASM(...)` stub; decompiled functions add their C++ under `#ifdef SKIP_ASM` directly below the stub. `src/_Unknown/` holds functions not yet placed in a file. |
+| `src/` | C++ sources and headers, one `.cpp` per original translation unit. Each function is an `INCLUDE_ASM(...)` stub; decompiled functions add their C++ under `#ifdef SKIP_ASM` directly below the stub. `src/_Unknown/` holds functions not yet placed in a file. `src/inline/` holds units that are only out-of-line copies of header inlines (see its README). |
 | `config/ssx3_us.yaml` | The splat config: the file splits (`cpp` segments) and data sections. |
 | `config/symbol_addrs.txt` | Symbol names and addresses, mostly GCC 2.95 mangled names. |
 | `configure.py` | Runs splat and writes `build.ninja`. Use `-c` for a clean regenerate and `-o` to build objects only (`obj/target` = retail asm, `obj/current` = your C++) for objdiff. |

@@ -1,0 +1,45 @@
+# src/inline: out-of-line copies of header inlines
+
+Each `.cpp` here holds only **out-of-line copies of inline functions defined in a header**, such as small
+accessors (`getEngine`, `getHashName`), empty virtual defaults and inline destructors. None of these files was a
+source file in the original game.
+
+## Why these copies exist
+
+The PS2 demo executable keeps its `.gnu.linkonce.t.<mangled name>` sections (over 2,000 of them), which suggests
+the retail game was built the same way. When a source file uses an inline function and GCC can't inline it, for
+example a virtual called through the vtable, a function whose address is taken, or one that is too large,
+GCC emits a copy in a linkonce section. The linker keeps one copy and places it right after the code of the
+first source file that emitted it. So in retail these copies sit at the tail of real source files, interleaved
+with real code.
+
+## Why they aren't in the real source files
+
+To compare and build them now we have to emit them on purpose. The header gets `#pragma interface`, and one unit
+gets `#pragma implementation "<header>"` (inside `#ifdef SKIP_ASM`, above the includes), which makes GCC 2.95
+emit every inline in that header, and its vtables, into that unit. Putting the pragma into a real source file
+changes what that file emits, and moving the pragma after the includes stops the copies from being emitted
+at all (that cost 52 matches once). So each run of copies gets a unit of its own here instead of `_Unknown/`
+(the copies have no source file to be sorted into) or the real source file.
+
+## Naming
+
+`inline/<header>_<address>.cpp`: the header whose inlines it emits, and the retail address where the run
+starts. One header's copies can land at several places (one per source file that emitted them first), so the
+address keeps the units apart. The comment at the top of each file names the unit the copies follow in retail.
+
+## Adding one
+
+1. Define the function inline in its class header, with the PS2 signature (const or not exactly as the mangled
+   name says).
+2. Make sure the header has `#pragma interface`.
+3. Give the stub's unit `#pragma implementation "<header>"` at the top, under `#ifdef SKIP_ASM` and above the
+   includes, and name the unit `inline/<header>_<address>`.
+
+A unit that also defines real (non-inline) member functions belongs to a real source file. It stays in `_Unknown/`
+until it's placed and doesn't come here.
+
+## Later
+
+Once the source file that owns a run of copies is known and decompiled, the copies come from that file on their
+own, and the unit here can go. When splat is removed at the end, this folder goes too.

@@ -19,6 +19,7 @@ class cPS2GridMesh : public cGridMesh {
 public:
     cPS2GridMesh(int width, int height, cPS2GraphicsMan* gfxMan, int flags); // cPSPGridMesh's has the PSP name
     virtual ~cPS2GridMesh();
+    virtual bool IsOk();
     virtual void Update(t3Vector* verts);
     virtual void Update(t2Vector* uvs);
     virtual void Update(t3Vector* verts, tARGB* colours);
@@ -47,7 +48,7 @@ public:
     /* 0x1BC */ int m_iNumStrip; // PSP name: height - 1
     /* 0x1C0 */ int m_iStripLen; // PSP name: width * 2
     /* 0x1C4 */ cPS2GraphicsMan* m_pGfxMan; // PSP name
-    /* 0x1C8 */ int mbOK; // PSP name (a bool there); the object is 0x1CC bytes (CreateGridMesh)
+    /* 0x1C8 */ bool mbOK; // PSP name; the object is 0x1CC bytes (CreateGridMesh)
 };
 
 #endif /* RENDER_PS2GRIDMESH_H */

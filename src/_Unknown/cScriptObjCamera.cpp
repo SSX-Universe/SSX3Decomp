@@ -12,13 +12,13 @@ INCLUDE_ASM("_Unknown/cScriptObjCamera", GetCameraEntity__16cScriptObjCamera);
 
 INCLUDE_ASM("_Unknown/cScriptObjCamera", GetCameraWeight__C16cScriptObjCamera);
 
-INCLUDE_ASM("_Unknown/cScriptObjCamera", func_00284A58);
+INCLUDE_ASM("_Unknown/cScriptObjCamera", GetBaseTransform__16cScriptObjCamera);
 
-INCLUDE_ASM("_Unknown/cScriptObjCamera", func_00284A60);
+INCLUDE_ASM("_Unknown/cScriptObjCamera", GetBaseRotX__16cScriptObjCamera);
 
-INCLUDE_ASM("_Unknown/cScriptObjCamera", func_00284A68);
+INCLUDE_ASM("_Unknown/cScriptObjCamera", GetBaseRotY__16cScriptObjCamera);
 
-INCLUDE_ASM("_Unknown/cScriptObjCamera", func_00284A70);
+INCLUDE_ASM("_Unknown/cScriptObjCamera", GetBaseRotZ__16cScriptObjCamera);
 
 INCLUDE_ASM("_Unknown/cScriptObjCamera", GetViewIndex__C16cScriptObjCamera);
 

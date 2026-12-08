@@ -1609,12 +1609,12 @@ cPS2GridMesh::cPS2GridMesh(int width, int height, cPS2GraphicsMan* gfxMan, int f
     char* mem = new ("GridMeshMem", flags, 0) char[size * 2 + m_iNumStrip * sizeof(tUnknownGridStrip) * 2];
     m_pMem = mem;
     if (mem == 0) {
-        mbOK = 0;
+        mbOK = false;
         return;
     }
     Unknown1AC[1] = mem + size;
     Unknown1B4[0] = reinterpret_cast<tUnknownGridStrip*>(Unknown1AC[1] + size);
-    mbOK = 1;
+    mbOK = true;
     Unknown1B4[1] = Unknown1B4[0] + m_iNumStrip;
     Unknown1AC[0] = mem;
     func_00386128(m_iNumStrip, m_iStripLen, Unknown1B4[0], mem);

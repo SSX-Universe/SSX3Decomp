@@ -20,7 +20,7 @@ enum eTransitionInitiator {
 class cTransitionObj {
 public:
     cTransitionObj();
-    // Inline: the transition dtors expand it, and retail keeps an out-of-line copy (_Unknown/func_002F8000).
+    // Inline: the transition dtors expand it, and retail keeps an out-of-line copy (inline/transitionman_2F8000).
     virtual ~cTransitionObj() {}
     virtual void Draw(float alpha) = 0; // PSP name
     static void InitializeBuffers();

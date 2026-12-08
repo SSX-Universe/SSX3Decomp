@@ -1,3 +1,3 @@
 #include "common.h"
 
-INCLUDE_ASM("_Unknown/func_002847D0", func_002847D0);
+INCLUDE_ASM("_Unknown/func_002847D0", GetDatabaseID__13cScriptEntity);

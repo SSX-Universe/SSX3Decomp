@@ -32,6 +32,7 @@ public:
     virtual void ClearChannel(int channel);
 
     static cLightMan* construct();
+    static cLightMan* getTheLightMan();
 
     static cLightMan* TheLightMan; // set by the constructor
 };

@@ -52,6 +52,7 @@ public:
     cTypeObjNode(const int id, tObjNodeType type);
     cTypeObjNode(const int id, cBxReplayFrame* data);
     virtual ~cTypeObjNode();
+    short getType() const { return ObjNodeType; }
     virtual void update();
     virtual void render();
     virtual bool isType(int type) const;

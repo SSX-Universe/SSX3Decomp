@@ -9,7 +9,7 @@
 class cInput;
 
 // The front end's UI input, read from a cInput (PSP name and members; July 17 has _vt$8cFEInput). Size 0x1C.
-// Retail vtable 0x0046D1D0. The inlines are emitted once (#pragma implementation in _Unknown/cFEInput); the
+// Retail vtable 0x0046D1D0. The inlines are emitted once (#pragma implementation in inline/feinput_1DD508); the
 // overrides read the UI input states of the pad's cInput.
 class cFEInput : public cUIInput {
 public:

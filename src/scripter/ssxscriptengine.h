@@ -102,6 +102,7 @@ public:
     void ResetInstVars();
     // The one engine (small data).
     static cBXScriptEngine* mpInstance;
+    int GetScriptDatabaseSize();
     virtual void Update();
     virtual bool ForcePlayUpdate(int requestHandle);
     // Slots 7-11 of the script database vtable, in the PSP order.

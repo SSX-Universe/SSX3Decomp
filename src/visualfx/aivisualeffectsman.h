@@ -13,7 +13,7 @@ class cAIVisualEffectsMan {
 public:
     cAIVisualEffectsMan();
     static cAIVisualEffectsMan* construct();
-    virtual ~cAIVisualEffectsMan() {} // out-of-line copy in _Unknown/func_002F8340
+    virtual ~cAIVisualEffectsMan() {} // out-of-line copy in inline/aivisualeffectsman_2F8340
     virtual void update();
     virtual void render();
 

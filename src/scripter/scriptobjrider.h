@@ -25,7 +25,7 @@ public:
     virtual cRider* GetAttachedRider() = 0;
     virtual bool IsMatchingEntity(cScriptPlayerEntity* pEntity, int type);
     cScriptObjRider();
-    // Inline (~cRider inlines it); its out-of-line copy is _Unknown/cScriptObjRider_dtor (#pragma implementation).
+    // Inline (~cRider inlines it); its out-of-line copy is inline/scriptobjrider_284AE8 (#pragma implementation).
     virtual ~cScriptObjRider() {}
     virtual void OnStartObjectUse(int playerId);
     // The base rotation (PSP names).

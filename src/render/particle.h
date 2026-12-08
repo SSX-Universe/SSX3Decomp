@@ -169,6 +169,8 @@ public:
         updateBASE(position, velocity, enabled, time);
     }
     void render(eGMDrawLayer layer);
+    int subEmitterId() const;
+    bool enabled() const;
 };
 
 // A dynamic emitter whose particles each have a colour.

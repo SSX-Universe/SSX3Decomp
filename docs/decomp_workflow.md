@@ -427,6 +427,10 @@ example, when you replace a stub header they included).
   carry the name, so retail may call `func_001DC990` where your C++ calls `textf__5cFontffPCce`.
   scripts/match_rules.py accepts that call when docs/proto_linkonce_matches.txt lists both addresses in the same
   group of identical copies. Nothing else counts, and you don't need to write anything special for it (user approved).
+- **Inline copies.** A stub that is only an out-of-line copy of a header inline goes in its own unit under
+  `src/inline/`, named `inline/<header>_<address>`, with `#pragma implementation "<header>"` at the top (under
+  `SKIP_ASM`, above the includes) and `#pragma interface` in the header. src/inline/README.md explains why.
+  A unit that also has real member functions isn't one of these: it belongs to a real file.
 - **`bool` is 4 bytes** with this compiler (loads and stores of `bool` members are `lw`/`sw`).
 - **Inline virtual functions are emitted at the end of the translation unit** that emits the vtable. That's
   why some small methods, such as `cMenuItem::zeroValue`, sit after the rest of a file's code.

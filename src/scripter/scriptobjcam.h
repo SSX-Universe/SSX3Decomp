@@ -33,6 +33,10 @@ public:
     void SetCameraAlgorithm(cCameraAlgorithm* algorithm) { mpCameraAlgorithm = algorithm; }
     cScriptEntityCamera* GetCameraEntity() { return mpCameraEntity; }
     float GetCameraWeight() const { return mWeight; }
+    t4Matrix* GetBaseTransform() { return &mBaseTransform; }
+    float GetBaseRotX() { return mBaseRotX; }
+    float GetBaseRotY() { return mBaseRotY; }
+    float GetBaseRotZ() { return mBaseRotZ; }
 
     /* 0x10 */ cScriptObjCameraManager* mpCameraManager;
     /* 0x14 */ cScriptEntityCamera* mpCameraEntity;

@@ -13,7 +13,7 @@ struct tInstanceRecord;
 class cBeing {
 public:
     // The defaults are inline: retail emits them, the destructor and the vtable (0x00459CC8) once
-    // (#pragma implementation in _Unknown/cBeing).
+    // (#pragma implementation in inline/being_140680).
     virtual ~cBeing() {}
     virtual const t4Vector& getVelocity() { return t4Vector::Zero; }
     virtual bool isIntersecting(tInstanceRecord* instance) const { return false; } // PSP signature
