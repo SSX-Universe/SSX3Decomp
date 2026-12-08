@@ -26,3 +26,6 @@ void cBEMissionInterface::setMissionActive(bool value)
     instance->bIsActive = value;
 }
 #endif
+
+// The default constructor, an out-of-line copy (#pragma implementation).
+INCLUDE_ASM("_Unknown/cBEMissionInterface", __19cBEMissionInterface);

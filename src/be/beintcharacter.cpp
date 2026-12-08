@@ -126,3 +126,55 @@ float cBECharacterInterface::getScale(int rider) const
 }
 #endif
 
+INCLUDE_ASM("be/beintcharacter", func_0014F100__Fv);
+#ifdef SKIP_ASM
+void func_0014F100() {}
+#endif
+
+INCLUDE_ASM("be/beintcharacter", func_0014F108__21cBECharacterInterfacei);
+#ifdef SKIP_ASM
+const char* cBECharacterInterface::func_0014F108(int rider)
+{
+    return cBELibrary::characterDB[cBELibrary::getCharacterID(rider)].Unknown4C;
+}
+#endif
+
+INCLUDE_ASM("be/beintcharacter", getIsFemale__C21cBECharacterInterfacei);
+#ifdef SKIP_ASM
+bool cBECharacterInterface::getIsFemale(int rider) const
+{
+    return cBELibrary::characterDB[cBELibrary::getCharacterID(rider)].bIsFemale;
+}
+#endif
+
+INCLUDE_ASM("be/beintcharacter", func_0014F170__21cBECharacterInterfacei);
+#ifdef SKIP_ASM
+int cBECharacterInterface::func_0014F170(int rider)
+{
+    return cBELibrary::characterDB[cBELibrary::getCharacterID(rider)].Unknown60;
+}
+#endif
+
+INCLUDE_ASM("be/beintcharacter", func_0014F1B0__21cBECharacterInterfacei);
+#ifdef SKIP_ASM
+const char* cBECharacterInterface::func_0014F1B0(int rider)
+{
+    return cBELibrary::characterDB[cBELibrary::getCharacterID(rider)].Unknown64;
+}
+#endif
+
+INCLUDE_ASM("be/beintcharacter", func_0014F1E0__21cBECharacterInterfacei);
+#ifdef SKIP_ASM
+const char* cBECharacterInterface::func_0014F1E0(int rider)
+{
+    return cBELibrary::characterDB[cBELibrary::getCharacterID(rider)].Unknown74;
+}
+#endif
+
+INCLUDE_ASM("be/beintcharacter", func_0014F210__21cBECharacterInterfacei);
+#ifdef SKIP_ASM
+int cBECharacterInterface::func_0014F210(int rider)
+{
+    return cBELibrary::characterDB[cBELibrary::getCharacterID(rider)].Unknown84;
+}
+#endif

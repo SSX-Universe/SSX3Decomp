@@ -9,6 +9,7 @@ class cUIState;
 
 class cFECustom : public cUICustomInterface {
 public:
+    cFECustom(); // the default constructor (never called)
     cFECustom(cUIEngine* engine);
     unsigned char getPlayerCtrlMask(char userNum) const;
     void setPlayerCtrlMask(char userNum, unsigned char mask); // PSP name

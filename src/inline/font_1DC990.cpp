@@ -1,10 +1,14 @@
 // Out-of-line copies of the inlines in font.h (see docs/decomp_workflow.md, "Inline copies"). In retail they
-// follow _Unknown/func_001DC990.
+// follow _Unknown/func_001DC980.
 #include "common.h"
 #include <stdarg.h>
 #include "render/font.h"
 
-INCLUDE_ASM("inline/font_1DC9D0", textf__5cFontffffPCce);
+// Another copy of textf(float, float, const char*, ...): only the copy in fe/ovstatehud carries the name
+// (docs/decomp_workflow.md, "Calls to identical inline copies").
+INCLUDE_ASM("inline/font_1DC990", func_001DC990);
+
+INCLUDE_ASM("inline/font_1DC990", textf__5cFontffffPCce);
 #ifdef SKIP_ASM
 // textf at a scale relative to the font's base scale.
 void cFont::textf(float x, float y, float scaleX, float scaleY, const char* format, ...)
@@ -18,7 +22,7 @@ void cFont::textf(float x, float y, float scaleX, float scaleY, const char* form
 }
 #endif
 
-INCLUDE_ASM("inline/font_1DC9D0", centertextf__5cFontffPCce);
+INCLUDE_ASM("inline/font_1DC990", centertextf__5cFontffPCce);
 #ifdef SKIP_ASM
 void cFont::centertextf(float x, float y, const char* format, ...)
 {
@@ -28,7 +32,7 @@ void cFont::centertextf(float x, float y, const char* format, ...)
 }
 #endif
 
-INCLUDE_ASM("inline/font_1DC9D0", righttextf__5cFontffPCce);
+INCLUDE_ASM("inline/font_1DC990", righttextf__5cFontffPCce);
 #ifdef SKIP_ASM
 void cFont::righttextf(float x, float y, const char* format, ...)
 {

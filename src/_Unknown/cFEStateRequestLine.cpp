@@ -12,7 +12,7 @@ cFEStateRequestLine::~cFEStateRequestLine()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/cFEStateRequestLine", func_001E05D8);
+INCLUDE_ASM("_Unknown/cFEStateRequestLine", isInStore__19cFEStateRequestLine);
 
 INCLUDE_ASM("_Unknown/cFEStateRequestLine", countBits__19cFEStateRequestLineUl);
 #ifdef SKIP_ASM

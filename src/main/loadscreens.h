@@ -89,6 +89,7 @@ public:
     virtual void load();
     void gainFocus();
     void loadTexture(int kind); // kind is unused here
+    int func_00243BF0(int index) { return mTexID[index]; } // unnamed (no caller)
     void purge();
     bool loseFocus();
     void update();
@@ -194,6 +195,7 @@ public:
     bool render();
     // Loads the screen's pictures for kind 1 (hint) or 2 (plain) (unnamed; see docs/unnamed_symbols.md).
     void loadTexture(int kind); // PSP name (loadTexture(void) there; the PS2 takes the kind)
+    int func_00243C70(int index) { return mTexID[index]; } // unnamed (no caller)
 
     /* 0x10 */ int mTexID[2];
     /* 0x18 */ int SplashTexID;
@@ -213,6 +215,7 @@ public:
     void update();
     bool render();
     bool loseFocus();
+    void func_00243AD8() { progressive = true; } // unnamed (no caller)
 
     // vtable pointer at 0x0
     /* 0x4 */ bool progressive;

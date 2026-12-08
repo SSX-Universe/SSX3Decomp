@@ -78,6 +78,14 @@ void func_001E12F0();
 void func_001E14C0(int unknown);
 void func_001E2648(int location, int rank);
 void func_001E2828(int location, int rank);
+void func_001E1548(int category); // empty
+bool func_001E1A30(int sender, int character);
+int func_001E1AD0(tUnknownMessageCategory* category, int character);
+void func_001E20D0(int peak, int second);
+int func_001E2B38(int index);
+void func_001E2220(int peak, int second);
+void func_001E1EB8();
+void func_001E2A08(int character, int tick);
 
 // The career message center overlay (screen 112messagecenter). No PSP class: unnamed methods keep placeholders.
 class cOVState_MESSAGECENTER : public cOVState {

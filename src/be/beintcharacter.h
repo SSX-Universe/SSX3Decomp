@@ -24,6 +24,13 @@ public:
     static cBECharacterInterface* instance;
     int getWeight(int rider);
     bool getIsGoofyFoot(int rider) const;
+    bool getIsFemale(int rider) const; // PSP name
+    // Unnamed (no PSP counterpart; see docs/unnamed_symbols.md): fields 0x4C-0x84 of the rider's record.
+    const char* func_0014F108(int rider);
+    int func_0014F170(int rider);
+    const char* func_0014F1B0(int rider);
+    const char* func_0014F1E0(int rider);
+    int func_0014F210(int rider);
     const char* getShortName(int rider);
     const char* getName(int rider);
     // One of the character's name strings; field 0 is the one string IDs are built from.
