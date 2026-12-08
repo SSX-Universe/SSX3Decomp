@@ -1,6 +1,7 @@
 #ifndef BE_BEINTNETWORK_H
 #define BE_BEINTNETWORK_H
 
+#pragma interface
 #include "common.h"
 #include "be/beintplayer.h"
 #include "be/belibrary.h"

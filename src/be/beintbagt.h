@@ -1,6 +1,7 @@
 #ifndef BE_BEINTBAGT_H
 #define BE_BEINTBAGT_H
 
+#pragma interface
 #include "common.h"
 #include "be/belibrary.h"
 #include "be/beintplayer.h"

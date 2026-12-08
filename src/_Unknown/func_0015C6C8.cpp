@@ -1,6 +1,7 @@
 #include "common.h"
+#include "be/beintcharacter.h"
 
-INCLUDE_ASM("_Unknown/func_0015C6C8", func_0015C6C8__Fv);
+INCLUDE_ASM("_Unknown/func_0015C6C8", submit__21cBECharacterInterface);
 #ifdef SKIP_ASM
-void func_0015C6C8() {}
+void cBECharacterInterface::submit() {}
 #endif

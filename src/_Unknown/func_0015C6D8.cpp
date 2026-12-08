@@ -1,6 +1,7 @@
 #include "common.h"
+#include "be/beintsavefile.h"
 
-INCLUDE_ASM("_Unknown/func_0015C6D8", func_0015C6D8__Fv);
+INCLUDE_ASM("_Unknown/func_0015C6D8", submit__16cBESaveInterface);
 #ifdef SKIP_ASM
-void func_0015C6D8() {}
+void cBESaveInterface::submit() {}
 #endif

@@ -1,4 +1,5 @@
 #include "common.h"
+#include "render/visualeffectstest.h"
 #include "main/visualeffectsmenu.h"
 #include "object/flagnode.h"
 #include "render/heightfog.h"
@@ -166,45 +167,26 @@ cRenderTogglesMenu::cRenderTogglesMenu()
 
 INCLUDE_ASM("main/visualeffectsmenu", __22cVisualEffectsTestMenu);
 #ifdef SKIP_ASM
-// The HUD test settings have no known names.
-extern int D_004A4478;
-extern int D_004A447C;
-extern int D_004A4480;
-extern int D_004A4484;
-extern int D_004A4488;
-extern int D_004A448C;
-extern int D_004A4490;
-extern int D_004A4494;
-extern int D_004A4498;
-extern int D_004A449C;
-extern int D_004A44A0;
-extern int D_004A44A4;
-extern int D_004A44A8;
-extern int D_004A44AC;
-extern int D_004A44B0;
-extern int D_004A44B4;
-extern int D_004A44B8;
-
 cVisualEffectsTestMenu::cVisualEffectsTestMenu()
     : TitleItem("Visual Effects Test Menu"),
       SpaceItem(40),
-      HUDEnableItem(0, &D_004A4478, 0, 1, "Show All HUD Graphics"),
-      ShowCurrentElementItem(1, &D_004A447C, 0, 1, "Show Current Element"),
-      HUDPrintItem(2, &D_004A4480, 0, 1, "Output HUD Data"),
-      CurrElementItem(3, &D_004A4484, 0, 1000, "Current Element Id"),
-      PositionXItem(4, &D_004A4488, -640, 640, "Position X"),
-      PositionYItem(5, &D_004A448C, -480, 480, "Position Y"),
-      SizeXItem(6, &D_004A4490, -640, 640, "Size X"),
-      SizeYItem(7, &D_004A4494, -640, 640, "Size Y"),
-      ScaleXItem(8, &D_004A4498, -1, 1000, "Scale X"),
-      ScaleYItem(9, &D_004A449C, -1, 1000, "Scale Y"),
-      AlphaItem(10, &D_004A44A0, -0xFF, 0xFF, "Alpha"),
-      RedItem(11, &D_004A44A4, -0xFF, 0xFF, "Red"),
-      GreenItem(12, &D_004A44A8, -0xFF, 0xFF, "Green"),
-      BlueItem(13, &D_004A44AC, -0xFF, 0xFF, "Blue"),
-      LayerOffsetItem(14, &D_004A44B0, -16, 16, "Layer Offset"),
-      EnableItem(15, &D_004A44B4, 0, 1, "World Painter Display Enable"),
-      LayerIdItem(16, &D_004A44B8, 0, 100, "World Painter LayerId")
+      HUDEnableItem(0, &cVisualEffectsTest::m_HUDEnable, 0, 1, "Show All HUD Graphics"),
+      ShowCurrentElementItem(1, &cVisualEffectsTest::m_ShowCurrentElement, 0, 1, "Show Current Element"),
+      HUDPrintItem(2, &cVisualEffectsTest::m_HUDPrint, 0, 1, "Output HUD Data"),
+      CurrElementItem(3, &cVisualEffectsTest::m_CurrElement, 0, 1000, "Current Element Id"),
+      PositionXItem(4, &cVisualEffectsTest::m_PositionX, -640, 640, "Position X"),
+      PositionYItem(5, &cVisualEffectsTest::m_PositionY, -480, 480, "Position Y"),
+      SizeXItem(6, &cVisualEffectsTest::m_SizeX, -640, 640, "Size X"),
+      SizeYItem(7, &cVisualEffectsTest::m_SizeY, -640, 640, "Size Y"),
+      ScaleXItem(8, &cVisualEffectsTest::m_ScaleX, -1, 1000, "Scale X"),
+      ScaleYItem(9, &cVisualEffectsTest::m_ScaleY, -1, 1000, "Scale Y"),
+      AlphaItem(10, &cVisualEffectsTest::m_Alpha, -0xFF, 0xFF, "Alpha"),
+      RedItem(11, &cVisualEffectsTest::m_Red, -0xFF, 0xFF, "Red"),
+      GreenItem(12, &cVisualEffectsTest::m_Green, -0xFF, 0xFF, "Green"),
+      BlueItem(13, &cVisualEffectsTest::m_Blue, -0xFF, 0xFF, "Blue"),
+      LayerOffsetItem(14, &cVisualEffectsTest::m_LayerOffset, -16, 16, "Layer Offset"),
+      EnableItem(15, &cVisualEffectsTest::m_Enable, 0, 1, "World Painter Display Enable"),
+      LayerIdItem(16, &cVisualEffectsTest::m_LayerId, 0, 100, "World Painter LayerId")
 {
     addItem(&TitleItem, -1);
     addItem(&SpaceItem, -1);

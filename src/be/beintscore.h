@@ -49,6 +49,7 @@ public:
     virtual void writeToReplayFrame(cReplayFramePtr* frame);
     virtual void readFromReplayFrame(cReplayFramePtr* frame);
     int getCurrentHighlightLevel(int highlight);
+    int GetRiderNewTrackHighScoreIndex(int rider) const; // PSP name
     void processEventRiderStats(int iRider, const tRiderStats* riderStat, unsigned int uiScore);
     void processRiderRanking(int iRider, int iRank, unsigned int uiScore);
     int convertRankToMedal(int rank);

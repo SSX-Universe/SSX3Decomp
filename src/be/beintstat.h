@@ -1,6 +1,7 @@
 #ifndef BE_BEINTSTAT_H
 #define BE_BEINTSTAT_H
 
+#pragma interface
 #include "common.h"
 #include "be/beintplayer.h"
 #include "be/belibrary.h"
@@ -35,6 +36,7 @@ public:
     float getEdgingAttrib(int rider, int level) const;
     float getCollisionAttrib(int rider, int level) const; // from the toughness level
     float getSpinAttrib(int rider, int level) const;
+    cBEStatInterface() : cBEInterface(kNoInit) {} // PSP name
     virtual void submit();
     virtual void discard();
 

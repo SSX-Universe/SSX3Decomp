@@ -1,6 +1,7 @@
 #ifndef BE_BEINTAGGRESSION_H
 #define BE_BEINTAGGRESSION_H
 
+#pragma interface
 #include "common.h"
 #include "be/beintplayer.h"
 

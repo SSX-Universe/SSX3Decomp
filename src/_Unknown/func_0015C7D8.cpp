@@ -1,6 +1,7 @@
 #include "common.h"
+#include "be/beintecon.h"
 
-INCLUDE_ASM("_Unknown/func_0015C7D8", func_0015C7D8__Fv);
+INCLUDE_ASM("_Unknown/func_0015C7D8", discard__16cBEEconInterface);
 #ifdef SKIP_ASM
-void func_0015C7D8() {}
+void cBEEconInterface::discard() {}
 #endif
