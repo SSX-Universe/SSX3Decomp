@@ -10736,6 +10736,7 @@ purge__21cDynamicColourEmitterb = 0x003715B0; //type:func
 reset__21cDynamicColourEmitter = 0x00371600; //type:func
 render__21cDynamicColourEmitter12eGMDrawLayer = 0x00371688; //type:func
 update__21cDynamicColourEmitterPC8t4VectorN21bf = 0x003717C0; //type:func
+func_003718E8__Fv = 0x003718E8; //type:func
 func_00371D10__FPvT0ii = 0x00371D10; //type:func
 func_00371DD8__FPvT0ii = 0x00371DD8; //type:func
 func_00371EA0__FPvi = 0x00371EA0; //type:func
