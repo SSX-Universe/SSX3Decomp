@@ -97,6 +97,9 @@ struct DECODER {
     static void operator delete[](void* ptr);
 
     void ReleaseFrame(FRAME* frame);
+    // Wrappers around the codec's slots of the same names (unnamed on the PS2; named by those slots).
+    FRAME* GetFrame(unsigned int frameNumber);
+    unsigned int GetCurrentFrameNumber();
     void ReleaseChunk(CHUNK* chunk); // hands the chunk back through m_IData's release callback
     CODEC_IDATA* GetCodecIData();
     bool HasCodec(); // whether m_codec is set
@@ -132,12 +135,14 @@ public:
                        int audioBufferSize, int preload, int noSound);
 
     /* 0x00 */ void* Unknown00; // the movie audio stream (func_003AEFA8 asks it whether it has finished)
-    /* 0x04 */ char Unknown04[0x44];
+    /* 0x04 */ char Unknown04[0x40];
+    /* 0x44 */ unsigned int mCurrentFrame; // the decoder's current frame number after GetFrame (no source name)
     /* 0x48 */ float mGoalFrame;
     /* 0x4C */ char Unknown4C[0x14];
     /* 0x60 */ int Unknown60; // cleared by the constructors before the init call
     /* 0x64 */ DECODER* mDecoder;
-    /* 0x68 */ char Unknown68[0x10];
+    /* 0x68 */ char Unknown68[0xC];
+    /* 0x74 */ FRAME* mFrame; // the frame GetFrame decoded (no source name)
 };
 
 VIDEO_DRIVER* SSX_VD_create(DECODER* decoder, FRAME* frame, cGraphicsMan* graphics, eGMDrawLayer layer);
