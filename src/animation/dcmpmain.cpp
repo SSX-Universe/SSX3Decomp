@@ -3,6 +3,133 @@
 #include "animation/dcmpmain.h"
 
 INCLUDE_ASM("animation/dcmpmain", dcmpGetFrame__FPC17tCmpFrameAccessorfiiPf);
+#ifdef SKIP_ASM
+// 90.65%: see docs/problematic_functions.md.
+// Evaluates channels firstChannel .. firstChannel + numChannels - 1 at the given time (in frames from the chunk's
+// start), blending between the two nearest frames of the quantized and raw data, and stores one float per channel.
+void dcmpGetFrame(const tCmpFrameAccessor* accessor, float time, int firstChannel, int numChannels, float* out)
+{
+    int frame = static_cast<int>(time);
+    int half = static_cast<int>(time * 0.5f);
+    float frac = time - static_cast<float>(frame);
+    float frac2 = time * 0.5f - static_cast<float>(half);
+    const tCmpChannel* channel = accessor->mChannels + firstChannel;
+    const tCmpChannel* end = channel + numChannels;
+    const unsigned char* qb = accessor->mDataQB + frame * accessor->mNumQB;
+    const unsigned char* qb2 = accessor->mDataQB2 + half * accessor->mNumQB2;
+    const unsigned short* qs = accessor->mDataQS + frame * accessor->mNumQS;
+    const float* raw = accessor->mDataRaw + frame * accessor->mNumRaw;
+    if (frac < 0.001f) {
+        frac = 0.0f;
+    }
+    if (frac2 < 0.001f) {
+        frac2 = 0.0f;
+    }
+    if (frac != 0.0f || frac2 != 0.0f) {
+        const unsigned char* qbNext = qb + accessor->mNumQB;
+        const unsigned char* qb2Next = qb2 + accessor->mNumQB2;
+        const unsigned short* qsNext = qs + accessor->mNumQS;
+        const float* rawNext = raw + accessor->mNumRaw;
+        do {
+            const tCmpChannel& param = *channel;
+            switch (channel->channelType) {
+            case eCT_Zero:
+                *out++ = 0.0f;
+                break;
+            case eCT_Constant:
+                *out++ = param.uParam.Polynomial.coef0;
+                break;
+            case eCT_Linear:
+                *out++ = time * param.uParam.Polynomial.coef0 + param.uParam.Polynomial.coef1;
+                break;
+            case eCT_Quadratic:
+                *out++ = time * (time * param.uParam.Polynomial.coef0 + param.uParam.Polynomial.coef1) + param.uParam.Polynomial.coef2;
+                break;
+            case eCT_Cubic:
+                *out++ = (time * (time * param.uParam.Polynomial.coef0 + param.uParam.Polynomial.coef1) + param.uParam.Polynomial.coef2) * time
+                    + param.uParam.Polynomial.coef3;
+                break;
+            case eCT_TwoLine:
+                if (time <= param.uParam.Polynomial.coef3) {
+                    *out++ = time * param.uParam.Polynomial.coef0 + param.uParam.Polynomial.coef1;
+                } else {
+                    *out++ = param.uParam.Polynomial.coef0 * param.uParam.Polynomial.coef3 + param.uParam.Polynomial.coef1
+                        + param.uParam.Polynomial.coef2 * (time - param.uParam.Polynomial.coef3);
+                }
+                break;
+            case eCT_QuantizeByte: {
+                float low = qb[param.uParam.Quantized.dataIndex];
+                float high = qbNext[param.uParam.Quantized.dataIndex];
+                *out++ = (low + frac * (high - low)) * param.uParam.Quantized.scale + param.uParam.Quantized.offset;
+                break;
+            }
+            case eCT_QuantizeByte2: {
+                float low = qb2[param.uParam.Quantized.dataIndex];
+                float high = qb2Next[param.uParam.Quantized.dataIndex];
+                *out++ = (low + frac2 * (high - low)) * param.uParam.Quantized.scale + param.uParam.Quantized.offset;
+                break;
+            }
+            case eCT_QuantizeShort: {
+                float low = qs[param.uParam.Quantized.dataIndex];
+                float high = qsNext[param.uParam.Quantized.dataIndex];
+                *out++ = (low + frac * (high - low)) * param.uParam.Quantized.scale + param.uParam.Quantized.offset;
+                break;
+            }
+            case eCT_Raw: {
+                float low = raw[param.uParam.Quantized.dataIndex];
+                float high = rawNext[param.uParam.Quantized.dataIndex];
+                *out++ = low + frac * (high - low);
+                break;
+            }
+            }
+            channel++;
+        } while (channel != end);
+    } else {
+        do {
+            const tCmpChannel& param = *channel;
+            switch (channel->channelType) {
+            case eCT_Zero:
+                *out++ = 0.0f;
+                break;
+            case eCT_Constant:
+                *out++ = param.uParam.Polynomial.coef0;
+                break;
+            case eCT_Linear:
+                *out++ = time * param.uParam.Polynomial.coef0 + param.uParam.Polynomial.coef1;
+                break;
+            case eCT_Quadratic:
+                *out++ = time * (time * param.uParam.Polynomial.coef0 + param.uParam.Polynomial.coef1) + param.uParam.Polynomial.coef2;
+                break;
+            case eCT_Cubic:
+                *out++ = (time * (time * param.uParam.Polynomial.coef0 + param.uParam.Polynomial.coef1) + param.uParam.Polynomial.coef2) * time
+                    + param.uParam.Polynomial.coef3;
+                break;
+            case eCT_TwoLine:
+                if (time <= param.uParam.Polynomial.coef3) {
+                    *out++ = time * param.uParam.Polynomial.coef0 + param.uParam.Polynomial.coef1;
+                } else {
+                    *out++ = param.uParam.Polynomial.coef0 * param.uParam.Polynomial.coef3 + param.uParam.Polynomial.coef1
+                        + param.uParam.Polynomial.coef2 * (time - param.uParam.Polynomial.coef3);
+                }
+                break;
+            case eCT_QuantizeByte:
+                *out++ = qb[param.uParam.Quantized.dataIndex] * param.uParam.Quantized.scale + param.uParam.Quantized.offset;
+                break;
+            case eCT_QuantizeByte2:
+                *out++ = qb2[param.uParam.Quantized.dataIndex] * param.uParam.Quantized.scale + param.uParam.Quantized.offset;
+                break;
+            case eCT_QuantizeShort:
+                *out++ = qs[param.uParam.Quantized.dataIndex] * param.uParam.Quantized.scale + param.uParam.Quantized.offset;
+                break;
+            case eCT_Raw:
+                *out++ = raw[param.uParam.Quantized.dataIndex];
+                break;
+            }
+            channel++;
+        } while (channel != end);
+    }
+}
+#endif
 
 INCLUDE_ASM("animation/dcmpmain", dcmpInitFrameAccessor__FP17tCmpFrameAccessorPCUci);
 #ifdef SKIP_ASM
