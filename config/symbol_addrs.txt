@@ -5076,6 +5076,7 @@ updateView__13cOcclusionManRC9tBoundBox = 0x002425C0; //type:func
 _VisSortFunc__13cOcclusionManPCvT1 = 0x00242978; //type:func
 construct__12cStreamPause = 0x00242D10; //type:func
 func_00242D50__FPCce = 0x00242D50; //type:func
+func_00242E58__FP12tUnknownList = 0x00242E58; //type:func
 _$_5cGame = 0x00243838; //type:func
 func_002438E0__Fv = 0x002438E0; //type:func
 func_002438E8__Fv = 0x002438E8; //type:func
