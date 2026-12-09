@@ -24,6 +24,7 @@ public:
                             float innerAngle, float outerAngle, int flags, float radius);
     virtual void Purge();
     virtual void Init(int numLights);
+    virtual void CreateLights(tLightRecord* lights, int count, int first);
     void ResetDynamicLights();
     int GetDynamicLight();
 

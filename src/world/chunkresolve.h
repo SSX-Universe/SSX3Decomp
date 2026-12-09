@@ -110,6 +110,7 @@ struct tLightRecord {
     /* 0x60 */ float Unknown60; // unnamed in the PSP build; below it a spot light gives nothing
     /* 0x64 */ char m_cDecayRate;
     /* 0x65 */ char m_cDropOff;
+    /* 0x66 */ char Unknown66[0xA]; // pads the record to 0x70 (CreateLights steps by 0x70)
 };
 
 class cGame;
