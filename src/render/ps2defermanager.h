@@ -98,6 +98,7 @@ public:
                              int unknown);
     // Unnamed: finds the scissor in its table or adds it, and makes it current (mActivePortIndex).
     void func_00364B88(const tUnknownScissor& scissor);
+    void func_00364C90(const sDrawState& state); // unnamed: sets Unknown69CA8
     // Takes the graphics manager's view matrices (from cPS2GraphicsMan::Unknown5780; it compares 0xE0 bytes in).
     void func_003645B8(const t4Matrix* matrices);
     // Unnamed: builds the frame's DMA chain from the sorted entries, layer by layer (cPS2GraphicsMan::DrawFrame).
