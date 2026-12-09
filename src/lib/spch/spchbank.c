@@ -272,34 +272,33 @@ void iSPCHBank_AddToQueue(VOXBANKHDR* slot, int value) {
 
 INCLUDE_ASM("lib/spch/spchbank", iSPCH_SetCycleBits);
 #ifdef SKIP_ASM
-// 99.8%: same behaviour, see docs/problematic_functions.md.
 void iSPCH_SetCycleBits(VOXBANKHDR* slot) {
     unsigned char* data = SLOT_DATA(slot);
     int n = data[0];
     int width;
     unsigned int r;
     unsigned int first;
+    unsigned int last;
     unsigned int bit;
-    int remaining;
-    unsigned char* p;
+    unsigned int byte;
+    int count;
+    int j;
 
     if (n > 0) {
         width = slot->width;
         r = (unsigned int)D_004A4834 % n;
         first = r * width / n;
-        remaining = (r + 1) * width / n - first;
+        last = (r + 1) * width / n;
         bit = first & 7;
-        first = (first >> 3) + 1;
-        if (remaining > 0) {
-            p = data + first;
-            do {
-                *p |= 1 << bit;
-                bit++;
-                if (bit == 8) {
-                    bit = 0;
-                    p++;
-                }
-            } while (--remaining != 0);
+        byte = (first >> 3) + 1;
+        count = last - first;
+        for (j = 0; j < count; j++) {
+            data[byte] |= 1 << bit;
+            bit++;
+            if (bit == 8) {
+                bit = 0;
+                byte++;
+            }
         }
     }
 }
