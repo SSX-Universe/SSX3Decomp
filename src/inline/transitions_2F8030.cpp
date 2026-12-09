@@ -7,8 +7,3 @@
 #include "visualfx/transitions.h"
 
 INCLUDE_ASM("inline/transitions_2F8030", _$_10cFade_TObj);
-#ifdef SKIP_ASM
-cFade_TObj::~cFade_TObj()
-{
-}
-#endif

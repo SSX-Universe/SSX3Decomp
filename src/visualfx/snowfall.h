@@ -1,6 +1,8 @@
 #ifndef VISUALFX_SNOWFALL_H
 #define VISUALFX_SNOWFALL_H
 
+#pragma interface
+
 #include "common.h"
 #include "object/objnode.h"
 #include "vector.h"
@@ -98,5 +100,8 @@ public:
     /* 0x10 */ cSnowBox* mSnowBoxes[12]; // PSP 0xC; six per view
     /* 0x40 */ t4Vector mLastCameraPosition[2]; // per view
 };
+
+// Inline bodies (their out-of-line copies are in inline/snowfall_2F8168).
+inline void cSnowFall::writeToReplayFrame(cBxReplayFrame *) {}
 
 #endif /* VISUALFX_SNOWFALL_H */

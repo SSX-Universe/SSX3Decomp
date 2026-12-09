@@ -1,6 +1,8 @@
 #ifndef RENDER_PS2GRIDMESH_H
 #define RENDER_PS2GRIDMESH_H
 
+#pragma interface
+
 #include "common.h"
 #include "object/flagnode.h"
 
@@ -50,5 +52,17 @@ public:
     /* 0x1C4 */ cPS2GraphicsMan* m_pGfxMan; // PSP name
     /* 0x1C8 */ bool mbOK; // PSP name; the object is 0x1CC bytes (CreateGridMesh)
 };
+
+// Inline bodies (their out-of-line copies are in inline/ps2gridmesh_396108).
+inline bool cPS2GridMesh::IsOk()
+{
+    return mbOK;
+}
+
+inline void cPS2GridMesh::SetScale(float scale)
+{
+    Scale = scale;
+    PackScale = 32767.0f / scale;
+}
 
 #endif /* RENDER_PS2GRIDMESH_H */

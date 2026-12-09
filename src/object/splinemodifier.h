@@ -1,6 +1,8 @@
 #ifndef OBJECT_SPLINEMODIFIER_H
 #define OBJECT_SPLINEMODIFIER_H
 
+#pragma interface
+
 #include "common.h"
 #include "object/transformmodifier.h"
 #include "object/spline3d.h"
@@ -204,5 +206,58 @@ public:
     /* 0xD4 */ float Y2;
     /* 0xD8 */ cSpline Spline;
 };
+
+// Inline bodies (their out-of-line copies are in inline/splinemodifier_361B18).
+inline cSplineModifier::~cSplineModifier()
+{
+}
+
+inline bool cSplineModifier::isComplete()
+{
+    return State.Complete;
+}
+
+inline void cSplineModifier::clearComplete()
+{
+    State.Complete = false;
+}
+
+inline const tBoundBox* cSplineModifier::getBoundBox() const
+{
+    return &State.BoundBox;
+}
+
+inline void cSplineModifier::setBoundBox(const tBoundBox& box)
+{
+    State.BoundBox = box;
+}
+
+inline float cSplineModifier::getRadius() const
+{
+    return State.Radius;
+}
+
+inline void cSplineModifier::setRadius(float radius)
+{
+    State.Radius = radius;
+}
+
+inline bool cSplineModifier::isRootTransformDirty() const
+{
+    return State.RootTransformDirty;
+}
+
+inline const t4Matrix* cSplineModifier::getRootTransform()
+{
+    if (State.RootTransformDirty) {
+        updateRootTransform();
+    }
+    return &Transform;
+}
+
+inline int cSplineModifier::getTransformType() const
+{
+    return 1;
+}
 
 #endif /* OBJECT_SPLINEMODIFIER_H */

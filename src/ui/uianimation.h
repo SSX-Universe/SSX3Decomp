@@ -1,6 +1,8 @@
 #ifndef UI_UIANIMATION_H
 #define UI_UIANIMATION_H
 
+#pragma interface
+
 #include "common.h"
 
 // A UI keyframe animation. Only the members decompiled so far are declared.
@@ -84,5 +86,15 @@ public:
     
     void setAnimChanData(tUIAnimChannel* pAnimChan);
 };
+
+// Inline bodies (their out-of-line copies are in inline/uianimation_3A4778).
+inline cUIAnimation::cUIAnimation()
+{
+}
+
+inline unsigned int cUIAnimation::getHashName() const
+{
+    return mpAnimHeader->mHashID;
+}
 
 #endif /* UI_UIANIMATION_H */

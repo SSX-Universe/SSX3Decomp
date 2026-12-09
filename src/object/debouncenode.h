@@ -1,6 +1,8 @@
 #ifndef OBJECT_DEBOUNCENODE_H
 #define OBJECT_DEBOUNCENODE_H
 
+#pragma interface
+
 #include "common.h"
 #include "wscript/wscriptnulltype.h"
 #include "object/movenode.h"
@@ -47,5 +49,15 @@ public:
     /* 0x2C */ int Life; // PSP 0x28
     /* 0x30 */ int Type;
 };
+
+// Inline bodies (their out-of-line copies are in inline/debouncenode_3614D0).
+inline cDebounceNode::~cDebounceNode()
+{
+}
+
+// Empty on the PS2 (slot name from the PSP vtable).
+inline void cDebounceNode::onCollide(const tCollideInfo* collide, const tIntersectInfo* intersect, cBeing* being)
+{
+}
 
 #endif /* OBJECT_DEBOUNCENODE_H */

@@ -1,6 +1,8 @@
 #ifndef OBJECT_ANIMCOMBO_H
 #define OBJECT_ANIMCOMBO_H
 
+#pragma interface
+
 #include "common.h"
 #include "wscript/wscriptnulltype.h"
 #include "object/animobject.h"
@@ -82,5 +84,11 @@ public:
     /* 0x84 */ t4Matrix* ComboXform; // PSP 0x80; one per mesh
     void updateIntersectInfo(tIntersectInfo& info);
 };
+
+// Inline bodies (their out-of-line copies are in inline/animcombo_361D88).
+inline void* cAnimComboNode::getNodeState()
+{
+    return static_cast<cAnimComboNodeState*>(this);
+}
 
 #endif /* OBJECT_ANIMCOMBO_H */

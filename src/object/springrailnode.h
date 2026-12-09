@@ -1,6 +1,8 @@
 #ifndef OBJECT_SPRINGRAILNODE_H
 #define OBJECT_SPRINGRAILNODE_H
 
+#pragma interface
+
 #include "common.h"
 #include "object/flexrailnode.h"
 
@@ -44,5 +46,11 @@ public:
 
     /* 0x70 */ tSpringRailNode* Nodes; // PSP 0x6C
 };
+
+// Inline bodies (their out-of-line copies are in inline/springrailnode_3615C0).
+inline int cSpringRailNode::getMesh(int index)
+{
+    return Nodes[index].Mesh;
+}
 
 #endif /* OBJECT_SPRINGRAILNODE_H */

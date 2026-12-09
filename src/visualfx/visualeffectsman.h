@@ -1,6 +1,8 @@
 #ifndef VISUALFX_VISUALEFFECTSMAN_H
 #define VISUALFX_VISUALEFFECTSMAN_H
 
+#pragma interface
+
 #include "common.h"
 #include "render/graphicsman.h"
 
@@ -62,5 +64,10 @@ public:
 
 // Set by the constructor (PSP name).
 extern cVisualEffectsMan* gVisualEffectsMan;
+
+// Inline bodies (their out-of-line copies are in inline/visualeffectsman_2F8310).
+inline cVisualEffectsMan::~cVisualEffectsMan()
+{
+}
 
 #endif /* VISUALFX_VISUALEFFECTSMAN_H */

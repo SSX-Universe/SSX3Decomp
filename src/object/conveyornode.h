@@ -1,6 +1,8 @@
 #ifndef OBJECT_CONVEYORNODE_H
 #define OBJECT_CONVEYORNODE_H
 
+#pragma interface
+
 #include "common.h"
 #include "vector.h"
 #include "object/instancenode.h"
@@ -28,5 +30,15 @@ public:
     virtual void updateIntersectInfo(tIntersectInfo& info);
     virtual void writeToReplayFrame(cBxReplayFrame* data);
 };
+
+// Inline bodies (their out-of-line copies are in inline/conveyornode_361500).
+inline cConveyorNode::~cConveyorNode()
+{
+}
+
+inline void* cConveyorNode::getNodeState()
+{
+    return static_cast<cConveyorNodeState*>(this);
+}
 
 #endif /* OBJECT_CONVEYORNODE_H */

@@ -1,6 +1,8 @@
 #ifndef OBJECT_PARTICLENODE_H
 #define OBJECT_PARTICLENODE_H
 
+#pragma interface
+
 #include "common.h"
 #include "vector.h"
 #include "object/movenode.h"
@@ -294,5 +296,10 @@ public:
 
     static cMultiParticleMan* TheMultiParticleMan;
 };
+
+// Inline bodies (their out-of-line copies are in inline/particlenode_361D50).
+inline cParticleNode::~cParticleNode()
+{
+}
 
 #endif /* OBJECT_PARTICLENODE_H */

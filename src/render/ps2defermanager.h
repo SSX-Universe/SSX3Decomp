@@ -1,6 +1,8 @@
 #ifndef RENDER_PS2DEFERMANAGER_H
 #define RENDER_PS2DEFERMANAGER_H
 
+#pragma interface
+
 #include "render/graphicsman.h"
 
 class cDrawStateList;
@@ -88,5 +90,25 @@ public:
 
 // Unnamed (render/bxps2ds): the key an entry is sorted by, from its draw state list's layer and settings.
 int func_00364240(const cDrawStateList* drawStateList, cTexKey texKey);
+
+// Inline bodies (their out-of-line copies are in inline/ps2defermanager_395000).
+// Looks up an entry in the hash bucket and moves it to the front of the chain.
+inline tUnknownDeferEntry* cPS2DeferManager::Find(const cDrawStateList* drawStateList, cTexKey texKey,
+                                          unsigned char hash, int unknown)
+{
+    for (tUnknownDeferEntry** link = &Buckets[hash]; *link != 0; link = &(*link)->Next) {
+        if ((*link)->isMatch(drawStateList, texKey, unknown)) {
+            tUnknownDeferEntry* entry = *link;
+            if (entry == Buckets[hash]) {
+                return entry;
+            }
+            *link = entry->Next;
+            entry->Next = Buckets[hash];
+            Buckets[hash] = entry;
+            return entry;
+        }
+    }
+    return 0;
+}
 
 #endif

@@ -1,6 +1,8 @@
 #ifndef VISUALFX_BOLTONFXINTERFACE_H
 #define VISUALFX_BOLTONFXINTERFACE_H
 
+#pragma interface
+
 #include "common.h"
 
 class cAttachedEmitterFX;
@@ -35,5 +37,11 @@ public:
     /* 0xC4 */ // vtable pointer
     virtual ~cBoltOnFXInterface();
 };
+
+// Inline bodies (their out-of-line copies are in inline/boltonfxinterface_2F81E0).
+inline void cBoltOnFXInterface::BoltOnsHaveBeenUpdated()
+{
+    Unknown00 = 1;
+}
 
 #endif /* VISUALFX_BOLTONFXINTERFACE_H */

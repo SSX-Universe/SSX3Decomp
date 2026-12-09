@@ -139,4 +139,73 @@ public:
 // The one object bucket manager (name not from the PSP build).
 extern cBucketMan TheBucketMan;
 
+// Inline bodies (their out-of-line copies are in inline/objnode_360700).
+// Empty in the base class (slot name from the PSP vtable).
+inline void cObjNode::update()
+{
+}
+
+inline void cObjNode::apply() {}
+
+// Empty in the base class (slot name from the PSP vtable).
+inline void cObjNode::render()
+{
+}
+
+inline void cObjNode::renderModel(const t4Matrix *, int) {}
+
+inline bool cObjNode::compare(cObjNode* node) const
+{
+    return false;
+}
+
+inline bool cObjNode::equal(cObjNode* node) const
+{
+    return false;
+}
+
+inline unsigned int cObjNode::getSortIndex() const
+{
+    return 0;
+}
+
+inline bool cObjNode::hasParent() const
+{
+    return false;
+}
+
+inline bool cObjNode::isType(int type) const
+{
+    return false;
+}
+
+inline unsigned int cObjNode::getSectionId()
+{
+    return 0xFFFFFFFF;
+}
+
+inline void cObjNode::writeToReplayFrame(cBxReplayFrame *) {}
+
+inline void cObjNode::readFromReplayFrame(cBxReplayFrame *) {}
+
+// Empty in the base class (slot name from the PSP vtable).
+inline void cTypeObjNode::update()
+{
+}
+
+// Empty in the base class (slot name from the PSP vtable).
+inline void cTypeObjNode::render()
+{
+}
+
+inline bool cTypeObjNode::shouldRebound()
+{
+    return true;
+}
+
+inline bool cTypeObjNode::isType(int type) const
+{
+    return ObjNodeType == type;
+}
+
 #endif /* OBJECT_OBJNODE_H */

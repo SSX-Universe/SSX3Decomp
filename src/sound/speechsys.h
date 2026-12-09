@@ -1,6 +1,8 @@
 #ifndef SOUND_SPEECHSYS_H
 #define SOUND_SPEECHSYS_H
 
+#pragma interface
+
 #include "common.h"
 #include "snd.h"
 #include "sound/streamsys.h"
@@ -166,5 +168,17 @@ public:
 
 // The speech system (cSSXAudio + 0x5560): the global the speech code reaches it through ($gp + 0x6C4; unnamed).
 extern cSpeechSys* D_004A37B4;
+
+// Inline bodies (their out-of-line copies are in inline/speechsys_2BACF0).
+// The retail build has no per-bank speech volume: there is no identifier.
+inline int cSpeechSys::GetSpeechVolumeIdentifier(int channel, char* name)
+{
+    return -1;
+}
+
+inline float* cSpeechSys::UpdateSpeechVolume(int channel, int identifier, int unknown2)
+{
+    return 0;
+}
 
 #endif /* SOUND_SPEECHSYS_H */

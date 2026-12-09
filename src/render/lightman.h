@@ -1,6 +1,8 @@
 #ifndef RENDER_LIGHTMAN_H
 #define RENDER_LIGHTMAN_H
 
+#pragma interface
+
 #include "common.h"
 #include "vector.h"
 #include "argb.h"
@@ -47,5 +49,27 @@ public:
 
     static cLightMan* TheLightMan; // set by the constructor
 };
+
+// Inline bodies (their out-of-line copies are in inline/lightman_394C40).
+inline cLightMan* cLightMan::getTheLightMan()
+{
+    return TheLightMan;
+}
+
+inline void cLightMan::CreateAmbient(int index, const tARGB& colour, float intensity)
+{
+}
+
+inline void cLightMan::LoadLight(int light, int channel)
+{
+}
+
+inline void cLightMan::SetChannel(int light, int channel)
+{
+}
+
+inline void cLightMan::ClearChannel(int channel)
+{
+}
 
 #endif /* RENDER_LIGHTMAN_H */

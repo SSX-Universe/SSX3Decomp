@@ -1,6 +1,8 @@
 #ifndef OBJECT_RAILMANNODE_H
 #define OBJECT_RAILMANNODE_H
 
+#pragma interface
+
 #include "common.h"
 #include "object/objnode.h"
 #include "wscript/wscriptman.h"
@@ -30,5 +32,11 @@ public:
 
     static cRailManNode* ActiveNode;
 };
+
+// Inline bodies (their out-of-line copies are in inline/railmannode_361D78).
+inline unsigned int cRailManNode::getSectionId()
+{
+    return 0xFFFFFFFF;
+}
 
 #endif /* OBJECT_RAILMANNODE_H */

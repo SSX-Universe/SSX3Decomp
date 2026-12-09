@@ -1,6 +1,8 @@
 #ifndef OBJECT_FLOATRAILNODE_H
 #define OBJECT_FLOATRAILNODE_H
 
+#pragma interface
+
 #include "common.h"
 #include "vector.h"
 #include "object/flexrailnode.h"
@@ -45,5 +47,11 @@ public:
 
     /* 0x70 */ tFloatRailNode* Nodes; // PSP 0x6C
 };
+
+// Inline bodies (their out-of-line copies are in inline/floatrailnode_3615A8).
+inline int cFloatRailNode::getMesh(int index)
+{
+    return Nodes[index].Mesh;
+}
 
 #endif /* OBJECT_FLOATRAILNODE_H */

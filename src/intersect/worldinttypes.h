@@ -1,6 +1,8 @@
 #ifndef INTERSECT_WORLDINTTYPES_H
 #define INTERSECT_WORLDINTTYPES_H
 
+#pragma interface
+
 #include "common.h"
 #include "vector.h"
 struct tIntHint;
@@ -126,5 +128,11 @@ public:
 
 // Whether point lies inside the triangle abc, within epsilon (defined in _Unknown/func_0032B6A8).
 bool gIsPointInsideTri(const t4Vector& a, const t4Vector& b, const t4Vector& c, const t4Vector& point, float epsilon);
+
+// Inline bodies (their out-of-line copies are in inline/worldinttypes_340A10).
+inline float cWorldLine::GetIdealParam() const
+{
+    return idealParam;
+}
 
 #endif /* INTERSECT_WORLDINTTYPES_H */

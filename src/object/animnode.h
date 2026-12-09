@@ -63,4 +63,42 @@ public:
     /* 0x4C */ tMeshVelocity* MeshVelocity; // one per mesh
 };
 
+// Inline bodies (their out-of-line copies are in inline/animnode_361060).
+inline bool cAnimNode::updateNode()
+{
+    return true;
+}
+
+// CurrTime is in seconds; animations run at 30 frames a second.
+inline float cAnimNode::getAnimFrame() const
+{
+    return CurrTime * 30.0f;
+}
+
+inline float cAnimNode::getAnimSpeed()
+{
+    return 0.0f;
+}
+
+inline bool cAnimNode::hasAnimMats() const
+{
+    return true;
+}
+
+inline const t4Matrix* cAnimNode::getAnimMats()
+{
+    if (Flags & 1) { // the root transform is dirty
+        updateRootTransform();
+    }
+    return AnimMats;
+}
+
+inline t4Matrix* cAnimNode::getAnimMat(int index)
+{
+    if (isRootTransformDirty()) {
+        updateRootTransform();
+    }
+    return &AnimMats[index];
+}
+
 #endif /* OBJECT_ANIMNODE_H */

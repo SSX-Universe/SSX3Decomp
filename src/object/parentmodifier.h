@@ -62,4 +62,62 @@ public:
     /* 0xA4 */ char UnknownA4[0xC];
 };
 
+// Inline bodies (their out-of-line copies are in inline/parentmodifier_3618C8).
+inline void cPositionModifier::update()
+{
+}
+
+inline bool cPositionModifier::isRootTransformDirty() const
+{
+    return RootTransformDirty;
+}
+
+inline int cPositionModifier::getTransformType() const
+{
+    return 3;
+}
+
+inline const tBoundBox* cPositionModifier::getBoundBox() const
+{
+    return &BoundBox;
+}
+
+inline void cPositionModifier::setBoundBox(const tBoundBox& box)
+{
+    BoundBox = box;
+}
+
+inline float cPositionModifier::getRadius() const
+{
+    return Radius;
+}
+
+inline void cPositionModifier::setRadius(float radius)
+{
+    Radius = radius;
+}
+
+inline const t4Matrix* cPositionModifier::getRootTransform()
+{
+    if (RootTransformDirty) {
+        updateRootTransform();
+    }
+    return &Transform;
+}
+
+inline void cParentModifier::update()
+{
+    RootTransformDirty = true;
+}
+
+inline int cParentModifier::getMesh() const
+{
+    return Mesh;
+}
+
+inline int cParentModifier::getTransformType() const
+{
+    return 4;
+}
+
 #endif /* OBJECT_PARENTMODIFIER_H */

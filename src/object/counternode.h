@@ -1,6 +1,8 @@
 #ifndef OBJECT_COUNTERNODE_H
 #define OBJECT_COUNTERNODE_H
 
+#pragma interface
+
 #include "common.h"
 #include "object/instancenode.h"
 #include "bx/replayframe.h"
@@ -24,5 +26,10 @@ public:
     virtual void writeToReplayFrame(cBxReplayFrame* data);
     virtual void signal(int signal, float value);
 };
+
+// Inline bodies (their out-of-line copies are in inline/counternode_361530).
+inline cCounterNode::~cCounterNode()
+{
+}
 
 #endif /* OBJECT_COUNTERNODE_H */

@@ -1,6 +1,8 @@
 #ifndef RENDER_PS2LIGHTMAN_H
 #define RENDER_PS2LIGHTMAN_H
 
+#pragma interface
+
 #include "common.h"
 #include "render/lightman.h"
 
@@ -29,5 +31,22 @@ public:
     /* 0x0C */ int m_iDynLight;
     /* 0x10 */ int m_iMaxLights;
 };
+
+// Inline bodies (their out-of-line copies are in inline/ps2lightman_394D30).
+inline void cPS2LightMan::SetAmbient(const tARGB& colour)
+{
+}
+
+inline void cPS2LightMan::LoadLight(int light, int channel)
+{
+}
+
+inline void cPS2LightMan::SetChannel(int light, int channel)
+{
+}
+
+inline void cPS2LightMan::ClearChannel(int channel)
+{
+}
 
 #endif /* RENDER_PS2LIGHTMAN_H */

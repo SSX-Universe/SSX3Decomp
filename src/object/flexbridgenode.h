@@ -1,6 +1,8 @@
 #ifndef OBJECT_FLEXBRIDGENODE_H
 #define OBJECT_FLEXBRIDGENODE_H
 
+#pragma interface
+
 #include "common.h"
 #include "vector.h"
 #include "object/instancenode.h"
@@ -73,5 +75,27 @@ public:
     /* 0x84 */ unsigned char* Faces;
     /* 0x90 */ tBoundBox BoundBox;
 };
+
+// Inline bodies (their out-of-line copies are in inline/flexbridgenode_361558).
+// Returns the node itself, not its cFlexBridgeNodeState.
+inline void* cFlexBridgeNode::getNodeState()
+{
+    return this;
+}
+
+inline bool cFlexBridgeNode::hasIntersect() const
+{
+    return true;
+}
+
+inline bool cFlexBridgeNode::hasBoundBox()
+{
+    return true;
+}
+
+inline const tBoundBox* cFlexBridgeNode::getBoundBox() const
+{
+    return &BoundBox;
+}
 
 #endif /* OBJECT_FLEXBRIDGENODE_H */

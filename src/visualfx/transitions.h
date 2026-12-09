@@ -75,4 +75,18 @@ public:
     /* 0x18 */ float mOriginY;
 };
 
+// Inline bodies (their out-of-line copies are in inline/transitions_2F8030).
+inline cFade_TObj::~cFade_TObj()
+{
+}
+
+// Inline bodies (their out-of-line copies are in inline/transitions_2F80D8).
+inline cWipe_TObj::~cWipe_TObj()
+{
+}
+
+inline cCircle_TObj::~cCircle_TObj()
+{
+}
+
 #endif /* VISUALFX_TRANSITIONS_H */
