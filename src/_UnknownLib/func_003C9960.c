@@ -29,7 +29,7 @@ typedef struct {
 void func_003C96F0();
 void func_003C9938();
 int func_003CE0E0(int source);
-int func_003CE378(int value);
+int SNDPKTPLAYI_voicetopackethandle(int value);
 int func_003CE118(int source);
 int func_003CD1A8(int size);
 int func_003CDDB8(int memory);
@@ -37,7 +37,7 @@ int func_003CDDB8(int memory);
 void func_003C9960(tUnknown003C9960* self, tUnknown003C9960Params* params)
 {
     self->Unknown00 = func_003C96F0;
-    self->Unknown24 = func_003CE378(func_003CE0E0(params->Unknown1C));
+    self->Unknown24 = SNDPKTPLAYI_voicetopackethandle(func_003CE0E0(params->Unknown1C));
     self->Unknown38 = func_003CE118(params->Unknown1C);
     self->Unknown1C = 0;
     self->Unknown2C = 0;
