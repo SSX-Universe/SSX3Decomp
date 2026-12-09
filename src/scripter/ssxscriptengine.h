@@ -767,4 +767,86 @@ inline bool cSSXScriptEngine::IsBankAvailable(int bank)
     return mScriptDataBanks[bank].asyncHandle == 0 && mScriptDataBanks[bank].dataBankHandle == 0;
 }
 
+
+// Template members; inline/ssxscriptengine_283C20 instantiates the copies.
+
+template <int N, class T>
+void cCircularBuffer<N, T>::Reset()
+{
+    mHeadIndex = 0;
+    mTailIndex = 0;
+    mIsFull = false;
+}
+
+template <int N, class T>
+cCircularBuffer<N, T>::cCircularBuffer()
+{
+    Reset();
+}
+
+template <int N, class T>
+bool cCircularBuffer<N, T>::IsFull()
+{
+    return mIsFull;
+}
+
+template <int N, class T>
+int cCircularBuffer<N, T>::IncBufferIndex(int index)
+{
+    if (index == N - 1) {
+        return 0;
+    }
+    return index + 1;
+}
+
+template <int N, class T>
+bool cCircularBuffer<N, T>::AddToTail(T& entry)
+{
+    if (IsFull()) {
+        return false;
+    }
+    mBuffer[mTailIndex] = entry;
+    mTailIndex = IncBufferIndex(mTailIndex);
+    if (mTailIndex == mHeadIndex) {
+        mIsFull = true;
+    }
+    return true;
+}
+
+template <int N, class T>
+int cCircularBuffer<N, T>::GetNumEntries()
+{
+    if (IsFull()) {
+        return N;
+    }
+    int count = mTailIndex - mHeadIndex;
+    if (count < 0) {
+        count += N;
+    }
+    return count;
+}
+
+
+// Template members; inline/ssxscriptengine_283DA0 instantiates the copies.
+
+template <int N, class T>
+bool cCircularBuffer<N, T>::IsEmpty()
+{
+    return mTailIndex == mHeadIndex && !mIsFull;
+}
+
+template <int N, class T>
+bool cCircularBuffer<N, T>::RemoveFromHead(T* entry)
+{
+    if (IsEmpty()) {
+        return false;
+    }
+    mIsFull = false;
+    if (entry) {
+        *entry = mBuffer[mHeadIndex];
+    }
+    mHeadIndex = IncBufferIndex(mHeadIndex);
+    return true;
+}
+
 #endif /* SCRIPTER_SSXSCRIPTENGINE_H */

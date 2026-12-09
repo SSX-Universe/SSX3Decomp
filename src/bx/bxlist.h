@@ -1,6 +1,8 @@
 #ifndef BX_BXLIST_H
 #define BX_BXLIST_H
 
+#pragma interface
+
 #include "common.h"
 #include "bx/bxvector.h" // BXAllocator and placement new
 #include "bx/memman.h"
@@ -95,5 +97,26 @@ protected:
         return node;
     }
 };
+
+
+// The real build links every function from asm; only the objdiff build instantiates these (an implicit
+// instantiation would clash with the asm copies).
+#ifdef SKIP_ASM
+// Template members; inline/bxlist_1DB718 instantiates the copies.
+
+template <class T, class Alloc>
+void _List_base<T, Alloc>::clear()
+{
+    _List_node<T>* node = _M_node->_M_next;
+    while (node != _M_node) {
+        _List_node<T>* next = node;
+        node = node->_M_next;
+        _M_put_node(next);
+    }
+    _M_node->_M_next = _M_node;
+    _M_node->_M_prev = _M_node;
+}
+
+#endif
 
 #endif /* BX_BXLIST_H */
