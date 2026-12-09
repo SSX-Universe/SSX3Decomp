@@ -11,12 +11,12 @@ Snapshot as of 2026-12-10.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 13,062 | 92.87% |
+| Matching | 13,065 | 92.89% |
 | Partial | 409 | 2.91% |
-| Not started | 594 | 4.22% |
+| Not started | 591 | 4.20% |
 | **Total** | **14,065** | |
 
-Code matched: 2,232,920 of 3,138,796 bytes (71.14%).
+Code matched: 2,233,088 of 3,138,796 bytes (71.14%).
 
 Not counted above: 1,041 functions (194,708 bytes) in asm segments with no source file. They are the Sony SDK libraries, the toolchain's libc and libgcc, and hand-written assembly, which stay asm (see the roadmap in AGENTS.md).
 
@@ -861,6 +861,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_00266ED0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00266F08` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00266F38` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00266F58` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00266F90` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00266FC0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00267000` | 1 | 0 | 0 | 1 |
@@ -1040,6 +1041,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_00369690` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003696C8` | 0 | 1 | 0 | 1 |
 | `_Unknown/func_00369890` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_003698A0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00369C28` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00369CB0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00369FF0` | 1 | 0 | 0 | 1 |
@@ -1117,6 +1119,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_003AD188` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003AD198` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003AD250` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_003ADC18` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003ADC48` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003B11E8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003C2438` | 1 | 0 | 0 | 1 |
@@ -3460,7 +3463,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_00266F58`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `func_00266F58(void*, int, int)` | Matching | 99.93% | 56 |
 
 ### `_Unknown/func_00266F90`
 
@@ -5308,7 +5315,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_003698A0`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cGraphicsMan::ResetBlendedMatrixHistory` | Matching | 93.75% | 64 |
 
 ### `_Unknown/func_00369A78`
 
@@ -6196,7 +6207,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_003ADC18`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cChunkResolve::~cChunkResolve(void)` | Matching | 0.00% | 48 |
 
 ### `_Unknown/func_003ADC48`
 
@@ -28273,11 +28288,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cChunkResolve::resolveSpline(tSplineRecord *)` | Matching | 100.00% | 168 |
 | `cChunkResolve::resolveCollideModel(tResourceID, tCollideModelRecord *)` | Matching | 100.00% | 464 |
 | `cChunkResolve::unresolveLight(tLightRecord *)` | Matching | 100.00% | 56 |
+| `cChunkResolve::construct` | Matching | 100.00% | 80 |
+| `cPS2ChunkResolve::~cPS2ChunkResolve(void)` | Matching | 100.00% | 88 |
 | `cPS2ChunkResolve::purge` | Matching | 100.00% | 8 |
 | `cPS2ChunkResolve::unresolve(eBxStreamDataType, tResourceID, char *)` | Matching | 99.99% | 2472 |
 | `cPS2ChunkResolve::init(nash::Nash *)` | Matching | 99.88% | 32 |
-| `cChunkResolve::construct` | Matching | 99.50% | 80 |
-| `cPS2ChunkResolve::~cPS2ChunkResolve(void)` | Matching | 99.09% | 88 |
 | `cPS2ChunkResolve::resolve(eBxStreamDataType, tResourceID, char *)` | Partial | 99.01% | 1584 |
 | `cChunkResolve::resolveModelHeirarchy(tModelRecord *)` | Matching | 98.28% | 232 |
 | `cChunkResolve::calcMaxLightDistance(float, tLightRecord *)` | Matching | 97.78% | 184 |
@@ -28289,7 +28304,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cChunkResolve::resolveLight(tLightRecord *)` | Matching | 95.41% | 88 |
 | `cChunkResolve::resolveParticleModel(tParticleModelRecord *)` | Matching | 93.75% | 64 |
 | `cChunkResolve::resolveMaterial(tMaterialRecord *)` | Matching | 90.00% | 40 |
-| `cChunkResolve::cChunkResolve(void)` | Partial | 87.14% | 256 |
+| `cChunkResolve::cChunkResolve(void)` | Partial | 87.30% | 256 |
 | `cChunkResolve::resolveParticleMesh(tParticleMeshRecord *)` | Matching | 83.33% | 24 |
 | `cChunkResolve::resolveChannel(tChannelRecord *, void *)` | Matching | 83.33% | 24 |
 
