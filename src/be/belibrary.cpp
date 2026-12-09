@@ -725,14 +725,18 @@ INCLUDE_ASM("be/belibrary", writeToData__10cBELibraryPv);
 void cBELibrary::writeToData(void* data)
 {
     char* out = static_cast<char*>(data);
+    int idx;
+
     memcpy(out, &raceDB, sizeof(raceDB));
     out += sizeof(raceDB);
     memcpy(out, playerDB, 6 * sizeof(cBEPlayerDB));
     out += 6 * sizeof(cBEPlayerDB);
-    memcpy(out, &profileLib[0][playerDB[0].cCharacterID], sizeof(cBEProfileLib));
+    idx = playerDB[0].cCharacterID;
+    memcpy(out, &profileLib[0][idx], sizeof(cBEProfileLib));
     out += sizeof(cBEProfileLib);
-    if (playerDB[1].cCharacterID >= 0) {
-        memcpy(out, &profileLib[1][playerDB[1].cCharacterID], sizeof(cBEProfileLib));
+    idx = playerDB[1].cCharacterID;
+    if (idx >= 0) {
+        memcpy(out, &profileLib[1][idx], sizeof(cBEProfileLib));
         out += sizeof(cBEProfileLib);
     }
     memcpy(out, profileLib[2], sizeof(profileLib[2]));
@@ -747,25 +751,34 @@ INCLUDE_ASM("be/belibrary", readFromData__10cBELibraryPv);
 void cBELibrary::readFromData(void* data)
 {
     char* in = static_cast<char*>(data);
+    cBEInterface* beInterface;
+    int idx;
+
     memcpy(&raceDB, in, sizeof(raceDB));
-    in += sizeof(raceDB);
     cBENewRaceInterface::getThis()->discard();
+    in += sizeof(raceDB);
     memcpy(playerDB, in, 6 * sizeof(cBEPlayerDB));
-    in += 6 * sizeof(cBEPlayerDB);
     cBENewPlayerInterface::getThis()->discard();
-    memcpy(&profileLib[0][playerDB[0].cCharacterID], in, sizeof(cBEProfileLib));
+    in += 6 * sizeof(cBEPlayerDB);
+    idx = playerDB[0].cCharacterID;
+    memcpy(&profileLib[0][idx], in, sizeof(cBEProfileLib));
     in += sizeof(cBEProfileLib);
-    if (playerDB[1].cCharacterID >= 0) {
-        memcpy(&profileLib[1][playerDB[1].cCharacterID], in, sizeof(cBEProfileLib));
+    idx = playerDB[1].cCharacterID;
+    if (idx >= 0) {
+        memcpy(&profileLib[1][idx], in, sizeof(cBEProfileLib));
         in += sizeof(cBEProfileLib);
     }
     memcpy(profileLib[2], in, sizeof(profileLib[2]));
     in += sizeof(profileLib[2]);
     memcpy(&cBERules::mRules, in, sizeof(cBERules::mRules));
-    cBEBAGTInterface::getThis()->discard();
-    cBEMissionInterface::getThis()->discard();
-    cBEScoreInterface::getThis()->discard();
-    cBEStatInterface::getThis()->discard();
+    beInterface = cBEBAGTInterface::getThis();
+    beInterface->discard();
+    beInterface = cBEMissionInterface::getThis();
+    beInterface->discard();
+    beInterface = cBEScoreInterface::getThis();
+    beInterface->discard();
+    beInterface = cBEStatInterface::getThis();
+    beInterface->discard();
 }
 #endif
 

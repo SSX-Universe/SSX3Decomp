@@ -1083,12 +1083,14 @@ itself as the end point (95.09%), `(lineStart - lineEnd) * 0.02f` (98.58%), `lin
 (98.98%), the extension from `CurSimPos - startPos` (99.47%).
 
 
-## be/belibrary: `writeToData__10cBELibraryPv` (93.24%) and `readFromData__10cBELibraryPv` (89.98%)
-Same copies, sizes, order and calls. The differences are in how the registers of the inlined `memcpy` copies are
-allocated (retail keeps the buffer pointer in a1 for the first copy; ours uses another register, and in
-readFromData ours keeps `data` in a saved register from the start, 16 bytes shorter). Tried: a second pointer
-variable for the first copy, `unsigned char*`, advancing the pointer inside the next call, inline and template
-pack helpers, a packer struct, and the memcpy return value.
+## be/belibrary: `readFromData__10cBELibraryPv` (99.34%)
+Same copies, sizes, order and calls. 2026-12-10 (agent-1), following the DevvyDont body: each character index read
+into an `idx` local first (this alone matched writeToData), the pointer advanced after each `discard()`, and the
+last four `discard()` calls made through one `cBEInterface*` local (89.39% -> 97.73% -> 99.34%). Left: ours puts
+two nops before the branch of the unaligned-copy loop for the second player's career (8 bytes long). Tried since:
+struct assignments in place of the inlined memcpy copies (74.12%; 97.37% for the race data alone). Earlier: a second
+pointer variable for the first copy, `unsigned char*`, advancing the pointer inside the next call, inline and
+template pack helpers, a packer struct, and the memcpy return value.
 
 ## animation/animmodel: `transform__10cAnimModeliPC5tPose` (59.82%)
 pose->matrix(SkelMatrices[bone]) matches. Retail then scales SkelMatrices[bone] by ScaleVect row by row straight
