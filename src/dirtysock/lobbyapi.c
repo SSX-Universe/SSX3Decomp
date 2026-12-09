@@ -434,6 +434,51 @@ int LobbyApiConnect(LobbyApiRefT* ref, unsigned int address, int port, void* cal
 #endif
 
 INCLUDE_ASM("dirtysock/lobbyapi", func_003E8368);
+#ifdef SKIP_ASM
+// Unnamed: starts or stops the updates of the rooms (0), users (1) or ranks (2) list, making or emptying the list
+// to go with it; returns the list.
+DispListT* func_003E8368(LobbyApiRefT* ref, unsigned int kind, int select)
+{
+    char text[256];
+    void* entry;
+
+    if (kind >= 8) {
+        return 0;
+    }
+    if (kind == 0) {
+        strcpy(text, "ROOMS=");
+    } else if (kind == 2) {
+        strcpy(text, "RANKS=");
+    } else if (kind == 1) {
+        strcpy(text, "USERS=");
+    } else {
+        text[0] = 0;
+    }
+
+    if (select && ref->lists[kind].hasher == 0) {
+        ref->lists[kind].hasher = HasherCreate(1000, 2000);
+        ref->lists[kind].list = DispListCreate(100, 100, 0);
+        if (ref->status != 'offl' && ref->status != 'rdir' && ref->status != 'conn' && text[0] != 0) {
+            strcat(text, "1");
+            ProtoAriesSend(ref->aries, 'sele', 0, text, -1);
+        }
+    }
+    if (!select && ref->lists[kind].hasher != 0) {
+        while ((entry = HasherFlush(ref->lists[kind].hasher)) != 0) {
+            func_00259210(DispListDel(ref->lists[kind].list, entry));
+        }
+        HasherDestroy(ref->lists[kind].hasher);
+        ref->lists[kind].hasher = 0;
+        DispListDestroy(ref->lists[kind].list);
+        ref->lists[kind].list = 0;
+        if (ref->status != 'offl' && ref->status != 'rdir' && ref->status != 'conn' && text[0] != 0) {
+            strcat(text, "0");
+            ProtoAriesSend(ref->aries, 'sele', 0, text, -1);
+        }
+    }
+    return ref->lists[kind].list;
+}
+#endif
 
 INCLUDE_ASM("dirtysock/lobbyapi", LobbyApiListAlloc);
 #ifdef SKIP_ASM
