@@ -1,32 +1,23 @@
-// Out-of-line copies of the inlines in uislider.h (see docs/decomp_workflow.md, "Inline copies"). In retail they
-// follow inline/uiprogress_3A6188.
+// Out-of-line copies of the inlines in uislider.h (see src/inline/README.md). In retail they follow
+// inline/uiprogress_3A6188.
 #include "common.h"
+#ifdef SKIP_ASM
+#pragma implementation "uislider.h"
+#endif
 #include "ui/uislider.h"
 
 INCLUDE_ASM("inline/uislider_3A6190", __9cUISlider);
-#ifdef SKIP_ASM
-cUISlider::cUISlider() : cUIThing(0, 0)
-{
-}
-#endif
 
 INCLUDE_ASM("inline/uislider_3A6190", __9cUISliderP9cUIScreenP8cUIThing);
-#ifdef SKIP_ASM
-cUISlider::cUISlider(cUIScreen* screen, cUIThing* parent) : cUIThing(screen, parent)
-{
-    mValue = 0;
-    mNumValues = 0;
-    mStartPixel = 0;
-    mBackWidth = 0;
-    mpObjBackground = 0;
-    mpObjKnob = 0;
-}
-#endif
 
 INCLUDE_ASM("inline/uislider_3A6190", getType__9cUISlider);
-#ifdef SKIP_ASM
-char cUISlider::getType()
-{
-    return 0x16;
-}
-#endif
+
+INCLUDE_ASM("inline/uislider_3A6190", getValue__C9cUISlider);
+
+INCLUDE_ASM("inline/uislider_3A6190", setValue__9cUISlideri);
+
+INCLUDE_ASM("inline/uislider_3A6190", setNumValues__9cUISlideri);
+
+INCLUDE_ASM("inline/uislider_3A6190", setBackgroundObject__9cUISliderP8cUIThing);
+
+INCLUDE_ASM("inline/uislider_3A6190", setKnobObject__9cUISliderP8cUIThing);

@@ -1,6 +1,9 @@
 #ifndef UI_UISLIDER_H
 #define UI_UISLIDER_H
 
+// Inline methods have out-of-line copies in inline/uislider_3A6190 (#pragma implementation).
+#pragma interface
+
 #include "common.h"
 #include "ui/uithing.h"
 
@@ -8,12 +11,20 @@
 // declared (the destructor isn't: symbol_addrs.txt gives its name to a class in online/lobbyman).
 class cUISlider : public cUIThing {
 public:
-    cUISlider();
-    cUISlider(cUIScreen* screen, cUIThing* parent); // PSP name
-    void setBackgroundObject(cUIThing* object); // PSP name
-    void setKnobObject(cUIThing* object);       // PSP name
+    cUISlider() : cUIThing(0, 0) {}
+    cUISlider(cUIScreen* screen, cUIThing* parent) : cUIThing(screen, parent) // PSP name
+    {
+        mValue = 0;
+        mNumValues = 0;
+        mStartPixel = 0;
+        mBackWidth = 0;
+        mpObjBackground = 0;
+        mpObjKnob = 0;
+    }
+    void setBackgroundObject(cUIThing* object) { mpObjBackground = object; } // PSP name
+    void setKnobObject(cUIThing* object) { mpObjKnob = object; }             // PSP name
     virtual ~cUISlider();
-    virtual char getType();
+    virtual char getType() { return 0x16; }
     virtual void setUIData(tUIBaseObject* data);
     virtual bool onInput(const cUIInput* input);
     virtual void render2D(float x, float y);

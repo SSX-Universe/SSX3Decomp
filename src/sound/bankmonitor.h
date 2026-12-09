@@ -1,6 +1,8 @@
 #ifndef SOUND_BANKMONITOR_H
 #define SOUND_BANKMONITOR_H
 
+#pragma interface
+
 #include "common.h"
 #include "snd.h"
 
@@ -150,6 +152,13 @@ public:
     cBankMonitorInstance* BANKMONITOR_GetHandle(int handle, eMonitorType type);
     // Takes a free instance for a sound the library has just started, set up from the current play options.
     cBankMonitorInstance* BANKMONITOR_Create(int handle, int vol, eMonitorType type);
+    // PSP names; inline (out-of-line copies follow the cMonitor ones).
+    cBankMonitorInstance* BANKMONITOR_GetInstance(int index) { return &mBankMonitorInstance[index]; }
+    int BANKMONITOR_Paused() { return mPaused; }
+    void BANKMONITOR_SetDoppler(bool enable) { mDopplerEnable = enable; }
+    void BANKMONITOR_SetPositional(bool enable) { mPositionalEnable = enable; }
+    bool BANKMONITOR_DopplerEnabled() { return mDopplerEnable; }
+    bool BANKMONITOR_PositionalEnabled() { return mPositionalEnable; }
 
     /* 0x8DC */ volatile int mReEntry;
     /* 0x8E0 */ bool mDopplerEnable;

@@ -1,6 +1,9 @@
 #ifndef UI_UITEXT_H
 #define UI_UITEXT_H
 
+// Inline methods have out-of-line copies in inline/uitext_* (#pragma implementation).
+#pragma interface
+
 #include "common.h"
 #include "ui/uithing.h"
 #include "argb.h"
@@ -36,19 +39,20 @@ protected:
 
 public:
     cUIText(cUIScreen* screen, cUIThing* parent);
-    virtual ~cUIText();
+    virtual ~cUIText() { deleteText(); }
     virtual void setUIData(tUIBaseObject* data);
-    virtual char getType();
-    virtual void setShadow(bool shadow);
-    virtual void setUnicode(bool unicode);
-    virtual void setUseStaticColour(bool use);
-    virtual void setUseDisabledColour(bool use);
-    virtual void setEllipses(bool ellipses);
+    virtual char getType() { return 0x17; }
+    virtual void setShadow(bool shadow) { mAttrText.mShadow = shadow != 0; }
+    virtual void setUnicode(bool unicode) { mAttrText.mUnicode = unicode != 0; }
+    virtual void setUseStaticColour(bool use) { mAttrText.mStaticColour = use != 0; }
+    virtual void setUseDisabledColour(bool use) { mAttrText.mDisabledColour = use != 0; }
+    virtual void setEllipses(bool ellipses) { mAttrText.mEllipses = ellipses != 0; }
 
     void setUnicodeStringByID(unsigned int stringID);
     void setFontIndex(unsigned char font) { mAttrText.mFont = font; }
     bool hasShadow() const { return mAttrText.mShadow; }
     void setShadowColour(tARGB* colour) { mShadowColour = *colour; }
+    void setStaticColour(tARGB* colour) { mStaticColour = *colour; }
     // One byte of flags.
     struct tAttrText {
         tAttrText()
@@ -69,6 +73,8 @@ public:
     };
 
     bool isUnicode() const { return mAttrText.mUnicode; }
+    bool getUseStaticColour() const { return mAttrText.mStaticColour; }
+    bool getUseDisabledColour() const { return mAttrText.mDisabledColour; }
 
     cFont* getFont();
     void func_003A1030(t3Vector& size); // the text's width and height (unnamed, see docs/unnamed_symbols.md)

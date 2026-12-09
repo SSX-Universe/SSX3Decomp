@@ -76,12 +76,21 @@ public:
     cSortObjNode(const int id, tObjNodeType type);
     cSortObjNode(const int id, cBxReplayFrame* data);
     virtual ~cSortObjNode();
-    virtual bool compare(cObjNode* node) const;
-    virtual bool equal(cObjNode* node) const;
-    virtual unsigned int getSortIndex() const;
-    static void init();
+    // Sorts by ascending sort index.
+    virtual bool compare(cObjNode* node) const { return SortIndex <= node->getSortIndex(); }
+    virtual bool equal(cObjNode* node) const { return SortIndex == node->getSortIndex(); }
+    virtual unsigned int getSortIndex() const { return SortIndex; }
+    static void init()
+    {
+        ObjNodeSortIndex = 1;
+        ObjNodeNoSortIndex = 1;
+    }
     static unsigned int nextSortIndex() { return ObjNodeSortIndex++; }
     static unsigned int nextNoSortIndex() { return ObjNodeNoSortIndex++; }
+    static unsigned int getStaticSortIndex() { return ObjNodeSortIndex; }        // PSP name
+    static unsigned int getStaticNoSortIndex() { return ObjNodeNoSortIndex; }    // PSP name
+    static void setStaticSortIndex(int index) { ObjNodeSortIndex = index; }      // PSP name
+    static void setStaticNoSortIndex(int index) { ObjNodeNoSortIndex = index; }  // PSP name
     virtual void writeToReplayFrame(cBxReplayFrame* data);
 
     /* 0x14 */ unsigned int SortIndex; // the cSortObjNodeState base

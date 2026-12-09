@@ -94,9 +94,17 @@ public:
     void ASYNCSYS_DeInit();
     void ASYNCSYS_QueueLoad(int userHandle, char* pFilename, int allocLocation, int memflags);
     void ASYNCSYS_Cancel(int userHandle);
-    void ASYNCSYS_CancelCurrent();
+    int ASYNCSYS_Busy() { return mBusy; }
+    // The user handle of the load in progress, or -1.
+    int ASYNCSYS_GetCurrOperationUserHandle()
+    {
+        if (mBusy) {
+            return mUserHandle.Peek();
+        }
+        return -1;
+    }
+    void ASYNCSYS_CancelCurrent() { DoCancel(false); }
     void ASYNCSYS_CancelAll() { DoCancel(true); }
-    int ASYNCSYS_GetCurrOperationUserHandle();
     void DoCancel(bool bAll);
     void ASYNCSYS_StartLoad();
     void ASYNCSYS_Update();
