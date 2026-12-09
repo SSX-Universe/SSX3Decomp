@@ -3534,6 +3534,7 @@ getStringByHash__18cUILocaleInterfaceUi = 0x001DCC58; //type:func
 __9cFECustom = 0x001DCC60; //type:func
 _$_9cFECustom = 0x001DCC78; //type:func
 onUpdate__9cFECustom = 0x001DCCA8; //type:func
+getStartState__7cRealFE = 0x001DCCC0; //type:func
 getConnMan__7cRealFE = 0x001DCCD8; //type:func
 getGameConnMan__7cRealFE = 0x001DCCE8; //type:func
 setKey__8cUIInputi = 0x001DCCF8; //type:func
