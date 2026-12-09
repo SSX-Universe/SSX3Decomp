@@ -246,7 +246,7 @@ void func_003DDF80(char* dest);
 // Called first by FILESYS_restore (unnamed).
 void func_003E44B0(void);
 // The pending device read: sceLseek, sceRead, then iFILESYS_CommandCompleteCallback (PSP name).
-void FILEDEV_readexec(void);
+int FILEDEV_readexec(void); // returns 0
 // Reads from a disc file: what FILEDEV_readreq calls for device 1 (unnamed).
 int func_003E4648(int fd, void* data, int offset, int size);
 
@@ -270,6 +270,8 @@ extern volatile tUnknownFileDevReadReq D_00519C20;
 // A host file descriptor FILEDEV_close resets to -1 when it closes that file (unnamed).
 // Declared without a size so it is reached by address, not $gp.
 extern int D_00450C40[];
+// Where that file's read position is, so a read that continues it needs no seek (FILEDEV_readexec; unnamed).
+extern int D_00450C4C[];
 // The disc and host path prefixes func_003DDE78 recognises, the current directory it keeps, its "/" and the
 // memory FILESYS_restore frees. Declared without sizes so they are reached by address, not $gp.
 extern const char* D_00450C08[];
