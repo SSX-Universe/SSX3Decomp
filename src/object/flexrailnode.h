@@ -44,9 +44,9 @@ public:
 // A flex rail's node in the collision octree. Size 0x10.
 class cFlexRailSpaceNode : public cTypedSpaceNode {
 public:
-    cFlexRailSpaceNode(cFlexRailNode* node)
+    // PSP: the only constructor; it passes kSNT_FlexRail to cTypedSpaceNode(eSpaceNodeType).
+    cFlexRailSpaceNode()
     {
-        FlexNode = node;
         type = kSNT_FlexRail;
     }
 
