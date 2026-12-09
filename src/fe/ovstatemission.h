@@ -41,4 +41,13 @@ public:
     /* 0xA0 */ char UnknownA0[4];
 };
 
+
+// Out-of-line copies in inline/ovstatemission_220F48 (#pragma implementation).
+
+inline cOVState_BIGCHALLENGE_START::~cOVState_BIGCHALLENGE_START() {}
+
+inline cOVState_BIGCHALLENGE_FAIL::~cOVState_BIGCHALLENGE_FAIL()
+{
+}
+
 #endif /* FE_OVSTATEMISSION_H */

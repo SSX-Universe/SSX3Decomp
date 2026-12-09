@@ -12,17 +12,9 @@ INCLUDE_ASM("inline/ovstatemission_220F48", __27cOVState_BIGCHALLENGE_START);
 INCLUDE_ASM("inline/ovstatemission_220F48", __27cOVState_BIGCHALLENGE_STARTP9cUIEngine12tOVStateEnum);
 
 INCLUDE_ASM("inline/ovstatemission_220F48", _$_27cOVState_BIGCHALLENGE_START);
-#ifdef SKIP_ASM
-cOVState_BIGCHALLENGE_START::~cOVState_BIGCHALLENGE_START() {}
-#endif
 
 INCLUDE_ASM("inline/ovstatemission_220F48", __26cOVState_BIGCHALLENGE_FAIL);
 
 INCLUDE_ASM("inline/ovstatemission_220F48", __26cOVState_BIGCHALLENGE_FAILP9cUIEngine12tOVStateEnum);
 
 INCLUDE_ASM("inline/ovstatemission_220F48", _$_26cOVState_BIGCHALLENGE_FAIL);
-#ifdef SKIP_ASM
-cOVState_BIGCHALLENGE_FAIL::~cOVState_BIGCHALLENGE_FAIL()
-{
-}
-#endif

@@ -12,15 +12,5 @@ INCLUDE_ASM("inline/ovstaterewardslist_222100", __19cOVStateRewardsList);
 INCLUDE_ASM("inline/ovstaterewardslist_222100", __19cOVStateRewardsListP9cUIEngine12tOVStateEnum);
 
 INCLUDE_ASM("inline/ovstaterewardslist_222100", _$_19cOVStateRewardsList);
-#ifdef SKIP_ASM
-cOVStateRewardsList::~cOVStateRewardsList()
-{
-}
-#endif
 
 INCLUDE_ASM("inline/ovstaterewardslist_222100", _$_16cOVState_REWARDS);
-#ifdef SKIP_ASM
-cOVState_REWARDS::~cOVState_REWARDS()
-{
-}
-#endif

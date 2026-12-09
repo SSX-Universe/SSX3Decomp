@@ -1,6 +1,8 @@
 #ifndef FE_OVSTATEREPLAY_H
 #define FE_OVSTATEREPLAY_H
 
+#pragma interface
+
 #include "common.h"
 #include "fe/fememcard.h"
 
@@ -44,5 +46,24 @@ public:
     /* 0x230 */ unsigned short mTitle[32]; // the save slot's title
     /* 0x270 */ char Unknown270[4]; // retail allocates 0x274 bytes (cOVStateManager::triggerOverlay)
 };
+
+
+// Out-of-line copies in inline/ovstatereplay_222030 (#pragma implementation).
+
+inline cOVState_SAVEREPLAY::~cOVState_SAVEREPLAY()
+{
+}
+
+inline cOVState_SAVEREPLAY::cOVState_SAVEREPLAY() : cFEMemCard(0, 0)
+{
+}
+
+inline cOVState_SAVEOPTIONS::~cOVState_SAVEOPTIONS()
+{
+}
+
+inline cOVState_SAVEOPTIONS::cOVState_SAVEOPTIONS() : cFEMemCard(0, 0)
+{
+}
 
 #endif /* FE_OVSTATEREPLAY_H */

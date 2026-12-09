@@ -262,4 +262,82 @@ public:
 // Shuffles an array of ints with GMrand.
 void func_0023C770(int* values, int count);
 
+
+// Out-of-line copies in inline/gamemodeman_2444D8 (#pragma implementation).
+
+inline void cGameModeHandler::init()
+{
+}
+
+inline bool cGameModeHandler::riderCheckpointHit(int aiIndex, int checkpoint)
+{
+    return true;
+}
+
+inline void cGameModeHandler::riderGateHit(int aiIndex, int gate)
+{
+}
+
+inline void cGameModeHandler::raceFinish(int aiIndex)
+{
+}
+
+inline int cGameModeHandler::getHeatScore(int aiIndex, int heat)
+{
+    return 0;
+}
+
+inline void cGameModeHandler::writeToReplayFrame(cReplayFramePtr* frame)
+{
+}
+
+inline void cGameModeHandler::readFromReplayFrame(cReplayFramePtr* frame)
+{
+}
+
+
+// Out-of-line copies in inline/game_244560 (#pragma implementation).
+
+inline cGMFreestyleHandler::~cGMFreestyleHandler() {}
+
+inline cGMRaceHandler::~cGMRaceHandler() {}
+
+inline cGMMPRaceHandler::~cGMMPRaceHandler() {}
+
+
+// Out-of-line copies in inline/gamemodeman_2445F0 (#pragma implementation).
+
+inline cGMMPSlopeHandler::~cGMMPSlopeHandler() {}
+
+inline void cGMMPSlopeHandler::writeToReplayFrame(cReplayFramePtr* frame)
+{
+}
+
+inline void cGMMPSlopeHandler::readFromReplayFrame(cReplayFramePtr* frame)
+{
+}
+
+
+// Out-of-line copies in inline/game_244630 (#pragma implementation).
+
+inline cGMFreerideHandler::~cGMFreerideHandler() {}
+
+
+// Out-of-line copies in inline/gamemodeman_244660 (#pragma implementation).
+
+inline cGMTimeHandler::~cGMTimeHandler()
+{
+}
+
+
+// Out-of-line copies in inline/game_244690 (#pragma implementation).
+
+inline cGMRivalTimeHandler::~cGMRivalTimeHandler() {}
+
+inline cGMRivalPointHandler::~cGMRivalPointHandler() {}
+
+inline cGMPointHandler::~cGMPointHandler() {}
+
+inline cGMDebugHandler::~cGMDebugHandler() {}
+
 #endif /* MAIN_GAMEMODEMAN_H */

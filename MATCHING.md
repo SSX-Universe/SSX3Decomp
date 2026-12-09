@@ -16655,10 +16655,10 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `cOVState_MAP::~cOVState_MAP(void)` | Matching | 100.00% | 40 |
-| `cOVState_MAP::onMenuGainFocus(cUIGroup *)` | Matching | 100.00% | 8 |
 | `cOVState_MAP::cOVState_MAP(void)` | Matching | 0.00% | 136 |
 | `cOVState_MAP::cOVState_MAP(cUIEngine *, tOVStateEnum)` | Matching | 0.00% | 136 |
+| `cOVState_MAP::~cOVState_MAP(void)` | Matching | 0.00% | 40 |
+| `cOVState_MAP::onMenuGainFocus(cUIGroup *)` | Matching | 0.00% | 8 |
 
 ### `inline/cOVTemplate_PauseMenu_2214F8`
 
@@ -17257,8 +17257,8 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `cFEStateBuyAttrib::~cFEStateBuyAttrib(void)` | Matching | 100.00% | 40 |
 | `cFEStateBuyAttrib::cFEStateBuyAttrib(void)` | Matching | 0.00% | 56 |
+| `cFEStateBuyAttrib::~cFEStateBuyAttrib(void)` | Matching | 0.00% | 40 |
 
 ### `inline/festatecareerstats_220E58`
 
@@ -17266,8 +17266,8 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `cFEStateCareerStats::~cFEStateCareerStats(void)` | Matching | 100.00% | 40 |
 | `cFEStateCareerStats::cFEStateCareerStats(void)` | Matching | 0.00% | 56 |
+| `cFEStateCareerStats::~cFEStateCareerStats(void)` | Matching | 0.00% | 40 |
 
 ### `inline/festatecharselect_1DD840`
 
@@ -17327,8 +17327,8 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `cFEStateLodge::~cFEStateLodge(void)` | Matching | 100.00% | 40 |
 | `cFEStateLodge::cFEStateLodge(void)` | Matching | 0.00% | 56 |
+| `cFEStateLodge::~cFEStateLodge(void)` | Matching | 0.00% | 40 |
 
 ### `inline/festatelodgeriderdetail_220D98`
 
@@ -17336,8 +17336,8 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `cFEStateLodgeRiderDetail::~cFEStateLodgeRiderDetail(void)` | Matching | 100.00% | 40 |
 | `cFEStateLodgeRiderDetail::cFEStateLodgeRiderDetail(void)` | Matching | 0.00% | 56 |
+| `cFEStateLodgeRiderDetail::~cFEStateLodgeRiderDetail(void)` | Matching | 0.00% | 40 |
 
 ### `inline/festatemainmenu_1DE6F0`
 
@@ -17696,7 +17696,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `cPauseState::set(tPauseState)` | Matching | 92.71% | 56 |
+| `cPauseState::set(tPauseState)` | Matching | 0.00% | 56 |
 
 ### `inline/game_244560`
 
@@ -17704,9 +17704,9 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `cGMFreestyleHandler::~cGMFreestyleHandler(void)` | Matching | 99.17% | 48 |
-| `cGMRaceHandler::~cGMRaceHandler(void)` | Matching | 99.17% | 48 |
-| `cGMMPRaceHandler::~cGMMPRaceHandler(void)` | Matching | 99.17% | 48 |
+| `cGMFreestyleHandler::~cGMFreestyleHandler(void)` | Matching | 0.00% | 48 |
+| `cGMRaceHandler::~cGMRaceHandler(void)` | Matching | 0.00% | 48 |
+| `cGMMPRaceHandler::~cGMMPRaceHandler(void)` | Matching | 0.00% | 48 |
 
 ### `inline/game_244630`
 
@@ -17714,7 +17714,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `cGMFreerideHandler::~cGMFreerideHandler(void)` | Matching | 99.17% | 48 |
+| `cGMFreerideHandler::~cGMFreerideHandler(void)` | Matching | 0.00% | 48 |
 
 ### `inline/game_244690`
 
@@ -17722,10 +17722,10 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `cGMRivalTimeHandler::~cGMRivalTimeHandler(void)` | Matching | 99.17% | 48 |
-| `cGMRivalPointHandler::~cGMRivalPointHandler(void)` | Matching | 99.17% | 48 |
-| `cGMPointHandler::~cGMPointHandler(void)` | Matching | 99.17% | 48 |
-| `cGMDebugHandler::~cGMDebugHandler(void)` | Matching | 99.17% | 48 |
+| `cGMRivalTimeHandler::~cGMRivalTimeHandler(void)` | Matching | 0.00% | 48 |
+| `cGMRivalPointHandler::~cGMRivalPointHandler(void)` | Matching | 0.00% | 48 |
+| `cGMPointHandler::~cGMPointHandler(void)` | Matching | 0.00% | 48 |
+| `cGMDebugHandler::~cGMDebugHandler(void)` | Matching | 0.00% | 48 |
 
 ### `inline/game_244888`
 
@@ -17741,16 +17741,16 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `cGameModeHandler::init` | Matching | 100.00% | 8 |
-| `cGameModeHandler::riderCheckpointHit(int, int)` | Matching | 100.00% | 8 |
-| `cGameModeHandler::riderGateHit(int, int)` | Matching | 100.00% | 8 |
-| `cGameModeHandler::raceFinish(int)` | Matching | 100.00% | 8 |
-| `cGameModeHandler::getHeatScore(int, int)` | Matching | 100.00% | 8 |
-| `cGameModeHandler::writeToReplayFrame(cReplayFramePtr *)` | Matching | 100.00% | 8 |
-| `cGameModeHandler::readFromReplayFrame(cReplayFramePtr *)` | Matching | 100.00% | 8 |
 | `cGameModeHandler::cGameModeHandler(void)` | Matching | 0.00% | 24 |
 | `cGameModeHandler::~cGameModeHandler(void)` | Matching | 0.00% | 48 |
 | `cGameModeHandler::setManager(cGameModeMan *)` | Matching | 0.00% | 8 |
+| `cGameModeHandler::init` | Matching | 0.00% | 8 |
+| `cGameModeHandler::riderCheckpointHit(int, int)` | Matching | 0.00% | 8 |
+| `cGameModeHandler::riderGateHit(int, int)` | Matching | 0.00% | 8 |
+| `cGameModeHandler::raceFinish(int)` | Matching | 0.00% | 8 |
+| `cGameModeHandler::getHeatScore(int, int)` | Matching | 0.00% | 8 |
+| `cGameModeHandler::writeToReplayFrame(cReplayFramePtr *)` | Matching | 0.00% | 8 |
+| `cGameModeHandler::readFromReplayFrame(cReplayFramePtr *)` | Matching | 0.00% | 8 |
 
 ### `inline/gamemodeman_2445F0`
 
@@ -17758,9 +17758,9 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `cGMMPSlopeHandler::writeToReplayFrame(cReplayFramePtr *)` | Matching | 100.00% | 8 |
-| `cGMMPSlopeHandler::readFromReplayFrame(cReplayFramePtr *)` | Matching | 100.00% | 8 |
-| `cGMMPSlopeHandler::~cGMMPSlopeHandler(void)` | Matching | 99.17% | 48 |
+| `cGMMPSlopeHandler::~cGMMPSlopeHandler(void)` | Matching | 0.00% | 48 |
+| `cGMMPSlopeHandler::writeToReplayFrame(cReplayFramePtr *)` | Matching | 0.00% | 8 |
+| `cGMMPSlopeHandler::readFromReplayFrame(cReplayFramePtr *)` | Matching | 0.00% | 8 |
 
 ### `inline/gamemodeman_244660`
 
@@ -17768,7 +17768,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `cGMTimeHandler::~cGMTimeHandler(void)` | Matching | 99.17% | 48 |
+| `cGMTimeHandler::~cGMTimeHandler(void)` | Matching | 0.00% | 48 |
 
 ### `inline/gameobjnodes_244410`
 
@@ -17807,15 +17807,15 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `cGameState::preloadInit` | Matching | 100.00% | 8 |
-| `cGameState::preloadUpdate` | Matching | 100.00% | 8 |
-| `cGameState::preloadCancel` | Matching | 100.00% | 8 |
-| `cGameState::gainFocus(int)` | Matching | 100.00% | 8 |
-| `cGameState::update` | Matching | 100.00% | 8 |
-| `cGameState::loseFocus` | Matching | 100.00% | 8 |
-| `cGameState::isPreloadComplete` | Matching | 100.00% | 8 |
-| `cGameState::onWidgetEvent(cUIThing *, unsigned int)` | Matching | 100.00% | 8 |
 | `cGameState::~cGameState(void)` | Matching | 0.00% | 48 |
+| `cGameState::preloadInit` | Matching | 0.00% | 8 |
+| `cGameState::preloadUpdate` | Matching | 0.00% | 8 |
+| `cGameState::preloadCancel` | Matching | 0.00% | 8 |
+| `cGameState::gainFocus(int)` | Matching | 0.00% | 8 |
+| `cGameState::update` | Matching | 0.00% | 8 |
+| `cGameState::loseFocus` | Matching | 0.00% | 8 |
+| `cGameState::isPreloadComplete` | Matching | 0.00% | 8 |
+| `cGameState::onWidgetEvent(cUIThing *, unsigned int)` | Matching | 0.00% | 8 |
 
 ### `inline/gamestate_243CF0`
 
@@ -18277,7 +18277,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `cOVState_ENTERLODGE::~cOVState_ENTERLODGE(void)` | Matching | 100.00% | 40 |
+| `cOVState_ENTERLODGE::~cOVState_ENTERLODGE(void)` | Matching | 0.00% | 40 |
 | `cOVState_ENTERLODGE::cOVState_ENTERLODGE(cUIEngine *, tOVStateEnum)` | Matching | 0.00% | 104 |
 
 ### `inline/ovstatemap_2211C8`
@@ -18286,9 +18286,9 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `cOVState_TRANSPORT::~cOVState_TRANSPORT(void)` | Matching | 100.00% | 40 |
 | `cOVState_TRANSPORT::cOVState_TRANSPORT(void)` | Matching | 0.00% | 96 |
 | `cOVState_TRANSPORT::cOVState_TRANSPORT(cUIEngine *, tOVStateEnum)` | Matching | 0.00% | 112 |
+| `cOVState_TRANSPORT::~cOVState_TRANSPORT(void)` | Matching | 0.00% | 40 |
 
 ### `inline/ovstatemission_220F48`
 
@@ -18296,12 +18296,12 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `cOVState_BIGCHALLENGE_START::~cOVState_BIGCHALLENGE_START(void)` | Matching | 100.00% | 40 |
-| `cOVState_BIGCHALLENGE_FAIL::~cOVState_BIGCHALLENGE_FAIL(void)` | Matching | 100.00% | 40 |
 | `cOVState_BIGCHALLENGE_START::cOVState_BIGCHALLENGE_START(void)` | Matching | 0.00% | 96 |
 | `cOVState_BIGCHALLENGE_START::cOVState_BIGCHALLENGE_START(cUIEngine *, tOVStateEnum)` | Matching | 0.00% | 112 |
+| `cOVState_BIGCHALLENGE_START::~cOVState_BIGCHALLENGE_START(void)` | Matching | 0.00% | 40 |
 | `cOVState_BIGCHALLENGE_FAIL::cOVState_BIGCHALLENGE_FAIL(void)` | Matching | 0.00% | 96 |
 | `cOVState_BIGCHALLENGE_FAIL::cOVState_BIGCHALLENGE_FAIL(cUIEngine *, tOVStateEnum)` | Matching | 0.00% | 112 |
+| `cOVState_BIGCHALLENGE_FAIL::~cOVState_BIGCHALLENGE_FAIL(void)` | Matching | 0.00% | 40 |
 
 ### `inline/ovstatenewrecord_221DF0`
 
@@ -18309,13 +18309,13 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `cOVState_HEAT_PREEVENT::~cOVState_HEAT_PREEVENT(void)` | Matching | 100.00% | 40 |
-| `cUnknownOVState472778::~cUnknownOVState472778(void)` | Matching | 100.00% | 40 |
-| `cUnknownOVState4726A0::~cUnknownOVState4726A0(void)` | Matching | 100.00% | 40 |
-| `cUnknownOVState4725C8::~cUnknownOVState4725C8(void)` | Matching | 100.00% | 40 |
+| `cOVState_HEAT_PREEVENT::~cOVState_HEAT_PREEVENT(void)` | Matching | 0.00% | 40 |
 | `cOVState_HEAT_PREEVENT::cOVState_HEAT_PREEVENT(cUIEngine *, tOVStateEnum)` | Matching | 0.00% | 104 |
+| `cUnknownOVState472778::~cUnknownOVState472778(void)` | Matching | 0.00% | 40 |
 | `cUnknownOVState472778::cUnknownOVState472778(cUIEngine *, tOVStateEnum)` | Matching | 0.00% | 104 |
+| `cUnknownOVState4726A0::~cUnknownOVState4726A0(void)` | Matching | 0.00% | 40 |
 | `cUnknownOVState4726A0::cUnknownOVState4726A0(cUIEngine *, tOVStateEnum)` | Matching | 0.00% | 104 |
+| `cUnknownOVState4725C8::~cUnknownOVState4725C8(void)` | Matching | 0.00% | 40 |
 | `cUnknownOVState4725C8::cUnknownOVState4725C8(cUIEngine *, tOVStateEnum)` | Matching | 0.00% | 104 |
 
 ### `inline/ovstatepause_2215F0`
@@ -18324,30 +18324,30 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `cOVState_PAUSE_COMPETE::~cOVState_PAUSE_COMPETE(void)` | Matching | 100.00% | 40 |
-| `cOVState_PAUSE_BIGCHAL::~cOVState_PAUSE_BIGCHAL(void)` | Matching | 100.00% | 40 |
-| `cOVState_PAUSE_FREERIDE::~cOVState_PAUSE_FREERIDE(void)` | Matching | 100.00% | 40 |
-| `cOVState_PAUSE_SPOKE::~cOVState_PAUSE_SPOKE(void)` | Matching | 100.00% | 40 |
-| `cOVState_PAUSE_QUICKPLAY::~cOVState_PAUSE_QUICKPLAY(void)` | Matching | 100.00% | 40 |
-| `cOVState_PAUSE_ONLINE::~cOVState_PAUSE_ONLINE(void)` | Matching | 100.00% | 40 |
-| `cOVState_PAUSE_OPTIONS::~cOVState_PAUSE_OPTIONS(void)` | Matching | 100.00% | 40 |
-| `cOVState_PAUSE_ONLINE_ERROR::~cOVState_PAUSE_ONLINE_ERROR(void)` | Matching | 100.00% | 40 |
-| `cOVState_PAUSE_ONLINE_ERROR::onMenuGainFocus(cUIGroup *)` | Matching | 100.00% | 8 |
 | `cOVState_PAUSE_COMPETE::cOVState_PAUSE_COMPETE(void)` | Matching | 0.00% | 104 |
 | `cOVState_PAUSE_COMPETE::cOVState_PAUSE_COMPETE(cUIEngine *, tOVStateEnum)` | Matching | 0.00% | 112 |
+| `cOVState_PAUSE_COMPETE::~cOVState_PAUSE_COMPETE(void)` | Matching | 0.00% | 40 |
 | `cOVState_PAUSE_BIGCHAL::cOVState_PAUSE_BIGCHAL(void)` | Matching | 0.00% | 104 |
 | `cOVState_PAUSE_BIGCHAL::cOVState_PAUSE_BIGCHAL(cUIEngine *, tOVStateEnum)` | Matching | 0.00% | 112 |
+| `cOVState_PAUSE_BIGCHAL::~cOVState_PAUSE_BIGCHAL(void)` | Matching | 0.00% | 40 |
 | `cOVState_PAUSE_FREERIDE::cOVState_PAUSE_FREERIDE(void)` | Matching | 0.00% | 104 |
 | `cOVState_PAUSE_FREERIDE::cOVState_PAUSE_FREERIDE(cUIEngine *, tOVStateEnum)` | Matching | 0.00% | 112 |
+| `cOVState_PAUSE_FREERIDE::~cOVState_PAUSE_FREERIDE(void)` | Matching | 0.00% | 40 |
 | `cOVState_PAUSE_SPOKE::cOVState_PAUSE_SPOKE(void)` | Matching | 0.00% | 104 |
 | `cOVState_PAUSE_SPOKE::cOVState_PAUSE_SPOKE(cUIEngine *, tOVStateEnum)` | Matching | 0.00% | 112 |
+| `cOVState_PAUSE_SPOKE::~cOVState_PAUSE_SPOKE(void)` | Matching | 0.00% | 40 |
 | `cOVState_PAUSE_QUICKPLAY::cOVState_PAUSE_QUICKPLAY(void)` | Matching | 0.00% | 104 |
 | `cOVState_PAUSE_QUICKPLAY::cOVState_PAUSE_QUICKPLAY(cUIEngine *, tOVStateEnum)` | Matching | 0.00% | 112 |
+| `cOVState_PAUSE_QUICKPLAY::~cOVState_PAUSE_QUICKPLAY(void)` | Matching | 0.00% | 40 |
 | `cOVState_PAUSE_ONLINE::cOVState_PAUSE_ONLINE(void)` | Matching | 0.00% | 104 |
 | `cOVState_PAUSE_ONLINE::cOVState_PAUSE_ONLINE(cUIEngine *, tOVStateEnum)` | Matching | 0.00% | 112 |
+| `cOVState_PAUSE_ONLINE::~cOVState_PAUSE_ONLINE(void)` | Matching | 0.00% | 40 |
+| `cOVState_PAUSE_OPTIONS::~cOVState_PAUSE_OPTIONS(void)` | Matching | 0.00% | 40 |
 | `cOVState_PAUSE_OPTIONS::cOVState_PAUSE_OPTIONS(cUIEngine *, tOVStateEnum)` | Matching | 0.00% | 104 |
 | `cOVState_PAUSE_ONLINE_ERROR::cOVState_PAUSE_ONLINE_ERROR(void)` | Matching | 0.00% | 96 |
 | `cOVState_PAUSE_ONLINE_ERROR::cOVState_PAUSE_ONLINE_ERROR(cUIEngine *, tOVStateEnum)` | Matching | 0.00% | 120 |
+| `cOVState_PAUSE_ONLINE_ERROR::~cOVState_PAUSE_ONLINE_ERROR(void)` | Matching | 0.00% | 40 |
+| `cOVState_PAUSE_ONLINE_ERROR::onMenuGainFocus(cUIGroup *)` | Matching | 0.00% | 8 |
 
 ### `inline/ovstateprofile_221D88`
 
@@ -18355,8 +18355,8 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `cOVState_PROFILE::~cOVState_PROFILE(void)` | Matching | 100.00% | 40 |
-| `cOVState_PROFILE::cOVState_PROFILE(void)` | Matching | 93.75% | 64 |
+| `cOVState_PROFILE::~cOVState_PROFILE(void)` | Matching | 0.00% | 40 |
+| `cOVState_PROFILE::cOVState_PROFILE(void)` | Matching | 0.00% | 64 |
 
 ### `inline/ovstatereplay_222030`
 
@@ -18364,10 +18364,10 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `cOVState_SAVEREPLAY::~cOVState_SAVEREPLAY(void)` | Matching | 100.00% | 40 |
-| `cOVState_SAVEOPTIONS::~cOVState_SAVEOPTIONS(void)` | Matching | 100.00% | 40 |
-| `cOVState_SAVEREPLAY::cOVState_SAVEREPLAY(void)` | Matching | 93.75% | 64 |
-| `cOVState_SAVEOPTIONS::cOVState_SAVEOPTIONS(void)` | Matching | 93.75% | 64 |
+| `cOVState_SAVEREPLAY::~cOVState_SAVEREPLAY(void)` | Matching | 0.00% | 40 |
+| `cOVState_SAVEREPLAY::cOVState_SAVEREPLAY(void)` | Matching | 0.00% | 64 |
+| `cOVState_SAVEOPTIONS::~cOVState_SAVEOPTIONS(void)` | Matching | 0.00% | 40 |
+| `cOVState_SAVEOPTIONS::cOVState_SAVEOPTIONS(void)` | Matching | 0.00% | 64 |
 
 ### `inline/ovstaterewardslist_222100`
 
@@ -18375,10 +18375,10 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `cOVStateRewardsList::~cOVStateRewardsList(void)` | Matching | 100.00% | 40 |
-| `cOVState_REWARDS::~cOVState_REWARDS(void)` | Matching | 100.00% | 40 |
 | `cOVStateRewardsList::cOVStateRewardsList(void)` | Matching | 0.00% | 96 |
 | `cOVStateRewardsList::cOVStateRewardsList(cUIEngine *, tOVStateEnum)` | Matching | 0.00% | 104 |
+| `cOVStateRewardsList::~cOVStateRewardsList(void)` | Matching | 0.00% | 40 |
+| `cOVState_REWARDS::~cOVState_REWARDS(void)` | Matching | 0.00% | 40 |
 
 ### `inline/ovstates_21C640`
 
@@ -18415,7 +18415,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `cOVState_TOPTIMES::~cOVState_TOPTIMES(void)` | Matching | 100.00% | 40 |
+| `cOVState_TOPTIMES::~cOVState_TOPTIMES(void)` | Matching | 0.00% | 40 |
 | `cOVState_TOPTIMES::cOVState_TOPTIMES(cUIEngine *, tOVStateEnum)` | Matching | 0.00% | 104 |
 
 ### `inline/ovstates_221408`
@@ -18424,9 +18424,9 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `cUnknownOVState473248::~cUnknownOVState473248(void)` | Matching | 100.00% | 40 |
 | `cUnknownOVState473248::cUnknownOVState473248(void)` | Matching | 0.00% | 96 |
 | `cUnknownOVState473248::cUnknownOVState473248(cUIEngine *, tOVStateEnum)` | Matching | 0.00% | 104 |
+| `cUnknownOVState473248::~cUnknownOVState473248(void)` | Matching | 0.00% | 40 |
 
 ### `inline/ovstatetrophy_2223C0`
 
@@ -18434,7 +18434,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `cOVStateTrophy::~cOVStateTrophy(void)` | Matching | 100.00% | 40 |
+| `cOVStateTrophy::~cOVStateTrophy(void)` | Matching | 0.00% | 40 |
 
 ### `inline/parentmodifier_3618C8`
 
@@ -18633,7 +18633,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `tRadarRiderInfo::Reset` | Matching | 100.00% | 32 |
+| `tRadarRiderInfo::Reset` | Matching | 0.00% | 32 |
 
 ### `inline/railmannode_361D78`
 

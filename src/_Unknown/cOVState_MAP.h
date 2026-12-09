@@ -62,4 +62,13 @@ public:
     /* 0x1D0 */ float mIndicatorSizeDiff;
 };
 
+
+// Out-of-line copies in inline/cOVState_MAP_2212C8 (#pragma implementation).
+
+inline cOVState_MAP::~cOVState_MAP()
+{
+}
+
+inline void cOVState_MAP::onMenuGainFocus(cUIGroup *) {}
+
 #endif /* COVSTATE_MAP_H */

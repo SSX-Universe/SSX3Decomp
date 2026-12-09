@@ -49,4 +49,11 @@ public:
     /* 0x74 */ unsigned int mbitOpenedFS;
 };
 
+
+// Out-of-line copies in inline/festatecareerstats_220E58 (#pragma implementation).
+
+inline cFEStateCareerStats::~cFEStateCareerStats()
+{
+}
+
 #endif /* FE_FESTATECAREERSTATS_H */

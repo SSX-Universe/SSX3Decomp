@@ -7,10 +7,5 @@
 #include "fe/ovstates.h"
 
 INCLUDE_ASM("inline/ovstates_221138", _$_17cOVState_TOPTIMES);
-#ifdef SKIP_ASM
-cOVState_TOPTIMES::~cOVState_TOPTIMES()
-{
-}
-#endif
 
 INCLUDE_ASM("inline/ovstates_221138", __17cOVState_TOPTIMESP9cUIEngine12tOVStateEnum);

@@ -20,4 +20,11 @@ public:
     int onWidgetMenu(cUIMenu* pMenu, unsigned int Event, unsigned int index);
 };
 
+
+// Out-of-line copies in inline/ovstatelodge_220EB8 (#pragma implementation).
+
+inline cOVState_ENTERLODGE::~cOVState_ENTERLODGE()
+{
+}
+
 #endif /* FE_OVSTATELODGE_H */

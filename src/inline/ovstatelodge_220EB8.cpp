@@ -7,10 +7,5 @@
 #include "fe/ovstatelodge.h"
 
 INCLUDE_ASM("inline/ovstatelodge_220EB8", _$_19cOVState_ENTERLODGE);
-#ifdef SKIP_ASM
-cOVState_ENTERLODGE::~cOVState_ENTERLODGE()
-{
-}
-#endif
 
 INCLUDE_ASM("inline/ovstatelodge_220EB8", __19cOVState_ENTERLODGEP9cUIEngine12tOVStateEnum);

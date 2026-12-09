@@ -254,4 +254,18 @@ public:
     /* 0xA0 */ bool mIsNextScreenPending;  // PSP 0x94
 };
 
+
+// Out-of-line copies in inline/ovstates_221138 (#pragma implementation).
+
+inline cOVState_TOPTIMES::~cOVState_TOPTIMES()
+{
+}
+
+
+// Out-of-line copies in inline/ovstates_221408 (#pragma implementation).
+
+inline cUnknownOVState473248::~cUnknownOVState473248()
+{
+}
+
 #endif /* FE_OVSTATES_H */

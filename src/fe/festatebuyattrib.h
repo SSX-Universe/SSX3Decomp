@@ -42,4 +42,11 @@ public:
     /* 0xAC */ cUIThing* mpAttribMenu; // the "AttribMenu" widget
 };
 
+
+// Out-of-line copies in inline/festatebuyattrib_220DF8 (#pragma implementation).
+
+inline cFEStateBuyAttrib::~cFEStateBuyAttrib()
+{
+}
+
 #endif /* FE_FESTATEBUYATTRIB_H */

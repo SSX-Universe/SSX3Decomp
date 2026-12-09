@@ -32,4 +32,15 @@ public:
     /* 0x9C */ int mItemSize; // PSP 0x90
 };
 
+
+// Out-of-line copies in inline/ovstaterewardslist_222100 (#pragma implementation).
+
+inline cOVStateRewardsList::~cOVStateRewardsList()
+{
+}
+
+inline cOVState_REWARDS::~cOVState_REWARDS()
+{
+}
+
 #endif /* FE_OVSTATEREWARDSLIST_H */
