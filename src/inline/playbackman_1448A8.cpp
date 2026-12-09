@@ -1,5 +1,5 @@
 // Out-of-line copies of the inlines in playbackman.h (see docs/decomp_workflow.md, "Inline copies"). In retail they
-// follow inline/player_1446F8.
+// follow inline/player_1446D0.
 #include "common.h"
 #ifdef SKIP_ASM
 #pragma implementation "playbackman.h"

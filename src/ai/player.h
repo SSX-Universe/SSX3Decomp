@@ -1,7 +1,7 @@
 #ifndef AI_PLAYER_H
 #define AI_PLAYER_H
 
-// cMissionRider's implicit destructor has its out-of-line copy in inline/player_1446F8 (#pragma implementation).
+// cMissionRider's implicit destructor has its out-of-line copy in inline/player_1446D0 (#pragma implementation).
 #pragma interface
 
 #include "common.h"
@@ -50,7 +50,7 @@ public:
 };
 
 
-// Out-of-line copies in inline/player_1446E8 (#pragma implementation).
+// Out-of-line copies in inline/player_1446D0 (#pragma implementation).
 
 // Slot 20 of cPlayer's cRider vtable (0x4583A8): a human rider doesn't score AI paths.
 inline float cPlayer::scorePath(cAIPath* path)

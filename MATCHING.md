@@ -119,6 +119,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `camera/cameraalgorithms` | 34 | 1 | 0 | 35 |
 | `dirtysock/tags` | 29 | 6 | 10 | 45 |
 | `fe/festateruleselect` | 35 | 0 | 0 | 35 |
+| `inline/gamestate_243C80` | 35 | 0 | 0 | 35 |
 | `inline/loadscreens_2453F0` | 35 | 0 | 3 | 38 |
 | `replay/replaysaveload` | 35 | 0 | 0 | 35 |
 | `_Unknown/cBENetworkInterface` | 34 | 0 | 0 | 34 |
@@ -154,7 +155,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `object/effectmodifier` | 27 | 0 | 0 | 27 |
 | `object/flagnode` | 26 | 1 | 0 | 27 |
 | `world/worldview` | 26 | 1 | 0 | 27 |
-| `inline/gamestate_243CF0` | 26 | 0 | 0 | 26 |
 | `inline/lobbyman_268A90` | 26 | 0 | 0 | 26 |
 | `online/setupman` | 26 | 0 | 0 | 26 |
 | `ui/uiscreen` | 26 | 0 | 1 | 27 |
@@ -196,6 +196,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `camera/race/racecontroller` | 19 | 0 | 0 | 19 |
 | `dirtysock/displist` | 19 | 0 | 0 | 19 |
 | `fe/ovstatereplay` | 17 | 2 | 0 | 19 |
+| `inline/beintnewrace_15BB20` | 19 | 0 | 0 | 19 |
 | `movie/movieplayer` | 19 | 0 | 0 | 19 |
 | `realcore/file/cmn/hlsfile` | 19 | 0 | 0 | 19 |
 | `render/ps2bezierman` | 12 | 7 | 0 | 19 |
@@ -213,7 +214,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `camera/trigger/cameratriggerlist` | 18 | 0 | 0 | 18 |
 | `dirtysock/lobbyhasher` | 18 | 0 | 0 | 18 |
 | `fe/festateprofile` | 17 | 1 | 0 | 18 |
-| `inline/beintnewrace_15BB20` | 18 | 0 | 0 | 18 |
 | `inline/festateoptions_1DDEE8` | 18 | 0 | 0 | 18 |
 | `inline/visualeffectstest_396A00` | 18 | 0 | 0 | 18 |
 | `object/parentmodifier` | 17 | 1 | 0 | 18 |
@@ -278,6 +278,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/festatenethelppopup` | 13 | 0 | 0 | 13 |
 | `fe/festatetitle` | 13 | 0 | 0 | 13 |
 | `fe/ovstateprofile` | 12 | 1 | 0 | 13 |
+| `inline/debugfe_1DCD00` | 13 | 0 | 0 | 13 |
 | `inline/instancenode_360A28` | 13 | 0 | 0 | 13 |
 | `inline/ssxscriptengine_2847E8` | 13 | 0 | 0 | 13 |
 | `inline/uilistbox_3A5658` | 13 | 0 | 0 | 13 |
@@ -314,7 +315,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/feridermanager` | 10 | 1 | 0 | 11 |
 | `fe/festateeventselect` | 11 | 0 | 0 | 11 |
 | `fe/ovstatemission` | 11 | 0 | 0 | 11 |
-| `inline/debugfe_1DCDA0` | 11 | 0 | 0 | 11 |
 | `inline/fe_1DCAC0` | 11 | 0 | 0 | 11 |
 | `inline/loadscreens_243AB8` | 11 | 0 | 0 | 11 |
 | `main/inputsync` | 10 | 1 | 0 | 11 |
@@ -367,7 +367,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/festateriderbio` | 9 | 0 | 0 | 9 |
 | `fe/ovstaterewardslist` | 9 | 0 | 0 | 9 |
 | `inline/event_267E18` | 9 | 0 | 0 | 9 |
-| `inline/gamestate_243C80` | 9 | 0 | 0 | 9 |
 | `inline/magnetmodifier_3619E0` | 9 | 0 | 0 | 9 |
 | `inline/tube_396838` | 9 | 0 | 0 | 9 |
 | `inline/wscriptprocess_30D390` | 9 | 0 | 0 | 9 |
@@ -423,6 +422,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `inline/avasplinemodifier_361AA8` | 7 | 0 | 0 | 7 |
 | `inline/event_268158` | 7 | 0 | 0 | 7 |
 | `inline/floatingnode_361768` | 7 | 0 | 0 | 7 |
+| `inline/scriptobjrider_284AE8` | 7 | 0 | 0 | 7 |
 | `inline/uithing_3A47D8` | 7 | 0 | 0 | 7 |
 | `inline/wscriptcache_3ADC50` | 7 | 0 | 0 | 7 |
 | `network/dsockchannel` | 7 | 0 | 0 | 7 |
@@ -458,7 +458,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `inline/gameobjnodes_2448E0` | 6 | 0 | 0 | 6 |
 | `inline/lobbyman_268F18` | 6 | 0 | 0 | 6 |
 | `inline/ovstatemission_220F48` | 6 | 0 | 0 | 6 |
-| `inline/scriptobjrider_284B50` | 6 | 0 | 0 | 6 |
 | `inline/ssxscriptengine_283C20` | 6 | 0 | 0 | 6 |
 | `intersect/nash` | 5 | 1 | 0 | 6 |
 | `netgame/netgamelink` | 6 | 0 | 0 | 6 |
@@ -553,6 +552,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `inline/ovstatereplay_222030` | 4 | 0 | 0 | 4 |
 | `inline/ovstaterewardslist_222100` | 4 | 0 | 0 | 4 |
 | `inline/physicsmodifier_361488` | 4 | 0 | 0 | 4 |
+| `inline/player_1446D0` | 4 | 0 | 0 | 4 |
 | `inline/ps2lightman_394D30` | 4 | 0 | 0 | 4 |
 | `inline/scriptentity_284850` | 4 | 0 | 0 | 4 |
 | `intersect/bxtree` | 4 | 0 | 0 | 4 |
@@ -606,6 +606,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `inline/keyframeanim_3611A0` | 3 | 0 | 0 | 3 |
 | `inline/ovstatemap_2211C8` | 3 | 0 | 0 | 3 |
 | `inline/ovstates_221408` | 3 | 0 | 0 | 3 |
+| `inline/scriptentity_284888` | 3 | 0 | 0 | 3 |
 | `inline/scriptobj_2847C8` | 3 | 0 | 0 | 3 |
 | `inline/scriptobjevent_284950` | 3 | 0 | 0 | 3 |
 | `inline/uipair_3A54B8` | 3 | 0 | 0 | 3 |
@@ -664,7 +665,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `inline/cutscenetransitionman_2F81B8` | 2 | 0 | 0 | 2 |
 | `inline/debouncenode_3614D0` | 2 | 0 | 0 | 2 |
 | `inline/debugfe_1DB528` | 2 | 0 | 0 | 2 |
-| `inline/debugfe_1DCD00` | 2 | 0 | 0 | 2 |
 | `inline/dsockchannel_267E00` | 2 | 0 | 0 | 2 |
 | `inline/fereal_1DCCD8` | 2 | 0 | 0 | 2 |
 | `inline/festatebonusmaterial_1DE750` | 2 | 0 | 0 | 2 |
@@ -690,12 +690,11 @@ Only files with at least one Matching or Partial function are listed here; files
 | `inline/ovstatelodge_220EB8` | 2 | 0 | 0 | 2 |
 | `inline/ovstateprofile_221D88` | 2 | 0 | 0 | 2 |
 | `inline/ovstates_221138` | 2 | 0 | 0 | 2 |
-| `inline/player_1446D0` | 2 | 0 | 0 | 2 |
 | `inline/playerindicatorfx_2F7B50` | 2 | 0 | 0 | 2 |
 | `inline/ps2gridmesh_396108` | 2 | 0 | 0 | 2 |
 | `inline/ps2main_320AD8` | 2 | 0 | 0 | 2 |
 | `inline/punchfx_2F7BA0` | 2 | 0 | 0 | 2 |
-| `inline/scriptentity_284890` | 2 | 0 | 0 | 2 |
+| `inline/rideranim_144610` | 2 | 0 | 0 | 2 |
 | `inline/scriptobjcammgr_2848A0` | 2 | 0 | 0 | 2 |
 | `inline/speechsys_2BACF0` | 2 | 0 | 0 | 2 |
 | `inline/speedboostfx_2F7EA0` | 2 | 0 | 0 | 2 |
@@ -1322,7 +1321,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `inline/animcombo_361D88` | 1 | 0 | 0 | 1 |
 | `inline/appman_320920` | 1 | 0 | 0 | 1 |
 | `inline/beintnetwork_15C660` | 1 | 0 | 0 | 1 |
-| `inline/beintnewrace_15BC70` | 1 | 0 | 0 | 1 |
 | `inline/beintscore_15C738` | 1 | 0 | 0 | 1 |
 | `inline/beintscore_15C7C0` | 1 | 0 | 0 | 1 |
 | `inline/berules_15C228` | 1 | 0 | 0 | 1 |
@@ -1354,18 +1352,12 @@ Only files with at least one Matching or Partial function are listed here; files
 | `inline/ovstatetrophy_2223C0` | 1 | 0 | 0 | 1 |
 | `inline/particlenode_361D50` | 1 | 0 | 0 | 1 |
 | `inline/playbackman_1448A8` | 1 | 0 | 0 | 1 |
-| `inline/player_1446E8` | 1 | 0 | 0 | 1 |
-| `inline/player_1446F8` | 1 | 0 | 0 | 1 |
 | `inline/ps2defermanager_395000` | 1 | 0 | 0 | 1 |
 | `inline/radarriderinfo_21CB70` | 1 | 0 | 0 | 1 |
 | `inline/railmannode_361D78` | 1 | 0 | 0 | 1 |
 | `inline/railmodifier_360D40` | 1 | 0 | 0 | 1 |
 | `inline/replay_2F7BE0` | 1 | 0 | 0 | 1 |
 | `inline/replay_3A5F58` | 1 | 0 | 0 | 1 |
-| `inline/rideranim_144610` | 1 | 0 | 0 | 1 |
-| `inline/rideranim_144630` | 1 | 0 | 0 | 1 |
-| `inline/scriptentity_284888` | 1 | 0 | 0 | 1 |
-| `inline/scriptobjrider_284AE8` | 1 | 0 | 0 | 1 |
 | `inline/snowfall_2F8168` | 1 | 0 | 0 | 1 |
 | `inline/soundsys_2B9138` | 1 | 0 | 0 | 1 |
 | `inline/springrailnode_3615C0` | 1 | 0 | 0 | 1 |
@@ -16449,7 +16441,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `inline/beintnewrace_15BB20`
 
-18 matching, 0 partial, 0 not started (18 total)
+19 matching, 0 partial, 0 not started (19 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -16471,13 +16463,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cBENewRaceInterface::setCmdLineTrack(char const *)` | Matching | 0.00% | 32 |
 | `cBENewRaceInterface::getCmdLineTrack(void) const` | Matching | 0.00% | 48 |
 | `cBENewRaceInterface::setNewRaceActive(bool)` | Matching | 0.00% | 16 |
-
-### `inline/beintnewrace_15BC70`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
 | `cBENewRaceInterface::cBENewRaceInterface(void)` | Matching | 0.00% | 24 |
 
 ### `inline/beintplayer_15BB10`
@@ -16776,19 +16761,12 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `inline/debugfe_1DCD00`
 
-2 matching, 0 partial, 0 not started (2 total)
+13 matching, 0 partial, 0 not started (13 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cDebugMenuScreen::~cDebugMenuScreen(void)` | Matching | 0.00% | 88 |
 | `ContinueMenu::~ContinueMenu(void)` | Matching | 0.00% | 72 |
-
-### `inline/debugfe_1DCDA0`
-
-11 matching, 0 partial, 0 not started (11 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
 | `AccountDetailsMenu<cDebugLobbyScreen::OnLogin>::~AccountDetailsMenu(void)` | Matching | 0.00% | 128 |
 | `AccountDetailsMenu<cDebugLobbyScreen::OnCreate>::~AccountDetailsMenu(void)` | Matching | 0.00% | 128 |
 | `AccountMenu<cDebugLobbyScreen::OnCreate, cDebugLobbyScreen::OnLogin>::~AccountMenu(void)` | Matching | 0.00% | 296 |
@@ -17667,7 +17645,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `inline/gamestate_243C80`
 
-9 matching, 0 partial, 0 not started (9 total)
+35 matching, 0 partial, 0 not started (35 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -17680,13 +17658,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cGameState::loseFocus` | Matching | 0.00% | 8 |
 | `cGameState::isPreloadComplete` | Matching | 0.00% | 8 |
 | `cGameState::onWidgetEvent(cUIThing *, unsigned int)` | Matching | 0.00% | 8 |
-
-### `inline/gamestate_243CF0`
-
-26 matching, 0 partial, 0 not started (26 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
 | `cGFEndState::~cGFEndState(void)` | Matching | 0.00% | 48 |
 | `cGFEndState::cGFEndState(void)` | Matching | 0.00% | 56 |
 | `cGFEndWaitState::~cGFEndWaitState(void)` | Matching | 0.00% | 48 |
@@ -18390,27 +18361,13 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `inline/player_1446D0`
 
-2 matching, 0 partial, 0 not started (2 total)
+4 matching, 0 partial, 0 not started (4 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cPlayer::setInput(cInput *, cPadDevice *)` | Matching | 0.00% | 16 |
 | `cPlayer::getInput` | Matching | 0.00% | 8 |
-
-### `inline/player_1446E8`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
 | `cPlayer::scorePath(cAIPath *)` | Matching | 0.00% | 16 |
-
-### `inline/player_1446F8`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
 | `cMissionRider::~cMissionRider(void)` | Matching | 0.00% | 432 |
 
 ### `inline/playerindicatorfx_2F7B50`
@@ -18591,18 +18548,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `inline/rideranim_144610`
 
-1 matching, 0 partial, 0 not started (1 total)
+2 matching, 0 partial, 0 not started (2 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cRiderAnim::~cRiderAnim(void)` | Matching | 0.00% | 32 |
-
-### `inline/rideranim_144630`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
 | `cRiderAnim::cRiderAnim(void)` | Matching | 0.00% | 64 |
 
 ### `inline/riderhandler_142A50`
@@ -18641,18 +18591,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `inline/scriptentity_284888`
 
-1 matching, 0 partial, 0 not started (1 total)
+3 matching, 0 partial, 0 not started (3 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cScriptEntity::IsMatchingEntity(cScriptPlayerEntity *, int)` | Matching | 0.00% | 8 |
-
-### `inline/scriptentity_284890`
-
-2 matching, 0 partial, 0 not started (2 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
 | `cScriptEntityCamera::SetCameraManager(cScriptObjCameraManager *)` | Matching | 0.00% | 8 |
 | `cScriptEntityCamera::GetSubType` | Matching | 0.00% | 8 |
 
@@ -18687,18 +18630,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `inline/scriptobjrider_284AE8`
 
-1 matching, 0 partial, 0 not started (1 total)
+7 matching, 0 partial, 0 not started (7 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cScriptObjRider::~cScriptObjRider(void)` | Matching | 0.00% | 104 |
-
-### `inline/scriptobjrider_284B50`
-
-6 matching, 0 partial, 0 not started (6 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
 | `cScriptObjRider::GetNumScriptEntities` | Matching | 0.00% | 8 |
 | `cScriptObjRider::GetScriptEntity(int)` | Matching | 0.00% | 8 |
 | `cScriptObjRider::GetBaseTransform` | Matching | 0.00% | 8 |

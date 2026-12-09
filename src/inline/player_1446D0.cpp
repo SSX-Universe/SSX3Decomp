@@ -9,3 +9,7 @@
 INCLUDE_ASM("inline/player_1446D0", setInput__7cPlayerP6cInputP10cPadDevice);
 
 INCLUDE_ASM("inline/player_1446D0", getInput__7cPlayer);
+
+INCLUDE_ASM("inline/player_1446D0", scorePath__7cPlayerP7cAIPath);
+
+INCLUDE_ASM("inline/player_1446D0", _$_13cMissionRider);

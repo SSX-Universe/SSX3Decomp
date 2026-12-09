@@ -1,5 +1,5 @@
 // Out-of-line copies of the inlines in animsequencer.h (see docs/decomp_workflow.md, "Inline copies"). In retail they
-// follow inline/rideranim_144630.
+// follow inline/rideranim_144610.
 #include "common.h"
 #ifdef SKIP_ASM
 #pragma implementation "animsequencer.h"

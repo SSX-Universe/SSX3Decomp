@@ -7,3 +7,7 @@
 #include "scripter/scriptentity.h"
 
 INCLUDE_ASM("inline/scriptentity_284888", IsMatchingEntity__13cScriptEntityP19cScriptPlayerEntityi);
+
+INCLUDE_ASM("inline/scriptentity_284888", SetCameraManager__19cScriptEntityCameraP23cScriptObjCameraManager);
+
+INCLUDE_ASM("inline/scriptentity_284888", GetSubType__19cScriptEntityCamera);

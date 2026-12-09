@@ -1,5 +1,5 @@
 // Out-of-line copies of the inlines in scriptobjcammgr.h (see docs/decomp_workflow.md, "Inline copies"). In retail they
-// follow inline/scriptentity_284890.
+// follow inline/scriptentity_284888.
 #include "common.h"
 #ifdef SKIP_ASM
 #pragma implementation "scriptobjcammgr.h"

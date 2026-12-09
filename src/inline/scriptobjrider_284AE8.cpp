@@ -7,3 +7,15 @@
 #include "scripter/scriptobjrider.h"
 
 INCLUDE_ASM("inline/scriptobjrider_284AE8", _$_15cScriptObjRider);
+
+INCLUDE_ASM("inline/scriptobjrider_284AE8", GetNumScriptEntities__15cScriptObjRider);
+
+INCLUDE_ASM("inline/scriptobjrider_284AE8", GetScriptEntity__15cScriptObjRideri);
+
+INCLUDE_ASM("inline/scriptobjrider_284AE8", GetBaseTransform__15cScriptObjRider);
+
+INCLUDE_ASM("inline/scriptobjrider_284AE8", GetBaseRotX__15cScriptObjRider);
+
+INCLUDE_ASM("inline/scriptobjrider_284AE8", GetBaseRotY__15cScriptObjRider);
+
+INCLUDE_ASM("inline/scriptobjrider_284AE8", GetBaseRotZ__15cScriptObjRider);

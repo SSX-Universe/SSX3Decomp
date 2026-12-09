@@ -41,3 +41,5 @@ INCLUDE_ASM("inline/beintnewrace_15BB20", setCmdLineTrack__19cBENewRaceInterface
 INCLUDE_ASM("inline/beintnewrace_15BB20", getCmdLineTrack__C19cBENewRaceInterface);
 
 INCLUDE_ASM("inline/beintnewrace_15BB20", setNewRaceActive__19cBENewRaceInterfaceb);
+
+INCLUDE_ASM("inline/beintnewrace_15BB20", __19cBENewRaceInterface);

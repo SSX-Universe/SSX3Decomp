@@ -23,3 +23,55 @@ INCLUDE_ASM("inline/gamestate_243C80", loseFocus__10cGameState);
 INCLUDE_ASM("inline/gamestate_243C80", isPreloadComplete__10cGameState);
 
 INCLUDE_ASM("inline/gamestate_243C80", onWidgetEvent__10cGameStateP8cUIThingUi);
+
+INCLUDE_ASM("inline/gamestate_243C80", _$_11cGFEndState);
+
+INCLUDE_ASM("inline/gamestate_243C80", __11cGFEndState);
+
+INCLUDE_ASM("inline/gamestate_243C80", _$_15cGFEndWaitState);
+
+INCLUDE_ASM("inline/gamestate_243C80", _$_18cGFFinishlineState);
+
+INCLUDE_ASM("inline/gamestate_243C80", _$_21cGFTransportWaitState);
+
+INCLUDE_ASM("inline/gamestate_243C80", __21cGFTransportWaitState);
+
+INCLUDE_ASM("inline/gamestate_243C80", _$_18cGFEventStartState);
+
+INCLUDE_ASM("inline/gamestate_243C80", _$_12cGFGateState);
+
+INCLUDE_ASM("inline/gamestate_243C80", __12cGFGateState);
+
+INCLUDE_ASM("inline/gamestate_243C80", _$_14cGFRidingState);
+
+INCLUDE_ASM("inline/gamestate_243C80", __14cGFRidingState);
+
+INCLUDE_ASM("inline/gamestate_243C80", _$_18cGFTrackStartState);
+
+INCLUDE_ASM("inline/gamestate_243C80", _$_16cGFNextHeatState);
+
+INCLUDE_ASM("inline/gamestate_243C80", __16cGFNextHeatState);
+
+INCLUDE_ASM("inline/gamestate_243C80", _$_23cGFSessionTeleportState);
+
+INCLUDE_ASM("inline/gamestate_243C80", __23cGFSessionTeleportState);
+
+INCLUDE_ASM("inline/gamestate_243C80", _$_18cGFUserSelectState);
+
+INCLUDE_ASM("inline/gamestate_243C80", setNextLocation__18cGFUserSelectStatei);
+
+INCLUDE_ASM("inline/gamestate_243C80", _$_19cGFSectionLoadState);
+
+INCLUDE_ASM("inline/gamestate_243C80", _$_16cGFPreEventState);
+
+INCLUDE_ASM("inline/gamestate_243C80", __16cGFPreEventState);
+
+INCLUDE_ASM("inline/gamestate_243C80", _$_17cGFPostEventState);
+
+INCLUDE_ASM("inline/gamestate_243C80", __17cGFPostEventState);
+
+INCLUDE_ASM("inline/gamestate_243C80", _$_14cGFPodiumState);
+
+INCLUDE_ASM("inline/gamestate_243C80", __14cGFPodiumState);
+
+INCLUDE_ASM("inline/gamestate_243C80", _$_19cGFReplayStartState);

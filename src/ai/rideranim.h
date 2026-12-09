@@ -904,7 +904,7 @@ public:
 };
 
 
-// Out-of-line copies in inline/rideranim_144630 (#pragma implementation).
+// Out-of-line copies in inline/rideranim_144610 (#pragma implementation).
 
 inline cRiderAnim::cRiderAnim()
 {
