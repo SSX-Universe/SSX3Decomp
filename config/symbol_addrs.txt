@@ -3575,6 +3575,7 @@ __8cFEState = 0x001DD6A8; //type:func
 __8cFEStateP9cUIEngine = 0x001DD6E0; //type:func
 __8cFEStateP9cUIEngineP8cUIState = 0x001DD718; //type:func
 _$_8cFEState = 0x001DD750; //type:func
+setControllerMask__8cFEStatecc = 0x001DD800; //type:func
 _$_18cFEStateCharSelect = 0x001DD840; //type:func
 _$_23cFEStateCheatCharSelect = 0x001DD868; //type:func
 isDone__23cFEStateCheatCharSelect = 0x001DD890; //type:func
