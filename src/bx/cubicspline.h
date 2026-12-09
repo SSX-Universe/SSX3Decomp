@@ -28,6 +28,7 @@ public:
     void initAsClamped(int numSplines, float minX, float maxX);
     void purge();
     void SpewSplineNumbers();
+    void SpewGraphPoints();
 
     /* 0x0 */ unsigned int Type : 1; // 0 natural, 1 clamped
     /* 0x0 */ unsigned int Initialized : 1;
