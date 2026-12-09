@@ -41,6 +41,7 @@ public:
     cUIText(cUIScreen* screen, cUIThing* parent);
     virtual ~cUIText() { deleteText(); }
     virtual void setUIData(tUIBaseObject* data);
+    virtual void render2D(float x, float y);
     virtual char getType() { return 0x17; }
     virtual void setShadow(bool shadow) { mAttrText.mShadow = shadow != 0; }
     virtual void setUnicode(bool unicode) { mAttrText.mUnicode = unicode != 0; }
