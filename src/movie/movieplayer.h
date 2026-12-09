@@ -152,6 +152,8 @@ public:
     int SetSpeed(unsigned int speed);
     bool IsTimeForDecode();
     bool IsAudioFinished();
+    // Unnamed (func_003AE978): sets the audio stream's volume; 0 when the movie has no audio.
+    int func_003AE978(int volume);
     float GetGoalFrame() const { return mGoalFrame; }
     FRAME* GetFrame(float frame);
     // Unnamed (func_003ADEC8): the PSP's Init(video, size, preload, noSound) with extra arguments the constructors
