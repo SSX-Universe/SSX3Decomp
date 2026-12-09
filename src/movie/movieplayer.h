@@ -71,6 +71,7 @@ struct CODEC {
 typedef void (*GetDataFunc)(DECODER*, STREAMER*, CHUNK**);    // typedef names are made up; the signatures are in
 typedef void (*ReleaseDataFunc)(DECODER*, STREAMER*, CHUNK*); // the PS2 constructor's mangled name
 struct CODEC_IDATA {
+    CODEC_IDATA();
     CODEC_IDATA(STREAMER* streamer, GetDataFunc getData, ReleaseDataFunc releaseData, unsigned int maxFramesOutstanding);
     /* 0x0 */ STREAMER* m_Streamer;
     /* 0x4 */ GetDataFunc m_GetDataFunc;
