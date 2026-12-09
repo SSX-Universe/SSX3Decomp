@@ -11919,6 +11919,7 @@ setUpArrow__12cUIScrollBarP8cUIThing = 0x003A6018; //type:func descriptive
 setDownArrow__12cUIScrollBarP8cUIThing = 0x003A6020; //type:func descriptive
 setHideOnEmpty__12cUIScrollBarP8cUIThing = 0x003A6028; //type:func
 setHideState__12cUIScrollBari = 0x003A6030; //type:func
+func_003A6038__FP12cUIScrollBarPc = 0x003A6038; //type:func
 func_003A6088__FP12cUIScrollBarPc = 0x003A6088; //type:func
 getValue__12cUIScrollBar = 0x003A60D8; //type:func
 __11cUIProgress = 0x003A60E0; //type:func
