@@ -1515,9 +1515,6 @@ segments:
       - [0x2a6d48, cpp, inline/uiscreen_3A5D48]
       - [0x2a6d60, cpp, _Unknown/func_003A5D60]  # needs to be sorted
       - [0x2a6da8, cpp, inline/uitext_3A5DA8]  # needs to be sorted
-      - [0x2a6e68, cpp, _Unknown/cUIText]
-      - [0x2a6f08, cpp, inline/uitext_3A5F08]  # needs to be sorted
-      - [0x2a6f30, cpp, _Unknown/func_003A5F30]  # needs to be sorted
       - [0x2a6f58, cpp, inline/replay_3A5F58]  # needs to be sorted
       - [0x2a6f60, cpp, _Unknown/func_003A5F60]  # needs to be sorted
       - [0x2a6fa0, cpp, _Unknown/func_003A5FA0]  # needs to be sorted

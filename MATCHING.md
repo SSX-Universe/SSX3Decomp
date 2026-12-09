@@ -11,12 +11,12 @@ Snapshot as of 2026-12-09.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 12,565 | 83.18% |
+| Matching | 12,566 | 83.19% |
 | Partial | 373 | 2.47% |
-| Not started | 2,168 | 14.35% |
+| Not started | 2,167 | 14.35% |
 | **Total** | **15,106** | |
 
-Code matched: 2,138,712 of 3,333,504 bytes (64.16%).
+Code matched: 2,138,752 of 3,333,504 bytes (64.16%).
 
 ## Per-file summary
 
@@ -247,6 +247,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `camera/script/scriptalgorithms` | 15 | 0 | 0 | 15 |
 | `inline/being_140680` | 15 | 0 | 0 | 15 |
 | `inline/fepopup_1DDBC0` | 15 | 0 | 0 | 15 |
+| `inline/uitext_3A5DA8` | 15 | 0 | 0 | 15 |
 | `replay/frameptr` | 15 | 0 | 0 | 15 |
 | `snd/cmn/spktplay` | 13 | 2 | 0 | 15 |
 | `ui/uitext` | 15 | 0 | 1 | 16 |
@@ -392,7 +393,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `inline/festatenetcreate_1DF780` | 8 | 0 | 0 | 8 |
 | `inline/ovstatenewrecord_221DF0` | 8 | 0 | 0 | 8 |
 | `inline/uislider_3A6190` | 8 | 0 | 0 | 8 |
-| `inline/uitext_3A5DA8` | 8 | 0 | 0 | 8 |
 | `inline/uitextscroll_3A62A0` | 8 | 0 | 0 | 8 |
 | `input/padcache` | 8 | 0 | 0 | 8 |
 | `input/ps2pad` | 8 | 0 | 0 | 8 |
@@ -476,7 +476,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/cFEPopupVideoCalibration` | 5 | 0 | 0 | 5 |
 | `_Unknown/cUILocaleInterface` | 5 | 0 | 0 | 5 |
 | `_Unknown/cUIScreen` | 5 | 0 | 3 | 8 |
-| `_Unknown/cUIText` | 5 | 0 | 0 | 5 |
 | `ai/control/naturalaircontrol` | 5 | 0 | 0 | 5 |
 | `ai/control/prewindcontrol` | 5 | 0 | 0 | 5 |
 | `ai/control/resetcontrol` | 5 | 0 | 0 | 5 |
@@ -1396,7 +1395,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `inline/uimenu_3A4888` | 1 | 0 | 0 | 1 |
 | `inline/uimenu_3A5420` | 1 | 0 | 0 | 1 |
 | `inline/uiprogress_3A6188` | 1 | 0 | 0 | 1 |
-| `inline/uitext_3A5F08` | 1 | 0 | 0 | 1 |
 | `inline/uithing_3A47A8` | 1 | 0 | 0 | 1 |
 | `inline/uithing_3A4CD0` | 1 | 0 | 0 | 1 |
 | `inline/uithing_3A4D00` | 1 | 0 | 0 | 1 |
@@ -2887,18 +2885,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cUIState::onWidgetListBox(cUIListBox *, unsigned int)` | Matching | 100.00% | 8 |
 | `cUIState::getData(int)` | Matching | 100.00% | 8 |
 | `cUIState::handleEvent(int, void *)` | Matching | 100.00% | 8 |
-
-### `_Unknown/cUIText`
-
-5 matching, 0 partial, 0 not started (5 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cUIText::setShadow(bool)` | Matching | 100.00% | 32 |
-| `cUIText::setUnicode(bool)` | Matching | 100.00% | 32 |
-| `cUIText::setUseStaticColour(bool)` | Matching | 100.00% | 32 |
-| `cUIText::setUseDisabledColour(bool)` | Matching | 100.00% | 32 |
-| `cUIText::setEllipses(bool)` | Matching | 100.00% | 32 |
 
 ### `_Unknown/cUIThing`
 
@@ -6570,10 +6556,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 0 matching, 0 partial, 1 not started (1 total)
 
 ### `_Unknown/func_003A5D60`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_003A5F30`
 
 0 matching, 0 partial, 1 not started (1 total)
 
@@ -19435,7 +19417,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `inline/uitext_3A5DA8`
 
-8 matching, 0 partial, 0 not started (8 total)
+15 matching, 0 partial, 0 not started (15 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -19447,14 +19429,13 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cUIText::getUseStaticColour(void) const` | Matching | 0.00% | 16 |
 | `cUIText::getUseDisabledColour(void) const` | Matching | 0.00% | 16 |
 | `cUIText::isEllipses(void) const` | Matching | 0.00% | 16 |
-
-### `inline/uitext_3A5F08`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
+| `cUIText::setShadow(bool)` | Matching | 0.00% | 32 |
+| `cUIText::setUnicode(bool)` | Matching | 0.00% | 32 |
+| `cUIText::setUseStaticColour(bool)` | Matching | 0.00% | 32 |
+| `cUIText::setUseDisabledColour(bool)` | Matching | 0.00% | 32 |
+| `cUIText::setEllipses(bool)` | Matching | 0.00% | 32 |
 | `cUIText::setShadowColour(tARGB *)` | Matching | 0.00% | 40 |
+| `cUIText::setStaticColour(tARGB *)` | Matching | 0.00% | 40 |
 
 ### `inline/uitextscroll_3A62A0`
 

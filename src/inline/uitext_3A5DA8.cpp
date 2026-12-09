@@ -1,5 +1,5 @@
-// Out-of-line copies of the inlines in uitext.h (see docs/decomp_workflow.md, "Inline copies"). In retail they
-// follow _Unknown/func_003A5D60.
+// Out-of-line copies of the inlines in uitext.h (see src/inline/README.md). In retail they follow
+// _Unknown/func_003A5D60.
 #include "common.h"
 #ifdef SKIP_ASM
 #pragma implementation "uitext.h"
@@ -21,3 +21,17 @@ INCLUDE_ASM("inline/uitext_3A5DA8", getUseStaticColour__C7cUIText);
 INCLUDE_ASM("inline/uitext_3A5DA8", getUseDisabledColour__C7cUIText);
 
 INCLUDE_ASM("inline/uitext_3A5DA8", isEllipses__C7cUIText);
+
+INCLUDE_ASM("inline/uitext_3A5DA8", setShadow__7cUITextb);
+
+INCLUDE_ASM("inline/uitext_3A5DA8", setUnicode__7cUITextb);
+
+INCLUDE_ASM("inline/uitext_3A5DA8", setUseStaticColour__7cUITextb);
+
+INCLUDE_ASM("inline/uitext_3A5DA8", setUseDisabledColour__7cUITextb);
+
+INCLUDE_ASM("inline/uitext_3A5DA8", setEllipses__7cUITextb);
+
+INCLUDE_ASM("inline/uitext_3A5DA8", setShadowColour__7cUITextP5tARGB);
+
+INCLUDE_ASM("inline/uitext_3A5DA8", setStaticColour__7cUITextP5tARGB);

@@ -11652,6 +11652,7 @@ setUseStaticColour__7cUITextb = 0x003A5EA8; //type:func
 setUseDisabledColour__7cUITextb = 0x003A5EC8; //type:func
 setEllipses__7cUITextb = 0x003A5EE8; //type:func
 setShadowColour__7cUITextP5tARGB = 0x003A5F08; //type:func
+setStaticColour__7cUITextP5tARGB = 0x003A5F30; //type:func
 getFrame__C16cReplayHighlight = 0x003A5F58; //type:func
 __12cUIScrollBar = 0x003A5F60; //type:func
 __12cUIScrollBarP9cUIScreenP8cUIThing = 0x003A5FA0; //type:func

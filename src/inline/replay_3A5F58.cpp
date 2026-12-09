@@ -1,5 +1,5 @@
 // Out-of-line copies of the inlines in replay.h (see docs/decomp_workflow.md, "Inline copies"). In retail they
-// follow _Unknown/func_003A5F30.
+// follow inline/uitext_3A5DA8.
 #include "common.h"
 #ifdef SKIP_ASM
 #pragma implementation "replay.h"

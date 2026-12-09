@@ -42,16 +42,17 @@ public:
     virtual ~cUIText() { deleteText(); }
     virtual void setUIData(tUIBaseObject* data);
     virtual char getType() { return 0x17; }
-    virtual void setShadow(bool shadow);
-    virtual void setUnicode(bool unicode);
-    virtual void setUseStaticColour(bool use);
-    virtual void setUseDisabledColour(bool use);
-    virtual void setEllipses(bool ellipses);
+    virtual void setShadow(bool shadow) { mAttrText.mShadow = shadow != 0; }
+    virtual void setUnicode(bool unicode) { mAttrText.mUnicode = unicode != 0; }
+    virtual void setUseStaticColour(bool use) { mAttrText.mStaticColour = use != 0; }
+    virtual void setUseDisabledColour(bool use) { mAttrText.mDisabledColour = use != 0; }
+    virtual void setEllipses(bool ellipses) { mAttrText.mEllipses = ellipses != 0; }
 
     void setUnicodeStringByID(unsigned int stringID);
     void setFontIndex(unsigned char font) { mAttrText.mFont = font; }
     bool hasShadow() const { return mAttrText.mShadow; }
     void setShadowColour(tARGB* colour) { mShadowColour = *colour; }
+    void setStaticColour(tARGB* colour) { mStaticColour = *colour; }
     // One byte of flags.
     struct tAttrText {
         tAttrText()
