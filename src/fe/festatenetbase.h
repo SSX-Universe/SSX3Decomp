@@ -123,7 +123,7 @@ public:
     /* 0x6AC */ int Unknown6AC; // set while the connection-lost popup is up
     /* 0x6B0 */ int Unknown6B0; // set by the login screen before it opens the network settings
     /* 0x6B4 */ int Unknown6B4;
-    /* 0x6B8 */ char* Unknown6B8; // freed by the destructor
+    /* 0x6B8 */ unsigned short* Unknown6B8; // the account-locked popup text (tag "EC_LOCKED"); freed by the destructor
     /* 0x6BC */ int Unknown6BC;
     /* 0x6C0 */ cBXString Unknown6C0;
     /* 0x6C4 */ int Unknown6C4; // set while the player-options popup follows the selection
