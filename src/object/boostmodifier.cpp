@@ -78,9 +78,7 @@ void cBoostModifier::applyBoost(cBeing* being)
 {
     float excess = MaxSpeed - being->getVelocity() * Boost;
     if (excess > 0.0f) {
-        const t4Vector& push = Boost * excess;
-        const t4Vector& dragged = push * Drag;
-        t4Vector boost = dragged * cObjectInterface::getUpdateTime();
+        t4Vector boost = ((Boost * excess) * Drag) * cObjectInterface::getUpdateTime();
         being->applyBoost(boost);
     }
 }
