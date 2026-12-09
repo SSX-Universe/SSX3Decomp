@@ -60,6 +60,9 @@ struct tUnknownDNASAuth {
     void func_00256510();
     // Step 4: waits for the library and copies its result.
     void func_002565E0();
+    // Descriptive names: the files are loaded and decoded (step 3 on), and authentication has finished (step 5).
+    bool isLoaded() { return Unknown00 >= 3; }
+    bool isFinished() { return Unknown00 == 5; }
 
     /* 0x000 */ int Unknown00; // the current step, 0-5
     /* 0x004 */ void* Unknown04; // the authentication data file
