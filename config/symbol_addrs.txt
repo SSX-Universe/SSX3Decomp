@@ -11016,6 +11016,7 @@ update__14cRenderToggles = 0x00390C20; //type:func
 update__11cScreenTint = 0x00390C60; //type:func
 DoLightningFlash__11cScreenTintf = 0x00390EC8; //type:func
 PlayThunder__11cScreenTint = 0x00390EF8; //type:func
+func_00391360__Fv = 0x00391360; //type:func
 __5cFontPCci = 0x003915E8; //type:func
 _$_5cFont = 0x003916C0; //type:func
 loadFont__5cFontPCci = 0x00391708; //type:func
