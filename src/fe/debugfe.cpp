@@ -1537,7 +1537,7 @@ INCLUDE_ASM("fe/debugfe", func_0017DE70__17cDebugLobbyScreen);
 void cDebugLobbyScreen::func_0017DE70()
 {
     cBENewRaceInterface* race = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
-    race->setGamePath(static_cast<eBEGamePath>(1));
+    race->setGamePath(kGAMEPATH_SINGLEEVENT);
     race->setGameMode(kGAMEMODE_FREERIDE);
     race->setNumberAI(0);
     race->setLocationID(0);
@@ -2032,13 +2032,13 @@ void cDebugFE::load()
     if (file) {
         SHAPE* shape = static_cast<SHAPE*>(INLINESHAPE_pointer(file, 0));
         if (shape) {
-            ParticleTID = D_004A5B80->AddTexture(shape, "part", static_cast<eGMTexLockType>(0), true, -1);
+            ParticleTID = D_004A5B80->AddTexture(shape, "part", GM_TEXTYPE_DYNAMIC, true, -1);
         }
         delete[] static_cast<char*>(file);
     }
     char* menuFile = FILE_load("data/fonts/menu.ssh", 0x100);
     BoxTID = cGraphicsMan::TheGraphicsMan->AddTexture(static_cast<SHAPE*>(INLINESHAPE_pointer(menuFile, 0)), "menu",
-                                                       static_cast<eGMTexLockType>(0), true, -1);
+                                                       GM_TEXTYPE_DYNAMIC, true, -1);
     if (menuFile) {
         delete[] menuFile;
     }

@@ -20,7 +20,7 @@ void cResetControl::gainFocus(eControlState prev)
 {
     float* fadePercent = &FadePercent;
     *fadePercent = 0.0f;
-    RiderAnim->getCurrentAnimSequence(static_cast<tAIAnimSequencerID>(2))->setTimeScale(0.0f);
+    RiderAnim->getCurrentAnimSequence(kSEQR_Body)->setTimeScale(0.0f);
     if (shouldTransition()) {
         int viewIndex = ViewIndex;
         cTransitionMan* transitions = SSXApp->getGame()->getTransitionMan(viewIndex);
@@ -47,7 +47,7 @@ void cResetControl::update(const tResetCmd& cmd)
         if (cBE::getBE()->getInterface(kInt_Newrace) && cBENewRaceInterface::newRace.cGameEvent == 2) {
             speed = 1000.0f;
         }
-        putAt(PathPos, heading, speed, static_cast<tAIAnimID>(0x11F)); // no PSP name for the anim
+        putAt(PathPos, heading, speed, kAID_AirCycle); // no PSP name for the anim
         cleanupAfterPutAt(true);
         if (IsAutoReset) {
             flagEventBoostPowerUp(RiderMetrix->evReset(false), 1);
@@ -60,9 +60,9 @@ void cResetControl::update(const tResetCmd& cmd)
             SSXApp->getGame()->getTransitionMan(ViewIndex)->EndTransition();
         }
         RiderMetrix->evTakeoff(false, false);
-        RiderAnim->getCurrentAnimSequence(static_cast<tAIAnimSequencerID>(2))->setTimeScale(1.0f);
-        setControlState(static_cast<eControlState>(4));
-        setMotionState(static_cast<eMotionState>(1));
+        RiderAnim->getCurrentAnimSequence(kSEQR_Body)->setTimeScale(1.0f);
+        setControlState(CS_NaturalAir);
+        setMotionState(MS_Air);
     }
 }
 #endif

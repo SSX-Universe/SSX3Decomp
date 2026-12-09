@@ -63,7 +63,7 @@ void cPrewindControl::update(const tPrewindCmd& cmd)
     setupCrouchBrake(1.0f, 0.0f);
     float turn = bracket(-0.5f, cmd.getPrewindTurn(), 0.5f);
     float balance = bracket(-0.5f, cmd.getRailBalance(), 0.5f);
-    if (RiderAnim->getCurrentAnimCategory(kSEQR_Body) == static_cast<tAIAnimCategoryID>(0xA)) {
+    if (RiderAnim->getCurrentAnimCategory(kSEQR_Body) == kANCAT_Land) {
         if (RailslideMode == kRSM_None) {
             setupLean(turn);
         } else {
@@ -73,14 +73,14 @@ void cPrewindControl::update(const tPrewindCmd& cmd)
         PrewindFlip.RateSlide(0.0f, 0.0833337903f);
         return;
     }
-    if (RiderAnim->getCurrentAnimID(kSEQR_Body) == static_cast<tAIAnimID>(0x15)) {
+    if (RiderAnim->getCurrentAnimID(kSEQR_Body) == kAID_ChangeFakie) {
         setupLean(0.0f);
         PrewindSpin.RateSlide(0.0f, 0.0833337903f);
         PrewindFlip.RateSlide(0.0f, 0.0833337903f);
         return;
     }
     if (RailslideMode == kRSM_None && SpinAngVel == 0.0f && isChangeFakieGround()) {
-        RiderAnim->play(static_cast<tAIAnimID>(0x15), false, -1.0f);
+        RiderAnim->play(kAID_ChangeFakie, false, -1.0f);
         return;
     }
     float rate = RailslideMode == kRSM_None ? 5.00002718f : 5.00009012f;

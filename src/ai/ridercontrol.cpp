@@ -482,13 +482,13 @@ void cRider::checkForReaction()
     if (ReactionEventType == kREACT_None) {
         return;
     }
-    if (RiderAnim->getCurrentAnimCategory(kSEQR_Body) == static_cast<tAIAnimCategoryID>(5)) {
+    if (RiderAnim->getCurrentAnimCategory(kSEQR_Body) == kANCAT_Bobble) {
         return;
     }
     if (RiderAnim->getCurrentAnimCategory(kSEQR_Graft) != kANCAT_None) {
         return;
     }
-    if (RiderAnim->getCurrentAnimCategory(kSEQR_Body) == static_cast<tAIAnimCategoryID>(10)) {
+    if (RiderAnim->getCurrentAnimCategory(kSEQR_Body) == kANCAT_Land) {
         return;
     }
     int elapsed = AITick() - ReactionEventTick;
@@ -538,7 +538,7 @@ INCLUDE_ASM("ai/ridercontrol", checkForProximityAction__6cRider);
 // (at most once every 600 ticks per opponent), otherwise turns the head towards any nearby opponent.
 void cRider::checkForProximityAction()
 {
-    if (RiderAnim->getCurrentAnimCategory(static_cast<tAIAnimSequencerID>(1)) != 0) {
+    if (RiderAnim->getCurrentAnimCategory(kSEQR_Graft) != 0) {
         ProximityActionDelay = 0.0f;
         return;
     }

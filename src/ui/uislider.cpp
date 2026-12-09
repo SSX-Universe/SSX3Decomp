@@ -47,7 +47,7 @@ bool cUISlider::onInput(const cUIInput* input)
         if (mValue > 0) {
             unsigned short frame = getKeyframerEvent(8);
             if (frame != 0xFFFF) {
-                mpScreen->playFrame(frame, static_cast<cUIThread::tType>(1));
+                mpScreen->playFrame(frame, cUIThread::kTHREAD_NORMAL);
             }
             mValue--;
             mpScreen->getParentState()->onWidgetEvent(this, cUIState::kONCHANGE);
@@ -58,7 +58,7 @@ bool cUISlider::onInput(const cUIInput* input)
         if (mValue + 1 < mNumValues) {
             unsigned short frame = getKeyframerEvent(9);
             if (frame != 0xFFFF) {
-                mpScreen->playFrame(frame, static_cast<cUIThread::tType>(1));
+                mpScreen->playFrame(frame, cUIThread::kTHREAD_NORMAL);
             }
             mValue++;
             mpScreen->getParentState()->onWidgetEvent(this, cUIState::kONCHANGE);

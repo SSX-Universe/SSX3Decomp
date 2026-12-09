@@ -658,7 +658,7 @@ void tActiveAvalanche::update()
         if (m_avalanche->m_collisions[m_nextCollision].m_inst->m_pActiveNode == 0) {
             static tMakeAnimObjectData data(tResourceID(0xFFFFFFFF), 1, 0, -1.0f, -1.0f, 30.0f, 0.0f, -1.0f, 0, 1,
                                             WScriptNullType());
-            new ("AnimObject", 0x20000000, 0) cAnimObjectNode(1, static_cast<tObjNodeType>(1),
+            new ("AnimObject", 0x20000000, 0) cAnimObjectNode(1, ATYPE_ANIMOBJECT,
                                                                m_avalanche->m_collisions[m_nextCollision].m_inst,
                                                                &data);
         }
@@ -919,7 +919,7 @@ void tActiveAvalanche::render()
                 node->renderLines();
             }
             if (cAvalanche::m_RenderEmitters && node->m_node->m_hasEmitter) {
-                node->m_emitter.render(static_cast<eGMDrawLayer>(7));
+                node->m_emitter.render(GM_DRAWLAYER_TRACK_MODELS);
             }
         }
     }
@@ -1120,9 +1120,9 @@ inline void tActiveAvalancheNode::init(tAvalancheNode* node, tActiveAvalanche* a
         m_emitter.reset();
         m_emitter.setupEmitter(&node->m_data, 2.0f);
         m_emitter.m_IsAvalanche = true;
-        m_emitter.m_emitter.C0 = t4Vector(cRenderStateMan::SnowFlakeColourR(static_cast<eRenderStateQueryId>(0)),
-                                          cRenderStateMan::SnowFlakeColourG(static_cast<eRenderStateQueryId>(0)),
-                                          cRenderStateMan::SnowFlakeColourB(static_cast<eRenderStateQueryId>(0)),
+        m_emitter.m_emitter.C0 = t4Vector(cRenderStateMan::SnowFlakeColourR(eRSPlayer0),
+                                          cRenderStateMan::SnowFlakeColourG(eRSPlayer0),
+                                          cRenderStateMan::SnowFlakeColourB(eRSPlayer0),
                                           0.0f);
     }
 }

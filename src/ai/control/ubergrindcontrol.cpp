@@ -47,8 +47,8 @@ void cUberGrindControl::gainFocus(eControlState prev)
     RailslideMode = kRSM_FS;
     GrindState = kGS_Locked;
     verifyRailslideModeDEBUG();
-    RiderAnim->blendOutAll(static_cast<tAIAnimSequencerID>(1), 0.33f);
-    RiderAnim->blendOutAll(static_cast<tAIAnimSequencerID>(0), 0.33f);
+    RiderAnim->blendOutAll(kSEQR_Graft, 0.33f);
+    RiderAnim->blendOutAll(kSEQR_GraftCycle, 0.33f);
 }
 #endif
 

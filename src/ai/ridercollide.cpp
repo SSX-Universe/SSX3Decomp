@@ -257,7 +257,7 @@ void cRider::doObjectCollision(tInstanceRecord* instance, const tCollideInfo& co
         if (RiderAnim->getCurrentAnimID(kSEQR_Body) != static_cast<tAIAnimID>(0x10C) ||
             0.2f < RiderAnim->getCurrentAnimFramePercent(kSEQR_Body)) {
             SurfaceType = static_cast<eSurfaceType>(0);
-            flagEventLand(false, static_cast<eRailslideMode>(0), static_cast<ePressMode>(0), info, impulse);
+            flagEventLand(false, kRSM_None, kPM_None, info, impulse);
             RiderMetrix->evTakeoff(IsRidingFakie != IsGoofyStance, false);
             setControlState(CS_Void);
             setControlState(CS_Spin);
@@ -710,9 +710,9 @@ void cRider::checkOpponentCollisions()
 {
     bool busy = false;
     float mass = getMass();
-    if (RiderAnim->getCurrentAnimCategory(static_cast<tAIAnimSequencerID>(1)) != 13
-        || RiderAnim->getCurrentAnimSequence(static_cast<tAIAnimSequencerID>(1))->isEventSet(1)
-        || !RiderAnim->getCurrentAnimSequence(static_cast<tAIAnimSequencerID>(1))->isEventSet(0)) {
+    if (RiderAnim->getCurrentAnimCategory(kSEQR_Graft) != 13
+        || RiderAnim->getCurrentAnimSequence(kSEQR_Graft)->isEventSet(1)
+        || !RiderAnim->getCurrentAnimSequence(kSEQR_Graft)->isEventSet(0)) {
         busy = true;
     }
     for (int i = 0; i < 6; i++) {
@@ -758,9 +758,9 @@ void cRider::checkOpponentCollisions()
         if (mine.PunchTick >= AITick() - 3) {
             continue;
         }
-        if (other->RiderAnim->getCurrentAnimCategory(static_cast<tAIAnimSequencerID>(1)) == 3
-            && other->RiderAnim->getCurrentAnimSequence(static_cast<tAIAnimSequencerID>(1))->isEventSet(0)
-            && !other->RiderAnim->getCurrentAnimSequence(static_cast<tAIAnimSequencerID>(1))->isEventSet(1)) {
+        if (other->RiderAnim->getCurrentAnimCategory(kSEQR_Graft) == 3
+            && other->RiderAnim->getCurrentAnimSequence(kSEQR_Graft)->isEventSet(0)
+            && !other->RiderAnim->getCurrentAnimSequence(kSEQR_Graft)->isEventSet(1)) {
             continue;
         }
         t4Vector toOther = other->Orientation.P - Orientation.P;

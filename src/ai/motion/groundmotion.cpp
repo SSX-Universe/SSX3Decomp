@@ -161,7 +161,7 @@ float cGroundMotion::getBoostForce(const tSurfData* surfData)
         // The result isn't used.
         static_cast<cBEStatInterface*>(cBE::getBE()->getInterface(kInt_Stat))
             ->getAccelerationAttrib(AIIndex, mForcedAttribLevel);
-        float getGoing = RiderAnim->getCurrentAnimID(kSEQR_Body) == static_cast<tAIAnimID>(0x16) ? 0.2f : 0.0f;
+        float getGoing = RiderAnim->getCurrentAnimID(kSEQR_Body) == kAID_GetGoing ? 0.2f : 0.0f;
         if (isOnHalfPipeCourse()) {
             accel *= EA::Math::fAbs(GroundNormal.z);
         }
@@ -310,7 +310,7 @@ bool cGroundMotion::setupGroundVectors(tIntersectInfo& info, float& depth)
         }
     }
     SurfaceType = static_cast<eSurfaceType>(info.Stype);
-    if (SurfaceType == static_cast<eSurfaceType>(-1)) {
+    if (SurfaceType == eST_Undefined) {
         SurfaceType = static_cast<eSurfaceType>(0);
     }
     GroundNormal = info.Inorm;
@@ -415,10 +415,10 @@ void cGroundMotion::step()
     float knee = (KneeOffset.Value + (height - Orientation.P * DampGroundNormal) * 10.0f) * (1.0f - dt * 20.0f);
     knee = bracket((1.0f - Crouch.Value) * -20.0f, knee, Crouch.Value * 10.0f);
     // No PSP names for these PS2 animation categories and the animation.
-    if (RiderAnim->getCurrentAnimCategory(kSEQR_Body) == static_cast<tAIAnimCategoryID>(10) ||
-        RiderAnim->getCurrentAnimCategory(kSEQR_Body) == static_cast<tAIAnimCategoryID>(4) ||
-        RiderAnim->getCurrentAnimCategory(kSEQR_Body) == static_cast<tAIAnimCategoryID>(5) ||
-        RiderAnim->getCurrentAnimID(kSEQR_Body) == static_cast<tAIAnimID>(0x16)) {
+    if (RiderAnim->getCurrentAnimCategory(kSEQR_Body) == kANCAT_Land ||
+        RiderAnim->getCurrentAnimCategory(kSEQR_Body) == kANCAT_BoardPress ||
+        RiderAnim->getCurrentAnimCategory(kSEQR_Body) == kANCAT_Bobble ||
+        RiderAnim->getCurrentAnimID(kSEQR_Body) == kAID_GetGoing) {
         knee = 0.0f;
     }
     KneeOffset.RateSlide(knee * lengthScale, dt * 100.0f);
@@ -576,8 +576,8 @@ void cGroundMotion::step()
         tAIAnimCategoryID category = RiderAnim->getCurrentAnimCategory(kSEQR_Body);
         tAIAnimID anim = RiderAnim->getCurrentAnimID(kSEQR_Body);
         bool powderTilt = getControlState() != CS_BoardPress && (SurfaceType == 2 || SurfaceType == 3);
-        bool align = !powderTilt && category != static_cast<tAIAnimCategoryID>(10) &&
-                     category != static_cast<tAIAnimCategoryID>(5) && anim != static_cast<tAIAnimID>(0x16) &&
+        bool align = !powderTilt && category != kANCAT_Land &&
+                     category != kANCAT_Bobble && anim != kAID_GetGoing &&
                      anim != static_cast<tAIAnimID>(2);
         if (powderTilt) {
             // cps2kph in the PSP build.
@@ -616,7 +616,7 @@ void cGroundMotion::resolve()
         applyJumpPop(-1.0f);
     } else {
         const tSurfData* surfData = SSXApp->getGame()->getSurfPropCache()->getSurfData(SurfaceType);
-        if (SurfaceType == static_cast<eSurfaceType>(0x12)) {
+        if (SurfaceType == eST_Rock_WipeOut) {
             tCollideInfo collide;
             collide.Pos = Orientation.P;
             collide.Direct = !Velocity;

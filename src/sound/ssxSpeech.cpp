@@ -675,7 +675,7 @@ int cSSXAudio::func_002A1028(int value)
     if (handle < 0) {
         return 1;
     }
-    cBankMonitorInstance* instance = GetStreamSys()->BANKMONITOR_GetHandle(handle, static_cast<eMonitorType>(3));
+    cBankMonitorInstance* instance = GetStreamSys()->BANKMONITOR_GetHandle(handle, MONITOR_STREAM);
     if (!instance) {
         return 0;
     }
@@ -696,7 +696,7 @@ int cSSXAudio::func_002A10C0(int value)
     if (handle < 0) {
         return 0;
     }
-    cBankMonitorInstance* instance = GetStreamSys()->BANKMONITOR_GetHandle(handle, static_cast<eMonitorType>(3));
+    cBankMonitorInstance* instance = GetStreamSys()->BANKMONITOR_GetHandle(handle, MONITOR_STREAM);
     if (!instance) {
         return 0;
     }

@@ -58,12 +58,12 @@ void cOVState_HEAT_STANDINGS::onCreateScreen()
 {
     mpScreen = getEngine()->addScreenByHashName(this, GetHashValue32("42freestyle_standings"), 0);
     if (mpScreen) {
-        mpScreen->playFrame(0, static_cast<cUIThread::tType>(0));
+        mpScreen->playFrame(0, cUIThread::kTHREAD_PRIMARY);
     }
 
     cUIScreen* background = getEngine()->addScreenByHashName(this, GetHashValue32("OV_darkblue"), 0);
     if (background) {
-        background->playFrame(0, static_cast<cUIThread::tType>(0));
+        background->playFrame(0, cUIThread::kTHREAD_PRIMARY);
     }
 
     cOVState::onCreateScreen();
@@ -304,13 +304,13 @@ void cOVState_FINAL_STANDINGS::onCreateScreen()
 {
     mpScreen = getEngine()->addScreenByHashName(this, GetHashValue32("43final_standings"), 0);
     if (mpScreen) {
-        mpScreen->playFrame(0, static_cast<cUIThread::tType>(0));
+        mpScreen->playFrame(0, cUIThread::kTHREAD_PRIMARY);
     }
 
     cUIScreen* background =
         getEngine()->addScreenByHashName(this, GetHashValue32("OV_darkblue"), 0);
     if (background) {
-        background->playFrame(0, static_cast<cUIThread::tType>(0));
+        background->playFrame(0, cUIThread::kTHREAD_PRIMARY);
     }
 
     cOVState::onCreateScreen();
@@ -588,7 +588,7 @@ void cUnknownOVState473E00::onCreateScreen()
 {
     mpScreen = getEngine()->addScreenByHashName(this, GetHashValue32("finishov"), 0);
     if (mpScreen) {
-        mpScreen->playFrame(0, static_cast<cUIThread::tType>(0));
+        mpScreen->playFrame(0, cUIThread::kTHREAD_PRIMARY);
     }
     cOVState::onCreateScreen();
     Unknown9C = 0;
@@ -743,7 +743,7 @@ void cUnknownOVState473D28::onCreateScreen()
 {
     mpScreen = getEngine()->addScreenByHashName(this, GetHashValue32("finishov"), 0);
     if (mpScreen) {
-        mpScreen->playFrame(0, static_cast<cUIThread::tType>(0));
+        mpScreen->playFrame(0, cUIThread::kTHREAD_PRIMARY);
     }
     cOVState::onCreateScreen();
     Unknown9C = 0;
@@ -919,11 +919,11 @@ void cUnknownOVState473ED8::onCreateScreen()
 {
     mpScreen = getEngine()->addScreenByHashName(this, GetHashValue32("70peakchal_results"), 0);
     if (mpScreen) {
-        mpScreen->playFrame(0, static_cast<cUIThread::tType>(0));
+        mpScreen->playFrame(0, cUIThread::kTHREAD_PRIMARY);
     }
     cUIScreen* background = getEngine()->addScreenByHashName(this, GetHashValue32("OV_darkblue"), 0);
     if (background) {
-        background->playFrame(0, static_cast<cUIThread::tType>(0));
+        background->playFrame(0, cUIThread::kTHREAD_PRIMARY);
     }
     cOVState::onCreateScreen();
 
@@ -1059,13 +1059,13 @@ void cUnknownOVState473C50::onCreateScreen()
 {
     mpScreen = getEngine()->addScreenByHashName(this, GetHashValue32("109MultiplayerStandings"), 0);
     if (mpScreen) {
-        mpScreen->playFrame(0, static_cast<cUIThread::tType>(0));
+        mpScreen->playFrame(0, cUIThread::kTHREAD_PRIMARY);
     }
 
     cUIScreen* background =
         getEngine()->addScreenByHashName(this, GetHashValue32("OV_darkblue"), 0);
     if (background) {
-        background->playFrame(0, static_cast<cUIThread::tType>(0));
+        background->playFrame(0, cUIThread::kTHREAD_PRIMARY);
     }
 
     func_001E8FC0(this);

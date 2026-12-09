@@ -153,7 +153,7 @@ void cOVState_AUTOSAVE::onDestroyScreen()
         cBENewPlayerInterface* players =
             static_cast<cBENewPlayerInterface*>(cBE::getBE()->getInterface(kInt_Newplayer));
         race->setGameMode(kGAMEMODE_FREERIDE);
-        race->setGameEvent(static_cast<eBEGameEvent>(0xC));
+        race->setGameEvent(kGAMEEVENT_FREERIDE);
         race->setLocationID(players->getLastHub(0));
         race->submit();
         SSXApp->setNextModule(new ("cPreGameLoadScreen", 0x100, 0) cPreGameLoadScreen);

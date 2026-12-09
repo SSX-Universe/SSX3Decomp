@@ -271,7 +271,7 @@ void cComputer::getRailslideCmd(tRailslideCmd& cmd)
         cmd.RailBalance = static_cast<int>(balance * 31.0f);
     }
     if (static_cast<unsigned int>(RailslideMode - kRSM_FS) >= 2
-        && RiderAnim->getCurrentAnimCategory(static_cast<tAIAnimSequencerID>(2)) != 14) {
+        && RiderAnim->getCurrentAnimCategory(kSEQR_Body) != 14) {
         float spin = -1.0f;
         if (mSpinAxis < 0.0f) {
             spin = 1.0f;
@@ -354,7 +354,7 @@ void cComputer::getSpinCmd(tSpinCmd& cmd)
             mGrabEndTime = airTime;
             mIsNaturalAir = false;
         } else if (mGrabID == -1 && airTime > 0.5f && airTime < mGrabEndTime
-                   && RiderAnim->getCurrentAnimCategory(static_cast<tAIAnimSequencerID>(2)) != 20) {
+                   && RiderAnim->getCurrentAnimCategory(kSEQR_Body) != 20) {
             mGrabID = chooseGrabMain(airTime);
         } else if (isAboutToRail(airTime)) {
             mIsTweak = false;
@@ -996,13 +996,13 @@ int cComputer::chooseRandomTweakGrab(float airTime)
     float speed = getGrabAnimSpeedScale();
     for (int grab = 1; grab < 15; grab++) {
         tAIAnimID anim = bagt->getTweakAnim(getAIIndex(), grab);
-        if (anim == static_cast<tAIAnimID>(0x1B6)) { // no tweak
+        if (anim == kAID_Invalid) { // no tweak
             continue;
         }
         tAIAnimID uber = (UbersAllowed & 1)
             ? bagt->getUberAnim(getAIIndex(), grab, UberState >= eUS_SuperUberCapable)
-            : static_cast<tAIAnimID>(0x1B6);
-        if (UberStateSec > 0.0f && uber != static_cast<tAIAnimID>(0x1B6)) {
+            : kAID_Invalid;
+        if (UberStateSec > 0.0f && uber != kAID_Invalid) {
             continue;
         }
         tAIAnimID grabAnim = bagt->getGrabAnim(getAIIndex(), grab);
@@ -1040,7 +1040,7 @@ int cComputer::chooseRandomUberGrab(float airTime)
     float speed = getGrabAnimSpeedScale();
     for (int grab = 0; grab < 15; grab++) {
         tAIAnimID anim = bagt->getUberAnim(getAIIndex(), grab, UberState >= eUS_SuperUberCapable);
-        if (anim == static_cast<tAIAnimID>(0x1B6)) { // no uber
+        if (anim == kAID_Invalid) { // no uber
             continue;
         }
         tAIAnimID grabAnim = bagt->getGrabAnim(getAIIndex(), grab);

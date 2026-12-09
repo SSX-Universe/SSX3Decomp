@@ -166,7 +166,7 @@ public:
 
 // Out-of-line copies in inline/fememcard_1DDD28 (#pragma implementation).
 
-inline cFEMemCard::cFEMemCard() : cOVState(0, (tOVStateEnum)0)
+inline cFEMemCard::cFEMemCard() : cOVState(0, kOVSTATE_NULL)
 {
 }
 

@@ -563,9 +563,9 @@ void cGameComm::updateDisplayError()
         return;
     }
     if (--mDisplayError <= 0) {
-        cOVStateManager::triggerOverlay(static_cast<tOVStateEnum>(0x27));
+        cOVStateManager::triggerOverlay(kOVSTATE_PAUSE_ONLINE_ERROR);
         // The PS2 network error state: one more than the PSP kPauseState_NetworkError.
-        cPauseState::push(static_cast<tPauseState>(13));
+        cPauseState::push(kPauseState_Num);
     }
 }
 #endif

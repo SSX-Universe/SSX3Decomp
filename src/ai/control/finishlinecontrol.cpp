@@ -31,12 +31,12 @@ void cFinishLineControl::update(const tFinishLineCmd& cmd)
     tAIAnimID oldAnim = anim;
     switch (FinishState) {
     case kFINISH_Brake:
-        if (anim == static_cast<tAIAnimID>(0x15) || (SpinAngVel == 0.0f && isChangeFakieGround())) {
-            anim = static_cast<tAIAnimID>(0x15);
+        if (anim == kAID_ChangeFakie || (SpinAngVel == 0.0f && isChangeFakieGround())) {
+            anim = kAID_ChangeFakie;
             setupCrouchBrake(0.0f, 0.0f);
         } else if (getMotionState() == MS_Ground) {
             setupLean(Lean.Value > 0.0f ? 0.1f : -0.1f);
-            anim = static_cast<tAIAnimID>(0xB);
+            anim = kAID_CruiseBrake;
             setupBoostWarp(false, false);
             SpinAngVel = 0.0f;
             if (GroundNormal.z < 0.8f) {

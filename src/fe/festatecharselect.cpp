@@ -44,7 +44,7 @@ void cFEStateCharSelect::onCreateScreen()
 {
     mpScreen = getEngine()->addScreenByHashName(this, GetHashValue32("08sel_char"), 0);
     if (mpScreen) {
-        mpScreen->playFrame(0, static_cast<cUIThread::tType>(0));
+        mpScreen->playFrame(0, cUIThread::kTHREAD_PRIMARY);
     }
     cRealFE* apt = SSXApp->m_pAptFE;
     t4Vector eye(0.0f, 200.0f, 0.0f, 1.0f);

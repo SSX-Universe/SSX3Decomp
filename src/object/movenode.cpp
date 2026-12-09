@@ -790,7 +790,7 @@ int cMoveNode::getFocusCount() const
 INCLUDE_ASM("object/movenode", __11cObjectNodeiP15tInstanceRecordib);
 #ifdef SKIP_ASM
 cObjectNode::cObjectNode(const int id, tInstanceRecord* instance, int solid, bool forceVisible)
-    : cMoveNode(id, static_cast<tObjNodeType>(0x11), instance)
+    : cMoveNode(id, ATYPE_OBJECT, instance)
 {
     // forceVisible, or both low flags set, makes the instance visible (flag 4 instead of 2).
     if (forceVisible || (Instance->m_iFlags & 3) == 3) {

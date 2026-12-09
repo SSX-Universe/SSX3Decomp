@@ -457,7 +457,7 @@ float cWipeoutMotion::intersectGround(tIntersectInfo& info, const t4Vector& axis
 {
     cRider* rider = this;
     cWorldLine line(rider->Orientation.P - axis * 200.0f, rider->Orientation.P + axis * 200.0f, (30.0f + 200.0f) * 0.5f / 200.0f,
-                    static_cast<tIntPrecision>(2));
+                    kIntPrecision_High);
     float depth = OverlapList->terrainIntersect(line, info, LineHint);
     if (depth >= 0.0f) {
         if (info.Patch) {

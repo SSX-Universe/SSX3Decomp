@@ -230,7 +230,7 @@ void cOVState_TOPTIMES::handleNext(cUIThing* thing)
             break;
         case 1:
             mIsNextScreenPending = true;
-            cOVStateManager::triggerOverlay(static_cast<tOVStateEnum>(0x13)); // value unnamed on the PS2
+            cOVStateManager::triggerOverlay(kOVSTATE_SAVEOPTIONS); // value unnamed on the PS2
             break;
         }
     }

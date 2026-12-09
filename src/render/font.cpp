@@ -157,7 +157,7 @@ void cFont::downloadTexture(const SHAPE* shape)
     }
 
     TextureID = graphics->AddTexture(pixels, FontName, shape->width, height, 0, 0xB, 1, palette,
-                                     static_cast<eGMTexLockType>(0), true, -1);
+                                     GM_TEXTYPE_DYNAMIC, true, -1);
     delete[] pixels;
     delete[] palette;
 }

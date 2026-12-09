@@ -1140,7 +1140,7 @@ void cFEStateAuthDNAS::onCreateScreen()
     cUIEngine* engine = mpEngine;
     mpScreen = engine->addScreenByHashName(this, GetHashValue32("205AuthenticatingDNAS"), 0);
     if (mpScreen) {
-        mpScreen->playFrame(0, static_cast<cUIThread::tType>(0));
+        mpScreen->playFrame(0, cUIThread::kTHREAD_PRIMARY);
         cUIThing* group = mpScreen->getObjectByHashName(GetHashValue32("dnasGroup"));
         if (group) {
             group->setVisible(false);

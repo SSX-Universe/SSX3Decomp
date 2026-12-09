@@ -516,17 +516,17 @@ void cRider::initAlways()
         case 19:
         case 20:
         case 21:
-            putAtStartpoint(0, static_cast<tPathStartType>(2));
+            putAtStartpoint(0, kPATH_START_Session);
             cleanupAfterPutAt(false);
             break;
         case 14:
         case 15:
         case 16:
-            putAtStartpoint(AIIndex, static_cast<tPathStartType>(1));
+            putAtStartpoint(AIIndex, kPATH_START_Default);
             cleanupAfterPutAt(false);
             break;
         default:
-            putAtStartpoint(1, static_cast<tPathStartType>(2));
+            putAtStartpoint(1, kPATH_START_Session);
             cleanupAfterPutAt(false);
             break;
         }

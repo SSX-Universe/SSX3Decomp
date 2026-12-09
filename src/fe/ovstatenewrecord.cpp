@@ -50,13 +50,13 @@ void cOVState_HEAT_PREEVENT::onCreateScreen()
     char buf[0xD0];
     mpScreen = getEngine()->addScreenByHashName(this, GetHashValue32("40race_pre"), 0);
     if (mpScreen) {
-        mpScreen->playFrame(0, static_cast<cUIThread::tType>(0));
+        mpScreen->playFrame(0, cUIThread::kTHREAD_PRIMARY);
     }
 
     cUIScreen* background =
         getEngine()->addScreenByHashName(this, GetHashValue32("OV_darkblue"), 0);
     if (background) {
-        background->playFrame(0, static_cast<cUIThread::tType>(0));
+        background->playFrame(0, cUIThread::kTHREAD_PRIMARY);
     }
 
     cOVTemplate_Simple::onCreateScreen();
@@ -196,13 +196,13 @@ void cUnknownOVState472778::onCreateScreen()
     unsigned short line[0x68];
     mpScreen = getEngine()->addScreenByHashName(this, GetHashValue32("41freestyle_pre"), 0);
     if (mpScreen) {
-        mpScreen->playFrame(0, static_cast<cUIThread::tType>(0));
+        mpScreen->playFrame(0, cUIThread::kTHREAD_PRIMARY);
     }
 
     cUIScreen* background =
         getEngine()->addScreenByHashName(this, GetHashValue32("OV_darkblue"), 0);
     if (background) {
-        background->playFrame(0, static_cast<cUIThread::tType>(0));
+        background->playFrame(0, cUIThread::kTHREAD_PRIMARY);
     }
 
     cOVTemplate_Simple::onCreateScreen();
@@ -420,13 +420,13 @@ void cUnknownOVState4726A0::onCreateScreen()
     char number[0x20];
     mpScreen = getEngine()->addScreenByHashName(this, GetHashValue32("50multifs_pre"), 0);
     if (mpScreen) {
-        mpScreen->playFrame(0, static_cast<cUIThread::tType>(0));
+        mpScreen->playFrame(0, cUIThread::kTHREAD_PRIMARY);
     }
 
     cUIScreen* background =
         getEngine()->addScreenByHashName(this, GetHashValue32("OV_darkblue"), 0);
     if (background) {
-        background->playFrame(0, static_cast<cUIThread::tType>(0));
+        background->playFrame(0, cUIThread::kTHREAD_PRIMARY);
     }
 
     cOVState::onCreateScreen();
@@ -720,13 +720,13 @@ void cUnknownOVState4725C8::onCreateScreen()
 {
     mpScreen = getEngine()->addScreenByHashName(this, GetHashValue32("68rival_pre"), 0);
     if (mpScreen) {
-        mpScreen->playFrame(0, static_cast<cUIThread::tType>(0));
+        mpScreen->playFrame(0, cUIThread::kTHREAD_PRIMARY);
     }
 
     cUIScreen* background =
         getEngine()->addScreenByHashName(this, GetHashValue32("OV_darkblue"), 0);
     if (background) {
-        background->playFrame(0, static_cast<cUIThread::tType>(0));
+        background->playFrame(0, cUIThread::kTHREAD_PRIMARY);
     }
 
     cOVState::onCreateScreen();

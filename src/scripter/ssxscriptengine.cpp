@@ -2247,7 +2247,7 @@ void cSSXScriptEngine::GetAnchorOrientation(int anchor, cScriptPlayerMain* playe
         break;
     }
     case 25:
-        FillOrientationFromObjectOrientationInfo(1, pos, roll, pitch, yaw, static_cast<eBESectionID>(50), 0);
+        FillOrientationFromObjectOrientationInfo(1, pos, roll, pitch, yaw, kSECTION_SKY_G, 0);
         pos.z -= 1000.0f;
         {
             t4Vector normal;
@@ -2258,7 +2258,7 @@ void cSSXScriptEngine::GetAnchorOrientation(int anchor, cScriptPlayerMain* playe
         }
         break;
     case 26:
-        FillOrientationFromObjectOrientationInfo(2, pos, roll, pitch, yaw, static_cast<eBESectionID>(50), 0);
+        FillOrientationFromObjectOrientationInfo(2, pos, roll, pitch, yaw, kSECTION_SKY_G, 0);
         {
             t4Vector normal;
             t4Vector hit;
@@ -2268,7 +2268,7 @@ void cSSXScriptEngine::GetAnchorOrientation(int anchor, cScriptPlayerMain* playe
         }
         break;
     case 27:
-        FillOrientationFromObjectOrientationInfo(3, pos, roll, pitch, yaw, static_cast<eBESectionID>(50), 0);
+        FillOrientationFromObjectOrientationInfo(3, pos, roll, pitch, yaw, kSECTION_SKY_G, 0);
         {
             t4Vector normal;
             t4Vector hit;
@@ -2278,7 +2278,7 @@ void cSSXScriptEngine::GetAnchorOrientation(int anchor, cScriptPlayerMain* playe
         }
         break;
     case 28:
-        FillOrientationFromObjectOrientationInfo(4, pos, roll, pitch, yaw, static_cast<eBESectionID>(50), 0);
+        FillOrientationFromObjectOrientationInfo(4, pos, roll, pitch, yaw, kSECTION_SKY_G, 0);
         {
             t4Vector normal;
             t4Vector hit;
@@ -2289,24 +2289,24 @@ void cSSXScriptEngine::GetAnchorOrientation(int anchor, cScriptPlayerMain* playe
         break;
     case 29:
     {
-        eBESectionID section = static_cast<eBESectionID>(50);
+        eBESectionID section = kSECTION_SKY_G;
         if (GetSSXScriptHeader(player)->isTransport) {
-            section = static_cast<eBESectionID>(43);
+            section = kSECTION_TRANSPORT;
         }
         FillOrientationFromObjectOrientationInfo(5, pos, roll, pitch, yaw, section, 0);
         break;
     }
     case 30:
     {
-        eBESectionID section = static_cast<eBESectionID>(50);
+        eBESectionID section = kSECTION_SKY_G;
         if (GetSSXScriptHeader(player)->isTransport) {
-            section = static_cast<eBESectionID>(43);
+            section = kSECTION_TRANSPORT;
         }
         FillOrientationFromObjectOrientationInfo(6, pos, roll, pitch, yaw, section, 0);
         break;
     }
     case 31:
-        FillOrientationFromObjectOrientationInfo(9, pos, roll, pitch, yaw, static_cast<eBESectionID>(50), 0);
+        FillOrientationFromObjectOrientationInfo(9, pos, roll, pitch, yaw, kSECTION_SKY_G, 0);
         {
             t4Vector normal;
             t4Vector hit;
@@ -2316,13 +2316,13 @@ void cSSXScriptEngine::GetAnchorOrientation(int anchor, cScriptPlayerMain* playe
         }
         break;
     case 32:
-        FillOrientationFromObjectOrientationInfo(10, pos, roll, pitch, yaw, static_cast<eBESectionID>(50), 0);
+        FillOrientationFromObjectOrientationInfo(10, pos, roll, pitch, yaw, kSECTION_SKY_G, 0);
         break;
     case 33:
-        FillOrientationFromObjectOrientationInfo(11, pos, roll, pitch, yaw, static_cast<eBESectionID>(50), 0);
+        FillOrientationFromObjectOrientationInfo(11, pos, roll, pitch, yaw, kSECTION_SKY_G, 0);
         break;
     case 34: case 35: case 36:
-        FillOrientationFromObjectOrientationInfo(anchor - 22, pos, roll, pitch, yaw, static_cast<eBESectionID>(50), 0);
+        FillOrientationFromObjectOrientationInfo(anchor - 22, pos, roll, pitch, yaw, kSECTION_SKY_G, 0);
         {
             t4Vector normal;
             t4Vector hit;
@@ -2332,10 +2332,10 @@ void cSSXScriptEngine::GetAnchorOrientation(int anchor, cScriptPlayerMain* playe
         }
         break;
     case 37: case 38: case 39:
-        FillOrientationFromObjectOrientationInfo(anchor - 22, pos, roll, pitch, yaw, static_cast<eBESectionID>(50), 0);
+        FillOrientationFromObjectOrientationInfo(anchor - 22, pos, roll, pitch, yaw, kSECTION_SKY_G, 0);
         break;
     case 19:
-        FillOrientationFromObjectOrientationInfo(7, pos, roll, pitch, yaw, static_cast<eBESectionID>(50), 0);
+        FillOrientationFromObjectOrientationInfo(7, pos, roll, pitch, yaw, kSECTION_SKY_G, 0);
         {
             t4Vector normal;
             t4Vector hit;
@@ -2352,11 +2352,11 @@ void cSSXScriptEngine::GetAnchorOrientation(int anchor, cScriptPlayerMain* playe
         };
         const t3Vector& base = offsets[anchor - 20];
         t4Vector offset(base.x, base.y, base.z, 0.0f);
-        FillOrientationFromObjectOrientationInfo(0, pos, roll, pitch, yaw, static_cast<eBESectionID>(50), &offset);
+        FillOrientationFromObjectOrientationInfo(0, pos, roll, pitch, yaw, kSECTION_SKY_G, &offset);
         break;
     }
     case 23:
-        FillOrientationFromObjectOrientationInfo(0, pos, roll, pitch, yaw, static_cast<eBESectionID>(50), 0);
+        FillOrientationFromObjectOrientationInfo(0, pos, roll, pitch, yaw, kSECTION_SKY_G, 0);
         {
             t4Vector normal;
             t4Vector hit;
@@ -2366,7 +2366,7 @@ void cSSXScriptEngine::GetAnchorOrientation(int anchor, cScriptPlayerMain* playe
         }
         break;
     case 24:
-        FillOrientationFromObjectOrientationInfo(8, pos, roll, pitch, yaw, static_cast<eBESectionID>(50), 0);
+        FillOrientationFromObjectOrientationInfo(8, pos, roll, pitch, yaw, kSECTION_SKY_G, 0);
         break;
     }
 }

@@ -185,7 +185,7 @@ void cOVState_BIGCHALLENGE_FAIL::onWidgetEvent(cUIThing* thing, unsigned int eve
                 break;
             }
             if (choice == 2) {
-                cOVStateManager::triggerOverlay(static_cast<tOVStateEnum>(0x1D));
+                cOVStateManager::triggerOverlay(kOVSTATE_BIGCHALLENGE_START);
                 break;
             }
             goto cancel;

@@ -183,7 +183,7 @@ void cGateControl::doGateLaunch(const tGateCmd& cmd)
         setMotionState(MS_Ground);
     }
     if (GateAnticipate == 1.0f) {
-        RiderAnim->play((tAIAnimID)6, false, -1.0f);
+        RiderAnim->play(kAID_CruiseCrouch, false, -1.0f);
         if (getMotionState() == MS_Air) {
             setControlState(CS_NaturalAir);
         } else {

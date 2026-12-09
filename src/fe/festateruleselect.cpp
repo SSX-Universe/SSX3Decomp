@@ -193,7 +193,7 @@ void cFEStateRuleSelect::setupMenu(signed char first)
     }
     int frame = mpScreen->getFrameByLabel(GetHashValue32(label));
     if (frame != 0xFFFF) {
-        mpScreen->playFrame(frame, static_cast<cUIThread::tType>(1));
+        mpScreen->playFrame(frame, cUIThread::kTHREAD_NORMAL);
     }
     updateMenuColor();
 }
@@ -209,7 +209,7 @@ void cFEStateRuleSelect::onCreateScreen()
 {
     mpScreen = getEngine()->addScreenByHashName(this, GetHashValue32("11my_rules"), 0);
     if (mpScreen) {
-        mpScreen->playFrame(0, static_cast<cUIThread::tType>(0));
+        mpScreen->playFrame(0, cUIThread::kTHREAD_PRIMARY);
     }
     int numRules = 0;
     mpGameEventMapping = 0;
@@ -375,7 +375,7 @@ int cFEStateRuleSelect::onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned
         if (changed) {
             int frame = mpScreen->getFrameByLabel(GetHashValue32(label));
             if (frame != 0xFFFF) {
-                mpScreen->playFrame(frame, static_cast<cUIThread::tType>(1));
+                mpScreen->playFrame(frame, cUIThread::kTHREAD_NORMAL);
             }
         }
         return enabled;
@@ -736,7 +736,7 @@ void cFEStateBraggingRights::onCreateScreen()
 {
     mpScreen = getEngine()->addScreenByHashName(this, GetHashValue32("65bragrights"), 0);
     if (mpScreen) {
-        mpScreen->playFrame(0, static_cast<cUIThread::tType>(0));
+        mpScreen->playFrame(0, cUIThread::kTHREAD_PRIMARY);
     }
     bool firstTime = mAttrState.mFirstTime;
     if (firstTime) {
@@ -902,7 +902,7 @@ void cFEStateBraggingRights::onUpdate()
             mMenuCtrl[player].getMenuP()->setSelectedByIndex(0);
             int frame = mpScreen->getFrameByLabel(GetHashValue32(label));
             if (frame != 0xFFFF) {
-                mpScreen->playFrame(frame, static_cast<cUIThread::tType>(1));
+                mpScreen->playFrame(frame, cUIThread::kTHREAD_NORMAL);
             }
             bool wasOnline = D_004A1A70 == 1;
             if (wasOnline) {
@@ -925,12 +925,12 @@ void cFEStateBraggingRights::onGainFocus(cUIState* state)
         if (mMenuCtrl[0].isConfirmed() && !mMenuCtrl[1].isConfirmed()) {
             int frame = mpScreen->getFrameByLabel(GetHashValue32("wait 1"));
             if (frame != 0xFFFF) {
-                mpScreen->playFrame(frame, static_cast<cUIThread::tType>(1));
+                mpScreen->playFrame(frame, cUIThread::kTHREAD_NORMAL);
             }
         } else if (!mMenuCtrl[0].isConfirmed() && mMenuCtrl[1].isConfirmed()) {
             int frame = mpScreen->getFrameByLabel(GetHashValue32("wait 2"));
             if (frame != 0xFFFF) {
-                mpScreen->playFrame(frame, static_cast<cUIThread::tType>(1));
+                mpScreen->playFrame(frame, cUIThread::kTHREAD_NORMAL);
             }
         }
         mMenuCtrl[0].func_001927B0();
@@ -1243,12 +1243,12 @@ void cFEStateBraggingRights::func_00194080()
     if (mMenuCtrl[0].isConfirmed() && !mMenuCtrl[1].isConfirmed()) {
         int frame = mpScreen->getFrameByLabel(GetHashValue32("wait 1"));
         if (frame != 0xFFFF) {
-            mpScreen->playFrame(frame, static_cast<cUIThread::tType>(1));
+            mpScreen->playFrame(frame, cUIThread::kTHREAD_NORMAL);
         }
     } else if (!mMenuCtrl[0].isConfirmed() && mMenuCtrl[1].isConfirmed()) {
         int frame = mpScreen->getFrameByLabel(GetHashValue32("wait 2"));
         if (frame != 0xFFFF) {
-            mpScreen->playFrame(frame, static_cast<cUIThread::tType>(1));
+            mpScreen->playFrame(frame, cUIThread::kTHREAD_NORMAL);
         }
     }
 }
@@ -1334,12 +1334,12 @@ int cFEStateBraggingRights::func_001A8E40(int event, void* data)
         if (message->mPlayer == 0) {
             int frame = mpScreen->getFrameByLabel(GetHashValue32("11"));
             if (frame != 0xFFFF) {
-                mpScreen->playFrame(frame, static_cast<cUIThread::tType>(1));
+                mpScreen->playFrame(frame, cUIThread::kTHREAD_NORMAL);
             }
         } else {
             int frame = mpScreen->getFrameByLabel(GetHashValue32("21"));
             if (frame != 0xFFFF) {
-                mpScreen->playFrame(frame, static_cast<cUIThread::tType>(1));
+                mpScreen->playFrame(frame, cUIThread::kTHREAD_NORMAL);
             }
         }
         break;

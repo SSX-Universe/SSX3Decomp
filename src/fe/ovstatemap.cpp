@@ -131,7 +131,7 @@ INCLUDE_ASM("fe/ovstatemap", init__15cUITemplate_MAP);
 void cUITemplate_MAP::init()
 {
     if (static_cast<unsigned int>(mMapStyle) > kMAPSTYLE_BE_SELECTPEAKEVENT) {
-        cBENewRaceInterface* race = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(static_cast<eBE_Interface>(0)));
+        cBENewRaceInterface* race = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
         mPeak = race->getLocation()->segmentID;
     }
 }
@@ -2575,7 +2575,7 @@ void cOVState_MAP::onCreateScreen()
 {
     mpScreen = getEngine()->addScreenByHashName(this, GetHashValue32("38session"), 0);
     if (mpScreen != 0) {
-        mpScreen->playFrame(0, static_cast<cUIThread::tType>(0));
+        mpScreen->playFrame(0, cUIThread::kTHREAD_PRIMARY);
     }
     cOVState::onCreateScreen();
     mFEAsyncMapFileIndex = SSXApp->GetFEAsyncManager()->GetFreeAsyncFile();
@@ -2741,7 +2741,7 @@ void cOVState_MAP::onWidgetEvent(cUIThing* widget, unsigned int event)
                     mSelectedSessionPoint;
                 cAudioInterface::bxAudio()->func_0028FAE0();
                 cPauseState::pop();
-                cOVStateManager::setStatus(static_cast<tOVManagerStatus>(3));
+                cOVStateManager::setStatus(kOVSTATUS_PURGENORMAL);
                 SSXApp->getGame()->setState(0xF, 0, false);
                 cleanupIndicators();
                 setupScreenExit();

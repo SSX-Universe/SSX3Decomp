@@ -356,10 +356,10 @@ void cOVTemplate_PauseMenu::onWidgetEvent(cUIThing* widget, unsigned int event)
             break;
         case 2:
             cOVStateManager::mIsPauseDialog = 1;
-            cOVStateManager::triggerOverlay(static_cast<tOVStateEnum>(0x17));
+            cOVStateManager::triggerOverlay(kOVSTATE_RESTART);
             break;
         case 3:
-            cOVStateManager::triggerOverlay(static_cast<tOVStateEnum>(7));
+            cOVStateManager::triggerOverlay(kOVSTATE_PAUSE_OPTIONS);
             break;
         case 4: {
             cUIEngine* engine = SSXApp->getGame()->getUI();
@@ -370,29 +370,29 @@ void cOVTemplate_PauseMenu::onWidgetEvent(cUIThing* widget, unsigned int event)
         }
         case 5:
         case 13:
-            cOVStateManager::triggerOverlay(static_cast<tOVStateEnum>(0x18));
+            cOVStateManager::triggerOverlay(kOVSTATE_QUIT);
             break;
         case 6:
-            cOVStateManager::triggerOverlay(static_cast<tOVStateEnum>(0x1C));
+            cOVStateManager::triggerOverlay(kOVSTATE_GIVEUP);
             break;
         case 7:
-            cOVStateManager::triggerOverlay(static_cast<tOVStateEnum>(0x19));
+            cOVStateManager::triggerOverlay(kOVSTATE_RESTARTCHALLENGE);
             break;
         case 8:
-            cOVStateManager::triggerOverlay(static_cast<tOVStateEnum>(0x1A));
+            cOVStateManager::triggerOverlay(kOVSTATE_QUITCHALLENGE);
             break;
         case 9:
-            cOVStateManager::triggerOverlay(static_cast<tOVStateEnum>(0x1B));
+            cOVStateManager::triggerOverlay(kOVSTATE_QUITCOMPETITION);
             break;
         case 10:
-            cOVStateManager::triggerOverlay(static_cast<tOVStateEnum>(0x20));
+            cOVStateManager::triggerOverlay(kOVSTATE_MAP);
             break;
         case 11:
-            cUITemplate_MAP::mMapStyle = static_cast<eMapStyle>(2);
-            cOVStateManager::triggerOverlay(static_cast<tOVStateEnum>(0x21));
+            cUITemplate_MAP::mMapStyle = kMAPSTYLE_PAUSE_MAP;
+            cOVStateManager::triggerOverlay(kOVSTATE_TRANSPORT);
             break;
         case 12:
-            cOVStateManager::triggerOverlay(static_cast<tOVStateEnum>(0x22));
+            cOVStateManager::triggerOverlay(kOVSTATE_MESSAGECENTER);
             break;
         }
         break;
@@ -880,7 +880,7 @@ void cOVState_PAUSE_ONLINE_ERROR::onCreateScreen()
     cUIEngine* engine = getEngine();
     mpScreen = engine->addScreenByHashName(this, GetHashValue32("265InGameError"), 0);
     if (mpScreen) {
-        mpScreen->playFrame(0, static_cast<cUIThread::tType>(0));
+        mpScreen->playFrame(0, cUIThread::kTHREAD_PRIMARY);
     }
     cOVState::onCreateScreen();
     cUIText* subTitle = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("SubTitle")));

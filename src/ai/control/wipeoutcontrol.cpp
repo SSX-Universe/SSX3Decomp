@@ -178,7 +178,7 @@ void cWipeoutControl::updateGround()
                || RiderAnim->getCurrentAnimCategory(kSEQR_Body) == kANCAT_WSlide
                || RiderAnim->getCurrentAnimCategory(kSEQR_Body) == kANCAT_WSlideNoBoard) {
         float minSpeed = kph2cps(25.0f);
-        if (RiderAnim->getCurrentAnimCategory(kSEQR_Body) == static_cast<tAIAnimCategoryID>(0x1C)) { // PSP 0x1F
+        if (RiderAnim->getCurrentAnimCategory(kSEQR_Body) == kANCAT_WTumble) { // PSP 0x1F
             minSpeed = kph2cps(60.0f);
         }
         bool done = RecoverPercent >= 1.0f || isPastFinishLine();
@@ -193,7 +193,7 @@ void cWipeoutControl::updateGround()
                 }
             } else {
                 flagEventWipeoutRecover(done);
-                if (RiderAnim->getCurrentAnimCategory(kSEQR_Body) == static_cast<tAIAnimCategoryID>(0x1C)) {
+                if (RiderAnim->getCurrentAnimCategory(kSEQR_Body) == kANCAT_WTumble) {
                     // PSP: PlayGrunt(this, 1, true)
                     cAudioInterface::bxAudio()->PlayGrunt(this, 1, 0);
                 }
@@ -288,14 +288,14 @@ void cWipeoutControl::updateRecover()
     }
     if (RiderAnim->isCurrentAnimEndFlag(kSEQR_Body)) {
         if (RiderHandler->getWipeoutMotionState() == cWipeoutMotionState::kWMS_Ground) {
-            RiderAnim->play(static_cast<tAIAnimID>(5), false, -1.0f);
-            setControlState(static_cast<eControlState>(0));
-            setMotionState(static_cast<eMotionState>(0));
+            RiderAnim->play(kAID_CruiseFwd, false, -1.0f);
+            setControlState(CS_Cruise);
+            setMotionState(MS_Ground);
         } else {
             RiderMetrix->evTakeoff(IsRidingFakie != IsGoofyStance, false);
-            RiderAnim->play(static_cast<tAIAnimID>(0x11F), false, -1.0f);
-            setControlState(static_cast<eControlState>(5));
-            setMotionState(static_cast<eMotionState>(1));
+            RiderAnim->play(kAID_AirCycle, false, -1.0f);
+            setControlState(CS_Spin);
+            setMotionState(MS_Air);
         }
     }
 }

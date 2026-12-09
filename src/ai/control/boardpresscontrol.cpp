@@ -28,7 +28,7 @@ INCLUDE_ASM("ai/control/boardpresscontrol", update__18cBoardPressControlRC14tBoa
 #ifdef SKIP_ASM
 void cBoardPressControl::update(const tBoardPressCmd& cmd)
 {
-    if (checkForFinishLine() || checkForReset(cmd.Reset, static_cast<eAutoReset>(0))
+    if (checkForFinishLine() || checkForReset(cmd.Reset, eAR_None)
         || checkRailBoardCollisions() || checkAirMotion() || checkForPrewind(cmd.JumpHeld, cmd.JumpPressed)) {
         return;
     }
@@ -115,7 +115,7 @@ bool cBoardPressControl::checkAirMotion()
         RailslideMode = 0;
         verifyRailslideModeDEBUG();
     }
-    int anim = RiderAnim->getCurrentAnimID(static_cast<tAIAnimSequencerID>(2));
+    int anim = RiderAnim->getCurrentAnimID(kSEQR_Body);
     if (State == kBP_IntoAir) {
         bool done = false;
         if (anim == 0x25 || anim == 0x26) {
@@ -142,8 +142,8 @@ bool cBoardPressControl::checkAirMotion()
         }
         flagEventBoostPowerUp(RiderMetrix->evPressPivot(PressMode), 1);
         flagEventBoostPowerUp(RiderMetrix->evPressEnd(), 1);
-        RiderAnim->play(static_cast<tAIAnimID>(0x11F), false, -1.0f);
-        setControlState(static_cast<eControlState>(5));
+        RiderAnim->play(kAID_AirCycle, false, -1.0f);
+        setControlState(CS_Spin);
         return true;
     }
     if (anim == 0x25 || anim == 0x26 || anim == 0x1D || anim == 0x1E) {
@@ -154,7 +154,7 @@ bool cBoardPressControl::checkAirMotion()
         } else {
             RiderAnim->play(static_cast<tAIAnimID>(0x23), false, -1.0f);
         }
-        setControlState(static_cast<eControlState>(5));
+        setControlState(CS_Spin);
     }
     return true;
 }

@@ -662,7 +662,7 @@ void cFERider::addTextureFile(void* file, bool replace)
         } else {
             strcpy(mTextureRefs[mNumTextureRefs].Name, name);
             mTextureRefs[mNumTextureRefs].TextureID = cGraphicsMan::TheGraphicsMan->AddTexture(
-                shape, "charshp", static_cast<eGMTexLockType>(0), true, -1);
+                shape, "charshp", GM_TEXTYPE_DYNAMIC, true, -1);
             mNumTextureRefs++;
         }
     }

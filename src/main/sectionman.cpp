@@ -126,7 +126,7 @@ void cSectionMan::init()
     }
     mMode = kSMMode_None;
     mModeState = kSectionM_Idle;
-    mBELocationID = static_cast<eBELocationID>(0x16);
+    mBELocationID = kLOCATION_DEBUG;
     mbLocationIsActivated = false;
     mWaitTransport = false;
     mModeReset = false;

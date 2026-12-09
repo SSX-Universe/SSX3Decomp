@@ -26,8 +26,50 @@ enum tOVManagerStatus {
 };
 
 // Which overlay state to show. Only the PSP's null value is declared (the PS2 values aren't confirmed).
+// The overlay states (PS2 values: triggerOverlay creates one overlay class per value). The PSP numbers them
+// differently and lacks MESSAGECENTER and the unnamed ones; their names follow the overlay classes.
 enum tOVStateEnum {
     kOVSTATE_NULL = 0,
+    kOVSTATE_PAUSE_COMPETE = 1,
+    kOVSTATE_PAUSE_BIGCHAL = 2,
+    kOVSTATE_PAUSE_FREERIDE = 3,
+    kOVSTATE_PAUSE_SPOKE = 4,
+    kOVSTATE_PAUSE_QUICKPLAY = 5,
+    kOVSTATE_PAUSE_ONLINE = 6,
+    kOVSTATE_PAUSE_OPTIONS = 7,
+    kOVSTATE_HEAT_PREEVENT = 8,
+    kOVSTATE_Unknown472778 = 9,
+    kOVSTATE_HEAT_STANDINGS = 10,
+    kOVSTATE_FINAL_STANDINGS = 11,
+    kOVSTATE_Unknown473E00 = 12,
+    kOVSTATE_Unknown473D28 = 13,
+    kOVSTATE_Unknown474B80 = 14,
+    kOVSTATE_TOPTIMES = 15,
+    kOVSTATE_REWARDS = 16,
+    kOVSTATE_REPLAY = 17,
+    kOVSTATE_SAVEREPLAY = 18,
+    kOVSTATE_SAVEOPTIONS = 19,
+    kOVSTATE_Unknown4725C8 = 20,
+    kOVSTATE_Unknown4726A0 = 21,
+    kOVSTATE_Unknown473ED8 = 22,
+    kOVSTATE_RESTART = 23,
+    kOVSTATE_QUIT = 24,
+    kOVSTATE_RESTARTCHALLENGE = 25,
+    kOVSTATE_QUITCHALLENGE = 26,
+    kOVSTATE_QUITCOMPETITION = 27,
+    kOVSTATE_GIVEUP = 28,
+    kOVSTATE_BIGCHALLENGE_START = 29,
+    kOVSTATE_BIGCHALLENGE_FAIL = 30,
+    kOVSTATE_ENTERLODGE = 31,
+    kOVSTATE_MAP = 32,
+    kOVSTATE_TRANSPORT = 33,
+    kOVSTATE_MESSAGECENTER = 34,
+    kOVSTATE_Unknown473C50 = 35,
+    kOVSTATE_PROFILE = 36,
+    kOVSTATE_AUTOSAVE = 37,
+    kOVSTATE_SAVEPROMPT = 38,
+    kOVSTATE_PAUSE_ONLINE_ERROR = 39,
+    kOVSTATE_Unknown473248 = 40,
 };
 
 class cKeyboardPopup;
@@ -185,7 +227,7 @@ public:
 // 0xE4). Only what decompiled code uses is declared.
 class cUnknownOVState473248 : public cOVState {
 public:
-    cUnknownOVState473248() : cOVState(0, (tOVStateEnum)0) {} // never called; only #pragma implementation emits it
+    cUnknownOVState473248() : cOVState(0, kOVSTATE_NULL) {} // never called; only #pragma implementation emits it
     cUnknownOVState473248(cUIEngine* engine, tOVStateEnum id) : cOVState(engine, id) {}
     virtual ~cUnknownOVState473248();
     void onCreateScreen();

@@ -333,7 +333,7 @@ void cRider::flagEventWorld(int event, float amount)
         flagEventAddPoints(static_cast<int>(amount));
         break;
     case 5:
-        checkForReset(false, static_cast<eAutoReset>(4));
+        checkForReset(false, eAR_Scripted);
         break;
     case 0:
     case 7:

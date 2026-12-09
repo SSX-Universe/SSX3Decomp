@@ -43,11 +43,11 @@ void cPunchFX::update()
 
     int bone = LHandSkelIndex;
     bool hit = false;
-    tAIAnimID bodyAnim = RiderAnim->getCurrentAnimID(static_cast<tAIAnimSequencerID>(0));
-    tAIAnimID punchAnim = RiderAnim->getCurrentAnimID(static_cast<tAIAnimSequencerID>(1));
-    if (RiderAnim->getCurrentAnimCategory(static_cast<tAIAnimSequencerID>(1)) == kANCAT_Punch) {
-        if (!RiderAnim->getCurrentAnimSequence(static_cast<tAIAnimSequencerID>(1))->isEventSet(1)) {
-            hit = RiderAnim->getCurrentAnimSequence(static_cast<tAIAnimSequencerID>(1))->isEventSet(0) != 0;
+    tAIAnimID bodyAnim = RiderAnim->getCurrentAnimID(kSEQR_GraftCycle);
+    tAIAnimID punchAnim = RiderAnim->getCurrentAnimID(kSEQR_Graft);
+    if (RiderAnim->getCurrentAnimCategory(kSEQR_Graft) == kANCAT_Punch) {
+        if (!RiderAnim->getCurrentAnimSequence(kSEQR_Graft)->isEventSet(1)) {
+            hit = RiderAnim->getCurrentAnimSequence(kSEQR_Graft)->isEventSet(0) != 0;
         }
     }
     // Unnamed punch animations: 0x146 and 0x147 whole-body, 0x143 and 0x144 on the punch sequencer.

@@ -163,7 +163,7 @@ void cSSXApp::init(int argc, char** argv)
     parseCommandLine(argc, argv);
     cGraphicsMan::TheGraphicsMan->InitTextures(0x100);
     SSXApp->LoadIconTextureID = cGraphicsMan::TheGraphicsMan->AddTexture(
-        SHAPE_locate(D_0047AB40, D_004A28B0), "loadicon", static_cast<eGMTexLockType>(0), true, -1);
+        SHAPE_locate(D_0047AB40, D_004A28B0), "loadicon", GM_TEXTYPE_DYNAMIC, true, -1);
     cGraphicsMan::TheGraphicsMan->UploadTextures();
     LoadIndicator = new ("LoadIndicator", 0, 0) cLoadIndicator;
     setNextModule(new ("PreStartScreen", 0x100, 0) cPreStartScreen);

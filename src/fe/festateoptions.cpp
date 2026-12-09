@@ -354,7 +354,7 @@ void cFEStateOptions::onWidgetEvent(cUIThing* widget, unsigned int event)
             mpKeyboard = new ("cKeyboardPopup", 0x100, 0) cKeyboardPopup(getEngine(), this, false, mCtrlBits);
             mpKeyboard->setInputText("");
             mpKeyboard->setStatic("");
-            mpKeyboard->setIncludeKey(static_cast<eScreenFullKeyboard>(0x4B), true, eKeyStateType_Both);
+            mpKeyboard->setIncludeKey(eKeyboard_SPACE, true, eKeyStateType_Both);
             getEngine()->getStateStack()->pushPopup(mpKeyboard);
             break;
         }
@@ -1801,19 +1801,19 @@ void cFEStateOptionsDeviceSelect::onWidgetEvent(cUIThing* widget, unsigned int e
                 mSlot = widget->getMiscData();
                 manager->mFileCursor = mSlot;
                 if (mType == 2 && mIsSaveScreen) {
-                    manager->writeSetFileType(static_cast<tMCFileType>(2), -1);
+                    manager->writeSetFileType(kMCFileType_Settings, -1);
                     mIsSavePressed = true;
                     mIsProcessing = true;
                     mState = 3;
                 } else if (mType == 1) {
                     if (manager->mpMemCard->HasFileName(mSlot)) {
-                        manager->readSetFileType(static_cast<tMCFileType>(0));
+                        manager->readSetFileType(kMCFileType_Replay);
                         confirmLoad();
                         break;
                     }
                 } else {
                     if (manager->mpMemCard->HasFileName(mSlot)) {
-                        manager->readSetFileType(static_cast<tMCFileType>(2));
+                        manager->readSetFileType(kMCFileType_Settings);
                         confirmLoad();
                         break;
                     }
@@ -1828,7 +1828,7 @@ void cFEStateOptionsDeviceSelect::onWidgetEvent(cUIThing* widget, unsigned int e
         if (mIsProcessing != true && mState != 6) {
             mIsCancelPressed = true;
             if (mState == 0 || mState == 2 || mState == 1) {
-                cancelManager->SetState(static_cast<tMCOverlayManagerState>(0));
+                cancelManager->SetState(kMCOverlay_Idle);
             }
             mState = 6;
         }
@@ -1844,7 +1844,7 @@ void cFEStateOptionsDeviceSelect::onWidgetEvent(cUIThing* widget, unsigned int e
                     mIsProcessing = true;
                     mState = 4;
                     deleteManager->SetAction(kMCOVAction_LoadSave);
-                    deleteManager->SetState(static_cast<tMCOverlayManagerState>(0x18));
+                    deleteManager->SetState(kMCOverlay_DeleteConfirm);
                 }
             }
         }

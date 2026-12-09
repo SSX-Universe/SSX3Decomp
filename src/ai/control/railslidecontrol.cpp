@@ -71,7 +71,7 @@ void cRailslideControl::update(const tRailslideCmd& cmd)
         chooseRailSpin(spin < 0.0f);
         return;
     }
-    if (RiderAnim->getCurrentAnimCategory(kSEQR_Body) == static_cast<tAIAnimCategoryID>(0xA)) {
+    if (RiderAnim->getCurrentAnimCategory(kSEQR_Body) == kANCAT_Land) {
         AnimRailBalance.RateSlide(0.0f, 4.0f * (1.0f / 60.0f));
         return;
     }

@@ -76,7 +76,7 @@ const char* getDollarString(int amount)
 {
     bool prefix = true;
     char separator = ' ';
-    switch (static_cast<cBEOptionInterface*>(cBE::getBE()->getInterface(static_cast<eBE_Interface>(4)))
+    switch (static_cast<cBEOptionInterface*>(cBE::getBE()->getInterface(kInt_Option))
                 ->getOptions().iLanguage) {
     case 0:
         separator = ',';
@@ -255,7 +255,7 @@ void cFEStateCharEquip::onCreateScreen()
     cUIEngine* engine = mpEngine;
     cUIScreen* screen = engine->addScreenByHashName(this, GetHashValue32("12equ_char"), 0);
     if (screen)
-        screen->playFrame(0, static_cast<cUIThread::tType>(0));
+        screen->playFrame(0, cUIThread::kTHREAD_PRIMARY);
     cFERider* rider = SSXApp->m_pAptFE->mRiders.getHuman(mUserNum);
     rider->mDrawLayer = 0x11;
     rider->mAnimateBoard = 0;
@@ -672,7 +672,7 @@ int cFEStateCharEquip::func_0019A098(const char* name)
                     SHAPE* shape = static_cast<SHAPE*>(INLINESHAPE_pointer(file, i));
                     if (mIconTexture == -1)
                         mIconTexture = cGraphicsMan::TheGraphicsMan->AddTexture(shape, "icon",
-                            static_cast<eGMTexLockType>(0), true, -1);
+                            GM_TEXTYPE_DYNAMIC, true, -1);
                     else
                         cGraphicsMan::TheGraphicsMan->SetNewTextureData(mIconTexture, shape, true);
                     return mIconTexture;
@@ -818,7 +818,7 @@ void cFEStateCharEquip::func_0019A638()
                 if (file)
                     mPreviewTexture = cGraphicsMan::TheGraphicsMan->AddTexture(
                         static_cast<SHAPE*>(INLINESHAPE_pointer(file, 0)), "preview",
-                        static_cast<eGMTexLockType>(0), true, -1);
+                        GM_TEXTYPE_DYNAMIC, true, -1);
                 else
                     mPreviewTexture = -1;
                 files->func_0019DC20(mCategory, mPreviewSlot);

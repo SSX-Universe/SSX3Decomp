@@ -455,11 +455,11 @@ char* cPS2ChunkResolve::resolve(eBxStreamDataType type, tResourceID id, char* da
         break;
     }
     case 9:
-        D_004A5B80->AddTexture(reinterpret_cast<const SHAPE*>(data), "strm_tex", static_cast<eGMTexLockType>(0), false,
+        D_004A5B80->AddTexture(reinterpret_cast<const SHAPE*>(data), "strm_tex", GM_TEXTYPE_DYNAMIC, false,
                                id.m_Index);
         break;
     case 10:
-        D_004A5B80->AddTexture(reinterpret_cast<const SHAPE*>(data), "strm_lpg", static_cast<eGMTexLockType>(0), false,
+        D_004A5B80->AddTexture(reinterpret_cast<const SHAPE*>(data), "strm_lpg", GM_TEXTYPE_DYNAMIC, false,
                                id.m_Index + Unknown10);
         break;
     case 3: {

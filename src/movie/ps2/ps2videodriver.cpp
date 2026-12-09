@@ -87,7 +87,7 @@ SSX_VD_PS2_SINGLE_BUFFERD::SSX_VD_PS2_SINGLE_BUFFERD(RCMP::DECODER* decoder, RCM
             texture->Unknown4 = 16;
             cPS2GraphicsMan* gm = static_cast<cPS2GraphicsMan*>(D_004A5B80);
             texture->m_iTexID = gm->AddTexture(data + ((x << 6) + height * (row << 6)), "VIDTEX", texture->Unknown4,
-                                                 texture->Unknown8, 0, 0, 0, 0, static_cast<eGMTexLockType>(0), false,
+                                                 texture->Unknown8, 0, 0, 0, 0, GM_TEXTYPE_DYNAMIC, false,
                                                  -1);
             gm->func_0037D090(texture->m_iTexID, 0, 0, 0, 0);
             entry = texture;

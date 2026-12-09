@@ -68,7 +68,7 @@ INCLUDE_ASM("fe/ovstates", func_0020A1A8__Fi);
 // A time in seconds as text: minutes and seconds, punctuated for the language option.
 char* func_0020A1A8(int time)
 {
-    cBEOptionInterface* option = static_cast<cBEOptionInterface*>(cBE::getBE()->getInterface(static_cast<eBE_Interface>(4)));
+    cBEOptionInterface* option = static_cast<cBEOptionInterface*>(cBE::getBE()->getInterface(kInt_Option));
     int minutes = time / 60;
     int seconds = time % 60;
     switch (option->getOptions().iLanguage) {
@@ -134,7 +134,7 @@ bool cOVState::func_0020A4E0()
 {
     bool added = false;
     cBENetworkInterface* network =
-        static_cast<cBENetworkInterface*>(SSXApp->BE->getInterface(static_cast<eBE_Interface>(7)));
+        static_cast<cBENetworkInterface*>(SSXApp->BE->getInterface(kInt_Network));
     if (network->getIsNetworkGame() && mpScreen && cGameComm::mGameComm && cGameComm::mGameComm->mConnected) {
         if (cGameComm::mGameComm->func_00258160(mszChatBuff, 0x41)) {
             cUIThing* help = mpScreen->getObjectByHashName(GetHashValue32("helptext"));
@@ -336,124 +336,124 @@ void cOVStateManager::triggerOverlay(tOVStateEnum state)
 {
     cUIEngine* ui = SSXApp->getGame()->getUI();
     cUIState* overlay = 0;
-    if (state == 0x1) {
+    if (state == kOVSTATE_PAUSE_COMPETE) {
         overlay = new ("cOVStateOverlay", 0, 0) cOVState_PAUSE_COMPETE(ui, state);
     }
-    if (state == 0x2) {
+    if (state == kOVSTATE_PAUSE_BIGCHAL) {
         overlay = new ("cOVStateOverlay", 0, 0) cOVState_PAUSE_BIGCHAL(ui, state);
     }
-    if (state == 0x3) {
+    if (state == kOVSTATE_PAUSE_FREERIDE) {
         overlay = new ("cOVStateOverlay", 0, 0) cOVState_PAUSE_FREERIDE(ui, state);
     }
-    if (state == 0x4) {
+    if (state == kOVSTATE_PAUSE_SPOKE) {
         overlay = new ("cOVStateOverlay", 0, 0) cOVState_PAUSE_SPOKE(ui, state);
     }
-    if (state == 0x5) {
+    if (state == kOVSTATE_PAUSE_QUICKPLAY) {
         overlay = new ("cOVStateOverlay", 0, 0) cOVState_PAUSE_QUICKPLAY(ui, state);
     }
-    if (state == 0x6) {
+    if (state == kOVSTATE_PAUSE_ONLINE) {
         overlay = new ("cOVStateOverlay", 0, 0) cOVState_PAUSE_ONLINE(ui, state);
     }
-    if (state == 0x7) {
+    if (state == kOVSTATE_PAUSE_OPTIONS) {
         overlay = new ("cOVStateOverlay", 0, 0) cOVState_PAUSE_OPTIONS(ui, state);
     }
-    if (state == 0x8) {
+    if (state == kOVSTATE_HEAT_PREEVENT) {
         overlay = new ("cOVStateOverlay", 0, 0) cOVState_HEAT_PREEVENT(ui, state);
     }
-    if (state == 0x9) {
+    if (state == kOVSTATE_Unknown472778) {
         overlay = new ("cOVStateOverlay", 0, 0) cUnknownOVState472778(ui, state);
     }
-    if (state == 0xA) {
+    if (state == kOVSTATE_HEAT_STANDINGS) {
         overlay = new ("cOVStateOverlay", 0, 0) cOVState_HEAT_STANDINGS(ui, state);
     }
-    if (state == 0xB) {
+    if (state == kOVSTATE_FINAL_STANDINGS) {
         overlay = new ("cOVStateOverlay", 0, 0) cOVState_FINAL_STANDINGS(ui, state);
     }
-    if (state == 0xC) {
+    if (state == kOVSTATE_Unknown473E00) {
         overlay = new ("cOVStateOverlay", 0, 0) cUnknownOVState473E00(ui, state);
     }
-    if (state == 0xD) {
+    if (state == kOVSTATE_Unknown473D28) {
         overlay = new ("cOVStateOverlay", 0, 0) cUnknownOVState473D28(ui, state);
     }
-    if (state == 0xE) {
+    if (state == kOVSTATE_Unknown474B80) {
         overlay = new ("cOVStateOverlay", 0, 0) cUnknownOVState474B80(ui, state);
     }
-    if (state == 0xF) {
+    if (state == kOVSTATE_TOPTIMES) {
         overlay = new ("cOVStateOverlay", 0, 0) cOVState_TOPTIMES(ui, state);
     }
-    if (state == 0x10) {
+    if (state == kOVSTATE_REWARDS) {
         overlay = new ("cOVStateOverlay", 0, 0) cOVState_REWARDS(ui, state);
     }
-    if (state == 0x11) {
+    if (state == kOVSTATE_REPLAY) {
         overlay = new ("cOVStateOverlay", 0, 0) cOVState_REPLAY(ui, state);
     }
-    if (state == 0x12) {
+    if (state == kOVSTATE_SAVEREPLAY) {
         overlay = new ("cOVStateOverlay", 0, 0) cOVState_SAVEREPLAY(ui, state);
     }
-    if (state == 0x13) {
+    if (state == kOVSTATE_SAVEOPTIONS) {
         overlay = new ("cOVStateOverlay", 0, 0) cOVState_SAVEOPTIONS(ui, state);
     }
-    if (state == 0x14) {
+    if (state == kOVSTATE_Unknown4725C8) {
         overlay = new ("cOVStateOverlay", 0, 0) cUnknownOVState4725C8(ui, state);
     }
-    if (state == 0x15) {
+    if (state == kOVSTATE_Unknown4726A0) {
         overlay = new ("cOVStateOverlay", 0, 0) cUnknownOVState4726A0(ui, state);
     }
-    if (state == 0x16) {
+    if (state == kOVSTATE_Unknown473ED8) {
         overlay = new ("cOVStateOverlay", 0, 0) cUnknownOVState473ED8(ui, state);
     }
-    if (state == 0x17) {
+    if (state == kOVSTATE_RESTART) {
         overlay = new ("cOVStateOverlay", 0, 0) cOVState_RESTART(ui, state);
     }
-    if (state == 0x18) {
+    if (state == kOVSTATE_QUIT) {
         overlay = new ("cOVStateOverlay", 0, 0) cOVState_QUIT(ui, state);
     }
-    if (state == 0x19) {
+    if (state == kOVSTATE_RESTARTCHALLENGE) {
         overlay = new ("cOVStateOverlay", 0, 0) cOVState_RESTARTCHALLENGE(ui, state);
     }
-    if (state == 0x1A) {
+    if (state == kOVSTATE_QUITCHALLENGE) {
         overlay = new ("cOVStateOverlay", 0, 0) cOVState_QUITCHALLENGE(ui, state);
     }
-    if (state == 0x1B) {
+    if (state == kOVSTATE_QUITCOMPETITION) {
         overlay = new ("cOVStateOverlay", 0, 0) cOVState_QUITCOMPETITION(ui, state);
     }
-    if (state == 0x1C) {
+    if (state == kOVSTATE_GIVEUP) {
         overlay = new ("cOVStateOverlay", 0, 0) cOVState_GIVEUP(ui, state);
     }
-    if (state == 0x1D) {
+    if (state == kOVSTATE_BIGCHALLENGE_START) {
         overlay = new ("cOVStateOverlay", 0, 0) cOVState_BIGCHALLENGE_START(ui, state);
     }
-    if (state == 0x1E) {
+    if (state == kOVSTATE_BIGCHALLENGE_FAIL) {
         overlay = new ("cOVStateOverlay", 0, 0) cOVState_BIGCHALLENGE_FAIL(ui, state);
     }
-    if (state == 0x1F) {
+    if (state == kOVSTATE_ENTERLODGE) {
         overlay = new ("cOVStateOverlay", 0, 0) cOVState_ENTERLODGE(ui, state);
     }
-    if (state == 0x20) {
+    if (state == kOVSTATE_MAP) {
         overlay = new ("cOVStateOverlay", 0, 0) cOVState_MAP(ui, state);
     }
-    if (state == 0x21) {
+    if (state == kOVSTATE_TRANSPORT) {
         overlay = new ("cOVStateOverlay", 0, 0) cOVState_TRANSPORT(ui, state);
     }
-    if (state == 0x22) {
+    if (state == kOVSTATE_MESSAGECENTER) {
         overlay = new ("cOVStateOverlay", 0, 0) cOVState_MESSAGECENTER(ui, state);
     }
-    if (state == 0x23) {
+    if (state == kOVSTATE_Unknown473C50) {
         overlay = new ("cOVStateOverlay", 0, 0) cUnknownOVState473C50(ui, state);
     }
-    if (state == 0x24) {
+    if (state == kOVSTATE_PROFILE) {
         overlay = new ("cOVStateOverlay", 0, 0) cOVState_PROFILE(ui, state, static_cast<tOVStateEnum>(0x2A));
     }
-    if (state == 0x25) {
+    if (state == kOVSTATE_AUTOSAVE) {
         overlay = new ("cOVStateOverlay", 0, 0) cOVState_AUTOSAVE(ui, state);
     }
-    if (state == 0x26) {
+    if (state == kOVSTATE_SAVEPROMPT) {
         overlay = new ("cOVStateOverlay", 0, 0) cOVState_SAVEPROMPT(ui, state);
     }
-    if (state == 0x27) {
+    if (state == kOVSTATE_PAUSE_ONLINE_ERROR) {
         overlay = new ("cOVStateOverlay", 0, 0) cOVState_PAUSE_ONLINE_ERROR(ui, state);
     }
-    if (state == 0x28) {
+    if (state == kOVSTATE_Unknown473248) {
         overlay = new ("cOVStateOverlay", 0, 0) cUnknownOVState473248(ui, state);
     }
     overlay->setMode(cUIState::kPENDINGNEXT);
@@ -469,124 +469,124 @@ void cOVStateManager::func_0020BAB8(tOVStateEnum state)
     cUIState* overlay = 0;
     cUIEngine* ui = SSXApp->getGame()->getUI();
     cUIState* current = ui->getStateStack()->getCurrentState();
-    if (state == 0x1) {
+    if (state == kOVSTATE_PAUSE_COMPETE) {
         overlay = new ("cOVStateOverlay", 0, 0) cOVState_PAUSE_COMPETE(ui, state);
     }
-    if (state == 0x2) {
+    if (state == kOVSTATE_PAUSE_BIGCHAL) {
         overlay = new ("cOVStateOverlay", 0, 0) cOVState_PAUSE_BIGCHAL(ui, state);
     }
-    if (state == 0x3) {
+    if (state == kOVSTATE_PAUSE_FREERIDE) {
         overlay = new ("cOVStateOverlay", 0, 0) cOVState_PAUSE_FREERIDE(ui, state);
     }
-    if (state == 0x4) {
+    if (state == kOVSTATE_PAUSE_SPOKE) {
         overlay = new ("cOVStateOverlay", 0, 0) cOVState_PAUSE_SPOKE(ui, state);
     }
-    if (state == 0x5) {
+    if (state == kOVSTATE_PAUSE_QUICKPLAY) {
         overlay = new ("cOVStateOverlay", 0, 0) cOVState_PAUSE_QUICKPLAY(ui, state);
     }
-    if (state == 0x6) {
+    if (state == kOVSTATE_PAUSE_ONLINE) {
         overlay = new ("cOVStateOverlay", 0, 0) cOVState_PAUSE_ONLINE(ui, state);
     }
-    if (state == 0x7) {
+    if (state == kOVSTATE_PAUSE_OPTIONS) {
         overlay = new ("cOVStateOverlay", 0, 0) cOVState_PAUSE_OPTIONS(ui, state);
     }
-    if (state == 0x8) {
+    if (state == kOVSTATE_HEAT_PREEVENT) {
         overlay = new ("cOVStateOverlay", 0, 0) cOVState_HEAT_PREEVENT(ui, state);
     }
-    if (state == 0x9) {
+    if (state == kOVSTATE_Unknown472778) {
         overlay = new ("cOVStateOverlay", 0, 0) cUnknownOVState472778(ui, state);
     }
-    if (state == 0xA) {
+    if (state == kOVSTATE_HEAT_STANDINGS) {
         overlay = new ("cOVStateOverlay", 0, 0) cOVState_HEAT_STANDINGS(ui, state);
     }
-    if (state == 0xB) {
+    if (state == kOVSTATE_FINAL_STANDINGS) {
         overlay = new ("cOVStateOverlay", 0, 0) cOVState_FINAL_STANDINGS(ui, state);
     }
-    if (state == 0xC) {
+    if (state == kOVSTATE_Unknown473E00) {
         overlay = new ("cOVStateOverlay", 0, 0) cUnknownOVState473E00(ui, state);
     }
-    if (state == 0xD) {
+    if (state == kOVSTATE_Unknown473D28) {
         overlay = new ("cOVStateOverlay", 0, 0) cUnknownOVState473D28(ui, state);
     }
-    if (state == 0xE) {
+    if (state == kOVSTATE_Unknown474B80) {
         overlay = new ("cOVStateOverlay", 0, 0) cUnknownOVState474B80(ui, state);
     }
-    if (state == 0xF) {
+    if (state == kOVSTATE_TOPTIMES) {
         overlay = new ("cOVStateOverlay", 0, 0) cOVState_TOPTIMES(ui, state);
     }
-    if (state == 0x10) {
+    if (state == kOVSTATE_REWARDS) {
         overlay = new ("cOVStateOverlay", 0, 0) cOVState_REWARDS(ui, state);
     }
-    if (state == 0x11) {
+    if (state == kOVSTATE_REPLAY) {
         overlay = new ("cOVStateOverlay", 0, 0) cOVState_REPLAY(ui, state);
     }
-    if (state == 0x12) {
+    if (state == kOVSTATE_SAVEREPLAY) {
         overlay = new ("cOVStateOverlay", 0, 0) cOVState_SAVEREPLAY(ui, state);
     }
-    if (state == 0x13) {
+    if (state == kOVSTATE_SAVEOPTIONS) {
         overlay = new ("cOVStateOverlay", 0, 0) cOVState_SAVEOPTIONS(ui, state);
     }
-    if (state == 0x14) {
+    if (state == kOVSTATE_Unknown4725C8) {
         overlay = new ("cOVStateOverlay", 0, 0) cUnknownOVState4725C8(ui, state);
     }
-    if (state == 0x15) {
+    if (state == kOVSTATE_Unknown4726A0) {
         overlay = new ("cOVStateOverlay", 0, 0) cUnknownOVState4726A0(ui, state);
     }
-    if (state == 0x16) {
+    if (state == kOVSTATE_Unknown473ED8) {
         overlay = new ("cOVStateOverlay", 0, 0) cUnknownOVState473ED8(ui, state);
     }
-    if (state == 0x17) {
+    if (state == kOVSTATE_RESTART) {
         overlay = new ("cOVStateOverlay", 0, 0) cOVState_RESTART(ui, state);
     }
-    if (state == 0x18) {
+    if (state == kOVSTATE_QUIT) {
         overlay = new ("cOVStateOverlay", 0, 0) cOVState_QUIT(ui, state);
     }
-    if (state == 0x19) {
+    if (state == kOVSTATE_RESTARTCHALLENGE) {
         overlay = new ("cOVStateOverlay", 0, 0) cOVState_RESTARTCHALLENGE(ui, state);
     }
-    if (state == 0x1A) {
+    if (state == kOVSTATE_QUITCHALLENGE) {
         overlay = new ("cOVStateOverlay", 0, 0) cOVState_QUITCHALLENGE(ui, state);
     }
-    if (state == 0x1B) {
+    if (state == kOVSTATE_QUITCOMPETITION) {
         overlay = new ("cOVStateOverlay", 0, 0) cOVState_QUITCOMPETITION(ui, state);
     }
-    if (state == 0x1C) {
+    if (state == kOVSTATE_GIVEUP) {
         overlay = new ("cOVStateOverlay", 0, 0) cOVState_GIVEUP(ui, state);
     }
-    if (state == 0x1D) {
+    if (state == kOVSTATE_BIGCHALLENGE_START) {
         overlay = new ("cOVStateOverlay", 0, 0) cOVState_BIGCHALLENGE_START(ui, state);
     }
-    if (state == 0x1E) {
+    if (state == kOVSTATE_BIGCHALLENGE_FAIL) {
         overlay = new ("cOVStateOverlay", 0, 0) cOVState_BIGCHALLENGE_FAIL(ui, state);
     }
-    if (state == 0x1F) {
+    if (state == kOVSTATE_ENTERLODGE) {
         overlay = new ("cOVStateOverlay", 0, 0) cOVState_ENTERLODGE(ui, state);
     }
-    if (state == 0x20) {
+    if (state == kOVSTATE_MAP) {
         overlay = new ("cOVStateOverlay", 0, 0) cOVState_MAP(ui, state);
     }
-    if (state == 0x21) {
+    if (state == kOVSTATE_TRANSPORT) {
         overlay = new ("cOVStateOverlay", 0, 0) cOVState_TRANSPORT(ui, state);
     }
-    if (state == 0x22) {
+    if (state == kOVSTATE_MESSAGECENTER) {
         overlay = new ("cOVStateOverlay", 0, 0) cOVState_MESSAGECENTER(ui, state);
     }
-    if (state == 0x23) {
+    if (state == kOVSTATE_Unknown473C50) {
         overlay = new ("cOVStateOverlay", 0, 0) cUnknownOVState473C50(ui, state);
     }
-    if (state == 0x24) {
+    if (state == kOVSTATE_PROFILE) {
         overlay = new ("cOVStateOverlay", 0, 0) cOVState_PROFILE(ui, state, static_cast<tOVStateEnum>(0x2A));
     }
-    if (state == 0x25) {
+    if (state == kOVSTATE_AUTOSAVE) {
         overlay = new ("cOVStateOverlay", 0, 0) cOVState_AUTOSAVE(ui, state);
     }
-    if (state == 0x26) {
+    if (state == kOVSTATE_SAVEPROMPT) {
         overlay = new ("cOVStateOverlay", 0, 0) cOVState_SAVEPROMPT(ui, state);
     }
-    if (state == 0x27) {
+    if (state == kOVSTATE_PAUSE_ONLINE_ERROR) {
         overlay = new ("cOVStateOverlay", 0, 0) cOVState_PAUSE_ONLINE_ERROR(ui, state);
     }
-    if (state == 0x28) {
+    if (state == kOVSTATE_Unknown473248) {
         overlay = new ("cOVStateOverlay", 0, 0) cUnknownOVState473248(ui, state);
     }
     overlay->mpParentState = current;
@@ -598,9 +598,9 @@ INCLUDE_ASM("fe/ovstates", func_0020CA10__15cOVStateManager);
 #ifdef SKIP_ASM
 void cOVStateManager::func_0020CA10()
 {
-    cBENewRaceInterface* race = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(static_cast<eBE_Interface>(0)));
+    cBENewRaceInterface* race = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
     cBENetworkInterface* network =
-        static_cast<cBENetworkInterface*>(SSXApp->BE->getInterface(static_cast<eBE_Interface>(7)));
+        static_cast<cBENetworkInterface*>(SSXApp->BE->getInterface(kInt_Network));
     if (network->getIsNetworkGame()) {
         if (cGameComm::mGameComm) {
             if (SSXApp->Game && SSXApp->Game->ControllerUnplugged) {
@@ -610,17 +610,17 @@ void cOVStateManager::func_0020CA10()
             cGameComm::mGameComm->mPauseTimeout = 0xE10;
             cGameComm::mGameComm->mOverlayTimeout = 0x708;
         }
-        triggerOverlay(static_cast<tOVStateEnum>(6));
+        triggerOverlay(kOVSTATE_PAUSE_ONLINE);
     } else if (cWScriptMan::TheWScriptMan->isLocalMissionActive()) {
-        triggerOverlay(static_cast<tOVStateEnum>(2));
+        triggerOverlay(kOVSTATE_PAUSE_BIGCHAL);
     } else if (!race->getGamePath() && (race->getGameMode() ^ 4) != 0) {
-        triggerOverlay(static_cast<tOVStateEnum>(1));
+        triggerOverlay(kOVSTATE_PAUSE_COMPETE);
     } else if (SSXApp->Game->mCurrentStateID == 0xB) {
-        triggerOverlay(static_cast<tOVStateEnum>(4));
+        triggerOverlay(kOVSTATE_PAUSE_SPOKE);
     } else if (race->getGameMode() == 4) {
-        triggerOverlay(static_cast<tOVStateEnum>(3));
+        triggerOverlay(kOVSTATE_PAUSE_FREERIDE);
     } else {
-        triggerOverlay(static_cast<tOVStateEnum>(5));
+        triggerOverlay(kOVSTATE_PAUSE_QUICKPLAY);
     }
     cOVTemplate_PauseMenu::mSelectedMenuIndex = 0;
 }
@@ -665,7 +665,7 @@ INCLUDE_ASM("fe/ovstates", triggerFinishOverlay__15cOVStateManager);
 #ifdef SKIP_ASM
 void cOVStateManager::triggerFinishOverlay()
 {
-    cBENewRaceInterface* race = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(static_cast<eBE_Interface>(0)));
+    cBENewRaceInterface* race = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
     eBEGameMode mode = race->getGameMode();
     eBEGamePath path = race->getGamePath();
     if (mode == 0 || path == 2) {
@@ -698,7 +698,7 @@ void cOVStateManager::gotoNextOverlay()
 {
     mStatus = kOVSTATUS_IDLE;
     cOVState* state = static_cast<cOVState*>(SSXApp->Game->getUI()->mStateStack.getCurrentState());
-    cBENewRaceInterface* race = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(static_cast<eBE_Interface>(0)));
+    cBENewRaceInterface* race = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
     int gameEvent = race->getGameEvent();
     int heat = SSXApp->getGameManager()->iHeatNum;
     switch (state->mOVID) {
@@ -708,7 +708,7 @@ void cOVStateManager::gotoNextOverlay()
         case 3:
             SSXApp->Game->getReplay()->stopAutoReplay();
             cUITemplate_MAP::mMapStyle = kMAPSTYLE_BE_SELECTPEAKEVENT;
-            triggerOverlay(static_cast<tOVStateEnum>(0x21));
+            triggerOverlay(kOVSTATE_TRANSPORT);
             break;
         case 1:
             SSXApp->Game->getReplay()->stopAutoReplay();
@@ -719,23 +719,23 @@ void cOVStateManager::gotoNextOverlay()
             break;
         case 6:
             SSXApp->Game->getReplay()->stopAutoReplay();
-            triggerOverlay(static_cast<tOVStateEnum>(0x11));
+            triggerOverlay(kOVSTATE_REPLAY);
             SSXApp->Game->getReplay()->startReplay(0, false, false);
             break;
         case 7:
             mMiscData = 1;
-            triggerOverlay(static_cast<tOVStateEnum>(0xF));
+            triggerOverlay(kOVSTATE_TOPTIMES);
             break;
         case 8: {
             cBENetworkInterface* network =
-                static_cast<cBENetworkInterface*>(SSXApp->BE->getInterface(static_cast<eBE_Interface>(7)));
+                static_cast<cBENetworkInterface*>(SSXApp->BE->getInterface(kInt_Network));
             if (network->getIsNetworkGame()) {
                 if (cGameComm::mGameComm) {
                     cGameComm::mGameComm->localDisconnected(false);
                 }
                 SSXApp->Game->exit(false);
             } else {
-                triggerOverlay(static_cast<tOVStateEnum>(0x18));
+                triggerOverlay(kOVSTATE_QUIT);
             }
             break;
         }
@@ -745,18 +745,18 @@ void cOVStateManager::gotoNextOverlay()
             break;
         case 5:
             D_004A2708 = 0;
-            triggerOverlay(static_cast<tOVStateEnum>(0x17));
+            triggerOverlay(kOVSTATE_RESTART);
             break;
         }
         break;
     case 15:
         if (mMiscData == 0x13) {
-            triggerOverlay(static_cast<tOVStateEnum>(0x13));
+            triggerOverlay(kOVSTATE_SAVEOPTIONS);
         } else {
             cBERewardInterface* reward =
-                static_cast<cBERewardInterface*>(cBE::getBE()->getInterface(static_cast<eBE_Interface>(0xD)));
+                static_cast<cBERewardInterface*>(cBE::getBE()->getInterface(kInt_Reward));
             if (reward->getTotalNumUserAwards() > 0 || reward->mLastEventCashReward) {
-                triggerOverlay(static_cast<tOVStateEnum>(0x10));
+                triggerOverlay(kOVSTATE_REWARDS);
             } else {
                 triggerOverlay(static_cast<tOVStateEnum>(getResultsOverlay(gameEvent, heat)));
             }
@@ -781,10 +781,10 @@ void cOVStateManager::gotoNextOverlay()
             break;
         case 5:
             D_004A2708 = 0;
-            triggerOverlay(static_cast<tOVStateEnum>(0x17));
+            triggerOverlay(kOVSTATE_RESTART);
             break;
         case 8:
-            triggerOverlay(static_cast<tOVStateEnum>(0x18));
+            triggerOverlay(kOVSTATE_QUIT);
             break;
         }
         break;
@@ -813,7 +813,7 @@ void cOVStateManager::update()
         SSXApp->Game->mCurrentState->overlayDone();
         if (state && SSXApp->Game->mCurrentStateID == 2 && static_cast<cOVState*>(state)->mOVID == 8) {
             cBENetworkInterface* network =
-                static_cast<cBENetworkInterface*>(SSXApp->BE->getInterface(static_cast<eBE_Interface>(7)));
+                static_cast<cBENetworkInterface*>(SSXApp->BE->getInterface(kInt_Network));
             if (network->getIsNetworkGame()) {
                 ui->mStateStack.purgeNormalStates();
             }
@@ -1069,13 +1069,13 @@ void cOVTemplate_Dialog::onWidgetEvent(cUIThing* widget, unsigned int event)
                     save->setMode(cUIState::kPENDINGNEXT);
                     ui->mStateStack.pushSpecial(save, false, false);
                 } else {
-                    cOVStateManager::triggerOverlay(static_cast<tOVStateEnum>(0x26));
+                    cOVStateManager::triggerOverlay(kOVSTATE_SAVEPROMPT);
                     cOVStateManager::addPDATemplate();
                 }
                 break;
             }
             case 2:
-                cOVStateManager::triggerOverlay(static_cast<tOVStateEnum>(0x1D));
+                cOVStateManager::triggerOverlay(kOVSTATE_BIGCHALLENGE_START);
                 break;
             case 3:
                 cPauseState::pop();
@@ -1089,7 +1089,7 @@ void cOVTemplate_Dialog::onWidgetEvent(cUIThing* widget, unsigned int event)
                 cBEMissionInterface* missions =
                     static_cast<cBEMissionInterface*>(cBE::getBE()->getInterface(kInt_Mission));
                 cBE::setState(0);
-                race->setGameEvent(static_cast<eBEGameEvent>(0xC));
+                race->setGameEvent(kGAMEEVENT_FREERIDE);
                 race->setGameMode(kGAMEMODE_FREERIDE);
                 race->submit();
                 SSXApp->getGameManager()->initGameMode(0xC);
@@ -1110,7 +1110,7 @@ void cOVTemplate_Dialog::onWidgetEvent(cUIThing* widget, unsigned int event)
                 mRemovePDA = false;
                 cUIEngine* ui = SSXApp->getGame()->getUI();
                 cOVState_PROFILE* profile = new ("Save Profile", 0x100, 0)
-                    cOVState_PROFILE(getEngine(), mCurrentCtrl, static_cast<tOVStateEnum>(0x18));
+                    cOVState_PROFILE(getEngine(), mCurrentCtrl, kOVSTATE_QUIT);
                 profile->setMode(cUIState::kPENDINGNEXT);
                 ui->mStateStack.pushSpecial(profile, false, false);
                 break;
@@ -1284,7 +1284,7 @@ bool cOVState_REPLAY::onInputBegin(cUIInput* input)
         switch (menu->getSelected()->getMiscData()) {
         case 0:
             SSXApp->getGame()->getReplay()->stopReplay();
-            cOVStateManager::triggerOverlay(static_cast<tOVStateEnum>(0x12));
+            cOVStateManager::triggerOverlay(kOVSTATE_SAVEREPLAY);
             cPauseState::pop();
             break;
         case 1: {

@@ -307,7 +307,7 @@ luno::cLunoVar MakeAnimObjectFunc(int numArgs, luno::cLunoCArg* args)
         return D_004C9098;
     }
     new ("AnimObject", 0x20000000, 0)
-        cAnimObjectNode(1, static_cast<tObjNodeType>(1), inst, params);
+        cAnimObjectNode(1, ATYPE_ANIMOBJECT, inst, params);
     return D_004C9098;
 }
 #endif
@@ -333,7 +333,7 @@ luno::cLunoVar MakeBoostFunc(int numArgs, luno::cLunoCArg* args)
         return D_004C9098;
     }
     new ("Boost", 0x20000000, 0)
-        cBoostNode(1, static_cast<tObjNodeType>(8), inst, params);
+        cBoostNode(1, ATYPE_BOOST, inst, params);
     return D_004C9098;
 }
 #endif
@@ -2791,7 +2791,7 @@ luno::cLunoVar MessageCenterFunc(int numArgs, luno::cLunoCArg* args)
     unsigned int titleId = params->TitleId;
     unsigned int msgId = params->MsgId;
     cBENetworkInterface* network =
-        static_cast<cBENetworkInterface*>(SSXApp->getBE()->getInterface(static_cast<eBE_Interface>(7)));
+        static_cast<cBENetworkInterface*>(SSXApp->getBE()->getInterface(kInt_Network));
     if (!network->getIsNetworkGame()) {
         func_001E3510(titleId, msgId);
     }

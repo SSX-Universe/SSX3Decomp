@@ -109,13 +109,13 @@ void cAirMotion::resolve()
         {
             float speed = ~Velocity;
             if (getControlState() == CS_Spin) {
-                setControlState(static_cast<eControlState>(0xD));
+                setControlState(CS_Void);
             }
             AirPredictor->land(Orientation.P, Velocity);
             const tSurfData* surface = SSXApp->getGame()->getSurfPropCache()->getSurfData(
                 static_cast<eSurfaceType>(info.Stype));
             if (surface->IsResetSurface || (info.Patch && (info.Patch->m_sSurfaceFlags & 2))) {
-                checkForReset(false, static_cast<eAutoReset>(1));
+                checkForReset(false, eAR_ResetSurface);
                 return;
             }
             float sunk = (info.Ipos - Orientation.P) * info.Inorm - surface->PowderDepth3G;
@@ -150,24 +150,24 @@ void cAirMotion::resolve()
             tAIAnimID anim = kAID_Invalid;
             cAnimSequence* sequence;
             bool flat = false;
-            if (RiderAnim->getCurrentAnimCategory(static_cast<tAIAnimSequencerID>(2)) == kANCAT_Uber) {
-                sequence = RiderAnim->getCurrentAnimSequence(static_cast<tAIAnimSequencerID>(2));
+            if (RiderAnim->getCurrentAnimCategory(kSEQR_Body) == kANCAT_Uber) {
+                sequence = RiderAnim->getCurrentAnimSequence(kSEQR_Body);
                 if (!sequence->EventFlags.isSet(2)) {
                     anim = static_cast<tAIAnimID>(0x169);
                 }
-            } else if (RiderAnim->getCurrentAnimCategory(static_cast<tAIAnimSequencerID>(2)) == kANCAT_UberGrind) {
-                sequence = RiderAnim->getCurrentAnimSequence(static_cast<tAIAnimSequencerID>(2));
+            } else if (RiderAnim->getCurrentAnimCategory(kSEQR_Body) == kANCAT_UberGrind) {
+                sequence = RiderAnim->getCurrentAnimSequence(kSEQR_Body);
                 if (!sequence->EventFlags.isSet(3)) {
                     anim = static_cast<tAIAnimID>(0x169);
                 }
             } else {
-                if (RiderAnim->getCurrentAnimCategory(static_cast<tAIAnimSequencerID>(2)) == kANCAT_Tweak) {
-                    sequence = RiderAnim->getCurrentAnimSequence(static_cast<tAIAnimSequencerID>(2));
+                if (RiderAnim->getCurrentAnimCategory(kSEQR_Body) == kANCAT_Tweak) {
+                    sequence = RiderAnim->getCurrentAnimSequence(kSEQR_Body);
                     flat = !sequence->EventFlags.isSet(2);
-                } else if (RiderAnim->getCurrentAnimCategory(static_cast<tAIAnimSequencerID>(2)) == kANCAT_Grab) {
-                    sequence = RiderAnim->getCurrentAnimSequence(static_cast<tAIAnimSequencerID>(2));
+                } else if (RiderAnim->getCurrentAnimCategory(kSEQR_Body) == kANCAT_Grab) {
+                    sequence = RiderAnim->getCurrentAnimSequence(kSEQR_Body);
                     if (!sequence->EventFlags.isSet(2)) {
-                        sequence = RiderAnim->getCurrentAnimSequence(static_cast<tAIAnimSequencerID>(2));
+                        sequence = RiderAnim->getCurrentAnimSequence(kSEQR_Body);
                         flat = sequence->EventFlags.isSet(0);
                     }
                 }
@@ -222,9 +222,9 @@ void cAirMotion::resolve()
                 collide.Vel = EA::Math::fAbs(closing);
                 flagEventWipeout(anim, false, SurfaceType, collide);
             } else {
-                flagEventLand(GroundNormal.z < 0.6999999881f, static_cast<eRailslideMode>(0), PressMode, info, speed);
-                setMotionState(static_cast<eMotionState>(0));
-                if (getControlState() != static_cast<eControlState>(0xC)) {
+                flagEventLand(GroundNormal.z < 0.6999999881f, kRSM_None, PressMode, info, speed);
+                setMotionState(MS_Ground);
+                if (getControlState() != CS_UberGrind) {
                     if (getControlState() == CS_Prewind) {
                         undoRailslideModeOrientation();
                         if (closing < -1388.888916f) {
@@ -277,7 +277,7 @@ float cAirMotion::intersectBoard(tIntersectInfo& info)
     tPose& board = AnimModel->getSkelPose()[BoardRootSkelIndex];
     t4Vector axis = zAxis(RiderRoot);
     cWorldLine line(board.P - axis * 200.0f, board.P + axis * 200.0f, (30.0f + 200.0f) * 0.5f / 200.0f,
-                    static_cast<tIntPrecision>(2));
+                    kIntPrecision_High);
     float depth = OverlapList->terrainIntersect(line, info, LineHint);
     if (depth >= 0.0f && info.Inst) {
         cInstanceNode* node = info.Inst->m_pActiveNode;

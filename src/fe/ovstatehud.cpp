@@ -563,7 +563,7 @@ void cOVStateHUD1P::renderRank(const tHUDDef* defs, tHUDRiderInfo* info, int fla
     at.x += totalSize.x;
     D_00477F30[8].getColour(totalColour);
     D_00477F30[8].getSize(totalSize, 0);
-    cBE::getBE()->getInterface(static_cast<eBE_Interface>(0));
+    cBE::getBE()->getInterface(kInt_Newrace);
     renderBitmap(mpNumWhite[cBENewRaceInterface::newRace.iNumberRiders - 1], at, totalSize, elemScale, totalColour);
     if (grow != 1.0f) {
         digitSize.x *= grow;
@@ -872,7 +872,7 @@ void cOVStateHUD1P::renderFinishMessage(const tHUDDef* defs, tHUDRiderInfo* info
     cGraphicsMan::TheGraphicsMan->CurrentDrawState()->setDrawLayer(def->layer);
     renderBitmap(texture, at, size, scale, colour);
     if (!timeUp) {
-        cBE::getBE()->getInterface(static_cast<eBE_Interface>(0));
+        cBE::getBE()->getInterface(kInt_Newrace);
         int mode = cBENewRaceInterface::newRace.cGameMode;
         int index = rider->getAIIndex();
         int value = cGameModeMan::uiFinalScores[index];

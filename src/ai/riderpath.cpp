@@ -23,7 +23,7 @@ void cRider::initPath(bool place)
         t4Vector dir(start->Dir, 0.0f);
         t4Vector pos(start->Pos, 1.0f);
         pos += dir * getStartGateHorizOffset();
-        putAt(pos, dir, 0.0f, static_cast<tAIAnimID>(5));
+        putAt(pos, dir, 0.0f, kAID_CruiseFwd);
     }
     AIPathIntersect->NodeID = -1;
     TrackPathIntersect->NodeID = -1;
@@ -77,7 +77,7 @@ void cRider::updateTrackPath()
     for (e = 0; e < NumPathEventsCur; e++) {
         for (p = 0; p < numPathEventsPrev; p++) {
             if (PathEventsCur[e].Type == pathEventsPrev[p].Type && PathEventsCur[e].Arg == pathEventsPrev[p].Arg) {
-                pathEventsPrev[p].Type = static_cast<tPathEventType>(0);
+                pathEventsPrev[p].Type = PE_Null;
                 break;
             }
         }

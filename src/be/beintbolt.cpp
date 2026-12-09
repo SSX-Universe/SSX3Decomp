@@ -303,7 +303,7 @@ INCLUDE_ASM("be/beintbolt", func_0014B560__16cBEBoltInterfaceiiii);
 int cBEBoltInterface::func_0014B560(int profile, int character, int boltID, int pay)
 {
     cBEEconInterface* econ =
-        static_cast<cBEEconInterface*>(cBE::getBE()->getInterface(static_cast<eBE_Interface>(0xB)));
+        static_cast<cBEEconInterface*>(cBE::getBE()->getInterface(kInt_Economy));
     cBEProfileLib& career = cBELibrary::getCareer(profile, character);
     career.func_00151C48(boltID, true);
     cUnknownBoltDB* db;

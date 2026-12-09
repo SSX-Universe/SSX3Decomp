@@ -1305,7 +1305,7 @@ void cLookAtChaseAlgorithm::snap(int viewIndex)
     HalfPipeCrossBlendTime = 0.0f;
     LastSlowVelocity = velocity;
     SlowCamEnterLook = 250.0f * front;
-    SlowCamState = static_cast<eCamAttributeBlendState>(1);
+    SlowCamState = CABS_BlendingOut;
     SlowCamBlend = 0.5f;
     LastHorizontalMoveLen = 0.0f;
     LastEnemyPullback = 0.0f;

@@ -51,7 +51,7 @@ void func_002DB748(tUnknownCrowdRender2D* crowd)
         for (int j = 0; j < D_00445D38[i].Unknown04; j++) {
             D_00445D38[i].Unknown58[j] = SHAPE_locate(crowd->Unknown00, D_00445D38[i].Unknown08[j]);
             D_00445D38[i].Unknown98[j] = D_004A5B80->AddTexture(
-                D_00445D38[i].Unknown58[j], D_00445D38[i].Unknown08[j], static_cast<eGMTexLockType>(0), false, -1);
+                D_00445D38[i].Unknown58[j], D_00445D38[i].Unknown08[j], GM_TEXTYPE_DYNAMIC, false, -1);
         }
     }
     SHAPE* shape = D_00445D38[0].Unknown58[0];

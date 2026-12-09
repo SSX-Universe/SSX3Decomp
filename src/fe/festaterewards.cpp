@@ -944,7 +944,7 @@ void cFEStateRewardGalleryBase::allocIcons(tShapeFile* file)
             SHAPE_name(file, i, mIcons[i].mName);
             mIcons[i].mName[4] = 0;
             mIcons[i].mID = cGraphicsMan::TheGraphicsMan->AddTexture(
-                static_cast<SHAPE*>(INLINESHAPE_pointer(file, i)), mIcons[i].mName, static_cast<eGMTexLockType>(0),
+                static_cast<SHAPE*>(INLINESHAPE_pointer(file, i)), mIcons[i].mName, GM_TEXTYPE_DYNAMIC,
                 true, -1);
         }
     }
@@ -1942,7 +1942,7 @@ void cFEStatePreviewReward::updateTextureLoad()
         char name[16];
         SHAPE_name(file, 0, name);
         name[4] = 0;
-        mTextureID = cGraphicsMan::TheGraphicsMan->AddTexture(shape, name, static_cast<eGMTexLockType>(0), true, -1);
+        mTextureID = cGraphicsMan::TheGraphicsMan->AddTexture(shape, name, GM_TEXTYPE_DYNAMIC, true, -1);
         files->func_0019DC20(mCharID, mTextureFileIndex);
         mTextureFileIndex = -1;
         if (mpIcon[mOrientation] && mpGroup[mOrientation]) {
@@ -2410,7 +2410,7 @@ void cFEStateMountainRoom::updateTextureLoad()
     if (mpPassIcon && files->func_0019E238(mCharID, mTextureFileIndex)) {
         tShapeFile* file = static_cast<tShapeFile*>(files->func_0019E2B0(mCharID, mTextureFileIndex));
         mFrontTextureID = cGraphicsMan::TheGraphicsMan->AddTexture(
-            static_cast<SHAPE*>(INLINESHAPE_pointer(file, 0)), "pass", static_cast<eGMTexLockType>(0), true, -1);
+            static_cast<SHAPE*>(INLINESHAPE_pointer(file, 0)), "pass", GM_TEXTYPE_DYNAMIC, true, -1);
         mpPassIcon->setTexture(mFrontTextureID);
         if (isPassVisible() && !isPassFrontVisible()) {
             showPassFront();
@@ -2950,7 +2950,7 @@ void cFEStateTrophyRoom::updateTexturesLoad()
         if (mTextureFileIndex[i] >= 0 && files->func_0019E238(mCharID, mTextureFileIndex[i])) {
             tShapeFile* file = static_cast<tShapeFile*>(files->func_0019E2B0(mCharID, mTextureFileIndex[i]));
             mTextureIDs[i] = cGraphicsMan::TheGraphicsMan->AddTexture(
-                static_cast<SHAPE*>(INLINESHAPE_pointer(file, 0)), "trph", static_cast<eGMTexLockType>(0), true,
+                static_cast<SHAPE*>(INLINESHAPE_pointer(file, 0)), "trph", GM_TEXTYPE_DYNAMIC, true,
                 -1);
             files->func_0019DC20(mCharID, mTextureFileIndex[i]);
             mTextureFileIndex[i] = -1;

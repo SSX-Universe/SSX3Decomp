@@ -49,7 +49,7 @@ cTriggerAlgorithm::cTriggerAlgorithm()
     LeadDistance = 0.0f;
     Position = t4Vector::Origin;
     Pitch = 0.0f;
-    AlgorithmType = static_cast<eCamAlgoType>(0x5A); // the PSP's eCamAlgoType
+    AlgorithmType = CAMERA_ALGORITHM_TRIGGER_GENERIC; // the PSP's eCamAlgoType
     Heading = 0.0f;
 }
 #endif
@@ -165,7 +165,7 @@ INCLUDE_ASM("camera/trigger/triggeralgorithms", __17cBoundedAlgorithm);
 #ifdef SKIP_ASM
 cBoundedAlgorithm::cBoundedAlgorithm()
 {
-    AlgorithmType = static_cast<eCamAlgoType>(0x5B); // the PSP's eCamAlgoType
+    AlgorithmType = CAMERA_ALGORITHM_TRIGGER_BOUNDED; // the PSP's eCamAlgoType
     BoundAction = 0;
     LeadDistance = 0.0f;
 }

@@ -136,7 +136,7 @@ void cGFFinishlineState::gainFocus(int startupFlag)
     ScriptEngine->ResetNISList(keNISList_Main);
     mSubState = 0;
     mShowEventResultsDelay = 180;
-    SSXApp->getGame()->getLoadIndicator()->Show(static_cast<cBXLoadIndicator::eLoadIndicator>(4));
+    SSXApp->getGame()->getLoadIndicator()->Show(cBXLoadIndicator::keLoadIndicator_FinishLine);
     if (cGameComm::mGameComm) {
         cGameComm::mGameComm->finishLine();
     }
@@ -199,7 +199,7 @@ void cGFFinishlineState::update()
         if (overlay != 0) {
             overlay->handleEvent(1, 0);
         }
-        SSXApp->getGame()->getLoadIndicator()->Hide(static_cast<cBXLoadIndicator::eLoadIndicator>(4));
+        SSXApp->getGame()->getLoadIndicator()->Hide(cBXLoadIndicator::keLoadIndicator_FinishLine);
         mSubState = 2;
         break;
     }
@@ -703,22 +703,22 @@ void cGFTrackStartState::preloadUpdate()
                 ScriptEngine->func_00278E20(keNISList_AuxTransition, 29, 3);
                 cAudioInterface::bxAudio()->func_0028CD48();
                 cAudioInterface::bxAudio()->GetMusicSys()->func_002B3A70();
-                ScriptEngine->AddToNISListByScriptCategory(keNISList_AuxTransition, static_cast<eSSXScriptCategory>(0),
+                ScriptEngine->AddToNISListByScriptCategory(keNISList_AuxTransition, keSSXScriptCategory_wcentryfirsttimearrive,
                                                           3, false, -1, -1, -1);
-                ScriptEngine->AddToNISListByScriptCategory(keNISList_AuxTransition, static_cast<eSSXScriptCategory>(1),
+                ScriptEngine->AddToNISListByScriptCategory(keNISList_AuxTransition, keSSXScriptCategory_wcentryfirsttimeunload,
                                                           3, false, -1, -1, -1);
             } else {
                 ScriptEngine->func_00278E20(keNISList_AuxTransition, location == 15 ? 30 : 31, 3);
-                ScriptEngine->AddToNISListByScriptCategory(keNISList_AuxTransition, static_cast<eSSXScriptCategory>(16),
+                ScriptEngine->AddToNISListByScriptCategory(keNISList_AuxTransition, keSSXScriptCategory_wctransporthelibcarrive,
                                                           3, false, -1, -1, -1);
-                ScriptEngine->AddToNISListByScriptCategory(keNISList_AuxTransition, static_cast<eSSXScriptCategory>(17),
+                ScriptEngine->AddToNISListByScriptCategory(keNISList_AuxTransition, keSSXScriptCategory_wctransporthelibcunload,
                                                           3, false, -1, -1, -1);
             }
             ScriptEngine->ReadyNISList(keNISList_AuxTransition);
         } else if (sections->mWaitTransport && isBackCountry) {
-            ScriptEngine->AddToNISListByScriptCategory(keNISList_AuxTransition, static_cast<eSSXScriptCategory>(16), 3,
+            ScriptEngine->AddToNISListByScriptCategory(keNISList_AuxTransition, keSSXScriptCategory_wctransporthelibcarrive, 3,
                                                       false, -1, -1, -1);
-            ScriptEngine->AddToNISListByScriptCategory(keNISList_AuxTransition, static_cast<eSSXScriptCategory>(17), 3,
+            ScriptEngine->AddToNISListByScriptCategory(keNISList_AuxTransition, keSSXScriptCategory_wctransporthelibcunload, 3,
                                                       false, -1, -1, -1);
         }
         mPreLoadState = 1;
@@ -1206,7 +1206,7 @@ void cGFUserSelectState::update()
             return;
         }
         if (mMode == keUserSelectMode_Lodge) {
-            cOVStateManager::triggerOverlay(static_cast<tOVStateEnum>(31));
+            cOVStateManager::triggerOverlay(kOVSTATE_ENTERLODGE);
             cPauseState::push(kPauseState_Menu);
             mOverlayDone = false;
         } else if (mMode == keUserSelectMode_Transport) {
@@ -1221,7 +1221,7 @@ void cGFUserSelectState::update()
             } else {
                 cUITemplate_MAP::setMapStyle(kMAPSTYLE_EOE_TRANSPORT);
             }
-            cOVStateManager::triggerOverlay(static_cast<tOVStateEnum>(33));
+            cOVStateManager::triggerOverlay(kOVSTATE_TRANSPORT);
             cPauseState::push(kPauseState_Menu);
             mOverlayDone = false;
         }
@@ -1611,7 +1611,7 @@ void cGFReplayStartState::gainFocus(int startupFlag)
     cWScriptMan::TheWScriptMan->initMissions();
     cWScriptMan::TheWScriptMan->runGlobalScripts();
     SSXApp->getGame()->getLoadIndicator()->Hide(cBXLoadIndicator::keLoadIndicator_Section);
-    cOVStateManager::triggerOverlay(static_cast<tOVStateEnum>(17));
+    cOVStateManager::triggerOverlay(kOVSTATE_REPLAY);
 }
 #endif
 

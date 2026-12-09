@@ -756,7 +756,7 @@ void cDynamicSprayFX::update()
     }
     Unknown12C = 0;
     if (PressMode) {
-        int anim = RiderAnim->getCurrentAnimID(static_cast<tAIAnimSequencerID>(2));
+        int anim = RiderAnim->getCurrentAnimID(kSEQR_Body);
         if ((anim >= 23 && anim <= 28) || anim == 37 || anim == 38) {
             Unknown12C = IsRidingFakie ? -1.0f : 1.0f;
         } else {
@@ -1018,7 +1018,7 @@ void cDynamicSprayFX::func_002E1120()
         return;
     }
     float target = 0.0f;
-    if (RiderAnim->getCurrentAnimCategory(static_cast<tAIAnimSequencerID>(2)) == 30) {
+    if (RiderAnim->getCurrentAnimCategory(kSEQR_Body) == 30) {
         target = 1.0f;
     }
     if (Unknown1C <= target) {
@@ -1292,7 +1292,7 @@ void cDynamicSprayFX::render()
         for (int i = 0; i < 10; i++) {
             cDynamicColourEmitter* emitter = &Emitters[i];
             if (emitter->m_enabled && emitter->getEnabledCount() > 0) {
-                emitter->render(static_cast<eGMDrawLayer>(7));
+                emitter->render(GM_DRAWLAYER_TRACK_MODELS);
             }
         }
     }

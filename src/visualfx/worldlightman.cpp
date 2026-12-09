@@ -291,7 +291,7 @@ void cWorldLightMan::IntersectLights(const t4Vector& position, cOverlapList* ove
     unsigned int numTyped = overlapList->getNumTyped();
     for (unsigned int n = 0; n < numTyped; n++) {
         cTypedSpaceNode* node = overlapList->getTyped(n);
-        if (node->type == static_cast<eSpaceNodeType>(6)) { // a light
+        if (node->type == kSNT_Light) { // a light
             tLightRecord* light = reinterpret_cast<tLightRecord*>(node);
             float intensity = GetIntensity(position, *light);
             if (intensity > minIntensity) {

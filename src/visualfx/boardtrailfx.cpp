@@ -117,9 +117,9 @@ bool cBoardTrailFX::shouldPlow()
             return false;
         }
     }
-    if (RiderAnim->getCurrentAnimID(static_cast<tAIAnimSequencerID>(2)) == 0x16) {
-        if (RiderAnim->getCurrentAnimSequence(static_cast<tAIAnimSequencerID>(2))->isEventSet(0)
-            && !RiderAnim->getCurrentAnimSequence(static_cast<tAIAnimSequencerID>(2))->isEventSet(1)) {
+    if (RiderAnim->getCurrentAnimID(kSEQR_Body) == 0x16) {
+        if (RiderAnim->getCurrentAnimSequence(kSEQR_Body)->isEventSet(0)
+            && !RiderAnim->getCurrentAnimSequence(kSEQR_Body)->isEventSet(1)) {
             return false;
         }
     }

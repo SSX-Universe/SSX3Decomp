@@ -376,7 +376,7 @@ void cGame::load()
     MenuSys->Input = SSXApp->Inputs[0];
     char* menuShapes = FILE_load("data/fonts/menu.ssh", 0x100);
     int boxTexture = cGraphicsMan::TheGraphicsMan->AddTexture(
-        static_cast<SHAPE*>(INLINESHAPE_pointer(menuShapes, 0)), "menu", static_cast<eGMTexLockType>(0), true,
+        static_cast<SHAPE*>(INLINESHAPE_pointer(menuShapes, 0)), "menu", GM_TEXTYPE_DYNAMIC, true,
         -1);
     Unknown220 = boxTexture;
     MenuSys->BoxTexture = boxTexture;
@@ -802,15 +802,15 @@ inline bool cGame::updateUI()
         if (scriptMan->MissionMenuQueue.Current != scriptMan->MissionMenuQueue.Next) {
             tMissionMenuQueueEntry* entry = scriptMan->MissionMenuQueue.getEntry();
             if (entry->Cmd == 8) {
-                cOVStateManager::triggerOverlay(static_cast<tOVStateEnum>(0x1D));
+                cOVStateManager::triggerOverlay(kOVSTATE_BIGCHALLENGE_START);
                 cPauseState::push(kPauseState_Mission);
-                cAudioInterface::bxAudio()->PlayIconSound(static_cast<eIconType>(4), 0, 1.0f);
+                cAudioInterface::bxAudio()->PlayIconSound(keIcon_Mission, 0, 1.0f);
                 return false;
             }
             if (entry->Cmd == 9) {
                 WScriptMan->doMissionCmd(entry->MissionId, 5, entry->Being);
                 if (!UI->mStateStack.findState(GetHashValue32("90bc_fail"))) {
-                    cOVStateManager::triggerOverlay(static_cast<tOVStateEnum>(0x1E));
+                    cOVStateManager::triggerOverlay(kOVSTATE_BIGCHALLENGE_FAIL);
                     cPauseState::push(kPauseState_Mission);
                     UI->update();
                 } else {
@@ -821,7 +821,7 @@ inline bool cGame::updateUI()
         }
     }
     if (~D_004A20CC) {
-        cOVStateManager::triggerOverlay(static_cast<tOVStateEnum>(0x22));
+        cOVStateManager::triggerOverlay(kOVSTATE_MESSAGECENTER);
         cPauseState::push(kPauseState_NetworkError);
         D_004A20CC = 0xFFFFFFFF;
         cAudioInterface::bxAudio()->func_0029ED18();

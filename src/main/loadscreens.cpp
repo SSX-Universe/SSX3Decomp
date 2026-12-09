@@ -610,7 +610,7 @@ void cGameLoadScreen::loadTexture(int)
             char* file = FILE_loadpackz(path, 0x3000100);
             mTexID[i] = cGraphicsMan::TheGraphicsMan->AddTexture(
                 static_cast<SHAPE*>(INLINESHAPE_pointer(file, 0)), "CharaPics",
-                static_cast<eGMTexLockType>(0), true, -1);
+                GM_TEXTYPE_DYNAMIC, true, -1);
             delete[] file;
         }
     } else {
@@ -623,7 +623,7 @@ void cGameLoadScreen::loadTexture(int)
         char* file = FILE_loadpackz(path, 0x3000100);
         mTexID[0] = cGraphicsMan::TheGraphicsMan->AddTexture(
             static_cast<SHAPE*>(INLINESHAPE_pointer(file, 0)), "coursePics",
-            static_cast<eGMTexLockType>(0), true, -1);
+            GM_TEXTYPE_DYNAMIC, true, -1);
         delete[] file;
     }
 }
@@ -746,7 +746,7 @@ void cFELoadScreen::loadTexture(int kind)
         }
         char* file = FILE_loadpackz(path, 0x3000100);
         mTexID[0] = cGraphicsMan::TheGraphicsMan->AddTexture(static_cast<SHAPE*>(INLINESHAPE_pointer(file, 0)),
-                                                             "CharaPics", static_cast<eGMTexLockType>(0), true, -1);
+                                                             "CharaPics", GM_TEXTYPE_DYNAMIC, true, -1);
         delete[] file;
     } else if (kind == 2) {
         if (race->getGamePath() == 2) {
@@ -754,7 +754,7 @@ void cFELoadScreen::loadTexture(int kind)
                 sprintf(path, "|%s%s.ssh", kLoadScreenCharacterPictureNames[players->getPlayerCharID(i)], D_004A2B3C);
                 char* file = FILE_loadpackz(path, 0x3000100);
                 mTexID[i] = cGraphicsMan::TheGraphicsMan->AddTexture(
-                    static_cast<SHAPE*>(INLINESHAPE_pointer(file, 0)), "CharaPics", static_cast<eGMTexLockType>(0),
+                    static_cast<SHAPE*>(INLINESHAPE_pointer(file, 0)), "CharaPics", GM_TEXTYPE_DYNAMIC,
                     true, -1);
                 delete[] file;
             }

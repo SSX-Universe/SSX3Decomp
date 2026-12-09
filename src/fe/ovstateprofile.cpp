@@ -234,7 +234,7 @@ INCLUDE_ASM("fe/ovstateprofile", updateDone__16cOVState_PROFILE);
 void cOVState_PROFILE::updateDone()
 {
     if (!mIsDone) {
-        if (mParentOV == static_cast<tOVStateEnum>(0x18)) { // quits the game (0x11 in the PSP build)
+        if (mParentOV == kOVSTATE_QUIT) { // quits the game (0x11 in the PSP build)
             SSXApp->getGame()->exit(false);
         } else {
             getEngine()->getStateStack()->popToStateInclusive();
@@ -366,7 +366,7 @@ void cOVState_PROFILE::onWidgetEvent(cUIThing* widget, unsigned int event)
         }
         mIsCancelPressed = true;
         if (mState == 0 || mState == 2 || mState == 1) {
-            manager->SetState(static_cast<tMCOverlayManagerState>(0));
+            manager->SetState(kMCOverlay_Idle);
         }
         mState = 6;
         break;
@@ -386,8 +386,8 @@ void cOVState_PROFILE::onWidgetEvent(cUIThing* widget, unsigned int event)
         if (manager->mpMemCard->HasFileName(mSlot)) {
             mIsProcessing = true;
             mState = 4;
-            manager->SetAction(static_cast<tMCOverlayManagerAction>(0));
-            manager->SetState(static_cast<tMCOverlayManagerState>(0x18));
+            manager->SetAction(kMCOVAction_LoadSave);
+            manager->SetState(kMCOverlay_DeleteConfirm);
         }
         break;
     }

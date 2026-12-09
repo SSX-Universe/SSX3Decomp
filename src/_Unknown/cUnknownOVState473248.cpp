@@ -43,11 +43,11 @@ void cUnknownOVState473248::onCreateScreen()
     if (!mpScreen) {
         return;
     }
-    mpScreen->playFrame(0, static_cast<cUIThread::tType>(0));
+    mpScreen->playFrame(0, cUIThread::kTHREAD_PRIMARY);
     cUIText* from = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("TextFromX")));
     if (from) {
         from->setVisible(true);
-        cBENetworkInterface* network = static_cast<cBENetworkInterface*>(SSXApp->BE->getInterface(static_cast<eBE_Interface>(7)));
+        cBENetworkInterface* network = static_cast<cBENetworkInterface*>(SSXApp->BE->getInterface(kInt_Network));
         from->setAsciiString(network->networkOpt.Unknown498);
     }
     cUIScrollBar* slider = static_cast<cUIScrollBar*>(
@@ -103,7 +103,7 @@ void cUnknownOVState473248::func_00210BD8(const char* text, bool local)
         unsigned short lineSize = chat->mLineSize;
         unsigned short selected = chat->mSelectedIndex;
         unsigned short linesOffset = chat->mLinesOffset;
-        cBENetworkInterface* network = static_cast<cBENetworkInterface*>(SSXApp->BE->getInterface(static_cast<eBE_Interface>(7)));
+        cBENetworkInterface* network = static_cast<cBENetworkInterface*>(SSXApp->BE->getInterface(kInt_Network));
         if (local) {
             cBXString line(network->networkOpt.Unknown488);
             line += ": ";
@@ -171,8 +171,8 @@ void cUnknownOVState473248::onWidgetEvent(cUIThing* widget, unsigned int event)
     case cUIState::kONNEXT:
         if (!mpKeyboard) {
             func_00210F40(0, "", "", false, 0, 0x3D);
-            mpKeyboard->setIncludeKey(static_cast<eScreenFullKeyboard>(0x4B), true,
-                                                                   static_cast<eKeyStateType>(2));
+            mpKeyboard->setIncludeKey(eKeyboard_SPACE, true,
+                                                                   eKeyStateType_Both);
         }
         break;
     case cUIState::kONKEYBOARDEND: {
@@ -215,8 +215,8 @@ void cUnknownOVState473248::func_00210FA0(int unknown, bool password, int miscDa
     mpKeyboard->miMiscData = miscData;
     mpKeyboard->setMaxCharacters(maxChars);
     mpKeyboard->meType = 0;
-    mpKeyboard->setIncludeKey(static_cast<eScreenFullKeyboard>(0x4B), true,
-                                                           static_cast<eKeyStateType>(2));
+    mpKeyboard->setIncludeKey(eKeyboard_SPACE, true,
+                                                           eKeyStateType_Both);
     mpKeyboard->setIncludeQuickKeyRow(true);
     mpKeyboard->mbCallParentsUpdate = true;
     Unknown0DC = unknown;

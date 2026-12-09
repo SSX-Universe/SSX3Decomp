@@ -269,17 +269,17 @@ int cRiderAnim::onUpdateASYNC_CRUISE3(cAnimSequencer* sequencer, cAnimSequence* 
     tGameAnimDataID second;
     tGameAnimDataID third;
     if (sequence->SequenceID == 7) {
-        first = static_cast<tGameAnimDataID>(0x11);
-        second = static_cast<tGameAnimDataID>(0xF);
-        third = static_cast<tGameAnimDataID>(0x10);
+        first = kGAD_RCROUCHSLOW_TURN_HS_CYC;
+        second = kGAD_RCROUCHSLOW_FWD_CYC;
+        third = kGAD_RCROUCHSLOW_TURN_TS_CYC;
     } else if (sequence->SequenceID != 10) {
-        first = static_cast<tGameAnimDataID>(0x1A);
-        second = static_cast<tGameAnimDataID>(0x18);
-        third = static_cast<tGameAnimDataID>(0x19);
+        first = kGAD_RAIR_HS_CYC;
+        second = kGAD_RAIR_NORM_CYC;
+        third = kGAD_RAIR_TS_CYC;
     } else {
-        first = static_cast<tGameAnimDataID>(0x1A);
-        second = static_cast<tGameAnimDataID>(0x17);
-        third = static_cast<tGameAnimDataID>(0x19);
+        first = kGAD_RAIR_HS_CYC;
+        second = kGAD_RAIR_CROUCH_CYC;
+        third = kGAD_RAIR_TS_CYC;
     }
     return update3Cycle(sequencer, sequence, time, first, second, third, lean);
 }
@@ -297,35 +297,35 @@ int cRiderAnim::onUpdateASYNC_CRUISE5(cAnimSequencer* sequencer, cAnimSequence* 
     tGameAnimDataID fourth;
     tGameAnimDataID fifth;
     if (sequence->SequenceID == 6) {
-        first = static_cast<tGameAnimDataID>(0xE);
-        second = static_cast<tGameAnimDataID>(0xD);
-        third = static_cast<tGameAnimDataID>(0xA);
-        fourth = static_cast<tGameAnimDataID>(0xB);
-        fifth = static_cast<tGameAnimDataID>(0xC);
+        first = kGAD_RCROUCH_TURN_HS_2_CYC;
+        second = kGAD_RCROUCH_TURN_HS_1_CYC;
+        third = kGAD_RCROUCH_FWD_CYC;
+        fourth = kGAD_RCROUCH_TURN_TS_1_CYC;
+        fifth = kGAD_RCROUCH_TURN_TS_2_CYC;
     } else if (sequence->SequenceID == 8) {
-        first = static_cast<tGameAnimDataID>(0x16);
-        second = static_cast<tGameAnimDataID>(0x15);
-        third = static_cast<tGameAnimDataID>(0x12);
-        fourth = static_cast<tGameAnimDataID>(0x13);
-        fifth = static_cast<tGameAnimDataID>(0x14);
+        first = kGAD_RFAST_TURN_HS_2_CYC;
+        second = kGAD_RFAST_TURN_HS_1_CYC;
+        third = kGAD_RFAST_FWD_CYC;
+        fourth = kGAD_RFAST_TURN_TS_1_CYC;
+        fifth = kGAD_RFAST_TURN_TS_2_CYC;
     } else if (sequence->SequenceID == 14) {
-        first = static_cast<tGameAnimDataID>(0x20);
-        second = static_cast<tGameAnimDataID>(0x1F);
-        third = static_cast<tGameAnimDataID>(0x1B);
-        fourth = static_cast<tGameAnimDataID>(0x1D);
-        fifth = static_cast<tGameAnimDataID>(0x1E);
+        first = kGAD_RICE_HS_2_CYC;
+        second = kGAD_RICE_HS_1_CYC;
+        third = kGAD_RICE_FWD_CYC;
+        fourth = kGAD_RICE_TS_1_CYC;
+        fifth = kGAD_RICE_TS_2_CYC;
     } else if (sequence->SequenceID != 15) {
-        first = static_cast<tGameAnimDataID>(0x9);
-        second = static_cast<tGameAnimDataID>(0x8);
-        third = static_cast<tGameAnimDataID>(0x5);
-        fourth = static_cast<tGameAnimDataID>(0x6);
-        fifth = static_cast<tGameAnimDataID>(0x7);
+        first = kGAD_RNORM_TURN_HS_2_CYC;
+        second = kGAD_RNORM_TURN_HS_1_CYC;
+        third = kGAD_RNORM_FWD_CYC;
+        fourth = kGAD_RNORM_TURN_TS_1_CYC;
+        fifth = kGAD_RNORM_TURN_TS_2_CYC;
     } else {
-        first = static_cast<tGameAnimDataID>(0x20);
-        second = static_cast<tGameAnimDataID>(0x1F);
-        third = static_cast<tGameAnimDataID>(0x1C);
-        fourth = static_cast<tGameAnimDataID>(0x1D);
-        fifth = static_cast<tGameAnimDataID>(0x1E);
+        first = kGAD_RICE_HS_2_CYC;
+        second = kGAD_RICE_HS_1_CYC;
+        third = kGAD_RICECROUCH_FWD_CYC;
+        fourth = kGAD_RICE_TS_1_CYC;
+        fifth = kGAD_RICE_TS_2_CYC;
     }
     return update5Cycle(sequencer, sequence, time, first, second, third, fourth, fifth, lean);
 }
@@ -341,17 +341,17 @@ int cRiderAnim::onUpdateASYNC_RAIL(cAnimSequencer* sequencer, cAnimSequence* seq
     tGameAnimDataID second;
     tGameAnimDataID third;
     if (sequence->SequenceID == 0x12) {
-        first = static_cast<tGameAnimDataID>(0x41);
-        second = static_cast<tGameAnimDataID>(0x3F);
-        third = static_cast<tGameAnimDataID>(0x40);
+        first = kGAD_RS_BAL_R_CYC;
+        second = kGAD_RS_FWD_CYC;
+        third = kGAD_RS_BAL_L_CYC;
     } else if (sequence->SequenceID != 0x13) {
-        first = static_cast<tGameAnimDataID>(0x47);
-        second = static_cast<tGameAnimDataID>(0x45);
-        third = static_cast<tGameAnimDataID>(0x46);
+        first = kGAD_RSBS_BAL_R_CYC;
+        second = kGAD_RSBS_FWD_CYC;
+        third = kGAD_RSBS_BAL_L_CYC;
     } else {
-        first = static_cast<tGameAnimDataID>(0x44);
-        second = static_cast<tGameAnimDataID>(0x42);
-        third = static_cast<tGameAnimDataID>(0x43);
+        first = kGAD_RSFS_BAL_R_CYC;
+        second = kGAD_RSFS_FWD_CYC;
+        third = kGAD_RSFS_BAL_L_CYC;
     }
     return update3Cycle(sequencer, sequence, time, first, second, third, balance);
 }
@@ -374,17 +374,17 @@ INCLUDE_ASM("ai/rideranim", onUpdateASYNC_UBERGRIND__10cRiderAnimP14cAnimSequenc
 int cRiderAnim::onUpdateASYNC_UBERGRIND(cAnimSequencer* sequencer, cAnimSequence* sequence, float time)
 {
     if (sequence->SequenceID == 0xDA) {
-        return updatePosNegSlider(sequencer, sequence, time, static_cast<tGameAnimDataID>(0x16A),
-                                  static_cast<tGameAnimDataID>(0x16B), Rider->AnimRailBalance.Value);
+        return updatePosNegSlider(sequencer, sequence, time, kGAD_RSFS_GRIND1_BAL_L,
+                                  kGAD_RSFS_GRIND1_BAL_R, Rider->AnimRailBalance.Value);
     } else if (sequence->SequenceID == 0xE2) {
-        return updatePosNegSlider(sequencer, sequence, time, static_cast<tGameAnimDataID>(0x173),
-                                  static_cast<tGameAnimDataID>(0x174), Rider->AnimRailBalance.Value);
+        return updatePosNegSlider(sequencer, sequence, time, kGAD_RSFS_GRIND2_BAL_L,
+                                  kGAD_RSFS_GRIND2_BAL_R, Rider->AnimRailBalance.Value);
     } else if (sequence->SequenceID == 0xEA) {
-        return updatePosNegSlider(sequencer, sequence, time, static_cast<tGameAnimDataID>(0x17C),
-                                  static_cast<tGameAnimDataID>(0x17D), Rider->AnimRailBalance.Value);
+        return updatePosNegSlider(sequencer, sequence, time, kGAD_RSFS_GRIND3_BAL_L,
+                                  kGAD_RSFS_GRIND3_BAL_R, Rider->AnimRailBalance.Value);
     } else {
-        return updatePosNegSlider(sequencer, sequence, time, static_cast<tGameAnimDataID>(0x185),
-                                  static_cast<tGameAnimDataID>(0x186), Rider->AnimRailBalance.Value);
+        return updatePosNegSlider(sequencer, sequence, time, kGAD_RSFS_GRIND4_BAL_L,
+                                  kGAD_RSFS_GRIND4_BAL_R, Rider->AnimRailBalance.Value);
     }
 }
 #endif
@@ -490,11 +490,11 @@ int cRiderAnim::onUpdateASYNC_HANDPLANT(cAnimSequencer* sequencer, cAnimSequence
 {
     float balance = Rider->HandplantBalance.Value;
     if (sequence->SequenceID == 0x2D) {
-        return updatePosNegSlider(sequencer, sequence, time, static_cast<tGameAnimDataID>(0x161),
-                                  static_cast<tGameAnimDataID>(0x160), balance);
+        return updatePosNegSlider(sequencer, sequence, time, kGAD_HPHS_BAL_REFLECT,
+                                  kGAD_HPHS_BAL_THROUGH, balance);
     } else {
-        return updatePosNegSlider(sequencer, sequence, time, static_cast<tGameAnimDataID>(0x15B),
-                                  static_cast<tGameAnimDataID>(0x15A), balance);
+        return updatePosNegSlider(sequencer, sequence, time, kGAD_HPTS_BAL_REFLECT,
+                                  kGAD_HPTS_BAL_THROUGH, balance);
     }
 }
 #endif
@@ -509,13 +509,13 @@ int cRiderAnim::onUpdateASYNC_BP_BAL(cAnimSequencer* sequencer, cAnimSequence* s
     tGameAnimDataID second;
     tGameAnimDataID third;
     if (sequence->SequenceID != 0x1C) {
-        first = static_cast<tGameAnimDataID>(0x3C);
-        second = static_cast<tGameAnimDataID>(0x3A);
-        third = static_cast<tGameAnimDataID>(0x3B);
+        first = kGAD_BP_TAIL_BAL_BWD_CYC;
+        second = kGAD_BP_TAIL_CYC;
+        third = kGAD_BP_TAIL_BAL_FWD_CYC;
     } else {
-        first = static_cast<tGameAnimDataID>(0x31);
-        second = static_cast<tGameAnimDataID>(0x30);
-        third = static_cast<tGameAnimDataID>(0x32);
+        first = kGAD_BP_NOSE_BAL_FWD_CYC;
+        second = kGAD_BP_NOSE_CYC;
+        third = kGAD_BP_NOSE_BAL_BWD_CYC;
     }
     return update3Cycle(sequencer, sequence, time, first, second, third, balance);
 }

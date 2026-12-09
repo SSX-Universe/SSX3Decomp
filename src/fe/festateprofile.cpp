@@ -72,7 +72,7 @@ void cFEStateProfileLoad::onCreateScreen()
 {
     mpScreen = getEngine()->addScreenByHashName(this, GetHashValue32("93profile_load"), 0);
     if (mpScreen) {
-        mpScreen->playFrame(0, static_cast<cUIThread::tType>(0));
+        mpScreen->playFrame(0, cUIThread::kTHREAD_PRIMARY);
     }
     initGeneral();
     switch (mScreenAction) {
@@ -323,7 +323,7 @@ void cFEStateProfileLoad::updateDone()
             cBENewPlayerInterface* players =
                 static_cast<cBENewPlayerInterface*>(cBE::getBE()->getInterface(kInt_Newplayer));
             race->setGameMode(kGAMEMODE_FREERIDE);
-            race->setGameEvent(static_cast<eBEGameEvent>(0xC));
+            race->setGameEvent(kGAMEEVENT_FREERIDE);
             race->setLocationID(players->getLastHub(0));
             race->submit();
             SSXApp->setNextModule(new ("cPreGameLoadScreen", 0x100, 0) cPreGameLoadScreen);
@@ -470,7 +470,7 @@ void cFEStateProfileLoad::onWidgetEvent(cUIThing* widget, unsigned int event)
         }
         mIsCancelPressed = true;
         if (mState == 0 || mState == 2 || mState == 1) {
-            manager->SetState(static_cast<tMCOverlayManagerState>(0));
+            manager->SetState(kMCOverlay_Idle);
         }
         mState = 6;
         break;
@@ -490,8 +490,8 @@ void cFEStateProfileLoad::onWidgetEvent(cUIThing* widget, unsigned int event)
         if (manager->mpMemCard->HasFileName(mSlot)) {
             mIsProcessing = true;
             mState = 4;
-            manager->SetAction(static_cast<tMCOverlayManagerAction>(0));
-            manager->SetState(static_cast<tMCOverlayManagerState>(0x18));
+            manager->SetAction(kMCOVAction_LoadSave);
+            manager->SetState(kMCOverlay_DeleteConfirm);
         }
         break;
     }

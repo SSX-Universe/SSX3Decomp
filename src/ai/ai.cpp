@@ -484,8 +484,8 @@ void cAI::InitPlayers()
     int i = 0;
     int numPlayers = 0;
     cBENewPlayerInterface* players =
-        static_cast<cBENewPlayerInterface*>(cBE::getBE()->getInterface(static_cast<eBE_Interface>(1)));
-    SSXApp->getBE()->getInterface(static_cast<eBE_Interface>(7));
+        static_cast<cBENewPlayerInterface*>(cBE::getBE()->getInterface(kInt_Newplayer));
+    SSXApp->getBE()->getInterface(kInt_Network);
     int count = cBENewRaceInterface::newRace.iNumberHumans;
     for (; i < count; i++) {
         int controller = players->getRiderCtrlID(i);
@@ -609,7 +609,7 @@ INCLUDE_ASM("ai/ai", initComputerActors__3cAI);
 void cAI::initComputerActors()
 {
     cBENewPlayerInterface* players =
-        static_cast<cBENewPlayerInterface*>(cBE::getBE()->getInterface(static_cast<eBE_Interface>(1)));
+        static_cast<cBENewPlayerInterface*>(cBE::getBE()->getInterface(kInt_Newplayer));
     int count = NumberOfActorsRequired - NumberOfActorsAllocated;
     int riderIndex = NumberOfRidersAllocated;
     for (int i = 0; i < count; i++) {
@@ -784,15 +784,15 @@ void cAI::teleportRiderToEnd(int index)
             t4Vector startPos = path->getPathPos(start, 0);
             for (int j = 0; j < NumberOfRidersAllocated; j++) {
                 if (index == -1 || index == j) {
-                    Riders[j]->setControlState(static_cast<eControlState>(0));
-                    Riders[j]->setMotionState(static_cast<eMotionState>(0));
+                    Riders[j]->setControlState(CS_Cruise);
+                    Riders[j]->setMotionState(MS_Ground);
                     t4Vector direction = finishPos - startPos;
                     if (~direction > 1.0f) {
                         direction.normalizeInPlace();
                     } else {
                         direction = Riders[j]->getFront();
                     }
-                    Riders[j]->putAt(startPos, direction, 0.0f, static_cast<tAIAnimID>(5));
+                    Riders[j]->putAt(startPos, direction, 0.0f, kAID_CruiseFwd);
                 }
             }
             break;
@@ -822,8 +822,8 @@ void cAI::teleportRiderToEndInPosition(int position)
                 }
                 t4Vector finishPos = path->getPathPos(finish, 0);
                 t4Vector startPos = path->getPathPos(start, 0);
-                Riders[j]->setControlState(static_cast<eControlState>(0));
-                Riders[j]->setMotionState(static_cast<eMotionState>(0));
+                Riders[j]->setControlState(CS_Cruise);
+                Riders[j]->setMotionState(MS_Ground);
                 Riders[j]->PenaltyTick = position * 3600 + 3600;
                 t4Vector direction = finishPos - startPos;
                 if (~direction > 1.0f) {
@@ -831,7 +831,7 @@ void cAI::teleportRiderToEndInPosition(int position)
                 } else {
                     direction = Riders[j]->getFront();
                 }
-                Riders[j]->putAt(startPos, direction, 0.0f, static_cast<tAIAnimID>(5));
+                Riders[j]->putAt(startPos, direction, 0.0f, kAID_CruiseFwd);
             }
             break;
         }
@@ -1286,7 +1286,7 @@ INCLUDE_ASM("ai/ai", onlineAICheck__3cAI);
 // Network games only: ends the race when its timers run out and sends the other machine a checksum each second.
 void cAI::onlineAICheck()
 {
-    SSXApp->getBE()->getInterface(static_cast<eBE_Interface>(7));
+    SSXApp->getBE()->getInterface(kInt_Network);
     if (!cBENetworkInterface::networkOpt.bIsNetworkGame) {
         return;
     }

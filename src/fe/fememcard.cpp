@@ -45,7 +45,7 @@ cFEMemCard::cFEMemCard(cUIEngine* engine, int type, tOVStateEnum state) : cOVSta
 
 INCLUDE_ASM("fe/fememcard", __10cFEMemCardP9cUIEnginei);
 #ifdef SKIP_ASM
-cFEMemCard::cFEMemCard(cUIEngine* engine, int type) : cOVState(engine, static_cast<tOVStateEnum>(0))
+cFEMemCard::cFEMemCard(cUIEngine* engine, int type) : cOVState(engine, kOVSTATE_NULL)
 {
     initFEMemCard(type);
 }

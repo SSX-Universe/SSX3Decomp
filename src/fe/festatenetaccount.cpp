@@ -204,7 +204,7 @@ bool cFEStateNet::func_001A8A40(cUIState* popup)
     if (next) {
         int frame = mpScreen->getFrameByLabel(GetHashValue32("TransitionOut"));
         if (frame != 0xFFFF) {
-            mpScreen->playFrame(frame, static_cast<cUIThread::tType>(1));
+            mpScreen->playFrame(frame, cUIThread::kTHREAD_NORMAL);
         }
         mpEngine->getStateStack()->pushCheck(next);
         return true;
@@ -1456,7 +1456,7 @@ void cUnknownFEStateNet46B6F8::onCreateScreen()
     cUIEngine* engine = mpEngine;
     mpScreen = engine->addScreenByHashName(this, GetHashValue32("Blank"), 0);
     if (mpScreen) {
-        mpScreen->playFrame(0, static_cast<cUIThread::tType>(0));
+        mpScreen->playFrame(0, cUIThread::kTHREAD_PRIMARY);
     }
 }
 #endif
@@ -1486,7 +1486,7 @@ void cFEUseExistingAccount::onCreateScreen()
     cUIEngine* engine = mpEngine;
     mpScreen = engine->addScreenByHashName(this, GetHashValue32("204use_existing_account"), 0);
     if (mpScreen) {
-        mpScreen->playFrame(0, static_cast<cUIThread::tType>(0));
+        mpScreen->playFrame(0, cUIThread::kTHREAD_PRIMARY);
     }
     LobbyMan::mLobbyMan->Unknown48 = "";
     LobbyMan::mLobbyMan->Unknown4C = "";
@@ -1746,7 +1746,7 @@ void cFEUseExistingAccount::onWidgetEvent(cUIThing* widget, unsigned int event)
                               input, false, 6, 0x10);
                 static_cast<cKeyboardPopup*>(Unknown69C)->mbDisableForFirst = true;
                 static_cast<cKeyboardPopup*>(Unknown69C)->setIncludeKey(eKeyboard_SPACE, true, eKeyStateType_Both);
-                static_cast<cKeyboardPopup*>(Unknown69C)->setIncludeKey(static_cast<eScreenFullKeyboard>(0x35),
+                static_cast<cKeyboardPopup*>(Unknown69C)->setIncludeKey(eKeyboard_APOS,
                                                                         false, eKeyStateType_Both);
             }
             break;
@@ -1757,7 +1757,7 @@ void cFEUseExistingAccount::onWidgetEvent(cUIThing* widget, unsigned int event)
                 const char* input = LobbyMan::mLobbyMan->Unknown4C;
                 func_001A9150(static_cast<cUIText*>(text), GetHashValue32("kT_210Password"), input,
                               true, 7, 0x10);
-                static_cast<cKeyboardPopup*>(Unknown69C)->setIncludeKey(static_cast<eScreenFullKeyboard>(0x35),
+                static_cast<cKeyboardPopup*>(Unknown69C)->setIncludeKey(eKeyboard_APOS,
                                                                         false, eKeyStateType_Both);
             }
             break;
@@ -2023,7 +2023,7 @@ void cFEStateSelectPersona::onCreateScreen()
     cUIEngine* engine = mpEngine;
     mpScreen = engine->addScreenByHashName(this, GetHashValue32("220select_persona"), 0);
     if (mpScreen) {
-        mpScreen->playFrame(0, static_cast<cUIThread::tType>(0));
+        mpScreen->playFrame(0, cUIThread::kTHREAD_PRIMARY);
     }
     cFEStateNet::onCreateScreen();
 }
@@ -2171,7 +2171,7 @@ void cFEStateSelectPersona::onWidgetEvent(cUIThing* widget, unsigned int event)
             func_001A9150(static_cast<cUIText*>(widget), GetHashValue32("kT_220CreateNewPersona"), "", false, -1, 0xC);
             static_cast<cKeyboardPopup*>(Unknown69C)->mbDisableForFirst = true;
             static_cast<cKeyboardPopup*>(Unknown69C)->setIncludeKey(eKeyboard_SPACE, true, eKeyStateType_Both);
-            static_cast<cKeyboardPopup*>(Unknown69C)->setIncludeKey(static_cast<eScreenFullKeyboard>(0x35), false,
+            static_cast<cKeyboardPopup*>(Unknown69C)->setIncludeKey(eKeyboard_APOS, false,
                                                                     eKeyStateType_Both);
             Unknown6D0 = 0;
         } else {

@@ -92,7 +92,7 @@ bool cUIListBox::onInput(const cUIInput* input)
             if (flags & 0x100) {
                 unsigned short frame = getKeyframerEvent(8);
                 if (frame != 0xFFFF && getScreen() != 0) {
-                    getScreen()->playFrame(frame, static_cast<cUIThread::tType>(1));
+                    getScreen()->playFrame(frame, cUIThread::kTHREAD_NORMAL);
                 }
             }
             if (flags & 1) {
@@ -117,7 +117,7 @@ bool cUIListBox::onInput(const cUIInput* input)
             if (flags & 0x100) {
                 unsigned short frame = getKeyframerEvent(9);
                 if (frame != 0xFFFF && getScreen() != 0) {
-                    getScreen()->playFrame(frame, static_cast<cUIThread::tType>(1));
+                    getScreen()->playFrame(frame, cUIThread::kTHREAD_NORMAL);
                 }
             }
             if (flags & 1) {
@@ -131,7 +131,7 @@ bool cUIListBox::onInput(const cUIInput* input)
             if (flags & 0x100) {
                 unsigned short frame = getKeyframerEvent(3);
                 if (frame != 0xFFFF) {
-                    mpScreen->playFrame(frame, static_cast<cUIThread::tType>(1));
+                    mpScreen->playFrame(frame, cUIThread::kTHREAD_NORMAL);
                 }
             }
             if (flags & 1) {

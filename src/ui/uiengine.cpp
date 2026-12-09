@@ -167,7 +167,7 @@ void cUITextureBank::setData(const char* pFileName, char* pData)
         SHAPE* shape = static_cast<SHAPE*>(INLINESHAPE_pointer(file, i));
         if (shape) {
             mpTexturesIDs[i] = cGraphicsMan::TheGraphicsMan->AddTexture(shape, "UITPage",
-                                                                        static_cast<eGMTexLockType>(0), true, -1);
+                                                                        GM_TEXTYPE_DYNAMIC, true, -1);
         }
     }
     MEM_free(file);

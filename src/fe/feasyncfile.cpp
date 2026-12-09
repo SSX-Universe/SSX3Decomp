@@ -173,7 +173,7 @@ void cFEAsyncManager::Update()
                 ASYNCFILE_release(fileList[i].asyncFileHandle, 0, 0);
                 fileList[i].texID = cGraphicsMan::TheGraphicsMan->AddTexture(
                     static_cast<SHAPE*>(INLINESHAPE_pointer(fileList[i].dataPtr, 0)), "map",
-                    static_cast<eGMTexLockType>(0), false, -1);
+                    GM_TEXTYPE_DYNAMIC, false, -1);
             }
         }
     }

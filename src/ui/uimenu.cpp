@@ -24,7 +24,7 @@ void cUIMenu::setFocus(bool focus)
         } else if (!mpSelected->isFocused()) {
             unsigned short frame = mpSelected->getKeyframerEvent(0);
             if (frame != 0xFFFF && mpSelected->getScreen() != 0) {
-                mpSelected->getScreen()->playFrame(frame, static_cast<cUIThread::tType>(1));
+                mpSelected->getScreen()->playFrame(frame, cUIThread::kTHREAD_NORMAL);
             }
             mpSelected->setFocus(true);
             getScreen()->getParentState()->onWidgetEvent(mpSelected, cUIState::kONGAINFOCUS);
@@ -32,7 +32,7 @@ void cUIMenu::setFocus(bool focus)
     } else if (mpSelected != 0) {
         unsigned short frame = mpSelected->getKeyframerEvent(1);
         if (frame != 0xFFFF && mpSelected->getScreen() != 0) {
-            mpSelected->getScreen()->playFrame(frame, static_cast<cUIThread::tType>(1));
+            mpSelected->getScreen()->playFrame(frame, cUIThread::kTHREAD_NORMAL);
         }
         mpSelected->setFocus(false);
         getScreen()->getParentState()->onWidgetEvent(mpSelected, cUIState::kONLOSEFOCUS);
@@ -140,7 +140,7 @@ void cUIMenu::setSelected(cUIThing* thing, bool playAnim)
     if (mpSelected != 0 && mpSelected->isFocused()) {
         unsigned short frame = mpSelected->getKeyframerEvent(1);
         if (frame != 0xFFFF && mpSelected->getScreen() != 0) {
-            mpSelected->getScreen()->playFrame(frame, static_cast<cUIThread::tType>(1));
+            mpSelected->getScreen()->playFrame(frame, cUIThread::kTHREAD_NORMAL);
         }
         mpSelected->setFocus(false);
         getScreen()->getParentState()->onWidgetEvent(mpSelected, cUIState::kONLOSEFOCUS);
@@ -151,7 +151,7 @@ void cUIMenu::setSelected(cUIThing* thing, bool playAnim)
     unsigned short frame = mpSelected->getKeyframerEvent(0);
     if (frame != 0xFFFF && mpSelected->getScreen() != 0) {
         if (playAnim) {
-            mpSelected->getScreen()->playFrame(frame, static_cast<cUIThread::tType>(1));
+            mpSelected->getScreen()->playFrame(frame, cUIThread::kTHREAD_NORMAL);
         } else {
             mpSelected->getScreen()->jumpToFrame(frame);
         }
@@ -212,7 +212,7 @@ bool cUIMenu::onInput(const cUIInput* input)
             frame = getKeyframerEvent(7);
         }
         if (frame != 0xFFFF && getScreen() != 0) {
-            getScreen()->playFrame(frame, static_cast<cUIThread::tType>(1));
+            getScreen()->playFrame(frame, cUIThread::kTHREAD_NORMAL);
         }
         mScrollItemCurrent = getNext();
         bool changed = onInputChangeItem(previous);
@@ -232,7 +232,7 @@ bool cUIMenu::onInput(const cUIInput* input)
             frame = getKeyframerEvent(6);
         }
         if (frame != 0xFFFF && getScreen() != 0) {
-            getScreen()->playFrame(frame, static_cast<cUIThread::tType>(1));
+            getScreen()->playFrame(frame, cUIThread::kTHREAD_NORMAL);
         }
         mScrollItemCurrent = getPrev();
         bool changed = onInputChangeItem(previous);
@@ -250,7 +250,7 @@ bool cUIMenu::onInput(const cUIInput* input)
         if (flags & cUIThing::kDEFAULTFRAMEJUMP) {
             unsigned short frame = item->getKeyframerEvent(2);
             if (frame != 0xFFFF && item->getScreen() != 0) {
-                item->getScreen()->playFrame(frame, static_cast<cUIThread::tType>(1));
+                item->getScreen()->playFrame(frame, cUIThread::kTHREAD_NORMAL);
             }
         }
         if (flags & cUIThing::kDEFAULTSOUND) {
@@ -265,7 +265,7 @@ bool cUIMenu::onInput(const cUIInput* input)
         if (flags & cUIThing::kDEFAULTFRAMEJUMP) {
             unsigned short frame = item->getKeyframerEvent(3);
             if (frame != 0xFFFF && item->getScreen() != 0) {
-                item->getScreen()->playFrame(frame, static_cast<cUIThread::tType>(1));
+                item->getScreen()->playFrame(frame, cUIThread::kTHREAD_NORMAL);
             }
         }
         if (flags & cUIThing::kDEFAULTSOUND) {
@@ -280,7 +280,7 @@ bool cUIMenu::onInput(const cUIInput* input)
         if (flags & cUIThing::kDEFAULTFRAMEJUMP) {
             unsigned short frame = item->getKeyframerEvent(5);
             if (frame != 0xFFFF && item->getScreen() != 0) {
-                item->getScreen()->playFrame(frame, static_cast<cUIThread::tType>(1));
+                item->getScreen()->playFrame(frame, cUIThread::kTHREAD_NORMAL);
             }
         }
         if (flags & cUIThing::kDEFAULTSOUND) {
@@ -295,7 +295,7 @@ bool cUIMenu::onInput(const cUIInput* input)
         if (flags & cUIThing::kDEFAULTFRAMEJUMP) {
             unsigned short frame = item->getKeyframerEvent(4);
             if (frame != 0xFFFF && item->getScreen() != 0) {
-                item->getScreen()->playFrame(frame, static_cast<cUIThread::tType>(1));
+                item->getScreen()->playFrame(frame, cUIThread::kTHREAD_NORMAL);
             }
         }
         if (flags & cUIThing::kDEFAULTSOUND) {

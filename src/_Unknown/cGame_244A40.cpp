@@ -142,15 +142,15 @@ bool cGame::updateUI()
         if (scriptMan->MissionMenuQueue.Current != scriptMan->MissionMenuQueue.Next) {
             tMissionMenuQueueEntry* entry = scriptMan->MissionMenuQueue.getEntry();
             if (entry->Cmd == 8) {
-                cOVStateManager::triggerOverlay(static_cast<tOVStateEnum>(0x1D));
+                cOVStateManager::triggerOverlay(kOVSTATE_BIGCHALLENGE_START);
                 cPauseState::push(kPauseState_Mission);
-                cAudioInterface::bxAudio()->PlayIconSound(static_cast<eIconType>(4), 0, 1.0f);
+                cAudioInterface::bxAudio()->PlayIconSound(keIcon_Mission, 0, 1.0f);
                 return false;
             }
             if (entry->Cmd == 9) {
                 WScriptMan->doMissionCmd(entry->MissionId, 5, entry->Being);
                 if (!UI->mStateStack.findState(GetHashValue32("90bc_fail"))) {
-                    cOVStateManager::triggerOverlay(static_cast<tOVStateEnum>(0x1E));
+                    cOVStateManager::triggerOverlay(kOVSTATE_BIGCHALLENGE_FAIL);
                     cPauseState::push(kPauseState_Mission);
                     UI->update();
                 } else {
@@ -161,7 +161,7 @@ bool cGame::updateUI()
         }
     }
     if (~D_004A20CC) {
-        cOVStateManager::triggerOverlay(static_cast<tOVStateEnum>(0x22));
+        cOVStateManager::triggerOverlay(kOVSTATE_MESSAGECENTER);
         cPauseState::push(kPauseState_NetworkError);
         D_004A20CC = 0xFFFFFFFF;
         cAudioInterface::bxAudio()->func_0029ED18();

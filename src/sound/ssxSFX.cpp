@@ -79,7 +79,7 @@ INCLUDE_ASM("sound/ssxSFX", SFX_Play2D__9cSSXAudioii);
 int cSSXAudio::SFX_Play2D(int bank, int patch)
 {
     static_cast<cBankSys*>(this)->SFX_Begin(bank, patch);
-    GetStreamSys()->OPTS_VolControl(GetCurrAppliedVolumePtr(static_cast<eVolumeControl>(5), 0));
+    GetStreamSys()->OPTS_VolControl(GetCurrAppliedVolumePtr(keVolumeControl_SFX, 0));
     return func_002906B8();
 }
 #endif
@@ -171,7 +171,7 @@ void cSSXAudio::func_00291438(float value)
         GetStreamSys()->BANKMONITOR_StopHandle(Unknown5FCC, 0.0f, MONITOR_BANK);
     }
     static_cast<cBankSys*>(this)->SFX_Begin(8, 16);
-    GetStreamSys()->OPTS_VolControl(GetCurrAppliedVolumePtr(static_cast<eVolumeControl>(5), 0));
+    GetStreamSys()->OPTS_VolControl(GetCurrAppliedVolumePtr(keVolumeControl_SFX, 0));
     Unknown5FCC = func_002906B8();
 }
 #endif

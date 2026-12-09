@@ -20,7 +20,7 @@ char D_004A4018[] = "Fence";
 INCLUDE_ASM("object/fencenode", __10cFenceNodeiP15tInstanceRecordP14tMakeFenceDataPC12tCollideInfo);
 #ifdef SKIP_ASM
 cFenceNode::cFenceNode(const int id, tInstanceRecord* instance, tMakeFenceData* data, const tCollideInfo* collide)
-    : cInstanceNode(id, static_cast<tObjNodeType>(9), instance)
+    : cInstanceNode(id, ATYPE_FENCE, instance)
 {
     FenceData = *data;
     FenceData.InstId.m_ID = 0xFFFFFFFF;
@@ -50,7 +50,7 @@ cFenceNode::cFenceNode(const int id, tInstanceRecord* instance, tMakeFenceData* 
 INCLUDE_ASM("object/fencenode", __10cFenceNodeiP15tInstanceRecordP14tMakeFenceDatabf);
 #ifdef SKIP_ASM
 cFenceNode::cFenceNode(const int id, tInstanceRecord* instance, tMakeFenceData* data, bool next, float force)
-    : cInstanceNode(id, static_cast<tObjNodeType>(9), instance)
+    : cInstanceNode(id, ATYPE_FENCE, instance)
 {
     FenceData = *data;
     FenceData.InstId.m_ID = 0xFFFFFFFF;

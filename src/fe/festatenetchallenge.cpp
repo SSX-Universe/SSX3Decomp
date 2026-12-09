@@ -189,7 +189,7 @@ void cFEStateChallengePopup::onCreateScreen()
     cUIEngine* engine = mpEngine;
     mpScreen = engine->addScreenByHashName(this, GetHashValue32("240challenge_popup"), 0);
     if (mpScreen) {
-        mpScreen->playFrame(0, static_cast<cUIThread::tType>(0));
+        mpScreen->playFrame(0, cUIThread::kTHREAD_PRIMARY);
         cBENewRaceInterface* newRace =
             static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
         newRace->setNumberAI(D_004A4E8C);
@@ -953,7 +953,7 @@ void cFEStateChallengeReceivedPopup::onCreateScreen()
     cUIEngine* engine = mpEngine;
     mpScreen = engine->addScreenByHashName(this, GetHashValue32("241challenge_received_popup"), 0);
     if (mpScreen) {
-        mpScreen->playFrame(0, static_cast<cUIThread::tType>(0));
+        mpScreen->playFrame(0, cUIThread::kTHREAD_PRIMARY);
         cChallenger* challenge = BuddyMan::func_unknownInstance()->func_00263270(mName);
         LobbyMan::mLobbyMan->Unknown98 = mName;
         LobbyMan::mLobbyMan->UnknownCC = challenge->Stats;
@@ -2571,8 +2571,8 @@ bool cFEStateChatRoom::onInputBegin(cUIInput* input)
         func_001A9150(0, GetHashValue32("kT_POPUP235Chat"), "", false, 4, 0x3F);
         static_cast<cKeyboardPopup*>(Unknown69C)->meType = 0;
         static_cast<cKeyboardPopup*>(Unknown69C)->setIncludeQuickKeyRow(true);
-        static_cast<cKeyboardPopup*>(Unknown69C)->setIncludeKey(static_cast<eScreenFullKeyboard>(0x4B), true,
-                                                                static_cast<eKeyStateType>(2));
+        static_cast<cKeyboardPopup*>(Unknown69C)->setIncludeKey(eKeyboard_SPACE, true,
+                                                                eKeyStateType_Both);
         static_cast<cKeyboardPopup*>(Unknown69C)->mbReferEventsToParent = true;
         return true;
     }

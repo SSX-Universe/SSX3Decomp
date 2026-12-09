@@ -39,7 +39,7 @@ void cBumpControl::update(const tBumpCmd& cmd)
     rider->AnimLean.Terminus = 0.0f; // cSlider::RateSlide
     rider->AnimLean.Rate = 1.0f / 30.0f;
 
-    if (RiderAnim->isCurrentAnimEndFlag(static_cast<tAIAnimSequencerID>(2))) {
+    if (RiderAnim->isCurrentAnimEndFlag(kSEQR_Body)) {
         if (getMotionState() == MS_Railslide) {
             RiderHandler->playGainFocusAnim(false);
             setControlState(CS_Railslide);

@@ -172,11 +172,11 @@ void cFEStateMainMenu::onWidgetEvent(cUIThing* widget, unsigned int event)
         cBENewRaceInterface* newRace = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
         switch (widget->getMiscData()) {
         case 0xB:
-            newRace->setGamePath(static_cast<eBEGamePath>(0));
+            newRace->setGamePath(kGAMEPATH_WORLDCIRCUIT);
             mGoToNextState = true;
             break;
         case 9:
-            newRace->setGamePath(static_cast<eBEGamePath>(1));
+            newRace->setGamePath(kGAMEPATH_SINGLEEVENT);
             mGoToNextState = true;
             // The second store never changes anything; retail still has the test.
             if (mHackCheatTotal < 7) {
@@ -184,11 +184,11 @@ void cFEStateMainMenu::onWidgetEvent(cUIThing* widget, unsigned int event)
             }
             break;
         case 0x16:
-            newRace->setGamePath(static_cast<eBEGamePath>(2));
+            newRace->setGamePath(kGAMEPATH_MULTIPLAYER);
             mGoToNextState = true;
             break;
         case 0x31:
-            newRace->setGamePath(static_cast<eBEGamePath>(2));
+            newRace->setGamePath(kGAMEPATH_MULTIPLAYER);
             cCommSystem::construct();
             LobbyMan::func_0025B650();
             BuddyMan::func_00260F80();

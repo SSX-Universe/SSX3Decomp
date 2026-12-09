@@ -37,7 +37,7 @@ int cGraphicsMan::GetTextureID(char* name)
     for (int file = 0; file < mNumTextureFiles; file++) {
         SHAPE* shape = SHAPE_locatez(const_cast<char*>(mTextureFiles[file]), mTexRefs + mNumTexRefs * 0xC + 4);
         if (shape) {
-            refs[mNumTexRefs].TextureID = AddTexture(shape, "charshp", static_cast<eGMTexLockType>(0), true, -1);
+            refs[mNumTexRefs].TextureID = AddTexture(shape, "charshp", GM_TEXTYPE_DYNAMIC, true, -1);
             return refs[mNumTexRefs++].TextureID;
         }
     }

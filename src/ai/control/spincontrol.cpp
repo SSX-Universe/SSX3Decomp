@@ -57,7 +57,7 @@ void cSpinControl::gainFocus(eControlState prev)
         float attrib = static_cast<cBEStatInterface*>(cBE::getBE()->getInterface(kInt_Stat))
                            ->getSpinAttrib(AIIndex, mForcedAttribLevel);
         float speed = (attrib * 0.50025916f + 1.0f) * (FlipAngVel >? SpinAngVel) * 0.1428493f;
-        RiderAnim->getCurrentAnimSequence(static_cast<tAIAnimSequencerID>(2))->setTimeScale(speed);
+        RiderAnim->getCurrentAnimSequence(kSEQR_Body)->setTimeScale(speed);
         AirAdjState = kAS_Spin;
     } else {
         AirAdjState = kAS_AirAdj;
@@ -72,7 +72,7 @@ INCLUDE_ASM("ai/control/spincontrol", loseFocus__12cSpinControl13eControlState);
 #ifdef SKIP_ASM
 void cSpinControl::loseFocus(eControlState next)
 {
-    RiderAnim->blendOutAll(static_cast<tAIAnimSequencerID>(1), 0.33f);
+    RiderAnim->blendOutAll(kSEQR_Graft, 0.33f);
     {
         cRider* rider = this;
         rider->PrewindSpin.Terminus = 0.0f;

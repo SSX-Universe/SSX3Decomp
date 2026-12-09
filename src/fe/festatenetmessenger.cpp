@@ -95,7 +95,7 @@ void cFEStateNetMessenger::onCreateScreen()
     cUIEngine* engine = mpEngine;
     mpScreen = engine->addScreenByHashName(this, GetHashValue32("279EAMessenger"), 0);
     if (mpScreen) {
-        mpScreen->playFrame(0, static_cast<cUIThread::tType>(0));
+        mpScreen->playFrame(0, cUIThread::kTHREAD_PRIMARY);
         func_001A5898();
         func_001A6978();
     }
@@ -232,7 +232,7 @@ void cFEStateNetMessenger::onWidgetEvent(cUIThing* widget, unsigned int event)
         static_cast<cKeyboardPopup*>(Unknown69C)->mbReferEventsToParent = 1;
         static_cast<cKeyboardPopup*>(Unknown69C)->mbDisableForFirst = true;
         static_cast<cKeyboardPopup*>(Unknown69C)->setIncludeKey(eKeyboard_SPACE, true, eKeyStateType_Both);
-        static_cast<cKeyboardPopup*>(Unknown69C)->setIncludeKey(static_cast<eScreenFullKeyboard>(0x35), false,
+        static_cast<cKeyboardPopup*>(Unknown69C)->setIncludeKey(eKeyboard_APOS, false,
                                                                 eKeyStateType_Both);
         break;
     case cUIState::kONNEXT: {
@@ -1306,7 +1306,7 @@ void cFEStateReadMessagePopup::onCreateScreen()
     cUIEngine* engine = mpEngine;
     mpScreen = engine->addScreenByHashName(this, GetHashValue32("282ReadPrivateMessage"), 0);
     if (mpScreen) {
-        mpScreen->playFrame(0, static_cast<cUIThread::tType>(0));
+        mpScreen->playFrame(0, cUIThread::kTHREAD_PRIMARY);
     }
     cUIScrollBar* slider = static_cast<cUIScrollBar*>(
         mpScreen->getObjectByHashName(GetHashValue32("AgreementSlider")));

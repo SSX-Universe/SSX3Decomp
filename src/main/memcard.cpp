@@ -71,7 +71,7 @@ INCLUDE_ASM("main/memcard", isManagerLoaded__17cMCOverlayManager);
 #ifdef SKIP_ASM
 bool cMCOverlayManager::isManagerLoaded()
 {
-    return mState == static_cast<tMCOverlayManagerState>(0x23);
+    return mState == kMCOverlay_LoadDone;
 }
 #endif
 

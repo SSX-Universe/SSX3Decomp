@@ -237,7 +237,7 @@ INCLUDE_ASM("visualfx/boardsparkfx", render__13cBoardSparkFX);
 void cBoardSparkFX::render()
 {
     if (mEmitter->getEnabledCount() > 0) {
-        mEmitter->render(static_cast<eGMDrawLayer>(7));
+        mEmitter->render(GM_DRAWLAYER_TRACK_MODELS);
     }
     if (mRenderSparks) {
         cGraphicsMan::TheGraphicsMan->PushDrawState();

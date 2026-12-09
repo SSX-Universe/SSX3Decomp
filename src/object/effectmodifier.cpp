@@ -285,7 +285,7 @@ INCLUDE_ASM("object/effectmodifier", render__24cDynamicParticleModifier);
 void cDynamicParticleModifier::render()
 {
     if (!Complete) {
-        Emitter.render(static_cast<eGMDrawLayer>(7));
+        Emitter.render(GM_DRAWLAYER_TRACK_MODELS);
     }
 }
 #endif

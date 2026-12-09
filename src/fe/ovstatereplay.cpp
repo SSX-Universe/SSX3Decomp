@@ -220,7 +220,7 @@ void cOVState_SAVEREPLAY::onWidgetEvent(cUIThing* widget, unsigned int event)
                     SSXApp->getGame()->getReplay()->purgeSave();
                     mIsReplayAlloc = false;
                 }
-                manager->writeSetFileType(static_cast<tMCFileType>(0), -1);
+                manager->writeSetFileType(kMCFileType_Replay, -1);
                 mState = 3;
                 mIsProcessing = true;
                 mIsSavePressed = true;
@@ -232,7 +232,7 @@ void cOVState_SAVEREPLAY::onWidgetEvent(cUIThing* widget, unsigned int event)
         if (mIsProcessing != true && mState != 6) {
             mIsCancelPressed = true;
             if (mState == 0 || mState == 2 || mState == 1) {
-                manager->SetState(static_cast<tMCOverlayManagerState>(0));
+                manager->SetState(kMCOverlay_Idle);
             }
             mState = 6;
         }
@@ -248,7 +248,7 @@ void cOVState_SAVEREPLAY::onWidgetEvent(cUIThing* widget, unsigned int event)
                     mIsProcessing = true;
                     mState = 4;
                     manager->SetAction(kMCOVAction_LoadSave);
-                    manager->SetState(static_cast<tMCOverlayManagerState>(0x18));
+                    manager->SetState(kMCOverlay_DeleteConfirm);
                 }
             }
         }
@@ -463,7 +463,7 @@ void cOVState_SAVEOPTIONS::onWidgetEvent(cUIThing* widget, unsigned int event)
             if (status == 3) {
                 mSlot = widget->getMiscData();
                 manager->mFileCursor = mSlot;
-                manager->writeSetFileType(static_cast<tMCFileType>(2), -1);
+                manager->writeSetFileType(kMCFileType_Settings, -1);
                 mIsProcessing = true;
                 mState = status;
                 mIsSavePressed = true;
@@ -475,7 +475,7 @@ void cOVState_SAVEOPTIONS::onWidgetEvent(cUIThing* widget, unsigned int event)
         if (mIsProcessing != true && mState != 6) {
             mIsCancelPressed = true;
             if (mState == 0 || mState == 2 || mState == 1) {
-                manager->SetState(static_cast<tMCOverlayManagerState>(0));
+                manager->SetState(kMCOverlay_Idle);
             }
             mState = 6;
         }
@@ -491,7 +491,7 @@ void cOVState_SAVEOPTIONS::onWidgetEvent(cUIThing* widget, unsigned int event)
                     mIsProcessing = true;
                     mState = 4;
                     manager->SetAction(kMCOVAction_LoadSave);
-                    manager->SetState(static_cast<tMCOverlayManagerState>(0x18));
+                    manager->SetState(kMCOverlay_DeleteConfirm);
                 }
             }
         }

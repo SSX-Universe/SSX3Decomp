@@ -55,7 +55,7 @@ tFlagState::tFlagState(tMakeFlagData* data)
 INCLUDE_ASM("object/flagnode", __9cFlagNodeiP15tInstanceRecordP13tMakeFlagData);
 #ifdef SKIP_ASM
 cFlagNode::cFlagNode(const int id, tInstanceRecord* instance, tMakeFlagData* data)
-    : cInstanceNode(id, static_cast<tObjNodeType>(0xA), instance)
+    : cInstanceNode(id, ATYPE_FLAG, instance)
 {
     instance->m_iFlags = (instance->m_iFlags & ~2u) | 4;
     tFlagState state(data);
