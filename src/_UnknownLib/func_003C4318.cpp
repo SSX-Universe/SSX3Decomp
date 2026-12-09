@@ -22,14 +22,14 @@ extern tUnknownVoiceRecord D_0050BB98[];
 // The frame a voice has reached: the rendermode picks which kind of voice it is (SPU, IOP CPU or main CPU).
 int SNDPLATFORM_getcurframe(int key)
 {
-    tUnknownVoicePair* pairs = reinterpret_cast<tUnknownVoicePair*>(D_0050BB98);
+    CHANPUB* channel = &sndgs.chan[key];
     tUnknownVoiceRecord* rec = &D_0050BB98[key];
-    unsigned int mode = sndgs.chan[key].rendermode;
+    unsigned int mode = channel->rendermode;
     if (mode & 0x8) {
-        return (unsigned int)((pairs[key - 0xCB].Value - rec->Start) * 0x1C) >> 4;
+        return (unsigned int)((((tUnknownVoicePair*)D_0050BB98)[key - 0xCB].Value - rec->Start) * 0x1C) >> 4;
     }
     if (mode & 0x100) {
-        return pairs[key - sndgs.sso.set.voicesspu - 0x9B].Value;
+        return ((tUnknownVoicePair*)D_0050BB98)[key - sndgs.sso.set.voicesspu - 0x9B].Value;
     }
     return func_003C8A40(key - (sndgs.sso.set.voicesspu + sndgs.sso.set.voicesiopcpu));
 }
