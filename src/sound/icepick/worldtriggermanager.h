@@ -4,6 +4,14 @@
 #include "common.h"
 #include "vector.h"
 
+// World audio triggers (PSP names). The trigger list itself is level data, so only the values the code tests are
+// declared: NONE is what a free instance holds, and AdvancedTriggerToPatch hands PA_Trigger (77 in both builds) to
+// the speech system. The PSP's other 93 level triggers are not declared (no PS2 evidence).
+enum eAudioTrigger {
+    kAUDIO_TRIGGER_NONE = 0,
+    kAUDIO_TRIGGER_PA_Trigger = 77,
+};
+
 enum eTriggerType {
     eTRIGGERTYPE_None = 0,
     eTRIGGERTYPE_Banked = 1,

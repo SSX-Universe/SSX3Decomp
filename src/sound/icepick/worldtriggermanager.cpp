@@ -39,7 +39,7 @@ cWorldTriggerInstance::cWorldTriggerInstance()
     m_bInUse = false;
     m_iObjectRef = 0;
     m_iVolNum = 0;
-    m_eAudioTrigger = 0;
+    m_eAudioTrigger = kAUDIO_TRIGGER_NONE;
     m_fVolume = 0.0f;
     m_bPositional = false;
     m_vPosition.x = 0.0f;
@@ -534,7 +534,7 @@ bool cWorldTriggerManager::AdvancedTriggerToPatch(int trigger, int& patch, int& 
     patch = 0;
     instance = 0;
     flag = false;
-    if (trigger == 77) {
+    if (trigger == kAUDIO_TRIGGER_PA_Trigger) {
         flag = true;
         result = cAudioInterface::bxAudio()->func_002A34D0(0, true, viewPort);
     }
