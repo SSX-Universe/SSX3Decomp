@@ -11,12 +11,12 @@ Snapshot as of 2026-12-10.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 13,102 | 93.15% |
+| Matching | 13,103 | 93.16% |
 | Partial | 410 | 2.92% |
-| Not started | 553 | 3.93% |
+| Not started | 552 | 3.92% |
 | **Total** | **14,065** | |
 
-Code matched: 2,237,792 of 3,138,796 bytes (71.29%).
+Code matched: 2,239,360 of 3,138,796 bytes (71.34%).
 
 Not counted above: 1,041 functions (194,708 bytes) in asm segments with no source file. They are the Sony SDK libraries, the toolchain's libc and libgcc, and hand-written assembly, which stay asm (see the roadmap in AGENTS.md).
 
@@ -38,8 +38,8 @@ Only files with at least one Matching or Partial function are listed here; files
 | `render/graphicsman` | 115 | 0 | 0 | 115 |
 | `wscript/wscriptfunc` | 109 | 6 | 0 | 115 |
 | `camera/race/racealgorithms` | 109 | 4 | 0 | 113 |
+| `render/ps2graphicsman` | 81 | 29 | 23 | 133 |
 | `wscript/wscriptman` | 108 | 2 | 1 | 111 |
-| `render/ps2graphicsman` | 80 | 29 | 24 | 133 |
 | `ai/rider` | 99 | 6 | 1 | 106 |
 | `sound/ssxSpeech` | 101 | 1 | 0 | 102 |
 | `be/beintreward` | 101 | 0 | 0 | 101 |
@@ -24144,7 +24144,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `render/ps2graphicsman`
 
-80 matching, 29 partial, 24 not started (133 total)
+81 matching, 29 partial, 23 not started (133 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -24183,6 +24183,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `tUnknownTenVec3::tUnknownTenVec3(float, float, float, float, float, float, float, float, float, float, float, float, float, float, float, float, float, float, float, float, float, float, float, float, float, float, float, float, float, float)` | Matching | 100.00% | 256 |
 | `cPS2GraphicsMan::SetViewportZBias(float, t4Vector const &)` | Matching | 99.98% | 480 |
 | `cPS2GraphicsMan::GetMeshQuad(tInstanceRecord const *, int, t3Vector *, t2Vector *, tARGB *)` | Matching | 99.98% | 408 |
+| `cPS2GraphicsMan::SetViewportPerspective(float, float, float)` | Matching | 99.97% | 1568 |
 | `cPS2GridMesh::Update(t3Vector *)` | Partial | 99.73% | 296 |
 | `cPS2GridMesh::Update(t2Vector *)` | Partial | 99.72% | 288 |
 | `cPS2GraphicsMan::DrawFrame` | Matching | 99.46% | 736 |
