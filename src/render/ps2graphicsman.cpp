@@ -563,7 +563,75 @@ INCLUDE_ASM("render/ps2graphicsman", DrawString3D__15cPS2GraphicsManR5cFontffPCc
 
 INCLUDE_ASM("render/ps2graphicsman", DrawString3D__15cPS2GraphicsManR5cFontffPCUsffffRC5tARGBf);
 
-INCLUDE_ASM("render/ps2graphicsman", func_00379860);
+INCLUDE_ASM("render/ps2graphicsman", func_00379860__15cPS2GraphicsManiPC18tUnknownMenuVertex);
+#ifdef SKIP_ASM
+extern char D_12B0[];
+extern char D_12B8[];
+extern int D_004A4380;
+
+// 74.88%, see docs/problematic_functions.md.
+// Draws a strip of menu vertices in packets of at most 0x48, each overlapping the last by two.
+void cPS2GraphicsMan::func_00379860(int numVertices, const tUnknownMenuVertex* vertices)
+{
+    unsigned int microAddr = (D_004A4380 != 0 ? reinterpret_cast<unsigned int>(D_12B0) : reinterpret_cast<unsigned int>(D_12B8)) >> 3;
+    D_004A4380 = 0;
+    m_pCurrentDrawState->Unknown0[0] = (m_pCurrentDrawState->Unknown0[0] & ~0x3C0) | 0xC0;
+    m_pCurrentDrawState->UnknownC &= 0xC0000000;
+    if (Unknown6B90 == 0) {
+        func_0037D968();
+    }
+    int gsReg0;
+    int tag;
+    if (m_pCurrentDrawState->m_textureState.m_texid[0] >= 0) {
+        gsReg0 = 0x5C;
+        tag = 0x412;
+    } else {
+        gsReg0 = 0x4C;
+        tag = 0x41F;
+    }
+    tUnknownScratchpadRing* ring = D_004A4474;
+    unsigned long* start = VifPtr;
+    char* out = ring->func_0038F460(reinterpret_cast<char*>(VifPtr), -1, 0);
+    char* limit = out + ring->DefaultSize * 16;
+    unsigned long gifTag = (static_cast<unsigned long>(gsReg0) << 47) | (0x8000UL << 31);
+    unsigned long mscal = static_cast<unsigned long>(microAddr | 0x14000000) << 32;
+    while (numVertices >= 3) {
+        int n = numVertices < 0x49 ? numVertices : 0x48;
+        int quads = n * 3;
+        numVertices -= n;
+        if (!(out + (quads + 5) * 16 < limit)) {
+            VifPtr = reinterpret_cast<unsigned long*>(ring->func_0038F668(out, 4));
+            out = ring->func_0038F460(reinterpret_cast<char*>(VifPtr), -1, 0);
+            limit = out + ring->DefaultSize * 16;
+        }
+        unsigned long* q = reinterpret_cast<unsigned long*>(out);
+        q[0] = (quads + 4) | 0x10000000;
+        q[1] = 0;
+        q[2] = 0;
+        q[3] = static_cast<unsigned long>(((quads + 2) << 16) | 0x6C008000) << 32;
+        q[4] = (n | 0x8000) | gifTag | (0xC000UL << 46);
+        q[5] = tag;
+        q[6] = quads;
+        q[7] = 0;
+        q += 8;
+        tUnknownMenuVertex* dst = reinterpret_cast<tUnknownMenuVertex*>(q);
+        for (int i = 0; i < n; i++) {
+            dst[i] = vertices[i];
+        }
+        q += quads * 2;
+        vertices = reinterpret_cast<const tUnknownMenuVertex*>(reinterpret_cast<const char*>(vertices) + n * 0x30 - 0x60);
+        numVertices += 2;
+        q[0] = 0;
+        q[1] = mscal;
+        out = reinterpret_cast<char*>(q + 2);
+    }
+    VifPtr = reinterpret_cast<unsigned long*>(ring->func_0038F668(out, 4));
+    AddDMAToWorld(start, VifPtr, false);
+    VifPtr += 2;
+    m_pCurrentDrawState->Unknown0[0] &= ~0x3C0;
+    m_pCurrentDrawState->UnknownC &= 0xC0000000;
+}
+#endif
 
 INCLUDE_ASM("render/ps2graphicsman", RenderIndexedTriList__15cPS2GraphicsManiiPCUcPC8t3VectorPC8t2VectorPC5tARGBRC8t3Vector);
 

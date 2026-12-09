@@ -157,6 +157,9 @@ public:
     // Unnamed: the cSpeedBoostFX render fills numVertices strip vertices in the returned buffer, then calls
     // func_0037A430 to send them (the PSP allocates a deferred vertex buffer and calls AddFormattedTriStrip).
     struct tUnknownMenuVertex* func_0037A260(int numVertices);
+    // Draws numVertices menu vertices (0x30 bytes each) as a triangle strip, at most 0x48 to a packet; the packets
+    // overlap by two vertices. Unnamed.
+    void func_00379860(int numVertices, const struct tUnknownMenuVertex* vertices);
     void func_0037A430();
     void func_0037D968();
     // Unnamed: draws one wake segment, between lines seg and nextSeg (RenderBoardWake calls it per segment).
