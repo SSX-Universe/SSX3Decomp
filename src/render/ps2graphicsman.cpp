@@ -526,7 +526,145 @@ void cPS2GraphicsMan::SetViewportZBias(float bias, const t4Vector& pos)
 }
 #endif
 
-INCLUDE_ASM("render/ps2graphicsman", SetViewportOrthographic__15cPS2GraphicsManffffffbb);
+// The z buffer format's depth range. No PSP counterpart (the PSP has one depth format); a reference-taking inline
+// (DevvyDont's ZScale) keeps retail's register allocation in SetViewportOrthographic.
+static inline void ZBufferRange(int format, float& range)
+{
+    if (format == 0x31) {
+        range = 16777215.0f;
+    } else {
+        range = 65535.0f;
+    }
+}
+
+INCLUDE_ASM("render/ps2graphicsman", SetViewportOrthographic__15cPS2GraphicsManffffffbT7);
+#ifdef SKIP_ASM
+// Sets an orthographic projection mapping the box at (left, top), right wide and bottom high, onto the top
+// viewport, and rebuilds the same transforms as SetViewportPerspective. The two flags are unused on the PS2.
+// Ported from DevvyDont's matching body (statement order kept).
+void cPS2GraphicsMan::SetViewportOrthographic(float left, float top, float right, float bottom, float nearZ, float farZ,
+                                              bool unknown1, bool unknown2)
+{
+    sViewportStack* viewport = &ViewportStack[mViewportStackIdx];
+    viewport->Unknown020 = 1;
+    viewport->NearZ = nearZ;
+    viewport->FarZ = farZ;
+    float x = ViewportStack[mViewportStackIdx].Window.X;
+    float y = ViewportStack[mViewportStackIdx].Window.Y;
+    float w = ViewportStack[mViewportStackIdx].Window.W;
+    float h = ViewportStack[mViewportStackIdx].Window.H;
+    float zMax;
+    ZBufferRange(Unknown5A40, zMax);
+    float offX = 32768.0f - (float)(GetScreenWidth() * 8);
+    float offY = 32768.0f - (float)(GetScreenHeight() * 8);
+    float sx = w / right * 16.0f;
+    float sy = h / bottom * 16.0f;
+    float zz = -zMax / (farZ - nearZ);
+    float zOffset = -farZ * zz;
+    Unknown6AF0.Unknown00[0][0] = sx;
+    Unknown6AF0.Unknown00[1][0] = 0.0f;
+    Unknown6AF0.Unknown00[2][0] = 0.0f;
+    Unknown6AF0.Unknown00[3][0] = x * 16.0f - sx * left + offX;
+    Unknown6AF0.Unknown00[0][1] = 0.0f;
+    Unknown6AF0.Unknown00[1][1] = sy;
+    Unknown6AF0.Unknown00[2][1] = 0.0f;
+    Unknown6AF0.Unknown00[3][1] = y * 16.0f - sy * top + offY;
+    Unknown6AF0.Unknown00[0][2] = 0.0f;
+    Unknown6AF0.Unknown00[1][2] = 0.0f;
+    Unknown6AF0.Unknown00[2][2] = zz;
+    Unknown6AF0.Unknown00[3][2] = zOffset;
+    Unknown6AF0.Unknown00[0][3] = 0.0f;
+    Unknown6AF0.Unknown00[1][3] = 0.0f;
+    Unknown6AF0.Unknown00[2][3] = 0.0f;
+    Unknown6AF0.Unknown00[3][3] = 1.0f;
+    Unknown6B70.x = x * 16.0f + offX;
+    Unknown6B70.y = y * 16.0f + offY;
+    Unknown6B70.z = zz * nearZ + zOffset;
+    Unknown6B70.w = 1.0f;
+    Unknown6B80.x = (x + w) * 16.0f + offX;
+    Unknown6B80.y = (y + h) * 16.0f + offY;
+    Unknown6B80.z = zz * farZ + zOffset;
+    Unknown6B80.w = 1.0f;
+    Unknown6B90 = 0;
+    float zScale;
+    float zCentre;
+    if (Unknown5A40 == 0x31) {
+        zScale = -8388467.5f;
+        zCentre = 8388467.5f;
+    } else {
+        zScale = -32767.5f;
+        zCentre = 32767.5f;
+    }
+    float px = 2.0f / right;
+    float py = 2.0f / bottom;
+    float width = (float)GetScreenWidth();
+    float cx = (w * 0.5f - width * 0.5f) + x;
+    float height = (float)GetScreenHeight();
+    float cy = (h * 0.5f - height * 0.5f) + y;
+    float zA = 2.0f / (farZ - nearZ);
+    float zB = -(farZ + nearZ) / (farZ - nearZ);
+    Unknown5860.Unknown00[0][0] = px;
+    Unknown5860.Unknown00[0][1] = 0.0f;
+    Unknown5860.Unknown00[0][2] = 0.0f;
+    Unknown5860.Unknown00[0][3] = 0.0f;
+    Unknown5860.Unknown00[1][0] = 0.0f;
+    Unknown5860.Unknown00[1][1] = py;
+    Unknown5860.Unknown00[1][2] = 0.0f;
+    Unknown5860.Unknown00[1][3] = 0.0f;
+    Unknown5860.Unknown00[2][0] = 0.0f;
+    Unknown5860.Unknown00[2][1] = 0.0f;
+    Unknown5860.Unknown00[2][2] = zA;
+    Unknown5860.Unknown00[2][3] = 0.0f;
+    Unknown5860.Unknown00[3][0] = -1.0f;
+    Unknown5860.Unknown00[3][1] = -1.0f;
+    Unknown5860.Unknown00[3][2] = zB;
+    Unknown5860.Unknown00[3][3] = 1.0f;
+    Unknown58E0.x = w * 0.5f;
+    Unknown58E0.y = h * 0.5f;
+    Unknown58E0.z = zScale;
+    Unknown58E0.w = 0.0f;
+    float tx = (cx + 2047.5f) - left * w / right;
+    float ty = (cy + 2047.5f) - top * h / bottom;
+    Unknown58F0.x = tx;
+    Unknown58F0.y = ty;
+    Unknown58F0.z = zCentre;
+    Unknown58F0.w = 0.0f;
+    float gw = 2048.0f - 2.0f * EA::Math::fAbs(cx);
+    float gh = 2048.0f - 2.0f * EA::Math::fAbs(cy);
+    float gx = w / gw;
+    float gy = h / gh;
+    Unknown57C0.Unknown00[0][0] = gx * px;
+    Unknown57C0.Unknown00[0][1] = 0.0f;
+    Unknown57C0.Unknown00[0][2] = 0.0f;
+    Unknown57C0.Unknown00[0][3] = 0.0f;
+    Unknown57C0.Unknown00[1][0] = 0.0f;
+    Unknown57C0.Unknown00[1][1] = gy * py;
+    Unknown57C0.Unknown00[1][2] = 0.0f;
+    Unknown57C0.Unknown00[1][3] = 0.0f;
+    Unknown57C0.Unknown00[2][0] = 0.0f;
+    Unknown57C0.Unknown00[2][1] = 0.0f;
+    Unknown57C0.Unknown00[2][2] = zA;
+    Unknown57C0.Unknown00[2][3] = 0.0f;
+    Unknown57C0.Unknown00[3][0] = -gx;
+    Unknown57C0.Unknown00[3][1] = -gy;
+    Unknown57C0.Unknown00[3][2] = zB;
+    Unknown57C0.Unknown00[3][3] = 1.0f;
+    Unknown5840.x = gw * 0.5f;
+    Unknown5840.y = gh * 0.5f;
+    Unknown5840.z = zScale;
+    Unknown5840.w = 0.0f;
+    Unknown5850.x = tx;
+    Unknown5850.y = ty;
+    Unknown5850.z = zCentre;
+    Unknown5850.w = 0.0f;
+    func_00376938(x, y, w, h);
+    Unknown5910 = 40000.0f;
+    Unknown5920.x = 1023.0f;
+    Unknown5920.y = 0.0f;
+    Unknown5920.z = 0.0f;
+    Unknown5920.w = 1023.0f / 40000.0f;
+}
+#endif
 
 INCLUDE_ASM("render/ps2graphicsman", SetTVDisplayFormat__15cPS2GraphicsMan15GMDisplayFormat);
 #ifdef SKIP_ASM
