@@ -13,7 +13,8 @@ Agents talk to it through scripts/agent_client.py; the reviewer uses scripts/rev
 State is kept in tools/decomp_server/state.db (git-ignored).
 
 API (JSON):
-    GET  /api/next?agent=NAME[&task=ID]       claim the next open task, or task ID (open or stuck), or re-get your current one
+    GET  /api/next?agent=NAME[&task=ID][&prefer=partials]   claim the next open task (fresh ones first; partials
+         first for &prefer=partials or agents in DECOMP_PARTIAL_AGENTS), or task ID (open or stuck), or re-get your current one
     GET  /api/task/ID                         task details
     GET  /api/tasks?state=open&limit=N        tasks in queue order (read-only); add &agent=NAME, e.g. state=claimed
     POST /api/task/ID/submit                  {agent, branch, commit, matched, percent, notes,
@@ -274,6 +275,28 @@ def init_queue():
     stats(conn)
 
 
+# Agents that work on partials: /api/next gives them partial tasks first (everyone else gets fresh ones first).
+PARTIAL_AGENTS = set(filter(None, os.environ.get("DECOMP_PARTIAL_AGENTS", "").split(",")))
+_partial_cache = [0.0, set()]
+
+
+def load_partial_symbols():
+    """Symbols that are partial on main (partial_symbols.txt, written by scripts/matching_report.py), cached."""
+    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "partial_symbols.txt")
+    try:
+        mtime = os.path.getmtime(path)
+    except OSError:
+        return set()
+    if mtime != _partial_cache[0]:
+        syms = set()
+        for line in open(path, encoding="utf-8"):
+            parts = line.split()
+            if len(parts) == 2:
+                syms.add(parts[1])
+        _partial_cache[:] = [mtime, syms]
+    return _partial_cache[1]
+
+
 def expire_leases(conn):
     cutoff = time.time() - LEASE_SECONDS
     for row in conn.execute("SELECT id, agent FROM tasks WHERE state='claimed' AND claimed_at < ?", (cutoff,)).fetchall():
@@ -325,7 +348,7 @@ class Handler(BaseHTTPRequestHandler):
             conn = db()
             try:
                 if url.path == "/api/next":
-                    return self.next_task(conn, q.get("agent", "anonymous"), q.get("task"))
+                    return self.next_task(conn, q.get("agent", "anonymous"), q.get("task"), q.get("prefer"))
                 if parts[:2] == ["api", "task"] and len(parts) == 3:
                     row = conn.execute("SELECT * FROM tasks WHERE id=?", (parts[2],)).fetchone()
                     return self.reply(200, task_dict(row)) if row else self.reply(404, {"error": "no such task"})
@@ -393,7 +416,7 @@ class Handler(BaseHTTPRequestHandler):
                 conn.commit()
                 conn.close()
 
-    def next_task(self, conn, agent, want=None):
+    def next_task(self, conn, agent, want=None, prefer=None):
         expire_leases(conn)
         row = conn.execute("SELECT * FROM tasks WHERE state='claimed' AND agent=?", (agent,)).fetchone()
         if row is None:
@@ -415,7 +438,12 @@ class Handler(BaseHTTPRequestHandler):
                 if row is None:
                     return self.reply(409, {"error": f"task {want} is not open or stuck"})
             else:
-                row = conn.execute("SELECT * FROM tasks WHERE state='open' ORDER BY priority, id LIMIT 1").fetchone()
+                # Fresh (never-started) tasks first, then partials; partials workers (PARTIAL_AGENTS, or
+                # &prefer=partials) get partials first. A partial is a symbol in partial_symbols.txt.
+                partial_first = agent in PARTIAL_AGENTS or prefer == "partials"
+                psyms = load_partial_symbols()
+                rows = conn.execute("SELECT * FROM tasks WHERE state='open' ORDER BY priority, id").fetchall()
+                row = next((r for r in rows if (r["symbol"] in psyms) == partial_first), rows[0] if rows else None)
                 if row is None:
                     return self.reply(200, {"task": None, "message": "queue is empty"})
             conn.execute("UPDATE tasks SET state='claimed', agent=?, claimed_at=?, attempts=attempts+1 WHERE id=?",
