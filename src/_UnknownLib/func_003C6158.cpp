@@ -8,35 +8,40 @@ INCLUDE_ASM("_UnknownLib/func_003C6158", SNDI_validrendermode__FPiP15SNDIPATCHHE
 int SNDI_validrendermode(int* index, SNDIPATCHHEADER* patch)
 {
     int result = 0;
-    for (; *index < sndgs.sso.set.numrendermodes; (*index)++) {
-        int wanted = patch->rendermode;
-        int mode = sndgs.sso.set.rendermode[*index] & 0x71C;
-        if ((wanted & 0x71C) == 0) {
-            result = mode;
-        } else {
-            result = (wanted & 0xFFFF) & mode;
-            if (result == 0) {
-                continue;
+    while (*index < sndgs.sso.set.numrendermodes) {
+        int modeKind = sndgs.sso.set.rendermode[*index] & 0x71C;
+        if (patch->rendermode & 0x71C) {
+            result = patch->rendermode & modeKind;
+            if (result != 0) {
+                goto kindOk;
             }
-        }
-        int wanted2 = wanted & 0xE0;
-        int mode2 = sndgs.sso.set.rendermode[*index] & 0xE0;
-        if (wanted2 == 0) {
-            result |= mode2;
+            goto next;
         } else {
-            int both = patch->rendermode & mode2;
-            result |= both;
-            if (both == 0) {
+            result = modeKind;
+        }
+    kindOk : {
+        int modeFormat = sndgs.sso.set.rendermode[*index] & 0xE0;
+        if (patch->rendermode & 0xE0) {
+            int formatMatch = patch->rendermode & modeFormat;
+            result |= formatMatch;
+            if (formatMatch == 0) {
                 result = 0;
-                continue;
+                goto next;
             }
+        } else {
+            result |= modeFormat;
         }
+    }
         if (patch->numchan != 1 && (result & 0x80)) {
             result = 0;
-        } else if (result != 0) {
-            (*index)++;
-            return result;
+            goto next;
         }
+        if (result) {
+            (*index)++;
+            break;
+        }
+    next:
+        (*index)++;
     }
     return result;
 }
