@@ -119,10 +119,12 @@ void cBoardWakeFX::fillCurrentSeg(const t4Vector& pos, const t4Vector& unused, f
 {
     float noise = perlinNoise(mWakeRandomnessSeed, 3);
     tWakeLine& line = mWakeLines[mCurrentWakeLine];
+    float speed = mWakeParams.mSpeed * (noise * 0.25f + 1.0f);
     line.mAge = 0.0f;
     line.mVel[0] = t4Vector::Zero;
-    float speed = mWakeParams.mSpeed * (noise * 0.25f + 1.0f);
-    line.mAngleCorrection = (-mWakeParams.mForward * ~Velocity - -Velocity) * 0.85f;
+    const t4Vector& forward = -mWakeParams.mForward * ~Velocity;
+    const t4Vector& back = -Velocity;
+    line.mAngleCorrection = (forward - back) * 0.85f;
     for (int i = 0; i < mWakeLineSegs; i++) {
         float t = static_cast<float>(i) / static_cast<float>(mWakeLineSegs - 1);
         float side = t * t;
