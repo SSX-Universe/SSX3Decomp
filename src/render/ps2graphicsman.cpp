@@ -1,4 +1,5 @@
 #include "common.h"
+#include "render/dmautil.h"
 #include "render/ps2graphicsman.h"
 #include <stdio.h>
 #include "render/ps2gridmesh.h"
@@ -856,7 +857,46 @@ bool cPS2GraphicsMan::func_0037BD38(int frameFormat, int zFormat)
 
 INCLUDE_ASM("render/ps2graphicsman", func_0037BD98__15cPS2GraphicsManiiiiiiiibT9i);
 
-INCLUDE_ASM("render/ps2graphicsman", func_0037C198);
+INCLUDE_ASM("render/ps2graphicsman", func_0037C198__15cPS2GraphicsManPCi);
+#ifdef SKIP_ASM
+// 88.62%, see docs/problematic_functions.md.
+// Sets one 3-bit field per nibble of Unknown59E0 from 16 ints, then clears each nibbles top bit.
+void cPS2GraphicsMan::func_0037C198(const int* fields)
+{
+    Unknown59E0 = (Unknown59E0 & ~(7UL << 0)) | (static_cast<unsigned long>(fields[0] & 7) << 0);
+    Unknown59E0 = (Unknown59E0 & ~(7UL << 4)) | (static_cast<unsigned long>(fields[1] & 7) << 4);
+    Unknown59E0 = (Unknown59E0 & ~(7UL << 8)) | (static_cast<unsigned long>(fields[2] & 7) << 8);
+    Unknown59E0 = (Unknown59E0 & ~(7UL << 12)) | (static_cast<unsigned long>(fields[3] & 7) << 12);
+    Unknown59E0 = (Unknown59E0 & ~(7UL << 16)) | (static_cast<unsigned long>(fields[4] & 7) << 16);
+    Unknown59E0 = (Unknown59E0 & ~(7UL << 20)) | (static_cast<unsigned long>(fields[5] & 7) << 20);
+    Unknown59E0 = (Unknown59E0 & ~(7UL << 24)) | (static_cast<unsigned long>(fields[6] & 7) << 24);
+    Unknown59E0 = (Unknown59E0 & ~(7UL << 28)) | (static_cast<unsigned long>(fields[7] & 7) << 28);
+    Unknown59E0 = (Unknown59E0 & ~(7UL << 32)) | (static_cast<unsigned long>(fields[8] & 7) << 32);
+    Unknown59E0 = (Unknown59E0 & ~(7UL << 36)) | (static_cast<unsigned long>(fields[9] & 7) << 36);
+    Unknown59E0 = (Unknown59E0 & ~(7UL << 40)) | (static_cast<unsigned long>(fields[10] & 7) << 40);
+    Unknown59E0 = (Unknown59E0 & ~(7UL << 44)) | (static_cast<unsigned long>(fields[11] & 7) << 44);
+    Unknown59E0 = (Unknown59E0 & ~(7UL << 48)) | (static_cast<unsigned long>(fields[12] & 7) << 48);
+    Unknown59E0 = (Unknown59E0 & ~(7UL << 52)) | (static_cast<unsigned long>(fields[13] & 7) << 52);
+    Unknown59E0 = (Unknown59E0 & ~(7UL << 56)) | (static_cast<unsigned long>(fields[14] & 7) << 56);
+    Unknown59E0 = (Unknown59E0 & ~(7UL << 60)) | (static_cast<unsigned long>(fields[15] & 7) << 60);
+    Unknown59E0 &= ~(1UL << 3);
+    Unknown59E0 &= ~(1UL << 7);
+    Unknown59E0 &= ~(1UL << 11);
+    Unknown59E0 &= ~(1UL << 15);
+    Unknown59E0 &= ~(1UL << 19);
+    Unknown59E0 &= ~(1UL << 23);
+    Unknown59E0 &= ~(1UL << 27);
+    Unknown59E0 &= ~(1UL << 31);
+    Unknown59E0 &= ~(1UL << 35);
+    Unknown59E0 &= ~(1UL << 39);
+    Unknown59E0 &= ~(1UL << 43);
+    Unknown59E0 &= ~(1UL << 47);
+    Unknown59E0 &= ~(1UL << 51);
+    Unknown59E0 &= ~(1UL << 55);
+    Unknown59E0 &= ~(1UL << 59);
+    Unknown59E0 &= ~(1UL << 63);
+}
+#endif
 
 INCLUDE_ASM("render/ps2graphicsman", func_0037C570__15cPS2GraphicsManRC4tRGB);
 #ifdef SKIP_ASM
@@ -1621,6 +1661,42 @@ INCLUDE_ASM("render/ps2graphicsman", RenderSnowBoxFluffs__15cPS2GraphicsManRC12t
 INCLUDE_ASM("render/ps2graphicsman", RenderLineStrip__15cPS2GraphicsManiPC18tUnknownMenuVertexi);
 
 INCLUDE_ASM("render/ps2graphicsman", RenderSplineFast__15cPS2GraphicsManRC8t4MatrixRC5tARGBi);
+#ifdef SKIP_ASM
+extern char D_3BF0[]; // VU1 micro address 0x7DE: the spline microprogram (absolute in retail, no relocation)
+
+// 98.19%, see docs/problematic_functions.md.
+// Sends one VU1 spline job: a 0xB0 byte packet (GIF tag with the colour, the matrix, the count) and an MSCAL.
+void cPS2GraphicsMan::RenderSplineFast(const t4Matrix& matrix, const tARGB& colour, int count)
+{
+    m_pCurrentDrawState->Unknown0[0] = (m_pCurrentDrawState->Unknown0[0] & ~0x3C0) | 0xC0;
+    m_pCurrentDrawState->UnknownC &= 0xC0000000;
+    if (Unknown6B90 == 0) {
+        func_0037D968();
+    }
+    unsigned long* start = VifPtr;
+    unsigned long* p = reinterpret_cast<unsigned long*>(reinterpret_cast<unsigned int>(start) | 0x30000000);
+    p[0] = 0x1000000A; // DMA cnt, 10 quadwords
+    p[1] = 0;
+    p[2] = 0;
+    p[3] = 0xD811UL << 47;
+    p[4] = 0x1001400000000001UL;
+    p[5] = 0xE;
+    p[6] = static_cast<unsigned long>((int)(colour.R * 128.0f)) | (static_cast<unsigned long>((int)(colour.G * 128.0f)) << 8) |
+           (static_cast<unsigned long>((int)(colour.B * 128.0f)) << 16) |
+           (static_cast<unsigned long>((int)(colour.A * 128.0f)) << 24) | (0xFE00UL << 46);
+    p[7] = 1;
+    p[8] = (count | 0x8000) | (0x800AUL << 45);
+    p[9] = 4;
+    *reinterpret_cast<t4Matrix*>(p + 10) = matrix;
+    p[18] = count;
+    p[19] = 0;
+    p[20] = 0;
+    p[21] = static_cast<unsigned long>((reinterpret_cast<unsigned int>(D_3BF0) >> 3) | 0x14000000) << 32; // VIF MSCAL
+    p += 22;
+    VifPtr = reinterpret_cast<unsigned long*>(reinterpret_cast<unsigned int>(p) & 0x0FFFFFFF);
+    AddDMAToWorld(start, VifPtr, false);
+}
+#endif
 
 INCLUDE_ASM("render/ps2graphicsman", DrawSphere__15cPS2GraphicsManRC8t4VectorCfRC5tARGBi);
 
@@ -1728,6 +1804,83 @@ bool cPS2GraphicsMan::func_00383770(int unknown1, int unknown2, int unknown3, in
 #endif
 
 INCLUDE_ASM("render/ps2graphicsman", func_00383808__15cPS2GraphicsManiiiiiiii);
+#ifdef SKIP_ASM
+// 84.66%, see docs/problematic_functions.md.
+// Uploads rows of an image from main memory to the GS through the scratchpad: one 0x90-byte packet per chunk of at
+// most 0x7FFF0 bytes (BITBLTBUF, TRXPOS, TRXREG, TEXFLUSH, TRXDIR, then the image data by DMA reference), sent with
+// func_00371F98. dbp is Unknown5A84 << 5 from func_00383770; pixelFormat is the GS PSM.
+void cPS2GraphicsMan::func_00383808(int unknown5, int unknown6, int unknown3, int unknown4, int unknown7, int unknown8,
+                                    int unknown1, int unknown2)
+{
+    int source = unknown5;
+    int width = unknown3;
+    int rowsLeft = unknown4;
+    int pixelFormat = unknown8;
+    int rowBytes = 0;
+    switch (pixelFormat) {
+    case 0:
+        rowBytes = width << 2;
+        break;
+    case 1:
+        rowBytes = width * 3;
+        break;
+    case 2:
+    case 10:
+        rowBytes = width << 1;
+        break;
+    case 0x13:
+        rowBytes = width;
+        break;
+    case 0x14:
+        rowBytes = width >> 1;
+        break;
+    }
+    while (*reinterpret_cast<volatile int*>(0x1000A000) & 0x100) {
+    }
+    unsigned long bitbltbuf = (static_cast<unsigned long>(unknown6) << 32) |
+                              (static_cast<unsigned long>(unknown7 >> 6) << 48) |
+                              (static_cast<unsigned long>(pixelFormat) << 56);
+    unsigned long trxposX = static_cast<unsigned long>(unknown1) << 32;
+    unsigned long* packet = reinterpret_cast<unsigned long*>(0x70000000);
+    int y = unknown2;
+    do {
+        int chunkRows = 0x7FFF0 / rowBytes;
+        if (rowsLeft < chunkRows) {
+            chunkRows = rowsLeft;
+        }
+        rowsLeft -= chunkRows;
+        int bytes = rowBytes * chunkRows;
+        int quads = bytes >> 4;
+        packet[0] = 0x10000007;
+        packet[1] = 0;
+        packet[2] = 0x1000000000000005UL;
+        packet[3] = 0xE;
+        packet[4] = bitbltbuf;
+        packet[5] = 0x50;
+        packet[6] = trxposX | (static_cast<unsigned long>(y) << 48);
+        packet[7] = 0x51;
+        packet[8] = width | (static_cast<unsigned long>(chunkRows) << 32);
+        packet[9] = 0x52;
+        packet[10] = 0;
+        packet[11] = 0x3F;
+        packet[12] = 0;
+        packet[13] = 0x53;
+        packet[14] = (quads | 0x8000) | (0x8000UL << 44);
+        packet[15] = 0;
+        unsigned long reference = static_cast<unsigned long>(source) << 32;
+        if (rowsLeft != 0) {
+            packet[16] = quads | reference | 0x30000000;
+        } else {
+            packet[16] = quads | reference;
+        }
+        packet[17] = 0;
+        y += chunkRows;
+        source += rowBytes * chunkRows;
+        packet += 18;
+    } while (rowsLeft != 0);
+    func_00371F98(reinterpret_cast<void*>(0x70000000), 6);
+}
+#endif
 
 INCLUDE_ASM("render/ps2graphicsman", func_00383A10);
 
@@ -2104,6 +2257,52 @@ void cPS2GridMesh::Render(const t4Matrix* instanceMatrix, int texture, t4Matrix*
 #endif
 
 INCLUDE_ASM("render/ps2graphicsman", func_00385EB0__12cPS2GridMeshii);
+#ifdef SKIP_ASM
+// 87.29%, see docs/problematic_functions.md.
+// Splits the strips into chunks of at most 0xDB quadwords, then totals the DMA packet quadwords of one buffer.
+int cPS2GridMesh::func_00385EB0(int numStrip, int stripLen)
+{
+    int step = stripLen * 3 + 1;
+    Unknown18C = 0;
+    Unknown00C[0].NumStrips = 0;
+    Unknown00C[0].NumVertices = 0;
+    do {
+        if (Unknown18C == 0) {
+            Unknown00C[0].Size = 0x1D;
+        } else {
+            Unknown00C[Unknown18C].Size = 2;
+        }
+        Unknown00C[Unknown18C].Size += Unknown00C[Unknown18C].NumStrips;
+        Unknown00C[Unknown18C].Size += Unknown00C[Unknown18C].NumVertices * 3;
+        int n = Unknown18C;
+        int size = Unknown00C[n].Size + step;
+        if (size < 0xDB) {
+            Unknown00C[n].Size = size;
+            numStrip--;
+            Unknown00C[Unknown18C].NumStrips++;
+            Unknown00C[Unknown18C].NumVertices += stripLen;
+            if (numStrip == 0) {
+                Unknown18C++;
+            }
+        } else {
+            Unknown18C = n + 1;
+            Unknown00C[Unknown18C].NumStrips = 0;
+            Unknown00C[Unknown18C].NumVertices = 0;
+        }
+    } while (numStrip > 0);
+    Unknown1A8 = 1;
+    for (int i = 0; i < Unknown18C; i++) {
+        int total = 6 + 1;
+        total += Unknown00C[i].NumStrips / 8 + (((Unknown00C[i].NumStrips * 2) & 0xF) != 0);
+        total += Unknown00C[i].NumVertices / 4 + (((Unknown00C[i].NumVertices * 4) & 0xF) != 0) + 1;
+        total += Unknown00C[i].NumVertices / 8 + (((Unknown00C[i].NumVertices * 2) & 0xF) != 0) + 1;
+        total += (Unknown00C[i].NumVertices * 6) / 16 + (((Unknown00C[i].NumVertices * 6) & 0xF) != 0) + 1;
+        Unknown1A8 += total;
+    }
+    Unknown1A8 += 2;
+    return Unknown1A8 << 4;
+}
+#endif
 
 INCLUDE_ASM("render/ps2graphicsman", func_00386128__12cPS2GridMeshiiP17tUnknownGridStripPc);
 

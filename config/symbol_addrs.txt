@@ -10726,6 +10726,7 @@ EnumerateDisplayModes__15cPS2GraphicsMan = 0x0037BB10; //type:func descriptive
 func_0037BC40__15cPS2GraphicsManiiiii = 0x0037BC40; //type:func
 func_0037BD38__15cPS2GraphicsManii = 0x0037BD38; //type:func
 func_0037BD98__15cPS2GraphicsManiiiiiiiibT9i = 0x0037BD98; //type:func
+func_0037C198__15cPS2GraphicsManPCi = 0x0037C198; //type:func
 func_0037C570__15cPS2GraphicsManRC4tRGB = 0x0037C570; //type:func
 func_0037C638__15cPS2GraphicsMan = 0x0037C638; //type:func
 SetScreenBrightness__15cPS2GraphicsManf = 0x0037C720; //type:func
