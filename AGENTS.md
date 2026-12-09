@@ -118,7 +118,10 @@ or another agent, will review everything listed there.
     `__udivdi3`) and EA's hand-written assembly were never compiled from the game's source, so they aren't
     decompiled. At cleanup, their `.s` files move into their own folder (for example `lib/sdk/`), separate from
     the game code, and remain the default.
-  - **Optional real SDK.** The compile script can also take an optional path to an SDK 2.7.x install. When it
-    finds the matching `.a` archives, it links them instead of those `.s` files, and the SHA-1 check still
-    decides whether the build matches (any other SDK version links, but its bytes differ). The real SDK is never
-    required, and none of its files go in the repository.
+  - **Two build paths.** (1) The matching build links those `.s` files and must produce the retail SHA-1.
+    (2) The SDK build links real Sony libraries instead: the release closest to retail's 2.7.0/2.7.1 that can
+    be found. Of the copies tested so far, that is Tool-Libs 2.4.2 with the tlib_250–255 patches layered in
+    order, which leaves 34 linked objects identical and 12 different. So this path is a straight build of the
+    game from source, not a byte-identical one, unless an exact 2.7.x release turns up. The repository ships
+    none of the SDK files; a setup script fetches the needed archives from the Internet Archive and unpacks the
+    EE libraries for this path.
