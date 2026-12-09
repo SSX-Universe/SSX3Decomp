@@ -19,40 +19,6 @@
 #include "object/avasplinemodifier.h"
 #include "visualfx/avalanche.h"
 
-#ifdef SKIP_ASM
-// Inline in the PSP build (defined here because movenode.h only forward-declares tModifierBlock).
-inline cTransformModifier* cMoveNode::getTransformModifier() const
-{
-    if (ModifierBlock) {
-        return ModifierBlock->getTransformModifier();
-    }
-    return 0;
-}
-#endif
-
-#ifdef SKIP_ASM
-inline bool cMoveNode::hasTextureMat() const
-{
-    return ModifierBlock && ModifierBlock->UVScroll;
-}
-
-inline const t4Matrix* cMoveNode::getTextureMat(t4Matrix& mat) const
-{
-    return hasTextureMat() ? ModifierBlock->getTextureMat(mat) : 0;
-}
-
-inline bool cMoveNode::hasMaterialBlock() const
-{
-    return ModifierBlock && ModifierBlock->TexFlip;
-}
-
-inline const tMaterialBlockRecord* cMoveNode::getMaterialBlock() const
-{
-    return hasMaterialBlock() ? ModifierBlock->getMaterialBlock()
-                              : reinterpret_cast<const tMaterialBlockRecord*>(Instance->m_MaterialBlock);
-}
-#endif
-
 INCLUDE_ASM("object/movenode", __9cMoveNodei12tObjNodeTypeP15tInstanceRecord);
 #ifdef SKIP_ASM
 cMoveNode::cMoveNode(const int id, tObjNodeType type, tInstanceRecord* instance)

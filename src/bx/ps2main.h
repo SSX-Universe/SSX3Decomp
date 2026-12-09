@@ -1,7 +1,10 @@
 #ifndef BX_PS2MAIN_H
 #define BX_PS2MAIN_H
 
+#pragma interface
+
 #include "bx/appman.h"
+#include "eekernel.h"
 
 // Boot-time system setup (PSP name).
 void systemInit();
@@ -84,5 +87,15 @@ public:
     /* 0x14290 */ int IntcHandlerId;
     /* 0x14294 */ char Unknown14294[0x2C];
 };
+
+// Inline bodies (their out-of-line copies are in inline/ps2main_320AD8).
+inline cPS2ExecutionMan::~cPS2ExecutionMan()
+{
+}
+
+inline unsigned int cPS2ExecutionMan::getCurrentThreadId()
+{
+    return GetThreadId();
+}
 
 #endif /* BX_PS2MAIN_H */

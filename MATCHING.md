@@ -11,12 +11,12 @@ Snapshot as of 2026-12-09.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 12,595 | 83.38% |
+| Matching | 12,602 | 83.42% |
 | Partial | 373 | 2.47% |
-| Not started | 2,138 | 14.15% |
+| Not started | 2,131 | 14.11% |
 | **Total** | **15,106** | |
 
-Code matched: 2,139,520 of 3,333,504 bytes (64.18%).
+Code matched: 2,139,800 of 3,333,504 bytes (64.19%).
 
 ## Per-file summary
 
@@ -215,6 +215,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/festateprofile` | 17 | 1 | 0 | 18 |
 | `inline/beintnewrace_15BB20` | 18 | 0 | 0 | 18 |
 | `inline/festateoptions_1DDEE8` | 18 | 0 | 0 | 18 |
+| `inline/movenode_360DA0` | 18 | 0 | 0 | 18 |
 | `inline/visualeffectstest_396A00` | 18 | 0 | 0 | 18 |
 | `object/parentmodifier` | 17 | 1 | 0 | 18 |
 | `object/rollermodifier` | 18 | 0 | 0 | 18 |
@@ -735,12 +736,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/cLightMan_ctor` | 1 | 0 | 0 | 1 |
 | `_Unknown/cMemCard_CreateInstance` | 1 | 0 | 0 | 1 |
 | `_Unknown/cMemCard_DeleteInstance` | 1 | 0 | 0 | 1 |
-| `_Unknown/cMoveNode_getMaterialBlock` | 1 | 0 | 0 | 1 |
-| `_Unknown/cMoveNode_getParentMesh` | 1 | 0 | 0 | 1 |
-| `_Unknown/cMoveNode_getTextureMat` | 1 | 0 | 0 | 1 |
-| `_Unknown/cMoveNode_getTransformModifier` | 1 | 0 | 0 | 1 |
-| `_Unknown/cMoveNode_hasMaterialBlock` | 1 | 0 | 0 | 1 |
-| `_Unknown/cMoveNode_hasTextureMat` | 1 | 0 | 0 | 1 |
 | `_Unknown/cOVStateHUD1P_renderTime` | 1 | 0 | 0 | 1 |
 | `_Unknown/cPS2BezierMan_ctor` | 1 | 0 | 0 | 1 |
 | `_Unknown/cPreStartScreen_dtor` | 1 | 0 | 0 | 1 |
@@ -901,10 +896,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_003584B8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0035CFE0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00360D90` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_00360DA0` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_00360DC8` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_00360DD0` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_00360DD8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00361D90` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003695D8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00369610` | 1 | 0 | 0 | 1 |
@@ -1362,7 +1353,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `inline/gamestate_243A70` | 1 | 0 | 0 | 1 |
 | `inline/garbageman_394B38` | 1 | 0 | 0 | 1 |
 | `inline/handplantmotion_141480` | 1 | 0 | 0 | 1 |
-| `inline/movenode_361038` | 1 | 0 | 0 | 1 |
 | `inline/musicsys_2BAC30` | 1 | 0 | 0 | 1 |
 | `inline/musicsys_2BACD8` | 1 | 0 | 0 | 1 |
 | `inline/ovstatetrophy_2223C0` | 1 | 0 | 0 | 1 |
@@ -2242,54 +2232,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cMemCard::DeleteInstance(cMemCard *)` | Matching | 92.86% | 56 |
-
-### `_Unknown/cMoveNode_getMaterialBlock`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cMoveNode::getMaterialBlock(void) const` | Matching | 100.00% | 64 |
-
-### `_Unknown/cMoveNode_getParentMesh`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cMoveNode::getParentMesh(void) const` | Matching | 100.00% | 72 |
-
-### `_Unknown/cMoveNode_getTextureMat`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cMoveNode::getTextureMat(t4Matrix &) const` | Matching | 95.00% | 80 |
-
-### `_Unknown/cMoveNode_getTransformModifier`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cMoveNode::getTransformModifier(void) const` | Matching | 87.50% | 32 |
-
-### `_Unknown/cMoveNode_hasMaterialBlock`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cMoveNode::hasMaterialBlock(void) const` | Matching | 87.50% | 32 |
-
-### `_Unknown/cMoveNode_hasTextureMat`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cMoveNode::hasTextureMat(void) const` | Matching | 87.50% | 32 |
 
 ### `_Unknown/cMultiSplineModifier`
 
@@ -5609,66 +5551,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `func_00360D90()` | Matching | 100.00% | 8 |
-
-### `_Unknown/func_00360DA0`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cMoveNode::apply` | Matching | 100.00% | 40 |
-
-### `_Unknown/func_00360DC8`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cMoveNode::updateAnimState` | Matching | 100.00% | 8 |
-
-### `_Unknown/func_00360DD0`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cMoveNode::isMoveNode` | Matching | 100.00% | 8 |
-
-### `_Unknown/func_00360DD8`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cMoveNode::updateRootTransform` | Matching | 100.00% | 16 |
-
-### `_Unknown/func_00360F20`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_00360F48`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_00360F70`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_00360F98`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_00360FC0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_00360FE8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_00361010`
-
-0 matching, 0 partial, 1 not started (1 total)
 
 ### `_Unknown/func_003615D8`
 
@@ -17464,13 +17346,13 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `cFloatingNode::getNodeState` | Matching | 100.00% | 8 |
-| `cFloatingNode::hasBoundBox` | Matching | 100.00% | 8 |
-| `cFloatingNode::hasAnimMats(void) const` | Matching | 100.00% | 8 |
-| `cFloatingNode::getAnimMats` | Matching | 100.00% | 72 |
-| `cFloatingNode::getAnimMat(int)` | Matching | 100.00% | 88 |
-| `cFloatingNode::updateRootTransform` | Matching | 96.43% | 112 |
-| `cFloatingNode::getBoundBox(void) const` | Matching | 92.86% | 56 |
+| `cFloatingNode::getNodeState` | Matching | 0.00% | 8 |
+| `cFloatingNode::hasBoundBox` | Matching | 0.00% | 8 |
+| `cFloatingNode::getBoundBox(void) const` | Matching | 0.00% | 56 |
+| `cFloatingNode::hasAnimMats(void) const` | Matching | 0.00% | 8 |
+| `cFloatingNode::getAnimMats` | Matching | 0.00% | 72 |
+| `cFloatingNode::getAnimMat(int)` | Matching | 0.00% | 88 |
+| `cFloatingNode::updateRootTransform` | Matching | 0.00% | 112 |
 
 ### `inline/floatrailnode_3615A8`
 
@@ -18022,12 +17904,29 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cMonitor::MONITOR_Counter` | Matching | 0.00% | 16 |
 | `cMonitor::MONITOR_Delta` | Matching | 0.00% | 40 |
 
-### `inline/movenode_361038`
+### `inline/movenode_360DA0`
 
-1 matching, 0 partial, 0 not started (1 total)
+18 matching, 0 partial, 0 not started (18 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `cMoveNode::apply` | Matching | 0.00% | 40 |
+| `cMoveNode::updateAnimState` | Matching | 0.00% | 8 |
+| `cMoveNode::isMoveNode` | Matching | 0.00% | 8 |
+| `cMoveNode::updateRootTransform` | Matching | 0.00% | 16 |
+| `cMoveNode::getParentMesh(void) const` | Matching | 0.00% | 72 |
+| `cMoveNode::getTransformModifier(void) const` | Matching | 0.00% | 32 |
+| `cMoveNode::hasTextureMat(void) const` | Matching | 0.00% | 32 |
+| `cMoveNode::hasMaterialBlock(void) const` | Matching | 0.00% | 32 |
+| `cMoveNode::getMaterialBlock(void) const` | Matching | 0.00% | 64 |
+| `cMoveNode::getTextureMat(t4Matrix &) const` | Matching | 0.00% | 80 |
+| `cMoveNode::remTransformModifier` | Matching | 0.00% | 40 |
+| `cMoveNode::remUVScrollModifier` | Matching | 0.00% | 40 |
+| `cMoveNode::remTexFlipModifier` | Matching | 0.00% | 40 |
+| `cMoveNode::remPhysicsModifier` | Matching | 0.00% | 40 |
+| `cMoveNode::remHaloModifier` | Matching | 0.00% | 40 |
+| `cMoveNode::remEffectModifier` | Matching | 0.00% | 40 |
+| `cMoveNode::fadeEffectModifier` | Matching | 0.00% | 40 |
 | `cObjectNode::~cObjectNode(void)` | Matching | 0.00% | 40 |
 
 ### `inline/musicsys_2BAC30`
@@ -18435,8 +18334,8 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `cPS2ExecutionMan::~cPS2ExecutionMan(void)` | Matching | 100.00% | 48 |
-| `cPS2ExecutionMan::getCurrentThreadId` | Matching | 87.50% | 32 |
+| `cPS2ExecutionMan::~cPS2ExecutionMan(void)` | Matching | 0.00% | 48 |
+| `cPS2ExecutionMan::getCurrentThreadId` | Matching | 0.00% | 32 |
 
 ### `inline/punchfx_2F7BA0`
 
