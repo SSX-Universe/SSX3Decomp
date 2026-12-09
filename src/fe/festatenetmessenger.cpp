@@ -626,11 +626,11 @@ void cFEStateNetMessenger::func_001A5128(int selected, int count)
             if (count > 1) {
                 count--;
             }
-            t3Vector at = position;
             float rows = selected;
             float step = (size.y + -15.0f) / count;
-            at.x += -2.0f;
+            t3Vector at = position;
             at.y += rows * step;
+            at.x += -2.0f;
             button->setPosition(at);
             button->setVisible(true);
             bar->setVisible(true);
