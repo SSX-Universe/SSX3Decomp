@@ -245,6 +245,11 @@ void func_003DDE78(const char* path);
 void func_003DDF80(char* dest);
 // Called first by FILESYS_restore (unnamed).
 void func_003E44B0(void);
+// The synchronous task systemInit removes before adding its own (unnamed, 0x3E4000).
+int func_003E4000(void);
+// Fills a FILESYSOPTS with the default options (the caller sets size first), and installs one (unnamed).
+void func_003DE928(FILESYSOPTS* opts);
+int func_003DE9B8(const FILESYSOPTS* opts);
 // The pending device read: sceLseek, sceRead, then iFILESYS_CommandCompleteCallback (PSP name).
 int FILEDEV_readexec(void); // returns 0
 // Reads from a disc file: what FILEDEV_readreq calls for device 1 (unnamed).
