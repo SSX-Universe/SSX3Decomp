@@ -276,6 +276,12 @@ public:
 
 class cScreenPopup : public cUIState {
 public:
+    // The option a confirmation popup starts on (PSP names).
+    enum eConfirmDefault {
+        eConfirmDefault_Yes = 0,
+        eConfirmDefault_No = 1,
+    };
+
     // PSP names and signatures.
     void getTextBoxSize(cUIText* text, const unsigned short* string, t3Vector& size);
     void getTextBoxSize(cUIText* text, const char* string, t3Vector& size);

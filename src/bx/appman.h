@@ -61,6 +61,14 @@ public:
 // Runs the game's modules and switches between them. Size 0x60; only the members used so far are declared.
 class cAppMan {
 public:
+    // PSP names.
+    enum eLoadState {
+        kLoadIdle = 0,
+        kLoadActive = 1,
+        kLoadFinished = 2,
+        kLoadEnd = 3,
+    };
+
     cAppMan();
     virtual ~cAppMan();
     virtual void loadexecpurge();

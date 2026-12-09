@@ -1291,26 +1291,26 @@ void cFEStateNet::func_001AB478(cScreenPopup* popup, const char* name, int unkno
     if (BuddyMan::func_unknownInstance()->func_00262360(name)) {
         unsigned short* message = reinterpret_cast<unsigned short*>(&Unknown09C[0x400]);
         sprintf(message, SSXApp->FELocale->getString("kT_POPUP279ConfirmRemoveMessenger"), name);
-        info->setPopupConfirmation(option, message, 0);
+        info->setPopupConfirmation(option, message, cScreenPopup::eConfirmDefault_Yes);
         info->setPopupOptionNames(option, GetHashValue32("kT_POPUP235RemoveMessenger"));
         option++;
     } else {
         unsigned short* message = reinterpret_cast<unsigned short*>(&Unknown09C[0x400]);
         sprintf(message, SSXApp->FELocale->getString("kT_POPUP279ConfirmAddMessenger"), name);
-        info->setPopupConfirmation(option, message, 0);
+        info->setPopupConfirmation(option, message, cScreenPopup::eConfirmDefault_Yes);
         info->setPopupOptionNames(option, GetHashValue32("kT_POPUP235AddMessenger"));
         option++;
     }
     if (BuddyMan::func_unknownInstance()->func_002623B0(name)) {
         unsigned short* message = reinterpret_cast<unsigned short*>(&Unknown09C[0x500]);
         sprintf(message, SSXApp->FELocale->getString("kT_POPUP235RemoveBlockConfirm"), name);
-        info->setPopupConfirmation(option, message, 0);
+        info->setPopupConfirmation(option, message, cScreenPopup::eConfirmDefault_Yes);
         info->setPopupOptionNames(option, GetHashValue32("kT_POPUP235UnblockUser"));
         option++;
     } else {
         unsigned short* message = reinterpret_cast<unsigned short*>(&Unknown09C[0x500]);
         sprintf(message, SSXApp->FELocale->getString("kT_POPUP235BlockAllConfirm"), name);
-        info->setPopupConfirmation(option, message, 0);
+        info->setPopupConfirmation(option, message, cScreenPopup::eConfirmDefault_Yes);
         info->setPopupOptionNames(option, GetHashValue32("kT_POPUP235BlockUser"));
         option++;
     }
@@ -2197,7 +2197,7 @@ void cFEStateSelectPersona::onWidgetEvent(cUIThing* widget, unsigned int event)
             popup->info.setPopupMessage(GetHashValue32("kT_POPUP220DeleteInitial"));
             popup->info.setPopupOptionNames(0, GetHashValue32("kT_BTNDelete"));
             popup->info.setPopupOptionNames(1, GetHashValue32("kT_BTNCancel"));
-            popup->info.setPopupConfirmation(0, GetHashValue32("kT_POPUP220DeleteFinal"), 1);
+            popup->info.setPopupConfirmation(0, GetHashValue32("kT_POPUP220DeleteFinal"), cScreenPopup::eConfirmDefault_No);
             popup->info.setDefaultOption(1);
             popup->info.miMiscData = 0x816;
             func_001A9BC0(popup);

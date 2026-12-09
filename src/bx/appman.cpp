@@ -56,7 +56,7 @@ int cAppMan::run(cExecutionMan* execMan, int argc, char** argv)
     ActiveModule = LoadingModule;
     LoadingModule = 0;
     ActiveModule->gainFocus();
-    LoadState = 0;
+    LoadState = kLoadIdle;
     mainLoop();
     purge();
     ExecutionMan->purge();
@@ -87,15 +87,15 @@ void cAppMan::mainLoop()
         SYNCTASK_run(0);
         ExecutionMan->postpause();
         switch (LoadState) {
-        case 1:
+        case kLoadActive:
             if (ExecutionMan->isLoadDone()) {
-                LoadState = 2;
+                LoadState = kLoadFinished;
                 LoadTimer.endload();
             } else {
                 LoadTimer.update();
             }
             break;
-        case 2:
+        case kLoadFinished:
             if (ActiveModule->loseFocus()) {
                 checkHalt();
                 ActiveModule->purge();
@@ -110,10 +110,10 @@ void cAppMan::mainLoop()
                 checkHalt();
                 flush();
                 FrameRate = 0.0f;
-                LoadState = 0;
+                LoadState = kLoadIdle;
             }
             break;
-        case 3:
+        case kLoadEnd:
             if (ActiveModule->loseFocus()) {
                 checkHalt();
                 ActiveModule->purge();
@@ -123,11 +123,11 @@ void cAppMan::mainLoop()
                 return;
             }
             break;
-        case 0:
+        case kLoadIdle:
             if (LoadingModule) {
                 LoadTimer.startload(10.0f);
                 ExecutionMan->load(LoadingModule);
-                LoadState = 1;
+                LoadState = kLoadActive;
             }
             break;
         }

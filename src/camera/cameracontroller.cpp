@@ -219,35 +219,35 @@ void cChaseCameraController::createChaseAlgorithmBlend(eCamAlgoType type, cCTAct
         break;
     case CAMERA_ALGORITHM_CHASE_DIRECTION_N:
         algorithm = new ("Direction N Chase Camera Algorithm", 0x20000000, 0)
-            cDirectionChaseAlgorithm((cDirectionChaseAlgorithm::eCamDirection)0);
+            cDirectionChaseAlgorithm(cDirectionChaseAlgorithm::DIR_N);
         break;
     case CAMERA_ALGORITHM_CHASE_DIRECTION_NW:
         algorithm = new ("Direction NW Chase Camera Algorithm", 0x20000000, 0)
-            cDirectionChaseAlgorithm((cDirectionChaseAlgorithm::eCamDirection)1);
+            cDirectionChaseAlgorithm(cDirectionChaseAlgorithm::DIR_NW);
         break;
     case CAMERA_ALGORITHM_CHASE_DIRECTION_W:
         algorithm = new ("Direction W Chase Camera Algorithm", 0x20000000, 0)
-            cDirectionChaseAlgorithm((cDirectionChaseAlgorithm::eCamDirection)2);
+            cDirectionChaseAlgorithm(cDirectionChaseAlgorithm::DIR_W);
         break;
     case CAMERA_ALGORITHM_CHASE_DIRECTION_SW:
         algorithm = new ("Direction SW Chase Camera Algorithm", 0x20000000, 0)
-            cDirectionChaseAlgorithm((cDirectionChaseAlgorithm::eCamDirection)3);
+            cDirectionChaseAlgorithm(cDirectionChaseAlgorithm::DIR_SW);
         break;
     case CAMERA_ALGORITHM_CHASE_DIRECTION_S:
         algorithm = new ("Direction S Chase Camera Algorithm", 0x20000000, 0)
-            cDirectionChaseAlgorithm((cDirectionChaseAlgorithm::eCamDirection)4);
+            cDirectionChaseAlgorithm(cDirectionChaseAlgorithm::DIR_S);
         break;
     case CAMERA_ALGORITHM_CHASE_DIRECTION_SE:
         algorithm = new ("Direction SE Chase Camera Algorithm", 0x20000000, 0)
-            cDirectionChaseAlgorithm((cDirectionChaseAlgorithm::eCamDirection)5);
+            cDirectionChaseAlgorithm(cDirectionChaseAlgorithm::DIR_SE);
         break;
     case CAMERA_ALGORITHM_CHASE_DIRECTION_E:
         algorithm = new ("Direction E Chase Camera Algorithm", 0x20000000, 0)
-            cDirectionChaseAlgorithm((cDirectionChaseAlgorithm::eCamDirection)6);
+            cDirectionChaseAlgorithm(cDirectionChaseAlgorithm::DIR_E);
         break;
     case CAMERA_ALGORITHM_CHASE_DIRECTION_NE:
         algorithm = new ("Direction NE Chase Camera Algorithm", 0x20000000, 0)
-            cDirectionChaseAlgorithm((cDirectionChaseAlgorithm::eCamDirection)7);
+            cDirectionChaseAlgorithm(cDirectionChaseAlgorithm::DIR_NE);
         break;
     case CAMERA_ALGORITHM_CHASE_LOOKBACK:
         algorithm = new ("Look Back Chase Camera Algorithm", 0x20000000, 0) cLookBackChaseAlgorithm;

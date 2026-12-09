@@ -643,7 +643,19 @@ public:
 // The camera's facing in a direction chase (PSP enum; its values are not known yet).
 class cDirectionChaseAlgorithm : public cLookAtChaseAlgorithm {
 public:
-    enum eCamDirection { keCamDirection_Unknown = 0 };
+    // PSP names: the direction the camera looks from, 45 degrees apart (the constructor adds it to
+    // CAMERA_ALGORITHM_CHASE_DIRECTION_N and multiplies it by pi/4).
+    enum eCamDirection {
+        DIR_N = 0,
+        DIR_NW = 1,
+        DIR_W = 2,
+        DIR_SW = 3,
+        DIR_S = 4,
+        DIR_SE = 5,
+        DIR_E = 6,
+        DIR_NE = 7,
+        DIR_NUM = 8,
+    };
     cDirectionChaseAlgorithm(eCamDirection direction);
     virtual void snap(int viewIndex);
     virtual void update();

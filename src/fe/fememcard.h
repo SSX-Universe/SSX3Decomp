@@ -20,6 +20,13 @@ protected:
     cFEMemCard(); // the default constructor (never called)
 
 public:
+    // PSP names: 1 is a buffer of its own, 2 the save system's replay buffer.
+    enum eBufferState {
+        keBufferState_Invalid = 0,
+        keBufferState_Valid = 1,
+        keBufferState_ReplayExternal = 2,
+    };
+
 
 protected:
 
@@ -153,7 +160,7 @@ public:
     /* 0x21C */ int mLastSelectedDevice; // PSP 0x158
     /* 0x220 */ bool mDeleteButtonActive; // PSP 0x15C
     /* 0x224 */ bool mMainButtonActive; // PSP 0x15D
-    /* 0x228 */ int mBufferState; // eBufferState: 1 = a buffer is allocated
+    /* 0x228 */ int mBufferState; // eBufferState
 };
 
 

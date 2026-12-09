@@ -2572,7 +2572,7 @@ void cSSXScriptEngine::AppendStartSequence(eNISStartSituation situation)
         }
         if (sequence) {
             for (int i = 0; sequence[i].category >= 0; i++) {
-                ScriptEngine->AddToNISListByScriptCategory(static_cast<eNISList>(0), sequence[i].category,
+                ScriptEngine->AddToNISListByScriptCategory(keNISList_Main, sequence[i].category,
                                                            sequence[i].viewIndex, false, -1, -1, -1);
             }
         }
@@ -2580,13 +2580,13 @@ void cSSXScriptEngine::AppendStartSequence(eNISStartSituation situation)
     }
     case 1:
     case 2:
-        ScriptEngine->AddToNISListByScriptCategory(static_cast<eNISList>(0),
+        ScriptEngine->AddToNISListByScriptCategory(keNISList_Main,
                                                    keSSXScriptCategory_wcracestartframe, 0, false, -1, -1, -1);
         break;
     case 3:
-        ScriptEngine->AddToNISListByScriptCategory(static_cast<eNISList>(0), keSSXScriptCategory_wcracestartgate,
+        ScriptEngine->AddToNISListByScriptCategory(keNISList_Main, keSSXScriptCategory_wcracestartgate,
                                                    3, false, -1, -1, -1);
-        ScriptEngine->AddToNISListByScriptCategory(static_cast<eNISList>(0),
+        ScriptEngine->AddToNISListByScriptCategory(keNISList_Main,
                                                    keSSXScriptCategory_wcracestartframe, 0, false, -1, -1, -1);
         break;
     }
@@ -2647,7 +2647,7 @@ void cSSXScriptEngine::AppendEndEventSequence()
                 category = keSSXScriptCategory_wcraceendpodiumchampioncheat;
             }
         }
-        ScriptEngine->AddToNISListByScriptCategory(static_cast<eNISList>(0), category, 1, false, riders[0], riders[1],
+        ScriptEngine->AddToNISListByScriptCategory(keNISList_Main, category, 1, false, riders[0], riders[1],
                                                    riders[2]);
     }
     if (race->getGamePath() != 0) {
@@ -2679,10 +2679,10 @@ void cSSXScriptEngine::AppendEndEventSequence()
     } else if (ai->NumberOfActorsAllocated > 0) {
         rivalAIIndex = ai->Actors[0]->getAIIndex();
     }
-    ScriptEngine->AddToNISListByScriptCategory(static_cast<eNISList>(0),
+    ScriptEngine->AddToNISListByScriptCategory(keNISList_Main,
                                                keSSXScriptCategory_wcriderchallengeoneventendintro, 1, false,
                                                rivalAIIndex, -1, -1);
-    ScriptEngine->AddToNISListByScriptCategory(static_cast<eNISList>(0),
+    ScriptEngine->AddToNISListByScriptCategory(keNISList_Main,
                                                keSSXScriptCategory_wcriderchallengeoneventendmain, 3, false,
                                                rivalAIIndex, -1, -1);
     player->setRivalChallengePlayed(rider, location.segmentID, isRace, true);

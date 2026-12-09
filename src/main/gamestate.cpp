@@ -183,7 +183,7 @@ void cGFFinishlineState::update()
         ScriptEngine->AppendEndEventSequence();
         ScriptEngine->ReadyNISList(keNISList_Main);
         if (ScriptEngine->GetNISListLength(keNISList_Main) > 0) {
-            mNextState = 12;
+            mNextState = kGFSM_Podium;
         }
         if (newRace->getGameMode() == kGAMEMODE_RACE) {
             cBEAggressionInterface::getThis()->regressAggression();
@@ -286,18 +286,18 @@ void cGFEventStartState::gainFocus(int startupFlag)
     }
     players->submit();
     switch (startupFlag) {
-    case 0:
+    case keStartUpFlag_QuickEvent:
         break;
-    case 2:
+    case keStartUpFlag_Restart:
         ScriptEngine->ResetNISList(keNISList_Main);
-        ScriptEngine->AppendStartSequence(static_cast<eNISStartSituation>(1));
+        ScriptEngine->AppendStartSequence(keNISStartSituation_RestartEvent);
         ScriptEngine->ReadyNISList(keNISList_Main);
         break;
-    case 1: {
+    case keStartUpFlag_WCEventEntry: {
         bool halfpipe = race->getGameMode() == kGAMEMODE_FREERIDE;
         if (!halfpipe) {
             ScriptEngine->ResetNISList(keNISList_Main);
-            ScriptEngine->AppendStartSequence(static_cast<eNISStartSituation>(0));
+            ScriptEngine->AppendStartSequence(keNISStartSituation_InitEvent);
             ScriptEngine->ReadyNISList(keNISList_Main);
         }
         break;
@@ -671,7 +671,7 @@ void cGFTrackStartState::preloadInit()
             }
         }
     } else {
-        ScriptEngine->AppendStartSequence(static_cast<eNISStartSituation>(0));
+        ScriptEngine->AppendStartSequence(keNISStartSituation_InitEvent);
     }
     mPreLoadState = 0;
 }
@@ -866,7 +866,7 @@ void cGFTrackStartState::gainFocus(int startupFlag)
     SSXApp->getGame()->getLoadIndicator()->Hide(cBXLoadIndicator::keLoadIndicator_Section);
     if (gamePath != kGAMEPATH_WORLDCIRCUIT) {
         mNextState = kGFSM_EventStart;
-        mStartupFlag = 0;
+        mStartupFlag = cGFEventStartState::keStartUpFlag_QuickEvent;
         if (!ScriptEngine->IsNISActive()) {
             ScriptEngine->PlayNISList(keNISList_AuxTransition, false, true);
             if (!ScriptEngine->IsNISActive()) {
@@ -960,7 +960,8 @@ void cGFNextHeatState::gainFocus(int startupFlag)
     cGameModeMan* modes = SSXApp->getGameManager();
     modes->restartHeat();
     SSXApp->getGame()->partialRestart();
-    if (race->getGameMode() == 5 || race->getGameMode() == 6 || race->getGamePath() != 0) {
+    if (race->getGameMode() == kGAMEMODE_TIMECHALLENGE || race->getGameMode() == kGAMEMODE_PNTSCHALLENGE ||
+        race->getGamePath() != kGAMEPATH_WORLDCIRCUIT) {
         CurrentNextHeatState = 3;
         return;
     }
@@ -982,9 +983,9 @@ void cGFNextHeatState::gainFocus(int startupFlag)
         PlayTransport = true;
         ScriptEngine->PlayTransportSequence(true, false);
     }
-    ScriptEngine->ResetNISList(static_cast<eNISList>(0));
-    ScriptEngine->AppendStartSequence(static_cast<eNISStartSituation>(modes->bIsLastHeat ? 3 : 2));
-    ScriptEngine->ReadyNISList(static_cast<eNISList>(0));
+    ScriptEngine->ResetNISList(keNISList_Main);
+    ScriptEngine->AppendStartSequence(modes->bIsLastHeat ? keNISStartSituation_LastHeat : keNISStartSituation_NextHeat);
+    ScriptEngine->ReadyNISList(keNISList_Main);
     SSXApp->getGame()->getLoadIndicator()->Show(cBXLoadIndicator::keLoadIndicator_NextHeat);
     WaitTicks = 0;
     CurrentNextHeatState = 0;
@@ -1038,7 +1039,7 @@ void cGFNextHeatState::update()
             if (WaitTicks < 120) {
                 break;
             }
-            if (ScriptEngine->GetNISListState(static_cast<eNISList>(0)) == 1) {
+            if (ScriptEngine->GetNISListState(keNISList_Main) == 1) {
                 break;
             }
             cTransitionMan* transitions = SSXApp->getGame()->getTransitionMan(0);
@@ -1316,7 +1317,7 @@ INCLUDE_ASM("main/gamestate", __19cGFSectionLoadState);
 #ifdef SKIP_ASM
 cGFSectionLoadState::cGFSectionLoadState()
 {
-    mNextState = 10;
+    mNextState = kGFSM_TrackStart;
 }
 #endif
 

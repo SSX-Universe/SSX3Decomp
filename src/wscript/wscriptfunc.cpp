@@ -1387,17 +1387,17 @@ luno::cLunoVar NISFunc(int numArgs, luno::cLunoCArg* args)
     unsigned int scriptId = params->ScriptId;
     switch (params->Cmd) {
     case 0:
-        ScriptEngine->AddToNISListByScriptHashID(static_cast<eNISList>(0), scriptId, 3, -1, -1, -1);
-        ScriptEngine->ReadyNISList(static_cast<eNISList>(0));
+        ScriptEngine->AddToNISListByScriptHashID(keNISList_Main, scriptId, 3, -1, -1, -1);
+        ScriptEngine->ReadyNISList(keNISList_Main);
         break;
     case 1:
-        ScriptEngine->AddToNISListByScriptCategory(static_cast<eNISList>(0),
+        ScriptEngine->AddToNISListByScriptCategory(keNISList_Main,
                                                    static_cast<eSSXScriptCategory>(scriptId), 3, false, -1, -1,
                                                    -1);
-        ScriptEngine->ReadyNISList(static_cast<eNISList>(0));
+        ScriptEngine->ReadyNISList(keNISList_Main);
         break;
     case 2:
-        ScriptEngine->PlayNISList(static_cast<eNISList>(0), true, false);
+        ScriptEngine->PlayNISList(keNISList_Main, true, false);
         break;
     }
     return D_004C9098;

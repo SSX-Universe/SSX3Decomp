@@ -72,6 +72,14 @@ public:
 // The state at the start of an event.
 class cGFEventStartState : public cGameState {
 public:
+    // How the event was entered: the startupFlag gainFocus gets (PSP names).
+    enum eStartUpFlag {
+        keStartUpFlag_QuickEvent = 0,
+        keStartUpFlag_WCEventEntry = 1,
+        keStartUpFlag_Restart = 2,
+        keStartUpFlag_NextHeat = 3,
+    };
+
     // PSP names.
     enum eEventStartSubState {
         keEventStartSubState_WaitNISTransition = 0,
@@ -172,7 +180,7 @@ public:
 // The state waiting after the end of an event.
 class cGFEndWaitState : public cGameState {
 public:
-    cGFEndWaitState() { mNextState = 11; }
+    cGFEndWaitState() { mNextState = kGFSM_SectionLoad; }
     virtual ~cGFEndWaitState() {}
     void writeToReplayFrame(cReplayFramePtr* frame);
     void readFromReplayFrame(cReplayFramePtr* frame);
@@ -181,7 +189,7 @@ public:
 // The state waiting for a transport.
 class cGFTransportWaitState : public cGameState {
 public:
-    cGFTransportWaitState() { mNextState = 10; }
+    cGFTransportWaitState() { mNextState = kGFSM_TrackStart; }
     virtual ~cGFTransportWaitState() {}
     virtual void loseFocus();
     void writeToReplayFrame(cReplayFramePtr* frame);
@@ -239,8 +247,8 @@ class cGFNextHeatState : public cGameState {
 public:
     cGFNextHeatState()
     {
-        mNextState = 1;
-        mStartupFlag = 3;
+        mNextState = kGFSM_EventStart;
+        mStartupFlag = cGFEventStartState::keStartUpFlag_NextHeat;
         WaitTicks = 0;
         PlayTransport = false;
     }
@@ -290,7 +298,7 @@ public:
 // The state teleporting to another session (no members of its own).
 class cGFSessionTeleportState : public cGameState {
 public:
-    cGFSessionTeleportState() { mNextState = 10; }
+    cGFSessionTeleportState() { mNextState = kGFSM_TrackStart; }
     virtual void gainFocus(int startupFlag);
     void update();
     void writeToReplayFrame(cReplayFramePtr* frame);

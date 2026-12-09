@@ -239,7 +239,13 @@ struct tVideoDB {
 class cSSXScriptEngine;
 
 // PSP name; its values are not known yet, so callers use the numbers.
-enum eNISStartSituation { keNISStartSituation_Unknown = 0 };
+// PSP names.
+enum eNISStartSituation {
+    keNISStartSituation_InitEvent = 0,
+    keNISStartSituation_RestartEvent = 1,
+    keNISStartSituation_NextHeat = 2,
+    keNISStartSituation_LastHeat = 3,
+};
 
 // Script categories (PSP values; the PS2 transport sequences use the same 12-14 and 18-20).
 enum eSSXScriptCategory {

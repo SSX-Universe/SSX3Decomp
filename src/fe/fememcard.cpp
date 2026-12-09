@@ -151,7 +151,7 @@ void cFEMemCard::initFEMemCard(int type)
     mpKeyboard = 0;
     mDeleteButtonActive = false;
     mMainButtonActive = false;
-    mBufferState = 0;
+    mBufferState = keBufferState_Invalid;
     mpStartReadBuffer = 0;
     mpReadBuffer = 0;
     mIsReplayAlloc = false;
@@ -189,11 +189,11 @@ INCLUDE_ASM("fe/fememcard", onDestroyScreen__10cFEMemCard);
 void cFEMemCard::onDestroyScreen()
 {
     cBESaveInterface* save = static_cast<cBESaveInterface*>(cBE::getBE()->getInterface(kInt_Save));
-    if (mType == 1 && mBufferState == 2 && !mIsLoadDoneOK) {
+    if (mType == 1 && mBufferState == keBufferState_ReplayExternal && !mIsLoadDoneOK) {
         save->releaseReplayBuffer();
         mpStartReadBuffer = 0;
         mpReadBuffer = 0;
-        mBufferState = 0;
+        mBufferState = keBufferState_Invalid;
     }
     save->releaseBuffer();
     cMCOverlayManager* manager = SSXApp->getMCManager();
@@ -202,8 +202,8 @@ void cFEMemCard::onDestroyScreen()
         manager->ManagerLoseState();
         manager->purge();
     }
-    if (mBufferState == 1) {
-        mBufferState = 0;
+    if (mBufferState == keBufferState_Valid) {
+        mBufferState = keBufferState_Invalid;
         delete[] mpStartReadBuffer;
         mpStartReadBuffer = 0;
         mpReadBuffer = 0;
@@ -280,7 +280,7 @@ bool cFEMemCard::callbackReadUpdate(int size)
                 save->releaseReplayBuffer();
                 mInstance->mpStartReadBuffer = 0;
                 mInstance->mpReadBuffer = 0;
-                mInstance->mBufferState = 0;
+                mInstance->mBufferState = keBufferState_Invalid;
                 return false;
             }
             D_004A19B8 = true;
@@ -334,7 +334,7 @@ void cFEMemCard::readStart()
         break;
     }
     case 1:
-        mInstance->mBufferState = 2;
+        mInstance->mBufferState = keBufferState_ReplayExternal;
         mInstance->mpStartReadBuffer = mInstance->mpReadBuffer = save->getReplayBuffer();
         manager->readFile(mInstance->mSlot, mInstance->mpReadBuffer, cBE::getBE()->getDataSize());
         mInstance->mLoadBEData = true;
@@ -383,11 +383,11 @@ bool cFEMemCard::readDone()
     case 1:
         break;
     }
-    if (mInstance->mBufferState == 1) {
+    if (mInstance->mBufferState == keBufferState_Valid) {
         delete[] mInstance->mpStartReadBuffer;
         mInstance->mpReadBuffer = 0;
         mInstance->mpStartReadBuffer = 0;
-        mInstance->mBufferState = 0;
+        mInstance->mBufferState = keBufferState_Invalid;
     }
     return true;
 }
@@ -1620,13 +1620,13 @@ INCLUDE_ASM("fe/fememcard", createReadBuffer__10cFEMemCardi);
 // Replaces the read buffer with a new one of size bytes.
 void cFEMemCard::createReadBuffer(int size)
 {
-    if (mBufferState == 1) {
+    if (mBufferState == keBufferState_Valid) {
         delete[] mpStartReadBuffer;
         mpStartReadBuffer = 0;
-        mBufferState = 0;
+        mBufferState = keBufferState_Invalid;
     }
     char* buffer = new ("read buffer", 0x100, 0) char[size];
-    mBufferState = 1;
+    mBufferState = keBufferState_Valid;
     mpReadBuffer = buffer;
     mpStartReadBuffer = buffer;
 }
