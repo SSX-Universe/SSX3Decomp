@@ -137,7 +137,7 @@ def collect_functions(units):
     return results
 
 
-def write_markdown(final, snapshot_date):
+def write_markdown(final, snapshot_date, kept=()):
     by_unit = defaultdict(list)
     for unit, name, dem, size, status, mp in final:
         by_unit[unit].append((name, dem, size, status, mp))
@@ -182,6 +182,13 @@ def write_markdown(final, snapshot_date):
     total_bytes = sum(r[3] for r in final)
     lines.append(f"Code matched: {matched_bytes:,} of {total_bytes:,} bytes ({matched_bytes / total_bytes * 100:.2f}%).")
     lines.append("")
+    if kept:
+        kept_bytes = sum(r[3] for r in kept)
+        lines.append(
+            f"Not counted above: {len(kept):,} functions ({kept_bytes:,} bytes) in asm segments with no source "
+            "file. They are the Sony SDK libraries, the toolchain's libc and libgcc, and hand-written assembly, "
+            "which stay asm (see the roadmap in AGENTS.md).")
+        lines.append("")
     lines.append("## Per-file summary")
     lines.append("")
     lines.append(
@@ -402,7 +409,12 @@ def main():
     units = load_units()
     final = collect_functions(units)
     check_totals(final)
-    write_markdown(final, snapshot_date)
+    # Asm segments (units with no source file) are prebuilt library code and hand-written asm that stays
+    # asm, so they are reported apart and left out of the progress totals.
+    no_source = {u["name"] for u in units if not u.get("base_path")}
+    kept = [r for r in final if r[0] in no_source]
+    final = [r for r in final if r[0] not in no_source]
+    write_markdown(final, snapshot_date, kept)
     write_graphic(final, snapshot_date)
     # For the task server (local, not committed): partial functions stay open for improvement, and only a
     # function that MATCHES closes its task.

@@ -11,12 +11,14 @@ Snapshot as of 2026-12-09.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 12,665 | 83.84% |
-| Partial | 373 | 2.47% |
-| Not started | 2,068 | 13.69% |
-| **Total** | **15,106** | |
+| Matching | 12,665 | 90.05% |
+| Partial | 373 | 2.65% |
+| Not started | 1,027 | 7.30% |
+| **Total** | **14,065** | |
 
-Code matched: 2,154,896 of 3,333,504 bytes (64.64%).
+Code matched: 2,154,896 of 3,138,796 bytes (68.65%).
+
+Not counted above: 1,041 functions (194,708 bytes) in asm segments with no source file. They are the Sony SDK libraries, the toolchain's libc and libgcc, and hand-written assembly, which stay asm (see the roadmap in AGENTS.md).
 
 ## Per-file summary
 
@@ -1412,74 +1414,6 @@ Only files with at least one Matching or Partial function are listed here; files
 ## Full per-file breakdown
 
 Every unit, including ones with no progress yet. Matching and Partial functions are listed individually with their match percentage; Not Started functions are only counted (there's nothing to report per-function until an implementation is attempted).
-
-### `2C61E8`
-
-0 matching, 0 partial, 2 not started (2 total)
-
-### `2E7574`
-
-0 matching, 0 partial, 2 not started (2 total)
-
-### `2FF678`
-
-0 matching, 0 partial, 28 not started (28 total)
-
-### `300390`
-
-0 matching, 0 partial, 53 not started (53 total)
-
-### `303268`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `303450`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `303708`
-
-0 matching, 0 partial, 26 not started (26 total)
-
-### `303E10`
-
-0 matching, 0 partial, 5 not started (5 total)
-
-### `304E00`
-
-0 matching, 0 partial, 70 not started (70 total)
-
-### `30A940`
-
-0 matching, 0 partial, 28 not started (28 total)
-
-### `30D028`
-
-0 matching, 0 partial, 54 not started (54 total)
-
-### `311410`
-
-0 matching, 0 partial, 16 not started (16 total)
-
-### `311C18`
-
-0 matching, 0 partial, 79 not started (79 total)
-
-### `315818`
-
-0 matching, 0 partial, 71 not started (71 total)
-
-### `31705C`
-
-0 matching, 0 partial, 133 not started (133 total)
-
-### `327408`
-
-0 matching, 0 partial, 63 not started (63 total)
-
-### `DBCB8`
-
-0 matching, 0 partial, 1 not started (1 total)
 
 ### `_Unknown/FocusCallback___cl`
 
@@ -19487,14 +19421,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `iSPCH_GetSampleSizeData` | Partial | 94.28% | 320 |
 | `SPCHEXT_gettick` | Matching | 92.86% | 56 |
 
-### `libc/ctime`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `libc/memcmp`
-
-0 matching, 0 partial, 1 not started (1 total)
-
 ### `luno/lunofunc`
 
 2 matching, 0 partial, 0 not started (2 total)
@@ -22888,158 +22814,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `tNumObj::func_00272248(int)` | Matching | 0.00% | 8 |
 | `tNumObj::func_00272250(int)` | Matching | 0.00% | 8 |
 | `cReplayFrame::~cReplayFrame(void)` | Matching | 0.00% | 48 |
-
-### `sce/crt0`
-
-0 matching, 0 partial, 4 not started (4 total)
-
-### `sce/libcdvd/cdvd005`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `sce/libcdvd/cdvd009`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `sce/libcdvd/cdvd015`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `sce/libcdvd/cdvd035`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `sce/libcdvd/cdvd039`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `sce/libcdvd/cdvd046`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `sce/libdev/devvif0`
-
-0 matching, 0 partial, 8 not started (8 total)
-
-### `sce/libdma/libdma`
-
-0 matching, 0 partial, 19 not started (19 total)
-
-### `sce/libgraph/graph001`
-
-0 matching, 0 partial, 2 not started (2 total)
-
-### `sce/libgraph/graph002`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `sce/libgraph/graph012`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `sce/libipu/ipuinit`
-
-0 matching, 0 partial, 2 not started (2 total)
-
-### `sce/libipu/libipu`
-
-0 matching, 0 partial, 5 not started (5 total)
-
-### `sce/libkernl/alarm`
-
-0 matching, 0 partial, 5 not started (5 total)
-
-### `sce/libkernl/cache`
-
-0 matching, 0 partial, 6 not started (6 total)
-
-### `sce/libkernl/deci2`
-
-0 matching, 0 partial, 10 not started (10 total)
-
-### `sce/libkernl/diei`
-
-0 matching, 0 partial, 2 not started (2 total)
-
-### `sce/libkernl/eeloadfile`
-
-0 matching, 0 partial, 18 not started (18 total)
-
-### `sce/libkernl/exit`
-
-0 matching, 0 partial, 9 not started (9 total)
-
-### `sce/libkernl/glue`
-
-0 matching, 0 partial, 16 not started (16 total)
-
-### `sce/libkernl/initsys`
-
-0 matching, 0 partial, 9 not started (9 total)
-
-### `sce/libkernl/intr`
-
-0 matching, 0 partial, 9 not started (9 total)
-
-### `sce/libkernl/iopheap`
-
-0 matching, 0 partial, 11 not started (11 total)
-
-### `sce/libkernl/iopreset`
-
-0 matching, 0 partial, 4 not started (4 total)
-
-### `sce/libkernl/klib`
-
-0 matching, 0 partial, 138 not started (138 total)
-
-### `sce/libkernl/kprintf`
-
-0 matching, 0 partial, 8 not started (8 total)
-
-### `sce/libkernl/libosd`
-
-0 matching, 0 partial, 6 not started (6 total)
-
-### `sce/libkernl/sifcmd`
-
-0 matching, 0 partial, 17 not started (17 total)
-
-### `sce/libkernl/thread`
-
-0 matching, 0 partial, 5 not started (5 total)
-
-### `sce/libkernl/tlbfunc`
-
-0 matching, 0 partial, 19 not started (19 total)
-
-### `sce/libkernl/tlbtrap`
-
-0 matching, 0 partial, 3 not started (3 total)
-
-### `sce/libkernl/tty`
-
-0 matching, 0 partial, 7 not started (7 total)
-
-### `sce/libmpeg/alalc`
-
-0 matching, 0 partial, 5 not started (5 total)
-
-### `sce/libmpeg/defhandler`
-
-0 matching, 0 partial, 2 not started (2 total)
-
-### `sce/libmpeg/init`
-
-0 matching, 0 partial, 19 not started (19 total)
-
-### `sce/libmrpc/msifrpc`
-
-0 matching, 0 partial, 9 not started (9 total)
-
-### `sce/libscf/libscf`
-
-0 matching, 0 partial, 21 not started (21 total)
 
 ### `scripter/bxscriptengine`
 
