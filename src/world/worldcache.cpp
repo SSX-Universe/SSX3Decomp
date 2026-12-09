@@ -720,7 +720,7 @@ void cWorldCache::addBxStreamDataSubmit(unsigned int page, eBxStreamDataType typ
 
 INCLUDE_ASM("world/worldcache", removeBxStreamData__11cWorldCacheUi17eBxStreamDataTypeG11tResourceID);
 #ifdef SKIP_ASM
-// 92.65%: the resource address lands in a3 instead of a0. See docs/problematic_functions.md.
+// The PSP build reuses the data pointer for the memory unresolve hands back; that gives retail's registers.
 // Releases one of a page's references to a resource; the last one unresolves it, and the memory it hands
 // back is freed if the resource is a shared one (section 0xFF).
 void cWorldCache::removeBxStreamData(unsigned int page, eBxStreamDataType type, tResourceID id)
@@ -735,14 +735,13 @@ void cWorldCache::removeBxStreamData(unsigned int page, eBxStreamDataType type, 
     }
     char* data = static_cast<char*>(table->testDecrement(type, index, true));
     if (data) {
-        char* memory;
         if (data == cStreamMan::NULLCHUNK()) {
-            memory = mp_ChunkResolve->unresolve(type, id, 0);
+            data = mp_ChunkResolve->unresolve(type, id, 0);
         } else {
-            memory = mp_ChunkResolve->unresolve(type, id, data);
+            data = mp_ChunkResolve->unresolve(type, id, data);
         }
-        if (memory && section == 0xFF) {
-            delete[] memory;
+        if (data && section == 0xFF) {
+            delete[] data;
         }
     }
 }

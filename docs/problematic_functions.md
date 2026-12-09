@@ -396,15 +396,6 @@ result's Int) is scheduled after the `sll` (retail before it). Tried: table as p
 reference, a getGlobalTable inline, the section through a local/getter/cast, the cLunoVar ctor store order
 and initialiser list, an empty inline cLunoVM ctor, and declaring the table before the result.
 
-## cWorldCache::removeBxStreamData (world/worldcache, 0x003A8E20) - 92.65%
-
-Same logic and instructions; retail keeps the testDecrement result in a0 and copies it to a3 for the second
-unresolve call, while our compiler puts it in a3 from the start (so `this` moves to t0 and one move
-disappears), and the prologue's first two instructions swap. Tried: the tag as pointer/reference/index
-expression, a result variable, void* data, ternary calls, declaring data in the if, a copy of data, and
-id.m_Index inline. (92.48% until testDecrement took the PSP shape, a tags local indexed at each use, which
-matched addBxStreamDataTest.)
-
 ## intersect/tree: isSphereCollision__C10SphereTreeRC8t4VectorfT1iiR8t4VectorT6
 
 - **Best:** 87.30% (`scripts/check_func.py intersect/tree isSphereCollision__C10SphereTreeRC8t4VectorfT1iiR8t4VectorT6`).
