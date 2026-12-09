@@ -1111,15 +1111,13 @@ segments:
       - [0x2294b8, cpp, intersect/nash]
       - [0x22a590, cpp, intersect/treedef]
       - [0x22a910, cpp, intersect/riderspheretree]
-      - [0x22ab90, cpp, intersect/worldrider]
-      - [0x22ace0, cpp, _Unknown/cRiderSphereTree]
       - [0x22c460, cpp, _Unknown/func_0032B460]  # needs to be sorted
       - [0x22c468, cpp, _Unknown/func_0032B468]  # needs to be sorted
       - [0x22c620, cpp, intersect/runpacki]
       - [0x22c6a8, cpp, intersect/worldinttypes]
       - [0x22d508, cpp, intersect/tree]
       - [0x22f100, cpp, intersect/worldline]
-      - [0x230650, cpp, _Unknown/cWorldRider]
+      - [0x230650, cpp, intersect/worldrider]
       - [0x230b48, cpp, intersect/worldsphere]
       - [0x2313f0, cpp, intersect/worldsphtree]
       - [0x2318c8, cpp, _Unknown/func_003308C8]  # needs to be sorted

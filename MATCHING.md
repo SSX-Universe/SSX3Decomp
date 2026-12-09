@@ -284,6 +284,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `inline/keyframeanim_3611A0` | 13 | 0 | 0 | 13 |
 | `inline/ssxscriptengine_2847E8` | 13 | 0 | 0 | 13 |
 | `inline/uilistbox_3A55D8` | 13 | 0 | 1 | 14 |
+| `intersect/riderspheretree` | 12 | 1 | 3 | 16 |
 | `luno/lunotable` | 12 | 1 | 0 | 13 |
 | `object/fencenode` | 12 | 1 | 0 | 13 |
 | `snd/cmn/smidi` | 11 | 2 | 0 | 13 |
@@ -332,7 +333,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `visualfx/snowfall` | 9 | 2 | 0 | 11 |
 | `visualfx/worldlightman` | 10 | 1 | 1 | 12 |
 | `world/streamman` | 11 | 0 | 0 | 11 |
-| `_Unknown/cWorldRider` | 10 | 0 | 0 | 10 |
 | `ai/control/gatecontrol` | 10 | 0 | 0 | 10 |
 | `animation/animdatabase` | 10 | 0 | 0 | 10 |
 | `bx/bxutil` | 10 | 0 | 0 | 10 |
@@ -347,6 +347,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `inline/festatenetmainmenu_1DF5C8` | 10 | 0 | 1 | 11 |
 | `inline/gamemodeman_2444D8` | 10 | 0 | 0 | 10 |
 | `inline/uiscreen_3A5B98` | 10 | 0 | 2 | 12 |
+| `intersect/worldrider` | 10 | 0 | 0 | 10 |
 | `object/animcombo` | 9 | 1 | 0 | 10 |
 | `object/animobject` | 10 | 0 | 0 | 10 |
 | `realcore/file/cmn/syncfile` | 10 | 0 | 0 | 10 |
@@ -371,7 +372,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `inline/wscriptprocess_30D390` | 9 | 0 | 0 | 9 |
 | `input/inputmap` | 9 | 0 | 0 | 9 |
 | `intersect/overlaplist` | 5 | 4 | 0 | 9 |
-| `intersect/riderspheretree` | 9 | 0 | 0 | 9 |
 | `object/spline3d` | 9 | 0 | 0 | 9 |
 | `scripter/scriptobjcam` | 9 | 0 | 1 | 10 |
 | `scripter/videngine` | 9 | 0 | 0 | 9 |
@@ -574,7 +574,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `worldpainter/worldpainterlayer` | 4 | 0 | 0 | 4 |
 | `_Unknown/cGarbageMan` | 3 | 0 | 0 | 3 |
 | `_Unknown/cGenericStreamPause` | 3 | 0 | 0 | 3 |
-| `_Unknown/cRiderSphereTree` | 2 | 1 | 3 | 6 |
 | `_Unknown/cSSXAudio_289D60` | 3 | 0 | 0 | 3 |
 | `_Unknown/tUnknownFEUISound` | 3 | 0 | 0 | 3 |
 | `bx/blockman` | 2 | 1 | 0 | 3 |
@@ -1353,7 +1352,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `intersect/runpacki` | 1 | 0 | 0 | 1 |
 | `intersect/treedef` | 1 | 0 | 0 | 1 |
 | `intersect/worldinttypes` | 1 | 0 | 2 | 3 |
-| `intersect/worldrider` | 1 | 0 | 0 | 1 |
 | `main/streampause` | 1 | 0 | 0 | 1 |
 | `mem/memblock` | 1 | 0 | 0 | 1 |
 | `mem/memcontain` | 1 | 0 | 0 | 1 |
@@ -2430,16 +2428,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cRider::getLaunchDelaySecs` | Matching | 0.00% | 8 |
 | `cRider::getAllowNaturalAir` | Matching | 0.00% | 8 |
 
-### `_Unknown/cRiderSphereTree`
-
-2 matching, 1 partial, 3 not started (6 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cRiderSphereTree::func_00329CE0(tBoundBox &) const` | Matching | 100.00% | 232 |
-| `cRiderSphereTree::IsRiderCollision(cRiderSphereTree const &, t4Vector &, t4Vector &)` | Matching | 100.00% | 552 |
-| `cRiderSphereTree::GetMaskBoundBox(t4Vector &, t4Vector &) const` | Partial | 95.97% | 464 |
-
 ### `_Unknown/cSSXAudio_289D60`
 
 3 matching, 0 partial, 0 not started (3 total)
@@ -2637,23 +2625,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cVisualEffectsMan::construct` | Matching | 92.14% | 56 |
-
-### `_Unknown/cWorldRider`
-
-10 matching, 0 partial, 0 not started (10 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cWorldRider::cWorldRider(cRiderSphereTree *, bool)` | Matching | 100.00% | 184 |
-| `cWorldRider::~cWorldRider(void)` | Matching | 100.00% | 88 |
-| `cWorldRider::UnTransform` | Matching | 100.00% | 16 |
-| `cWorldRider::IsTriInt(t4Vector const &, t4Vector const &, t4Vector const &, t4Vector const &, t4Vector &, t4Vector &, float &) const` | Matching | 100.00% | 160 |
-| `cWorldRider::Is2SidedTriInt(t4Vector const &, t4Vector const &, t4Vector const &, t4Vector const &, t4Vector &, t4Vector &, float &) const` | Matching | 100.00% | 160 |
-| `cWorldRider::IsInBoxTransformed(t3Vector const &, t3Vector const &) const` | Matching | 98.21% | 224 |
-| `cWorldRider::IsSphTreeInt(bxSphereTree *, tIntersectInfo *, int) const` | Matching | 97.22% | 144 |
-| `cWorldRider::IsBoxInt(t3Vector const &, t3Vector const &, tIntersectInfo *, int) const` | Matching | 97.06% | 136 |
-| `cWorldRider::Transform(t4Matrix const &, float)` | Matching | 96.43% | 112 |
-| `cWorldRider::GetIdealParam(void) const` | Matching | 91.67% | 48 |
 
 ### `_Unknown/descend`
 
@@ -19510,13 +19481,17 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `intersect/riderspheretree`
 
-9 matching, 0 partial, 0 not started (9 total)
+12 matching, 1 partial, 3 not started (16 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cRiderSphereTree::Init(float)` | Matching | 100.00% | 48 |
 | `cRiderSphereTree::operator=(cRiderSphereTree const &)` | Matching | 100.00% | 104 |
 | `cRiderSphereTree::Update` | Matching | 100.00% | 96 |
+| `cRiderSphereTree::ApplyTransform(t4Matrix const &, float)` | Matching | 100.00% | 336 |
+| `cRiderSphereTree::func_00329CE0(tBoundBox &) const` | Matching | 100.00% | 232 |
+| `cRiderSphereTree::IsRiderCollision(cRiderSphereTree const &, t4Vector &, t4Vector &)` | Matching | 100.00% | 552 |
+| `cRiderSphereTree::GetMaskBoundBox(t4Vector &, t4Vector &) const` | Partial | 95.97% | 464 |
 | `cRiderSphereTree::Init(tPose const *, int, int const *, float const *, int, float)` | Matching | 95.83% | 96 |
 | `cRiderSphereTree::Update(int, t4Vector const *, float const *, t4Vector const &, float)` | Matching | 95.00% | 80 |
 | `cRiderSphereTree::ApplyOffset(t4Vector const &)` | Matching | 95.00% | 80 |
@@ -19596,11 +19571,20 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `intersect/worldrider`
 
-1 matching, 0 partial, 0 not started (1 total)
+10 matching, 0 partial, 0 not started (10 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `cRiderSphereTree::ApplyTransform(t4Matrix const &, float)` | Matching | 100.00% | 336 |
+| `cWorldRider::cWorldRider(cRiderSphereTree *, bool)` | Matching | 100.00% | 184 |
+| `cWorldRider::~cWorldRider(void)` | Matching | 100.00% | 88 |
+| `cWorldRider::UnTransform` | Matching | 100.00% | 16 |
+| `cWorldRider::IsTriInt(t4Vector const &, t4Vector const &, t4Vector const &, t4Vector const &, t4Vector &, t4Vector &, float &) const` | Matching | 100.00% | 160 |
+| `cWorldRider::Is2SidedTriInt(t4Vector const &, t4Vector const &, t4Vector const &, t4Vector const &, t4Vector &, t4Vector &, float &) const` | Matching | 100.00% | 160 |
+| `cWorldRider::IsInBoxTransformed(t3Vector const &, t3Vector const &) const` | Matching | 98.21% | 224 |
+| `cWorldRider::IsSphTreeInt(bxSphereTree *, tIntersectInfo *, int) const` | Matching | 97.22% | 144 |
+| `cWorldRider::IsBoxInt(t3Vector const &, t3Vector const &, tIntersectInfo *, int) const` | Matching | 97.06% | 136 |
+| `cWorldRider::Transform(t4Matrix const &, float)` | Matching | 96.43% | 112 |
+| `cWorldRider::GetIdealParam(void) const` | Matching | 91.67% | 48 |
 
 ### `intersect/worldsphere`
 
