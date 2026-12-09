@@ -181,15 +181,22 @@ UNIT_CFLAGS = {
                "src/realcore/codec/cmn/unpack.cpp": " -fno-force-addr",
                # FILEDEV_init: realcore file code split out to _UnknownLib; reaches its globals by lui/%lo like realcore
                "src/_UnknownLib/func_003E3020.cpp": " -G0",
-               # SNDSYS_getopts: snd library code split out to _UnknownLib (src/snd/ is -G0); its flags are lui/%lo
-               "src/_UnknownLib/func_003B4DD8.cpp": " -G0",
-               # PS2_SONY_CODEC_INTERNAL::GetFrameRate: RCMP movie library (-G0); reads its float by lui/%lo
-               "src/_UnknownLib/func_003B0FA8.cpp": " -G0"}
+               }
+
+# The RCMP movie and snd libraries split out to _UnknownLib (0x3AE000-0x3D5FFF) are -G0 like src/snd/: retail builds
+# their float constants inline (lui/ori/mtc1) and reads their globals by lui/%lo. No gp-relative access is in this
+# range (the gp-using library starts at 0x3EF000 and keeps -G8).
+G0_UNKNOWNLIB_RANGE = (0x3AE000, 0x3D6000)
 
 
 def unit_cflags(src_paths) -> str:
-    return "".join(flags for prefix, flags in UNIT_CFLAGS.items()
-                   if any(str(s).replace("\\", "/").startswith(prefix) for s in src_paths))
+    paths = [str(s).replace("\\", "/") for s in src_paths]
+    flags = "".join(flags for prefix, flags in UNIT_CFLAGS.items() if any(p.startswith(prefix) for p in paths))
+    for p in paths:
+        m = re.match(r"src/_UnknownLib/func_([0-9A-F]{8})\.", p)
+        if m and G0_UNKNOWNLIB_RANGE[0] <= int(m.group(1), 16) < G0_UNKNOWNLIB_RANGE[1]:
+            return flags + " -G0"
+    return flags
 
 
 def cpp_current_rule(src_paths) -> str:

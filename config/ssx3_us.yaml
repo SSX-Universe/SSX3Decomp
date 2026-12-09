@@ -1364,10 +1364,9 @@ segments:
       - [0x2a6da8, cpp, inline/uitext_3A5DA8]  # needs to be sorted
       - [0x2a6f58, cpp, inline/replay_3A5F58]  # needs to be sorted
       - [0x2a6f60, cpp, _Unknown/func_003A5F60]  # needs to be sorted
-      - [0x2a6fa0, cpp, _Unknown/func_003A5FA0]  # needs to be sorted
+      - [0x2a6fa0, cpp, inline/uiscreen_3A5FA0]
       - [0x2a7000, cpp, _Unknown/func_003A6000]  # needs to be sorted
-      - [0x2a7008, cpp, _Unknown/func_003A6008]  # needs to be sorted
-      - [0x2a7010, cpp, _Unknown/func_003A6010]  # needs to be sorted
+      - [0x2a7008, cpp, inline/uiscreen_3A6008]
       - [0x2a7018, cpp, _Unknown/func_003A6018]  # needs to be sorted
       - [0x2a7020, cpp, _Unknown/func_003A6020]  # needs to be sorted
       - [0x2a7028, cpp, _Unknown/func_003A6028]  # needs to be sorted
