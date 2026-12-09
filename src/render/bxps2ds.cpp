@@ -4,6 +4,8 @@
 #include "render/ps2graphicsman.h"
 #include "render/bxps2tex.h"
 #include "render/ps2scratchpad.h"
+#include "realmem.h"
+#include "eekernel.h"
 
 INCLUDE_ASM("render/bxps2ds", func_003623D8__16tUnknownGSPacketiiii);
 #ifdef SKIP_ASM
@@ -166,6 +168,32 @@ void tUnknownDMAChainer::func_00362978(unsigned int address, unsigned int tail)
 INCLUDE_ASM("render/bxps2ds", func_003629B8);
 
 INCLUDE_ASM("render/bxps2ds", func_00362CC8__16cPS2DeferManager);
+#ifdef SKIP_ASM
+// Retail takes the destination address first, as an inline copy through references does.
+static inline void copyDrawState(sDrawState& to, const sDrawState& from)
+{
+    to = from;
+}
+
+// Unnamed: clears the packet queue and invalidates the hash tables (start of a frame).
+void cPS2DeferManager::func_00362CC8()
+{
+    mNumSubmitDMA = 0;
+    Unknown51480 = Unknown57484;
+    Unknown57494 = 0;
+    InvalidDCache(Unknown674A0, reinterpret_cast<char*>(Unknown674A0) + sizeof(Unknown674A0) - 1);
+    InvalidDCache(Buckets, reinterpret_cast<char*>(Buckets) + sizeof(Buckets) - 1);
+    MEM_fill(D_004A5B84, 0, 0x400);
+    func_0038F738(Unknown674A0, sizeof(Unknown674A0), 2);
+    func_0038F738(Buckets, sizeof(Buckets), 2);
+    NumSortSlots = 0;
+    copyDrawState(Unknown69CA8, sDrawState::s_defaultDrawState);
+    Unknown69CC0 = -1;
+    mActivePortIndex = -1;
+    Unknown69CC8 = 0;
+    Unknown6AED0 = 0;
+}
+#endif
 
 INCLUDE_ASM("render/bxps2ds", func_00362DE8__16cPS2DeferManager);
 
