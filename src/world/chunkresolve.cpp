@@ -565,6 +565,108 @@ char* cPS2ChunkResolve::resolve(eBxStreamDataType type, tResourceID id, char* da
 #endif
 
 INCLUDE_ASM("world/chunkresolve", unresolve__16cPS2ChunkResolve17eBxStreamDataTypeG11tResourceIDPc);
+#ifdef SKIP_ASM
+// Takes one streamed resource back out: removes the placed ones from the octree and tells the owners of the
+// rest to drop them.
+char* cPS2ChunkResolve::unresolve(eBxStreamDataType type, tResourceID id, char* data)
+{
+    switch (type) {
+    case 1: {
+        tPatchRecord* patch = reinterpret_cast<tPatchRecord*>(data);
+        tBoundBox box(patch->m_fvMin, patch->m_fvMax);
+        UnknownC->remnode(nash::kNodeType1, reinterpret_cast<nash::Node*>(patch), box);
+        break;
+    }
+    case 9:
+        D_004A5B80->RemoveTexture(id.m_Index);
+        break;
+    case 10:
+        D_004A5B80->RemoveTexture(id.m_Index + Unknown10);
+        break;
+    case 3: {
+        tInstanceRecord* instance = reinterpret_cast<tInstanceRecord*>(data);
+        tBoundBox box(instance->m_fvMin, instance->m_fvMax);
+        UnknownC->remnode(nash::instance, reinterpret_cast<nash::Node*>(instance), box);
+        break;
+    }
+    case 8: {
+        tSplineRecord* spline = reinterpret_cast<tSplineRecord*>(data);
+        cSplineSegment* segment = spline->mpStartSegment;
+        for (int i = 0; i < spline->mNumSegments; i++) {
+            int kind = 1; // the octree object kind of a spline segment
+            reinterpret_cast<tSplineSegmentRecord*>(segment)->m_iIntersect[2] = kind;
+            tBoundBox box(segment->mBoxMin, segment->mBoxMax);
+            UnknownC->remnode(nash::kNodeType2, reinterpret_cast<nash::Node*>(segment), box);
+            segment = segment->mpNext;
+        }
+        break;
+    }
+    case 6: {
+        tLightRecord* light = reinterpret_cast<tLightRecord*>(data);
+        if (unresolveLight(light)) {
+            light->m_iIntersect[2] = 6;
+            tBoundBox box(light->m_fvMin, light->m_fvMax);
+            UnknownC->remnode(nash::kNodeType2, reinterpret_cast<nash::Node*>(light), box);
+        }
+        break;
+    }
+    case 7: {
+        tHaloRecord* halo = reinterpret_cast<tHaloRecord*>(data);
+        halo->m_iIntersect[2] = 8;
+        tBoundBox box(halo->m_fvMin, halo->m_fvMax);
+        UnknownC->remnode(nash::kNodeType2, reinterpret_cast<nash::Node*>(halo), box);
+        break;
+    }
+    case 5: {
+        tParticleInstanceRecord* particle = reinterpret_cast<tParticleInstanceRecord*>(data);
+        particle->m_iIntersect[2] = 7;
+        tBoundBox box(particle->m_fvMin, particle->m_fvMax);
+        UnknownC->remnode(nash::kNodeType2, reinterpret_cast<nash::Node*>(particle), box);
+        break;
+    }
+    case 13:
+        cAudioInterface::getGame()->getWorldSound()->PurgeWorldAudioFile(data, id);
+        break;
+    case 17:
+        gCamTriggerMan_unresolve(id);
+        break;
+    case 15:
+        if (cWorld::m_pTheWorld) {
+            cWorld::m_pTheWorld->m_pWorldPainterMan->getWPSection(id.m_Section)->unload();
+        }
+        break;
+    case 18:
+        ScriptEngine->DetachAnchorDataTable(id.m_Section);
+        break;
+    case 20:
+        cAudioInterface::bxAudio()->UnAttachAudioBank(id, data);
+        break;
+    case 19:
+        static_cast<cBEMissionInterface*>(cBE::getBE()->getInterface(kInt_Mission))->remStreamData(id.m_Section);
+        break;
+    case 21:
+        func_00210608(data);
+        break;
+    case 11:
+        func_003AD198()->removeVisCurtain(reinterpret_cast<tVisCurtainRecord*>(data));
+        break;
+    case 14:
+        SSXApp->getGame()->getAI()->removeInjectedFile(id.m_Section);
+        data = 0;
+        break;
+    case 22:
+        cAvalanche::reset();
+        break;
+    case 0:
+    case 2:
+    case 4:
+    case 12:
+    case 16:
+        break;
+    }
+    return data;
+}
+#endif
 
 INCLUDE_RODATA("world/chunkresolve", D_00495070);
 
