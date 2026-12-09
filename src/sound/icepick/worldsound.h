@@ -120,6 +120,8 @@ struct AudioOverlapCallback {
 // The octree test for a point (PSP name).
 struct PointProximityTest {
     PointProximityTest(const t4Vector& point_) : point(&point_) {}
+    // Outside the key's cell grown by 0.2 of its size, or crossing it (never entirely inside).
+    nash::ProximityResult operator()(const nash::CellKey& key) const;
 
     /* 0x0 */ const t4Vector* point;
 };
