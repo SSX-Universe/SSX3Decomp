@@ -10,6 +10,12 @@
 #include "scripter/scsndmgr.h"
 #include "wscript/wscriptman.h"
 #include "visualfx/renderstateman.h"
+#include "sound/banksys.h"
+#include "be/be.h"
+#include "be/beintnewrace.h"
+#include "main/ssxapp.h"
+#include "main/game.h"
+#include "main/sectionman.h"
 
 INCLUDE_ASM("scripter/scriptobjevent", __15cScriptObjEvent);
 #ifdef SKIP_ASM
@@ -113,6 +119,112 @@ bool cScriptObjEvent::IsMatchingEntity(cScriptPlayerEntity* entity, int type)
 #endif
 
 INCLUDE_ASM("scripter/scriptobjevent", OnInSeqKeyEvent__15cScriptObjEventP19cScriptPlayerEntityifi);
+#ifdef SKIP_ASM
+// Runs the frame's game events: world scripts (keeping each one's abort script for OnEndObjectUse), the indoor
+// render state (key bits 8 and 4), music and speech events, and the event sounds (bit 2 marks the playing ones to
+// end unless the frame still has them; bit 1 starts the sounds that begin at or after time).
+void cScriptObjEvent::OnInSeqKeyEvent(cScriptPlayerEntity* pEntity, int type, float time, int key)
+{
+    tSSXFrameGameEvent frame;
+    GetSSXGameEventFrame(pEntity, &frame);
+    cBENewRaceInterface* race = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
+    tSSXScriptHeader* header = GetSSXScriptHeader(pEntity->GetOwner());
+    int worldSectionID;
+    if (header->isTransport) {
+        worldSectionID = ScriptEngine->GetTransportWorldSectionID();
+    } else {
+        worldSectionID = SSXApp->getGame()->getSectionMan()->getWorldSectionIDFromBELocationID(
+            race->getLocation()->locationID);
+    }
+
+    for (int i = 0; i < frame.numWorldScriptEvent; i++) {
+        tWorldScriptEvent* event = &frame.pWorldScriptEventArray[i];
+        cWScriptMan::TheWScriptMan->runFunc(worldSectionID, event->eventID);
+        unsigned int abortScript = event->pCustom->abortScript;
+        if (abortScript != kNoScriptHashID) {
+            bool found = false;
+            for (int j = 0; j < mNumAbortWorldScripts; j++) {
+                if (abortScript == mAbortWorldScripts[j].hashID &&
+                    worldSectionID == mAbortWorldScripts[j].worldSectionID) {
+                    found = true;
+                    break;
+                }
+            }
+            if (!found) {
+                mAbortWorldScripts[mNumAbortWorldScripts].hashID = abortScript;
+                mAbortWorldScripts[mNumAbortWorldScripts].worldSectionID = worldSectionID;
+                mNumAbortWorldScripts++;
+            }
+        }
+    }
+
+    if (key & 8) {
+        cRenderStateMan::setIndoor(false);
+    }
+    if (key & 4) {
+        cRenderStateMan::setIndoor(true);
+    }
+
+    cSSXAudio* audio = cAudioInterface::bxAudio();
+    for (int i = 0; i < frame.numMusicEvent; i++) {
+        tMusicEvent* music = &frame.pMusicEventArray[i];
+        if (music->eventID != 0xFF) {
+            audio->func_0028E8C0(music->eventID, 0);
+        }
+    }
+    for (int i = 0; i < frame.numSpeechEvent; i++) {
+        tSpeechEvent* speech = &frame.pSpeechEventArray[i];
+        if (speech->eventID != 0x11) {
+            if (speech->eventID == 0x10) {
+                mCheckForStopOnSpeechEnd = true;
+            } else {
+                audio->func_002A19D8(speech->eventID);
+                mHasTriggeredSpeechEvents = true;
+            }
+        }
+    }
+
+    if (key & 2) {
+        for (int i = 0; i < 4; i++) {
+            if (mSounds[i].soundHandle >= 0) {
+                mSounds[i].endSound = true;
+            }
+        }
+        for (tSound* sound = frame.pSoundList; sound != 0; sound = sound->pNext) {
+            mSounds[sound->data.trackIndex].endSound = false;
+        }
+    }
+
+    if (key & 1) {
+        for (tSound* sound = frame.pSoundList; sound != 0; sound = sound->pNext) {
+            if (sound->data.scriptStartFrame < time) {
+                break;
+            }
+            int track = sound->data.trackIndex;
+            bool start = true;
+            if (mSounds[track].soundHandle >= 0) {
+                start = false;
+                if (mSounds[track].soundID != sound->data.objectID) {
+                    audio->GetStreamSys()->BANKMONITOR_StopHandle(mSounds[track].soundHandle, 0.0f, MONITOR_BANK);
+                    start = true;
+                }
+            }
+            if (start) {
+                int gameSound;
+                int bankNum;
+                ScriptSoundIDToGameSoundInfo(sound->data.objectID, gameSound, bankNum);
+                static_cast<cBankSys*>(audio)->SFX_Begin(bankNum, gameSound);
+                audio->GetStreamSys()->OPTS_Vol(sound->pCustom->volume);
+                audio->GetStreamSys()->OPTS_VolControl(audio->GetCurrAppliedVolumePtr(keVolumeControl_Character, 0));
+                audio->GetStreamSys()->OPTS_Viewport(0);
+                mSounds[track].soundHandle = audio->func_002906B8();
+                mSounds[track].soundID = sound->data.objectID;
+                mSounds[track].endSound = false;
+            }
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("scripter/scriptobjevent", ScriptSoundIDToGameSoundInfo__15cScriptObjEventiRiT2);
 #ifdef SKIP_ASM
