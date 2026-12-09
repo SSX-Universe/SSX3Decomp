@@ -1102,13 +1102,6 @@ the table in a local first. 2026-12-06: no database local, the getBolt call insi
   nash::Nash::intersect) and the exit/enter processing are the same.
 - **Tried:** member assignment of the callback (98.4%, kept), an aggregate initialiser (93.2%), the aggregate
   after a nash local (93.8%).
-## fe/fepopup: `adjustLayer__12cScreenPopupi` (76.72%)
-
-Same behaviour, 12 bytes longer. Each block adds `layer` to the 5-bit `mAttr.mLayer`. Retail loads the clear mask
-first (in the `beqz` delay slot, in v0) and does the `andi` of the extracted field after the `and`; ours loads the
-word first, and in three blocks takes `beqzl` with a copy of the next block's `lui` in the delay slot. No change
-with `+=`, `setDrawLayer(mAttr.mLayer + layer)`, operand order, a reference or pointer to `mAttr`, int or uchar
-inline getters and setters, or `unsigned char`/`unsigned short` bitfield types (`int` and `unsigned long` are worse).
 ## ai/airpredictor: simStep__13cAirPredictor (99.50%)
 The only code difference: retail keeps the address of the line's first endpoint (sp+0x40) in s5 and of the
 second (sp+0x30) in s6; ours swaps the two registers (the stack slots and all values agree). Tried: other
