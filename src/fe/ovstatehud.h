@@ -205,6 +205,11 @@ public:
                             float alpha);
     // Draws an untextured quad of size times scale at pos in colour (PSP name and signature).
     void renderQuad(const t2Vector& pos, const t2Vector& size, const t2Vector& scale, const tARGB& colour);
+    // Draws text blended between two elements by blend (PSP name and signature); 127 for alignX or alignY takes the
+    // element pivots.
+    void renderText(cFont* font, const tHUDDef* defs, int idx1, int idx2, float blend, const char* str, int reflect,
+                    const t2Vector* scaleMul, const t2Vector* posOff, const tARGB* color, tRect* rect, int alignX,
+                    int alignY);
     // Draws text whose characters fly apart from its middle as t grows (PSP name and signature).
     void renderExplodeText(const char* text, float t, cFont* font, float x, float y);
     // Unnamed: draws count copies of the icon at defs[16] side by side, centred on pos or at the element place.
