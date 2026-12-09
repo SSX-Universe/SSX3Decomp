@@ -237,30 +237,38 @@ const char* TagFieldSkip(const char* record)
 
 INCLUDE_ASM("dirtysock/tags", TagFieldDelete);
 #ifdef SKIP_ASM
-// 85.2%: same behaviour, see docs/problematic_functions.md.
 // Removes the named field (its whole line) from the record; returns -1 when it isn't there.
 int TagFieldDelete(char* record, const char* name)
 {
     unsigned char* field = (unsigned char*)TagFieldFind(record, name);
-    unsigned char* start;
+    unsigned char* dst;
+    unsigned char* src;
+    int curChar;
 
     if (field == 0) {
         return -1;
     }
-    start = field;
-    while ((start != (unsigned char*)record) && (start[-1] > 0x20)) {
-        start--;
+    dst = field;
+    while (dst != (unsigned char*)record && dst[-1] > ' ') {
+        dst--;
     }
-    while (*field >= 0x20) {
-        field++;
+    src = field;
+    while (*src >= ' ') {
+        src++;
     }
-    while ((unsigned char)(*field - 1) < 0x1F) {
-        field++;
+    while ((unsigned int)(*src - 1) < 0x1FU) {
+        src++;
     }
-    while (*field != 0) {
-        *start++ = *field++;
+    curChar = *src;
+    if (curChar != 0) {
+        do {
+            *dst = curChar;
+            src++;
+            curChar = *src;
+            dst++;
+        } while (curChar != 0);
     }
-    *start = 0;
+    *dst = 0;
     return 0;
 }
 #endif
