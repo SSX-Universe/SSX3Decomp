@@ -1,6 +1,8 @@
 #ifndef BE_BERULES_H
 #define BE_BERULES_H
 
+#pragma interface
+
 #include "common.h"
 
 // The rule options. Type and getter names are the PSP build's; the PSP debug info doesn't name the flag bits, so
@@ -67,5 +69,18 @@ public:
 
     static tBERuleOptionDB mRules;
 };
+
+
+// Out-of-line copies in inline/berules_15C228 (#pragma implementation).
+// These use string literals, static data or other headers, so the real build (which links every function
+// from asm) only gets the declarations (docs/data_sections.md).
+#ifdef SKIP_ASM
+#include "realmem.h"
+
+inline void cBERules::reset()
+{
+    MEM_fill(&mRules, 0, sizeof(mRules));
+}
+#endif
 
 #endif /* BE_BERULES_H */

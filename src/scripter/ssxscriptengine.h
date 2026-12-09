@@ -1,6 +1,8 @@
 #ifndef SCRIPTER_SSXSCRIPTENGINE_H
 #define SCRIPTER_SSXSCRIPTENGINE_H
 
+#pragma interface
+
 #include "common.h"
 #include "inseq/scriptplayerchannelblock.h"
 #include "scripter/scanimmgr.h"
@@ -699,5 +701,152 @@ const tSSXHeaderActor* GetSSXActorHeader(cScriptPlayerEntity* pEntity);
 tSSXHeaderActor* GetSSXActorHeader(cScriptPlayerEntity* entity, int variation);
 
 void GetSSXGameStateManagerFrame(cScriptPlayerEntity* pEntity, tSSXFrameGameStateManager* frame);
+
+
+// Out-of-line copies in inline/ssxscriptengine_2847E8 (#pragma implementation).
+
+inline void cBXScriptEngine::OnInSeqUpdate(cScriptPlayerMain* pPlayer, float currFrame, float frameDelta) {}
+
+inline void cBXScriptEngine::OnInSeqPlayStopping(cScriptPlayerMain* pPlayer) {}
+
+inline bool cBXScriptEngine::OnInSeqLoop(cScriptPlayerMain* pPlayer)
+{
+    return true;
+}
+
+inline void cBXScriptEngine::OnInSeqRemoteDisconnect() {}
+
+inline void cBXScriptEngine::OnInSeqRemoteMessageSend(const char* message, int size) {}
+
+inline bool cBXScriptEngine::IsInSeqReadyForRemotePlayCommands(int&)
+{
+    return true;
+}
+
+inline int cBXScriptEngine::GetScriptDatabaseSize()
+{
+    return mScriptDatabaseSize;
+}
+
+// The base class has no data to fetch.
+inline bool cBXScriptEngine::OnDataUnavailable(int scriptDataIndex)
+{
+    return false;
+}
+
+inline void cBXScriptEngine::OnPendingDataCancelled(int dataIdentifier) {}
+
+inline void cBXScriptEngine::OnScriptDataReleased(int dataIdentifier) {}
+
+inline void cBXScriptEngine::OnStartScript(cScriptPlayerMain* pPlayer, int scriptIndex, void* pUserData) {}
+
+inline void cBXScriptEngine::OnStopScript(cScriptPlayerMain* pPlayer, int scriptIndex, void* pUserData) {}
+
+inline void cBXScriptEngine::OnReleaseRequest(int requestHandle, void* pUserData) {}
+
+
+// Out-of-line copies in inline/ssxscriptengine_2849C8 (#pragma implementation).
+
+inline bool cVidEngine::IsVideoEngineBusy()
+{
+    return mpPlayer != 0;
+}
+
+inline int cVidEngine::IsVideoEnginePlaying()
+{
+    return mIsPlaying;
+}
+
+inline int cSSXScriptEngine::GetActiveNIS()
+{
+    return mPlayingNISList;
+}
+
+inline bool cSSXScriptEngine::IsBankAvailable(int bank)
+{
+    return mScriptDataBanks[bank].asyncHandle == 0 && mScriptDataBanks[bank].dataBankHandle == 0;
+}
+
+
+// Template members; inline/ssxscriptengine_283C20 instantiates the copies.
+
+template <int N, class T>
+void cCircularBuffer<N, T>::Reset()
+{
+    mHeadIndex = 0;
+    mTailIndex = 0;
+    mIsFull = false;
+}
+
+template <int N, class T>
+cCircularBuffer<N, T>::cCircularBuffer()
+{
+    Reset();
+}
+
+template <int N, class T>
+bool cCircularBuffer<N, T>::IsFull()
+{
+    return mIsFull;
+}
+
+template <int N, class T>
+int cCircularBuffer<N, T>::IncBufferIndex(int index)
+{
+    if (index == N - 1) {
+        return 0;
+    }
+    return index + 1;
+}
+
+template <int N, class T>
+bool cCircularBuffer<N, T>::AddToTail(T& entry)
+{
+    if (IsFull()) {
+        return false;
+    }
+    mBuffer[mTailIndex] = entry;
+    mTailIndex = IncBufferIndex(mTailIndex);
+    if (mTailIndex == mHeadIndex) {
+        mIsFull = true;
+    }
+    return true;
+}
+
+template <int N, class T>
+int cCircularBuffer<N, T>::GetNumEntries()
+{
+    if (IsFull()) {
+        return N;
+    }
+    int count = mTailIndex - mHeadIndex;
+    if (count < 0) {
+        count += N;
+    }
+    return count;
+}
+
+
+// Template members; inline/ssxscriptengine_283DA0 instantiates the copies.
+
+template <int N, class T>
+bool cCircularBuffer<N, T>::IsEmpty()
+{
+    return mTailIndex == mHeadIndex && !mIsFull;
+}
+
+template <int N, class T>
+bool cCircularBuffer<N, T>::RemoveFromHead(T* entry)
+{
+    if (IsEmpty()) {
+        return false;
+    }
+    mIsFull = false;
+    if (entry) {
+        *entry = mBuffer[mHeadIndex];
+    }
+    mHeadIndex = IncBufferIndex(mHeadIndex);
+    return true;
+}
 
 #endif /* SCRIPTER_SSXSCRIPTENGINE_H */

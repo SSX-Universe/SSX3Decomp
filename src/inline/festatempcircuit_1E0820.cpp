@@ -6,12 +6,6 @@
 #endif
 #include "fe/festatempcircuit.h"
 
-// The default constructor (never called).
 INCLUDE_ASM("inline/festatempcircuit_1E0820", __17cFEStateMPCircuit);
 
 INCLUDE_ASM("inline/festatempcircuit_1E0820", _$_17cFEStateMPCircuit);
-#ifdef SKIP_ASM
-cFEStateMPCircuit::~cFEStateMPCircuit()
-{
-}
-#endif

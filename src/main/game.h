@@ -435,4 +435,14 @@ extern int gReplayPadNum;
 // Unnamed: set (not -1) when cGame::update must open the network error overlay.
 extern unsigned int D_004A20CC;
 
+
+// Out-of-line copies in inline/game_244240 (#pragma implementation).
+
+// Replaces the state on top of the stack.
+inline void cPauseState::set(tPauseState state)
+{
+    Flags = FlagsTable[state];
+    Stack[StackIdx] = state;
+}
+
 #endif /* MAIN_GAME_H */

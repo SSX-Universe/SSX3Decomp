@@ -1,6 +1,8 @@
 #ifndef FE_FESTATENETMAINMENU_H
 #define FE_FESTATENETMAINMENU_H
 
+#pragma interface
+
 #include "common.h"
 #include "fe/festatenetbase.h"
 
@@ -189,5 +191,50 @@ public:
     virtual int func_001A8E40(int event, void* data);
     virtual void updateSkip();
 };
+
+
+// Out-of-line copies in inline/festatenetmainmenu_1DF5C8 (#pragma implementation).
+
+inline cFEStateOnlineMainMenu::cFEStateOnlineMainMenu() : cFEStateNet(0, 0)
+{
+}
+
+inline cFEStateOnlineMainMenu::~cFEStateOnlineMainMenu()
+{
+}
+
+inline bool cFEStateOnlineAgreement::onLoseTransition() {
+    return true;
+}
+
+inline cFEStateNetQuickPlayPopup::cFEStateNetQuickPlayPopup() : cFEStateNet(0, 0)
+{
+    Unknown6EC = false;
+}
+
+inline cFEStateNetQuickPlayPopup::~cFEStateNetQuickPlayPopup()
+{
+}
+
+inline bool cFEStateNetQuickPlayPopup::onLoseTransition()
+{
+    return true;
+}
+
+inline cFEStateNetSSXWorld::cFEStateNetSSXWorld() : cFEStateNet(0, 0)
+{
+}
+
+inline cFEStateNetSSXWorld::~cFEStateNetSSXWorld()
+{
+}
+
+inline cFEStateNetQuickMessages::cFEStateNetQuickMessages() : cFEStateNet(0, 0)
+{
+}
+
+inline cFEStateNetQuickMessages::~cFEStateNetQuickMessages()
+{
+}
 
 #endif /* FE_FESTATENETMAINMENU_H */

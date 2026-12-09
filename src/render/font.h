@@ -1,6 +1,8 @@
 #ifndef RENDER_FONT_H
 #define RENDER_FONT_H
 
+#pragma interface
+
 #include "common.h"
 #include "vector.h"
 #include "argb.h"
@@ -135,5 +137,38 @@ public:
     /* 0x60 */ int TextureID;
     /* 0x64 */ char FontName[32];
 };
+
+
+// Out-of-line copies in inline/font_1DC990 (#pragma implementation).
+// These use string literals, static data or other headers, so the real build (which links every function
+// from asm) only gets the declarations (docs/data_sections.md).
+#ifdef SKIP_ASM
+#include <stdarg.h>
+
+// textf at a scale relative to the font's base scale.
+inline void cFont::textf(float x, float y, float scaleX, float scaleY, const char* format, ...)
+{
+    va_list args;
+    va_start(args, format);
+    Scale.x = BaseScale.x * scaleX;
+    Scale.y = BaseScale.y * scaleY;
+    vtextf(x, y, format, args);
+    Scale = BaseScale;
+}
+
+inline void cFont::centertextf(float x, float y, const char* format, ...)
+{
+    va_list args;
+    va_start(args, format);
+    vcentertextf(x, y, format, args);
+}
+
+inline void cFont::righttextf(float x, float y, const char* format, ...)
+{
+    va_list args;
+    va_start(args, format);
+    vrighttextf(x, y, format, args);
+}
+#endif
 
 #endif /* RENDER_FONT_H */

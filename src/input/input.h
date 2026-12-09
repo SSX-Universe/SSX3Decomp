@@ -1,6 +1,8 @@
 #ifndef INPUT_INPUT_H
 #define INPUT_INPUT_H
 
+#pragma interface
+
 #include "common.h"
 #include "input/inputmap.h"
 #include "input/inputpad.h"
@@ -240,5 +242,18 @@ public:
     cInputPad* Pad;
     cInputMap* Map;
 };
+
+
+// Out-of-line copies in inline/input_244400 (#pragma implementation).
+
+inline void cInput::setPad(cInputPad* pad)
+{
+    Pad = pad;
+}
+
+inline void cInput::setMap(cInputMap* map)
+{
+    Map = map;
+}
 
 #endif /* INPUT_INPUT_H */

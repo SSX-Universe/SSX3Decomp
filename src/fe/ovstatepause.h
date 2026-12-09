@@ -98,4 +98,41 @@ public:
 // Greys out a text widget (the body is still asm).
 void DisableTextWidget(cUIThing* widget);
 
+
+// Out-of-line copies in inline/ovstatepause_2215F0 (#pragma implementation).
+
+inline cOVState_PAUSE_COMPETE::~cOVState_PAUSE_COMPETE()
+{
+}
+
+inline cOVState_PAUSE_BIGCHAL::~cOVState_PAUSE_BIGCHAL()
+{
+}
+
+inline cOVState_PAUSE_FREERIDE::~cOVState_PAUSE_FREERIDE()
+{
+}
+
+inline cOVState_PAUSE_SPOKE::~cOVState_PAUSE_SPOKE()
+{
+}
+
+inline cOVState_PAUSE_QUICKPLAY::~cOVState_PAUSE_QUICKPLAY()
+{
+}
+
+inline cOVState_PAUSE_ONLINE::~cOVState_PAUSE_ONLINE()
+{
+}
+
+inline cOVState_PAUSE_OPTIONS::~cOVState_PAUSE_OPTIONS()
+{
+}
+
+inline cOVState_PAUSE_ONLINE_ERROR::~cOVState_PAUSE_ONLINE_ERROR()
+{
+}
+
+inline void cOVState_PAUSE_ONLINE_ERROR::onMenuGainFocus(cUIGroup *) {}
+
 #endif /* FE_OVSTATEPAUSE_H */

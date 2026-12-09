@@ -21,4 +21,11 @@ public:
     void func_001A34A8(); // empty; called after a circuit is picked (see docs/unnamed_symbols.md)
 };
 
+
+// Out-of-line copies in inline/festatempcircuit_1E0820 (#pragma implementation).
+
+inline cFEStateMPCircuit::~cFEStateMPCircuit()
+{
+}
+
 #endif /* FE_FESTATEMPCIRCUIT_H */

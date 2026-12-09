@@ -68,4 +68,18 @@ public:
 // Sets up a character's default uber variant choices (unnamed).
 void func_00150558(int character, tUnknownBAGTData* data);
 
+
+// Out-of-line copies in inline/beintbagt_15C6E8 (#pragma implementation).
+
+inline void cBEBAGTInterface::purgeInterface()
+{
+    operator delete(instance);
+    instance = 0;
+}
+
+inline void cBEBAGTInterface::setBAGTActive(bool value)
+{
+    instance->bIsActive = value;
+}
+
 #endif /* BE_BEINTBAGT_H */

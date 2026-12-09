@@ -109,4 +109,22 @@ public:
     /* 0x5C */ cTextureElement* mpDollarElem;   // "yell_dollar sign"
 };
 
+
+// Out-of-line copies in inline/festatecharsetup_1DD868 (#pragma implementation).
+
+inline cFEStateCheatCharSelect::~cFEStateCheatCharSelect()
+{
+}
+
+
+// Out-of-line copies in inline/festatecharsetup_1DD8F0 (#pragma implementation).
+
+inline cFEStateUberTrick::~cFEStateUberTrick()
+{
+}
+
+inline void cFEStateUberTrick::onMenuGainFocus(cUIGroup* group)
+{
+}
+
 #endif /* FE_FESTATECHARSETUP_H */

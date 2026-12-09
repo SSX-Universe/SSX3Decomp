@@ -98,4 +98,73 @@ public:
     const char* getModeName(int mode) const;
 };
 
+
+// Out-of-line copies in inline/beintnewrace_15BB20 (#pragma implementation).
+
+inline void cBENewRaceInterface::purgeInterface()
+{
+    operator delete(instance);
+    instance = 0;
+}
+
+inline int cBENewRaceInterface::getNumberRiders() const
+{
+    return newRace.iNumberRiders;
+}
+
+inline int cBENewRaceInterface::getNumberHumans() const
+{
+    return newRace.iNumberHumans;
+}
+
+inline int cBENewRaceInterface::getNumberMission() const
+{
+    return newRace.iNumberMissionRiders;
+}
+
+inline void cBENewRaceInterface::setRaceTime(int time)
+{
+    newRace.iRaceTime = time;
+}
+
+inline int cBENewRaceInterface::getRaceTime() const
+{
+    return newRace.iRaceTime;
+}
+
+inline void cBENewRaceInterface::setNextLocationID(int location)
+{
+    mNextLocation = location;
+}
+
+inline int cBENewRaceInterface::getNextLocationID()
+{
+    return mNextLocation;
+}
+
+inline bool cBENewRaceInterface::isDebugBAMLocation()
+{
+    return bIsBamLocation;
+}
+
+inline void cBENewRaceInterface::setDebugNonBAMLocation()
+{
+    bIsBamLocation = false;
+}
+
+inline void cBENewRaceInterface::setCmdLineTrack(const char* track)
+{
+    commandLineTrack = track;
+}
+
+inline cBXString cBENewRaceInterface::getCmdLineTrack() const
+{
+    return commandLineTrack;
+}
+
+inline void cBENewRaceInterface::setNewRaceActive(bool value)
+{
+    instance->bIsActive = value;
+}
+
 #endif /* BE_BEINTNEWRACE_H */

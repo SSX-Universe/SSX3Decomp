@@ -1,14 +1,13 @@
 // Out-of-line copies of the inlines in feinput.h (see docs/decomp_workflow.md, "Inline copies"). In retail they
-// follow inline/debugfe_1DCDA0.
+// follow inline/debugfe_1DCD00.
 #include "common.h"
 #ifdef SKIP_ASM
 #pragma implementation "feinput.h"
+#pragma implementation "uiscreen.h"
 #endif
 #include "fe/feinput.h"
 #include "ui/uiscreen.h"
 
-// Out-of-line copies of the inlines in fe/feinput.h: cFEInput's constructor, destructor, key getters and getInput,
-// and cScreenKeyboard's default constructor, destructor and accessors (#pragma implementation).
 INCLUDE_ASM("inline/feinput_1DD508", __8cFEInput);
 
 INCLUDE_ASM("inline/feinput_1DD508", _$_8cFEInput);
@@ -22,15 +21,6 @@ INCLUDE_ASM("inline/feinput_1DD508", getAsciiKey__C8cFEInput);
 INCLUDE_ASM("inline/feinput_1DD508", getInput__C8cFEInput);
 
 INCLUDE_ASM("inline/feinput_1DD508", __11tAttrScreen);
-#ifdef SKIP_ASM
-// Not an inline (retail calls it), but its code sits among these copies.
-// A new screen starts focused, with no unpacked buffer of its own.
-tAttrScreen::tAttrScreen()
-{
-    mFocused = true;
-    mBufferAlloc = false;
-}
-#endif
 
 INCLUDE_ASM("inline/feinput_1DD508", _$_15cScreenKeyboard);
 

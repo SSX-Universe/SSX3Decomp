@@ -6,12 +6,6 @@
 #endif
 #include "fe/festateriderbio.h"
 
-// The default constructor (never called).
 INCLUDE_ASM("inline/festateriderbio_1DF380", __16cFEStateRiderBio);
 
 INCLUDE_ASM("inline/festateriderbio_1DF380", _$_16cFEStateRiderBio);
-#ifdef SKIP_ASM
-cFEStateRiderBio::~cFEStateRiderBio()
-{
-}
-#endif

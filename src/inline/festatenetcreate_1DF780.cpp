@@ -6,15 +6,9 @@
 #endif
 #include "fe/festatenetcreate.h"
 
-// The default constructor (never called).
 INCLUDE_ASM("inline/festatenetcreate_1DF780", __17cFEStateLobbyMenu);
 
 INCLUDE_ASM("inline/festatenetcreate_1DF780", _$_17cFEStateLobbyMenu);
-#ifdef SKIP_ASM
-cFEStateLobbyMenu::~cFEStateLobbyMenu()
-{
-}
-#endif
 
 INCLUDE_ASM("inline/festatenetcreate_1DF780", __26cFEStateNetCreateRoomPopup);
 

@@ -1,6 +1,8 @@
 #ifndef FE_FESTATEEVENTSELECT_H
 #define FE_FESTATEEVENTSELECT_H
 
+#pragma interface
+
 #include "common.h"
 #include "fe/festate.h"
 #include "fe/ovstatemap.h"
@@ -25,5 +27,16 @@ public:
 
     /* 0x48 */ cUITemplate_MAP mMap;
 };
+
+
+// Out-of-line copies in inline/festateeventselect_1DE528 (#pragma implementation).
+
+inline cFEStateEventSelect::~cFEStateEventSelect()
+{
+}
+
+inline void cFEStateEventSelect::onMenuGainFocus(cUIGroup* group)
+{
+}
 
 #endif /* FE_FESTATEEVENTSELECT_H */

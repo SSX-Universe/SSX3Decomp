@@ -7,8 +7,9 @@
 #include "ai/player.h"
 
 INCLUDE_ASM("inline/player_1446D0", setInput__7cPlayerP6cInputP10cPadDevice);
-#ifdef SKIP_ASM
-// The out-of-line copy of the inline in ai/player.h (#pragma implementation).
-#endif
 
 INCLUDE_ASM("inline/player_1446D0", getInput__7cPlayer);
+
+INCLUDE_ASM("inline/player_1446D0", scorePath__7cPlayerP7cAIPath);
+
+INCLUDE_ASM("inline/player_1446D0", _$_13cMissionRider);

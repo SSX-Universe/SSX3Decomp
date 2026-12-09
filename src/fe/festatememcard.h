@@ -1,6 +1,8 @@
 #ifndef FE_FESTATEMEMCARD_H
 #define FE_FESTATEMEMCARD_H
 
+#pragma interface
+
 #include "common.h"
 #include "fe/fememcard.h"
 
@@ -57,5 +59,20 @@ public:
     static int mProfileFile;
     static cFEStateMemCard* mInstance;
 };
+
+
+// Out-of-line copies in inline/festatememcard_1DE940 (#pragma implementation).
+
+inline void cFEStateMemCard::onWidgetEvent(cUIThing* widget, unsigned int event)
+{
+}
+
+inline void cFEStateMemCard::hideActionButtons(bool hide)
+{
+}
+
+inline cFEStateMemCard::cFEStateMemCard() : cFEMemCard(0, 0)
+{
+}
 
 #endif /* FE_FESTATEMEMCARD_H */

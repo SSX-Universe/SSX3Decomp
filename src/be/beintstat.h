@@ -69,4 +69,18 @@ public:
     int getHumanStability(int profile, int character) const;
 };
 
+
+// Out-of-line copies in inline/beintstat_15C678 (#pragma implementation).
+
+inline void cBEStatInterface::purgeInterface()
+{
+    operator delete(instance);
+    instance = 0;
+}
+
+inline void cBEStatInterface::setStatActive(bool value)
+{
+    instance->bIsActive = value;
+}
+
 #endif /* BE_BEINTSTAT_H */

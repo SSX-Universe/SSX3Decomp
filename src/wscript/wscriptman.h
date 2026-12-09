@@ -39,6 +39,16 @@ struct tResourceID : _tResourceID {
     bool operator!=(const tResourceID& other) const { return m_ID != other.m_ID; }
 };
 
+// A resource ID that starts out invalid (the PSP's tResourceID does this itself; the PS2 one doesn't).
+struct tInvalidResourceID : tResourceID {
+    tInvalidResourceID() { m_ID = 0xFFFFFFFF; }
+    tInvalidResourceID& operator=(const tResourceID& id)
+    {
+        m_ID = id.m_ID;
+        return *this;
+    }
+};
+
 // A pool of collectibles (instance IDs). Size 0x10C.
 class cReplayFramePtr;
 

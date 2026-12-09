@@ -27,4 +27,11 @@ public:
     /* 0x54 */ bool mbIsYesOrNo;
 };
 
+
+// Out-of-line copies in inline/festatelodge_220D38 (#pragma implementation).
+
+inline cFEStateLodge::~cFEStateLodge()
+{
+}
+
 #endif /* FE_FESTATELODGE_H */

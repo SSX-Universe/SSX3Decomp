@@ -194,4 +194,15 @@ public:
     void setScrollVisibile(bool visible);
 };
 
+
+// Out-of-line copies in inline/feinput_1DD508 (#pragma implementation).
+
+// Not an inline (retail calls it), but its code sits among these copies.
+// A new screen starts focused, with no unpacked buffer of its own.
+inline tAttrScreen::tAttrScreen()
+{
+    mFocused = true;
+    mBufferAlloc = false;
+}
+
 #endif /* UI_UISCREEN_H */

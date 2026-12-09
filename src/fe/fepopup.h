@@ -441,4 +441,22 @@ public:
     /* 0xBF8 */ int mNumButtons; // size 0xBFC (getPopup and cFEStateOptionsSaveLoad::onWidgetEvent allocate 0xBFC)
 };
 
+
+// Out-of-line copies in inline/fepopup_1DDBC0 (#pragma implementation).
+
+inline cUIStateBuyPopup::cUIStateBuyPopup() : cFEState(0, 0)
+{
+}
+
+inline cUIStateBuyPopup::~cUIStateBuyPopup()
+{
+}
+
+
+// Out-of-line copies in inline/fepopup_1DDE78 (#pragma implementation).
+
+inline cFEPopupConfirm::~cFEPopupConfirm()
+{
+}
+
 #endif /* FE_FEPOPUP_H */

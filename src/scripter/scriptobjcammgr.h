@@ -1,6 +1,8 @@
 #ifndef SCRIPTER_SCRIPTOBJCAMMGR_H
 #define SCRIPTER_SCRIPTOBJCAMMGR_H
 
+#pragma interface
+
 #include "common.h"
 #include "vector.h"
 #include "scripter/scriptobj.h"
@@ -48,5 +50,15 @@ public:
     /* 0x100 */ cFocusBox mFocusBox; // the position the cameras look at
     /* 0x110 */ bool mUseFocusBox;
 };
+
+
+// Out-of-line copies in inline/scriptobjcammgr_2848A0 (#pragma implementation).
+
+inline cScriptObjCameraManager::~cScriptObjCameraManager() {}
+
+inline int cScriptObjCameraManager::GetViewIndex()
+{
+    return mViewIndex;
+}
 
 #endif /* SCRIPTER_SCRIPTOBJCAMMGR_H */

@@ -14,4 +14,11 @@ public:
     virtual void onCreateScreen();
 };
 
+
+// Out-of-line copies in inline/festatebackground_1DE558 (#pragma implementation).
+
+inline cFEStateBackground::~cFEStateBackground()
+{
+}
+
 #endif /* FE_FESTATEBACKGROUND_H */

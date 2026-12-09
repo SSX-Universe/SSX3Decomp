@@ -30,4 +30,42 @@ public:
     // vtable pointer at 0x8
 };
 
+
+// Out-of-line copies in inline/commchannel_267D88 (#pragma implementation).
+
+inline void cCommChannel::disconnect()
+{
+    channelClose();
+}
+
+inline void cCommChannel::update() {}
+
+inline bool cCommChannel::isConnected() const
+{
+    return false;
+}
+
+inline float cCommChannel::getLatency() const
+{
+    return 1.0f / 60.0f;
+}
+
+// The base channel's type is 0.
+inline int cCommChannel::getChannelType() const
+{
+    return 0;
+}
+
+// The base channel has nothing to read.
+inline int cCommChannel::readPacket(void* data, int size)
+{
+    return 0;
+}
+
+// The base channel can't send.
+inline int cCommChannel::writePacket(const void* data, int size)
+{
+    return 0;
+}
+
 #endif /* NETWORK_COMMCHANNEL_H */

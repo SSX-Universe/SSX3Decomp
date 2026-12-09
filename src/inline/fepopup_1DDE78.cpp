@@ -6,14 +6,8 @@
 #endif
 #include "fe/fepopup.h"
 
-// The default constructor (never called).
 INCLUDE_ASM("inline/fepopup_1DDE78", __15cFEPopupConfirm);
 
 INCLUDE_ASM("inline/fepopup_1DDE78", _$_15cFEPopupConfirm);
-#ifdef SKIP_ASM
-cFEPopupConfirm::~cFEPopupConfirm()
-{
-}
-#endif
 
 INCLUDE_ASM("inline/fepopup_1DDE78", setUsePreFE__15cFEPopupConfirmb);

@@ -6,10 +6,6 @@
 #endif
 #include "fe/festateprofileselect.h"
 
-// The default constructor (never called).
 INCLUDE_ASM("inline/festateprofileselect_1DE1B8", __21cFEStateProfileSelect);
 
 INCLUDE_ASM("inline/festateprofileselect_1DE1B8", _$_21cFEStateProfileSelect);
-#ifdef SKIP_ASM
-cFEStateProfileSelect::~cFEStateProfileSelect() {}
-#endif

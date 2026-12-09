@@ -170,4 +170,58 @@ struct tUnknownChallengeEvent : public online::Event {
     /* 0x8 */ cBXString Player;
 };
 
+
+
+// Out-of-line copies in inline/event_267E18, event_268158 and event_268460 (#pragma implementation). They
+// use string literals (the allocation tags), so the real build (which links every function from asm) only
+// gets the declarations (docs/data_sections.md).
+#ifdef SKIP_ASM
+#include "bx/memman.h"
+
+inline online::Event* online::Event::clone() const
+{
+    return new ("NetEvent", 0x20000000, 0) Event(*this);
+}
+
+inline online::Event* online::ErrorEvent::clone() const
+{
+    return new ("NetEvent", 0x20000000, 0) ErrorEvent(Error);
+}
+
+inline online::Event* online::BuddyErrorEvent::clone() const
+{
+    return new ("NetEvent", 0x20000000, 0) ErrorEvent(Error);
+}
+
+inline online::Event* online::NetErrorEvent::clone() const
+{
+    return new ("NetEvent", 0x20000000, 0) NetErrorEvent(Error);
+}
+
+inline online::Event* online::NewsEvent::clone() const
+{
+    return new ("NetEvent", 0x20000000, 0) NewsEvent(Text);
+}
+
+inline online::Event* online::AcctTooYoungEvent::clone() const
+{
+    return new ("NetEvent", 0x20000000, 0) AcctTooYoungEvent(Unknown0C);
+}
+
+inline online::Event* online::AcctLockedEvent::clone() const
+{
+    return new ("NetEvent", 0x20000000, 0) AcctLockedEvent(Unknown0C, Unknown10);
+}
+
+inline online::Event* online::FindPlayerEvent::clone() const
+{
+    return new ("NetEvent", 0x20000000, 0) FindPlayerEvent(Unknown08, Unknown0C, Unknown10, Unknown14, Unknown18);
+}
+
+inline online::Event* online::PingEvent::clone() const
+{
+    return new ("NetEvent", 0x20000000, 0) PingEvent(Text, Unknown0C);
+}
+#endif
+
 #endif /* ONLINE_EVENT_H */

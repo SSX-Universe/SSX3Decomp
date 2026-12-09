@@ -11,8 +11,3 @@ INCLUDE_ASM("inline/ovstates_221408", __21cUnknownOVState473248);
 INCLUDE_ASM("inline/ovstates_221408", __21cUnknownOVState473248P9cUIEngine12tOVStateEnum);
 
 INCLUDE_ASM("inline/ovstates_221408", _$_21cUnknownOVState473248);
-#ifdef SKIP_ASM
-cUnknownOVState473248::~cUnknownOVState473248()
-{
-}
-#endif

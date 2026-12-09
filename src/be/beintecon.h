@@ -1,6 +1,8 @@
 #ifndef BE_BEINTECON_H
 #define BE_BEINTECON_H
 
+#pragma interface
+
 #include "common.h"
 #include "be/be.h"
 #include "be/beintplayer.h"
@@ -47,5 +49,12 @@ public:
     int getMissionCash(int level) const;
     unsigned int getTotalMoneyEarned(int profile, eBECharacters character) const;
 };
+
+
+// Out-of-line copies in inline/beintecon_15C7D0 (#pragma implementation).
+
+inline void cBEEconInterface::submit() {}
+
+inline void cBEEconInterface::discard() {}
 
 #endif /* BE_BEINTECON_H */

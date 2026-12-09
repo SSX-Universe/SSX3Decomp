@@ -28,7 +28,7 @@ public:
     // Inline (~cRider inlines it); its out-of-line copy is inline/scriptobjrider_284AE8 (#pragma implementation).
     virtual ~cScriptObjRider() {}
     virtual void OnStartObjectUse(int playerId);
-    // Out-of-line copies in inline/scriptobjrider_284B50, in this order (PSP names).
+    // Out-of-line copies in inline/scriptobjrider_284AE8, in this order (PSP names).
     virtual int GetNumScriptEntities() { return 1; }
     virtual cScriptEntity* GetScriptEntity(int index) { return this; }
     t4Matrix* GetBaseTransform() { return &mBaseTransform; }

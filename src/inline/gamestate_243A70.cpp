@@ -7,6 +7,3 @@
 #include "main/gamestate.h"
 
 INCLUDE_ASM("inline/gamestate_243A70", overlayDone__10cGameState);
-#ifdef SKIP_ASM
-// The out-of-line copy of the inline in main/gamestate.h (#pragma implementation).
-#endif

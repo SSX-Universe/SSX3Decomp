@@ -1,6 +1,8 @@
 #ifndef NETWORK_DSOCKCHANNEL_H
 #define NETWORK_DSOCKCHANNEL_H
 
+#pragma interface
+
 #include "common.h"
 #include "network/commchannel.h"
 
@@ -30,5 +32,18 @@ public:
     /* 0x18 */ NetGameUtilRefT* mGameUtil;
     /* 0x1C */ NetGameLinkRefT* mGameLink;
 };
+
+
+// Out-of-line copies in inline/dsockchannel_267E00 (#pragma implementation).
+
+inline bool cDSockChannel::isConnected() const
+{
+    return mState == 2;
+}
+
+inline int cDSockChannel::getChannelType() const
+{
+    return 1;
+}
 
 #endif /* NETWORK_DSOCKCHANNEL_H */

@@ -7,11 +7,5 @@
 #include "be/bestaterace.h"
 
 INCLUDE_ASM("inline/bestaterace_15C870", purgeState__12cBERaceState);
-#ifdef SKIP_ASM
-// Emitted by #pragma implementation (inline in be/bestaterace.h).
-#endif
 
 INCLUDE_ASM("inline/bestaterace_15C870", __12cBERaceState);
-#ifdef SKIP_ASM
-// The out-of-line copy of the inline in be/bestaterace.h (#pragma implementation).
-#endif

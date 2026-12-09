@@ -7,6 +7,3 @@
 #include "fe/festatecharsetup.h"
 
 INCLUDE_ASM("inline/festatecharsetup_1DD8A0", _$_17cFEStateCharSetup);
-#ifdef SKIP_ASM
-// The out-of-line copy of the inline in fe/festatecharsetup.h (#pragma implementation).
-#endif

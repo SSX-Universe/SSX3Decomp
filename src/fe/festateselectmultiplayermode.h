@@ -16,4 +16,11 @@ public:
     virtual void onWidgetEvent(cUIThing* widget, unsigned int event);
 };
 
+
+// Out-of-line copies in inline/festateselectmultiplayermode_1E07C0 (#pragma implementation).
+
+inline cFEStateSelectMultiplayerMode::~cFEStateSelectMultiplayerMode()
+{
+}
+
 #endif /* FE_FESTATESELECTMULTIPLAYERMODE_H */

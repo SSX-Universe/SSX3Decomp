@@ -1,6 +1,8 @@
 #ifndef FE_OVSTATEPROFILE_H
 #define FE_OVSTATEPROFILE_H
 
+#pragma interface
+
 #include "common.h"
 #include "fe/fememcard.h"
 
@@ -30,5 +32,16 @@ public:
     /* 0x274 */ char Unknown274[0x4];
     /* 0x278 */ tOVStateEnum mParentOV;
 };
+
+
+// Out-of-line copies in inline/ovstateprofile_221D88 (#pragma implementation).
+
+inline cOVState_PROFILE::~cOVState_PROFILE()
+{
+}
+
+inline cOVState_PROFILE::cOVState_PROFILE() : cFEMemCard(0, 0)
+{
+}
 
 #endif /* FE_OVSTATEPROFILE_H */

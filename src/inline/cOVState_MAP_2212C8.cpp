@@ -6,19 +6,10 @@
 #endif
 #include "_Unknown/cOVState_MAP.h"
 
-// The default constructor (never called).
 INCLUDE_ASM("inline/cOVState_MAP_2212C8", __12cOVState_MAP);
 
 INCLUDE_ASM("inline/cOVState_MAP_2212C8", __12cOVState_MAPP9cUIEngine12tOVStateEnum);
 
 INCLUDE_ASM("inline/cOVState_MAP_2212C8", _$_12cOVState_MAP);
-#ifdef SKIP_ASM
-cOVState_MAP::~cOVState_MAP()
-{
-}
-#endif
 
 INCLUDE_ASM("inline/cOVState_MAP_2212C8", onMenuGainFocus__12cOVState_MAPP8cUIGroup);
-#ifdef SKIP_ASM
-void cOVState_MAP::onMenuGainFocus(cUIGroup *) {}
-#endif

@@ -25,4 +25,11 @@ public:
     /* 0x48 */ bool mbCheatCharEnable;
 };
 
+
+// Out-of-line copies in inline/festatelodgeriderdetail_220D98 (#pragma implementation).
+
+inline cFEStateLodgeRiderDetail::~cFEStateLodgeRiderDetail()
+{
+}
+
 #endif /* FE_FESTATELODGERIDERDETAIL_H */

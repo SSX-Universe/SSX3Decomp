@@ -1,6 +1,8 @@
 #ifndef BE_BEINTPLAYER_H
 #define BE_BEINTPLAYER_H
 
+#pragma interface
+
 #include "common.h"
 #include "be/be.h"
 #include "be/belibrary.h"
@@ -16,8 +18,8 @@ public:
     cBEInterface(eNoInit) {}
     virtual void submit() = 0;
     virtual void discard() = 0;
-    virtual void writeToReplayFrame(cReplayFramePtr* frame);
-    virtual void readFromReplayFrame(cReplayFramePtr* frame);
+    virtual void writeToReplayFrame(cReplayFramePtr* frame) {}
+    virtual void readFromReplayFrame(cReplayFramePtr* frame) {}
 
     /* 0x0 */ bool bCanSubmit;
     /* 0x4 */ bool bDataChanged;
@@ -105,5 +107,19 @@ public:
     unsigned int getNumFreestyleMedalsOnPeak(int rider, eBEPeakID peak) const;
     void setDifficultyLevel(int level, bool race);
 };
+
+
+// Out-of-line copies in inline/beintplayer_15BC88 (#pragma implementation).
+
+inline void cBENewPlayerInterface::purgeInterface()
+{
+    operator delete(instance);
+    instance = 0;
+}
+
+inline void cBENewPlayerInterface::setNewPlayerActive(bool value)
+{
+    instance->bIsActive = value;
+}
 
 #endif /* BE_BEINTPLAYER_H */

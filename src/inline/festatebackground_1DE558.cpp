@@ -6,14 +6,8 @@
 #endif
 #include "fe/festatebackground.h"
 
-// The default constructor (never called).
 INCLUDE_ASM("inline/festatebackground_1DE558", __18cFEStateBackground);
 
 INCLUDE_ASM("inline/festatebackground_1DE558", __18cFEStateBackgroundP9cUIEngine);
 
 INCLUDE_ASM("inline/festatebackground_1DE558", _$_18cFEStateBackground);
-#ifdef SKIP_ASM
-cFEStateBackground::~cFEStateBackground()
-{
-}
-#endif

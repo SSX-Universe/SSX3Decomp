@@ -6,12 +6,6 @@
 #endif
 #include "fe/festateselectmultiplayermode.h"
 
-// The default constructor (never called).
 INCLUDE_ASM("inline/festateselectmultiplayermode_1E07C0", __29cFEStateSelectMultiplayerMode);
 
 INCLUDE_ASM("inline/festateselectmultiplayermode_1E07C0", _$_29cFEStateSelectMultiplayerMode);
-#ifdef SKIP_ASM
-cFEStateSelectMultiplayerMode::~cFEStateSelectMultiplayerMode()
-{
-}
-#endif

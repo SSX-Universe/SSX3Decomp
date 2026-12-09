@@ -416,4 +416,148 @@ public:
 // The debug lobby page while it exists (unnamed; the constructor sets it and the destructor clears it).
 extern cDebugLobbyScreen* D_004A4E90;
 
+
+// The real build links every function from asm; only the objdiff build instantiates these (an implicit
+// instantiation would clash with the asm copies).
+#ifdef SKIP_ASM
+#include "online/lobbyman.h"
+
+// "No users in room" (inline/debugfe_1DB528's .rodata).
+extern const char D_00467E00[];
+// "Receiving Room List..." (inline/debugfe_1DB528's .rodata).
+extern const char D_00467DE8[];
+
+// Template members; inline/debugfe_1DB528 instantiates the copies.
+
+// One active item per room (the item ID is the room's index), or an inactive-ID "Receiving Room List..." line; the
+// rest are switched off.
+template <class TCallback>
+void LobbyMenu<TCallback>::updaterooms(LobbyMan* lobby)
+{
+    int i = 0;
+    int count = lobby->func_0025F120();
+    for (; i < count; i++) {
+        RoomItems[i].setCaption(lobby->func_0025F150(i));
+        RoomItems[i].activate(1);
+        RoomItems[i].ID = i;
+    }
+    if (i == 0) {
+        RoomItems[0].setCaption(D_00467DE8);
+        RoomItems[0].activate(1);
+        i = 1;
+        RoomItems[0].ID = -1;
+    }
+    for (; i < 12; i++) {
+        RoomItems[i].activate(0);
+    }
+}
+
+// One active item per player in the room (the item ID is the player's index), or an inactive-ID "No users in
+// room" line; the rest are switched off.
+template <class TSelect, class TChat>
+void RoomMenu<TSelect, TChat>::updateusers(LobbyMan* lobby)
+{
+    int i = 0;
+    int count = lobby->func_0025F1B0();
+
+    for (; i < count; i++) {
+        UserItems[i].setCaption(lobby->func_0025F1E0(i, 0));
+        UserItems[i].activate(1);
+        UserItems[i].ID = i;
+    }
+    if (i == 0) {
+        UserItems[0].setCaption(D_00467E00);
+        UserItems[0].activate(1);
+        i = 1;
+        UserItems[0].ID = -1;
+    }
+    for (; i < 24; i++) {
+        UserItems[i].activate(0);
+    }
+}
+
+
+// Template members; inline/debugfe_1DBAB8 instantiates the copies.
+
+template <class TCallback>
+tMIR AbortMenu<TCallback>::onCommand(cMenuItem* item, int command)
+{
+    Callback.Screen->func_0017E558();
+    return MIR_Null;
+}
+
+template <class TAccept, class TDecline>
+tMIR ChallengeResponseMenu<TAccept, TDecline>::onCommand(cMenuItem* item, int command)
+{
+    int id = item->getID();
+    if (id == 0) {
+        AcceptCallback.Screen->func_0017E490();
+    } else if (id == 1) {
+        DeclineCallback.Screen->func_0017E4F0();
+    }
+    return MIR_Null;
+}
+
+// Each message item sends its caption.
+template <class TCallback>
+tMIR ChatMenu<TCallback>::onCommand(cMenuItem* item, int command)
+{
+    Callback.Screen->func_0017E418(static_cast<cCommandMenuItem*>(item)->getCaption());
+    return MIR_Null;
+}
+
+template <class TSelect, class TChat>
+tMIR RoomMenu<TSelect, TChat>::onCommand(cMenuItem* item, int command)
+{
+    int id = item->getID();
+    if (id == -2) {
+        ChatCallback.Screen->func_0017E3B8();
+    } else if (id != -1) {
+        SelectCallback.Screen->func_0017E368();
+    }
+    return MIR_Null;
+}
+
+// A room item's ID is the room's index; func_0017E2F8 still takes it as a const char* (see the LobbyMan room-index
+// follow-up).
+template <class TCallback>
+tMIR LobbyMenu<TCallback>::onCommand(cMenuItem* item, int command)
+{
+    int id = item->getID();
+    if (id >= 0) {
+        Callback.Screen->func_0017E2F8(reinterpret_cast<const char*>(id));
+    }
+    return MIR_Null;
+}
+
+template <class TSelect, class TCreate, class TDelete>
+tMIR PersonaMenu<TSelect, TCreate, TDelete>::onCommand(cMenuItem* item, int command)
+{
+    SelectCallback.Screen->func_0017E290(item->getID());
+    return MIR_Null;
+}
+
+template <class TCallback>
+tMIR CreatePersonaMenu<TCallback>::onCommand(cMenuItem* item, int command)
+{
+    Callback.Screen->func_0017E1C0(NameItem.Text);
+    return MIR_Null;
+}
+
+template <class TCallback>
+tMIR DeletePersonaMenu<TCallback>::onCommand(cMenuItem* item, int command)
+{
+    Callback.Screen->func_0017E228(item->getID());
+    return MIR_Null;
+}
+
+template <class TCallback>
+tMIR AccountDetailsMenu<TCallback>::onCommand(cMenuItem* item, int command)
+{
+    Callback(FirstItem.Text, SecondItem.Text);
+    return MIR_Null;
+}
+
+#endif
+
 #endif

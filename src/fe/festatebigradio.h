@@ -134,4 +134,11 @@ public:
     /* 0x208 */ cTextureElement* mpEmptyBox;
     /* 0x20C */ cTextureElement* mpDollarSign;
 };
+
+// Out-of-line copies in inline/festatebigradio_1E0510 (#pragma implementation).
+
+inline cFEStateAudioOptions::~cFEStateAudioOptions()
+{
+}
+
 #endif

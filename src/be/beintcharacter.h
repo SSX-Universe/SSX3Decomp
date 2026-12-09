@@ -1,6 +1,8 @@
 #ifndef BE_BEINTCHARACTER_H
 #define BE_BEINTCHARACTER_H
 
+#pragma interface
+
 #include "common.h"
 #include "be/beintplayer.h"
 
@@ -38,5 +40,12 @@ public:
     // The rider's nickname (cNickName); PS2-only, the PSP build has no counterpart.
     const char* getNickName(int rider);
 };
+
+
+// Out-of-line copies in inline/beintcharacter_15C6C8 (#pragma implementation).
+
+inline void cBECharacterInterface::submit() {}
+
+inline void cBECharacterInterface::discard() {}
 
 #endif /* BE_BEINTCHARACTER_H */

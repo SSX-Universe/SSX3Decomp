@@ -52,4 +52,21 @@ public:
     virtual void onWidgetEvent(cUIThing* thing, unsigned int event);
 };
 
+
+// Out-of-line copies in inline/ovstatenewrecord_221DF0 (#pragma implementation).
+
+inline cOVState_HEAT_PREEVENT::~cOVState_HEAT_PREEVENT()
+{
+}
+
+inline cUnknownOVState472778::~cUnknownOVState472778()
+{
+}
+
+inline cUnknownOVState4726A0::~cUnknownOVState4726A0()
+{
+}
+
+inline cUnknownOVState4725C8::~cUnknownOVState4725C8() {}
+
 #endif /* FE_OVSTATENEWRECORD_H */

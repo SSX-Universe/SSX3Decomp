@@ -6,12 +6,6 @@
 #endif
 #include "fe/festatebuyattrib.h"
 
-// The default constructor (never called).
 INCLUDE_ASM("inline/festatebuyattrib_220DF8", __17cFEStateBuyAttrib);
 
 INCLUDE_ASM("inline/festatebuyattrib_220DF8", _$_17cFEStateBuyAttrib);
-#ifdef SKIP_ASM
-cFEStateBuyAttrib::~cFEStateBuyAttrib()
-{
-}
-#endif

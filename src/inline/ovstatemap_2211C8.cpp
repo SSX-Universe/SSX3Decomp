@@ -12,8 +12,3 @@ INCLUDE_ASM("inline/ovstatemap_2211C8", __18cOVState_TRANSPORT);
 INCLUDE_ASM("inline/ovstatemap_2211C8", __18cOVState_TRANSPORTP9cUIEngine12tOVStateEnum);
 
 INCLUDE_ASM("inline/ovstatemap_2211C8", _$_18cOVState_TRANSPORT);
-#ifdef SKIP_ASM
-cOVState_TRANSPORT::~cOVState_TRANSPORT()
-{
-}
-#endif

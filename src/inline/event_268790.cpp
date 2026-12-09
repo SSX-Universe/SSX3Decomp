@@ -7,6 +7,3 @@
 #include "online/event.h"
 
 INCLUDE_ASM("inline/event_268790", _$_Q26online21tUnknownUserInfoEvent);
-#ifdef SKIP_ASM
-// The implicit destructor of online/event.h, emitted here (#pragma implementation).
-#endif

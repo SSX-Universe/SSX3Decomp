@@ -1,6 +1,8 @@
 #ifndef FE_FESTATECHARSELECT_H
 #define FE_FESTATECHARSELECT_H
 
+#pragma interface
+
 #include "common.h"
 #include "fe/festate.h"
 #include "vector.h"
@@ -34,5 +36,12 @@ public:
     /* 0x70 */ t4Vector mCharPos;
     /* 0x80 */ bool mbDraw3D;
 };
+
+
+// Out-of-line copies in inline/festatecharselect_1DD840 (#pragma implementation).
+
+inline cFEStateCharSelect::~cFEStateCharSelect()
+{
+}
 
 #endif /* FE_FESTATECHARSELECT_H */

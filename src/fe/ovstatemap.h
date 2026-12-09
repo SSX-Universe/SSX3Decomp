@@ -156,4 +156,11 @@ public:
     /* 0x9C */ cUITemplate_MAP mMap;
 };
 
+
+// Out-of-line copies in inline/ovstatemap_2211C8 (#pragma implementation).
+
+inline cOVState_TRANSPORT::~cOVState_TRANSPORT()
+{
+}
+
 #endif /* FE_OVSTATEMAP_H */

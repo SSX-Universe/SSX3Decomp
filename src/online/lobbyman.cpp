@@ -1,4 +1,7 @@
 #include "common.h"
+#ifdef SKIP_ASM
+#pragma implementation "lobbyman.h" // emits the handlers defined inline here (deferred, as in retail)
+#endif
 #include "online/lobbyman.h"
 #include "dirtysock/tags.h"
 #include "dirtysock.h"

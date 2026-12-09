@@ -67,4 +67,12 @@ public:
     // vtable pointer at 0x8
 };
 
+
+// Out-of-line copies in inline/uiinput_1DCCF8 (#pragma implementation).
+
+inline void cUIInput::setKey(int key)
+{
+    mKey = key;
+}
+
 #endif /* UI_UIINPUT_H */

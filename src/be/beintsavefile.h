@@ -1,6 +1,8 @@
 #ifndef BE_BEINTSAVEFILE_H
 #define BE_BEINTSAVEFILE_H
 
+#pragma interface
+
 #include "common.h"
 #include "be/beintplayer.h"
 
@@ -29,5 +31,12 @@ public:
     static char* replayBuffer;
     static bool bDoReplay;
 };
+
+
+// Out-of-line copies in inline/beintsavefile_15C6D8 (#pragma implementation).
+
+inline void cBESaveInterface::submit() {}
+
+inline void cBESaveInterface::discard() {}
 
 #endif /* BE_BEINTSAVEFILE_H */

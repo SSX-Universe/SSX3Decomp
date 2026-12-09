@@ -12,6 +12,3 @@ INCLUDE_ASM("inline/scriptentity_284850", GetDatabaseID__13cScriptEntity);
 INCLUDE_ASM("inline/scriptentity_284850", SetDatabaseID__13cScriptEntityi);
 
 INCLUDE_ASM("inline/scriptentity_284850", ClearDatabaseID__13cScriptEntity);
-#ifdef SKIP_ASM
-// The out-of-line copies of cScriptEntity::GetPlayer, GetDatabaseID, SetDatabaseID and ClearDatabaseID.
-#endif

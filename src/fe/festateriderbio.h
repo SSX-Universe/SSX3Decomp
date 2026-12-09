@@ -27,4 +27,11 @@ public:
     /* 0x4C */ int mScreen;
 };
 
+
+// Out-of-line copies in inline/festateriderbio_1DF380 (#pragma implementation).
+
+inline cFEStateRiderBio::~cFEStateRiderBio()
+{
+}
+
 #endif /* FE_FESTATERIDERBIO_H */

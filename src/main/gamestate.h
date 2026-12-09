@@ -305,4 +305,26 @@ public:
     void loseFocus();
 };
 
+
+// Out-of-line copies in inline/gamestate_243C80 (#pragma implementation).
+
+inline void cGameState::preloadInit() {}
+
+inline void cGameState::preloadUpdate() {}
+
+inline void cGameState::preloadCancel() {}
+
+inline void cGameState::gainFocus(int) {}
+
+inline void cGameState::update() {}
+
+inline void cGameState::loseFocus() {}
+
+inline bool cGameState::isPreloadComplete()
+{
+    return true;
+}
+
+inline void cGameState::onWidgetEvent(cUIThing *, unsigned int) {}
+
 #endif /* MAIN_GAMESTATE_H */

@@ -1,6 +1,8 @@
 #ifndef BE_BEINTSCORE_H
 #define BE_BEINTSCORE_H
 
+#pragma interface
+
 #include "common.h"
 #include "be/beintplayer.h"
 #include "ai/ridermetrix.h"
@@ -78,5 +80,22 @@ public:
     const char* func_00155190(int index);
     const char* func_00155208(int index);
 };
+
+
+// Out-of-line copies in inline/beintscore_15C738 (#pragma implementation).
+
+inline void cBEScoreInterface::purgeInterface()
+{
+    operator delete(instance);
+    instance = 0;
+}
+
+
+// Out-of-line copies in inline/beintscore_15C7C0 (#pragma implementation).
+
+inline void cBEScoreInterface::setScoreActive(bool value)
+{
+    instance->bIsActive = value;
+}
 
 #endif /* BE_BEINTSCORE_H */

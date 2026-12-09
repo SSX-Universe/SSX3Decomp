@@ -9,15 +9,6 @@
 class cReplayFramePtr;
 class cMeshAnimFrame;
 
-// A resource ID that starts out invalid (the section's first member to be constructed).
-struct tInvalidResourceID : tResourceID {
-    tInvalidResourceID() { m_ID = 0xFFFFFFFF; }
-    tInvalidResourceID& operator=(const tResourceID& id)
-    {
-        m_ID = id.m_ID;
-        return *this;
-    }
-};
 
 // One crowd instance of a block (no source name). Size 0x8.
 struct tUnknownCrowd3DInstance {

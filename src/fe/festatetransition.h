@@ -23,4 +23,11 @@ public:
     /* 0x4C */ cUIScreen* mpWhite;
 };
 
+
+// Out-of-line copies in inline/festatetransition_1DE5F0 (#pragma implementation).
+
+inline cFEStateTransition::~cFEStateTransition()
+{
+}
+
 #endif /* FE_FESTATETRANSITION_H */

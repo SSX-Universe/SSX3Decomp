@@ -17,4 +17,11 @@ public:
     int onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int index);
 };
 
+
+// Out-of-line copies in inline/festatebonusmaterial_1DE750 (#pragma implementation).
+
+inline cFEStateBonusMaterial::~cFEStateBonusMaterial()
+{
+}
+
 #endif /* FE_FESTATEBONUSMATERIAL_H */
