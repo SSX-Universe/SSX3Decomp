@@ -21,7 +21,12 @@ static inline void destroyThread(tUnknownGameLinkThread* thread)
     }
 }
 
-// 95.74%: see docs/problematic_functions.md (_Unknown/func_002C29D0).
+// Whether the stack was made (keeps the stack pointer in one register for both tests).
+static inline int stackValid(void* stack)
+{
+    return stack != 0;
+}
+
 // The thread creator of the GAMELINK function table: allocates the thread and its stack and starts entry(arg) at
 // priority 99. Returns 0 when it can't (unnamed; func_002C2AA8 frees what it returns).
 tUnknownGameLinkThread* func_002C29D0(void (*entry)(void* arg), void* arg, int stackSize)
@@ -35,10 +40,10 @@ tUnknownGameLinkThread* func_002C29D0(void (*entry)(void* arg), void* arg, int s
             thread->Stack = 0;
         }
     }
-    if (!thread->Stack) {
-        destroyThread(thread);
-        return 0;
+    if (stackValid(thread->Stack)) {
+        return thread;
     }
-    return thread;
+    destroyThread(thread);
+    return 0;
 }
 #endif
