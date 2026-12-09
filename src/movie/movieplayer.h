@@ -125,6 +125,12 @@ public:
     PspAvPlayer(const char* videoFile, int videoBufferSize, int preload, int noSound);
     PspAvPlayer(const char* videoFile, int videoBufferSize, const char* audioFile, int audioBufferSize,
                 int preload, int noSound);
+    // The PS2 also has constructors that take the extra arguments func_003ADEC8 does (the two unknowns the other
+    // constructors pass as 0); the second defaults preload to 2.
+    PspAvPlayer(const char* videoFile, int unknown1, int videoBufferSize, const char* audioFile, int unknown2,
+                int audioBufferSize, int preload, int noSound);
+    PspAvPlayer(const char* videoFile, int unknown1, int videoBufferSize, const char* audioFile, int unknown2,
+                int audioBufferSize, int noSound);
     ~PspAvPlayer();
     static void operator delete(void* ptr);
     FRAME* GetFirstFrame(unsigned int flags, int timeout);
