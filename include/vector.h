@@ -754,6 +754,15 @@ struct t3Matrix {
         r.w = v.w;
         return r;
     }
+    // The matrix times v (PSP: t3mat::operator*(const t3vect&), inline there).
+    t3Vector operator*(const t3Vector& v) const
+    {
+        t3Vector r;
+        r.x = m[0][0] * v.x + m[1][0] * v.y + m[2][0] * v.z;
+        r.y = m[0][1] * v.x + m[1][1] * v.y + m[2][1] * v.z;
+        r.z = m[0][2] * v.x + m[1][2] * v.y + m[2][2] * v.z;
+        return r;
+    }
     t3Matrix operator*(float scale) const
     {
         t3Matrix r;

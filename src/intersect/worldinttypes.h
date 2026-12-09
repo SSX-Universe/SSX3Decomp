@@ -118,6 +118,8 @@ public:
     float GetIdealParam() const;
     int IsSphTreeInt(bxSphereTree* tree, tIntersectInfo* info, int max) const;
     int IsBoxInt(const t3Vector& bMin, const t3Vector& bMax, tIntersectInfo* ti, int num) const;
+    void IntersectSubPatch(const tPatchRecord* patch, float& u, float& v, t4Vector& point, t4Vector& normal,
+                           float& t) const;
 
     /* 0x60 */ t4Vector p0;
     /* 0x70 */ t4Vector dp;
