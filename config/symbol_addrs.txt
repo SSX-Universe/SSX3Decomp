@@ -8802,6 +8802,7 @@ func_002F8FF8__Fv = 0x002F8FF8; //type:func
 func_002F9000__FPCce = 0x002F9000; //type:func
 func_002F9838__Fv = 0x002F9838; //type:func
 func_002FA5F8__Fv = 0x002FA5F8; //type:func
+func_002FA600__FPCce = 0x002FA600; //type:func
 checkActiveNode__FP13cInstanceNodeiPv = 0x002FAE38; //type:func
 MakeAnimDeltaFunc__FiPQ24luno9cLunoCArg = 0x002FB060; //type:func
 MakeAnimComboFunc__FiPQ24luno9cLunoCArg = 0x002FB270; //type:func
