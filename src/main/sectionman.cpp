@@ -144,11 +144,14 @@ INCLUDE_ASM("main/sectionman", load__11cSectionMan13eBELocationID15eSectionManMo
 // Unloads every section the location does not use (the transport section 43 and the skies 44-48 stay),
 // then queues the location's sections, its sky (49, the first section past the loop, means none) and its
 // transport section, and loads the mode. The PS2 section IDs end before the PSP's, so they are numbers here.
-// 92.90%: same behaviour, register allocation differs (see docs/problematic_functions.md).
+// 98.17%: only the sky test differs (see docs/problematic_functions.md).
 void cSectionMan::load(eBELocationID location, eSectionManMode mode)
 {
     eSectionManMode newMode = mode == kSMMode_Default ? mLocationModeMap[location].Mode : mode;
-    int sky = mLocationMap[location].iBESkySectionID < 0 ? 49 : mLocationMap[location].iBESkySectionID;
+    int sky = 49;
+    if (mLocationMap[location].iBESkySectionID >= 0) {
+        sky = mLocationMap[location].iBESkySectionID;
+    }
     for (int id = 0; id < 50; id++) {
         bool unload = true;
         for (int i = 0; i < mLocationMap[location].iNumSection; i++) {
