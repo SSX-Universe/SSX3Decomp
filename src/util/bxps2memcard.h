@@ -156,6 +156,8 @@ public:
     int GetLastError(); // the current device's error result
     int GetState(); // July 17 name
     void UnMount(); // July 17 name; empty
+    int GetUnknown0054(); // descriptive name: the last inline in the header, returns Unknown0054
+    int GetLastSyncResult(); // descriptive name: returns D_004A3940, the last sceMcSync result
     void func_002C5278(); // clears the file list
     int func_002C5320(int device);
     bool func_002C53C8(int device); // the device's Changed flag
@@ -285,6 +287,16 @@ inline int cPS2MemCard::GetState()
 
 inline void cPS2MemCard::UnMount()
 {
+}
+
+inline int cPS2MemCard::GetUnknown0054()
+{
+    return Unknown0054;
+}
+
+inline int cPS2MemCard::GetLastSyncResult()
+{
+    return D_004A3940;
 }
 
 #endif /* UTIL_BXPS2MEMCARD_H */

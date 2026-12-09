@@ -1,5 +1,5 @@
 // Out-of-line copies of the inlines in menu.h (see docs/decomp_workflow.md, "Inline copies"). In retail they
-// follow _Unknown/func_002D39F0. All of them come from util/menu.h through #pragma implementation.
+// follow inline/bxps2memcard_2D37D8. All of them come from util/menu.h through #pragma implementation.
 #include "common.h"
 #ifdef SKIP_ASM
 #pragma implementation "menu.h"

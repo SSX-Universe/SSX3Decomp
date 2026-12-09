@@ -39,3 +39,7 @@ INCLUDE_ASM("inline/bxps2memcard_2D37D8", GetLastError__11cPS2MemCard);
 INCLUDE_ASM("inline/bxps2memcard_2D37D8", GetState__11cPS2MemCard);
 
 INCLUDE_ASM("inline/bxps2memcard_2D37D8", UnMount__11cPS2MemCard);
+
+INCLUDE_ASM("inline/bxps2memcard_2D37D8", GetUnknown0054__11cPS2MemCard);
+
+INCLUDE_ASM("inline/bxps2memcard_2D37D8", GetLastSyncResult__11cPS2MemCard);

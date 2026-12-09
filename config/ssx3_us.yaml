@@ -819,8 +819,6 @@ segments:
       - [0x1d3988, cpp, _Unknown/func_002D2988]  # needs to be sorted
       - [0x1d4788, cpp, inline/memcard_2D3788]  # needs to be sorted
       - [0x1d47d8, cpp, inline/bxps2memcard_2D37D8]
-      - [0x1d49e8, cpp, _Unknown/func_002D39E8]  # needs to be sorted
-      - [0x1d49f0, cpp, _Unknown/func_002D39F0]  # needs to be sorted
       - [0x1d49f8, cpp, inline/menu_2D39F8]
       - [0x1d4fd8, cpp, _Unknown/func_002D3FD8]  # needs to be sorted
       - [0x1d5008, cpp, _Unknown/func_002D4008]  # needs to be sorted
