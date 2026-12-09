@@ -71,6 +71,7 @@ public:
     void func_001A2B00();
     void purgeCharAnimations();
     static void setStartState(int state) { mStartState = state; }
+    static int getStartState() { return mStartState; } // July 17 prototype name
     tUnknownConnMan* getConnMan();
 
     static int mStartState;
