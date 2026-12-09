@@ -6781,6 +6781,7 @@ getAI__15cAudioInterface = 0x0028B1D8; //type:func
 getBE__15cAudioInterface = 0x0028B1E8; //type:func
 getNumGameView__15cAudioInterface = 0x0028B1F8; //type:func
 getGameView__15cAudioInterfaceUi = 0x0028B210; //type:func
+getWorld__15cAudioInterface = 0x0028B230; //type:func
 func_0028B240__Fv = 0x0028B240; //type:func
 __13cBankInstance = 0x0028B248; //type:func
 _$_13cBankInstance = 0x0028B278; //type:func
