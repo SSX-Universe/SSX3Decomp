@@ -3,14 +3,30 @@
 
 #include "common.h"
 #include "render/particle.h"
+#include "object/particlenode.h"
 
 class cAnimModel;
 class cRider;
 class cFERider;
 
-// One entry of the emitter type table (no source name). Size 0x110; it starts with the particle data.
+// One entry of the emitter type table (no source name). Size 0x110; it starts with the particle data. The other
+// member names are descriptive, from how cAttachedEmitterFX's update reads them (DevvyDont's analysis).
 struct tUnknownAttachedEmitterType {
-    /* 0x000 */ char Unknown000[0x110];
+    /* 0x000 */ tParticleData Particle;
+    /* 0x0D8 */ float VelScale;         // the rider velocity's factor
+    /* 0x0DC */ float NormalScale;      // the ground normal's factor
+    /* 0x0E0 */ float NormalSpeedScale; // the ground normal's factor times the speed
+    /* 0x0E4 */ float OffsetX;          // the offset from the bone
+    /* 0x0E8 */ float OffsetY;
+    /* 0x0EC */ float OffsetZ;
+    /* 0x0F0 */ float DirX;             // extra velocity in bone space
+    /* 0x0F4 */ float DirY;
+    /* 0x0F8 */ float DirZ;
+    /* 0x0FC */ float MinSpeed;         // emits only from this speed (km/h)
+    /* 0x100 */ float MaxSpeed;         // up to this one
+    /* 0x104 */ float Chance;           // below 0.99, the chance to emit per frame
+    /* 0x108 */ float Pulse;            // below 0.99, the threshold on a noise pulse
+    /* 0x10C */ float PulseRate;        // the pulse phase's rate
 };
 
 // The emitter type table (20 entries) and the number of cAttachedEmitterFX objects using it.
