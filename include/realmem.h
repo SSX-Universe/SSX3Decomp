@@ -56,6 +56,8 @@ int MEM_initblock(MEMBLOCK* block, const char* name, int size, int unknown, int 
 // Creates a memory class (a heap) over a block of memory.
 int MEMCLASS_create(int classID, const char* name, MEMCLASS* mem, int size, int minBlock, int alignment,
                     int headerSize, int arg8, int arg9, int lock);
+// Adds size bytes of memory at mem to a memory class (a new low block links the old high end to it).
+void MEMCLASS_link(int classID, char* mem, int size);
 // Creates the main "RAM" memory class over a block of memory.
 int MEM_initadr(char* mem, int size);
 void MEM_clear(void* dest, int count);
