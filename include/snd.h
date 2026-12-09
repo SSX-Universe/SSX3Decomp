@@ -671,7 +671,11 @@ struct SNDIPATCHHEADER {
     /* 0x58 */ unsigned int totalframes;
     /* 0x5C */ int sustainstart;
     /* 0x60 */ int sustainend;
-    /* 0x64 */ char Unknown64[0x58];
+    /* 0x64 */ int* paudioramaddr;
+    /* 0x68 */ int sampleoffset[6];
+    /* 0x80 */ int loopoffset[6];
+    /* 0x98 */ void* ptimestretchdata[6];
+    /* 0xB0 */ unsigned short timestretchsize[6];
     /* 0xBC */ unsigned short azimuth[6];
     /* 0xC8 */ void* ptimbre;
     /* 0xCC */ char UnknownCC[0x4];
@@ -710,6 +714,8 @@ extern unsigned char freekey;
 void SNDI_mutexlock();
 void SNDI_mutexunlock();
 void* SNDBANKI_getppatch(BANKVER5* header, int patch); // a patch of a bank
+// The envelope a timbre gets when its tags give none (unnamed).
+extern signed char D_0044C580[8];
 int SNDI_parsetimbre(void** cursor, SNDIPATCHHEADER* patch); // reads the next timbre; 0 after the last
 // What a user-data client is told (PSP names).
 struct SNDUSERDATACBINFO {
