@@ -36,7 +36,77 @@ void tUnknownGSPacket::func_00362448()
 }
 #endif
 
-INCLUDE_ASM("render/bxps2ds", func_00362478);
+INCLUDE_ASM("render/bxps2ds", func_00362478__16tUnknownGSPacketiii);
+#ifdef SKIP_ASM
+void tUnknownGSPacket::func_00362478(int mode, int fix, int context)
+{
+    switch (context) {
+    case 0:
+        Unknown4[1] = 0x42;
+        break;
+    case 1:
+        Unknown4[1] = 0x43;
+        break;
+    default:
+        Unknown4[1] = 0x42;
+        break;
+    }
+    switch (mode) {
+    case 0:
+        Unknown4[0] = 0xAA;
+        break;
+    case 1:
+        Unknown4[0] = 0x2A;
+        break;
+    case 5:
+        Unknown4[0] = 0x44;
+        break;
+    case 6:
+        Unknown4[0] = 0x46;
+        break;
+    case 7:
+        Unknown4[0] = 0x48;
+        break;
+    case 8:
+        Unknown4[0] = 0x81;
+        break;
+    case 9:
+        Unknown4[0] = 0x42;
+        break;
+    case 4:
+        Unknown4[0] = 0x89;
+        break;
+    case 3:
+        Unknown4[0] = 0x6A;
+        break;
+    case 11:
+        Unknown4[0] = static_cast<unsigned long>(fix) << 32 | 0x64;
+        break;
+    case 12:
+        Unknown4[0] = static_cast<unsigned long>(fix) << 32 | 0x68;
+        break;
+    case 13:
+    case 14:
+        Unknown4[0] = static_cast<unsigned long>(fix) << 32 | 0x88;
+        break;
+    case 2:
+        Unknown4[0] = static_cast<unsigned long>(0x80) << 32 | 0x68;
+        break;
+    case 16:
+        Unknown4[0] = 0x98;
+        break;
+    case 17:
+        Unknown4[0] = 0x58;
+        break;
+    case 10:
+    case 21:
+        Unknown4[0] = 0x49;
+        break;
+    }
+    Unknown4 += 2;
+    Unknown0++;
+}
+#endif
 
 INCLUDE_ASM("render/bxps2ds", func_003625C0__16tUnknownGSPacketii);
 #ifdef SKIP_ASM
@@ -147,7 +217,56 @@ void tUnknownGSPacket::func_003626D8(int depthTest, int alphaTest, int aref, int
 }
 #endif
 
-INCLUDE_ASM("render/bxps2ds", func_003627A8);
+// Where func_003627A8 builds the tags of a list sent as a DMA subroutine (no source name).
+extern unsigned long D_00505A80[];
+
+INCLUDE_ASM("render/bxps2ds", func_003627A8__16tUnknownGSPacketRPUli);
+#ifdef SKIP_ASM
+// 95.22%: registers only (see docs/problematic_functions.md).
+void tUnknownGSPacket::func_003627A8(unsigned long*& chain, int type)
+{
+    if (Unknown0 == 0) {
+        return;
+    }
+    switch (type) {
+    case 0:
+        Unknown4 = D_00505A80;
+        D_00505A80[0] = (Unknown0 + 2) | 0x60000000; // DMA ret
+        Unknown4[1] = 0;
+        Unknown4[2] = 0;
+        Unknown4[3] = static_cast<unsigned long>((Unknown0 + 1) | 0x50000000) << 32; // VIF DIRECT
+        Unknown4[4] = Unknown0 | 0x8000 | static_cast<unsigned long>(0x8000) << 45; // GIF tag
+        Unknown4[5] = 0xE;
+        Unknown4 += 6;
+        chain[0] = static_cast<unsigned long>(reinterpret_cast<unsigned int>(D_00505A80)) << 32 | 0x50000000; // DMA call
+        chain[1] = 0;
+        chain += 2;
+        break;
+    case 1:
+        chain = Unknown4;
+        Unknown4 = Unknown8;
+        Unknown4[0] = (Unknown0 + 2) | 0x10000000; // DMA cnt
+        Unknown4[1] = 0;
+        Unknown4[2] = 0;
+        Unknown4[3] = static_cast<unsigned long>((Unknown0 + 1) | 0x50000000) << 32; // VIF DIRECT
+        Unknown4[4] = Unknown0 | 0x8000 | static_cast<unsigned long>(0x8000) << 45;
+        Unknown4[5] = 0xE;
+        Unknown4 += 6;
+        break;
+    case 2:
+        chain = Unknown4;
+        Unknown4 = Unknown8;
+        Unknown4[0] = (Unknown0 + 2) | 0x10000000; // DMA cnt
+        Unknown4[1] = 0;
+        Unknown4[2] = 0;
+        Unknown4[3] = static_cast<unsigned long>(((Unknown0 + 1) << 16) | 0x6C0003F2) << 32; // VIF UNPACK
+        Unknown4[4] = Unknown0 | 0x8000 | static_cast<unsigned long>(0x8000) << 45;
+        Unknown4[5] = 0xE;
+        Unknown4 += 6;
+        break;
+    }
+}
+#endif
 
 INCLUDE_ASM("render/bxps2ds", func_00362978__18tUnknownDMAChainerUiUi);
 #ifdef SKIP_ASM
