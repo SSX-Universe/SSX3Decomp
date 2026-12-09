@@ -140,7 +140,7 @@ struct tCheatCharInfo {
 };
 
 // The rewards file's name (see docs/unnamed_symbols.md).
-extern char* D_004A1270;
+extern char* gRewardsFileName;
 
 // The reward database loaded from the rewards file. Names from the PSP build.
 class cBERewardDB {

@@ -6,8 +6,8 @@
 #include "stdio.h"
 
 extern void (*D_00450DD8)(const char* format, ...); // the abort message handler
-extern const char* D_0045100C;                     // the source file SYSTEM_abortmessage reports, or NULL
-extern int D_00451010;                             // and its line
+extern const char* REALabortfilename;                     // the source file SYSTEM_abortmessage reports, or NULL
+extern int REALabortlinenum;                             // and its line
 
 INCLUDE_ASM("realcore/system/cmn/abortmsg", REAL_abortmessage);
 #ifdef SKIP_ASM
@@ -42,8 +42,8 @@ void SYSTEM_abortmessage(const char* format, ...)
         message[0] = 0;
     }
     PRINT_string(2, "ERROR: %s", message);
-    if (D_0045100C != 0) {
-        PRINT_string(2, "FILE %s LINE %d\n", D_0045100C, D_00451010);
+    if (REALabortfilename != 0) {
+        PRINT_string(2, "FILE %s LINE %d\n", REALabortfilename, REALabortlinenum);
     }
     REAL_exit();
 }

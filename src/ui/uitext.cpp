@@ -9,7 +9,7 @@
 #include "util/menu.h"
 
 // The new-line character (small data); its real name isn't known.
-unsigned short D_004A47A8 = '\\';
+unsigned short gUSTRBackSlash = '\\';
 
 INCLUDE_ASM("ui/uitext", __7cUITextP9cUIScreenP8cUIThing);
 #ifdef SKIP_ASM
@@ -119,7 +119,7 @@ char cUIText::getNumTextLines()
     {
         unsigned short c0 = c[0];
         unsigned short c1 = c[1];
-        if (c0 == D_004A47A8 && c1 == D_004A47A8)
+        if (c0 == gUSTRBackSlash && c1 == gUSTRBackSlash)
         {
             c += 2;
             lines++;
@@ -202,7 +202,7 @@ void cUIText::setUnicodeStringWrap(const unsigned short* string)
         unsigned short* text = new ("UITEXTTEMP", 0x100, 0) unsigned short[length + 1];
         USTR_copy(text, string);
         while (i < length) {
-            if (text[i] == D_004A47A8 && text[i + 1] == D_004A47A8) {
+            if (text[i] == gUSTRBackSlash && text[i + 1] == gUSTRBackSlash) {
                 lastSpace = -1;
                 width = 0.0f;
                 i += 2;
@@ -263,7 +263,7 @@ void cUIText::setUnicodeStringPrivate(const unsigned short* string)
         while (*c) {
             unsigned short c0 = c[0];
             unsigned short c1 = c[1];
-            if (c0 == D_004A47A8 && c1 == D_004A47A8) {
+            if (c0 == gUSTRBackSlash && c1 == gUSTRBackSlash) {
                 *c = 0;
                 c += 2;
                 lines[line++] = c;

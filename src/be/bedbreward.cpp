@@ -344,13 +344,13 @@ INCLUDE_ASM("be/bedbreward", init__11cBERewardDBb);
 void cBERewardDB::init(bool bAsync)
 {
     if (!bAsync) {
-        int size = BXFILE_sizez(D_004A1270);
+        int size = BXFILE_sizez(gRewardsFileName);
         char* data = new ("Rewards File", 0, 0) char[size];
-        FILE_loadatz(D_004A1270, data, size);
+        FILE_loadatz(gRewardsFileName, data, size);
         initRewards(data);
         mRewardFileIndex = -1;
     } else {
-        mRewardFileIndex = SSXApp->m_pAptFE->mBoltFiles.func_0019DA10(0, D_004A1270, 10, bAsync, 0);
+        mRewardFileIndex = SSXApp->m_pAptFE->mBoltFiles.func_0019DA10(0, gRewardsFileName, 10, bAsync, 0);
     }
 }
 #endif

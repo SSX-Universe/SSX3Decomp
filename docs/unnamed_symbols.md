@@ -235,7 +235,6 @@ n- `0x00441138`, `0x00441188`: the string table paths (`const char*[]`) and thei
 - `func_003E1530(handle)` (EA STREAM library, declared in world/streamman.h): cStreamMan::update treats nonzero as the queued file being finished.
 - `func_0014ABE0` (called by the cBELibrary constructor between the score and mission interfaces' getThis): creates a back-end interface the PSP build doesn't have (probably the extra eBE_Interface entry 9).
 - `0x001E3408` `func_001E3408()`: cOVTemplate_PauseMenu::onUpdate pulses the NewMail text while it returns more than 0.
-- sound/icepick/worldtriggermanager: `D_004A3858` (const char*) is the trigger settings path, "data/config/watrig.adl", read by `cWorldTriggerManager::LoadTriggerInfo`.
 - fe/festateprofile: `D_004A19D8` is cleared by `cFEStateProfileLoad::updateDone` before it pushes the title screen (the PSP clears a byte flag there).
 - `cCrowdSys::func_002A6F38()` (sound/crowdsys) and `cSSXAudio::func_0029F5E0()` (sound/ssxSpeech): the first and last calls of `cSSXAudio::InGamePurge`. func_002A6F38 frees the crowd instances and files; it is a cCrowdSys member (cSSXAudio's first base, at offset 0): `~cCrowdSys` calls it too, as it does `func_002A7718` (now `cCrowdSys::func_002A7718()`, was a free function taking cSSXAudio*).
 - be/beintplayer: `0x00147908`, `0x00147980`, `0x00147A30` (cBENewPlayerInterface, unnamed): the rider's character's message list (cBEProfileLib 0xE38, returned to fe/messagecenter), a test of one of its 256 flags (0xF08) and a setter for one.
@@ -588,7 +587,6 @@ No PSP or July 17 symbol (the retail game never builds a quad tree, so the PSP h
 
 ## be/bedbreward (2026-12-01, w6)
 
-- `D_004A1270`: the pointer to the rewards file name that `cBERewardDB::init` loads.
 - render/ps2scratchpad (w4): `tUnknownScratchpadRing` (src/render/ps2scratchpad.h) is a ring of scratchpad output buffers. `func_0038F560(flags)` copies the current buffer to main memory with its recorded size, `func_0038F598(size, flags)` with a given size, `func_0038F668(end, flags)` up to a write pointer; `func_0038F6A8` advances; `func_0038F6D0(end)` gives the main-memory address a write pointer copies out to. `func_00371DD8(sadr, madr, qwc, flags)` starts the fromSPR DMA and `func_0038F768()` waits for it. 0x38F460 to 0x38F7F8 use the same layout.
 
 ## world/worldview (2026-12-01, w5)

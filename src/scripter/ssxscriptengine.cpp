@@ -1223,9 +1223,9 @@ INCLUDE_ASM("scripter/ssxscriptengine", InitOnce__16cSSXScriptEngine);
 // Loads the master script table and, when there is one, its debug names, then sets up the base engine.
 void cSSXScriptEngine::InitOnce()
 {
-    mpMasterTableHeader = static_cast<tSSXHiveScriptMasterTableHeader*>(FILE_loadz(D_004A3494, 0));
+    mpMasterTableHeader = static_cast<tSSXHiveScriptMasterTableHeader*>(FILE_loadz(kpScriptMasterTableFilename, 0));
     mpMasterTable = &mpMasterTableHeader->masterTableStart;
-    mpMasterTableDebug = static_cast<char*>(FILE_loadz(D_004A3498, 0));
+    mpMasterTableDebug = static_cast<char*>(FILE_loadz(kpScriptMasterTableDebugFilename, 0));
     if (mpMasterTableDebug) {
         for (int i = 0; i < mpMasterTableHeader->numScripts; i++) {
             mpMasterTable[i].debugNamePtr = reinterpret_cast<int>(mpMasterTableDebug) + mpMasterTable[i].debugNamePtr;
@@ -1273,7 +1273,7 @@ void cSSXScriptEngine::Load()
     }
     mpSetupInfoHeap[9].pNext = 0;
     mpSetupInfoUnused = mpSetupInfoHeap;
-    SyncLoadScriptBank(0, D_004A349C, 0, -1, 0, 0);
+    SyncLoadScriptBank(0, kScriptMainDataBankFilename, 0, -1, 0, 0);
     for (int i = 0; i < 2; i++) {
         mObjectCameraManager[i].InitScriptObject();
     }

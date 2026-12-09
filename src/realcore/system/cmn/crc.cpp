@@ -1,7 +1,7 @@
 #include "common.h"
 #include "realmem.h"
 
-extern const unsigned short D_00451018[]; // the CRC-16 table
+extern const unsigned short crctab[]; // the CRC-16 table
 
 // File name from FIFA 2005's librealsystemz.a (crc.cpp.obj).
 
@@ -14,7 +14,7 @@ int MEM_crc16(const void* data, int size, int crc)
     const unsigned char* end = p + size;
 
     while (p < end) {
-        value = D_00451018[(*p++ ^ value) & 0xFF] ^ (value >> 8);
+        value = crctab[(*p++ ^ value) & 0xFF] ^ (value >> 8);
     }
     return (unsigned short)value;
 }

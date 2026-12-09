@@ -557,10 +557,10 @@ public:
 };
 
 // The master script table's file name and its debug names' file name (small data, unnamed).
-extern const char* D_004A3494;
-extern const char* D_004A3498;
+extern const char* kpScriptMasterTableFilename;
+extern const char* kpScriptMasterTableDebugFilename;
 // The main script bank's file name (small data, unnamed).
-extern const char* D_004A349C;
+extern const char* kScriptMainDataBankFilename;
 
 // The world section of each race location (unnamed table in .rodata).
 extern const eBESectionID D_00482660[23];
