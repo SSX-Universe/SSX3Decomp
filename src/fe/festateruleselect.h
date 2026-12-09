@@ -107,6 +107,7 @@ public:
     /* 0x4C */ int mCurrentMenuEnableState;
     /* 0x50 */ char mcArraySize;
     /* 0x51 */ char mcRuleConflictRefTable[15];
+    /* 0x60 */ cUIPair* mpMenuItemTable[15]; // PSP name; size 0x9C
 };
 
 // The rows' rules for each game event (unnamed tables).
