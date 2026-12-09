@@ -13113,6 +13113,7 @@ __sjpopnthrow = 0x004106E8; //type:func
 __eh_rtime_match = 0x00410800; //type:func
 func_00410C10__Fv = 0x00410C10; //type:func
 __muldi3 = 0x004114D0; //type:func
+__udivdi3 = 0x00411538; //type:func
 __pack_d = 0x00411B08; //type:func
 __unpack_d = 0x00411C38; //type:func
 _fpadd_parts = 0x00411CD8; //type:func
