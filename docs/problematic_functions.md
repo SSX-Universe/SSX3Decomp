@@ -1422,9 +1422,6 @@ chained assignment in both directions.
   for setV early, uses a2 as the scratch of `/ 2.0f` and `* 10.0f`, and in the inlined setV stores P before V with
   a spare copy of P's value on the stack. Tried: a cRigidBody pointer or reference local, qualified calls, and
   five forms of setV (V first, a local for P declared or assigned, P from V).
-- `func_003E4F80` (realcore/system/cmn/timer, 71.67%, equivalent, first written 2026-12-06): "has the timeout 2026-12-08: `(int)(...) > -1`, an int delta local and `-1 < delta` all fold to the same nor/srl. |
-  ended". Retail loads -1 into a1 and does `slt v0, a1, tick - end`; ours folds every form to `nor` / `srl 31`
-  (`>= 0`, `> -1`) or to `slti v0, end - tick, 1` (`end - tick <= 0`, 80.42% but 4 bytes short).
 - `STREAM_taphandle` (realcore/file/cmn/stream, 85.00%, equivalent, first written 2026-12-06): retail branches 2026-12-08: retail falls through to `v0 = 0; b exit` for taps < tapnum. No change from: nested ifs, an early return, `>=` ternary, inverted early returns (all 85.0%); a result or tap local gives 108 bytes. |
   with `beqz` to the pointer calculation and falls into `b end; v0 = 0`; ours uses `bnezl` and is 4 bytes
   shorter. Tried: early returns, a result local (75.83%), and a `?:` return.
