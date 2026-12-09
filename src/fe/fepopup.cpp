@@ -1778,68 +1778,89 @@ void cScreenPopup::createConfirmationPopup(int index)
 
 INCLUDE_ASM("fe/fepopup", adjustLayer__12cScreenPopupi);
 #ifdef SKIP_ASM
+// Raises every element's draw layer by layer. One drawLayer local for all of them, as in the PSP build.
 void cScreenPopup::adjustLayer(int layer)
 {
+    unsigned char drawLayer;
     if (mpBackGroundWhite) {
-        mpBackGroundWhite->setDrawLayer(mpBackGroundWhite->mAttr.mLayer + layer);
+        drawLayer = mpBackGroundWhite->getDrawLayer();
+        mpBackGroundWhite->setDrawLayer(drawLayer + layer);
     }
     if (mpBackGroundRed) {
-        mpBackGroundRed->setDrawLayer(mpBackGroundRed->mAttr.mLayer + layer);
+        drawLayer = mpBackGroundRed->getDrawLayer();
+        mpBackGroundRed->setDrawLayer(drawLayer + layer);
     }
     if (mpBackGroundLarge) {
-        mpBackGroundLarge->setDrawLayer(mpBackGroundLarge->mAttr.mLayer + layer);
+        drawLayer = mpBackGroundLarge->getDrawLayer();
+        mpBackGroundLarge->setDrawLayer(drawLayer + layer);
     }
     if (mpBackGroundLargeOutline) {
-        mpBackGroundLargeOutline->setDrawLayer(mpBackGroundLargeOutline->mAttr.mLayer + layer);
+        drawLayer = mpBackGroundLargeOutline->getDrawLayer();
+        mpBackGroundLargeOutline->setDrawLayer(drawLayer + layer);
     }
     if (mpBackGroundSmall) {
-        mpBackGroundSmall->setDrawLayer(mpBackGroundSmall->mAttr.mLayer + layer);
+        drawLayer = mpBackGroundSmall->getDrawLayer();
+        mpBackGroundSmall->setDrawLayer(drawLayer + layer);
     }
     if (mpBackGroundSmallOutline) {
-        mpBackGroundSmallOutline->setDrawLayer(mpBackGroundSmallOutline->mAttr.mLayer + layer);
+        drawLayer = mpBackGroundSmallOutline->getDrawLayer();
+        mpBackGroundSmallOutline->setDrawLayer(drawLayer + layer);
     }
     if (mpBackGroundShadow) {
-        mpBackGroundShadow->setDrawLayer(mpBackGroundShadow->mAttr.mLayer + layer);
+        drawLayer = mpBackGroundShadow->getDrawLayer();
+        mpBackGroundShadow->setDrawLayer(drawLayer + layer);
     }
     if (mpBackGroundGreyFade) {
-        mpBackGroundGreyFade->setDrawLayer(mpBackGroundGreyFade->mAttr.mLayer + layer);
+        drawLayer = mpBackGroundGreyFade->getDrawLayer();
+        mpBackGroundGreyFade->setDrawLayer(drawLayer + layer);
     }
     if (mpBackGroundBlack) {
-        mpBackGroundBlack->setDrawLayer(mpBackGroundBlack->mAttr.mLayer + layer);
+        drawLayer = mpBackGroundBlack->getDrawLayer();
+        mpBackGroundBlack->setDrawLayer(drawLayer + layer);
     }
     if (mpMessageText) {
-        mpMessageText->setDrawLayer(mpMessageText->mAttr.mLayer + layer);
+        drawLayer = mpMessageText->getDrawLayer();
+        mpMessageText->setDrawLayer(drawLayer + layer);
     }
     if (mpTitleText) {
-        mpTitleText->setDrawLayer(mpTitleText->mAttr.mLayer + layer);
+        drawLayer = mpTitleText->getDrawLayer();
+        mpTitleText->setDrawLayer(drawLayer + layer);
     }
     if (mpPostText) {
-        mpPostText->setDrawLayer(mpPostText->mAttr.mLayer + layer);
+        drawLayer = mpPostText->getDrawLayer();
+        mpPostText->setDrawLayer(drawLayer + layer);
     }
     if (mpEntryText) {
-        mpEntryText->setDrawLayer(mpEntryText->mAttr.mLayer + layer);
+        drawLayer = mpEntryText->getDrawLayer();
+        mpEntryText->setDrawLayer(drawLayer + layer);
     }
     if (mpStaticBox) {
-        mpStaticBox->setDrawLayer(mpStaticBox->mAttr.mLayer + layer);
+        drawLayer = mpStaticBox->getDrawLayer();
+        mpStaticBox->setDrawLayer(drawLayer + layer);
     }
     if (mpEnterBoxBackground) {
-        mpEnterBoxBackground->setDrawLayer(mpEnterBoxBackground->mAttr.mLayer + layer);
+        drawLayer = mpEnterBoxBackground->getDrawLayer();
+        mpEnterBoxBackground->setDrawLayer(drawLayer + layer);
     }
     cUIThing* back = mpScreen->getObjectByHashName(GetHashValue32(D_004A1C50));
     if (back) {
-        back->setDrawLayer(back->mAttr.mLayer + layer);
+        drawLayer = back->getDrawLayer();
+        back->setDrawLayer(drawLayer + layer);
     }
     cUIThing* cross = mpScreen->getObjectByHashName(GetHashValue32(D_004A1C58));
     if (cross) {
-        cross->setDrawLayer(cross->mAttr.mLayer + layer);
+        drawLayer = cross->getDrawLayer();
+        cross->setDrawLayer(drawLayer + layer);
     }
     cUIThing* confirm = mpScreen->getObjectByHashName(GetHashValue32(D_004A15E0));
     if (confirm) {
-        confirm->setDrawLayer(confirm->mAttr.mLayer + layer);
+        drawLayer = confirm->getDrawLayer();
+        confirm->setDrawLayer(drawLayer + layer);
     }
     for (int i = 0; i < 5; i++) {
         if (mpOptions[i]) {
-            mpOptions[i]->setDrawLayer(mpOptions[i]->mAttr.mLayer + layer);
+            drawLayer = mpOptions[i]->getDrawLayer();
+            mpOptions[i]->setDrawLayer(drawLayer + layer);
         }
     }
 }
