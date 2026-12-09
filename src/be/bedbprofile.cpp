@@ -167,11 +167,11 @@ void cBEProfileLib::func_001519E0(int character)
     for (int i = 0; i < 10; i++) {
         mAggression[i] = relation;
         if (i == D_004406F8[character].Unknown4) {
-            mAggression[i].aggState = 0;
-            mAggression[i].aggLevel = 0;
+            mAggression[i].aggState = kAGG_FRIEND;
+            mAggression[i].aggLevel = kAGG_NONE;
         } else if (i == D_004406F8[character].Unknown8) {
-            mAggression[i].aggState = 3;
-            mAggression[i].aggLevel = 2;
+            mAggression[i].aggState = kAGG_ENEMY;
+            mAggression[i].aggLevel = kAGG_MOD;
         }
     }
 }

@@ -96,7 +96,7 @@ void cAI::UpdateGroupAI()
             Riders[j]->Opponents[i].XYDist = dist;
             Riders[i]->Opponents[j].Theta = minradian(heading + EA::Math::kPi);
             Riders[j]->Opponents[i].Theta = heading;
-            if (cBEAggressionInterface::getThis()->getAggression(i, j) >= 2) {
+            if (cBEAggressionInterface::getThis()->getAggression(i, j) >= kAGG_MOD) {
                 Riders[i]->Opponents[j].ShouldTaunt = true;
             } else {
                 Riders[i]->Opponents[j].ShouldTaunt = false;
@@ -121,7 +121,7 @@ void cAI::UpdateAggression()
         for (int j = 0; j < NumberOfRidersAllocated; j++) {
             if (i != j) {
                 int level = cBEAggressionInterface::getThis()->getAggression(i, j);
-                if (level == 4) {
+                if (level == kAGG_CHASE) {
                     Riders[i]->PissedOff = true;
                     Riders[i]->PissedAIIndex = j;
                 }

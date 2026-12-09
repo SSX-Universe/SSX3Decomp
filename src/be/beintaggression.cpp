@@ -39,7 +39,7 @@ int cBEAggressionInterface::getState(int attacker, int victim)
     int attackerCharacter = cBELibrary::getCharacterID(attacker);
     int victimCharacter = cBELibrary::getCharacterID(victim);
     if (cBENewRaceInterface::getThis()->getRival() == attackerCharacter) {
-        return 2;
+        return kAGG_RIVAL;
     }
     return cBELibrary::profileLib[profile][victimCharacter].mAggression[attackerCharacter].aggState;
 }
@@ -54,7 +54,7 @@ int cBEAggressionInterface::getAggression(int attacker, int victim)
     int attackerCharacter = cBELibrary::getCharacterID(attacker);
     int victimCharacter = cBELibrary::getCharacterID(victim);
     if (cBENewRaceInterface::getThis()->getRival() == attackerCharacter) {
-        return 3;
+        return kAGG_HARD;
     }
     return cBELibrary::profileLib[profile][victimCharacter].mAggression[attackerCharacter].aggLevel;
 }
@@ -95,34 +95,34 @@ void cBEAggressionInterface::applyAggression(int attacker, int victim, eBEAggBeh
             func_001E2A08(other, tick);
         }
         switch (state) {
-        case 0:
-            if (newLevel >= 3) {
-                result = 2;
+        case kAGG_FRIEND:
+            if (newLevel >= kAGG_HARD) {
+                result = kAGG_MOD;
                 tick = 10;
             }
             break;
-        case 1:
-            if (newLevel >= 4) {
-                result = 2;
+        case kAGG_NEUTRAL:
+            if (newLevel >= kAGG_CHASE) {
+                result = kAGG_MOD;
                 tick = 10;
-                state = 3;
+                state = kAGG_ENEMY;
             }
             break;
-        case 2:
-            if (newLevel <= 0) {
-                result = 1;
+        case kAGG_RIVAL:
+            if (newLevel <= kAGG_NONE) {
+                result = kAGG_MILD;
                 tick = 5;
-            } else if (newLevel >= 4) {
-                result = 3;
+            } else if (newLevel >= kAGG_CHASE) {
+                result = kAGG_HARD;
                 tick = 15;
             }
             break;
-        case 3:
-            if (newLevel <= 0) {
-                result = 1;
+        case kAGG_ENEMY:
+            if (newLevel <= kAGG_NONE) {
+                result = kAGG_MILD;
                 tick = 5;
-            } else if (newLevel >= 5) {
-                result = 4;
+            } else if (newLevel >= kAGG_NUMLEVELS) {
+                result = kAGG_CHASE;
                 tick = 20;
             }
             break;
@@ -154,34 +154,34 @@ void cBEAggressionInterface::regressAggression()
                 func_001E2A08(other, tick);
             }
             switch (state) {
-            case 0:
-                if (level >= 3) {
-                    level = 2;
+            case kAGG_FRIEND:
+                if (level >= kAGG_HARD) {
+                    level = kAGG_MOD;
                     tick = 10;
                 }
                 break;
-            case 1:
-                if (level >= 4) {
-                    level = 2;
+            case kAGG_NEUTRAL:
+                if (level >= kAGG_CHASE) {
+                    level = kAGG_MOD;
                     tick = 10;
-                    state = 3;
+                    state = kAGG_ENEMY;
                 }
                 break;
-            case 2:
-                if (level <= 0) {
-                    level = 1;
-                } else if (level >= 4) {
-                    level = 3;
+            case kAGG_RIVAL:
+                if (level <= kAGG_NONE) {
+                    level = kAGG_MILD;
+                } else if (level >= kAGG_CHASE) {
+                    level = kAGG_HARD;
                     tick = 15;
                 }
                 break;
-            case 3:
-                if (level == 0) {
-                    state = 1;
-                    level = 3;
+            case kAGG_ENEMY:
+                if (level == kAGG_NONE) {
+                    state = kAGG_NEUTRAL;
+                    level = kAGG_HARD;
                     tick = 15;
-                } else if (level >= 5) {
-                    level = 4;
+                } else if (level >= kAGG_NUMLEVELS) {
+                    level = kAGG_CHASE;
                     tick = 20;
                 }
                 break;

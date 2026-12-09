@@ -1332,7 +1332,7 @@ bool cComputer::checkForPunching(bool& right)
                 float angle = minradian(heading - Opponents[i].Theta);
                 float side = EA::Math::fAbs(angle);
                 if (side > deg2rad(30.0f) && side < deg2rad(150.0f)) {
-                    bool isAngry = cBEAggressionInterface::getThis()->getAggression(getAIIndex(), i) >= 3;
+                    bool isAngry = cBEAggressionInterface::getThis()->getAggression(getAIIndex(), i) >= kAGG_HARD;
                     if (isAngry && LastPunchTick + 120 < AITick()) {
                         right = angle > 0.0f;
                         LastPunchTick = AITick();

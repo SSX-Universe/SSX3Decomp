@@ -373,6 +373,27 @@ struct tUnknownBAGTData {
     } Slots[85];
 };
 
+// How angry one character is at another (PSP names). The PS2 code uses the same thresholds: CHASE makes an AI
+// rider chase (cAI PissedOff), HARD lets it punch, and MOD or above makes it taunt.
+enum eBEAggLevel {
+    kAGG_NONE = 0,
+    kAGG_MILD = 1,
+    kAGG_MOD = 2,
+    kAGG_HARD = 3,
+    kAGG_CHASE = 4,
+    kAGG_NUMLEVELS = 5,
+};
+
+// How one character regards another (PSP names): this caps the level in applyAggression and regressAggression, the
+// same state machine on both builds. The race rival reads as RIVAL.
+enum eBEAggState {
+    kAGG_FRIEND = 0,
+    kAGG_NEUTRAL = 1,
+    kAGG_RIVAL = 2,
+    kAGG_ENEMY = 3,
+    // The PSP's kAGG_NUMSTATES = 4 has no PS2 use.
+};
+
 // How one character feels about another (PSP name).
 struct tBERelationDB { // size 0x3
     /* 0x0 */ char aggState;
