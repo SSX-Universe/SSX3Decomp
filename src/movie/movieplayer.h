@@ -96,6 +96,8 @@ struct DECODER {
     static void operator delete(void* ptr);
     static void operator delete[](void* ptr);
 
+    virtual ~DECODER();
+    void FreeChosenCodec(); // frees m_codec
     void ReleaseFrame(FRAME* frame);
     void ReleaseChunk(CHUNK* chunk); // hands the chunk back through m_IData's release callback
     CODEC_IDATA* GetCodecIData();
@@ -104,6 +106,7 @@ struct DECODER {
     /* 0x00 */ CHUNK* m_FirstChunk;
     /* 0x04 */ CODEC_IDATA m_IData;
     /* 0x14 */ CODEC* m_codec;
+    /* 0x18 */ // vtable pointer
 };
 
 class PspAvPlayer {
