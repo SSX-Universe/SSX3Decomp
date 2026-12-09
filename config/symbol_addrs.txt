@@ -10672,6 +10672,7 @@ ForceActiveDrawState__12cGraphicsManRC10sDrawState = 0x00369610; //type:func
 func_00369690__12cGraphicsManiPC11tTextureRef = 0x00369690; //type:func
 GetTextureID__12cGraphicsManPc = 0x003696C8; //type:func
 InitTextureFiles__12cGraphicsManiPPCc = 0x00369890; //type:func
+ResetBlendedMatrixHistory__12cGraphicsMan = 0x003698A0; //type:func
 AddBlendedMatrix__12cGraphicsManR17tMdfBlendedMatrix = 0x003698E0; //type:func
 func_00369A78__FPC17tMdfBlendedMatrixT0iii = 0x00369A78; //type:func
 FlushRenderer__12cGraphicsMan = 0x00369C28; //type:func
