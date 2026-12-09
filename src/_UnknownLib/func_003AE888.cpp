@@ -1,3 +1,3 @@
 #include "common.h"
 
-INCLUDE_ASM("_UnknownLib/func_003AE888", func_003AE888);
+INCLUDE_ASM("_UnknownLib/func_003AE888", SetSpeed__Q24RCMP11PspAvPlayerUi);
