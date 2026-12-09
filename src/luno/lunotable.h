@@ -7,8 +7,13 @@
 class cBxReplayFrame;
 
 namespace luno {
-
 class cLunoVar;
+}
+
+// The nil value that a failed table lookup returns.
+extern const luno::cLunoVar D_004C9098;
+
+namespace luno {
 
 // A Luno script table. Only what decompiled code uses is declared.
 // A table's shared, reference-counted storage. Only what decompiled code uses is declared.
@@ -80,6 +85,22 @@ public:
         Type = kLunoVarIndex;
         *castIndex() = index;
     }
+    // A value of the given type (the arithmetic operators build their results with these).
+    cLunoVar(eLunoVarType type, int value)
+    {
+        Type = type;
+        *castInt() = value;
+    }
+    cLunoVar(eLunoVarType type, float value)
+    {
+        Type = type;
+        *castFloat() = value;
+    }
+    cLunoVar(eLunoVarType type, unsigned int value)
+    {
+        Type = type;
+        *castIndex() = value;
+    }
     ~cLunoVar();
     cLunoVar operator+(const cLunoVar& other) const;
     // The value's address in each type; they return this.
@@ -112,6 +133,27 @@ public:
         Type = other.Type;
         return *this;
     }
+    const cLunoVar& operator=(const int& value)
+    {
+        remove();
+        Int = value;
+        Type = kLunoVarInt;
+        return *this;
+    }
+    const cLunoVar& operator=(const float& value)
+    {
+        remove();
+        Float = value;
+        Type = kLunoVarFloat;
+        return *this;
+    }
+    const cLunoVar& operator=(const unsigned int& value)
+    {
+        remove();
+        Index = value;
+        Type = kLunoVarIndex;
+        return *this;
+    }
     const cLunoVar& operator=(const cLunoTable& table)
     {
         remove();
@@ -130,8 +172,41 @@ public:
     // Reads a saved value; a script function's chunk is saved as its offset from scriptBase.
     void readFromReplayFrame(cBxReplayFrame* frame, const char* scriptBase);
 
-    // Equality across the numeric types: an int compares with a float or an index by value.
-    bool operator==(const cLunoVar& other) const
+    int isTrue() const
+    {
+        if (Type == kLunoVarNil) {
+            return 0;
+        }
+        if (Type == kLunoVarInt) {
+            return Int != 0;
+        }
+        if (Type == kLunoVarFloat) {
+            return Float != 0.0f;
+        }
+        if (Type == kLunoVarIndex) {
+            return Index != 0;
+        }
+        return 1;
+    }
+    int isFalse() const
+    {
+        if (Type == kLunoVarNil) {
+            return 1;
+        }
+        if (Type == kLunoVarInt) {
+            return Int == 0;
+        }
+        if (Type == kLunoVarFloat) {
+            return Float == 0.0f;
+        }
+        if (Type == kLunoVarIndex) {
+            return Index == 0;
+        }
+        return 0;
+    }
+
+    // The comparisons work across the numeric types: an int compares with a float or an index by value.
+    int operator==(const cLunoVar& other) const
     {
         if (other.Type == Type) {
             return Int == other.Int;
@@ -142,13 +217,209 @@ public:
         } else if (Type == kLunoVarIndex && other.Type == kLunoVarInt) {
             return Int == other.Int;
         }
-        return false;
+        return 0;
     }
+    int operator!=(const cLunoVar& other) const
+    {
+        if (other.Type == Type) {
+            return Int != other.Int;
+        }
+        if (Type == kLunoVarFloat && other.Type == kLunoVarInt) {
+            return Float != static_cast<float>(other.Int);
+        }
+        if (Type == kLunoVarInt && other.Type == kLunoVarFloat) {
+            return Int != static_cast<int>(other.Float);
+        }
+        if (Type == kLunoVarIndex && other.Type == kLunoVarInt) {
+            return Int != other.Int;
+        }
+        return 0;
+    }
+    int operator>=(const cLunoVar& other) const
+    {
+        if (other.Type == Type) {
+            return Int >= other.Int;
+        }
+        if (Type == kLunoVarFloat && other.Type == kLunoVarInt) {
+            return Float >= static_cast<float>(other.Int);
+        }
+        if (Type == kLunoVarInt && other.Type == kLunoVarFloat) {
+            return Int >= static_cast<int>(other.Float);
+        }
+        if (Type == kLunoVarIndex && other.Type == kLunoVarInt) {
+            return Index >= other.Index;
+        }
+        return 0;
+    }
+    int operator>(const cLunoVar& other) const
+    {
+        if (other.Type == Type) {
+            return Int > other.Int;
+        }
+        if (Type == kLunoVarFloat && other.Type == kLunoVarInt) {
+            return Float > static_cast<float>(other.Int);
+        }
+        if (Type == kLunoVarInt && other.Type == kLunoVarFloat) {
+            return Int > static_cast<int>(other.Float);
+        }
+        if (Type == kLunoVarIndex && other.Type == kLunoVarInt) {
+            return Index > other.Index;
+        }
+        return 0;
+    }
+    int operator<=(const cLunoVar& other) const
+    {
+        if (other.Type == Type) {
+            return Int <= other.Int;
+        }
+        if (Type == kLunoVarFloat && other.Type == kLunoVarInt) {
+            return Float <= static_cast<float>(other.Int);
+        }
+        if (Type == kLunoVarInt && other.Type == kLunoVarFloat) {
+            return Int <= static_cast<int>(other.Float);
+        }
+        if (Type == kLunoVarIndex && other.Type == kLunoVarInt) {
+            return Index <= other.Index;
+        }
+        return 0;
+    }
+    int operator<(const cLunoVar& other) const
+    {
+        if (other.Type == Type) {
+            return Int < other.Int;
+        }
+        if (Type == kLunoVarFloat && other.Type == kLunoVarInt) {
+            return Float < static_cast<float>(other.Int);
+        }
+        if (Type == kLunoVarInt && other.Type == kLunoVarFloat) {
+            return Int < static_cast<int>(other.Float);
+        }
+        if (Type == kLunoVarIndex && other.Type == kLunoVarInt) {
+            return Index < other.Index;
+        }
+        return 0;
+    }
+    int operator||(const cLunoVar& other) const
+    {
+        if (other.Type == kLunoVarNil) {
+            if (Type == kLunoVarNil) {
+                return 0;
+            }
+            return Int != 0;
+        }
+        if (Type == kLunoVarNil) {
+            return 0;
+        }
+        return Int != 0 || other.Int != 0;
+    }
+    int operator&&(const cLunoVar& other) const
+    {
+        if (other.Type == kLunoVarNil) {
+            return 0;
+        }
+        if (Type == kLunoVarNil) {
+            return 0;
+        }
+        return Int != 0 && other.Int != 0;
+    }
+    cLunoVar operator!() const
+    {
+        if (Type == kLunoVarNil) {
+            return D_004C9098;
+        }
+        if (Type == kLunoVarInt) {
+            return cLunoVar(Int == 0);
+        }
+        if (Type == kLunoVarFloat) {
+            return cLunoVar(Float == 0.0f);
+        }
+        return D_004C9098;
+    }
+    cLunoVar operator-() const
+    {
+        if (Type == kLunoVarNil) {
+            return D_004C9098;
+        }
+        if (Type == kLunoVarInt) {
+            return cLunoVar(-Int);
+        }
+        if (Type == kLunoVarFloat) {
+            return cLunoVar(-Float);
+        }
+        return D_004C9098;
+    }
+    cLunoVar operator-(const cLunoVar& other) const
+    {
+        if (other.Type == Type) {
+            if (Type == kLunoVarFloat) {
+                return cLunoVar(Type, Float - other.Float);
+            }
+            if (Type == kLunoVarInt) {
+                return cLunoVar(Type, Int - other.Int);
+            }
+            return D_004C9098;
+        }
+        if (Type == kLunoVarFloat && other.Type == kLunoVarInt) {
+            return cLunoVar(Type, Float - static_cast<float>(other.Int));
+        }
+        if (Type == kLunoVarInt && other.Type == kLunoVarFloat) {
+            return cLunoVar(Type, Int - static_cast<int>(other.Float));
+        }
+        return D_004C9098;
+    }
+    cLunoVar operator*(const cLunoVar& other) const
+    {
+        if (other.Type == Type) {
+            if (Type == kLunoVarFloat) {
+                return cLunoVar(Type, Float * other.Float);
+            }
+            if (Type == kLunoVarInt) {
+                return cLunoVar(Type, Int * other.Int);
+            }
+            return D_004C9098;
+        }
+        if (Type == kLunoVarFloat && other.Type == kLunoVarInt) {
+            return cLunoVar(Type, Float * static_cast<float>(other.Int));
+        }
+        if (Type == kLunoVarInt && other.Type == kLunoVarFloat) {
+            return cLunoVar(Type, Int * static_cast<int>(other.Float));
+        }
+        return D_004C9098;
+    }
+    cLunoVar operator/(const cLunoVar& other) const
+    {
+        if (other.Type == Type) {
+            if (Type == kLunoVarFloat) {
+                return cLunoVar(Type, Float / other.Float);
+            }
+            if (Type == kLunoVarInt) {
+                return cLunoVar(Type, Int / other.Int);
+            }
+            return D_004C9098;
+        }
+        if (Type == kLunoVarFloat && other.Type == kLunoVarInt) {
+            return cLunoVar(Type, Float / static_cast<float>(other.Int));
+        }
+        if (Type == kLunoVarInt && other.Type == kLunoVarFloat) {
+            return cLunoVar(Type, Int / static_cast<int>(other.Float));
+        }
+        return D_004C9098;
+    }
+    // Power isn't implemented for any types; both paths return nil.
+    cLunoVar operator^(const cLunoVar& other) const
+    {
+        if (other.Type == Type) {
+            return D_004C9098;
+        }
+        return D_004C9098;
+    }
+    const cLunoVar& operator+=(const cLunoVar& other) { return *this = *this + other; }
 
     // A value of type table is a cLunoTable stored in place (a class with a constructor can't be a union member).
     /* 0x0 */ union {
         int Int;
         float Float;
+        unsigned int Index;
         cLunoTableData* TableData;
     };
     /* 0x4 */ int Unknown4;
@@ -185,8 +456,5 @@ public:
 };
 
 } // namespace luno
-
-// The nil value that a failed table lookup returns.
-extern const luno::cLunoVar D_004C9098;
 
 #endif /* LUNO_LUNOTABLE_H */

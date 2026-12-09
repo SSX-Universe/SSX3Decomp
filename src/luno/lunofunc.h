@@ -15,10 +15,12 @@ struct tChunkHeader {
     /* 0xC */ int ChunkSize;
 };
 
-// The start of a chunk's function area (unnamed). Only what decompiled code uses is declared.
+// One function's entry in a chunk's function area (unnamed); entry 0 starts the area. Size 0x10.
 struct tUnknownLunoFunctionArea {
-    /* 0x0 */ char Unknown0[0x8];
+    /* 0x0 */ int Unknown0;
+    /* 0x4 */ int Start;        // its first instruction (an index into the code after the header)
     /* 0x8 */ int NumRegisters; // the VM registers cLunoVM::run allocates
+    /* 0xC */ int NumArgs;      // the size of the C-call argument stack cLunoVM::execute allocates
 };
 
 // A script function: a chunk and the function's number in it. Names from the PSP build. Size 0x8.
