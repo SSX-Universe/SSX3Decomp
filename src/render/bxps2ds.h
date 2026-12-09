@@ -6,7 +6,12 @@
 struct tUnknownGSPacket {
     void func_003623D8(int x, int w, int y, int h); // unnamed; SCISSOR_1 and SCISSOR_2
     void func_00362448();                           // unnamed; TEXFLUSH
-    void func_003625C0(int mode, int context);      // unnamed; CLAMP_1/2 from a wrap mode
+    // Unnamed: ALPHA_1/2 from a blend mode; fix is the FIX value of the modes that use it.
+    void func_00362478(int mode, int fix, int context);
+    void func_003625C0(int mode, int context);
+    // Unnamed: closes the list with its DMA, VIF and GIF tags and adds it to a chain: 0 calls it as a DMA
+    // subroutine, 1 sends it direct and 2 unpacks it into VU memory.
+    void func_003627A8(unsigned long*& chain, int type);      // unnamed; CLAMP_1/2 from a wrap mode
     // Unnamed: ZBUF_1/2 (the buffer page, its pixel format, and 1 to mask depth writes).
     void func_00362660(int zbp, int psm, int zmsk, int context);
     // Unnamed: TEST_1/2 with alpha testing on (the alpha test from alphaTest, the reference value) and depth
@@ -15,6 +20,7 @@ struct tUnknownGSPacket {
 
     /* 0x0 */ int Unknown0;            // the number of entries
     /* 0x4 */ unsigned long* Unknown4; // where the next entry goes
+    /* 0x8 */ unsigned long* Unknown8; // the room for the tags, before the entries
 };
 
 // Links blocks of DMA data into a chain (class and member names not known).
