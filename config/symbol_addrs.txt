@@ -11725,6 +11725,7 @@ getTexture__C7cUIIcon = 0x003A4F70; //type:func
 setTexture__7cUIIconi = 0x003A4F78; //type:func
 getTileUV__7cUIIcon = 0x003A4F88; //type:func
 setTileUV__7cUIIconG8t2Vector = 0x003A4FA0; //type:func
+setTileUV__7cUIIconff = 0x003A4FB8; //type:func
 __8cUIGroup = 0x003A4FE0; //type:func
 __8cUIGroupP9cUIScreenP8cUIThing = 0x003A5028; //type:func
 _$_8cUIGroup = 0x003A5068; //type:func
