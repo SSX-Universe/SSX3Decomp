@@ -1095,7 +1095,6 @@ INCLUDE_ASM("render/ps2graphicsman", TakeScreenGrab__15cPS2GraphicsManRC17tScree
 #ifdef SKIP_ASM
 // Copies the displayed picture into the screen grab texture (256x256 at the texture's GS address) with a
 // textured sprite, then skips the next page flip.
-// 83.59%: scheduling and registers only, see docs/problematic_functions.md.
 void cPS2GraphicsMan::TakeScreenGrab(const tScreenGrabHandle& handle)
 {
     PushDrawState();
@@ -1108,9 +1107,9 @@ void cPS2GraphicsMan::TakeScreenGrab(const tScreenGrabHandle& handle)
     int displayWidth = Unknown5A5C;
     unsigned int zBase = Unknown5A80;
     unsigned long* p = reinterpret_cast<unsigned long*>(D_004A4474->func_0038F460(reinterpret_cast<char*>(VifPtr), -1, 0));
-    p[3] = 0x5000001200000000;                      // VIF DIRECT, 18 quadwords
-    p[2] = 0;                                       // VIF NOP
     *reinterpret_cast<u_long128*>(p) = 0x10000013; // DMA cnt, 19 quadwords
+    p[2] = 0;                                       // VIF NOP
+    p[3] = 0x5000001200000000;                      // VIF DIRECT, 18 quadwords
     p += 4;
     p[0] = 0x1000000000008011; // GIF tag: 17 A+D registers, end of packet
     p[1] = 0xE;
@@ -1141,29 +1140,41 @@ void cPS2GraphicsMan::TakeScreenGrab(const tScreenGrabHandle& handle)
     }
     p[23] = 1;
     p += 24;
+    int height = Unknown5A58;
+    int width = Unknown5A54;
     p[0] = 0x80008; // UV: the first texel's centre
     p[1] = 3;
     p[2] = 0xFFFF00000000; // XYZ2
     p[3] = 5;
-    p[4] = (Unknown5A54 * 16 - 8) | (static_cast<unsigned long>(Unknown5A58 * 16 - 8) << 16); // UV
+    p[4] = (width * 16 - 8) | (static_cast<unsigned long>(height * 16 - 8) << 16); // UV
     p[5] = 3;
     p[6] = 0xFFFF10001000; // XYZ2
     p[7] = 5;
     p += 8;
     p[0] = 0; // TEXFLUSH
     p[1] = 0x3F;
-    {
-        int right = Scissor.X - 1;
-        right += Scissor.W;
-        int bottom = Scissor.Y - 1;
-        bottom += Scissor.H;
-        p[2] = static_cast<unsigned long>(Scissor.X) | (static_cast<unsigned long>(right) << 16) |
-               (static_cast<unsigned long>(Scissor.Y) << 32) | (static_cast<unsigned long>(bottom) << 48);
-    }
+    p[2] = static_cast<unsigned long>(Scissor.X) | (static_cast<unsigned long>(Scissor.X + (Scissor.W - 1)) << 16) |
+           (static_cast<unsigned long>(Scissor.Y) << 32) | (static_cast<unsigned long>(Scissor.Y + (Scissor.H - 1)) << 48);
     p[3] = 0x40; // SCISSOR_1: back to the scissor
-    VifPtr = reinterpret_cast<unsigned long*>(D_004A4474->func_0038F668(reinterpret_cast<char*>(p + 4), 4));
-    AddDMAToWorld(start, VifPtr, false);
+    unsigned long* end = reinterpret_cast<unsigned long*>(D_004A4474->func_0038F668(reinterpret_cast<char*>(p + 4), 4));
+    VifPtr = end;
+    // AddDMAToWorld written out: retail sets the skip-flip flag before VifPtr moves past the packet, and indexes the
+    // uncached packet array by shifting (DevvyDont's form); the inline gives 99.30%.
+    cPS2DeferManager* deferMan = mpDeferMan;
+    sDrawState* drawState = m_pCurrentDrawState;
+    if (deferMan->mNumSubmitDMA < 0xA28) {
+        drawState->Unknown8 = (drawState->Unknown8 & ~0x1F) | (deferMan->mActivePortIndex & 0x1F);
+        int unknown = deferMan->Unknown69CC0;
+        tUnknownDeferPacket* packet = reinterpret_cast<tUnknownDeferPacket*>(
+            (deferMan->mNumSubmitDMA++ << 7) + (reinterpret_cast<unsigned int>(deferMan->Packets) | 0x30000000));
+        packet->DrawState = *drawState;
+        packet->Start = start;
+        packet->End = end;
+        packet->Unknown1C = unknown;
+        packet->Flag = false;
+    }
     SkipNextPageFlip();
+    VifPtr += 2;
     PopDrawState();
 }
 #endif
