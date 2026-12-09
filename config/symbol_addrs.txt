@@ -10533,6 +10533,7 @@ func_00364240__FPC14cDrawStateListG7cTexKey = 0x00364240; //type:func
 func_00364360__16cPS2DeferManagerPPUl = 0x00364360; //type:func
 func_003645B8__16cPS2DeferManagerPC8t4Matrix = 0x003645B8; //type:func
 func_00364B88__16cPS2DeferManagerRC15tUnknownScissor = 0x00364B88; //type:func
+func_00364CD0__16cPS2DeferManageriiUiPPUl = 0x00364CD0; //type:func
 func_00365E40__17tUnknownTexMemManiiP11tPS2TexSlot = 0x00365E40; //type:func
 func_00365F68__17tUnknownTexMemMan = 0x00365F68; //type:func
 func_00365FA8__17tUnknownTexMemMan = 0x00365FA8; //type:func
