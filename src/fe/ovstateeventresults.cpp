@@ -728,7 +728,7 @@ int cUnknownOVState473D28::handleEvent(int event, void* data)
 }
 #endif
 
-extern const char* D_00441D10[]; // the overlay option label names (see unnamed_symbols.md)
+extern const char* kOverlayOptionLabelNames[]; // the overlay option label names (see unnamed_symbols.md)
 
 INCLUDE_ASM("fe/ovstateeventresults", onCreateScreen__21cUnknownOVState473ED8);
 #ifdef SKIP_ASM
@@ -803,7 +803,7 @@ void cUnknownOVState473ED8::onCreateScreen()
         help->setVisible(false);
     }
 
-    const char** names = D_00441D10;
+    const char** names = kOverlayOptionLabelNames;
     int rows[3] = {2, 5, 8};
     for (int i = 0; i < 5; i++) {
         char name[0x20];

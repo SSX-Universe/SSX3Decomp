@@ -53,7 +53,7 @@
 #include <string.h>
 
 // The overlay menus' option label names, and the labels of a one-option menu (unnamed globals).
-extern const char* D_00441D10[];
+extern const char* kOverlayOptionLabelNames[];
 // Declared with 2 entries although up to 5 may be indexed (only [0] is read in retail): an object of 8 bytes or
 // less is small data, which gives retail's gp-relative access. The real size isn't known.
 extern int D_004A2860[2];
@@ -872,7 +872,7 @@ void cOVTemplate_Simple::onCreateScreen()
         if (option) {
             if (i <= 0) {
                 int id = D_004A2860[i];
-                static_cast<cUIText*>(option)->setUnicodeStringByID(GetHashValue32(D_00441D10[id]));
+                static_cast<cUIText*>(option)->setUnicodeStringByID(GetHashValue32(kOverlayOptionLabelNames[id]));
                 option->mMiscData = id;
             } else {
                 option->setVisible(false);

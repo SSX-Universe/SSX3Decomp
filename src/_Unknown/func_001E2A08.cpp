@@ -23,7 +23,7 @@ void func_001E2A08(int character, int tick)
         return;
     }
     int index = func_001E2B38(character);
-    tUnknownMessageCategory* category = &D_00441630[index];
+    tUnknownMessageCategory* category = &kCareerMessageCategories[index];
     if (func_001E3A30(index)) {
         if (tick < 5) {
             func_001E3A78(index, false);

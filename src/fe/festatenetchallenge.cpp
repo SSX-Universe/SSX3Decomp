@@ -78,7 +78,7 @@ extern char D_00441350[]; // "0RightValue"
 extern char D_00441360[]; // "0LeftAttribute"
 extern char D_00441378[]; // "0RightAttribute"
 extern char D_004A1A88[]; // "%s %d"
-extern char D_00440F68[];
+extern char kCharSelectOrder[];
 extern cMemCard* D_004A1B78;
 extern int D_004A1B80;
 
@@ -1440,7 +1440,7 @@ INCLUDE_ASM("fe/festatenetchallenge", func_001B0F28__Fi);
 int func_001B0F28(int c)
 {
     for (int i = 0; i < 10; i++) {
-        if (c == D_00440F68[i]) {
+        if (c == kCharSelectOrder[i]) {
             return i;
         }
     }
@@ -1511,8 +1511,8 @@ void cFEStateOnlineCharacterSelect::onWidgetCreate(cUIThing* widget)
         for (int i = 0; i < 10; i++) {
             cBECharacterInterface* characters =
                 static_cast<cBECharacterInterface*>(cBE::getBE()->getInterface(kInt_Character));
-            list->addEntryByAsciiString(characters->getShortNameByCharacter(D_00440F68[i], 0),
-                                        reinterpret_cast<void*>(D_00440F68[i]));
+            list->addEntryByAsciiString(characters->getShortNameByCharacter(kCharSelectOrder[i], 0),
+                                        reinterpret_cast<void*>(kCharSelectOrder[i]));
         }
         list->mAttr.mOrientation = 0;
         list->setVisible(true);

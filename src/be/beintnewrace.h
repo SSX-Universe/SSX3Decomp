@@ -10,14 +10,7 @@
 #include "bx/bxstring.h"
 
 // One heat's time limit at a location (no source name). Size 0x10.
-struct tUnknownHeatTimeLimit {
-    /* 0x00 */ short Location;
-    /* 0x02 */ short Heat;
-    /* 0x04 */ short Score[5]; // score / 100 for heat 1, heat 2 and the solo final (func_001453D0)
-    /* 0x0E */ short TimeLimit; // seconds
-};
 
-extern tUnknownHeatTimeLimit D_00440B38[30];
 
 // [peak race game event - 6][difficulty]
 

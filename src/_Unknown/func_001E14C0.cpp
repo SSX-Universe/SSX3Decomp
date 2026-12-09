@@ -16,7 +16,7 @@ void func_001E14C0(int type)
 {
     for (int i = 0; i < 61; i++) {
         if (!func_001E3A30(i)) {
-            int categoryType = D_00441630[i].Type;
+            int categoryType = kCareerMessageCategories[i].Type;
             if (categoryType == type || categoryType == 5) {
                 func_001E1548(i);
             }

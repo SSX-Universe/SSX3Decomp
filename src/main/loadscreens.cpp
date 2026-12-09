@@ -591,8 +591,8 @@ void cGameLoadScreen::load()
 
 INCLUDE_ASM("main/loadscreens", loadTexture__15cGameLoadScreeni);
 #ifdef SKIP_ASM
-extern const char* D_00442928[10]; // character picture names, by character ID
-extern const char* D_00442950[17]; // course picture names, by location ID
+extern const char* kLoadScreenCharacterPictureNames[10]; // character picture names, by character ID
+extern const char* kLoadScreenLocationPictureNames[17]; // course picture names, by location ID
 extern const char* D_004A2B3C;
 
 // Loads the loading screen's pictures: both riders for game path 2, otherwise the course. The argument is never
@@ -606,7 +606,7 @@ void cGameLoadScreen::loadTexture(int)
     if (race->getGamePath() == 2) {
         cBigFile bigFile("data/ui/charpic.big", 0x100);
         for (int i = 0; i < 2; i++) {
-            sprintf(path, "|%s%s.ssh", D_00442928[players->getPlayerCharID(i != 0)], D_004A2B3C);
+            sprintf(path, "|%s%s.ssh", kLoadScreenCharacterPictureNames[players->getPlayerCharID(i != 0)], D_004A2B3C);
             char* file = FILE_loadpackz(path, 0x3000100);
             mTexID[i] = cGraphicsMan::TheGraphicsMan->AddTexture(
                 static_cast<SHAPE*>(INLINESHAPE_pointer(file, 0)), "CharaPics",
@@ -619,7 +619,7 @@ void cGameLoadScreen::loadTexture(int)
         if (location >= 17) {
             location = 0;
         }
-        sprintf(path, "|%s.ssh", D_00442950[location]);
+        sprintf(path, "|%s.ssh", kLoadScreenLocationPictureNames[location]);
         char* file = FILE_loadpackz(path, 0x3000100);
         mTexID[0] = cGraphicsMan::TheGraphicsMan->AddTexture(
             static_cast<SHAPE*>(INLINESHAPE_pointer(file, 0)), "coursePics",
@@ -737,12 +737,12 @@ void cFELoadScreen::loadTexture(int kind)
         cBENetworkInterface* network = static_cast<cBENetworkInterface*>(SSXApp->getBE()->getInterface(kInt_Network));
         if (network->getIsNetworkGame()) {
             if (network->getIsHost()) {
-                sprintf(path, format, D_00442928[players->getRiderCharID(0)], D_004A2B38);
+                sprintf(path, format, kLoadScreenCharacterPictureNames[players->getRiderCharID(0)], D_004A2B38);
             } else {
-                sprintf(path, format, D_00442928[players->getRiderCharID(1)], D_004A2B38);
+                sprintf(path, format, kLoadScreenCharacterPictureNames[players->getRiderCharID(1)], D_004A2B38);
             }
         } else {
-            sprintf(path, format, D_00442928[players->getRiderCharID(players->getHumanRider(false))], D_004A2B38);
+            sprintf(path, format, kLoadScreenCharacterPictureNames[players->getRiderCharID(players->getHumanRider(false))], D_004A2B38);
         }
         char* file = FILE_loadpackz(path, 0x3000100);
         mTexID[0] = cGraphicsMan::TheGraphicsMan->AddTexture(static_cast<SHAPE*>(INLINESHAPE_pointer(file, 0)),
@@ -751,7 +751,7 @@ void cFELoadScreen::loadTexture(int kind)
     } else if (kind == 2) {
         if (race->getGamePath() == 2) {
             for (int i = 0; i < 2; i++) {
-                sprintf(path, "|%s%s.ssh", D_00442928[players->getPlayerCharID(i)], D_004A2B3C);
+                sprintf(path, "|%s%s.ssh", kLoadScreenCharacterPictureNames[players->getPlayerCharID(i)], D_004A2B3C);
                 char* file = FILE_loadpackz(path, 0x3000100);
                 mTexID[i] = cGraphicsMan::TheGraphicsMan->AddTexture(
                     static_cast<SHAPE*>(INLINESHAPE_pointer(file, 0)), "CharaPics", static_cast<eGMTexLockType>(0),

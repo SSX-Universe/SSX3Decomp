@@ -103,7 +103,7 @@ struct tUnknownLoginCallbacks {
     /* 0x40 */ void (*Unknown40)(char* dest);
     /* 0x44 */ int Unknown44;
 };
-extern tUnknownLoginCallbacks D_00442A18;
-extern unsigned char D_00442A60[]; // the save icon (a PS2 .icn file) SLoginCreateStart writes to the card
+extern tUnknownLoginCallbacks gSharedLoginCallbacks;
+extern unsigned char kSaveIconData[]; // the save icon (a PS2 .icn file) SLoginCreateStart writes to the card
 
 #endif /* ONLINE_SHAREDLOGINMAN_H */

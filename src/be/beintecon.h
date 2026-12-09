@@ -20,8 +20,8 @@ struct tUnknownMedalCash {
     /* 0x04 */ int Cash[4];
 };
 
-extern tUnknownAttributeCost D_00440550[10];
-extern tUnknownMedalCash D_004405A0[17];
+extern tUnknownAttributeCost kAttributeCostTable[10];
+extern tUnknownMedalCash kEventMedalCashTable[17];
 
 // Back-end interface to the riders' money. Only the members decompiled so far are declared.
 class cBEEconInterface : public cBEInterface {

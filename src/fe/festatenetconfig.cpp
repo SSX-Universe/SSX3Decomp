@@ -71,7 +71,7 @@ extern char D_00441350[]; // "0RightValue"
 extern char D_00441360[]; // "0LeftAttribute"
 extern char D_00441378[]; // "0RightAttribute"
 extern char D_004A1A88[]; // "%s %d"
-extern char D_00440F68[];
+extern char kCharSelectOrder[];
 extern cMemCard* D_004A1B78;
 extern int D_004A1B80;
 

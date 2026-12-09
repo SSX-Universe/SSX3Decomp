@@ -320,7 +320,7 @@ struct tBEStatDB {
 };
 
 // The attribute levels loadData adds 5 to for each character's start (unnamed; retail .data).
-extern tBEStatDB D_00440F00[10];
+extern tBEStatDB kCharacterStartStatTable[10];
 
 // A character's starting attribute levels and the highest level of each. Size 0xF, same as the PSP build.
 struct tBEStatDefault {
@@ -624,6 +624,13 @@ struct tBEOptionDB {
 class cBERewardDB;
 class cBEUserAwards;
 
+struct tUnknownHeatTimeLimit {
+    /* 0x00 */ short Location;
+    /* 0x02 */ short Heat;
+    /* 0x04 */ short Score[5]; // score / 100 for heat 1, heat 2 and the solo final (func_001453D0)
+    /* 0x0E */ short TimeLimit; // seconds
+};
+
 class cBELibrary {
 public:
     cBELibrary();
@@ -654,6 +661,7 @@ public:
     static tBESectionDB sectionDB[50];
     static tBEMissionInfoDB missionInfo[88]; // 52 in the PSP build
     static tBEPictureDB pictureDB[22];
+    static tUnknownHeatTimeLimit simDB[30]; // PSP name (heat scores and time limits)
     static tBEPathDB gamePathDB[3];
     static tBEGrabPointsDB grabPointsDB[85];
     // The collectibles on each location, one column per collectible kind (just one so far). The name is unknown.

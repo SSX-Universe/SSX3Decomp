@@ -120,7 +120,7 @@ void initOnline();
 // The model, rewards and character texture big files initload adds (see docs/unnamed_symbols.md).
 extern const char* D_004A29C8;
 extern const char* D_004A29CC;
-extern const char* D_00442100[11];
+extern const char* kTextureBigFileNames[11];
 // Adds one more big file of its own (unnamed).
 void func_00256188();
 // The loading thread's id (a copy of LoadThreadId that ps2main stores).

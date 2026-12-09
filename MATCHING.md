@@ -11,12 +11,12 @@ Snapshot as of 2026-12-09.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 12,774 | 90.82% |
+| Matching | 12,773 | 90.81% |
 | Partial | 390 | 2.77% |
-| Not started | 901 | 6.41% |
+| Not started | 902 | 6.41% |
 | **Total** | **14,065** | |
 
-Code matched: 2,185,472 of 3,138,796 bytes (69.63%).
+Code matched: 2,185,328 of 3,138,796 bytes (69.62%).
 
 Not counted above: 1,041 functions (194,708 bytes) in asm segments with no source file. They are the Sony SDK libraries, the toolchain's libc and libgcc, and hand-written assembly, which stay asm (see the roadmap in AGENTS.md).
 
@@ -251,6 +251,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `realcore/system/ps2/threads` | 16 | 0 | 0 | 16 |
 | `ui/uidef` | 16 | 0 | 0 | 16 |
 | `ui/uitext` | 15 | 1 | 0 | 16 |
+| `visualfx/lensfx` | 12 | 4 | 0 | 16 |
 | `be/beintcharacter` | 15 | 0 | 0 | 15 |
 | `bx/math3d` | 13 | 2 | 0 | 15 |
 | `camera/script/scriptalgorithms` | 15 | 0 | 0 | 15 |
@@ -263,6 +264,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `replay/frameptr` | 15 | 0 | 0 | 15 |
 | `snd/cmn/spktplay` | 13 | 2 | 0 | 15 |
 | `world/wscriptcache` | 15 | 0 | 0 | 15 |
+| `worldpainter/worldpainterman` | 15 | 0 | 1 | 16 |
 | `be/beintnetwork` | 14 | 0 | 0 | 14 |
 | `be/belibrary` | 12 | 2 | 0 | 14 |
 | `camera/script/scriptcontroller` | 14 | 0 | 0 | 14 |
@@ -274,8 +276,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `object/animnode` | 14 | 0 | 0 | 14 |
 | `object/keyframeanim` | 14 | 0 | 0 | 14 |
 | `ui/uimenu` | 13 | 1 | 0 | 14 |
-| `visualfx/lensfx` | 10 | 4 | 0 | 14 |
-| `worldpainter/worldpainterman` | 14 | 0 | 0 | 14 |
 | `_Unknown/cScreenKeyboard` | 12 | 1 | 0 | 13 |
 | `ai/motion/groundmotion` | 12 | 1 | 0 | 13 |
 | `animation/mdfarchive` | 13 | 0 | 0 | 13 |
@@ -814,7 +814,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_002ADFB0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002AF8A8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002B8818` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_002BB6B8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002BBC38` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002C2200` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002C2208` | 1 | 0 | 0 | 1 |
@@ -837,8 +836,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_002C41D8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002D2790` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002D4060` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_002E3578` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_002E3668` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002F7A60` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002F7EF0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002F7EF8` | 1 | 0 | 0 | 1 |
@@ -952,7 +949,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_UnknownLib/GetFrame` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/HasCodec` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/IsAudioFinished` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/PS2_SONY_CODEC_INTERNAL_CreateFrame` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/PS2_SONY_CODEC_INTERNAL___dl` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/PS2_SONY_CODEC_INTERNAL___nw` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/PS2_SONY_CODEC_INTERNAL___nw_0042E150` | 1 | 0 | 0 | 1 |
@@ -3333,18 +3329,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 0 matching, 0 partial, 1 not started (1 total)
 
-### `_Unknown/func_002BB6B8`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cWorldPainterManRender()` | Matching | 99.90% | 40 |
-
-### `_Unknown/func_002BB6E0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
 ### `_Unknown/func_002BB928`
 
 0 matching, 0 partial, 1 not started (1 total)
@@ -3672,22 +3656,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 ### `_Unknown/func_002DC7B0`
 
 0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_002E3578`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cLensFxMan::beginDrawFrame` | Matching | 99.98% | 240 |
-
-### `_Unknown/func_002E3668`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cLensFxMan::endDrawFrame` | Matching | 83.17% | 24 |
 
 ### `_Unknown/func_002EA538`
 
@@ -5446,11 +5414,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_UnknownLib/PS2_SONY_CODEC_INTERNAL_CreateFrame`
 
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `PS2_SONY_CODEC_INTERNAL::CreateFrame(unsigned int, unsigned int)` | Matching | 100.00% | 144 |
+0 matching, 0 partial, 1 not started (1 total)
 
 ### `_UnknownLib/PS2_SONY_CODEC_INTERNAL___dl`
 
@@ -26595,7 +26559,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `visualfx/lensfx`
 
-10 matching, 4 partial, 0 not started (14 total)
+12 matching, 4 partial, 0 not started (16 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -26604,6 +26568,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cLensFxMan::AddHalo(tHaloRecord *, int)` | Matching | 100.00% | 80 |
 | `cLensFxMan::AddLightHalos(tHaloRecord const **, int, GMClipCodes, int)` | Matching | 100.00% | 104 |
 | `cLightHalo::Render(int)` | Matching | 99.99% | 664 |
+| `cLensFxMan::beginDrawFrame` | Matching | 99.98% | 240 |
 | `cLightHalo::Process(tViewInfo &)` | Partial | 99.22% | 792 |
 | `cLensFxMan::cLensFxMan(void)` | Matching | 98.94% | 384 |
 | `cLensFxMan::DrawLens(int)` | Partial | 97.61% | 256 |
@@ -26613,6 +26578,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cLensFxMan::SampleLens` | Partial | 93.55% | 520 |
 | `cLensFxMan::ProcessLens(int)` | Partial | 90.91% | 320 |
 | `cLensFxMan::_drawFrameCallBack(void *)` | Matching | 87.50% | 32 |
+| `cLensFxMan::endDrawFrame` | Matching | 83.17% | 24 |
 
 ### `visualfx/playerindicatorfx`
 
@@ -27116,7 +27082,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `worldpainter/worldpainterman`
 
-14 matching, 0 partial, 0 not started (14 total)
+15 matching, 0 partial, 1 not started (16 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -27127,6 +27093,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cWorldPainterSection::update` | Matching | 100.00% | 232 |
 | `cWorldPainterSection::unload` | Matching | 100.00% | 72 |
 | `cWorldPainterSection::resolve` | Matching | 100.00% | 200 |
+| `cWorldPainterManRender()` | Matching | 99.90% | 40 |
 | `cWorldPainterSection::func_002BB4D8(cBXString const &)` | Matching | 97.37% | 152 |
 | `cWorldPainterSection::~cWorldPainterSection(void)` | Matching | 95.83% | 96 |
 | `cWorldPainterSection::load(unsigned int, tWPHeader *)` | Matching | 92.86% | 56 |

@@ -30,7 +30,7 @@ struct tUnknownMessageRecord {
     /* 0x14 */ unsigned int BodyKey;
 };
 
-extern tUnknownMessageCategory D_00441630[61];
+extern tUnknownMessageCategory kCareerMessageCategories[61];
 extern tUnknownMessageRecord D_004C6C08[256];
 
 // Unnamed (see docs/unnamed_symbols.md).

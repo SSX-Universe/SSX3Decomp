@@ -3,10 +3,10 @@
 #include "ai/control/prewindcontrol.h"
 #include "sound/ssxaudio.h"
 
-// D_0043D788: the prewind animation table setupPrewind picks from.
-extern const tAIAnimID D_0043D788[];
-// D_0043D840: the table for the jump off the prewind (the PSP build plays it from playFromTable too).
-extern const tAIAnimID D_0043D840[];
+// kAnimPrewindTable: the prewind animation table setupPrewind picks from.
+extern const tAIAnimID kAnimPrewindTable[];
+// kAnimIntoAirTable: the table for the jump off the prewind (the PSP build plays it from playFromTable too).
+extern const tAIAnimID kAnimIntoAirTable[];
 
 INCLUDE_ASM("ai/control/prewindcontrol", gainFocus__15cPrewindControl13eControlState);
 #ifdef SKIP_ASM
@@ -16,7 +16,7 @@ void cPrewindControl::gainFocus(eControlState prev)
     cRider* rider = this;
     rider->AnimLean.Terminus = 0.0f;
     rider->AnimLean.Rate = 1.0f / 30.0f;
-    setupPrewind(D_0043D788);
+    setupPrewind(kAnimPrewindTable);
 }
 #endif
 
@@ -46,7 +46,7 @@ void cPrewindControl::update(const tPrewindCmd& cmd)
         if (RailslideMode == kRSM_FS || RailslideMode == kRSM_BS) {
             RiderAnim->setHeadingOffset(0.0f);
         }
-        setupPrewind(D_0043D840);
+        setupPrewind(kAnimIntoAirTable);
         RailslideMode = kRSM_None;
         verifyRailslideModeDEBUG();
         if (getMotionState() != MS_Air) {
@@ -107,7 +107,7 @@ void cPrewindControl::update(const tPrewindCmd& cmd)
     } else {
         setupRailBalance(balance);
     }
-    setupPrewind(D_0043D788);
+    setupPrewind(kAnimPrewindTable);
 }
 #endif
 

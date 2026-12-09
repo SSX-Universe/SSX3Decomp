@@ -7,14 +7,14 @@
 #include <string.h>
 #include <stdio.h>
 
-tUnknownLoginCallbacks D_00442A18 = {
+tUnknownLoginCallbacks gSharedLoginCallbacks = {
     func_00265FB8, func_00266010, func_00266038, func_00266060, func_002660A0, func_002660C8,
     func_00266148, func_00266170, func_002661D8, func_00266240,
     func_00266298, func_002662C0, func_002662E8,
     func_00266320, func_00266348, func_00266358, func_00266550, 0
 };
 
-unsigned char D_00442A60[] = {
+unsigned char kSaveIconData[] = {
 #include "online/sharedloginicon.inc"
 };
 
@@ -71,7 +71,7 @@ void cSharedLoginMan::func_00265950()
     State = 1;
     D_004A33D4 = 0;
     Unknown4 = 0;
-    D_004A5B48.Unknown0 = &D_00442A18;
+    D_004A5B48.Unknown0 = &gSharedLoginCallbacks;
     D_004A33E0 = 0;
     D_004A33DC = 0;
     D_004A33E4 = 0;
@@ -298,7 +298,7 @@ int cSharedLoginMan::func_00265E80()
 {
     Unknown4 = 0;
     D_004A33E0 = 0;
-    int result = SLoginCreateStart(D_00442A60, D_00536760);
+    int result = SLoginCreateStart(kSaveIconData, D_00536760);
     State = 0xB;
     return result;
 }

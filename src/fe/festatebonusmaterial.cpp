@@ -12,7 +12,7 @@ extern char D_00460178[];
 extern char D_00460198[];
 extern char D_004601B8[];
 // The three bonus movies (data\movies\*.mpc; see docs/unnamed_symbols.md).
-const char* D_00441128[4] = {D_00460178, D_00460198, D_004601B8, 0};
+const char* kBonusMaterialVideoFiles[4] = {D_00460178, D_00460198, D_004601B8, 0};
 
 INCLUDE_ASM("fe/festatebonusmaterial", __21cFEStateBonusMaterialP9cUIEngine);
 #ifdef SKIP_ASM
@@ -86,7 +86,7 @@ void cFEStateBonusMaterial::onWidgetEvent(cUIThing* widget, unsigned int event)
     case 5: {
         cFEStateVideoPlayer* player =
             new ("cFEStateVideoPlayer", 0, 0) cFEStateVideoPlayer(getEngine(), this, mUserNum);
-        player->setVideoSourceFiles(D_00441128[widget->getMiscData()], 0);
+        player->setVideoSourceFiles(kBonusMaterialVideoFiles[widget->getMiscData()], 0);
         getEngine()->getStateStack()->pushPopup(player);
         break;
     }

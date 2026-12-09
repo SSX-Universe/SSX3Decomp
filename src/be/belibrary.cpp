@@ -276,12 +276,12 @@ tBEHighScore kHighScoresDefault[26][5] = {
       { 180000, 8, "BEN" }, { 160000, 9, "BOTROS" } },
 };
 
-tUnknownAttributeCost D_00440550[10] = {
+tUnknownAttributeCost kAttributeCostTable[10] = {
     { 0, 250 }, { 1, 500 }, { 2, 750 }, { 3, 1000 }, { 4, 1250 },
     { 5, 1500 }, { 6, 1750 }, { 7, 2000 }, { 8, 2500 }, { 9, 5000 }
 };
 
-tUnknownMedalCash D_004405A0[17] = {
+tUnknownMedalCash kEventMedalCashTable[17] = {
     { 0, { 250, 100, 50, 25 } }, { 1, { 250, 150, 100, 50 } },
     { 2, { 500, 250, 150, 50 } }, { 3, { 500, 400, 200, 100 } },
     { 4, { 1000, 800, 400, 200 } }, { 5, { 250, 100, 50, 25 } },
@@ -323,7 +323,7 @@ tBEPictureDB cBELibrary::pictureDB[22] = {
     { 16, "ses_EBC3", 5, -474009.0f, 342568.0f, -331204.0f, 199763.0f }
 };
 
-tUnknownHeatTimeLimit D_00440B38[30] = {
+tUnknownHeatTimeLimit cBELibrary::simDB[30] = {
     { 5, 1, { 2500, 1200, 500, 350, 200 }, 90 }, { 5, 2, { 2500, 1200, 500, 350, 200 }, 90 },
     { 5, 3, { 3000, 1300, 550, 400, 250 }, 90 }, { 6, 1, { 3500, 2000, 900, 700, 500 }, 75 },
     { 6, 2, { 4000, 2000, 900, 700, 500 }, 75 }, { 6, 3, { 4500, 2200, 950, 750, 550 }, 75 },
@@ -476,13 +476,13 @@ void cBELibrary::loadData()
 
     for (i = 0; i < 10; i++) {
         statDefault[i].eCharacterID = i;
-        statDefault[i].start.cSpeed = D_00440F00[i].cSpeed + 5;
-        statDefault[i].start.cAccel = D_00440F00[i].cAccel + 5;
-        statDefault[i].start.cTrick = D_00440F00[i].cTrick + 5;
-        statDefault[i].start.cEdging = D_00440F00[i].cEdging + 5;
-        statDefault[i].start.cSpin = D_00440F00[i].cSpin + 5;
-        statDefault[i].start.cToughness = D_00440F00[i].cToughness + 5;
-        statDefault[i].start.cStability = D_00440F00[i].cStability + 5;
+        statDefault[i].start.cSpeed = kCharacterStartStatTable[i].cSpeed + 5;
+        statDefault[i].start.cAccel = kCharacterStartStatTable[i].cAccel + 5;
+        statDefault[i].start.cTrick = kCharacterStartStatTable[i].cTrick + 5;
+        statDefault[i].start.cEdging = kCharacterStartStatTable[i].cEdging + 5;
+        statDefault[i].start.cSpin = kCharacterStartStatTable[i].cSpin + 5;
+        statDefault[i].start.cToughness = kCharacterStartStatTable[i].cToughness + 5;
+        statDefault[i].start.cStability = kCharacterStartStatTable[i].cStability + 5;
         statDefault[i].cMaxAccel = 11;
         statDefault[i].cMaxEdging = 11;
         statDefault[i].cMaxSpeed = 11;

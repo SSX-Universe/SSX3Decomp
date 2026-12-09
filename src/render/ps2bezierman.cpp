@@ -14,7 +14,7 @@ extern int D_00504840[];
 extern int D_005048A0[];
 extern int D_00504900[];
 extern int D_00504960[];
-int* D_0044B9D0[4] = {D_00504840, D_005048A0, D_00504900, D_00504960};
+int* kBezierVUProgramsByLevel[4] = {D_00504840, D_005048A0, D_00504900, D_00504960};
 
 INCLUDE_ASM("render/ps2bezierman", Init__13cPS2BezierMan);
 #ifdef SKIP_ASM
@@ -342,7 +342,7 @@ void cPS2BezierMan::DrawPatches()
             p[1] = 0;
             p[2] = 0x10000001;
             p[3] = 0;
-            const int* programs = D_0044B9D0[queued->Level];
+            const int* programs = kBezierVUProgramsByLevel[queued->Level];
             int flag = queued->Entry->Flag;
             p[4] = 0;
             p[5] = static_cast<unsigned long>(programs[(flag + 2) * 2] | 0x14000000) << 32; // VIF MSCAL
@@ -555,7 +555,7 @@ void cPS2BezierMan::func_0038CA70(int level, int index, const tUnknownPatchEntry
         p[2] = 0x10000001;
         p[3] = 0;
         p[4] = 0;
-        const int* programs = D_0044B9D0[level];
+        const int* programs = kBezierVUProgramsByLevel[level];
         p[5] = (unsigned long)(programs[entry->Flag * 2 + 4] | 0x14000000) << 32; // VIF MSCAL
         p += 6;
         unsigned long* end = reinterpret_cast<unsigned long*>(reinterpret_cast<unsigned int>(p) & 0x0FFFFFFF);

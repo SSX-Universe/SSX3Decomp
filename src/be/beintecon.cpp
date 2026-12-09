@@ -180,7 +180,7 @@ INCLUDE_ASM("be/beintecon", getAttribCost__16cBEEconInterfacei);
 #ifdef SKIP_ASM
 int cBEEconInterface::getAttribCost(int level)
 {
-    return D_00440550[level].Cost;
+    return kAttributeCostTable[level].Cost;
 }
 #endif
 
@@ -219,7 +219,7 @@ bool cBEEconInterface::sellAttribute(int profile, eBECharacters character, int a
     if (*level == 5) {
         return false;
     }
-    int cost = D_00440550[(*level - 1) / 5].Cost;
+    int cost = kAttributeCostTable[(*level - 1) / 5].Cost;
     cBELibrary::profileLib[profile][character].mMoney += cost;
     (*level)++;
     return true;
@@ -249,19 +249,19 @@ int cBEEconInterface::getCashReward(int medal, int location, int gameEvent)
         }
     } else {
         for (int i = 0; i < 17; i++) {
-            if (D_004405A0[i].Location == location) {
+            if (kEventMedalCashTable[i].Location == location) {
                 switch (medal) {
                 case 0:
-                    cash = D_004405A0[i].Cash[0] * 100;
+                    cash = kEventMedalCashTable[i].Cash[0] * 100;
                     break;
                 case 1:
-                    cash = D_004405A0[i].Cash[1] * 100;
+                    cash = kEventMedalCashTable[i].Cash[1] * 100;
                     break;
                 case 2:
-                    cash = D_004405A0[i].Cash[2] * 100;
+                    cash = kEventMedalCashTable[i].Cash[2] * 100;
                     break;
                 case 3:
-                    cash = D_004405A0[i].Cash[3] * 100;
+                    cash = kEventMedalCashTable[i].Cash[3] * 100;
                     break;
                 }
             }

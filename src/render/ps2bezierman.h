@@ -86,7 +86,7 @@ public:
     // Unnamed: writes a cache entry's VIF packet (DrawPatches).
     void func_0038C788(int level, int index);
     // Unnamed: queues the reflection pass, which uploads the cache entry's normals and Unknown360, then starts a
-    // VU1 program from programs (D_0044B9D0[level]) (DrawPatches).
+    // VU1 program from programs (kBezierVUProgramsByLevel[level]) (DrawPatches).
     void func_0038D168(const tUnknownBezierCacheEntry* cacheEntry, const tPatchRecord* patch, int level,
                        const int* programs, const tUnknownPatchEntry* entry, unsigned long*& packet);
     // Unnamed: adds a pass for each projective texture in mask, each starting a VU1 program from programs.
@@ -134,8 +134,8 @@ public:
 
 // Per level, the VU1 program addresses the patch passes start (filled by func_00393048; pairs of words, of which
 // the passes read the first).
-extern int* D_0044B9D0[4];
-// The fourth of those tables (D_0044B9D0[3]), which func_0038CE20 uses directly.
+extern int* kBezierVUProgramsByLevel[4];
+// The fourth of those tables (kBezierVUProgramsByLevel[3]), which func_0038CE20 uses directly.
 extern int D_00504960[24];
 // The matrix DrawPatches multiplies its camera-driven rotation by for Unknown360 (bss).
 extern t4Matrix D_005049C0;

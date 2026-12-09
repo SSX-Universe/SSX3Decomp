@@ -393,7 +393,7 @@ void cSSXApp::initload()
     FILESYS_addbigsync("data/scripts/scdat.big", 0, 100, &mScriptDataBigFile);
     FILESYS_addbigsync(D_004A29C8, 0, 100, &mModelBigFile);
     for (int i = 0; i < 11; i++) {
-        FILESYS_addbigsync(D_00442100[i], 0, 100, &mTextureBigFile[i]);
+        FILESYS_addbigsync(kTextureBigFileNames[i], 0, 100, &mTextureBigFile[i]);
     }
     FILESYS_addbigsync(D_004A29CC, 0, 100, &mRewardsBigFile);
 

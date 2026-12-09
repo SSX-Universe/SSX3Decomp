@@ -288,3 +288,26 @@ void cLensFxMan::DrawLens(int view)
 }
 #endif
 
+INCLUDE_ASM("visualfx/lensfx", beginDrawFrame__10cLensFxMan);
+#ifdef SKIP_ASM
+void cLensFxMan::beginDrawFrame()
+{
+    cGraphicsMan* gm = D_004A5B80;
+    gm->PushDrawState();
+    gm->SetDefaultDrawState();
+    gm->SetDepthMask(1);
+    gm->SetAlphaSort(2, 0);
+    gm->SetBlendMode(7);
+    gm->SetDrawLayer(GM_DRAWLAYER_TRACK_MODELS);
+}
+#endif
+
+INCLUDE_ASM("visualfx/lensfx", endDrawFrame__10cLensFxMan);
+#ifdef SKIP_ASM
+// Drops the draw state beginDrawFrame pushed.
+void cLensFxMan::endDrawFrame()
+{
+    cGraphicsMan::TheGraphicsMan->PopDrawState();
+}
+#endif
+

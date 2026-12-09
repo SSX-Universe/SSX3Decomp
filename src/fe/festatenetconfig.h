@@ -349,7 +349,7 @@ void func_001AFD88(cUIScreen* screen, tUnknownNetPlayer* player);
 // Splits "<level>.<name>" and writes the localised level, a space and the name (unnamed).
 void func_001B25E0(const char* source, unsigned short* dest);
 
-// Returns the index of c in the ten characters at D_00440F68, or -1.
+// Returns the index of c in the ten characters at kCharSelectOrder, or -1.
 int func_001B0F28(int c);
 
 

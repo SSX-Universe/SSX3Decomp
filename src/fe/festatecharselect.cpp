@@ -36,7 +36,7 @@ cFEStateCharSelect::cFEStateCharSelect(cUIEngine* engine, char userNum) : cFESta
 #endif
 
 // The character at each place in the names menu (see docs/unnamed_symbols.md).
-extern char D_00440F68[10];
+extern char kCharSelectOrder[10];
 
 INCLUDE_ASM("fe/festatecharselect", onCreateScreen__18cFEStateCharSelect);
 #ifdef SKIP_ASM
@@ -93,7 +93,7 @@ void cFEStateCharSelect::onGainFocus(cUIState* state)
         static_cast<cBENewPlayerInterface*>(cBE::getBE()->getInterface(kInt_Newplayer));
     int charID = player->getPlayerCharID(mUserNum);
     for (int i = 0; i < 10; i++) {
-        if (D_00440F68[i] == charID) {
+        if (kCharSelectOrder[i] == charID) {
             cUIMenu* menu = static_cast<cUIMenu*>(mpScreen->getObjectByHashName(GetHashValue32("Menu")));
             if (menu) {
                 menu->setSelectedByIndex(i);
@@ -101,7 +101,7 @@ void cFEStateCharSelect::onGainFocus(cUIState* state)
             break;
         }
     }
-    SSXApp->m_pAptFE->mRiders.setHumanCharacter(mUserNum, D_00440F68[0], 0);
+    SSXApp->m_pAptFE->mRiders.setHumanCharacter(mUserNum, kCharSelectOrder[0], 0);
     SSXApp->m_pAptFE->mRiders.getHuman(mUserNum)->mAnimateBoard = false;
     updateCharacter3DPos();
     cUIState::onGainFocus(state);
@@ -189,7 +189,7 @@ void cFEStateCharSelect::onWidgetCreate(cUIThing* widget)
             if (hashName == GetHashValue32(name)) {
                 cBECharacterInterface* character =
                     static_cast<cBECharacterInterface*>(cBE::getBE()->getInterface(kInt_Character));
-                static_cast<cUIText*>(widget)->setAsciiString(character->getShortNameByCharacter(D_00440F68[i], 0));
+                static_cast<cUIText*>(widget)->setAsciiString(character->getShortNameByCharacter(kCharSelectOrder[i], 0));
                 widget->setMiscData(i);
                 widget->setVisible(false);
                 break;

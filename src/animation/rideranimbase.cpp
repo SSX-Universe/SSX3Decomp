@@ -1045,12 +1045,12 @@ cAnimSequencer* cRiderAnimBase::getSequencer(tAIAnimSequencerID sequencer)
 
 INCLUDE_ASM("animation/rideranimbase", getAIAnimSequencerName__C14cRiderAnimBase9tAIAnimID);
 #ifdef SKIP_ASM
-extern const char* D_0044AF80[kSEQR_Num]; // the sequencers' names
+extern const char* kRiderSequencerNames[kSEQR_Num]; // the sequencers' names
 
 const char* cRiderAnimBase::getAIAnimSequencerName(tAIAnimID anim) const
 {
     tAIAnimSequencerID sequencer = cAIAnimEventMap::getSequencerID(anim);
-    return D_0044AF80[sequencer];
+    return kRiderSequencerNames[sequencer];
 }
 #endif
 

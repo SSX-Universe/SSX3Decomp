@@ -28,9 +28,9 @@ void func_001E1C10(int peak)
         }
         tUnknownMessageCategory* category;
         if (character != 3) {
-            category = &D_00441630[0x1C];
+            category = &kCareerMessageCategories[0x1C];
         } else {
-            category = &D_00441630[0x1D];
+            category = &kCareerMessageCategories[0x1D];
         }
         int item = func_001E1AD0(category, character);
         if (item != 0x100) {
@@ -44,9 +44,9 @@ void func_001E1C10(int peak)
         }
         tUnknownMessageCategory* category;
         if (character != 7) {
-            category = &D_00441630[0x1E];
+            category = &kCareerMessageCategories[0x1E];
         } else {
-            category = &D_00441630[0x1F];
+            category = &kCareerMessageCategories[0x1F];
         }
         int item = func_001E1AD0(category, character);
         if (item != 0x100) {
@@ -60,9 +60,9 @@ void func_001E1C10(int peak)
         }
         tUnknownMessageCategory* category;
         if (character != 8) {
-            category = &D_00441630[0x20];
+            category = &kCareerMessageCategories[0x20];
         } else {
-            category = &D_00441630[0x21];
+            category = &kCareerMessageCategories[0x21];
         }
         int item = func_001E1AD0(category, character);
         if (item != 0x100) {

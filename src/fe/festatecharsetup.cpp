@@ -42,7 +42,7 @@ const char* func_00116938(int name);
 extern cUISoundInterface D_004A5A58; // the silent default sound interface
 
 // The character at each place in the names menu (see docs/unnamed_symbols.md).
-extern char D_00440F68[10];
+extern char kCharSelectOrder[10];
 #ifndef SKIP_ASM
 // This unit's .sdata string literals, for its functions linked from asm.
 char D_004A13A8[] = "0pb";
@@ -96,7 +96,7 @@ extern char D_004A13E0[];
 extern char D_004A13E8[];
 extern char D_004A13F0[];
 extern char D_004A13F8[];
-const char* D_00440F78[10] = {D_0045D700, D_0045D710, D_0045D720, D_004A13C0, D_004A13C8, D_0045D730, D_0045D740, D_0045D750, D_0045D760, D_0045D770};
+const char* kCharSetupElementNames[10] = {D_0045D700, D_0045D710, D_0045D720, D_004A13C0, D_004A13C8, D_0045D730, D_0045D740, D_0045D750, D_0045D760, D_0045D770};
 const char* D_00440FA0[6] = {D_004A13D0, D_004A13D8, D_004A13E0, D_004A13E8, D_004A13F0, D_004A13F8};
 
 INCLUDE_ASM("fe/festatecharsetup", onWidgetEvent__18cFEStateCharSelectP8cUIThingUi);
@@ -113,7 +113,7 @@ void cFEStateCharSelect::onWidgetEvent(cUIThing* widget, unsigned int event)
         rider->mCustomized = false;
         char userNum = mUserNum;
         char ctrl = mCurrentCtrl;
-        char charID = D_00440F68[widget->getMiscData()];
+        char charID = kCharSelectOrder[widget->getMiscData()];
         int cheatCharID = mCheatCharID;
         cBENewPlayerInterface* players =
             static_cast<cBENewPlayerInterface*>(cBE::getBE()->getInterface(kInt_Newplayer));
@@ -143,9 +143,9 @@ void cFEStateCharSelect::onWidgetEvent(cUIThing* widget, unsigned int event)
     }
     case 1: {
         widget->setVisible(true);
-        updateWidget(mUserNum, D_00440F68[widget->getMiscData()]);
+        updateWidget(mUserNum, kCharSelectOrder[widget->getMiscData()]);
         char userNum = mUserNum;
-        char charID = D_00440F68[widget->getMiscData()];
+        char charID = kCharSelectOrder[widget->getMiscData()];
         char ctrl = mCurrentCtrl;
         int cheatCharID = mCheatCharID;
         cBENewPlayerInterface* players =
@@ -290,7 +290,7 @@ cFEStateCheatCharSelect::cFEStateCheatCharSelect(cUIEngine* engine, cUIState* pa
     mNumCharacters = 1;
     mCheatCharID = 0;
     mCharIDs[0] = 0;
-    mpCharElem[0] = getEngine()->getElement(GetHashValue32(D_00440F78[character]));
+    mpCharElem[0] = getEngine()->getElement(GetHashValue32(kCharSetupElementNames[character]));
     cBERewardInterface* rewards = static_cast<cBERewardInterface*>(cBE::getBE()->getInterface(kInt_Reward));
     cBERewardDB* db = cBERewardInterface::getDB();
     int count = db->mNumCheatChars;

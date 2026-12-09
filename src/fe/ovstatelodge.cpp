@@ -1132,8 +1132,8 @@ INCLUDE_ASM("fe/ovstatelodge", setupHighlightsList__19cFEStateCareerStats);
 #ifdef SKIP_ASM
 // Retail data owned by _Unknown/cFEStateCareerStats_setupHighlightsList: the monster trick of each highlight, and
 // the name prefix of each of the eight highlight categories.
-extern unsigned int D_00441B40[24];
-extern char* D_00441BA0[8];
+extern unsigned int kHighlightMonsterTricks[24];
+extern char* kHighlightCategoryPrefixes[8];
 
 // Fills the three visible rows of the highlights list from the scroll position (3 tiers in each of 8 categories).
 void cFEStateCareerStats::setupHighlightsList()
@@ -1166,7 +1166,7 @@ void cFEStateCareerStats::setupHighlightsList()
         sprintf(name, "hl%d", i + 1);
         cUIText* title = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32(name)));
         if (title) {
-            sprintf(scratch.buf, "%s%d", D_00441BA0[category], tier + 1);
+            sprintf(scratch.buf, "%s%d", kHighlightCategoryPrefixes[category], tier + 1);
             title->setUnicodeStringByID(GetHashValue32(scratch.buf));
             sprintf(onName, "checkmark%d", i + 1);
             sprintf(offName, "checkbox%d", i + 1);
@@ -1183,7 +1183,7 @@ void cFEStateCareerStats::setupHighlightsList()
         cUIText* trickLine = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32(name)));
         if (trickLine) {
             MEM_fill(&scratch.trick, 0, 8);
-            scratch.trick.monster = D_00441B40[highlight];
+            scratch.trick.monster = kHighlightMonsterTricks[highlight];
             gGenTrickName(trickText, &scratch.trick, 100);
             sprintf(text, "%s Monster Trick", trickText);
             trickLine->setAsciiString(text);
@@ -1192,7 +1192,7 @@ void cFEStateCareerStats::setupHighlightsList()
         cUIText* requirement = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32(name)));
         if (requirement) {
             if (reached) {
-                gGenMonsterTrickReqName(scratch.buf, D_00441B40[highlight], 100);
+                gGenMonsterTrickReqName(scratch.buf, kHighlightMonsterTricks[highlight], 100);
                 requirement->setAsciiString(scratch.buf);
             } else {
                 requirement->setUnicodeStringByID(GetHashValue32("kT_FEUnlockMonsterTrick"));

@@ -22,7 +22,7 @@ void func_001E2220(int peak, int second)
         if (func_001E3A30(0x22)) {
             return;
         }
-        tUnknownMessageCategory* categories = D_00441630;
+        tUnknownMessageCategory* categories = kCareerMessageCategories;
         if (second) {
             func_001E3A78(0x22, true);
             func_001E2FE0(categories[0x22].FirstItem + 1, 0);
@@ -35,7 +35,7 @@ void func_001E2220(int peak, int second)
         if (func_001E3A30(0x24)) {
             return;
         }
-        tUnknownMessageCategory* categories = D_00441630;
+        tUnknownMessageCategory* categories = kCareerMessageCategories;
         if (second) {
             func_001E3A78(0x24, true);
             func_001E2FE0(categories[0x24].FirstItem + 1, 0);
@@ -48,7 +48,7 @@ void func_001E2220(int peak, int second)
         if (func_001E3A30(0x26)) {
             return;
         }
-        tUnknownMessageCategory* categories = D_00441630;
+        tUnknownMessageCategory* categories = kCareerMessageCategories;
         if (second) {
             func_001E3A78(0x26, true);
             func_001E2FE0(categories[0x26].FirstItem + 1, 0);

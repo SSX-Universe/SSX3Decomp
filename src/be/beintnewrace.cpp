@@ -5,7 +5,7 @@
 #include "main/gamemode.h"
 
 // The most AI riders allowed, by game path and game mode (the PSP table has eight modes; its name is unknown).
-unsigned int D_0043D8F8[3][7] = {
+unsigned int uiAI[3][7] = {
     { 5, 0, 0, 0, 0, 1, 1 },
     { 5, 0, 0, 0, 0, 1, 1 },
     { 0, 0, 0, 0, 0, 0, 0 },
@@ -210,7 +210,7 @@ bool cBENewRaceInterface::setNumberAI(unsigned int number)
 {
     newRace.iNumberAI = number;
     newRace.iNumberRiders = newRace.iNumberHumans + number + newRace.iNumberMissionRiders;
-    return number <= D_0043D8F8[newRace.cGamePath][newRace.cGameMode];
+    return number <= uiAI[newRace.cGamePath][newRace.cGameMode];
 }
 #endif
 
@@ -381,8 +381,8 @@ int cBENewRaceInterface::func_001453D0(int heat, int column, int level)
         scale = 1.2f;
     }
     for (int i = 0; i < 30; i++) {
-        if (D_00440B38[i].Location == newRace.iLocationIdx && D_00440B38[i].Heat == heat) {
-            int score = static_cast<int>(static_cast<float>(D_00440B38[i].Score[column] * 100) * scale);
+        if (cBELibrary::simDB[i].Location == newRace.iLocationIdx && cBELibrary::simDB[i].Heat == heat) {
+            int score = static_cast<int>(static_cast<float>(cBELibrary::simDB[i].Score[column] * 100) * scale);
             int jitter = static_cast<int>(GMrand() % 200) - 100;
             score += static_cast<int>(static_cast<float>(score * jitter) * 0.0005f);
             return score - score % 20;
@@ -405,13 +405,13 @@ int cBENewRaceInterface::getTimeLimit(int heat) const
         heat = 1;
     }
     for (int i = 0; i < 30; i++) {
-        if (D_00440B38[i].Location == newRace.iLocationIdx && D_00440B38[i].Heat == heat) {
-            return D_00440B38[i].TimeLimit;
+        if (cBELibrary::simDB[i].Location == newRace.iLocationIdx && cBELibrary::simDB[i].Heat == heat) {
+            return cBELibrary::simDB[i].TimeLimit;
         }
     }
     for (int i = 0; i < 30; i++) {
-        if (D_00440B38[i].Location == mNextLocation && D_00440B38[i].Heat == heat) {
-            return D_00440B38[i].TimeLimit;
+        if (cBELibrary::simDB[i].Location == mNextLocation && cBELibrary::simDB[i].Heat == heat) {
+            return cBELibrary::simDB[i].TimeLimit;
         }
     }
     return -1;

@@ -1,4 +1,7 @@
 #include "common.h"
+#include "main/game.h"
+#include "main/ssxapp.h"
+#include "world/world.h"
 #include "visualfx/renderstateman.h"
 #include "bx/memman.h"
 #include "worldpainter/worldpainterman.h"
@@ -194,4 +197,14 @@ void cWorldPainterSection::resolve()
 #endif
 
 INCLUDE_RODATA("worldpainter/worldpainterman", D_00483C68);
+
+INCLUDE_ASM("worldpainter/worldpainterman", cWorldPainterManRender__Fv);
+#ifdef SKIP_ASM
+void cWorldPainterManRender()
+{
+    SSXApp->getGame()->getWorld()->m_pWorldPainterMan->func_002BB6E0();
+}
+#endif
+
+INCLUDE_ASM("worldpainter/worldpainterman", func_002BB6E0__16cWorldPainterMan);
 
