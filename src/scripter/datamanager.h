@@ -1,6 +1,8 @@
 #ifndef SCRIPTER_DATAMANAGER_H
 #define SCRIPTER_DATAMANAGER_H
 
+#pragma interface
+
 #include "common.h"
 
 // One attached data block. Size 0x18 on the PS2 (the PSP build adds a 32-character dataName).
@@ -41,5 +43,16 @@ public:
 
 // Cleared while AttachData asks BIG_sizeofheader about the data (name unknown).
 extern int D_00450DD4[]; // in .data, not small data
+
+
+// Out-of-line copies in inline/datamanager_2847A8 (#pragma implementation).
+
+inline void cDataManager::OnAttachData(const char* name, void* data, int size, void*& userData1, void*& userData2) {}
+
+inline void cDataManager::OnDetachData(void* data, int size, void* userData1, void* userData2) {}
+
+inline void cDataManager::OnAttachDataBigFile(const char* name, void* data, int size, void*& userData1, void*& userData2) {}
+
+inline void cDataManager::OnDetachDataBigFile(void* data, int size, void* userData1, void* userData2) {}
 
 #endif /* SCRIPTER_DATAMANAGER_H */

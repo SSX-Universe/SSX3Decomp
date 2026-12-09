@@ -7,6 +7,3 @@
 #include "ai/player.h"
 
 INCLUDE_ASM("inline/player_1446F8", _$_13cMissionRider);
-#ifdef SKIP_ASM
-// The out-of-line copy of the implicit destructor of cMissionRider in ai/player.h (#pragma implementation).
-#endif

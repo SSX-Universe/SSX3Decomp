@@ -7,6 +7,3 @@
 #include "main/game.h"
 
 INCLUDE_ASM("inline/game_243838", _$_5cGame);
-#ifdef SKIP_ASM
-// The out-of-line copy of the inline in main/game.h (#pragma implementation).
-#endif

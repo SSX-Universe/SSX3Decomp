@@ -11,19 +11,10 @@
 #include "main/gamemodeman.h"
 
 INCLUDE_ASM("inline/gamemodeman_2444D8", __16cGameModeHandler);
-#ifdef SKIP_ASM
-// Inline in main/gamemodeman.h; emitted here by the #pragma implementation at the top of this file.
-#endif
 
 INCLUDE_ASM("inline/gamemodeman_2444D8", _$_16cGameModeHandler);
-#ifdef SKIP_ASM
-// Inline in main/gamemodeman.h; emitted here by the #pragma implementation at the top of this file.
-#endif
 
 INCLUDE_ASM("inline/gamemodeman_2444D8", setManager__16cGameModeHandlerP12cGameModeMan);
-#ifdef SKIP_ASM
-// The inline setter's out-of-line copy (#pragma implementation of main/gamemodeman.h).
-#endif
 
 INCLUDE_ASM("inline/gamemodeman_2444D8", init__16cGameModeHandler);
 

@@ -1,6 +1,9 @@
 // Out-of-line copies of the inlines in lobbyman.h (see docs/decomp_workflow.md, "Inline copies"). In retail they
 // follow _Unknown/func_00268A88.
 #include "common.h"
+#ifdef SKIP_ASM
+#pragma implementation "lobbyman.h"
+#endif
 #include "online/lobbyman.h"
 
 INCLUDE_ASM("inline/lobbyman_268A90", invoke__Q28LobbyMant12LobbyFunctor1PM8LobbyManFP8LobbyManP12LobbyApiMsgT_v0_m1_42onroomlistupdate__8LobbyManP12LobbyApiMsgTP12LobbyApiRefTP12LobbyApiMsgTPv);

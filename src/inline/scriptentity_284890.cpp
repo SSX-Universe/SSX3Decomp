@@ -8,6 +8,3 @@
 INCLUDE_ASM("inline/scriptentity_284890", SetCameraManager__19cScriptEntityCameraP23cScriptObjCameraManager);
 
 INCLUDE_ASM("inline/scriptentity_284890", GetSubType__19cScriptEntityCamera);
-#ifdef SKIP_ASM
-// The out-of-line copies of cScriptEntityCamera::SetCameraManager and GetSubType.
-#endif

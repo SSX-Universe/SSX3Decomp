@@ -55,4 +55,3 @@ INCLUDE_RODATA("inline/ovstates_21C640", _vt$18cOVTemplate_Dialog);
 
 INCLUDE_RODATA("inline/ovstates_21C640", _vt$18cOVTemplate_Simple);
 
-

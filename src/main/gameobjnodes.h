@@ -1,6 +1,8 @@
 #ifndef MAIN_GAMEOBJNODES_H
 #define MAIN_GAMEOBJNODES_H
 
+#pragma interface
+
 #include "common.h"
 #include "object/objnode.h"
 #include "visualfx/aivisualeffectsman.h"
@@ -42,5 +44,56 @@ public:
 
     /* 0x10 */ cAIVisualEffectsMan* AIVisualEffectsMan;
 };
+
+
+// Out-of-line copies in inline/gameobjnodes_244410 (#pragma implementation).
+
+inline cVisualEffectsObjNode::~cVisualEffectsObjNode()
+{
+    delete VisualEffectsMan;
+}
+
+inline void cVisualEffectsObjNode::update()
+{
+    VisualEffectsMan->update();
+}
+
+inline void cVisualEffectsObjNode::render()
+{
+    VisualEffectsMan->render();
+}
+
+
+// Out-of-line copies in inline/gameobjnodes_2448E0 (#pragma implementation).
+
+inline cAIVisualEffectsObjNode::~cAIVisualEffectsObjNode()
+{
+    delete AIVisualEffectsMan;
+}
+
+inline void cAIVisualEffectsObjNode::update()
+{
+    AIVisualEffectsMan->update();
+}
+
+inline void cAIVisualEffectsObjNode::render()
+{
+    AIVisualEffectsMan->render();
+}
+
+inline cSSXStatsObjNode::~cSSXStatsObjNode()
+{
+    delete SSXStatsMan;
+}
+
+inline void cSSXStatsObjNode::update()
+{
+    SSXStatsMan->update();
+}
+
+inline void cSSXStatsObjNode::render()
+{
+    SSXStatsMan->render();
+}
 
 #endif /* MAIN_GAMEOBJNODES_H */

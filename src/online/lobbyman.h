@@ -1,6 +1,8 @@
 #ifndef ONLINE_LOBBYMAN_H
 #define ONLINE_LOBBYMAN_H
 
+#pragma interface
+
 #include "common.h"
 #include "dirtysock/lobbyapi.h"
 #include "dirtysock/displist.h"
@@ -499,6 +501,13 @@ inline BuddyMan* BuddyMan::func_unknownInstance()
         LobbyMan::mLobbyMan->func_0025B800();
     }
     return BuddyMan::mBuddyMan;
+}
+
+
+// Out-of-line copies in inline/fe_1DCAC0 (#pragma implementation).
+
+inline cPrivateMessage::~cPrivateMessage()
+{
 }
 
 #endif /* ONLINE_LOBBYMAN_H */

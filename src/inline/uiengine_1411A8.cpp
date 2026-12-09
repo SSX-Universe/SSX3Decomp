@@ -7,6 +7,3 @@
 #include "ui/uiengine.h"
 
 INCLUDE_ASM("inline/uiengine_1411A8", getAnimBank__9cUIEngine);
-#ifdef SKIP_ASM
-// The out-of-line copy of the inline in ui/uiengine.h (#pragma implementation).
-#endif

@@ -7,6 +7,3 @@
 #include "scripter/scriptobjrider.h"
 
 INCLUDE_ASM("inline/scriptobjrider_284AE8", _$_15cScriptObjRider);
-#ifdef SKIP_ASM
-// cScriptObjRider::~cScriptObjRider(): the out-of-line copy of the inline in scriptobjrider.h.
-#endif

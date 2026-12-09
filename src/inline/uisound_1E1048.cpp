@@ -120,6 +120,3 @@ INCLUDE_ASM("inline/uisound_1E1048", setPadNum__8cUIInputUc);
 INCLUDE_ASM("inline/uisound_1E1048", isActive__8cUIInput);
 
 INCLUDE_ASM("inline/uisound_1E1048", update__8cUIInput);
-#ifdef SKIP_ASM
-void func_001E12A8() {}
-#endif

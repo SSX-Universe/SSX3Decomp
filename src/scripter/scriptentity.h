@@ -273,4 +273,12 @@ public:
     /* 0x10 */ cScriptObjCameraManager* mpCamManager;
 };
 
+
+// Out-of-line copies in inline/scriptentity_284888 (#pragma implementation).
+
+inline bool cScriptEntity::IsMatchingEntity(cScriptPlayerEntity* pEntity, int type)
+{
+    return true;
+}
+
 #endif /* SCRIPTER_SCRIPTENTITY_H */

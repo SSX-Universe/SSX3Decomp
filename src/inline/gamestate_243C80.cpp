@@ -7,9 +7,6 @@
 #include "main/gamestate.h"
 
 INCLUDE_ASM("inline/gamestate_243C80", _$_10cGameState);
-#ifdef SKIP_ASM
-// Out-of-line copy of the header inline (#pragma implementation).
-#endif
 
 INCLUDE_ASM("inline/gamestate_243C80", preloadInit__10cGameState);
 

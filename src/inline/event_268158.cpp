@@ -7,6 +7,15 @@
 #include "online/event.h"
 
 INCLUDE_ASM("inline/event_268158", _$_Q26online9NewsEvent);
-#ifdef SKIP_ASM
-// The out-of-line copy of the inline in online/event.h (#pragma implementation).
-#endif
+
+INCLUDE_ASM("inline/event_268158", clone__CQ26online9NewsEvent);
+
+INCLUDE_ASM("inline/event_268158", _$_Q26online17AcctTooYoungEvent);
+
+INCLUDE_ASM("inline/event_268158", clone__CQ26online17AcctTooYoungEvent);
+
+INCLUDE_ASM("inline/event_268158", _$_Q26online15AcctLockedEvent);
+
+INCLUDE_ASM("inline/event_268158", clone__CQ26online15AcctLockedEvent);
+
+INCLUDE_ASM("inline/event_268158", _$_Q26online17tUnknownDownEvent);

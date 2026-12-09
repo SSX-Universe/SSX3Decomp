@@ -1,6 +1,8 @@
 #ifndef SCRIPTER_SSXSCRIPTENGINE_H
 #define SCRIPTER_SSXSCRIPTENGINE_H
 
+#pragma interface
+
 #include "common.h"
 #include "inseq/scriptplayerchannelblock.h"
 #include "scripter/scanimmgr.h"
@@ -699,5 +701,70 @@ const tSSXHeaderActor* GetSSXActorHeader(cScriptPlayerEntity* pEntity);
 tSSXHeaderActor* GetSSXActorHeader(cScriptPlayerEntity* entity, int variation);
 
 void GetSSXGameStateManagerFrame(cScriptPlayerEntity* pEntity, tSSXFrameGameStateManager* frame);
+
+
+// Out-of-line copies in inline/ssxscriptengine_2847E8 (#pragma implementation).
+
+inline void cBXScriptEngine::OnInSeqUpdate(cScriptPlayerMain* pPlayer, float currFrame, float frameDelta) {}
+
+inline void cBXScriptEngine::OnInSeqPlayStopping(cScriptPlayerMain* pPlayer) {}
+
+inline bool cBXScriptEngine::OnInSeqLoop(cScriptPlayerMain* pPlayer)
+{
+    return true;
+}
+
+inline void cBXScriptEngine::OnInSeqRemoteDisconnect() {}
+
+inline void cBXScriptEngine::OnInSeqRemoteMessageSend(const char* message, int size) {}
+
+inline bool cBXScriptEngine::IsInSeqReadyForRemotePlayCommands(int&)
+{
+    return true;
+}
+
+inline int cBXScriptEngine::GetScriptDatabaseSize()
+{
+    return mScriptDatabaseSize;
+}
+
+// The base class has no data to fetch.
+inline bool cBXScriptEngine::OnDataUnavailable(int scriptDataIndex)
+{
+    return false;
+}
+
+inline void cBXScriptEngine::OnPendingDataCancelled(int dataIdentifier) {}
+
+inline void cBXScriptEngine::OnScriptDataReleased(int dataIdentifier) {}
+
+inline void cBXScriptEngine::OnStartScript(cScriptPlayerMain* pPlayer, int scriptIndex, void* pUserData) {}
+
+inline void cBXScriptEngine::OnStopScript(cScriptPlayerMain* pPlayer, int scriptIndex, void* pUserData) {}
+
+inline void cBXScriptEngine::OnReleaseRequest(int requestHandle, void* pUserData) {}
+
+
+// Out-of-line copies in inline/ssxscriptengine_2849C8 (#pragma implementation).
+
+inline bool cVidEngine::IsVideoEngineBusy()
+{
+    return mpPlayer != 0;
+}
+
+inline int cVidEngine::IsVideoEnginePlaying()
+{
+    return mIsPlaying;
+}
+
+inline int cSSXScriptEngine::GetActiveNIS()
+{
+    return mPlayingNISList;
+}
+
+inline bool cSSXScriptEngine::IsBankAvailable(int bank)
+{
+    return mScriptDataBanks[bank].asyncHandle == 0 && mScriptDataBanks[bank].dataBankHandle == 0;
+}
 
 #endif /* SCRIPTER_SSXSCRIPTENGINE_H */

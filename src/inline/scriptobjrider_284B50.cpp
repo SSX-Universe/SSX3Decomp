@@ -17,6 +17,3 @@ INCLUDE_ASM("inline/scriptobjrider_284B50", GetBaseRotX__15cScriptObjRider);
 INCLUDE_ASM("inline/scriptobjrider_284B50", GetBaseRotY__15cScriptObjRider);
 
 INCLUDE_ASM("inline/scriptobjrider_284B50", GetBaseRotZ__15cScriptObjRider);
-#ifdef SKIP_ASM
-// The out-of-line copies of the six inlines above (scriptobjrider.h).
-#endif
