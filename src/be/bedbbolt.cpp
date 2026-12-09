@@ -347,20 +347,25 @@ int cUnknownBoltDB::func_0014D368(tUnknownCharBolt* bolt)
     tUnknownCharBolt* bolts = mpCharBolts;
     int index = bolt - bolts;
     if (index < 0 || index >= mTotalNumCharBolts) {
-        int charID = bolt->CharID;
-        int i = Unknown0A4[charID];
-        int end = i + mNumCharBolts[charID];
-        index = -1;
-        for (; i < end; i++) {
-            tUnknownCharBolt* other = &bolts[i];
-            if (other->BoltID == bolt->BoltID && other->Unknown01 == bolt->Unknown01 &&
-            other->Unknown28 == bolt->Unknown28 && other->Unknown18[0] == bolt->Unknown18[0] &&
-            other->Unknown2C == bolt->Unknown2C) {
-                index = i;
-                break;
-            }
+        int start = Unknown0A4[bolt->CharID];
+        int end = start + mNumCharBolts[bolt->CharID];
+        int i = start;
+        if (i < end) {
+            tUnknownCharBolt* other = &bolts[start];
+            do {
+                if (other->BoltID == bolt->BoltID && other->Unknown01 == bolt->Unknown01 &&
+                    other->Unknown28 == bolt->Unknown28 && other->Unknown18[0] == bolt->Unknown18[0] &&
+                    other->Unknown2C == bolt->Unknown2C) {
+                    index = i;
+                    goto done;
+                }
+                i++;
+                other++;
+            } while (i < end);
         }
+        index = -1;
     }
+done:
     return index;
 }
 #endif
