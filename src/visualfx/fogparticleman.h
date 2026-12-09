@@ -1,6 +1,8 @@
 #ifndef VISUALFX_FOGPARTICLEMAN_H
 #define VISUALFX_FOGPARTICLEMAN_H
 
+#pragma interface
+
 #include "common.h"
 #include "visualfx/lensfx.h"
 
@@ -17,7 +19,7 @@ struct tFogSortKey {
 class cFogParticleMan {
 public:
     cFogParticleMan();
-    virtual ~cFogParticleMan();
+    virtual ~cFogParticleMan() {} // out-of-line copy in inline/fogparticleman_2F7F30
     // Slot 2 (PSP name, from cPSPFogParticleMan's override).
     virtual void addFogInstance(const tParticleInstanceRecord** volumes, int count, GMClipCodes clipCodes);
     virtual void platformrender(); // slot 3 (PSP name)
@@ -41,6 +43,7 @@ struct tUnknownFogParticle {
 // bytes (cGame::loadTrack's allocation); its own members aren't mapped yet.
 class cPS2FogParticleMan : public cFogParticleMan {
 public:
+    virtual ~cPS2FogParticleMan() {} // out-of-line copy in _Unknown/func_002F7F60
     /* 0x008 */ char Unknown008[0x8];
     /* 0x010 */ tUnknownFogParticle Unknown010[256];
 };
