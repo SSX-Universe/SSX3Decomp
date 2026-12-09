@@ -2445,6 +2445,265 @@ INCLUDE_RODATA("fe/ovstatemap", D_004717A0);
 INCLUDE_RODATA("fe/ovstatemap", D_004717B0);
 
 INCLUDE_ASM("fe/ovstatemap", setupLocationInfo__15cUITemplate_MAP);
+#ifdef SKIP_ASM
+// Fills the location panel for the selected event: the event boxes and checks, the location and event names,
+// the help line (why a locked event is locked), the event path, and the medal and best time or score (or, in
+// free ride, the collectibles and big challenges).
+void cUITemplate_MAP::setupLocationInfo()
+{
+    cUIText* help = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("HelpText")));
+    if (mMapState == kMAPSTATE_SELECTLOCATION) {
+        help->setVisible(true);
+    }
+    cBEMissionInterface* missions = static_cast<cBEMissionInterface*>(cBE::getBE()->getInterface(kInt_Mission));
+    cBENewRaceInterface* race = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
+    cBERewardInterface* rewards = static_cast<cBERewardInterface*>(cBE::getBE()->getInterface(kInt_Reward));
+    cBEScoreInterface* score = static_cast<cBEScoreInterface*>(cBE::getBE()->getInterface(kInt_Score));
+    int character = cBELibrary::getCharacterID(0);
+    char buffer[200];
+
+    if (mTransportPopupActive) {
+        mpState->hideObjSafe("Peak Locations Art");
+        mpState->hideObjSafe("ehl");
+    } else {
+        mpState->showObjSafe("Peak Locations Art");
+        mpState->showObjSafe("ehl");
+    }
+    if (mMapState == kMAPSTATE_SELECTLOCATION) {
+        mpState->showObjSafe("PEAKno");
+        if (mMapStyle == kMAPSTYLE_FE_SELECTPEAKEVENT) {
+            mpState->showObjSafe("fePEAKno back");
+        } else {
+            mpState->showObjSafe("pdaPEAKno back");
+        }
+    }
+    cUIText* peakName = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("PEAKno")));
+
+    tMapLocation location = kPeakRaceLocations[0][0];
+    int index = 0;
+    char name[32];
+    switch (mSelectedEvent) {
+    case kMAPEVENT_RACE: {
+        sprintf(name, "Peak%dRaceLocations", mPeak + 1);
+        index = static_cast<cUIMenu*>(mpScreen->getObjectByHashName(GetHashValue32(name)))->getScrollIndex();
+        location = kPeakRaceLocations[mPeak][index];
+        int count = 4;
+        if (mPeak == kPEAK_3) {
+            count = 3;
+        }
+        for (int i = 0; i < 8; i++) {
+            if (i < count && !isSelectPeakEvent()) {
+                sprintf(buffer, "SE_box%d", i);
+                mpState->showObjSafe(buffer);
+                sprintf(buffer, "SE_check%d", i);
+                if (mbLocationEventCompleted[mPeak][mSelectedEvent][i]) {
+                    mpState->showObjSafe(buffer);
+                } else {
+                    mpState->hideObjSafe(buffer);
+                }
+            } else {
+                sprintf(buffer, "SE_box%d", i);
+                mpState->hideObjSafe(buffer);
+                sprintf(buffer, "SE_check%d", i);
+                mpState->hideObjSafe(buffer);
+            }
+        }
+        break;
+    }
+    case kMAPEVENT_FREESTYLE:
+        sprintf(name, "Peak%dFreestyleLocations", mPeak + 1);
+        index = static_cast<cUIMenu*>(mpScreen->getObjectByHashName(GetHashValue32(name)))->getScrollIndex();
+        location = kPeakFreestyleLocations[mPeak][index];
+        for (int i = 0; i < 8; i++) {
+            if (i < 5 && !isSelectPeakEvent()) {
+                sprintf(buffer, "SE_box%d", i);
+                mpState->showObjSafe(buffer);
+                sprintf(buffer, "SE_check%d", i);
+                if (mbLocationEventCompleted[mPeak][mSelectedEvent][i]) {
+                    mpState->showObjSafe(buffer);
+                } else {
+                    mpState->hideObjSafe(buffer);
+                }
+            } else {
+                sprintf(buffer, "SE_box%d", i);
+                mpState->hideObjSafe(buffer);
+                sprintf(buffer, "SE_check%d", i);
+                mpState->hideObjSafe(buffer);
+            }
+        }
+        break;
+    case kMAPEVENT_FREERIDE: {
+        sprintf(name, "Peak%dFreerideLocations", mPeak + 1);
+        index = static_cast<cUIMenu*>(mpScreen->getObjectByHashName(GetHashValue32(name)))->getScrollIndex();
+        location = kPeakFreerideLocations[mPeak][index];
+        char box[32];
+        for (int i = 0; i < 8; i++) {
+            sprintf(box, "SE_check%d", i);
+            mpState->hideObjSafe(box);
+            sprintf(box, "SE_box%d", i);
+            mpState->hideObjSafe(box);
+        }
+        break;
+    }
+    }
+
+    cUIText* text = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("SE_Run")));
+    text->setAsciiString(race->getLocationName(location.location));
+    text = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("SE_Event")));
+
+    int gameEvent = location.gameEvent;
+    if (static_cast<unsigned int>(location.location - 17) < 5) {
+        // The stations.
+        gameEvent = 12;
+        if (mMapState == kMAPSTATE_SELECTLOCATION) {
+            help->setUnicodeStringByID(GetHashValue32("kT_CMNHELPStations"));
+        }
+    } else {
+        if (strcmp(location.eventDescriptionStr, "") != 0) {
+            if (mMapState == kMAPSTATE_SELECTLOCATION) {
+                help->setUnicodeStringByID(GetHashValue32(location.eventDescriptionStr));
+            }
+        } else if (location.gameEvent == 4) {
+            if (mbLocationUnlocked[mPeak][mSelectedEvent][index]) {
+                help->setUnicodeStringByID(GetHashValue32("kT_HELPChalAvail"));
+            } else {
+                help->setUnicodeStringByID(GetHashValue32("kT_HELPLockCompRace"));
+            }
+        } else if (location.gameEvent == 5) {
+            if (mbLocationUnlocked[mPeak][mSelectedEvent][index]) {
+                help->setUnicodeStringByID(GetHashValue32("kT_HELPChalAvail"));
+            } else {
+                help->setUnicodeStringByID(GetHashValue32("kT_HELPLockCompFree"));
+            }
+        } else if (static_cast<unsigned int>(location.gameEvent - 6) < 3) {
+            if (mbLocationUnlocked[mPeak][mSelectedEvent][index]) {
+                help->setUnicodeStringByID(GetHashValue32("kT_HELPChalAvail"));
+            } else {
+                unsigned short format[16];
+                unsigned short where[300];
+                unsigned short locked[300];
+                unsigned short string[300];
+                strcpy(format, "%S");
+                sprintf(where, format, race->getLocationName(location.location));
+                strcpy(locked, SSXApp->FELocale->getStringByHash(GetHashValue32("kT_HELPLockCompEvent")));
+                sprintf(string, locked, where);
+                help->setUnicodeStringWrap(string);
+            }
+        } else if (static_cast<unsigned int>(location.gameEvent - 9) < 3) {
+            if (mbLocationUnlocked[mPeak][mSelectedEvent][index]) {
+                help->setUnicodeStringByID(GetHashValue32("kT_HELPChalAvail"));
+            } else {
+                unsigned short where[300];
+                unsigned short format[16];
+                unsigned short locked[300];
+                unsigned short string[300];
+                strcpy(format, "%S Jam");
+                sprintf(where, format, race->getLocationName(location.location));
+                strcpy(locked, SSXApp->FELocale->getStringByHash(GetHashValue32("kT_HELPLockCompEvent")));
+                sprintf(string, locked, where);
+                help->setUnicodeStringWrap(string);
+            }
+        }
+        if (gameEvent == 12) {
+            gameEvent = race->func_00145870(location.location);
+        }
+    }
+
+    switch (gameEvent) {
+    case 0:
+        text->setUnicodeStringByID(GetHashValue32("kT_cmnRaceCaps"));
+        peakName->setUnicodeStringByID(GetHashValue32("kT_cmnRaceCaps"));
+        break;
+    case 1:
+        text->setUnicodeStringByID(GetHashValue32("kT_cmnSlopeCaps"));
+        peakName->setUnicodeStringByID(GetHashValue32("kT_cmnSlopeCaps"));
+        break;
+    case 3:
+        text->setUnicodeStringByID(GetHashValue32("kT_cmnBigAirCaps"));
+        peakName->setUnicodeStringByID(GetHashValue32("kT_cmnBigAirCaps"));
+        break;
+    case 2:
+        text->setUnicodeStringByID(GetHashValue32("kT_CMNSuperpipe"));
+        peakName->setUnicodeStringByID(GetHashValue32("kT_CMNSuperpipe"));
+        break;
+    case 4:
+    case 5:
+        text->setUnicodeStringByID(GetHashValue32("kT_TITLERivalChallenge"));
+        peakName->setAsciiString("Rival");
+        break;
+    case 6:
+    case 7:
+    case 8:
+        text->setUnicodeStringByID(GetHashValue32("kT_MAPChal10"));
+        peakName->setAsciiString("Rival");
+        break;
+    case 9:
+    case 10:
+    case 11:
+        text->setUnicodeStringByID(GetHashValue32("kT_MAPChal9"));
+        peakName->setAsciiString("Rival");
+        break;
+    case 12:
+        text->setUnicodeStringByID(GetHashValue32("kT_CMNStateFreeRide"));
+        peakName->setUnicodeStringByID(GetHashValue32("kT_CMNStateFreeRide"));
+        break;
+    }
+
+    if (mMapState == kMAPSTATE_SELECTLOCATION) {
+        showEventPath(location.pathName);
+    }
+    if (mSelectedEvent == kMAPEVENT_FREERIDE) {
+        text = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("SE_Data1Label")));
+        text->setUnicodeStringByID(GetHashValue32("kT_MAPCollectibles"));
+        text = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("SE_Data1")));
+        sprintf(buffer, "%d / %d",
+                missions->getCurrentCollectForSection(0, static_cast<eBELocationID>(location.location)),
+                missions->getTotalCollectForSection(static_cast<eBELocationID>(location.location)));
+        text->setAsciiString(buffer);
+        text = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("SE_Data2Label")));
+        text->setUnicodeStringByID(GetHashValue32("kT_MAPBigChallenges"));
+        text = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("SE_Data2")));
+        sprintf(buffer, "%d / %d",
+                missions->getNumberCompletedMissionsOnTrack(static_cast<eBELocationID>(location.location)),
+                missions->getNumberMissionsOnTrack(static_cast<eBELocationID>(location.location)));
+        text->setAsciiString(buffer);
+        if (missions->getNumberMissionsOnTrack(static_cast<eBELocationID>(location.location)) == 0) {
+            text->setAsciiString("N/A");
+        }
+    } else {
+        mpState->showObjSafe("SE_Data1Label");
+        mpState->showObjSafe("SE_Data1");
+        text = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("SE_Data1Label")));
+        text->setUnicodeStringByID(GetHashValue32("kT_MAPMedal"));
+        int medal = rewards->getTrackMedal(0, character, location.gameEvent, location.location);
+        text = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("SE_Data1")));
+        if (medal != -1) {
+            text->setUnicodeString(getMedalStr(medal));
+        } else {
+            text->setUnicodeStringByID(GetHashValue32("kT_CMNNoMedal"));
+        }
+        cUIText* label = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("SE_Data2Label")));
+        cUIText* value = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("SE_Data2")));
+        if (mSelectedEvent == kMAPEVENT_RACE) {
+            label->setUnicodeStringByID(GetHashValue32("kT_CMNTopTime"));
+            int best = score->func_001550E8(0, location.location, location.gameEvent);
+            value->setAsciiString(func_0020A1A8(best));
+            if (best == 0) {
+                value->setAsciiString("-");
+            }
+        } else {
+            label->setUnicodeStringByID(GetHashValue32("kT_CMNTopScore"));
+            int best = score->func_001550E8(0, location.location, location.gameEvent);
+            char string[32];
+            sprintf(string, "%d", best);
+            value->setAsciiString(string);
+            if (best == 0) {
+                value->setAsciiString("-");
+            }
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/ovstatemap", setWidgetHiliteColor__15cUITemplate_MAPP7cUITextb);
 #ifdef SKIP_ASM
