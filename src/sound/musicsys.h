@@ -237,4 +237,52 @@ inline unsigned long cMusicSys::MUSIC_GetDefaultActiveMap()
     return Unknown400;
 }
 
+// Inline bodies (their out-of-line copies are in inline/musicsys_2BAC30).
+inline int cMusicSys::MUSIC_GetStreamHandle()
+{
+    if (Unknown408) {
+        return Unknown408->func_002B2488();
+    }
+    return -1;
+}
+
+inline int cMusicSys::MUSIC_GetNumSongs()
+{
+    return mNumSongs;
+}
+
+inline int cMusicSys::MUSIC_GetNumActiveSongs()
+{
+    return mNumActiveSongs;
+}
+
+inline int cMusicSys::MUSIC_GetNumFESongs()
+{
+    return mNumFESongs;
+}
+
+inline char* cMusicSys::MUSIC_SongName()
+{
+    return SongNames[CurrentSong];
+}
+
+inline int cMusicSys::MUSIC_GetCurrentSongNum()
+{
+    return CurrentSong;
+}
+
+inline void cMusicSys::MUSIC_SetDelay()
+{
+    Unknown408->func_002B2850(this);
+}
+
+inline int cMusicSys::IsSongPlaying()
+{
+    return Unknown418;
+}
+
+inline void cMusicSys::MUSIC_StoreDefaultActiveMap() {
+    Unknown400 = PlayedSongMask;
+}
+
 #endif /* SOUND_MUSICSYS_H */

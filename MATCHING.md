@@ -235,6 +235,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `be/beintecon` | 16 | 0 | 0 | 16 |
 | `bx/ps2main` | 16 | 0 | 0 | 16 |
 | `camera/cameracontroller` | 16 | 0 | 0 | 16 |
+| `inline/bxps2memcard_2D37D8` | 16 | 0 | 3 | 19 |
 | `inline/feinput_1DD508` | 16 | 0 | 0 | 16 |
 | `inline/splinemodifier_361B18` | 16 | 0 | 1 | 17 |
 | `lib/spch/spchbank` | 14 | 2 | 0 | 16 |
@@ -255,7 +256,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `snd/cmn/spktplay` | 13 | 2 | 0 | 15 |
 | `ui/uitext` | 15 | 0 | 1 | 16 |
 | `world/wscriptcache` | 15 | 0 | 0 | 15 |
-| `_Unknown/cPS2MemCard` | 14 | 0 | 1 | 15 |
 | `be/beintnetwork` | 14 | 0 | 0 | 14 |
 | `be/belibrary` | 12 | 2 | 0 | 14 |
 | `camera/script/scriptcontroller` | 14 | 0 | 0 | 14 |
@@ -318,6 +318,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `inline/debugfe_1DCDA0` | 11 | 0 | 0 | 11 |
 | `inline/fe_1DCAC0` | 11 | 0 | 0 | 11 |
 | `inline/loadscreens_243AB8` | 11 | 0 | 0 | 11 |
+| `inline/musicsys_2BAC30` | 11 | 0 | 1 | 12 |
 | `main/inputsync` | 10 | 1 | 0 | 11 |
 | `online/dnasman` | 10 | 1 | 0 | 11 |
 | `realcore/system/cmn/printstr` | 11 | 0 | 0 | 11 |
@@ -354,7 +355,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `render/ps2scratchpad` | 10 | 0 | 1 | 11 |
 | `scripter/datamanager` | 10 | 0 | 0 | 10 |
 | `ui/uivector` | 9 | 1 | 0 | 10 |
-| `_Unknown/cMusicSys` | 9 | 0 | 1 | 10 |
 | `ai/control/railslidecontrol` | 9 | 0 | 0 | 9 |
 | `ai/motion/airmotion` | 7 | 2 | 1 | 10 |
 | `be/beintaggression` | 9 | 0 | 0 | 9 |
@@ -846,8 +846,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_002C4198` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002C41D8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002D2790` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_002D39D8` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_002D39E0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002E3578` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002E3668` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002F7A60` | 1 | 0 | 0 | 1 |
@@ -1351,8 +1349,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `inline/gamestate_243A70` | 1 | 0 | 0 | 1 |
 | `inline/garbageman_394B38` | 1 | 0 | 0 | 1 |
 | `inline/handplantmotion_141480` | 1 | 0 | 0 | 1 |
-| `inline/musicsys_2BAC30` | 1 | 0 | 0 | 1 |
-| `inline/musicsys_2BACD8` | 1 | 0 | 0 | 1 |
 | `inline/ovstatetrophy_2223C0` | 1 | 0 | 0 | 1 |
 | `inline/particlenode_361D50` | 1 | 0 | 0 | 1 |
 | `inline/playbackman_1448A8` | 1 | 0 | 0 | 1 |
@@ -2171,22 +2167,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `cMemCard::DeleteInstance(cMemCard *)` | Matching | 92.86% | 56 |
 
-### `_Unknown/cMusicSys`
-
-9 matching, 0 partial, 1 not started (10 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cMusicSys::MUSIC_GetStreamHandle` | Matching | 100.00% | 40 |
-| `cMusicSys::MUSIC_GetNumSongs` | Matching | 100.00% | 8 |
-| `cMusicSys::MUSIC_GetNumActiveSongs` | Matching | 100.00% | 8 |
-| `cMusicSys::MUSIC_GetNumFESongs` | Matching | 100.00% | 8 |
-| `cMusicSys::MUSIC_SongName` | Matching | 100.00% | 24 |
-| `cMusicSys::MUSIC_GetCurrentSongNum` | Matching | 100.00% | 8 |
-| `cMusicSys::MUSIC_SetDelay` | Matching | 100.00% | 32 |
-| `cMusicSys::IsSongPlaying` | Matching | 100.00% | 8 |
-| `cMusicSys::MUSIC_StoreDefaultActiveMap` | Matching | 75.00% | 16 |
-
 ### `_Unknown/cOVStateHUD1P`
 
 5 matching, 1 partial, 3 not started (9 total)
@@ -2301,27 +2281,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cPS2GraphicsMan::IsRenderReady` | Matching | 87.50% | 32 |
 | `cPS2GraphicsMan::IsRenderIdle` | Matching | 87.50% | 32 |
 | `cPS2GraphicsMan::PageFlip(bool)` | Matching | 87.50% | 32 |
-
-### `_Unknown/cPS2MemCard`
-
-14 matching, 0 partial, 1 not started (15 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cPS2MemCard::GetDevice` | Matching | 100.00% | 8 |
-| `cPS2MemCard::IsUsable(int)` | Matching | 100.00% | 176 |
-| `cPS2MemCard::IsWrongDevice` | Matching | 100.00% | 8 |
-| `cPS2MemCard::IsWrongDevice(int)` | Matching | 100.00% | 8 |
-| `cPS2MemCard::GetStatus(unsigned short *)` | Matching | 100.00% | 32 |
-| `cPS2MemCard::GetMaxFiles` | Matching | 100.00% | 8 |
-| `cPS2MemCard::GetMaxDevices` | Matching | 100.00% | 8 |
-| `cPS2MemCard::GetDeviceNameRaw(int, unsigned short *, int)` | Matching | 100.00% | 40 |
-| `cPS2MemCard::HasCustomDeviceName` | Matching | 100.00% | 8 |
-| `cPS2MemCard::IsInvalid` | Matching | 91.67% | 48 |
-| `cPS2MemCard::IsAvailable` | Matching | 91.67% | 48 |
-| `cPS2MemCard::IsFormatted` | Matching | 91.67% | 48 |
-| `cPS2MemCard::CardChanged` | Matching | 87.50% | 32 |
-| `cPS2MemCard::GetLastError` | Matching | 87.50% | 32 |
 
 ### `_Unknown/cPS2VisualEffectsMan`
 
@@ -4678,30 +4637,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 0 matching, 0 partial, 1 not started (1 total)
 
 ### `_Unknown/func_002D2988`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_002D39D8`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cPS2MemCard::GetState` | Matching | 100.00% | 8 |
-
-### `_Unknown/func_002D39E0`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cPS2MemCard::UnMount` | Matching | 100.00% | 8 |
-
-### `_Unknown/func_002D39E8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_002D39F0`
 
 0 matching, 0 partial, 1 not started (1 total)
 
@@ -16281,6 +16216,29 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `_List_base<online::Event const *, BXAllocator<online::Event *> >::clear(void)` | Matching | 0.00% | 96 |
 
+### `inline/bxps2memcard_2D37D8`
+
+16 matching, 0 partial, 3 not started (19 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cPS2MemCard::GetDevice` | Matching | 0.00% | 8 |
+| `cPS2MemCard::IsInvalid` | Matching | 0.00% | 48 |
+| `cPS2MemCard::IsAvailable` | Matching | 0.00% | 48 |
+| `cPS2MemCard::IsUsable(int)` | Matching | 0.00% | 176 |
+| `cPS2MemCard::IsFormatted` | Matching | 0.00% | 48 |
+| `cPS2MemCard::IsWrongDevice` | Matching | 0.00% | 8 |
+| `cPS2MemCard::IsWrongDevice(int)` | Matching | 0.00% | 8 |
+| `cPS2MemCard::CardChanged` | Matching | 0.00% | 32 |
+| `cPS2MemCard::GetStatus(unsigned short *)` | Matching | 0.00% | 32 |
+| `cPS2MemCard::GetMaxFiles` | Matching | 0.00% | 8 |
+| `cPS2MemCard::GetMaxDevices` | Matching | 0.00% | 8 |
+| `cPS2MemCard::GetDeviceNameRaw(int, unsigned short *, int)` | Matching | 0.00% | 40 |
+| `cPS2MemCard::HasCustomDeviceName` | Matching | 0.00% | 8 |
+| `cPS2MemCard::GetLastError` | Matching | 0.00% | 32 |
+| `cPS2MemCard::GetState` | Matching | 0.00% | 8 |
+| `cPS2MemCard::UnMount` | Matching | 0.00% | 8 |
+
 ### `inline/bxvector_1DB918`
 
 1 matching, 0 partial, 0 not started (1 total)
@@ -17909,18 +17867,20 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `inline/musicsys_2BAC30`
 
-1 matching, 0 partial, 0 not started (1 total)
+11 matching, 0 partial, 1 not started (12 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cMusicSys::MUSIC_Current` | Matching | 0.00% | 8 |
-
-### `inline/musicsys_2BACD8`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
+| `cMusicSys::MUSIC_GetStreamHandle` | Matching | 0.00% | 40 |
+| `cMusicSys::MUSIC_GetNumSongs` | Matching | 0.00% | 8 |
+| `cMusicSys::MUSIC_GetNumActiveSongs` | Matching | 0.00% | 8 |
+| `cMusicSys::MUSIC_GetNumFESongs` | Matching | 0.00% | 8 |
+| `cMusicSys::MUSIC_SongName` | Matching | 0.00% | 24 |
+| `cMusicSys::MUSIC_GetCurrentSongNum` | Matching | 0.00% | 8 |
+| `cMusicSys::MUSIC_SetDelay` | Matching | 0.00% | 32 |
+| `cMusicSys::IsSongPlaying` | Matching | 0.00% | 8 |
+| `cMusicSys::MUSIC_StoreDefaultActiveMap` | Matching | 0.00% | 16 |
 | `cMusicSys::MUSIC_GetDefaultActiveMap` | Matching | 0.00% | 8 |
 
 ### `inline/objnode_360700`

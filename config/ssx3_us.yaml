@@ -829,9 +829,7 @@ segments:
       - [0x1bb448, cpp, _Unknown/func_002BA448]  # needs to be sorted
       - [0x1bb6b0, cpp, _Unknown/func_002BA6B0]  # needs to be sorted
       - [0x1bb920, cpp, _Unknown/func_002BA920]  # needs to be sorted
-      - [0x1bbc30, cpp, inline/musicsys_2BAC30]  # needs to be sorted
-      - [0x1bbc38, cpp, _Unknown/cMusicSys]
-      - [0x1bbcd8, cpp, inline/musicsys_2BACD8]  # needs to be sorted
+      - [0x1bbc30, cpp, inline/musicsys_2BAC30]
       - [0x1bbce0, cpp, _Unknown/func_002BACE0]  # needs to be sorted
       - [0x1bbce8, cpp, _Unknown/func_002BACE8]  # needs to be sorted
       - [0x1bbcf0, cpp, inline/speechsys_2BACF0]  # needs to be sorted
@@ -913,9 +911,7 @@ segments:
       - [0x1d3948, cpp, _Unknown/func_002D2948]  # needs to be sorted
       - [0x1d3988, cpp, _Unknown/func_002D2988]  # needs to be sorted
       - [0x1d4788, cpp, inline/memcard_2D3788]  # needs to be sorted
-      - [0x1d47d8, cpp, _Unknown/cPS2MemCard]
-      - [0x1d49d8, cpp, _Unknown/func_002D39D8]  # needs to be sorted
-      - [0x1d49e0, cpp, _Unknown/func_002D39E0]  # needs to be sorted
+      - [0x1d47d8, cpp, inline/bxps2memcard_2D37D8]
       - [0x1d49e8, cpp, _Unknown/func_002D39E8]  # needs to be sorted
       - [0x1d49f0, cpp, _Unknown/func_002D39F0]  # needs to be sorted
       - [0x1d49f8, cpp, inline/menu_2D39F8]
