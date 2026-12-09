@@ -13278,6 +13278,7 @@ subhour = 0x0040BF20; //type:func
 AdjustTime = 0x0040BF48; //type:func
 sceScfGetGMTfromRTC = 0x0040BFD8; //type:func
 sceScfGetLocalTimefromRTC = 0x0040BFE0; //type:func
+tanf = 0x0040D588; //type:func
 log = 0x0040D610; //type:func
 expf = 0x0040D758; //type:func
 fmodf = 0x0040D8D0; //type:func

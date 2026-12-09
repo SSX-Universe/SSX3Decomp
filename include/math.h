@@ -13,6 +13,7 @@ double log(double x);
 float sqrtf(float x);
 float fabsf(float x);
 float fmodf(float x, float y);
+float tanf(float x);
 
 #ifdef __cplusplus
 }
