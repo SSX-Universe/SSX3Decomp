@@ -81,7 +81,6 @@ Add new entries at the bottom of the table, and put details in a section below i
 | main/gamestate | `preloadUpdate__18cGFTrackStartState` | 97.69% | equivalent | Four small differences. (1) The lists-loaded flag: retail sets it with `movn s0, 1, v0` after the second GetNISListState, ours with `sltu`. (2) The event range test: retail has `li v0,11; slt v0,v0,a1`, ours `slti v0,a1,12`. (3) v0/v1 swapped loading the section manager. (4) Retail loads ScriptEngine once more before the `location == 15 ? 30 : 31` argument. Tried: five forms of the flag (nested ifs, bool locals, one expression, int), enum casts and `11 < event` for the range. |
 | fe/festatenetaccount | `func_001AC408__21cFEUseExistingAccount` | 90.00% | equivalent | Same two checks; retail builds the result with `li v1,1` and `movz v1,zero,v0`, ours with `sltu` |
 | fe/festatenetaccount | `func_001ABCD0__11cFEStateNetPCcP8cUIStateUii` | 95.60% | equivalent | Only the order of four instructions around the cBXString temporary: retail stores D_004A4E8C before the constructor call and sets its this in the delay slot; ours the reverse. Tried the store before and after taking the lobby pointer, inline setters and a const reference temporary |
-| fe/festatenetchallenge | `func_001B1A08__29cFEStateOnlineCharacterSelectbT1` | 92.50% | equivalent | Same code; the registers differ where the 5-bit draw layer is put back into mAttr: retail loads the attribute word into a0 and keeps the layer in v0 through the +2 / -2, ours loads into v0 and copies. Tried: an `int`, `unsigned int` or `unsigned char` layer with an if/else (88.18–91.89%), a ternary on an `int` layer, a ternary assigned to the layer first, the bit-field read in each arm (84.06–85.68%), `+= selected ? 2 : -2` (78.56%), and the if/else storing to the bit-field. |
 | fe/festatenetchallenge | `func_001AF098__22cFEStateChallengePopupb` | 94.50% | equivalent | Same code; at the end retail loads the AI count (D_004A4E8C) before the list box pointer, ours after. Tried: the count in an `unsigned char` or `int` local, a cast, one call after the if/else with a count local (83.80%), an early return (81.90%) and the test inverted. |
 | fe/festatenetchallenge | `func_001B3D20__16cFEStateChatRoomib` | 87.79% | equivalent | Same calls and branches; retail sets up the arguments and the colour stores in the clearing loop differently |
 | fe/festatenetmessenger | `func_001A5128__20cFEStateNetMessengerii` | 79.50% | equivalent | Same instructions count and calls; the float operations around the position copy are scheduled differently |
@@ -772,12 +771,6 @@ setPopupMessage and the miMiscData store.
 In the loop that clears the six entries retail builds sprintf's arguments in another order and ends with `bnezl`; the
 last lines also differ in where the entry's colour is built.
 
-## fe/festatenetchallenge: `func_001B1A08__29cFEStateOnlineCharacterSelectbT1` (92.50%)
-
-Retail loads mAttr into `a0`, shifts the layer into `v0` and builds the new word in `v1`; ours loads into `v0`, copies
-it to `a0` and builds the word in `v0`. Tried: ternary and if/else on the layer, int, unsigned and char locals,
-setDrawLayer, compound assignment per branch, a reference to mAttr and two locals. setColour only matches the order
-when the colour is set inside the argument (comma expression or a helper returning a reference).
 ## be/beintbagt: `func_00150558__FiP16tUnknownBAGTData` (86.94%)
 
 Fills the first 15 slots of a career's tUnknownBAGTData with a character's default uber variants (a 9-case
