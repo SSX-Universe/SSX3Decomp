@@ -252,7 +252,8 @@ void cLensFxMan::SampleLens()
 
 INCLUDE_ASM("visualfx/lensfx", ProcessLens__10cLensFxMani);
 #ifdef SKIP_ASM
-// Takes the viewport's camera, then projects the view's halos with it.
+// Takes the viewport's camera, then projects the view's halos with it. 90.91%: one saved register more than retail (see
+// docs/problematic_functions.md).
 void cLensFxMan::ProcessLens(int view)
 {
     cGraphicsMan* graphics = D_004A5B80;
@@ -262,7 +263,8 @@ void cLensFxMan::ProcessLens(int view)
     cSunHalo* sun = mSunHalo[0];
     sun[view].Process(mViewInfo, view);
     cLightHalo (*lights)[256] = mLightHalo[0];
-    for (int i = 0; i < mNumHalo[0][view]; i++) {
+    int* num = &mNumHalo[0][view];
+    for (int i = 0; i < *num; i++) {
         lights[view][i].Process(mViewInfo);
     }
 }
