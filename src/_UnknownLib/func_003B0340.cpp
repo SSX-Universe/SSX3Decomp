@@ -28,14 +28,14 @@ extern "C" tUnknown003B0340* func_003B0340(tUnknown003B0340* self)
     self->Unknown04 = 0x15E;
     self->Unknown08 = 0x258;
     self->Unknown0C = 0x32;
-    self->Unknown14 = 0xFFFFFFFF;
-    self->Unknown27 = 0xFF;
-    self->Unknown1C = 2;
     self->Unknown10 = 0xFFFFFFFF;
     self->Unknown24 = 0xFF;
     self->Unknown25 = 0xFF;
     self->Unknown26 = 0xFF;
     self->Unknown18 = 2;
+    self->Unknown14 = 0xFFFFFFFF;
+    self->Unknown27 = 0xFF;
+    self->Unknown1C = 2;
     self->Unknown20 = 0;
     self->Unknown28 = 0;
     self->Unknown2C = 0;
