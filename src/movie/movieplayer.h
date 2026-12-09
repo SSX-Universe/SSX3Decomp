@@ -98,6 +98,7 @@ struct DECODER {
 
     void ReleaseFrame(FRAME* frame);
     void ReleaseChunk(CHUNK* chunk); // hands the chunk back through m_IData's release callback
+    CHUNK* GetChunk(); // the chunk read ahead, or the next one from the data callback
     CODEC_IDATA* GetCodecIData();
     bool HasCodec(); // whether m_codec is set
 
