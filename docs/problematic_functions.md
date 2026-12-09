@@ -558,8 +558,7 @@ pointer (92.60%), two pointers (87.08%).
 - bx/memblockman: the TMemContainer<TMemBlock<N>, Count>::alloc instances for the 64/128/256/512-byte pools (0x00320368, 0x003203B8, 0x00320408, 0x00320448) do not come out of the header template: with the free list past 0x8000 GCC orders the two branches the other way (the 16 and 32-byte pools match). Left as asm.
 
 ## fe/festatenetcreate: functions left in asm
-- Left in asm: `func_001B9558` and `func_001BA110` (chains of conditions). Retail builds each step with `movn` from a
-  register holding 1; every form tried here gives `sltu` (best 67%).
+- Partials: `func_001B9558` (93.85%) and `func_001BA110` (chains of conditions; see their section below).
 - Left in asm: `onWidgetPair__17cFEStateLobbyMenuP7cUIPairUi`. When the pair is found, retail loads that channel list's
   entry count and never uses it; the load disappears from every form tried here.
 - `func_001B8860` and `func_001B8890` are methods of the popup with vtable 0x004687D0 (fe/festatenetconfig.h).
@@ -1003,7 +1002,13 @@ intersect/worldsphtree and object/movenode, so it stays volatile. Statement orde
   literal, rect declaration order (fixed the 0x70/0x80 slots), the last-index decrement form.
 ## fe/festatenetcreate: func_001B9558__19cFEStateCreateStep1, func_001BA110__19cFEStateCreateStep1
 
-- **Best:** 59.6% and 67.1%.
+- **Best:** 93.85% (func_001B9558, 2026-12-09) and 76.15% (func_001BA110).
+- 2026-12-09, func_001B9558 at 93.85% (was 59.6%): `bool yes = true; bool ok = false; if (len0) { if (len1) ok = yes; }
+  bool ok2 = ok; if (ok2) { ok2 = false; if (len2) ok2 = yes; } bool ok3 = false; if (ok2) { if (len3) ok3 = yes; }
+  return ok3;`. That gives the shared `li a2,1`, every `movn` and both result copies. The only difference left is that
+  stage 2 branches with `beqzl` where retail has `beqz` with `v0 = 0` in its delay slot. Tried for that: `ok2 = false`
+  with a separate copy of ok (90.6%), an else branch, a negated test, a ternary (89.8%), stage 3 in the stage 2 form
+  (86.9%), declaring ok before yes (60.0%), and `!isEmpty()` or `!= 0` tests (no change).
 - **Differs:** both are `&&` chains of bool tests (four account strings non-empty; three member checks); retail
   keeps a 0/1 result per step built with `movn` and branches on it, ours branches directly. func_001AC408
   (cFEUseExistingAccount, 90%) has the same shape. The callees return bool and match, so their types were not changed.
