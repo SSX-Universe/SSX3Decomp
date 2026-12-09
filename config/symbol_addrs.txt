@@ -9362,6 +9362,7 @@ AIsetseed__FPUi = 0x00317908; //type:func
 init__7cRandom = 0x00317930; //type:func
 seed__7cRandomUi = 0x00317958; //type:func
 random__7cRandom = 0x00317a08; //type:func
+func_00317B50__FP8t4VectorN30 = 0x00317B50; //type:func
 func_00317C48__FRC8t4VectorT0 = 0x00317C48; //type:func
 bxSetOutputChannels__FUi = 0x00317D10; //type:func
 bxGetOutputChannels__Fv = 0x00317D18; //type:func descriptive
