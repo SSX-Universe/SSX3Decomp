@@ -15,6 +15,7 @@ extern "C" {
 void qsort(void* base, size_t count, size_t size, int (*compare)(const void*, const void*));
 long strtol(const char* str, char** end, int base);
 int atoi(const char* str);
+double atof(const char* str);
 
 #ifdef __cplusplus
 }

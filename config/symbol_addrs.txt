@@ -7898,6 +7898,7 @@ func_002C2B28__Fv = 0x002C2B28; //type:func
 func_002C2B68__FP5MUTEX = 0x002C2B68; //type:func
 func_002C2B98__FP5MUTEX = 0x002C2B98; //type:func
 func_002C2BB8__FP5MUTEX = 0x002C2BB8; //type:func
+func_002C2BD8__FP21tUnknownGameLinkFuncs = 0x002C2BD8; //type:func
 func_002C2D30__FPCcii = 0x002C2D30; //type:func
 func_002C2D68__FPv = 0x002C2D68; //type:func
 func_002C2D88__FPvPCvi = 0x002C2D88; //type:func
