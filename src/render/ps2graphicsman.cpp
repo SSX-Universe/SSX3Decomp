@@ -47,7 +47,76 @@ void cPS2GraphicsMan::Purge()
 }
 #endif
 
-INCLUDE_ASM("render/ps2graphicsman", func_003762F8);
+INCLUDE_ASM("render/ps2graphicsman", GetDisplayMode__15cPS2GraphicsManiiiiii);
+#ifdef SKIP_ASM
+// The mode with this width, height, frame buffer depths (in bits), z depth and UnknownA0, or -1.
+int cPS2GraphicsMan::GetDisplayMode(int width, int height, int depth1, int depth2, int zDepth, int unknown6)
+{
+    tDisplayMode* m = DisplayModes;
+    for (int i = 0; i < NumDisplayModes; i++, m++) {
+        if (m->Unknown88 != width || m->Unknown8C != height || m->UnknownA0 != unknown6) {
+            continue;
+        }
+        bool match1 = false;
+        bool match2 = false;
+        bool match3 = false;
+        switch (static_cast<unsigned int>(depth1)) {
+        case 16:
+            if (m->Unknown90 == 2) {
+                match1 = true;
+            } else {
+                match1 = false;
+            }
+        case 24:
+            if (m->Unknown90 == 1) {
+                match1 = true;
+            }
+            break;
+        case 32:
+            if (m->Unknown90 == 0) {
+                match1 = true;
+            } else {
+                match1 = false;
+            }
+            break;
+        }
+        switch (static_cast<unsigned int>(depth2)) {
+        case 16:
+            if (m->Unknown94 == 2) {
+                match2 = true;
+            } else {
+                match2 = false;
+            }
+            break;
+        case 24:
+            if (m->Unknown94 == 1) {
+                match2 = true;
+            } else {
+                match2 = false;
+            }
+            break;
+        case 32:
+            if (m->Unknown94 == 0) {
+                match2 = true;
+            } else {
+                match2 = false;
+            }
+            break;
+        }
+        if (zDepth == 24) {
+            if (m->Unknown98 == 0x31) {
+                match3 = true;
+            } else {
+                match3 = false;
+            }
+        }
+        if (match1 && match2 && match3) {
+            return i;
+        }
+    }
+    return -1;
+}
+#endif
 
 INCLUDE_ASM("render/ps2graphicsman", SetDisplayMode__15cPS2GraphicsManiiiiii);
 #ifdef SKIP_ASM
@@ -1553,7 +1622,46 @@ void cLineBuilder::func_00384DC0()
 }
 #endif
 
-INCLUDE_ASM("render/ps2graphicsman", func_00384E50);
+INCLUDE_ASM("render/ps2graphicsman", _$_12cLineBuilder);
+#ifdef SKIP_ASM
+// 97.07%: registers only (see docs/problematic_functions.md).
+cLineBuilder::~cLineBuilder()
+{
+    if (Unknown08 != 0) {
+        if (Unknown0C != 0) {
+            func_00384DC0();
+        }
+        unsigned long* header = Unknown08;
+        int qwc = (mpUncached - header) / 2;
+        header[0] = (qwc - 1) | 0x10000000; // DMA cnt
+        Unknown08[1] = 0;
+        Unknown08[2] = 0;
+        Unknown08[3] = static_cast<unsigned long>((qwc - 2) | 0x50000000) << 32; // VIF DIRECT
+        Unknown08 = reinterpret_cast<unsigned long*>(reinterpret_cast<unsigned int>(Unknown08) & 0x0FFFFFFF);
+        mpUncached = reinterpret_cast<unsigned long*>(reinterpret_cast<unsigned int>(mpUncached) & 0x0FFFFFFF);
+        // cPS2GraphicsMan::AddDMAToWorld's body, without its VifPtr step
+        cPS2GraphicsMan* gfxMan = static_cast<cPS2GraphicsMan*>(D_004A5B80);
+        unsigned long* start = Unknown08;
+        unsigned long* end = mpUncached;
+        cPS2DeferManager* deferMan = gfxMan->mpDeferMan;
+        sDrawState* drawState = gfxMan->m_pCurrentDrawState;
+        if (deferMan->mNumSubmitDMA < 0xA28) {
+            drawState->Unknown8 = (drawState->Unknown8 & ~0x1F) | (deferMan->mActivePortIndex & 0x1F);
+            int unknown = deferMan->Unknown69CC0;
+            tUnknownDeferPacket* packets = reinterpret_cast<tUnknownDeferPacket*>(
+                reinterpret_cast<unsigned int>(deferMan->Packets) | 0x30000000);
+            tUnknownDeferPacket* packet = &packets[deferMan->mNumSubmitDMA++];
+            packet->DrawState = *drawState;
+            packet->Start = start;
+            packet->End = end;
+            packet->Unknown1C = unknown;
+            packet->Flag = false;
+        }
+        mpUncached += 2;
+        *mppPacket = mpUncached;
+    }
+}
+#endif
 
 INCLUDE_ASM("render/ps2graphicsman", func_00384FD0__12cLineBuilderRC18tUnknownLineVertexRC8t4Vector);
 #ifdef SKIP_ASM
