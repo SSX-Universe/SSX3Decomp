@@ -1183,6 +1183,7 @@ sellAttribute__16cBEEconInterfacei13eBECharactersi = 0x00150E68; //type:func
 getCashReward__16cBEEconInterfaceiii = 0x00151040; //type:func
 getCollectableCash__C16cBEEconInterface9eBEPeakID = 0x00151178; //type:func
 getMissionCash__C16cBEEconInterfacei = 0x001511B0; //type:func
+_$_13cBEProfileLib = 0x00151368; //type:func
 func_001513B8__13cBEProfileLib = 0x001513B8; //type:func
 func_001515B8__13cBEProfileLib = 0x001515B8; //type:func
 func_00151600__13cBEProfileLibii = 0x00151600; //type:func
