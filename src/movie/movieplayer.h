@@ -90,6 +90,7 @@ struct DECODER {
     static void operator delete[](void* ptr);
 
     void ReleaseFrame(FRAME* frame);
+    void ReleaseChunk(CHUNK* chunk); // hands the chunk back through m_IData's release callback
     CODEC_IDATA* GetCodecIData();
     bool HasCodec(); // whether m_codec is set
 
