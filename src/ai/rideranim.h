@@ -685,6 +685,7 @@ enum tAIAnimID {
     kAID_BlockCycle = 0x145,
     kAID_PunchTSCycle = 0x146,
     kAID_PunchHSCycle = 0x147,
+    kAID_ScripterBody = 0x1B0, // PSP name (0x29B in the PSP build); cRider::DoInSeqAnimUpdate
     kAID_Invalid = 0x1B6, // no animation (0x29E in the PSP build)
 };
 
@@ -796,7 +797,7 @@ public:
     unsigned long getGraftingMask() const;
     const tPose& getOrientationOffset() const;
     bool isFlipped() const;
-    void setFrameRateFactor(float factor);
+    void setFrameRateFactor(float factor) { FrameRateFactor = factor; } // PSP name; inline on the PS2
     void setGraftingMask(unsigned long mask);
     void updateAnimation(float timeWarp, bool minimalOnly);
     void setupAnimation(bool minimalOnly);
