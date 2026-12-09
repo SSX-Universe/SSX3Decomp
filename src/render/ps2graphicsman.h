@@ -155,6 +155,8 @@ public:
     virtual void SetViewportWindow(float x, float y, float w, float h, bool flag);
     virtual void SetViewportWindow(const tRect& rect, bool flag);
     virtual void SetViewportPerspective(float fov, float nearZ, float farZ);
+    virtual void SetViewportOrthographic(float left, float top, float right, float bottom, float nearZ, float farZ,
+                                         bool unknown1, bool unknown2);
     virtual t4Matrix GetNetMatrix();
     // Rebuilds the screen transforms when the view changed (PSP name).
     void ComputeNetMatrix();
