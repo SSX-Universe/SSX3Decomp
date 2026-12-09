@@ -11,12 +11,12 @@ Snapshot as of 2026-12-10.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 13,060 | 92.85% |
+| Matching | 13,062 | 92.87% |
 | Partial | 409 | 2.91% |
-| Not started | 596 | 4.24% |
+| Not started | 594 | 4.22% |
 | **Total** | **14,065** | |
 
-Code matched: 2,232,752 of 3,138,796 bytes (71.13%).
+Code matched: 2,232,920 of 3,138,796 bytes (71.14%).
 
 Not counted above: 1,041 functions (194,708 bytes) in asm segments with no source file. They are the Sony SDK libraries, the toolchain's libc and libgcc, and hand-written assembly, which stay asm (see the roadmap in AGENTS.md).
 
@@ -997,6 +997,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_00317D48` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00317FC0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00317FC8` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00319610` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00319660` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00319D08` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00319D10` | 1 | 0 | 0 | 1 |
@@ -1048,6 +1049,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_0036A2C0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0036A3B0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0036A3E0` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_003718E8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00372AA0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00372B20` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003759E8` | 1 | 0 | 0 | 1 |
@@ -4854,7 +4856,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_00319610`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `tUnknownIopLoader::func_00319610` | Matching | 100.00% | 80 |
 
 ### `_Unknown/func_00319660`
 
@@ -5398,7 +5404,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_003718E8`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `func_003718E8()` | Matching | 95.45% | 88 |
 
 ### `_Unknown/func_00371940`
 
