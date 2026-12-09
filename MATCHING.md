@@ -11,14 +11,14 @@ Snapshot as of 2026-12-10.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 13,132 | 93.37% |
-| Partial | 407 | 2.89% |
-| Not started | 526 | 3.74% |
-| **Total** | **14,065** | |
+| Matching | 13,133 | 93.43% |
+| Partial | 406 | 2.89% |
+| Not started | 517 | 3.68% |
+| **Total** | **14,056** | |
 
-Code matched: 2,259,536 of 3,138,796 bytes (71.99%).
+Code matched: 2,259,600 of 3,134,932 bytes (72.08%).
 
-Not counted above: 1,041 functions (194,708 bytes) in asm segments with no source file. They are the Sony SDK libraries, the toolchain's libc and libgcc, and hand-written assembly, which stay asm (see the roadmap in AGENTS.md).
+Not counted above: 1,050 functions (198,544 bytes) in asm segments with no source file. They are the Sony SDK libraries, the toolchain's libc and libgcc, and hand-written assembly, which stay asm (see the roadmap in AGENTS.md).
 
 ## Per-file summary
 
@@ -46,7 +46,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `inline/rider_140738` | 98 | 0 | 2 | 100 |
 | `inline/game_244240` | 96 | 0 | 0 | 96 |
 | `util/bxps2memcard` | 91 | 0 | 2 | 93 |
-| `fe/festatenetaccount` | 85 | 3 | 1 | 89 |
+| `fe/festatenetaccount` | 86 | 2 | 1 | 89 |
 | `fe/festatenetmainmenu` | 83 | 5 | 0 | 88 |
 | `sound/musicsys` | 85 | 1 | 0 | 86 |
 | `fe/fepopup` | 82 | 1 | 0 | 83 |
@@ -5822,10 +5822,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 0 matching, 0 partial, 1 not started (1 total)
 
-### `_Unknown/func_00391418`
-
-0 matching, 0 partial, 1 not started (1 total)
-
 ### `_Unknown/func_00391480`
 
 1 matching, 0 partial, 0 not started (1 total)
@@ -7642,14 +7638,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 0 matching, 0 partial, 1 not started (1 total)
 
-### `_UnknownLib/func_003BF3E0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/func_003BF440`
-
-0 matching, 0 partial, 1 not started (1 total)
-
 ### `_UnknownLib/func_003BF4C0`
 
 0 matching, 0 partial, 1 not started (1 total)
@@ -7711,14 +7699,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 0 matching, 0 partial, 1 not started (1 total)
 
 ### `_UnknownLib/func_003C0564`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/func_003C05E0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/func_003C0640`
 
 0 matching, 0 partial, 1 not started (1 total)
 
@@ -10961,22 +10941,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `func_003F6C40` | Matching | 74.75% | 16 |
-
-### `_UnknownLib/func_0042D320`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/func_0042D380`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/func_0042D470`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/func_0042DAD8`
-
-0 matching, 0 partial, 1 not started (1 total)
 
 ### `_UnknownLib/func_0042E200`
 
@@ -14986,7 +14950,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/festatenetaccount`
 
-85 matching, 3 partial, 1 not started (89 total)
+86 matching, 2 partial, 1 not started (89 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -15003,6 +14967,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFEStateNet::func_001A98B0` | Matching | 100.00% | 8 |
 | `cFEStateNet::func_001A98B8(char const *)` | Matching | 100.00% | 120 |
 | `cFEUseExistingAccount::~cFEUseExistingAccount(void)` | Matching | 100.00% | 80 |
+| `cFEUseExistingAccount::func_001AC408` | Matching | 100.00% | 64 |
 | `cFEUseExistingAccount::onPopupEvent(cUIState *, unsigned int)` | Matching | 100.00% | 160 |
 | `cFEStateNet::handleEvent(int, void *)` | Matching | 99.93% | 696 |
 | `cFEUseExistingAccount::func_001ACA88(cUIState *, unsigned int)` | Matching | 99.83% | 192 |
@@ -15073,7 +15038,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFEStateSelectPersona::cFEStateSelectPersona(cUIEngine *)` | Matching | 94.44% | 72 |
 | `cFEStateNet::func_001A89B0(cUIState *)` | Partial | 94.42% | 144 |
 | `cUnknownFEStateNet46B6F8::cUnknownFEStateNet46B6F8(cUIEngine *, cUIState *)` | Matching | 92.86% | 56 |
-| `cFEUseExistingAccount::func_001AC408` | Partial | 90.00% | 64 |
 | `cFEStateNet::func_001A9890(char const *)` | Matching | 87.50% | 32 |
 | `cFEUseExistingAccount::onUpdate` | Matching | 87.50% | 32 |
 | `cFEStateSelectPersona::onUpdate` | Matching | 87.50% | 32 |
