@@ -126,6 +126,7 @@ public:
     PspAvPlayer(const char* videoFile, int videoBufferSize, const char* audioFile, int audioBufferSize,
                 int preload, int noSound);
     ~PspAvPlayer();
+    static void operator delete(void* ptr);
     FRAME* GetFirstFrame(unsigned int flags, int timeout);
     DECODER* GetDecoder() const { return mDecoder; }
     int Pause();
@@ -142,10 +143,22 @@ public:
                        int audioBufferSize, int preload, int noSound);
 
     /* 0x00 */ void* Unknown00; // the movie audio stream (func_003AEFA8 asks it whether it has finished)
-    /* 0x04 */ char Unknown04[0x40];
+    /* 0x04 */ void* Unknown04; // freed through rcmp_sys by the destructor
+    /* 0x08 */ void* Unknown08; // likewise
+    /* 0x0C */ char Unknown0C[0x8];
+    /* 0x14 */ int Unknown14; // non-zero when Unknown34 is a stream too
+    /* 0x18 */ char Unknown18[0x8];
+    /* 0x20 */ void* Unknown20; // a buffer the destructor frees through the memory callbacks func_003DE928 fills in
+    /* 0x24 */ char Unknown24[0x4];
+    /* 0x28 */ void* Unknown28; // likewise
+    /* 0x2C */ char Unknown2C[0x4];
+    /* 0x30 */ int Unknown30; // a stream handle (STREAM_destroy)
+    /* 0x34 */ int Unknown34; // likewise
+    /* 0x38 */ char Unknown38[0xC];
     /* 0x44 */ unsigned int mCurrentFrame; // the decoder's current frame number after GetFrame (no source name)
     /* 0x48 */ float mGoalFrame;
-    /* 0x4C */ char Unknown4C[0x14];
+    /* 0x4C */ char Unknown4C[0x10];
+    /* 0x5C */ void* Unknown5C; // freed through rcmp_sys by the destructor
     /* 0x60 */ int Unknown60; // cleared by the constructors before the init call
     /* 0x64 */ DECODER* mDecoder;
     /* 0x68 */ char Unknown68[0xC];
@@ -185,6 +198,11 @@ extern tRealMemFuncs rcmp_sys;
 extern char D_004A2E98[];  // the empty allocation name (an array: movieplayer.cpp defines it)
 
 inline void RCMP::CODEC::operator delete(void* ptr)
+{
+    RCMP::rcmp_sys.Free(ptr);
+}
+
+inline void RCMP::PspAvPlayer::operator delete(void* ptr)
 {
     RCMP::rcmp_sys.Free(ptr);
 }
