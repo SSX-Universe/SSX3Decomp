@@ -39,10 +39,11 @@ INCLUDE_ASM("fe/ferider", __8cFERider);
 #ifdef SKIP_ASM
 cFERider::cFERider()
 {
-    mCharID = -1;
-    mProfileIndex = -1;
     mpAttachedEmitterFX = 0;
     mpBoltOnFX = 0;
+    mCharID = -1;
+    mProfileIndex = -1;
+    int none = -1;
     mpAnimModel = 0;
     mpRiderAnim = 0;
     mLoadAll = false;
@@ -51,7 +52,7 @@ cFERider::cFERider()
     tTextureRef* ref = mTextureRefs;
     for (int i = 0; i < 256; i++, ref++) {
         ref->Name[0] = 0;
-        ref->TextureID = -1;
+        ref->TextureID = none;
     }
     mCustomized = false;
     mDrawLayer = 0xFFFFFFFF;
