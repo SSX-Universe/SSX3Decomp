@@ -169,7 +169,8 @@ INCLUDE_ASM("object/flexbridgenode", updateIntersectInfo__15cFlexBridgeNodeR14tI
 #ifdef SKIP_ASM
 // Adds the motion of the bridge at the point that was hit: each spring node (one per two faces) turns about
 // the bridge's x axis.
-// 95.35%: stack slots of the vector temporaries (see docs/problematic_functions.md).
+// 96.53%: stack slots of the vector temporaries (see docs/problematic_functions.md). The temporary reused
+// for the position and the final velocity follows the PSP build.
 void cFlexBridgeNode::updateIntersectInfo(tIntersectInfo& info)
 {
     if (info.Face >= 0) {
@@ -177,10 +178,14 @@ void cFlexBridgeNode::updateIntersectInfo(tIntersectInfo& info)
         const tSpringNode* nodes = Mesh.Nodes;
         const t4Matrix& xform = *getRootTransform();
         const tSpringNode& node = nodes[index];
-        t4Vector angVel = xform * (t4Vector::XAxis * node.W), position = xform * node.P;
-        t4Vector arm = info.Ipos - position;
-        t4Vector velocity = xform * node.V + arm % angVel;
-        info.Ivel += velocity;
+        t4Vector temp = t4Vector::XAxis * node.W;
+        t4Vector angVel = xform * temp;
+        temp = xform * node.P;
+        t4Vector arm = info.Ipos - temp;
+        t4Vector linear = xform * node.V;
+        t4Vector cross = arm % angVel;
+        temp = linear + cross;
+        info.Ivel += temp;
         info.Iangvel += angVel;
     }
 }
