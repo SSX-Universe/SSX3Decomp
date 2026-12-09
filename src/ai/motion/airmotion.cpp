@@ -18,6 +18,12 @@
 #include "_Unknown/cSurfPropCache.h"
 #include "object/instancenode.h"
 #include "eamath.h"
+#include "world/worldcache.h"
+#include "animation/animsequencer.h"
+#include "bx/bxutil.h"
+#include "wscript/wscriptman.h"
+#include "be/beintstat.h"
+#include "be/be.h"
 
 #ifdef SKIP_ASM
 // The matrix's third row (t4mat::getZAxis in the PSP build).
@@ -90,6 +96,181 @@ void cAirMotion::step()
 #endif
 
 INCLUDE_ASM("ai/motion/airmotion", resolve__10cAirMotion);
+#ifdef SKIP_ASM
+// 82.02%, see docs/problematic_functions.md.
+// Lands the rider when the board has gone into the ground: picks the landing or wipeout, then checks the
+// collisions of the new position.
+void cAirMotion::resolve()
+{
+    tIntersectInfo info;
+    float closing = 0.0f;
+    float depth = intersectBoard(info);
+    if (depth >= 0.5f) {
+        closing = (Velocity - info.Ivel) * info.Inorm;
+    }
+    if (depth >= 0.5f && closing < 0.0f) {
+        {
+            float speed = ~Velocity;
+            if (getControlState() == CS_Spin) {
+                setControlState(static_cast<eControlState>(0xD));
+            }
+            AirPredictor->land(Orientation.P, Velocity);
+            const tSurfData* surface = SSXApp->getGame()->getSurfPropCache()->getSurfData(
+                static_cast<eSurfaceType>(info.Stype));
+            if (surface->IsResetSurface || (info.Patch && (info.Patch->m_sSurfaceFlags & 2))) {
+                checkForReset(false, static_cast<eAutoReset>(1));
+                return;
+            }
+            float sunk = (info.Ipos - Orientation.P) * info.Inorm - surface->PowderDepth3G;
+            if (sunk > 0.0f) {
+                moveFromCollision(info.Inorm * sunk);
+            }
+            GroundNormal = info.Inorm;
+            GroundVelocity = info.Ivel;
+            LastLandSpeed = -closing;
+            LastGroundNormal = GroundNormal;
+            if (info.Patch) {
+                PatchRID = info.Patch->m_RID;
+                PatchUV.x = info.u;
+                PatchUV.y = info.v;
+            } else {
+                PatchRID = tInvalidResourceID();
+            }
+            t4Vector bounce = GroundNormal * -closing;
+            bounce = bounce * surface->LandingHardness;
+            Velocity += bounce;
+            float into = -(Velocity * GroundNormal);
+            if (into > surface->MaxLandingPenetrationVel) {
+                Velocity += GroundNormal * (into - surface->MaxLandingPenetrationVel);
+            }
+            if (info.Inst) {
+                cInstanceNode* node = info.Inst->m_pActiveNode;
+                if (node) {
+                    node->applyForce(info, bounce * -1.0f * static_cast<float>(SSXApp->TimerHz));
+                }
+            }
+
+            tAIAnimID anim = kAID_Invalid;
+            cAnimSequence* sequence;
+            bool flat = false;
+            if (RiderAnim->getCurrentAnimCategory(static_cast<tAIAnimSequencerID>(2)) == kANCAT_Uber) {
+                sequence = RiderAnim->getCurrentAnimSequence(static_cast<tAIAnimSequencerID>(2));
+                if (!sequence->EventFlags.isSet(2)) {
+                    anim = static_cast<tAIAnimID>(0x169);
+                }
+            } else if (RiderAnim->getCurrentAnimCategory(static_cast<tAIAnimSequencerID>(2)) == kANCAT_UberGrind) {
+                sequence = RiderAnim->getCurrentAnimSequence(static_cast<tAIAnimSequencerID>(2));
+                if (!sequence->EventFlags.isSet(3)) {
+                    anim = static_cast<tAIAnimID>(0x169);
+                }
+            } else {
+                if (RiderAnim->getCurrentAnimCategory(static_cast<tAIAnimSequencerID>(2)) == kANCAT_Tweak) {
+                    sequence = RiderAnim->getCurrentAnimSequence(static_cast<tAIAnimSequencerID>(2));
+                    flat = !sequence->EventFlags.isSet(2);
+                } else if (RiderAnim->getCurrentAnimCategory(static_cast<tAIAnimSequencerID>(2)) == kANCAT_Grab) {
+                    sequence = RiderAnim->getCurrentAnimSequence(static_cast<tAIAnimSequencerID>(2));
+                    if (!sequence->EventFlags.isSet(2)) {
+                        sequence = RiderAnim->getCurrentAnimSequence(static_cast<tAIAnimSequencerID>(2));
+                        flat = sequence->EventFlags.isSet(0);
+                    }
+                }
+                if (zAxis(Transform) * GroundNormal < 0.0f) {
+                    flat = true;
+                }
+                if (flat) {
+                    float side = *reinterpret_cast<t4Vector*>(Transform.Unknown00[0]) * GroundNormal;
+                    float front = *reinterpret_cast<t4Vector*>(Transform.Unknown00[1]) * GroundNormal;
+                    float up = zAxis(Transform) * GroundNormal;
+                    if (EA::Math::fAbs(side) < EA::Math::fAbs(front) && EA::Math::fAbs(up) < EA::Math::fAbs(front)) {
+                        if (front < 0.0f) {
+                            anim = static_cast<tAIAnimID>(0x162);
+                        } else {
+                            anim = static_cast<tAIAnimID>(0x163);
+                        }
+                    } else if (EA::Math::fAbs(side) < EA::Math::fAbs(up) && EA::Math::fAbs(front) < EA::Math::fAbs(up)) {
+                        anim = static_cast<tAIAnimID>(0x15E);
+                        if (!(up < 0.0f)) {
+                            unsigned int r;
+                            if (~Velocity > 2222.2222f) {
+                                r = AIrand() & 3;
+                            } else {
+                                r = AIrand() & 1;
+                            }
+                            anim = static_cast<tAIAnimID>(0x160);
+                            if (r != 0) {
+                                anim = static_cast<tAIAnimID>(r == 1 ? 0x161 : 0x15F);
+                            }
+                        }
+                    } else if (side < 0.0f) {
+                        anim = static_cast<tAIAnimID>(0x165);
+                    } else {
+                        anim = static_cast<tAIAnimID>(0x164);
+                    }
+                } else if (PressMode == 0) {
+                    float slip = zAxis(Transform) * SlipDir;
+                    float attrib = static_cast<cBEStatInterface*>(cBE::getBE()->getInterface(kInt_Stat))->getLandingAttrib(AIIndex, mForcedAttribLevel);
+                    float scale = attrib * 0.2999910116f + 1.0f;
+                    if (scale * 0.6999623179f < slip) {
+                        anim = static_cast<tAIAnimID>(0x15C);
+                    } else if (slip < scale * -0.6999623179f) {
+                        anim = static_cast<tAIAnimID>(0x15D);
+                    }
+                }
+            }
+            if (anim != kAID_Invalid) {
+                tCollideInfo collide;
+                collide.Pos = info.Ipos;
+                collide.Direct = !Velocity;
+                collide.Reflect = info.Inorm;
+                collide.Vel = EA::Math::fAbs(closing);
+                flagEventWipeout(anim, false, SurfaceType, collide);
+            } else {
+                flagEventLand(GroundNormal.z < 0.6999999881f, static_cast<eRailslideMode>(0), PressMode, info, speed);
+                setMotionState(static_cast<eMotionState>(0));
+                if (getControlState() != static_cast<eControlState>(0xC)) {
+                    if (getControlState() == CS_Prewind) {
+                        undoRailslideModeOrientation();
+                        if (closing < -1388.888916f) {
+                            chooseLandAnim(closing);
+                        }
+                    } else if (PressMode != 0) {
+                        if (getControlState() != CS_BoardPress) {
+                            if (PressMode == 1) {
+                                RiderAnim->play(static_cast<tAIAnimID>(0x1A), false, -1.0f);
+                            } else {
+                                RiderAnim->play(static_cast<tAIAnimID>(0x22), false, -1.0f);
+                            }
+                            setControlState(CS_BoardPress);
+                        }
+                    } else {
+                        undoRailslideModeOrientation();
+                        setControlState(CS_Cruise);
+                        if (isChangeFakieGround()) {
+                            chooseFakieLandAnim(closing);
+                        } else {
+                            chooseLandAnim(closing);
+                        }
+                    }
+                }
+                float keep = 1.0f;
+                float along = EA::Math::fAbs(*reinterpret_cast<t4Vector*>(Transform.Unknown00[1]) * !Velocity);
+                if (keep <= along) {
+                    keep = along < keep ? along : keep;
+                }
+                Velocity *= keep;
+                cWScriptMan::TheWScriptMan->eventLand();
+            }
+        }
+    }
+    updateBoundBox(0);
+    t4Vector normal;
+    SphereTree->sphMask = 0x16;
+    bool hit = checkTerrainCollisions(normal);
+    SphereTree->sphMask = 0xFFFFFFFF;
+    checkObjectCollisions(hit ? &normal : 0);
+    checkOpponentCollisions();
+}
+#endif
 
 INCLUDE_ASM("ai/motion/airmotion", intersectBoard__10cAirMotionR14tIntersectInfo);
 #ifdef SKIP_ASM
