@@ -362,7 +362,7 @@ int SNDVOICEI_get(int handle); // the voice playing a handle, negative once the 
 int iSNDpatchkey(int voice, int* key); // steps key through the voice's keys; 0 when there are no more
 int SNDPLATFORM_stop(int key); // keys a channel's voices off; returns 0
 int SNDPLATFORM_outputcaps(); // the output capabilities; SNDSYS_getopts keeps and returns them
-void SNDPLATFORM_outputset(); // applies sso.set's output settings (SNDSYS_setopts calls it)
+int SNDPLATFORM_outputset(); // applies sso.set's output settings (SNDSYS_setopts calls it)
 void iSNDcalcpitch(int key);
 int iSNDdetunetolinear(int detune); // a detune in cents as a linear pitch (0x1000 = unchanged)
 // The fractional semitone steps iSNDdetunetolinear scales by (256 entries for 0 to +1200 cents, then 256 for
