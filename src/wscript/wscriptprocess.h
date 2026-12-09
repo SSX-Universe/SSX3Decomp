@@ -87,6 +87,9 @@ public:
     void clearState() { State = 0; } // July 17 .gnu.linkonce.t name
     luno::cLunoTable* getLocalTable() const { return Local; }
     unsigned int getProcessId() const { return ProcessId; }
+    // July 17 .gnu.linkonce.t names (the PSP build keeps only the task one).
+    void runScriptCode(cWScriptProcess* process, const char* code) { Manager->runScriptCode(process, code); }
+    void runScriptCode(cWScriptTask* task, const char* code) { Manager->runScriptCode(task, code); }
 
     /* 0x10 */ cWScriptMan* Manager;
     /* 0x14 */ cWScriptTask* Tasks;
