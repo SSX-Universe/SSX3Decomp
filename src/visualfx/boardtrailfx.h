@@ -59,8 +59,28 @@ struct tUnknownBoardTrailVertex {
     /* 0x00 */ float u;
     /* 0x04 */ float v;
     /* 0x08 */ float q;
-    /* 0x0C */ char Unknown0C[0x24];
+    /* 0x0C */ char Unknown0C[0x4];
+    /* 0x10 */ int R; // colour, 0 to 255
+    /* 0x14 */ int G;
+    /* 0x18 */ int B;
+    /* 0x1C */ int A;
+    /* 0x20 */ t4Vector Position;
 };
+
+// Where a board trail is (PSP names).
+enum eBoardTrailState {
+    eBTSInAir = 0,
+    eBTSLand = 1,
+    eBTSNormal = 2,
+};
+
+// The vertex rows in each strip of a board trail (the July 17 prototype asserts `BufHead < kTrailNumSeg`).
+enum { kTrailNumSeg = 54 };
+
+// Unnamed .sdata floats cBoardTrailFX::update reads: how far above the ground the trail is laid, and the shortest
+// step its inner edges take when they would go backwards.
+extern float D_004A3B28;
+extern float D_004A3B2C;
 
 // A board's trail in the snow (the PSP's cRiderHandler holds two as members; on the PS2 it is one of
 // cRiderHandler's bases). It derives from cRider virtually: its pointer to the shared cRider is at 0x0 (its

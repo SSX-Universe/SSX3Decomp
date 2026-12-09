@@ -7,6 +7,10 @@
 #include "animation/animsequencer.h"
 #include "render/graphicsman.h"
 #include "render/rendertoggles.h"
+#include "visualfx/renderstateman.h"
+#include "visualfx/splashfx.h"
+#include "animation/animmodel.h"
+#include "eamath.h"
 
 INCLUDE_ASM("visualfx/boardtrailfx", __13cBoardTrailFXi);
 #ifdef SKIP_ASM
@@ -145,7 +149,273 @@ bool cBoardTrailFX::shouldPlow()
 }
 #endif
 
+// A bone's scaled matrix (no PSP counterpart; retail forms the address as the base plus the index).
+static inline const t4Matrix* boardTrailBone(cAnimModel* model, int bone)
+{
+    return &model->SkelMatricesScaled[bone];
+}
+
 INCLUDE_ASM("visualfx/boardtrailfx", update__13cBoardTrailFX);
+#ifdef SKIP_ASM
+// Adds this frame's slice to the trail ring (six strips of kTrailNumSeg vertices). Off the snow the trail is
+// closed: faded out to alpha 0, or rewound when it had only just landed. On the snow it takes the board's
+// outermost edges across the direction of travel (the board corners, or the hands and feet when not riding),
+// drops them to the ground, builds the six strip points (random inner widths, the trail's height and the snow
+// depth) coloured from the view's render state, and moves the head on when shouldSample agrees. A new trail
+// starts with three slices.
+void cBoardTrailFX::update()
+{
+    int prev = (BufHead + kTrailNumSeg - 1) % kTrailNumSeg;
+    if (!shouldPlow()) {
+        if (State == eBTSInAir) {
+            return;
+        }
+        if (State == eBTSLand) {
+            BufHead = (BufHead + kTrailNumSeg - 3) % kTrailNumSeg;
+            prev = (BufHead + kTrailNumSeg - 1) % kTrailNumSeg;
+            int len = BufLen - 3;
+            if (len < 0) {
+                len = 0;
+            }
+            BufLen = len;
+        } else {
+            BufVerts[2][prev].Position = BufVerts[3][prev].Position = BufVerts[0][prev].Position;
+            BufVerts[5][prev].Position = BufVerts[4][prev].Position = BufVerts[1][prev].Position;
+            for (int i = 0; i < 6; i++) {
+                BufVerts[i][BufHead].Position = BufVerts[1][prev].Position;
+                BufVerts[i][BufHead].Position.w = 1.0f;
+                BufVerts[i][BufHead].A = BufVerts[1][prev].A = 0;
+                BufVerts[i][BufHead].R = BufVerts[1][prev].R;
+                BufVerts[i][BufHead].G = BufVerts[1][prev].G;
+                BufVerts[i][BufHead].B = BufVerts[1][prev].B;
+            }
+        }
+        State = eBTSInAir;
+        return;
+    }
+    if (State == eBTSInAir) {
+        BufHead = (BufHead + 3) % kTrailNumSeg;
+        prev = (BufHead + kTrailNumSeg - 1) % kTrailNumSeg;
+    }
+    CurHeight = cBoardTrail::HeightScale() - CurDepth * cBoardTrail::Depth2HeightScale();
+
+    // The four points that can make the trail's edges.
+    t4Vector corner0;
+    t4Vector corner1;
+    t4Vector corner2;
+    t4Vector corner3;
+    const t4Vector& boardPos = boardTrailBone(AnimModel, BoardChildSkelIndex)->getOffset();
+    t4Vector boardSide = boardTrailBone(AnimModel, BoardChildSkelIndex)->getZAxis();
+    const t4Vector& boardFront = boardTrailBone(AnimModel, BoardChildSkelIndex)->getXAxis();
+    t4Vector halfLength = boardFront * 87.5f;
+    t4Vector halfWidth = boardSide * 17.5f;
+    if (getMotionState() == MS_Ground || (DoForceBoardVisualFXForNIS() && IsOnGroundInNIS())) {
+        t4Vector back = boardPos - halfLength;
+        float pressSide = 0.0f;
+        t4Vector front = boardPos + halfLength;
+        if (PressMode != 0) {
+            int anim = RiderAnim->getCurrentAnimID(kSEQR_Body);
+            if (anim >= 23 && anim <= 30) {
+                pressSide = -1.0f;
+                if (IsRidingFakie) {
+                    pressSide = 1.0f;
+                }
+            } else {
+                pressSide = 1.0f;
+                if (IsRidingFakie) {
+                    pressSide = -1.0f;
+                }
+            }
+        }
+        if (0.0f < pressSide) {
+            back += boardFront * (pressSide * 175.0f <? 140.0f);
+        } else if (pressSide < 0.0f) {
+            front += boardFront * (pressSide * 175.0f >? -140.0f);
+        }
+        corner0 = front + halfWidth;
+        corner2 = back + halfWidth;
+        corner1 = front - halfWidth;
+        corner3 = back - halfWidth;
+    } else {
+        corner0 = boardTrailBone(AnimModel, LHandSkelIndex)->getOffset();
+        corner1 = boardTrailBone(AnimModel, RHandSkelIndex)->getOffset();
+        if (UseBoardOrientation) {
+            corner2 = boardTrailBone(AnimModel, LeftLeg.FootSkelIndex)->getOffset();
+            corner3 = boardTrailBone(AnimModel, RightLeg.FootSkelIndex)->getOffset();
+        } else {
+            t4Vector back = boardPos - halfLength;
+            corner2 = back + halfWidth;
+            corner3 = back - halfWidth;
+        }
+    }
+
+    // The direction of travel along the ground, and across it.
+    float speed = ~Velocity;
+    t4Vector dir;
+    if (speed < 0.01f) {
+        dir = LastVel;
+    } else {
+        dir = Velocity / speed;
+    }
+    dir = !(dir - GroundNormal * (dir * GroundNormal));
+    t4Vector across = dir % GroundNormal;
+    if (across * LastSide < 0.0f) {
+        across = across * -1.0f;
+    }
+
+    // The outermost corners on each side, dropped to the ground.
+    t4Vector toCorner1 = corner1 - SurfacePos;
+    t4Vector toCorner0 = corner0 - SurfacePos;
+    t4Vector toCorner3 = corner3 - SurfacePos;
+    t4Vector toCorner2 = corner2 - SurfacePos;
+    float side1 = toCorner1 * across;
+    float side0 = toCorner0 * across;
+    float side3 = toCorner3 * across;
+    float side2 = toCorner2 * across;
+    t4Vector top;
+    t4Vector bottom;
+    if (side0 < side1 && side3 < side1 && side2 < side1) {
+        top = corner1 - GroundNormal * (GroundNormal * toCorner1 - D_004A3B28);
+    } else if (side1 < side0 && side3 < side0 && side2 < side0) {
+        top = corner0 - GroundNormal * (GroundNormal * toCorner0 - D_004A3B28);
+    } else if (side1 < side3 && side0 < side3 && side2 < side3) {
+        top = corner3 - GroundNormal * (GroundNormal * toCorner3 - D_004A3B28);
+    } else {
+        top = corner2 - GroundNormal * (GroundNormal * toCorner2 - D_004A3B28);
+    }
+    if (side1 < side0 && side1 < side3 && side1 < side2) {
+        bottom = corner1 - GroundNormal * (GroundNormal * toCorner1 - D_004A3B28);
+    } else if (side0 < side1 && side0 < side3 && side0 < side2) {
+        bottom = corner0 - GroundNormal * (GroundNormal * toCorner0 - D_004A3B28);
+    } else if (side3 < side1 && side3 < side0 && side3 < side2) {
+        bottom = corner3 - GroundNormal * (GroundNormal * toCorner3 - D_004A3B28);
+    } else {
+        bottom = corner2 - GroundNormal * (GroundNormal * toCorner2 - D_004A3B28);
+    }
+    t4Vector topOffset = top - SurfacePos;
+    t4Vector bottomOffset = bottom - SurfacePos;
+    float topAlong = topOffset * dir;
+    float bottomAlong = bottomOffset * dir;
+    float topSide = topOffset * across;
+    float bottomSide = bottomOffset * across;
+    if (getMotionState() == MS_Wipeout) {
+        top = SurfacePos + across * (topSide * 0.75f) + GroundNormal * D_004A3B28;
+        bottom = SurfacePos + across * (bottomSide * 0.75f) + GroundNormal * D_004A3B28;
+    }
+    BufVerts[2][BufHead].Position = top;
+    BufVerts[0][BufHead].Position = top;
+    BufVerts[3][BufHead].Position = top;
+    BufVerts[4][BufHead].Position = bottom;
+    BufVerts[1][BufHead].Position = bottom;
+    BufVerts[5][BufHead].Position = bottom;
+
+    // Pull the slice's centre back toward the board by how much it is turned across the travel.
+    float angle = EA::Math::fATan2(EA::Math::fAbs(topAlong), EA::Math::fAbs(topSide));
+    float pull;
+    if (0.7853982448577881f < angle) {
+        pull = bracket(0.0f, 2.0f - angle * 1.2732393741607666f, 1.0f);
+    } else {
+        pull = bracket(0.0f, angle * 1.2732393741607666f, 1.0f);
+    }
+    if (speed * 0.0036000001709908247f <= 1.0f) {
+        pull *= speed * 0.0036000001709908247f;
+    }
+    t4Vector ground = SurfacePos + GroundNormal * D_004A3B28;
+    t4Vector centre;
+    if (topAlong < bottomAlong) {
+        centre = ground + dir * (pull * topAlong);
+    } else {
+        centre = ground + dir * (pull * bottomAlong);
+    }
+    t4Vector topEdge = centre + across * topSide;
+    t4Vector bottomEdge = centre + across * bottomSide;
+    t4Vector edgeDir = !(bottomEdge - topEdge);
+    t4Vector innerWidth = edgeDir * cBoardTrail::InnerWidthScale();
+    t4Vector outerWidth = edgeDir * cBoardTrail::OuterWidthScale() * (EA::Math::fAbs(SnowOffset <? 0.0f) + 10.0f);
+    t4Vector height = GroundNormal * CurHeight;
+    t4Vector depth = GroundNormal * (SnowOffset <? 0.0f);
+    BufVerts[2][prev].Position = topEdge - outerWidth + depth + depth;
+    BufVerts[0][prev].Position = topEdge - innerWidth * LeftRandWidth + height;
+    BufVerts[3][prev].Position = topEdge + depth;
+    BufVerts[4][prev].Position = bottomEdge + depth;
+    BufVerts[1][prev].Position = bottomEdge + innerWidth * RightRandWidth + height;
+    BufVerts[5][prev].Position = bottomEdge + outerWidth + depth + depth;
+
+    tARGB colour = cRenderStateMan::m_state[getAIIndex()].m_colour;
+    for (int i = 0; i < 6; i++) {
+        BufVerts[i][BufHead].A = BufVerts[i][prev].A = static_cast<int>(bracket(0.0f, colour.A * 255.0f, 255.0f));
+        BufVerts[i][BufHead].R = BufVerts[i][prev].R = static_cast<int>(bracket(0.0f, colour.R * 255.0f, 255.0f));
+        BufVerts[i][BufHead].G = BufVerts[i][prev].G = static_cast<int>(bracket(0.0f, colour.G * 255.0f, 255.0f));
+        BufVerts[i][BufHead].B = BufVerts[i][prev].B = static_cast<int>(bracket(0.0f, colour.B * 255.0f, 255.0f));
+    }
+    for (int i = 0; i < 6; i++) {
+        BufVerts[i][BufHead].Position.w = 1.0f;
+    }
+
+    // Never let the inner edges step backwards.
+    t4Vector step0 = BufVerts[0][BufHead].Position - BufVerts[0][prev].Position;
+    t4Vector step1 = BufVerts[1][BufHead].Position - BufVerts[1][prev].Position;
+    bool back0 = step0 * dir < 0.0f;
+    bool back1 = step1 * dir < 0.0f;
+    if (back0) {
+        if (back1) {
+            BufVerts[0][BufHead].Position = BufVerts[2][BufHead].Position = BufVerts[3][BufHead].Position
+                = BufVerts[0][prev].Position + dir * D_004A3B2C;
+            BufVerts[1][BufHead].Position = BufVerts[5][BufHead].Position = BufVerts[4][BufHead].Position
+                = BufVerts[1][prev].Position + dir * D_004A3B2C;
+        } else {
+            BufVerts[0][BufHead].Position = BufVerts[2][BufHead].Position = BufVerts[3][BufHead].Position
+                = BufVerts[1][BufHead].Position;
+        }
+    } else if (back1) {
+        BufVerts[1][BufHead].Position = BufVerts[5][BufHead].Position = BufVerts[4][BufHead].Position
+            = BufVerts[0][BufHead].Position;
+    }
+
+    if (State == eBTSInAir) {
+        int start = (prev + kTrailNumSeg - 1) % kTrailNumSeg;
+        for (int i = 0; i < 6; i++) {
+            BufVerts[i][start].Position = BufVerts[1][prev].Position;
+            BufVerts[i][start].R = BufVerts[1][prev].R;
+            BufVerts[i][start].G = BufVerts[1][prev].G;
+            BufVerts[i][start].B = BufVerts[1][prev].B;
+            BufVerts[i][start].A = BufVerts[i][prev].A = 0;
+        }
+        BufVerts[2][prev].Position = BufVerts[3][prev].Position = BufVerts[0][prev].Position;
+        BufVerts[5][prev].Position = BufVerts[4][prev].Position = BufVerts[1][prev].Position;
+        if (BufLen < kTrailNumSeg) {
+            BufLen++;
+        }
+        if (BufLen < kTrailNumSeg) {
+            BufLen++;
+        }
+        if (BufLen < kTrailNumSeg) {
+            BufLen++;
+        }
+        State = eBTSLand;
+    }
+    if (shouldSample(dir * LastVel)) {
+        int head = BufHead;
+        LastSide = across;
+        LeftRandWidth = FXRand(cBoardTrail::InnerPositionJitter()) + 1.0f;
+        RightRandWidth = FXRand(cBoardTrail::InnerPositionJitter()) + 1.0f;
+        BufHead = (head + 1) % kTrailNumSeg;
+        if (BufLen < kTrailNumSeg) {
+            BufLen++;
+        }
+        for (int i = 0; i < 6; i++) {
+            BufVerts[i][BufHead].Position = BufVerts[i][head].Position;
+            BufVerts[i][BufHead].A = BufVerts[i][head].A;
+            BufVerts[i][BufHead].R = BufVerts[i][head].R;
+            BufVerts[i][BufHead].G = BufVerts[i][head].G;
+            BufVerts[i][BufHead].B = BufVerts[i][head].B;
+        }
+        State = eBTSNormal;
+    }
+    LastVel = dir;
+    BufId = 1 - BufId;
+}
+#endif
 
 INCLUDE_ASM("visualfx/boardtrailfx", render__13cBoardTrailFX);
 #ifdef SKIP_ASM
