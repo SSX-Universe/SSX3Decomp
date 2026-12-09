@@ -75,3 +75,10 @@ cCamera* cAudioInterface::getGameView(unsigned int view)
 }
 #endif
 
+INCLUDE_ASM("sound/audiointerface", getWorld__15cAudioInterface);
+#ifdef SKIP_ASM
+cWorld* cAudioInterface::getWorld()
+{
+    return SSXApp->getGame()->getWorld();
+}
+#endif

@@ -24,3 +24,19 @@ INCLUDE_ASM("inline/wscriptprocess_30D390", getLocalTable__C15cWScriptProcess);
 INCLUDE_ASM("inline/wscriptprocess_30D390", getProcessId__C15cWScriptProcess);
 
 INCLUDE_ASM("inline/wscriptprocess_30D390", isMission__C15cWScriptProcess);
+
+// Out-of-line copy of the wscriptprocess.h inline cWScriptProcess::runScriptCode(cWScriptProcess*, const char*). In
+// retail it follows inline/wscriptprocess_30D390.
+#ifdef SKIP_ASM
+#pragma implementation "wscriptprocess.h"
+#endif
+
+INCLUDE_ASM("inline/wscriptprocess_30D390", runScriptCode__15cWScriptProcessP15cWScriptProcessPCc);
+
+// Out-of-line copy of the wscriptprocess.h inline cWScriptProcess::runScriptCode(cWScriptTask*, const char*). In
+// retail it follows inline/wscriptprocess_30D390.
+#ifdef SKIP_ASM
+#pragma implementation "wscriptprocess.h"
+#endif
+
+INCLUDE_ASM("inline/wscriptprocess_30D390", runScriptCode__15cWScriptProcessP12cWScriptTaskPCc);

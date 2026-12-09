@@ -101,3 +101,14 @@ bool bxSphereTree::Is2SidedTriCollision(const t4Vector& a, const t4Vector& b, co
 }
 #endif
 
+INCLUDE_ASM("intersect/bxtree", Draw__12bxSphereTree);
+#ifdef SKIP_ASM
+// Draws the tree's leaf spheres (debug).
+void bxSphereTree::Draw()
+{
+    decompressTree();
+    drawLeaves(treeInfo->depth, transCenter, 0, 0);
+}
+#endif
+
+INCLUDE_ASM("intersect/bxtree", drawLeaves__12bxSphereTreeiRC8t4Vectorii);

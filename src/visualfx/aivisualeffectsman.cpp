@@ -3,6 +3,14 @@
 #include "visualfx/avalanche.h"
 #include "bx/memman.h"
 
+INCLUDE_ASM("visualfx/aivisualeffectsman", AIVisualEffectsMan__Fv);
+#ifdef SKIP_ASM
+cAIVisualEffectsMan* AIVisualEffectsMan()
+{
+    return gAIVisualEffectsMan;
+}
+#endif
+
 INCLUDE_ASM("visualfx/aivisualeffectsman", __19cAIVisualEffectsMan);
 #ifdef SKIP_ASM
 cAIVisualEffectsMan::cAIVisualEffectsMan()

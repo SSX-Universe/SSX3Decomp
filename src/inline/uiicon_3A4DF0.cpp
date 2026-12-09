@@ -40,3 +40,11 @@ INCLUDE_ASM("inline/uiicon_3A4DF0", setTexture__7cUIIconi);
 INCLUDE_ASM("inline/uiicon_3A4DF0", getTileUV__7cUIIcon);
 
 INCLUDE_ASM("inline/uiicon_3A4DF0", setTileUV__7cUIIconG8t2Vector);
+
+// Out-of-line copy of cUIIcon::setTileUV(float, float) from ui/uiicon.h; it continues the run of
+// inline/uiicon_3A4DF0 (see src/inline/README.md).
+#ifdef SKIP_ASM
+#pragma implementation "uiicon.h"
+#endif
+
+INCLUDE_ASM("inline/uiicon_3A4DF0", setTileUV__7cUIIconff);

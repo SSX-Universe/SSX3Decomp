@@ -7,6 +7,15 @@
 #include "realmem.h"
 #include "bx/memman.h"
 
+INCLUDE_ASM("be/bedbprofile", _$_13cBEProfileLib);
+#ifdef SKIP_ASM
+cBEProfileLib::~cBEProfileLib()
+{
+    delete[] Unknown288;
+    Unknown288 = 0;
+}
+#endif
+
 INCLUDE_ASM("be/bedbprofile", func_001513B8__13cBEProfileLib);
 #ifdef SKIP_ASM
 extern tBERelationDB D_004A1218[];

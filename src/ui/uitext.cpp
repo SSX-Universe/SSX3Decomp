@@ -405,3 +405,14 @@ void cUIText::func_003A1030(t3Vector& size)
 }
 #endif
 
+INCLUDE_ASM("ui/uitext", getNumLinesOfString__7cUIText);
+#ifdef SKIP_ASM
+// The number of lines the string takes, laid out again first unless it is cached.
+int cUIText::getNumLinesOfString()
+{
+    if (mpString == 0 || !isCached()) {
+        updateLocale();
+    }
+    return mNumLines;
+}
+#endif
