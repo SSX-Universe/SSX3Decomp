@@ -1621,7 +1621,8 @@ void cScreenPopup::getMessageLineWrapSize(cUIText* text, const char* string, t3V
         int i = 0;
         while (copy[i] != 0) {
             char ch = copy[i];
-            if (ch == '\\' && copy[i + 1] == ch) {
+            char next = copy[i + 1];
+            if (ch == '\\' && next == '\\') {
                 width = 0.0f;
                 i += 2;
             } else if (ch == '\r') {
