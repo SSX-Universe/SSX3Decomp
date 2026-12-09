@@ -6,11 +6,13 @@
 #include "common.h"
 #include "vector.h"
 #include "ai/rider.h"
+#include "_Unknown/cVisualEffect.h"
 class cReplayFramePtr;
 
 // The texture columns the board trails are drawn with (PSP names).
-class cBoardTrail {
+class cBoardTrail : public cVisualEffect {
 public:
+    virtual ~cBoardTrail() {} // PSP name; out-of-line copy in _Unknown/func_002F8188
     static float& Depth2HeightScale() { return m_Depth2HeightScale; }
     static float& HeightScale() { return m_HeightScale; }
     static float& InnerPositionJitter() { return m_InnerPositionJitter; }
