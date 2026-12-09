@@ -16,6 +16,7 @@
 #include "ui/uithing.h"
 #include "ui/uimenu.h"
 #include "ui/uitext.h"
+#include "ui/uiicon.h"
 #include "bx/appman.h"
 #include "ui/uitextscroll.h"
 #include "be/beintscore.h"
@@ -24,6 +25,7 @@
 #include "fe/ovstatemap.h"
 #include "util/bxustr.h"
 #include "fe/felocale.h"
+#include "fe/ovstates.h"
 #include "ui/uiinput.h"
 #include "main/ssxapp.h"
 #include "main/game.h"
@@ -421,6 +423,302 @@ INCLUDE_RODATA("fe/ovstateeventresults", D_0046E788);
 INCLUDE_RODATA("fe/ovstateeventresults", D_0046E7A0);
 
 INCLUDE_ASM("fe/ovstateeventresults", onGainTransition__24cOVState_FINAL_STANDINGSb);
+#ifdef SKIP_ASM
+extern int gPlatinumMedalShown; // 1 when a platinum medal is shown on the results screen
+
+// 99.29%: one sprintf argument is set up in a different order, see docs/problematic_functions.md.
+// Fills the final standings the first time the screen comes up: the track and event title, the results title for
+// the game path, each rider's name with their time or score (DNF for a human who gave up), the help line, the medal
+// and the overlay menu options (only the leave option in a network game).
+bool cOVState_FINAL_STANDINGS::onGainTransition(bool)
+{
+    if (Unknown9C != 0) {
+        Unknown9C = 0;
+        cBENewPlayerInterface* players =
+            static_cast<cBENewPlayerInterface*>(cBE::getBE()->getInterface(kInt_Newplayer));
+        cBENewRaceInterface* race = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
+        cBECharacterInterface* characters =
+            static_cast<cBECharacterInterface*>(cBE::getBE()->getInterface(kInt_Character));
+        cGameModeMan* modes = SSXApp->GameModeMan;
+        int heat = modes->iHeatNum;
+        int gameMode = cBENewRaceInterface::newRace.cGameMode;
+        int gamePath = cBENewRaceInterface::newRace.cGamePath;
+        if ((gameMode != kGAMEMODE_RACE && gamePath == kGAMEPATH_MULTIPLAYER)
+            || (gameMode == kGAMEMODE_TIMECHALLENGE || gameMode == kGAMEMODE_PNTSCHALLENGE)) {
+            cUIThing* data = mpScreen->getObjectByHashName(GetHashValue32("screenData"));
+            data->setVisible(true);
+            t3Vector pos = data->mPosition;
+            t3Vector raised;
+            raised.x = pos.x;
+            raised.y = 200.0f;
+            raised.z = pos.z;
+            data->mPosition = raised;
+        }
+
+        cUIText* text = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("track_event")));
+        unsigned short location[0x38];
+        strcpy(location, race->getLocationName());
+        unsigned short* event = 0;
+        switch (cBENewRaceInterface::newRace.cGameMode) {
+        case kGAMEMODE_RACE:
+        case kGAMEMODE_TIMECHALLENGE:
+            event = SSXApp->FELocale->getStringByHash(GetHashValue32("kT_cmnRaceCaps"));
+            break;
+        case kGAMEMODE_SLOPESTYLE:
+            event = SSXApp->FELocale->getStringByHash(GetHashValue32("kT_cmnSlopeCaps"));
+            break;
+        case kGAMEMODE_BIGAIR:
+            event = SSXApp->FELocale->getStringByHash(GetHashValue32("kT_cmnBigAirCaps"));
+            break;
+        case kGAMEMODE_HALFPIPE:
+            event = SSXApp->FELocale->getStringByHash(GetHashValue32("kT_cmnPipeCaps"));
+            break;
+        }
+        unsigned short title[0x68];
+        const char* titleFormat = "%s - %s";
+        if (gameMode == kGAMEMODE_PNTSCHALLENGE) {
+            sprintf(title, "%s - Jam", location);
+        } else {
+            sprintf(title, titleFormat, location, event);
+        }
+        text->setUnicodeString(title);
+
+        text = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("title")));
+        if (gamePath == kGAMEPATH_MULTIPLAYER) {
+            text->setUnicodeStringByID(GetHashValue32("kT_OVRCMNMultiPlayResults"));
+        } else if (gamePath == kGAMEPATH_SINGLEEVENT) {
+            text->setUnicodeStringByID(GetHashValue32("kT_OVRCMNQuickPlayResults"));
+        } else if (gameMode == kGAMEMODE_RACE) {
+            switch (heat) {
+            case 1:
+                text->setUnicodeStringByID(GetHashValue32("kT_OVRQualifierResults"));
+                break;
+            case 2:
+                text->setUnicodeStringByID(GetHashValue32("kT_OVRSemiFinalResults"));
+                break;
+            case 3:
+                text->setUnicodeStringByID(GetHashValue32("kT_OVRFinalResults"));
+                break;
+            }
+        } else if (gameMode == kGAMEMODE_TIMECHALLENGE || gameMode == kGAMEMODE_PNTSCHALLENGE) {
+            text->setUnicodeStringByID(GetHashValue32("kT_TITLERivalChallenge"));
+        } else {
+            text->setUnicodeStringByID(GetHashValue32("kT_OVRFinalResults"));
+        }
+
+        text = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("finalScoreTime")));
+        if (gameMode == kGAMEMODE_RACE || gameMode == kGAMEMODE_TIMECHALLENGE) {
+            text->setUnicodeStringByID(GetHashValue32("kT_OVRCMNTime"));
+        } else {
+            text->setUnicodeStringByID(GetHashValue32("kT_OVRCMNScore"));
+        }
+
+        int count = 6;
+        if (gameMode == kGAMEMODE_TIMECHALLENGE || gameMode == kGAMEMODE_PNTSCHALLENGE) {
+            count = 2;
+        } else if (gameMode == kGAMEMODE_RACE) {
+            count = SSXApp->Game->AI->NumberOfRidersAllocated;
+        } else if (gamePath == kGAMEPATH_MULTIPLAYER) {
+            count = 2;
+        }
+        int human = players->getHumanRider(false);
+        int human2;
+        bool gaveUp = false;
+        human2 = players->getHumanRider(true);
+        char name[0x30];
+        // The points text, later the winner's name for the two-player line and the option names.
+        union {
+            char ascii[0x70];
+            unsigned short wide[0x38];
+        } text2;
+        for (int i = 0; i < 6; i++) {
+            int rider = cGameModeMan::iCharRank[i];
+            if (i < count) {
+                sprintf(name, "rider%d", i + 1);
+                bool dnf = false;
+                text = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32(name)));
+                if (i == cGameModeMan::iRanking[human]) {
+                    if (cGameModeMan::bDidNotFinish[human]) {
+                        dnf = true;
+                    }
+                } else if (cBENewRaceInterface::newRace.cGamePath == kGAMEPATH_MULTIPLAYER
+                           && i == cGameModeMan::iRanking[human2]) {
+                    if (cGameModeMan::bDidNotFinish[human2]) {
+                        dnf = true;
+                    }
+                }
+                if (cBENewRaceInterface::newRace.cGamePath == kGAMEPATH_MULTIPLAYER
+                    && i == cGameModeMan::iRanking[human]) {
+                    text->setAsciiString(players->func_00146F88(human));
+                } else if (cBENewRaceInterface::newRace.cGamePath == kGAMEPATH_MULTIPLAYER
+                           && i == cGameModeMan::iRanking[human2]) {
+                    text->setAsciiString(players->func_00146F88(human2));
+                } else {
+                    text->setAsciiString(characters->getShortNameByCharacter(modes->iCharacters[rider],
+                                                                             modes->iCheatCharacters[rider]));
+                }
+                sprintf(name, "timePoints%d", i + 1);
+                text = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32(name)));
+                if (dnf) {
+                    text->setAsciiString("DNF");
+                    gaveUp = true;
+                } else if (gameMode == kGAMEMODE_RACE || gameMode == kGAMEMODE_TIMECHALLENGE) {
+                    text->setAsciiString(
+                        func_0020A1A8(static_cast<unsigned int>(cGameModeMan::uiFinalScores[rider] * (1.0f / 60.0f))));
+                } else {
+                    unsigned int points = cGameModeMan::uiFinalScores[rider];
+                    sprintf(text2.ascii, "%d", points);
+                    text->setAsciiString(text2.ascii);
+                }
+            } else {
+                sprintf(name, "rider%d", i + 1);
+                hideObjSafe(name);
+                sprintf(name, "timePoints%d", i + 1);
+                hideObjSafe(name);
+                sprintf(name, "rank%d", i + 1);
+                hideObjSafe(name);
+            }
+        }
+
+        int options[5] = { 2, 5, 6, 7, 8 };
+        bool tied = false;
+        if (gamePath == kGAMEPATH_MULTIPLAYER && gameMode != kGAMEMODE_RACE && gameMode != kGAMEMODE_TIMECHALLENGE) {
+            tied = cGameModeMan::uiFinalScores[human] == cGameModeMan::uiFinalScores[human2];
+        }
+        text = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("helptext")));
+        if (gamePath != kGAMEPATH_MULTIPLAYER) {
+            if (gameMode == kGAMEMODE_TIMECHALLENGE || gameMode == kGAMEMODE_PNTSCHALLENGE) {
+                if (cGameModeMan::iRanking[human] == 0) {
+                    text->setUnicodeStringByID(GetHashValue32("kT_HELPCongratWonChal"));
+                } else {
+                    text->setUnicodeStringByID(GetHashValue32("kT_OVRHELPSorryLose"));
+                }
+            } else if (gameMode == kGAMEMODE_RACE && heat < 3) {
+                if (cGameModeMan::iRanking[human] < 3) {
+                    options[0] = 1;
+                    if (heat == 1) {
+                        text->setUnicodeStringByID(GetHashValue32("kT_OVRCongratGoToSemi"));
+                    } else {
+                        text->setUnicodeStringByID(GetHashValue32("kT_OVRRaceObjectives7"));
+                    }
+                } else if (heat == 1) {
+                    text->setUnicodeStringByID(GetHashValue32("kT_OVRCMNSorryGetThirdSemi"));
+                } else {
+                    text->setUnicodeStringByID(GetHashValue32("kT_OVRCMNSorryGetThird"));
+                }
+            } else if (gPlatinumMedalShown) {
+                text->setUnicodeStringByID(GetHashValue32("kT_OVRCongratulationsPlatinum"));
+            } else if (cGameModeMan::iRanking[human] == 0) {
+                text->setUnicodeStringByID(GetHashValue32("kT_OVRCongratulationsGold"));
+            } else if (cGameModeMan::iRanking[human] == 1) {
+                text->setUnicodeStringByID(GetHashValue32("kT_OVRCongratulationsSilver"));
+            } else if (cGameModeMan::iRanking[human] == 2) {
+                text->setUnicodeStringByID(GetHashValue32("kT_OVRCongratulationsBronze"));
+            } else {
+                text->setUnicodeStringByID(GetHashValue32("kT_OVRHELPSorryLose"));
+            }
+            if (gamePath == kGAMEPATH_SINGLEEVENT) {
+                options[0] = 3;
+            }
+        } else {
+            options[0] = 3;
+            if (SSXApp->Game->AI->NumberOfRidersAllocated != gamePath || tied) {
+                text->setVisible(false);
+            } else {
+                if (cGameModeMan::iRanking[human] < cGameModeMan::iRanking[human2]) {
+                    strcpy(text2.wide, players->func_00146F88(human));
+                } else {
+                    strcpy(text2.wide, players->func_00146F88(human2));
+                }
+                unsigned short message[200];
+                unsigned short* format = SSXApp->FELocale->getStringByHash(GetHashValue32("kT_OVRCMNCongratP1"));
+                sprintf(message, format, text2.wide);
+                text->setUnicodeStringWrap(message);
+            }
+        }
+        if (gaveUp && gamePath != kGAMEPATH_MULTIPLAYER && gamePath != kGAMEPATH_SINGLEEVENT) {
+            options[0] = 2;
+        }
+
+        bool showSecond = false;
+        hideObjSafe("gold");
+        hideObjSafe("silver");
+        hideObjSafe("bronze");
+        bool showFirst = true;
+        if (cBENewRaceInterface::newRace.cGamePath != kGAMEPATH_MULTIPLAYER
+            && (gameMode == kGAMEMODE_TIMECHALLENGE || gameMode == kGAMEMODE_PNTSCHALLENGE)
+            && cGameModeMan::iRanking[human] != 0) {
+            showFirst = false;
+        }
+        if (human2 != -1 && cBENewRaceInterface::newRace.cGamePath == kGAMEPATH_MULTIPLAYER) {
+            showSecond = true;
+            if ((gameMode >= kGAMEMODE_SLOPESTYLE && gameMode <= kGAMEMODE_HALFPIPE)
+                || gameMode == kGAMEMODE_TIMECHALLENGE || gameMode == kGAMEMODE_PNTSCHALLENGE) {
+                if (cGameModeMan::iRanking[human] < cGameModeMan::iRanking[human2]) {
+                    showSecond = false;
+                } else {
+                    showFirst = false;
+                }
+            }
+        }
+        if (tied) {
+            showFirst = false;
+            showSecond = false;
+        }
+        if (heat == 3 || gameMode == kGAMEMODE_TIMECHALLENGE || gameMode == kGAMEMODE_PNTSCHALLENGE) {
+            if (showFirst) {
+                if (cGameModeMan::iRanking[human] == 0) {
+                    showObjSafe("gold");
+                } else if (cGameModeMan::iRanking[human] == 1) {
+                    showObjSafe("silver");
+                } else if (cGameModeMan::iRanking[human] == 2) {
+                    showObjSafe("bronze");
+                }
+                if (cBENewRaceInterface::newRace.cGamePath == kGAMEPATH_WORLDCIRCUIT && gPlatinumMedalShown) {
+                    static_cast<cUIIcon*>(mpScreen->getObjectByHashName(GetHashValue32("gold")))
+                        ->setTextureByHashValue(GetHashValue32("platinum"));
+                }
+            }
+            if (showSecond) {
+                if (cGameModeMan::iRanking[human2] == 0) {
+                    showObjSafe("gold");
+                } else if (cGameModeMan::iRanking[human2] == 1) {
+                    showObjSafe("silver");
+                } else if (cGameModeMan::iRanking[human2] == 2) {
+                    showObjSafe("bronze");
+                }
+            }
+        }
+
+        int networkOptions[1] = { 8 };
+        for (int i = 0; i < 5; i++) {
+            sprintf(text2.ascii, "overlayOpt%d", i);
+            cUIText* option = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32(text2.ascii)));
+            if (option) {
+                if (static_cast<cBENetworkInterface*>(SSXApp->getBE()->getInterface(kInt_Network))->getIsNetworkGame()) {
+                    if (i < 1) {
+                        option->setUnicodeStringByID(GetHashValue32(kOverlayOptionLabelNames[networkOptions[i]]));
+                        option->setMiscData(networkOptions[i]);
+                    } else {
+                        option->setVisible(false);
+                        option->setStatic(true);
+                    }
+                } else if (i < 5) {
+                    option->setUnicodeStringByID(GetHashValue32(kOverlayOptionLabelNames[options[i]]));
+                    if (i == 0 && options[0] == 1 && modes->iNextHeat == 3) {
+                        option->setUnicodeStringByID(GetHashValue32("kT_OVRCMNFinalRound"));
+                    }
+                    option->setMiscData(options[i]);
+                } else {
+                    option->setVisible(false);
+                    option->setStatic(true);
+                }
+            }
+        }
+    }
+    return false;
+}
+#endif
 
 INCLUDE_ASM("fe/ovstateeventresults", onWidgetCreate__24cOVState_FINAL_STANDINGSP8cUIThing);
 #ifdef SKIP_ASM
