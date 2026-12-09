@@ -74,16 +74,20 @@ void* cBlockMan::alloc(int size)
 
 INCLUDE_ASM("bx/blockman", free__9cBlockManPv);
 #ifdef SKIP_ASM
-// 98.3%: same logic, register allocation differs (docs/problematic_functions.md).
 // Puts a block back on the free list of the pool whose memory holds it.
 void cBlockMan::free(void* block)
 {
-    for (int i = 0; i < NumGroups; i++) {
-        tBlockGroup* group = &Groups[i];
-        int offset = reinterpret_cast<int>(block) - reinterpret_cast<int>(group->MemBlock);
+    int i;
+    int offset;
+    tBlockGroup* group;
+
+    for (i = 0; i < NumGroups; i++) {
+        // The group is addressed in integer arithmetic (and again for the store): retail's register allocation.
+        group = reinterpret_cast<tBlockGroup*>((i << 4) + reinterpret_cast<int>(Groups));
+        offset = reinterpret_cast<int>(block) - reinterpret_cast<int>(group->MemBlock);
         if (offset >= 0 && offset < group->MemBlockSize) {
             static_cast<tMemBlock*>(block)->Next = group->FreeBlocks;
-            Groups[i].FreeBlocks = static_cast<tMemBlock*>(block);
+            reinterpret_cast<tBlockGroup*>((i << 4) + reinterpret_cast<int>(Groups))->FreeBlocks = static_cast<tMemBlock*>(block);
             return;
         }
     }
