@@ -88,22 +88,23 @@ int MEMCLASS_create(int classID, const char* name, MEMCLASS* mem, int size, int 
 
 INCLUDE_ASM("mem/memclass", MEMCLASS_remove);
 #ifdef SKIP_ASM
-// 92.86%: see docs/problematic_functions.md (mem/memclass MEMCLASS_remove)
-// Removes a memory class and frees its class ID.
+// Removes a memory class and frees its class ID. One exit with a result local, which is what puts the
+// table address ahead of the ra save as retail has it.
 int MEMCLASS_remove(int classID)
 {
+    MEMCLASS* mem;
+    int result = 0;
     classID &= 0x3F;
-    MEMCLASS** slot = &memclass[classID];
-    MEMCLASS* mem = *slot;
-    if (mem == 0) {
-        return 0;
+    mem = memclass[classID];
+    if (mem) {
+        if (mem->hasmutex) {
+            MUTEX_destroy(&mem->mutex);
+        }
+        MEM_fill(mem, 0, sizeof(MEMCLASS));
+        memclass[classID] = 0;
+        result = 1;
     }
-    if (mem->hasmutex) {
-        MUTEX_destroy(&mem->mutex);
-    }
-    MEM_fill(mem, 0, sizeof(MEMCLASS));
-    *slot = 0;
-    return 1;
+    return result;
 }
 #endif
 
