@@ -11103,6 +11103,7 @@ calcLightPowf__12cGraphicsManfi = 0x00394A20; //type:func
 adjustDistanceIntensity__12cGraphicsManff = 0x00394AD8; //type:func
 _$_11cGarbageMan = 0x00394B38; //type:func
 func_00394B68__Fv = 0x00394B68; //type:func
+getBezierMan__10cBezierMan = 0x00394B70; //type:func
 Reset__10cBezierMan = 0x00394B78; //type:func
 UpdatePatchesCache__10cBezierMan = 0x00394B80; //type:func
 SetPatchDist__10cBezierManf = 0x00394B88; //type:func
