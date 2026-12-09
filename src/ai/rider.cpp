@@ -113,16 +113,10 @@ void cRider::updateTerminalVelocity()
                    1.0f - 1.0f;
     const tSurfData* surfData = SSXApp->getGame()->getSurfPropCache()->getSurfData(SurfaceType);
     eMotionState state = getMotionState();
-    float surfaceBlend = 1.0f;
-    if (state == MS_Ground) {
-        surfaceBlend = surfData->TerminalVelocity;
-    }
+    float surfaceBlend = state == MS_Ground ? surfData->TerminalVelocity : 1.0f;
     bool positive = 0.0f < surfaceBlend;
-    float stepBlend = surfaceBlend;
-    if (!positive) {
-        stepBlend += 1.0f;
-    }
-    int surfaceStep = positive;
+    int surfaceStep = positive ? 1 : 0;
+    float stepBlend = positive ? surfaceBlend : surfaceBlend + 1.0f;
     int boostStep = 0;
     if (BoostWarp >= 0.1f) {
         boostStep = 1;
