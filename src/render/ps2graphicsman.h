@@ -449,6 +449,7 @@ struct tUnknownLineVertex {
 class cLineBuilder {
 public:
     cLineBuilder(unsigned long*& packet);
+    ~cLineBuilder(); // closes the packet and queues it with the current draw state
     // Unnamed; see docs/unnamed_symbols.md.
     void func_00384DC0();                                                     // closes the open strip
     void func_00384FD0(const tUnknownLineVertex& vertex, const t4Vector& pos); // adds a vertex

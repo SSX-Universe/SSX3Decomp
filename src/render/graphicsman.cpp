@@ -420,7 +420,7 @@ INCLUDE_ASM("render/graphicsman", SetDrawLayer__12cGraphicsMani);
 
 INCLUDE_ASM("render/graphicsman", SetConstantColour__12cGraphicsManG5tARGBi);
 
-INCLUDE_ASM("render/graphicsman", func_00394418);
+INCLUDE_ASM("render/graphicsman", func_00394418__12cGraphicsManG5tARGBi);
 
 INCLUDE_ASM("render/graphicsman", SetBlendMode__12cGraphicsManiUi);
 
