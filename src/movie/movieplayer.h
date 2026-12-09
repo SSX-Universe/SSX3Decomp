@@ -96,6 +96,7 @@ struct DECODER {
     static void operator delete(void* ptr);
     static void operator delete[](void* ptr);
 
+    DECODER(const CODEC_IDATA* idata);
     virtual ~DECODER();
     void FreeChosenCodec(); // frees m_codec
     void ReleaseFrame(FRAME* frame);
