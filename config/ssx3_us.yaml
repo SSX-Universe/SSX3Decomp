@@ -3256,7 +3256,6 @@ segments:
       - [0x3a4b58, sdata]
       - [0x3a4b68, sdata, _Unknown/func_002EF950]
       - [0x3a4b88, .sdata, _Unknown/cPS2VisualEffectsMan]
-      - [0x3a4ba8, sdata]
       - [0x3a4bb0, .sdata, visualfx/attachedemitterfx]
       - [0x3a4bc0, .sdata, visualfx/cheatfx]
       - [0x3a4bc8, sdata]

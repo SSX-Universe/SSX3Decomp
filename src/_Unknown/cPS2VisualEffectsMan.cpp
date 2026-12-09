@@ -1,6 +1,9 @@
 #include "common.h"
 #include "_Unknown/cVisualEffect.h"
 #include "visualfx/visualeffectsman.h"
+#include "main/ssxapp.h"
+#include "main/game.h"
+#include "render/graphicsman.h"
 
 #ifndef SKIP_ASM
 // This unit's .sdata string literals, for its functions linked from asm.
@@ -8,6 +11,8 @@ char D_004A3B88[] = "Plants";
 char D_004A3B90[] = "Shadow";
 char D_004A3B98[] = "Flags";
 char D_004A3BA0[] = "Tube";
+// The render states update() passes commonUpdate for each view.
+int D_004A3BA8[2] = {6, 7};
 #endif
 
 INCLUDE_ASM("_Unknown/cPS2VisualEffectsMan", __20cPS2VisualEffectsMan);
@@ -15,6 +20,34 @@ INCLUDE_ASM("_Unknown/cPS2VisualEffectsMan", __20cPS2VisualEffectsMan);
 INCLUDE_ASM("_Unknown/cPS2VisualEffectsMan", _$_20cPS2VisualEffectsMan);
 
 INCLUDE_ASM("_Unknown/cPS2VisualEffectsMan", update__20cPS2VisualEffectsMan);
+#ifdef SKIP_ASM
+// Updates every effect, then each view's render state and full-screen effects.
+void cPS2VisualEffectsMan::update()
+{
+    static const int viewRenderStates[2] = {6, 7};
+    reinterpret_cast<cVisualEffect*>(m_RenderToggles)->update();
+    reinterpret_cast<cVisualEffect*>(m_VisualEffectsTest)->update();
+    reinterpret_cast<cVisualEffect*>(m_LightGlow)->update();
+    reinterpret_cast<cVisualEffect*>(m_Plants)->update();
+    reinterpret_cast<cVisualEffect*>(m_DepthFog)->update();
+    reinterpret_cast<cVisualEffect*>(m_HeightFog)->update();
+    reinterpret_cast<cVisualEffect*>(m_DetailSystem)->update();
+    reinterpret_cast<cVisualEffect*>(m_ScreenTint)->update();
+    reinterpret_cast<cVisualEffect*>(m_Shadow)->update();
+    reinterpret_cast<cVisualEffect*>(m_SnowSurface)->update();
+    reinterpret_cast<cVisualEffect*>(m_BoardTrail)->update();
+    reinterpret_cast<cVisualEffect*>(m_Flags)->update();
+    reinterpret_cast<cVisualEffect*>(m_PowerUpFXToggles)->update();
+    reinterpret_cast<cVisualEffect*>(m_SnowfallToggles)->update();
+    reinterpret_cast<cVisualEffect*>(m_SplashToggles)->update();
+    reinterpret_cast<cVisualEffect*>(m_Tube)->update();
+    reinterpret_cast<cVisualEffect*>(m_PathArrow)->update();
+    for (int i = 0; i < static_cast<int>(SSXApp->getGame()->ViewMan->getNumView()); i++) {
+        commonUpdate(static_cast<eRenderStateQueryId>(viewRenderStates[i]));
+        cGraphicsMan::getGraphicsMan()->UpdateFullScreenEffects(i);
+    }
+}
+#endif
 
 INCLUDE_ASM("_Unknown/cPS2VisualEffectsMan", render__20cPS2VisualEffectsMan);
 #ifdef SKIP_ASM
