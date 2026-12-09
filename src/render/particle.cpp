@@ -220,6 +220,115 @@ void tParticleEmitter::stepContinous(float time)
 #endif
 
 INCLUDE_ASM("render/particle", calcBoundBox__16tParticleEmitterR9tBoundBox);
+#ifdef SKIP_ASM
+// A box round every particle the emitter can make over its life: the spawn box (the random seeds are in [1, 2)),
+// moved along each corner's path to the end of the longest life (the drag time capped at 2.7) and to each axis's
+// turning point, where the drag curve stops the motion, when that comes first.
+void tParticleEmitter::calcBoundBox(tBoundBox& box)
+{
+    float lifeA = Life0 + LifeR;
+    float lifeB = Life0 + LifeR * 2.0f;
+    float life = lifeA > lifeB ? lifeA : lifeB;
+
+    box.MinPoint = box.MaxPoint = Position + Xr0 + Xr1;
+    box.add(Position + Xr0 * 2.0f + Xr1);
+    box.add(Position + Xr0 + Xr1 * 2.0f);
+    box.add(Position + Xr0 * 2.0f + Xr1 * 2.0f);
+    box.add(Position + Xr0 * 2.0f + Xr1 + Xi * static_cast<float>(NumParticles));
+    box.add(Position + Xr0 + Xr1 * 2.0f + Xi * static_cast<float>(NumParticles));
+    box.add(Position + Xr0 * 2.0f + Xr1 * 2.0f + Xi * static_cast<float>(NumParticles));
+    tBoundBox start = box;
+
+    tBoundBox velocity;
+    velocity.MinPoint = velocity.MaxPoint = V0 + Vr0 + Vr1 + Vr2;
+    velocity.add(V0 + Vr0 * 2.0f + Vr1 + Vr2);
+    velocity.add(V0 + Vr0 + Vr1 * 2.0f + Vr2);
+    velocity.add(V0 + Vr0 + Vr1 + Vr2 * 2.0f);
+    velocity.add(V0 + Vr0 * 2.0f + Vr1 * 2.0f + Vr2);
+    velocity.add(V0 + Vr0 * 2.0f + Vr1 + Vr2 * 2.0f);
+    velocity.add(V0 + Vr0 + Vr1 * 2.0f + Vr2 * 2.0f);
+    velocity.add(V0 + Vr0 * 2.0f + Vr1 * 2.0f + Vr2 * 2.0f);
+
+    t4Vector offsetMax = Force - velocity.MaxPoint;
+    t4Vector offsetMin = Force - velocity.MinPoint;
+    // Where each corner is at the end of the longest life, then at each axis's turning point; the drag curve
+    // is t * (0.113 * t - 0.73).
+    {
+        float drag = (life <? 2.7f) * ((life <? 2.7f) * 0.113f + -0.73f);
+        box.add(start.MinPoint + Force * life + offsetMax * drag);
+        box.add(start.MinPoint + Force * life + offsetMin * drag);
+        box.add(start.MaxPoint + Force * life + offsetMax * drag);
+        box.add(start.MaxPoint + Force * life + offsetMin * drag);
+    }
+
+    float turnX0 = (Force.x / (velocity.MinPoint.x - Force.x) - -0.73f) * (1.0f / (2.0f * 0.113f));
+    float turnX1 = (Force.x / (velocity.MaxPoint.x - Force.x) - -0.73f) * (1.0f / (2.0f * 0.113f));
+    float turnY0 = (Force.y / (velocity.MinPoint.y - Force.y) - -0.73f) * (1.0f / (2.0f * 0.113f));
+    float turnY1 = (Force.y / (velocity.MaxPoint.y - Force.y) - -0.73f) * (1.0f / (2.0f * 0.113f));
+    float turnZ0 = (Force.z / (velocity.MinPoint.z - Force.z) - -0.73f) * (1.0f / (2.0f * 0.113f));
+    float turnZ1 = (Force.z / (velocity.MaxPoint.z - Force.z) - -0.73f) * (1.0f / (2.0f * 0.113f));
+    if (turnX0 > 0.0f) {
+        turnX0 = turnX0 <? 2.7f;
+        {
+            float drag = turnX0 * (turnX0 * 0.113f + -0.73f);
+            box.add(start.MinPoint + Force * turnX0 + offsetMax * drag);
+            box.add(start.MinPoint + Force * turnX0 + offsetMin * drag);
+            box.add(start.MaxPoint + Force * turnX0 + offsetMax * drag);
+            box.add(start.MaxPoint + Force * turnX0 + offsetMin * drag);
+        }
+    }
+    if (turnX1 > 0.0f) {
+        turnX1 = turnX1 <? 2.7f;
+        {
+            float drag = turnX1 * (turnX1 * 0.113f + -0.73f);
+            box.add(start.MinPoint + Force * turnX1 + offsetMax * drag);
+            box.add(start.MinPoint + Force * turnX1 + offsetMin * drag);
+            box.add(start.MaxPoint + Force * turnX1 + offsetMax * drag);
+            box.add(start.MaxPoint + Force * turnX1 + offsetMin * drag);
+        }
+    }
+    if (turnY0 > 0.0f) {
+        turnY0 = turnY0 <? 2.7f;
+        {
+            float drag = turnY0 * (turnY0 * 0.113f + -0.73f);
+            box.add(start.MinPoint + Force * turnY0 + offsetMax * drag);
+            box.add(start.MinPoint + Force * turnY0 + offsetMin * drag);
+            box.add(start.MaxPoint + Force * turnY0 + offsetMax * drag);
+            box.add(start.MaxPoint + Force * turnY0 + offsetMin * drag);
+        }
+    }
+    if (turnY1 > 0.0f) {
+        turnY1 = turnY1 <? 2.7f;
+        {
+            float drag = turnY1 * (turnY1 * 0.113f + -0.73f);
+            box.add(start.MinPoint + Force * turnY1 + offsetMax * drag);
+            box.add(start.MinPoint + Force * turnY1 + offsetMin * drag);
+            box.add(start.MaxPoint + Force * turnY1 + offsetMax * drag);
+            box.add(start.MaxPoint + Force * turnY1 + offsetMin * drag);
+        }
+    }
+    if (turnZ0 > 0.0f) {
+        turnZ0 = turnZ0 <? 2.7f;
+        {
+            float drag = turnZ0 * (turnZ0 * 0.113f + -0.73f);
+            box.add(start.MinPoint + Force * turnZ0 + offsetMax * drag);
+            box.add(start.MinPoint + Force * turnZ0 + offsetMin * drag);
+            box.add(start.MaxPoint + Force * turnZ0 + offsetMax * drag);
+            box.add(start.MaxPoint + Force * turnZ0 + offsetMin * drag);
+        }
+    }
+    if (turnZ1 > 0.0f) {
+        turnZ1 = turnZ1 <? 2.7f;
+        {
+            float drag = turnZ1 * (turnZ1 * 0.113f + -0.73f);
+            box.add(start.MinPoint + Force * turnZ1 + offsetMax * drag);
+            box.add(start.MinPoint + Force * turnZ1 + offsetMin * drag);
+            box.add(start.MaxPoint + Force * turnZ1 + offsetMax * drag);
+            box.add(start.MaxPoint + Force * turnZ1 + offsetMin * drag);
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("render/particle", __14cStaticEmitter);
 #ifdef SKIP_ASM
