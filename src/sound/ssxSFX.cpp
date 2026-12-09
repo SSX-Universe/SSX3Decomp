@@ -1542,6 +1542,87 @@ void cSSXAudio::WorldSound(tInstanceRecord* inst, int sound)
 #endif
 
 INCLUDE_ASM("sound/ssxSFX", AttachSound__9cSSXAudioP15tInstanceRecordii);
+#ifdef SKIP_ASM
+// Attaches a looping bank sound to a world instance (at its root transform, one of its animated meshes, or
+// its own transform), replacing the same sound already on it. Sound ids pick the bank in ranges of 50-100
+// as in the play-at-instance sounds above.
+void cSSXAudio::AttachSound(tInstanceRecord* inst, int sound, int mesh)
+{
+    if (sound == 0) {
+        return;
+    }
+    if (sound == 102) {
+        cBENewRaceInterface* race = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
+        if (race->getLocation()->locationID == 0) {
+            return;
+        }
+    }
+    if (Unknown62A8 >= 0) {
+        return;
+    }
+    if (inst->m_pActiveNode == 0) {
+        return;
+    }
+    int i;
+    for (i = 0; i < 30; i++) {
+        if (AttachedSounds[i].used == true && AttachedSounds[i].inst == inst && AttachedSounds[i].patch == sound) {
+            GetStreamSys()->BANKMONITOR_StopHandle(AttachedSounds[i].handle, 0.0f, MONITOR_BANK);
+            AttachedSounds[i].used = false;
+            break;
+        }
+    }
+    for (i = 0; i < 30; i++) {
+        if (!AttachedSounds[i].used) {
+            AttachedSounds[i].used = true;
+            break;
+        }
+    }
+    if (i == 30) {
+        return;
+    }
+    AttachedSounds[i].inst = inst;
+    if (mesh == -1) {
+        AttachedSounds[i].pos = inst->m_pActiveNode->getRootTransform()->getOffset();
+    } else if (inst->m_pActiveNode->hasAnimMats()) {
+        AttachedSounds[i].pos = inst->m_pActiveNode->getAnimMat(mesh)->getOffset();
+    } else {
+        AttachedSounds[i].pos = inst->m_fmTransform.getOffset();
+    }
+    AttachedSounds[i].mesh = mesh;
+    int bank;
+    int patch;
+    if (sound < 100) {
+        bank = 2;
+        patch = sound;
+    } else if (sound < 150) {
+        bank = 8;
+        patch = sound - 100;
+    } else if (sound < 200) {
+        bank = 9;
+        patch = sound - 150;
+    } else {
+        bank = 4;
+        patch = sound - 200;
+    }
+    AttachedSounds[i].patch = sound;
+    float radius = 300.0f;
+    int maxVol = 80;
+    if (sound == 201) {
+        cBENewRaceInterface* race =
+            static_cast<cBENewRaceInterface*>(cAudioInterface::getBE()->getInterface(kInt_Newrace));
+        if (race->getLocation()->locationID == 8) {
+            radius = 400.0f;
+            maxVol = 50;
+        }
+    }
+    static_cast<cBankSys*>(this)->SFX_Begin(bank, patch);
+    GetStreamSys()->OPTS_VolControl(GetCurrAppliedVolumePtr(keVolumeControl_SFX, 0));
+    GetStreamSys()->OPTS_Position(&AttachedSounds[i].pos);
+    GetStreamSys()->OPTS_Radius(radius, -1.0f);
+    GetStreamSys()->OPTS_MapToMaxVol(maxVol);
+    AttachedSounds[i].handle = func_002906B8();
+}
+#endif
 
 INCLUDE_ASM("sound/ssxSFX", DetachSound__9cSSXAudioP15tInstanceRecordii);
 #ifdef SKIP_ASM
