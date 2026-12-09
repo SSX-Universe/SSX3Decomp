@@ -9,7 +9,8 @@ typedef struct ProtoPingRefT ProtoPingRefT;
 
 // A ping reply (DirtySock). Only the member used by decompiled code is named. Size 0x10.
 typedef struct ProtoPingResponseT {
-    /* 0x0 */ char Unknown00[0x8];
+    /* 0x0 */ int Unknown00; // the round trip time in milliseconds
+    /* 0x4 */ int Unknown04; // the address that answered
     /* 0x8 */ int Unknown08; // the request's sequence number, as ProtoPingRequestServer returns it
     /* 0xC */ char Unknown0C[0x4];
 } ProtoPingResponseT;

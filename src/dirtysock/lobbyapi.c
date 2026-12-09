@@ -282,6 +282,87 @@ void _LobbyApiUpdateDispLists(LobbyApiRefT* ref)
 #endif
 
 INCLUDE_ASM("dirtysock/lobbyapi", func_003E7C40);
+#ifdef SKIP_ASM
+// The ping fields of an entry of the room list and of the user list (no source names).
+typedef struct LobbyPingRoomT {
+    /* 0x00 */ char unk00[0x5C];
+    /* 0x5C */ char ping[0x8];
+    /* 0x64 */ int address;
+} LobbyPingRoomT;
+typedef struct LobbyPingUserT {
+    /* 0x00 */ int unk00[2];
+    /* 0x08 */ char name[0x20];
+    /* 0x28 */ char ping[0x8];
+} LobbyPingUserT;
+
+// Unnamed: handles the ping replies (the caller's callback, then the ping text of the matching rooms and users)
+// and the pings that timed out.
+void func_003E7C40(LobbyApiRefT* ref)
+{
+    ProtoPingResponseT response;
+    char data[256];
+    char name[32];
+    LobbyRequestT request;
+    LobbyApiMsgT msg;
+    char record[512];
+    int length;
+    int now;
+
+    while (length = sizeof(data), ProtoPingResponse(ref->ping, data, &length, &response) != 0) {
+        int address = TagFieldGetAddress(TagFieldFind(data, "ORIG"), response.Unknown04);
+
+        TagFieldGetString(TagFieldFind(data, "NAME"), name, sizeof(name), "");
+        if (_LobbyApiDequeuePingRequest(ref, &request, name, address, 0) != 0 && request.callback != 0) {
+            msg.type = 0;
+            msg.kind = 'ping';
+            msg.error = 0;
+            msg.data = record;
+            record[0] = 0;
+            TagFieldSetString(record, sizeof(record), "NAME", name);
+            TagFieldSetNumber(record, sizeof(record), "ADDR", request.address);
+            TagFieldSetNumber(record, sizeof(record), "PING", response.Unknown00);
+            ((void (*)(LobbyApiRefT*, LobbyApiMsgT*, void*))request.callback)(ref, &msg, request.userData);
+        }
+        if (ref->lists[0].hasher != 0) {
+            LobbyPingRoomT* room;
+
+            for (length = 0; (room = DispListIndex(ref->lists[0].list, length)) != 0; length++) {
+                if (room->address == address) {
+                    sprintf(room->ping, "%dms", response.Unknown00);
+                    if (length < DispListShown(ref->lists[0].list)) {
+                        DispListDirty(ref->lists[0].list, 1);
+                    }
+                }
+            }
+        }
+        if (ref->lists[1].hasher != 0) {
+            LobbyPingUserT* user;
+
+            for (length = 0; (user = DispListIndex(ref->lists[1].list, length)) != 0; length++) {
+                if (strcasecmp(user->name, name) == 0) {
+                    sprintf(user->ping, "%dms", response.Unknown00);
+                    DispListDirty(ref->lists[1].list, 1);
+                }
+            }
+        }
+    }
+
+    now = func_003F5D88(ref->aries);
+    while (_LobbyApiDequeuePingRequest(ref, &request, name, -1, now) != 0) {
+        if (request.callback != 0) {
+            msg.type = 0;
+            msg.kind = 'ping';
+            msg.error = -1;
+            msg.data = record;
+            record[0] = 0;
+            TagFieldSetString(record, sizeof(record), "NAME", request.name);
+            TagFieldSetNumber(record, sizeof(record), "ADDR", request.address);
+            TagFieldSetNumber(record, sizeof(record), "PING", 0);
+            ((void (*)(LobbyApiRefT*, LobbyApiMsgT*, void*))request.callback)(ref, &msg, request.userData);
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("dirtysock/lobbyapi", _LobbyApiResetServerIcmpPingState);
 #ifdef SKIP_ASM
