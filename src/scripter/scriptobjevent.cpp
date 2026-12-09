@@ -137,7 +137,8 @@ void cScriptObjEvent::OnInSeqKeyEvent(cScriptPlayerEntity* pEntity, int type, fl
             race->getLocation()->locationID);
     }
 
-    for (int i = 0; i < frame.numWorldScriptEvent; i++) {
+    int i;
+    for (i = 0; i < frame.numWorldScriptEvent; i++) {
         tWorldScriptEvent* event = &frame.pWorldScriptEventArray[i];
         cWScriptMan::TheWScriptMan->runFunc(worldSectionID, event->eventID);
         unsigned int abortScript = event->pCustom->abortScript;
@@ -166,13 +167,13 @@ void cScriptObjEvent::OnInSeqKeyEvent(cScriptPlayerEntity* pEntity, int type, fl
     }
 
     cSSXAudio* audio = cAudioInterface::bxAudio();
-    for (int i = 0; i < frame.numMusicEvent; i++) {
+    for (i = 0; i < frame.numMusicEvent; i++) {
         tMusicEvent* music = &frame.pMusicEventArray[i];
         if (music->eventID != 0xFF) {
             audio->func_0028E8C0(music->eventID, 0);
         }
     }
-    for (int i = 0; i < frame.numSpeechEvent; i++) {
+    for (i = 0; i < frame.numSpeechEvent; i++) {
         tSpeechEvent* speech = &frame.pSpeechEventArray[i];
         if (speech->eventID != 0x11) {
             if (speech->eventID == 0x10) {
@@ -185,7 +186,7 @@ void cScriptObjEvent::OnInSeqKeyEvent(cScriptPlayerEntity* pEntity, int type, fl
     }
 
     if (key & 2) {
-        for (int i = 0; i < 4; i++) {
+        for (i = 0; i < 4; i++) {
             if (mSounds[i].soundHandle >= 0) {
                 mSounds[i].endSound = true;
             }
