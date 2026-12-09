@@ -404,15 +404,6 @@ and initialiser list, an empty inline cLunoVM ctor, and declaring the table befo
   vector is read back from memory), nested blocks and local order (these fixed the stack slots), store order of
   the factor's components, `scale *= s` before and after.
 
-## visualfx/splashfx: render__5tDropR8t2Vector (71.87%; 76.47% before -fforce-addr)
-
-Same behaviour as retail. What differs: the argument set-up for the cGraphicsMan slot 79 quad draw is scheduled
-differently (retail loads D_004A5B80 after the position loads and before the stores, and multiplies by the
-degrees-to-radians factor in the call delay slot), so registers shift (4 bytes shorter). Tried: fade in its
-own variable or reused, rotation in a local or inline in the call, t4Vector built in a local, from a
-t2Vector local or from mPosition + offset, graphics manager pointers in locals.
-Under -fforce-addr (Opus 2): computing the rotation before the colour fade gives 71.87% (inline it was 64.79%). What is left: retail loads D_004A5B80 late (after the position loads), which leaves a7 free for this, and does the deg2rad multiply in the call delay slot. Ours loads D_004A5B80 early into a7 and keeps this in t4. Tried: a t2Vector or t4Vector position local, deg2rad in a local, offset + mPosition.
-
 ## cChunkResolve::cChunkResolve (world/chunkresolve, 0x003AA2F0) - 87.14%
 
 `__13cChunkResolve`. Same behaviour. Retail stores 0xFFFFFFFF to `dummy.Collide.InstanceScriptId` through the
@@ -929,10 +920,6 @@ reloads y through the vector's address; ours still has it in a register. Tried: 
 off &x, a source pointer, swapped stores, *(&y)), assigning a t2Vector, copying first, spelling out the length,
 a named unit vector, vector * float. `component()` stands for the PSP's reference-returning t2vect::x()/y(); it
 is what makes retail's reloads of the random state.
-
-## visualfx/splashfx: `render__8tCrystalR8t2Vector` (85.60%)
-Same cause as render__5tDropR8t2Vector: ours loads D_004A5B80 early, which shifts the registers; retail also
-loads mAge before mDeath. Tried: an inline wrapper around the slot 79 call (worse).
 
 ## visualfx/splashfx: `update__14cSplashManager` (96.42%)
 What differs: `this` and the loop's byte offset swap s0/s1, the 0.036f load comes after the 59.999996f one at a
