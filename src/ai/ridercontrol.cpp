@@ -121,16 +121,18 @@ INCLUDE_ASM("ai/ridercontrol", isChangeFakieGround__6cRider);
 #ifdef SKIP_ASM
 bool cRider::isChangeFakieGround()
 {
-    float limit = 400.0f / 3.6f;
-    if (Brake.Value == 0.0f && !(-limit < Velocity * SlipDir)) {
-        tquat rotated = tquat(0.0f, getUp()) * Orientation.Q;
-        t4Vector t;
-        t = Orientation.Q = rotated;
-        updateOrientationImplicit();
-        doChangeFakie();
-        return true;
+    float limit = kph2cps(4.0f);
+    if (Brake.Value != 0.0f) {
+        return false;
     }
-    return false;
+    if (Velocity * SlipDir > -limit) {
+        return false;
+    }
+    tquat rotated = tQuaternion(0.0f, t3Vector(getUp())) * Orientation.Q;
+    Orientation.Q = rotated;
+    updateOrientationImplicit();
+    doChangeFakie();
+    return true;
 }
 #endif
 
@@ -220,26 +222,24 @@ INCLUDE_ASM("ai/ridercontrol", doRailslideModeOrientation__6cRider);
 // front-side and back-side grinds.
 void cRider::doRailslideModeOrientation()
 {
-    tquat rotated1, rotated2, rotated3;
-    t4Vector t1, t2, t3;
     if (RailslideMode == kRSM_Fakie) {
         if (!IsRidingFakie) {
-            rotated1 = tquat(0.0f, getUp()) * Orientation.Q;
-            t1 = Orientation.Q = rotated1;
+            tquat rotated = tQuaternion(0.0f, t3Vector(getUp())) * Orientation.Q;
+            Orientation.Q = rotated;
             updateOrientationImplicit();
             doChangeFakie();
         }
     } else if (RailslideMode == kRSM_Riding) {
         if (IsRidingFakie) {
-            rotated2 = tquat(0.0f, getUp()) * Orientation.Q;
-            t2 = Orientation.Q = rotated2;
+            tquat rotated = tQuaternion(0.0f, t3Vector(getUp())) * Orientation.Q;
+            Orientation.Q = rotated;
             updateOrientationImplicit();
             doChangeFakie();
         }
     } else {
         if (IsRidingFakie) {
-            rotated3 = tquat(0.0f, getUp()) * Orientation.Q;
-            t3 = Orientation.Q = rotated3;
+            tquat rotated = tQuaternion(0.0f, t3Vector(getUp())) * Orientation.Q;
+            Orientation.Q = rotated;
             updateOrientationImplicit();
             doChangeFakie();
         }
