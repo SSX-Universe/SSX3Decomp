@@ -9488,6 +9488,7 @@ purge__23cCubicSplineInterpolant = 0x0031D790; //type:func
 addPoint__23cCubicSplineInterpolantff = 0x0031D7E0; //type:func
 calculateSplines__23cCubicSplineInterpolant = 0x0031D8B0; //type:func
 evaluate__23cCubicSplineInterpolantf = 0x0031DEE0; //type:func
+SpewSplineNumbers__23cCubicSplineInterpolant = 0x0031E190; //type:func
 largebin_index__FUi = 0x0031E1D8; //type:func
 malloc_init_state__FP12malloc_state = 0x0031E260; //type:func
 sYSMALLOc__14cDynamicMemManUiP12malloc_state = 0x0031E2D8; //type:func
