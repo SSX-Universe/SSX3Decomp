@@ -19,7 +19,7 @@ typedef struct {
 
 void func_003CB1A8();
 int func_003CE0E0(int source);
-int func_003CE378(int value);
+int SNDPKTPLAYI_voicetopackethandle(int value);
 int SNDI_getb__FPvi(void* data, int size);
 
 // Sets up a reader over a data block: the header byte pair at +1 gives a size (doubled), the next four bytes
@@ -29,7 +29,7 @@ int func_003CB280(tUnknown003CB280* self, unsigned char* data, int source)
     self->Unknown00 = func_003CB1A8;
     self->Unknown04 = 0;
     if (source >= 0) {
-        self->Unknown20 = func_003CE378(func_003CE0E0(source));
+        self->Unknown20 = SNDPKTPLAYI_voicetopackethandle(func_003CE0E0(source));
     } else {
         self->Unknown20 = -1;
     }

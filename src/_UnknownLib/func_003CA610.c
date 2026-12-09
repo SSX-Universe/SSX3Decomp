@@ -28,7 +28,7 @@ typedef struct {
 void func_003CA460();
 void func_003CA5E8();
 int func_003CE0E0(int id);
-int func_003CE378(int id);
+int SNDPKTPLAYI_voicetopackethandle(int id);
 int func_003CE118(int id);
 int func_003CCEF0(int size);
 void* func_003CCF40(int handle);
@@ -37,7 +37,7 @@ void func_003CA610(tUnknown003CA610* object, const tUnknown003CA610Source* sourc
 {
     object->Unknown00 = func_003CA460;
     object->Unknown04 = func_003CA5E8;
-    object->Unknown30 = func_003CE378(func_003CE0E0(source->Unknown1C));
+    object->Unknown30 = SNDPKTPLAYI_voicetopackethandle(func_003CE0E0(source->Unknown1C));
     object->Unknown38 = func_003CE118(source->Unknown1C);
     object->Unknown2C = source->Unknown24;
     object->Unknown20 = 0;
