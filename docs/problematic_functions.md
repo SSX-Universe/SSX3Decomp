@@ -852,9 +852,6 @@ the pending vector.h constraint changes.
 
 - `setupEmitter__25cBaseClass_DynamicEmitterPC13tParticleDataf` (97.53%): retail converts `fCeil(life * 60.0f)` to
   an int a second time for the store; GCC reuses the first conversion.
-- `setVelocity__16tParticleEmitterRC8t4Vectorf` (92.14%, 90.33% before the non-volatile operator/): retail loads
-  Zero's address and the 1.5 factor after the normalise (ours now hoists them above it), and stores Vr1 before its
-  stack copy.
 - `setupEmitter__16tParticleEmitterRC8t4MatrixPC13tParticleDataR9tBoundBoxf` (97.58%): the PSP statements in order
   (setSize, setLife, seed or randomize, stopMotion, Position/Xr0/Xr1 from transform, V0/Vr0-Vr2 divided by Damp,
   setColour with 128 * the colours, setTime, calcBoundBox). Left: the loads of the second and fourth colour vectors
