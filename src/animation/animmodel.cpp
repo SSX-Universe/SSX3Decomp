@@ -42,12 +42,15 @@ INCLUDE_ASM("animation/animmodel", _$_10cAnimModel);
 cAnimModel::~cAnimModel()
 {
     cGraphicsMan* graphics = D_004A5B80;
+    int i;
+    int part;
+    int variant;
     delete[] InvDefaultMatrices;
     if (ModelRefs != 0) {
         for (int lod = 0; lod < 4; lod++) {
             delete[] reinterpret_cast<char*>(MatrixTable[lod].Table);
-            for (int part = 0; part < NumModelParts; part++) {
-                for (int variant = 0; variant < MaxModelVariants; variant++) {
+            for (part = 0; part < NumModelParts; part++) {
+                for (variant = 0; variant < MaxModelVariants; variant++) {
                     delete[] ModelRefs[part].ModelLOD[lod].Variants[variant].BlendTable.Table;
                     graphics->PurgeCharModel(ModelRefs[part].ModelLOD[lod].Variants[variant].Header);
                     delete[] ModelRefs[part].ModelLOD[lod].Variants[variant].Header;
@@ -57,7 +60,7 @@ cAnimModel::~cAnimModel()
         }
     }
     if (TextureRefs != 0) {
-        for (int i = 0; i < NumTextureRefs; i++) {
+        for (i = 0; i < NumTextureRefs; i++) {
             if (TextureRefs[i].TextureID >= 0) {
                 graphics->RemoveTexture(TextureRefs[i].TextureID);
             }
