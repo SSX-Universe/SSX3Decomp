@@ -79,7 +79,7 @@ public:
     void func_0019BC90(); // places the scroll thumb
     void func_0019BD48(int unknown);
     void func_0019BE80(); // looks the selected item's price up
-    void func_0019BFE8();
+    void update3DPositions(); // PSP name
     void func_0019C7E8(tUnknownEquipItem* item); // opens the buy popup
     void updateHeading(int unknown);
     bool isEquipMode(); // descriptive name (mMode == 1), after switchEquipMode
