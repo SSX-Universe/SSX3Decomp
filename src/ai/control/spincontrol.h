@@ -33,6 +33,16 @@ struct tSpinCmd {
 // CurrentGrab to -1 at 0x08 and MaxSpinAngVel/MaxFlipAngVel at 0x38/0x3C. Size 0x58.
 class cSpinControlState {
 public:
+    // Where the current grab is (PSP names).
+    enum eGrabState {
+        kGS_Start = 0,
+        kGS_Locked = 1,
+        kGS_Hold = 2,
+        kGS_TweakLocked = 3,
+        kGS_TweakHold = 4,
+        kGS_Over = 5,
+    };
+
     /* 0x00 */ int AirAdjState; // eAirAdjState in the PSP build
     /* 0x04 */ int GrabState; // eGrabState in the PSP build
     /* 0x08 */ int CurrentGrab;

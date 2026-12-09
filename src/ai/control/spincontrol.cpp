@@ -7,6 +7,10 @@
 #include "animation/animsequencer.h"
 #include "be/be.h"
 #include "be/beintstat.h"
+#include "be/beintbagt.h"
+#include "ai/ridermetrix.h"
+#include "sound/audiointerface.h"
+#include "sound/ssxaudio.h"
 
 INCLUDE_ASM("ai/control/spincontrol", gainFocus__12cSpinControl13eControlState);
 #ifdef SKIP_ASM
@@ -147,6 +151,135 @@ float cSpinControl::calcFlipAxisWeight() const
 #endif
 
 INCLUDE_ASM("ai/control/spincontrol", isGrabPlaying__12cSpinControlib);
+#ifdef SKIP_ASM
+// Steps the grab, tweak and uber animations through their states for the grab the input asks for (-1 for none),
+// scoring the holds and releases; true while a grab, tweak or uber animation is playing.
+bool cSpinControl::isGrabPlaying(int grab, bool unknown)
+{
+    float speedScale = getGrabAnimSpeedScale();
+    cBEBAGTInterface* bagt = static_cast<cBEBAGTInterface*>(cBE::getBE()->getInterface(kInt_BAGT));
+    bool secondUber = UberState >= eUS_SuperUberCapable;
+
+    if (GrabState == kGS_Start) {
+        if (grab == -1) {
+            if (CurrentGrab != grab) {
+                RiderAnim->getCurrentAnimSequence(kSEQR_Body)->setTimeScale(-1.0f);
+                RiderAnim->play(kAID_AirCycle, false, -1.0f);
+                CurrentGrab = grab;
+            }
+        } else if (CurrentGrab != grab) {
+            CurrentGrab = grab;
+            if (RiderAnim->getCurrentAnimCategory(kSEQR_Body) == kANCAT_Grab) {
+                RiderAnim->play(bagt->getGrabAnim(AIIndex, CurrentGrab), true, -1.0f);
+            } else {
+                RiderAnim->play(bagt->getGrabAnim(AIIndex, CurrentGrab), false, -1.0f);
+            }
+            RiderAnim->getCurrentAnimSequence(kSEQR_Body)->setTimeScale(speedScale);
+        } else if (RiderAnim->getCurrentAnimSequence(kSEQR_Body)->isEventSet(0)) {
+            GrabState = kGS_Locked;
+        }
+    }
+
+    if (GrabState == kGS_Locked && RiderAnim->getCurrentAnimSequence(kSEQR_Body)->isEventSet(1)) {
+        flagEventBoostPowerUp(
+            RiderMetrix->evGrabHold(static_cast<eTrickNameGrab>(bagt->getGrabName(AIIndex, CurrentGrab))), 1);
+        RiderAnim->getCurrentAnimSequence(kSEQR_Body)->setTimeScale(0.0f);
+        if (bagt->getGrabCycleAnim(AIIndex, CurrentGrab) != kAID_Invalid) {
+            RiderAnim->play(static_cast<tAIAnimID>(bagt->getGrabCycleAnim(AIIndex, CurrentGrab)), false, -1.0f);
+            RiderAnim->getCurrentAnimSequence(kSEQR_Graft)->setTimeScale(speedScale);
+        }
+        GrabState = kGS_Hold;
+    }
+
+    if (GrabState == kGS_Hold) {
+        if (grab != CurrentGrab) {
+            flagEventBoostPowerUp(
+                RiderMetrix->evReleaseGrab(static_cast<eTrickNameGrab>(bagt->getGrabName(AIIndex, CurrentGrab))), 1);
+            RiderAnim->blendOutAll(kSEQR_Graft, 0.33f);
+            RiderAnim->getCurrentAnimSequence(kSEQR_Body)->setTimeScale(speedScale);
+            GrabState = kGS_Over;
+        } else if (unknown) {
+            RiderAnim->blendOutAll(kSEQR_Graft, 0.1f);
+            RiderAnim->blendOutAll(kSEQR_Body, 0.1f);
+            if (UberStateSec == 0.0f || (UbersAllowed & 1) == 0 ||
+                bagt->getUberAnim(AIIndex, CurrentGrab, secondUber) == kAID_Invalid) {
+                RiderAnim->play(bagt->getTweakAnim(AIIndex, CurrentGrab), false, -1.0f);
+            } else {
+                RiderAnim->play(bagt->getUberAnim(AIIndex, CurrentGrab, secondUber), false, -1.0f);
+            }
+            cAudioInterface::bxAudio()->Tweak(this);
+            RiderAnim->getCurrentAnimSequence(kSEQR_Body)->setTimeScale(speedScale);
+            GrabState = kGS_TweakLocked;
+        }
+    }
+
+    if (GrabState == kGS_TweakLocked) {
+        if (grab == CurrentGrab && unknown && RiderAnim->getCurrentAnimSequence(kSEQR_Body)->isEventSet(1)) {
+            RiderAnim->getCurrentAnimSequence(kSEQR_Body)->setTimeScale(0.0f);
+            if (RiderAnim->getCurrentAnimCategory(kSEQR_Body) == kANCAT_Tweak) {
+                flagEventBoostPowerUp(
+                    RiderMetrix->evGrabHold(static_cast<eTrickNameGrab>(bagt->getTweakName(AIIndex, CurrentGrab))), 1);
+                if (bagt->getTweakCycleAnim(AIIndex, CurrentGrab) != kAID_Invalid) {
+                    RiderAnim->play(static_cast<tAIAnimID>(bagt->getTweakCycleAnim(AIIndex, CurrentGrab)), false,
+                                    -1.0f);
+                    RiderAnim->getCurrentAnimSequence(kSEQR_Graft)->setTimeScale(speedScale);
+                }
+            } else {
+                flagEventBoostPowerUp(RiderMetrix->evGrabHold(bagt->getUberName(AIIndex, CurrentGrab, secondUber)), 1);
+                if (bagt->getUberCycleAnim(AIIndex, CurrentGrab, secondUber) != kAID_Invalid) {
+                    RiderAnim->play(bagt->getUberCycleAnim(AIIndex, CurrentGrab, secondUber), false, -1.0f);
+                    RiderAnim->getCurrentAnimSequence(kSEQR_Graft)->setTimeScale(speedScale);
+                }
+            }
+            GrabState = kGS_TweakHold;
+        } else if (RiderAnim->getCurrentAnimSequence(kSEQR_Body)->isEventSet(1) ||
+                   RiderAnim->getCurrentAnimSequence(kSEQR_Body)->isEventSet(3) ||
+                   RiderAnim->getCurrentAnimSequence(kSEQR_Body)->isEventSet(2)) {
+            if (RiderAnim->getCurrentAnimCategory(kSEQR_Body) == kANCAT_Tweak) {
+                flagEventBoostPowerUp(
+                    RiderMetrix->evGrabHold(static_cast<eTrickNameGrab>(bagt->getTweakName(AIIndex, CurrentGrab))), 1);
+                flagEventBoostPowerUp(
+                    RiderMetrix->evReleaseGrab(static_cast<eTrickNameGrab>(bagt->getTweakName(AIIndex, CurrentGrab))),
+                    1);
+            } else {
+                flagEventBoostPowerUp(RiderMetrix->evGrabHold(bagt->getUberName(AIIndex, CurrentGrab, secondUber)), 1);
+                flagEventBoostPowerUp(RiderMetrix->evReleaseGrab(bagt->getUberName(AIIndex, CurrentGrab, secondUber)),
+                                      1);
+            }
+            GrabState = kGS_Over;
+        }
+    }
+
+    if (GrabState == kGS_TweakHold && (grab != CurrentGrab || !unknown)) {
+        if (RiderAnim->getCurrentAnimCategory(kSEQR_Body) == kANCAT_Tweak) {
+            flagEventBoostPowerUp(
+                RiderMetrix->evReleaseGrab(static_cast<eTrickNameGrab>(bagt->getTweakName(AIIndex, CurrentGrab))), 1);
+        } else {
+            flagEventBoostPowerUp(RiderMetrix->evReleaseGrab(bagt->getUberName(AIIndex, CurrentGrab, secondUber)), 1);
+        }
+        RiderAnim->blendOutAll(kSEQR_Graft, 0.33f);
+        RiderAnim->getCurrentAnimSequence(kSEQR_Body)->setTimeScale(speedScale);
+        GrabState = kGS_Over;
+    }
+
+    tAIAnimCategoryID category = RiderAnim->getCurrentAnimCategory(kSEQR_Body);
+    if (GrabState == kGS_Over &&
+        (category == kANCAT_AirCycle || RiderAnim->getCurrentAnimSequence(kSEQR_Body)->isEventSet(3))) {
+        if (category == kANCAT_Uber && unknown && grab != -1 &&
+            bagt->getUberAnim(AIIndex, grab, secondUber) != kAID_Invalid) {
+            CurrentGrab = grab;
+            RiderAnim->blendOutAll(kSEQR_Graft, 0.33f);
+            RiderAnim->play(bagt->getUberAnim(AIIndex, CurrentGrab, secondUber), true, -1.0f);
+            RiderAnim->getCurrentAnimSequence(kSEQR_Body)->setTimeScale(speedScale);
+            GrabState = kGS_TweakLocked;
+        } else {
+            GrabState = kGS_Start;
+            CurrentGrab = -1;
+        }
+    }
+    return category >= kANCAT_Grab && category <= kANCAT_Uber;
+}
+#endif
 
 INCLUDE_ASM("ai/control/spincontrol", initDesSpin__12cSpinControlff);
 #ifdef SKIP_ASM
