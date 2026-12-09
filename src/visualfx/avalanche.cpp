@@ -318,6 +318,12 @@ void cAvalanche::init()
 INCLUDE_ASM("visualfx/avalanche", fixVelocity__14tAvalancheNodeR8t4Vector);
 #ifdef SKIP_ASM
 // An infinity or a quiet NaN.
+// t4vect::x(), y() and z() in the PSP build: element references. As separate inlines they keep the address
+// in its own register, as retail does.
+static inline float& vecX(t4Vector& v) { return v.x; }
+static inline float& vecY(t4Vector& v) { return v.y; }
+static inline float& vecZ(t4Vector& v) { return v.z; }
+
 static inline bool isBadFloat(const float& value)
 {
     unsigned int bits = *reinterpret_cast<const unsigned int*>(&value);
@@ -514,8 +520,8 @@ void tAvalancheNode::calculate(tAvalanche* avalanche)
 
         m_history[i].setRotation(rotation.x, rotation.y, rotation.z, rotation.w * (3.0f / (2.0f * EA::Math::kPi)));
         // The history holds half the movement, limited to 120 units.
-        t4Vector offset((position.x - lastPosition.x) / 2.0f, (position.y - lastPosition.y) / 2.0f,
-                        (position.z - lastPosition.z) / 2.0f, 0.0f);
+        t4Vector offset((vecX(position) - vecX(lastPosition)) / 2.0f, (vecY(position) - vecY(lastPosition)) / 2.0f,
+                        (vecZ(position) - vecZ(lastPosition)) / 2.0f, 0.0f);
         if (~offset > 120.0f) {
             offset = !offset * 120.0f;
         }

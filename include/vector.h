@@ -510,6 +510,8 @@ inline t4Vector& operator-=(t4Vector& a, const t4Vector& b)
     return a;
 }
 
+// noreorder around the store only, as in operator-=: retail keeps the sqc2 out of a following delay slot
+// (tAvalancheNode::calculate, before fixVelocity).
 inline t4Vector& operator*=(t4Vector& a, float scale)
 {
     int bits;
@@ -521,7 +523,10 @@ inline t4Vector& operator*=(t4Vector& a, float scale)
 "
         "vmulx.xyzw $vf5, $vf4, $vf3x
 "
-        "sqc2 $vf5, %0"
+        ".set push\n"
+        ".set noreorder\n"
+        "sqc2 $vf5, %0\n"
+        ".set pop"
         : "=m"(a), "=&r"(bits)
         : "o"(a), "f"(scale)
         : "memory");
