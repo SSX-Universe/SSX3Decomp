@@ -290,7 +290,29 @@ float cPS2GraphicsMan::func_003955A8()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/cPS2GraphicsMan_395288", func_003955B0);
+INCLUDE_ASM("_Unknown/cPS2GraphicsMan_395288", func_003955B0__15cPS2GraphicsManPUlT1b);
+#ifdef SKIP_ASM
+// The body of AddDMAToWorld without the VifPtr step (DevvyDont's cPS2GraphicsMan_AddDMAToWorld, structure only):
+// queues the packet from start to end with the current draw state, unless the defer manager already holds 0xA28.
+void cPS2GraphicsMan::func_003955B0(unsigned long* start, unsigned long* end, bool flag)
+{
+    sDrawState* drawState = m_pCurrentDrawState;
+    cPS2DeferManager* deferMan = mpDeferMan;
+    if (deferMan->mNumSubmitDMA < 0xA28) {
+        drawState->Unknown8 = (drawState->Unknown8 & ~0x1F) | (deferMan->mActivePortIndex & 0x1F);
+        int unknown = deferMan->Unknown69CC0;
+        // The packet is written through the uncached alias of the packet array (address | 0x30000000), so the index
+        // is added to the aliased address.
+        tUnknownDeferPacket* packet = reinterpret_cast<tUnknownDeferPacket*>(
+            (deferMan->mNumSubmitDMA++ << 7) + (reinterpret_cast<unsigned int>(deferMan->Packets) | 0x30000000));
+        packet->DrawState = *drawState;
+        packet->Start = start;
+        packet->End = end;
+        packet->Unknown1C = unknown;
+        packet->Flag = flag;
+    }
+}
+#endif
 
 INCLUDE_ASM("_Unknown/cPS2GraphicsMan_395288", GetDeferMan__C15cPS2GraphicsMan);
 #ifdef SKIP_ASM

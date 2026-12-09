@@ -238,6 +238,8 @@ public:
     void DisableFilter();
     void func_00395580(float brightness);
     float func_003955A8();
+    // Out-of-line copy of AddDMAToWorld without the VifPtr step (unnamed).
+    void func_003955B0(unsigned long* start, unsigned long* end, bool flag);
     cPS2DeferManager* GetDeferMan() const;
     int func_003956D8();
     void SetLightMats(const tLightMats& mats);
