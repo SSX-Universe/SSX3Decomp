@@ -11,12 +11,12 @@ Snapshot as of 2026-12-10.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 13,101 | 93.15% |
+| Matching | 13,102 | 93.15% |
 | Partial | 410 | 2.92% |
-| Not started | 554 | 3.94% |
+| Not started | 553 | 3.93% |
 | **Total** | **14,065** | |
 
-Code matched: 2,237,392 of 3,138,796 bytes (71.28%).
+Code matched: 2,237,792 of 3,138,796 bytes (71.29%).
 
 Not counted above: 1,041 functions (194,708 bytes) in asm segments with no source file. They are the Sony SDK libraries, the toolchain's libc and libgcc, and hand-written assembly, which stay asm (see the roadmap in AGENTS.md).
 
@@ -455,11 +455,13 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/festatebonusmaterial` | 6 | 0 | 0 | 6 |
 | `fe/festaterelogin` | 6 | 0 | 0 | 6 |
 | `inline/bankmonitor_2B9DE0` | 6 | 0 | 0 | 6 |
+| `inline/bezierman_394B78` | 6 | 0 | 0 | 6 |
 | `inline/computer_143FF0` | 6 | 0 | 0 | 6 |
 | `inline/festate_1DD6A8` | 6 | 0 | 0 | 6 |
 | `inline/festatenetaccount_1E0880` | 6 | 0 | 0 | 6 |
 | `inline/flexrailnode_361578` | 6 | 0 | 0 | 6 |
 | `inline/ovstatemission_220F48` | 6 | 0 | 0 | 6 |
+| `intersect/bxtree` | 6 | 0 | 0 | 6 |
 | `intersect/nash` | 5 | 1 | 0 | 6 |
 | `main/occlude` | 5 | 1 | 1 | 7 |
 | `netgame/netgamelink` | 6 | 0 | 0 | 6 |
@@ -486,7 +488,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `dirtysock/protoping-e` | 5 | 0 | 0 | 5 |
 | `inline/bankmanager_2B9EB0` | 5 | 0 | 0 | 5 |
 | `inline/beintscore_15C738` | 5 | 0 | 0 | 5 |
-| `inline/bezierman_394B78` | 5 | 0 | 0 | 5 |
 | `inline/fepopupscreenpos_1DEDE8` | 5 | 0 | 0 | 5 |
 | `inline/fepopupvideocalibration_1DEB58` | 5 | 0 | 0 | 5 |
 | `inline/fereal_1DCCD8` | 5 | 0 | 0 | 5 |
@@ -498,7 +499,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `inline/scriptobjtransition_284AA8` | 5 | 0 | 0 | 5 |
 | `inline/ssxscriptengine_2849C8` | 5 | 0 | 0 | 5 |
 | `inline/uiengine_1DCBD8` | 5 | 0 | 0 | 5 |
-| `intersect/bxtree` | 5 | 0 | 1 | 6 |
 | `lib/spch/spchrslv` | 5 | 0 | 0 | 5 |
 | `lib/spch/spchrule` | 5 | 0 | 0 | 5 |
 | `luno/lunovm` | 3 | 2 | 1 | 6 |
@@ -1098,7 +1098,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_00393FA8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00393FB0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00394B68` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_00394B70` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003950C0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00396128` | 0 | 1 | 0 | 1 |
 | `_Unknown/func_00396190` | 1 | 0 | 0 | 1 |
@@ -5799,14 +5798,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `func_00394B68()` | Matching | 100.00% | 8 |
-
-### `_Unknown/func_00394B70`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cBezierMan::getBezierMan` | Matching | 0.00% | 8 |
 
 ### `_Unknown/func_00394D50`
 
@@ -12846,7 +12837,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `cBlockMan::isBlock(void *)` | Matching | 100.00% | 32 |
 | `cBlockMan::alloc(int)` | Matching | 100.00% | 96 |
-| `func_00316C60` | Partial | 98.27% | 104 |
+| `cBlockMan::free(void *)` | Partial | 98.27% | 104 |
 | `cBlockMan::init(int, tUnknownBlockPoolDesc const *, int)` | Partial | 96.42% | 408 |
 | `cBlockMan::allignSize(int)` | Matching | 90.00% | 40 |
 
@@ -16793,15 +16784,16 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `inline/bezierman_394B78`
 
-5 matching, 0 partial, 0 not started (5 total)
+6 matching, 0 partial, 0 not started (6 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `cBezierMan::Reset` | Matching | 100.00% | 8 |
-| `cBezierMan::UpdatePatchesCache` | Matching | 100.00% | 8 |
-| `cBezierMan::SetPatchDist(float)` | Matching | 100.00% | 8 |
-| `cBezierMan::GetPatchDist` | Matching | 100.00% | 8 |
-| `cBezierMan::AddPatch(tPatchRecord *, unsigned char const *, int const *, bool, tLightMats *)` | Matching | 100.00% | 40 |
+| `cBezierMan::getBezierMan` | Matching | 0.00% | 8 |
+| `cBezierMan::Reset` | Matching | 0.00% | 8 |
+| `cBezierMan::UpdatePatchesCache` | Matching | 0.00% | 8 |
+| `cBezierMan::SetPatchDist(float)` | Matching | 0.00% | 8 |
+| `cBezierMan::GetPatchDist` | Matching | 0.00% | 8 |
+| `cBezierMan::AddPatch(tPatchRecord *, unsigned char const *, int const *, bool, tLightMats *)` | Matching | 0.00% | 40 |
 
 ### `inline/boardpresscontrol_141728`
 
@@ -17466,11 +17458,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_001DD778` | Matching | 100.00% | 136 |
 | `cFEState::cFEState(void)` | Matching | 0.00% | 56 |
 | `cFEState::cFEState(cUIEngine *)` | Matching | 0.00% | 56 |
 | `cFEState::cFEState(cUIEngine *, cUIState *)` | Matching | 0.00% | 56 |
 | `cFEState::~cFEState(void)` | Matching | 0.00% | 40 |
+| `cFEState::setControllerFilter(char)` | Matching | 0.00% | 136 |
 | `cFEState::setControllerMask(char, char)` | Matching | 0.00% | 64 |
 
 ### `inline/festatebackground_1DE558`
@@ -20726,12 +20718,13 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `intersect/bxtree`
 
-5 matching, 0 partial, 1 not started (6 total)
+6 matching, 0 partial, 0 not started (6 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `bxSphereTree::operator=(bxSphereTree const &)` | Matching | 100.00% | 224 |
 | `bxSphereTree::IsRiderTreeCollision(cRiderSphereTree const *, t4Vector &, t4Vector &)` | Matching | 100.00% | 280 |
+| `bxSphereTree::drawLeaves(int, t4Vector const &, int, int)` | Matching | 98.99% | 400 |
 | `bxSphereTree::Load(unsigned char *, int)` | Matching | 98.91% | 368 |
 | `bxSphereTree::Is2SidedTriCollision(t4Vector const &, t4Vector const &, t4Vector const &, t4Vector const &, t4Vector &, t4Vector &)` | Matching | 98.75% | 320 |
 | `bxSphereTree::Draw` | Matching | 95.83% | 96 |
