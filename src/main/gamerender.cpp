@@ -304,6 +304,106 @@ void FrustumIntersector::AddAllTypedInside(CellClipT* cells, int count)
 #endif
 
 INCLUDE_ASM("main/gamerender", __cl__C15FrustumCallbackRCQ24nash4CellRCQ24nash7CellKey);
+#ifdef SKIP_ASM
+// The corners of a nash cell's box in cell units, grown by 0.2 of a cell on each side (data split
+// _Unknown/func_0022A830).
+extern t4Vector D_00442130[2];
+
+// A cell's bounding sphere: its middle, with a radius of 0.7 * sqrt(3) cell sizes.
+static inline void cellSphere(t4Vector& sphere, const nash::CellKey& key)
+{
+    t4Vector s;
+    float size = ipow2f(key.level);
+    s.w = size * 1.2124355f;
+    s.x = (key.x + 0.5f) * size;
+    s.y = (key.y + 0.5f) * size;
+    s.z = (key.z + 0.5f) * size;
+    sphere = s;
+}
+
+// The box clip code from the codes vu0Micro570Cell left: 1 outside, 2 crossing, 0 inside.
+static inline void clipResult(int& clip)
+{
+    int vi1;
+    int vi2;
+    vu0Micro570Result(vi1, vi2);
+    if (vi2 != 0) {
+        clip = 1;
+    } else if (vi1 != 0) {
+        clip = 2;
+    } else {
+        clip = 0;
+    }
+}
+
+// Sorts a cell's sphere against the curtains in mask: 0 when a curtain hides it, 2 when it crosses one, else 1.
+// Curtains the sphere is wholly clear of are dropped from mask.
+static inline int curtainTest(cOcclusionMan& om, unsigned int& mask, const t4Vector& sphere)
+{
+    int result = 1;
+    for (int i = 0; i < om.m_iNumActive; i++) {
+        unsigned int bit = 1 << i;
+        if (mask & bit) {
+            int code = vu0Micro948(om.m_InView[i].pVis->Unknown50, sphere);
+            if (code == 0) {
+                return 0;
+            }
+            if (code == 2) {
+                result = 2;
+            } else {
+                mask &= ~bit;
+            }
+        }
+    }
+    return result;
+}
+
+// Sorts one cell against the view (DevvyDont FrustumCallback_operatorCall): unless its parent was wholly inside,
+// the cell's box goes through the VU0 frustum clip (0 inside, 1 outside, 2 crossing), and with curtains in the
+// mask its sphere is tested against them. Inside cells go to the frustum intersector's inside list and their
+// children are all inside; crossing cells go to the crossing list and their children are tested again.
+void FrustumCallback::operator()(const nash::Cell& cell, const nash::CellKey& key) const
+{
+    int box[4];
+    t4Vector sphere;
+    unsigned int mask = vismask;
+    int clip;
+    if (unknown) {
+        clip = 0;
+        if (mask != 0) {
+            cellSphere(sphere, key);
+        }
+    } else {
+        box[0] = key.x;
+        box[1] = key.y;
+        box[2] = key.z;
+        box[3] = (key.level + 127) << 23;
+        vu0Micro570Cell(box, D_00442130, frustumintersector.clipmatrix);
+        if (mask != 0) {
+            cellSphere(sphere, key);
+        }
+        clipResult(clip);
+    }
+    bool outside = clip == 1;
+    if (outside) {
+        return;
+    }
+    if (mask != 0 && curtainTest(occlusionman, mask, sphere) == 0) {
+        return;
+    }
+    if (clip == 0) {
+        frustumintersector.cellsinside[frustumintersector.numcellsinside].pCell = &cell;
+        frustumintersector.cellsinside[frustumintersector.numcellsinside].uVisMask = mask;
+        frustumintersector.numcellsinside++;
+        cell.traverse(FrustumCallback(frustumintersector, occlusionman, mask, true), key);
+    } else if (clip == 2) {
+        frustumintersector.cellscrossing[frustumintersector.numcellscrossing].pCell = &cell;
+        frustumintersector.cellscrossing[frustumintersector.numcellscrossing].uVisMask = mask;
+        frustumintersector.numcellscrossing++;
+        cell.traverse(FrustumCallback(frustumintersector, occlusionman, mask, false), key);
+    }
+}
+#endif
 
 INCLUDE_ASM("main/gamerender", __18FrustumIntersectorPQ24nash4NashR13cOcclusionManRC9tBoundBoxP6cWorld);
 #ifdef SKIP_ASM

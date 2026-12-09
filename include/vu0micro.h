@@ -18,6 +18,7 @@
 extern unsigned char D_570[]; // micro subroutine used by cPS2GraphicsMan::ClipBoundBox (vu0Micro570)
 extern unsigned char D_6E0[]; // micro subroutine used by gIsPointInsideTri
 extern unsigned char D_828[]; // micro subroutine used by cOcclusionMan::isSphereOccluded (vu0Micro828)
+extern unsigned char D_948[]; // micro subroutine used by FrustumCallback (vu0Micro948)
 
 // Helpers go below, one per micro subroutine, named after the address until it has a real name, e.g.
 //   inline int vu0Micro6E0(const t4Vector& a, const t4Vector& b, const t4Vector& c, const t4Vector& d);
@@ -105,6 +106,66 @@ inline int vu0Micro828(const t4Vector* planes, const t4Vector& sphere)
                    "r"(entry)
                  : "memory"); // isSphereOccluded's loop rereads m_iNumActive after each call, as retail does
     return result;
+}
+
+// Micro subroutine 0x948: sorts a sphere against one vis curtain's planes (FrustumCallback). In: vf1-vf5 = the five
+// quadwords at planes, vf6 = the sphere. Out: vi1 (0 = hidden by the curtain, 2 = crossing it, else clear of it).
+inline int vu0Micro948(const t4Vector* planes, const t4Vector& sphere)
+{
+    int entry = reinterpret_cast<int>(D_948) >> 3;
+    int result;
+    asm volatile("lqc2 $vf1, %1\n"
+                 "lqc2 $vf2, %2\n"
+                 "lqc2 $vf3, %3\n"
+                 "lqc2 $vf4, %4\n"
+                 "lqc2 $vf5, %5\n"
+                 "lqc2 $vf6, %6\n"
+                 "ctc2.ni %7, $vi27\n"
+                 "vnop\n"
+                 "vnop\n"
+                 "vcallmsr $vi27\n"
+                 "cfc2.i %0, $vi1"
+                 : "=r"(result)
+                 : "m"(planes[0]), "m"(planes[1]), "m"(planes[2]), "m"(planes[3]), "m"(planes[4]), "m"(sphere),
+                   "r"(entry)
+                 : "memory");
+    return result;
+}
+
+// Micro subroutine 0x570 (vu0Micro570's box clip) started through the immediate (vcallms) on a nash cell: VU0
+// turns the cell key's x, y and z into floats and builds the box itself, min = (key + corners[0]) * size and
+// max = (key + corners[1]) * size, with the cell size (a float) in key[3]. The micro program runs while the EE
+// goes on; vu0Micro570Result picks up its codes.
+inline void vu0Micro570Cell(const int* key, const t4Vector* corners, const t4Matrix& m)
+{
+    asm volatile("lqc2 $vf1, 0x0(%0)\n"
+                 "lqc2 $vf2, 0x0(%1)\n"
+                 "lqc2 $vf3, 0x10(%1)\n"
+                 "vitof0.xyz $vf1, $vf1\n"
+                 "lqc2 $vf10, 0x0(%2)\n"
+                 "lqc2 $vf11, 0x10(%2)\n"
+                 "lqc2 $vf12, 0x20(%2)\n"
+                 "lqc2 $vf13, 0x30(%2)\n"
+                 "vmulaw.xyz ACC, $vf1, $vf1w\n"
+                 "vmaddw.xyz $vf15, $vf2, $vf1w\n"
+                 "vmulaw.xyz ACC, $vf1, $vf1w\n"
+                 "vmaddw.xyz $vf16, $vf3, $vf1w\n"
+                 "vcallms 0x570"
+                 :
+                 : "r"(key), "r"(corners), "r"(&m)
+                 : "memory");
+}
+
+// The codes the last vu0Micro570Cell test left in vi1 and vi2.
+inline void vu0Micro570Result(int& vi1, int& vi2)
+{
+    int out1;
+    int out2;
+    asm volatile("cfc2.i %0, $vi1\n"
+                 "cfc2.ni %1, $vi2"
+                 : "=r"(out1), "=r"(out2));
+    vi1 = out1;
+    vi2 = out2;
 }
 
 // Micro subroutine 0xEF0, called through the immediate (vcallms): tests the bounding sphere against the frustum
