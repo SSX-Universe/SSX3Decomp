@@ -8250,6 +8250,7 @@ func_002D21D0__FPPUcf = 0x002D21D0; //type:func
 func_002D2210__FPPUcUi = 0x002D2210; //type:func
 func_002D2248__FPPUcPCf = 0x002D2248; //type:func
 func_002D22A8__FPPUcPCf = 0x002D22A8; //type:func
+func_002D2368__FPPUcPCf = 0x002D2368; //type:func
 func_002D23C8__FPPcc = 0x002D23C8; //type:func
 get_float__FPPcRf = 0x002D2510; //type:func
 get_uint__FPPcRUi = 0x002D2558; //type:func
