@@ -107,6 +107,8 @@ public:
         /* 0x210 */ t4Vector Unknown210; // cPS2GraphicsMan::Unknown58F0
         /* 0x220 */ tUnknownScissor Scissor;
         /* 0x228 */ int ScissorIndex; // the defer manager's mActivePortIndex
+
+        sViewportStack& operator=(const sViewportStack& other); // the implicit one, out of line
     };
 
     cPS2GraphicsMan(); // cGraphicsMan::construct allocates it (0x75E0 bytes, tag "PS2GraphicsMan")
