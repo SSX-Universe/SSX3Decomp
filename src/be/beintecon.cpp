@@ -140,25 +140,25 @@ bool cBEEconInterface::buyAttribute(int profile, eBECharacters character, int at
     int money = cBELibrary::profileLib[profile][character].mMoney;
     signed char* level = 0;
     switch (attribute) {
-    case 0:
+    case kATTRIB_SPEED:
         level = &cBELibrary::profileLib[profile][character].statDB.cSpeed;
         break;
-    case 1:
+    case kATTRIB_ACCEL:
         level = &cBELibrary::profileLib[profile][character].statDB.cAccel;
         break;
-    case 2:
+    case kATTRIB_TRICK:
         level = &cBELibrary::profileLib[profile][character].statDB.cTrick;
         break;
-    case 3:
+    case kATTRIB_EDGING:
         level = &cBELibrary::profileLib[profile][character].statDB.cEdging;
         break;
-    case 4:
+    case kATTRIB_SPIN:
         level = &cBELibrary::profileLib[profile][character].statDB.cSpin;
         break;
-    case 5:
+    case kATTRIB_TOUGH:
         level = &cBELibrary::profileLib[profile][character].statDB.cToughness;
         break;
-    case 6:
+    case kATTRIB_STAB:
         level = &cBELibrary::profileLib[profile][character].statDB.cStability;
         break;
     }

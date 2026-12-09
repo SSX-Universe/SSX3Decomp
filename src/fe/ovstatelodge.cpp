@@ -490,8 +490,8 @@ void cFEStateLodgeRiderDetail::onWidgetEvent(cUIThing* widget, unsigned int even
 
 INCLUDE_ASM("fe/ovstatelodge", __17cFEStateBuyAttribP9cUIEngine);
 #ifdef SKIP_ASM
-// The attribute each of the seven levels is read from (stat ids, in the order of the PSP arrays).
-extern const int D_004780B0[7];
+// The attribute each of the seven levels is read from: ACCEL, EDGING, SPEED, SPIN, STAB, TOUGH, TRICK (alphabetical).
+extern const int D_004780B0[kATTRIB_NUM];
 
 cFEStateBuyAttrib::cFEStateBuyAttrib(cUIEngine* engine) : cFEState(engine)
 {
@@ -500,7 +500,7 @@ cFEStateBuyAttrib::cFEStateBuyAttrib(cUIEngine* engine) : cFEState(engine)
     mCtrlBits = static_cast<cFECustom*>(getEngine()->getCustomInterface())->getPlayerCtrlMask(0);
     cBEStatInterface* stats = static_cast<cBEStatInterface*>(cBE::getBE()->getInterface(kInt_Stat));
     MEM_fill(mPotentialExperience, 0, sizeof(mPotentialExperience));
-    for (int i = 0; i < 7; i++) {
+    for (int i = 0; i < kATTRIB_NUM; i++) {
         mExperience[i] = stats->getStatFromProfile(0, D_004780B0[i]);
         mExperienceLevel[i] = static_cast<char>(stats->getStatFromProfile(0, D_004780B0[i]) / 5);
     }
@@ -699,7 +699,7 @@ INCLUDE_ASM("fe/ovstatelodge", updateLevels__17cFEStateBuyAttrib);
 // Each attribute is shown as a level and tenths: five experience points make a level.
 void cFEStateBuyAttrib::updateLevels()
 {
-    for (int i = 0; i < 7; i++) {
+    for (int i = 0; i < kATTRIB_NUM; i++) {
         int level = mExperience[i] / 5;
         if (level > mExperienceLevel[i]) {
             mExperienceLevel[i] = level;
@@ -723,7 +723,7 @@ INCLUDE_ASM("fe/ovstatelodge", updateCostPerLevel__17cFEStateBuyAttrib);
 void cFEStateBuyAttrib::updateCostPerLevel()
 {
     cBEEconInterface* econ = static_cast<cBEEconInterface*>(cBE::getBE()->getInterface(kInt_Economy));
-    for (int i = 0; i < 7; i++) {
+    for (int i = 0; i < kATTRIB_NUM; i++) {
         char name[32];
         sprintf(name, "cost%d", i);
         cUIText* text = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32(name)));
@@ -742,7 +742,7 @@ INCLUDE_ASM("fe/ovstatelodge", updateExperienceDisplay__17cFEStateBuyAttrib);
 // Draws each attribute's experience bar and the bar with the bought experience added.
 void cFEStateBuyAttrib::updateExperienceDisplay()
 {
-    for (int i = 0; i < 7; i++) {
+    for (int i = 0; i < kATTRIB_NUM; i++) {
         char name[32];
         sprintf(name, "Vector%d", i);
         cUIThing* bar = mpScreen->getObjectByHashName(GetHashValue32(name));
@@ -804,13 +804,13 @@ void cFEStateBuyAttrib::func_001F5300()
     hideObjSafe("PopupGroup");
     mpAttribMenu->setFocus(true);
     cBEEconInterface* econ = static_cast<cBEEconInterface*>(cBE::getBE()->getInterface(kInt_Economy));
-    for (int i = 0; i < 7; i++) {
+    for (int i = 0; i < kATTRIB_NUM; i++) {
         for (int level = 0; level < mPotentialExperience[i]; level++) {
             econ->buyAttribute(0, static_cast<eBECharacters>(cBELibrary::getCharacterID(0)), D_004780B0[i]);
         }
     }
     econ->submit();
-    for (int i = 0; i < 7; i++) {
+    for (int i = 0; i < kATTRIB_NUM; i++) {
         mExperience[i] += mPotentialExperience[i];
         mPotentialExperience[i] = 0;
     }

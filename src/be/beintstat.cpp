@@ -52,19 +52,19 @@ char cBEStatInterface::getStatFromProfile(int profile, int stat)
 {
     int character = cBELibrary::getCharacterID(profile);
     switch (stat) {
-    case 0:
+    case kATTRIB_SPEED:
         return cBELibrary::profileLib[profile][character].statDB.cSpeed;
-    case 1:
+    case kATTRIB_ACCEL:
         return cBELibrary::profileLib[profile][character].statDB.cAccel;
-    case 2:
+    case kATTRIB_TRICK:
         return cBELibrary::profileLib[profile][character].statDB.cTrick;
-    case 3:
+    case kATTRIB_EDGING:
         return cBELibrary::profileLib[profile][character].statDB.cEdging;
-    case 4:
+    case kATTRIB_SPIN:
         return cBELibrary::profileLib[profile][character].statDB.cSpin;
-    case 5:
+    case kATTRIB_TOUGH:
         return cBELibrary::profileLib[profile][character].statDB.cToughness;
-    case 6:
+    case kATTRIB_STAB:
         return cBELibrary::profileLib[profile][character].statDB.cStability;
     default:
         return -1;

@@ -4,6 +4,7 @@
 
 #include "common.h"
 #include "fe/festate.h"
+#include "be/belibrary.h"
 
 class cUIScreen;
 class cUIThing;
@@ -33,9 +34,9 @@ public:
     virtual void onWidgetCreate(cUIThing* widget);
 
     /* 0x48 */ cUIScreen* mpScreen;
-    /* 0x4C */ int mExperience[7];
-    /* 0x68 */ int mExperienceLevel[7];
-    /* 0x84 */ int mPotentialExperience[7];
+    /* 0x4C */ int mExperience[kATTRIB_NUM];
+    /* 0x68 */ int mExperienceLevel[kATTRIB_NUM];
+    /* 0x84 */ int mPotentialExperience[kATTRIB_NUM];
     /* 0xA0 */ int mTotalCost;
     /* 0xA4 */ int mBank;
     /* 0xA8 */ int mBuyPrompt; // cleared when the screen opens

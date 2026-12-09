@@ -308,6 +308,19 @@ struct tBEMissionFlags {
     unsigned int bIsShowIcon : 1;
 };
 
+// A rider attribute (PSP names). getStatFromProfile and buyAttribute switch on it, in this order, to the
+// tBEStatDB fields.
+enum eBEAttributes {
+    kATTRIB_SPEED = 0,
+    kATTRIB_ACCEL = 1,
+    kATTRIB_TRICK = 2,
+    kATTRIB_EDGING = 3,
+    kATTRIB_SPIN = 4,
+    kATTRIB_TOUGH = 5,
+    kATTRIB_STAB = 6,
+    kATTRIB_NUM = 7,
+};
+
 // One rider set of attribute levels (PSP layout). Size 0x7.
 struct tBEStatDB {
     /* 0x0 */ signed char cSpeed;
