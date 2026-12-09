@@ -1395,6 +1395,56 @@ void cSSXAudio::WipeoutHit(cRider* rider)
 #endif
 
 INCLUDE_ASM("sound/ssxSFX", WipeoutSlideStart__9cSSXAudioP15cWipeoutControl);
+#ifdef SKIP_ASM
+// The wipeout slide's play callback (a pointer to member kept in .sdata).
+extern tSndPlayCallback D_004A36B0[];
+
+// Starts the rider's wipeout slide loop, unless one is playing. Riders that aren't local humans' own need a
+// camera within 100 units. The volume follows the landing speed.
+void cSSXAudio::WipeoutSlideStart(cWipeoutControl* wipeout)
+{
+    if (wipeout->GetWipeoutSlideHandle() >= 0) {
+        return;
+    }
+    if (wipeout->isComputer() || !wipeout->isLocal()) {
+        if (CameraInRange(wipeout->getPosition(), 100.0f) < 0) {
+            return;
+        }
+    }
+    AudioTable volTable = {
+        { 100.0f, 800.0f, 1200.0f, 1400.0f, 1600.0f },
+        { 127.0f, 127.0f, 127.0f, 127.0f, 127.0f },
+    };
+    int vol = (int)TABLE_Scale(&volTable, wipeout->LastLandSpeed);
+    if (vol > 127) {
+        vol = 127;
+    }
+    if (vol < 0) {
+        vol = 0;
+    }
+    int patch = 0x33; // the PSP uses 0x54
+    bool twoPlayer = false;
+    if (wipeout->isLocalHuman()) {
+        cBE::getBE()->getInterface(kInt_Newrace);
+        if (cBENewRaceInterface::newRace.cGamePath == 2) {
+            twoPlayer = ReplayMode() == 0;
+        }
+    }
+    static_cast<cBankSys*>(this)->SFX_Begin(0, patch);
+    GetStreamSys()->OPTS_Vol(vol);
+    GetStreamSys()->OPTS_VolControl(GetCurrAppliedVolumePtr(keVolumeControl_SFX, 0));
+    GetStreamSys()->OPTS_Position(wipeout->getPositionPointer());
+    GetStreamSys()->OPTS_Viewport(GetClosestCamera(wipeout));
+    GetStreamSys()->OPTS_Ptr(wipeout);
+    GetStreamSys()->OPTS_Callback(D_004A36B0[0]);
+    GetStreamSys()->OPTS_CloseOnEnd(false);
+    if (twoPlayer) {
+        GetStreamSys()->mTwoPlayerPan[GetStreamSys()->mInst] = true;
+        GetStreamSys()->mTwoPlayerSide[GetStreamSys()->mInst] = wipeout->ViewIndex;
+    }
+    wipeout->SetWipeoutSlideHandle(func_002906B8());
+}
+#endif
 
 INCLUDE_ASM("sound/ssxSFX", HandleWipeoutSlide__9cSSXAudioP20cBankMonitorInstancef);
 #ifdef SKIP_ASM
