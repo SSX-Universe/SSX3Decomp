@@ -8,7 +8,11 @@
 
 class cReplayFramePtr;
 
-struct tFinishLineCmd;
+// The finish line command (PSP layout). Size 0x4.
+struct tFinishLineCmd {
+    unsigned int Count : 12;
+    int CruiseTurn : 6;
+};
 
 // The finish line control's saved state (PSP name). Size 0x4.
 class cFinishLineControlState {
