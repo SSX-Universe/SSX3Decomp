@@ -21,7 +21,7 @@ INCLUDE_ASM("fe/fe", _$_3cFE);
 cFE::~cFE()
 {
     delete mpUIEngine;
-    func_0036A020(cGraphicsMan::TheGraphicsMan);
+    cGraphicsMan::TheGraphicsMan->PurgeTextures();
     delete mFXLoader;
 }
 #endif

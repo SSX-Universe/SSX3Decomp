@@ -247,6 +247,7 @@ public:
     // Makes the matrix's weights those of a near-equal matrix in the history, or adds it.
     void AddBlendedMatrix(tMdfBlendedMatrix& matrix);
     void UploadTextures();
+    void PurgeTextures();
     void SetNumViews(int numViews);
     int GetNumViews() const;
     void SetViewIndex(int viewIndex);
@@ -696,9 +697,5 @@ public:
 
 // The graphics manager pointer that its constructor sets (see docs/unnamed_symbols.md).
 extern cGraphicsMan* D_004A5B80;
-
-// Unnamed (see docs/unnamed_symbols.md): follows UploadTextures; cGame::purge calls it where the PSP calls
-// cGraphicsMan::PurgeTextures.
-void func_0036A020(cGraphicsMan* graphics);
 
 #endif /* RENDER_GRAPHICSMAN_H */

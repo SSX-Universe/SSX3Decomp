@@ -539,7 +539,7 @@ void cGame::purge()
     delete BXNash;
     cGraphicsMan::TheGraphicsMan->PurgeCharModels(); // PurgeCharModels in the PSP's purge
     cGraphicsMan::TheGraphicsMan->RemoveTexture(Unknown220);
-    func_0036A020(cGraphicsMan::TheGraphicsMan);
+    cGraphicsMan::TheGraphicsMan->PurgeTextures();
     cIrradianceDataBase::GetTheDataBase().Purge();
     SSXApp->Game = 0;
     delete WorldSound;
