@@ -160,7 +160,7 @@ int tUnknownCrowdInstance::func_002A5D08(cSndPlayOpts& opts, int sound)
         gpCrowdSys->OPTS_VolControl(mVolControl);
         gpCrowdSys->OPTS_ExternalVol(true);
         gpCrowdSys->OPTS_Viewport(Unknown000);
-        gpCrowdSys->OPTS_Callback(reinterpret_cast<tSndPlayCallback>(&tUnknownCrowdInstance::func_002A68B0));
+        gpCrowdSys->OPTS_Callback(&cCrowdSys::func_002A77A8);
         gpCrowdSys->OPTS_Ptr(this);
         gpCrowdSys->OPTS_CloseOnEnd(false);
         slot->mSound->mHandle = reinterpret_cast<cSSXAudio*>(gpCrowdSys)->func_002906B8();
@@ -527,7 +527,7 @@ void cCrowdSys::func_002A7718()
 {
     for (int i = 0; i < mNumInstances; i++)
         mpCrowdInstances[i].func_002A6430(0.0f);
-    BANKMONITOR_DestroyAll(reinterpret_cast<tSndPlayCallback>(&tUnknownCrowdInstance::func_002A68B0));
+    BANKMONITOR_DestroyAll(&cCrowdSys::func_002A77A8);
 }
 #endif
 

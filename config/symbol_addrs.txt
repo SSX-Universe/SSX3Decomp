@@ -7127,6 +7127,7 @@ func_002A7438__9cCrowdSysi = 0x002A7438; //type:func
 func_002A7468__9cCrowdSys = 0x002A7468; //type:func
 func_002A7678__9cCrowdSysi = 0x002A7678; //type:func
 func_002A7718__9cCrowdSys = 0x002A7718; //type:func
+func_002A77A8__9cCrowdSysP20cBankMonitorInstancef = 0x002A77A8; //type:func
 func_002A77C8__FP9cSSXAudioi = 0x002A77C8; //type:func
 __10FileParserPCci = 0x002A77F8; //type:func
 _$_10FileParser = 0x002A7890; //type:func
