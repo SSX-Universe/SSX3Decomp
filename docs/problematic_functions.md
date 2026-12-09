@@ -1653,3 +1653,4 @@ in lib/spch, but only when it reaches MATCH. Functions that already match withou
   (74%). Retail has no entry test (a do-while shape), copies the base into v1, and stores the final 0 into
   `D_004A2760` from `v0` (the loop's exit test, known 0). Same behaviour.
 - Tried: pointer loop with an end local (74%), index loop (82.72%), do-while storing the exit test (76.61%).
+| _Unknown/func_002AE138 | `func_002AE138__FP18tUnknownPathPlayer` | 85.00% | equivalent | Same stores (memset 0x70, then +0x65 = 1, +0x8, +0x0, +0x4, +0x66 and +0x5C = -1). Retail stores +0x5C last, ours schedules it right after the +0x65 store (the statement order only moves the others). Tried: every statement order tried (11 orders), the +0x5C member as unsigned, a pointer, long and float. |
