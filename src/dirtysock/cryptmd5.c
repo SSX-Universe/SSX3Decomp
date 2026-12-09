@@ -164,16 +164,15 @@ void CryptMD5Update(CryptMD5T* pContext, const void* pBuffer, int iLength)
 
 INCLUDE_ASM("dirtysock/cryptmd5", CryptMD5Final);
 #ifdef SKIP_ASM
-// 99.4%: same behaviour, see docs/problematic_functions.md.
 // Pads and finishes the digest, then writes it to pBuffer: 16 raw bytes when iLength is 16, or 32 hex digits
 // and a terminator when iLength is at least 33.
 void CryptMD5Final(CryptMD5T* pContext, void* pBuffer, int iLength)
 {
-    unsigned char* pOut = (unsigned char*)pBuffer;
+    unsigned int uWord = 0;
     unsigned char uPad = 0x80;
     unsigned int uCount;
     int iIndex;
-    unsigned int uWord = 0;
+    unsigned char* pOut = (unsigned char*)pBuffer;
 
     iIndex = pContext->uCount & 63;
     do {
