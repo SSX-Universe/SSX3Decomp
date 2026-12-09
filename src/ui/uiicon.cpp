@@ -31,6 +31,9 @@ void func_00398A60(float& a, float& b)
 }
 #endif
 
+// t4vect::z() in the PSP build: a reference to the element.
+static inline float& vecZ(t4Vector& v) { return v.z; }
+
 INCLUDE_ASM("ui/uiicon", render2D__7cUIIconff);
 #ifdef SKIP_ASM
 // descriptive: x/y-only t3Matrix * t4Vector, w passed through; no PSP, July 17 or EA name (PSP uses
@@ -129,14 +132,13 @@ void cUIIcon::render2D(float x, float y)
     vertices[2].Position += t4Vector(mPosition, 0.0f);
     vertices[3].Position += t4Vector(mPosition, 0.0f);
 
-    tUnknownMenuVertex* vertex = vertices;
-    for (int i = 0; i < 4; i++, vertex++) {
-        vertex->Position.z = 0.0f;
-        vertex->A = static_cast<int>(mColour.A * 128.0f);
-        vertex->R = static_cast<int>(mColour.R * 128.0f);
-        vertex->G = static_cast<int>(mColour.G * 128.0f);
-        vertex->B = static_cast<int>(mColour.B * 128.0f);
-        vertex->Uv.z = 1.0f;
+    for (int i = 0; i < 4; i++) {
+        vecZ(vertices[i].Position) = 0.0f;
+        vertices[i].A = static_cast<int>(mColour.A * 128.0f);
+        vertices[i].R = static_cast<int>(mColour.R * 128.0f);
+        vertices[i].G = static_cast<int>(mColour.G * 128.0f);
+        vertices[i].B = static_cast<int>(mColour.B * 128.0f);
+        vertices[i].Uv.z = 1.0f;
     }
 
     cGraphicsMan::TheGraphicsMan->PushDrawState();
