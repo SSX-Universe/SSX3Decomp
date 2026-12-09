@@ -558,8 +558,7 @@ pointer (92.60%), two pointers (87.08%).
 - bx/memblockman: the TMemContainer<TMemBlock<N>, Count>::alloc instances for the 64/128/256/512-byte pools (0x00320368, 0x003203B8, 0x00320408, 0x00320448) do not come out of the header template: with the free list past 0x8000 GCC orders the two branches the other way (the 16 and 32-byte pools match). Left as asm.
 
 ## fe/festatenetcreate: functions left in asm
-- Left in asm: `func_001B9558` and `func_001BA110` (chains of conditions). Retail builds each step with `movn` from a
-  register holding 1; every form tried here gives `sltu` (best 67%).
+- Partial: `func_001B9558` (a chain of conditions; see its section below). `func_001BA110` matches.
 - Left in asm: `onWidgetPair__17cFEStateLobbyMenuP7cUIPairUi`. When the pair is found, retail loads that channel list's
   entry count and never uses it; the load disappears from every form tried here.
 - `func_001B8860` and `func_001B8890` are methods of the popup with vtable 0x004687D0 (fe/festatenetconfig.h).
@@ -1003,7 +1002,10 @@ intersect/worldsphtree and object/movenode, so it stays volatile. Statement orde
   literal, rect declaration order (fixed the 0x70/0x80 slots), the last-index decrement form.
 ## fe/festatenetcreate: func_001B9558__19cFEStateCreateStep1, func_001BA110__19cFEStateCreateStep1
 
-- **Best:** 59.6% and 67.1%.
+- **Best:** 59.6% (func_001B9558). func_001BA110 matches (2026-12-09).
+- 2026-12-09, func_001BA110 MATCH: `bool ok = a(); bool yes = true; bool r = false; if (ok) { if (b()) r = yes; }
+  bool t = r; r = false; if (t) { if (c()) r = yes; } return r;`. Retail keeps one result variable, loads the 1 once
+  for every `movn`, and tests a copy of the result at each stage. The same form gives func_001B9558 82.9%.
 - **Differs:** both are `&&` chains of bool tests (four account strings non-empty; three member checks); retail
   keeps a 0/1 result per step built with `movn` and branches on it, ours branches directly. func_001AC408
   (cFEUseExistingAccount, 90%) has the same shape. The callees return bool and match, so their types were not changed.
@@ -1015,11 +1017,6 @@ intersect/worldsphtree and object/movenode, so it stays volatile. Statement orde
   loaded with 1 near the top (`li a2,1` / `li s1,1`), which is what stops that fold. A shared `bool yes = true;`
   local used as each stage's value reproduces retail's `li s1,1` and `movn` (but not the result registers), so the
   original has some shared true value there; what it was in the source is not known.
-- 2026-12-08, func_001BA110 at 76.15%: `bool ok = a(); if (ok) { ok = false; if (b()) ok = true; } if (ok) { ok =
-  false; if (c()) ok = true; }` (the cMoviePlayer::init flag form) gives the shared `li s1,1` and the first `movn`;
-  the last stage comes out as `movz s1` and the first test as `beqzl`. Retail starts with `ok = false` and copies the
-  first stages' result (`v0 = v1`) before testing it, as if each stage were an inline returning bool. Tried: separate
-  result bools per stage, `?:` per stage (74%), the redundant `ok = false` inside the first if (61%), `ok2 = ok`.
 ## bx/cubicspline: evaluate__15cCSICubicSplinef 2026-12-06: with `linear = C * dx + D` and `quadratic = B * dx2` locals it is 93.00%: all registers match and only the loads of D and A are in the other order. Ten more orderings of the locals and operands (88.31–93.00%) don't swap them.
 
 - **Best:** 91.1% (`dx = x - X0; dx2 = dx * dx; return dx * A * dx2 + (C * dx + D + B * dx2);`).
