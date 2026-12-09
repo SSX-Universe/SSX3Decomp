@@ -846,7 +846,8 @@ bool cRiderCameraTarget::didPop() const
 
 INCLUDE_ASM("camera/camera", getLandingAngle__C18cRiderCameraTarget);
 #ifdef SKIP_ASM
-// 98.6%: the square root lands in another register (docs/problematic_functions.md).
+// The landing angle: between the land normal and the reversed land velocity (the PSP build calls
+// t4vect::angleInRadians, the same body as the racealgorithms helper, inlined here).
 float cRiderCameraTarget::getLandingAngle() const
 {
     cAirPredictor* predictor = Rider->getAirPredictor();
@@ -858,19 +859,12 @@ float cRiderCameraTarget::getLandingAngle() const
     }
     if (valid) {
         t4Vector dir = velocity * -1.0f;
-        float dirSq = dir * dir;
-        float normalSq = normal * normal;
-        float length = EA::Math::fSqrt(normalSq * dirSq);
+        float length = EA::Math::fSqrt((normal * normal) * (dir * dir));
         if (length < 0.001f) {
             return 0.0f;
         }
         float sine = (normal * dir) / length;
-        if (-1.0f <= sine) {
-            sine = sine <? 1.0f;
-        } else {
-            sine = -1.0f;
-        }
-        return EA::Math::kPi / 2.0f - EA::Math::fASin(sine);
+        return EA::Math::fACos(-1.0f <= sine ? sine <? 1.0f : -1.0f);
     }
     return 0.0f;
 }
