@@ -12,7 +12,7 @@ INCLUDE_ASM("mem/memcontain", MEM_findcontaining);
 void* MEM_findcontaining(const void* address)
 {
     for (int i = 0; i < 64; i++) {
-        MEMCLASS* mem = D_004D2438[i & 0x3F];
+        MEMCLASS* mem = memclass[i & 0x3F];
         if (mem) {
             MEMBLOCK* block = mem->bottomblock;
             block = block->next;

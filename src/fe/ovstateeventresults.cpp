@@ -396,7 +396,7 @@ void cOVState_FINAL_STANDINGS::onWidgetEvent(cUIThing* thing, unsigned int event
 }
 #endif
 
-extern int D_004A213C; // 1 when a platinum medal is shown on the results screen
+extern int gPlatinumMedalShown; // 1 when a platinum medal is shown on the results screen
 
 INCLUDE_ASM("fe/ovstateeventresults", onCreateScreen__21cUnknownOVState473E00);
 #ifdef SKIP_ASM
@@ -442,10 +442,10 @@ void cUnknownOVState473E00::onCreateScreen()
     }
 
     if (rewards->mLastEventMedal == 0 && (heat == 3 || cBENewRaceInterface::newRace.cGameEvent == 4)) {
-        D_004A213C = 1;
+        gPlatinumMedalShown = 1;
         showObjSafe("platinum");
     } else {
-        D_004A213C = 0;
+        gPlatinumMedalShown = 0;
         hideObjSafe("platinum");
     }
     if (rewards->mLastEventMedal == 1 && (heat == 3 || cBENewRaceInterface::newRace.cGameEvent == 4)) {
@@ -550,7 +550,7 @@ int cUnknownOVState473E00::handleEvent(int event, void* data)
 }
 #endif
 
-extern int D_004A213C; // 1 when a platinum medal is shown on the results screen
+extern int gPlatinumMedalShown; // 1 when a platinum medal is shown on the results screen
 
 INCLUDE_ASM("fe/ovstateeventresults", onCreateScreen__21cUnknownOVState473D28);
 #ifdef SKIP_ASM
@@ -600,10 +600,10 @@ void cUnknownOVState473D28::onCreateScreen()
     int medal = cGameModeMan::iRanking[human];
     if (rewards->mLastEventMedal == 0 && (heat == 3 || cBENewRaceInterface::newRace.cGameEvent == 4
                                           || cBENewRaceInterface::newRace.cGameEvent == 5)) {
-        D_004A213C = 1;
+        gPlatinumMedalShown = 1;
         showObjSafe("platinum");
     } else {
-        D_004A213C = 0;
+        gPlatinumMedalShown = 0;
         hideObjSafe("platinum");
     }
     if (rewards->mLastEventMedal == 1 && (heat == 3 || cBENewRaceInterface::newRace.cGameEvent == 5)) {

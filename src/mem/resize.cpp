@@ -8,7 +8,7 @@ void* _MEM_resize(void* data, int size)
 {
     MEMBLOCK* block = reinterpret_cast<MEMBLOCK*>(data) - 1;
     int type = block->type;
-    MEMCLASS* mem = D_004D2438[type & 0x3F];
+    MEMCLASS* mem = memclass[type & 0x3F];
 
     if (mem->hasmutex) {
         MUTEX_lock(&mem->mutex);
@@ -84,6 +84,6 @@ INCLUDE_ASM("mem/resize", MEM_tailsize);
 #ifdef SKIP_ASM
 int MEM_tailsize(const char* unknown, int type)
 {
-    return D_004D2438[type & 0x3F]->infosize;
+    return memclass[type & 0x3F]->infosize;
 }
 #endif

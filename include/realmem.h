@@ -43,7 +43,7 @@ struct MEMCLASS {
 };
 
 // The memory classes by class ID (unnamed; see docs/unnamed_symbols.md).
-extern MEMCLASS* D_004D2438[64];
+extern MEMCLASS* memclass[64];
 
 // The C++ worker behind MEM_allocalign, which passes true for the last argument (meaning unknown).
 void* MEM_allocaligna(const char* name, int size, int align, int offset, int flags, bool unknown);
@@ -94,7 +94,7 @@ void NetFree(void* ptr);
 // The memory flags (class ID) MEM_print prints and allocations use (0x004A2E78).
 extern int mb_default;
 // Called when an allocation finds no block; returning 1 retries it (0x004A2E7C).
-extern int (*D_004A2E7C)(const char* name, int size, int flags);
+extern int (*MEM_allocfailcallback)(const char* name, int size, int flags);
 // Takes a block from the memory class in flags (0: mb_default) whose data plus offset is a multiple of align;
 // null when there is none. The name and the last argument are unused on the PS2.
 void* _MEM_allocaligna(const char* name, int size, int align, int offset, int flags, bool unknown);

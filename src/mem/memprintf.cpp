@@ -22,7 +22,7 @@ void MEM_printclassf(int classID, const char* format, void (*print)(const char* 
     int crc = 0;
     print("Type         Name                      Address        Size      Actual Type  CRC Sentinel\n");
     print("--------------------------------------------------------------------------------------\n");
-    mem = D_004D2438[classID & 0x3F];
+    mem = memclass[classID & 0x3F];
     if (mem == 0) {
         print("Not initialized\n");
         return;

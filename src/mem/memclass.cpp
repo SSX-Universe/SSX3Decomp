@@ -61,7 +61,7 @@ int MEMCLASS_create(int classID, const char* name, MEMCLASS* mem, int size, int 
                   headerSize, flags, bottom, top);
     sprintf(buf, "%s HIGH", name);
     MEM_initblock(top, buf, 0, headerSize, flags | 0x8100, block, 0);
-    D_004D2438[classID & 0x3F] = cls;
+    memclass[classID & 0x3F] = cls;
     MEM_fill(cls, 0, sizeof(MEMCLASS));
     strcpy(cls->name, name);
     cls->bottomblock = bottom;
@@ -93,7 +93,7 @@ INCLUDE_ASM("mem/memclass", MEMCLASS_remove);
 int MEMCLASS_remove(int classID)
 {
     classID &= 0x3F;
-    MEMCLASS** slot = &D_004D2438[classID];
+    MEMCLASS** slot = &memclass[classID];
     MEMCLASS* mem = *slot;
     if (mem == 0) {
         return 0;
@@ -112,7 +112,7 @@ INCLUDE_ASM("mem/memclass", MEMCLASS_purge);
 int MEMCLASS_purge(int classID)
 {
     int result = 1;
-    for (MEMBLOCK* block = D_004D2438[classID & 0x3F]->bottomblock; block && result; block = block->next) {
+    for (MEMBLOCK* block = memclass[classID & 0x3F]->bottomblock; block && result; block = block->next) {
         if (!(block->type & 0xC000)) {
             result = MEM_free(block + 1);
         }
@@ -127,7 +127,7 @@ INCLUDE_ASM("mem/memclass", MEMCLASS_getfree);
 int MEMCLASS_getfree(void)
 {
     int i;
-    for (i = 2; i < 64 && D_004D2438[i] != 0; i++) {
+    for (i = 2; i < 64 && memclass[i] != 0; i++) {
     }
     return i;
 }

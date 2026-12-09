@@ -12,7 +12,7 @@
 #include "util/objectinterface.h"
 
 // The material the crowd meshes are drawn with; its texture is the current animation frame.
-extern tMaterialRecord D_00536690;
+extern tMaterialRecord gCrowdMaterial;
 extern const char D_0047B320[];
 
 INCLUDE_ASM("main/crowdman2d", __11cCrowdMan2d);
@@ -23,13 +23,13 @@ cCrowdMan2d::cCrowdMan2d()
     mRender = func_002DB6D8(operator new(0x10, D_0047B320, 0x20000000, 0));
     mAnim = static_cast<tUnknownCrowdAnim2D*>(func_002DB980(mRender));
     int texture = mAnim->Unknown10;
-    D_00536690.m_sTexture = texture;
-    D_00536690.Unknown02[0] = -1;
-    D_00536690.Unknown02[1] = -1;
-    D_00536690.Unknown02[2] = -1;
-    D_00536690.Unknown08 = 0;
-    D_00536690.Unknown0C = 0x20000;
-    D_00536690.m_TextureFlip.m_iTextureFlip = 0;
+    gCrowdMaterial.m_sTexture = texture;
+    gCrowdMaterial.Unknown02[0] = -1;
+    gCrowdMaterial.Unknown02[1] = -1;
+    gCrowdMaterial.Unknown02[2] = -1;
+    gCrowdMaterial.Unknown08 = 0;
+    gCrowdMaterial.Unknown0C = 0x20000;
+    gCrowdMaterial.m_TextureFlip.m_iTextureFlip = 0;
     func_002292E0();
 }
 #endif
@@ -103,7 +103,7 @@ void cCrowdMan2d::func_002294C8()
 {
     func_002DBAC0(mAnim);
     int texture = mAnim->Unknown10;
-    D_00536690.m_sTexture = texture;
+    gCrowdMaterial.m_sTexture = texture;
     for (int i = 0; i < 40; i++) {
         if (mFlashes[i].Life > 0) {
             mFlashes[i].Life--;
@@ -190,7 +190,7 @@ void cCrowdMan2d::func_00229820(tResourceID id, int mesh, int context)
         if (mesh < model->m_iNumMeshes) {
             tMeshRecord* record = meshes[mesh].m_Mesh.m_pMesh;
             if (context < record->m_iNumContexts) {
-                list[record->m_pContexts[context].m_pContext->m_sMaterialIndex].m_pMaterial = &D_00536690;
+                list[record->m_pContexts[context].m_pContext->m_sMaterialIndex].m_pMaterial = &gCrowdMaterial;
             }
         }
     }

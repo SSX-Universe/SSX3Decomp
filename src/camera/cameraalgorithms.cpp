@@ -218,9 +218,9 @@ void cManualChaseAlgorithm::getRaceCamFinalPhaseData(cRaceCamFinalPhaseData* dat
 INCLUDE_ASM("camera/cameraalgorithms", update__21cManualChaseAlgorithm);
 #ifdef SKIP_ASM
 // The free camera's heading, pitch and distance, kept between updates (see docs/unnamed_symbols.md).
-extern float D_004A127C;
-extern float D_004A1280;
-extern float D_004A1284;
+extern float sManualCamHeading;
+extern float sManualCamPitch;
+extern float sManualCamDistance;
 
 void cManualChaseAlgorithm::update()
 {
@@ -233,23 +233,23 @@ void cManualChaseAlgorithm::update()
     forward *= EA::Math::fAbs(forward);
     side *= EA::Math::fAbs(side);
     zoom *= EA::Math::fAbs(zoom);
-    D_004A127C += forward * 0.05f;
-    if (D_004A127C > 6.2831855f) {
-        D_004A127C -= 6.2831855f;
-    } else if (D_004A127C < 0.0f) {
-        D_004A127C += 6.2831855f;
+    sManualCamHeading += forward * 0.05f;
+    if (sManualCamHeading > 6.2831855f) {
+        sManualCamHeading -= 6.2831855f;
+    } else if (sManualCamHeading < 0.0f) {
+        sManualCamHeading += 6.2831855f;
     }
-    D_004A1280 += side * 0.05f;
-    D_004A1280 = bracket(0.0f, D_004A1280, 1.5079645f);
-    Pitch = D_004A1280;
-    Heading = D_004A127C;
+    sManualCamPitch += side * 0.05f;
+    sManualCamPitch = bracket(0.0f, sManualCamPitch, 1.5079645f);
+    Pitch = sManualCamPitch;
+    Heading = sManualCamHeading;
     t4Vector look;
     calcLookVectorFromPitchAndHeading(&look);
     float scale = zoom * 0.05f + 1.0f;
     look /= ~look;
-    D_004A1284 = bracket(150.0f, D_004A1284 * scale, 850.0f);
+    sManualCamDistance = bracket(150.0f, sManualCamDistance * scale, 850.0f);
     CamTargetPos = setup.TPos;
-    Position = CamTargetPos - look * D_004A1284;
+    Position = CamTargetPos - look * sManualCamDistance;
 }
 #endif
 

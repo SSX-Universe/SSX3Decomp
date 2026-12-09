@@ -1999,7 +1999,7 @@ void cSSXScriptEngine::OnStartScript(cScriptPlayerMain* pPlayer, int scriptIndex
             int numCandidates = 0;
             for (int variation = 0; variation < numVariations; variation++) {
                 tSSXHeaderActor* header = GetSSXActorHeader(entity, variation);
-                int role = D_00482608[header->role];
+                int role = kRoleToFilterEnumMappingTable[header->role];
                 if (role >= 0) {
                     if (header->character == 0 || (header->character & roleBits[role]) != 0) {
                         candidates[numCandidates++] = variation;
@@ -2010,7 +2010,7 @@ void cSSXScriptEngine::OnStartScript(cScriptPlayerMain* pPlayer, int scriptIndex
             }
             if (numCandidates > 0) {
                 entity->SetEntityVariation(candidates[BXrand() % numCandidates]);
-                int role = D_00482608[GetSSXActorHeader(entity)->role];
+                int role = kRoleToFilterEnumMappingTable[GetSSXActorHeader(entity)->role];
                 if (role >= 0) {
                     allRoleBits &= ~roleBits[role];
                     roleBits[role] = 0;
@@ -2986,26 +2986,26 @@ void cSSXScriptEngine::BuildCharacterBitRoleArray(int* roleBits, int arg0, int a
             if (arg0 < 0) {
                 break;
             }
-            roleBits[role] = D_00481BB0[ai->Riders[arg0]->getIdentity()];
+            roleBits[role] = kCharacterMappingTable[ai->Riders[arg0]->getIdentity()];
             break;
         case 1:
             if (arg1 < 0) {
                 break;
             }
-            roleBits[role] = D_00481BB0[ai->Riders[arg1]->getIdentity()];
+            roleBits[role] = kCharacterMappingTable[ai->Riders[arg1]->getIdentity()];
             break;
         case 2:
             if (arg2 < 0) {
                 break;
             }
-            roleBits[role] = D_00481BB0[ai->Riders[arg2]->getIdentity()];
+            roleBits[role] = kCharacterMappingTable[ai->Riders[arg2]->getIdentity()];
             break;
         case 3:
         case 4:
             if (role - 3 >= numPlayers) {
                 break;
             }
-            roleBits[role] = D_00481BB0[ai->Players[role - 3]->getIdentity()];
+            roleBits[role] = kCharacterMappingTable[ai->Players[role - 3]->getIdentity()];
             break;
         case 5:
         case 6:
@@ -3015,7 +3015,7 @@ void cSSXScriptEngine::BuildCharacterBitRoleArray(int* roleBits, int arg0, int a
             if (role - 5 >= numComputers) {
                 break;
             }
-            roleBits[role] = D_00481BB0[ai->Computers[role - 5]->getIdentity()];
+            roleBits[role] = kCharacterMappingTable[ai->Computers[role - 5]->getIdentity()];
             break;
         case 10:
         case 11:
@@ -3025,7 +3025,7 @@ void cSSXScriptEngine::BuildCharacterBitRoleArray(int* roleBits, int arg0, int a
             if (role - 10 >= ai->NumberOfActorsAllocated) {
                 break;
             }
-            roleBits[role] = D_00481BB0[ai->Actors[role - 10]->getIdentity()];
+            roleBits[role] = kCharacterMappingTable[ai->Actors[role - 10]->getIdentity()];
             break;
         case 15:
         case 16:
@@ -3036,7 +3036,7 @@ void cSSXScriptEngine::BuildCharacterBitRoleArray(int* roleBits, int arg0, int a
             if (role - 15 >= ai->NumberOfRidersAllocated) {
                 break;
             }
-            roleBits[role] = D_00481BB0[ai->Riders[role - 15]->getIdentity()];
+            roleBits[role] = kCharacterMappingTable[ai->Riders[role - 15]->getIdentity()];
             break;
         }
     }

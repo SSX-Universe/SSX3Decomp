@@ -20,7 +20,7 @@ INCLUDE_ASM("mem/memalloc", _MEM_allocaligna);
 void* _MEM_allocaligna(const char* name, int size, int align, int offset, int flags, bool unknown)
 {
     int type = flags ? flags : mb_default;
-    MEMCLASS* mem = D_004D2438[type & 0x3F];
+    MEMCLASS* mem = memclass[type & 0x3F];
     char* result = 0;
     int retry;
     int fromTop;
@@ -189,8 +189,8 @@ void* _MEM_allocaligna(const char* name, int size, int align, int offset, int fl
                 block->prev->next = reinterpret_cast<MEMBLOCK*>(block);
             }
             MEM_initblock(reinterpret_cast<MEMBLOCK*>(block), 0, size, mem->infosize, type, block->prev, block->next);
-        } else if (D_004A2E7C) {
-            retry = D_004A2E7C(0, size, type);
+        } else if (MEM_allocfailcallback) {
+            retry = MEM_allocfailcallback(0, size, type);
         }
         if (mem->hasmutex) {
             MUTEX_unlock(&mem->mutex);

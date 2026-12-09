@@ -2,7 +2,7 @@
 #include "realmem.h"
 
 // Why the last block check failed: 1 bad free link, 2 allocated-class header, 3 no end mark, 4 unknown signature.
-extern int D_004A2E74;
+extern int gMemValidError;
 extern "C" int func_00252248(MEMBLOCK* block);
 
 INCLUDE_ASM("mem/memvalid", func_00252248);
@@ -16,7 +16,7 @@ int func_00252248(MEMBLOCK* block)
         (block->signature == 0x4246 || block->signature == 0x4253)) {
         valid = 1;
     } else {
-        D_004A2E74 = 1;
+        gMemValidError = 1;
     }
     return valid;
 }
@@ -32,7 +32,7 @@ int func_002522B0(MEMBLOCK* block)
         if (block->type & 0x8000) {
             valid = 1;
         } else {
-            D_004A2E74 = 2;
+            gMemValidError = 2;
         }
     } else if (block->signature == 0x4246) {
         if (block->type & 0x4000) {
@@ -51,13 +51,13 @@ int func_002522B0(MEMBLOCK* block)
             if ((mark[0] << 24 | mark[1] << 16 | mark[2] << 8 | mark[3]) == 'BEND') {
                 valid = 1;
             } else {
-                D_004A2E74 = 3;
+                gMemValidError = 3;
             }
         } else {
             valid = 1;
         }
     } else {
-        D_004A2E74 = 4;
+        gMemValidError = 4;
     }
     return valid;
 }

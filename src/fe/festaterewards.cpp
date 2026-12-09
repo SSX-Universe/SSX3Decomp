@@ -95,7 +95,7 @@ struct tUnknownTrophyTrack {
     signed char mGameEvent;
     signed char mLocation;
 };
-extern tUnknownTrophyTrack D_0045AAD8[3][4][5];
+extern tUnknownTrophyTrack gMedalsInfo[3][4][5];
 // The tint given to the selected reward icon (purpose of the global beyond this is unknown).
 extern tARGB D_004C6808;
 // The tint given to the icons of a gallery row.
@@ -107,7 +107,7 @@ int func_001CE6F0(int a, int b)
 {
     int count = 0;
     for (int i = 0; i < 5; i++) {
-        if (D_0045AAD8[a][b][i].mGameEvent >= 0) {
+        if (gMedalsInfo[a][b][i].mGameEvent >= 0) {
             count++;
         } else {
             break;
@@ -132,8 +132,8 @@ void setChallengeName(cUIText* text, int peak, int trophy, int medal)
         }
     } else {
         cBENewRaceInterface* newRace = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
-        int gameEvent = D_0045AAD8[peak][trophy][medal].mGameEvent;
-        int location = D_0045AAD8[peak][trophy][medal].mLocation;
+        int gameEvent = gMedalsInfo[peak][trophy][medal].mGameEvent;
+        int location = gMedalsInfo[peak][trophy][medal].mLocation;
         if (gameEvent == 4) {
             unsigned short string[200];
             unsigned short format[32];
@@ -215,8 +215,8 @@ void setChallengeStats(cUIText* text, int userNum, int character, int peak, int 
             }
         }
     } else if (trophy == 0) {
-        int location = D_0045AAD8[peak][trophy][medal].mLocation;
-        unsigned int time = reward->getTrackHighScore(userNum, character, D_0045AAD8[peak][trophy][medal].mGameEvent, location);
+        int location = gMedalsInfo[peak][trophy][medal].mLocation;
+        unsigned int time = reward->getTrackHighScore(userNum, character, gMedalsInfo[peak][trophy][medal].mGameEvent, location);
         unsigned short string[104];
         char value[208];
         int minutes = time / 60;
@@ -228,8 +228,8 @@ void setChallengeStats(cUIText* text, int userNum, int character, int peak, int 
             text->setUnicodeString(string);
         }
     } else if (trophy == 1) {
-        int location = D_0045AAD8[peak][trophy][medal].mLocation;
-        int score = reward->getTrackHighScore(userNum, character, D_0045AAD8[peak][trophy][medal].mGameEvent, location);
+        int location = gMedalsInfo[peak][trophy][medal].mLocation;
+        int score = reward->getTrackHighScore(userNum, character, gMedalsInfo[peak][trophy][medal].mGameEvent, location);
         unsigned short* format = SSXApp->FELocale->getStringByHash(GetHashValue32("kT_OVRCMNYourBestScore"));
         if (format) {
             unsigned short string[104];
@@ -254,8 +254,8 @@ int func_001CED90(int userNum, int character, int peak, int trophy, int medal)
     if (trophy == 3) {
         return reward->getEarningsMedal(userNum, character, peak);
     }
-    int location = D_0045AAD8[peak][trophy][medal].mLocation;
-    return reward->getTrackMedal(userNum, character, D_0045AAD8[peak][trophy][medal].mGameEvent, location);
+    int location = gMedalsInfo[peak][trophy][medal].mLocation;
+    return reward->getTrackMedal(userNum, character, gMedalsInfo[peak][trophy][medal].mGameEvent, location);
 }
 #endif
 
@@ -2320,7 +2320,7 @@ void cFEStateMountainRoom::updateMarkers()
                 continue;
             }
             for (int medal = 0; medal < 5; medal++) {
-                int gameEvent = D_0045AAD8[peak][trophy][medal].mGameEvent;
+                int gameEvent = gMedalsInfo[peak][trophy][medal].mGameEvent;
                 if (gameEvent < 0) {
                     break;
                 }

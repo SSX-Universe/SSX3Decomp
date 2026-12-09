@@ -434,7 +434,7 @@ void cRider::checkOpponentCollisions()
 
 INCLUDE_ASM("ai/ridercollide", doOpponentCollision__6cRiderP6cRiderfR8t4Vectorb);
 #ifdef SKIP_ASM
-extern float D_004A4C84; // high-speed collision speed threshold (unnamed)
+extern float kHighSpeedCollideThresh; // high-speed collision speed threshold (unnamed)
 
 void cRider::doOpponentCollision(cRider* opponent, float impulse, t4Vector& direction, bool isPunch)
 {
@@ -481,7 +481,7 @@ void cRider::doOpponentCollision(cRider* opponent, float impulse, t4Vector& dire
         if (EA::Math::fAbs(dx) < EA::Math::fAbs(dy) && EA::Math::fAbs(dz) < EA::Math::fAbs(dy)) {
             if (dy < 0.0f) {
                 unsigned int pick;
-                if (~Velocity > D_004A4C84) {
+                if (~Velocity > kHighSpeedCollideThresh) {
                     pick = AIrand() % 6;
                 } else {
                     pick = AIrand() % 3;

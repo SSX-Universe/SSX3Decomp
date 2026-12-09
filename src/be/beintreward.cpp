@@ -17,12 +17,12 @@
 
 #ifdef SKIP_ASM
 // The medal target tables (see docs/unnamed_symbols.md).
-extern int D_0045AFE8[][4];
-extern int D_0045B018[][4];
+extern int gCollectiblesMedalLevel[][4];
+extern int gBigChallengesMedalLevel[][4];
 extern int gEarningsMedalLevel[];
 
 // [peak][trophy] the events that count towards a trophy (Track holds the game event, Kind the location).
-extern const tUnknownTrophyEvent D_0045AAD8[3][4][5];
+extern const tUnknownTrophyEvent gMedalsInfo[3][4][5];
 #endif
 
 // The next collectibles and big challenges counts that earn a reward (0: none left).
@@ -564,8 +564,8 @@ bool cBERewardInterface::isPeakConquered(int profile, int character, int peak) c
 {
     for (int trophy = 0; trophy < 4; trophy++) {
         for (int i = 0; i < 5; i++) {
-            int track = D_0045AAD8[peak][trophy][i].Track;
-            int kind = D_0045AAD8[peak][trophy][i].Kind;
+            int track = gMedalsInfo[peak][trophy][i].Track;
+            int kind = gMedalsInfo[peak][trophy][i].Kind;
             if (track < 0) {
                 break;
             }
@@ -644,8 +644,8 @@ bool cBERewardInterface::isTrophyOwned(int profile, int character, int peak, int
     case 0:
     case 1:
         for (int i = 0; i < 5; i++) {
-            int track = D_0045AAD8[peak][trophy][i].Track;
-            int kind = D_0045AAD8[peak][trophy][i].Kind;
+            int track = gMedalsInfo[peak][trophy][i].Track;
+            int kind = gMedalsInfo[peak][trophy][i].Kind;
             if (track < 0) {
                 break;
             }
@@ -924,22 +924,22 @@ void cBERewardInterface::setPlayList(int profile, int character, unsigned long s
 INCLUDE_ASM("be/beintreward", getCollectibleMedalTarget__18cBERewardInterfacei10eBEMedalID);
 #ifdef SKIP_ASM
 // Per location, the target for each medal (see docs/unnamed_symbols.md).
-extern int D_0045AFE8[][4];
+extern int gCollectiblesMedalLevel[][4];
 
 int cBERewardInterface::getCollectibleMedalTarget(int location, eBEMedalID medal)
 {
-    return D_0045AFE8[location][medal];
+    return gCollectiblesMedalLevel[location][medal];
 }
 #endif
 
 INCLUDE_ASM("be/beintreward", getChallengesMedalTarget__18cBERewardInterfacei10eBEMedalID);
 #ifdef SKIP_ASM
 // Per location, the target for each medal (see docs/unnamed_symbols.md).
-extern int D_0045B018[][4];
+extern int gBigChallengesMedalLevel[][4];
 
 int cBERewardInterface::getChallengesMedalTarget(int location, eBEMedalID medal)
 {
-    return D_0045B018[location][medal];
+    return gBigChallengesMedalLevel[location][medal];
 }
 #endif
 
@@ -958,7 +958,7 @@ INCLUDE_ASM("be/beintreward", calculateCollectibleMedal__C18cBERewardInterfaceii
 int cBERewardInterface::calculateCollectibleMedal(int peak, int count) const
 {
     for (int medal = 0; medal < 4; medal++) {
-        if (count >= D_0045AFE8[peak][medal]) {
+        if (count >= gCollectiblesMedalLevel[peak][medal]) {
             return medal;
         }
     }
@@ -1008,7 +1008,7 @@ int cBERewardInterface::getCollectiblesMedal(int profile, int character, int pea
     int count = mission->getCurrentCollectForPeakByChar(profile, static_cast<eBECharacters>(character),
                                                         static_cast<eBEPeakID>(peak));
     for (int medal = 0; medal < 4; medal++) {
-        if (count >= D_0045AFE8[peak][medal]) {
+        if (count >= gCollectiblesMedalLevel[peak][medal]) {
             return medal;
         }
     }
@@ -1025,7 +1025,7 @@ int cBERewardInterface::getBigChallengesMedal(int profile, int character, int pe
     int completed = missions->getNumberCompletedMissionsOnPeakByChar(profile, static_cast<eBECharacters>(character),
                                                                     static_cast<eBEPeakID>(peak));
     for (int medal = 0; medal < 4; medal++) {
-        if (completed >= D_0045B018[peak][medal]) {
+        if (completed >= gBigChallengesMedalLevel[peak][medal]) {
             return medal;
         }
     }
@@ -1049,7 +1049,7 @@ INCLUDE_ASM("be/beintreward", calculateBigChallengeMedal__C18cBERewardInterfacei
 int cBERewardInterface::calculateBigChallengeMedal(int peak, int count) const
 {
     for (int medal = 0; medal < 4; medal++) {
-        if (count >= D_0045B018[peak][medal]) {
+        if (count >= gBigChallengesMedalLevel[peak][medal]) {
             return medal;
         }
     }
@@ -1090,8 +1090,8 @@ int cBERewardInterface::calculateNextCollectiblesLevel(int profile, int characte
     int target = 0;
     for (int level = 0; level < 4; level++) {
         if (isBetterMedal(medal, static_cast<eBEMedalID>(level))) {
-            if (target == 0 || D_0045AFE8[peak][level] < target) {
-                target = D_0045AFE8[peak][level];
+            if (target == 0 || gCollectiblesMedalLevel[peak][level] < target) {
+                target = gCollectiblesMedalLevel[peak][level];
             }
         }
     }
@@ -1108,8 +1108,8 @@ int cBERewardInterface::calculateNextBigChallengesLevel(int profile, int charact
     int level = 0;
     for (int i = 0; i < 4; i++) {
         if (isBetterMedal(static_cast<eBEMedalID>(medal), static_cast<eBEMedalID>(i))) {
-            if (level == 0 || D_0045B018[peak][i] < level) {
-                level = D_0045B018[peak][i];
+            if (level == 0 || gBigChallengesMedalLevel[peak][i] < level) {
+                level = gBigChallengesMedalLevel[peak][i];
             }
         }
     }
@@ -1341,8 +1341,8 @@ void cBERewardInterface::calculateUserTrackMedalRewards(int profile, int charact
         bool unlockPlayed = true;
         bool unlockCompleted = true;
         for (int i = 0; i < 5; i++) {
-            int track = D_0045AAD8[peak][trophy][i].Kind;
-            int event = D_0045AAD8[peak][trophy][i].Track;
+            int track = gMedalsInfo[peak][trophy][i].Kind;
+            int event = gMedalsInfo[peak][trophy][i].Track;
             if (event == -1) {
                 if (!cBELibrary::raceDB.cGamePath) {
                     func_001E1C10(peak);
@@ -1461,7 +1461,7 @@ void cBERewardInterface::awardUserCollectible(int aiIndex, int peak) const
         int character = cBELibrary::getCharacterID(aiIndex);
         bool owned = isTrophyOwned(profile, character, peak, kTROPHY_EXPLORE);
         gNextCollectiblesLimit[peak] = calculateNextCollectiblesLevel(profile, character, peak);
-        if (owned && count == D_0045AFE8[peak][3]) {
+        if (owned && count == gCollectiblesMedalLevel[peak][3]) {
             awardUserTrophy(profile, character, static_cast<eBEPeakID>(peak), kTROPHY_EXPLORE);
         }
         if (isMountainConquered(profile, character) && !isAwardReceived(profile, character, 0)) {
@@ -1482,7 +1482,7 @@ void cBERewardInterface::awardUserBigChallenge(int aiIndex, int peak) const
         int character = cBELibrary::getCharacterID(aiIndex);
         bool owned = isTrophyOwned(profile, character, peak, kTROPHY_EXPLORE);
         gNextBigChallengesLimit[peak] = calculateNextBigChallengesLevel(profile, character, peak);
-        if (owned && count == D_0045B018[peak][3]) {
+        if (owned && count == gBigChallengesMedalLevel[peak][3]) {
             awardUserTrophy(profile, character, static_cast<eBEPeakID>(peak), kTROPHY_EXPLORE);
         }
         if (isMountainConquered(profile, character) && !isAwardReceived(profile, character, 0)) {
@@ -1691,8 +1691,8 @@ eBETrophyID cBERewardInterface::getTrackTrophyID(eBEGameEvent gameEvent, eBELoca
     for (int peak = 0; peak < 3; peak++) {
         for (int trophy = 0; trophy < 4; trophy++) {
             for (int i = 0; i < 5; i++) {
-                if (D_0045AAD8[peak][trophy][i].Track == gameEvent
-                    && (D_0045AAD8[peak][trophy][i].Kind == location || gameEvent == 6 || gameEvent == 7
+                if (gMedalsInfo[peak][trophy][i].Track == gameEvent
+                    && (gMedalsInfo[peak][trophy][i].Kind == location || gameEvent == 6 || gameEvent == 7
                         || gameEvent == 8 || gameEvent == 9 || gameEvent == 10 || gameEvent == 11)) {
                     return static_cast<eBETrophyID>(trophy);
                 }

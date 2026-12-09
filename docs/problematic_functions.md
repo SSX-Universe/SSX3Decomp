@@ -1543,9 +1543,9 @@ chained assignment in both directions.
 
 - **Symbol:** `MEMCLASS_remove`
 - **Best:** 92.86%; same behaviour, same size.
-- **Differs:** retail adds `%lo(D_004D2438)` to the table address two instructions earlier (before saving ra); ours
+- **Differs:** retail adds `%lo(memclass)` to the table address two instructions earlier (before saving ra); ours
   does it after the shift.
-- **Tried:** `&D_004D2438[classID & 0x3F]`, `D_004D2438 + (classID & 0x3F)`, masking classID in its own statement.
+- **Tried:** `&memclass[classID & 0x3F]`, `memclass + (classID & 0x3F)`, masking classID in its own statement.
 
 ## online/lobbyman: BuddyMan::onReceiveMessage (98.52%)
 

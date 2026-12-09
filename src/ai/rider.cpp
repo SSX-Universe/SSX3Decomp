@@ -61,7 +61,7 @@ INCLUDE_ASM("ai/rider", func_0011B2C0__Fv);
 #ifdef SKIP_ASM
 // The terminal velocity table in km/h, indexed [attribute 0 or 1][surface step][boost warp step][crouch]:
 // updateTerminalVelocity interpolates it. No PSP name.
-extern float D_004A6310[2][3][4][2];
+extern float gTerminalVelocityTable[2][3][4][2];
 
 void func_0011B2C0()
 {
@@ -73,7 +73,7 @@ void func_0011B2C0()
                     int surfaceValue = surface == 0 ? 20 : (surface == 1 ? 11 : 0);
                     int boostValue = boost == 0 ? 20 : (boost == 1 ? 15 : (boost == 2 ? 10 : 0));
                     int crouchValue = crouch == 0 ? 5 : 0;
-                    D_004A6310[attrib][surface][boost][crouch] =
+                    gTerminalVelocityTable[attrib][surface][boost][crouch] =
                         120.0f - (attribValue + surfaceValue + boostValue + crouchValue);
                 }
             }
@@ -123,10 +123,10 @@ void cRider::updateTerminalVelocity()
     float weight10 = stepBlend * (1.0f - crouch);
     float weight11 = stepBlend * crouch;
     for (int i = 0; i < 2; i++) {
-        speeds[i] = weight00 * D_004A6310[i][surfaceStep][boostStep][0] +
-                    weight10 * D_004A6310[i][surfaceStep + 1][boostStep][0] +
-                    weight01 * D_004A6310[i][surfaceStep][boostStep][1] +
-                    weight11 * D_004A6310[i][surfaceStep + 1][boostStep][1];
+        speeds[i] = weight00 * gTerminalVelocityTable[i][surfaceStep][boostStep][0] +
+                    weight10 * gTerminalVelocityTable[i][surfaceStep + 1][boostStep][0] +
+                    weight01 * gTerminalVelocityTable[i][surfaceStep][boostStep][1] +
+                    weight11 * gTerminalVelocityTable[i][surfaceStep + 1][boostStep][1];
     }
     float target;
     if (state == MS_Air) {

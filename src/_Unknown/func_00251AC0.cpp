@@ -15,7 +15,7 @@ int MEM_largestunused(int classID)
     if (classID) {
         id = classID;
     }
-    block = D_004D2438[id & 0x3F]->freehead.nextfree;
+    block = memclass[id & 0x3F]->freehead.nextfree;
     found = 0;
     for (;;) {
         if (block->size - 0x10 > largest) {

@@ -9,7 +9,7 @@ int MEM_totalunused(int classID)
     if (classID == 0) {
         classID = mb_default;
     }
-    FREEBLOCK* block = D_004D2438[classID & 0x3F]->freehead.nextfree;
+    FREEBLOCK* block = memclass[classID & 0x3F]->freehead.nextfree;
     int total;
     for (total = 0; block->signature != 0x4253; block = block->nextfree) {
         // An empty do/while(0), as a macro compiled out of this build would leave (see MEM_largestunused): it

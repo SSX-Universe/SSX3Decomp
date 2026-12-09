@@ -43,7 +43,7 @@ bool cScriptObjRider::IsMatchingEntity(cScriptPlayerEntity* pEntity, int type)
         cRider* rider = GetAttachedRider();
         if (rider->isLoaded()) {
             int identity = rider->getIdentity();
-            int characterBit = D_00481BB0[identity];
+            int characterBit = kCharacterMappingTable[identity];
             const tSSXHeaderActor* header = GetSSXActorHeader(pEntity);
             if (header->character == 0 || (header->character & characterBit) != 0) {
                 return IsSuitableRole(rider, header->role, pEntity->GetOwner());

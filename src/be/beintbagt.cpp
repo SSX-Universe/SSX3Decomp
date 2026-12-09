@@ -19,14 +19,14 @@ cBEBAGTInterface* cBEBAGTInterface::getThis()
 INCLUDE_ASM("be/beintbagt", submit__16cBEBAGTInterface);
 #ifdef SKIP_ASM
 // The working copy of every career's trick table choices; the real name isn't known.
-extern tUnknownBAGTData D_00530EC0[3][10];
+extern tUnknownBAGTData gBAGTChoices[3][10];
 
 // Writes the working copy back into the profiles.
 void cBEBAGTInterface::submit()
 {
     for (int profile = 0; profile < 3; profile++) {
         for (int character = 0; character < 10; character++) {
-            cBELibrary::profileLib[profile][character].UnknownBE6 = D_00530EC0[profile][character];
+            cBELibrary::profileLib[profile][character].UnknownBE6 = gBAGTChoices[profile][character];
         }
     }
 }
@@ -39,7 +39,7 @@ void cBEBAGTInterface::discard()
 {
     for (int profile = 0; profile < 3; profile++) {
         for (int character = 0; character < 10; character++) {
-            D_00530EC0[profile][character] = cBELibrary::profileLib[profile][character].UnknownBE6;
+            gBAGTChoices[profile][character] = cBELibrary::profileLib[profile][character].UnknownBE6;
         }
     }
 }
@@ -51,7 +51,7 @@ INCLUDE_ASM("be/beintbagt", func_0014FC40__Fi);
 void func_0014FC40(int profile)
 {
     for (int character = 0; character < 10; character++) {
-        D_00530EC0[profile][character] = cBELibrary::profileLib[profile][character].UnknownBE6;
+        gBAGTChoices[profile][character] = cBELibrary::profileLib[profile][character].UnknownBE6;
     }
 }
 #endif
@@ -62,7 +62,7 @@ int cBEBAGTInterface::func_0014FD80(int rider, int grab, int variant)
 {
     int profile = cBELibrary::getProfileIndex(rider);
     int character = cBELibrary::getCharacterID(rider);
-    D_00530EC0[profile][character].Slots[grab].UberVar[1] = variant;
+    gBAGTChoices[profile][character].Slots[grab].UberVar[1] = variant;
     return 1;
 }
 #endif
@@ -73,7 +73,7 @@ int cBEBAGTInterface::func_0014FE08(int rider, int grab, int variant)
 {
     int profile = cBELibrary::getProfileIndex(rider);
     int character = cBELibrary::getCharacterID(rider);
-    D_00530EC0[profile][character].Slots[grab].Unknown2 &= ~(1 << variant);
+    gBAGTChoices[profile][character].Slots[grab].Unknown2 &= ~(1 << variant);
     return 1;
 }
 #endif
@@ -88,9 +88,9 @@ int cBEBAGTInterface::chooseUberVar(int rider, int grab, bool secondUber) const
     int character = cBELibrary::getCharacterID(rider);
     int result;
     if (secondUber)
-        result = D_00530EC0[profile][character].Slots[grab].UberVar[1];
+        result = gBAGTChoices[profile][character].Slots[grab].UberVar[1];
     else
-        result = D_00530EC0[profile][character].Slots[grab].UberVar[0];
+        result = gBAGTChoices[profile][character].Slots[grab].UberVar[0];
     return result;
 }
 #endif
@@ -113,7 +113,7 @@ int cBEBAGTInterface::func_0014FFB8(int rider, int grab, int variant) const
 {
     int profile = cBELibrary::getProfileIndex(rider);
     int character = cBELibrary::getCharacterID(rider);
-    return (D_00530EC0[profile][character].Slots[grab].Unknown2 >> variant) & 1;
+    return (gBAGTChoices[profile][character].Slots[grab].Unknown2 >> variant) & 1;
 }
 #endif
 
@@ -123,7 +123,7 @@ int cBEBAGTInterface::func_00150048(int rider, int grab, int variant) const
 {
     int profile = cBELibrary::getProfileIndex(rider);
     int character = cBELibrary::getCharacterID(rider);
-    return (D_00530EC0[profile][character].Slots[grab].Unknown4 >> variant) & 1;
+    return (gBAGTChoices[profile][character].Slots[grab].Unknown4 >> variant) & 1;
 }
 #endif
 

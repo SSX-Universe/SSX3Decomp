@@ -35,7 +35,7 @@ extern const char D_004A15E0[];
 // Front-end colours set up by the static initialiser around 0x001DBC98.
 extern tARGB gPopupWhite;
 extern tARGB gPopupBlack;
-extern tARGB D_004C67A8;
+extern tARGB gPopupBlue;
 
 // '\\': two in a row are a line break in popup text.
 char D_004A1C38 = '\\';
@@ -572,7 +572,7 @@ void cScreenPopup::setupBackgroundType(ePopupBackground type)
         if (mpEntryText) {
             mpEntryText->setColour(gPopupWhite);
         }
-        mtHighlightedColor = D_004C67A8;
+        mtHighlightedColor = gPopupBlue;
         mtUnhighlightColor = gPopupWhite;
         break;
     }

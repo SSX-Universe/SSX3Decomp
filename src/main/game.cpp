@@ -97,7 +97,7 @@
 #include "bx/bxutil.h"
 
 // The order the object buckets are drawn in; the real name isn't known.
-int D_004428D8[6] = { 1, 5, 6, 2, 3, 4 };
+int gRenderBuckets[6] = { 1, 5, 6, 2, 3, 4 };
 unsigned int cPauseState::FlagsTable[kPauseState_Num + 1] = {
     0, 0xFFFFFFDB, 0xFFFFFFDF, 0xFFFFFFDF, 9, 0xFFFFFFDF, 0, 9, 0, 1, 0xFFFFFFD7, 0, 0xFFFFFFDF, 0xFFFFFFFF,
 };
@@ -730,7 +730,7 @@ void cGame::renderBuckets()
 {
     cBucketMan& buckets = TheBucketMan;
     for (int i = 0; i < 6; i++) {
-        buckets.renderBucket(D_004428D8[i]);
+        buckets.renderBucket(gRenderBuckets[i]);
     }
 }
 #endif

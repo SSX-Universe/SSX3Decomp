@@ -24,11 +24,11 @@
 #include "netconn.h"
 
 // Data of this unit returned by address (unnamed; see docs/unnamed_symbols.md).
-extern unsigned int D_004A3018; // the lobby server's address when it is given directly (unnamed)
+extern unsigned int gLobbyServerAddress; // the lobby server's address when it is given directly (unnamed)
 extern int D_004A3180; // added to 4 for the CHAN field of a rank list request (unnamed)
 extern float D_004A5154; // unnamed; set to 21 when a "lockChal" goes out
-extern float D_004A2F0C; // 60: the connection timeout on broadband (unnamed)
-extern float D_004A2F10; // 180: the timeout otherwise (unnamed)
+extern float kLobbyTimeoutBroadband; // 60: the connection timeout on broadband (unnamed)
+extern float kLobbyTimeoutDefault; // 180: the timeout otherwise (unnamed)
 extern char D_004A2F18[]; // the language code sent as LANG
 extern char D_004A2F20[]; // the country code
 
@@ -642,8 +642,8 @@ void LobbyMan::func_0025B6D8(int address)
     if (address) {
         Unknown00 = 3;
         mRequestTimeout = 30.0f;
-        Unknown04 = D_004A3018;
-        LobbyApiConnect(LobbyApi, D_004A3018, 11000, LobbyFunctor<&LobbyMan::onlobbyconnect>::invoke, this);
+        Unknown04 = gLobbyServerAddress;
+        LobbyApiConnect(LobbyApi, gLobbyServerAddress, 11000, LobbyFunctor<&LobbyMan::onlobbyconnect>::invoke, this);
     } else {
         Unknown00 = 2;
         Unknown58 = ProtoNameAsync(UnknownE8, 0);
@@ -3055,9 +3055,9 @@ void tUnknownConnMan::func_002636A8(int netConn)
     cCommSystem::mCommSystem->netConnConnect(netConn);
     float timeout;
     if (cCommSystem::mCommSystem->mBroadBand) {
-        timeout = D_004A2F0C;
+        timeout = kLobbyTimeoutBroadband;
     } else {
-        timeout = D_004A2F10;
+        timeout = kLobbyTimeoutDefault;
     }
     Unknown4 = timeout;
     Unknown0 = 1;

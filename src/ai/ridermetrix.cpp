@@ -89,7 +89,7 @@ unsigned char gWallSpecial[29][11] = {
 };
 
 // The monster tricks: id, points, and the parts a trick needs to count as one (see docs/unnamed_symbols.md).
-tMonsterTrick D_0043D608[24] = {
+tMonsterTrick gMonsterComboTable[24] = {
     { 1, 10000, 1, 3, 0, 0, 0, 37, 0 },
     { 2, 10000, 0, 0, 3, 2, 0, 38, 0 },
     { 3, 10000, 1, 0, 1, 3, 4, 39, 0 },
@@ -164,16 +164,16 @@ INCLUDE_ASM("ai/ridermetrix", gGenMonsterTrickReqName__FPcii);
 void gGenMonsterTrickReqName(char* name, int id, int size)
 {
     for (int i = 0; i < 24; i++) {
-        if (D_0043D608[i].monster == id) {
+        if (gMonsterComboTable[i].monster == id) {
             tTrickNameDef trick;
             MEM_fill(&trick, 0, sizeof(trick));
-            trick.orient = D_0043D608[i].orient;
-            trick.spin = D_0043D608[i].spin;
-            trick.reps = D_0043D608[i].reps;
-            trick.flip = D_0043D608[i].flip;
-            trick.postSpin = D_0043D608[i].postSpin;
-            trick.grab = D_0043D608[i].grab;
-            trick.lateGrab = D_0043D608[i].lateGrab;
+            trick.orient = gMonsterComboTable[i].orient;
+            trick.spin = gMonsterComboTable[i].spin;
+            trick.reps = gMonsterComboTable[i].reps;
+            trick.flip = gMonsterComboTable[i].flip;
+            trick.postSpin = gMonsterComboTable[i].postSpin;
+            trick.grab = gMonsterComboTable[i].grab;
+            trick.lateGrab = gMonsterComboTable[i].lateGrab;
             if (trick.lateGrab != 0) {
                 trick.toLate = 1;
             }
@@ -1795,7 +1795,7 @@ float cRiderMetrix::evAutoResetSurface()
 }
 #endif
 
-INCLUDE_RODATA("ai/ridermetrix", D_00457888);
+INCLUDE_RODATA("ai/ridermetrix", kWrongWaySecs);
 
 INCLUDE_ASM("ai/ridermetrix", evDangerLevelChange__12cRiderMetrixi);
 #ifdef SKIP_ASM
@@ -2286,14 +2286,14 @@ int cRiderMetrix::checkForMonsterTrick(tTrickNameDef& trick)
 {
     for (int i = 0; i < 24; i++)
     {
-        if (trick.orient == D_0043D608[i].orient && trick.spin == D_0043D608[i].spin
-            && trick.reps == D_0043D608[i].reps && trick.flip == D_0043D608[i].flip
-            && trick.postSpin == D_0043D608[i].postSpin && trick.grab == D_0043D608[i].grab
-            && trick.lateGrab == D_0043D608[i].lateGrab)
+        if (trick.orient == gMonsterComboTable[i].orient && trick.spin == gMonsterComboTable[i].spin
+            && trick.reps == gMonsterComboTable[i].reps && trick.flip == gMonsterComboTable[i].flip
+            && trick.postSpin == gMonsterComboTable[i].postSpin && trick.grab == gMonsterComboTable[i].grab
+            && trick.lateGrab == gMonsterComboTable[i].lateGrab)
         {
             MEM_fill(&trick, 0, sizeof(trick));
-            trick.monster = D_0043D608[i].monster;
-            return D_0043D608[i].points;
+            trick.monster = gMonsterComboTable[i].monster;
+            return gMonsterComboTable[i].points;
         }
     }
     return 0;
