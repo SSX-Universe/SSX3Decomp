@@ -413,6 +413,8 @@ class cBEProfileLib {
 public:
     // The character record backupCharProfile saves (PSP name; a cBECharProfileDB there).
     static char BackupCharProfile[];
+    // Frees Unknown288 (0x151368; the PSP's cBECharProfileDB has no destructor).
+    ~cBEProfileLib();
     // On the PS2 this copies all ten characters of a profile row, starting at this record.
     void copy(const cBEProfileLib* source);
     // Save one character's record of this profile row, and put it back (PSP names; the PS2 passes the
