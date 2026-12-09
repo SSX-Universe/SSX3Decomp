@@ -6,6 +6,9 @@
 #include "intersect/nash.h"
 #include "world/worldcache.h"
 #include "object/flexrailnode.h"
+#include "object/railmodifier.h"
+#include "object/spline3d.h"
+#include "intersect/bxnash.h"
 
 // The callbacks and tests the world's nash queries use (PSP names and layouts). The PSP file they come from isn't
 // known; cBXNash (intersect.cpp) and cOverlapList (overlaplist.cpp) run the queries, and intersect/nash holds the
@@ -156,7 +159,12 @@ struct TerrainCallback {
 // The nash query callback for spline tests: finds the nearest rail or spline segment hit (PSP names and layout).
 // Size 0x18.
 struct SplineCallback {
-    // Tests every rail, flex rail and spline segment node in the cell (defined in _Unknown/func_003411B8).
+    SplineCallback(const t4Vector& pos, tIntersectInfo* info, unsigned int mask, bool& h, float& dist,
+                   const tBoundBox& b)
+        : intersectpos(pos), intersectinfo(info), splinefiltermask(mask), hit(h), intersectdist(dist), box(b)
+    {
+    }
+    // Tests every rail, flex rail and spline segment node in the cell (defined below).
     void operator()(const nash::Cell& cell) const;
 
     /* 0x00 */ const t4Vector& intersectpos;
@@ -218,5 +226,32 @@ struct VerticalLineProximityTest {
 
     /* 0x0 */ const t4Vector& position;
 };
+
+// Tests every rail, flex rail and spline segment node in the cell (inlined into its callers: descend and
+// cBXNash::splineIntersect).
+inline void SplineCallback::operator()(const nash::Cell& cell) const
+{
+    for (nash::Node* node = cell.nodesinside[2].head; node; node = node->next) { // 2: typed space nodes
+        cTypedSpaceNode* typed = static_cast<cTypedSpaceNode*>(node);
+        if (typed->type == kSNT_Rail) {
+            // Retail passes the box's minimum twice (as cOverlapList::splineIntersect does).
+            static_cast<cRailSpaceNode*>(typed)->Rail->splineIntersect(box.MinPoint, box.MinPoint, intersectpos,
+                                                                       splinefiltermask, hit, intersectdist,
+                                                                       intersectinfo);
+        } else if (typed->type == kSNT_FlexRail) {
+            static_cast<cFlexRailSpaceNode*>(typed)->FlexNode->splineIntersect(box.MinPoint, box.MinPoint,
+                                                                               intersectpos, splinefiltermask, hit,
+                                                                               intersectdist, intersectinfo);
+        } else if (typed->type == kSNT_SplineSegment) {
+            // The world data's segment records are their own octree nodes.
+            tSplineSegmentRecord* segment = reinterpret_cast<tSplineSegmentRecord*>(typed);
+            if (segment->m_Parent->m_iFlags & splinefiltermask) {
+                intersect::staticSplineSegmentIntersect(segment, box, intersectpos, hit, intersectdist,
+                                                        intersectinfo);
+            }
+        }
+    }
+}
+
 
 #endif /* INTERSECT_NASHCALLBACKS_H */

@@ -60,6 +60,8 @@ public:
     float terrainIntersect(cWorldIntersectType& test, tIntersectInfo& info, tIntHint* hint);
     // Finds the ground below a point (PSP name and signature); false when there is none.
     bool getGroundHeight(const t4Vector& pos, t4Vector& groundPos, t4Vector& groundNormal);
+    // The nearest spline hit within radius of point (unnamed form of cOverlapList::splineIntersect over the tree).
+    int splineIntersect(const t4Vector& point, tIntersectInfo* info, unsigned int flags, float radius);
 
     /* 0xA4 */ cAIFwdDiffCache* TheAIFwdDiffCache;
 };
