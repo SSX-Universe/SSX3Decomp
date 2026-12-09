@@ -150,13 +150,15 @@ int func_003B42B0(int x, int y, int width)
 #endif
 INCLUDE_ASM("shape/cmn/shpgetoffset", func_003B4338);
 #ifdef SKIP_ASM
-// 76.62%: same operations, register choice differs; see docs/problematic_functions.md.
+// 88.38%: same operations, the allocator keeps y in a4 instead of a3 and the swizzle column term in a4 instead of a1;
+// see docs/problematic_functions.md.
 int func_003B4338(int x, int y, int width)
 {
-    int lx = ((x & 8) << 1) + ((y & 2) << 2);
     int lo = ((x & 0x70) >> 1) + ((x & 7) ^ ((y & 2) << 1) ^ (y & 4));
+    int lx = ((x & 8) << 1) + ((y & 2) << 2);
     y = ((y >> 6) << 5) + (((y & 0x3C) >> 1) + (y & 1));
-    x = ((x >> 7) << 6) + lo;
+    x = (x >> 7) << 6;
+    x += lo;
     width = (y * width / 2 + x) << 5;
     return width + lx;
 }
