@@ -39,12 +39,12 @@ INCLUDE_ASM("animation/gameanimmap", initMap__12cGameAnimMap);
 #ifdef SKIP_ASM
 void cGameAnimMap::initMap()
 {
-    for (int i = 0; i < 518; i++) {
+    for (int i = 0; i < kGAD_Num; i++) {
         GameAnimHashes[i] = GetHashValue32(GameAnimNames[i]);
         GameAnimSort[i] = i;
     }
     gameanimcmphack = GameAnimHashes;
-    qsort(GameAnimSort, 518, sizeof(GameAnimSort[0]), func_00314D60);
+    qsort(GameAnimSort, kGAD_Num, sizeof(GameAnimSort[0]), func_00314D60);
     gameanimcmphack = 0;
     memset(GameAnimMap, -1, sizeof(GameAnimMap));
 }
@@ -55,7 +55,7 @@ INCLUDE_ASM("animation/gameanimmap", lookupGAD__12cGameAnimMapUi);
 int cGameAnimMap::lookupGAD(unsigned int hash)
 {
     int low = 0;
-    int high = 518;
+    int high = kGAD_Num;
     while (low < high) {
         int middle = (low + high) / 2;
         int slot = GameAnimSort[middle];
@@ -117,7 +117,7 @@ INCLUDE_ASM("animation/gameanimmap", func_00315070__12cGameAnimMapG7tAnimID);
 #ifdef SKIP_ASM
 const char* cGameAnimMap::func_00315070(tAnimID anim)
 {
-    for (int i = 0; i < 518; i++) {
+    for (int i = 0; i < kGAD_Num; i++) {
         if (anim == GameAnimMap[i]) {
             return GameAnimNames[i];
         }

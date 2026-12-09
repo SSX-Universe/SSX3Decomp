@@ -3,8 +3,9 @@
 
 #include "common.h"
 #include "animation/animsequencer.h"
+#include "ai/rideranim.h"
 
-// Maps the game's animation slots (tGameAnimDataID) to loaded animations. The PS2 build has 518 slots
+// Maps the game's animation slots (tGameAnimDataID) to loaded animations. The PS2 build has 518 slots (kGAD_Num)
 // (803 in the PSP build). Only the members used by decompiled code are declared.
 class cAdfDataSource;
 
@@ -38,7 +39,7 @@ char* func_003150B8(char* buffer, ...);
 class cGameAnimMap {
 public:
     // The slot names, in slot order (PSP name; the PSP table is longer).
-    static const char* GameAnimNames[518];
+    static const char* GameAnimNames[kGAD_Num];
     cGameAnimMap();
     ~cGameAnimMap();
     // Hashes the slot names, sorts the slots by hash and unmaps every slot.
@@ -54,9 +55,9 @@ public:
     void addSource(int sourceID, cAdfDataSource* source);
     void testResolve();
 
-    /* 0x0000 */ unsigned int GameAnimHashes[518];
-    /* 0x0818 */ unsigned int GameAnimSort[518];
-    /* 0x1030 */ tAnimID GameAnimMap[518];
+    /* 0x0000 */ unsigned int GameAnimHashes[kGAD_Num];
+    /* 0x0818 */ unsigned int GameAnimSort[kGAD_Num];
+    /* 0x1030 */ tAnimID GameAnimMap[kGAD_Num];
 
     static cGameAnimMap* TheGameAnimMap;
 };
