@@ -3,6 +3,12 @@
 #include "replay/frameptr.h"
 #include "intersect/nash.h"
 #include "wscript/wscriptman.h"
+#include "ai/ai.h"
+#include "main/ssxapp.h"
+#include "main/game.h"
+#include "intersect/bxnash.h"
+#include "util/mergesort.h"
+#include "realmem.h"
 
 INCLUDE_ASM("ai/focusbox", addcell__10FocusQueryPCQ24nash4Cellb);
 #ifdef SKIP_ASM
@@ -44,7 +50,130 @@ void FocusQuery::addcell(const nash::Cell* cell, bool recurse)
 }
 #endif
 
+// FocusCallback::operator() as cFocusMan::update inlines it (no PSP counterpart; the PSP calls it out of line). The
+// walk below the cell goes to the out-of-line copy.
+static inline void focusVisitCell(const FocusCallback& callback, const nash::Cell& cell, const nash::CellKey& key)
+{
+    const tBoundBox* boxes = callback.boxes;
+    int i = 0;
+    for (;;) {
+        if (i == callback.numboxes) {
+            return;
+        }
+        float size = ipow2f(key.level);
+        bool near = false;
+        if ((key.x - 0.2f) * size <= boxes[i].MaxPoint.x && (key.y - 0.2f) * size <= boxes[i].MaxPoint.y
+            && (key.z - 0.2f) * size <= boxes[i].MaxPoint.z && boxes[i].MinPoint.x <= (key.x + 1 + 0.2f) * size
+            && boxes[i].MinPoint.y <= (key.y + 1 + 0.2f) * size && boxes[i].MinPoint.z <= (key.z + 1 + 0.2f) * size) {
+            near = true;
+        }
+        if (near) {
+            goto found;
+        }
+        i++;
+    }
+found:
+    {
+        bool recurse = key.level < 14;
+        callback.query.addcell(&cell, recurse);
+        if (recurse) {
+            return;
+        }
+        cell.traverse(callback, key);
+    }
+}
+
+// Nash::traverse with the focus callback inlined (no PSP counterpart).
+static inline void focusVisitOctant(const FocusCallback& callback, const nash::Octant& octant)
+{
+    if (octant.rootcell) {
+        focusVisitCell(callback, *octant.rootcell, octant.rootkey);
+    }
+}
+
 INCLUDE_ASM("ai/focusbox", update__9cFocusMan);
+#ifdef SKIP_ASM
+// Updates which world instances are in focus around the focus boxes, then runs their focus scripts. Nothing
+// happens unless a box moved 2000 or more, 20 AI ticks passed or there was no update yet. Instances newly in
+// focus get flag 0x100, and flag 0x200 follows the update parity (IsEven); those of the last update that weren't
+// seen again lose 0x100. The instances that left focus get their down-focus scripts, in resource ID order, then
+// those that entered get their up-focus scripts.
+void cFocusMan::update()
+{
+    FocusQuery query;
+    query.numinstances = 0;
+    bool moved = false;
+    tBoundBox boxes[6];
+    for (int i = 0; i < NumBoxes; i++) {
+        t4Vector position = Boxes[i].Box->getPosition();
+        boxes[i].MinPoint = position - kRiderBoxOffset;
+        boxes[i].MaxPoint = position + kRiderBoxOffset;
+        if (~(Boxes[i].Position - position) >= 2000.0f) {
+            moved = true;
+        }
+    }
+    if (!moved && LastUpdateTick >= 0 && AITick() - LastUpdateTick < 20) {
+        return;
+    }
+    if (NumBoxes != 0) {
+        nash::Nash* nash = SSXApp->getGame()->getNash();
+        FocusCallback callback(query, boxes, NumBoxes);
+        focusVisitOctant(callback, nash->octant[0][0][0]);
+        focusVisitOctant(callback, nash->octant[0][0][1]);
+        focusVisitOctant(callback, nash->octant[0][1][0]);
+        focusVisitOctant(callback, nash->octant[0][1][1]);
+        focusVisitOctant(callback, nash->octant[1][0][0]);
+        focusVisitOctant(callback, nash->octant[1][0][1]);
+        focusVisitOctant(callback, nash->octant[1][1][0]);
+        focusVisitOctant(callback, nash->octant[1][1][1]);
+    }
+    LastUpdateTick = AITick();
+    for (int i = 0; i < NumBoxes; i++) {
+        t4Vector position = Boxes[i].Box->getPosition();
+        Boxes[i].Position = position;
+    }
+
+    tInstanceRecord* focusinstances[256];
+    tInstanceRecord* unfocusinstances[256];
+    int numfocusinstances = 0;
+    int numunfocusinstances = 0;
+    IsEven = !IsEven;
+    for (int i = 0; i < query.numinstances; i++) {
+        tInstanceRecord* instance = query.instances[i];
+        if (!(instance->m_iFlags & 0x100)) {
+            focusinstances[numfocusinstances++] = instance;
+            instance->m_iFlags |= 0x100;
+        }
+        if (IsEven) {
+            instance->m_iFlags &= ~0x200U;
+        } else {
+            instance->m_iFlags |= 0x200;
+        }
+    }
+    for (int i = 0; i < NumFocusInstances; i++) {
+        tInstanceRecord* instance = FocusInstances[i];
+        if (((instance->m_iFlags & 0x200) == 0) != IsEven) {
+            unfocusinstances[numunfocusinstances++] = instance;
+            instance->m_iFlags &= ~0x100U;
+        }
+    }
+    NumFocusInstances = query.numinstances;
+    MEM_copy(FocusInstances, query.instances, query.numinstances * sizeof(tInstanceRecord*));
+    tInstanceRecord* sorted[256];
+    if (numunfocusinstances) {
+        mergesort(unfocusinstances, unfocusinstances + numunfocusinstances, sorted, InstanceCompare());
+        for (int i = 0; i < numunfocusinstances; i++) {
+            cWScriptMan::TheWScriptMan->downFocusScript(sorted[i]);
+        }
+    }
+    if (numfocusinstances) {
+        mergesort(focusinstances, focusinstances + numfocusinstances, sorted, InstanceCompare());
+        for (int i = 0; i < numfocusinstances; i++) {
+            cWScriptMan::TheWScriptMan->upFocusScript(sorted[i]);
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("ai/focusbox", addfocusinstance__9cFocusManP15tInstanceRecord);
 #ifdef SKIP_ASM
