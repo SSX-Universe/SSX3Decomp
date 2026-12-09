@@ -107,7 +107,7 @@ INCLUDE_ASM("be/beintoption", defaultHUD__18cBEOptionInterface);
 #ifdef SKIP_ASM
 void cBEOptionInterface::defaultHUD()
 {
-    mOption.iHUDDetail = 0;
+    mOption.iHUDDetail = kHUDDETAIL_MAX;
     instance->submit();
 }
 #endif

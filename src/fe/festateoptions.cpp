@@ -1136,7 +1136,7 @@ void cFEStateOptionsHUD::updateWidget()
     char name[2] = "1";
     cUIMenu* menu = static_cast<cUIMenu*>(mpScreen->getObjectByHashName(GetHashValue32("Menu")));
     if (menu) {
-        for (int i = 0; i < 3; i++) {
+        for (int i = 0; i < kHUDDETAIL_NUM; i++) {
             name[0] = i + '1';
             cUIThing* item = menu->getObjectByHashName(GetHashValue32(name));
             if (item) {

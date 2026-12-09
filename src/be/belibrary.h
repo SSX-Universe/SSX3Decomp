@@ -632,6 +632,15 @@ struct tBEPeakDB {
     /* 0x12 */ unsigned short prize; // in hundreds
 };
 
+// How much of the race HUD shows (PSP names; tBEOptionDB::iHUDDetail). defaultHUD picks MAX. cOVStateHUD1P::onUpdate
+// trims the HUD's render flags for MIN, onRender2D hides the HUD for NONE, and the options menu offers NUM choices.
+enum eBEHUDDetail {
+    kHUDDETAIL_MAX = 0,
+    kHUDDETAIL_MIN = 1,
+    kHUDDETAIL_NONE = 2,
+    kHUDDETAIL_NUM = 3,
+};
+
 // The saved options. The PS2 record differs from the PSP build's (tBEOptionDB): its HUD detail is in the top
 // two bits of the first word, behind 30 bits of other settings. Only what decompiled code uses is declared.
 struct tBEOptionDB {
