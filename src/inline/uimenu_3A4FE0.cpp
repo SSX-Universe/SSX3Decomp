@@ -1,5 +1,5 @@
 // Out-of-line copies of the inlines in uimenu.h (see src/inline/README.md). In retail they follow
-// _Unknown/func_003A4FB8.
+// _Unknown/func_003A4FB8 (cUIIcon::setTileUV(float, float)).
 // __Q27cUIMenu9tAttrMenu is the PSP tAttrMenu constructor; the PS2 header declares its bits directly in
 // cUIMenu, so that copy stays asm.
 #include "common.h"
