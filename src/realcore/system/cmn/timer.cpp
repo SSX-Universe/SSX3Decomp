@@ -53,10 +53,12 @@ void func_003E4F40(void)
 INCLUDE_ASM("realcore/system/cmn/timer", func_003E4F80);
 #ifdef SKIP_ASM
 // Not in the 2005 libraries. Whether the timeout has ended.
-// 71.7%: same behaviour; the original compares against -1 held in a register (docs/problematic_functions.md).
 int func_003E4F80(void)
 {
-    return TIMER_gettick() - D_00450DE8 >= 0;
+    int sinceDeadline = TIMER_gettick() - D_00450DE8;
+    if (sinceDeadline > -1)
+        return 1;
+    return 0;
 }
 #endif
 
