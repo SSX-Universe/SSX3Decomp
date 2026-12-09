@@ -1109,6 +1109,9 @@ The only code difference: retail keeps the address of the line's first endpoint 
 second (sp+0x30) in s6; ours swaps the two registers (the stack slots and all values agree). Tried: other
 declaration orders and split declarations for the two endpoints, a reference to the first one, and building the
 extension with the compound operators; the others move the stack slots or add copies.
+2026-12-09 (opus-2): the PSP declares lineEnd (sp+112) before lineStart (sp+128), as ours does. Also tried: startPos
+itself as the end point (95.09%), `(lineStart - lineEnd) * 0.02f` (98.58%), `lineStart +=` before `lineEnd -=`
+(98.98%), the extension from `CurSimPos - startPos` (99.47%).
 
 
 ## be/belibrary: `writeToData__10cBELibraryPv` (93.24%) and `readFromData__10cBELibraryPv` (89.98%)
