@@ -4169,6 +4169,7 @@ renderQuad__13cOVStateHUD1PRC8t2VectorN21RC5tARGB = 0x001F1338; //type:func
 renderExplodeText__13cOVStateHUD1PPCcfP5cFontff = 0x001F14B0; //type:func
 renderTime__13cOVStateHUD1PiiiiiRC8t2VectorT6RC5tARGBiii = 0x001F1840; //type:func
 renderText__13cOVStateHUD1PP5cFontPCQ213cOVStateHUD1P7tHUDDefiifPCciPC8t2VectorT8PC5tARGBP5tRectii = 0x001F1E28; //type:func
+renderText__13cOVStateHUD1PP5cFontPCQ213cOVStateHUD1P7tHUDDefiifPCUsiPC8t2VectorT8PC5tARGBP5tRectii = 0x001F25E0; //type:func
 __16cBXLoadIndicator = 0x001F30C0; //type:func
 Init__16cBXLoadIndicator = 0x001F30D8; //type:func
 DeInit__16cBXLoadIndicator = 0x001F3170; //type:func
