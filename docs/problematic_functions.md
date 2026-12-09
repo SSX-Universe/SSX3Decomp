@@ -1653,3 +1653,4 @@ in lib/spch, but only when it reaches MATCH. Functions that already match withou
   (74%). Retail has no entry test (a do-while shape), copies the base into v1, and stores the final 0 into
   `D_004A2760` from `v0` (the loop's exit test, known 0). Same behaviour.
 - Tried: pointer loop with an end local (74%), index loop (82.72%), do-while storing the exit test (76.61%).
+| _UnknownLib/func_003D5330 | `func_003D5330` | 95.74% | equivalent | Counts the non-zero entries of the 24-entry table of each in-use slot of D_00517644[4] selected by a mask bit. Identical instruction sequence; only the registers of the four hoisted loop constants differ (retail: base+0x24 in t1, 0x1000000 in t4, 0x928 in t3 and t2; ours allocates them one register lower in a different order). Tried: slot pointer local, entry pointer local, (1 << (i + 24)), count += 1, declaration order, merged condition. |
