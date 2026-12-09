@@ -7,6 +7,7 @@
 #include "path/pathsys.h"
 #include "eamath.h"
 #include "util/menu.h"
+#include "ai/rideranim.h"
 
 INCLUDE_ASM("visualfx/speedboostfx", __13cSpeedBoostFXi);
 #ifdef SKIP_ASM
@@ -148,6 +149,125 @@ void cSpeedBoostFX::update()
 #endif
 
 INCLUDE_ASM("visualfx/speedboostfx", UpdateSpeedBoostTrail__13cSpeedBoostFX);
+#ifdef SKIP_ASM
+// The larger of two values, as a macro: retail evaluates each argument where it is used (no PSP counterpart).
+#define SPEEDBOOST_MAX(a, b) ((a) > (b) ? (a) : (b))
+
+// Adds this frame's sample to the trail and trims the trail to mTrailLength. While the trail is on and the rider
+// moves, the newest of the 30 ring entries gets the distance from the last position and the two board corners
+// furthest apart across the motion (the board's ends +-75 along it and +-17.5 across, one end pushed 150 further
+// in a press), dropped onto the ground plane 10 below SurfacePos.
+void cSpeedBoostFX::UpdateSpeedBoostTrail()
+{
+    if (0.0f < mTrailLength || 0.0f < mSpeedBoostTrailCurrentLength) {
+        if (0.0f < ~Velocity) {
+            tSpeedBoostTrailSeg* ring;
+            if (mSpeedBoostTrailNumSegs == 30) {
+                mSpeedBoostTrailCurrentLength -= mSpeedBoostTrail[(mSpeedBoostTrailCurrentSeg + 29) % 30].mLength;
+                ring = mSpeedBoostTrail;
+            } else {
+                ring = mSpeedBoostTrail;
+                mSpeedBoostTrailNumSegs++;
+            }
+            mSpeedBoostTrailCurrentSeg = (mSpeedBoostTrailCurrentSeg + 29) % 30;
+            t4Vector pos = getPosition();
+            // One reference per row, as in update (retail recomputes each address with the buffer first).
+            const t4Matrix& posMatrix = AnimModel->SkelMatrices[BoardChildSkelIndex];
+            t4Vector boardPos = posMatrix.getOffset();
+            const t4Matrix& sideMatrix = AnimModel->SkelMatrices[BoardChildSkelIndex];
+            t4Vector boardSide = sideMatrix.getZAxis();
+            const t4Matrix& fwdMatrix = AnimModel->SkelMatrices[BoardChildSkelIndex];
+            t4Vector boardFwd = fwdMatrix.getXAxis();
+            if (IsRidingFakie) {
+                boardFwd = boardFwd * -1.0f;
+            }
+            float dist;
+            if (mSpeedBoostTrailNumSegs >= 2) {
+                dist = ~(pos - mSpeedBoostTrailLastPos);
+            } else {
+                dist = 0.0f;
+            }
+            mSpeedBoostTrailLastPos = pos;
+            ring[mSpeedBoostTrailCurrentSeg].mLength = 0.0f;
+            ring[(mSpeedBoostTrailCurrentSeg + 1) % 30].mLength = dist;
+            mSpeedBoostTrailCurrentLength += dist;
+            t4Vector noseNeg = boardPos + boardFwd * 75.0f - boardSide * 17.5f;
+            t4Vector nosePos = boardPos + boardFwd * 75.0f + boardSide * 17.5f;
+            t4Vector tailNeg = boardPos - boardFwd * 75.0f - boardSide * 17.5f;
+            t4Vector tailPos = boardPos - boardFwd * 75.0f + boardSide * 17.5f;
+            float lean = 0.0f;
+            if (PressMode != 0) {
+                tAIAnimID anim = RiderAnim->getCurrentAnimID(kSEQR_Body);
+                if ((anim >= kAID_NoseChangeFakie && anim <= kAID_NoseBalance) || anim == kAID_TailPivotL ||
+                    anim == kAID_TailPivotR) {
+                    lean = 1.0f;
+                } else {
+                    lean = -1.0f;
+                }
+            }
+            if (0.0f < lean) {
+                tailNeg += boardFwd * 150.0f * lean;
+                tailPos += boardFwd * 150.0f * lean;
+            } else if (lean < 0.0f) {
+                noseNeg += boardFwd * 150.0f * lean;
+                nosePos += boardFwd * 150.0f * lean;
+            }
+            t4Vector side = Velocity % GroundNormal;
+            if (side * mLastSide < 0.0f) {
+                side = side * -1.0f;
+            }
+            mLastSide = side;
+            t4Vector noseNegOff = noseNeg - SurfacePos;
+            t4Vector nosePosOff = nosePos - SurfacePos;
+            t4Vector tailNegOff = tailNeg - SurfacePos;
+            t4Vector tailPosOff = tailPos - SurfacePos;
+            float noseNegDist = noseNegOff * side;
+            float nosePosDist = nosePosOff * side;
+            float tailNegDist = tailNegOff * side;
+            float tailPosDist = tailPosOff * side;
+            float scale = 1.0f / SPEEDBOOST_MAX(EA::Math::fAbs(noseNegDist),
+                                                SPEEDBOOST_MAX(EA::Math::fAbs(nosePosDist),
+                                                               SPEEDBOOST_MAX(EA::Math::fAbs(tailNegDist),
+                                                                              EA::Math::fAbs(tailPosDist))));
+            float noseNegNorm = noseNegDist * scale;
+            float nosePosNorm = nosePosDist * scale;
+            float tailNegNorm = tailNegDist * scale;
+            float tailPosNorm = tailPosDist * scale;
+            t4Vector left;
+            t4Vector right;
+            if (noseNegNorm < nosePosNorm && noseNegNorm < tailNegNorm + 0.5f && noseNegNorm < tailPosNorm + 0.5f) {
+                left = noseNeg - GroundNormal * (GroundNormal * noseNegOff - 10.0f);
+            } else if (nosePosNorm < noseNegNorm && nosePosNorm < tailNegNorm + 0.5f && nosePosNorm < tailPosNorm + 0.5f) {
+                left = nosePos - GroundNormal * (GroundNormal * nosePosOff - 10.0f);
+            } else if (tailNegNorm < noseNegNorm && tailNegNorm < nosePosNorm && tailNegNorm < tailPosNorm) {
+                left = tailNeg - GroundNormal * (GroundNormal * tailNegOff - 10.0f);
+            } else {
+                left = tailPos - GroundNormal * (GroundNormal * tailPosOff - 10.0f);
+            }
+            if (nosePosNorm <= noseNegNorm && tailNegNorm - 0.5f <= noseNegNorm && tailPosNorm - 0.5f <= noseNegNorm) {
+                right = noseNeg - GroundNormal * (GroundNormal * noseNegOff - 10.0f);
+            } else if (noseNegNorm <= nosePosNorm && tailNegNorm - 0.5f <= nosePosNorm && tailPosNorm - 0.5f <= nosePosNorm) {
+                right = nosePos - GroundNormal * (GroundNormal * nosePosOff - 10.0f);
+            } else if (noseNegNorm <= tailNegNorm && nosePosNorm <= tailNegNorm && tailPosNorm <= tailNegNorm) {
+                right = tailNeg - GroundNormal * (GroundNormal * tailNegOff - 10.0f);
+            } else {
+                right = tailPos - GroundNormal * (GroundNormal * tailPosOff - 10.0f);
+            }
+            mSpeedBoostTrail[mSpeedBoostTrailCurrentSeg].mLeft = t3Vector(left.x, left.y, left.z);
+            mSpeedBoostTrail[mSpeedBoostTrailCurrentSeg].mRight = t3Vector(right.x, right.y, right.z);
+        }
+    }
+    int keep = 0;
+    if (1.0f < mTrailLength) {
+        keep = 3;
+    }
+    while (keep < mSpeedBoostTrailNumSegs && mTrailLength < mSpeedBoostTrailCurrentLength) {
+        mSpeedBoostTrailCurrentLength -=
+            mSpeedBoostTrail[(mSpeedBoostTrailCurrentSeg + mSpeedBoostTrailNumSegs - 1) % 30].mLength;
+        mSpeedBoostTrailNumSegs--;
+    }
+}
+#endif
 
 INCLUDE_ASM("visualfx/speedboostfx", render__13cSpeedBoostFX);
 #ifdef SKIP_ASM
