@@ -11,12 +11,12 @@ Snapshot as of 2026-12-10.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 13,001 | 92.44% |
-| Partial | 407 | 2.89% |
-| Not started | 657 | 4.67% |
+| Matching | 13,004 | 92.46% |
+| Partial | 408 | 2.90% |
+| Not started | 653 | 4.64% |
 | **Total** | **14,065** | |
 
-Code matched: 2,229,832 of 3,138,796 bytes (71.04%).
+Code matched: 2,230,840 of 3,138,796 bytes (71.07%).
 
 Not counted above: 1,041 functions (194,708 bytes) in asm segments with no source file. They are the Sony SDK libraries, the toolchain's libc and libgcc, and hand-written assembly, which stay asm (see the roadmap in AGENTS.md).
 
@@ -39,7 +39,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `wscript/wscriptfunc` | 109 | 6 | 0 | 115 |
 | `camera/race/racealgorithms` | 109 | 4 | 0 | 113 |
 | `wscript/wscriptman` | 108 | 2 | 1 | 111 |
-| `render/ps2graphicsman` | 80 | 28 | 25 | 133 |
+| `render/ps2graphicsman` | 80 | 29 | 24 | 133 |
 | `ai/rider` | 99 | 6 | 1 | 106 |
 | `sound/ssxSpeech` | 101 | 1 | 0 | 102 |
 | `be/beintreward` | 101 | 0 | 0 | 101 |
@@ -217,6 +217,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `camera/trigger/cameratriggerlist` | 18 | 0 | 0 | 18 |
 | `dirtysock/lobbyhasher` | 18 | 0 | 0 | 18 |
 | `fe/festateprofile` | 17 | 1 | 0 | 18 |
+| `inline/bxps2memcard_2D37D8` | 18 | 0 | 1 | 19 |
 | `inline/festateoptions_1DDEE8` | 18 | 0 | 0 | 18 |
 | `inline/movenode_360DA0` | 18 | 0 | 0 | 18 |
 | `inline/visualeffectstest_396A00` | 18 | 0 | 0 | 18 |
@@ -238,7 +239,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `be/beintecon` | 16 | 0 | 0 | 16 |
 | `bx/ps2main` | 16 | 0 | 0 | 16 |
 | `camera/cameracontroller` | 16 | 0 | 0 | 16 |
-| `inline/bxps2memcard_2D37D8` | 16 | 0 | 1 | 17 |
 | `inline/feinput_1DD508` | 16 | 0 | 0 | 16 |
 | `inline/festatebigradio_1E0510` | 16 | 0 | 0 | 16 |
 | `inline/splinemodifier_361B18` | 16 | 0 | 1 | 17 |
@@ -912,6 +912,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_002C2E40` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002C4198` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002C41D8` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_002D20F8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002D21D0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002D2210` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002D2248` | 1 | 0 | 0 | 1 |
@@ -923,7 +924,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_002D26F8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002D2790` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002D2948` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_002D39E8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002D4060` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002D4080` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002F7A60` | 1 | 0 | 0 | 1 |
@@ -991,6 +991,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_00360D90` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00361D48` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00361D90` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_003691F8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003695D8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00369610` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00369690` | 1 | 0 | 0 | 1 |
@@ -4074,7 +4075,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_002D20F8`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `SSXStatsMan()` | Matching | 99.50% | 8 |
 
 ### `_Unknown/func_002D21D0`
 
@@ -4177,18 +4182,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `func_002D2948(const char*, ...)` | Matching | 93.75% | 64 |
 
 ### `_Unknown/func_002D2988`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_002D39E8`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_002D39E8` | Matching | 100.00% | 8 |
-
-### `_Unknown/func_002D39F0`
 
 0 matching, 0 partial, 1 not started (1 total)
 
@@ -5038,7 +5031,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_003691F8`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cGraphicsMan::cGraphicsMan(void)` | Matching | 99.59% | 992 |
 
 ### `_Unknown/func_003695D8`
 
@@ -16597,7 +16594,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `inline/bxps2memcard_2D37D8`
 
-16 matching, 0 partial, 1 not started (17 total)
+18 matching, 0 partial, 1 not started (19 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -16617,6 +16614,8 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cPS2MemCard::GetLastError` | Matching | 0.00% | 32 |
 | `cPS2MemCard::GetState` | Matching | 0.00% | 8 |
 | `cPS2MemCard::UnMount` | Matching | 0.00% | 8 |
+| `cPS2MemCard::GetUnknown0054` | Matching | 0.00% | 8 |
+| `cPS2MemCard::GetLastSyncResult` | Matching | 0.00% | 8 |
 
 ### `inline/bxvector_1DB778`
 
@@ -23845,7 +23844,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `render/ps2graphicsman`
 
-80 matching, 28 partial, 25 not started (133 total)
+80 matching, 29 partial, 24 not started (133 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -23950,6 +23949,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cPS2GraphicsMan::func_00383808(int, int, int, int, int, int, int, int)` | Partial | 84.66% | 520 |
 | `cPS2GraphicsMan::func_00379860(int, tUnknownMenuVertex const *)` | Partial | 84.50% | 880 |
 | `cPS2GraphicsMan::EnumerateDisplayModes` | Partial | 83.87% | 304 |
+| `cPS2GraphicsMan::TakeScreenGrab(tScreenGrabHandle const &)` | Partial | 83.59% | 1016 |
 | `cPS2GraphicsMan::GetDisplayModeName(int)` | Matching | 83.33% | 24 |
 | `cPS2GraphicsMan::func_0037A260(int)` | Partial | 82.73% | 464 |
 | `cLineBuilder::func_00384FD0(tUnknownLineVertex const &, t4Vector const &)` | Partial | 81.65% | 216 |
