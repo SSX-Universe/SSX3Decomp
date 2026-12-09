@@ -10854,16 +10854,16 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cBECharacterInterface::getName(int)` | Matching | 100.00% | 48 |
+| `cBECharacterInterface::getNickName(int)` | Matching | 100.00% | 48 |
 | `cBECharacterInterface::getIsGoofyFoot(int) const` | Matching | 100.00% | 56 |
 | `func_0014F100()` | Matching | 100.00% | 8 |
+| `cBECharacterInterface::func_0014F108(int)` | Matching | 100.00% | 48 |
 | `cBECharacterInterface::getIsFemale(int) const` | Matching | 100.00% | 56 |
+| `cBECharacterInterface::func_0014F1B0(int)` | Matching | 100.00% | 48 |
+| `cBECharacterInterface::func_0014F1E0(int)` | Matching | 100.00% | 48 |
 | `cBECharacterInterface::getScale(int) const` | Matching | 99.79% | 344 |
-| `cBECharacterInterface::getShortName(int)` | Matching | 99.29% | 112 |
-| `cBECharacterInterface::getShortNameByCharacter(int, int)` | Matching | 99.29% | 56 |
-| `cBECharacterInterface::getNickName(int)` | Matching | 99.17% | 48 |
-| `cBECharacterInterface::func_0014F108(int)` | Matching | 99.17% | 48 |
-| `cBECharacterInterface::func_0014F1B0(int)` | Matching | 99.17% | 48 |
-| `cBECharacterInterface::func_0014F1E0(int)` | Matching | 99.17% | 48 |
+| `cBECharacterInterface::getShortName(int)` | Matching | 99.64% | 112 |
+| `cBECharacterInterface::getShortNameByCharacter(int, int)` | Matching | 98.57% | 56 |
 | `cBECharacterInterface::getThis` | Matching | 94.35% | 80 |
 | `cBECharacterInterface::getWeight(int)` | Matching | 93.75% | 64 |
 | `cBECharacterInterface::func_0014F170(int)` | Matching | 93.75% | 64 |
@@ -10961,8 +10961,8 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cBENetworkInterface::func_0014EBB8(char const *)` | Matching | 100.00% | 32 |
 | `cBENetworkInterface::func_0014EBD8(char const *)` | Matching | 100.00% | 32 |
 | `cBENetworkInterface::backupCharProfile(int)` | Matching | 100.00% | 168 |
+| `cBENetworkInterface::preInitBE` | Matching | 99.74% | 152 |
 | `cBENetworkInterface::setSyncData(int, void *)` | Matching | 99.50% | 1016 |
-| `cBENetworkInterface::preInitBE` | Matching | 99.34% | 152 |
 | `cBENetworkInterface::getSyncData(int, void *) const` | Matching | 99.29% | 768 |
 | `cBENetworkInterface::restoreCharProfile(int)` | Matching | 98.72% | 312 |
 | `cBENetworkInterface::submit` | Matching | 98.00% | 200 |
@@ -11061,6 +11061,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cBENewPlayerInterface::isRivalEventLocked(int)` | Matching | 100.00% | 528 |
 | `cBENewPlayerInterface::setRivalEventLocked(int, eBECharacters, eBEPeakID, bool, bool)` | Matching | 100.00% | 448 |
 | `cBENewPlayerInterface::getLastHub(int) const` | Matching | 100.00% | 120 |
+| `cBENewPlayerInterface::getHumanRider(bool)` | Matching | 100.00% | 168 |
 | `cBENewPlayerInterface::func_00146F40(int, char const *)` | Matching | 100.00% | 72 |
 | `cBENewPlayerInterface::setRiderCheatCharID(int, int)` | Matching | 100.00% | 64 |
 | `cBENewPlayerInterface::setPlayerCharID(int, int)` | Matching | 100.00% | 64 |
@@ -11077,7 +11078,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cBENewPlayerInterface::setDifficultyLevel(int, bool)` | Matching | 100.00% | 120 |
 | `cBENewPlayerInterface::func_00147D20(int)` | Matching | 100.00% | 248 |
 | `cBENewPlayerInterface::func_00147E18(int)` | Matching | 100.00% | 248 |
-| `cBENewPlayerInterface::getHumanRider(bool)` | Matching | 99.76% | 168 |
 | `cBENewPlayerInterface::isRivalEventLocked(int, eBECharacters, eBEPeakID, bool)` | Matching | 99.14% | 464 |
 | `cBENewPlayerInterface::isEventLocked(int, eBECharacters, eBEGameEvent)` | Matching | 98.94% | 416 |
 | `cBENewPlayerInterface::setEventLocked(int, eBECharacters, eBEGameEvent, bool)` | Matching | 98.88% | 392 |
@@ -11233,9 +11233,9 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cBESaveInterface::getSaveProfileSize` | Matching | 100.00% | 8 |
 | `cBESaveInterface::releaseBuffer` | Matching | 99.80% | 40 |
 | `cBESaveInterface::purgeInterface` | Matching | 99.71% | 56 |
+| `cBESaveInterface::loadSaveProfile(char *, int)` | Matching | 99.36% | 624 |
 | `cBESaveInterface::getThis` | Matching | 99.30% | 80 |
-| `cBESaveInterface::loadSaveProfile(char *, int)` | Matching | 99.29% | 624 |
-| `cBESaveInterface::generateSaveProfile(int)` | Matching | 99.15% | 600 |
+| `cBESaveInterface::generateSaveProfile(int)` | Matching | 99.25% | 600 |
 | `cBESaveInterface::generateSaveGame` | Matching | 99.09% | 496 |
 | `cBESaveInterface::loadSaveGame(char *)` | Partial | 96.94% | 560 |
 | `cBESaveInterface::getReplayBuffer` | Matching | 93.67% | 72 |
@@ -11262,8 +11262,8 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cBEScoreInterface::getNumberOfWinsOnTrack(int, eBELocationID, eBEGameEvent)` | Matching | 97.73% | 176 |
 | `cBEScoreInterface::getBestMedalOnTrack(int, eBELocationID, eBEGameEvent)` | Matching | 97.73% | 176 |
 | `cBEScoreInterface::processHighlight(cBECharProfileDB *, eBEChallengeType, int)` | Matching | 97.22% | 144 |
-| `cBEScoreInterface::func_00155190(int)` | Matching | 96.63% | 120 |
 | `cBEScoreInterface::discard` | Matching | 96.43% | 112 |
+| `cBEScoreInterface::func_00155190(int)` | Matching | 96.30% | 120 |
 | `cBEScoreInterface::func_00155208(int)` | Matching | 96.12% | 104 |
 | `cBEScoreInterface::convertRankToMedal(int)` | Matching | 95.45% | 88 |
 | `cBEScoreInterface::getThis` | Matching | 95.29% | 96 |
@@ -11400,7 +11400,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `cBERaceState::getState(eBE_State)` | Matching | 99.86% | 88 |
+| `cBERaceState::getState(eBE_State)` | Matching | 99.41% | 88 |
 | `cBERaceState::getInterface(eBE_Interface)` | Matching | 98.61% | 288 |
 
 ### `bx/appman`

@@ -9,6 +9,61 @@
 #include "bx/memman.h"
 #include "be/beintplayer.h"
 #include "replay/frameptr.h"
+#include "be/beintnetwork.h"
+#include "be/beintcharacter.h"
+#include "be/beintoption.h"
+#include "be/beintbagt.h"
+#include "be/beintecon.h"
+#include "be/beintsavefile.h"
+#include "be/beintmission.h"
+#include "be/beintscore.h"
+#include "be/beintaggression.h"
+#include "be/beintreward.h"
+#include "be/bedbreward.h"
+#include "be/bedbprofile.h"
+
+// The back end's statics. Retail's .sdata keeps them in one run (0x4A11E8-0x4A1278) for all of the be/ files, and the
+// other files only refer to them, so they are all defined here. D_004A1240 is the "---" shown for an empty score entry.
+extern char D_0045AAC0[];
+
+int D_004A11E8 = 0;
+cBE* cBE::instance = 0;
+int cBE::BEInitialized = 0;
+int cBE::currentState = 4;
+cBELibrary* cBE::library = 0;
+int D_004A11FC = 0;
+#ifndef SKIP_ASM
+// This unit's .sdata string literals, for its functions linked from asm.
+char D_004A1200[] = "BE";
+#endif
+cBENetworkInterface* cBENetworkInterface::instance = 0;
+cBECharacterInterface* cBECharacterInterface::instance = 0;
+cBEOptionInterface* cBEOptionInterface::instance = 0;
+cBEBAGTInterface* cBEBAGTInterface::instance = 0;
+cBEEconInterface* cBEEconInterface::instance = 0;
+tBERelationDB D_004A1218[1] = { { 1, 0, 0 } };
+cBESaveInterface* cBESaveInterface::instance = 0;
+char* cBESaveInterface::buffer = 0;
+char* cBESaveInterface::replayBuffer = 0;
+bool cBESaveInterface::bDoReplay = false;
+cBERaceState* cBERaceState::instance = 0;
+#ifndef SKIP_ASM
+char D_004A1230[] = "BERace";
+#endif
+cBEMissionInterface* cBEMissionInterface::instance = 0;
+int D_004A123C = 0;
+char D_004A1240[] = "---";
+char* D_004A1244 = D_004A1240;
+cBEScoreInterface* cBEScoreInterface::instance = 0;
+cBEAggressionInterface* cBEAggressionInterface::instance = 0;
+cBE* cBEState::pBE = 0;
+cBEPostRaceState* cBEPostRaceState::instance = 0;
+cBEPreRaceState* cBEPreRaceState::instance = 0;
+signed char D_004A125C = -1;
+int gNextEarningsLimit = 0;
+cBERewardInterface* cBERewardInterface::instance = 0;
+int D_004A1268[2] = { -1, -1 };
+char* gRewardsFileName = D_0045AAC0;
 
 INCLUDE_ASM("be/be", getBE__3cBE);
 #ifdef SKIP_ASM

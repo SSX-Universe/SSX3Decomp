@@ -9,7 +9,7 @@
 
 INCLUDE_ASM("be/bedbprofile", func_001513B8__13cBEProfileLib);
 #ifdef SKIP_ASM
-extern const tBERelationDB D_004A1218[];
+extern tBERelationDB D_004A1218[];
 extern const char D_0045A7A8[];
 
 void cBEProfileLib::func_001513B8()

@@ -134,7 +134,6 @@ enum eStartScreenType {
     eStartScreen_NUMS = 3,
 };
 
-// A start-up screen (PSP layout). Size 0x1C.
 // The start screen's progressive-scan prompt state (allocation tag; its methods aren't placed yet). Size 0x48.
 class cFEStateProgressive : public cUIState {
 public:

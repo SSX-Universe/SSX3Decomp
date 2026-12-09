@@ -27,6 +27,35 @@ extern const t2Vector* kSteerTuneMinAttribEffect;
 extern const t2Vector* kSteerTuneMaxAttribEffect;
 extern const t2Vector* kLowSpeedRotation;
 
+extern char D_004FE960[];
+extern char D_004A6250[];
+extern char D_004FE9A0[];
+extern char D_004A6270[];
+extern char D_004FE9C0[];
+extern char D_004A6290[];
+extern char D_004FE980[];
+extern char D_004A62B0[];
+extern char D_004FEA20[];
+extern char D_004A62D0[];
+extern char D_004FEA00[];
+extern char D_004A62F0[];
+extern char D_004FE9E0[];
+
+const t2Vector* kPowderTiltBwd = reinterpret_cast<const t2Vector*>(D_004FE960);
+char* D_004A112C = D_004A6250;
+const t2Vector* kMaxTurnKickAngle = reinterpret_cast<const t2Vector*>(D_004FE9A0);
+char* D_004A1134 = D_004A6270;
+const t2Vector* kKickAngleSpeed = reinterpret_cast<const t2Vector*>(D_004FE9C0);
+char* D_004A113C = D_004A6290;
+const t2Vector* kDigMult = reinterpret_cast<const t2Vector*>(D_004FE980);
+char* D_004A1144 = D_004A62B0;
+const t2Vector* kSteerTuneMinAttribEffect = reinterpret_cast<const t2Vector*>(D_004FEA20);
+char* D_004A114C = D_004A62D0;
+const t2Vector* kSteerTuneMaxAttribEffect = reinterpret_cast<const t2Vector*>(D_004FEA00);
+char* D_004A1154 = D_004A62F0;
+const t2Vector* kLowSpeedRotation = reinterpret_cast<const t2Vector*>(D_004FE9E0);
+unsigned int kOnGroundSphereMask = 3;
+
 INCLUDE_ASM("ai/motion/groundmotion", __13cGroundMotioni);
 #ifdef SKIP_ASM
 // The virtual cRider base, the vtable stores and their this-adjustment copies are compiler-made.

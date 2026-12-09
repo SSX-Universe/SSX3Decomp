@@ -88,7 +88,7 @@ void cUIText::updateLocale()
 
 INCLUDE_ASM("ui/uitext", render2D__7cUITextff);
 #ifdef SKIP_ASM
-extern unsigned short D_00508750[];
+extern unsigned short gpUINumChars[];
 extern t2Vector D_004A5A60;
 void usprintf(unsigned short* dest, const char* format, ...);
 
@@ -110,10 +110,10 @@ void cUIText::render2D(float x, float y)
         int i = 0;
         if (count < 0x400) {
             for (; i < count; i++) {
-                D_00508750[i] = 'W';
+                gpUINumChars[i] = 'W';
             }
         }
-        D_00508750[i] = 0;
+        gpUINumChars[i] = 0;
     }
     if (!mpString) {
         return;
@@ -151,7 +151,7 @@ void cUIText::render2D(float x, float y)
     do {
         unsigned short* string = line ? mpLineOffset[line] : mpString;
         if (locale && ((*reinterpret_cast<int*>(locale) >> 27) & 1)) {
-            string = D_00508750;
+            string = gpUINumChars;
         }
         if (isEllipses() && mNumLines >= 2) {
             unsigned short* buffer = new ("UITEXTTEMP", 0x100, 0) unsigned short[USTR_length(string) + 5];

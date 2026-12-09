@@ -23,9 +23,10 @@ enum eCamShakeType {
 // The settings of each shake type. The element type has no known name: of its four floats, [2] scales the
 // shake's strength and [3] is its duration.
 extern float kCamShakeValues[eCST_Num][4];
-// Per shake type, passed to updateCameraShake.
-extern bool D_004C5430[eCST_Num];
-// Sets kCamShakeValues and D_004C5430 for every shake type (unnamed; the race chase algorithm calls it).
+// Per shake type, passed to updateCameraShake (PSP name kCamShakeDependsOnDistance).
+extern bool kCamShakeDependsOnDistance[eCST_Num];
+// Sets kCamShakeValues and kCamShakeDependsOnDistance for every shake type (unnamed; the race chase algorithm
+// calls it).
 void func_0015E2A8();
 class cManualCameraController;
 class cChaseCameraController;

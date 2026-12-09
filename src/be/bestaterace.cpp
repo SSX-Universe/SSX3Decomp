@@ -15,11 +15,6 @@
 #include "be/beintaggression.h"
 #include "be/beintreward.h"
 
-#ifndef SKIP_ASM
-// This unit's .sdata string literals, for its functions linked from asm.
-char D_004A1230[] = "BERace";
-#endif
-
 INCLUDE_ASM("be/bestaterace", getState__12cBERaceState9eBE_State);
 #ifdef SKIP_ASM
 cBEState* cBERaceState::getState(eBE_State state)
