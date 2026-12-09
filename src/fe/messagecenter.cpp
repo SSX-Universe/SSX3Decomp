@@ -105,7 +105,7 @@ INCLUDE_ASM("fe/messagecenter", func_001E2D58__Fii);
 // Whether a record's category is of the given kind.
 bool func_001E2D58(int kind, int item)
 {
-    const tUnknownMessageRecord* r = &D_004C6C08[item];
+    const tUnknownMessageRecord* r = &gCareerMessageRecords[item];
     const tUnknownMessageCategory* c = &kCareerMessageCategories[r->Category];
     return c->Kind == kind;
 }
@@ -128,10 +128,10 @@ int func_001E2DC0(int item)
 {
     int pos = 0;
     int j = 0;
-    const tUnknownMessageRecord* rec = &D_004C6C08[item];
+    const tUnknownMessageRecord* rec = &gCareerMessageRecords[item];
     const tUnknownMessageCategory* cat = &kCareerMessageCategories[rec->Category];
     while (j <= item) {
-        const tUnknownMessageRecord* r = &D_004C6C08[j];
+        const tUnknownMessageRecord* r = &gCareerMessageRecords[j];
         const tUnknownMessageCategory* c = &kCareerMessageCategories[r->Category];
         if (c->FirstItem + c->Count - 1 >= item) {
             if (c->Kind == cat->Kind) {
@@ -231,7 +231,7 @@ void func_001E2FE0(int item, unsigned char variant)
     if (list->Count == 25) {
         func_001E31B8(0);
     }
-    if (D_004C6C08[item].Flag == 1) {
+    if (gCareerMessageRecords[item].Flag == 1) {
         variant = func_001E3100(item);
     }
     list->Entries[list->Count].Item = item;
@@ -309,7 +309,7 @@ void func_001E32C8(int category)
     tUnknownMessageList* list = func_001E39F8();
     int j = 0;
     for (int i = 0; i < list->Count; i++) {
-        const tUnknownMessageRecord* rec = &D_004C6C08[list->Entries[j].Item];
+        const tUnknownMessageRecord* rec = &gCareerMessageRecords[list->Entries[j].Item];
         if (category == rec->Category) {
             func_001E31B8(j);
         } else {
@@ -379,10 +379,10 @@ INCLUDE_ASM("fe/messagecenter", func_001E34D8__Fi);
 // The record after this one when it is in the same category, else -1.
 int func_001E34D8(int item)
 {
-    const tUnknownMessageRecord* a = &D_004C6C08[item];
+    const tUnknownMessageRecord* a = &gCareerMessageRecords[item];
     int next = item + 1;
     int result = -1;
-    const tUnknownMessageRecord* b = &D_004C6C08[next];
+    const tUnknownMessageRecord* b = &gCareerMessageRecords[next];
     if (b->Category == a->Category) {
         result = next;
     }
@@ -773,7 +773,7 @@ void cOVState_MESSAGECENTER::onWidgetEvent(cUIThing* widget, unsigned int event)
             func_001E50C8(item, current + 1);
         } else if (index + extra >= 0) {
             int item = widget->mMiscData;
-            tUnknownMessageRecord* entry = &D_004C6C08[item];
+            tUnknownMessageRecord* entry = &gCareerMessageRecords[item];
             tUnknownMessageCategory* info = &kCareerMessageCategories[entry->Category];
             if (info->Folder != 0 && item == info->FirstItem) {
                 func_001E3A78(entry->Category, !func_001E3A30(entry->Category));
@@ -835,7 +835,7 @@ void cOVState_MESSAGECENTER::func_001E4458()
         func_001E4840(mButtonText3);
         if (mButtonText1) {
             int record = func_001E2C80(4, -row, true);
-            tUnknownMessageRecord* entry = &D_004C6C08[record];
+            tUnknownMessageRecord* entry = &gCareerMessageRecords[record];
             int category = entry->Category;
             tUnknownMessageCategory* info = &kCareerMessageCategories[category];
             if (record == info->FirstItem) {
@@ -1059,7 +1059,7 @@ unsigned char cOVState_MESSAGECENTER::func_001E4B80(int record)
     if (D_004A20C4 == 0) {
         return 0xFF;
     }
-    tUnknownMessageRecord* entry = &D_004C6C08[record];
+    tUnknownMessageRecord* entry = &gCareerMessageRecords[record];
     if (entry->Flag == 1) {
         int n = func_001E2DC0(record);
         int divisor = 1;
@@ -1089,7 +1089,7 @@ INCLUDE_ASM("fe/messagecenter", func_001E4C78__22cOVState_MESSAGECENTERiiiUc);
 #ifdef SKIP_ASM
 void cOVState_MESSAGECENTER::func_001E4C78(int item, int row, int record, unsigned char variant)
 {
-    tUnknownMessageRecord* entry = &D_004C6C08[record];
+    tUnknownMessageRecord* entry = &gCareerMessageRecords[record];
     tUnknownMessageCategory* info = &kCareerMessageCategories[entry->Category];
     tUnknownMessageList* list = func_001E39F8();
     cUIIcon** icons = mFAQIcon;
@@ -1329,7 +1329,7 @@ INCLUDE_ASM("fe/messagecenter", func_001E5428__18cOVState_ViewPopup);
 // Fills in the popup's widgets from the message record being shown.
 void cOVState_ViewPopup::func_001E5428()
 {
-    tUnknownMessageRecord* rec = &D_004C6C08[mItem];
+    tUnknownMessageRecord* rec = &gCareerMessageRecords[mItem];
     tUnknownMessageCategory* cat = &kCareerMessageCategories[rec->Category];
     if (cat->Type == 4) {
         if (mButtonCross) {
@@ -1366,7 +1366,7 @@ INCLUDE_ASM("fe/messagecenter", func_001E55D0__18cOVState_ViewPopupi);
 // Sets the subject line (a message flagged 1 builds its own, see func_001E5638).
 void cOVState_ViewPopup::func_001E55D0(int item)
 {
-    tUnknownMessageRecord* rec = &D_004C6C08[item];
+    tUnknownMessageRecord* rec = &gCareerMessageRecords[item];
     if (rec->Flag == 1) {
         func_001E5638(item);
     } else if (mSubject) {
@@ -1454,7 +1454,7 @@ INCLUDE_ASM("fe/messagecenter", func_001E5780__18cOVState_ViewPopupi);
 // Shows the message body for a message flagged 0 or 1.
 void cOVState_ViewPopup::func_001E5780(int item)
 {
-    tUnknownMessageRecord* rec = &D_004C6C08[item];
+    tUnknownMessageRecord* rec = &gCareerMessageRecords[item];
     int flag = rec->Flag;
     if (flag < 2) {
         if (flag >= 0) {
@@ -1472,7 +1472,7 @@ void cOVState_ViewPopup::onWidgetEvent(cUIThing*, unsigned int event)
 {
     switch (event) {
     case 7: {
-        tUnknownMessageRecord* rec = &D_004C6C08[mItem];
+        tUnknownMessageRecord* rec = &gCareerMessageRecords[mItem];
         if (kCareerMessageCategories[rec->Category].Type == 4) {
             break;
         }
@@ -1495,7 +1495,7 @@ INCLUDE_ASM("fe/messagecenter", func_001E58E0__18cOVState_ViewPopup);
 void cOVState_ViewPopup::func_001E58E0()
 {
     int item = mItem;
-    tUnknownMessageRecord* rec = &D_004C6C08[item];
+    tUnknownMessageRecord* rec = &gCareerMessageRecords[item];
     if (kCareerMessageCategories[rec->Category].Type == 4) {
         int next = func_001E34D8(item);
         if (next == -1) {
@@ -1529,7 +1529,7 @@ int cOVState_ViewPopup::onWidgetMenu(cUIMenu*, unsigned int event, unsigned int)
     case 9:
         return 0;
     case 8: {
-        tUnknownMessageRecord* rec = &D_004C6C08[mItem];
+        tUnknownMessageRecord* rec = &gCareerMessageRecords[mItem];
         return kCareerMessageCategories[rec->Category].Type != 4;
     }
     }
@@ -1548,7 +1548,7 @@ unsigned char cOVState_ViewPopup::func_001E5AA0(int item)
     }
     int number = func_001E2DC0(item);
     int divisor = 1;
-    tUnknownMessageRecord* rec = &D_004C6C08[item];
+    tUnknownMessageRecord* rec = &gCareerMessageRecords[item];
     tUnknownMessageCategory* cat = &kCareerMessageCategories[rec->Category];
     switch (cat->Kind) {
     case 3:

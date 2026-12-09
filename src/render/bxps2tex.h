@@ -84,7 +84,7 @@ struct tUnknownTexUsage {
 
 // Indexed by texture ID (2000 entries, as cPS2TexMan::TexSlots).
 void func_003666F8(); // unnamed (bxps2tex)
-extern tUnknownTexUsage D_0053AB80[2000];
+extern tUnknownTexUsage gTexUsage[2000];
 
 // A texture memory manager (no source name). Size 0x23F0; only what decompiled code uses is declared. The
 // block table is used through mBlocks, which can point at its uncached address.

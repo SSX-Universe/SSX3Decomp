@@ -66,3 +66,12 @@ known.
 
 Once the source file that owns a run of copies is known and decompiled, the copies come from that file on their
 own, and the unit here can go. When splat is removed at the end, this folder goes too.
+
+## When the header can't take `#pragma interface`
+
+`#pragma interface` stops every ordinary unit from emitting that header's inline copies. If a real source file
+emits one of them in retail (a linkonce copy in the middle of the file, such as `RCMP::VIDEO_DRIVER`'s destructor
+in movie/ps2/ps2videodriver), the pragma would lose that match. For such a header, leave the pragma out and make
+the inline/ unit emit just the copy it needs by taking its address under `SKIP_ASM`, for example
+`void (RCMP::AV_MS_TIMER::*UpdateCopy)() = &RCMP::AV_MS_TIMER::Update;` (inline/movieplayer_42E2F0). This emits
+the function plus one small data symbol that retail doesn't have, which objdiff ignores.

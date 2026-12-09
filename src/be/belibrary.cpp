@@ -452,7 +452,7 @@ void cBELibrary::loadData()
 {
     int i;
 
-    D_004A6750.func_0014C6A0();
+    gBoltDB.func_0014C6A0();
     cBELibrary::rewardDB.init(false);
 
     memset(&raceDB, 0, sizeof(raceDB));

@@ -133,6 +133,6 @@ extern const char D_0045A600[];
 extern const char D_0045A610[];
 
 // The one bolt table (see docs/unnamed_symbols.md).
-extern cUnknownBoltDB D_004A6750;
+extern cUnknownBoltDB gBoltDB;
 
 #endif /* BE_BEDBBOLT_H */

@@ -475,13 +475,13 @@ void cPS2DeferManager::func_00363490(unsigned long** chain, unsigned int* head, 
             for (tUnknownDeferEntry* entry = SortSlots[i].Head; entry != 0; entry = entry->SortNext) {
                 short id = reinterpret_cast<short*>(&entry->TexKey)[0];
                 if (id >= 0) {
-                    D_0053AB80[id].Frame = index;
-                    D_0053AB80[id].Count++;
+                    gTexUsage[id].Frame = index;
+                    gTexUsage[id].Count++;
                 }
                 id = reinterpret_cast<short*>(&entry->TexKey)[1];
                 if (id >= 0) {
-                    D_0053AB80[id].Frame = index;
-                    D_0053AB80[id].Count++;
+                    gTexUsage[id].Frame = index;
+                    gTexUsage[id].Count++;
                 }
                 index++;
             }

@@ -56,7 +56,7 @@ void cPS2GraphicsMan::Purge()
     delete mpDeferMan;
     mpTexMan->func_00367360();
     delete mpTexMan;
-    D_005059D8.func_00361F40();
+    gPS2IntC.func_00361F40();
 }
 #endif
 
@@ -448,7 +448,7 @@ void cPS2GraphicsMan::DrawFrame()
     mpDeferMan->func_00362CC8();
     mpTexMan->func_003673D0();
     static_cast<cGraphicsMan*>(this)->SetViewportWindow(tRect(0.0f, 0.0f, GetScreenWidth(), GetScreenHeight()), true);
-    D_005059D8.func_00361F90();
+    gPS2IntC.func_00361F90();
 }
 #endif
 

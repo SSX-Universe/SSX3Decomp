@@ -22538,8 +22538,8 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cPS2TexMan::func_00368138(unsigned long *&)` | Matching | 100.00% | 56 |
 | `cPS2TexMan::func_003691B0(int, int)` | Matching | 100.00% | 72 |
 | `cPS2TexMan::func_00368660(int, int, int, unsigned long *&, char *&)` | Matching | 99.98% | 784 |
+| `func_003666F8()` | Matching | 99.95% | 256 |
 | `cPS2TexMan::func_00366E90(tPS2TexInfo *)` | Matching | 99.88% | 336 |
-| `func_003666F8()` | Matching | 99.80% | 256 |
 | `cPS2TexMan::AddLockedFrameTexture(int, int, eGMTexelFormat)` | Matching | 99.50% | 80 |
 | `tUnknownTexMemMan::func_003660A8(int)` | Matching | 99.00% | 400 |
 | `cPS2TexMan::func_003684F0(int, unsigned long *&, unsigned long *&)` | Matching | 98.91% | 368 |

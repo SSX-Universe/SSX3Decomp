@@ -248,8 +248,8 @@ INCLUDE_ASM("be/beintbolt", func_0014B2F8__16cBEBoltInterfacei);
 #ifdef SKIP_ASM
 int cBEBoltInterface::func_0014B2F8(int charID)
 {
-    int num = D_004A6750.func_0014D988(charID);
-    tUnknownCharBolt* bolt = D_004A6750.func_0014D998(charID);
+    int num = gBoltDB.func_0014D988(charID);
+    tUnknownCharBolt* bolt = gBoltDB.func_0014D998(charID);
     int count = 0;
     for (int i = 0; i < num; i++, bolt++) {
         if (bolt->Unknown01 == 0) {
@@ -265,8 +265,8 @@ INCLUDE_ASM("be/beintbolt", func_0014B378__16cBEBoltInterfaceiP16tUnknownCharBol
 // Copies the character's bolts with Unknown01 clear into list and returns how many.
 int cBEBoltInterface::func_0014B378(int charID, tUnknownCharBolt* list)
 {
-    int num = D_004A6750.func_0014D988(charID);
-    tUnknownCharBolt* bolt = D_004A6750.func_0014D998(charID);
+    int num = gBoltDB.func_0014D988(charID);
+    tUnknownCharBolt* bolt = gBoltDB.func_0014D998(charID);
     int count = 0;
     for (int i = 0; i < num; i++, bolt++) {
         if (bolt->Unknown01 == 0) {
@@ -284,9 +284,9 @@ INCLUDE_ASM("be/beintbolt", func_0014B478__16cBEBoltInterfaceii);
 int cBEBoltInterface::func_0014B478(int profile, int character)
 {
     cBEProfileLib& career = cBELibrary::getCareer(profile, character);
-    int num = D_004A6750.func_0014D988(character);
+    int num = gBoltDB.func_0014D988(character);
     int total = 0;
-    tUnknownCharBolt* bolt = D_004A6750.func_0014D998(character);
+    tUnknownCharBolt* bolt = gBoltDB.func_0014D998(character);
     for (int i = 0; i < num; i++, bolt++) {
         if (career.findSlot(bolt->BoltID)->Unknown2 & 0x10) {
             total += bolt->Unknown0C;
@@ -420,7 +420,7 @@ bool cBEBoltInterface::func_0014B988(int profile, int character, tUnknownCharBol
         path[0] = 0;
         return false;
     }
-    cUnknownBoltDB* db = &D_004A6750;
+    cUnknownBoltDB* db = &gBoltDB;
     cBEProfileLib* career = static_cast<cBEBoltInterface*>(
                                 cBE::getBE()->getInterface(static_cast<eBE_Interface>(9)))
                                 ->func_0014AD28(profile, character);
@@ -495,7 +495,7 @@ INCLUDE_ASM("be/beintbolt", func_0014BD78__16cBEBoltInterface);
 #ifdef SKIP_ASM
 void cBEBoltInterface::func_0014BD78()
 {
-    D_004A6750.func_0014C6A0();
+    gBoltDB.func_0014C6A0();
 }
 #endif
 
@@ -503,7 +503,7 @@ INCLUDE_ASM("be/beintbolt", func_0014BD98__16cBEBoltInterface);
 #ifdef SKIP_ASM
 void cBEBoltInterface::func_0014BD98()
 {
-    D_004A6750.func_0014D068();
+    gBoltDB.func_0014D068();
 }
 #endif
 
@@ -511,7 +511,7 @@ INCLUDE_ASM("be/beintbolt", func_0014BDB8__16cBEBoltInterface);
 #ifdef SKIP_ASM
 cUnknownBoltDB* cBEBoltInterface::func_0014BDB8()
 {
-    return &D_004A6750;
+    return &gBoltDB;
 }
 #endif
 
@@ -519,7 +519,7 @@ INCLUDE_ASM("be/beintbolt", func_0014BDC8__16cBEBoltInterfaceiii);
 #ifdef SKIP_ASM
 void cBEBoltInterface::func_0014BDC8(int charID, int boltID, int value)
 {
-    D_004A6750.func_0014C548(charID, boltID, value);
+    gBoltDB.func_0014C548(charID, boltID, value);
 }
 #endif
 
@@ -527,7 +527,7 @@ INCLUDE_ASM("be/beintbolt", func_0014BE00__16cBEBoltInterfaceiii);
 #ifdef SKIP_ASM
 void cBEBoltInterface::func_0014BE00(int charID, int boltID, int value)
 {
-    D_004A6750.func_0014C590(charID, boltID, value);
+    gBoltDB.func_0014C590(charID, boltID, value);
 }
 #endif
 
@@ -535,6 +535,6 @@ INCLUDE_ASM("be/beintbolt", func_0014BE38__16cBEBoltInterfaceiii);
 #ifdef SKIP_ASM
 void cBEBoltInterface::func_0014BE38(int charID, int boltID, int value)
 {
-    D_004A6750.func_0014C5D8(charID, boltID, value);
+    gBoltDB.func_0014C5D8(charID, boltID, value);
 }
 #endif

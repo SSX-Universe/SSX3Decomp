@@ -305,7 +305,7 @@ void cFEStateProfileLoad::displayOff()
 INCLUDE_ASM("fe/festateprofile", updateDone__19cFEStateProfileLoad);
 #ifdef SKIP_ASM
 // Set to 0 before going back to the title screen (see docs/unnamed_symbols.md).
-extern int D_004A19D8;
+extern int gInLodge;
 
 // Leaves the screen, once, in the way mTypeOfQuit asks for: back through the menus, into a Peak 3 points run,
 // or to the title screen.
@@ -328,7 +328,7 @@ void cFEStateProfileLoad::updateDone()
             race->submit();
             SSXApp->setNextModule(new ("cPreGameLoadScreen", 0x100, 0) cPreGameLoadScreen);
         } else if (mTypeOfQuit == 2) {
-            D_004A19D8 = 0;
+            gInLodge = 0;
             cFEStateTitle* title = new ("cFEStateTitle", 0, 0) cFEStateTitle(getEngine());
             getEngine()->getStateStack()->push(title);
         }

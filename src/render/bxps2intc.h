@@ -3,7 +3,7 @@
 
 // The EE interrupt and DMA handler table (render/bxps2intc.cpp). The class name isn't known; the member names
 // mIntCID and mDMACID and the constants are from the July 17 prototype's asserts ("mIntCID[Interrupt] == -1",
-// "0 <= Channel && Channel < kMaxDMAs"). The instance is D_005059D8 (unnamed).
+// "0 <= Channel && Channel < kMaxDMAs"). The instance is gPS2IntC (a descriptive name).
 class tUnknownPS2IntC {
 public:
     enum { kMaxInterrupts = 16, kMaxDMAs = 16 };
@@ -34,7 +34,7 @@ public:
 int func_00362340(int cause);
 int func_003623A8(int cause);
 
-extern tUnknownPS2IntC D_005059D8;
+extern tUnknownPS2IntC gPS2IntC;
 
 // Save and restore the 32 FPU registers (hand-written asm in this unit).
 extern "C" void func_00362120(unsigned long* registers);

@@ -145,7 +145,7 @@ extern const char* D_004A15C0;
 int func_00187D38(const char* code);
 extern int D_004A14E0; // set while the save prompt is up
 extern int gReplayPadNum; // the pad of the last front-end input (PSP name)
-extern int D_004A19D8; // when set, the save and load screen greys out two entries
+extern int gInLodge; // when set, the save and load screen greys out two entries
 
 // 1 when the on-game group of the options is shown (unnamed; see docs/unnamed_symbols.md).
 extern int D_004A1A70;

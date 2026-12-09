@@ -544,13 +544,13 @@ bool cStartScreen::render()
 
 // Set to show the leaving-the-lodge loading screen next (cleared once shown), and a second flag cleared with the
 // world circuit one (small data; unnamed).
-extern int D_004A19D8;
+extern int gInLodge;
 extern int D_004A19DC;
 
 INCLUDE_ASM("main/loadscreens", load__15cGameLoadScreen);
 #ifdef SKIP_ASM
 // Builds the loading screen's UI engine (the "gl" screens) and picks the state for the coming game: leaving
-// the lodge (also forced once by D_004A19D8), a world circuit event, or the plain loading screen.
+// the lodge (also forced once by gInLodge), a world circuit event, or the plain loading screen.
 void cGameLoadScreen::load()
 {
     cGraphicsMan::TheGraphicsMan->InitTextures(0x100);
@@ -561,10 +561,10 @@ void cGameLoadScreen::load()
     mpUI->setLocaleInterface(SSXApp->FELocale);
     mpUI->setInput(new ("GLUIInput", 0x100, 0) cFEInput);
     cUIState* state;
-    if (D_004A19D8 || (race->getGamePath() == kGAMEPATH_WORLDCIRCUIT &&
+    if (gInLodge || (race->getGamePath() == kGAMEPATH_WORLDCIRCUIT &&
                        (race->getGameMode() == kGAMEMODE_TIMECHALLENGE || race->getGameMode() == kGAMEMODE_PNTSCHALLENGE))) {
         state = new ("cGameLoadStateOutLodge", 0, 0) cGameLoadStateOutLodge(mpUI);
-        D_004A19D8 = 0;
+        gInLodge = 0;
     } else {
         // A world circuit event rather than a free ride or time challenge from the lodge, built up as a value:
         // retail tests the modes with xori/beqz.

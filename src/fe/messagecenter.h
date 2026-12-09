@@ -31,7 +31,7 @@ struct tUnknownMessageRecord {
 };
 
 extern tUnknownMessageCategory kCareerMessageCategories[61];
-extern tUnknownMessageRecord D_004C6C08[256];
+extern tUnknownMessageRecord gCareerMessageRecords[256];
 
 // Unnamed (see docs/unnamed_symbols.md).
 int func_001E2BB8(int type, bool flag);

@@ -117,7 +117,7 @@ int func_00362340(int cause)
     unsigned long fpRegisters[32];
 
     func_00362120(fpRegisters);
-    tUnknownPS2IntC* intc = &D_005059D8;
+    tUnknownPS2IntC* intc = &gPS2IntC;
     if (VIF1_STAT & 0x400) {
         VIF1_FBRST = 8;
     }

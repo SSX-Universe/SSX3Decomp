@@ -1569,7 +1569,7 @@ INCLUDE_ASM("fe/festateoptions", onPreRender2D__23cFEStateOptionsSaveLoad);
 #ifdef SKIP_ASM
 void cFEStateOptionsSaveLoad::onPreRender2D()
 {
-    if (D_004A19D8) {
+    if (gInLodge) {
         cUIThing* widget = mpScreen->getObjectByHashName(GetHashValue32("3loadreplay"));
         if (widget) {
             DisableTextWidget(widget);

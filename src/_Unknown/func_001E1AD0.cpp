@@ -21,7 +21,7 @@ int func_001E1AD0(tUnknownMessageCategory* category, int character)
     int count = 0;
     int* pick = picks;
     for (int i = category->FirstItem; i < category->Count + category->FirstItem; i++) {
-        if (!func_001E1A30(D_004C6C08[i].Sender, character) && func_001E3388(i) == -1) {
+        if (!func_001E1A30(gCareerMessageRecords[i].Sender, character) && func_001E3388(i) == -1) {
             *pick++ = i;
             count++;
         }

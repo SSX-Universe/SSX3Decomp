@@ -59,7 +59,7 @@ int D_004A19C8 = 1; // no users
 unsigned int cRealFE::mMovieList = 7;
 int D_004A19D0 = 0; // the movie being played, as a movie play flag
 int D_004A19D4 = 0;
-int D_004A19D8 = 0;
+int gInLodge = 0;
 int D_004A19DC = 0;
 const char* D_004A19E0 = D_004A1408; // the last movie's two sound tracks
 const char* D_004A19E4 = D_004A1408;
@@ -404,20 +404,20 @@ void cRealFE::loadStartState()
     mpUIEngine->getStateStack()->pushExplicit(background);
     switch (mStartState) {
     case 0: {
-        D_004A19D8 = 0;
+        gInLodge = 0;
         cFEStateTitle* title = new ("cFEStateTitle", 0, 0) cFEStateTitle(mpUIEngine);
         mpUIEngine->getStateStack()->push(title);
         break;
     }
     case 0x27: {
-        D_004A19D8 = 1;
+        gInLodge = 1;
         cFEStateLodge* lodge = new ("cFEStateLodge", 0, 0) cFEStateLodge(mpUIEngine);
         mpUIEngine->getStateStack()->push(lodge);
         mStartState = 0;
         break;
     }
     case 0x34: {
-        D_004A19D8 = 0;
+        gInLodge = 0;
         cFEStateRelogin* relogin = new ("cFEStateRelogin", 0, 0) cFEStateRelogin(mpUIEngine);
         mpUIEngine->getStateStack()->push(relogin);
         cCommSystem::mCommSystem->closeChannel(cGameComm::mGameComm->mChannel);

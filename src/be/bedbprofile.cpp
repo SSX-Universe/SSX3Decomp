@@ -14,7 +14,7 @@ extern const char D_0045A7A8[];
 
 void cBEProfileLib::func_001513B8()
 {
-    cUnknownBoltDB* db = &D_004A6750;
+    cUnknownBoltDB* db = &gBoltDB;
     int numDefaults = db->func_0014DC40(UnknownBC0);
     tUnknownBoltRecord0C* defaults = db->func_0014DC50(UnknownBC0);
     for (int i = 0; i < numDefaults; i++, defaults++) {
@@ -172,8 +172,8 @@ INCLUDE_ASM("be/bedbprofile", func_00151A88__13cBEProfileLibi);
 #ifdef SKIP_ASM
 void cBEProfileLib::func_00151A88(int character)
 {
-    tUnknownCharBolt* bolt = D_004A6750.func_0014D998(character);
-    int numBolts = D_004A6750.func_0014D988(character);
+    tUnknownCharBolt* bolt = gBoltDB.func_0014D998(character);
+    int numBolts = gBoltDB.func_0014D988(character);
     UnknownBC0 = character;
     Unknown28C = numBolts;
     if (Unknown288 == 0) {

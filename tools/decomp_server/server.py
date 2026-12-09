@@ -442,7 +442,11 @@ class Handler(BaseHTTPRequestHandler):
                 # &prefer=partials) get partials first. A partial is a symbol in partial_symbols.txt.
                 partial_first = agent in PARTIAL_AGENTS or prefer == "partials"
                 psyms = load_partial_symbols()
-                rows = conn.execute("SELECT * FROM tasks WHERE state='open' ORDER BY priority, id").fetchall()
+                # A task with a pending submission is being reviewed: don't hand it out again, even if a
+                # superseded submission's rejection set it back to open.
+                rows = conn.execute("SELECT * FROM tasks WHERE state='open' AND id NOT IN "
+                                    "(SELECT task_id FROM submissions WHERE state='pending') "
+                                    "ORDER BY priority, id").fetchall()
                 row = next((r for r in rows if (r["symbol"] in psyms) == partial_first), rows[0] if rows else None)
                 if row is None:
                     return self.reply(200, {"task": None, "message": "queue is empty"})

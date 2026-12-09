@@ -358,7 +358,7 @@ void func_003666F8()
     } empty;
     empty.entries[1] = empty.entries[0] = 0xFFFFFFFF;
     u_long128 quad = empty.quad;
-    InvalidDCache(D_0053AB80, reinterpret_cast<char*>(D_0053AB80) + sizeof(D_0053AB80) - 1);
+    InvalidDCache(gTexUsage, reinterpret_cast<char*>(gTexUsage) + sizeof(gTexUsage) - 1);
     u_long128* out = static_cast<u_long128*>(D_004A5B84);
     for (unsigned int n = scratchpadBytesLeft() / sizeof(u_long128); n != 0; n--) {
         *out++ = quad;
@@ -369,7 +369,7 @@ void func_003666F8()
         if (2000 - i < count) {
             count = 2000 - i;
         }
-        func_0038F738(&D_0053AB80[i], count * sizeof(tUnknownTexUsage), 2);
+        func_0038F738(&gTexUsage[i], count * sizeof(tUnknownTexUsage), 2);
         i += count;
     } while (i < 2000);
 }
@@ -417,7 +417,7 @@ bool tUnknownTexMemMan::func_003668F8(int size, int id, int id2, int frame)
         int blockSize = entry->mSize;
         if (blockSize < size || ((entry->mFlags >> 1) & 1) || entry->mId == id || entry->mId == id2)
             continue;
-        tUnknownTexUsage* usage = &D_0053AB80[entry->mId];
+        tUnknownTexUsage* usage = &gTexUsage[entry->mId];
         int cost = frame < usage->Frame ? blockSize * usage->Count : 0;
         if (cost < bestCost) {
             bestCost = cost;
@@ -461,7 +461,7 @@ void tUnknownTexMemMan::func_003669F0(int size, int id, int id2, int frame)
                 bestCost = cost;
             }
             total -= first->mSize;
-            tUnknownTexUsage* usage = &D_0053AB80[first->mId];
+            tUnknownTexUsage* usage = &gTexUsage[first->mId];
             if ((first->mFlags & 1) && frame < usage->Frame)
                 cost -= first->mSize * usage->Count;
             start = first->mNext;
@@ -483,7 +483,7 @@ void tUnknownTexMemMan::func_003669F0(int size, int id, int id2, int frame)
             cost = 0;
         } else {
             total += last->mSize;
-            tUnknownTexUsage* usage = &D_0053AB80[last->mId];
+            tUnknownTexUsage* usage = &gTexUsage[last->mId];
             if ((last->mFlags & 1) && frame < usage->Frame)
                 cost += last->mSize * usage->Count;
             end = last->mNext;
