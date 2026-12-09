@@ -18,7 +18,7 @@ inline nash::ProximityResult PointProximityTest::operator()(const nash::CellKey&
 }
 inline void AudioOverlapCallback::operator()(const nash::Cell& cell) const
 {
-    for (nash::Node* n = cell.nodesinside[1].head; n; n = n->next) {
+    for (nash::Node* n = cell.nodesinside[2].head; n; n = n->next) {
         tInstanceAudio* audio = static_cast<tInstanceAudio*>(n);
         if (audio->Unknown08 == 5) {
             list->overlaps[list->numoverlaps++] = audio;

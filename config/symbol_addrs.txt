@@ -7601,6 +7601,7 @@ GetUseDJSpeech__9cSSXAudio = 0x002BADB0; //type:func descriptive
 GetArcadeSFX__9cSSXAudio = 0x002BADB8; //type:func
 GetPreset__9cSSXAudio = 0x002BADC0; //type:func
 GetAudioUpdateState__9cSSXAudio = 0x002BADC8; //type:func
+descend__H1Z20AudioOverlapCallback_CQ24nash4CellRCX01_v = 0x002BADD0; //type:func
 resolve__18cWorldPainterLayer = 0x002BAF08; //type:func
 getQuadTreeContents__C18cWorldPainterLayerff = 0x002BAF90; //type:func
 __ne__FRC12tWPNameFieldT0 = 0x002BB100; //type:func
