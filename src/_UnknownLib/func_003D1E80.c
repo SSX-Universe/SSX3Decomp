@@ -19,7 +19,8 @@ typedef struct {
 extern tUnknown0044F420* D_0044F420[];
 extern unsigned int D_0044F438[];
 
-void func_003D1BA8(int index);
+// Takes a second argument (status) that it never reads: func_003D1940 passes 2 in a1, this function its status.
+void func_003D1BA8(int index, int status);
 int func_003D1D28(int index);
 
 // Updates the entries and removes the finished ones (no source names).
@@ -45,7 +46,7 @@ int func_003D1E80(void)
             status = 1;
         }
         if (status) {
-            func_003D1BA8(i);
+            func_003D1BA8(i, status);
             i--;
         } else {
             total += func_003D1D28(i);
