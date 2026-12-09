@@ -1079,14 +1079,7 @@ the table in a local first. 2026-12-06: no database local, the getBolt call insi
 - 2026-12-06: five more loop forms (`path[i++]` in a while or for, a char local, `i` declared outside the for,
   `i + 1` in the three uses): 91.8-98.33%, none better.
 
-## visualfx/snowfall: render__9cSnowFall (99.26%)
-
-- **Differs:** retail's frame is 0xF0 (ours 0x100): it puts the camera direction copy in the slot of the dead
-  camera-delta temporary. Reading the toggles through their PSP accessors (cSnowfallToggles::TestAdditive()) fixed
-  the m_TestAdditive load order (95.36% -> 99.26%).
-  Same draw-state settings, calls and box loop.
-- **Tried:** the direction copy in its own block scope (no change).
-## visualfx/snowfall: render__8cSnowBoxR8t4Matrixfff (80.78%)
+## visualfx/snowfall: render__8cSnowBoxR8t4Matrixfff (98.28%)
 
 - **Differs:** scheduling only. Retail keeps every store to the stack in source order: the offset copy into the
   reused temporary (0x90) before the one into tSnowBoxData (0x0), the colour channels between the other fields, and
