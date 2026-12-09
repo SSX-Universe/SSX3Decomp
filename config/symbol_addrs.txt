@@ -10706,6 +10706,7 @@ DrawSprite__15cPS2GraphicsManRC8t4VectorRC8t2VectorN22RC5tARGB = 0x00377CF0; //t
 DrawRotatedSprite__15cPS2GraphicsManRC8t4VectorRC8t2VectorN22RC5tARGBfi = 0x003781A0; //type:func
 DrawString3D__15cPS2GraphicsManR5cFontffPCcffffRC5tARGBf = 0x00378808; //type:func
 DrawString3D__15cPS2GraphicsManR5cFontffPCUsffffRC5tARGBf = 0x00379028; //type:func
+func_00379860__15cPS2GraphicsManiPC18tUnknownMenuVertex = 0x00379860; //type:func
 RenderIndexedTriList__15cPS2GraphicsManiiPCUcPC8t3VectorPC8t2VectorPC5tARGBRC8t3Vector = 0x00379BD0; //type:func
 func_0037A260__15cPS2GraphicsMani = 0x0037A260; //type:func
 func_0037A430__15cPS2GraphicsMan = 0x0037A430; //type:func
