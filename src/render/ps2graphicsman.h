@@ -172,6 +172,11 @@ public:
                        float taperStart, float taperStep);
     // Unnamed: called for each saved entry while the defer manager chains layers 6 and 9.
     void func_0036AC00(int index, unsigned long** chain, char** upload);
+    // Unnamed (DevvyDont: queueOffsetBlur): draws the texel rectangle (u, v, uWidth, vHeight) of the texture at
+    // texBase into the frame buffer at frameAddr (width by height), passes times (1 to 4), each pass offset
+    // diagonally by offset sixteenths of a texel and added to the last, with the colour intensity / passes.
+    void func_0036B9D8(int texBase, int texWidth, int u, int v, int uWidth, int vHeight, int frameAddr, float intensity,
+                       int width, int height, int offset, int passes, char** upload);
     void func_0036C790(int index, unsigned long** chain, char** upload);
     void func_003904A0(int index, unsigned long** chain, char** upload);
     // Slots 53-55 (PSP names and order).
