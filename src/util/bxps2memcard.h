@@ -26,8 +26,8 @@ struct tUnknownMemCardFile {
     /* 0x00 */ int Broken; // set by SetBrokenFile
     /* 0x04 */ int Unknown04; // a non-zero value also counts as broken
     /* 0x08 */ int Disabled;
-    /* 0x0C */ char Name[0x46];
-    /* 0x52 */ char Title[0x1C];
+    /* 0x0C */ char Name[0x40];
+    /* 0x4C */ char Title[0x22]; // from icon.sys; GetTitleString shows it from its seventh character
     /* 0x6E */ unsigned char Unknown6E; // the modification time, as libmc's sceMcStDateTime
     /* 0x6F */ unsigned char Second;
     /* 0x70 */ unsigned char Minute;
@@ -50,6 +50,7 @@ public:
     cPS2MemCard();
     virtual ~cPS2MemCard();
     virtual void Init(); // slot 2; the constructor calls it
+    virtual void Update();
     virtual int GetDevice();
     virtual void CheckDevice(int device);
     virtual void GetDir(const char* dir);
