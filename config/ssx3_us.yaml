@@ -1751,7 +1751,7 @@ segments:
       - [0x2c6e58, c, _UnknownLib/func_003C5E58]  # needs to be sorted
       - [0x2c6ed0, c, _UnknownLib/func_003C5ED0]  # needs to be sorted
       - [0x2c6f18, c, _UnknownLib/func_003C5F18]  # needs to be sorted
-      - [0x2c6f70, c, _UnknownLib/func_003C5F70]  # needs to be sorted
+      - [0x2c6f70, cpp, _UnknownLib/func_003C5F70]  # needs to be sorted
       - [0x2c6fd0, c, _UnknownLib/func_003C5FD0]  # needs to be sorted
       - [0x2c7018, cpp, snd/cmn/ssysserv]
       - [0x2c7158, cpp, _UnknownLib/func_003C6158]  # needs to be sorted
