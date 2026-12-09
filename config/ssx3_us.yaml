@@ -1232,7 +1232,7 @@ segments:
       - [0x291f20, cpp, _Unknown/func_00390F20]  # needs to be sorted
       - [0x2922a8, cpp, _Unknown/func_003912A8]  # needs to be sorted
       - [0x292360, cpp, _Unknown/func_00391360]  # needs to be sorted
-      - [0x292418, cpp, _Unknown/func_00391418]  # needs to be sorted
+      - [0x292418, asm]  # hand-written VU0/MMI asm (func_00391418)
       - [0x292480, cpp, _Unknown/func_00391480]  # needs to be sorted
       - [0x2924f8, cpp, _Unknown/func_003914F8]  # needs to be sorted
       - [0x292508, cpp, _Unknown/func_00391508]  # needs to be sorted
@@ -1605,8 +1605,8 @@ segments:
       - [0x2bfca0, c, _UnknownLib/func_003BECA0]  # needs to be sorted
       - [0x2bfd30, c, _UnknownLib/func_003BED30]  # needs to be sorted
       - [0x2c00f0, c, _UnknownLib/func_003BF0F0]  # needs to be sorted
-      - [0x2c03e0, c, _UnknownLib/func_003BF3E0]  # needs to be sorted
-      - [0x2c0440, c, _UnknownLib/func_003BF440]  # needs to be sorted
+      - [0x2c03e0, asm]  # hand-written VU0/MMI asm (func_003BF3E0)
+      - [0x2c0440, asm]  # hand-written VU0/MMI asm (func_003BF440)
       - [0x2c04c0, c, _UnknownLib/func_003BF4C0]  # needs to be sorted
       - [0x2c05a0, c, _UnknownLib/func_003BF5A0]  # needs to be sorted
       - [0x2c06b0, c, _UnknownLib/func_003BF6B0]  # needs to be sorted
@@ -1623,8 +1623,8 @@ segments:
       - [0x2c13e0, c, _UnknownLib/func_003C03E0]  # needs to be sorted
       - [0x2c14f0, c, _UnknownLib/func_003C04F0]  # needs to be sorted
       - [0x2c1564, c, _UnknownLib/func_003C0564]  # needs to be sorted
-      - [0x2c15e0, c, _UnknownLib/func_003C05E0]  # needs to be sorted
-      - [0x2c1640, c, _UnknownLib/func_003C0640]  # needs to be sorted
+      - [0x2c15e0, asm]  # hand-written VU0/MMI asm (func_003C05E0)
+      - [0x2c1640, asm]  # hand-written VU0/MMI asm (func_003C0640)
       - [0x2c16b0, c, _UnknownLib/func_003C06B0]  # needs to be sorted
       - [0x2c17a8, c, _UnknownLib/func_003C07A8]  # needs to be sorted
       - [0x2c1858, c, _UnknownLib/func_003C0858]  # needs to be sorted
