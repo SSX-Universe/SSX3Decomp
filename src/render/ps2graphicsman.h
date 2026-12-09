@@ -357,7 +357,8 @@ public:
     /* 0x5A1C */ char Unknown5A1C[0x4];
     /* 0x5A20 */ char* Unknown5A20; // two 0x26600-byte texture upload buffers
     /* 0x5A24 */ int Unknown5A24;   // which upload buffer this frame writes
-    /* 0x5A28 */ char Unknown5A28[0x8];
+    /* 0x5A28 */ unsigned long* Unknown5A28; // the menu vertex packet func_0037A260 started (func_0037A430 sends it)
+    /* 0x5A2C */ char* Unknown5A2C;          // where it ends
     /* 0x5A30 */ unsigned int Unknown5A30; // the frame buffer's width in pixels (XYOFFSET centres on it)
     /* 0x5A34 */ unsigned int Unknown5A34; // its height
     /* 0x5A38 */ char Unknown5A38[0x4];
