@@ -23,7 +23,12 @@ struct tPatchRecord {
     /* 0xC */ int m_iFlags; // PSP name; bits 3i..3i+2 give the kind of texture layer i (1 base, 5 light map)
     /* 0x10 */ t2Vector m_fMapScale[2]; // the PSP's float m_fMapScale[4]: a start and a size
     /* 0x20 */ t2Vector m_fUV0[4]; // the PSP's float m_fUV0[2][4]: the four corners
-    /* 0x40 */ char Unknown40[0x110];
+    // The patch's x, y, z and w control rows multiplied by the bicubic basis (PSP names; float[4][4] there).
+    /* 0x40 */ t4Matrix m_fBm0;
+    /* 0x80 */ t4Matrix m_fBm1;
+    /* 0xC0 */ t4Matrix m_fBm2;
+    /* 0x100 */ t4Matrix m_fBm3;
+    /* 0x140 */ t4Vector m_fvBSphere; // PSP name: the bounding sphere (FrustumIntersector::insidepatch)
     /* 0x150 */ tResourceID m_RID;
     /* 0x154 */ tStreamMap m_SMap;
     /* 0x158 */ t3Vector m_fvMin;

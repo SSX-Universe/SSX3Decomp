@@ -110,7 +110,7 @@ void FrustumIntersector::crossingpatch(tPatchRecord* patch, unsigned int visMask
         t4Vector min(patch->m_fvMin, 1.0f);
         t4Vector max(patch->m_fvMax, 1.0f);
         code = vu0MicroDB8Result();
-        vu0MicroDB8(min, max, *reinterpret_cast<const t4Vector*>(patch->Unknown40 + 0x100), visMask);
+        vu0MicroDB8(min, max, patch->m_fvBSphere, visMask);
     } else {
         code = vu0MicroDB8Result();
     }
@@ -256,7 +256,7 @@ inline void FrustumIntersector::insidepatch(tPatchRecord* patch, unsigned int vi
     if (!world->isValid(patch)) {
         return;
     }
-    if (visMask != 0 && vu0MicroEF0(*reinterpret_cast<const t4Vector*>(patch->Unknown40 + 0x100), visMask) == 2) {
+    if (visMask != 0 && vu0MicroEF0(patch->m_fvBSphere, visMask) == 2) {
         return;
     }
     patchesinside[numpatchesinside++] = patch;
@@ -558,7 +558,7 @@ INCLUDE_ASM("main/gamerender", func_0022C410__17cUnknownPatchPassP12tPatchRecord
 // Adds a patch with a level of detail for each edge, from the distances of the edge's two corners.
 void cUnknownPatchPass::func_0022C410(tPatchRecord* patch, bool crossing)
 {
-    const t3Vector* corners = reinterpret_cast<const t3Vector*>(patch->Unknown40 + 0x130);
+    const t3Vector* corners = reinterpret_cast<const t3Vector*>(patch->Unknown170);
     float x;
     float y;
     float z;
@@ -592,8 +592,8 @@ void cUnknownPatchPass::func_0022C410(tPatchRecord* patch, bool crossing)
     lod[2] = D_004A2A10[static_cast<int>(level2)];
     lod[3] = D_004A2A10[static_cast<int>(level3)];
     int indices[2];
-    indices[0] = *reinterpret_cast<const short*>(patch->Unknown40 + 0x160);
-    indices[1] = *reinterpret_cast<const short*>(patch->Unknown40 + 0x162);
+    indices[0] = patch->m_sTextures[0];
+    indices[1] = patch->m_sTextures[1];
     Unknown00->AddPatch(patch, lod, indices, crossing);
 }
 #endif

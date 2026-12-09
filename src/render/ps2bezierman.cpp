@@ -638,7 +638,7 @@ void cPS2BezierMan::func_0038CE20(int index, const tUnknownPatchEntry* entry, co
         p[3] = 0;
         p[4] = 0;
         p[5] = (unsigned long)0x6C1080C0 << 32;
-        p[6] = static_cast<unsigned long>(reinterpret_cast<unsigned int>(entry->Patch->Unknown40)) << 32 | 0x30000010;
+        p[6] = static_cast<unsigned long>(reinterpret_cast<unsigned int>(&entry->Patch->m_fBm0)) << 32 | 0x30000010;
         p[7] = 0;
         p += 8;
     }
@@ -868,7 +868,7 @@ void cPS2BezierMan::func_0038D690(const tPatchRecord* patch, const tUnknownPatch
             q[3] = 0x6C16800000000000;
             Unknown43C = count;
             q += 4;
-            func_0038D690_copy(q, patch->Unknown40, 16);
+            func_0038D690_copy(q, &patch->m_fBm0, 16);
             func_0038D690_copy(q, &Unknown3E0, 4);
             func_0038D690_copy(q, &Unknown420, 2);
             q[0] = (unsigned long)((reinterpret_cast<unsigned int>(D_1460) >> 3) | 0x14000000) << 32; // VIF MSCAL
