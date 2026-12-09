@@ -147,4 +147,78 @@ int func_002DBA08(void* object, int frame, int numFrames, eAnimPlayType* playTyp
 #endif
 
 INCLUDE_ASM("visualfx/crowdrender2d", func_002DBAC0__FPv);
+#ifdef SKIP_ASM
+// One step of a crowd animation's state change (no source name).
+struct tUnknownCrowdAnimStep {
+    int Set;      // the texture set to change to
+    int PlayType; // how to play it
+    int When;     // 0: at the first frame, 1: at the last frame, 2: at once
+};
+extern tUnknownCrowdAnimStep D_00445E10[];
+extern int D_00445E20[]; // each state's first step
+
+// Advances a crowd animation: after its interval, steps the frame, changing to the state's texture set when
+// the step allows it.
+void func_002DBAC0(void* object)
+{
+    tUnknownCrowdAnim2D* anim = static_cast<tUnknownCrowdAnim2D*>(object);
+    int tick = cAppMan::TheAppMan->Tick;
+    if (tick - anim->Unknown18 < anim->Unknown14) {
+        return;
+    }
+    anim->Unknown18 = tick;
+    tUnknownCrowdAnimStep* row = &D_00445E10[D_00445E20[anim->Unknown00]];
+    // Retail adds the offset first, as integer arithmetic does.
+    tUnknownCrowdAnimStep* step = reinterpret_cast<tUnknownCrowdAnimStep*>(
+        anim->Unknown04 * sizeof(tUnknownCrowdAnimStep) + reinterpret_cast<unsigned int>(row));
+    if (step->Set == anim->Unknown04) {
+        anim->Unknown0C = func_002DBA08(anim, anim->Unknown0C, D_00445D38[step->Set].Unknown04,
+                                        reinterpret_cast<eAnimPlayType*>(&anim->Unknown08));
+    } else {
+        switch (step->When) {
+        case 0:
+            if (anim->Unknown08 == kAT_Fwd) {
+                anim->Unknown08 = kAT_Bck;
+            }
+            if (anim->Unknown0C == 0) {
+                anim->Unknown04 = step->Set;
+                anim->Unknown08 = step->PlayType;
+                if (anim->Unknown08 == kAT_Bck) {
+                    anim->Unknown0C = D_00445D38[anim->Unknown04].Unknown04 - 1;
+                } else {
+                    anim->Unknown0C = 0;
+                }
+            } else {
+                anim->Unknown0C = func_002DBA08(anim, anim->Unknown0C, D_00445D38[anim->Unknown04].Unknown04,
+                                                reinterpret_cast<eAnimPlayType*>(&anim->Unknown08));
+            }
+            break;
+        case 1:
+            if (anim->Unknown08 == kAT_Bck) {
+                anim->Unknown08 = kAT_Fwd;
+            }
+            if (anim->Unknown0C == D_00445D38[anim->Unknown04].Unknown04 - 1) {
+                anim->Unknown04 = step->Set;
+                anim->Unknown08 = step->PlayType;
+                if (anim->Unknown08 == kAT_Bck) {
+                    anim->Unknown0C = D_00445D38[anim->Unknown04].Unknown04 - 1;
+                } else {
+                    anim->Unknown0C = 0;
+                }
+            } else {
+                anim->Unknown0C = func_002DBA08(anim, anim->Unknown0C, D_00445D38[anim->Unknown04].Unknown04,
+                                                reinterpret_cast<eAnimPlayType*>(&anim->Unknown08));
+            }
+            break;
+        case 2:
+            anim->Unknown04 = step->Set;
+            anim->Unknown08 = step->PlayType;
+            anim->Unknown0C = func_002DBA08(anim, anim->Unknown0C, D_00445D38[anim->Unknown04].Unknown04,
+                                            reinterpret_cast<eAnimPlayType*>(&anim->Unknown08));
+            break;
+        }
+    }
+    anim->Unknown10 = D_00445D38[anim->Unknown04].Unknown98[anim->Unknown0C];
+}
+#endif
 
