@@ -39,6 +39,7 @@ struct tBERuleOptionDB {
 
 class cBERules {
 public:
+    cBERules() { reset(); } // PSP constructor (the global gBERules)
     static bool getNoBoost() { return mRules.MyRules.NoBoost; }
     static bool getUnlimitedBoost() { return mRules.MyRules.UnlimitedBoost; }
     static bool getKOBoostOnly() { return mRules.MyRules.KOBoostOnly; }

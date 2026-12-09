@@ -1661,6 +1661,7 @@ in lib/spch, but only when it reaches MATCH. Functions that already match withou
 | _Unknown/func_0016F068 | `cCTBoundObjBox::limitPoint(t4Vector&)` | 96.62% | equivalent | Same logic as the PSP twin and DevvyDont (into the box frame by -Heading/-Roll/-Pitch and -Pos, clamp to the faces at +-Scale along the static X/Y/Z axis table, back out by Pos/Pitch/Roll/Heading, w = 1). Retail keeps one matrix and spills the point argument to the stack (holding the Z-axis address in s5); with one matrix ours keeps the point in s5 instead and CSEs the matrix row addresses (95.35%). A second matrix for the way back gives retail spill but a 0x40-larger frame, so the stack offsets differ (96.62%). Tried: t4Matrix::Identity assignment, block-scoped matrices (94.59%), a result temp, explicit negated components. |
 | _Unknown/func_002AE138 | `func_002AE138__FP18tUnknownPathPlayer` | 85.00% | equivalent | Same stores (memset 0x70, then +0x65 = 1, +0x8, +0x0, +0x4, +0x66 and +0x5C = -1). Retail stores +0x5C last, ours schedules it right after the +0x65 store (the statement order only moves the others). Tried: every statement order tried (11 orders), the +0x5C member as unsigned, a pointer, long and float. |
 | _UnknownLib/func_003D5330 | `func_003D5330` | 95.74% | equivalent | Counts the non-zero entries of the 24-entry table of each in-use slot of D_00517644[4] selected by a mask bit. Identical instruction sequence; only the registers of the four hoisted loop constants differ (retail: base+0x24 in t1, 0x1000000 in t4, 0x928 in t3 and t2; ours allocates them one register lower in a different order). Tried: slot pointer local, entry pointer local, (1 << (i + 24)), count += 1, declaration order, merged condition. |
+| _Unknown/func_0015B028 | `func_0015B028` | 76.40% | equivalent | The back end's static initialiser/destroyer. Same objects, calls and order; only the destruction of cBELibrary::profileLib differs: retail destroys it as 3 rows of 10 (nested loops with null checks, the shape of an array of a class holding cBEProfileLib[10]), ours as one flat loop of 30 elements. The rest of the difference is register allocation following from that. |
 
 ## render/irradiance: cIrradiance::func_00389CB8 (99.69%)
 
@@ -1671,3 +1672,15 @@ in lib/spch, but only when it reaches MATCH. Functions that already match withou
   cLookAtChaseAlgorithm::calcPose needs. A register-based ("r"(this)) translate would match here.
 - Tried: a pointer to the frame (99.13%: only row 0 goes through the register), setIdentity instead of copying
   Identity (same 99.69%).
+
+## `_Unknown/func_0015B028` — `func_0015B028`
+
+- The back end's statics in retail order: cfm_sav.h, kAnimIDInvalid, cBENewRaceInterface::commandLineTrack(""),
+  gBoltDB, cBELibrary::profileLib, rewardDB, userAwards, gBERules (PSP name; cBERules() calls reset()),
+  worldpainterquery.h, cBEProfileLib::BackupCharProfile (now a cBEProfileLib, not char[]).
+- Constructors this needed: tBEProfileSlot() (-1, 0), cBEProfileLib() (Unknown288 = 0), cBERules() { reset(); },
+  tAnimID(int, int) (the same hunk as func_00283E60). The be units that use them are unchanged.
+- Left: the profileLib destroy loop. Declaring profileLib as `tBEProfileRow profileLib[3]` (a struct holding
+  cBEProfileLib[10]) makes this function MATCH, but every user then compiles differently (with `operator[]` or with
+  a conversion to cBEProfileLib*: beintreward, beintstat, beintscore, beintplayer, beintsavefile and belibrary drop),
+  and the users index it as a plain [3][10] array in retail. How retail gets both isn't known.
