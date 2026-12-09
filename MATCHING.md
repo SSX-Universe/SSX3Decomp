@@ -11,12 +11,12 @@ Snapshot as of 2026-12-10.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 13,080 | 93.00% |
+| Matching | 13,081 | 93.00% |
 | Partial | 409 | 2.91% |
-| Not started | 576 | 4.10% |
+| Not started | 575 | 4.09% |
 | **Total** | **14,065** | |
 
-Code matched: 2,234,208 of 3,138,796 bytes (71.18%).
+Code matched: 2,234,280 of 3,138,796 bytes (71.18%).
 
 Not counted above: 1,041 functions (194,708 bytes) in asm segments with no source file. They are the Sony SDK libraries, the toolchain's libc and libgcc, and hand-written assembly, which stay asm (see the roadmap in AGENTS.md).
 
@@ -833,6 +833,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_00244238` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00244A38` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00245140` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00245168` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002451B0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002516F0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00251AC0` | 1 | 0 | 0 | 1 |
@@ -3208,7 +3209,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_00245168`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cGame::updateScreenFade` | Matching | 94.39% | 72 |
 
 ### `_Unknown/func_002451B0`
 
