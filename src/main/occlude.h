@@ -31,6 +31,7 @@ public:
     // PSP names; inline on the PS2.
     unsigned int getVisMask() { return m_uiVisMask; }
     void updateView(const tBoundBox& box); // PSP name: sets up the curtains in view of the camera box
+    static int _VisSortFunc(const void* a, const void* b); // PSP name: qsort order of m_InView, nearest first
     // Whether the vis curtain hides the sphere (VU0 micro subroutine 0x828).
     bool isSphereOccluded(const t4Vector& sphere, tVisCurtainRecord* pVis)
     {
