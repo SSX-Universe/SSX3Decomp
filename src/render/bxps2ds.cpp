@@ -284,7 +284,40 @@ void tUnknownDMAChainer::func_00362978(unsigned int address, unsigned int tail)
 }
 #endif
 
-INCLUDE_ASM("render/bxps2ds", func_003629B8);
+INCLUDE_ASM("render/bxps2ds", func_003629B8__16cPS2DeferManager);
+#ifdef SKIP_ASM
+void cPS2DeferManager::func_003629B8()
+{
+    Unknown57484 = 0;
+    func_00362CC8();
+    cPS2GraphicsMan* gfx = static_cast<cPS2GraphicsMan*>(D_004A5B80);
+    gfx->SetDefaultDrawState();
+    gfx->SetAlphaSort(0, 0);
+    gfx->SetPixelTest(1, 0, 0x14);
+    gfx->SetTextureClamp(3, 1);
+    gfx->CurrentDrawState()->Unknown0[0] = (gfx->CurrentDrawState()->Unknown0[0] & ~0x3C0) | 0xC0;
+    gfx->SetBlendMode(1);
+    gfx->SetBlendMode(0x11, 1);
+    sDrawState* stateUnknown57488 = gfx->CurrentDrawState();
+    tUnknownDeferStateSlot* slotUnknown57488 = &StateSlots[Unknown51480++];
+    slotUnknown57488->State = *stateUnknown57488;
+    Unknown57488 = slotUnknown57488;
+    gfx->SetBlendMode(2, 1);
+    sDrawState* stateUnknown5748C = gfx->CurrentDrawState();
+    tUnknownDeferStateSlot* slotUnknown5748C = &StateSlots[Unknown51480++];
+    slotUnknown5748C->State = *stateUnknown5748C;
+    Unknown5748C = slotUnknown5748C;
+    gfx->SetBlendMode(5);
+    gfx->SetBlendMode(3, 1);
+    gfx->SetAlphaSort(1, 0);
+    gfx->SetPixelTest(1, 3, 0x5C);
+    sDrawState* stateUnknown57490 = gfx->CurrentDrawState();
+    tUnknownDeferStateSlot* slotUnknown57490 = &StateSlots[Unknown51480++];
+    slotUnknown57490->State = *stateUnknown57490;
+    Unknown57490 = slotUnknown57490;
+    Unknown57484 = Unknown51480;
+}
+#endif
 
 INCLUDE_ASM("render/bxps2ds", func_00362CC8__16cPS2DeferManager);
 #ifdef SKIP_ASM

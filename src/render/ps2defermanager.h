@@ -46,6 +46,12 @@ struct tUnknownDeferPacket {
     /* 0x20 */ char Unknown20[0x60];
 };
 
+// A draw state kept for the frame (no source name); size 0x18.
+struct tUnknownDeferStateSlot {
+    /* 0x00 */ sDrawState State;
+    /* 0x14 */ int Unknown14;
+};
+
 // One slot of cPS2DeferManager's draw-layer-sorted list (no source name).
 struct tUnknownDeferSortSlot {
     /* 0x0 */ int Unknown0;
@@ -58,9 +64,11 @@ public:
     /* 0x00004 */ char Unknown00004[0x7C];
     /* 0x00080 */ tUnknownDeferPacket Packets[0xA28];
     /* 0x51480 */ int Unknown51480; // the previous frame's Unknown57484 (func_00362CC8)
-    char Unknown51484[0x57484 - 0x51484];
+    /* 0x51484 */ tUnknownDeferStateSlot StateSlots[0x400]; // the draw states func_003629B8 sets up
     /* 0x57484 */ int Unknown57484;
-    char Unknown57488[0x57494 - 0x57488];
+    /* 0x57488 */ tUnknownDeferStateSlot* Unknown57488; // the first state func_003629B8 saved
+    /* 0x5748C */ tUnknownDeferStateSlot* Unknown5748C; // the second
+    /* 0x57490 */ tUnknownDeferStateSlot* Unknown57490; // the third
     /* 0x57494 */ int Unknown57494; // used entries of Unknown57498
     /* 0x57498 */ tUnknownDeferEntry Unknown57498[0x800]; // the hash chain entries (DrawPatches adds them)
     char Unknown67498[0x674A0 - 0x67498];
@@ -85,6 +93,9 @@ public:
     void func_003645B8(const t4Matrix* matrices);
     // Unnamed: builds the frame's DMA chain from the sorted entries, layer by layer (cPS2GraphicsMan::DrawFrame).
     void func_00363490(unsigned long** chain, unsigned int* head, char** upload, char** uploadHead);
+    // Unnamed: resets the queue (func_00362CC8), then saves three draw states in StateSlots, each built from the
+    // default state with the pixel test, alpha sort, blend and clamp settings of a pass.
+    void func_003629B8();
     void func_00362CC8(); // unnamed: clears the packet queue and invalidates the hash tables (start of a frame)
     void func_00362DE8();                                                          // unnamed
     void func_00363C20(const cDrawStateList* drawStateList, int unknown, unsigned long** chain); // unnamed

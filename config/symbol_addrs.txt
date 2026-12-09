@@ -10528,6 +10528,7 @@ func_00362660__16tUnknownGSPacketiiii = 0x00362660; //type:func
 func_003626D8__16tUnknownGSPacketiiii = 0x003626D8; //type:func
 func_003627A8__16tUnknownGSPacketRPUli = 0x003627A8; //type:func
 func_00362978__18tUnknownDMAChainerUiUi = 0x00362978; //type:func
+func_003629B8__16cPS2DeferManager = 0x003629B8; //type:func
 func_00362CC8__16cPS2DeferManager = 0x00362CC8; //type:func
 func_00362DE8__16cPS2DeferManager = 0x00362DE8; //type:func
 func_00363490__16cPS2DeferManagerPPUlPUiPPcT3 = 0x00363490; //type:func
