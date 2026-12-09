@@ -1,6 +1,8 @@
 #ifndef FE_FECUSTOM_H
 #define FE_FECUSTOM_H
 
+#pragma interface
+
 #include "ui/uiengine.h"
 
 // The game's implementation of the UI engine hooks (PSP layout). Only the members used by decompiled code
@@ -25,5 +27,20 @@ public:
     // Allocation size is 0x14. The cFEStateTransition the constructor creates (descriptive name).
     /* 0x10 */ cUIState* mpTransition;
 };
+
+
+// Out-of-line copies in inline/fecustom_1DCC60 (#pragma implementation).
+
+inline cFECustom::cFECustom() : cUICustomInterface(0)
+{
+}
+
+inline cFECustom::~cFECustom()
+{
+}
+
+inline void cFECustom::onUpdate()
+{
+}
 
 #endif /* FE_FECUSTOM_H */

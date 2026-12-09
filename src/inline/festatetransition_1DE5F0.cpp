@@ -6,14 +6,8 @@
 #endif
 #include "fe/festatetransition.h"
 
-// The default constructor (never called).
 INCLUDE_ASM("inline/festatetransition_1DE5F0", __18cFEStateTransition);
 
 INCLUDE_ASM("inline/festatetransition_1DE5F0", __18cFEStateTransitionP9cUIEngine);
 
 INCLUDE_ASM("inline/festatetransition_1DE5F0", _$_18cFEStateTransition);
-#ifdef SKIP_ASM
-cFEStateTransition::~cFEStateTransition()
-{
-}
-#endif

@@ -15,4 +15,9 @@ public:
     virtual void onWidgetEvent(cUIThing* widget, unsigned int event);
 };
 
+
+// Out-of-line copies in inline/festateprofileselect_1DE1B8 (#pragma implementation).
+
+inline cFEStateProfileSelect::~cFEStateProfileSelect() {}
+
 #endif /* FE_FESTATEPROFILESELECT_H */

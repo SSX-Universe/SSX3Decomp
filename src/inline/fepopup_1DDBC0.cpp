@@ -23,18 +23,8 @@ INCLUDE_ASM("inline/fepopup_1DDBC0", getEntryBoxText__12cScreenPopup);
 INCLUDE_ASM("inline/fepopup_1DDBC0", isShowing__12cScreenPopup);
 
 INCLUDE_ASM("inline/fepopup_1DDBC0", __16cUIStateBuyPopup);
-#ifdef SKIP_ASM
-cUIStateBuyPopup::cUIStateBuyPopup() : cFEState(0, 0)
-{
-}
-#endif
 
 INCLUDE_ASM("inline/fepopup_1DDBC0", _$_16cUIStateBuyPopup);
-#ifdef SKIP_ASM
-cUIStateBuyPopup::~cUIStateBuyPopup()
-{
-}
-#endif
 
 INCLUDE_ASM("inline/fepopup_1DDBC0", getPopupInfo__16cUIStateBuyPopup);
 

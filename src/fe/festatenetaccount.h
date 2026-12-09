@@ -1,6 +1,8 @@
 #ifndef FE_FESTATENETACCOUNT_H
 #define FE_FESTATENETACCOUNT_H
 
+#pragma interface
+
 #include "common.h"
 #include "fe/festatenetbase.h"
 #include "bx/bxstring.h"
@@ -183,5 +185,36 @@ public:
     /* 0x6D0 */ int Unknown6D0; // set while a new persona's name is checked
     /* 0x6D4 */ int Unknown6D4; // the index of the persona to delete
 };
+
+
+// Out-of-line copies in inline/festatenetaccount_1E0880 (#pragma implementation).
+
+inline cFEUseExistingAccount::cFEUseExistingAccount() : cFEStateNet(0, 0)
+{
+    Unknown6D0 = 0;
+    mpTextForgotPassword = 0;
+}
+
+inline bool cFEUseExistingAccount::func_001DE870()
+{
+    return false;
+}
+
+inline cFEStateSelectPersona::cFEStateSelectPersona() : cFEStateNet(0, 0)
+{
+}
+
+inline cFEStateSelectPersona::~cFEStateSelectPersona()
+{
+}
+
+inline bool cFEStateSelectPersona::func_001DE870()
+{
+    return false;
+}
+
+inline void cFEStateSelectPersona::updateSkip()
+{
+}
 
 #endif /* FE_FESTATENETACCOUNT_H */

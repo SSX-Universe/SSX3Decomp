@@ -25,4 +25,11 @@ public:
     /* 0x48 */ int mNumTicksIdle;
 };
 
+
+// Out-of-line copies in inline/festatetitle_1DE690 (#pragma implementation).
+
+inline cFEStateTitle::~cFEStateTitle()
+{
+}
+
 #endif /* FE_FESTATETITLE_H */

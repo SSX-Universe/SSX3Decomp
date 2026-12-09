@@ -28,4 +28,11 @@ public:
     /* 0x55 */ char mNumOfCtrl; // the pads plugged in
 };
 
+
+// Out-of-line copies in inline/festatemainmenu_1DE6F0 (#pragma implementation).
+
+inline cFEStateMainMenu::~cFEStateMainMenu()
+{
+}
+
 #endif /* FE_FESTATEMAINMENU_H */

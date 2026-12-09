@@ -264,4 +264,11 @@ public:
     /* 0xB80 */ cBXString Unknown0B80; // the room being joined
 };
 
+
+// Out-of-line copies in inline/festatenetcreate_1DF780 (#pragma implementation).
+
+inline cFEStateLobbyMenu::~cFEStateLobbyMenu()
+{
+}
+
 #endif /* FE_FESTATENETCREATE_H */

@@ -6,12 +6,6 @@
 #endif
 #include "fe/festatemainmenu.h"
 
-// The default constructor (never called).
 INCLUDE_ASM("inline/festatemainmenu_1DE6F0", __16cFEStateMainMenu);
 
 INCLUDE_ASM("inline/festatemainmenu_1DE6F0", _$_16cFEStateMainMenu);
-#ifdef SKIP_ASM
-cFEStateMainMenu::~cFEStateMainMenu()
-{
-}
-#endif

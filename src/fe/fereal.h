@@ -1,6 +1,8 @@
 #ifndef FE_FEREAL_H
 #define FE_FEREAL_H
 
+#pragma interface
+
 #include "common.h"
 #include "vector.h"
 #include "ai/rideranim.h"
@@ -83,5 +85,18 @@ public:
     /* 0xB5AD8 */ bool mMovieSkippable;
     /* 0xB5ADC */ int mWaitRenderNum;
 };
+
+
+// Out-of-line copies in inline/fereal_1DCCD8 (#pragma implementation).
+
+inline tUnknownConnMan* cRealFE::getConnMan()
+{
+    return &ConnMan;
+}
+
+inline cGameConnMan* cRealFE::getGameConnMan()
+{
+    return &GameConnMan;
+}
 
 #endif /* FE_FEREAL_H */

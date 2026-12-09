@@ -136,4 +136,26 @@ extern const char* D_00441058[];
 // For each rule, the rules that can stay on beside it (bit n - 1 is rule n; unnamed table).
 extern int D_004410C8[15];
 
+
+// Out-of-line copies in inline/festateruleselect_1DF3E0 (#pragma implementation).
+
+inline cFEStateRuleSelect::~cFEStateRuleSelect()
+{
+}
+
+inline cBraggingRightsMenu::~cBraggingRightsMenu()
+{
+}
+
+
+// Out-of-line copies in inline/festateruleselect_1DF4E8 (#pragma implementation).
+
+inline cFEStateBraggingRights::~cFEStateBraggingRights()
+{
+}
+
+inline void cFEStateBraggingRights::onMenuGainFocus(cUIGroup* group)
+{
+}
+
 #endif /* FE_FESTATERULESELECT_H */

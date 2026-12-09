@@ -9,11 +9,6 @@
 INCLUDE_ASM("inline/festatebigradio_1E0510", __20cFEStateAudioOptions);
 
 INCLUDE_ASM("inline/festatebigradio_1E0510", _$_20cFEStateAudioOptions);
-#ifdef SKIP_ASM
-cFEStateAudioOptions::~cFEStateAudioOptions()
-{
-}
-#endif
 
 INCLUDE_ASM("inline/festatebigradio_1E0510", isInStore__C20cFEStateAudioOptions);
 

@@ -18,4 +18,16 @@ public:
     /* 0x48 */ int mDisplayTicks;
 };
 
+
+// Out-of-line copies in inline/festatelegal_1DE990 (#pragma implementation).
+
+inline cFEStateLegal::~cFEStateLegal()
+{
+}
+
+inline bool cFEStateLegal::onGainTransition(bool gained)
+{
+    return true;
+}
+
 #endif /* FE_FESTATELEGAL_H */

@@ -1,6 +1,8 @@
 #ifndef FE_FEMEMCARD_H
 #define FE_FEMEMCARD_H
 
+#pragma interface
+
 #include "common.h"
 #include "ui/uistate.h"
 #include "fe/ovstates.h"
@@ -153,5 +155,12 @@ public:
     /* 0x224 */ bool mMainButtonActive; // PSP 0x15D
     /* 0x228 */ int mBufferState; // eBufferState: 1 = a buffer is allocated
 };
+
+
+// Out-of-line copies in inline/fememcard_1DDE18 (#pragma implementation).
+
+inline cFEMemCard::cFEMemCard() : cOVState(0, (tOVStateEnum)0)
+{
+}
 
 #endif /* FE_FEMEMCARD_H */

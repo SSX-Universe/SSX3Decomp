@@ -1,6 +1,8 @@
 #ifndef FE_FESTATEPROFILE_H
 #define FE_FESTATEPROFILE_H
 
+#pragma interface
+
 #include "common.h"
 #include "fe/fememcard.h"
 
@@ -40,5 +42,16 @@ public:
     /* 0x278 */ char Unknown278[0x4];
     /* 0x27C */ int mTypeOfQuit; // PSP 0x1B0
 };
+
+
+// Out-of-line copies in inline/festateprofile_1DE218 (#pragma implementation).
+
+inline cFEStateProfileLoad::~cFEStateProfileLoad()
+{
+}
+
+inline cFEStateProfileLoad::cFEStateProfileLoad() : cFEMemCard(0, 0)
+{
+}
 
 #endif /* FE_FESTATEPROFILE_H */

@@ -185,4 +185,51 @@ public:
     /* 0x50 */ cKeyboardPopup* mpKeyboard; // PSP name; the cheat code keyboard
 };
 
+
+// Out-of-line copies in inline/festateoptions_1DDEE8 (#pragma implementation).
+
+inline cFEStateOptions::~cFEStateOptions()
+{
+}
+
+inline cFEStateOptionsGame::~cFEStateOptionsGame()
+{
+}
+
+inline void cFEStateOptionsGame::onLoseFocus(cUIState* state)
+{
+}
+
+inline cFEStateOptionsSound::~cFEStateOptionsSound()
+{
+}
+
+inline void cFEStateOptionsSound::onLoseFocus(cUIState* state)
+{
+}
+
+inline cFEStateOptionsHUD::~cFEStateOptionsHUD()
+{
+}
+
+inline void cFEStateOptionsHUD::onLoseFocus(cUIState* state)
+{
+}
+
+inline cFEStateOptionsController::~cFEStateOptionsController()
+{
+}
+
+inline void cFEStateOptionsController::onLoseFocus(cUIState* state)
+{
+}
+
+inline cFEStateOptionsSaveLoad::~cFEStateOptionsSaveLoad()
+{
+}
+
+inline cFEStateOptionsDeviceSelect::~cFEStateOptionsDeviceSelect()
+{
+}
+
 #endif /* FE_FESTATEOPTIONS_H */

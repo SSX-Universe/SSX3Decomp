@@ -1,6 +1,8 @@
 #ifndef FE_FESTATENETCONFIG_H
 #define FE_FESTATENETCONFIG_H
 
+#pragma interface
+
 #include "common.h"
 #include "fe/festatenetbase.h"
 #include "online/dnasman.h"
@@ -349,5 +351,142 @@ void func_001B25E0(const char* source, unsigned short* dest);
 
 // Returns the index of c in the ten characters at D_00440F68, or -1.
 int func_001B0F28(int c);
+
+
+// Out-of-line copies in inline/festatenetconfig_1DF580 (#pragma implementation).
+
+inline cFEStateChatRoom::cFEStateChatRoom() : cFEStateNet(0, 0)
+{
+    Unknown6F8 = 0;
+}
+
+inline void cFEStateChatRoom::onMenuGainFocus(cUIGroup* group)
+{
+}
+
+
+// Out-of-line copies in inline/festatenetconfig_1E0950 (#pragma implementation).
+
+inline cFEStateChallengePopup::cFEStateChallengePopup()
+    : cFEStateNet(0, 0), Unknown6D0(false), Unknown6D8(&D_00441268)
+{
+}
+
+inline cFEStateChallengePopup::~cFEStateChallengePopup()
+{
+    static_cast<cFEStateNet*>(mpParentState)->updateSkip();
+}
+
+inline bool cFEStateChallengePopup::onLoseTransition()
+{
+    return true;
+}
+
+inline cFEStateChallengeReceivedPopup::cFEStateChallengeReceivedPopup() : cFEStateNet(0, 0)
+{
+}
+
+inline cFEStateChallengeReceivedPopup::~cFEStateChallengeReceivedPopup()
+{
+    static_cast<cFEStateNet*>(mpParentState)->updateSkip();
+}
+
+inline bool cFEStateChallengeReceivedPopup::onLoseTransition()
+{
+    return true;
+}
+
+inline cFEStateOnlineCharacterSelect::cFEStateOnlineCharacterSelect() : cFEStateNet(0, 0)
+{
+    Unknown6DC = 0;
+}
+
+inline cFEStateOnlineCharacterSelect::~cFEStateOnlineCharacterSelect()
+{
+}
+
+inline cFEStateNetConfig::cFEStateNetConfig() : cFEStateNet(0, 0)
+{
+    Unknown6D0 = 0;
+    Unknown6D4 = 0;
+    Unknown6D8 = 0;
+    Unknown6DC = 0;
+    Unknown6E4 = 0;
+    Unknown6E8 = 0;
+    Unknown6F0 = 0;
+    Unknown6F4 = 0;
+    Unknown6F8 = 0;
+    Unknown6FC = 0;
+    Unknown700 = 0;
+    Unknown704 = 0;
+    Unknown710 = 0;
+    Unknown714 = 0;
+    Unknown718 = 0;
+}
+
+inline void cFEStateNetConfig::updateSkip()
+{
+}
+
+inline bool cFEStateNetConfig::func_001DE870()
+{
+    return false;
+}
+
+inline cFEStateAuthDNAS::cFEStateAuthDNAS() : cFEStateNet(0, 0)
+{
+    Unknown6F4 = 2;
+    Unknown6F8 = 0x1E;
+    Unknown6D0 = 0;
+    mpTextAuth = 0;
+    Unknown6E4 = 0;
+    Unknown6FC = 0;
+}
+
+inline bool cFEStateAuthDNAS::onGainTransition(bool gaining)
+{
+    return true;
+}
+
+inline bool cFEStateAuthDNAS::onLoseTransition()
+{
+    return true;
+}
+
+inline void cFEStateAuthDNAS::updateSkip() {}
+
+inline bool cFEStateAuthDNAS::func_001DE870()
+{
+    return false;
+}
+
+inline cFEStateAuthDNASError::cFEStateAuthDNASError() : cFEStateNet(0, 0)
+{
+    Unknown6D0 = 0;
+    Unknown6D4 = 0;
+    Unknown6D8 = 0;
+}
+
+inline bool cFEStateAuthDNASError::onLoseTransition() {
+    return true;
+}
+
+inline void cFEStateAuthDNASError::updateSkip()
+{
+}
+
+inline bool cFEStateAuthDNASError::func_001DE870()
+{
+    return false;
+}
+
+inline bool cFEStateNetAccountMem::onGainTransition(bool gained)
+{
+    return true;
+}
+
+inline bool cFEStateNetAccountMem::onLoseTransition() {
+    return true;
+}
 
 #endif /* FE_FESTATENETCONFIG_H */
