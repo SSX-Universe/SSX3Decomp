@@ -14,12 +14,13 @@ typedef struct {
 
 void func_002AF608(void* target, int value, int arg2, int arg3);
 
-// Not matching (see docs/problematic_functions.md). Sets the object's level (a percentage of its scale) on its target.
+// Sets the object's level (a percentage of its scale) on its target (PATHI_startVolumeFade).
 void func_003D6318(tUnknownObject* object, int level, int arg2)
 {
-    int hundred = 100;
+    int x;
     object->Unknown0E = level;
+    x = (level * object->Unknown04) / 100;
     object->Unknown0D = 0;
-    func_002AF608(object->Unknown54, level * object->Unknown04 / hundred, arg2, 1);
+    func_002AF608(object->Unknown54, x, arg2, 1);
 }
 #endif
