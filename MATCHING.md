@@ -10298,10 +10298,10 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cAnimModel::transformHotSpot(int, int)` | Matching | 100.00% | 216 |
 | `cAnimModel::applyOffset(t4Vector const &)` | Matching | 100.00% | 272 |
 | `cAnimModel::getBoneSkelIndex(int, char const *)` | Matching | 100.00% | 160 |
+| `cAnimModel::getGraftMask(int, char const *)` | Matching | 100.00% | 448 |
 | `cAnimModel::writeToReplayFrame(cBxReplayFrame *)` | Matching | 100.00% | 56 |
 | `cAnimModel::readFromReplayFrame(cBxReplayFrame *)` | Matching | 100.00% | 56 |
 | `cAnimModel::~cAnimModel(void)` | Partial | 99.97% | 768 |
-| `cAnimModel::getGraftMask(int, char const *)` | Matching | 99.91% | 448 |
 | `cAnimModel::render(int, bool, bool)` | Matching | 99.83% | 776 |
 | `cAnimModel::rendershadow(int, tARGB const &, tARGB const &)` | Matching | 99.83% | 768 |
 | `cAnimModel::addModelPartLOD(int, tMdfModelHeader *, int)` | Matching | 99.43% | 696 |
@@ -12921,6 +12921,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cFERider::setVisible(bool)` | Matching | 100.00% | 80 |
+| `cFERider::initBoneMap` | Matching | 100.00% | 368 |
 | `cFERider::init(int, int, bool)` | Matching | 100.00% | 576 |
 | `cFERider::rotate(t4Vector const &, float)` | Matching | 100.00% | 192 |
 | `cFERider::rotateBoard(t4Vector const &, float)` | Matching | 100.00% | 192 |
@@ -12936,10 +12937,9 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFERider::compileModel` | Matching | 99.97% | 264 |
 | `cFERider::loadTextures(cBEProfileLib *, int, int)` | Matching | 99.97% | 376 |
 | `cFERider::func_0019FA78(cBEProfileLib *)` | Matching | 99.97% | 360 |
-| `cFERider::initBoneMap` | Matching | 99.78% | 368 |
 | `cFERider::cFERider(void)` | Partial | 99.56% | 200 |
 | `cFERider::queueLoadExtraTextures` | Matching | 98.88% | 368 |
-| `cFERider::render` | Matching | 98.70% | 688 |
+| `cFERider::render` | Matching | 98.76% | 688 |
 | `cFERider::updateModelPose` | Matching | 98.57% | 280 |
 | `cFERider::cancelAllFiles` | Matching | 98.50% | 280 |
 | `cFERider::func_001A0100` | Partial | 98.47% | 600 |
@@ -19116,10 +19116,10 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `nash::Cell::remnode(nash::NodeType, nash::Node *, nash::CellKey const &, nash::CellKey const &)` | Matching | 100.00% | 424 |
-| `nash::Cell::movenode(nash::NodeType, nash::Node *, nash::CellKey const &, nash::CellKey const &, nash::CellKey const &)` | Matching | 99.96% | 1048 |
-| `nash::Octant::addnode(nash::NodeType, nash::Node *, nash::CellKey const &)` | Matching | 99.90% | 776 |
+| `nash::Cell::movenode(nash::NodeType, nash::Node *, nash::CellKey const &, nash::CellKey const &, nash::CellKey const &)` | Matching | 100.00% | 1048 |
+| `nash::Octant::addnode(nash::NodeType, nash::Node *, nash::CellKey const &)` | Matching | 100.00% | 776 |
 | `nash::Nash::movenode(nash::NodeType, nash::Node *, tBoundBox const &, tBoundBox const &)` | Matching | 99.58% | 944 |
-| `nash::Cell::addnode(nash::NodeType, nash::Node *, nash::CellKey const &, nash::CellKey const &)` | Matching | 98.96% | 424 |
+| `nash::Cell::addnode(nash::NodeType, nash::Node *, nash::CellKey const &, nash::CellKey const &)` | Matching | 99.06% | 424 |
 | `nash::Nash::findkey(nash::CellKey &, tBoundBox const &)` | Partial | 97.11% | 696 |
 
 ### `intersect/overlaplist`
@@ -19520,7 +19520,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `func_00251690` | Matching | 100.00% | 32 |
 | `func_002516B0` | Matching | 100.00% | 32 |
-| `cAvalancheMenu::cAvalancheMenu(void)` | Matching | 99.76% | 2032 |
+| `cAvalancheMenu::cAvalancheMenu(void)` | Matching | 99.92% | 2032 |
 | `func_00250CB0` | Matching | 97.91% | 2368 |
 | `cAIVisualEffectsMainMenu::cAIVisualEffectsMainMenu(void)` | Matching | 96.47% | 136 |
 | `func_00250AA0(const char*, ...)` | Matching | 93.75% | 64 |
@@ -22710,8 +22710,8 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cPlaybackMan::setupFile(int)` | Matching | 100.00% | 128 |
 | `cPlaybackMan::isPauseAI` | Matching | 99.98% | 408 |
 | `cPlaybackMan::load(unsigned int)` | Matching | 99.95% | 160 |
+| `cPlaybackMan::cPlaybackMan(int)` | Matching | 98.64% | 304 |
 | `cPlaybackMan::purgeLocation` | Matching | 98.44% | 256 |
-| `cPlaybackMan::cPlaybackMan(int)` | Matching | 98.38% | 304 |
 | `cPlaybackMan::stopPreview` | Matching | 96.67% | 120 |
 | `cPlaybackMan::saveFrame` | Matching | 95.83% | 96 |
 | `cPlaybackMan::startPerform` | Matching | 92.86% | 56 |
@@ -23017,7 +23017,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cBXScriptEngine::SetScriptPlayRate(int, float)` | Matching | 99.96% | 104 |
 | `cBXScriptEngine::~cBXScriptEngine(void)` | Matching | 99.95% | 88 |
 | `cBXScriptEngine::ReleaseRequest(int)` | Matching | 99.88% | 344 |
-| `cBXScriptEngine::SetupBXEngine(int, int, int)` | Matching | 99.50% | 240 |
+| `cBXScriptEngine::SetupBXEngine(int, int, int)` | Matching | 99.67% | 240 |
 | `cBXScriptEngine::GetScriptEngine` | Matching | 99.50% | 8 |
 | `cBXScriptEngine::RequestAnimationScript(int, void *)` | Matching | 98.44% | 256 |
 | `cBXScriptEngine::UpdatePendingRequestState(tScriptRequestInfo *)` | Matching | 98.00% | 200 |
@@ -25184,6 +25184,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `cSSXAudio::func_0028CD48` | Matching | 100.00% | 176 |
 | `cSSXAudio::func_0028D5A0(int)` | Matching | 100.00% | 144 |
 | `cSSXAudio::func_0028D740(int, cRider *)` | Matching | 100.00% | 152 |
 | `cSSXAudio::func_0028D898` | Matching | 100.00% | 8 |
@@ -25195,15 +25196,14 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cSSXAudio::func_0028F678(bool)` | Matching | 100.00% | 136 |
 | `cSSXAudio::func_0028F730` | Matching | 100.00% | 56 |
 | `cSSXAudio::func_0028D988(cRider *, tWPInGameData *)` | Matching | 99.87% | 1384 |
-| `cSSXAudio::func_0028CD48` | Matching | 99.77% | 176 |
 | `cSSXAudio::func_0028F478(char const *, int, float *, int)` | Matching | 99.74% | 168 |
 | `cSSXAudio::func_0028F200` | Matching | 99.69% | 192 |
-| `cSSXAudio::func_0028CF98(int, int, int, int)` | Matching | 99.59% | 1264 |
+| `cSSXAudio::func_0028CF98(int, int, int, int)` | Matching | 99.68% | 1264 |
+| `cSSXAudio::func_0028E100` | Matching | 99.62% | 1040 |
 | `cSSXAudio::func_0028DF18(int)` | Matching | 99.52% | 336 |
 | `cSSXAudio::func_0028F768` | Matching | 99.51% | 816 |
+| `cSSXAudio::func_0028E8C0(int, int)` | Matching | 99.42% | 1744 |
 | `cSSXAudio::func_0028FAE0` | Matching | 99.42% | 344 |
-| `cSSXAudio::func_0028E8C0(int, int)` | Matching | 99.40% | 1744 |
-| `cSSXAudio::func_0028E100` | Matching | 99.38% | 1040 |
 | `cSSXAudio::func_0028CDF8` | Matching | 99.03% | 416 |
 | `cSSXAudio::func_0028D488` | Matching | 98.57% | 280 |
 | `cSSXAudio::func_0028D630(int, cRider *)` | Matching | 98.53% | 272 |
@@ -26949,10 +26949,10 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cWorldPainterMan::init(int)` | Matching | 100.00% | 232 |
 | `cWorldPainterMan::update` | Matching | 100.00% | 96 |
 | `cWorldPainterMan::load(unsigned int, tWPHeader *)` | Matching | 100.00% | 40 |
+| `cWorldPainterSection::update` | Matching | 100.00% | 232 |
 | `cWorldPainterSection::unload` | Matching | 100.00% | 72 |
 | `cWorldPainterSection::resolve` | Matching | 100.00% | 200 |
-| `cWorldPainterSection::update` | Matching | 99.74% | 232 |
-| `cWorldPainterSection::func_002BB4D8(cBXString const &)` | Matching | 96.84% | 152 |
+| `cWorldPainterSection::func_002BB4D8(cBXString const &)` | Matching | 97.37% | 152 |
 | `cWorldPainterSection::~cWorldPainterSection(void)` | Matching | 95.83% | 96 |
 | `cWorldPainterSection::load(unsigned int, tWPHeader *)` | Matching | 92.86% | 56 |
 | `operator!=(tWPNameField const &, tWPNameField const &)` | Matching | 91.67% | 48 |
