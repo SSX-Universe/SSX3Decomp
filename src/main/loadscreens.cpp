@@ -525,7 +525,7 @@ void cStartScreen::purge()
     cGraphicsMan::TheGraphicsMan->FlushRenderer();
     delete mpUI;
     mpUI = 0;
-    func_0036A020(cGraphicsMan::TheGraphicsMan);
+    cGraphicsMan::TheGraphicsMan->PurgeTextures();
 }
 #endif
 
@@ -661,7 +661,7 @@ void cGameLoadScreen::purge()
         if (mTexID[i])
             cGraphicsMan::TheGraphicsMan->RemoveTexture(mTexID[i]);
     }
-    func_0036A020(cGraphicsMan::TheGraphicsMan);
+    cGraphicsMan::TheGraphicsMan->PurgeTextures();
     cAudioInterface::bxAudio()->func_0028FA98(1.0f);
 }
 #endif
@@ -789,7 +789,7 @@ void cFELoadScreen::purge()
         if (mTexID[i])
             cGraphicsMan::TheGraphicsMan->RemoveTexture(mTexID[i]);
     }
-    func_0036A020(cGraphicsMan::TheGraphicsMan);
+    cGraphicsMan::TheGraphicsMan->PurgeTextures();
     cAudioInterface::bxAudio()->func_0028FA98(1.0f);
 }
 #endif
