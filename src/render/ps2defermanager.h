@@ -74,7 +74,7 @@ public:
     char Unknown67498[0x674A0 - 0x67498];
     /* 0x674A0 */ cDrawStateList* Unknown674A0[256]; // func_00394ED0's hash chains of draw state lists
     /* 0x678A0 */ tUnknownDeferEntry* Buckets[256];
-    /* 0x67CA0 */ int Unknown67CA0;
+    /* 0x67CA0 */ tUnknownDeferEntry* Unknown67CA0; // the last entry func_00362DE8 added
     /* 0x67CA4 */ int NumSortSlots;                     // used slots of SortSlots, in draw layer order
     /* 0x67CA8 */ tUnknownDeferSortSlot SortSlots[0x400];
     /* 0x69CA8 */ sDrawState Unknown69CA8;              // the draw state the chain was last set to
@@ -95,7 +95,9 @@ public:
     // Unnamed: builds the frame's DMA chain from the sorted entries, layer by layer (cPS2GraphicsMan::DrawFrame).
     void func_00363490(unsigned long** chain, unsigned int* head, char** upload, char** uploadHead);
     void func_00362CC8(); // unnamed: clears the packet queue and invalidates the hash tables (start of a frame)
-    void func_00362DE8();                                                          // unnamed
+    // Unnamed: goes through the queued packets (copied in through the scratchpad ring) and adds each one to
+    // the hash tables and the sorted slots.
+    void func_00362DE8();
     void func_00363C20(const cDrawStateList* drawStateList, int unknown, unsigned long** chain); // unnamed
     void func_00364050();                                                          // unnamed
     void func_00364360(unsigned long** chain);                                     // unnamed
@@ -108,24 +110,7 @@ public:
 // Unnamed (render/bxps2ds): the key an entry is sorted by, from its draw state list's layer and settings.
 int func_00364240(const cDrawStateList* drawStateList, cTexKey texKey);
 
-// Inline bodies (their out-of-line copies are in inline/ps2defermanager_395000).
-// Looks up an entry in the hash bucket and moves it to the front of the chain.
-inline tUnknownDeferEntry* cPS2DeferManager::Find(const cDrawStateList* drawStateList, cTexKey texKey,
-                                          unsigned char hash, int unknown)
-{
-    for (tUnknownDeferEntry** link = &Buckets[hash]; *link != 0; link = &(*link)->Next) {
-        if ((*link)->isMatch(drawStateList, texKey, unknown)) {
-            tUnknownDeferEntry* entry = *link;
-            if (entry == Buckets[hash]) {
-                return entry;
-            }
-            *link = entry->Next;
-            entry->Next = Buckets[hash];
-            Buckets[hash] = entry;
-            return entry;
-        }
-    }
-    return 0;
-}
+// Find's body (walk the bucket, move the match to the front) is out of line in retail:
+// inline/ps2defermanager_395000 holds it, and DrawPatches, RenderModel and func_00362DE8 all call it.
 
 #endif

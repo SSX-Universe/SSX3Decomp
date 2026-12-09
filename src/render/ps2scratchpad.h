@@ -33,6 +33,9 @@ struct tUnknownScratchpadRing {
 // The ring texture uploads are built in (unnamed gp data at 0x004A4474).
 extern tUnknownScratchpadRing* D_004A4474;
 
+// Waits for the toSPR DMA channel (unnamed).
+void func_0038F7B0();
+
 // Starts a fromSPR DMA of qwc quadwords; flags bit 2 waits before, bit 1 waits after.
 void func_00371DD8(void* sadr, void* madr, int qwc, int flags);
 // The toSPR counterpart (unnamed).
