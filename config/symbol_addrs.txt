@@ -7612,6 +7612,7 @@ unload__20cWorldPainterSection = 0x002BB5A8; //type:func
 resolve__20cWorldPainterSection = 0x002BB5F0; //type:func
 cWorldPainterManRender__Fv = 0x002BB6B8; //type:func PSP twin - cWorldPainterManRender(void), same getGame/getWorld/getWorldPainterMan/render chain
 func_002BB6E0__16cWorldPainterMan = 0x002BB6E0; //type:func
+func_002BBBF8__FPCce = 0x002BBBF8; //type:func
 Type__13tWPInGameData = 0x002BC500; //type:func
 Value__13tWPInGameData = 0x002BC508; //type:func
 MixPreset__13tWPInGameData = 0x002BC510; //type:func
