@@ -5,7 +5,7 @@
 #include "stdarg.h"
 #include "stdio.h"
 
-extern void (*D_00450DD8)(const char* format, ...); // the abort message handler
+extern void (*REALabortmessage)(const char* format, ...); // the abort message handler
 extern const char* REALabortfilename;                     // the source file SYSTEM_abortmessage reports, or NULL
 extern int REALabortlinenum;                             // and its line
 
@@ -23,7 +23,7 @@ void REAL_abortmessage(const char* format, ...)
     } else {
         message[0] = 0;
     }
-    D_00450DD8("%s", message);
+    REALabortmessage("%s", message);
 }
 #endif
 

@@ -64,7 +64,7 @@ extern void* (*SHAPE_memalloc)(const char* name, int size, int flags);
 // (MEM_allocalign by default: name, size, align, offset, flags) and the free function. Declared as incomplete
 // arrays, as retail keeps them out of the gp-relative small data.
 extern void* (*D_0044C454[])(const char* name, int size, int align, int offset, int flags);
-extern void (*D_0044C458[])(void* block);
+extern void (*SHAPE_memfree[])(void* block);
 // Sets the three allocator hooks (shape/cmn/shpmemalloc, unnamed).
 void func_003B4458(void* (*alloc)(const char* name, int size, int flags),
                    void* (*allocAlign)(const char* name, int size, int align, int offset, int flags),

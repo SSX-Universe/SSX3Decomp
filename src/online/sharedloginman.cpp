@@ -18,6 +18,17 @@ unsigned char D_00442A60[] = {
 #include "online/sharedloginicon.inc"
 };
 
+cSharedLoginMan* SharedLoginMan = 0;
+int D_004A33D4 = 0;
+cPS2MemCard* D_004A33D8 = 0;
+int D_004A33DC = 0;
+int D_004A33E0 = 0;
+int D_004A33E4 = 0;
+#ifndef SKIP_ASM
+// This unit's .sdata string literals, for its functions linked from asm.
+char D_004A33E8[] = "%s/%s";
+#endif
+
 INCLUDE_ASM("online/sharedloginman", func_00265880__Fv);
 #ifdef SKIP_ASM
 void func_00265880()

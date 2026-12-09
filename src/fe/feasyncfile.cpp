@@ -15,6 +15,16 @@ extern char D_004613E8[]; // "|map_peakB"
 extern char D_004613F8[]; // "|map_peakC"
 const char* D_00441258[] = { D_004613D8, D_004613E8, D_004613F8 };
 
+const char* D_004A19F0 = D_004613F8 + 0x10;
+#ifndef SKIP_ASM
+// This unit's .sdata string literals, for its functions linked from asm.
+char D_004A19F8[] = "%s%s";
+char D_004A1A00[] = ".ssh";
+char D_004A1A08[] = "%s%s%s";
+char D_004A1A10[] = "|";
+char D_004A1A18[] = "map";
+#endif
+
 INCLUDE_ASM("fe/feasyncfile", __15cFEAsyncManager);
 #ifdef SKIP_ASM
 // Opens the map graphics big file when it exists.

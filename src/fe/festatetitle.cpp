@@ -22,6 +22,11 @@ char D_004A17B8[] = "start";
 #endif
 // The frames left before the title menu takes focus (small data; real name unknown).
 int D_004A17C0 = 300;
+#ifndef SKIP_ASM
+// This unit's .sdata string literals, for its functions linked from asm.
+char D_004A17C8[] = "06title";
+char D_004A17D0[] = "tReal";
+#endif
 
 INCLUDE_ASM("fe/festatetitle", DisableTextWidget__FP8cUIThing);
 #ifdef SKIP_ASM

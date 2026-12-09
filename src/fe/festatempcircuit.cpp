@@ -9,6 +9,11 @@
 #include "be/be.h"
 #include "be/beintplayer.h"
 
+#ifndef SKIP_ASM
+// This unit's .sdata string literals, for its functions linked from asm.
+char D_004A19E8[] = "ListBox";
+#endif
+
 INCLUDE_ASM("fe/festatempcircuit", __17cFEStateMPCircuitP9cUIEngine);
 #ifdef SKIP_ASM
 cFEStateMPCircuit::cFEStateMPCircuit(cUIEngine* engine) : cFEState(engine)

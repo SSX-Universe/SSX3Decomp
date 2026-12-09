@@ -144,6 +144,11 @@ animation/gameanimmap) gave every `tGameAnimDataID` its name, and the order of t
 with declared variables and no strings: ai/control/prewindcontrol (needs tAIAnimID's enumerators),
 sound/monitor, inseq/inseq. (be/beintecon has no piece of its own: its tables are in be/belibrary's block.)
 
+On 2026-12-09 the `.data` of snd/cmn/sclcptch, realcore/system/cmn/realexit, crc and ssort moved. Library units
+build with `-G0` only in the `-DSKIP_ASM` objects; the linked objects use `-G8`, so a library variable of 8 bytes
+or less defined in C++ lands in `.sdata` and the link fails. snd/cmn/salloc and stagpat, realcore/system/ps2/threads
+and realcore/system/cmn/systask wait for that.
+
 What blocks the larger pieces (they need the types worked out, not tooling):
 
 - **render/ps2graphicsman** (1,424): the eight `tDisplayMode` entries end at 0x0044B960; the 96 zero bytes after

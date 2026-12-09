@@ -42,7 +42,7 @@ public:
 };
 
 // Cleared while AttachData asks BIG_sizeofheader about the data (name unknown).
-extern int D_00450DD4[]; // in .data, not small data
+extern int REALabortflag[]; // in .data, not small data
 
 
 // Out-of-line copies in inline/datamanager_2847A8 (#pragma implementation).

@@ -3,7 +3,7 @@
 
 // The generator's six state words, and the six constants the seed is added to (unnamed globals).
 extern unsigned int D_0050AC50[6];
-extern unsigned int D_0044C690[6];
+extern unsigned int SNDIrandseedorig[6];
 
 INCLUDE_ASM("snd/cmn/srandom", SNDI_randomseed__FUi);
 #ifdef SKIP_ASM
@@ -12,7 +12,7 @@ void SNDI_randomseed(unsigned int seed)
     int i;
 
     for (i = 0; i < 6; i++) {
-        D_0050AC50[i] = D_0044C690[i] + seed;
+        D_0050AC50[i] = SNDIrandseedorig[i] + seed;
     }
 }
 #endif

@@ -61,6 +61,15 @@ extern const tUnknownNISSequenceStep* D_00445488[]; // one start sequence per ga
 extern const tUnknownNISSequenceStep D_00481E80[];  // the network game's start sequence
 #endif
 
+extern char D_00481AB8[];
+#ifndef SKIP_ASM
+// This unit's .sdata string literals, for its functions linked from asm.
+char D_004A3490[] = " ";
+#endif
+const char* kpScriptMasterTableFilename = D_00481AB8 + 0x50;
+const char* kpScriptMasterTableDebugFilename = D_00481AB8 + 0x88;
+const char* kScriptMainDataBankFilename = D_00481AB8 + 0xC0;
+
 INCLUDE_ASM("scripter/ssxscriptengine", __8tNISList);
 #ifdef SKIP_ASM
 tNISList::tNISList()

@@ -57,6 +57,26 @@
 #include "sound/bankmanager.h"
 #include "world/worldcache.h"
 
+#ifndef SKIP_ASM
+// This unit's .sdata string literals, for its functions linked from asm.
+char D_004A1080[] = "hips";
+char D_004A1088[] = "head";
+char D_004A1090[] = "morph";
+char D_004A1098[] = "NULL";
+char D_004A10A0[] = "Packed";
+char D_004A10A8[] = "Loose";
+char D_004A10B0[] = "Powder";
+char D_004A10B8[] = "Ice";
+char D_004A10C0[] = "Water";
+char D_004A10C8[] = "Slush";
+char D_004A10D0[] = "Gravel";
+char D_004A10D8[] = "Wood";
+char D_004A10E0[] = "Metal";
+char D_004A10E8[] = "Sand";
+char D_004A10F0[] = "Grass";
+char D_004A10F8[] = "%d:%d%d";
+#endif
+
 INCLUDE_ASM("ai/rider", func_0011B2C0__Fv);
 #ifdef SKIP_ASM
 // The terminal velocity table in km/h, indexed [attribute 0 or 1][surface step][boost warp step][crouch]:

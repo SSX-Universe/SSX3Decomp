@@ -44,7 +44,7 @@ void newrequestid(REQUESTSTRUCTtag* req);
 REQUESTSTRUCTtag* locaterequest(int id);
 
 // hlafile's file statics, with their PSP names.
-extern REQUESTSTRUCTtag* D_00450C34; // request: the request array
+extern REQUESTSTRUCTtag* request; // the request array (PSP name)
 extern int D_00519BF0; // numrequests
 extern REQUESTQUEUE freequeue; // the queue of free requests (PSP map name, 8 bytes)
 extern int D_00519C00; // requestidcounter
@@ -103,7 +103,7 @@ REQUESTSTRUCTtag* locaterequest(int id)
     if (id < 0x100 || index >= D_00519BF0) {
         return 0;
     }
-    req = &D_00450C34[index];
+    req = &request[index];
     if (req->id != id) {
         req = 0;
     }
@@ -274,18 +274,18 @@ INCLUDE_ASM("realcore/file/cmn/hlafile", ASYNCFILE_init);
 void ASYNCFILE_init(int requests, int memtype)
 {
     int i;
-    if (D_00450C34 == 0 && requests <= 0x100) {
+    if (request == 0 && requests <= 0x100) {
         D_00519BF0 = requests;
-        D_00450C34 = (REQUESTSTRUCTtag*)D_00450C14("ASYNCFILE", requests * sizeof(REQUESTSTRUCTtag), memtype);
-        freequeue.head = D_00450C34;
-        freequeue.tail = &D_00450C34[requests - 1];
+        request = (REQUESTSTRUCTtag*)D_00450C14("ASYNCFILE", requests * sizeof(REQUESTSTRUCTtag), memtype);
+        freequeue.head = request;
+        freequeue.tail = &request[requests - 1];
         MUTEX_create(&D_00519C08);
         for (i = 0; i < requests; i++) {
-            D_00450C34[i].id = i;
-            D_00450C34[i].nextreq = &D_00450C34[i + 1];
-            D_00450C34[i].fop = 0;
+            request[i].id = i;
+            request[i].nextreq = &request[i + 1];
+            request[i].fop = 0;
         }
-        D_00450C34[requests - 1].nextreq = 0;
+        request[requests - 1].nextreq = 0;
     }
 }
 #endif
@@ -297,14 +297,14 @@ void ASYNCFILE_restore()
 {
     int i;
     int busy;
-    if (D_00450C34 != 0) {
+    if (request != 0) {
         for (i = 0; i < D_00519BF0; i++) {
-            ASYNCFILE_cancel(D_00450C34[i].id);
+            ASYNCFILE_cancel(request[i].id);
         }
         for (;;) {
             busy = 0;
             for (i = 0; i < D_00519BF0; i++) {
-                if (D_00450C34[i].fop != 0) {
+                if (request[i].fop != 0) {
                     busy = 1;
                 }
             }
@@ -316,9 +316,9 @@ void ASYNCFILE_restore()
             }
             THREAD_yield(0);
         }
-        D_00450C10.free(D_00450C34);
+        D_00450C10.free(request);
         MUTEX_destroy(&D_00519C08);
-        D_00450C34 = 0;
+        request = 0;
     }
 }
 #endif

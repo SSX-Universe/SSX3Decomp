@@ -80,6 +80,16 @@ tLocationModeMap cSectionMan::mLocationModeMap[] = {
     { kLOCATION_DEBUG, kSMMode_Freeride },
 };
 
+#ifndef SKIP_ASM
+// This unit's .sdata string literals, for its functions linked from asm.
+char D_004A2A18[] = "%s%s";
+char D_004A2A20[] = "APBR1";
+char D_004A2A28[] = "BPBR1";
+char D_004A2A30[] = "CPBR1";
+char D_004A2A38[] = "DPBR1";
+char D_004A2A40[] = "EPBR1";
+#endif
+
 INCLUDE_ASM("main/sectionman", __11cSectionManP5cGame);
 #ifdef SKIP_ASM
 cSectionMan::cSectionMan(cGame* game)
@@ -464,7 +474,7 @@ INCLUDE_ASM("main/sectionman", update__11cSectionMan);
 #ifdef SKIP_ASM
 extern const char D_0047B470[]; // "data/worlds/_"
 extern const char D_0047B480[]; // "data/worlds/"
-extern const char D_004A2A18[]; // the section file name format
+extern char D_004A2A18[]; // the section file name format
 
 // Steps the queued section events through their states (numbers as in loadSection), starts the queued loads
 // when nothing is unloading, then picks the streaming rate and advances the mode preload.

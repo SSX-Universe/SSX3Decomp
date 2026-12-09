@@ -13,6 +13,8 @@
 #include "eamath.h"
 #include "util/objectinterface.h"
 
+int cFlagSet::mgFrameToUpdateGridCounter = 0;
+
 INCLUDE_ASM("object/flagnode", __10tFlagStateP13tMakeFlagData);
 #ifdef SKIP_ASM
 // The values are all read before the first is stored.

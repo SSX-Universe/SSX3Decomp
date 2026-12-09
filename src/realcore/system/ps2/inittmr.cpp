@@ -52,8 +52,8 @@ int TIMER_init(int hz)
         int lines;
 
         T0_MODE = 0x83;
-        end = D_00450DCC[0] + TIMERhz;
-        while (D_00450DCC[0] < end) {
+        end = ticks[0] + TIMERhz;
+        while (ticks[0] < end) {
         }
         lines = T0_COUNT - count;
         T0_COUNT = count;
@@ -95,12 +95,12 @@ int tmrint(int cause)
     T1_COMP = D_00450DE0 + T1_COMP - T1_COUNT;
     T1_COUNT = 0;
     T1_MODE |= 0x400;
-    D_00450DCC[0]++;
-    D_00450DD0++;
+    ticks[0]++;
+    libticks++;
     for (int i = 0; i < 8; i++) {
-        if (D_00450DA8[i] != 0) {
+        if (tmrsub[i] != 0) {
             bInTimerSubroutine = 1;
-            D_00450DA8[i]();
+            tmrsub[i]();
             bInTimerSubroutine = 0;
         }
     }

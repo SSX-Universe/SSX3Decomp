@@ -13,6 +13,26 @@
 #include "fe/fereal.h"
 #include "fe/fecustom.h"
 
+#ifndef SKIP_ASM
+// This unit's .sdata string literals, for its functions linked from asm.
+char D_004A1610[] = "DNAText";
+char D_004A1618[] = "QNAText";
+char D_004A1620[] = "moby";
+char D_004A1628[] = "kaori";
+char D_004A1630[] = "aeriel";
+char D_004A1638[] = "mac";
+char D_004A1640[] = "zoe";
+char D_004A1648[] = "grommet";
+char D_004A1650[] = "elise";
+char D_004A1658[] = "roco";
+char D_004A1660[] = "psymon";
+char D_004A1668[] = "deiter";
+char D_004A1670[] = "%s_s";
+char D_004A1678[] = "DNA%d";
+char D_004A1680[] = "FAVES%d";
+char D_004A1688[] = "QNA%d";
+#endif
+
 INCLUDE_ASM("fe/festateriderbio", __16cFEStateRiderBioP9cUIEnginec);
 #ifdef SKIP_ASM
 cFEStateRiderBio::cFEStateRiderBio(cUIEngine* engine, char userNum) : cFEState(engine)

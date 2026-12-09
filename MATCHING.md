@@ -13303,13 +13303,13 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cFEStateMPCircuit::onWidgetCreate(cUIThing *)` | Matching | 100.00% | 8 |
+| `cFEStateMPCircuit::onGainFocus(cUIState *)` | Matching | 100.00% | 152 |
 | `cFEStateMPCircuit::func_001A34A0(cUIThing *)` | Matching | 100.00% | 8 |
 | `cFEStateMPCircuit::func_001A34A8` | Matching | 100.00% | 8 |
 | `func_001A34B0` | Matching | 100.00% | 8 |
-| `cFEStateMPCircuit::onGainFocus(cUIState *)` | Matching | 99.74% | 152 |
 | `cFEStateMPCircuit::onWidgetEvent(cUIThing *, unsigned int)` | Matching | 98.44% | 256 |
 | `func_001A34B8()` | Matching | 98.15% | 216 |
-| `cFEStateMPCircuit::onCreateScreen` | Matching | 97.38% | 168 |
+| `cFEStateMPCircuit::onCreateScreen` | Matching | 97.62% | 168 |
 | `cFEStateMPCircuit::cFEStateMPCircuit(cUIEngine *)` | Matching | 93.12% | 64 |
 
 ### `fe/festatenetaccount`
@@ -14125,12 +14125,12 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cFEStateRiderBio::onCreateScreen` | Matching | 100.00% | 328 |
+| `cFEStateRiderBio::func_00190A08` | Matching | 100.00% | 720 |
+| `cFEStateRiderBio::func_00190CD8` | Matching | 100.00% | 264 |
 | `cFEStateRiderBio::onWidgetEvent(cUIThing *, unsigned int)` | Matching | 100.00% | 144 |
-| `cFEStateRiderBio::func_00190CD8` | Matching | 99.85% | 264 |
-| `cFEStateRiderBio::fillDNAInfo` | Matching | 99.83% | 360 |
-| `cFEStateRiderBio::fillQnAInfo` | Matching | 99.83% | 360 |
-| `cFEStateRiderBio::func_00190A08` | Matching | 99.56% | 720 |
-| `cFEStateRiderBio::fillFavesInfo` | Matching | 98.78% | 376 |
+| `cFEStateRiderBio::fillDNAInfo` | Matching | 99.94% | 360 |
+| `cFEStateRiderBio::fillQnAInfo` | Matching | 99.94% | 360 |
+| `cFEStateRiderBio::fillFavesInfo` | Matching | 98.88% | 376 |
 | `cFEStateRiderBio::func_00191228` | Matching | 97.62% | 168 |
 | `cFEStateRiderBio::cFEStateRiderBio(cUIEngine *, char)` | Matching | 95.77% | 104 |
 
@@ -22021,7 +22021,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `SORT_shell` | Matching | 98.44% | 256 |
+| `SORT_shell` | Matching | 98.12% | 256 |
 
 ### `realcore/system/cmn/systask`
 

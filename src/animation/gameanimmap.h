@@ -14,7 +14,7 @@ extern tAnimID D_004A5950;
 // see docs/unnamed_symbols.md).
 extern tAnimID D_004A4C08;
 // The name hashes func_00314D60 compares, set while initMap sorts (see docs/unnamed_symbols.md).
-extern unsigned int* D_004A3E78;
+extern unsigned int* gameanimcmphack;
 // The name returned for an animation that no slot uses.
 extern const char D_0048A4C0[];
 
@@ -28,7 +28,7 @@ struct tUnknownAnimFlags {
     /* 0x8 */ unsigned long Unknown8;
 };
 
-// qsort comparator for GameAnimSort: orders two slot numbers by D_004A3E78's hashes (unnamed; see
+// qsort comparator for GameAnimSort: orders two slot numbers by gameanimcmphack's hashes (unnamed; see
 // docs/unnamed_symbols.md).
 int func_00314D60(const void* a, const void* b);
 // A compiled-out printf-style function that returns its first argument (unnamed; see

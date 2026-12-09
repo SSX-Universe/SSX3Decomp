@@ -14,6 +14,8 @@
 
 // tWPInGameData's base getters. The PSP debug build's body is a bxFailAssert followed by `move v0, zero`:
 // an assert and a null-reference return. Retail has the assert compiled out, leaving only the return.
+cWorldPainterQuery* cWorldPainterQuery::m_queryListStart = 0;
+
 INCLUDE_ASM("worldpainter/worldpainterquery", Type__13tWPInGameData);
 #ifdef SKIP_ASM
 const int& tWPInGameData::Type()

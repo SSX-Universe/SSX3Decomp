@@ -13,6 +13,8 @@
 // The count the cheat input must reach at each of its nine steps (see cCheatFX::updateState).
 char cCheatFX::m_cheatStateEnterCounts[9] = { 5, 1, 0, 4, 1, 0, 3, 1, 0 };
 
+int cCheatFX::m_resetStates = 0;
+
 INCLUDE_ASM("visualfx/cheatfx", __8cCheatFXi);
 #ifdef SKIP_ASM
 cCheatFX::cCheatFX()

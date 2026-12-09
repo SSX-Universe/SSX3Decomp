@@ -2,6 +2,12 @@
 
 // File name from FIFA 2005's librealsystemz.a (ssort.cpp.obj).
 
+// SORT_shell's gaps (PSP name: a static in SORT_shell there)
+int inctable[14] = {
+    1, 4, 13, 40, 121, 364, 1093,
+    3280, 9841, 29524, 88573, 265720, 797161, 0x7FFFFFFF,
+};
+
 INCLUDE_ASM("realcore/system/cmn/ssort", SORT_shell);
 #ifdef SKIP_ASM
 #include "realmem.h"

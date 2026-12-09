@@ -9,6 +9,6 @@ void func_003B4458(void* (*alloc)(const char* name, int size, int flags),
 {
     SHAPE_memalloc = alloc;
     D_0044C454[0] = allocAlign;
-    D_0044C458[0] = free;
+    SHAPE_memfree[0] = free;
 }
 #endif

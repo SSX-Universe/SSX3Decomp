@@ -5,10 +5,10 @@
 
 INCLUDE_ASM("realcore/system/cmn/timer", TIMER_gettick);
 #ifdef SKIP_ASM
-extern volatile int D_00450DCC[];
+extern volatile int ticks[];
 
 int TIMER_gettick(void) {
-    return D_00450DCC[0];
+    return ticks[0];
 }
 #endif
 

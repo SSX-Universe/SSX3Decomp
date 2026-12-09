@@ -31,13 +31,13 @@ INCLUDE_ASM("scripter/datamanager", AttachData__12cDataManagerPCcPvi);
 void* cDataManager::AttachData(const char* name, void* data, int size)
 {
     tDataInstanceInfo* instance = GetEmptyInstance();
-    int saved = D_00450DD4[0];
+    int saved = REALabortflag[0];
     instance->pData = data;
     instance->dataSize = size;
     instance->isRoot = true;
-    D_00450DD4[0] = 0;
+    REALabortflag[0] = 0;
     int headerSize = BIG_sizeofheader(data);
-    D_00450DD4[0] = saved;
+    REALabortflag[0] = saved;
     if (headerSize) {
         OnAttachDataBigFile(name, data, size, instance->pUserData1, instance->pUserData2);
         AttachDataFromBigfile(data, instance);
@@ -114,10 +114,10 @@ tDataInstanceInfo* cDataManager::AttachDataFromBigfile(void* data, tDataInstance
     int index = 1;
     while (name) {
         char* member = static_cast<char*>(data) + offset;
-        int saved = D_00450DD4[0];
-        D_00450DD4[0] = 0;
+        int saved = REALabortflag[0];
+        REALabortflag[0] = 0;
         int headerSize = BIG_sizeofheader(member);
-        D_00450DD4[0] = saved;
+        REALabortflag[0] = saved;
         if (headerSize) {
             instance = AttachDataFromBigfile(member, instance);
         } else {

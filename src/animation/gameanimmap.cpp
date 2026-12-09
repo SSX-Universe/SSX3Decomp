@@ -43,9 +43,9 @@ void cGameAnimMap::initMap()
         GameAnimHashes[i] = GetHashValue32(GameAnimNames[i]);
         GameAnimSort[i] = i;
     }
-    D_004A3E78 = GameAnimHashes;
+    gameanimcmphack = GameAnimHashes;
     qsort(GameAnimSort, 518, sizeof(GameAnimSort[0]), func_00314D60);
-    D_004A3E78 = 0;
+    gameanimcmphack = 0;
     memset(GameAnimMap, -1, sizeof(GameAnimMap));
 }
 #endif

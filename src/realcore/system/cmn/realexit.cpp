@@ -5,7 +5,7 @@
 // sce/libkernl/exit already has exit.o.
 
 // The registered exit functions.
-extern void (*exitfunctions[64])(void);
+void (*exitfunctions[64])(void) = {0};
 
 INCLUDE_ASM("realcore/system/cmn/realexit", REAL_restore);
 #ifdef SKIP_ASM

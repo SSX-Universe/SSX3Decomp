@@ -3,7 +3,7 @@
 #include "eamath.h"
 
 // A global float (small data, unnamed) written by func_002F6B88; the PSP reads its counterpart as the pulse step.
-extern float D_004A55AC;
+extern float kBeamPulseRate;
 
 INCLUDE_ASM("visualfx/playerindicatorfx", __18cPlayerIndicatorFXi);
 #ifdef SKIP_ASM
@@ -38,7 +38,7 @@ INCLUDE_ASM("visualfx/playerindicatorfx", update__18cPlayerIndicatorFX);
 void cPlayerIndicatorFX::update()
 {
     if (isHuman()) {
-        PulseAng = minradian(PulseAng + D_004A55AC * (1.0f / 60.0f));
+        PulseAng = minradian(PulseAng + kBeamPulseRate * (1.0f / 60.0f));
         float t = EA::Math::fCos(PulseAng) * 0.5f + 0.5f;
         float s = 1.0f - t;
         CurColor.A = t * MinColor.A + s * MaxColor.A;

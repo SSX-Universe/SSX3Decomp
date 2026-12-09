@@ -26,6 +26,37 @@
 #include "realmem.h"
 #include <string.h>
 #include "fe/fepopup.h"
+extern char D_004A13A0[];
+extern char D_004A15E0[];
+#ifndef SKIP_ASM
+// This unit's .sdata string literals, for its functions linked from asm.
+char D_004A1830[] = "0box";
+char D_004A1838[] = "1box";
+char D_004A1840[] = "2box";
+char D_004A1848[] = "3box";
+char D_004A1850[] = "4box";
+char D_004A1858[] = "5box";
+char D_004A1860[] = "6box";
+char D_004A1868[] = "7box";
+char D_004A1870[] = "0free";
+char D_004A1878[] = "1free";
+char D_004A1880[] = "2free";
+char D_004A1888[] = "3free";
+char D_004A1890[] = "4free";
+char D_004A1898[] = "5free";
+#endif
+const char* D_004A18A0 = D_004A15E0;
+const char* D_004A18A4 = D_004A13A0 + 0xC0;
+#ifndef SKIP_ASM
+// This unit's .sdata string literals, for its functions linked from asm.
+char D_004A18A8[] = "hud";
+char D_004A18B0[] = "16radio";
+char D_004A18B8[] = "arr_up";
+char D_004A18C0[] = "singer";
+char D_004A18C8[] = "song by";
+char D_004A18D0[] = "cost";
+#endif
+
 INCLUDE_ASM("fe/festatebigradio", __20cFEStateAudioOptionsP9cUIEnginecb);
 #ifdef SKIP_ASM
 cFEStateAudioOptions::cFEStateAudioOptions(cUIEngine* engine, char userNum, bool inStore)

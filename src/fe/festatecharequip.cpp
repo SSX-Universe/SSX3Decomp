@@ -44,6 +44,30 @@ extern char D_004A18E0[], D_004A18E8[], D_004A18F0[], D_004A18F8[], D_004A1900[]
 const char* D_00441218[6] = { D_004A14F8, D_004A1500, D_004A1508, D_004A1510, D_004A1518, D_004A1520 };
 const char* D_00441230[6] = { D_004A18E0, D_004A18E8, D_004A18F0, D_004A18F8, D_004A1900, D_004A1908 };
 
+// The widest scroll position of a row (small data; real name unknown).
+int D_004A18D8 = 3392;
+
+#ifndef SKIP_ASM
+// This unit's .sdata string literals, for its functions linked from asm.
+char D_004A18E0[] = "check1";
+char D_004A18E8[] = "check2";
+char D_004A18F0[] = "check3";
+char D_004A18F8[] = "check4";
+char D_004A1900[] = "check5";
+char D_004A1908[] = "check6";
+char D_004A1910[] = "xby";
+char D_004A1918[] = "ngcy";
+char D_004A1920[] = "heading";
+char D_004A1928[] = "1right";
+char D_004A1930[] = "2right";
+char D_004A1938[] = "bolt01";
+char D_004A1940[] = "overbar";
+char D_004A1948[] = "points";
+char D_004A1950[] = "icon";
+char D_004A1958[] = "%s_%s%s";
+char D_004A1960[] = "preview";
+#endif
+
 INCLUDE_ASM("fe/festatecharequip", getDollarString__Fi);
 #ifdef SKIP_ASM
 // The amount with the currency sign and thousands separator of the chosen language: "$ 1,234", "$ 1.234"
