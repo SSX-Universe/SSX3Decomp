@@ -11,12 +11,12 @@ Snapshot as of 2026-12-10.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 13,056 | 92.83% |
+| Matching | 13,060 | 92.85% |
 | Partial | 409 | 2.91% |
-| Not started | 600 | 4.27% |
+| Not started | 596 | 4.24% |
 | **Total** | **14,065** | |
 
-Code matched: 2,232,568 of 3,138,796 bytes (71.13%).
+Code matched: 2,232,752 of 3,138,796 bytes (71.13%).
 
 Not counted above: 1,041 functions (194,708 bytes) in asm segments with no source file. They are the Sony SDK libraries, the toolchain's libc and libgcc, and hand-written assembly, which stay asm (see the roadmap in AGENTS.md).
 
@@ -875,6 +875,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_0028FC38` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002A4B68` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002A77A8` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_002A77C8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002AB958` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002ADFB0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002AE000` | 1 | 0 | 0 | 1 |
@@ -1041,6 +1042,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_00369C28` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00369CB0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00369FF0` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_0036A020` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0036A190` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0036A1B0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0036A2C0` | 1 | 0 | 0 | 1 |
@@ -1072,6 +1074,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_00390458` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00391480` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00392DF0` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00392E60` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00393008` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00393FA8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00393FB0` | 1 | 0 | 0 | 1 |
@@ -1097,6 +1100,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_003A4DD8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003A4DE0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003A4DE8` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_003A4FB8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003A5F60` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003A6000` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003A6018` | 1 | 0 | 0 | 1 |
@@ -3598,7 +3602,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_002A77C8`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cCrowdSys::func_002A77C8(int)` | Matching | 91.67% | 48 |
 
 ### `_Unknown/func_002A8450`
 
@@ -5330,7 +5338,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_0036A020`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cGraphicsMan::PurgeTextures` | Matching | 100.00% | 40 |
 
 ### `_Unknown/func_0036A048`
 
@@ -5730,7 +5742,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_00392E60`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `tUnknownVifPacket::openUnpack(int, int, int, int)` | Matching | 92.86% | 56 |
 
 ### `_Unknown/func_00392E98`
 
@@ -6018,7 +6034,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_003A4FB8`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cUIIcon::setTileUV(float, float)` | Matching | 0.00% | 40 |
 
 ### `_Unknown/func_003A5D60`
 
