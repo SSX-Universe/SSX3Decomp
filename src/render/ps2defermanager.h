@@ -57,7 +57,10 @@ public:
     /* 0x00000 */ int mNumSubmitDMA; // the queued packets (July 17 asserts: mNumSubmitDMA < kMaxSubmitDMA, mActivePortIndex >= 0)
     /* 0x00004 */ char Unknown00004[0x7C];
     /* 0x00080 */ tUnknownDeferPacket Packets[0xA28];
-    /* 0x51480 */ char Unknown51480[0x57494 - 0x51480];
+    /* 0x51480 */ int Unknown51480; // the previous frame's Unknown57484 (func_00362CC8)
+    char Unknown51484[0x57484 - 0x51484];
+    /* 0x57484 */ int Unknown57484;
+    char Unknown57488[0x57494 - 0x57488];
     /* 0x57494 */ int Unknown57494; // used entries of Unknown57498
     /* 0x57498 */ tUnknownDeferEntry Unknown57498[0x800]; // the hash chain entries (DrawPatches adds them)
     char Unknown67498[0x674A0 - 0x67498];
@@ -70,6 +73,9 @@ public:
     char Unknown69CBC[0x69CC0 - 0x69CBC];
     /* 0x69CC0 */ int Unknown69CC0;
     /* 0x69CC4 */ int mActivePortIndex; // the current scissor's index in a table; -1 for none (func_00364B88)
+    /* 0x69CC8 */ int Unknown69CC8;
+    char Unknown69CCC[0x6AED0 - 0x69CCC];
+    /* 0x6AED0 */ int Unknown6AED0;
 
     tUnknownDeferEntry* Find(const cDrawStateList* drawStateList, cTexKey texKey, unsigned char hash,
                              int unknown);
