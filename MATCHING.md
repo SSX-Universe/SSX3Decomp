@@ -352,6 +352,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `inline/festatenetmainmenu_1DF5C8` | 10 | 0 | 1 | 11 |
 | `inline/uiscreen_3A5B98` | 10 | 0 | 2 | 12 |
 | `intersect/worldrider` | 10 | 0 | 0 | 10 |
+| `intersect/worldsphtree` | 10 | 0 | 0 | 10 |
 | `object/animcombo` | 9 | 1 | 0 | 10 |
 | `object/animobject` | 10 | 0 | 0 | 10 |
 | `realcore/file/cmn/syncfile` | 10 | 0 | 0 | 10 |
@@ -398,7 +399,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `input/ps2pad` | 8 | 0 | 0 | 8 |
 | `intersect/aifwddiff` | 8 | 0 | 1 | 9 |
 | `intersect/worldline` | 8 | 0 | 1 | 9 |
-| `intersect/worldsphtree` | 8 | 0 | 0 | 8 |
 | `lib/spch/spchinit` | 8 | 0 | 0 | 8 |
 | `object/boostnode` | 8 | 0 | 0 | 8 |
 | `object/railmannode` | 8 | 0 | 0 | 8 |
@@ -415,6 +415,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `wscript/wscriptmission` | 8 | 0 | 0 | 8 |
 | `ai/aigroup` | 7 | 0 | 0 | 7 |
 | `ai/control/handplantcontrol` | 6 | 1 | 0 | 7 |
+| `bx/bx` | 7 | 0 | 2 | 9 |
 | `fe/ovstateautosave` | 7 | 0 | 0 | 7 |
 | `fe/ovstatehiscorelist` | 7 | 0 | 0 | 7 |
 | `inline/animnode_361060` | 7 | 0 | 0 | 7 |
@@ -550,7 +551,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `inline/setupman_268658` | 4 | 0 | 0 | 4 |
 | `inline/transitions_2F8030` | 4 | 0 | 0 | 4 |
 | `intersect/bxtree` | 4 | 0 | 0 | 4 |
-| `main/occlude` | 4 | 0 | 0 | 4 |
+| `main/occlude` | 4 | 0 | 3 | 7 |
 | `mem/memclass` | 4 | 0 | 0 | 4 |
 | `netgame/netgameutil` | 4 | 0 | 0 | 4 |
 | `network/commchannel` | 4 | 0 | 0 | 4 |
@@ -568,7 +569,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/cGarbageMan` | 3 | 0 | 0 | 3 |
 | `_Unknown/cSSXAudio_289D60` | 3 | 0 | 0 | 3 |
 | `bx/blockman` | 2 | 1 | 0 | 3 |
-| `bx/bx` | 3 | 0 | 0 | 3 |
 | `dirtysock/netconn` | 3 | 0 | 0 | 3 |
 | `fe/festatelegal` | 3 | 0 | 0 | 3 |
 | `inline/animsequencer_144670` | 3 | 0 | 0 | 3 |
@@ -848,10 +848,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_00316CC8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00317D20` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00317D48` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_00317D70` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_00317E30` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_00317E50` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_00317E98` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00317FC0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00319D08` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00319D10` | 1 | 0 | 0 | 1 |
@@ -862,8 +858,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_00327808` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00328360` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0032B460` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_003308C8` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_00330950` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00338920` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00339598` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0033A3D8` | 1 | 0 | 0 | 1 |
@@ -1470,7 +1464,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `snd/cmn/svol` | 1 | 0 | 0 | 1 |
 | `system/cmn/assert` | 1 | 0 | 0 | 1 |
 | `ui/uisound` | 1 | 0 | 0 | 1 |
-| `world/worldinterface` | 1 | 0 | 0 | 1 |
+| `world/worldinterface` | 1 | 0 | 1 | 2 |
 | `wscript/wscripttask` | 1 | 0 | 0 | 1 |
 
 ## Full per-file breakdown
@@ -2634,18 +2628,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 0 matching, 0 partial, 1 not started (1 total)
 
 ### `_Unknown/func_0023C770`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_002425C0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_00242978`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_002429B0`
 
 0 matching, 0 partial, 1 not started (1 total)
 
@@ -4013,46 +3995,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `__builtin_vec_new` | Matching | 99.90% | 40 |
 
-### `_Unknown/func_00317D70`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `operator new(unsigned int, const char*, int, int)` | Matching | 100.00% | 192 |
-
-### `_Unknown/func_00317E30`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `__vn(unsigned int, const char*, int, int)` | Matching | 87.50% | 32 |
-
-### `_Unknown/func_00317E50`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `__builtin_delete` | Matching | 100.00% | 72 |
-
-### `_Unknown/func_00317E98`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `__builtin_vec_delete` | Matching | 100.00% | 72 |
-
-### `_Unknown/func_00317EE0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_00317F18`
-
-0 matching, 0 partial, 1 not started (1 total)
-
 ### `_Unknown/func_00317FC0`
 
 1 matching, 0 partial, 0 not started (1 total)
@@ -4224,22 +4166,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 ### `_Unknown/func_0032B468`
 
 0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_003308C8`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cWorldSphTree::IsSphTreeInt(bxSphereTree *, tIntersectInfo *, int) const` | Matching | 97.06% | 136 |
-
-### `_Unknown/func_00330950`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cWorldSphTree::IsBoxInt(t3Vector const &, t3Vector const &, tIntersectInfo *, int) const` | Matching | 97.06% | 136 |
 
 ### `_Unknown/func_00337A48`
 
@@ -5242,10 +5168,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 0 matching, 0 partial, 1 not started (1 total)
 
 ### `_Unknown/func_003AD198`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_003AD1A8`
 
 0 matching, 0 partial, 1 not started (1 total)
 
@@ -11534,13 +11456,17 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `bx/bx`
 
-3 matching, 0 partial, 0 not started (3 total)
+7 matching, 0 partial, 2 not started (9 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `operator new(unsigned int, const char*, int, int)` | Matching | 100.00% | 192 |
+| `__builtin_delete` | Matching | 100.00% | 72 |
+| `__builtin_vec_delete` | Matching | 100.00% | 72 |
 | `BXFILE_exists` | Matching | 100.00% | 40 |
 | `BXFILE_size` | Matching | 100.00% | 40 |
 | `BXFILE_sizez(const char*)` | Matching | 92.86% | 56 |
+| `__vn(unsigned int, const char*, int, int)` | Matching | 87.50% | 32 |
 
 ### `bx/bxstring`
 
@@ -19555,7 +19481,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `intersect/worldsphtree`
 
-8 matching, 0 partial, 0 not started (8 total)
+10 matching, 0 partial, 0 not started (10 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -19565,6 +19491,8 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cWorldSphTree::IsTriInt(t4Vector const &, t4Vector const &, t4Vector const &, t4Vector const &, t4Vector &, t4Vector &, float &) const` | Matching | 100.00% | 160 |
 | `cWorldSphTree::Is2SidedTriInt(t4Vector const &, t4Vector const &, t4Vector const &, t4Vector const &, t4Vector &, t4Vector &, float &) const` | Matching | 100.00% | 160 |
 | `cWorldSphTree::cWorldSphTree(bxSphereTree *, bool)` | Matching | 99.84% | 248 |
+| `cWorldSphTree::IsSphTreeInt(bxSphereTree *, tIntersectInfo *, int) const` | Matching | 97.06% | 136 |
+| `cWorldSphTree::IsBoxInt(t3Vector const &, t3Vector const &, tIntersectInfo *, int) const` | Matching | 97.06% | 136 |
 | `cWorldSphTree::Transform(t4Matrix const &, float)` | Matching | 96.15% | 104 |
 | `cWorldSphTree::~cWorldSphTree(void)` | Matching | 95.00% | 88 |
 
@@ -20265,7 +20193,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `main/occlude`
 
-4 matching, 0 partial, 0 not started (4 total)
+4 matching, 0 partial, 3 not started (7 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -27025,7 +26953,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `world/worldinterface`
 
-1 matching, 0 partial, 0 not started (1 total)
+1 matching, 0 partial, 1 not started (2 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|

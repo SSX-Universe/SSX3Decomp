@@ -50,3 +50,9 @@ void cOcclusionMan::removeVisCurtain(tVisCurtainRecord* pRecord)
 }
 #endif
 
+INCLUDE_ASM("main/occlude", updateView__13cOcclusionManRC9tBoundBox);
+
+INCLUDE_ASM("main/occlude", func_00242978);
+
+INCLUDE_ASM("main/occlude", func_002429B0);
+

@@ -206,9 +206,25 @@ def load_july17():
     return out
 
 
+def load_psp():
+    """--psp <tsv>: addr, file, how (seeds from ~/worker-tools/place_by_psp.py: the function's PSP twin lives in
+    that source file). Only units that already exist; handled like the July 17 seeds."""
+    if "--psp" not in sys.argv:
+        return {}
+    path = sys.argv[sys.argv.index("--psp") + 1]
+    out = {}
+    with open(path, encoding="utf-8") as fh:
+        for line in fh:
+            p = line.rstrip("\n").split("\t")
+            if len(p) >= 2 and p[0].startswith("0x"):
+                out[int(p[0], 16)] = p[1]
+    return out
+
+
 # July 17 file names that differ from existing unit names (same file, named differently in this repo)
 UNIT_ALIAS = {"bx/dlmalloc": "bx/dlmall"}
 JULY17 = load_july17()
+PSPSEEDS = load_psp()
 
 
 def plan():
@@ -300,6 +316,16 @@ def plan():
                 if u not in seg_units or u in (g["left"], g["right"]):
                     f["owner"] = u
                     f["why"] = "july17"
+
+    # seeds from the PSP twin's source file (--psp), only into a unit next to the gap
+    for g in gaps:
+        for f in g["funcs"]:
+            u = PSPSEEDS.get(f["addr"])
+            if f["owner"] or not u:
+                continue
+            if u in (g["left"], g["right"]):
+                f["owner"] = u
+                f["why"] = "psp"
 
     # constant ranges per file, from functions with an owner
     # Constants used by placed functions, per section. A constant used by several files is shared
@@ -471,7 +497,7 @@ def report(gaps):
         n = sum(1 for g in gaps for f in g["funcs"] if f["owner"])
         fh.write(f"# File placement plan (scripts/propose_splits.py): {n} of {total} asm/_Unknown game functions placed\n")
         fh.write("# why: class = class name, constants = uses that file's constants, callers = only called from that\n")
-        fh.write("# file, july17 = July 17 prototype alignment (--july17), between = lies between functions of that file\n\n")
+        fh.write("# file, july17 = July 17 prototype alignment (--july17), psp = PSP twin source file (--psp), between = lies between functions of that file\n\n")
         for g in gaps:
             if not any(f["owner"] for f in g["funcs"]):
                 continue
@@ -515,7 +541,8 @@ def apply(lines, segs, game, gaps):
                 continue
             if pieces and pieces[-1][0] == u and u is not None:
                 pieces[-1][1].append(f)
-            elif u is None and f["seg"]["kind"] == "asm" and pieces and pieces[-1][0] is None:
+            elif u is None and pieces and pieces[-1][0] is None and (
+                    f["seg"]["kind"] == "asm" or f["seg"] is pieces[-1][1][-1]["seg"]):
                 pieces[-1][1].append(f)
             else:
                 pieces.append([u, [f]])
@@ -527,7 +554,7 @@ def apply(lines, segs, game, gaps):
                 f0 = pfs[0]
                 if f0["seg"]["kind"] == "cpp":
                     out.append((start, "cpp", f0["seg"]["name"], f0["seg"]["tail"]))
-                    rest = pfs[1:]
+                    rest = [f for f in pfs[1:] if f["seg"] is not f0["seg"]]
                     if rest:
                         out.append((rest[0]["addr"] - DELTA, "asm", "", ""))
                 else:
@@ -657,6 +684,12 @@ def main():
         for g in gaps:
             for f in g["funcs"]:
                 if f["owner"] is not None and f["owner"] not in only:
+                    f["owner"], f["why"] = None, ""
+    if "--why" in sys.argv:        # keep only the placements made on this evidence (e.g. psp)
+        keep = set(sys.argv[sys.argv.index("--why") + 1].split(","))
+        for g in gaps:
+            for f in g["funcs"]:
+                if f["owner"] is not None and f.get("why") not in keep:
                     f["owner"], f["why"] = None, ""
     placed = report(gaps)
     print(f"placed {sum(placed.values())} functions in {len(placed)} files -> {OUT}")

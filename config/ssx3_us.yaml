@@ -485,9 +485,6 @@ segments:
       - [0x13d770, cpp, _Unknown/func_0023C770]  # needs to be sorted
       - [0x13d808, cpp, main/memcard]
       - [0x143500, cpp, main/occlude]
-      - [0x1435c0, cpp, _Unknown/func_002425C0]  # needs to be sorted
-      - [0x143978, cpp, _Unknown/func_00242978]  # needs to be sorted
-      - [0x1439b0, cpp, _Unknown/func_002429B0]  # needs to be sorted
       - [0x143d10, cpp, main/streampause]
       - [0x143d50, cpp, _Unknown/func_00242D50]  # needs to be sorted
       - [0x143d90, cpp, _Unknown/func_00242D90]  # needs to be sorted
@@ -981,13 +978,7 @@ segments:
       - [0x218d18, cpp, _Unknown/func_00317D18]  # needs to be sorted
       - [0x218d20, cpp, _Unknown/func_00317D20]  # needs to be sorted
       - [0x218d48, cpp, _Unknown/func_00317D48]  # needs to be sorted
-      - [0x218d70, cpp, _Unknown/func_00317D70]  # needs to be sorted
-      - [0x218e30, cpp, _Unknown/func_00317E30]  # needs to be sorted
-      - [0x218e50, cpp, _Unknown/func_00317E50]  # needs to be sorted
-      - [0x218e98, cpp, _Unknown/func_00317E98]  # needs to be sorted
-      - [0x218ee0, cpp, _Unknown/func_00317EE0]  # needs to be sorted
-      - [0x218f18, cpp, _Unknown/func_00317F18]  # needs to be sorted
-      - [0x218f38, cpp, bx/bx]
+      - [0x218d70, cpp, bx/bx]
       - [0x218fc0, cpp, _Unknown/func_00317FC0]  # needs to be sorted
       - [0x218fc8, cpp, _Unknown/func_00317FC8]  # needs to be sorted
       - [0x218fe8, cpp, bx/bxstring]
@@ -1057,8 +1048,6 @@ segments:
       - [0x230650, cpp, intersect/worldrider]
       - [0x230b48, cpp, intersect/worldsphere]
       - [0x2313f0, cpp, intersect/worldsphtree]
-      - [0x2318c8, cpp, _Unknown/func_003308C8]  # needs to be sorted
-      - [0x231950, cpp, _Unknown/func_00330950]  # needs to be sorted
       - [0x2319d8, cpp, intersect/overlaplist]
       - [0x235800, cpp, intersect/intersect]
       - [0x238a48, cpp, _Unknown/func_00337A48]  # needs to be sorted
@@ -1410,8 +1399,7 @@ segments:
       - [0x2ad7c8, cpp, world/wscriptcache]
       - [0x2ae188, cpp, _Unknown/func_003AD188]  # needs to be sorted
       - [0x2ae198, cpp, _Unknown/func_003AD198]  # needs to be sorted
-      - [0x2ae1a8, cpp, _Unknown/func_003AD1A8]  # needs to be sorted
-      - [0x2ae230, cpp, world/worldinterface]
+      - [0x2ae1a8, cpp, world/worldinterface]
       - [0x2ae250, cpp, _Unknown/func_003AD250]  # needs to be sorted
       - [0x2ae290, cpp, _Unknown/func_003AD290]  # needs to be sorted
       - [0x2aec18, cpp, _Unknown/func_003ADC18]  # needs to be sorted

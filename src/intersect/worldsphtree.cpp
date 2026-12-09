@@ -1,4 +1,6 @@
 #include "common.h"
+#include "intersect/intersectinfo.h"
+#include "intersect/tree.h"
 #include "intersect/worldsphtree.h"
 #include "bx/memman.h"
 
@@ -125,6 +127,32 @@ bool cWorldSphTree::Is2SidedTriInt(const t4Vector& p0, const t4Vector& p1, const
         hitNormal = offset / t;
     }
     return hit;
+}
+#endif
+
+INCLUDE_ASM("intersect/worldsphtree", IsSphTreeInt__C13cWorldSphTreeP12bxSphereTreeP14tIntersectInfoi);
+#ifdef SKIP_ASM
+int cWorldSphTree::IsSphTreeInt(bxSphereTree* tree, tIntersectInfo* ti, int num) const
+{
+    if (st->IsTreeCollision(*tree, ti->Inorm, ti->Ipos)) {
+        ti->Iparam = ~ti->Inorm;
+        ti->Inorm /= ti->Iparam;
+        return 1;
+    }
+    return 0;
+}
+#endif
+
+INCLUDE_ASM("intersect/worldsphtree", IsBoxInt__C13cWorldSphTreeRC8t3VectorT1P14tIntersectInfoi);
+#ifdef SKIP_ASM
+int cWorldSphTree::IsBoxInt(const t3Vector& bMin, const t3Vector& bMax, tIntersectInfo* ti, int num) const
+{
+    if (st->IsBoxCollision(bMin, bMax, ti->Inorm, ti->Ipos)) {
+        ti->Iparam = ~ti->Inorm;
+        ti->Inorm /= ti->Iparam;
+        return 1;
+    }
+    return 0;
 }
 #endif
 
