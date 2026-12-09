@@ -1,11 +1,11 @@
 #include "common.h"
 #include "vector.h"
 
-INCLUDE_ASM("_Unknown/func_0038E0A8", func_0038E0A8);
+INCLUDE_ASM("_Unknown/func_0038E0A8", func_0038E0A8__FPC8t2VectorPC8t3Matrix);
 #ifdef SKIP_ASM
 // Transforms a 2D point by the matrix, rows 0 and 1 for the axes and row 2 for the offset; z is 0, w is 1
-// (unnamed; the extern C name returns the vector through a hidden pointer).
-extern "C" t4Vector func_0038E0A8(const t2Vector* point, const t3Matrix* m)
+// (unnamed; returns the vector through a hidden pointer).
+t4Vector func_0038E0A8(const t2Vector* point, const t3Matrix* m)
 {
     float x = point->x;
     float y = point->y;
