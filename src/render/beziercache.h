@@ -35,8 +35,12 @@ struct tUnknownBezierCache {
     void func_003739D0();
     void func_00373C28(const t3Vector& u, const float (*m)[4][4], const t3Vector& v, t3Vector& out);
     void func_00373EA8(const t4Vector& u, const float (*m)[4][4], const t4Vector& v, t3Vector& out);
+    // Unnamed (not decompiled yet): fills the positions of an entry's grid (func_003747A0).
+    void func_00374180(const tPatchRecord* patch, t3Vector* out, int level);
     void func_00374298(const tPatchRecord* patch, t2Vector* out, int level);
     void func_00374440(const tPatchRecord* patch, t2Vector* out, int level);
+    // Unnamed (not decompiled yet): fills the normals of a block's grid (func_003747A0).
+    void func_00374518(const tPatchRecord* patch, t3Vector* out, int level);
     // Unnamed (cPS2BezierMan::DrawPatches): gets the patch a cache entry at level and returns its index (-1 if
     // none is free).
     int func_003747A0(const tPatchRecord* patch, int level, int view, bool flag);
