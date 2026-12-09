@@ -694,6 +694,12 @@ struct tSSXHeaderActor {
     /* 0x5 */ signed char scriptEndLocation; // PSP name: where cRider::GetNISEndPosition puts the rider
     /* 0x6 */ signed char hideIllegalBoltOn; // PSP name: cRider::OnStartObjectUse hides the illegal bolts
     /* 0x7 */ signed char isRidingBoard; // PSP name: cRider::OnStartObjectUse sets mNISShowBoardVisualFX
+    /* 0x08 */ float basePosX;
+    /* 0x0C */ float basePosY;
+    /* 0x10 */ float basePosZ;
+    /* 0x14 */ float baseRotZ;
+    /* 0x18 */ float baseRotY;
+    /* 0x1C */ float baseRotX;
 };
 // The actor script header at the start of the entity's header data.
 const tSSXHeaderActor* GetSSXActorHeader(cScriptPlayerEntity* pEntity);
