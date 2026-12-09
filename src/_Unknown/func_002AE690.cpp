@@ -20,7 +20,7 @@ struct tUnknownMusicBank {
 extern tUnknownMusicBank D_004D3EF8[];
 extern void (*D_004A3794)(void* block); // the music system's free hook (func_002AE000)
 
-extern "C" int func_002AE230(int owner, int id);
+int func_002AE230(int owner, int id);
 extern "C" void func_002AE1F0(tUnknownMusicBank* record);
 extern "C" void func_002AE188(tUnknownStreamSlot* slot);
 
