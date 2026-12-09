@@ -248,6 +248,11 @@ void cFlexBridgeNode::update()
 }
 #endif
 
+// t4vect::x(), y() and z() in the PSP build: value-returning element accessors.
+static inline float vecX(const t4Vector& v) { return v.x; }
+static inline float vecY(const t4Vector& v) { return v.y; }
+static inline float vecZ(const t4Vector& v) { return v.z; }
+
 INCLUDE_ASM("object/flexbridgenode", updateGrid__15cFlexBridgeNode);
 #ifdef SKIP_ASM
 // Turns each grid row about its spring node by the node's angle, recomputes the two face normals of each grid
@@ -278,12 +283,12 @@ void cFlexBridgeNode::updateGrid()
     for (int i = 0; i < numVerts; i++) {
         gridVerts[i] = Verts[i];
         t4Vector pos = xform * Verts[i];
-        minX = pos.x < minX ? pos.x : minX;
-        maxX = maxX < pos.x ? pos.x : maxX;
-        minY = pos.y < minY ? pos.y : minY;
-        maxY = maxY < pos.y ? pos.y : maxY;
-        minZ = pos.z < minZ ? pos.z : minZ;
-        maxZ = maxZ < pos.z ? pos.z : maxZ;
+        minX = vecX(pos) < minX ? vecX(pos) : minX;
+        maxX = maxX < vecX(pos) ? vecX(pos) : maxX;
+        minY = vecY(pos) < minY ? vecY(pos) : minY;
+        maxY = maxY < vecY(pos) ? vecY(pos) : maxY;
+        minZ = vecZ(pos) < minZ ? vecZ(pos) : minZ;
+        maxZ = maxZ < vecZ(pos) ? vecZ(pos) : maxZ;
     }
     tBoundBox oldBox = BoundBox;
     BoundBox.MinPoint = t4Vector(minX, minY, minZ, 1.0f);
