@@ -1169,7 +1169,6 @@ INCLUDE_ASM("sound/ssxSFX", PlayHistoryUpdate__9cSSXAudio);
 #ifdef SKIP_ASM
 // Goes through the history once: entries whose sound has ended are dropped, entries whose time has not come
 // (or that have no time) go back on the end, and the others are dropped, stopping the sound if they ask for it.
-// 99.62%: same code; four saved registers are assigned differently (docs/problematic_functions.md).
 void cSSXAudio::PlayHistoryUpdate()
 {
     int count = mPlayHistory.Used() / 5;
@@ -1185,7 +1184,13 @@ void cSSXAudio::PlayHistoryUpdate()
         if (handle != 0 && !GetStreamSys()->BANKMONITOR_GetHandle(handle, MONITOR_BANK)) {
             continue;
         }
-        if (GetStreamSys()->mCounter < time || time == -1) {
+        if (GetStreamSys()->mCounter < time) {
+            mPlayHistory.Push(instance);
+            mPlayHistory.Push(handle);
+            mPlayHistory.Push(time);
+            mPlayHistory.Push(stop);
+            mPlayHistory.Push(mesh);
+        } else if (time == -1) {
             mPlayHistory.Push(instance);
             mPlayHistory.Push(handle);
             mPlayHistory.Push(time);
