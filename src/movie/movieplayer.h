@@ -126,11 +126,16 @@ public:
     bool IsAudioFinished();
     float GetGoalFrame() const { return mGoalFrame; }
     FRAME* GetFrame(float frame);
+    // Unnamed (func_003ADEC8): the PSP's Init(video, size, preload, noSound) with extra arguments the constructors
+    // pass as 0 (a second file and buffer for the audio).
+    void func_003ADEC8(const char* videoFile, int unknown1, int videoBufferSize, const char* audioFile, int unknown2,
+                       int audioBufferSize, int preload, int noSound);
 
     /* 0x00 */ void* Unknown00; // the movie audio stream (func_003AEFA8 asks it whether it has finished)
     /* 0x04 */ char Unknown04[0x44];
     /* 0x48 */ float mGoalFrame;
-    /* 0x4C */ char Unknown4C[0x18];
+    /* 0x4C */ char Unknown4C[0x14];
+    /* 0x60 */ int Unknown60; // cleared by the constructors before the init call
     /* 0x64 */ DECODER* mDecoder;
     /* 0x68 */ char Unknown68[0x10];
 };
