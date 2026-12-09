@@ -9,3 +9,9 @@
 INCLUDE_ASM("inline/handplantmotion_141320", _$_16cHandplantMotion);
 
 INCLUDE_ASM("inline/handplantmotion_141320", __16cHandplantMotioni);
+#ifdef SKIP_ASM
+// The virtual cRider base, the vtable stores and their this-adjustment copies are compiler-made.
+cHandplantMotion::cHandplantMotion()
+{
+}
+#endif

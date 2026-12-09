@@ -9,3 +9,9 @@
 INCLUDE_ASM("inline/wipeoutcontrol_142228", _$_15cWipeoutControl);
 
 INCLUDE_ASM("inline/wipeoutcontrol_142228", __15cWipeoutControli);
+#ifdef SKIP_ASM
+// The virtual cRider base, the vtable stores and their this-adjustment copies are compiler-made.
+cWipeoutControl::cWipeoutControl()
+{
+}
+#endif
