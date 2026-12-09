@@ -47,11 +47,7 @@ public:
 };
 
 
-// Out-of-line copies in inline/handplantmotion_141480 (#pragma implementation).
-
-// The virtual cRider base, the vtable stores and their this-adjustment copies are compiler-made.
-inline cHandplantMotion::cHandplantMotion()
-{
-}
+// The constructor is defined out of line in inline/handplantmotion_141320: retail calls it from
+// cRiderHandler::cRiderHandler, where an inline body here would be inlined.
 
 #endif /* AI_MOTION_HANDPLANTMOTION_H */

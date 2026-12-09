@@ -1272,11 +1272,14 @@ pointer locals for both or for one (hoists the addiu out of the loop, 89-96%), a
   the extra stores retail has.
 - **Tried:** calcVelFromAnim as an inline member (92.88%, but without those stores), the clip time in a local.
   Likely fix: a PS2 `tquat::invert() const` inline in include/vector.h returning a tQuaternion by value.
-## ai/riderhandler: `__13cRiderHandleri` (84.98%)
+## ai/riderhandler: `__13cRiderHandleri` (97.89%)
 
-- **Best:** 84.98% (`scripts/check_func.py ai/riderhandler __13cRiderHandleri`).
+- **Best:** 97.89% (`scripts/check_func.py ai/riderhandler __13cRiderHandleri`).
 - **Matches:** frame (0x1270), every base ctor call, the cRailslideMotion inline body, and the hand-written tail
   (RiderHandler = this, MotionState = MS_Num, ControlState = CS_Num).
+  - 2026-12-09: abd9fd436 gave cHandplantMotion and cWipeoutControl inline ctors in their headers, which GCC inlined
+    here (68.59%, 6068 bytes). Their ctors are now declared in the class and defined out of line in their inline/
+    units (both copies still match), so this ctor calls them as retail does (97.89%).
   - cGroundMotion, cHandplantMotion and cWipeoutControl have explicit out-of-line ctors (retail calls them; renamed
     from func_0013C650/func_00141480/func_00142388).
   - cRailslideMotion has an inline PSP ctor (SplineID = Invalid, RailOffCenter = 0, RailNorm = ZAxis).

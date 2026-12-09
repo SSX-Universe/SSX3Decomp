@@ -69,10 +69,7 @@ public:
 };
 
 
-// Out-of-line copies in inline/wipeoutcontrol_142388 (#pragma implementation).
-
-inline cWipeoutControl::cWipeoutControl()
-{
-}
+// The constructor is defined out of line in inline/wipeoutcontrol_142228: retail calls it from
+// cRiderHandler::cRiderHandler, where an inline body here would be inlined.
 
 #endif /* AI_CONTROL_WIPEOUTCONTROL_H */
