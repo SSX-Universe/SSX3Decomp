@@ -11,12 +11,12 @@ Snapshot as of 2026-12-10.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 13,040 | 92.71% |
+| Matching | 13,045 | 92.75% |
 | Partial | 408 | 2.90% |
-| Not started | 617 | 4.39% |
+| Not started | 612 | 4.35% |
 | **Total** | **14,065** | |
 
-Code matched: 2,231,808 of 3,138,796 bytes (71.10%).
+Code matched: 2,232,016 of 3,138,796 bytes (71.11%).
 
 Not counted above: 1,041 functions (194,708 bytes) in asm segments with no source file. They are the Sony SDK libraries, the toolchain's libc and libgcc, and hand-written assembly, which stay asm (see the roadmap in AGENTS.md).
 
@@ -739,6 +739,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_00113E70` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00113E78` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00116938` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00128680` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0013F8B8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0013F8F8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001411A0` | 1 | 0 | 0 | 1 |
@@ -869,6 +870,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_0028B240` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0028FC38` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002A4B68` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_002A77A8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002AB958` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002ADFB0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002AE000` | 1 | 0 | 0 | 1 |
@@ -959,6 +961,9 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_002F7FF8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002F8138` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002F8170` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_002F8188` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_002F8250` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_002F8280` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002F8FF8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002F9000` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002F9040` | 1 | 0 | 0 | 1 |
@@ -2225,7 +2230,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_00128680`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cPlayer::readFromReplayFrame(cReplayFramePtr *)` | Matching | 87.50% | 32 |
 
 ### `_Unknown/func_0013F8B8`
 
@@ -3553,7 +3562,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_002A77A8`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cCrowdSys::func_002A77A8(cBankMonitorInstance *, float)` | Matching | 87.50% | 32 |
 
 ### `_Unknown/func_002A77C8`
 
@@ -4497,7 +4510,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_002F8188`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cBoardTrail::~cBoardTrail(void)` | Matching | 0.00% | 48 |
 
 ### `_Unknown/func_002F81F0`
 
@@ -4509,11 +4526,19 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_002F8250`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cHeightFog::~cHeightFog(void)` | Matching | 0.00% | 48 |
 
 ### `_Unknown/func_002F8280`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cShadow::~cShadow(void)` | Matching | 0.00% | 48 |
 
 ### `_Unknown/func_002F82B0`
 
