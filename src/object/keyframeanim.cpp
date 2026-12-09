@@ -81,46 +81,47 @@ float cAnimFrame::getStartTime() const
 }
 #endif
 
-// 94.45%: same instructions; only the saved-register assignment differs (see docs/problematic_functions.md).
 INCLUDE_ASM("object/keyframeanim", update__10cAnimFramef);
 #ifdef SKIP_ASM
-// Evaluates every active channel at time into Vals.
+// Evaluates every active channel at time into Vals. update and getDeriv follow the PSP build: its declaration
+// order (channel, bit, segment, seg, then the values) gives retail's saved registers.
 void cAnimFrame::update(float time)
 {
     cAnimChannel** channel = reinterpret_cast<cAnimChannel**>(AnimRecord->m_pChannels);
-    float* val = Vals;
-    int* seg = Seg;
     unsigned int bit = 1;
+    cAnimSegment* segment;
+    int* seg = Seg;
+    float* val = Vals;
     for (int i = 0; i < 16; i++, bit <<= 1, val++) {
         cAnimChannel* current = *channel;
         if (AnimRecord->m_ChannelMask & bit) {
-            cAnimSegment* segment = current->getSegment(*seg);
+            segment = current->getSegment(*seg);
             if (!segment->checkTime(time)) {
                 segment = current->nextSegment(*seg, time);
             }
+            *val = segment->getValue(time);
             channel++;
             seg++;
-            *val = segment->getValue(time);
         }
     }
 }
 #endif
 
-// 97.60%: only s0/s1 (the value and segment pointers) are swapped (see docs/problematic_functions.md).
 INCLUDE_ASM("object/keyframeanim", getDeriv__10cAnimFramefR8t4VectorT2);
 #ifdef SKIP_ASM
 // The rates of change of the position (channels 0-2) and the angles (3-5, negated) at time.
 void cAnimFrame::getDeriv(float time, t4Vector& pos, t4Vector& rot)
 {
-    float vals[16];
     cAnimChannel** channel = reinterpret_cast<cAnimChannel**>(AnimRecord->m_pChannels);
-    float* val = vals;
-    int* seg = Seg;
     unsigned int bit = 1;
+    cAnimSegment* segment;
+    int* seg = Seg;
+    float vals[16];
+    float* val = vals;
     for (int i = 0; i < 16; i++, bit <<= 1, val++) {
         cAnimChannel* current = *channel;
         if (AnimRecord->m_ChannelMask & bit) {
-            cAnimSegment* segment = current->getSegment(*seg);
+            segment = current->getSegment(*seg);
             if (!segment->checkTime(time)) {
                 segment = current->nextSegment(*seg, time);
             }
