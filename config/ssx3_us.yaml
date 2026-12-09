@@ -2224,10 +2224,10 @@ segments:
       - [0x32d8a0, asm, sce/libkernl/deci2]
       - [0x32da80, asm, sce/libkernl/tlbfunc]
       - [0x32dfc0, asm, sce/libkernl/tlbtrap]
-      - [0x32e320, cpp, _UnknownLib/func_0042D320]  # needs to be sorted
-      - [0x32e380, cpp, _UnknownLib/func_0042D380]  # needs to be sorted
-      - [0x32e470, cpp, _UnknownLib/func_0042D470]  # needs to be sorted
-      - [0x32ead8, cpp, _UnknownLib/func_0042DAD8]  # needs to be sorted
+      - [0x32e320, asm, libgcc/_fixdfdi]
+      - [0x32e380, asm, libgcc/_fixunsdfdi]
+      - [0x32e470, asm, libgcc/_moddi3]
+      - [0x32ead8, asm, libgcc/_umoddi3]
       - [0x32f020, cpp, _UnknownLib/PS2_SONY_CODEC_INTERNAL_CreateFrame]  # needs to be sorted
       - [0x32f0b0, cpp, _Unknown/func_0042E0B0]  # needs to be sorted
       - [0x32f0b8, cpp, _UnknownLib/PS2_SONY_CODEC_INTERNAL___vn]  # needs to be sorted
