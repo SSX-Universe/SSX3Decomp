@@ -9329,6 +9329,7 @@ trimRight__9cBXString = 0x003194F0; //type:func
 trimLeft__9cBXString = 0x00319578; //type:func
 func_00319690__17tUnknownIopLoaderPcPCc = 0x00319690; //type:func
 func_00319718__17tUnknownIopLoaderPCciiT1 = 0x00319718; //type:func
+func_00319790__17tUnknownIopLoaderi = 0x00319790; //type:func
 func_003197D0__17tUnknownIopLoader = 0x003197D0; //type:func
 func_00319910 = 0x00319910; //type:func
 func_00319930__17tUnknownIopLoader = 0x00319930; //type:func
