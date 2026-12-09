@@ -1,14 +1,18 @@
 #ifndef VISUALFX_SPLASHFX_H
 #define VISUALFX_SPLASHFX_H
 
+#pragma interface
+
 #include "common.h"
 #include "vector.h"
 #include "object/objnode.h"
 #include "argb.h"
+#include "_Unknown/cVisualEffect.h"
 
 // Debug-menu settings of the screen splashes. Only the settings used by decompiled code are declared.
-class cSplashToggles {
+class cSplashToggles : public cVisualEffect {
 public:
+    virtual ~cSplashToggles() {} // PSP name; out-of-line copy in _Unknown/func_002F7F90
     static int& Enable() { return m_Enable; }
     static float& LowestSnowfallAmount() { return m_LowestSnowfallAmount; }
     static int& Render() { return m_Render; }
