@@ -21,13 +21,10 @@ unsigned int func_003D5450(int index)
     if (D_0044F430 == 0) {
         D_0044F430 = 0xFFFFFFFF;
     }
-    if ((unsigned int)index < 4) {
-        tUnknownBank* bank = &D_00517610[index];
-        if (bank->Unknown34 != 0) {
-            D_0044F420 = bank;
-            D_0044F430 = bank->Unknown30;
-            return D_0044F430;
-        }
+    if ((unsigned int)index < 4 && D_00517610[index].Unknown34 != 0) {
+        D_0044F430 = D_00517610[index].Unknown30;
+        D_0044F420 = &D_00517610[index];
+        return D_0044F430;
     }
     if (index != -1) {
         D_0044F430 = 0;
