@@ -63,7 +63,9 @@ DRIVER_PATH_FLAG = f"-B{CC_DIR}/lib/gcc-lib/ee/2.95.3/"
 # See tools/cc/README.md for how these were gathered
 COMMON_CFLAGS = f"-O2 {VERSION_DEFINE}"
 # -fforce-addr: retail C++ was built with it (found by ssx3-opus-2; +27 matches). C units are built without it.
-COMMON_CXXFLAGS = "-fno-exceptions -fforce-addr"
+# -fno-rtti: retail's game code has no __tf type-info functions, and derived classes that add no virtuals share
+# their primary base's vtable (cCTSpline stores _vt$9cCTObject), which GCC 2.95 only does with RTTI off.
+COMMON_CXXFLAGS = "-fno-exceptions -fno-rtti -fforce-addr"
 
 COMPILE_C_RULE = f"{CC_DIR}/bin/ee-gcc2953.exe -c {COMMON_INCLUDES} {DRIVER_PATH_FLAG} {COMMON_CFLAGS} $in"
 
@@ -171,7 +173,12 @@ STATIC_INIT_UNITS = static_init_units()
 # realcore/file/cmn/locatbig is C++ (the PSP map mangles BIG_debuginfo and its statics) but was built without
 # -fforce-addr: retail keeps the inlined getm reader's pointer in a register (addiu a0,s0,12; lbu 0xc(s0);
 # lbu 0x1(a0) ...), which -fforce-addr always folds into the base. -fno-force-addr comes after COMMON_CXXFLAGS.
-UNIT_CFLAGS = {"src/shape/cmn/": " -G0", "src/realcore/": " -G0", "src/snd/": " -G0", "src/netgame/": " -G0",
+UNIT_CFLAGS = {
+               # Temporary: cSSXAudio and cCrowdSys (virtual base cBankManager) only match with RTTI on, which makes
+               # GCC give them their own vtables. Retail has no __tf for them either, so their headers most likely
+               # miss overrides; remove this once those are found (see the -fno-rtti note above).
+               "src/sound/": " -frtti",
+               "src/shape/cmn/": " -G0", "src/realcore/": " -G0", "src/snd/": " -G0", "src/netgame/": " -G0",
                "src/dirtysock/dirtydnas.c": " -G0", "src/dirtysock/dirtyelf.c": " -G0",
                "src/realcore/file/cmn/locatbig.cpp": " -fno-force-addr",
                # unpacksizez: same inlined getm read (lbu 0x2(a2) direct, the rest through a kept src+2 pointer)

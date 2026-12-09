@@ -11,12 +11,12 @@ Snapshot as of 2026-12-09.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 12,681 | 90.16% |
-| Partial | 376 | 2.67% |
+| Matching | 12,682 | 90.17% |
+| Partial | 375 | 2.67% |
 | Not started | 1,008 | 7.17% |
 | **Total** | **14,065** | |
 
-Code matched: 2,167,792 of 3,138,796 bytes (69.06%).
+Code matched: 2,168,384 of 3,138,796 bytes (69.08%).
 
 Not counted above: 1,041 functions (194,708 bytes) in asm segments with no source file. They are the Sony SDK libraries, the toolchain's libc and libgcc, and hand-written assembly, which stay asm (see the roadmap in AGENTS.md).
 
@@ -342,7 +342,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `animation/animdatabase` | 10 | 0 | 0 | 10 |
 | `bx/bxutil` | 10 | 0 | 0 | 10 |
 | `bx/cubicspline` | 9 | 1 | 0 | 10 |
-| `camera/trigger/cameratriggervolumes` | 8 | 2 | 0 | 10 |
+| `camera/trigger/cameratriggervolumes` | 9 | 1 | 0 | 10 |
 | `checksum/checksumcrc32` | 10 | 0 | 0 | 10 |
 | `dirtysock/protoaries-e` | 10 | 0 | 0 | 10 |
 | `inline/commchannel_267D88` | 10 | 0 | 0 | 10 |
@@ -10160,7 +10160,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cRiderHandler::_getControlStateName(void) const` | Matching | 99.17% | 48 |
 | `cRiderHandler::updateRiderFX(bool)` | Matching | 97.70% | 176 |
 | `cRiderHandler::renderRiderFX` | Matching | 97.60% | 168 |
-| `cRiderHandler::cRiderHandler(int)` | Partial | 67.93% | 5600 |
+| `cRiderHandler::cRiderHandler(int)` | Partial | 68.59% | 5600 |
 
 ### `ai/ridermetrix`
 
@@ -12028,7 +12028,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `camera/trigger/cameratriggervolumes`
 
-8 matching, 2 partial, 0 not started (10 total)
+9 matching, 1 partial, 0 not started (10 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -12036,11 +12036,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cCTVolumeEllipse::boundBox` | Matching | 100.00% | 184 |
 | `cCTVolumeBox::boundBox` | Matching | 100.00% | 184 |
 | `get_cCTVolumeBox(char**, cCTVolumeBox&)` | Matching | 100.00% | 240 |
+| `get_camspline(char**, cCTSpline*&)` | Matching | 99.93% | 592 |
 | `get_camvolume(char**, cCTVolume*&)` | Matching | 99.82% | 456 |
 | `cCTVolumeEllipse::containsPoint(t4Vector const &)` | Matching | 99.73% | 1480 |
 | `get_cCTVolumeEllipse(char**, cCTVolumeEllipse&)` | Matching | 98.33% | 240 |
 | `cCTVolumeBox::containsPoint(t4Vector const &)` | Partial | 97.78% | 1312 |
-| `get_camspline(char**, cCTSpline*&)` | Partial | 95.67% | 592 |
 | `func_001731C0(const t3Vector&)` | Matching | 94.44% | 72 |
 
 ### `camera/trigger/triggeralgorithms`
