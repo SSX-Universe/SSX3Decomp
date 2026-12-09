@@ -12382,6 +12382,7 @@ SNDPLATFORM_playtimbre__FP15SNDIPATCHHEADERPviiiii = 0x003C3EE0; //type:func
 SNDPLATFORM_getcurframe__Fi = 0x003C4318; //type:func
 SNDPLATFORM_memlimits__Fii = 0x003C4E50; //type:func
 func_003C52C8 = 0x003C52C8; //type:func
+func_003C5A28__FiPf = 0x003C5A28; //type:func
 iSNDserveraddclient__FPFv_v = 0x003C6018; //type:func
 iSNDserverremoveclient__FPFv_v = 0x003C6040; //type:func
 SNDSYS_service = 0x003C60E0; //type:func
