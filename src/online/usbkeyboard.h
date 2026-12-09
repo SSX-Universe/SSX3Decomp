@@ -9,10 +9,13 @@ class cUsbKeyboard {
 public:
     cUsbKeyboard();
     ~cUsbKeyboard();
+    void clearKeys(int port); // descriptive name: empties one keyboard's key ring
 
     // One of the eight keyboards the library can report. Size 0x8C.
     struct tUnknownKeyboard {
-        /* 0x00 */ char Unknown00[0x88];
+        /* 0x00 */ int Unknown00; // the key ring's count (cleared by clearKeys)
+        /* 0x04 */ int Unknown04; // the key ring's read position
+        /* 0x08 */ char Unknown08[0x80];
         // Bit 0: connected (the lobby login reports it); cKeyboardPopup starts with caps on when bit 1 of the
         // first is set.
         /* 0x88 */ unsigned int Flags;
