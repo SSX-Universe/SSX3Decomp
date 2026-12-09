@@ -11262,6 +11262,7 @@ EnableFilter__15cPS2GraphicsMan = 0x00395568; //type:func
 DisableFilter__15cPS2GraphicsMan = 0x00395578; //type:func
 func_00395580__15cPS2GraphicsManf = 0x00395580; //type:func
 func_003955A8__15cPS2GraphicsMan = 0x003955A8; //type:func
+func_003955B0__15cPS2GraphicsManPUlT1b = 0x003955B0; //type:func
 GetDeferMan__C15cPS2GraphicsMan = 0x00395658; //type:func
 GS_Revision__15cPS2GraphicsMan = 0x00395660; //type:func
 GS_ID__15cPS2GraphicsMan = 0x00395688; //type:func
