@@ -259,20 +259,28 @@ void cScriptDatabaseObject::MarkEntityAsUnreserved(cScriptEntity* pEntity)
 
 INCLUDE_ASM("scripter/scriptdbobject", GetAvailableEntities__21cScriptDatabaseObjectiPP13cScriptEntityi);
 #ifdef SKIP_ASM
-// 93.18%: the record pointer increment lands at the top of the loop. See docs/problematic_functions.md.
-// Lists up to maxEntities entities that aren't in use and aren't reserved for another player.
+// Lists up to maxEntities entities that aren't in use and aren't reserved for another player. The PSP build's
+// shape: the record is indexed at the top of a plain 30-pass loop, the count test breaks out and each check
+// continues.
 int cScriptDatabaseObject::GetAvailableEntities(int playerID, cScriptEntity** pEntities, int maxEntities)
 {
     int count = 0;
-    tScriptEntityRecord* next = mEntityDatabase;
-    for (int i = 0; i < 30 && count != maxEntities; i++) {
-        tScriptEntityRecord* record = next++;
-        if (record->pEntity != 0 && record->relation != keScriptEntityRelation_InUse) {
-            if (record->reservedPlayerID < 0 || record->reservedPlayerID == playerID) {
-                *pEntities++ = record->pEntity;
-                count++;
-            }
+    for (int i = 0; i < 30; i++) {
+        tScriptEntityRecord* record = &mEntityDatabase[i];
+        if (count == maxEntities) {
+            break;
         }
+        if (record->pEntity == 0) {
+            continue;
+        }
+        if (record->relation == keScriptEntityRelation_InUse) {
+            continue;
+        }
+        if (record->reservedPlayerID >= 0 && record->reservedPlayerID != playerID) {
+            continue;
+        }
+        pEntities[count] = record->pEntity;
+        count++;
     }
     return count;
 }

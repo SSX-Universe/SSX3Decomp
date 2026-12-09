@@ -247,13 +247,6 @@ Returns (640 - mvCurSize.x) / 2 - mvPosTitle.x unless mbCenterText, else 0. Reta
 computation to a shared `return 0`; the closest so far keeps the result in a local initialised to 0. A plain
 if/return was 52%.
 
-## scripter/scriptdbobject: GetAvailableEntities__21cScriptDatabaseObjectiPP13cScriptEntityi (93.18%)
-
-Copies up to maxEntities entities that aren't in use and aren't reserved for another player into the output
-array and returns how many. Same behaviour and structure; retail allocates the loop's registers differently
-(and keeps both a record pointer and its next value). Tried: indexing `mEntityDatabase[i]` (86%), walking a
-record pointer (88.4%). Now `record = next++` at the top of the body (93.18%, right size): retail increments `next` at the bottom, in the `i < 30` test's delay slot, and copies it to `record` in the loop branch's; ours increments at the top. `next = record + 1` at the bottom and `next++` in the for header fold the two pointers back into one (88.39%).
-
 ## fe/ovstateprofile: displayOn__16cOVState_PROFILE (98.60%)
 
 Same instructions and branch layout as retail. Only the order of two loop-invariant setups differs: retail sets `&mTitle` (s6) in the delay slot after `GetHashValue32("Memory card text")` and the slot counter (s3 = 0) in the delay slot after `getObjectByHashName`; ours does it the other way round. Tried: the slot as `i - 1` (92%), as a separate counter declared in or before the `for`, as the loop variable with `slot + 1` (97.5%), a do/while, a local `title` pointer, `&mTitle[0]`, and moving `firstEmpty` and the buffers. The best is `for (int i = 1, slot = 0; i < 7; i++, slot++)`.
@@ -1457,11 +1450,6 @@ chained assignment in both directions.
 - `func_001A89B0__11cFEStateNetP8cUIState` (94.42%): only where the copy of `state` to a2 is scheduled. Tried a
   result local, clearing the parameter instead of returning 0, nested ifs, an early return, one hash local and a
   switch.
-- `GetAvailableEntities__21cScriptDatabaseObjectiPP13cScriptEntityi` (93.18% with `record = next++`, 2026-12-08; was 88.39%): retail keeps the walking record
-  pointer in a4 and copies it to a0 for each pass (a0 is then reused for reservedPlayerID). Tried: indexing
-  `mEntityDatabase[i]`, a second pointer copied at the top with the increment at the bottom or in the for header,
-  `record = next++` (93.18%, right size, but the increment lands at the top), locals for the entity and the
-  reserved id, and a while loop.
 - `isBoxValid__10cWorldViewRC9tBoundBox` (93.21%): retail reloads the global hull index and loads the cache
   pointer in the call's delay slot. Dropping the `cache` local, nesting the two tests or indexing `mp_Section[0]`
   gives 90.06%.
