@@ -1295,18 +1295,6 @@ pointer locals for both or for one (hoists the addiu out of the loop, 89-96%), a
   Inorm*into into a named vector (kept here).
 
 
-## _Unknown/func_00351660: `getDeriv__10cAnimFramefR8t4VectorT2` (97.60%)
-
-Same instructions and frame; only the registers of the value pointer and the segment-index pointer are swapped
-(retail: values in s0, segment indices in s1). Tried the three declaration orders of val/seg/channel (97.60%,
-96.20%), an index loop with vals[i] (90.70%), and loading *channel inside the mask test (90.70%).
-
-## _Unknown/func_00351538: `update__10cAnimFramef` (94.45%)
-
-cAnimFrame::update, getDeriv's sibling (Horner getValue instead of getDeriv; inactive channels keep their value).
-Same instructions and frame; the saved registers of this, the loop counter and the three pointers are assigned
-differently. Tried the declaration orders of seg/val/channel (92.16-94.45%).
-
 ## _Unknown/func_00329DC8: `GetMaskBoundBox__C16cRiderSphereTreeR8t4VectorT1` (95.97%)
 
 Same logic (min/max start at +-1e10 with w = 1; the bounding sphere when sphMask is 0, else each masked sphere's
