@@ -46,7 +46,13 @@ class cGraphicsMan;
 namespace RCMP {
 struct FRAME;
 
-struct CHUNK;
+// One of the movie stream's chunks (PSP DWARF name; fields not known yet).
+struct CHUNK {
+    CHUNK();
+    /* 0x0 */ int Unknown0;
+    /* 0x4 */ int Unknown4;
+    /* 0x8 */ int Unknown8;
+};
 struct STREAMER;
 
 // A video codec's interface (PSP DWARF names; size 0x4, the vtable pointer only). The PS2 vtable has the destructor
