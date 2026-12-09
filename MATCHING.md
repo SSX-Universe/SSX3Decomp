@@ -12,8 +12,8 @@ Snapshot as of 2026-12-09.
 | | Count | % of total |
 |---|---|---|
 | Matching | 12,741 | 90.59% |
-| Partial | 392 | 2.79% |
-| Not started | 932 | 6.63% |
+| Partial | 393 | 2.79% |
+| Not started | 931 | 6.62% |
 | **Total** | **14,065** | |
 
 Code matched: 2,178,336 of 3,138,796 bytes (69.40%).
@@ -259,6 +259,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `inline/being_140680` | 15 | 0 | 0 | 15 |
 | `inline/uiicon_3A4DF0` | 15 | 0 | 2 | 17 |
 | `inline/uitext_3A5DA8` | 15 | 0 | 0 | 15 |
+| `render/bxps2ds` | 9 | 6 | 0 | 15 |
 | `replay/frameptr` | 15 | 0 | 0 | 15 |
 | `snd/cmn/spktplay` | 13 | 2 | 0 | 15 |
 | `world/wscriptcache` | 15 | 0 | 0 | 15 |
@@ -272,7 +273,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `inline/ssxaudio_2BAD30` | 14 | 0 | 2 | 16 |
 | `object/animnode` | 14 | 0 | 0 | 14 |
 | `object/keyframeanim` | 14 | 0 | 0 | 14 |
-| `render/bxps2ds` | 9 | 5 | 1 | 15 |
 | `ui/uimenu` | 13 | 1 | 0 | 14 |
 | `visualfx/lensfx` | 10 | 4 | 0 | 14 |
 | `worldpainter/worldpainterman` | 14 | 0 | 0 | 14 |
@@ -4498,7 +4498,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_00369FF0()` | Matching | 100.00% | 8 |
+| `cGraphicsMan::update` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_0036A020`
 
@@ -17642,7 +17642,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `cPS2DeferManager::Find(cDrawStateList const *, cTexKey, unsigned char, int)` | Matching | 0.00% | 192 |
+| `cPS2DeferManager::Find(cDrawStateList const *, cTexKey, unsigned char, int)` | Matching | 97.92% | 192 |
 
 ### `inline/ps2gridmesh_396108`
 
@@ -22334,7 +22334,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `render/bxps2ds`
 
-9 matching, 5 partial, 1 not started (15 total)
+9 matching, 6 partial, 0 not started (15 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -22351,6 +22351,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `tUnknownGSPacket::func_003627A8(unsigned long *&, int)` | Partial | 95.22% | 464 |
 | `cPS2DeferManager::func_00363C20(cDrawStateList const *, int, unsigned long **)` | Partial | 95.04% | 1072 |
 | `tUnknownGSPacket::func_003626D8(int, int, int, int)` | Partial | 92.79% | 208 |
+| `cPS2DeferManager::func_00362DE8` | Partial | 83.65% | 1704 |
 | `tUnknownGSPacket::func_003623D8(int, int, int, int)` | Partial | 79.29% | 112 |
 
 ### `render/bxps2intc`
@@ -22719,12 +22720,12 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cPS2BezierMan::func_0038D168(tUnknownBezierCacheEntry const *, tPatchRecord const *, int, int const *, tUnknownPatchEntry const *, unsigned long *&)` | Partial | 98.69% | 736 |
 | `cPS2BezierMan::func_0038CE20(int, tUnknownPatchEntry const *, unsigned char const *, unsigned long *&)` | Partial | 97.65% | 840 |
 | `cPS2BezierMan::func_0038CA70(int, int, tUnknownPatchEntry const *, unsigned long *&)` | Partial | 97.40% | 944 |
+| `cPS2BezierMan::DrawPatches` | Partial | 96.42% | 4640 |
 | `cPS2BezierMan::func_0038D690(tPatchRecord const *, tUnknownPatchEntry const *, unsigned long *&)` | Partial | 96.02% | 728 |
 | `cPS2BezierMan::func_0038D448(int, int const *, tUnknownPatchEntry const *, int, unsigned long *&)` | Partial | 93.71% | 496 |
 | `func_0038D668(float*)` | Matching | 90.00% | 40 |
 | `cPS2BezierMan::Reset` | Matching | 87.50% | 32 |
 | `cPS2BezierMan::ClearPatches` | Matching | 83.33% | 24 |
-| `cPS2BezierMan::DrawPatches` | Partial | 82.47% | 4640 |
 
 ### `render/ps2graphicsman`
 
@@ -24785,7 +24786,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cMonitor::MONITOR_BeginMonitoring` | Matching | 100.00% | 32 |
 | `cMonitor::MONITOR_Update` | Matching | 100.00% | 32 |
 | `cMonitor::func_002ADD78(int)` | Matching | 100.00% | 40 |
-| `cBankMonitor::func_002ADDA0` | Matching | 100.00% | 64 |
+| `cMonitor::MONITOR_DestroyAll` | Matching | 100.00% | 64 |
 | `cMonitor::~cMonitor(void)` | Matching | 99.78% | 296 |
 | `cMonitor::cMonitor(int, eSOUNDDEF_MODE)` | Matching | 99.75% | 256 |
 | `cMonitor::MONITOR_Create(int, int (cController::*)(cController &, cMonitorInstance *), void *, int, int, int, int)` | Matching | 98.15% | 216 |
@@ -25243,7 +25244,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cSSXAudio::func_002A45C0` | Matching | 99.97% | 160 |
 | `cSSXAudio::func_002A0A30(cRider *, cRider *, int, int)` | Matching | 99.97% | 1088 |
 | `cSSXAudio::func_002A34D0(cRider *, bool, int)` | Matching | 99.92% | 568 |
-| `cSSXAudio::func_0029F660(cRider *, int, int)` | Matching | 99.75% | 1640 |
+| `cSSXAudio::PlayGrunt(cRider *, int, int)` | Matching | 99.75% | 1640 |
 | `cSSXAudio::func_002A0560(cRider *, cRider *)` | Matching | 99.64% | 1232 |
 | `cSSXAudio::func_0029FF80(cRider *, int)` | Matching | 99.52% | 856 |
 | `cSSXAudio::func_0029FCC8(cRider *)` | Matching | 99.40% | 696 |
@@ -27398,9 +27399,9 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `UpdateDisplayTicksFunc(int, luno::cLunoCArg*)` | Matching | 99.65% | 272 |
 | `SectionFunc(int, luno::cLunoCArg*)` | Matching | 99.64% | 640 |
 | `CameraFunc(int, luno::cLunoCArg*)` | Matching | 99.64% | 256 |
-| `func_00303D90(unsigned int)` | Matching | 99.62% | 104 |
-| `func_00303DF8(unsigned int)` | Matching | 99.62% | 104 |
-| `func_00303E60(unsigned int)` | Matching | 99.62% | 104 |
+| `isGamePath(unsigned int)` | Matching | 99.62% | 104 |
+| `isGameMode(unsigned int)` | Matching | 99.62% | 104 |
+| `isGameEvent(unsigned int)` | Matching | 99.62% | 104 |
 | `IsGamePathFunc(int, luno::cLunoCArg*)` | Partial | 99.34% | 248 |
 | `IsGameModeFunc(int, luno::cLunoCArg*)` | Partial | 99.34% | 248 |
 | `IsGameEventFunc(int, luno::cLunoCArg*)` | Partial | 99.34% | 248 |

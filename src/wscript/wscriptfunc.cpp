@@ -943,9 +943,9 @@ INCLUDE_RODATA("wscript/wscriptfunc", D_00489740);
 #include "object/modifierblock.h"
 
 void func_00303D88(int path);
-bool func_00303D90(unsigned int path);
-bool func_00303DF8(unsigned int mode);
-bool func_00303E60(unsigned int gameEvent);
+bool isGamePath(unsigned int path);
+bool isGameMode(unsigned int mode);
+bool isGameEvent(unsigned int gameEvent);
 
 // The rider that the running script is for.
 static inline cRider* GetRider(int being)
@@ -1777,7 +1777,7 @@ luno::cLunoVar IsGamePathFunc(int numArgs, luno::cLunoCArg* args)
     tIsGamePathData* params = &data;
     GET_SCRIPT_ARGS(params, &sDefaults, sTypes, numArgs, args);
 
-    int result = func_00303D90(params->Path);
+    int result = isGamePath(params->Path);
     return luno::cLunoVar(result);
 }
 #endif
@@ -1792,7 +1792,7 @@ luno::cLunoVar IsGameModeFunc(int numArgs, luno::cLunoCArg* args)
     tIsGameModeData* params = &data;
     GET_SCRIPT_ARGS(params, &sDefaults, sTypes, numArgs, args);
 
-    int result = func_00303DF8(params->Mode);
+    int result = isGameMode(params->Mode);
     return luno::cLunoVar(result);
 }
 #endif
@@ -1807,7 +1807,7 @@ luno::cLunoVar IsGameEventFunc(int numArgs, luno::cLunoCArg* args)
     tIsGameEventData* params = &data;
     GET_SCRIPT_ARGS(params, &sDefaults, sTypes, numArgs, args);
 
-    int result = func_00303E60(params->Event);
+    int result = isGameEvent(params->Event);
     return luno::cLunoVar(result);
 }
 #endif
@@ -2215,10 +2215,10 @@ INCLUDE_ASM("wscript/wscriptfunc", func_00303D88__Fi);
 void func_00303D88(int path) {}
 #endif
 
-INCLUDE_ASM("wscript/wscriptfunc", func_00303D90__FUi);
+INCLUDE_ASM("wscript/wscriptfunc", isGamePath__FUi);
 #ifdef SKIP_ASM
 // Whether the current race's game path is the one the script's number stands for.
-bool func_00303D90(unsigned int path)
+bool isGamePath(unsigned int path)
 {
     if (path < 4) {
         static const int sPaths[] = {0, 1, 2, 0};
@@ -2228,10 +2228,10 @@ bool func_00303D90(unsigned int path)
 }
 #endif
 
-INCLUDE_ASM("wscript/wscriptfunc", func_00303DF8__FUi);
+INCLUDE_ASM("wscript/wscriptfunc", isGameMode__FUi);
 #ifdef SKIP_ASM
 // Whether the current race's game mode is the one the script's number stands for.
-bool func_00303DF8(unsigned int mode)
+bool isGameMode(unsigned int mode)
 {
     if (mode < 8) {
         static const int sModes[] = {0, 1, 2, 3, 4, 5, 6, 0};
@@ -2241,10 +2241,10 @@ bool func_00303DF8(unsigned int mode)
 }
 #endif
 
-INCLUDE_ASM("wscript/wscriptfunc", func_00303E60__FUi);
+INCLUDE_ASM("wscript/wscriptfunc", isGameEvent__FUi);
 #ifdef SKIP_ASM
 // Whether the current race's game event is the one the script's number stands for.
-bool func_00303E60(unsigned int gameEvent)
+bool isGameEvent(unsigned int gameEvent)
 {
     if (gameEvent < 15) {
         static const int sEvents[] = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 1};

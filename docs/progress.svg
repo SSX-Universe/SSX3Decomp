@@ -18,14 +18,14 @@
   <text x="616" y="84" class="pct" text-anchor="end">69.40%</text>
   <rect x="24" y="94" width="592" height="18" rx="4" class="track"/>
   <rect x="24" y="94" width="410.9" height="18" rx="4" class="done"/>
-  <rect x="434.9" y="94" width="65.0" height="18" class="partial"/>
+  <rect x="434.9" y="94" width="65.3" height="18" class="partial"/>
   <text x="24" y="130" class="detail">2,178,336 of 3,138,796 bytes of code matched</text>
   <text x="24" y="158" class="label">Functions</text>
   <text x="616" y="158" class="pct" text-anchor="end">90.59%</text>
   <rect x="24" y="168" width="592" height="18" rx="4" class="track"/>
   <rect x="24" y="168" width="536.3" height="18" rx="4" class="done"/>
   <rect x="560.3" y="168" width="16.5" height="18" class="partial"/>
-  <text x="24" y="204" class="detail">12,741 of 14,065 functions matched · 392 partial</text>
+  <text x="24" y="204" class="detail">12,741 of 14,065 functions matched · 393 partial</text>
   <text x="24" y="232" class="label">Data</text>
   <text x="616" y="232" class="pct" text-anchor="end">42.53%</text>
   <rect x="24" y="242" width="592" height="18" rx="4" class="track"/>
@@ -33,11 +33,11 @@
   <rect x="275.8" y="242" width="0.0" height="18" class="partial"/>
   <text x="24" y="278" class="detail">180,944 of 425,472 bytes of initialised data in C++ (.data, .rodata, .lit4, .sdata)</text>
   <text x="24" y="306" class="label">Function names</text>
-  <text x="616" y="306" class="pct" text-anchor="end">78.59%</text>
+  <text x="616" y="306" class="pct" text-anchor="end">78.64%</text>
   <rect x="24" y="316" width="592" height="18" rx="4" class="track"/>
-  <rect x="24" y="316" width="452.4" height="18" rx="4" class="done"/>
-  <rect x="476.4" y="316" width="12.8" height="18" class="created"/>
-  <text x="24" y="352" class="detail">11,053 of 14,065 functions named · 10,749 original (green) · 304 created (blue)</text>
+  <rect x="24" y="316" width="452.8" height="18" rx="4" class="done"/>
+  <rect x="476.8" y="316" width="12.8" height="18" class="created"/>
+  <text x="24" y="352" class="detail">11,061 of 14,065 functions named · 10,757 original (green) · 304 created (blue)</text>
   <text x="24" y="380" class="label">Variable names</text>
   <text x="616" y="380" class="pct" text-anchor="end">20.47%</text>
   <rect x="24" y="390" width="592" height="18" rx="4" class="track"/>

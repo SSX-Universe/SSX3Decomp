@@ -72,10 +72,6 @@ struct tBxSection {
     /* 0x20 */ short m_iTable[28];
 };
 
-// Called when a section has been unloaded: flushes the light manager's overlap cache among other things
-// (see docs/unnamed_symbols.md).
-void func_003AD1A8();
-
 class cWorldView {
 public:
     enum eSectionState {

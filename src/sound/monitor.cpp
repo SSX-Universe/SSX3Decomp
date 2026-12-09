@@ -172,10 +172,10 @@ void cMonitor::func_002ADD78(int slot)
 }
 #endif
 
-INCLUDE_ASM("sound/monitor", func_002ADDA0__12cBankMonitor);
+INCLUDE_ASM("sound/monitor", MONITOR_DestroyAll__8cMonitor);
 #ifdef SKIP_ASM
 // Resets every instance.
-void cBankMonitor::func_002ADDA0()
+void cMonitor::MONITOR_DestroyAll()
 {
     for (int i = 0; i < 48; i++) {
         mMonitorInstance[i].Reset();

@@ -2,6 +2,7 @@
 #include "world/worldcache.h"
 #include "bx/appman.h"
 #include "world/worldview.h"
+#include "world/worldinterface.h"
 #include "render/graphicsman.h"
 #include "eamath.h"
 #include <string.h>
@@ -160,7 +161,7 @@ void cWorldView::update()
                 if (isEmpty) {
                     mp_SectionState[i].state = kSection_Empty;
                     mp_WorldCache->deactivateSectionMem(i);
-                    func_003AD1A8();
+                    cWorldInterface::flushWorldLightCache();
                 }
             }
             break;

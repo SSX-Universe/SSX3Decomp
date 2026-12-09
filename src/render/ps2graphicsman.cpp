@@ -23,7 +23,6 @@
 #include "render/particle.h"
 
 #ifdef SKIP_ASM
-void func_00369FF0();
 #endif
 
 // The PS2 display modes (EnumerateDisplayModes names them at startup).
@@ -2425,7 +2424,7 @@ INCLUDE_ASM("render/ps2graphicsman", update__15cPS2GraphicsMan);
 #ifdef SKIP_ASM
 void cPS2GraphicsMan::update()
 {
-    func_00369FF0();
+    cGraphicsMan::update();
 }
 #endif
 

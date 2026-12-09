@@ -6,6 +6,8 @@
 class cWorldInterface {
 public:
     static float getHaloRadius(int type);
+    // Flushes the light manager's overlap cache and each rider's active lights (PSP name; see docs/unnamed_symbols.md).
+    static void flushWorldLightCache();
 };
 
 #endif /* WORLD_WORLDINTERFACE_H */

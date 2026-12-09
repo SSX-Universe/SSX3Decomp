@@ -1,6 +1,8 @@
 #include "common.h"
+#include "render/graphicsman.h"
 
-INCLUDE_ASM("_Unknown/func_00369FF0", func_00369FF0__Fv);
+INCLUDE_ASM("_Unknown/func_00369FF0", update__12cGraphicsMan);
 #ifdef SKIP_ASM
-void func_00369FF0() {}
+// The base class's empty update (PSP cGraphicsMan::update); cPS2GraphicsMan::update calls it.
+void cGraphicsMan::update() {}
 #endif

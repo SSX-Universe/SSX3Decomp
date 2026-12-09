@@ -241,11 +241,11 @@ int cSSXAudio::func_0029F620(cRider* rider)
 }
 #endif
 
-INCLUDE_ASM("sound/ssxSpeech", func_0029F660__9cSSXAudioP6cRiderii);
+INCLUDE_ASM("sound/ssxSpeech", PlayGrunt__9cSSXAudioP6cRiderii);
 #ifdef SKIP_ASM
 // A rider says one line of the given kind (unnamed): picks the grunt bank and patch, sets up the play options and
 // plays it. Unless forced, someone other than a local human stays quiet while already speaking.
-void cSSXAudio::func_0029F660(cRider* rider, int kind, int force)
+void cSSXAudio::PlayGrunt(cRider* rider, int kind, int force)
 {
     if (func_0029F0A0() && !ReplayMode()) {
         if (!rider->isLocalHuman() && !force) {
@@ -587,7 +587,7 @@ void cSSXAudio::func_002A0A30(cRider* attacker, cRider* victim, int arg3, int kn
         if (riderAway && otherAway && attacker != focus && victim != focus) {
             return;
         }
-        func_0029F660(victim, 0, 1);
+        PlayGrunt(victim, 0, 1);
         cSpeechSys* speech = GetSpeechSys();
         if (speech->func_002B0E28(0)) {
             bool otherSeen = CameraInRange(victim->getPosition(), D_004A36D8) >= 0;
@@ -651,7 +651,7 @@ void cSSXAudio::func_002A0E70(cRider* rider, int local)
         }
         if (GetSpeechSys()->func_002B0E28(0)) {
             if (CameraInRange(rider->getPosition(), D_004A36D8) >= 0) {
-                func_0029F660(rider, 2, 0);
+                PlayGrunt(rider, 2, 0);
                 if (local && rider->isLocalHuman()) {
                     int speaker = func_0029F330(rider);
                     if (GetSpeechSys()->func_002B1458(0, 0x2077, reinterpret_cast<int>(rider), rider->getIdentity(),

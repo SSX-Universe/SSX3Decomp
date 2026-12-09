@@ -438,7 +438,7 @@ public:
     /* 0x5728 */ int Unknown5728;
     /* 0x572C */ int Unknown572C;
     /* 0x5730 */ float Unknown5730;
-    /* 0x5734 */ int Unknown5734; // the next patch of the in-turn grunts (func_0029F660)
+    /* 0x5734 */ int Unknown5734; // the next patch of the in-turn grunts (PlayGrunt)
     /* 0x5738 */ int Unknown5738; // func_0029F088(0) returns it
     /* 0x573C */ int Unknown573C; // a bit per announcement already played in this rotation (func_002A2E50)
     // The speech state, which func_002A4550 clears. Only cSSXAudio's own code uses it, not cSpeechSys's.
@@ -672,7 +672,7 @@ public:
     void func_002A43B8(); // runs one queued speech event
     void func_0029F3F8(int unused); // loads the two grunt banks (InGameLoad passes 0; the body ignores it)
     void func_002A0E70(cRider* rider, int local);
-    void func_0029F660(cRider* rider, int unknown1, int unknown2);
+    void PlayGrunt(cRider* rider, int unknown1, int unknown2);
     int func_002A4770();
     void func_002A2E50(int unknown);
     void func_0028D488(); // sound/ssxmusic

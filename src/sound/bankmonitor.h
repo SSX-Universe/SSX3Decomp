@@ -148,7 +148,6 @@ public:
     void BANKMONITOR_StopBank(int bank, float fadeTime);
     int BANKMONITOR_Active();
     int BANKMONITOR_Used();
-    void func_002ADDA0(); // unnamed (_Unknown/func_002ADDA0)
     cBankMonitorInstance* BANKMONITOR_GetHandle(int handle, eMonitorType type);
     // Takes a free instance for a sound the library has just started, set up from the current play options.
     cBankMonitorInstance* BANKMONITOR_Create(int handle, int vol, eMonitorType type);

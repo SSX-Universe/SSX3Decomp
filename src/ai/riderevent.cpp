@@ -273,7 +273,7 @@ void cRider::flagEventWipeout(tAIAnimID anim, bool death, eSurfaceType surface, 
     float boost = RiderMetrix->evWipeout(death);
     flagEventBoostPowerUp(boost, 1);
     cAudioInterface::bxAudio()->WipeoutHit(this);
-    cAudioInterface::bxAudio()->func_0029F660(this, 0, 0);
+    cAudioInterface::bxAudio()->PlayGrunt(this, 0, 0);
     cAudioInterface::bxAudio()->Wipeout(this, boost);
     RiderHandler->func_00111AA0(collide.Pos, collide.Reflect, surface, collide.Vel);
     setControlState(CS_Void);

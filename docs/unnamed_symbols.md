@@ -878,6 +878,7 @@ No symbol table has names for these (config/symbol_addrs.txt, the PSP map and Ju
   members). Not applied: sound/banksys was claimed when this was checked.
 - `cSSXAudio::func_002906B8`: lead, not applied. The PSP's SFX_Play2D calls `cBankSys::SFX_End()` where the
   PS2's calls this.
+- `cSSXAudio::func_002906B8`: second lead, not applied (w7, 2026-12-09). The PSP's `cSSXAudio::PlayGrunt` calls `cBankSys::SFX_Begin(int, int)` at the point where the PS2's `PlayGrunt` (0x0029F660) calls this, and the PS2 callers use its return as a sound handle. So it may be SFX_Begin rather than SFX_End. The class (cSSXAudio vs cBankSys) and the signature differ, so it stays unnamed.
 - main/ssxapp: `D_004A29C8` and `D_004A29CC` (the model and rewards big file names) and `D_00442100` (the 11 character texture big file names) that cSSXApp::initload adds.
 - main/ssxapp: `func_00256188__Fv` (adds data from D_004803D0 as one more big file) and `func_0031A6B8__Fv`, both called by cSSXApp::initload.
 - world/chunkresolve: `func_003AD188__Fv` (returns the running game) and `func_003AD198__Fv` (returns its occlusion manager), called by cPS2ChunkResolve::resolve.

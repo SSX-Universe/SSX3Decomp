@@ -195,7 +195,7 @@ void cWipeoutControl::updateGround()
                 flagEventWipeoutRecover(done);
                 if (RiderAnim->getCurrentAnimCategory(kSEQR_Body) == static_cast<tAIAnimCategoryID>(0x1C)) {
                     // PSP: PlayGrunt(this, 1, true)
-                    cAudioInterface::bxAudio()->func_0029F660(this, 1, 0);
+                    cAudioInterface::bxAudio()->PlayGrunt(this, 1, 0);
                 }
                 playWipeoutGroundRecoverAnim();
                 RiderState = kRS_Recover;

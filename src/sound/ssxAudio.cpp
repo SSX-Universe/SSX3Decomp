@@ -499,7 +499,7 @@ void cSSXAudio::FrontEndPurge()
         GetMusicSys()->func_002B3D48(1.0f);
     }
     SetAudioUpdateState(static_cast<eUpdateState>(0));
-    GetStreamSys()->func_002ADDA0();
+    GetStreamSys()->MONITOR_DestroyAll();
     GetStreamSys()->BANKMONITOR_DestroyAll();
     GetStreamSys()->BANK_UnLoad(0);
 }
@@ -670,7 +670,7 @@ void cSSXAudio::InGameDeInit()
     mpMixQuery[1] = 0;
     ResetAttachedSounds();
     MixVolume(0);
-    GetStreamSys()->func_002ADDA0();
+    GetStreamSys()->MONITOR_DestroyAll();
     GetStreamSys()->BANKMONITOR_DestroyAll();
     func_002B11B0(GetSpeechSys(), 0);
 }
