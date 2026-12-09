@@ -11,12 +11,12 @@ Snapshot as of 2026-12-10.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 13,053 | 92.80% |
+| Matching | 13,055 | 92.82% |
 | Partial | 409 | 2.91% |
-| Not started | 603 | 4.29% |
+| Not started | 601 | 4.27% |
 | **Total** | **14,065** | |
 
-Code matched: 2,232,424 of 3,138,796 bytes (71.12%).
+Code matched: 2,232,496 of 3,138,796 bytes (71.13%).
 
 Not counted above: 1,041 functions (194,708 bytes) in asm segments with no source file. They are the Sony SDK libraries, the toolchain's libc and libgcc, and hand-written assembly, which stay asm (see the roadmap in AGENTS.md).
 
@@ -856,6 +856,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_00256088` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00256188` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00256BD8` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00266B80` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00266DF8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00266ED0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00266F08` | 1 | 0 | 0 | 1 |
@@ -981,6 +982,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_0030D248` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0030D250` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0030D3E0` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_0030D400` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0030D478` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0030D498` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00314D60` | 1 | 0 | 0 | 1 |
@@ -3395,7 +3397,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_00266B80`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cUsbKeyboard::clearKeys(int)` | Matching | 100.00% | 40 |
 
 ### `_Unknown/func_00266BA8`
 
@@ -4707,7 +4713,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_0030D400`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cWScriptProcess::runScriptCode(cWScriptTask *, char const *)` | Matching | 0.00% | 32 |
 
 ### `_Unknown/func_0030D478`
 
