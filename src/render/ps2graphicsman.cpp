@@ -555,6 +555,51 @@ INCLUDE_ASM("render/ps2graphicsman", func_00379860);
 INCLUDE_ASM("render/ps2graphicsman", RenderIndexedTriList__15cPS2GraphicsManiiPCUcPC8t3VectorPC8t2VectorPC5tARGBRC8t3Vector);
 
 INCLUDE_ASM("render/ps2graphicsman", func_0037A260__15cPS2GraphicsMani);
+#ifdef SKIP_ASM
+extern char D_12B0[]; // VU1 micro addresses (absolute, no relocation)
+extern char D_12B8[];
+extern int D_004A4380; // chooses between the two microprograms; cleared when a packet starts
+
+// Starts a menu vertex packet of numVertices vertices (tUnknownMenuVertex, 0x30 bytes each) and returns where
+// the caller writes them; func_0037A430 closes it.
+tUnknownMenuVertex* cPS2GraphicsMan::func_0037A260(int numVertices)
+{
+    unsigned int microAddr = (D_004A4380 != 0 ? reinterpret_cast<unsigned int>(D_12B0) : reinterpret_cast<unsigned int>(D_12B8)) >> 3;
+    D_004A4380 = 0;
+    m_pCurrentDrawState->Unknown0[0] = (m_pCurrentDrawState->Unknown0[0] & ~0x3C0) | 0xC0;
+    m_pCurrentDrawState->UnknownC &= 0xC0000000;
+    if (Unknown6B90 == 0) {
+        func_0037D968();
+    }
+    int gsReg0;
+    int tag;
+    if (m_pCurrentDrawState->m_textureState.m_texid[0] >= 0) {
+        gsReg0 = 0x5C;
+        tag = 0x412;
+    } else {
+        gsReg0 = 0x4C;
+        tag = 0x41F;
+    }
+    Unknown5A28 = VifPtr;
+    Unknown5A2C = D_004A4474->func_0038F460(reinterpret_cast<char*>(VifPtr), -1, 0);
+#define PACKET_QUAD(offset) (*reinterpret_cast<unsigned long*>(Unknown5A2C + (offset)))
+    PACKET_QUAD(0) = (numVertices * 3 + 4) | 0x10000000;
+    PACKET_QUAD(8) = 0;
+    PACKET_QUAD(0x10) = 0;
+    PACKET_QUAD(0x18) = static_cast<unsigned long>(((numVertices * 3 + 2) << 16) | 0x6C008000) << 32;
+    PACKET_QUAD(0x20) = (static_cast<unsigned long>(gsReg0) << 47) | (0x8000UL << 31) | (numVertices | 0x8000) | (0xC000UL << 46);
+    PACKET_QUAD(0x28) = tag;
+    PACKET_QUAD(0x30) = static_cast<long>(numVertices) * 3;
+    PACKET_QUAD(0x38) = 0;
+    tUnknownMenuVertex* vertices = reinterpret_cast<tUnknownMenuVertex*>(Unknown5A2C + 0x40);
+    Unknown5A2C = reinterpret_cast<char*>(vertices) + numVertices * 0x30;
+    PACKET_QUAD(0) = 0;
+    PACKET_QUAD(8) = static_cast<unsigned long>(microAddr | 0x14000000) << 32;
+#undef PACKET_QUAD
+    Unknown5A2C += 0x10;
+    return vertices;
+}
+#endif
 
 INCLUDE_ASM("render/ps2graphicsman", func_0037A430__15cPS2GraphicsMan);
 #ifdef SKIP_ASM
