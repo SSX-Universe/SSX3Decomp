@@ -80,7 +80,9 @@ INCLUDE_RODATA("main/inputsync", D_0047C098);
 
 INCLUDE_ASM("main/inputsync", preupdate__10cInputSync);
 #ifdef SKIP_ASM
-// 92.6%: same logic; retail keeps latency + 1 unfolded in the queue test. See docs/problematic_functions.md.
+// 94.01%: same logic. The queue tests are written latency + (1 - numsamples) so that GCC keeps retail's
+// latency + 1 then - numsamples (the plain form folds to latency - (numsamples - 1)). See
+// docs/problematic_functions.md.
 void cInputSync::preupdate()
 {
     if (cGameComm::mGameComm->mState < 14)
@@ -96,7 +98,7 @@ void cInputSync::preupdate()
                     connected = cGameComm::mGameComm->mConnected != 0;
             }
             if (connected) {
-                while (pad.writepos - pad.readpos < latency + 1 - numsamples) {
+                while (pad.writepos - pad.readpos < latency + (1 - numsamples)) {
                     if (!cGameComm::mGameComm->readPacket(0, &compressed, sizeof(compressed)))
                         break;
                     decompressinput(sample, compressed);
@@ -110,14 +112,14 @@ void cInputSync::preupdate()
                 MEM_fill(&compressed, 0, sizeof(compressed));
                 compressed.NumButtons = 24;
                 decompressinput(sample, compressed);
-                while (pad.writepos - pad.readpos < latency + 1 - numsamples) {
+                while (pad.writepos - pad.readpos < latency + (1 - numsamples)) {
                     for (int j = 0; j < numsamples; j++) {
                         pad.samples[pad.writepos % latency] = sample;
                         pad.writepos++;
                     }
                 }
             }
-        } else if (pad.writepos - pad.readpos < latency + 1 - numsamples) {
+        } else if (pad.writepos - pad.readpos < latency + (1 - numsamples)) {
             tick = (tick + 1) % numsamples;
             if (tick == 0) {
                 PadSample local;

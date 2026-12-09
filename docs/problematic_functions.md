@@ -1055,12 +1055,18 @@ the table in a local first. 2026-12-06: no database local, the getBolt call insi
 - **Tried:** assigning `message` before, after and inside the sprintf call, a local destination pointer, a temporary
   inline buffer accessor, `getString` in place of `getStringByHash(GetHashValue32())`, and a second text pointer in
   the cases (it helps only for case 2).
-## main/inputsync: preupdate__10cInputSync (92.6%)
+## main/inputsync: preupdate__10cInputSync (94.01%)
 
-- **Differs:** in the queue test, retail adds 1 to latency and then subtracts numsamples; GCC folds ours to
-  latency - (numsamples - 1), which also moves registers around it.
+- **Fixed (2026-12-09, was 92.6%):** the queue tests as `latency + (1 - numsamples)` give retail's order: load
+  latency, add 1, load numsamples, subtract. The plain `latency + 1 - numsamples` folds to
+  latency - (numsamples - 1).
+- **Differs:** ours keeps the constant 24 in s5 (the pad stride mult and `compressed.NumButtons = 24` share it, so
+  the frame is 0x170 against 0x160); retail loads `li 0x18` again at each use. The `tick` modulo and its store are
+  scheduled differently after that.
 - **Tried:** parentheses, `1 + latency`, reversed and <= forms; an inline returning latency + 1 gives 93.5% but has no
-  known source name.
+  known source name. 2026-12-09: `latency - numsamples + 1` (91.91%), `-numsamples + latency + 1` (93.94%, 1412
+  bytes), a `window = latency + 1` local (90.40%), `(latency + 1)` and `latency + 1u` (92.58%). With the new form:
+  NumButtons from a sizeof, sample and compressed at function scope, `*(syncedpads + i)` (no change).
 
 ## sound/speechsys: `func_002AFD40__15cSpeechInstanceiPcii` (98.33%)
 
