@@ -1,6 +1,8 @@
 #ifndef OBJECT_ANIMTEETER_H
 #define OBJECT_ANIMTEETER_H
 
+#pragma interface
+
 #include "common.h"
 #include "object/animnode.h"
 
@@ -35,5 +37,25 @@ public:
     virtual float getAnimSpeed();
     virtual void applyForce(const tIntersectInfo& info, const t4Vector& force);
 };
+
+// Inline bodies (their out-of-line copies are in inline/animteeter_361400).
+inline cAnimTeeterNode::~cAnimTeeterNode()
+{
+}
+
+inline void* cAnimTeeterNode::getNodeState()
+{
+    return static_cast<cAnimTeeterNodeState*>(this);
+}
+
+// Which way the animation is running: 1 or -1.
+inline int cAnimTeeterNode::getAnimDir() const
+{
+    int dir = -1;
+    if (AnimSpeed >= 0.0f) {
+        dir = 1;
+    }
+    return dir;
+}
 
 #endif /* OBJECT_ANIMTEETER_H */

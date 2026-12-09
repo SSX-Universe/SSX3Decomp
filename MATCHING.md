@@ -88,6 +88,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `inline/rendertoggles_3961D8` | 47 | 0 | 0 | 47 |
 | `fe/festatecharequip` | 42 | 4 | 1 | 47 |
 | `wscript/wscriptprocess` | 46 | 0 | 0 | 46 |
+| `inline/instancenode_3608E8` | 45 | 0 | 0 | 45 |
 | `input/inputparse` | 45 | 0 | 0 | 45 |
 | `network/gamecomm` | 41 | 4 | 0 | 45 |
 | `render/particle` | 40 | 5 | 1 | 46 |
@@ -132,7 +133,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `camera/trigger/cameratriggerman` | 32 | 1 | 1 | 34 |
 | `sound/crowdsys` | 32 | 1 | 1 | 34 |
 | `_Unknown/cBEOptionInterface` | 32 | 0 | 0 | 32 |
-| `_Unknown/cInstanceNode` | 32 | 0 | 0 | 32 |
 | `fe/ovstateeventresults` | 29 | 3 | 2 | 34 |
 | `_Unknown/cPS2GraphicsMan_395288` | 31 | 0 | 27 | 58 |
 | `bx/dlmall` | 31 | 0 | 0 | 31 |
@@ -236,6 +236,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `bx/ps2main` | 16 | 0 | 0 | 16 |
 | `camera/cameracontroller` | 16 | 0 | 0 | 16 |
 | `inline/feinput_1DD508` | 16 | 0 | 0 | 16 |
+| `inline/splinemodifier_361B18` | 16 | 0 | 1 | 17 |
 | `lib/spch/spchbank` | 14 | 2 | 0 | 16 |
 | `main/crowdman2d` | 16 | 0 | 1 | 17 |
 | `main/gamemode` | 16 | 0 | 0 | 16 |
@@ -279,7 +280,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/festatenethelppopup` | 13 | 0 | 0 | 13 |
 | `fe/festatetitle` | 13 | 0 | 0 | 13 |
 | `fe/ovstateprofile` | 12 | 1 | 0 | 13 |
-| `inline/instancenode_360A28` | 13 | 0 | 0 | 13 |
 | `inline/ssxscriptengine_2847E8` | 13 | 0 | 0 | 13 |
 | `inline/uilistbox_3A55D8` | 13 | 0 | 1 | 14 |
 | `luno/lunotable` | 12 | 1 | 0 | 13 |
@@ -346,7 +346,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `inline/gamemodeman_2444D8` | 10 | 0 | 0 | 10 |
 | `inline/keyframeanim_361248` | 10 | 0 | 0 | 10 |
 | `inline/objnode_360800` | 10 | 0 | 0 | 10 |
-| `inline/splinemodifier_361B18` | 10 | 0 | 0 | 10 |
 | `inline/uiscreen_3A5B98` | 10 | 0 | 2 | 12 |
 | `object/animcombo` | 9 | 1 | 0 | 10 |
 | `object/animobject` | 10 | 0 | 0 | 10 |
@@ -439,7 +438,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `visualfx/boltonfx` | 7 | 0 | 0 | 7 |
 | `visualfx/crowdrender2d` | 7 | 0 | 1 | 8 |
 | `_Unknown/cBXLoadIndicator` | 6 | 0 | 1 | 7 |
-| `_Unknown/cMultiSplineModifier` | 6 | 0 | 1 | 7 |
 | `_Unknown/cOVStateHUD1P` | 5 | 1 | 3 | 9 |
 | `_Unknown/cOVState_TOPTIMES` | 6 | 0 | 0 | 6 |
 | `bx/hashname` | 6 | 0 | 0 | 6 |
@@ -518,7 +516,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `visualfx/speedboostfx` | 4 | 1 | 1 | 6 |
 | `visualfx/sunfx` | 4 | 1 | 0 | 5 |
 | `visualfx/trickboostfx` | 5 | 0 | 0 | 5 |
-| `_Unknown/cAnimObjectNode` | 4 | 0 | 0 | 4 |
 | `_Unknown/cAppModule` | 4 | 0 | 0 | 4 |
 | `_Unknown/cDSockChannel` | 4 | 0 | 0 | 4 |
 | `_Unknown/cFECustom` | 4 | 0 | 2 | 6 |
@@ -537,6 +534,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `bx/md5` | 4 | 0 | 0 | 4 |
 | `dirtysock/cryptssc2` | 4 | 0 | 0 | 4 |
 | `fe/festateselectmultiplayermode` | 4 | 0 | 0 | 4 |
+| `inline/animobject_361150` | 4 | 0 | 0 | 4 |
 | `inline/asyncsys_2B9E20` | 4 | 0 | 0 | 4 |
 | `inline/boardwakefx_2F7A70` | 4 | 0 | 0 | 4 |
 | `inline/cOVState_MAP_2212C8` | 4 | 0 | 0 | 4 |
@@ -572,7 +570,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `visualfx/boardsparkfx` | 4 | 0 | 1 | 5 |
 | `visualfx/playerindicatorfx` | 4 | 0 | 1 | 5 |
 | `worldpainter/worldpainterlayer` | 4 | 0 | 0 | 4 |
-| `_Unknown/cAnimTeeterNode` | 3 | 0 | 0 | 3 |
 | `_Unknown/cGarbageMan` | 3 | 0 | 0 | 3 |
 | `_Unknown/cGenericStreamPause` | 3 | 0 | 0 | 3 |
 | `_Unknown/cRiderSphereTree` | 2 | 1 | 3 | 6 |
@@ -584,6 +581,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `dirtysock/netconn` | 3 | 0 | 0 | 3 |
 | `fe/festatelegal` | 3 | 0 | 0 | 3 |
 | `inline/animsequencer_144670` | 3 | 0 | 0 | 3 |
+| `inline/animteeter_361400` | 3 | 0 | 0 | 3 |
 | `inline/beintaggression_15C7E0` | 3 | 0 | 0 | 3 |
 | `inline/beintbagt_15C6E8` | 3 | 0 | 0 | 3 |
 | `inline/beintstat_15C678` | 3 | 0 | 0 | 3 |
@@ -1613,27 +1611,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cAI::getEndOfRaceTimer(void) const` | Matching | 0.00% | 8 |
 | `cAI::getFocusMan` | Matching | 0.00% | 8 |
 
-### `_Unknown/cAnimObjectNode`
-
-4 matching, 0 partial, 0 not started (4 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cAnimObjectNode::getNodeState` | Matching | 100.00% | 8 |
-| `cAnimObjectNode::getAnimSpeed` | Matching | 100.00% | 24 |
-| `cAnimObjectNode::isComplete` | Matching | 100.00% | 8 |
-| `cAnimObjectNode::getAnimDir(void) const` | Matching | 90.00% | 40 |
-
-### `_Unknown/cAnimTeeterNode`
-
-3 matching, 0 partial, 0 not started (3 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cAnimTeeterNode::~cAnimTeeterNode(void)` | Matching | 100.00% | 88 |
-| `cAnimTeeterNode::getNodeState` | Matching | 100.00% | 8 |
-| `cAnimTeeterNode::getAnimDir(void) const` | Matching | 90.00% | 40 |
-
 ### `_Unknown/cAppMan`
 
 19 matching, 0 partial, 0 not started (19 total)
@@ -2141,45 +2118,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `cGraphicsMan::UploadTextures` | Matching | 100.00% | 40 |
 
-### `_Unknown/cInstanceNode`
-
-32 matching, 0 partial, 0 not started (32 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cInstanceNode::update` | Matching | 100.00% | 40 |
-| `cInstanceNode::updateNode` | Matching | 100.00% | 8 |
-| `cInstanceNode::isMoveNode` | Matching | 100.00% | 8 |
-| `cInstanceNode::isComplete` | Matching | 100.00% | 8 |
-| `cInstanceNode::throwMe(t4Vector const &)` | Matching | 100.00% | 8 |
-| `cInstanceNode::getNodeState` | Matching | 100.00% | 8 |
-| `cInstanceNode::hasFocusCount(void) const` | Matching | 100.00% | 8 |
-| `cInstanceNode::incFocusCount(tInstanceRecord *)` | Matching | 100.00% | 8 |
-| `cInstanceNode::decFocusCount(tInstanceRecord *)` | Matching | 100.00% | 8 |
-| `cInstanceNode::getFocusCount(void) const` | Matching | 100.00% | 8 |
-| `cInstanceNode::getInstance` | Matching | 100.00% | 8 |
-| `cInstanceNode::hasAnimMats(void) const` | Matching | 100.00% | 8 |
-| `cInstanceNode::getAnimMats` | Matching | 100.00% | 8 |
-| `cInstanceNode::getInstAnimMats(tInstanceRecord *)` | Matching | 100.00% | 8 |
-| `cInstanceNode::getAnimMat(int)` | Matching | 100.00% | 8 |
-| `cInstanceNode::getAnimDir(void) const` | Matching | 100.00% | 8 |
-| `cInstanceNode::frameUpdateEvent(float)` | Matching | 100.00% | 8 |
-| `cInstanceNode::signal(int, float)` | Matching | 100.00% | 8 |
-| `cInstanceNode::makeActive` | Matching | 100.00% | 8 |
-| `cInstanceNode::hasIntersect(void) const` | Matching | 100.00% | 8 |
-| `cInstanceNode::intersect(cWorldIntersectType &, tIntersectInfo *, int, int)` | Matching | 100.00% | 8 |
-| `cInstanceNode::onCollide(tCollideInfo const *, tIntersectInfo const *, cBeing *)` | Matching | 100.00% | 8 |
-| `cInstanceNode::setDebounce(float)` | Matching | 100.00% | 8 |
-| `cInstanceNode::updateIntersectInfo(tIntersectInfo &)` | Matching | 100.00% | 8 |
-| `cInstanceNode::applyForce(tIntersectInfo const &, t4Vector const &)` | Matching | 100.00% | 8 |
-| `cInstanceNode::hasBoundBox` | Matching | 100.00% | 8 |
-| `cInstanceNode::getBoundBox(void) const` | Matching | 100.00% | 8 |
-| `cInstanceNode::isFlexRail(void) const` | Matching | 100.00% | 8 |
-| `cInstanceNode::getSectionId` | Matching | 75.00% | 16 |
-| `cInstanceNode::getRootTransform` | Matching | 75.00% | 16 |
-| `cInstanceNode::getRootTransform(tInstanceRecord *)` | Matching | 75.00% | 16 |
-| `cInstanceNode::getAnimFrame(void) const` | Matching | 75.00% | 16 |
-
 ### `_Unknown/cLightMan_ctor`
 
 1 matching, 0 partial, 0 not started (1 total)
@@ -2232,19 +2170,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cMemCard::DeleteInstance(cMemCard *)` | Matching | 92.86% | 56 |
-
-### `_Unknown/cMultiSplineModifier`
-
-6 matching, 0 partial, 1 not started (7 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cMultiSplineModifier::setBoundBox(tBoundBox const &)` | Matching | 100.00% | 24 |
-| `cMultiSplineModifier::getRadius(void) const` | Matching | 100.00% | 8 |
-| `cMultiSplineModifier::setRadius(float)` | Matching | 100.00% | 8 |
-| `cMultiSplineModifier::getTransformType(void) const` | Matching | 100.00% | 8 |
-| `cMultiSplineModifier::getRootTransform` | Matching | 95.00% | 80 |
-| `cMultiSplineModifier::getBoundBox(void) const` | Matching | 75.00% | 16 |
 
 ### `_Unknown/cMusicSys`
 
@@ -15978,6 +15903,17 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cAnimNode::getAnimMat(int)` | Matching | 0.00% | 96 |
 | `cAnimNode::clearFrameEvent` | Matching | 0.00% | 16 |
 
+### `inline/animobject_361150`
+
+4 matching, 0 partial, 0 not started (4 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cAnimObjectNode::getNodeState` | Matching | 0.00% | 8 |
+| `cAnimObjectNode::getAnimSpeed` | Matching | 0.00% | 24 |
+| `cAnimObjectNode::getAnimDir(void) const` | Matching | 0.00% | 40 |
+| `cAnimObjectNode::isComplete` | Matching | 0.00% | 8 |
+
 ### `inline/animsequencer_144670`
 
 3 matching, 0 partial, 0 not started (3 total)
@@ -15987,6 +15923,16 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cAnimSequence::tEventFlags::isSet(int)` | Matching | 100.00% | 24 |
 | `cAnimSequence::tEventFlags::isJustChanged(int)` | Matching | 100.00% | 24 |
 | `cAnimSequence::tEventFlags::clear(int)` | Matching | 91.67% | 48 |
+
+### `inline/animteeter_361400`
+
+3 matching, 0 partial, 0 not started (3 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cAnimTeeterNode::~cAnimTeeterNode(void)` | Matching | 0.00% | 88 |
+| `cAnimTeeterNode::getNodeState` | Matching | 0.00% | 8 |
+| `cAnimTeeterNode::getAnimDir(void) const` | Matching | 0.00% | 40 |
 
 ### `inline/appman_320920`
 
@@ -17577,12 +17523,44 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cInput::setPad(cInputPad *)` | Matching | 100.00% | 8 |
 | `cInput::setMap(cInputMap *)` | Matching | 100.00% | 8 |
 
-### `inline/instancenode_360A28`
+### `inline/instancenode_3608E8`
 
-13 matching, 0 partial, 0 not started (13 total)
+45 matching, 0 partial, 0 not started (45 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `cInstanceNode::update` | Matching | 0.00% | 40 |
+| `cInstanceNode::updateNode` | Matching | 0.00% | 8 |
+| `cInstanceNode::isMoveNode` | Matching | 0.00% | 8 |
+| `cInstanceNode::getSectionId` | Matching | 0.00% | 16 |
+| `cInstanceNode::isComplete` | Matching | 0.00% | 8 |
+| `cInstanceNode::throwMe(t4Vector const &)` | Matching | 0.00% | 8 |
+| `cInstanceNode::getNodeState` | Matching | 0.00% | 8 |
+| `cInstanceNode::hasFocusCount(void) const` | Matching | 0.00% | 8 |
+| `cInstanceNode::incFocusCount(tInstanceRecord *)` | Matching | 0.00% | 8 |
+| `cInstanceNode::decFocusCount(tInstanceRecord *)` | Matching | 0.00% | 8 |
+| `cInstanceNode::getFocusCount(void) const` | Matching | 0.00% | 8 |
+| `cInstanceNode::getInstance` | Matching | 0.00% | 8 |
+| `cInstanceNode::getRootTransform` | Matching | 0.00% | 16 |
+| `cInstanceNode::getRootTransform(tInstanceRecord *)` | Matching | 0.00% | 16 |
+| `cInstanceNode::hasAnimMats(void) const` | Matching | 0.00% | 8 |
+| `cInstanceNode::getAnimMats` | Matching | 0.00% | 8 |
+| `cInstanceNode::getInstAnimMats(tInstanceRecord *)` | Matching | 0.00% | 8 |
+| `cInstanceNode::getAnimMat(int)` | Matching | 0.00% | 8 |
+| `cInstanceNode::getAnimFrame(void) const` | Matching | 0.00% | 16 |
+| `cInstanceNode::getAnimDir(void) const` | Matching | 0.00% | 8 |
+| `cInstanceNode::frameUpdateEvent(float)` | Matching | 0.00% | 8 |
+| `cInstanceNode::signal(int, float)` | Matching | 0.00% | 8 |
+| `cInstanceNode::makeActive` | Matching | 0.00% | 8 |
+| `cInstanceNode::hasIntersect(void) const` | Matching | 0.00% | 8 |
+| `cInstanceNode::intersect(cWorldIntersectType &, tIntersectInfo *, int, int)` | Matching | 0.00% | 8 |
+| `cInstanceNode::onCollide(tCollideInfo const *, tIntersectInfo const *, cBeing *)` | Matching | 0.00% | 8 |
+| `cInstanceNode::setDebounce(float)` | Matching | 0.00% | 8 |
+| `cInstanceNode::updateIntersectInfo(tIntersectInfo &)` | Matching | 0.00% | 8 |
+| `cInstanceNode::applyForce(tIntersectInfo const &, t4Vector const &)` | Matching | 0.00% | 8 |
+| `cInstanceNode::hasBoundBox` | Matching | 0.00% | 8 |
+| `cInstanceNode::getBoundBox(void) const` | Matching | 0.00% | 8 |
+| `cInstanceNode::isFlexRail(void) const` | Matching | 0.00% | 8 |
 | `cDeadNode::~cDeadNode(void)` | Matching | 0.00% | 40 |
 | `cDeadNode::expire(bool)` | Matching | 0.00% | 8 |
 | `cDeadNode::loseFocus` | Matching | 0.00% | 8 |
@@ -18669,7 +18647,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `inline/splinemodifier_361B18`
 
-10 matching, 0 partial, 0 not started (10 total)
+16 matching, 0 partial, 1 not started (17 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -18683,6 +18661,12 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cSplineModifier::isRootTransformDirty(void) const` | Matching | 0.00% | 8 |
 | `cSplineModifier::getRootTransform` | Matching | 0.00% | 72 |
 | `cSplineModifier::getTransformType(void) const` | Matching | 0.00% | 8 |
+| `cMultiSplineModifier::getBoundBox(void) const` | Matching | 0.00% | 16 |
+| `cMultiSplineModifier::setBoundBox(tBoundBox const &)` | Matching | 0.00% | 24 |
+| `cMultiSplineModifier::getRadius(void) const` | Matching | 0.00% | 8 |
+| `cMultiSplineModifier::setRadius(float)` | Matching | 0.00% | 8 |
+| `cMultiSplineModifier::getRootTransform` | Matching | 0.00% | 80 |
+| `cMultiSplineModifier::getTransformType(void) const` | Matching | 0.00% | 8 |
 
 ### `inline/springrailnode_3615C0`
 

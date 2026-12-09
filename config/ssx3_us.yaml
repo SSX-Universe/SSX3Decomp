@@ -1222,8 +1222,7 @@ segments:
       - [0x261700, cpp, inline/objnode_360700]
       - [0x2617e8, cpp, _Unknown/func_003607E8]  # needs to be sorted
       - [0x261800, cpp, inline/objnode_360800]
-      - [0x2618e8, cpp, _Unknown/cInstanceNode]
-      - [0x261a28, cpp, inline/instancenode_360A28]
+      - [0x2618e8, cpp, inline/instancenode_3608E8]
       - [0x261af0, cpp, inline/boostnode_360AF0]  # needs to be sorted
       - [0x261b00, cpp, inline/transformmodifier_360B00]
       - [0x261c08, cpp, object/physicsmodifier]
@@ -1234,10 +1233,10 @@ segments:
       - [0x261d98, cpp, inline/frame_360D98]  # needs to be sorted
       - [0x261da0, cpp, inline/movenode_360DA0]
       - [0x262060, cpp, inline/animnode_361060]
-      - [0x262150, cpp, _Unknown/cAnimObjectNode]
+      - [0x262150, cpp, inline/animobject_361150]
       - [0x2621a0, cpp, inline/keyframeanim_3611A0]
       - [0x262248, cpp, inline/keyframeanim_361248]
-      - [0x262400, cpp, _Unknown/cAnimTeeterNode]
+      - [0x262400, cpp, inline/animteeter_361400]
       - [0x262488, cpp, inline/physicsmodifier_361488]  # needs to be sorted
       - [0x2624d0, cpp, inline/debouncenode_3614D0]  # needs to be sorted
       - [0x262500, cpp, inline/conveyornode_361500]  # needs to be sorted
@@ -1253,7 +1252,6 @@ segments:
       - [0x2629e0, cpp, inline/magnetmodifier_3619E0]
       - [0x262aa8, cpp, inline/avasplinemodifier_361AA8]
       - [0x262b18, cpp, inline/splinemodifier_361B18]
-      - [0x262be0, cpp, _Unknown/cMultiSplineModifier]
       - [0x262c78, cpp, inline/rollermodifier_361C78]
       - [0x262d48, cpp, _Unknown/func_00361D48]  # needs to be sorted
       - [0x262d50, cpp, inline/particlenode_361D50]  # needs to be sorted

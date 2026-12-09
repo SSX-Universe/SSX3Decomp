@@ -5,6 +5,7 @@
 #pragma implementation "splinemodifier.h"
 #endif
 #include "object/splinemodifier.h"
+#include "object/instancenode.h"
 
 INCLUDE_ASM("inline/splinemodifier_361B18", _$_15cSplineModifier);
 
@@ -25,3 +26,17 @@ INCLUDE_ASM("inline/splinemodifier_361B18", isRootTransformDirty__C15cSplineModi
 INCLUDE_ASM("inline/splinemodifier_361B18", getRootTransform__15cSplineModifier);
 
 INCLUDE_ASM("inline/splinemodifier_361B18", getTransformType__C15cSplineModifier);
+
+INCLUDE_ASM("inline/splinemodifier_361B18", getBoundBox__C20cMultiSplineModifier);
+
+INCLUDE_ASM("inline/splinemodifier_361B18", setBoundBox__20cMultiSplineModifierRC9tBoundBox);
+
+INCLUDE_ASM("inline/splinemodifier_361B18", func_00361C08);
+
+INCLUDE_ASM("inline/splinemodifier_361B18", getRadius__C20cMultiSplineModifier);
+
+INCLUDE_ASM("inline/splinemodifier_361B18", setRadius__20cMultiSplineModifierf);
+
+INCLUDE_ASM("inline/splinemodifier_361B18", getRootTransform__20cMultiSplineModifier);
+
+INCLUDE_ASM("inline/splinemodifier_361B18", getTransformType__C20cMultiSplineModifier);

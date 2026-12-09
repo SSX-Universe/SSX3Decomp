@@ -320,4 +320,166 @@ inline void cRestoreNode::expire(const bool runScript) {}
 
 inline void cRestoreNode::signal(int signal, float value) {}
 
+// Inline bodies (their out-of-line copies are in inline/instancenode_3608E8).
+inline void cInstanceNode::update()
+{
+    updateNode();
+}
+
+inline bool cInstanceNode::updateNode()
+{
+    return true;
+}
+
+inline bool cInstanceNode::isMoveNode()
+{
+    return false;
+}
+
+inline unsigned int cInstanceNode::getSectionId()
+{
+    return Instance->m_RID.m_Section;
+}
+
+inline bool cInstanceNode::isComplete()
+{
+    return true;
+}
+
+// Empty in the base class (slot name from the PSP vtable).
+inline void cInstanceNode::throwMe(const t4Vector& velocity)
+{
+}
+
+inline void* cInstanceNode::getNodeState()
+{
+    return 0;
+}
+
+inline bool cInstanceNode::hasFocusCount() const
+{
+    return false;
+}
+
+inline int cInstanceNode::incFocusCount(tInstanceRecord* instance)
+{
+    return 0;
+}
+
+inline int cInstanceNode::decFocusCount(tInstanceRecord* instance)
+{
+    return 0;
+}
+
+inline int cInstanceNode::getFocusCount() const
+{
+    return 0;
+}
+
+inline tInstanceRecord* cInstanceNode::getInstance()
+{
+    return Instance;
+}
+
+inline const t4Matrix* cInstanceNode::getRootTransform()
+{
+    return &Instance->m_fmTransform;
+}
+
+// Ignores its argument: always the node's own instance.
+inline const t4Matrix* cInstanceNode::getRootTransform(tInstanceRecord* instance)
+{
+    return &Instance->m_fmTransform;
+}
+
+inline bool cInstanceNode::hasAnimMats() const
+{
+    return false;
+}
+
+inline const t4Matrix* cInstanceNode::getAnimMats()
+{
+    return 0;
+}
+
+inline const t4Matrix* cInstanceNode::getInstAnimMats(tInstanceRecord* instance)
+{
+    return 0;
+}
+
+inline const t4Matrix* cInstanceNode::getAnimMat(int index)
+{
+    return 0;
+}
+
+inline float cInstanceNode::getAnimFrame() const
+{
+    return 0.0f;
+}
+
+inline int cInstanceNode::getAnimDir() const
+{
+    return 0;
+}
+
+inline int cInstanceNode::frameUpdateEvent(float frame)
+{
+    return 0;
+}
+
+// Empty in the base class (slot name from the PSP vtable).
+inline void cInstanceNode::signal(int signal, float value)
+{
+}
+
+// Empty in the base class (slot name from the PSP vtable).
+inline void cInstanceNode::makeActive()
+{
+}
+
+inline bool cInstanceNode::hasIntersect() const
+{
+    return false;
+}
+
+inline int cInstanceNode::intersect(cWorldIntersectType& type, tIntersectInfo* info, int mesh, int flags)
+{
+    return 0;
+}
+
+// Empty in the base class (slot name from the PSP vtable).
+inline void cInstanceNode::onCollide(const tCollideInfo* collide, const tIntersectInfo* intersect, cBeing* being)
+{
+}
+
+// Empty in the base class (slot name from the PSP vtable).
+inline void cInstanceNode::setDebounce(float time)
+{
+}
+
+// Empty in the base class (slot name from the PSP vtable).
+inline void cInstanceNode::updateIntersectInfo(tIntersectInfo& info)
+{
+}
+
+// Empty in the base class (slot name from the PSP vtable).
+inline void cInstanceNode::applyForce(const tIntersectInfo& info, const t4Vector& force)
+{
+}
+
+inline bool cInstanceNode::hasBoundBox()
+{
+    return false;
+}
+
+inline const tBoundBox* cInstanceNode::getBoundBox() const
+{
+    return 0;
+}
+
+inline bool cInstanceNode::isFlexRail() const
+{
+    return false;
+}
+
 #endif /* OBJECT_INSTANCENODE_H */
