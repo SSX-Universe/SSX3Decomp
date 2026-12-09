@@ -183,19 +183,38 @@ UNIT_CFLAGS = {
                "src/_UnknownLib/func_003E3020.cpp": " -G0",
                }
 
-# The RCMP movie and snd libraries split out to _UnknownLib (0x3AE000-0x3D5FFF) are -G0 like src/snd/: retail builds
+# _UnknownLib units whose yaml segment starts in 0x3AE000-0x3D5FFF (the RCMP movie and snd libraries) are -G0 like src/snd/: retail builds
 # their float constants inline (lui/ori/mtc1) and reads their globals by lui/%lo. No gp-relative access is in this
 # range (the gp-using library starts at 0x3EF000 and keeps -G8).
 G0_UNKNOWNLIB_RANGE = (0x3AE000, 0x3D6000)
 
 
+def _unknownlib_starts():
+    """Start address of every _UnknownLib unit, from its segment in the splat yaml (vram = file offset + 0xFF000)."""
+    starts = {}
+    seg = re.compile(r"^\s*- \[0x([0-9a-fA-F]+), (?:c|cpp), (_UnknownLib/[^\]\s]+)\]")
+    for line in open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "config", "ssx3_us.yaml")):
+        m = seg.match(line)
+        if m:
+            starts.setdefault(m.group(2), int(m.group(1), 16) + 0xFF000)
+    return starts
+
+
+_UNKNOWNLIB_STARTS = None
+
+
 def unit_cflags(src_paths) -> str:
+    global _UNKNOWNLIB_STARTS
     paths = [str(s).replace("\\", "/") for s in src_paths]
     flags = "".join(flags for prefix, flags in UNIT_CFLAGS.items() if any(p.startswith(prefix) for p in paths))
-    for p in paths:
-        m = re.match(r"src/_UnknownLib/func_([0-9A-F]{8})\.", p)
-        if m and G0_UNKNOWNLIB_RANGE[0] <= int(m.group(1), 16) < G0_UNKNOWNLIB_RANGE[1]:
-            return flags + " -G0"
+    if any(p.startswith("src/_UnknownLib/") for p in paths):
+        if _UNKNOWNLIB_STARTS is None:
+            _UNKNOWNLIB_STARTS = _unknownlib_starts()
+        for p in paths:
+            unit = os.path.splitext(p[len("src/"):])[0]
+            start = _UNKNOWNLIB_STARTS.get(unit)
+            if start is not None and G0_UNKNOWNLIB_RANGE[0] <= start < G0_UNKNOWNLIB_RANGE[1]:
+                return flags + " -G0"
     return flags
 
 
