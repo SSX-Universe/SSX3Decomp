@@ -6,6 +6,16 @@
 #include "render/font.h"
 #include "string.h"
 #include "util/bxustr.h"
+#include "ustr.h"
+#include "bx/bxutil.h"
+#include "be/be.h"
+#include "be/beintoption.h"
+#include "fe/felocale.h"
+#include "main/ssxapp.h"
+#include "main/game.h"
+#include "ai/ai.h"
+#include "ai/player.h"
+#include "ai/rider.h"
 #include "bx/hashname.h"
 #include "sound/audiointerface.h"
 #include "sound/ssxaudio.h"
@@ -19,6 +29,245 @@ cOVStateHUD1P::cOVStateHUD1P(cUIEngine* engine, int unknown) : cUIState(engine),
 #endif
 
 INCLUDE_ASM("_Unknown/cOVStateHUD1P", onCreateScreen__13cOVStateHUD1P);
+#ifdef SKIP_ASM
+// HUD element tables (1P at D_00476940 and 2P at D_00477480, 80 tHUDDefs each): element 0 is the boost gauge,
+// 48 the course radar and 50 the wipeout meter.
+extern const cOVStateHUD1P::tHUDDef D_00476940;
+extern const cOVStateHUD1P::tHUDDef D_00477000;
+extern const cOVStateHUD1P::tHUDDef D_00477048;
+extern const cOVStateHUD1P::tHUDDef D_00477480;
+extern const cOVStateHUD1P::tHUDDef D_00477B40;
+extern const cOVStateHUD1P::tHUDDef D_00477B88;
+extern unsigned int D_004C88D8[26];   // hash names of mpGenTexElem
+extern unsigned int D_004C8940[5][3]; // hash names of the boost gauge sets (top, middle, bottom)
+extern const char* D_004A21D0[2];     // the two uber help lines (L1 or R1 + square)
+extern const char* D_004A21D8;        // the RECOVER help line
+extern const char* D_004A21E4;        // ":"
+extern const char* D_004A21EC;        // "'"
+extern t2Vector D_004A4F50;           // font scale of the help lines
+extern t2Vector D_004A4F58;           // font scale of the skip message
+extern char D_004A20D0[];             // "hud"
+extern char D_004A21F0[];             // "fefont"
+extern char D_004A21F8[];             // "hudfont"
+extern char D_004A2200[], D_004A2208[], D_004A2210[], D_004A2218[]; // "nm3w", "nm2w", "nm1w", "go"
+extern char D_004A2220[];             // "switch"
+extern char D_004A2228[], D_004A2230[], D_004A2238[]; // "nm4w", "nm5w", "nm6w"
+extern char D_004A2240[], D_004A2248[], D_004A2250[], D_004A2258[]; // "st_w", "nd_w", "rd_w", "th_w"
+extern char D_004A2260[];             // "slash"
+extern char D_004A2268[];             // "Sphere"
+extern char D_004A2270[];             // "00"
+extern char D_004A2108[];             // "-"
+extern char D_004A2278[];             // "11"
+extern char D_0046EAB8[];             // "%s @skip %s"
+extern char D_0046EAC8[];             // "kT_OVRCMNPress"
+extern char D_0046EAD8[];             // "kT_OVRCMNToSkip"
+
+// The engine's texture element of the given name.
+static inline cTextureElement* findElement(cUIEngine* engine, const char* name)
+{
+    return engine->getElement(GetHashValue32(name));
+}
+
+// A gauge of 23-pixel middle segments between 54 pixels of end pieces: the segment count (rounded, at least
+// one) and the scale that makes them fit the element's height.
+static inline void setupVertBar(cOVStateHUD1P::tBarConfig& bar, const float& height)
+{
+    float extra = height - 54.0f;
+    if (extra > 23.0f) {
+        bar.numMidSegments = static_cast<int>(extra * (1.0f / 23.0f));
+        if ((static_cast<float>(bar.numMidSegments) + 0.5f) * 23.0f < extra) {
+            bar.numMidSegments++;
+        }
+    } else {
+        bar.numMidSegments = 1;
+    }
+    bar.partScale = height / (static_cast<float>(bar.numMidSegments) * 23.0f + 54.0f);
+}
+
+// Sets up the HUD: the text pictures' textures, the timers, both riders' panels, the fonts and textures, the
+// gauge sizes, the time divider for the language and the help lines.
+void cOVStateHUD1P::onCreateScreen()
+{
+    mHashName = GetHashValue32(D_004A20D0);
+    for (tUnknownTextPict* pict = gTextPictDB; pict->hashName; pict++) {
+        cTextureElement* elem = mpEngine->mTextureBank.getElementByHashname(pict->Unknown04);
+        pict->texId = elem->mSourceShape;
+        pict->uv0 = t2Vector(elem->mLeft, elem->mTop);
+        pict->uv1 = t2Vector(elem->mRight, elem->mBottom);
+    }
+    mEventStateHFX = 80;
+    mLastSongNameHashId = 0xF0000000;
+    mTimeAlertAnimFrame = -1.0f;
+    mEventStateFrame = -1.0f;
+    mEventStateData = 0;
+    mBigRadioAnimFrame = -1.0f;
+    mBigRadioBkgdAnimFrame = 0;
+    mBigRadioTextAnimFrame = 0;
+    mBigRadioTextLinesNum = 0;
+    mBigRadioTextLineSongIndexMax = 0;
+    mMessageFrame = 0;
+    mNISSkipMessageFrame = -1.0f;
+    mRenderFlags = 0;
+    for (int i = 0; i < 2; i++) {
+        mRiderInfo[i].currRank = -1;
+        mRiderInfo[i].rider = -1;
+        mRiderInfo[i].playerID = -1;
+        mRiderInfo[i].rankAnimFrame = 1.0f;
+        mRiderInfo[i].rankGlowFrame = -1.0f;
+        mRiderInfo[i].uberGlowColour = tARGB(1.0f, 1.0f, 1.0f, 1.0f);
+        mRiderInfo[i].uberGlowFrame = -1.0f;
+        mRiderInfo[i].uberSpinFrame = 0.5f;
+        mRiderInfo[i].lastPotentialTrickLevel = -1;
+        mRiderInfo[i].potentialTrickLevelChangeAnimFrame = -1.0f;
+        mRiderInfo[i].beatPointChallenge = 0;
+        mRiderInfo[i].pointChallengeSuccessAnimFrame = -1.0f;
+        mRiderInfo[i].renderFilterMask = 0;
+        mRiderInfo[i].renderAddMask = 0;
+        mRiderInfo[i].renderCenterAreaDisplay = 0;
+        mRiderInfo[i].pointOffset = 0;
+    }
+    Unknown160 = 0;
+    Unknown164 = 0;
+    Unknown168 = 0;
+    for (int i = 0; i < 3; i++) {
+        mSlopeStylePlaceInfo[i].aiIndex = -1;
+    }
+    char numLocal = 0;
+    for (int i = 0; i < SSXApp->Game->getAI()->getNumPlayers(); i++) {
+        cPlayer* player = SSXApp->Game->getAI()->getPlayer(i);
+        if (player->Local) {
+            mRiderInfo[numLocal].playerID = i;
+            mRiderInfo[numLocal].rider = player->getAIIndex();
+            numLocal++;
+        }
+    }
+    tRect screen(0.0f, 0.0f, 640.0f, 480.0f);
+    if (numLocal == 1) {
+        t2Vector pos;
+        t2Vector size;
+        t2Vector scale;
+        D_00477000.getPos(pos);
+        D_00477000.getSize(size, 0);
+        D_00477000.getScale(scale);
+        size.x *= scale.x;
+        size.y *= scale.y;
+        t2Vector out;
+        out.x = 1.0f;
+        out.y = 1.0f;
+        scale = out;
+        calcElemPos(out, pos, size, scale, D_00477000.pivotX, D_00477000.pivotY, 0);
+        tRect rect(out.x, out.y, size.x, size.y);
+        mRiderInfo[0].Unknown08.func_0020EB50(screen, rect);
+        mRiderInfo[1].Unknown08.func_0020EB50(screen, rect);
+    } else {
+        t2Vector pos;
+        t2Vector size;
+        t2Vector scale;
+        D_00477B40.getPos(pos);
+        D_00477B40.getSize(size, 0);
+        D_00477B40.getScale(scale);
+        size.x *= scale.x;
+        size.y *= scale.y;
+        t2Vector out;
+        out.x = 1.0f;
+        out.y = 1.0f;
+        scale = out;
+        calcElemPos(out, pos, size, scale, D_00477B40.pivotX, D_00477B40.pivotY, 0);
+        tRect rect0(out.x, out.y, size.x, size.y);
+        mRiderInfo[0].Unknown08.func_0020EB50(screen, rect0);
+        calcElemPos(out, pos, size, scale, D_00477B40.pivotX, D_00477B40.pivotY, 1);
+        tRect rect1(out.x, out.y, size.x, size.y);
+        mRiderInfo[1].Unknown08.func_0020EB50(screen, rect1);
+    }
+    cBEOptionInterface* option = static_cast<cBEOptionInterface*>(cBE::getBE()->getInterface(kInt_Option));
+    Unknown428 = mpEngine->getFontInterface()->getFontByHashName(GetHashValue32(D_004A21F0));
+    mpHUDFont = mpEngine->getFontInterface()->getFontByHashName(GetHashValue32(D_004A21F8));
+    mpCountdownElements[3] = findElement(mpEngine, D_004A2200);
+    mpCountdownElements[2] = findElement(mpEngine, D_004A2208);
+    mpCountdownElements[1] = findElement(mpEngine, D_004A2210);
+    mpCountdownElements[0] = findElement(mpEngine, D_004A2218);
+    Unknown470 = findElement(mpEngine, D_004A2220);
+    for (int i = 0; i < 26; i++) {
+        mpGenTexElem[i] = mpEngine->mTextureBank.getElementByHashname(D_004C88D8[i]);
+    }
+    mGlow.mSourceShape = cGraphicsMan::TheGraphicsMan->getEffectTexMap(0);
+    mGlow.mHashID = 0xDEEDDEED;
+    mGlow.mWidth = cGraphicsMan::TheGraphicsMan->GetTextureWidth(mGlow.mSourceShape);
+    mGlow.mHeight = cGraphicsMan::TheGraphicsMan->GetTextureHeight(mGlow.mSourceShape);
+    mpNumWhite[0] = findElement(mpEngine, D_004A2210);
+    mpNumWhite[1] = findElement(mpEngine, D_004A2208);
+    mpNumWhite[2] = findElement(mpEngine, D_004A2200);
+    mpNumWhite[3] = findElement(mpEngine, D_004A2228);
+    mpNumWhite[4] = findElement(mpEngine, D_004A2230);
+    mpNumWhite[5] = findElement(mpEngine, D_004A2238);
+    mpNumOrdinal[0] = findElement(mpEngine, D_004A2240);
+    mpNumOrdinal[1] = findElement(mpEngine, D_004A2248);
+    mpNumOrdinal[2] = findElement(mpEngine, D_004A2250);
+    mpNumOrdinal[3] = findElement(mpEngine, D_004A2258);
+    mpNumSlash = findElement(mpEngine, D_004A2260);
+    for (int i = 0; i < 5; i++) {
+        for (int j = 0; j < 3; j++) {
+            Unknown4FC[i][j] = mpEngine->mTextureBank.getElementByHashname(D_004C8940[i][j]);
+        }
+    }
+    Unknown538 = findElement(mpEngine, D_004A2268);
+    {
+    t2Vector size;
+    D_00476940.getSize(size, 0);
+    setupVertBar(Unknown53C[0], size.y);
+    D_00477480.getSize(size, 0);
+    setupVertBar(Unknown53C[1], size.y);
+    D_00477048.getSize(size, 0);
+    mWipeoutMeterConfig1P.numMidSegments = 1;
+    mWipeoutMeterConfig1P.partScale = 1.0f;
+    size.x -= 23.0f;
+    if (size.x - 18.0f < 0.0f) {
+        mWipeoutMeterConfig1P.numMidSegments = 0;
+        mWipeoutMeterConfig1P.partScale = size.x * (1.0f / 18.0f);
+    }
+    D_00477B88.getSize(size, 0);
+    mWipeoutMeterConfig2P.numMidSegments = 1;
+    mWipeoutMeterConfig2P.partScale = 1.0f;
+    size.x -= 23.0f;
+    if (size.x - 18.0f < 0.0f) {
+        mWipeoutMeterConfig2P.numMidSegments = 0;
+        mWipeoutMeterConfig2P.partScale = size.x * (1.0f / 18.0f);
+    }
+    }
+    switch (option->getOptions().iLanguage) {
+    case 0:
+    case 2:
+        mpTimeDivider = D_004A21E4;
+        break;
+    case 1:
+    case 3:
+        mpTimeDivider = D_004A21EC;
+        break;
+    }
+    mTimeSeparatorWidth = mpHUDFont->textExtent(1.0f, 1.0f, mpTimeDivider, 0, false);
+    mTimeValueWidth = mpHUDFont->textExtent(1.0f, 1.0f, D_004A2270, 0, false);
+    mTimePrefixWidth = mpHUDFont->textExtent(1.0f, 1.0f, D_004A2108, 0, false);
+    mDigitOneOffsetX = (mTimeValueWidth - mpHUDFont->textExtent(1.0f, 1.0f, D_004A2278, 0, false)) * 0.25f;
+    mTimeHour = 0;
+    mTimeMin = 0;
+    mTimeSec = 0;
+    mTimeSecFrac = 0;
+    mLastMissionID = 0xFFFFFFFF;
+    mTextUberIndexLast = BXrand() & 1;
+    makeTextPictLine(&mTextUberHelp, D_004A21D0[mTextUberIndexLast], Unknown428, D_004A4F50);
+    makeTextPictLine(&mTextRecoverHelp, D_004A21D8, Unknown428, D_004A4F50);
+    makeTextPictLine(&mTextRecoverHelpAlt, D_004A21D8, Unknown428, D_004A4F50);
+    {
+    unsigned short format[32];
+    USTR_strcpyA(format, D_0046EAB8);
+    unsigned short* press = SSXApp->getFELocale()->getString(D_0046EAC8);
+    unsigned short* toSkip = SSXApp->getFELocale()->getString(D_0046EAD8);
+    unsigned short message[32];
+    USTR_sprintf(message, format, press, toSkip);
+    makeTextPictLine(&mSkipMessage, message, Unknown428, D_004A4F58);
+    }
+}
+#endif
 
 INCLUDE_ASM("_Unknown/cOVStateHUD1P", onUpdate__13cOVStateHUD1P);
 
@@ -84,15 +333,15 @@ int cOVStateHUD1P::handleEvent(int event, void* data)
         break;
     }
     case 6:
-        mEventStateHFX = 0;
-        mEventStateData = 8;
-        mEventStateAdditionalData = 0;
+        mEventStateFrame = 0;
+        mEventStateHFX = 8;
+        mEventStateData = 0;
         break;
     case 7:
         mRenderFlags &= 0xFFBDC3FF;
         mLastMissionID = 0xFFFFFFFF;
-        mEventStateData = 0x50;
-        mEventStateHFX = 0;
+        mEventStateHFX = 0x50;
+        mEventStateFrame = 0;
         mMessageFrame = 0;
         mMessage[0] = 0;
         break;

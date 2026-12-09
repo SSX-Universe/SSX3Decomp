@@ -4419,6 +4419,7 @@ onCreateScreen__14cOVStateTrophy = 0x0020E938; //type:func
 onWidgetEvent__14cOVStateTrophyP8cUIThingUi = 0x0020E9A0; //type:func
 __20tUnknownHUDRiderPart = 0x0020EAA0; //type:func
 _$_20tUnknownHUDRiderPart = 0x0020EB08; //type:func
+func_0020EB50__20tUnknownHUDRiderPartRC5tRectT1 = 0x0020EB50; //type:func
 func_0020EC18__20tUnknownHUDRiderPartRC5tRectT1 = 0x0020EC18; //type:func
 func_002105B0__Fi = 0x002105B0; //type:func
 func_002105D0__FPc = 0x002105D0; //type:func

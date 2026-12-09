@@ -23,6 +23,6 @@ tUnknownHUDRiderPart::~tUnknownHUDRiderPart()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tUnknownHUDRiderPart", func_0020EB50);
+INCLUDE_ASM("_Unknown/tUnknownHUDRiderPart", func_0020EB50__20tUnknownHUDRiderPartRC5tRectT1);
 
 INCLUDE_ASM("_Unknown/tUnknownHUDRiderPart", func_0020EC18__20tUnknownHUDRiderPartRC5tRectT1);
