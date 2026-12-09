@@ -690,15 +690,17 @@ void STREAM_setgreedystate(int handle, int greedy)
 INCLUDE_ASM("realcore/file/cmn/stream", STREAM_taphandle);
 #ifdef SKIP_ASM
 // The handle of the stream's tap number `tapnum` (1-based); 0 when there is no such tap.
-// 85.0%: same behaviour; the original branches over the "no such tap" return (docs/problematic_functions.md).
 int STREAM_taphandle(int handle, int tapnum)
 {
     STREAMHEADERtag* stream;
     TAPSTRUCTtag* tap;
-    if (validatehandle(handle, &stream, &tap) == 0 && tapnum > 0) {
-        return stream->taps < tapnum ? 0 : (int)&stream->tap[tapnum - 1];
+    if (validatehandle(handle, &stream, &tap) != 0) {
+        return 0;
     }
-    return 0;
+    if (tapnum <= 0 || stream->taps < tapnum) {
+        return 0;
+    }
+    return (int)&stream->tap[tapnum - 1];
 }
 #endif
 
