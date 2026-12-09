@@ -30,6 +30,91 @@ struct tUnknownHUDRiderPart {
 extern int D_004A2768; // set while the parts' icons and font are loaded; cleared with the last instance
 extern int D_004A276C; // number of live tUnknownHUDRiderPart instances
 
+// The HUD elements: the index into a layout table of tHUDDef (D_004768B0 one player, D_004773F0 split screen,
+// 80 entries each). PSP names (gHUD1P has 92), placed by aligning the two tables in order: the matched entries
+// have the same sizes and colours and the PS2 draw layer is the PSP's minus 6 (minus 17 for the uber build
+// pips). renderRank (24), renderWipeoutMeter (54, 55) and renderFinishMessage (66, 27) read the same elements
+// as their PSP versions.
+// Slots placed by position only are left unnamed with a comment. See ~/worker-tools/notes/enums/eHUDDef.md.
+enum eHUDDef {
+    kHUD_Bonus = 0,
+    kHUD_EarnCollectible,
+    kHUD_EarnCombo,
+    // 0x3..0x7: PS2 only
+    kHUD_CountGo = 8,
+    kHUD_Count1,
+    kHUD_Count2,
+    kHUD_Count3,
+    kHUD_Frag,
+    // 13: likely kHUD_ComboPotential (order, layer and scale only)
+    kHUD_BonusPotential = 14,
+    kHUD_BonusPotentialDesc,
+    kHUD_TrickLevel,
+    kHUD_TotalPts,
+    kHUD_PotentialPts,
+    kHUD_LosePts0,
+    kHUD_LosePts1,
+    kHUD_EarnPts,
+    kHUD_EarnRepPts,
+    // 23: likely kHUD_Medal (order, layer and colour only)
+    kHUD_Rank = 24, // renderRank uses it, as the PSP renderRank uses kHUD_Rank
+    // 25: likely kHUD_Speed (order, layer and colour only)
+    kHUD_Time = 26,
+    kHUD_TimeExpired,
+    kHUD_TrickMultiplier,
+    // 29: likely kHUD_Trick (order and layer only)
+    kHUD_UberBuild0 = 30,
+    kHUD_UberBuild0Bkgd,
+    kHUD_UberBuild1,
+    kHUD_UberBuild1Bkgd,
+    kHUD_UberBuild2,
+    kHUD_UberBuild2Bkgd,
+    kHUD_UberBuild3,
+    kHUD_UberBuild3Bkgd,
+    kHUD_UberBuild4,
+    kHUD_UberBuild4Bkgd,
+    kHUD_UberBuild5,
+    kHUD_UberBuild5Bkgd,
+    kHUD_UberBuild6,
+    kHUD_UberBuild6Bkgd,
+    kHUD_UberBuild7,
+    kHUD_UberBuild7Bkgd,
+    kHUD_UberBuild8,
+    kHUD_UberBuild8Bkgd,
+    kHUD_MissionMeter1,
+    kHUD_MissionMeter2,
+    kHUD_MissionMeter3,
+    kHUD_MissionTrick,
+    // 52: PS2 only
+    kHUD_WipeOutRecoverMsg = 53,
+    kHUD_WipeOutRecoverMeter,
+    kHUD_WipeOutRecoverMeterHelp,
+    // 0x38..0x39: PS2 only
+    kHUD_MissionSuccessText = 58,
+    // 59: PS2 only
+    kHUD_RadioBig = 60,
+    // 61: PS2 only
+    kHUD_Message = 62,
+    kHUD_NetStatus,
+    kHUD_CheckpointText,
+    kHUD_TimeBonusText,
+    kHUD_Finish,
+    kHUD_NetCountdownStart,
+    kHUD_NetCountdown,
+    kHUD_MissionIndicator,
+    kHUD_TrickStyle,
+    kHUD_EndOfRaceTitle,
+    kHUD_EndOfRaceTimer,
+    kHUD_UberHelpText,
+    kHUD_OppScorePointDiffTitle,
+    kHUD_OppScorePointDiffValue,
+    kHUD_MonsterTrick,
+    kHUD_NISSkipMessage,
+    kHUD_WrongWay,
+    kHUD_Switch,
+    kHUD_Num = 80,
+};
+
 // The single player heads-up display (PSP and July 17 name). Only what decompiled code uses is declared.
 class cOVStateHUD1P : public cUIState {
 public:
