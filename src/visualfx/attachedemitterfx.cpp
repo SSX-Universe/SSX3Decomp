@@ -1,5 +1,7 @@
 #include "common.h"
 #include "visualfx/attachedemitterfx.h"
+#include "visualfx/boardwakefx.h"
+#include "visualfx/splashfx.h"
 #include "bx/memman.h"
 #include "ai/rider.h"
 #include "ai/rideranim.h"
@@ -115,6 +117,112 @@ void cAttachedEmitterFX::func_002F1A00()
 #endif
 
 INCLUDE_ASM("visualfx/attachedemitterfx", func_002F1A08__FPv);
+#ifdef SKIP_ASM
+// Updates the emitters of a cAttachedEmitterFX (fx): each moves to its bone (plus its type's offset, turned by the
+// bone) and emits when it isn't stopped, the rider's speed is in its type's range (km/h) and its chance and noise
+// pulse allow. Bones 23 and 24 sit 75 to either side; bone 25 is spread at random and sets UnknownA0.
+void func_002F1A08(void* data)
+{
+    cAttachedEmitterFX* fx = static_cast<cAttachedEmitterFX*>(data);
+    if (!fx->mBonesFound) {
+        fx->func_002F22C8();
+    }
+    t4Vector velocity = t4Vector::Zero;
+    fx->UnknownA0 = 0;
+    t4Vector normal;
+    normal.x = 0.0f;
+    normal.y = 0.0f;
+    normal.z = 1.0f;
+    normal.w = 1.0f;
+    if (fx->mRider) {
+        velocity = fx->mRider->getVelocity();
+        normal = fx->mRider->getGroundNormal();
+    }
+    float speed = ~velocity;
+    for (int i = 0; i < 10; i++) {
+        int emit = 0;
+        if (!fx->mEmitters[i]) {
+            continue;
+        }
+        tUnknownAttachedEmitterType* type = fx->mEmitters[i]->mType;
+        if (fx->mEmitters[i]->Unknown204 == 0 && type->MinSpeed * 27.777779f <= speed &&
+            speed <= type->MaxSpeed * 27.777779f) {
+            emit = 1;
+        }
+        if (type->Chance < 0.99f && type->Chance < FXRand(1.0f)) {
+            emit = 0;
+        }
+        if (type->Pulse < 0.99f) {
+            fx->mEmitters[i]->Unknown208 += type->PulseRate * 0.016666668f;
+            if (fx->mEmitters[i]->Unknown208 >= 4.0f) {
+                fx->mEmitters[i]->Unknown208 -= 4.0f;
+            }
+            if (type->Pulse < (perlinNoise(fx->mEmitters[i]->Unknown208, 3) + 1.0f) * 0.5f) {
+                emit = 0;
+            }
+        }
+        const t4Matrix& bone = fx->mAnimModel->SkelMatrices[fx->mBoneIndices[fx->mEmitters[i]->Unknown200]];
+        t4Vector position = bone.getOffset();
+        {
+            float x = type->OffsetX;
+            float y = type->OffsetY;
+            float z = type->OffsetZ;
+            t4Vector offset;
+            offset.x = x;
+            offset.y = y;
+            offset.z = z;
+            offset.w = 1.0f;
+            int bone = fx->mEmitters[i]->Unknown200;
+            // Set in each arm that uses it, as in DevvyDont: retail loads the 75 in each arm (x + 75.0f directly is
+            // 97.52%).
+            float side;
+            if (bone == 25) {
+                fx->UnknownA0 = 1;
+                float spreadX = FXRand(-85.0f, 85.0f);
+                float spreadZ = FXRand(-14.0f, 14.0f);
+                offset.x = x + spreadX;
+                offset.z = z + spreadZ;
+            } else if (bone == 23) {
+                side = 75.0f;
+                offset.x = x + side;
+            } else if (bone == 24) {
+                side = 75.0f;
+                offset.x = x - side;
+            }
+            offset.x *= fx->mAnimModel->ScaleVect.x;
+            offset.y *= fx->mAnimModel->ScaleVect.y;
+            offset.z *= fx->mAnimModel->ScaleVect.z;
+            if (offset.x != 0.0f || offset.y != 0.0f || offset.z != 0.0f) {
+                t4Matrix boneMatrix = fx->mAnimModel->SkelMatrices[fx->mBoneIndices[fx->mEmitters[i]->Unknown200]];
+                boneMatrix.setOffset(t4Vector::Zero);
+                offset = boneMatrix * offset;
+                position += offset;
+            }
+        }
+        if (emit) {
+            t4Vector emitVelocity =
+                velocity * type->VelScale + normal * type->NormalScale + normal * type->NormalSpeedScale * speed;
+            if (type->DirX != 0.0f || type->DirY != 0.0f || type->DirZ != 0.0f) {
+                t4Matrix boneMatrix = fx->mAnimModel->SkelMatrices[fx->mBoneIndices[fx->mEmitters[i]->Unknown200]];
+                boneMatrix.setOffset(t4Vector::Zero);
+                float x = type->DirX;
+                float y = type->DirY;
+                float z = type->DirZ;
+                t4Vector direction;
+                direction.x = x;
+                direction.y = y;
+                direction.z = z;
+                direction.w = 1.0f;
+                direction = boneMatrix * direction;
+                emitVelocity += direction;
+            }
+            fx->mEmitters[i]->updateBASE(&position, &emitVelocity, true, 0.016666668f);
+        } else {
+            fx->mEmitters[i]->updateBASE(&position, 0, false, 0.016666668f);
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("visualfx/attachedemitterfx", func_002F2088__18cAttachedEmitterFX);
 #ifdef SKIP_ASM
