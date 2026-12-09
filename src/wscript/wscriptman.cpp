@@ -1748,7 +1748,6 @@ void cWScriptMan::readReplayProcessList(cProcessList& list, cReplayFramePtr* fra
 
 INCLUDE_ASM("wscript/wscriptman", checkGate__11cWScriptManG11tResourceIDN21);
 #ifdef SKIP_ASM
-// 95.75%: the second lookup's shape and some registers. See docs/problematic_functions.md.
 // How the current being stands to the gate instance gate between from and to (either may be invalid):
 // 1 while it is intersecting, 0 while it is near enough to the gate, otherwise -1.
 int cWScriptMan::checkGate(tResourceID from, tResourceID gate, tResourceID to)
@@ -1774,28 +1773,23 @@ int cWScriptMan::checkGate(tResourceID from, tResourceID gate, tResourceID to)
 
     float distance;
     float limit;
-    float factor;
     if (fromInstance) {
-        factor = 1.1f;
         distance = ~(position - fromInstance->m_fmTransform.getOffset());
-        limit = ~(gateInstance->m_fmTransform.getOffset() - fromInstance->m_fmTransform.getOffset()) * factor;
+        limit = ~(gateInstance->m_fmTransform.getOffset() - fromInstance->m_fmTransform.getOffset()) * 1.1f;
     } else {
-        factor = 1.5f;
         distance = ~(position - gateInstance->m_fmTransform.getOffset());
-        limit = ~(toInstance->m_fmTransform.getOffset() - gateInstance->m_fmTransform.getOffset()) * factor;
+        limit = ~(toInstance->m_fmTransform.getOffset() - gateInstance->m_fmTransform.getOffset()) * 1.5f;
     }
     if (distance <= limit) {
         return 0;
     }
 
     if (toInstance) {
-        factor = 1.1f;
-        distance = ~(position - toInstance->m_fmTransform.getOffset());
-        limit = ~(toInstance->m_fmTransform.getOffset() - gateInstance->m_fmTransform.getOffset()) * factor;
-    } else {
-        factor = 1.5f;
         distance = ~(position - gateInstance->m_fmTransform.getOffset());
-        limit = ~(gateInstance->m_fmTransform.getOffset() - fromInstance->m_fmTransform.getOffset()) * factor;
+        limit = ~(toInstance->m_fmTransform.getOffset() - gateInstance->m_fmTransform.getOffset()) * 1.1f;
+    } else {
+        distance = ~(position - gateInstance->m_fmTransform.getOffset());
+        limit = ~(gateInstance->m_fmTransform.getOffset() - fromInstance->m_fmTransform.getOffset()) * 1.5f;
     }
     if (distance <= limit) {
         return 0;
