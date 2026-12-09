@@ -5230,6 +5230,7 @@ updateStreamLoading__5cGame = 0x00244A40; //type:func
 updateUI__5cGame = 0x00244B48; //type:func
 updateAI__5cGame = 0x00244E60; //type:func
 preUpdateOnline__5cGame = 0x00245118; //type:func
+updateVibration__5cGame = 0x002451B0; //type:func
 _$_19cFEStateProgressive = 0x00245228; //type:func descriptive
 onCreateScreen__19cFEStateProgressive = 0x00245248; //type:func
 onWidgetEvent__19cFEStateProgressiveP8cUIThingUi = 0x002452D8; //type:func
