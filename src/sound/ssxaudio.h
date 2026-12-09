@@ -513,11 +513,9 @@ public:
     /* 0x5FD4 */ int mInBigChallenge; // PSP name; while this or the next is set, func_0028D630 ignores music codes
     /* 0x5FD8 */ int mBigChallengeStarting; // PSP name
     /* 0x5FDC */ int mUberSpinHandle; // PSP 0x7B8
-    /* 0x5FE0 */ int Unknown5FE0;
-    /* 0x5FE4 */ int Unknown5FE4;
-    /* 0x5FE8 */ short mBoostBarFlash[2]; // per view: set to 0x1000 by BoostBar for a local human rider
-    /* 0x5FEC */ int Unknown5FEC;
-    /* 0x5FF0 */ int Unknown5FF0;
+    /* 0x5FE0 */ int mBoostBarPreviousValue[2]; // PSP 0x7BC; per rider, the boost bar in tenths
+    /* 0x5FE8 */ unsigned short mBoostBarPitchMult[2]; // PSP 0x7C4; per view, set to 0x1000 by BoostBar
+    /* 0x5FEC */ int mUberSecPreviousValue[2]; // PSP 0x7C8; per rider, the uber time in half seconds
     /* 0x5FF4 */ char Unknown5FF4[0xC];
     /* 0x6000 */ t4Vector mAvalancheHitPositions[3]; // PSP name (PSP 0x7E0); makes cSSXAudio 16-byte aligned (size 0x7780)
     /* 0x6030 */ int Unknown6030[3];
