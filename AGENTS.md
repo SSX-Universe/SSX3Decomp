@@ -122,6 +122,7 @@ or another agent, will review everything listed there.
     (2) The SDK build links real Sony libraries instead: the release closest to retail's 2.7.0/2.7.1 that can
     be found. Of the copies tested so far, that is Tool-Libs 2.4.2 with the tlib_250–255 patches layered in
     order, which leaves 34 linked objects identical and 12 different. So this path is a straight build of the
-    game from source, not a byte-identical one, unless an exact 2.7.x release turns up. The repository ships
-    none of the SDK files; a setup script fetches the needed archives from the Internet Archive and unpacks the
-    EE libraries for this path.
+    game from source, not a byte-identical one, unless an exact 2.7.x release turns up. The user supplies the
+    SDK files themselves, as a single zip dropped into a git-ignored tools folder. A setup script checks the
+    zip's hashes and unpacks the EE libraries for this path. The repository ships none of the SDK files and
+    doesn't link to or automate any download of them.
