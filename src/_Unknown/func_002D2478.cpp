@@ -5,7 +5,7 @@ INCLUDE_ASM("_Unknown/func_002D2478", func_002D2478);
 #ifdef SKIP_ASM
 // Writes a word / a byte to the stream (unnamed). Return the bytes written.
 extern "C" int func_002D2210(char** stream, unsigned int value);
-extern "C" int func_002D23C8(char** stream, char value);
+int func_002D23C8(char** stream, char value);
 
 // Writes a counted byte array to a comm stream (the writer of get_data; unnamed). Returns the bytes written.
 extern "C" int func_002D2478(char** stream, tUnknownCommDataArray*& data)
