@@ -860,13 +860,6 @@ do-while, a `none = -1` local before the pointer) gets the -1 first but swaps v0
 count-down counter (99.06%); every walking-pointer form (comma for-init, `while (--i >= 0)`) keeps retail's registers
 and loads the -1 after the pointer (99.56%). The three loads land in fixed slots; which register the second and third
 get follows their order.
-## visualfx/boardwakefx: `fillCurrentSeg__12cBoardWakeFXRC8t4VectorT1f` (89.4%)
-
-Same instructions and size; the difference is the stack frame. Retail's frame is 0x20 bigger: the two 16-byte temporaries
-of the angle-correction expression (`-mForward * ~Velocity` and `-Velocity`) keep their slots for the rest of the function,
-so every later VU0 temporary sits 0x20 higher, and three constant loads (mSpeed, 0.85, 1.0) are scheduled earlier. Tried:
-a named correction local, named forward and velocity locals, a length local, a named product local (89.44% at best).
-Retry after the pending vector.h operator changes (#3223) land.
 ## visualfx/boardwakefx: `render__12cBoardWakeFX` (97.8%)
 
 Same instructions and order apart from the two copies of the line count. Retail keeps `mNumWakeLines` in two registers
