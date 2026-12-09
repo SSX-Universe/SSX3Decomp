@@ -9,14 +9,14 @@ typedef struct {
     unsigned char Unknown30;
 } tUnknown0050A8E8;
 
-extern tUnknown0050A8E8 D_0050A8E8;
+extern tUnknown0050A8E8 sndgs;
 void SNDVOICEI_free__Fi(int voice);
 
 // Frees a voice given by its index within the group.
 void func_003C0BE8(int index)
 {
-    index += D_0050A8E8.Unknown30;
-    index += D_0050A8E8.Unknown2F;
+    index += sndgs.Unknown30;
+    index += sndgs.Unknown2F;
     SNDVOICEI_free__Fi(index);
 }
 #endif

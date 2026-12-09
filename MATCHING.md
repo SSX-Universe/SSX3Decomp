@@ -11,12 +11,12 @@ Snapshot as of 2026-12-09.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 12,727 | 90.49% |
-| Partial | 387 | 2.75% |
-| Not started | 951 | 6.76% |
+| Matching | 12,728 | 90.49% |
+| Partial | 389 | 2.77% |
+| Not started | 948 | 6.74% |
 | **Total** | **14,065** | |
 
-Code matched: 2,174,120 of 3,138,796 bytes (69.27%).
+Code matched: 2,174,240 of 3,138,796 bytes (69.27%).
 
 Not counted above: 1,041 functions (194,708 bytes) in asm segments with no source file. They are the Sony SDK libraries, the toolchain's libc and libgcc, and hand-written assembly, which stay asm (see the roadmap in AGENTS.md).
 
@@ -1007,6 +1007,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_UnknownLib/func_003BECA0` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003C0B10` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003C0BE8` | 1 | 0 | 0 | 1 |
+| `_UnknownLib/func_003C0C18` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003C1578` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003C15D8` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003C1980` | 1 | 0 | 0 | 1 |
@@ -1030,6 +1031,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_UnknownLib/func_003C4A38` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003C4AF8` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003C4D78` | 1 | 0 | 0 | 1 |
+| `_UnknownLib/func_003C4E50` | 0 | 1 | 0 | 1 |
 | `_UnknownLib/func_003C5068` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003C5128` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003C51E0` | 1 | 0 | 0 | 1 |
@@ -1068,6 +1070,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_UnknownLib/func_003C5ED0` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003C5F18` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003C5FD0` | 1 | 0 | 0 | 1 |
+| `_UnknownLib/func_003C6158` | 0 | 1 | 0 | 1 |
 | `_UnknownLib/func_003C6240` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003C6278` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003C6288` | 1 | 0 | 0 | 1 |
@@ -6439,11 +6442,15 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_003C0BE8` | Matching | 99.17% | 48 |
+| `func_003C0BE8` | Matching | 100.00% | 48 |
 
 ### `_UnknownLib/func_003C0C18`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `SNDPLATFORM_getvoicerange(int, int *, int *)` | Matching | 100.00% | 120 |
 
 ### `_UnknownLib/func_003C0C90`
 
@@ -6483,7 +6490,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_003C1980` | Matching | 89.00% | 40 |
+| `func_003C1980` | Matching | 90.00% | 40 |
 
 ### `_UnknownLib/func_003C19A8`
 
@@ -6731,7 +6738,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_UnknownLib/func_003C4E50`
 
-0 matching, 0 partial, 1 not started (1 total)
+0 matching, 1 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `SNDPLATFORM_memlimits(int, int)` | Partial | 45.07% | 120 |
 
 ### `_UnknownLib/func_003C4EC8`
 
@@ -7059,7 +7070,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_UnknownLib/func_003C6158`
 
-0 matching, 0 partial, 1 not started (1 total)
+0 matching, 1 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `SNDI_validrendermode(int*, SNDIPATCHHEADER*)` | Partial | 78.00% | 232 |
 
 ### `_UnknownLib/func_003C6240`
 
@@ -7967,7 +7982,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_003CE0E0` | Matching | 99.29% | 56 |
+| `func_003CE0E0` | Matching | 100.00% | 56 |
 
 ### `_UnknownLib/func_003CE118`
 

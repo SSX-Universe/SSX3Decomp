@@ -17,15 +17,15 @@ typedef struct {
     tUnknownEntry* Unknown1F0;
 } tUnknown0050A8E8;
 
-extern tUnknown0050A8E8 D_0050A8E8;
+extern tUnknown0050A8E8 sndgs;
 
 // Looks an entry up by its index within the group and returns the index it redirects to (itself when it has none).
 int func_003CE0E0(int index)
 {
     tUnknownEntry* entry;
-    index += D_0050A8E8.Unknown30;
-    index += D_0050A8E8.Unknown2F;
-    entry = &D_0050A8E8.Unknown1F0[index];
+    index += sndgs.Unknown30;
+    index += sndgs.Unknown2F;
+    entry = &sndgs.Unknown1F0[index];
     return entry->Unknown28 == -1 ? index : entry->Unknown28;
 }
 #endif
