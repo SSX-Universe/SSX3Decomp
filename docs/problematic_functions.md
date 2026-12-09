@@ -962,6 +962,11 @@ tQuaternion&) constructor. tPose has no constructors here (adding them changes e
 in pose.Q through a tquat reference, aggregate initialisation, a separate position local, and two poses (99.03% for
 onUpdate, but a 0x20 bigger frame). These needed tquat::operator* as non-volatile asm with a "memory" clobber: with
 the volatile form retail's argument setup for the next fSinCos could not move above the VU0 block.
+2026-12-09 (opus-2, CharSelect): with the PSP ctor `tPose(const t4Vector&, const tQuaternion&) : P(p), Q(q) {}` added
+to vector.h (the PSP has it): the pose built after the three rotations 83.29%; from a position local 96.44% (either
+declaration order); built before them with Q reassigned 96.01%; built with an identity tQuaternion and turned in place
+through a `tQuaternion&` to pose.Q 94.47% (90.9% with position or identity locals). None beats 98.95%, so vector.h is
+unchanged.
 
 ## ai/motion/groundmotion: setupGroundVectors__13cGroundMotionR14tIntersectInfoRf (97.68%)
 
