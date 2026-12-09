@@ -1,3 +1,4 @@
+// Out-of-line copies of the inlines in scriptentity.h (see docs/decomp_workflow.md, "Inline copies").
 // Out-of-line copies of the inlines in scripter/scriptentity.h (see src/inline/README.md).
 #include "common.h"
 #ifdef SKIP_ASM

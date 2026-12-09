@@ -1,5 +1,6 @@
 #ifndef AI_MOTION_AIRMOTION_H
 #define AI_MOTION_AIRMOTION_H
+#pragma interface
 
 #include "common.h"
 #include "ai/riderstates.h"

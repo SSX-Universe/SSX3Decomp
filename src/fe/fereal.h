@@ -99,4 +99,19 @@ inline cGameConnMan* cRealFE::getGameConnMan()
     return &GameConnMan;
 }
 
+
+// Out-of-line copies in inline/fereal_1E0740 (#pragma implementation).
+
+inline tUnknownFEUISound::~tUnknownFEUISound()
+{
+}
+
+inline void tUnknownFEUISound::soundInitialize()
+{
+}
+
+inline void tUnknownFEUISound::soundShutdown()
+{
+}
+
 #endif /* FE_FEREAL_H */

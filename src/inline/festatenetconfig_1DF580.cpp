@@ -1,5 +1,5 @@
 // Out-of-line copies of the inlines in festatenetconfig.h (see docs/decomp_workflow.md, "Inline copies"). In retail they
-// follow inline/festateruleselect_1DF4E8.
+// follow inline/festateruleselect_1DF3E0.
 #include "common.h"
 #ifdef SKIP_ASM
 #pragma implementation "festatenetconfig.h"

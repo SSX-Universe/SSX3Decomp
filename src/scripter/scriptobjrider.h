@@ -45,4 +45,15 @@ public:
     /* 0x78 */ float mBaseRotZ;
 };
 
+
+// Out-of-line copies in inline/scriptobjrider_284878 (#pragma implementation).
+
+inline void cScriptObjRider::OnInSeqKeyEvent(cScriptPlayerEntity* pEntity, int type, float time, int key)
+{
+}
+
+inline void cScriptObjRider::OnInSeqUpdate(cScriptPlayerEntity* pEntity, int type, float time, float deltaTime, int frame)
+{
+}
+
 #endif /* SCRIPTER_SCRIPTOBJRIDER_H */

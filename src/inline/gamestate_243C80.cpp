@@ -1,5 +1,5 @@
 // Out-of-line copies of the inlines in gamestate.h (see docs/decomp_workflow.md, "Inline copies"). In retail they
-// follow _Unknown/func_00243C70.
+// follow inline/loadscreens_243AB8.
 #include "common.h"
 #ifdef SKIP_ASM
 #pragma implementation "gamestate.h"
@@ -75,3 +75,5 @@ INCLUDE_ASM("inline/gamestate_243C80", _$_14cGFPodiumState);
 INCLUDE_ASM("inline/gamestate_243C80", __14cGFPodiumState);
 
 INCLUDE_ASM("inline/gamestate_243C80", _$_19cGFReplayStartState);
+
+INCLUDE_ASM("inline/gamestate_243C80", __19cGFReplayStartState);

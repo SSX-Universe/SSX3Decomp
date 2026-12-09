@@ -1,6 +1,7 @@
+// Out-of-line copies of the inlines in uisound.h, uiengine.h, uiinput.h (see docs/decomp_workflow.md, "Inline copies").
 // Out-of-line copies of the inlines in ui/uisound.h, ui/uiengine.h and ui/uiinput.h (see docs/decomp_workflow.md,
 // "Inline copies"): the default virtuals of cUISoundInterface, cUICustomInterface and cUIInput, and
-// cUILocaleInterface::setTextNumCharFlag. In retail they follow _Unknown/cFEStateStats_1E0E98.
+// cUILocaleInterface::setTextNumCharFlag. In retail they follow inline/festatenetmainmenu_1E0E98.
 #include "common.h"
 #ifdef SKIP_ASM
 #pragma implementation "uisound.h"

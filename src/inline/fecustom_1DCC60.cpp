@@ -1,5 +1,6 @@
+// Out-of-line copies of the inlines in fecustom.h (see docs/decomp_workflow.md, "Inline copies").
 // cFECustom's default constructor, destructor and onUpdate, emitted with the front end's vtables. In retail
-// they follow _Unknown/cUILocaleInterface.
+// they follow inline/uiengine_1DCBD8.
 #include "common.h"
 #ifdef SKIP_ASM
 #pragma implementation "fecustom.h"

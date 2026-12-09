@@ -1,6 +1,8 @@
 #ifndef FE_FESTATENETHELPPOPUP_H
 #define FE_FESTATENETHELPPOPUP_H
 
+#pragma interface
+
 #include "common.h"
 #include "ui/uistate.h"
 
@@ -55,5 +57,41 @@ public:
     /* 0x0F4 */ t2Vector mtObjectInitialPos[7];
     /* 0x12C */ char Unknown12C[0x14]; // not used by any decompiled code yet; size 0x140
 };
+
+
+// Out-of-line copies in inline/festatenethelppopup_1DF900 (#pragma implementation).
+
+inline cFEStateNetHelpPopup::cFEStateNetHelpPopup() : cUIState(0)
+{
+}
+
+inline cFEStateNetHelpPopup::~cFEStateNetHelpPopup()
+{
+}
+
+inline bool cFEStateNetHelpPopup::onLoseTransition()
+{
+    return true;
+}
+
+inline void cFEStateNetHelpPopup::setScreenName(unsigned int stringID)
+{
+    muiScreenName = stringID;
+}
+
+inline void cFEStateNetHelpPopup::setBottomText(unsigned int stringID)
+{
+    muiBottomText = stringID;
+}
+
+inline void cFEStateNetHelpPopup::setReferEventsToParent(int refer)
+{
+    mbReferEventsToParent = refer;
+}
+
+inline int cFEStateNetHelpPopup::getReferEventsToParent()
+{
+    return mbReferEventsToParent;
+}
 
 #endif /* FE_FESTATENETHELPPOPUP_H */

@@ -1,6 +1,8 @@
 #ifndef FE_FESTATERELOGIN_H
 #define FE_FESTATERELOGIN_H
 
+#pragma interface
+
 #include "common.h"
 #include "fe/festatenetcreate.h"
 
@@ -19,5 +21,19 @@ public:
     virtual int func_001A8E40(int event, void* data);
     virtual void func_001BF378(cUIState* popup, unsigned int event);
 };
+
+
+// Out-of-line copies in inline/festatenetmainmenu_1E0E98 (#pragma implementation).
+
+inline cFEStateRelogin::cFEStateRelogin() : cFEStateLogin(0) {}
+
+inline cFEStateRelogin::~cFEStateRelogin()
+{
+}
+
+inline bool cFEStateRelogin::onLoseTransition()
+{
+    return true;
+}
 
 #endif /* FE_FESTATERELOGIN_H */

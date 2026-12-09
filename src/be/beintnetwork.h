@@ -3,6 +3,7 @@
 
 #pragma interface
 #include "common.h"
+#include "string.h"
 #include "be/beintplayer.h"
 #include "be/belibrary.h"
 #include "be/berules.h"
@@ -83,5 +84,168 @@ public:
     // PSP name and order (after backupCharProfile); like the PSP it starts with cBEProfileLib's restoreCharProfile.
     void restoreCharProfile(int player);
 };
+
+
+// Out-of-line copies in inline/beintnetwork_15C250 (#pragma implementation).
+
+inline void cBENetworkInterface::purgeInterface()
+{
+    operator delete(instance);
+    instance = 0;
+}
+
+inline void cBENetworkInterface::setIsNetworkGame(bool value)
+{
+    networkOpt.bIsNetworkGame = value;
+}
+
+inline void cBENetworkInterface::setIsRankedGame(bool value)
+{
+    networkOpt.bIsRankedGame = value;
+}
+
+inline void cBENetworkInterface::setIsHost(bool value)
+{
+    networkOpt.bIsHost = value;
+}
+
+inline void cBENetworkInterface::setPort(int port)
+{
+    networkOpt.iPort = port;
+}
+
+inline int cBENetworkInterface::getPort() const
+{
+    return networkOpt.iPort;
+}
+
+inline void cBENetworkInterface::setLatency(float latency)
+{
+    networkOpt.fLatency = latency;
+}
+
+inline float cBENetworkInterface::getLatency() const
+{
+    return networkOpt.fLatency;
+}
+
+inline void cBENetworkInterface::setPlayerID(int id)
+{
+    networkOpt.nPlayerID = id;
+}
+
+inline int cBENetworkInterface::getPlayerID() const
+{
+    return networkOpt.nPlayerID;
+}
+
+inline void cBENetworkInterface::setHostName(const char* text)
+{
+    strcpy(networkOpt.strHostName, text);
+}
+
+inline const char* cBENetworkInterface::getHostName() const
+{
+    return networkOpt.strHostName;
+}
+
+inline void cBENetworkInterface::setGameName(const char* text)
+{
+    strcpy(networkOpt.strGameName, text);
+}
+
+inline const char* cBENetworkInterface::getGameName() const
+{
+    return networkOpt.strGameName;
+}
+
+inline void cBENetworkInterface::setPassword(const char* text)
+{
+    strcpy(networkOpt.strPassword, text);
+}
+
+inline const char* cBENetworkInterface::getPassword() const
+{
+    return networkOpt.strPassword;
+}
+
+inline void cBENetworkInterface::setNetworkActive(bool value)
+{
+    instance->bIsActive = value;
+}
+
+inline void cBENetworkInterface::func_0015C3D8(int value)
+{
+    networkOpt.Unknown328 = value;
+}
+
+inline int cBENetworkInterface::func_0015C3E8() const
+{
+    return networkOpt.Unknown328;
+}
+
+inline void cBENetworkInterface::func_0015C3F8(int value)
+{
+    networkOpt.Unknown32C = value;
+}
+
+inline int cBENetworkInterface::func_0015C408() const
+{
+    return networkOpt.Unknown32C;
+}
+
+inline void cBENetworkInterface::func_0015C418(const tUnknownNetworkRecord& record)
+{
+    networkOpt.Unknown330 = record;
+}
+
+inline const tUnknownNetworkRecord* cBENetworkInterface::func_0015C4D0() const
+{
+    return &networkOpt.Unknown330;
+}
+
+inline void cBENetworkInterface::func_0015C4E0(const tUnknownNetworkRecord& record)
+{
+    networkOpt.Unknown3DC = record;
+}
+
+inline const tUnknownNetworkRecord* cBENetworkInterface::func_0015C598() const
+{
+    return &networkOpt.Unknown3DC;
+}
+
+inline char* cBENetworkInterface::func_0015C5A8()
+{
+    return networkOpt.Unknown498;
+}
+
+inline char* cBENetworkInterface::func_0015C5B8()
+{
+    return networkOpt.Unknown488;
+}
+
+inline void cBENetworkInterface::setOpponentAttributes(const unsigned char* attributes)
+{
+    memcpy(networkOpt.oppCharacterAttributes, attributes, 7);
+}
+
+inline const unsigned char* cBENetworkInterface::getOpponentAttributes() const
+{
+    return networkOpt.oppCharacterAttributes;
+}
+
+inline int cBENetworkInterface::getRankedGameCharacterLevel()
+{
+    return 8;
+}
+
+inline int cBENetworkInterface::getOverallOpponentLevel() const
+{
+    int total = 0;
+    for (int i = 0; i < 7; i++) {
+        total += networkOpt.oppCharacterAttributes[i];
+    }
+    return total / 35;
+}
 
 #endif /* BE_BEINTNETWORK_H */

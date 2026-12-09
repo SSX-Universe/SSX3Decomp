@@ -29,7 +29,7 @@ public:
 };
 
 
-// Out-of-line copies in inline/festateeventselect_1DE528 (#pragma implementation).
+// Out-of-line copies in inline/festateeventselect_1DE4E8 (#pragma implementation).
 
 inline cFEStateEventSelect::~cFEStateEventSelect()
 {

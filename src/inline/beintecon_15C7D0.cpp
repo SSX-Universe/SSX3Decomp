@@ -1,5 +1,5 @@
 // Out-of-line copies of the inlines in beintecon.h (see docs/decomp_workflow.md, "Inline copies"). In retail they
-// follow inline/beintscore_15C7C0.
+// follow inline/beintscore_15C738.
 #include "common.h"
 #ifdef SKIP_ASM
 #pragma implementation "beintecon.h"

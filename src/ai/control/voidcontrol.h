@@ -1,5 +1,6 @@
 #ifndef AI_CONTROL_VOIDCONTROL_H
 #define AI_CONTROL_VOIDCONTROL_H
+#pragma interface
 
 #include "common.h"
 #include "ai/riderstates.h"

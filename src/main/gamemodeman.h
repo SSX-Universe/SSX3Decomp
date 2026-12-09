@@ -263,7 +263,7 @@ public:
 void func_0023C770(int* values, int count);
 
 
-// Out-of-line copies in inline/gamemodeman_2444D8 (#pragma implementation).
+// Out-of-line copies in inline/game_244240 (#pragma implementation).
 
 inline void cGameModeHandler::init()
 {
@@ -296,16 +296,12 @@ inline void cGameModeHandler::readFromReplayFrame(cReplayFramePtr* frame)
 }
 
 
-// Out-of-line copies in inline/game_244560 (#pragma implementation).
-
 inline cGMFreestyleHandler::~cGMFreestyleHandler() {}
 
 inline cGMRaceHandler::~cGMRaceHandler() {}
 
 inline cGMMPRaceHandler::~cGMMPRaceHandler() {}
 
-
-// Out-of-line copies in inline/gamemodeman_2445F0 (#pragma implementation).
 
 inline cGMMPSlopeHandler::~cGMMPSlopeHandler() {}
 
@@ -318,19 +314,13 @@ inline void cGMMPSlopeHandler::readFromReplayFrame(cReplayFramePtr* frame)
 }
 
 
-// Out-of-line copies in inline/game_244630 (#pragma implementation).
-
 inline cGMFreerideHandler::~cGMFreerideHandler() {}
 
-
-// Out-of-line copies in inline/gamemodeman_244660 (#pragma implementation).
 
 inline cGMTimeHandler::~cGMTimeHandler()
 {
 }
 
-
-// Out-of-line copies in inline/game_244690 (#pragma implementation).
 
 inline cGMRivalTimeHandler::~cGMRivalTimeHandler() {}
 

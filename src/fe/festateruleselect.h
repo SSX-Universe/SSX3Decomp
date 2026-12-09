@@ -148,8 +148,6 @@ inline cBraggingRightsMenu::~cBraggingRightsMenu()
 }
 
 
-// Out-of-line copies in inline/festateruleselect_1DF4E8 (#pragma implementation).
-
 inline cFEStateBraggingRights::~cFEStateBraggingRights()
 {
 }

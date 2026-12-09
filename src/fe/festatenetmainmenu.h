@@ -237,4 +237,22 @@ inline cFEStateNetQuickMessages::~cFEStateNetQuickMessages()
 {
 }
 
+
+// Out-of-line copies in inline/festatenetmainmenu_1E0E98 (#pragma implementation).
+
+inline cFEStateStats::~cFEStateStats()
+{
+}
+
+inline void cFEStateStats::onMenuGainFocus(cUIGroup* group) {}
+
+inline cFEStateNetNews::~cFEStateNetNews()
+{
+}
+
+inline bool cFEStateNetNews::onLoseTransition()
+{
+    return true;
+}
+
 #endif /* FE_FESTATENETMAINMENU_H */

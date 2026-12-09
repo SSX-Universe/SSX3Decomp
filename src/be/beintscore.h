@@ -51,6 +51,9 @@ public:
     virtual void writeToReplayFrame(cReplayFramePtr* frame);
     virtual void readFromReplayFrame(cReplayFramePtr* frame);
     int getCurrentHighlightLevel(int highlight);
+    // PSP names, in the PSP declaration order (the constness of the first two is a guess).
+    bool isNewPersonalHighScore();
+    bool isNewTrackHighScore(); // a rider's mNewTrackHighScoreIndex is -1 when there is none
     int GetRiderNewTrackHighScoreIndex(int rider) const; // PSP name
     void processEventRiderStats(int iRider, const tRiderStats* riderStat, unsigned int uiScore);
     void processRiderRanking(int iRider, int iRank, unsigned int uiScore);
@@ -91,11 +94,25 @@ inline void cBEScoreInterface::purgeInterface()
 }
 
 
-// Out-of-line copies in inline/beintscore_15C7C0 (#pragma implementation).
-
 inline void cBEScoreInterface::setScoreActive(bool value)
 {
     instance->bIsActive = value;
+}
+
+
+inline bool cBEScoreInterface::isNewPersonalHighScore()
+{
+    return bNewHighScore[0] || bNewHighScore[1];
+}
+
+inline bool cBEScoreInterface::isNewTrackHighScore()
+{
+    return mNewTrackHighScoreIndex[0] >= 0 || mNewTrackHighScoreIndex[1] >= 0;
+}
+
+inline int cBEScoreInterface::GetRiderNewTrackHighScoreIndex(int rider) const
+{
+    return mNewTrackHighScoreIndex[rider];
 }
 
 #endif /* BE_BEINTSCORE_H */

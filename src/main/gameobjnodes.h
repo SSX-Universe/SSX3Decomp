@@ -46,7 +46,7 @@ public:
 };
 
 
-// Out-of-line copies in inline/gameobjnodes_244410 (#pragma implementation).
+// Out-of-line copies in inline/game_244240 (#pragma implementation).
 
 inline cVisualEffectsObjNode::~cVisualEffectsObjNode()
 {
@@ -63,8 +63,6 @@ inline void cVisualEffectsObjNode::render()
     VisualEffectsMan->render();
 }
 
-
-// Out-of-line copies in inline/gameobjnodes_2448E0 (#pragma implementation).
 
 inline cAIVisualEffectsObjNode::~cAIVisualEffectsObjNode()
 {

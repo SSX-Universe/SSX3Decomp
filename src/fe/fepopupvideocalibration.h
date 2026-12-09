@@ -1,6 +1,8 @@
 #ifndef FE_FEPOPUPVIDEOCALIBRATION_H
 #define FE_FEPOPUPVIDEOCALIBRATION_H
 
+#pragma interface
+
 #include "common.h"
 #include "ui/uistate.h"
 
@@ -20,5 +22,88 @@ public:
 
     /* 0x48 */ char Unknown048;
 };
+
+
+// Out-of-line copies in inline/fepopupvideocalibration_1DEB58 (#pragma implementation).
+// These use string literals, static data or other headers, so the real build (which links every function
+// from asm) only gets the declarations (docs/data_sections.md).
+#ifdef SKIP_ASM
+#include "ui/uiengine.h"
+#include "ui/uiscreen.h"
+#include "ui/uithread.h"
+#include "ui/uitext.h"
+#include "bx/hashname.h"
+#include "ui/uiinput.h"
+#include "ui/uisound.h"
+extern const char* D_004A1540[2]; // "brightps2", ...
+extern cUISoundInterface D_004A5A58; // the silent default sound interface
+
+inline cFEPopupVideoCalibration::~cFEPopupVideoCalibration()
+{
+}
+
+inline bool cFEPopupVideoCalibration::onGainTransition(bool firstTime)
+{
+    return true;
+}
+
+inline bool cFEPopupVideoCalibration::onLoseTransition()
+{
+    return true;
+}
+
+inline void cFEPopupVideoCalibration::onCreateScreen() {
+    cUIEngine* engine = mpEngine;
+    mpScreen = engine->addScreenByHashName(this, GetHashValue32("156thx"), 0);
+    if (mpScreen) {
+        mpScreen->playFrame(0, cUIThread::kTHREAD_PRIMARY);
+    }
+    cUIThing* thing = mpScreen->getObjectByHashName(GetHashValue32(D_004A1540[0]));
+    if (thing) {
+        thing->setVisible(true);
+    }
+    cUIText* text = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("Text0000")));
+    if (text) {
+        text->setUnicodeStringByID(GetHashValue32("kT_THXBrightness"));
+    }
+    Unknown048 = 0;
+}
+
+// The first press swaps the brightness image for the colour bars; the second closes the popup.
+inline bool cFEPopupVideoCalibration::onInputBegin(cUIInput* input)
+{
+    if (input->isNext()) {
+        if (Unknown048 == 0) {
+            cUIThing* thing = mpScreen->getObjectByHashName(GetHashValue32(D_004A1540[0]));
+            if (thing) {
+                thing->setVisible(false);
+            }
+            thing = mpScreen->getObjectByHashName(GetHashValue32(D_004A1540[1]));
+            if (thing) {
+                thing->setVisible(true);
+            }
+            cUIText* text = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("Text0000")));
+            if (text) {
+                text->setUnicodeStringByID(GetHashValue32("kT_THXBars"));
+            }
+            thing = mpScreen->getObjectByHashName(GetHashValue32("Text0001"));
+            if (thing) {
+                thing->setVisible(false);
+            }
+            Unknown048 = 1;
+        } else {
+            setPendingDelete(true);
+            setMode(7);
+        }
+        cUISoundInterface* sound = &D_004A5A58;
+        cUISoundInterface* engineSound = getEngine()->mpSound;
+        if (engineSound)
+            sound = engineSound;
+        if (sound)
+            sound->playSound(6);
+    }
+    return true;
+}
+#endif
 
 #endif /* FE_FEPOPUPVIDEOCALIBRATION_H */

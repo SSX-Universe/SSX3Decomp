@@ -1,4 +1,4 @@
-// Out-of-line copies of the inlines in feinput.h (see docs/decomp_workflow.md, "Inline copies"). In retail they
+// Out-of-line copies of the inlines in feinput.h, uiscreen.h (see docs/decomp_workflow.md, "Inline copies"). In retail they
 // follow inline/debugfe_1DCD00.
 #include "common.h"
 #ifdef SKIP_ASM

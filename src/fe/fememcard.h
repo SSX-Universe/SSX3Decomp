@@ -157,9 +157,100 @@ public:
 };
 
 
-// Out-of-line copies in inline/fememcard_1DDE18 (#pragma implementation).
+// Out-of-line copies in inline/fememcard_1DDD28 (#pragma implementation).
 
 inline cFEMemCard::cFEMemCard() : cOVState(0, (tOVStateEnum)0)
+{
+}
+
+
+inline bool cFEMemCard::isSavePressed()
+{
+    return mInstance->mIsSavePressed;
+}
+
+inline bool cFEMemCard::isLoadPressed()
+{
+    return mInstance->mIsLoadPressed;
+}
+
+inline bool cFEMemCard::isDeletePressed()
+{
+    return mInstance->mIsDeletePressed;
+}
+
+inline bool cFEMemCard::isCancelPressed()
+{
+    bool pressed = mInstance->mIsCancelPressed;
+    mInstance->mIsCancelPressed = false;
+    return pressed;
+}
+
+inline bool cFEMemCard::isOWPressed()
+{
+    return mInstance->mIsOverwriteOK;
+}
+
+inline bool cFEMemCard::isDeviceSelected()
+{
+    return mInstance->mIsProcessing;
+}
+
+inline bool cFEMemCard::isNextMCPressed()
+{
+    bool pressed = mInstance->mDoNextMemCard;
+    mInstance->mDoNextMemCard = false;
+    return pressed;
+}
+
+inline bool cFEMemCard::isPrevMCPressed()
+{
+    bool pressed = mInstance->mDoPrevMemCard;
+    mInstance->mDoPrevMemCard = false;
+    return pressed;
+}
+
+inline bool cFEMemCard::isFormatPressed()
+{
+    return mInstance->mIsFormatPressed;
+}
+
+inline bool cFEMemCard::callbackIsRetryPressed()
+{
+    bool pressed = mInstance->mIsRetryPressed;
+    mInstance->mIsRetryPressed = false;
+    return pressed;
+}
+
+inline void cFEMemCard::onCreateScreen()
+{
+}
+
+inline void cFEMemCard::onMenuGainFocus(cUIGroup* group)
+{
+}
+
+inline void cFEMemCard::onWidgetEvent(cUIThing* thing, unsigned int event)
+{
+}
+
+inline void cFEMemCard::displayStatus()
+{
+}
+
+inline void cFEMemCard::updateDone()
+{
+}
+
+inline void cFEMemCard::hideActionButtons(bool hide)
+{
+}
+
+inline void cFEMemCard::hideDeleteButton(bool hide)
+{
+}
+
+inline void cFEMemCard::hideMainButton(bool hide, bool other)
 {
 }
 

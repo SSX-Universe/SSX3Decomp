@@ -141,4 +141,24 @@ inline cFEStateAudioOptions::~cFEStateAudioOptions()
 {
 }
 
+
+inline cFEStateRequestLine::~cFEStateRequestLine()
+{
+}
+
+inline int cFEStateRequestLine::countBits(unsigned long bits)
+{
+    int num = 0;
+
+    for (int i = 0; i < 64; i++) {
+        num += (bits >> i) & 1;
+    }
+    return num;
+}
+
+inline void cFEStateRequestLine::unselectSong(int song)
+{
+    mPlaylist &= ~(1UL << song);
+}
+
 #endif

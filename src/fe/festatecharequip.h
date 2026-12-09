@@ -1,6 +1,8 @@
 #ifndef FE_FESTATECHAREQUIP_H
 #define FE_FESTATECHAREQUIP_H
 
+#pragma interface
+
 #include "common.h"
 #include "be/beintbolt.h"
 #include "fe/festate.h"
@@ -155,5 +157,29 @@ extern const char* D_00441230[6];
 
 // The text for a money amount, e.g. "$1,000".
 const char* getDollarString(int amount);
+
+
+// Out-of-line copies in inline/festatecharequip_1DF9B0 (#pragma implementation).
+
+inline bool cFEStateCharEquip::isEquipMode()
+{
+    bool equipping = mMode == 1;
+    return equipping;
+}
+
+inline int cFEStateCharEquip::isIconsLoaded()
+{
+    return mLoaded;
+}
+
+inline void cFEStateCharEquip::setCanSwitchEquipMode(int canSwitch)
+{
+    mCanSwitchMode = canSwitch;
+}
+
+inline int cFEStateCharEquip::canSwitchEquipMode()
+{
+    return mCanSwitchMode;
+}
 
 #endif /* FE_FESTATECHAREQUIP_H */

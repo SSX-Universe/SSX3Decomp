@@ -452,4 +452,40 @@ public:
     // vtable pointer at 0x748
 };
 
+
+// Out-of-line copies in inline/game_244240 (#pragma implementation).
+
+// These need util/bxustr.h's UTF-16 strcpy overloads, which turn off the builtin strcpy in every file that sees
+// them, so only the files that already include bxustr.h get the bodies.
+#ifdef UTIL_BXUSTR_H
+inline void cMCOverlayManager::setNewFileName(const unsigned short* name)
+{
+    strcpy(mNewFileName, name);
+}
+
+inline void cMCOverlayManager::setNewFileName(const char* name)
+{
+    strcpy(mNewFileName, name);
+}
+#endif
+
+inline void cMCOverlayManager::CallbackMemcard()
+{
+}
+
+inline bool cMCOverlayManager::CallbackFalse()
+{
+    return false;
+}
+
+inline bool cMCOverlayManager::CallbackTrue()
+{
+    return true;
+}
+
+inline bool cMCOverlayManager::Callbackpdate(int)
+{
+    return false;
+}
+
 #endif /* MAIN_MEMCARD_H */

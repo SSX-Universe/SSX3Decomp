@@ -1,5 +1,5 @@
 // Out-of-line copies of the inlines in festatememcard.h (see docs/decomp_workflow.md, "Inline copies"). In retail they
-// follow _Unknown/cUnknownFEStateNet46B6F8.
+// follow inline/festatenetbase_1DE7B0.
 #include "common.h"
 #ifdef SKIP_ASM
 #pragma implementation "festatememcard.h"

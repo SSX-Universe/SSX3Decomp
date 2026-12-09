@@ -1,5 +1,6 @@
 #ifndef AI_MOTION_RAILSLIDEMOTION_H
 #define AI_MOTION_RAILSLIDEMOTION_H
+#pragma interface
 
 #include "common.h"
 #include "vector.h"

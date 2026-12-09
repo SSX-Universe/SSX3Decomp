@@ -1,5 +1,5 @@
 // Out-of-line copies of the inlines in festatebackground.h (see docs/decomp_workflow.md, "Inline copies"). In retail they
-// follow inline/festateeventselect_1DE528.
+// follow inline/festateeventselect_1DE4E8.
 #include "common.h"
 #ifdef SKIP_ASM
 #pragma implementation "festatebackground.h"

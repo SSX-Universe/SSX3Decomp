@@ -1,6 +1,8 @@
 #ifndef FE_MESSAGECENTER_H
 #define FE_MESSAGECENTER_H
 
+#pragma interface
+
 #include "common.h"
 #include "ui/uistate.h"
 #include "fe/ovstates.h"
@@ -171,5 +173,23 @@ public:
     /* 0x68 */ int mItem; // the message record shown (or 0x25 for the folder)
     /* 0x6C */ int mRow;  // the row it was opened from (-1 for none)
 };
+
+
+// Out-of-line copies in inline/messagecenter_21CAE0 (#pragma implementation).
+
+inline cOVState_MESSAGECENTER::~cOVState_MESSAGECENTER()
+{
+}
+
+inline cOVState_ViewPopup::cOVState_ViewPopup() : cUIState(0) {}
+
+inline cOVState_ViewPopup::~cOVState_ViewPopup()
+{
+}
+
+inline bool cOVState_ViewPopup::onLoseTransition()
+{
+    return true;
+}
 
 #endif /* FE_MESSAGECENTER_H */

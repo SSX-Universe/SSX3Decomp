@@ -80,4 +80,22 @@ public:
     void remStreamData(unsigned int missionID);
 };
 
+
+// Out-of-line copies in inline/beintmission_15BCC0 (#pragma implementation).
+
+inline void cBEMissionInterface::submit() {}
+
+inline void cBEMissionInterface::discard() {}
+
+inline void cBEMissionInterface::purgeInterface()
+{
+    operator delete(instance);
+    instance = 0;
+}
+
+inline void cBEMissionInterface::setMissionActive(bool value)
+{
+    instance->bIsActive = value;
+}
+
 #endif /* BE_BEINTMISSION_H */

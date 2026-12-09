@@ -14,3 +14,27 @@ INCLUDE_ASM("inline/festatebigradio_1E0510", isInStore__C20cFEStateAudioOptions)
 
 // The default constructor (never called).
 INCLUDE_ASM("inline/festatebigradio_1E0510", __19cFEStateRequestLine);
+
+INCLUDE_ASM("inline/festatebigradio_1E0510", _$_19cFEStateRequestLine);
+
+INCLUDE_ASM("inline/festatebigradio_1E0510", isInStore__19cFEStateRequestLine);
+
+INCLUDE_ASM("inline/festatebigradio_1E0510", countBits__19cFEStateRequestLineUl);
+
+INCLUDE_ASM("inline/festatebigradio_1E0510", selectSong__19cFEStateRequestLinei);
+
+INCLUDE_ASM("inline/festatebigradio_1E0510", unselectSong__19cFEStateRequestLinei);
+
+INCLUDE_ASM("inline/festatebigradio_1E0510", isEmptyPlaylist__19cFEStateRequestLine);
+
+INCLUDE_ASM("inline/festatebigradio_1E0510", isOnlySongInPlaylist__19cFEStateRequestLinei);
+
+INCLUDE_ASM("inline/festatebigradio_1E0510", isSongSelected__19cFEStateRequestLinei);
+
+INCLUDE_ASM("inline/festatebigradio_1E0510", getNumSongsInPlaylist__19cFEStateRequestLine);
+
+INCLUDE_ASM("inline/festatebigradio_1E0510", isSongOwned__19cFEStateRequestLinei);
+
+INCLUDE_ASM("inline/festatebigradio_1E0510", ownSong__19cFEStateRequestLinei);
+
+INCLUDE_ASM("inline/festatebigradio_1E0510", getNumOwnedSongs__19cFEStateRequestLine);

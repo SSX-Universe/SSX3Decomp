@@ -151,4 +151,61 @@ public:
 // Cleared by the challenge popup's constructor; nonzero keeps func_001A9578 out of the chat room (unnamed global).
 extern int D_004A4E88;
 
+
+// Out-of-line copies in inline/festatenetbase_1DE7B0 (#pragma implementation).
+
+inline bool cFEStateNet::onInputBegin(cUIInput* input)
+{
+    return Unknown58;
+}
+
+inline void cFEStateNet::func_001DE868(cUIState* popup)
+{
+}
+
+inline bool cFEStateNet::func_001DE870()
+{
+    return true;
+}
+
+extern int D_004A1A70; // the front end path
+
+inline int cFEStateNet::getFEPath()
+{
+    return D_004A1A70;
+}
+
+inline bool cFEStateNet::fePathIsOnline()
+{
+    return D_004A1A70 == 1;
+}
+
+inline void cFEStateNet::func_001DE890()
+{
+    Unknown6B0 = 1;
+}
+
+inline void cFEStateNet::func_001DE8A0(int value)
+{
+    Unknown6C4 = value;
+}
+
+inline int cFEStateNet::func_001DE8A8()
+{
+    int result = 0;
+    if (mpScreen != 0) {
+        result = Unknown48 != 0;
+    }
+    return result;
+}
+
+inline bool cUnknownFEStateNet46B6F8::func_001DE870()
+{
+    return false;
+}
+
+inline void cUnknownFEStateNet46B6F8::updateSkip()
+{
+}
+
 #endif /* FE_FESTATENETBASE_H */

@@ -1,6 +1,8 @@
 #ifndef NETWORK_GAMECOMM_H
 #define NETWORK_GAMECOMM_H
 
+#pragma interface
+
 #include "common.h"
 #include "dirtysock.h"
 #include "dirtysock/protoping.h"
@@ -232,5 +234,13 @@ public:
 
     static cGameComm* mGameComm; // PSP name
 };
+
+
+// Out-of-line copies in inline/game_244240 (#pragma implementation).
+
+inline void cGameComm::stopSyncInput()
+{
+    m_bInGame = false;
+}
 
 #endif /* NETWORK_GAMECOMM_H */

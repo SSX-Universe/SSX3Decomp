@@ -242,4 +242,12 @@ public:
     // vtable pointer at 0xCC
 };
 
+
+// Out-of-line copies in inline/ai_144070 (#pragma implementation).
+
+inline void cAI::incrementEventTimerTick()
+{
+    EventTimerTick++;
+}
+
 #endif /* AI_AI_H */

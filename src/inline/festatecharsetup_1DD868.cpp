@@ -7,3 +7,15 @@
 #include "fe/festatecharsetup.h"
 
 INCLUDE_ASM("inline/festatecharsetup_1DD868", _$_23cFEStateCheatCharSelect);
+
+INCLUDE_ASM("inline/festatecharsetup_1DD868", isDone__23cFEStateCheatCharSelect);
+
+INCLUDE_ASM("inline/festatecharsetup_1DD868", getCheatCharID__23cFEStateCheatCharSelect);
+
+INCLUDE_ASM("inline/festatecharsetup_1DD868", _$_17cFEStateCharSetup);
+
+INCLUDE_ASM("inline/festatecharsetup_1DD868", _$_19cFEStateRiderDetail);
+
+INCLUDE_ASM("inline/festatecharsetup_1DD868", _$_17cFEStateUberTrick);
+
+INCLUDE_ASM("inline/festatecharsetup_1DD868", onMenuGainFocus__17cFEStateUberTrickP8cUIGroup);
