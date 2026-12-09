@@ -11278,6 +11278,7 @@ AppendView__15cPS2GraphicsManRC8t4Matrix = 0x00395C70; //type:func
 IdentityView__15cPS2GraphicsMan = 0x00395CF0; //type:func
 TranslateView__15cPS2GraphicsManRC8t4Vector = 0x00395D28; //type:func
 RotateView__15cPS2GraphicsManfRC8t4Vector = 0x00395D60; //type:func
+func_00395ED8__15cPS2GraphicsManPv = 0x00395ED8; //type:func
 IsRenderReady__15cPS2GraphicsMan = 0x00395F60; //type:func
 IsRenderIdle__15cPS2GraphicsMan = 0x00395F80; //type:func
 SetLightMats__15cPS2GraphicsManRC10tLightMats = 0x00395FA0; //type:func

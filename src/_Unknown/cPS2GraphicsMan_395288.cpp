@@ -484,7 +484,55 @@ void cPS2GraphicsMan::RotateView(float angle, const t4Vector& axis)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/cPS2GraphicsMan_395288", func_00395ED8);
+INCLUDE_ASM("_Unknown/cPS2GraphicsMan_395288", func_00395ED8__15cPS2GraphicsManPv);
+#ifdef SKIP_ASM
+// The integer depth-sort key of a point: rebuilds the matrices first when they are stale, then on VU0 transforms the
+// point by the 0x58A0 matrix, scales its w by the vector at 0x5920 (w), clamps it to 0..its x and converts it
+// (DevvyDont's cPS2GraphicsMan_CalcSortZ, structure only; one hand-written block).
+int cPS2GraphicsMan::func_00395ED8(void* point)
+{
+    long sortZ;
+    if (Unknown6B90 == 0) {
+        func_0037D968();
+    }
+    __asm__ __volatile__("lqc2      $vf5, 0x5920(%1)
+"
+                         "lqc2      $vf10, 0x0(%2)
+"
+                         "lqc2      $vf1, 0x0(%3)
+"
+                         "lqc2      $vf2, 0x10(%3)
+"
+                         "lqc2      $vf3, 0x20(%3)
+"
+                         "lqc2      $vf4, 0x30(%3)
+"
+                         "vmulax.xyzw ACC, $vf1, $vf10x
+"
+                         "vmadday.xyzw ACC, $vf2, $vf10y
+"
+                         "vmaddaz.xyzw ACC, $vf3, $vf10z
+"
+                         "vmaddw.xyzw $vf11, $vf4, $vf10w
+"
+                         "vmulw.w    $vf11, $vf11, $vf5w
+"
+                         "vmaxx.w    $vf11, $vf11, $vf0x
+"
+                         "vminix.w   $vf11, $vf11, $vf5x
+"
+                         "vftoi0.xyzw $vf11, $vf11
+"
+                         "vmtir      $vi1, $vf11w
+"
+                         "cfc2.ni    %0, $vi1
+"
+                         : "=&r"(sortZ)
+                         : "r"(this), "r"(point), "r"(&Unknown58A0)
+                         : "memory");
+    return (int)sortZ;
+}
+#endif
 
 INCLUDE_ASM("_Unknown/cPS2GraphicsMan_395288", IsRenderReady__15cPS2GraphicsMan);
 #ifdef SKIP_ASM
