@@ -232,6 +232,8 @@ public:
     void InitTextureFiles(int numFiles, const char** files);
     // Unnamed (see docs/unnamed_symbols.md): copies count texture references into mTexRefs.
     void func_00369690(int count, const struct tTextureRef* refs);
+    // PSP name: the texture id of a 4 character name from the texture refs, loading it from the shape files when new.
+    int GetTextureID(char* name);
     void PushDrawState()
     {
         m_pCurrentDrawState[1] = m_pCurrentDrawState[0];
