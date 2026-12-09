@@ -13,6 +13,29 @@ char D_004A3BA0[] = "Tube";
 INCLUDE_ASM("_Unknown/cPS2VisualEffectsMan", __20cPS2VisualEffectsMan);
 
 INCLUDE_ASM("_Unknown/cPS2VisualEffectsMan", _$_20cPS2VisualEffectsMan);
+#ifdef SKIP_ASM
+// Deletes every effect through cVisualEffect's virtual destructor, in member order.
+cPS2VisualEffectsMan::~cPS2VisualEffectsMan()
+{
+    delete reinterpret_cast<cVisualEffect*>(m_RenderToggles);
+    delete reinterpret_cast<cVisualEffect*>(m_VisualEffectsTest);
+    delete reinterpret_cast<cVisualEffect*>(m_LightGlow);
+    delete reinterpret_cast<cVisualEffect*>(m_Plants);
+    delete reinterpret_cast<cVisualEffect*>(m_DepthFog);
+    delete reinterpret_cast<cVisualEffect*>(m_HeightFog);
+    delete reinterpret_cast<cVisualEffect*>(m_DetailSystem);
+    delete reinterpret_cast<cVisualEffect*>(m_ScreenTint);
+    delete reinterpret_cast<cVisualEffect*>(m_Shadow);
+    delete reinterpret_cast<cVisualEffect*>(m_SnowSurface);
+    delete reinterpret_cast<cVisualEffect*>(m_BoardTrail);
+    delete reinterpret_cast<cVisualEffect*>(m_Flags);
+    delete reinterpret_cast<cVisualEffect*>(m_PowerUpFXToggles);
+    delete reinterpret_cast<cVisualEffect*>(m_SnowfallToggles);
+    delete reinterpret_cast<cVisualEffect*>(m_SplashToggles);
+    delete reinterpret_cast<cVisualEffect*>(m_Tube);
+    delete reinterpret_cast<cVisualEffect*>(m_PathArrow);
+}
+#endif
 
 INCLUDE_ASM("_Unknown/cPS2VisualEffectsMan", update__20cPS2VisualEffectsMan);
 

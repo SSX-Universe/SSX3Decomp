@@ -60,6 +60,7 @@ public:
 class cPS2VisualEffectsMan : public cVisualEffectsMan {
 public:
     cPS2VisualEffectsMan();
+    virtual ~cPS2VisualEffectsMan();
     virtual void update();
     virtual void render();
 };
