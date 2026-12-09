@@ -59,8 +59,22 @@ void cPlayerIndicatorFX::update()
 }
 #endif
 
+// Fills one beam vertex (PSP name; the PSP scales alpha by 255, the PS2 by 128).
+static inline void makebxvert(tUnknownMenuVertex& vert, const t4Vector& pos, const tARGB& colour, float u, float v)
+{
+    vert.R = (int)(colour.R * 255.0f);
+    vert.G = (int)(colour.G * 255.0f);
+    vert.B = (int)(colour.B * 255.0f);
+    vert.A = (int)(colour.A * 128.0f);
+    vert.Uv.z = 1.0f;
+    vert.Position = pos;
+    vert.Uv.x = u;
+    vert.Uv.y = v;
+}
+
 INCLUDE_ASM("visualfx/playerindicatorfx", render__18cPlayerIndicatorFX);
 #ifdef SKIP_ASM
+// Draws the beam over a player's head. 99.63%: register choice only; see docs/problematic_functions.md.
 void cPlayerIndicatorFX::render()
 {
     bool show = false;
@@ -98,82 +112,21 @@ void cPlayerIndicatorFX::render()
     const t4Matrix* view = &cGraphicsMan::TheGraphicsMan->GetView();
     t4Vector right(view->Unknown00[0][0], view->Unknown00[1][0], view->Unknown00[2][0], 0.0f);
     t4Vector up(view->Unknown00[0][1], view->Unknown00[1][1], view->Unknown00[2][1], 0.0f);
-    t4Vector head = AnimModel->SkelMatrices[HeadSkelIndex].getOffset();
-    t4Vector mid = head + up * 20130.0f;
+    const t4Vector& head = AnimModel->SkelMatrices[HeadSkelIndex].getOffset();
     t4Vector tip = head + up * 20260.0f;
+    t4Vector mid = head + up * 20130.0f;
     t4Vector top = head + up * 130.0f;
     t4Vector side = right * 85.0f;
-    tARGB faded;
-    faded.R = CurColor.R;
-    faded.G = CurColor.G;
-    faded.B = CurColor.B;
-    faded.A = 0.0f;
-    char vertexStorage[8 * sizeof(tUnknownMenuVertex)] __attribute__((aligned(16)));
-    tUnknownMenuVertex* verts = reinterpret_cast<tUnknownMenuVertex*>(vertexStorage);
-    verts[0].Uv.x = 0.0f;
-    verts[0].Uv.y = 1.0f;
-    verts[0].Uv.z = 1.0f;
-    verts[0].R = (int)(faded.R * 255.0f);
-    verts[0].G = (int)(faded.G * 255.0f);
-    verts[0].B = (int)(faded.B * 255.0f);
-    verts[0].A = (int)(faded.A * 128.0f);
-    verts[0].Position = head - side;
-    verts[1].Uv.x = 1.0f;
-    verts[1].Uv.y = 1.0f;
-    verts[1].Uv.z = 1.0f;
-    verts[1].R = (int)(faded.R * 255.0f);
-    verts[1].G = (int)(faded.G * 255.0f);
-    verts[1].B = (int)(faded.B * 255.0f);
-    verts[1].A = (int)(faded.A * 128.0f);
-    verts[1].Position = head + side;
-    verts[2].Uv.x = 0.0f;
-    verts[2].Uv.y = 0.0f;
-    verts[2].Uv.z = 1.0f;
-    verts[2].R = (int)(CurColor.R * 255.0f);
-    verts[2].G = (int)(CurColor.G * 255.0f);
-    verts[2].B = (int)(CurColor.B * 255.0f);
-    verts[2].A = (int)(CurColor.A * 128.0f);
-    verts[2].Position = top - side;
-    verts[3].Uv.x = 1.0f;
-    verts[3].Uv.y = 0.0f;
-    verts[3].Uv.z = 1.0f;
-    verts[3].R = (int)(CurColor.R * 255.0f);
-    verts[3].G = (int)(CurColor.G * 255.0f);
-    verts[3].B = (int)(CurColor.B * 255.0f);
-    verts[3].A = (int)(CurColor.A * 128.0f);
-    verts[3].Position = top + side;
-    verts[4].Uv.x = 0.0f;
-    verts[4].Uv.y = 1.0f;
-    verts[4].Uv.z = 1.0f;
-    verts[4].R = (int)(CurColor.R * 255.0f);
-    verts[4].G = (int)(CurColor.G * 255.0f);
-    verts[4].B = (int)(CurColor.B * 255.0f);
-    verts[4].A = (int)(CurColor.A * 128.0f);
-    verts[4].Position = mid - side;
-    verts[5].Uv.x = 1.0f;
-    verts[5].Uv.y = 1.0f;
-    verts[5].Uv.z = 1.0f;
-    verts[5].R = (int)(CurColor.R * 255.0f);
-    verts[5].G = (int)(CurColor.G * 255.0f);
-    verts[5].B = (int)(CurColor.B * 255.0f);
-    verts[5].A = (int)(CurColor.A * 128.0f);
-    verts[5].Position = mid + side;
-    verts[6].Uv.x = 0.0f;
-    verts[6].Uv.y = 0.0f;
-    verts[6].Uv.z = 1.0f;
-    verts[6].R = (int)(faded.R * 255.0f);
-    verts[6].G = (int)(faded.G * 255.0f);
-    verts[6].B = (int)(faded.B * 255.0f);
-    verts[6].A = (int)(faded.A * 128.0f);
-    verts[6].Position = tip - side;
-    verts[7].Uv.x = 1.0f;
-    verts[7].Uv.y = 0.0f;
-    verts[7].Uv.z = 1.0f;
-    verts[7].R = (int)(faded.R * 255.0f);
-    verts[7].G = (int)(faded.G * 255.0f);
-    verts[7].B = (int)(faded.B * 255.0f);
-    verts[7].A = (int)(faded.A * 128.0f);
-    verts[7].Position = tip + side;
+    tARGB faded(0.0f, CurColor.R, CurColor.G, CurColor.B);
+    tUnknownMenuVertex verts[8];
+    makebxvert(verts[0], head - side, faded, 0.0f, 1.0f);
+    makebxvert(verts[1], head + side, faded, 1.0f, 1.0f);
+    makebxvert(verts[2], top - side, CurColor, 0.0f, 0.0f);
+    makebxvert(verts[3], top + side, CurColor, 1.0f, 0.0f);
+    makebxvert(verts[4], mid - side, CurColor, 0.0f, 1.0f);
+    makebxvert(verts[5], mid + side, CurColor, 1.0f, 1.0f);
+    makebxvert(verts[6], tip - side, faded, 0.0f, 0.0f);
+    makebxvert(verts[7], tip + side, faded, 1.0f, 0.0f);
     cGraphicsMan::TheGraphicsMan->UnknownVirtual71(8, verts, 0);
     cGraphicsMan::TheGraphicsMan->PopDrawState();
 }
