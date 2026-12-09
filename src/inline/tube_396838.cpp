@@ -5,12 +5,7 @@
 #pragma implementation "tube.h"
 #endif
 #include "render/tube.h"
-// Out-of-line copies of the inlines in render/tube.h (#pragma implementation).
 #include "vector.h"
-
-#ifdef SKIP_ASM
-#pragma implementation "tube.h"
-#endif
 
 INCLUDE_ASM("inline/tube_396838", __5cTube);
 #ifdef SKIP_ASM

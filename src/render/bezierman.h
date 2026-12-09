@@ -14,7 +14,7 @@ struct tLightMats;
 class cBezierMan {
 public:
     cBezierMan();
-    static cBezierMan* getBezierMan() { return TheBezierMan; } // out-of-line copy in _Unknown/func_00394B70
+    static cBezierMan* getBezierMan() { return TheBezierMan; } // out-of-line copy in inline/bezierman_394B78
     // Creates the platform's patch manager.
     static cBezierMan* construct();
 
@@ -47,5 +47,27 @@ public:
     static cBezierMan* TheBezierMan;
 };
 
+
+// Inline bodies (out-of-line copies in inline/bezierman_394B78).
+inline void cBezierMan::Reset() {}
+
+inline void cBezierMan::UpdatePatchesCache() {}
+
+inline void cBezierMan::SetPatchDist(float dist)
+{
+    m_currPatchDist = dist;
+}
+
+inline float cBezierMan::GetPatchDist()
+{
+    return m_currPatchDist;
+}
+
+inline void cBezierMan::AddPatch(tPatchRecord* patch, const unsigned char* lod, const int* indices, bool flag,
+                          tLightMats* lights)
+{
+    // Retail calls this same virtual again through the vtable (slot 22); cPS2BezierMan overrides it.
+    AddPatch(patch, lod, indices, flag, lights);
+}
 
 #endif /* RENDER_BEZIERMAN_H */

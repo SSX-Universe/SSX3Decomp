@@ -11,10 +11,6 @@ INCLUDE_ASM("inline/fogparticleman_2F7F30", _$_15cFogParticleMan);
 // Emitted by #pragma implementation "fogparticleman.h".
 #endif
 
-#ifdef SKIP_ASM
-#pragma implementation "fogparticleman.h"
-#endif
-
 INCLUDE_ASM("inline/fogparticleman_2F7F30", _$_18cPS2FogParticleMan);
 #ifdef SKIP_ASM
 // Emitted by #pragma implementation "fogparticleman.h".

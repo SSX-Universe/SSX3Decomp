@@ -72,33 +72,18 @@ void* cBlockMan::alloc(int size)
 }
 #endif
 
-INCLUDE_ASM("bx/blockman", func_00316C60);
+INCLUDE_ASM("bx/blockman", free__9cBlockManPv);
 #ifdef SKIP_ASM
-// One block of a pool the unnamed owner manages: the memory it covers and the head of its free list.
-struct tUnknownPoolBlock {
-    /* 0x0 */ int Start;
-    /* 0x4 */ int Size;
-    /* 0x8 */ int Unknown8;
-    /* 0xC */ void* FreeHead;
-};
-
-// The unnamed owner: a table of pool blocks.
-struct tUnknownPool {
-    /* 0x0 */ int Unknown0;
-    /* 0x4 */ int Unknown4;
-    /* 0x8 */ tUnknownPoolBlock* Blocks;
-    /* 0xC */ int NumBlocks;
-};
-
-// Puts a freed item back on the free list of the block that holds it (unnamed).
-extern "C" void func_00316C60(tUnknownPool* pool, void** item)
+// 98.3%: same logic, register allocation differs (docs/problematic_functions.md).
+// Puts a block back on the free list of the pool whose memory holds it.
+void cBlockMan::free(void* block)
 {
-    for (int i = 0; i < pool->NumBlocks; i++) {
-        tUnknownPoolBlock* block = &pool->Blocks[i];
-        int offset = reinterpret_cast<int>(item) - block->Start;
-        if (offset >= 0 && offset < block->Size) {
-            *item = block->FreeHead;
-            pool->Blocks[i].FreeHead = item;
+    for (int i = 0; i < NumGroups; i++) {
+        tBlockGroup* group = &Groups[i];
+        int offset = reinterpret_cast<int>(block) - reinterpret_cast<int>(group->MemBlock);
+        if (offset >= 0 && offset < group->MemBlockSize) {
+            static_cast<tMemBlock*>(block)->Next = group->FreeBlocks;
+            Groups[i].FreeBlocks = static_cast<tMemBlock*>(block);
             return;
         }
     }

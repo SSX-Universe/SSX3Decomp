@@ -21,6 +21,17 @@ public:
     virtual void onGainFocus(cUIState* state);
     virtual void onLoseFocus(cUIState* state);
 
+    // PSP name (inline there too): listens only to the controllers none of the first numUsers users has.
+    void setControllerFilter(char numUsers)
+    {
+        unsigned char filter = 0xFF;
+        cFECustom* custom = static_cast<cFECustom*>(getEngine()->getCustomInterface());
+        for (int i = 0; i < numUsers; i++) {
+            filter &= ~custom->getPlayerCtrlMask(i);
+        }
+        mCtrlBits = filter;
+    }
+
     // PSP name (inline there too): gives the user the controller ctrl.
     void setControllerMask(char userNum, char ctrl)
     {

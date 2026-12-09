@@ -1248,8 +1248,7 @@ segments:
       - [0x294fb8, cpp, render/graphicsman]
       - [0x295b38, cpp, inline/garbageman_394B38]  # needs to be sorted
       - [0x295b68, cpp, _Unknown/func_00394B68]  # needs to be sorted
-      - [0x295b70, cpp, _Unknown/func_00394B70]  # needs to be sorted
-      - [0x295b78, cpp, inline/bezierman_394B78]
+      - [0x295b70, cpp, inline/bezierman_394B78]
       - [0x295bc0, cpp, inline/ps2bezierman_394BC0]
       - [0x295c40, cpp, inline/lightman_394C40]  # needs to be sorted
       - [0x295c68, cpp, inline/ps2lightman_394C68]  # needs to be sorted

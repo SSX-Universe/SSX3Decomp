@@ -29,6 +29,7 @@ public:
     int allignSize(int size); // PSP name (and spelling)
     void init(int numPools, const tUnknownBlockPoolDesc* descs, int alignment); // PSP name
     void* alloc(int size); // PSP name
+    void free(void* block); // PSP name
     bool isBlock(void* block); // PSP name: whether block lies inside the pools' memory
 
     // PSP names.
