@@ -134,6 +134,7 @@ public:
     void PushView();
     void PopView();
     void SetView(const t4Matrix& view);
+    void SetView(float xAngle, float zAngle, float yAngle, const t4Vector& position);
     const t4Matrix& GetView();
     void AppendView(const t4Matrix& view);
     void IdentityView();
