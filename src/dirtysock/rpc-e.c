@@ -475,7 +475,7 @@ int RpcSync(void)
 INCLUDE_ASM("dirtysock/rpc-e", RpcElapsed);
 #ifdef SKIP_ASM
 // The milliseconds since start-up: the cycles counted so far, read again if a vertical blank changed them.
-// 97.2%: one register differs, see docs/problematic_functions.md.
+// The dead read of uCount into uNow followed by uLast reproduces retail's two loads (DevvyDont's form).
 int RpcElapsed(void)
 {
     volatile RpcStateT* pState = &D_0051F0C0;
@@ -484,14 +484,16 @@ int RpcElapsed(void)
     volatile unsigned long uElapsed;
     volatile unsigned long uTotal;
     unsigned int uNow;
+    unsigned int uSeen;
 
     do {
         uLast = pState->uLastCount;
         uElapsed = pState->uElapsed;
         __asm__ volatile("mfc0 %0, $9" : "=r"(uNow));
         uCount = uNow;
-        uNow = uCount; // retail reads the count back before the check
-    } while ((uLast != pState->uLastCount) || (uElapsed != pState->uElapsed));
+        uSeen = uCount; // retail reads the count back, then the saved last count, before the check
+        uSeen = uLast;
+    } while ((uSeen != pState->uLastCount) || (uElapsed != pState->uElapsed));
     uTotal = uElapsed + (uCount - uLast);
     return uTotal / 294912;
 }
