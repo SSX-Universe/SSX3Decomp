@@ -129,7 +129,7 @@ public:
     void func_00364050();                                                          // unnamed
     void func_00364360(unsigned long** chain);                                     // unnamed
     // Unnamed: writes the blend mode's part of the packet (a VU program call) at the chain for a context.
-    void func_00364CD0(int blendMode, int context, unsigned int value, unsigned long** chain);
+    void func_00364CD0(int type, int mode, unsigned int call, unsigned long** chain); // writes the VU1 program set-up of a draw type
     // Unnamed: finds the draw state list for the state in Unknown674A0[hash], or adds it.
     const cDrawStateList* func_00394ED0(const sDrawState* state, unsigned char hash);
 };
