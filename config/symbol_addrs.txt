@@ -11984,6 +11984,7 @@ IsTimeForDecode__Q24RCMP11PspAvPlayer = 0x003AE780; //type:func
 IsAudioFinished__Q24RCMP11PspAvPlayer = 0x003AE860; //type:func
 Pause__Q24RCMP11PspAvPlayer = 0x003AE938; //type:func
 UnPause__Q24RCMP11PspAvPlayer = 0x003AE958; //type:func
+func_003AEFA8__FPv = 0x003AEFA8; //type:func
 __Q24RCMP11RCMP_SYSTEM = 0x003B0410; //type:func
 __Q24RCMP7DECODERPCQ24RCMP11CODEC_IDATA = 0x003B0430; //type:func
 _$_Q24RCMP7DECODER = 0x003B04A0; //type:func

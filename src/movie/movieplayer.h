@@ -117,7 +117,8 @@ public:
     float GetGoalFrame() const { return mGoalFrame; }
     FRAME* GetFrame(float frame);
 
-    /* 0x00 */ char Unknown00[0x48];
+    /* 0x00 */ void* Unknown00; // the movie audio stream (func_003AEFA8 asks it whether it has finished)
+    /* 0x04 */ char Unknown04[0x44];
     /* 0x48 */ float mGoalFrame;
     /* 0x4C */ char Unknown4C[0x18];
     /* 0x64 */ DECODER* mDecoder;
