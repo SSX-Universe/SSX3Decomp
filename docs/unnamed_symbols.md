@@ -52,7 +52,7 @@ A `$gp` offset is relative to `gp = 0x004A30F0`. Negative offsets near `-0x4000`
 
 - `gMenuItemIcons (was D_00441C30)` (const char*[], fe/ovstatepause): the pause menu icon names, indexed by icon in `cOVTemplate_PauseMenu::setPDAIconColor` (which appends _S or _R to look up frame labels).
 - `D_0044AF80` (const char*[6], animation/rideranimbase): the name of each tAIAnimSequencerID, returned by `cRiderAnimBase::getAIAnimSequencerName`.
-- `D_0048D808` (int[6], animation/rideranimbase): a priority per tAIAnimSequencerID, passed to `cRiderAnimBase::onInput` by `playFromAnimID` and `play` ({3, 2, 1, 0, 0, 0}).
+- `kSequencerPriority` (int[6], animation/rideranimbase): a priority per tAIAnimSequencerID, passed to `cRiderAnimBase::onInput` by `playFromAnimID` and `play` ({3, 2, 1, 0, 0, 0}).
 n- `0x00441138`, `0x00441188`: the string table paths (`const char*[]`) and their language numbers (`char[]`), indexed by file number in `cFELocale::addFile`.
 
 - `D_004A4A70` (char, dirtysock/tags): the tag field separator that TagFieldDivider swaps.
@@ -216,7 +216,7 @@ n- `0x00441138`, `0x00441188`: the string table paths (`const char*[]`) and thei
 - `func_0028F2C0` (cSSXAudio member, sound/ssxmusic): cReplay::stopReplay calls it when leaving a normal (not auto or instant) replay.
 - ai/control/handplantcontrol: `D_00459FC8` is [eHandplantMode][eHandplantType] pairs of (tAIAnimID, int unknown); gainFocus reads
   the animation id.
-- replay/playbackman: `D_004A3410` (directory string pointer) and `D_004A3418` (path format pointer), used by the cPlaybackMan constructor to open playback.big.
+- replay/playbackman: `kPlaybackPath` (directory string pointer) and `D_004A3418` (path format pointer), used by the cPlaybackMan constructor to open playback.big.
 - `D_004A3AFC` (visualfx/splashfx.h): state of the effects' random stream used by the inline `FXRand`.
 - `func_003E1530(handle)` (EA STREAM library, declared in world/streamman.h): cStreamMan::update treats nonzero as the queued file being finished.
 - `func_0014ABE0` (called by the cBELibrary constructor between the score and mission interfaces' getThis): creates a back-end interface the PSP build doesn't have (probably the extra eBE_Interface entry 9).
@@ -442,7 +442,7 @@ method names from the vtable slots. Neither the PSP build nor July 17 names thes
 
 ## replay/playbackman playback file path (2026-11-30)
 
-- `D_004A3414` is the sprintf format and `D_004A3430` its first string argument in cPlaybackMan::load (with the directory `D_004A3410`, the location and the mission ID).
+- `D_004A3414` is the sprintf format and `D_004A3430` its first string argument in cPlaybackMan::load (with the directory `kPlaybackPath`, the location and the mission ID).
 
 ## fe/ovstatenewrecord (pre-event overlays, 2026-11-30)
 
@@ -653,7 +653,7 @@ No PSP or July 17 symbol (the retail game never builds a quad tree, so the PSP h
 - `D_004A19D4` (`$gp`-0x171C): cFEPopupSelectMultiplayerMode::onWidgetEvent sets it to whether the accepted button's misc data is nonzero (button "2" of cFEStateSelectMultiplayerMode carries 1); cFECustom::getNextState reads it.
 
 ## Noise table (2026-12-03, manager)
-- `D_00445AB0`: the 161-float table (160 samples plus the wrap) that noiseValue(float) interpolates; perlinNoise sums octaves of it for cBoardWakeFX.
+- `kClintsNoiseFunction`: the 161-float table (160 samples plus the wrap) that noiseValue(float) interpolates; perlinNoise sums octaves of it for cBoardWakeFX.
 - `D_00441128` (bonus material, 2026-12-03): the table of the three bonus movie paths (`data\movies\nfsxsell.mpc`, `nflxsell.mpc`, `st3xsell.mpc`) that cFEStateBonusMaterial::onWidgetEvent indexes with the button's misc data.
 - `func_001A34A8__17cFEStateMPCircuit` (0x001A34A8): an empty member called after the circuit list changes (onGainFocus and onWidgetEvent); no PSP counterpart (the PSP build has no cFEStateMPCircuit).
 - `func_0029B818__9cSSXAudioPcRi` (0x0029B818, 2026-12-05, was `AttachAudioBank__9cSSXAudioG11tResourceIDPc`): PS2-only cSSXAudio member that attaches a swap trigger's named bank: sets the bank out-parameter to 3, compares the name with 0x5838 and loads it into slot 3; cWorldTriggerInstance::Update starts the swap sound once it returns 1. Not the PSP's AttachAudioBank(tResourceID, char*) (that one builds a track path from cBENewRaceInterface); `func_00286CA8(tResourceID, char*)`, next to UnAttachAudioBank, is the likelier match for that name. No July 17 string.

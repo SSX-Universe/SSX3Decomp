@@ -167,7 +167,7 @@ void cFEStateLodge::onWidgetCreate(cUIThing* widget)
 INCLUDE_ASM("fe/ovstatelodge", onWidgetEvent__13cFEStateLodgeP8cUIThingUi);
 #ifdef SKIP_ASM
 // Non-zero for the lodge menu entries that do something, by the widget's data.
-extern int D_00441AF8[];
+extern int gLodgeOptionUnlocked[];
 
 // Saving and quitting ask for confirmation, the profile entry loads one, and the rest move to the state the
 // front end gives.
@@ -178,7 +178,7 @@ void cFEStateLodge::onWidgetEvent(cUIThing* widget, unsigned int event)
     }
     switch (event) {
     case 5: {
-        if (D_00441AF8[widget->getMiscData()] == 0) {
+        if (gLodgeOptionUnlocked[widget->getMiscData()] == 0) {
             break;
         }
         cBE::getBE()->getInterface(kInt_Option);
@@ -433,7 +433,7 @@ void cFEStateLodgeRiderDetail::onWidgetEvent(cUIThing* widget, unsigned int even
     }
     switch (event) {
     case 5: {
-        if (D_00441AF8[widget->getMiscData()] == 0) {
+        if (gLodgeOptionUnlocked[widget->getMiscData()] == 0) {
             break;
         }
         unsigned int option = widget->getMiscData();

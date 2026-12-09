@@ -1356,7 +1356,7 @@ float cRiderAnimBase::getAIAnimEventTime(tAIAnimID anim, int tag) const
 INCLUDE_ASM("animation/rideranimbase", play__14cRiderAnimBase9tAIAnimIDbf);
 #ifdef SKIP_ASM
 // Each sequencer's priority (see docs/unnamed_symbols.md).
-extern const int D_0048D808[];
+extern const int kSequencerPriority[];
 
 // Plays anim on its own sequencer; a negative blend time takes the animation's own.
 tAIAnimID cRiderAnimBase::play(tAIAnimID anim, bool restart, float blendTime)
@@ -1371,7 +1371,7 @@ tAIAnimID cRiderAnimBase::play(tAIAnimID anim, bool restart, float blendTime)
     tAnimID animID = cGameAnimMap::TheGameAnimMap->getMap(data);
     tAIAnimSequencerID sequencer = cAIAnimEventMap::getSequencerID(anim);
     CurrentAnimID[sequencer] =
-        onInput(&Sequencer[sequencer], anim, animID, restart, blendTime, D_0048D808[sequencer]);
+        onInput(&Sequencer[sequencer], anim, animID, restart, blendTime, kSequencerPriority[sequencer]);
     return CurrentAnimID[sequencer];
 }
 #endif
@@ -1385,7 +1385,7 @@ void cRiderAnimBase::playFromAnimID(tAIAnimID anim, tAnimID animID, float blendI
     if (blendIn < 0.0f) {
         blendIn = cAIAnimEventMap::getBlendInTime(anim);
     }
-    CurrentAnimID[sequencer] = onInput(&Sequencer[sequencer], anim, animID, true, blendIn, D_0048D808[sequencer]);
+    CurrentAnimID[sequencer] = onInput(&Sequencer[sequencer], anim, animID, true, blendIn, kSequencerPriority[sequencer]);
 }
 #endif
 

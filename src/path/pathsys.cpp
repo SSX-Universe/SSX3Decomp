@@ -39,7 +39,7 @@ char D_004A3408[] = "AIPaths";
 // The playback file paths cPlaybackMan builds from (no source names). Their strings are in this unit's .rodata
 // block D_00481478 ("data\missions", "%s%s\%s_%08x.pb" and "|%s\playback.big").
 extern char D_00481478[];
-const char* D_004A3410 = D_00481478 + 0xA0;
+const char* kPlaybackPath = D_00481478 + 0xA0;
 const char* D_004A3414 = D_00481478 + 0xB0;
 const char* D_004A3418 = D_00481478 + 0xC0;
 

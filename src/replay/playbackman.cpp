@@ -30,7 +30,7 @@ char D_004A3430[] = "|";
 INCLUDE_ASM("replay/playbackman", __12cPlaybackMani);
 #ifdef SKIP_ASM
 // The directory and path format of the playback file (unnamed; see docs/unnamed_symbols.md).
-extern const char* D_004A3410;
+extern const char* kPlaybackPath;
 extern const char* D_004A3418;
 
 // Records and plays with its own pad and input, on the first player's input map.
@@ -53,7 +53,7 @@ cPlaybackMan::cPlaybackMan(int maxPlaybackFiles)
     InputPad = new ("cInputPad", 0x20000000, 0) cInputPad;
     Input = new ("cInput", 0x20000000, 0) cInput(InputPad, map);
     char path[256];
-    sprintf(path, D_004A3418, D_004A3410);
+    sprintf(path, D_004A3418, kPlaybackPath);
     BigFile = new ("BigFile", 0, 0) cBigFile;
     BigFile->open(path, 0);
 }
@@ -185,7 +185,7 @@ bool cPlaybackMan::load(unsigned int id)
         AsyncFileNum = index;
         AsyncHandle = -1;
         char path[256];
-        sprintf(path, D_004A3414, D_004A3430, D_004A3410, Location, PlaybackFiles[index].Id);
+        sprintf(path, D_004A3414, D_004A3430, kPlaybackPath, Location, PlaybackFiles[index].Id);
         AsyncHandle = ASYNCFILE_load(path, 0x100);
         if (AsyncHandle >= 0)
             return true;

@@ -13,7 +13,7 @@
 extern char D_004613D8[]; // "|map_peakA"
 extern char D_004613E8[]; // "|map_peakB"
 extern char D_004613F8[]; // "|map_peakC"
-const char* D_00441258[] = { D_004613D8, D_004613E8, D_004613F8 };
+const char* gMap_1PeakFilenames[] = { D_004613D8, D_004613E8, D_004613F8 };
 
 const char* D_004A19F0 = D_004613F8 + 0x10;
 #ifndef SKIP_ASM
@@ -89,7 +89,7 @@ INCLUDE_ASM("fe/feasyncfile", Load1PeakPic__15cFEAsyncManageriib);
 // Asks for the picture of one peak.
 void cFEAsyncManager::Load1PeakPic(int peak, int fileNum, bool isAsync)
 {
-    sprintf(fileList[fileNum].fileName, "%s%s", D_00441258[peak], ".ssh");
+    sprintf(fileList[fileNum].fileName, "%s%s", gMap_1PeakFilenames[peak], ".ssh");
     fileList[fileNum].useAsync = isAsync;
     SetFileStatus(fileNum, 1);
 }

@@ -10,7 +10,7 @@ int tmrint(int cause);
 // hTimerId (a PSP name) is the AddIntcHandler id; timer 1's compare step; the two tick counts tmrint advances;
 // its eight client functions; horizontal blanks per second.
 extern int hTimerId;
-extern unsigned short D_00450DE0;
+extern unsigned short uSecTime;
 // The tick counts are volatile: the timer interrupt advances them while other code waits on them.
 extern volatile int ticks[];
 extern volatile int libticks;

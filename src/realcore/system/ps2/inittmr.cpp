@@ -26,21 +26,21 @@ int TIMER_init(int hz)
     }
     if (hz < 3150) {
         if (hz < 196) {
-            D_00450DE0 = (0x8CA00 + hz / 2) / hz;
-            TIMERhz = 0x8CA00 / D_00450DE0;
+            uSecTime = (0x8CA00 + hz / 2) / hz;
+            TIMERhz = 0x8CA00 / uSecTime;
             clock = 2;
         } else {
-            D_00450DE0 = (0x8CA000 + hz / 2) / hz;
-            TIMERhz = 0x8CA000 / D_00450DE0;
+            uSecTime = (0x8CA000 + hz / 2) / hz;
+            TIMERhz = 0x8CA000 / uSecTime;
             clock = 1;
         }
     } else {
-        D_00450DE0 = (0x8CA0000 + hz / 2) / hz;
-        TIMERhz = 0x8CA0000 / D_00450DE0;
+        uSecTime = (0x8CA0000 + hz / 2) / hz;
+        TIMERhz = 0x8CA0000 / uSecTime;
         clock = 0;
     }
     T1_COUNT = 0;
-    T1_COMP = D_00450DE0;
+    T1_COMP = uSecTime;
     T1_MODE = clock | 0x180;
     hTimerId = AddIntcHandler(10, tmrint, 0);
     EnableIntc(10);
@@ -92,7 +92,7 @@ INCLUDE_ASM("realcore/system/ps2/inittmr", tmrint);
 // Timer 1's interrupt handler: moves the compare value on, advances the tick counts and calls the timer clients.
 int tmrint(int cause)
 {
-    T1_COMP = D_00450DE0 + T1_COMP - T1_COUNT;
+    T1_COMP = uSecTime + T1_COMP - T1_COUNT;
     T1_COUNT = 0;
     T1_MODE |= 0x400;
     ticks[0]++;

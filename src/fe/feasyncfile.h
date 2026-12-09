@@ -7,7 +7,7 @@
 // The path prefix of the map pictures (unnamed small data; points at "|map_mtn").
 extern const char* D_004A19F0;
 // The path prefixes of the three single-peak pictures.
-extern const char* D_00441258[];
+extern const char* gMap_1PeakFilenames[];
 
 struct tFEAsyncFile {
     /* 0x000 */ char fileName[256];
