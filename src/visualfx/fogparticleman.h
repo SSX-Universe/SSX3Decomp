@@ -36,14 +36,18 @@ public:
 // inlined cPS2FogParticleMan constructor keeps the remains of the array loop). No source name.
 struct tUnknownFogParticle {
     tUnknownFogParticle() {}
-    /* 0x00 */ char Unknown00[0x30];
+    /* 0x00 */ t4Vector TopLeft;     // screen corners: the projected centre minus and plus the scaled radius
+    /* 0x10 */ t4Vector BottomRight;
+    /* 0x20 */ float Colour[4];      // alpha, red, green, blue (0-128)
 };
 
 // The PS2 fog particle manager (cPSPFogParticleMan on the PSP; July 17 has _$_18cPS2FogParticleMan). 0x3010
-// bytes (cGame::loadTrack's allocation); its own members aren't mapped yet.
+// bytes (cGame::loadTrack's allocation).
 class cPS2FogParticleMan : public cFogParticleMan {
 public:
     virtual ~cPS2FogParticleMan() {} // out-of-line copy in _Unknown/func_002F7F60
+    // Slot 2 (PSP name, from cPSPFogParticleMan's override): adds a sprite for each fog sphere of the volumes.
+    virtual void addFogInstance(const tParticleInstanceRecord** volumes, int count, GMClipCodes clipCodes);
     /* 0x008 */ char Unknown008[0x8];
     /* 0x010 */ tUnknownFogParticle Unknown010[256];
 };
