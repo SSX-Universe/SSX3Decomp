@@ -270,6 +270,7 @@ public:
     bool updateUI(); // PSP name
     void preUpdateOnline(); // PSP name
     void updateVibration(); // PSP name
+    bool updateScreenFade(); // PSP name
     void loadTrack(); // PSP name
     cGame();
     virtual ~cGame() {}
