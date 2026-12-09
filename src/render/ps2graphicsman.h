@@ -168,6 +168,8 @@ public:
     void func_0037C198(const int* fields);
     void func_0037A430();
     void func_0037D968();
+    // The depth-sort key of the point (a t4Vector): its w through the net matrix, scaled and clamped (unnamed).
+    int func_00395ED8(void* point);
     // Unnamed: draws one wake segment, between lines seg and nextSeg (RenderBoardWake calls it per segment).
     void func_003885E0(tBoardWakeVertex** verts, int currentLine, int maxLines, int numLines, int seg, int nextSeg,
                        float taperStart, float taperStep);
