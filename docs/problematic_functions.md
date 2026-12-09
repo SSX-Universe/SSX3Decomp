@@ -335,12 +335,6 @@ doesn't compare .lit4 constants, so any rewrite must be checked against the reta
 | fe/messagecenter | `func_001E48B0__22cOVState_MESSAGECENTER` | 98.04% | equivalent | Same instructions; the message-count sum is kept in a saved register by retail (`s0`, then copied to the count in the first show call's delay slot), ours keeps it in `v0`, and the last two stores (`mScrollItemCurrent`, then `mScrollItemOffset` from `mFirstRow`) load the menu pointer and the byte in the opposite order. Tried: sum local, two-step count, a local menu pointer, int/uchar locals. |
 | fe/messagecenter | `func_001E4C78__22cOVState_MESSAGECENTERiiiUc` | 88.44% | equivalent | Same instructions and string order; retail uses nine saved registers (this, item, row, record, variant, entry, info, row*4 and the FAQIcon array base `this + 0xBC`), computing row*4 before the `Folder` test and the base in its branch delay slot, and ours merges the base into the load offsets and orders the saved registers differently. Tried: `category` local or none, entry/info pointers, a `cUIIcon** icons = mFAQIcon` local at either level. |
 
-## addSpaceHash__13cFlexRailNode (object/flexrailnode, 0x00348B90), 97%
-Only the order of three stores differs. Retail: FlexNode (0xC of the new node), type (0x8), then Node
-(0x54 of the rail, in the delay slot of the getNash call). Ours: type, Node, FlexNode. Tried: base-class
-versus body assignment of type, either statement order, member initialiser, assigning the fields after
-`new`, a local pointer, int/void* member types, a ctor that links itself, setter by reference.
-
 ## cBoostModifier::applyBoost (object/boostmodifier, 97.31%)
 `applyBoost__14cBoostModifierP6cBeing`, same behaviour: only the stack slots of the three vector temporaries
 differ. Tried: named locals and const references for each step, `t4Vector(...)` temporaries (which match

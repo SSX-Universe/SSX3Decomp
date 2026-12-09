@@ -295,10 +295,10 @@ void cFlexRailNode::writeToReplayFrame(cBxReplayFrame* data)
 
 INCLUDE_ASM("object/flexrailnode", addSpaceHash__13cFlexRailNode);
 #ifdef SKIP_ASM
-// 97%: retail orders the three stores differently (see docs/problematic_functions.md).
 void cFlexRailNode::addSpaceHash()
 {
-    Node = new ("FlexRailSpaceNode", 0x20000000, 0) cFlexRailSpaceNode(this);
+    Node = new ("FlexRailSpaceNode", 0x20000000, 0) cFlexRailSpaceNode;
+    Node->FlexNode = this;
     cObjectInterface::getNash()->addnode(nash::kNodeType2, Node, BoundBox);
 }
 #endif
