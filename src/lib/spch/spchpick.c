@@ -1315,28 +1315,29 @@ static __inline__ int UnkRowBit(VOXBANKHDR* s, int width, int row, int col) {
 }
 
 int iSPCH_CheckTemplateSample(PhrasePickInfo* ref, VOXBANKHDR* s, int col) {
-    int row = ref->row;
-    int r = 0;
+    int current = ref->row;
+    int res = 0;
 
-    if (row < s->limit) {
-        int width = s->width;
-        int skip = 0;
-        unsigned char* data;
-        unsigned char* p;
-        int n;
-        col += width * row;
-        data = SLOT_DATA(s);
+    if (current < s->limit) {
+        int k = 0;
+        unsigned char* matrix;
+        unsigned char* rowsEnd;
+        unsigned char mask;
+        int idx;
+        col += s->width * current;
+        rowsEnd = SLOT_DATA(s);
         if (s->flags & 0x80) {
-            skip = (width + 7) / 8 + 1;
+            k = (s->width + 7) / 8 + 1;
         }
-        p = data + skip;
-        n = s->count;
-        if (n) {
-            p += n + 1;
+        matrix = rowsEnd + k;
+        if (s->count) {
+            matrix += s->count + 1;
         }
-        r = UnkBitTest(p, col);
+        idx = col / 8;
+        mask = 1 << (col - idx * 8);
+        res = matrix[idx] & mask;
     }
-    return r;
+    return res;
 }
 #endif
 
