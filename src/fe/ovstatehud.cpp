@@ -361,7 +361,7 @@ void cOVStateHUD1P::renderWipeoutMeter(const tHUDDef* defs, const tBarConfig* ba
                                        t2Vector& scaleMul, float alpha)
 {
     int mapping = static_cast<cBENewPlayerInterface*>(cBE::getBE()->getInterface(kInt_Newplayer))
-                      ->getControllerMapping(mRiderInfo[idx].Unknown00);
+                      ->getControllerMapping(mRiderInfo[idx].rider);
     t2Vector hudPos;
     t2Vector scale;
     if (help) {
@@ -531,7 +531,7 @@ void cOVStateHUD1P::renderRank(const tHUDDef* defs, tHUDRiderInfo* info, int fla
     scale.x = 1.0f;
     scale.y = 1.0f;
     float grow = 1.0f;
-    cRider* rider = SSXApp->Game->AI->Riders[info->Unknown00];
+    cRider* rider = SSXApp->Game->AI->Riders[info->rider];
     D_00477F30[rider->RaceRanking].getColour(colour);
     float frame = info->rankAnimFrame;
     if (frame >= 0.0f) {
@@ -856,7 +856,7 @@ void cOVStateHUD1P::renderFinishMessage(const tHUDDef* defs, tHUDRiderInfo* info
     char text[64];
     tARGB textColour;
     int element = kHUD_Finish;
-    cRider* rider = SSXApp->Game->AI->Riders[info->Unknown00];
+    cRider* rider = SSXApp->Game->AI->Riders[info->rider];
     cTextureElement* texture = mpGenTexElem[8];
     if (timeUp) {
         texture = mpGenTexElem[2];
@@ -884,7 +884,7 @@ void cOVStateHUD1P::renderFinishMessage(const tHUDDef* defs, tHUDRiderInfo* info
             int rest = seconds % 3600;
             sprintf(text, "%02d:%02d:%02d", seconds / 3600, rest / 60, rest % 60);
         } else {
-            sprintf(text, "%d", value + info->Unknown7C);
+            sprintf(text, "%d", value + info->pointOffset);
         }
         at.x += size.x * 0.5f;
         at.y += size.y;

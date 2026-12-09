@@ -13,10 +13,8 @@ struct tUnknownTextPict {
     /* 0x08 */ int texId; // texture id for the draw state
     /* 0x0C */ float width;
     /* 0x10 */ float height;
-    /* 0x14 */ float u0;
-    /* 0x18 */ float v0;
-    /* 0x1C */ float u1;
-    /* 0x20 */ float v1;
+    /* 0x14 */ t2Vector uv0; // top left (onCreateScreen copies the texture element's left and top)
+    /* 0x1C */ t2Vector uv1; // bottom right
 };
 
 extern tUnknownTextPict gTextPictDB[];

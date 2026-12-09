@@ -23,6 +23,10 @@ struct tUnknownHUDRiderPart {
     // Unnamed (see docs/unnamed_symbols.md): sets the positions at 0x00-0x1C and the rect at 0x20 from the
     // two rects.
     void func_0020EC18(const tRect& rect, const tRect& area);
+    // Unnamed: on first use looks up the parts' icons (the D_004C8C58 table) and the "fefont" font, sets the
+    // shared "loaded" flag, then lays the part out with func_0020EC18. onCreateScreen calls it with the screen
+    // and the HUD element's rect.
+    void func_0020EB50(const tRect& rect, const tRect& area);
 
     /* 0x00 */ char Unknown00[0x38];
     // 0x38: vtable pointer
@@ -120,18 +124,25 @@ class cOVStateHUD1P : public cUIState {
 public:
     // One rider on the HUD (PSP name; the PS2 layout differs from the PSP one). Size 0x8C.
     struct tHUDRiderInfo {
-        /* 0x00 */ int Unknown00; // the rider's index in cAI::Riders
-        /* 0x04 */ char Unknown04[0x4];
+        // PSP names, in the PSP order, apart from the part at 0x08 (no PSP equivalent).
+        /* 0x00 */ int rider;    // the rider's AI index (onCreateScreen stores the local player's getAIIndex())
+        /* 0x04 */ int playerID; // the player's index in cAI::Players
         /* 0x08 */ tUnknownHUDRiderPart Unknown08;
-        /* 0x44 */ char Unknown44[0x4];
-        /* 0x48 */ float rankAnimFrame; // PSP name: renderRank animates the place while it is >= 0
-        /* 0x4C */ float rankGlowFrame; // PSP name: renderRank draws the glow while it is >= 0
-        /* 0x50 */ char Unknown50[0x4];
-        /* 0x54 */ tARGB uberGlowColour; // PSP name
-        /* 0x64 */ float uberGlowFrame;  // PSP name: renderUberChar draws the glow while it is >= 0
-        /* 0x68 */ char Unknown68[0x14];
-        /* 0x7C */ int Unknown7C; // added to the final score in renderFinishMessage
-        /* 0x80 */ char Unknown80[0xC];
+        /* 0x44 */ int currRank;
+        /* 0x48 */ float rankAnimFrame; // renderRank animates the place while it is >= 0
+        /* 0x4C */ float rankGlowFrame; // renderRank draws the glow while it is >= 0
+        /* 0x50 */ int rankType;
+        /* 0x54 */ tARGB uberGlowColour;
+        /* 0x64 */ float uberGlowFrame; // renderUberChar draws the glow while it is >= 0
+        /* 0x68 */ float uberSpinFrame;
+        /* 0x6C */ int lastPotentialTrickLevel;
+        /* 0x70 */ float potentialTrickLevelChangeAnimFrame;
+        /* 0x74 */ int beatPointChallenge; // bool in the PSP build
+        /* 0x78 */ float pointChallengeSuccessAnimFrame;
+        /* 0x7C */ int pointOffset; // added to the final score in renderFinishMessage
+        /* 0x80 */ unsigned int renderFilterMask;
+        /* 0x84 */ unsigned int renderAddMask;
+        /* 0x88 */ int renderCenterAreaDisplay; // eRenderCenterAreaDisplay in the PSP build
     };
 
     // One element's placement on the HUD (PSP name and layout, size 0x24).
@@ -164,10 +175,19 @@ public:
         /* 0x4 */ int numMidSegments;
     };
 
+    // One slope style place line (PSP name; 0x1C there, 0x18 here). Only aiIndex is placed (onCreateScreen
+    // resets it to -1; the PSP aiIndex is also at 0x10).
+    struct tSSPlaceInfo {
+        /* 0x00 */ char Unknown00[0x10];
+        /* 0x10 */ int aiIndex;
+        /* 0x14 */ char Unknown14[0x4];
+    };
+
     cOVStateHUD1P();
     cOVStateHUD1P(cUIEngine* engine, int unknown);
     virtual ~cOVStateHUD1P();
     virtual int handleEvent(int event, void* data);
+    virtual void onCreateScreen();
     // The left edge of an element of the given width (July 17 name; retail takes int where July 17 has char, as no
     // sign extension is made, and has no trailing bool: neither caller sets a3). align is 0 for centred and positive
     // for right aligned; flags bit 0 mirrors the position, and bit 1 then keeps the alignment.
@@ -239,22 +259,26 @@ public:
     /* 0x3AC */ char Unknown3AC[0x8]; // mBigRadioBkgdSize in the PSP build
     /* 0x3B4 */ unsigned int mLastSongNameHashId;
     // PSP names from here on (PSP offsets 0x58 lower; the PS2 has one field fewer before them).
-    /* 0x3B8 */ char Unknown3B8[0x8];
-    /* 0x3C0 */ int mEventStateHFX;
-    /* 0x3C4 */ int mEventStateData;
-    /* 0x3C8 */ int mEventStateAdditionalData;
+    /* 0x3B8 */ char Unknown3B8[0x8]; // mShowLoadMessage and mLoadAnimFrame in the PSP build
+    // PSP names (PSP 0x364-0x36C): onCreateScreen sets -1.0, 80 and 0 like the PSP build's -1.0, 92 and 0.
+    // The PS2 has no mEventStateAdditionalData, so the PSP offsets are 0x58 lower from mRenderFlags on.
+    /* 0x3C0 */ float mEventStateFrame;
+    /* 0x3C4 */ int mEventStateHFX;
+    /* 0x3C8 */ int mEventStateData;
     /* 0x3CC */ unsigned int mRenderFlags; // 0x10000: a song title is showing, 0x20000: mMessage, 0x40000: mNetStatusMessage
     /* 0x3D0 */ float mTimeAlertAnimFrame;
     /* 0x3D4 */ int mbHideHUD; // bool in the PSP build
     /* 0x3D8 */ int mHideHUDOV;
-    /* 0x3DC */ char Unknown3DC[0x50];
+    /* 0x3DC */ tSSPlaceInfo mSlopeStylePlaceInfo[3]; // PSP name
+    /* 0x424 */ float mMaxScoreTextWidth;              // PSP name
+    /* 0x428 */ cFont* Unknown428; // the "fefont" font (the help lines' font); no PSP equivalent
     /* 0x42C */ cFont* mpHUDFont; // PSP name (PSP offset 0x3DC)
     /* 0x430 */ const char* mpTimeDivider; // drawn between the time's digit pairs (the PSP build has char dividers)
-    /* 0x434 */ char Unknown434[0x10];
+    /* 0x434 */ cTextureElement* mpCountdownElements[4]; // PSP name: "go", "nm1w", "nm2w", "nm3w"
     /* 0x444 */ cTextureElement* mpNumWhite[6];   // PSP name: the place digits "nm1w".."nm6w"
     /* 0x45C */ cTextureElement* mpNumOrdinal[4]; // PSP name: "st", "nd", "rd", "th"
     /* 0x46C */ cTextureElement* mpNumSlash;      // PSP name
-    /* 0x470 */ char Unknown470[0x4];
+    /* 0x470 */ cTextureElement* Unknown470; // the "switch" element; no PSP equivalent
     /* 0x474 */ cTextureElement mGlow; // PSP name (PSP 0x424); the glow quad texture and UVs
     // PSP name (PSP 0x444, 13 entries there; the PS2 has 26). Used so far: [0] the "ubercharbkgd" letter background,
     // [2] the "timeup" banner, [3], [8] the "fini" banner, [16] the wipeout bar cap, [17] the wipeout bar middle and
@@ -263,14 +287,22 @@ public:
     // The boost gauge textures: five sets (onCreateScreen looks them up as "<set> Top", "<set> Mid Stacker" and
     // "<set> Bottom"), each top, middle and bottom.
     /* 0x4FC */ cTextureElement* Unknown4FC[5][3];
-    /* 0x538 */ char Unknown538[0x174];
+    /* 0x538 */ cTextureElement* Unknown538; // the "Sphere" element; no PSP equivalent
+    // The two boost gauges' segment counts and scales (sized from HUD element 0 of the 1P and 2P tables); no PSP
+    // equivalent.
+    /* 0x53C */ tBarConfig Unknown53C[2];
+    /* 0x54C */ tBarConfig mWipeoutMeterConfig1P; // PSP name
+    /* 0x554 */ tBarConfig mWipeoutMeterConfig2P; // PSP name
+    /* 0x55C */ int mTextUberIndexLast;           // PSP name: which uber help line is showing (0 or 1)
+    /* 0x560 */ tTextPictLine mTextUberHelp;      // PSP name
     /* 0x6AC */ tTextPictLine mTextRecoverHelp;    // PSP name: "RECOVER = @square" (controller mapping 0)
     /* 0x7F8 */ tTextPictLine mTextRecoverHelpAlt; // PSP name: the same line for the other mapping
     // PSP names (PSP offsets 0x20 higher).
     /* 0x944 */ unsigned short mMessage[128];
     /* 0xA44 */ float mMessageFrame;
     /* 0xA48 */ unsigned short mNetStatusMessage[128];
-    /* 0xB48 */ char UnknownB48[0x150]; // mSkipMessage and mNISSkipMessageFrame; size 0xC98 (cGame::load allocates it)
+    /* 0xB48 */ tTextPictLine mSkipMessage;  // PSP name: "<Press> @skip <to skip>"
+    /* 0xC94 */ float mNISSkipMessageFrame;    // PSP name; size 0xC98 (cGame::load allocates it)
 };
 
 #endif /* FE_OVSTATEHUD_H */
