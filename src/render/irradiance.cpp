@@ -252,23 +252,23 @@ bool func_0038A530(const t3Vector& pos, t4Vector& dir, const tLightRecord* light
 
 INCLUDE_ASM("render/irradiance", func_0038A618__FRC8t3VectorR8t4VectorPC12tLightRecordPfT3);
 #ifdef SKIP_ASM
-// 99.4%: two loads come in the other order (see docs/problematic_functions.md).
 bool func_0038A618(const t3Vector& pos, t4Vector& dir, const tLightRecord* light, float* dist, float* invDist)
 {
     float dx = light->m_fvWorldPos.x - pos.x;
     float dy = light->m_fvWorldPos.y - pos.y;
+    float radius = light->m_fMaxDistance;
     float dz = light->m_fvWorldPos.z - pos.z;
     float distSq = dx * dx + dy * dy + dz * dz;
-    if (light->m_fMaxDistance * light->m_fMaxDistance < distSq) {
+    if (radius * radius < distSq) {
         return false;
     }
     float len = EA::Math::fSqrt(distSq);
     *dist = len;
     float inv = 1.0f / len;
-    dx *= inv;
+    *invDist = inv;
     dy *= inv;
     dz *= inv;
-    *invDist = inv;
+    dx *= inv;
     dir.w = 1.0f;
     dir.x = dx;
     dir.y = dy;
