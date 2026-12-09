@@ -465,10 +465,10 @@ int cBEMissionInterface::getNumberMissionsOnTrack(eBELocationID location) const
 }
 #endif
 
-INCLUDE_ASM("be/beintmission", getNumberCompletedMissionsOnTrack__C19cBEMissionInterface13eBELocationID10eBEMedalID);
+INCLUDE_ASM("be/beintmission", getNumberCompletedMissionsOnTrack__C19cBEMissionInterface13eBELocationID);
 #ifdef SKIP_ASM
-// Completed missions at a location. The medal isn't checked in this build.
-int cBEMissionInterface::getNumberCompletedMissionsOnTrack(eBELocationID location, eBEMedalID medal) const
+// Completed missions at a location. The PSP takes a medal too; this build neither takes nor checks one.
+int cBEMissionInterface::getNumberCompletedMissionsOnTrack(eBELocationID location) const
 {
     int count = 0;
     for (int i = 0; i < 88; i++) {
