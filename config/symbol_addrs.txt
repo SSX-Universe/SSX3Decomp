@@ -5369,6 +5369,7 @@ MEM_printclassf = 0x00252010; //type:func
 MEM_validate = 0x002523A0; //type:func
 MEM_free = 0x002523A8; //type:func
 MEM_size = 0x00252648; //type:func
+func_002526B8__FPvUi = 0x002526B8; //type:func
 _MEM_resize = 0x00252718; //type:func
 MEM_tailsize = 0x00252960; //type:func
 MEM_allocaligna__FPCciiiib = 0x00252980; //type:func
