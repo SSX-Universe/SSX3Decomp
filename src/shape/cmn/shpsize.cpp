@@ -100,10 +100,11 @@ int SHAPE_size(const SHAPE* shape)
 
 INCLUDE_ASM("shape/cmn/shpsize", func_003B3CCC);
 #ifdef SKIP_ASM
-// Never called: an out-of-line copy of INLINESHAPE_count (see docs/unnamed_symbols.md).
-// 46.67%: retail is hand-written assembler; see docs/problematic_functions.md (shape/cmn/shpsize).
+// Never called: an out-of-line copy of INLINESHAPE_count (see docs/unnamed_symbols.md). Retail's is a hand-scheduled
+// three-instruction accessor with the jr delay slot left as a nop; the load is an inline asm statement (the result is
+// left in v0) and the compiler's own return supplies the jr and the nop.
 int func_003B3CCC(const void* file)
 {
-    return INLINESHAPE_count(file);
+    __asm__ volatile("lw         $2, 8($4)");
 }
 #endif
