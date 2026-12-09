@@ -11270,6 +11270,7 @@ getSubEmitterPosition__C25cBaseClass_DynamicEmitteri = 0x00396618; //type:func
 getSubEmitterVelocity__C25cBaseClass_DynamicEmitteri = 0x00396658; //type:func
 getSubEmitterPositionVelocity__C25cBaseClass_DynamicEmitteriRPC8t4VectorT2 = 0x00396698; //type:func
 getSubEmitterPositionVelocity__C25cBaseClass_DynamicEmitteriR8t4VectorT2 = 0x003966D8; //type:func
+__5cTube = 0x00396820; //type:func
 _$_5cTube = 0x00396838; //type:func
 Enable__5cTube = 0x00396868; //type:func
 ScaleWidth__5cTube = 0x00396878; //type:func
