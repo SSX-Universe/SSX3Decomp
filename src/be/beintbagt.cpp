@@ -289,11 +289,12 @@ int cBEBAGTInterface::getGrabPointsPerSec(eTrickNameGrab grab) const
 
 INCLUDE_ASM("be/beintbagt", func_00150558__FiP16tUnknownBAGTData);
 #ifdef SKIP_ASM
-// 86.94%: the switch matches; the slot loop differs (docs/problematic_functions.md).
+// 89.93%: the switch matches; the slot loop differs (docs/problematic_functions.md).
 // Sets up a character's default uber variant choices for the first 15 grab slots, then marks every variant
 // of each slot available except the first two and the chosen second uber's.
 void func_00150558(int character, tUnknownBAGTData* data)
 {
+    int i;
     MEM_fill(data, 0, sizeof(tUnknownBAGTData::tSlot) * 15);
     switch (character) {
     case 0:
@@ -438,21 +439,16 @@ void func_00150558(int character, tUnknownBAGTData* data)
         break;
     }
     tUnknownBAGTData::tSlot* slots = data->Slots;
-    for (int i = 0; i < 15; i++) {
-        slots[i].Unknown4 = 0;
+    for (i = 0; i < 15; i++) {
+        int j;
         slots[i].Unknown2 = 0;
-        if (kGrabDB[i].numUbers != 0) {
-            int u2 = slots[i].Unknown2;
-            int u4 = slots[i].Unknown4;
-            for (int j = 0; j < kGrabDB[i].numUbers; j++) {
-                u2 |= 1 << j;
-                u4 |= 1 << j;
-            }
-            slots[i].Unknown2 = u2;
-            slots[i].Unknown4 = u4;
+        slots[i].Unknown4 = 0;
+        for (j = 0; j < kGrabDB[i].numUbers; j++) {
+            slots[i].Unknown2 |= 1 << j;
+            slots[i].Unknown4 |= 1 << j;
         }
-        slots[i].Unknown2 &= ~((1 << slots[i].UberVar[1]) | 3);
-        slots[i].Unknown4 &= ~3;
+        slots[i].Unknown4 &= 0xFFFC;
+        slots[i].Unknown2 = (slots[i].Unknown2 & 0xFFFC) & ~(1 << slots[i].UberVar[1]);
     }
 }
 #endif
