@@ -11632,6 +11632,7 @@ setUnicodeString__7cUITextPCUs = 0x003A0E90; //type:func
 setUnicodeStringPrivate__7cUITextPCUs = 0x003A0EB0; //type:func
 setUnicodeStringByID__7cUITextUi = 0x003A1000; //type:func
 func_003A1030__7cUITextR8t3Vector = 0x003A1030; //type:func
+getNumLinesOfString__7cUIText = 0x003A10F0; //type:func
 __13cUITextScrollP9cUIScreenP8cUIThing = 0x003A1148; //type:func
 setUIData__13cUITextScrollP13tUIBaseObject = 0x003A11B8; //type:func
 getFont__13cUITextScroll = 0x003A12D0; //type:func

@@ -81,6 +81,8 @@ public:
     void func_003A1030(t3Vector& size); // the text's width and height (unnamed, see docs/unnamed_symbols.md)
     void deleteText();
     char getNumTextLines();
+    // PSP name and return type from its declaration (the PSP build emits no body).
+    int getNumLinesOfString();
     void updateLocale();
     bool isEllipses() const { return mAttrText.mEllipses; }
     void setUnicodeStringWrap(const unsigned short* string);
