@@ -7,7 +7,7 @@ INCLUDE_ASM("bx/blockman", allignSize__9cBlockMani);
 // Rounds size up to a multiple of the alignment.
 int cBlockMan::allignSize(int size)
 {
-    return Alignment * ((size + Alignment - 1) / Alignment);
+    return Allignment * ((size + Allignment - 1) / Allignment);
 }
 #endif
 
@@ -18,24 +18,24 @@ INCLUDE_ASM("bx/blockman", init__9cBlockManiPC21tUnknownBlockPoolDesci);
 // 96.42% (same behaviour): see docs/problematic_functions.md.
 void cBlockMan::init(int numPools, const tUnknownBlockPoolDesc* descs, int alignment)
 {
-    Alignment = alignment;
-    int tableSize = allignSize(numPools * sizeof(tUnknownBlockPool));
-    TotalSize = tableSize;
+    Allignment = alignment;
+    int tableSize = allignSize(numPools * sizeof(tBlockGroup));
+    MemorySize = tableSize;
     for (int i = 0; i < numPools; i++) {
-        TotalSize += descs[i].NumBlocks * allignSize(descs[i].BlockSize);
+        MemorySize += descs[i].NumBlocks * allignSize(descs[i].BlockSize);
     }
-    char* memory = new ("BlockManMem", 0, 0) char[TotalSize];
+    char* memory = new ("BlockManMem", 0, 0) char[MemorySize];
     Memory = memory;
-    Pools = reinterpret_cast<tUnknownBlockPool*>(memory);
-    NumPools = numPools;
+    Groups = reinterpret_cast<tBlockGroup*>(memory);
+    NumGroups = numPools;
     char* blocks = memory + tableSize;
     for (int pool = 0; pool < numPools; pool++) {
         int blockSize = allignSize(descs[pool].BlockSize);
         int poolSize = descs[pool].NumBlocks * blockSize;
-        Pools[pool].BlockSize = blockSize;
-        Pools[pool].Blocks = blocks;
-        Pools[pool].FreeList = blocks;
-        Pools[pool].Size = poolSize;
+        Groups[pool].Size = blockSize;
+        Groups[pool].FreeBlocks = reinterpret_cast<tMemBlock*>(blocks);
+        Groups[pool].MemBlock = blocks;
+        Groups[pool].MemBlockSize = poolSize;
         for (int j = 0; j < descs[pool].NumBlocks - 1; j++) {
             *reinterpret_cast<char**>(blocks + j * blockSize) = blocks + (j + 1) * blockSize;
         }
@@ -50,7 +50,7 @@ INCLUDE_ASM("bx/blockman", isBlock__9cBlockManPv);
 bool cBlockMan::isBlock(void* block)
 {
     int offset = static_cast<char*>(block) - Memory;
-    return offset > 0 && offset < TotalSize;
+    return offset > 0 && offset < MemorySize;
 }
 #endif
 

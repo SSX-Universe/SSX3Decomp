@@ -3,12 +3,18 @@
 
 #include "common.h"
 
-// One pool of fixed-size blocks. Size 0x10.
-struct tUnknownBlockPool {
-    /* 0x0 */ char* FreeList; // each free block holds a pointer to the next
-    /* 0x4 */ int Size; // bytes
-    /* 0x8 */ int BlockSize;
-    /* 0xC */ char* Blocks;
+// A free block: each one holds a pointer to the next (PSP name; the PSP's debug version also tracks the
+// allocation's name, file and line).
+struct tMemBlock {
+    /* 0x0 */ tMemBlock* Next;
+};
+
+// One pool of fixed-size blocks (PSP name and member names; the PSP version adds an allocated list). Size 0x10.
+struct tBlockGroup {
+    /* 0x0 */ char* MemBlock;
+    /* 0x4 */ int MemBlockSize; // bytes
+    /* 0x8 */ unsigned int Size; // of one block
+    /* 0xC */ tMemBlock* FreeBlocks;
 };
 
 // The pools to make.
@@ -22,13 +28,15 @@ class cBlockMan {
 public:
     int allignSize(int size); // PSP name (and spelling)
     void init(int numPools, const tUnknownBlockPoolDesc* descs, int alignment); // PSP name
+    void* alloc(int size); // PSP name
     bool isBlock(void* block); // PSP name: whether block lies inside the pools' memory
 
+    // PSP names.
     /* 0x00 */ char* Memory;
-    /* 0x04 */ int TotalSize;
-    /* 0x08 */ tUnknownBlockPool* Pools;
-    /* 0x0C */ int NumPools;
-    /* 0x10 */ int Alignment;
+    /* 0x04 */ int MemorySize;
+    /* 0x08 */ tBlockGroup* Groups;
+    /* 0x0C */ int NumGroups;
+    /* 0x10 */ int Allignment;
 };
 
 #endif /* BX_BLOCKMAN_H */
