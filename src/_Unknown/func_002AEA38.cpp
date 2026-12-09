@@ -10,7 +10,7 @@ struct tUnknownStreamSlot {
     /* 0x65 */ char Stopped;
 };
 extern tUnknownStreamSlot* D_004D3E98[];
-extern "C" void func_002AEFA8(int arg);
+void func_002AEFA8(int arg);
 
 // Reads field 0x50 of the music slot with the index, first running func_002AEFA8 when the slot is stopped (unnamed).
 extern "C" int func_002AEA38(int index)
