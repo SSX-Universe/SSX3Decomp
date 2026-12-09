@@ -8,7 +8,7 @@ struct tUnknownMusicBank {
     /* 0x24 */ int Unknown24; // compared as an age: the smallest non-negative one goes first
 };
 extern tUnknownMusicBank D_004D3EF8[];
-extern "C" int func_002AE230(int owner, int id);
+int func_002AE230(int owner, int id);
 extern "C" int func_002AE328(int owner, int id);
 
 // Removes the owner's bank with the smallest Unknown24 among ids 0-23 (unnamed). 0 when it has none. C: part of

@@ -16,7 +16,8 @@ struct tUnknownMusicBank {
     /* 0x24 */ int Unknown24;
 };
 extern tUnknownMusicBank D_004D3EF8[];
-extern "C" int func_002AE230(int id);
+// Retail passes only the id (the second argument register is left as the caller had it).
+int func_002AE230(int id) __asm__("func_002AE230__Fii");
 
 // Removes the music bank for the id and clears its record (unnamed). -1 when there is none, else 0.
 extern "C" int func_002AE328(int id)

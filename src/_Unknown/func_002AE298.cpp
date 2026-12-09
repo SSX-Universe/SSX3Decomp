@@ -12,7 +12,7 @@ struct tUnknownMusicBank {
     char Unknown20[0x8];
 };
 extern tUnknownMusicBank D_004D3EF8[];
-extern "C" int func_002AE230(int owner, int id);
+int func_002AE230(int owner, int id);
 
 // Records a loaded music bank in the record for (owner, id), or in a free one (unnamed). Returns the handle, or
 // -13 when no record is free.
