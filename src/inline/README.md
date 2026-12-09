@@ -48,6 +48,20 @@ When you find a header's copies already split over several small units, merge th
 A unit that also defines real (non-inline) member functions belongs to a real source file. It stays in `_Unknown/`
 until it's placed and doesn't come here.
 
+## Bodies still in their unit
+
+The bodies normally go in the header. Two units still keep them in the .cpp, because a caller in another
+file only matches while the body can't be seen there:
+
+- `wscriptcache_3ADC50`: `cWorld::getMissionScripts` and its siblings in world/world.cpp call the
+  `cWScriptCacheEntry` getters (`jal`). With the bodies in world/wscriptcache.h, which world.cpp includes,
+  GCC inlines them and 7 functions stop matching.
+- `aifwddiff_340970`: `cAIFwdDiffCache::Init` only matches while the `tAIFwdDiff` constructor is out of
+  sight at its `new[]`.
+
+So in the original these bodies lived somewhere the callers didn't include. Move them once that place is
+known.
+
 ## Later
 
 Once the source file that owns a run of copies is known and decompiled, the copies come from that file on their
