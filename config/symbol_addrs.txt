@@ -8341,6 +8341,7 @@ setCaption__15cVectorMenuItemPCc = 0x002D3F48; //type:func
 _$_21cUnknownGraphMenuItem = 0x002D3F50; //type:func
 setCaption__21cUnknownGraphMenuItemPCc = 0x002D3F70; //type:func descriptive
 _$_10cErrorMenu = 0x002D3F78; //type:func
+compareItems__FPCvT0 = 0x002D4008; //type:func descriptive
 func_002D4060__Fv = 0x002D4060; //type:func
 func_002D4080__FPCce = 0x002D4080; //type:func
 __8cAngerFXi = 0x002D48F0; //type:func

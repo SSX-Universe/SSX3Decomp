@@ -691,14 +691,10 @@ void cMenu::remAllItems()
 
 INCLUDE_ASM("util/menu", sortItems__5cMenuPFP9cMenuItemP9cMenuItem_i);
 #ifdef SKIP_ASM
-// The comparison used while sorting (see docs/unnamed_symbols.md).
-extern int (*D_004A54BC)(cMenuItem*, cMenuItem*);
-extern "C" int func_002D4008(const void* a, const void* b);
-
 void cMenu::sortItems(int (*compare)(cMenuItem*, cMenuItem*))
 {
     D_004A54BC = compare;
-    qsort(Items, NumItems, sizeof(cMenuItem*), func_002D4008);
+    qsort(Items, NumItems, sizeof(cMenuItem*), compareItems);
     D_004A54BC = 0;
     checkFocus();
 }
