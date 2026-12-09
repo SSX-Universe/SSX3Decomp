@@ -73,10 +73,10 @@ void cHandplantControl::update(const tHandplantCmd& cmd)
         }
         if (cmd.Handplant && !IsMissedHandplant) {
             HandplantMode = kHM_Balance;
-            flagEventBoostPowerUp(RiderMetrix->evHandplantStart(static_cast<eTrickNameHandplant>(1)), 1);
+            flagEventBoostPowerUp(RiderMetrix->evHandplantStart(kTN_HANDPLANT_BAL), 1);
         } else {
             HandplantMode = kHM_TransitionReflect;
-            flagEventBoostPowerUp(RiderMetrix->evHandplantStart(static_cast<eTrickNameHandplant>(2)), 1);
+            flagEventBoostPowerUp(RiderMetrix->evHandplantStart(kTN_HANDPLANT_TRANS), 1);
         }
         playHandplantAnim(static_cast<eHandplantMode>(HandplantMode), HandplantType);
         EnterSec = 0.0f;

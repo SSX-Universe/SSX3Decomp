@@ -70,10 +70,23 @@ enum eMenuSoundType {
     keMenuSoundType_Num = 16
 };
 
-enum eGameAudioStates { keGameAudioState_Unknown = 0 };
+// PSP names: FrontEndLoad sets FE, InGameLoad sets Mountain.
+enum eGameAudioStates {
+    eGameAudioState_FE = 0,
+    eGameAudioState_Mountain = 1,
+};
 
 // The audio update mode (PSP name; its values are not known yet).
-enum eUpdateState { keUpdateState_Unknown = 0 };
+// PSP names: FrontEndLoad sets FE_UPDATE, InGameDeInit DEFAULT_UPDATE and StartEvent INGAME_UPDATE.
+enum eUpdateState {
+    DEFAULT_UPDATE = 0,
+    FE_UPDATE = 1,
+    MUSIC_UPDATE = 2,
+    PREGAME_UPDATE = 3,
+    PRERACE_UPDATE = 4,
+    PRECOUNT_UPDATE = 5,
+    INGAME_UPDATE = 6,
+};
 
 // Unnamed (sound/musicsys, sound/speechsys); see docs/unnamed_symbols.md.
 void func_002B3A98(void* music);

@@ -625,11 +625,11 @@ void cGame::renderFogVolumes(const FrustumIntersector& frustum)
     int count;
     tParticleInstanceRecord* const* volumes = frustum.getfogvolumesinside(count);
     if (count) {
-        FogMan->addFogInstance(const_cast<const tParticleInstanceRecord**>(volumes), count, kGMClipCodes_Unknown);
+        FogMan->addFogInstance(const_cast<const tParticleInstanceRecord**>(volumes), count, GM_CLIPCODE_INSIDE);
     }
     volumes = frustum.getfogvolumescrossing(count);
     if (count) {
-        FogMan->addFogInstance(const_cast<const tParticleInstanceRecord**>(volumes), count, static_cast<GMClipCodes>(2));
+        FogMan->addFogInstance(const_cast<const tParticleInstanceRecord**>(volumes), count, GM_CLIPCODE_CROSSING);
     }
     FogMan->render();
 }
@@ -644,11 +644,11 @@ void cGame::renderLightHalos(const FrustumIntersector& frustum, int view)
     int count;
     tHaloRecord* const* halos = frustum.gethalorecordsinside(count);
     if (count) {
-        LensFxMan->AddLightHalos(const_cast<const tHaloRecord**>(halos), count, kGMClipCodes_Unknown, view);
+        LensFxMan->AddLightHalos(const_cast<const tHaloRecord**>(halos), count, GM_CLIPCODE_INSIDE, view);
     }
     halos = frustum.gethalorecordscrossing(count);
     if (count) {
-        LensFxMan->AddLightHalos(const_cast<const tHaloRecord**>(halos), count, static_cast<GMClipCodes>(2), view);
+        LensFxMan->AddLightHalos(const_cast<const tHaloRecord**>(halos), count, GM_CLIPCODE_CROSSING, view);
     }
     LensFxMan->render(view);
     LensFxMan->mbLocked = 0;

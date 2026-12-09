@@ -11,7 +11,13 @@
 struct tHaloRecord;
 
 // The clip flags of a primitive; its values are not known yet.
-enum GMClipCodes { kGMClipCodes_Unknown = 0 };
+// PSP names: the render passes the fog volumes and halos inside the frustum as INSIDE and those crossing it as
+// CROSSING.
+enum GMClipCodes {
+    GM_CLIPCODE_INSIDE = 0,
+    GM_CLIPCODE_OUTSIDE = 1,
+    GM_CLIPCODE_CROSSING = 2,
+};
 
 // The camera a view's halos are projected with (PSP name and layout). Size 0x60.
 struct tViewInfo {

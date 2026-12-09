@@ -83,8 +83,12 @@ enum eTrickNameUberGrind {
     kUberGrind_None = 0,
 };
 
+// PSP names: cHandplantControl starts BAL when it balances and TRANS when it transitions.
 enum eTrickNameHandplant {
-    kHandplant_None = 0,
+    kTN_HANDPLANT_NULL = 0,
+    kTN_HANDPLANT_BAL = 1,
+    kTN_HANDPLANT_TRANS = 2,
+    kTN_HANDPLANT_Num = 3,
 };
 
 // Why cash was earned.

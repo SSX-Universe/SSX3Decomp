@@ -177,7 +177,7 @@ cSSXAudio::cSSXAudio(int maxBanks, int numStreams, eSOUNDDEF_MODE mode)
       Unknown608C(0), Unknown6090(0), Unknown6098(0), Unknown6254(0), Unknown627C(1), Unknown6284(23),
       Unknown6294(0), Unknown6298(0), Unknown62A4(-1), Unknown62A8(-1), mArcadeSFX(0),
       mUseDJSpeech(0), mDucking(0), mDuckCurValue(1.0f), mDuckStream(3), mDuckScale(1.0f), mStreamIsDucked(0),
-      mLastMix(-1), mUpdateState((eUpdateState)0), mRMSDataFrameRate(60), mValidRMSData(0), mRMSStepFrame(1),
+      mLastMix(-1), mUpdateState(DEFAULT_UPDATE), mRMSDataFrameRate(60), mValidRMSData(0), mRMSStepFrame(1),
       Unknown6C88(1)
 {
     mAudioMode = mode;
@@ -444,8 +444,8 @@ INCLUDE_ASM("sound/ssxAudio", FrontEndLoad__9cSSXAudio);
 // Loads the front end's banks and starts its music.
 void cSSXAudio::FrontEndLoad()
 {
-    InitSoundLevels(static_cast<eGameAudioStates>(0));
-    SetAudioUpdateState(static_cast<eUpdateState>(1));
+    InitSoundLevels(eGameAudioState_FE);
+    SetAudioUpdateState(FE_UPDATE);
     FileParser file(D_004A3554, 0x100);
     char basePath[0x80];
     file.rewind();
@@ -498,7 +498,7 @@ void cSSXAudio::FrontEndPurge()
     } else {
         GetMusicSys()->func_002B3D48(1.0f);
     }
-    SetAudioUpdateState(static_cast<eUpdateState>(0));
+    SetAudioUpdateState(DEFAULT_UPDATE);
     GetStreamSys()->MONITOR_DestroyAll();
     GetStreamSys()->BANKMONITOR_DestroyAll();
     GetStreamSys()->BANK_UnLoad(0);
@@ -512,7 +512,7 @@ void cSSXAudio::InGameLoad()
 {
     char world[0x40];
     strcpy(world, "WORLD");
-    InitSoundLevels(static_cast<eGameAudioStates>(1));
+    InitSoundLevels(eGameAudioState_Mountain);
     GetStreamSys()->ASYNCSYS_Init(0, 0);
     strcpy(Unknown5838, "");
     Unknown5878 = 0;
@@ -651,7 +651,7 @@ INCLUDE_ASM("sound/ssxAudio", InGameDeInit__9cSSXAudio);
 void cSSXAudio::InGameDeInit()
 {
     ResumeAudio();
-    SetAudioUpdateState(static_cast<eUpdateState>(0));
+    SetAudioUpdateState(DEFAULT_UPDATE);
     GetMusicSys()->func_002B3AC0();
     StopTone(0.0f);
     func_002A4550();
@@ -738,7 +738,7 @@ INCLUDE_ASM("sound/ssxAudio", StartEvent__9cSSXAudio);
 #ifdef SKIP_ASM
 void cSSXAudio::StartEvent()
 {
-    SetAudioUpdateState(static_cast<eUpdateState>(6));
+    SetAudioUpdateState(INGAME_UPDATE);
     gWorldTriggerManager->ResetStates();
     BeginAllRiderSound();
     Unknown582C = cAudioInterface::getGame()->getAI()->getAITick();
