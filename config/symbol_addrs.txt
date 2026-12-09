@@ -10734,6 +10734,7 @@ Purge__11cGarbageMan = 0x0036A290; //type:func
 DeformMeshMatrix__12cGraphicsManR8t4Matrix = 0x0036A2C0; //type:func
 func_0036A3B0__FUi = 0x0036A3B0; //type:func
 func_0036A3E0__FUsUs = 0x0036A3E0; //type:func
+func_0036AA60__15cPS2GraphicsManiiPPc = 0x0036AA60; //type:func
 func_0036ABA0__15cPS2GraphicsMani = 0x0036ABA0; //type:func
 func_0036AC00__15cPS2GraphicsManiPPUlPPc = 0x0036AC00; //type:func
 func_0036B9D8__15cPS2GraphicsManiiiiiiifiiiiPPc = 0x0036B9D8; //type:func

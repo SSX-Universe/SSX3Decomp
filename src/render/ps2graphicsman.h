@@ -116,6 +116,9 @@ public:
     int GS_ID();
     int GS_Revision();
     int WaitVSync();
+    // Unnamed (devvy: writeImageUpload16x16): writes the DMA packet that uploads a 16x16 32-bit image at main memory
+    // address x to the GS base pointer y, then flushes the texture cache; advances *packet by 0xB0.
+    void func_0036AA60(int x, int y, char** packet);
     // Unnamed: does the actual page flip; PageFlip passes true as the second argument.
     void func_00382AF0(bool flag, bool unknownFlag);
     int GetCurrentField(); // the field being displayed (the GS status register's FIELD bit)
