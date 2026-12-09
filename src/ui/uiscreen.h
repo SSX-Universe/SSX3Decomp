@@ -94,19 +94,20 @@ public:
         , mpState(state)
     {
     }
+    cUIScreen(); // PSP; its out-of-line copy stays asm
     virtual ~cUIScreen();
-    void setFocus(bool focus);
+    void setFocus(bool focus) { mAttrScreen.mFocused = focus != 0; }
     void setData(tUIScreenHeader* pHeader);
     void createAllObjects();
     cUIThing* createObjectByStruct(tUIBaseObject* data);
     void rootGroupPushBack(cUIThing* thing) { mRootGroup.mList.addToEnd(thing); }
     unsigned short getFrameByLabel(unsigned int hashname);
     tUIFrameHeader* getFrameByIndex(unsigned short frameNumber);
-    bool isVisible() const;
-    void setVisible(bool visible);
+    bool isVisible() const { return mRootGroup.isVisible(); }
+    void setVisible(bool visible) { mRootGroup.mAttr.mVisible = visible != 0; }
     cUIEngine* getEngine() { return mpState->getEngine(); }
     cUIState* getParentState() { return mpState; }
-    cUIGroup* getRootGroup(); // PSP name
+    cUIGroup* getRootGroup() { return &mRootGroup; } // PSP name
     void parseObjectAnim(tUIFrameHeader* pHeader, tUIKCPBase* pKCP, cUIThread* pThread);
     void parseEventTrigger(tUIFrameHeader* pHeader, tUIKCPBase* pKCP, cUIThread* pThread);
     cUIThread* getPrimaryThread();
@@ -114,7 +115,7 @@ public:
     void update();
     virtual bool onInput(const cUIInput* input); // slot 4 (retail vtable 0x494670)
     bool hasFocus() const { return mAttrScreen.mFocused; }
-    unsigned int getHashName() const; // PSP inline (not in its map)
+    unsigned int getHashName() const { return mpScreenHeader->mHashID; } // PSP inline (not in its map)
     cUIThing* getObjectByHashName(unsigned int hashname);
     // Creates the object with this hash name from the object block, or returns 0.
     cUIThing* createObjectByHashName(unsigned int hashname);

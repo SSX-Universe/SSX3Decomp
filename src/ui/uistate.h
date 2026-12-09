@@ -55,8 +55,8 @@ public:
     cUIState(cUIEngine* engine);
     cUIState(cUIEngine* engine, cUIState* parentState);
     cUIEngine* getEngine() { return mpEngine; }
-    void setParentState(cUIState* parentState); // PSP name
-    cUIState* getParentState();
+    void setParentState(cUIState* parentState) { mpParentState = parentState; } // PSP name
+    cUIState* getParentState() { return mpParentState; }
     unsigned int getHashName() const { return mHashName; }
     void setHashName(unsigned int hashName) { mHashName = hashName; }
     void setCurrentCtrl(char ctrl) { mCurrentCtrl = ctrl; }
@@ -73,8 +73,8 @@ public:
     bool isVisible() const { return mAttrState.mVisible; }
     void setExplicit(bool isExplicit) { mAttrState.mExplicit = isExplicit; }
     void setMode(unsigned char mode) { mAttrState.mMode = mode; }
-    void setUserNum(char userNum);
-    char getUserNum() const; // PSP name
+    void setUserNum(char userNum) { mUserNum = userNum; }
+    char getUserNum() const { return mUserNum; } // PSP name
     unsigned char getMode() const { return mAttrState.mMode; }
     bool isPopup() const { return mAttrState.mIsPopup; }
     void setPopup(bool isPopup) { mAttrState.mIsPopup = isPopup; }
@@ -106,29 +106,29 @@ public:
     void showObjSafe(char* name);
     void hideObjSafe(char* name);
     void addScreen(cUIScreen* screen);
-    cUIScreen* getScreen(); // PSP name
+    cUIScreen* getScreen() { return mpScreen; } // PSP name
     virtual ~cUIState();
-    virtual void onCreateScreen();
+    virtual void onCreateScreen() {}
     virtual void onDestroyScreen();
     virtual void onGainFocus(cUIState*);
-    virtual bool onGainTransition(bool);
-    virtual bool onInputBegin(cUIInput *);
+    virtual bool onGainTransition(bool) { return false; }
+    virtual bool onInputBegin(cUIInput *) { return false; }
     virtual void onInputAlways(cUIInput *);
-    virtual bool onLoseTransition();
-    virtual void onLoseFocus(cUIState *);
+    virtual bool onLoseTransition() { return false; }
+    virtual void onLoseFocus(cUIState *) {}
     virtual void onUpdate();
     virtual void onMenuGainFocus(cUIGroup*);
-    virtual void onPreRender2D();
+    virtual void onPreRender2D() {}
     virtual void onRender2D();
-    virtual bool onScreenEvent(cUIScreen *, unsigned int);
-    virtual void onPopupEvent(cUIState *, unsigned int);
-    virtual void onWidgetCreate(cUIThing *);
-    virtual void onWidgetEvent(cUIThing *, unsigned int);
-    virtual int onWidgetMenu(cUIMenu *, unsigned int, unsigned int);
-    virtual int onWidgetPair(cUIPair *, unsigned int);
-    virtual int onWidgetListBox(cUIListBox *, unsigned int);
-    virtual void* getData(int);
-    virtual int handleEvent(int, void *);
+    virtual bool onScreenEvent(cUIScreen *, unsigned int) { return false; }
+    virtual void onPopupEvent(cUIState *, unsigned int) {}
+    virtual void onWidgetCreate(cUIThing *) {}
+    virtual void onWidgetEvent(cUIThing *, unsigned int) {}
+    virtual int onWidgetMenu(cUIMenu *, unsigned int, unsigned int) { return 0x101; }
+    virtual int onWidgetPair(cUIPair *, unsigned int) { return 0x101; }
+    virtual int onWidgetListBox(cUIListBox *, unsigned int) { return 0x101; }
+    virtual void* getData(int) { return 0; }
+    virtual int handleEvent(int, void *) { return 0; }
 
     // Unnamed (not out of line in the PSP build): let a controller in (all of them when negative) or shut it out.
     void func_0039E438(char ctrl);

@@ -1493,14 +1493,9 @@ segments:
       - [0x2a5fe0, cpp, inline/uimenu_3A4FE0]
       - [0x2a6420, cpp, inline/uipair_3A5420]
       - [0x2a65d8, cpp, inline/uilistbox_3A55D8]
-      - [0x2a67b8, cpp, _Unknown/func_003A57B8]  # needs to be sorted
-      - [0x2a6800, cpp, inline/uistate_3A5800]
-      - [0x2a6aa8, cpp, _Unknown/cUIState]
+      - [0x2a67b8, cpp, inline/uistate_3A57B8]
       - [0x2a6b48, cpp, inline/uithread_3A5B48]  # needs to be sorted
-      - [0x2a6b98, cpp, _Unknown/func_003A5B98]  # needs to be sorted
-      - [0x2a6c08, cpp, _Unknown/func_003A5C08]  # needs to be sorted
-      - [0x2a6c98, cpp, _Unknown/cUIScreen]
-      - [0x2a6d48, cpp, inline/uiscreen_3A5D48]
+      - [0x2a6b98, cpp, inline/uiscreen_3A5B98]
       - [0x2a6d60, cpp, _Unknown/func_003A5D60]  # needs to be sorted
       - [0x2a6da8, cpp, inline/uitext_3A5DA8]  # needs to be sorted
       - [0x2a6f58, cpp, inline/replay_3A5F58]  # needs to be sorted
