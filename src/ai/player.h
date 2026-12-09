@@ -18,6 +18,7 @@ void func_00125B18(float* rumble, cPadDevice* pad, bool on);
 class cPlayer : public cRiderHandler {
 public:
     cPlayer();
+    ~cPlayer();
     virtual void getControlCmd(tControlCmd& cmd);
     // cRider slots 16 to 19 (PS2 only; empty on cRider): the pad rumble.
     virtual void vibrationReset(); // stops the rumble

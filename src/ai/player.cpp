@@ -60,6 +60,13 @@ cPlayer::cPlayer()
 #endif
 
 INCLUDE_ASM("ai/player", _$_7cPlayer);
+#ifdef SKIP_ASM
+// Gives the replay cache back; g++ then destroys the effect and motion bases and the shared cRider.
+cPlayer::~cPlayer()
+{
+    SSXApp->getGame()->getReplay()->removeCache(ReplayCache);
+}
+#endif
 
 INCLUDE_RODATA("ai/player", D_00458360);
 
