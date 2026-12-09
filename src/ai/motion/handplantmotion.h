@@ -1,6 +1,8 @@
 #ifndef AI_MOTION_HANDPLANTMOTION_H
 #define AI_MOTION_HANDPLANTMOTION_H
 
+#pragma interface
+
 #include "common.h"
 #include "vector.h"
 #include "ai/rider.h"
@@ -43,5 +45,13 @@ public:
     void writeToReplayFrame(cReplayFramePtr* frame);
     void readFromReplayFrame(cReplayFramePtr* frame);
 };
+
+
+// Out-of-line copies in inline/handplantmotion_141480 (#pragma implementation).
+
+// The virtual cRider base, the vtable stores and their this-adjustment copies are compiler-made.
+inline cHandplantMotion::cHandplantMotion()
+{
+}
 
 #endif /* AI_MOTION_HANDPLANTMOTION_H */

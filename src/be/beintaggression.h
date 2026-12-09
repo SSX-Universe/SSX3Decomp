@@ -34,4 +34,18 @@ public:
     static void setAggressionActive(bool value);
 };
 
+
+// Out-of-line copies in inline/beintaggression_15C7E0 (#pragma implementation).
+
+inline void cBEAggressionInterface::purgeInterface()
+{
+    operator delete(instance);
+    instance = 0;
+}
+
+inline void cBEAggressionInterface::setAggressionActive(bool value)
+{
+    instance->bIsActive = value;
+}
+
 #endif /* BE_BEINTAGGRESSION_H */

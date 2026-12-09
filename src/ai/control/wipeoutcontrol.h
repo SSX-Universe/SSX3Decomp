@@ -1,6 +1,8 @@
 #ifndef AI_CONTROL_WIPEOUTCONTROL_H
 #define AI_CONTROL_WIPEOUTCONTROL_H
 
+#pragma interface
+
 #include "common.h"
 #include "ai/riderstates.h"
 #include "ai/rider.h"
@@ -65,5 +67,12 @@ public:
     void writeToReplayFrame(cReplayFramePtr* frame);
     void readFromReplayFrame(cReplayFramePtr* frame);
 };
+
+
+// Out-of-line copies in inline/wipeoutcontrol_142388 (#pragma implementation).
+
+inline cWipeoutControl::cWipeoutControl()
+{
+}
 
 #endif /* AI_CONTROL_WIPEOUTCONTROL_H */

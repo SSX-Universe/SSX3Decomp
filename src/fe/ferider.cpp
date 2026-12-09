@@ -324,14 +324,6 @@ void cFERider::cancelAllFiles()
 
 INCLUDE_ASM("fe/ferider", compileModel__8cFERider);
 #ifdef SKIP_ASM
-// Retail inlines the constructor here; its out-of-line copy is in inline/rideranim_144630. The inline is
-// defined in this file, not in ai/rideranim.h, so that the copy keeps its own definition.
-inline cRiderAnim::cRiderAnim()
-{
-    Rider = 0;
-    FERider = 0;
-}
-
 // Compiles the loaded model, gives the rider an animation and poses it (PSP name, by its place between purge and
 // render).
 void cFERider::compileModel()

@@ -134,7 +134,7 @@ void cHandplantControl::update(const tHandplantCmd& cmd)
         flagEventBoostPowerUp(RiderMetrix->evHandplantEnd(), 1);
         setMotionState(MS_Air);
     }
-    if (RiderAnim->getCurrentAnimSequence(kSEQR_Body)->EventFlags.isSet(1)) {
+    if (RiderAnim->getCurrentAnimSequence(kSEQR_Body)->isEventSet(1)) {
         if (checkRailBoardCollisions()) {
             return;
         }

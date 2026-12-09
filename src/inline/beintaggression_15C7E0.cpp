@@ -7,20 +7,7 @@
 #include "be/beintaggression.h"
 
 INCLUDE_ASM("inline/beintaggression_15C7E0", purgeInterface__22cBEAggressionInterface);
-#ifdef SKIP_ASM
-void cBEAggressionInterface::purgeInterface()
-{
-    operator delete(instance);
-    instance = 0;
-}
-#endif
 
 INCLUDE_ASM("inline/beintaggression_15C7E0", setAggressionActive__22cBEAggressionInterfaceb);
-#ifdef SKIP_ASM
-void cBEAggressionInterface::setAggressionActive(bool value)
-{
-    instance->bIsActive = value;
-}
-#endif
 
 INCLUDE_ASM("inline/beintaggression_15C7E0", __22cBEAggressionInterface);

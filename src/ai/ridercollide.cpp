@@ -65,7 +65,7 @@ float cRider::objectIntersect(cWorldIntersectType& test, tIntersectInfo& info)
                 }
             }
             if (j >= numIDs) {
-                *(IntersectRIDList + numIDs++) = hits[i].Inst->m_RID;
+                (IntersectRIDList + numIDs++)->m_ID = hits[i].Inst->m_RID.m_ID;
             }
         }
         float dist = EA::Math::fAbs(hits[i].Iparam - ideal);
@@ -358,8 +358,8 @@ void cRider::checkOpponentCollisions()
     bool busy = false;
     float mass = getMass();
     if (RiderAnim->getCurrentAnimCategory(static_cast<tAIAnimSequencerID>(1)) != 13
-        || RiderAnim->getCurrentAnimSequence(static_cast<tAIAnimSequencerID>(1))->EventFlags.isSet(1)
-        || !RiderAnim->getCurrentAnimSequence(static_cast<tAIAnimSequencerID>(1))->EventFlags.isSet(0)) {
+        || RiderAnim->getCurrentAnimSequence(static_cast<tAIAnimSequencerID>(1))->isEventSet(1)
+        || !RiderAnim->getCurrentAnimSequence(static_cast<tAIAnimSequencerID>(1))->isEventSet(0)) {
         busy = true;
     }
     for (int i = 0; i < 6; i++) {
@@ -406,8 +406,8 @@ void cRider::checkOpponentCollisions()
             continue;
         }
         if (other->RiderAnim->getCurrentAnimCategory(static_cast<tAIAnimSequencerID>(1)) == 3
-            && other->RiderAnim->getCurrentAnimSequence(static_cast<tAIAnimSequencerID>(1))->EventFlags.isSet(0)
-            && !other->RiderAnim->getCurrentAnimSequence(static_cast<tAIAnimSequencerID>(1))->EventFlags.isSet(1)) {
+            && other->RiderAnim->getCurrentAnimSequence(static_cast<tAIAnimSequencerID>(1))->isEventSet(0)
+            && !other->RiderAnim->getCurrentAnimSequence(static_cast<tAIAnimSequencerID>(1))->isEventSet(1)) {
             continue;
         }
         t4Vector toOther = other->Orientation.P - Orientation.P;

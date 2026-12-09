@@ -1,6 +1,8 @@
 #ifndef REPLAY_PLAYBACKMAN_H
 #define REPLAY_PLAYBACKMAN_H
 
+#pragma interface
+
 #include "common.h"
 #include "realmem.h"
 #include "replay/frame.h"
@@ -98,5 +100,13 @@ public:
     /* 0x74 */ int AsyncFileNum;
     /* 0x78 */ int AsyncHandle;
 };
+
+
+// Out-of-line copies in inline/playbackman_1448A8 (#pragma implementation).
+
+inline bool cPlaybackMan::isRecord() const
+{
+    return State == 3;
+}
 
 #endif /* REPLAY_PLAYBACKMAN_H */

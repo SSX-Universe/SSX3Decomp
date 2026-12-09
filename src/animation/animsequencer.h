@@ -1,6 +1,8 @@
 #ifndef ANIMATION_ANIMSEQUENCER_H
 #define ANIMATION_ANIMSEQUENCER_H
 
+#pragma interface
+
 #include "common.h"
 #include "realmem.h"
 #include "animation/animmodel.h"
@@ -185,5 +187,28 @@ public:
     /* 0x0 */ int NumPlaying;
     /* 0x4 */ cAnimSequence* PlayList;
 };
+
+
+// Out-of-line copies in inline/animsequencer_144670 (#pragma implementation).
+
+// Clears the event, noting in IsJustChanged that it was set.
+inline void cAnimSequence::tEventFlags::clear(int event)
+{
+    unsigned long mask = 1UL << event;
+    IsJustChanged |= mask & IsSet;
+    IsSet &= ~mask;
+}
+
+inline bool cAnimSequence::tEventFlags::isSet(int event)
+{
+    unsigned long mask = 1ul << event;
+    return (IsSet & mask) != 0;
+}
+
+inline bool cAnimSequence::tEventFlags::isJustChanged(int event)
+{
+    unsigned long mask = 1UL << event;
+    return (IsJustChanged & mask) != 0;
+}
 
 #endif /* ANIMATION_ANIMSEQUENCER_H */

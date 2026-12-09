@@ -11,12 +11,12 @@ Snapshot as of 2026-12-09.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 12,537 | 82.99% |
+| Matching | 12,536 | 82.99% |
 | Partial | 373 | 2.47% |
-| Not started | 2,196 | 14.54% |
+| Not started | 2,197 | 14.54% |
 | **Total** | **15,106** | |
 
-Code matched: 2,138,304 of 3,333,504 bytes (64.15%).
+Code matched: 2,136,984 of 3,333,504 bytes (64.11%).
 
 ## Per-file summary
 
@@ -270,7 +270,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `worldpainter/worldpainterman` | 14 | 0 | 0 | 14 |
 | `_Unknown/cScreenKeyboard` | 12 | 1 | 0 | 13 |
 | `ai/motion/groundmotion` | 12 | 1 | 0 | 13 |
-| `ai/ridercollide` | 10 | 3 | 3 | 16 |
+| `ai/ridercollide` | 9 | 4 | 3 | 16 |
 | `animation/mdfarchive` | 13 | 0 | 0 | 13 |
 | `camera/trigger/cameratriggeractions` | 13 | 0 | 0 | 13 |
 | `fe/fereal` | 12 | 1 | 0 | 13 |
@@ -1379,7 +1379,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `inline/railmodifier_360D40` | 1 | 0 | 0 | 1 |
 | `inline/replay_2F7BE0` | 1 | 0 | 0 | 1 |
 | `inline/replay_3A5F58` | 1 | 0 | 0 | 1 |
-| `inline/rider_140738` | 0 | 1 | 0 | 1 |
 | `inline/rideranim_144610` | 1 | 0 | 0 | 1 |
 | `inline/rideranim_144630` | 1 | 0 | 0 | 1 |
 | `inline/scriptentity_284888` | 1 | 0 | 0 | 1 |
@@ -11763,7 +11762,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ai/ridercollide`
 
-10 matching, 3 partial, 3 not started (16 total)
+9 matching, 4 partial, 3 not started (16 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -11771,10 +11770,10 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cRider::doOpponentCollision(cRider *, float, t4Vector &, bool)` | Matching | 99.98% | 1304 |
 | `cRider::checkOpponentCollisions` | Matching | 99.98% | 1512 |
 | `cRider::turnFromCollision(tIntersectInfo const &)` | Matching | 99.96% | 632 |
-| `cRider::objectIntersect(cWorldIntersectType &, tIntersectInfo &)` | Matching | 99.69% | 1320 |
 | `cRider::doBump(tCollideInfo const &, bool)` | Matching | 99.47% | 816 |
 | `cRider::isRailLandSuccess(tIntersectInfo &)` | Matching | 99.15% | 480 |
 | `cRider::isRailBoardIntersect(t4Vector const &, t4Vector const &)` | Partial | 99.06% | 912 |
+| `cRider::objectIntersect(cWorldIntersectType &, tIntersectInfo &)` | Partial | 99.02% | 1320 |
 | `cRider::checkRailBodyCollisions` | Partial | 97.84% | 1536 |
 | `cRider::checkHandplantCollisions(bool)` | Partial | 97.34% | 784 |
 | `cRider::moveFromCollision(t4Vector const &)` | Matching | 96.67% | 120 |
@@ -11857,7 +11856,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cRiderHandler::_getControlStateName(void) const` | Matching | 99.17% | 48 |
 | `cRiderHandler::updateRiderFX(bool)` | Matching | 97.70% | 176 |
 | `cRiderHandler::renderRiderFX` | Matching | 97.60% | 168 |
-| `cRiderHandler::cRiderHandler(int)` | Partial | 84.98% | 5600 |
+| `cRiderHandler::cRiderHandler(int)` | Partial | 67.93% | 5600 |
 
 ### `ai/ridermetrix`
 
@@ -16415,9 +16414,9 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `cAnimSequence::tEventFlags::isSet(int)` | Matching | 100.00% | 24 |
-| `cAnimSequence::tEventFlags::isJustChanged(int)` | Matching | 100.00% | 24 |
-| `cAnimSequence::tEventFlags::clear(int)` | Matching | 91.67% | 48 |
+| `cAnimSequence::tEventFlags::clear(int)` | Matching | 0.00% | 48 |
+| `cAnimSequence::tEventFlags::isSet(int)` | Matching | 0.00% | 24 |
+| `cAnimSequence::tEventFlags::isJustChanged(int)` | Matching | 0.00% | 24 |
 
 ### `inline/appman_320920`
 
@@ -16543,8 +16542,8 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `cBEAggressionInterface::purgeInterface` | Matching | 89.80% | 40 |
-| `cBEAggressionInterface::setAggressionActive(bool)` | Matching | 74.75% | 16 |
+| `cBEAggressionInterface::purgeInterface` | Matching | 0.00% | 40 |
+| `cBEAggressionInterface::setAggressionActive(bool)` | Matching | 0.00% | 16 |
 | `cBEAggressionInterface::cBEAggressionInterface(void)` | Matching | 0.00% | 24 |
 
 ### `inline/beintbagt_15C6E8`
@@ -16553,8 +16552,8 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `cBEBAGTInterface::purgeInterface` | Matching | 89.80% | 40 |
-| `cBEBAGTInterface::setBAGTActive(bool)` | Matching | 74.75% | 16 |
+| `cBEBAGTInterface::purgeInterface` | Matching | 0.00% | 40 |
+| `cBEBAGTInterface::setBAGTActive(bool)` | Matching | 0.00% | 16 |
 | `cBEBAGTInterface::cBEBAGTInterface(void)` | Matching | 0.00% | 24 |
 
 ### `inline/beintcharacter_15C6C8`
@@ -16563,8 +16562,8 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `cBECharacterInterface::submit` | Matching | 100.00% | 8 |
-| `cBECharacterInterface::discard` | Matching | 100.00% | 8 |
+| `cBECharacterInterface::submit` | Matching | 0.00% | 8 |
+| `cBECharacterInterface::discard` | Matching | 0.00% | 8 |
 
 ### `inline/beintecon_15C7D0`
 
@@ -16572,8 +16571,8 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `cBEEconInterface::submit` | Matching | 100.00% | 8 |
-| `cBEEconInterface::discard` | Matching | 100.00% | 8 |
+| `cBEEconInterface::submit` | Matching | 0.00% | 8 |
+| `cBEEconInterface::discard` | Matching | 0.00% | 8 |
 
 ### `inline/beintnetwork_15C660`
 
@@ -16589,24 +16588,24 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `cBENewRaceInterface::setCmdLineTrack(char const *)` | Matching | 99.88% | 32 |
-| `cBENewRaceInterface::setNextLocationID(int)` | Matching | 99.50% | 8 |
-| `cBENewRaceInterface::getNextLocationID` | Matching | 99.50% | 8 |
-| `cBENewRaceInterface::isDebugBAMLocation` | Matching | 99.50% | 8 |
-| `cBENewRaceInterface::setDebugNonBAMLocation` | Matching | 99.50% | 8 |
-| `cBENewRaceInterface::getCmdLineTrack(void) const` | Matching | 91.58% | 48 |
-| `cBENewRaceInterface::purgeInterface` | Matching | 89.80% | 40 |
-| `cBENewRaceInterface::getNumberRiders(void) const` | Matching | 75.00% | 16 |
-| `cBENewRaceInterface::getNumberHumans(void) const` | Matching | 75.00% | 16 |
-| `cBENewRaceInterface::getNumberMission(void) const` | Matching | 75.00% | 16 |
-| `cBENewRaceInterface::setRaceTime(int)` | Matching | 75.00% | 16 |
-| `cBENewRaceInterface::getRaceTime(void) const` | Matching | 75.00% | 16 |
-| `cBENewRaceInterface::setNewRaceActive(bool)` | Matching | 74.75% | 16 |
+| `cBENewRaceInterface::purgeInterface` | Matching | 0.00% | 40 |
+| `cBENewRaceInterface::getNumberRiders(void) const` | Matching | 0.00% | 16 |
+| `cBENewRaceInterface::getNumberHumans(void) const` | Matching | 0.00% | 16 |
 | `cBENewRaceInterface::getAIRiders_Num(void) const` | Matching | 0.00% | 16 |
+| `cBENewRaceInterface::getNumberMission(void) const` | Matching | 0.00% | 16 |
+| `cBENewRaceInterface::setRaceTime(int)` | Matching | 0.00% | 16 |
+| `cBENewRaceInterface::getRaceTime(void) const` | Matching | 0.00% | 16 |
 | `cBENewRaceInterface::getGameMode(void) const` | Matching | 0.00% | 16 |
 | `cBENewRaceInterface::getGameEvent(void) const` | Matching | 0.00% | 16 |
 | `cBENewRaceInterface::getGamePath(void) const` | Matching | 0.00% | 16 |
 | `cBENewRaceInterface::setLocationID(int)` | Matching | 0.00% | 24 |
+| `cBENewRaceInterface::setNextLocationID(int)` | Matching | 0.00% | 8 |
+| `cBENewRaceInterface::getNextLocationID` | Matching | 0.00% | 8 |
+| `cBENewRaceInterface::isDebugBAMLocation` | Matching | 0.00% | 8 |
+| `cBENewRaceInterface::setDebugNonBAMLocation` | Matching | 0.00% | 8 |
+| `cBENewRaceInterface::setCmdLineTrack(char const *)` | Matching | 0.00% | 32 |
+| `cBENewRaceInterface::getCmdLineTrack(void) const` | Matching | 0.00% | 48 |
+| `cBENewRaceInterface::setNewRaceActive(bool)` | Matching | 0.00% | 16 |
 
 ### `inline/beintnewrace_15BC70`
 
@@ -16622,8 +16621,8 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `cBEInterface::writeToReplayFrame(cReplayFramePtr *)` | Matching | 100.00% | 8 |
-| `cBEInterface::readFromReplayFrame(cReplayFramePtr *)` | Matching | 100.00% | 8 |
+| `cBEInterface::writeToReplayFrame(cReplayFramePtr *)` | Matching | 0.00% | 8 |
+| `cBEInterface::readFromReplayFrame(cReplayFramePtr *)` | Matching | 0.00% | 8 |
 
 ### `inline/beintplayer_15BC88`
 
@@ -16631,8 +16630,8 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `cBENewPlayerInterface::purgeInterface` | Matching | 89.80% | 40 |
-| `cBENewPlayerInterface::setNewPlayerActive(bool)` | Matching | 74.75% | 16 |
+| `cBENewPlayerInterface::purgeInterface` | Matching | 0.00% | 40 |
+| `cBENewPlayerInterface::setNewPlayerActive(bool)` | Matching | 0.00% | 16 |
 
 ### `inline/beintsavefile_15C6D8`
 
@@ -16640,8 +16639,8 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `cBESaveInterface::submit` | Matching | 100.00% | 8 |
-| `cBESaveInterface::discard` | Matching | 100.00% | 8 |
+| `cBESaveInterface::submit` | Matching | 0.00% | 8 |
+| `cBESaveInterface::discard` | Matching | 0.00% | 8 |
 
 ### `inline/beintscore_15C738`
 
@@ -16649,7 +16648,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `cBEScoreInterface::purgeInterface` | Matching | 89.80% | 40 |
+| `cBEScoreInterface::purgeInterface` | Matching | 0.00% | 40 |
 
 ### `inline/beintscore_15C7C0`
 
@@ -16657,7 +16656,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `cBEScoreInterface::setScoreActive(bool)` | Matching | 74.75% | 16 |
+| `cBEScoreInterface::setScoreActive(bool)` | Matching | 0.00% | 16 |
 
 ### `inline/beintstat_15C678`
 
@@ -16665,8 +16664,8 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `cBEStatInterface::purgeInterface` | Matching | 89.80% | 40 |
-| `cBEStatInterface::setStatActive(bool)` | Matching | 74.75% | 16 |
+| `cBEStatInterface::purgeInterface` | Matching | 0.00% | 40 |
+| `cBEStatInterface::setStatActive(bool)` | Matching | 0.00% | 16 |
 | `cBEStatInterface::cBEStatInterface(void)` | Matching | 0.00% | 24 |
 
 ### `inline/berules_15C228`
@@ -16675,7 +16674,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `cBERules::reset` | Matching | 100.00% | 40 |
+| `cBERules::reset` | Matching | 0.00% | 40 |
 
 ### `inline/bestaterace_15C870`
 
@@ -17983,7 +17982,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `cHandplantMotion::cHandplantMotion(int)` | Matching | 99.45% | 328 |
+| `cHandplantMotion::cHandplantMotion(int)` | Matching | 0.00% | 328 |
 
 ### `inline/input_244400`
 
@@ -18625,7 +18624,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `cPlaybackMan::isRecord(void) const` | Matching | 100.00% | 16 |
+| `cPlaybackMan::isRecord(void) const` | Matching | 0.00% | 16 |
 
 ### `inline/player_1446D0`
 
@@ -18642,7 +18641,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `cPlayer::scorePath(cAIPath *)` | Matching | 75.00% | 16 |
+| `cPlayer::scorePath(cAIPath *)` | Matching | 0.00% | 16 |
 
 ### `inline/player_1446F8`
 
@@ -18826,11 +18825,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `inline/rider_140738`
 
-0 matching, 1 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cRiderState::cRiderState(void)` | Partial | 77.89% | 304 |
+0 matching, 0 partial, 1 not started (1 total)
 
 ### `inline/rideranim_144610`
 
@@ -18846,7 +18841,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `cRiderAnim::cRiderAnim(void)` | Matching | 93.75% | 64 |
+| `cRiderAnim::cRiderAnim(void)` | Matching | 0.00% | 64 |
 
 ### `inline/riderhandler_142A50`
 
@@ -19699,7 +19694,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `cWipeoutControl::cWipeoutControl(int)` | Matching | 99.45% | 328 |
+| `cWipeoutControl::cWipeoutControl(int)` | Matching | 0.00% | 328 |
 
 ### `inline/worldinttypes_340A10`
 

@@ -233,7 +233,8 @@ void func_002ECF78(void* fx); // see docs/unnamed_symbols.md
 
 class cRiderState {
 public:
-    cRiderState(); // clears the sliders and invalidates IntersectRIDList
+    // The implicit constructor clears the sliders and invalidates PatchRID and IntersectRIDList. It is
+    // synthesized where cRider::cRider first needs it, too late to be inlined there, so that calls it.
     /* 0x000 */ tOpponentInfo Opponents[6]; // 4 in the PSP build
     /* 0x0D8 */ int CheckID;
     /* 0x0DC */ float LoCheckOffset; // PSP 0x84
@@ -320,7 +321,7 @@ public:
     /* 0x3FC */ bool InTunnel; // PSP 0x100C
     /* 0x400 */ tBoundBox BoundBox; // cRiderState::BoundBox (PSP 0x1010)
     /* 0x420 */ t4Vector BoundSphere; // PSP 0x1030: centre, radius in w
-    /* 0x430 */ tResourceID PatchRID; // the ground patch under the rider (PSP 0x1040)
+    /* 0x430 */ tInvalidResourceID PatchRID; // the ground patch under the rider (PSP 0x1040)
     /* 0x434 */ int SectionID; // eBESectionID of that patch (PSP 0x1044)
     /* 0x438 */ eSurfaceType SurfaceType; // PSP 0x1048
     /* 0x43C */ char Unknown43C[0x4];
@@ -354,7 +355,7 @@ public:
     /* 0x5AC */ bool RidingFlexRail; // PSP 0x11B9
     /* 0x5B0 */ int DangerLevel; // PSP 0x11BC
     /* 0x5B4 */ float VertAngle; // PSP 0x11C0
-    /* 0x5B8 */ tResourceID IntersectRIDList[64]; // PSP 0x11C4
+    /* 0x5B8 */ tInvalidResourceID IntersectRIDList[64]; // PSP 0x11C4
     /* 0x6B8 */ char Unknown6B8[0x8];
 };
 
@@ -764,5 +765,6 @@ public:
     /* 0xB30 */ int mLaunchDelaySecs;
     /* 0xB34 */ int mForcedAttribLevel;
 };
+
 
 #endif /* AI_RIDER_H */

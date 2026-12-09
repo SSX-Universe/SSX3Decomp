@@ -903,4 +903,13 @@ public:
     /* 0x64 */ cFERider* FERider;
 };
 
+
+// Out-of-line copies in inline/rideranim_144630 (#pragma implementation).
+
+inline cRiderAnim::cRiderAnim()
+{
+    Rider = 0;
+    FERider = 0;
+}
+
 #endif /* AI_RIDERANIM_H */
