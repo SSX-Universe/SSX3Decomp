@@ -184,34 +184,36 @@ void tParticleEmitter::step(float time)
 
 INCLUDE_ASM("render/particle", nextRand__16tParticleEmitterRf);
 #ifdef SKIP_ASM
-void tParticleEmitter::nextRand(float& seed)
+float tParticleEmitter::nextRand(float& seed)
 {
     seed = EA::Math::fVURandom(seed);
+    return seed;
 }
 #endif
 
 INCLUDE_ASM("render/particle", stepContinous__16tParticleEmitterf);
 #ifdef SKIP_ASM
-// Steps time, then replaces each particle that ran out: moves the emitter on and re-seeds.
-// 91.20%: retail copies the loop test in front of the loop; see docs/problematic_functions.md. The two
-// tests are written differently so that GCC does not merge them back into one.
+// Steps time, then replaces each particle that ran out: moves the emitter on and re-seeds. The loop test is
+// written out in front of the body (retail copies it); nextRand returns the new seed, which keeps $f0 busy at the exit test.
 void tParticleEmitter::stepContinous(float time)
 {
     step(time);
-    if (NumParticles * TimeStep < EndTime) {
-        do {
-            EndTime -= TimeStep;
-            Position += Xi;
-            nextRand(SeedX0);
-            nextRand(SeedX1);
-            nextRand(SeedV0);
-            nextRand(SeedV1);
-            nextRand(SeedV2);
-            nextRand(SeedC0);
-            nextRand(SeedC1);
-            nextRand(SeedSize);
-            nextRand(SeedLife);
-        } while (EndTime > NumParticles * TimeStep);
+    for (;;) {
+        float timeStep = TimeStep;
+        float endTime = EndTime;
+        if (!((float)NumParticles * timeStep < endTime))
+            break;
+        EndTime = endTime - timeStep;
+        Position += Xi;
+        nextRand(SeedX0);
+        nextRand(SeedX1);
+        nextRand(SeedV0);
+        nextRand(SeedV1);
+        nextRand(SeedV2);
+        nextRand(SeedC0);
+        nextRand(SeedC1);
+        nextRand(SeedSize);
+        nextRand(SeedLife);
     }
 }
 #endif
