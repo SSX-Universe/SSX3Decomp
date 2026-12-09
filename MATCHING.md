@@ -11,12 +11,12 @@ Snapshot as of 2026-12-10.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 13,076 | 92.97% |
+| Matching | 13,078 | 92.98% |
 | Partial | 409 | 2.91% |
-| Not started | 580 | 4.12% |
+| Not started | 578 | 4.11% |
 | **Total** | **14,065** | |
 
-Code matched: 2,233,904 of 3,138,796 bytes (71.17%).
+Code matched: 2,234,080 of 3,138,796 bytes (71.18%).
 
 Not counted above: 1,041 functions (194,708 bytes) in asm segments with no source file. They are the Sony SDK libraries, the toolchain's libc and libgcc, and hand-written assembly, which stay asm (see the roadmap in AGENTS.md).
 
@@ -1189,6 +1189,8 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_UnknownLib/func_003AECE0` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003AED20` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003AEE30` | 1 | 0 | 0 | 1 |
+| `_UnknownLib/func_003AEEF8` | 1 | 0 | 0 | 1 |
+| `_UnknownLib/func_003AEF48` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003AEFA8` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003AF010` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003AF230` | 1 | 0 | 0 | 1 |
@@ -6796,11 +6798,19 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_UnknownLib/func_003AEEF8`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `func_003AEEF8(void*)` | Matching | 100.00% | 80 |
 
 ### `_UnknownLib/func_003AEF48`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `func_003AEF48(void*, int)` | Matching | 100.00% | 96 |
 
 ### `_UnknownLib/func_003AEFA8`
 
