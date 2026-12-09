@@ -189,6 +189,200 @@ void cOVState_HEAT_PREEVENT::onUpdate()
 #endif
 
 INCLUDE_ASM("fe/ovstatenewrecord", onCreateScreen__21cUnknownOVState472778);
+#ifdef SKIP_ASM
+void cUnknownOVState472778::onCreateScreen()
+{
+    unsigned short location[0x38];
+    unsigned short line[0x68];
+    mpScreen = getEngine()->addScreenByHashName(this, GetHashValue32("41freestyle_pre"), 0);
+    if (mpScreen) {
+        mpScreen->playFrame(0, static_cast<cUIThread::tType>(0));
+    }
+
+    cUIScreen* background =
+        getEngine()->addScreenByHashName(this, GetHashValue32("OV_darkblue"), 0);
+    if (background) {
+        background->playFrame(0, static_cast<cUIThread::tType>(0));
+    }
+
+    cOVTemplate_Simple::onCreateScreen();
+
+    cBENewRaceInterface* race =
+        static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
+    cBENewPlayerInterface* player =
+        static_cast<cBENewPlayerInterface*>(cBE::getBE()->getInterface(kInt_Newplayer));
+    cBECharacterInterface* character =
+        static_cast<cBECharacterInterface*>(cBE::getBE()->getInterface(kInt_Character));
+    cBEScoreInterface* score =
+        static_cast<cBEScoreInterface*>(cBE::getBE()->getInterface(kInt_Score));
+    cGameModeMan* gameModeMan = SSXApp->getGameManager();
+    int heat = gameModeMan->iHeatNum;
+
+    cUIText* text = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("track_event")));
+    strcpy(location, race->getLocationName());
+    unsigned short* caps = 0;
+    switch (race->getGameMode()) {
+    case 1:
+        caps = SSXApp->getFELocale()->getStringByHash(GetHashValue32("kT_cmnSlopeCaps"));
+        break;
+    case 2:
+        caps = SSXApp->getFELocale()->getStringByHash(GetHashValue32("kT_cmnBigAirCaps"));
+        break;
+    case 3:
+        caps = SSXApp->getFELocale()->getStringByHash(GetHashValue32("kT_cmnPipeCaps"));
+        break;
+    }
+    sprintf(line, "%s - %s", location, caps);
+    text->setUnicodeString(line);
+
+    cUIText* objective1 = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("objText1")));
+    cUIText* objective2 = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("objText2")));
+    if (race->getGamePath() == 0) {
+        if (heat == 1) {
+            objective1->setUnicodeStringByID(GetHashValue32("kT_FSOBJ2HeatsQF"));
+            objective2->setUnicodeStringByID(GetHashValue32("kT_FSOBJHeatsGrandTtl"));
+        } else if (heat == 2) {
+            unsigned short earn[800];
+            int target = gameModeMan->getHeatScore(cGameModeMan::iCharRank[2], 0);
+            target += gameModeMan->getHeatScore(cGameModeMan::iCharRank[2], 1);
+            int needed = target - gameModeMan->getHeatScore(player->getHumanRider(false), 0);
+            if (needed > 0) {
+                unsigned short* format = SSXApp->getFELocale()->getStringByHash(GetHashValue32("kT_FSOBJEarnXpts"));
+                sprintf(earn, format, needed);
+                objective1->setUnicodeString(earn);
+            } else {
+                objective1->setUnicodeStringByID(GetHashValue32("kT_CMNHELPEarnedEnoughPoints"));
+            }
+            objective2->setVisible(false);
+            hideObjSafe("bullet1");
+        } else {
+            objective1->setUnicodeStringByID(GetHashValue32("kT_FSOBJFinalSolo"));
+            objective2->setUnicodeStringByID(GetHashValue32("kT_OVRCMNPlaceTop3Medal"));
+        }
+    } else {
+        objective1->setUnicodeStringByID(GetHashValue32("kT_OVRCMNPlaceTop3Medal"));
+        if (race->getGamePath() == 2) { // an eBEGamePath value
+            objective2->setVisible(false);
+        } else if (race->getGameMode() == 1) {
+            objective2->setUnicodeStringByID(GetHashValue32("kT_OVRCMNCollPointAndMulti"));
+        } else {
+            objective2->setUnicodeStringByID(GetHashValue32("kT_OVRCMNCollPointIcons"));
+        }
+    }
+
+    hideObjSafe("heat1_tab");
+    hideObjSafe("heat2_tab");
+    hideObjSafe("finalheat_tab");
+    if (race->getGamePath() == 0) {
+        switch (heat) {
+        case 0:
+        case 1:
+            showObjSafe("heat1_tab");
+            break;
+        case 2:
+            showObjSafe("heat2_tab");
+            break;
+        case 3:
+            showObjSafe("finalheat_tab");
+            break;
+        }
+        hideObjSafe("title");
+    } else {
+        text = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("title")));
+        if (race->getGamePath() == 2) { // an eBEGamePath value
+            text->setUnicodeStringByID(GetHashValue32("kT_CMNStateMultiPlay"));
+        } else {
+            text->setUnicodeStringByID(GetHashValue32("kT_CMNStateQuickPlay"));
+        }
+    }
+
+    text = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("heat1")));
+    if (race->getGamePath() == 0) {
+        if (heat >= 3) {
+            text->setUnicodeStringByID(GetHashValue32("kT_OVRCMNScoreColon"));
+        } else {
+            text->setUnicodeStringByID(GetHashValue32("kT_OVRCMNHeat1"));
+        }
+        if (heat == 1 || heat == 3) {
+            hideObjSafe("column_secondrun");
+            hideObjSafe("column_total");
+        }
+    } else {
+        text->setUnicodeStringByID(GetHashValue32("kT_OVRCMNScoreColon"));
+        hideObjSafe("column_secondrun");
+        hideObjSafe("column_total");
+    }
+
+    char name[0x20];
+    char number[0x10];
+    char totalName[0x20];
+    char totalNumber[0x20];
+    for (int i = 1, slot = 0; i < 4; i++, slot++) {
+        int rider = cGameModeMan::iCharRank[slot];
+        if (rider == player->getHumanRider(false)) {
+            slot++;
+            rider = cGameModeMan::iCharRank[slot];
+        }
+
+        sprintf(name, "rider_%d", i);
+        cUIText* cell = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32(name)));
+        if (cell) {
+            cell->setAsciiString(character->getShortNameByCharacter(gameModeMan->iCharacters[rider],
+                                                                   gameModeMan->iCheatCharacters[rider]));
+        }
+
+        sprintf(name, "run_1.%d", i);
+        cell = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32(name)));
+        if (cell) {
+            sprintf(number, "%d", gameModeMan->getHeatScore(rider, heat == 3 ? 2 : 0));
+            cell->setAsciiString(number);
+        }
+
+        sprintf(name, "run_2.%d", i);
+        cell = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32(name)));
+        if (race->getGamePath() == 0 && heat == 2) {
+            sprintf(number, "%d", gameModeMan->getHeatScore(rider, 1));
+            cell->setAsciiString(number);
+            sprintf(totalName, "total_%d", i);
+            cell = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32(totalName)));
+            int first = gameModeMan->getHeatScore(rider, 0);
+            sprintf(totalNumber, "%d", first + gameModeMan->getHeatScore(rider, 1));
+            cell->setAsciiString(totalNumber);
+        } else {
+            cell->setAsciiString("- - -");
+        }
+    }
+
+    int human = player->getHumanRider(false);
+    text = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("p0rider")));
+    int charID = player->getRiderCharID(human);
+    text->setAsciiString(character->getShortNameByCharacter(charID, player->getRiderCheatCharID(human)));
+
+    text = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("p0run1")));
+    if (race->getGamePath() == 0 && heat == 2) {
+        int first = gameModeMan->getHeatScore(player->getHumanRider(false), 0);
+        sprintf(name, "%d", first);
+        text->setAsciiString(name);
+    } else {
+        text->setAsciiString("- - -");
+    }
+
+    text = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("p1rider")));
+    if (race->getGamePath() == 2) { // an eBEGamePath value
+        human = player->getHumanRider(true);
+        charID = player->getRiderCharID(human);
+        text->setAsciiString(character->getShortNameByCharacter(charID, player->getRiderCheatCharID(human)));
+    } else {
+        text->setVisible(false);
+        hideObjSafe("p1dashes");
+    }
+
+    text = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("topScore")));
+    int best = score->func_00155130(0);
+    sprintf(name, "%d", best);
+    text->setAsciiString(name);
+}
+#endif
 
 INCLUDE_ASM("fe/ovstatenewrecord", onGainFocus__21cUnknownOVState472778P8cUIState);
 #ifdef SKIP_ASM
