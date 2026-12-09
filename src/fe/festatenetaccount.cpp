@@ -26,6 +26,10 @@
 #include "argb.h"
 #include "ui/uiinput.h"
 #include "main/ssxapp.h"
+#include "online/event.h"
+#include "bx/bxstring.h"
+#include "network/commsystem.h"
+#include "ustr.h"
 #include <stdio.h>
 #include <string.h>
 #include "fe/felocale.h"
@@ -754,6 +758,333 @@ cScreenPopup* cFEStateNet::createPopup()
 #endif
 
 INCLUDE_ASM("fe/festatenetaccount", func_001A9CC0__11cFEStateNetRP12cScreenPopupP8cUIStatePv);
+#ifdef SKIP_ASM
+// Fills the popup for a lobby error event: one OK button and the message for the error code ('lock' and 'down'
+// build theirs from the event's strings). Unknown codes, 'dnsf' and 'cdev' also disconnect the buddy and lobby
+// managers and the connection.
+void cFEStateNet::func_001A9CC0(cScreenPopup*& popup, cUIState* state, void* data)
+{
+    const online::ErrorEvent* error = static_cast<online::ErrorEvent*>(data);
+    int resetNetwork = 0;
+    int cheatDevice = 0;
+    cScreenPopup* newPopup = createPopup();
+    popup = newPopup;
+    cPopupInfo* info = &newPopup->info;
+    newPopup->info.setPopupType(1);
+    info->setPopupOptionNames(0, GetHashValue32("kT_BTNOK"));
+    newPopup->info.setMiscData(0x102);
+    switch (error->Error) {
+    case 'imst':
+        info->setPopupMessage(GetHashValue32("kT_POPUPTITLEInvalidAccount"));
+        break;
+    case 'iper':
+        newPopup->info.setPopupMessage(GetHashValue32("kT_POPUPCMNUserInvalid"));
+        break;
+    case 'pass':
+        info->setPopupMessage(GetHashValue32("kT_POPUPCMNPasswordInvalid"));
+        break;
+    case 'dber':
+        info->setPopupMessage(GetHashValue32("kT_POPUPCMNDatabaseError"));
+        break;
+    case 'miss':
+        info->setPopupMessage(GetHashValue32("kT_POPUPCMNMissingParameter"));
+        break;
+    case 'invp':
+        newPopup->info.setPopupMessage(GetHashValue32("kT_POPUPCMNInvalidParameters"));
+        break;
+    case 'dupl':
+        info->setPopupMessage(GetHashValue32("kT_POPUPCMNDuplicate"));
+        break;
+    case 'maxp':
+        info->setPopupMessage(GetHashValue32("kT_POPUPCMNMaxPersona"));
+        break;
+    case 'defp':
+        newPopup->info.setPopupMessage(GetHashValue32("kT_POPUPCMNDefaultPersona"));
+        break;
+    case 'maut':
+        newPopup->info.getPopupMessage()->Data = GetHashValue32("kT_POPUPCMNMasterAuth");
+        newPopup->info.getPopupMessage()->eType = ePopupStringType_ID;
+        newPopup->info.setMiscData(2109);
+        break;
+    case 'paut':
+        info->setPopupMessage(GetHashValue32("kT_POPUPCMNPersonaAuth"));
+        break;
+    case 'urom':
+        info->setPopupMessage(GetHashValue32("kT_POPUPCMNUnknownRoom"));
+        break;
+    case 'ulst':
+        newPopup->info.setPopupMessage(GetHashValue32("kT_POPUPCMNUnknownRankingList"));
+        break;
+    case 'uusr':
+        newPopup->info.setPopupMessage(GetHashValue32("kT_POPUPCMNUnknownUser"));
+        break;
+    case 'ugam':
+        info->setPopupMessage(GetHashValue32("kT_POPUPCMNUnknownGame"));
+        break;
+    case 'umac':
+        info->setPopupMessage(GetHashValue32("kT_POPUPCMNUnknownMachine"));
+        break;
+    case 'rang':
+        newPopup->info.setPopupMessage(GetHashValue32("kT_POPUPCMNInvalidRange"));
+        break;
+    case 'strt':
+        info->setPopupMessage(GetHashValue32("kT_POPUPCMNInvalidStartPoint"));
+        break;
+    case 'dete':
+        info->setPopupMessage(GetHashValue32("kT_POPUPCMNUserDetention"));
+        break;
+    case 'kick':
+        newPopup->info.setPopupMessage(GetHashValue32("kT_POPUPCMNKicked"));
+        break;
+    case 'host':
+        info->setPopupMessage(GetHashValue32("kT_POPUPCMNHostNotExist"));
+        break;
+    case 'ingm':
+        info->setPopupMessage(GetHashValue32("kT_POPUPCMNUserInGame"));
+        break;
+    case 'self':
+        info->setPopupMessage(GetHashValue32("kT_POPUPCMNSelf"));
+        break;
+    case 'npri':
+        newPopup->info.setPopupMessage(GetHashValue32("kT_POPUPCMNRejectPrivate"));
+        break;
+    case 'nrom':
+        info->setPopupMessage(GetHashValue32("kT_POPUPCMNNoRoom"));
+        break;
+    case 'ngam':
+        info->setPopupMessage(GetHashValue32("kT_POPUPCMNNoGame"));
+        break;
+    case 'room':
+        info->setPopupMessage(GetHashValue32("kT_POPUPCMNInRoom"));
+        break;
+    case 'auth':
+        info->setPopupMessage(GetHashValue32("kT_POPUPCMNPrivileges"));
+        break;
+    case 'new0':
+        newPopup->info.setPopupMessage(GetHashValue32("kT_POPUPCMNNewsStartIndex"));
+        break;
+    case 'pset':
+        info->setPopupMessage(GetHashValue32("kT_POPUPCMNPersonaSet"));
+        break;
+    case 'nown':
+        info->setPopupMessage(GetHashValue32("kT_POPUPCMNNotOwner"));
+        break;
+    case 'logn':
+        newPopup->info.setPopupMessage(GetHashValue32("kT_POPUPCMNAlreadyLoggedIn"));
+        break;
+    case 'filt':
+        info->setPopupMessage(GetHashValue32("kT_POPUPCMNProfanity"));
+        break;
+    case 'lock':
+        {
+        const char* format = "%s\\\\%S\\\\%S";
+        const online::AcctLockedEvent* locked = static_cast<const online::AcctLockedEvent*>(error);
+        const char* text2 = locked->Unknown10;
+        cFELocale* locale = SSXApp->getFELocale();
+        const char* text1 = locked->Unknown0C;
+        unsigned short* text = locale->getStringByHash(GetHashValue32("kT_POPUPCMNLocked"));
+        int length = USTR_length(text) + strlen(text2) + strlen(text1) + 7;
+        if (Unknown6B8) {
+            delete[] Unknown6B8;
+            Unknown6B8 = 0;
+        }
+        Unknown6B8 = new ("EC_LOCKED", 0, 0) unsigned short[length];
+        sprintf(Unknown6B8, format, text, text2, text1);
+        info->setPopupMessage(Unknown6B8);
+        break;
+    }
+    case 'rsrv':
+        info->setPopupMessage(GetHashValue32("kT_POPUPCMNReserved"));
+        break;
+    case 'tosa':
+        newPopup->info.setPopupMessage(GetHashValue32("kT_POPUPCMNTOSA"));
+        break;
+    case 'same':
+        newPopup->info.setPopupMessage(GetHashValue32("kT_POPUPCMNSameHost"));
+        break;
+    case 'igno':
+        info->setPopupMessage(GetHashValue32("kT_POPUPCMNIgnore"));
+        break;
+    case 'chal':
+        info->setPopupMessage(GetHashValue32("kT_POPUPCMNAlreadyChallenge"));
+        break;
+    case 'gpar':
+        newPopup->info.setPopupMessage(GetHashValue32("kT_POPUPCMNNoGameParams"));
+        break;
+    case 'full':
+        newPopup->info.setPopupMessage(GetHashValue32("kT_POPUPCMNNoSpace"));
+        break;
+    case 'disa':
+        info->setPopupMessage(GetHashValue32("kT_POPUPCMNDisabled"));
+        break;
+    case 'wolf':
+        info->setPopupMessage(GetHashValue32("kT_POPUPCMNWolf"));
+        break;
+    case 'kikh':
+        info->setPopupMessage(GetHashValue32("kT_POPUPCMNKickHost"));
+        break;
+    case 'rank':
+        info->setPopupMessage(GetHashValue32("kT_POPUPCMNNotRanked"));
+        break;
+    case 'bogu':
+        info->setPopupMessage(GetHashValue32("kT_POPUPCMNBogus"));
+        break;
+    case 'quit':
+        info->setPopupMessage(GetHashValue32("kT_POPUPCMNGameQuit"));
+        break;
+    case 'soon':
+        info->setPopupMessage(GetHashValue32("kT_POPUPCMNGameFinishedEarly"));
+        break;
+    case 'time':
+        newPopup->info.setPopupMessage(GetHashValue32("kT_POPUPCMNTimeout"));
+        break;
+    case 'over':
+        newPopup->info.setPopupMessage(GetHashValue32("kT_POPUPCMNOverflow"));
+        break;
+    case 'badc':
+        info->setPopupMessage(GetHashValue32("kT_POPUPCMNBadCommandLine"));
+        break;
+    case 'onln':
+        info->setPopupMessage(GetHashValue32("kT_POPUPCMNUserOnline"));
+        break;
+    case 'aunr':
+        newPopup->info.setPopupMessage(GetHashValue32("kT_POPUPCMNUserUnranked"));
+        break;
+    case 'nkik':
+        newPopup->info.setPopupMessage(GetHashValue32("kT_POPUPCMNUserNotKicked"));
+        break;
+    case 'blak':
+        newPopup->info.setPopupMessage(GetHashValue32("kT_POPUPCMNBlackListed"));
+        break;
+    case 'mail':
+        info->setPopupMessage(GetHashValue32("kT_POPUPCMNInvalidEmail"));
+        break;
+    case 'pmal':
+        newPopup->info.setPopupMessage(GetHashValue32("kT_POPUP211InvalidParentalEmail"));
+        break;
+    case 'born':
+        newPopup->info.setPopupMessage(GetHashValue32("kT_POPUPCMNInvalidBirthdate"));
+        break;
+    case 'gend':
+        info->setPopupMessage(GetHashValue32("kT_POPUPCMNInvalidGender"));
+        break;
+    case 'spam':
+        newPopup->info.setPopupMessage(GetHashValue32("kT_POPUPCMNInvalidSpam"));
+        break;
+    case 'raut':
+        newPopup->info.setPopupMessage(GetHashValue32("kT_POPUPCMNRoomAuth"));
+        break;
+    case 'neml':
+        info->setPopupMessage(GetHashValue32("kT_POPUPCMNNoEmail"));
+        break;
+    case 'many':
+        info->setPopupMessage(GetHashValue32("kT_POPUPCMNTooMany"));
+        break;
+    case 'econ':
+        newPopup->info.setPopupMessage(GetHashValue32("kT_POPUPCMNClientNotConnected"));
+        break;
+    case 'igam':
+        newPopup->info.setPopupMessage(GetHashValue32("kT_POPUPCMNInvalidGame"));
+        break;
+    case 'iadr':
+        info->setPopupMessage(GetHashValue32("kT_POPUPCMNInvalidIPAddress"));
+        break;
+    case 'npla':
+        info->setPopupMessage(GetHashValue32("kT_POPUPCMNNotPlayer"));
+        break;
+    case 'chet':
+        newPopup->info.setPopupMessage(GetHashValue32("kT_POPUPCMNCheating"));
+        break;
+    case 'tooy':
+        info->setPopupMessage(GetHashValue32("kT_POPUPCMNTooYoung"));
+        break;
+    case 'nsrv':
+        info->setPopupMessage(GetHashValue32("kT_POPUPCMNNoServer"));
+        break;
+    case 'ipas':
+        info->setPopupMessage(GetHashValue32("kT_POPUP210AccountNameLength"));
+        break;
+    case 'inam':
+        newPopup->info.setPopupMessage(GetHashValue32("kT_POPUP210AccountNameLength"));
+        break;
+    case 'elen':
+        info->setPopupMessage(GetHashValue32("kT_POPUP210EmailLength"));
+        break;
+    case 'itrn':
+        info->setPopupMessage(GetHashValue32("kT_POPUPCMNInvalidTournamentLength"));
+        break;
+    case 'join':
+        info->setPopupMessage(GetHashValue32("kT_POPUPCMNNotJoined"));
+        break;
+    case 'ajoi':
+        info->setPopupMessage(GetHashValue32("kT_POPUPCMNAlreadyJoined"));
+        break;
+    case 'nspc':
+        newPopup->info.setPopupMessage(GetHashValue32("kT_POPUPCMNNoSpace"));
+        break;
+    case 'nfnd':
+        info->setPopupMessage(GetHashValue32("kT_POPUPCMNNotFound"));
+        break;
+    case 'xist':
+        info->setPopupMessage(GetHashValue32("kT_POPUPCMNAlreadyExists"));
+        break;
+    case 'team':
+        info->setPopupMessage(GetHashValue32("kT_POPUPCMNInvalidTeam"));
+        break;
+    case 'maxt':
+        newPopup->info.setPopupMessage(GetHashValue32("kT_POPUPCMNMaxTourn"));
+        break;
+    case 'tsta':
+        info->setPopupMessage(GetHashValue32("kT_POPUPCMNTournStarted"));
+        break;
+    case 'inps':
+        info->setPopupMessage(GetHashValue32("kT_POPUPCMNInvalidNewPass"));
+        break;
+    case 'cdev':
+        cheatDevice = 1;
+        info->setPopupMessage(GetHashValue32("kT_POPUPCMNCheatDevice"));
+        break;
+    case 'down':
+        {
+        cBXString text(static_cast<const online::tUnknownDownEvent*>(error)->Unknown0C);
+        int pos;
+        while ((pos = text.find('\n', 0)) != -1) {
+            int next = pos + 1;
+            if (text.Str[next] == '\n') {
+                text.setAt(pos, '\r');
+                text.setAt(next, '\r');
+            } else {
+                text.setAt(pos, ' ');
+            }
+        }
+        info->setPopupMessage(text.Str);
+        info->setPopupTitle(GetHashValue32("kT_POPUP200Maintenance2"));
+        break;
+    }
+    case 'dnsf':
+        resetNetwork = 1;
+        newPopup->info.setPopupMessage(GetHashValue32("kT_POPUPCMNNetInterrupted"));
+        break;
+
+    default:
+        resetNetwork = 1;
+        info->setPopupMessage(GetHashValue32("kT_POPUPCMNUnknownServerError"));
+        break;
+    }
+    if (!resetNetwork) {
+        if (!cheatDevice) {
+            return;
+        }
+        info->setMiscData(2109);
+    } else {
+        cCommSystem::mCommSystem->netConnDisconnect();
+        info->setMiscData(2110);
+    }
+    BuddyMan::func_unknownInstance()->func_00261408();
+    LobbyMan::mLobbyMan->func_0025B800();
+    func_002591B8()->func_002636F0(0);
+}
+#endif
 
 INCLUDE_ASM("fe/festatenetaccount", func_001AA9B0__11cFEStateNet);
 #ifdef SKIP_ASM
