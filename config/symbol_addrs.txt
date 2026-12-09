@@ -12002,6 +12002,7 @@ Pause__Q24RCMP11PspAvPlayer = 0x003AE938; //type:func
 UnPause__Q24RCMP11PspAvPlayer = 0x003AE958; //type:func
 func_003AECE0__FPvPQ24RCMP5CHUNK = 0x003AECE0; //type:func
 func_003AED20__FPQ24RCMP7DECODERPQ24RCMP8STREAMERPQ24RCMP5CHUNK = 0x003AED20; //type:func
+func_003AEE98__FPvUi = 0x003AEE98; //type:func
 func_003AEFA8__FPv = 0x003AEFA8; //type:func
 func_003AF010__FPi = 0x003AF010; //type:func
 func_003AF230__FP13tUnknownArrayUi = 0x003AF230; //type:func

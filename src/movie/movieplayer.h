@@ -120,10 +120,10 @@ struct DECODER {
 // Update). Fields by offset.
 struct AV_MS_TIMER {
     void Update();
-    /* 0x00 */ int Unknown0; // TIMER_gettick at start-up
+    /* 0x00 */ unsigned int Unknown0; // TIMER_gettick at start-up
     /* 0x04 */ char Unknown4[0x4];
-    /* 0x08 */ long Unknown8; // elapsed ticks (64-bit: long on the EE)
-    /* 0x10 */ int Unknown10; // the speed (0x1000 is normal)
+    /* 0x08 */ unsigned long Unknown8; // elapsed ticks (64-bit: long on the EE)
+    /* 0x10 */ unsigned int Unknown10; // the speed (0x1000 is normal)
     /* 0x14 */ char Unknown14[0x4];
 };
 
