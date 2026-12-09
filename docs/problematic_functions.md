@@ -1139,7 +1139,6 @@ store; ours uses a1 and hoists the address. Tried: a `count` local (helped: 96.6
 - func_003B3E40 (80.9%) and func_003B4010 (79.8%): the shape pixel offset and pixel address. Logic checked branch by branch against the asm; retail keeps the shape pointer in s2 with x and y in s4/s5 and the working copies in s6/s7, and keeps a second copy of the type byte; our allocator numbers them differently and one block of the 0x60 (DXT) path is scheduled differently. Tried locals declared before/after the depth call, a ternary or an if for bpp (the ternary matches retail movn/movz).
 
 ## shape/cmn/shpsize: shape sizes (partials)
-- `SHAPE_size__FiiiUib` (98.99%): same instructions; only `type` and the running `size` swap saved registers (retail type in s1, size in s2; ours the reverse). Tried: `size` declared first, after the type store, after SHAPE_depth (84%) and in the else branch (85%); the 0x60-0x62 block test as a hoisted bool (98.02%) or in the loop (98.99%); an unsigned column; a char or whole-word type store; operand order of the level size; a do/while level loop; if-form and ternary returns.
 - `func_003B3CCC` (46.67%): retail is hand-written assembler like shpsubs func_003B3CD8 (the load comes before `jr ra`, with a nop in the delay slot); GCC always fills the delay slot with the load. The logic matches.
 
 ## shape/cmn/shpsubs: shape file helpers (partials)
