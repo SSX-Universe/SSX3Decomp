@@ -1,6 +1,8 @@
 #ifndef RENDER_BEZIERMAN_H
 #define RENDER_BEZIERMAN_H
 
+#pragma interface
+
 #include "common.h"
 
 struct tPatchRecord;
@@ -12,7 +14,7 @@ struct tLightMats;
 class cBezierMan {
 public:
     cBezierMan();
-    static cBezierMan* getBezierMan() { return TheBezierMan; }
+    static cBezierMan* getBezierMan() { return TheBezierMan; } // out-of-line copy in _Unknown/func_00394B70
     // Creates the platform's patch manager.
     static cBezierMan* construct();
 
