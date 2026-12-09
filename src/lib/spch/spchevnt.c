@@ -421,9 +421,7 @@ void iSPCH_ClearEvent(unsigned int index) {
                 if ((unsigned int)next >= 16) {
                     break;
                 }
-                if (D_0044FFF8.voices[next].busy == 0) {
-                    next = -1;
-                } else if (D_0044FFF8.voices[next].active != 0) {
+                if (D_0044FFF8.voices[next].busy != 0 && D_0044FFF8.voices[next].active != 0) {
                     if (next == D_0044FFF8.a[slot]) {
                         D_0044FFF8.a[slot] = -1;
                     }
