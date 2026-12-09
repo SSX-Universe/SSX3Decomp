@@ -790,6 +790,10 @@ one expression, stores and loads through different expressions (`ubers` local vs
 Stores the grab's uber variant count and returns its table. Retail loads both fields before the store and forms the
 two entry addresses separately; every form tried (locals in either order, a reference or pointer to the entry,
 pointer arithmetic) uses other registers or one address.
+2026-12-09 (opus-2): 17 more forms. Mixing the address forms (`kGrabDB[grab]`, `(kGrabDB + grab)->`, `grab[kGrabDB]`, a
+byte-offset cast) does not keep two addresses apart. Storing `*count` first gives 58.50% (store before the second
+load); loading num, then vars, then storing gives 75.50%; num then `(kGrabDB + grab)->UberVars` (or vars that way first)
+gets retail's order (84.50%) but shares one address, 36 bytes. An `int&` to the count: 58.50%.
 ## camera/race/racealgorithms: follow distance, drop and look-at height
 
 
