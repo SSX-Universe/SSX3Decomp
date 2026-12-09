@@ -10,11 +10,11 @@
 
 INCLUDE_ASM("render/bxps2ds", func_003623D8__16tUnknownGSPacketiiii);
 #ifdef SKIP_ASM
-// Not matching: same behaviour, different registers (see docs/problematic_functions.md).
+// Sets SCISSOR_1 and SCISSOR_2 to the w by h rectangle at (x, y).
 void tUnknownGSPacket::func_003623D8(int x, int w, int y, int h)
 {
-    int x1 = w - 1 + x;
-    int y1 = h - 1 + y;
+    int x1 = x + (w - 1);
+    int y1 = y + (h - 1);
     unsigned long scissor = (unsigned long)x | ((unsigned long)x1 << 16) | ((unsigned long)y << 32) |
                             ((unsigned long)y1 << 48);
     Unknown4[0] = scissor;

@@ -1520,15 +1520,6 @@ chained assignment in both directions.
   local list pointer with a ternary; a count local; if/else forms; an inline count helper; the inline plus the
   outer test; the whole body as an inline (64-77%).
 
-## render/bxps2ds: tUnknownGSPacket::func_003623D8 (79.29%)
-
-- **Symbol:** `func_003623D8__16tUnknownGSPacketiiii`. Same behaviour: writes x | (x+w-1)<<16 | y<<32 | (y+h-1)<<48
-  to SCISSOR_1 (0x40) and SCISSOR_2 (0x41) and advances the packet by two entries.
-- **Differs:** retail builds x-1+w and y-1+h in v0/v1 and keeps the value in v0; ours reuses the argument
-  registers a2/t0 for the sums, which also shifts the registers of the stores.
-- **Tried (3):** `x - 1 + w` inline; `w - 1 + x` inline (first two instructions then match); the sums in int
-  locals in both orders.
-
 ## render/bxps2ds: tUnknownGSPacket::func_003626D8 (92.79%)
 
 - **Symbol:** `func_003626D8__16tUnknownGSPacketiiii`. Same behaviour: TEST_1/2 = 1 | atst<<1 | aref<<4 |
