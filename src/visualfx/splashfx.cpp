@@ -86,16 +86,16 @@ void tDrop::update(float speed)
 
 INCLUDE_ASM("visualfx/splashfx", render__5tDropR8t2Vector);
 #ifdef SKIP_ASM
-// 71.87% under -fforce-addr (76.47% before): scheduling differs; see docs/problematic_functions.md.
 void tDrop::render(t2Vector& offset)
 {
     static t2Vector zero(0.0f, 0.0f);
     static t2Vector one(1.0f, 1.0f);
 
     float time = mAge / mDeath;
-    float rotation = mRotation + time * mRotationChangeOverLifetime;
+    time = 1.0f - time * time;
     tARGB colour = mColour;
-    colour.A *= 1.0f - time * time;
+    colour.A *= time;
+    float rotation = mRotation + mAge / mDeath * mRotationChangeOverLifetime;
 
     cGraphicsMan::TheGraphicsMan->SetTexture(cGraphicsMan::TheGraphicsMan->getEffectTexMap(0x42), 0);
 
@@ -191,7 +191,6 @@ void tCrystal::update(float speed)
 
 INCLUDE_ASM("visualfx/splashfx", render__8tCrystalR8t2Vector);
 #ifdef SKIP_ASM
-// 85.60%, see docs/problematic_functions.md.
 // Draws the crystal as a rotated textured quad at its screen position plus offset, fading out with age.
 void tCrystal::render(t2Vector& offset)
 {
@@ -199,8 +198,9 @@ void tCrystal::render(t2Vector& offset)
     static t2Vector one(1.0f, 1.0f);
 
     float time = mAge / mDeath;
+    time = 1.0f - time * time;
     tARGB colour = mColour;
-    colour.A *= 1.0f - time * time;
+    colour.A *= time;
 
     cGraphicsMan::TheGraphicsMan->SetTexture(cGraphicsMan::TheGraphicsMan->getEffectTexMap(0x43), 0);
 
