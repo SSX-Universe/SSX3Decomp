@@ -105,6 +105,9 @@ public:
     virtual int func_00290FD0(int view) = 0;
     void func_002A6F38(); // frees the instances and the loaded files (unnamed)
     void func_002A7718(); // stops every instance, then the crowd swell callbacks (unnamed)
+    // The crowd loops' monitor callback (pointer to member D_004A3700): forwards to the instance in the
+    // monitor's mPtr. Unnamed.
+    void func_002A77A8(cBankMonitorInstance* monitor, float delta);
     tUnknownCrowdData* CROWD_GetData(eCrowdIntensity intensity);
     void func_002A6D18(); // updates every instance
     // Creates the instances and reads the "GLOBAL" and level sections of the config file.
