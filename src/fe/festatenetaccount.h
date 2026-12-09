@@ -144,7 +144,7 @@ public:
     // Unnamed (see docs/unnamed_symbols.md). The three checks show a popup and return false when a field is empty.
     bool func_001AC2B8();
     bool func_001AC360();
-    bool func_001AC408();
+    long func_001AC408();
     bool func_001AC448();
     void func_001AC9C0(cUIState* popup, unsigned int event);
     void func_001ACA88(cUIState* popup, unsigned int event);

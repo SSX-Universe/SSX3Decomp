@@ -1562,10 +1562,10 @@ bool cFEUseExistingAccount::func_001AC360()
 
 INCLUDE_ASM("fe/festatenetaccount", func_001AC408__21cFEUseExistingAccount);
 #ifdef SKIP_ASM
-bool cFEUseExistingAccount::func_001AC408()
+long cFEUseExistingAccount::func_001AC408()
 {
     int ok = func_001AC360();
-    int result = 0;
+    long result = 0;
     if (ok) {
         int second = func_001AC2B8();
         result = 1;
