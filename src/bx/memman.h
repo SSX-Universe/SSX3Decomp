@@ -12,6 +12,7 @@ public:
     static void* internalAlloc(unsigned int size, unsigned int align, unsigned int flags, unsigned int headerSize);
     static unsigned int internalBlockSize(const void* ptr);
     static void validate();
+    static unsigned int totalUnused(); // PSP name: the heap size minus the bytes in use
 
     // internalBlockSize and internalFree with the mutex held (PSP names).
     static unsigned int blockSize(const void* ptr)
