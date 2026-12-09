@@ -557,6 +557,18 @@ INCLUDE_ASM("render/ps2graphicsman", RenderIndexedTriList__15cPS2GraphicsManiiPC
 INCLUDE_ASM("render/ps2graphicsman", func_0037A260__15cPS2GraphicsMani);
 
 INCLUDE_ASM("render/ps2graphicsman", func_0037A430__15cPS2GraphicsMan);
+#ifdef SKIP_ASM
+// Closes the packet func_0037A260 started: pads it to a quadword, queues it and clears the pending menu packet.
+void cPS2GraphicsMan::func_0037A430()
+{
+    VifPtr = reinterpret_cast<unsigned long*>(D_004A4474->func_0038F668(Unknown5A2C, 4));
+    AddDMAToWorld(Unknown5A28, VifPtr, false);
+    m_pCurrentDrawState->Unknown0[0] &= ~0x3C0;
+    m_pCurrentDrawState->UnknownC &= 0xC0000000;
+    Unknown5A2C = 0;
+    Unknown5A28 = 0;
+}
+#endif
 
 INCLUDE_ASM("render/ps2graphicsman", CreateGridMesh__15cPS2GraphicsManiii);
 #ifdef SKIP_ASM
