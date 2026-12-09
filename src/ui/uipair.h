@@ -17,21 +17,22 @@ class cUIPair : public cUIThing {
 public:
     // Two flag bytes; the constructor keeps only their top two bits. Not in the PSP debug info, so the
     // names are descriptive.
+    // The constructor is defined after cUIPair, so the cUIPair constructor calls it (as retail does) instead of
+    // inlining it.
     struct tAttrPair {
-        tAttrPair()
-        {
-            unsigned char flags2 = m_ucFlags2 & 0xC0;
-            unsigned char flags1 = m_ucFlags1 & 0xC0;
-            m_ucFlags1 = flags1;
-            m_ucFlags2 = flags2;
-        }
+        tAttrPair();
 
         /* 0x0 */ unsigned char m_ucFlags1;
         /* 0x1 */ unsigned char m_ucFlags2;
     };
 
     cUIPair();                                          // PSP name
-    cUIPair(cUIScreen* screen, cUIThing* parent);       // PSP name
+    cUIPair(cUIScreen* screen, cUIThing* parent) : cUIThing(screen, parent) // PSP name
+    {
+        mpEntry = 0;
+        mpWidget = 0;
+        mAttr.mActive = 1;
+    }
     virtual ~cUIPair() { destroyPair(); }
     virtual char getType() { return 0x15; }
     virtual void* traverseFlat(cListOperator* op);
@@ -67,5 +68,13 @@ public:
     /* 0x78 */ cUIThing* mpEntry;
     /* 0x7C */ cUIThing* mpWidget;
 };
+
+inline cUIPair::tAttrPair::tAttrPair()
+{
+    unsigned char flags2 = m_ucFlags2 & 0xC0;
+    unsigned char flags1 = m_ucFlags1 & 0xC0;
+    m_ucFlags1 = flags1;
+    m_ucFlags2 = flags2;
+}
 
 #endif /* UI_UIPAIR_H */

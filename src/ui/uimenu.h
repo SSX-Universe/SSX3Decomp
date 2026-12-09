@@ -35,6 +35,7 @@ public:
 class cUIGroup : public cUIThing {
 public:
     cUIGroup() : cUIThing(0, 0) {}
+    cUIGroup(cUIScreen* screen, cUIThing* parent) : cUIThing(screen, parent) {} // PSP name
     virtual ~cUIGroup() {}
     virtual cUIThing* getObjectByHashName(unsigned int hashName);
     virtual void* traverseFlat(cListOperator* op) { return op->onListNode(this); }
@@ -68,6 +69,26 @@ public:
 // A menu: a group whose children are selectable items. Only the members used by decompiled code are declared.
 class cUIMenu : public cUIGroup {
 public:
+    // PSP name. The PS2 header declares its four flag bits directly at 0x90 (so the chars after them share the
+    // word); the constructor, out of line in inline/uimenu_3A4FE0, clears them.
+    struct tAttrMenu {
+        tAttrMenu();
+        // Constructs it in place over the bits (not a PSP member).
+        static void* operator new(unsigned int, void* place) { return place; }
+    };
+
+    // PSP name.
+    cUIMenu(cUIScreen* screen, cUIThing* parent) : cUIGroup(screen, parent)
+    {
+        new (reinterpret_cast<char*>(this) + 0x90) tAttrMenu;
+        mScrollItemCurrent = 0;
+        mScrollItemNum = 0;
+        mScrollItemNumVisible = 0;
+        mScrollItemOffset = 0;
+        mpScrollBar = 0;
+        mpSelected = 0;
+        mStoredIndex = 0xFF;
+    }
     virtual ~cUIMenu() {}
     virtual char getType() { return 0x13; }
     virtual void setFocus(bool focus);
