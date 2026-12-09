@@ -17,6 +17,7 @@ class cOVState_HEAT_STANDINGS : public cOVState {
 public:
     cOVState_HEAT_STANDINGS(cUIEngine* engine, tOVStateEnum id) : cOVState(engine, id) {}
     virtual ~cOVState_HEAT_STANDINGS();
+    virtual void onCreateScreen();
     virtual void onUpdate();
     virtual bool onInputBegin(cUIInput* input);
     virtual int onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int index);

@@ -20,6 +20,7 @@
 #include "ui/uitextscroll.h"
 #include "be/beintscore.h"
 #include "be/beintreward.h"
+#include "be/beintcharacter.h"
 #include "fe/ovstatemap.h"
 #include "util/bxustr.h"
 #include "fe/felocale.h"
@@ -47,7 +48,189 @@ char D_004A21A8[] = "place6";
 char D_004A21B0[] = "title1";
 #endif
 
+extern const char* kOverlayOptionLabelNames[]; // the overlay option label names (see unnamed_symbols.md)
+
 INCLUDE_ASM("fe/ovstateeventresults", onCreateScreen__23cOVState_HEAT_STANDINGS);
+#ifdef SKIP_ASM
+// Fills the heat standings: the track and event title, each rider's name with their heat 1, heat 2 and total
+// scores (DNF for a human who gave up), the human's place help line, and the overlay menu options.
+void cOVState_HEAT_STANDINGS::onCreateScreen()
+{
+    mpScreen = getEngine()->addScreenByHashName(this, GetHashValue32("42freestyle_standings"), 0);
+    if (mpScreen) {
+        mpScreen->playFrame(0, static_cast<cUIThread::tType>(0));
+    }
+
+    cUIScreen* background = getEngine()->addScreenByHashName(this, GetHashValue32("OV_darkblue"), 0);
+    if (background) {
+        background->playFrame(0, static_cast<cUIThread::tType>(0));
+    }
+
+    cOVState::onCreateScreen();
+
+    cBENewRaceInterface* race = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
+    cBENewPlayerInterface* players =
+        static_cast<cBENewPlayerInterface*>(cBE::getBE()->getInterface(kInt_Newplayer));
+    cBECharacterInterface* characters =
+        static_cast<cBECharacterInterface*>(cBE::getBE()->getInterface(kInt_Character));
+    int gameMode = cBENewRaceInterface::newRace.cGameMode;
+    cGameModeMan* modes = SSXApp->GameModeMan;
+    int heat = modes->iHeatNum;
+
+    unsigned short location[0x38];
+    unsigned short title[0x68];
+
+    cUIText* text = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("track_event")));
+    strcpy(location, race->getLocationName());
+    unsigned short* event = 0;
+    switch (gameMode) {
+    case 1:
+        event = SSXApp->FELocale->getStringByHash(GetHashValue32("kT_cmnSlopeCaps"));
+        break;
+    case 2:
+        event = SSXApp->FELocale->getStringByHash(GetHashValue32("kT_cmnBigAirCaps"));
+        break;
+    case 3:
+        event = SSXApp->FELocale->getStringByHash(GetHashValue32("kT_cmnPipeCaps"));
+        break;
+    }
+    sprintf(title, "%s - %s", location, event);
+    text->setUnicodeString(title);
+
+    text = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("title")));
+    switch (heat) {
+    case 1:
+        text->setUnicodeStringByID(GetHashValue32("kT_OVRCMNQFHeat1Stand"));
+        hideObjSafe("total");
+        break;
+    case 2:
+        text->setUnicodeStringByID(GetHashValue32("kT_OVRCMNQFHeat2Stand"));
+        break;
+    }
+
+    text = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("heat1")));
+    if (cBENewRaceInterface::newRace.cGamePath != 0) {
+        text->setUnicodeStringByID(GetHashValue32("kT_OVRCMNScoreColon"));
+    }
+
+    bool finalNext = false;
+    if (heat == 1 && modes->iNextHeat == 3) {
+        finalNext = true;
+    }
+
+    int human2;
+    bool gaveUp = false;
+    {
+    // A block of its own: the options array below reuses these buffers' stack.
+    char name[0x20];
+    char score[0x10];
+    char total[0x20];
+    int human = players->getHumanRider(false);
+    human2 = players->getHumanRider(true);
+    for (int i = 1; i < modes->iNumberAI + 2; i++) {
+        int rider = cGameModeMan::iCharRank[i - 1];
+        sprintf(name, "rider_%d", i);
+        bool dnf = false;
+        text = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32(name)));
+        if (i - 1 == cGameModeMan::iRanking[human]) {
+            if (cGameModeMan::bGiveUp[human]) {
+                dnf = true;
+            }
+        } else if (cBENewRaceInterface::newRace.cGamePath == 2 && i - 1 == cGameModeMan::iRanking[human2]) {
+            if (cGameModeMan::bGiveUp[human2]) {
+                dnf = true;
+            }
+        }
+        text->setAsciiString(
+            characters->getShortNameByCharacter(modes->iCharacters[rider], modes->iCheatCharacters[rider]));
+
+        sprintf(name, "run_1.%d", i);
+        text = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32(name)));
+        if (dnf && heat == 1) {
+            text->setAsciiString("DNF");
+            gaveUp = true;
+        } else {
+            sprintf(score, "%d", modes->getHeatScore(rider, 0));
+            text->setAsciiString(score);
+        }
+
+        sprintf(name, "run_2.%d", i);
+        cUIText* run2 = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32(name)));
+        sprintf(name, "total_%d", i);
+        cUIText* totalText = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32(name)));
+        if (heat == 2 || finalNext) {
+            if (dnf) {
+                run2->setAsciiString("DNF");
+                gaveUp = true;
+                totalText->setVisible(false);
+            } else {
+                sprintf(score, "%d", modes->getHeatScore(rider, 1));
+                run2->setAsciiString(score);
+                int sum = modes->getHeatScore(rider, 0) + modes->getHeatScore(rider, 1);
+                sprintf(total, "%d", sum);
+                totalText->setAsciiString(total);
+                if (i - 1 == cGameModeMan::iRanking[human] && finalNext) {
+                    run2->setAsciiString("- - -");
+                }
+            }
+        } else {
+            run2->setAsciiString("- - -");
+            totalText->setVisible(false);
+        }
+    }
+
+    int current = -1;
+    for (int place = 1; place < 7; place++) {
+        sprintf(name, "help_current0%d", place);
+        int rank = cGameModeMan::iRanking[players->getHumanRider(false)];
+        int medal = rank < 6 ? rank : 5;
+        if (heat == 1 && medal + 1 == place && !gaveUp) {
+            current = place;
+            showObjSafe(name);
+        } else {
+            hideObjSafe(name);
+        }
+    }
+    if (finalNext) {
+        sprintf(name, "help_current0%d", current);
+        static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32(name)))
+            ->setUnicodeStringByID(GetHashValue32("kT_CMNHELPEarnedEnoughPoints"));
+    }
+
+    }
+
+    int options[5] = { 1, 5, 6, 7, 8 };
+    char option[0x10];
+    hideObjSafe("help_advance");
+    hideObjSafe("help_sorry");
+    if (gaveUp) {
+        options[0] = 2;
+    } else if (heat == 2) {
+        if (cGameModeMan::iRanking[players->getHumanRider(false)] < 3) {
+            showObjSafe("help_advance");
+        } else {
+            showObjSafe("help_sorry");
+            options[0] = heat;
+        }
+    }
+    for (int i = 0; i < 5; i++) {
+        sprintf(option, "overlayOpt%d", i);
+        cUIText* thing = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32(option)));
+        if (thing) {
+            if (i < 5) {
+                thing->setUnicodeStringByID(GetHashValue32(kOverlayOptionLabelNames[options[i]]));
+                if (i == 0 && options[0] == 1 && modes->iNextHeat == 3) {
+                    thing->setUnicodeStringByID(GetHashValue32("kT_OVRCMNFinalRound"));
+                }
+                thing->setMiscData(options[i]);
+            } else {
+                thing->setVisible(false);
+                thing->setStatic(true);
+            }
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/ovstateeventresults", onUpdate__23cOVState_HEAT_STANDINGS);
 #ifdef SKIP_ASM
@@ -728,7 +911,6 @@ int cUnknownOVState473D28::handleEvent(int event, void* data)
 }
 #endif
 
-extern const char* kOverlayOptionLabelNames[]; // the overlay option label names (see unnamed_symbols.md)
 
 INCLUDE_ASM("fe/ovstateeventresults", onCreateScreen__21cUnknownOVState473ED8);
 #ifdef SKIP_ASM
