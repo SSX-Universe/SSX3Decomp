@@ -19,7 +19,33 @@ void cSSXAudio::func_0029ED18()
 
 INCLUDE_ASM("_Unknown/cSSXAudio_29ED18", func_0029ED90__9cSSXAudioi);
 
-INCLUDE_ASM("_Unknown/cSSXAudio_29ED18", func_0029EEE0);
+INCLUDE_ASM("_Unknown/cSSXAudio_29ED18", func_0029EEE0__FP9cSSXAudioiPc);
+#ifdef SKIP_ASM
+// cSSXAudio's slot of the speech system GetSpeechVolumeIdentifier (unnamed): speech instance 0 is classed by its
+// file name: "DJ_" is the DJ control in game (2) and 11 in the front end, "PA_" the PA (3), "Arcade" 10, anything else
+// the character (4). Other instances give -1.
+int func_0029EEE0(cSSXAudio* audio, int channel, char* name)
+{
+    if (channel == 0) {
+        if (name[0] == 'D' && name[1] == 'J' && name[2] == '_') {
+            if (cAudioInterface::isInGame()) {
+                audio->Unknown5738 = 2;
+            } else {
+                audio->Unknown5738 = 11;
+            }
+        } else if (name[0] == 'P' && name[1] == 'A' && name[2] == '_') {
+            audio->Unknown5738 = 3;
+        } else if (name[0] == 'A' && name[1] == 'r' && name[2] == 'c' && name[3] == 'a' && name[4] == 'd' &&
+                   name[5] == 'e') {
+            audio->Unknown5738 = 10;
+        } else {
+            audio->Unknown5738 = 4;
+        }
+        return audio->Unknown5738;
+    }
+    return -1;
+}
+#endif
 
 INCLUDE_ASM("_Unknown/cSSXAudio_29ED18", func_0029F000);
 #ifdef SKIP_ASM

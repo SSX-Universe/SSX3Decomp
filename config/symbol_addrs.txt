@@ -7012,6 +7012,7 @@ PlayWipeoutRecoverHit__9cSSXAudioP6cRiderf = 0x0029E590; //type:func
 PlayWipeoutRecoverFull__9cSSXAudioP6cRider = 0x0029E970; //type:func
 func_0029ED18__9cSSXAudio = 0x0029ED18; //type:func
 func_0029ED90__9cSSXAudioi = 0x0029ED90; //type:func
+func_0029EEE0__FP9cSSXAudioiPc = 0x0029EEE0; //type:func
 func_0029F088__9cSSXAudioi = 0x0029F088; //type:func
 func_0029F0A0__9cSSXAudio = 0x0029F0A0; //type:func
 func_0029F0D8__9cSSXAudio = 0x0029F0D8; //type:func
