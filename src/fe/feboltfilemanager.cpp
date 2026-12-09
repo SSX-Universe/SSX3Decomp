@@ -652,12 +652,12 @@ void tUnknownBoltFileManager::func_0019DF20(int group)
         keys[i] = (group << 16) | i;
     qsort(keys, 256, sizeof(int), func_0019DD10);
     for (int n = 0; n < 256; n++) {
-        int index = *reinterpret_cast<unsigned short*>(&keys[n]);
-        tUnknownBoltFileSlot* slots = mSlots[group];
-        if (slots[index].mLastUsed != 0 || slots[index].Unknown110 != 8)
+        unsigned short index = keys[n] & 0xFFFF;
+        tUnknownBoltFileSlot* slot = &mSlots[group][index];
+        if (slot->mLastUsed != 0 || slot->Unknown110 != 8)
             break;
-        slots[index].mLastUsed = UnknownB4008[group]++;
-        if (UnknownB4004 <= 0 && slots[index].mState == 3)
+        slot->mLastUsed = UnknownB4008[group]++;
+        if (UnknownB4004 <= 0 && slot->mState == 3)
             func_0019D8B8(group, index);
     }
 }
@@ -673,12 +673,12 @@ void tUnknownBoltFileManager::func_0019E070(int group)
         keys[i] = (group << 16) | i;
     qsort(keys, 256, sizeof(int), func_0019DE18);
     for (int n = 0; n < 256; n++) {
-        int index = *reinterpret_cast<unsigned short*>(&keys[n]);
-        tUnknownBoltFileSlot* slots = mSlots[group];
-        if (slots[index].mLastUsed != 0 || slots[index].Unknown110 != 0xB)
+        unsigned short index = keys[n] & 0xFFFF;
+        tUnknownBoltFileSlot* slot = &mSlots[group][index];
+        if (slot->mLastUsed != 0 || slot->Unknown110 != 0xB)
             break;
-        slots[index].mLastUsed = UnknownB4008[group]++;
-        if (UnknownB4004 <= 0 && slots[index].mState == 3)
+        slot->mLastUsed = UnknownB4008[group]++;
+        if (UnknownB4004 <= 0 && slot->mState == 3)
             func_0019D8B8(group, index);
     }
 }
