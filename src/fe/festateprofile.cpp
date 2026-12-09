@@ -305,7 +305,7 @@ void cFEStateProfileLoad::displayOff()
 INCLUDE_ASM("fe/festateprofile", updateDone__19cFEStateProfileLoad);
 #ifdef SKIP_ASM
 // Set to 0 before going back to the title screen (see docs/unnamed_symbols.md).
-extern int gInLodge;
+extern bool gInLodge;
 
 // Leaves the screen, once, in the way mTypeOfQuit asks for: back through the menus, into a Peak 3 points run,
 // or to the title screen.
