@@ -1,3 +1,3 @@
 #include "common.h"
 
-INCLUDE_ASM("_UnknownLib/func_003AEAD0", func_003AEAD0);
+INCLUDE_ASM("_UnknownLib/func_003AEAD0", func_003AEAD0__FPvPQ24RCMP7DECODERPPQ24RCMP5CHUNK);
