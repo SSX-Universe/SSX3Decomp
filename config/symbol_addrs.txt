@@ -10417,6 +10417,7 @@ update__16cPhysicsModifier = 0x00360C58; //type:func
 signal__16cPhysicsModifierif = 0x00360C60; //type:func
 isActive__C16cPhysicsModifier = 0x00360C68; //type:func
 getType__C16cPhysicsModifier = 0x00360C70; //type:func descriptive
+_$_15cDynamicEmitter = 0x00360C78; //type:func
 _$_11cEffectLink = 0x00360C98; //type:func
 getType__15cEffectModifier = 0x00360CE8; //type:func
 fadeEffect__11cEffectLink = 0x00360CF0; //type:func
