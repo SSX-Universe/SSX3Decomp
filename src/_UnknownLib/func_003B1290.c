@@ -10,6 +10,13 @@ typedef struct {
 
 extern tUnknownBitReader* D_0050A088;
 
+// ORs the next byte into the buffer (the reader is taken through a pointer to the local, which gives retail's copy of
+// the reader pointer; see func_003B1340).
+static inline void fillByte(tUnknownBitReader** r, int bits)
+{
+    (*r)->Unknown4 |= *(*r)->Unknown0++ << (0x18 - bits);
+}
+
 // Drops count bits from the bit reader and refills its buffer a byte at a time (see func_003B1340).
 void func_003B1290(int count)
 {
@@ -17,11 +24,9 @@ void func_003B1290(int count)
     int bits;
     reader->Unknown4 <<= count;
     bits = reader->Unknown8 - count;
-    if (bits < 0x19) {
-        do {
-            reader->Unknown4 |= *reader->Unknown0++ << (0x18 - bits);
-            bits += 8;
-        } while (bits < 0x19);
+    while (bits < 0x19) {
+        fillByte(&reader, bits);
+        bits += 8;
     }
     D_0050A088->Unknown8 = bits;
 }
