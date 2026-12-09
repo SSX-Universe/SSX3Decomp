@@ -103,6 +103,8 @@ public:
     bool IsRiderTreeCollision(const cRiderSphereTree* rider, t4Vector& hitPos, t4Vector& hitNorm);
     bool Is2SidedTriCollision(const t4Vector& a, const t4Vector& b, const t4Vector& c, const t4Vector& normal,
                               t4Vector& hitPos, t4Vector& hitNorm);
+    void Draw(); // PSP name
+    void drawLeaves(int depth, const t4Vector& center, int level, int node); // PSP name
 
     /* 0xC0 */ tSphTreeInfo staticInfo;
 };
