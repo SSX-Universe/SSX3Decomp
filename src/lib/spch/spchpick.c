@@ -896,38 +896,27 @@ typedef struct {
 } UnkTriple;
 
 int iSPCH_SentenceIsContextMatch(UnkTable* t, VoxSentence* r, unsigned int* masks) {
-    int count = t->hi;
-    int result = 1;
+    UnkTriple tr;
+    unsigned int* words;
+    unsigned char* e;
+    int n, ok, i;
 
-    if (count != 0) {
-        unsigned int* words = (unsigned int*)((unsigned char*)r + ((((r->b4 >> 2) + 3) & 0xFFFFFFFC) + 8));
-        unsigned char* e = (unsigned char*)t + (((t->b6 * 2 + 3) & 0xFFFFFFFC) + 0xC) + ((t->lo * 3 + 3) & ~3);
-
-        UnkTriple tr;
-        unsigned int a, b, c;
-        int i;
-        if (count > 0) {
-            unsigned char* p = e;
-            i = 0;
-            do {
-                unsigned int w = *words;
-                a = p[0];
-                b = p[1];
-                c = p[2];
-                if (w != 0 && !(w & masks[b])) {
-                    result = 0;
-                    break;
-                }
-                i++;
-                words++;
-                p += 3;
-            } while (i < count);
-            tr.c = c;
-            tr.b = b;
-            tr.a = a;
+    n = t->hi;
+    ok = 1;
+    if (n != 0) {
+        words = (unsigned int*)((unsigned char*)r + ((((r->b4 >> 2) + 3) & 0xFFFFFFFC) + 8));
+        e = (unsigned char*)t + (((t->b6 * 2 + 3) & 0xFFFFFFFC) + 0xC) + ((t->lo * 3 + 3) & ~3);
+        for (i = 0; i < n; i++) {
+            tr.a = e[i * 3];
+            tr.b = e[i * 3 + 1];
+            tr.c = e[i * 3 + 2];
+            if (words[i] != 0 && !(words[i] & masks[tr.b])) {
+                ok = 0;
+                break;
+            }
         }
     }
-    return result;
+    return ok;
 }
 #endif
 
