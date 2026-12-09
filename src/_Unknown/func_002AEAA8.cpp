@@ -20,7 +20,7 @@ struct tUnknownStreamSlot {
     /* 0x6C */ tUnknownStreamSound* Sounds;
 };
 extern tUnknownStreamSlot* D_004D3E98[];
-extern "C" void func_002AEFA8(int arg);
+void func_002AEFA8(int arg);
 
 // The value of the music slot with the index (sound -1) or of one of its sounds (unnamed); -8 for a sound out of
 // range or not playing.

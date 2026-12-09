@@ -23,7 +23,7 @@ struct tUnknownStreamSlot {
     char Unknown66[6];
     /* 0x6C */ tUnknownStreamSound* Sound;
 };
-extern "C" void func_002AEFA8(int arg);
+void func_002AEFA8(int arg);
 
 // Sets the volume of the music slot with the index, unless the audio system doesn't allow it (unnamed). -8 while
 // another volume is still pending, else 0.
