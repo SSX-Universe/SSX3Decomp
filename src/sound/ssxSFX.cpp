@@ -2531,6 +2531,42 @@ void cSSXAudio::HandPlantSound(cRider* rider)
 #endif
 
 INCLUDE_ASM("sound/ssxSFX", Avalanche__9cSSXAudiob);
+#ifdef SKIP_ASM
+// The avalanche loop's play callback (a pointer to member kept in .sdata).
+extern tSndPlayCallback D_004A36D0[];
+
+// Counts the avalanches in progress. The first starts the avalanche loop at the avalanche's average position
+// near the focus rider; when the last ends, the loop fades out over 2 seconds and the hit sounds are forgotten.
+void cSSXAudio::Avalanche(bool start)
+{
+    if (start) {
+        if (++mAvalancheInstanceCount == 1) {
+            int focus = -1;
+            if (ReplayMode()) {
+                focus = 0;
+            }
+            cRider* rider = GetFocusRider(focus);
+            mpAvalancheRiderIndex = rider->getAIIndex();
+            mAvalancheData = cAvalanche::getAvalancheDataByPosition(t3Vector(rider->getPosition()));
+            static_cast<cBankSys*>(this)->SFX_Begin(8, 2);
+            GetStreamSys()->OPTS_Vol(GetAvalancheVolume(&mAvalancheData));
+            GetStreamSys()->OPTS_VolControl(GetCurrAppliedVolumePtr(keVolumeControl_SFX, 0));
+            GetStreamSys()->OPTS_Position(&mAvalancheData.m_averagePosition);
+            GetStreamSys()->OPTS_Radius(100.0f, -1.0f);
+            GetStreamSys()->OPTS_Callback(D_004A36D0[0]);
+            GetStreamSys()->OPTS_Viewport(GetClosestCamera(rider));
+            GetStreamSys()->OPTS_ExternalVol(true);
+            mAvalancheLoopHandle = func_002906B8();
+        }
+    } else if (--mAvalancheInstanceCount == 0) {
+        GetStreamSys()->BANKMONITOR_StopHandle(mAvalancheLoopHandle, 2.0f, MONITOR_BANK);
+        GetStreamSys()->BANKMONITOR_DestroyAll(D_004A36D0[0]);
+        for (int i = 0; i < 3; i++) {
+            mAvalancheHitHandles[i] = -1;
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("sound/ssxSFX", GetAvalancheVolume__9cSSXAudioP24tAvalanchePositionalData);
 #ifdef SKIP_ASM
