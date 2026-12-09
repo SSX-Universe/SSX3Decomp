@@ -11,12 +11,12 @@ Snapshot as of 2026-12-09.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 12,586 | 83.32% |
+| Matching | 12,594 | 83.37% |
 | Partial | 373 | 2.47% |
-| Not started | 2,147 | 14.21% |
+| Not started | 2,139 | 14.16% |
 | **Total** | **15,106** | |
 
-Code matched: 2,139,376 of 3,333,504 bytes (64.18%).
+Code matched: 2,139,512 of 3,333,504 bytes (64.18%).
 
 ## Per-file summary
 
@@ -73,6 +73,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `sharedlogin/sharedlogin` | 51 | 1 | 0 | 52 |
 | `camera/trigger/triggeralgorithms` | 51 | 0 | 3 | 54 |
 | `fe/ovstatelodge` | 49 | 1 | 0 | 50 |
+| `inline/uithing_3A4900` | 50 | 0 | 0 | 50 |
 | `_Unknown/cFEStateRewardGallery` | 49 | 0 | 0 | 49 |
 | `_Unknown/cPopupInfo` | 49 | 0 | 0 | 49 |
 | `fe/fefullkeyboard` | 47 | 2 | 0 | 49 |
@@ -106,7 +107,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `sound/bankmonitor` | 40 | 0 | 0 | 40 |
 | `sound/icepick/worldtriggermanager` | 40 | 0 | 0 | 40 |
 | `sound/ssxmusic` | 39 | 1 | 0 | 40 |
-| `_Unknown/cUIThing` | 39 | 0 | 7 | 46 |
 | `animation/animsequencer` | 38 | 0 | 0 | 38 |
 | `object/instancenode` | 36 | 2 | 0 | 38 |
 | `fe/ovstates` | 37 | 0 | 0 | 37 |
@@ -247,6 +247,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `camera/script/scriptalgorithms` | 15 | 0 | 0 | 15 |
 | `inline/being_140680` | 15 | 0 | 0 | 15 |
 | `inline/fepopup_1DDBC0` | 15 | 0 | 0 | 15 |
+| `inline/uiicon_3A4DF0` | 15 | 0 | 2 | 17 |
 | `inline/uitext_3A5DA8` | 15 | 0 | 0 | 15 |
 | `replay/frameptr` | 15 | 0 | 0 | 15 |
 | `snd/cmn/spktplay` | 13 | 2 | 0 | 15 |
@@ -262,7 +263,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `inline/parentmodifier_3618C8` | 14 | 0 | 0 | 14 |
 | `inline/particle_3965C0` | 14 | 0 | 0 | 14 |
 | `inline/ssxaudio_2BAD30` | 14 | 0 | 2 | 16 |
-| `inline/uiicon_3A4E80` | 14 | 0 | 1 | 15 |
 | `inline/uitextscroll_3A63E0` | 14 | 0 | 0 | 14 |
 | `object/animnode` | 14 | 0 | 0 | 14 |
 | `object/keyframeanim` | 12 | 2 | 0 | 14 |
@@ -394,6 +394,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `inline/ovstatenewrecord_221DF0` | 8 | 0 | 0 | 8 |
 | `inline/uislider_3A6190` | 8 | 0 | 0 | 8 |
 | `inline/uitextscroll_3A62A0` | 8 | 0 | 0 | 8 |
+| `inline/uithing_3A47A8` | 8 | 0 | 0 | 8 |
 | `input/padcache` | 8 | 0 | 0 | 8 |
 | `input/ps2pad` | 8 | 0 | 0 | 8 |
 | `intersect/aifwddiff` | 7 | 1 | 1 | 9 |
@@ -422,7 +423,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `inline/avasplinemodifier_361AA8` | 7 | 0 | 0 | 7 |
 | `inline/floatingnode_361768` | 7 | 0 | 0 | 7 |
 | `inline/uipair_3A5420` | 7 | 0 | 2 | 9 |
-| `inline/uithing_3A47D8` | 7 | 0 | 0 | 7 |
 | `inline/wscriptcache_3ADC50` | 7 | 0 | 0 | 7 |
 | `network/dsockchannel` | 7 | 0 | 0 | 7 |
 | `object/boostmodifier` | 6 | 1 | 0 | 7 |
@@ -1391,11 +1391,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `inline/uiinput_1DCCF8` | 1 | 0 | 0 | 1 |
 | `inline/uimenu_3A4888` | 1 | 0 | 0 | 1 |
 | `inline/uiprogress_3A6188` | 1 | 0 | 0 | 1 |
-| `inline/uithing_3A47A8` | 1 | 0 | 0 | 1 |
-| `inline/uithing_3A4CD0` | 1 | 0 | 0 | 1 |
-| `inline/uithing_3A4D00` | 1 | 0 | 0 | 1 |
-| `inline/uithing_3A4D40` | 1 | 0 | 0 | 1 |
-| `inline/uithing_3A4D70` | 1 | 0 | 0 | 1 |
 | `inline/uithing_3A6548` | 1 | 0 | 0 | 1 |
 | `inline/uithread_3A5B48` | 1 | 0 | 0 | 1 |
 | `inline/uivector_3A6540` | 1 | 0 | 0 | 1 |
@@ -2815,52 +2810,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cUILocaleInterface::getStringByHash(unsigned int)` | Matching | 100.00% | 8 |
 | `cUILocaleInterface::tAttrLocale::tAttrLocale(void)` | Matching | 83.33% | 24 |
 | `cUILocaleInterface::~cUILocaleInterface(void)` | Matching | 0.00% | 48 |
-
-### `_Unknown/cUIThing`
-
-39 matching, 0 partial, 7 not started (46 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cUIThing::isHorizontal(void) const` | Matching | 100.00% | 16 |
-| `cUIThing::isActive(void) const` | Matching | 100.00% | 16 |
-| `cUIThing::isEnabled(void) const` | Matching | 100.00% | 16 |
-| `cUIThing::setActive(bool)` | Matching | 100.00% | 32 |
-| `cUIThing::setCached(bool)` | Matching | 100.00% | 32 |
-| `cUIThing::setEnabled(bool)` | Matching | 100.00% | 32 |
-| `cUIThing::setStatic(bool)` | Matching | 100.00% | 32 |
-| `cUIThing::setVisible(bool)` | Matching | 100.00% | 32 |
-| `cUIThing::setColour(tARGB const &)` | Matching | 100.00% | 40 |
-| `cUIThing::getColour(tARGB &)` | Matching | 100.00% | 40 |
-| `cUIThing::getDrawLayer(void) const` | Matching | 100.00% | 16 |
-| `cUIThing::onInput(cUIInput const *)` | Matching | 100.00% | 8 |
-| `cUIThing::updateLocale` | Matching | 100.00% | 8 |
-| `cUIThing::render2D(float, float)` | Matching | 100.00% | 8 |
-| `cUIThing::render3D(cUIRenderContext *)` | Matching | 100.00% | 8 |
-| `cUIThing::setScale(t3Vector const &)` | Matching | 100.00% | 32 |
-| `cUIThing::getSize(t3Vector &)` | Matching | 100.00% | 32 |
-| `cUIThing::setSize(t3Vector const &)` | Matching | 100.00% | 32 |
-| `cUIThing::isPlayingAnimation` | Matching | 75.00% | 16 |
-| `cUIThing::cUIThing(void)` | Matching | 0.00% | 64 |
-| `cUIThing::isCached(void) const` | Matching | 0.00% | 16 |
-| `cUIThing::isFocused(void) const` | Matching | 0.00% | 16 |
-| `cUIThing::isStatic(void) const` | Matching | 0.00% | 16 |
-| `cUIThing::isVisible(void) const` | Matching | 0.00% | 16 |
-| `cUIThing::isWrap(void) const` | Matching | 0.00% | 16 |
-| `cUIThing::setFocus(bool)` | Matching | 0.00% | 32 |
-| `cUIThing::setWrap(bool)` | Matching | 0.00% | 32 |
-| `cUIThing::getMiscData(void) const` | Matching | 0.00% | 8 |
-| `cUIThing::setMiscData(int)` | Matching | 0.00% | 8 |
-| `cUIThing::setOrientation(cUIThing::tOrientation)` | Matching | 0.00% | 32 |
-| `cUIThing::setDrawLayer(unsigned char)` | Matching | 0.00% | 32 |
-| `cUIThing::setPivot(unsigned char)` | Matching | 0.00% | 40 |
-| `cUIThing::getPivot(void) const` | Matching | 0.00% | 16 |
-| `cUIThing::setHashName(unsigned int)` | Matching | 0.00% | 8 |
-| `cUIThing::getHashName(void) const` | Matching | 0.00% | 8 |
-| `cUIThing::getPosition(t3Vector &) const` | Matching | 0.00% | 32 |
-| `cUIThing::setPosition(t3Vector const &)` | Matching | 0.00% | 32 |
-| `cUIThing::getScale(t3Vector &) const` | Matching | 0.00% | 32 |
-| `cUIThing::getScreen` | Matching | 0.00% | 8 |
 
 ### `_Unknown/cUnknownFEStateNet46B6F8`
 
@@ -6420,14 +6369,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `func_003A4DE8()` | Matching | 100.00% | 8 |
-
-### `_Unknown/func_003A4DF0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_003A4E38`
-
-0 matching, 0 partial, 1 not started (1 total)
 
 ### `_Unknown/func_003A4FB8`
 
@@ -19065,12 +19006,13 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `cUIEngine::getAnimBank` | Matching | 0.00% | 8 |
 
-### `inline/uiicon_3A4E80`
+### `inline/uiicon_3A4DF0`
 
-14 matching, 0 partial, 1 not started (15 total)
+15 matching, 0 partial, 2 not started (17 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `cUIIcon::cUIIcon(cUIScreen *, cUIThing *)` | Matching | 0.00% | 72 |
 | `cUIIcon::~cUIIcon(void)` | Matching | 0.00% | 40 |
 | `cUIIcon::getType` | Matching | 0.00% | 8 |
 | `cUIIcon::isTiled(void) const` | Matching | 0.00% | 16 |
@@ -19411,57 +19353,75 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `inline/uithing_3A47A8`
 
-1 matching, 0 partial, 0 not started (1 total)
+8 matching, 0 partial, 0 not started (8 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cListOperator::~cListOperator(void)` | Matching | 0.00% | 48 |
-
-### `inline/uithing_3A47D8`
-
-7 matching, 0 partial, 0 not started (7 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cListNode::destroyListNode` | Matching | 87.50% | 32 |
 | `cListNode::cListNode(void)` | Matching | 0.00% | 32 |
 | `cListNode::~cListNode(void)` | Matching | 0.00% | 80 |
 | `cListNode::prev` | Matching | 0.00% | 8 |
 | `cListNode::next` | Matching | 0.00% | 8 |
 | `cListNode::setPrev(cListNode *)` | Matching | 0.00% | 8 |
 | `cListNode::setNext(cListNode *)` | Matching | 0.00% | 8 |
+| `cListNode::destroyListNode` | Matching | 0.00% | 32 |
 
-### `inline/uithing_3A4CD0`
+### `inline/uithing_3A4900`
 
-1 matching, 0 partial, 0 not started (1 total)
+50 matching, 0 partial, 0 not started (50 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `cUIThing::cUIThing(void)` | Matching | 0.00% | 64 |
+| `cUIThing::isPlayingAnimation` | Matching | 0.00% | 16 |
+| `cUIThing::getAnimation` | Matching | 0.00% | 8 |
+| `cUIThing::isHorizontal(void) const` | Matching | 0.00% | 16 |
+| `cUIThing::isVertical(void) const` | Matching | 0.00% | 16 |
+| `cUIThing::isActive(void) const` | Matching | 0.00% | 16 |
+| `cUIThing::isCached(void) const` | Matching | 0.00% | 16 |
+| `cUIThing::isEnabled(void) const` | Matching | 0.00% | 16 |
+| `cUIThing::isFocused(void) const` | Matching | 0.00% | 16 |
+| `cUIThing::isStatic(void) const` | Matching | 0.00% | 16 |
+| `cUIThing::isVisible(void) const` | Matching | 0.00% | 16 |
+| `cUIThing::isWrap(void) const` | Matching | 0.00% | 16 |
+| `cUIThing::setActive(bool)` | Matching | 0.00% | 32 |
+| `cUIThing::setCached(bool)` | Matching | 0.00% | 32 |
+| `cUIThing::setEnabled(bool)` | Matching | 0.00% | 32 |
+| `cUIThing::setFocus(bool)` | Matching | 0.00% | 32 |
+| `cUIThing::setStatic(bool)` | Matching | 0.00% | 32 |
+| `cUIThing::setVisible(bool)` | Matching | 0.00% | 32 |
+| `cUIThing::setWrap(bool)` | Matching | 0.00% | 32 |
+| `cUIThing::getMiscData(void) const` | Matching | 0.00% | 8 |
+| `cUIThing::setMiscData(int)` | Matching | 0.00% | 8 |
+| `cUIThing::setOrientation(cUIThing::tOrientation)` | Matching | 0.00% | 32 |
+| `cUIThing::setColour(tARGB const &)` | Matching | 0.00% | 40 |
+| `cUIThing::getColour(void) const` | Matching | 0.00% | 8 |
+| `cUIThing::getColour(tARGB &)` | Matching | 0.00% | 40 |
+| `cUIThing::setRadAngle(float)` | Matching | 0.00% | 8 |
+| `cUIThing::getRadAngle(void) const` | Matching | 0.00% | 8 |
+| `cUIThing::getDrawLayer(void) const` | Matching | 0.00% | 16 |
+| `cUIThing::setDrawLayer(unsigned char)` | Matching | 0.00% | 32 |
+| `cUIThing::setPivot(unsigned char)` | Matching | 0.00% | 40 |
+| `cUIThing::getPivot(void) const` | Matching | 0.00% | 16 |
+| `cUIThing::setHashName(unsigned int)` | Matching | 0.00% | 8 |
+| `cUIThing::getHashName(void) const` | Matching | 0.00% | 8 |
+| `cUIThing::onInput(cUIInput const *)` | Matching | 0.00% | 8 |
+| `cUIThing::updateLocale` | Matching | 0.00% | 8 |
+| `cUIThing::render2D(float, float)` | Matching | 0.00% | 8 |
+| `cUIThing::render3D(cUIRenderContext *)` | Matching | 0.00% | 8 |
+| `cUIThing::setParent(cUIThing *)` | Matching | 0.00% | 8 |
+| `cUIThing::getParent` | Matching | 0.00% | 8 |
+| `cUIThing::getPosition(t3Vector &) const` | Matching | 0.00% | 32 |
+| `cUIThing::setPosition(t3Vector const &)` | Matching | 0.00% | 32 |
+| `cUIThing::getScale(t3Vector &) const` | Matching | 0.00% | 32 |
+| `cUIThing::setScale(t3Vector const &)` | Matching | 0.00% | 32 |
+| `cUIThing::getScreen` | Matching | 0.00% | 8 |
+| `cUIThing::getSize(t3Vector &)` | Matching | 0.00% | 32 |
+| `cUIThing::setSize(t3Vector const &)` | Matching | 0.00% | 32 |
 | `cListOpOnInput::~cListOpOnInput(void)` | Matching | 0.00% | 48 |
-
-### `inline/uithing_3A4D00`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cListOpOnInput::onListNode(cListNode *)` | Matching | 100.00% | 64 |
-
-### `inline/uithing_3A4D40`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
+| `cListOpOnInput::onListNode(cListNode *)` | Matching | 0.00% | 64 |
 | `cListOpSetFocus::~cListOpSetFocus(void)` | Matching | 0.00% | 48 |
-
-### `inline/uithing_3A4D70`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cListOpSetFocus::onListNode(cListNode *)` | Matching | 92.86% | 56 |
+| `cListOpSetFocus::onListNode(cListNode *)` | Matching | 0.00% | 56 |
 
 ### `inline/uithing_3A6548`
 

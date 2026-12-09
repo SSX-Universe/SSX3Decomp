@@ -1,7 +1,7 @@
 #ifndef UI_UITHING_H
 #define UI_UITHING_H
 
-// Inline getters have out-of-line copies in _Unknown/cUIThing_* (#pragma implementation).
+// Inline methods have out-of-line copies in inline/uithing_* (#pragma implementation).
 #pragma interface
 
 #include "common.h"
@@ -47,8 +47,9 @@ public:
     void removeFromList();
     bool isSentinel();
 
-    void destroyListNode();
+    // The destructor comes first so its call to destroyListNode stays a call, as in retail.
     virtual ~cListNode() { destroyListNode(); }
+    void destroyListNode() { removeFromList(); }
     virtual void* traverseFlat(cListOperator* op);
     virtual void* traverseRecurse(cListOperator* op);
 
@@ -86,25 +87,25 @@ protected:
 
 public:
     virtual ~cUIThing();
-    virtual void setActive(bool active);
-    virtual void setCached(bool cached);
-    virtual void setEnabled(bool enabled);
+    virtual void setActive(bool active) { mAttr.mActive = active != 0; }
+    virtual void setCached(bool cached) { mAttr.mCached = cached != 0; }
+    virtual void setEnabled(bool enabled) { mAttr.mEnabled = enabled != 0; }
     // Inline: cUIMenu::setFocus expands it, and retail keeps an out-of-line copy with the other inlines.
     virtual void setFocus(bool focus) { mAttr.mFocused = focus != 0; }
-    virtual void setStatic(bool isStatic);
-    virtual void setVisible(bool visible);
+    virtual void setStatic(bool isStatic) { mAttr.mStatic = isStatic != 0; }
+    virtual void setVisible(bool visible) { mAttr.mVisible = visible != 0; }
     virtual void setUIData(tUIBaseObject* data);
-    virtual void setColour(const tARGB& colour);
+    virtual void setColour(const tARGB& colour) { mColour = colour; }
     virtual void setChannelData(unsigned short channel, float value);
     virtual void setChannelDataKCP(unsigned int channel, short* data);
     virtual cUIThing* getObjectByHashName(unsigned int hashName);
-    virtual bool onInput(const cUIInput* input);
-    virtual void updateLocale();
-    virtual void render2D(float, float);
-    virtual void render3D(cUIRenderContext *);
+    virtual bool onInput(const cUIInput* input) { return false; }
+    virtual void updateLocale() {}
+    virtual void render2D(float, float) {}
+    virtual void render3D(cUIRenderContext *) {}
     virtual void update(unsigned short FrameNum);
-    virtual void getSize(t3Vector& size);
-    virtual void setSize(const t3Vector& size);
+    virtual void getSize(t3Vector& size) { size = mSize; }
+    virtual void setSize(const t3Vector& size) { mSize = size; }
     // The last slot: pure here (the retail cUIThing vtable has __pure_virtual), each kind returns its own number.
     virtual char getType() = 0;
 
@@ -117,21 +118,22 @@ public:
     bool isLastAnimFrame();
     cUIEngine* getEngine();
     bool isFocused() const { return mAttr.mFocused; }
-    bool isActive() const;
-    bool isHorizontal() const; // orientation 0
+    bool isActive() const { return mAttr.mActive; }
+    bool isHorizontal() const { return !mAttr.mOrientation; } // orientation 0
+    bool isVertical() const { return mAttr.mOrientation; }     // PSP name
     bool isVisible() const { return mAttr.mVisible; }
     bool isStatic() const { return mAttr.mStatic; }
     // Inline: cUIText::func_003A1030 expands it, and retail keeps an out-of-line copy with the other inlines.
     bool isCached() const { return mAttr.mCached; }
     bool isWrap() const { return mAttr.mWrap; }
-    bool isEnabled() const;
+    bool isEnabled() const { return mAttr.mEnabled; }
     cUIScreen* getScreen() { return mpScreen; }
     void setSound(char index, int soundId);
     int getSound(char index) const;
     unsigned int getHashName() const { return mHashName; }
     void setHashName(unsigned int hashName) { mHashName = hashName; }
     void setDrawLayer(unsigned char layer) { mAttr.mLayer = layer; }
-    unsigned char getDrawLayer() const;
+    unsigned char getDrawLayer() const { return mAttr.mLayer; }
     // Orientation 0 is horizontal (isHorizontal); the value names are descriptive.
     enum tOrientation {
         kOrientation_Horizontal = 0,
@@ -141,12 +143,19 @@ public:
     void setWrap(bool wrap) { mAttr.mWrap = wrap; }
     unsigned char getPivot() const { return mAttr.mPivot; }
     void setPivot(unsigned char pivot) { mAttr.mPivot = pivot; }
-    void setScale(const t3Vector& scale);
-    void getColour(tARGB& colour);
+    void setScale(const t3Vector& scale) { mScale = scale; }
+    void getColour(tARGB& colour) { colour = mColour; }
+    // PSP names.
+    const tARGB& getColour() const { return mColour; }
+    void setRadAngle(float angle) { mAngle.z = angle; }
+    float getRadAngle() const { return mAngle.z; }
+    void setParent(cUIThing* parent) { mpParent = parent; }
+    cUIThing* getParent() { return mpParent; }
+    cUIAnimation* getAnimation() { return mpAnim; }
     void setMiscData(int data) { mMiscData = data; }
     int getMiscData() const { return mMiscData; }
     void deleteAnimation();
-    bool isPlayingAnimation(); // no PSP name: July 17 retail symbol
+    bool isPlayingAnimation() { return mpAnim != 0; } // no PSP name: July 17 retail symbol
     void playAnimation(cUIAnimation* anim, unsigned char status, unsigned short frame, bool loop);
     void applyPivot(t3Vector* pos, const t3Vector& size);
     void setPosition(const t3Vector& pos) { mPosition = pos; }
@@ -193,5 +202,20 @@ public:
     /* 0x60 */ t3Vector mSize;
     /* 0x6C */ int mSound[2];
 };
+
+// Out of class because they need cUIThing.
+inline void* cListOpOnInput::onListNode(cListNode* pNode)
+{
+    if (static_cast<cUIThing*>(pNode)->onInput(mpInput)) {
+        return pNode;
+    }
+    return 0;
+}
+
+inline void* cListOpSetFocus::onListNode(cListNode* pNode)
+{
+    static_cast<cUIThing*>(pNode)->setFocus(mFocus);
+    return 0;
+}
 
 #endif /* UI_UITHING_H */
