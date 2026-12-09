@@ -214,9 +214,12 @@ void cUIVector::setChannelDataKCP(unsigned int numChannels, short* data)
 }
 #endif
 
+// The PSP build reaches a vertex position's x and y through t4vect::x() / t4vect::y(), inlined reference accessors.
+static inline float& vecX(t4Vector& vec) { return vec.x; }
+static inline float& vecY(t4Vector& vec) { return vec.y; }
+
 INCLUDE_ASM("ui/uivector", render2D__9cUIVectorff);
 #ifdef SKIP_ASM
-// 98.99%: see docs/problematic_functions.md (ui/uivector render2D)
 // Scales the vertices into the render copy, then draws them at the element's position: a filled shape as its
 // indexed triangles, an outline as a line strip.
 void cUIVector::render2D(float x, float y)
@@ -240,8 +243,8 @@ void cUIVector::render2D(float x, float y)
     } else if (mpVertices != 0) {
         for (unsigned int i = 0; i < mAttrVector.mNumVertices; i++) {
             mpVertices[i].p = t4Vector(mpVertexPositionRender[i], 1.0f);
-            mpVertices[i].p.x += mPosition.x + x;
-            mpVertices[i].p.y += mPosition.y + y;
+            vecX(mpVertices[i].p) += mPosition.x + x;
+            vecY(mpVertices[i].p) += mPosition.y + y;
             mpVertices[i].one = 1.0f;
             mpVertices[i].u = 0.0f;
             mpVertices[i].v = 0.0f;
