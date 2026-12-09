@@ -20,4 +20,15 @@ int MEMSYS_validaddress(const void* address, int size, int flags)
     return valid;
 }
 #endif
-INCLUDE_ASM("realcore/system/cmn/validadr", func_003E62B0);
+INCLUDE_ASM("realcore/system/cmn/validadr", func_003E62B0__Fv);
+#ifdef SKIP_ASM
+extern int D_00450DA4;
+
+// Unnamed: traps (break) when the flag D_00450DA4 is set.
+void func_003E62B0()
+{
+    if (D_00450DA4 != 0) {
+        __asm__ volatile("break 0, 6");
+    }
+}
+#endif
