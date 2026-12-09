@@ -17,16 +17,33 @@ struct tStreamChunk {
     /* 0x4 */ tResourceID m_RID;
 };
 
-// The kinds of streamed data (PSP names); only the ones used by decompiled code are declared.
+// The kinds of streamed data (PSP names). 0..22 are checked against cPS2ChunkResolve::resolve/unresolve, whose
+// handler for each value is the one cPspChunkResolve::resolve calls for the same value.
 enum eBxStreamDataType {
     kBxStreamData_Material = 0,
     kBxStreamData_Patch = 1,
     kBxStreamData_Model = 2,
     kBxStreamData_Instance = 3,
     kBxStreamData_ParticleModel = 4,
+    kBxStreamData_ParticleInstance = 5,
+    kBxStreamData_RealTimeLight = 6,
+    kBxStreamData_HaloLight = 7,
     kBxStreamData_Spline = 8,
     kBxStreamData_Image = 9,
-    kBxStreamData_CollideModel = 12, // descriptive name: the table cWorld::getCollideModelResource reads
+    kBxStreamData_LightPage = 10,
+    kBxStreamData_VisCurtain = 11,
+    kBxStreamData_CollideModel = 12,
+    kBxStreamData_IcePick = 13,
+    kBxStreamData_AIPath = 14,
+    kBxStreamData_WorldPainter = 15,
+    kBxStreamData_ColdSpell = 16,
+    kBxStreamData_CameraFile = 17,
+    kBxStreamData_NISTable = 18,
+    kBxStreamData_Mission = 19,
+    kBxStreamData_AudioBank = 20,
+    kBxStreamData_Radar = 21, // placed by position: PS2 resolve hands it to func_002105D0, between AudioBank and Avalanche
+    kBxStreamData_Avalanche = 22,
+    // 23..27 (PSP ModelBuffer, RGBBuffer, CoordBuffer, NormalBuffer, UVBuffer): no PS2 handler, not declared
     kBxStreamData_Num = 28,
 };
 

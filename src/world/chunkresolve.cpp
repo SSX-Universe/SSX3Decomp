@@ -447,35 +447,35 @@ INCLUDE_ASM("world/chunkresolve", resolve__16cPS2ChunkResolve17eBxStreamDataType
 char* cPS2ChunkResolve::resolve(eBxStreamDataType type, tResourceID id, char* data)
 {
     switch (type) {
-    case 1: {
+    case kBxStreamData_Patch: {
         tPatchRecord* patch = reinterpret_cast<tPatchRecord*>(data);
         patch->m_sTextures[1] += Unknown10;
         tBoundBox box(patch->m_fvMin, patch->m_fvMax);
         UnknownC->addnode(nash::kNodeType1, reinterpret_cast<nash::Node*>(patch), box);
         break;
     }
-    case 9:
+    case kBxStreamData_Image:
         D_004A5B80->AddTexture(reinterpret_cast<const SHAPE*>(data), "strm_tex", GM_TEXTYPE_DYNAMIC, false,
                                id.m_Index);
         break;
-    case 10:
+    case kBxStreamData_LightPage:
         D_004A5B80->AddTexture(reinterpret_cast<const SHAPE*>(data), "strm_lpg", GM_TEXTYPE_DYNAMIC, false,
                                id.m_Index + Unknown10);
         break;
-    case 3: {
+    case kBxStreamData_Instance: {
         tInstanceRecord* instance = reinterpret_cast<tInstanceRecord*>(data);
         resolveInstance(instance);
         tBoundBox box(instance->m_fvMin, instance->m_fvMax);
         UnknownC->addnode(nash::instance, reinterpret_cast<nash::Node*>(instance), box);
         break;
     }
-    case 2:
+    case kBxStreamData_Model:
         resolveModel(reinterpret_cast<tModelRecord*>(data));
         break;
-    case 0:
+    case kBxStreamData_Material:
         resolveMaterial(reinterpret_cast<tMaterialRecord*>(data));
         break;
-    case 6: {
+    case kBxStreamData_RealTimeLight: {
         tLightRecord* light = reinterpret_cast<tLightRecord*>(data);
         if (resolveLight(light)) {
             light->m_iIntersect[2] = 6;
@@ -484,7 +484,7 @@ char* cPS2ChunkResolve::resolve(eBxStreamDataType type, tResourceID id, char* da
         }
         break;
     }
-    case 7: {
+    case kBxStreamData_HaloLight: {
         tHaloRecord* halo = reinterpret_cast<tHaloRecord*>(data);
         resolveHalo(halo);
         halo->m_iIntersect[2] = 8;
@@ -492,7 +492,7 @@ char* cPS2ChunkResolve::resolve(eBxStreamDataType type, tResourceID id, char* da
         UnknownC->addnode(nash::kNodeType2, reinterpret_cast<nash::Node*>(halo), box);
         break;
     }
-    case 8: {
+    case kBxStreamData_Spline: {
         tSplineRecord* spline = reinterpret_cast<tSplineRecord*>(data);
         resolveSpline(spline);
         cSplineSegment* segment = spline->mpStartSegment;
@@ -504,7 +504,7 @@ char* cPS2ChunkResolve::resolve(eBxStreamDataType type, tResourceID id, char* da
         }
         break;
     }
-    case 5: {
+    case kBxStreamData_ParticleInstance: {
         tParticleInstanceRecord* particle = reinterpret_cast<tParticleInstanceRecord*>(data);
         resolveParticleInstance(particle);
         particle->m_iIntersect[2] = 7;
@@ -512,51 +512,51 @@ char* cPS2ChunkResolve::resolve(eBxStreamDataType type, tResourceID id, char* da
         UnknownC->addnode(nash::kNodeType2, reinterpret_cast<nash::Node*>(particle), box);
         break;
     }
-    case 4:
+    case kBxStreamData_ParticleModel:
         resolveParticleModel(reinterpret_cast<tParticleModelRecord*>(data));
         break;
-    case 12:
+    case kBxStreamData_CollideModel:
         resolveCollideModel(id, reinterpret_cast<tCollideModelRecord*>(data));
         break;
-    case 13:
+    case kBxStreamData_IcePick:
         cAudioInterface::getGame()->getWorldSound()->InitWorldAudioFile(data, id);
         break;
-    case 17:
+    case kBxStreamData_CameraFile:
         gCamTriggerMan_resolve(id, data);
         break;
-    case 15:
+    case kBxStreamData_WorldPainter:
         if (cWorld::m_pTheWorld) {
             cWorld::m_pTheWorld->m_pWorldPainterMan->load(id.m_Section, reinterpret_cast<tWPHeader*>(data));
         }
         break;
-    case 16:
+    case kBxStreamData_ColdSpell:
         if (cWorld::m_pTheWorld) {
             cWorld::m_pTheWorld->getWScriptCache()->load(id.m_Section, reinterpret_cast<tScriptFileHeader*>(data));
             func_003AD188()->loadWScriptManSection(id.m_Section);
         }
         break;
-    case 18:
+    case kBxStreamData_NISTable:
         ScriptEngine->AttachAnchorDataTable(id.m_Section, data);
         break;
-    case 20:
+    case kBxStreamData_AudioBank:
         cAudioInterface::bxAudio()->AttachAudioBank(id, data);
         break;
-    case 19:
+    case kBxStreamData_Mission:
         static_cast<cBEMissionInterface*>(cBE::getBE()->getInterface(kInt_Mission))
             ->addStreamData(id.m_Section, reinterpret_cast<tBEMissionInfoDB*>(data + 4), *reinterpret_cast<int*>(data));
         break;
-    case 21:
+    case kBxStreamData_Radar:
         func_002105D0(data);
         break;
-    case 11:
+    case kBxStreamData_VisCurtain:
         func_003AD198()->addVisCurtain(reinterpret_cast<tVisCurtainRecord*>(data));
         break;
-    case 14:
+    case kBxStreamData_AIPath:
         if (!SSXApp->getGame()->getAI()->swaploadInjectedPathFile(id.m_Section, id.m_Index, data)) {
             delete[] data;
         }
         break;
-    case 22:
+    case kBxStreamData_Avalanche:
         cAvalanche::resolve(data);
         break;
     }
@@ -571,25 +571,25 @@ INCLUDE_ASM("world/chunkresolve", unresolve__16cPS2ChunkResolve17eBxStreamDataTy
 char* cPS2ChunkResolve::unresolve(eBxStreamDataType type, tResourceID id, char* data)
 {
     switch (type) {
-    case 1: {
+    case kBxStreamData_Patch: {
         tPatchRecord* patch = reinterpret_cast<tPatchRecord*>(data);
         tBoundBox box(patch->m_fvMin, patch->m_fvMax);
         UnknownC->remnode(nash::kNodeType1, reinterpret_cast<nash::Node*>(patch), box);
         break;
     }
-    case 9:
+    case kBxStreamData_Image:
         D_004A5B80->RemoveTexture(id.m_Index);
         break;
-    case 10:
+    case kBxStreamData_LightPage:
         D_004A5B80->RemoveTexture(id.m_Index + Unknown10);
         break;
-    case 3: {
+    case kBxStreamData_Instance: {
         tInstanceRecord* instance = reinterpret_cast<tInstanceRecord*>(data);
         tBoundBox box(instance->m_fvMin, instance->m_fvMax);
         UnknownC->remnode(nash::instance, reinterpret_cast<nash::Node*>(instance), box);
         break;
     }
-    case 8: {
+    case kBxStreamData_Spline: {
         tSplineRecord* spline = reinterpret_cast<tSplineRecord*>(data);
         cSplineSegment* segment = spline->mpStartSegment;
         for (int i = 0; i < spline->mNumSegments; i++) {
@@ -601,7 +601,7 @@ char* cPS2ChunkResolve::unresolve(eBxStreamDataType type, tResourceID id, char* 
         }
         break;
     }
-    case 6: {
+    case kBxStreamData_RealTimeLight: {
         tLightRecord* light = reinterpret_cast<tLightRecord*>(data);
         if (unresolveLight(light)) {
             light->m_iIntersect[2] = 6;
@@ -610,58 +610,58 @@ char* cPS2ChunkResolve::unresolve(eBxStreamDataType type, tResourceID id, char* 
         }
         break;
     }
-    case 7: {
+    case kBxStreamData_HaloLight: {
         tHaloRecord* halo = reinterpret_cast<tHaloRecord*>(data);
         halo->m_iIntersect[2] = 8;
         tBoundBox box(halo->m_fvMin, halo->m_fvMax);
         UnknownC->remnode(nash::kNodeType2, reinterpret_cast<nash::Node*>(halo), box);
         break;
     }
-    case 5: {
+    case kBxStreamData_ParticleInstance: {
         tParticleInstanceRecord* particle = reinterpret_cast<tParticleInstanceRecord*>(data);
         particle->m_iIntersect[2] = 7;
         tBoundBox box(particle->m_fvMin, particle->m_fvMax);
         UnknownC->remnode(nash::kNodeType2, reinterpret_cast<nash::Node*>(particle), box);
         break;
     }
-    case 13:
+    case kBxStreamData_IcePick:
         cAudioInterface::getGame()->getWorldSound()->PurgeWorldAudioFile(data, id);
         break;
-    case 17:
+    case kBxStreamData_CameraFile:
         gCamTriggerMan_unresolve(id);
         break;
-    case 15:
+    case kBxStreamData_WorldPainter:
         if (cWorld::m_pTheWorld) {
             cWorld::m_pTheWorld->m_pWorldPainterMan->getWPSection(id.m_Section)->unload();
         }
         break;
-    case 18:
+    case kBxStreamData_NISTable:
         ScriptEngine->DetachAnchorDataTable(id.m_Section);
         break;
-    case 20:
+    case kBxStreamData_AudioBank:
         cAudioInterface::bxAudio()->UnAttachAudioBank(id, data);
         break;
-    case 19:
+    case kBxStreamData_Mission:
         static_cast<cBEMissionInterface*>(cBE::getBE()->getInterface(kInt_Mission))->remStreamData(id.m_Section);
         break;
-    case 21:
+    case kBxStreamData_Radar:
         func_00210608(data);
         break;
-    case 11:
+    case kBxStreamData_VisCurtain:
         func_003AD198()->removeVisCurtain(reinterpret_cast<tVisCurtainRecord*>(data));
         break;
-    case 14:
+    case kBxStreamData_AIPath:
         SSXApp->getGame()->getAI()->removeInjectedFile(id.m_Section);
         data = 0;
         break;
-    case 22:
+    case kBxStreamData_Avalanche:
         cAvalanche::reset();
         break;
-    case 0:
-    case 2:
-    case 4:
-    case 12:
-    case 16:
+    case kBxStreamData_Material:
+    case kBxStreamData_Model:
+    case kBxStreamData_ParticleModel:
+    case kBxStreamData_CollideModel:
+    case kBxStreamData_ColdSpell:
         break;
     }
     return data;
