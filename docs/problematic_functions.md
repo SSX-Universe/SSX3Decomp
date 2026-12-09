@@ -772,15 +772,6 @@ zero stores instead. It also recomputes `i*6` per access with the stride in sepa
 (2026-12-08): every access as `data->Slots[i]` with in-memory `|=` (79-82%), the final mask as two `&=` or
 one expression, stores and loads through different expressions (`ubers` local vs `data->Slots`, 83-86.6%).
 
-## be/beintbagt: `func_0014FF90__C16cBEBAGTInterfaceiiPi` (79.00%) 2026-12-06: four more orders of the two reads and the store (45.00–75.50%).
-
-Stores the grab's uber variant count and returns its table. Retail loads both fields before the store and forms the
-two entry addresses separately; every form tried (locals in either order, a reference or pointer to the entry,
-pointer arithmetic) uses other registers or one address.
-2026-12-09 (opus-2): 17 more forms. Mixing the address forms (`kGrabDB[grab]`, `(kGrabDB + grab)->`, `grab[kGrabDB]`, a
-byte-offset cast) does not keep two addresses apart. Storing `*count` first gives 58.50% (store before the second
-load); loading num, then vars, then storing gives 75.50%; num then `(kGrabDB + grab)->UberVars` (or vars that way first)
-gets retail's order (84.50%) but shares one address, 36 bytes. An `int&` to the count: 58.50%.
 ## camera/race/racealgorithms: follow distance, drop and look-at height
 
 
