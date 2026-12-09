@@ -40,13 +40,19 @@ public:
 
 // Adds the cells near any of the boxes to a focus query (PSP name and layout). Size 0xC.
 struct FocusCallback {
-    FocusCallback(FocusQuery& query, const tBoundBox* boxes, int numboxes);
+    FocusCallback(FocusQuery& query, const tBoundBox* boxes, int numboxes)
+        : query(query), boxes(boxes), numboxes(numboxes)
+    {
+    }
     void operator()(const nash::Cell& cell, const nash::CellKey& key) const;
 
     /* 0x0 */ FocusQuery& query;
     /* 0x4 */ const tBoundBox* boxes;
     /* 0x8 */ int numboxes;
 };
+
+// Half the size of the box kept in focus around each focus box.
+extern const t4Vector kRiderBoxOffset;
 
 // The instances the AI keeps in focus. Only the members used by decompiled code are declared (PS2 offsets).
 class cFocusMan {
