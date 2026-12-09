@@ -590,7 +590,7 @@ pointer (92.60%), two pointers (87.08%).
 Retail reads the entry at 0x5A90 again for each test. It matches through a `volatile int*` (the interrupt
 handlers func_003825F8/func_00382688 drive the same state words); the real declaration isn't known.
 
-## sound/ssxmusic: `func_0028F5B8__9cSSXAudio` (97.4%)
+## sound/ssxMusic: `func_0028F5B8__9cSSXAudio` (97.4%)
 Only the registers for the last `cMusicSys` virtual call differ (retail loads the vtable pointer into v1, ours into
 v0), the same difference as `cFEStateLobbyMenu::onCreateScreen`.
 
@@ -829,7 +829,7 @@ their vectors with the "o" (offsettable memory) constraint, so a global's addres
 - `update__17cAudioOverlapListRC8t4Vector` (98.39%): one `lq` of the difference vector is scheduled before the 10.0f constant load instead of after it.
 - Not attempted: `CalcAudioVolumeBox` (246 instructions, oriented-box cross products) and `TriggerGridAudioNode` (546).
 
-## sound/ssxmusic: one partial and one operator match
+## sound/ssxMusic: one partial and one operator match
 - `func_0028F108__9cSSXAudioP6cRider` (63.93%, different behaviour fixed 2026-12-08): retail clears Unknown628C on both paths: the store follows the branch label, with 0 in a0 from the delay slot, and v0 is 1 or the level's own 0. The old 76.79% form cleared it only for a non-zero level and is kept commented out in the source. The correct form `bool restart = level != 0; Unknown628C = 0; return restart;` gives `sltu` and `sw zero` (63.93%). Tried: if/else bool and int results, a merged zero local, `restart - restart`.
 - `func_0028F000__9cSSXAudio`: matches only with the g++ `<?` and `>?` operators for the 0 to 1 clamp (fMin and fMax leave other registers).
 

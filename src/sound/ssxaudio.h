@@ -298,7 +298,7 @@ public:
     // The music (0x118) and speech (0x5560) bases, as pointers for calls that take them (no source names).
     cMusicSys* GetMusicSys() { return this; }
     cSpeechSys* GetSpeechSys() { return this; }
-    // Music helpers (sound/ssxmusic, unnamed).
+    // Music helpers (sound/ssxMusic, unnamed).
     int func_0028D898();
     bool func_0028D960();
     bool func_0028DEF0(int value);
@@ -625,7 +625,7 @@ public:
     void StopTone(float fadeTime); // _Unknown/StopTone
     void ResetAttachedSounds();
     void TurboOff(class cRider* rider); // PSP name
-    void func_0028D988(cRider* rider, tWPInGameData* data); // sound/ssxmusic
+    void func_0028D988(cRider* rider, tWPInGameData* data); // sound/ssxMusic
     // Unnamed speech tests and state (sound/ssxSpeech); see docs/unnamed_symbols.md.
     int func_0029F0A0();
     int func_0029F0D8();
@@ -675,8 +675,8 @@ public:
     void PlayGrunt(cRider* rider, int unknown1, int unknown2);
     int func_002A4770();
     void func_002A2E50(int unknown);
-    void func_0028D488(); // sound/ssxmusic
-    void func_0028CD48(); // sound/ssxmusic, as are the next seven
+    void func_0028D488(); // sound/ssxMusic
+    void func_0028CD48(); // sound/ssxMusic, as are the next seven
     void func_0028CDF8();
     void func_0028D630(int code, class cRider* rider);
     int func_0028D8A0();
@@ -684,8 +684,8 @@ public:
     void func_0028F000();
     int func_0028F108(class cRider* rider);
     void func_0028F478(const char* name, int bank, float* volControl, int load); // overrides cMusicSys slot 2
-    int func_0028E088(class cMonitorInstance* instance); // sound/ssxmusic
-    int func_0028E548(class cMonitorInstance* instance); // sound/ssxmusic
+    int func_0028E088(class cMonitorInstance* instance); // sound/ssxMusic
+    int func_0028E548(class cMonitorInstance* instance); // sound/ssxMusic
     int func_002A10C0(int arg);
     // Unnamed (sound/crowdsys, sound/ssxSpeech); see docs/unnamed_symbols.md.
     void func_0029F5E0();
