@@ -13,7 +13,6 @@ A `$gp` offset is relative to `gp = 0x004A30F0`. Negative offsets near `-0x4000`
 
 | # | Symbol | Address | Seen in | Note |
 |---|---|---|---|---|
-| 4 | `func_002D4008` | 0x002D4008 | `sortItems` (util/menu) | `qsort` comparator for `cMenu::sortItems`; it probably calls the function stored in #28. Sits at the end of util/menu, so it may be a file-static function. |
 | 6 | `func_00266BA8__FPviPiT2` | 0x00266BA8 | `input__8cMenuSys` (util/menu) | Reads a key from the USB keyboard object (`D_004A33F0`): `bool (void*, int port (0), int* vkey, int* asciiKey)`; the codes are Windows virtual keys. Signature inferred from the call. |
 | 38 | `func_0028E888` | 0x0028E888 | `ClearNISPlayListState__16cSSXScriptEngine` (sound/ssxMusic) | An audio method called on `cAudioInterface::bxAudio()` when a NIS play list is cleared: if the word at +0x6254 is set, calls `func_0028E8C0(this, 0x13, 1)` and clears it. Probably stops a music cue or restores music after a NIS; the PSP's ClearNISPlayListState has no audio call. |
 | 40 | `func_002A62F0`, `func_002A6430`, `func_002A72D8` | 0x002A62F0 | sound/crowdsys | Crowd sound system methods (PS2-only: the PSP build has no crowd class). 0x002A6430 loops over the 15 crowd entries (0xC each) at this+0x20 and calls 0x002A62F0(this, index, fade) for each active one, so it's a stop-all with a fade time and 0x002A62F0 stops one crowd. They were named BANKMONITOR_StopBank/Fade/BANKMONITOR_StopHandle, which don't fit (tasks 2021, 2035). |
@@ -88,7 +87,7 @@ n- `0x00441138`, `0x00441188`: the string table paths (`const char*[]`) and thei
 
 | # | Offset | Address | Seen in | Note |
 |---|---|---|---|---|
-| 28 | `+0x23CC($gp)` | 0x004A54BC | `sortItems` (util/menu) | Static used during `cMenu::sortItems`: holds the sort argument (a compare function?) for the comparator #4, cleared afterwards. |
+| 28 | `+0x23CC($gp)` | 0x004A54BC | `sortItems` (util/menu) | Static used during `cMenu::sortItems`: holds the sort argument (a compare function?) for the comparator `compareItems` (descriptive name, 0x002D4008), cleared afterwards. |
 | 29 | `+0x300($gp)` | 0x004A33F0 | `input__8cMenuSys` (util/menu) | Global read by `cMenuSys::input`. |
 | 31 | `+0x2A90($gp)` | 0x004A5B80 | `cCrowdRender2D_init`, `cCrowdRender2D_purge` | cGraphicsMan pointer set by its constructor (0x369378), cleared at 0x3695F4; also used by cFlagSet::PurgeMesh. The PSP code uses cGraphicsMan::getGraphicsMan() there. |
 | 32 | `-0x3FF4($gp)` | 0x0049F0FC | `render__8cMenuSys` (util/menu) | Float constant 0.85 (font scale in `cMenuSys::render`). |

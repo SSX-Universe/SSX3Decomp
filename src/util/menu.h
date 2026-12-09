@@ -653,4 +653,9 @@ inline cFont& cMenu::getFont()
     return *MenuSys->Font;
 }
 
+// cMenu::sortItems' compare function while it sorts (see docs/unnamed_symbols.md), and the qsort comparator that
+// calls it on two item pointers (descriptive name).
+extern int (*D_004A54BC)(cMenuItem*, cMenuItem*);
+int compareItems(const void* a, const void* b); // descriptive name
+
 #endif /* UTIL_MENU_H */
