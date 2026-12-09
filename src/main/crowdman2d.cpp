@@ -117,7 +117,7 @@ INCLUDE_ASM("main/crowdman2d", func_00229530__11cCrowdMan2d);
 #ifdef SKIP_ASM
 void cCrowdMan2d::func_00229530()
 {
-    int level = func_002A77C8(gSSXAudio, 0);
+    int level = gSSXAudio->func_002A77C8(0);
     if (level < 0) {
         level = -level;
     }

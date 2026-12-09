@@ -134,6 +134,9 @@ public:
     void func_002A73D8(int intensity, int instance);
     void func_002A7408(int instance);
     void func_002A7438(int instance);
+    // An instance's crowd intensity (its Unknown18C), or 0 past the last one; the 2D crowd manager uses it as its
+    // level (unnamed).
+    int func_002A77C8(int instance);
     void func_002A8450(int bank, char* data); // in _Unknown/func_002A8450
     int func_002A86B8();                      // plays it with the current options (_Unknown/func_002A86B8)
 

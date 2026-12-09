@@ -379,7 +379,7 @@ n- `0x00441138`, `0x00441188`: the string table paths (`const char*[]`) and thei
 - fe/festatenetaccount: `func_001A83D8` (free function) scrolls a cUITextScroll back to where it was after its text is rebuilt. `cUITextScroll::addAsciiString(const char*)` adds a string and `deleteLineByIndex(int)` drops one (called to trim old lines).
 
 - main/crowdman2d: the class cCrowdMan2d (named from the July 17 "!TheCrowdMan2d" assert and getCrowdMan2d__C5cGame; the PSP build has no 2D crowd) has only placeholder method names, func_002292E0 to func_00229E58 (declared with one-line descriptions in crowdman2d.h). Its structs tUnknownCrowd2DSlot, tUnknownCrowd2DArea and tUnknownCrowd2DFlash have no source names. gCrowdMaterial is the tMaterialRecord it gives the crowd meshes.
-- `func_002DBAC0(void*)` (visualfx/crowdrender2d, was `cCrowdAnim2D_update`): advances the 2D crowd animation object. `func_002A77C8(cSSXAudio*, int)` (sound/crowdsys range): the crowd intensity of a view. cGraphicsMan slot 97 (UnknownVirtual97) gives a mesh quad's corners, texture coordinates and colours.
+- `func_002DBAC0(void*)` (visualfx/crowdrender2d, was `cCrowdAnim2D_update`): advances the 2D crowd animation object. `cCrowdSys::func_002A77C8(int instance)` (was a free function taking cSSXAudio*): a crowd instance's intensity (Unknown18C), 0 past the last instance. cGraphicsMan slot 97 (UnknownVirtual97) gives a mesh quad's corners, texture coordinates and colours.
 
 ## intersect/tree
 
