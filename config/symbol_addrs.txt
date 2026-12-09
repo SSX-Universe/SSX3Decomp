@@ -10236,6 +10236,7 @@ addInst__14cMultiParticleG11tResourceID = 0x003581B8; //type:func
 remInst__14cMultiParticleG11tResourceID = 0x003581F0; //type:func
 render__14cMultiParticle = 0x00358260; //type:func
 writeToReplayFrame__14cMultiParticleP14cBxReplayFrame = 0x00358380; //type:func
+__16cPhysicsModifierP14cBxReplayFrame = 0x00358468; //type:func
 writeToReplayFrame__16cPhysicsModifierP14cBxReplayFrame = 0x003584B8; //type:func
 __12cRailManNodei = 0x003584F0; //type:func
 __12cRailManNodeiP14cBxReplayFrame = 0x00358588; //type:func
