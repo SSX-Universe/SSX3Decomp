@@ -52,6 +52,14 @@ struct tUnknownDeferSortSlot {
     /* 0x4 */ tUnknownDeferEntry* Head;
 };
 
+// One scissor of cPS2DeferManager's table (no source name).
+struct tUnknownPortRect {
+    /* 0x0 */ unsigned short X;
+    /* 0x2 */ unsigned short Y;
+    /* 0x4 */ unsigned short Width;
+    /* 0x6 */ unsigned short Height;
+};
+
 class cPS2DeferManager {
 public:
     /* 0x00000 */ int mNumSubmitDMA; // the queued packets (July 17 asserts: mNumSubmitDMA < kMaxSubmitDMA, mActivePortIndex >= 0)
@@ -70,12 +78,13 @@ public:
     /* 0x67CA4 */ int NumSortSlots;                     // used slots of SortSlots, in draw layer order
     /* 0x67CA8 */ tUnknownDeferSortSlot SortSlots[0x400];
     /* 0x69CA8 */ sDrawState Unknown69CA8;              // the draw state the chain was last set to
-    char Unknown69CBC[0x69CC0 - 0x69CBC];
+    /* 0x69CBC */ unsigned int Unknown69CBC; // the address the chain was last set to (func_00363C20)
     /* 0x69CC0 */ int Unknown69CC0;
     /* 0x69CC4 */ int mActivePortIndex; // the current scissor's index in a table; -1 for none (func_00364B88)
     /* 0x69CC8 */ int Unknown69CC8;
     char Unknown69CCC[0x6AED0 - 0x69CCC];
     /* 0x6AED0 */ int Unknown6AED0;
+    /* 0x6AED4 */ tUnknownPortRect Unknown6AED4[32]; // the scissor table (func_00364B88's)
 
     tUnknownDeferEntry* Find(const cDrawStateList* drawStateList, cTexKey texKey, unsigned char hash,
                              int unknown);
