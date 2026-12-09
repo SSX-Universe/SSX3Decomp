@@ -24,6 +24,8 @@
 #include "ai/rideranim.h"
 #include "ai/ridermetrix.h"
 #include "ai/ai.h"
+#include "ai/control/railslidecontrol.h"
+#include "ai/motion/railslidemotion.h"
 #include "bx/appman.h"
 
 INCLUDE_ASM("ai/ridercollide", objectIntersect__6cRiderR19cWorldIntersectTypeR14tIntersectInfo);
@@ -313,6 +315,126 @@ void cRider::updateCollideInfo()
 #endif
 
 INCLUDE_ASM("ai/ridercollide", checkRailBoardCollisions__6cRider);
+#ifdef SKIP_ASM
+// 90.42%: see docs/problematic_functions.md.
+// Lands the board on a rail it touches: picks the slide mode from the board's angle to the rail, fires the land
+// events and hands over to the railslide motion and control.
+bool cRider::checkRailBoardCollisions()
+{
+    tIntersectInfo info;
+    if (!isRailLandSuccess(info)) {
+        return false;
+    }
+    float vel = Velocity * info.Inorm;
+    if (vel < 0.0f) {
+        vel = -vel;
+        info.Inorm *= -1.0f;
+    }
+    if (!(vel <= 1.01f)) {
+        vel = 1.01f;
+    }
+    float speed = ~Velocity;
+    if (!(speed <= vel)) {
+        speed = vel;
+    }
+    t4Vector oldVelocity = Velocity;
+    Velocity = info.Inorm * speed;
+    Velocity.z *= 0.1f;
+    t4Vector delta = Velocity - oldVelocity;
+    if (info.Inst && info.Inst->m_pActiveNode) {
+        info.Inst->m_pActiveNode->applyForce(info, delta * -1.0f);
+    }
+    const tPose& board = AnimModel->getSkelPose()[BoardRootSkelIndex];
+    t4Vector xAxis = static_cast<const tquat&>(board.Q).getXAxis();
+    t4Vector zAxis = static_cast<const tquat&>(board.Q).getZAxis();
+    float x = xAxis * info.Inorm;
+    float y = zAxis * info.Inorm;
+    float angle;
+    if (x == 0.0f) {
+        if (y == 0.0f) {
+            angle = y;
+        } else if (0.0f <= y) {
+            angle = 1.5707963f;
+        } else {
+            angle = -1.5707963f;
+        }
+    } else {
+        angle = EA::Math::fATan(y / x);
+        if (x < 0.0f) {
+            if (0.0f < y) {
+                angle += 3.1415927f;
+            } else {
+                angle -= 3.1415927f;
+            }
+        }
+    }
+    int oldMode = RailslideMode;
+    if (getControlState() == CS_BoardPress) {
+        if (IsRidingFakie) {
+            RailslideMode = kRSM_Fakie;
+        } else {
+            RailslideMode = kRSM_Riding;
+        }
+    } else if (PressMode != kPM_None) {
+        if (EA::Math::fAbs(angle) > deg2rad(90.0f)) {
+            RailslideMode = kRSM_Fakie;
+        } else {
+            RailslideMode = kRSM_Riding;
+        }
+    } else if (getControlState() == CS_UberGrind) {
+        RailslideMode = kRSM_FS;
+    } else {
+        t4Vector yAxis = static_cast<const tquat&>(board.Q).getYAxis();
+        float across = yAxis * info.Inorm;
+        if (across < 0.0f) {
+            RailslideMode = y < 0.0f ? kRSM_BS : kRSM_FS;
+        } else if (EA::Math::fAbs(angle) > deg2rad(150.0f)) {
+            RailslideMode = kRSM_Fakie;
+        } else if (EA::Math::fAbs(angle) < deg2rad(30.0f)) {
+            RailslideMode = kRSM_Riding;
+        } else if (angle < deg2rad(-30.0f)) {
+            RailslideMode = kRSM_BS;
+        } else {
+            RailslideMode = kRSM_FS;
+        }
+    }
+    SurfaceType = static_cast<eSurfaceType>(info.Stype);
+    if (getMotionState() == MS_Air) {
+        flagEventLand(false, static_cast<eRailslideMode>(RailslideMode), PressMode, info, speed);
+    } else {
+        flagEventBoostPowerUp(RiderMetrix->evLand(IsRidingFakie != IsGoofyStance, false, RailslideMode, PressMode), 1);
+    }
+    gSSXAudio->SetRailSurface(info.Stype);
+    setMotionState(MS_Railslide);
+    if (getControlState() == CS_Cruise || getControlState() == CS_NaturalAir || getControlState() == CS_Spin ||
+        getControlState() == CS_Handplant) {
+        bool fromAir = getControlState() == CS_Spin || getControlState() == CS_NaturalAir;
+        setControlState(CS_Void);
+        doRailslideModeOrientation();
+        if (PressMode != kPM_None) {
+            RiderAnim->play(PressMode == kPM_Nose ? static_cast<tAIAnimID>(0x1A) : static_cast<tAIAnimID>(0x22), false,
+                            -1.0f);
+            setControlState(CS_BoardPress);
+        } else {
+            RiderHandler->cRailslideControl::playGainFocusAnim(fromAir);
+            setControlState(CS_Railslide);
+        }
+    } else if (oldMode != RailslideMode) {
+        if (oldMode == kRSM_FS) {
+            rotateOrientation(getUp(), 1.5707963f);
+            RiderAnim->changeHeadingOffset(1.5707963f);
+            RiderAnim->setHeadingOffset(0.0f);
+        } else if (oldMode == kRSM_BS) {
+            rotateOrientation(getUp(), -1.5707963f);
+            RiderAnim->changeHeadingOffset(-1.5707963f);
+            RiderAnim->setHeadingOffset(0.0f);
+        }
+        doRailslideModeOrientation();
+    }
+    RiderHandler->cRailslideMotion::setCrookedAngle(info.Inorm);
+    return true;
+}
+#endif
 
 INCLUDE_ASM("ai/ridercollide", checkRailBodyCollisions__6cRider);
 #ifdef SKIP_ASM
