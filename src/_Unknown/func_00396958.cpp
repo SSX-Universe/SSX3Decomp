@@ -1,6 +1,12 @@
+// An out-of-line copy of an inline in detailsystem.h (see docs/decomp_workflow.md, "Inline copies"); it sits just
+// before inline/detailsystem_396960.
 #include "common.h"
-
-INCLUDE_ASM("_Unknown/func_00396958", func_00396958__Fv);
 #ifdef SKIP_ASM
-void func_00396958() {}
+#pragma implementation "detailsystem.h"
+#endif
+#include "render/detailsystem.h"
+
+INCLUDE_ASM("_Unknown/func_00396958", addPatch__13cDetailSystemPC12tPatchRecord);
+#ifdef SKIP_ASM
+// Emitted by #pragma implementation "detailsystem.h".
 #endif
