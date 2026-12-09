@@ -1,7 +1,7 @@
 #ifndef BX_APPMAN_H
 #define BX_APPMAN_H
 
-// Inline methods have out-of-line copies in _Unknown units (#pragma implementation).
+// Inline methods have out-of-line copies in inline/appman_320960 (#pragma implementation).
 #pragma interface
 
 #include "common.h"
@@ -120,5 +120,22 @@ public:
 };
 
 inline cAppMan* cAppMan::getAppMan() { return TheAppMan; }
+
+// Inline bodies (their out-of-line copies are in inline/appman_320960).
+inline void cAppMan::wakeup()
+{
+    ExecutionMan->wakeup();
+}
+
+inline void cAppMan::wait()
+{
+    ExecutionMan->wait();
+}
+
+// 0xFFFFFFFF without an execution manager.
+inline unsigned int cAppMan::getCurrentThreadId()
+{
+    return ExecutionMan == 0 ? 0xFFFFFFFF : ExecutionMan->getCurrentThreadId();
+}
 
 #endif /* BX_APPMAN_H */

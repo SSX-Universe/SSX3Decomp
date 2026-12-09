@@ -66,8 +66,8 @@ Only files with at least one Matching or Partial function are listed here; files
 | `sound/streamsys` | 57 | 0 | 0 | 57 |
 | `replay/replay` | 54 | 1 | 0 | 55 |
 | `inline/uisound_1E1048` | 54 | 0 | 1 | 55 |
-| `_Unknown/cScreenTint` | 53 | 0 | 0 | 53 |
 | `fe/debugfe` | 52 | 1 | 0 | 53 |
+| `inline/screentint_396D60` | 53 | 0 | 0 | 53 |
 | `inline/uistate_3A57B8` | 53 | 0 | 0 | 53 |
 | `be/beintmission` | 52 | 0 | 0 | 52 |
 | `sharedlogin/sharedlogin` | 51 | 1 | 0 | 52 |
@@ -190,13 +190,13 @@ Only files with at least one Matching or Partial function are listed here; files
 | `replay/playbackman` | 20 | 0 | 0 | 20 |
 | `visualfx/dynamicsprayfx` | 18 | 2 | 0 | 20 |
 | `visualfx/splashfx` | 15 | 5 | 0 | 20 |
-| `_Unknown/cAppMan` | 19 | 0 | 0 | 19 |
 | `ai/control/boardpresscontrol` | 18 | 1 | 0 | 19 |
 | `ai/riderevent` | 19 | 0 | 0 | 19 |
 | `be/bedbprofile` | 17 | 2 | 0 | 19 |
 | `camera/race/racecontroller` | 19 | 0 | 0 | 19 |
 | `dirtysock/displist` | 19 | 0 | 0 | 19 |
 | `fe/ovstatereplay` | 17 | 2 | 0 | 19 |
+| `inline/appman_320960` | 19 | 0 | 0 | 19 |
 | `inline/beintnewrace_15BB20` | 19 | 0 | 0 | 19 |
 | `movie/movieplayer` | 19 | 0 | 0 | 19 |
 | `realcore/file/cmn/hlsfile` | 19 | 0 | 0 | 19 |
@@ -1572,32 +1572,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cAI::getEndOfRaceTimer(void) const` | Matching | 0.00% | 8 |
 | `cAI::getFocusMan` | Matching | 0.00% | 8 |
 
-### `_Unknown/cAppMan`
-
-19 matching, 0 partial, 0 not started (19 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cAppMan::getCurrentThreadId` | Matching | 93.75% | 64 |
-| `cAppMan::wakeup` | Matching | 91.67% | 48 |
-| `cAppMan::wait` | Matching | 91.67% | 48 |
-| `cAppMan::isLoading` | Matching | 0.00% | 16 |
-| `cAppMan::setGameRate(float)` | Matching | 0.00% | 8 |
-| `cAppMan::getTimerHz` | Matching | 0.00% | 8 |
-| `cAppMan::getTimerPeriod` | Matching | 0.00% | 8 |
-| `cAppMan::getGameRate` | Matching | 0.00% | 8 |
-| `cAppMan::getFrameRate` | Matching | 0.00% | 8 |
-| `cAppMan::getTick` | Matching | 0.00% | 8 |
-| `cAppMan::getTimerTick` | Matching | 0.00% | 8 |
-| `cAppMan::getFrameRateLock` | Matching | 0.00% | 8 |
-| `cAppMan::setFrameRateLock(int)` | Matching | 0.00% | 8 |
-| `cAppMan::getActiveModule` | Matching | 0.00% | 8 |
-| `cAppMan::prepause` | Matching | 0.00% | 48 |
-| `cAppMan::postpause` | Matching | 0.00% | 48 |
-| `cAppMan::getLoadTimer` | Matching | 0.00% | 8 |
-| `cAppMan::getAppMan` | Matching | 0.00% | 8 |
-| `cAppMan::lockThirtyFps(bool)` | Matching | 0.00% | 8 |
-
 ### `_Unknown/cAppModule`
 
 4 matching, 0 partial, 0 not started (4 total)
@@ -2475,66 +2449,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cScreenKeyboard::func_001806D8` | Matching | 97.22% | 144 |
 | `cScreenKeyboard::func_00180840` | Partial | 95.98% | 368 |
 | `cScreenKeyboard::func_00180768` | Matching | 95.83% | 96 |
-
-### `_Unknown/cScreenTint`
-
-53 matching, 0 partial, 0 not started (53 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cScreenTint::LightningRedColour` | Matching | 99.50% | 16 |
-| `cScreenTint::LightningGreenColour` | Matching | 99.50% | 16 |
-| `cScreenTint::LightningBlueColour` | Matching | 99.50% | 16 |
-| `cScreenTint::Fill(float)` | Matching | 99.25% | 16 |
-| `cScreenTint::Colour` | Matching | 95.32% | 88 |
-| `cScreenTint::Enable` | Matching | 0.00% | 16 |
-| `cScreenTint::OverrideWP` | Matching | 0.00% | 16 |
-| `cScreenTint::DisplayValues` | Matching | 0.00% | 16 |
-| `cScreenTint::ColourR` | Matching | 0.00% | 16 |
-| `cScreenTint::ColourG` | Matching | 0.00% | 16 |
-| `cScreenTint::ColourB` | Matching | 0.00% | 16 |
-| `cScreenTint::FillR` | Matching | 0.00% | 16 |
-| `cScreenTint::FillG` | Matching | 0.00% | 16 |
-| `cScreenTint::FillB` | Matching | 0.00% | 16 |
-| `cScreenTint::XNColourR` | Matching | 0.00% | 16 |
-| `cScreenTint::XNColourG` | Matching | 0.00% | 16 |
-| `cScreenTint::XNColourB` | Matching | 0.00% | 16 |
-| `cScreenTint::XNLerp` | Matching | 0.00% | 16 |
-| `cScreenTint::LightningEnable` | Matching | 0.00% | 16 |
-| `cScreenTint::FrameId` | Matching | 0.00% | 16 |
-| `cScreenTint::LightningChance` | Matching | 0.00% | 16 |
-| `cScreenTint::LightningFadeIn` | Matching | 0.00% | 16 |
-| `cScreenTint::LightningFadeOut` | Matching | 0.00% | 16 |
-| `cScreenTint::LightningFadeIn2` | Matching | 0.00% | 16 |
-| `cScreenTint::LightningFadeIn3` | Matching | 0.00% | 16 |
-| `cScreenTint::LightningScale` | Matching | 0.00% | 16 |
-| `cScreenTint::LightningScale2` | Matching | 0.00% | 16 |
-| `cScreenTint::LightningScale3` | Matching | 0.00% | 16 |
-| `cScreenTint::LightningColourR` | Matching | 0.00% | 16 |
-| `cScreenTint::LightningColourG` | Matching | 0.00% | 16 |
-| `cScreenTint::LightningColourB` | Matching | 0.00% | 16 |
-| `cScreenTint::LightningColour2R` | Matching | 0.00% | 16 |
-| `cScreenTint::LightningColour2G` | Matching | 0.00% | 16 |
-| `cScreenTint::LightningColour2B` | Matching | 0.00% | 16 |
-| `cScreenTint::LightningColour3R` | Matching | 0.00% | 16 |
-| `cScreenTint::LightningColour3G` | Matching | 0.00% | 16 |
-| `cScreenTint::LightningColour3B` | Matching | 0.00% | 16 |
-| `cScreenTint::GammaEnable` | Matching | 0.00% | 16 |
-| `cScreenTint::GammaPower` | Matching | 0.00% | 16 |
-| `cScreenTint::GammaColourR` | Matching | 0.00% | 16 |
-| `cScreenTint::GammaColourG` | Matching | 0.00% | 16 |
-| `cScreenTint::GammaColourB` | Matching | 0.00% | 16 |
-| `cScreenTint::GammaFillR` | Matching | 0.00% | 16 |
-| `cScreenTint::GammaFillG` | Matching | 0.00% | 16 |
-| `cScreenTint::GammaFillB` | Matching | 0.00% | 16 |
-| `cScreenTint::OldGammaEnable` | Matching | 0.00% | 16 |
-| `cScreenTint::OldGammaPower` | Matching | 0.00% | 16 |
-| `cScreenTint::OldGammaColourR` | Matching | 0.00% | 16 |
-| `cScreenTint::OldGammaColourG` | Matching | 0.00% | 16 |
-| `cScreenTint::OldGammaColourB` | Matching | 0.00% | 16 |
-| `cScreenTint::OldGammaFillR` | Matching | 0.00% | 16 |
-| `cScreenTint::OldGammaFillG` | Matching | 0.00% | 16 |
-| `cScreenTint::OldGammaFillB` | Matching | 0.00% | 16 |
 
 ### `_Unknown/cScriptObjCamera`
 
@@ -15811,6 +15725,32 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `cExecutionMan::~cExecutionMan(void)` | Matching | 0.00% | 48 |
 
+### `inline/appman_320960`
+
+19 matching, 0 partial, 0 not started (19 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cAppMan::isLoading` | Matching | 0.00% | 16 |
+| `cAppMan::setGameRate(float)` | Matching | 0.00% | 8 |
+| `cAppMan::getTimerHz` | Matching | 0.00% | 8 |
+| `cAppMan::getTimerPeriod` | Matching | 0.00% | 8 |
+| `cAppMan::getGameRate` | Matching | 0.00% | 8 |
+| `cAppMan::getFrameRate` | Matching | 0.00% | 8 |
+| `cAppMan::getTick` | Matching | 0.00% | 8 |
+| `cAppMan::getTimerTick` | Matching | 0.00% | 8 |
+| `cAppMan::getFrameRateLock` | Matching | 0.00% | 8 |
+| `cAppMan::setFrameRateLock(int)` | Matching | 0.00% | 8 |
+| `cAppMan::getActiveModule` | Matching | 0.00% | 8 |
+| `cAppMan::wakeup` | Matching | 0.00% | 48 |
+| `cAppMan::wait` | Matching | 0.00% | 48 |
+| `cAppMan::getCurrentThreadId` | Matching | 0.00% | 64 |
+| `cAppMan::prepause` | Matching | 0.00% | 48 |
+| `cAppMan::postpause` | Matching | 0.00% | 48 |
+| `cAppMan::getLoadTimer` | Matching | 0.00% | 8 |
+| `cAppMan::getAppMan` | Matching | 0.00% | 8 |
+| `cAppMan::lockThirtyFps(bool)` | Matching | 0.00% | 8 |
+
 ### `inline/asyncsys_2B9E20`
 
 4 matching, 0 partial, 0 not started (4 total)
@@ -18180,6 +18120,66 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cRollerModifier::getRootTransform` | Matching | 0.00% | 8 |
 | `cRollerModifier::getRootTransform(tInstanceRecord *)` | Matching | 0.00% | 8 |
 | `cRollerModifier::getTransformType(void) const` | Matching | 0.00% | 8 |
+
+### `inline/screentint_396D60`
+
+53 matching, 0 partial, 0 not started (53 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cScreenTint::Enable` | Matching | 0.00% | 16 |
+| `cScreenTint::OverrideWP` | Matching | 0.00% | 16 |
+| `cScreenTint::DisplayValues` | Matching | 0.00% | 16 |
+| `cScreenTint::ColourR` | Matching | 0.00% | 16 |
+| `cScreenTint::ColourG` | Matching | 0.00% | 16 |
+| `cScreenTint::ColourB` | Matching | 0.00% | 16 |
+| `cScreenTint::FillR` | Matching | 0.00% | 16 |
+| `cScreenTint::FillG` | Matching | 0.00% | 16 |
+| `cScreenTint::FillB` | Matching | 0.00% | 16 |
+| `cScreenTint::XNColourR` | Matching | 0.00% | 16 |
+| `cScreenTint::XNColourG` | Matching | 0.00% | 16 |
+| `cScreenTint::XNColourB` | Matching | 0.00% | 16 |
+| `cScreenTint::XNLerp` | Matching | 0.00% | 16 |
+| `cScreenTint::LightningEnable` | Matching | 0.00% | 16 |
+| `cScreenTint::FrameId` | Matching | 0.00% | 16 |
+| `cScreenTint::LightningChance` | Matching | 0.00% | 16 |
+| `cScreenTint::LightningFadeIn` | Matching | 0.00% | 16 |
+| `cScreenTint::LightningFadeOut` | Matching | 0.00% | 16 |
+| `cScreenTint::LightningFadeIn2` | Matching | 0.00% | 16 |
+| `cScreenTint::LightningFadeIn3` | Matching | 0.00% | 16 |
+| `cScreenTint::LightningScale` | Matching | 0.00% | 16 |
+| `cScreenTint::LightningScale2` | Matching | 0.00% | 16 |
+| `cScreenTint::LightningScale3` | Matching | 0.00% | 16 |
+| `cScreenTint::LightningColourR` | Matching | 0.00% | 16 |
+| `cScreenTint::LightningColourG` | Matching | 0.00% | 16 |
+| `cScreenTint::LightningColourB` | Matching | 0.00% | 16 |
+| `cScreenTint::LightningColour2R` | Matching | 0.00% | 16 |
+| `cScreenTint::LightningColour2G` | Matching | 0.00% | 16 |
+| `cScreenTint::LightningColour2B` | Matching | 0.00% | 16 |
+| `cScreenTint::LightningColour3R` | Matching | 0.00% | 16 |
+| `cScreenTint::LightningColour3G` | Matching | 0.00% | 16 |
+| `cScreenTint::LightningColour3B` | Matching | 0.00% | 16 |
+| `cScreenTint::GammaEnable` | Matching | 0.00% | 16 |
+| `cScreenTint::GammaPower` | Matching | 0.00% | 16 |
+| `cScreenTint::GammaColourR` | Matching | 0.00% | 16 |
+| `cScreenTint::GammaColourG` | Matching | 0.00% | 16 |
+| `cScreenTint::GammaColourB` | Matching | 0.00% | 16 |
+| `cScreenTint::GammaFillR` | Matching | 0.00% | 16 |
+| `cScreenTint::GammaFillG` | Matching | 0.00% | 16 |
+| `cScreenTint::GammaFillB` | Matching | 0.00% | 16 |
+| `cScreenTint::Colour` | Matching | 0.00% | 88 |
+| `cScreenTint::LightningRedColour` | Matching | 0.00% | 16 |
+| `cScreenTint::LightningGreenColour` | Matching | 0.00% | 16 |
+| `cScreenTint::LightningBlueColour` | Matching | 0.00% | 16 |
+| `cScreenTint::Fill(float)` | Matching | 0.00% | 16 |
+| `cScreenTint::OldGammaEnable` | Matching | 0.00% | 16 |
+| `cScreenTint::OldGammaPower` | Matching | 0.00% | 16 |
+| `cScreenTint::OldGammaColourR` | Matching | 0.00% | 16 |
+| `cScreenTint::OldGammaColourG` | Matching | 0.00% | 16 |
+| `cScreenTint::OldGammaColourB` | Matching | 0.00% | 16 |
+| `cScreenTint::OldGammaFillR` | Matching | 0.00% | 16 |
+| `cScreenTint::OldGammaFillG` | Matching | 0.00% | 16 |
+| `cScreenTint::OldGammaFillB` | Matching | 0.00% | 16 |
 
 ### `inline/scriptentity_284850`
 

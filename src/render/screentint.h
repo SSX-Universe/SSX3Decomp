@@ -1,7 +1,7 @@
 #ifndef RENDER_SCREENTINT_H
 #define RENDER_SCREENTINT_H
 
-// Inline methods have out-of-line copies in _Unknown units (#pragma implementation).
+// Inline methods have out-of-line copies in inline/screentint_396D60 (#pragma implementation).
 #pragma interface
 
 #include "common.h"
@@ -126,5 +126,38 @@ public:
     static float m_flashDistance;
     static int m_timeTillThunder;
 };
+
+// Inline bodies (their out-of-line copies are in inline/screentint_396D60).
+// The tint colour as opaque 0xAARRGGBB.
+inline unsigned int cScreenTint::Colour()
+{
+    int r = (int)(m_ColourR * 255.0f);
+    int g = (int)(m_ColourG * 255.0f);
+    int b = (int)(m_ColourB * 255.0f);
+    return 0xFF000000 | (r << 16) | (g << 8) | b;
+}
+
+inline float cScreenTint::LightningRedColour()
+{
+    return m_lightningBrightness * m_redColour;
+}
+
+inline float cScreenTint::LightningGreenColour()
+{
+    return m_lightningBrightness * m_greenColour;
+}
+
+inline float cScreenTint::LightningBlueColour()
+{
+    return m_lightningBrightness * m_blueColour;
+}
+
+// Sets the fill colour to a grey level.
+inline void cScreenTint::Fill(float value)
+{
+    m_FillB = value;
+    m_FillG = value;
+    m_FillR = value;
+}
 
 #endif /* RENDER_SCREENTINT_H */

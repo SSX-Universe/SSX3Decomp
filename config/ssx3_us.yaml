@@ -1088,7 +1088,7 @@ segments:
       - [0x221920, cpp, inline/appman_320920]  # needs to be sorted
       - [0x221950, cpp, _Unknown/cExecutionMan_prepause]  # needs to be sorted
       - [0x221958, cpp, _Unknown/cExecutionMan_postpause]  # needs to be sorted
-      - [0x221960, cpp, _Unknown/cAppMan]
+      - [0x221960, cpp, inline/appman_320960]
       - [0x221ad8, cpp, inline/ps2main_320AD8]  # needs to be sorted
       - [0x221b28, cpp, _Unknown/func_00320B28]  # needs to be sorted
       - [0x221b48, cpp, _Unknown/func_00320B48]  # needs to be sorted
@@ -1387,7 +1387,7 @@ segments:
       - [0x297b40, cpp, _Unknown/func_00396B40]  # needs to be sorted
       - [0x297c30, cpp, _Unknown/func_00396C30]  # needs to be sorted
       - [0x297d30, cpp, _Unknown/func_00396D30]  # needs to be sorted
-      - [0x297d60, cpp, _Unknown/cScreenTint]
+      - [0x297d60, cpp, inline/screentint_396D60]
       - [0x2980f8, cpp, _Unknown/func_003970F8]  # needs to be sorted
       - [0x298118, cpp, _Unknown/func_00397118]  # needs to be sorted
       - [0x298138, cpp, ui/uianimation]
