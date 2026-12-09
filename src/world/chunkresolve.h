@@ -1,6 +1,9 @@
 #ifndef WORLD_CHUNKRESOLVE_H
 #define WORLD_CHUNKRESOLVE_H
 
+// cChunkResolve's inline destructor has its out-of-line copy in _Unknown/func_003ADC18 (#pragma implementation).
+#pragma interface
+
 #include "common.h"
 #include "vector.h"
 #include "object/instancenode.h"
