@@ -61,4 +61,9 @@ float AIrangernd(float c, float r);
 void AIgetseed(unsigned int* seed);
 void AIsetseed(unsigned int* seed);
 
+// The sound output channel mask (PSP names; the getter is PS2-only, descriptive name).
+extern unsigned int OutputChannelMask;
+void bxSetOutputChannels(unsigned int mask);
+unsigned int bxGetOutputChannels(); // descriptive name
+
 #endif /* BX_BXUTIL_H */
