@@ -491,7 +491,7 @@ void cSplineCamAlgorithm::getRaceCamFinalPhaseData(cRaceCamFinalPhaseData* data)
 
 INCLUDE_ASM("camera/cameraalgorithms", update__19cSplineCamAlgorithm);
 #ifdef SKIP_ASM
-// 97.28%: stack layout of the vector temporaries (see docs/problematic_functions.md).
+// 98.94%: stack layout of the vector temporaries (see docs/problematic_functions.md).
 void cSplineCamAlgorithm::update()
 {
     float time = (LastEvaluatedTime + 1.0f / 60.0f) <? TotalTime; // g++ min operator; fMin is further off
@@ -507,7 +507,7 @@ void cSplineCamAlgorithm::update()
         Position = t4Vector(XOfT.evaluate(evaluated), YOfT.evaluate(evaluated), ZOfT.evaluate(evaluated), 1.0f);
     }
     t4Vector focus = Target->getPosition() + t4Vector::ZAxis * HeightOffset;
-    CamTargetPos = focus + Target->getFront() * LeadDistance;
+    CamTargetPos = focus + LeadDistance * Target->getFront(); // PSP: operator*(float, const t4vect&)
 }
 #endif
 
