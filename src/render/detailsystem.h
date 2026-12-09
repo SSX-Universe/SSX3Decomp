@@ -5,10 +5,19 @@
 #pragma interface
 
 #include "common.h"
+#include "_Unknown/cVisualEffect.h"
 
-// The sparkling detail system. Only the settings used by decompiled code are declared (PSP names).
-class cDetailSystem {
+struct tPatchRecord;
+
+// The sparkling detail system, a visual effect. Only the settings used by decompiled code are declared (PSP names).
+class cDetailSystem : public cVisualEffect {
 public:
+    cDetailSystem();
+    // Virtual order from the retail vtable _vt$13cDetailSystem (0x00493000).
+    virtual ~cDetailSystem() {}
+    virtual void update();
+    virtual void addPatch(const tPatchRecord* patch) {} // empty on the PS2
+
     // Static accessors, in member order (their out-of-line copies are in _Unknown units).
     static int& Enable() { return m_Enable; }
     static float& SpinScale() { return m_SpinScale; } // named after the member like its siblings
