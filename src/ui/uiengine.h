@@ -102,6 +102,10 @@ public:
     /* 0x14 */ float mRight;
     /* 0x18 */ float mBottom;
     /* 0x1C */ unsigned int mHashID;
+
+    // PSP name: draws the texture tx times across and ty times down rect, cropping the last row and column. Flag bit
+    // 0 mirrors it horizontally, bit 1 vertically, bit 2 turns it 90 degrees.
+    void renderTiled(struct tRect rect, struct tARGB colour, int flags, float tx, float ty);
 };
 
 // The texture table of a .lui file (PSP name); its entries follow it.

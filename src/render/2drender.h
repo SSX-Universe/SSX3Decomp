@@ -10,6 +10,10 @@ class c2DRender {
 public:
     // A rectangle between two corners in the current view, filled with colour at depth z (PSP signature).
     void drawRect(const t2Vector& min, const t2Vector& max, const tARGB& colour, float z);
+    // Unnamed overloads (the PSP build has more drawRect and drawRotRect overloads): a textured quad from the four
+    // vertices' colours, at rect with the texture range uv; drawRotRect turns the texture 90 degrees.
+    void drawRect(struct tBxVertex* verts, const struct tRect& rect, const struct tRect& uv);
+    void drawRotRect(struct tBxVertex* verts, const struct tRect& rect, const struct tRect& uv);
 };
 
 // The 2D renderer (small data; its name isn't known).
