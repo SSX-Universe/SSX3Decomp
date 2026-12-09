@@ -10,8 +10,74 @@
 #include "world/chunkresolve.h"
 #include "world/worldcache.h"
 #include "world/world.h"
+#include "wscript/wscriptargs.h"
+#include "util/objectinterface.h"
+#include "intersect/intersectinfo.h"
 
 INCLUDE_ASM("object/meshanimnode", __13cMeshAnimNodeiP15tInstanceRecordP17tMakeMeshAnimDataPC12tCollideInfoP13cInstanceNode);
+#ifdef SKIP_ASM
+// 66.79%, see docs/problematic_functions.md.
+// Sets up the flying pieces of an instance: each mesh starts at its place in the world (under the parent node,
+// or under the root instance data names) and gets its pose, then init picks the spins and velocities.
+cMeshAnimNode::cMeshAnimNode(const int id, tInstanceRecord* instance, tMakeMeshAnimData* data,
+                             const tCollideInfo* collide, cInstanceNode* parent)
+    : cInstanceNode(id, ATYPE_MESHANIM, instance)
+{
+    Type = data->Type;
+    Life = data->Life;
+    FadeTime = data->FadeTime;
+    Drag = data->Drag;
+    AngVel = data->AngVel * 0.017453292f * cObjectInterface::getUpdateTime();
+
+    tModelRecord* model = Instance->m_pModel;
+    t4Matrix local[24];
+    const t4Matrix* rootMat = &Instance->m_fmTransform;
+    const t4Matrix* mats = local;
+    cInstanceNode* root = parent;
+    if (data->RootInstId.m_ID != -1) {
+        tInstanceRecord* rootInst = cObjectInterface::getWorld()->getInstanceResource(data->RootInstId);
+        if (rootInst && rootInst->m_pActiveNode) {
+            root = rootInst->m_pActiveNode;
+        }
+    }
+    if (root) {
+        rootMat = root->getRootTransform();
+        if (root->hasAnimMats()) {
+            mats = root->getAnimMats();
+            if (data->RootMesh != -1) {
+                rootMat = &mats[data->RootMesh];
+            }
+        }
+    }
+    if (mats == local) {
+        tMeshHeirarchyRecord* mesh = reinterpret_cast<tMeshHeirarchyRecord*>(model->m_MeshHeirarchy);
+        t4Vector scale(Instance->m_fScale, Instance->m_fScale, Instance->m_fScale, 1.0f);
+        for (int i = 0; i < model->m_iNumMeshes; i++) {
+            t4Matrix m = *mesh[i].m_MeshMatrix.m_pMatrix;
+            t4Vector& offset = reinterpret_cast<t4Vector*>(&m)[3];
+            offset = t4Vector(offset.x * scale.x, offset.y * scale.y, offset.z * scale.z, offset.w * scale.w);
+            const t4Matrix* base = (mesh[i].m_iParentID != -1) ? &local[mesh[i].m_iParentID] : rootMat;
+            local[i] = m * *base;
+        }
+    }
+    for (int i = 0; i < model->m_iNumMeshes; i++) {
+        tPose pose(mats[i]);
+        Pos[i] = pose.P;
+        Qrot[i] = *reinterpret_cast<tQuaternion*>(&pose.Q);
+    }
+    if (parent) {
+        delete parent;
+    }
+    Disperse = t4Vector(data->DisperseX, data->DisperseY, data->DisperseZ, 0.0f);
+    InitVel = t4Vector(data->VelX, data->VelY, data->VelZ, 0.0f);
+    if (collide) {
+        InitVel += collide->Direct * fabsf(collide->Vel) * data->VelScale;
+    }
+    Instance->m_iFlags = (Instance->m_iFlags & ~2) | 4;
+    Instance->m_iFlags &= ~0x60;
+    init();
+}
+#endif
 
 INCLUDE_ASM("object/meshanimnode", __13cMeshAnimNodeiP14cBxReplayFrame);
 #ifdef SKIP_ASM
