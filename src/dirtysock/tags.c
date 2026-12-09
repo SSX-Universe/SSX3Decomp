@@ -572,35 +572,38 @@ INCLUDE_ASM("dirtysock/tags", TagFieldSetStructure);
 
 INCLUDE_ASM("dirtysock/tags", TagFieldSetCrypt);
 #ifdef SKIP_ASM
-// 88.5%: same behaviour, see docs/problematic_functions.md.
 extern char D_004A4A88[]; // the default key
 
 // Sets a field to '$' and the hex of value, each byte mixed with the key and the previous output byte.
 int TagFieldSetCrypt(char* record, int reclen, const char* name, const char* key, const char* value)
 {
     char data[0x1100];
-    const unsigned char* src = (const unsigned char*)value;
-    const unsigned char* cursor;
+    const unsigned char* keyBase = (const unsigned char*)key;
+    const unsigned char* cursor = (const unsigned char*)value;
+    const unsigned char* k;
+    unsigned int cipher;
+    unsigned int plain;
     char* end;
-    unsigned int mix;
-    unsigned char prev = 0;
-    unsigned char c;
 
-    if ((key == 0) || (*(const unsigned char*)key == 0)) {
-        key = D_004A4A88;
+    if ((keyBase == 0) || (*keyBase == 0)) {
+        keyBase = (const unsigned char*)D_004A4A88;
     }
     end = _TagFieldNametag(record, data, (char*)name);
+    cipher = 0;
     *end++ = '$';
-    cursor = (const unsigned char*)key;
-    while ((c = *src) != 0) {
-        mix = c ^ prev;
-        prev = *cursor++ ^ ((mix << 3) | (mix >> 5));
-        src++;
-        if (*cursor == 0) {
-            cursor = (const unsigned char*)key;
+    k = keyBase;
+    plain = *(const unsigned char*)value;
+    while (plain != 0) {
+        unsigned int mix = plain ^ cipher;
+        unsigned int kc = *k++;
+        cursor++;
+        if (*k == 0) {
+            k = keyBase;
         }
-        *end++ = D_00495FC0[prev];
-        *end++ = D_004960C0[prev];
+        cipher = (kc ^ ((mix << 3) | (mix >> 5))) & 0xFF;
+        *end++ = D_00495FC0[cipher];
+        *end++ = D_004960C0[cipher];
+        plain = *cursor;
     }
     *end = 0;
     return _TagFieldInsert(record, reclen, data);
