@@ -8,6 +8,19 @@
 #include "replay/replay.h"
 #include "input/paddevice.h"
 #include "input/input.h"
+#include "realmem.h"
+#include "replay/replaycache.h"
+#include "ai/computer.h"
+#include "ai/control/handplantcontrol.h"
+#include "ai/control/gatecontrol.h"
+#include "ai/control/boardpresscontrol.h"
+#include "ai/control/spincontrol.h"
+#include "ai/control/prewindcontrol.h"
+#include "ai/control/naturalaircontrol.h"
+#include "ai/control/bumpcontrol.h"
+#include "ai/control/ubergrindcontrol.h"
+#include "ai/control/railslidecontrol.h"
+#include "ai/control/finishlinecontrol.h"
 
 INCLUDE_ASM("ai/player", func_00125B18__FPfP10cPadDeviceb);
 #ifdef SKIP_ASM
@@ -170,4 +183,153 @@ void cPlayer::vibrationUpdate()
 #endif
 
 INCLUDE_ASM("ai/player", getControlCmd__7cPlayerR11tControlCmd);
+#ifdef SKIP_ASM
+// Reads the pad into this frame's command, packed for the rider's control state (buttons 1 bit, sticks 6 bits
+// scaled by 31), and passes it to the replay recorder when there is one.
+void cPlayer::getControlCmd(tControlCmd& cmd)
+{
+    MEM_fill(&cmd, 0, 8);
+    switch (getControlState()) {
+    case CS_Cruise: {
+        tCruiseCmd& cruise = cmd.CruiseCmd;
+        float k = 31.0f;
+        cruise.Reset = Input->getState(kIS_ResetPath);
+        cruise.Handplant = Input->getState(kIS_Handplant);
+        cruise.JumpPressed = Input->getState(kIS_JumpPressed);
+        cruise.JumpHeld = Input->getState(kIS_JumpHeld);
+        cruise.BoostPressed = Input->getState(kIS_BoostPressed);
+        cruise.BoostHeld = Input->getState(kIS_BoostHeld);
+        cruise.AttackLeft = Input->getState(kIS_AttackLeft);
+        cruise.AttackRight = Input->getState(kIS_AttackRight);
+        cruise.CruiseTurn = static_cast<int>(Input->getValue(kIS_CruiseTurn) * k);
+        cruise.CruiseCrouch = static_cast<int>(Input->getValue(kIS_CruiseCrouch) * k);
+        cruise.CruiseBrake = static_cast<int>(Input->getValue(kIS_CruiseBrake) * k);
+        cruise.BoardPress = static_cast<int>(Input->getValue(kIS_BoardPress) * k);
+        break;
+    }
+    case CS_Handplant: {
+        tHandplantCmd& handplant = reinterpret_cast<tHandplantCmd&>(cmd);
+        handplant.Reset = Input->getState(kIS_ResetPath);
+        handplant.Handplant = Input->getState(kIS_Handplant);
+        handplant.HandplantBalance = static_cast<int>(Input->getValue(kIS_HandplantBalance) * 31.0f);
+        break;
+    }
+    case CS_BoardPress: {
+        tBoardPressCmd& boardPress = reinterpret_cast<tBoardPressCmd&>(cmd);
+        float k = 31.0f;
+        boardPress.Reset = Input->getState(kIS_ResetPath);
+        boardPress.BoostPressed = Input->getState(kIS_BoostPressed);
+        boardPress.BoostHeld = Input->getState(kIS_BoostHeld);
+        boardPress.JumpPressed = Input->getState(kIS_JumpPressed);
+        boardPress.JumpHeld = Input->getState(kIS_JumpHeld);
+        boardPress.OllieHeld = Input->getState(kIS_OllieHeld);
+        boardPress.RailBalance = static_cast<int>(Input->getValue(kIS_RailBalance) * k);
+        boardPress.CruiseTurn = static_cast<int>(Input->getValue(kIS_CruiseTurn) * k);
+        boardPress.BoardPress = static_cast<int>(Input->getValue(kIS_BoardPress) * k);
+        boardPress.BoardPivot = static_cast<int>(Input->getValue(kIS_BoardPivot) * k);
+        break;
+    }
+    case CS_Gate: {
+        tGateCmd& gate = reinterpret_cast<tGateCmd&>(cmd);
+        gate.Anticipate = static_cast<int>(Input->getValue(kIS_GateAnticipate) * 31.0f);
+        break;
+    }
+    case CS_Railslide: {
+        tRailslideCmd& railslide = reinterpret_cast<tRailslideCmd&>(cmd);
+        float k = 31.0f;
+        railslide.Reset = Input->getState(kIS_ResetPath);
+        railslide.JumpPressed = Input->getState(kIS_JumpPressed);
+        railslide.JumpHeld = Input->getState(kIS_JumpHeld);
+        railslide.BoostPressed = Input->getState(kIS_BoostPressed);
+        railslide.BoostHeld = Input->getState(kIS_BoostHeld);
+        railslide.UberGrindID = getUberGrindHeld();
+        railslide.RailBalance = static_cast<int>(Input->getValue(kIS_RailBalance) * k);
+        railslide.RailSpin = static_cast<int>(Input->getValue(kIS_RailSpin) * k);
+        railslide.BoardPress = static_cast<int>(Input->getValue(kIS_BoardPress) * k);
+        break;
+    }
+    case CS_UberGrind: {
+        tUberGrindCmd& uberGrind = reinterpret_cast<tUberGrindCmd&>(cmd);
+        uberGrind.Reset = Input->getState(kIS_ResetPath);
+        uberGrind.BoostPressed = Input->getState(kIS_BoostPressed);
+        uberGrind.BoostHeld = Input->getState(kIS_BoostHeld);
+        uberGrind.UberGrindID = getUberGrindHeld();
+        uberGrind.RailBalance = static_cast<int>(Input->getValue(kIS_RailBalance) * 31.0f);
+        break;
+    }
+    case CS_Prewind: {
+        tPrewindCmd& prewind = reinterpret_cast<tPrewindCmd&>(cmd);
+        float k = 31.0f;
+        prewind.Reset = Input->getState(kIS_ResetPath);
+        prewind.JumpHeld = Input->getState(kIS_JumpHeld);
+        prewind.BoostHeld = Input->getState(kIS_BoostHeld);
+        prewind.PrewindSpin = static_cast<int>(Input->getValue(kIS_PrewindSpin) * k);
+        prewind.PrewindFlip = static_cast<int>(Input->getValue(kIS_PrewindFlip) * k);
+        prewind.PrewindTurn = static_cast<int>(Input->getValue(kIS_PrewindTurn) * k);
+        prewind.RailBalance = static_cast<int>(Input->getValue(kIS_RailBalance) * k);
+        break;
+    }
+    case CS_Bump: {
+        tBumpCmd& bump = reinterpret_cast<tBumpCmd&>(cmd);
+        float k = 31.0f;
+        bump.Reset = Input->getState(kIS_ResetPath);
+        bump.BoostPressed = Input->getState(kIS_BoostPressed);
+        bump.BoostHeld = Input->getState(kIS_BoostHeld);
+        bump.CruiseTurn = static_cast<int>(Input->getValue(kIS_CruiseTurn) * k);
+        bump.RailBalance = static_cast<int>(Input->getValue(kIS_RailBalance) * k);
+        break;
+    }
+    case CS_NaturalAir: {
+        tNaturalAirCmd& naturalAir = reinterpret_cast<tNaturalAirCmd&>(cmd);
+        float k = 31.0f;
+        naturalAir.Reset = Input->getState(kIS_ResetPath);
+        naturalAir.Handplant = Input->getState(kIS_Handplant);
+        naturalAir.AttackLeft = Input->getState(kIS_AttackLeft);
+        naturalAir.AttackRight = Input->getState(kIS_AttackRight);
+        naturalAir.GrabID = getGrabHeld();
+        naturalAir.CruiseTurn = static_cast<int>(Input->getValue(kIS_CruiseTurn) * k);
+        naturalAir.CruiseCrouch = static_cast<int>(Input->getValue(kIS_CruiseCrouch) * k);
+        break;
+    }
+    case CS_Spin: {
+        tSpinCmd& spin = reinterpret_cast<tSpinCmd&>(cmd);
+        float k = 31.0f;
+        spin.Reset = Input->getState(kIS_ResetPath);
+        spin.Handplant = Input->getState(kIS_Handplant);
+        spin.Tweak = Input->getState(kIS_Tweak);
+        spin.LateSpin = Input->getState(kIS_LateSpin);
+        spin.GrabID = getGrabHeld();
+        spin.SpinAdjust = static_cast<int>(Input->getValue(kIS_Spin) * k);
+        spin.FlipAdjust = static_cast<int>(Input->getValue(kIS_Flip) * k);
+        spin.AirAdjRotLR = static_cast<int>(Input->getValue(kIS_AirAdjRotLR) * k);
+        spin.AirAdjRotFB = static_cast<int>(Input->getValue(kIS_AirAdjRotFB) * k);
+        float axisValue = Input->getValue(kIS_BoardPress);
+        int axisDir;
+        if (-0.5f <= axisValue) {
+            axisDir = 0.5f < axisValue;
+        } else {
+            axisDir = -1;
+        }
+        spin.BoardPress = axisDir;
+        break;
+    }
+    case CS_Wipeout: {
+        tWipeoutCmd& wipeout = reinterpret_cast<tWipeoutCmd&>(cmd);
+        wipeout.Reset = Input->getState(kIS_ResetPath);
+        wipeout.Recover = Input->getState(kIS_WipeoutRecover);
+        break;
+    }
+    case CS_FinishLine: {
+        tFinishLineCmd& finishLine = reinterpret_cast<tFinishLineCmd&>(cmd);
+        finishLine.CruiseTurn = static_cast<int>(Input->getValue(kIS_CruiseTurn) * 31.0f);
+        break;
+    }
+    case CS_Void:
+        break;
+    }
+    if (ReplayCache) {
+        ReplayCache->updateControlCmd(cmd);
+    }
+}
+#endif
 
