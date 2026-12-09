@@ -195,22 +195,25 @@ void tParticleEmitter::nextRand(float& seed)
 INCLUDE_ASM("render/particle", stepContinous__16tParticleEmitterf);
 #ifdef SKIP_ASM
 // Steps time, then replaces each particle that ran out: moves the emitter on and re-seeds.
-// 75.56%: retail copies the loop test in front of the loop; see docs/problematic_functions.md.
+// 91.20%: retail copies the loop test in front of the loop; see docs/problematic_functions.md. The two
+// tests are written differently so that GCC does not merge them back into one.
 void tParticleEmitter::stepContinous(float time)
 {
     step(time);
-    while (NumParticles * TimeStep < EndTime) {
-        EndTime -= TimeStep;
-        Position += Xi;
-        nextRand(SeedX0);
-        nextRand(SeedX1);
-        nextRand(SeedV0);
-        nextRand(SeedV1);
-        nextRand(SeedV2);
-        nextRand(SeedC0);
-        nextRand(SeedC1);
-        nextRand(SeedSize);
-        nextRand(SeedLife);
+    if (NumParticles * TimeStep < EndTime) {
+        do {
+            EndTime -= TimeStep;
+            Position += Xi;
+            nextRand(SeedX0);
+            nextRand(SeedX1);
+            nextRand(SeedV0);
+            nextRand(SeedV1);
+            nextRand(SeedV2);
+            nextRand(SeedC0);
+            nextRand(SeedC1);
+            nextRand(SeedSize);
+            nextRand(SeedLife);
+        } while (EndTime > NumParticles * TimeStep);
     }
 }
 #endif

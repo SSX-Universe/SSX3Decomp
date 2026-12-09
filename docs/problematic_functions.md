@@ -355,13 +355,17 @@ versus body assignment of type, either statement order, member initialiser, assi
 differ. Tried: named locals and const references for each step, `t4Vector(...)` temporaries (which match
 applyDrag), one expression, and declaring the result first.
 
-## tParticleEmitter::stepContinous (render/particle, 75.56%)
+## tParticleEmitter::stepContinous (render/particle, 91.20%)
 
 `stepContinous__16tParticleEmitterf`, same behaviour. Retail tests `NumParticles * TimeStep < EndTime` before
-the loop and again at its end, with `EndTime - TimeStep` computed on both edges. Ours jumps from the top to the
-single test at the bottom. Tried: `while` and `for (;;)` forms, `if` plus `do`/`while` with the comparison
-written three ways in each place (up to 85.65% with different spellings, still reloading the members in the
-loop), the operands swapped, an explicit float cast and a local for the new time.
+the loop and again at its end, and the body reuses the test's EndTime and TimeStep registers for the decrement
+(`sub.s` in the branch-likely delay slot on both edges). The plain `while` does get its test copied by the jump
+pass, but the copy is identical to the bottom test and GCC merges it back into a jump (81.11%); retail's two
+copies differ by one register (fv0/fv1 for the product), so they stay apart. Now: `if` plus `do`/`while` with
+the bottom test written `EndTime > NumParticles * TimeStep` (91.20%; the body reloads the two members, 4 bytes
+longer). Tried before: `while` and `for (;;)` forms, the comparison written three ways in each place, the
+operands swapped, an explicit float cast and a local for the new time; 2026-12-09: the other spellings of the
+two tests (90.93-91.20%), `EndTime = EndTime - TimeStep` (81.11%), `for (;;)` with a break (76.57%).
 ## object/flexbridgenode: initSpringNodes__15cFlexBridgeNode (83.17%)
 
 Same behaviour; retail reloads `this->Verts` (0x7C) after every VU0 operator (after the vmulx in the loop,
