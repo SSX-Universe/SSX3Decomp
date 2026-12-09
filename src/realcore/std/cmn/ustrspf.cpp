@@ -88,5 +88,206 @@ INCLUDE_RODATA("realcore/std/cmn/ustrspf", D_00495BC0);
 INCLUDE_RODATA("realcore/std/cmn/ustrspf", D_00495BD8);
 
 INCLUDE_ASM("realcore/std/cmn/ustrspf", USTR_vsprintf);
+#ifdef SKIP_ASM
+// 93.09%, see docs/problematic_functions.md.
+// The wide-character vsprintf: copies the format to dest, formatting each % conversion with output_number.
+// Returns the number of characters written.
+int USTR_vsprintf(unsigned short* dest, const unsigned short* format, va_list args)
+{
+    unsigned short lower[24];
+    unsigned short upper[24];
+    int count = 0;
+    int c;
+
+    USTR_copycstr(lower, "0123456789abcdef");
+    USTR_copycstr(upper, "0123456789ABCDEF");
+    c = *format++;
+    while (c != 0) {
+        int flags;
+        int width;
+        int precision;
+        int more;
+
+        if (c != '%') {
+            *dest++ = c;
+            count++;
+            c = *format++;
+            continue;
+        }
+        c = *format++;
+        flags = 0;
+        width = 0;
+        precision = 6;
+        more = 1;
+        while (more) {
+            switch (c) {
+            case '-':
+                flags |= 0x10;
+                c = *format++;
+                break;
+            case '+':
+                flags |= 1;
+                c = *format++;
+                break;
+            case '0':
+                flags |= 8;
+                c = *format++;
+                break;
+            case ' ':
+                flags |= 4;
+                c = *format++;
+                break;
+            case '#':
+                flags |= 2;
+                c = *format++;
+                break;
+            default:
+                more = 0;
+                break;
+            }
+        }
+        switch (c) {
+        case '*':
+            width = va_arg(args, int);
+            c = *format++;
+            break;
+        case '1':
+        case '2':
+        case '3':
+        case '4':
+        case '5':
+        case '6':
+        case '7':
+        case '8':
+        case '9':
+            width = 0;
+            while (c >= '0' && c <= '9') {
+                width = width * 10 + (c - '0');
+                c = *format++;
+            }
+            break;
+        }
+        if (c == '.') {
+            c = *format++;
+            switch (c) {
+            case '*':
+                precision = va_arg(args, int);
+                c = *format++;
+                break;
+            case '1':
+            case '2':
+            case '3':
+            case '4':
+            case '5':
+            case '6':
+            case '7':
+            case '8':
+            case '9':
+                precision = 0;
+                while (c >= '0' && c <= '9') {
+                    precision = precision * 10 + (c - '0');
+                    c = *format++;
+                }
+                break;
+            }
+        }
+        switch (c) {
+        case 'c':
+            *dest++ = (unsigned short)va_arg(args, int);
+            count++;
+            break;
+        case 'C':
+            {
+                signed char ch = va_arg(args, int);
+                *dest++ = ch;
+            }
+            count++;
+            break;
+        case 'd':
+        case 'i':
+            count += output_number(&dest, (double)va_arg(args, int), 10, flags, width, precision, lower);
+            break;
+        case 'o':
+            flags |= 0x20;
+            count += output_number(&dest, (double)va_arg(args, int), 8, flags, width, precision, lower);
+            break;
+        case 'u':
+            flags |= 0x20;
+            count += output_number(&dest, (double)va_arg(args, int), 10, flags, width, precision,
+                                   lower);
+            break;
+        case 'x':
+        case 'X':
+            flags |= 0x20;
+            count += output_number(&dest, (double)va_arg(args, int), 16, flags, width, precision,
+                                   (c != 'x') ? upper : lower);
+            break;
+        case 'e':
+        case 'E':
+            count += output_number(&dest, va_arg(args, double), 10, flags | 0x80, width, precision, lower);
+            break;
+        case 'g':
+        case 'G':
+            count += output_number(&dest, va_arg(args, double), 10, flags | 0x100, width, precision, lower);
+            break;
+        case 'f':
+            count += output_number(&dest, va_arg(args, double), 10, flags | 0x40, width, precision, lower);
+            break;
+        case 'n':
+            *va_arg(args, int*) = count;
+            break;
+        case 'p':
+        case 'P':
+            flags |= 0x28;
+            count += output_number(&dest, (double)va_arg(args, int), 16, flags, 8, precision,
+                                   (c != 'p') ? upper : lower);
+            break;
+        case 's': {
+            const unsigned short* s = va_arg(args, const unsigned short*);
+            if (s != 0) {
+                while (*s != 0) {
+                    *dest++ = *s++;
+                    count++;
+                }
+            } else {
+                *dest++ = '(';
+                *dest++ = 'n';
+                *dest++ = 'u';
+                *dest++ = 'l';
+                *dest++ = 'l';
+                *dest++ = ')';
+                count += 6;
+            }
+            break;
+        }
+        case 'S': {
+            const signed char* s = va_arg(args, const signed char*);
+            if (s != 0) {
+                while (*s != 0) {
+                    *dest++ = *s++;
+                    count++;
+                }
+            } else {
+                *dest++ = '(';
+                *dest++ = 'n';
+                *dest++ = 'u';
+                *dest++ = 'l';
+                *dest++ = 'l';
+                *dest++ = ')';
+                count += 6;
+            }
+            break;
+        }
+        default:
+            *dest++ = c;
+            count++;
+            break;
+        }
+        c = *format++;
+    }
+    *dest++ = 0;
+    return count;
+}
+#endif
 
 INCLUDE_ASM("realcore/std/cmn/ustrspf", USTR_sprintf);
