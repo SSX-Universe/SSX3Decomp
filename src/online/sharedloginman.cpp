@@ -602,6 +602,7 @@ void func_00266550(char* dest)
 INCLUDE_ASM("online/sharedloginman", func_00266578__Fi);
 #ifdef SKIP_ASM
 // Maps a memory card error code to a result code, depending on the request in D_004A33D4. 3 when unknown.
+// 88.39%: the states that default to 3 break out to the one shared return; see docs/problematic_functions.md.
 int func_00266578(int error)
 {
     switch (D_004A33D4) {
@@ -616,13 +617,13 @@ int func_00266578(int error)
         case -2:
             return 9;
         }
-        return 3;
+        break;
     case 9:
         switch (error) {
         case -2:
             return 0x11;
         }
-        return 3;
+        break;
     case 4:
         switch (error) {
         case -7:
@@ -634,7 +635,7 @@ int func_00266578(int error)
         case -2:
             return 9;
         }
-        return 3;
+        break;
     case 8:
         switch (error) {
         case -4:
@@ -655,7 +656,7 @@ int func_00266578(int error)
         case -2:
             return 9;
         }
-        return 3;
+        break;
     case 7:
         switch (error) {
         case -4:
@@ -663,7 +664,7 @@ int func_00266578(int error)
         case -2:
             return 9;
         }
-        return 3;
+        break;
     case 6:
         switch (error) {
         case -4:
@@ -673,7 +674,7 @@ int func_00266578(int error)
         case -2:
             return 9;
         }
-        return 3;
+        break;
     case 14:
         switch (error) {
         case -8:
@@ -686,7 +687,7 @@ int func_00266578(int error)
         case -2:
             return 9;
         }
-        return 3;
+        break;
     case 11:
         switch (error) {
         case -3:
@@ -696,7 +697,7 @@ int func_00266578(int error)
         case -2:
             return 9;
         }
-        return 3;
+        break;
     case 12:
     case 13:
         switch (error) {
@@ -709,7 +710,7 @@ int func_00266578(int error)
         case -2:
             return 9;
         }
-        return 3;
+        break;
     }
     return 3;
 }
