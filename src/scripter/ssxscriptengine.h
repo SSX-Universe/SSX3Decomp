@@ -605,8 +605,6 @@ struct tSSXFrameCameraManager {
 
 void GetSSXCameraManagerFrame(cScriptPlayerEntity* pEntity, tSSXFrameCameraManager* frame);
 
-struct tMainAnim;
-
 // An object playing on a script track (PSP layout). Size 0x1C.
 struct tInSeqObject {
     /* 0x00 */ int objectID;
@@ -616,6 +614,21 @@ struct tInSeqObject {
     /* 0x10 */ float currObjectFrame;
     /* 0x14 */ float playRate;
     /* 0x18 */ unsigned int blendInFrames;
+};
+
+// A main animation's extra data (PSP layout). Size 0x4.
+struct tTagCustomMainAnim {
+    /* 0x0 */ signed char isFlipped;
+    /* 0x1 */ signed char alignBody;
+    /* 0x2 */ signed char applySGOffsets;
+    /* 0x3 */ signed char padding;
+};
+
+// One main animation of an actor's frame (PSP layout). Size 0x24.
+struct tMainAnim {
+    /* 0x00 */ tInSeqObject data;
+    /* 0x1C */ tTagCustomMainAnim* pCustom;
+    /* 0x20 */ tMainAnim* pNext;
 };
 
 // A sound's extra data (PSP layout). Size 0x4.

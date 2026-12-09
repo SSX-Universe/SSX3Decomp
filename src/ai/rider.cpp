@@ -2487,6 +2487,103 @@ void cRider::SetNISGroundVectors(t4Vector* pRiderPos)
 #endif
 
 INCLUDE_ASM("ai/rider", DoInSeqAnimUpdate__6cRiderP14tSSXFrameActorffi);
+#ifdef SKIP_ASM
+// Starts the script's body animation on its first frame (lining the hips up and applying the start gate offsets
+// when asked), then moves the rider by the script's position and rotation keys and updates the skeleton.
+void cRider::DoInSeqAnimUpdate(tSSXFrameActor* pFrameInfo, float currFrame, float frameDelta, int eventBits)
+{
+    if (eventBits & 1) {
+        if (pFrameInfo->numMainAnim == 0) {
+            return;
+        }
+        tMainAnim* pMainAnim = pFrameInfo->pMainAnimList;
+        tTagCustomMainAnim* pCustom = pMainAnim->pCustom;
+        if (pMainAnim->data.scriptStartFrame != currFrame) {
+            return;
+        }
+        float animTime = pMainAnim->data.currObjectFrame * (1.0f / 60.0f);
+        int gameAnimIndex;
+        int gameAnimBankID;
+        ScriptAnimIDToGameAnimInfo(pMainAnim->data.objectID, gameAnimIndex, gameAnimBankID);
+        tAnimID animID;
+        animID.AnimID = gameAnimIndex;
+        animID.SourceID = gameAnimBankID;
+        if (pCustom->alignBody) {
+            tAnimBlendFrame frame = RiderAnim->getAIAnimFrame(kAID_ScripterBody, animTime, animID);
+            tPose root = AnimModel->getFrameRoot(frame, 0);
+            tPose hip;
+            hip.P = AnimModel->getBoneOffset(HipSkelIndex);
+            hip.Q = AnimModel->getBoneQuaternion(HipSkelIndex);
+            tPose offset = hip * root.invert();
+            Orientation = Orientation * offset;
+            updateOrientationImplicit();
+            RiderAnim->changeOrientationOffset(offset.invert());
+        }
+        if (pCustom->applySGOffsets) {
+            KneeOffset.Set(getStartGateKneeOffset());
+            Orientation.P += getFront() * getStartGateHorizOffset();
+            updateOrientationImplicit();
+        }
+        bool isFlipped = pCustom->isFlipped != 0;
+        if (isFlipped != mWasFlipped) {
+            RiderAnim->changeHeadingOffset(isFlipped ? EA::Math::kPi : 0.0f);
+            mWasFlipped = isFlipped;
+        }
+        float blendIn = pMainAnim->data.blendInFrames * (1.0f / 60.0f);
+        RiderAnim->setFrameRateFactor(pMainAnim->data.playRate);
+        RiderAnim->playFromAnimID(kAID_ScripterBody, animID, blendIn);
+        RiderAnim->getCurrentAnimSequence(kSEQR_Body)->setSubAnimTime(0, animTime);
+        RiderAnim->setupAnimation(false);
+        RiderAnim->setFrameRateFactor(1.0f);
+    } else if ((eventBits & 2) && pFrameInfo->numMainAnim == 0) {
+        RiderAnim->play(kAID_CruiseFwd, false, -1.0f);
+    }
+
+    t4Vector prevPosOffset = mScriptCurrPosOffset;
+    float prevRotX = mScriptCurrRotX;
+    float prevRotY = mScriptCurrRotY;
+    float prevRotZ = mScriptCurrRotZ;
+    mScriptCurrPosOffset = t4Vector(pFrameInfo->posX, pFrameInfo->posY, pFrameInfo->posZ, 1.0f);
+    mScriptCurrRotX = deg2rad(pFrameInfo->rotX);
+    mScriptCurrRotY = deg2rad(pFrameInfo->rotY);
+    mScriptCurrRotZ = deg2rad(pFrameInfo->rotZ);
+    t4Vector prevPos = Orientation.P;
+    Orientation.P += *GetBaseTransform() * (mScriptCurrPosOffset - prevPosOffset);
+    Velocity = Orientation.P - prevPos;
+    tQuaternion rotation;
+    EulerToQuat(rotation, mScriptCurrRotZ - prevRotZ, mScriptCurrRotY - prevRotY, mScriptCurrRotX - prevRotX);
+    Orientation.Q = rotation * Orientation.Q;
+    updateOrientationImplicit();
+
+    tPose* boardPose = &AnimModel->getSkelPose()[BoardRootSkelIndex];
+    t4Vector prevBoardPos = boardPose->P;
+    updateAnimation(frameDelta);
+    updateSkeleton();
+    if (mNISShowBoardVisualFX) {
+        Velocity = boardPose->P - prevBoardPos;
+    }
+    if (frameDelta > 0.0f) {
+        Velocity.x /= frameDelta;
+        Velocity.y /= frameDelta;
+        Velocity.z /= frameDelta;
+    }
+
+    cAnimSequence* sequence = RiderAnim->getCurrentAnimSequence(kSEQR_Body);
+    if (sequence->isEventJustSet(0)) {
+        AnimModel->func_0030E9E0(11, 0);
+        sequence->clearEvent(0);
+    } else if (sequence->isEventJustSet(1)) {
+        AnimModel->func_0030EA80(11, 0);
+        sequence->clearEvent(1);
+    }
+
+    tPose* hipPose = &AnimModel->getSkelPose()[HipSkelIndex];
+    t4Vector center = hipPose->P;
+    center.z = Orientation.P.z;
+    updateBoundBox(&center);
+    updateCollideInfo();
+}
+#endif
 
 INCLUDE_ASM("ai/rider", cancelRiderTransitions__6cRider);
 #ifdef SKIP_ASM

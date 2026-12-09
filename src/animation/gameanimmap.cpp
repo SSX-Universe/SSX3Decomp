@@ -185,10 +185,7 @@ INCLUDE_ASM("animation/gameanimmap", setIsFlipped__14cRiderAnimBaseb);
 
 INCLUDE_ASM("animation/gameanimmap", setFrameRateFactor__14cRiderAnimBasef);
 #ifdef SKIP_ASM
-void cRiderAnimBase::setFrameRateFactor(float factor)
-{
-    FrameRateFactor = factor;
-}
+// Out-of-line copy of cRiderAnimBase::setFrameRateFactor (ai/rideranim.h).
 #endif
 
 INCLUDE_ASM("animation/gameanimmap", setHeadingOffset__14cRiderAnimBasef);
