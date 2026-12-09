@@ -453,7 +453,10 @@ struct tUnknownSndVoiceTable {
     /* 0x010 */ unsigned char Unknown010; // the reverb mode (func_003C3500)
     /* 0x011 */ unsigned char Unknown011; // copied from sndgs.Unknown224
     /* 0x012 */ unsigned char Unknown012; // copied from sndgs.Unknown228
-    /* 0x013 */ char Unknown013[0xD];
+    /* 0x013 */ char Unknown013;
+    /* 0x014 */ short Unknown014; // func_003C36C8 sets it from D_0050AB08
+    /* 0x016 */ short Unknown016;
+    /* 0x018 */ char Unknown018[8];
     /* 0x020 */ struct {
         int Unknown0;
         unsigned short Unknown4; // the voice pitch SNDPLATFORM_setpitch writes
