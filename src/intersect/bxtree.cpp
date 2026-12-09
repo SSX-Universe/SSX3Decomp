@@ -3,6 +3,8 @@
 #include "eamath.h"
 #include "intersect/tree.h"
 #include "intersect/riderspheretree.h"
+#include "render/graphicsman.h"
+#include "argb.h"
 
 INCLUDE_ASM("intersect/bxtree", __as__12bxSphereTreeRC12bxSphereTree);
 #ifdef SKIP_ASM
@@ -112,3 +114,20 @@ void bxSphereTree::Draw()
 #endif
 
 INCLUDE_ASM("intersect/bxtree", drawLeaves__12bxSphereTreeiRC8t4Vectorii);
+#ifdef SKIP_ASM
+// Debug drawing: walks the tree down to the given depth and draws each leaf's sphere (green) at its centre.
+void bxSphereTree::drawLeaves(int depth, const t4Vector& center, int level, int node)
+{
+    if (level < depth) {
+        float offset = treeInfo->levels[level + 1].cenOffset;
+        for (int i = 0; i < 8; i++) {
+            if ((treeInfo->bitTree[node] >> i) & 1) {
+                t4Vector childCenter = center + axis[i] * offset;
+                drawLeaves(depth, childCenter, level + 1, node + (i + 1) * treeInfo->levels[level].indexOffset);
+            }
+        }
+    } else {
+        cGraphicsMan::getGraphicsMan()->DrawSphere(center, treeInfo->levels[level].radius * scale, tARGB(1.0f, 0.0f, 1.0f, 0.0f), 4);
+    }
+}
+#endif
