@@ -1,12 +1,16 @@
 #ifndef RENDER_SNOWFALLTOGGLES_H
 #define RENDER_SNOWFALLTOGGLES_H
 
+#pragma interface
+
 #include "common.h"
 #include "argb.h"
+#include "_Unknown/cVisualEffect.h"
 
 // The snowfall's debug settings (PSP names).
-class cSnowfallToggles {
+class cSnowfallToggles : public cVisualEffect {
 public:
+    virtual ~cSnowfallToggles() {} // PSP name; out-of-line copy in _Unknown/func_002F8138
     static int& EnableTest() { return m_EnableTest; }
     static tARGB& SnowFlakeColour() { return m_SnowFlakeColour; }
     static tARGB& SnowFluffColour() { return m_SnowFluffColour; }
