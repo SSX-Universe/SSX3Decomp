@@ -7,6 +7,9 @@
 #include "scripter/scriptobjcammgr.h"
 #include "scripter/scriptentity.h"
 #include "scripter/scriptdbobject.h"
+#include "eamath.h"
+#include "animation/animmodel.h"
+#include "scripter/ssxscriptengine.h"
 
 INCLUDE_ASM("scripter/scriptobjcam", __16cScriptObjCamerai);
 #ifdef SKIP_ASM
@@ -129,4 +132,103 @@ void cScriptObjCamera::OnEndObjectUse(int playerId)
 #endif
 
 INCLUDE_ASM("scripter/scriptobjcam", CalculateBaseTransform__16cScriptObjCameraP19cScriptEntityCamera);
+#ifdef SKIP_ASM
+// 99.30%: the matrix pointers are in different saved registers, see docs/problematic_functions.md.
+// Places the camera's base transform from its entity's header. The manual, target and subject cameras take their
+// own offset and rotation, then the anchor they are attached to; the algorithmic camera takes only its rotation.
+// Any other entity type keeps the identity.
+void cScriptObjCamera::CalculateBaseTransform(cScriptEntityCamera* camera)
+{
+    cScriptPlayerEntity* entity = camera->mpEntity;
+    t4Matrix& base = mBaseTransform;
+    base.setIdentity();
+    mBaseRotX = 0.0f;
+    mBaseRotY = 0.0f;
+    mBaseRotZ = 0.0f;
+    switch (entity->GetType()) {
+    case 0: { // manual camera
+        const tSSXHeaderCameraManual* header = GetSSXCameraManualHeader(entity);
+        mBaseRotX = deg2rad(header->baseRotX);
+        mBaseRotY = deg2rad(header->baseRotY);
+        mBaseRotZ = deg2rad(header->baseRotZ);
+        t4Vector offset(header->basePosX, header->basePosY, header->basePosZ, 1.0f);
+        t4Matrix local = t4Matrix::Identity;
+        local.translate(offset);
+        local.rotate(t4Vector::ZAxis, -mBaseRotZ);
+        local.rotate(t4Vector::YAxis, mBaseRotY);
+        local.rotate(t4Vector::XAxis, mBaseRotX);
+        t4Vector anchor;
+        float roll, pitch, yaw;
+        ScriptEngine->GetAnchorOrientation(header->anchorPos, entity->GetOwner(), anchor, roll, pitch, yaw);
+        base.translate(anchor);
+        base.rotate(t4Vector::ZAxis, -yaw);
+        base.rotate(t4Vector::YAxis, pitch);
+        base.rotate(t4Vector::XAxis, roll);
+        base *= local;
+        mBaseRotX += roll;
+        mBaseRotY += pitch;
+        mBaseRotZ += yaw;
+        break;
+    }
+    case 1: { // target camera
+        const tSSXHeaderCameraTarget* header = GetSSXCameraTargetHeader(entity);
+        mBaseRotX = deg2rad(header->baseRotX);
+        mBaseRotY = deg2rad(header->baseRotY);
+        mBaseRotZ = deg2rad(header->baseRotZ);
+        t4Vector offset(header->basePosX, header->basePosY, header->basePosZ, 1.0f);
+        t4Matrix local = t4Matrix::Identity;
+        local.translate(offset);
+        local.rotate(t4Vector::ZAxis, -mBaseRotZ);
+        local.rotate(t4Vector::YAxis, mBaseRotY);
+        local.rotate(t4Vector::XAxis, mBaseRotX);
+        t4Vector anchor;
+        float roll, pitch, yaw;
+        ScriptEngine->GetAnchorOrientation(header->anchorPos, entity->GetOwner(), anchor, roll, pitch, yaw);
+        base.translate(anchor);
+        base.rotate(t4Vector::ZAxis, -yaw);
+        base.rotate(t4Vector::YAxis, pitch);
+        base.rotate(t4Vector::XAxis, roll);
+        base *= local;
+        mBaseRotX += roll;
+        mBaseRotY += pitch;
+        mBaseRotZ += yaw;
+        break;
+    }
+    case 2: { // subject camera
+        const tSSXHeaderCameraSubject* header = GetSSXCameraSubjectHeader(entity);
+        mBaseRotX = deg2rad(header->baseRotX);
+        mBaseRotY = deg2rad(header->baseRotY);
+        mBaseRotZ = deg2rad(header->baseRotZ);
+        t4Vector offset(header->basePosX, header->basePosY, header->basePosZ, 1.0f);
+        t4Matrix local = t4Matrix::Identity;
+        local.translate(offset);
+        local.rotate(t4Vector::ZAxis, -mBaseRotZ);
+        local.rotate(t4Vector::YAxis, mBaseRotY);
+        local.rotate(t4Vector::XAxis, mBaseRotX);
+        t4Vector anchor;
+        float roll, pitch, yaw;
+        ScriptEngine->GetAnchorOrientation(header->anchorPos, entity->GetOwner(), anchor, roll, pitch, yaw);
+        base.translate(anchor);
+        base.rotate(t4Vector::ZAxis, -yaw);
+        base.rotate(t4Vector::YAxis, pitch);
+        base.rotate(t4Vector::XAxis, roll);
+        base *= local;
+        mBaseRotX += roll;
+        mBaseRotY += pitch;
+        mBaseRotZ += yaw;
+        break;
+    }
+    case 3: { // algorithmic camera
+        const tSSXHeaderCameraAlgorithmic* header = GetSSXCameraAlgorithmicHeader(entity);
+        mBaseRotX = deg2rad(header->baseRotX);
+        mBaseRotY = deg2rad(header->baseRotY);
+        mBaseRotZ = deg2rad(header->baseRotZ);
+        base.rotate(t4Vector::ZAxis, -mBaseRotZ);
+        base.rotate(t4Vector::YAxis, mBaseRotY);
+        base.rotate(t4Vector::XAxis, mBaseRotX);
+        break;
+    }
+    }
+}
+#endif
 
