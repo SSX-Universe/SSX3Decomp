@@ -19,7 +19,7 @@ int SNDbankremove(int bank)
     int more;
 
     if (bank == -1) {
-        for (i = 0; i < D_0050A8E8.sso.set.maxbanks; i++) {
+        for (i = 0; i < sndgs.sso.set.maxbanks; i++) {
             SNDbankremove(i);
         }
         return 0;
@@ -28,9 +28,9 @@ int SNDbankremove(int bank)
         return -8;
     }
     SNDSYS_entercritical();
-    header = (BANKVER5*)D_0050A8E8.banklist[bank].phdr;
-    for (i = 0; i < D_0050A8E8.Unknown17E; i++) {
-        CHANPUB* chan = &D_0050A8E8.chan[i];
+    header = (BANKVER5*)sndgs.banklist[bank].phdr;
+    for (i = 0; i < sndgs.Unknown17E; i++) {
+        CHANPUB* chan = &sndgs.chan[i];
         if (chan->bhandle == bank) {
             SNDstop(chan->handle);
         }
@@ -45,14 +45,14 @@ int SNDbankremove(int bank)
             } while (more);
         }
     }
-    if (D_0050A8E8.banklist[bank].Unknown04 != 0) {
-        func_003C4D78(0x100, D_0050A8E8.banklist[bank].Unknown04);
+    if (sndgs.banklist[bank].Unknown04 != 0) {
+        func_003C4D78(0x100, sndgs.banklist[bank].Unknown04);
     }
-    if (D_0050A8E8.banklist[bank].Unknown08 != 0) {
-        func_003C4D78(0x8, D_0050A8E8.banklist[bank].Unknown08);
+    if (sndgs.banklist[bank].Unknown08 != 0) {
+        func_003C4D78(0x8, sndgs.banklist[bank].Unknown08);
     }
-    D_0050A8E8.banklist[bank].phdr = 0;
-    D_0050A8E8.banklist[bank].locked = 0;
+    sndgs.banklist[bank].phdr = 0;
+    sndgs.banklist[bank].locked = 0;
     SNDSYS_leavecritical();
     return 0;
 }

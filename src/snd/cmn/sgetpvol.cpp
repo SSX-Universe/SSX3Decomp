@@ -9,6 +9,6 @@ int SNDCTRL_getprogvol(int handle)
     if (voice < 0) {
         return -8;
     }
-    return D_0050A8E8.chan[voice].programmedVol >> 16;
+    return sndgs.chan[voice].programmedVol >> 16;
 }
 #endif

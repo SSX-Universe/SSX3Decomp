@@ -52,38 +52,38 @@ void SNDI_precalcaztospkrvol()
     int turn;
 
     SNDSYS_entercritical();
-    sndaztospkr_buf = static_cast<unsigned char*>(SNDMEMI_allocz(D_0050A8E8.sso.set.outputchannels << 8));
+    sndaztospkr_buf = static_cast<unsigned char*>(SNDMEMI_allocz(sndgs.sso.set.outputchannels << 8));
     SNDSYS_leavecritical();
-    for (i = 0; i < D_0050A8E8.sso.set.outputchannels; i++) {
+    for (i = 0; i < sndgs.sso.set.outputchannels; i++) {
         sndaztospkr[i] = sndaztospkr_buf + i * 0x100;
     }
     for (az = 0; az < 0x100; az++) {
         angle = az << 8;
-        if (D_0050A8E8.sso.set.outputchannels == 1) {
+        if (sndgs.sso.set.outputchannels == 1) {
             sndaztospkr[0][az] = 0x7F;
         } else {
-            for (i = 0; i < D_0050A8E8.sso.set.outputchannels; i++) {
+            for (i = 0; i < sndgs.sso.set.outputchannels; i++) {
                 sndaztospkr[i][az] = 0;
             }
-            cfg = D_0050A8E8.sso.set.virtualspkrcfg3d[D_0050A8E8.sso.set.outputchannels - 1];
+            cfg = sndgs.sso.set.virtualspkrcfg3d[sndgs.sso.set.outputchannels - 1];
             if (cfg[0] >= angle) {
-                if (D_0050A8E8.sso.set.outputchannels >= 5) {
+                if (sndgs.sso.set.outputchannels >= 5) {
                     SNDI_equalpower(&gains, cfg[0], cfg[1], angle);
                     sndaztospkr[0][az] = SNDI_ftoiround(gains.gain1 * 65535.0f) >> 8;
                     sndaztospkr[1][az] = SNDI_ftoiround(gains.gain2 * 65535.0f) >> 8;
                 } else {
                     turn = 0xFFFF;
-                    SNDI_equalpower(&gains, cfg[0], cfg[D_0050A8E8.sso.set.outputchannels - 1] - turn, angle);
+                    SNDI_equalpower(&gains, cfg[0], cfg[sndgs.sso.set.outputchannels - 1] - turn, angle);
                     sndaztospkr[0][az] = SNDI_ftoiround(gains.gain1 * 65535.0f) >> 8;
-                    sndaztospkr[D_0050A8E8.sso.set.outputchannels - 1][az] = SNDI_ftoiround(gains.gain2 * 65535.0f) >> 8;
+                    sndaztospkr[sndgs.sso.set.outputchannels - 1][az] = SNDI_ftoiround(gains.gain2 * 65535.0f) >> 8;
                 }
-            } else if (angle >= cfg[D_0050A8E8.sso.set.outputchannels - 1]) {
+            } else if (angle >= cfg[sndgs.sso.set.outputchannels - 1]) {
                 turn = 0xFFFF;
-                SNDI_equalpower(&gains, cfg[0], cfg[D_0050A8E8.sso.set.outputchannels - 1] - turn, angle - turn);
+                SNDI_equalpower(&gains, cfg[0], cfg[sndgs.sso.set.outputchannels - 1] - turn, angle - turn);
                 sndaztospkr[0][az] = SNDI_ftoiround(gains.gain1 * 65535.0f) >> 8;
-                sndaztospkr[D_0050A8E8.sso.set.outputchannels - 1][az] = SNDI_ftoiround(gains.gain2 * 65535.0f) >> 8;
+                sndaztospkr[sndgs.sso.set.outputchannels - 1][az] = SNDI_ftoiround(gains.gain2 * 65535.0f) >> 8;
             } else {
-                for (i = 0; i < D_0050A8E8.sso.set.outputchannels; i++) {
+                for (i = 0; i < sndgs.sso.set.outputchannels; i++) {
                     if (angle >= cfg[i] && angle <= cfg[i + 1]) {
                         SNDI_equalpower(&gains, cfg[i], cfg[i + 1], angle);
                         sndaztospkr[i][az] = SNDI_ftoiround(gains.gain1 * 65535.0f) >> 8;
@@ -103,7 +103,7 @@ void SNDI_aztospkrvol(int az, float* vol)
     int step = (az & 0xFFFF) >> 8;
     int i;
 
-    for (i = 0; i < D_0050A8E8.sso.set.outputchannels; i++) {
+    for (i = 0; i < sndgs.sso.set.outputchannels; i++) {
         vol[i] = sndaztospkr[i][step] / 255.0f;
     }
 }

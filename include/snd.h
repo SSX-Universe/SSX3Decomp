@@ -378,7 +378,7 @@ int SNDPLATFORM_packetoverhead();
 int SNDPLATFORM_packetplaycreate(int handle, void* mem);
 
 // The sound system's global state (PSP type and field names; the PS2's older layout from the asm, only the
-// fields decompiled code uses). The instance is D_0050A8E8 until its name is known.
+// fields decompiled code uses). The instance is sndgs (PSP name).
 // A node of the list SNDSYSI_variabletimerservice walks (the PSP's is a CListDNode with the same two
 // links; the struct's name is unknown).
 struct tUnknownSndTimerClient {
@@ -437,9 +437,9 @@ struct SNDGLOBALSTATE {
     /* 0x330 */ volatile unsigned int servertick;  // PSP name; counts SNDSYSI_timerservice calls
     /* 0x334 */ volatile short currenttimerhz;     // PSP name; the rate servertick counts at
 };
-extern SNDGLOBALSTATE D_0050A8E8;
-// The channels SNDVOICEI_alloc has picked so far (name unknown).
-extern short D_0050AC20[];
+extern SNDGLOBALSTATE sndgs;
+// The channels SNDVOICEI_alloc has picked so far (PSP name).
+extern short sndvoicereserved[];
 // The count in the high bytes of the last handle given out (the PSP's lasthandle, a static of SNDVOICEI_alloc).
 extern int lasthandle;
 
@@ -455,7 +455,7 @@ struct tUnknownSndVoiceTable {
         int Unknown0;
         unsigned short Unknown4; // the voice pitch SNDPLATFORM_setpitch writes
         char Unknown6[0xA];
-    } Unknown1A0[1]; // indexed by voice - D_0050A8E8.Unknown030; the count is unknown
+    } Unknown1A0[1]; // indexed by voice - sndgs.Unknown030; the count is unknown
 };
 // Sound platform state at 0x0050AD00 (name unknown); only the member decompiled code uses is declared.
 struct tUnknownSndPlatformState {
@@ -619,8 +619,8 @@ extern void (*D_0044C470)();
 // The library's internal (...I_) functions are C++-mangled on the PS2, so they're declared outside extern "C".
 // Sets the sound system up on a heap of size bytes; 0, or the negative error from SNDSYS_getopts or the platform.
 int SNDSYSI_init(void* heap, int size, int flags);
-// The stream table, indexed by handle (name unknown; declared without a size so it's reached by address).
-extern tUnknownSndStream* D_0050A0A0[];
+// The stream table, indexed by handle (PSP name; declared without a size so it's reached by address).
+extern tUnknownSndStream* sndss[];
 void iSNDserveraddclient(void (*client)()); // adds a client SNDSYS_service runs
 void iSNDserverremoveclient(void (*client)());
 tUnknownSndStream* SNDSTRMI_getstreamptr(int handle); // the stream for a handle, or null when it is out of range

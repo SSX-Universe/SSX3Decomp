@@ -88,6 +88,138 @@ char D_004A2018[] = "toys";
 char D_004A2020[] = "%d / %d";
 #endif
 
+extern char D_004A1CE0[];
+extern char D_004A1CE8[];
+extern char D_004A1CF0[];
+extern char D_004A1CF8[];
+extern char D_004A1D00[];
+extern char D_004A1D08[];
+extern char D_004A1D10[];
+extern char D_004A1D18[];
+extern char D_004A1D20[];
+extern char D_004A1D28[];
+extern char D_004A1D30[];
+extern char D_004A1D38[];
+extern char D_004A1D40[];
+extern char D_004A1D48[];
+extern char D_004A1D50[];
+extern char D_004A1D58[];
+extern char D_004A1D60[];
+extern char D_004A1D68[];
+extern char D_004A1D70[];
+extern char D_004A1D78[];
+extern char D_004A1D80[];
+extern char D_004A1D88[];
+extern char D_004A1D90[];
+extern char D_004A1D98[];
+extern char D_004A1DA0[];
+extern char D_004A1DA8[];
+extern char D_004A1DB0[];
+extern char D_004A1DB8[];
+extern char D_004A1DC0[];
+extern char D_004A1DC8[];
+extern char D_004A1DD0[];
+extern char D_004A1DD8[];
+extern char D_004A1DE0[];
+extern char D_004A1DE8[];
+extern char D_004A1DF0[];
+extern char D_004A1DF8[];
+extern char D_004A1E00[];
+extern char D_004A1E08[];
+extern char D_004A1E10[];
+extern char D_004A1E18[];
+extern char D_004A1E20[];
+extern char D_004A1E28[];
+extern char D_004A1E30[];
+extern char D_004A1E38[];
+extern char D_004A1E40[];
+extern char D_004A1E48[];
+extern char D_004A1E50[];
+extern char D_004A1E58[];
+extern char D_004A1E60[];
+extern char D_004A1E68[];
+extern char D_004A1E70[];
+extern char D_004A1E78[];
+extern char D_004A1E80[];
+extern char D_004A1E88[];
+extern char D_004A1E90[];
+extern char D_004A1E98[];
+extern char D_004A1EA0[];
+extern char D_004A1EA8[];
+extern char D_004A1EB0[];
+extern char D_004A1EB8[];
+extern char D_004A1EC0[];
+extern char D_004A1EC8[];
+extern char D_004A1ED0[];
+extern char D_004A1ED8[];
+extern const char D_004674A8[];
+extern const char D_004674B8[];
+extern const char D_004674C8[];
+extern const char D_004674D8[];
+extern const char D_004674E8[];
+extern const char D_004674F8[];
+extern const char D_00467508[];
+extern const char D_00467518[];
+extern const char D_00467528[];
+extern const char D_00467538[];
+extern char D_004A1F48[];
+extern char D_004A1F50[];
+extern char D_004A1F58[];
+extern char D_004A1F60[];
+extern char D_004A1F68[];
+extern const char D_00467548[];
+extern const char D_00467558[];
+extern const char D_00467568[];
+extern const char D_00467578[];
+extern const char D_00467588[];
+extern char D_004A1F70[];
+extern char D_004A1F78[];
+extern char D_004A1F80[];
+extern char D_004A1F88[];
+extern char D_004A1F90[];
+extern const char D_00467598[];
+extern const char D_004675A8[];
+extern const char D_004675B8[];
+extern const char D_004675C8[];
+extern const char D_004675D8[];
+extern const char D_004675E8[];
+extern const char D_004675F8[];
+extern const char D_00467608[];
+extern const char D_00467618[];
+extern char D_004A1F98[];
+extern const char D_00467628[];
+extern char D_004A1FA0[];
+extern const char D_00467638[];
+extern char D_004A1FB8[];
+extern char D_004A1FC0[];
+extern char D_004A1FC8[];
+extern char D_004A1FD0[];
+extern char D_004A1FD8[];
+extern char D_004A1FE0[];
+extern const char D_004676B8[];
+const char* D_00441440[4][8] = {
+    {D_004A1CE0, D_004A1CE8, D_004A1CF0, D_004A1CF8, D_004A1D00, D_004A1D08, D_004A1D10, D_004A1D18},
+    {D_004A1D20, D_004A1D28, D_004A1D30, D_004A1D38, D_004A1D40, D_004A1D48, D_004A1D50, D_004A1D58},
+    {D_004A1D60, D_004A1D68, D_004A1D70, D_004A1D78, D_004A1D80, D_004A1D88, D_004A1D90, D_004A1D98},
+    {D_004A1DA0, D_004A1DA8, D_004A1DB0, D_004A1DB8, D_004A1DC0, D_004A1DC8, D_004A1DD0, D_004A1DD8},
+};
+const char* D_004414C0[4][8] = {
+    {D_004A1DE0, D_004A1DE8, D_004A1DF0, D_004A1DF8, D_004A1E00, D_004A1E08, D_004A1E10, D_004A1E18},
+    {D_004A1E20, D_004A1E28, D_004A1E30, D_004A1E38, D_004A1E40, D_004A1E48, D_004A1E50, D_004A1E58},
+    {D_004A1E60, D_004A1E68, D_004A1E70, D_004A1E78, D_004A1E80, D_004A1E88, D_004A1E90, D_004A1E98},
+    {D_004A1EA0, D_004A1EA8, D_004A1EB0, D_004A1EB8, D_004A1EC0, D_004A1EC8, D_004A1ED0, D_004A1ED8},
+};
+const char* D_00441540[6] = {D_004674A8, D_004674B8, D_004674C8, D_004674D8, D_004674E8, 0};
+const char* D_00441558[6] = {D_004674F8, D_00467508, D_00467518, D_00467528, D_00467538, 0};
+const char* D_00441570[6] = {D_004A1F48, D_004A1F50, D_004A1F58, D_004A1F60, D_004A1F68, 0};
+const char* D_00441588[6] = {D_00467548, D_00467558, D_00467568, D_00467578, D_00467588, 0};
+const char* D_004415A0[6] = {D_004A1F70, D_004A1F78, D_004A1F80, D_004A1F88, D_004A1F90, 0};
+const char* D_004415B8[10] = {D_00467598, D_004675A8, D_004675B8, D_004675C8, D_004675D8, 0, D_004675E8, D_004675F8, D_00467608, D_00467618};
+const char* D_004415E0[4] = {D_004A1F98, D_00467628, D_004A1FA0, D_00467638};
+const char* D_004415F0[4] = {D_004675E8, D_004675F8, D_00467608, D_00467618};
+const char* D_00441600[6] = {D_004A1FB8, D_004A1FC0, D_004A1FC8, D_004A1FD0, D_004A1FD8, D_004A1FE0};
+const char* D_00441618[6] = {D_004674F8, D_00467508, D_00467518, D_00467528, D_00467538, D_004676B8};
+
 INCLUDE_ASM("fe/festaterewards", func_001CE6F0__Fii);
 #ifdef SKIP_ASM
 // The table's size and element meaning are unknown; only the sign of each pair's first byte is read here.
@@ -96,10 +228,10 @@ struct tUnknownTrophyTrack {
     signed char mLocation;
 };
 extern tUnknownTrophyTrack gMedalsInfo[3][4][5];
-// The tint given to the selected reward icon (purpose of the global beyond this is unknown).
-extern tARGB D_004C6808;
-// The tint given to the icons of a gallery row.
-extern tARGB D_004C6818;
+// The tint given to the selected reward icon (PSP name).
+extern tARGB gSelectedColour;
+// The tint given to the icons of a gallery row (PSP name).
+extern tARGB gUnselectedColour;
 // A format string retail loads by absolute address (it is the single conversion for the dollar string).
 extern char D_004A1EE0[];
 
@@ -616,8 +748,6 @@ extern const char D_004A1408[];
 // The help text widget name (helptext).
 extern const char D_00460488[];
 // The widget names of the gallery's icons and their backgrounds, by row and column.
-extern const char* D_00441440[4][8];
-extern const char* D_004414C0[4][8];
 
 void cFEStateRewardGalleryBase::onWidgetCreate(cUIThing* widget)
 {
@@ -1038,7 +1168,7 @@ void cFEStateRewardGalleryBase::updateRow(int row)
                 }
                 mpIcons[row][i]->setElement(element);
             }
-            mpIcons[row][i]->setColour(D_004C6818);
+            mpIcons[row][i]->setColour(gUnselectedColour);
         } else {
             mpIcons[row][i]->setVisible(false);
             mpIconBacks[row][i]->setVisible(false);
@@ -1179,7 +1309,7 @@ void cFEStateRewardGalleryBase::updateHighlither()
                 mpSelected->setTexture(textureID);
             }
         }
-        mpSelected->setColour(D_004C6808);
+        mpSelected->setColour(gSelectedColour);
     }
 }
 #endif
@@ -2399,15 +2529,7 @@ INCLUDE_ASM("fe/festaterewards", onWidgetCreate__16cFEStatePeakRoomP8cUIThing);
 extern char D_004A1FA8[];
 extern char D_004A1FB0[];
 // The widget names of the four trophy rows and of their icons.
-extern const char* D_004415E0[4];
-extern const char* D_004415F0[4];
 // The widget names of the five medal rows: backgrounds, medals, texts, text blocks, check and cross marks.
-extern const char* D_00441588[5];
-extern const char* D_00441570[5];
-extern const char* D_00441540[5];
-extern const char* D_00441558[5];
-extern const char* D_004415A0[5];
-extern const char* D_004415B8[5];
 
 void cFEStatePeakRoom::onWidgetCreate(cUIThing* widget)
 {
@@ -2649,8 +2771,6 @@ INCLUDE_ASM("fe/festaterewards", onWidgetCreate__18cFEStateTrophyRoomP8cUIThing)
 extern char D_004A1FE8[];
 extern char D_004A1FF0[];
 // The names of the title row and the five event rows, and of their "<n>text blocks" backgrounds.
-extern const char* D_00441600[6];
-extern const char* D_00441618[6];
 
 void cFEStateTrophyRoom::onWidgetCreate(cUIThing* widget)
 {

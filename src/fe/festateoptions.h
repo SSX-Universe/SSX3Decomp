@@ -136,8 +136,8 @@ extern const char* D_00440FC8[];
 extern const char* D_00440FD8[];
 extern const char* D_00440FE8[];
 extern const char* D_00440FF8[];
-// The opaque white used for static text colours (unnamed; also ui/uitext).
-extern tARGB D_004C66C8;
+// The colour of static text (PSP name; also ui/uitext).
+extern tARGB gStaticColour;
 // The two control layout picture names.
 extern const char* D_004A15BC;
 extern const char* D_004A15C0;

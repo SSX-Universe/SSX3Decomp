@@ -57,6 +57,32 @@ char D_004A18C8[] = "song by";
 char D_004A18D0[] = "cost";
 #endif
 
+extern char D_004A17F0[];
+extern char D_004A17F8[];
+extern char D_004A1800[];
+extern char D_004A1808[];
+extern char D_004A1810[];
+extern char D_004A1818[];
+extern char D_004A1820[];
+extern char D_004A1828[];
+extern char D_004A1830[];
+extern char D_004A1838[];
+extern char D_004A1840[];
+extern char D_004A1848[];
+extern char D_004A1850[];
+extern char D_004A1858[];
+extern char D_004A1860[];
+extern char D_004A1868[];
+extern char D_004A1870[];
+extern char D_004A1878[];
+extern char D_004A1880[];
+extern char D_004A1888[];
+extern char D_004A1890[];
+extern char D_004A1898[];
+const char* gSongWidgetNames[8] = {D_004A17F0, D_004A17F8, D_004A1800, D_004A1808, D_004A1810, D_004A1818, D_004A1820, D_004A1828};
+const char* D_004411C0[16] = {D_004A1830, D_004A1838, D_004A1840, D_004A1848, D_004A1850, D_004A1858, D_004A1860, D_004A1868, D_004A1830, D_004A1838, D_004A1840, D_004A1848, D_004A1850, D_004A1858, D_004A1860, D_004A1868};
+const char* gFreeSongMarkerNames[6] = {D_004A1870, D_004A1878, D_004A1880, D_004A1888, D_004A1890, D_004A1898};
+
 INCLUDE_ASM("fe/festatebigradio", __20cFEStateAudioOptionsP9cUIEnginecb);
 #ifdef SKIP_ASM
 cFEStateAudioOptions::cFEStateAudioOptions(cUIEngine* engine, char userNum, bool inStore)
@@ -146,8 +172,8 @@ bool cFEStateAudioOptions::onGainTransition(bool bFirstTime)
 
 INCLUDE_ASM("fe/festatebigradio", onGainFocus__20cFEStateAudioOptionsP8cUIState);
 #ifdef SKIP_ASM
-// The grey for the disabled mode boxes (unnamed).
-extern const tARGB D_004C66D8;
+// The grey for the disabled mode boxes (PSP name).
+extern const tARGB gDisableColour;
 
 // Without a request list yet, the request line and playlist options are greyed out, and outside the store the
 // list editor too.
@@ -161,10 +187,10 @@ void cFEStateAudioOptions::onGainFocus(cUIState* state)
         mpChecks[3]->setVisible(true);
         static_cast<cUIText*>(mpRequestLineOption)->setUseDisabledColour(true);
         mpRequestLineOption->setEnabled(false);
-        mpChecks[1]->setColour(D_004C66D8);
+        mpChecks[1]->setColour(gDisableColour);
         static_cast<cUIText*>(mpPlaylistOption)->setUseDisabledColour(true);
         mpPlaylistOption->setEnabled(false);
-        mpChecks[3]->setColour(D_004C66D8);
+        mpChecks[3]->setColour(gDisableColour);
         if (!mInStore) {
             static_cast<cUIText*>(mpEditRequestOption)->setUseDisabledColour(true);
             mpEditRequestOption->setEnabled(false);
@@ -533,9 +559,6 @@ INCLUDE_ASM("fe/festatebigradio", onWidgetCreate__19cFEStateRequestLineP8cUIThin
 #ifdef SKIP_ASM
 // The widget names of the eight song rows ("songs0".."songs7"), their check boxes ("0box".."7box") and the six
 // free song markers ("0free".."5free"), and of the two button icons ("ps2x", "ps2sq"). Unnamed.
-extern const char* gSongWidgetNames[8];
-extern const char* D_004411C0[8];
-extern const char* gFreeSongMarkerNames[6];
 extern const char* D_004A18A0;
 extern const char* D_004A18A4;
 

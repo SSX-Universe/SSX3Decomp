@@ -54,7 +54,7 @@ INCLUDE_ASM("snd/cmn/sclcptch", iSNDcalcpitch__Fi);
 // its range) becomes a linear pitch once and is cached in detunepitch; finalpitch is that times progpitch.
 void iSNDcalcpitch(int key)
 {
-    CHANPUB* chan = &D_0050A8E8.chan[key];
+    CHANPUB* chan = &sndgs.chan[key];
 
     if (chan->detunepitch == 0) {
         int detune = chan->initialdetune;

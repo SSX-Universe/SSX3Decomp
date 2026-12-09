@@ -1355,9 +1355,9 @@ void cFEStateCharEquip::func_0019BD48(int width)
         else if (fraction < 0.0f)
             fraction = 0.0f;
         if (mScrollValue + width > D_004A18D8)
-            mpOutfitBar->setColour(D_004C66E8);
+            mpOutfitBar->setColour(kInvalidColour);
         else
-            mpOutfitBar->setColour(D_004C66F8);
+            mpOutfitBar->setColour(kOriginalColour);
         mpOutfitBar->setVisible(true);
         mpOutfitBar->mScale = t3Vector(1.0f, -fraction, 1.0f);
     }

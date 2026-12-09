@@ -21,9 +21,9 @@ INCLUDE_ASM("realcore/file/ps2/filesys", FILESYS_init);
 // Allocates the file system's memory and sets it up (FILESYS_initadr). Returns 0 if it was already set up.
 int FILESYS_init(int handles, int names, int ops)
 {
-    if (D_00519AB0.Unknown00 == 0) {
-        D_00519AE8[0] = gFileSysOpts.malloc(D_00495D28, FILESYS_overhead(handles, names, ops), 0x100);
-        return FILESYS_initadr(handles, names, ops, D_00519AE8[0]);
+    if (gFileDevice.Unknown00 == 0) {
+        pFileDeviceMem[0] = gFileSysOpts.malloc(D_00495D28, FILESYS_overhead(handles, names, ops), 0x100);
+        return FILESYS_initadr(handles, names, ops, pFileDeviceMem[0]);
     }
     return 0;
 }
@@ -48,16 +48,16 @@ int FILESYS_initadr(int handles, int names, int ops, void* buffer)
     if (ops == 0) {
         ops = 32;
     }
-    if (D_00519AB0.Unknown00 == 0) {
-        D_00519AB0.Unknown00 = ops;
-        D_00519AB0.Unknown08 = 0xFF;
-        D_00519AB0.Unknown04 = handles;
-        MUTEX_create(&D_00519AB0.Unknown14);
-        D_00519AB0.Unknown28 = (FILEOPERATION_def*)buffer;
-        MEM_fill(D_00519AB0.Unknown28, 0, FILESYS_overhead(handles, names, ops));
-        D_00519AB0.Unknown2C = (char*)(D_00519AB0.Unknown28 + D_00519AB0.Unknown00);
+    if (gFileDevice.Unknown00 == 0) {
+        gFileDevice.Unknown00 = ops;
+        gFileDevice.Unknown08 = 0xFF;
+        gFileDevice.Unknown04 = handles;
+        MUTEX_create(&gFileDevice.Unknown14);
+        gFileDevice.Unknown28 = (FILEOPERATION_def*)buffer;
+        MEM_fill(gFileDevice.Unknown28, 0, FILESYS_overhead(handles, names, ops));
+        gFileDevice.Unknown2C = (char*)(gFileDevice.Unknown28 + gFileDevice.Unknown00);
         if (D_00450C60 != 0) {
-            nameTable = func_003E4040(names, D_00519AB0.Unknown2C + D_00519AB0.Unknown04 * 0x110);
+            nameTable = func_003E4040(names, gFileDevice.Unknown2C + gFileDevice.Unknown04 * 0x110);
         } else {
             nameTable = 0;
         }
@@ -89,21 +89,21 @@ int FILESYS_overhead(int handles, int names, int ops)
 INCLUDE_ASM("realcore/file/ps2/filesys", FILESYS_restore);
 #ifdef SKIP_ASM
 // Shuts the file system down: frees and closes the added big files, destroys the lock, clears the state and frees
-// the memory in D_00519AE8.
+// the memory in pFileDeviceMem.
 void FILESYS_restore()
 {
     FILEBIG_def* big;
 
     func_003E44B0();
-    for (big = D_00519AB0.Unknown34; big != 0; big = big->next) {
+    for (big = gFileDevice.Unknown34; big != 0; big = big->next) {
         gFileSysOpts.free(big->header);
         FILESYS_closesync(big->handle->info.fh, 0);
     }
-    MUTEX_destroy(&D_00519AB0.Unknown14);
-    MEM_clear(&D_00519AB0, sizeof(D_00519AB0));
-    if (D_00519AE8[0] != 0) {
-        gFileSysOpts.free(D_00519AE8[0]);
-        D_00519AE8[0] = 0;
+    MUTEX_destroy(&gFileDevice.Unknown14);
+    MEM_clear(&gFileDevice, sizeof(gFileDevice));
+    if (pFileDeviceMem[0] != 0) {
+        gFileSysOpts.free(pFileDeviceMem[0]);
+        pFileDeviceMem[0] = 0;
     }
 }
 #endif
@@ -116,7 +116,7 @@ int FILESYS_opstatus(int op)
     if (!OPVALID(op)) {
         return -3;
     }
-    return D_00519AB0.Unknown28[((OP_def*)&op)->sep.index].status;
+    return gFileDevice.Unknown28[((OP_def*)&op)->sep.index].status;
 }
 #endif
 
@@ -125,7 +125,7 @@ INCLUDE_ASM("realcore/file/ps2/filesys", func_003DCF10);
 // An operation's error code.
 int func_003DCF10(int op)
 {
-    return D_00519AB0.Unknown28[((OP_def*)&op)->sep.index].error;
+    return gFileDevice.Unknown28[((OP_def*)&op)->sep.index].error;
 }
 #endif
 
@@ -134,7 +134,7 @@ INCLUDE_ASM("realcore/file/ps2/filesys", func_003DCF40);
 // An operation's userdata.
 void* func_003DCF40(int op)
 {
-    return D_00519AB0.Unknown28[((OP_def*)&op)->sep.index].userdata;
+    return gFileDevice.Unknown28[((OP_def*)&op)->sep.index].userdata;
 }
 #endif
 
@@ -143,7 +143,7 @@ INCLUDE_ASM("realcore/file/ps2/filesys", FILESYS_callbackop);
 // Sets the function called when an operation finishes; calls it at once if the operation has already finished.
 void FILESYS_callbackop(int op, void (*callback)(int, int, void*))
 {
-    FILEOPERATION_def* fop = &D_00519AB0.Unknown28[((OP_def*)&op)->sep.index];
+    FILEOPERATION_def* fop = &gFileDevice.Unknown28[((OP_def*)&op)->sep.index];
     fop->callback = callback;
     if (fop->status != 0) {
         callback(op, fop->status, fop->userdata);
@@ -157,17 +157,17 @@ INCLUDE_ASM("realcore/file/ps2/filesys", FILESYS_priorityop);
 // (kept in priority order, lowest value first).
 void FILESYS_priorityop(int op, int priority)
 {
-    FILEOPERATION_def* fop = &D_00519AB0.Unknown28[((OP_def*)&op)->sep.index];
+    FILEOPERATION_def* fop = &gFileDevice.Unknown28[((OP_def*)&op)->sep.index];
     FILEOPERATION_def* prev;
     int old;
     if (!OPVALID(op)) {
         return;
     }
-    MUTEX_lock(&D_00519AB0.Unknown14);
+    MUTEX_lock(&gFileDevice.Unknown14);
     old = fop->priority;
     fop->priority = priority;
-    if (D_00519AB0.Unknown0C >= 2 && fop != D_00519AB0.Unknown24 && fop->status == 0 && old != priority) {
-        FILEOPERATION_def* cur = D_00519AB0.Unknown30;
+    if (gFileDevice.Unknown0C >= 2 && fop != gFileDevice.Unknown24 && fop->status == 0 && old != priority) {
+        FILEOPERATION_def* cur = gFileDevice.Unknown30;
         prev = 0;
         if (cur != 0 && cur != fop) {
             prev = cur;
@@ -178,20 +178,20 @@ void FILESYS_priorityop(int op, int priority)
         if (prev != 0) {
             prev->next = fop->next;
         } else {
-            D_00519AB0.Unknown30 = fop->next;
+            gFileDevice.Unknown30 = fop->next;
         }
         prev = 0;
-        for (fop->next = D_00519AB0.Unknown30; fop->next != 0 && fop->priority >= fop->next->priority;
+        for (fop->next = gFileDevice.Unknown30; fop->next != 0 && fop->priority >= fop->next->priority;
              fop->next = prev->next) {
             prev = fop->next;
         }
         if (prev != 0) {
             prev->next = fop;
         } else {
-            D_00519AB0.Unknown30 = fop;
+            gFileDevice.Unknown30 = fop;
         }
     }
-    MUTEX_unlock(&D_00519AB0.Unknown14);
+    MUTEX_unlock(&gFileDevice.Unknown14);
 }
 #endif
 
@@ -206,7 +206,7 @@ void FILESYS_cancelop(int op)
         case FOPTYPE_delbig:
             break;
         default:
-            D_00519AB0.Unknown28[((OP_def*)&op)->sep.index].cancelled = 1;
+            gFileDevice.Unknown28[((OP_def*)&op)->sep.index].cancelled = 1;
             break;
         }
     }
@@ -219,7 +219,7 @@ INCLUDE_ASM("realcore/file/ps2/filesys", FILESYS_waitop);
 // Returns its status, or -3 if op is not (or stops being) a live operation.
 int FILESYS_waitop(int op)
 {
-    FILEOPERATION_def* fop = &D_00519AB0.Unknown28[((OP_def*)&op)->sep.index];
+    FILEOPERATION_def* fop = &gFileDevice.Unknown28[((OP_def*)&op)->sep.index];
     if (!OPVALID(op)) {
         return -3;
     }
@@ -351,7 +351,7 @@ INCLUDE_ASM("realcore/file/ps2/filesys", FILESYS_close);
 int FILESYS_close(int handle, int priority, void* userdata)
 {
     FILEOPERATION_def* fop = reserveop();
-    FILEBIG_def* big = D_00519AB0.Unknown34;
+    FILEBIG_def* big = gFileDevice.Unknown34;
     fop->op.sep.type = FOPTYPE_close;
     fop->priority = priority;
     fop->userdata = userdata;
@@ -459,7 +459,7 @@ INCLUDE_ASM("realcore/file/ps2/filesys", iFILE_addbigreadcallback);
 // file joins the list and the addbig operation runs.
 void iFILE_addbigreadcallback(int op, int result, void* userdata)
 {
-    FILEOPERATION_def* fop = &D_00519AB0.Unknown28[((OP_def*)&op)->sep.index];
+    FILEOPERATION_def* fop = &gFileDevice.Unknown28[((OP_def*)&op)->sep.index];
     FILEBIG_def* big = static_cast<FILEBIG_def*>(userdata);
     int priority = fop->priority;
     int size;
@@ -477,8 +477,8 @@ void iFILE_addbigreadcallback(int op, int result, void* userdata)
         op = FILESYS_read(reinterpret_cast<int>(big->handle), 0, big->header, size, priority, big);
         FILESYS_callbackop(op, iFILE_addbigreadcallback);
     } else {
-        big->next = D_00519AB0.Unknown34;
-        D_00519AB0.Unknown34 = big;
+        big->next = gFileDevice.Unknown34;
+        gFileDevice.Unknown34 = big;
         iFILESYS_ExecCommand(big->fop);
     }
 }
@@ -490,7 +490,7 @@ INCLUDE_ASM("realcore/file/ps2/filesys", iFILE_addbigopencallback);
 void iFILE_addbigopencallback(int op, int result, void* userdata)
 {
     FILEBIG_def* big = static_cast<FILEBIG_def*>(userdata);
-    int priority = D_00519AB0.Unknown28[((OP_def*)&op)->sep.index].priority;
+    int priority = gFileDevice.Unknown28[((OP_def*)&op)->sep.index].priority;
     int handle = FILESYS_completeop(op);
 
     if (result != 1) {
@@ -509,7 +509,7 @@ INCLUDE_ASM("realcore/file/ps2/filesys", FILESYS_addbig);
 // added, retail returns the operation's address instead).
 int FILESYS_addbig(const char* name, int memFlags, int priority, void* userdata)
 {
-    FILEBIG_def* big = D_00519AB0.Unknown34;
+    FILEBIG_def* big = gFileDevice.Unknown34;
     FILEOPERATION_def* fop = reserveop();
 
     fop->op.sep.type = FOPTYPE_addbig;
@@ -550,10 +550,10 @@ INCLUDE_ASM("realcore/file/ps2/filesys", FILESYS_delbig);
 // operation.
 int FILESYS_delbig(int handle, int priority, void* userdata)
 {
-    FILEBIG_def* big = D_00519AB0.Unknown34;
+    FILEBIG_def* big = gFileDevice.Unknown34;
     FILEBIG_def* prevBig = 0;
     FILEOPERATION_def* fop = reserveop();
-    HANDLE_def* file = (HANDLE_def*)D_00519AB0.Unknown2C;
+    HANDLE_def* file = (HANDLE_def*)gFileDevice.Unknown2C;
     int i;
     fop->op.sep.type = FOPTYPE_delbig;
     fop->userdata = userdata;
@@ -561,7 +561,7 @@ int FILESYS_delbig(int handle, int priority, void* userdata)
     if (((HANDLE_def*)handle)->bigoffset != 0) {
         fop->error = 7;
     }
-    for (i = 0; i < D_00519AB0.Unknown04; i++, file++) {
+    for (i = 0; i < gFileDevice.Unknown04; i++, file++) {
         if (file != 0 && file->bigoffset != 0 && file->info.pBig->handle == (HANDLE_def*)handle) {
             fop->status = -2;
             fop->error = 8;
@@ -578,7 +578,7 @@ int FILESYS_delbig(int handle, int priority, void* userdata)
     if (prevBig != 0) {
         prevBig->next = big->next;
     } else {
-        D_00519AB0.Unknown34 = D_00519AB0.Unknown34->next;
+        gFileDevice.Unknown34 = gFileDevice.Unknown34->next;
     }
     gFileSysOpts.free(big->header);
     gFileSysOpts.free(big);
@@ -593,11 +593,11 @@ INCLUDE_ASM("realcore/file/ps2/filesys", FILESYS_atomic);
 // the limit and starts any operation that can now run.
 int FILESYS_atomic(FILESYS_ATOM atom, int flags, int priority, void* data)
 {
-    int oldLimit = D_00519AB0.Unknown08;
+    int oldLimit = gFileDevice.Unknown08;
     int result;
-    D_00519AB0.Unknown08 = priority;
+    gFileDevice.Unknown08 = priority;
     result = atom(priority, data);
-    D_00519AB0.Unknown08 = oldLimit;
+    gFileDevice.Unknown08 = oldLimit;
     iFILESYS_ExecCommand(0);
     return result;
 }
@@ -608,7 +608,7 @@ INCLUDE_ASM("realcore/file/ps2/filesys", func_003DDE50);
 // Sets the priority limit (Unknown08) and starts any operation that can now run.
 void func_003DDE50(int priority)
 {
-    D_00519AB0.Unknown08 = priority;
+    gFileDevice.Unknown08 = priority;
     iFILESYS_ExecCommand(0);
 }
 #endif
@@ -634,11 +634,11 @@ void func_003DDE78(const char* path)
         currentfilesystem = 2;
         path += length;
     }
-    strcpy(D_00519AF0, path);
-    if (D_00519AF0[0xFF] == 0) {
-        int end = strlen(D_00519AF0);
-        if (end > 0 && D_00519AF0[end - 1] != '/') {
-            strcat(D_00519AF0, D_00495D78);
+    strcpy(currentdirectory, path);
+    if (currentdirectory[0xFF] == 0) {
+        int end = strlen(currentdirectory);
+        if (end > 0 && currentdirectory[end - 1] != '/') {
+            strcat(currentdirectory, D_00495D78);
         }
     }
 }
@@ -649,7 +649,7 @@ INCLUDE_ASM("realcore/file/ps2/filesys", func_003DDF80);
 // Copies the current directory (at most 0x100 characters).
 void func_003DDF80(char* dest)
 {
-    strncpy(dest, D_00519AF0, 0x100);
+    strncpy(dest, currentdirectory, 0x100);
 }
 #endif
 
@@ -667,33 +667,33 @@ INCLUDE_ASM("realcore/file/ps2/filesys", iFILESYS_ExecCommand);
 void iFILESYS_ExecCommand(FILEOPERATION_def* command)
 {
     FILEOPERATION_def* prev;
-    MUTEX_lock(&D_00519AB0.Unknown14);
+    MUTEX_lock(&gFileDevice.Unknown14);
     if (command != 0) {
         prev = 0;
-        for (command->next = D_00519AB0.Unknown30; command->next != 0 && command->priority >= command->next->priority;
+        for (command->next = gFileDevice.Unknown30; command->next != 0 && command->priority >= command->next->priority;
              command->next = prev->next) {
             prev = command->next;
         }
         if (prev != 0) {
             prev->next = command;
         } else {
-            D_00519AB0.Unknown30 = command;
+            gFileDevice.Unknown30 = command;
         }
-        D_00519AB0.Unknown0C++;
+        gFileDevice.Unknown0C++;
     }
-    if (D_00519AB0.Unknown24 != 0 || D_00519AB0.Unknown10 != 0) {
-        MUTEX_unlock(&D_00519AB0.Unknown14);
+    if (gFileDevice.Unknown24 != 0 || gFileDevice.Unknown10 != 0) {
+        MUTEX_unlock(&gFileDevice.Unknown14);
         return;
     }
-    command = D_00519AB0.Unknown30;
-    if (command != 0 && command->priority <= D_00519AB0.Unknown08) {
-        D_00519AB0.Unknown0C--;
-        D_00519AB0.Unknown30 = command->next;
+    command = gFileDevice.Unknown30;
+    if (command != 0 && command->priority <= gFileDevice.Unknown08) {
+        gFileDevice.Unknown0C--;
+        gFileDevice.Unknown30 = command->next;
     } else {
         command = 0;
     }
-    D_00519AB0.Unknown24 = command;
-    MUTEX_unlock(&D_00519AB0.Unknown14);
+    gFileDevice.Unknown24 = command;
+    MUTEX_unlock(&gFileDevice.Unknown14);
     if (command == 0) {
         return;
     }
@@ -743,7 +743,7 @@ void iFILESYS_ExecCommand(FILEOPERATION_def* command)
             }
         }
         if (!found && (type & 6)) {
-            big = D_00519AB0.Unknown34;
+            big = gFileDevice.Unknown34;
             while (big != 0 && !found) {
                 if ((type & 4) && strcmp(big->handle->name, bigName) != 0) {
                     big = big->next;
@@ -814,20 +814,20 @@ void iFILESYS_CommandCompleteCallback(int success)
 {
     FILEOPERATION_def* fop;
 
-    D_00519AB0.Unknown10++;
-    fop = D_00519AB0.Unknown24;
+    gFileDevice.Unknown10++;
+    fop = gFileDevice.Unknown24;
     if (fop != 0) {
         if (fop->cancelled) {
             fop->status = -1;
         } else {
             fop->status = success ? 1 : -2;
         }
-        D_00519AB0.Unknown24 = 0;
+        gFileDevice.Unknown24 = 0;
         if (fop->callback != 0) {
             fop->callback(fop->op.id, fop->status, fop->userdata);
         }
-        D_00519AB0.Unknown10--;
-        if (D_00519AB0.Unknown10 == 0) {
+        gFileDevice.Unknown10--;
+        if (gFileDevice.Unknown10 == 0) {
             iFILESYS_ExecCommand(0);
         }
     }
@@ -923,25 +923,25 @@ FILEOPERATION_def* reserveop()
 {
     int i;
 
-    MUTEX_lock(&D_00519AB0.Unknown14);
-    for (i = 0; i < D_00519AB0.Unknown00; i++) {
-        if ((FILEOPTYPE)D_00519AB0.Unknown28[i].op.sep.type == FOPTYPE_unused) {
-            D_00519AB0.Unknown28[i].op.sep.type = FOPTYPE_used;
-            D_00519AB0.Unknown28[i].op.sep.index = i;
-            D_00519AB0.Unknown28[i].op.sep.count = D_00450C0C[0]++;
+    MUTEX_lock(&gFileDevice.Unknown14);
+    for (i = 0; i < gFileDevice.Unknown00; i++) {
+        if ((FILEOPTYPE)gFileDevice.Unknown28[i].op.sep.type == FOPTYPE_unused) {
+            gFileDevice.Unknown28[i].op.sep.type = FOPTYPE_used;
+            gFileDevice.Unknown28[i].op.sep.index = i;
+            gFileDevice.Unknown28[i].op.sep.count = D_00450C0C[0]++;
             if (D_00450C0C[0] > 0xFFFFF) {
                 D_00450C0C[0] = 1;
             }
             break;
         }
     }
-    MUTEX_unlock(&D_00519AB0.Unknown14);
-    if (i == D_00519AB0.Unknown00) {
+    MUTEX_unlock(&gFileDevice.Unknown14);
+    if (i == gFileDevice.Unknown00) {
         // The PSP build reports this with REAL_abortmessage first.
         for (;;) {
         }
     }
-    return &D_00519AB0.Unknown28[i];
+    return &gFileDevice.Unknown28[i];
 }
 #endif
 
@@ -966,20 +966,20 @@ HANDLE_def* reservehandle()
 {
     int i;
 
-    MUTEX_lock(&D_00519AB0.Unknown14);
-    for (i = 0; i < D_00519AB0.Unknown04; i++) {
-        if (((HANDLE_def*)D_00519AB0.Unknown2C)[i].info.fh == 0) {
-            ((HANDLE_def*)D_00519AB0.Unknown2C)[i].info.fh = 1;
+    MUTEX_lock(&gFileDevice.Unknown14);
+    for (i = 0; i < gFileDevice.Unknown04; i++) {
+        if (((HANDLE_def*)gFileDevice.Unknown2C)[i].info.fh == 0) {
+            ((HANDLE_def*)gFileDevice.Unknown2C)[i].info.fh = 1;
             break;
         }
     }
-    MUTEX_unlock(&D_00519AB0.Unknown14);
-    if (i == D_00519AB0.Unknown04) {
+    MUTEX_unlock(&gFileDevice.Unknown14);
+    if (i == gFileDevice.Unknown04) {
         // The PSP build reports this with REAL_abortmessage first.
         for (;;) {
         }
     }
-    return &((HANDLE_def*)D_00519AB0.Unknown2C)[i];
+    return &((HANDLE_def*)gFileDevice.Unknown2C)[i];
 }
 #endif
 

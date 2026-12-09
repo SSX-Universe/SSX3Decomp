@@ -6414,7 +6414,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_003C0BE8` | Matching | 100.00% | 48 |
+| `func_003C0BE8` | Matching | 99.17% | 48 |
 
 ### `_UnknownLib/func_003C0C18`
 
@@ -6458,7 +6458,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_003C1980` | Matching | 90.00% | 40 |
+| `func_003C1980` | Matching | 89.00% | 40 |
 
 ### `_UnknownLib/func_003C19A8`
 
@@ -7942,7 +7942,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_003CE0E0` | Matching | 100.00% | 56 |
+| `func_003CE0E0` | Matching | 99.29% | 56 |
 
 ### `_UnknownLib/func_003CE118`
 
@@ -13166,7 +13166,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFEStateRequestLine::onDestroyScreen` | Matching | 99.66% | 128 |
 | `cFEStateAudioOptions::onCreateScreen` | Matching | 99.45% | 224 |
 | `cFEStateRequestLine::onCreateScreen` | Matching | 99.40% | 208 |
-| `cFEStateRequestLine::onWidgetCreate(cUIThing *)` | Matching | 99.37% | 1384 |
+| `cFEStateRequestLine::onWidgetCreate(cUIThing *)` | Matching | 99.36% | 1384 |
 | `cFEStateRequestLine::updateHelpText(int)` | Matching | 99.27% | 328 |
 | `cFEStateAudioOptions::onWidgetCreate(cUIThing *)` | Matching | 99.13% | 416 |
 | `cFEStateAudioOptions::onWidgetEvent(cUIThing *, unsigned int)` | Matching | 99.07% | 1064 |
@@ -14030,9 +14030,9 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFEStateOptionsDeviceSelect::displayStatus` | Matching | 99.74% | 1416 |
 | `cFEStateOptionsSound::onWidgetEvent(cUIThing *, unsigned int)` | Matching | 99.73% | 2736 |
 | `cFEStateOptionsController::onWidgetEvent(cUIThing *, unsigned int)` | Matching | 99.72% | 720 |
+| `cFEStateOptionsGame::onCreateScreen` | Matching | 99.70% | 1736 |
 | `cFEStateOptions::onCreateScreen` | Matching | 99.64% | 112 |
 | `cFEStateOptionsSound::updateWidget` | Matching | 99.62% | 2936 |
-| `cFEStateOptionsGame::onCreateScreen` | Matching | 99.61% | 1736 |
 | `cFEStateOptions::onWidgetEvent(cUIThing *, unsigned int)` | Matching | 99.60% | 728 |
 | `cFEStateOptions::saveOptionPrompt` | Matching | 99.58% | 144 |
 | `cFEStateOptionsDeviceSelect::hideDeleteButton(bool)` | Matching | 99.52% | 168 |
@@ -20022,6 +20022,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cMCOverlayManager::isManagerDone` | Matching | 100.00% | 16 |
 | `cMCOverlayManager::isManagerLoaded` | Matching | 100.00% | 16 |
 | `cMCOverlayManager::isManagerSaved` | Matching | 100.00% | 8 |
+| `cMCOverlayManager::readSetFileType(tMCFileType)` | Matching | 100.00% | 312 |
 | `cMCOverlayManager::readFile(int, char *, int)` | Matching | 100.00% | 72 |
 | `cMCOverlayManager::readSetSize(int)` | Matching | 100.00% | 72 |
 | `cMCOverlayManager::writeClose` | Matching | 100.00% | 56 |
@@ -20064,7 +20065,9 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cMCOverlayManager::OnHighlightNextDevice` | Matching | 100.00% | 320 |
 | `cMCOverlayManager::OnHighlightPrevFile` | Matching | 100.00% | 72 |
 | `func_00241AA0(unsigned short*, int)` | Matching | 100.00% | 32 |
+| `cMCOverlayManager::getFileName(tMCFileType, unsigned short *, int)` | Matching | 100.00% | 128 |
 | `cMCOverlayManager::func_00241DC0` | Matching | 100.00% | 8 |
+| `cMCOverlayManager::GetTitleString(int, unsigned short *)` | Matching | 99.99% | 312 |
 | `cMCOverlayManager::SettingsWriteStart` | Matching | 99.98% | 224 |
 | `cMCOverlayManager::setTitleString(int)` | Matching | 99.98% | 392 |
 | `cMCOverlayManager::RetryCardOp` | Matching | 99.98% | 192 |
@@ -20072,29 +20075,26 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cMCOverlayManager::WriteFile(unsigned short const *, char *, int)` | Matching | 99.95% | 80 |
 | `cMCOverlayManager::WriteFile(int, char *, int)` | Matching | 99.95% | 80 |
 | `cMCOverlayManager::ManagerGainState` | Matching | 99.94% | 64 |
-| `cMCOverlayManager::readSetFileType(tMCFileType)` | Matching | 99.87% | 312 |
 | `cMCOverlayManager::purge` | Matching | 99.86% | 56 |
-| `cMCOverlayManager::GetTitleString(int, unsigned short *)` | Matching | 99.73% | 312 |
 | `cMCOverlayManager::UpdateSave` | Matching | 99.63% | 1096 |
 | `cMCOverlayManager::UpdateReadingCard` | Matching | 99.54% | 872 |
 | `cMCOverlayManager::GatherDeviceInfo(int)` | Matching | 99.11% | 448 |
 | `cMCOverlayManager::getDeviceState` | Matching | 99.09% | 440 |
-| `cMCOverlayManager::getFileName(tMCFileType, unsigned short *, int)` | Matching | 99.06% | 128 |
 | `cMCOverlayManager::UpdateLoadProgress` | Matching | 99.04% | 416 |
 | `cMCOverlayManager::GetDeviceDisplayString(int, unsigned short *, int)` | Matching | 98.93% | 536 |
 | `cMCOverlayManager::managerDeviceSelectUpdate` | Matching | 98.78% | 328 |
+| `cMCOverlayManager::writeSetFileType(tMCFileType, int)` | Matching | 98.72% | 312 |
 | `cMCOverlayManager::OnHighlightPrevDevice` | Matching | 98.72% | 312 |
 | `cMCOverlayManager::UpdateSaveProgress` | Matching | 98.61% | 288 |
 | `cMCOverlayManager::UpdateInitDeleteProgress` | Matching | 98.61% | 288 |
-| `cMCOverlayManager::writeSetFileType(tMCFileType, int)` | Matching | 98.59% | 312 |
 | `cMCOverlayManager::UpdateFormatConfirm` | Matching | 98.28% | 232 |
 | `cMCOverlayManager::UpdateDeleteConfirm` | Matching | 98.21% | 224 |
 | `cMCOverlayManager::GetMessage(unsigned short *, int)` | Matching | 98.18% | 408 |
 | `cMCOverlayManager::UpdateCreateFile` | Matching | 97.92% | 192 |
+| `cMCOverlayManager::GetDeviceFreeString(int, unsigned short *)` | Matching | 97.73% | 176 |
+| `cMCOverlayManager::GetDeviceTotalString(int, unsigned short *)` | Matching | 97.73% | 176 |
 | `cMCOverlayManager::UpdatePreSaveFileDelete` | Matching | 97.37% | 152 |
 | `cMCOverlayManager::UpdateDeleteProgress` | Matching | 97.37% | 152 |
-| `cMCOverlayManager::GetDeviceFreeString(int, unsigned short *)` | Matching | 97.27% | 176 |
-| `cMCOverlayManager::GetDeviceTotalString(int, unsigned short *)` | Matching | 97.27% | 176 |
 | `cMCOverlayManager::UpdateNoFreeBlocks` | Matching | 96.88% | 128 |
 | `cMCOverlayManager::UpdateCardDamaged` | Matching | 96.88% | 128 |
 | `cMCOverlayManager::InitiateFileCheck` | Matching | 96.88% | 128 |
@@ -26283,10 +26283,10 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `tActiveAvalancheNode::update(float)` | Matching | 99.99% | 304 |
 | `cAvalanche::getColour(tInstanceRecord *)` | Matching | 99.98% | 232 |
 | `cAvalanche::init` | Matching | 99.98% | 200 |
+| `tActiveAvalanche::render` | Matching | 99.96% | 648 |
 | `cAvalanche::end` | Matching | 99.96% | 192 |
 | `cAvalanche::SaveData(bool, char const *)` | Matching | 99.95% | 1048 |
 | `cAvalanche::addAvalancheNode(int, tInstanceRecord *, int, float, float, float, float)` | Matching | 99.91% | 616 |
-| `tActiveAvalanche::render` | Matching | 99.90% | 648 |
 | `tActiveAvalancheNode::renderLines` | Partial | 99.88% | 1192 |
 | `cAvalanche::writeData(bool, int, int, char *, int, int)` | Matching | 99.86% | 280 |
 | `tActiveAvalanche::update` | Matching | 99.84% | 696 |

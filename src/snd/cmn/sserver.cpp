@@ -8,9 +8,9 @@ INCLUDE_ASM("snd/cmn/sserver", SNDSYSI_variabletimerservice__Fv);
 #ifdef SKIP_ASM
 void SNDSYSI_variabletimerservice()
 {
-    if (D_0050A8E8.Unknown1C0 != D_0044C468) {
-        D_0044C468 = D_0050A8E8.Unknown1C0;
-        for (tUnknownSndTimerClient* client = D_0050A8E8.Unknown1B4; client; client = client->pnext) {
+    if (sndgs.Unknown1C0 != D_0044C468) {
+        D_0044C468 = sndgs.Unknown1C0;
+        for (tUnknownSndTimerClient* client = sndgs.Unknown1B4; client; client = client->pnext) {
             client->func(client->data);
         }
     }
@@ -22,15 +22,15 @@ INCLUDE_ASM("snd/cmn/sserver", SNDSYSI_timerservice__Fi);
 // Runs the 100 Hz server as often as needed to keep up with a timer calling this at hz.
 void SNDSYSI_timerservice(int hz)
 {
-    if (D_0050A8E8.installed) {
-        if (hz != D_0050A8E8.currenttimerhz) {
-            D_0050A8E8.currenttimerhz = hz;
-            D_0050A8E8.audiotick = 0;
-            D_0050A8E8.servertick = 0;
+    if (sndgs.installed) {
+        if (hz != sndgs.currenttimerhz) {
+            sndgs.currenttimerhz = hz;
+            sndgs.audiotick = 0;
+            sndgs.servertick = 0;
         }
-        D_0050A8E8.servertick++;
-        unsigned int target = D_0050A8E8.servertick * 100 / hz;
-        while (target >= D_0050A8E8.audiotick) {
+        sndgs.servertick++;
+        unsigned int target = sndgs.servertick * 100 / hz;
+        while (target >= sndgs.audiotick) {
             SNDSYSI_100hzserver();
         }
     }
@@ -42,13 +42,13 @@ INCLUDE_ASM("snd/cmn/sserver", SNDSYSI_100hzserver__Fv);
 // Runs the 100 Hz clients, then steps every playing channel's LFOs, fade and envelope.
 void SNDSYSI_100hzserver()
 {
-    D_0050A8E8.audiotick++;
+    sndgs.audiotick++;
     iSNDserve();
-    for (int client = 0; client < D_0050A8E8.numserverclients100hz; client++) {
-        D_0050A8E8.serverclient100hz[client]();
+    for (int client = 0; client < sndgs.numserverclients100hz; client++) {
+        sndgs.serverclient100hz[client]();
     }
-    for (int i = 0; i < D_0050A8E8.Unknown17E; i++) {
-        CHANPUB* chan = &D_0050A8E8.chan[i];
+    for (int i = 0; i < sndgs.Unknown17E; i++) {
+        CHANPUB* chan = &sndgs.chan[i];
         if (chan->status == 1 && chan->handle >= 0) {
             if (chan->ppitchlfo) {
                 if (++chan->curpitchlfoentry >= chan->pitchlfolength) {
@@ -138,7 +138,7 @@ INCLUDE_ASM("snd/cmn/sserver", SNDSYS_entercritical);
 void SNDSYS_entercritical()
 {
     D_0044C46C();
-    D_0050A8E8.incritical++;
+    sndgs.incritical++;
 }
 #endif
 
@@ -146,7 +146,7 @@ INCLUDE_ASM("snd/cmn/sserver", SNDSYS_leavecritical);
 #ifdef SKIP_ASM
 void SNDSYS_leavecritical()
 {
-    D_0050A8E8.incritical--;
+    sndgs.incritical--;
     D_0044C470();
 }
 #endif

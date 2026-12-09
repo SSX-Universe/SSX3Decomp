@@ -132,7 +132,7 @@ void cOVState_PROFILE::displayOn()
     mLastSelectedDevice = manager->mSelectedDevice;
     setMenuHighlight();
     cUIText* status = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("1percentage")));
-    status->mStaticColour = D_004C66C8;
+    status->mStaticColour = gStaticColour;
     manager->mpMemCard->GetStatus(text);
     status->setUnicodeString(text);
     status->setVisible(false);

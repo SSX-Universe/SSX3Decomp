@@ -80,6 +80,25 @@ char D_004A14A0[] = "tail";
 char D_004A14A8[] = "done";
 #endif
 
+extern char D_0045D700[];
+extern char D_0045D710[];
+extern char D_0045D720[];
+extern char D_004A13C0[];
+extern char D_004A13C8[];
+extern char D_0045D730[];
+extern char D_0045D740[];
+extern char D_0045D750[];
+extern char D_0045D760[];
+extern char D_0045D770[];
+extern char D_004A13D0[];
+extern char D_004A13D8[];
+extern char D_004A13E0[];
+extern char D_004A13E8[];
+extern char D_004A13F0[];
+extern char D_004A13F8[];
+const char* D_00440F78[10] = {D_0045D700, D_0045D710, D_0045D720, D_004A13C0, D_004A13C8, D_0045D730, D_0045D740, D_0045D750, D_0045D760, D_0045D770};
+const char* D_00440FA0[6] = {D_004A13D0, D_004A13D8, D_004A13E0, D_004A13E8, D_004A13F0, D_004A13F8};
+
 INCLUDE_ASM("fe/festatecharsetup", onWidgetEvent__18cFEStateCharSelectP8cUIThingUi);
 #ifdef SKIP_ASM
 void cFEStateCharSelect::onWidgetEvent(cUIThing* widget, unsigned int event)
@@ -258,7 +277,6 @@ void cFEStateCharSelect::updateCharacter3DPos()
 #endif
 
 // The face picture of each of the ten characters (see docs/unnamed_symbols.md).
-extern const char* D_00440F78[10];
 
 INCLUDE_ASM("fe/festatecharsetup", __23cFEStateCheatCharSelectP9cUIEngineP8cUIStateci);
 #ifdef SKIP_ASM
@@ -310,10 +328,9 @@ void cFEStateCheatCharSelect::onCreateScreen()
 INCLUDE_ASM("fe/festatecharsetup", onWidgetCreate__23cFEStateCheatCharSelectP8cUIThing);
 #ifdef SKIP_ASM
 // The names of the six character picture widgets and the first picture's size (see docs/unnamed_symbols.md).
-extern const char* D_00440FA0[6];
 
-extern t3Vector D_004C66A8;
-extern t3Vector D_004C66B8;
+extern t3Vector gSmallSize;
+extern t3Vector gBigSize;
 
 // Collects the screen's widgets. Pictures beyond the number of characters are hidden, and the arrows only
 // show with more than six characters.
@@ -342,7 +359,7 @@ void cFEStateCheatCharSelect::onWidgetCreate(cUIThing* widget)
                 mpCharWidget[i] = static_cast<cUIIcon*>(widget);
                 widget->setMiscData(i);
                 if (i == 0) {
-                    mpCharWidget[0]->setSize(D_004C66B8);
+                    mpCharWidget[0]->setSize(gBigSize);
                 }
                 if (i >= mNumCharacters) {
                     mpCharWidget[i]->setVisible(false);
@@ -365,11 +382,11 @@ void cFEStateCheatCharSelect::onWidgetEvent(cUIThing* widget, unsigned int event
     }
     switch (event) {
     case 2:
-        widget->setSize(D_004C66A8);
+        widget->setSize(gSmallSize);
         break;
     case 1: {
         int focused = widget->getMiscData() + mpMenu->mScrollItemOffset;
-        widget->setSize(D_004C66B8);
+        widget->setSize(gBigSize);
         mpNameWidget->setAsciiString(mpCharNames[focused]);
         break;
     }

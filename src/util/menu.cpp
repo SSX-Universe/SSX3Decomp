@@ -2932,10 +2932,10 @@ tRect cUnknownGraphMenuItem::preRender()
 
 INCLUDE_ASM("util/menu", render__21cUnknownGraphMenuItemRC5tRect);
 #ifdef SKIP_ASM
-// Graph colours: the plot box, the curve and the edit marker (unnamed; see docs/unnamed_symbols.md).
-extern const tARGB D_004D53C0;
-extern const tARGB D_004D53D0;
-extern const tARGB D_004D53E0;
+// Graph colours: the plot box, the curve and the edit marker (PSP names).
+extern const tARGB kGraphBackColor;
+extern const tARGB kGraphLineColor;
+extern const tARGB kGraphCursorColor;
 
 // Sets the first n vertices' colour (file-local helper; retail reloads the colour after the draw layer store).
 static inline void setGraphColour(tUnknownMenuVertex* vertices, int n, const tARGB& colour)
@@ -2984,10 +2984,10 @@ void cUnknownGraphMenuItem::render(const tRect& rect)
     tUnknownMenuVertex vertices[4];
     int i;
     for (i = 0; i < 4; i++) {
-        vertices[i].A = static_cast<int>(D_004D53C0.A * 128.0f);
-        vertices[i].R = static_cast<int>(D_004D53C0.R * 128.0f);
-        vertices[i].G = static_cast<int>(D_004D53C0.G * 128.0f);
-        vertices[i].B = static_cast<int>(D_004D53C0.B * 128.0f);
+        vertices[i].A = static_cast<int>(kGraphBackColor.A * 128.0f);
+        vertices[i].R = static_cast<int>(kGraphBackColor.R * 128.0f);
+        vertices[i].G = static_cast<int>(kGraphBackColor.G * 128.0f);
+        vertices[i].B = static_cast<int>(kGraphBackColor.B * 128.0f);
         vertices[i].Uv.z = 1.0f;
     }
     cGraphicsMan::TheGraphicsMan->SetTexture(-1, 0);
@@ -3020,7 +3020,7 @@ void cUnknownGraphMenuItem::render(const tRect& rect)
         D_004A5B80->RenderLineStrip(2, vertices, 0);
     }
     cGraphicsMan::TheGraphicsMan->SetDrawLayer((layer + 2) <? 31);
-    setGraphColour(vertices, 2, D_004D53D0);
+    setGraphColour(vertices, 2, kGraphLineColor);
     for (i = 1; i < NumPoints; i++) {
         float x0 = Points[i - 1].x * scaleX + offsetX;
         float y0 = Points[i - 1].y * scaleY + offsetY;
@@ -3041,7 +3041,7 @@ void cUnknownGraphMenuItem::render(const tRect& rect)
     }
     if (Editing) {
         cGraphicsMan::TheGraphicsMan->SetDrawLayer((layer + 3) <? 31);
-        setGraphColour(vertices, 4, D_004D53E0);
+        setGraphColour(vertices, 4, kGraphCursorColor);
         tRect marker;
         float x = Points[CurrentPoint].x * scaleX + offsetX;
         float y = Points[CurrentPoint].y * scaleY + offsetY;

@@ -38,7 +38,7 @@ typedef struct {
     char Unknown04[0x2C];
 } tUnknownThreadStatus;
 
-extern tUnknown0050A8E8 D_0050A8E8;
+extern tUnknown0050A8E8 sndgs;
 extern tUnknown0050AD00 D_0050AD00;
 extern int D_00512B20[]; // the sound thread
 
@@ -64,11 +64,11 @@ int SNDPLATFORM_restore__Fv(void)
     unsigned int end;
     int i;
 
-    while (D_0050A8E8.Unknown176) {
+    while (sndgs.Unknown176) {
         SNDSYS_leavecritical();
     }
-    end = D_0050A8E8.Unknown180 + 10;
-    while (D_0050A8E8.Unknown180 < end) {
+    end = sndgs.Unknown180 + 10;
+    while (sndgs.Unknown180 < end) {
         SNDSYS_service();
     }
     if (D_0050AD00.Unknown1AA8 >= 0) {

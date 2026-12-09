@@ -9,9 +9,9 @@ int SNDmastervol(int volume)
     int i;
 
     SNDSYS_entercritical();
-    D_0050A8E8.Unknown175 = volume;
-    for (i = 0; i < D_0050A8E8.Unknown17E; i++) {
-        CHANPUB* chan = &D_0050A8E8.chan[i];
+    sndgs.Unknown175 = volume;
+    for (i = 0; i < sndgs.Unknown17E; i++) {
+        CHANPUB* chan = &sndgs.chan[i];
 
         if (chan->status == 1 && chan->handle >= 0) {
             iSNDcalcvol(i);

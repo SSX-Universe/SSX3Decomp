@@ -2,6 +2,84 @@
 #include "_Unknown/cSurfPropCache.h"
 #include "realmem.h"
 
+extern char D_004D5120[];
+extern char D_004FEC50[];
+extern char D_004D5140[];
+extern char D_004FEC10[];
+extern char D_004D5160[];
+extern char D_004FEC90[];
+extern char D_004D5180[];
+extern char D_004FEB70[];
+extern char D_004D51A0[];
+extern char D_004FEBD0[];
+extern char D_004D51C0[];
+extern char D_004FED10[];
+extern char D_004D51E0[];
+extern char D_004FECF0[];
+extern char D_004D5200[];
+extern char D_004FECB0[];
+extern char D_004D5220[];
+extern char D_004FED30[];
+extern char D_004D5240[];
+extern char D_004FEBB0[];
+extern char D_004D5260[];
+extern char D_004FED50[];
+extern char D_004D5280[];
+extern char D_004FEC30[];
+extern char D_004D52A0[];
+extern char D_004FEBD0[];
+extern char D_004D52C0[];
+extern char D_004FECD0[];
+extern char D_004D52E0[];
+extern char D_004FEBF0[];
+extern char D_004D5300[];
+extern char D_004FEB30[];
+extern char D_004D5320[];
+extern char D_004FEB90[];
+extern char D_004D5340[];
+extern char D_004FEC70[];
+extern char D_004D5360[];
+extern char D_004FEB50[];
+
+char* D_004A38A0 = D_004D5120;
+t2Vector* Snow_Packed::PackedSlipFriction = reinterpret_cast<t2Vector*>(D_004FEC50);
+char* D_004A38A8 = D_004D5140;
+t2Vector* Snow_Loose::LooseSlipFriction = reinterpret_cast<t2Vector*>(D_004FEC10);
+char* D_004A38B0 = D_004D5160;
+t2Vector* Snow_Powder::PowderSlipFriction = reinterpret_cast<t2Vector*>(D_004FEC90);
+char* D_004A38B8 = D_004D5180;
+t2Vector* Snow_DeepPowder::DeepPowderSlipFriction = reinterpret_cast<t2Vector*>(D_004FEB70);
+char* D_004A38C0 = D_004D51A0;
+t2Vector* Ice_Surface::IceSlipFriction = reinterpret_cast<t2Vector*>(D_004FEBD0);
+char* D_004A38C8 = D_004D51C0;
+t2Vector* Water_Surface::WaterSlipFriction = reinterpret_cast<t2Vector*>(D_004FED10);
+char* D_004A38D0 = D_004D51E0;
+t2Vector* Slush_Surface::SlushSlipFriction = reinterpret_cast<t2Vector*>(D_004FECF0);
+char* D_004A38D8 = D_004D5200;
+t2Vector* Rock_Surface::RidableRockSlipFriction = reinterpret_cast<t2Vector*>(D_004FECB0);
+char* D_004A38E0 = D_004D5220;
+t2Vector* Rock_WipeOut::WipeoutRockSlipFriction = reinterpret_cast<t2Vector*>(D_004FED30);
+char* D_004A38E8 = D_004D5240;
+t2Vector* Gravel_Surface::GravelSlipFriction = reinterpret_cast<t2Vector*>(D_004FEBB0);
+char* D_004A38F0 = D_004D5260;
+t2Vector* Wood_Surface::WoodSlipFriction = reinterpret_cast<t2Vector*>(D_004FED50);
+char* D_004A38F8 = D_004D5280;
+t2Vector* Metal_Surface::MetalSlipFriction = reinterpret_cast<t2Vector*>(D_004FEC30);
+char* D_004A3900 = D_004D52A0;
+t2Vector* Glass_Surface::IceSlipFriction = reinterpret_cast<t2Vector*>(D_004FEBD0);
+char* D_004A3908 = D_004D52C0;
+t2Vector* Sand_Surface::SandSlipFriction = reinterpret_cast<t2Vector*>(D_004FECD0);
+char* D_004A3910 = D_004D52E0;
+t2Vector* Impassable::ImpassableSlipFriction = reinterpret_cast<t2Vector*>(D_004FEBF0);
+char* D_004A3918 = D_004D5300;
+t2Vector* BlackIce::BlackIceSlipFriction = reinterpret_cast<t2Vector*>(D_004FEB30);
+char* D_004A3920 = D_004D5320;
+t2Vector* Grass::GrassSlipFriction = reinterpret_cast<t2Vector*>(D_004FEB90);
+char* D_004A3928 = D_004D5340;
+t2Vector* Pavement::PavementSlipFriction = reinterpret_cast<t2Vector*>(D_004FEC70);
+char* D_004A3930 = D_004D5360;
+t2Vector* Concrete::ConcreteSlipFriction = reinterpret_cast<t2Vector*>(D_004FEB50);
+
 INCLUDE_ASM("util/surfprop", init__14cSurfPropCache);
 #ifdef SKIP_ASM
 // Fills in every surface's properties: defaults for all, then each surface's own values and slip friction curve.

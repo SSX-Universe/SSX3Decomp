@@ -59,10 +59,47 @@ char D_004A24E0[] = "2";
 char D_004A24E8[] = "save";
 #endif
 
+extern char D_004A2448[];
+extern const char D_0046F598[];
+extern const char D_0046F5B8[];
+extern const char D_0046F5D0[];
+extern const char D_0046F5E0[];
+extern const char D_0046F5F0[];
+extern const char D_0046F608[];
+extern const char D_0046F618[];
+extern const char D_0046F630[];
+extern const char D_0046F648[];
+extern const char D_0046F660[];
+extern const char D_0046F670[];
+extern const char D_0046F688[];
+extern const char D_0046F6A0[];
+extern const char D_0046F6B8[];
+extern const char D_0046F6D0[];
+extern const char D_0046F6E8[];
+extern const char D_0046F700[];
+extern const char D_0046F718[];
+extern const char D_0046F730[];
+extern const char D_0046F748[];
+extern const char D_0046F760[];
+extern const char D_0046F770[];
+extern const char D_0046F788[];
+extern const char D_0046F7A0[];
+extern const char D_0046F7B8[];
+extern const char D_0046F7C8[];
+extern const char D_0046F7D8[];
+extern char D_004A2450[];
+extern const char D_0046F7E8[];
+extern char D_004A2458[];
+extern const char D_0046F7F8[];
+extern char D_004A2460[];
+extern const char D_0046F808[];
+const char* gPauseOptionStrings[14] = {D_004A2448, D_0046F598, D_0046F5B8, D_0046F5D0, D_0046F5E0, D_0046F5F0, D_0046F608, D_0046F618, D_0046F630, D_0046F648, D_0046F660, D_0046F670, D_0046F688, D_0046F5F0};
+const char* gPauseHelpStrings[14] = {D_004A2448, D_0046F6A0, D_0046F6B8, D_0046F6D0, D_0046F6E8, D_0046F700, D_0046F608, D_0046F718, D_0046F730, D_0046F748, D_0046F760, D_0046F770, D_0046F788, D_0046F7A0};
+const char* gMenuItemIcons[14] = {D_0046F7B8, D_0046F7C8, D_0046F7D8, D_004A2450, D_0046F7E8, D_004A2458, D_004A2458, D_0046F7D8, D_004A2458, D_004A2458, D_0046F7F8, D_004A2460, D_0046F808, D_004A2458};
+
 INCLUDE_ASM("fe/ovstatepause", onCreateScreen__21cOVTemplate_PauseMenu);
 #ifdef SKIP_ASM
 // The menu entry texts by option, and the entry the menu was last on (both unnamed).
-extern const char* gPauseOptionStrings[];
 
 void cOVTemplate_PauseMenu::onCreateScreen()
 {
@@ -125,7 +162,6 @@ void cOVTemplate_PauseMenu::onCreateScreen()
 
 INCLUDE_ASM("fe/ovstatepause", onGainTransition__21cOVTemplate_PauseMenub);
 #ifdef SKIP_ASM
-extern const char* gMenuItemIcons[]; // the pause menu icon names (see docs/unnamed_symbols.md)
 
 // Once per screen, shows only the icons of the menu's options and stacks them 40 units apart.
 bool cOVTemplate_PauseMenu::onGainTransition(bool gained)
@@ -161,28 +197,28 @@ bool cOVTemplate_PauseMenu::onGainTransition(bool gained)
 
 INCLUDE_ASM("fe/ovstatepause", onGainFocus__21cOVTemplate_PauseMenuP8cUIState);
 #ifdef SKIP_ASM
-// The pause menu's text colours and the byte holding the highlighted line; the real names aren't known.
-extern const tARGB D_004C8AE8;
-extern const tARGB D_004C8AF8;
-extern const tARGB D_004C8B08;
-extern const tARGB D_004C8B18;
+// The pause menu's text colours (PSP names), and the byte holding the highlighted line.
+extern const tARGB kTEXTCOLOR_HIGHLIGHTED_LOCKED;
+extern const tARGB kTEXTCOLOR_HIGHLIGHTED;
+extern const tARGB kTEXTCOLOR_REGULAR_LOCKED;
+extern const tARGB kTEXTCOLOR_REGULAR;
 
 // PSP free functions, inline on the PS2.
 static inline void setWidgetHiliteColor(cUIText* text, bool second)
 {
     if (second) {
-        text->setColour(D_004C8AF8);
+        text->setColour(kTEXTCOLOR_HIGHLIGHTED);
     } else {
-        text->setColour(D_004C8AE8);
+        text->setColour(kTEXTCOLOR_HIGHLIGHTED_LOCKED);
     }
 }
 
 static inline void setWidgetUnHiliteColor(cUIText* text, bool second)
 {
     if (second) {
-        text->setColour(D_004C8B18);
+        text->setColour(kTEXTCOLOR_REGULAR);
     } else {
-        text->setColour(D_004C8B08);
+        text->setColour(kTEXTCOLOR_REGULAR_LOCKED);
     }
 }
 
@@ -283,7 +319,6 @@ INCLUDE_RODATA("fe/ovstatepause", D_0046F860);
 INCLUDE_ASM("fe/ovstatepause", onWidgetEvent__21cOVTemplate_PauseMenuP8cUIThingUi);
 #ifdef SKIP_ASM
 // The pause menu's help text names by option (unnamed).
-extern const char* gPauseHelpStrings[];
 
 // Runs the chosen option, resumes on back, and updates the colours, icon and help text on highlight changes.
 void cOVTemplate_PauseMenu::onWidgetEvent(cUIThing* widget, unsigned int event)
@@ -414,7 +449,6 @@ bool cOVTemplate_PauseMenu::onInputBegin(cUIInput* pInput)
 INCLUDE_ASM("fe/ovstatepause", setPDAIconColor__21cOVTemplate_PauseMenuib);
 #ifdef SKIP_ASM
 // The pause menu icons' names (see docs/unnamed_symbols.md).
-extern const char* gMenuItemIcons[];
 
 // Plays an icon's selected frame, or puts the playing thread back on its resting frame.
 void cOVTemplate_PauseMenu::setPDAIconColor(int icon, bool selected)
@@ -671,7 +705,7 @@ void cOVState_PAUSE_OPTIONS::onCreateScreen()
         cUIText* talk = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("EATalk")));
         if (talk) {
             talk->setUseStaticColour(true);
-            talk->mStaticColour = D_004C66C8;
+            talk->mStaticColour = gStaticColour;
             talk->setStatic(true);
             talk->setVisible(false);
         }

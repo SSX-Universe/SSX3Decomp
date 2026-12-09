@@ -517,10 +517,10 @@ void cFEStateRuleSelect::updateMenuColor()
         if (listBox && text) {
             if (mcRuleConflictRefTable[listBox->getMiscData()] > 0) {
                 text->setUseStaticColour(true);
-                text->mStaticColour = D_004C66C8;
+                text->mStaticColour = gStaticColour;
                 text->setStatic(true);
                 listBox->setUseStaticColour(true);
-                listBox->mStaticColour = D_004C66C8;
+                listBox->mStaticColour = gStaticColour;
                 listBox->setStatic(true);
             } else {
                 text->setUseStaticColour(false);

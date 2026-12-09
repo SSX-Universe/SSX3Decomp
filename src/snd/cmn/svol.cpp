@@ -12,7 +12,7 @@ int SNDvol(int handle, int volume)
     if (voice >= 0) {
         chan = -1;
         while (iSNDpatchkey(voice, &chan)) {
-            CHANPUB* c = &D_0050A8E8.chan[chan];
+            CHANPUB* c = &sndgs.chan[chan];
 
             c->fadePer100Hz = 0;
             if (c->programmedVol == volume << 16) {

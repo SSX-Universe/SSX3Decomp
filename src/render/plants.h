@@ -37,9 +37,7 @@ public:
     static float m_BranchFrequency2;
     static float m_SwayDirection;
     static float m_BranchDirection;
+    static t4Matrix m_meshDeformationMatrixList[8]; // the sway matrices getDeformationMatrix picks from
 };
-
-// The eight sway matrices (see docs/unnamed_symbols.md).
-extern t4Matrix D_00504D80[8];
 
 #endif /* RENDER_PLANTS_H */

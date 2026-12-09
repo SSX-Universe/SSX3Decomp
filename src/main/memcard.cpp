@@ -10,6 +10,25 @@
 #include "be/be.h"
 #include "be/beintsavefile.h"
 #include "be/beintplayer.h"
+#include "main/gamemodeman.h"
+
+cGameModeMan* cGameModeHandler::pManager = 0;
+cMCOverlayManager* cMCOverlayManager::instance = 0;
+bool cMCOverlayManager::mSaveInProgress = false;
+
+#ifndef SKIP_ASM
+// This unit's .sdata string literals, for its functions linked from asm.
+char D_004A2C80[] = "%s-%s*";
+char D_004A2C88[] = "%s%d";
+char D_004A2C90[] = "Free";
+char D_004A2C98[] = "%d %s";
+char D_004A2CA0[] = "Total";
+char D_004A2CA8[] = "REP";
+char D_004A2CB0[] = "GAM";
+char D_004A2CB8[] = "SET";
+char D_004A2CC0[] = "";
+char D_004A2CC8[] = "";
+#endif
 
 INCLUDE_ASM("main/memcard", getManager__17cMCOverlayManager);
 #ifdef SKIP_ASM

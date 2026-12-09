@@ -19,17 +19,17 @@ typedef struct {
     tUnknown0050A8E8Entry* Unknown1F0;
 } tUnknown0050A8E8;
 
-extern tUnknown0050A8E8 D_0050A8E8;
+extern tUnknown0050A8E8 sndgs;
 
 void func_003C8E28(int voice, int channel, int value);
 
 int func_003C5068(int index, int value)
 {
-    tUnknown0050A8E8Entry* entry = &D_0050A8E8.Unknown1F0[index];
+    tUnknown0050A8E8Entry* entry = &sndgs.Unknown1F0[index];
     if (entry->Unknown24 & 4) {
         int i;
         for (i = 0; i < entry->Unknown23; i++) {
-            func_003C8E28(entry->Unknown04[i] - (D_0050A8E8.Unknown30 + D_0050A8E8.Unknown2F), i, value);
+            func_003C8E28(entry->Unknown04[i] - (sndgs.Unknown30 + sndgs.Unknown2F), i, value);
         }
         return 0;
     }

@@ -93,9 +93,9 @@ INCLUDE_ASM("visualfx/renderstateman", update__15cRenderStateMan19eRenderStateQu
 #ifdef SKIP_ASM
 // A cRenderStateMan static that only update uses (the name isn't known; see docs/unnamed_symbols.md):
 extern float D_004A3B70; // the share of the new irradiance blended in each update
-// D_004FAB20, D_004FAB40: the colours an airborne rider starts from (set up by func_002F6B88).
-extern tARGB D_004FAB20;
-extern tARGB D_004FAB40;
+// kDefaultGroundColour, kDefaultLightMapColour: the colours an airborne rider starts from (set up by func_002F6B88).
+extern tARGB kDefaultGroundColour;
+extern tARGB kDefaultLightMapColour;
 
 // Queries the world painter for this view at (x, y, z), then for a player view follows the ground (or landing)
 // patch's colour and blends the lighting towards the tunnel or the patch-lit irradiance.
@@ -133,8 +133,8 @@ void cRenderStateMan::update(eRenderStateQueryId id, float x, float y, float z)
     tARGB colour;
     tARGB lightMapColour;
     if (rider->getMotionState() == MS_Air) {
-        colour = D_004FAB20;
-        lightMapColour = D_004FAB40;
+        colour = kDefaultGroundColour;
+        lightMapColour = kDefaultLightMapColour;
         float blend = 0.02f;
         cAirPredictor* air = rider->AirPredictor;
         if (air->isSimDone()) {
@@ -160,7 +160,7 @@ void cRenderStateMan::update(eRenderStateQueryId id, float x, float y, float z)
         m_doColourReset = true;
     } else if (patch == 0 || !cWorld::getTheWorld()->isValid(patch)) {
         m_doColourReset = true;
-        m_state[id].blendToColour(tARGB(0.0f, 1.0f, 1.0f, 1.0f), D_004FAB40, false);
+        m_state[id].blendToColour(tARGB(0.0f, 1.0f, 1.0f, 1.0f), kDefaultLightMapColour, false);
     } else if (rider->getMotionState() == MS_Railslide) {
         m_doColourReset = true;
     } else {
@@ -184,8 +184,8 @@ void cRenderStateMan::update(eRenderStateQueryId id, float x, float y, float z)
 
 INCLUDE_ASM("visualfx/renderstateman", calculatePatchColour__15cRenderStateManP12tPatchRecordffR5tARGBT4);
 #ifdef SKIP_ASM
-// D_004FAB00: a colour the static initialiser sets up (func_002F6B88).
-extern tARGB D_004FAB00;
+// ColourScale: a colour the static initialiser sets up (func_002F6B88).
+extern tARGB ColourScale;
 
 // Samples a patch's base texture and light map at (u, v) and gives the lit colour and the light map's share of it.
 void cRenderStateMan::calculatePatchColour(tPatchRecord* patch, float u, float v, tARGB& colour, tARGB& lightMapColour)
@@ -214,7 +214,7 @@ void cRenderStateMan::calculatePatchColour(tPatchRecord* patch, float u, float v
         }
     }
     float scale = lightMap.A * 2.0f;
-    colour = (base - lightMap) * D_004FAB00 * scale;
+    colour = (base - lightMap) * ColourScale * scale;
     lightMapColour = tARGB(colour.A / base.A, colour.R / base.R, colour.G / base.G, colour.B / base.B);
     colour.A = 0.5f;
     lightMapColour.A = 0.5f;

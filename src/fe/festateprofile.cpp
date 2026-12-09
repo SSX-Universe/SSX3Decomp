@@ -216,7 +216,7 @@ void cFEStateProfileLoad::displayOn()
     for (int i = 1, slot = 0; i < 7; i++, slot++) {
         sprintf(name, "player%d", i);
         text = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32(name)));
-        text->mStaticColour = D_004C66C8;
+        text->mStaticColour = gStaticColour;
         if (!manager->mpMemCard->HasFileName(slot) && !manager->mpMemCard->IsFileSlotDisabled(slot) &&
             manager->mpMemCard->IsFormatted()) {
             manager->mpMemCard->GetTitleString(slot, mTitle);

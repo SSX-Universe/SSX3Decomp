@@ -4,16 +4,16 @@
 #include "visualfx/renderstateman.h"
 #include "render/graphicsman.h"
 
-// The flare colours (bss, unnamed; set up by the static initialiser func_002F6B88).
-extern tARGB D_004FAB80;
-extern tARGB D_004FABA0;
-extern tARGB D_004FABC0;
-extern tARGB D_004FABE0;
-extern tARGB D_004FAC00;
-extern tARGB D_004FAC20;
-extern tARGB D_004FAC40;
-extern tARGB D_004FAC60;
-extern tARGB D_004FAC80;
+// The flare colours (PSP names; set up by the static initialiser func_002F6B88).
+extern tARGB kLens0Colour;
+extern tARGB kLens1Colour;
+extern tARGB kLens2Colour;
+extern tARGB kLens3Colour;
+extern tARGB kLens4Colour;
+extern tARGB kLens5Colour;
+extern tARGB kLens6Colour;
+extern tARGB kLens7Colour;
+extern tARGB kLens8Colour;
 
 INCLUDE_ASM("visualfx/sunfx", __8cSunHalo);
 #ifdef SKIP_ASM
@@ -36,55 +36,55 @@ void cSunHalo::InitLens()
     mSunLens[0].mType = 1;
     mSunLens[0].mPosition = 1.3f;
     mSunLens[0].mScale = 0.04f;
-    mSunLens[0].mColor = D_004FAB80;
+    mSunLens[0].mColor = kLens0Colour;
     mNumLens++;
 
     mSunLens[1].mType = 3;
     mSunLens[1].mPosition = 0.5954133f;
     mSunLens[1].mScale = 0.03453768f;
-    mSunLens[1].mColor = D_004FABA0;
+    mSunLens[1].mColor = kLens1Colour;
     mNumLens++;
 
     mSunLens[2].mType = 0;
     mSunLens[2].mPosition = 0.5f;
     mSunLens[2].mScale = 0.2f;
-    mSunLens[2].mColor = D_004FABC0;
+    mSunLens[2].mColor = kLens2Colour;
     mNumLens++;
 
     mSunLens[3].mType = 2;
     mSunLens[3].mPosition = 0.2f;
     mSunLens[3].mScale = 0.02507705f;
-    mSunLens[3].mColor = D_004FABE0;
+    mSunLens[3].mColor = kLens3Colour;
     mNumLens++;
 
     mSunLens[4].mType = 0;
     mSunLens[4].mPosition = 0.0f;
     mSunLens[4].mScale = 0.04f;
-    mSunLens[4].mColor = D_004FAC00;
+    mSunLens[4].mColor = kLens4Colour;
     mNumLens++;
 
     mSunLens[5].mType = 0;
     mSunLens[5].mPosition = -0.5141516f;
     mSunLens[5].mScale = 0.06998096f;
-    mSunLens[5].mColor = D_004FAC20;
+    mSunLens[5].mColor = kLens5Colour;
     mNumLens++;
 
     mSunLens[6].mType = 1;
     mSunLens[6].mPosition = -0.40145567f;
     mSunLens[6].mScale = 0.03011895f;
-    mSunLens[6].mColor = D_004FAC40;
+    mSunLens[6].mColor = kLens6Colour;
     mNumLens++;
 
     mSunLens[7].mType = 3;
     mSunLens[7].mPosition = -0.61608493f;
     mSunLens[7].mScale = 0.04f;
-    mSunLens[7].mColor = D_004FAC60;
+    mSunLens[7].mColor = kLens7Colour;
     mNumLens++;
 
     mSunLens[8].mType = 1;
     mSunLens[8].mPosition = -1.0f;
     mSunLens[8].mScale = 0.02068922f;
-    mSunLens[8].mColor = D_004FAC80;
+    mSunLens[8].mColor = kLens8Colour;
     mNumLens++;
 }
 #endif

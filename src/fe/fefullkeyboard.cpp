@@ -1370,10 +1370,10 @@ bool cKeyboardPopup::onGainTransition(bool gain)
 INCLUDE_ASM("fe/fefullkeyboard", redrawScreen__14cKeyboardPopup);
 #ifdef SKIP_ASM
 // Key text and background colours (the text ones are declared again with SetNameForKey).
-extern tARGB D_004C67B8;
-extern tARGB D_004C67C8;
-extern tARGB D_004C67E8;
-extern tARGB D_004C67F8;
+extern tARGB gtStaticColor;
+extern tARGB gtNotStatic;
+extern tARGB gtSelectedKey;
+extern tARGB gtNonSelectedKey;
 
 // Relabels every key for the shift and caps state and highlights the current one.
 void cKeyboardPopup::redrawScreen()
@@ -1405,9 +1405,9 @@ void cKeyboardPopup::redrawScreen()
             if (text) {
                 text->setAsciiString(character);
                 if (!allowSelection(i, 0)) {
-                    text->setColour(D_004C67B8);
+                    text->setColour(gtStaticColor);
                 } else {
-                    text->setColour(D_004C67C8);
+                    text->setColour(gtNotStatic);
                 }
             }
         }
@@ -1421,7 +1421,7 @@ void cKeyboardPopup::redrawScreen()
                     background->setVisible(true);
                 }
             } else {
-                background->setColour(D_004C67F8);
+                background->setColour(gtNonSelectedKey);
                 background->setVisible(true);
             }
         }
@@ -1429,7 +1429,7 @@ void cKeyboardPopup::redrawScreen()
     getObjName(miCurrentKey, name, true);
     cUIThing* current = mpScreen->getObjectByHashName(GetHashValue32(name));
     if (current) {
-        current->setColour(D_004C67E8);
+        current->setColour(gtSelectedKey);
     }
 }
 #endif
@@ -1457,8 +1457,8 @@ INCLUDE_RODATA("fe/fefullkeyboard", D_004667D8);
 INCLUDE_ASM("fe/fefullkeyboard", SetNameForKey__14cKeyboardPopupP7cUITexti);
 #ifdef SKIP_ASM
 // Greyed-out and normal key text colours.
-extern tARGB D_004C67B8;
-extern tARGB D_004C67C8;
+extern tARGB gtStaticColor;
+extern tARGB gtNotStatic;
 
 // Labels a key's text widget: grey when it can't be picked, with the named keys and the digit row.
 void cKeyboardPopup::SetNameForKey(cUIText* pText, int key)
@@ -1467,9 +1467,9 @@ void cKeyboardPopup::SetNameForKey(cUIText* pText, int key)
         return;
     }
     if (!allowSelection(key, 0)) {
-        pText->setColour(D_004C67B8);
+        pText->setColour(gtStaticColor);
     } else {
-        pText->setColour(D_004C67C8);
+        pText->setColour(gtNotStatic);
     }
     switch (key) {
     case eKeyboard_BACKSPACE:
@@ -1477,11 +1477,11 @@ void cKeyboardPopup::SetNameForKey(cUIText* pText, int key)
         break;
     case eKeyboard_CAPS:
         pText->setUnicodeStringByID(GetHashValue32("kT_POPUPKeyboardCapsLock"));
-        pText->setColour(D_004C67C8);
+        pText->setColour(gtNotStatic);
         break;
     case eKeyboard_LSHIFT:
         pText->setUnicodeStringByID(GetHashValue32("kT_POPUPKeyboardShift"));
-        pText->setColour(D_004C67C8);
+        pText->setColour(gtNotStatic);
         break;
     case eKeyboard_CLEAR:
         pText->setUnicodeStringByID(GetHashValue32("kT_POPUPKeyboardClear"));

@@ -281,33 +281,33 @@ cAvalanche::~cAvalanche()
 
 INCLUDE_ASM("visualfx/avalanche", init__10cAvalanche);
 #ifdef SKIP_ASM
-// The debug line and marker vertices (unnamed; see docs/unnamed_symbols.md).
-extern tBxVertex D_004D5B70[2048];
-extern tBxVertex D_004EDB70[32];
+// The debug line and marker vertices (PSP names).
+extern tBxVertex vertlist[2048];
+extern tBxVertex collisionvertlist[64];
 
 void cAvalanche::init()
 {
     // Every other line vertex is black.
     for (int i = 0; i < 2048; i++) {
-        D_004D5B70[i].a = 255;
+        vertlist[i].a = 255;
         int shade = (i & 1) ? 255 : 0;
-        D_004D5B70[i].r = shade;
-        D_004D5B70[i].g = shade;
-        D_004D5B70[i].b = shade;
-        D_004D5B70[i].one = 1.0f;
-        D_004D5B70[i].pad = 0.0f;
-        D_004D5B70[i].u = 0.0f;
-        D_004D5B70[i].v = 0.0f;
+        vertlist[i].r = shade;
+        vertlist[i].g = shade;
+        vertlist[i].b = shade;
+        vertlist[i].one = 1.0f;
+        vertlist[i].pad = 0.0f;
+        vertlist[i].u = 0.0f;
+        vertlist[i].v = 0.0f;
     }
     for (int j = 0; j < 32; j++) {
-        D_004EDB70[j].a = 255;
-        D_004EDB70[j].r = 255;
-        D_004EDB70[j].g = 255;
-        D_004EDB70[j].b = 0;
-        D_004EDB70[j].one = 1.0f;
-        D_004EDB70[j].pad = 0.0f;
-        D_004EDB70[j].u = 0.0f;
-        D_004EDB70[j].v = 0.0f;
+        collisionvertlist[j].a = 255;
+        collisionvertlist[j].r = 255;
+        collisionvertlist[j].g = 255;
+        collisionvertlist[j].b = 0;
+        collisionvertlist[j].one = 1.0f;
+        collisionvertlist[j].pad = 0.0f;
+        collisionvertlist[j].u = 0.0f;
+        collisionvertlist[j].v = 0.0f;
     }
     m_numNodes = 0;
     memset(m_nodeList, 0, sizeof(m_nodeList));
@@ -889,13 +889,13 @@ void tActiveAvalancheNode::renderLines()
                                         0.0f),
                                m_node->m_history[i].m_rs * ((2.0f * EA::Math::kPi / 3.0f) * (1.0f / 255.0f)));
             rotation.setOffset(position);
-            D_004D5B70[i].r = m_node->m_history[i].m_r;
-            D_004D5B70[i].g = m_node->m_history[i].m_g;
-            D_004D5B70[i].b = m_node->m_history[i].m_b;
-            D_004D5B70[i].p = position;
+            vertlist[i].r = m_node->m_history[i].m_r;
+            vertlist[i].g = m_node->m_history[i].m_g;
+            vertlist[i].b = m_node->m_history[i].m_b;
+            vertlist[i].p = position;
         }
         cGraphicsMan::TheGraphicsMan->RenderLineStrip(static_cast<int>(m_node->m_life),
-                                                      reinterpret_cast<const tUnknownMenuVertex*>(D_004D5B70), 0);
+                                                      reinterpret_cast<const tUnknownMenuVertex*>(vertlist), 0);
     }
     cGraphicsMan::TheGraphicsMan->PopDrawState();
 }
@@ -927,17 +927,17 @@ void tActiveAvalanche::render()
         return;
     }
     for (int c = 0; c < m_avalanche->m_numCollisions; c++) {
-        D_004EDB70[c * 2].p = m_avalanche->m_collisions[c].m_inst->m_fmTransform.getOffset();
-        D_004EDB70[c * 2].r = m_avalanche->m_collisions[c].m_time < m_currTime ? 255 : 0;
-        D_004EDB70[c * 2].g = m_currTime <= m_avalanche->m_collisions[c].m_time ? 255 : 0;
-        D_004EDB70[c * 2 + 1].p = SSXApp->getGame()->getAI()->getRider(0)->getPosition();
-        D_004EDB70[c * 2 + 1].r = m_avalanche->m_collisions[c].m_time < m_currTime ? 255 : 0;
-        D_004EDB70[c * 2 + 1].g = m_currTime <= m_avalanche->m_collisions[c].m_time ? 255 : 0;
+        collisionvertlist[c * 2].p = m_avalanche->m_collisions[c].m_inst->m_fmTransform.getOffset();
+        collisionvertlist[c * 2].r = m_avalanche->m_collisions[c].m_time < m_currTime ? 255 : 0;
+        collisionvertlist[c * 2].g = m_currTime <= m_avalanche->m_collisions[c].m_time ? 255 : 0;
+        collisionvertlist[c * 2 + 1].p = SSXApp->getGame()->getAI()->getRider(0)->getPosition();
+        collisionvertlist[c * 2 + 1].r = m_avalanche->m_collisions[c].m_time < m_currTime ? 255 : 0;
+        collisionvertlist[c * 2 + 1].g = m_currTime <= m_avalanche->m_collisions[c].m_time ? 255 : 0;
     }
     int depthTest = graphics->CurrentDrawState()->depthTestMode();
     graphics->CurrentDrawState()->depthTestMode(2);
-    graphics->RenderLineStrip(m_avalanche->m_numCollisions, reinterpret_cast<const tUnknownMenuVertex*>(D_004EDB70),
-                              0);
+    graphics->RenderLineStrip(m_avalanche->m_numCollisions,
+                              reinterpret_cast<const tUnknownMenuVertex*>(collisionvertlist), 0);
     graphics->CurrentDrawState()->depthTestMode(depthTest);
 }
 #endif

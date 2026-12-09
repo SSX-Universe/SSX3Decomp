@@ -59,8 +59,6 @@ n- `0x00441138`, `0x00441188`: the string table paths (`const char*[]`) and thei
 - `D_00495FC0`, `D_004960C0` (unsigned char[256] each, dirtysock/tags): the high and low hex digit of every byte value; TagFieldSetBinary uses them.
 
 - `D_00459D70` (const char*[6], ai/riderhandler): the eMotionState names read by cRiderHandler::_getMotionStateName; a file-static array in the PSP build (0x18 bytes before ControlStateNames, no symbol).
-- `D_00504FB8` (float[], eamath.h): the sine table behind cSinCosTable::sincos (512 steps per turn, cosine 128 entries on); the PSP build reaches it through a relocation only.
-- `D_004FFAC0` (t4Matrix, bss, object/flexrailnode): the spline basis `cFlexRailNode::updateMat` multiplies the control points by (filled by a static initialiser). Candidate PSP name `CatmullRom` (the PSP map's only 0x40 data symbol of that kind, but its data addresses are shifted, so it is not confirmed).
 
 | # | Symbol | Address | Seen in | Note |
 |---|---|---|---|---|
@@ -82,9 +80,6 @@ n- `0x00441138`, `0x00441188`: the string table paths (`const char*[]`) and thei
 | 24 | `D_004875C0` | 0x004875C0 | `cCrowdRender2D_init__Fv` | String "data/textures/crwd.ssh": the crowd texture file. |
 | 25 | `D_004875D8` | 0x004875D8 | `cCrowdRender2D_constructCrowdAnim2D__FPv` | String "cCrowdAnim2D": memory allocation tag. |
 | 27 | `D_0048DAF8` | 0x0048DAF8 | `md5_finish` | MD5 padding block (0x80 then zeros): `pad`, static in `md5_finish`. Already matched as a local static; it only needs the data split. |
-| 56 | `D_004D53C0` | 0x004D53C0 | `render__21cUnknownGraphMenuItemRC5tRect` (util/menu) | `tARGB` in `.bss`: the graph menu item's plot box colour. |
-| 57 | `D_004D53D0` | 0x004D53D0 | `render__21cUnknownGraphMenuItemRC5tRect` (util/menu) | `tARGB` in `.bss`: the graph menu item's curve colour. |
-| 58 | `D_004D53E0` | 0x004D53E0 | `render__21cUnknownGraphMenuItemRC5tRect` (util/menu) | `tARGB` in `.bss`: the graph menu item's edit marker colour. |
 | 59 | `D_00477F30` | 0x00477F30 | `renderRank__13cOVStateHUD1PPCQ213cOVStateHUD1P7tHUDDefPQ213cOVStateHUD1P13tHUDRiderInfoi` (fe/ovstatehud) | `cOVStateHUD1P::tHUDDef[9]` in `.data`: the place elements (digits 1-6, ordinal suffix, slash, rider count). |
 | 60 | `D_004A21C8` | 0x004A21C8 | `renderUberChar__13cOVStateHUD1PPCQ213cOVStateHUD1P7tHUDDefPQ213cOVStateHUD1P13tHUDRiderInfoiiR8t2VectorRC8t2Vectorii` (fe/ovstatehud) | `const char*` in `.sdata` pointing at "UBERSUPER", the HUD word renderUberChar draws one letter of. |
 - `D_0045A2F8` (be/belibrary rodata): two {event, score table slot} pairs for each location 0-16, read by `cBELibrary::getScoreType`.
@@ -130,7 +125,6 @@ n- `0x00441138`, `0x00441188`: the string table paths (`const char*[]`) and thei
 - `0x002F1A08` `func_002F1A08(void*)` (visualfx/attachedemitterfx): update on the object at cRider+0x88C, called by cRider::updateSplitMiscFX.
 - `0x002ECF78` `func_002ECF78(void*)`: update on the object at cRider+0x890, called by cRider::updateSplitMiscFX.
 - `D_00441258` (fe/feasyncfile): three `const char*` path prefixes (0x4613D8, 0x4613E8, 0x4613F8) of the single-peak pictures `cFEAsyncManager::Load1PeakPic` loads (".ssh" appended). Real name unknown.
-- `D_004C66C8` (ui/uitext): a `tARGB`, the static and disabled colour a new `cUIText` starts with. No name known.
 - `D_004A17C0` (fe/festatetitle, small data int at 0x4A17C0): frames `cFEStateTitle::onGainTransition` counts down before it focuses "Menu0000" and shows "tReal". Real name unknown.
 - `D_004A5598` (gp+0x24A8): the tWorldPainterRegionType cWorldLightMan asks cWorldPainterMan::getQuery about.
 
@@ -146,7 +140,6 @@ n- `0x00441138`, `0x00441188`: the string table paths (`const char*[]`) and thei
 - func_0028F200__9cSSXAudio (sound, cSSXAudio member): cReplay::startReplay calls it for a replay that is neither instant nor silent.
 - func_00258870 (network/gamecomm, cGameComm member (int ticks, int flags)): arms the link timeout; cGameComm::setState passes 1800 or 3600 frames.
 - func_0031AD18: called when the game comm becomes active (GameActive); clears a flag (D_004A3ED0 per another decomp, unverified).
-- `D_004C66C8` is also the static colour a new `cUIListBox` starts with.
 
 - main/gamerender: `cGame::func_00244328()` / `func_00244330()` return cGame +0x38 / +0x3C;
   `cGame::func_00244888()` updates the view manager's stream focus and, the first time the stream isn't ready, sets
@@ -219,13 +212,11 @@ n- `0x00441138`, `0x00441188`: the string table paths (`const char*[]`) and thei
   the PS2; update and gainFocus pass it.
 - visualfx/transitionman: `D_004A3B1C` is the small-data word cTransitionObj::operator new returns when all four buffers
   are in use (zero in the data; the PSP asserts there, then loads a global too).
-- intersect/tree: `D_004FF640`, eight t4Vectors that `SphereTree::init` copies into `axis`.
 - `0x001567B8` `cBEProfileLib::func_001567B8(int)`: calls func_00151600(record, index, argument) on each of the ten character records of a profile row (cBELibrary::newProfile passes 1; loadData calls it too).
 - `func_0028F2C0` (cSSXAudio member, sound/ssxmusic): cReplay::stopReplay calls it when leaving a normal (not auto or instant) replay.
 - ai/control/handplantcontrol: `D_00459FC8` is [eHandplantMode][eHandplantType] pairs of (tAIAnimID, int unknown); gainFocus reads
   the animation id.
 - replay/playbackman: `D_004A3410` (directory string pointer) and `D_004A3418` (path format pointer), used by the cPlaybackMan constructor to open playback.big.
-- visualfx/avalanche: `D_004D5B70` (2048 tBxVertex, line vertices) and `D_004EDB70` (32 tBxVertex), set up by `cAvalanche::init`.
 - `D_004A3AFC` (visualfx/splashfx.h): state of the effects' random stream used by the inline `FXRand`.
 - `func_003E1530(handle)` (EA STREAM library, declared in world/streamman.h): cStreamMan::update treats nonzero as the queued file being finished.
 - `func_0014ABE0` (called by the cBELibrary constructor between the score and mission interfaces' getThis): creates a back-end interface the PSP build doesn't have (probably the extra eBE_Interface entry 9).
@@ -245,7 +236,6 @@ n- `0x00441138`, `0x00441188`: the string table paths (`const char*[]`) and thei
 - `func_001D4F90__19cFEStateRewardsRoomiP8cUIThing` (fe/festaterewards): called by onWidgetCreate for the "txtmdl_0".."txtmdl_5" widgets with a reward type; reads the user's owned-reward count for that type from the reward interface and writes it as text.
 - fe/festateoptions: the options screen methods vibratePad, displayPadConfig, updateWidget and saveOptionPrompt are PSP names placed by body.
 - `D_00440FA0` (fe/festatecharsetup): const char*[6] {"pic1".."pic6"}, the character picture widget names of cFEStateCheatCharSelect::onWidgetCreate.
-- `D_004C66B8` (fe/festatecharsetup): a t3Vector set at start-up to (130, 166, 0), given to the first cheat character picture with setSize.
 
 - `D_004A5950`: a tAnimID that means no animation (cRiderAnimBase::getAIAnimFrame compares it as a word).
 
@@ -353,7 +343,6 @@ n- `0x00441138`, `0x00441188`: the string table paths (`const char*[]`) and thei
 - fe/ovstatemap: `cSSXAudio::func_0028F5B8` / `func_0028F678(int)` are called as the world map gains focus and closes; `D_004A26E8` is the transport overlay's screen name.
 - sound/ssxmusic: the unnamed cSSXAudio music helpers declared under "Music helpers" in sound/ssxaudio.h; `cMusicSys::func_002B3AC0`, and vtable slot 4 (+0x20, `unknownSlot4`), which sends a music event.
 - fe/festatecharsetup: `func_00183DE0__17cFEStateUberTrick` (the uber trick screen's list setup; it had been named cWScriptMan_checkGate, which is wrong: it is called by that screen's onGainTransition and buy popup), `func_00183B08`/`func_00183C08` (show the "choose" or "custom" help), `func_00184780` (shows btext5 and ps2sq), `func_00183D08` (sizes a bar picture from its cTextureElement).
-- `D_004C66A8` (fe/festatecharsetup): the cheat character pictures' unfocused size, next to D_004C66B8.
 - fe/festateruleselect: `cFEStateBraggingRights::func_00194440(cUIState*, unsigned int)` handles popup 0x838 on the online path.
 - render/ps2graphicsman cPS2GraphicsMan: `func_0037BD98` (11 ints/bools) sets the display up from one tDisplayMode's values (SetDisplayMode(int) passes the mode's 0x80-0x98 words, 0, two flags from 0x9C and 0xA0); `func_0037D090` forwards a texture's TEX1 filtering to cPS2TexMan::func_00369130. render/bxps2tex cPS2TexMan: `func_00367BC0(int)` frees a texture's slot, memory blocks and data (cPS2GraphicsMan::RemoveTexture).
 - main/memcard: `cMCOverlayManager::func_0023D7A8` is true when the last device state, ignoring bits 4 and 0x10, has an error that has not been acknowledged.
@@ -668,7 +657,7 @@ No PSP or July 17 symbol (the retail game never builds a quad tree, so the PSP h
 - `D_00441128` (bonus material, 2026-12-03): the table of the three bonus movie paths (`data\movies\nfsxsell.mpc`, `nflxsell.mpc`, `st3xsell.mpc`) that cFEStateBonusMaterial::onWidgetEvent indexes with the button's misc data.
 - `func_001A34A8__17cFEStateMPCircuit` (0x001A34A8): an empty member called after the circuit list changes (onGainFocus and onWidgetEvent); no PSP counterpart (the PSP build has no cFEStateMPCircuit).
 - `func_0029B818__9cSSXAudioPcRi` (0x0029B818, 2026-12-05, was `AttachAudioBank__9cSSXAudioG11tResourceIDPc`): PS2-only cSSXAudio member that attaches a swap trigger's named bank: sets the bank out-parameter to 3, compares the name with 0x5838 and loads it into slot 3; cWorldTriggerInstance::Update starts the swap sound once it returns 1. Not the PSP's AttachAudioBank(tResourceID, char*) (that one builds a track path from cBENewRaceInterface); `func_00286CA8(tResourceID, char*)`, next to UnAttachAudioBank, is the likelier match for that name. No July 17 string.
-- `SNDSTRMI_create` (0x003B7450, 2026-12-05, was `__Q24RCMP14PspAudioPlayerii`): PS2 SND stream creation, not a constructor: RCMP::PspAudioPlayer is a PSP-only platform class. It takes about nine arguments, clears a 0x138-byte stream record, calls SNDPKTPLAY_create and STREAM_create, registers the stream in the D_0050A0A0 slot table, then calls SNDSTRM_purge, and returns the slot or -9. Neither the PSP map nor July 17 has a name for it (no SNDSTRM_create). The PAL copy (0x003B6FA0) is demoted too.
+- `SNDSTRMI_create` (0x003B7450, 2026-12-05, was `__Q24RCMP14PspAudioPlayerii`): PS2 SND stream creation, not a constructor: RCMP::PspAudioPlayer is a PSP-only platform class. It takes about nine arguments, clears a 0x138-byte stream record, calls SNDPKTPLAY_create and STREAM_create, registers the stream in the sndss slot table, then calls SNDSTRM_purge, and returns the slot or -9. Neither the PSP map nor July 17 has a name for it (no SNDSTRM_create). The PAL copy (0x003B6FA0) is demoted too.
 - `func_002B35A0__9cMusicSysPCciPfi` (0x002B35A0, 2026-12-05, was `func_002B35A0__9cMusicSys`): cMusicSys vtable slot 2 (+0x14, declared as `unknownSlot2`): opens a play-options level, sets its volume control, starts the song with func_002B3838 and closes the level. ssxmusic calls it as unknownSlot2 with a song name, 0xC and the music or ambient volume. No PSP counterpart (no cMusicSys in the PSP build); the July 17 cMusicSys vtable has no slot for it.
 - `func_0028F478__9cSSXAudioPCciPfi` (0x0028F478, 2026-12-05, was `func_0028F478__9cSSXAudio`): cSSXAudio's override of that slot (in _vt$9cSSXAudio$9cMusicSys, delta -0x118): calls cMusicSys::func_002B35A0 with the same arguments, then raises a UI event on the "hud" state when the music volume is above 0. No PSP or July 17 name.
 - `func_0029B818__9cSSXAudioPcRi` (0x0029B818, 2026-12-05, was `AttachAudioBank__9cSSXAudioG11tResourceIDPc`): PS2-only cSSXAudio member that attaches a swap trigger's named bank: sets the bank out-parameter to 3, compares the name with 0x5838 and loads it into slot 3; cWorldTriggerInstance::Update starts the swap sound once it returns 1. Not the PSP's AttachAudioBank(tResourceID, char*) (that one builds a track path from cBENewRaceInterface); that name is on 0x00286CA8, right before UnAttachAudioBank. No July 17 string.
@@ -764,7 +753,7 @@ Still placeholders, with no PSP method that fits (July 17: no cFERider sections)
 - `CamAxisFlip (was D_004C53A0)` (t4Matrix, camera/race/racealgorithms): built by the unit's static initialiser as t4Matrix(0,-1,0,0, 0,0,1,0, 1,0,0,0, 0,0,0,1) (columns), so x = -y, y = z, z = x: a world-to-camera axis swap. camera/camera's cSimpleCamera::updateCamMat, cCamera::updateCamMat and tUnknownFECamera::func_0015E050 load it where a view matrix starts (all three now use it). No PSP name found: the PSP builds it at 0x4D3EA0 in __sti__all_in_one_camera_cpp, but no DWARF variable carries it.
 - `persistentTypeInitializer` (racealgorithms): the static cPersistentTypeInitializer object; the PSP has the type and its constructor but no variable name.
 - bx/appman (w2, 2026-12-04): `0x00319D18` `func_00319D18__Fii(int, int)` is a PS2-only stub (returns 0) that cAppMan::mainLoop calls with (1, 1) after deleting the outgoing module. The signature is inferred from that call. No PSP counterpart (the PSP mainLoop makes no such call), and no July 17 name.
-- SND globals (2026-12-04): `0x0050A8E8` `D_0050A8E8` is the sound system's SNDGLOBALSTATE (PSP type; include/snd.h has the PS2 offsets used so far); the PSP map lists no instance name. `0x0044C46C` `D_0044C46C` and `0x0044C470` `D_0044C470` are the lock/unlock hooks SNDSYS_entercritical/leavecritical call, the PSP's Snd::gMutexLockFn/gMutexUnlockFn; SND 8.03 probably predates the Snd namespace, so the plain names need a PS2 source before they're used.
+- SND globals (2026-12-04): `0x0044C46C` `D_0044C46C` and `0x0044C470` `D_0044C470` are the lock/unlock hooks SNDSYS_entercritical/leavecritical call, the PSP's Snd::gMutexLockFn/gMutexUnlockFn; SND 8.03 probably predates the Snd namespace, so the plain names need a PS2 source before they're used.
 - DirtySock 0x3EFC68-0x3F17D8 (2026-12-05): 33 unnamed `_UnknownLib` functions between DispList and NetConn, called
   mostly from online/lobbyman (`func_003F00D8` 12 calls, `func_003F0610` 8, `func_003EFED0` 7), so most likely
   the rest of the lobby API or a lobby helper object. Neither Burnout 3 nor the PSP links a lobby API, and size
@@ -865,9 +854,8 @@ No symbol table has names for these (config/symbol_addrs.txt, the PSP map and Ju
 - `func_003DCF10` / `func_003DCF40`: an operation's error code / userdata.
 - `func_003DD878`: queues an operation that does nothing (FOPTYPE_null).
 - `func_003DDE50`: sets the priority limit of the operations that may start, then runs the queue.
-- `func_003DDE78` / `func_003DDF80`: set / copy the current directory (`D_00519AF0`, 0x100 bytes). A leading disc
+- `func_003DDE78` / `func_003DDF80`: set / copy the current directory (`currentdirectory`, 0x100 bytes). A leading disc
   (`D_00450C08`, 3 characters) or host (`D_00450C50`) prefix also selects the device.
-- `D_00519AE8`: the memory FILESYS_init allocates and FILESYS_restore frees.
 ## realcore/system/ps2/threads: unnamed functions and data
 
 - `func_003E5068`: undoes THREAD_init.
@@ -896,7 +884,6 @@ No symbol table has names for these (config/symbol_addrs.txt, the PSP map and Ju
 - world/chunkresolve: `func_002105D0__FPc`, which takes a loaded chunk of stream data type 21.
 - object/fencenode: `D_0044AFD0`, float[8] sin(i·π/7), the half sine wave cFenceNode::updateGrid bends the fence grid by.
 - _Unknown/func_00329CE0: `func_00329CE0__C16cRiderSphereTreeR9tBoundBox`, the box around every collision sphere ignoring the mask; nothing in retail calls it and the PSP build has no counterpart.
-- render/plants: `D_00504D80`, t4Matrix[8], the plant sway matrices cPlants::getDeformationMatrix picks from (PSP keeps them at 0x228830, unnamed in the map).
 - dirtysock/rpc-e: `D_0051F0C0`, RpcStateT, the rpc layer's state (command table, call queue, thread, alarms, vblank cycle count).
 - dirtysock/rpc-e: `D_004A4BB0` (gp+0x1AC0), set once RpcStartEE has run; RpcAliveEE returns it.
 - dirtysock/rpc-e: `D_004A5B04` (gp+0x2A14), volatile, set while _RpcThread sleeps.

@@ -274,9 +274,9 @@ extern int D_00450C40[];
 // memory FILESYS_restore frees. Declared without sizes so they are reached by address, not $gp.
 extern const char* D_00450C08[];
 extern const char* D_00450C50[];
-extern char D_00519AF0[];
+extern char currentdirectory[];
 extern char D_00495D78[];
-extern char* D_00519AE8[];
+extern char* pFileDeviceMem[];
 // The names FILESYS_init and the big file headers are allocated under.
 extern char D_00495D28[];
 extern char D_00495D68[];
@@ -331,7 +331,7 @@ struct HANDLE_def {
     /* 0x010 */ char name[0x100];
 };
 
-// The file system's state (unnamed static; 0x00519AB0). The PSP build keeps the same layout at 0x00257B48.
+// The file system's state, gFileDevice (PSP name). The PSP build keeps the same layout at 0x00257B48.
 // Used by filesys.cpp, reserveop and reservehandle.
 struct tUnknown00519AB0 {
     /* 0x00 */ int Unknown00;   // operation slots (FILESYS_initadr's ops)
@@ -346,13 +346,13 @@ struct tUnknown00519AB0 {
     /* 0x30 */ FILEOPERATION_def* Unknown30; // queued operations, by priority
     /* 0x34 */ FILEBIG_def* Unknown34;    // the added big files (D_00519AE4)
 };
-extern tUnknown00519AB0 D_00519AB0;
+extern tUnknown00519AB0 gFileDevice;
 
 // Whether op is a live operation's handle: its slot's handle has the same count and type (PSP name).
 static inline int OPVALID(int op)
 {
     int valid = 0;
-    if (op != 0 && (op & 0xFFFFF) == (D_00519AB0.Unknown28[((OP_def*)&op)->sep.index].op.id & 0xFFFFF)) {
+    if (op != 0 && (op & 0xFFFFF) == (gFileDevice.Unknown28[((OP_def*)&op)->sep.index].op.id & 0xFFFFF)) {
         valid = 1;
     }
     return valid;

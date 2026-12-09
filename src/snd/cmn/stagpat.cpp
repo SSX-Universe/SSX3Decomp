@@ -11,8 +11,8 @@ again:
     if (freekey == 0) {
         freekey++;
     }
-    for (int i = 0; i < D_0050A8E8.Unknown17E; i++) {
-        CHANPUB* chan = &D_0050A8E8.chan[i];
+    for (int i = 0; i < sndgs.Unknown17E; i++) {
+        CHANPUB* chan = &sndgs.chan[i];
         if (chan->status != 0 && chan->patchkey == freekey) {
             goto again;
         }
@@ -49,7 +49,7 @@ int SNDBANKI_playtimbre(int bhandle, int patnum, void* bank, SNDPLAYOPTS* option
         SNDPLATFORM_getvoicerange(rendermode, &first, &end);
         int voice = SNDVOICEI_alloc(patch->numchan, patch->priority, &handle, first, end);
         if (voice >= 0) {
-            CHANPUB* chan = &D_0050A8E8.chan[voice];
+            CHANPUB* chan = &sndgs.chan[voice];
             int pan = patch->pan;
             if (patch->randpan != 0) {
                 pan += randrange(patch->randpan);
@@ -137,7 +137,7 @@ int SNDBANKI_playtimbre(int bhandle, int patnum, void* bank, SNDPLAYOPTS* option
                 return handle;
             }
             for (i = 0; i < patch->numchan; i++) {
-                SNDVOICEI_free(D_0050A8E8.chan[voice].voices[i]);
+                SNDVOICEI_free(sndgs.chan[voice].voices[i]);
             }
             handle = -9;
         }
@@ -206,7 +206,7 @@ int SNDBANKI_playpatch(void* bank, TAGGEDPATCH* patch, int a, int b, SNDPLAYOPTS
     if (count == 1) {
         voice = SNDVOICEI_get(handles[0]);
         if (voice >= 0) {
-            chan = &D_0050A8E8.chan[voice];
+            chan = &sndgs.chan[voice];
             chan->patchkey = 0;
             chan->ismaster = 0;
         }
@@ -214,7 +214,7 @@ int SNDBANKI_playpatch(void* bank, TAGGEDPATCH* patch, int a, int b, SNDPLAYOPTS
         for (i = 0; i < count; i++) {
             voice = SNDVOICEI_get(handles[i]);
             if (voice >= 0) {
-                chan = &D_0050A8E8.chan[voice];
+                chan = &sndgs.chan[voice];
                 chan->patchkey = patchkey;
                 chan->ismaster = 0;
             }

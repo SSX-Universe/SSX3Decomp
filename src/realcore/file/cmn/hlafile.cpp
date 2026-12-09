@@ -43,9 +43,9 @@ REQUESTSTRUCTtag* locaterequest(int id);
 
 // hlafile's file statics, with their PSP names.
 extern REQUESTSTRUCTtag* request; // the request array (PSP name)
-extern int D_00519BF0; // numrequests
+extern int numrequests; // PSP name
 extern REQUESTQUEUE freequeue; // the queue of free requests (PSP map name, 8 bytes)
-extern int D_00519C00; // requestidcounter
+extern int requestidcounter; // PSP name
 extern MUTEX D_00519C08; // mutex
 
 INCLUDE_ASM("realcore/file/cmn/hlafile", queueadd__FP12REQUESTQUEUEP16REQUESTSTRUCTtag);
@@ -84,11 +84,11 @@ INCLUDE_ASM("realcore/file/cmn/hlafile", newrequestid__FP16REQUESTSTRUCTtag);
 #ifdef SKIP_ASM
 void newrequestid(REQUESTSTRUCTtag* req)
 {
-    D_00519C00 += 0x100;
-    if (D_00519C00 == 0) {
-        D_00519C00 = 0x100;
+    requestidcounter += 0x100;
+    if (requestidcounter == 0) {
+        requestidcounter = 0x100;
     }
-    req->id = (req->id & 0xFF) | D_00519C00;
+    req->id = (req->id & 0xFF) | requestidcounter;
 }
 #endif
 
@@ -98,7 +98,7 @@ REQUESTSTRUCTtag* locaterequest(int id)
 {
     int index = id & 0xFF;
     REQUESTSTRUCTtag* req;
-    if (id < 0x100 || index >= D_00519BF0) {
+    if (id < 0x100 || index >= numrequests) {
         return 0;
     }
     req = &request[index];
@@ -273,7 +273,7 @@ void ASYNCFILE_init(int requests, int memtype)
 {
     int i;
     if (request == 0 && requests <= 0x100) {
-        D_00519BF0 = requests;
+        numrequests = requests;
         request = (REQUESTSTRUCTtag*)gFileSysOpts.malloc("ASYNCFILE", requests * sizeof(REQUESTSTRUCTtag), memtype);
         freequeue.head = request;
         freequeue.tail = &request[requests - 1];
@@ -296,12 +296,12 @@ void ASYNCFILE_restore()
     int i;
     int busy;
     if (request != 0) {
-        for (i = 0; i < D_00519BF0; i++) {
+        for (i = 0; i < numrequests; i++) {
             ASYNCFILE_cancel(request[i].id);
         }
         for (;;) {
             busy = 0;
-            for (i = 0; i < D_00519BF0; i++) {
+            for (i = 0; i < numrequests; i++) {
                 if (request[i].fop != 0) {
                     busy = 1;
                 }

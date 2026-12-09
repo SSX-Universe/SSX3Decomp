@@ -24,8 +24,6 @@
 #include "fe/festatecharequip.h"
 
 // The award names by award, and the reward kind names (no source names).
-extern const char* gAwardCategoryName[];
-extern const char* gAwardType[];
 
 #ifndef SKIP_ASM
 // This unit's .sdata string literals, for its functions linked from asm.
@@ -34,6 +32,40 @@ char D_004A2578[] = "down";
 char D_004A2580[] = "0";
 char D_004A2588[] = "1text";
 #endif
+
+extern const char D_00470198[];
+extern const char D_004701B0[];
+extern const char D_004701C0[];
+extern const char D_004701D0[];
+extern const char D_004701E0[];
+extern const char D_004701F0[];
+extern const char D_00470208[];
+extern const char D_00470218[];
+extern const char D_00470230[];
+extern const char D_00470248[];
+extern const char D_00470260[];
+extern const char D_00470278[];
+extern const char D_00470290[];
+extern const char D_004702A8[];
+extern const char D_004702C0[];
+extern const char D_004702D8[];
+extern const char D_004702E8[];
+extern const char D_004702F8[];
+extern const char D_00470308[];
+extern const char D_00470318[];
+extern const char D_00470328[];
+extern const char D_00470338[];
+extern const char D_00470348[];
+extern const char D_00470358[];
+extern char D_004A2560[];
+extern const char D_00470368[];
+extern const char D_00470378[];
+extern const char D_00470388[];
+extern const char D_00470398[];
+extern const char D_004703A8[];
+extern const char D_004703B8[];
+const char* gAwardCategoryName[32] = {D_00470198, D_004701B0, D_004701C0, D_004701D0, D_004701E0, D_004701F0, D_004701F0, D_004701F0, D_00470208, D_00470208, D_00470208, D_00470218, D_00470218, D_00470218, D_00470230, D_00470230, D_00470230, D_00470248, D_00470248, D_00470248, D_00470260, D_00470278, D_00470290, D_004702A8, D_004702C0, D_004702D8, D_004702E8, D_004702F8, D_00470308, D_00470318, D_00470328, D_00470338};
+const char* gAwardType[10] = {D_00470348, D_00470358, D_004A2560, D_00470368, D_00470378, D_00470388, D_00470398, D_004703A8, D_004703B8, 0};
 
 INCLUDE_ASM("fe/ovstaterewardslist", onCreateScreen__16cOVState_REWARDS);
 #ifdef SKIP_ASM

@@ -584,7 +584,7 @@ void cFEStateNetConfig::func_001B4FA0(int result)
 
 INCLUDE_ASM("fe/festatenetconfig", func_001B5068__17cFEStateNetConfigi);
 #ifdef SKIP_ASM
-extern tARGB D_004C66C8;
+extern tARGB gStaticColour;
 
 // Shows the configuration lists (arg > 0), or empties and hides them.
 void cFEStateNetConfig::func_001B5068(int arg)
@@ -599,7 +599,7 @@ void cFEStateNetConfig::func_001B5068(int arg)
         Unknown6E4->setVisible(false);
         Unknown6F8->setVisible(false);
         Unknown6FC->setVisible(true);
-        Unknown6FC->setColour(D_004C66C8);
+        Unknown6FC->setColour(gStaticColour);
         Unknown6F4->setSelectedByIndex(0);
     } else {
         Unknown6EC->setStatic(false);

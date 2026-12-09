@@ -10,7 +10,7 @@ int SNDCTRL_timemult(int handle, int value)
     if (voice >= 0) {
         int key = -1;
         while (iSNDpatchkey(voice, &key)) {
-            D_0050A8E8.chan[key].timemult = value;
+            sndgs.chan[key].timemult = value;
             SNDPLATFORM_timemult(key, value);
         }
     }

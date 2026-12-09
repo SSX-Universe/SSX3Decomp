@@ -19,7 +19,7 @@ int SND3dpos(int handle, int azimuth, int elevation)
     if (voice >= 0) {
         chan = -1;
         while (iSNDpatchkey(voice, &chan)) {
-            CHANPUB* c = &D_0050A8E8.chan[chan];
+            CHANPUB* c = &sndgs.chan[chan];
 
             c->elevation = elevation;
             c->azimuth = c->builtinazimuth + azimuth;

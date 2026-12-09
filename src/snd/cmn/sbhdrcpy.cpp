@@ -13,8 +13,8 @@ int SNDbankheadercopy(void* dest, int bankHandle)
     if (size < 0) {
         result = size;
     } else {
-        memmove(dest, D_0050A8E8.banklist[bankHandle].phdr, size);
-        D_0050A8E8.banklist[bankHandle].phdr = dest;
+        memmove(dest, sndgs.banklist[bankHandle].phdr, size);
+        sndgs.banklist[bankHandle].phdr = dest;
     }
     return result;
 }

@@ -147,8 +147,8 @@ extern int D_004A18D8;
 // A folder id: opening it moves the camera (camera state 3), leaving it moves it back (4).
 extern int D_004A11E0;
 // The outfit bar's colours: over the limit, and within it.
-extern tARGB D_004C66E8;
-extern tARGB D_004C66F8;
+extern tARGB kInvalidColour;
+extern tARGB kOriginalColour;
 // The colour of the "empty" row.
 extern tARGB D_004C6708;
 // The widget names of the six rows' texts and icons.

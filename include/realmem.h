@@ -42,7 +42,7 @@ struct MEMCLASS {
     /* 0x4C */ void* freeadr;
 };
 
-// The memory classes by class ID (unnamed; see docs/unnamed_symbols.md).
+// The memory classes by class ID (PSP name).
 extern MEMCLASS* memclass[64];
 
 // The C++ worker behind MEM_allocalign, which passes true for the last argument (meaning unknown).

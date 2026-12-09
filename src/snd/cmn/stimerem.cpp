@@ -12,7 +12,7 @@ int SNDtimeremaining(int handle)
     if (voice >= 0) {
         int key = -1;
         while (iSNDpatchkey(voice, &key)) {
-            CHANPUB* chan = &D_0050A8E8.chan[key];
+            CHANPUB* chan = &sndgs.chan[key];
             int frame = chan->sustainend > 0 ? -7 : SNDPLATFORM_getcurframe(key);
             if (frame >= 0) {
                 int time = static_cast<int>(chan->frames - frame) * 100 / chan->samplerate;

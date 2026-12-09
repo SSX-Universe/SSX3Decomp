@@ -9,7 +9,7 @@ INCLUDE_ASM("_UnknownLib/func_003C25E0", SNDPLATFORM_setpitch__Fi);
 // MIX_setpitch.
 int SNDPLATFORM_setpitch(int key)
 {
-    CHANPUB* chan = &D_0050A8E8.chan[key];
+    CHANPUB* chan = &sndgs.chan[key];
     unsigned int pitch;
     int i;
 
@@ -20,19 +20,19 @@ int SNDPLATFORM_setpitch(int key)
         }
         for (i = 0; i < chan->numchan; i++) {
             D_0050AD00.Unknown0CB0->Unknown020[chan->voices[i]].Unknown4 = pitch;
-            if (D_0050A8E8.sso.set.outputspdifmode == 2) {
+            if (sndgs.sso.set.outputspdifmode == 2) {
                 D_0050AD00.Unknown0CB0->Unknown020[chan->voices[i] + 24].Unknown4 = pitch;
             }
         }
     } else if (chan->rendermode & 0x100) {
-        pitch = (unsigned int)((chan->samplerate << 12) / D_0050A8E8.sso.set.outputrateiopcpu * chan->finalpitch) >> 12;
+        pitch = (unsigned int)((chan->samplerate << 12) / sndgs.sso.set.outputrateiopcpu * chan->finalpitch) >> 12;
         for (i = 0; i < chan->numchan; i++) {
-            D_0050AD00.Unknown0CB0->Unknown1A0[chan->voices[i] - D_0050A8E8.sso.set.voicesspu].Unknown4 = pitch;
+            D_0050AD00.Unknown0CB0->Unknown1A0[chan->voices[i] - sndgs.sso.set.voicesspu].Unknown4 = pitch;
         }
     } else {
-        pitch = (unsigned int)((chan->samplerate << 12) / D_0050A8E8.sso.set.outputrate * chan->finalpitch) >> 8;
+        pitch = (unsigned int)((chan->samplerate << 12) / sndgs.sso.set.outputrate * chan->finalpitch) >> 8;
         for (i = 0; i < chan->numchan; i++) {
-            MIX_setpitch(chan->voices[i] - (D_0050A8E8.sso.set.voicesspu + D_0050A8E8.sso.set.voicesiopcpu), pitch);
+            MIX_setpitch(chan->voices[i] - (sndgs.sso.set.voicesspu + sndgs.sso.set.voicesiopcpu), pitch);
         }
     }
     return 0;

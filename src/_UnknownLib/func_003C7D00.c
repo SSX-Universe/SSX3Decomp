@@ -47,7 +47,7 @@ typedef struct {
 extern tUnknown00515B40 D_00515B40;
 // The same bytes as Unknown134[i].Unknown18 and 1A; retail addresses them separately from the bus pointer.
 #define BUS_STATE ((tUnknownBusState*)((char*)&D_00515B40 + 0x14C))
-extern tUnknown0050A8E8 D_0050A8E8;
+extern tUnknown0050A8E8 sndgs;
 extern unsigned int D_00515D24[]; // what is left of the given memory
 
 void func_003C7CC0(void);
@@ -79,8 +79,8 @@ void func_003C7D00(const tUnknownConfig* config)
     }
     D_00515B40.Config = *config;
     SNDSYS_entercritical();
-    memory = D_0050A8E8.Unknown64;
-    D_00515D24[0] = D_0050A8E8.Unknown68;
+    memory = sndgs.Unknown64;
+    D_00515D24[0] = sndgs.Unknown68;
     for (i = 0; i < 2; i++) {
         if (D_00515D24[0] >= 0x2058) {
             D_00515D24[0] -= 0x2058;

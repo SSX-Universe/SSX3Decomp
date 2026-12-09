@@ -63,8 +63,8 @@ int SNDPKTPLAYI_gethighchannel(int key, int numchan)
     int index = -1;
 
     for (int i = 0; i < numchan; i++) {
-        if (D_0050A8E8.chan[key].voices[i] > high) {
-            high = D_0050A8E8.chan[key].voices[i];
+        if (sndgs.chan[key].voices[i] > high) {
+            high = sndgs.chan[key].voices[i];
             index = i;
         }
     }
@@ -100,7 +100,7 @@ int SNDPKTPLAY_create(void* preleasefunc, void* pframesfunc, void* pclientdata, 
 
     i = 0;
     SNDSYS_entercritical();
-    for (; i < D_0050A8E8.sso.set.maxstreams; i++) {
+    for (; i < sndgs.sso.set.maxstreams; i++) {
         if (sndpps.ppc[i] == 0) {
             goto found;
         }
@@ -178,7 +178,7 @@ int SNDPKTPLAY_start(int channel, void* format, void* attributes, void* opts)
         pc->shandle = handle;
         pc->masterpacketchan = SNDPKTPLAYI_gethighchannel(voice, sampleformat->channels);
 
-        CHANPUB* chan = &D_0050A8E8.chan[voice];
+        CHANPUB* chan = &sndgs.chan[voice];
         chan->builtinazimuth = 0;
         chan->bhandle = -1;
         chan->azimuth = options->azimuth;
@@ -225,7 +225,7 @@ int SNDPKTPLAY_start(int channel, void* format, void* attributes, void* opts)
             break;
         }
         for (i = 0; i < numchan; i++) {
-            SNDVOICEI_free(D_0050A8E8.chan[voice].voices[i]);
+            SNDVOICEI_free(sndgs.chan[voice].voices[i]);
         }
         pc->shandle = error;
         }

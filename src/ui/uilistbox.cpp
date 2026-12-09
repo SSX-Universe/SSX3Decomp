@@ -15,7 +15,7 @@
 #include <string.h>
 
 // Unnamed (see docs/unnamed_symbols.md).
-extern tARGB D_004C66C8;
+extern tARGB gStaticColour;
 extern cUISoundInterface D_004A5A58; // the silent default sound interface
 
 INCLUDE_ASM("ui/uilistbox", __10cUIListBoxP9cUIScreenP8cUIThing);
@@ -25,7 +25,7 @@ cUIListBox::cUIListBox(cUIScreen* screen, cUIThing* parent) : cUIThing(screen, p
     mNumEntries = 0;
     mCurrentEntry = 0;
     memset(mpEntries, 0, sizeof(mpEntries));
-    mStaticColour = D_004C66C8;
+    mStaticColour = gStaticColour;
 }
 #endif
 

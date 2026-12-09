@@ -533,7 +533,8 @@ void cOVStateHUD1P::renderRank(const tHUDDef* defs, tHUDRiderInfo* info, int fla
     float frame = info->rankAnimFrame;
     if (frame >= 0.0f) {
         if (rider->RaceRanking == 0) {
-            grow = D_00504FB8[static_cast<int>(frame * 12.566371f * (256.0f / EA::Math::kPi)) & 0x1FF] * 0.19963631f *
+            grow = cSinCosTable::gSinCosTable[static_cast<int>(frame * 12.566371f * (256.0f / EA::Math::kPi)) & 0x1FF] *
+                   0.19963631f *
                        (1.0f - frame * frame) +
                    grow;
         } else {

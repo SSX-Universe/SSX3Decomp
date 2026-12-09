@@ -5,8 +5,8 @@
 #include "eamath.h"
 
 #ifdef SKIP_ASM
-// The eight starting axes (unnamed; see docs/unnamed_symbols.md).
-extern const t4Vector D_004FF640[8];
+// The eight starting axes (PSP name).
+extern const t4Vector gSphTreeAlignAxis[8];
 // Shell sort gap sizes (unnamed; see docs/unnamed_symbols.md).
 
 bool gIsBoxSphereInt(const t3Vector& boxMin, const t3Vector& boxMax, const t4Vector& center, float radius,
@@ -44,7 +44,7 @@ INCLUDE_ASM("intersect/tree", init__10SphereTree);
 void SphereTree::init()
 {
     for (int i = 0; i < 8; i++) {
-        axis[i] = D_004FF640[i];
+        axis[i] = gSphTreeAlignAxis[i];
     }
     transCenter = t4Vector::Origin;
     scale = 1.0f;
@@ -92,7 +92,7 @@ INCLUDE_ASM("intersect/tree", TransformAbs__10SphereTreeRC8t4Matrixf);
 void SphereTree::TransformAbs(const t4Matrix& matrix, float s)
 {
     for (int i = 0; i < 4; i++) {
-        axis[i] = matrix * (D_004FF640[i] * s);
+        axis[i] = matrix * (gSphTreeAlignAxis[i] * s);
         axis[7 - i] = axis[i] * -1.0f;
     }
     const t3Vector& center = treeInfo->rootCenter;

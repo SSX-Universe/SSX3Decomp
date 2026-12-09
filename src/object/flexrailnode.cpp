@@ -395,8 +395,8 @@ void cFloatRailNode::getPosition(tFloatRailNode& node) const
 }
 #endif
 
-// The spline basis the rail segments use (candidate PSP name CatmullRom; see docs/unnamed_symbols.md).
-extern t4Matrix D_004FFAC0;
+// The spline basis the rail segments use (PSP name).
+extern t4Matrix CatmullRom;
 
 // Builds the cubic of one segment from its four control points: each coordinate's row is the basis times the four
 // points' values of that coordinate, and the result is transposed so that the rows are the coefficients.
@@ -409,9 +409,9 @@ inline void cFlexRailNode::updateMat(t4Matrix& mat, const t4Vector& p0, const t4
     const float* c1 = &p1.x;
     const float* c2 = &p2.x;
     const float* c3 = &p3.x;
-    t4Vector x = D_004FFAC0 * t4Vector(c0[0], c1[0], c2[0], c3[0]);
-    t4Vector y = D_004FFAC0 * t4Vector(c0[1], c1[1], c2[1], c3[1]);
-    t4Vector z = D_004FFAC0 * t4Vector(c0[2], c1[2], c2[2], c3[2]);
+    t4Vector x = CatmullRom * t4Vector(c0[0], c1[0], c2[0], c3[0]);
+    t4Vector y = CatmullRom * t4Vector(c0[1], c1[1], c2[1], c3[1]);
+    t4Vector z = CatmullRom * t4Vector(c0[2], c1[2], c2[2], c3[2]);
     mat.setXAxis(x);
     mat.setYAxis(y);
     mat.setZAxis(z);

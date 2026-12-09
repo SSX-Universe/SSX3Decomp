@@ -8,6 +8,12 @@
 #include "bx/memman.h"
 #include "ui/uistatestack.h"
 
+extern char D_00460178[];
+extern char D_00460198[];
+extern char D_004601B8[];
+// The three bonus movies (data\movies\*.mpc; see docs/unnamed_symbols.md).
+const char* D_00441128[4] = {D_00460178, D_00460198, D_004601B8, 0};
+
 INCLUDE_ASM("fe/festatebonusmaterial", __21cFEStateBonusMaterialP9cUIEngine);
 #ifdef SKIP_ASM
 cFEStateBonusMaterial::cFEStateBonusMaterial(cUIEngine* engine) : cFEState(engine)
@@ -67,7 +73,6 @@ void cFEStateBonusMaterial::onGainFocus(cUIState* state)
 
 INCLUDE_ASM("fe/festatebonusmaterial", onWidgetEvent__21cFEStateBonusMaterialP8cUIThingUi);
 #ifdef SKIP_ASM
-extern const char* D_00441128[]; // the three bonus movies (data\\movies\\*.mpc; see docs/unnamed_symbols.md)
 
 // Accepting plays the picked bonus movie in a video player popup.
 void cFEStateBonusMaterial::onWidgetEvent(cUIThing* widget, unsigned int event)

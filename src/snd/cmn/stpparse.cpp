@@ -181,10 +181,10 @@ int SNDI_parsetimbre(void** cursor, SNDIPATCHHEADER* patch)
     azimuth[5] = platval[39];
 
     for (i = 0; i < patch->numchan; i++) {
-        if (D_0050A8E8.sso.set.outputchannels == 2 && patch->numchan == 2) {
+        if (sndgs.sso.set.outputchannels == 2 && patch->numchan == 2) {
             azimuth[i] = 0;
         }
-        patch->azimuth[i] = D_0050A8E8.srcchancfg3d[patch->numchan - 1][i] + azimuth[i];
+        patch->azimuth[i] = sndgs.srcchancfg3d[patch->numchan - 1][i] + azimuth[i];
     }
     *cursor = info.ptag;
     return more;

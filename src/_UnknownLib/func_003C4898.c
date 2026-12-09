@@ -21,7 +21,7 @@ typedef struct {
 } tUnknown0050A8E8;
 
 extern tUnknown0050AD00 D_0050AD00;
-extern tUnknown0050A8E8 D_0050A8E8;
+extern tUnknown0050A8E8 sndgs;
 void func_003C4450(int arg);
 
 int func_003C4898(int id)
@@ -30,7 +30,7 @@ int func_003C4898(int id)
         int i;
         for (i = 0; i < 28; i++) {
             if (D_0050AD00.Unknown0CC8[i].Unknown0 == id) {
-                if (D_0050AD00.Unknown0CC4 + 500 < D_0050A8E8.Unknown180) {
+                if (D_0050AD00.Unknown0CC4 + 500 < sndgs.Unknown180) {
                     func_003C4450(0);
                 }
                 return 0;

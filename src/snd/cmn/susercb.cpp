@@ -6,9 +6,9 @@ INCLUDE_ASM("snd/cmn/susercb", SNDSYS_adduserdataclient);
 // Adds a callback for user data chunks in streams. Unlike the PSP build, there's no check for a full table.
 void SNDSYS_adduserdataclient(void (*callback)(struct SNDUSERDATACBINFO* info))
 {
-    if (D_0050A8E8.installed) {
-        D_0050A8E8.userdataclient[D_0050A8E8.numuserdataclients] = callback;
-        D_0050A8E8.numuserdataclients++;
+    if (sndgs.installed) {
+        sndgs.userdataclient[sndgs.numuserdataclients] = callback;
+        sndgs.numuserdataclients++;
     }
 }
 #endif
@@ -18,11 +18,11 @@ INCLUDE_ASM("snd/cmn/susercb", SNDSYS_removeuserdataclient);
 void SNDSYS_removeuserdataclient(void (*callback)(struct SNDUSERDATACBINFO* info))
 {
     SNDSYS_entercritical();
-    for (int i = 0; i < D_0050A8E8.numuserdataclients; i++) {
-        if (D_0050A8E8.userdataclient[i] == callback) {
-            D_0050A8E8.numuserdataclients--;
-            for (; i < D_0050A8E8.numuserdataclients; i++) {
-                D_0050A8E8.userdataclient[i] = D_0050A8E8.userdataclient[i + 1];
+    for (int i = 0; i < sndgs.numuserdataclients; i++) {
+        if (sndgs.userdataclient[i] == callback) {
+            sndgs.numuserdataclients--;
+            for (; i < sndgs.numuserdataclients; i++) {
+                sndgs.userdataclient[i] = sndgs.userdataclient[i + 1];
             }
             break;
         }

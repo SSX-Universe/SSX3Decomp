@@ -55,7 +55,7 @@ int SNDSTRMI_destroyall()
 {
     int i;
 
-    for (i = 0; i < D_0050A8E8.sso.set.maxstreams; i++) {
+    for (i = 0; i < sndgs.sso.set.maxstreams; i++) {
         SNDSTRM_destroy(i);
     }
     return 0;
@@ -66,10 +66,10 @@ INCLUDE_ASM("snd/cmn/sst", SNDSTRMI_getstreamptr__Fi);
 #ifdef SKIP_ASM
 tUnknownSndStream* SNDSTRMI_getstreamptr(int handle)
 {
-    if (handle >= D_0050A8E8.sso.set.maxstreams || handle < 0) {
+    if (handle >= sndgs.sso.set.maxstreams || handle < 0) {
         return 0;
     }
-    return D_0050A0A0[handle];
+    return sndss[handle];
 }
 #endif
 
@@ -77,7 +77,7 @@ INCLUDE_ASM("snd/cmn/sst", SNDSTRMI_removerequest);
 #ifdef SKIP_ASM
 void SNDSTRMI_removerequest(int request)
 {
-    tUnknownSndStream* stream = D_0050A0A0[request & 0xFF];
+    tUnknownSndStream* stream = sndss[request & 0xFF];
     tUnknownSndRequest* pRequest = SNDSTRMI_getrequestptr(request);
 
     func_003C6320(&stream->Unknown11C, pRequest);
@@ -96,7 +96,7 @@ void SNDSTRMI_releasecallback(void* frames)
     void* chunk = static_cast<void**>(frames)[-1];
 
     // const_cast: retail reads the handle without volatile here (it fills the delay slot).
-    STREAM_release(const_cast<int&>(D_0050A0A0[*static_cast<unsigned char*>(chunk)]->Unknown00), chunk);
+    STREAM_release(const_cast<int&>(sndss[*static_cast<unsigned char*>(chunk)]->Unknown00), chunk);
 }
 #endif
 
@@ -137,7 +137,7 @@ INCLUDE_ASM("snd/cmn/sst", SNDSTRMI_parseheader);
 #ifdef SKIP_ASM
 int SNDSTRMI_parseheader(int handle, void* chunk)
 {
-    tUnknownSndStream* stream = D_0050A0A0[handle];
+    tUnknownSndStream* stream = sndss[handle];
     SNDSAMPLEDESC desc;
 
     tUnknownSndRequest* current = stream->Unknown134;
@@ -159,8 +159,8 @@ int SNDSTRMI_parseheader(int handle, void* chunk)
         info.sndstrmrequest = request->handle;
         stream->Unknown084.puserdata[i] = 0;
         stream->Unknown084.userdatasize[i] = 0;
-        for (int j = 0; j < D_0050A8E8.numuserdataclients; j++) {
-            D_0050A8E8.userdataclient[j](&info);
+        for (int j = 0; j < sndgs.numuserdataclients; j++) {
+            sndgs.userdataclient[j](&info);
         }
     }
     STREAM_release(const_cast<int&>(stream->Unknown00), chunk);
@@ -241,7 +241,7 @@ INCLUDE_ASM("snd/cmn/sst", SNDSTRMI_parsechunk);
 #ifdef SKIP_ASM
 int SNDSTRMI_parsechunk(int handle, void* chunk)
 {
-    tUnknownSndStream* stream = D_0050A0A0[handle];
+    tUnknownSndStream* stream = sndss[handle];
     int type = *static_cast<int*>(chunk);
 
     if (type == 0x6C444353) { // "SCDl", a data chunk
@@ -304,8 +304,8 @@ INCLUDE_ASM("snd/cmn/sst", SNDSTRMI_service);
 void SNDSTRMI_service()
 {
     SNDSYS_entercritical();
-    for (int i = 0; i < D_0050A8E8.sso.set.maxstreams; i++) {
-        tUnknownSndStream* stream = D_0050A0A0[i];
+    for (int i = 0; i < sndgs.sso.set.maxstreams; i++) {
+        tUnknownSndStream* stream = sndss[i];
 
         if (!stream || !stream->Unknown124) {
             continue;
@@ -351,8 +351,8 @@ int SNDSTRMI_numcreated()
     int count = 0;
     int i;
 
-    for (i = 0; i < D_0050A8E8.sso.set.maxstreams; i++) {
-        if (D_0050A0A0[i] != 0) {
+    for (i = 0; i < sndgs.sso.set.maxstreams; i++) {
+        if (sndss[i] != 0) {
             count++;
         }
     }
@@ -366,8 +366,8 @@ int SNDSTRMI_create(SNDPLAYOPTS* opts, int requests, int priority, void* buffer,
 {
     int i;
 
-    for (i = 0; i < D_0050A8E8.sso.set.maxstreams; i++) {
-        if (!D_0050A0A0[i]) {
+    for (i = 0; i < sndgs.sso.set.maxstreams; i++) {
+        if (!sndss[i]) {
             goto found;
         }
     }
@@ -417,9 +417,9 @@ found:
     *reinterpret_cast<SNDPLAYOPTS*>(&stream->Unknown0EC) = *opts;
     if (!SNDSTRMI_numcreated()) {
         iSNDserveraddclient(SNDSTRMI_service);
-        D_0050A8E8.streamrestore = SNDSTRMI_destroyall;
+        sndgs.streamrestore = SNDSTRMI_destroyall;
     }
-    D_0050A0A0[handle] = stream;
+    sndss[handle] = stream;
     if (!arg6) {
         SNDSTRM_setgreedylevel(handle, STREAM_buffersize(stream->Unknown00) / 3);
     }
@@ -487,12 +487,12 @@ int SNDSTRM_destroy(int handle)
     SNDSTRM_purge(handle);
     if (SNDSTRMI_numcreated() == 1) {
         iSNDserverremoveclient(SNDSTRMI_service);
-        D_0050A8E8.streamrestore = 0;
+        sndgs.streamrestore = 0;
     }
     SNDPKTPLAY_destroy(stream->Unknown08);
     char keepStream = stream->Unknown11;
     int realStream = stream->Unknown00;
-    D_0050A0A0[handle] = 0;
+    sndss[handle] = 0;
     if (!keepStream) {
         STREAM_destroy(realStream);
     }

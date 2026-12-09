@@ -10,6 +10,12 @@
 #include "render/bxps2tex.h"
 #include "render/bxps2ds.h"
 
+extern int D_00504840[];
+extern int D_005048A0[];
+extern int D_00504900[];
+extern int D_00504960[];
+int* D_0044B9D0[4] = {D_00504840, D_005048A0, D_00504900, D_00504960};
+
 INCLUDE_ASM("render/ps2bezierman", Init__13cPS2BezierMan);
 #ifdef SKIP_ASM
 // Two tables of texture coordinates for the 6x6 and 8x8 patch grids (see gBezierUvGrid6x6 and gBezierUvGrid8x8 in

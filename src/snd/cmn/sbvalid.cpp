@@ -6,13 +6,13 @@ INCLUDE_ASM("snd/cmn/sbvalid", SNDBANKI_valid);
 // 0 when bank is a loaded bank that can be used; an error code otherwise.
 int SNDBANKI_valid(int bank)
 {
-    if (bank < 0 || bank >= D_0050A8E8.sso.set.maxbanks) {
+    if (bank < 0 || bank >= sndgs.sso.set.maxbanks) {
         return -8;
     }
-    if (D_0050A8E8.banklist[bank].phdr == 0) {
+    if (sndgs.banklist[bank].phdr == 0) {
         return -8;
     }
-    if (D_0050A8E8.banklist[bank].locked != 0) {
+    if (sndgs.banklist[bank].locked != 0) {
         return -18;
     }
     return 0;

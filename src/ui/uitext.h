@@ -103,7 +103,7 @@ public:
     /* 0xBA */ unsigned short mLineSize;
 };
 
-// The default static and disabled text colour (unnamed; cUIText's constructor copies it).
-extern tARGB D_004C66C8;
+// The default static and disabled text colour (PSP name; cUIText's constructor copies it).
+extern tARGB gStaticColour;
 
 #endif /* UI_UITEXT_H */

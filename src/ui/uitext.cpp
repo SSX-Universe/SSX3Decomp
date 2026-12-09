@@ -14,8 +14,8 @@ unsigned short gUSTRBackSlash = '\\';
 
 INCLUDE_ASM("ui/uitext", __7cUITextP9cUIScreenP8cUIThing);
 #ifdef SKIP_ASM
-// The colour new text widgets start with (static and disabled); see docs/unnamed_symbols.md.
-extern tARGB D_004C66C8;
+// The colour new text widgets start with, static and disabled (PSP name).
+extern tARGB gStaticColour;
 
 cUIText::cUIText(cUIScreen* screen, cUIThing* parent) : cUIThing(screen, parent)
 {
@@ -25,8 +25,8 @@ cUIText::cUIText(cUIScreen* screen, cUIThing* parent) : cUIThing(screen, parent)
     mpString = 0;
     mStringSize = 0;
     mLineSize = 0;
-    mStaticColour = D_004C66C8;
-    mDisabledColour = D_004C66C8;
+    mStaticColour = gStaticColour;
+    mDisabledColour = gStaticColour;
 }
 #endif
 

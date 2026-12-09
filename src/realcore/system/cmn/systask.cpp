@@ -12,7 +12,7 @@ struct tUnknownSyncTask {
 };
 
 // The synchronous task table, 16 slots (0x100 bytes).
-extern tUnknownSyncTask D_0051ED98[];
+extern tUnknownSyncTask systemtasksubs[];
 // How many SYNCTASK_add calls are in progress (raised and lowered around the table search; name unknown).
 extern int D_00450E00;
 // The current task tick (name unknown). Volatile: SYNCTASK_run rereads it around each call, as the timer moves it on.
@@ -24,7 +24,7 @@ INCLUDE_ASM("realcore/system/cmn/systask", SYNCTASK_init);
 #ifdef SKIP_ASM
 void SYNCTASK_init(void)
 {
-    MEM_fill(D_0051ED98, 0, 0x100);
+    MEM_fill(systemtasksubs, 0, 0x100);
 }
 #endif
 
@@ -45,9 +45,9 @@ void SYNCTASK_add(void* func, int interval, int delay)
     // A nested call skips one free slot per level, so it doesn't take the slot the outer call is filling.
     skip = D_00450E00++;
     for (i = 0; i < 16; i++) {
-        if (D_0051ED98[i].func == func) {
+        if (systemtasksubs[i].func == func) {
             slot = i;
-        } else if (D_0051ED98[i].func == 0 && slot == -1) {
+        } else if (systemtasksubs[i].func == 0 && slot == -1) {
             if (skip != 0) {
                 skip--;
             } else {
@@ -56,10 +56,10 @@ void SYNCTASK_add(void* func, int interval, int delay)
         }
     }
     if (slot != -1) {
-        D_0051ED98[slot].func = func;
-        D_0051ED98[slot].Unknown4 = interval;
-        D_0051ED98[slot].Unknown8 = libticks + delay;
-        D_0051ED98[slot].UnknownC = 0;
+        systemtasksubs[slot].func = func;
+        systemtasksubs[slot].Unknown4 = interval;
+        systemtasksubs[slot].Unknown8 = libticks + delay;
+        systemtasksubs[slot].UnknownC = 0;
     }
     D_00450E00--;
 }
@@ -71,10 +71,10 @@ void SYNCTASK_del(void* func)
 {
     int i;
 
-    for (i = 0; i < 16 && D_0051ED98[i].func != func; i++) {
+    for (i = 0; i < 16 && systemtasksubs[i].func != func; i++) {
     }
-    if (i < 16 && D_0051ED98[i].func == func) {
-        D_0051ED98[i].func = 0;
+    if (i < 16 && systemtasksubs[i].func == func) {
+        systemtasksubs[i].func = 0;
     }
 }
 #endif
@@ -90,13 +90,13 @@ int SYNCTASK_run(int arg)
     result = 0;
     D_00450E04 = libticks;
     for (i = 0; i < 16; i++) {
-        func = D_0051ED98[i].func;
+        func = systemtasksubs[i].func;
         // A task is skipped while it is already running (UnknownC), so a task can call SYNCTASK_run.
-        if (func != 0 && libticks >= D_0051ED98[i].Unknown8 && D_0051ED98[i].UnknownC == 0) {
-            D_0051ED98[i].UnknownC = 1;
-            result |= ((int (*)(int, int))func)(arg, libticks - D_0051ED98[i].Unknown8);
-            D_0051ED98[i].UnknownC = 0;
-            D_0051ED98[i].Unknown8 = libticks + D_0051ED98[i].Unknown4;
+        if (func != 0 && libticks >= systemtasksubs[i].Unknown8 && systemtasksubs[i].UnknownC == 0) {
+            systemtasksubs[i].UnknownC = 1;
+            result |= ((int (*)(int, int))func)(arg, libticks - systemtasksubs[i].Unknown8);
+            systemtasksubs[i].UnknownC = 0;
+            systemtasksubs[i].Unknown8 = libticks + systemtasksubs[i].Unknown4;
         }
     }
     return result;

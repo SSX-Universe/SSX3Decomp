@@ -47,6 +47,27 @@ extern cUISoundInterface D_004A5A58; // the silent default sound interface
 // Lower-cases a string in place (src/_Unknown/func_002C2868).
 void func_002C2868(char* string);
 
+extern const char D_0045DE00[];
+extern const char D_0045DE10[];
+extern const char D_0045DE20[];
+extern const char D_0045DE30[];
+extern const char D_0045DE40[];
+extern const char D_0045DE50[];
+extern char D_004A1568[];
+extern char D_004A1570[];
+extern char D_004A1578[];
+extern const char D_0045DE60[];
+extern const char D_0045DE70[];
+extern const char D_0045DE88[];
+extern const char D_0045DEA0[];
+extern const char D_0045DEB0[];
+extern const char D_0045DEC0[];
+const char* D_00440FB8[4] = {D_0045DE00, D_0045DE10, D_0045DE20, 0};
+const char* D_00440FC8[4] = {D_0045DE30, D_0045DE40, D_0045DE50, 0};
+const char* D_00440FD8[4] = {D_004A1568, D_004A1570, D_004A1578, 0};
+const char* D_00440FE8[4] = {D_0045DE60, D_0045DE70, D_0045DE88, 0};
+const char* D_00440FF8[4] = {D_0045DEA0, D_0045DEB0, D_0045DEC0, 0};
+
 INCLUDE_ASM("fe/festateoptions", func_00187D38__FPCc);
 #ifdef SKIP_ASM
 // Applies the typed cheat code (case-insensitive, matched by hash); returns 1 when it is one.
@@ -1730,7 +1751,7 @@ void cFEStateOptionsDeviceSelect::onCreateScreen()
             cUIText* item = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32(name)));
             item->setMiscData(i - 1);
             item->setUnicodeString(empty);
-            item->mStaticColour = D_004C66C8;
+            item->mStaticColour = gStaticColour;
             item->setUseStaticColour(true);
             if (mType != 1 && i > 1) {
                 item->setStatic(true);
