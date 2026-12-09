@@ -513,6 +513,9 @@ public:
     int getBoxTexture() { return BoxTexture; }
     void setMenuYOffset(int offset) { MenuYOffset = offset; }
     int getMenuYOffset() { return MenuYOffset; }
+    // PSP names. The PSP asks the graphics manager for the screen size; the PS2 screen is 640x480.
+    int getDisplayWidth() { return 640; }
+    int getDisplayHeight() { return 480 - MenuYOffset; }
 
     /* 0x00 */ int MenuDepth;
     /* 0x04 */ cMenu* MenuStack[16];

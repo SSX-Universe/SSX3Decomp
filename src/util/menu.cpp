@@ -385,11 +385,6 @@ void cMenu::onChange(cMenuItem* item)
 
 INCLUDE_ASM("util/menu", render__5cMenu);
 #ifdef SKIP_ASM
-static inline int getScreenHeight()
-{
-    return 480;
-}
-
 // Draws the items centred on the screen. A list that doesn't fit scrolls so that the focused item stays
 // visible, with an arrow at each end that has more items.
 void cMenu::render()
@@ -409,9 +404,9 @@ void cMenu::render()
         }
     }
 
-    float limit = getScreenHeight() - 106.0f;
-    area.X = (640.0f - area.W) * 0.5f;
-    if (area.H > limit) {
+    area.X = (MenuSys->getDisplayWidth() - area.W) * 0.5f;
+    // The offset plus the display height is the whole screen, as the PSP build writes it.
+    if (area.H > MenuSys->getMenuYOffset() + MenuSys->getDisplayHeight() - 53.0f * 2.0f) {
         if (FocusItem < TopItem) {
             TopItem = FocusItem;
         }
@@ -419,21 +414,21 @@ void cMenu::render()
         for (int i = TopItem; i <= FocusItem; i++) {
             visible += rects[i].H;
         }
-        while (TopItem < FocusItem && visible > 480 - MenuSys->getMenuYOffset() - 106.0f) {
+        while (TopItem < FocusItem && visible > MenuSys->getDisplayHeight() - 106.0f) {
             visible -= rects[TopItem].H;
             TopItem++;
         }
         area.Y = 53.0f;
     } else {
         TopItem = 0;
-        area.Y = (480 - MenuSys->getMenuYOffset() - area.H) * 0.5f;
+        area.Y = (MenuSys->getDisplayHeight() - area.H) * 0.5f;
     }
 
     preRender();
     int item;
     for (item = TopItem; item < NumItems; item++) {
         if (Items[item]->isActive()) {
-            if (item != FocusItem && area.Y + rects[item].H > 480 - MenuSys->getMenuYOffset() - 53.0f) {
+            if (item != FocusItem && area.Y + rects[item].H > MenuSys->getDisplayHeight() - 53.0f) {
                 break;
             }
             rects[item].X = area.X;
@@ -445,10 +440,12 @@ void cMenu::render()
     }
 
     if (TopItem != 0) {
-        renderUpArrow(tRect(309.0f, MenuSys->getMenuYOffset() + 32.0f, 22.0f, 15.0f));
+        renderUpArrow(
+            tRect((MenuSys->getDisplayWidth() - 22.0f) * 0.5f, MenuSys->getMenuYOffset() + 32.0f, 22.0f, 15.0f));
     }
     if (item != NumItems) {
-        renderDownArrow(tRect(309.0f, 433.0f, 22.0f, 15.0f));
+        renderDownArrow(tRect((MenuSys->getDisplayWidth() - 22.0f) * 0.5f,
+                              MenuSys->getMenuYOffset() + MenuSys->getDisplayHeight() - 15.0f - 32.0f, 22.0f, 15.0f));
     }
     postRender();
 }
@@ -595,35 +592,12 @@ void cMenu::renderUpArrow(const tRect& rect)
         vertices[i].Uv.z = 1.0f;
     }
 
-    float left = rect.X + 6.0f;
-    float right = rect.X + rect.W - 6.0f;
-    float middle = rect.X + rect.W * 0.5f;
-    float top = rect.Y + 3.0f;
-    float bottom = rect.Y + rect.H - 4.0f;
-    t4Vector position(left, bottom, 0.0f, 1.0f);
-    vertices[0].Position = position;
-
-    position.y = bottom - 3.0f;
-    position.z = 0.0f;
-    vertices[1].Position = position;
-
-    position.x = middle;
-    position.y = top + 3.0f;
-    position.z = 0.0f;
-    vertices[2].Position = position;
-
-    position.y = top;
-    position.z = 0.0f;
-    vertices[3].Position = position;
-
-    position.x = right;
-    position.y = bottom;
-    position.z = 0.0f;
-    vertices[4].Position = position;
-
-    position.y = bottom - 3.0f;
-    position.z = 0.0f;
-    vertices[5].Position = position;
+    vertices[0].Position = t4Vector(rect.X + 6.0f, rect.Y + rect.H - 4.0f, 0.0f, 1.0f);
+    vertices[1].Position = t4Vector(rect.X + 6.0f, rect.Y + rect.H - 4.0f - 3.0f, 0.0f, 1.0f);
+    vertices[2].Position = t4Vector(rect.X + rect.W * 0.5f, rect.Y + 3.0f + 3.0f, 0.0f, 1.0f);
+    vertices[3].Position = t4Vector(rect.X + rect.W * 0.5f, rect.Y + 3.0f, 0.0f, 1.0f);
+    vertices[4].Position = t4Vector(rect.X + rect.W - 6.0f, rect.Y + rect.H - 4.0f, 0.0f, 1.0f);
+    vertices[5].Position = t4Vector(rect.X + rect.W - 6.0f, rect.Y + rect.H - 4.0f - 3.0f, 0.0f, 1.0f);
 
     cGraphicsMan::TheGraphicsMan->UnknownVirtual71(6, vertices, 0);
 }
@@ -648,35 +622,12 @@ void cMenu::renderDownArrow(const tRect& rect)
         vertices[i].Uv.z = 1.0f;
     }
 
-    float left = rect.X + 6.0f;
-    float top = rect.Y + 3.0f;
-    float right = rect.X + rect.W - 6.0f;
-    float bottom = rect.Y + rect.H - 4.0f;
-    float middle = rect.X + rect.W * 0.5f;
-    t4Vector position(left, top, 0.0f, 1.0f);
-    vertices[0].Position = position;
-
-    position.y = top + 3.0f;
-    position.z = 0.0f;
-    vertices[1].Position = position;
-
-    position.x = middle;
-    position.y = bottom - 3.0f;
-    position.z = 0.0f;
-    vertices[2].Position = position;
-
-    position.y = bottom;
-    position.z = 0.0f;
-    vertices[3].Position = position;
-
-    position.x = right;
-    position.y = top;
-    position.z = 0.0f;
-    vertices[4].Position = position;
-
-    position.y = top + 3.0f;
-    position.z = 0.0f;
-    vertices[5].Position = position;
+    vertices[0].Position = t4Vector(rect.X + 6.0f, rect.Y + 3.0f, 0.0f, 1.0f);
+    vertices[1].Position = t4Vector(rect.X + 6.0f, rect.Y + 3.0f + 3.0f, 0.0f, 1.0f);
+    vertices[2].Position = t4Vector(rect.X + rect.W * 0.5f, rect.Y + rect.H - 4.0f - 3.0f, 0.0f, 1.0f);
+    vertices[3].Position = t4Vector(rect.X + rect.W * 0.5f, rect.Y + rect.H - 4.0f, 0.0f, 1.0f);
+    vertices[4].Position = t4Vector(rect.X + rect.W - 6.0f, rect.Y + 3.0f, 0.0f, 1.0f);
+    vertices[5].Position = t4Vector(rect.X + rect.W - 6.0f, rect.Y + 3.0f + 3.0f, 0.0f, 1.0f);
 
     cGraphicsMan::TheGraphicsMan->UnknownVirtual71(6, vertices, 0);
 }

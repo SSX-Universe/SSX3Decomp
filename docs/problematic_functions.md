@@ -54,9 +54,6 @@ Add new entries at the bottom of the table, and put details in a section below i
 | object/crowdman3d | `func_00344E18__22tUnknownCrowd3DSection` | 93.43% | equivalent | Same calls and tests. Retail counts the loop down (31 to 0) with a pointer to the instance ID and a separate i*8 offset for TextureFrame; ours keeps i and shifts it, and the this/instance and graphics/pointer registers swap. Tried: Instances[i] everywhere (93.25%, right loop shape but registers swapped), an explicit pointer increment (90.86%), D_004A5B80 at each call (83.15%), continue-style tests (93.25%), the id copied to a local (89.87%), the NumTextures test inverted (73.99%) |
 | ai/motion/wipeoutmotion | `func_00137138__14cWipeoutMotion` | 98.85% | equivalent | Same size as retail. The only difference: -fforce-addr keeps the address of the temporary used by the first push (sp+0x3E0) in s0 and reuses it for the applyForce argument of the bounce, so retail's two argument set-ups come out in the other order. `push = ...` as an assignment removes the reuse but adds a temporary; an if block around the rest, other multiply orders, a reference or direct-init for push, a local for the timer rate and an inline board move did not help. |
 | ai/motion/wipeoutmotion | `stepGroundMotion__14cWipeoutMotion` | 99.08% | equivalent | Same size as retail. Two spots differ: in the applyForce call on the ground instance, retail keeps the active node in a4 with a plain beqz and sets the info argument in the delay slot, where ours keeps it in a1 behind a beqzl; and the call's argument set-up is scheduled differently around the force temporary. Tried: `info.Inst && info.Inst->m_pActiveNode`, an assignment in the condition, a named force or change vector (all 97.99-99.08%). The patch reset test goes through a short parameter (PSP tIntersectInfo::isPatchResetSurface(short)), which gives retail's lh |
-| util/menu | `render__5cMenu` | 93.45% | equivalent | Instruction scheduling only: the first height test against the layout, and the order the arrow rectangles load their constants |
-| util/menu | `renderUpArrow__5cMenuRC5tRect` | 96.04% | equivalent | FPU register numbering while building the six vertex positions, and where the graphics manager is reloaded before the draw call |
-| util/menu | `renderDownArrow__5cMenuRC5tRect` | 91.02% | equivalent | As renderUpArrow, plus the order of the coordinate calculations |
 | util/menu | `input__13cTextMenuItem` | 97.74% | equivalent | Only the address of `Text[CursorPos]` before the two shoulder-key loops: retail adds CursorPos to this, then 0x18; ours adds 0x18 to CursorPos first. Tried: a char reference or pointer (several spellings), an index local, an array reference (uses the Text base register instead) |
 | intersect/overlaplist | `gettyped__12cOverlapListRC9tBoundBox` | 99.98% | equivalent | Same code; only the stack slots of four spilled octant addresses differ (retail 0x18-0x24 in one order, ours two pairs swapped). Tried: either order of the two invalidating stores, deletecount after the callback, a local nash pointer |
 | intersect/overlaplist | `getpatchesandinstances__12cOverlapListRC9tBoundBox` | 99.99% | equivalent | Same code; only the stack slots of four spilled octant addresses are rotated (retail 0x28-0x34, ours starts at 0x34) |
@@ -233,16 +230,6 @@ fact.** Review these when more evidence turns up (another EA game's source or he
   the explanation is our reading of GCC's constraint handling.
 - The constraint details (register temps, volatile or not, hard-coded $vf registers) are reconstructions
   tuned to match; the instruction sequences themselves are retail's.
-
-## util/menu: render__5cMenu, renderUpArrow, renderDownArrow
-
-- **Best:** 93.45%, 96.04% and 91.02% (check_func.py).
-- **Differs:** scheduling and FPU register numbering only.
-- **Tried (arrows):** all 120 declaration orders of the five coordinate locals (this took the up arrow from 86% to
-  96%), a local for the 3-pixel step, and swapped operand order.
-- **Tried (render):** a limit local before the layout, named arrow rectangles and `tRect::set`; no change.
-- **Needed for the match:** cGraphicsMan::SetTexture stores through a `short*`, which makes retail's reload of
-  TheGraphicsMan; the layout totals are a tRect declared before the rectangle array.
 
 ## fMax register order (cAngleMenuItem::input)
 
