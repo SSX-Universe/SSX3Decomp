@@ -1654,3 +1654,13 @@ in lib/spch, but only when it reaches MATCH. Functions that already match withou
   `D_004A2760` from `v0` (the loop's exit test, known 0). Same behaviour.
 - Tried: pointer loop with an end local (74%), index loop (82.72%), do-while storing the exit test (76.61%).
 | _Unknown/func_0016E560 | `cCTBoundObjEllipse::limitPoint(t4Vector&)` | 99.37% | equivalent | Same logic as the PSP twin and DevvyDont (into the unit sphere by 1/Scale, -Heading/-Roll/-Pitch and -Pos; leave a point inside alone; else normalise and take it back by Pos/Pitch/Roll/Heading/Scale, w = 1). Only the inverse translate and the following matrix * point differ: ours keeps the matrix row addresses sp+0x10/0x20/0x30 in a0/a1/v1 for both inline-asm blocks, retail addresses the rows off sp (3 extra instructions). The matched cCTVolumeEllipse::containsPoint has the same two statements without the CSE. Tried: a second matrix for the way back (98.17%), block-scoped matrices (93.33%), t4Matrix::Identity assignment, explicit negated Pos, an if block instead of the early return, a separately declared local. |
+
+## `ai/motion/railslidemotion` — `cRailslideMotion::step` (99.65%)
+
+- Ported from DevvyDont. The only difference is scheduling around `SurfacePos = info.Ipos; GroundVelocity = info.Ivel;`.
+  Retail loads the `lq` of Ipos before it reloads the rider pointer and stores via `a0`, then `v1`. Ours reloads
+  the rider first. The code does the same thing.
+- Tried: a plain assignment (99.39%); a scoped `t4Vector contact` copy (99.65%, but it spills to the stack);
+  `t4Vector(info.Ipos)` (99.65%, kept); moving the 0.5 / speed locals before or after (99.39%, 97.43%); a const ref;
+  a `cRiderState*` local; `t4Vector(info.Ivel)`; `+ t4Vector::Zero` (all worse).
+- `tSplineRecord::m_RID` (PSP name) is now declared at 0x00 for `SplineID`.

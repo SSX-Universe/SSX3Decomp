@@ -10,6 +10,12 @@
 #include "intersect/intersectinfo.h"
 #include "sound/audiointerface.h"
 #include "sound/ssxaudio.h"
+#include "object/instancenode.h"
+#include "object/spline3d.h"
+#include "animation/animmodel.h"
+#include "path/pathsys.h"
+#include "be/be.h"
+#include "be/beintstat.h"
 
 INCLUDE_ASM("ai/motion/railslidemotion", gainFocus__16cRailslideMotion12eMotionState);
 #ifdef SKIP_ASM
@@ -64,6 +70,192 @@ void cRailslideMotion::setCrookedAngle(const t4Vector& railNorm)
 #endif
 
 INCLUDE_ASM("ai/motion/railslidemotion", step__16cRailslideMotion);
+#ifdef SKIP_ASM
+// Moves the rider one frame along the rail under the board: holds it on the rail, pulls or pushes it sideways by
+// the lean input, leans it into the rail pose and aligns it. With no board contact the rider is pushed away from
+// the rail instead.
+void cRailslideMotion::step()
+{
+    if (getControlState() == CS_UberGrind) {
+        CrookedSlideAngle = 0.0f;
+    }
+    float speed = ~Velocity;
+    if (TerminalVelocity < speed) {
+        Velocity *= TerminalVelocity / speed;
+    }
+    float dt = TimeWarp * (1.0f / 60.0f);
+    ForceNaturalAir = true;
+    RidingFlexRail = false;
+    const t4Vector& boardPos = AnimModel->getSkelPose()[BoardRootSkelIndex].P;
+    tIntersectInfo info;
+    if (OverlapList->splineIntersect(boardPos, &info, 1, 300.0f)) {
+    if (info.Inst && info.Inst->m_pActiveNode && info.Inst->m_pActiveNode->isFlexRail()) {
+        RidingFlexRail = true;
+    }
+    if (info.Spline) {
+        SplineID = info.Spline->m_RID;
+    } else {
+        SplineID = tResourceID::Invalid();
+    }
+    if (info.Inst && info.Inst->m_pActiveNode) {
+        info.Inst->m_pActiveNode->updateIntersectInfo(info);
+    }
+    SurfaceType = static_cast<eSurfaceType>(info.Stype);
+    SurfacePos = t4Vector(info.Ipos);
+    GroundVelocity = info.Ivel;
+    float relSpeed = 0.5f;
+    float speedNow = ~Velocity;
+    if (!(speedNow < kph2cps(20.0f))) {
+        relSpeed = speedNow * (1.0f / kph2cps(40.0f));
+    }
+    float relSpeedSq = relSpeed * relSpeed;
+    if (RailTime < 0.6f) {
+        RailBoardTolScale.Value = 2.0f;
+    }
+
+    if (isRailBoardIntersect(info.Ipos, info.Inorm)) {
+        ForceNaturalAir = false;
+        RailTime += dt;
+        t4Vector relVel = Velocity - GroundVelocity;
+        float along = relVel * info.Inorm;
+        if (along < 0.0f) {
+            along = -along;
+            info.Inorm *= -1.0f;
+        }
+        RailNorm = info.Inorm;
+
+        // Snap the height toward the rail and turn the velocity onto it.
+        t4Vector offset = info.Ipos - boardPos;
+        float maxSnap = dt * 1000.0f;
+        float sideOffset = getSide() * offset;
+        float upOffset = bracket(-maxSnap, offset * getUp(), maxSnap);
+        Orientation.P += getUp() * upOffset;
+        t4Vector railVel = info.Inorm * along;
+        float blend = dt * 30.0f;
+        float relSpeedWas = ~relVel;
+        relVel = railVel * blend + relVel * (1.0f - blend);
+        float relSpeedNow = ~relVel;
+        if (relSpeedNow > 0.001f) {
+            relVel *= relSpeedWas / relSpeedNow;
+        }
+        Velocity = relVel + GroundVelocity;
+
+        static t4Vector gravity(0.0f, 0.0f, -980.0f, 0.0f);
+        t4Vector accel = info.Inorm * (gravity * info.Inorm) - railVel * 0.0f;
+        if (BoostWarp > 0.0f) {
+            accel += info.Inorm * (BoostWarp * (along > 0.0f ? 2450.0f : -2450.0f));
+        }
+        if (info.Inst && info.Inst->m_pActiveNode) {
+            info.Inst->m_pActiveNode->applyForce(info, gravity - railVel * 0.0f);
+        }
+        Velocity += accel * dt;
+        Orientation.P += Velocity * dt;
+
+        // Slide sideways by the lean input, with a drift that pulls back to the rail early on or on steep rails
+        // and otherwise pushes outward.
+        float turnRate = bracket(0.5f, relSpeed, 2.0f) * 180.0f;
+        float slide = (getUp().z < 0.0f ? -RailBalance.Value : RailBalance.Value) * turnRate;
+        bool steep = EA::Math::fAbs(info.Inorm.z) > 0.92f;
+        float drift;
+        if (RailTime < 0.6f || steep) {
+            drift = -5.0f;
+        } else {
+            drift = 0.3f;
+            if (RailslideMode == kRSM_FS || RailslideMode == kRSM_BS) {
+                drift = 1.8f;
+            }
+            bool doubled = info.Spline && (info.Spline->m_iFlags & 4);
+            if (doubled) {
+                drift += drift;
+            } else if (EA::Math::fAbs(sideOffset) < 2.5f) {
+                drift = drift <? -1.0f;
+            }
+            drift *= 1.0f / (static_cast<cBEStatInterface*>(cBE::getBE()->getInterface(kInt_Stat))
+                                     ->getBalanceAttrib(AIIndex, mForcedAttribLevel) *
+                                 1.650076150894165f +
+                             1.0f);
+        }
+        float driftOffset = sideOffset;
+        if (drift >= 0.0f) {
+            driftOffset = bracket(-20.0f, sideOffset, 20.0f);
+        }
+        slide -= driftOffset * (drift * bracket(1.0f, 1.0f / relSpeedSq, 4.0f));
+        bool upsideDown = getUp().z < 0.0f && EA::Math::fAbs(sideOffset) < 20.0f;
+        if (upsideDown) {
+            if (sideOffset > 0.0f) {
+                slide = slide <? -360.0f;
+            } else {
+                slide = slide >? 360.0f;
+            }
+        }
+        Orientation.P += getSide() * (slide * dt);
+
+        // Lean into the rail pose.
+        float leanTarget;
+        float crooked;
+        if (RailslideMode == kRSM_FS || RailslideMode == kRSM_BS) {
+            float offCenter = bracket(-1.0f, sideOffset * (1.0f / 70.0f), 1.0f);
+            RailOffCenter = offCenter;
+            leanTarget = offCenter * deg2rad(30.0f);
+            crooked = bracket(-deg2rad(40.0f), CrookedSlideAngle, deg2rad(40.0f));
+        } else {
+            float offCenter = bracket(-1.0f, sideOffset * (1.0f / 30.0f), 1.0f);
+            RailOffCenter = offCenter;
+            leanTarget = offCenter * deg2rad(20.0f);
+            crooked = bracket(-deg2rad(20.0f), CrookedSlideAngle, deg2rad(20.0f));
+        }
+        if (getUp().z < 0.0f) {
+            leanTarget = -leanTarget;
+        }
+        RailLeanAngle = rateslide(RailLeanAngle, leanTarget, dt * 300.0f);
+        float sinLean;
+        float cosLean;
+        EA::Math::fSinCos(RailLeanAngle, sinLean, cosLean);
+        t4Vector upNorm = getRailUpNorm(info.Inorm);
+        GroundNormal = upNorm;
+        t4Vector sideNorm = upNorm % info.Inorm;
+        t4Vector leanUp = upNorm * cosLean + sideNorm * sinLean;
+        float sinCrooked;
+        float cosCrooked;
+        EA::Math::fSinCos(crooked, sinCrooked, cosCrooked);
+        t4Vector crookedSide = sideNorm * cosCrooked - info.Inorm * sinCrooked;
+        t4Vector axis = !(crookedSide % leanUp);
+        float facing = (axis * getFront()) * 0.5f + 0.5f;
+        alignRiderAxis(leanUp, axis, (facing * 15.0f + (1.0f - facing)) * TimeWarp, 10000000000.0f);
+    } else {
+        // Push the rider off the rail, away from it.
+        t4Vector away = boardPos - info.Ipos;
+        t4Vector push;
+        float distance = ~away;
+        if (distance < 0.001f) {
+            push = info.Inorm;
+        } else {
+            push = away / distance;
+            if (EA::Math::fAbs(push * info.Inorm) > 0.5f) {
+                push = info.Inorm;
+            }
+        }
+        float into = Velocity * push;
+        if (into < 0.0f) {
+            float speedNow = ~Velocity;
+            if (speedNow < 0.001f) {
+                push = info.Inorm;
+            } else {
+                t4Vector sideways = push - Velocity * (into / speedNow);
+                float sidewaysLen = ~sideways;
+                if (sidewaysLen > 0.001f) {
+                    push = sideways / sidewaysLen;
+                } else {
+                    push = Velocity / speedNow;
+                }
+            }
+        }
+        Velocity += push * kph2cps(10.0f);
+    }
+    }
+    updateOrientationImplicit();
+}
+#endif
 
 INCLUDE_ASM("ai/motion/railslidemotion", getRailUpNorm__16cRailslideMotionRC8t4Vector);
 #ifdef SKIP_ASM

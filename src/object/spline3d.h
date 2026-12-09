@@ -39,7 +39,7 @@ public:
 
 // A spline in the world data.
 struct tSplineRecord {
-    /* 0x00 */ char Unknown00[0x4];
+    /* 0x00 */ _tResourceID m_RID; // PSP name
     /* 0x04 */ t3Vector mBoxMin; // the spline's bounding box
     /* 0x10 */ t3Vector mBoxMax;
     /* 0x1C */ int m_iFlags; // bit 0: a rail you can handplant on (cHandplantControl::init); PSP name
