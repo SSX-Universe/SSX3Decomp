@@ -19,6 +19,8 @@
 #include "ai/airpredictor.h"
 #include "animation/animmodel.h"
 #include "bx/bxutil.h"
+#include "intersect/intersectinfo.h"
+#include "wscript/wscriptman.h"
 
 INCLUDE_ASM("ai/ridercontrol", setupLean__6cRiderf);
 #ifdef SKIP_ASM
@@ -116,6 +118,122 @@ void cRider::setupBoostWarp(bool unknown1, bool unknown2)
 #endif
 
 INCLUDE_ASM("ai/ridercontrol", applyJumpPop__6cRiderf);
+#ifdef SKIP_ASM
+// Jump tuning (PSP names; the PSP keeps them as globals, the PS2 folds them into literals).
+static const float kMinPopStrength = 13.003312f;      // kph
+static const float kMaxPopStrength = 25.502912f;      // kph
+static const float kMaxPopStrengthSpeed = 34.99851f;  // kph
+static const float kNaturalAirPopStrength = 0.00588234f; // kph
+static const float kMissedHalfPipePeakPenalty = 0.799975574f;
+static const float kMaxHopPenaltyTime = 1.3501327f;   // seconds
+static const float kMinHopPenaltyTime = 0.538887262f; // seconds
+static const float kHopPenalty = 0.693988264f;
+static const float kUpdateTime = 1.0f / 60.0f; // seconds per AI tick
+
+void cRider::applyJumpPop(float scale)
+{
+    float speed = ~Velocity;
+    t4Vector startVelocity = Velocity;
+    bool isPipe = false;
+    float pop;
+    if (scale < 0.0f) {
+        pop = kph2cps(kNaturalAirPopStrength);
+        getRiderHandler()->notifyNaturalAir();
+    } else {
+        pop = scale * scale;
+        if (speed < kph2cps(kMaxPopStrengthSpeed)) {
+            pop *= kph2cps(kMinPopStrength) + speed * ((kMaxPopStrength - kMinPopStrength) * (1.0f / kMaxPopStrengthSpeed));
+        } else {
+            pop *= kph2cps(kMaxPopStrength);
+        }
+        pop = bracket(kph2cps(kMinPopStrength), pop, kph2cps(kMaxPopStrength));
+    }
+
+    float cosMin = EA::Math::fCos(deg2rad(50.0f));
+    float cosMax = EA::Math::fCos(deg2rad(70.0f));
+    if (getMotionState() == 4) {
+        Velocity += getUp() * pop;
+    } else {
+        float steep = (GroundNormal.z - cosMin) * (1.0f / (cosMax - cosMin));
+        t4Vector normal = !(GroundNormal + SlipDir * 0.2f);
+        if (SlipDir.z < 0.0f || steep < 0.0f || Velocity.z < 0.0f) {
+            Velocity += normal * pop;
+        } else {
+            t4Vector across = !t4Vector(GroundNormal.x, GroundNormal.y, 0.0f, 0.0f);
+            t4Vector slip = !(SlipDir - (SlipDir * across) * across);
+            t4Vector dir = !(Velocity - (Velocity * across) * across);
+            float sinMin = EA::Math::fSin(deg2rad(0.0f));
+            float sinMax = EA::Math::fSin(deg2rad(20.0f));
+            float blend = steep * (slip.z - sinMin) * (1.0f / (sinMax - sinMin));
+            blend = bracket(0.0f, blend, 0.95f);
+            isPipe = true;
+            normal = !((1.0f - blend) * normal + blend * slip);
+            Velocity = (1.0f - blend) * Velocity + (blend * speed) * dir + (normal * pop) * 0.5f;
+        }
+    }
+
+    SSXApp->getGame()->getReplay()->eventJump(AIIndex, RiderMetrix->getTotals());
+    cWScriptMan::TheWScriptMan->eventJump();
+    flagEventBoostPowerUp(RiderMetrix->evTakeoff(IsRidingFakie != IsGoofyStance, isPipe), 1);
+
+    if (GroundNormal.z > cosMax + 0.02f) {
+        t4Vector flatChange = Velocity - startVelocity;
+        t4Vector flatStart = startVelocity;
+        flatStart.z = 0.0f;
+        flatChange.z = 0.0f;
+        if (flatStart * flatChange < 0.0f) {
+            Velocity -= rampStep(TerminalVelocity * 0.5f, TerminalVelocity * 0.7f, speed) * flatChange;
+        }
+    }
+
+    float pipeZ = LastGroundNormal.z;
+    t4Vector pipeNormal = LastGroundNormal;
+    pipeNormal.z = 0.0f;
+    if (EA::Math::fAbs(pipeNormal.x) > 0.0f || EA::Math::fAbs(pipeNormal.y) > 0.0f) {
+        pipeNormal.normalizeInPlace();
+    } else {
+        pipeNormal = t4Vector::XAxis;
+    }
+    HalfPipeNormal = pipeNormal;
+    if (pipeZ < 0.05f && pipeZ > -0.05f) {
+        t4Vector along = Velocity.projectedOnto(pipeNormal);
+        Velocity -= along;
+        Orientation.P += 4.0f * pipeNormal;
+        if (!tIntersectInfo::isPatchHalfpipePeak(SurfaceFlags)) {
+            Velocity *= kMissedHalfPipePeakPenalty;
+        }
+    }
+
+    float newSpeed = ~Velocity;
+    if (newSpeed > TerminalVelocity) {
+        Velocity *= TerminalVelocity / newSpeed;
+    }
+
+    if (scale >= 0.0f && !isOnHalfPipeCourse()) {
+        float elapsed = (AITick() - getRiderHandler()->getAITickOnGainFocus()) * kUpdateTime;
+        float factor;
+        if (elapsed <= kMinHopPenaltyTime) {
+            factor = kHopPenalty;
+        } else {
+            float t = (elapsed - kMinHopPenaltyTime) * (1.0f / (kMaxHopPenaltyTime - kMinHopPenaltyTime));
+            t = t <? 1.0f;
+            factor = t + (1.0f - t) * kHopPenalty;
+        }
+        Velocity *= factor;
+    }
+
+    t4Vector side = t4Vector::ZAxis % Velocity;
+    float sideLength = ~side;
+    if (sideLength > 0.0f) {
+        side *= 1.0f / sideLength;
+        float crossLength = ~(side % GroundNormal);
+        VerticalJump = (Velocity * GroundNormal) * crossLength;
+    } else {
+        VerticalJump = 0.0f;
+    }
+    DidPop = scale > 0.0f;
+}
+#endif
 
 INCLUDE_ASM("ai/ridercontrol", isChangeFakieGround__6cRider);
 #ifdef SKIP_ASM

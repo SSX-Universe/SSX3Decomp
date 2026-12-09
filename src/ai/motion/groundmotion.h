@@ -36,6 +36,8 @@ public:
     float getSnowForce(const tSurfData* surfData, float depth, float depthSpeed, float arg3);
     void writeToReplayFrame(cReplayFramePtr* frame);
     void readFromReplayFrame(cReplayFramePtr* frame);
+    int getAITickOnGainFocus() { return AITickOnGainFocus; } // PSP name
+    void notifyNaturalAir() { AITickOnLoseFocus = -1; } // PSP name
 };
 
 #endif /* AI_MOTION_GROUNDMOTION_H */
