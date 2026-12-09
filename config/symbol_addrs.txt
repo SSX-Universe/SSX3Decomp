@@ -1,4 +1,5 @@
 _main = 0x00100008; //type:func
+func_00100250__9cComputerPC8t4Vector = 0x00100250; //type:func
 calcTurn__9cComputerRC8t4Vector = 0x00100348; //type:func
 calculateTargetPos__9cComputer = 0x00100610; //type:func
 followPathCruise__9cComputerR10tCruiseCmd = 0x00100680; //type:func
