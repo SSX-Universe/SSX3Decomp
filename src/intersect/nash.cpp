@@ -140,6 +140,7 @@ void nash::Octant::addnode(NodeType type, Node* node, const CellKey& key)
 
 INCLUDE_ASM("intersect/nash", findkey__Q24nash4NashRQ24nash7CellKeyRC9tBoundBox);
 #ifdef SKIP_ASM
+// 97.11%: see docs/problematic_functions.md (an int is moved into fv1 again where retail reuses it).
 // Starts at the cell around the box's centre whose level matches the box's largest side (at least level 11), then
 // moves up a level until the cell holds the box.
 void nash::Nash::findkey(CellKey& key, const tBoundBox& box)

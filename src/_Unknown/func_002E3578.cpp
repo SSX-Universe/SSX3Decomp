@@ -6,7 +6,7 @@ INCLUDE_ASM("_Unknown/func_002E3578", beginDrawFrame__10cLensFxMan);
 #ifdef SKIP_ASM
 void cLensFxMan::beginDrawFrame()
 {
-    cGraphicsMan* gm = cGraphicsMan::TheGraphicsMan;
+    cGraphicsMan* gm = D_004A5B80;
     gm->PushDrawState();
     gm->SetDefaultDrawState();
     gm->SetDepthMask(1);
