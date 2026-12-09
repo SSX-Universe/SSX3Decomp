@@ -200,10 +200,9 @@ struct tUnknownListBoxVertex {
     /* 0x18 */ unsigned int b;
     /* 0x1C */ unsigned int a;
     /* 0x20 */ float p[4] __attribute__((aligned(16)));
-
-    t4Vector& position() { return *reinterpret_cast<t4Vector*>(p); }
 };
 
+// 94.20% (same behaviour): see docs/problematic_functions.md.
 // Draws the current entry (the first one for a callback list box). With the locale's text box flag set it also
 // outlines the box, or fills it when the text is wider than the box.
 void cUIListBox::render2D(float x, float y)
@@ -258,7 +257,7 @@ void cUIListBox::render2D(float x, float y)
         applyPivot(&corner, mSize);
         cGraphicsMan::TheGraphicsMan->SetDrawLayer((reinterpret_cast<const unsigned char*>(&mAttr)[1] & 0x1F) + 9);
         if (!tooWide) {
-            for (int i = 0; i < 5; i++) {
+            for (unsigned int i = 0; i < 5; i++) {
                 vertices[i].one = 1.0f;
                 vertices[i].u = 0.0f;
                 vertices[i].v = 0.0f;
@@ -266,7 +265,7 @@ void cUIListBox::render2D(float x, float y)
                 vertices[i].r = 255;
                 vertices[i].g = 0;
                 vertices[i].b = 0;
-                vertices[i].position() = t4Vector(corner, 1.0f);
+                *reinterpret_cast<t4Vector*>(vertices[i].p) = t4Vector(corner, 1.0f);
             }
             vertices[1].p[0] += mSize.x;
             vertices[2].p[0] += mSize.x;
@@ -276,7 +275,7 @@ void cUIListBox::render2D(float x, float y)
                 5, reinterpret_cast<const tUnknownMenuVertex*>(vertices), 0);
         } else {
             cGraphicsMan::TheGraphicsMan->SetTexture(-1, 0);
-            for (int i = 0; i < 4; i++) {
+            for (unsigned int i = 0; i < 4; i++) {
                 vertices[i].one = 1.0f;
                 vertices[i].u = 0.0f;
                 vertices[i].v = 0.0f;
@@ -284,7 +283,7 @@ void cUIListBox::render2D(float x, float y)
                 vertices[i].r = 128;
                 vertices[i].g = 0;
                 vertices[i].b = 0;
-                vertices[i].position() = t4Vector(corner, 1.0f);
+                *reinterpret_cast<t4Vector*>(vertices[i].p) = t4Vector(corner, 1.0f);
             }
             vertices[1].p[0] += mSize.x;
             vertices[2].p[1] += mSize.y;
