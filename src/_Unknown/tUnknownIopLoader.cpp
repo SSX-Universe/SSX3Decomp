@@ -1,6 +1,7 @@
 #include "common.h"
 #include "bx/ps2main.h"
 #include "sifdev.h"
+#include "libmrpc.h"
 
 #ifndef SKIP_ASM
 // This unit's .sdata string literals, for its functions linked from asm.
@@ -45,7 +46,13 @@ void tUnknownIopLoader::func_003197D0()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tUnknownIopLoader", func_00319800);
+INCLUDE_ASM("_Unknown/tUnknownIopLoader", func_00319800__17tUnknownIopLoader);
+#ifdef SKIP_ASM
+void tUnknownIopLoader::func_00319800()
+{
+    sceSifMExitRpc();
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tUnknownIopLoader", func_00319820);
 #ifdef SKIP_ASM

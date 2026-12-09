@@ -8,6 +8,7 @@ extern "C" {
 #endif
 
 void sceSifMInitRpc(unsigned int mode);
+void sceSifMExitRpc(void);
 
 #ifdef __cplusplus
 }

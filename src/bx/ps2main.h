@@ -22,6 +22,8 @@ struct tUnknownIopLoader {
     void func_00319790(int moduleId);
     // Loads one more module (its name is at 0x0048D9E8).
     void func_003197D0();
+    // Shuts down the multi-thread SIF RPC (the counterpart of func_003197D0's MSIFRPC.IRX; no caller found).
+    void func_00319800();
     // Starts a module looked up by name, behind a semaphore (doesn't use this).
     void func_00319930();
 };
