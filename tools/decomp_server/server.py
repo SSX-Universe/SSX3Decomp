@@ -188,7 +188,7 @@ def init_queue():
         present.add(name)
         named = 0 if name.startswith("func_") else 1
         # Named and small first; very large functions are queued but last.
-        priority = (0 if named else 100000) + count + (50000 if count > MAX_INSTRUCTIONS else 0)
+        priority = (0 if named else 100000) + count + (200000 if count > MAX_INSTRUCTIONS else 0)
         row = conn.execute("SELECT id, state FROM tasks WHERE symbol=?", (name,)).fetchone()
         if row is None and address:
             # A renamed function (func_XXXXXXXX -> its real name) keeps its task, state and history.
@@ -260,7 +260,7 @@ def init_queue():
             continue
         count = partial_size[sym]
         named = 0 if sym.startswith("func_") else 1
-        priority = (0 if named else 100000) + count + (50000 if count > MAX_INSTRUCTIONS else 0)
+        priority = (0 if named else 100000) + count + (200000 if count > MAX_INSTRUCTIONS else 0)
         cur = conn.execute("INSERT INTO tasks (unit, symbol, address, instructions, named, priority, state) "
                            "VALUES (?,?,?,?,?,?,'open')", (unit, sym, addr, count, named, priority))
         add_note(conn, cur.lastrowid, "manager", "partial on main: open for an improved version "
