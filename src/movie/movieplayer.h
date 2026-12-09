@@ -11,6 +11,7 @@ struct DECODER;
 // The movie library's memory interface (PSP DWARF names; size 0x10). The destructor is its only virtual (the PS2
 // and July 17 vtables have one slot), so the vtable pointer follows the members.
 struct RCMP_SYSTEM {
+    RCMP_SYSTEM();
     virtual ~RCMP_SYSTEM();
 
     /* 0x0 */ void* AllocMemFunc; // function pointers whose types aren't known
