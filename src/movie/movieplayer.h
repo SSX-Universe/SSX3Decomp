@@ -68,7 +68,7 @@ struct CODEC {
     virtual int Init(DECODER* decoder, CHUNK* chunk) = 0; // the decoder passes itself and its first chunk
     virtual FRAME* GetFrame(unsigned int frameNumber) = 0;
     virtual unsigned int GetCurrentFrameNumber() = 0;
-    virtual void GetFrameRate() = 0;
+    virtual float GetFrameRate() = 0;
     virtual void ReleaseFrame(FRAME* frame) = 0;
 };
 
@@ -176,7 +176,7 @@ public:
     /* 0x34 */ int Unknown34; // likewise
     /* 0x38 */ int Unknown38; // what STREAM_queuemem returned for Unknown20
     /* 0x3C */ int Unknown3C; // likewise for Unknown28 (the first one's when Unknown14 is 0)
-    /* 0x40 */ int Unknown40; // GetFirstFrame's timeout argument
+    /* 0x40 */ unsigned int Unknown40; // GetFirstFrame's timeout argument
     /* 0x44 */ unsigned int mCurrentFrame; // the decoder's current frame number after GetFrame (no source name)
     /* 0x48 */ float mGoalFrame;
     /* 0x4C */ unsigned int Unknown4C; // the timer's elapsed time, in milliseconds, at start-up
@@ -270,5 +270,8 @@ public:
 
     static int m_isPlaying; // movies started
 };
+
+// Unnamed (src/_UnknownLib/func_003B05C0): the decoder's codec's frame rate, 0 without a codec.
+float func_003B05C0(RCMP::DECODER* decoder);
 
 #endif /* MOVIE_MOVIEPLAYER_H */
