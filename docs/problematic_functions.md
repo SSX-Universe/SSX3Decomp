@@ -1647,9 +1647,3 @@ in lib/spch, but only when it reaches MATCH. Functions that already match withou
 | _Unknown/func_00316C60 | `func_00316C60` | 98.27% | equivalent | Same logic (find the pool block whose range holds the item, push the item on that block free list). Only register allocation differs: retail holds the block pointer in a2 and the offset in v1, ours the reverse, and it adds the shifted index to the table base (addu a2, a4, v1) where ours adds base then index. Index form variants (i[blocks], int arithmetic) moved it between 98.27 and 98.65 only. |
 | render/ps2graphicsman | `TakeScreenGrab__15cPS2GraphicsManRC17tScreenGrabHandle` | 83.59% | equivalent | Same reads, packet words and calls (push draw state, clear its texture/context bits, a 19-quadword DMA/GIF packet: FRAME_1 at the grab texture, masked ZBUF, 256x256 scissor, TEX0 at the display buffer, a UV sprite, TEXFLUSH, scissor back; AddDMAToWorld, SkipNextPageFlip, PopDrawState). Only scheduling and registers differ: retail keeps the second SCISSOR_1 register number (0x40) and the XYZ2 corner (0xFFFF00000000) apart from the first uses (ours CSEs them into one register), stores the GIF tag after FRAME_1, and swaps two registers in the AddDMAToWorld tail. Tried: header stores in the order retail writes them (no change), the four GS member reads as locals before the ring call (from 25.88%), the display base as int (the TEX0 word is not zero-extended in retail). |
 
-## `_Unknown/func_002108F8` — `func_002108F8__Fv`
-
-- Best 82.72% (index loop `for (i = 0; i < 6; i++) D_004C8BC8[i]...`); the source keeps the readable pointer loop
-  (74%). Retail has no entry test (a do-while shape), copies the base into v1, and stores the final 0 into
-  `D_004A2760` from `v0` (the loop's exit test, known 0). Same behaviour.
-- Tried: pointer loop with an end local (74%), index loop (82.72%), do-while storing the exit test (76.61%).
