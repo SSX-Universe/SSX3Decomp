@@ -2220,6 +2220,9 @@ cRider* cSSXScriptEngine::GetSubjectRider(int role, cScriptPlayerMain* player)
 }
 #endif
 
+// t4vect::z() in the PSP build: a reference to the element.
+static inline float& vecZ(t4Vector& v) { return v.z; }
+
 INCLUDE_ASM("scripter/ssxscriptengine", GetAnchorOrientation__16cSSXScriptEngineiP17cScriptPlayerMainR8t4VectorRfN24);
 #ifdef SKIP_ASM
 void cSSXScriptEngine::GetAnchorOrientation(int anchor, cScriptPlayerMain* player, t4Vector& pos, float& roll,
@@ -2248,7 +2251,7 @@ void cSSXScriptEngine::GetAnchorOrientation(int anchor, cScriptPlayerMain* playe
     }
     case 25:
         FillOrientationFromObjectOrientationInfo(1, pos, roll, pitch, yaw, kSECTION_SKY_G, 0);
-        pos.z -= 1000.0f;
+        vecZ(pos) -= 1000.0f;
         {
             t4Vector normal;
             t4Vector hit;
