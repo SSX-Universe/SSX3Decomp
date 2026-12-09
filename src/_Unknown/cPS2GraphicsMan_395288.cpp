@@ -1,5 +1,6 @@
 #include "common.h"
 #include "render/ps2graphicsman.h"
+#include "render/irradiance.h"
 #include "util/menu.h"
 #include "eamath.h"
 
@@ -80,7 +81,13 @@ t4Matrix cPS2GraphicsMan::GetNetMatrix()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/cPS2GraphicsMan_395288", func_00395418);
+INCLUDE_ASM("_Unknown/cPS2GraphicsMan_395288", GetGuardBandMatrix__15cPS2GraphicsMan);
+#ifdef SKIP_ASM
+const t4Matrix& cPS2GraphicsMan::GetGuardBandMatrix()
+{
+    return Unknown5800;
+}
+#endif
 
 INCLUDE_ASM("_Unknown/cPS2GraphicsMan_395288", ClearProjTextures__15cPS2GraphicsMan);
 
@@ -91,17 +98,55 @@ void cPS2GraphicsMan::ClearProjTextures()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/cPS2GraphicsMan_395288", func_00395428);
+INCLUDE_ASM("_Unknown/cPS2GraphicsMan_395288", GetNumProjTextures__C15cPS2GraphicsMan);
+#ifdef SKIP_ASM
+int cPS2GraphicsMan::GetNumProjTextures() const
+{
+    return NumProjTextures;
+}
+#endif
 
-INCLUDE_ASM("_Unknown/cPS2GraphicsMan_395288", func_00395430);
+INCLUDE_ASM("_Unknown/cPS2GraphicsMan_395288", GetProjTexInfo__C15cPS2GraphicsManUi);
+#ifdef SKIP_ASM
+const tUnknownProjTexInfo& cPS2GraphicsMan::GetProjTexInfo(unsigned int index) const
+{
+    return ProjTextures[index];
+}
+#endif
 
-INCLUDE_ASM("_Unknown/cPS2GraphicsMan_395288", func_00395448);
+INCLUDE_ASM("_Unknown/cPS2GraphicsMan_395288", SetVifCodeState__15cPS2GraphicsMan12VifCodeState);
+#ifdef SKIP_ASM
+void cPS2GraphicsMan::SetVifCodeState(VifCodeState state)
+{
+    m_pCurrentDrawState->Unknown0[0] = (m_pCurrentDrawState->Unknown0[0] & ~0x3C0) | ((state << 6) & 0x3C0);
+}
+#endif
 
-INCLUDE_ASM("_Unknown/cPS2GraphicsMan_395288", func_00395470);
+INCLUDE_ASM("_Unknown/cPS2GraphicsMan_395288", SetVUCodeInitType__15cPS2GraphicsMan14VUCodeInitType);
+#ifdef SKIP_ASM
+void cPS2GraphicsMan::SetVUCodeInitType(VUCodeInitType type)
+{
+    m_pCurrentDrawState->Unknown0[0] = (m_pCurrentDrawState->Unknown0[0] & ~0xC00) | ((type << 10) & 0xC00);
+}
+#endif
 
-INCLUDE_ASM("_Unknown/cPS2GraphicsMan_395288", func_00395498);
+INCLUDE_ASM("_Unknown/cPS2GraphicsMan_395288", SetFixAlpha__15cPS2GraphicsManiUi);
+#ifdef SKIP_ASM
+void cPS2GraphicsMan::SetFixAlpha(int alpha, unsigned int context)
+{
+    unsigned int shift = context * 8 + 12;
+    int* bits = &m_pCurrentDrawState->Unknown0[0];
+    *bits = (*bits & ~(0xFF << shift)) | (((alpha & 0xFF) << shift) & (0xFF << shift));
+}
+#endif
 
 INCLUDE_ASM("_Unknown/cPS2GraphicsMan_395288", SetIrradiance__15cPS2GraphicsManRC11cIrradiancei);
+#ifdef SKIP_ASM
+void cPS2GraphicsMan::SetIrradiance(const cIrradiance& irradiance, int unknown)
+{
+    *reinterpret_cast<cIrradiance*>(mIrradiance) = irradiance;
+}
+#endif
 
 INCLUDE_ASM("_Unknown/cPS2GraphicsMan_395288", GetIrradiance__15cPS2GraphicsMan);
 #ifdef SKIP_ASM
@@ -128,37 +173,132 @@ int cPS2GraphicsMan::getCurrentFrameCount()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/cPS2GraphicsMan_395288", func_00395518);
+INCLUDE_ASM("_Unknown/cPS2GraphicsMan_395288", GetCurrentFrameBufferPage__C15cPS2GraphicsMan);
+#ifdef SKIP_ASM
+int cPS2GraphicsMan::GetCurrentFrameBufferPage() const
+{
+    return Unknown5A84;
+}
+#endif
 
-INCLUDE_ASM("_Unknown/cPS2GraphicsMan_395288", func_00395520);
+INCLUDE_ASM("_Unknown/cPS2GraphicsMan_395288", GetCurrentZBufferPage__C15cPS2GraphicsMan);
+#ifdef SKIP_ASM
+int cPS2GraphicsMan::GetCurrentZBufferPage() const
+{
+    return Unknown5A80;
+}
+#endif
 
-INCLUDE_ASM("_Unknown/cPS2GraphicsMan_395288", func_00395528);
+INCLUDE_ASM("_Unknown/cPS2GraphicsMan_395288", GetCurrentFBFormat__C15cPS2GraphicsMan);
+#ifdef SKIP_ASM
+int cPS2GraphicsMan::GetCurrentFBFormat() const
+{
+    return Unknown5A3C;
+}
+#endif
 
-INCLUDE_ASM("_Unknown/cPS2GraphicsMan_395288", func_00395530);
+INCLUDE_ASM("_Unknown/cPS2GraphicsMan_395288", GetCurrentZBFormat__C15cPS2GraphicsMan);
+#ifdef SKIP_ASM
+int cPS2GraphicsMan::GetCurrentZBFormat() const
+{
+    return Unknown5A40;
+}
+#endif
 
-INCLUDE_ASM("_Unknown/cPS2GraphicsMan_395288", func_00395538);
+INCLUDE_ASM("_Unknown/cPS2GraphicsMan_395288", GetTextureMan__15cPS2GraphicsMan);
+#ifdef SKIP_ASM
+cPS2TexMan* cPS2GraphicsMan::GetTextureMan()
+{
+    return mpTexMan;
+}
+#endif
 
-INCLUDE_ASM("_Unknown/cPS2GraphicsMan_395288", func_00395540);
+INCLUDE_ASM("_Unknown/cPS2GraphicsMan_395288", SetMinFlipWait__15cPS2GraphicsMani);
+#ifdef SKIP_ASM
+void cPS2GraphicsMan::SetMinFlipWait(int wait)
+{
+    Unknown5AB8 = wait;
+}
+#endif
 
-INCLUDE_ASM("_Unknown/cPS2GraphicsMan_395288", func_00395548);
+INCLUDE_ASM("_Unknown/cPS2GraphicsMan_395288", GetDisplayBufferAddress__15cPS2GraphicsMan);
+#ifdef SKIP_ASM
+int cPS2GraphicsMan::GetDisplayBufferAddress()
+{
+    return Unknown5A88;
+}
+#endif
 
-INCLUDE_ASM("_Unknown/cPS2GraphicsMan_395288", func_00395550);
+INCLUDE_ASM("_Unknown/cPS2GraphicsMan_395288", func_00395550__15cPS2GraphicsMan);
+#ifdef SKIP_ASM
+int cPS2GraphicsMan::func_00395550()
+{
+    return Unknown5A5C;
+}
+#endif
 
-INCLUDE_ASM("_Unknown/cPS2GraphicsMan_395288", func_00395558);
+INCLUDE_ASM("_Unknown/cPS2GraphicsMan_395288", GetFrameBufferWidth__15cPS2GraphicsMan);
+#ifdef SKIP_ASM
+int cPS2GraphicsMan::GetFrameBufferWidth()
+{
+    return Unknown5A50;
+}
+#endif
 
-INCLUDE_ASM("_Unknown/cPS2GraphicsMan_395288", func_00395560);
+INCLUDE_ASM("_Unknown/cPS2GraphicsMan_395288", GetPSMFormat__15cPS2GraphicsMan);
+#ifdef SKIP_ASM
+int cPS2GraphicsMan::GetPSMFormat()
+{
+    return Unknown5A3C;
+}
+#endif
 
-INCLUDE_ASM("_Unknown/cPS2GraphicsMan_395288", func_00395568);
+INCLUDE_ASM("_Unknown/cPS2GraphicsMan_395288", EnableFilter__15cPS2GraphicsMan);
+#ifdef SKIP_ASM
+void cPS2GraphicsMan::EnableFilter()
+{
+    Unknown59E8 = 1;
+}
+#endif
 
-INCLUDE_ASM("_Unknown/cPS2GraphicsMan_395288", func_00395578);
+INCLUDE_ASM("_Unknown/cPS2GraphicsMan_395288", DisableFilter__15cPS2GraphicsMan);
+#ifdef SKIP_ASM
+void cPS2GraphicsMan::DisableFilter()
+{
+    Unknown59E8 = 0;
+}
+#endif
 
-INCLUDE_ASM("_Unknown/cPS2GraphicsMan_395288", func_00395580);
+INCLUDE_ASM("_Unknown/cPS2GraphicsMan_395288", func_00395580__15cPS2GraphicsManf);
+#ifdef SKIP_ASM
+void cPS2GraphicsMan::func_00395580(float brightness)
+{
+    float level = 0.0f;
+    float max = 2.0f;
+    if (brightness >= 0.0f) {
+        level = brightness <? max;
+    }
+    Unknown59FC = level;
+}
+#endif
 
-INCLUDE_ASM("_Unknown/cPS2GraphicsMan_395288", func_003955A8);
+INCLUDE_ASM("_Unknown/cPS2GraphicsMan_395288", func_003955A8__15cPS2GraphicsMan);
+#ifdef SKIP_ASM
+float cPS2GraphicsMan::func_003955A8()
+{
+    return Unknown59FC;
+}
+#endif
 
 INCLUDE_ASM("_Unknown/cPS2GraphicsMan_395288", func_003955B0);
 
-INCLUDE_ASM("_Unknown/cPS2GraphicsMan_395288", func_00395658);
+INCLUDE_ASM("_Unknown/cPS2GraphicsMan_395288", GetDeferMan__C15cPS2GraphicsMan);
+#ifdef SKIP_ASM
+cPS2DeferManager* cPS2GraphicsMan::GetDeferMan() const
+{
+    return mpDeferMan;
+}
+#endif
 
 INCLUDE_ASM("_Unknown/cPS2GraphicsMan_395288", GS_Revision__15cPS2GraphicsMan);
 #ifdef SKIP_ASM
@@ -188,7 +328,13 @@ void cPS2GraphicsMan::ComputeNetMatrix()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/cPS2GraphicsMan_395288", func_003956D8);
+INCLUDE_ASM("_Unknown/cPS2GraphicsMan_395288", func_003956D8__15cPS2GraphicsMan);
+#ifdef SKIP_ASM
+int cPS2GraphicsMan::func_003956D8()
+{
+    return NumPathEventsCur0;
+}
+#endif
 
 INCLUDE_ASM("_Unknown/cPS2GraphicsMan_395288", SetShinyBoarder__15cPS2GraphicsManb);
 
@@ -294,12 +440,43 @@ bool cPS2GraphicsMan::IsRenderIdle()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/cPS2GraphicsMan_395288", func_00395FA0__Fv);
+INCLUDE_ASM("_Unknown/cPS2GraphicsMan_395288", SetLightMats__15cPS2GraphicsManRC10tLightMats);
 #ifdef SKIP_ASM
-void func_00395FA0() {}
+void cPS2GraphicsMan::SetLightMats(const tLightMats& mats)
+{
+}
 #endif
 
-INCLUDE_ASM("_Unknown/cPS2GraphicsMan_395288", func_00395FA8);
+INCLUDE_ASM("_Unknown/cPS2GraphicsMan_395288", projOutCode__15cPS2GraphicsManRC8t4Vector);
+#ifdef SKIP_ASM
+int cPS2GraphicsMan::projOutCode(const t4Vector& pos)
+{
+    int code = 0;
+    if (pos.x < Unknown6B70.x) {
+        code |= 2;
+    }
+    if (Unknown6B80.x < pos.x) {
+        code |= 1;
+    }
+    if (pos.y < Unknown6B70.y) {
+        code |= 8;
+    }
+    if (Unknown6B80.y < pos.y) {
+        code |= 4;
+    }
+    if (pos.w < 0.0f) {
+        code ^= 0x2F;
+    } else {
+        if (Unknown6B70.z < pos.z) {
+            code |= 0x20;
+        }
+        if (pos.z < Unknown6B80.z) {
+            code |= 0x10;
+        }
+    }
+    return code;
+}
+#endif
 
 INCLUDE_ASM("_Unknown/cPS2GraphicsMan_395288", GetCurrentField__15cPS2GraphicsMan);
 #ifdef SKIP_ASM
