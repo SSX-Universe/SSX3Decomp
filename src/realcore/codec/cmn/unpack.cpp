@@ -18,7 +18,8 @@ static inline unsigned int getm(const void* src, int bytes)
 INCLUDE_ASM("realcore/codec/cmn/unpack", unpackz);
 #ifdef SKIP_ASM
 // Unpacks src into dst and returns the unpacked size, or 0 if src is not in a format this build decodes.
-// The other EA formats (0x18, 0x1C, 0x46 and their large-size forms) are compiled out.
+// The other recognised EA formats (0x18..0x1E, 0x30..0x34, 0x46 and their 0x80 forms) are accepted but not decoded in
+// this build (the type byte is masked with 0xFE, so the 0x01 flag is ignored).
 int unpackz(const void* src, void* dst)
 {
     const unsigned char* s = (const unsigned char*)src;
@@ -31,12 +32,21 @@ int unpackz(const void* src, void* dst)
             len = REF_decode(dst, src, 0);
             break;
         case 0x18:
-        case 0x98:
-            break;
+        case 0x1A:
         case 0x1C:
-        case 0x9E:
-            break;
+        case 0x1E:
+        case 0x30:
+        case 0x32:
+        case 0x34:
         case 0x46:
+        case 0x98:
+        case 0x9A:
+        case 0x9C:
+        case 0x9E:
+        case 0xB0:
+        case 0xB2:
+        case 0xB4:
+        case 0xC6:
             break;
         }
     }
