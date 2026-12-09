@@ -130,12 +130,13 @@ void tParticleEmitter::stopMotion()
 
 INCLUDE_ASM("render/particle", setVelocity__16tParticleEmitterRC8t4Vectorf);
 #ifdef SKIP_ASM
-// A random cone around velocity: spread is the half-width as a fraction of the speed.
+// A random cone around velocity: spread is the half-width as a fraction of the speed. The ?: picks between two
+// cross products (not two axes): the join after them is what keeps the Zero and 1.5 set-up below the normalise.
 void tParticleEmitter::setVelocity(const t4Vector& velocity, float spread)
 {
     V0 = velocity / Damp;
     float speed = ~V0;
-    t4Vector side = !(velocity % (velocity.x != 0.0f ? t4Vector::YAxis : t4Vector::XAxis));
+    t4Vector side = !(velocity.x != 0.0f ? velocity % t4Vector::YAxis : velocity % t4Vector::XAxis);
     Vr0 = side * spread * speed;
     Vr1 = V0 % side * spread;
     Vr2 = t4Vector::Zero;
