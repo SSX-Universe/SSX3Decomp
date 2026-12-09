@@ -4468,6 +4468,7 @@ __18cOVState_ViewPopup = 0x0021CB08; //type:func descriptive
 _$_18cOVState_ViewPopup = 0x0021CB40; //type:func descriptive
 onLoseTransition__18cOVState_ViewPopup = 0x0021CB68; //type:func
 Reset__15tRadarRiderInfo = 0x0021CB70; //type:func
+func_0021CB98__Fv = 0x0021CB98; //type:func
 __13cOVStateHUD1P = 0x0021CBA0; //type:func
 _$_13cOVStateHUD1P = 0x0021CC40; //type:func
 __Q27cUIIcon9tAttrIcon = 0x0021CCC8; //type:func
