@@ -41,6 +41,13 @@ struct tIntersectInfo {
     {
     }
 
+    // Whether a patch with these surface flags resets the rider (PSP name; flag 2).
+    static bool isPatchResetSurface(short flags) { return (flags & 2) > 0; }
+    // Whether a patch with these surface flags turns a landing rider to meet it (PSP name; flag 8).
+    static bool isPatchOrientableSurface(short flags) { return (flags & 8) > 0; }
+    // Whether a patch with these surface flags boosts the rider (PSP name; flag 0x10).
+    static bool isPatchBoostSurface(short flags) { return (flags & 0x10) > 0; }
+
     // PSP name.
     void Init()
     {

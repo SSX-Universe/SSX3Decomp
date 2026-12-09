@@ -312,12 +312,6 @@ void cWipeoutMotion::resolveAirMotion()
 
 INCLUDE_ASM("ai/motion/wipeoutmotion", stepGroundMotion__14cWipeoutMotion);
 #ifdef SKIP_ASM
-// Whether a patch with these flags resets the rider (PSP tIntersectInfo::isPatchResetSurface).
-static inline int isPatchResetSurface(short flags)
-{
-    return flags & 2;
-}
-
 // Slides the fallen rider along the ground: spins the body towards the speed, slows the sideways slide by the
 // surface's slip friction (much more when nearly stopped in a slide), applies gravity, then follows the ground or,
 // on losing it, goes airborne. A reset surface resets the rider.
@@ -400,7 +394,7 @@ void cWipeoutMotion::stepGroundMotion()
             }
         }
         if (SSXApp->getGame()->getSurfPropCache()->getSurfData(static_cast<eSurfaceType>(info.Stype))->IsResetSurface ||
-            (info.Patch && isPatchResetSurface(info.Patch->m_sSurfaceFlags))) {
+            (info.Patch && tIntersectInfo::isPatchResetSurface(info.Patch->m_sSurfaceFlags))) {
             checkForReset(false, eAR_ResetSurface);
         }
     } else {

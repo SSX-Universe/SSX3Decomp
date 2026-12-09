@@ -131,8 +131,7 @@ float cGroundMotion::getBoostForce(const tSurfData* surfData)
     }
     float force = 0.0f;
     float pathFactor = 0.0f;
-    int flags;
-    if (flags = SurfaceFlags, (flags & 0x10) != 0) { // PSP tIntersectInfo::isPatchBoostSurface
+    if (tIntersectInfo::isPatchBoostSurface(SurfaceFlags)) {
         pathFactor = 1.0f;
     } else {
         float maxAngle = deg2rad(90.0f);
@@ -617,7 +616,6 @@ void cGroundMotion::resolve()
         applyJumpPop(-1.0f);
     } else {
         const tSurfData* surfData = SSXApp->getGame()->getSurfPropCache()->getSurfData(SurfaceType);
-        int flags;
         if (SurfaceType == static_cast<eSurfaceType>(0x12)) {
             tCollideInfo collide;
             collide.Pos = Orientation.P;
@@ -625,7 +623,7 @@ void cGroundMotion::resolve()
             collide.Reflect = GroundNormal;
             collide.Vel = 0.0f;
             flagEventWipeout(static_cast<tAIAnimID>(0x168), false, SurfaceType, collide);
-        } else if (surfData->IsResetSurface || (flags = SurfaceFlags, (flags & 0x2) != 0)) { // PSP tIntersectInfo::isPatchResetSurface
+        } else if (surfData->IsResetSurface || tIntersectInfo::isPatchResetSurface(SurfaceFlags)) {
             checkForReset(false, eAR_ResetSurface);
         }
     }

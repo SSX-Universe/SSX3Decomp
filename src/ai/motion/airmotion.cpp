@@ -62,11 +62,8 @@ void cAirMotion::step()
     if (AirPredictor->isSimDone()) {
         const tSurfData* surface = SSXApp->getGame()->getSurfPropCache()->getSurfData(
             static_cast<eSurfaceType>(AirPredictor->GuessLandSurface));
-        bool alignSurface = false;
         short flags = AirPredictor->SurfaceFlags;
-        if (flags != -1) {
-            alignSurface = flags & 8;
-        }
+        bool alignSurface = flags != -1 && tIntersectInfo::isPatchOrientableSurface(flags);
         if (AirPredictor->GuessLandSurface != 0x12 && !surface->IsResetSurface && alignSurface) {
             float timeLeft = AirPredictor->getAirTimeLeft();
             float timeWarp = TimeWarp;
