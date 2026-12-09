@@ -22,6 +22,23 @@ INCLUDE_ASM("_Unknown/cSSXAudio_29ED18", func_0029ED90__9cSSXAudioi);
 INCLUDE_ASM("_Unknown/cSSXAudio_29ED18", func_0029EEE0);
 
 INCLUDE_ASM("_Unknown/cSSXAudio_29ED18", func_0029F000);
+#ifdef SKIP_ASM
+// The applied volume of a control (unnamed): only when the first flag is clear; control 2 ducks the music first,
+// control 11 has its own value.
+extern "C" float* func_0029F000(cSSXAudio* audio, int skip, eVolumeControl control, int channel)
+{
+    if (!skip) {
+        if (control == 2) {
+            audio->DuckToStream(0, 0.99990249f, 0.64999938f);
+        }
+        if (control == 11) {
+            return &audio->Unknown5730;
+        }
+        return audio->GetCurrAppliedVolumePtr(control, channel);
+    }
+    return 0;
+}
+#endif
 
 INCLUDE_ASM("_Unknown/cSSXAudio_29ED18", func_0029F088__9cSSXAudioi);
 #ifdef SKIP_ASM
