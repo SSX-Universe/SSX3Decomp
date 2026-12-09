@@ -37,8 +37,14 @@ public:
     cUIGroup() : cUIThing(0, 0) {}
     virtual ~cUIGroup() {}
     virtual cUIThing* getObjectByHashName(unsigned int hashName);
-    virtual void* traverseFlat(cListOperator* op);
-    virtual void* traverseRecurse(cListOperator* op);
+    virtual void* traverseFlat(cListOperator* op) { return op->onListNode(this); }
+    virtual void* traverseRecurse(cListOperator* op)
+    {
+        if (op->onListNode(this)) {
+            return this;
+        }
+        return mList.traverseRecurse(op);
+    }
     virtual void updateLocale();
     virtual void render2D(float x, float y);
     virtual void update(unsigned short frame);
@@ -62,19 +68,31 @@ public:
 // A menu: a group whose children are selectable items. Only the members used by decompiled code are declared.
 class cUIMenu : public cUIGroup {
 public:
-    virtual ~cUIMenu();
-    void setUIData(tUIBaseObject* data);
+    virtual ~cUIMenu() {}
+    virtual char getType() { return 0x13; }
     virtual void setFocus(bool focus);
+    // PSP names; the PS2 emits these as out-of-line copies in inline/uimenu_3A52A0.
+    bool isFlipInput() const { return mFlipInput; }
+    void setFlipInput(bool flip) { mFlipInput = flip != 0; }
+    bool isDisableDirSound() const { return mDisableDirSound; }
+    void setDisableDirSound(bool disable) { mDisableDirSound = disable != 0; }
+    bool isCreateThead() const { return mCreateThread; }
+    void setCreateThread(bool create) { mCreateThread = create != 0; }
+    unsigned char getScrollIndex() const { return mScrollItemCurrent; }
+    unsigned char getScrollOffset() const { return mScrollItemOffset; }
+    unsigned char getScrollNum() const { return mScrollItemNum; }
+    void setScrollIndex(unsigned char index) { mScrollItemCurrent = index; }
+    void setScrollNum(unsigned char num) { mScrollItemNum = num; }
+    void setScrollOffset(unsigned char offset) { mScrollItemOffset = offset; }
+    void setUIData(tUIBaseObject* data);
     virtual void render2D(float x, float y);
     virtual bool onInput(const cUIInput* input);
-    virtual char getType();
     void setInputMap(char map);
     void setScrollableMenu(unsigned char numItems);
     void setSelectedByIndex(unsigned char index);
     // Moves the selection to thing; playAnim plays its gain-focus animation instead of jumping to it.
     void setSelected(cUIThing* thing, bool playAnim);
     bool onInputChangeItem(unsigned char index);
-    bool isDisableDirSound() const { return mDisableDirSound; }
     char getSelectedIndex() const { return mScrollItemCurrent; }
     cUIThing* getSelected() const { return mpSelected; }
     unsigned char findFirstHighlightable(unsigned char start);

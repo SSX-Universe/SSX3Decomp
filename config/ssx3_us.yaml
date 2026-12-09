@@ -1490,21 +1490,9 @@ segments:
       - [0x2a5e38, cpp, _Unknown/func_003A4E38]  # needs to be sorted
       - [0x2a5e80, cpp, inline/uiicon_3A4E80]
       - [0x2a5fb8, cpp, _Unknown/func_003A4FB8]  # needs to be sorted
-      - [0x2a5fe0, cpp, _Unknown/func_003A4FE0]  # needs to be sorted
-      - [0x2a6028, cpp, _Unknown/func_003A5028]  # needs to be sorted
-      - [0x2a6068, cpp, _Unknown/cUIGroup]
-      - [0x2a6230, cpp, _Unknown/func_003A5230]  # needs to be sorted
-      - [0x2a62a0, cpp, _Unknown/cUIMenu]
-      - [0x2a6418, cpp, _Unknown/func_003A5418]  # needs to be sorted
-      - [0x2a6420, cpp, inline/uimenu_3A5420]  # needs to be sorted
-      - [0x2a6468, cpp, _Unknown/func_003A5468]  # needs to be sorted
-      - [0x2a64b8, cpp, inline/uipair_3A54B8]  # needs to be sorted
-      - [0x2a6528, cpp, _Unknown/func_003A5528]  # needs to be sorted
-      - [0x2a6530, cpp, _Unknown/func_003A5530]  # needs to be sorted
-      - [0x2a6580, cpp, _Unknown/func_003A5580]  # needs to be sorted
-      - [0x2a6588, cpp, _Unknown/func_003A5588]  # needs to be sorted
-      - [0x2a65d8, cpp, _Unknown/func_003A55D8]  # needs to be sorted
-      - [0x2a6658, cpp, inline/uilistbox_3A5658]
+      - [0x2a5fe0, cpp, inline/uimenu_3A4FE0]
+      - [0x2a6420, cpp, inline/uipair_3A5420]
+      - [0x2a65d8, cpp, inline/uilistbox_3A55D8]
       - [0x2a67b8, cpp, _Unknown/func_003A57B8]  # needs to be sorted
       - [0x2a6800, cpp, inline/uistate_3A5800]
       - [0x2a6aa8, cpp, _Unknown/cUIState]

@@ -11,12 +11,12 @@ Snapshot as of 2026-12-09.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 12,566 | 83.19% |
+| Matching | 12,582 | 83.29% |
 | Partial | 373 | 2.47% |
-| Not started | 2,167 | 14.35% |
+| Not started | 2,151 | 14.24% |
 | **Total** | **15,106** | |
 
-Code matched: 2,138,752 of 3,333,504 bytes (64.16%).
+Code matched: 2,139,112 of 3,333,504 bytes (64.17%).
 
 ## Per-file summary
 
@@ -156,6 +156,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `world/worldview` | 26 | 1 | 0 | 27 |
 | `inline/gamestate_243CF0` | 26 | 0 | 0 | 26 |
 | `inline/lobbyman_268A90` | 26 | 0 | 0 | 26 |
+| `inline/uimenu_3A4FE0` | 26 | 0 | 3 | 29 |
 | `online/setupman` | 26 | 0 | 0 | 26 |
 | `ui/uiscreen` | 26 | 0 | 1 | 27 |
 | `util/objectinterface` | 26 | 0 | 0 | 26 |
@@ -280,7 +281,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/ovstateprofile` | 12 | 1 | 0 | 13 |
 | `inline/instancenode_360A28` | 13 | 0 | 0 | 13 |
 | `inline/ssxscriptengine_2847E8` | 13 | 0 | 0 | 13 |
-| `inline/uilistbox_3A5658` | 13 | 0 | 0 | 13 |
+| `inline/uilistbox_3A55D8` | 13 | 0 | 1 | 14 |
 | `luno/lunotable` | 12 | 1 | 0 | 13 |
 | `object/fencenode` | 12 | 1 | 0 | 13 |
 | `snd/cmn/smidi` | 11 | 2 | 0 | 13 |
@@ -354,7 +355,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `scripter/datamanager` | 10 | 0 | 0 | 10 |
 | `ui/uivector` | 9 | 1 | 0 | 10 |
 | `_Unknown/cMusicSys` | 9 | 0 | 1 | 10 |
-| `_Unknown/cUIGroup` | 9 | 0 | 0 | 9 |
 | `ai/control/railslidecontrol` | 9 | 0 | 0 | 9 |
 | `ai/motion/airmotion` | 7 | 2 | 1 | 10 |
 | `be/beintaggression` | 9 | 0 | 0 | 9 |
@@ -421,6 +421,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `inline/animnode_361060` | 7 | 0 | 0 | 7 |
 | `inline/avasplinemodifier_361AA8` | 7 | 0 | 0 | 7 |
 | `inline/floatingnode_361768` | 7 | 0 | 0 | 7 |
+| `inline/uipair_3A5420` | 7 | 0 | 2 | 9 |
 | `inline/uithing_3A47D8` | 7 | 0 | 0 | 7 |
 | `inline/wscriptcache_3ADC50` | 7 | 0 | 0 | 7 |
 | `network/dsockchannel` | 7 | 0 | 0 | 7 |
@@ -526,7 +527,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/cFEStateProgressive` | 4 | 0 | 0 | 4 |
 | `_Unknown/cGame_244A40` | 4 | 0 | 0 | 4 |
 | `_Unknown/cOVState_MESSAGECENTER_21CAE0` | 4 | 0 | 0 | 4 |
-| `_Unknown/cUIMenu` | 4 | 0 | 12 | 16 |
 | `_Unknown/cUnknownFEStateNet46B6F8` | 4 | 0 | 0 | 4 |
 | `_Unknown/tUnknownSetupReadyEvent` | 2 | 2 | 0 | 4 |
 | `_Unknown/tUnknownSetupRowEvent` | 2 | 2 | 0 | 4 |
@@ -605,7 +605,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `inline/ovstates_221408` | 3 | 0 | 0 | 3 |
 | `inline/scriptobj_2847C8` | 3 | 0 | 0 | 3 |
 | `inline/scriptobjevent_284950` | 3 | 0 | 0 | 3 |
-| `inline/uipair_3A54B8` | 3 | 0 | 0 | 3 |
 | `inline/wscripttask_30D450` | 3 | 0 | 0 | 3 |
 | `input/input` | 3 | 0 | 0 | 3 |
 | `lib/spch/spchrand` | 3 | 0 | 0 | 3 |
@@ -1393,7 +1392,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `inline/uiengine_1411A8` | 1 | 0 | 0 | 1 |
 | `inline/uiinput_1DCCF8` | 1 | 0 | 0 | 1 |
 | `inline/uimenu_3A4888` | 1 | 0 | 0 | 1 |
-| `inline/uimenu_3A5420` | 1 | 0 | 0 | 1 |
 | `inline/uiprogress_3A6188` | 1 | 0 | 0 | 1 |
 | `inline/uithing_3A47A8` | 1 | 0 | 0 | 1 |
 | `inline/uithing_3A4CD0` | 1 | 0 | 0 | 1 |
@@ -2697,9 +2695,9 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cScreenKeyboard::func_001807D8` | Matching | 100.00% | 104 |
 | `cScreenKeyboard::onInput(cUIInput const *)` | Matching | 100.00% | 416 |
 | `cScreenKeyboard::initScreenKeyboard(cUIScreen *)` | Matching | 99.19% | 912 |
+| `cScreenKeyboard::cScreenKeyboard(cUIState *)` | Matching | 97.88% | 208 |
 | `cScreenKeyboard::func_00180A90(int, char *)` | Matching | 97.88% | 208 |
 | `cScreenKeyboard::func_001809B0(int, char *)` | Matching | 97.86% | 224 |
-| `cScreenKeyboard::cScreenKeyboard(cUIState *)` | Matching | 97.69% | 208 |
 | `cScreenKeyboard::func_001806D8` | Matching | 97.22% | 144 |
 | `cScreenKeyboard::func_00180840` | Partial | 95.98% | 368 |
 | `cScreenKeyboard::func_00180768` | Matching | 95.83% | 96 |
@@ -2808,22 +2806,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cSetupMan::func_00269B90(int)` | Matching | 97.25% | 176 |
 | `cSetupMan::func_00269CF0(int)` | Matching | 97.25% | 176 |
 
-### `_Unknown/cUIGroup`
-
-9 matching, 0 partial, 0 not started (9 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cUIGroup::traverseFlat(cListOperator *)` | Matching | 100.00% | 48 |
-| `cUIGroup::traverseRecurse(cListOperator *)` | Matching | 100.00% | 96 |
-| `cUIGroup::~cUIGroup(void)` | Matching | 0.00% | 144 |
-| `cUIGroup::getType` | Matching | 0.00% | 8 |
-| `cUIGroup::first` | Matching | 0.00% | 32 |
-| `cUIGroup::last` | Matching | 0.00% | 32 |
-| `cUIGroup::getByIndex(int)` | Matching | 0.00% | 32 |
-| `cUIGroup::addToFront(cListNode *)` | Matching | 0.00% | 32 |
-| `cUIGroup::addToEnd(cListNode *)` | Matching | 0.00% | 32 |
-
 ### `_Unknown/cUILocaleInterface`
 
 5 matching, 0 partial, 0 not started (5 total)
@@ -2835,17 +2817,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cUILocaleInterface::getStringByHash(unsigned int)` | Matching | 100.00% | 8 |
 | `cUILocaleInterface::tAttrLocale::tAttrLocale(void)` | Matching | 83.33% | 24 |
 | `cUILocaleInterface::~cUILocaleInterface(void)` | Matching | 0.00% | 48 |
-
-### `_Unknown/cUIMenu`
-
-4 matching, 0 partial, 12 not started (16 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cUIMenu::getType` | Matching | 100.00% | 8 |
-| `cUIMenu::~cUIMenu(void)` | Matching | 96.67% | 144 |
-| `cUIMenu::isDisableDirSound(void) const` | Matching | 0.00% | 16 |
-| `cUIMenu::getSelected(void) const` | Matching | 0.00% | 8 |
 
 ### `_Unknown/cUIScreen`
 
@@ -6500,46 +6471,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 0 matching, 0 partial, 1 not started (1 total)
 
 ### `_Unknown/func_003A4FB8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_003A4FE0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_003A5028`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_003A5230`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_003A5418`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_003A5468`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_003A5528`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_003A5530`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_003A5580`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_003A5588`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_003A55D8`
 
 0 matching, 0 partial, 1 not started (1 total)
 
@@ -19216,9 +19147,9 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `cUIInput::setKey(int)` | Matching | 100.00% | 8 |
 
-### `inline/uilistbox_3A5658`
+### `inline/uilistbox_3A55D8`
 
-13 matching, 0 partial, 0 not started (13 total)
+13 matching, 0 partial, 1 not started (14 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -19253,23 +19184,52 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `cList::~cList(void)` | Matching | 0.00% | 120 |
 
-### `inline/uimenu_3A5420`
+### `inline/uimenu_3A4FE0`
 
-1 matching, 0 partial, 0 not started (1 total)
+26 matching, 0 partial, 3 not started (29 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cUIGroup::cUIGroup(void)` | Matching | 0.00% | 72 |
+| `cUIGroup::~cUIGroup(void)` | Matching | 0.00% | 144 |
+| `cUIGroup::getType` | Matching | 0.00% | 8 |
+| `cUIGroup::first` | Matching | 0.00% | 32 |
+| `cUIGroup::last` | Matching | 0.00% | 32 |
+| `cUIGroup::getByIndex(int)` | Matching | 0.00% | 32 |
+| `cUIGroup::addToFront(cListNode *)` | Matching | 0.00% | 32 |
+| `cUIGroup::addToEnd(cListNode *)` | Matching | 0.00% | 32 |
+| `cUIGroup::traverseFlat(cListOperator *)` | Matching | 0.00% | 48 |
+| `cUIGroup::traverseRecurse(cListOperator *)` | Matching | 0.00% | 96 |
+| `cUIMenu::~cUIMenu(void)` | Matching | 0.00% | 144 |
+| `cUIMenu::getType` | Matching | 0.00% | 8 |
+| `cUIMenu::isFlipInput(void) const` | Matching | 0.00% | 16 |
+| `cUIMenu::setFlipInput(bool)` | Matching | 0.00% | 32 |
+| `cUIMenu::isDisableDirSound(void) const` | Matching | 0.00% | 16 |
+| `cUIMenu::setDisableDirSound(bool)` | Matching | 0.00% | 32 |
+| `cUIMenu::isCreateThead(void) const` | Matching | 0.00% | 16 |
+| `cUIMenu::setCreateThread(bool)` | Matching | 0.00% | 32 |
+| `cUIMenu::getScrollIndex(void) const` | Matching | 0.00% | 8 |
+| `cUIMenu::getScrollOffset(void) const` | Matching | 0.00% | 8 |
+| `cUIMenu::getScrollNum(void) const` | Matching | 0.00% | 8 |
+| `cUIMenu::setScrollIndex(unsigned char)` | Matching | 0.00% | 8 |
+| `cUIMenu::setScrollNum(unsigned char)` | Matching | 0.00% | 8 |
+| `cUIMenu::setScrollOffset(unsigned char)` | Matching | 0.00% | 8 |
+| `cUIMenu::getSelected(void) const` | Matching | 0.00% | 8 |
+| `cUIMenu::getSelectedIndex(void) const` | Matching | 0.00% | 8 |
 
-### `inline/uipair_3A54B8`
+### `inline/uipair_3A5420`
 
-3 matching, 0 partial, 0 not started (3 total)
+7 matching, 0 partial, 2 not started (9 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `cUIPair::~cUIPair(void)` | Matching | 100.00% | 72 |
-| `cUIPair::getType` | Matching | 100.00% | 8 |
-| `cUIPair::tAttrPair::tAttrPair(void)` | Matching | 100.00% | 32 |
+| `cUIPair::~cUIPair(void)` | Matching | 0.00% | 72 |
+| `cUIPair::getType` | Matching | 0.00% | 8 |
+| `cUIPair::tAttrPair::tAttrPair(void)` | Matching | 0.00% | 32 |
+| `cUIPair::getEntry` | Matching | 0.00% | 8 |
+| `cUIPair::setEntry(cUIThing *)` | Matching | 0.00% | 80 |
+| `cUIPair::getWidget` | Matching | 0.00% | 8 |
+| `cUIPair::setWidget(cUIThing *)` | Matching | 0.00% | 80 |
 
 ### `inline/uiprogress_3A60E0`
 
@@ -26275,7 +26235,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cUIFontInterface::loadFonts` | Matching | 100.00% | 176 |
 | `cUITextureBank::setData(char const *, char *)` | Matching | 99.31% | 584 |
 | `cUIEngine::render2D` | Matching | 99.19% | 544 |
-| `cUIEngine::addScreenByHashName(cUIState *, unsigned int, cUIScreen *)` | Matching | 98.46% | 312 |
+| `cUIEngine::addScreenByHashName(cUIState *, unsigned int, cUIScreen *)` | Matching | 98.59% | 312 |
 | `cUIEngine::~cUIEngine(void)` | Matching | 98.08% | 208 |
 | `cUITextureBank::~cUITextureBank(void)` | Matching | 97.88% | 192 |
 | `cUIEngine::loadFile(char const *)` | Matching | 96.88% | 128 |
@@ -26406,8 +26366,8 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cUIScreen::playFrame(unsigned short, cUIThread::tType)` | Matching | 99.77% | 264 |
 | `cUIScreen::setData(tUIScreenHeader *)` | Matching | 99.75% | 160 |
 | `cUIScreen::playFrameByThread(cUIThread *)` | Matching | 99.26% | 592 |
+| `cUIScreen::~cUIScreen(void)` | Matching | 98.42% | 304 |
 | `cUIScreen::update` | Matching | 98.28% | 232 |
-| `cUIScreen::~cUIScreen(void)` | Matching | 98.22% | 304 |
 | `cUIScreen::parseObjectAnim(tUIFrameHeader *, tUIKCPBase *, cUIThread *)` | Matching | 97.06% | 136 |
 | `cUIScreen::parseKeyframeSpawn(tUIFrameHeader *, tUIKCPBase *, cUIThread *)` | Matching | 96.43% | 112 |
 | `cUIScreen::getObjectByHashName(unsigned int)` | Matching | 95.83% | 96 |
