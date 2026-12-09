@@ -1,6 +1,8 @@
 #ifndef OBJECT_MOVENODE_H
 #define OBJECT_MOVENODE_H
 
+#pragma interface
+
 #include "common.h"
 #include "object/instancenode.h"
 #include "wscript/wscriptman.h"
@@ -276,5 +278,10 @@ public:
     cObjectNode(const int id, cBxReplayFrame* data);
     virtual void writeToReplayFrame(cBxReplayFrame* data);
 };
+
+// Inline bodies (their out-of-line copies are in inline/movenode_361038).
+inline cObjectNode::~cObjectNode()
+{
+}
 
 #endif /* OBJECT_MOVENODE_H */

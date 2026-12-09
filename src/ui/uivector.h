@@ -71,4 +71,10 @@ public:
     /* 0x8C */ tBxVertex* mpVertices;
 };
 
+// Inline bodies (their out-of-line copies are in inline/uivector_3A6540).
+inline char cUIVector::getType()
+{
+    return 0x18;
+}
+
 #endif /* UI_UIVECTOR_H */

@@ -1,6 +1,8 @@
 #ifndef RENDER_PS2BEZIERMAN_H
 #define RENDER_PS2BEZIERMAN_H
 
+#pragma interface
+
 #include "render/bezierman.h"
 #include "render/beziercache.h"
 
@@ -146,5 +148,66 @@ void func_0038D668(float* value);
 
 // Unnamed, empty; Purge calls it (render/ps2bezierman).
 void func_0038D660();
+
+// Inline bodies (their out-of-line copies are in inline/ps2bezierman_394BC0).
+inline void cPS2BezierMan::SetNearLOD(float lod)
+{
+    mNearLODcm = lod;
+}
+
+inline void cPS2BezierMan::SetFarLOD(float lod)
+{
+    mFarLODcm = lod;
+}
+
+inline float cPS2BezierMan::GetNearLOD()
+{
+    return mNearLODcm;
+}
+
+inline float cPS2BezierMan::GetFarLOD()
+{
+    return mFarLODcm;
+}
+
+inline void cPS2BezierMan::SetLmapStart(int start)
+{
+    mLmapStart = start;
+}
+
+inline void cPS2BezierMan::EnableWireMode(bool enable)
+{
+    mWireModeEnabled = enable;
+}
+
+inline void cPS2BezierMan::EnableLightMaps(bool enable)
+{
+    mLightMapsEnabled = enable;
+}
+
+inline void cPS2BezierMan::EnableShadows(bool enable)
+{
+    mShadowsEnabled = enable;
+}
+
+inline bool cPS2BezierMan::IsWireModeEnabled()
+{
+    return mWireModeEnabled;
+}
+
+inline bool cPS2BezierMan::IsLightMapsEnabled()
+{
+    return mLightMapsEnabled;
+}
+
+inline bool cPS2BezierMan::IsShadowsEnabled()
+{
+    return mShadowsEnabled;
+}
+
+inline tUnknownVifCacheEntry* cPS2BezierMan::GetVifCache(int entry, int buffer)
+{
+    return &VifCache[buffer][entry];
+}
 
 #endif /* RENDER_PS2BEZIERMAN_H */

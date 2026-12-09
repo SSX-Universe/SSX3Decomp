@@ -45,4 +45,109 @@ public:
     virtual void writeToReplayFrame(cBxReplayFrame* frame); // slot 27
 };
 
+// Inline bodies (their out-of-line copies are in inline/transformmodifier_360B00).
+inline void cTransformModifier::update()
+{
+}
+
+inline void cTransformModifier::updateRootTransform()
+{
+}
+
+inline void cTransformModifier::postUpdate() {}
+
+inline void cTransformModifier::signal(int, float) {}
+
+inline bool cTransformModifier::isComplete()
+{
+    return false;
+}
+
+inline void cTransformModifier::clearComplete() {}
+
+inline bool cTransformModifier::shouldRebound()
+{
+    return true;
+}
+
+inline bool cTransformModifier::runCollide(int)
+{
+    return true;
+}
+
+inline void cTransformModifier::collide(const tCollideInfo *, const tIntersectInfo *) {}
+
+inline void cTransformModifier::render() {}
+
+inline const tBoundBox* cTransformModifier::getBoundBox() const
+{
+    return 0;
+}
+
+inline void cTransformModifier::setBoundBox(const tBoundBox& box)
+{
+}
+
+inline float cTransformModifier::getRadius() const
+{
+    return 0.0f;
+}
+
+inline void cTransformModifier::setRadius(float radius)
+{
+}
+
+inline int cTransformModifier::getMesh() const
+{
+    return 0;
+}
+
+inline bool cTransformModifier::isRootTransformDirty() const
+{
+    return false;
+}
+
+inline const t4Matrix* cTransformModifier::getRootTransform()
+{
+    return 0;
+}
+
+inline const t4Matrix* cTransformModifier::getRootTransform(tInstanceRecord* instance)
+{
+    return 0;
+}
+
+inline bool cTransformModifier::hasIntersect() const
+{
+    return false;
+}
+
+inline int cTransformModifier::intersect(cWorldIntersectType& type, tIntersectInfo* info, int mesh, int flags)
+{
+    return 0;
+}
+
+inline void cTransformModifier::updateIntersectInfo(tIntersectInfo &) {}
+
+inline const t4Matrix* cTransformModifier::getAnimMats(tInstanceRecord* instance)
+{
+    return 0;
+}
+
+inline void cTransformModifier::updateOverlapSystem() {}
+
+inline cMoveNode* cTransformModifier::getParent() const
+{
+    return 0;
+}
+
+inline int cTransformModifier::getTransformType() const
+{
+    return 0;
+}
+
+inline void cTransformModifier::writeToReplayFrame(cBxReplayFrame* frame)
+{
+}
+
 #endif /* OBJECT_TRANSFORMMODIFIER_H */

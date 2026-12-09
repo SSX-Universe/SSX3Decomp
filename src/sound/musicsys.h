@@ -1,6 +1,8 @@
 #ifndef SOUND_MUSICSYS_H
 #define SOUND_MUSICSYS_H
 
+#pragma interface
+
 #include "common.h"
 #include "math.h"
 #include "snd.h"
@@ -222,5 +224,17 @@ public:
 
 // The music system (the July 17 prototype's assert names it).
 extern cMusicSys* gMusicSys;
+
+// Inline bodies (their out-of-line copies are in inline/musicsys_2BAC30).
+inline tUnknownMusicStream* cMusicSys::MUSIC_Current()
+{
+    return Unknown408;
+}
+
+// Inline bodies (their out-of-line copies are in inline/musicsys_2BACD8).
+inline unsigned long cMusicSys::MUSIC_GetDefaultActiveMap()
+{
+    return Unknown400;
+}
 
 #endif /* SOUND_MUSICSYS_H */

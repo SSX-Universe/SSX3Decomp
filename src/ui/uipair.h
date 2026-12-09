@@ -1,6 +1,9 @@
 #ifndef UI_UIPAIR_H
 #define UI_UIPAIR_H
 
+// Inline methods have out-of-line copies in inline/uipair_3A5420 (#pragma implementation).
+#pragma interface
+
 #include "common.h"
 #include "ui/uithing.h"
 #include "ui/uisound.h"
@@ -15,14 +18,22 @@ public:
     // Two flag bytes; the constructor keeps only their top two bits. Not in the PSP debug info, so the
     // names are descriptive.
     struct tAttrPair {
-        tAttrPair();
+        tAttrPair()
+        {
+            unsigned char flags2 = m_ucFlags2 & 0xC0;
+            unsigned char flags1 = m_ucFlags1 & 0xC0;
+            m_ucFlags1 = flags1;
+            m_ucFlags2 = flags2;
+        }
 
         /* 0x0 */ unsigned char m_ucFlags1;
         /* 0x1 */ unsigned char m_ucFlags2;
     };
 
-    virtual ~cUIPair();
-    virtual char getType();
+    cUIPair();                                          // PSP name
+    cUIPair(cUIScreen* screen, cUIThing* parent);       // PSP name
+    virtual ~cUIPair() { destroyPair(); }
+    virtual char getType() { return 0x15; }
     virtual void* traverseFlat(cListOperator* op);
     virtual void* traverseRecurse(cListOperator* op);
     virtual void setActive(bool active);
@@ -34,6 +45,23 @@ public:
     virtual void render2D(float x, float y);
     virtual void update(unsigned short FrameNum);
     void destroyPair();
+    // PSP names. Setting a new entry or widget deletes the old one.
+    cUIThing* getEntry() { return mpEntry; }
+    void setEntry(cUIThing* entry)
+    {
+        if (mpEntry) {
+            delete mpEntry;
+        }
+        mpEntry = entry;
+    }
+    cUIThing* getWidget() { return mpWidget; }
+    void setWidget(cUIThing* widget)
+    {
+        if (mpWidget) {
+            delete mpWidget;
+        }
+        mpWidget = widget;
+    }
 
     /* 0x74 */ tAttrPair mAttrPair;
     /* 0x78 */ cUIThing* mpEntry;

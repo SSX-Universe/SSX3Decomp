@@ -1,6 +1,8 @@
 #ifndef SOUND_CROWDSYS_H
 #define SOUND_CROWDSYS_H
 
+#pragma interface
+
 #include "common.h"
 #include "vector.h"
 #include "sound/fileparser.h"
@@ -138,5 +140,11 @@ public:
 
 // The crowd system (small data).
 extern cCrowdSys* gpCrowdSys;
+
+// Inline bodies (their out-of-line copies are in inline/crowdsys_2BAD18).
+inline tUnknownCrowdData* cCrowdSys::CROWD_GetData(eCrowdIntensity intensity)
+{
+    return &CrowdData[intensity];
+}
 
 #endif /* SOUND_CROWDSYS_H */

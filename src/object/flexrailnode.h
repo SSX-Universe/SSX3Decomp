@@ -1,6 +1,8 @@
 #ifndef OBJECT_FLEXRAILNODE_H
 #define OBJECT_FLEXRAILNODE_H
 
+#pragma interface
+
 #include "common.h"
 #include "wscript/wscriptnulltype.h"
 #include "object/instancenode.h"
@@ -189,5 +191,25 @@ public:
     /* 0x54 */ cFlexRailSpaceNode* Node; // the rail's node in the collision octree
     /* 0x58 */ cSimpleTube* Tube;
 };
+
+// Inline bodies (their out-of-line copies are in inline/flexrailnode_361578).
+inline void cFlexRailNode::updateNodes() {}
+
+inline void cFlexRailNode::updateMats() {}
+
+inline void cFlexRailNode::applyForce(const tIntersectInfo& info, const t4Vector& force) {}
+
+inline void cFlexRailNode::updateIntersectInfo(tIntersectInfo& info) {}
+
+// A flex rail node has no mesh of its own.
+inline int cFlexRailNode::getMesh(int index)
+{
+    return 0;
+}
+
+inline bool cFlexRailNode::isFlexRail() const
+{
+    return true;
+}
 
 #endif /* OBJECT_FLEXRAILNODE_H */

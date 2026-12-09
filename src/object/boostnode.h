@@ -1,6 +1,8 @@
 #ifndef OBJECT_BOOSTNODE_H
 #define OBJECT_BOOSTNODE_H
 
+#pragma interface
+
 #include "common.h"
 #include "object/instancenode.h"
 
@@ -32,5 +34,10 @@ public:
     virtual void boostStart();
     virtual void boostEnd();
 };
+
+// Inline bodies (their out-of-line copies are in inline/boostnode_360AF0).
+inline void cBoostNode::boostStart() {}
+
+inline void cBoostNode::boostEnd() {}
 
 #endif /* OBJECT_BOOSTNODE_H */

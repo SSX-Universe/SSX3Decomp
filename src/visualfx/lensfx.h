@@ -1,6 +1,8 @@
 #ifndef VISUALFX_LENSFX_H
 #define VISUALFX_LENSFX_H
 
+#pragma interface
+
 #include "common.h"
 #include "vector.h"
 #include "util/menu.h"
@@ -104,5 +106,16 @@ public:
 
     /* 0x64A0 */ char Unknown64A0[0x380];
 };
+
+// Inline bodies (their out-of-line copies are in inline/lensfx_2F7BD0).
+inline void cLensFxMan::SetNumViews(int numViews)
+{
+    mNumViews = numViews;
+}
+
+inline void cLensFxMan::Lock(bool lock)
+{
+    mbLocked = lock;
+}
 
 #endif /* VISUALFX_LENSFX_H */

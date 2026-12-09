@@ -1,6 +1,8 @@
 #ifndef UI_UITHREAD_H
 #define UI_UITHREAD_H
 
+#pragma interface
+
 #include "common.h"
 #include "ui/uithing.h"
 
@@ -43,5 +45,10 @@ public:
     /* 0x13 */ unsigned char mIsActive : 1;
     /* 0x13 */ unsigned char mIsPrimary : 1;
 };
+
+// Inline bodies (their out-of-line copies are in inline/uithread_3A5B48).
+inline cUIThread::~cUIThread()
+{
+}
 
 #endif /* UI_UITHREAD_H */

@@ -7,15 +7,5 @@
 #include "visualfx/transitions.h"
 
 INCLUDE_ASM("inline/transitions_2F80D8", _$_10cWipe_TObj);
-#ifdef SKIP_ASM
-cWipe_TObj::~cWipe_TObj()
-{
-}
-#endif
 
 INCLUDE_ASM("inline/transitions_2F80D8", _$_12cCircle_TObj);
-#ifdef SKIP_ASM
-cCircle_TObj::~cCircle_TObj()
-{
-}
-#endif

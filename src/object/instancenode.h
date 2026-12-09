@@ -1,6 +1,8 @@
 #ifndef OBJECT_INSTANCENODE_H
 #define OBJECT_INSTANCENODE_H
 
+#pragma interface
+
 #include "common.h"
 #include "wscript/wscriptnulltype.h"
 #include "vector.h"
@@ -274,5 +276,48 @@ public:
 // Gives the instance a node of the given type, replacing its current one unless that one stays. Returns -1
 // for a new node, 1 when the current node stays and 0 when it was only destroyed.
 int checkActiveNode(cInstanceNode* node, int type, void* data);
+
+// Inline bodies (their out-of-line copies are in inline/instancenode_360A28).
+inline cDeadNode::~cDeadNode()
+{
+}
+
+inline void cDeadNode::expire(const bool runScript) {}
+
+inline void cDeadNode::loseFocus() {}
+
+inline void cDeadNode::signal(int signal, float value) {}
+
+inline void cDeadFadeNode::signal(int signal, float value)
+{
+}
+
+inline cHideNode::~cHideNode()
+{
+}
+
+inline void cHideNode::expire(const bool runScript)
+{
+}
+
+inline void cHideNode::loseFocus()
+{
+}
+
+inline void cHideNode::signal(int signal, float value)
+{
+}
+
+inline void cHideNode::onCollide(const tCollideInfo* collide, const tIntersectInfo* intersect, cBeing* being)
+{
+}
+
+inline cRestoreNode::~cRestoreNode()
+{
+}
+
+inline void cRestoreNode::expire(const bool runScript) {}
+
+inline void cRestoreNode::signal(int signal, float value) {}
 
 #endif /* OBJECT_INSTANCENODE_H */

@@ -1,6 +1,8 @@
 #ifndef OBJECT_ANIMDELTA_H
 #define OBJECT_ANIMDELTA_H
 
+#pragma interface
+
 #include "common.h"
 #include "object/animobject.h"
 
@@ -20,5 +22,15 @@ public:
 
     /* 0x6C */ float Delta;
 };
+
+// Inline bodies (their out-of-line copies are in inline/animdelta_361DE0).
+inline cAnimDeltaNode::~cAnimDeltaNode()
+{
+}
+
+inline void* cAnimDeltaNode::getNodeState()
+{
+    return static_cast<cAnimObjectNodeState*>(this);
+}
 
 #endif /* OBJECT_ANIMDELTA_H */

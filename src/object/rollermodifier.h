@@ -1,6 +1,8 @@
 #ifndef OBJECT_ROLLERMODIFIER_H
 #define OBJECT_ROLLERMODIFIER_H
 
+#pragma interface
+
 #include "common.h"
 #include "vector.h"
 #include "object/transformmodifier.h"
@@ -123,5 +125,66 @@ public:
     /* 0x2B0 */ t4Vector COMOffset;  // PSP name
     /* 0x2C0 */ tIntHint RollerHint; // PSP name
 };
+
+// Inline bodies (their out-of-line copies are in inline/rollermodifier_361C78).
+inline cRollerModifier::~cRollerModifier()
+{
+}
+
+inline bool cRollerModifier::shouldRebound()
+{
+    return false;
+}
+
+inline bool cRollerModifier::isComplete()
+{
+    return Life >= 17.0f;
+}
+
+inline void cRollerModifier::collide(const tCollideInfo* info, const tIntersectInfo* intersect)
+{
+    Life = 0.0f;
+    Collision(info, intersect);
+}
+
+inline bool cRollerModifier::runCollide(int)
+{
+    return false;
+}
+
+inline void cRollerModifier::setBoundBox(const tBoundBox& box)
+{
+    boundbox = box;
+}
+
+inline const tBoundBox* cRollerModifier::getBoundBox() const
+{
+    return &boundbox;
+}
+
+inline float cRollerModifier::getRadius() const
+{
+    return Radius;
+}
+
+inline void cRollerModifier::setRadius(float radius)
+{
+    Radius = radius;
+}
+
+inline const t4Matrix* cRollerModifier::getRootTransform()
+{
+    return &Transform;
+}
+
+inline const t4Matrix* cRollerModifier::getRootTransform(tInstanceRecord*)
+{
+    return &Transform;
+}
+
+inline int cRollerModifier::getTransformType() const
+{
+    return 5;
+}
 
 #endif /* OBJECT_ROLLERMODIFIER_H */

@@ -96,4 +96,31 @@ public:
     void getFocalLength(float& focalLength) const; // channel 11
 };
 
+// Inline bodies (their out-of-line copies are in inline/keyframeanim_361248).
+inline cMeshAnimFrame::~cMeshAnimFrame()
+{
+}
+
+inline void cMeshAnimFrame::init()
+{
+    FrameMatrix = t4Matrix::Identity;
+}
+
+inline cCamAnimFrame::cCamAnimFrame() {}
+
+inline void cCamAnimFrame::getPosition(t4Vector& position) const
+{
+    position = t4Vector(Vals[0], Vals[1], Vals[2], 1.0f);
+}
+
+inline void cCamAnimFrame::getAngles(t3Vector& angles) const
+{
+    angles = t3Vector(Vals[3], Vals[4], Vals[5]);
+}
+
+inline void cCamAnimFrame::getFocalLength(float& focalLength) const
+{
+    focalLength = Vals[11];
+}
+
 #endif /* OBJECT_KEYFRAMEANIM_H */

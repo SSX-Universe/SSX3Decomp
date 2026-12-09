@@ -1,6 +1,8 @@
 #ifndef SOUND_BANKSYS_H
 #define SOUND_BANKSYS_H
 
+#pragma interface
+
 #include "common.h"
 #include "sound/bankmanager.h"
 
@@ -28,5 +30,18 @@ public:
     /* 0x8 */ int* mPatch;
     // vtable pointer at 0xC
 };
+
+// Inline bodies (their out-of-line copies are in inline/banksys_2B9FB8).
+// Sets the bank for the current play-options level.
+inline void cBankSys::SFX_Bank(int bank)
+{
+    mBank[mInst] = bank;
+}
+
+// Sets the patch for the current play-options level.
+inline void cBankSys::SFX_Patch(int patch)
+{
+    mPatch[mInst] = patch;
+}
 
 #endif /* SOUND_BANKSYS_H */

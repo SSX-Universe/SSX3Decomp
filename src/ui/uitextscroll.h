@@ -99,4 +99,40 @@ public:
     /* 0xCC */ float mPixelOffset; // added to each line's y
 };
 
+// Inline bodies (their out-of-line copies are in inline/uitextscroll_3A62A0).
+inline cUITextScroll::~cUITextScroll()
+{
+    clearBuffer();
+}
+
+inline char cUITextScroll::getType()
+{
+    return 0x20;
+}
+
+inline void cUITextScroll::setFontIndex(unsigned char font)
+{
+    mAttrTextScroll.mFont = font;
+}
+
+inline bool cUITextScroll::isUnicode() const
+{
+    return mAttrTextScroll.mUnicode;
+}
+
+inline void cUITextScroll::setShadow(bool shadow)
+{
+    mAttrTextScroll.mShadow = shadow != 0;
+}
+
+inline void cUITextScroll::setUnicode(bool unicode)
+{
+    mAttrTextScroll.mUnicode = unicode != 0;
+}
+
+inline void cUITextScroll::setShadowColour(tARGB* colour)
+{
+    mShadowColour = *colour;
+}
+
 #endif /* UI_UITEXTSCROLL_H */

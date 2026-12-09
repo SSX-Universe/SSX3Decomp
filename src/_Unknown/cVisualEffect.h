@@ -15,4 +15,11 @@ public:
     virtual void deferredRender();
 };
 
+// Inline bodies (their out-of-line copies are in inline/cVisualEffect_2F7BF0).
+inline void cVisualEffect::update() {}
+
+inline void cVisualEffect::render() {}
+
+inline void cVisualEffect::deferredRender() {}
+
 #endif /* CVISUALEFFECT_H */
