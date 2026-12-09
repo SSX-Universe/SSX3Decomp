@@ -47,6 +47,8 @@ public:
     // Unnamed (see docs/unnamed_symbols.md): loads a section's data from the file called name.
     void func_002BB318(unsigned int section, const cBXString& name);
     void load(unsigned int section, tWPHeader* header);
+    // Unnamed: draws the world painter (cWorldPainterManRender calls it).
+    void func_002BB6E0();
     static void reset();
     cWorldPainterQuery* getQuery(const tWorldPainterRegionType& regionType);
     bool hasLayerData(unsigned int section) const { return m_pCache[section].hasLayerData(); }
