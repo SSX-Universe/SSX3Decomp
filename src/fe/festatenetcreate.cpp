@@ -746,11 +746,32 @@ int cFEStateCreateStep1::func_001A8E40(int event, void* data)
 
 INCLUDE_ASM("fe/festatenetcreate", func_001B9558__19cFEStateCreateStep1);
 #ifdef SKIP_ASM
-// 59.6%: same tests; retail builds each step's 0/1 with movn. See docs/problematic_functions.md.
+// 93.85%: only stage 2's branch comes out as beqzl. See docs/problematic_functions.md.
 bool cFEStateCreateStep1::func_001B9558()
 {
-    return mpAccount->Unknown00.length() && mpAccount->Unknown04.length() && mpAccount->Unknown08.length()
-        && mpAccount->Unknown0C.length();
+    // Each stage sets its result from one shared true value (retail loads the 1 once, for every movn).
+    tUnknownNetAccount* a = mpAccount;
+    bool yes = true;
+    bool ok = false;
+    if (a->Unknown00.length()) {
+        if (a->Unknown04.length()) {
+            ok = yes;
+        }
+    }
+    bool ok2 = ok;
+    if (ok2) {
+        ok2 = false;
+        if (a->Unknown08.length()) {
+            ok2 = yes;
+        }
+    }
+    bool ok3 = false;
+    if (ok2) {
+        if (a->Unknown0C.length()) {
+            ok3 = yes;
+        }
+    }
+    return ok3;
 }
 #endif
 
