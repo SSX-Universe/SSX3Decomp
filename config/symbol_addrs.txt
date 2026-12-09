@@ -10228,6 +10228,7 @@ getType__C12cTypeObjNode = 0x003607B0; //type:func
 setRootTransformDirty__12cTypeObjNode = 0x003607B8; //type:func
 isRootTransformDirty__C12cTypeObjNode = 0x003607C8; //type:func
 resetRootTransformDirty__12cTypeObjNode = 0x003607D8; //type:func
+getObjNodeCount__12cTypeObjNodei = 0x003607E8; //type:func
 compare__C12cSortObjNodeP8cObjNode = 0x00360800; //type:func
 equal__C12cSortObjNodeP8cObjNode = 0x00360840; //type:func
 getSortIndex__C12cSortObjNode = 0x00360880; //type:func

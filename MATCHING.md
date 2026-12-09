@@ -11,12 +11,12 @@ Snapshot as of 2026-12-09.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 12,603 | 83.43% |
+| Matching | 12,604 | 83.44% |
 | Partial | 372 | 2.46% |
-| Not started | 2,131 | 14.11% |
+| Not started | 2,130 | 14.10% |
 | **Total** | **15,106** | |
 
-Code matched: 2,139,816 of 3,333,504 bytes (64.19%).
+Code matched: 2,139,840 of 3,333,504 bytes (64.19%).
 
 ## Per-file summary
 
@@ -135,6 +135,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `sound/crowdsys` | 32 | 1 | 1 | 34 |
 | `_Unknown/cBEOptionInterface` | 32 | 0 | 0 | 32 |
 | `fe/ovstateeventresults` | 29 | 3 | 2 | 34 |
+| `inline/objnode_360700` | 32 | 0 | 0 | 32 |
 | `_Unknown/cPS2GraphicsMan_395288` | 31 | 0 | 27 | 58 |
 | `bx/dlmall` | 31 | 0 | 0 | 31 |
 | `dirtysock/lobbyapi` | 31 | 0 | 4 | 35 |
@@ -176,10 +177,10 @@ Only files with at least one Matching or Partial function are listed here; files
 | `camera/race/allspinchasealgo` | 22 | 0 | 0 | 22 |
 | `inline/festatenetconfig_1E0950` | 22 | 0 | 0 | 22 |
 | `inline/ovstates_21C640` | 22 | 0 | 0 | 22 |
+| `inline/uitextscroll_3A62A0` | 22 | 0 | 0 | 22 |
 | `object/crowdman3d` | 19 | 3 | 0 | 22 |
 | `ai/aistate` | 21 | 0 | 0 | 21 |
 | `inline/festaterewards_1DFFD0` | 21 | 0 | 0 | 21 |
-| `inline/objnode_360700` | 21 | 0 | 0 | 21 |
 | `network/commsystem` | 21 | 0 | 0 | 21 |
 | `render/font` | 21 | 0 | 0 | 21 |
 | `render/irradiance` | 18 | 3 | 2 | 23 |
@@ -265,7 +266,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `inline/parentmodifier_3618C8` | 14 | 0 | 0 | 14 |
 | `inline/particle_3965C0` | 14 | 0 | 0 | 14 |
 | `inline/ssxaudio_2BAD30` | 14 | 0 | 2 | 16 |
-| `inline/uitextscroll_3A63E0` | 14 | 0 | 0 | 14 |
 | `object/animnode` | 14 | 0 | 0 | 14 |
 | `object/keyframeanim` | 12 | 2 | 0 | 14 |
 | `ui/uimenu` | 13 | 1 | 0 | 14 |
@@ -281,6 +281,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/festatetitle` | 13 | 0 | 0 | 13 |
 | `fe/ovstateprofile` | 12 | 1 | 0 | 13 |
 | `inline/debugfe_1DCD00` | 13 | 0 | 0 | 13 |
+| `inline/keyframeanim_3611A0` | 13 | 0 | 0 | 13 |
 | `inline/ssxscriptengine_2847E8` | 13 | 0 | 0 | 13 |
 | `inline/uilistbox_3A55D8` | 13 | 0 | 1 | 14 |
 | `luno/lunotable` | 12 | 1 | 0 | 13 |
@@ -345,8 +346,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `inline/detailsystem_396960` | 10 | 0 | 0 | 10 |
 | `inline/festatenetmainmenu_1DF5C8` | 10 | 0 | 1 | 11 |
 | `inline/gamemodeman_2444D8` | 10 | 0 | 0 | 10 |
-| `inline/keyframeanim_361248` | 10 | 0 | 0 | 10 |
-| `inline/objnode_360800` | 10 | 0 | 0 | 10 |
 | `inline/uiscreen_3A5B98` | 10 | 0 | 2 | 12 |
 | `object/animcombo` | 9 | 1 | 0 | 10 |
 | `object/animobject` | 10 | 0 | 0 | 10 |
@@ -393,7 +392,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `inline/festatenetcreate_1DF780` | 8 | 0 | 0 | 8 |
 | `inline/ovstatenewrecord_221DF0` | 8 | 0 | 0 | 8 |
 | `inline/uislider_3A6190` | 8 | 0 | 0 | 8 |
-| `inline/uitextscroll_3A62A0` | 8 | 0 | 0 | 8 |
 | `inline/uithing_3A47A8` | 8 | 0 | 0 | 8 |
 | `input/padcache` | 8 | 0 | 0 | 8 |
 | `input/ps2pad` | 8 | 0 | 0 | 8 |
@@ -425,6 +423,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `inline/floatingnode_361768` | 7 | 0 | 0 | 7 |
 | `inline/scriptobjrider_284AE8` | 7 | 0 | 0 | 7 |
 | `inline/uipair_3A5420` | 7 | 0 | 2 | 9 |
+| `inline/uiprogress_3A60E0` | 7 | 0 | 0 | 7 |
 | `inline/wscriptcache_3ADC50` | 7 | 0 | 0 | 7 |
 | `network/dsockchannel` | 7 | 0 | 0 | 7 |
 | `object/boostmodifier` | 6 | 1 | 0 | 7 |
@@ -493,7 +492,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `inline/monitor_2B9D88` | 5 | 0 | 0 | 5 |
 | `inline/scriptobjtransition_284AA8` | 5 | 0 | 0 | 5 |
 | `inline/ssxscriptengine_2849C8` | 5 | 0 | 0 | 5 |
-| `inline/uiprogress_3A60E0` | 5 | 0 | 0 | 5 |
 | `lib/spch/spchrslv` | 5 | 0 | 0 | 5 |
 | `lib/spch/spchrule` | 5 | 0 | 0 | 5 |
 | `luno/lunovm` | 3 | 2 | 1 | 6 |
@@ -553,6 +551,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `inline/player_1446D0` | 4 | 0 | 0 | 4 |
 | `inline/ps2lightman_394D30` | 4 | 0 | 0 | 4 |
 | `inline/scriptentity_284850` | 4 | 0 | 0 | 4 |
+| `inline/transitions_2F8030` | 4 | 0 | 0 | 4 |
 | `intersect/bxtree` | 4 | 0 | 0 | 4 |
 | `main/occlude` | 4 | 0 | 0 | 4 |
 | `mem/memclass` | 3 | 1 | 0 | 4 |
@@ -601,7 +600,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `inline/game_244560` | 3 | 0 | 0 | 3 |
 | `inline/gamemodeman_2445F0` | 3 | 0 | 0 | 3 |
 | `inline/gameobjnodes_244410` | 3 | 0 | 0 | 3 |
-| `inline/keyframeanim_3611A0` | 3 | 0 | 0 | 3 |
 | `inline/ovstatemap_2211C8` | 3 | 0 | 0 | 3 |
 | `inline/ovstates_221408` | 3 | 0 | 0 | 3 |
 | `inline/scriptentity_284888` | 3 | 0 | 0 | 3 |
@@ -697,7 +695,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `inline/speechsys_2BACF0` | 2 | 0 | 0 | 2 |
 | `inline/speedboostfx_2F7EA0` | 2 | 0 | 0 | 2 |
 | `inline/ssxscriptengine_283DA0` | 2 | 0 | 0 | 2 |
-| `inline/transitions_2F80D8` | 2 | 0 | 0 | 2 |
 | `inline/trickboostfx_2F7EC8` | 2 | 0 | 0 | 2 |
 | `inline/uilistbox_3A65A0` | 2 | 0 | 0 | 2 |
 | `inline/wscriptmission_30D480` | 2 | 0 | 0 | 2 |
@@ -941,7 +938,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_003A6028` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003A6030` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003A60D8` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_003A6180` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003ADC48` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003B11E8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003C2438` | 1 | 0 | 0 | 1 |
@@ -1343,12 +1339,9 @@ Only files with at least one Matching or Partial function are listed here; files
 | `inline/soundsys_2B9138` | 1 | 0 | 0 | 1 |
 | `inline/springrailnode_3615C0` | 1 | 0 | 0 | 1 |
 | `inline/transitionman_2F8000` | 1 | 0 | 0 | 1 |
-| `inline/transitions_2F8030` | 1 | 0 | 0 | 1 |
-| `inline/transitions_2F8060` | 1 | 0 | 0 | 1 |
 | `inline/uiengine_1411A8` | 1 | 0 | 0 | 1 |
 | `inline/uiinput_1DCCF8` | 1 | 0 | 0 | 1 |
 | `inline/uimenu_3A4888` | 1 | 0 | 0 | 1 |
-| `inline/uiprogress_3A6188` | 1 | 0 | 0 | 1 |
 | `inline/uithing_3A6548` | 1 | 0 | 0 | 1 |
 | `inline/uithread_3A5B48` | 1 | 0 | 0 | 1 |
 | `inline/uivector_3A6540` | 1 | 0 | 0 | 1 |
@@ -5378,10 +5371,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 0 matching, 0 partial, 1 not started (1 total)
 
-### `_Unknown/func_003607E8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
 ### `_Unknown/func_00360C78`
 
 0 matching, 0 partial, 1 not started (1 total)
@@ -6189,14 +6178,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cUIScrollBar::getValue` | Matching | 100.00% | 8 |
-
-### `_Unknown/func_003A6180`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cUIProgress::getValue` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_003A6250`
 
@@ -17377,20 +17358,13 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `inline/keyframeanim_3611A0`
 
-3 matching, 0 partial, 0 not started (3 total)
+13 matching, 0 partial, 0 not started (13 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cAnimFrame::cAnimFrame(void)` | Matching | 0.00% | 56 |
 | `cAnimFrame::~cAnimFrame(void)` | Matching | 0.00% | 48 |
 | `cAnimFrame::getAngles(t4Vector &) const` | Matching | 0.00% | 64 |
-
-### `inline/keyframeanim_361248`
-
-10 matching, 0 partial, 0 not started (10 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
 | `cMeshAnimFrame::cMeshAnimFrame(void)` | Matching | 0.00% | 72 |
 | `cMeshAnimFrame::~cMeshAnimFrame(void)` | Matching | 0.00% | 48 |
 | `cMeshAnimFrame::init` | Matching | 0.00% | 56 |
@@ -17727,7 +17701,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `inline/objnode_360700`
 
-21 matching, 0 partial, 0 not started (21 total)
+32 matching, 0 partial, 0 not started (32 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -17752,13 +17726,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cTypeObjNode::setRootTransformDirty` | Matching | 0.00% | 16 |
 | `cTypeObjNode::isRootTransformDirty(void) const` | Matching | 0.00% | 16 |
 | `cTypeObjNode::resetRootTransformDirty` | Matching | 0.00% | 16 |
-
-### `inline/objnode_360800`
-
-10 matching, 0 partial, 0 not started (10 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
+| `cTypeObjNode::getObjNodeCount(int)` | Matching | 0.00% | 24 |
 | `cSortObjNode::compare(cObjNode *) const` | Matching | 0.00% | 64 |
 | `cSortObjNode::equal(cObjNode *) const` | Matching | 0.00% | 64 |
 | `cSortObjNode::getSortIndex(void) const` | Matching | 0.00% | 8 |
@@ -18588,26 +18556,12 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `inline/transitions_2F8030`
 
-1 matching, 0 partial, 0 not started (1 total)
+4 matching, 0 partial, 0 not started (4 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cFade_TObj::~cFade_TObj(void)` | Matching | 0.00% | 48 |
-
-### `inline/transitions_2F8060`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
 | `cFade_TObj::cFade_TObj(tARGB)` | Matching | 0.00% | 120 |
-
-### `inline/transitions_2F80D8`
-
-2 matching, 0 partial, 0 not started (2 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
 | `cWipe_TObj::~cWipe_TObj(void)` | Matching | 0.00% | 48 |
 | `cCircle_TObj::~cCircle_TObj(void)` | Matching | 0.00% | 48 |
 
@@ -18770,7 +18724,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `inline/uiprogress_3A60E0`
 
-5 matching, 0 partial, 0 not started (5 total)
+7 matching, 0 partial, 0 not started (7 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -18779,13 +18733,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cUIProgress::getType` | Matching | 0.00% | 8 |
 | `cUIProgress::setBackgroundObject(cUIThing *)` | Matching | 0.00% | 8 |
 | `cUIProgress::setKnobObject(cUIThing *)` | Matching | 0.00% | 8 |
-
-### `inline/uiprogress_3A6188`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
+| `cUIProgress::getValue` | Matching | 0.00% | 8 |
 | `cUIProgress::setNumValues(int)` | Matching | 0.00% | 8 |
 
 ### `inline/uiscreen_3A5B98`
@@ -18965,7 +18913,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `inline/uitextscroll_3A62A0`
 
-8 matching, 0 partial, 0 not started (8 total)
+22 matching, 0 partial, 0 not started (22 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -18977,13 +18925,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cUITextScroll::setShadow(bool)` | Matching | 0.00% | 32 |
 | `cUITextScroll::setUnicode(bool)` | Matching | 0.00% | 32 |
 | `cUITextScroll::setShadowColour(tARGB *)` | Matching | 0.00% | 40 |
-
-### `inline/uitextscroll_3A63E0`
-
-14 matching, 0 partial, 0 not started (14 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
 | `cUITextScroll::first` | Matching | 0.00% | 32 |
 | `cUITextScroll::last` | Matching | 0.00% | 32 |
 | `cUITextScroll::getByIndex(int)` | Matching | 0.00% | 32 |

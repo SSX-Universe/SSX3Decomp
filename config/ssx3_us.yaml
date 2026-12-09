@@ -972,8 +972,6 @@ segments:
       - [0x1f8ff8, cpp, _Unknown/func_002F7FF8]  # needs to be sorted
       - [0x1f9000, cpp, inline/transitionman_2F8000]  # needs to be sorted
       - [0x1f9030, cpp, inline/transitions_2F8030]
-      - [0x1f9060, cpp, inline/transitions_2F8060]
-      - [0x1f90d8, cpp, inline/transitions_2F80D8]  # needs to be sorted
       - [0x1f9138, cpp, _Unknown/func_002F8138]  # needs to be sorted
       - [0x1f9168, cpp, inline/snowfall_2F8168]  # needs to be sorted
       - [0x1f9170, cpp, _Unknown/func_002F8170]  # needs to be sorted
@@ -1191,8 +1189,6 @@ segments:
       - [0x260dd0, cpp, _Unknown/func_0035FDD0]  # needs to be sorted
       - [0x260e10, cpp, _Unknown/func_0035FE10]  # needs to be sorted
       - [0x261700, cpp, inline/objnode_360700]
-      - [0x2617e8, cpp, _Unknown/func_003607E8]  # needs to be sorted
-      - [0x261800, cpp, inline/objnode_360800]
       - [0x2618e8, cpp, inline/instancenode_3608E8]
       - [0x261af0, cpp, inline/boostnode_360AF0]  # needs to be sorted
       - [0x261b00, cpp, inline/transformmodifier_360B00]
@@ -1206,7 +1202,6 @@ segments:
       - [0x262060, cpp, inline/animnode_361060]
       - [0x262150, cpp, inline/animobject_361150]
       - [0x2621a0, cpp, inline/keyframeanim_3611A0]
-      - [0x262248, cpp, inline/keyframeanim_361248]
       - [0x262400, cpp, inline/animteeter_361400]
       - [0x262488, cpp, inline/physicsmodifier_361488]  # needs to be sorted
       - [0x2624d0, cpp, inline/debouncenode_3614D0]  # needs to be sorted
@@ -1456,13 +1451,10 @@ segments:
       - [0x2a7038, cpp, _Unknown/func_003A6038]  # needs to be sorted
       - [0x2a7088, cpp, _Unknown/func_003A6088]  # needs to be sorted
       - [0x2a70d8, cpp, _Unknown/func_003A60D8]  # needs to be sorted
-      - [0x2a70e0, cpp, inline/uiprogress_3A60E0]  # needs to be sorted
-      - [0x2a7180, cpp, _Unknown/func_003A6180]  # needs to be sorted
-      - [0x2a7188, cpp, inline/uiprogress_3A6188]  # needs to be sorted
+      - [0x2a70e0, cpp, inline/uiprogress_3A60E0]
       - [0x2a7190, cpp, inline/uislider_3A6190]  # needs to be sorted
       - [0x2a7250, cpp, _Unknown/func_003A6250]  # needs to be sorted
       - [0x2a72a0, cpp, inline/uitextscroll_3A62A0]
-      - [0x2a73e0, cpp, inline/uitextscroll_3A63E0]
       - [0x2a74f8, cpp, _Unknown/func_003A64F8]  # needs to be sorted
       - [0x2a7540, cpp, inline/uivector_3A6540]  # needs to be sorted
       - [0x2a7548, cpp, inline/uithing_3A6548]  # needs to be sorted
