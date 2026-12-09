@@ -11,12 +11,12 @@ Snapshot as of 2026-12-09.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 12,728 | 90.49% |
+| Matching | 12,735 | 90.54% |
 | Partial | 389 | 2.77% |
-| Not started | 948 | 6.74% |
+| Not started | 941 | 6.69% |
 | **Total** | **14,065** | |
 
-Code matched: 2,174,240 of 3,138,796 bytes (69.27%).
+Code matched: 2,176,208 of 3,138,796 bytes (69.33%).
 
 Not counted above: 1,041 functions (194,708 bytes) in asm segments with no source file. They are the Sony SDK libraries, the toolchain's libc and libgcc, and hand-written assembly, which stay asm (see the roadmap in AGENTS.md).
 
@@ -166,7 +166,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `movie/ps2/ps2videodriver` | 23 | 2 | 0 | 25 |
 | `object/particlenode` | 25 | 0 | 0 | 25 |
 | `world/chunkresolve` | 23 | 2 | 0 | 25 |
-| `animation/animmodel` | 22 | 2 | 3 | 27 |
+| `animation/animmodel` | 23 | 1 | 3 | 27 |
 | `animation/gameanimmap` | 23 | 1 | 0 | 24 |
 | `inline/ovstatepause_2215F0` | 24 | 0 | 0 | 24 |
 | `intersect/tree` | 24 | 0 | 0 | 24 |
@@ -272,6 +272,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `inline/ssxaudio_2BAD30` | 14 | 0 | 2 | 16 |
 | `object/animnode` | 14 | 0 | 0 | 14 |
 | `object/keyframeanim` | 14 | 0 | 0 | 14 |
+| `render/bxps2ds` | 9 | 5 | 1 | 15 |
 | `ui/uimenu` | 13 | 1 | 0 | 14 |
 | `visualfx/lensfx` | 10 | 4 | 0 | 14 |
 | `worldpainter/worldpainterman` | 14 | 0 | 0 | 14 |
@@ -290,7 +291,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `inline/uilistbox_3A55D8` | 13 | 0 | 1 | 14 |
 | `luno/lunotable` | 12 | 1 | 0 | 13 |
 | `object/fencenode` | 12 | 1 | 0 | 13 |
-| `render/bxps2ds` | 8 | 5 | 2 | 15 |
 | `snd/cmn/smidi` | 11 | 2 | 0 | 13 |
 | `util/huffwrite` | 13 | 0 | 0 | 13 |
 | `visualfx/cheatfx` | 13 | 0 | 0 | 13 |
@@ -313,6 +313,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `object/flexbridgenode` | 8 | 4 | 0 | 12 |
 | `object/floatingnode` | 12 | 0 | 0 | 12 |
 | `object/railmodifier` | 10 | 2 | 0 | 12 |
+| `render/beziercache` | 11 | 1 | 2 | 14 |
 | `render/bxps2intc` | 12 | 0 | 2 | 14 |
 | `sound/ps2soundman` | 12 | 0 | 0 | 12 |
 | `ui/uianimation` | 12 | 0 | 0 | 12 |
@@ -328,7 +329,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `main/inputsync` | 10 | 1 | 0 | 11 |
 | `online/dnasman` | 10 | 1 | 0 | 11 |
 | `realcore/system/cmn/printstr` | 11 | 0 | 0 | 11 |
-| `render/beziercache` | 10 | 1 | 3 | 14 |
 | `render/ps2scratchpad` | 11 | 0 | 0 | 11 |
 | `replay/replaycache` | 11 | 0 | 0 | 11 |
 | `sharedfileio/llsharedfileio` | 11 | 0 | 0 | 11 |
@@ -594,6 +594,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `inline/uianimation_3A4778` | 3 | 0 | 0 | 3 |
 | `inline/wscripttask_30D450` | 3 | 0 | 0 | 3 |
 | `input/input` | 3 | 0 | 0 | 3 |
+| `intersect/worldinttypes` | 1 | 2 | 0 | 3 |
 | `lib/spch/spchrand` | 3 | 0 | 0 | 3 |
 | `lib/spch/spchsamp` | 2 | 1 | 0 | 3 |
 | `mem/memvalid` | 3 | 0 | 0 | 3 |
@@ -689,7 +690,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `inline/uilistbox_3A65A0` | 2 | 0 | 0 | 2 |
 | `inline/wipeoutcontrol_142228` | 2 | 0 | 0 | 2 |
 | `inline/wscriptmission_30D480` | 2 | 0 | 0 | 2 |
-| `intersect/worldinttypes` | 1 | 1 | 1 | 3 |
 | `luno/lunofunc` | 2 | 0 | 0 | 2 |
 | `mem/memprint` | 2 | 0 | 0 | 2 |
 | `mem/resize` | 2 | 0 | 0 | 2 |
@@ -955,11 +955,14 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_UnknownLib/PS2_SONY_CODEC_INTERNAL___dl` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/PS2_SONY_CODEC_INTERNAL___nw` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/PS2_SONY_CODEC_INTERNAL___nw_0042E150` | 1 | 0 | 0 | 1 |
+| `_UnknownLib/PS2_SONY_CODEC_INTERNAL___nw_0042E1C0` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/PS2_SONY_CODEC_INTERNAL___vd` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/PS2_SONY_CODEC_INTERNAL___vn` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/PS2_SONY_CODEC_INTERNAL___vn_0042E120` | 1 | 0 | 0 | 1 |
+| `_UnknownLib/PS2_SONY_CODEC_INTERNAL___vn_0042E180` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/Pause` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/REF_decode` | 1 | 0 | 0 | 1 |
+| `_UnknownLib/ReleaseFrame` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/SNDPLATFORM_packetoverhead` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/SNDPLATFORM_packetplaycreate` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/UnPause` | 1 | 0 | 0 | 1 |
@@ -967,6 +970,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_UnknownLib/___Q24RCMP11RCMP_SYSTEM` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/___Q24RCMP5CODEC` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003B0410` | 1 | 0 | 0 | 1 |
+| `_UnknownLib/func_003B06F8` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003B0720` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003B0738` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003B0758` | 1 | 0 | 0 | 1 |
@@ -5518,7 +5522,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_UnknownLib/PS2_SONY_CODEC_INTERNAL___nw_0042E1C0`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `PS2_SONY_CODEC_INTERNAL::operator new(unsigned int)` | Matching | 93.75% | 64 |
 
 ### `_UnknownLib/PS2_SONY_CODEC_INTERNAL___vd`
 
@@ -5546,7 +5554,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_UnknownLib/PS2_SONY_CODEC_INTERNAL___vn_0042E180`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `PS2_SONY_CODEC_INTERNAL::operator new [](unsigned int)` | Matching | 93.75% | 64 |
 
 ### `_UnknownLib/Pause`
 
@@ -5566,7 +5578,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_UnknownLib/ReleaseFrame`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `RCMP::DECODER::ReleaseFrame(RCMP::FRAME *)` | Matching | 91.67% | 48 |
 
 ### `_UnknownLib/SNDPLATFORM_packetoverhead`
 
@@ -5846,7 +5862,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_UnknownLib/func_003B06F8`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `RCMP::DECODER::ReleaseChunk(RCMP::CHUNK *)` | Matching | 100.00% | 40 |
 
 ### `_UnknownLib/func_003B0720`
 
@@ -10477,7 +10497,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `animation/animmodel`
 
-22 matching, 2 partial, 3 not started (27 total)
+23 matching, 1 partial, 3 not started (27 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -10496,6 +10516,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cAnimModel::addModelPartLOD(int, tMdfModelHeader *, int)` | Matching | 99.43% | 696 |
 | `cAnimModel::transform(tPose const *)` | Matching | 99.19% | 496 |
 | `cAnimModel::func_0030EA80(int, int)` | Matching | 98.21% | 224 |
+| `cAnimModel::transform(int, tPose const *)` | Matching | 98.21% | 224 |
 | `cAnimModel::func_0030E9E0(int, int)` | Matching | 97.50% | 160 |
 | `cAnimModel::setModelPartVariant(int, int)` | Matching | 97.06% | 136 |
 | `cAnimModel::buildSkelMatrices` | Matching | 96.15% | 104 |
@@ -10504,7 +10525,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cAnimModel::addAnimMinPart(int)` | Matching | 92.86% | 56 |
 | `cAnimModel::setScale(float, float)` | Matching | 91.67% | 48 |
 | `cAnimModel::addTextureFile(void const *)` | Matching | 87.50% | 32 |
-| `cAnimModel::transform(int, tPose const *)` | Partial | 59.82% | 224 |
 
 ### `animation/animsequencer`
 
@@ -19412,11 +19432,12 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `intersect/worldinttypes`
 
-1 matching, 1 partial, 1 not started (3 total)
+1 matching, 2 partial, 0 not started (3 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `gIsPointInsideTri(t4Vector const &, t4Vector const &, t4Vector const &, t4Vector const &, float)` | Matching | 100.00% | 56 |
+| `cWorldIntersectType::IsPatchInt(tPatchRecord const *, tAIFwdDiff *, t4Vector &, t4Vector &, float &, t2Vector &, tIntHint *)` | Partial | 88.25% | 2584 |
 | `cWorldIntersectType::IsMeshInt(tPolyModelMesh *, bool, tIntersectInfo *, int)` | Partial | 72.80% | 1040 |
 
 ### `intersect/worldline`
@@ -22260,7 +22281,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `render/beziercache`
 
-10 matching, 1 partial, 3 not started (14 total)
+11 matching, 1 partial, 2 not started (14 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -22270,6 +22291,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `tUnknownBezierCache::func_00374298(tPatchRecord const *, t2Vector *, int)` | Matching | 100.00% | 424 |
 | `tUnknownBezierCache::func_00374440(tPatchRecord const *, t2Vector *, int)` | Matching | 100.00% | 216 |
 | `tUnknownBezierCache::func_00372B78(int, int, int, int, int, int)` | Matching | 99.99% | 3160 |
+| `tUnknownBezierCache::func_003747A0(tPatchRecord const *, int, int, bool)` | Matching | 99.46% | 744 |
 | `tUnknownBezierCache::func_00373EA8(t4Vector const &, float const (*)[4][4], t4Vector const &, t3Vector &)` | Matching | 99.45% | 728 |
 | `tUnknownBezierCache::func_00374A88(int, tUnknownPatchEntry const *, int, int)` | Matching | 95.45% | 88 |
 | `tUnknownBezierCache::func_00374AE0(int, tUnknownMixedPatchEntry const *, int, int)` | Matching | 95.45% | 88 |
@@ -22295,7 +22317,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `render/bxps2ds`
 
-8 matching, 5 partial, 2 not started (15 total)
+9 matching, 5 partial, 1 not started (15 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -22306,6 +22328,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `func_00364240(cDrawStateList const *, cTexKey)` | Matching | 100.00% | 288 |
 | `cPS2DeferManager::func_00364050` | Matching | 99.99% | 496 |
 | `cPS2DeferManager::func_00362CC8` | Matching | 99.99% | 288 |
+| `cPS2DeferManager::func_003629B8` | Matching | 99.48% | 784 |
 | `tUnknownGSPacket::func_00362478(int, int, int)` | Matching | 98.78% | 328 |
 | `cPS2DeferManager::func_00363490(unsigned long **, unsigned int *, char **, char **)` | Partial | 95.38% | 1936 |
 | `tUnknownGSPacket::func_003627A8(unsigned long *&, int)` | Partial | 95.22% | 464 |
