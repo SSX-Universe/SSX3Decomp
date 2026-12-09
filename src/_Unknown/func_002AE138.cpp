@@ -17,15 +17,15 @@ struct tUnknownPathPlayer {
     /* 0x67 */ char Unknown67[9];
 };
 
-// 85.00%, see docs/problematic_functions.md. Unnamed: clears a player slot, then sets its handles to -1 and its dirty flag (+0x65).
+// Unnamed: clears a player slot, then sets its handles to -1 and its dirty flag (+0x65).
 void func_002AE138(tUnknownPathPlayer* player)
 {
     memset(player, 0, sizeof(tUnknownPathPlayer));
-    player->Unknown65 = 1;
-    player->Unknown08 = -1;
     player->Unknown00 = -1;
     player->Unknown04 = -1;
     player->Unknown66 = -1;
     player->Unknown5C = -1;
+    player->Unknown08 = -1;
+    player->Unknown65 = 1;
 }
 #endif
