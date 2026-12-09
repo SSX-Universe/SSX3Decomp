@@ -7900,6 +7900,7 @@ func_002C2D30__FPCcii = 0x002C2D30; //type:func
 func_002C2D68__FPv = 0x002C2D68; //type:func
 func_002C2D88__FPvPCvi = 0x002C2D88; //type:func
 func_002C2E40__FPCUs = 0x002C2E40; //type:func
+func_002C2E78__FP17tUnknownIstrFuncs = 0x002C2E78; //type:func
 init__14cSurfPropCache = 0x002C2F18; //type:func
 purge__14cSurfPropCache = 0x002C3FA0; //type:func
 __11cPS2MemCard = 0x002C3FA8; //type:func
