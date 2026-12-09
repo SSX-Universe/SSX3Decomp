@@ -553,6 +553,18 @@ pointer (92.60%), two pointers (87.08%).
 ## luno/lunovm: cLunoVM::run, both overloads (partials)
 
 - `run__Q24luno7cLunoVMRCQ24luno9cLunoFuncRCQ24luno10cLunoTableRQ24luno8cLunoVar` (98.84%) and `run__Q24luno7cLunoVMRCQ24luno9cLunoFuncRCQ24luno10cLunoTableRCQ24luno8cLunoVarRQ24luno8cLunoVar` (98.82%): same instructions; in the inlined `cLunoVar::remove()` for `Registers[1]`, retail stores `Type` through the element pointer (`sw zero, 0x8(s1)`) where ours uses the array base (`sw zero, 0x14(s0)`), the same address. Tried: a reference to `Registers[1]`, `*(Registers + 1)`, a local copy of `Registers` (81%), and `remove()` with its two stores swapped (98.79%) or through `this->` (no change).
+## `luno/lunovm` — `cLunoVM::execute` (85.74%)
+
+- `execute__Q24luno7cLunoVMRCQ24luno9cLunoFuncRQ24luno8cLunoVar` (9264 bytes): ported from DevvyDont. All 43 op codes
+  are in place, with the same calls per case (inline add with the index path, out-of-line `operator+` only from
+  `+=`). The cLunoVar operators are now inline in `luno/lunotable.h`, under PSP names.
+- The difference is the frame. Retail gives every int or float it assigns its own stack slot (0x30 to 0x6C:
+  comparison results, loaded words, pushed values) and also spills code, numOps, args and the argument count.
+  So each case keeps its own `remove()` before a shared store tail, and the frame is 0x140. Ours keeps those
+  values in registers, the cases share one tail, and the frame is 0xF0.
+- Tried: block-local copies of the loaded words (85.74%, kept); a `const int&` bound to the comparison (85.59%).
+  Next: find what makes retail keep the `const int&` temporaries in memory (perhaps the operator= signatures).
+
 ## render/beziercache: `func_00374180` and `func_00374518` (hand-written VU0 asm, left as asm)
 
 - Tasks 967 (`func_00374180`, 70 instructions) and 970 (`func_00374518`, 162 instructions): hand-written VU0 asm loops that keep their vector registers (vf1-vf23 are used) live across the loop, so they stay as INCLUDE_ASM (manager decision, 2026-12-03). No C++ attempted; the tasks were handed back as stuck so the queue stops offering them.
