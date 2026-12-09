@@ -4594,6 +4594,7 @@ __14cOVStateTrophy = 0x002222F8; //type:func
 __14cOVStateTrophyP9cUIEngine12tOVStateEnum = 0x00222358; //type:func
 _$_14cOVStateTrophy = 0x002223C0; //type:func
 func_00222428__Fv = 0x00222428; //type:func
+func_00222448__FPCUci = 0x00222448; //type:func
 __Q24luno7cLunoVM = 0x002224A8; //type:func
 func_002224B0__Fv = 0x002224B0; //type:func
 run__Q24luno7cLunoVMRCQ24luno9cLunoFuncRCQ24luno10cLunoTableRQ24luno8cLunoVar = 0x002224B8; //type:func
