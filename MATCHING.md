@@ -11,12 +11,12 @@ Snapshot as of 2026-12-09.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 12,763 | 90.74% |
-| Partial | 392 | 2.79% |
-| Not started | 910 | 6.47% |
+| Matching | 12,774 | 90.82% |
+| Partial | 390 | 2.77% |
+| Not started | 901 | 6.41% |
 | **Total** | **14,065** | |
 
-Code matched: 2,182,064 of 3,138,796 bytes (69.52%).
+Code matched: 2,185,472 of 3,138,796 bytes (69.63%).
 
 Not counted above: 1,041 functions (194,708 bytes) in asm segments with no source file. They are the Sony SDK libraries, the toolchain's libc and libgcc, and hand-written assembly, which stay asm (see the roadmap in AGENTS.md).
 
@@ -40,7 +40,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `camera/race/racealgorithms` | 109 | 4 | 0 | 113 |
 | `wscript/wscriptman` | 108 | 2 | 1 | 111 |
 | `render/ps2graphicsman` | 80 | 26 | 27 | 133 |
-| `ai/rider` | 97 | 7 | 2 | 106 |
+| `ai/rider` | 98 | 6 | 2 | 106 |
 | `sound/ssxSpeech` | 101 | 1 | 0 | 102 |
 | `be/beintreward` | 101 | 0 | 0 | 101 |
 | `inline/rider_140738` | 98 | 0 | 2 | 100 |
@@ -80,7 +80,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `camera/trigger/triggeralgorithms` | 51 | 0 | 3 | 54 |
 | `fe/ovstatelodge` | 49 | 1 | 0 | 50 |
 | `inline/uithing_3A4900` | 50 | 0 | 0 | 50 |
-| `camera/camera` | 44 | 5 | 0 | 49 |
+| `camera/camera` | 45 | 4 | 0 | 49 |
 | `fe/fefullkeyboard` | 47 | 2 | 0 | 49 |
 | `inline/sndplayopts_2B9140` | 49 | 0 | 0 | 49 |
 | `main/loadscreens` | 49 | 0 | 0 | 49 |
@@ -317,7 +317,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `render/bxps2intc` | 12 | 0 | 2 | 14 |
 | `sound/ps2soundman` | 12 | 0 | 0 | 12 |
 | `ui/uianimation` | 12 | 0 | 0 | 12 |
-| `visualfx/worldlightman` | 10 | 2 | 0 | 12 |
+| `visualfx/worldlightman` | 11 | 1 | 0 | 12 |
 | `worldpainter/quadtree` | 12 | 0 | 0 | 12 |
 | `dirtysock/lobbyutf8` | 11 | 0 | 0 | 11 |
 | `fe/feridermanager` | 10 | 1 | 0 | 11 |
@@ -713,6 +713,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `util/surfprop` | 2 | 0 | 0 | 2 |
 | `visualfx/fxloader` | 2 | 0 | 0 | 2 |
 | `visualfx/visualeffectsman` | 2 | 0 | 0 | 2 |
+| `world/worldinterface` | 2 | 0 | 0 | 2 |
 | `_Unknown/FocusCallback___cl` | 0 | 1 | 0 | 1 |
 | `_Unknown/RpcAlloc` | 1 | 0 | 0 | 1 |
 | `_Unknown/USTR_sprintf` | 1 | 0 | 0 | 1 |
@@ -835,6 +836,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_002C4198` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002C41D8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002D2790` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_002D4060` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002E3578` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002E3668` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002F7A60` | 1 | 0 | 0 | 1 |
@@ -846,6 +848,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_002F9040` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002FA5F8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002FA640` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_0030D498` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00314D60` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00316CC8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00317D20` | 1 | 0 | 0 | 1 |
@@ -855,6 +858,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_00319D10` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00319D18` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0031A260` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_0031A6B8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0031AD18` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003200E0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00327808` | 1 | 0 | 0 | 1 |
@@ -899,6 +903,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_0038DEE8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0038DF38` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0038DF98` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_0038E008` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0038F2A8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0038F7F8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0038F800` | 1 | 0 | 0 | 1 |
@@ -947,6 +952,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_UnknownLib/GetFrame` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/HasCodec` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/IsAudioFinished` | 1 | 0 | 0 | 1 |
+| `_UnknownLib/PS2_SONY_CODEC_INTERNAL_CreateFrame` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/PS2_SONY_CODEC_INTERNAL___dl` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/PS2_SONY_CODEC_INTERNAL___nw` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/PS2_SONY_CODEC_INTERNAL___nw_0042E150` | 1 | 0 | 0 | 1 |
@@ -962,6 +968,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_UnknownLib/SNDPLATFORM_packetplaycreate` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/UnPause` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/Update` | 1 | 0 | 0 | 1 |
+| `_UnknownLib/___Q24RCMP11PspAvPlayer` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/___Q24RCMP11RCMP_SYSTEM` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/___Q24RCMP5CODEC` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003ADDC0` | 1 | 0 | 0 | 1 |
@@ -972,6 +979,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_UnknownLib/func_003B0430` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003B04A0` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003B04F8` | 1 | 0 | 0 | 1 |
+| `_UnknownLib/func_003B0538` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003B0580` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003B06B0` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003B06F8` | 1 | 0 | 0 | 1 |
@@ -1090,6 +1098,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_UnknownLib/func_003C62B8` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003C62E8` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003C6320` | 1 | 0 | 0 | 1 |
+| `_UnknownLib/func_003C64A8` | 0 | 1 | 0 | 1 |
 | `_UnknownLib/func_003C7218` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003C7CC0` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003C7CE0` | 1 | 0 | 0 | 1 |
@@ -1469,7 +1478,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `snd/cmn/svol` | 1 | 0 | 0 | 1 |
 | `system/cmn/assert` | 1 | 0 | 0 | 1 |
 | `ui/uisound` | 1 | 0 | 0 | 1 |
-| `world/worldinterface` | 1 | 0 | 1 | 2 |
 | `wscript/wscripttask` | 1 | 0 | 0 | 1 |
 
 ## Full per-file breakdown
@@ -3639,7 +3647,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_002D4060`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `func_002D4060()` | Matching | 100.00% | 32 |
 
 ### `_Unknown/func_002D4080`
 
@@ -3931,7 +3943,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_0030D498`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `func_0030D498()` | Matching | 100.00% | 32 |
 
 ### `_Unknown/func_00314D60`
 
@@ -4083,7 +4099,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_0031A6B8`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `func_0031A6B8()` | Matching | 99.88% | 32 |
 
 ### `_Unknown/func_0031AD18`
 
@@ -4667,7 +4687,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_0038E008`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cPS2LightMan::CreateSpot(int, tARGB const &, t3Vector const &, t3Vector const &, float, float, int, float)` | Matching | 100.00% | 160 |
 
 ### `_Unknown/func_0038E0A8`
 
@@ -5422,7 +5446,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_UnknownLib/PS2_SONY_CODEC_INTERNAL_CreateFrame`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `PS2_SONY_CODEC_INTERNAL::CreateFrame(unsigned int, unsigned int)` | Matching | 100.00% | 144 |
 
 ### `_UnknownLib/PS2_SONY_CODEC_INTERNAL___dl`
 
@@ -5546,7 +5574,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_UnknownLib/___Q24RCMP11PspAvPlayer`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `RCMP::PspAvPlayer::~PspAvPlayer(void)` | Matching | 98.81% | 336 |
 
 ### `_UnknownLib/___Q24RCMP11RCMP_SYSTEM`
 
@@ -5798,7 +5830,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_UnknownLib/func_003B0538`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `RCMP::DECODER::FreeChosenCodec` | Matching | 94.44% | 72 |
 
 ### `_UnknownLib/func_003B0580`
 
@@ -7134,7 +7170,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_UnknownLib/func_003C64A8`
 
-0 matching, 0 partial, 1 not started (1 total)
+0 matching, 1 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `func_003C64A8` | Partial | 90.45% | 88 |
 
 ### `_UnknownLib/func_003C7138`
 
@@ -10109,7 +10149,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ai/rider`
 
-97 matching, 7 partial, 2 not started (106 total)
+98 matching, 6 partial, 2 not started (106 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -10148,6 +10188,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cRider::updateBoost` | Matching | 99.97% | 680 |
 | `cRider::applyBoost(t4Vector const &)` | Matching | 99.96% | 96 |
 | `cRider::renderBody` | Matching | 99.95% | 376 |
+| `cRider::updateTerminalVelocity` | Matching | 99.94% | 640 |
 | `cRider::cleanupAfterPutAt(bool)` | Matching | 99.94% | 200 |
 | `cRider::updateSplit11` | Matching | 99.94% | 128 |
 | `func_00122048()` | Matching | 99.94% | 64 |
@@ -10175,7 +10216,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cRider::doFinishEvent` | Matching | 98.56% | 288 |
 | `cRider::func_00121F30` | Matching | 98.53% | 280 |
 | `cRider::parsePartsFromBuf(void *)` | Matching | 98.39% | 248 |
-| `cRider::updateTerminalVelocity` | Partial | 98.22% | 640 |
 | `cRider::putAtDropOffBC` | Matching | 97.98% | 200 |
 | `cRider::alignRiderAxis(t4Vector const &, t4Vector const &, float, float)` | Partial | 97.85% | 1168 |
 | `cRider::putAtStartpoint(int, tPathStartType)` | Matching | 97.83% | 184 |
@@ -11706,7 +11746,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `camera/camera`
 
-44 matching, 5 partial, 0 not started (49 total)
+45 matching, 4 partial, 0 not started (49 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -11732,7 +11772,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cSimpleCamera::getHeading` | Matching | 99.94% | 256 |
 | `cCamera::updateStreamFocus` | Matching | 99.92% | 304 |
 | `cSimpleCamera::updateCamMat` | Partial | 99.02% | 408 |
-| `cRiderCameraTarget::getLandingAngle(void) const` | Partial | 98.60% | 392 |
+| `cRiderCameraTarget::getLandingAngle(void) const` | Matching | 98.96% | 392 |
 | `cCamera::cCamera(int)` | Matching | 98.57% | 280 |
 | `cSimpleCamera::getPitch` | Matching | 97.62% | 168 |
 | `func_0015E2A8()` | Matching | 97.54% | 184 |
@@ -21105,11 +21145,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cMeshAnimNode::~cMeshAnimNode(void)` | Matching | 100.00% | 40 |
 | `cMeshAnimNode::init` | Matching | 99.43% | 720 |
 | `cMeshAnimNode::update` | Matching | 99.22% | 520 |
+| `cMeshAnimNode::cMeshAnimNode(int, tInstanceRecord *, tMakeMeshAnimData *, tCollideInfo const *, cInstanceNode *)` | Partial | 97.84% | 1576 |
 | `cMeshAnimNode::loseFocus` | Matching | 97.22% | 144 |
 | `cMeshAnimNode::expire(bool)` | Matching | 96.67% | 120 |
 | `cMeshAnimNode::render` | Partial | 96.33% | 584 |
 | `cMeshAnimNode::writeToReplayFrame(cBxReplayFrame *)` | Matching | 95.00% | 80 |
-| `cMeshAnimNode::cMeshAnimNode(int, tInstanceRecord *, tMakeMeshAnimData *, tCollideInfo const *, cInstanceNode *)` | Partial | 66.79% | 1576 |
 
 ### `object/modifierblock`
 
@@ -22829,6 +22869,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cPS2GraphicsMan::update` | Matching | 87.50% | 32 |
 | `cPS2GridMesh::func_00385EB0(int, int)` | Partial | 87.29% | 632 |
 | `cPS2GraphicsMan::func_00383808(int, int, int, int, int, int, int, int)` | Partial | 84.66% | 520 |
+| `cPS2GraphicsMan::func_00379860(int, tUnknownMenuVertex const *)` | Partial | 84.50% | 880 |
 | `cPS2GraphicsMan::EnumerateDisplayModes` | Partial | 83.87% | 304 |
 | `cPS2GraphicsMan::GetDisplayModeName(int)` | Matching | 83.33% | 24 |
 | `cPS2GraphicsMan::func_0037A260(int)` | Partial | 82.73% | 464 |
@@ -22837,7 +22878,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cPS2GraphicsMan::SetDisplayMode(int)` | Partial | 79.00% | 160 |
 | `cPS2GraphicsMan::func_00382730` | Matching | 75.00% | 16 |
 | `cPS2GraphicsMan::SetLensFXCallBack(void (*)(void *), void *)` | Matching | 75.00% | 16 |
-| `cPS2GraphicsMan::func_00379860(int, tUnknownMenuVertex const *)` | Partial | 74.88% | 880 |
 
 ### `render/ps2lightman`
 
@@ -26580,11 +26620,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `cPlayerIndicatorFX::render` | Partial | 99.63% | 1840 |
 | `cPlayerIndicatorFX::cPlayerIndicatorFX(int)` | Matching | 99.46% | 336 |
 | `cPlayerIndicatorFX::update` | Matching | 98.56% | 288 |
 | `cPlayerIndicatorFX::~cPlayerIndicatorFX(void)` | Matching | 98.35% | 352 |
 | `cPlayerIndicatorFX::reset` | Matching | 97.60% | 168 |
-| `cPlayerIndicatorFX::render` | Partial | 76.50% | 1840 |
 
 ### `visualfx/ps2lensfx`
 
@@ -26822,13 +26862,14 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `visualfx/worldlightman`
 
-10 matching, 2 partial, 0 not started (12 total)
+11 matching, 1 partial, 0 not started (12 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cWorldLightMan::~cWorldLightMan(void)` | Matching | 100.00% | 104 |
 | `cWorldLightMan::CalcLightDist(t4Vector const *, tLightRecord const *, float *, float *, float *)` | Matching | 100.00% | 208 |
 | `cWorldLightMan::cWorldLightMan(cBXNash *)` | Matching | 99.95% | 176 |
+| `cWorldLightMan::func_002F5400(tInstanceRecord *, bool)` | Matching | 99.71% | 1432 |
 | `cWorldLightMan::GetIntensity(t4Vector const &, tLightRecord const &)` | Partial | 99.48% | 1080 |
 | `cWorldLightMan::IntersectLights(t4Vector const &, cOverlapList *, tLightRecord **, int)` | Matching | 99.12% | 456 |
 | `cWorldLightMan::initLightCache` | Matching | 98.43% | 280 |
@@ -26837,7 +26878,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cWorldLightMan::func_002F5AF0(t4Vector const &, cOverlapList *, cIrradiance *, int)` | Matching | 96.67% | 120 |
 | `cWorldLightMan::purgeLightCache` | Matching | 95.00% | 80 |
 | `cWorldLightMan::flushOverlapCache` | Matching | 92.86% | 56 |
-| `cWorldLightMan::func_002F5400(tInstanceRecord *, bool)` | Partial | 72.72% | 1432 |
 
 ### `world/chunkresolve`
 
@@ -26981,10 +27021,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `world/worldinterface`
 
-1 matching, 0 partial, 1 not started (2 total)
+2 matching, 0 partial, 0 not started (2 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `cWorldInterface::flushWorldLightCache` | Matching | 97.00% | 136 |
 | `cWorldInterface::getHaloRadius(int)` | Matching | 87.50% | 32 |
 
 ### `world/worldview`
