@@ -420,6 +420,9 @@ def main():
     # function that MATCHES closes its task.
     (ROOT / "tools" / "decomp_server" / "partial_symbols.txt").write_text(
         "".join(f"{r[0]} {r[1]}\n" for r in final if r[4] == "Partial"))
+    # Functions that match with no C++ under their stub (bodies that live in a header) close their tasks too.
+    (ROOT / "tools" / "decomp_server" / "matched_symbols.txt").write_text(
+        "".join(f"{r[0]} {r[1]}\n" for r in final if r[4] == "Matching"))
 
 
 if __name__ == "__main__":

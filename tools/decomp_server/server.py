@@ -167,12 +167,23 @@ def scan_candidates():
     return out
 
 
+def matched_symbols():
+    """Functions scripts/matching_report.py found Matching (including header-inline bodies with a bare stub)."""
+    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "matched_symbols.txt")
+    if not os.path.exists(path):
+        return set()
+    return {line.split()[1] for line in open(path, encoding="utf-8") if len(line.split()) == 2}
+
+
 def init_queue():
     skip = problematic_symbols()
+    matched = matched_symbols()
     conn = db()
     added = updated = 0
     present = set()
     for unit, name, address, count in scan_candidates():
+        if name in matched:
+            continue        # matches already (a header-inline body behind a bare stub)
         present.add(name)
         named = 0 if name.startswith("func_") else 1
         # Named and small first; very large functions are queued but last.
