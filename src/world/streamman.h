@@ -43,8 +43,9 @@ enum eBxStreamDataType {
     kBxStreamData_AudioBank = 20,
     kBxStreamData_Radar = 21, // placed by position: PS2 resolve hands it to func_002105D0, between AudioBank and Avalanche
     kBxStreamData_Avalanche = 22,
-    // 23..27 (PSP ModelBuffer, RGBBuffer, CoordBuffer, NormalBuffer, UVBuffer): no PS2 handler, not declared
-    kBxStreamData_Num = 28,
+    // 23..27 (PSP ModelBuffer, RGBBuffer, CoordBuffer, NormalBuffer, UVBuffer): no PS2 resolve/unresolve case,
+    // so not declared; likely types only another platform's build streams.
+    kBxStreamData_Num = 28, // PS2 too: cWorldCacheTable has 28 tables (0xE0 bytes, its constructor loops to 0x1C)
 };
 
 // Streams a world's data file in. Same layout as the PSP build up to m_uiBxChunkSizeLeft; the PS2 bools after it
