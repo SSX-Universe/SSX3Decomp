@@ -1092,6 +1092,81 @@ void cPS2GraphicsMan::RemoveScreenGrabTexture(tScreenGrabHandle& handle)
 #endif
 
 INCLUDE_ASM("render/ps2graphicsman", TakeScreenGrab__15cPS2GraphicsManRC17tScreenGrabHandle);
+#ifdef SKIP_ASM
+// Copies the displayed picture into the screen grab texture (256x256 at the texture's GS address) with a
+// textured sprite, then skips the next page flip.
+// 83.59%: scheduling and registers only, see docs/problematic_functions.md.
+void cPS2GraphicsMan::TakeScreenGrab(const tScreenGrabHandle& handle)
+{
+    PushDrawState();
+    tPS2TexInfo* info = mpTexMan->TexSlots[handle.mTextureId].Info;
+    m_pCurrentDrawState->Unknown0[0] &= ~0x3C0;
+    m_pCurrentDrawState->UnknownC &= 0xC0000000;
+    unsigned long* start = VifPtr;
+    int page = info->Unknown28[0] / 32;
+    int displayBase = Unknown5A88 << 5;
+    int displayWidth = Unknown5A5C;
+    unsigned int zBase = Unknown5A80;
+    unsigned long* p = reinterpret_cast<unsigned long*>(D_004A4474->func_0038F460(reinterpret_cast<char*>(VifPtr), -1, 0));
+    p[3] = 0x5000001200000000;                      // VIF DIRECT, 18 quadwords
+    p[2] = 0;                                       // VIF NOP
+    *reinterpret_cast<u_long128*>(p) = 0x10000013; // DMA cnt, 19 quadwords
+    p += 4;
+    p[0] = 0x1000000000008011; // GIF tag: 17 A+D registers, end of packet
+    p[1] = 0xE;
+    p[2] = page | 0x40000; // FRAME_1: the texture, 256 pixels wide
+    p[3] = 0x4C;
+    p[4] = static_cast<unsigned long>(zBase | 0x1000000) | 0x100000000; // ZBUF_1: masked
+    p[5] = 0x4E;
+    p[6] = 0x00FF000000FF0000; // SCISSOR_1: 256x256
+    p[7] = 0x40;
+    p[8] = 0x30000; // TEST_1: depth test always
+    p[9] = 0x47;
+    p[10] = 0; // XYOFFSET_1
+    p[11] = 0x18;
+    p[12] = 0x2A; // ALPHA_1
+    p[13] = 0x42;
+    p[14] = 0x8000000080; // TEXA
+    p[15] = 0x3B;
+    p[16] = 0; // TEX1_1
+    p[17] = 0x14;
+    // TEX0_1: the displayed buffer, 1024x1024
+    p[18] = displayBase | (static_cast<unsigned long>(displayWidth) << 14) | 0x2A8000000;
+    p[19] = 6;
+    p[20] = 0x116; // PRIM: textured sprite, UV coordinates
+    p[21] = 0;
+    {
+        float q = 1.0f;
+        p[22] = 0x80808080 | (static_cast<unsigned long>(*reinterpret_cast<unsigned int*>(&q)) << 32); // RGBAQ
+    }
+    p[23] = 1;
+    p += 24;
+    p[0] = 0x80008; // UV: the first texel's centre
+    p[1] = 3;
+    p[2] = 0xFFFF00000000; // XYZ2
+    p[3] = 5;
+    p[4] = (Unknown5A54 * 16 - 8) | (static_cast<unsigned long>(Unknown5A58 * 16 - 8) << 16); // UV
+    p[5] = 3;
+    p[6] = 0xFFFF10001000; // XYZ2
+    p[7] = 5;
+    p += 8;
+    p[0] = 0; // TEXFLUSH
+    p[1] = 0x3F;
+    {
+        int right = Scissor.X - 1;
+        right += Scissor.W;
+        int bottom = Scissor.Y - 1;
+        bottom += Scissor.H;
+        p[2] = static_cast<unsigned long>(Scissor.X) | (static_cast<unsigned long>(right) << 16) |
+               (static_cast<unsigned long>(Scissor.Y) << 32) | (static_cast<unsigned long>(bottom) << 48);
+    }
+    p[3] = 0x40; // SCISSOR_1: back to the scissor
+    VifPtr = reinterpret_cast<unsigned long*>(D_004A4474->func_0038F668(reinterpret_cast<char*>(p + 4), 4));
+    AddDMAToWorld(start, VifPtr, false);
+    SkipNextPageFlip();
+    PopDrawState();
+}
+#endif
 
 INCLUDE_ASM("render/ps2graphicsman", func_0037D090__15cPS2GraphicsManiiiii);
 #ifdef SKIP_ASM

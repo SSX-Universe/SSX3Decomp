@@ -269,6 +269,7 @@ public:
     virtual unsigned int GetTextureHeight(int textureId);
     virtual void CreateScreenGrabTexture(tScreenGrabHandle& handle, unsigned int width, unsigned int height);
     virtual void RemoveScreenGrabTexture(tScreenGrabHandle& handle);
+    virtual void TakeScreenGrab(const tScreenGrabHandle& handle);
     virtual void PlatformPurgeTextures();
     // cPS2GraphicsMan's own virtuals, slots 122 and 123: the PSP cPSPGraphicsMan also has a second
     // SetDisplayMode and GetDisplayMode. 123 finds the mode that has these properties (-1 if none).
@@ -379,8 +380,9 @@ public:
     /* 0x5A44 */ char Unknown5A44[0x8];
     /* 0x5A4C */ bool mDTV; // GetDTV returns it
     /* 0x5A50 */ unsigned int Unknown5A50; // the frame buffer's width in 64-pixel units (FRAME register)
-    /* 0x5A54 */ char Unknown5A54[0x8];
-    /* 0x5A5C */ int Unknown5A5C;
+    /* 0x5A54 */ int Unknown5A54; // the displayed picture's width in pixels (TakeScreenGrab copies it)
+    /* 0x5A58 */ int Unknown5A58; // its height
+    /* 0x5A5C */ int Unknown5A5C; // the displayed buffer's width in 64-pixel units
     /* 0x5A60 */ char Unknown5A60[0x14];
     /* 0x5A74 */ int Unknown5A74; // getCurrentFrameCount returns it
     /* 0x5A78 */ char Unknown5A78[0x8];
