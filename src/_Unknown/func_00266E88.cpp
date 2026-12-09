@@ -1,7 +1,6 @@
 #include "common.h"
+#include "dirtysock.h"
 #include "online/voipman.h"
-
-extern "C" void func_003F6B50(void); // a C function (src/_UnknownLib)
 
 INCLUDE_ASM("_Unknown/func_00266E88", func_00266E88__FPv);
 #ifdef SKIP_ASM

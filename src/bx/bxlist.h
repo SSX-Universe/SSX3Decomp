@@ -119,4 +119,17 @@ void _List_base<T, Alloc>::clear()
 
 #endif
 
+// Stand-ins for _List_base<T, BXAllocator> where T isn't known yet: the out-of-line clear copies
+// (func_00212788, func_00242E58, func_002670C8) take one. Same layout as _List_base: the allocator's word, then the
+// sentinel node.
+struct tUnknownListNode {
+    /* 0x0 */ tUnknownListNode* Next;
+    /* 0x4 */ tUnknownListNode* Prev;
+};
+
+struct tUnknownList {
+    /* 0x0 */ int Unknown00; // the allocator's word
+    /* 0x4 */ tUnknownListNode* Head; // the sentinel node
+};
+
 #endif /* BX_BXLIST_H */
