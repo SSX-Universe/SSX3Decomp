@@ -429,7 +429,10 @@ struct SNDGLOBALSTATE {
     /* 0x1EC */ int (*streamrestore)(); // PSP name; SNDSTRM_destroy clears it with the last stream
     /* 0x1F0 */ struct CHANPUB* chan; // PSP name; indexed by key (iSNDpatchkey)
     /* 0x1F4 */ struct BANKLIST* banklist; // indexed by bank handle
-    /* 0x1F8 */ char Unknown1F8[0x2C];
+    /* 0x1F8 */ short Unknown1F8; // func_003C35F8 compares it with 1
+    /* 0x1FA */ char Unknown1FA[2];
+    /* 0x1FC */ int Unknown1FC;
+    /* 0x200 */ char Unknown200[0x24];
     /* 0x224 */ unsigned char Unknown224; // copied into the reverb settings by func_003C3500
     /* 0x225 */ char Unknown225[3];
     /* 0x228 */ unsigned char Unknown228; // likewise
