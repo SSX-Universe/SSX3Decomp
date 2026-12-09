@@ -12160,6 +12160,7 @@ func_003AF010__FPi = 0x003AF010; //type:func
 func_003AF230__FP13tUnknownArrayUi = 0x003AF230; //type:func
 func_003AF258__FP16tUnknownKeyTableUi = 0x003AF258; //type:func
 func_003AF300__FPPcPUi = 0x003AF300; //type:func
+func_003AF560__FPPcPUiPi = 0x003AF560; //type:func
 func_003B03A8__FPii = 0x003B03A8; //type:func
 func_003B03B0__FPii = 0x003B03B0; //type:func
 func_003B03B8__FPii = 0x003B03B8; //type:func
