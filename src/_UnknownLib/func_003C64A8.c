@@ -3,28 +3,27 @@
 INCLUDE_ASM("_UnknownLib/func_003C64A8", func_003C64A8);
 #ifdef SKIP_ASM
 typedef struct {
-    unsigned int low;
-    unsigned int high;
+    unsigned int lo;
+    unsigned int hi;
 } tUnknownWord64;
 
-// Divides a 64-bit value by a 32-bit one, one bit at a time; the quotient is 32 bits (the high word of the
-// value must be below the divisor).
-unsigned int func_003C64A8(tUnknownWord64 value, unsigned int divisor)
+// Divides a 64-bit value by a 32-bit one, one bit at a time (SNDI_divide64); the quotient is 32 bits.
+unsigned int func_003C64A8(tUnknownWord64 x, unsigned int divisor)
 {
-    unsigned int low = value.low;
-    unsigned int remainder = value.high;
-    unsigned int quotient = 0;
-    unsigned int bit = low >> 31;
+    unsigned int lo, hi, quotient;
     int i;
+    lo = x.lo;
+    hi = x.hi;
+    quotient = 0;
     for (i = 31; i >= 0; i--) {
-        remainder = (remainder << 1) + bit;
+        hi <<= 1;
+        hi += lo >> 31;
         quotient <<= 1;
-        if (remainder >= divisor) {
-            remainder -= divisor;
+        lo <<= 1;
+        if (hi >= divisor) {
+            hi -= divisor;
             quotient++;
         }
-        low <<= 1;
-        bit = low >> 31;
     }
     return quotient;
 }
