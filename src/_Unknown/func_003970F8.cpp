@@ -1,3 +1,12 @@
 #include "common.h"
 
-INCLUDE_ASM("_Unknown/func_003970F8", func_003970F8);
+// Unnamed (src/_Unknown/func_00393048): its second argument is compared with 0xFFFF, the first is a flag.
+void func_00393048(int unknown1, int unknown2);
+
+INCLUDE_ASM("_Unknown/func_003970F8", func_003970F8__Fv);
+#ifdef SKIP_ASM
+void func_003970F8()
+{
+    func_00393048(1, 0xFFFF);
+}
+#endif
