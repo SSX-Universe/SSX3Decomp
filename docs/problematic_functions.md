@@ -350,7 +350,7 @@ Only the order of three stores differs. Retail: FlexNode (0xC of the new node), 
 versus body assignment of type, either statement order, member initialiser, assigning the fields after
 `new`, a local pointer, int/void* member types, a ctor that links itself, setter by reference.
 
-## tParticleEmitter::stepContinous (render/particle, 81.11%)
+## cBoostModifier::applyBoost (object/boostmodifier, 97.31%)
 `applyBoost__14cBoostModifierP6cBeing`, same behaviour: only the stack slots of the three vector temporaries
 differ. Tried: named locals and const references for each step, `t4Vector(...)` temporaries (which match
 applyDrag), one expression, and declaring the result first.

@@ -54,6 +54,55 @@ extern float D_004A3548;
 extern float D_004A354C;
 extern float D_004A3550;
 
+extern const char D_00482820[];
+cSSXAudio* gSSXAudio = 0;
+float D_004A3504 = 1.0f;
+float D_004A3508 = 1.0f;
+float D_004A350C = 1.0f;
+float D_004A3510 = 1.0f;
+float D_004A3514 = 1.0f;
+float D_004A3518 = 1.0f;
+float D_004A351C = 1.0f;
+float D_004A3520 = 1.0f;
+float D_004A3524 = 1.0f;
+float D_004A3528 = 1.0f;
+float D_004A352C = 1.0f;
+float D_004A3530 = 1.0f;
+float D_004A3534 = 1.0f;
+float D_004A3538 = 1.0f;
+float D_004A353C = 1.0f;
+float D_004A3540 = 1.0f;
+float D_004A3544 = 1.0f;
+float D_004A3548 = 1.0f;
+float D_004A354C = 1.0f;
+float D_004A3550 = 1.0f;
+const char* D_004A3554 = D_00482820 + 0x28;
+const char* D_004A3558 = D_00482820 + 0x40;
+const char* D_004A355C = D_00482820 + 0x58;
+const char* D_004A3560 = D_00482820 + 0x78;
+#ifndef SKIP_ASM
+// This unit's .sdata string literals, for its functions linked from asm.
+char D_004A3568[] = "CHAR";
+char D_004A3570[] = "GLOBAL";
+char D_004A3578[] = "FE";
+char D_004A3580[] = "MAIN";
+char D_004A3588[] = "%s%s%s";
+char D_004A3590[] = "data/";
+char D_004A3598[] = "charsel";
+char D_004A35A0[] = "WORLD";
+char D_004A35A8[] = "";
+char D_004A35B0[] = "BOARD";
+char D_004A35B8[] = "CROWD";
+char D_004A35C0[] = "AUX";
+char D_004A35C8[] = "TRICKY";
+char D_004A35D0[] = "LAND";
+char D_004A35D8[] = "MUSIC";
+char D_004A35E0[] = "DJ";
+char D_004A35E8[] = "PA";
+char D_004A35F0[] = "AMBIENT";
+char D_004A35F8[] = "TIME";
+#endif
+
 INCLUDE_ASM("sound/ssxAudio", StreamToDuckVolumeControl__Fi);
 #ifdef SKIP_ASM
 // The PSP build asserts on any stream other than 0.
@@ -76,12 +125,12 @@ extern const char* D_004A3554;
 // InGameLoad's crowd config file, "data/config/crowd.inf" (small data, unnamed).
 extern const char* D_004A3558;
 extern const char D_004828C0[]; // "BASEPATH"
-extern const char D_004A3570[];
-extern const char D_004A3578[];
-extern const char D_004A3580[];
-extern const char D_004A3588[];
-extern const char D_004A3590[];
-extern const char D_004A3598[];
+extern char D_004A3570[];
+extern char D_004A3578[];
+extern char D_004A3580[];
+extern char D_004A3588[];
+extern char D_004A3590[];
+extern char D_004A3598[];
 // The world painter regions of the three per-view queries.
 extern tWorldPainterRegionType D_004A5268;
 extern tWorldPainterRegionType D_004A5270;
@@ -115,7 +164,7 @@ void SSXAUDIO_DeInit()
 INCLUDE_ASM("sound/ssxAudio", __9cSSXAudioiii14eSOUNDDEF_MODE);
 #ifdef SKIP_ASM
 // "CHAR", the character speech stream's name (small data, unnamed).
-extern const char D_004A3568[];
+extern char D_004A3568[];
 
 cSSXAudio::cSSXAudio(int maxBanks, int numStreams, eSOUNDDEF_MODE mode)
     : cSoundSys(mode), cBankManager(maxBanks, mode), cStreamSys(maxBanks, numStreams, mode),

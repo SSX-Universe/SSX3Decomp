@@ -17,6 +17,13 @@ char D_004A3960[] = "PS2D";
 char D_004A3968[] = " ";
 #endif
 
+extern char D_004860A8[];
+char* D_004459F0[4] = {D_004860A8, D_004860A8, D_004860A8, 0};
+int D_00445A00[16] = {0x80, 0, 0, 0, 0, 0x80, 0, 0, 0, 0, 0x80, 0, 0x80, 0x80, 0x80, 0};
+float D_00445A40[12] = {0.5f, 0.5f, 0.5f, 0.0f, 0.0f, -0.4f, -0.1f, 0.0f, -0.5f, -0.5f, 0.5f, 0.0f};
+float D_00445A70[12] = {0.48f, 0.48f, 0.03f, 0.0f, 0.5f, 0.33f, 0.2f, 0.0f, 0.14f, 0.14f, 0.38f, 0.0f};
+float D_00445AA0[4] = {0.5f, 0.5f, 0.5f, 0.0f};
+
 INCLUDE_ASM("util/bxps2memcard", func_002C4210__11cPS2MemCard);
 #ifdef SKIP_ASM
 // Starts listing the save directory (up to 6 entries).

@@ -31,6 +31,50 @@
 #include "online/setupman.h"
 #include <string.h>
 
+signed char D_004A1690[8] = { 0, 3, 4, 5, 7, 8, 11, 14 };
+signed char D_004A1698[8] = { 0, 3, 4, 5, 7, 8, 11, 14 };
+signed char D_004A16A0[8] = { 0, 3, 4, 5, 7, 8, 11, 14 };
+#ifndef SKIP_ASM
+// This unit's .sdata string literals, for its functions linked from asm.
+char D_004A16A8[] = "0b";
+char D_004A16B0[] = "0t";
+char D_004A16B8[] = "90%";
+char D_004A16C0[] = "80%";
+char D_004A16C8[] = "70%";
+char D_004A16D0[] = "60%";
+char D_004A16D8[] = "10s";
+char D_004A16E0[] = "5s";
+char D_004A16E8[] = "3s";
+char D_004A16F0[] = "-3s";
+char D_004A16F8[] = "-5s";
+char D_004A1700[] = "-10s";
+char D_004A1708[] = "normal";
+#endif
+signed char D_004A1710[8] = { 0, 1, 2, 3, 4, 5, 0, 0 };
+signed char D_004A1718[8] = { 1, 2, 3, 4, 5, 6, 7, 0 };
+signed char D_004A1720[8] = { 1, 2, 3, 4, 5, 6, 7, 0 };
+signed char D_004A1728[8] = { 1, 2, 3, 4, 5, 6, 7, 0 };
+signed char D_004A1730[8] = { 1, 2, 3, 4, 5, 0, 0, 0 };
+signed char D_004A1738[8] = { 1, 2, 3, 4, 5, 6, 7, 0 };
+#ifndef SKIP_ASM
+// This unit's .sdata string literals, for its functions linked from asm.
+char D_004A1740[] = "w11";
+char D_004A1748[] = "w21";
+char D_004A1750[] = "box1";
+char D_004A1758[] = "15s";
+char D_004A1760[] = "20s";
+char D_004A1768[] = "3000";
+char D_004A1770[] = "5000";
+char D_004A1778[] = "10000";
+char D_004A1780[] = "15000";
+char D_004A1788[] = "11";
+char D_004A1790[] = "wait 1";
+char D_004A1798[] = "wait 2";
+char D_004A17A0[] = "1Menu";
+char D_004A17A8[] = "2Menu";
+char D_004A17B0[] = "21";
+#endif
+
 INCLUDE_RODATA("fe/festateruleselect", D_0045FA80);
 
 INCLUDE_RODATA("fe/festateruleselect", D_0045FA90);

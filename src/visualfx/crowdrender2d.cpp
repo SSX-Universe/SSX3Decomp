@@ -10,6 +10,17 @@
 // cCrowdRender2D/cCrowdAnim2D methods; see docs/unnamed_symbols.md). They take the object as a plain pointer
 // until the class is known.
 
+// The one texture set: 16 shape names, the located shapes (zero) and texture IDs (-1) filled in by func_002DB748.
+tUnknownCrowdTexSet D_00445D38[1] = {{0, 16, {"an00", "an01", "an02", "an03", "an04", "an05", "an06", "an07", "an08", "an09", "an10", "an11", "an12", "an13", "an14", "an15"}, {0}, {-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1}}};
+// One step of a crowd animation's state change (no source name).
+struct tUnknownCrowdAnimStep {
+    int Set;      // the texture set to change to
+    int PlayType; // how to play it
+    int When;     // 0: at the first frame, 1: at the last frame, 2: at once
+};
+tUnknownCrowdAnimStep D_00445E10[1] = {{0, 4, 3}}; // the next 4 bytes are alignment padding
+int D_00445E20[4] = {0}; // each state's first step
+
 INCLUDE_ASM("visualfx/crowdrender2d", func_002DB6D8__FPv);
 #ifdef SKIP_ASM
 void* func_002DB6D8(void* object)
@@ -84,7 +95,7 @@ void* func_002DB9C8(void* memory, void* data)
     anim->Unknown08 = 4;
     anim->Unknown04 = 0;
     anim->Unknown0C = 0;
-    anim->Unknown10 = D_00445DD0[0];
+    anim->Unknown10 = D_00445D38[0].Unknown98[0];
     anim->Unknown00 = 0;
     anim->Unknown18 = cAppMan::TheAppMan->Tick;
     anim->Unknown14 = 3;
@@ -148,15 +159,6 @@ int func_002DBA08(void* object, int frame, int numFrames, eAnimPlayType* playTyp
 
 INCLUDE_ASM("visualfx/crowdrender2d", func_002DBAC0__FPv);
 #ifdef SKIP_ASM
-// One step of a crowd animation's state change (no source name).
-struct tUnknownCrowdAnimStep {
-    int Set;      // the texture set to change to
-    int PlayType; // how to play it
-    int When;     // 0: at the first frame, 1: at the last frame, 2: at once
-};
-extern tUnknownCrowdAnimStep D_00445E10[];
-extern int D_00445E20[]; // each state's first step
-
 // Advances a crowd animation: after its interval, steps the frame, changing to the state's texture set when
 // the step allows it.
 void func_002DBAC0(void* object)

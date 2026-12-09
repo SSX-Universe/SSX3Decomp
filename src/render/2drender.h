@@ -13,6 +13,6 @@ public:
 };
 
 // The 2D renderer (small data; its name isn't known).
-extern c2DRender* D_004A28AC;
+extern c2DRender* G2D;
 
 #endif /* RENDER_2DRENDER_H */

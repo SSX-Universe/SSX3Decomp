@@ -48,7 +48,7 @@ void func_002668E8(void* object);
 // Set when the command line turns the HUD off.
 
 // The 2D renderer object (one byte; created here, its class isn't named yet).
-extern void* D_004A28AC;
+extern void* G2D;
 // The load icon's embedded shape file.
 extern char D_0047AB40[];
 // "load", in retail small data (shared, so not a literal here).
@@ -153,7 +153,7 @@ void cSSXApp::init(int argc, char** argv)
     cGraphicsMan::TheGraphicsMan->Init();
     cLightMan::construct();
     cBezierMan::construct();
-    D_004A28AC = new ("2DRender", 0, 0) char;
+    G2D = new ("2DRender", 0, 0) char;
     for (int i = 0; i < 2; i++) {
         InputPads[i] = new ("InputPad", 0, 0) cInputPad;
     }

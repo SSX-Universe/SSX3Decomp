@@ -23,8 +23,21 @@
 
 #ifdef SKIP_ASM
 void func_00369FF0();
-extern tDisplayMode D_0044B440[8]; // the PS2 display modes (EnumerateDisplayModes)
 #endif
+
+// The PS2 display modes (EnumerateDisplayModes names them at startup).
+tDisplayMode D_0044B440[8] = {
+    { {0}, 0x200, 0x1C0, 0x200, 0x1C0, 1, 0, 0x31, 1, 0 },
+    { {0}, 0x200, 0x1C0, 0x200, 0x1C0, 1, 1, 0x31, 1, 0 },
+    { {0}, 0x200, 0x1C0, 0x200, 0x1C0, 2, 0, 0x31, 1, 0 },
+    { {0}, 0x200, 0x1C0, 0x200, 0x1C0, 2, 1, 0x31, 1, 0 },
+    { {0}, 0x280, 0x1C0, 0x200, 0x1C0, 1, 0, 0x31, 0, 1 },
+    { {0}, 0x280, 0x1C0, 0x200, 0x1C0, 1, 1, 0x31, 0, 1 },
+    { {0}, 0x280, 0x1C0, 0x200, 0x1C0, 2, 0, 0x31, 0, 1 },
+    { {0}, 0x280, 0x1C0, 0x200, 0x1C0, 2, 1, 0x31, 0, 1 },
+};
+int D_0044B960[24] = {0}; // unreferenced zeros after the modes
+unsigned int D_0044B9C0[4] = {0x6008000, 0, 0, 0};
 
 INCLUDE_ASM("render/ps2graphicsman", Init__15cPS2GraphicsMan);
 

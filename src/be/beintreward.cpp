@@ -1127,7 +1127,7 @@ void cBERewardInterface::clearUserAwards() const
     int profile = 0;
     int character = cBELibrary::getCharacterID(cBELibrary::getRiderIndex(profile));
 
-    D_004A1260 = calculateNextEarningsLevel(profile, character);
+    gNextEarningsLimit = calculateNextEarningsLevel(profile, character);
     for (int peak = 0; peak < 3; peak++) {
         gNextCollectiblesLimit[peak] = calculateNextCollectiblesLevel(profile, character, peak);
     }
@@ -1431,14 +1431,14 @@ void cBERewardInterface::awardUserCash(int profile, int character, unsigned int 
 {
     cBEEconInterface* econ = static_cast<cBEEconInterface*>(cBE::getBE()->getInterface(kInt_Economy));
     cBELibrary::userAwards.mCash += cash;
-    if (D_004A1260 != 0
-        && econ->getTotalMoneyEarned(profile, static_cast<eBECharacters>(character)) + cash >= D_004A1260) {
+    if (gNextEarningsLimit != 0
+        && econ->getTotalMoneyEarned(profile, static_cast<eBECharacters>(character)) + cash >= gNextEarningsLimit) {
         bool owned[3];
         for (int i = 0; i < 3; i++) {
             owned[i] = isTrophyOwned(profile, character, i, kTROPHY_EARNINGS);
         }
         econ->addMoney(profile, character, cash);
-        D_004A1260 = calculateNextEarningsLevel(profile, character);
+        gNextEarningsLimit = calculateNextEarningsLevel(profile, character);
         for (int peak = 0; peak < 3; peak++) {
             if (!owned[peak] && isTrophyOwned(profile, character, peak, kTROPHY_EARNINGS)) {
                 awardUserTrophy(profile, character, static_cast<eBEPeakID>(peak), kTROPHY_EARNINGS);

@@ -26309,11 +26309,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `func_002DB6D8(void*)` | Matching | 100.00% | 40 |
+| `func_002DB748(tUnknownCrowdRender2D*)` | Matching | 99.99% | 328 |
 | `func_002DB9C8(void *, void *)` | Matching | 99.94% | 64 |
 | `func_002DBA08(void*, int, int, eAnimPlayType*)` | Matching | 99.78% | 184 |
-| `func_002DB748(tUnknownCrowdRender2D*)` | Matching | 99.74% | 328 |
 | `func_002DBAC0(void*)` | Matching | 99.32% | 592 |
-| `func_002DB890(tUnknownCrowdRender2D*)` | Matching | 98.13% | 240 |
+| `func_002DB890(tUnknownCrowdRender2D*)` | Matching | 98.30% | 240 |
 | `func_002DB700(void*, int)` | Matching | 94.44% | 72 |
 | `func_002DB980(void*)` | Matching | 94.44% | 72 |
 

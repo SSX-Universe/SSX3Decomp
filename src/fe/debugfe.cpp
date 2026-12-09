@@ -1998,10 +1998,10 @@ void cHeartBeat::draw(int textureId)
     for (int i = 1; i < 64; i++) {
         const t2Vector& point = History[(HistoryIdx + i) % 64];
         float t = i / 64.0f;
-        D_004A28AC->drawRect(point - 0.5f * size, point + 0.5f * size,
+        G2D->drawRect(point - 0.5f * size, point + 0.5f * size,
                              tARGB(t * t * 0.15f, 0.5f, t * 0.2f + 0.3f, t * (t * 0.5f)), 0.0f);
     }
-    D_004A28AC->drawRect(History[HistoryIdx] - size, History[HistoryIdx] + size, tARGB(0.5f, 0.25f, 0.25f, 0.5f), 0.0f);
+    G2D->drawRect(History[HistoryIdx] - size, History[HistoryIdx] + size, tARGB(0.5f, 0.25f, 0.25f, 0.5f), 0.0f);
 }
 #endif
 

@@ -159,7 +159,7 @@ int cFadeScreen::drawFade()
         cGraphicsMan::TheGraphicsMan->SetDrawLayer(31);
         cGraphicsMan::TheGraphicsMan->SetPixelTest(2, 0, 0);
         float alpha = bracket(0.0f, FadeTimer * 5.0f, 1.0f);
-        D_004A28AC->drawRect(t2Vector(-1.0f, -1.0f), t2Vector(1.0f, 1.0f), tARGB(alpha, 0.0f, 0.0f, 0.0f), 0.0f);
+        G2D->drawRect(t2Vector(-1.0f, -1.0f), t2Vector(1.0f, 1.0f), tARGB(alpha, 0.0f, 0.0f, 0.0f), 0.0f);
         cGraphicsMan::TheGraphicsMan->PopDrawState();
         return alpha >= 1.0f;
     }
