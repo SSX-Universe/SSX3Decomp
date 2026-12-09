@@ -11982,6 +11982,7 @@ GetFirstFrame__Q24RCMP11PspAvPlayerUii = 0x003AE450; //type:func
 GetFrame__Q24RCMP11PspAvPlayerf = 0x003AE6C8; //type:func
 IsTimeForDecode__Q24RCMP11PspAvPlayer = 0x003AE780; //type:func
 IsAudioFinished__Q24RCMP11PspAvPlayer = 0x003AE860; //type:func
+SetSpeed__Q24RCMP11PspAvPlayerUi = 0x003AE888; //type:func
 Pause__Q24RCMP11PspAvPlayer = 0x003AE938; //type:func
 UnPause__Q24RCMP11PspAvPlayer = 0x003AE958; //type:func
 __Q24RCMP11RCMP_SYSTEM = 0x003B0410; //type:func
