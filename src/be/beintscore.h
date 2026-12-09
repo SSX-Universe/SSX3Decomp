@@ -82,6 +82,8 @@ public:
     int func_00155130(int index);
     const char* func_00155190(int index);
     const char* func_00155208(int index);
+    // Stores a medal in the rider's character's record for an event at a location (devvy: setBestMedalOnTrack).
+    void func_001559A8(int rider, eBELocationID location, eBEGameEvent gameEvent, int medal);
 };
 
 
