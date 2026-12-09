@@ -30,6 +30,15 @@ struct sTextureState {
             m_texid[i] = -1;
         }
     }
+    // PSP names: the default ids (none) that SetDefaults copies, set up by the graphics manager's constructor.
+    static sTextureState s_defaultTextureState;
+    static void initDefaults()
+    {
+        for (unsigned int i = 0; i < 2; i++) {
+            s_defaultTextureState.m_texid[i] = -1;
+        }
+    }
+    void SetDefaults() { *this = s_defaultTextureState; }
 
     /* 0x0 */ short m_texid[2];
 };
@@ -101,6 +110,58 @@ struct sDrawState {
     void alphaSortRef(unsigned int ref) { Unknown8 = (Unknown8 & ~0x1FFFFC00) | ((ref << 10) & 0x1FFFFC00); }
     // The first word's bits 2-3.
     void textureClampMode(int mode) { Unknown0[0] = (Unknown0[0] & ~0xC) | ((mode << 2) & 0xC); }
+
+    // Per-context settings (PSP names; the PS2 has two contexts): the blend mode in the second word's bits
+    // 2-6 and 7-11, the fixed alpha in the first word's bits 12-19 and 20-27, the clamp mode in its bits 2-3
+    // and 4-5.
+    void blendMode(int mode, unsigned int context)
+    {
+        int shift = context * 5 + 2;
+        Unknown0[1] = (Unknown0[1] & ~(0x1F << shift)) | ((mode << shift) & (0x1F << shift));
+    }
+    void alphaFix(int alpha, unsigned int context)
+    {
+        int shift = context * 8 + 12;
+        Unknown0[0] = (Unknown0[0] & ~(0xFF << shift)) | ((alpha << shift) & (0xFF << shift));
+    }
+    void clampMode(int mode, unsigned int context)
+    {
+        int shift = context * 2 + 2;
+        Unknown0[0] = (Unknown0[0] & ~(3 << shift)) | ((mode << shift) & (3 << shift));
+    }
+    sTextureState& textureState() { return m_textureState; } // PSP name
+    void viewport(int index) { Unknown8 = (Unknown8 & ~0x1F) | (index & 0x1F); } // PSP name
+    // Fields that the defaults clear but nothing decompiled reads yet (descriptive names).
+    void clearUnknown0Bits0() { Unknown0[0] &= ~0x3; }
+    void clearUnknown0Bits6() { Unknown0[0] &= ~0x3C0; }
+    void clearUnknown0Bits10() { Unknown0[0] &= ~0xC00; }
+    void clearUnknownC() { UnknownC &= 0xC0000000; }
+
+    // PSP names: the defaults every draw state starts from, set up by the graphics manager's constructor.
+    static void initDefaults()
+    {
+        memset(&s_defaultDrawState, 0, 0x10);
+        s_defaultDrawState.depthTestMode(1);
+        s_defaultDrawState.depthMaskMode(0);
+        s_defaultDrawState.alphaTestMode(3);
+        s_defaultDrawState.alphaTestRef(0);
+        s_defaultDrawState.alphaSortMode(0);
+        s_defaultDrawState.setDrawLayer(4); // the game layer (9 in the PSP's eGMDrawLayer)
+        s_defaultDrawState.viewport(0);
+        s_defaultDrawState.clearUnknown0Bits0();
+        s_defaultDrawState.clearUnknown0Bits10();
+        s_defaultDrawState.clearUnknown0Bits6();
+        s_defaultDrawState.clearUnknownC();
+        for (unsigned int i = 0; i < 2; i++) {
+            s_defaultDrawState.blendMode(5, i);
+            s_defaultDrawState.alphaFix(0, i);
+        }
+        for (unsigned int i = 0; i < 2; i++) {
+            s_defaultDrawState.clampMode(0, i);
+        }
+        s_defaultDrawState.textureState().SetDefaults();
+    }
+    void SetDefaults() { *this = s_defaultDrawState; }
 
     /* 0x0 */ int Unknown0[2];
     /* 0x8 */ int Unknown8; // bits 0-4: the scissor index (cPS2GraphicsMan::AddDMAToWorld); bits 5-9: the draw layer
@@ -403,7 +464,7 @@ public:
     virtual void SetActiveDrawState(const sDrawState& state) {} // slot 62 (PSP name)
     virtual void UnknownVirtual63();
     // slot 64 (PSP name): the draw state last sent to the GS
-    virtual const sDrawState* ActiveDrawState() const { return reinterpret_cast<const sDrawState*>(m_activeDrawState); }
+    virtual const sDrawState* ActiveDrawState() const { return &m_activeDrawState; }
     virtual void SetActiveTexture(int textureId, unsigned int stage) {} // slot 65 (PSP name and order)
     virtual void ClearProjTextures() {} // slot 66 (July 17 prototype name)
     // slot 67 (PSP name): adds one projected texture's position, two matrices and values.
@@ -616,8 +677,10 @@ public:
     /* 0xE80 */ int mNumTexRefs;
     /* 0xE84 */ sDrawState* m_pCurrentDrawState; // the top of the draw state stack
     /* 0xE88 */ sDrawState m_drawStateStack[4];
-    /* 0xED8 */ int m_activeDrawState[6]; // the sDrawState last sent to the GS (constructed elsewhere, so raw words)
-    /* 0xEF0 */ char UnknownEF0[0x14];
+    /* 0xED8 */ sDrawState m_activeDrawState; // the draw state last sent to the GS
+    /* 0xEEC */ sTextureState* m_pCurrentTextureState; // PSP names
+    /* 0xEF0 */ sTextureState m_textureStateStack[4];
+    /* 0xF00 */ sTextureState m_activeTextureState;
     /* 0xF04 */ tARGB m_constantColours[2]; // PSP names
     /* 0xF24 */ tARGB m_lastConstantColours[2];
     /* 0xF44 */ bool mSkipNextPageFlip; // PSP name (0xF50 there, also just before m_blendedMatrixHistory)
