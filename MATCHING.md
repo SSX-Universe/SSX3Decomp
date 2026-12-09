@@ -11,12 +11,12 @@ Snapshot as of 2026-12-10.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 13,128 | 93.34% |
-| Partial | 406 | 2.89% |
-| Not started | 531 | 3.78% |
+| Matching | 13,132 | 93.37% |
+| Partial | 407 | 2.89% |
+| Not started | 526 | 3.74% |
 | **Total** | **14,065** | |
 
-Code matched: 2,259,208 of 3,138,796 bytes (71.98%).
+Code matched: 2,259,536 of 3,138,796 bytes (71.99%).
 
 Not counted above: 1,041 functions (194,708 bytes) in asm segments with no source file. They are the Sony SDK libraries, the toolchain's libc and libgcc, and hand-written assembly, which stay asm (see the roadmap in AGENTS.md).
 
@@ -897,6 +897,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_002AE020` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002AE048` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002AE100` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_002AE138` | 0 | 1 | 0 | 1 |
 | `_Unknown/func_002AE188` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002AE1B8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002AE1F0` | 1 | 0 | 0 | 1 |
@@ -912,10 +913,13 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_002AEA38` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002AEAA8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002AEB40` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_002AEBD0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002AEC28` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002AF2F0` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_002AF370` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002AF3B8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002AF3F0` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_002AF428` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002AF480` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002AF4B0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002AF4E0` | 1 | 0 | 0 | 1 |
@@ -1139,6 +1143,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_003A6020` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003A6028` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003A6030` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_003A6038` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003A6088` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003A60D8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003A65D8` | 1 | 0 | 0 | 1 |
@@ -3735,7 +3740,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_002AE138`
 
-0 matching, 0 partial, 1 not started (1 total)
+0 matching, 1 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `func_002AE138(tUnknownPathPlayer*)` | Partial | 85.00% | 80 |
 
 ### `_Unknown/func_002AE188`
 
@@ -3867,7 +3876,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_002AEBD0`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `func_002AEBD0(int)` | Matching | 95.45% | 88 |
 
 ### `_Unknown/func_002AEC28`
 
@@ -3895,7 +3908,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_002AF370`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `func_002AF370()` | Matching | 94.44% | 72 |
 
 ### `_Unknown/func_002AF3B8`
 
@@ -3915,7 +3932,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_002AF428`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `func_002AF428(int)` | Matching | 95.45% | 88 |
 
 ### `_Unknown/func_002AF480`
 
@@ -6159,7 +6180,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_003A6038`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `func_003A6038(cUIScrollBar*, char*)` | Matching | 100.00% | 80 |
 
 ### `_Unknown/func_003A6088`
 
