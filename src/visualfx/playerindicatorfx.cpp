@@ -74,7 +74,7 @@ static inline void makebxvert(tUnknownMenuVertex& vert, const t4Vector& pos, con
 
 INCLUDE_ASM("visualfx/playerindicatorfx", render__18cPlayerIndicatorFX);
 #ifdef SKIP_ASM
-// Draws the beam over a player's head. 99.63%: register choice only; see docs/problematic_functions.md.
+// Draws the beam over a player's head.
 void cPlayerIndicatorFX::render()
 {
     bool show = false;
@@ -112,7 +112,8 @@ void cPlayerIndicatorFX::render()
     const t4Matrix* view = &cGraphicsMan::TheGraphicsMan->GetView();
     t4Vector right(view->Unknown00[0][0], view->Unknown00[1][0], view->Unknown00[2][0], 0.0f);
     t4Vector up(view->Unknown00[0][1], view->Unknown00[1][1], view->Unknown00[2][1], 0.0f);
-    const t4Vector& head = AnimModel->SkelMatrices[HeadSkelIndex].getOffset();
+    const t4Matrix& headMatrix = AnimModel->SkelMatrices[HeadSkelIndex];
+    const t4Vector& head = headMatrix.getOffset();
     t4Vector tip = head + up * 20260.0f;
     t4Vector mid = head + up * 20130.0f;
     t4Vector top = head + up * 130.0f;
