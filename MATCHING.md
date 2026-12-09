@@ -11,12 +11,12 @@ Snapshot as of 2026-12-09.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 12,664 | 83.83% |
+| Matching | 12,665 | 83.84% |
 | Partial | 373 | 2.47% |
-| Not started | 2,069 | 13.70% |
+| Not started | 2,068 | 13.69% |
 | **Total** | **15,106** | |
 
-Code matched: 2,154,400 of 3,333,504 bytes (64.63%).
+Code matched: 2,154,896 of 3,333,504 bytes (64.64%).
 
 ## Per-file summary
 
@@ -371,6 +371,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `input/inputmap` | 9 | 0 | 0 | 9 |
 | `intersect/overlaplist` | 5 | 4 | 0 | 9 |
 | `object/spline3d` | 9 | 0 | 0 | 9 |
+| `render/bxps2ds` | 6 | 3 | 6 | 15 |
 | `scripter/scriptobjcam` | 9 | 0 | 1 | 10 |
 | `scripter/videngine` | 9 | 0 | 0 | 9 |
 | `sound/asyncsys` | 9 | 0 | 0 | 9 |
@@ -401,7 +402,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `object/railmannode` | 8 | 0 | 0 | 8 |
 | `object/texflipmodifier` | 8 | 0 | 0 | 8 |
 | `realcore/std/cmn/ustrcore` | 8 | 0 | 0 | 8 |
-| `render/bxps2ds` | 5 | 3 | 7 | 15 |
 | `scripter/scanimmgr` | 8 | 0 | 0 | 8 |
 | `scripter/scriptobj` | 8 | 0 | 0 | 8 |
 | `scripter/scriptobjtransition` | 8 | 0 | 0 | 8 |
@@ -22129,7 +22129,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `render/bxps2ds`
 
-5 matching, 3 partial, 7 not started (15 total)
+6 matching, 3 partial, 6 not started (15 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -22137,6 +22137,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `tUnknownGSPacket::func_003625C0(int, int)` | Matching | 100.00% | 160 |
 | `tUnknownGSPacket::func_00362660(int, int, int, int)` | Matching | 100.00% | 120 |
 | `tUnknownDMAChainer::func_00362978(unsigned int, unsigned int)` | Matching | 100.00% | 64 |
+| `cPS2DeferManager::func_00364050` | Matching | 99.99% | 496 |
 | `cPS2DeferManager::func_00362CC8` | Matching | 99.99% | 288 |
 | `cPS2DeferManager::func_00363490(unsigned long **, unsigned int *, char **, char **)` | Partial | 95.38% | 1936 |
 | `tUnknownGSPacket::func_003626D8(int, int, int, int)` | Partial | 92.79% | 208 |
