@@ -569,7 +569,7 @@ extern char D_12B0[];
 extern char D_12B8[];
 extern int D_004A4380;
 
-// 74.88%, see docs/problematic_functions.md.
+// 84.50%: register allocation; see docs/problematic_functions.md.
 // Draws a strip of menu vertices in packets of at most 0x48, each overlapping the last by two.
 void cPS2GraphicsMan::func_00379860(int numVertices, const tUnknownMenuVertex* vertices)
 {
@@ -592,9 +592,8 @@ void cPS2GraphicsMan::func_00379860(int numVertices, const tUnknownMenuVertex* v
     tUnknownScratchpadRing* ring = D_004A4474;
     unsigned long* start = VifPtr;
     char* out = ring->func_0038F460(reinterpret_cast<char*>(VifPtr), -1, 0);
-    char* limit = out + ring->DefaultSize * 16;
-    unsigned long gifTag = (static_cast<unsigned long>(gsReg0) << 47) | (0x8000UL << 31);
-    unsigned long mscal = static_cast<unsigned long>(microAddr | 0x14000000) << 32;
+    int size = ring->DefaultSize * 16;
+    char* limit = out + size;
     while (numVertices >= 3) {
         int n = numVertices < 0x49 ? numVertices : 0x48;
         int quads = n * 3;
@@ -602,32 +601,32 @@ void cPS2GraphicsMan::func_00379860(int numVertices, const tUnknownMenuVertex* v
         if (!(out + (quads + 5) * 16 < limit)) {
             VifPtr = reinterpret_cast<unsigned long*>(ring->func_0038F668(out, 4));
             out = ring->func_0038F460(reinterpret_cast<char*>(VifPtr), -1, 0);
-            limit = out + ring->DefaultSize * 16;
+            limit = out + size;
         }
         unsigned long* q = reinterpret_cast<unsigned long*>(out);
         q[0] = (quads + 4) | 0x10000000;
         q[1] = 0;
         q[2] = 0;
         q[3] = static_cast<unsigned long>(((quads + 2) << 16) | 0x6C008000) << 32;
-        q[4] = (n | 0x8000) | gifTag | (0xC000UL << 46);
+        q[4] = (n | 0x8000) | (static_cast<unsigned long>(gsReg0) << 47) | (0x8000UL << 31) | (0xC000UL << 46);
         q[5] = tag;
-        q[6] = quads;
+        q[6] = static_cast<long>(n) * 3;
         q[7] = 0;
         q += 8;
         tUnknownMenuVertex* dst = reinterpret_cast<tUnknownMenuVertex*>(q);
-        for (int i = 0; i < n; i++) {
-            dst[i] = vertices[i];
+        int count = n;
+        while (count--) {
+            *dst++ = *vertices++;
         }
-        q += quads * 2;
-        vertices = reinterpret_cast<const tUnknownMenuVertex*>(reinterpret_cast<const char*>(vertices) + n * 0x30 - 0x60);
+        q = reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(q) + n * 0x30);
+        vertices -= 2;
         numVertices += 2;
         q[0] = 0;
-        q[1] = mscal;
+        q[1] = static_cast<unsigned long>(microAddr | 0x14000000) << 32;
         out = reinterpret_cast<char*>(q + 2);
     }
     VifPtr = reinterpret_cast<unsigned long*>(ring->func_0038F668(out, 4));
     AddDMAToWorld(start, VifPtr, false);
-    VifPtr += 2;
     m_pCurrentDrawState->Unknown0[0] &= ~0x3C0;
     m_pCurrentDrawState->UnknownC &= 0xC0000000;
 }
