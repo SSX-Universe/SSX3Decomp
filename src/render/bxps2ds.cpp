@@ -171,7 +171,7 @@ void tUnknownGSPacket::func_00362660(int zbp, int psm, int zmsk, int context)
 
 INCLUDE_ASM("render/bxps2ds", func_003626D8__16tUnknownGSPacketiiii);
 #ifdef SKIP_ASM
-// Not matching: same behaviour, different registers (see docs/problematic_functions.md).
+// Appends a TEST register write (alpha test and depth test) to the packet: context 1 selects TEST_2, else TEST_1.
 void tUnknownGSPacket::func_003626D8(int depthTest, int alphaTest, int aref, int context)
 {
     int reg;
@@ -188,24 +188,27 @@ void tUnknownGSPacket::func_003626D8(int depthTest, int alphaTest, int aref, int
     }
     int atst;
     switch (alphaTest) {
+    case 0:
+    case 1:
+        atst = 1;
+        break;
     case 2:
         atst = 2;
         break;
     case 3:
         atst = 6;
         break;
-    case 1:
     default:
         atst = 1;
         break;
     }
     int ztst = 1;
     switch (depthTest) {
-    case 0:
-        ztst = 3;
-        break;
     case 1:
         ztst = 2;
+        break;
+    case 0:
+        ztst = 3;
         break;
     case 2:
         break;
