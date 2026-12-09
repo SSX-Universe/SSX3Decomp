@@ -15117,3 +15117,6 @@ _10cAvalanche$m_activeAvalanches = 0x00538938; // size:0x1C0
 _7cMemMan$m_mutex = 0x00538B00;
 _11cGarbageMan$mCan = 0x0053AB40; // size:0x10
 gTexUsage = 0x0053AB80; // size:0x3E80 descriptive. The 2000 per-texture usage records of frame and count, cleared and invalidated by the texture manager
+D_004A2760 = 0x004A2760; // size:0x4
+D_004C8BC8 = 0x004C8BC8; // size:0x90
+_vt$14cSplashToggles = 0x004882B0;
