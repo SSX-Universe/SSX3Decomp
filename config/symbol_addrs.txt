@@ -14914,6 +14914,7 @@ _8t4Vector$Origin = 0x004FF130; // size:0x10 descriptive
 _8t4Vector$XAxis = 0x004FF140; // size:0x10 descriptive
 _8t4Vector$YAxis = 0x004FF150; // descriptive
 _8t4Vector$ZAxis = 0x004FF160; // size:0x10 descriptive
+_8t3Matrix$Identity = 0x004FF170; // size:0x24
 _8t4Matrix$Identity = 0x004FF1A0; // size:0x40 descriptive
 _5tquat$Identity = 0x004FF220; // size:0x10
 _5tPose$Identity = 0x004FF230; // size:0x20

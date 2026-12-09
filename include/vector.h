@@ -725,6 +725,9 @@ struct tBoundBox {
 
 // A 3x3 matrix (PSP t3Matrix / t3mat). Size 0x24.
 struct t3Matrix {
+    static const t3Matrix Identity; // PSP name (t3mat::Identity)
+    // A copy of Identity (PSP name).
+    void setIdentity() { *this = Identity; }
     float* operator[](int row) { return m[row]; }
     const float* operator[](int row) const { return m[row]; }
     // The matrix times the x, y and z of v; w is passed through (PSP: t3mat::operator*(const t4vect&)).
@@ -781,6 +784,24 @@ struct t3Matrix {
         m[2][2] *= scale;
         return *this;
     }
+    // Multiplies in place: *this = *this * o (PSP: t3mat::operator*=(const t3mat&)).
+    t3Matrix& operator*=(const t3Matrix& o)
+    {
+        t3Matrix t = *this;
+        m[0][0] = t.m[0][0] * o.m[0][0] + t.m[1][0] * o.m[0][1] + t.m[2][0] * o.m[0][2];
+        m[1][0] = t.m[0][0] * o.m[1][0] + t.m[1][0] * o.m[1][1] + t.m[2][0] * o.m[1][2];
+        m[2][0] = t.m[0][0] * o.m[2][0] + t.m[1][0] * o.m[2][1] + t.m[2][0] * o.m[2][2];
+        m[0][1] = t.m[0][1] * o.m[0][0] + t.m[1][1] * o.m[0][1] + t.m[2][1] * o.m[0][2];
+        m[1][1] = t.m[0][1] * o.m[1][0] + t.m[1][1] * o.m[1][1] + t.m[2][1] * o.m[1][2];
+        m[2][1] = t.m[0][1] * o.m[2][0] + t.m[1][1] * o.m[2][1] + t.m[2][1] * o.m[2][2];
+        m[0][2] = t.m[0][2] * o.m[0][0] + t.m[1][2] * o.m[0][1] + t.m[2][2] * o.m[0][2];
+        m[1][2] = t.m[0][2] * o.m[1][0] + t.m[1][2] * o.m[1][1] + t.m[2][2] * o.m[1][2];
+        m[2][2] = t.m[0][2] * o.m[2][0] + t.m[1][2] * o.m[2][1] + t.m[2][2] * o.m[2][2];
+        return *this;
+    }
+    // Rotation by angle radians about axis (PSP names: t3mat::setRotation and t3mat::rotate). Defined in eamath.h.
+    inline void setRotation(const t3Vector& axis, float angle);
+    inline void rotate(const t3Vector& axis, float angle);
     // Swaps rows and columns (PSP name).
     void transpose()
     {
