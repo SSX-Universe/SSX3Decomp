@@ -74,12 +74,13 @@ int DirtyDnasStop(void* result)
 
 INCLUDE_ASM("dirtysock/dirtydnas", DirtyDnasExecute);
 #ifdef SKIP_ASM
-// 99.1%: s1/s2 swapped (callback and the constant 1), see docs/problematic_functions.md
 int DirtyDnasExecute(struct tUnknownDNASParam* param, void* result, int (*callback)(void* context), void* context)
 {
+    int none;
     _DirtyDnasRelInit(param, 0x1020000);
-    while (_DirtyDnasRelUpdt(callback(context) == 0) == 1) {
-    }
+    none = 0;
+    do {
+    } while (_DirtyDnasRelUpdt(callback(context) == none) == 1);
     return _DirtyDnasRelExit(result);
 }
 #endif
