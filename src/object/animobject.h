@@ -1,6 +1,8 @@
 #ifndef OBJECT_ANIMOBJECT_H
 #define OBJECT_ANIMOBJECT_H
 
+#pragma interface
+
 #include "common.h"
 #include "wscript/wscriptnulltype.h"
 #include "object/animnode.h"
@@ -94,5 +96,34 @@ public:
     void updateOscillate();
     void updateOnce();
 };
+
+// Inline bodies (their out-of-line copies are in inline/animobject_361150).
+// The saved state is the cAnimObjectNodeState base at the start of the object.
+inline void* cAnimObjectNode::getNodeState()
+{
+    return static_cast<cAnimObjectNodeState*>(this);
+}
+
+inline float cAnimObjectNode::getAnimSpeed()
+{
+    if (AnimComplete) {
+        return 0.0f;
+    }
+    return AnimSpeed;
+}
+
+inline int cAnimObjectNode::getAnimDir() const
+{
+    int dir = -1;
+    if (AnimSpeed >= 0.0f) {
+        dir = 1;
+    }
+    return dir;
+}
+
+inline bool cAnimObjectNode::isComplete()
+{
+    return AnimComplete;
+}
 
 #endif /* OBJECT_ANIMOBJECT_H */

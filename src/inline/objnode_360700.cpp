@@ -47,3 +47,25 @@ INCLUDE_ASM("inline/objnode_360700", setRootTransformDirty__12cTypeObjNode);
 INCLUDE_ASM("inline/objnode_360700", isRootTransformDirty__C12cTypeObjNode);
 
 INCLUDE_ASM("inline/objnode_360700", resetRootTransformDirty__12cTypeObjNode);
+
+INCLUDE_ASM("inline/objnode_360700", getObjNodeCount__12cTypeObjNodei);
+
+INCLUDE_ASM("inline/objnode_360700", compare__C12cSortObjNodeP8cObjNode);
+
+INCLUDE_ASM("inline/objnode_360700", equal__C12cSortObjNodeP8cObjNode);
+
+INCLUDE_ASM("inline/objnode_360700", getSortIndex__C12cSortObjNode);
+
+INCLUDE_ASM("inline/objnode_360700", init__12cSortObjNode);
+
+INCLUDE_ASM("inline/objnode_360700", nextSortIndex__12cSortObjNode);
+
+INCLUDE_ASM("inline/objnode_360700", nextNoSortIndex__12cSortObjNode);
+
+INCLUDE_ASM("inline/objnode_360700", getStaticSortIndex__12cSortObjNode);
+
+INCLUDE_ASM("inline/objnode_360700", getStaticNoSortIndex__12cSortObjNode);
+
+INCLUDE_ASM("inline/objnode_360700", setStaticSortIndex__12cSortObjNodei);
+
+INCLUDE_ASM("inline/objnode_360700", setStaticNoSortIndex__12cSortObjNodei);

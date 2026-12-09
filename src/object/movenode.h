@@ -6,6 +6,7 @@
 #include "common.h"
 #include "object/instancenode.h"
 #include "wscript/wscriptman.h"
+#include "object/modifierblock.h"
 
 struct tModifierBlock;
 struct tMaterialBlockRecord;
@@ -230,6 +231,14 @@ public:
     const tMaterialBlockRecord* getMaterialBlock() const;
     cTransformModifier* getTransformModifier() const;
     int getParentMesh() const;
+    // PSP names: forwarders to the modifier block.
+    void remTransformModifier();
+    void remUVScrollModifier();
+    void remTexFlipModifier();
+    void remPhysicsModifier();
+    void remHaloModifier();
+    void remEffectModifier();
+    void fadeEffectModifier();
     int intersect(cWorldIntersectType& type, tIntersectInfo* info, int mesh, int flags);
     void transferEffectModifier(cMoveNode* node);
     bool shouldRebound();
@@ -282,6 +291,113 @@ public:
 // Inline bodies (their out-of-line copies are in inline/movenode_361038).
 inline cObjectNode::~cObjectNode()
 {
+}
+
+// Inline bodies (their out-of-line copies are in inline/movenode_360DA0).
+inline void cMoveNode::apply()
+{
+    updateOverlapSystem();
+}
+
+inline void cMoveNode::updateAnimState() {}
+
+inline bool cMoveNode::isMoveNode()
+{
+    return true;
+}
+
+inline void cMoveNode::updateRootTransform()
+{
+    resetRootTransformDirty();
+}
+
+inline int cMoveNode::getParentMesh() const
+{
+    if (ModifierBlock != 0) {
+        cTransformModifier* modifier = ModifierBlock->getTransformModifier();
+        if (modifier != 0) {
+            return modifier->getMesh();
+        }
+    }
+    return 0;
+}
+
+inline cTransformModifier* cMoveNode::getTransformModifier() const
+{
+    if (ModifierBlock) {
+        return ModifierBlock->getTransformModifier();
+    }
+    return 0;
+}
+
+inline bool cMoveNode::hasTextureMat() const
+{
+    return ModifierBlock && ModifierBlock->UVScroll;
+}
+
+inline bool cMoveNode::hasMaterialBlock() const
+{
+    return ModifierBlock && ModifierBlock->TexFlip;
+}
+
+inline const tMaterialBlockRecord* cMoveNode::getMaterialBlock() const
+{
+    return hasMaterialBlock() ? ModifierBlock->getMaterialBlock()
+                              : reinterpret_cast<const tMaterialBlockRecord*>(Instance->m_MaterialBlock);
+}
+
+inline const t4Matrix* cMoveNode::getTextureMat(t4Matrix& mat) const
+{
+    return hasTextureMat() ? ModifierBlock->getTextureMat(mat) : 0;
+}
+
+inline void cMoveNode::remTransformModifier()
+{
+    if (ModifierBlock) {
+        ModifierBlock->remTransformModifier();
+    }
+}
+
+inline void cMoveNode::remUVScrollModifier()
+{
+    if (ModifierBlock) {
+        ModifierBlock->remUVScrollModifier();
+    }
+}
+
+inline void cMoveNode::remTexFlipModifier()
+{
+    if (ModifierBlock) {
+        ModifierBlock->remTexFlipModifier();
+    }
+}
+
+inline void cMoveNode::remPhysicsModifier()
+{
+    if (ModifierBlock) {
+        ModifierBlock->remPhysicsModifier();
+    }
+}
+
+inline void cMoveNode::remHaloModifier()
+{
+    if (ModifierBlock) {
+        ModifierBlock->remHaloModifier();
+    }
+}
+
+inline void cMoveNode::remEffectModifier()
+{
+    if (ModifierBlock) {
+        ModifierBlock->remEffectModifier();
+    }
+}
+
+inline void cMoveNode::fadeEffectModifier()
+{
+    if (ModifierBlock) {
+        ModifierBlock->fadeEffectModifier();
+    }
 }
 
 #endif /* OBJECT_MOVENODE_H */

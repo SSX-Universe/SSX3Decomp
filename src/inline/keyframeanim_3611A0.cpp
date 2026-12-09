@@ -7,16 +7,27 @@
 #include "object/keyframeanim.h"
 
 INCLUDE_ASM("inline/keyframeanim_3611A0", __10cAnimFrame);
-#ifdef SKIP_ASM
-// Inline in keyframeanim.h; emitted here by the #pragma implementation.
-#endif
 
 INCLUDE_ASM("inline/keyframeanim_3611A0", _$_10cAnimFrame);
-#ifdef SKIP_ASM
-// Inline in keyframeanim.h; emitted here by the #pragma implementation.
-#endif
 
 INCLUDE_ASM("inline/keyframeanim_3611A0", getAngles__C10cAnimFrameR8t4Vector);
-#ifdef SKIP_ASM
-// Inline in keyframeanim.h; emitted here by the #pragma implementation.
-#endif
+
+INCLUDE_ASM("inline/keyframeanim_3611A0", __14cMeshAnimFrame);
+
+INCLUDE_ASM("inline/keyframeanim_3611A0", _$_14cMeshAnimFrame);
+
+INCLUDE_ASM("inline/keyframeanim_3611A0", init__14cMeshAnimFrame);
+
+INCLUDE_ASM("inline/keyframeanim_3611A0", getFrameMatrix__C14cMeshAnimFrame);
+
+INCLUDE_ASM("inline/keyframeanim_3611A0", __13cCamAnimFrame);
+
+INCLUDE_ASM("inline/keyframeanim_3611A0", _$_13cCamAnimFrame);
+
+INCLUDE_ASM("inline/keyframeanim_3611A0", setAnimRecord__13cCamAnimFrameP11tAnimRecordf);
+
+INCLUDE_ASM("inline/keyframeanim_3611A0", getPosition__C13cCamAnimFrameR8t4Vector);
+
+INCLUDE_ASM("inline/keyframeanim_3611A0", getAngles__C13cCamAnimFrameR8t3Vector);
+
+INCLUDE_ASM("inline/keyframeanim_3611A0", getFocalLength__C13cCamAnimFrameRf);

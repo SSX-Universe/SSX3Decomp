@@ -11,12 +11,12 @@ Snapshot as of 2026-12-09.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 12,620 | 83.54% |
-| Partial | 371 | 2.46% |
-| Not started | 2,115 | 14.00% |
+| Matching | 12,604 | 83.44% |
+| Partial | 372 | 2.46% |
+| Not started | 2,130 | 14.10% |
 | **Total** | **15,106** | |
 
-Code matched: 2,146,168 of 3,333,504 bytes (64.38%).
+Code matched: 2,139,840 of 3,333,504 bytes (64.19%).
 
 ## Per-file summary
 
@@ -25,7 +25,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | File | Matching | Partial | Not started | Total |
 |---|---|---|---|---|
 | `worldpainter/worldpainterquery` | 238 | 0 | 0 | 238 |
-| `online/lobbyman` | 173 | 6 | 7 | 186 |
+| `online/lobbyman` | 175 | 4 | 7 | 186 |
 | `util/menu` | 168 | 5 | 0 | 173 |
 | `scripter/ssxscriptengine` | 170 | 2 | 0 | 172 |
 | `fe/festatenetcreate` | 130 | 5 | 0 | 135 |
@@ -40,8 +40,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ai/rider` | 97 | 7 | 2 | 106 |
 | `sound/ssxSpeech` | 101 | 1 | 0 | 102 |
 | `be/beintreward` | 101 | 0 | 0 | 101 |
-| `inline/rider_140738` | 98 | 0 | 2 | 100 |
-| `inline/game_244240` | 96 | 0 | 0 | 96 |
+| `_Unknown/cRider` | 98 | 0 | 1 | 99 |
 | `render/ps2graphicsman` | 78 | 18 | 37 | 133 |
 | `util/bxps2memcard` | 91 | 0 | 2 | 93 |
 | `fe/festatenetaccount` | 85 | 3 | 1 | 89 |
@@ -54,12 +53,10 @@ Only files with at least one Matching or Partial function are listed here; files
 | `main/visualeffectsmenu` | 79 | 0 | 1 | 80 |
 | `ai/ridermetrix` | 76 | 0 | 0 | 76 |
 | `visualfx/renderstateman` | 74 | 1 | 0 | 75 |
-| `inline/festaterewards_1DF9D8` | 72 | 0 | 0 | 72 |
 | `inline/menu_2D39F8` | 71 | 0 | 0 | 71 |
 | `fe/fememcard` | 69 | 0 | 0 | 69 |
 | `fe/festatenetconfig` | 64 | 2 | 0 | 66 |
 | `be/beintplayer` | 65 | 0 | 0 | 65 |
-| `inline/fepopup_1DD920` | 64 | 0 | 0 | 64 |
 | `fe/messagecenter` | 60 | 2 | 0 | 62 |
 | `object/movenode` | 61 | 0 | 0 | 61 |
 | `ai/ai` | 59 | 1 | 0 | 60 |
@@ -77,6 +74,8 @@ Only files with at least one Matching or Partial function are listed here; files
 | `camera/trigger/triggeralgorithms` | 51 | 0 | 3 | 54 |
 | `fe/ovstatelodge` | 49 | 1 | 0 | 50 |
 | `inline/uithing_3A4900` | 50 | 0 | 0 | 50 |
+| `_Unknown/cFEStateRewardGallery` | 49 | 0 | 0 | 49 |
+| `_Unknown/cPopupInfo` | 49 | 0 | 0 | 49 |
 | `fe/fefullkeyboard` | 47 | 2 | 0 | 49 |
 | `inline/sndplayopts_2B9140` | 49 | 0 | 0 | 49 |
 | `main/loadscreens` | 49 | 0 | 0 | 49 |
@@ -89,6 +88,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `inline/rendertoggles_3961D8` | 47 | 0 | 0 | 47 |
 | `fe/festatecharequip` | 42 | 4 | 1 | 47 |
 | `wscript/wscriptprocess` | 46 | 0 | 0 | 46 |
+| `inline/instancenode_3608E8` | 45 | 0 | 0 | 45 |
 | `input/inputparse` | 45 | 0 | 0 | 45 |
 | `network/gamecomm` | 41 | 4 | 0 | 45 |
 | `render/particle` | 40 | 5 | 1 | 46 |
@@ -108,7 +108,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `sound/bankmonitor` | 40 | 0 | 0 | 40 |
 | `sound/icepick/worldtriggermanager` | 40 | 0 | 0 | 40 |
 | `sound/ssxmusic` | 39 | 1 | 0 | 40 |
-| `inline/loadscreens_245228` | 39 | 0 | 3 | 42 |
 | `animation/animsequencer` | 38 | 0 | 0 | 38 |
 | `object/instancenode` | 36 | 2 | 0 | 38 |
 | `fe/ovstates` | 37 | 0 | 0 | 37 |
@@ -116,26 +115,27 @@ Only files with at least one Matching or Partial function are listed here; files
 | `main/gamemodehandler` | 37 | 0 | 0 | 37 |
 | `realcore/file/ps2/filesys` | 36 | 1 | 0 | 37 |
 | `inline/avalanche_2F7C38` | 36 | 0 | 0 | 36 |
-| `inline/gamestate_243C80` | 36 | 0 | 0 | 36 |
 | `realcore/file/cmn/stream` | 33 | 3 | 0 | 36 |
+| `_Unknown/cGame_244278` | 35 | 0 | 0 | 35 |
 | `be/beintbolt` | 34 | 1 | 0 | 35 |
 | `camera/cameraalgorithms` | 34 | 1 | 0 | 35 |
 | `dirtysock/tags` | 29 | 6 | 10 | 45 |
 | `fe/festateruleselect` | 35 | 0 | 0 | 35 |
-| `inline/beintnetwork_15C250` | 35 | 0 | 0 | 35 |
+| `inline/gamestate_243C80` | 35 | 0 | 0 | 35 |
+| `inline/loadscreens_2453F0` | 35 | 0 | 3 | 38 |
 | `replay/replaysaveload` | 35 | 0 | 0 | 35 |
+| `_Unknown/cBENetworkInterface` | 34 | 0 | 0 | 34 |
 | `be/bedbbolt` | 32 | 2 | 1 | 35 |
 | `fe/ferider` | 29 | 5 | 0 | 34 |
 | `fe/festatebigradio` | 32 | 2 | 0 | 34 |
 | `fe/ovstatepause` | 34 | 0 | 0 | 34 |
-| `inline/lobbyman_268890` | 34 | 0 | 7 | 41 |
 | `replay/frame` | 34 | 0 | 0 | 34 |
 | `animation/rideranimbase` | 33 | 0 | 0 | 33 |
 | `camera/trigger/cameratriggerman` | 32 | 1 | 1 | 34 |
 | `sound/crowdsys` | 32 | 1 | 1 | 34 |
-| `_Unknown/cInstanceNode` | 32 | 0 | 0 | 32 |
+| `_Unknown/cBEOptionInterface` | 32 | 0 | 0 | 32 |
 | `fe/ovstateeventresults` | 29 | 3 | 2 | 34 |
-| `inline/beintoption_15BD30` | 32 | 0 | 0 | 32 |
+| `inline/objnode_360700` | 32 | 0 | 0 | 32 |
 | `_Unknown/cPS2GraphicsMan_395288` | 31 | 0 | 27 | 58 |
 | `bx/dlmall` | 31 | 0 | 0 | 31 |
 | `dirtysock/lobbyapi` | 31 | 0 | 4 | 35 |
@@ -150,12 +150,13 @@ Only files with at least one Matching or Partial function are listed here; files
 | `object/splinemodifier` | 29 | 0 | 0 | 29 |
 | `inline/memblockman_3200E8` | 24 | 4 | 0 | 28 |
 | `object/modifierblock` | 28 | 0 | 0 | 28 |
-| `inline/ai_144070` | 27 | 0 | 0 | 27 |
+| `_Unknown/cAI` | 27 | 0 | 0 | 27 |
 | `inline/fefullkeyboard_1DE288` | 27 | 0 | 0 | 27 |
 | `inline/transformmodifier_360B00` | 27 | 0 | 0 | 27 |
 | `object/effectmodifier` | 27 | 0 | 0 | 27 |
 | `object/flagnode` | 26 | 1 | 0 | 27 |
 | `world/worldview` | 26 | 1 | 0 | 27 |
+| `inline/lobbyman_268A90` | 26 | 0 | 0 | 26 |
 | `inline/uimenu_3A4FE0` | 26 | 0 | 3 | 29 |
 | `online/setupman` | 26 | 0 | 0 | 26 |
 | `ui/uiscreen` | 26 | 0 | 1 | 27 |
@@ -171,14 +172,15 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/festatememcard` | 22 | 1 | 0 | 23 |
 | `inline/ssxapp_2438F0` | 23 | 0 | 0 | 23 |
 | `ui/uistatestack` | 23 | 0 | 0 | 23 |
+| `_Unknown/cMCOverlayManager` | 22 | 0 | 0 | 22 |
 | `be/beintbagt` | 20 | 2 | 0 | 22 |
 | `camera/race/allspinchasealgo` | 22 | 0 | 0 | 22 |
-| `inline/event_267E18` | 22 | 0 | 0 | 22 |
 | `inline/festatenetconfig_1E0950` | 22 | 0 | 0 | 22 |
 | `inline/ovstates_21C640` | 22 | 0 | 0 | 22 |
+| `inline/uitextscroll_3A62A0` | 22 | 0 | 0 | 22 |
 | `object/crowdman3d` | 19 | 3 | 0 | 22 |
 | `ai/aistate` | 21 | 0 | 0 | 21 |
-| `inline/objnode_360700` | 21 | 0 | 0 | 21 |
+| `inline/festaterewards_1DFFD0` | 21 | 0 | 0 | 21 |
 | `network/commsystem` | 21 | 0 | 0 | 21 |
 | `render/font` | 21 | 0 | 0 | 21 |
 | `render/irradiance` | 18 | 3 | 2 | 23 |
@@ -196,7 +198,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `dirtysock/displist` | 19 | 0 | 0 | 19 |
 | `fe/ovstatereplay` | 17 | 2 | 0 | 19 |
 | `inline/beintnewrace_15BB20` | 19 | 0 | 0 | 19 |
-| `inline/fememcard_1DDD28` | 19 | 0 | 1 | 20 |
 | `movie/movieplayer` | 19 | 0 | 0 | 19 |
 | `realcore/file/cmn/hlsfile` | 19 | 0 | 0 | 19 |
 | `render/ps2bezierman` | 12 | 7 | 0 | 19 |
@@ -204,6 +205,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `snd/cmn/sst` | 14 | 5 | 0 | 19 |
 | `sound/fileparser` | 19 | 0 | 0 | 19 |
 | `world/world` | 19 | 0 | 0 | 19 |
+| `_Unknown/cFEMemCard` | 18 | 0 | 1 | 19 |
 | `_Unknown/cSetupMan` | 18 | 0 | 0 | 18 |
 | `ai/control/wipeoutcontrol` | 17 | 1 | 0 | 18 |
 | `ai/motion/wipeoutmotion` | 17 | 1 | 0 | 18 |
@@ -214,6 +216,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `dirtysock/lobbyhasher` | 18 | 0 | 0 | 18 |
 | `fe/festateprofile` | 17 | 1 | 0 | 18 |
 | `inline/festateoptions_1DDEE8` | 18 | 0 | 0 | 18 |
+| `inline/movenode_360DA0` | 18 | 0 | 0 | 18 |
 | `inline/visualeffectstest_396A00` | 18 | 0 | 0 | 18 |
 | `object/parentmodifier` | 17 | 1 | 0 | 18 |
 | `object/rollermodifier` | 18 | 0 | 0 | 18 |
@@ -233,8 +236,9 @@ Only files with at least one Matching or Partial function are listed here; files
 | `be/beintecon` | 16 | 0 | 0 | 16 |
 | `bx/ps2main` | 16 | 0 | 0 | 16 |
 | `camera/cameracontroller` | 16 | 0 | 0 | 16 |
+| `inline/bxps2memcard_2D37D8` | 16 | 0 | 1 | 17 |
 | `inline/feinput_1DD508` | 16 | 0 | 0 | 16 |
-| `inline/festatebigradio_1E0510` | 16 | 0 | 0 | 16 |
+| `inline/splinemodifier_361B18` | 16 | 0 | 1 | 17 |
 | `lib/spch/spchbank` | 14 | 2 | 0 | 16 |
 | `main/crowdman2d` | 16 | 0 | 1 | 17 |
 | `main/gamemode` | 16 | 0 | 0 | 16 |
@@ -246,13 +250,13 @@ Only files with at least one Matching or Partial function are listed here; files
 | `bx/math3d` | 13 | 2 | 0 | 15 |
 | `camera/script/scriptalgorithms` | 15 | 0 | 0 | 15 |
 | `inline/being_140680` | 15 | 0 | 0 | 15 |
+| `inline/fepopup_1DDBC0` | 15 | 0 | 0 | 15 |
 | `inline/uiicon_3A4DF0` | 15 | 0 | 2 | 17 |
 | `inline/uitext_3A5DA8` | 15 | 0 | 0 | 15 |
 | `replay/frameptr` | 15 | 0 | 0 | 15 |
 | `snd/cmn/spktplay` | 13 | 2 | 0 | 15 |
 | `ui/uitext` | 15 | 0 | 1 | 16 |
 | `world/wscriptcache` | 15 | 0 | 0 | 15 |
-| `_Unknown/cPS2MemCard` | 14 | 0 | 1 | 15 |
 | `be/beintnetwork` | 14 | 0 | 0 | 14 |
 | `be/belibrary` | 12 | 2 | 0 | 14 |
 | `camera/script/scriptcontroller` | 14 | 0 | 0 | 14 |
@@ -262,7 +266,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `inline/parentmodifier_3618C8` | 14 | 0 | 0 | 14 |
 | `inline/particle_3965C0` | 14 | 0 | 0 | 14 |
 | `inline/ssxaudio_2BAD30` | 14 | 0 | 2 | 16 |
-| `inline/uitextscroll_3A63E0` | 14 | 0 | 0 | 14 |
 | `object/animnode` | 14 | 0 | 0 | 14 |
 | `object/keyframeanim` | 12 | 2 | 0 | 14 |
 | `ui/uimenu` | 13 | 1 | 0 | 14 |
@@ -278,8 +281,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/festatetitle` | 13 | 0 | 0 | 13 |
 | `fe/ovstateprofile` | 12 | 1 | 0 | 13 |
 | `inline/debugfe_1DCD00` | 13 | 0 | 0 | 13 |
-| `inline/festatenetbase_1DE7B0` | 12 | 1 | 0 | 13 |
-| `inline/instancenode_360A28` | 13 | 0 | 0 | 13 |
+| `inline/keyframeanim_3611A0` | 13 | 0 | 0 | 13 |
 | `inline/ssxscriptengine_2847E8` | 13 | 0 | 0 | 13 |
 | `inline/uilistbox_3A55D8` | 13 | 0 | 1 | 14 |
 | `luno/lunotable` | 12 | 1 | 0 | 13 |
@@ -287,6 +289,9 @@ Only files with at least one Matching or Partial function are listed here; files
 | `snd/cmn/smidi` | 11 | 2 | 0 | 13 |
 | `util/huffwrite` | 13 | 0 | 0 | 13 |
 | `visualfx/cheatfx` | 13 | 0 | 0 | 13 |
+| `_Unknown/cFEStateRequestLine` | 12 | 0 | 0 | 12 |
+| `_Unknown/cFEStateStats_1E0E98` | 12 | 0 | 0 | 12 |
+| `_Unknown/cScriptObjCamera` | 12 | 0 | 1 | 13 |
 | `ai/airpredictor` | 11 | 1 | 0 | 12 |
 | `ai/riderpath` | 12 | 0 | 0 | 12 |
 | `be/be` | 12 | 0 | 0 | 12 |
@@ -294,11 +299,9 @@ Only files with at least one Matching or Partial function are listed here; files
 | `camera/race/midslightsidechasealgo` | 12 | 0 | 0 | 12 |
 | `inline/effectmodifier_360C98` | 12 | 0 | 0 | 12 |
 | `inline/festatenetcreate_1E0CA0` | 12 | 0 | 0 | 12 |
-| `inline/festatenetmainmenu_1E0E98` | 12 | 0 | 0 | 12 |
 | `inline/plants_3964F8` | 12 | 0 | 0 | 12 |
 | `inline/ps2bezierman_394BC0` | 12 | 0 | 2 | 14 |
 | `inline/rollermodifier_361C78` | 12 | 0 | 0 | 12 |
-| `inline/scriptobjcam_284A28` | 12 | 0 | 1 | 13 |
 | `intersect/intersect` | 12 | 0 | 0 | 12 |
 | `intersect/worldsphere` | 11 | 1 | 0 | 12 |
 | `luno/lunovar` | 12 | 0 | 0 | 12 |
@@ -316,6 +319,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/ovstatemission` | 11 | 0 | 0 | 11 |
 | `inline/fe_1DCAC0` | 11 | 0 | 0 | 11 |
 | `inline/loadscreens_243AB8` | 11 | 0 | 0 | 11 |
+| `inline/musicsys_2BAC30` | 11 | 0 | 1 | 12 |
 | `main/inputsync` | 10 | 1 | 0 | 11 |
 | `online/dnasman` | 10 | 1 | 0 | 11 |
 | `realcore/system/cmn/printstr` | 11 | 0 | 0 | 11 |
@@ -341,9 +345,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `inline/debugfe_1DBAB8` | 10 | 0 | 0 | 10 |
 | `inline/detailsystem_396960` | 10 | 0 | 0 | 10 |
 | `inline/festatenetmainmenu_1DF5C8` | 10 | 0 | 1 | 11 |
-| `inline/keyframeanim_361248` | 10 | 0 | 0 | 10 |
-| `inline/objnode_360800` | 10 | 0 | 0 | 10 |
-| `inline/splinemodifier_361B18` | 10 | 0 | 0 | 10 |
+| `inline/gamemodeman_2444D8` | 10 | 0 | 0 | 10 |
 | `inline/uiscreen_3A5B98` | 10 | 0 | 2 | 12 |
 | `object/animcombo` | 9 | 1 | 0 | 10 |
 | `object/animobject` | 10 | 0 | 0 | 10 |
@@ -352,7 +354,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `render/ps2scratchpad` | 10 | 0 | 1 | 11 |
 | `scripter/datamanager` | 10 | 0 | 0 | 10 |
 | `ui/uivector` | 9 | 1 | 0 | 10 |
-| `_Unknown/cMusicSys` | 9 | 0 | 1 | 10 |
 | `ai/control/railslidecontrol` | 9 | 0 | 0 | 9 |
 | `ai/motion/airmotion` | 7 | 2 | 1 | 10 |
 | `be/beintaggression` | 9 | 0 | 0 | 9 |
@@ -364,8 +365,8 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/festatempcircuit` | 9 | 0 | 0 | 9 |
 | `fe/festateriderbio` | 9 | 0 | 0 | 9 |
 | `fe/ovstaterewardslist` | 9 | 0 | 0 | 9 |
+| `inline/event_267E18` | 9 | 0 | 0 | 9 |
 | `inline/magnetmodifier_3619E0` | 9 | 0 | 0 | 9 |
-| `inline/ssxscriptengine_283C20` | 9 | 0 | 0 | 9 |
 | `inline/tube_396838` | 9 | 0 | 0 | 9 |
 | `inline/wscriptprocess_30D390` | 9 | 0 | 0 | 9 |
 | `input/inputmap` | 9 | 0 | 0 | 9 |
@@ -377,6 +378,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `sound/asyncsys` | 9 | 0 | 0 | 9 |
 | `sound/audiointerface` | 9 | 0 | 0 | 9 |
 | `world/ps2chunkresolve` | 8 | 1 | 0 | 9 |
+| `_Unknown/cFEStateNet` | 8 | 0 | 0 | 8 |
 | `_Unknown/cOVState_AUTOSAVE` | 8 | 0 | 0 | 8 |
 | `_Unknown/cUnknownOVState473248` | 8 | 0 | 0 | 8 |
 | `ai/dangerman` | 8 | 0 | 0 | 8 |
@@ -390,7 +392,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `inline/festatenetcreate_1DF780` | 8 | 0 | 0 | 8 |
 | `inline/ovstatenewrecord_221DF0` | 8 | 0 | 0 | 8 |
 | `inline/uislider_3A6190` | 8 | 0 | 0 | 8 |
-| `inline/uitextscroll_3A62A0` | 8 | 0 | 0 | 8 |
 | `inline/uithing_3A47A8` | 8 | 0 | 0 | 8 |
 | `input/padcache` | 8 | 0 | 0 | 8 |
 | `input/ps2pad` | 8 | 0 | 0 | 8 |
@@ -411,18 +412,18 @@ Only files with at least one Matching or Partial function are listed here; files
 | `visualfx/cutscenetransitionman` | 8 | 0 | 0 | 8 |
 | `visualfx/transitions` | 8 | 0 | 1 | 9 |
 | `wscript/wscriptmission` | 8 | 0 | 0 | 8 |
+| `_Unknown/cFEStateNetHelpPopup` | 7 | 0 | 0 | 7 |
 | `ai/aigroup` | 7 | 0 | 0 | 7 |
 | `ai/control/handplantcontrol` | 6 | 1 | 0 | 7 |
 | `fe/ovstateautosave` | 7 | 0 | 0 | 7 |
 | `fe/ovstatehiscorelist` | 7 | 0 | 0 | 7 |
 | `inline/animnode_361060` | 7 | 0 | 0 | 7 |
 | `inline/avasplinemodifier_361AA8` | 7 | 0 | 0 | 7 |
-| `inline/beintmission_15BCC0` | 7 | 0 | 0 | 7 |
-| `inline/festatecharsetup_1DD868` | 7 | 0 | 0 | 7 |
-| `inline/festatenethelppopup_1DF900` | 7 | 0 | 0 | 7 |
+| `inline/event_268158` | 7 | 0 | 0 | 7 |
 | `inline/floatingnode_361768` | 7 | 0 | 0 | 7 |
 | `inline/scriptobjrider_284AE8` | 7 | 0 | 0 | 7 |
 | `inline/uipair_3A5420` | 7 | 0 | 2 | 9 |
+| `inline/uiprogress_3A60E0` | 7 | 0 | 0 | 7 |
 | `inline/wscriptcache_3ADC50` | 7 | 0 | 0 | 7 |
 | `network/dsockchannel` | 7 | 0 | 0 | 7 |
 | `object/boostmodifier` | 6 | 1 | 0 | 7 |
@@ -438,7 +439,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `visualfx/boltonfx` | 7 | 0 | 0 | 7 |
 | `visualfx/crowdrender2d` | 7 | 0 | 1 | 8 |
 | `_Unknown/cBXLoadIndicator` | 6 | 0 | 1 | 7 |
-| `_Unknown/cMultiSplineModifier` | 6 | 0 | 1 | 7 |
 | `_Unknown/cOVStateHUD1P` | 5 | 1 | 3 | 9 |
 | `_Unknown/cOVState_TOPTIMES` | 6 | 0 | 0 | 6 |
 | `bx/hashname` | 6 | 0 | 0 | 6 |
@@ -454,7 +454,10 @@ Only files with at least one Matching or Partial function are listed here; files
 | `inline/computer_143FF0` | 6 | 0 | 0 | 6 |
 | `inline/festatenetaccount_1E0880` | 6 | 0 | 0 | 6 |
 | `inline/flexrailnode_361578` | 6 | 0 | 0 | 6 |
+| `inline/gameobjnodes_2448E0` | 6 | 0 | 0 | 6 |
+| `inline/lobbyman_268F18` | 6 | 0 | 0 | 6 |
 | `inline/ovstatemission_220F48` | 6 | 0 | 0 | 6 |
+| `inline/ssxscriptengine_283C20` | 6 | 0 | 0 | 6 |
 | `intersect/nash` | 5 | 1 | 0 | 6 |
 | `netgame/netgamelink` | 6 | 0 | 0 | 6 |
 | `object/animteeter` | 6 | 0 | 0 | 6 |
@@ -468,6 +471,10 @@ Only files with at least one Matching or Partial function are listed here; files
 | `sound/controller` | 5 | 1 | 0 | 6 |
 | `util/huffread` | 5 | 1 | 0 | 6 |
 | `visualfx/boardtrailfx` | 6 | 0 | 1 | 7 |
+| `_Unknown/cBEMissionInterface` | 5 | 0 | 0 | 5 |
+| `_Unknown/cFEPopupOptionReset` | 5 | 0 | 0 | 5 |
+| `_Unknown/cFEPopupVideoCalibration` | 5 | 0 | 0 | 5 |
+| `_Unknown/cUILocaleInterface` | 5 | 0 | 0 | 5 |
 | `ai/control/naturalaircontrol` | 5 | 0 | 0 | 5 |
 | `ai/control/prewindcontrol` | 5 | 0 | 0 | 5 |
 | `ai/control/resetcontrol` | 5 | 0 | 0 | 5 |
@@ -478,19 +485,13 @@ Only files with at least one Matching or Partial function are listed here; files
 | `dirtysock/protoname-e` | 5 | 0 | 0 | 5 |
 | `dirtysock/protoping-e` | 5 | 0 | 0 | 5 |
 | `inline/bankmanager_2B9EB0` | 5 | 0 | 0 | 5 |
-| `inline/beintscore_15C738` | 5 | 0 | 0 | 5 |
 | `inline/bezierman_394B78` | 5 | 0 | 0 | 5 |
 | `inline/fepopupscreenpos_1DEDE8` | 5 | 0 | 0 | 5 |
-| `inline/fepopupvideocalibration_1DEB58` | 5 | 0 | 0 | 5 |
-| `inline/festateoptions_1DE9F8` | 5 | 0 | 0 | 5 |
-| `inline/festateruleselect_1DF3E0` | 5 | 0 | 1 | 6 |
 | `inline/lightman_394C40` | 5 | 0 | 0 | 5 |
 | `inline/memcard_2D3788` | 5 | 0 | 0 | 5 |
 | `inline/monitor_2B9D88` | 5 | 0 | 0 | 5 |
 | `inline/scriptobjtransition_284AA8` | 5 | 0 | 0 | 5 |
 | `inline/ssxscriptengine_2849C8` | 5 | 0 | 0 | 5 |
-| `inline/uiengine_1DCBD8` | 5 | 0 | 0 | 5 |
-| `inline/uiprogress_3A60E0` | 5 | 0 | 0 | 5 |
 | `lib/spch/spchrslv` | 5 | 0 | 0 | 5 |
 | `lib/spch/spchrule` | 5 | 0 | 0 | 5 |
 | `luno/lunovm` | 3 | 2 | 1 | 6 |
@@ -515,11 +516,17 @@ Only files with at least one Matching or Partial function are listed here; files
 | `visualfx/speedboostfx` | 4 | 1 | 1 | 6 |
 | `visualfx/sunfx` | 4 | 1 | 0 | 5 |
 | `visualfx/trickboostfx` | 5 | 0 | 0 | 5 |
-| `_Unknown/cAnimObjectNode` | 4 | 0 | 0 | 4 |
+| `_Unknown/cAppModule` | 4 | 0 | 0 | 4 |
 | `_Unknown/cDSockChannel` | 4 | 0 | 0 | 4 |
 | `_Unknown/cFECustom` | 4 | 0 | 2 | 6 |
 | `_Unknown/cFEFlowState` | 4 | 0 | 0 | 4 |
+| `_Unknown/cFEStateCharEquip_1DF9B0` | 4 | 0 | 0 | 4 |
+| `_Unknown/cFEStateProgressive` | 4 | 0 | 0 | 4 |
 | `_Unknown/cGame_244A40` | 4 | 0 | 0 | 4 |
+| `_Unknown/cOVState_MESSAGECENTER_21CAE0` | 4 | 0 | 0 | 4 |
+| `_Unknown/cUnknownFEStateNet46B6F8` | 4 | 0 | 0 | 4 |
+| `_Unknown/tUnknownSetupReadyEvent` | 2 | 2 | 0 | 4 |
+| `_Unknown/tUnknownSetupRowEvent` | 2 | 2 | 0 | 4 |
 | `ai/cmpturn` | 4 | 0 | 0 | 4 |
 | `ai/control/cruisecontrol` | 4 | 0 | 0 | 4 |
 | `ai/control/finishlinecontrol` | 4 | 0 | 0 | 4 |
@@ -527,23 +534,24 @@ Only files with at least one Matching or Partial function are listed here; files
 | `bx/md5` | 4 | 0 | 0 | 4 |
 | `dirtysock/cryptssc2` | 4 | 0 | 0 | 4 |
 | `fe/festateselectmultiplayermode` | 4 | 0 | 0 | 4 |
+| `inline/animobject_361150` | 4 | 0 | 0 | 4 |
 | `inline/asyncsys_2B9E20` | 4 | 0 | 0 | 4 |
 | `inline/boardwakefx_2F7A70` | 4 | 0 | 0 | 4 |
 | `inline/cOVState_MAP_2212C8` | 4 | 0 | 0 | 4 |
 | `inline/cVisualEffect_2F7BF0` | 4 | 0 | 0 | 4 |
 | `inline/datamanager_2847A8` | 4 | 0 | 0 | 4 |
-| `inline/debugfe_1DC900` | 4 | 0 | 0 | 4 |
+| `inline/event_268460` | 4 | 0 | 0 | 4 |
 | `inline/festate_1DD6A8` | 4 | 0 | 0 | 4 |
-| `inline/festatecharequip_1DF9B0` | 4 | 0 | 0 | 4 |
+| `inline/festatebigradio_1E0510` | 4 | 0 | 0 | 4 |
 | `inline/flexbridgenode_361558` | 4 | 0 | 0 | 4 |
-| `inline/messagecenter_21CAE0` | 4 | 0 | 0 | 4 |
+| `inline/game_244690` | 4 | 0 | 0 | 4 |
 | `inline/ovstatereplay_222030` | 4 | 0 | 0 | 4 |
 | `inline/ovstaterewardslist_222100` | 4 | 0 | 0 | 4 |
 | `inline/physicsmodifier_361488` | 4 | 0 | 0 | 4 |
 | `inline/player_1446D0` | 4 | 0 | 0 | 4 |
 | `inline/ps2lightman_394D30` | 4 | 0 | 0 | 4 |
 | `inline/scriptentity_284850` | 4 | 0 | 0 | 4 |
-| `inline/setupman_268658` | 4 | 0 | 0 | 4 |
+| `inline/transitions_2F8030` | 4 | 0 | 0 | 4 |
 | `intersect/bxtree` | 4 | 0 | 0 | 4 |
 | `main/occlude` | 4 | 0 | 0 | 4 |
 | `mem/memclass` | 3 | 1 | 0 | 4 |
@@ -564,30 +572,34 @@ Only files with at least one Matching or Partial function are listed here; files
 | `visualfx/boardsparkfx` | 4 | 0 | 1 | 5 |
 | `visualfx/playerindicatorfx` | 4 | 0 | 1 | 5 |
 | `worldpainter/worldpainterlayer` | 4 | 0 | 0 | 4 |
-| `_Unknown/cAnimTeeterNode` | 3 | 0 | 0 | 3 |
 | `_Unknown/cGarbageMan` | 3 | 0 | 0 | 3 |
+| `_Unknown/cGenericStreamPause` | 3 | 0 | 0 | 3 |
 | `_Unknown/cRiderSphereTree` | 2 | 1 | 3 | 6 |
 | `_Unknown/cSSXAudio_289D60` | 3 | 0 | 0 | 3 |
+| `_Unknown/tUnknownFEUISound` | 3 | 0 | 0 | 3 |
 | `bx/blockman` | 2 | 1 | 0 | 3 |
 | `bx/bx` | 3 | 0 | 0 | 3 |
 | `dirtysock/cryptmd5` | 2 | 1 | 1 | 4 |
 | `dirtysock/netconn` | 3 | 0 | 0 | 3 |
 | `fe/festatelegal` | 3 | 0 | 0 | 3 |
 | `inline/animsequencer_144670` | 3 | 0 | 0 | 3 |
+| `inline/animteeter_361400` | 3 | 0 | 0 | 3 |
 | `inline/beintaggression_15C7E0` | 3 | 0 | 0 | 3 |
 | `inline/beintbagt_15C6E8` | 3 | 0 | 0 | 3 |
 | `inline/beintstat_15C678` | 3 | 0 | 0 | 3 |
 | `inline/cOVTemplate_PauseMenu_2214F8` | 3 | 0 | 0 | 3 |
 | `inline/fecustom_1DCC60` | 3 | 0 | 0 | 3 |
 | `inline/fepopup_1DDE78` | 3 | 0 | 0 | 3 |
-| `inline/fereal_1E0740` | 3 | 0 | 0 | 3 |
 | `inline/fesound_1E0780` | 3 | 0 | 0 | 3 |
 | `inline/festatebackground_1DE558` | 3 | 0 | 0 | 3 |
 | `inline/festatelegal_1DE990` | 3 | 0 | 0 | 3 |
 | `inline/festatememcard_1DE940` | 3 | 0 | 0 | 3 |
+| `inline/festateruleselect_1DF3E0` | 3 | 0 | 0 | 3 |
 | `inline/festatetransition_1DE5F0` | 3 | 0 | 0 | 3 |
 | `inline/font_1DC990` | 3 | 0 | 1 | 4 |
-| `inline/keyframeanim_3611A0` | 3 | 0 | 0 | 3 |
+| `inline/game_244560` | 3 | 0 | 0 | 3 |
+| `inline/gamemodeman_2445F0` | 3 | 0 | 0 | 3 |
+| `inline/gameobjnodes_244410` | 3 | 0 | 0 | 3 |
 | `inline/ovstatemap_2211C8` | 3 | 0 | 0 | 3 |
 | `inline/ovstates_221408` | 3 | 0 | 0 | 3 |
 | `inline/scriptentity_284888` | 3 | 0 | 0 | 3 |
@@ -624,7 +636,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/cSSXAudio_29ED18` | 2 | 0 | 3 | 5 |
 | `_Unknown/tUnknownHUDRiderPart` | 2 | 0 | 2 | 4 |
 | `_Unknown/tUnknownIopLoader` | 2 | 0 | 7 | 9 |
-| `_Unknown/tUnknownSetupReadyEvent` | 2 | 0 | 2 | 4 |
 | `ai/motion/staticmotion` | 2 | 0 | 0 | 2 |
 | `be/bestatepost` | 2 | 0 | 0 | 2 |
 | `be/bestatepre` | 2 | 0 | 0 | 2 |
@@ -641,26 +652,22 @@ Only files with at least one Matching or Partial function are listed here; files
 | `inline/beintecon_15C7D0` | 2 | 0 | 0 | 2 |
 | `inline/beintplayer_15BB10` | 2 | 0 | 0 | 2 |
 | `inline/beintplayer_15BC88` | 2 | 0 | 0 | 2 |
-| `inline/beintreward_15BB00` | 2 | 0 | 0 | 2 |
 | `inline/beintsavefile_15C6D8` | 2 | 0 | 0 | 2 |
 | `inline/bestaterace_15C870` | 2 | 0 | 0 | 2 |
 | `inline/boardsparkfx_2F7AD8` | 2 | 0 | 0 | 2 |
 | `inline/boardtrailfx_2F7B00` | 2 | 0 | 0 | 2 |
 | `inline/boostnode_360AF0` | 2 | 0 | 0 | 2 |
-| `inline/bxvector_1DB778` | 2 | 0 | 0 | 2 |
-| `inline/bxvector_267128` | 2 | 0 | 0 | 2 |
-| `inline/cPreStartScreen_243A80` | 2 | 0 | 0 | 2 |
 | `inline/conveyornode_361500` | 2 | 0 | 0 | 2 |
 | `inline/cutscenetransitionman_2F81B8` | 2 | 0 | 0 | 2 |
 | `inline/debouncenode_3614D0` | 2 | 0 | 0 | 2 |
 | `inline/debugfe_1DB528` | 2 | 0 | 0 | 2 |
 | `inline/dsockchannel_267E00` | 2 | 0 | 0 | 2 |
-| `inline/event_268790` | 2 | 0 | 0 | 2 |
 | `inline/fereal_1DCCD8` | 2 | 0 | 0 | 2 |
 | `inline/festatebonusmaterial_1DE750` | 2 | 0 | 0 | 2 |
 | `inline/festatebuyattrib_220DF8` | 2 | 0 | 0 | 2 |
 | `inline/festatecareerstats_220E58` | 2 | 0 | 0 | 2 |
-| `inline/festateeventselect_1DE4E8` | 2 | 0 | 1 | 3 |
+| `inline/festatecharsetup_1DD8F0` | 2 | 0 | 0 | 2 |
+| `inline/festateeventselect_1DE528` | 2 | 0 | 0 | 2 |
 | `inline/festatelodge_220D38` | 2 | 0 | 0 | 2 |
 | `inline/festatelodgeriderdetail_220D98` | 2 | 0 | 0 | 2 |
 | `inline/festatemainmenu_1DE6F0` | 2 | 0 | 0 | 2 |
@@ -668,11 +675,13 @@ Only files with at least one Matching or Partial function are listed here; files
 | `inline/festatenetconfig_1DF580` | 2 | 0 | 0 | 2 |
 | `inline/festateprofile_1DE218` | 2 | 0 | 1 | 3 |
 | `inline/festateprofileselect_1DE1B8` | 2 | 0 | 0 | 2 |
+| `inline/festaterewards_1DF9D8` | 2 | 0 | 0 | 2 |
 | `inline/festateriderbio_1DF380` | 2 | 0 | 0 | 2 |
+| `inline/festateruleselect_1DF4E8` | 2 | 0 | 0 | 2 |
 | `inline/festateselectmultiplayermode_1E07C0` | 2 | 0 | 0 | 2 |
 | `inline/festatetitle_1DE690` | 2 | 0 | 0 | 2 |
 | `inline/flagnode_361750` | 2 | 0 | 0 | 2 |
-| `inline/handplantmotion_141320` | 2 | 0 | 0 | 2 |
+| `inline/input_244400` | 2 | 0 | 0 | 2 |
 | `inline/lensfx_2F7BD0` | 2 | 0 | 0 | 2 |
 | `inline/ovstatelodge_220EB8` | 2 | 0 | 0 | 2 |
 | `inline/ovstateprofile_221D88` | 2 | 0 | 0 | 2 |
@@ -683,13 +692,11 @@ Only files with at least one Matching or Partial function are listed here; files
 | `inline/punchfx_2F7BA0` | 2 | 0 | 0 | 2 |
 | `inline/rideranim_144610` | 2 | 0 | 0 | 2 |
 | `inline/scriptobjcammgr_2848A0` | 2 | 0 | 0 | 2 |
-| `inline/scriptobjrider_284878` | 2 | 0 | 0 | 2 |
 | `inline/speechsys_2BACF0` | 2 | 0 | 0 | 2 |
 | `inline/speedboostfx_2F7EA0` | 2 | 0 | 0 | 2 |
-| `inline/transitions_2F80D8` | 2 | 0 | 0 | 2 |
+| `inline/ssxscriptengine_283DA0` | 2 | 0 | 0 | 2 |
 | `inline/trickboostfx_2F7EC8` | 2 | 0 | 0 | 2 |
 | `inline/uilistbox_3A65A0` | 2 | 0 | 0 | 2 |
-| `inline/wipeoutcontrol_142228` | 2 | 0 | 0 | 2 |
 | `inline/wscriptmission_30D480` | 2 | 0 | 0 | 2 |
 | `luno/lunofunc` | 2 | 0 | 0 | 2 |
 | `mem/memprint` | 2 | 0 | 0 | 2 |
@@ -716,6 +723,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/RpcAlloc` | 1 | 0 | 0 | 1 |
 | `_Unknown/USTR_sprintf` | 1 | 0 | 0 | 1 |
 | `_Unknown/bxLogPrint` | 1 | 0 | 0 | 1 |
+| `_Unknown/cBXString_cBXString` | 1 | 0 | 0 | 1 |
 | `_Unknown/cBezierMan_construct` | 1 | 0 | 0 | 1 |
 | `_Unknown/cDangerMan_DeleteTrackedDangerElemRecord` | 1 | 0 | 0 | 1 |
 | `_Unknown/cExecutionMan_postpause` | 1 | 0 | 0 | 1 |
@@ -725,14 +733,10 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/cLightMan_ctor` | 1 | 0 | 0 | 1 |
 | `_Unknown/cMemCard_CreateInstance` | 1 | 0 | 0 | 1 |
 | `_Unknown/cMemCard_DeleteInstance` | 1 | 0 | 0 | 1 |
-| `_Unknown/cMoveNode_getMaterialBlock` | 1 | 0 | 0 | 1 |
-| `_Unknown/cMoveNode_getParentMesh` | 1 | 0 | 0 | 1 |
-| `_Unknown/cMoveNode_getTextureMat` | 1 | 0 | 0 | 1 |
-| `_Unknown/cMoveNode_getTransformModifier` | 1 | 0 | 0 | 1 |
-| `_Unknown/cMoveNode_hasMaterialBlock` | 1 | 0 | 0 | 1 |
-| `_Unknown/cMoveNode_hasTextureMat` | 1 | 0 | 0 | 1 |
 | `_Unknown/cOVStateHUD1P_renderTime` | 1 | 0 | 0 | 1 |
 | `_Unknown/cPS2BezierMan_ctor` | 1 | 0 | 0 | 1 |
+| `_Unknown/cPreStartScreen_dtor` | 1 | 0 | 0 | 1 |
+| `_Unknown/cPreStartScreen_load` | 1 | 0 | 0 | 1 |
 | `_Unknown/cVisualEffectsMan_construct` | 1 | 0 | 0 | 1 |
 | `_Unknown/descend` | 1 | 0 | 0 | 1 |
 | `_Unknown/descend_00340FA0` | 1 | 0 | 0 | 1 |
@@ -743,6 +747,11 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_0013F8F8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00144068` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001441B8` | 0 | 1 | 0 | 1 |
+| `_Unknown/func_0015BB00` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_0015BB08` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_0015BCC0` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_0015BCC8` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_0015C7B0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00177650` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00177E28` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00178F58` | 1 | 0 | 0 | 1 |
@@ -755,6 +764,8 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_001DB028` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001DB148` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001DB2B0` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_001DB778` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_001DD8C8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001E12F0` | 0 | 1 | 0 | 1 |
 | `_Unknown/func_001E1450` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001E1458` | 1 | 0 | 0 | 1 |
@@ -785,6 +796,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_002438E8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00244230` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00244238` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00244880` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00244A38` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00251AC0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00251B50` | 1 | 0 | 0 | 1 |
@@ -797,7 +809,15 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_00256088` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00256BD8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00266DF8` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00267128` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00267468` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_002680A8` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_002683F0` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_002687C0` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_002689B8` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00283D70` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00284878` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00284880` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0028B240` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0028FC38` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002A4B68` | 1 | 0 | 0 | 1 |
@@ -825,8 +845,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_002C4198` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002C41D8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002D2790` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_002D39D8` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_002D39E0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002E3578` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002E3668` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002F7A60` | 1 | 0 | 0 | 1 |
@@ -873,10 +891,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_003584B8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0035CFE0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00360D90` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_00360DA0` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_00360DC8` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_00360DD0` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_00360DD8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00361D90` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003695D8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00369610` | 1 | 0 | 0 | 1 |
@@ -924,7 +938,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_003A6028` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003A6030` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003A60D8` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_003A6180` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003ADC48` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003B11E8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003C2438` | 1 | 0 | 0 | 1 |
@@ -1284,65 +1297,57 @@ Only files with at least one Matching or Partial function are listed here; files
 | `bx/meminfoman` | 1 | 0 | 0 | 1 |
 | `fe/ovstatetrophy` | 1 | 0 | 0 | 1 |
 | `inline/aifwddiff_340970` | 1 | 0 | 0 | 1 |
-| `inline/airmotion_140EE0` | 1 | 0 | 0 | 1 |
 | `inline/aivisualeffectsman_2F8340` | 1 | 0 | 0 | 1 |
 | `inline/animcombo_361D88` | 1 | 0 | 0 | 1 |
 | `inline/appman_320920` | 1 | 0 | 0 | 1 |
+| `inline/beintnetwork_15C660` | 1 | 0 | 0 | 1 |
+| `inline/beintscore_15C738` | 1 | 0 | 0 | 1 |
+| `inline/beintscore_15C7C0` | 1 | 0 | 0 | 1 |
 | `inline/berules_15C228` | 1 | 0 | 0 | 1 |
-| `inline/boardpresscontrol_141728` | 1 | 0 | 0 | 1 |
 | `inline/boltonfxinterface_2F81E0` | 1 | 0 | 0 | 1 |
-| `inline/bumpcontrol_1419E8` | 1 | 0 | 0 | 1 |
 | `inline/bxlist_1DB718` | 1 | 0 | 0 | 1 |
+| `inline/bxvector_1DB918` | 1 | 0 | 0 | 1 |
+| `inline/bxvector_2672C8` | 1 | 0 | 0 | 1 |
 | `inline/counternode_361530` | 1 | 0 | 0 | 1 |
 | `inline/crowdsys_2BAD18` | 1 | 0 | 0 | 1 |
-| `inline/cruisecontrol_1415C8` | 1 | 0 | 0 | 1 |
+| `inline/event_268790` | 1 | 0 | 0 | 1 |
 | `inline/fadescreen_243A40` | 1 | 0 | 0 | 1 |
+| `inline/fememcard_1DDE18` | 1 | 0 | 0 | 1 |
 | `inline/festatecharselect_1DD840` | 1 | 0 | 0 | 1 |
-| `inline/finishlinecontrol_1424D0` | 1 | 0 | 0 | 1 |
+| `inline/festatecharsetup_1DD868` | 1 | 0 | 0 | 1 |
+| `inline/festatecharsetup_1DD8A0` | 1 | 0 | 0 | 1 |
 | `inline/floatrailnode_3615A8` | 1 | 0 | 0 | 1 |
 | `inline/frame_360D98` | 1 | 0 | 0 | 1 |
 | `inline/game_243838` | 1 | 0 | 0 | 1 |
+| `inline/game_244240` | 1 | 0 | 0 | 1 |
+| `inline/game_244630` | 1 | 0 | 0 | 1 |
+| `inline/game_244888` | 1 | 0 | 0 | 1 |
+| `inline/gamemodeman_244660` | 1 | 0 | 0 | 1 |
 | `inline/gamestate_243A70` | 1 | 0 | 0 | 1 |
 | `inline/garbageman_394B38` | 1 | 0 | 0 | 1 |
-| `inline/gatecontrol_141E08` | 1 | 0 | 0 | 1 |
-| `inline/groundmotion_140D80` | 1 | 0 | 0 | 1 |
-| `inline/handplantcontrol_1428F0` | 1 | 0 | 0 | 1 |
-| `inline/movenode_361038` | 1 | 0 | 0 | 1 |
-| `inline/musicsys_2BAC30` | 1 | 0 | 0 | 1 |
-| `inline/musicsys_2BACD8` | 1 | 0 | 0 | 1 |
-| `inline/naturalaircontrol_141B48` | 1 | 0 | 0 | 1 |
+| `inline/handplantmotion_141480` | 1 | 0 | 0 | 1 |
 | `inline/ovstatetrophy_2223C0` | 1 | 0 | 0 | 1 |
 | `inline/particlenode_361D50` | 1 | 0 | 0 | 1 |
 | `inline/playbackman_1448A8` | 1 | 0 | 0 | 1 |
-| `inline/prewindcontrol_141888` | 1 | 0 | 0 | 1 |
 | `inline/ps2defermanager_395000` | 1 | 0 | 0 | 1 |
 | `inline/radarriderinfo_21CB70` | 1 | 0 | 0 | 1 |
 | `inline/railmannode_361D78` | 1 | 0 | 0 | 1 |
 | `inline/railmodifier_360D40` | 1 | 0 | 0 | 1 |
-| `inline/railslidecontrol_141F68` | 1 | 0 | 0 | 1 |
-| `inline/railslidemotion_141040` | 1 | 0 | 0 | 1 |
 | `inline/replay_2F7BE0` | 1 | 0 | 0 | 1 |
 | `inline/replay_3A5F58` | 1 | 0 | 0 | 1 |
-| `inline/resetcontrol_142630` | 1 | 0 | 0 | 1 |
 | `inline/snowfall_2F8168` | 1 | 0 | 0 | 1 |
 | `inline/soundsys_2B9138` | 1 | 0 | 0 | 1 |
-| `inline/spincontrol_141CA8` | 1 | 0 | 0 | 1 |
 | `inline/springrailnode_3615C0` | 1 | 0 | 0 | 1 |
-| `inline/staticmotion_1411C0` | 1 | 0 | 0 | 1 |
 | `inline/transitionman_2F8000` | 1 | 0 | 0 | 1 |
-| `inline/transitions_2F8030` | 1 | 0 | 0 | 1 |
-| `inline/transitions_2F8060` | 1 | 0 | 0 | 1 |
-| `inline/ubergrindcontrol_1420C8` | 1 | 0 | 0 | 1 |
 | `inline/uiengine_1411A8` | 1 | 0 | 0 | 1 |
 | `inline/uiinput_1DCCF8` | 1 | 0 | 0 | 1 |
 | `inline/uimenu_3A4888` | 1 | 0 | 0 | 1 |
-| `inline/uiprogress_3A6188` | 1 | 0 | 0 | 1 |
 | `inline/uithing_3A6548` | 1 | 0 | 0 | 1 |
 | `inline/uithread_3A5B48` | 1 | 0 | 0 | 1 |
 | `inline/uivector_3A6540` | 1 | 0 | 0 | 1 |
 | `inline/uivector_3A6618` | 1 | 0 | 0 | 1 |
 | `inline/visualeffectsman_2F8310` | 1 | 0 | 0 | 1 |
-| `inline/voidcontrol_142790` | 1 | 0 | 0 | 1 |
+| `inline/wipeoutcontrol_142388` | 1 | 0 | 0 | 1 |
 | `inline/worldinttypes_340A10` | 1 | 0 | 0 | 1 |
 | `input/inputpad` | 1 | 0 | 0 | 1 |
 | `intersect/runpacki` | 1 | 0 | 0 | 1 |
@@ -1535,26 +1540,39 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `bxLogPrint` | Matching | 100.00% | 56 |
 
-### `_Unknown/cAnimObjectNode`
+### `_Unknown/cAI`
 
-4 matching, 0 partial, 0 not started (4 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cAnimObjectNode::getNodeState` | Matching | 100.00% | 8 |
-| `cAnimObjectNode::getAnimSpeed` | Matching | 100.00% | 24 |
-| `cAnimObjectNode::isComplete` | Matching | 100.00% | 8 |
-| `cAnimObjectNode::getAnimDir(void) const` | Matching | 90.00% | 40 |
-
-### `_Unknown/cAnimTeeterNode`
-
-3 matching, 0 partial, 0 not started (3 total)
+27 matching, 0 partial, 0 not started (27 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `cAnimTeeterNode::~cAnimTeeterNode(void)` | Matching | 100.00% | 88 |
-| `cAnimTeeterNode::getNodeState` | Matching | 100.00% | 8 |
-| `cAnimTeeterNode::getAnimDir(void) const` | Matching | 90.00% | 40 |
+| `cAI::incrementEventTimerTick` | Matching | 100.00% | 16 |
+| `cAI::getDangerMan(void) const` | Matching | 0.00% | 8 |
+| `cAI::getNumRiders(void) const` | Matching | 0.00% | 8 |
+| `cAI::getNumPlayers` | Matching | 0.00% | 8 |
+| `cAI::getNumComputers` | Matching | 0.00% | 8 |
+| `cAI::getNumActors` | Matching | 0.00% | 8 |
+| `cAI::getNumMissionRiders` | Matching | 0.00% | 8 |
+| `cAI::getRider(int)` | Matching | 0.00% | 16 |
+| `cAI::getPlayer(int)` | Matching | 0.00% | 16 |
+| `cAI::getComputer(int)` | Matching | 0.00% | 16 |
+| `cAI::getActor(int)` | Matching | 0.00% | 16 |
+| `cAI::getMissionRider(int)` | Matching | 0.00% | 16 |
+| `cAI::setComputerRidersActive(bool)` | Matching | 0.00% | 8 |
+| `cAI::setComputerActorsActive(bool)` | Matching | 0.00% | 8 |
+| `cAI::areComputerActorsActive` | Matching | 0.00% | 8 |
+| `cAI::getAITick` | Matching | 0.00% | 8 |
+| `cAI::setAITick(int)` | Matching | 0.00% | 8 |
+| `cAI::getEventTimerTick(void) const` | Matching | 0.00% | 8 |
+| `cAI::setEventTimerTick(int)` | Matching | 0.00% | 8 |
+| `cAI::getRaceTimeElapsed` | Matching | 0.00% | 32 |
+| `cAI::getAIState(void) const` | Matching | 0.00% | 8 |
+| `cAI::getCountdownTicksLeft(void) const` | Matching | 0.00% | 8 |
+| `cAI::setCountdownTicksLeft(int)` | Matching | 0.00% | 8 |
+| `cAI::setPodiumActor(int, eBECharacters)` | Matching | 0.00% | 16 |
+| `cAI::getPodiumActor(int)` | Matching | 0.00% | 16 |
+| `cAI::getEndOfRaceTimer(void) const` | Matching | 0.00% | 8 |
+| `cAI::getFocusMan` | Matching | 0.00% | 8 |
 
 ### `_Unknown/cAppMan`
 
@@ -1582,6 +1600,109 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cAppMan::getAppMan` | Matching | 0.00% | 8 |
 | `cAppMan::lockThirtyFps(bool)` | Matching | 0.00% | 8 |
 
+### `_Unknown/cAppModule`
+
+4 matching, 0 partial, 0 not started (4 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cAppModule::purge` | Matching | 100.00% | 8 |
+| `cAppModule::gainFocus` | Matching | 100.00% | 8 |
+| `cAppModule::~cAppModule(void)` | Matching | 0.00% | 48 |
+| `cDebugScreen::~cDebugScreen(void)` | Matching | 0.00% | 48 |
+
+### `_Unknown/cBEMissionInterface`
+
+5 matching, 0 partial, 0 not started (5 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cBEMissionInterface::purgeInterface` | Matching | 89.80% | 40 |
+| `cBEMissionInterface::setMissionActive(bool)` | Matching | 74.75% | 16 |
+| `cBEMissionInterface::getNextSessionID(void) const` | Matching | 0.00% | 8 |
+| `cBEMissionInterface::setNextSessionID(unsigned int)` | Matching | 0.00% | 8 |
+| `cBEMissionInterface::cBEMissionInterface(void)` | Matching | 0.00% | 24 |
+
+### `_Unknown/cBENetworkInterface`
+
+34 matching, 0 partial, 0 not started (34 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cBENetworkInterface::setHostName(char const *)` | Matching | 100.00% | 32 |
+| `cBENetworkInterface::setGameName(char const *)` | Matching | 100.00% | 32 |
+| `cBENetworkInterface::setPassword(char const *)` | Matching | 100.00% | 32 |
+| `cBENetworkInterface::setOpponentAttributes(unsigned char const *)` | Matching | 100.00% | 56 |
+| `cBENetworkInterface::getRankedGameCharacterLevel` | Matching | 100.00% | 8 |
+| `cBENetworkInterface::getOverallOpponentLevel(void) const` | Matching | 100.00% | 72 |
+| `cBENetworkInterface::func_0015C418(tUnknownNetworkRecord const &)` | Matching | 97.83% | 184 |
+| `cBENetworkInterface::func_0015C4E0(tUnknownNetworkRecord const &)` | Matching | 97.83% | 184 |
+| `cBENetworkInterface::purgeInterface` | Matching | 89.80% | 40 |
+| `cBENetworkInterface::setIsNetworkGame(bool)` | Matching | 75.00% | 16 |
+| `cBENetworkInterface::setIsRankedGame(bool)` | Matching | 75.00% | 16 |
+| `cBENetworkInterface::setIsHost(bool)` | Matching | 75.00% | 16 |
+| `cBENetworkInterface::setPort(int)` | Matching | 75.00% | 16 |
+| `cBENetworkInterface::getPort(void) const` | Matching | 75.00% | 16 |
+| `cBENetworkInterface::setLatency(float)` | Matching | 75.00% | 16 |
+| `cBENetworkInterface::getLatency(void) const` | Matching | 75.00% | 16 |
+| `cBENetworkInterface::setPlayerID(int)` | Matching | 75.00% | 16 |
+| `cBENetworkInterface::getPlayerID(void) const` | Matching | 75.00% | 16 |
+| `cBENetworkInterface::getHostName(void) const` | Matching | 75.00% | 16 |
+| `cBENetworkInterface::getGameName(void) const` | Matching | 75.00% | 16 |
+| `cBENetworkInterface::getPassword(void) const` | Matching | 75.00% | 16 |
+| `cBENetworkInterface::func_0015C3D8(int)` | Matching | 75.00% | 16 |
+| `cBENetworkInterface::func_0015C3E8(void) const` | Matching | 75.00% | 16 |
+| `cBENetworkInterface::func_0015C3F8(int)` | Matching | 75.00% | 16 |
+| `cBENetworkInterface::func_0015C408(void) const` | Matching | 75.00% | 16 |
+| `cBENetworkInterface::func_0015C4D0(void) const` | Matching | 75.00% | 16 |
+| `cBENetworkInterface::func_0015C598(void) const` | Matching | 75.00% | 16 |
+| `cBENetworkInterface::func_0015C5A8` | Matching | 75.00% | 16 |
+| `cBENetworkInterface::func_0015C5B8` | Matching | 75.00% | 16 |
+| `cBENetworkInterface::getOpponentAttributes(void) const` | Matching | 75.00% | 16 |
+| `cBENetworkInterface::setNetworkActive(bool)` | Matching | 74.75% | 16 |
+| `cBENetworkInterface::getIsNetworkGame(void) const` | Matching | 0.00% | 16 |
+| `cBENetworkInterface::getIsRankedGame(void) const` | Matching | 0.00% | 16 |
+| `cBENetworkInterface::getIsHost(void) const` | Matching | 0.00% | 16 |
+
+### `_Unknown/cBEOptionInterface`
+
+32 matching, 0 partial, 0 not started (32 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cBEOptionInterface::setUseMetricUnits(bool)` | Matching | 100.00% | 40 |
+| `cBEOptionInterface::setUseWidescreen(unsigned char)` | Matching | 100.00% | 40 |
+| `cBEOptionInterface::setLanguage(unsigned char)` | Matching | 100.00% | 40 |
+| `cBEOptionInterface::setBrightness(unsigned char)` | Matching | 100.00% | 40 |
+| `cBEOptionInterface::setReplayOption(unsigned char)` | Matching | 100.00% | 40 |
+| `cBEOptionInterface::getUseAutoLoad` | Matching | 100.00% | 8 |
+| `cBEOptionInterface::setAudioMix(unsigned char)` | Matching | 100.00% | 40 |
+| `cBEOptionInterface::setRadioBigVolume(unsigned char)` | Matching | 100.00% | 32 |
+| `cBEOptionInterface::setUseArcadeSFX(bool)` | Matching | 100.00% | 40 |
+| `cBEOptionInterface::setUseDJSpeechSFX(bool)` | Matching | 100.00% | 40 |
+| `cBEOptionInterface::setUseVOIP(bool)` | Matching | 100.00% | 40 |
+| `cBEOptionInterface::getRadioBigVolume` | Matching | 100.00% | 16 |
+| `cBEOptionInterface::getCharacterVolume` | Matching | 100.00% | 16 |
+| `cBEOptionInterface::getUseArcadeSFX` | Matching | 100.00% | 16 |
+| `cBEOptionInterface::setQuickKeyMessage(int, char const *)` | Matching | 91.67% | 48 |
+| `cBEOptionInterface::setSoundMode(unsigned char)` | Matching | 90.00% | 40 |
+| `cBEOptionInterface::setCharacterVolume(unsigned char)` | Matching | 90.00% | 40 |
+| `cBEOptionInterface::setSFXVolume(unsigned char)` | Matching | 90.00% | 40 |
+| `cBEOptionInterface::setHUDDetail(int)` | Matching | 90.00% | 40 |
+| `cBEOptionInterface::purgeInterface` | Matching | 89.80% | 40 |
+| `cBEOptionInterface::getLanguage` | Matching | 83.33% | 24 |
+| `cBEOptionInterface::getSoundMode` | Matching | 83.33% | 24 |
+| `cBEOptionInterface::getAudioMix` | Matching | 83.33% | 24 |
+| `cBEOptionInterface::getSFXVolume` | Matching | 83.33% | 24 |
+| `cBEOptionInterface::getUseDJSpeechSFX` | Matching | 83.33% | 24 |
+| `cBEOptionInterface::getUseVOIP` | Matching | 83.33% | 24 |
+| `cBEOptionInterface::setVtDelta(int)` | Matching | 75.00% | 16 |
+| `cBEOptionInterface::setHzDelta(int)` | Matching | 75.00% | 16 |
+| `cBEOptionInterface::setOptionActive(bool)` | Matching | 74.75% | 16 |
+| `cBEOptionInterface::getOptions(void) const` | Matching | 0.00% | 184 |
+| `cBEOptionInterface::setOptions(tBEOptionDB const &)` | Matching | 0.00% | 176 |
+| `cBEOptionInterface::cBEOptionInterface(void)` | Matching | 0.00% | 24 |
+
 ### `_Unknown/cBXLoadIndicator`
 
 6 matching, 0 partial, 1 not started (7 total)
@@ -1594,6 +1715,14 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cBXLoadIndicator::Init` | Matching | 99.42% | 152 |
 | `cBXLoadIndicator::Update` | Matching | 95.41% | 88 |
 | `cBXLoadIndicator::DeInit` | Matching | 83.33% | 24 |
+
+### `_Unknown/cBXString_cBXString`
+
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `tUnknownNetAccount::tUnknownNetAccount(void)` | Matching | 94.95% | 80 |
 
 ### `_Unknown/cBezierMan_construct`
 
@@ -1660,6 +1789,95 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFEFlowState::setNumStates(char)` | Matching | 95.77% | 104 |
 | `cFEFlowState::purge` | Matching | 93.75% | 64 |
 
+### `_Unknown/cFEMemCard`
+
+18 matching, 0 partial, 1 not started (19 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cFEMemCard::onCreateScreen` | Matching | 100.00% | 8 |
+| `cFEMemCard::onMenuGainFocus(cUIGroup *)` | Matching | 100.00% | 8 |
+| `cFEMemCard::onWidgetEvent(cUIThing *, unsigned int)` | Matching | 100.00% | 8 |
+| `cFEMemCard::displayStatus` | Matching | 100.00% | 8 |
+| `cFEMemCard::updateDone` | Matching | 100.00% | 8 |
+| `cFEMemCard::hideActionButtons(bool)` | Matching | 100.00% | 8 |
+| `cFEMemCard::hideDeleteButton(bool)` | Matching | 100.00% | 8 |
+| `cFEMemCard::hideMainButton(bool, bool)` | Matching | 100.00% | 8 |
+| `cFEMemCard::isCancelPressed` | Matching | 99.75% | 16 |
+| `cFEMemCard::isNextMCPressed` | Matching | 99.75% | 16 |
+| `cFEMemCard::isPrevMCPressed` | Matching | 99.75% | 16 |
+| `cFEMemCard::callbackIsRetryPressed` | Matching | 99.75% | 16 |
+| `cFEMemCard::isSavePressed` | Matching | 74.75% | 16 |
+| `cFEMemCard::isLoadPressed` | Matching | 74.75% | 16 |
+| `cFEMemCard::isDeletePressed` | Matching | 74.75% | 16 |
+| `cFEMemCard::isOWPressed` | Matching | 74.75% | 16 |
+| `cFEMemCard::isDeviceSelected` | Matching | 74.75% | 16 |
+| `cFEMemCard::isFormatPressed` | Matching | 74.75% | 16 |
+
+### `_Unknown/cFEPopupOptionReset`
+
+5 matching, 0 partial, 0 not started (5 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cFEPopupOptionReset::~cFEPopupOptionReset(void)` | Matching | 100.00% | 40 |
+| `cFEPopupOptionReset::getData(int)` | Matching | 100.00% | 8 |
+| `cFEPopupOptionReset::onWidgetEvent(cUIThing *, unsigned int)` | Matching | 97.14% | 168 |
+| `cFEPopupOptionReset::onCreateScreen` | Matching | 95.42% | 96 |
+| `cFEPopupOptionReset::onWidgetMenu(cUIMenu *, unsigned int, unsigned int)` | Matching | 90.00% | 40 |
+
+### `_Unknown/cFEPopupVideoCalibration`
+
+5 matching, 0 partial, 0 not started (5 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cFEPopupVideoCalibration::~cFEPopupVideoCalibration(void)` | Matching | 100.00% | 40 |
+| `cFEPopupVideoCalibration::onGainTransition(bool)` | Matching | 100.00% | 8 |
+| `cFEPopupVideoCalibration::onLoseTransition` | Matching | 100.00% | 8 |
+| `cFEPopupVideoCalibration::onInputBegin(cUIInput *)` | Matching | 99.60% | 384 |
+| `cFEPopupVideoCalibration::onCreateScreen` | Matching | 97.57% | 216 |
+
+### `_Unknown/cFEStateCharEquip_1DF9B0`
+
+4 matching, 0 partial, 0 not started (4 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cFEStateCharEquip::isEquipMode` | Matching | 100.00% | 16 |
+| `cFEStateCharEquip::isIconsLoaded` | Matching | 100.00% | 8 |
+| `cFEStateCharEquip::setCanSwitchEquipMode(int)` | Matching | 100.00% | 8 |
+| `cFEStateCharEquip::canSwitchEquipMode` | Matching | 100.00% | 8 |
+
+### `_Unknown/cFEStateNet`
+
+8 matching, 0 partial, 0 not started (8 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cFEStateNet::onInputBegin(cUIInput *)` | Matching | 100.00% | 8 |
+| `cFEStateNet::func_001DE868(cUIState *)` | Matching | 100.00% | 8 |
+| `cFEStateNet::func_001DE870` | Matching | 100.00% | 8 |
+| `cFEStateNet::func_001DE8A0(int)` | Matching | 100.00% | 8 |
+| `cFEStateNet::fePathIsOnline` | Matching | 99.75% | 16 |
+| `cFEStateNet::getFEPath` | Matching | 99.50% | 8 |
+| `cFEStateNet::func_001DE8A8` | Matching | 87.50% | 32 |
+| `cFEStateNet::func_001DE890` | Matching | 75.00% | 16 |
+
+### `_Unknown/cFEStateNetHelpPopup`
+
+7 matching, 0 partial, 0 not started (7 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cFEStateNetHelpPopup::~cFEStateNetHelpPopup(void)` | Matching | 100.00% | 40 |
+| `cFEStateNetHelpPopup::onLoseTransition` | Matching | 100.00% | 8 |
+| `cFEStateNetHelpPopup::setScreenName(unsigned int)` | Matching | 100.00% | 8 |
+| `cFEStateNetHelpPopup::setBottomText(unsigned int)` | Matching | 100.00% | 8 |
+| `cFEStateNetHelpPopup::setReferEventsToParent(int)` | Matching | 100.00% | 8 |
+| `cFEStateNetHelpPopup::getReferEventsToParent` | Matching | 100.00% | 8 |
+| `cFEStateNetHelpPopup::cFEStateNetHelpPopup(void)` | Matching | 95.83% | 96 |
+
 ### `_Unknown/cFEStateProfileSelect_onCreateScreen`
 
 2 matching, 0 partial, 0 not started (2 total)
@@ -1668,6 +1886,153 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `cFEStateProfileSelect::onCreateScreen` | Matching | 95.77% | 104 |
 | `cFEStateProfileSelect::cFEStateProfileSelect(cUIEngine *)` | Matching | 93.12% | 64 |
+
+### `_Unknown/cFEStateProgressive`
+
+4 matching, 0 partial, 0 not started (4 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cFEStateProgressive::onWidgetMenu(cUIMenu *, unsigned int, unsigned int)` | Matching | 100.00% | 16 |
+| `cFEStateProgressive::onWidgetEvent(cUIThing *, unsigned int)` | Matching | 99.61% | 264 |
+| `cFEStateProgressive::onCreateScreen` | Matching | 99.17% | 144 |
+| `cFEStateProgressive::~cFEStateProgressive(void)` | Matching | 0.00% | 32 |
+
+### `_Unknown/cFEStateRequestLine`
+
+12 matching, 0 partial, 0 not started (12 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cFEStateRequestLine::~cFEStateRequestLine(void)` | Matching | 100.00% | 40 |
+| `cFEStateRequestLine::countBits(unsigned long)` | Matching | 91.67% | 48 |
+| `cFEStateRequestLine::unselectSong(int)` | Matching | 87.50% | 32 |
+| `cFEStateRequestLine::isInStore` | Matching | 0.00% | 8 |
+| `cFEStateRequestLine::selectSong(int)` | Matching | 0.00% | 24 |
+| `cFEStateRequestLine::isEmptyPlaylist` | Matching | 0.00% | 16 |
+| `cFEStateRequestLine::isOnlySongInPlaylist(int)` | Matching | 0.00% | 32 |
+| `cFEStateRequestLine::isSongSelected(int)` | Matching | 0.00% | 32 |
+| `cFEStateRequestLine::getNumSongsInPlaylist` | Matching | 0.00% | 56 |
+| `cFEStateRequestLine::isSongOwned(int)` | Matching | 0.00% | 32 |
+| `cFEStateRequestLine::ownSong(int)` | Matching | 0.00% | 24 |
+| `cFEStateRequestLine::getNumOwnedSongs` | Matching | 0.00% | 56 |
+
+### `_Unknown/cFEStateRewardGallery`
+
+49 matching, 0 partial, 0 not started (49 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cFEStateRewardGalleryBase::getStoreNum` | Matching | 100.00% | 8 |
+| `cFEStateRewardGalleryBase::isInStore` | Matching | 100.00% | 16 |
+| `cFEStateRewardGalleryBase::getIconsFileName` | Matching | 100.00% | 8 |
+| `cFEStateRewardGalleryBase::isIconsLoaded` | Matching | 100.00% | 16 |
+| `cFEStateRewardGalleryCheatChars::getIconID(int)` | Matching | 100.00% | 8 |
+| `cFEStateRewardGalleryConceptArts::getTextureElement(int)` | Matching | 100.00% | 8 |
+| `cFEStateRewardGalleryBase::isRewardsLoaded` | Matching | 100.00% | 16 |
+| `cFEStateRewardGalleryBase::allocRewards` | Matching | 100.00% | 8 |
+| `cFEStateRewardGalleryBase::purgeRewards` | Matching | 100.00% | 8 |
+| `cFEStateRewardGalleryBase::getReward(int)` | Matching | 100.00% | 8 |
+| `cFEStateRewardGalleryBase::getRewardCost(void const *)` | Matching | 100.00% | 8 |
+| `cFEStateRewardGalleryBase::getRewardStoreNum(void const *)` | Matching | 100.00% | 8 |
+| `cFEStateRewardGalleryBase::getRewardName(void const *)` | Matching | 100.00% | 8 |
+| `cFEStateRewardGalleryPosters::getReward(int)` | Matching | 100.00% | 16 |
+| `cFEStateRewardGalleryPosters::getRewardCost(void const *)` | Matching | 100.00% | 24 |
+| `cFEStateRewardGalleryPosters::getRewardStoreNum(void const *)` | Matching | 100.00% | 8 |
+| `cFEStateRewardGalleryPosters::getRewardName(void const *)` | Matching | 100.00% | 8 |
+| `cFEStateRewardGalleryTradingCards::getReward(int)` | Matching | 100.00% | 16 |
+| `cFEStateRewardGalleryTradingCards::getRewardCost(void const *)` | Matching | 100.00% | 24 |
+| `cFEStateRewardGalleryTradingCards::getRewardStoreNum(void const *)` | Matching | 100.00% | 8 |
+| `cFEStateRewardGalleryTradingCards::getRewardName(void const *)` | Matching | 100.00% | 8 |
+| `cFEStateRewardGalleryConceptArts::getReward(int)` | Matching | 100.00% | 16 |
+| `cFEStateRewardGalleryConceptArts::getRewardCost(void const *)` | Matching | 100.00% | 24 |
+| `cFEStateRewardGalleryConceptArts::getRewardStoreNum(void const *)` | Matching | 100.00% | 8 |
+| `cFEStateRewardGalleryConceptArts::getRewardName(void const *)` | Matching | 100.00% | 8 |
+| `cFEStateRewardGalleryVideos::getReward(int)` | Matching | 100.00% | 16 |
+| `cFEStateRewardGalleryVideos::getRewardCost(void const *)` | Matching | 100.00% | 24 |
+| `cFEStateRewardGalleryVideos::getRewardStoreNum(void const *)` | Matching | 100.00% | 8 |
+| `cFEStateRewardGalleryVideos::getRewardName(void const *)` | Matching | 100.00% | 8 |
+| `cFEStateRewardGalleryToys::getReward(int)` | Matching | 100.00% | 16 |
+| `cFEStateRewardGalleryToys::getRewardCost(void const *)` | Matching | 100.00% | 24 |
+| `cFEStateRewardGalleryToys::getRewardStoreNum(void const *)` | Matching | 100.00% | 8 |
+| `cFEStateRewardGalleryToys::getRewardName(void const *)` | Matching | 100.00% | 8 |
+| `cFEStateRewardGalleryCheatChars::getReward(int)` | Matching | 100.00% | 16 |
+| `cFEStateRewardGalleryCheatChars::getRewardCost(void const *)` | Matching | 100.00% | 24 |
+| `cFEStateRewardGalleryCheatChars::getRewardStoreNum(void const *)` | Matching | 100.00% | 8 |
+| `cFEStateRewardGalleryCheatChars::getRewardName(void const *)` | Matching | 100.00% | 8 |
+| `cFEStateRewardGalleryPosters::~cFEStateRewardGalleryPosters(void)` | Matching | 95.42% | 96 |
+| `cFEStateRewardGalleryTradingCards::~cFEStateRewardGalleryTradingCards(void)` | Matching | 95.42% | 96 |
+| `cFEStateRewardGalleryConceptArts::~cFEStateRewardGalleryConceptArts(void)` | Matching | 95.42% | 96 |
+| `cFEStateRewardGalleryVideos::~cFEStateRewardGalleryVideos(void)` | Matching | 95.42% | 96 |
+| `cFEStateRewardGalleryToys::~cFEStateRewardGalleryToys(void)` | Matching | 95.42% | 96 |
+| `cFEStateRewardGalleryCheatChars::~cFEStateRewardGalleryCheatChars(void)` | Matching | 95.42% | 96 |
+| `cFEStateRewardGalleryPosters::cFEStateRewardGalleryPosters(void)` | Matching | 0.00% | 56 |
+| `cFEStateRewardGalleryTradingCards::cFEStateRewardGalleryTradingCards(void)` | Matching | 0.00% | 56 |
+| `cFEStateRewardGalleryConceptArts::cFEStateRewardGalleryConceptArts(void)` | Matching | 0.00% | 56 |
+| `cFEStateRewardGalleryVideos::cFEStateRewardGalleryVideos(void)` | Matching | 0.00% | 56 |
+| `cFEStateRewardGalleryToys::cFEStateRewardGalleryToys(void)` | Matching | 0.00% | 56 |
+| `cFEStateRewardGalleryCheatChars::cFEStateRewardGalleryCheatChars(void)` | Matching | 0.00% | 56 |
+
+### `_Unknown/cFEStateStats_1E0E98`
+
+12 matching, 0 partial, 0 not started (12 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cFEStateStats::~cFEStateStats(void)` | Matching | 100.00% | 40 |
+| `cFEStateStats::onMenuGainFocus(cUIGroup *)` | Matching | 100.00% | 8 |
+| `cFEStateNetNews::~cFEStateNetNews(void)` | Matching | 100.00% | 40 |
+| `cFEStateNetNews::onLoseTransition` | Matching | 100.00% | 8 |
+| `cFEStateRelogin::cFEStateRelogin(void)` | Matching | 100.00% | 56 |
+| `cFEStateRelogin::~cFEStateRelogin(void)` | Matching | 100.00% | 40 |
+| `cFEStateRelogin::onLoseTransition` | Matching | 100.00% | 8 |
+| `cFEStateNetMessenger::onLoseTransition` | Matching | 100.00% | 8 |
+| `cFEStateReadMessagePopup::onLoseTransition` | Matching | 100.00% | 8 |
+| `cFEStateNetMessenger::cFEStateNetMessenger(void)` | Matching | 99.95% | 88 |
+| `cFEStateReadMessagePopup::cFEStateReadMessagePopup(void)` | Matching | 99.95% | 80 |
+| `cFEStateNetMessenger::onGainTransition(bool)` | Matching | 91.67% | 48 |
+
+### `_Unknown/cGame_244278`
+
+35 matching, 0 partial, 0 not started (35 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cGame::getMultiParticleMan(void) const` | Matching | 100.00% | 8 |
+| `cGame::getCurrentRenderView` | Matching | 100.00% | 24 |
+| `cGame::getCurrentState` | Matching | 0.00% | 8 |
+| `cGame::getPreviousState` | Matching | 0.00% | 8 |
+| `cGame::getCurrentStateInstance` | Matching | 0.00% | 8 |
+| `cGame::getNash` | Matching | 0.00% | 8 |
+| `cGame::getWorld` | Matching | 0.00% | 8 |
+| `cGame::getDebugFont` | Matching | 0.00% | 8 |
+| `cGame::getMenuSys` | Matching | 0.00% | 8 |
+| `cGame::getAI` | Matching | 0.00% | 8 |
+| `cGame::getUI` | Matching | 0.00% | 8 |
+| `cGame::getReplay` | Matching | 0.00% | 8 |
+| `cGame::getFXLoader` | Matching | 0.00% | 8 |
+| `cGame::getSurfPropCache` | Matching | 0.00% | 8 |
+| `cGame::getWorldSound` | Matching | 0.00% | 8 |
+| `cGame::getAIVisualEffectsObjNode` | Matching | 0.00% | 8 |
+| `cGame::getVisualEffectsObjNode` | Matching | 0.00% | 8 |
+| `cGame::getCutSceneTransitionman` | Matching | 0.00% | 8 |
+| `cGame::getFlagManager` | Matching | 0.00% | 8 |
+| `cGame::getSnowFall` | Matching | 0.00% | 8 |
+| `cGame::getPlaybackMan` | Matching | 0.00% | 8 |
+| `cGame::getSectionMan` | Matching | 0.00% | 8 |
+| `cGame::getInputSync` | Matching | 0.00% | 8 |
+| `cGame::getSkyBox` | Matching | 0.00% | 8 |
+| `cGame::getCrowdMan2d(void) const` | Matching | 0.00% | 8 |
+| `cGame::getCrowdMan3d(void) const` | Matching | 0.00% | 8 |
+| `cGame::getInstanceMan(void) const` | Matching | 0.00% | 8 |
+| `cGame::getOcclusionMan(void) const` | Matching | 0.00% | 8 |
+| `cGame::getWorldLightMan(void) const` | Matching | 0.00% | 8 |
+| `cGame::getLoadIndicator(void) const` | Matching | 0.00% | 8 |
+| `cGame::getControllerUnplugged` | Matching | 0.00% | 8 |
+| `cGame::getViewMan` | Matching | 0.00% | 8 |
+| `cGame::getGameView(unsigned int)` | Matching | 0.00% | 24 |
+| `cGame::getNumGameView` | Matching | 0.00% | 16 |
+| `cGame::getCurrentRenderViewNum` | Matching | 0.00% | 16 |
 
 ### `_Unknown/cGame_244A40`
 
@@ -1690,6 +2055,16 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cGarbageMan::Purge` | Matching | 91.67% | 48 |
 | `cGarbageMan::Trash` | Matching | 89.90% | 40 |
 
+### `_Unknown/cGenericStreamPause`
+
+3 matching, 0 partial, 0 not started (3 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cGenericStreamPause::StreamFocusRender(bool)` | Matching | 100.00% | 8 |
+| `cGenericStreamPause::Flush` | Matching | 100.00% | 8 |
+| `cGenericStreamPause::~cGenericStreamPause(void)` | Matching | 99.17% | 48 |
+
 ### `_Unknown/cGraphicsMan_AddBlendedMatrix`
 
 1 matching, 0 partial, 0 not started (1 total)
@@ -1706,45 +2081,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `cGraphicsMan::UploadTextures` | Matching | 100.00% | 40 |
 
-### `_Unknown/cInstanceNode`
-
-32 matching, 0 partial, 0 not started (32 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cInstanceNode::update` | Matching | 100.00% | 40 |
-| `cInstanceNode::updateNode` | Matching | 100.00% | 8 |
-| `cInstanceNode::isMoveNode` | Matching | 100.00% | 8 |
-| `cInstanceNode::isComplete` | Matching | 100.00% | 8 |
-| `cInstanceNode::throwMe(t4Vector const &)` | Matching | 100.00% | 8 |
-| `cInstanceNode::getNodeState` | Matching | 100.00% | 8 |
-| `cInstanceNode::hasFocusCount(void) const` | Matching | 100.00% | 8 |
-| `cInstanceNode::incFocusCount(tInstanceRecord *)` | Matching | 100.00% | 8 |
-| `cInstanceNode::decFocusCount(tInstanceRecord *)` | Matching | 100.00% | 8 |
-| `cInstanceNode::getFocusCount(void) const` | Matching | 100.00% | 8 |
-| `cInstanceNode::getInstance` | Matching | 100.00% | 8 |
-| `cInstanceNode::hasAnimMats(void) const` | Matching | 100.00% | 8 |
-| `cInstanceNode::getAnimMats` | Matching | 100.00% | 8 |
-| `cInstanceNode::getInstAnimMats(tInstanceRecord *)` | Matching | 100.00% | 8 |
-| `cInstanceNode::getAnimMat(int)` | Matching | 100.00% | 8 |
-| `cInstanceNode::getAnimDir(void) const` | Matching | 100.00% | 8 |
-| `cInstanceNode::frameUpdateEvent(float)` | Matching | 100.00% | 8 |
-| `cInstanceNode::signal(int, float)` | Matching | 100.00% | 8 |
-| `cInstanceNode::makeActive` | Matching | 100.00% | 8 |
-| `cInstanceNode::hasIntersect(void) const` | Matching | 100.00% | 8 |
-| `cInstanceNode::intersect(cWorldIntersectType &, tIntersectInfo *, int, int)` | Matching | 100.00% | 8 |
-| `cInstanceNode::onCollide(tCollideInfo const *, tIntersectInfo const *, cBeing *)` | Matching | 100.00% | 8 |
-| `cInstanceNode::setDebounce(float)` | Matching | 100.00% | 8 |
-| `cInstanceNode::updateIntersectInfo(tIntersectInfo &)` | Matching | 100.00% | 8 |
-| `cInstanceNode::applyForce(tIntersectInfo const &, t4Vector const &)` | Matching | 100.00% | 8 |
-| `cInstanceNode::hasBoundBox` | Matching | 100.00% | 8 |
-| `cInstanceNode::getBoundBox(void) const` | Matching | 100.00% | 8 |
-| `cInstanceNode::isFlexRail(void) const` | Matching | 100.00% | 8 |
-| `cInstanceNode::getSectionId` | Matching | 75.00% | 16 |
-| `cInstanceNode::getRootTransform` | Matching | 75.00% | 16 |
-| `cInstanceNode::getRootTransform(tInstanceRecord *)` | Matching | 75.00% | 16 |
-| `cInstanceNode::getAnimFrame(void) const` | Matching | 75.00% | 16 |
-
 ### `_Unknown/cLightMan_ctor`
 
 1 matching, 0 partial, 0 not started (1 total)
@@ -1752,6 +2088,35 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cLightMan::cLightMan(void)` | Matching | 99.83% | 24 |
+
+### `_Unknown/cMCOverlayManager`
+
+22 matching, 0 partial, 0 not started (22 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cMCOverlayManager::CallbackMemcard` | Matching | 100.00% | 8 |
+| `cMCOverlayManager::CallbackFalse` | Matching | 100.00% | 8 |
+| `cMCOverlayManager::CallbackTrue` | Matching | 100.00% | 8 |
+| `cMCOverlayManager::Callbackpdate(int)` | Matching | 100.00% | 8 |
+| `cMCOverlayManager::setNewFileName(unsigned short const *)` | Matching | 87.50% | 32 |
+| `cMCOverlayManager::setNewFileName(char const *)` | Matching | 87.50% | 32 |
+| `cMCOverlayManager::getMemCard(void) const` | Matching | 0.00% | 8 |
+| `cMCOverlayManager::GetState` | Matching | 0.00% | 8 |
+| `cMCOverlayManager::isInSaveOperation` | Matching | 0.00% | 8 |
+| `cMCOverlayManager::isInDeleteOperation` | Matching | 0.00% | 8 |
+| `cMCOverlayManager::isInLoadOperation` | Matching | 0.00% | 32 |
+| `cMCOverlayManager::func_00244790` | Matching | 0.00% | 32 |
+| `cMCOverlayManager::func_002447B0` | Matching | 0.00% | 16 |
+| `cMCOverlayManager::func_002447C0` | Matching | 0.00% | 8 |
+| `cMCOverlayManager::forceCardStatusAck` | Matching | 0.00% | 16 |
+| `cMCOverlayManager::func_002447D8` | Matching | 0.00% | 24 |
+| `cMCOverlayManager::getNewFileName` | Matching | 0.00% | 8 |
+| `cMCOverlayManager::PollForFullCard(bool)` | Matching | 0.00% | 8 |
+| `cMCOverlayManager::func_00244840(bool)` | Matching | 0.00% | 8 |
+| `cMCOverlayManager::func_00244848(bool)` | Matching | 0.00% | 8 |
+| `cMCOverlayManager::func_00244850(bool)` | Matching | 0.00% | 8 |
+| `cMCOverlayManager::func_00244858(bool)` | Matching | 0.00% | 8 |
 
 ### `_Unknown/cMemCard_CreateInstance`
 
@@ -1768,83 +2133,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cMemCard::DeleteInstance(cMemCard *)` | Matching | 92.86% | 56 |
-
-### `_Unknown/cMoveNode_getMaterialBlock`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cMoveNode::getMaterialBlock(void) const` | Matching | 100.00% | 64 |
-
-### `_Unknown/cMoveNode_getParentMesh`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cMoveNode::getParentMesh(void) const` | Matching | 100.00% | 72 |
-
-### `_Unknown/cMoveNode_getTextureMat`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cMoveNode::getTextureMat(t4Matrix &) const` | Matching | 95.00% | 80 |
-
-### `_Unknown/cMoveNode_getTransformModifier`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cMoveNode::getTransformModifier(void) const` | Matching | 87.50% | 32 |
-
-### `_Unknown/cMoveNode_hasMaterialBlock`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cMoveNode::hasMaterialBlock(void) const` | Matching | 87.50% | 32 |
-
-### `_Unknown/cMoveNode_hasTextureMat`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cMoveNode::hasTextureMat(void) const` | Matching | 87.50% | 32 |
-
-### `_Unknown/cMultiSplineModifier`
-
-6 matching, 0 partial, 1 not started (7 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cMultiSplineModifier::setBoundBox(tBoundBox const &)` | Matching | 100.00% | 24 |
-| `cMultiSplineModifier::getRadius(void) const` | Matching | 100.00% | 8 |
-| `cMultiSplineModifier::setRadius(float)` | Matching | 100.00% | 8 |
-| `cMultiSplineModifier::getTransformType(void) const` | Matching | 100.00% | 8 |
-| `cMultiSplineModifier::getRootTransform` | Matching | 95.00% | 80 |
-| `cMultiSplineModifier::getBoundBox(void) const` | Matching | 75.00% | 16 |
-
-### `_Unknown/cMusicSys`
-
-9 matching, 0 partial, 1 not started (10 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cMusicSys::MUSIC_GetStreamHandle` | Matching | 100.00% | 40 |
-| `cMusicSys::MUSIC_GetNumSongs` | Matching | 100.00% | 8 |
-| `cMusicSys::MUSIC_GetNumActiveSongs` | Matching | 100.00% | 8 |
-| `cMusicSys::MUSIC_GetNumFESongs` | Matching | 100.00% | 8 |
-| `cMusicSys::MUSIC_SongName` | Matching | 100.00% | 24 |
-| `cMusicSys::MUSIC_GetCurrentSongNum` | Matching | 100.00% | 8 |
-| `cMusicSys::MUSIC_SetDelay` | Matching | 100.00% | 32 |
-| `cMusicSys::IsSongPlaying` | Matching | 100.00% | 8 |
-| `cMusicSys::MUSIC_StoreDefaultActiveMap` | Matching | 75.00% | 16 |
 
 ### `_Unknown/cOVStateHUD1P`
 
@@ -1881,6 +2169,17 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cOVState_AUTOSAVE::onDestroyScreen` | Matching | 98.59% | 376 |
 | `cOVState_AUTOSAVE::displayStatus` | Matching | 96.17% | 120 |
 | `cOVState_AUTOSAVE::onCreateScreen` | Matching | 96.07% | 112 |
+
+### `_Unknown/cOVState_MESSAGECENTER_21CAE0`
+
+4 matching, 0 partial, 0 not started (4 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cOVState_MESSAGECENTER::~cOVState_MESSAGECENTER(void)` | Matching | 100.00% | 40 |
+| `cOVState_ViewPopup::cOVState_ViewPopup(void)` | Matching | 100.00% | 56 |
+| `cOVState_ViewPopup::~cOVState_ViewPopup(void)` | Matching | 100.00% | 40 |
+| `cOVState_ViewPopup::onLoseTransition` | Matching | 100.00% | 8 |
 
 ### `_Unknown/cOVState_TOPTIMES`
 
@@ -1950,30 +2249,186 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cPS2GraphicsMan::IsRenderIdle` | Matching | 87.50% | 32 |
 | `cPS2GraphicsMan::PageFlip(bool)` | Matching | 87.50% | 32 |
 
-### `_Unknown/cPS2MemCard`
-
-14 matching, 0 partial, 1 not started (15 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cPS2MemCard::GetDevice` | Matching | 100.00% | 8 |
-| `cPS2MemCard::IsUsable(int)` | Matching | 100.00% | 176 |
-| `cPS2MemCard::IsWrongDevice` | Matching | 100.00% | 8 |
-| `cPS2MemCard::IsWrongDevice(int)` | Matching | 100.00% | 8 |
-| `cPS2MemCard::GetStatus(unsigned short *)` | Matching | 100.00% | 32 |
-| `cPS2MemCard::GetMaxFiles` | Matching | 100.00% | 8 |
-| `cPS2MemCard::GetMaxDevices` | Matching | 100.00% | 8 |
-| `cPS2MemCard::GetDeviceNameRaw(int, unsigned short *, int)` | Matching | 100.00% | 40 |
-| `cPS2MemCard::HasCustomDeviceName` | Matching | 100.00% | 8 |
-| `cPS2MemCard::IsInvalid` | Matching | 91.67% | 48 |
-| `cPS2MemCard::IsAvailable` | Matching | 91.67% | 48 |
-| `cPS2MemCard::IsFormatted` | Matching | 91.67% | 48 |
-| `cPS2MemCard::CardChanged` | Matching | 87.50% | 32 |
-| `cPS2MemCard::GetLastError` | Matching | 87.50% | 32 |
-
 ### `_Unknown/cPS2VisualEffectsMan`
 
 0 matching, 0 partial, 4 not started (4 total)
+
+### `_Unknown/cPopupInfo`
+
+49 matching, 0 partial, 0 not started (49 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cPopupInfo::getOffset` | Matching | 100.00% | 32 |
+| `cPopupInfo::setOffset(t3Vector)` | Matching | 93.75% | 64 |
+| `cPopupInfo::setPopupType(int)` | Matching | 0.00% | 8 |
+| `cPopupInfo::getPopupType` | Matching | 0.00% | 8 |
+| `cPopupInfo::setMiscData(int)` | Matching | 0.00% | 8 |
+| `cPopupInfo::getMiscData` | Matching | 0.00% | 8 |
+| `cPopupInfo::setPassUpdate(bool)` | Matching | 0.00% | 8 |
+| `cPopupInfo::getPassUpdate` | Matching | 0.00% | 8 |
+| `cPopupInfo::setDefaultOption(int)` | Matching | 0.00% | 8 |
+| `cPopupInfo::getDefaultOption` | Matching | 0.00% | 8 |
+| `cPopupInfo::setReceivePrevCommand(bool)` | Matching | 0.00% | 8 |
+| `cPopupInfo::getReceivePrevCommand` | Matching | 0.00% | 8 |
+| `cPopupInfo::setLayerOffset(int)` | Matching | 0.00% | 8 |
+| `cPopupInfo::getLayerOffset` | Matching | 0.00% | 8 |
+| `cPopupInfo::setBackgroundType(ePopupBackground)` | Matching | 0.00% | 8 |
+| `cPopupInfo::getBackgroundType` | Matching | 0.00% | 8 |
+| `cPopupInfo::setMaxCharacters(int)` | Matching | 0.00% | 8 |
+| `cPopupInfo::getMaxCharacters` | Matching | 0.00% | 8 |
+| `cPopupInfo::setMinBackgroundSize(float)` | Matching | 0.00% | 8 |
+| `cPopupInfo::getMinBackgroundSize` | Matching | 0.00% | 8 |
+| `cPopupInfo::setUseCenterAlignedOptions(bool)` | Matching | 0.00% | 8 |
+| `cPopupInfo::getUseCenterAlignedOptions` | Matching | 0.00% | 8 |
+| `cPopupInfo::setUseCenterAlignedText(bool)` | Matching | 0.00% | 8 |
+| `cPopupInfo::getUseCenterAlignedText` | Matching | 0.00% | 8 |
+| `cPopupInfo::setPopupMessage(char const *)` | Matching | 0.00% | 16 |
+| `cPopupInfo::setPopupMessage(unsigned short const *)` | Matching | 0.00% | 16 |
+| `cPopupInfo::setPopupMessage(unsigned int)` | Matching | 0.00% | 16 |
+| `cPopupInfo::setPopupMessage(tPopupElement const *)` | Matching | 0.00% | 24 |
+| `cPopupInfo::getPopupMessage` | Matching | 0.00% | 8 |
+| `cPopupInfo::setPopupTitle(char const *)` | Matching | 0.00% | 16 |
+| `cPopupInfo::setPopupTitle(unsigned short const *)` | Matching | 0.00% | 16 |
+| `cPopupInfo::setPopupTitle(unsigned int)` | Matching | 0.00% | 16 |
+| `cPopupInfo::setPopupTitle(tPopupElement const *)` | Matching | 0.00% | 24 |
+| `cPopupInfo::getPopupTitle` | Matching | 0.00% | 8 |
+| `cPopupInfo::setPopupEntryBoxTitle(char const *)` | Matching | 0.00% | 16 |
+| `cPopupInfo::setPopupEntryBoxTitle(unsigned short const *)` | Matching | 0.00% | 16 |
+| `cPopupInfo::setPopupEntryBoxTitle(unsigned int)` | Matching | 0.00% | 16 |
+| `cPopupInfo::setPopupEntryBoxTitle(tPopupElement const *)` | Matching | 0.00% | 24 |
+| `cPopupInfo::getPopupEntryBoxTitle` | Matching | 0.00% | 8 |
+| `cPopupInfo::setPopupEntryBoxInitial(char const *)` | Matching | 0.00% | 16 |
+| `cPopupInfo::setPopupEntryBoxInitial(unsigned short const *)` | Matching | 0.00% | 16 |
+| `cPopupInfo::setPopupEntryBoxInitial(unsigned int)` | Matching | 0.00% | 16 |
+| `cPopupInfo::setPopupEntryBoxInitial(tPopupElement const *)` | Matching | 0.00% | 24 |
+| `cPopupInfo::getPopupEntryBoxInitial` | Matching | 0.00% | 8 |
+| `cPopupInfo::setPopupPostPending(char const *)` | Matching | 0.00% | 16 |
+| `cPopupInfo::setPopupPostPending(unsigned short const *)` | Matching | 0.00% | 16 |
+| `cPopupInfo::setPopupPostPending(unsigned int)` | Matching | 0.00% | 16 |
+| `cPopupInfo::setPopupPostPending(tPopupElement const *)` | Matching | 0.00% | 24 |
+| `cPopupInfo::getPopupPostPending` | Matching | 0.00% | 8 |
+
+### `_Unknown/cPreStartScreen_dtor`
+
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cPreStartScreen::~cPreStartScreen(void)` | Matching | 100.00% | 48 |
+
+### `_Unknown/cPreStartScreen_load`
+
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cPreStartScreen::load` | Matching | 100.00% | 8 |
+
+### `_Unknown/cRider`
+
+98 matching, 0 partial, 1 not started (99 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cRider::vibrationReset` | Matching | 100.00% | 8 |
+| `cRider::vibrationBump(float)` | Matching | 100.00% | 8 |
+| `cRider::vibrationRumble(float)` | Matching | 100.00% | 8 |
+| `cRider::vibrationUpdate` | Matching | 100.00% | 8 |
+| `cRider::GetAttachedRider` | Matching | 100.00% | 8 |
+| `cRider::getHeading` | Matching | 97.83% | 192 |
+| `cRider::isComputer(void) const` | Matching | 75.00% | 16 |
+| `cRider::setLocal(bool)` | Matching | 0.00% | 8 |
+| `cRider::isLocal(void) const` | Matching | 0.00% | 8 |
+| `cRider::getVerticalJump` | Matching | 0.00% | 8 |
+| `cRider::didPop` | Matching | 0.00% | 8 |
+| `cRider::isRidingFlexRail` | Matching | 0.00% | 8 |
+| `cRider::getAudioBraking_0_to_1(void) const` | Matching | 0.00% | 8 |
+| `cRider::getAudioEdging_0_to_1(void) const` | Matching | 0.00% | 8 |
+| `cRider::getAudioPressure_0_to_1(void) const` | Matching | 0.00% | 8 |
+| `cRider::getAudioSpeed_0_to_1` | Matching | 0.00% | 8 |
+| `cRider::getBoundBox` | Matching | 0.00% | 8 |
+| `cRider::getSphereTree` | Matching | 0.00% | 8 |
+| `cRider::getFront(void) const` | Matching | 0.00% | 16 |
+| `cRider::getSide(void) const` | Matching | 0.00% | 16 |
+| `cRider::getUp(void) const` | Matching | 0.00% | 16 |
+| `cRider::getPosition` | Matching | 0.00% | 8 |
+| `cRider::getPositionPointer(void) const` | Matching | 0.00% | 8 |
+| `cRider::getRotation(void) const` | Matching | 0.00% | 16 |
+| `cRider::setVelocity(t4Vector const &)` | Matching | 0.00% | 16 |
+| `cRider::getRoot(void) const` | Matching | 0.00% | 48 |
+| `cRider::getGroundNormal(void) const` | Matching | 0.00% | 16 |
+| `cRider::getAnimModel` | Matching | 0.00% | 8 |
+| `cRider::getRiderAnim` | Matching | 0.00% | 8 |
+| `cRider::getRiderHandler` | Matching | 0.00% | 8 |
+| `cRider::getPatchRID` | Matching | 0.00% | 8 |
+| `cRider::getSectionID` | Matching | 0.00% | 8 |
+| `cRider::isOnRaceCourse` | Matching | 0.00% | 16 |
+| `cRider::isOnHalfPipeCourse` | Matching | 0.00% | 16 |
+| `cRider::getPatchUV` | Matching | 0.00% | 8 |
+| `cRider::getPathPos` | Matching | 0.00% | 8 |
+| `cRider::getIntersectPos` | Matching | 0.00% | 8 |
+| `cRider::getTrackPath` | Matching | 0.00% | 8 |
+| `cRider::setTrackPath(cTrackPath *)` | Matching | 0.00% | 8 |
+| `cRider::getAIPath` | Matching | 0.00% | 8 |
+| `cRider::setAIPath(cAIPath *)` | Matching | 0.00% | 8 |
+| `cRider::setTotalPathDistance(float)` | Matching | 0.00% | 8 |
+| `cRider::setPreviousRanking(int)` | Matching | 0.00% | 8 |
+| `cRider::getPreviousRanking` | Matching | 0.00% | 8 |
+| `cRider::setRaceUnfinished` | Matching | 0.00% | 16 |
+| `cRider::setFinishedRace` | Matching | 0.00% | 32 |
+| `cRider::isPastFinishLine(void) const` | Matching | 0.00% | 40 |
+| `cRider::isFinishedRace(void) const` | Matching | 0.00% | 40 |
+| `cRider::setStartTick(int)` | Matching | 0.00% | 8 |
+| `cRider::getStartTick` | Matching | 0.00% | 8 |
+| `cRider::setFinishTick(int)` | Matching | 0.00% | 8 |
+| `cRider::getFinishTick` | Matching | 0.00% | 8 |
+| `cRider::setPenaltyTicks(int)` | Matching | 0.00% | 8 |
+| `cRider::getPenaltyTicks` | Matching | 0.00% | 8 |
+| `cRider::setDidNotFinish(bool)` | Matching | 0.00% | 8 |
+| `cRider::getDidNotFinish(void) const` | Matching | 0.00% | 8 |
+| `cRider::getAIIndex(void) const` | Matching | 0.00% | 8 |
+| `cRider::setAIIndex(int)` | Matching | 0.00% | 8 |
+| `cRider::getViewIndex(void) const` | Matching | 0.00% | 8 |
+| `cRider::setViewIndex(int)` | Matching | 0.00% | 8 |
+| `cRider::setHuman` | Matching | 0.00% | 16 |
+| `cRider::setActor` | Matching | 0.00% | 16 |
+| `cRider::isHuman(void) const` | Matching | 0.00% | 8 |
+| `cRider::isActor(void) const` | Matching | 0.00% | 8 |
+| `cRider::isLocalHuman(void) const` | Matching | 0.00% | 32 |
+| `cRider::getRenderFlag(void) const` | Matching | 0.00% | 8 |
+| `cRider::setRenderFlag(bool)` | Matching | 0.00% | 16 |
+| `cRider::getSafeRenderTick(void) const` | Matching | 0.00% | 8 |
+| `cRider::setSafeRenderTick(int)` | Matching | 0.00% | 8 |
+| `cRider::isInTunnel` | Matching | 0.00% | 8 |
+| `cRider::setInTunnel(bool)` | Matching | 0.00% | 8 |
+| `cRider::getMetrix` | Matching | 0.00% | 8 |
+| `cRider::getAirPredictor` | Matching | 0.00% | 8 |
+| `cRider::GetWipeoutSlideHandle` | Matching | 0.00% | 8 |
+| `cRider::SetWipeoutSlideHandle(int)` | Matching | 0.00% | 8 |
+| `cRider::GetWipeoutTumbleHandle` | Matching | 0.00% | 8 |
+| `cRider::SetWipeoutTumbleHandle(int)` | Matching | 0.00% | 8 |
+| `cRider::getRiderLOD` | Matching | 0.00% | 8 |
+| `cRider::getFocusBox` | Matching | 0.00% | 8 |
+| `cRider::getBoarderShadow` | Matching | 0.00% | 8 |
+| `cRider::getVertAngle` | Matching | 0.00% | 8 |
+| `cRider::DoForceBoardVisualFXForNIS` | Matching | 0.00% | 40 |
+| `cRider::IsOnGroundInNIS` | Matching | 0.00% | 8 |
+| `cRider::IsInNIS` | Matching | 0.00% | 8 |
+| `cRider::isRiderOnScreen` | Matching | 0.00% | 8 |
+| `cRider::setBoostMode(int)` | Matching | 0.00% | 32 |
+| `cRider::setWipeoutRecoveryMode(int)` | Matching | 0.00% | 8 |
+| `cRider::setInitialBoost(float)` | Matching | 0.00% | 8 |
+| `cRider::setBoostPowerSource(int)` | Matching | 0.00% | 8 |
+| `cRider::setLaunchDelaySecs(int)` | Matching | 0.00% | 8 |
+| `cRider::setForcedAttribLevel(int)` | Matching | 0.00% | 8 |
+| `cRider::setAllowNaturalAir(int)` | Matching | 0.00% | 8 |
+| `cRider::getBoostMode` | Matching | 0.00% | 8 |
+| `cRider::getWipeoutRecoveryMode` | Matching | 0.00% | 8 |
+| `cRider::isUberGrabAllowed` | Matching | 0.00% | 16 |
+| `cRider::isUberRailAllowed` | Matching | 0.00% | 16 |
+| `cRider::getLaunchDelaySecs` | Matching | 0.00% | 8 |
+| `cRider::getAllowNaturalAir` | Matching | 0.00% | 8 |
 
 ### `_Unknown/cRiderSphereTree`
 
@@ -2093,6 +2548,25 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cScreenTint::OldGammaFillG` | Matching | 0.00% | 16 |
 | `cScreenTint::OldGammaFillB` | Matching | 0.00% | 16 |
 
+### `_Unknown/cScriptObjCamera`
+
+12 matching, 0 partial, 1 not started (13 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cScriptObjCamera::GetNumScriptEntities` | Matching | 100.00% | 8 |
+| `cScriptObjCamera::GetScriptEntity(int)` | Matching | 100.00% | 8 |
+| `cScriptObjCamera::~cScriptObjCamera(void)` | Matching | 0.00% | 32 |
+| `cScriptObjCamera::GetCameraEntity` | Matching | 0.00% | 8 |
+| `cScriptObjCamera::GetCameraWeight(void) const` | Matching | 0.00% | 8 |
+| `cScriptObjCamera::GetBaseTransform` | Matching | 0.00% | 8 |
+| `cScriptObjCamera::GetBaseRotX` | Matching | 0.00% | 8 |
+| `cScriptObjCamera::GetBaseRotY` | Matching | 0.00% | 8 |
+| `cScriptObjCamera::GetBaseRotZ` | Matching | 0.00% | 8 |
+| `cScriptObjCamera::GetViewIndex(void) const` | Matching | 0.00% | 8 |
+| `cScriptObjCamera::SetCameraAlgorithm(cCameraAlgorithm *)` | Matching | 0.00% | 8 |
+| `cScriptObjCamera::GetCameraAlgorithm(void) const` | Matching | 0.00% | 8 |
+
 ### `_Unknown/cSetupMan`
 
 18 matching, 0 partial, 0 not started (18 total)
@@ -2117,6 +2591,29 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cSetupMan::func_002690C8(int, int)` | Matching | 97.27% | 192 |
 | `cSetupMan::func_00269B90(int)` | Matching | 97.25% | 176 |
 | `cSetupMan::func_00269CF0(int)` | Matching | 97.25% | 176 |
+
+### `_Unknown/cUILocaleInterface`
+
+5 matching, 0 partial, 0 not started (5 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cUILocaleInterface::setDisplayMode(char)` | Matching | 100.00% | 48 |
+| `cUILocaleInterface::setLanguage(char)` | Matching | 100.00% | 8 |
+| `cUILocaleInterface::getStringByHash(unsigned int)` | Matching | 100.00% | 8 |
+| `cUILocaleInterface::tAttrLocale::tAttrLocale(void)` | Matching | 83.33% | 24 |
+| `cUILocaleInterface::~cUILocaleInterface(void)` | Matching | 0.00% | 48 |
+
+### `_Unknown/cUnknownFEStateNet46B6F8`
+
+4 matching, 0 partial, 0 not started (4 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cUnknownFEStateNet46B6F8::func_001DE870` | Matching | 100.00% | 8 |
+| `cUnknownFEStateNet46B6F8::updateSkip` | Matching | 100.00% | 8 |
+| `cUnknownFEStateNet46B6F8::cUnknownFEStateNet46B6F8(void)` | Matching | 0.00% | 64 |
+| `cUnknownFEStateNet46B6F8::~cUnknownFEStateNet46B6F8(void)` | Matching | 0.00% | 40 |
 
 ### `_Unknown/cUnknownOVState473248`
 
@@ -2246,6 +2743,18 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 0 matching, 0 partial, 1 not started (1 total)
 
+### `_Unknown/func_00140D80`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00140EE0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00141040`
+
+0 matching, 0 partial, 1 not started (1 total)
+
 ### `_Unknown/func_001411A0`
 
 0 matching, 0 partial, 1 not started (1 total)
@@ -2255,6 +2764,70 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 0 matching, 0 partial, 1 not started (1 total)
 
 ### `_Unknown/func_001411B8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001411C0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00141320`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001415C8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00141728`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00141888`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001419E8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00141B48`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00141CA8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00141E08`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00141F68`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001420C8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00142228`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001424D0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00142630`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00142790`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001428F0`
 
 0 matching, 0 partial, 1 not started (1 total)
 
@@ -2309,6 +2882,54 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 ### `_Unknown/func_0015B028`
 
 0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0015BB00`
+
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cBERewardInterface::submit` | Matching | 100.00% | 8 |
+
+### `_Unknown/func_0015BB08`
+
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cBERewardInterface::discard` | Matching | 100.00% | 8 |
+
+### `_Unknown/func_0015BCC0`
+
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cBEMissionInterface::submit` | Matching | 100.00% | 8 |
+
+### `_Unknown/func_0015BCC8`
+
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cBEMissionInterface::discard` | Matching | 100.00% | 8 |
+
+### `_Unknown/func_0015C760`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0015C788`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0015C7B0`
+
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cBEScoreInterface::GetRiderNewTrackHighScoreIndex(int) const` | Matching | 100.00% | 16 |
 
 ### `_Unknown/func_0015C8F0`
 
@@ -2514,6 +3135,14 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 0 matching, 0 partial, 1 not started (1 total)
 
+### `_Unknown/func_001DB778`
+
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `vector<cBXString *, BXAllocator<cBXString *> >::_M_insert_aux(cBXString **, cBXString *const &)` | Matching | 0.00% | 416 |
+
 ### `_Unknown/func_001DBC98`
 
 0 matching, 0 partial, 1 not started (1 total)
@@ -2551,6 +3180,38 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 0 matching, 0 partial, 1 not started (1 total)
 
 ### `_Unknown/func_001DD800`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DD890`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DD898`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DD8C8`
+
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cFEStateRiderDetail::~cFEStateRiderDetail(void)` | Matching | 100.00% | 40 |
+
+### `_Unknown/func_001DE4B0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DE4E8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DE7B0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DF470`
 
 0 matching, 0 partial, 1 not started (1 total)
 
@@ -2962,6 +3623,10 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `func_002438E8()` | Matching | 100.00% | 8 |
 
+### `_Unknown/func_002441F8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
 ### `_Unknown/func_00244230`
 
 1 matching, 0 partial, 0 not started (1 total)
@@ -2977,6 +3642,14 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `func_00244238()` | Matching | 100.00% | 8 |
+
+### `_Unknown/func_00244880`
+
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cGameComm::stopSyncInput` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_00244A38`
 
@@ -3214,6 +3887,14 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 0 matching, 0 partial, 1 not started (1 total)
 
+### `_Unknown/func_00267128`
+
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `vector<cPrivateMessage const *, BXAllocator<cPrivateMessage *> >::_M_insert_aux(cPrivateMessage const **, cPrivateMessage const *const &)` | Matching | 0.00% | 416 |
+
 ### `_Unknown/func_00267468`
 
 1 matching, 0 partial, 0 not started (1 total)
@@ -3221,6 +3902,66 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `func_00267468` | Matching | 97.74% | 2336 |
+
+### `_Unknown/func_002680A8`
+
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `online::ChatEvent::clone(void) const` | Matching | 99.55% | 176 |
+
+### `_Unknown/func_002683F0`
+
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `online::tUnknownDownEvent::clone(void) const` | Matching | 95.71% | 112 |
+
+### `_Unknown/func_002687C0`
+
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `online::tUnknownUserInfoEvent::clone(void) const` | Matching | 99.81% | 208 |
+
+### `_Unknown/func_002688E0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00268950`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002689B8`
+
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `BuddyMan::~BuddyMan(void)` | Matching | 98.00% | 200 |
+
+### `_Unknown/func_00268A80`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00268A88`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00268EA0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00268EC8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00268EF0`
+
+0 matching, 0 partial, 1 not started (1 total)
 
 ### `_Unknown/func_00269EA0`
 
@@ -3238,9 +3979,33 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 0 matching, 0 partial, 1 not started (1 total)
 
+### `_Unknown/func_00283D70`
+
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cCircularBuffer<5, tNISListEntry>::operator[](int)` | Matching | 0.00% | 48 |
+
 ### `_Unknown/func_00283E60`
 
 0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00284878`
+
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cScriptObjRider::OnInSeqKeyEvent(cScriptPlayerEntity *, int, float, int)` | Matching | 100.00% | 8 |
+
+### `_Unknown/func_00284880`
+
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cScriptObjRider::OnInSeqUpdate(cScriptPlayerEntity *, int, float, float, int)` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_00284B80`
 
@@ -3841,22 +4606,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 ### `_Unknown/func_002D2988`
 
 0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_002D39D8`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cPS2MemCard::GetState` | Matching | 100.00% | 8 |
-
-### `_Unknown/func_002D39E0`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cPS2MemCard::UnMount` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_002D39E8`
 
@@ -4622,10 +5371,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 0 matching, 0 partial, 1 not started (1 total)
 
-### `_Unknown/func_003607E8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
 ### `_Unknown/func_00360C78`
 
 0 matching, 0 partial, 1 not started (1 total)
@@ -4637,66 +5382,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `func_00360D90()` | Matching | 100.00% | 8 |
-
-### `_Unknown/func_00360DA0`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cMoveNode::apply` | Matching | 100.00% | 40 |
-
-### `_Unknown/func_00360DC8`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cMoveNode::updateAnimState` | Matching | 100.00% | 8 |
-
-### `_Unknown/func_00360DD0`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cMoveNode::isMoveNode` | Matching | 100.00% | 8 |
-
-### `_Unknown/func_00360DD8`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cMoveNode::updateRootTransform` | Matching | 100.00% | 16 |
-
-### `_Unknown/func_00360F20`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_00360F48`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_00360F70`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_00360F98`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_00360FC0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_00360FE8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_00361010`
-
-0 matching, 0 partial, 1 not started (1 total)
 
 ### `_Unknown/func_003615D8`
 
@@ -5494,14 +6179,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `cUIScrollBar::getValue` | Matching | 100.00% | 8 |
 
-### `_Unknown/func_003A6180`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cUIProgress::getValue` | Matching | 100.00% | 8 |
-
 ### `_Unknown/func_003A6250`
 
 0 matching, 0 partial, 1 not started (1 total)
@@ -5726,6 +6403,16 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `tParticleEmitter::tParticleEmitter(void)` | Matching | 100.00% | 8 |
 
+### `_Unknown/tUnknownFEUISound`
+
+3 matching, 0 partial, 0 not started (3 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `tUnknownFEUISound::~tUnknownFEUISound(void)` | Matching | 100.00% | 48 |
+| `tUnknownFEUISound::soundInitialize` | Matching | 100.00% | 8 |
+| `tUnknownFEUISound::soundShutdown` | Matching | 100.00% | 8 |
+
 ### `_Unknown/tUnknownHUDRiderPart`
 
 2 matching, 0 partial, 2 not started (4 total)
@@ -5746,12 +6433,25 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/tUnknownSetupReadyEvent`
 
-2 matching, 0 partial, 2 not started (4 total)
+2 matching, 2 partial, 0 not started (4 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `tUnknownSetupReadyEvent::clone(void) const` | Matching | 95.42% | 96 |
 | `tUnknownSetupUnreadyEvent::clone(void) const` | Matching | 95.42% | 96 |
+| `tUnknownSetupReadyEvent::~tUnknownSetupReadyEvent(void)` | Partial | 0.00% | 32 |
+| `tUnknownSetupUnreadyEvent::~tUnknownSetupUnreadyEvent(void)` | Partial | 0.00% | 32 |
+
+### `_Unknown/tUnknownSetupRowEvent`
+
+2 matching, 2 partial, 0 not started (4 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `tUnknownSetupSettingEvent::clone(void) const` | Partial | 95.43% | 112 |
+| `tUnknownSetupRowEvent::clone(void) const` | Partial | 95.31% | 104 |
+| `tUnknownSetupRowEvent::~tUnknownSetupRowEvent(void)` | Matching | 0.00% | 48 |
+| `tUnknownSetupSettingEvent::~tUnknownSetupSettingEvent(void)` | Matching | 0.00% | 48 |
 
 ### `_UnknownLib/FILE_loadpackat`
 
@@ -13021,23 +13721,23 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cKeyboardPopup::getObjName(int, char *, bool)` | Matching | 98.81% | 536 |
 | `cKeyboardPopup::fillSelectableKeys` | Matching | 98.61% | 288 |
 | `cKeyboardPopup::handleQuickKeyPress(int)` | Matching | 98.51% | 272 |
+| `cKeyboardPopup::onWidgetCreate(cUIThing *)` | Matching | 98.44% | 264 |
 | `cKeyboardPopup::setInputText(char const *)` | Matching | 98.28% | 232 |
 | `cKeyboardPopup::func_001CC6E8(char)` | Matching | 98.21% | 224 |
 | `cKeyboardPopup::handleMovementUpFromQuickKeyRow(bool)` | Matching | 98.15% | 216 |
 | `cKeyboardPopup::handleMovementDownToLast(bool)` | Matching | 98.08% | 208 |
 | `cKeyboardPopup::handleMovementDownFromLast(bool)` | Matching | 98.00% | 200 |
 | `cKeyboardPopup::AddAsciiEdit(char)` | Matching | 98.00% | 200 |
-| `cKeyboardPopup::onWidgetCreate(cUIThing *)` | Matching | 97.83% | 264 |
 | `cKeyboardPopup::onInputBegin(cUIInput *)` | Partial | 97.65% | 1808 |
 | `cKeyboardPopup::handleMovementDownFromQuickKeyRow(bool)` | Matching | 97.50% | 160 |
 | `cKeyboardPopup::handleMovementUpFromLast(bool)` | Matching | 97.50% | 160 |
 | `cKeyboardPopup::onUpdate` | Matching | 97.00% | 136 |
 | `cKeyboardPopup::updateEdit(bool)` | Matching | 96.94% | 144 |
 | `cKeyboardPopup::~cKeyboardPopup(void)` | Matching | 96.15% | 104 |
+| `cKeyboardPopup::onCreateScreen` | Matching | 96.15% | 104 |
 | `cKeyboardPopup::setPasswordText(char *)` | Matching | 96.15% | 104 |
 | `cKeyboardPopup::setStatic(char const *)` | Matching | 96.07% | 112 |
 | `cKeyboardPopup::onGainTransition(bool)` | Partial | 96.04% | 960 |
-| `cKeyboardPopup::onCreateScreen` | Matching | 95.77% | 104 |
 | `cKeyboardPopup::setStatic(unsigned int)` | Matching | 95.77% | 104 |
 | `cKeyboardPopup::onGainFocus(cUIState *)` | Matching | 95.45% | 88 |
 | `cKeyboardPopup::setScale(cUIText *)` | Matching | 95.45% | 88 |
@@ -13519,7 +14219,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFEStateUberTrick::func_00183B08` | Matching | 99.38% | 256 |
 | `cFEStateUberTrick::func_00183C08` | Matching | 99.38% | 256 |
 | `cFEStateCharSetup::onCreateScreen` | Matching | 99.36% | 736 |
-| `cFEStateCharSelect::updateWidget(char, char)` | Matching | 99.28% | 800 |
+| `cFEStateCharSelect::updateWidget(char, char)` | Matching | 99.33% | 800 |
 | `cFEStateCharSelect::updateCharacter3DPos` | Partial | 98.95% | 816 |
 | `cFEStateCheatCharSelect::onWidgetCreate(cUIThing *)` | Matching | 98.85% | 520 |
 | `cFEStateUberTrick::onWidgetCreate(cUIThing *)` | Matching | 98.73% | 488 |
@@ -15036,40 +15736,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `cOVStateTrophy::onCreateScreen` | Matching | 96.15% | 104 |
 
-### `inline/ai_144070`
-
-27 matching, 0 partial, 0 not started (27 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cAI::getDangerMan(void) const` | Matching | 0.00% | 8 |
-| `cAI::getNumRiders(void) const` | Matching | 0.00% | 8 |
-| `cAI::getNumPlayers` | Matching | 0.00% | 8 |
-| `cAI::getNumComputers` | Matching | 0.00% | 8 |
-| `cAI::getNumActors` | Matching | 0.00% | 8 |
-| `cAI::getNumMissionRiders` | Matching | 0.00% | 8 |
-| `cAI::getRider(int)` | Matching | 0.00% | 16 |
-| `cAI::getPlayer(int)` | Matching | 0.00% | 16 |
-| `cAI::getComputer(int)` | Matching | 0.00% | 16 |
-| `cAI::getActor(int)` | Matching | 0.00% | 16 |
-| `cAI::getMissionRider(int)` | Matching | 0.00% | 16 |
-| `cAI::setComputerRidersActive(bool)` | Matching | 0.00% | 8 |
-| `cAI::setComputerActorsActive(bool)` | Matching | 0.00% | 8 |
-| `cAI::areComputerActorsActive` | Matching | 0.00% | 8 |
-| `cAI::getAITick` | Matching | 0.00% | 8 |
-| `cAI::setAITick(int)` | Matching | 0.00% | 8 |
-| `cAI::getEventTimerTick(void) const` | Matching | 0.00% | 8 |
-| `cAI::incrementEventTimerTick` | Matching | 0.00% | 16 |
-| `cAI::setEventTimerTick(int)` | Matching | 0.00% | 8 |
-| `cAI::getRaceTimeElapsed` | Matching | 0.00% | 32 |
-| `cAI::getAIState(void) const` | Matching | 0.00% | 8 |
-| `cAI::getCountdownTicksLeft(void) const` | Matching | 0.00% | 8 |
-| `cAI::setCountdownTicksLeft(int)` | Matching | 0.00% | 8 |
-| `cAI::setPodiumActor(int, eBECharacters)` | Matching | 0.00% | 16 |
-| `cAI::getPodiumActor(int)` | Matching | 0.00% | 16 |
-| `cAI::getEndOfRaceTimer(void) const` | Matching | 0.00% | 8 |
-| `cAI::getFocusMan` | Matching | 0.00% | 8 |
-
 ### `inline/aifwddiff_340970`
 
 1 matching, 0 partial, 0 not started (1 total)
@@ -15077,14 +15743,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `tAIFwdDiff::tAIFwdDiff(void)` | Matching | 100.00% | 152 |
-
-### `inline/airmotion_140EE0`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cAirMotion::~cAirMotion(void)` | Matching | 0.00% | 352 |
 
 ### `inline/airstreamer_2F7B78`
 
@@ -15143,6 +15801,17 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cAnimNode::getAnimMat(int)` | Matching | 0.00% | 96 |
 | `cAnimNode::clearFrameEvent` | Matching | 0.00% | 16 |
 
+### `inline/animobject_361150`
+
+4 matching, 0 partial, 0 not started (4 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cAnimObjectNode::getNodeState` | Matching | 0.00% | 8 |
+| `cAnimObjectNode::getAnimSpeed` | Matching | 0.00% | 24 |
+| `cAnimObjectNode::getAnimDir(void) const` | Matching | 0.00% | 40 |
+| `cAnimObjectNode::isComplete` | Matching | 0.00% | 8 |
+
 ### `inline/animsequencer_144670`
 
 3 matching, 0 partial, 0 not started (3 total)
@@ -15152,6 +15821,16 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cAnimSequence::tEventFlags::clear(int)` | Matching | 0.00% | 48 |
 | `cAnimSequence::tEventFlags::isSet(int)` | Matching | 0.00% | 24 |
 | `cAnimSequence::tEventFlags::isJustChanged(int)` | Matching | 0.00% | 24 |
+
+### `inline/animteeter_361400`
+
+3 matching, 0 partial, 0 not started (3 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cAnimTeeterNode::~cAnimTeeterNode(void)` | Matching | 0.00% | 88 |
+| `cAnimTeeterNode::getNodeState` | Matching | 0.00% | 8 |
+| `cAnimTeeterNode::getAnimDir(void) const` | Matching | 0.00% | 40 |
 
 ### `inline/appman_320920`
 
@@ -15323,60 +16002,12 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cBEEconInterface::submit` | Matching | 0.00% | 8 |
 | `cBEEconInterface::discard` | Matching | 0.00% | 8 |
 
-### `inline/beintmission_15BCC0`
+### `inline/beintnetwork_15C660`
 
-7 matching, 0 partial, 0 not started (7 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cBEMissionInterface::submit` | Matching | 0.00% | 8 |
-| `cBEMissionInterface::discard` | Matching | 0.00% | 8 |
-| `cBEMissionInterface::purgeInterface` | Matching | 0.00% | 40 |
-| `cBEMissionInterface::getNextSessionID(void) const` | Matching | 0.00% | 8 |
-| `cBEMissionInterface::setNextSessionID(unsigned int)` | Matching | 0.00% | 8 |
-| `cBEMissionInterface::setMissionActive(bool)` | Matching | 0.00% | 16 |
-| `cBEMissionInterface::cBEMissionInterface(void)` | Matching | 0.00% | 24 |
-
-### `inline/beintnetwork_15C250`
-
-35 matching, 0 partial, 0 not started (35 total)
+1 matching, 0 partial, 0 not started (1 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `cBENetworkInterface::purgeInterface` | Matching | 0.00% | 40 |
-| `cBENetworkInterface::setIsNetworkGame(bool)` | Matching | 0.00% | 16 |
-| `cBENetworkInterface::getIsNetworkGame(void) const` | Matching | 0.00% | 16 |
-| `cBENetworkInterface::setIsRankedGame(bool)` | Matching | 0.00% | 16 |
-| `cBENetworkInterface::getIsRankedGame(void) const` | Matching | 0.00% | 16 |
-| `cBENetworkInterface::setIsHost(bool)` | Matching | 0.00% | 16 |
-| `cBENetworkInterface::getIsHost(void) const` | Matching | 0.00% | 16 |
-| `cBENetworkInterface::setPort(int)` | Matching | 0.00% | 16 |
-| `cBENetworkInterface::getPort(void) const` | Matching | 0.00% | 16 |
-| `cBENetworkInterface::setLatency(float)` | Matching | 0.00% | 16 |
-| `cBENetworkInterface::getLatency(void) const` | Matching | 0.00% | 16 |
-| `cBENetworkInterface::setPlayerID(int)` | Matching | 0.00% | 16 |
-| `cBENetworkInterface::getPlayerID(void) const` | Matching | 0.00% | 16 |
-| `cBENetworkInterface::setHostName(char const *)` | Matching | 0.00% | 32 |
-| `cBENetworkInterface::getHostName(void) const` | Matching | 0.00% | 16 |
-| `cBENetworkInterface::setGameName(char const *)` | Matching | 0.00% | 32 |
-| `cBENetworkInterface::getGameName(void) const` | Matching | 0.00% | 16 |
-| `cBENetworkInterface::setPassword(char const *)` | Matching | 0.00% | 32 |
-| `cBENetworkInterface::getPassword(void) const` | Matching | 0.00% | 16 |
-| `cBENetworkInterface::setNetworkActive(bool)` | Matching | 0.00% | 16 |
-| `cBENetworkInterface::func_0015C3D8(int)` | Matching | 0.00% | 16 |
-| `cBENetworkInterface::func_0015C3E8(void) const` | Matching | 0.00% | 16 |
-| `cBENetworkInterface::func_0015C3F8(int)` | Matching | 0.00% | 16 |
-| `cBENetworkInterface::func_0015C408(void) const` | Matching | 0.00% | 16 |
-| `cBENetworkInterface::func_0015C418(tUnknownNetworkRecord const &)` | Matching | 0.00% | 184 |
-| `cBENetworkInterface::func_0015C4D0(void) const` | Matching | 0.00% | 16 |
-| `cBENetworkInterface::func_0015C4E0(tUnknownNetworkRecord const &)` | Matching | 0.00% | 184 |
-| `cBENetworkInterface::func_0015C598(void) const` | Matching | 0.00% | 16 |
-| `cBENetworkInterface::func_0015C5A8` | Matching | 0.00% | 16 |
-| `cBENetworkInterface::func_0015C5B8` | Matching | 0.00% | 16 |
-| `cBENetworkInterface::setOpponentAttributes(unsigned char const *)` | Matching | 0.00% | 56 |
-| `cBENetworkInterface::getOpponentAttributes(void) const` | Matching | 0.00% | 16 |
-| `cBENetworkInterface::getRankedGameCharacterLevel` | Matching | 0.00% | 8 |
-| `cBENetworkInterface::getOverallOpponentLevel(void) const` | Matching | 0.00% | 72 |
 | `cBENetworkInterface::cBENetworkInterface(void)` | Matching | 0.00% | 24 |
 
 ### `inline/beintnewrace_15BB20`
@@ -15405,45 +16036,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cBENewRaceInterface::setNewRaceActive(bool)` | Matching | 0.00% | 16 |
 | `cBENewRaceInterface::cBENewRaceInterface(void)` | Matching | 0.00% | 24 |
 
-### `inline/beintoption_15BD30`
-
-32 matching, 0 partial, 0 not started (32 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cBEOptionInterface::purgeInterface` | Matching | 0.00% | 40 |
-| `cBEOptionInterface::getOptions(void) const` | Matching | 0.00% | 184 |
-| `cBEOptionInterface::setOptions(tBEOptionDB const &)` | Matching | 0.00% | 176 |
-| `cBEOptionInterface::setUseMetricUnits(bool)` | Matching | 0.00% | 40 |
-| `cBEOptionInterface::setUseWidescreen(unsigned char)` | Matching | 0.00% | 40 |
-| `cBEOptionInterface::setLanguage(unsigned char)` | Matching | 0.00% | 40 |
-| `cBEOptionInterface::setBrightness(unsigned char)` | Matching | 0.00% | 40 |
-| `cBEOptionInterface::setReplayOption(unsigned char)` | Matching | 0.00% | 40 |
-| `cBEOptionInterface::getUseAutoLoad` | Matching | 0.00% | 8 |
-| `cBEOptionInterface::getLanguage` | Matching | 0.00% | 24 |
-| `cBEOptionInterface::setSoundMode(unsigned char)` | Matching | 0.00% | 40 |
-| `cBEOptionInterface::setAudioMix(unsigned char)` | Matching | 0.00% | 40 |
-| `cBEOptionInterface::setRadioBigVolume(unsigned char)` | Matching | 0.00% | 32 |
-| `cBEOptionInterface::setCharacterVolume(unsigned char)` | Matching | 0.00% | 40 |
-| `cBEOptionInterface::setSFXVolume(unsigned char)` | Matching | 0.00% | 40 |
-| `cBEOptionInterface::setUseArcadeSFX(bool)` | Matching | 0.00% | 40 |
-| `cBEOptionInterface::setUseDJSpeechSFX(bool)` | Matching | 0.00% | 40 |
-| `cBEOptionInterface::setUseVOIP(bool)` | Matching | 0.00% | 40 |
-| `cBEOptionInterface::getSoundMode` | Matching | 0.00% | 24 |
-| `cBEOptionInterface::getAudioMix` | Matching | 0.00% | 24 |
-| `cBEOptionInterface::getRadioBigVolume` | Matching | 0.00% | 16 |
-| `cBEOptionInterface::getCharacterVolume` | Matching | 0.00% | 16 |
-| `cBEOptionInterface::getSFXVolume` | Matching | 0.00% | 24 |
-| `cBEOptionInterface::getUseArcadeSFX` | Matching | 0.00% | 16 |
-| `cBEOptionInterface::getUseDJSpeechSFX` | Matching | 0.00% | 24 |
-| `cBEOptionInterface::getUseVOIP` | Matching | 0.00% | 24 |
-| `cBEOptionInterface::setQuickKeyMessage(int, char const *)` | Matching | 0.00% | 48 |
-| `cBEOptionInterface::setHUDDetail(int)` | Matching | 0.00% | 40 |
-| `cBEOptionInterface::setVtDelta(int)` | Matching | 0.00% | 16 |
-| `cBEOptionInterface::setHzDelta(int)` | Matching | 0.00% | 16 |
-| `cBEOptionInterface::setOptionActive(bool)` | Matching | 0.00% | 16 |
-| `cBEOptionInterface::cBEOptionInterface(void)` | Matching | 0.00% | 24 |
-
 ### `inline/beintplayer_15BB10`
 
 2 matching, 0 partial, 0 not started (2 total)
@@ -15462,15 +16054,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cBENewPlayerInterface::purgeInterface` | Matching | 0.00% | 40 |
 | `cBENewPlayerInterface::setNewPlayerActive(bool)` | Matching | 0.00% | 16 |
 
-### `inline/beintreward_15BB00`
-
-2 matching, 0 partial, 0 not started (2 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cBERewardInterface::submit` | Matching | 0.00% | 8 |
-| `cBERewardInterface::discard` | Matching | 0.00% | 8 |
-
 ### `inline/beintsavefile_15C6D8`
 
 2 matching, 0 partial, 0 not started (2 total)
@@ -15482,14 +16065,18 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `inline/beintscore_15C738`
 
-5 matching, 0 partial, 0 not started (5 total)
+1 matching, 0 partial, 0 not started (1 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cBEScoreInterface::purgeInterface` | Matching | 0.00% | 40 |
-| `cBEScoreInterface::isNewPersonalHighScore` | Matching | 0.00% | 40 |
-| `cBEScoreInterface::isNewTrackHighScore` | Matching | 0.00% | 40 |
-| `cBEScoreInterface::GetRiderNewTrackHighScoreIndex(int) const` | Matching | 0.00% | 16 |
+
+### `inline/beintscore_15C7C0`
+
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
 | `cBEScoreInterface::setScoreActive(bool)` | Matching | 0.00% | 16 |
 
 ### `inline/beintstat_15C678`
@@ -15530,14 +16117,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cBezierMan::SetPatchDist(float)` | Matching | 100.00% | 8 |
 | `cBezierMan::GetPatchDist` | Matching | 100.00% | 8 |
 | `cBezierMan::AddPatch(tPatchRecord *, unsigned char const *, int const *, bool, tLightMats *)` | Matching | 100.00% | 40 |
-
-### `inline/boardpresscontrol_141728`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cBoardPressControl::~cBoardPressControl(void)` | Matching | 0.00% | 352 |
 
 ### `inline/boardsparkfx_2F7AD8`
 
@@ -15585,14 +16164,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cBoostNode::boostStart` | Matching | 0.00% | 8 |
 | `cBoostNode::boostEnd` | Matching | 0.00% | 8 |
 
-### `inline/bumpcontrol_1419E8`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cBumpControl::~cBumpControl(void)` | Matching | 0.00% | 352 |
-
 ### `inline/bxlist_1DB718`
 
 1 matching, 0 partial, 0 not started (1 total)
@@ -15601,22 +16172,43 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `_List_base<online::Event const *, BXAllocator<online::Event *> >::clear(void)` | Matching | 0.00% | 96 |
 
-### `inline/bxvector_1DB778`
+### `inline/bxps2memcard_2D37D8`
 
-2 matching, 0 partial, 0 not started (2 total)
+16 matching, 0 partial, 1 not started (17 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `vector<cBXString *, BXAllocator<cBXString *> >::_M_insert_aux(cBXString **, cBXString *const &)` | Matching | 0.00% | 416 |
+| `cPS2MemCard::GetDevice` | Matching | 0.00% | 8 |
+| `cPS2MemCard::IsInvalid` | Matching | 0.00% | 48 |
+| `cPS2MemCard::IsAvailable` | Matching | 0.00% | 48 |
+| `cPS2MemCard::IsUsable(int)` | Matching | 0.00% | 176 |
+| `cPS2MemCard::IsFormatted` | Matching | 0.00% | 48 |
+| `cPS2MemCard::IsWrongDevice` | Matching | 0.00% | 8 |
+| `cPS2MemCard::IsWrongDevice(int)` | Matching | 0.00% | 8 |
+| `cPS2MemCard::CardChanged` | Matching | 0.00% | 32 |
+| `cPS2MemCard::GetStatus(unsigned short *)` | Matching | 0.00% | 32 |
+| `cPS2MemCard::GetMaxFiles` | Matching | 0.00% | 8 |
+| `cPS2MemCard::GetMaxDevices` | Matching | 0.00% | 8 |
+| `cPS2MemCard::GetDeviceNameRaw(int, unsigned short *, int)` | Matching | 0.00% | 40 |
+| `cPS2MemCard::HasCustomDeviceName` | Matching | 0.00% | 8 |
+| `cPS2MemCard::GetLastError` | Matching | 0.00% | 32 |
+| `cPS2MemCard::GetState` | Matching | 0.00% | 8 |
+| `cPS2MemCard::UnMount` | Matching | 0.00% | 8 |
+
+### `inline/bxvector_1DB918`
+
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
 | `vector<cPrivateMessage const *, BXAllocator<cBXString *> >::_M_insert_aux(cPrivateMessage const **, cPrivateMessage const *const &)` | Matching | 0.00% | 416 |
 
-### `inline/bxvector_267128`
+### `inline/bxvector_2672C8`
 
-2 matching, 0 partial, 0 not started (2 total)
+1 matching, 0 partial, 0 not started (1 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `vector<cPrivateMessage const *, BXAllocator<cPrivateMessage *> >::_M_insert_aux(cPrivateMessage const **, cPrivateMessage const *const &)` | Matching | 0.00% | 416 |
 | `vector<cChallenger const *, BXAllocator<cChallenger *> >::_M_insert_aux(cChallenger const **, cChallenger const *const &)` | Matching | 0.00% | 416 |
 
 ### `inline/cOVState_MAP_2212C8`
@@ -15639,15 +16231,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cOVTemplate_PauseMenu::cOVTemplate_PauseMenu(void)` | Matching | 0.00% | 96 |
 | `cOVTemplate_PauseMenu::cOVTemplate_PauseMenu(cUIEngine *, tOVStateEnum)` | Matching | 0.00% | 112 |
 | `cOVTemplate_PauseMenu::~cOVTemplate_PauseMenu(void)` | Matching | 0.00% | 40 |
-
-### `inline/cPreStartScreen_243A80`
-
-2 matching, 0 partial, 0 not started (2 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cPreStartScreen::~cPreStartScreen(void)` | Matching | 0.00% | 48 |
-| `cPreStartScreen::load` | Matching | 0.00% | 8 |
 
 ### `inline/cVisualEffect_2F7BF0`
 
@@ -15715,14 +16298,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `cCrowdSys::CROWD_GetData(eCrowdIntensity)` | Matching | 0.00% | 24 |
 
-### `inline/cruisecontrol_1415C8`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cCruiseControl::~cCruiseControl(void)` | Matching | 0.00% | 352 |
-
 ### `inline/cutscenetransitionman_2F81B8`
 
 2 matching, 0 partial, 0 not started (2 total)
@@ -15777,17 +16352,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `DeletePersonaMenu<cDebugLobbyScreen::OnDeletePersona>::onCommand(cMenuItem *, int)` | Matching | 0.00% | 40 |
 | `AccountDetailsMenu<cDebugLobbyScreen::OnCreate>::onCommand(cMenuItem *, int)` | Matching | 0.00% | 48 |
 | `AccountDetailsMenu<cDebugLobbyScreen::OnLogin>::onCommand(cMenuItem *, int)` | Matching | 0.00% | 48 |
-
-### `inline/debugfe_1DC900`
-
-4 matching, 0 partial, 0 not started (4 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cAppModule::~cAppModule(void)` | Matching | 0.00% | 48 |
-| `cAppModule::purge` | Matching | 0.00% | 8 |
-| `cAppModule::gainFocus` | Matching | 0.00% | 8 |
-| `cDebugScreen::~cDebugScreen(void)` | Matching | 0.00% | 48 |
 
 ### `inline/debugfe_1DCD00`
 
@@ -15856,7 +16420,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `inline/event_267E18`
 
-22 matching, 0 partial, 0 not started (22 total)
+9 matching, 0 partial, 0 not started (9 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -15869,7 +16433,13 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `online::NetErrorEvent::~NetErrorEvent(void)` | Matching | 0.00% | 48 |
 | `online::NetErrorEvent::clone(void) const` | Matching | 0.00% | 96 |
 | `online::ChatEvent::~ChatEvent(void)` | Matching | 0.00% | 96 |
-| `online::ChatEvent::clone(void) const` | Matching | 0.00% | 176 |
+
+### `inline/event_268158`
+
+7 matching, 0 partial, 0 not started (7 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
 | `online::NewsEvent::~NewsEvent(void)` | Matching | 0.00% | 88 |
 | `online::NewsEvent::clone(void) const` | Matching | 0.00% | 96 |
 | `online::AcctTooYoungEvent::~AcctTooYoungEvent(void)` | Matching | 0.00% | 48 |
@@ -15877,7 +16447,13 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `online::AcctLockedEvent::~AcctLockedEvent(void)` | Matching | 0.00% | 96 |
 | `online::AcctLockedEvent::clone(void) const` | Matching | 0.00% | 144 |
 | `online::tUnknownDownEvent::~tUnknownDownEvent(void)` | Matching | 0.00% | 88 |
-| `online::tUnknownDownEvent::clone(void) const` | Matching | 0.00% | 112 |
+
+### `inline/event_268460`
+
+4 matching, 0 partial, 0 not started (4 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
 | `online::FindPlayerEvent::~FindPlayerEvent(void)` | Matching | 0.00% | 96 |
 | `online::FindPlayerEvent::clone(void) const` | Matching | 0.00% | 200 |
 | `online::PingEvent::~PingEvent(void)` | Matching | 0.00% | 88 |
@@ -15885,12 +16461,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `inline/event_268790`
 
-2 matching, 0 partial, 0 not started (2 total)
+1 matching, 0 partial, 0 not started (1 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `online::tUnknownUserInfoEvent::~tUnknownUserInfoEvent(void)` | Matching | 0.00% | 48 |
-| `online::tUnknownUserInfoEvent::clone(void) const` | Matching | 0.00% | 208 |
 
 ### `inline/fadescreen_243A40`
 
@@ -15985,87 +16560,20 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cScreenKeyboard::cursorRight` | Matching | 0.00% | 32 |
 | `cScreenKeyboard::cursorLeft` | Matching | 0.00% | 24 |
 
-### `inline/fememcard_1DDD28`
+### `inline/fememcard_1DDE18`
 
-19 matching, 0 partial, 1 not started (20 total)
+1 matching, 0 partial, 0 not started (1 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `cFEMemCard::isSavePressed` | Matching | 0.00% | 16 |
-| `cFEMemCard::isLoadPressed` | Matching | 0.00% | 16 |
-| `cFEMemCard::isDeletePressed` | Matching | 0.00% | 16 |
-| `cFEMemCard::isCancelPressed` | Matching | 0.00% | 16 |
-| `cFEMemCard::isOWPressed` | Matching | 0.00% | 16 |
-| `cFEMemCard::isDeviceSelected` | Matching | 0.00% | 16 |
-| `cFEMemCard::isNextMCPressed` | Matching | 0.00% | 16 |
-| `cFEMemCard::isPrevMCPressed` | Matching | 0.00% | 16 |
-| `cFEMemCard::isFormatPressed` | Matching | 0.00% | 16 |
-| `cFEMemCard::callbackIsRetryPressed` | Matching | 0.00% | 16 |
-| `cFEMemCard::onCreateScreen` | Matching | 0.00% | 8 |
-| `cFEMemCard::onMenuGainFocus(cUIGroup *)` | Matching | 0.00% | 8 |
-| `cFEMemCard::onWidgetEvent(cUIThing *, unsigned int)` | Matching | 0.00% | 8 |
-| `cFEMemCard::displayStatus` | Matching | 0.00% | 8 |
-| `cFEMemCard::updateDone` | Matching | 0.00% | 8 |
-| `cFEMemCard::hideActionButtons(bool)` | Matching | 0.00% | 8 |
-| `cFEMemCard::hideDeleteButton(bool)` | Matching | 0.00% | 8 |
-| `cFEMemCard::hideMainButton(bool, bool)` | Matching | 0.00% | 8 |
 | `cFEMemCard::cFEMemCard(void)` | Matching | 0.00% | 96 |
 
-### `inline/fepopup_1DD920`
+### `inline/fepopup_1DDBC0`
 
-64 matching, 0 partial, 0 not started (64 total)
+15 matching, 0 partial, 0 not started (15 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `cPopupInfo::setPopupType(int)` | Matching | 0.00% | 8 |
-| `cPopupInfo::getPopupType` | Matching | 0.00% | 8 |
-| `cPopupInfo::setMiscData(int)` | Matching | 0.00% | 8 |
-| `cPopupInfo::getMiscData` | Matching | 0.00% | 8 |
-| `cPopupInfo::setPassUpdate(bool)` | Matching | 0.00% | 8 |
-| `cPopupInfo::getPassUpdate` | Matching | 0.00% | 8 |
-| `cPopupInfo::setOffset(t3Vector)` | Matching | 0.00% | 64 |
-| `cPopupInfo::getOffset` | Matching | 0.00% | 32 |
-| `cPopupInfo::setDefaultOption(int)` | Matching | 0.00% | 8 |
-| `cPopupInfo::getDefaultOption` | Matching | 0.00% | 8 |
-| `cPopupInfo::setReceivePrevCommand(bool)` | Matching | 0.00% | 8 |
-| `cPopupInfo::getReceivePrevCommand` | Matching | 0.00% | 8 |
-| `cPopupInfo::setLayerOffset(int)` | Matching | 0.00% | 8 |
-| `cPopupInfo::getLayerOffset` | Matching | 0.00% | 8 |
-| `cPopupInfo::setBackgroundType(ePopupBackground)` | Matching | 0.00% | 8 |
-| `cPopupInfo::getBackgroundType` | Matching | 0.00% | 8 |
-| `cPopupInfo::setMaxCharacters(int)` | Matching | 0.00% | 8 |
-| `cPopupInfo::getMaxCharacters` | Matching | 0.00% | 8 |
-| `cPopupInfo::setMinBackgroundSize(float)` | Matching | 0.00% | 8 |
-| `cPopupInfo::getMinBackgroundSize` | Matching | 0.00% | 8 |
-| `cPopupInfo::setUseCenterAlignedOptions(bool)` | Matching | 0.00% | 8 |
-| `cPopupInfo::getUseCenterAlignedOptions` | Matching | 0.00% | 8 |
-| `cPopupInfo::setUseCenterAlignedText(bool)` | Matching | 0.00% | 8 |
-| `cPopupInfo::getUseCenterAlignedText` | Matching | 0.00% | 8 |
-| `cPopupInfo::setPopupMessage(char const *)` | Matching | 0.00% | 16 |
-| `cPopupInfo::setPopupMessage(unsigned short const *)` | Matching | 0.00% | 16 |
-| `cPopupInfo::setPopupMessage(unsigned int)` | Matching | 0.00% | 16 |
-| `cPopupInfo::setPopupMessage(tPopupElement const *)` | Matching | 0.00% | 24 |
-| `cPopupInfo::getPopupMessage` | Matching | 0.00% | 8 |
-| `cPopupInfo::setPopupTitle(char const *)` | Matching | 0.00% | 16 |
-| `cPopupInfo::setPopupTitle(unsigned short const *)` | Matching | 0.00% | 16 |
-| `cPopupInfo::setPopupTitle(unsigned int)` | Matching | 0.00% | 16 |
-| `cPopupInfo::setPopupTitle(tPopupElement const *)` | Matching | 0.00% | 24 |
-| `cPopupInfo::getPopupTitle` | Matching | 0.00% | 8 |
-| `cPopupInfo::setPopupEntryBoxTitle(char const *)` | Matching | 0.00% | 16 |
-| `cPopupInfo::setPopupEntryBoxTitle(unsigned short const *)` | Matching | 0.00% | 16 |
-| `cPopupInfo::setPopupEntryBoxTitle(unsigned int)` | Matching | 0.00% | 16 |
-| `cPopupInfo::setPopupEntryBoxTitle(tPopupElement const *)` | Matching | 0.00% | 24 |
-| `cPopupInfo::getPopupEntryBoxTitle` | Matching | 0.00% | 8 |
-| `cPopupInfo::setPopupEntryBoxInitial(char const *)` | Matching | 0.00% | 16 |
-| `cPopupInfo::setPopupEntryBoxInitial(unsigned short const *)` | Matching | 0.00% | 16 |
-| `cPopupInfo::setPopupEntryBoxInitial(unsigned int)` | Matching | 0.00% | 16 |
-| `cPopupInfo::setPopupEntryBoxInitial(tPopupElement const *)` | Matching | 0.00% | 24 |
-| `cPopupInfo::getPopupEntryBoxInitial` | Matching | 0.00% | 8 |
-| `cPopupInfo::setPopupPostPending(char const *)` | Matching | 0.00% | 16 |
-| `cPopupInfo::setPopupPostPending(unsigned short const *)` | Matching | 0.00% | 16 |
-| `cPopupInfo::setPopupPostPending(unsigned int)` | Matching | 0.00% | 16 |
-| `cPopupInfo::setPopupPostPending(tPopupElement const *)` | Matching | 0.00% | 24 |
-| `cPopupInfo::getPopupPostPending` | Matching | 0.00% | 8 |
 | `cPopupInfo::setDeferEventsFlag(bool)` | Matching | 0.00% | 8 |
 | `cPopupInfo::getDeferEventsFlag` | Matching | 0.00% | 8 |
 | `cScreenPopup::cScreenPopup(void)` | Matching | 0.00% | 80 |
@@ -16119,18 +16627,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFEPopupScreenPos::onUpdate` | Matching | 0.00% | 808 |
 | `cFEPopupScreenPos::onLoseTransition` | Matching | 0.00% | 8 |
 
-### `inline/fepopupvideocalibration_1DEB58`
-
-5 matching, 0 partial, 0 not started (5 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cFEPopupVideoCalibration::~cFEPopupVideoCalibration(void)` | Matching | 0.00% | 40 |
-| `cFEPopupVideoCalibration::onGainTransition(bool)` | Matching | 0.00% | 8 |
-| `cFEPopupVideoCalibration::onLoseTransition` | Matching | 0.00% | 8 |
-| `cFEPopupVideoCalibration::onCreateScreen` | Matching | 0.00% | 216 |
-| `cFEPopupVideoCalibration::onInputBegin(cUIInput *)` | Matching | 0.00% | 384 |
-
 ### `inline/fereal_1DCCD8`
 
 2 matching, 0 partial, 0 not started (2 total)
@@ -16139,16 +16635,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `cRealFE::getConnMan` | Matching | 0.00% | 16 |
 | `cRealFE::getGameConnMan` | Matching | 0.00% | 16 |
-
-### `inline/fereal_1E0740`
-
-3 matching, 0 partial, 0 not started (3 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `tUnknownFEUISound::~tUnknownFEUISound(void)` | Matching | 0.00% | 48 |
-| `tUnknownFEUISound::soundInitialize` | Matching | 0.00% | 8 |
-| `tUnknownFEUISound::soundShutdown` | Matching | 0.00% | 8 |
 
 ### `inline/fesound_1E0780`
 
@@ -16183,7 +16669,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `inline/festatebigradio_1E0510`
 
-16 matching, 0 partial, 0 not started (16 total)
+4 matching, 0 partial, 0 not started (4 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -16191,18 +16677,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFEStateAudioOptions::~cFEStateAudioOptions(void)` | Matching | 0.00% | 40 |
 | `cFEStateAudioOptions::isInStore(void) const` | Matching | 0.00% | 8 |
 | `cFEStateRequestLine::cFEStateRequestLine(void)` | Matching | 0.00% | 56 |
-| `cFEStateRequestLine::~cFEStateRequestLine(void)` | Matching | 0.00% | 40 |
-| `cFEStateRequestLine::isInStore` | Matching | 0.00% | 8 |
-| `cFEStateRequestLine::countBits(unsigned long)` | Matching | 0.00% | 48 |
-| `cFEStateRequestLine::selectSong(int)` | Matching | 0.00% | 24 |
-| `cFEStateRequestLine::unselectSong(int)` | Matching | 0.00% | 32 |
-| `cFEStateRequestLine::isEmptyPlaylist` | Matching | 0.00% | 16 |
-| `cFEStateRequestLine::isOnlySongInPlaylist(int)` | Matching | 0.00% | 32 |
-| `cFEStateRequestLine::isSongSelected(int)` | Matching | 0.00% | 32 |
-| `cFEStateRequestLine::getNumSongsInPlaylist` | Matching | 0.00% | 56 |
-| `cFEStateRequestLine::isSongOwned(int)` | Matching | 0.00% | 32 |
-| `cFEStateRequestLine::ownSong(int)` | Matching | 0.00% | 24 |
-| `cFEStateRequestLine::getNumOwnedSongs` | Matching | 0.00% | 56 |
 
 ### `inline/festatebonusmaterial_1DE750`
 
@@ -16231,17 +16705,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFEStateCareerStats::cFEStateCareerStats(void)` | Matching | 0.00% | 56 |
 | `cFEStateCareerStats::~cFEStateCareerStats(void)` | Matching | 0.00% | 40 |
 
-### `inline/festatecharequip_1DF9B0`
-
-4 matching, 0 partial, 0 not started (4 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cFEStateCharEquip::isEquipMode` | Matching | 0.00% | 16 |
-| `cFEStateCharEquip::isIconsLoaded` | Matching | 0.00% | 8 |
-| `cFEStateCharEquip::setCanSwitchEquipMode(int)` | Matching | 0.00% | 8 |
-| `cFEStateCharEquip::canSwitchEquipMode` | Matching | 0.00% | 8 |
-
 ### `inline/festatecharselect_1DD840`
 
 1 matching, 0 partial, 0 not started (1 total)
@@ -16252,25 +16715,32 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `inline/festatecharsetup_1DD868`
 
-7 matching, 0 partial, 0 not started (7 total)
+1 matching, 0 partial, 0 not started (1 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cFEStateCheatCharSelect::~cFEStateCheatCharSelect(void)` | Matching | 0.00% | 40 |
-| `cFEStateCheatCharSelect::isDone` | Matching | 0.00% | 8 |
-| `cFEStateCheatCharSelect::getCheatCharID` | Matching | 0.00% | 8 |
+
+### `inline/festatecharsetup_1DD8A0`
+
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
 | `cFEStateCharSetup::~cFEStateCharSetup(void)` | Matching | 0.00% | 40 |
-| `cFEStateRiderDetail::~cFEStateRiderDetail(void)` | Matching | 0.00% | 40 |
+
+### `inline/festatecharsetup_1DD8F0`
+
+2 matching, 0 partial, 0 not started (2 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
 | `cFEStateUberTrick::~cFEStateUberTrick(void)` | Matching | 0.00% | 40 |
 | `cFEStateUberTrick::onMenuGainFocus(cUIGroup *)` | Matching | 0.00% | 8 |
 
-### `inline/festatecredits_1DE4B0`
+### `inline/festateeventselect_1DE528`
 
-0 matching, 0 partial, 1 not started (1 total)
-
-### `inline/festateeventselect_1DE4E8`
-
-2 matching, 0 partial, 1 not started (3 total)
+2 matching, 0 partial, 0 not started (2 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -16346,26 +16816,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFEStateSelectPersona::func_001DE870` | Matching | 0.00% | 8 |
 | `cFEStateSelectPersona::updateSkip` | Matching | 0.00% | 8 |
 
-### `inline/festatenetbase_1DE7B0`
-
-12 matching, 1 partial, 0 not started (13 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cFEStateNet::cFEStateNet(void)` | Partial | 0.00% | 176 |
-| `cFEStateNet::onInputBegin(cUIInput *)` | Matching | 0.00% | 8 |
-| `cFEStateNet::func_001DE868(cUIState *)` | Matching | 0.00% | 8 |
-| `cFEStateNet::func_001DE870` | Matching | 0.00% | 8 |
-| `cFEStateNet::getFEPath` | Matching | 0.00% | 8 |
-| `cFEStateNet::fePathIsOnline` | Matching | 0.00% | 16 |
-| `cFEStateNet::func_001DE890` | Matching | 0.00% | 16 |
-| `cFEStateNet::func_001DE8A0(int)` | Matching | 0.00% | 8 |
-| `cFEStateNet::func_001DE8A8` | Matching | 0.00% | 32 |
-| `cUnknownFEStateNet46B6F8::cUnknownFEStateNet46B6F8(void)` | Matching | 0.00% | 64 |
-| `cUnknownFEStateNet46B6F8::func_001DE870` | Matching | 0.00% | 8 |
-| `cUnknownFEStateNet46B6F8::updateSkip` | Matching | 0.00% | 8 |
-| `cUnknownFEStateNet46B6F8::~cUnknownFEStateNet46B6F8(void)` | Matching | 0.00% | 40 |
-
 ### `inline/festatenetconfig_1DF580`
 
 2 matching, 0 partial, 0 not started (2 total)
@@ -16438,20 +16888,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFEStateLogin::updateSkip` | Matching | 0.00% | 8 |
 | `cFEStateLogin::func_001DE870` | Matching | 0.00% | 8 |
 
-### `inline/festatenethelppopup_1DF900`
-
-7 matching, 0 partial, 0 not started (7 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cFEStateNetHelpPopup::cFEStateNetHelpPopup(void)` | Matching | 0.00% | 96 |
-| `cFEStateNetHelpPopup::~cFEStateNetHelpPopup(void)` | Matching | 0.00% | 40 |
-| `cFEStateNetHelpPopup::onLoseTransition` | Matching | 0.00% | 8 |
-| `cFEStateNetHelpPopup::setScreenName(unsigned int)` | Matching | 0.00% | 8 |
-| `cFEStateNetHelpPopup::setBottomText(unsigned int)` | Matching | 0.00% | 8 |
-| `cFEStateNetHelpPopup::setReferEventsToParent(int)` | Matching | 0.00% | 8 |
-| `cFEStateNetHelpPopup::getReferEventsToParent` | Matching | 0.00% | 8 |
-
 ### `inline/festatenetmainmenu_1DF5C8`
 
 10 matching, 0 partial, 1 not started (11 total)
@@ -16468,25 +16904,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFEStateNetSSXWorld::~cFEStateNetSSXWorld(void)` | Matching | 0.00% | 40 |
 | `cFEStateNetQuickMessages::cFEStateNetQuickMessages(void)` | Matching | 0.00% | 64 |
 | `cFEStateNetQuickMessages::~cFEStateNetQuickMessages(void)` | Matching | 0.00% | 40 |
-
-### `inline/festatenetmainmenu_1E0E98`
-
-12 matching, 0 partial, 0 not started (12 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cFEStateStats::~cFEStateStats(void)` | Matching | 0.00% | 40 |
-| `cFEStateStats::onMenuGainFocus(cUIGroup *)` | Matching | 0.00% | 8 |
-| `cFEStateNetNews::~cFEStateNetNews(void)` | Matching | 0.00% | 40 |
-| `cFEStateNetNews::onLoseTransition` | Matching | 0.00% | 8 |
-| `cFEStateRelogin::cFEStateRelogin(void)` | Matching | 0.00% | 56 |
-| `cFEStateRelogin::~cFEStateRelogin(void)` | Matching | 0.00% | 40 |
-| `cFEStateRelogin::onLoseTransition` | Matching | 0.00% | 8 |
-| `cFEStateNetMessenger::cFEStateNetMessenger(void)` | Matching | 0.00% | 88 |
-| `cFEStateNetMessenger::onLoseTransition` | Matching | 0.00% | 8 |
-| `cFEStateNetMessenger::onGainTransition(bool)` | Matching | 0.00% | 48 |
-| `cFEStateReadMessagePopup::cFEStateReadMessagePopup(void)` | Matching | 0.00% | 80 |
-| `cFEStateReadMessagePopup::onLoseTransition` | Matching | 0.00% | 8 |
 
 ### `inline/festateoptions_1DDEE8`
 
@@ -16513,18 +16930,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFEStateOptionsDeviceSelect::~cFEStateOptionsDeviceSelect(void)` | Matching | 0.00% | 40 |
 | `cFEStateOptionsDeviceSelect::cFEStateOptionsDeviceSelect(void)` | Matching | 0.00% | 64 |
 
-### `inline/festateoptions_1DE9F8`
-
-5 matching, 0 partial, 0 not started (5 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cFEPopupOptionReset::~cFEPopupOptionReset(void)` | Matching | 0.00% | 40 |
-| `cFEPopupOptionReset::onCreateScreen` | Matching | 0.00% | 96 |
-| `cFEPopupOptionReset::onWidgetMenu(cUIMenu *, unsigned int, unsigned int)` | Matching | 0.00% | 40 |
-| `cFEPopupOptionReset::onWidgetEvent(cUIThing *, unsigned int)` | Matching | 0.00% | 168 |
-| `cFEPopupOptionReset::getData(int)` | Matching | 0.00% | 8 |
-
 ### `inline/festateprofile_1DE218`
 
 2 matching, 0 partial, 1 not started (3 total)
@@ -16545,61 +16950,19 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `inline/festaterewards_1DF9D8`
 
-72 matching, 0 partial, 0 not started (72 total)
+2 matching, 0 partial, 0 not started (2 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cFEStateRewardGalleryBase::cFEStateRewardGalleryBase(void)` | Matching | 0.00% | 56 |
 | `cFEStateRewardGalleryBase::~cFEStateRewardGalleryBase(void)` | Matching | 0.00% | 96 |
-| `cFEStateRewardGalleryBase::getStoreNum` | Matching | 0.00% | 8 |
-| `cFEStateRewardGalleryBase::isInStore` | Matching | 0.00% | 16 |
-| `cFEStateRewardGalleryBase::getIconsFileName` | Matching | 0.00% | 8 |
-| `cFEStateRewardGalleryBase::isIconsLoaded` | Matching | 0.00% | 16 |
-| `cFEStateRewardGalleryCheatChars::getIconID(int)` | Matching | 0.00% | 8 |
-| `cFEStateRewardGalleryConceptArts::getTextureElement(int)` | Matching | 0.00% | 8 |
-| `cFEStateRewardGalleryBase::isRewardsLoaded` | Matching | 0.00% | 16 |
-| `cFEStateRewardGalleryBase::allocRewards` | Matching | 0.00% | 8 |
-| `cFEStateRewardGalleryBase::purgeRewards` | Matching | 0.00% | 8 |
-| `cFEStateRewardGalleryBase::getReward(int)` | Matching | 0.00% | 8 |
-| `cFEStateRewardGalleryBase::getRewardCost(void const *)` | Matching | 0.00% | 8 |
-| `cFEStateRewardGalleryBase::getRewardStoreNum(void const *)` | Matching | 0.00% | 8 |
-| `cFEStateRewardGalleryBase::getRewardName(void const *)` | Matching | 0.00% | 8 |
-| `cFEStateRewardGalleryPosters::cFEStateRewardGalleryPosters(void)` | Matching | 0.00% | 56 |
-| `cFEStateRewardGalleryPosters::~cFEStateRewardGalleryPosters(void)` | Matching | 0.00% | 96 |
-| `cFEStateRewardGalleryPosters::getReward(int)` | Matching | 0.00% | 16 |
-| `cFEStateRewardGalleryPosters::getRewardCost(void const *)` | Matching | 0.00% | 24 |
-| `cFEStateRewardGalleryPosters::getRewardStoreNum(void const *)` | Matching | 0.00% | 8 |
-| `cFEStateRewardGalleryPosters::getRewardName(void const *)` | Matching | 0.00% | 8 |
-| `cFEStateRewardGalleryTradingCards::cFEStateRewardGalleryTradingCards(void)` | Matching | 0.00% | 56 |
-| `cFEStateRewardGalleryTradingCards::~cFEStateRewardGalleryTradingCards(void)` | Matching | 0.00% | 96 |
-| `cFEStateRewardGalleryTradingCards::getReward(int)` | Matching | 0.00% | 16 |
-| `cFEStateRewardGalleryTradingCards::getRewardCost(void const *)` | Matching | 0.00% | 24 |
-| `cFEStateRewardGalleryTradingCards::getRewardStoreNum(void const *)` | Matching | 0.00% | 8 |
-| `cFEStateRewardGalleryTradingCards::getRewardName(void const *)` | Matching | 0.00% | 8 |
-| `cFEStateRewardGalleryConceptArts::cFEStateRewardGalleryConceptArts(void)` | Matching | 0.00% | 56 |
-| `cFEStateRewardGalleryConceptArts::~cFEStateRewardGalleryConceptArts(void)` | Matching | 0.00% | 96 |
-| `cFEStateRewardGalleryConceptArts::getReward(int)` | Matching | 0.00% | 16 |
-| `cFEStateRewardGalleryConceptArts::getRewardCost(void const *)` | Matching | 0.00% | 24 |
-| `cFEStateRewardGalleryConceptArts::getRewardStoreNum(void const *)` | Matching | 0.00% | 8 |
-| `cFEStateRewardGalleryConceptArts::getRewardName(void const *)` | Matching | 0.00% | 8 |
-| `cFEStateRewardGalleryVideos::cFEStateRewardGalleryVideos(void)` | Matching | 0.00% | 56 |
-| `cFEStateRewardGalleryVideos::~cFEStateRewardGalleryVideos(void)` | Matching | 0.00% | 96 |
-| `cFEStateRewardGalleryVideos::getReward(int)` | Matching | 0.00% | 16 |
-| `cFEStateRewardGalleryVideos::getRewardCost(void const *)` | Matching | 0.00% | 24 |
-| `cFEStateRewardGalleryVideos::getRewardStoreNum(void const *)` | Matching | 0.00% | 8 |
-| `cFEStateRewardGalleryVideos::getRewardName(void const *)` | Matching | 0.00% | 8 |
-| `cFEStateRewardGalleryToys::cFEStateRewardGalleryToys(void)` | Matching | 0.00% | 56 |
-| `cFEStateRewardGalleryToys::~cFEStateRewardGalleryToys(void)` | Matching | 0.00% | 96 |
-| `cFEStateRewardGalleryToys::getReward(int)` | Matching | 0.00% | 16 |
-| `cFEStateRewardGalleryToys::getRewardCost(void const *)` | Matching | 0.00% | 24 |
-| `cFEStateRewardGalleryToys::getRewardStoreNum(void const *)` | Matching | 0.00% | 8 |
-| `cFEStateRewardGalleryToys::getRewardName(void const *)` | Matching | 0.00% | 8 |
-| `cFEStateRewardGalleryCheatChars::cFEStateRewardGalleryCheatChars(void)` | Matching | 0.00% | 56 |
-| `cFEStateRewardGalleryCheatChars::~cFEStateRewardGalleryCheatChars(void)` | Matching | 0.00% | 96 |
-| `cFEStateRewardGalleryCheatChars::getReward(int)` | Matching | 0.00% | 16 |
-| `cFEStateRewardGalleryCheatChars::getRewardCost(void const *)` | Matching | 0.00% | 24 |
-| `cFEStateRewardGalleryCheatChars::getRewardStoreNum(void const *)` | Matching | 0.00% | 8 |
-| `cFEStateRewardGalleryCheatChars::getRewardName(void const *)` | Matching | 0.00% | 8 |
+
+### `inline/festaterewards_1DFFD0`
+
+21 matching, 0 partial, 0 not started (21 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
 | `cFEStatePreviewReward::cFEStatePreviewReward(void)` | Matching | 0.00% | 56 |
 | `cFEStatePreviewReward::isRewardHorizontal` | Matching | 0.00% | 8 |
 | `cFEStatePreviewReward::isRewardVertical` | Matching | 0.00% | 8 |
@@ -16633,13 +16996,20 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `inline/festateruleselect_1DF3E0`
 
-5 matching, 0 partial, 1 not started (6 total)
+3 matching, 0 partial, 0 not started (3 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cFEStateRuleSelect::cFEStateRuleSelect(void)` | Matching | 0.00% | 56 |
 | `cFEStateRuleSelect::~cFEStateRuleSelect(void)` | Matching | 0.00% | 40 |
 | `cBraggingRightsMenu::~cBraggingRightsMenu(void)` | Matching | 0.00% | 48 |
+
+### `inline/festateruleselect_1DF4E8`
+
+2 matching, 0 partial, 0 not started (2 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
 | `cFEStateBraggingRights::~cFEStateBraggingRights(void)` | Matching | 0.00% | 144 |
 | `cFEStateBraggingRights::onMenuGainFocus(cUIGroup *)` | Matching | 0.00% | 8 |
 
@@ -16670,14 +17040,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFEStateTransition::cFEStateTransition(void)` | Matching | 0.00% | 56 |
 | `cFEStateTransition::cFEStateTransition(cUIEngine *)` | Matching | 0.00% | 64 |
 | `cFEStateTransition::~cFEStateTransition(void)` | Matching | 0.00% | 40 |
-
-### `inline/finishlinecontrol_1424D0`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cFinishLineControl::~cFinishLineControl(void)` | Matching | 0.00% | 352 |
 
 ### `inline/flagnode_361750`
 
@@ -16718,13 +17080,13 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `cFloatingNode::getNodeState` | Matching | 100.00% | 8 |
-| `cFloatingNode::hasBoundBox` | Matching | 100.00% | 8 |
-| `cFloatingNode::hasAnimMats(void) const` | Matching | 100.00% | 8 |
-| `cFloatingNode::getAnimMats` | Matching | 100.00% | 72 |
-| `cFloatingNode::getAnimMat(int)` | Matching | 100.00% | 88 |
-| `cFloatingNode::updateRootTransform` | Matching | 96.43% | 112 |
-| `cFloatingNode::getBoundBox(void) const` | Matching | 92.86% | 56 |
+| `cFloatingNode::getNodeState` | Matching | 0.00% | 8 |
+| `cFloatingNode::hasBoundBox` | Matching | 0.00% | 8 |
+| `cFloatingNode::getBoundBox(void) const` | Matching | 0.00% | 56 |
+| `cFloatingNode::hasAnimMats(void) const` | Matching | 0.00% | 8 |
+| `cFloatingNode::getAnimMats` | Matching | 0.00% | 72 |
+| `cFloatingNode::getAnimMat(int)` | Matching | 0.00% | 88 |
+| `cFloatingNode::updateRootTransform` | Matching | 0.00% | 112 |
 
 ### `inline/floatrailnode_3615A8`
 
@@ -16766,54 +17128,55 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `inline/game_244240`
 
-96 matching, 0 partial, 0 not started (96 total)
+1 matching, 0 partial, 0 not started (1 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cPauseState::set(tPauseState)` | Matching | 0.00% | 56 |
-| `cGame::getCurrentState` | Matching | 0.00% | 8 |
-| `cGame::getPreviousState` | Matching | 0.00% | 8 |
-| `cGame::getCurrentStateInstance` | Matching | 0.00% | 8 |
-| `cGame::getNash` | Matching | 0.00% | 8 |
-| `cGame::getWorld` | Matching | 0.00% | 8 |
-| `cGame::getDebugFont` | Matching | 0.00% | 8 |
-| `cGame::getMenuSys` | Matching | 0.00% | 8 |
-| `cGame::getAI` | Matching | 0.00% | 8 |
-| `cGame::getUI` | Matching | 0.00% | 8 |
-| `cGame::getReplay` | Matching | 0.00% | 8 |
-| `cGame::getFXLoader` | Matching | 0.00% | 8 |
-| `cGame::getSurfPropCache` | Matching | 0.00% | 8 |
-| `cGame::getWorldSound` | Matching | 0.00% | 8 |
-| `cGame::getAIVisualEffectsObjNode` | Matching | 0.00% | 8 |
-| `cGame::getVisualEffectsObjNode` | Matching | 0.00% | 8 |
-| `cGame::getCutSceneTransitionman` | Matching | 0.00% | 8 |
-| `cGame::getFlagManager` | Matching | 0.00% | 8 |
-| `cGame::getSnowFall` | Matching | 0.00% | 8 |
-| `cGame::getPlaybackMan` | Matching | 0.00% | 8 |
-| `cGame::getSectionMan` | Matching | 0.00% | 8 |
-| `cGame::getInputSync` | Matching | 0.00% | 8 |
-| `cGame::getSkyBox` | Matching | 0.00% | 8 |
-| `cGame::getCrowdMan2d(void) const` | Matching | 0.00% | 8 |
-| `cGame::getCrowdMan3d(void) const` | Matching | 0.00% | 8 |
-| `cGame::getMultiParticleMan(void) const` | Matching | 0.00% | 8 |
-| `cGame::getInstanceMan(void) const` | Matching | 0.00% | 8 |
-| `cGame::getOcclusionMan(void) const` | Matching | 0.00% | 8 |
-| `cGame::getWorldLightMan(void) const` | Matching | 0.00% | 8 |
-| `cGame::getLoadIndicator(void) const` | Matching | 0.00% | 8 |
-| `cGame::getControllerUnplugged` | Matching | 0.00% | 8 |
-| `cGame::getViewMan` | Matching | 0.00% | 8 |
-| `cGame::getGameView(unsigned int)` | Matching | 0.00% | 24 |
-| `cGame::getNumGameView` | Matching | 0.00% | 16 |
-| `cGame::getCurrentRenderView` | Matching | 0.00% | 24 |
-| `cGame::getCurrentRenderViewNum` | Matching | 0.00% | 16 |
-| `cGenericStreamPause::~cGenericStreamPause(void)` | Matching | 0.00% | 48 |
-| `cGenericStreamPause::StreamFocusRender(bool)` | Matching | 0.00% | 8 |
-| `cGenericStreamPause::Flush` | Matching | 0.00% | 8 |
-| `cInput::setPad(cInputPad *)` | Matching | 0.00% | 8 |
-| `cInput::setMap(cInputMap *)` | Matching | 0.00% | 8 |
-| `cVisualEffectsObjNode::~cVisualEffectsObjNode(void)` | Matching | 0.00% | 104 |
-| `cVisualEffectsObjNode::update` | Matching | 0.00% | 48 |
-| `cVisualEffectsObjNode::render` | Matching | 0.00% | 48 |
+
+### `inline/game_244560`
+
+3 matching, 0 partial, 0 not started (3 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cGMFreestyleHandler::~cGMFreestyleHandler(void)` | Matching | 0.00% | 48 |
+| `cGMRaceHandler::~cGMRaceHandler(void)` | Matching | 0.00% | 48 |
+| `cGMMPRaceHandler::~cGMMPRaceHandler(void)` | Matching | 0.00% | 48 |
+
+### `inline/game_244630`
+
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cGMFreerideHandler::~cGMFreerideHandler(void)` | Matching | 0.00% | 48 |
+
+### `inline/game_244690`
+
+4 matching, 0 partial, 0 not started (4 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cGMRivalTimeHandler::~cGMRivalTimeHandler(void)` | Matching | 0.00% | 48 |
+| `cGMRivalPointHandler::~cGMRivalPointHandler(void)` | Matching | 0.00% | 48 |
+| `cGMPointHandler::~cGMPointHandler(void)` | Matching | 0.00% | 48 |
+| `cGMDebugHandler::~cGMDebugHandler(void)` | Matching | 0.00% | 48 |
+
+### `inline/game_244888`
+
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cGame::func_00244888` | Matching | 0.00% | 88 |
+
+### `inline/gamemodeman_2444D8`
+
+10 matching, 0 partial, 0 not started (10 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
 | `cGameModeHandler::cGameModeHandler(void)` | Matching | 0.00% | 24 |
 | `cGameModeHandler::~cGameModeHandler(void)` | Matching | 0.00% | 48 |
 | `cGameModeHandler::setManager(cGameModeMan *)` | Matching | 0.00% | 8 |
@@ -16824,42 +17187,41 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cGameModeHandler::getHeatScore(int, int)` | Matching | 0.00% | 8 |
 | `cGameModeHandler::writeToReplayFrame(cReplayFramePtr *)` | Matching | 0.00% | 8 |
 | `cGameModeHandler::readFromReplayFrame(cReplayFramePtr *)` | Matching | 0.00% | 8 |
-| `cGMFreestyleHandler::~cGMFreestyleHandler(void)` | Matching | 0.00% | 48 |
-| `cGMRaceHandler::~cGMRaceHandler(void)` | Matching | 0.00% | 48 |
-| `cGMMPRaceHandler::~cGMMPRaceHandler(void)` | Matching | 0.00% | 48 |
+
+### `inline/gamemodeman_2445F0`
+
+3 matching, 0 partial, 0 not started (3 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
 | `cGMMPSlopeHandler::~cGMMPSlopeHandler(void)` | Matching | 0.00% | 48 |
 | `cGMMPSlopeHandler::writeToReplayFrame(cReplayFramePtr *)` | Matching | 0.00% | 8 |
 | `cGMMPSlopeHandler::readFromReplayFrame(cReplayFramePtr *)` | Matching | 0.00% | 8 |
-| `cGMFreerideHandler::~cGMFreerideHandler(void)` | Matching | 0.00% | 48 |
+
+### `inline/gamemodeman_244660`
+
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
 | `cGMTimeHandler::~cGMTimeHandler(void)` | Matching | 0.00% | 48 |
-| `cGMRivalTimeHandler::~cGMRivalTimeHandler(void)` | Matching | 0.00% | 48 |
-| `cGMRivalPointHandler::~cGMRivalPointHandler(void)` | Matching | 0.00% | 48 |
-| `cGMPointHandler::~cGMPointHandler(void)` | Matching | 0.00% | 48 |
-| `cGMDebugHandler::~cGMDebugHandler(void)` | Matching | 0.00% | 48 |
-| `cMCOverlayManager::getMemCard(void) const` | Matching | 0.00% | 8 |
-| `cMCOverlayManager::GetState` | Matching | 0.00% | 8 |
-| `cMCOverlayManager::isInSaveOperation` | Matching | 0.00% | 8 |
-| `cMCOverlayManager::isInDeleteOperation` | Matching | 0.00% | 8 |
-| `cMCOverlayManager::isInLoadOperation` | Matching | 0.00% | 32 |
-| `cMCOverlayManager::func_00244790` | Matching | 0.00% | 32 |
-| `cMCOverlayManager::func_002447B0` | Matching | 0.00% | 16 |
-| `cMCOverlayManager::func_002447C0` | Matching | 0.00% | 8 |
-| `cMCOverlayManager::forceCardStatusAck` | Matching | 0.00% | 16 |
-| `cMCOverlayManager::func_002447D8` | Matching | 0.00% | 24 |
-| `cMCOverlayManager::setNewFileName(unsigned short const *)` | Matching | 0.00% | 32 |
-| `cMCOverlayManager::setNewFileName(char const *)` | Matching | 0.00% | 32 |
-| `cMCOverlayManager::getNewFileName` | Matching | 0.00% | 8 |
-| `cMCOverlayManager::PollForFullCard(bool)` | Matching | 0.00% | 8 |
-| `cMCOverlayManager::func_00244840(bool)` | Matching | 0.00% | 8 |
-| `cMCOverlayManager::func_00244848(bool)` | Matching | 0.00% | 8 |
-| `cMCOverlayManager::func_00244850(bool)` | Matching | 0.00% | 8 |
-| `cMCOverlayManager::func_00244858(bool)` | Matching | 0.00% | 8 |
-| `cMCOverlayManager::CallbackMemcard` | Matching | 0.00% | 8 |
-| `cMCOverlayManager::CallbackFalse` | Matching | 0.00% | 8 |
-| `cMCOverlayManager::CallbackTrue` | Matching | 0.00% | 8 |
-| `cMCOverlayManager::Callbackpdate(int)` | Matching | 0.00% | 8 |
-| `cGameComm::stopSyncInput` | Matching | 0.00% | 8 |
-| `cGame::func_00244888` | Matching | 0.00% | 88 |
+
+### `inline/gameobjnodes_244410`
+
+3 matching, 0 partial, 0 not started (3 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cVisualEffectsObjNode::~cVisualEffectsObjNode(void)` | Matching | 0.00% | 104 |
+| `cVisualEffectsObjNode::update` | Matching | 0.00% | 48 |
+| `cVisualEffectsObjNode::render` | Matching | 0.00% | 48 |
+
+### `inline/gameobjnodes_2448E0`
+
+6 matching, 0 partial, 0 not started (6 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
 | `cAIVisualEffectsObjNode::~cAIVisualEffectsObjNode(void)` | Matching | 0.00% | 104 |
 | `cAIVisualEffectsObjNode::update` | Matching | 0.00% | 48 |
 | `cAIVisualEffectsObjNode::render` | Matching | 0.00% | 48 |
@@ -16877,7 +17239,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `inline/gamestate_243C80`
 
-36 matching, 0 partial, 0 not started (36 total)
+35 matching, 0 partial, 0 not started (35 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -16916,7 +17278,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cGFPodiumState::~cGFPodiumState(void)` | Matching | 0.00% | 48 |
 | `cGFPodiumState::cGFPodiumState(void)` | Matching | 0.00% | 56 |
 | `cGFReplayStartState::~cGFReplayStartState(void)` | Matching | 0.00% | 48 |
-| `cGFReplayStartState::cGFReplayStartState(void)` | Matching | 0.00% | 56 |
 
 ### `inline/garbageman_394B38`
 
@@ -16926,45 +17287,61 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `cGarbageMan::~cGarbageMan(void)` | Matching | 0.00% | 48 |
 
-### `inline/gatecontrol_141E08`
+### `inline/handplantmotion_141480`
 
 1 matching, 0 partial, 0 not started (1 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `cGateControl::~cGateControl(void)` | Matching | 0.00% | 352 |
+| `cHandplantMotion::cHandplantMotion(int)` | Matching | 0.00% | 328 |
 
-### `inline/groundmotion_140D80`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cGroundMotion::~cGroundMotion(void)` | Matching | 0.00% | 352 |
-
-### `inline/handplantcontrol_1428F0`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cHandplantControl::~cHandplantControl(void)` | Matching | 0.00% | 352 |
-
-### `inline/handplantmotion_141320`
+### `inline/input_244400`
 
 2 matching, 0 partial, 0 not started (2 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `cHandplantMotion::~cHandplantMotion(void)` | Matching | 0.00% | 352 |
-| `cHandplantMotion::cHandplantMotion(int)` | Matching | 0.00% | 328 |
+| `cInput::setPad(cInputPad *)` | Matching | 0.00% | 8 |
+| `cInput::setMap(cInputMap *)` | Matching | 0.00% | 8 |
 
-### `inline/instancenode_360A28`
+### `inline/instancenode_3608E8`
 
-13 matching, 0 partial, 0 not started (13 total)
+45 matching, 0 partial, 0 not started (45 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `cInstanceNode::update` | Matching | 0.00% | 40 |
+| `cInstanceNode::updateNode` | Matching | 0.00% | 8 |
+| `cInstanceNode::isMoveNode` | Matching | 0.00% | 8 |
+| `cInstanceNode::getSectionId` | Matching | 0.00% | 16 |
+| `cInstanceNode::isComplete` | Matching | 0.00% | 8 |
+| `cInstanceNode::throwMe(t4Vector const &)` | Matching | 0.00% | 8 |
+| `cInstanceNode::getNodeState` | Matching | 0.00% | 8 |
+| `cInstanceNode::hasFocusCount(void) const` | Matching | 0.00% | 8 |
+| `cInstanceNode::incFocusCount(tInstanceRecord *)` | Matching | 0.00% | 8 |
+| `cInstanceNode::decFocusCount(tInstanceRecord *)` | Matching | 0.00% | 8 |
+| `cInstanceNode::getFocusCount(void) const` | Matching | 0.00% | 8 |
+| `cInstanceNode::getInstance` | Matching | 0.00% | 8 |
+| `cInstanceNode::getRootTransform` | Matching | 0.00% | 16 |
+| `cInstanceNode::getRootTransform(tInstanceRecord *)` | Matching | 0.00% | 16 |
+| `cInstanceNode::hasAnimMats(void) const` | Matching | 0.00% | 8 |
+| `cInstanceNode::getAnimMats` | Matching | 0.00% | 8 |
+| `cInstanceNode::getInstAnimMats(tInstanceRecord *)` | Matching | 0.00% | 8 |
+| `cInstanceNode::getAnimMat(int)` | Matching | 0.00% | 8 |
+| `cInstanceNode::getAnimFrame(void) const` | Matching | 0.00% | 16 |
+| `cInstanceNode::getAnimDir(void) const` | Matching | 0.00% | 8 |
+| `cInstanceNode::frameUpdateEvent(float)` | Matching | 0.00% | 8 |
+| `cInstanceNode::signal(int, float)` | Matching | 0.00% | 8 |
+| `cInstanceNode::makeActive` | Matching | 0.00% | 8 |
+| `cInstanceNode::hasIntersect(void) const` | Matching | 0.00% | 8 |
+| `cInstanceNode::intersect(cWorldIntersectType &, tIntersectInfo *, int, int)` | Matching | 0.00% | 8 |
+| `cInstanceNode::onCollide(tCollideInfo const *, tIntersectInfo const *, cBeing *)` | Matching | 0.00% | 8 |
+| `cInstanceNode::setDebounce(float)` | Matching | 0.00% | 8 |
+| `cInstanceNode::updateIntersectInfo(tIntersectInfo &)` | Matching | 0.00% | 8 |
+| `cInstanceNode::applyForce(tIntersectInfo const &, t4Vector const &)` | Matching | 0.00% | 8 |
+| `cInstanceNode::hasBoundBox` | Matching | 0.00% | 8 |
+| `cInstanceNode::getBoundBox(void) const` | Matching | 0.00% | 8 |
+| `cInstanceNode::isFlexRail(void) const` | Matching | 0.00% | 8 |
 | `cDeadNode::~cDeadNode(void)` | Matching | 0.00% | 40 |
 | `cDeadNode::expire(bool)` | Matching | 0.00% | 8 |
 | `cDeadNode::loseFocus` | Matching | 0.00% | 8 |
@@ -16981,20 +17358,13 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `inline/keyframeanim_3611A0`
 
-3 matching, 0 partial, 0 not started (3 total)
+13 matching, 0 partial, 0 not started (13 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cAnimFrame::cAnimFrame(void)` | Matching | 0.00% | 56 |
 | `cAnimFrame::~cAnimFrame(void)` | Matching | 0.00% | 48 |
 | `cAnimFrame::getAngles(t4Vector &) const` | Matching | 0.00% | 64 |
-
-### `inline/keyframeanim_361248`
-
-10 matching, 0 partial, 0 not started (10 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
 | `cMeshAnimFrame::cMeshAnimFrame(void)` | Matching | 0.00% | 72 |
 | `cMeshAnimFrame::~cMeshAnimFrame(void)` | Matching | 0.00% | 48 |
 | `cMeshAnimFrame::init` | Matching | 0.00% | 56 |
@@ -17045,16 +17415,12 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFELoadScreen::cFELoadScreen(void)` | Matching | 0.00% | 64 |
 | `cFELoadScreen::func_00243C70(int)` | Matching | 0.00% | 16 |
 
-### `inline/loadscreens_245228`
+### `inline/loadscreens_2453F0`
 
-39 matching, 0 partial, 3 not started (42 total)
+35 matching, 0 partial, 3 not started (38 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `cFEStateProgressive::~cFEStateProgressive(void)` | Matching | 0.00% | 32 |
-| `cFEStateProgressive::onCreateScreen` | Matching | 0.00% | 144 |
-| `cFEStateProgressive::onWidgetEvent(cUIThing *, unsigned int)` | Matching | 0.00% | 264 |
-| `cFEStateProgressive::onWidgetMenu(cUIMenu *, unsigned int, unsigned int)` | Matching | 0.00% | 16 |
 | `cGameLoadState::~cGameLoadState(void)` | Matching | 0.00% | 40 |
 | `cGameLoadState::onCreateScreen` | Matching | 0.00% | 224 |
 | `cGameLoadState::onGainTransition(bool)` | Matching | 0.00% | 160 |
@@ -17091,14 +17457,12 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cGameLoadState::widgetCreateMultiP(cUIThing *)` | Matching | 0.00% | 624 |
 | `cFELoadState::widgetCreateQP(cUIThing *)` | Matching | 0.00% | 880 |
 
-### `inline/lobbyman_268890`
+### `inline/lobbyman_268A90`
 
-34 matching, 0 partial, 7 not started (41 total)
+26 matching, 0 partial, 0 not started (26 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `tUnknownNetAccount::tUnknownNetAccount(void)` | Matching | 0.00% | 80 |
-| `BuddyMan::~BuddyMan(void)` | Matching | 0.00% | 200 |
 | `invoke__Q28LobbyMant12LobbyFunctor1PM8LobbyManFP8LobbyManP12LobbyApiMsgT_v0_m1_42onroomlistupdate__8LobbyManP12LobbyApiMsgTP12LobbyApiRefTP12LobbyApiMsgTPv` | Matching | 0.00% | 40 |
 | `invoke__Q28LobbyMant12LobbyFunctor1PM8LobbyManFP8LobbyManP12LobbyApiMsgT_v0_m1_42onuserlistupdate__8LobbyManP12LobbyApiMsgTP12LobbyApiRefTP12LobbyApiMsgTPv` | Matching | 0.00% | 40 |
 | `invoke__Q28LobbyMant12LobbyFunctor1PM8LobbyManFP8LobbyManP12LobbyApiMsgT_v0_m1_42onranklistupdate__8LobbyManP12LobbyApiMsgTP12LobbyApiRefTP12LobbyApiMsgTPv` | Matching | 0.00% | 40 |
@@ -17125,6 +17489,13 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `invoke__Q28LobbyMant12LobbyFunctor1PM8LobbyManFP8LobbyManP12LobbyApiMsgT_v0_m1_46onQuickMatchResponse__8LobbyManP12LobbyApiMsgTP12LobbyApiRefTP12LobbyApiMsgTPv` | Matching | 0.00% | 40 |
 | `invoke__Q28LobbyMant12LobbyFunctor1PM8LobbyManFP8LobbyManP12LobbyApiMsgT_v0_m1_45onchallengeresponse__8LobbyManP12LobbyApiMsgTP12LobbyApiRefTP12LobbyApiMsgTPv` | Matching | 0.00% | 40 |
 | `invoke__Q28LobbyMant12LobbyFunctor1PM8LobbyManFP8LobbyManP12LobbyApiMsgT_v0_m1_49onresultsreportresponse__8LobbyManP12LobbyApiMsgTP12LobbyApiRefTP12LobbyApiMsgTPv` | Matching | 0.00% | 40 |
+
+### `inline/lobbyman_268F18`
+
+6 matching, 0 partial, 0 not started (6 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
 | `invoke__Q28BuddyMant12BuddyFunctor1PM8BuddyManFP8BuddyManP12BuddyApiMsgT_v0_m1_35onconnect__8BuddyManP12BuddyApiMsgTP12BuddyApiRefTP12BuddyApiMsgTPv` | Matching | 0.00% | 40 |
 | `invoke__Q28BuddyMant12BuddyFunctor1PM8BuddyManFP8BuddyManP12BuddyApiMsgT_v0_m1_42onReceiveMessage__8BuddyManP12BuddyApiMsgTP12BuddyApiRefTP12BuddyApiMsgTPv` | Matching | 0.00% | 40 |
 | `invoke__Q28BuddyMant12BuddyFunctor1PM8BuddyManFP8BuddyManP12BuddyApiMsgT_v0_m1_40onrosterupdate__8BuddyManP12BuddyApiMsgTP12BuddyApiRefTP12BuddyApiMsgTPv` | Matching | 0.00% | 40 |
@@ -17273,17 +17644,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cUnknownGraphMenuItem::setCaption(char const *)` | Matching | 0.00% | 8 |
 | `cErrorMenu::~cErrorMenu(void)` | Matching | 0.00% | 96 |
 
-### `inline/messagecenter_21CAE0`
-
-4 matching, 0 partial, 0 not started (4 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cOVState_MESSAGECENTER::~cOVState_MESSAGECENTER(void)` | Matching | 0.00% | 40 |
-| `cOVState_ViewPopup::cOVState_ViewPopup(void)` | Matching | 0.00% | 56 |
-| `cOVState_ViewPopup::~cOVState_ViewPopup(void)` | Matching | 0.00% | 40 |
-| `cOVState_ViewPopup::onLoseTransition` | Matching | 0.00% | 8 |
-
 ### `inline/monitor_2B9D88`
 
 5 matching, 0 partial, 0 not started (5 total)
@@ -17296,41 +17656,52 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cMonitor::MONITOR_Counter` | Matching | 0.00% | 16 |
 | `cMonitor::MONITOR_Delta` | Matching | 0.00% | 40 |
 
-### `inline/movenode_361038`
+### `inline/movenode_360DA0`
 
-1 matching, 0 partial, 0 not started (1 total)
+18 matching, 0 partial, 0 not started (18 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `cMoveNode::apply` | Matching | 0.00% | 40 |
+| `cMoveNode::updateAnimState` | Matching | 0.00% | 8 |
+| `cMoveNode::isMoveNode` | Matching | 0.00% | 8 |
+| `cMoveNode::updateRootTransform` | Matching | 0.00% | 16 |
+| `cMoveNode::getParentMesh(void) const` | Matching | 0.00% | 72 |
+| `cMoveNode::getTransformModifier(void) const` | Matching | 0.00% | 32 |
+| `cMoveNode::hasTextureMat(void) const` | Matching | 0.00% | 32 |
+| `cMoveNode::hasMaterialBlock(void) const` | Matching | 0.00% | 32 |
+| `cMoveNode::getMaterialBlock(void) const` | Matching | 0.00% | 64 |
+| `cMoveNode::getTextureMat(t4Matrix &) const` | Matching | 0.00% | 80 |
+| `cMoveNode::remTransformModifier` | Matching | 0.00% | 40 |
+| `cMoveNode::remUVScrollModifier` | Matching | 0.00% | 40 |
+| `cMoveNode::remTexFlipModifier` | Matching | 0.00% | 40 |
+| `cMoveNode::remPhysicsModifier` | Matching | 0.00% | 40 |
+| `cMoveNode::remHaloModifier` | Matching | 0.00% | 40 |
+| `cMoveNode::remEffectModifier` | Matching | 0.00% | 40 |
+| `cMoveNode::fadeEffectModifier` | Matching | 0.00% | 40 |
 | `cObjectNode::~cObjectNode(void)` | Matching | 0.00% | 40 |
 
 ### `inline/musicsys_2BAC30`
 
-1 matching, 0 partial, 0 not started (1 total)
+11 matching, 0 partial, 1 not started (12 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cMusicSys::MUSIC_Current` | Matching | 0.00% | 8 |
-
-### `inline/musicsys_2BACD8`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
+| `cMusicSys::MUSIC_GetStreamHandle` | Matching | 0.00% | 40 |
+| `cMusicSys::MUSIC_GetNumSongs` | Matching | 0.00% | 8 |
+| `cMusicSys::MUSIC_GetNumActiveSongs` | Matching | 0.00% | 8 |
+| `cMusicSys::MUSIC_GetNumFESongs` | Matching | 0.00% | 8 |
+| `cMusicSys::MUSIC_SongName` | Matching | 0.00% | 24 |
+| `cMusicSys::MUSIC_GetCurrentSongNum` | Matching | 0.00% | 8 |
+| `cMusicSys::MUSIC_SetDelay` | Matching | 0.00% | 32 |
+| `cMusicSys::IsSongPlaying` | Matching | 0.00% | 8 |
+| `cMusicSys::MUSIC_StoreDefaultActiveMap` | Matching | 0.00% | 16 |
 | `cMusicSys::MUSIC_GetDefaultActiveMap` | Matching | 0.00% | 8 |
-
-### `inline/naturalaircontrol_141B48`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cNaturalAirControl::~cNaturalAirControl(void)` | Matching | 0.00% | 352 |
 
 ### `inline/objnode_360700`
 
-21 matching, 0 partial, 0 not started (21 total)
+32 matching, 0 partial, 0 not started (32 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -17355,13 +17726,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cTypeObjNode::setRootTransformDirty` | Matching | 0.00% | 16 |
 | `cTypeObjNode::isRootTransformDirty(void) const` | Matching | 0.00% | 16 |
 | `cTypeObjNode::resetRootTransformDirty` | Matching | 0.00% | 16 |
-
-### `inline/objnode_360800`
-
-10 matching, 0 partial, 0 not started (10 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
+| `cTypeObjNode::getObjNodeCount(int)` | Matching | 0.00% | 24 |
 | `cSortObjNode::compare(cObjNode *) const` | Matching | 0.00% | 64 |
 | `cSortObjNode::equal(cObjNode *) const` | Matching | 0.00% | 64 |
 | `cSortObjNode::getSortIndex(void) const` | Matching | 0.00% | 8 |
@@ -17646,14 +18011,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cPlayerIndicatorFX::writeToReplayFrame(cReplayFramePtr *)` | Matching | 0.00% | 8 |
 | `cPlayerIndicatorFX::readFromReplayFrame(cReplayFramePtr *)` | Matching | 0.00% | 32 |
 
-### `inline/prewindcontrol_141888`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cPrewindControl::~cPrewindControl(void)` | Matching | 0.00% | 352 |
-
 ### `inline/ps2bezierman_394BC0`
 
 12 matching, 0 partial, 2 not started (14 total)
@@ -17711,8 +18068,8 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `cPS2ExecutionMan::~cPS2ExecutionMan(void)` | Matching | 100.00% | 48 |
-| `cPS2ExecutionMan::getCurrentThreadId` | Matching | 87.50% | 32 |
+| `cPS2ExecutionMan::~cPS2ExecutionMan(void)` | Matching | 0.00% | 48 |
+| `cPS2ExecutionMan::getCurrentThreadId` | Matching | 0.00% | 32 |
 
 ### `inline/punchfx_2F7BA0`
 
@@ -17746,22 +18103,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cRailLink::~cRailLink(void)` | Matching | 0.00% | 80 |
-
-### `inline/railslidecontrol_141F68`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cRailslideControl::~cRailslideControl(void)` | Matching | 0.00% | 352 |
-
-### `inline/railslidemotion_141040`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cRailslideMotion::~cRailslideMotion(void)` | Matching | 0.00% | 352 |
 
 ### `inline/rendertoggles_3961D8`
 
@@ -17833,118 +18174,9 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `cReplayHighlight::getFrame(void) const` | Matching | 0.00% | 8 |
 
-### `inline/resetcontrol_142630`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cResetControl::~cResetControl(void)` | Matching | 0.00% | 352 |
-
 ### `inline/rider_140738`
 
-98 matching, 0 partial, 2 not started (100 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cRider::setLocal(bool)` | Matching | 0.00% | 8 |
-| `cRider::isLocal(void) const` | Matching | 0.00% | 8 |
-| `cRider::getVerticalJump` | Matching | 0.00% | 8 |
-| `cRider::didPop` | Matching | 0.00% | 8 |
-| `cRider::isRidingFlexRail` | Matching | 0.00% | 8 |
-| `cRider::getAudioBraking_0_to_1(void) const` | Matching | 0.00% | 8 |
-| `cRider::getAudioEdging_0_to_1(void) const` | Matching | 0.00% | 8 |
-| `cRider::getAudioPressure_0_to_1(void) const` | Matching | 0.00% | 8 |
-| `cRider::getAudioSpeed_0_to_1` | Matching | 0.00% | 8 |
-| `cRider::getBoundBox` | Matching | 0.00% | 8 |
-| `cRider::getSphereTree` | Matching | 0.00% | 8 |
-| `cRider::getFront(void) const` | Matching | 0.00% | 16 |
-| `cRider::getSide(void) const` | Matching | 0.00% | 16 |
-| `cRider::getUp(void) const` | Matching | 0.00% | 16 |
-| `cRider::getPosition` | Matching | 0.00% | 8 |
-| `cRider::getPositionPointer(void) const` | Matching | 0.00% | 8 |
-| `cRider::getRotation(void) const` | Matching | 0.00% | 16 |
-| `cRider::setVelocity(t4Vector const &)` | Matching | 0.00% | 16 |
-| `cRider::getRoot(void) const` | Matching | 0.00% | 48 |
-| `cRider::getGroundNormal(void) const` | Matching | 0.00% | 16 |
-| `cRider::getHeading` | Matching | 0.00% | 192 |
-| `cRider::getAnimModel` | Matching | 0.00% | 8 |
-| `cRider::getRiderAnim` | Matching | 0.00% | 8 |
-| `cRider::getRiderHandler` | Matching | 0.00% | 8 |
-| `cRider::getPatchRID` | Matching | 0.00% | 8 |
-| `cRider::getSectionID` | Matching | 0.00% | 8 |
-| `cRider::isOnRaceCourse` | Matching | 0.00% | 16 |
-| `cRider::isOnHalfPipeCourse` | Matching | 0.00% | 16 |
-| `cRider::getPatchUV` | Matching | 0.00% | 8 |
-| `cRider::getPathPos` | Matching | 0.00% | 8 |
-| `cRider::getIntersectPos` | Matching | 0.00% | 8 |
-| `cRider::getTrackPath` | Matching | 0.00% | 8 |
-| `cRider::setTrackPath(cTrackPath *)` | Matching | 0.00% | 8 |
-| `cRider::getAIPath` | Matching | 0.00% | 8 |
-| `cRider::setAIPath(cAIPath *)` | Matching | 0.00% | 8 |
-| `cRider::setTotalPathDistance(float)` | Matching | 0.00% | 8 |
-| `cRider::setPreviousRanking(int)` | Matching | 0.00% | 8 |
-| `cRider::getPreviousRanking` | Matching | 0.00% | 8 |
-| `cRider::setRaceUnfinished` | Matching | 0.00% | 16 |
-| `cRider::setFinishedRace` | Matching | 0.00% | 32 |
-| `cRider::isPastFinishLine(void) const` | Matching | 0.00% | 40 |
-| `cRider::isFinishedRace(void) const` | Matching | 0.00% | 40 |
-| `cRider::setStartTick(int)` | Matching | 0.00% | 8 |
-| `cRider::getStartTick` | Matching | 0.00% | 8 |
-| `cRider::setFinishTick(int)` | Matching | 0.00% | 8 |
-| `cRider::getFinishTick` | Matching | 0.00% | 8 |
-| `cRider::setPenaltyTicks(int)` | Matching | 0.00% | 8 |
-| `cRider::getPenaltyTicks` | Matching | 0.00% | 8 |
-| `cRider::setDidNotFinish(bool)` | Matching | 0.00% | 8 |
-| `cRider::getDidNotFinish(void) const` | Matching | 0.00% | 8 |
-| `cRider::getAIIndex(void) const` | Matching | 0.00% | 8 |
-| `cRider::setAIIndex(int)` | Matching | 0.00% | 8 |
-| `cRider::getViewIndex(void) const` | Matching | 0.00% | 8 |
-| `cRider::setViewIndex(int)` | Matching | 0.00% | 8 |
-| `cRider::setHuman` | Matching | 0.00% | 16 |
-| `cRider::setActor` | Matching | 0.00% | 16 |
-| `cRider::isHuman(void) const` | Matching | 0.00% | 8 |
-| `cRider::isComputer(void) const` | Matching | 0.00% | 16 |
-| `cRider::isActor(void) const` | Matching | 0.00% | 8 |
-| `cRider::isLocalHuman(void) const` | Matching | 0.00% | 32 |
-| `cRider::getRenderFlag(void) const` | Matching | 0.00% | 8 |
-| `cRider::setRenderFlag(bool)` | Matching | 0.00% | 16 |
-| `cRider::getSafeRenderTick(void) const` | Matching | 0.00% | 8 |
-| `cRider::setSafeRenderTick(int)` | Matching | 0.00% | 8 |
-| `cRider::isInTunnel` | Matching | 0.00% | 8 |
-| `cRider::setInTunnel(bool)` | Matching | 0.00% | 8 |
-| `cRider::getMetrix` | Matching | 0.00% | 8 |
-| `cRider::getAirPredictor` | Matching | 0.00% | 8 |
-| `cRider::GetWipeoutSlideHandle` | Matching | 0.00% | 8 |
-| `cRider::SetWipeoutSlideHandle(int)` | Matching | 0.00% | 8 |
-| `cRider::GetWipeoutTumbleHandle` | Matching | 0.00% | 8 |
-| `cRider::SetWipeoutTumbleHandle(int)` | Matching | 0.00% | 8 |
-| `cRider::vibrationReset` | Matching | 0.00% | 8 |
-| `cRider::vibrationBump(float)` | Matching | 0.00% | 8 |
-| `cRider::vibrationRumble(float)` | Matching | 0.00% | 8 |
-| `cRider::vibrationUpdate` | Matching | 0.00% | 8 |
-| `cRider::getRiderLOD` | Matching | 0.00% | 8 |
-| `cRider::getFocusBox` | Matching | 0.00% | 8 |
-| `cRider::getBoarderShadow` | Matching | 0.00% | 8 |
-| `cRider::getVertAngle` | Matching | 0.00% | 8 |
-| `cRider::DoForceBoardVisualFXForNIS` | Matching | 0.00% | 40 |
-| `cRider::IsOnGroundInNIS` | Matching | 0.00% | 8 |
-| `cRider::IsInNIS` | Matching | 0.00% | 8 |
-| `cRider::GetAttachedRider` | Matching | 0.00% | 8 |
-| `cRider::isRiderOnScreen` | Matching | 0.00% | 8 |
-| `cRider::setBoostMode(int)` | Matching | 0.00% | 32 |
-| `cRider::setWipeoutRecoveryMode(int)` | Matching | 0.00% | 8 |
-| `cRider::setInitialBoost(float)` | Matching | 0.00% | 8 |
-| `cRider::setBoostPowerSource(int)` | Matching | 0.00% | 8 |
-| `cRider::setLaunchDelaySecs(int)` | Matching | 0.00% | 8 |
-| `cRider::setForcedAttribLevel(int)` | Matching | 0.00% | 8 |
-| `cRider::setAllowNaturalAir(int)` | Matching | 0.00% | 8 |
-| `cRider::getBoostMode` | Matching | 0.00% | 8 |
-| `cRider::getWipeoutRecoveryMode` | Matching | 0.00% | 8 |
-| `cRider::isUberGrabAllowed` | Matching | 0.00% | 16 |
-| `cRider::isUberRailAllowed` | Matching | 0.00% | 16 |
-| `cRider::getLaunchDelaySecs` | Matching | 0.00% | 8 |
-| `cRider::getAllowNaturalAir` | Matching | 0.00% | 8 |
+0 matching, 0 partial, 1 not started (1 total)
 
 ### `inline/rideranim_144610`
 
@@ -18009,25 +18241,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cScriptObject::GetObjectID` | Matching | 0.00% | 8 |
 | `cScriptObject::IsInUse` | Matching | 0.00% | 16 |
 
-### `inline/scriptobjcam_284A28`
-
-12 matching, 0 partial, 1 not started (13 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cScriptObjCamera::~cScriptObjCamera(void)` | Matching | 0.00% | 32 |
-| `cScriptObjCamera::GetCameraEntity` | Matching | 0.00% | 8 |
-| `cScriptObjCamera::GetCameraWeight(void) const` | Matching | 0.00% | 8 |
-| `cScriptObjCamera::GetBaseTransform` | Matching | 0.00% | 8 |
-| `cScriptObjCamera::GetBaseRotX` | Matching | 0.00% | 8 |
-| `cScriptObjCamera::GetBaseRotY` | Matching | 0.00% | 8 |
-| `cScriptObjCamera::GetBaseRotZ` | Matching | 0.00% | 8 |
-| `cScriptObjCamera::GetViewIndex(void) const` | Matching | 0.00% | 8 |
-| `cScriptObjCamera::GetNumScriptEntities` | Matching | 0.00% | 8 |
-| `cScriptObjCamera::GetScriptEntity(int)` | Matching | 0.00% | 8 |
-| `cScriptObjCamera::SetCameraAlgorithm(cCameraAlgorithm *)` | Matching | 0.00% | 8 |
-| `cScriptObjCamera::GetCameraAlgorithm(void) const` | Matching | 0.00% | 8 |
-
 ### `inline/scriptobjcammgr_2848A0`
 
 2 matching, 0 partial, 0 not started (2 total)
@@ -18046,15 +18259,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cScriptObjEvent::~cScriptObjEvent(void)` | Matching | 0.00% | 104 |
 | `cScriptObjEvent::GetNumScriptEntities` | Matching | 0.00% | 8 |
 | `cScriptObjEvent::GetScriptEntity(int)` | Matching | 0.00% | 8 |
-
-### `inline/scriptobjrider_284878`
-
-2 matching, 0 partial, 0 not started (2 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cScriptObjRider::OnInSeqKeyEvent(cScriptPlayerEntity *, int, float, int)` | Matching | 0.00% | 8 |
-| `cScriptObjRider::OnInSeqUpdate(cScriptPlayerEntity *, int, float, float, int)` | Matching | 0.00% | 8 |
 
 ### `inline/scriptobjrider_284AE8`
 
@@ -18081,17 +18285,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cScriptObjTransition::GetCameraManager` | Matching | 0.00% | 8 |
 | `cScriptObjTransition::GetNumScriptEntities` | Matching | 0.00% | 8 |
 | `cScriptObjTransition::GetScriptEntity(int)` | Matching | 0.00% | 8 |
-
-### `inline/setupman_268658`
-
-4 matching, 0 partial, 0 not started (4 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `tUnknownSetupRowEvent::~tUnknownSetupRowEvent(void)` | Matching | 0.00% | 48 |
-| `tUnknownSetupRowEvent::clone(void) const` | Matching | 0.00% | 104 |
-| `tUnknownSetupSettingEvent::~tUnknownSetupSettingEvent(void)` | Matching | 0.00% | 48 |
-| `tUnknownSetupSettingEvent::clone(void) const` | Matching | 0.00% | 112 |
 
 ### `inline/sndplayopts_2B9140`
 
@@ -18183,17 +18376,9 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cSpeedBoostFX::writeToReplayFrame(cReplayFramePtr *)` | Matching | 0.00% | 8 |
 | `cSpeedBoostFX::readFromReplayFrame(cReplayFramePtr *)` | Matching | 0.00% | 32 |
 
-### `inline/spincontrol_141CA8`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cSpinControl::~cSpinControl(void)` | Matching | 0.00% | 352 |
-
 ### `inline/splinemodifier_361B18`
 
-10 matching, 0 partial, 0 not started (10 total)
+16 matching, 0 partial, 1 not started (17 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -18207,6 +18392,12 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cSplineModifier::isRootTransformDirty(void) const` | Matching | 0.00% | 8 |
 | `cSplineModifier::getRootTransform` | Matching | 0.00% | 72 |
 | `cSplineModifier::getTransformType(void) const` | Matching | 0.00% | 8 |
+| `cMultiSplineModifier::getBoundBox(void) const` | Matching | 0.00% | 16 |
+| `cMultiSplineModifier::setBoundBox(tBoundBox const &)` | Matching | 0.00% | 24 |
+| `cMultiSplineModifier::getRadius(void) const` | Matching | 0.00% | 8 |
+| `cMultiSplineModifier::setRadius(float)` | Matching | 0.00% | 8 |
+| `cMultiSplineModifier::getRootTransform` | Matching | 0.00% | 80 |
+| `cMultiSplineModifier::getTransformType(void) const` | Matching | 0.00% | 8 |
 
 ### `inline/springrailnode_3615C0`
 
@@ -18269,7 +18460,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `inline/ssxscriptengine_283C20`
 
-9 matching, 0 partial, 0 not started (9 total)
+6 matching, 0 partial, 0 not started (6 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -18279,7 +18470,13 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cCircularBuffer<5, tNISListEntry>::IncBufferIndex(int)` | Matching | 0.00% | 32 |
 | `cCircularBuffer<5, tNISListEntry>::AddToTail(tNISListEntry &)` | Matching | 0.00% | 168 |
 | `cCircularBuffer<5, tNISListEntry>::GetNumEntries(void)` | Matching | 0.00% | 72 |
-| `cCircularBuffer<5, tNISListEntry>::operator[](int)` | Matching | 0.00% | 48 |
+
+### `inline/ssxscriptengine_283DA0`
+
+2 matching, 0 partial, 0 not started (2 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
 | `cCircularBuffer<5, tNISListEntry>::IsEmpty(void)` | Matching | 0.00% | 32 |
 | `cCircularBuffer<5, tNISListEntry>::RemoveFromHead(tNISListEntry *)` | Matching | 0.00% | 160 |
 
@@ -18314,14 +18511,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cSSXScriptEngine::IsNISActive` | Matching | 0.00% | 16 |
 | `cSSXScriptEngine::GetActiveNIS` | Matching | 0.00% | 8 |
 | `cSSXScriptEngine::IsBankAvailable(int)` | Matching | 0.00% | 48 |
-
-### `inline/staticmotion_1411C0`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cStaticMotion::~cStaticMotion(void)` | Matching | 0.00% | 352 |
 
 ### `inline/transformmodifier_360B00`
 
@@ -18367,26 +18556,12 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `inline/transitions_2F8030`
 
-1 matching, 0 partial, 0 not started (1 total)
+4 matching, 0 partial, 0 not started (4 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cFade_TObj::~cFade_TObj(void)` | Matching | 0.00% | 48 |
-
-### `inline/transitions_2F8060`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
 | `cFade_TObj::cFade_TObj(tARGB)` | Matching | 0.00% | 120 |
-
-### `inline/transitions_2F80D8`
-
-2 matching, 0 partial, 0 not started (2 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
 | `cWipe_TObj::~cWipe_TObj(void)` | Matching | 0.00% | 48 |
 | `cCircle_TObj::~cCircle_TObj(void)` | Matching | 0.00% | 48 |
 
@@ -18415,14 +18590,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cTube::render` | Matching | 0.00% | 8 |
 | `cSimpleTube::setPosition(int, t4Vector &)` | Matching | 0.00% | 24 |
 
-### `inline/ubergrindcontrol_1420C8`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cUberGrindControl::~cUberGrindControl(void)` | Matching | 0.00% | 352 |
-
 ### `inline/uianimation_3A4778`
 
 3 matching, 0 partial, 0 not started (3 total)
@@ -18440,18 +18607,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cUIEngine::getAnimBank` | Matching | 0.00% | 8 |
-
-### `inline/uiengine_1DCBD8`
-
-5 matching, 0 partial, 0 not started (5 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cUILocaleInterface::~cUILocaleInterface(void)` | Matching | 0.00% | 48 |
-| `cUILocaleInterface::setDisplayMode(char)` | Matching | 0.00% | 48 |
-| `cUILocaleInterface::setLanguage(char)` | Matching | 0.00% | 8 |
-| `cUILocaleInterface::tAttrLocale::tAttrLocale(void)` | Matching | 0.00% | 24 |
-| `cUILocaleInterface::getStringByHash(unsigned int)` | Matching | 0.00% | 8 |
 
 ### `inline/uiicon_3A4DF0`
 
@@ -18569,7 +18724,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `inline/uiprogress_3A60E0`
 
-5 matching, 0 partial, 0 not started (5 total)
+7 matching, 0 partial, 0 not started (7 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -18578,13 +18733,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cUIProgress::getType` | Matching | 0.00% | 8 |
 | `cUIProgress::setBackgroundObject(cUIThing *)` | Matching | 0.00% | 8 |
 | `cUIProgress::setKnobObject(cUIThing *)` | Matching | 0.00% | 8 |
-
-### `inline/uiprogress_3A6188`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
+| `cUIProgress::getValue` | Matching | 0.00% | 8 |
 | `cUIProgress::setNumValues(int)` | Matching | 0.00% | 8 |
 
 ### `inline/uiscreen_3A5B98`
@@ -18764,7 +18913,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `inline/uitextscroll_3A62A0`
 
-8 matching, 0 partial, 0 not started (8 total)
+22 matching, 0 partial, 0 not started (22 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -18776,13 +18925,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cUITextScroll::setShadow(bool)` | Matching | 0.00% | 32 |
 | `cUITextScroll::setUnicode(bool)` | Matching | 0.00% | 32 |
 | `cUITextScroll::setShadowColour(tARGB *)` | Matching | 0.00% | 40 |
-
-### `inline/uitextscroll_3A63E0`
-
-14 matching, 0 partial, 0 not started (14 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
 | `cUITextScroll::first` | Matching | 0.00% | 32 |
 | `cUITextScroll::last` | Matching | 0.00% | 32 |
 | `cUITextScroll::getByIndex(int)` | Matching | 0.00% | 32 |
@@ -18935,21 +19077,12 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cVisualEffectsTest::Enable` | Matching | 0.00% | 16 |
 | `cVisualEffectsTest::LayerId` | Matching | 0.00% | 16 |
 
-### `inline/voidcontrol_142790`
+### `inline/wipeoutcontrol_142388`
 
 1 matching, 0 partial, 0 not started (1 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `cVoidControl::~cVoidControl(void)` | Matching | 0.00% | 352 |
-
-### `inline/wipeoutcontrol_142228`
-
-2 matching, 0 partial, 0 not started (2 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cWipeoutControl::~cWipeoutControl(void)` | Matching | 0.00% | 352 |
 | `cWipeoutControl::cWipeoutControl(int)` | Matching | 0.00% | 328 |
 
 ### `inline/worldinttypes_340A10`
@@ -21490,7 +21623,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `online/lobbyman`
 
-173 matching, 6 partial, 7 not started (186 total)
+175 matching, 4 partial, 7 not started (186 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -21563,8 +21696,8 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `LobbyMan::func_0025E6D0(char const *)` | Matching | 99.44% | 288 |
 | `LobbyMan::func_0025F858` | Matching | 99.44% | 72 |
 | `BuddyMan::func_002614E8(char const *)` | Matching | 99.44% | 72 |
-| `LobbyMan::onchatmsg(LobbyApiMsgT *)` | Matching | 99.43% | 1728 |
 | `LobbyMan::func_0025D428(int)` | Matching | 99.41% | 272 |
+| `LobbyMan::onchatmsg(LobbyApiMsgT *)` | Matching | 99.41% | 1728 |
 | `LobbyMan::onroomselected(LobbyApiMsgT *)` | Matching | 99.39% | 392 |
 | `LobbyMan::func_00260C68(LobbyApiMsgT *)` | Matching | 99.38% | 488 |
 | `LobbyMan::func_0025DAC0(char const *, char const *, char const *)` | Matching | 99.38% | 192 |
@@ -21594,6 +21727,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `BuddyMan::func_00262690(char const *, char const *)` | Matching | 98.70% | 216 |
 | `LobbyMan::onQuickMatchResponse(LobbyApiMsgT *)` | Matching | 98.66% | 688 |
 | `LobbyMan::func_0025C610` | Matching | 98.62% | 616 |
+| `LobbyMan::LobbyMan(void)` | Matching | 98.58% | 344 |
 | `BuddyMan::func_00263018(char const *)` | Matching | 98.51% | 272 |
 | `LobbyMan::func_0025E420(int, int, int)` | Matching | 98.36% | 368 |
 | `tUnknownConnMan::tUnknownConnMan(void)` | Matching | 98.33% | 24 |
@@ -21651,6 +21785,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `func_00259230(online::Event*)` | Matching | 95.41% | 88 |
 | `LobbyMan::func_00260F10` | Partial | 95.11% | 112 |
 | `BuddyMan::func_00261490` | Matching | 95.00% | 80 |
+| `BuddyMan::func_00261008` | Matching | 94.70% | 80 |
 | `LobbyMan::func_0025F338` | Partial | 94.50% | 80 |
 | `LobbyMan::func_0025AA98` | Matching | 94.44% | 72 |
 | `LobbyMan::func_0025B608(int, int, char const *, void (*)(LobbyApiRefT *, LobbyApiMsgT *, void *), float)` | Matching | 94.44% | 72 |
@@ -21668,10 +21803,8 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `BuddyMan::func_00262938` | Matching | 83.33% | 24 |
 | `func_00259198()` | Matching | 75.00% | 16 |
 | `func_002591A8()` | Matching | 75.00% | 16 |
-| `LobbyMan::LobbyMan(void)` | Partial | 49.60% | 344 |
 | `LobbyMan::onauthentication(LobbyApiMsgT *)` | Matching | 0.00% | 1152 |
 | `LobbyMan::onroomlistupdate(LobbyApiMsgT *)` | Matching | 0.00% | 176 |
-| `BuddyMan::func_00261008` | Partial | 0.00% | 80 |
 | `BuddyMan::onReceiveMessage(BuddyApiMsgT *)` | Matching | 0.00% | 680 |
 
 ### `online/setupman`

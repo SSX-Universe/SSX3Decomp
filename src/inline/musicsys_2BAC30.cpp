@@ -7,3 +7,25 @@
 #include "sound/musicsys.h"
 
 INCLUDE_ASM("inline/musicsys_2BAC30", MUSIC_Current__9cMusicSys);
+
+INCLUDE_ASM("inline/musicsys_2BAC30", MUSIC_GetStreamHandle__9cMusicSys);
+
+INCLUDE_ASM("inline/musicsys_2BAC30", MUSIC_GetNumSongs__9cMusicSys);
+
+INCLUDE_ASM("inline/musicsys_2BAC30", MUSIC_GetNumActiveSongs__9cMusicSys);
+
+INCLUDE_ASM("inline/musicsys_2BAC30", MUSIC_GetNumFESongs__9cMusicSys);
+
+INCLUDE_ASM("inline/musicsys_2BAC30", MUSIC_SongName__9cMusicSys);
+
+INCLUDE_ASM("inline/musicsys_2BAC30", MUSIC_GetCurrentSongNum__9cMusicSys);
+
+INCLUDE_ASM("inline/musicsys_2BAC30", MUSIC_SetDelay__9cMusicSys);
+
+INCLUDE_ASM("inline/musicsys_2BAC30", IsSongPlaying__9cMusicSys);
+
+INCLUDE_ASM("inline/musicsys_2BAC30", func_002BACC0);
+
+INCLUDE_ASM("inline/musicsys_2BAC30", MUSIC_StoreDefaultActiveMap__9cMusicSys);
+
+INCLUDE_ASM("inline/musicsys_2BAC30", MUSIC_GetDefaultActiveMap__9cMusicSys);

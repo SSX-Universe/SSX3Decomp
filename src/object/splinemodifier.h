@@ -6,6 +6,7 @@
 #include "common.h"
 #include "object/transformmodifier.h"
 #include "object/spline3d.h"
+#include "object/instancenode.h"
 #include "argb.h"
 #include "wscript/wscriptnulltype.h"
 
@@ -258,6 +259,40 @@ inline const t4Matrix* cSplineModifier::getRootTransform()
 inline int cSplineModifier::getTransformType() const
 {
     return 1;
+}
+
+// Inline bodies (their out-of-line copies are in inline/splinemodifier_361B18).
+inline const tBoundBox* cMultiSplineModifier::getBoundBox() const
+{
+    return &Nodes[0].BoundBox;
+}
+
+inline void cMultiSplineModifier::setBoundBox(const tBoundBox& box)
+{
+    Nodes->BoundBox = box;
+}
+
+inline float cMultiSplineModifier::getRadius() const
+{
+    return Radius;
+}
+
+inline void cMultiSplineModifier::setRadius(float radius)
+{
+    Radius = radius;
+}
+
+inline const t4Matrix* cMultiSplineModifier::getRootTransform()
+{
+    if (RootTransformDirty) {
+        updateRootTransform();
+    }
+    return &NodeInst[0]->m_fmTransform;
+}
+
+inline int cMultiSplineModifier::getTransformType() const
+{
+    return 2;
 }
 
 #endif /* OBJECT_SPLINEMODIFIER_H */

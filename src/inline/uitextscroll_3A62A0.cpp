@@ -21,3 +21,31 @@ INCLUDE_ASM("inline/uitextscroll_3A62A0", setShadow__13cUITextScrollb);
 INCLUDE_ASM("inline/uitextscroll_3A62A0", setUnicode__13cUITextScrollb);
 
 INCLUDE_ASM("inline/uitextscroll_3A62A0", setShadowColour__13cUITextScrollP5tARGB);
+
+INCLUDE_ASM("inline/uitextscroll_3A62A0", first__13cUITextScroll);
+
+INCLUDE_ASM("inline/uitextscroll_3A62A0", last__13cUITextScroll);
+
+INCLUDE_ASM("inline/uitextscroll_3A62A0", getByIndex__13cUITextScrolli);
+
+INCLUDE_ASM("inline/uitextscroll_3A62A0", addToFront__13cUITextScrollP9cListNode);
+
+INCLUDE_ASM("inline/uitextscroll_3A62A0", addToEnd__13cUITextScrollP9cListNode);
+
+INCLUDE_ASM("inline/uitextscroll_3A62A0", setChatWindowMode__13cUITextScroll);
+
+INCLUDE_ASM("inline/uitextscroll_3A62A0", isChatWindowMode__C13cUITextScroll);
+
+INCLUDE_ASM("inline/uitextscroll_3A62A0", setSelectedColour__13cUITextScrollRC5tARGB);
+
+INCLUDE_ASM("inline/uitextscroll_3A62A0", setScrollBar__13cUITextScrollP12cUIScrollBar);
+
+INCLUDE_ASM("inline/uitextscroll_3A62A0", setLinesOffset__13cUITextScrollUs);
+
+INCLUDE_ASM("inline/uitextscroll_3A62A0", getLinesOffset__C13cUITextScroll);
+
+INCLUDE_ASM("inline/uitextscroll_3A62A0", getLineSize__C13cUITextScroll);
+
+INCLUDE_ASM("inline/uitextscroll_3A62A0", setSelectedIndex__13cUITextScrollUs);
+
+INCLUDE_ASM("inline/uitextscroll_3A62A0", getSelectedIndex__C13cUITextScroll);

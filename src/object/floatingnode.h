@@ -1,9 +1,12 @@
 #ifndef OBJECT_FLOATINGNODE_H
 #define OBJECT_FLOATINGNODE_H
 
+#pragma interface
+
 #include "common.h"
 #include "vector.h"
 #include "object/movenode.h"
+#include "object/modifierblock.h"
 
 struct t4Matrix;
 struct tMakeFloatingData;
@@ -65,5 +68,51 @@ public:
     /* 0x74 */ t4Matrix* AnimMats;
     /* 0x78 */ tFloatBoundBoxInfo* Info;
 };
+
+// Inline bodies (their out-of-line copies are in inline/floatingnode_361768).
+inline void* cFloatingNode::getNodeState()
+{
+    return static_cast<cFloatingNodeState*>(this);
+}
+
+inline bool cFloatingNode::hasBoundBox()
+{
+    return true;
+}
+
+inline const tBoundBox* cFloatingNode::getBoundBox() const
+{
+    if (ModifierBlock) {
+        return ModifierBlock->getBoundBox();
+    }
+    return reinterpret_cast<const tBoundBox*>(Info);
+}
+
+inline bool cFloatingNode::hasAnimMats() const
+{
+    return true;
+}
+
+inline const t4Matrix* cFloatingNode::getAnimMats()
+{
+    if (isRootTransformDirty()) {
+        updateRootTransform();
+    }
+    return AnimMats;
+}
+
+inline const t4Matrix* cFloatingNode::getAnimMat(int index)
+{
+    if (isRootTransformDirty()) {
+        updateRootTransform();
+    }
+    return &AnimMats[index];
+}
+
+inline void cFloatingNode::updateRootTransform()
+{
+    makeAnimMats(getRootTransform(), AnimMats);
+    resetRootTransformDirty();
+}
 
 #endif /* OBJECT_FLOATINGNODE_H */

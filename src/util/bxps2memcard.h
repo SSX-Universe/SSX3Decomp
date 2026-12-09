@@ -1,6 +1,8 @@
 #ifndef UTIL_BXPS2MEMCARD_H
 #define UTIL_BXPS2MEMCARD_H
 
+#pragma interface
+
 #include "main/memcard.h"
 #include "libmc.h"
 
@@ -200,5 +202,89 @@ public:
     /* 0x14E8 */ int Unknown14E8;
     /* 0x14EC */ char Unknown14EC[0x14]; // size 0x1500 (CreateInstance allocates that much)
 };
+
+// Inline bodies (their out-of-line copies are in inline/bxps2memcard_2D37D8).
+inline int cPS2MemCard::GetDevice()
+{
+    return Device;
+}
+
+inline bool cPS2MemCard::IsInvalid()
+{
+    return IsInvalid(Device);
+}
+
+inline bool cPS2MemCard::IsAvailable()
+{
+    return IsAvailable(Device);
+}
+
+inline bool cPS2MemCard::IsUsable(int device)
+{
+    bool usable = false;
+    if (!IsInvalid(device) && !IsDamaged(device) && IsFormatted(device)) {
+        usable = IsAvailable(device) != 0;
+    }
+    return usable;
+}
+
+inline bool cPS2MemCard::IsFormatted()
+{
+    return IsFormatted(Device);
+}
+
+inline bool cPS2MemCard::IsWrongDevice()
+{
+    return false;
+}
+
+inline bool cPS2MemCard::IsWrongDevice(int device)
+{
+    return false;
+}
+
+inline bool cPS2MemCard::CardChanged()
+{
+    return func_002C53C8(Device);
+}
+
+inline void cPS2MemCard::GetStatus(unsigned short* text)
+{
+    func_002C53E0(Device, text);
+}
+
+inline int cPS2MemCard::GetMaxFiles()
+{
+    return MaxFiles;
+}
+
+inline int cPS2MemCard::GetMaxDevices()
+{
+    return 2;
+}
+
+inline void cPS2MemCard::GetDeviceNameRaw(int device, unsigned short* name, int size)
+{
+    GetDeviceName(device, name, size);
+}
+
+inline bool cPS2MemCard::HasCustomDeviceName()
+{
+    return false;
+}
+
+inline int cPS2MemCard::GetLastError()
+{
+    return func_002C51D0(Device);
+}
+
+inline int cPS2MemCard::GetState()
+{
+    return State;
+}
+
+inline void cPS2MemCard::UnMount()
+{
+}
 
 #endif /* UTIL_BXPS2MEMCARD_H */

@@ -15,3 +15,8 @@ INCLUDE_ASM("inline/uiprogress_3A60E0", getType__11cUIProgress);
 INCLUDE_ASM("inline/uiprogress_3A60E0", setBackgroundObject__11cUIProgressP8cUIThing);
 
 INCLUDE_ASM("inline/uiprogress_3A60E0", setKnobObject__11cUIProgressP8cUIThing);
+
+INCLUDE_ASM("inline/uiprogress_3A60E0", getValue__11cUIProgress);
+
+INCLUDE_ASM("inline/uiprogress_3A60E0", setNumValues__11cUIProgressi);
+

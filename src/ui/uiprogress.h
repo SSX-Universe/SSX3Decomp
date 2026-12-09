@@ -13,7 +13,7 @@ public:
     cUIProgress(cUIScreen* screen, cUIThing* parent); // PSP name
     void setBackgroundObject(cUIThing* object); // PSP name
     void setKnobObject(cUIThing* object);       // PSP name
-    int getValue();                             // descriptive name
+    int getValue() { return mValue; }           // descriptive name
     void setNumValues(int numValues);           // descriptive name
     virtual ~cUIProgress();
     virtual char getType();

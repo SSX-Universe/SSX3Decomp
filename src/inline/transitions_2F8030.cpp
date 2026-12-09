@@ -7,3 +7,9 @@
 #include "visualfx/transitions.h"
 
 INCLUDE_ASM("inline/transitions_2F8030", _$_10cFade_TObj);
+
+INCLUDE_ASM("inline/transitions_2F8030", __10cFade_TObjG5tARGB);
+
+INCLUDE_ASM("inline/transitions_2F8030", _$_10cWipe_TObj);
+
+INCLUDE_ASM("inline/transitions_2F8030", _$_12cCircle_TObj);
