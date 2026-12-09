@@ -21,4 +21,7 @@ public:
     float cameraHeading();
 };
 
+extern cSSXStatsMan* gSSXStatsMan; // PSP name: the instance the constructor registers
+cSSXStatsMan* SSXStatsMan();       // PSP name: returns gSSXStatsMan
+
 #endif /* UTIL_SSXSTATSMAN_H */
