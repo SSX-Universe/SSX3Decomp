@@ -9,6 +9,7 @@
 // when the block is closed.
 struct tUnknownVifPacket {
     void openUnpack(int writeLength, int cycleLength, int format, int vuAddr); // descriptive
+    void closeUnpack(int count); // descriptive (devvy: vifPacket_closeUnpack)
 
     /* 0x00 */ char* Ptr;          // descriptive: the write position
     /* 0x04 */ char Unknown04[0x4];
