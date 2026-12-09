@@ -112,6 +112,8 @@ public:
     DECODER* GetDecoder() const { return mDecoder; }
     int Pause();
     int UnPause();
+    // Sets the playback speed (0x1000 is normal, capped at 0x4000); unnamed on the PS2, named by the PSP.
+    int SetSpeed(unsigned int speed);
     bool IsTimeForDecode();
     bool IsAudioFinished();
     float GetGoalFrame() const { return mGoalFrame; }
