@@ -57,7 +57,7 @@ void cFinishLineControl::update(const tFinishLineCmd& cmd)
         Velocity *= 0.93f;
         if (EA::Math::fAbs(Brake.Value) < 0.2f && Lean.Value == 0.0f) {
             FinishState = kFINISH_Reaction;
-            anim = static_cast<tAIAnimID>(4);
+            anim = kAID_FinishCruiseToStand;
             if (Unknown100 == 1) {
                 flagEventReaction(kREACT_Pos, 0.0f);
             } else {

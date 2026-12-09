@@ -79,11 +79,11 @@ void cRailslideControl::update(const tRailslideCmd& cmd)
     tAIAnimID current = RiderAnim->getCurrentAnimID(kSEQR_Body);
     tAIAnimID anim;
     if (RailslideMode == kRSM_BS) {
-        anim = (tAIAnimID)0x14;
+        anim = kAID_RSBSBalance;
     } else if (RailslideMode == kRSM_FS) {
-        anim = (tAIAnimID)0x13;
+        anim = kAID_RSFSBalance;
     } else {
-        anim = (tAIAnimID)0x12;
+        anim = kAID_RSBalance;
     }
     if (current != anim) {
         RiderAnim->play(anim, false, -1.0f);
@@ -112,7 +112,7 @@ void cRailslideControl::chooseRailSpin(bool unknown)
         switch (RailslideMode) {
         case kRSM_Riding:
             RiderAnim->setHeadingOffset(-EA::Math::kPi / 2.0f);
-            RiderAnim->play((tAIAnimID)0x31, false, -1.0f);
+            RiderAnim->play(kAID_RSReg2FS, false, -1.0f);
             RailslideMode = kRSM_FS;
             break;
         case kRSM_Fakie:
@@ -121,7 +121,7 @@ void cRailslideControl::chooseRailSpin(bool unknown)
             AnimRailBalance.Value = -AnimRailBalance.Value;
             AnimRailBalance.Terminus = -AnimRailBalance.Terminus;
             RiderAnim->setHeadingOffset(EA::Math::kPi / 2.0f);
-            RiderAnim->play((tAIAnimID)0x35, false, -1.0f);
+            RiderAnim->play(kAID_RSFakie2BS, false, -1.0f);
             RailslideMode = kRSM_BS;
             break;
         case kRSM_FS:
@@ -130,12 +130,12 @@ void cRailslideControl::chooseRailSpin(bool unknown)
             AnimRailBalance.Value = -AnimRailBalance.Value;
             AnimRailBalance.Terminus = -AnimRailBalance.Terminus;
             RiderAnim->setHeadingOffset(EA::Math::kPi);
-            RiderAnim->play((tAIAnimID)0x33, false, -1.0f);
+            RiderAnim->play(kAID_RSFS2Reg, false, -1.0f);
             RailslideMode = kRSM_Fakie;
             break;
         case kRSM_BS:
             RiderAnim->setHeadingOffset(0.0f);
-            RiderAnim->play((tAIAnimID)0x36, false, -1.0f);
+            RiderAnim->play(kAID_RSBS2Reg, false, -1.0f);
             RailslideMode = kRSM_Riding;
             break;
         }
@@ -144,7 +144,7 @@ void cRailslideControl::chooseRailSpin(bool unknown)
         switch (RailslideMode) {
         case kRSM_Riding:
             RiderAnim->setHeadingOffset(EA::Math::kPi / 2.0f);
-            RiderAnim->play((tAIAnimID)0x32, false, -1.0f);
+            RiderAnim->play(kAID_RSReg2BS, false, -1.0f);
             RailslideMode = kRSM_BS;
             break;
         case kRSM_Fakie:
@@ -153,12 +153,12 @@ void cRailslideControl::chooseRailSpin(bool unknown)
             AnimRailBalance.Value = -AnimRailBalance.Value;
             AnimRailBalance.Terminus = -AnimRailBalance.Terminus;
             RiderAnim->setHeadingOffset(-EA::Math::kPi / 2.0f);
-            RiderAnim->play((tAIAnimID)0x34, false, -1.0f);
+            RiderAnim->play(kAID_RSFakie2FS, false, -1.0f);
             RailslideMode = kRSM_FS;
             break;
         case kRSM_FS:
             RiderAnim->setHeadingOffset(0.0f);
-            RiderAnim->play((tAIAnimID)0x33, false, -1.0f);
+            RiderAnim->play(kAID_RSFS2Reg, false, -1.0f);
             RailslideMode = kRSM_Riding;
             break;
         case kRSM_BS:
@@ -167,7 +167,7 @@ void cRailslideControl::chooseRailSpin(bool unknown)
             AnimRailBalance.Value = -AnimRailBalance.Value;
             AnimRailBalance.Terminus = -AnimRailBalance.Terminus;
             RiderAnim->setHeadingOffset(EA::Math::kPi);
-            RiderAnim->play((tAIAnimID)0x36, false, -1.0f);
+            RiderAnim->play(kAID_RSBS2Reg, false, -1.0f);
             RailslideMode = kRSM_Fakie;
             break;
         }
@@ -202,21 +202,21 @@ void cRailslideControl::playGainFocusAnim(bool isFirst)
 {
     if (RailslideMode == kRSM_BS) {
         if (isFirst) {
-            RiderAnim->play((tAIAnimID)0x45, false, -1.0f);
+            RiderAnim->play(kAID_RSBSLandNormal, false, -1.0f);
         } else {
-            RiderAnim->play((tAIAnimID)0x14, false, -1.0f);
+            RiderAnim->play(kAID_RSBSBalance, false, -1.0f);
         }
     } else if (RailslideMode == kRSM_FS) {
         if (isFirst) {
-            RiderAnim->play((tAIAnimID)0x46, false, -1.0f);
+            RiderAnim->play(kAID_RSFSLandNormal, false, -1.0f);
         } else {
-            RiderAnim->play((tAIAnimID)0x13, false, -1.0f);
+            RiderAnim->play(kAID_RSFSBalance, false, -1.0f);
         }
     } else {
         if (isFirst) {
-            RiderAnim->play((tAIAnimID)0x44, false, -1.0f);
+            RiderAnim->play(kAID_RSLandNormal, false, -1.0f);
         } else {
-            RiderAnim->play((tAIAnimID)0x12, false, -1.0f);
+            RiderAnim->play(kAID_RSBalance, false, -1.0f);
         }
     }
 }

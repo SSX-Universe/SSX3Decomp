@@ -578,7 +578,7 @@ void cGroundMotion::step()
         bool powderTilt = getControlState() != CS_BoardPress && (SurfaceType == 2 || SurfaceType == 3);
         bool align = !powderTilt && category != kANCAT_Land &&
                      category != kANCAT_Bobble && anim != kAID_GetGoing &&
-                     anim != static_cast<tAIAnimID>(2);
+                     anim != kAID_SitToCruiseFwd;
         if (powderTilt) {
             // cps2kph in the PSP build.
             float tilt = cfmGraphEval(kPowderTiltBwd, ~relVel * 0.036f);
@@ -622,7 +622,7 @@ void cGroundMotion::resolve()
             collide.Direct = !Velocity;
             collide.Reflect = GroundNormal;
             collide.Vel = 0.0f;
-            flagEventWipeout(static_cast<tAIAnimID>(0x168), false, SurfaceType, collide);
+            flagEventWipeout(kAID_WH_LB_FromFront2FwdFaceDown, false, SurfaceType, collide);
         } else if (surfData->IsResetSurface || tIntersectInfo::isPatchResetSurface(SurfaceFlags)) {
             checkForReset(false, eAR_ResetSurface);
         }

@@ -941,10 +941,10 @@ extern const tUnknownAnimVariantList D_00489D60;
 void cAIAnimEventMap::initMaps()
 {
     tUnknownAnimVariantList variants = D_00489D60;
-    for (int i = 0; i < 437; i++) {
+    for (int i = 0; i < kAID_Num; i++) {
         AIDProbVarIndex[i].NumVar = 0;
     }
-    int anim = 438; // not an animation
+    int anim = kAID_Invalid;
     for (int i = 0; i < 472; i++) {
         if (variants.AIDs[i] != anim) {
             anim = variants.AIDs[i];

@@ -606,28 +606,28 @@ tAIAnimID cRiderAnim::onExpireINTO_SPIN_CYC(cAnimSequencer* sequencer, cAnimSequ
     switch (sequence->SequenceID) {
     case 0x10F:
     case 0x11D:
-        return playInto(sequencer, sequence, static_cast<tAIAnimID>(0x123));
+        return playInto(sequencer, sequence, kAID_FlipBwdCycle);
     case 0x110:
     case 0x118:
     case 0x119:
     case 0x11E:
-        return playInto(sequencer, sequence, static_cast<tAIAnimID>(0x124));
+        return playInto(sequencer, sequence, kAID_FlipFwdCycle);
     case 0x10D:
     case 0x116:
     case 0x11B:
-        return playInto(sequencer, sequence, static_cast<tAIAnimID>(0x121));
+        return playInto(sequencer, sequence, kAID_SpinBSCycle);
     case 0x10E:
     case 0x117:
     case 0x11C:
-        return playInto(sequencer, sequence, static_cast<tAIAnimID>(0x122));
+        return playInto(sequencer, sequence, kAID_SpinFSCycle);
     case 0x111:
-        return playInto(sequencer, sequence, static_cast<tAIAnimID>(0x125));
+        return playInto(sequencer, sequence, kAID_MistyBSCycle);
     case 0x112:
-        return playInto(sequencer, sequence, static_cast<tAIAnimID>(0x126));
+        return playInto(sequencer, sequence, kAID_MistyFSCycle);
     case 0x113:
-        return playInto(sequencer, sequence, static_cast<tAIAnimID>(0x127));
+        return playInto(sequencer, sequence, kAID_RodeoBSCycle);
     case 0x114:
-        return playInto(sequencer, sequence, static_cast<tAIAnimID>(0x128));
+        return playInto(sequencer, sequence, kAID_RodeoFSCycle);
     default:
         return kAID_Invalid;
     }
@@ -665,7 +665,7 @@ INCLUDE_ASM("ai/rideranim", onExpireINTO_RSFS__10cRiderAnimP14cAnimSequencerP13c
 #ifdef SKIP_ASM
 tAIAnimID cRiderAnim::onExpireINTO_RSFS(cAnimSequencer* sequencer, cAnimSequence* sequence)
 {
-    return playInto(sequencer, sequence, static_cast<tAIAnimID>(0x13)); // what INTO_RSFS leads into; unnamed
+    return playInto(sequencer, sequence, kAID_RSFSBalance); // what INTO_RSFS leads into; unnamed
 }
 #endif
 
@@ -675,9 +675,9 @@ tAIAnimID cRiderAnim::onExpireINTO_PRESS(cAnimSequencer* sequencer, cAnimSequenc
 {
     // The two press cycles have no PSP names.
     if (Rider->PressMode == kPM_Nose) {
-        return playBlendIn(sequencer, sequence, static_cast<tAIAnimID>(0x1C));
+        return playBlendIn(sequencer, sequence, kAID_NoseBalance);
     }
-    return playBlendIn(sequencer, sequence, static_cast<tAIAnimID>(0x24));
+    return playBlendIn(sequencer, sequence, kAID_TailBalance);
 }
 #endif
 
@@ -697,13 +697,13 @@ tAIAnimID cRiderAnim::onExpireBLENDTO_RAIL(cAnimSequencer* sequencer, cAnimSeque
     tAIAnimID anim;
     switch (sequence->SequenceID) {
     case 0x45:
-        anim = static_cast<tAIAnimID>(0x14);
+        anim = kAID_RSBSBalance;
         break;
     case 0x46:
-        anim = static_cast<tAIAnimID>(0x13);
+        anim = kAID_RSFSBalance;
         break;
     default:
-        anim = static_cast<tAIAnimID>(0x12);
+        anim = kAID_RSBalance;
         break;
     }
     return playBlendIn(sequencer, sequence, anim);

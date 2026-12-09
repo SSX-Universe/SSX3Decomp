@@ -150,9 +150,9 @@ bool cBoardPressControl::checkAirMotion()
         State = kBP_IntoAir;
     } else {
         if (PressMode == kPM_Nose) {
-            RiderAnim->play(static_cast<tAIAnimID>(0x1B), false, -1.0f);
+            RiderAnim->play(kAID_NoseOllie, false, -1.0f);
         } else {
-            RiderAnim->play(static_cast<tAIAnimID>(0x23), false, -1.0f);
+            RiderAnim->play(kAID_TailOllie, false, -1.0f);
         }
         setControlState(CS_Spin);
     }
@@ -176,9 +176,9 @@ void cBoardPressControl::handleIntoState(const tBoardPressCmd& cmd)
         }
         State = kBP_Exit;
         if (PressMode == kPM_Tail) {
-            RiderAnim->play(static_cast<tAIAnimID>(0x21), false, -1.0f);
+            RiderAnim->play(kAID_TailOutof, false, -1.0f);
         } else {
-            RiderAnim->play(static_cast<tAIAnimID>(0x19), false, -1.0f);
+            RiderAnim->play(kAID_NoseOutof, false, -1.0f);
         }
     } else {
         {
@@ -195,13 +195,13 @@ void cBoardPressControl::handleIntoState(const tBoardPressCmd& cmd)
             flagEventBoostPowerUp(RiderMetrix->evPressStart(PressMode), 1);
             State = kBP_Balance;
             if (PressMode == kPM_Tail) {
-                RiderAnim->play(static_cast<tAIAnimID>(0x24), false, -1.0f);
+                RiderAnim->play(kAID_TailBalance, false, -1.0f);
                 cRider* rider = this;
                 rider->BoardPressPivot.Terminus = 1.0f;
                 rider->BoardPressPivot.Value = 1.0f;
                 rider->BoardPressPivot.Rate = 0.0f;
             } else {
-                RiderAnim->play(static_cast<tAIAnimID>(0x1C), false, -1.0f);
+                RiderAnim->play(kAID_NoseBalance, false, -1.0f);
                 cRider* rider = this;
                 rider->BoardPressPivot.Terminus = 0.0f;
                 rider->BoardPressPivot.Value = 0.0f;
@@ -226,9 +226,9 @@ void cBoardPressControl::handleBalanceState(const tBoardPressCmd& cmd)
             rider->BoardPressInto.Terminus = 0.0f;
         }
         if (PressMode == kPM_Tail) {
-            RiderAnim->play(static_cast<tAIAnimID>(0x21), false, -1.0f);
+            RiderAnim->play(kAID_TailOutof, false, -1.0f);
         } else {
-            RiderAnim->play(static_cast<tAIAnimID>(0x19), false, -1.0f);
+            RiderAnim->play(kAID_NoseOutof, false, -1.0f);
         }
         State = kBP_Exit;
     }
@@ -254,10 +254,10 @@ void cBoardPressControl::handleExitState(const tBoardPressCmd& cmd)
         float press = cmd.getBoardPress();
         if ((press < -0.5f && anim == 0x21) || (press > 0.5f && anim == 0x19)) {
             if (press < 0.0f) {
-                RiderAnim->play(static_cast<tAIAnimID>(0x20), false, -1.0f);
+                RiderAnim->play(kAID_TailInto, false, -1.0f);
                 PressMode = kPM_Tail;
             } else {
-                RiderAnim->play(static_cast<tAIAnimID>(0x18), false, -1.0f);
+                RiderAnim->play(kAID_NoseInto, false, -1.0f);
                 PressMode = kPM_Nose;
             }
             {
@@ -298,10 +298,10 @@ bool cBoardPressControl::checkForFakie()
     }
     if (getMotionState() == MS_Ground && SpinAngVel == 0.0f && isChangeFakieGround()) {
         if (PressMode == kPM_Nose) {
-            RiderAnim->play(static_cast<tAIAnimID>(0x17), false, -1.0f);
+            RiderAnim->play(kAID_NoseChangeFakie, false, -1.0f);
             PressMode = kPM_Tail;
         } else {
-            RiderAnim->play(static_cast<tAIAnimID>(0x1F), false, -1.0f);
+            RiderAnim->play(kAID_TailChangeFakie, false, -1.0f);
             PressMode = kPM_Nose;
         }
         return true;
@@ -324,9 +324,9 @@ bool cBoardPressControl::checkForOllie(const tBoardPressCmd& cmd)
     if (released) {
         blendOutOfPivot();
         if (pivot > 0.5f) {
-            RiderAnim->play(static_cast<tAIAnimID>(0x23), false, -1.0f);
+            RiderAnim->play(kAID_TailOllie, false, -1.0f);
         } else {
-            RiderAnim->play(static_cast<tAIAnimID>(0x1B), false, -1.0f);
+            RiderAnim->play(kAID_NoseOllie, false, -1.0f);
         }
         if (RailslideMode != kRSM_None) {
             RailslideMode = kRSM_None;
@@ -499,9 +499,9 @@ bool cBoardPressControl::checkForWipeout(const tBoardPressCmd& cmd)
             info.Direct = t4Vector::ZAxis;
         }
         if (PressMode == kPM_Tail) {
-            flagEventWipeout(static_cast<tAIAnimID>(0x167), false, SurfaceType, info);
+            flagEventWipeout(kAID_WH_TailBwd2FwdFaceUp, false, SurfaceType, info);
         } else {
-            flagEventWipeout(static_cast<tAIAnimID>(0x166), false, SurfaceType, info);
+            flagEventWipeout(kAID_WH_NoseFwd2FwdFaceDown, false, SurfaceType, info);
         }
         return true;
     }
@@ -582,20 +582,20 @@ void cBoardPressControl::blendOutOfPivot()
     if (anim == 0x25 || anim == 0x26) {
         if (EA::Math::fAbs(BoardPressPivot.Value) <= 0.5f) {
             flagEventBoostPowerUp(RiderMetrix->evPressPivot(PressMode), 1);
-            RiderAnim->play(static_cast<tAIAnimID>(0x1C), false, -1.0f);
+            RiderAnim->play(kAID_NoseBalance, false, -1.0f);
             PressMode = kPM_Nose;
         } else {
             changeFakieBoardPress();
-            RiderAnim->play(static_cast<tAIAnimID>(0x24), false, -1.0f);
+            RiderAnim->play(kAID_TailBalance, false, -1.0f);
         }
     } else if (anim == 0x1D || anim == 0x1E) {
         if (EA::Math::fAbs(BoardPressPivot.Value) >= 0.5f) {
             flagEventBoostPowerUp(RiderMetrix->evPressPivot(PressMode), 1);
-            RiderAnim->play(static_cast<tAIAnimID>(0x24), false, -1.0f);
+            RiderAnim->play(kAID_TailBalance, false, -1.0f);
             PressMode = kPM_Tail;
         } else {
             changeFakieBoardPress();
-            RiderAnim->play(static_cast<tAIAnimID>(0x1C), false, -1.0f);
+            RiderAnim->play(kAID_NoseBalance, false, -1.0f);
         }
     }
 }

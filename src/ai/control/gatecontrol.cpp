@@ -21,9 +21,9 @@ void cGateControl::gainFocus(eControlState prev)
     RiderAnim->setIsFlipped(IsRidingFakie);
     RiderAnim->setHeadingOffset(IsRidingFakie ? EA::Math::kPi : 0.0f);
     if (GateState == kGS_Sit) {
-        RiderAnim->play((tAIAnimID)1, false, -1.0f);
+        RiderAnim->play(kAID_SitCycle, false, -1.0f);
     } else {
-        RiderAnim->play((tAIAnimID)0, false, -1.0f);
+        RiderAnim->play(kAID_GateRock, false, -1.0f);
         GateState = kGS_GateRock;
     }
     GateAnticipate = 0.0f;
@@ -87,7 +87,7 @@ INCLUDE_ASM("ai/control/gatecontrol", doSit__12cGateControlRC8tGateCmd);
 void cGateControl::doSit(const tGateCmd& cmd)
 {
     if (cmd.getAnticipate() > 0.0f) {
-        RiderAnim->play((tAIAnimID)2, false, -1.0f);
+        RiderAnim->play(kAID_SitToCruiseFwd, false, -1.0f);
         GateState = kGS_GetupFromSit;
     }
 }
@@ -98,7 +98,7 @@ INCLUDE_ASM("ai/control/gatecontrol", doGetupFromSit__12cGateControlRC8tGateCmd)
 void cGateControl::doGetupFromSit(const tGateCmd& cmd)
 {
     setupCrouchBrake(1.0f, 0.0f);
-    if (RiderAnim->getCurrentAnimID(kSEQR_Body) == (tAIAnimID)2) {
+    if (RiderAnim->getCurrentAnimID(kSEQR_Body) == kAID_SitToCruiseFwd) {
         if (getMotionState() == MS_Static && RiderAnim->getCurrentAnimFramePercent(kSEQR_Body) > 0.5f) {
             Velocity = getFront() * 555.55554f; // kph2cps(20) in the PSP build
             setMotionState(MS_Ground);

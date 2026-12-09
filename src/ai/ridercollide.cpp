@@ -254,14 +254,14 @@ void cRider::doObjectCollision(tInstanceRecord* instance, const tCollideInfo& co
         away *= scale;
         Velocity = away + info.Inorm * kept;
         vibrationBump(closing);
-        if (RiderAnim->getCurrentAnimID(kSEQR_Body) != static_cast<tAIAnimID>(0x10C) ||
+        if (RiderAnim->getCurrentAnimID(kSEQR_Body) != kAID_IntoAir ||
             0.2f < RiderAnim->getCurrentAnimFramePercent(kSEQR_Body)) {
             SurfaceType = static_cast<eSurfaceType>(0);
             flagEventLand(false, kRSM_None, kPM_None, info, impulse);
             RiderMetrix->evTakeoff(IsRidingFakie != IsGoofyStance, false);
             setControlState(CS_Void);
             setControlState(CS_Spin);
-            RiderAnim->play(static_cast<tAIAnimID>(0x10C), true, -1.0f);
+            RiderAnim->play(kAID_IntoAir, true, -1.0f);
         }
         AirPredictor->startLaunchIntoAir(getPosition(), getVelocity(), TerminalVelocity);
         return;
@@ -550,7 +550,7 @@ bool cRider::checkRailBoardCollisions()
         setControlState(CS_Void);
         doRailslideModeOrientation();
         if (PressMode != kPM_None) {
-            RiderAnim->play(PressMode == kPM_Nose ? static_cast<tAIAnimID>(0x1A) : static_cast<tAIAnimID>(0x22), false,
+            RiderAnim->play(PressMode == kPM_Nose ? kAID_NoseLand : kAID_TailLand, false,
                             -1.0f);
             setControlState(CS_BoardPress);
         } else {
@@ -839,25 +839,25 @@ void cRider::doOpponentCollision(cRider* opponent, float impulse, t4Vector& dire
                     pick = AIrand() % 3;
                 }
                 if (pick == 0) {
-                    anim = static_cast<tAIAnimID>(334);
+                    anim = kAID_WH_GrndFromFront2FwdFaceUp;
                 } else if (pick == 1) {
-                    anim = static_cast<tAIAnimID>(335);
+                    anim = kAID_WH_GrndFromFront2BwdFaceUp;
                 } else if (pick == 2) {
-                    anim = static_cast<tAIAnimID>(337);
+                    anim = kAID_WH_GrndFromFront2BwdFaceDown;
                 } else if (pick == 3) {
-                    anim = static_cast<tAIAnimID>(333);
+                    anim = kAID_WH_GrndFromFront2CartBwd;
                 } else {
-                    anim = static_cast<tAIAnimID>(336);
+                    anim = kAID_WH_GrndFromFront2RollBwd;
                 }
             } else {
-                anim = (AIrand() & 1) == 0 ? static_cast<tAIAnimID>(330) : static_cast<tAIAnimID>(331);
+                anim = (AIrand() & 1) == 0 ? kAID_WH_GrndFromBack2RollFwd : kAID_WH_GrndFromBack2FwdFaceDown;
             }
         } else if (EA::Math::fAbs(dx) < EA::Math::fAbs(dz) && EA::Math::fAbs(dy) < EA::Math::fAbs(dz)) {
-            anim = static_cast<tAIAnimID>(331);
+            anim = kAID_WH_GrndFromBack2FwdFaceDown;
         } else if (dx < 0.0f) {
-            anim = static_cast<tAIAnimID>(329);
+            anim = kAID_WH_GrndFromRight2RollLeft;
         } else {
-            anim = static_cast<tAIAnimID>(328);
+            anim = kAID_WH_GrndFromLeft2RollRight;
         }
         flagEventWipeout(anim, isPunch, static_cast<eSurfaceType>(0), collide);
         if (isPunch) {
@@ -893,9 +893,9 @@ void cRider::doBump(const tCollideInfo& collide, bool playSound)
     bool spun = false;
     float ahead = getFront() * collide.Reflect;
     if (ahead > 0.70710677f) {
-        RiderAnim->play(static_cast<tAIAnimID>(0x37), false, -1.0f);
+        RiderAnim->play(kAID_BumpFromBehind, false, -1.0f);
     } else if (ahead < -0.70710677f) {
-        RiderAnim->play(static_cast<tAIAnimID>(0x38), false, -1.0f);
+        RiderAnim->play(kAID_BumpFromFront, false, -1.0f);
     } else {
         float side = Transform.getXAxis() * collide.Reflect;
         if (IsRidingFakie) {
@@ -911,10 +911,10 @@ void cRider::doBump(const tCollideInfo& collide, bool playSound)
                     SpinAngVel += (static_cast<int>(AIrand() % 5) - 2) * 3.1415927f;
                 }
             }
-            RiderAnim->play(static_cast<tAIAnimID>(side < 0.0f ? 0x3A : 0x3C), false, -1.0f);
+            RiderAnim->play(side < 0.0f ? kAID_BumpHardFromTS : kAID_BumpHardFromHS, false, -1.0f);
             spun = true;
         } else {
-            RiderAnim->play(static_cast<tAIAnimID>(side < 0.0f ? 0x39 : 0x3B), false, -1.0f);
+            RiderAnim->play(side < 0.0f ? kAID_BumpFromTS : kAID_BumpFromHS, false, -1.0f);
         }
     }
 

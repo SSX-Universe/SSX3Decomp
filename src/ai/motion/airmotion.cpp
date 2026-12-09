@@ -153,12 +153,12 @@ void cAirMotion::resolve()
             if (RiderAnim->getCurrentAnimCategory(kSEQR_Body) == kANCAT_Uber) {
                 sequence = RiderAnim->getCurrentAnimSequence(kSEQR_Body);
                 if (!sequence->EventFlags.isSet(2)) {
-                    anim = static_cast<tAIAnimID>(0x169);
+                    anim = kAID_WH_NB_LandOnFace2FwdFaceDown;
                 }
             } else if (RiderAnim->getCurrentAnimCategory(kSEQR_Body) == kANCAT_UberGrind) {
                 sequence = RiderAnim->getCurrentAnimSequence(kSEQR_Body);
                 if (!sequence->EventFlags.isSet(3)) {
-                    anim = static_cast<tAIAnimID>(0x169);
+                    anim = kAID_WH_NB_LandOnFace2FwdFaceDown;
                 }
             } else {
                 if (RiderAnim->getCurrentAnimCategory(kSEQR_Body) == kANCAT_Tweak) {
@@ -180,12 +180,12 @@ void cAirMotion::resolve()
                     float up = zAxis(Transform) * GroundNormal;
                     if (EA::Math::fAbs(side) < EA::Math::fAbs(front) && EA::Math::fAbs(up) < EA::Math::fAbs(front)) {
                         if (front < 0.0f) {
-                            anim = static_cast<tAIAnimID>(0x162);
+                            anim = kAID_WH_LandOnFace2FwdFaceDown;
                         } else {
-                            anim = static_cast<tAIAnimID>(0x163);
+                            anim = kAID_WH_LandOnBack2FwdFaceUp;
                         }
                     } else if (EA::Math::fAbs(side) < EA::Math::fAbs(up) && EA::Math::fAbs(front) < EA::Math::fAbs(up)) {
-                        anim = static_cast<tAIAnimID>(0x15E);
+                        anim = kAID_WH_LandOnHead2RollFwd;
                         if (!(up < 0.0f)) {
                             unsigned int r;
                             if (~Velocity > 2222.2222f) {
@@ -193,24 +193,24 @@ void cAirMotion::resolve()
                             } else {
                                 r = AIrand() & 1;
                             }
-                            anim = static_cast<tAIAnimID>(0x160);
+                            anim = kAID_WH_LandOnFeet2BwdFaceUp;
                             if (r != 0) {
-                                anim = static_cast<tAIAnimID>(r == 1 ? 0x161 : 0x15F);
+                                anim = r == 1 ? kAID_WH_LandOnFeet2FwdFaceDown : kAID_WH_LandOnFeet2CartFwd;
                             }
                         }
                     } else if (side < 0.0f) {
-                        anim = static_cast<tAIAnimID>(0x165);
+                        anim = kAID_WH_LandOnRight2RollRight;
                     } else {
-                        anim = static_cast<tAIAnimID>(0x164);
+                        anim = kAID_WH_LandOnLeft2RollLeft;
                     }
                 } else if (PressMode == 0) {
                     float slip = zAxis(Transform) * SlipDir;
                     float attrib = static_cast<cBEStatInterface*>(cBE::getBE()->getInterface(kInt_Stat))->getLandingAttrib(AIIndex, mForcedAttribLevel);
                     float scale = attrib * 0.2999910116f + 1.0f;
                     if (scale * 0.6999623179f < slip) {
-                        anim = static_cast<tAIAnimID>(0x15C);
+                        anim = kAID_WH_LandTiltFwd2FwdFaceDown;
                     } else if (slip < scale * -0.6999623179f) {
-                        anim = static_cast<tAIAnimID>(0x15D);
+                        anim = kAID_WH_LandTiltBwd2BwdFaceDown;
                     }
                 }
             }
@@ -233,9 +233,9 @@ void cAirMotion::resolve()
                     } else if (PressMode != 0) {
                         if (getControlState() != CS_BoardPress) {
                             if (PressMode == 1) {
-                                RiderAnim->play(static_cast<tAIAnimID>(0x1A), false, -1.0f);
+                                RiderAnim->play(kAID_NoseLand, false, -1.0f);
                             } else {
-                                RiderAnim->play(static_cast<tAIAnimID>(0x22), false, -1.0f);
+                                RiderAnim->play(kAID_TailLand, false, -1.0f);
                             }
                             setControlState(CS_BoardPress);
                         }
@@ -294,10 +294,10 @@ INCLUDE_ASM("ai/motion/airmotion", chooseFakieLandAnim__10cAirMotionf);
 void cAirMotion::chooseFakieLandAnim(float spinSpeed)
 {
     if (spinSpeed < -(80.0f * (100000.0f / 3600.0f))) { // 80 km/h
-        RiderAnim->play(static_cast<tAIAnimID>(0x41), false, -1.0f);
+        RiderAnim->play(kAID_LandChangeFakieHard, false, -1.0f);
         SpinAngVel = 0.0f;
     } else {
-        RiderAnim->play(static_cast<tAIAnimID>(0x40), false, -1.0f);
+        RiderAnim->play(kAID_LandChangeFakie, false, -1.0f);
     }
 }
 #endif
@@ -307,16 +307,16 @@ INCLUDE_ASM("ai/motion/airmotion", chooseLandAnim__10cAirMotionf);
 void cAirMotion::chooseLandAnim(float spinSpeed)
 {
     if (spinSpeed < -(80.0f * (100000.0f / 3600.0f))) { // 80 km/h
-        RiderAnim->play(static_cast<tAIAnimID>(0x3F), false, -1.0f);
+        RiderAnim->play(kAID_LandHard, false, -1.0f);
         SpinAngVel = 0.0f;
     } else if (SpinAngVel < -deg2rad(180.0f)) {
-        RiderAnim->play(static_cast<tAIAnimID>(0x42), false, -1.0f);
+        RiderAnim->play(kAID_LandSpin180CCW, false, -1.0f);
     } else if (SpinAngVel > deg2rad(180.0f)) {
-        RiderAnim->play(static_cast<tAIAnimID>(0x43), false, -1.0f);
+        RiderAnim->play(kAID_LandSpin180CW, false, -1.0f);
     } else if (spinSpeed < -(45.0f * (100000.0f / 3600.0f))) { // 45 km/h
-        RiderAnim->play(static_cast<tAIAnimID>(0x3E), false, -1.0f);
+        RiderAnim->play(kAID_LandMedium, false, -1.0f);
     } else {
-        RiderAnim->play(static_cast<tAIAnimID>(0x3D), false, -1.0f);
+        RiderAnim->play(kAID_LandNormal, false, -1.0f);
     }
 }
 #endif

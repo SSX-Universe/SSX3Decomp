@@ -391,11 +391,11 @@ void cRider::undoRailslideModeOrientation()
             RiderAnim->setHeadingOffset(0.0f);
         }
         if (RailslideMode == kRSM_FS) {
-            RiderAnim->play(static_cast<tAIAnimID>(0x11A), false, -1.0f);
+            RiderAnim->play(kAID_RSFSIntoAir, false, -1.0f);
         } else if (RailslideMode == kRSM_BS) {
-            RiderAnim->play(static_cast<tAIAnimID>(0x115), false, -1.0f);
+            RiderAnim->play(kAID_RSBSIntoAir, false, -1.0f);
         } else {
-            RiderAnim->play(static_cast<tAIAnimID>(0x10C), false, -1.0f);
+            RiderAnim->play(kAID_IntoAir, false, -1.0f);
         }
     } else if (getMotionState() == MS_Ground) {
         if (RailslideMode == kRSM_FS) {
@@ -499,30 +499,30 @@ void cRider::checkForReaction()
         switch (ReactionEventType) {
         case kREACT_Pos:
             RiderAnim->GraftingMask = ReactionGraftingMask;
-            RiderAnim->play(static_cast<tAIAnimID>(0x13B), false, -1.0f);
+            RiderAnim->play(kAID_ReactPositive, false, -1.0f);
             RiderAnim->clearGraftingMask();
             cAudioInterface::bxAudio()->func_0029FF80(this, 0);
             break;
         case kREACT_UberPos:
             RiderAnim->GraftingMask = ReactionGraftingMask;
-            RiderAnim->play(static_cast<tAIAnimID>(0x13B), false, -1.0f);
+            RiderAnim->play(kAID_ReactPositive, false, -1.0f);
             RiderAnim->clearGraftingMask();
             cAudioInterface::bxAudio()->func_0029FF80(this, 1);
             break;
         case kREACT_EarnComboPos:
             RiderAnim->GraftingMask = ReactionGraftingMask;
-            RiderAnim->play(static_cast<tAIAnimID>(0x13B), false, -1.0f);
+            RiderAnim->play(kAID_ReactPositive, false, -1.0f);
             RiderAnim->clearGraftingMask();
             break;
         case kREACT_Neg:
             RiderAnim->GraftingMask = ReactionGraftingMask;
-            RiderAnim->play(static_cast<tAIAnimID>(0x13A), false, -1.0f);
+            RiderAnim->play(kAID_ReactNegative, false, -1.0f);
             RiderAnim->clearGraftingMask();
             break;
         case kREACT_UberOn:
         case kREACT_UberOff:
             if (fabsf(AnimLean.Value) < 0.75f && getControlState() == 0) {
-                RiderAnim->play(static_cast<tAIAnimID>(0x13E), false, -1.0f);
+                RiderAnim->play(kAID_CruiseBuckleBindings, false, -1.0f);
             }
             break;
         }
@@ -557,11 +557,11 @@ void cRider::checkForProximityAction()
                         Opponents[i].LastTauntTick = AITick();
                         RiderAnim->GraftingMask = GraftFromLowerSpine;
                         if (deg2rad(135.0f) < angle) {
-                            RiderAnim->play(static_cast<tAIAnimID>(0x13F), false, -1.0f);
+                            RiderAnim->play(kAID_TauntBwd, false, -1.0f);
                         } else if ((diff < 0.0f) == IsRidingFakie) {
-                            RiderAnim->play(static_cast<tAIAnimID>(0x141), false, -1.0f);
+                            RiderAnim->play(kAID_TauntHS, false, -1.0f);
                         } else {
-                            RiderAnim->play(static_cast<tAIAnimID>(0x140), false, -1.0f);
+                            RiderAnim->play(kAID_TauntTS, false, -1.0f);
                         }
                         RiderAnim->clearGraftingMask();
                         return;
@@ -577,9 +577,9 @@ void cRider::checkForProximityAction()
                 if (Opponents[i].XYDist < 1000.0f && deg2rad(120.0f) < EA::Math::fAbs(diff)) {
                     RiderAnim->GraftingMask = GraftFromClavicles;
                     if ((diff < 0.0f) == IsRidingFakie) {
-                        RiderAnim->play(static_cast<tAIAnimID>(0x13D), false, -1.0f);
+                        RiderAnim->play(kAID_HeadCheckHS, false, -1.0f);
                     } else {
-                        RiderAnim->play(static_cast<tAIAnimID>(0x13C), false, -1.0f);
+                        RiderAnim->play(kAID_HeadCheckTS, false, -1.0f);
                     }
                     RiderAnim->clearGraftingMask();
                     return;
@@ -628,10 +628,10 @@ bool cRider::checkForBoardPress(float amount)
         return false;
     }
     if (amount > 0.0f) {
-        RiderAnim->play(static_cast<tAIAnimID>(0x18), false, -1.0f); // nose press
+        RiderAnim->play(kAID_NoseInto, false, -1.0f); // nose press
         PressMode = kPM_Nose;
     } else {
-        RiderAnim->play(static_cast<tAIAnimID>(0x20), false, -1.0f); // tail press
+        RiderAnim->play(kAID_TailInto, false, -1.0f); // tail press
         PressMode = kPM_Tail;
     }
     setControlState(CS_BoardPress);

@@ -318,7 +318,7 @@ bool cSpinControl::checkChangeFakieAir()
         AirAdjFlip = -AirAdjFlip;
         CurFlip = -CurFlip;
         DesFlip = -DesFlip;
-        RiderAnim->play((tAIAnimID)0x120, false, -1.0f);
+        RiderAnim->play(kAID_ChangeFakieAir, false, -1.0f);
         return true;
     }
     return false;

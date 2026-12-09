@@ -139,7 +139,7 @@ void cHandplantControl::update(const tHandplantCmd& cmd)
             return;
         }
         if (getMotionState() == MS_Ground) {
-            RiderAnim->play(static_cast<tAIAnimID>(0x3D), false, -1.0f);
+            RiderAnim->play(kAID_LandNormal, false, -1.0f);
             setControlState(CS_Cruise);
             return;
         }
@@ -162,7 +162,7 @@ void cHandplantControl::update(const tHandplantCmd& cmd)
         RiderAnim->play(kAID_AirCycle, false, -1.0f);
         setControlState(CS_NaturalAir);
     } else {
-        RiderAnim->play(static_cast<tAIAnimID>(0x3D), false, -1.0f);
+        RiderAnim->play(kAID_LandNormal, false, -1.0f);
         setControlState(CS_Cruise);
     }
 }
