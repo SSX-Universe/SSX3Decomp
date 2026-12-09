@@ -2194,15 +2194,16 @@ luno::cLunoVar Crowd2dFunc(int numArgs, luno::cLunoCArg* args)
 
     tInstanceRecord* inst = GetScriptInstance(params->InstId);
     if (inst != 0) {
+        int cmd = params->Cmd;
+        int mesh = params->Mesh;
         int context = params->Context;
         tResourceID id = inst->m_RID;
-        int mesh = params->Mesh;
-        if (params->Cmd == 0) {
+        if (cmd == 0) {
             TheCrowdMan2d->func_00229820(id, mesh, context);
-        } else if (params->Cmd == 1) {
-        } else if (params->Cmd == 2) {
+        } else if (cmd == 1) {
+        } else if (cmd == 2) {
             TheCrowdMan2d->func_00229788(id);
-        } else if (params->Cmd == 3) {
+        } else if (cmd == 3) {
             TheCrowdMan2d->func_002297D8(id);
         }
     }
