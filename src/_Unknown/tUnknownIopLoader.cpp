@@ -2,6 +2,13 @@
 #include "bx/ps2main.h"
 #include "sifdev.h"
 
+#ifndef SKIP_ASM
+// This unit's .sdata string literals, for its functions linked from asm.
+char D_004A3E98[] = "%s%s%s";
+char D_004A3EA0[] = ";1";
+char D_004A3EA8[] = "dev9x:";
+#endif
+
 INCLUDE_ASM("_Unknown/tUnknownIopLoader", func_00319690__17tUnknownIopLoaderPcPCc);
 
 INCLUDE_ASM("_Unknown/tUnknownIopLoader", func_00319718__17tUnknownIopLoaderPCciiT1);

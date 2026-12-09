@@ -152,6 +152,8 @@ def scan_candidates():
                 continue
             path = os.path.join(dirpath, fn)
             unit = os.path.splitext(os.path.relpath(path, os.path.join(ROOT, "src")))[0].replace(os.sep, "/")
+            if unit.startswith("inline/"):
+                continue        # out-of-line copies of header inlines: asm-only by design (src/inline/README.md)
             text = open(path, encoding="utf-8", errors="replace").read()
             for m in re.finditer(r'INCLUDE_ASM\("([^"]+)",\s*([^)\s]+)\);[ \t]*\n?(#ifdef SKIP_ASM)?', text):
                 folder, name, done = m.groups()
@@ -211,7 +213,7 @@ def init_queue():
                     partial_addr[addrs[0]] = (unit, sym)   # tasks renamed since keep their address
                     partial_size[sym] = len(addrs)
     reopened = noted = 0
-    for row in conn.execute("SELECT id, symbol, state, address, notes FROM tasks").fetchall():
+    for row in conn.execute("SELECT id, unit, symbol, state, address, notes FROM tasks").fetchall():
         hit = partial_addr.get((row["address"] or "").upper())
         if row["symbol"] in partials or hit:
             if hit and row["symbol"] != hit[1]:
@@ -230,6 +232,10 @@ def init_queue():
                 add_note(conn, row["id"], "manager", "partial on main: open for an improved version "
                          "(see docs/problematic_functions.md)")
                 noted += 1
+        elif row["state"] in ("open", "stuck") and row["unit"].startswith("inline/"):
+            conn.execute("UPDATE tasks SET state='skipped' WHERE id=?", (row["id"],))
+            add_note(conn, row["id"], "manager", "inline copy: the body lives in the header, the unit stays asm-only "
+                     "(src/inline/README.md)")
         elif row["state"] in ("open", "claimed", "stuck") and row["symbol"] not in present:
             conn.execute("UPDATE tasks SET state='done' WHERE id=?", (row["id"],))
     # A partial that never had a task (decompiled by hand, or placed after the queue was built) gets one.

@@ -21,6 +21,11 @@
 #include "be/beintplayer.h"
 #include "main/gamemodeman.h"
 
+#ifndef SKIP_ASM
+// This unit's .sdata string literals, for its functions linked from asm.
+char D_004A22E8[] = "*";
+#endif
+
 INCLUDE_ASM("fe/ovstatehud", __13cOVStateHUD1P);
 #ifdef SKIP_ASM
 cOVStateHUD1P::cOVStateHUD1P() : cUIState(0)

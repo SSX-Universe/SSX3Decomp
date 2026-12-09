@@ -20,6 +20,13 @@
 #include <string.h>
 #include <stdio.h>
 
+#ifndef SKIP_ASM
+// This unit's .sdata string literals, for its functions linked from asm.
+char D_004A3420[] = "cInput";
+char D_004A3428[] = "BigFile";
+char D_004A3430[] = "|";
+#endif
+
 INCLUDE_ASM("replay/playbackman", __12cPlaybackMani);
 #ifdef SKIP_ASM
 // The directory and path format of the playback file (unnamed; see docs/unnamed_symbols.md).
@@ -166,7 +173,7 @@ INCLUDE_ASM("replay/playbackman", load__12cPlaybackManUi);
 #ifdef SKIP_ASM
 // The path format and extension of a playback file (unnamed; see docs/unnamed_symbols.md).
 extern const char* D_004A3414;
-extern const char D_004A3430[];
+extern char D_004A3430[];
 
 // Starts loading the mission's playback file in the background, if it isn't already in memory.
 bool cPlaybackMan::load(unsigned int id)

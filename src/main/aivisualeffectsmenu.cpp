@@ -9,6 +9,19 @@
 static cAvalancheMenu __AvalancheMenu;
 #endif
 
+#ifndef SKIP_ASM
+// This unit's .sdata string literals, for its functions linked from asm.
+char D_004A2DF0[] = "Enable";
+char D_004A2DF8[] = "Recalc";
+char D_004A2E00[] = "Save";
+char D_004A2E08[] = "Load";
+char D_004A2E10[] = "Update";
+char D_004A2E18[] = "Gravity";
+char D_004A2E20[] = "Damping";
+char D_004A2E28[] = "Seed";
+char D_004A2E30[] = "";
+#endif
+
 INCLUDE_ASM("main/aivisualeffectsmenu", __14cAvalancheMenu);
 #ifdef SKIP_ASM
 cAvalancheMenu::cAvalancheMenu()

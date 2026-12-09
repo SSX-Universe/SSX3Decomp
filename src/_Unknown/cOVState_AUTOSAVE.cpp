@@ -18,6 +18,11 @@
 #include "bx/memman.h"
 #include "ui/uistatestack.h"
 
+#ifndef SKIP_ASM
+// This unit's .sdata string literals, for its functions linked from asm.
+char D_004A2770[] = "exclam";
+#endif
+
 INCLUDE_ASM("_Unknown/cOVState_AUTOSAVE", __17cOVState_AUTOSAVEP9cUIEnginei);
 #ifdef SKIP_ASM
 cOVState_AUTOSAVE::cOVState_AUTOSAVE(cUIEngine* engine, int parentScreen) : cFEMemCard(engine, 0)

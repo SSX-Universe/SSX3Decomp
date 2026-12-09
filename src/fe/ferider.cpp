@@ -24,6 +24,13 @@
 
 #ifndef SKIP_ASM
 // This unit's .sdata string literals, for its functions linked from asm.
+char D_004A1970[] = "head";
+char D_004A1978[] = "hips";
+char D_004A1980[] = "allegra";
+char D_004A1988[] = "griff";
+char D_004A1990[] = "nate";
+char D_004A1998[] = "viggo";
+char D_004A19A0[] = "fe_map";
 char D_004A19A8[] = "";
 char D_004A19B0[] = "charshp";
 #endif

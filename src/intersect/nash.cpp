@@ -2,6 +2,11 @@
 #include "intersect/nash.h"
 #include "bx/memman.h"
 
+#ifndef SKIP_ASM
+// This unit's .sdata string literals, for its functions linked from asm.
+char D_004A3FC0[] = "Cell";
+#endif
+
 INCLUDE_ASM("intersect/nash", remnode__Q24nash4CellQ24nash8NodeTypePQ24nash4NodeRCQ24nash7CellKeyT3);
 #ifdef SKIP_ASM
 // Takes a node out of the cell at key (this cell is at cellKey), freeing child cells that end up empty.

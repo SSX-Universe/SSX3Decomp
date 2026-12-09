@@ -51,6 +51,16 @@ struct tUnknownPersonaReply {
     /* 0x8 */ unsigned int Unknown08; // a four-character code
 };
 
+#ifndef SKIP_ASM
+// This unit's .sdata string literals, for its functions linked from asm.
+char D_004A1A20[] = "ps2L1";
+char D_004A1A28[] = "LOCID";
+char D_004A1A30[] = "SSX3ID";
+char D_004A1A38[] = "SZ1";
+char D_004A1A40[] = "SZ2";
+char D_004A1A48[] = "SZ3";
+#endif
+
 INCLUDE_ASM("fe/festatenetmessenger", __20cFEStateNetMessengerP9cUIEngineP8cUIState);
 #ifdef SKIP_ASM
 cFEStateNetMessenger::cFEStateNetMessenger(cUIEngine* engine, cUIState* parentState) : cFEStateNet(engine, parentState), Unknown6DC(0)

@@ -9,6 +9,13 @@
 #include "realmem.h"
 #include "refpack.h"
 
+#ifndef SKIP_ASM
+// This unit's .sdata string literals, for its functions linked from asm.
+char D_004A3868[] = "WPFile";
+char D_004A3870[] = "|";
+char D_004A3878[] = ".swp";
+#endif
+
 INCLUDE_ASM("worldpainter/worldpainterman", __ne__FRC12tWPNameFieldT0);
 #ifdef SKIP_ASM
 bool operator!=(const tWPNameField& a, const tWPNameField& b)

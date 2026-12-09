@@ -5,6 +5,11 @@
 #include "scripter/ssxscriptengine.h"
 #include "scripter/scriptentity.h"
 
+#ifndef SKIP_ASM
+// This unit's .sdata string literals, for its functions linked from asm.
+char D_004A34F0[] = "InSeq";
+#endif
+
 INCLUDE_ASM("scripter/bxscriptengine", __15cBXScriptEngine);
 #ifdef SKIP_ASM
 cBXScriptEngine::cBXScriptEngine()

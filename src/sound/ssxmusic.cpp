@@ -29,6 +29,14 @@ extern char* D_004A3624;
 #define MUSIC_CALLBACK(method) \
     reinterpret_cast<int (cController::*)(cController&, cMonitorInstance*)>(&cSSXAudio::method)
 
+#ifndef SKIP_ASM
+// This unit's .sdata string literals, for its functions linked from asm.
+char D_004A3628[] = "pktrans";
+char D_004A3630[] = "Peak1";
+char D_004A3638[] = "Peak2";
+char D_004A3640[] = "Peak3";
+#endif
+
 INCLUDE_ASM("sound/ssxmusic", func_0028CD48__9cSSXAudio);
 #ifdef SKIP_ASM
 void cSSXAudio::func_0028CD48()

@@ -16,6 +16,18 @@
 #include <stdio.h>
 #include "ui/uithing.h"
 
+#ifndef SKIP_ASM
+// This unit's .sdata string literals, for its functions linked from asm.
+char D_004A2408[] = "time";
+char D_004A2410[] = "points";
+char D_004A2418[] = "ngca";
+char D_004A2420[] = "xba";
+char D_004A2428[] = "name0%d";
+char D_004A2430[] = "with0%d";
+char D_004A2438[] = "time0%d";
+char D_004A2440[] = "0%d";
+#endif
+
 INCLUDE_ASM("_Unknown/cOVState_TOPTIMES", onCreateScreen__17cOVState_TOPTIMES);
 #ifdef SKIP_ASM
 // The track name with the event (or "Jam"), the column headings for times or points, and the five best

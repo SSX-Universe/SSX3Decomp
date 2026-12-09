@@ -8,6 +8,11 @@
 #include "realmem.h"
 #include <string.h>
 
+#ifndef SKIP_ASM
+// This unit's .sdata string literals, for its functions linked from asm.
+char D_004A3DF0[] = "morph";
+#endif
+
 INCLUDE_ASM("animation/animmodel", __10cAnimModel);
 #ifdef SKIP_ASM
 cAnimModel::cAnimModel()
