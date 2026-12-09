@@ -200,10 +200,10 @@ cSSXAudio::cSSXAudio(int maxBanks, int numStreams, eSOUNDDEF_MODE mode)
         mBankAttached[j] = 0;
         mAttachedSection[j] = -1;
     }
-    Unknown5FE0 = 0;
-    Unknown5FE4 = 0;
-    Unknown5FEC = 0;
-    Unknown5FF0 = 0;
+    mBoostBarPreviousValue[0] = 0;
+    mBoostBarPreviousValue[1] = 0;
+    mUberSecPreviousValue[0] = 0;
+    mUberSecPreviousValue[1] = 0;
     int none = -1;
     for (int k = 2; k >= 0; k--) {
         mAvalancheHitHandles[k] = none;

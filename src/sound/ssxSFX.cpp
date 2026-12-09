@@ -2092,12 +2092,64 @@ void cSSXAudio::BoostBar(cRider* rider, float bar, float amount)
 {
     bool localHuman = rider->Human && rider->Local;
     if (localHuman) {
-        mBoostBarFlash[rider->ViewIndex] = 0x1000;
+        mBoostBarPitchMult[rider->ViewIndex] = 0x1000;
     }
 }
 #endif
 
 INCLUDE_ASM("sound/ssxSFX", UpdateBoostBar__9cSSXAudio);
+#ifdef SKIP_ASM
+// The boost bar's rising tick (a monitor callback pointer to member in .sdata).
+extern int (cController::*D_004A36C0[])(cController&, cMonitorInstance*);
+
+// For each local human rider: ticks as the boost bar fills past each tenth (each tick a semitone-ish step
+// higher, per view), and counts down the last seconds of uber time with a beep on each whole second, and
+// on each half second in the last two, while the race runs unpaused.
+void cSSXAudio::UpdateBoostBar()
+{
+    if (ReplayMode()) {
+        return;
+    }
+    cBE::getBE()->getInterface(kInt_Newrace);
+    int count = 1;
+    if (cBENewRaceInterface::newRace.cGamePath == 2) {
+        count = 2;
+    }
+    for (int i = 0; i < count; i++) {
+        if (!cAudioInterface::getAI()->getRider(i)->isLocalHuman()) {
+            continue;
+        }
+        cRider* rider = cAudioInterface::getAI()->getRider(i);
+        int bar = (int)EA::Math::fFloor(rider->getMetrix()->getHUDfx(6)->getAnimPercent() * 10.0f);
+        if (mBoostBarPreviousValue[i] < bar && bar > 0) {
+            GetStreamSys()->MONITOR_Create(150, D_004A36C0[0], GetCurrAppliedVolumePtr(keVolumeControl_ArcadeSFX, 0),
+                                           0, 0x65, 0x7F, mBoostBarPitchMult[rider->ViewIndex]);
+            mBoostBarPitchMult[rider->ViewIndex] += 0x100;
+        }
+        mBoostBarPreviousValue[i] = bar;
+        int uber = (int)EA::Math::fFloor(rider->UberStateSec * 2.0f);
+        if (uber > 0 && uber == mUberSecPreviousValue[i] - 1 && uber < 13 && ((uber & 1) == 0 || uber < 5)) {
+            bool play = true;
+            if (rider->isPastFinishLine()) {
+                play = false;
+            }
+            if (cPauseState::isPaused(1) || cAudioInterface::getGame()->getReplay()->isPauseAI()) {
+                play = false;
+            }
+            if (cAudioInterface::getGame()->getCurrentState() != 4) {
+                play = false;
+            }
+            if (play) {
+                static_cast<cBankSys*>(this)->SFX_Begin(0, 0x68); // the PSP uses 0x93
+                GetStreamSys()->OPTS_Vol(127);
+                GetStreamSys()->OPTS_VolControl(GetCurrAppliedVolumePtr(keVolumeControl_ArcadeSFX, 0));
+                func_002906B8();
+            }
+        }
+        mUberSecPreviousValue[i] = uber;
+    }
+}
+#endif
 
 INCLUDE_ASM("sound/ssxSFX", StartUberSpin__9cSSXAudioP6cRider);
 #ifdef SKIP_ASM

@@ -11,12 +11,12 @@ Snapshot as of 2026-12-09.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 12,958 | 92.13% |
+| Matching | 12,959 | 92.14% |
 | Partial | 404 | 2.87% |
-| Not started | 703 | 5.00% |
+| Not started | 702 | 4.99% |
 | **Total** | **14,065** | |
 
-Code matched: 2,217,352 of 3,138,796 bytes (70.64%).
+Code matched: 2,218,792 of 3,138,796 bytes (70.69%).
 
 Not counted above: 1,041 functions (194,708 bytes) in asm segments with no source file. They are the Sony SDK libraries, the toolchain's libc and libgcc, and hand-written assembly, which stay asm (see the roadmap in AGENTS.md).
 
@@ -33,8 +33,8 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/festatenetcreate` | 131 | 4 | 0 | 135 |
 | `inseq/inseq` | 130 | 2 | 0 | 132 |
 | `main/memcard` | 117 | 3 | 0 | 120 |
+| `sound/ssxSFX` | 112 | 8 | 0 | 120 |
 | `fe/festaterewards` | 116 | 3 | 0 | 119 |
-| `sound/ssxSFX` | 111 | 8 | 1 | 120 |
 | `render/graphicsman` | 115 | 0 | 0 | 115 |
 | `wscript/wscriptfunc` | 109 | 6 | 0 | 115 |
 | `camera/race/racealgorithms` | 109 | 4 | 0 | 113 |
@@ -26040,7 +26040,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `sound/ssxSFX`
 
-111 matching, 8 partial, 1 not started (120 total)
+112 matching, 8 partial, 0 not started (120 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -26087,6 +26087,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cSSXAudio::Land(cRider *, float)` | Matching | 99.99% | 1656 |
 | `cSSXAudio::HardCarveProgram(cRider *, int &, int &)` | Matching | 99.98% | 528 |
 | `cSSXAudio::RailCarveProgram(cRider *, int &, int &)` | Matching | 99.98% | 424 |
+| `cSSXAudio::UpdateBoostBar` | Matching | 99.97% | 1440 |
 | `cSSXAudio::WipeoutHit(cRider *)` | Partial | 99.92% | 1368 |
 | `cSSXAudio::TurboDeny(cRider *)` | Matching | 99.92% | 720 |
 | `cSSXAudio::GetAvalancheVolume(tAvalanchePositionalData *)` | Matching | 99.88% | 104 |

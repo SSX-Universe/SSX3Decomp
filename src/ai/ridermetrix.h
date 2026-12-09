@@ -109,6 +109,7 @@ public:
     void expire() { ID = kHFX_Null; }
     void setSlotID(int slotID) { SlotID = slotID; }
     void copyDispStr(const char* text);
+    float getAnimPercent() const { return CurDecay / MaxDecay; } // PSP inline
 
     /* 0x00 */ eHUDFXID ID;
     /* 0x04 */ float MaxDecay;
@@ -223,6 +224,14 @@ public:
     void resetTotals();
     void update();
     void resetHUDfx();
+    cHUDFX* getHUDfx(int id) // PSP inline
+    {
+        cHUDFX* fx = 0;
+        if (HUDfx) {
+            fx = &HUDfx[id];
+        }
+        return fx;
+    }
     bool hasActiveHUDfx(eHUDFXID id);
     void removeHUDfx(eHUDFXID id);
     int allocHUDfx(eHUDFXID id);
