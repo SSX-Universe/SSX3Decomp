@@ -1422,8 +1422,23 @@ bool cPS2GraphicsMan::LockFrameToTexture(int textureId, bool flag)
     unsigned long* start = VifPtr;
     unsigned long* packet = reinterpret_cast<unsigned long*>(reinterpret_cast<unsigned int>(start) | 0x30000000);
     mpTexMan->func_00367DB8(textureId, packet);
-    VifPtr = reinterpret_cast<unsigned long*>(reinterpret_cast<unsigned int>(packet) & 0x0FFFFFFF);
-    AddDMAToWorld(start, VifPtr, false);
+    unsigned long* end = reinterpret_cast<unsigned long*>(reinterpret_cast<unsigned int>(packet) & 0x0FFFFFFF);
+    VifPtr = end;
+    // AddDMAToWorld written out, with the cursor stepped past the packet's end afterwards (as RestoreFrameLock does).
+    cPS2DeferManager* deferMan = mpDeferMan;
+    sDrawState* drawState = m_pCurrentDrawState;
+    if (deferMan->mNumSubmitDMA < 0xA28) {
+        drawState->Unknown8 = (drawState->Unknown8 & ~0x1F) | (deferMan->mActivePortIndex & 0x1F);
+        int unknown = deferMan->Unknown69CC0;
+        tUnknownDeferPacket* entry = reinterpret_cast<tUnknownDeferPacket*>(
+            (deferMan->mNumSubmitDMA++ << 7) + (reinterpret_cast<unsigned int>(deferMan->Packets) | 0x30000000));
+        entry->DrawState = *drawState;
+        entry->Start = start;
+        entry->End = end;
+        entry->Unknown1C = unknown;
+        entry->Flag = false;
+    }
+    VifPtr += 2;
     return true;
 }
 #endif
