@@ -135,11 +135,15 @@ next:
 
 INCLUDE_ASM("snd/cmn/sst", SNDSTRMI_parseheader);
 #ifdef SKIP_ASM
-// 83.29%: register allocation and the user-data loop's addressing; see docs/problematic_functions.md.
+// 96.37%: the head load and one store are scheduled differently; see docs/problematic_functions.md.
 int SNDSTRMI_parseheader(int handle, void* chunk)
 {
     tUnknownSndStream* stream = sndss[handle];
+    tUnknownSndRequest* request;
     SNDSAMPLEDESC desc;
+    SNDUSERDATACBINFO info;
+    int i = 0;
+    int j;
 
     tUnknownSndRequest* current = stream->Unknown134;
     if (current) {
@@ -147,21 +151,19 @@ int SNDSTRMI_parseheader(int handle, void* chunk)
     } else {
         stream->Unknown134 = stream->Unknown11C;
     }
-    tUnknownSndRequest* request = stream->Unknown134;
+    request = stream->Unknown134;
     SNDI_patchtohdr(0, reinterpret_cast<TAGGEDPATCH*>(static_cast<char*>(chunk) + 8), &stream->Unknown018,
                     &stream->Unknown084, &desc, request->Unknown25);
-    request->Unknown24 = 0;
     request->Unknown18 = desc.totalframes;
-    int* size = stream->Unknown084.userdatasize;
-    for (int i = 0; stream->Unknown084.puserdata[i]; i++, size++) {
-        SNDUSERDATACBINFO info;
+    request->Unknown24 = 0;
+    while (stream->Unknown084.puserdata[i] != 0) {
         info.type = 3;
         info.pdata = stream->Unknown084.puserdata[i];
-        info.size = *size;
+        info.size = stream->Unknown084.userdatasize[i];
         info.sndstrmrequest = request->handle;
         stream->Unknown084.puserdata[i] = 0;
-        *size = 0;
-        for (int j = 0; j < sndgs.numuserdataclients; j++) {
+        stream->Unknown084.userdatasize[i++] = 0;
+        for (j = 0; j < sndgs.numuserdataclients; j++) {
             sndgs.userdataclient[j](&info);
         }
     }
