@@ -353,5 +353,48 @@ void cPS2DeferManager::func_00363490(unsigned long** chain, unsigned int* head, 
 INCLUDE_ASM("render/bxps2ds", func_00363C20__16cPS2DeferManagerPC14cDrawStateListiPPUl);
 
 INCLUDE_ASM("render/bxps2ds", func_00364050__16cPS2DeferManager);
+#ifdef SKIP_ASM
+extern tUnknownDeferSortSlot D_00505B70[]; // the radix sort's second buffer (no source name)
+
+// Unnamed: sorts the used sort slots by their keys (a radix sort, a byte at a time).
+void cPS2DeferManager::func_00364050()
+{
+    tUnknownScratchpadRing* ring = D_004A4474;
+    tUnknownDeferSortSlot* src = SortSlots;
+    tUnknownDeferSortSlot* dst = D_00505B70;
+    int count = NumSortSlots;
+    int (*counts)[257] = reinterpret_cast<int (*)[257]>(ring->func_0038F460(0, -1, 0));
+    int i;
+    int shift;
+    int j;
+    int k;
+
+    MEM_fill(counts, 0, 4 * sizeof(counts[0]));
+    for (i = 0; i < count; i++) {
+        unsigned int key = src[i].Unknown0;
+        counts[0][(key & 0xFF) + 1]++;
+        counts[1][((key >> 8) & 0xFF) + 1]++;
+        counts[2][((key >> 16) & 0xFF) + 1]++;
+        counts[3][(key >> 24) + 1]++;
+    }
+    for (j = 1; j < 256; j++) {
+        counts[0][j] += counts[0][j - 1];
+        counts[1][j] += counts[1][j - 1];
+        counts[2][j] += counts[2][j - 1];
+        counts[3][j] += counts[3][j - 1];
+    }
+    for (shift = 0; shift < 32; shift += 8) {
+        int* offsets = &counts[0][shift * 32 + (shift >> 3)];
+        for (k = 0; k < count; k++) {
+            int n = offsets[(static_cast<unsigned int>(src[k].Unknown0) >> shift) & 0xFF]++;
+            dst[n] = src[k];
+        }
+        tUnknownDeferSortSlot* other = dst;
+        dst = src;
+        src = other;
+    }
+    ring->func_0038F6A8();
+}
+#endif
 
 INCLUDE_ASM("render/bxps2ds", func_00364240__FPC14cDrawStateListG7cTexKey);
