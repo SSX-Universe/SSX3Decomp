@@ -1622,7 +1622,7 @@ segments:
       - [0x2bb7b0, cpp, snd/cmn/slib]
       - [0x2bb888, cpp, snd/cmn/sclcptch]
       - [0x2bba00, cpp, snd/cmn/spatkey]
-      - [0x2bbac0, c, snd/cmn/stpparse]
+      - [0x2bbac0, cpp, snd/cmn/stpparse]
       - [0x2bc0c8, cpp, snd/cmn/stagpat]
       - [0x2bc820, c, _UnknownLib/func_003BB820]  # needs to be sorted
       - [0x2bcda0, c, _UnknownLib/func_003BBDA0]  # needs to be sorted
