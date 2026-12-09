@@ -3,6 +3,7 @@
 #include "realmem.h"
 #include "eamath.h"
 
+bool gIsPointInsideTri(const t4Vector& a, const t4Vector& b, const t4Vector& c, const t4Vector& point, float epsilon);
 bool gIsBoxSphereInt(const t3Vector& bMin, const t3Vector& bMax, const t4Vector& cen, float rad, t4Vector& ipos,
                      t4Vector& inorm, float& depth);
 
@@ -246,8 +247,138 @@ bool cRiderSphereTree::IsRiderCollision(const cRiderSphereTree& other, t4Vector&
 #endif
 
 INCLUDE_ASM("intersect/riderspheretree", IsTriCollision__16cRiderSphereTreeRC8t4VectorN31R8t4VectorT5);
+#ifdef SKIP_ASM
+// Whether the sphere (squared radius radSq) reaches the segment from p along edge: v is the sphere's centre
+// relative to p and vv its squared length.
+static inline bool EdgeHitsSphere(const t4Vector& v, float vv, const t4Vector& edge, float radSq)
+{
+    float length = ~edge;
+    float t = (v * edge) / length;
+    if (t < 0.0f) {
+        return false;
+    }
+    float perpSq = vv - t * t;
+    if (radSq < perpSq) {
+        return false;
+    }
+    if (length < t - EA::Math::fSqrt(radSq - perpSq)) {
+        return false;
+    }
+    return true;
+}
+
+// Whether the sphere at centre with radius touches the triangle a, b, c: the corner a is within the radius, or
+// one of the three edges is.
+static inline bool SphereTouchesTriEdges(const t4Vector& centre, float radius, const t4Vector& a, const t4Vector& b,
+                                         const t4Vector& c)
+{
+    t4Vector v = centre - a;
+    float radSq = radius * radius;
+    float vv = v * v;
+    if (vv < radSq) {
+        return true;
+    }
+    if (EdgeHitsSphere(v, vv, b - a, radSq)) {
+        return true;
+    }
+    if (EdgeHitsSphere(v, vv, c - a, radSq)) {
+        return true;
+    }
+    t4Vector w = centre - b;
+    return EdgeHitsSphere(w, w * w, c - b, radSq);
+}
+
+// 92.66%: see docs/problematic_functions.md.
+// Tests the active spheres against a one-sided triangle; reports the deepest overlap (PSP name and signature).
+bool cRiderSphereTree::IsTriCollision(const t4Vector& a, const t4Vector& b, const t4Vector& c, const t4Vector& n,
+                                      t4Vector& overlap, t4Vector& ipos)
+{
+    t4Vector point = boundCen - a;
+    float radius = boundRad;
+    float dist = n * point;
+    if (radius < EA::Math::fAbs(dist)) {
+        return false;
+    }
+    point = boundCen - n * dist;
+    if (!gIsPointInsideTri(a, b, c, point, 0.0001f) && !SphereTouchesTriEdges(boundCen, radius, a, b, c)) {
+        return false;
+    }
+    if (sphMask == 0) {
+        overlap = n * (radius - dist);
+        ipos = point;
+        return true;
+    }
+    float best = 1.0e10f;
+    for (int i = 0; i < listLen; i++) {
+        if (!(sphMask & (1 << i))) {
+            continue;
+        }
+        t4Vector toSphere = sphList[i].cen - a;
+        float sphRadius = sphList[i].rad;
+        float sphDist = n * toSphere;
+        if (EA::Math::fAbs(sphDist) < sphRadius && sphDist < best) {
+            point = sphList[i].cen - n * sphDist;
+            if (gIsPointInsideTri(a, b, c, point, 0.0001f) ||
+                SphereTouchesTriEdges(sphList[i].cen, sphRadius, a, b, c)) {
+                best = sphDist;
+                overlap = n * (sphRadius - sphDist);
+                ipos = point;
+            }
+        }
+    }
+    return best != 1.0e10f;
+}
+#endif
 
 INCLUDE_ASM("intersect/riderspheretree", Is2SidedTriCollision__16cRiderSphereTreeRC8t4VectorN31R8t4VectorT5);
+#ifdef SKIP_ASM
+// 94.49%: see docs/problematic_functions.md.
+// Tests the active spheres against a triangle from either side (the normal is flipped when the bound sphere is
+// behind it); reports the deepest overlap (PSP name and signature).
+bool cRiderSphereTree::Is2SidedTriCollision(const t4Vector& a, const t4Vector& b, const t4Vector& c, const t4Vector& n,
+                                            t4Vector& overlap, t4Vector& ipos)
+{
+    t4Vector flipped = n;
+    t4Vector point = boundCen - a;
+    float radius = boundRad;
+    float dist = flipped * point;
+    if (radius < EA::Math::fAbs(dist)) {
+        return false;
+    }
+    if (dist < 0.0f) {
+        dist = -dist;
+        flipped = flipped * -1.0f;
+    }
+    point = boundCen - flipped * dist;
+    if (!gIsPointInsideTri(a, b, c, point, 0.0001f) && !SphereTouchesTriEdges(boundCen, radius, a, b, c)) {
+        return false;
+    }
+    if (sphMask == 0) {
+        overlap = flipped * (radius - dist);
+        ipos = point;
+        return true;
+    }
+    float best = 1.0e10f;
+    for (int i = 0; i < listLen; i++) {
+        if (!(sphMask & (1 << i))) {
+            continue;
+        }
+        t4Vector toSphere = sphList[i].cen - a;
+        float sphRadius = sphList[i].rad;
+        float sphDist = flipped * toSphere;
+        if (sphDist < sphRadius && sphDist < best) {
+            point = sphList[i].cen - flipped * sphDist;
+            if (gIsPointInsideTri(a, b, c, point, 0.0001f) ||
+                SphereTouchesTriEdges(sphList[i].cen, sphRadius, a, b, c)) {
+                best = sphDist;
+                overlap = flipped * (sphRadius - sphDist);
+                ipos = point;
+            }
+        }
+    }
+    return best != 1.0e10f;
+}
+#endif
 
 INCLUDE_ASM("intersect/riderspheretree", IsBoxCollision__16cRiderSphereTreeRC8t3VectorT1R8t4VectorT3);
 #ifdef SKIP_ASM
