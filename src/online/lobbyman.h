@@ -80,7 +80,7 @@ public:
     static void func_00261008();
     // The instance, made and reconnected when needed (inline in retail; no name known).
     static BuddyMan* func_unknownInstance();
-    bool func_00261460(); // nonzero 0xC8 and 0xE0 with 0xD8 not 1 (unnamed)
+    long func_00261460(); // 64-bit result (retail builds it in a 64-bit register); // nonzero 0xC8 and 0xE0 with 0xD8 not 1 (unnamed)
     // Unnamed: connects to the buddy server the lobby named (onRanklistRetrieved passes the server, port, room
     // name, an account text and the resource name).
     void func_00261248(const char* server, int port, const char* unknown3, const char* unknown4, const char* resource);
