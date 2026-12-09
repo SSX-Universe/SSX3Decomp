@@ -3,6 +3,7 @@
 
 #include "common.h"
 #include "ui/uistate.h"
+#include "fe/fecustom.h"
 
 // ~cFEState has an out-of-line copy in src/_Unknown/func_001DD750.cpp (#pragma implementation).
 #pragma interface
@@ -19,6 +20,12 @@ public:
     cFEState(cUIEngine* engine, cUIState* parentState) : cUIState(engine, parentState) {}
     virtual void onGainFocus(cUIState* state);
     virtual void onLoseFocus(cUIState* state);
+
+    // PSP name (inline there too): gives the user the controller ctrl.
+    void setControllerMask(char userNum, char ctrl)
+    {
+        static_cast<cFECustom*>(getEngine()->getCustomInterface())->setPlayerCtrlMask(userNum, 1 << ctrl);
+    }
 };
 
 #endif /* FE_FESTATE_H */
