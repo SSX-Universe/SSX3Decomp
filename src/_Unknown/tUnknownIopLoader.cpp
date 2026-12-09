@@ -50,6 +50,24 @@ INCLUDE_ASM("_Unknown/tUnknownIopLoader", func_00319800);
 INCLUDE_ASM("_Unknown/tUnknownIopLoader", func_00319820);
 
 INCLUDE_ASM("_Unknown/tUnknownIopLoader", func_003198A0);
+#ifdef SKIP_ASM
+extern "C" int sceDevctl(const char* devname, int cmd, const void* arg, unsigned int arglen, void* bufp, unsigned int buflen);
+extern "C" int sceCdPowerOff(int* result);
+
+// The thread that powers the console off (unnamed): waits on the semaphore, tells the DEV9 device to shut down
+// (command 0x4402) and asks the drive to power off until it accepts. Never returns.
+extern "C" void func_003198A0(int semaId)
+{
+    for (;;) {
+        WaitSema(semaId);
+        while (sceDevctl("dev9x:", 0x4402, 0, 0, 0, 0) < 0) {
+        }
+        int result = 0;
+        while (!sceCdPowerOff(&result) || result) {
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tUnknownIopLoader", func_00319910);
 
