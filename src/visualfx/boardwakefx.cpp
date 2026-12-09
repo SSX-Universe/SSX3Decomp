@@ -5,6 +5,12 @@
 #include "render/rendertoggles.h"
 #include "eamath.h"
 #include "bx/memman.h"
+#include "path/pathsys.h"
+#include "ai/riderstates.h"
+#include "animation/animmodel.h"
+#include "_Unknown/cSurfPropCache.h"
+#include "main/game.h"
+#include "main/ssxapp.h"
 
 INCLUDE_ASM("visualfx/boardwakefx", __12cBoardWakeFXi);
 #ifdef SKIP_ASM
@@ -68,6 +74,131 @@ void cBoardWakeFX::reset()
 #endif
 
 INCLUDE_ASM("visualfx/boardwakefx", update__12cBoardWakeFX);
+#ifdef SKIP_ASM
+// The speed clamp evaluates its arguments again, as macros do: retail computes the velocity's length twice (the
+// PSP build calls kph2cps and the length twice each, so it used macros too). No PSP counterpart by name. The limit
+// must stay a kph2cps call: as a plain constant g++ folds the comparison and computes the length once.
+#define WAKE_MIN(a, b) ((a) < (b) ? (a) : (b))
+#define WAKE_MAX(a, b) ((a) >= (b) ? (a) : (b))
+
+// 97.80%: the same instructions; only registers differ (the board position rows build their addresses as index +
+// base where retail has base + index, and a few float temporaries). See docs/problematic_functions.md.
+// Ages the wake lines and moves their strips, then works out this frame's spray from the board (its tilt, lean,
+// speed and how hard it digs in) and starts, continues or ends the wake. Speeds are in units per second
+// (60 km/h is 1666.67).
+void cBoardWakeFX::update()
+{
+    const tSurfData* surface = SSXApp->getGame()->getSurfPropCache()->getSurfData(SurfaceType);
+    int i;
+    for (i = 0; i < mNumWakeLines; i++) {
+        int index = (mCurrentWakeLine + i) % mWakeMaxNumLines;
+        tWakeLine* line = &mWakeLines[index];
+        line->mAge += 1.0f / 60.0f;
+        if (mWakeLife < line->mAge) {
+            mNumWakeLines = i;
+            break;
+        }
+        float grow =
+            ((1.0f - EA::Math::fMin(line->mAge * 20.0f, 1.0f)) * line->mExtraInitalVelocityFactor + 1.0f) * (1.0f / 60.0f);
+        float fade = EA::Math::fMax(1.0f - line->mAge * (1.0f / 0.3f), 0.0f);
+        t4Vector drift = line->mAngleCorrection * fade * (1.0f / 60.0f);
+        mWakeVerts[0][index].p += drift;
+        for (int j = 1; j < mWakeLineSegs; j++) {
+            mWakeVerts[j][index].p += line->mVel[j] * grow + drift;
+            line->mVel[j].z += mPreCalculatedGravityMultiplier[j];
+        }
+    }
+    float lean = -Lean.Value;
+    float brake = 1.0f - EA::Math::fAbs(Brake.Value);
+    cWakeParams target;
+    target.mUp = GroundNormal;
+    float leanAmount = EA::Math::fAbs(lean) * brake;
+    {
+        const t4Matrix& board = AnimModel->SkelMatricesScaled[BoardChildSkelIndex];
+        target.mForward = board.getXAxis();
+    }
+    if (IsRidingFakie) {
+        target.mForward = target.mForward * -1.0f;
+    }
+    t4Vector side = target.mForward % target.mUp;
+    target.mSide = lean < 0.0f ? side * -1.0f : side;
+    float speed = WAKE_MAX(WAKE_MIN(kph2cps(60.0f), ~Velocity), 0.0f);
+    target.mAlpha = surface->WakeAlpha;
+    float fakieSign = 1.0f;
+    if (IsRidingFakie) {
+        fakieSign = -1.0f;
+    }
+    float back = EA::Math::fAbs(TiltBwd.Value) * 118.0f + -40.0f;
+    t4Vector pos = AnimModel->SkelMatrices[BoardChildSkelIndex].getOffset() +
+                   AnimModel->SkelMatrices[BoardChildSkelIndex].getXAxis() * back * fakieSign +
+                   AnimModel->SkelMatrices[BoardChildSkelIndex].getZAxis() * 15.0f * (lean < 0.0f ? -1.0f : 1.0f) *
+                       fakieSign;
+    t4Vector direction = !Velocity;
+    float turn = EA::Math::fAbs(DigDir * direction) * 0.8f + leanAmount * 0.5f;
+    turn = EA::Math::fMin(turn, 1.0f);
+    float turnSpray = bracket(0.0f, turn + turn, 0.25f);
+    float hardTurnSpray = 0.0f;
+    if (kph2cps(20.0f) < speed) {
+        hardTurnSpray = bracket(0.0f, (turn - 0.25f) * 2.7f, 0.35f);
+    }
+    float extraVelocity = 0.0f;
+    if (surface->HasVeryTightTurnWake && kph2cps(40.0f) < speed) {
+        extraVelocity = bracket(0.0f, (turn - 0.54f) * 35.0f, 4.5f);
+    }
+    target.mSpeed = speed * (turnSpray + hardTurnSpray) * surface->WakeSpeed;
+    int spraying = 1;
+    if (getMotionState() != MS_Ground || EA::Math::fAbs(BoardPressBal.Value) > 0.15f ||
+        kph2cps(15.0f) > target.mSpeed || leanAmount < 0.15f || target.mAlpha < 0.05f) {
+        target.mSpeed = 0.0f;
+        spraying = 0;
+    }
+    if (mWasSpraying) {
+        if (mLeanPositive ? lean < 0.0f : lean > 0.0f) {
+            target.mSpeed = 0.0f;
+            mWakeParams.mSpeed = 0.0f;
+        }
+        if (getMotionState() == MS_Ground) {
+            // Retail's blend weight is 0x3E4CCCCC, one ulp below 0.2f.
+            mWakeParams.mUp = mWakeParams.mUp * 0.8f + target.mUp * 0.19999999f;
+            mWakeParams.mSide = mWakeParams.mSide * 0.8f + target.mSide * 0.19999999f;
+            mWakeParams.mForward = mWakeParams.mForward * 0.8f + target.mForward * 0.19999999f;
+            mWakeParams.mAlpha = mWakeParams.mAlpha * 0.7f + target.mAlpha * 0.3f;
+            mWakeParams.mSpeed = mWakeParams.mSpeed * 0.8f + target.mSpeed * 0.19999999f;
+            if (mWakeParams.mAlpha > 0.05f && mWakeParams.mSpeed > kph2cps(2.0f)) {
+                if (~(pos - mLastWakePos) > 50.0f) {
+                    createSeg(surface, pos);
+                    mLastWakePos = pos;
+                }
+                fillCurrentSeg(pos, target.mForward, extraVelocity);
+            } else {
+                mWakeParams.mAlpha = 0.0f;
+                mWasSpraying = false;
+                fillCurrentSeg(pos, target.mForward, mWakeParams.mAlpha);
+            }
+        } else {
+            mWakeParams.mAlpha = 0.0f;
+            mWasSpraying = false;
+            fillCurrentSeg(pos, target.mForward, mWakeParams.mAlpha);
+        }
+    } else if (spraying) {
+        mWakeParams.mSpeed = 0.0f;
+        extraVelocity = mWakeParams.mSpeed;
+        mWakeParams.mForward = target.mForward;
+        mWakeParams.mSide = target.mSide;
+        mWakeParams.mUp = target.mUp;
+        mLastWakePos = pos;
+        mWakeLength = 0;
+        mLeanPositive = extraVelocity < lean;
+        mWakeParams.mAlpha = extraVelocity;
+        createSeg(surface, pos);
+        fillCurrentSeg(pos, target.mForward, extraVelocity);
+        mWakeParams.mAlpha = target.mAlpha;
+        createSeg(surface, pos);
+        fillCurrentSeg(pos, target.mForward, extraVelocity);
+        mWasSpraying = true;
+    }
+}
+#endif
 
 INCLUDE_ASM("visualfx/boardwakefx", render__12cBoardWakeFX);
 #ifdef SKIP_ASM
