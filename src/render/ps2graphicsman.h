@@ -160,6 +160,8 @@ public:
     // Draws numVertices menu vertices (0x30 bytes each) as a triangle strip, at most 0x48 to a packet; the packets
     // overlap by two vertices. Unnamed.
     void func_00379860(int numVertices, const struct tUnknownMenuVertex* vertices);
+    // Sets the sixteen fields of Unknown59E0 from the low three bits of each of 16 ints. Unnamed.
+    void func_0037C198(const int* fields);
     void func_0037A430();
     void func_0037D968();
     // Unnamed: draws one wake segment, between lines seg and nextSeg (RenderBoardWake calls it per segment).
@@ -182,6 +184,7 @@ public:
     virtual void GetMeshQuad(const tInstanceRecord* instance, int mesh, t3Vector* verts, t2Vector* uvs, tARGB* colours);
     virtual void RenderParticleEmitter(const tParticleEmitter& emitter);
     virtual void DrawFrame();
+    virtual void RenderSplineFast(const t4Matrix& coefficients, const tARGB& colour, int steps);
     virtual void RenderBoardWake(tBoardWakeVertex** verts, int numSegs, int currentLine, int maxLines, int numLines,
                                  float taperStart, float taperStep);
     // July 17 prototype inline: queues the packet from start to end with the current draw state and scissor.
@@ -345,7 +348,8 @@ public:
     /* 0x59C4 */ int NumDisplayModes;
     /* 0x59C8 */ int CurrentDisplayMode;
     /* 0x59CC */ tDisplayMode* DisplayModes;
-    /* 0x59D0 */ char Unknown59D0[0x18];
+    /* 0x59D0 */ char Unknown59D0[0x10];
+    /* 0x59E0 */ unsigned long Unknown59E0; // sixteen 3-bit fields, one to a nibble (func_0037C198 sets them)
     /* 0x59E8 */ int Unknown59E8; // EnableFilter and DisableFilter set it
     /* 0x59EC */ unsigned int Unknown59EC[3]; // an RGB scale, 128 is 1.0 (func_0037C570/func_0037C638)
     /* 0x59F8 */ unsigned int ScreenFade; // 128 is black, 0 full brightness

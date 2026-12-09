@@ -36,7 +36,15 @@ public:
     int func_00385EB0(int numStrip, int stripLen); // sets up the strips' DMA tags; returns one buffer's size
     void func_00386128(int numStrip, int stripLen, tUnknownGridStrip* strips, char* mem); // points the strips into mem
 
-    /* 0x008 */ char Unknown008[0x188];
+    /* 0x008 */ char Unknown008[0x4];
+    // The strips are split into chunks that fit one DMA buffer (func_00385EB0 fills these): a running size and
+    // the number of strips and of vertices in each chunk.
+    /* 0x00C */ struct tUnknownGridChunk {
+        int Size;
+        int NumStrips;
+        int NumVertices;
+    } Unknown00C[32];
+    /* 0x18C */ int Unknown18C; // the number of chunks
     /* 0x190 */ unsigned short m_iWidth;  // PSP name (an int there)
     /* 0x192 */ unsigned short m_iHeight; // PSP name (an int there)
     /* 0x194 */ float Scale;
@@ -44,7 +52,7 @@ public:
     /* 0x19C */ char* m_pMem; // PSP name; freed by the destructor
     /* 0x1A0 */ int Unknown1A0;  // the strip buffer last handed to the GS (-1 at first); the other one is updated
     /* 0x1A4 */ int m_bUpdate;   // PSP name: set once a buffer has new data
-    /* 0x1A8 */ char Unknown1A8[0x4];
+    /* 0x1A8 */ int Unknown1A8; // the quadwords of one buffer
     /* 0x1AC */ char* Unknown1AC[2]; // the two packed vertex buffers in m_pMem
     /* 0x1B4 */ tUnknownGridStrip* Unknown1B4[2]; // the two strip buffers
     /* 0x1BC */ int m_iNumStrip; // PSP name: height - 1
