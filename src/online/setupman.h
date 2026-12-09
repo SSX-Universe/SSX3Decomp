@@ -1,6 +1,8 @@
 #ifndef ONLINE_SETUPMAN_H
 #define ONLINE_SETUPMAN_H
 
+#pragma interface
+
 #include "common.h"
 #include "network/gamecomm.h"
 #include "online/event.h"
@@ -119,5 +121,23 @@ public:
     /* 0x124 */ bool mIsHost;
     /* 0x128 */ bool mIsRanked;
 };
+
+
+// Out-of-line copies in inline/setupman_268658 (#pragma implementation).
+// These use string literals, static data or other headers, so the real build (which links every function
+// from asm) only gets the declarations (docs/data_sections.md).
+#ifdef SKIP_ASM
+// 95%: the field loads land in other registers (see docs/problematic_functions.md).
+inline online::Event* tUnknownSetupRowEvent::clone() const
+{
+    return new ("NetEvent", 0x20000000, 0) tUnknownSetupRowEvent(Row, Unknown08);
+}
+
+// 95%: the field loads land in other registers (see docs/problematic_functions.md).
+inline online::Event* tUnknownSetupSettingEvent::clone() const
+{
+    return new ("NetEvent", 0x20000000, 0) tUnknownSetupSettingEvent(Row, Value, Unknown08);
+}
+#endif
 
 #endif /* ONLINE_SETUPMAN_H */

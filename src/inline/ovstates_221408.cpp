@@ -1,3 +1,4 @@
+// Out-of-line copies of the inlines in ovstates.h (see docs/decomp_workflow.md, "Inline copies").
 // Out-of-line copies of the inlines in ovstates.h for cUnknownOVState473248 (see docs/decomp_workflow.md, "Inline
 // copies"). In retail they follow inline/cOVState_MAP_2213D8.
 #include "common.h"

@@ -1,3 +1,4 @@
+// Out-of-line copies of the inlines in ovstatepause.h (see docs/decomp_workflow.md, "Inline copies").
 // Out-of-line copies of the inlines in ovstatepause.h (see docs/decomp_workflow.md, "Inline copies"). In retail they
 // follow inline/cOVTemplate_PauseMenu_2214F8. The default constructors (never called) pass no engine and state 0
 // to the base constructor.

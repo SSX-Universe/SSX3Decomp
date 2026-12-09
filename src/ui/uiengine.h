@@ -213,4 +213,29 @@ public:
     /* 0x58 */ cUITextureBank mTextureBank;
 };
 
+
+// Out-of-line copies in inline/uiengine_1DCBD8 (#pragma implementation).
+
+// Mode 2 turns on the text character-count option.
+inline void cUILocaleInterface::setDisplayMode(char mode)
+{
+    mDisplayMode = mode;
+    setTextNumCharFlag(mode == 2);
+}
+
+inline void cUILocaleInterface::setLanguage(char language)
+{
+    mLanguage = language;
+}
+
+inline cUILocaleInterface::tAttrLocale::tAttrLocale()
+{
+    mFlags &= ~0x1F; // clears the five option bits
+}
+
+inline unsigned short* cUILocaleInterface::getStringByHash(unsigned int hash)
+{
+    return 0;
+}
+
 #endif /* UI_UIENGINE_H */

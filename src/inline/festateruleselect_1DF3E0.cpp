@@ -11,3 +11,9 @@ INCLUDE_ASM("inline/festateruleselect_1DF3E0", __18cFEStateRuleSelect);
 INCLUDE_ASM("inline/festateruleselect_1DF3E0", _$_18cFEStateRuleSelect);
 
 INCLUDE_ASM("inline/festateruleselect_1DF3E0", _$_19cBraggingRightsMenu);
+
+INCLUDE_ASM("inline/festateruleselect_1DF3E0", __22cFEStateBraggingRights);
+
+INCLUDE_ASM("inline/festateruleselect_1DF3E0", _$_22cFEStateBraggingRights);
+
+INCLUDE_ASM("inline/festateruleselect_1DF3E0", onMenuGainFocus__22cFEStateBraggingRightsP8cUIGroup);

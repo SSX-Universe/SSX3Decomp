@@ -1,3 +1,4 @@
+// Out-of-line copies of the inlines in ovstates.h (see docs/decomp_workflow.md, "Inline copies").
 // Out-of-line copies of the inlines in fe/ovstates.h (see docs/decomp_workflow.md, "Inline copies"): the
 // constructors and destructors of cOVState, the overlay templates and dialogs, and cPDATemplate. In retail they
 // follow fe/ovstates.

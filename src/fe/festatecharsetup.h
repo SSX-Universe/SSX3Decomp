@@ -1,7 +1,7 @@
 #ifndef FE_FESTATECHARSETUP_H
 #define FE_FESTATECHARSETUP_H
 // ~cFEStateCharSetup is inline (cFEStateRiderDetail::~cFEStateRiderDetail expands it); its out-of-line copy is
-// in inline/festatecharsetup_1DD8A0 (#pragma implementation).
+// in inline/festatecharsetup_1DD868 (#pragma implementation).
 #pragma interface
 
 #include "common.h"
@@ -27,6 +27,8 @@ public:
     void updateCharWidgets();
     virtual void onWidgetCreate(cUIThing* widget);
     virtual void onWidgetEvent(cUIThing* widget, unsigned int event);
+    bool isDone() { return mDone; } // PSP name
+    int getCheatCharID() { return mCheatCharID; } // PSP name
 
     /* 0x48 */ cUIThing* mpArrowPrev;
     /* 0x4C */ cUIThing* mpArrowNext;
@@ -117,13 +119,17 @@ inline cFEStateCheatCharSelect::~cFEStateCheatCharSelect()
 }
 
 
-// Out-of-line copies in inline/festatecharsetup_1DD8F0 (#pragma implementation).
-
 inline cFEStateUberTrick::~cFEStateUberTrick()
 {
 }
 
 inline void cFEStateUberTrick::onMenuGainFocus(cUIGroup* group)
+{
+}
+
+
+// Expands the inline ~cFEStateCharSetup and ~cFEState, so only the cFEState vtable store survives.
+inline cFEStateRiderDetail::~cFEStateRiderDetail()
 {
 }
 

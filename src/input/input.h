@@ -244,7 +244,7 @@ public:
 };
 
 
-// Out-of-line copies in inline/input_244400 (#pragma implementation).
+// Out-of-line copies in inline/game_244240 (#pragma implementation).
 
 inline void cInput::setPad(cInputPad* pad)
 {

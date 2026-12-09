@@ -50,4 +50,17 @@ public:
     /* 0x7C */ int mViewIndex;
 };
 
+
+// Out-of-line copies in inline/scriptobjcam_284A28 (#pragma implementation).
+
+inline int cScriptObjCamera::GetNumScriptEntities()
+{
+    return 0;
+}
+
+inline cScriptEntity* cScriptObjCamera::GetScriptEntity(int index)
+{
+    return 0;
+}
+
 #endif /* SCRIPTER_SCRIPTOBJCAM_H */

@@ -90,7 +90,7 @@ public:
 // A page of the debug front end.
 class cDebugScreen {
 public:
-    virtual ~cDebugScreen() {} // out-of-line copy in _Unknown/cAppModule (#pragma implementation)
+    virtual ~cDebugScreen() {} // out-of-line copy in inline/debugfe_1DC900 (#pragma implementation)
     virtual void update();
     virtual void draw();
 };

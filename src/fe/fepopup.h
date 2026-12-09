@@ -442,7 +442,7 @@ public:
 };
 
 
-// Out-of-line copies in inline/fepopup_1DDBC0 (#pragma implementation).
+// Out-of-line copies in inline/fepopup_1DD920 (#pragma implementation).
 
 inline cUIStateBuyPopup::cUIStateBuyPopup() : cFEState(0, 0)
 {
@@ -457,6 +457,17 @@ inline cUIStateBuyPopup::~cUIStateBuyPopup()
 
 inline cFEPopupConfirm::~cFEPopupConfirm()
 {
+}
+
+
+inline void cPopupInfo::setOffset(t3Vector offset)
+{
+    mvOffset = offset;
+}
+
+inline t3Vector cPopupInfo::getOffset()
+{
+    return mvOffset;
 }
 
 #endif /* FE_FEPOPUP_H */

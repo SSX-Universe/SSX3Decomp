@@ -1,5 +1,5 @@
 // Out-of-line copies of the inlines in scriptobjtransition.h (see docs/decomp_workflow.md, "Inline copies"). In retail they
-// follow _Unknown/cScriptObjCamera.
+// follow inline/scriptobjcam_284A28.
 #include "common.h"
 #ifdef SKIP_ASM
 #pragma implementation "scriptobjtransition.h"

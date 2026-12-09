@@ -217,4 +217,27 @@ inline void cFEStateSelectPersona::updateSkip()
 {
 }
 
+
+// Out-of-line copies in inline/festatenetmainmenu_1E0E98 (#pragma implementation).
+
+inline cFEStateNetMessenger::cFEStateNetMessenger() : cFEStateNet(0, 0) {}
+
+inline bool cFEStateNetMessenger::onLoseTransition()
+{
+    return true;
+}
+
+inline bool cFEStateNetMessenger::onGainTransition(bool firstTime)
+{
+    updateSkip();
+    return true;
+}
+
+inline cFEStateReadMessagePopup::cFEStateReadMessagePopup() : cFEStateNet(0, 0) {}
+
+inline bool cFEStateReadMessagePopup::onLoseTransition()
+{
+    return true;
+}
+
 #endif /* FE_FESTATENETACCOUNT_H */

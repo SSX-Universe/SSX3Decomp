@@ -7,3 +7,11 @@
 #include "be/beintscore.h"
 
 INCLUDE_ASM("inline/beintscore_15C738", purgeInterface__17cBEScoreInterface);
+
+INCLUDE_ASM("inline/beintscore_15C738", isNewPersonalHighScore__17cBEScoreInterface);
+
+INCLUDE_ASM("inline/beintscore_15C738", isNewTrackHighScore__17cBEScoreInterface);
+
+INCLUDE_ASM("inline/beintscore_15C738", GetRiderNewTrackHighScoreIndex__C17cBEScoreInterfacei);
+
+INCLUDE_ASM("inline/beintscore_15C738", setScoreActive__17cBEScoreInterfaceb);

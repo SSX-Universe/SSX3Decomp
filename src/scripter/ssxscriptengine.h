@@ -827,7 +827,7 @@ int cCircularBuffer<N, T>::GetNumEntries()
 }
 
 
-// Template members; inline/ssxscriptengine_283DA0 instantiates the copies.
+// Template members; inline/ssxscriptengine_283C20 instantiates the copies.
 
 template <int N, class T>
 bool cCircularBuffer<N, T>::IsEmpty()
@@ -847,6 +847,15 @@ bool cCircularBuffer<N, T>::RemoveFromHead(T* entry)
     }
     mHeadIndex = IncBufferIndex(mHeadIndex);
     return true;
+}
+
+
+// Template members; inline/ssxscriptengine_283C20 instantiates the copies.
+
+template <int N, class T>
+T& cCircularBuffer<N, T>::operator[](int index)
+{
+    return mBuffer[(mHeadIndex + index) % N];
 }
 
 #endif /* SCRIPTER_SSXSCRIPTENGINE_H */

@@ -224,4 +224,32 @@ inline online::Event* online::PingEvent::clone() const
 }
 #endif
 
+
+// Out-of-line copies in inline/event_267E18 (#pragma implementation).
+// These use string literals, static data or other headers, so the real build (which links every function
+// from asm) only gets the declarations (docs/data_sections.md).
+#ifdef SKIP_ASM
+inline online::Event* online::ChatEvent::clone() const
+{
+    return new ("ChatEvent", 0x20000000, 0) ChatEvent(Unknown08, Unknown0C);
+}
+
+inline online::Event* online::tUnknownDownEvent::clone() const
+{
+    return new ("NetEvent", 0x20000000, 0) tUnknownDownEvent(Unknown0C);
+}
+#endif
+
+
+// Out-of-line copies in inline/event_268790 (#pragma implementation).
+// These use string literals, static data or other headers, so the real build (which links every function
+// from asm) only gets the declarations (docs/data_sections.md).
+#ifdef SKIP_ASM
+inline online::Event* online::tUnknownUserInfoEvent::clone() const
+{
+    return new ("NetEvent", 0x20000000, 0)
+        tUnknownUserInfoEvent(Unknown008, Unknown028, Unknown048, Unknown148, Unknown14C, Unknown150);
+}
+#endif
+
 #endif /* ONLINE_EVENT_H */

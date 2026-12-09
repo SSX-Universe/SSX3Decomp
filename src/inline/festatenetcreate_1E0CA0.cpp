@@ -1,3 +1,4 @@
+// Out-of-line copies of the inlines in festatenetcreate.h (see docs/decomp_workflow.md, "Inline copies").
 // Out-of-line copies of the inlines in festatenetcreate.h (see docs/decomp_workflow.md, "Inline copies"): the default
 // constructors, destructors and small virtuals of cFEStateCreateStep1, cFEStateCreateStep2, cFEStateCreateDuplicate
 // and cFEStateLogin.

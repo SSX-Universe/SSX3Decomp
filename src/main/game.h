@@ -445,4 +445,15 @@ inline void cPauseState::set(tPauseState state)
     Stack[StackIdx] = state;
 }
 
+
+inline cMultiParticleMan* cGame::getMultiParticleMan() const
+{
+    return MultiParticleMan;
+}
+
+inline cCamera* cGame::getCurrentRenderView()
+{
+    return ViewMan->getCurrentView();
+}
+
 #endif /* MAIN_GAME_H */

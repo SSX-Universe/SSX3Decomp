@@ -35,3 +35,18 @@ INCLUDE_ASM("inline/ssxscriptengine_283C20", GetNumEntries__t15cCircularBuffer2i
 #ifdef SKIP_ASM
 template int cCircularBuffer<5, tNISListEntry>::GetNumEntries();
 #endif
+
+INCLUDE_ASM("inline/ssxscriptengine_283C20", __vc__t15cCircularBuffer2i5Z13tNISListEntryi);
+#ifdef SKIP_ASM
+template tNISListEntry& cCircularBuffer<5, tNISListEntry>::operator[](int);
+#endif
+
+INCLUDE_ASM("inline/ssxscriptengine_283C20", IsEmpty__t15cCircularBuffer2i5Z13tNISListEntry);
+#ifdef SKIP_ASM
+template bool cCircularBuffer<5, tNISListEntry>::IsEmpty();
+#endif
+
+INCLUDE_ASM("inline/ssxscriptengine_283C20", RemoveFromHead__t15cCircularBuffer2i5Z13tNISListEntryP13tNISListEntry);
+#ifdef SKIP_ASM
+template bool cCircularBuffer<5, tNISListEntry>::RemoveFromHead(tNISListEntry*);
+#endif

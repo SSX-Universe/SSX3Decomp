@@ -1,5 +1,6 @@
 #ifndef AI_CONTROL_PREWINDCONTROL_H
 #define AI_CONTROL_PREWINDCONTROL_H
+#pragma interface
 
 #include "common.h"
 #include "ai/riderstates.h"

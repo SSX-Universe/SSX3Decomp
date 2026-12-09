@@ -1,5 +1,5 @@
 // Out-of-line copies of the inlines in fepopupscreenpos.h (see docs/decomp_workflow.md, "Inline copies"). In retail they
-// follow _Unknown/cFEPopupVideoCalibration.
+// follow inline/fepopupvideocalibration_1DEB58.
 #include "common.h"
 #ifdef SKIP_ASM
 #pragma implementation "fepopupscreenpos.h"

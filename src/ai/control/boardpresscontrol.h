@@ -1,5 +1,6 @@
 #ifndef AI_CONTROL_BOARDPRESSCONTROL_H
 #define AI_CONTROL_BOARDPRESSCONTROL_H
+#pragma interface
 
 #include "common.h"
 #include "ai/riderstates.h"

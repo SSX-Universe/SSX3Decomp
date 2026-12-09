@@ -26,4 +26,22 @@ public:
     virtual bool Flush();
 };
 
+
+// Out-of-line copies in inline/game_244240 (#pragma implementation).
+
+// cStreamPause::construct makes the only one (vtable 0x0047D0E8; the base's is 0x0047DB28).
+inline cGenericStreamPause::~cGenericStreamPause()
+{
+}
+
+inline bool cGenericStreamPause::StreamFocusRender(bool render)
+{
+    return render;
+}
+
+inline bool cGenericStreamPause::Flush()
+{
+    return true;
+}
+
 #endif /* MAIN_STREAMPAUSE_H */

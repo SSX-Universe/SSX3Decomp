@@ -1,6 +1,8 @@
 #ifndef CAPPMODULE_H
 #define CAPPMODULE_H
 
+#pragma interface
+
 #include "common.h"
 
 // The base of every module cAppManager runs (front end, game, debug FE). Retail vtable D_0046D970.
@@ -16,5 +18,12 @@ public:
     virtual void update() = 0;
     virtual bool render() = 0;
 };
+
+
+// Out-of-line copies in inline/debugfe_1DC900 (#pragma implementation).
+
+inline void cAppModule::purge() {}
+
+inline void cAppModule::gainFocus() {}
 
 #endif /* CAPPMODULE_H */

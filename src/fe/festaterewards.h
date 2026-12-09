@@ -434,4 +434,212 @@ int func_001CED90(int userNum, int character, int peak, int trophy, int medal);
 // Counts the entries of D_0045AAD8[a][b] before the first negative one (at most 5, at least 1); unnamed.
 int func_001CE6F0(int a, int b);
 
+
+// Out-of-line copies in inline/festaterewards_1DF9D8 (#pragma implementation).
+
+inline int cFEStateRewardGalleryBase::getStoreNum()
+{
+    return mStoreNum;
+}
+
+inline bool cFEStateRewardGalleryBase::isInStore()
+{
+    return mStoreNum >= 0;
+}
+
+inline const char* cFEStateRewardGalleryBase::getIconsFileName()
+{
+    return 0;
+}
+
+inline bool cFEStateRewardGalleryBase::isIconsLoaded()
+{
+    return (mLoadingState >> 3) & 1;
+}
+
+inline int cFEStateRewardGalleryCheatChars::getIconID(int index) {
+    return -1;
+}
+
+inline const cTextureElement* cFEStateRewardGalleryConceptArts::getTextureElement(int index)
+{
+    return 0;
+}
+
+inline bool cFEStateRewardGalleryBase::isRewardsLoaded()
+{
+    return (mLoadingState >> 1) & 1;
+}
+
+// Empty in the base; each gallery overrides it.
+inline void cFEStateRewardGalleryBase::allocRewards() {}
+
+// Empty in the base; each gallery overrides it.
+inline void cFEStateRewardGalleryBase::purgeRewards() {}
+
+// The base has no rewards; each gallery overrides these four.
+inline const void* cFEStateRewardGalleryBase::getReward(int index)
+{
+    return 0;
+}
+
+inline int cFEStateRewardGalleryBase::getRewardCost(const void* reward)
+{
+    return 0;
+}
+
+inline int cFEStateRewardGalleryBase::getRewardStoreNum(const void* reward)
+{
+    return 0;
+}
+
+inline const char* cFEStateRewardGalleryBase::getRewardName(const void* reward)
+{
+    return 0;
+}
+
+inline cFEStateRewardGalleryPosters::~cFEStateRewardGalleryPosters()
+{
+}
+
+inline const void* cFEStateRewardGalleryPosters::getReward(int index)
+{
+    return mpPosters[index];
+}
+
+inline int cFEStateRewardGalleryPosters::getRewardCost(const void* reward)
+{
+    return static_cast<const tPosterInfo*>(reward)->getCost();
+}
+
+inline int cFEStateRewardGalleryPosters::getRewardStoreNum(const void* reward)
+{
+    return static_cast<const tPosterInfo*>(reward)->mStoreNum;
+}
+
+inline const char* cFEStateRewardGalleryPosters::getRewardName(const void* reward)
+{
+    return static_cast<const tPosterInfo*>(reward)->mNameStringID;
+}
+
+inline cFEStateRewardGalleryTradingCards::~cFEStateRewardGalleryTradingCards()
+{
+}
+
+inline const void* cFEStateRewardGalleryTradingCards::getReward(int index)
+{
+    return mpTradingCards[index];
+}
+
+inline int cFEStateRewardGalleryTradingCards::getRewardCost(const void* reward)
+{
+    return static_cast<const tTradingCardInfo*>(reward)->getCost();
+}
+
+inline int cFEStateRewardGalleryTradingCards::getRewardStoreNum(const void* reward)
+{
+    return static_cast<const tTradingCardInfo*>(reward)->mStoreNum;
+}
+
+inline const char* cFEStateRewardGalleryTradingCards::getRewardName(const void* reward)
+{
+    return static_cast<const tTradingCardInfo*>(reward)->mNameStringID;
+}
+
+inline cFEStateRewardGalleryConceptArts::~cFEStateRewardGalleryConceptArts()
+{
+}
+
+inline const void* cFEStateRewardGalleryConceptArts::getReward(int index)
+{
+    return mpConceptArts[index];
+}
+
+inline int cFEStateRewardGalleryConceptArts::getRewardCost(const void* reward)
+{
+    return static_cast<const tConceptArtInfo*>(reward)->getCost();
+}
+
+inline int cFEStateRewardGalleryConceptArts::getRewardStoreNum(const void* reward)
+{
+    return static_cast<const tConceptArtInfo*>(reward)->mStoreNum;
+}
+
+inline const char* cFEStateRewardGalleryConceptArts::getRewardName(const void* reward)
+{
+    return static_cast<const tConceptArtInfo*>(reward)->mNameStringID;
+}
+
+inline cFEStateRewardGalleryVideos::~cFEStateRewardGalleryVideos()
+{
+}
+
+inline const void* cFEStateRewardGalleryVideos::getReward(int index)
+{
+    return mpVideos[index];
+}
+
+inline int cFEStateRewardGalleryVideos::getRewardCost(const void* reward)
+{
+    return static_cast<const tVideoInfo*>(reward)->getCost();
+}
+
+inline int cFEStateRewardGalleryVideos::getRewardStoreNum(const void* reward)
+{
+    return static_cast<const tVideoInfo*>(reward)->mStoreNum;
+}
+
+inline const char* cFEStateRewardGalleryVideos::getRewardName(const void* reward)
+{
+    return static_cast<const tVideoInfo*>(reward)->mNameStringID;
+}
+
+inline cFEStateRewardGalleryToys::~cFEStateRewardGalleryToys()
+{
+}
+
+inline const void* cFEStateRewardGalleryToys::getReward(int index)
+{
+    return mpToys[index];
+}
+
+inline int cFEStateRewardGalleryToys::getRewardCost(const void* reward)
+{
+    return static_cast<const tToyInfo*>(reward)->getCost();
+}
+
+inline int cFEStateRewardGalleryToys::getRewardStoreNum(const void* reward)
+{
+    return static_cast<const tToyInfo*>(reward)->mStoreNum;
+}
+
+inline const char* cFEStateRewardGalleryToys::getRewardName(const void* reward)
+{
+    return static_cast<const tToyInfo*>(reward)->mNameStringID;
+}
+
+inline cFEStateRewardGalleryCheatChars::~cFEStateRewardGalleryCheatChars()
+{
+}
+
+inline const void* cFEStateRewardGalleryCheatChars::getReward(int index)
+{
+    return mpCheatChars[index];
+}
+
+inline int cFEStateRewardGalleryCheatChars::getRewardCost(const void* reward)
+{
+    return static_cast<const tCheatCharInfo*>(reward)->getCost();
+}
+
+inline int cFEStateRewardGalleryCheatChars::getRewardStoreNum(const void* reward)
+{
+    return static_cast<const tCheatCharInfo*>(reward)->mStoreNum;
+}
+
+inline const char* cFEStateRewardGalleryCheatChars::getRewardName(const void* reward)
+{
+    return static_cast<const tCheatCharInfo*>(reward)->mNameStringID;
+}
+
 #endif /* FE_FESTATEREWARDS_H */

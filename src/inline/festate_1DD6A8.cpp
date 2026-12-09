@@ -1,3 +1,4 @@
+// Out-of-line copies of the inlines in festate.h (see docs/decomp_workflow.md, "Inline copies").
 // Out-of-line copies of the inlines in festate.h (see docs/decomp_workflow.md, "Inline copies"): cFEState's three
 // constructors and its destructor.
 #include "common.h"

@@ -64,4 +64,153 @@ public:
 
 // A second copy of the options, filled by submit (name unknown; see docs/unnamed_symbols.md).
 
+
+// Out-of-line copies in inline/beintoption_15BD30 (#pragma implementation).
+
+inline void cBEOptionInterface::purgeInterface()
+{
+    operator delete(instance);
+    instance = 0;
+}
+
+inline void cBEOptionInterface::setUseMetricUnits(bool use)
+{
+    mOption.iUseMetricUnits = use != 0;
+}
+
+inline void cBEOptionInterface::setUseWidescreen(unsigned char widescreen)
+{
+    mOption.iUseWidescreen = widescreen;
+}
+
+inline void cBEOptionInterface::setLanguage(unsigned char language)
+{
+    mOption.iLanguage = language;
+}
+
+inline void cBEOptionInterface::setBrightness(unsigned char brightness)
+{
+    mOption.iBrightness = brightness;
+}
+
+inline void cBEOptionInterface::setReplayOption(unsigned char option)
+{
+    mOption.iReplayOption = option;
+}
+
+inline bool cBEOptionInterface::getUseAutoLoad()
+{
+    return false;
+}
+
+inline unsigned char cBEOptionInterface::getLanguage()
+{
+    return mOption.iLanguage;
+}
+
+inline void cBEOptionInterface::setSoundMode(unsigned char mode)
+{
+    mOption.iSoundMode = mode;
+}
+
+inline void cBEOptionInterface::setAudioMix(unsigned char mix)
+{
+    mOption.iAudioMix = mix;
+}
+
+inline void cBEOptionInterface::setRadioBigVolume(unsigned char volume)
+{
+    mOption.iRadioBigVolume = volume;
+}
+
+inline void cBEOptionInterface::setCharacterVolume(unsigned char volume)
+{
+    mOption.iCharVolume = volume;
+}
+
+inline void cBEOptionInterface::setSFXVolume(unsigned char volume)
+{
+    mOption.iSFXVolume = volume;
+}
+
+inline void cBEOptionInterface::setUseArcadeSFX(bool use)
+{
+    mOption.iUseArcadeSFX = use != 0;
+}
+
+inline void cBEOptionInterface::setUseDJSpeechSFX(bool use)
+{
+    mOption.iUseDJSpeech = use != 0;
+}
+
+inline void cBEOptionInterface::setUseVOIP(bool use)
+{
+    mOption.iUseVOIP = use != 0;
+}
+
+inline unsigned char cBEOptionInterface::getSoundMode()
+{
+    return mOption.iSoundMode;
+}
+
+inline unsigned char cBEOptionInterface::getAudioMix()
+{
+    return mOption.iAudioMix;
+}
+
+inline unsigned char cBEOptionInterface::getRadioBigVolume()
+{
+    return mOption.iRadioBigVolume;
+}
+
+inline unsigned char cBEOptionInterface::getCharacterVolume()
+{
+    return mOption.iCharVolume;
+}
+
+inline unsigned char cBEOptionInterface::getSFXVolume()
+{
+    return mOption.iSFXVolume;
+}
+
+inline bool cBEOptionInterface::getUseArcadeSFX()
+{
+    return mOption.iUseArcadeSFX;
+}
+
+inline bool cBEOptionInterface::getUseDJSpeechSFX()
+{
+    return mOption.iUseDJSpeech;
+}
+
+inline bool cBEOptionInterface::getUseVOIP()
+{
+    return mOption.iUseVOIP;
+}
+
+inline void cBEOptionInterface::setQuickKeyMessage(int message, const char* text)
+{
+    strcpy(mOption.QuickKeyMessage[message], text);
+}
+
+inline void cBEOptionInterface::setHUDDetail(int detail)
+{
+    mOption.iHUDDetail = detail;
+}
+
+inline void cBEOptionInterface::setVtDelta(int delta)
+{
+    mOption.iVtDelta = delta;
+}
+
+inline void cBEOptionInterface::setHzDelta(int delta)
+{
+    mOption.iHzDelta = delta;
+}
+
+inline void cBEOptionInterface::setOptionActive(bool value)
+{
+    instance->bIsActive = value;
+}
+
 #endif /* BE_BEINTOPTION_H */

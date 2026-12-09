@@ -767,4 +767,29 @@ public:
 };
 
 
+
+// Out-of-line copies in inline/rider_140738 (#pragma implementation).
+
+inline float cRider::getHeading()
+{
+    return EA::Math::fATan2(getFront().y, getFront().x);
+}
+
+inline bool cRider::isComputer() const
+{
+    return !Human;
+}
+
+inline void cRider::vibrationReset() {}
+
+inline void cRider::vibrationBump(float speed) {}
+
+inline void cRider::vibrationRumble(float amount) {}
+
+inline void cRider::vibrationUpdate() {}
+
+inline cRider* cRider::GetAttachedRider() {
+    return this;
+}
+
 #endif /* AI_RIDER_H */

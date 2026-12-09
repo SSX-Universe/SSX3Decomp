@@ -23,3 +23,29 @@ INCLUDE_ASM("inline/event_267E18", _$_Q26online13NetErrorEvent);
 INCLUDE_ASM("inline/event_267E18", clone__CQ26online13NetErrorEvent);
 
 INCLUDE_ASM("inline/event_267E18", _$_Q26online9ChatEvent);
+
+INCLUDE_ASM("inline/event_267E18", clone__CQ26online9ChatEvent);
+
+INCLUDE_ASM("inline/event_267E18", _$_Q26online9NewsEvent);
+
+INCLUDE_ASM("inline/event_267E18", clone__CQ26online9NewsEvent);
+
+INCLUDE_ASM("inline/event_267E18", _$_Q26online17AcctTooYoungEvent);
+
+INCLUDE_ASM("inline/event_267E18", clone__CQ26online17AcctTooYoungEvent);
+
+INCLUDE_ASM("inline/event_267E18", _$_Q26online15AcctLockedEvent);
+
+INCLUDE_ASM("inline/event_267E18", clone__CQ26online15AcctLockedEvent);
+
+INCLUDE_ASM("inline/event_267E18", _$_Q26online17tUnknownDownEvent);
+
+INCLUDE_ASM("inline/event_267E18", clone__CQ26online17tUnknownDownEvent);
+
+INCLUDE_ASM("inline/event_267E18", _$_Q26online15FindPlayerEvent);
+
+INCLUDE_ASM("inline/event_267E18", clone__CQ26online15FindPlayerEvent);
+
+INCLUDE_ASM("inline/event_267E18", _$_Q26online9PingEvent);
+
+INCLUDE_ASM("inline/event_267E18", clone__CQ26online9PingEvent);

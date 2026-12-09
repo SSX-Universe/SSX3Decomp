@@ -67,7 +67,7 @@ public:
     bool func_00263490(const char* name); // func_002633F8 of the buddy with this name
     bool func_unknownIsConnecting() const { return UnknownD8 == 1; } // inline in retail; no name known
     // The constructor is inline in func_00260F80; the destructor is out of line at 0x2689B8.
-    ~BuddyMan();
+    ~BuddyMan(); // defined in inline/lobbyman_268890 (BuddyMan::func_00261008 calls it out of line)
     BuddyMan()
         : Unknown40(-1), UnknownA4(86400), UnknownC8(0), UnknownCC(0), UnknownD0(0), UnknownD8(0), UnknownDC(0),
           UnknownE0(0), UnknownE4(0), UnknownE8(0)
@@ -175,7 +175,9 @@ public:
 
 // One online account's details as the create screens edit them (no source name). Size 0x50.
 struct tUnknownNetAccount {
-    tUnknownNetAccount(); // out of line (0x268890)
+    // Defined in inline/lobbyman_268890, not here: LobbyMan's constructor calls it out of line, and a header body gets
+    // inlined there.
+    tUnknownNetAccount();
 
     /* 0x00 */ cBXString Unknown00; // shown in EnterAccountName
     /* 0x04 */ cBXString Unknown04; // shown masked in EnterPassword

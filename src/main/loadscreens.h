@@ -378,4 +378,42 @@ inline int cFEStateProgressiveVerifyPS2::onWidgetMenu(cUIMenu* menu, unsigned in
 }
 #endif
 
+
+// Out-of-line copies in inline/loadscreens_245228 (#pragma implementation).
+
+inline int cFEStateProgressive::onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int item)
+{
+    return event == 6 ? 0x101 : 0;
+}
+// These use string literals, static data or other headers, so the real build (which links every function
+// from asm) only gets the declarations (docs/data_sections.md).
+#ifdef SKIP_ASM
+inline void cFEStateProgressive::onCreateScreen()
+{
+    mpScreen = getEngine()->addScreenByHashName(this, GetHashValue32("supopup"), 0);
+    if (mpScreen) {
+        mpScreen->playFrame(0, cUIThread::kTHREAD_PRIMARY);
+    }
+    cUIText* title = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("Title")));
+    if (title) {
+        title->setAsciiString("Do you want to display the game in Progressive Mode?");
+    }
+}
+
+// "yes" switches to progressive scan; either answer opens the confirmation.
+inline void cFEStateProgressive::onWidgetEvent(cUIThing* widget, unsigned int event)
+{
+    if (widget && event == 5) {
+        if (widget->getHashName() == GetHashValue32("yes")) {
+            cUIState* verify = new ("cFEStateProgressiveVerifyPS2", 0, 0) cFEStateProgressiveVerifyPS2(getEngine(), false);
+            getEngine()->getStateStack()->push(verify);
+            D_004A5B80->SetDTV(true);
+        } else {
+            cUIState* verify = new ("cFEStateProgressiveVerifyPS2", 0, 0) cFEStateProgressiveVerifyPS2(getEngine(), true);
+            getEngine()->getStateStack()->push(verify);
+        }
+    }
+}
+#endif
+
 #endif /* MAIN_LOADSCREENS_H */

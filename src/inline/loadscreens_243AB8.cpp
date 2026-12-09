@@ -1,5 +1,5 @@
 // Out-of-line copies of the inlines in loadscreens.h (see docs/decomp_workflow.md, "Inline copies"). In retail they
-// follow _Unknown/cPreStartScreen_load.
+// follow inline/cPreStartScreen_243A80.
 #include "common.h"
 #ifdef SKIP_ASM
 #pragma implementation "loadscreens.h"
