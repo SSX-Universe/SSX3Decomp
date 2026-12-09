@@ -26,6 +26,21 @@ def symbols(path):
     return out
 
 
+def skip_asm_block(rest):
+    """The lines up to the #endif that closes the SKIP_ASM block, counting nested #if/#ifdef/#ifndef."""
+    depth, out = 0, []
+    for line in rest.split("\n"):
+        directive = line.strip()
+        if re.match(r"#\s*if(n?def)?\b", directive):
+            depth += 1
+        elif re.match(r"#\s*endif\b", directive):
+            if depth == 0:
+                break
+            depth -= 1
+        out.append(line)
+    return "\n".join(out)
+
+
 def main():
     if len(sys.argv) != 2:
         sys.exit(__doc__)
@@ -50,12 +65,13 @@ def main():
             path = os.path.join(dirpath, fn)
             text = open(path, encoding="utf-8", errors="replace").read()
             for name in names:
-                m = re.search(r'INCLUDE_ASM\("[^"]+",\s*' + re.escape(name) + r'(?:__\w*)?\);\s*\n#ifdef SKIP_ASM\n(.*?)\n#endif',
-                              text, re.S)
+                m = re.search(r'INCLUDE_ASM\("[^"]+",\s*' + re.escape(name) + r'(?:__\w*)?\);\s*\n#ifdef SKIP_ASM\n',
+                              text)
                 if m:
+                    body = skip_asm_block(text[m.end():])
                     print(f"// DevvyDont/ssx3 {os.path.relpath(path, DEVVY)}: {name} (0x{addr:08X})")
                     print("// Structural reference only: port it with our names; no extern \"C\", self or raw casts.")
-                    print(m.group(1))
+                    print(body)
                     return
     sys.exit(f"no DevvyDont body for 0x{addr:08X} ({', '.join(sorted(names))})")
 
