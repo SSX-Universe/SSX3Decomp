@@ -10,31 +10,28 @@ typedef struct {
 
 extern tUnknown0050AD00 D_0050AD00;
 
-// 60.17%: same behaviour (see docs/problematic_functions.md).
+// 70.13%: same behaviour (see docs/problematic_functions.md).
 // Sets the SPU memory limits (64-byte units, so a size rounds up to 64): the lower one starts at 0x141 units
 // (-1 picks that), the upper one is at most 0x8000 (-1 picks that). Returns 0, or -8 if one is out of range.
 int SNDPLATFORM_memlimits(int low, int high)
 {
-    tUnknown0050AD00* p = &D_0050AD00;
     if (low == -1) {
         low = 0x141;
     } else {
         low = (low + 0x3F) >> 6;
-        if (low < 0x141) {
-            return -8;
-        }
+        if (low < 0x141) goto fail;
     }
-    p->Unknown1A9A = low;
+    D_0050AD00.Unknown1A9A = low;
     if (high == -1) {
-        high = 0x8000;
-    } else {
-        high = (high + 0x3F) >> 6;
-        if (high > 0x8000) {
-            return -8;
-        }
+        D_0050AD00.Unknown1A9C = 0x8000;
+        return 0;
     }
-    p->Unknown1A9C = high;
+    high = (high + 0x3F) >> 6;
+    if (high > 0x8000) goto fail;
+    D_0050AD00.Unknown1A9C = high;
     return 0;
+fail:
+    return -8;
 }
 
 #endif
