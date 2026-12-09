@@ -20,6 +20,8 @@ public:
     virtual void CreateAmbient(int index, const tARGB& colour, float intensity);
     virtual void CreateDirectional(int index, const tARGB& colour, const t3Vector& direction, float intensity);
     virtual void CreatePoint(int index, const tARGB& colour, const t3Vector& position, float radius, int flags);
+    virtual void CreateSpot(int index, const tARGB& colour, const t3Vector& position, const t3Vector& direction,
+                            float innerAngle, float outerAngle, int flags, float radius);
     virtual void Purge();
     virtual void Init(int numLights);
     void ResetDynamicLights();
