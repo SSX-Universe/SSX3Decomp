@@ -167,7 +167,7 @@ public:
     void buildSkelMatrices();
     void render(int lod, bool unknown2, bool unknown3);
     void rendershadow(int lod, const tARGB& shade12, const tARGB& shade);
-    void compile(bool unknown);
+    void compile(bool allowVariance);
     // Places the rider and board parts at the two poses.
     void transform(const tPose* poses);
     // Moves every bone's pose and matrices.
