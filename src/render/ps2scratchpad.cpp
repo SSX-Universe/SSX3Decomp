@@ -4,6 +4,75 @@
 #include "render/ps2scratchpad.h"
 
 INCLUDE_ASM("render/ps2scratchpad", func_0038F300__22tUnknownScratchpadRingi);
+#ifdef SKIP_ASM
+void func_0038F7B0(); // unnamed (_Unknown): waits for the toSPR DMA channel
+
+// Unnamed: switches the ring to a mode (its buffer count and size) and lays the buffers out in the scratchpad.
+void tUnknownScratchpadRing::func_0038F300(int mode)
+{
+    if (Unknown00 == mode) {
+        return;
+    }
+    Unknown00 = mode;
+    switch (mode) {
+    case 1:
+        BufferCount = 1;
+        break;
+    case 2:
+        BufferCount = 2;
+        break;
+    case 3:
+        BufferCount = 2;
+        break;
+    case 4:
+        BufferCount = 2;
+        break;
+    case 5:
+        BufferCount = 2;
+        break;
+    case 6:
+    case 7:
+        BufferCount = 3;
+        break;
+    }
+    Unknown08 = 0;
+    CurBuffer = 0;
+    switch (mode) {
+    case 1:
+        DefaultSize = 0x400;
+        break;
+    case 2:
+        DefaultSize = 0x200;
+        break;
+    case 3:
+        DefaultSize = 0x1C0;
+        break;
+    case 4:
+        DefaultSize = 0x180;
+        break;
+    case 6:
+        DefaultSize = 0x140;
+        break;
+    case 5:
+    case 7:
+        DefaultSize = 0x100;
+        break;
+    }
+    for (int i = 0; i < BufferCount; i++) {
+        ScratchpadBuffers[i] = reinterpret_cast<char*>(0x70000000 + DefaultSize * i * 16);
+        DestAddrs[i] = 0;
+        Sizes[i] = 0;
+    }
+    int total = DefaultSize * BufferCount;
+    if (total < 0x400) {
+        D_004A5B84 = reinterpret_cast<void*>(0x70000000 + total * 16);
+    } else {
+        D_004A5B84 = 0;
+    }
+    func_0038F768();
+    func_0038F7B0();
+}
+#endif
 
 INCLUDE_ASM("render/ps2scratchpad", func_0038F460__22tUnknownScratchpadRingPcii);
 #ifdef SKIP_ASM

@@ -10876,6 +10876,7 @@ func_0038F6D0__22tUnknownScratchpadRingPc = 0x0038F6D0; //type:func
 func_0038F708__FPvii = 0x0038F708; //type:func
 func_0038F738__FPvii = 0x0038F738; //type:func
 func_0038F768__Fv = 0x0038F768; //type:func
+func_0038F7B0__Fv = 0x0038F7B0; //type:func
 update__18cVisualEffectsTest = 0x0038F7F8; //type:func
 render__18cVisualEffectsTest = 0x0038F800; //type:func
 func_00390198__10cPS2TexManiiPcT3 = 0x00390198; //type:func
