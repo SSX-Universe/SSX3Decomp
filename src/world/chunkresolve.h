@@ -119,6 +119,8 @@ cGame* func_003AD188();
 cOcclusionMan* func_003AD198();
 // Takes a loaded chunk of stream data type 21 (unnamed).
 void func_002105D0(char* data);
+// Called when that chunk is unloaded (unnamed).
+void func_00210608(char* data);
 
 // Turns the offsets in a loaded world chunk into pointers. Only the members used by decompiled code are
 // declared.
@@ -385,6 +387,7 @@ public:
     ~cPS2ChunkResolve();
     virtual void init(nash::Nash* nash);
     virtual char* resolve(eBxStreamDataType type, tResourceID id, char* data);
+    virtual char* unresolve(eBxStreamDataType type, tResourceID id, char* data);
     virtual bool resolveMeshContext(tMeshContextRecord* context, tModelRecord* model);
     virtual bool resolveModel(tModelRecord* model);
     bool func_003ABF20(tModelRecord* model); // relocates the model's offset at +0x24
