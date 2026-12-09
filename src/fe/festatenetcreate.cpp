@@ -746,32 +746,22 @@ int cFEStateCreateStep1::func_001A8E40(int event, void* data)
 
 INCLUDE_ASM("fe/festatenetcreate", func_001B9558__19cFEStateCreateStep1);
 #ifdef SKIP_ASM
-// 93.85%: only stage 2's branch comes out as beqzl. See docs/problematic_functions.md.
+// Whether a string is not empty (inline, as in retail).
+static inline bool hasText(cBXString& s)
+{
+    return s.length() != 0;
+}
+
+// True when the account form's name, password, confirmation and e-mail are all filled in (DevvyDont's form).
 bool cFEStateCreateStep1::func_001B9558()
 {
-    // Each stage sets its result from one shared true value (retail loads the 1 once, for every movn).
-    tUnknownNetAccount* a = mpAccount;
-    bool yes = true;
-    bool ok = false;
-    if (a->Unknown00.length()) {
-        if (a->Unknown04.length()) {
-            ok = yes;
-        }
-    }
-    bool ok2 = ok;
-    if (ok2) {
-        ok2 = false;
-        if (a->Unknown08.length()) {
-            ok2 = yes;
-        }
-    }
-    bool ok3 = false;
-    if (ok2) {
-        if (a->Unknown0C.length()) {
-            ok3 = yes;
-        }
-    }
-    return ok3;
+    tUnknownNetAccount* account = mpAccount;
+    bool ok = true;
+    ok = ok && hasText(account->Unknown00);
+    ok = ok && hasText(account->Unknown04);
+    ok = ok && hasText(account->Unknown08);
+    ok = ok && hasText(account->Unknown0C);
+    return ok;
 }
 #endif
 
