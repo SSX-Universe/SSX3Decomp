@@ -36,12 +36,17 @@ public:
     /* 0x20 */ tUnknownDLNode mFreeFrames;
 };
 
+extern RCMP::PspSonyFrame* PS2SonyFrame_ctor(void* mem, unsigned int width, unsigned int height)
+    __asm__("__Q24RCMP12PspSonyFrameUiUiPQ24RCMP12PspSonyCodec");
+
 INCLUDE_ASM("_UnknownLib/PS2_SONY_CODEC_INTERNAL_CreateFrame", CreateFrame__23PS2_SONY_CODEC_INTERNALUiUi);
 #ifdef SKIP_ASM
-// 93.4%, see docs/problematic_functions.md. Allocates a frame and puts it on the front of the free list (TDLList::AddHead, inlined). PSP: PspSonyCodec::CreateFrame.
+// Allocates a frame and puts it on the front of the free list (TDLList::AddHead, inlined). PSP: PspSonyCodec::CreateFrame.
 void PS2_SONY_CODEC_INTERNAL::CreateFrame(unsigned int width, unsigned int height)
 {
-    RCMP::PspSonyFrame* frame = new RCMP::PspSonyFrame(width, height, reinterpret_cast<RCMP::PspSonyCodec*>(this));
+    // The PS2 build's frame constructor takes only the size (no codec), so it is called by the symbol the PSP
+    // constructor's name stands on.
+    RCMP::PspSonyFrame* frame = PS2SonyFrame_ctor(RCMP::PspSonyFrame::operator new(0x14), width, height);
     tUnknownDLNode* added = frame ? &frame->node : 0;
     tUnknownDLNode* head = mFreeFrames.next;
     mFreeFrames.next = added;
