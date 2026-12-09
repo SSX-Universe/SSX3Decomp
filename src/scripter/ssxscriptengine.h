@@ -575,6 +575,8 @@ extern const int kCharacterMappingTable[];
 
 // The script engine (small data, PSP name).
 extern cSSXScriptEngine* ScriptEngine;
+// The hash that means no script (PSP name).
+extern const unsigned int kNoScriptHashID;
 
 struct tGameState;
 class cScriptPlayerEntity;
@@ -659,8 +661,23 @@ struct tSSXFrameActor {
 
 void GetSSXActorFrame(cScriptPlayerEntity* pEntity, tSSXFrameActor* frame);
 
-struct tWorldScriptEvent;
-struct tMusicEvent;
+// A world script event's extra data (PSP layout). Size 0x4.
+struct tTagCustomWorldScriptEvent {
+    /* 0x0 */ unsigned int abortScript; // the hash of the script to run when the object's use ends
+};
+
+// One world script event of a frame (PSP layout). Size 0x8.
+struct tWorldScriptEvent {
+    /* 0x0 */ unsigned int eventID; // the hash of the script to run
+    /* 0x4 */ tTagCustomWorldScriptEvent* pCustom;
+};
+
+// One music event of a frame (PSP layout). Size 0x8.
+struct tMusicEvent {
+    /* 0x0 */ int eventID; // 0xFF is none
+    /* 0x4 */ void* pIgnore;
+};
+
 struct tEnviroState;
 
 // The game event manager's frame data (PSP layout). Size 0x28.

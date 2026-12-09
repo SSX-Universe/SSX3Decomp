@@ -41,6 +41,7 @@ public:
     virtual void OnEndObjectUse(int playerId);
     virtual int GetNumScriptEntities() { return 1; }
     virtual cScriptEntity* GetScriptEntity(int index) { return this; } // PSP name
+    virtual void OnInSeqKeyEvent(cScriptPlayerEntity* pEntity, int type, float time, int key);
     void Update();
     bool IsMatchingEntity(cScriptPlayerEntity* entity, int type);
     // The sound at a script index and the number of the bank it comes from (PSP name).
