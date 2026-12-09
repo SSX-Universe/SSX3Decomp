@@ -73,15 +73,18 @@ public:
 };
 
 // Takes the first free block; when the pool is empty, asks cMemBlockMan for a block 4 bytes bigger.
+// The free list is tested and then read again through a pointer to it: that is what makes the big pools (FreeList past
+// a 16-bit offset) come out in retail's order.
 template <class TBlock, unsigned int Count>
 void* TMemContainer<TBlock, Count>::alloc(unsigned int align)
 {
-    void* block = FreeList;
-    if (block == 0) {
-        return cMemBlockMan::alloc(sizeof(TBlock) + 4, align);
+    if (FreeList != 0) {
+        void** head = &FreeList;
+        void* block = *head;
+        *head = *static_cast<void**>(block);
+        return block;
     }
-    FreeList = *static_cast<void**>(block);
-    return block;
+    return cMemBlockMan::alloc(sizeof(TBlock) + 4, align);
 }
 
 #endif /* BX_MEMBLOCKMAN_H */
