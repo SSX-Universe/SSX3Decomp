@@ -58,6 +58,20 @@ struct tUnknownDeferSortSlot {
     /* 0x4 */ tUnknownDeferEntry* Head;
 };
 
+// One cached set of view matrices (no source name; DevvyDont uses the PSP tDeferViewState member names). Size 0x180.
+// func_003645B8 matches a set by its last four members.
+struct tUnknownDeferViewState {
+    /* 0x000 */ t4Matrix World;
+    /* 0x040 */ t4Matrix View;
+    /* 0x080 */ t4Matrix WorldView;
+    /* 0x0C0 */ t4Vector GuardScale;
+    /* 0x0D0 */ t4Vector GuardOffset;
+    /* 0x0E0 */ t4Matrix ViewProj;
+    /* 0x120 */ t4Matrix WorldClip;
+    /* 0x160 */ t4Vector ScreenScale;
+    /* 0x170 */ t4Vector ScreenOffset;
+};
+
 // One scissor of cPS2DeferManager's table (no source name).
 struct tUnknownPortRect {
     /* 0x0 */ unsigned short X;
@@ -87,10 +101,11 @@ public:
     /* 0x67CA8 */ tUnknownDeferSortSlot SortSlots[0x400];
     /* 0x69CA8 */ sDrawState Unknown69CA8;              // the draw state the chain was last set to
     /* 0x69CBC */ unsigned int Unknown69CBC; // the address the chain was last set to (func_00363C20)
-    /* 0x69CC0 */ int Unknown69CC0;
+    /* 0x69CC0 */ int Unknown69CC0; // the current entry of ViewStates (func_003645B8)
     /* 0x69CC4 */ int mActivePortIndex; // the current scissor's index in a table; -1 for none (func_00364B88)
-    /* 0x69CC8 */ int Unknown69CC8;
-    char Unknown69CCC[0x6AED0 - 0x69CCC];
+    /* 0x69CC8 */ int Unknown69CC8;     // used entries of ViewStates
+    char Unknown69CCC[0x4];
+    /* 0x69CD0 */ tUnknownDeferViewState ViewStates[12];
     /* 0x6AED0 */ int Unknown6AED0;
     /* 0x6AED4 */ tUnknownPortRect Unknown6AED4[32]; // the scissor table (func_00364B88's)
 
