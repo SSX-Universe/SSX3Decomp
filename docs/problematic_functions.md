@@ -497,17 +497,18 @@ PlayerId stores. The three highlights/chapters need the `markCount` local, and t
 Also tried (2026-12-09, agent-1): PlayerId = -1 before Frame = 0 (98.98%), MEM_fill before the -1 store (93.22%),
 MEM_fill(&Highlight[i].Stats) or a tRiderStats& local (99.12%), sizeof(tRiderStats) with Highlight[i].PlayerId = i
 (91.13%), and the InputCache reset after the highlight (87.89%) or just before PlayerId = i (89.39%).
-## cSSXScriptEngine::GetAnchorOrientation (scripter/ssxscriptengine) - 97.27%
+## cSSXScriptEngine::GetAnchorOrientation (scripter/ssxscriptengine) - 99.85%
 
-`GetAnchorOrientation__16cSSXScriptEngineiP17cScriptPlayerMainR8t4VectorRfN24`. Same behaviour. Only anchor 25
-differs: retail keeps the `pos.z -= 1000.0f` store ahead of the SSXApp->Game->BXNash loads, so that case keeps its own
-copy of the ground-height setup and only shares the call with the other ground cases. Ours hoists the loads above the
-store, and cross-jumping then shares the whole setup (12 bytes shorter). Taking the nash pointer into a local first
-keeps the separate copy (968 bytes, 96.85%) but still schedules the loads early. Tried: the subtraction inside or
-outside the ground block, `pos.z = pos.z - 1000.0f`, `+= -1000.0f`, the members (`SSXApp->Game->BXNash`) instead of
-the accessors, a cGame or cSSXApp local, function-scope hit/normal vectors, an inverted ground test, and t4Vector's
-components in an anonymous union (as in the PSP's t4vect). The rest (60-case jump table, the lazily built static
-offset table) matches.
+`GetAnchorOrientation__16cSSXScriptEngineiP17cScriptPlayerMainR8t4VectorRfN24`. 2026-12-10 (was 97.27%): anchor 25
+lowers z through a file-local `vecZ(pos) -= 1000.0f` reference accessor, as the PSP calls t4vect::z() (DevvyDont
+writes `((float*)pos)[2] -= 1000.0f`, which gives the same code). The store then stays ahead of the nash loads and
+the case keeps its own copy of the ground-height setup. The instructions now match at 968 bytes. Left: four
+relocation rows that the checker does not pair: the switch's jump table (retail jtbl_00481D00, ours [.rodata]+0x130)
+and the lazily built static offsets table (retail D_004D3770, ours the function-local static offsets.5838).
+Earlier notes: retail kept the `pos.z -= 1000.0f` store ahead of the SSXApp->Game->BXNash loads; tried the
+subtraction inside or outside the ground block, `pos.z = pos.z - 1000.0f`, `+= -1000.0f`, the members instead of
+the accessors, a cGame or cSSXApp local, a nash local (96.85%), function-scope hit/normal vectors, an inverted ground
+test, and t4Vector's components in an anonymous union.
 
 ## object/parentmodifier: `intersect__15cMagnetModifierR19cWorldIntersectTypeP14tIntersectInfoii` (97.43%), `update__15cMagnetModifier` (97.37%)
 - intersect: only the loop's registers differ (retail leaves a0 free for the loop constants). Calling
