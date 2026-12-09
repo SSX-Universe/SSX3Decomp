@@ -8770,6 +8770,7 @@ func_002F7EF0__Fv = 0x002F7EF0; //type:func
 func_002F7EF8__Fv = 0x002F7EF8; //type:func
 _$_15cFogParticleMan = 0x002F7F30; //type:func
 _$_18cPS2FogParticleMan = 0x002F7F60; //type:func
+_$_14cSplashToggles = 0x002F7F90; //type:func
 func_002F7FC8__Fv = 0x002F7FC8; //type:func
 func_002F7FD0__Fv = 0x002F7FD0; //type:func
 _$_14cTransitionObj = 0x002F8000; //type:func
