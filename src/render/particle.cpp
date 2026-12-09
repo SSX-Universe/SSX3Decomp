@@ -18,17 +18,14 @@ INCLUDE_ASM("render/particle", init__16tParticleEmitteriiffRC8t4Vectorf);
 void tParticleEmitter::init(int numParticles, int numBlur, float endTime, float blurStep, const t4Vector& force,
                             float damp)
 {
-    const t4Vector& zero = t4Vector::Zero;
-    endTime *= damp;
-    blurStep *= damp;
     NumParticles = numParticles;
     NumBlur = numBlur;
-    TimeStep = endTime / numParticles;
+    TimeStep = endTime * damp / (float)numParticles;
     Force = force / damp / damp;
-    BlurStep = blurStep;
     Damp = damp;
-    BlurAlpha = 1.0f / NumBlur;
-    UpperUV = zero;
+    BlurAlpha = 1.0f / (float)NumBlur;
+    BlurStep = blurStep * damp;
+    UpperUV = t4Vector::Zero;
     LowerUV = t4Vector(1.0f, 1.0f, 0.0f, 0.0f);
 }
 #endif

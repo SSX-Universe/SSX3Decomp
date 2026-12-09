@@ -816,9 +816,6 @@ the pending vector.h constraint changes.
   setColour with 128 * the colours, setTime, calcBoundBox). Left: the loads of the second and fourth colour vectors
   are scheduled in a different order. 92.76% with a volatile operator/. Tried `v * 128.0f`, a `scale` local
   (both 97.58%) and a `life` local for setColour's duration (97.43%).
-- `init__16tParticleEmitteriiffRC8t4Vectorf` (99.54%, 71.19% with the volatile operator/): the PSP statements, with
-  BlurStep stored right after Force. Left: the Damp store and the stack store of LowerUV's first 1.0f are swapped.
-  Tried each position of the BlurStep store (91.19–99.54%) and of the Damp store (91.19–99.54%).
 ## fe/ferider: `__8cFERider` (99.56%)
 
 The cFERider constructor. Same instructions; retail loads the -1 for the texture refs (`li a0,-1`) before taking
