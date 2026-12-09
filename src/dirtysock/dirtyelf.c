@@ -177,14 +177,14 @@ void DirtyElfRelocate(DirtyElfT* elf, const DirtyElfImportsT* imports)
 
 INCLUDE_ASM("dirtysock/dirtyelf", DirtyElfGetSymbolAddrByIndex);
 #ifdef SKIP_ASM
-// 91.8%: retail copies index to s0 on entry, see docs/problematic_functions.md
 char* DirtyElfGetSymbolAddrByIndex(DirtyElfT* elf, int index, char* name)
 {
     char* address = 0;
     DirtyElfSymbolT* symbol;
 
     if (elf->symbols != 0 && elf->strings != 0) {
-        symbol = &elf->symbols[index];
+        // Indexed in integer arithmetic: symbols + index changes the register allocation.
+        symbol = (DirtyElfSymbolT*)(index * sizeof(DirtyElfSymbolT) + (int)elf->symbols);
         strcpy(name, elf->strings + symbol->name);
         address = elf->image + _DirtyElfGetSectionOffset(elf, symbol->shndx) + symbol->value;
     }
