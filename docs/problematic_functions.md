@@ -1136,15 +1136,21 @@ Same calls, tests and stores as retail (cFEStateOptionsDeviceSelect::onWidgetEve
 Retail keeps 1 and 6 in s-registers across the switch and stores mState/mIsProcessing/mIsSavePressed in a
 different order. Tried: the status in a local or read directly (no change).
 
-## camera/cameraalgorithms: `update__19cSplineCamAlgorithm` (97.28%)
-97.28% with the g++ `<?` operator for both time clamps (93.87% with EA::Math::fMin). Left: the first block's float
-registers (retail LastEvaluatedTime fv1, TotalTime ft0, the 1/60 constant ft1), HeightOffset loaded into fs0 before the
-getPosition call, and the stack slots below. Also tried with `<?`: a separate time statement, a TotalTime local, a
-HeightOffset local (95.53%), the ZAxis product as a local (87.35%). Notes from the fMin version:
-Same instructions, but retail's vector temporaries sit at other stack slots (the point at 0x30 and the focus temporaries 0x10 apart from
-ours) and its first float loads are ordered LastEvaluatedTime, TotalTime, then Speed after the Position copy. Tried: a `delta` local and a
-`result` local (retail seems to have both, but the frame then grows by 0x10: 93.7%), moving the Position copy before the Speed load, a
-local for the advanced time (that one helped: 86% to 94%).
+## camera/cameraalgorithms: `update__19cSplineCamAlgorithm` (98.94%)
+98.94% with the g++ `<?` operator for both time clamps (93.87% with EA::Math::fMin) and the lead written factor first,
+`LeadDistance * Target->getFront()`, as the PSP build calls operator*(float, const t4vect&); that loads LeadDistance before
+the getFront call, as retail does (97.28% with the factor last). Left: the first block's float registers (retail
+LastEvaluatedTime fv1, TotalTime ft0, the 1/60 constant ft1) and the stack slots of the focus temporaries: retail puts
+getPosition's result at sp+0x20, focus at sp+0x10 and the final sum at sp+0x0, ours each 0x10 higher (0x30, 0x20, 0x30).
+Tried (2026-12-09, agent-1, with the factor-first lead): `HeightOffset * t4Vector::ZAxis` too (98.94%), `TotalTime <?` first
+(98.94%), the PSP's named `t4Vector diff = point - last;` (98.77%) or a const reference to it (98.77%), the PSP's `delta`
+local (98.77%), one CamTargetPos expression (98.74%), and a scope block ending before focus: from `diff` on (98.98%,
+the middle Position temporary then matches, the focus ones don't), from `point` (98.84%, focus and getPosition land in
+retail's slots but the frame is 0x10 short), from `step`, `last` or `time` (98.74 to 98.84%). Also tried earlier with
+`<?`: a separate time statement, a TotalTime local, a HeightOffset local (95.53%), the ZAxis product as a local (87.35%).
+Notes from the fMin version: its first float loads are ordered LastEvaluatedTime, TotalTime, then Speed after the Position
+copy. Tried: a `delta` local and a `result` local (the frame then grows by 0x10: 93.7%), moving the Position copy before the
+Speed load, a local for the advanced time (that one helped: 86% to 94%).
 ## object/railmodifier: cRailModifier partials (0x0035B708 ctor, 0x0035C0E8 buildXform)
 - `__13cRailModifierRC12tAddRailDataP15tInstanceRecord` (97.52%): same instructions, bigger frame by 0x10. Retail keeps a 16-byte
   temp (a copy of the box maximum) next to the `expand(100)` extent vector, so the extent sits at sp+0x20 and every spill slot
