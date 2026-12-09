@@ -45,6 +45,7 @@ class cGraphicsMan;
 // EA's movie library. The PS2 build keeps the PspAvPlayer name the PSP build uses.
 namespace RCMP {
 struct FRAME;
+struct DECODER;
 
 // One of the movie stream's chunks (PSP DWARF name; fields not known yet).
 struct CHUNK {
@@ -66,10 +67,13 @@ struct CODEC {
 };
 
 // How a codec reads its input (PSP DWARF names; size 0x10).
+typedef void (*GetDataFunc)(DECODER*, STREAMER*, CHUNK**);    // typedef names are made up; the signatures are in
+typedef void (*ReleaseDataFunc)(DECODER*, STREAMER*, CHUNK*); // the PS2 constructor's mangled name
 struct CODEC_IDATA {
+    CODEC_IDATA(STREAMER* streamer, GetDataFunc getData, ReleaseDataFunc releaseData, unsigned int maxFramesOutstanding);
     /* 0x0 */ STREAMER* m_Streamer;
-    /* 0x4 */ void* m_GetDataFunc; // function pointers whose types aren't known
-    /* 0x8 */ void* m_ReleaseDataFunc;
+    /* 0x4 */ GetDataFunc m_GetDataFunc;
+    /* 0x8 */ ReleaseDataFunc m_ReleaseDataFunc;
     /* 0xC */ unsigned int m_MaxFramesOutstanding;
 };
 
