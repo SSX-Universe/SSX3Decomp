@@ -11,12 +11,12 @@ Snapshot as of 2026-12-10.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 13,073 | 92.95% |
+| Matching | 13,076 | 92.97% |
 | Partial | 409 | 2.91% |
-| Not started | 583 | 4.15% |
+| Not started | 580 | 4.12% |
 | **Total** | **14,065** | |
 
-Code matched: 2,233,712 of 3,138,796 bytes (71.16%).
+Code matched: 2,233,904 of 3,138,796 bytes (71.17%).
 
 Not counted above: 1,041 functions (194,708 bytes) in asm segments with no source file. They are the Sony SDK libraries, the toolchain's libc and libgcc, and hand-written assembly, which stay asm (see the roadmap in AGENTS.md).
 
@@ -824,6 +824,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_002212C0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00222428` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0023C770` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00242D50` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00242D90` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00242DF8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002438E0` | 1 | 0 | 0 | 1 |
@@ -913,6 +914,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_002BACE0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002BACE8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002BAD00` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_002BBBF8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002BBC38` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002C2178` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002C2200` | 1 | 0 | 0 | 1 |
@@ -1020,6 +1022,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_00327808` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00328360` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0032B460` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_003388E0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00338920` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00339598` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0033A3D8` | 1 | 0 | 0 | 1 |
@@ -3117,7 +3120,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_00242D50`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `func_00242D50(const char*, ...)` | Matching | 93.75% | 64 |
 
 ### `_Unknown/func_00242D90`
 
@@ -4017,7 +4024,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_002BBBF8`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `func_002BBBF8(const char*, ...)` | Matching | 93.75% | 64 |
 
 ### `_Unknown/func_002BBC38`
 
@@ -5085,7 +5096,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_003388E0`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `func_003388E0(const char*, ...)` | Matching | 93.75% | 64 |
 
 ### `_Unknown/func_00338920`
 
