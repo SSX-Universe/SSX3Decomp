@@ -191,9 +191,10 @@ tUnknownAvalancheFrameData tActiveAvalancheNode::getFrameData(float currTime)
                             ft = 1.0f;
                         }
                         float fs = 1.0f - ft;
-                        float next = time + cAvalanche::m_UpdateTimeStep * m_node->m_speed;
                         float last = m_node->m_life * (1.0f / 30.0f);
-                        float nextTime = next < last ? next : last;
+                        float nextTime = time + cAvalanche::m_UpdateTimeStep * m_node->m_speed < last
+                                             ? time + cAvalanche::m_UpdateTimeStep * m_node->m_speed
+                                             : last;
                         time = nextTime;
                         if (!(frameTime < m_node->m_life)) {
                             break;
