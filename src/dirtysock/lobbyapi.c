@@ -753,6 +753,49 @@ unsigned int func_003E8FB8(Func003E8FB8Obj* obj) {
 #endif
 
 INCLUDE_ASM("dirtysock/lobbyapi", LobbyApiDebug);
+#ifdef SKIP_ASM
+// Prints a lobby message: its kind and error as tags, then its text if it can be printed.
+void LobbyApiDebug(LobbyApiRefT* ref, LobbyApiMsgT* msg)
+{
+    int error = msg->error ? msg->error : '----';
+    int kind = msg->kind;
+    const char* data = msg->data;
+    int binary;
+    int length;
+
+    if (kind == -1) {
+        kind = '****';
+        if (error == -1) {
+            error = 'conn';
+        } else if (error == (int)0xFEFEFEFE) {
+            error = 'disc';
+        } else {
+            error = '----';
+        }
+    }
+    _LobbyApiPrintfCode(ref, "recv: %c%c%c%c/%c%c%c%c\n", kind >> 24, kind >> 16, kind >> 8, kind, error >> 24,
+                        error >> 16, error >> 8, error);
+
+    length = 0;
+    binary = 0;
+    for (; data[length] != 0 && data[length] < 0x7F; length++) {
+        if (data[length] < ' ' && (data[length] < '\t' || data[length] > '\n') && data[length] != '\r') {
+            binary = 1;
+            break;
+        }
+    }
+
+    if (length == 0) {
+        _LobbyApiPrintfCode(ref, " [null data]\n");
+    } else if (binary == 1) {
+        _LobbyApiPrintfCode(ref, " [binary data]\n");
+    } else if (length > 0xF0) {
+        _LobbyApiPrintfCode(ref, " [long data]\n");
+    } else {
+        _LobbyApiPrintfCode(ref, "%s\n", data);
+    }
+}
+#endif
 
 INCLUDE_ASM("dirtysock/lobbyapi", func_003E9160);
 #ifdef SKIP_ASM
