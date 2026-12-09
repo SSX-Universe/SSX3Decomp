@@ -29,6 +29,16 @@ struct tSpinCmd {
     void setAirAdjRotLR(float value) { AirAdjRotLR = static_cast<int>(value * 31.0f); }
 };
 
+// The spin control tuning (PSP names; the PS2 sets them in a static initialiser).
+extern float kSpinOutOfAng;
+extern float kIntoSpinAbortAng;
+extern const float kMaxAdjSpinAng; // read as unchanging: retail hoists the loads
+extern const float kMaxAdjFlipAng;
+extern float kMaxPressFlipAng;
+extern float kSpinNoDecayThresh;
+extern float kFlipNoDecayThresh;
+extern float kAirAdjFwdMaxAng;
+
 // The spin control's saved state (PSP names). The PS2 has no CurrentUberVar (PSP 0x0C): gainFocus sets
 // CurrentGrab to -1 at 0x08 and MaxSpinAngVel/MaxFlipAngVel at 0x38/0x3C. Size 0x58.
 class cSpinControlState {
