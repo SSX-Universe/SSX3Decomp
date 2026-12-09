@@ -37,6 +37,7 @@ class cSimpleTube : public cTube {
 public:
     cSimpleTube(int numSegments);
     virtual ~cSimpleTube();
+    virtual void render(); // PSP name
     static void updateColours();
     void setPosition(int index, t4Vector& position) { m_positions[index] = position; }
 
