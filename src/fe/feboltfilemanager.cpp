@@ -288,35 +288,38 @@ void tUnknownBoltFileManager::func_0019D000(int group, tUnknownBoltFileSlot* slo
 
 INCLUDE_ASM("fe/feboltfilemanager", func_0019D140__23tUnknownBoltFileManageri);
 #ifdef SKIP_ASM
-// Loads the least recently used waiting slot, from this group first.
+// Loads the least recently used waiting slot, from this group first. 92.57%: register allocation only;
+// see docs/problematic_functions.md.
 void tUnknownBoltFileManager::func_0019D140(int group)
 {
-    int original = group;
     unsigned int bestUsed = 0;
     int best = -1;
-    for (int i = 0; i < 256; i++) {
-        tUnknownBoltFileSlot* file = &mSlots[original][i];
-        if (file->mState == 3) {
-            unsigned int used = file->mLastUsed;
-            if (bestUsed == 0 || used < bestUsed) {
-                bestUsed = used;
-                best = i;
+    int bestGroup = group;
+    {
+        tUnknownBoltFileSlot* file = mSlots[group];
+        for (int i = 0; i < 256; i++, file++) {
+            if (file->mState == 3) {
+                unsigned int used = file->mLastUsed;
+                if (bestUsed == 0 || used < bestUsed) {
+                    bestUsed = used;
+                    best = i;
+                }
             }
         }
     }
     if (best == -1) {
         for (int other = 0; other < 10; other++) {
-            if (other != original) {
-                for (int i = 0; i < 256; i++) {
-        tUnknownBoltFileSlot* file = &mSlots[other][i];
-        if (file->mState == 3) {
-            unsigned int used = file->mLastUsed;
-            if (bestUsed == 0 || used < bestUsed) {
-                bestUsed = used;
-                group = other;
-                best = i;
-            }
-        }
+            if (other != group) {
+                tUnknownBoltFileSlot* file = mSlots[other];
+                for (int i = 0; i < 256; i++, file++) {
+                    if (file->mState == 3) {
+                        unsigned int used = file->mLastUsed;
+                        if (bestUsed == 0 || used < bestUsed) {
+                            bestUsed = used;
+                            bestGroup = other;
+                            best = i;
+                        }
+                    }
                 }
                 if (best >= 0)
                     break;
@@ -324,7 +327,7 @@ void tUnknownBoltFileManager::func_0019D140(int group)
         }
     }
     if (best >= 0)
-        func_0019D8B8(group, best);
+        func_0019D8B8(bestGroup, best);
 }
 #endif
 
