@@ -922,3 +922,4 @@ No symbol table has names for these (config/symbol_addrs.txt, the PSP map and Ju
 - world/chunkresolve: `func_00210608__FPc`, called when a chunk of stream data type 21 is unloaded (cPS2ChunkResolve::unresolve).
 - snd/cmn/stpparse: `D_0044C580`, the default ENVELOPE (time 0x7FFFFFFF, volume 127) SNDI_parsetimbre uses when no tag gives one.
 - dirtysock/rpc-e: `D_00451300` (the "call queued" SIF command packet) and `D_004A5B08` (set while a synchronous call sleeps), used by _RpcCall.
+- visualfx/worldlightman: `func_002F5400` is now `cWorldLightMan::func_002F5400(tInstanceRecord*, bool)` (partial 72.72%): the cached per-instance lighting lookup; PSP name unknown (checked PSP + July 17).

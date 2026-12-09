@@ -8631,6 +8631,7 @@ __14cWorldLightManP7cBXNash = 0x002F5180; //type:func
 _$_14cWorldLightMan = 0x002F5230; //type:func
 initLightCache__14cWorldLightMan = 0x002F5298; //type:func
 purgeLightCache__14cWorldLightMan = 0x002F53B0; //type:func
+func_002F5400__14cWorldLightManP15tInstanceRecordb = 0x002F5400; //type:func
 flushOverlapCache__14cWorldLightMan = 0x002F5998; //type:func
 evictHashTableEntry__14cWorldLightMani = 0x002F59D0; //type:func
 evictOverlapNode__14cWorldLightMani = 0x002F5A70; //type:func

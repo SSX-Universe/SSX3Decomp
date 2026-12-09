@@ -9,6 +9,7 @@
 struct tLightRecord;
 class cIrradiance;
 class cBXNash;
+struct tInstanceRecord;
 struct tWorldPainterQuery;
 
 // Size 0x40.
@@ -53,6 +54,9 @@ public:
     // A free overlap node, else the one last used before tick (PSP name; inlined there, so not in its map).
     tOverlapListNode* evictOverlapNode(int tick);
     void func_002F5AF0(const t4Vector& position, cOverlapList* overlapList, cIrradiance* irradiance, int maxLights);
+    // The lighting of an instance, cached by its resource ID: the entry is made or refreshed when the instance has
+    // moved (refresh), then the lights near it are added to its irradiance. Unnamed on the PSP.
+    cIrradiance* func_002F5400(tInstanceRecord* instance, bool refresh);
     float GetIntensity(const t4Vector& position, const tLightRecord& light);
     // Fills lights with the maxLights (at most 32) strongest lights at position, strongest first.
     void IntersectLights(const t4Vector& position, cOverlapList* overlapList, tLightRecord** lights, int maxLights);

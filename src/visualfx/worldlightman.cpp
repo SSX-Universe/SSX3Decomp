@@ -75,7 +75,115 @@ void cWorldLightMan::purgeLightCache()
 }
 #endif
 
-INCLUDE_ASM("visualfx/worldlightman", func_002F5400);
+INCLUDE_ASM("visualfx/worldlightman", func_002F5400__14cWorldLightManP15tInstanceRecordb);
+#ifdef SKIP_ASM
+// 72.72%, see docs/problematic_functions.md.
+cIrradiance* cWorldLightMan::func_002F5400(tInstanceRecord* instance, bool refresh)
+{
+    bool found = false;
+    int hash = (instance->m_RID.m_ID >> 8) & 0x1F;
+    tLightCacheEntry* entry;
+    for (entry = LightCacheHashTable[hash]; entry; entry = entry->pNext) {
+        if (entry->RID.m_ID == instance->m_RID.m_ID) {
+            found = true;
+            break;
+        }
+    }
+    int tick = cAppMan::TheAppMan->TimerTick;
+    if (!found) {
+        if (m_uiNumLightCacheEntry < 32) {
+            entry = &LightCacheArray[m_uiNumLightCacheEntry++];
+        } else {
+            entry = evictHashTableEntry(tick);
+        }
+        entry->RID.m_ID = instance->m_RID.m_ID;
+        entry->pPrev = 0;
+        entry->pNext = LightCacheHashTable[hash];
+        if (entry->pNext) {
+            entry->pNext->pPrev = entry;
+        }
+        LightCacheHashTable[hash] = entry;
+    }
+    entry->iTick = tick;
+
+    bool moved = false;
+    bool far = false;
+    t4Vector pos;
+    if (!found) {
+        far = true;
+        moved = true;
+        if (instance->m_pActiveNode) {
+            t4Matrix mat;
+            cInstanceNode::buildMeshMat(instance, 0, mat);
+            pos = reinterpret_cast<t4Vector*>(&mat)[3];
+        } else {
+            pos = reinterpret_cast<t4Vector*>(&instance->m_fmTransform)[3];
+        }
+    } else if (refresh) {
+        if (instance->m_pActiveNode) {
+            t4Matrix mat;
+            cInstanceNode::buildMeshMat(instance, 0, mat);
+            pos = reinterpret_cast<t4Vector*>(&mat)[3];
+        } else {
+            pos = reinterpret_cast<t4Vector*>(&instance->m_fmTransform)[3];
+        }
+        float dist = ~(pos - entry->pos);
+        if (dist > 10.0f) {
+            moved = true;
+        }
+        if (dist > 500.0f) {
+            far = true;
+        }
+    }
+    if (moved) {
+        entry->pos = pos;
+        bool valid = false;
+        if (entry->pOverlapNode && entry->pOverlapNode->RID == entry->RID) {
+            valid = true;
+        } else {
+            entry->pOverlapNode = evictOverlapNode(entry->iTick);
+            entry->pOverlapNode->RID = entry->RID;
+        }
+        entry->pOverlapNode->iTick = entry->iTick;
+        if (valid) {
+            const tBoundBox& box = entry->pOverlapNode->box;
+            valid = box.MinPoint.x < entry->pos.x && entry->pos.x < box.MaxPoint.x && box.MinPoint.y < entry->pos.y
+                    && entry->pos.y < box.MaxPoint.y && box.MinPoint.z < entry->pos.z
+                    && entry->pos.z < box.MaxPoint.z;
+        }
+        if (!valid) {
+            entry->pOverlapNode->box = tBoundBox(t3Vector(entry->pos.x - 1000.0f, entry->pos.y - 1000.0f,
+                                                          entry->pos.z - 1000.0f),
+                                                 t3Vector(entry->pos.x + 1000.0f, entry->pos.y + 1000.0f,
+                                                          entry->pos.z + 1000.0f));
+            entry->pOverlapNode->pOverlapList->gettyped(entry->pOverlapNode->box);
+        }
+        cIrradiance* irradiance = reinterpret_cast<cIrradiance*>(&entry->Unknown008[8]);
+        if (far) {
+            if (cRenderStateMan::m_hasCustomIrradiance) {
+                *irradiance = cRenderStateMan::getCustomIrradiance();
+            } else {
+                tWPInGameData* data = m_pWPQuery->m_data;
+                static_cast<cWorldPainterQuery*>(m_pWPQuery)->queryPosition(entry->pos.x, entry->pos.y, 10.0f);
+                const tWPNameField& object = data->ObjectIrradianceName();
+                if (object.m_name[0]) {
+                    *irradiance = cRenderStateMan::Irradiance(object);
+                } else {
+                    const tWPNameField& light = data->LightIrradianceName();
+                    if (light.m_name[0]) {
+                        *irradiance = cRenderStateMan::Irradiance(light);
+                    } else {
+                        *irradiance = cIrradianceDataBase::GetTheDataBase().Get();
+                    }
+                }
+            }
+        }
+        reinterpret_cast<cIrradiance&>(entry->Unknown008[8]) = *irradiance;
+        func_002F5AF0(entry->pos, entry->pOverlapNode->pOverlapList, irradiance, 4);
+    }
+    return reinterpret_cast<cIrradiance*>(&entry->Unknown008[8]);
+}
+#endif
 
 INCLUDE_ASM("visualfx/worldlightman", flushOverlapCache__14cWorldLightMan);
 #ifdef SKIP_ASM
