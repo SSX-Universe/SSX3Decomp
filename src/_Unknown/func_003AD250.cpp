@@ -1,3 +1,10 @@
 #include "common.h"
 
-INCLUDE_ASM("_Unknown/func_003AD250", func_003AD250);
+INCLUDE_ASM("_Unknown/func_003AD250", func_003AD250__FPCce);
+#ifdef SKIP_ASM
+// A variadic stub (retail has its debug printing compiled out) that returns its format string.
+const char* func_003AD250(const char* format, ...)
+{
+    return format;
+}
+#endif
