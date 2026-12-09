@@ -1237,8 +1237,7 @@ segments:
       - [0x2902a8, cpp, _Unknown/func_0038F2A8]  # needs to be sorted
       - [0x290300, cpp, render/ps2scratchpad]
       - [0x2907b0, cpp, _Unknown/func_0038F7B0]  # needs to be sorted
-      - [0x2907f8, cpp, _Unknown/func_0038F7F8]  # needs to be sorted
-      - [0x290800, cpp, _Unknown/func_0038F800]  # needs to be sorted
+      - [0x2907f8, cpp, render/visualeffectstest]
       - [0x290820, cpp, _Unknown/func_0038F820]  # needs to be sorted
       - [0x290930, cpp, _Unknown/func_0038F930]  # needs to be sorted
       - [0x2909c0, cpp, _Unknown/func_0038F9C0]  # needs to be sorted

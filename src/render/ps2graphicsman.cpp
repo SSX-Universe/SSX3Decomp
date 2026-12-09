@@ -1693,6 +1693,45 @@ void cPS2GraphicsMan::RenderSnowBoxFlakes(const tSnowBoxData& data)
 #endif
 
 INCLUDE_ASM("render/ps2graphicsman", RenderSnowBoxFluffs__15cPS2GraphicsManRC12tSnowBoxData);
+#ifdef SKIP_ASM
+extern char D_408[]; // VU1 micro address 0x81: the snow fluff microprogram (relocated in retail)
+
+// 99.15%: the same code as RenderSnowBoxFlakes with the fluff microprogram, and the same differences. See docs/problematic_functions.md.
+// Queues a VU1 job for one snow box's fluffs: the box-to-screen matrix, two constant vectors and the box's first
+// five quadwords, then the fluff microprogram, drawn with alpha sort mode 2.
+void cPS2GraphicsMan::RenderSnowBoxFluffs(const tSnowBoxData& data)
+{
+    CurrentDrawState()->Unknown0[0] = (CurrentDrawState()->Unknown0[0] & ~0x3C0) | 0x140;
+    CurrentDrawState()->UnknownC &= 0xC0000000;
+    SetAlphaSort(2, 0);
+    if (Unknown6B90 == 0) {
+        func_0037D968();
+    }
+    const t4Matrix& view = Unknown5860;
+    t4Matrix matrix = data.mSnowBoxToWorldMatrix * view;
+    unsigned long* start = VifPtr;
+    unsigned long* q = reinterpret_cast<unsigned long*>(D_004A4474->func_0038F460(reinterpret_cast<char*>(start), -1, 0));
+    q[0] = 0x1000000D;
+    q[1] = 0;
+    q[2] = 0;
+    q[3] = 0xD817UL << 47;
+    q += 4;
+    t4Vector zero(0.0f, 0.0f, 0.0f, 0.0f);
+    t4Vector scale(1.0f, 1.0f, 0.0f, 0.0f);
+    RenderParticleEmitter_copy(q, &matrix, 4);
+    RenderParticleEmitter_copy(q, &zero, 1);
+    RenderParticleEmitter_copy(q, &scale, 1);
+    RenderParticleEmitter_copy(q, &data, 5);
+    q[0] = (unsigned long)((reinterpret_cast<unsigned int>(D_408) >> 3) | 0x14000000) << 32; // VIF MSCAL
+    q[1] = 0x8800UL << 45;
+    q += 2;
+    VifPtr = reinterpret_cast<unsigned long*>(D_004A4474->func_0038F668(reinterpret_cast<char*>(q), 4));
+    AddDMAToWorld(start, VifPtr, false);
+    SetAlphaSort(0, 0);
+    CurrentDrawState()->Unknown0[0] &= ~0x3C0;
+    CurrentDrawState()->UnknownC &= 0xC0000000;
+}
+#endif
 
 INCLUDE_ASM("render/ps2graphicsman", RenderLineStrip__15cPS2GraphicsManiPC18tUnknownMenuVertexi);
 

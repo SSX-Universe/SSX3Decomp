@@ -186,6 +186,7 @@ public:
     virtual void GetMeshQuad(const tInstanceRecord* instance, int mesh, t3Vector* verts, t2Vector* uvs, tARGB* colours);
     virtual void RenderParticleEmitter(const tParticleEmitter& emitter);
     virtual void RenderSnowBoxFlakes(const tSnowBoxData& data);
+    virtual void RenderSnowBoxFluffs(const tSnowBoxData& data);
     virtual void DrawFrame();
     virtual void RenderSplineFast(const t4Matrix& coefficients, const tARGB& colour, int steps);
     virtual void RenderBoardWake(tBoardWakeVertex** verts, int numSegs, int currentLine, int maxLines, int numLines,

@@ -225,6 +225,7 @@ def load_psp():
 UNIT_ALIAS = {"bx/dlmalloc": "bx/dlmall"}
 JULY17 = load_july17()
 PSPSEEDS = load_psp()
+PSP_NEWFILES = "--psp-newfiles" in sys.argv   # w2 split pass: a seed may start a new file inside the gap (reviewed by hand)
 
 
 def plan():
@@ -323,7 +324,7 @@ def plan():
             u = PSPSEEDS.get(f["addr"])
             if f["owner"] or not u:
                 continue
-            if u in (g["left"], g["right"]):
+            if u in (g["left"], g["right"]) or (u not in seg_units and PSP_NEWFILES):
                 f["owner"] = u
                 f["why"] = "psp"
 

@@ -12,8 +12,8 @@ Snapshot as of 2026-12-09.
 | | Count | % of total |
 |---|---|---|
 | Matching | 12,824 | 91.18% |
-| Partial | 394 | 2.80% |
-| Not started | 847 | 6.02% |
+| Partial | 395 | 2.81% |
+| Not started | 846 | 6.01% |
 | **Total** | **14,065** | |
 
 Code matched: 2,192,976 of 3,138,796 bytes (69.87%).
@@ -39,7 +39,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `wscript/wscriptfunc` | 109 | 6 | 0 | 115 |
 | `camera/race/racealgorithms` | 109 | 4 | 0 | 113 |
 | `wscript/wscriptman` | 108 | 2 | 1 | 111 |
-| `render/ps2graphicsman` | 80 | 27 | 26 | 133 |
+| `render/ps2graphicsman` | 80 | 28 | 25 | 133 |
 | `ai/rider` | 98 | 6 | 2 | 106 |
 | `sound/ssxSpeech` | 101 | 1 | 0 | 102 |
 | `be/beintreward` | 101 | 0 | 0 | 101 |
@@ -700,6 +700,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `realcore/system/cmn/abortmsg` | 2 | 0 | 0 | 2 |
 | `realcore/system/cmn/validadr` | 2 | 0 | 0 | 2 |
 | `render/bezierman` | 2 | 0 | 0 | 2 |
+| `render/visualeffectstest` | 2 | 0 | 0 | 2 |
 | `shape/cmn/locatshp` | 2 | 0 | 0 | 2 |
 | `shape/cmn/shpdepth` | 2 | 0 | 0 | 2 |
 | `snd/cmn/sbadd` | 2 | 0 | 0 | 2 |
@@ -913,8 +914,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_0038DF98` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0038E008` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0038F2A8` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_0038F7F8` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_0038F800` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00390458` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00393FA8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00394B68` | 1 | 0 | 0 | 1 |
@@ -4807,22 +4806,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 ### `_Unknown/func_0038F7B0`
 
 0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_0038F7F8`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cVisualEffectsTest::update` | Matching | 100.00% | 8 |
-
-### `_Unknown/func_0038F800`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cVisualEffectsTest::render` | Matching | 87.50% | 32 |
 
 ### `_Unknown/func_0038F820`
 
@@ -22989,7 +22972,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `render/ps2graphicsman`
 
-80 matching, 27 partial, 26 not started (133 total)
+80 matching, 28 partial, 25 not started (133 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -23033,6 +23016,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cPS2GraphicsMan::DrawFrame` | Matching | 99.46% | 736 |
 | `cPS2GraphicsMan::SetNewTextureData(int, SHAPE const *, bool)` | Matching | 99.29% | 616 |
 | `cPS2GraphicsMan::func_0037D968` | Partial | 99.24% | 640 |
+| `cPS2GraphicsMan::RenderSnowBoxFluffs(tSnowBoxData const &)` | Partial | 99.15% | 992 |
 | `cPS2GraphicsMan::RenderSnowBoxFlakes(tSnowBoxData const &)` | Partial | 99.15% | 992 |
 | `cPS2GraphicsMan::PopViewport` | Matching | 99.14% | 464 |
 | `cPS2GraphicsMan::DrawSprite(t4Vector const &, t2Vector const &, t2Vector const &, t2Vector const &, tARGB const &)` | Partial | 98.79% | 1200 |
@@ -23160,6 +23144,15 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cSimpleTube::render` | Partial | 97.52% | 984 |
 | `cSimpleTube::~cSimpleTube(void)` | Matching | 96.15% | 104 |
 | `cTube::update` | Matching | 87.50% | 32 |
+
+### `render/visualeffectstest`
+
+2 matching, 0 partial, 0 not started (2 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cVisualEffectsTest::update` | Matching | 100.00% | 8 |
+| `cVisualEffectsTest::render` | Matching | 87.50% | 32 |
 
 ### `replay/frame`
 
