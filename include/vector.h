@@ -196,17 +196,6 @@ struct tQuaternion;
 struct tquat : public t4Vector {
     static const struct tQuaternion Identity; // (0, 0, 0, 1); PSP name and type
     tquat() {}
-    tquat(float w_, const t4Vector& v)
-    {
-        t3Vector axis;
-        axis.x = v.x;
-        axis.y = v.y;
-        axis.z = v.z;
-        x = axis.x;
-        y = axis.y;
-        z = axis.z;
-        w = w_;
-    }
     void setAxisAngle(const t4Vector& axis, float angle);
     inline void setrotation(const t4Vector& axis, float angle); // PSP name; defined in eamath.h
     inline void rotate(const t4Vector& axis, float angle); // PSP name; defined in animation/animmodel.h
