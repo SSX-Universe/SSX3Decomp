@@ -5249,6 +5249,7 @@ updateUI__5cGame = 0x00244B48; //type:func
 updateAI__5cGame = 0x00244E60; //type:func
 preUpdateOnline__5cGame = 0x00245118; //type:func
 func_00245140__Fv = 0x00245140; //type:func
+updateScreenFade__5cGame = 0x00245168; //type:func
 updateVibration__5cGame = 0x002451B0; //type:func
 _$_19cFEStateProgressive = 0x00245228; //type:func descriptive
 onCreateScreen__19cFEStateProgressive = 0x00245248; //type:func
