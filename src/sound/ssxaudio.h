@@ -518,11 +518,12 @@ public:
     /* 0x5FE8 */ short mBoostBarFlash[2]; // per view: set to 0x1000 by BoostBar for a local human rider
     /* 0x5FEC */ int Unknown5FEC;
     /* 0x5FF0 */ int Unknown5FF0;
-    /* 0x5FF4 */ char Unknown5FF4[0xC];
+    /* 0x5FF4 */ int mAvalancheLoopHandle; // PSP 0x7D0
+    /* 0x5FF8 */ char Unknown5FF8[0x8];
     /* 0x6000 */ t4Vector mAvalancheHitPositions[3]; // PSP name (PSP 0x7E0); makes cSSXAudio 16-byte aligned (size 0x7780)
-    /* 0x6030 */ int Unknown6030[3];
-    /* 0x603C */ int Unknown603C;
-    /* 0x6040 */ int Unknown6040;
+    /* 0x6030 */ int mAvalancheHitHandles[3]; // PSP 0x810
+    /* 0x603C */ int mAvalancheHitIndex;      // PSP 0x81C
+    /* 0x6040 */ int mAvalancheInstanceCount; // PSP 0x820
     /* 0x6044 */ char Unknown6044[0xC];
     /* 0x6050 */ tAvalanchePositionalData mAvalancheData; // PSP 0x830
     /* 0x6070 */ int mpAvalancheRiderIndex;               // PSP 0x850
