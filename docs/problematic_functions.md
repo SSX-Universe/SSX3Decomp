@@ -878,10 +878,14 @@ include/vector.h was on hold (bulletin 103/106), so a clobber on the binary oper
 - `__20cFEStateMountainRoomP9cUIEnginec` (97.31%, equivalent): retail leaves the first-unlocked-peak loop with
   a branch-likely whose delay slot stores mPeakNum, and sets up four of the clear loops' pointers before their
   counter. Tried: for, while, do/while, an endless loop with two breaks, `continue` and an enum counter.
-- `updateMarkers__20cFEStateMountainRoom` (52.86%, equivalent): six marker counters live on the stack with their
-  strength-reduced offsets; ours assigns the spill slots and registers differently and copies each marker array's
-  base through another register. Tried: a switch or a shared element local (both merge the six branches),
-  a loop condition for the table's end test, a wrapped or ranged trophy test and function-scope loop counters.
+- `updateMarkers__20cFEStateMountainRoom` (91.34%, equivalent): six marker counters live on the stack with their
+  strength-reduced offsets. 2026-12-10 (agent-1): each marker written as DevvyDont does, `if (level < 4)
+  setElement(done) else setElement(not done)` then `markers[count++]->setVisible(true)`, in place of one ternary
+  argument (52.86% -> 91.34%). Left: ours hoists the race markers' base (`this + 0x58`) out of the loop into one more
+  stack slot, so every later slot is 4 higher and the race case reads the base back. Tried since: the two field
+  stores written out in DevvyDont's order (86.30%), and a static inline taking the marker pointer, in either order
+  (no change). Earlier: a switch or a shared element local (both merge the six branches), a loop condition for the
+  table's end test, a wrapped or ranged trophy test and function-scope loop counters.
 - `updateMedalsList__16cFEStatePeakRoomi` (99.98%, equivalent): two strength-reduced pointers use each other's
   stack spill slot. Tried: shared or separate loop counters and locals declared in other places.
 - `SetCurrVolume__9cSSXAudio14eVolumeControlf`: matches only with the g++ `<?` and `>?` operators for the 0 to 1 clamp.

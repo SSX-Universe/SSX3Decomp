@@ -2456,30 +2456,47 @@ void cFEStateMountainRoom::updateMarkers()
                 }
                 unsigned int level = func_001CED90(mUserNum, mCharID, peak, trophy, medal);
                 if (gameEvent == 0) {
-                    mpRaceMarkers[numRace]->setElement(level < 4 ? mpDoneElem : mpNotDoneElem);
-                    mpRaceMarkers[numRace]->setVisible(true);
-                    numRace++;
+                    if (level < 4) {
+                        mpRaceMarkers[numRace]->setElement(mpDoneElem);
+                    } else {
+                        mpRaceMarkers[numRace]->setElement(mpNotDoneElem);
+                    }
+                    mpRaceMarkers[numRace++]->setVisible(true);
                 } else if (gameEvent == 1) {
-                    mpSlopeStyleMarkers[numSlopeStyle]->setElement(level < 4 ? mpDoneElem : mpNotDoneElem);
-                    mpSlopeStyleMarkers[numSlopeStyle]->setVisible(true);
-                    numSlopeStyle++;
+                    if (level < 4) {
+                        mpSlopeStyleMarkers[numSlopeStyle]->setElement(mpDoneElem);
+                    } else {
+                        mpSlopeStyleMarkers[numSlopeStyle]->setElement(mpNotDoneElem);
+                    }
+                    mpSlopeStyleMarkers[numSlopeStyle++]->setVisible(true);
                 } else if (gameEvent == 2) {
-                    mpSuperPipeMarkers[numSuperPipe]->setElement(level < 4 ? mpDoneElem : mpNotDoneElem);
-                    mpSuperPipeMarkers[numSuperPipe]->setVisible(true);
-                    numSuperPipe++;
+                    if (level < 4) {
+                        mpSuperPipeMarkers[numSuperPipe]->setElement(mpDoneElem);
+                    } else {
+                        mpSuperPipeMarkers[numSuperPipe]->setElement(mpNotDoneElem);
+                    }
+                    mpSuperPipeMarkers[numSuperPipe++]->setVisible(true);
                 } else if (gameEvent == 3) {
-                    mpBigAirMarkers[numBigAir]->setElement(level < 4 ? mpDoneElem : mpNotDoneElem);
-                    mpBigAirMarkers[numBigAir]->setVisible(true);
-                    numBigAir++;
+                    if (level < 4) {
+                        mpBigAirMarkers[numBigAir]->setElement(mpDoneElem);
+                    } else {
+                        mpBigAirMarkers[numBigAir]->setElement(mpNotDoneElem);
+                    }
+                    mpBigAirMarkers[numBigAir++]->setVisible(true);
                 } else if (gameEvent == 4) {
-                    mpRaceBackCountryMarkers[numRaceBackCountry]->setElement(level < 4 ? mpDoneElem : mpNotDoneElem);
-                    mpRaceBackCountryMarkers[numRaceBackCountry]->setVisible(true);
-                    numRaceBackCountry++;
+                    if (level < 4) {
+                        mpRaceBackCountryMarkers[numRaceBackCountry]->setElement(mpDoneElem);
+                    } else {
+                        mpRaceBackCountryMarkers[numRaceBackCountry]->setElement(mpNotDoneElem);
+                    }
+                    mpRaceBackCountryMarkers[numRaceBackCountry++]->setVisible(true);
                 } else if (gameEvent == 5) {
-                    mpFreestyleBackCountryMarkers[numFreestyleBackCountry]->setElement(
-                        level < 4 ? mpDoneElem : mpNotDoneElem);
-                    mpFreestyleBackCountryMarkers[numFreestyleBackCountry]->setVisible(true);
-                    numFreestyleBackCountry++;
+                    if (level < 4) {
+                        mpFreestyleBackCountryMarkers[numFreestyleBackCountry]->setElement(mpDoneElem);
+                    } else {
+                        mpFreestyleBackCountryMarkers[numFreestyleBackCountry]->setElement(mpNotDoneElem);
+                    }
+                    mpFreestyleBackCountryMarkers[numFreestyleBackCountry++]->setVisible(true);
                 }
             }
         }
