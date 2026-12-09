@@ -686,7 +686,6 @@ int TagFieldSetCopy(char* record, int reclen, const char* name, const char* sour
 
 INCLUDE_ASM("dirtysock/tags", TagFieldSetMerge);
 #ifdef SKIP_ASM
-// 99.8%: same behaviour, see docs/problematic_functions.md.
 // Inserts every "name=value" line of source into the record, up to the "=" or ":" that starts a bulk or record
 // field; returns how many were inserted.
 int TagFieldSetMerge(char* record, int reclen, const char* source)
@@ -702,7 +701,9 @@ int TagFieldSetMerge(char* record, int reclen, const char* source)
         if ((c == '=') || (c == ':')) {
             break;
         }
-        count = (_TagFieldInsert(record, reclen, source) > 0) + count;
+        if (_TagFieldInsert(record, reclen, source) > 0) {
+            ++count;
+        }
         while ((unsigned char)*source >= 0x20) {
             source++;
         }
