@@ -35,7 +35,7 @@ struct tParticleEmitter {
                      const t4Vector& range2);
     void setForce(const t4Vector& force) { Force = force / Damp / Damp; }
     // Advances a random seed with the VU0 R register.
-    static void nextRand(float& seed);
+    static float nextRand(float& seed); // returns the new seed (left in $f0)
 
     /* 0x00 */ int NumParticles;
     /* 0x04 */ int NumBlur;
