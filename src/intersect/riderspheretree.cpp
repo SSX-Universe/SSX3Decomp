@@ -3,6 +3,9 @@
 #include "realmem.h"
 #include "eamath.h"
 
+bool gIsBoxSphereInt(const t3Vector& bMin, const t3Vector& bMax, const t4Vector& cen, float rad, t4Vector& ipos,
+                     t4Vector& inorm, float& depth);
+
 INCLUDE_ASM("intersect/riderspheretree", __16cRiderSphereTree);
 #ifdef SKIP_ASM
 cRiderSphereTree::cRiderSphereTree()
@@ -247,3 +250,32 @@ INCLUDE_ASM("intersect/riderspheretree", IsTriCollision__16cRiderSphereTreeRC8t4
 INCLUDE_ASM("intersect/riderspheretree", Is2SidedTriCollision__16cRiderSphereTreeRC8t4VectorN31R8t4VectorT5);
 
 INCLUDE_ASM("intersect/riderspheretree", IsBoxCollision__16cRiderSphereTreeRC8t3VectorT1R8t4VectorT3);
+#ifdef SKIP_ASM
+// Tests the box against the bounding sphere, then once more for each active sphere (retail passes the bounding
+// sphere again each time), keeping the deepest hit.
+bool cRiderSphereTree::IsBoxCollision(const t3Vector& bMin, const t3Vector& bMax, t4Vector& overlap, t4Vector& ipos)
+{
+    t4Vector position;
+    t4Vector normal;
+    float depth;
+    if (!gIsBoxSphereInt(bMin, bMax, boundCen, boundRad, position, normal, depth)) {
+        return false;
+    }
+    if (sphMask == 0) {
+        overlap = normal * depth;
+        ipos = position;
+        return true;
+    }
+    float best = -1.0f;
+    for (int i = 0; i < listLen; i++) {
+        if (sphMask & (1 << i)) {
+            if (gIsBoxSphereInt(bMin, bMax, boundCen, boundRad, position, normal, depth) && depth > best) {
+                overlap = normal * depth;
+                ipos = position;
+                best = depth;
+            }
+        }
+    }
+    return best != -1.0f;
+}
+#endif
