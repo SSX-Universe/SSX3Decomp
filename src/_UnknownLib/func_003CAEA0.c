@@ -23,7 +23,7 @@ typedef struct {
 int func_003CAB28(int n, unsigned char** data, float* err, float ratio);
 
 // Works out, without producing anything, how many samples the next `wanted` output samples would take
-// (name unknown).
+// (stretchframesneeded in DevvyDont's decomp; name kept func_). 86.3%: see docs/problematic_functions.md.
 int func_003CAEA0(tUnknown003CAEA0* self, int wanted)
 {
     tUnknownCursor cursor;
@@ -55,12 +55,12 @@ int func_003CAEA0(tUnknown003CAEA0* self, int wanted)
                     block = limit * 2;
                     used = block + step;
                 }
-                available -= block;
                 total += block;
-                if (used < wanted) {
-                    wanted -= used;
-                } else {
+                available -= block;
+                if (used >= wanted) {
                     wanted = 0;
+                } else {
+                    wanted -= used;
                 }
             } while (wanted > 0 && available >= limit);
         }
