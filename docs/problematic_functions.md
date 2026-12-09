@@ -1660,3 +1660,13 @@ in lib/spch, but only when it reaches MATCH. Functions that already match withou
 | _Unknown/func_0016F068 | `cCTBoundObjBox::limitPoint(t4Vector&)` | 96.62% | equivalent | Same logic as the PSP twin and DevvyDont (into the box frame by -Heading/-Roll/-Pitch and -Pos, clamp to the faces at +-Scale along the static X/Y/Z axis table, back out by Pos/Pitch/Roll/Heading, w = 1). Retail keeps one matrix and spills the point argument to the stack (holding the Z-axis address in s5); with one matrix ours keeps the point in s5 instead and CSEs the matrix row addresses (95.35%). A second matrix for the way back gives retail spill but a 0x40-larger frame, so the stack offsets differ (96.62%). Tried: t4Matrix::Identity assignment, block-scoped matrices (94.59%), a result temp, explicit negated components. |
 | _Unknown/func_002AE138 | `func_002AE138__FP18tUnknownPathPlayer` | 85.00% | equivalent | Same stores (memset 0x70, then +0x65 = 1, +0x8, +0x0, +0x4, +0x66 and +0x5C = -1). Retail stores +0x5C last, ours schedules it right after the +0x65 store (the statement order only moves the others). Tried: every statement order tried (11 orders), the +0x5C member as unsigned, a pointer, long and float. |
 | _UnknownLib/func_003D5330 | `func_003D5330` | 95.74% | equivalent | Counts the non-zero entries of the 24-entry table of each in-use slot of D_00517644[4] selected by a mask bit. Identical instruction sequence; only the registers of the four hoisted loop constants differ (retail: base+0x24 in t1, 0x1000000 in t4, 0x928 in t3 and t2; ours allocates them one register lower in a different order). Tried: slot pointer local, entry pointer local, (1 << (i + 24)), count += 1, declaration order, merged condition. |
+
+## render/irradiance: cIrradiance::func_00389CB8 (99.69%)
+
+- Ported from DevvyDont addSunTerm in our names (setIdentity/translate/preRotate/transpose, `frame * axisSwap`,
+  the lobe as a local cIrradiance with func_00389840 and func_00389620 as members).
+- The only gap is `frame.translate(eye)`: retail reads and writes the matrix rows through s4 (`0x0(s4)`..
+  `0x30(s4)`), ours through `0x120(sp)`... because `t4Matrix::translate` passes the rows as "m" operands, which
+  cLookAtChaseAlgorithm::calcPose needs. A register-based ("r"(this)) translate would match here.
+- Tried: a pointer to the frame (99.13%: only row 0 goes through the register), setIdentity instead of copying
+  Identity (same 99.69%).

@@ -196,7 +196,7 @@ cIrradiance& cIrradiance::operator*(float scale)
 }
 #endif
 
-INCLUDE_ASM("render/irradiance", func_00389840);
+INCLUDE_ASM("render/irradiance", func_00389840__11cIrradianceRC8t3Matrixii);
 
 INCLUDE_ASM("render/irradiance", func_00389C38__11cIrradiancePC8t4Vector);
 #ifdef SKIP_ASM
@@ -214,6 +214,59 @@ void cIrradiance::func_00389C38(const t4Vector* pos)
 #endif
 
 INCLUDE_ASM("render/irradiance", func_00389CB8__11cIrradiancePC8t4Vectorf);
+#ifdef SKIP_ASM
+// Adds a sun term to the fourth components: a fixed lobe turned towards pos as seen from the camera, scaled by
+// scale (DevvyDont: addSunTerm).
+void cIrradiance::func_00389CB8(const t4Vector* pos, float scale)
+{
+    cIrradiance lobe;
+    lobe.Data[0][3] = 0.495416f;
+    lobe.Data[1][3] = 0.0f;
+    lobe.Data[2][3] = -0.0f;
+    lobe.Data[3][3] = -1.48625f;
+    lobe.Data[4][3] = 0.0f;
+    lobe.Data[5][3] = 0.0f;
+    lobe.Data[6][3] = 0.0f;
+    lobe.Data[7][3] = 0.20466559f;
+    lobe.Data[8][3] = 0.0f;
+    lobe.Data[9][3] = 0.0f;
+    t4Matrix view = D_004A5B80->GetView();
+    t4Vector eye = -view.getOffset();
+    view.transpose();
+    eye = view * eye;
+    eye.w = 1.0f;
+    t4Vector dir = !(*pos - eye);
+    float z = dir.z;
+    dir.z = 0.0f;
+    float length = ~dir;
+    float elevation = -EA::Math::fATan(z / length);
+    float azimuth;
+    if (0.0f < length) {
+        float norms = EA::Math::fSqrt((dir * dir) * (t4Vector::XAxis * t4Vector::XAxis));
+        if (norms < 0.001f) {
+            azimuth = 0.0f;
+        } else {
+            azimuth = EA::Math::fACos(bracket(-1.0f, (dir * t4Vector::XAxis) / norms, 1.0f));
+        }
+        if (dir.y < 0.0f) {
+            azimuth = 6.2831855f - azimuth;
+        }
+    } else {
+        azimuth = 0.0f;
+    }
+    t4Matrix frame = t4Matrix::Identity;
+    frame.translate(eye);
+    frame.preRotate(t4Vector::YAxis, -elevation);
+    frame.preRotate(t4Vector::ZAxis, -azimuth);
+    frame.transpose();
+    static t4Matrix axisSwap(0.0f, -1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f,
+                             1.0f);
+    t4Matrix basis = frame * axisSwap;
+    t3Matrix rotation = basis.as3Matrix();
+    lobe.func_00389840(rotation, 3, 3);
+    func_00389620(lobe, scale * 0.75000656f);
+}
+#endif
 
 INCLUDE_ASM("render/irradiance", func_0038A530__FRC8t3VectorR8t4VectorPC12tLightRecordPfN23);
 #ifdef SKIP_ASM
