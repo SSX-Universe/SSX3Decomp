@@ -7316,6 +7316,7 @@ SetMode__9cSoundSys14eSOUNDDEF_MODE = 0x002ADF80; //type:func
 func_002ADFB0__Fi = 0x002ADFB0; //type:func
 func_002AE000 = 0x002AE000; //type:func
 func_002AE020 = 0x002AE020; //type:func
+func_002AE138__FP18tUnknownPathPlayer = 0x002AE138; //type:func
 func_002AE230__Fii = 0x002AE230; //type:func
 func_002AE478__Fii = 0x002AE478; //type:func
 func_002AEBD0__Fi = 0x002AEBD0; //type:func
