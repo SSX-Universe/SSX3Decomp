@@ -5,6 +5,8 @@
 #include "common.h"
 #include "render/shadow.h"
 #include "visualfx/avalanche.h"
+#include "render/graphicsman.h"
+#include "util/menu.h"
 
 // The settings of the effects defined in this file (PSP names), in retail .sdata order.
 int cShadow::m_Enable = 1;
@@ -96,4 +98,37 @@ cSimpleTube::~cSimpleTube() {
 #endif
 
 INCLUDE_ASM("render/tube", render__11cSimpleTube);
+#ifdef SKIP_ASM
+// Draws the tube as two strips, one each side of the path, then the path itself as a line.
+// 93.1%: stack slots and registers differ, see docs/problematic_functions.md.
+void cSimpleTube::render()
+{
+    if (Enable()) {
+        t4Vector axis = !(m_positions[m_numSegments] - m_positions[0]);
+        t4Vector right = (!(axis % t4Vector::ZAxis)) * ScaleWidth();
+        t4Vector left = right * -1.0f;
+        right -= t4Vector::ZAxis * ScaleHeight();
+        left -= t4Vector::ZAxis * ScaleHeight();
+        int i;
+        for (i = 0; i < m_numSegments + 1; i++) {
+            m_vertices[i * 2].p = m_positions[i] + left;
+            m_vertices[i * 2 + 1].p = m_positions[i];
+            m_vertices[(m_numSegments + i) * 2 + 4].p = m_positions[i];
+            m_vertices[(m_numSegments + i) * 2 + 5].p = m_positions[i] + right;
+        }
+        m_vertices[m_numSegments * 2 + 2] = m_vertices[m_numSegments * 2 + 1];
+        m_vertices[m_numSegments * 2 + 3] = m_vertices[m_numSegments * 2 + 4];
+
+        cGraphicsMan* graphics = D_004A5B80;
+        graphics->PushDrawState();
+        graphics->SetDefaultDrawState();
+        graphics->UnknownVirtual71((m_numSegments + 1) * 4 + 2, reinterpret_cast<tUnknownMenuVertex*>(m_vertices), 0);
+        for (i = 0; i < m_numSegments + 1; i++) {
+            m_vertices[i].p = m_positions[i];
+        }
+        graphics->RenderLineStrip(m_numSegments + 1, reinterpret_cast<tUnknownMenuVertex*>(m_vertices), 0);
+        graphics->PopDrawState();
+    }
+}
+#endif
 
