@@ -11,6 +11,23 @@ char D_004A3EA8[] = "dev9x:";
 #endif
 
 INCLUDE_ASM("_Unknown/tUnknownIopLoader", func_00319690__17tUnknownIopLoaderPcPCc);
+#ifdef SKIP_ASM
+#include <string.h>
+#include <stdio.h>
+
+// Builds a module's full path: a name with a device prefix ("host0:...") is used as is, anything else goes in
+// the modules folder with the ISO 9660 version suffix.
+void tUnknownIopLoader::func_00319690(char* path, const char* name)
+{
+    if (strchr(name, ':')) {
+        strcpy(path, name);
+    } else {
+        char folder[256];
+        func_00319660(folder);
+        sprintf(path, "%s%s%s", folder, name, ";1");
+    }
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tUnknownIopLoader", func_00319718__17tUnknownIopLoaderPCciiT1);
 #ifdef SKIP_ASM
