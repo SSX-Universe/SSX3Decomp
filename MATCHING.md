@@ -11,12 +11,12 @@ Snapshot as of 2026-12-10.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 13,004 | 92.46% |
+| Matching | 13,009 | 92.49% |
 | Partial | 408 | 2.90% |
-| Not started | 653 | 4.64% |
+| Not started | 648 | 4.61% |
 | **Total** | **14,065** | |
 
-Code matched: 2,230,840 of 3,138,796 bytes (71.07%).
+Code matched: 2,230,880 of 3,138,796 bytes (71.07%).
 
 Not counted above: 1,041 functions (194,708 bytes) in asm segments with no source file. They are the Sony SDK libraries, the toolchain's libc and libgcc, and hand-written assembly, which stay asm (see the roadmap in AGENTS.md).
 
@@ -778,6 +778,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_001DC978` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001DC980` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001DCCB0` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_001DCCC0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001DD778` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001E02C8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001E12F0` | 0 | 1 | 0 | 1 |
@@ -810,6 +811,8 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_00212680` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002126C0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00212728` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_0021CB90` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_0021CB98` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002212C0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00222428` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0023C770` | 1 | 0 | 0 | 1 |
@@ -926,6 +929,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_002D2948` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002D4060` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002D4080` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_002F0360` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002F7A60` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002F7BC8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002F7EF0` | 1 | 0 | 0 | 1 |
@@ -954,6 +958,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_00316C60` | 0 | 1 | 0 | 1 |
 | `_Unknown/func_00316CC8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00317AE8` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00317D18` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00317D20` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00317D48` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00317FC0` | 1 | 0 | 0 | 1 |
@@ -2599,7 +2604,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_001DCCC0`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cRealFE::getStartState` | Matching | 0.00% | 8 |
 
 ### `_Unknown/func_001DCCC8`
 
@@ -2939,11 +2948,19 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_0021CB90`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `func_0021CB90(int)` | Matching | 99.50% | 8 |
 
 ### `_Unknown/func_0021CB98`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `func_0021CB98()` | Matching | 99.50% | 8 |
 
 ### `_Unknown/func_0021F9B0`
 
@@ -4247,7 +4264,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_002F0360`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `AIVisualEffectsMan()` | Matching | 99.50% | 8 |
 
 ### `_Unknown/func_002F5148`
 
@@ -4607,7 +4628,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_00317D18`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `bxGetOutputChannels()` | Matching | 99.50% | 8 |
 
 ### `_Unknown/func_00317D20`
 
