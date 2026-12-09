@@ -7890,6 +7890,7 @@ func_002C28A0__Fv = 0x002C28A0; //type:func
 func_002C28C0__FPCcii = 0x002C28C0; //type:func
 func_002C28F8__FPv = 0x002C28F8; //type:func
 func_002C2918__FPvPCvi = 0x002C2918; //type:func
+func_002C29D0__FPFPv_vPvi = 0x002C29D0; //type:func
 func_002C2AA8__FPPv = 0x002C2AA8; //type:func
 func_002C2B08__Fi = 0x002C2B08; //type:func
 func_002C2B28__Fv = 0x002C2B28; //type:func
