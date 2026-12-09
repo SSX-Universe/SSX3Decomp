@@ -65,7 +65,7 @@ struct CODEC {
     static void operator delete(void* ptr);
 
     virtual ~CODEC();
-    virtual void Init() = 0;
+    virtual int Init(DECODER* decoder, CHUNK* chunk) = 0; // the decoder passes itself and its first chunk
     virtual void GetFrame() = 0;
     virtual void GetCurrentFrameNumber() = 0;
     virtual void GetFrameRate() = 0;
@@ -100,6 +100,8 @@ struct DECODER {
     void ReleaseChunk(CHUNK* chunk); // hands the chunk back through m_IData's release callback
     CODEC_IDATA* GetCodecIData();
     bool HasCodec(); // whether m_codec is set
+    // Sets the codec and the first chunk it reads, then starts the codec on this decoder.
+    int ChooseCodec(CODEC* codec, CHUNK* chunk);
 
     /* 0x00 */ CHUNK* m_FirstChunk;
     /* 0x04 */ CODEC_IDATA m_IData;
