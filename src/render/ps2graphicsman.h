@@ -118,6 +118,8 @@ public:
     int WaitVSync();
     // Unnamed: does the actual page flip; PageFlip passes true as the second argument.
     void func_00382AF0(bool flag, bool unknownFlag);
+    // Unnamed (devvy: InitCharMatrices): starts a character model batch by sending the irradiance (0x6BB0) to VU1.
+    void func_00396B40(float scale);
     int GetCurrentField(); // the field being displayed (the GS status register's FIELD bit)
     // Names from the PSP build, placed by the retail vtable (0x00493260); see the .cpp.
     const char* GetDisplayModeName(int mode);
