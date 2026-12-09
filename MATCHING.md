@@ -11,12 +11,12 @@ Snapshot as of 2026-12-10.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 13,072 | 92.94% |
+| Matching | 13,073 | 92.95% |
 | Partial | 409 | 2.91% |
-| Not started | 584 | 4.15% |
+| Not started | 583 | 4.15% |
 | **Total** | **14,065** | |
 
-Code matched: 2,233,576 of 3,138,796 bytes (71.16%).
+Code matched: 2,233,712 of 3,138,796 bytes (71.16%).
 
 Not counted above: 1,041 functions (194,708 bytes) in asm segments with no source file. They are the Sony SDK libraries, the toolchain's libc and libgcc, and hand-written assembly, which stay asm (see the roadmap in AGENTS.md).
 
@@ -416,6 +416,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `visualfx/transitions` | 8 | 0 | 1 | 9 |
 | `wscript/wscriptmission` | 8 | 0 | 0 | 8 |
 | `_Unknown/cBXLoadIndicator` | 6 | 1 | 0 | 7 |
+| `_Unknown/tUnknownIopLoader` | 7 | 0 | 2 | 9 |
 | `ai/aigroup` | 7 | 0 | 0 | 7 |
 | `ai/control/handplantcontrol` | 6 | 1 | 0 | 7 |
 | `fe/ovstateautosave` | 7 | 0 | 0 | 7 |
@@ -444,7 +445,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `visualfx/boltonfx` | 7 | 0 | 0 | 7 |
 | `_Unknown/cOVStateHUD1P` | 5 | 1 | 3 | 9 |
 | `_Unknown/cOVState_TOPTIMES` | 6 | 0 | 0 | 6 |
-| `_Unknown/tUnknownIopLoader` | 6 | 0 | 3 | 9 |
 | `bx/hashname` | 6 | 0 | 0 | 6 |
 | `bx/memblockman` | 6 | 0 | 0 | 6 |
 | `bx/memman` | 6 | 0 | 0 | 6 |
@@ -6426,13 +6426,14 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/tUnknownIopLoader`
 
-6 matching, 0 partial, 3 not started (9 total)
+7 matching, 0 partial, 2 not started (9 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `tUnknownIopLoader::func_00319690(char *, char const *)` | Matching | 100.00% | 136 |
 | `tUnknownIopLoader::func_00319718(char const *, int, int, char const *)` | Matching | 100.00% | 120 |
+| `func_003198A0` | Matching | 100.00% | 112 |
 | `func_00319820` | Matching | 99.69% | 128 |
-| `func_003198A0` | Matching | 99.46% | 112 |
 | `tUnknownIopLoader::func_003197D0` | Matching | 99.08% | 48 |
 | `tUnknownIopLoader::func_00319790(int)` | Matching | 93.75% | 64 |
 | `tUnknownIopLoader::func_00319800` | Matching | 87.50% | 32 |
