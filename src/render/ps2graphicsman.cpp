@@ -2266,18 +2266,17 @@ cLineBuilder::~cLineBuilder()
 INCLUDE_ASM("render/ps2graphicsman", func_00384FD0__12cLineBuilderRC18tUnknownLineVertexRC8t4Vector);
 #ifdef SKIP_ASM
 // RGBAQ, ST and XYZ for one vertex (pos.w is Q).
-// 81.6%: S reaches the packet through mfc1, not the stack (see docs/problematic_functions.md).
 void cLineBuilder::func_00384FD0(const tUnknownLineVertex& vertex, const t4Vector& pos)
 {
     mpUncached[0] = vertex.R | (unsigned long)vertex.G << 8 | (unsigned long)vertex.B << 16 |
                     (unsigned long)vertex.A << 24 | (unsigned long)*(const int*)&pos.w << 32;
     union {
         float f;
-        unsigned int i;
-    } t;
-    float s = vertex.U * pos.w;
-    t.f = vertex.V * pos.w;
-    mpUncached[1] = *(unsigned int*)&s | (unsigned long)t.i << 32;
+        int i;
+    } us, ut;
+    us.f = vertex.U * pos.w;
+    ut.f = vertex.V * pos.w;
+    mpUncached[1] = (unsigned long)us.i | ((unsigned long)ut.i << 32);
     mpUncached[2] = (int)pos.x | (unsigned long)(int)pos.y << 16 | (unsigned long)(int)(pos.z * pos.w) << 32;
     mpUncached += 3;
     Unknown10++;
