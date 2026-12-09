@@ -3,7 +3,7 @@
 INCLUDE_ASM("_UnknownLib/func_003D6378", func_003D6378);
 #ifdef SKIP_ASM
 extern int D_0044F438[]; // the tick counter (first word)
-int func_002AF428(int voice);
+int func_002AF428(int voice) __asm__("func_002AF428__Fi"); // a C++ function (mangled name)
 
 // Starts a volume ramp on a path voice from its current volume (func_002AF428) to the target (name unknown).
 void func_003D6378(char* self, int target, int flag)
