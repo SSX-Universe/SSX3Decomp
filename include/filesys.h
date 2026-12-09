@@ -24,8 +24,8 @@ typedef struct FILESYSOPTS {
     /* 0x20 */ int Unknown20;
 } FILESYSOPTS;
 
-// The file system's options (unnamed in the PSP map; its global is at 0x503E78 there).
-extern FILESYSOPTS D_00450C10;
+// The file system's options (the PSP's gFileSysOpts, 0x503E78 in its DWARF data).
+extern FILESYSOPTS gFileSysOpts;
 
 #ifdef __cplusplus
 extern "C" {
@@ -256,8 +256,8 @@ int func_003E4648(int fd, void* data, int offset, int size);
 
 // The file devices that can be used (FILEDEV_init sets bit 1 for the host and bit 0 for the disc) and the one in
 // use (1 for the disc, 2 for the host). Unnamed globals (the PSP keeps the same pair).
-extern int D_00450C48;
-extern int D_00450C44;
+extern int availablefilesystems;
+extern int currentfilesystem;
 // The host read FILEDEV_readreq queues for the sync task FILEDEV_readexec (the struct's name is unknown).
 typedef struct tUnknownFileDevReadReq {
     /* 0x00 */ int Unknown00; // 1 while a read is pending

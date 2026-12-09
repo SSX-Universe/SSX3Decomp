@@ -15032,14 +15032,14 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cBENetworkInterface::setPassword(char const *)` | Matching | 0.00% | 32 |
 | `cBENetworkInterface::getPassword(void) const` | Matching | 0.00% | 16 |
 | `cBENetworkInterface::setNetworkActive(bool)` | Matching | 0.00% | 16 |
-| `cBENetworkInterface::func_0015C3D8(int)` | Matching | 0.00% | 16 |
-| `cBENetworkInterface::func_0015C3E8(void) const` | Matching | 0.00% | 16 |
-| `cBENetworkInterface::func_0015C3F8(int)` | Matching | 0.00% | 16 |
-| `cBENetworkInterface::func_0015C408(void) const` | Matching | 0.00% | 16 |
-| `cBENetworkInterface::func_0015C418(tUnknownNetworkRecord const &)` | Matching | 0.00% | 184 |
-| `cBENetworkInterface::func_0015C4D0(void) const` | Matching | 0.00% | 16 |
-| `cBENetworkInterface::func_0015C4E0(tUnknownNetworkRecord const &)` | Matching | 0.00% | 184 |
-| `cBENetworkInterface::func_0015C598(void) const` | Matching | 0.00% | 16 |
+| `cBENetworkInterface::setMyCharacterID(int)` | Matching | 0.00% | 16 |
+| `cBENetworkInterface::getMyCharacterID(void) const` | Matching | 0.00% | 16 |
+| `cBENetworkInterface::setOpponentCharacterID(int)` | Matching | 0.00% | 16 |
+| `cBENetworkInterface::getOpponentCharacterID(void) const` | Matching | 0.00% | 16 |
+| `cBENetworkInterface::setMyStats(tRiderStats const &)` | Matching | 0.00% | 184 |
+| `cBENetworkInterface::getMyStats(void) const` | Matching | 0.00% | 16 |
+| `cBENetworkInterface::setOpponentStats(tRiderStats const &)` | Matching | 0.00% | 184 |
+| `cBENetworkInterface::getOpponentStats(void) const` | Matching | 0.00% | 16 |
 | `cBENetworkInterface::func_0015C5A8` | Matching | 0.00% | 16 |
 | `cBENetworkInterface::func_0015C5B8` | Matching | 0.00% | 16 |
 | `cBENetworkInterface::setOpponentAttributes(unsigned char const *)` | Matching | 0.00% | 56 |
@@ -21677,17 +21677,17 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `queueadd(REQUESTQUEUE*, REQUESTSTRUCTtag*)` | Matching | 100.00% | 104 |
 | `newrequestid(REQUESTSTRUCTtag*)` | Matching | 100.00% | 48 |
-| `releaserequest(REQUESTSTRUCTtag*)` | Matching | 100.00% | 104 |
 | `finishrequest(REQUESTSTRUCTtag*)` | Matching | 100.00% | 144 |
 | `loadfileopencallback(int, int, void*)` | Matching | 100.00% | 256 |
 | `ASYNCFILE_getstatus` | Matching | 100.00% | 88 |
 | `ASYNCFILE_release` | Matching | 100.00% | 280 |
+| `releaserequest(REQUESTSTRUCTtag*)` | Matching | 99.62% | 104 |
 | `ASYNCFILE_restore` | Matching | 98.61% | 288 |
 | `loadfilereadcallback(int, int, void*)` | Matching | 98.33% | 240 |
 | `ASYNCFILE_init` | Matching | 98.28% | 232 |
+| `loadfilesizecallback(int, int, void*)` | Matching | 98.21% | 224 |
 | `func_003DF808(int, int, void*, int)` | Matching | 98.21% | 224 |
 | `ASYNCFILE_cancel` | Matching | 98.21% | 224 |
-| `loadfilesizecallback(int, int, void*)` | Matching | 98.04% | 224 |
 | `func_003DF3C0(int, int, void*)` | Matching | 98.00% | 200 |
 | `ASYNCFILE_loadat` | Matching | 97.92% | 192 |
 | `ASYNCFILE_load` | Matching | 97.83% | 184 |

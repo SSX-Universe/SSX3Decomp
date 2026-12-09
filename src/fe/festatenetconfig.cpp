@@ -58,7 +58,7 @@ extern const char* D_004A1A68;
 extern const char* D_004A1A6C;
 extern char D_004A1390[]; // an empty string
 extern const char D_004A12C0[]; // "%d"
-extern const char D_004A1B98[]; // "%d: "
+extern char D_004A1B98[]; // "%d: "
 extern const char* D_004A1B90[2]; // the netconfig path of each memory card slot
 extern const char* D_004A1B7C;
 extern const char D_004A19F8[]; // "%s%s"
@@ -114,6 +114,28 @@ int func_00265CB0(cSharedLoginMan* login);
 void func_001AFA60(cUIScreen* screen, void* data);
 void func_001AF930(cUIScreen* screen); // blanks the other player's details
 void func_00256088();
+#endif
+
+extern char D_00463EA0[];
+extern char D_004A12B0[];
+extern char D_004A1B88[];
+cMemCard* D_004A1B78 = 0;
+const char* D_004A1B7C = D_00463EA0 + 0x10;
+int D_004A1B80 = 0;
+#ifndef SKIP_ASM
+// This unit's .sdata string literals, for its functions linked from asm.
+char D_004A1B88[] = "mc1:";
+#endif
+const char* D_004A1B90[2] = { D_004A12B0, D_004A1B88 };
+#ifndef SKIP_ASM
+// This unit's .sdata string literals, for its functions linked from asm.
+char D_004A1B98[] = "%d: ";
+char D_004A1BA0[] = "XButton";
+char D_004A1BA8[] = "Footer";
+char D_004A1BB0[] = "Body";
+char D_004A1BB8[] = "Title";
+char D_004A1BC0[] = "short";
+char D_004A1BC8[] = "full";
 #endif
 
 INCLUDE_ASM("fe/festatenetconfig", __17cFEStateNetConfigP9cUIEngine);

@@ -21,19 +21,19 @@ char* FILE_loadpackz(const char* name, int memFlags)
     if (size == 0 || unpackedSize == 0) {
         return file;
     }
-    packed = D_00450C10.malloc(name, size, flags);
+    packed = gFileSysOpts.malloc(name, size, flags);
     if (packed == 0) {
-        D_00450C10.free(file);
+        gFileSysOpts.free(file);
         return 0;
     }
     MEM_copy(packed, file, size);
-    D_00450C10.free(file);
-    result = D_00450C10.malloc(name, unpackedSize, memFlags);
+    gFileSysOpts.free(file);
+    result = gFileSysOpts.malloc(name, unpackedSize, memFlags);
     if (result != 0 && unpackz(packed, result) == 0) {
-        D_00450C10.free(result);
+        gFileSysOpts.free(result);
         result = 0;
     }
-    D_00450C10.free(packed);
+    gFileSysOpts.free(packed);
     // Write back and invalidate the data cache (hand-written in retail).
     asm volatile(".set push\n"
                  ".set noreorder\n"

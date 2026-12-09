@@ -19,12 +19,12 @@ int FILE_loadpackatz(const char* name, void* buffer, int size)
     }
     unpackedSize = unpacksizez(file);
     if (fileSize > 0 && unpackedSize > 0) {
-        unpacked = D_00450C10.malloc(name, unpackedSize, 0x100);
+        unpacked = gFileSysOpts.malloc(name, unpackedSize, 0x100);
         if (unpacked != 0 && unpackz(file, unpacked) == 0) {
-            D_00450C10.free(unpacked);
+            gFileSysOpts.free(unpacked);
             unpacked = 0;
         }
-        D_00450C10.free(file);
+        gFileSysOpts.free(file);
         if (unpacked == 0) {
             return 0;
         }
@@ -35,7 +35,7 @@ int FILE_loadpackatz(const char* name, void* buffer, int size)
         fileSize = size;
     }
     MEM_copy(buffer, file, fileSize);
-    D_00450C10.free(file);
+    gFileSysOpts.free(file);
     // Write back and invalidate the data cache (hand-written in retail).
     asm volatile(".set push\n"
                  ".set noreorder\n"

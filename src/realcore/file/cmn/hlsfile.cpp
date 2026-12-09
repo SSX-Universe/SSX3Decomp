@@ -25,7 +25,6 @@ int loadfileatom(int priority, void* data);
 int loadfileatatom(int priority, void* data);
 int loadfilesizeatom(int priority, void* data);
 // The hook the loads allocate their buffers with: alloc(name, size, flags).
-extern char* (*D_00450C14)(const char* name, int size, int flags);
 
 INCLUDE_ASM("realcore/file/cmn/hlsfile", FILE_exists);
 #ifdef SKIP_ASM
@@ -94,7 +93,7 @@ int loadfileatom(int priority, void* data)
     }
     pri = priority - 1;
     size = FILESYS_sizesync(handle, pri);
-    buffer = D_00450C14(req->name, size, req->flags);
+    buffer = gFileSysOpts.malloc(req->name, size, req->flags);
     if (buffer == 0) {
         FILESYS_closesync(handle, pri);
         return 0;
@@ -145,7 +144,7 @@ int loadfilesizeatom(int priority, void* data)
     }
     pri = priority - 1;
     size = FILESYS_sizesync(handle, pri);
-    buffer = D_00450C14(req->name, size, req->flags);
+    buffer = gFileSysOpts.malloc(req->name, size, req->flags);
     if (buffer == 0) {
         FILESYS_closesync(handle, pri);
         return 0;
@@ -309,24 +308,24 @@ int func_003E1D68(int priority, void* data)
     char* full;
 
     if (FILESYS_opensync(req->name, 1, priority, &handle)) {
-        header = D_00450C10.malloc(req->name, 0xA90, req->parm);
+        header = gFileSysOpts.malloc(req->name, 0xA90, req->parm);
         if (header != 0) {
             FILESYS_readsync(handle, 0, header, 0xA90, priority - 1);
             if (!BIG_typeofheader(header)) {
-                D_00450C10.free(header);
+                gFileSysOpts.free(header);
                 FILESYS_closesync(handle, priority - 1);
                 return 0;
             }
             size = BIG_sizeofheader(header);
             if (size > 0xA90) {
-                full = D_00450C10.malloc(req->name, size, req->parm);
+                full = gFileSysOpts.malloc(req->name, size, req->parm);
                 if (full == 0) {
-                    D_00450C10.free(header);
+                    gFileSysOpts.free(header);
                     FILESYS_closesync(handle, priority - 1);
                     return 0;
                 }
                 MEM_copy(full, header, 0xA90);
-                D_00450C10.free(header);
+                gFileSysOpts.free(header);
                 header = full;
                 FILESYS_readsync(handle, 0xA90, header + 0xA90, size - 0xA90, priority - 1);
             }

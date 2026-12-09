@@ -90,7 +90,7 @@ INCLUDE_ASM("shape/cmn/shpclone", SHAPE_clone);
 SHAPE* SHAPE_clone(const SHAPE* shape)
 {
     int size = SHAPE_clonesize(shape);
-    SHAPE* clone = static_cast<SHAPE*>(D_0044C454[0](SHAPE_longname(shape), size, 0, 0x10, 0x400));
+    SHAPE* clone = static_cast<SHAPE*>(SHAPE_memallocalign[0](SHAPE_longname(shape), size, 0, 0x10, 0x400));
     SHAPE_cloneat(clone, shape);
     return clone;
 }

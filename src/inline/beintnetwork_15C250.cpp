@@ -45,21 +45,21 @@ INCLUDE_ASM("inline/beintnetwork_15C250", getPassword__C19cBENetworkInterface);
 
 INCLUDE_ASM("inline/beintnetwork_15C250", setNetworkActive__19cBENetworkInterfaceb);
 
-INCLUDE_ASM("inline/beintnetwork_15C250", func_0015C3D8__19cBENetworkInterfacei);
+INCLUDE_ASM("inline/beintnetwork_15C250", setMyCharacterID__19cBENetworkInterfacei);
 
-INCLUDE_ASM("inline/beintnetwork_15C250", func_0015C3E8__C19cBENetworkInterface);
+INCLUDE_ASM("inline/beintnetwork_15C250", getMyCharacterID__C19cBENetworkInterface);
 
-INCLUDE_ASM("inline/beintnetwork_15C250", func_0015C3F8__19cBENetworkInterfacei);
+INCLUDE_ASM("inline/beintnetwork_15C250", setOpponentCharacterID__19cBENetworkInterfacei);
 
-INCLUDE_ASM("inline/beintnetwork_15C250", func_0015C408__C19cBENetworkInterface);
+INCLUDE_ASM("inline/beintnetwork_15C250", getOpponentCharacterID__C19cBENetworkInterface);
 
-INCLUDE_ASM("inline/beintnetwork_15C250", func_0015C418__19cBENetworkInterfaceRC21tUnknownNetworkRecord);
+INCLUDE_ASM("inline/beintnetwork_15C250", setMyStats__19cBENetworkInterfaceRC11tRiderStats);
 
-INCLUDE_ASM("inline/beintnetwork_15C250", func_0015C4D0__C19cBENetworkInterface);
+INCLUDE_ASM("inline/beintnetwork_15C250", getMyStats__C19cBENetworkInterface);
 
-INCLUDE_ASM("inline/beintnetwork_15C250", func_0015C4E0__19cBENetworkInterfaceRC21tUnknownNetworkRecord);
+INCLUDE_ASM("inline/beintnetwork_15C250", setOpponentStats__19cBENetworkInterfaceRC11tRiderStats);
 
-INCLUDE_ASM("inline/beintnetwork_15C250", func_0015C598__C19cBENetworkInterface);
+INCLUDE_ASM("inline/beintnetwork_15C250", getOpponentStats__C19cBENetworkInterface);
 
 INCLUDE_ASM("inline/beintnetwork_15C250", func_0015C5A8__19cBENetworkInterface);
 

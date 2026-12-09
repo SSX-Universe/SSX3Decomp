@@ -34,9 +34,9 @@
 // "data/worlds/" (retail rodata, shared with other functions here).
 extern const char D_0045CE20[];
 // ".big", in retail small data (shared, so not a literal here).
-extern const char D_004A1298[];
+extern char D_004A1298[];
 // "mc0:", in retail small data.
-extern const char D_004A12B0[];
+extern char D_004A12B0[];
 // The board names the debug menu shows (one on the PS2), indexed by CurrentHomo.
 extern const char* D_004A12E0[1];
 // Unnamed functions of the comm system (0x256088 is also called by cFEStateNetConfig).
@@ -55,6 +55,38 @@ static inline bool isFileChar(char c)
     return (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') || (c >= '0' && c <= '9') || c == '_' || c == '.' ||
            c == '-' || c == '/';
 }
+#endif
+
+extern char D_004A12B8[];
+#ifndef SKIP_ASM
+// This unit's .sdata string literals, for its functions linked from asm.
+char D_004A1290[] = "BAM";
+char D_004A1298[] = ".big";
+char D_004A12A0[] = "BackTID";
+char D_004A12A8[] = "back";
+char D_004A12B0[] = "mc0:";
+char D_004A12B8[] = "Board";
+char D_004A12C0[] = "%d";
+char D_004A12C8[] = "%s (%s)";
+char D_004A12D0[] = "Track: ";
+char D_004A12D8[] = "Board: ";
+#endif
+const char* D_004A12E0[1] = { D_004A12B8 };
+#ifndef SKIP_ASM
+// This unit's .sdata string literals, for its functions linked from asm.
+char D_004A12E8[] = "HDTV: ";
+char D_004A12F0[] = "%s";
+char D_004A12F8[] = "Host";
+char D_004A1300[] = "Join";
+char D_004A1308[] = "NetGui";
+char D_004A1310[] = "DNAS";
+char D_004A1318[] = "Lobby";
+char D_004A1320[] = "A.West";
+char D_004A1328[] = "Game:";
+char D_004A1330[] = "Client";
+char D_004A1338[] = "Seed:";
+char D_004A1340[] = "part";
+char D_004A1348[] = "menu";
 #endif
 
 INCLUDE_ASM("fe/debugfe", testWCBAMStartLocation__13cTrackFileMan13eBELocationID);

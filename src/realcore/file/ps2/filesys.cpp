@@ -22,7 +22,7 @@ INCLUDE_ASM("realcore/file/ps2/filesys", FILESYS_init);
 int FILESYS_init(int handles, int names, int ops)
 {
     if (D_00519AB0.Unknown00 == 0) {
-        D_00519AE8[0] = D_00450C10.malloc(D_00495D28, FILESYS_overhead(handles, names, ops), 0x100);
+        D_00519AE8[0] = gFileSysOpts.malloc(D_00495D28, FILESYS_overhead(handles, names, ops), 0x100);
         return FILESYS_initadr(handles, names, ops, D_00519AE8[0]);
     }
     return 0;
@@ -96,13 +96,13 @@ void FILESYS_restore()
 
     func_003E44B0();
     for (big = D_00519AB0.Unknown34; big != 0; big = big->next) {
-        D_00450C10.free(big->header);
+        gFileSysOpts.free(big->header);
         FILESYS_closesync(big->handle->info.fh, 0);
     }
     MUTEX_destroy(&D_00519AB0.Unknown14);
     MEM_clear(&D_00519AB0, sizeof(D_00519AB0));
     if (D_00519AE8[0] != 0) {
-        D_00450C10.free(D_00519AE8[0]);
+        gFileSysOpts.free(D_00519AE8[0]);
         D_00519AE8[0] = 0;
     }
 }
@@ -467,13 +467,13 @@ void iFILE_addbigreadcallback(int op, int result, void* userdata)
     big->fop->handle = big->handle = fop->handle;
     FILESYS_completeop(op);
     if (!BIG_typeofheader(big->header)) {
-        D_00450C10.free(big->header);
+        gFileSysOpts.free(big->header);
     }
     size = BIG_sizeofheader(big->header);
     if (size > big->headersize) {
-        D_00450C10.free(big->header);
+        gFileSysOpts.free(big->header);
         big->headersize = size;
-        big->header = D_00450C10.malloc(D_00495D68, size, big->memflags);
+        big->header = gFileSysOpts.malloc(D_00495D68, size, big->memflags);
         op = FILESYS_read(reinterpret_cast<int>(big->handle), 0, big->header, size, priority, big);
         FILESYS_callbackop(op, iFILE_addbigreadcallback);
     } else {
@@ -523,11 +523,11 @@ int FILESYS_addbig(const char* name, int memFlags, int priority, void* userdata)
         }
         big = big->next;
     }
-    big = reinterpret_cast<FILEBIG_def*>(D_00450C10.malloc(name, sizeof(FILEBIG_def), memFlags));
+    big = reinterpret_cast<FILEBIG_def*>(gFileSysOpts.malloc(name, sizeof(FILEBIG_def), memFlags));
     big->fop = fop;
     big->headersize = 0x800;
     big->memflags = memFlags;
-    big->header = D_00450C10.malloc(D_00495D68, 0x800, memFlags);
+    big->header = gFileSysOpts.malloc(D_00495D68, 0x800, memFlags);
     FILESYS_callbackop(FILESYS_open(name, 1, priority, big), iFILE_addbigopencallback);
     return fop->op.id;
 }
@@ -580,8 +580,8 @@ int FILESYS_delbig(int handle, int priority, void* userdata)
     } else {
         D_00519AB0.Unknown34 = D_00519AB0.Unknown34->next;
     }
-    D_00450C10.free(big->header);
-    D_00450C10.free(big);
+    gFileSysOpts.free(big->header);
+    gFileSysOpts.free(big);
     FILESYS_callbackop(FILESYS_close(handle, priority, fop), iFILE_delbigclosecallback);
     return fop->op.id;
 }
@@ -622,16 +622,16 @@ void func_003DDE78(const char* path)
     int length = strlen(D_00450C50[0]);
 
     if (strncmp(path, D_00450C08[0], 3) == 0) {
-        if ((D_00450C48 & 3) == 2) {
+        if ((availablefilesystems & 3) == 2) {
             return;
         }
-        D_00450C44 = 1;
+        currentfilesystem = 1;
         path += 3;
     } else if (strncmp(path, D_00450C50[0], length) == 0) {
-        if (!(D_00450C48 & 2)) {
+        if (!(availablefilesystems & 2)) {
             return;
         }
-        D_00450C44 = 2;
+        currentfilesystem = 2;
         path += length;
     }
     strcpy(D_00519AF0, path);

@@ -185,7 +185,7 @@ void* SHAPE_create(int width, int height, int bpc, int clutBpc, int levels, int 
     if (size != 0) {
         char name[16];
         sprintf(name, "SHP%dx%dx%d", width, height, bpc);
-        shape = D_0044C454[0](name, size, 0, 0x10, flags);
+        shape = SHAPE_memallocalign[0](name, size, 0, 0x10, flags);
         if (shape != 0) {
             SHAPE_createat(shape, width, height, bpc, clutBpc, levels, extraSize1, extraSize2);
         }

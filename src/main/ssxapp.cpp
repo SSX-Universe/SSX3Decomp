@@ -52,7 +52,64 @@ extern void* D_004A28AC;
 // The load icon's embedded shape file.
 extern char D_0047AB40[];
 // "load", in retail small data (shared, so not a literal here).
-extern const char D_004A28B0[];
+extern char D_004A28B0[];
+
+extern char D_0047A888[];
+#ifndef SKIP_ASM
+// This unit's .sdata string literals, for its functions linked from asm.
+char D_004A28B0[] = "load";
+char D_004A28B8[] = "Spin";
+char D_004A28C0[] = "Flip";
+char D_004A28C8[] = "Tweak";
+char D_004A28D0[] = "Trick1";
+char D_004A28D8[] = "Trick2";
+char D_004A28E0[] = "Trick3";
+char D_004A28E8[] = "Trick4";
+char D_004A28F0[] = "Trick5";
+char D_004A28F8[] = "Trick6";
+char D_004A2900[] = "Trick7";
+char D_004A2908[] = "Trick8";
+char D_004A2910[] = "Trick9";
+char D_004A2918[] = "Trick10";
+char D_004A2920[] = "Trick11";
+char D_004A2928[] = "Trick12";
+char D_004A2930[] = "Trick13";
+char D_004A2938[] = "Trick14";
+char D_004A2940[] = "Trick15";
+char D_004A2948[] = "MenuKey";
+char D_004A2950[] = "MenuUp";
+char D_004A2958[] = "NISSkip";
+char D_004A2960[] = "UIStart";
+char D_004A2968[] = "UIUp";
+char D_004A2970[] = "UIDown";
+char D_004A2978[] = "UILeft";
+char D_004A2980[] = "UIRight";
+char D_004A2988[] = "UIUp2";
+char D_004A2990[] = "UIDown2";
+char D_004A2998[] = "UILeft2";
+char D_004A29A0[] = "UINext";
+char D_004A29A8[] = "UIMisc";
+char D_004A29B0[] = "track";
+char D_004A29B8[] = "realfe";
+char D_004A29C0[] = "nohud";
+#endif
+const char* D_004A29C8 = D_0047A888 + 0x18;
+const char* D_004A29CC = D_0047A888 + 0x30;
+#ifndef SKIP_ASM
+// This unit's .sdata string literals, for its functions linked from asm.
+char D_004A29D0[] = "Input";
+char D_004A29D8[] = "fefont";
+char D_004A29E0[] = "hudfont";
+#endif
+#ifndef SKIP_ASM
+char D_004A29E8[] = "";
+#endif
+bool EnableOnline = true;
+#ifndef SKIP_ASM
+// This unit's .sdata string literals, for its functions linked from asm.
+char D_004A29F0[] = ";1";
+char D_004A29F8[] = "PPP.IRX";
+#endif
 
 INCLUDE_ASM("main/ssxapp", __7cSSXApp);
 #ifdef SKIP_ASM

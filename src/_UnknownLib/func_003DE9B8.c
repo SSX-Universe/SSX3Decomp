@@ -23,7 +23,7 @@ typedef struct {
     int UnknownC;
 } tUnknown00450C58;
 
-extern tUnknown00450C10 D_00450C10;
+extern tUnknown00450C10 gFileSysOpts;
 extern int D_00450C50[];
 extern tUnknown00450C58 D_00450C58;
 
@@ -31,14 +31,14 @@ extern tUnknown00450C58 D_00450C58;
 int func_003DE9B8(const int* settings)
 {
     if (*settings < 0x24) {
-        MEM_clear(&D_00450C10, 0x24);
+        MEM_clear(&gFileSysOpts, 0x24);
     }
-    MEM_copy(&D_00450C10, settings, *settings);
-    D_00450C58.Unknown0 = D_00450C10.Unknown18;
-    D_00450C58.Unknown4 = D_00450C10.Unknown10;
-    D_00450C58.Unknown8 = D_00450C10.Unknown0C;
-    D_00450C58.UnknownC = D_00450C10.Unknown14;
-    D_00450C50[0] = D_00450C10.Unknown1C;
+    MEM_copy(&gFileSysOpts, settings, *settings);
+    D_00450C58.Unknown0 = gFileSysOpts.Unknown18;
+    D_00450C58.Unknown4 = gFileSysOpts.Unknown10;
+    D_00450C58.Unknown8 = gFileSysOpts.Unknown0C;
+    D_00450C58.UnknownC = gFileSysOpts.Unknown14;
+    D_00450C50[0] = gFileSysOpts.Unknown1C;
     return 1;
 }
 #endif

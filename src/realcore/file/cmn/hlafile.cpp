@@ -28,9 +28,7 @@ struct REQUESTQUEUE {
     /* 0x4 */ REQUESTSTRUCTtag* tail;
 };
 
-// D_00450C10.malloc and D_00450C10.free (FILESYSOPTS, filesys.h), which most callers reach directly.
-extern char* (*D_00450C14)(const char* name, int size, int memtype);
-extern int (*D_00450C18)(void* address);
+// gFileSysOpts.malloc and gFileSysOpts.free (FILESYSOPTS, filesys.h), which most callers reach directly.
 
 void queueadd(REQUESTQUEUE* queue, REQUESTSTRUCTtag* req);
 void releaserequest(REQUESTSTRUCTtag* req);
@@ -117,7 +115,7 @@ INCLUDE_ASM("realcore/file/cmn/hlafile", releaserequest__FP16REQUESTSTRUCTtag);
 void releaserequest(REQUESTSTRUCTtag* req)
 {
     if (req->cancelflag != 0 && (unsigned int)req->loadaddr >= 2) {
-        D_00450C18(req->loadaddr);
+        gFileSysOpts.free(req->loadaddr);
     }
     req->fop = 0;
     req->id &= 0xFF;
@@ -204,7 +202,7 @@ void loadfilesizecallback(int op, int result, void* data)
         int memtype = req->readsize;
         char* buffer;
         req->readsize = size;
-        buffer = D_00450C10.malloc("ASYNCFILEBUF", size, memtype);
+        buffer = gFileSysOpts.malloc("ASYNCFILEBUF", size, memtype);
         req->loadaddr = buffer;
         req->destaddr = buffer;
         req->fop = FILESYS_read(req->fhandle, req->foffset, buffer, req->readsize > 0x8000 ? 0x8000 : req->readsize, 99,
@@ -276,7 +274,7 @@ void ASYNCFILE_init(int requests, int memtype)
     int i;
     if (request == 0 && requests <= 0x100) {
         D_00519BF0 = requests;
-        request = (REQUESTSTRUCTtag*)D_00450C14("ASYNCFILE", requests * sizeof(REQUESTSTRUCTtag), memtype);
+        request = (REQUESTSTRUCTtag*)gFileSysOpts.malloc("ASYNCFILE", requests * sizeof(REQUESTSTRUCTtag), memtype);
         freequeue.head = request;
         freequeue.tail = &request[requests - 1];
         MUTEX_create(&D_00519C08);
@@ -316,7 +314,7 @@ void ASYNCFILE_restore()
             }
             THREAD_yield(0);
         }
-        D_00450C10.free(request);
+        gFileSysOpts.free(request);
         MUTEX_destroy(&D_00519C08);
         request = 0;
     }

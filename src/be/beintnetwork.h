@@ -8,6 +8,8 @@
 #include "be/belibrary.h"
 #include "be/berules.h"
 
+struct tRiderStats;
+
 // What getSyncData packs for the other machines of a network game and setSyncData unpacks (no source name;
 // the PSP passes it as void* too). Size 0xC44.
 struct tBENetworkSyncData {
@@ -59,14 +61,14 @@ public:
     void setPassword(const char* text);
     const char* getPassword() const;
     static void setNetworkActive(bool value);
-    void func_0015C3D8(int value);
-    int func_0015C3E8() const;
-    void func_0015C3F8(int value);
-    int func_0015C408() const;
-    void func_0015C418(const tUnknownNetworkRecord& record);
-    const tUnknownNetworkRecord* func_0015C4D0() const;
-    void func_0015C4E0(const tUnknownNetworkRecord& record);
-    const tUnknownNetworkRecord* func_0015C598() const;
+    void setMyCharacterID(int value);
+    int getMyCharacterID() const;
+    void setOpponentCharacterID(int value);
+    int getOpponentCharacterID() const;
+    void setMyStats(const tRiderStats& stats);
+    const tRiderStats* getMyStats() const;
+    void setOpponentStats(const tRiderStats& stats);
+    const tRiderStats* getOpponentStats() const;
     char* func_0015C5A8();
     char* func_0015C5B8();
     void setOpponentAttributes(const unsigned char* attributes);
@@ -174,44 +176,44 @@ inline void cBENetworkInterface::setNetworkActive(bool value)
     instance->bIsActive = value;
 }
 
-inline void cBENetworkInterface::func_0015C3D8(int value)
+inline void cBENetworkInterface::setMyCharacterID(int value)
 {
     networkOpt.Unknown328 = value;
 }
 
-inline int cBENetworkInterface::func_0015C3E8() const
+inline int cBENetworkInterface::getMyCharacterID() const
 {
     return networkOpt.Unknown328;
 }
 
-inline void cBENetworkInterface::func_0015C3F8(int value)
+inline void cBENetworkInterface::setOpponentCharacterID(int value)
 {
     networkOpt.Unknown32C = value;
 }
 
-inline int cBENetworkInterface::func_0015C408() const
+inline int cBENetworkInterface::getOpponentCharacterID() const
 {
     return networkOpt.Unknown32C;
 }
 
-inline void cBENetworkInterface::func_0015C418(const tUnknownNetworkRecord& record)
+inline void cBENetworkInterface::setMyStats(const tRiderStats& stats)
 {
-    networkOpt.Unknown330 = record;
+    networkOpt.Unknown330 = reinterpret_cast<const tUnknownNetworkRecord&>(stats);
 }
 
-inline const tUnknownNetworkRecord* cBENetworkInterface::func_0015C4D0() const
+inline const tRiderStats* cBENetworkInterface::getMyStats() const
 {
-    return &networkOpt.Unknown330;
+    return reinterpret_cast<const tRiderStats*>(&networkOpt.Unknown330);
 }
 
-inline void cBENetworkInterface::func_0015C4E0(const tUnknownNetworkRecord& record)
+inline void cBENetworkInterface::setOpponentStats(const tRiderStats& stats)
 {
-    networkOpt.Unknown3DC = record;
+    networkOpt.Unknown3DC = reinterpret_cast<const tUnknownNetworkRecord&>(stats);
 }
 
-inline const tUnknownNetworkRecord* cBENetworkInterface::func_0015C598() const
+inline const tRiderStats* cBENetworkInterface::getOpponentStats() const
 {
-    return &networkOpt.Unknown3DC;
+    return reinterpret_cast<const tRiderStats*>(&networkOpt.Unknown3DC);
 }
 
 inline char* cBENetworkInterface::func_0015C5A8()

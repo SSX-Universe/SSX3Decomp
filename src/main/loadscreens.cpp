@@ -35,6 +35,64 @@
 
 // Unnamed (its own _Unknown unit).
 
+extern char D_0047BA00[];
+extern char D_004A2B30[];
+#ifndef SKIP_ASM
+// This unit's .sdata string literals, for its functions linked from asm.
+char D_004A2AB8[] = "FELoad";
+char D_004A2AC0[] = "Title";
+char D_004A2AC8[] = "yes";
+char D_004A2AD0[] = "no";
+char D_004A2AD8[] = "supopup";
+char D_004A2AE0[] = "moby";
+char D_004A2AE8[] = "kaori";
+char D_004A2AF0[] = "allegra";
+char D_004A2AF8[] = "mac";
+char D_004A2B00[] = "zoe";
+char D_004A2B08[] = "griff";
+char D_004A2B10[] = "elise";
+char D_004A2B18[] = "nate";
+char D_004A2B20[] = "psymon";
+char D_004A2B28[] = "viggo";
+char D_004A2B30[] = "_flat";
+#endif
+const char* D_004A2B38 = D_004A2B30;
+const char* D_004A2B3C = D_0047BA00 + 0x18;
+#ifndef SKIP_ASM
+// This unit's .sdata string literals, for its functions linked from asm.
+char D_004A2B40[] = "ARA1";
+char D_004A2B48[] = "BRA2";
+char D_004A2B50[] = "CRA3";
+char D_004A2B58[] = "DRA4";
+char D_004A2B60[] = "ERA5";
+char D_004A2B68[] = "ASS1";
+char D_004A2B70[] = "DSS2";
+char D_004A2B78[] = "ESS3";
+char D_004A2B80[] = "ABA1";
+char D_004A2B88[] = "CBA2";
+char D_004A2B90[] = "EBA3";
+char D_004A2B98[] = "BHP1";
+char D_004A2BA0[] = "CHP2";
+char D_004A2BA8[] = "EHP3";
+char D_004A2BB0[] = "ABC1";
+char D_004A2BB8[] = "DBC2";
+char D_004A2BC0[] = "EBC3";
+char D_004A2BC8[] = "%";
+char D_004A2BD0[] = "%3d%%";
+char D_004A2BD8[] = "%s-%S";
+char D_004A2BE0[] = "et_race";
+char D_004A2BE8[] = "et_SS";
+char D_004A2BF0[] = "et_BA";
+char D_004A2BF8[] = "et_SP";
+char D_004A2C00[] = "ec_beg";
+char D_004A2C08[] = "map box";
+char D_004A2C10[] = "100";
+char D_004A2C18[] = "0";
+char D_004A2C20[] = "00pb";
+char D_004A2C28[] = "%d";
+char D_004A2C30[] = "|%s.ssh";
+#endif
+
 INCLUDE_ASM("main/loadscreens", loseFocus__11cLoadScreen);
 #ifdef SKIP_ASM
 bool cLoadScreen::loseFocus()

@@ -48,6 +48,67 @@ extern cUISoundInterface D_004A5A58; // the silent default sound interface
 extern char D_004A25F8[]; // "pghl", the peak goal highlight
 extern char D_004A2600[]; // "ehl", the event highlight
 
+extern char D_00471348[];
+extern char D_00471358[];
+extern char D_004713F0[];
+extern char D_00471400[];
+extern char D_00471410[];
+extern char D_00471438[];
+extern char D_00471448[];
+extern char D_00471478[];
+eMapFEStartPoint cUITemplate_MAP::mMapFEStart = kMAPFESTARTPOINT_PEAK;
+eMapState cUITemplate_MAP::mMapState = kMAPSTATE_SELECTPEAK;
+eMapSelectableEvent cUITemplate_MAP::mSelectedEvent = kMAPEVENT_RACE;
+int cUITemplate_MAP::mPeak = 0;
+#ifndef SKIP_ASM
+// This unit's .sdata string literals, for its functions linked from asm.
+char D_004A25A8[] = "MapPic";
+char D_004A25B0[] = "maptab";
+char D_004A25B8[] = "pdaart";
+char D_004A25C0[] = "feart";
+char D_004A25C8[] = "pdaxbb";
+char D_004A25D0[] = "pdangcb";
+char D_004A25D8[] = "PEAKno";
+char D_004A25E0[] = "Peak3";
+char D_004A25E8[] = "Peak2";
+char D_004A25F0[] = "Peak1";
+char D_004A25F8[] = "pghl";
+char D_004A2600[] = "ehl";
+char D_004A2608[] = "SP_Info";
+char D_004A2610[] = "Locks";
+char D_004A2618[] = "pdaps2x";
+char D_004A2620[] = "pdaxba";
+char D_004A2628[] = "pdangca";
+char D_004A2630[] = "SE_Info";
+char D_004A2638[] = "Popup1";
+char D_004A2640[] = "Popup2";
+char D_004A2648[] = "phl";
+char D_004A2650[] = "lock0";
+char D_004A2658[] = "lock%d";
+char D_004A2660[] = "%d / 5";
+char D_004A2668[] = "%d / 2";
+char D_004A2670[] = "%d / 1";
+char D_004A2678[] = "%d / 14";
+char D_004A2680[] = "%d / 12";
+char D_004A2688[] = "%d / 24";
+char D_004A2690[] = "%d%%";
+char D_004A2698[] = "%S %s";
+char D_004A26A0[] = "%S Jam";
+#endif
+const char* D_004A26A8[2] = { D_00471348, D_00471358 };
+const char* D_004A26B0[2] = { D_004713F0, D_00471410 };
+const char* D_004A26B8[2] = { D_004713F0, D_00471400 };
+const char* D_004A26C0[2] = { D_00471438, D_00471448 };
+const char* D_004A26C8[2] = { D_00471438, D_00471478 };
+#ifndef SKIP_ASM
+// This unit's .sdata string literals, for its functions linked from asm.
+char D_004A26D0[] = "SE_Run";
+char D_004A26D8[] = "Rival";
+char D_004A26E0[] = "N/A";
+char D_004A26E8[] = "Map";
+char D_004A26F0[] = "%s: %d";
+#endif
+
 INCLUDE_ASM("fe/ovstatemap", getMapLocationInfo__Fiii);
 #ifdef SKIP_ASM
 tMapLocation getMapLocationInfo(int peak, int index, int event)

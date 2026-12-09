@@ -69,8 +69,8 @@ extern const char D_004A1B98[]; // "%d: "
 extern const char* D_004A1B90[2]; // the netconfig path of each memory card slot
 extern const char* D_004A1B7C;
 extern const char D_004A19F8[]; // "%s%s"
-extern const char D_004A1B18[]; // "R"
-extern const char D_004A1B20[]; // "L"
+extern char D_004A1B18[]; // "R"
+extern char D_004A1B20[]; // "L"
 extern const char* D_004412C8[]; // the riders' widget name prefixes
 // Widget names whose first character is overwritten with the stat's digit.
 extern char D_00441340[]; // "0LeftValue"
@@ -121,6 +121,47 @@ int func_00265CB0(cSharedLoginMan* login);
 void func_001AFA60(cUIScreen* screen, void* data);
 void func_001AF930(cUIScreen* screen); // blanks the other player's details
 void func_00256088();
+#endif
+
+extern char D_004639E0[];
+extern char D_004A1B28[];
+#ifndef SKIP_ASM
+// This unit's .sdata string literals, for its functions linked from asm.
+char D_004A1A88[] = "%s %d";
+char D_004A1A90[] = "True";
+char D_004A1A98[] = "bessy";
+char D_004A1AA0[] = "bunny";
+char D_004A1AA8[] = "hiro";
+char D_004A1AB0[] = "jurgen";
+char D_004A1AB8[] = "snowman";
+char D_004A1AC0[] = "stretch";
+char D_004A1AC8[] = "yeti";
+char D_004A1AD0[] = "brodi";
+char D_004A1AD8[] = "eddie";
+char D_004A1AE0[] = "jp";
+char D_004A1AE8[] = "luther";
+char D_004A1AF0[] = "marisol";
+char D_004A1AF8[] = "marty";
+char D_004A1B00[] = "seeiah";
+char D_004A1B08[] = "unknown";
+char D_004A1B10[] = "beaver";
+char D_004A1B18[] = "R";
+char D_004A1B20[] = "L";
+char D_004A1B28[] = "%s %d%";
+#endif
+const char* D_004A1B30 = D_004A1B28;
+const char* D_004A1B34 = D_004A1B28;
+const char* D_004A1B38 = D_004639E0 + 0x10;
+const char* D_004A1B3C = D_004A1A88;
+const char* D_004A1B40 = D_004A1A88;
+#ifndef SKIP_ASM
+// This unit's .sdata string literals, for its functions linked from asm.
+char D_004A1B48[] = "hlu2";
+char D_004A1B50[] = "hld2";
+char D_004A1B58[] = "UpArrow";
+char D_004A1B60[] = "ps2X";
+char D_004A1B68[] = "slider1";
+char D_004A1B70[] = "slider2";
 #endif
 
 INCLUDE_ASM("fe/festatenetchallenge", __22cFEStateChallengePopupP9cUIEngineP8cUIState);
