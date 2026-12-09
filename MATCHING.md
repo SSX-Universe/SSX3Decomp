@@ -11,12 +11,12 @@ Snapshot as of 2026-12-09.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 12,662 | 83.82% |
-| Partial | 369 | 2.44% |
-| Not started | 2,075 | 13.74% |
+| Matching | 12,664 | 83.83% |
+| Partial | 373 | 2.47% |
+| Not started | 2,069 | 13.70% |
 | **Total** | **15,106** | |
 
-Code matched: 2,154,152 of 3,333,504 bytes (64.62%).
+Code matched: 2,154,400 of 3,333,504 bytes (64.63%).
 
 ## Per-file summary
 
@@ -259,6 +259,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `be/beintnetwork` | 14 | 0 | 0 | 14 |
 | `be/belibrary` | 12 | 2 | 0 | 14 |
 | `camera/script/scriptcontroller` | 14 | 0 | 0 | 14 |
+| `dirtysock/rpc-e` | 11 | 3 | 1 | 15 |
 | `fe/feasyncfile` | 14 | 0 | 0 | 14 |
 | `fe/felocale` | 14 | 0 | 0 | 14 |
 | `fe/ovstatenewrecord` | 13 | 1 | 2 | 16 |
@@ -339,7 +340,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `camera/trigger/cameratriggervolumes` | 8 | 2 | 0 | 10 |
 | `checksum/checksumcrc32` | 10 | 0 | 0 | 10 |
 | `dirtysock/protoaries-e` | 10 | 0 | 0 | 10 |
-| `dirtysock/rpc-e` | 9 | 1 | 5 | 15 |
 | `inline/commchannel_267D88` | 10 | 0 | 0 | 10 |
 | `inline/debugfe_1DBAB8` | 10 | 0 | 0 | 10 |
 | `inline/detailsystem_396960` | 10 | 0 | 0 | 10 |
@@ -501,6 +501,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `render/bxshadow` | 4 | 1 | 0 | 5 |
 | `render/playerlights` | 5 | 0 | 0 | 5 |
 | `render/ps2lightman` | 5 | 0 | 0 | 5 |
+| `render/tube` | 4 | 1 | 0 | 5 |
 | `shape/cmn/unpackf` | 3 | 2 | 0 | 5 |
 | `snd/cmn/smemman` | 5 | 0 | 0 | 5 |
 | `snd/cmn/ssysinit` | 5 | 0 | 0 | 5 |
@@ -552,7 +553,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `realcore/system/cmn/mutex2` | 4 | 0 | 0 | 4 |
 | `realcore/system/cmn/realexit` | 4 | 0 | 0 | 4 |
 | `realcore/system/cmn/systask` | 4 | 0 | 0 | 4 |
-| `render/tube` | 4 | 0 | 1 | 5 |
 | `scripter/scriptentitycam` | 4 | 0 | 0 | 4 |
 | `snd/cmn/salloc` | 4 | 0 | 0 | 4 |
 | `snd/cmn/satospkr` | 3 | 1 | 0 | 4 |
@@ -1148,6 +1148,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_UnknownLib/func_003D16D0` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003D16E0` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003D1A88` | 1 | 0 | 0 | 1 |
+| `_UnknownLib/func_003D1E80` | 0 | 1 | 0 | 1 |
 | `_UnknownLib/func_003D1F80` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003D2068` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003D2138` | 1 | 0 | 0 | 1 |
@@ -8221,7 +8222,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_UnknownLib/func_003D1E80`
 
-0 matching, 0 partial, 1 not started (1 total)
+0 matching, 1 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `func_003D1E80` | Partial | 99.30% | 256 |
 
 ### `_UnknownLib/func_003D1F80`
 
@@ -12442,7 +12447,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `dirtysock/rpc-e`
 
-9 matching, 1 partial, 5 not started (15 total)
+11 matching, 3 partial, 1 not started (15 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -12455,6 +12460,10 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `RpcAliveEE` | Matching | 99.50% | 8 |
 | `RpcDone` | Partial | 99.19% | 496 |
 | `RpcBind` | Matching | 98.08% | 208 |
+| `RpcLoaded` | Matching | 97.92% | 192 |
+| `RpcElapsed` | Partial | 97.24% | 152 |
+| `RpcStartEE` | Partial | 94.89% | 1016 |
+| `_RpcVertical` | Matching | 92.86% | 56 |
 | `RpcBuffer` | Matching | 87.50% | 32 |
 
 ### `dirtysock/tags`
@@ -22657,13 +22666,14 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `render/tube`
 
-4 matching, 0 partial, 1 not started (5 total)
+4 matching, 1 partial, 0 not started (5 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cSimpleTube::cSimpleTube(int)` | Matching | 99.86% | 144 |
 | `cSimpleTube::updateColours` | Matching | 99.66% | 176 |
 | `cSimpleTube::~cSimpleTube(void)` | Matching | 96.15% | 104 |
+| `cSimpleTube::render` | Partial | 93.06% | 984 |
 | `cTube::update` | Matching | 87.50% | 32 |
 
 ### `replay/frame`
