@@ -8607,6 +8607,7 @@ _$_14cAirStreamerFX = 0x002EF530; //type:func
 reset__14cAirStreamerFX = 0x002EF6A0; //type:func
 update__14cAirStreamerFX = 0x002EF6D0; //type:func
 render__14cAirStreamerFX = 0x002EF950; //type:func
+func_002EFF90__Fv = 0x002EFF90; //type:func
 __17cVisualEffectsMan = 0x002EFF98; //type:func
 commonUpdate__17cVisualEffectsMan19eRenderStateQueryId = 0x002F00A0; //type:func
 AIVisualEffectsMan__Fv = 0x002F0360; //type:func descriptive
