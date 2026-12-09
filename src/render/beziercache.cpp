@@ -325,7 +325,7 @@ void tUnknownBezierCache::func_00373EA8(const t4Vector& u, const float (*m)[4][4
 }
 #endif
 
-INCLUDE_ASM("render/beziercache", func_00374180);
+INCLUDE_ASM("render/beziercache", func_00374180__19tUnknownBezierCachePC12tPatchRecordP8t3Vectori);
 
 INCLUDE_ASM("render/beziercache", func_00374298__19tUnknownBezierCachePC12tPatchRecordP8t2Vectori);
 #ifdef SKIP_ASM
@@ -375,7 +375,7 @@ void tUnknownBezierCache::func_00374440(const tPatchRecord* patch, t2Vector* out
 }
 #endif
 
-INCLUDE_ASM("render/beziercache", func_00374518);
+INCLUDE_ASM("render/beziercache", func_00374518__19tUnknownBezierCachePC12tPatchRecordP8t3Vectori);
 
 INCLUDE_RODATA("render/beziercache", D_00492728);
 
@@ -420,6 +420,94 @@ INCLUDE_RODATA("render/beziercache", D_00492858);
 INCLUDE_RODATA("render/beziercache", D_00492868);
 
 INCLUDE_ASM("render/beziercache", func_003747A0__19tUnknownBezierCachePC12tPatchRecordiib);
+#ifdef SKIP_ASM
+int tUnknownBezierCache::func_003747A0(const tPatchRecord* patch, int level, int view, bool flag)
+{
+    int index;
+    if (mFreeListSP[level] > 0) {
+        index = Unknown030[level][--mFreeListSP[level]];
+    } else {
+        index = -1;
+    }
+    int slot = index;
+    t3Vector* pos;
+    switch (level) {
+    case 0:
+        pos = Unknown048[0] + index * 16;
+        break;
+    case 1:
+        pos = Unknown048[1] + slot * 36;
+        break;
+    case 2:
+        pos = Unknown048[2] + index * 64;
+        break;
+    default:
+        pos = 0;
+        break;
+    }
+    t2Vector* uv;
+    switch (level) {
+    case 0:
+        uv = Unknown054[0] + index * 16;
+        break;
+    case 1:
+        uv = Unknown054[1] + slot * 36;
+        break;
+    case 2:
+        uv = Unknown054[2] + index * 64;
+        break;
+    default:
+        uv = 0;
+        break;
+    }
+    t2Vector* lightMap;
+    switch (level) {
+    case 0:
+        lightMap = Unknown060[0] + index * 16;
+        break;
+    case 1:
+        lightMap = Unknown060[1] + slot * 36;
+        break;
+    case 2:
+        lightMap = Unknown060[2] + index * 64;
+        break;
+    default:
+        lightMap = 0;
+        break;
+    }
+    func_00374180(patch, pos, level);
+    func_00374298(patch, uv, level);
+    func_00374440(patch, lightMap, level);
+    tUnknownBezierCacheEntry* entry = Unknown018[level] + slot;
+    tPatchRecord* record = const_cast<tPatchRecord*>(patch);
+    entry->Patch = record;
+    short* patchSlots = reinterpret_cast<short*>(&record->Unknown1A6);
+    patchSlots[level] = index;
+    entry->Unknown4 |= 0xC;
+    entry->Unknown4 |= 1 << view;
+    if (flag) {
+        int block = Unknown1CC[level][--mFreeNrmListSP[level]];
+        t3Vector* normals;
+        switch (level) {
+        case 0:
+            normals = Unknown1B4[0] + block * 16;
+            break;
+        case 1:
+            normals = Unknown1B4[1] + block * 36;
+            break;
+        case 2:
+            normals = Unknown1B4[2] + block * 64;
+            break;
+        default:
+            normals = 0;
+            break;
+        }
+        func_00374518(patch, normals, level);
+        entry->Unknown8 = block;
+    }
+    return index;
+}
+#endif
 
 INCLUDE_ASM("render/beziercache", func_00374A88__19tUnknownBezierCacheiPC18tUnknownPatchEntryii);
 #ifdef SKIP_ASM
