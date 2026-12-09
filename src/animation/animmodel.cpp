@@ -259,12 +259,12 @@ INCLUDE_ASM("animation/animmodel", blend__10cAnimModeliPC15tAnimBlendFrameb);
 
 INCLUDE_ASM("animation/animmodel", transform__10cAnimModeliPC5tPose);
 #ifdef SKIP_ASM
-// 59.82%: same VU0 work; retail scales straight into SkelMatricesScaled[bone], ours copies scale()'s result
-// (see docs/problematic_functions.md).
+// Retail scales straight into SkelMatricesScaled[bone] with no temporary, which only the out-parameter
+// scale() gives (a returned t4Matrix is always copied: 59.82%, or 80.32% with a placement new).
 void cAnimModel::transform(int bone, const tPose* pose)
 {
     pose->matrix(SkelMatrices[bone]);
-    SkelMatricesScaled[bone] = SkelMatrices[bone].scale(ScaleVect);
+    SkelMatrices[bone].scale(ScaleVect, SkelMatricesScaled[bone]);
 }
 #endif
 

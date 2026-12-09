@@ -930,6 +930,32 @@ struct __attribute__((aligned(16))) t4Matrix {
         return result;
     }
 
+    // The same scaling, written straight into out (retail cAnimModel::transform scales into its matrix table
+    // without a temporary; the PSP build has no such overload).
+    void scale(const t4Vector& s, t4Matrix& out) const
+    {
+        // noreorder only inside this block, like operator= above: retail ends the function with jr ra; nop.
+        asm volatile(".set push\n"
+                     ".set noreorder\n"
+                     "lqc2 $vf1, %0\n"
+                     "lqc2 $vf4, 0x0(%1)\n"
+                     "lqc2 $vf5, 0x10(%1)\n"
+                     "lqc2 $vf6, 0x20(%1)\n"
+                     "lqc2 $vf7, 0x30(%1)\n"
+                     "vmulx.xyzw $vf8, $vf4, $vf1x\n"
+                     "vmuly.xyzw $vf9, $vf5, $vf1y\n"
+                     "vmulz.xyzw $vf10, $vf6, $vf1z\n"
+                     "vmulw.xyzw $vf11, $vf7, $vf1w\n"
+                     "sqc2 $vf8, 0x0(%2)\n"
+                     "sqc2 $vf9, 0x10(%2)\n"
+                     "sqc2 $vf10, 0x20(%2)\n"
+                     "sqc2 $vf11, 0x30(%2)\n"
+                     ".set pop"
+                     :
+                     : "o"(s), "r"(this), "r"(&out)
+                     : "memory");
+    }
+
     // VU0 matrix product, rows of this times other (t4mat::operator*(const t4mat&) const in the PSP build):
     // row i of the result is this[i].x * other[0] + this[i].y * other[1] + this[i].z * other[2] +
     // this[i].w * other[3].
