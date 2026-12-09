@@ -8603,6 +8603,7 @@ update__14cAirStreamerFX = 0x002EF6D0; //type:func
 render__14cAirStreamerFX = 0x002EF950; //type:func
 __17cVisualEffectsMan = 0x002EFF98; //type:func
 commonUpdate__17cVisualEffectsMan19eRenderStateQueryId = 0x002F00A0; //type:func
+AIVisualEffectsMan__Fv = 0x002F0360; //type:func descriptive
 __19cAIVisualEffectsMan = 0x002F0368; //type:func
 func_002F0388__Fv = 0x002F0388; //type:func
 construct__19cAIVisualEffectsMan = 0x002F0390; //type:func

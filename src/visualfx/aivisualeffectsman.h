@@ -23,6 +23,8 @@ public:
 
 // The AI visual effects manager (PSP name).
 extern cAIVisualEffectsMan* gAIVisualEffectsMan;
+// Returns gAIVisualEffectsMan. Descriptive name, after the PSP's SSXStatsMan(), which returns gSSXStatsMan.
+cAIVisualEffectsMan* AIVisualEffectsMan(); // descriptive name
 
 // The PS2 implementation. Size 0x8.
 class cPS2AIVisualEffectsMan : public cAIVisualEffectsMan {
