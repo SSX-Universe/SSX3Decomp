@@ -429,7 +429,11 @@ struct SNDGLOBALSTATE {
     /* 0x1EC */ int (*streamrestore)(); // PSP name; SNDSTRM_destroy clears it with the last stream
     /* 0x1F0 */ struct CHANPUB* chan; // PSP name; indexed by key (iSNDpatchkey)
     /* 0x1F4 */ struct BANKLIST* banklist; // indexed by bank handle
-    /* 0x1F8 */ char Unknown1F8[0x3C];
+    /* 0x1F8 */ char Unknown1F8[0x2C];
+    /* 0x224 */ unsigned char Unknown224; // copied into the reverb settings by func_003C3500
+    /* 0x225 */ char Unknown225[3];
+    /* 0x228 */ unsigned char Unknown228; // likewise
+    /* 0x229 */ char Unknown229[0xB];
     /* 0x234 */ struct SNDMEMSTATE* mm; // PSP name; the sound heap
     /* 0x238 */ char Unknown238[0xA8];
     /* 0x2E0 */ unsigned short srcchancfg3d[6][6]; // PSP name; speaker azimuths by channel count (SNDSYSI_init)
@@ -445,7 +449,11 @@ extern int lasthandle;
 
 // What D_0050AD00's pointer at 0xCB0 points to (layout from SNDPLATFORM_stop; names unknown).
 struct tUnknownSndVoiceTable {
-    /* 0x000 */ char Unknown000[0x20];
+    /* 0x000 */ char Unknown000[0x10];
+    /* 0x010 */ unsigned char Unknown010; // the reverb mode (func_003C3500)
+    /* 0x011 */ unsigned char Unknown011; // copied from sndgs.Unknown224
+    /* 0x012 */ unsigned char Unknown012; // copied from sndgs.Unknown228
+    /* 0x013 */ char Unknown013[0xD];
     /* 0x020 */ struct {
         int Unknown0;
         unsigned short Unknown4; // the voice pitch SNDPLATFORM_setpitch writes
@@ -461,7 +469,11 @@ struct tUnknownSndVoiceTable {
 struct tUnknownSndPlatformState {
     /* 0x000 */ char Unknown000[0xCB0];
     /* 0xCB0 */ tUnknownSndVoiceTable* Unknown0CB0;
-    /* 0xCB4 */ char Unknown0CB4[0xE5C];
+    /* 0xCB4 */ char Unknown0CB4[0xDE6];
+    /* 0x1A9A */ unsigned short Unknown1A9A; // the lowest SPU memory limit (SNDPLATFORM_memlimits)
+    /* 0x1A9C */ unsigned short Unknown1A9C; // an upper SPU memory limit
+    /* 0x1A9E */ unsigned short Unknown1A9E; // another upper limit, in 64-byte units
+    /* 0x1AA0 */ char Unknown1AA0[0x70];
     /* 0x1B10 */ int Unknown1B10; // the sound library's mutex semaphore (SNDI_mutexfree deletes it)
     /* 0x1B14 */ int Unknown1B14; // the thread holding the mutex, -1 when free
     /* 0x1B18 */ int Unknown1B18; // how many times that thread has locked it
