@@ -9,7 +9,7 @@ extern char D_00495210[]; // the empty allocation name
 extern "C" void* func_003AED40(void* mem, int stream, int size); // builds the audio stream in mem
 void func_003AECB8(RCMP::DECODER* decoder, RCMP::STREAMER* streamer, RCMP::CHUNK** chunk);
 void func_003AED20(RCMP::DECODER* decoder, RCMP::STREAMER* streamer, RCMP::CHUNK* chunk);
-extern "C" void func_003AEEF8(void* audio);
+int func_003AEEF8(void* audio); // releases the audio stream hold
 
 static inline bool MemoryCallbacksSet(tRealMemFuncs* sys)
 {
