@@ -163,12 +163,14 @@ int func_003B4338(int x, int y, int width)
 #endif
 INCLUDE_ASM("shape/cmn/shpgetoffset", func_003B43C0);
 #ifdef SKIP_ASM
+// 73.18%: same operations; retail keeps x in a3 (copied from a0) and loads the pieces in another order; see docs/problematic_functions.md.
 int func_003B43C0(int x, int y, int width)
 {
-    int pageX = x >> 6;
     int pageY = y >> 6;
+    int pageX = x >> 6;
     int pagesPerRow = width >> 7;
     int inPage = (x & 0x30) / 2 + (y & 7);
+    int lx = (x & 8) << 1;
     int a = (y & 0x38) + (x & 7);
     int b;
     if (pageX < pagesPerRow) {
@@ -178,7 +180,7 @@ int func_003B43C0(int x, int y, int width)
         a += (pageX - pagesPerRow) << 6;
         b = (pageY << 6) + (inPage + 0x20);
     }
-    return (((b * width) / 2 + a) << 5) | ((x & 8) << 1);
+    return (((b * width) / 2 + a) << 5) | lx;
 }
 #endif
 INCLUDE_ASM("shape/cmn/shpgetoffset", func_003B4448);
