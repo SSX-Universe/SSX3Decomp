@@ -10,7 +10,6 @@ INCLUDE_ASM("_Unknown/func_001441B8", CalcAppliedDangerLevel__10cDangerMani);
 // The rider's danger level after its surroundings: an active avalanche nearby can raise it (3 within 1200,
 // 2 within 3000, else 1); a level of 2 or more stands only while the rider is inside a live tracked danger
 // element, and drops to 1 otherwise.
-// 98.30%, see docs/problematic_functions.md
 int cDangerMan::CalcAppliedDangerLevel(int riderIndex)
 {
     cRider* rider = mpAI->Riders[riderIndex];
@@ -44,21 +43,20 @@ int cDangerMan::CalcAppliedDangerLevel(int riderIndex)
             continue;
         }
         numLeft--;
-        float dx = pos.x - elem.pos.x;
         float radiusSq = elem.radius * elem.radius;
-        float distSq = dx * dx;
-        if (radiusSq < distSq) {
+        float dx = elem.pos.x - pos.x;
+        dx *= dx;
+        if (dx > radiusSq) {
             continue;
         }
-        float dy = pos.y - elem.pos.y;
-        float dySq = dy * dy;
-        if (radiusSq < dySq) {
+        float dy = elem.pos.y - pos.y;
+        dy *= dy;
+        if (dy > radiusSq) {
             continue;
         }
-        distSq += dySq;
-        float dz = pos.z - elem.pos.z;
-        distSq += dz * dz;
-        if (!(radiusSq < distSq)) {
+        float dz = elem.pos.z - pos.z;
+        dz *= dz;
+        if (!(dx + dy + dz > radiusSq)) {
             return baseLevel;
         }
     }
