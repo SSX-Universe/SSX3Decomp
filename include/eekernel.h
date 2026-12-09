@@ -8,6 +8,8 @@ typedef unsigned int u_long128 __attribute__((mode(TI)));
 #ifdef __cplusplus
 extern "C" {
 #endif
+// The end of the program's heap (the kernel's EndOfHeap).
+void* EndOfHeap(void);
 void SyncDCache(void* start, void* end);
 void FlushCache(int operation);
 void InvalidDCache(void* start, void* end);
