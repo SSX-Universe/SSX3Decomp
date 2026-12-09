@@ -9,10 +9,14 @@ class cFont;
 // A picture that "@name" in a line stands for; no source name. Size 0x24.
 struct tUnknownTextPict {
     /* 0x00 */ unsigned int hashName; // 0 ends the table
-    /* 0x04 */ char Unknown04[0x8];
+    /* 0x04 */ int Unknown04;
+    /* 0x08 */ int texId; // texture id for the draw state
     /* 0x0C */ float width;
     /* 0x10 */ float height;
-    /* 0x14 */ char Unknown14[0x10];
+    /* 0x14 */ float u0;
+    /* 0x18 */ float v0;
+    /* 0x1C */ float u1;
+    /* 0x20 */ float v1;
 };
 
 extern tUnknownTextPict gTextPictDB[];
