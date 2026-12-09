@@ -32,6 +32,9 @@ public:
     void AddToHash(tAIFwdDiff* diff);
     void InitializeCache(tAIFwdDiff* diff);
     void TesselatePatch(const tPatchRecord& patch, tAIFwdDiff* diff);
+    // Unnamed, PS2 only (not in the PSP class): loads the patch's four basis matrices into VU0 vf1-vf16 and
+    // starts the tesselation microprogram at VU0 address 0.
+    void func_00391418(const t4Matrix* basis);
     cAIFwdDiffCache();
     ~cAIFwdDiffCache();
     void Init(int size);
