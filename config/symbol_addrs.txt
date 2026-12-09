@@ -11981,6 +11981,7 @@ getNumMissionScripts__C18cWScriptCacheEntry = 0x003ADD40; //type:func
 getMissionScripts__C18cWScriptCacheEntry = 0x003ADD70; //type:func
 __Q24RCMP11PspAvPlayerPCciii = 0x003ADDC0; //type:func
 __Q24RCMP11PspAvPlayerPCciT1iii = 0x003ADE08; //type:func
+func_003ADEC8__Q24RCMP11PspAvPlayerPCciiT1iiii = 0x003ADEC8; //type:func
 _$_Q24RCMP11PspAvPlayer = 0x003AE300; //type:func
 GetFirstFrame__Q24RCMP11PspAvPlayerUii = 0x003AE450; //type:func
 GetFrame__Q24RCMP11PspAvPlayerf = 0x003AE6C8; //type:func
