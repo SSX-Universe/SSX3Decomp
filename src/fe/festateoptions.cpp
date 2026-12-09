@@ -36,8 +36,242 @@ extern cUISoundInterface D_004A5A58; // the silent default sound interface
 #include "sound/ssxaudio.h"
 #include "sound/musicsys.h"
 #include "sound/bankmanager.h"
+#include "be/belibrary.h"
+#include "be/beintecon.h"
+#include "be/beintreward.h"
+#include "be/beintbolt.h"
+#include "be/bedbbolt.h"
+#include "fe/festatecharequip.h"
+#include <string.h>
+
+// Lower-cases a string in place (src/_Unknown/func_002C2868).
+void func_002C2868(char* string);
 
 INCLUDE_ASM("fe/festateoptions", func_00187D38__FPCc);
+#ifdef SKIP_ASM
+// Applies the typed cheat code (case-insensitive, matched by hash); returns 1 when it is one.
+// 99.94%: two saved registers are swapped, see docs/problematic_functions.md.
+int func_00187D38(const char* code)
+{
+    cBEEconInterface* econ = static_cast<cBEEconInterface*>(cBE::getBE()->getInterface(kInt_Economy));
+    cBERewardInterface* reward =
+        static_cast<cBERewardInterface*>(cBE::getBE()->getInterface(kInt_Reward));
+    cBEBoltInterface* bolt = static_cast<cBEBoltInterface*>(cBE::getBE()->getInterface(kInt_Unknown9));
+    char buffer[0x80];
+    strcpy(buffer, code);
+    func_002C2868(buffer);
+
+    if (GetHashValue32(buffer) == 0x7E68D) {
+        for (int i = 0; i < 10; i++) {
+            reward->buyCheatChar(0, i, 11, false);
+        }
+        return 1;
+    }
+    if (GetHashValue32(buffer) == 0x699649F) {
+        for (int i = 0; i < 10; i++) {
+            reward->buyCheatChar(0, i, 13, false);
+        }
+        return 1;
+    }
+    if (GetHashValue32(buffer) == 0x80C4F45) {
+        for (int i = 0; i < 10; i++) {
+            reward->buyCheatChar(0, i, 15, false);
+        }
+        return 1;
+    }
+    if (GetHashValue32(buffer) == 0xFA26044) {
+        for (int i = 0; i < 10; i++) {
+            reward->buyCheatChar(0, i, 17, false);
+        }
+        return 1;
+    }
+    if (GetHashValue32(buffer) == 0x539AB42) {
+        for (int i = 0; i < 10; i++) {
+            reward->buyCheatChar(0, i, 10, false);
+        }
+        return 1;
+    }
+    if (GetHashValue32(buffer) == 0x61C8197) {
+        for (int i = 0; i < 10; i++) {
+            reward->buyCheatChar(0, i, 18, false);
+        }
+        return 1;
+    }
+    if (GetHashValue32(buffer) == 0x64694E5) {
+        for (int i = 0; i < 10; i++) {
+            reward->buyCheatChar(0, i, 19, false);
+        }
+        return 1;
+    }
+    if (GetHashValue32(buffer) == 0x3F22E2B) {
+        for (int i = 0; i < 10; i++) {
+            reward->buyCheatChar(0, i, 20, false);
+        }
+        return 1;
+    }
+    if (GetHashValue32(buffer) == 0xCD28689) {
+        for (int i = 0; i < 10; i++) {
+            reward->buyCheatChar(0, i, 21, false);
+        }
+        return 1;
+    }
+    if (GetHashValue32(buffer) == 0xB582D1C) {
+        for (int i = 0; i < 10; i++) {
+            reward->buyCheatChar(0, i, 22, false);
+        }
+        return 1;
+    }
+    if (GetHashValue32(buffer) == 0x1CB90E5) {
+        for (int i = 0; i < 10; i++) {
+            reward->buyCheatChar(0, i, 23, false);
+        }
+        return 1;
+    }
+    if (GetHashValue32(buffer) == 0x715E0E4) {
+        for (int i = 0; i < 10; i++) {
+            reward->buyCheatChar(0, i, 24, false);
+        }
+        return 1;
+    }
+    if (GetHashValue32(buffer) == 0xF3223E) {
+        for (int i = 0; i < 10; i++) {
+            reward->buyCheatChar(0, i, 25, false);
+        }
+        return 1;
+    }
+    if (GetHashValue32(buffer) == 0xEAFC69E) {
+        for (int i = 0; i < 10; i++) {
+            reward->buyCheatChar(0, i, 27, false);
+        }
+        return 1;
+    }
+    if (GetHashValue32(buffer) == 0xDD36D88) {
+        for (int i = 0; i < 10; i++) {
+            reward->buyCheatChar(0, i, 28, false);
+        }
+        return 1;
+    }
+    if (GetHashValue32(buffer) == 0xDE3475) {
+        for (int i = 0; i < 10; i++) {
+            reward->buyCheatChar(0, i, 26, false);
+        }
+        return 1;
+    }
+    if (GetHashValue32(buffer) == 0x82DE683) {
+        for (int i = 0; i < 10; i++) {
+            econ->getPeakPass(0, static_cast<eBECharacters>(i), kPEAK_2, true);
+        }
+        return 1;
+    }
+    if (GetHashValue32(buffer) == 0x4B1FF67) {
+        for (int i = 0; i < 10; i++) {
+            econ->getPeakPass(0, static_cast<eBECharacters>(i), kPEAK_2, true);
+            econ->getPeakPass(0, static_cast<eBECharacters>(i), kPEAK_3, true);
+        }
+        return 1;
+    }
+    if (GetHashValue32(buffer) == 0x61F9F02) {
+        int songs = reward->getTotalNumSongs();
+        for (int i = 0; i < 10; i++) {
+            unsigned long playList = 0;
+            for (int song = 0; song < songs; song++) {
+                reward->buySong(0, i, song, false);
+                playList |= 1UL << song;
+            }
+            reward->setPlayList(0, i, playList);
+        }
+        return 1;
+    }
+    if (GetHashValue32(buffer) == 0x5B65653) {
+        int count = reward->getTotalNumPosters();
+        for (int poster = 0; poster < count; poster++) {
+            for (int i = 0; i < 10; i++) {
+                reward->buyPoster(0, i, poster, false);
+            }
+        }
+        return 1;
+    }
+    if (GetHashValue32(buffer) == 0xA0CF7C4) {
+        int count = reward->getTotalNumTradingCards();
+        for (int card = 0; card < count; card++) {
+            for (int i = 0; i < 10; i++) {
+                reward->buyTradingCard(0, i, card, false);
+            }
+        }
+        return 1;
+    }
+    if (GetHashValue32(buffer) == 0xB5D8914) {
+        int count = reward->getTotalNumConceptArts();
+        for (int art = 0; art < count; art++) {
+            for (int i = 0; i < 10; i++) {
+                reward->buyConceptArt(0, i, art, false);
+            }
+        }
+        return 1;
+    }
+    if (GetHashValue32(buffer) == 0x717257D) {
+        int count = reward->getTotalNumVideos();
+        for (int video = 0; video < count; video++) {
+            for (int i = 0; i < 10; i++) {
+                reward->buyVideo(0, i, video, false);
+            }
+        }
+        return 1;
+    }
+    if (GetHashValue32(buffer) == 0x74F6CF4) {
+        int count = reward->getTotalNumToys();
+        for (int toy = 0; toy < count; toy++) {
+            for (int i = 0; i < 10; i++) {
+                reward->buyToy(0, i, toy, false);
+            }
+        }
+        return 1;
+    }
+    if (GetHashValue32(buffer) == 0xBCF3974) {
+        for (int profile = 0; profile < 3; profile++) {
+            for (int character = 0; character < 10; character++) {
+                cUnknownBoltDB* db = cBEBoltInterface::func_0014BDB8();
+                tUnknownCharBolt* item = db->func_0014D998(character);
+                int count = db->func_0014D988(character);
+                cBEProfileLib* career = bolt->func_0014AD28(profile, character);
+                for (int i = 0; i < count; i++, item++) {
+                    // The three identical branches are what retail's compare chain needs.
+                    int parent;
+                    if (item->Unknown02[0] == 1) {
+                        parent = D_004A11E0;
+                    } else if (item->Unknown02[0] == 2) {
+                        parent = D_004A11E0;
+                    } else if (item->Unknown02[0] == 3) {
+                        parent = D_004A11E0;
+                    } else {
+                        continue;
+                    }
+                    if (db->func_0014D908(item, parent)) {
+                        career->func_00151C48(item->BoltID, true);
+                    }
+                }
+            }
+        }
+        return 1;
+    }
+    if (GetHashValue32(buffer) == 0x70694D5) {
+        for (int profile = 0; profile < 3; profile++) {
+            for (int character = 0; character < 10; character++) {
+                tUnknownCharBolt* item = cBEBoltInterface::func_0014BDB8()->func_0014D998(character);
+                int count = cBEBoltInterface::func_0014BDB8()->func_0014D988(character);
+                cBEProfileLib* career = bolt->func_0014AD28(profile, character);
+                for (int i = 0; i < count; i++, item++) {
+                    if (item->Unknown02[0] == 1) {
+                        career->func_00151C48(item->BoltID, true);
+                    }
+                }
+            }
+        }
+        return 1;
+    }
+    return 0;
+}
+#endif
 
 INCLUDE_ASM("fe/festateoptions", __15cFEStateOptionsP9cUIEngineb);
 #ifdef SKIP_ASM
