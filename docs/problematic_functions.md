@@ -1512,14 +1512,6 @@ chained assignment in both directions.
   the delay slot; ours loads format and "data/" first and puts the ext low half in the delay slot. Tried: string
   literals, locals for the folder, "data/" or the ext (92.85-93.22%), and non-const externs.
 
-## mem/memclass: MEMCLASS_remove (92.86%)
-
-- **Symbol:** `MEMCLASS_remove`
-- **Best:** 92.86%; same behaviour, same size.
-- **Differs:** retail adds `%lo(memclass)` to the table address two instructions earlier (before saving ra); ours
-  does it after the shift.
-- **Tried:** `&memclass[classID & 0x3F]`, `memclass + (classID & 0x3F)`, masking classID in its own statement.
-
 ## online/lobbyman: BuddyMan::onReceiveMessage (98.52%)
 
 - **Symbol:** `onReceiveMessage__8BuddyManP12BuddyApiMsgT`
