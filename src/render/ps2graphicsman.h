@@ -71,6 +71,11 @@ struct tUnknownProjTexInfo {
     /* 0x98 */ char Unknown98[0x8];
 };
 
+// July 17 prototype names, from the signatures of the draw state setters below; their values aren't known.
+enum VifCodeState {};
+enum VUCodeInitType {};
+struct tLightMats;
+
 // The PS2 graphics manager. Only what decompiled code uses is declared.
 class cPS2GraphicsMan : public cGraphicsMan {
 public:
@@ -140,6 +145,7 @@ public:
     virtual bool GetDTV() const;
     virtual bool IsRenderReady();
     virtual bool IsRenderIdle();
+    virtual void SetIrradiance(const cIrradiance& irradiance, int unknown); // slot 69
     virtual cIrradiance& GetIrradiance();
     virtual void SetViewportWindow(float x, float y, float w, float h, bool flag);
     virtual void SetViewportWindow(const tRect& rect, bool flag);
@@ -198,6 +204,32 @@ public:
     // Unnamed: fits the window to the screen and stores it in Scissor.
     void func_00376938(float x, float y, float w, float h);
     void GetViewportPerspective(float& fov, float& nearZ, float& farZ);
+    // Out-of-line copies of inlines (July 17 prototype .gnu.linkonce names, in retail order; func_ where
+    // there is none or the name is already taken).
+    const t4Matrix& GetGuardBandMatrix();
+    int GetNumProjTextures() const;
+    const tUnknownProjTexInfo& GetProjTexInfo(unsigned int index) const;
+    void SetVifCodeState(VifCodeState state);
+    void SetVUCodeInitType(VUCodeInitType type);
+    void SetFixAlpha(int alpha, unsigned int context);
+    int GetCurrentFrameBufferPage() const;
+    int GetCurrentZBufferPage() const;
+    int GetCurrentFBFormat() const;
+    int GetCurrentZBFormat() const;
+    cPS2TexMan* GetTextureMan();
+    void SetMinFlipWait(int wait);
+    int GetDisplayBufferAddress();
+    int func_00395550();
+    int GetFrameBufferWidth();
+    int GetPSMFormat();
+    void EnableFilter();
+    void DisableFilter();
+    void func_00395580(float brightness);
+    float func_003955A8();
+    cPS2DeferManager* GetDeferMan() const;
+    int func_003956D8();
+    void SetLightMats(const tLightMats& mats);
+    int projOutCode(const t4Vector& pos);
     // Inline names from the July 17 prototype.
     void SetScreenBrightness(float brightness);
     float GetScreenBrightness();
@@ -310,10 +342,11 @@ public:
     /* 0x59C4 */ int NumDisplayModes;
     /* 0x59C8 */ int CurrentDisplayMode;
     /* 0x59CC */ tDisplayMode* DisplayModes;
-    /* 0x59D0 */ char Unknown59D0[0x1C];
+    /* 0x59D0 */ char Unknown59D0[0x18];
+    /* 0x59E8 */ int Unknown59E8; // EnableFilter and DisableFilter set it
     /* 0x59EC */ unsigned int Unknown59EC[3]; // an RGB scale, 128 is 1.0 (func_0037C570/func_0037C638)
     /* 0x59F8 */ unsigned int ScreenFade; // 128 is black, 0 full brightness
-    /* 0x59FC */ char Unknown59FC[0x4];
+    /* 0x59FC */ float Unknown59FC; // clamped to 0..2 (func_00395580; the July 17 SetScreenBrightness)
     /* 0x5A00 */ unsigned long* VifPtr; // where the next DMA packet is written (VifPtr, VifBuff, GifPtr, GifBuff: July 17 asserts "VifPtr - VifBuff <= kVifBuffSize")
     /* 0x5A04 */ unsigned long* VifBuff; // the start of this frame's packet buffer
     /* 0x5A08 */ char Unknown5A08[0x4];
@@ -333,11 +366,14 @@ public:
     /* 0x5A44 */ char Unknown5A44[0x8];
     /* 0x5A4C */ bool mDTV; // GetDTV returns it
     /* 0x5A50 */ unsigned int Unknown5A50; // the frame buffer's width in 64-pixel units (FRAME register)
-    /* 0x5A54 */ char Unknown5A54[0x20];
+    /* 0x5A54 */ char Unknown5A54[0x8];
+    /* 0x5A5C */ int Unknown5A5C;
+    /* 0x5A60 */ char Unknown5A60[0x14];
     /* 0x5A74 */ int Unknown5A74; // getCurrentFrameCount returns it
-    /* 0x5A78 */ char Unknown5A78[0xC];
+    /* 0x5A78 */ char Unknown5A78[0x8];
+    /* 0x5A80 */ unsigned int Unknown5A80; // the z buffer's base page
     /* 0x5A84 */ unsigned int Unknown5A84; // the frame buffer's base page (FRAME register)
-    /* 0x5A88 */ char Unknown5A88[0x4];
+    /* 0x5A88 */ unsigned int Unknown5A88; // GetDisplayBufferAddress returns it
     /* 0x5A8C */ volatile int Unknown5A8C; // a state the interrupt handlers move on
     /* 0x5A90 */ volatile int Unknown5A90[2];
     /* 0x5A98 */ char Unknown5A98[0xC];
