@@ -96,6 +96,8 @@ struct DECODER {
     static void operator delete(void* ptr);
     static void operator delete[](void* ptr);
 
+    virtual ~DECODER();
+    void FreeChosenCodec(); // frees m_codec
     void ReleaseFrame(FRAME* frame);
     // Wrappers around the codec's slots of the same names (unnamed on the PS2; named by those slots).
     FRAME* GetFrame(unsigned int frameNumber);
@@ -110,6 +112,7 @@ struct DECODER {
     /* 0x00 */ CHUNK* m_FirstChunk;
     /* 0x04 */ CODEC_IDATA m_IData;
     /* 0x14 */ CODEC* m_codec;
+    /* 0x18 */ // vtable pointer
 };
 
 class PspAvPlayer {
