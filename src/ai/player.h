@@ -25,6 +25,7 @@ public:
     virtual void vibrationRumble(float amount); // called while getting up, from 2 down to 0
     virtual void vibrationUpdate(); // passes the rumble to the pad
     virtual float scorePath(cAIPath* path); // cRider slot 20 (PSP name)
+    virtual void readFromReplayFrame(cReplayFramePtr* frame);
     // Unnamed (see docs/unnamed_symbols.md): which Trick1-15 or UberGrind1-4 input is on, counted from 0, or -1.
     int getGrabHeld();
     int getUberGrindHeld();

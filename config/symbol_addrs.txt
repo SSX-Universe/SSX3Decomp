@@ -429,6 +429,7 @@ vibrationBump__7cPlayerf = 0x001278D0; //type:func
 vibrationRumble__7cPlayerf = 0x001278E0; //type:func
 vibrationUpdate__7cPlayer = 0x001278E8; //type:func
 getControlCmd__7cPlayerR11tControlCmd = 0x00127998; //type:func
+readFromReplayFrame__7cPlayerP15cReplayFramePtr = 0x00128680; //type:func
 __3cAI = 0x001286A0; //type:func
 _$_3cAI = 0x001287B8; //type:func
 init__3cAI = 0x00128818; //type:func
