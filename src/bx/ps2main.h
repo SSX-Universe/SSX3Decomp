@@ -18,6 +18,8 @@ struct tUnknownIopLoader {
     void func_00319690(char* path, const char* name);
     // Resets the IOP side (heap, CD and file system) and loads the modules func_00319820 knows (unnamed).
     void func_00319610();
+    // Stops and unloads the module with this id (unnamed; doesn't use this).
+    void func_00319790(int moduleId);
     // Loads one more module (its name is at 0x0048D9E8).
     void func_003197D0();
     // Starts a module looked up by name, behind a semaphore (doesn't use this).

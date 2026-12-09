@@ -13,6 +13,9 @@ int sceLseek(int fd, int offset, int whence);
 int sceRead(int fd, void* buf, int nbyte);
 int sceWrite(int fd, const void* buf, int nbyte);
 int sceSifLoadModule(const char* filename, int args, const char* argp);
+// Stops a loaded IOP module (its result goes to *result); sceSifUnloadModule then removes it.
+int sceSifStopModule(int modid, int args, const char* argp, int* result);
+int sceSifUnloadModule(int modid);
 
 #ifdef __cplusplus
 }

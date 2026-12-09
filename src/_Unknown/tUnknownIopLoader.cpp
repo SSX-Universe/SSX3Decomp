@@ -26,7 +26,16 @@ int tUnknownIopLoader::func_00319718(const char* name, int retry, int argLength,
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tUnknownIopLoader", func_00319790);
+INCLUDE_ASM("_Unknown/tUnknownIopLoader", func_00319790__17tUnknownIopLoaderi);
+#ifdef SKIP_ASM
+void tUnknownIopLoader::func_00319790(int moduleId)
+{
+    int result;
+
+    sceSifStopModule(moduleId, 0, 0, &result);
+    sceSifUnloadModule(moduleId);
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tUnknownIopLoader", func_003197D0__17tUnknownIopLoader);
 #ifdef SKIP_ASM

@@ -11,12 +11,12 @@ Snapshot as of 2026-12-09.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 12,846 | 91.33% |
+| Matching | 12,847 | 91.34% |
 | Partial | 400 | 2.84% |
-| Not started | 819 | 5.82% |
+| Not started | 818 | 5.82% |
 | **Total** | **14,065** | |
 
-Code matched: 2,203,512 of 3,138,796 bytes (70.20%).
+Code matched: 2,203,576 of 3,138,796 bytes (70.20%).
 
 Not counted above: 1,041 functions (194,708 bytes) in asm segments with no source file. They are the Sony SDK libraries, the toolchain's libc and libgcc, and hand-written assembly, which stay asm (see the roadmap in AGENTS.md).
 
@@ -570,6 +570,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/cGarbageMan` | 3 | 0 | 0 | 3 |
 | `_Unknown/cPS2VisualEffectsMan` | 3 | 0 | 1 | 4 |
 | `_Unknown/cSSXAudio_289D60` | 3 | 0 | 0 | 3 |
+| `_Unknown/tUnknownIopLoader` | 3 | 0 | 6 | 9 |
 | `bx/blockman` | 2 | 1 | 0 | 3 |
 | `dirtysock/netconn` | 3 | 0 | 0 | 3 |
 | `fe/festatelegal` | 3 | 0 | 0 | 3 |
@@ -623,7 +624,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/cSSXAudio_28BF78` | 2 | 0 | 3 | 5 |
 | `_Unknown/cSSXAudio_29ED18` | 2 | 0 | 3 | 5 |
 | `_Unknown/tUnknownHUDRiderPart` | 2 | 0 | 2 | 4 |
-| `_Unknown/tUnknownIopLoader` | 2 | 0 | 7 | 9 |
 | `_Unknown/tUnknownSetupReadyEvent` | 2 | 0 | 2 | 4 |
 | `ai/motion/staticmotion` | 2 | 0 | 0 | 2 |
 | `animation/dcmpmain` | 1 | 1 | 0 | 2 |
@@ -5463,12 +5463,13 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/tUnknownIopLoader`
 
-2 matching, 0 partial, 7 not started (9 total)
+3 matching, 0 partial, 6 not started (9 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `tUnknownIopLoader::func_00319718(char const *, int, int, char const *)` | Matching | 100.00% | 120 |
 | `tUnknownIopLoader::func_003197D0` | Matching | 99.08% | 48 |
+| `tUnknownIopLoader::func_00319790(int)` | Matching | 93.75% | 64 |
 
 ### `_Unknown/tUnknownSetupReadyEvent`
 
