@@ -32,30 +32,44 @@ char* SHAPE_name(const void* file, int index, char* name)
 #endif
 INCLUDE_ASM("shape/cmn/shpsubs", func_003B3D40);
 #ifdef SKIP_ASM
+// Finds the 0x69 block of the shape and returns its data (after the 16-byte header) when the 0x10 flag in its halfword
+// at +6 is set, else 0 (unnamed). Walks the chain by the block offsets in the top 24 bits of each first word. The
+// goto form is the one that matches.
 void* func_003B3D40(const SHAPE* shape)
 {
-    void* result = 0;
-    const SHAPE* node = shape;
-    if (node != 0) {
-        unsigned short flags;
-        if (static_cast<unsigned char>(node->Unknown00) == 0x69) {
-            result = const_cast<SHAPE*>(node + 1);
-            flags = node->height;
+    int* temp_4;
+    int* var_5;
+    int temp_2;
+    int var_2;
+    unsigned short var_2_2;
+    void* var_6;
+
+    var_5 = (int*)shape;
+    var_6 = 0;
+    if (var_5 != 0) {
+        if (*(unsigned char*)var_5 == 0x69) {
+            var_6 = (char*)var_5 + 0x10;
+            var_2_2 = *(unsigned short*)((char*)var_5 + 6);
+            goto block_10;
         } else {
-            do {
-                int next = node->Unknown00 >> 8;
-                node = next != 0 ? reinterpret_cast<const SHAPE*>(reinterpret_cast<const char*>(node) + next) : 0;
-                if (node == 0) {
-                    return result;
+        loop_5:
+            var_2 = *var_5;
+            temp_2 = var_2 >> 8;
+            temp_4 = (temp_2 != 0) ? (int*)((char*)var_5 + temp_2) : 0;
+            var_5 = temp_4;
+            if (temp_4 != 0) {
+                if (*(unsigned char*)temp_4 != 0x69) {
+                    goto loop_5;
                 }
-            } while (static_cast<unsigned char>(node->Unknown00) != 0x69);
-            result = const_cast<SHAPE*>(node + 1);
-            flags = node->height;
-        }
-        if (!(flags & 0x10)) {
-            result = 0;
+                var_2_2 = *(unsigned short*)((char*)temp_4 + 6);
+                var_6 = (char*)temp_4 + 0x10;
+            block_10:
+                if (!(var_2_2 & 0x10)) {
+                    var_6 = 0;
+                }
+            }
         }
     }
-    return result;
+    return var_6;
 }
 #endif
