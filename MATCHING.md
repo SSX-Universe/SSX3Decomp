@@ -11,12 +11,12 @@ Snapshot as of 2026-12-09.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 12,682 | 90.17% |
-| Partial | 375 | 2.67% |
-| Not started | 1,008 | 7.17% |
+| Matching | 12,699 | 90.29% |
+| Partial | 384 | 2.73% |
+| Not started | 982 | 6.98% |
 | **Total** | **14,065** | |
 
-Code matched: 2,168,384 of 3,138,796 bytes (69.08%).
+Code matched: 2,170,040 of 3,138,796 bytes (69.14%).
 
 Not counted above: 1,041 functions (194,708 bytes) in asm segments with no source file. They are the Sony SDK libraries, the toolchain's libc and libgcc, and hand-written assembly, which stay asm (see the roadmap in AGENTS.md).
 
@@ -42,14 +42,14 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ai/rider` | 97 | 7 | 2 | 106 |
 | `sound/ssxSpeech` | 101 | 1 | 0 | 102 |
 | `be/beintreward` | 101 | 0 | 0 | 101 |
+| `render/ps2graphicsman` | 80 | 21 | 32 | 133 |
 | `inline/rider_140738` | 98 | 0 | 2 | 100 |
-| `render/ps2graphicsman` | 79 | 19 | 35 | 133 |
 | `inline/game_244240` | 96 | 0 | 0 | 96 |
 | `util/bxps2memcard` | 91 | 0 | 2 | 93 |
 | `fe/festatenetaccount` | 85 | 3 | 1 | 89 |
 | `fe/festatenetmainmenu` | 83 | 5 | 0 | 88 |
 | `sound/musicsys` | 85 | 1 | 0 | 86 |
-| `fe/fepopup` | 80 | 3 | 0 | 83 |
+| `fe/fepopup` | 81 | 2 | 0 | 83 |
 | `sound/ssxAudio` | 82 | 1 | 0 | 83 |
 | `main/gamestate` | 79 | 3 | 1 | 83 |
 | `fe/festatenetchallenge` | 72 | 7 | 0 | 79 |
@@ -80,6 +80,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `camera/trigger/triggeralgorithms` | 51 | 0 | 3 | 54 |
 | `fe/ovstatelodge` | 49 | 1 | 0 | 50 |
 | `inline/uithing_3A4900` | 50 | 0 | 0 | 50 |
+| `camera/camera` | 44 | 5 | 0 | 49 |
 | `fe/fefullkeyboard` | 47 | 2 | 0 | 49 |
 | `inline/sndplayopts_2B9140` | 49 | 0 | 0 | 49 |
 | `main/loadscreens` | 49 | 0 | 0 | 49 |
@@ -87,7 +88,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ai/computer` | 48 | 0 | 1 | 49 |
 | `be/beintstat` | 48 | 0 | 0 | 48 |
 | `bx/bxstring` | 48 | 0 | 0 | 48 |
-| `camera/camera` | 44 | 4 | 1 | 49 |
 | `sharedfileio/sharedfileio` | 47 | 1 | 0 | 48 |
 | `inline/rendertoggles_3961D8` | 47 | 0 | 0 | 47 |
 | `fe/festatecharequip` | 42 | 4 | 1 | 47 |
@@ -312,6 +312,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `object/flexbridgenode` | 8 | 4 | 0 | 12 |
 | `object/floatingnode` | 12 | 0 | 0 | 12 |
 | `object/railmodifier` | 10 | 2 | 0 | 12 |
+| `render/bxps2ds` | 8 | 4 | 3 | 15 |
 | `render/bxps2intc` | 12 | 0 | 2 | 14 |
 | `sound/ps2soundman` | 12 | 0 | 0 | 12 |
 | `ui/uianimation` | 12 | 0 | 0 | 12 |
@@ -327,7 +328,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `online/dnasman` | 10 | 1 | 0 | 11 |
 | `realcore/system/cmn/printstr` | 11 | 0 | 0 | 11 |
 | `render/beziercache` | 10 | 1 | 3 | 14 |
-| `render/bxps2ds` | 7 | 4 | 4 | 15 |
 | `render/ps2scratchpad` | 11 | 0 | 0 | 11 |
 | `replay/replaycache` | 11 | 0 | 0 | 11 |
 | `sharedfileio/llsharedfileio` | 11 | 0 | 0 | 11 |
@@ -373,6 +373,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `inline/wscriptprocess_30D390` | 9 | 0 | 0 | 9 |
 | `input/inputmap` | 9 | 0 | 0 | 9 |
 | `intersect/overlaplist` | 5 | 4 | 0 | 9 |
+| `object/meshanimnode` | 7 | 2 | 0 | 9 |
 | `object/spline3d` | 9 | 0 | 0 | 9 |
 | `scripter/scriptobjcam` | 9 | 0 | 1 | 10 |
 | `scripter/videngine` | 9 | 0 | 0 | 9 |
@@ -400,7 +401,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `intersect/worldsphtree` | 8 | 0 | 0 | 8 |
 | `lib/spch/spchinit` | 8 | 0 | 0 | 8 |
 | `object/boostnode` | 8 | 0 | 0 | 8 |
-| `object/meshanimnode` | 7 | 1 | 1 | 9 |
 | `object/railmannode` | 8 | 0 | 0 | 8 |
 | `object/texflipmodifier` | 8 | 0 | 0 | 8 |
 | `realcore/std/cmn/ustrcore` | 8 | 0 | 0 | 8 |
@@ -433,6 +433,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `object/spring` | 7 | 0 | 0 | 7 |
 | `realcore/system/cmn/timer` | 6 | 1 | 1 | 8 |
 | `scripter/scriptentity` | 7 | 0 | 0 | 7 |
+| `scripter/scriptobjrider` | 6 | 1 | 0 | 7 |
 | `shape/cmn/shpgetoffset` | 3 | 4 | 0 | 7 |
 | `snd/cmn/sserver` | 7 | 0 | 0 | 7 |
 | `visualfx/aivisualeffectsman` | 7 | 0 | 0 | 7 |
@@ -463,7 +464,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `object/uvscrollmodifier` | 6 | 0 | 0 | 6 |
 | `path/basepath` | 6 | 0 | 0 | 6 |
 | `scripter/scriptobjevent` | 6 | 0 | 1 | 7 |
-| `scripter/scriptobjrider` | 6 | 0 | 1 | 7 |
 | `shape/cmn/creates` | 5 | 1 | 0 | 6 |
 | `sound/controller` | 5 | 1 | 0 | 6 |
 | `util/huffread` | 5 | 1 | 0 | 6 |
@@ -511,6 +511,9 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ui/uiprogress` | 5 | 0 | 0 | 5 |
 | `ui/uiscrollbar` | 5 | 0 | 0 | 5 |
 | `visualfx/airstreamer` | 5 | 0 | 0 | 5 |
+| `visualfx/angerfx` | 4 | 1 | 0 | 5 |
+| `visualfx/boardsparkfx` | 4 | 1 | 0 | 5 |
+| `visualfx/playerindicatorfx` | 4 | 1 | 0 | 5 |
 | `visualfx/punchfx` | 4 | 1 | 0 | 5 |
 | `visualfx/speedboostfx` | 4 | 1 | 1 | 6 |
 | `visualfx/sunfx` | 4 | 1 | 0 | 5 |
@@ -561,9 +564,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `snd/cmn/satospkr` | 3 | 1 | 0 | 4 |
 | `ui/uislider` | 4 | 0 | 0 | 4 |
 | `util/localefile` | 4 | 0 | 0 | 4 |
-| `visualfx/angerfx` | 4 | 0 | 1 | 5 |
-| `visualfx/boardsparkfx` | 4 | 0 | 1 | 5 |
-| `visualfx/playerindicatorfx` | 4 | 0 | 1 | 5 |
 | `worldpainter/worldpainterlayer` | 4 | 0 | 0 | 4 |
 | `_Unknown/cGarbageMan` | 3 | 0 | 0 | 3 |
 | `_Unknown/cSSXAudio_289D60` | 3 | 0 | 0 | 3 |
@@ -873,6 +873,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_00369FF0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0036A190` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0036A2C0` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00372B20` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00375A00` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00375A08` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0038AE28` | 1 | 0 | 0 | 1 |
@@ -946,6 +947,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_UnknownLib/Update` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/___Q24RCMP11RCMP_SYSTEM` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/___Q24RCMP5CODEC` | 1 | 0 | 0 | 1 |
+| `_UnknownLib/func_003B0720` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003B0FA0` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003B0FA8` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003B11F0` | 1 | 0 | 0 | 1 |
@@ -960,6 +962,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_UnknownLib/func_003B17A8` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003B1878` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003B20B8` | 1 | 0 | 0 | 1 |
+| `_UnknownLib/func_003B22F8` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003B2318` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003B2360` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003B2380` | 1 | 0 | 0 | 1 |
@@ -981,8 +984,10 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_UnknownLib/func_003BD220` | 0 | 1 | 0 | 1 |
 | `_UnknownLib/func_003BECA0` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003C0B10` | 1 | 0 | 0 | 1 |
+| `_UnknownLib/func_003C0BE8` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003C1578` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003C15D8` | 1 | 0 | 0 | 1 |
+| `_UnknownLib/func_003C1980` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003C2268` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003C2440` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003C25E0` | 1 | 0 | 0 | 1 |
@@ -1106,6 +1111,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_UnknownLib/func_003CB4A8` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003CB528` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003CB538` | 1 | 0 | 0 | 1 |
+| `_UnknownLib/func_003CBB28` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003CBC00` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003CBC10` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003CBC20` | 1 | 0 | 0 | 1 |
@@ -1122,10 +1128,13 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_UnknownLib/func_003CD1A8` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003CD1D0` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003CD1F8` | 1 | 0 | 0 | 1 |
+| `_UnknownLib/func_003CD260` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003CD690` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003CDDB8` | 1 | 0 | 0 | 1 |
+| `_UnknownLib/func_003CE078` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003CE0B8` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003CE0D8` | 1 | 0 | 0 | 1 |
+| `_UnknownLib/func_003CE0E0` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003CE1A8` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003CEB90` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003CEE08` | 1 | 0 | 0 | 1 |
@@ -1145,8 +1154,10 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_UnknownLib/func_003CF740` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003CF798` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003CF7B0` | 1 | 0 | 0 | 1 |
+| `_UnknownLib/func_003CF958` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003CF998` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003CFB38` | 1 | 0 | 0 | 1 |
+| `_UnknownLib/func_003CFB68` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003CFB98` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003D0C78` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003D0CA0` | 1 | 0 | 0 | 1 |
@@ -1161,6 +1172,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_UnknownLib/func_003D2068` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003D2138` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003D2290` | 1 | 0 | 0 | 1 |
+| `_UnknownLib/func_003D2FA0` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003D2FC0` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003D2FE0` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003D3018` | 1 | 0 | 0 | 1 |
@@ -1172,6 +1184,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_UnknownLib/func_003D32A8` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003D3C90` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003D4898` | 1 | 0 | 0 | 1 |
+| `_UnknownLib/func_003D4900` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003D4950` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003D49D0` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003D4A50` | 1 | 0 | 0 | 1 |
@@ -1182,6 +1195,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_UnknownLib/func_003D6108` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003D61E8` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003D62C8` | 1 | 0 | 0 | 1 |
+| `_UnknownLib/func_003D6318` | 0 | 1 | 0 | 1 |
 | `_UnknownLib/func_003D6360` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003D63F8` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003D6448` | 1 | 0 | 0 | 1 |
@@ -1205,6 +1219,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_UnknownLib/func_003E3350` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003E3478` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003E34E8` | 1 | 0 | 0 | 1 |
+| `_UnknownLib/func_003E3588` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003E35B0` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003E36F8` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003E3968` | 1 | 0 | 0 | 1 |
@@ -1340,6 +1355,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `mem/memfind` | 1 | 0 | 0 | 1 |
 | `mem/memfree` | 1 | 0 | 0 | 1 |
 | `mem/meminit` | 1 | 0 | 0 | 1 |
+| `mem/memlink` | 0 | 1 | 0 | 1 |
 | `mem/memprintf` | 1 | 0 | 0 | 1 |
 | `realcore/codec/cmn/refsize` | 1 | 0 | 0 | 1 |
 | `realcore/system/cmn/crc` | 1 | 0 | 0 | 1 |
@@ -4491,7 +4507,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_00372B20`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `TexRef::TexRefCompare(void const *, void const *)` | Matching | 100.00% | 16 |
 
 ### `_Unknown/func_00375990`
 
@@ -5734,7 +5754,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_UnknownLib/func_003B0720`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `RCMP::CHUNK::CHUNK(void)` | Matching | 83.33% | 24 |
 
 ### `_UnknownLib/func_003B0738`
 
@@ -5958,7 +5982,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_UnknownLib/func_003B22F8`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `func_003B22F8` | Matching | 100.00% | 32 |
 
 ### `_UnknownLib/func_003B2318`
 
@@ -6306,7 +6334,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_UnknownLib/func_003C0BE8`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `func_003C0BE8` | Matching | 100.00% | 48 |
 
 ### `_UnknownLib/func_003C0C18`
 
@@ -6346,7 +6378,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_UnknownLib/func_003C1980`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `func_003C1980` | Matching | 90.00% | 40 |
 
 ### `_UnknownLib/func_003C19A8`
 
@@ -7582,7 +7618,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_UnknownLib/func_003CBB28`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `func_003CBB28` | Matching | 95.00% | 80 |
 
 ### `_UnknownLib/func_003CBB78`
 
@@ -7746,7 +7786,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_UnknownLib/func_003CD260`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `func_003CD260` | Matching | 100.00% | 80 |
 
 ### `_UnknownLib/func_003CD2B0`
 
@@ -7794,7 +7838,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_UnknownLib/func_003CE078`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `func_003CE078` | Matching | 100.00% | 64 |
 
 ### `_UnknownLib/func_003CE0B8`
 
@@ -7814,7 +7862,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_UnknownLib/func_003CE0E0`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `func_003CE0E0` | Matching | 100.00% | 56 |
 
 ### `_UnknownLib/func_003CE118`
 
@@ -8018,7 +8070,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_UnknownLib/func_003CF958`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `func_003CF958` | Matching | 93.75% | 64 |
 
 ### `_UnknownLib/func_003CF998`
 
@@ -8046,7 +8102,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_UnknownLib/func_003CFB68`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `func_003CFB68` | Matching | 91.67% | 48 |
 
 ### `_UnknownLib/func_003CFB98`
 
@@ -8250,7 +8310,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_UnknownLib/func_003D2FA0`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `func_003D2FA0` | Matching | 87.50% | 32 |
 
 ### `_UnknownLib/func_003D2FC0`
 
@@ -8370,7 +8434,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_UnknownLib/func_003D4900`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `func_003D4900` | Matching | 100.00% | 80 |
 
 ### `_UnknownLib/func_003D4950`
 
@@ -8510,7 +8578,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_UnknownLib/func_003D6318`
 
-0 matching, 0 partial, 1 not started (1 total)
+0 matching, 1 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `func_003D6318` | Partial | 66.61% | 72 |
 
 ### `_UnknownLib/func_003D6360`
 
@@ -8734,7 +8806,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_UnknownLib/func_003E3588`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `func_003E3588` | Matching | 90.00% | 40 |
 
 ### `_UnknownLib/func_003E35B0`
 
@@ -11497,7 +11573,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `camera/camera`
 
-44 matching, 4 partial, 1 not started (49 total)
+44 matching, 5 partial, 0 not started (49 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -11533,6 +11609,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cCamera::setCurrentController(eCamControllerType)` | Matching | 95.45% | 88 |
 | `cCamera::updateCamMat` | Partial | 93.67% | 1584 |
 | `cRiderCameraTarget::getPosition(void) const` | Matching | 91.67% | 48 |
+| `cCamera::avoidGround` | Partial | 87.87% | 1896 |
 | `cCamera::snapResultAlgorithm` | Matching | 87.50% | 32 |
 | `cCamera::invalidateSafePosition` | Matching | 87.38% | 32 |
 | `cRiderCameraTarget::getRotation(void) const` | Matching | 83.33% | 24 |
@@ -12810,7 +12887,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/fepopup`
 
-80 matching, 3 partial, 0 not started (83 total)
+81 matching, 2 partial, 0 not started (83 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -12839,6 +12916,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cScreenPopup::checkAndFixTextEntry(cUIText *, char const *)` | Matching | 99.92% | 512 |
 | `cScreenPopup::getTextBoxWrapSize(cUIText *, unsigned short const *, t3Vector &)` | Matching | 99.91% | 496 |
 | `cScreenPopup::getTextBoxSize(cUIText *, char const *, t3Vector &)` | Matching | 99.90% | 416 |
+| `cScreenPopup::getMessageLineWrapSize(cUIText *, char const *, t3Vector &)` | Matching | 99.90% | 408 |
 | `cScreenPopup::getMessageLineWrapSize(cUIText *, unsigned short const *, t3Vector &)` | Matching | 99.89% | 408 |
 | `cScreenPopup::func_001C8EF0(tPopupElement *, t3Vector &, float, bool)` | Matching | 99.87% | 328 |
 | `cScreenPopup::onWidgetEvent(cUIThing *, unsigned int)` | Matching | 99.84% | 496 |
@@ -12878,7 +12956,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cBuyPopupInfo::clear` | Matching | 95.83% | 96 |
 | `cUIStateBuyPopup::onCreateScreen` | Matching | 95.77% | 104 |
 | `cUIStateBuyPopup::func_001CAFC0(int, int, int)` | Matching | 95.71% | 112 |
-| `cScreenPopup::getMessageLineWrapSize(cUIText *, char const *, t3Vector &)` | Partial | 95.49% | 408 |
 | `cScreenPopup::setPrivateDefaultOption(cUIMenu *, int, ePopupType)` | Matching | 95.45% | 88 |
 | `cScreenPopup::getStringSize(cUIText *, tRect *)` | Matching | 95.00% | 80 |
 | `cScreenPopup::onUpdate` | Matching | 95.00% | 80 |
@@ -20212,7 +20289,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `mem/memlink`
 
-0 matching, 0 partial, 1 not started (1 total)
+0 matching, 1 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `MEMCLASS_link` | Partial | 91.45% | 536 |
 
 ### `mem/memprint`
 
@@ -20857,7 +20938,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `object/meshanimnode`
 
-7 matching, 1 partial, 1 not started (9 total)
+7 matching, 2 partial, 0 not started (9 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -20869,6 +20950,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cMeshAnimNode::expire(bool)` | Matching | 96.67% | 120 |
 | `cMeshAnimNode::render` | Partial | 96.33% | 584 |
 | `cMeshAnimNode::writeToReplayFrame(cBxReplayFrame *)` | Matching | 95.00% | 80 |
+| `cMeshAnimNode::cMeshAnimNode(int, tInstanceRecord *, tMakeMeshAnimData *, tCollideInfo const *, cInstanceNode *)` | Partial | 66.79% | 1576 |
 
 ### `object/modifierblock`
 
@@ -22087,7 +22169,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `render/bxps2ds`
 
-7 matching, 4 partial, 4 not started (15 total)
+8 matching, 4 partial, 3 not started (15 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -22095,6 +22177,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `tUnknownGSPacket::func_003625C0(int, int)` | Matching | 100.00% | 160 |
 | `tUnknownGSPacket::func_00362660(int, int, int, int)` | Matching | 100.00% | 120 |
 | `tUnknownDMAChainer::func_00362978(unsigned int, unsigned int)` | Matching | 100.00% | 64 |
+| `func_00364240(cDrawStateList const *, cTexKey)` | Matching | 100.00% | 288 |
 | `cPS2DeferManager::func_00364050` | Matching | 99.99% | 496 |
 | `cPS2DeferManager::func_00362CC8` | Matching | 99.99% | 288 |
 | `tUnknownGSPacket::func_00362478(int, int, int)` | Matching | 98.78% | 328 |
@@ -22432,11 +22515,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cDynamicColourEmitter::cDynamicColourEmitter(void)` | Matching | 93.75% | 64 |
 | `cStaticEmitter::render(tBoundBox const &, t4Vector const &)` | Matching | 92.86% | 56 |
 | `tParticleEmitter::setVelocity(t4Vector const &, float)` | Partial | 92.14% | 464 |
+| `tParticleEmitter::stepContinous(float)` | Partial | 91.20% | 216 |
 | `tParticleEmitter::setSize(float, float, float)` | Matching | 90.00% | 40 |
 | `tParticleEmitter::setPoint(t4Vector const &)` | Matching | 90.00% | 40 |
 | `tParticleEmitter::nextRand(float &)` | Matching | 90.00% | 40 |
 | `tParticleEmitter::stopMotion` | Matching | 83.33% | 24 |
-| `tParticleEmitter::stepContinous(float)` | Partial | 81.11% | 216 |
 
 ### `render/playerlights`
 
@@ -22478,7 +22561,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `render/ps2graphicsman`
 
-79 matching, 19 partial, 35 not started (133 total)
+80 matching, 21 partial, 32 not started (133 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -22514,6 +22597,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cPS2GraphicsMan::UpdateFullScreenEffects(int)` | Matching | 100.00% | 72 |
 | `cPS2GraphicsMan::SetScreenClearColour(tRGB const &)` | Matching | 100.00% | 128 |
 | `cPS2GraphicsMan::loadexecpurge` | Matching | 100.00% | 72 |
+| `tUnknownTenVec3::tUnknownTenVec3(float, float, float, float, float, float, float, float, float, float, float, float, float, float, float, float, float, float, float, float, float, float, float, float, float, float, float, float, float, float)` | Matching | 100.00% | 256 |
 | `cPS2GraphicsMan::SetViewportZBias(float, t4Vector const &)` | Matching | 99.98% | 480 |
 | `cPS2GraphicsMan::GetMeshQuad(tInstanceRecord const *, int, t3Vector *, t2Vector *, tARGB *)` | Matching | 99.98% | 408 |
 | `cPS2GridMesh::Update(t3Vector *)` | Partial | 99.73% | 296 |
@@ -22539,6 +22623,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cPS2GraphicsMan::SetShadowCharMatrices(t4Matrix const &, t4Vector const &, t4Vector const &)` | Matching | 97.71% | 192 |
 | `cPS2GridMesh::func_00385A38(short *, int, t3Vector const &)` | Partial | 97.69% | 104 |
 | `cPS2GraphicsMan::func_00386DD0(tUnknownStrip const *, int, int, int, bool)` | Matching | 97.62% | 168 |
+| `cPS2GraphicsMan::func_0037A430` | Partial | 97.38% | 272 |
 | `cPS2GraphicsMan::func_00383770(int, int, int, int, int)` | Matching | 97.37% | 152 |
 | `cPS2GraphicsMan::Purge` | Matching | 97.22% | 144 |
 | `cLineBuilder::func_00384DC0` | Matching | 97.22% | 144 |
@@ -22575,6 +22660,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cPS2GraphicsMan::update` | Matching | 87.50% | 32 |
 | `cPS2GraphicsMan::EnumerateDisplayModes` | Partial | 83.87% | 304 |
 | `cPS2GraphicsMan::GetDisplayModeName(int)` | Matching | 83.33% | 24 |
+| `cPS2GraphicsMan::func_0037A260(int)` | Partial | 82.73% | 464 |
 | `cLineBuilder::func_00384FD0(tUnknownLineVertex const &, t4Vector const &)` | Partial | 81.65% | 216 |
 | `cPS2GridMesh::cPS2GridMesh(int, int, cPS2GraphicsMan *, int)` | Partial | 80.31% | 296 |
 | `cPS2GraphicsMan::SetDisplayMode(int)` | Partial | 79.00% | 160 |
@@ -23063,7 +23149,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `scripter/scriptobjrider`
 
-6 matching, 0 partial, 1 not started (7 total)
+6 matching, 1 partial, 0 not started (7 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -23071,6 +23157,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cScriptObjRider::IsMatchingEntity(cScriptPlayerEntity *, int)` | Matching | 100.00% | 200 |
 | `cScriptObjRider::ScriptAnimIDToGameAnimInfo(int, int &, int &)` | Matching | 100.00% | 40 |
 | `cScriptObjRider::IsSuitableRole(cRider *, int, cScriptPlayerMain *)` | Matching | 99.95% | 88 |
+| `cScriptObjRider::OnStartObjectUse(int)` | Partial | 99.37% | 2552 |
 | `cScriptObjRider::cScriptObjRider(void)` | Matching | 97.22% | 144 |
 | `cScriptObjRider::ScriptSoundIDToGameSoundInfo(int, int &, int &)` | Matching | 83.33% | 24 |
 
@@ -26059,7 +26146,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `visualfx/angerfx`
 
-4 matching, 0 partial, 1 not started (5 total)
+4 matching, 1 partial, 0 not started (5 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -26067,6 +26154,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cAngerFX::~cAngerFX(void)` | Matching | 99.51% | 368 |
 | `cAngerFX::cAngerFX(int)` | Matching | 99.43% | 384 |
 | `cAngerFX::reset` | Matching | 90.00% | 40 |
+| `cAngerFX::render` | Partial | 82.52% | 1360 |
 
 ### `visualfx/attachedemitterfx`
 
@@ -26143,7 +26231,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `visualfx/boardsparkfx`
 
-4 matching, 0 partial, 1 not started (5 total)
+4 matching, 1 partial, 0 not started (5 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -26151,6 +26239,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cBoardSparkFX::render` | Matching | 99.07% | 608 |
 | `cBoardSparkFX::reset` | Matching | 98.79% | 336 |
 | `cBoardSparkFX::~cBoardSparkFX(void)` | Matching | 98.55% | 400 |
+| `cBoardSparkFX::update` | Partial | 89.44% | 2224 |
 
 ### `visualfx/boardtrailfx`
 
@@ -26312,7 +26401,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `visualfx/playerindicatorfx`
 
-4 matching, 0 partial, 1 not started (5 total)
+4 matching, 1 partial, 0 not started (5 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -26320,6 +26409,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cPlayerIndicatorFX::update` | Matching | 98.56% | 288 |
 | `cPlayerIndicatorFX::~cPlayerIndicatorFX(void)` | Matching | 98.35% | 352 |
 | `cPlayerIndicatorFX::reset` | Matching | 97.60% | 168 |
+| `cPlayerIndicatorFX::render` | Partial | 76.50% | 1840 |
 
 ### `visualfx/ps2lensfx`
 

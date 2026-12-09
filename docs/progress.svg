@@ -15,17 +15,17 @@
   <text x="24" y="34" class="title">SSX 3 decompilation progress</text>
   <text x="24" y="54" class="sub">NTSC-U SLUS_207.72 · matching C++ · updated 2026-12-09</text>
   <text x="24" y="84" class="label">Total matching</text>
-  <text x="616" y="84" class="pct" text-anchor="end">69.08%</text>
+  <text x="616" y="84" class="pct" text-anchor="end">69.14%</text>
   <rect x="24" y="94" width="592" height="18" rx="4" class="track"/>
-  <rect x="24" y="94" width="409.0" height="18" rx="4" class="done"/>
-  <rect x="433.0" y="94" width="58.6" height="18" class="partial"/>
-  <text x="24" y="130" class="detail">2,168,384 of 3,138,796 bytes of code matched</text>
+  <rect x="24" y="94" width="409.3" height="18" rx="4" class="done"/>
+  <rect x="433.3" y="94" width="61.0" height="18" class="partial"/>
+  <text x="24" y="130" class="detail">2,170,040 of 3,138,796 bytes of code matched</text>
   <text x="24" y="158" class="label">Functions</text>
-  <text x="616" y="158" class="pct" text-anchor="end">90.17%</text>
+  <text x="616" y="158" class="pct" text-anchor="end">90.29%</text>
   <rect x="24" y="168" width="592" height="18" rx="4" class="track"/>
-  <rect x="24" y="168" width="533.8" height="18" rx="4" class="done"/>
-  <rect x="557.8" y="168" width="15.8" height="18" class="partial"/>
-  <text x="24" y="204" class="detail">12,682 of 14,065 functions matched · 375 partial</text>
+  <rect x="24" y="168" width="534.5" height="18" rx="4" class="done"/>
+  <rect x="558.5" y="168" width="16.2" height="18" class="partial"/>
+  <text x="24" y="204" class="detail">12,699 of 14,065 functions matched · 384 partial</text>
   <text x="24" y="232" class="label">Data</text>
   <text x="616" y="232" class="pct" text-anchor="end">41.34%</text>
   <rect x="24" y="242" width="592" height="18" rx="4" class="track"/>
@@ -33,11 +33,11 @@
   <rect x="268.8" y="242" width="0.0" height="18" class="partial"/>
   <text x="24" y="278" class="detail">175,904 of 425,472 bytes of initialised data in C++ (.data, .rodata, .lit4, .sdata)</text>
   <text x="24" y="306" class="label">Function names</text>
-  <text x="616" y="306" class="pct" text-anchor="end">78.57%</text>
+  <text x="616" y="306" class="pct" text-anchor="end">78.58%</text>
   <rect x="24" y="316" width="592" height="18" rx="4" class="track"/>
   <rect x="24" y="316" width="452.4" height="18" rx="4" class="done"/>
   <rect x="476.4" y="316" width="12.8" height="18" class="created"/>
-  <text x="24" y="352" class="detail">11,051 of 14,065 functions named · 10,748 original (green) · 303 created (blue)</text>
+  <text x="24" y="352" class="detail">11,052 of 14,065 functions named · 10,748 original (green) · 304 created (blue)</text>
   <text x="24" y="380" class="label">Variable names</text>
   <text x="616" y="380" class="pct" text-anchor="end">19.43%</text>
   <rect x="24" y="390" width="592" height="18" rx="4" class="track"/>
