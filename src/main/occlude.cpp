@@ -3,7 +3,6 @@
 #include "render/graphicsman.h"
 
 extern "C" void qsort(void* base, unsigned int count, unsigned int size, int (*cmp)(const void*, const void*));
-extern "C" int func_00242978(const void*, const void*);
 extern "C" void func_002429B0(cOcclusionMan* self, const t4Vector& eye, tVisCurtainRecord* pVis);
 void func_00229F88(int index, const t4Vector& plane, const t4Matrix& matrix);
 
@@ -98,7 +97,7 @@ void cOcclusionMan::updateView(const tBoundBox& box)
             }
         }
         if (m_iNumInView) {
-            qsort(m_InView, m_iNumInView, 8, func_00242978);
+            qsort(m_InView, m_iNumInView, 8, _VisSortFunc);
             m_iNumActive = m_iNumInView < 3 ? m_iNumInView : 2;
             for (int i = 0; i < m_iNumActive; i++) {
                 m_uiVisMask |= 1 << i;
@@ -111,7 +110,21 @@ void cOcclusionMan::updateView(const tBoundBox& box)
 }
 #endif
 
-INCLUDE_ASM("main/occlude", func_00242978);
+INCLUDE_ASM("main/occlude", _VisSortFunc__13cOcclusionManPCvT1);
+#ifdef SKIP_ASM
+int cOcclusionMan::_VisSortFunc(const void* a, const void* b)
+{
+    const tVisInView* inViewA = static_cast<const tVisInView*>(a);
+    const tVisInView* inViewB = static_cast<const tVisInView*>(b);
+    if (inViewA->fDist < inViewB->fDist) {
+        return -1;
+    }
+    if (inViewB->fDist < inViewA->fDist) {
+        return 1;
+    }
+    return 0;
+}
+#endif
 
 INCLUDE_ASM("main/occlude", func_002429B0);
 

@@ -5064,6 +5064,7 @@ _$_13cOcclusionMan = 0x00242518; //type:func
 addVisCurtain__13cOcclusionManP17tVisCurtainRecord = 0x00242540; //type:func
 removeVisCurtain__13cOcclusionManP17tVisCurtainRecord = 0x00242570; //type:func
 updateView__13cOcclusionManRC9tBoundBox = 0x002425C0; //type:func
+_VisSortFunc__13cOcclusionManPCvT1 = 0x00242978; //type:func
 construct__12cStreamPause = 0x00242D10; //type:func
 _$_5cGame = 0x00243838; //type:func
 func_002438E0__Fv = 0x002438E0; //type:func
