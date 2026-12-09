@@ -116,6 +116,17 @@ struct DECODER {
     /* 0x18 */ // vtable pointer
 };
 
+// A millisecond timer the player allocates (PSP DWARF: PspMsTimer, 0x18 bytes; the PS2 name is from the symbol of
+// Update). Fields by offset.
+struct AV_MS_TIMER {
+    void Update();
+    /* 0x00 */ int Unknown0; // TIMER_gettick at start-up
+    /* 0x04 */ char Unknown4[0x4];
+    /* 0x08 */ long Unknown8; // elapsed ticks (64-bit: long on the EE)
+    /* 0x10 */ int Unknown10; // the speed (0x1000 is normal)
+    /* 0x14 */ char Unknown14[0x4];
+};
+
 class PspAvPlayer {
 public:
     // Allocates through the movie library's memory callbacks (inline in the PSP build too).
@@ -147,18 +158,24 @@ public:
     /* 0x08 */ void* Unknown08; // likewise
     /* 0x0C */ char Unknown0C[0x8];
     /* 0x14 */ int Unknown14; // non-zero when Unknown34 is a stream too
-    /* 0x18 */ char Unknown18[0x8];
+    /* 0x18 */ char Unknown18[0x4];
+    /* 0x1C */ int Unknown1C; // when zero, GetFirstFrame makes the audio stream
     /* 0x20 */ void* Unknown20; // a buffer the destructor frees through the memory callbacks func_003DE928 fills in
-    /* 0x24 */ char Unknown24[0x4];
+    /* 0x24 */ int Unknown24; // an async file handle; Unknown20 receives its data
     /* 0x28 */ void* Unknown28; // likewise
-    /* 0x2C */ char Unknown2C[0x4];
+    /* 0x2C */ int Unknown2C; // likewise for Unknown28
     /* 0x30 */ int Unknown30; // a stream handle (STREAM_destroy)
     /* 0x34 */ int Unknown34; // likewise
-    /* 0x38 */ char Unknown38[0xC];
+    /* 0x38 */ int Unknown38; // what STREAM_queuemem returned for Unknown20
+    /* 0x3C */ int Unknown3C; // likewise for Unknown28 (the first one's when Unknown14 is 0)
+    /* 0x40 */ int Unknown40; // GetFirstFrame's timeout argument
     /* 0x44 */ unsigned int mCurrentFrame; // the decoder's current frame number after GetFrame (no source name)
     /* 0x48 */ float mGoalFrame;
-    /* 0x4C */ char Unknown4C[0x10];
-    /* 0x5C */ void* Unknown5C; // freed through rcmp_sys by the destructor
+    /* 0x4C */ unsigned int Unknown4C; // the timer's elapsed time, in milliseconds, at start-up
+    /* 0x50 */ int Unknown50;
+    /* 0x54 */ int Unknown54; // whether the audio stream was set up
+    /* 0x58 */ int Unknown58;
+    /* 0x5C */ AV_MS_TIMER* Unknown5C; // freed through rcmp_sys by the destructor
     /* 0x60 */ int Unknown60; // cleared by the constructors before the init call
     /* 0x64 */ DECODER* mDecoder;
     /* 0x68 */ char Unknown68[0xC];
