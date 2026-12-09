@@ -340,6 +340,154 @@ void cPS2GraphicsMan::GetViewportPerspective(float& fov, float& nearZ, float& fa
 #endif
 
 INCLUDE_ASM("render/ps2graphicsman", SetViewportPerspective__15cPS2GraphicsManfff);
+#ifdef SKIP_ASM
+// Sets the top viewport's perspective and rebuilds the projections from it and the window: Unknown6AF0 to GS
+// coordinates (16ths of a pixel around 2048, z over the z buffer's range), with the window's near and far corners in
+// Unknown6B70/Unknown6B80; Unknown5860 to clip space; and Unknown57C0 to clip space scaled to the guard band.
+// Ported from DevvyDont's matching body (statement order kept).
+void cPS2GraphicsMan::SetViewportPerspective(float fov, float nearZ, float farZ)
+{
+    sViewportStack* viewport = &ViewportStack[mViewportStackIdx];
+    viewport->Unknown020 = 0;
+    viewport->NearZ = nearZ;
+    viewport->FarZ = farZ;
+    viewport->FOV = fov;
+    float x = ViewportStack[mViewportStackIdx].Window.X;
+    float y = ViewportStack[mViewportStackIdx].Window.Y;
+    float w = ViewportStack[mViewportStackIdx].Window.W;
+    float h = ViewportStack[mViewportStackIdx].Window.H;
+    float zScale;
+    float zCentre;
+    float zMax;
+    if (Unknown5A40 == 0x31) {
+        zMax = 16777215.0f;
+        zScale = -8388467.5f;
+        zCentre = 8388467.5f;
+    } else {
+        zMax = 65535.0f;
+        zScale = -32767.5f;
+        zCentre = 32767.5f;
+    }
+    Unknown590C = farZ;
+    Unknown5908 = fov;
+    unsigned int screenHeight = GetScreenHeight();
+    unsigned int screenWidth = GetScreenWidth();
+    float aspect = (float)screenHeight * 1.3333334f / (float)screenWidth;
+    float s;
+    float c;
+    EA::Math::fSinCos(fov, s, c);
+    float sx = w * 0.5f / (s / c);
+    float sy = sx * aspect;
+    int format = mTVDisplayFormat.mDisplayFormat;
+    if (format < 3) {
+        if (format >= 0) {
+            sx *= mTVDisplayFormat.mfXAspectAdjust;
+            sy *= mTVDisplayFormat.mfYAspectAdjust;
+        }
+    }
+    float offX = 32768.0f - (float)(GetScreenWidth() * 8);
+    float offY = 32768.0f - (float)(GetScreenHeight() * 8);
+    float zz = -zMax * nearZ / (farZ - nearZ);
+    Unknown6AF0.Unknown00[0][0] = sx * 16.0f;
+    Unknown6AF0.Unknown00[1][0] = 0.0f;
+    Unknown6AF0.Unknown00[2][0] = (w * 0.5f + x) * 16.0f + offX;
+    Unknown6AF0.Unknown00[3][0] = 0.0f;
+    Unknown6AF0.Unknown00[0][1] = 0.0f;
+    Unknown6AF0.Unknown00[1][1] = -sy * 16.0f;
+    Unknown6AF0.Unknown00[2][1] = (h * 0.5f + y) * 16.0f + offY;
+    Unknown6AF0.Unknown00[3][1] = 0.0f;
+    Unknown6AF0.Unknown00[0][2] = 0.0f;
+    Unknown6AF0.Unknown00[1][2] = 0.0f;
+    Unknown6AF0.Unknown00[2][2] = zz;
+    float zOffset = -farZ * zz + viewport->Unknown01C;
+    Unknown6AF0.Unknown00[3][2] = zOffset;
+    Unknown6AF0.Unknown00[0][3] = 0.0f;
+    Unknown6AF0.Unknown00[1][3] = 0.0f;
+    Unknown6AF0.Unknown00[2][3] = 1.0f;
+    Unknown6AF0.Unknown00[3][3] = 0.0f;
+    Unknown6B70.x = x * 16.0f + offX;
+    Unknown6B70.y = y * 16.0f + offY;
+    Unknown6B70.z = zz * nearZ + zOffset;
+    Unknown6B80.x = (x + w) * 16.0f + offX;
+    Unknown6B80.y = (y + h) * 16.0f + offY;
+    Unknown6B80.z = zz * farZ + zOffset;
+    Unknown6B70.w = 1.0f / nearZ;
+    Unknown6B80.w = 1.0f / farZ;
+    Unknown6B90 = 0;
+    float aspect2 = aspect * (w / h);
+    float px = 1.0f / tanf(fov);
+    float py = 1.0f / tanf(fov) * aspect2;
+    format = mTVDisplayFormat.mDisplayFormat;
+    if (format < 3) {
+        if (format >= 0) {
+            px *= mTVDisplayFormat.mfXAspectAdjust;
+            py *= mTVDisplayFormat.mfYAspectAdjust;
+        }
+    }
+    float width = (float)GetScreenWidth();
+    float cx = (w * 0.5f - width * 0.5f) + x;
+    float height = (float)GetScreenHeight();
+    float cy = (h * 0.5f - height * 0.5f) + y;
+    float zA = (farZ + nearZ) / (farZ - nearZ);
+    float zB = -(2.0f * farZ * nearZ) / (farZ - nearZ);
+    Unknown5860.Unknown00[0][0] = px;
+    Unknown5860.Unknown00[0][1] = 0.0f;
+    Unknown5860.Unknown00[0][2] = 0.0f;
+    Unknown5860.Unknown00[0][3] = 0.0f;
+    Unknown5860.Unknown00[1][0] = 0.0f;
+    Unknown5860.Unknown00[1][1] = py;
+    Unknown5860.Unknown00[1][2] = 0.0f;
+    Unknown5860.Unknown00[1][3] = 0.0f;
+    Unknown5860.Unknown00[2][0] = 0.0f;
+    Unknown5860.Unknown00[2][1] = 0.0f;
+    Unknown5860.Unknown00[2][2] = zA;
+    Unknown5860.Unknown00[2][3] = 1.0f;
+    Unknown5860.Unknown00[3][0] = 0.0f;
+    Unknown5860.Unknown00[3][1] = 0.0f;
+    Unknown5860.Unknown00[3][2] = zB;
+    Unknown5860.Unknown00[3][3] = 0.0f;
+    Unknown58E0.x = w * 0.5f;
+    Unknown58E0.y = -(h * 0.5f);
+    Unknown58E0.z = zScale;
+    Unknown58E0.w = 0.0f;
+    Unknown58F0.x = cx + 2047.5f;
+    Unknown58F0.y = cy + 2047.5f;
+    Unknown58F0.z = zCentre + viewport->Unknown01C;
+    Unknown58F0.w = 0.0f;
+    float gw = 2048.0f - 2.0f * EA::Math::fAbs(cx);
+    float gh = 2048.0f - 2.0f * EA::Math::fAbs(cy);
+    Unknown57C0.Unknown00[0][0] = w / gw * px;
+    Unknown57C0.Unknown00[0][1] = 0.0f;
+    Unknown57C0.Unknown00[0][2] = 0.0f;
+    Unknown57C0.Unknown00[0][3] = 0.0f;
+    Unknown57C0.Unknown00[1][0] = 0.0f;
+    Unknown57C0.Unknown00[1][1] = h / gh * py;
+    Unknown57C0.Unknown00[1][2] = 0.0f;
+    Unknown57C0.Unknown00[1][3] = 0.0f;
+    Unknown57C0.Unknown00[2][0] = 0.0f;
+    Unknown57C0.Unknown00[2][1] = 0.0f;
+    Unknown57C0.Unknown00[2][2] = zA;
+    Unknown57C0.Unknown00[2][3] = 1.0f;
+    Unknown57C0.Unknown00[3][0] = 0.0f;
+    Unknown57C0.Unknown00[3][1] = 0.0f;
+    Unknown57C0.Unknown00[3][2] = zB;
+    Unknown57C0.Unknown00[3][3] = 0.0f;
+    Unknown5840.x = gw * 0.5f;
+    Unknown5840.y = -(gh * 0.5f);
+    Unknown5840.z = zScale;
+    Unknown5840.w = 0.0f;
+    Unknown5850.x = cx + 2047.5f;
+    Unknown5850.y = cy + 2047.5f;
+    Unknown5850.z = zCentre + viewport->Unknown01C;
+    Unknown5850.w = 0.0f;
+    func_00376938(x, y, w, h);
+    Unknown5910 = 40000.0f;
+    Unknown5920.x = 1023.0f;
+    Unknown5920.y = 0.0f;
+    Unknown5920.z = 0.0f;
+    Unknown5920.w = 1023.0f / 40000.0f;
+}
+#endif
 
 INCLUDE_ASM("render/ps2graphicsman", SetViewportZBias__15cPS2GraphicsManfRC8t4Vector);
 #ifdef SKIP_ASM
