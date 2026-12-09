@@ -5,6 +5,14 @@
 #include "ui/uiscreen.h"
 #include "ui/uiprogress.h"
 #include "ui/uianimation.h"
+#include "ui/uiicon.h"
+#include "ui/uimenu.h"
+#include "ui/uilistbox.h"
+#include "ui/uipair.h"
+#include "ui/uislider.h"
+#include "ui/uitext.h"
+#include "ui/uitextscroll.h"
+#include "ui/uivector.h"
 #include "refpack.h"
 #include "realmem.h"
 
@@ -404,6 +412,156 @@ cUIThing* cUIScreen::createObjectByHashName(unsigned int hashname)
 #endif
 
 INCLUDE_ASM("ui/uiscreen", createObjectByStruct__9cUIScreenP13tUIBaseObject);
+#ifdef SKIP_ASM
+// Creates the UI thing a screen-data record describes. Groups, menus and text scrolls take the things their records
+// name as children; pairs, progress bars, scroll bars and sliders take theirs as parts.
+cUIThing* cUIScreen::createObjectByStruct(tUIBaseObject* pData)
+{
+    switch (pData->mTag) {
+    case 0x11: {
+        cUIIcon* icon = new ("UIIcon", 0x20000000, 0) cUIIcon(this, 0);
+        icon->setUIData(pData);
+        return icon;
+    }
+    case 0x10: {
+        cUIGroup* group = new ("cUIGroup", 0x20000000, 0) cUIGroup(this, 0);
+        unsigned int* pHash = reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(pData) + 0x24);
+        for (unsigned int i = 0; i < *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(pData) + 0x20); i++) {
+            cUIThing* thing = getObjectByHashName(*pHash);
+            if (thing) {
+                thing->removeFromList();
+                thing->setParent(group);
+                group->addToEnd(thing);
+            }
+            pHash++;
+        }
+        group->setUIData(pData);
+        return group;
+    }
+    case 0x12: {
+        cUIListBox* listBox = new ("UIListBox", 0x20000000, 0) cUIListBox(this, 0);
+        listBox->setUIData(pData);
+        return listBox;
+    }
+    case 0x13: {
+        cUIMenu* menu = new ("UIMenu", 0x20000000, 0) cUIMenu(this, 0);
+        unsigned int* pHash = reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(pData) + 0x24);
+        for (unsigned int i = 0; i < *(reinterpret_cast<unsigned char*>(pData) + 0x20); i++) {
+            cUIThing* thing = getObjectByHashName(*pHash);
+            if (thing) {
+                thing->removeFromList();
+                thing->setParent(menu);
+                menu->addToEnd(thing);
+            }
+            pHash++;
+        }
+        menu->setUIData(pData);
+        return menu;
+    }
+    case 0x15: {
+        cUIPair* pair = new ("UIPair", 0x20000000, 0) cUIPair(this, 0);
+        pair->setUIData(pData);
+        unsigned int* pHash = reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(pData) + 0x20);
+        cUIThing* entry = getObjectByHashName(*pHash);
+        if (entry) {
+            entry->removeFromList();
+            entry->setParent(pair);
+            pair->setEntry(entry);
+        }
+        pHash++;
+        cUIThing* widget = getObjectByHashName(*pHash);
+        if (widget) {
+            widget->setOrientation(cUIThing::kOrientation_Horizontal);
+            widget->removeFromList();
+            widget->setParent(pair);
+            pair->setWidget(widget);
+        }
+        return pair;
+    }
+    case 0x19: {
+        cUIProgress* progress = new ("cUIProgress", 0x20000000, 0) cUIProgress(this, 0);
+        progress->setUIData(pData);
+        unsigned int* pHash = reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(pData) + 0x20);
+        cUIThing* background = getObjectByHashName(pHash[0]);
+        if (background) {
+            background->removeFromList();
+            background->setParent(progress);
+            progress->setBackgroundObject(background);
+        }
+        cUIThing* knob = getObjectByHashName(pHash[1]);
+        if (knob) {
+            knob->removeFromList();
+            knob->setParent(progress);
+            progress->setKnobObject(knob);
+        }
+        return progress;
+    }
+    case 0x21: {
+        cUIScrollBar* scrollBar = new ("cUIScroll", 0x20000000, 0) cUIScrollBar(this, 0);
+        scrollBar->setUIData(pData);
+        unsigned int* pHash = reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(pData) + 0x20);
+        cUIThing* background = getObjectByHashName(pHash[0]);
+        if (background) {
+            background->removeFromList();
+            background->setParent(scrollBar);
+            scrollBar->setBackgroundObject(background);
+        }
+        cUIThing* knob = getObjectByHashName(pHash[1]);
+        if (knob) {
+            knob->removeFromList();
+            knob->setParent(scrollBar);
+            scrollBar->setKnobObject(knob);
+        }
+        return scrollBar;
+    }
+    case 0x16: {
+        cUISlider* slider = new ("cUISlider", 0x20000000, 0) cUISlider(this, 0);
+        slider->setUIData(pData);
+        unsigned int* pHash = reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(pData) + 0x24);
+        cUIThing* background = getObjectByHashName(pHash[0]);
+        if (background) {
+            background->removeFromList();
+            background->setParent(slider);
+            slider->setBackgroundObject(background);
+        }
+        cUIThing* knob = getObjectByHashName(pHash[1]);
+        if (knob) {
+            knob->removeFromList();
+            knob->setParent(slider);
+            slider->setKnobObject(knob);
+        }
+        return slider;
+    }
+    case 0x17: {
+        cUIText* text = new ("UIText", 0x20000000, 0) cUIText(this, 0);
+        text->setUIData(pData);
+        return text;
+    }
+    case 0x20: {
+        tUITextScroll* pScrollData = reinterpret_cast<tUITextScroll*>(pData);
+        cUITextScroll* textScroll = new ("cUITextScroll", 0x20000000, 0) cUITextScroll(this, 0);
+        unsigned int* pHash = reinterpret_cast<unsigned int*>(pScrollData + 1);
+        for (unsigned int i = 0; i < pScrollData->mNumItems; i++) {
+            cUIThing* thing = getObjectByHashName(*pHash);
+            if (thing) {
+                thing->removeFromList();
+                thing->setParent(textScroll);
+                textScroll->addToEnd(thing);
+            }
+            pHash++;
+        }
+        textScroll->setUIData(pData);
+        return textScroll;
+    }
+    case 0x18: {
+        cUIVector* vector = new ("UIVector", 0x20000000, 0) cUIVector(this, 0);
+        vector->setUIData(pData);
+        return vector;
+    }
+    }
+    return 0;
+}
+#endif
 
 INCLUDE_ASM("ui/uiscreen", onInput__9cUIScreenPC8cUIInput);
 #ifdef SKIP_ASM

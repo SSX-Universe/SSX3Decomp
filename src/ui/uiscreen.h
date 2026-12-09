@@ -147,9 +147,22 @@ public:
 class cUIScrollBar : public cUIThing {
 public:
     cUIScrollBar();
-    cUIScrollBar(cUIScreen* screen, cUIThing* parent); // PSP name
-    void setBackgroundObject(cUIThing* object); // PSP name
-    void setKnobObject(cUIThing* object);       // PSP name
+    cUIScrollBar(cUIScreen* screen, cUIThing* parent) : cUIThing(screen, parent) // PSP name
+    {
+        mpObjBackground = 0;
+        mpObjKnob = 0;
+        mpUpArrow = 0;
+        mpDownArrow = 0;
+        mpHideOnEmpty = 0;
+        mUnknown88 = 0;
+        mValue = 0;
+        mNumValues = 0;
+        mPage = 0;
+        mszUpHighlight[0] = 0;
+        mszDownHighlight[0] = 0;
+    }
+    void setBackgroundObject(cUIThing* object) { mpObjBackground = object; } // PSP name
+    void setKnobObject(cUIThing* object) { mpObjKnob = object; }             // PSP name
     // Descriptive names (no PSP or prototype counterpart).
     void setUpArrow(cUIThing* object);
     void setDownArrow(cUIThing* object);
