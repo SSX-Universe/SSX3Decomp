@@ -11,12 +11,12 @@ Snapshot as of 2026-12-10.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 13,039 | 92.71% |
+| Matching | 13,040 | 92.71% |
 | Partial | 408 | 2.90% |
-| Not started | 618 | 4.39% |
+| Not started | 617 | 4.39% |
 | **Total** | **14,065** | |
 
-Code matched: 2,231,792 of 3,138,796 bytes (71.10%).
+Code matched: 2,231,808 of 3,138,796 bytes (71.10%).
 
 Not counted above: 1,041 functions (194,708 bytes) in asm segments with no source file. They are the Sony SDK libraries, the toolchain's libc and libgcc, and hand-written assembly, which stay asm (see the roadmap in AGENTS.md).
 
@@ -780,6 +780,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_001DCCB0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001DCCB8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001DCCC0` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_001DCCC8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001DD778` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001E02C8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001E12F0` | 0 | 1 | 0 | 1 |
@@ -2644,7 +2645,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_001DCCC8`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cRealFE::playAttractMovie` | Matching | 0.00% | 16 |
 
 ### `_Unknown/func_001DD778`
 
