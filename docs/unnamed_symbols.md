@@ -823,8 +823,9 @@ Still placeholders, with no PSP method that fits (July 17: no cFERider sections)
 - `func_00252650` (mem/memstd): returns the block header's type word. FIFA's memstd.o has MEM_name in this place, but a name isn't a type, so it stays unnamed.
 - `func_00252688` (mem/memstd): sets the text pointer func_00252660 reads.
 - `func_002523D0` (after mem/memfree): the library's own free (locks the class mutex, merges free neighbours); MEM_free itself only calls operator delete[].
-- `func_002525F8`, `func_002526B8`: mutex-guarded calls into cMemMan (internalBlockSize, func_00319BD8).
-- `func_00252FC8` to `func_002530D0`: seven wrappers of MEM_allocaligna and _MEM_allocaligna with fixed flags.
+- `func_002525F8` (cMemMan::blockSize, still asm: an out-of-line copy of the header inline), `func_002526B8` (decompiled, `void* func_002526B8(void* ptr, unsigned int size)`): mutex-guarded calls into cMemMan (internalBlockSize, func_00319BD8).
+- `func_00252FC8` to `func_002530D0` (decompiled): seven wrappers of MEM_allocaligna and _MEM_allocaligna with fixed arguments (func_00252FC8 aligns to 0x80 and takes name, size, flags; func_00252FF0/00253018 take name, size, flags; the last four take only a size).
+- `func_00251CF0`, `func_00251CF8` (decompiled): return 0.
 
 
 ## online/lobbyman: handlers batch (2026-12-07, manager)

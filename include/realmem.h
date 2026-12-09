@@ -49,6 +49,18 @@ extern MEMCLASS* memclass[64];
 void* MEM_allocaligna(const char* name, int size, int align, int offset, int flags, bool unknown);
 
 extern "C" {
+// Unnamed small functions (docs/unnamed_symbols.md): clear the class table, two that return 0, and seven
+// wrappers of MEM_allocaligna / _MEM_allocaligna with fixed arguments.
+void func_002516F0(void);
+int func_00251CF0(void);
+int func_00251CF8(void);
+void* func_00252FC8(const char* name, int size, int flags);
+void* func_00252FF0(const char* name, int size, int flags);
+void* func_00253018(const char* name, int size, int flags);
+void* func_00253040(int size);
+void* func_00253070(int size);
+void* func_002530A0(int size);
+void* func_002530D0(int size);
 // Fills in a block header (PSP signature). The name and the fourth argument aren't used on the PS2.
 // Returns the size plus the header's.
 int MEM_initblock(MEMBLOCK* block, const char* name, int size, int unknown, int type, MEMBLOCK* prev,
