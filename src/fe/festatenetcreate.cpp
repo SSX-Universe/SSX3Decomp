@@ -1079,23 +1079,25 @@ bool cFEStateCreateStep1::func_001B9FA0()
 
 INCLUDE_ASM("fe/festatenetcreate", func_001BA110__19cFEStateCreateStep1);
 #ifdef SKIP_ASM
-// 76.15%: same behaviour, see docs/problematic_functions.md.
 bool cFEStateCreateStep1::func_001BA110()
 {
     bool ok = func_001B9D68();
+    // Each stage sets one result from a shared true value and the next stage tests a copy of it.
+    bool yes = true;
+    bool r = false;
     if (ok) {
-        ok = false;
         if (func_001B9FA0()) {
-            ok = true;
+            r = yes;
         }
     }
-    if (ok) {
-        ok = false;
+    bool t = r;
+    r = false;
+    if (t) {
         if (func_001B9B18()) {
-            ok = true;
+            r = yes;
         }
     }
-    return ok;
+    return r;
 }
 #endif
 
