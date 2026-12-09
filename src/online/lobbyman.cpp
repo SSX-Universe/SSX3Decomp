@@ -1977,7 +1977,7 @@ cBXString LobbyMan::func_00260E50(int error)
 
 INCLUDE_ASM("online/lobbyman", func_00260F10__8LobbyMan);
 #ifdef SKIP_ASM
-// 95.1%: same behaviour, see docs/problematic_functions.md.
+// 96.3%: same behaviour, the stores of 1 come out in another order, see docs/problematic_functions.md.
 // Clears the account being entered and sets its defaults (born 1 January 1985).
 void LobbyMan::func_00260F10()
 {
@@ -1986,13 +1986,13 @@ void LobbyMan::func_00260F10()
     Unknown260.Unknown08.release();
     Unknown260.Unknown0C.release();
     Unknown260.Unknown10.release();
+    Unknown260.Unknown28 = 1;
     Unknown260.Unknown2C = 1;
+    Unknown260.Unknown38 = 1;
+    Unknown260.Unknown34 = 0;
+    Unknown260.Unknown3C = 1;
     Unknown260.Unknown30 = 1985;
     Unknown260.Unknown40 = 0;
-    Unknown260.Unknown38 = 1;
-    Unknown260.Unknown3C = 1;
-    Unknown260.Unknown28 = 1;
-    Unknown260.Unknown34 = 0;
 }
 #endif
 
