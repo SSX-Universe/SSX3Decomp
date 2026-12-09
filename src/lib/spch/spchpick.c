@@ -1535,32 +1535,27 @@ typedef struct {
 } UnkCounter;
 
 int iSPCH_IterateChoice(VoxSentence* r, UnkCounter* c) {
-    int overflow = 0;
+    int wrap = 0;
     int done = 0;
     int i = (r->b4 >> 2) - 1;
-    UnkCounter* p;
-    int limit;
-
-    c += i;
-    p = c;
-    limit = c->range + c->base;
-    while (!done) {
-        c->cur++;
-        if (c->cur < limit) {
+    UnkCounter* slot = &c[i];
+    int length = slot->range;
+    int limit = slot->base + length;
+    do {
+        if (++slot->cur < limit) {
             done = 1;
         } else {
-            c->cur = c->base;
-            p--;
-            i--;
-            if (i < 0) {
+            slot->cur = slot->base;
+            if (--i < 0) {
                 done = 1;
-                overflow = 1;
+                wrap = 1;
             }
-            limit = p->range + p->base;
-            c = p;
+            slot = &c[i];
+            length = slot->range;
+            limit = slot->base + length;
         }
-    }
-    return overflow;
+    } while (!done);
+    return wrap;
 }
 #endif
 
