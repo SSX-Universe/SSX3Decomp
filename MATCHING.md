@@ -11,12 +11,12 @@ Snapshot as of 2026-12-09.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 12,741 | 90.59% |
-| Partial | 393 | 2.79% |
-| Not started | 931 | 6.62% |
+| Matching | 12,752 | 90.66% |
+| Partial | 391 | 2.78% |
+| Not started | 922 | 6.56% |
 | **Total** | **14,065** | |
 
-Code matched: 2,178,336 of 3,138,796 bytes (69.40%).
+Code matched: 2,179,296 of 3,138,796 bytes (69.43%).
 
 Not counted above: 1,041 functions (194,708 bytes) in asm segments with no source file. They are the Sony SDK libraries, the toolchain's libc and libgcc, and hand-written assembly, which stay asm (see the roadmap in AGENTS.md).
 
@@ -151,7 +151,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/ovstatehud` | 27 | 2 | 0 | 29 |
 | `lib/spch/spchevnt` | 26 | 3 | 0 | 29 |
 | `object/splinemodifier` | 29 | 0 | 0 | 29 |
-| `inline/memblockman_3200E8` | 24 | 4 | 0 | 28 |
+| `inline/memblockman_3200E8` | 28 | 0 | 0 | 28 |
 | `object/modifierblock` | 28 | 0 | 0 | 28 |
 | `inline/ai_144070` | 27 | 0 | 0 | 27 |
 | `inline/fefullkeyboard_1DE288` | 27 | 0 | 0 | 27 |
@@ -811,6 +811,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_002ADFB0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002AF8A8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002B8818` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_002BB6B8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002BBC38` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002C2200` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002C2208` | 1 | 0 | 0 | 1 |
@@ -950,6 +951,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_UnknownLib/FILE_loadpackat` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/FILE_loadpackatz` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/GetCodecIData` | 1 | 0 | 0 | 1 |
+| `_UnknownLib/GetFrame` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/HasCodec` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/IsAudioFinished` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/PS2_SONY_CODEC_INTERNAL___dl` | 1 | 0 | 0 | 1 |
@@ -970,13 +972,18 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_UnknownLib/___Q24RCMP11RCMP_SYSTEM` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/___Q24RCMP5CODEC` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003ADDC0` | 1 | 0 | 0 | 1 |
+| `_UnknownLib/func_003ADE08` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003B0410` | 1 | 0 | 0 | 1 |
+| `_UnknownLib/func_003B04A0` | 1 | 0 | 0 | 1 |
+| `_UnknownLib/func_003B04F8` | 1 | 0 | 0 | 1 |
+| `_UnknownLib/func_003B06B0` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003B06F8` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003B0720` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003B0738` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003B0758` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003B0FA0` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003B0FA8` | 1 | 0 | 0 | 1 |
+| `_UnknownLib/func_003B1140` | 0 | 1 | 0 | 1 |
 | `_UnknownLib/func_003B11F0` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003B1228` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003B1258` | 1 | 0 | 0 | 1 |
@@ -1026,7 +1033,9 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_UnknownLib/func_003C3358` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003C3380` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003C33E0` | 1 | 0 | 0 | 1 |
+| `_UnknownLib/func_003C3500` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003C36A8` | 1 | 0 | 0 | 1 |
+| `_UnknownLib/func_003C3728` | 0 | 1 | 0 | 1 |
 | `_UnknownLib/func_003C3EA8` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003C42D8` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003C42F8` | 1 | 0 | 0 | 1 |
@@ -3326,7 +3335,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_002BB6B8`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cWorldPainterManRender()` | Matching | 99.90% | 40 |
 
 ### `_Unknown/func_002BB6E0`
 
@@ -5473,7 +5486,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_UnknownLib/GetFrame`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `RCMP::PspAvPlayer::GetFrame(float)` | Matching | 95.00% | 80 |
 
 ### `_UnknownLib/HasCodec`
 
@@ -5649,7 +5666,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_UnknownLib/func_003ADE08`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `RCMP::PspAvPlayer::PspAvPlayer(char const *, int, char const *, int, int, int)` | Matching | 100.00% | 80 |
 
 ### `_UnknownLib/func_003ADE58`
 
@@ -5841,11 +5862,19 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_UnknownLib/func_003B04A0`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `RCMP::DECODER::~DECODER(void)` | Matching | 95.45% | 88 |
 
 ### `_UnknownLib/func_003B04F8`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `RCMP::DECODER::ChooseCodec(RCMP::CODEC *, RCMP::CHUNK *)` | Matching | 93.75% | 64 |
 
 ### `_UnknownLib/func_003B0538`
 
@@ -5865,7 +5894,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_UnknownLib/func_003B06B0`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `RCMP::DECODER::GetChunk` | Matching | 94.44% | 72 |
 
 ### `_UnknownLib/func_003B06F8`
 
@@ -5969,7 +6002,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_UnknownLib/func_003B1140`
 
-0 matching, 0 partial, 1 not started (1 total)
+0 matching, 1 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `PS2_SONY_CODEC_INTERNAL::ReleaseFrame(RCMP::FRAME *)` | Partial | 71.83% | 96 |
 
 ### `_UnknownLib/func_003B11A0`
 
@@ -6629,7 +6666,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_UnknownLib/func_003C3500`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `func_003C3500` | Matching | 100.00% | 248 |
 
 ### `_UnknownLib/func_003C35F8`
 
@@ -6649,7 +6690,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_UnknownLib/func_003C3728`
 
-0 matching, 0 partial, 1 not started (1 total)
+0 matching, 1 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `func_003C3728` | Partial | 80.91% | 88 |
 
 ### `_UnknownLib/func_003C3780`
 
@@ -13887,6 +13932,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFEStateNetCreateRoomPopup::cFEStateNetCreateRoomPopup(cUIEngine *, cUIState *)` | Matching | 94.95% | 80 |
 | `cFEStateCreateStep2::cFEStateCreateStep2(cUIEngine *)` | Matching | 94.44% | 72 |
 | `cFEStateNetAccountMem::func_001B7E40(int)` | Partial | 94.42% | 1016 |
+| `cFEStateCreateStep1::func_001B9558` | Partial | 93.85% | 104 |
 | `cFEStateCreateStep1::func_001B9F68(signed char, signed char, signed char)` | Matching | 92.86% | 56 |
 | `cFEStateLobbyMenu::func_001BD428` | Matching | 92.86% | 56 |
 | `cFEStateNetAccountMem::handleEvent(int, void *)` | Matching | 91.67% | 48 |
@@ -13900,7 +13946,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFEStateLogin::onUpdate` | Matching | 87.50% | 32 |
 | `cFEStateOnlineMainMenu::onUpdate` | Matching | 87.50% | 32 |
 | `cFEStateCreateStep1::func_001BA110` | Partial | 76.15% | 104 |
-| `cFEStateCreateStep1::func_001B9558` | Partial | 59.62% | 104 |
 | `cFEStateLobbyMenu::onWidgetPair(cUIPair *, unsigned int)` | Partial | 22.68% | 88 |
 
 ### `fe/festatenethelppopup`
@@ -17100,7 +17145,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `inline/memblockman_3200E8`
 
-24 matching, 4 partial, 0 not started (28 total)
+28 matching, 0 partial, 0 not started (28 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -17114,10 +17159,10 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `TMemContainer<TMemBlock<8>, 256>::alloc(unsigned int)` | Matching | 0.00% | 56 |
 | `TMemContainer<TMemBlock<16>, 512>::alloc(unsigned int)` | Matching | 0.00% | 56 |
 | `TMemContainer<TMemBlock<32>, 768>::alloc(unsigned int)` | Matching | 0.00% | 56 |
-| `TMemContainer<TMemBlock<64>, 3200>::alloc(unsigned int)` | Partial | 0.00% | 80 |
-| `TMemContainer<TMemBlock<128>, 1200>::alloc(unsigned int)` | Partial | 0.00% | 80 |
-| `TMemContainer<TMemBlock<256>, 512>::alloc(unsigned int)` | Partial | 0.00% | 64 |
-| `TMemContainer<TMemBlock<512>, 256>::alloc(unsigned int)` | Partial | 0.00% | 64 |
+| `TMemContainer<TMemBlock<64>, 3200>::alloc(unsigned int)` | Matching | 0.00% | 80 |
+| `TMemContainer<TMemBlock<128>, 1200>::alloc(unsigned int)` | Matching | 0.00% | 80 |
+| `TMemContainer<TMemBlock<256>, 512>::alloc(unsigned int)` | Matching | 0.00% | 64 |
+| `TMemContainer<TMemBlock<512>, 256>::alloc(unsigned int)` | Matching | 0.00% | 64 |
 | `TMemContainer<TMemBlock<8>, 256>::free(void *)` | Matching | 0.00% | 16 |
 | `TMemContainer<TMemBlock<16>, 512>::free(void *)` | Matching | 0.00% | 16 |
 | `TMemContainer<TMemBlock<32>, 768>::free(void *)` | Matching | 0.00% | 16 |
@@ -20032,8 +20077,8 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cInputSync::compressinput(cInputSync::PadSample const &, cInputSync::CompressedSample &) const` | Matching | 97.92% | 192 |
 | `cInputSync::sendClientInput(cInputSync::PadSample &)` | Matching | 97.17% | 144 |
 | `cInputSync::aiinputready(void) const` | Matching | 96.63% | 120 |
+| `cInputSync::preupdate` | Partial | 94.01% | 1424 |
 | `cInputSync::cInputSync(int, int)` | Matching | 93.75% | 64 |
-| `cInputSync::preupdate` | Partial | 92.58% | 1424 |
 
 ### `main/loadscreens`
 
@@ -22896,8 +22941,8 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `cSimpleTube::cSimpleTube(int)` | Matching | 99.86% | 144 |
 | `cSimpleTube::updateColours` | Matching | 99.66% | 176 |
+| `cSimpleTube::render` | Partial | 97.52% | 984 |
 | `cSimpleTube::~cSimpleTube(void)` | Matching | 96.15% | 104 |
-| `cSimpleTube::render` | Partial | 93.06% | 984 |
 | `cTube::update` | Matching | 87.50% | 32 |
 
 ### `replay/frame`
