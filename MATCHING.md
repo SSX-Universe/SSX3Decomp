@@ -11,12 +11,12 @@ Snapshot as of 2026-12-10.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 13,048 | 92.77% |
+| Matching | 13,051 | 92.79% |
 | Partial | 408 | 2.90% |
-| Not started | 609 | 4.33% |
+| Not started | 606 | 4.31% |
 | **Total** | **14,065** | |
 
-Code matched: 2,232,184 of 3,138,796 bytes (71.12%).
+Code matched: 2,232,288 of 3,138,796 bytes (71.12%).
 
 Not counted above: 1,041 functions (194,708 bytes) in asm segments with no source file. They are the Sony SDK libraries, the toolchain's libc and libgcc, and hand-written assembly, which stay asm (see the roadmap in AGENTS.md).
 
@@ -739,6 +739,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_00113E70` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00113E78` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00116938` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00128660` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00128680` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0013F8B8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0013F8F8` | 1 | 0 | 0 | 1 |
@@ -941,6 +942,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_002D26F8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002D2790` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002D2948` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_002D4008` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002D4060` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002D4080` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002ECF78` | 1 | 0 | 0 | 1 |
@@ -976,6 +978,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_0030D238` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0030D248` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0030D250` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_0030D3E0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0030D478` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0030D498` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00314D60` | 1 | 0 | 0 | 1 |
@@ -2229,7 +2232,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_00128660`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cPlayer::writeToReplayFrame(cReplayFramePtr *)` | Matching | 87.50% | 32 |
 
 ### `_Unknown/func_00128680`
 
@@ -4301,7 +4308,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_002D4008`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `compareItems(void const *, void const *)` | Matching | 89.90% | 40 |
 
 ### `_Unknown/func_002D4030`
 
@@ -4677,7 +4688,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_0030D3E0`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cWScriptProcess::runScriptCode(cWScriptProcess *, char const *)` | Matching | 0.00% | 32 |
 
 ### `_Unknown/func_0030D400`
 
