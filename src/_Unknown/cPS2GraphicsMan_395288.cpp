@@ -367,6 +367,46 @@ void cPS2GraphicsMan::PopView()
 #endif
 
 INCLUDE_ASM("_Unknown/cPS2GraphicsMan_395288", SetView__15cPS2GraphicsManfffRC8t4Vector);
+#ifdef SKIP_ASM
+// A view looking from position with the three angles (rotations about x, z and y, in that order; the world is
+// turned so that z is up).
+void cPS2GraphicsMan::SetView(float xAngle, float zAngle, float yAngle, const t4Vector& position)
+{
+    *CurrentView = t4Matrix::Identity;
+    CurrentView->Unknown00[1][1] = 0.0f;
+    CurrentView->Unknown00[2][1] = 1.0f;
+    CurrentView->Unknown00[1][2] = 1.0f;
+    CurrentView->Unknown00[2][2] = 0.0f;
+    CurrentView->rotate(t4Vector::XAxis, -xAngle);
+    CurrentView->rotate(t4Vector::ZAxis, -zAngle);
+    CurrentView->rotate(t4Vector::YAxis, -yAngle);
+    t4Vector offset = position * -1.0f;
+    offset.w = -offset.w;
+    asm("lqc2 $vf4, 0x0(%0)
+"
+        "lqc2 $vf5, 0x10(%0)
+"
+        "lqc2 $vf6, 0x20(%0)
+"
+        "lqc2 $vf7, 0x30(%0)
+"
+        "lqc2 $vf8, %1
+"
+        "vmulax.xyzw ACC, $vf4, $vf8x
+"
+        "vmadday.xyzw ACC, $vf5, $vf8y
+"
+        "vmaddaz.xyzw ACC, $vf6, $vf8z
+"
+        "vmaddw.xyzw $vf12, $vf7, $vf8w
+"
+        "sqc2 $vf12, 0x30(%0)"
+        :
+        : "r"(CurrentView), "o"(offset)
+        : "memory");
+    Unknown6B90 = 0;
+}
+#endif
 
 INCLUDE_ASM("_Unknown/cPS2GraphicsMan_395288", SetView__15cPS2GraphicsManRC8t4Matrix);
 #ifdef SKIP_ASM
