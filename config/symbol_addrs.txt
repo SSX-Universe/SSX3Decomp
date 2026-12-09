@@ -9120,6 +9120,7 @@ setTrickDef__15cWScriptProcessPC13tTrickNameDef = 0x0030D3B8; //type:func
 getLocalTable__C15cWScriptProcess = 0x0030D3C8; //type:func
 getProcessId__C15cWScriptProcess = 0x0030D3D0; //type:func
 isMission__C15cWScriptProcess = 0x0030D3D8; //type:func
+runScriptCode__15cWScriptProcessP15cWScriptProcessPCc = 0x0030D3E0; //type:func
 _$_12cWScriptTask = 0x0030D420; //type:func
 getLocalTable__12cWScriptTask = 0x0030D450; //type:func
 getTaskId__C12cWScriptTask = 0x0030D460; //type:func
