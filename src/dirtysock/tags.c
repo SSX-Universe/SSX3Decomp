@@ -721,43 +721,27 @@ INCLUDE_ASM("dirtysock/tags", TagFieldGetBulk);
 // none; returns the bulk text, or null.
 const char* TagFieldGetBulk(const char* record, const char* name, char* buffer, int buflen, const char* defval)
 {
-    const unsigned char* data = (const unsigned char*)record;
-    const unsigned char* src;
     int i;
-
-    for (; *data != 0; data++) {
-        if (((*data == '=') || (*data == ':')) && (data[1] < 0x20)) {
-            if (data[1] == 0) {
+    unsigned char* cursor = (unsigned char*)record;
+    while (*cursor != 0) {
+        if ((*cursor == '=' || *cursor == ':') && cursor[1] < 0x20) {
+            if (cursor[1] == 0)
                 break;
-            }
-            data += 2;
+            cursor += 2;
             if (buffer != 0) {
                 buflen--;
-                i = 0;
-                if ((buflen > 0) && (*data != 0)) {
-                    src = data;
-                    do {
-                        buffer[i++] = *src++;
-                    } while ((i < buflen) && (*src != 0));
-                }
+                for (i = 0; i < buflen && cursor[i] != 0; i++)
+                    buffer[i] = cursor[i];
                 buffer[i] = 0;
             }
-            return (const char*)data;
+            return (const char*)cursor;
         }
+        cursor++;
     }
-    if ((buffer != 0) && (defval != 0)) {
+    if (buffer != 0 && defval != 0) {
         buflen--;
-        i = 0;
-        if (buflen > 0) {
-            do {
-                if (*defval == 0) {
-                    break;
-                }
-                buffer[i] = *defval;
-                i++;
-                defval++;
-            } while (i < buflen);
-        }
+        for (i = 0; i < buflen && defval[i] != 0; i++)
+            buffer[i] = defval[i];
         buffer[i] = 0;
     }
     return 0;
