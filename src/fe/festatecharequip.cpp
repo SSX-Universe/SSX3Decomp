@@ -272,7 +272,7 @@ void cFEStateCharEquip::onCreateScreen()
     mZoom = 0;
     mPlayerRotation = 0;
     mPan = -1.0f;
-    func_0019BFE8();
+    update3DPositions();
     cAudioInterface::bxAudio()->func_0028F140(2);
 }
 #endif
@@ -463,7 +463,7 @@ void cFEStateCharEquip::onUpdate()
         loadingText->setVisible(show);
     }
     func_0019A638();
-    func_0019BFE8();
+    update3DPositions();
 }
 #endif
 
@@ -1403,7 +1403,81 @@ INCLUDE_ASM("fe/festatecharequip", func_0019BFE0__Fv);
 void func_0019BFE0() {}
 #endif
 
-INCLUDE_ASM("fe/festatecharequip", func_0019BFE8__17cFEStateCharEquip);
+INCLUDE_ASM("fe/festatecharequip", update3DPositions__17cFEStateCharEquip);
+#ifdef SKIP_ASM
+// Poses the user's rider and board for the camera state, then points the front-end camera at them. State 1 is the
+// close-up (zoom and pan move the rider), 2 the far view, and 3 and 4 ease a fifth of the way toward 2 and 1 each call
+// and switch when close. The board spins a degree a call.
+void cFEStateCharEquip::update3DPositions()
+{
+    cFERider* rider = SSXApp->m_pAptFE->mRiders.getHuman(mUserNum);
+    if (rider->isLoaded()) {
+        tPose pose;
+        float zoom = mZoom;
+        float pan = mPan * zoom * 65.0f;
+        float height = zoom * 320.0f;
+        float angle = mPlayerRotation;
+        int state = mCameraState;
+        if (state == 1) {
+            mCharPos = t4Vector(-105.0f, height + -100.0f, pan + -80.0f, 1.0f);
+            mBoardPos = t4Vector(265.75f, -1073.5f, -232.0f, 1.0f);
+        } else if (state == 2) {
+            mCharPos = t4Vector(-250.0f, -650.0f, -215.0f, 1.0f);
+            mBoardPos = t4Vector(-100.0f, 45.0f, 15.0f, 1.0f);
+        } else if (state == 3) {
+            t4Vector charTarget(-250.0f, -650.0f, -215.0f, 1.0f);
+            t4Vector boardTarget(-100.0f, 45.0f, 15.0f, 1.0f);
+            t4Vector charStep = charTarget - mCharPos;
+            t4Vector boardStep = boardTarget - mBoardPos;
+            mCharPos += charStep * 0.2f;
+            mBoardPos += boardStep * 0.2f;
+            if (boardStep * boardStep < 0.2f) {
+                mCameraState = 2;
+            }
+        } else if (state == 4) {
+            t4Vector charTarget(-105.0f, height + -100.0f, pan + -80.0f, 1.0f);
+            t4Vector boardTarget(265.75f, -1073.5f, -232.0f, 1.0f);
+            t4Vector charStep = charTarget - mCharPos;
+            t4Vector boardStep = boardTarget - mBoardPos;
+            mCharPos += charStep * 0.2f;
+            mBoardPos += boardStep * 0.2f;
+            if (charStep * charStep < 0.2f) {
+                mCameraState = 1;
+            }
+        }
+        const t4Vector& xAxis = t4Vector::XAxis;
+        const t4Vector& yAxis = t4Vector::YAxis;
+        const t4Vector& zAxis = t4Vector::ZAxis;
+        tquat& rotation = static_cast<tquat&>(pose.Q);
+        rotation.x = 0.0f;
+        rotation.w = 1.0f;
+        rotation.y = 0.0f;
+        rotation.z = 0.0f;
+        pose.P = mCharPos;
+        float zero = 0.0f;
+        rotation.rotate(xAxis, zero);
+        rotation.rotate(yAxis, zero);
+        rotation.rotate(zAxis, deg2rad(angle + 80.0f));
+        rider->setPose(pose);
+        pose.P = mBoardPos;
+        rotation.w = 1.0f;
+        rotation.x = zero;
+        rotation.y = zero;
+        rotation.z = zero;
+        mBoardRotation += 1.0f;
+        if (mBoardRotation >= 360.0f) {
+            mBoardRotation -= 360.0f;
+        }
+        rotation.rotate(zAxis, deg2rad(245.0f));
+        rotation.rotate(yAxis, deg2rad(320.0f));
+        rotation.rotate(xAxis, deg2rad(mBoardRotation + 90.0f));
+        rider->setBoardPose(pose);
+    }
+    tUnknownFECamera* camera = SSXApp->m_pAptFE->getCamera();
+    camera->func_0015E050(t4Vector(-110.0f, 394.0f, 0.0f, 1.0f), t4Vector(-35.0f, 0.0f, 0.0f, 1.0f));
+    camera->View = deg2rad(25.0f);
+}
+#endif
 
 INCLUDE_ASM("fe/festatecharequip", func_0019C7E8__17cFEStateCharEquipP17tUnknownEquipItem);
 #ifdef SKIP_ASM
