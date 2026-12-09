@@ -1,3 +1,34 @@
 #include "common.h"
 
 INCLUDE_ASM("_Unknown/func_002AF2F0", func_002AF2F0);
+#ifdef SKIP_ASM
+// One music stream slot (unnamed, see D_004D3E98 and func_002AF838).
+struct tUnknownStreamSlot {
+    char Unknown00[0x48];
+    /* 0x48 */ int Unknown48;
+    /* 0x4C */ int Unknown4C;
+    char Unknown50[0xC];
+    /* 0x5C */ int Unknown5C;
+    /* 0x60 */ int Unknown60;
+    char Unknown64[1];
+    /* 0x65 */ char Stopped;
+};
+extern tUnknownStreamSlot* D_004D3E98[];
+extern "C" void func_002AEFA8(int arg);
+
+// Reads two fields of the music slot with the index (running func_002AEFA8(0) first when it is stopped) and
+// returns the field at 0x60, or the one at 0x5C when that is 0; -8 for an empty slot (unnamed).
+extern "C" int func_002AF2F0(int index, int* out48, int* out4C)
+{
+    tUnknownStreamSlot* slot = D_004D3E98[index];
+    if (!slot) {
+        return -8;
+    }
+    if (slot->Stopped) {
+        func_002AEFA8(0);
+    }
+    *out48 = slot->Unknown48;
+    *out4C = slot->Unknown4C;
+    return slot->Unknown60 ? slot->Unknown60 : slot->Unknown5C;
+}
+#endif
