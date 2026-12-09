@@ -22,6 +22,7 @@
 #include "be/beintstat.h"
 #include "be/be.h"
 #include "ai/rideranim.h"
+#include "ai/ridermetrix.h"
 #include "ai/ai.h"
 #include "bx/appman.h"
 
@@ -173,6 +174,98 @@ void cRider::checkObjectCollisions(const t4Vector* oldPos)
 #endif
 
 INCLUDE_ASM("ai/ridercollide", doObjectCollision__6cRiderP15tInstanceRecordRC12tCollideInfoRC14tIntersectInfof);
+#ifdef SKIP_ASM
+// 90.26%: see docs/problematic_functions.md.
+// Reacts to hitting a collision mesh of an instance: pushes the rider out, works out how much of its speed the hit
+// absorbs (from the mesh's mass and elasticity) and either bounces off, lands into the air or reports a plain
+// collision.
+void cRider::doObjectCollision(tInstanceRecord* instance, const tCollideInfo& collide, const tIntersectInfo& info,
+                               float depth)
+{
+    if (getControlState() == CS_Reset) {
+        return;
+    }
+    const tMeshCollideRecord& meshRecord = instance->m_pCollideRecord->meshCollide(info.Mesh);
+    float elasticity = 0.0f;
+    if (0.0f <= meshRecord.Elasticity) {
+        elasticity = EA::Math::fMin(meshRecord.Elasticity, 1.0f);
+    }
+    float mass = meshRecord.Mass;
+    if (mass == 0.0f) {
+        doBump(collide, true);
+        return;
+    }
+    float closing = 0.0f;
+    if (0.0f <= info.Inorm * (info.Ivel - Velocity)) {
+        closing = info.Inorm * (info.Ivel - Velocity);
+    }
+    float impulse;
+    cInstanceNode* node = instance->m_pActiveNode;
+    if (!node || node->shouldRebound()) {
+        moveFromCollision(info.Inorm * (depth * 1.1f));
+        if (closing < 0.0f) {
+            closing = 0.0f;
+        }
+        float bounce = elasticity * closing;
+        float extra = (1.0f / 0.018f);
+        if ((1.0f / 0.018f) <= bounce) {
+            extra = EA::Math::fMin(bounce, 5.3f);
+        }
+        impulse = closing + extra;
+        if (getMotionState() == MS_Ground) {
+            turnFromCollision(info);
+        }
+        updateOrientationImplicit();
+    } else {
+        float inverse = 1.0f / (100.0f / mass + 1.0f);
+        float scaledClosing = closing * inverse;
+        float scaledLoss = (1.0f - elasticity) * inverse;
+        impulse = EA::Math::fSqrt(EA::Math::fMax(scaledClosing * scaledClosing - scaledLoss, 0.0f)) - scaledClosing;
+    }
+    float upDot = RiderRoot.getZAxis() * info.Inorm;
+    if (getMotionState() == MS_Air || (getMotionState() == MS_Wipeout && *reinterpret_cast<const int*>(reinterpret_cast<const char*>(RiderHandler) + 0x30) == 1)) {
+        if (~Velocity < (1.0f / 0.0011999999f)) {
+            float add = 2.5f - upDot;
+            if (0.2f <= info.Inorm.z) {
+                add *= info.Inorm.z;
+            } else {
+                add *= 0.2f;
+            }
+            AirBounceyFactor += add;
+        }
+    }
+    int category = RiderAnim->getCurrentAnimCategory(kSEQR_Body);
+    if (getMotionState() == MS_Air && (category == kANCAT_IntoAir || category == kANCAT_AirCycle ||
+                                       category == kANCAT_OutOfAir || category == kANCAT_AirAdj) &&
+        0.3f < upDot) {
+        t4Vector away = (Velocity - info.Ivel) + info.Inorm * closing;
+        float awaySpeed = ~away;
+        float kept = EA::Math::fMax((1.0f / 0.0036f), impulse - closing);
+        float scale;
+        if (awaySpeed <= 1.3f) {
+            scale = (awaySpeed + 1.9f) * 0.5f / 1.3f;
+        } else {
+            scale = (awaySpeed + 1.9f) * 0.5f / awaySpeed;
+        }
+        away *= scale;
+        Velocity = away + info.Inorm * kept;
+        vibrationBump(closing);
+        if (RiderAnim->getCurrentAnimID(kSEQR_Body) != static_cast<tAIAnimID>(0x10C) ||
+            0.2f < RiderAnim->getCurrentAnimFramePercent(kSEQR_Body)) {
+            SurfaceType = static_cast<eSurfaceType>(0);
+            flagEventLand(false, static_cast<eRailslideMode>(0), static_cast<ePressMode>(0), info, impulse);
+            RiderMetrix->evTakeoff(IsRidingFakie != IsGoofyStance, false);
+            setControlState(CS_Void);
+            setControlState(CS_Spin);
+            RiderAnim->play(static_cast<tAIAnimID>(0x10C), true, -1.0f);
+        }
+        AirPredictor->startLaunchIntoAir(getPosition(), getVelocity(), TerminalVelocity);
+        return;
+    }
+    Velocity += info.Inorm * impulse;
+    reactToCollision(collide, static_cast<eSurfaceType>(info.Stype));
+}
+#endif
 
 INCLUDE_ASM("ai/ridercollide", reactToCollision__6cRiderRC12tCollideInfo12eSurfaceType);
 
