@@ -18,6 +18,8 @@
 #include "intersect/intersectorder.h"
 #include "intersect/overlaplist.h"
 #include "main/ssxapp.h"
+#include "_Unknown/cSurfPropCache.h"
+extern float kHighSpeedCollideThresh; // high-speed collision speed threshold (unnamed)
 #include "main/game.h"
 #include "be/beintstat.h"
 #include "be/be.h"
@@ -268,6 +270,142 @@ void cRider::doObjectCollision(tInstanceRecord* instance, const tCollideInfo& co
 #endif
 
 INCLUDE_ASM("ai/ridercollide", reactToCollision__6cRiderRC12tCollideInfo12eSurfaceType);
+#ifdef SKIP_ASM
+// 94.08%: see docs/problematic_functions.md.
+// Picks the wipeout animation for a hit: from which side of the rider the surface is on (the rider's axes against
+// the collision normal), how hard it hit and the speed; a hit too soft for any animation bumps instead.
+void cRider::reactToCollision(const tCollideInfo& collide, eSurfaceType surface)
+{
+    if (getControlState() == CS_Reset) {
+        return;
+    }
+    float closing = EA::Math::fMax(collide.Reflect * LastImpactNormal, 0.0f);
+    NormalDivergence += 1.0f - closing;
+    LastImpactNormal = collide.Reflect;
+    if (surface != eST_Undefined && SSXApp->getGame()->getSurfPropCache()->getSurfData(surface)->IsResetSurface) {
+        checkForReset(false, eAR_ResetSurface);
+        return;
+    }
+    vibrationBump(collide.Vel);
+    if (getMotionState() == MS_Wipeout) {
+        if (*reinterpret_cast<int*>(reinterpret_cast<char*>(RiderHandler) + 0x30) == 1) {
+            AirPredictor->startLaunchIntoAir(getPosition(), getVelocity(), TerminalVelocity);
+        }
+        *reinterpret_cast<int*>(reinterpret_cast<char*>(RiderHandler) + 0x314) = 1;
+        *reinterpret_cast<t4Vector*>(reinterpret_cast<char*>(RiderHandler) + 0x320) = Velocity;
+        return;
+    }
+    if (getMotionState() == MS_Air) {
+        AirPredictor->startLaunchIntoAir(getPosition(), getVelocity(), TerminalVelocity);
+    }
+    int anim = 0x1B6;
+    float side = RiderRoot.getXAxis() * collide.Reflect;
+    float front = RiderRoot.getYAxis() * collide.Reflect;
+    float up = RiderRoot.getZAxis() * collide.Reflect;
+    float height = (collide.Pos - RiderRoot.getOffset()) * RiderRoot.getZAxis();
+    int category = RiderAnim->getCurrentAnimCategory(kSEQR_Body);
+    if (getControlState() != CS_Handplant) {
+        if (getMotionState() == MS_Air && collide.Reflect.z > 0.8f) {
+            if (static_cast<unsigned int>(category - 0x14) < 2) {
+                anim = 0x169;
+            } else if (EA::Math::fAbs(side) < EA::Math::fAbs(front) && EA::Math::fAbs(up) < EA::Math::fAbs(front)) {
+                anim = front < 0.0f ? 0x162 : 0x163;
+            } else if (EA::Math::fAbs(side) < EA::Math::fAbs(up) && EA::Math::fAbs(front) < EA::Math::fAbs(up)) {
+                if (up < 0.0f) {
+                    anim = 0x15E;
+                } else if (static_cast<unsigned int>(category - 0x12) < 2) {
+                    anim = 0x15F;
+                }
+            } else {
+                anim = side < 0.0f ? 0x165 : 0x164;
+            }
+        } else if (getMotionState() == MS_Air) {
+            if (EA::Math::fAbs(side) < EA::Math::fAbs(front) && EA::Math::fAbs(up) < EA::Math::fAbs(front)) {
+                if (collide.Vel > 0.12f) {
+                    if (front < 0.0f) {
+                        float speed = ~Velocity;
+                        unsigned int r;
+                        if (height < 60.0f) {
+                            r = speed > kHighSpeedCollideThresh ? 99 : AIrand() % 3;
+                        } else if (speed > kHighSpeedCollideThresh) {
+                            r = AIrand() % 6;
+                        } else {
+                            r = AIrand() % 3;
+                        }
+                        if (r == 99) {
+                            anim = 0x156;
+                        } else if (r == 0) {
+                            anim = 0x15B;
+                        } else if (r == 1) {
+                            anim = 0x157;
+                        } else if (r == 2) {
+                            anim = 0x158;
+                        } else if (r == 3) {
+                            anim = 0x15A;
+                        } else {
+                            anim = 0x159;
+                        }
+                    } else {
+                        anim = (AIrand() & 1) ? 0x155 : 0x154;
+                    }
+                }
+            } else if (EA::Math::fAbs(side) < EA::Math::fAbs(up) && EA::Math::fAbs(front) < EA::Math::fAbs(up)) {
+                if (up < 0.0f) {
+                    anim = 0x15E;
+                } else if (static_cast<unsigned int>(category - 0x12) < 4) {
+                    anim = 0x15F;
+                }
+            } else if (collide.Vel > 0.13f) {
+                anim = side < 0.0f ? 0x153 : 0x152;
+            }
+            if (anim != 0x1B6 && static_cast<unsigned int>(category - 0x14) < 2) {
+                anim = 0x169;
+            }
+        } else {
+            float scale = bracket(0.2f, getUp().z + 1.0f - EA::Math::fAbs(collide.Reflect.z), 1.4f);
+            if (EA::Math::fAbs(side) < EA::Math::fAbs(front) && EA::Math::fAbs(up) < EA::Math::fAbs(front)) {
+                if (scale * 1388.8809f < collide.Vel) {
+                    if (front < 0.0f) {
+                        float speed = ~Velocity;
+                        unsigned int r;
+                        if (height < 60.0f) {
+                            r = speed > kHighSpeedCollideThresh ? 99 : AIrand() % 3;
+                        } else if (speed > kHighSpeedCollideThresh) {
+                            r = AIrand() % 6;
+                        } else {
+                            r = AIrand() % 3;
+                        }
+                        if (r == 99) {
+                            anim = 0x14C;
+                        } else if (r == 0) {
+                            anim = 0x14E;
+                        } else if (r == 1) {
+                            anim = 0x14F;
+                        } else if (r == 2) {
+                            anim = 0x151;
+                        } else if (r == 3) {
+                            anim = 0x14D;
+                        } else {
+                            anim = 0x150;
+                        }
+                    } else {
+                        anim = (AIrand() & 1) ? 0x14B : 0x14A;
+                    }
+                }
+            } else if (!(EA::Math::fAbs(side) < EA::Math::fAbs(up) && EA::Math::fAbs(front) < EA::Math::fAbs(up))) {
+                if (scale * 2083.2273f < collide.Vel) {
+                    anim = side < 0.0f ? 0x149 : 0x148;
+                }
+            }
+        }
+    }
+    if (anim == 0x1B6) {
+        doBump(collide, true);
+    } else {
+        flagEventWipeout(static_cast<tAIAnimID>(anim), false, surface, collide);
+    }
+}
+#endif
 
 INCLUDE_ASM("ai/ridercollide", moveFromCollision__6cRiderRC8t4Vector);
 #ifdef SKIP_ASM
@@ -527,7 +665,6 @@ void cRider::checkOpponentCollisions()
 
 INCLUDE_ASM("ai/ridercollide", doOpponentCollision__6cRiderP6cRiderfR8t4Vectorb);
 #ifdef SKIP_ASM
-extern float kHighSpeedCollideThresh; // high-speed collision speed threshold (unnamed)
 
 void cRider::doOpponentCollision(cRider* opponent, float impulse, t4Vector& direction, bool isPunch)
 {
