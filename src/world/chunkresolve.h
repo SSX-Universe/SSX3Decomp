@@ -41,8 +41,16 @@ union tParticleVolumeID {
 
 // The PSP build has m_ParticleVolumes at 0x24. Only the members used by decompiled code are declared.
 struct tParticleMeshRecord {
-    /* 0x00 */ char Unknown00[0x20];
+    /* 0x00 */ char Unknown00[0x1C];
+    /* 0x1C */ int m_iNumParticleVolumes; // PSP name (0x20 there)
     /* 0x20 */ tParticleVolumeID m_ParticleVolumes;
+};
+
+// One fog sphere of a particle mesh (PSP names and layout). Size 0x1C.
+struct tParticleVolumeRecord {
+    /* 0x00 */ t3Vector m_fvPos;
+    /* 0x0C */ t3Vector m_fvRGB;
+    /* 0x18 */ float m_fRadius;
 };
 
 // A texture flip (animated texture) reference: -1 for none until it's resolved.
