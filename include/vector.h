@@ -181,6 +181,7 @@ struct __attribute__((aligned(16))) t4Vector {
     t4Vector scale(const t4Vector& s) const { return t4Vector(x * s.x, y * s.y, z * s.z, w * s.w); }
 
     inline void normalizeInPlace(); // PSP name; defined with the VU0 operators below
+    inline t4Vector projectedOnto(const t4Vector& onto) const; // PSP name; defined after the dot product
 };
 
 inline t2Vector::t2Vector(const t4Vector& v)
@@ -495,7 +496,7 @@ inline t4Vector& operator+=(t4Vector& a, const t4Vector& b)
 
 inline t4Vector& operator-=(t4Vector& a, const t4Vector& b)
 {
-    // noreorder inside the block, as in operator+=: retail keeps the sqc2 out of a following delay slot
+    // noreorder around the store only: retail keeps the sqc2 out of a following delay slot, and a block-wide
     // (cLookAtChaseAlgorithm::updateDropWithSpeed).
     asm(".set push\n"
         ".set noreorder\n"
@@ -612,13 +613,18 @@ inline void t4Vector::normalizeInPlace()
 {
     float length = ~*this;
     int bits;
+    // noreorder around the store only: retail keeps the sqc2 out of a following delay slot, and a block-wide
+    // noreorder adds a hazard nop after the caller's mtc1 (cRider::applyJumpPop).
     asm("mfc1 %1, %2\n"
         "qmtc2.ni %1, $vf3\n"
         "vdiv Q, $vf0w, $vf3x\n"
         "lqc2 $vf4, %0\n"
         "vwaitq\n"
         "vmulq.xyzw $vf5, $vf4, Q\n"
-        "sqc2 $vf5, %0"
+        ".set push\n"
+        ".set noreorder\n"
+        "sqc2 $vf5, %0\n"
+        ".set pop"
         : "=m"(*this), "=&r"(bits)
         : "f"(length), "m"(*this));
 }
@@ -649,6 +655,9 @@ inline float operator*(const t4Vector& a, const t4Vector& b)
         : "o"(a), "o"(b));
     return result;
 }
+
+// The component of the vector along onto (t4vect::projectedOnto in the PSP build).
+inline t4Vector t4Vector::projectedOnto(const t4Vector& onto) const { return onto * ((*this * onto) / (onto * onto)); }
 
 // An axis-aligned bounding box (names from the PSP debug info). Size 0x20.
 struct tBoundBox {

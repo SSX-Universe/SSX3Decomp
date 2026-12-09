@@ -47,6 +47,8 @@ struct tIntersectInfo {
     static bool isPatchOrientableSurface(short flags) { return (flags & 8) > 0; }
     // Whether a patch with these surface flags boosts the rider (PSP name; flag 0x10).
     static bool isPatchBoostSurface(short flags) { return (flags & 0x10) > 0; }
+    // Whether a patch with these surface flags is a halfpipe peak (PSP name; flag 0x20).
+    static bool isPatchHalfpipePeak(short flags) { return (flags & 0x20) > 0; }
 
     // PSP name.
     void Init()
