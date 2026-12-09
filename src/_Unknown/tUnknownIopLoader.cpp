@@ -39,6 +39,30 @@ void tUnknownIopLoader::func_003197D0()
 INCLUDE_ASM("_Unknown/tUnknownIopLoader", func_00319800);
 
 INCLUDE_ASM("_Unknown/tUnknownIopLoader", func_00319820);
+#ifdef SKIP_ASM
+extern "C" void func_00426408(int arg);
+extern "C" int sceCdInit(int mode);
+extern "C" int sceCdMmode(int media);
+extern "C" int sceSifRebootIop(const char* image);
+extern "C" int sceSifSyncIop(void);
+extern "C" void sceSifInitIopHeap(void);
+
+// Reboots the IOP with the DNAS 2.71 image (unnamed) and waits for it to come back.
+extern "C" void func_00319820(tUnknownIopLoader* loader)
+{
+    char path[256];
+    func_00426408(0);
+    sceCdInit(0);
+    sceCdMmode(2);
+    loader->func_00319690(path, "DNAS271.IMG");
+    while (!sceSifRebootIop(path)) {
+    }
+    while (!sceSifSyncIop()) {
+    }
+    func_00426408(0);
+    sceSifInitIopHeap();
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tUnknownIopLoader", func_003198A0);
 
