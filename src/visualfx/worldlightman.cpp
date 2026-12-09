@@ -77,7 +77,10 @@ void cWorldLightMan::purgeLightCache()
 
 INCLUDE_ASM("visualfx/worldlightman", func_002F5400__14cWorldLightManP15tInstanceRecordb);
 #ifdef SKIP_ASM
-// 72.72%, see docs/problematic_functions.md.
+// Finds or makes the instance's light cache entry; when it is new or has moved, refreshes its overlap node (a
+// 1000-unit box around it) and its irradiance (the custom one, or the world painter's object or light irradiance at
+// its position, resolving each name to an ID once), then adds the nearby lights. The name resolution is
+// cRenderStateMan::resolveIrradianceName, inlined.
 cIrradiance* cWorldLightMan::func_002F5400(tInstanceRecord* instance, bool refresh)
 {
     bool found = false;
@@ -97,8 +100,8 @@ cIrradiance* cWorldLightMan::func_002F5400(tInstanceRecord* instance, bool refre
             entry = evictHashTableEntry(tick);
         }
         entry->RID.m_ID = instance->m_RID.m_ID;
-        entry->pPrev = 0;
         entry->pNext = LightCacheHashTable[hash];
+        entry->pPrev = 0;
         if (entry->pNext) {
             entry->pNext->pPrev = entry;
         }
@@ -115,17 +118,17 @@ cIrradiance* cWorldLightMan::func_002F5400(tInstanceRecord* instance, bool refre
         if (instance->m_pActiveNode) {
             t4Matrix mat;
             cInstanceNode::buildMeshMat(instance, 0, mat);
-            pos = reinterpret_cast<t4Vector*>(&mat)[3];
+            pos = mat.getOffset();
         } else {
-            pos = reinterpret_cast<t4Vector*>(&instance->m_fmTransform)[3];
+            pos = instance->m_fmTransform.getOffset();
         }
     } else if (refresh) {
         if (instance->m_pActiveNode) {
             t4Matrix mat;
             cInstanceNode::buildMeshMat(instance, 0, mat);
-            pos = reinterpret_cast<t4Vector*>(&mat)[3];
+            pos = mat.getOffset();
         } else {
-            pos = reinterpret_cast<t4Vector*>(&instance->m_fmTransform)[3];
+            pos = instance->m_fmTransform.getOffset();
         }
         float dist = ~(pos - entry->pos);
         if (dist > 10.0f) {
@@ -137,49 +140,58 @@ cIrradiance* cWorldLightMan::func_002F5400(tInstanceRecord* instance, bool refre
     }
     if (moved) {
         entry->pos = pos;
-        bool valid = false;
-        if (entry->pOverlapNode && entry->pOverlapNode->RID == entry->RID) {
-            valid = true;
-        } else {
+        bool rebuild = false;
+        if (!entry->pOverlapNode || entry->pOverlapNode->RID != entry->RID) {
             entry->pOverlapNode = evictOverlapNode(entry->iTick);
             entry->pOverlapNode->RID = entry->RID;
+            rebuild = true;
         }
         entry->pOverlapNode->iTick = entry->iTick;
-        if (valid) {
+        if (!rebuild) {
             const tBoundBox& box = entry->pOverlapNode->box;
-            valid = box.MinPoint.x < entry->pos.x && entry->pos.x < box.MaxPoint.x && box.MinPoint.y < entry->pos.y
-                    && entry->pos.y < box.MaxPoint.y && box.MinPoint.z < entry->pos.z
-                    && entry->pos.z < box.MaxPoint.z;
+            bool inside = box.MinPoint.x < entry->pos.x && entry->pos.x < box.MaxPoint.x
+                          && box.MinPoint.y < entry->pos.y && entry->pos.y < box.MaxPoint.y
+                          && box.MinPoint.z < entry->pos.z && entry->pos.z < box.MaxPoint.z;
+            if (!inside) {
+                rebuild = true;
+            }
         }
-        if (!valid) {
-            entry->pOverlapNode->box = tBoundBox(t3Vector(entry->pos.x - 1000.0f, entry->pos.y - 1000.0f,
-                                                          entry->pos.z - 1000.0f),
-                                                 t3Vector(entry->pos.x + 1000.0f, entry->pos.y + 1000.0f,
-                                                          entry->pos.z + 1000.0f));
+        if (rebuild) {
+            entry->pOverlapNode->box = tBoundBox(entry->pos - t4Vector(1000.0f, 1000.0f, 1000.0f, 0.0f),
+                                                 entry->pos + t4Vector(1000.0f, 1000.0f, 1000.0f, 0.0f));
             entry->pOverlapNode->pOverlapList->gettyped(entry->pOverlapNode->box);
         }
-        cIrradiance* irradiance = reinterpret_cast<cIrradiance*>(&entry->Unknown008[8]);
+        cIrradiance* irradiance = reinterpret_cast<cIrradiance*>(&entry->Unknown0C4[0xC]);
         if (far) {
             if (cRenderStateMan::m_hasCustomIrradiance) {
                 *irradiance = cRenderStateMan::getCustomIrradiance();
             } else {
-                tWPInGameData* data = m_pWPQuery->m_data;
-                static_cast<cWorldPainterQuery*>(m_pWPQuery)->queryPosition(entry->pos.x, entry->pos.y, 10.0f);
-                const tWPNameField& object = data->ObjectIrradianceName();
+                static_cast<cWorldPainterQuery*>(m_pWPQuery)->queryPosition(entry->pos.x, entry->pos.y, -99999.0f);
+                tWPNameField& object = const_cast<tWPNameField&>(m_pWPQuery->m_data->ObjectIrradianceName());
                 if (object.m_name[0]) {
-                    *irradiance = cRenderStateMan::Irradiance(object);
+                    if (object.m_resolved.m_resolvedTag != tWPNameField::kResolved) {
+                        object.m_resolved.m_nameId = cIrradianceDataBase::TheDataBase.GetIDByName(object.m_name);
+                        object.m_resolved.m_resolvedTag = tWPNameField::kResolved;
+                    }
+                    *irradiance = cIrradianceDataBase::TheDataBase.Get(object.m_resolved.m_nameId);
                 } else {
-                    const tWPNameField& light = data->LightIrradianceName();
+                    tWPNameField& light = const_cast<tWPNameField&>(m_pWPQuery->m_data->LightIrradianceName());
                     if (light.m_name[0]) {
-                        *irradiance = cRenderStateMan::Irradiance(light);
+                        if (light.m_resolved.m_resolvedTag != tWPNameField::kResolved) {
+                            light.m_resolved.m_nameId = cIrradianceDataBase::TheDataBase.GetIDByName(light.m_name);
+                            light.m_resolved.m_resolvedTag = tWPNameField::kResolved;
+                        }
+                        *irradiance = cIrradianceDataBase::TheDataBase.Get(light.m_resolved.m_nameId);
                     } else {
                         *irradiance = cIrradianceDataBase::GetTheDataBase().Get();
                     }
                 }
             }
         }
-        reinterpret_cast<cIrradiance&>(entry->Unknown008[8]) = *irradiance;
-        func_002F5AF0(entry->pos, entry->pOverlapNode->pOverlapList, irradiance, 4);
+        // The new irradiance (at 0xD0) becomes the current one (at 0x10).
+        cIrradiance* current = reinterpret_cast<cIrradiance*>(&entry->Unknown008[8]);
+        *current = reinterpret_cast<cIrradiance&>(entry->Unknown0C4[0xC]);
+        func_002F5AF0(entry->pos, entry->pOverlapNode->pOverlapList, current, 4);
     }
     return reinterpret_cast<cIrradiance*>(&entry->Unknown008[8]);
 }
