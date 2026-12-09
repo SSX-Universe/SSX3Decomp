@@ -28,6 +28,7 @@ public:
     enum eHandplantType {
         kHT_HS = 0, // heelside
         kHT_TS = 1, // toeside
+        kHT_Num = 2,
     };
 
     /* 0x00 */ float EnterSec;

@@ -36,6 +36,14 @@ class cReplayFramePtr;
 // Not mapped yet; sized so that cBoardPressControl is 0x20 bytes on the PS2.
 class cBoardPressControlState {
 public:
+    // PSP names.
+    enum eBoardPressState {
+        kBP_Into = 0,
+        kBP_Balance = 1,
+        kBP_IntoAir = 2,
+        kBP_Exit = 3,
+    };
+
     /* 0x00 */ int State; // eBoardPressState
     /* 0x04 */ float BalanceSec;
     /* 0x08 */ float OffBalanceSec;

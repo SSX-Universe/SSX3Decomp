@@ -15,7 +15,7 @@ INCLUDE_ASM("ai/control/boardpresscontrol", gainFocus__18cBoardPressControl13eCo
 #ifdef SKIP_ASM
 void cBoardPressControl::gainFocus(eControlState prev)
 {
-    State = 0;
+    State = kBP_Into;
     JumpHeldSec = 0.0f;
     BalanceSec = 0.0f;
     OffBalanceSec = 0.0f;
@@ -48,16 +48,16 @@ void cBoardPressControl::update(const tBoardPressCmd& cmd)
     checkForReaction();
     checkForProximityAction();
     switch (State) {
-    case 0: // kBP_Into
+    case kBP_Into:
         handleIntoState(cmd);
         break;
-    case 1: // kBP_Balance
+    case kBP_Balance:
         handleBalanceState(cmd);
         break;
-    case 2:
+    case kBP_IntoAir:
         handleIntoAirState(cmd);
         break;
-    case 3: // kBP_Exit
+    case kBP_Exit:
         handleExitState(cmd);
         break;
     }
@@ -116,7 +116,7 @@ bool cBoardPressControl::checkAirMotion()
         verifyRailslideModeDEBUG();
     }
     int anim = RiderAnim->getCurrentAnimID(static_cast<tAIAnimSequencerID>(2));
-    if (State == 2) {
+    if (State == kBP_IntoAir) {
         bool done = false;
         if (anim == 0x25 || anim == 0x26) {
             {
@@ -147,7 +147,7 @@ bool cBoardPressControl::checkAirMotion()
         return true;
     }
     if (anim == 0x25 || anim == 0x26 || anim == 0x1D || anim == 0x1E) {
-        State = 2;
+        State = kBP_IntoAir;
     } else {
         if (PressMode == kPM_Nose) {
             RiderAnim->play(static_cast<tAIAnimID>(0x1B), false, -1.0f);
@@ -174,7 +174,7 @@ void cBoardPressControl::handleIntoState(const tBoardPressCmd& cmd)
             rider->BoardPressInto.Rate = 2.0f * rider->TimeWarp * (1.0f / 60.0f);
             rider->BoardPressInto.Terminus = 0.0f;
         }
-        State = 3; // kBP_Exit
+        State = kBP_Exit;
         if (PressMode == kPM_Tail) {
             RiderAnim->play(static_cast<tAIAnimID>(0x21), false, -1.0f);
         } else {
@@ -193,7 +193,7 @@ void cBoardPressControl::handleIntoState(const tBoardPressCmd& cmd)
         }
         if (BoardPressInto.Value == 1.0f) {
             flagEventBoostPowerUp(RiderMetrix->evPressStart(PressMode), 1);
-            State = 1; // kBP_Balance
+            State = kBP_Balance;
             if (PressMode == kPM_Tail) {
                 RiderAnim->play(static_cast<tAIAnimID>(0x24), false, -1.0f);
                 cRider* rider = this;
@@ -230,7 +230,7 @@ void cBoardPressControl::handleBalanceState(const tBoardPressCmd& cmd)
         } else {
             RiderAnim->play(static_cast<tAIAnimID>(0x19), false, -1.0f);
         }
-        State = 3; // kBP_Exit
+        State = kBP_Exit;
     }
 }
 #endif
@@ -239,7 +239,7 @@ INCLUDE_ASM("ai/control/boardpresscontrol", handleIntoAirState__18cBoardPressCon
 #ifdef SKIP_ASM
 void cBoardPressControl::handleIntoAirState(const tBoardPressCmd& cmd)
 {
-    State = 1;
+    State = kBP_Balance;
 }
 #endif
 
@@ -265,7 +265,7 @@ void cBoardPressControl::handleExitState(const tBoardPressCmd& cmd)
                 rider->BoardPressInto.Rate = 2.0f * rider->TimeWarp * (1.0f / 60.0f);
                 rider->BoardPressInto.Terminus = 1.0f;
             }
-            State = 0; // kBP_Into
+            State = kBP_Into;
         }
     } else {
         if (PressMode == kPM_Nose || PressMode == kPM_Tail) {

@@ -7,6 +7,42 @@
 // The avalanche page of the AI visual effects debug menu: an item for each of cAvalanche's tuning values. Size 0x7B0.
 class cAvalancheMenu : public cMenu {
 public:
+    // Menu item IDs (PSP names; the PS2 items match them in order).
+    enum tMenuIDs {
+        ID_Enable = 0,
+        ID_Recalc = 1,
+        ID_Brightness = 2,
+        ID_UseLightMapColour = 3,
+        ID_UseEndColour = 4,
+        ID_SquareLerp = 5,
+        ID_Save = 6,
+        ID_Load = 7,
+        ID_MinImpactVelocity = 8,
+        ID_RenderEmitters = 9,
+        ID_RenderLines = 10,
+        ID_Trigger = 11,
+        ID_Update = 12,
+        ID_UpdateTimeStep = 13,
+        ID_RotationalVelocityScale = 14,
+        ID_RandomBounceChance = 15,
+        ID_RandomBounceVelocityScaleXY = 16,
+        ID_RandomBounceVelocityScaleZ = 17,
+        ID_RandomBounceVelocityScale = 18,
+        ID_AvalancheId = 19,
+        ID_Gravity = 20,
+        ID_VelocityDamping = 21,
+        ID_NormalVelocityScale = 22,
+        ID_ForwardVelocityScale = 23,
+        ID_NormalToForwardScale = 24,
+        ID_MaxVelocity = 25,
+        ID_Damping = 26,
+        ID_NumParticles = 27,
+        ID_DefaultSize = 28,
+        ID_PatchColourScale = 29,
+        ID_PatchColourScale2 = 30,
+        ID_Seed = 31,
+    };
+
     cAvalancheMenu();
     virtual void onGainFocus(cMenuSys* menuSys);
     virtual void onLoseFocus();
@@ -50,6 +86,11 @@ public:
 // The AI visual effects debug menu (PSP member names). Size 0x180.
 class cAIVisualEffectsMainMenu : public cMenu {
 public:
+    // Menu item IDs (PSP names; the PS2 items match them in order).
+    enum tMenuIDs {
+        ID_Avalanche = 0,
+    };
+
     cAIVisualEffectsMainMenu();
     virtual void onGainFocus(cMenuSys* menuSys);
     virtual void onLoseFocus();

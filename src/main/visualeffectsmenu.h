@@ -38,6 +38,22 @@ public:
 
 class cSnowfallTogglesMenu : public cMenu {
 public:
+    // Menu item IDs (PSP names; the PS2 items match them in order).
+    enum tMenuIDs {
+        ID_EnableTest = 0,
+        ID_TestSnowIntensity = 1,
+        ID_TestWindIntensity = 2,
+        ID_TestFlakeSize = 3,
+        ID_TestWindRotation = 4,
+        ID_TestSnowFlurries = 5,
+        ID_SnowGravityMultiplier = 6,
+        ID_SnowFluffItensity = 7,
+        ID_SnowFluffWindIntensity = 8,
+        ID_SnowFlakeColour = 9,
+        ID_SnowFluffColour = 10,
+        ID_TestAdditive = 11,
+    };
+
     cSnowfallTogglesMenu();
     virtual void onGainFocus(cMenuSys* menuSys);
     virtual void onLoseFocus();
@@ -61,6 +77,22 @@ public:
 // The plants page of the visual effects debug menu. Only the members used by decompiled code are declared.
 class cPlantsMenu : public cMenu {
 public:
+    // Menu item IDs (PSP names; the PS2 items match them in order).
+    enum tMenuIDs {
+        ID_Enable = 0,
+        ID_SwayAmplitude = 1,
+        ID_SwayOffset = 2,
+        ID_BranchAmplitude = 3,
+        ID_RotationAmplitude = 4,
+        ID_PositionScale = 5,
+        ID_SwayFrequency = 6,
+        ID_RotationFrequency = 7,
+        ID_BranchFrequency = 8,
+        ID_BranchFrequency2 = 9,
+        ID_SwayDirection = 10,
+        ID_BranchDirection = 11,
+    };
+
     cPlantsMenu();
     virtual void onGainFocus(cMenuSys* menuSys);
     virtual void onLoseFocus();
@@ -84,6 +116,12 @@ public:
 // The cloth flags page.
 class cFlagsMenu : public cMenu {
 public:
+    // Menu item IDs (PSP names; the PS2 items match them in order).
+    enum tMenuIDs {
+        ID_EnableUpdate = 0,
+        ID_EnableRender = 1,
+    };
+
     cFlagsMenu();
     virtual void onGainFocus(cMenuSys* menuSys);
     virtual void onLoseFocus();
@@ -97,6 +135,13 @@ public:
 // The height fog page.
 class cHeightFogMenu : public cMenu {
 public:
+    // Menu item IDs (PSP names; the PS2 items match them in order).
+    enum tMenuIDs {
+        ID_Enable = 0,
+        ID_StartHeight = 1,
+        ID_Thickness = 2,
+    };
+
     cHeightFogMenu();
     virtual void onGainFocus(cMenuSys* menuSys);
     virtual void onLoseFocus();
@@ -111,6 +156,16 @@ public:
 // The tube effect page.
 class cTubeMenu : public cMenu {
 public:
+    // Menu item IDs (PSP names; the PS2 items match them in order).
+    enum tMenuIDs {
+        ID_Enable = 0,
+        ID_ScaleWidth = 1,
+        ID_ScaleHeight = 2,
+        ID_R = 3,
+        ID_G = 4,
+        ID_B = 5,
+    };
+
     cTubeMenu();
     virtual void onGainFocus(cMenuSys* menuSys);
     virtual void onLoseFocus();
@@ -128,6 +183,17 @@ public:
 // The snow surface page.
 class cSnowSurfaceMenu : public cMenu {
 public:
+    // Menu item IDs (PSP names; the PS2 items match them in order).
+    enum tMenuIDs {
+        ID_Enable = 0,
+        ID_EnablePatchReflect = 1,
+        ID_Base = 2,
+        ID_Bump = 3,
+        ID_Noise = 4,
+        ID_MinColourScale = 5,
+        ID_MaxColourScale = 6,
+    };
+
     cSnowSurfaceMenu();
     virtual void onGainFocus(cMenuSys* menuSys);
     virtual void onLoseFocus();
@@ -146,6 +212,19 @@ public:
 // The shadow page.
 class cShadowMenu : public cMenu {
 public:
+    // Menu item IDs (PSP names; the PS2 items match them in order).
+    enum tMenuIDs {
+        ID_Enable = 0,
+        ID_ShowShadowPolys = 1,
+        ID_ShadowDirX = 2,
+        ID_ShadowDirY = 3,
+        ID_ShadowDirZ = 4,
+        ID_Length = 5,
+        ID_Intensity = 6,
+        ID_StartUV = 7,
+        ID_EndUV = 8,
+    };
+
     cShadowMenu();
     virtual void onGainFocus(cMenuSys* menuSys);
     virtual void onLoseFocus();
@@ -206,6 +285,19 @@ public:
 // The shell (fur) renderer page.
 class cShellRendererMenu : public cMenu {
 public:
+    // Menu item IDs (PSP names; the PS2 items match them in order).
+    enum tMenuIDs {
+        ID_Enable = 0,
+        ID_ModelTextureId = 1,
+        ID_ShellTextureId = 2,
+        ID_NearPlane = 3,
+        ID_FarPlane = 4,
+        ID_DistScale = 5,
+        ID_DepthScale = 6,
+        ID_DepthBrightness = 7,
+        ID_MaxShells = 8,
+    };
+
     cShellRendererMenu();
     virtual void onGainFocus(cMenuSys* menuSys);
     virtual void onLoseFocus();
@@ -226,6 +318,27 @@ public:
 // The remaining visual effects debug pages (PSP names and layouts).
 class cVisualEffectsMainMenu : public cMenu {
 public:
+    // Menu item IDs (PSP names; the PS2 items match them in order).
+    enum tMenuIDs {
+        ID_RenderToggles = 0,
+        ID_VisualEffectsTest = 1,
+        ID_LightGlow = 2,
+        ID_Plants = 3,
+        ID_DepthFog = 4,
+        ID_HeightFog = 5,
+        ID_DetailSystem = 6,
+        ID_ScreenTint = 7,
+        ID_Shadow = 8,
+        ID_SnowSurface = 9,
+        ID_BoardTrail = 10,
+        ID_Flags = 11,
+        ID_PowerUpFXToggles = 12,
+        ID_SnowfallToggles = 13,
+        ID_SplashToggles = 14,
+        ID_Tube = 15,
+        ID_PathArrow = 16,
+    };
+
     cVisualEffectsMainMenu();
     virtual void onGainFocus(cMenuSys* menuSys);
     virtual void onLoseFocus();
@@ -253,6 +366,57 @@ public:
 
 class cRenderTogglesMenu : public cMenu {
 public:
+    // Menu item IDs (PSP names; the PS2 items match them in order).
+    enum tMenuIDs {
+        ID_AIUpdatesPerRender = 0,
+        ID_DisplayRenderStats = 1,
+        ID_ResetStats = 2,
+        ID_UseSmallTexture0 = 3,
+        ID_UseSmallTexture1 = 4,
+        ID_DisablePatches = 5,
+        ID_DisablePatchReflection = 6,
+        ID_DisablePatchShadow = 7,
+        ID_DisableSparkles = 8,
+        ID_DisableLineStrips = 9,
+        ID_DisableTriStrips = 10,
+        ID_DisableTransformStrips = 11,
+        ID_DisableMeshes = 12,
+        ID_DisableMeshReflection = 13,
+        ID_DisableStaticEmitters = 14,
+        ID_DisableDynamicEmitters = 15,
+        ID_DisableDynamicColourEmitters = 16,
+        ID_DisableSprites = 17,
+        ID_Disable3DSprites = 18,
+        ID_DisableTextureRects = 19,
+        ID_DisablePlayerStrips = 20,
+        ID_DisableShadows = 21,
+        ID_DisableBoardTrail = 22,
+        ID_DisableAIBoardTrail = 23,
+        ID_DisableVisibilityRects = 24,
+        ID_DisableSnowFall = 25,
+        ID_DisableBoardWake = 26,
+        ID_DisableSkyBox = 27,
+        ID_DisableCharacterSpecular = 28,
+        ID_DisableAIVisualFX = 29,
+        ID_DisableBoundingBoxes = 30,
+        ID_UseReflectionVector = 31,
+        ID_DisableHUD = 32,
+        ID_TestTunnel = 33,
+        ID_ParticleSizeScale = 34,
+        ID_TestSurfaceTypes = 35,
+        ID_SoftwareDynamicParticleSystems = 36,
+        ID_TempInt = 37,
+        ID_Prog2x = 38,
+        ID_Prog2y = 39,
+        ID_Prog2z = 40,
+        ID_Prog2w = 41,
+        ID_DebugInfo = 42,
+        ID_DebugNISMemInfo = 43,
+        ID_DebugGameModeInfo = 44,
+        ID_ProfileIndividualFX = 45,
+        ID_ShowSurfaceTypes = 46,
+    };
+
     cRenderTogglesMenu();
     virtual void onGainFocus(cMenuSys* menuSys);
     virtual void onLoseFocus();
@@ -310,6 +474,27 @@ public:
 
 class cVisualEffectsTestMenu : public cMenu {
 public:
+    // Menu item IDs (PSP names; the PS2 items match them in order).
+    enum tMenuIDs {
+        ID_HUDEnable = 0,
+        ID_ShowCurrentElement = 1,
+        ID_HUDPrint = 2,
+        ID_CurrElement = 3,
+        ID_PositionX = 4,
+        ID_PositionY = 5,
+        ID_SizeX = 6,
+        ID_SizeY = 7,
+        ID_ScaleX = 8,
+        ID_ScaleY = 9,
+        ID_Alpha = 10,
+        ID_Red = 11,
+        ID_Green = 12,
+        ID_Blue = 13,
+        ID_LayerOffset = 14,
+        ID_Enable = 15,
+        ID_LayerId = 16,
+    };
+
     cVisualEffectsTestMenu();
     virtual void onGainFocus(cMenuSys* menuSys);
     virtual void onLoseFocus();
@@ -337,6 +522,39 @@ public:
 
 class cLightGlowMenu : public cMenu {
 public:
+    // Menu item IDs (PSP names; the PS2 items match them in order).
+    enum tMenuIDs {
+        ID_Enable = 0,
+        ID_OverrideWP = 1,
+        ID_PS2CaptureSize = 2,
+        ID_PS2MinIntensity = 3,
+        ID_PS2ModIntensity = 4,
+        ID_PS2CopyIntensity = 5,
+        ID_PS2FrameSrcScale = 6,
+        ID_PS2FrameDstScale = 7,
+        ID_PS2IntensityTex0 = 8,
+        ID_PS2IntensityTex1 = 9,
+        ID_PS2IntensityTex2 = 10,
+        ID_PS2IntensityTex3 = 11,
+        ID_PS2JitterTex = 12,
+        ID_PS2ShowTextures = 13,
+        ID_Size = 14,
+        ID_Cutoff = 15,
+        ID_ColourPower = 16,
+        ID_ColourScale = 17,
+        ID_ColourAmbient = 18,
+        ID_SizePower = 19,
+        ID_SizeScale = 20,
+        ID_SizeAmbient = 21,
+        ID_FadeRate = 22,
+        ID_ClearAlpha = 23,
+        ID_IntensityR = 24,
+        ID_IntensityG = 25,
+        ID_IntensityB = 26,
+        ID_IntensityA = 27,
+        ID_IntensityScale = 28,
+    };
+
     cLightGlowMenu();
     virtual void onGainFocus(cMenuSys* menuSys);
     virtual void onLoseFocus();
@@ -376,6 +594,50 @@ public:
 
 class cScreenTintMenu : public cMenu {
 public:
+    // Menu item IDs (PSP names; the PS2 items match them in order).
+    enum tMenuIDs {
+        ID_Enable = 0,
+        ID_OverrideWP = 1,
+        ID_DisplayValues = 2,
+        ID_ColourR = 3,
+        ID_ColourG = 4,
+        ID_ColourB = 5,
+        ID_FillR = 6,
+        ID_FillG = 7,
+        ID_FillB = 8,
+        ID_XNColourR = 9,
+        ID_XNColourG = 10,
+        ID_XNColourB = 11,
+        ID_XNLerp = 12,
+        ID_LightningEnable = 13,
+        ID_FrameId = 14,
+        ID_LightningChance = 15,
+        ID_LightningFadeIn = 16,
+        ID_LightningFadeOut = 17,
+        ID_LightningFadeIn2 = 18,
+        ID_LightningFadeIn3 = 19,
+        ID_LightningScale = 20,
+        ID_LightningScale2 = 21,
+        ID_LightningScale3 = 22,
+        ID_LightningColourR = 23,
+        ID_LightningColourG = 24,
+        ID_LightningColourB = 25,
+        ID_LightningColour2R = 26,
+        ID_LightningColour2G = 27,
+        ID_LightningColour2B = 28,
+        ID_LightningColour3R = 29,
+        ID_LightningColour3G = 30,
+        ID_LightningColour3B = 31,
+        ID_GammaEnable = 32,
+        ID_GammaPower = 33,
+        ID_GammaColourR = 34,
+        ID_GammaColourG = 35,
+        ID_GammaColourB = 36,
+        ID_GammaFillR = 37,
+        ID_GammaFillG = 38,
+        ID_GammaFillB = 39,
+    };
+
     cScreenTintMenu();
     virtual void onGainFocus(cMenuSys* menuSys);
     virtual void onLoseFocus();
@@ -426,6 +688,66 @@ public:
 
 class cSplashTogglesMenu : public cMenu {
 public:
+    // Menu item IDs (PSP names; the PS2 items match them in order).
+    enum tMenuIDs {
+        ID_Enable = 0,
+        ID_Render = 1,
+        ID_NumDrops = 2,
+        ID_NumIceCrystals = 3,
+        ID_PercentageIceCrystal = 4,
+        ID_PercentageIceCrystalSpawnChance = 5,
+        ID_IceCrystalMinGrouping = 6,
+        ID_IceCrystalMaxGrouping = 7,
+        ID_MaxSpawnPerCrystal = 8,
+        ID_FarthestImpactDistance = 9,
+        ID_LowestImpactItensity = 10,
+        ID_MinimumSnowfallForImpacts = 11,
+        ID_ImpactMultiplier = 12,
+        ID_LowestSnowfallAmount = 13,
+        ID_SnowfallMultiplier = 14,
+        ID_MinVelocityForPushoff = 15,
+        ID_DropMinLifeSpan = 16,
+        ID_DropMaxLifeSpan = 17,
+        ID_DropMinSize = 18,
+        ID_DropMaxSize = 19,
+        ID_DropMaxWidthHeightDifference = 20,
+        ID_DropMinVelocityJiggleX = 21,
+        ID_DropMaxVelocityJiggleX = 22,
+        ID_DropMinVelocityJiggleY = 23,
+        ID_DropMaxVelocityJiggleY = 24,
+        ID_DropMinSizeGrowth = 25,
+        ID_DropMaxSizeGrowth = 26,
+        ID_DropMinPushOffSpeed = 27,
+        ID_DropMaxPushOffSpeed = 28,
+        ID_DropMaxVelocity = 29,
+        ID_DropMinVelocityUsage = 30,
+        ID_DropMaxVelocityUsage = 31,
+        ID_DropMaxRotationChange = 32,
+        ID_DropTintMin = 33,
+        ID_DropTintMax = 34,
+        ID_CrystalGroupSpacingX = 35,
+        ID_CrystalGroupSpacingY = 36,
+        ID_CrystalMinLifeSpan = 37,
+        ID_CrystalMaxLifeSpan = 38,
+        ID_CrystalMinSize = 39,
+        ID_CrystalMaxSize = 40,
+        ID_CrystalMaxWidthHeightDifference = 41,
+        ID_CrystalMinVelocityJiggleX = 42,
+        ID_CrystalMaxVelocityJiggleX = 43,
+        ID_CrystalMinVelocityJiggleY = 44,
+        ID_CrystalMaxVelocityJiggleY = 45,
+        ID_CrystalMinJiggleTime = 46,
+        ID_CrystalMaxJiggleTime = 47,
+        ID_CrystalMinSizeGrowth = 48,
+        ID_CrystalMaxSizeGrowth = 49,
+        ID_CrystalMinPushOffSpeed = 50,
+        ID_CrystalMaxPushOffSpeed = 51,
+        ID_CrystalMaxVelocity = 52,
+        ID_CrystalMaxRotationChange = 53,
+        ID_CrystalTintMin = 54,
+        ID_CrystalTintMax = 55,
+    };
+
     cSplashTogglesMenu();
     virtual void onGainFocus(cMenuSys* menuSys);
     virtual void onLoseFocus();
@@ -492,6 +814,25 @@ public:
 
 class cPowerUpFXTogglesMenu : public cMenu {
 public:
+    // Menu item IDs (PSP names; the PS2 items match them in order).
+    enum tMenuIDs {
+        ID_EnableSpeedBoostStreamers = 0,
+        ID_EnableSpeedBoostScreenBlur = 1,
+        ID_SpeedBoostScreenBlurMaxPercent = 2,
+        ID_SpeedBoostScreenBlurIncreaseRate = 3,
+        ID_SpeedBoostScreenBlurDecreaseRate = 4,
+        ID_SpeedBoostMinSpeed = 5,
+        ID_SpeedBoostMaxSpeed = 6,
+        ID_MinSpeedBoostTimeBeforeBlur = 7,
+        ID_TestTrickBoost = 8,
+        ID_EnableSpeedBoostFX = 9,
+        ID_UberStateTest = 10,
+        ID_SuperUberStateTest = 11,
+        ID_TestSpeedBoostRibbon = 12,
+        ID_TestRedRibbon = 13,
+        ID_TestOrangeRibbon = 14,
+    };
+
     cPowerUpFXTogglesMenu();
     virtual void onGainFocus(cMenuSys* menuSys);
     virtual void onLoseFocus();
@@ -517,6 +858,26 @@ public:
 
 class cPathArrowMenu : public cMenu {
 public:
+    // Menu item IDs (PSP names; the PS2 items match them in order).
+    enum tMenuIDs {
+        ID_Enable = 0,
+        ID_ScaleForwardWidth = 1,
+        ID_ScaleMiddleWidth = 2,
+        ID_ScaleRearWidth = 3,
+        ID_ScaleFowardLength = 4,
+        ID_ScaleRearLength = 5,
+        ID_ScaleHeight = 6,
+        ID_R = 7,
+        ID_G = 8,
+        ID_B = 9,
+        ID_A = 10,
+        ID_MoveSpeed = 11,
+        ID_DrawSpeed = 12,
+        ID_Distance = 13,
+        ID_PathId = 14,
+        ID_MaxTick = 15,
+    };
+
     cPathArrowMenu();
     virtual void onGainFocus(cMenuSys* menuSys);
     virtual void onLoseFocus();
