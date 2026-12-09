@@ -306,7 +306,6 @@ void cSnowFall::update()
 
 INCLUDE_ASM("visualfx/snowfall", render__9cSnowFall);
 #ifdef SKIP_ASM
-// 99.26%: same behaviour, see docs/problematic_functions.md.
 // Draws the current view's boxes: moves them by how far the camera went since last frame, then renders them in
 // the view with the snow texture (additive when the toggle asks for it).
 void cSnowFall::render()
@@ -333,7 +332,7 @@ void cSnowFall::render()
     graphics->SetAlphaSort(2, 0);
     graphics->SetTexture(graphics->getEffectTexMap(8), 0);
     t4Matrix viewMatrix = graphics->GetView();
-    t4Vector origin = t4Vector::Origin;
+    viewMatrix.setOffset(t4Vector::Origin);
     t4Vector direction = SSXApp->Game->ViewMan->getCurrentView()->Direction;
     float dx = direction.x * 0.6f + -0.5f;
     float dy = direction.y * 0.6f + -0.5f;
