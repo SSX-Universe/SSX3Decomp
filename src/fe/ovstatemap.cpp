@@ -24,6 +24,7 @@
 #include "ui/uistatestack.h"
 #include "ui/uithing.h"
 #include "be/beintmission.h"
+#include "fe/festatecharequip.h"
 #include "sound/ssxaudio.h"
 #include "sound/audiointerface.h"
 #include "main/game.h"
@@ -1798,6 +1799,327 @@ unsigned short* cUITemplate_MAP::getMedalStr(int medal)
 #endif
 
 INCLUDE_ASM("fe/ovstatemap", setupPeakGoals__15cUITemplate_MAP);
+#ifdef SKIP_ASM
+// Fills the selected peak's goal panel: the trophy checks, then the goals of the chosen group (races, freestyle
+// events, challenges and collectibles, or earnings) with their medals and counts. The challenge and collectible
+// targets go from the best tier down: the kMEDAL_GOLD (0) target is shown as "PlatinumAt", kMEDAL_SILVER as
+// "GoldAt", kMEDAL_BRONZE as "SilverAt" and kMEDAL_NUM (3) as "BronzeAt", as setupPeakInfo uses kMEDAL_NUM.
+void cUITemplate_MAP::setupPeakGoals()
+{
+    unsigned short string[200];
+    char name[32];
+    cUIText* help = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("HelpText")));
+    if (isSelectPeakEvent()) {
+        mpState->hideObjSafe("peakgoal emptybox3");
+        mpState->hideObjSafe("peakgoal emptybox2");
+        mpState->hideObjSafe("peakgoal emptybox1");
+        mpState->hideObjSafe("peakgoal emptybox0");
+    }
+    mpState->showObjSafe("PEAKno");
+    if (mMapStyle == kMAPSTYLE_FE_SELECTPEAKEVENT) {
+        mpState->showObjSafe("fePEAKno back");
+    } else {
+        mpState->showObjSafe("pdaPEAKno back");
+    }
+    cUIText* peakName = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("PEAKno")));
+    if (mPeak == kPEAK_1) {
+        peakName->setUnicodeStringByID(GetHashValue32("kT_Peak1name"));
+    } else if (mPeak == kPEAK_2) {
+        peakName->setUnicodeStringByID(GetHashValue32("kT_Peak2name"));
+    } else {
+        peakName->setUnicodeStringByID(GetHashValue32("kT_Peak3name"));
+    }
+    cUIText* text;
+    unsigned char group = 0;
+    cBENewRaceInterface* race = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
+    cBERewardInterface* rewards = static_cast<cBERewardInterface*>(cBE::getBE()->getInterface(kInt_Reward));
+    cBEMissionInterface* missions = static_cast<cBEMissionInterface*>(cBE::getBE()->getInterface(kInt_Mission));
+    cBEEconInterface* econ = static_cast<cBEEconInterface*>(cBE::getBE()->getInterface(kInt_Economy));
+    int character = cBELibrary::getCharacterID(0);
+    sprintf(name, "SPG_Peak%dGoals", mPeak + 1);
+    cUIMenu* goals = static_cast<cUIMenu*>(mpScreen->getObjectByHashName(GetHashValue32(name)));
+    if (goals) {
+        group = goals->getScrollIndex();
+    }
+    if (mMapState == kMAPSTATE_SELECTGOAL) {
+        char path[24];
+        if (group == kMAPEVENT_RACE) {
+            sprintf(path, "peak%dracegroup", mPeak + 1);
+            showEventPath(path);
+        } else if (group == kMAPEVENT_FREESTYLE) {
+            sprintf(path, "peak%dfsgroup", mPeak + 1);
+            showEventPath(path);
+        } else {
+            sprintf(path, "peak%dfreeridegroup", mPeak + 1);
+            showEventPath(path);
+        }
+    }
+    mpState->hideObjSafe("peakgoal check3");
+    mpState->hideObjSafe("peakgoal check2");
+    mpState->hideObjSafe("peakgoal check1");
+    mpState->hideObjSafe("peakgoal check0");
+    if (isSelectPeakEvent()) {
+        help->setUnicodeStringByID(GetHashValue32("kT_FEChooseModeSelEvent"));
+        return;
+    }
+    if (rewards->isTrophyOwned(0, character, mPeak, 0)) {
+        mpState->showObjSafe("peakgoal check3");
+    }
+    if (rewards->isTrophyOwned(0, character, mPeak, 1)) {
+        mpState->showObjSafe("peakgoal check2");
+    }
+    if (rewards->isTrophyOwned(0, character, mPeak, 2)) {
+        mpState->showObjSafe("peakgoal check1");
+    }
+    if (rewards->isTrophyOwned(0, character, mPeak, 3)) {
+        mpState->showObjSafe("peakgoal check0");
+    }
+    switch (group) {
+    case kMAPEVENT_RACE: {
+        int count = 4;
+        help->setUnicodeStringByID(GetHashValue32("kT_CMNHELPGetMdlRaceRival"));
+        text = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("SPG_EventGoalTitle")));
+        sprintf(string, SSXApp->getFELocale()->getString("kT_CMNPeakNumRaceGoal"), mPeak + 1);
+        text->setUnicodeString(string);
+        mpState->hideObjSafe("SPG_Event4check");
+        mpState->hideObjSafe("SPG_Event4box");
+        mpState->hideObjSafe("SPG_Event4");
+        mpState->hideObjSafe("SPG_Event4back");
+        if (mPeak == kPEAK_3) {
+            count = 3;
+            mpState->hideObjSafe("SPG_Event3check");
+            mpState->hideObjSafe("SPG_Event3box");
+            mpState->hideObjSafe("SPG_Event3");
+            mpState->hideObjSafe("SPG_Event3back");
+        }
+        int completed = 0;
+        for (int i = 0; i < count; i++) {
+            char check[24];
+            unsigned short event[50];
+            unsigned short medal[50];
+            tMapLocation location = kPeakRaceLocations[mPeak][i];
+            if (location.useLocationAsLabel) {
+                sprintf(event, race->getLocationName(location.location));
+            } else if (strcmp(location.labelName, "")) {
+                strcpy(event, location.labelName);
+            } else if (location.gameEvent == kGAMEEVENT_RIVALTIME) {
+                unsigned short format[20];
+                strcpy(format, "%S %s");
+                // getStringByHash directly, as setupLocationInfo does: with the getString inline, loop.c hoists
+                // its name out of this loop (98.52%).
+                sprintf(event, format, race->getLocationName(location.location),
+                        SSXApp->FELocale->getStringByHash(GetHashValue32("kT_cmnRaceCaps")));
+            } else {
+                strcpy(event, func_001FD190(location.gameEvent));
+            }
+            sprintf(check, "SPG_Event%dcheck", i);
+            char box[24];
+            sprintf(box, "SPG_Event%dbox", i);
+            mpState->showObjSafe(box);
+            char back[24];
+            sprintf(back, "SPG_Event%dback", i);
+            mpState->showObjSafe(back);
+            strcpy(medal, "");
+            int medalLevel = rewards->getTrackMedal(0, character, location.gameEvent, location.location);
+            if (medalLevel != kMEDAL_NONE) {
+                unsigned short format[8];
+                completed++;
+                strcpy(format, "[%s]");
+                sprintf(medal, format, getMedalStr(medalLevel));
+                mpState->showObjSafe(check);
+            } else {
+                mpState->hideObjSafe(check);
+            }
+            char label[24];
+            sprintf(label, "SPG_Event%d", i);
+            text = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32(label)));
+            unsigned short format[8];
+            strcpy(format, "%s %s");
+            sprintf(string, format, event, medal);
+            text->setUnicodeString(string);
+        }
+        text = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("SPG_EventGoalComp")));
+        sprintf(string, SSXApp->getFELocale()->getString("kT_CMNNumComplete"), completed, count);
+        text->setUnicodeString(string);
+        break;
+    }
+    case kMAPEVENT_FREESTYLE: {
+        int completed = 0;
+        help->setUnicodeStringByID(GetHashValue32("kT_CMNHELPGetMdlFSRival"));
+        text = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("SPG_EventGoalTitle")));
+        sprintf(string, SSXApp->getFELocale()->getString("kT_CMNPeakNumFreestyleGoal"), mPeak + 1);
+        text->setUnicodeString(string);
+        for (int i = 0; i < 5; i++) {
+            unsigned short event[50];
+            unsigned short medal[50];
+            tMapLocation location = kPeakFreestyleLocations[mPeak][i];
+            if (location.useLocationAsLabel) {
+                sprintf(event, race->getLocationName(location.location));
+            } else if (strcmp(location.labelName, "")) {
+                strcpy(event, location.labelName);
+            } else if (location.gameEvent == kGAMEEVENT_RIVALPOINTS) {
+                unsigned short format[20];
+                strcpy(format, "%S Jam");
+                sprintf(event, format, race->getLocationName(location.location));
+            } else {
+                strcpy(event, func_001FD190(location.gameEvent));
+            }
+            char check[24];
+            sprintf(check, "SPG_Event%dcheck", i);
+            char box[24];
+            sprintf(box, "SPG_Event%dbox", i);
+            mpState->showObjSafe(box);
+            char back[24];
+            sprintf(back, "SPG_Event%dback", i);
+            mpState->showObjSafe(back);
+            strcpy(medal, "");
+            int medalLevel = rewards->getTrackMedal(0, character, location.gameEvent, location.location);
+            char medalFormat[16];
+            if (medalLevel != kMEDAL_NONE) {
+                strcpy(medalFormat, "[%s]");
+                completed++;
+                sprintf(medal, medalFormat, getMedalStr(medalLevel));
+                mpState->showObjSafe(check);
+            } else {
+                mpState->hideObjSafe(check);
+            }
+            char label[24];
+            sprintf(label, "SPG_Event%d", i);
+            text = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32(label)));
+            char format[16];
+            strcpy(format, "%s %s");
+            sprintf(string, format, event, medal);
+            text->setUnicodeString(string);
+            text->setVisible(true);
+            char checkbox[24];
+            sprintf(checkbox, "SPG_Event%dCheckbox", i);
+            mpState->showObjSafe(checkbox);
+        }
+        text = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("SPG_EventGoalComp")));
+        sprintf(string, SSXApp->getFELocale()->getString("kT_CMNNumComplete"), completed, 5);
+        text->setUnicodeString(string);
+        break;
+    }
+    case kMAPEVENT_FREERIDE: {
+        int completed = 0;
+        int reached = 0;
+        help->setUnicodeStringByID(GetHashValue32("kT_CMNHELPGetMdlChallColl"));
+        text = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("SPG_FreerideTitle")));
+        sprintf(string, SSXApp->getFELocale()->getString("kT_CMNPeakFRGoals"), mPeak + 1);
+        text->setUnicodeString(string);
+        int current = missions->getNumberCompletedMissionsOnPeak(static_cast<eBEPeakID>(mPeak));
+        int total = missions->getNumberMissionsOnPeak(static_cast<eBEPeakID>(mPeak));
+        sprintf(string, SSXApp->getFELocale()->getString("kT_CMNChalCompNum"), current, total);
+        static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("SPG_ChallengesLabel")))
+            ->setUnicodeString(string);
+        text = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("SPG_ChallengesCurrent")));
+        if (current >= rewards->getChallengesMedalTarget(mPeak, kMEDAL_GOLD)) {
+            text->setVisible(false);
+            reached = 1;
+        } else if (current >= rewards->getChallengesMedalTarget(mPeak, kMEDAL_SILVER)) {
+            reached = 1;
+            sprintf(string, SSXApp->getFELocale()->getString("kT_CMNPlatinumAt"),
+                    rewards->getChallengesMedalTarget(mPeak, kMEDAL_GOLD));
+            text->setUnicodeString(string);
+        } else if (current >= rewards->getChallengesMedalTarget(mPeak, kMEDAL_BRONZE)) {
+            reached = 1;
+            sprintf(string, SSXApp->getFELocale()->getString("kT_CMNGoldAt"),
+                    rewards->getChallengesMedalTarget(mPeak, kMEDAL_SILVER));
+            text->setUnicodeString(string);
+        } else if (current >= rewards->getChallengesMedalTarget(mPeak, kMEDAL_NUM)) {
+            reached = 1;
+            sprintf(string, SSXApp->getFELocale()->getString("kT_CMNSilverAt"),
+                    rewards->getChallengesMedalTarget(mPeak, kMEDAL_BRONZE));
+            text->setUnicodeString(string);
+        } else {
+            sprintf(string, SSXApp->getFELocale()->getString("kT_CMNBronzeAt"),
+                    rewards->getChallengesMedalTarget(mPeak, kMEDAL_NUM));
+            text->setUnicodeString(string);
+        }
+        if (reached) {
+            mpState->showObjSafe("SPG_Challengescheck");
+            completed++;
+        } else {
+            mpState->hideObjSafe("SPG_Challengescheck");
+        }
+        reached = 0;
+        current = missions->getCurrentCollectForPeak(0, static_cast<eBEPeakID>(mPeak));
+        total = missions->getTotalCollectForPeak(static_cast<eBEPeakID>(mPeak));
+        sprintf(string, SSXApp->getFELocale()->getString("kT_CMNColllectNum"), current, total);
+        static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("SPG_CollectablesLabel")))
+            ->setUnicodeString(string);
+        text = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("SPG_CollectablesCurrent")));
+        if (current >= rewards->getCollectibleMedalTarget(mPeak, kMEDAL_GOLD)) {
+            text->setVisible(false);
+            reached = 1;
+        } else if (current >= rewards->getCollectibleMedalTarget(mPeak, kMEDAL_SILVER)) {
+            reached = 1;
+            sprintf(string, SSXApp->getFELocale()->getString("kT_CMNPlatinumAt"),
+                    rewards->getCollectibleMedalTarget(mPeak, kMEDAL_GOLD));
+            text->setUnicodeString(string);
+        } else if (current >= rewards->getCollectibleMedalTarget(mPeak, kMEDAL_BRONZE)) {
+            reached = 1;
+            sprintf(string, SSXApp->getFELocale()->getString("kT_CMNGoldAt"),
+                    rewards->getCollectibleMedalTarget(mPeak, kMEDAL_SILVER));
+            text->setUnicodeString(string);
+        } else if (current >= rewards->getCollectibleMedalTarget(mPeak, kMEDAL_NUM)) {
+            reached = 1;
+            sprintf(string, SSXApp->getFELocale()->getString("kT_CMNSilverAt"),
+                    rewards->getCollectibleMedalTarget(mPeak, kMEDAL_BRONZE));
+            text->setUnicodeString(string);
+        } else {
+            sprintf(string, SSXApp->getFELocale()->getString("kT_CMNBronzeAt"),
+                    rewards->getCollectibleMedalTarget(mPeak, kMEDAL_NUM));
+            text->setUnicodeString(string);
+        }
+        if (reached) {
+            mpState->showObjSafe("SPG_Collectablescheck");
+            completed++;
+        } else {
+            mpState->hideObjSafe("SPG_Collectablescheck");
+        }
+        text = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("SPG_FreerideComp")));
+        sprintf(string, SSXApp->getFELocale()->getString("kT_CMNNumComplete"), completed, 2);
+        text->setUnicodeString(string);
+        break;
+    }
+    case kMAPEVENT_EARNINGS: {
+        unsigned short amount[16];
+        help->setUnicodeStringByID(GetHashValue32("kT_CMNHELPEarnCashEvChalColl"));
+        text = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("SPG_EarningsTitle")));
+        sprintf(string, SSXApp->getFELocale()->getString("kT_CMNPeakEarnGoal"), mPeak + 1);
+        text->setUnicodeString(string);
+        text = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("SPG_EarningsGoal")));
+        int target = rewards->getEarningsTarget(mPeak);
+        unsigned short* format = SSXApp->getFELocale()->getString("kT_CMNEarnNum");
+        strcpy(amount, getDollarString(target));
+        sprintf(string, format, amount);
+        text->setUnicodeString(string);
+        text = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("SPG_Earnings")));
+        int earned = econ->getTotalMoneyEarned(0);
+        format = SSXApp->getFELocale()->getString("kT_CMNYouEarnedNum");
+        strcpy(amount, getDollarString(earned));
+        sprintf(string, format, amount);
+        text->setUnicodeString(string);
+        int done;
+        if (target > earned) {
+            done = 0;
+        } else {
+            done = 1;
+        }
+        text = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("SPG_EarningsComp")));
+        sprintf(string, SSXApp->getFELocale()->getString("kT_CMNNumComplete"), done, 1);
+        text->setUnicodeString(string);
+        if (done > 0) {
+            mpState->showObjSafe("SPG_Earningscheck");
+        } else {
+            mpState->hideObjSafe("SPG_Earningscheck");
+        }
+        break;
+    }
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/ovstatemap", showEventPath__15cUITemplate_MAPPc);
 #ifdef SKIP_ASM
