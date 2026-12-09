@@ -188,8 +188,9 @@ public:
     int func_002B4AA0(int force); // 1 when forced or the file load has finished
     int func_002B4AE8();
 
-    // The slots at vtable +0x8 and +0x18 that cMusicSys calls on itself; their names aren't known.
-    virtual int unknownSlot1(cController& controller);
+    // The slots at vtable +0x8 and +0x18 that cMusicSys calls on itself; their names aren't known. Slot 1 is pure in
+    // retail (_vt$9cMusicSys, 0x4838F8); slots 2-4 are func_002B35A0, func_002B3B88 and func_002B3BC0.
+    virtual int unknownSlot1(cController& controller) = 0;
     virtual void unknownSlot2(const char* name, int unknown1, float* volume, int unknown2);
     virtual void unknownSlot3(int value);
     virtual int unknownSlot4(int value);

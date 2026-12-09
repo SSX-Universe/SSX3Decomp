@@ -13,6 +13,11 @@ extern float D_004A3EEC;
 // bx/math3d.cpp (the July 17 prototype asserts name it): 3D math helpers and, on the PS2, the out-of-line
 // EA::Math functions (fSinCos, fSin, fCos, fASin, fATan).
 
+float D_004A3EE0 = 0.167702273f;
+float D_004A3EE4 = 0.0676585063f;
+float D_004A3EE8 = 0.0520050302f;
+float D_004A3EEC = 0.0549847297f;
+
 INCLUDE_ASM("bx/math3d", det2x2__Fffff);
 #ifdef SKIP_ASM
 // The 2x2 determinant, row by row.

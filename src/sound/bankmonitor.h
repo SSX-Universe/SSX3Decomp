@@ -136,7 +136,7 @@ public:
     virtual void BANKMONITOR_DestroyAll(tSndPlayCallback callback); // destroys the instances that call callback
     virtual void BANKMONITOR_DestroyAllWithPtr(void* ptr);           // cSSXAudio::StopRiderSound passes the rider
     virtual void BANKMONITOR_Update(float dt) = 0;
-    virtual float Calc3DPos(const cBankMonitorInstance* instance, SNDPLAYOPTS* opts);
+    virtual float Calc3DPos(const cBankMonitorInstance* instance, SNDPLAYOPTS* opts) = 0;
 
     void BANKMONITOR_Pause();
     void BANKMONITOR_Resume();

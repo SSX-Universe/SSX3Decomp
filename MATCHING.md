@@ -11,12 +11,12 @@ Snapshot as of 2026-12-09.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 12,717 | 90.42% |
-| Partial | 390 | 2.77% |
+| Matching | 12,719 | 90.43% |
+| Partial | 388 | 2.76% |
 | Not started | 958 | 6.81% |
 | **Total** | **14,065** | |
 
-Code matched: 2,172,016 of 3,138,796 bytes (69.20%).
+Code matched: 2,172,776 of 3,138,796 bytes (69.22%).
 
 Not counted above: 1,041 functions (194,708 bytes) in asm segments with no source file. They are the Sony SDK libraries, the toolchain's libc and libgcc, and hand-written assembly, which stay asm (see the roadmap in AGENTS.md).
 
@@ -396,7 +396,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `inline/uithing_3A47A8` | 8 | 0 | 0 | 8 |
 | `input/padcache` | 8 | 0 | 0 | 8 |
 | `input/ps2pad` | 8 | 0 | 0 | 8 |
-| `intersect/aifwddiff` | 7 | 1 | 1 | 9 |
+| `intersect/aifwddiff` | 8 | 0 | 1 | 9 |
 | `intersect/worldline` | 8 | 0 | 1 | 9 |
 | `intersect/worldsphtree` | 8 | 0 | 0 | 8 |
 | `lib/spch/spchinit` | 8 | 0 | 0 | 8 |
@@ -465,7 +465,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `path/basepath` | 6 | 0 | 0 | 6 |
 | `scripter/scriptobjevent` | 6 | 0 | 1 | 7 |
 | `shape/cmn/creates` | 5 | 1 | 0 | 6 |
-| `sound/controller` | 5 | 1 | 0 | 6 |
+| `sound/controller` | 6 | 0 | 0 | 6 |
 | `util/huffread` | 5 | 1 | 0 | 6 |
 | `visualfx/boardtrailfx` | 6 | 0 | 1 | 7 |
 | `ai/control/naturalaircontrol` | 5 | 0 | 0 | 5 |
@@ -19228,18 +19228,18 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `intersect/aifwddiff`
 
-7 matching, 1 partial, 1 not started (9 total)
+8 matching, 0 partial, 1 not started (9 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cAIFwdDiffCache::cAIFwdDiffCache(void)` | Matching | 100.00% | 24 |
+| `cAIFwdDiffCache::RemoveFromHash(tAIFwdDiff *)` | Matching | 100.00% | 128 |
 | `cAIFwdDiffCache::AddToHash(tAIFwdDiff *)` | Matching | 100.00% | 80 |
 | `cAIFwdDiffCache::Init(int)` | Matching | 98.50% | 320 |
 | `cAIFwdDiffCache::GetFwdDiff(tPatchRecord const &, tAIFwdDiff **)` | Matching | 98.33% | 240 |
 | `cAIFwdDiffCache::MoveToAgeQueueTail(tAIFwdDiff *)` | Matching | 96.43% | 112 |
 | `cAIFwdDiffCache::~cAIFwdDiffCache(void)` | Matching | 96.15% | 104 |
 | `cAIFwdDiffCache::InitializeCache(tAIFwdDiff *)` | Matching | 95.75% | 96 |
-| `cAIFwdDiffCache::RemoveFromHash(tAIFwdDiff *)` | Partial | 94.69% | 128 |
 
 ### `intersect/bxtree`
 
@@ -24529,13 +24529,13 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `sound/controller`
 
-5 matching, 1 partial, 0 not started (6 total)
+6 matching, 0 partial, 0 not started (6 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `cController::cController(int, int, int, eSOUNDDEF_MODE)` | Matching | 100.00% | 632 |
 | `cMonitorInstance::Update(cController *)` | Matching | 100.00% | 192 |
 | `cController::MONITOR_Update` | Matching | 100.00% | 112 |
-| `cController::cController(int, int, int, eSOUNDDEF_MODE)` | Partial | 99.81% | 632 |
 | `cBankMonitorInstance::Update(cController *, float)` | Matching | 98.33% | 240 |
 | `cController::BANKMONITOR_Update(float)` | Matching | 97.06% | 136 |
 | `cController::~cController(void)` | Matching | 0.00% | 568 |

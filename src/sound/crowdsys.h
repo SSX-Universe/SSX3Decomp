@@ -100,6 +100,9 @@ class cCrowdSys : public cMidiSys {
 public:
     cCrowdSys(int maxBanks, int unknown, eSOUNDDEF_MODE mode);
     ~cCrowdSys();
+    // Slot 2 of the primary vtable (0x4837F8), pure here: cSSXAudio::func_00290FD0 is the only override, and
+    // cController, between them, shares this vtable. With -fno-rtti this slot is what gives cCrowdSys its own vtable.
+    virtual int func_00290FD0(int view) = 0;
     void func_002A6F38(); // frees the instances and the loaded files (unnamed)
     void func_002A7718(); // stops every instance, then the crowd swell callbacks (unnamed)
     tUnknownCrowdData* CROWD_GetData(eCrowdIntensity intensity);

@@ -174,10 +174,6 @@ STATIC_INIT_UNITS = static_init_units()
 # -fforce-addr: retail keeps the inlined getm reader's pointer in a register (addiu a0,s0,12; lbu 0xc(s0);
 # lbu 0x1(a0) ...), which -fforce-addr always folds into the base. -fno-force-addr comes after COMMON_CXXFLAGS.
 UNIT_CFLAGS = {
-               # Temporary: cSSXAudio and cCrowdSys (virtual base cBankManager) only match with RTTI on, which makes
-               # GCC give them their own vtables. Retail has no __tf for them either, so their headers most likely
-               # miss overrides; remove this once those are found (see the -fno-rtti note above).
-               "src/sound/": " -frtti",
                "src/shape/cmn/": " -G0", "src/realcore/": " -G0", "src/snd/": " -G0", "src/netgame/": " -G0",
                "src/dirtysock/dirtydnas.c": " -G0", "src/dirtysock/dirtyelf.c": " -G0",
                "src/realcore/file/cmn/locatbig.cpp": " -fno-force-addr",

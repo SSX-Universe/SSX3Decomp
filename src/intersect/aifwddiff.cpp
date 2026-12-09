@@ -103,30 +103,25 @@ void cAIFwdDiffCache::MoveToAgeQueueTail(tAIFwdDiff* diff)
 
 INCLUDE_ASM("intersect/aifwddiff", RemoveFromHash__15cAIFwdDiffCacheP10tAIFwdDiff);
 #ifdef SKIP_ASM
-// 94.69%: same behaviour, see docs/problematic_functions.md.
-// Unlinks the entry with diff's key from its sorted hash chain (unused entries have key -1).
+// Unlinks the entry with diff's key from its sorted hash chain (unused entries have key -1). The PSP build's
+// loop shape: cur is taken inside a top-tested loop and a larger key breaks out (to an assert there).
 void cAIFwdDiffCache::RemoveFromHash(tAIFwdDiff* diff)
 {
+    if (diff->mKey == 0xFFFFFFFF) {
+        return;
+    }
     unsigned int key = diff->mKey;
-    if (key == 0xFFFFFFFF) {
-        return;
-    }
     tAIFwdDiff** link = &mPatchHash[key % mHashSize];
-    tAIFwdDiff* first = *link;
-    if (first == 0) {
-        return;
-    }
-    tAIFwdDiff* cur = first;
-    while (!(key < cur->mKey)) {
+    while (*link) {
+        tAIFwdDiff* cur = *link;
+        if (key < cur->mKey) {
+            break;
+        }
         if (cur->mKey == key) {
             *link = cur->mHashLink;
             return;
         }
         link = &(*link)->mHashLink;
-        cur = *link;
-        if (cur == 0) {
-            return;
-        }
     }
 }
 #endif

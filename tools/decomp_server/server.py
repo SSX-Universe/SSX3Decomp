@@ -207,7 +207,7 @@ def init_queue():
     # Functions that now have C++ (merged, or done by hand) are finished, unless they are still partial
     # (scripts/matching_report.py writes partial_symbols.txt): those stay open, and done ones are reopened,
     # so an improved version can be claimed and submitted.
-    partials, partial_addr, partial_size = set(), {}, {}
+    partials, partial_addr, partial_size, partial_unit = set(), {}, {}, {}
     ppath = os.path.join(os.path.dirname(os.path.abspath(__file__)), "partial_symbols.txt")
     insn = re.compile(r"\s*/\* [0-9A-F]+ ([0-9A-F]+) [0-9A-F]{8} \*/")
     if os.path.exists(ppath):
@@ -217,6 +217,7 @@ def init_queue():
                 continue
             unit, sym = parts
             partials.add(sym)
+            partial_unit[sym] = unit
             spath = os.path.join(ROOT, "asm", "nonmatchings", unit, sym + ".s")
             if os.path.exists(spath):
                 addrs = asm_code_addresses(spath)
@@ -232,6 +233,9 @@ def init_queue():
                 if other and other["id"] != row["id"]:
                     continue        # a task with the current name exists: that one is reopened instead
                 conn.execute("UPDATE tasks SET unit=?, symbol=? WHERE id=?", (hit[0], hit[1], row["id"]))
+            cur_unit = partial_unit.get(row["symbol"])
+            if cur_unit and cur_unit != row["unit"]:
+                conn.execute("UPDATE tasks SET unit=? WHERE id=?", (cur_unit, row["id"]))   # placed since
             if row["state"] == "done":
                 conn.execute("UPDATE tasks SET state='open' WHERE id=?", (row["id"],))
                 add_note(conn, row["id"], "manager", "partial on main: open for an improved version "

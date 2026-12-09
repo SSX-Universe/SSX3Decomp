@@ -1224,13 +1224,6 @@ result code (3 when unknown). Same switch tables and values as retail, but retai
 returns or movn/movz conditional moves. Tried: nested switches everywhere, `if` chains, `!=` forms for the -2 test, and
 `break` vs `return 3` for the default states 1/3/10.
 
-## intersect: `RemoveFromHash__15cAIFwdDiffCacheP10tAIFwdDiff` (94.69%)
-Same logic and the same instructions. Only registers differ: retail keeps `cur` in v1 (ours a2) and re-loads
-`cur->mKey` in the `beqzl` delay slot of the loop test, where ours reuses the loaded key and leaves a nop. The
-`first` copy and `link = &(*link)->mHashLink` give the entry branch into the compare. Tried: `key == cur->mKey`,
-`<=`/`>=` loop tests, an if/else body, `if (*link == 0)` before taking `cur`, `for`/`while ((cur = *link))` forms
-(83-93%).
-
 | _Unknown/func_00236250 | `gainFocus__18cGFUserSelectStatei` | 93.55% | equivalent | Same calls and stores. Retail stores the startupFlag register into mOverlayDone inside `if (startupFlag == 1)` and rematerialises 1 for the compare; ours keeps a constant 1 in a saved register, which shifts the register allocation (and the frame by 0x10). Tried `= startupFlag`, `= true`, testing mMode instead, and a switch for the mode (the switch fixed the signed range test). |
 | _Unknown/func_00296088 | `CollisionSound__9cSSXAudioPC6cRiderP15tInstanceRecordi` | 98.91% | equivalent | Only register allocation: the clamp constant 127 and the instance's sound table swap a2/t1 (a5), and the fallback select comes out as movz instead of movn. Tried the fallback as an if in both directions and as a ternary, and loading the table before the clamp. |
 | _Unknown/cUIThing_ctor | `__8cUIThing` (and `__Q28cUIThing10tAttrThing`) | not attempted in source | - | Both match with an inline `tAttrThing()` that sets mOrientation, mActive, mEnabled, mVisible = 1 and mPivot = 9 (the rest 0), as #pragma implementation copies of ui/uithing.h. But adding that constructor makes cUIThing(cUIScreen*, cUIThing*) in ui/uithing stop matching (it would run it too), so it is left out for now. |

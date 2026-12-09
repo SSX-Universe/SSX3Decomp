@@ -153,6 +153,12 @@ public:
     // the given position, radius and two-player pan; returns the stream handle (negative when it fails).
     int func_002854F8(int stream, const char* name, int offset, t4Vector* position, int priority, void* ptr, float radius, int pan, int side);
     virtual void unknownSlot4();
+    // cMusicSys's four slots, all overridden (_vt$9cSSXAudio$9cMusicSys, 0x483688: the bodies are func_0028C430,
+    // func_0028F478, func_0028F328 and func_0028F3C8). With -fno-rtti these give cSSXAudio its own cMusicSys vtable.
+    virtual int unknownSlot1(cController& controller);
+    virtual void unknownSlot2(const char* name, int unknown1, float* volume, int unknown2);
+    virtual void unknownSlot3(int value);
+    virtual int unknownSlot4(int value);
 
     // Instance sounds, for the script functions (unnamed; see docs/unnamed_symbols.md).
     void WorldSound(struct tInstanceRecord* inst, int soundId); // PSP names
