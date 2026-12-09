@@ -11,12 +11,12 @@ Snapshot as of 2026-12-10.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 13,065 | 92.89% |
+| Matching | 13,067 | 92.90% |
 | Partial | 409 | 2.91% |
-| Not started | 591 | 4.20% |
+| Not started | 589 | 4.19% |
 | **Total** | **14,065** | |
 
-Code matched: 2,233,088 of 3,138,796 bytes (71.14%).
+Code matched: 2,233,272 of 3,138,796 bytes (71.15%).
 
 Not counted above: 1,041 functions (194,708 bytes) in asm segments with no source file. They are the Sony SDK libraries, the toolchain's libc and libgcc, and hand-written assembly, which stay asm (see the roadmap in AGENTS.md).
 
@@ -915,6 +915,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_002C2178` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002C2200` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002C2208` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_002C2210` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002C2868` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002C28A0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002C28C0` | 1 | 0 | 0 | 1 |
@@ -1000,6 +1001,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_00317FC8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00319610` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00319660` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_003199D0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00319D08` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00319D10` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00319D18` | 1 | 0 | 0 | 1 |
@@ -4043,7 +4045,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_002C2210`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `func_002C2210(void*, unsigned short*, const char*)` | Matching | 95.45% | 88 |
 
 ### `_Unknown/func_002C2268`
 
@@ -4879,7 +4885,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_003199D0`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cMemMan::totalUnused` | Matching | 95.79% | 96 |
 
 ### `_Unknown/func_00319D08`
 
