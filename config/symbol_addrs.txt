@@ -4454,6 +4454,7 @@ displayOn__17cOVState_AUTOSAVE = 0x00212360; //type:func
 updateDone__17cOVState_AUTOSAVE = 0x002124C8; //type:func
 onDestroyScreen__17cOVState_AUTOSAVE = 0x00212508; //type:func
 func_00212680__FPCce = 0x00212680; //type:func
+func_00212788__FP12tUnknownList = 0x00212788; //type:func
 func_002127E8__Fii = 0x002127E8; //type:func
 __8cOVState = 0x0021C640; //type:func
 __8cOVStateP9cUIEngine12tOVStateEnum = 0x0021C678; //type:func
