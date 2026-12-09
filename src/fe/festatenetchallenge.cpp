@@ -1736,7 +1736,7 @@ void cFEStateOnlineCharacterSelect::func_001B1808()
 
 INCLUDE_ASM("fe/festatenetchallenge", func_001B1A08__29cFEStateOnlineCharacterSelectbT1);
 #ifdef SKIP_ASM
-// 92.50%: retail loads mAttr once and inserts the layer with other registers (docs/problematic_functions.md).
+// Moves the player's (or, with opponent, the challenger's) frame two draw layers up when selected, down when not.
 void cFEStateOnlineCharacterSelect::func_001B1A08(bool selected, bool opponent)
 {
     if (mpScreen) {
@@ -1750,8 +1750,12 @@ void cFEStateOnlineCharacterSelect::func_001B1A08(bool selected, bool opponent)
             frame = mpScreen->getObjectByHashName(GetHashValue32("framePlayer"));
         }
         if (frame) {
-            unsigned char layer = frame->mAttr.mLayer;
-            frame->setDrawLayer(selected ? layer + 2 : layer - 2);
+            unsigned char layer = frame->getDrawLayer();
+            if (selected) {
+                frame->setDrawLayer(layer + 2);
+            } else {
+                frame->setDrawLayer(layer - 2);
+            }
         }
     }
 }
