@@ -11,12 +11,12 @@ Snapshot as of 2026-12-10.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 13,100 | 93.14% |
+| Matching | 13,101 | 93.15% |
 | Partial | 410 | 2.92% |
-| Not started | 555 | 3.95% |
+| Not started | 554 | 3.94% |
 | **Total** | **14,065** | |
 
-Code matched: 2,237,048 of 3,138,796 bytes (71.27%).
+Code matched: 2,237,392 of 3,138,796 bytes (71.28%).
 
 Not counted above: 1,041 functions (194,708 bytes) in asm segments with no source file. They are the Sony SDK libraries, the toolchain's libc and libgcc, and hand-written assembly, which stay asm (see the roadmap in AGENTS.md).
 
@@ -946,6 +946,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_002C2B68` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002C2B98` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002C2BB8` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_002C2BD8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002C2D30` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002C2D68` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002C2D88` | 1 | 0 | 0 | 1 |
@@ -4269,7 +4270,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_002C2BD8`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `func_002C2BD8(tUnknownGameLinkFuncs*)` | Matching | 98.84% | 344 |
 
 ### `_Unknown/func_002C2D30`
 
