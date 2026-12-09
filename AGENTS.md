@@ -113,3 +113,12 @@ or another agent, will review everything listed there.
 - **Final cleanup.** Once the decompilation is finished, create a branch named `splat` to keep the final
   state of the splat-based project for later reference. Then, on `main`, remove splat, the scripts, the
   docs and the rest of the tooling until only the game code and the compile script are left.
+  - **Prebuilt libraries stay asm.** The Sony SDK libraries (retail stamps SDK 2.7.0/2.7.1: `PsIIlibmpeg 2700`,
+    `PsIIlibcdvd 2710`, ...), the toolchain's libc and libgcc (`memcpy`, the soft-double `dpmul`/`dpadd`,
+    `__udivdi3`) and EA's hand-written assembly were never compiled from the game's source, so they aren't
+    decompiled. At cleanup, their `.s` files move into their own folder (for example `lib/sdk/`), separate from
+    the game code, and remain the default.
+  - **Optional real SDK.** The compile script can also take an optional path to an SDK 2.7.x install. When it
+    finds the matching `.a` archives, it links them instead of those `.s` files, and the SHA-1 check still
+    decides whether the build matches (any other SDK version links, but its bytes differ). The real SDK is never
+    required, and none of its files go in the repository.
