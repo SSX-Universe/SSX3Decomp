@@ -555,7 +555,6 @@ three MEM_fills); retail keeps &mDevices[0] in s0, a copy in s3 and a separate c
 loop (stack frame 0x60), ours one register fewer (0x50). Tried: indexing mDevices[i] (87.08%), one shared device
 pointer (92.60%), two pointers (87.08%).
 
-- bx/memblockman: the TMemContainer<TMemBlock<N>, Count>::alloc instances for the 64/128/256/512-byte pools (0x00320368, 0x003203B8, 0x00320408, 0x00320448) do not come out of the header template: with the free list past 0x8000 GCC orders the two branches the other way (the 16 and 32-byte pools match). Left as asm.
 
 ## fe/festatenetcreate: functions left in asm
 - Left in asm: `func_001B9558` and `func_001BA110` (chains of conditions). Retail builds each step with `movn` from a
@@ -1419,10 +1418,6 @@ chained assignment in both directions.
   gives 90.06%.
 - `func_001AF098__22cFEStateChallengePopupb` (94.50%): also tried a list-box local, the test inverted, early
   returns and a reference to the count.
-- `TMemContainer<TMemBlock<64|128|256|512>, N>::alloc` (0x320368, 0x3203B8, 0x320408, 0x320448; not started): the
-  explicit instantiations of the template in bx/memblockman.h (which match for the 16- and 32-byte pools) give 60
-  bytes against 64/80. Retail tests FreeList, puts the cMemBlockMan::alloc call first and reads FreeList again on
-  the other path. Testing the member and then copying it to the local gives the same code as before. Left as asm.
 
 - `putAt__6cRiderRC8t4VectorT1f9tAIAnimID` (ai/rider, 99.67%, equivalent, first written 2026-12-06): the heading
   quaternion (`setrotation(t4Vector::ZAxis, heading - pi/2)`) computes `s * y` in f2 and `s * x` in f4; ours has
@@ -1522,17 +1517,6 @@ chained assignment in both directions.
 - **Differs:** only the depth-test selection: retail branches (`beqzl a1` setting 3) where ours uses `movz`.
 - **Tried (3):** switch with default; `case 2: default:`; an int initialised to 1 with cases 0, 1 and an empty
   case 2 (the current, closest version).
-
-## _Unknown: TMemContainer<TBlock, Count>::alloc, the four large pools (0%)
-
-- **Symbols:** `alloc__t13TMemContainer2Zt9TMemBlock1Ui64Ui3200Ui`, `...Ui128Ui1200Ui`, `...Ui256Ui512Ui`,
-  `...Ui512Ui256Ui` (0x00320368-0x00320488). Same behaviour: pop the free list, or ask cMemBlockMan for a block
-  4 bytes bigger when the pool is empty. The 8, 16 and 32-byte pools match with the same template.
-- **Differs:** in these four FreeList lies beyond a 16-bit offset. Retail tests it, then reloads it on the pop
-  path (`bnezl` + `lw`) and puts the cMemBlockMan call first; ours keeps the loaded value and puts the pop first.
-- **Tried (3):** a local loaded before the test (current; matches the small pools); testing FreeList and loading
-  the local afterwards (small pools still match, large ones unchanged); if/else assigning one result (breaks the
-  small pools).
 
 ## _Unknown: func_0014ABE0 (94%, left as a stub)
 
