@@ -9,6 +9,7 @@ class cSSXApp;
 class cGame;
 class cAI;
 class cBE;
+class cWorld;
 
 // The audio system: every game-side audio call goes through bxAudio().
 extern cSSXAudio* gSSXAudio;
@@ -27,6 +28,7 @@ public:
     static int getNumGameView();
     static bool isInFE();
     static bool isInGame();
+    static cWorld* getWorld();
 };
 
 #endif /* SOUND_AUDIOINTERFACE_H */
