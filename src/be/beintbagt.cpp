@@ -97,12 +97,15 @@ int cBEBAGTInterface::chooseUberVar(int rider, int grab, bool secondUber) const
 
 INCLUDE_ASM("be/beintbagt", func_0014FF90__C16cBEBAGTInterfaceiiPi);
 #ifdef SKIP_ASM
-// 79.00%: retail computes the entry's address twice in other registers (docs/problematic_functions.md).
 tUnknownUberVar* cBEBAGTInterface::func_0014FF90(int rider, int grab, int* count) const
 {
     tUnknownUberVar* vars = kGrabDB[grab].UberVars;
-    int num = kGrabDB[grab].numUbers;
+    unsigned short num;
+    num = kGrabDB[grab].numUbers;
     *count = num;
+    // The PSP asserts count != 0 here; the release build leaves an empty do/while whose loop notes keep retail's register choice.
+    do {
+    } while (0);
     return vars;
 }
 #endif
