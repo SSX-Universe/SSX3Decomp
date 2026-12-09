@@ -33,6 +33,7 @@ public:
                                    const t4Matrix* skelMatrices, const t4Vector* unknown);
     void InitBones(int bone0, int bone1, int bone2, int bone3, int bone4, int bone5);
     void AddShadow();
+    void LockShadowTexture(); // PSP name
     int GetShadowLockTID() const { return mLockTexture; } // PSP name
     // PSP names. The PSP returns const references; cRider::RenderShadow copies each result, so the PS2 ones
     // return by value.
