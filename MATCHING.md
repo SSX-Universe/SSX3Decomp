@@ -11,14 +11,14 @@ Snapshot as of 2026-12-10.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 13,206 | 93.95% |
+| Matching | 13,206 | 93.92% |
 | Partial | 385 | 2.74% |
-| Not started | 465 | 3.31% |
-| **Total** | **14,056** | |
+| Not started | 470 | 3.34% |
+| **Total** | **14,061** | |
 
-Code matched: 2,323,344 of 3,134,932 bytes (74.11%).
+Code matched: 2,323,344 of 3,135,468 bytes (74.10%).
 
-Not counted above: 1,050 functions (198,544 bytes) in asm segments with no source file. They are the Sony SDK libraries, the toolchain's libc and libgcc, and hand-written assembly, which stay asm (see the roadmap in AGENTS.md).
+Not counted above: 1,045 functions (198,020 bytes) in asm segments with no source file. They are the Sony SDK libraries, the toolchain's libc and libgcc, and hand-written assembly, which stay asm (see the roadmap in AGENTS.md).
 
 ## Per-file summary
 
@@ -5914,6 +5914,10 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `func_00391360()` | Matching | 100.00% | 184 |
 
+### `_Unknown/func_00391418`
+
+0 matching, 0 partial, 1 not started (1 total)
+
 ### `_Unknown/func_00391480`
 
 1 matching, 0 partial, 0 not started (1 total)
@@ -7755,6 +7759,14 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 0 matching, 0 partial, 1 not started (1 total)
 
+### `_UnknownLib/func_003BF3E0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_UnknownLib/func_003BF440`
+
+0 matching, 0 partial, 1 not started (1 total)
+
 ### `_UnknownLib/func_003BF4C0`
 
 0 matching, 0 partial, 1 not started (1 total)
@@ -7820,6 +7832,14 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 0 matching, 0 partial, 1 not started (1 total)
 
 ### `_UnknownLib/func_003C0564`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_UnknownLib/func_003C05E0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_UnknownLib/func_003C0640`
 
 0 matching, 0 partial, 1 not started (1 total)
 
