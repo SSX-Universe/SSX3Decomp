@@ -11,12 +11,12 @@ Snapshot as of 2026-12-10.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 13,081 | 93.00% |
+| Matching | 13,082 | 93.01% |
 | Partial | 409 | 2.91% |
-| Not started | 575 | 4.09% |
+| Not started | 574 | 4.08% |
 | **Total** | **14,065** | |
 
-Code matched: 2,234,280 of 3,138,796 bytes (71.18%).
+Code matched: 2,234,352 of 3,138,796 bytes (71.19%).
 
 Not counted above: 1,041 functions (194,708 bytes) in asm segments with no source file. They are the Sony SDK libraries, the toolchain's libc and libgcc, and hand-written assembly, which stay asm (see the roadmap in AGENTS.md).
 
@@ -754,6 +754,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_0016BC88` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0016BCB8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0016BD30` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_0016BDA0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0016BE30` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0016BE60` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0016BE90` | 1 | 0 | 0 | 1 |
@@ -2421,7 +2422,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_0016BDA0`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `func_0016BDA0(float*)` | Matching | 99.89% | 72 |
 
 ### `_Unknown/func_0016BDE8`
 
