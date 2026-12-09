@@ -1690,14 +1690,18 @@ void LobbyMan::func_0025F288(int player, tUnknownRoomPlayer* info)
 
 INCLUDE_ASM("online/lobbyman", func_0025F338__8LobbyMan);
 #ifdef SKIP_ASM
-// 94.50%: same behaviour, see docs/problematic_functions.md.
+static inline int listCount_F338(DispListT* h)
+{
+    return h ? DispListCount(h) : 0;
+}
+
+// The number of entries in the current rank list (0 with no connection).
 int LobbyMan::func_0025F338()
 {
-    DispListT* list = getCurrentRankList();
-    if (list == 0) {
+    LobbyMan* self = this;
+    if (self->Unknown00 == 0)
         return 0;
-    }
-    return DispListCount(list);
+    return listCount_F338(self->Unknown1EC[self->UnknownF8]);
 }
 #endif
 
