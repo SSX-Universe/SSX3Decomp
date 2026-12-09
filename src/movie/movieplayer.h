@@ -66,7 +66,7 @@ struct CODEC {
 
     virtual ~CODEC();
     virtual int Init(DECODER* decoder, CHUNK* chunk) = 0; // the decoder passes itself and its first chunk
-    virtual void GetFrame() = 0;
+    virtual FRAME* GetFrame(unsigned int frameNumber) = 0;
     virtual unsigned int GetCurrentFrameNumber() = 0;
     virtual void GetFrameRate() = 0;
     virtual void ReleaseFrame(FRAME* frame) = 0;
