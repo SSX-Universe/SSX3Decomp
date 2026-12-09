@@ -20,6 +20,49 @@ cScriptObjRider::cScriptObjRider()
 #endif
 
 INCLUDE_ASM("scripter/scriptobjrider", OnStartObjectUse__15cScriptObjRideri);
+#ifdef SKIP_ASM
+// 99.37%: the matrix pointers are in different saved registers, see docs/problematic_functions.md.
+// Places the rider's base transform: the actor's own offset and rotation, then the anchor it is attached to.
+void cScriptObjRider::OnStartObjectUse(int playerId)
+{
+    cScriptObject::OnStartObjectUse(playerId);
+    cScriptPlayerEntity* entity = mpEntity;
+    t4Matrix& base = mBaseTransform;
+    base.setIdentity();
+    mBaseRotX = 0.0f;
+    mBaseRotY = 0.0f;
+    mBaseRotZ = 0.0f;
+    const tSSXHeaderActor* header = GetSSXActorHeader(entity);
+    mBaseRotX = deg2rad(header->baseRotX);
+    mBaseRotY = deg2rad(header->baseRotY);
+    mBaseRotZ = deg2rad(header->baseRotZ);
+
+    // The actor's own offset and rotation.
+    t4Vector offset(header->basePosX, header->basePosY, header->basePosZ, 1.0f);
+    t4Matrix local = t4Matrix::Identity;
+    local.translate(offset);
+    local.rotate(t4Vector::ZAxis, -mBaseRotZ);
+    local.rotate(t4Vector::YAxis, mBaseRotY);
+    local.rotate(t4Vector::XAxis, mBaseRotX);
+
+    // The anchor it is placed against.
+    t4Vector anchor;
+    float roll, pitch, yaw;
+    ScriptEngine->GetAnchorOrientation(header->anchorPos, entity->GetOwner(), anchor, roll, pitch, yaw);
+    base.translate(anchor);
+    base.rotate(t4Vector::ZAxis, -yaw);
+    base.rotate(t4Vector::YAxis, pitch);
+    base.rotate(t4Vector::XAxis, roll);
+    base *= local;
+    mBaseRotX += roll;
+    mBaseRotY += pitch;
+    mBaseRotZ += yaw;
+
+    const tSSXScriptHeader* script = GetSSXScriptHeader(entity->GetOwner());
+    mpAnimBankInfo = ScriptEngine->GetAnimationBankInfo(script->bankNum);
+    mpSoundBankInfo = ScriptEngine->GetSoundBankInfo(script->bankNum);
+}
+#endif
 
 INCLUDE_ASM("scripter/scriptobjrider", OnEndObjectUse__15cScriptObjRideri);
 #ifdef SKIP_ASM
