@@ -5833,6 +5833,7 @@ func_00266F38__FPv = 0x00266F38; //type:func
 func_00266F58__FPvii = 0x00266F58; //type:func
 func_00266F90__FPvPiT1 = 0x00266F90; //type:func
 func_00266FC0__FPCce = 0x00266FC0; //type:func
+func_002670C8__FP12tUnknownList = 0x002670C8; //type:func
 _M_insert_aux__t6vector2ZPC15cPrivateMessageZt11BXAllocator1ZP15cPrivateMessagePPC15cPrivateMessageRCPC15cPrivateMessage = 0x00267128; //type:func
 _M_insert_aux__t6vector2ZPC11cChallengerZt11BXAllocator1ZP11cChallengerPPC11cChallengerRCPC11cChallenger = 0x002672C8; //type:func
 isChannelOpen__C12cCommChannel = 0x00267D88; //type:func
