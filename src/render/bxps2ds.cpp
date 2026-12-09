@@ -517,3 +517,66 @@ void cPS2DeferManager::func_00364050()
 #endif
 
 INCLUDE_ASM("render/bxps2ds", func_00364240__FPC14cDrawStateListG7cTexKey);
+#ifdef SKIP_ASM
+// Sort key of a draw state list and texture: the draw layer (reversed), the alpha sort reference, the blend mode
+// (mapped to a rank) and the texture, inverted so that bigger keys draw first. The list starts with an sDrawState.
+int func_00364240(const cDrawStateList* drawStateList, cTexKey texKey)
+{
+    const sDrawState* state = reinterpret_cast<const sDrawState*>(drawStateList);
+    int layer = 31 - state->getDrawLayer();
+    unsigned int alphaRef;
+    int sortMode = state->Unknown0[1] & 3;
+    switch (sortMode) {
+    case 0:
+        alphaRef = 0x3FF;
+        break;
+    case 1:
+        alphaRef = 0x3FE;
+        break;
+    case 2:
+        alphaRef = static_cast<unsigned int>(state->Unknown8 & 0x1FFFFC00) >> 10;
+        break;
+    default:
+        alphaRef = 0;
+        break;
+    }
+    int rank;
+    switch (static_cast<unsigned int>(state->Unknown0[0] & 0x3C0) >> 6) {
+    case 5:
+        rank = 6;
+        break;
+    case 2:
+        rank = 5;
+        break;
+    case 1:
+        rank = 4;
+        break;
+    case 3:
+        rank = 3;
+        break;
+    case 6:
+    case 7:
+        rank = 2;
+        break;
+    case 4:
+    case 8:
+        rank = 1;
+        break;
+    case 0:
+    default:
+        rank = 0;
+        break;
+    }
+    int low = static_cast<short>(texKey.Value);
+    int high = static_cast<int>(texKey.Value) >> 16;
+    int tex = 0;
+    if (!(low < 0)) {
+        tex = low;
+    }
+    if (high >= 0) {
+        tex |= (high & 0xF) << 6;
+    }
+    tex &= 0x3FF;
+    return ~(((layer << 26) | (alphaRef << 16) | (rank << 13)) | (tex << 3));
+}
+#endif
