@@ -50,7 +50,7 @@ bool cUISlider::onInput(const cUIInput* input)
                 mpScreen->playFrame(frame, static_cast<cUIThread::tType>(1));
             }
             mValue--;
-            mpScreen->getParentState()->onWidgetEvent(this, 9);
+            mpScreen->getParentState()->onWidgetEvent(this, cUIState::kONCHANGE);
             sound->playSound(1);
         }
         return true;
@@ -61,7 +61,7 @@ bool cUISlider::onInput(const cUIInput* input)
                 mpScreen->playFrame(frame, static_cast<cUIThread::tType>(1));
             }
             mValue++;
-            mpScreen->getParentState()->onWidgetEvent(this, 9);
+            mpScreen->getParentState()->onWidgetEvent(this, cUIState::kONCHANGE);
             sound->playSound(1);
         }
         return true;

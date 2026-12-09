@@ -174,9 +174,9 @@ void cScreenKeyboard::func_00180840()
         cursorRight();
     }
     if (mCurrentKey == 39) {
-        mpState->onWidgetEvent(0, 0xD);
+        mpState->onWidgetEvent(0, cUIState::kONKEYBOARDEND);
     } else {
-        mpState->onWidgetEvent(0, 0xC);
+        mpState->onWidgetEvent(0, cUIState::kONKEYBOARDKEY);
     }
 }
 #endif

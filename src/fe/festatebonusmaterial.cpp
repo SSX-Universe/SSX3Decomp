@@ -55,9 +55,9 @@ INCLUDE_ASM("fe/festatebonusmaterial", onWidgetMenu__21cFEStateBonusMaterialP7cU
 int cFEStateBonusMaterial::onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int index)
 {
     switch (event) {
-    case 8:
-    case 9:
-        return 0x100;
+    case cUIMenu::kONOPTION:
+    case cUIMenu::kONMISC:
+        return cUIThing::kDEFAULTFRAMEJUMP;
     }
     return defaultWidgetMenuResult();
 }
@@ -81,16 +81,16 @@ void cFEStateBonusMaterial::onWidgetEvent(cUIThing* widget, unsigned int event)
         return;
     }
     switch (event) {
-    case 4:
+    case cUIState::kONSELECT:
         break;
-    case 5: {
+    case cUIState::kONNEXT: {
         cFEStateVideoPlayer* player =
             new ("cFEStateVideoPlayer", 0, 0) cFEStateVideoPlayer(getEngine(), this, mUserNum);
         player->setVideoSourceFiles(kBonusMaterialVideoFiles[widget->getMiscData()], 0);
         getEngine()->getStateStack()->pushPopup(player);
         break;
     }
-    case 6: {
+    case cUIState::kONPREV: {
         cUIState* prev = getEngine()->getCustomInterface()->getPrevState(this, widget->getMiscData());
         if (prev != 0) {
             getEngine()->getStateStack()->push(prev);

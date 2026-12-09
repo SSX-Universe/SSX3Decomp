@@ -761,7 +761,7 @@ void cOVState_MESSAGECENTER::onWidgetEvent(cUIThing* widget, unsigned int event)
     int extra = func_001E2BB8(4, true);
     int total = func_001E33E8();
     switch (event) {
-    case 5: {
+    case cUIState::kONNEXT: {
         if (extra + total <= 0) {
             return;
         }
@@ -786,7 +786,7 @@ void cOVState_MESSAGECENTER::onWidgetEvent(cUIThing* widget, unsigned int event)
         }
         break;
     }
-    case 7:
+    case cUIState::kONOPTION:
         mCanDelete = 0;
         if (total <= 0) {
             return;
@@ -800,7 +800,7 @@ void cOVState_MESSAGECENTER::onWidgetEvent(cUIThing* widget, unsigned int event)
         }
         func_001E4458();
         break;
-    case 6: {
+    case cUIState::kONPREV: {
         int frame = mMessageScreen->getFrameByLabel(GetHashValue32("TransitionOut"));
         if (frame != 0xFFFF) {
             mMessageScreen->playFrame(static_cast<unsigned short>(frame), cUIThread::kTHREAD_NORMAL);
@@ -809,7 +809,7 @@ void cOVState_MESSAGECENTER::onWidgetEvent(cUIThing* widget, unsigned int event)
         D_004A20C0 = 0;
         break;
     }
-    case 1:
+    case cUIState::kONGAINFOCUS:
         for (int i = 0; i < 8; i++) {
             mSubject[i]->setCached(false);
         }
@@ -891,21 +891,21 @@ INCLUDE_ASM("fe/messagecenter", onWidgetMenu__22cOVState_MESSAGECENTERP7cUIMenuU
 int cOVState_MESSAGECENTER::onWidgetMenu(cUIMenu*, unsigned int event, unsigned int value)
 {
     switch (event) {
-    case 4:
+    case cUIMenu::kSCROLLUPDATE:
         mFirstRow = value;
         func_001E4658();
         func_001E48B0();
         break;
-    case 5:
+    case cUIMenu::kSCROLLCHANGE:
         func_001E4458();
         break;
-    case 9:
-        return 0;
-    case 8:
+    case cUIMenu::kONMISC:
+        return cUIThing::kDONOTHING;
+    case cUIMenu::kONOPTION:
         return mCanDelete != 0;
-    case 6:
-    case 7:
-        return 1;
+    case cUIMenu::kONNEXT:
+    case cUIMenu::kONPREVIOUS:
+        return cUIThing::kDEFAULTSOUND;
     }
     return defaultWidgetMenuResult();
 }
@@ -1471,7 +1471,7 @@ INCLUDE_ASM("fe/messagecenter", onWidgetEvent__18cOVState_ViewPopupP8cUIThingUi)
 void cOVState_ViewPopup::onWidgetEvent(cUIThing*, unsigned int event)
 {
     switch (event) {
-    case 7: {
+    case cUIState::kONOPTION: {
         tUnknownMessageRecord* rec = &gCareerMessageRecords[mItem];
         if (kCareerMessageCategories[rec->Category].Type == 4) {
             break;
@@ -1479,10 +1479,10 @@ void cOVState_ViewPopup::onWidgetEvent(cUIThing*, unsigned int event)
         func_001E3268(mItem);
     }
     // fall through
-    case 5:
+    case cUIState::kONNEXT:
         mpParentState->onPopupEvent(this, 0x14);
         break;
-    case 6:
+    case cUIState::kONPREV:
         mpParentState->onPopupEvent(this, 0x14);
         break;
     }
@@ -1523,17 +1523,17 @@ INCLUDE_ASM("fe/messagecenter", onWidgetMenu__18cOVState_ViewPopupP7cUIMenuUiUi)
 int cOVState_ViewPopup::onWidgetMenu(cUIMenu*, unsigned int event, unsigned int)
 {
     switch (event) {
-    case 6:
-    case 7:
-        return 1;
-    case 9:
-        return 0;
-    case 8: {
+    case cUIMenu::kONNEXT:
+    case cUIMenu::kONPREVIOUS:
+        return cUIThing::kDEFAULTSOUND;
+    case cUIMenu::kONMISC:
+        return cUIThing::kDONOTHING;
+    case cUIMenu::kONOPTION: {
         tUnknownMessageRecord* rec = &gCareerMessageRecords[mItem];
         return kCareerMessageCategories[rec->Category].Type != 4;
     }
     }
-    return 0x101;
+    return cUIThing::kDODEFAULT;
 }
 #endif
 

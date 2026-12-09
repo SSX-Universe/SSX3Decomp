@@ -27,7 +27,7 @@ void cUIMenu::setFocus(bool focus)
                 mpSelected->getScreen()->playFrame(frame, static_cast<cUIThread::tType>(1));
             }
             mpSelected->setFocus(true);
-            getScreen()->getParentState()->onWidgetEvent(mpSelected, 1);
+            getScreen()->getParentState()->onWidgetEvent(mpSelected, cUIState::kONGAINFOCUS);
         }
     } else if (mpSelected != 0) {
         unsigned short frame = mpSelected->getKeyframerEvent(1);
@@ -35,7 +35,7 @@ void cUIMenu::setFocus(bool focus)
             mpSelected->getScreen()->playFrame(frame, static_cast<cUIThread::tType>(1));
         }
         mpSelected->setFocus(false);
-        getScreen()->getParentState()->onWidgetEvent(mpSelected, 2);
+        getScreen()->getParentState()->onWidgetEvent(mpSelected, cUIState::kONLOSEFOCUS);
     }
 }
 #endif
@@ -83,7 +83,7 @@ unsigned char cUIMenu::getNext()
     do {
         if (i < mScrollItemNum) {
             if (mScrollMenu) {
-                if (getScreen()->getParentState()->onWidgetMenu(this, 1, i)) {
+                if (getScreen()->getParentState()->onWidgetMenu(this, cUIMenu::kISHIGHLIGHTABLE, i)) {
                     return i;
                 }
             } else {
@@ -113,7 +113,7 @@ unsigned char cUIMenu::getPrev()
     do {
         if (i != 0xFF) {
             if (mScrollMenu) {
-                if (getScreen()->getParentState()->onWidgetMenu(this, 1, i)) {
+                if (getScreen()->getParentState()->onWidgetMenu(this, cUIMenu::kISHIGHLIGHTABLE, i)) {
                     return i;
                 }
             } else {
@@ -143,10 +143,10 @@ void cUIMenu::setSelected(cUIThing* thing, bool playAnim)
             mpSelected->getScreen()->playFrame(frame, static_cast<cUIThread::tType>(1));
         }
         mpSelected->setFocus(false);
-        getScreen()->getParentState()->onWidgetEvent(mpSelected, 2);
+        getScreen()->getParentState()->onWidgetEvent(mpSelected, cUIState::kONLOSEFOCUS);
     }
     mpSelected = thing;
-    getScreen()->getParentState()->onWidgetEvent(thing, 1);
+    getScreen()->getParentState()->onWidgetEvent(thing, cUIState::kONGAINFOCUS);
     mpSelected->setFocus(true);
     unsigned short frame = mpSelected->getKeyframerEvent(0);
     if (frame != 0xFFFF && mpSelected->getScreen() != 0) {
@@ -170,16 +170,16 @@ bool cUIMenu::onInputChangeItem(unsigned char index)
         if (row < 0) {
             mScrollItemOffset = mScrollItemCurrent;
             row = 0;
-            getScreen()->getParentState()->onWidgetMenu(this, 2, mScrollItemOffset);
-            getScreen()->getParentState()->onWidgetMenu(this, 4, mScrollItemOffset);
+            getScreen()->getParentState()->onWidgetMenu(this, cUIMenu::kSCROLLUP, mScrollItemOffset);
+            getScreen()->getParentState()->onWidgetMenu(this, cUIMenu::kSCROLLUPDATE, mScrollItemOffset);
         } else if (row >= mScrollItemNumVisible) {
             mScrollItemOffset = mScrollItemCurrent - mScrollItemNumVisible + 1;
             row = mScrollItemNumVisible - 1;
-            getScreen()->getParentState()->onWidgetMenu(this, 3, mScrollItemOffset);
-            getScreen()->getParentState()->onWidgetMenu(this, 4, mScrollItemOffset);
+            getScreen()->getParentState()->onWidgetMenu(this, cUIMenu::kSCROLLDOWN, mScrollItemOffset);
+            getScreen()->getParentState()->onWidgetMenu(this, cUIMenu::kSCROLLUPDATE, mScrollItemOffset);
         }
         setSelected(static_cast<cUIThing*>(mList.getByIndex(row)), mCreateThread);
-        getScreen()->getParentState()->onWidgetMenu(this, 5, mScrollItemOffset);
+        getScreen()->getParentState()->onWidgetMenu(this, cUIMenu::kSCROLLCHANGE, mScrollItemOffset);
         return true;
     }
     return false;
@@ -220,7 +220,7 @@ bool cUIMenu::onInput(const cUIInput* input)
             if (changed) {
                 sound = 1;
             } else {
-                sound = mpSelected->getSound(0);
+                sound = mpSelected->getSound(cUIThing::kSOUNDERROR);
             }
         }
     } else if ((input->getState(mInputMap[2]) && !mAttr.mOrientation) ||
@@ -240,72 +240,72 @@ bool cUIMenu::onInput(const cUIInput* input)
             if (changed) {
                 sound = 1;
             } else {
-                sound = mpSelected->getSound(0);
+                sound = mpSelected->getSound(cUIThing::kSOUNDERROR);
             }
         }
     } else if (input->isNext()) {
         cUIThing* item = static_cast<cUIThing*>(mList.getByIndex(mScrollItemCurrent - mScrollItemOffset));
-        getScreen()->getParentState()->onWidgetEvent(item, 5);
-        int flags = getScreen()->getParentState()->onWidgetMenu(this, 6, mScrollItemCurrent - mScrollItemOffset);
-        if (flags & 0x100) {
+        getScreen()->getParentState()->onWidgetEvent(item, cUIState::kONNEXT);
+        int flags = getScreen()->getParentState()->onWidgetMenu(this, cUIMenu::kONNEXT, mScrollItemCurrent - mScrollItemOffset);
+        if (flags & cUIThing::kDEFAULTFRAMEJUMP) {
             unsigned short frame = item->getKeyframerEvent(2);
             if (frame != 0xFFFF && item->getScreen() != 0) {
                 item->getScreen()->playFrame(frame, static_cast<cUIThread::tType>(1));
             }
         }
-        if (flags & 1) {
-            sound = mpSelected->getSound(1);
-        } else if (flags & 0x10) {
-            sound = mpSelected->getSound(0);
+        if (flags & cUIThing::kDEFAULTSOUND) {
+            sound = mpSelected->getSound(cUIThing::kSOUNDSELECT);
+        } else if (flags & cUIThing::kERRORSOUND) {
+            sound = mpSelected->getSound(cUIThing::kSOUNDERROR);
         }
     } else if (input->isPrevious()) {
         cUIThing* item = static_cast<cUIThing*>(mList.getByIndex(mScrollItemCurrent - mScrollItemOffset));
-        getScreen()->getParentState()->onWidgetEvent(item, 6);
-        int flags = getScreen()->getParentState()->onWidgetMenu(this, 7, mScrollItemCurrent - mScrollItemOffset);
-        if (flags & 0x100) {
+        getScreen()->getParentState()->onWidgetEvent(item, cUIState::kONPREV);
+        int flags = getScreen()->getParentState()->onWidgetMenu(this, cUIMenu::kONPREVIOUS, mScrollItemCurrent - mScrollItemOffset);
+        if (flags & cUIThing::kDEFAULTFRAMEJUMP) {
             unsigned short frame = item->getKeyframerEvent(3);
             if (frame != 0xFFFF && item->getScreen() != 0) {
                 item->getScreen()->playFrame(frame, static_cast<cUIThread::tType>(1));
             }
         }
-        if (flags & 1) {
-            sound = mpSelected->getSound(1);
-        } else if (flags & 0x10) {
-            sound = mpSelected->getSound(0);
+        if (flags & cUIThing::kDEFAULTSOUND) {
+            sound = mpSelected->getSound(cUIThing::kSOUNDSELECT);
+        } else if (flags & cUIThing::kERRORSOUND) {
+            sound = mpSelected->getSound(cUIThing::kSOUNDERROR);
         }
     } else if (input->isMisc()) {
         cUIThing* item = static_cast<cUIThing*>(mList.getByIndex(mScrollItemCurrent - mScrollItemOffset));
-        getScreen()->getParentState()->onWidgetEvent(item, 8);
-        int flags = getScreen()->getParentState()->onWidgetMenu(this, 9, mScrollItemCurrent - mScrollItemOffset);
-        if (flags & 0x100) {
+        getScreen()->getParentState()->onWidgetEvent(item, cUIState::kONMISC);
+        int flags = getScreen()->getParentState()->onWidgetMenu(this, cUIMenu::kONMISC, mScrollItemCurrent - mScrollItemOffset);
+        if (flags & cUIThing::kDEFAULTFRAMEJUMP) {
             unsigned short frame = item->getKeyframerEvent(5);
             if (frame != 0xFFFF && item->getScreen() != 0) {
                 item->getScreen()->playFrame(frame, static_cast<cUIThread::tType>(1));
             }
         }
-        if (flags & 1) {
-            sound = mpSelected->getSound(1);
-        } else if (flags & 0x10) {
-            sound = mpSelected->getSound(0);
+        if (flags & cUIThing::kDEFAULTSOUND) {
+            sound = mpSelected->getSound(cUIThing::kSOUNDSELECT);
+        } else if (flags & cUIThing::kERRORSOUND) {
+            sound = mpSelected->getSound(cUIThing::kSOUNDERROR);
         }
     } else if (input->isOption()) {
         cUIThing* item = static_cast<cUIThing*>(mList.getByIndex(mScrollItemCurrent - mScrollItemOffset));
-        getScreen()->getParentState()->onWidgetEvent(item, 7);
-        int flags = getScreen()->getParentState()->onWidgetMenu(this, 8, mScrollItemCurrent - mScrollItemOffset);
-        if (flags & 0x100) {
+        getScreen()->getParentState()->onWidgetEvent(item, cUIState::kONOPTION);
+        int flags = getScreen()->getParentState()->onWidgetMenu(this, cUIMenu::kONOPTION, mScrollItemCurrent - mScrollItemOffset);
+        if (flags & cUIThing::kDEFAULTFRAMEJUMP) {
             unsigned short frame = item->getKeyframerEvent(4);
             if (frame != 0xFFFF && item->getScreen() != 0) {
                 item->getScreen()->playFrame(frame, static_cast<cUIThread::tType>(1));
             }
         }
-        if (flags & 1) {
-            sound = mpSelected->getSound(1);
-        } else if (flags & 0x10) {
-            sound = mpSelected->getSound(0);
+        if (flags & cUIThing::kDEFAULTSOUND) {
+            sound = mpSelected->getSound(cUIThing::kSOUNDSELECT);
+        } else if (flags & cUIThing::kERRORSOUND) {
+            sound = mpSelected->getSound(cUIThing::kSOUNDERROR);
         }
     } else if (input->isSelect()) {
         cUIThing* item = static_cast<cUIThing*>(mList.getByIndex(mScrollItemCurrent - mScrollItemOffset));
-        getScreen()->getParentState()->onWidgetEvent(item, 4);
+        getScreen()->getParentState()->onWidgetEvent(item, cUIState::kONSELECT);
     } else {
         return false;
     }
@@ -374,7 +374,7 @@ unsigned char cUIMenu::findFirstHighlightable(unsigned char start)
     for (unsigned char i = start; i < mScrollItemNum; i++) {
         cUIThing* item = static_cast<cUIThing*>(mList.getByIndex(i));
         if (mScrollMenu) {
-            if (getScreen()->getParentState()->onWidgetMenu(this, 1, i)) {
+            if (getScreen()->getParentState()->onWidgetMenu(this, cUIMenu::kISHIGHLIGHTABLE, i)) {
                 return i;
             }
         } else {
@@ -398,7 +398,7 @@ unsigned char cUIMenu::reverseFindFirstHighlightable(unsigned char start)
     for (short i = start; i >= 0; i--) {
         cUIThing* item = static_cast<cUIThing*>(mList.getByIndex(i));
         if (mScrollMenu) {
-            if (getScreen()->getParentState()->onWidgetMenu(this, 1, i)) {
+            if (getScreen()->getParentState()->onWidgetMenu(this, cUIMenu::kISHIGHLIGHTABLE, i)) {
                 return i;
             }
         } else {
@@ -424,12 +424,12 @@ void cUIMenu::setSelectedByIndex(unsigned char index)
     mScrollItemCurrent = index;
     if (index >= mScrollItemOffset + mScrollItemNumVisible) {
         mScrollItemOffset = index - mScrollItemNumVisible + 1;
-        getScreen()->getParentState()->onWidgetMenu(this, 3, mScrollItemOffset);
-        getScreen()->getParentState()->onWidgetMenu(this, 4, mScrollItemOffset);
+        getScreen()->getParentState()->onWidgetMenu(this, cUIMenu::kSCROLLDOWN, mScrollItemOffset);
+        getScreen()->getParentState()->onWidgetMenu(this, cUIMenu::kSCROLLUPDATE, mScrollItemOffset);
     } else if (index < mScrollItemOffset) {
         mScrollItemOffset = index;
-        getScreen()->getParentState()->onWidgetMenu(this, 2, mScrollItemOffset);
-        getScreen()->getParentState()->onWidgetMenu(this, 4, mScrollItemOffset);
+        getScreen()->getParentState()->onWidgetMenu(this, cUIMenu::kSCROLLUP, mScrollItemOffset);
+        getScreen()->getParentState()->onWidgetMenu(this, cUIMenu::kSCROLLUPDATE, mScrollItemOffset);
     }
     setSelected(static_cast<cUIThing*>(mList.getByIndex(index - mScrollItemOffset)), true);
 }

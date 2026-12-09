@@ -107,7 +107,7 @@ void cFEStateCharSelect::onWidgetEvent(cUIThing* widget, unsigned int event)
         return;
     }
     switch (event) {
-    case 5: {
+    case cUIState::kONNEXT: {
         cFERider* rider = SSXApp->m_pAptFE->mRiders.getHuman(mUserNum);
         rider->mSelected = true;
         rider->mCustomized = false;
@@ -131,7 +131,7 @@ void cFEStateCharSelect::onWidgetEvent(cUIThing* widget, unsigned int event)
         mbDraw3D = false;
         break;
     }
-    case 6: {
+    case cUIState::kONPREV: {
         cUIState* previous = getEngine()->getCustomInterface()->getPrevState(this, widget->getMiscData());
         if (!previous) {
             return;
@@ -141,7 +141,7 @@ void cFEStateCharSelect::onWidgetEvent(cUIThing* widget, unsigned int event)
         mbDraw3D = false;
         break;
     }
-    case 1: {
+    case cUIState::kONGAINFOCUS: {
         widget->setVisible(true);
         updateWidget(mUserNum, kCharSelectOrder[widget->getMiscData()]);
         char userNum = mUserNum;
@@ -156,22 +156,22 @@ void cFEStateCharSelect::onWidgetEvent(cUIThing* widget, unsigned int event)
         players->submit();
         return;
     }
-    case 2:
+    case cUIState::kONLOSEFOCUS:
         widget->setVisible(false);
         return;
-    case 7: {
+    case cUIState::kONOPTION: {
         cBENewPlayerInterface* players =
             static_cast<cBENewPlayerInterface*>(cBE::getBE()->getInterface(kInt_Newplayer));
         players->setPlayerCtrlID(mUserNum, mCurrentCtrl);
         players->submit();
         cFEStateOptions* options = new ("FEOptions", 0x100, 0) cFEStateOptions(getEngine(), true);
-        options->setMode(1);
+        options->setMode(cUIState::kPENDINGNEXT);
         getEngine()->getStateStack()->pushSpecial(options, false, false);
         SSXApp->m_pAptFE->mRiders.getHuman(mUserNum)->setVisible(false);
         mbDraw3D = false;
         break;
     }
-    case 8: {
+    case cUIState::kONMISC: {
         cBENewPlayerInterface* players =
             static_cast<cBENewPlayerInterface*>(cBE::getBE()->getInterface(kInt_Newplayer));
         players->setPlayerCtrlID(mUserNum, mCurrentCtrl);
@@ -340,7 +340,7 @@ void cFEStateCheatCharSelect::onWidgetCreate(cUIThing* widget)
     if (hashName == GetHashValue32("6pics")) {
         mpMenu = static_cast<cUIMenu*>(widget);
         widget->setMiscData(0);
-        mpMenu->setOrientation(cUIThing::kOrientation_Horizontal);
+        mpMenu->setOrientation(cUIThing::kORIENTATION_HORIZONTAL);
         if (mNumCharacters >= 6) {
             mpMenu->setScrollableMenu(mNumCharacters);
         }
@@ -381,20 +381,20 @@ void cFEStateCheatCharSelect::onWidgetEvent(cUIThing* widget, unsigned int event
         return;
     }
     switch (event) {
-    case 2:
+    case cUIState::kONLOSEFOCUS:
         widget->setSize(gSmallSize);
         break;
-    case 1: {
+    case cUIState::kONGAINFOCUS: {
         int focused = widget->getMiscData() + mpMenu->mScrollItemOffset;
         widget->setSize(gBigSize);
         mpNameWidget->setAsciiString(mpCharNames[focused]);
         break;
     }
-    case 6:
+    case cUIState::kONPREV:
         mCheatCharID = 0;
         getEngine()->getStateStack()->pop(1);
         break;
-    case 5: {
+    case cUIState::kONNEXT: {
         int index = widget->getMiscData() + mpMenu->mScrollItemOffset;
         if (index == 0) {
             mCheatCharID = 0;
@@ -418,17 +418,17 @@ INCLUDE_ASM("fe/festatecharsetup", onWidgetMenu__23cFEStateCheatCharSelectP7cUIM
 int cFEStateCheatCharSelect::onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int value)
 {
     switch (event) {
-    case 7:
-    case 8:
-    case 9:
-        return 0x100;
-    case 1:
+    case cUIMenu::kONPREVIOUS:
+    case cUIMenu::kONOPTION:
+    case cUIMenu::kONMISC:
+        return cUIThing::kDEFAULTFRAMEJUMP;
+    case cUIMenu::kISHIGHLIGHTABLE:
         return static_cast<int>(value) < mNumCharacters;
-    case 5:
+    case cUIMenu::kSCROLLCHANGE:
         updateCharWidgets();
         break;
     }
-    return 0x101;
+    return cUIThing::kDODEFAULT;
 }
 #endif
 
@@ -537,10 +537,10 @@ INCLUDE_ASM("fe/festatecharsetup", onWidgetMenu__17cFEStateCharSetupP7cUIMenuUiU
 int cFEStateCharSetup::onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int value)
 {
     switch (event) {
-    case 9:
-        return 0x100;
+    case cUIMenu::kONMISC:
+        return cUIThing::kDEFAULTFRAMEJUMP;
     default:
-        return 0x101;
+        return cUIThing::kDODEFAULT;
     }
 }
 #endif
@@ -553,7 +553,7 @@ void cFEStateCharSetup::onWidgetEvent(cUIThing* widget, unsigned int event)
         return;
     }
     switch (event) {
-    case 5: {
+    case cUIState::kONNEXT: {
         cUIState* next = getEngine()->getCustomInterface()->getNextState(this, widget->getMiscData());
         if (next) {
             getEngine()->getStateStack()->push(next);
@@ -561,7 +561,7 @@ void cFEStateCharSetup::onWidgetEvent(cUIThing* widget, unsigned int event)
         show3DCharacter(0);
         break;
     }
-    case 6: {
+    case cUIState::kONPREV: {
         cUIState* previous = getEngine()->getCustomInterface()->getPrevState(this, widget->getMiscData());
         if (previous) {
             getEngine()->getStateStack()->push(previous);
@@ -569,9 +569,9 @@ void cFEStateCharSetup::onWidgetEvent(cUIThing* widget, unsigned int event)
         }
         break;
     }
-    case 7: {
+    case cUIState::kONOPTION: {
         cFEStateOptions* options = new ("FEOptions", 0x100, 0) cFEStateOptions(getEngine(), true);
-        options->setMode(1);
+        options->setMode(cUIState::kPENDINGNEXT);
         getEngine()->getStateStack()->pushSpecial(options, false, false);
         break;
     }
@@ -789,7 +789,7 @@ void cFEStateRiderDetail::onWidgetEvent(cUIThing* widget, unsigned int event)
         return;
     }
     switch (event) {
-    case 5: {
+    case cUIState::kONNEXT: {
         int option = widget->getMiscData();
         if (option == 8) {
             cKeyboardPopup* keyboard = new ("cKeyboardPopup", 0x100, 0) cKeyboardPopup(getEngine(), this, false, 0xF);
@@ -833,7 +833,7 @@ void cFEStateRiderDetail::onWidgetEvent(cUIThing* widget, unsigned int event)
         show3DCharacter(0);
         break;
     }
-    case 6: {
+    case cUIState::kONPREV: {
         cUIState* previous = getEngine()->getCustomInterface()->getPrevState(this, widget->getMiscData());
         if (previous) {
             getEngine()->getStateStack()->push(previous);
@@ -841,9 +841,9 @@ void cFEStateRiderDetail::onWidgetEvent(cUIThing* widget, unsigned int event)
         }
         break;
     }
-    case 7: {
+    case cUIState::kONOPTION: {
         cFEStateOptions* options = new ("FEOptions", 0x100, 0) cFEStateOptions(getEngine(), true);
-        options->setMode(1);
+        options->setMode(cUIState::kPENDINGNEXT);
         getEngine()->getStateStack()->pushSpecial(options, false, false);
         break;
     }
@@ -1458,7 +1458,7 @@ INCLUDE_ASM("fe/festatecharsetup", onWidgetEvent__17cFEStateUberTrickP8cUIThingU
 void cFEStateUberTrick::onWidgetEvent(cUIThing* widget, unsigned int event)
 {
     switch (event) {
-    case 5:
+    case cUIState::kONNEXT:
         if (widget->mpParent == mpMainMenu) {
             if (widget->getHashName() == GetHashValue32("done")) {
                 cUIState* previous = getEngine()->getCustomInterface()->getPrevState(this, 0);
@@ -1526,7 +1526,7 @@ void cFEStateUberTrick::onWidgetEvent(cUIThing* widget, unsigned int event)
             }
         }
         break;
-    case 6:
+    case cUIState::kONPREV:
         if (widget->mpParent == mpTrickMenu) {
             mpMainMenu->setFocus(true);
             mpTrickMenu->setFocus(false);
@@ -1545,7 +1545,7 @@ void cFEStateUberTrick::onWidgetEvent(cUIThing* widget, unsigned int event)
             }
         }
         break;
-    case 7:
+    case cUIState::kONOPTION:
         if (widget->mpParent == mpTrickMenu) {
             cUIThing* grabItem = mpMainMenu->getSelected();
             cUIThing* trickItem = static_cast<cUIMenu*>(widget->mpParent)->getSelected();
@@ -1563,7 +1563,7 @@ void cFEStateUberTrick::onWidgetEvent(cUIThing* widget, unsigned int event)
             }
         }
         break;
-    case 1: {
+    case cUIState::kONGAINFOCUS: {
         SSXApp->m_pAptFE->mRiders.getHuman(mUserNum)->mUberIrradiance = true;
         if (widget->mpParent == mpMainMenu) {
             if (mpTrickMenu && widget->getMiscData() != -1) {
@@ -1616,7 +1616,7 @@ void cFEStateUberTrick::onWidgetEvent(cUIThing* widget, unsigned int event)
         }
         break;
     }
-    case 2:
+    case cUIState::kONLOSEFOCUS:
         SSXApp->m_pAptFE->mRiders.getHuman(mUserNum)->mUberIrradiance = false;
         break;
     }
@@ -1630,17 +1630,17 @@ int cFEStateUberTrick::onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned 
 {
     if (menu == mpTrickMenu) {
         switch (event) {
-        case 9:
-            return 0x100;
+        case cUIMenu::kONMISC:
+            return cUIThing::kDEFAULTFRAMEJUMP;
         }
     } else {
         switch (event) {
-        case 8:
-        case 9:
-            return 0x100;
+        case cUIMenu::kONOPTION:
+        case cUIMenu::kONMISC:
+            return cUIThing::kDEFAULTFRAMEJUMP;
         }
     }
-    return 0x101;
+    return cUIThing::kDODEFAULT;
 }
 #endif
 

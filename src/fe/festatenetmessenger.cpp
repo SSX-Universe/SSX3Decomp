@@ -165,7 +165,7 @@ void cFEStateNetMessenger::onWidgetCreate(cUIThing* widget)
         widget->setVisible(false);
         static_cast<cUIText*>(widget)->setUnicodeStringByID(GetHashValue32("kT_279GoToNext"));
     } else if (widget->getHashName() == GetHashValue32("playerMenu")) {
-        widget->setOrientation(cUIThing::kOrientation_Vertical);
+        widget->setOrientation(cUIThing::kORIENTATION_VERTICAL);
     }
 }
 #endif
@@ -174,12 +174,12 @@ INCLUDE_ASM("fe/festatenetmessenger", onWidgetMenu__20cFEStateNetMessengerP7cUIM
 #ifdef SKIP_ASM
 int cFEStateNetMessenger::onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int item)
 {
-    if (event == 4) {
+    if (event == cUIMenu::kSCROLLUPDATE) {
         Unknown6F4 = item;
         func_001A6978();
-        return 0;
+        return cUIThing::kDONOTHING;
     }
-    return 0x101;
+    return cUIThing::kDODEFAULT;
 }
 #endif
 
@@ -224,10 +224,10 @@ INCLUDE_ASM("fe/festatenetmessenger", onWidgetEvent__20cFEStateNetMessengerP8cUI
 void cFEStateNetMessenger::onWidgetEvent(cUIThing* widget, unsigned int event)
 {
     switch (event) {
-    case 6:
+    case cUIState::kONPREV:
         mpParentState->onPopupEvent(this, 0x14);
         break;
-    case 8:
+    case cUIState::kONMISC:
         func_001A9150(0, GetHashValue32("kT_231FindPlayer"), "", false, 1, 0x10);
         static_cast<cKeyboardPopup*>(Unknown69C)->mbReferEventsToParent = 1;
         static_cast<cKeyboardPopup*>(Unknown69C)->mbDisableForFirst = true;
@@ -235,7 +235,7 @@ void cFEStateNetMessenger::onWidgetEvent(cUIThing* widget, unsigned int event)
         static_cast<cKeyboardPopup*>(Unknown69C)->setIncludeKey(static_cast<eScreenFullKeyboard>(0x35), false,
                                                                 eKeyStateType_Both);
         break;
-    case 5: {
+    case cUIState::kONNEXT: {
         int index = widget->mMiscData;
         if (index >= 0) {
             const char* name = BuddyMan::func_unknownInstance()->func_002625C8(index)->Name;
@@ -246,10 +246,10 @@ void cFEStateNetMessenger::onWidgetEvent(cUIThing* widget, unsigned int event)
         }
         break;
     }
-    case 0xD:
+    case cUIState::kONKEYBOARDEND:
         func_001A4750();
         break;
-    case 1:
+    case cUIState::kONGAINFOCUS:
         for (int i = 0; i < 15; i++) {
             char name[0x20];
             sprintf(name, "persona%02d", i);
@@ -263,7 +263,7 @@ void cFEStateNetMessenger::onWidgetEvent(cUIThing* widget, unsigned int event)
         }
         cFEStateNet::onWidgetEvent(widget, event);
         break;
-    case 2:
+    case cUIState::kONLOSEFOCUS:
         for (int j = 0; j < 15; j++) {
             char name[0x20];
             sprintf(name, "persona%02d", j);
@@ -1310,7 +1310,7 @@ void cFEStateReadMessagePopup::onCreateScreen()
     }
     cUIScrollBar* slider = static_cast<cUIScrollBar*>(
         mpScreen->getObjectByHashName(GetHashValue32("AgreementSlider")));
-    slider->setOrientation(cUIThing::kOrientation_Vertical);
+    slider->setOrientation(cUIThing::kORIENTATION_VERTICAL);
     cUIThing* up = mpScreen->getObjectByHashName(GetHashValue32("ChatUpArrow"));
     cUIThing* down = mpScreen->getObjectByHashName(GetHashValue32("ChatDownArrow"));
     cUIThing* outline = mpScreen->getObjectByHashName(GetHashValue32("slideroutline2"));
@@ -1361,17 +1361,17 @@ INCLUDE_ASM("fe/festatenetmessenger", onWidgetEvent__24cFEStateReadMessagePopupP
 void cFEStateReadMessagePopup::onWidgetEvent(cUIThing* widget, unsigned int event)
 {
     switch (event) {
-    case 6:
+    case cUIState::kONPREV:
         mpParentState->onPopupEvent(this, 0x14);
         break;
-    case 5:
+    case cUIState::kONNEXT:
         func_001A9090(0, Unknown6D0, "", false, 0, 0x3F);
         static_cast<cKeyboardPopup*>(Unknown69C)->meType = 0;
         static_cast<cKeyboardPopup*>(Unknown69C)->setIncludeKey(eKeyboard_SPACE, true, eKeyStateType_Both);
         static_cast<cKeyboardPopup*>(Unknown69C)->setIncludeQuickKeyRow(true);
         static_cast<cKeyboardPopup*>(Unknown69C)->mbReferEventsToParent = 1;
         break;
-    case 0xD: {
+    case cUIState::kONKEYBOARDEND: {
         func_001A7ED8(static_cast<cKeyboardPopup*>(Unknown69C)->mszEditString);
         BuddyMan* buddy = BuddyMan::func_unknownInstance();
         buddy->func_00262690(Unknown6D0, static_cast<cKeyboardPopup*>(Unknown69C)->mszEditString);
@@ -1381,7 +1381,7 @@ void cFEStateReadMessagePopup::onWidgetEvent(cUIThing* widget, unsigned int even
     default:
         cFEStateNet::onWidgetEvent(widget, event);
         break;
-    case 7:
+    case cUIState::kONOPTION:
         break;
     }
 }
@@ -1391,12 +1391,12 @@ INCLUDE_ASM("fe/festatenetmessenger", onWidgetMenu__24cFEStateReadMessagePopupP7
 #ifdef SKIP_ASM
 int cFEStateReadMessagePopup::onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int item)
 {
-    if (event == 4) {
+    if (event == cUIMenu::kSCROLLUPDATE) {
         Unknown6D4 = item;
         func_001A81F0();
-        return 0;
+        return cUIThing::kDONOTHING;
     }
-    return 0x101;
+    return cUIThing::kDODEFAULT;
 }
 #endif
 

@@ -20,11 +20,11 @@ void cGateControl::gainFocus(eControlState prev)
     RiderAnim->reset();
     RiderAnim->setIsFlipped(IsRidingFakie);
     RiderAnim->setHeadingOffset(IsRidingFakie ? EA::Math::kPi : 0.0f);
-    if (GateState == GS_Sit) {
+    if (GateState == kGS_Sit) {
         RiderAnim->play((tAIAnimID)1, false, -1.0f);
     } else {
         RiderAnim->play((tAIAnimID)0, false, -1.0f);
-        GateState = GS_GateRock;
+        GateState = kGS_GateRock;
     }
     GateAnticipate = 0.0f;
     HeldAtExtremeSec = 0.0f;
@@ -39,16 +39,16 @@ void cGateControl::update(const tGateCmd& cmd)
 {
     setupBoostWarp(false, false);
     switch (GateState) {
-    case GS_GateRock:
+    case kGS_GateRock:
         doGateRock(cmd);
         break;
-    case GS_GateLaunch:
+    case kGS_GateLaunch:
         doGateLaunch(cmd);
         break;
-    case GS_Sit:
+    case kGS_Sit:
         doSit(cmd);
         break;
-    case GS_GetupFromSit:
+    case kGS_GetupFromSit:
         doGetupFromSit(cmd);
         break;
     }
@@ -88,7 +88,7 @@ void cGateControl::doSit(const tGateCmd& cmd)
 {
     if (cmd.getAnticipate() > 0.0f) {
         RiderAnim->play((tAIAnimID)2, false, -1.0f);
-        GateState = GS_GetupFromSit;
+        GateState = kGS_GetupFromSit;
     }
 }
 #endif
@@ -109,7 +109,7 @@ void cGateControl::doGetupFromSit(const tGateCmd& cmd)
         } else {
             setControlState(CS_Cruise);
         }
-        GateState = GS_GateRock;
+        GateState = kGS_GateRock;
     }
 }
 #endif
@@ -158,7 +158,7 @@ void cGateControl::doGateRock(const tGateCmd& cmd)
             speed = 555.55554f;
         }
         CurThrustMax = speed;
-        GateState = GS_GateLaunch;
+        GateState = kGS_GateLaunch;
     }
 }
 #endif

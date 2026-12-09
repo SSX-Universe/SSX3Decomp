@@ -14,7 +14,7 @@ void cOVStateTrophy::onWidgetEvent(cUIThing* widget, unsigned int event)
         return;
     }
     switch (event) {
-    case 5: {
+    case cUIState::kONNEXT: {
         widget->setColour(tARGB(1.0f, 1.0f, 0.0f, 0.0f));
         cUIState* next = 0;
         if (widget->getMiscData() == 1) {
@@ -23,7 +23,7 @@ void cOVStateTrophy::onWidgetEvent(cUIThing* widget, unsigned int event)
         getEngine()->getStateStack()->push(next);
         break;
     }
-    case 6: {
+    case cUIState::kONPREV: {
         cUIState* prev = getEngine()->getCustomInterface()->getPrevState(this, widget->getMiscData());
         if (prev != 0) {
             getEngine()->getStateStack()->push(prev);

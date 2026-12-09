@@ -46,14 +46,14 @@ void cFEStateSelectMultiplayerMode::onWidgetEvent(cUIThing* widget, unsigned int
         return;
     }
     switch (event) {
-    case 5: {
+    case cUIState::kONNEXT: {
         cUIState* next = getEngine()->getCustomInterface()->getNextState(this, widget->getMiscData());
         if (next != 0) {
             getEngine()->getStateStack()->push(next);
         }
         break;
     }
-    case 6: {
+    case cUIState::kONPREV: {
         cUIState* prev = getEngine()->getCustomInterface()->getPrevState(this, widget->getMiscData());
         if (prev != 0) {
             getEngine()->getStateStack()->push(prev);

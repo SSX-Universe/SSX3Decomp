@@ -78,10 +78,10 @@ bool cUIListBox::onInput(const cUIInput* input)
         if ((input->isLeft() && (mAttr.mOrientation == 0)) || (input->isDown() && mAttr.mOrientation)) {
             if (mCurrentEntry != 0) {
                 mCurrentEntry--;
-                mpScreen->getParentState()->onWidgetEvent(this, 9);
+                mpScreen->getParentState()->onWidgetEvent(this, cUIState::kONCHANGE);
             } else if (isWrap()) {
                 mCurrentEntry = mNumEntries - 1;
-                mpScreen->getParentState()->onWidgetEvent(this, 9);
+                mpScreen->getParentState()->onWidgetEvent(this, cUIState::kONCHANGE);
             }
             int flags;
             if ((mAttr.mOrientation == 0)) {
@@ -98,15 +98,15 @@ bool cUIListBox::onInput(const cUIInput* input)
             if (flags & 1) {
                 soundID = 1;
             } else if (flags & 0x10) {
-                soundID = getSound(0);
+                soundID = getSound(cUIThing::kSOUNDERROR);
             }
         } else if ((input->isRight() && (mAttr.mOrientation == 0)) || (input->isUp() && mAttr.mOrientation)) {
             if (mCurrentEntry + 1 < mNumEntries) {
                 mCurrentEntry++;
-                mpScreen->getParentState()->onWidgetEvent(this, 9);
+                mpScreen->getParentState()->onWidgetEvent(this, cUIState::kONCHANGE);
             } else if (isWrap()) {
                 mCurrentEntry = 0;
-                mpScreen->getParentState()->onWidgetEvent(this, 9);
+                mpScreen->getParentState()->onWidgetEvent(this, cUIState::kONCHANGE);
             }
             int flags;
             if ((mAttr.mOrientation == 0)) {
@@ -123,10 +123,10 @@ bool cUIListBox::onInput(const cUIInput* input)
             if (flags & 1) {
                 soundID = 1;
             } else if (flags & 0x10) {
-                soundID = getSound(0);
+                soundID = getSound(cUIThing::kSOUNDERROR);
             }
         } else if (input->isPrevious()) {
-            mpScreen->getParentState()->onWidgetEvent(this, 6);
+            mpScreen->getParentState()->onWidgetEvent(this, cUIState::kONPREV);
             int flags = mpScreen->getParentState()->onWidgetListBox(this, 4);
             if (flags & 0x100) {
                 unsigned short frame = getKeyframerEvent(3);
@@ -135,9 +135,9 @@ bool cUIListBox::onInput(const cUIInput* input)
                 }
             }
             if (flags & 1) {
-                soundID = getSound(1);
+                soundID = getSound(cUIThing::kSOUNDSELECT);
             } else if (flags & 0x10) {
-                soundID = getSound(0);
+                soundID = getSound(cUIThing::kSOUNDERROR);
             }
         } else {
             return false;
@@ -455,7 +455,7 @@ void cUIListBox::setCallbackListBox(unsigned char numEntries)
     mNumEntries = numEntries;
     mCurrentEntry = 0;
     mAttrListBox.mCallback = 1;
-    mpScreen->getParentState()->onWidgetEvent(this, 9);
+    mpScreen->getParentState()->onWidgetEvent(this, cUIState::kONCHANGE);
 }
 #endif
 

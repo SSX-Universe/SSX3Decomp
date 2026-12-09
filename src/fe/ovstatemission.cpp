@@ -82,10 +82,10 @@ INCLUDE_ASM("fe/ovstatemission", onWidgetMenu__27cOVState_BIGCHALLENGE_STARTP7cU
 #ifdef SKIP_ASM
 int cOVState_BIGCHALLENGE_START::onWidgetMenu(cUIMenu* pMenu, unsigned int Event, unsigned int index)
 {
-    if (Event == 6) {
-        return 0x101;
+    if (Event == cUIMenu::kONNEXT) {
+        return cUIThing::kDODEFAULT;
     }
-    return 0;
+    return cUIThing::kDONOTHING;
 }
 #endif
 
@@ -96,7 +96,7 @@ void cOVState_BIGCHALLENGE_START::onWidgetEvent(cUIThing* thing, unsigned int ev
 {
     if (thing) {
         switch (event) {
-        case 5:
+        case cUIState::kONNEXT:
             if (thing->getMiscData() == 0) {
                 if (cWScriptMan::TheWScriptMan->isLocalMissionActive()) {
                     cWScriptMan::TheWScriptMan->restartLocalMission();
@@ -109,7 +109,7 @@ void cOVState_BIGCHALLENGE_START::onWidgetEvent(cUIThing* thing, unsigned int ev
                 cAudioInterface::bxAudio()->SetBigChallengeStarting();
                 break;
             }
-        case 6:
+        case cUIState::kONPREV:
             cWScriptMan::TheWScriptMan->setLocalMissionId(mMissionId);
             cWScriptMan::TheWScriptMan->cancelLocalMission();
             cOVStateManager::setStatus(kOVSTATUS_PURGENORMAL);
@@ -160,10 +160,10 @@ INCLUDE_ASM("fe/ovstatemission", onWidgetMenu__26cOVState_BIGCHALLENGE_FAILP7cUI
 #ifdef SKIP_ASM
 int cOVState_BIGCHALLENGE_FAIL::onWidgetMenu(cUIMenu* pMenu, unsigned int Event, unsigned int index)
 {
-    if (Event == 6) {
-        return 0x101;
+    if (Event == cUIMenu::kONNEXT) {
+        return cUIThing::kDODEFAULT;
     }
-    return 0;
+    return cUIThing::kDONOTHING;
 }
 #endif
 
@@ -174,7 +174,7 @@ void cOVState_BIGCHALLENGE_FAIL::onWidgetEvent(cUIThing* thing, unsigned int eve
 {
     if (thing) {
         switch (event) {
-        case 5: {
+        case cUIState::kONNEXT: {
             unsigned int choice = thing->getMiscData();
             if (choice == 0) {
                 cWScriptMan::TheWScriptMan->setLocalMissionId(mMissionId);
@@ -190,7 +190,7 @@ void cOVState_BIGCHALLENGE_FAIL::onWidgetEvent(cUIThing* thing, unsigned int eve
             }
             goto cancel;
         }
-        case 6: {
+        case cUIState::kONPREV: {
             int frame = mpScreen->getFrameByLabel(GetHashValue32("TransitionOut"));
             if (frame != 0xFFFF) {
                 mpScreen->playFrame(frame, cUIThread::kTHREAD_NORMAL);

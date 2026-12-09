@@ -224,7 +224,7 @@ INCLUDE_ASM("fe/festatenethelppopup", onWidgetEvent__20cFEStateNetHelpPopupP8cUI
 #ifdef SKIP_ASM
 void cFEStateNetHelpPopup::onWidgetEvent(cUIThing* widget, unsigned int event)
 {
-    if (event == 6) {
+    if (event == cUIState::kONPREV) {
         getEngine()->getStateStack()->pop(1);
     }
 }

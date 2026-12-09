@@ -51,13 +51,13 @@ void cUIPair::setFocus(bool focus)
             if (frame != 0xFFFF && mpWidget->getScreen())
                 mpWidget->getScreen()->playFrame(frame, cUIThread::kTHREAD_NORMAL);
             mpWidget->setFocus(true);
-            mpScreen->mpState->onWidgetEvent(mpWidget, 1);
+            mpScreen->mpState->onWidgetEvent(mpWidget, cUIState::kONGAINFOCUS);
         } else {
             unsigned short frame = mpWidget->getKeyframerEvent(1);
             if (frame != 0xFFFF && mpWidget->getScreen())
                 mpWidget->getScreen()->playFrame(frame, cUIThread::kTHREAD_NORMAL);
             mpWidget->setFocus(false);
-            mpScreen->mpState->onWidgetEvent(mpWidget, 2);
+            mpScreen->mpState->onWidgetEvent(mpWidget, cUIState::kONLOSEFOCUS);
         }
     }
 }
@@ -124,7 +124,7 @@ bool cUIPair::onInput(const cUIInput* input)
     if (engineSound)
         sound = engineSound;
     if (input->isNext()) {
-        mpScreen->mpState->onWidgetEvent(this, 5);
+        mpScreen->mpState->onWidgetEvent(this, cUIState::kONNEXT);
         int flags = mpScreen->mpState->onWidgetPair(this, 0);
         if (flags & 0x100) {
             unsigned short frame = getKeyframerEvent(2);
@@ -132,13 +132,13 @@ bool cUIPair::onInput(const cUIInput* input)
                 mpScreen->playFrame(frame, cUIThread::kTHREAD_NORMAL);
         }
         if (flags & 1)
-            soundID = getSound(1);
+            soundID = getSound(cUIThing::kSOUNDSELECT);
         else if (flags & 0x10)
-            soundID = getSound(0);
+            soundID = getSound(cUIThing::kSOUNDERROR);
         if (sound)
             sound->playSound(soundID);
     } else if (input->isPrevious()) {
-        mpScreen->mpState->onWidgetEvent(this, 6);
+        mpScreen->mpState->onWidgetEvent(this, cUIState::kONPREV);
         int flags = mpScreen->mpState->onWidgetPair(this, 1);
         if (flags & 0x100) {
             unsigned short frame = getKeyframerEvent(3);
@@ -146,13 +146,13 @@ bool cUIPair::onInput(const cUIInput* input)
                 mpScreen->playFrame(frame, cUIThread::kTHREAD_NORMAL);
         }
         if (flags & 1)
-            soundID = getSound(1);
+            soundID = getSound(cUIThing::kSOUNDSELECT);
         else if (flags & 0x10)
-            soundID = getSound(0);
+            soundID = getSound(cUIThing::kSOUNDERROR);
         if (sound)
             sound->playSound(soundID);
     } else if (input->isSelect()) {
-        mpScreen->mpState->onWidgetEvent(this, 4);
+        mpScreen->mpState->onWidgetEvent(this, cUIState::kONSELECT);
     } else {
         if (mpWidget)
             return mpWidget->onInput(input);

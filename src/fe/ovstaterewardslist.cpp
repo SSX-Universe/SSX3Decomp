@@ -110,7 +110,7 @@ INCLUDE_ASM("fe/ovstaterewardslist", onWidgetEvent__16cOVState_REWARDSP8cUIThing
 #ifdef SKIP_ASM
 void cOVState_REWARDS::onWidgetEvent(cUIThing* widget, unsigned int event)
 {
-    if (widget != 0 && event == 5) {
+    if (widget != 0 && event == cUIState::kONNEXT) {
         cOVStateManager::setStatus(kOVSTATUS_GOTONEXT);
         static_cast<cBERewardInterface*>(cBE::getBE()->getInterface(kInt_Reward))->clearUserAwards();
     }
@@ -122,17 +122,17 @@ INCLUDE_ASM("fe/ovstaterewardslist", onWidgetMenu__16cOVState_REWARDSP7cUIMenuUi
 int cOVState_REWARDS::onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int value)
 {
     switch (event) {
-    case 4:
+    case cUIMenu::kSCROLLUPDATE:
         updateMenu(value);
-        return 1;
-    case 7:
-    case 8:
-    case 9:
-        return 0;
-    case 2:
-    case 3:
+        return cUIThing::kDEFAULTSOUND;
+    case cUIMenu::kONPREVIOUS:
+    case cUIMenu::kONOPTION:
+    case cUIMenu::kONMISC:
+        return cUIThing::kDONOTHING;
+    case cUIMenu::kSCROLLUP:
+    case cUIMenu::kSCROLLDOWN:
         if (mItemSize < 10) {
-            return 0;
+            return cUIThing::kDONOTHING;
         }
         break;
     }
@@ -396,7 +396,7 @@ void cOVStateRewardsList::onWidgetEvent(cUIThing* widget, unsigned int event)
 {
     if (widget) {
         switch (event) {
-        case 5: {
+        case cUIState::kONNEXT: {
             widget->setColour(tARGB(1.0f, 1.0f, 0.0f, 0.0f));
             cUIState* next = 0;
             if (widget->getMiscData() == 1) {
@@ -405,7 +405,7 @@ void cOVStateRewardsList::onWidgetEvent(cUIThing* widget, unsigned int event)
             getEngine()->getStateStack()->push(next);
             break;
         }
-        case 6: {
+        case cUIState::kONPREV: {
             cUIState* next = getEngine()->getCustomInterface()->getPrevState(this, widget->getMiscData());
             if (next) {
                 getEngine()->getStateStack()->push(next);

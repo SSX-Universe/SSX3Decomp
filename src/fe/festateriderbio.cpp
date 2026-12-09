@@ -804,14 +804,14 @@ void cFEStateRiderBio::onWidgetEvent(cUIThing* widget, unsigned int event)
 {
     if (widget) {
         switch (event) {
-        case 6: {
+        case cUIState::kONPREV: {
             cUIState* prev = getEngine()->mpCustomInterface->getPrevState(this, widget->getMiscData());
             if (prev != 0) {
                 getEngine()->mStateStack.push(prev);
             }
             break;
         }
-        case 9:
+        case cUIState::kONCHANGE:
             mScreen = static_cast<cUIListBox*>(widget)->mCurrentEntry;
             func_00190A08();
             break;

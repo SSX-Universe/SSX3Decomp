@@ -1395,7 +1395,7 @@ void cRider::updateSplit3()
     if (NormalDivergence > kMaxDivergence) {
         checkForReset(false, eAR_Stuck);
     } else if (getMotionState() == MS_Air ||
-               (getMotionState() == MS_Wipeout && RiderHandler->getWipeoutMotionState() == 1)) {
+               (getMotionState() == MS_Wipeout && RiderHandler->getWipeoutMotionState() == cWipeoutMotionState::kWMS_Air)) {
         if ((AirPredictor->isSimDone() && AirPredictor->getAirTimeLeft() > 45.0f) || AirBounceyFactor > kMaxBouncey) {
             checkForReset(false, eAR_Stuck);
         }
@@ -1938,7 +1938,7 @@ int cRider::getMissionInt(eMissionQuery query) const
     case kMQ_Air: {
         bool air = false;
         if (getMotionState() == MS_Air ||
-            (getMotionState() == MS_Wipeout && RiderHandler->getWipeoutMotionState() == 1)) {
+            (getMotionState() == MS_Wipeout && RiderHandler->getWipeoutMotionState() == cWipeoutMotionState::kWMS_Air)) {
             air = true;
         }
         return air;
@@ -2017,7 +2017,7 @@ bool cRider::isGroundNormalValid() const
 {
     bool valid = false;
     if (getMotionState() == MS_Ground ||
-        (getMotionState() == MS_Wipeout && RiderHandler->getWipeoutMotionState() == 0)) {
+        (getMotionState() == MS_Wipeout && RiderHandler->getWipeoutMotionState() == cWipeoutMotionState::kWMS_Ground)) {
         valid = true;
     }
     return valid;

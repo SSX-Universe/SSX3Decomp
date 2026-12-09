@@ -259,12 +259,12 @@ INCLUDE_ASM("fe/festatecredits", onWidgetMenu__17cFEOptionsCreditsP7cUIMenuUiUi)
 int cFEOptionsCredits::onWidgetMenu(cUIMenu* menu, unsigned int message, unsigned int index)
 {
     switch (message) {
-    case 6:
-    case 8:
-    case 9:
-        return 0x100;
+    case cUIMenu::kONNEXT:
+    case cUIMenu::kONOPTION:
+    case cUIMenu::kONMISC:
+        return cUIThing::kDEFAULTFRAMEJUMP;
     }
-    return 0x101;
+    return cUIThing::kDODEFAULT;
 }
 #endif
 
@@ -275,7 +275,7 @@ void cFEOptionsCredits::onWidgetEvent(cUIThing* widget, unsigned int event)
     if (widget == 0) {
         return;
     }
-    if (event == 6) {
+    if (event == cUIState::kONPREV) {
         cUIState* prev = getEngine()->getCustomInterface()->getPrevState(this, 0x24);
         if (prev != 0) {
             getEngine()->getStateStack()->push(prev);

@@ -85,7 +85,7 @@ void cFEStateMainMenu::onPreRender2D()
     if (multi) {
         if (mNumOfCtrl < 2) {
             DisableTextWidget(multi);
-        } else if (getMode() == 5) {
+        } else if (getMode() == cUIState::kUPDATE) {
             multi->setUseStaticColour(false);
             multi->setStatic(false);
             tARGB colour = multi->mColour;
@@ -238,7 +238,7 @@ void cFEStateMainMenu::onWidgetEvent(cUIThing* widget, unsigned int event)
     }
     case 7: {
         cFEStateOptions* options = new ("FEOptions", 0x100, 0) cFEStateOptions(getEngine(), true);
-        options->setMode(1);
+        options->setMode(cUIState::kPENDINGNEXT);
         getEngine()->getStateStack()->pushSpecial(options, false, false);
         break;
     }
@@ -268,12 +268,12 @@ INCLUDE_ASM("fe/festatemainmenu", onWidgetMenu__16cFEStateMainMenuP7cUIMenuUiUi)
 int cFEStateMainMenu::onWidgetMenu(cUIMenu* menu, unsigned int message, unsigned int index)
 {
     switch (message) {
-    case 6:
+    case cUIMenu::kONNEXT:
         return !mGoToNextState ? 1 : 0x101;
-    case 9:
-        return 0x100;
+    case cUIMenu::kONMISC:
+        return cUIThing::kDEFAULTFRAMEJUMP;
     }
-    return 0x101;
+    return cUIThing::kDODEFAULT;
 }
 #endif
 
@@ -292,7 +292,7 @@ void cFEStateMainMenu::onPopupEvent(cUIState* popup, unsigned int event)
             mGoToNextState = true;
             mCurrentCtrl = ctrl;
             mpSelectMultiModeWidget->playKeyframerEvent(2);
-            onWidgetEvent(mpSelectMultiModeWidget, 5);
+            onWidgetEvent(mpSelectMultiModeWidget, cUIState::kONNEXT);
         }
         cUIThing* thing = mpScreen->getObjectByHashName(GetHashValue32("hl"));
         if (thing) {

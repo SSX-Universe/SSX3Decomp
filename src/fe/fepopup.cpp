@@ -232,7 +232,7 @@ void cScreenPopup::onGainFocus(cUIState* previous)
         mpMenu->setStatic(false);
         setPrivateDefaultOption(mpMenu, miDefaultOption, meType);
         mpMenu->setFocus(true);
-        onWidgetMenu(mpMenu, 5, 0);
+        onWidgetMenu(mpMenu, cUIMenu::kSCROLLCHANGE, 0);
     }
 }
 #endif
@@ -1969,13 +1969,13 @@ int cScreenPopup::onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int i
     }
     case 8:
     case 9:
-        return 0;
+        return cUIThing::kDONOTHING;
     case 7:
         return mbReceivePrev ? 0x101 : 0;
     case 6:
         return mbNoEntryOnNext ? 0 : 0x101;
     }
-    return 0x101;
+    return cUIThing::kDODEFAULT;
 }
 #endif
 
@@ -1985,7 +1985,7 @@ INCLUDE_ASM("fe/fepopup", onWidgetEvent__12cScreenPopupP8cUIThingUi);
 void cScreenPopup::onWidgetEvent(cUIThing* widget, unsigned int event)
 {
     switch (event) {
-    case 5:
+    case cUIState::kONNEXT:
         if (meType != 0) {
             bool handled = false;
             mbNoEntryOnNext = false;
@@ -2012,15 +2012,15 @@ void cScreenPopup::onWidgetEvent(cUIThing* widget, unsigned int event)
             mbNoEntryOnNext = true;
         }
         break;
-    case 6:
+    case cUIState::kONPREV:
         if (mbReceivePrev) {
             mpParentState->onPopupEvent(this, 0x14);
         }
         break;
-    case 7:
-    case 8:
+    case cUIState::kONOPTION:
+    case cUIState::kONMISC:
         break;
-    case 13:
+    case cUIState::kONKEYBOARDEND:
         mszInputText = mpKeyboard->mszEditString;
         if (mpEntryText && mszInputText.length()) {
             checkAndFixTextEntry(mpEntryText, mszInputText);
@@ -2339,7 +2339,7 @@ int cUIStateBuyPopup::onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned i
         if (event < 7) {
             result = 0x101;
         } else {
-            return 0x100;
+            return cUIThing::kDEFAULTFRAMEJUMP;
         }
     }
     return result;
@@ -2351,7 +2351,7 @@ INCLUDE_ASM("fe/fepopup", onWidgetEvent__16cUIStateBuyPopupP8cUIThingUi);
 // Event 5 records whether the chosen widget is the "yes" button.
 void cUIStateBuyPopup::onWidgetEvent(cUIThing* widget, unsigned int event)
 {
-    if (widget && event == 5) {
+    if (widget && event == cUIState::kONNEXT) {
         if (widget->getHashName() == GetHashValue32("yes")) {
             mAccept = true;
         } else {

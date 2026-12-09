@@ -177,7 +177,7 @@ void cFEStateLodge::onWidgetEvent(cUIThing* widget, unsigned int event)
         return;
     }
     switch (event) {
-    case 5: {
+    case cUIState::kONNEXT: {
         if (gLodgeOptionUnlocked[widget->getMiscData()] == 0) {
             break;
         }
@@ -222,10 +222,10 @@ INCLUDE_ASM("fe/ovstatelodge", onWidgetMenu__13cFEStateLodgeP7cUIMenuUiUi);
 int cFEStateLodge::onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int item)
 {
     switch (event) {
-    case 7:
-    case 8:
-    case 9:
-        return 0x100;
+    case cUIMenu::kONPREVIOUS:
+    case cUIMenu::kONOPTION:
+    case cUIMenu::kONMISC:
+        return cUIThing::kDEFAULTFRAMEJUMP;
     }
     return defaultWidgetMenuResult();
 }
@@ -275,7 +275,7 @@ void cFEStateLodge::onPopupEvent(cUIState* popup, unsigned int event)
             cFEStateProfileLoad* load = new ("cFEStateProfileLoad", 0x100, 0)
                 cFEStateProfileLoad(getEngine(), 3, mCtrlBits);
             load->mTypeOfQuit = 1;
-            load->setMode(1);
+            load->setMode(cUIState::kPENDINGNEXT);
             getEngine()->getStateStack()->pushSpecial(load, false, true);
             break;
         }
@@ -283,7 +283,7 @@ void cFEStateLodge::onPopupEvent(cUIState* popup, unsigned int event)
             cFEStateProfileLoad* load = new ("cFEStateProfileLoad", 0x100, 0)
                 cFEStateProfileLoad(getEngine(), 3, mCtrlBits);
             load->mTypeOfQuit = 2;
-            load->setMode(1);
+            load->setMode(cUIState::kPENDINGNEXT);
             getEngine()->getStateStack()->pushSpecial(load, false, true);
             break;
         }
@@ -414,9 +414,9 @@ INCLUDE_ASM("fe/ovstatelodge", onWidgetMenu__24cFEStateLodgeRiderDetailP7cUIMenu
 int cFEStateLodgeRiderDetail::onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int item)
 {
     switch (event) {
-    case 8:
-    case 9:
-        return 0x100;
+    case cUIMenu::kONOPTION:
+    case cUIMenu::kONMISC:
+        return cUIThing::kDEFAULTFRAMEJUMP;
     }
     return defaultWidgetMenuResult();
 }
@@ -432,7 +432,7 @@ void cFEStateLodgeRiderDetail::onWidgetEvent(cUIThing* widget, unsigned int even
         return;
     }
     switch (event) {
-    case 5: {
+    case cUIState::kONNEXT: {
         if (gLodgeOptionUnlocked[widget->getMiscData()] == 0) {
             break;
         }
@@ -477,7 +477,7 @@ void cFEStateLodgeRiderDetail::onWidgetEvent(cUIThing* widget, unsigned int even
         }
         break;
     }
-    case 6: {
+    case cUIState::kONPREV: {
         cUIState* previous = getEngine()->getCustomInterface()->getPrevState(this, 0);
         if (previous != 0) {
             getEngine()->getStateStack()->push(previous);
@@ -570,9 +570,9 @@ INCLUDE_ASM("fe/ovstatelodge", onWidgetMenu__17cFEStateBuyAttribP7cUIMenuUiUi);
 int cFEStateBuyAttrib::onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int item)
 {
     switch (event) {
-    case 8:
-    case 9:
-        return 0x100;
+    case cUIMenu::kONOPTION:
+    case cUIMenu::kONMISC:
+        return cUIThing::kDEFAULTFRAMEJUMP;
     }
     return defaultWidgetMenuResult();
 }
@@ -613,7 +613,7 @@ void cFEStateBuyAttrib::onWidgetEvent(cUIThing* widget, unsigned int event)
         return;
     }
     switch (event) {
-    case 5:
+    case cUIState::kONNEXT:
         if (mBank >= mTotalCost && mTotalCost > 0) {
             cUIStateBuyPopup* popup = new ("UITRICKBUY", 0x100, 0) cUIStateBuyPopup(getEngine(), this, mUserNum);
             popup->func_001CAFC0(0, mTotalCost, mBank);
@@ -622,7 +622,7 @@ void cFEStateBuyAttrib::onWidgetEvent(cUIThing* widget, unsigned int event)
             playEngineSound(getEngine(), 4);
         }
         break;
-    case 6:
+    case cUIState::kONPREV:
         if (mBuyPrompt != 0) {
             mBuyPrompt = 0;
             hideObjSafe("PopupGroup");
@@ -889,10 +889,10 @@ INCLUDE_ASM("fe/ovstatelodge", onWidgetMenu__19cFEStateCareerStatsP7cUIMenuUiUi)
 int cFEStateCareerStats::onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int item)
 {
     switch (event) {
-    case 6:
-    case 8:
-    case 9:
-        return 0x100;
+    case cUIMenu::kONNEXT:
+    case cUIMenu::kONOPTION:
+    case cUIMenu::kONMISC:
+        return cUIThing::kDEFAULTFRAMEJUMP;
     }
     return defaultWidgetMenuResult();
 }
@@ -905,9 +905,9 @@ void cFEStateCareerStats::onWidgetEvent(cUIThing* widget, unsigned int event)
 {
     if (widget) {
         switch (event) {
-        case 5:
+        case cUIState::kONNEXT:
             break;
-        case 6: {
+        case cUIState::kONPREV: {
             cUIState* next = getEngine()->getCustomInterface()->getPrevState(this, widget->getMiscData());
             if (next) {
                 getEngine()->getStateStack()->push(next);
@@ -1583,7 +1583,7 @@ int cOVState_ENTERLODGE::onWidgetMenu(cUIMenu* pMenu, unsigned int Event, unsign
         if (Event < 8) {
             result = 0x101;
         } else {
-            return 0x100;
+            return cUIThing::kDEFAULTFRAMEJUMP;
         }
     }
     return result;

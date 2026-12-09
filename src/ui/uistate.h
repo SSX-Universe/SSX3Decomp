@@ -29,6 +29,45 @@ protected:
     cUIState() {}
 
 public:
+    // Widget events passed to onWidgetEvent (PSP names).
+    enum tUIStateEvent {
+        kONGAINFOCUS = 1,
+        kONLOSEFOCUS = 2,
+        kONSTART = 3,
+        kONSELECT = 4,
+        kONNEXT = 5,
+        kONPREV = 6,
+        kONOPTION = 7,
+        kONMISC = 8,
+        kONCHANGE = 9,
+        kONMENUPREVITEM = 10,
+        kONMENUNEXTITEM = 11,
+        kONKEYBOARDKEY = 12,
+        kONKEYBOARDEND = 13,
+        kONKEYBOARDCANCEL = 14,
+        kONSCREENPOPUPOPTION0 = 15,
+        kONSCREENPOPUPOPTION1 = 16,
+        kONSCREENPOPUPOPTION2 = 17,
+        kONSCREENPOPUPOPTION3 = 18,
+        kONSCREENPOPUPOPTION4 = 19,
+        kONSCREENPOPUPPREV = 20,
+        kONPOPUPCREATE = 21,
+        kONPOPUPDESTROY = 22,
+    };
+
+    // The state's mode (PSP names).
+    enum tUIStateMode {
+        kNONE = 0,
+        kPENDINGNEXT = 1,
+        kPENDINGCREATE = 2,
+        kGAINFOCUS = 3,
+        kGAINTRANSITION = 4,
+        kUPDATE = 5,
+        kLOSETRANSITION = 6,
+        kLOSEFOCUS = 7,
+        kNOFOCUS = 8,
+    };
+
     // PSP name and layout: bit fields from the least significant bit in one 16-bit word. Its constructor sets every
     // bit, which retail folds into one sh of 0x218 (visible, first time, mode 2).
     struct tAttrState {

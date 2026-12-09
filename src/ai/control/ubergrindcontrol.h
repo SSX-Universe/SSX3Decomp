@@ -23,6 +23,13 @@ struct tUberGrindCmd {
 // The uber grind control's saved state (PSP names). Size 0x8.
 class cUberGrindControlState {
 public:
+    // PSP names.
+    enum eGrindState {
+        kGS_Locked = 0,
+        kGS_Hold = 1,
+        kGS_Over = 2,
+    };
+
     void loseFocus(eControlState next) {} // empty on the PS2: no out-of-line copy
     void setCurrentGrind(int grind) { CurrentGrind = grind; }
     int getCurrentGrind() const { return CurrentGrind; }

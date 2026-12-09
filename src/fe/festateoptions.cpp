@@ -349,7 +349,7 @@ INCLUDE_ASM("fe/festateoptions", onWidgetEvent__15cFEStateOptionsP8cUIThingUi);
 void cFEStateOptions::onWidgetEvent(cUIThing* widget, unsigned int event)
 {
     switch (event) {
-    case 5:
+    case cUIState::kONNEXT:
         if (widget->getHashName() == GetHashValue32("6")) {
             mpKeyboard = new ("cKeyboardPopup", 0x100, 0) cKeyboardPopup(getEngine(), this, false, mCtrlBits);
             mpKeyboard->setInputText("");
@@ -383,7 +383,7 @@ void cFEStateOptions::onWidgetEvent(cUIThing* widget, unsigned int event)
             }
         }
         break;
-    case 6:
+    case cUIState::kONPREV:
         if (D_004A14E0 == 0 && (D_004A14D0 || D_004A14D4 || D_004A14DC || D_004A14D8)) {
             saveOptionPrompt();
         } else {
@@ -395,7 +395,7 @@ void cFEStateOptions::onWidgetEvent(cUIThing* widget, unsigned int event)
             }
         }
         break;
-    case 0xD: {
+    case cUIState::kONKEYBOARDEND: {
         int result = func_00187D38(mpKeyboard->mszEditString);
         cUIEngine* engine = getEngine();
         cUISoundInterface* sound = &D_004A5A58;
@@ -430,13 +430,13 @@ INCLUDE_ASM("fe/festateoptions", onWidgetMenu__15cFEStateOptionsP7cUIMenuUiUi);
 int cFEStateOptions::onWidgetMenu(cUIMenu* menu, unsigned int message, unsigned int index)
 {
     switch (message) {
-    case 8:
-    case 9:
-        return 0x100;
+    case cUIMenu::kONOPTION:
+    case cUIMenu::kONMISC:
+        return cUIThing::kDEFAULTFRAMEJUMP;
     }
-    if ((message == 6
+    if ((message == cUIMenu::kONNEXT
             && static_cast<cUIThing*>(menu->mList.getByIndex(index))->getHashName() == GetHashValue32("8"))
-        || message == 7) {
+        || message == cUIMenu::kONPREVIOUS) {
         return !mbLetFrameGo ? 1 : 0x101;
     }
     return defaultWidgetMenuResult();
@@ -463,13 +463,13 @@ void cFEStateOptions::onPopupEvent(cUIState* popup, unsigned int event)
                 if (item) {
                     mbToSaveOptionScreen = true;
                     mbLetFrameGo = true;
-                    onWidgetEvent(item, 5);
+                    onWidgetEvent(item, cUIState::kONNEXT);
                 }
             } else {
                 if (item) {
                     mbToSaveOptionScreen = false;
                     mbLetFrameGo = true;
-                    onWidgetEvent(item, 6);
+                    onWidgetEvent(item, cUIState::kONPREV);
                 }
             }
         }
@@ -641,10 +641,10 @@ INCLUDE_ASM("fe/festateoptions", onWidgetMenu__19cFEStateOptionsGameP7cUIMenuUiU
 int cFEStateOptionsGame::onWidgetMenu(cUIMenu* menu, unsigned int message, unsigned int index)
 {
     switch (message) {
-    case 9:
-        return 0x100;
+    case cUIMenu::kONMISC:
+        return cUIThing::kDEFAULTFRAMEJUMP;
     default:
-        return 0x101;
+        return cUIThing::kDODEFAULT;
     }
 }
 #endif
@@ -666,12 +666,12 @@ void cFEStateOptionsGame::onWidgetEvent(cUIThing* widget, unsigned int event)
     }
     cBEOptionInterface* options = static_cast<cBEOptionInterface*>(cBE::getBE()->getInterface(kInt_Option));
     switch (event) {
-    case 7: {
+    case cUIState::kONOPTION: {
         cFEPopupOptionReset* popup = new ("cFEPopupOptionReset", 0x100, 0) cFEPopupOptionReset(getEngine(), this);
         getEngine()->getStateStack()->pushPopup(popup);
         break;
     }
-    case 5:
+    case cUIState::kONNEXT:
         if (widget->getHashName() == GetHashValue32("6")) {
             cFEPopupScreenPos* popup = new ("cFEPopupScreenPos", 0x100, 0) cFEPopupScreenPos(getEngine(), this);
             getEngine()->getStateStack()->pushPopup(popup);
@@ -681,7 +681,7 @@ void cFEStateOptionsGame::onWidgetEvent(cUIThing* widget, unsigned int event)
             getEngine()->getStateStack()->pushPopup(popup);
         }
         break;
-    case 6: {
+    case cUIState::kONPREV: {
         options->submit();
         SSXApp->activateBEOptions();
         SSXApp->getFELocale()->setLanguage(cBEOptionInterface::mOption.iLanguage);
@@ -693,7 +693,7 @@ void cFEStateOptionsGame::onWidgetEvent(cUIThing* widget, unsigned int event)
         }
         break;
     }
-    case 9:
+    case cUIState::kONCHANGE:
         if (mLanguageSlot >= 0 && widget->getHashName() == GetHashValue32(D_00440FD8[mLanguageSlot])) {
             cUIListBox* list = static_cast<cUIListBox*>(widget);
             cBEOptionInterface::mOption.iLanguage = reinterpret_cast<int>(list->getCurrentEntryData());
@@ -826,12 +826,12 @@ INCLUDE_ASM("fe/festateoptions", onWidgetMenu__20cFEStateOptionsSoundP7cUIMenuUi
 #ifdef SKIP_ASM
 int cFEStateOptionsSound::onWidgetMenu(cUIMenu* menu, unsigned int message, unsigned int index)
 {
-    if (message != 6) {
-        if (message == 9) {
-            return 0x100;
+    if (message != cUIMenu::kONNEXT) {
+        if (message == cUIMenu::kONMISC) {
+            return cUIThing::kDEFAULTFRAMEJUMP;
         }
     } else {
-        return 0;
+        return cUIThing::kDONOTHING;
     }
     return defaultWidgetMenuResult();
 }
@@ -854,14 +854,14 @@ void cFEStateOptionsSound::onWidgetEvent(cUIThing* widget, unsigned int event)
     }
     cBEOptionInterface* options = static_cast<cBEOptionInterface*>(cBE::getBE()->getInterface(kInt_Option));
     switch (event) {
-    case 5: // nothing to do; retail only tests the cases above this one
+    case cUIState::kONNEXT: // nothing to do; retail only tests the cases above this one
         break;
-    case 7: {
+    case cUIState::kONOPTION: {
         cFEPopupOptionReset* popup = new ("cFEPopupOptionReset", 0x100, 0) cFEPopupOptionReset(getEngine(), this);
         getEngine()->getStateStack()->pushPopup(popup);
         break;
     }
-    case 6: {
+    case cUIState::kONPREV: {
         options->submit();
         cAudioInterface::bxAudio()->func_00287410(options->getOptions().iRadioBigVolume);
         cAudioInterface::bxAudio()->SetSFXVolume(options->getOptions().iSFXVolume);
@@ -874,7 +874,7 @@ void cFEStateOptionsSound::onWidgetEvent(cUIThing* widget, unsigned int event)
         }
         break;
     }
-    case 9:
+    case cUIState::kONCHANGE:
         if (widget->getHashName() == GetHashValue32("1lb")) {
             cUIListBox* list = static_cast<cUIListBox*>(widget);
             cBEOptionInterface::mOption.iSoundMode = reinterpret_cast<int>(list->getCurrentEntryData());
@@ -1079,12 +1079,12 @@ INCLUDE_ASM("fe/festateoptions", onWidgetMenu__18cFEStateOptionsHUDP7cUIMenuUiUi
 #ifdef SKIP_ASM
 int cFEStateOptionsHUD::onWidgetMenu(cUIMenu* menu, unsigned int message, unsigned int index)
 {
-    if (message != 6) {
-        if (message == 9) {
-            return 0x100;
+    if (message != cUIMenu::kONNEXT) {
+        if (message == cUIMenu::kONMISC) {
+            return cUIThing::kDEFAULTFRAMEJUMP;
         }
     } else {
-        return 0;
+        return cUIThing::kDONOTHING;
     }
     return defaultWidgetMenuResult();
 }
@@ -1099,12 +1099,12 @@ void cFEStateOptionsHUD::onWidgetEvent(cUIThing* widget, unsigned int event)
     }
     cBEOptionInterface* options = static_cast<cBEOptionInterface*>(cBE::getBE()->getInterface(kInt_Option));
     switch (event) {
-    case 7: {
+    case cUIState::kONOPTION: {
         cFEPopupOptionReset* popup = new ("cFEPopupOptionReset", 0x100, 0) cFEPopupOptionReset(getEngine(), this);
         getEngine()->getStateStack()->pushPopup(popup);
         break;
     }
-    case 6: {
+    case cUIState::kONPREV: {
         options->submit();
         cUIState* prev = getEngine()->getCustomInterface()->getPrevState(this, widget->getMiscData());
         if (prev != 0) {
@@ -1112,12 +1112,12 @@ void cFEStateOptionsHUD::onWidgetEvent(cUIThing* widget, unsigned int event)
         }
         break;
     }
-    case 1:
+    case cUIState::kONGAINFOCUS:
         widget->setVisible(true);
         D_004A14D8 = 1;
         cBEOptionInterface::mOption.iHUDDetail = static_cast<unsigned char>(widget->getMiscData());
         break;
-    case 2:
+    case cUIState::kONLOSEFOCUS:
         if (widget->getHashName() == GetHashValue32("1") || widget->getHashName() == GetHashValue32("2")
             || widget->getHashName() == GetHashValue32("3")) {
             widget->setVisible(false);
@@ -1242,12 +1242,12 @@ void cFEStateOptionsController::onWidgetEvent(cUIThing* widget, unsigned int eve
     }
     cBENewPlayerInterface* players = static_cast<cBENewPlayerInterface*>(cBE::getBE()->getInterface(kInt_Newplayer));
     switch (event) {
-    case 7: {
+    case cUIState::kONOPTION: {
         cFEPopupOptionReset* popup = new ("cFEPopupOptionReset", 0x100, 0) cFEPopupOptionReset(getEngine(), this);
         getEngine()->getStateStack()->pushPopup(popup);
         break;
     }
-    case 6: {
+    case cUIState::kONPREV: {
         players->submit();
         cUIState* prev = getEngine()->getCustomInterface()->getPrevState(this, widget->getMiscData());
         if (prev != 0) {
@@ -1255,7 +1255,7 @@ void cFEStateOptionsController::onWidgetEvent(cUIThing* widget, unsigned int eve
         }
         break;
     }
-    case 9: {
+    case cUIState::kONCHANGE: {
         cUIListBox* list = static_cast<cUIListBox*>(widget);
         if (widget->getHashName() == GetHashValue32("1lb")) {
             players->setUseDualShock(0, list->getCurrentEntryData() != 0);
@@ -1296,7 +1296,7 @@ int cFEStateOptionsController::onWidgetMenu(cUIMenu* menu, unsigned int message,
     cBENewPlayerInterface* players = static_cast<cBENewPlayerInterface*>(cBE::getBE()->getInterface(kInt_Newplayer));
     switch (message) {
     case 9:
-        return 0x100;
+        return cUIThing::kDEFAULTFRAMEJUMP;
     case 5: {
         int rider;
         switch (menu->mScrollItemCurrent) {
@@ -1313,7 +1313,7 @@ int cFEStateOptionsController::onWidgetMenu(cUIMenu* menu, unsigned int message,
         break;
     }
     case 6:
-        return 0;
+        return cUIThing::kDONOTHING;
     }
     return defaultWidgetMenuResult();
 }
@@ -1587,9 +1587,9 @@ INCLUDE_ASM("fe/festateoptions", onWidgetMenu__23cFEStateOptionsSaveLoadP7cUIMen
 int cFEStateOptionsSaveLoad::onWidgetMenu(cUIMenu* menu, unsigned int message, unsigned int index)
 {
     switch (message) {
-    case 8:
-    case 9:
-        return 0x100;
+    case cUIMenu::kONOPTION:
+    case cUIMenu::kONMISC:
+        return cUIThing::kDEFAULTFRAMEJUMP;
     }
     return defaultWidgetMenuResult();
 }
@@ -1651,7 +1651,7 @@ void cFEStateOptionsSaveLoad::onWidgetEvent(cUIThing* widget, unsigned int event
         return;
     }
     switch (event) {
-    case 5: {
+    case cUIState::kONNEXT: {
         unsigned int action = widget->getMiscData();
         widget->setMiscData(3);
         if (action == 3) {
@@ -1673,7 +1673,7 @@ void cFEStateOptionsSaveLoad::onWidgetEvent(cUIThing* widget, unsigned int event
         }
         break;
     }
-    case 6: {
+    case cUIState::kONPREV: {
         cUIState* prev = getEngine()->getCustomInterface()->getPrevState(this, widget->getMiscData());
         if (prev != 0) {
             getEngine()->getStateStack()->push(prev);
@@ -1772,16 +1772,16 @@ int cFEStateOptionsDeviceSelect::onWidgetMenu(cUIMenu* menu, unsigned int messag
 {
     cMCOverlayManager* manager = SSXApp->getMCManager();
     switch (message) {
-    case 8:
+    case cUIMenu::kONOPTION:
         if (mIsSaveScreen && manager->mpMemCard->IsUsable(manager->mSelectedDevice)) {
             break;
         }
-    case 6:
+    case cUIMenu::kONNEXT:
         if (manager->mpMemCard->IsUsable(manager->mSelectedDevice)) {
             break;
         }
-    case 9:
-        return 0x100;
+    case cUIMenu::kONMISC:
+        return cUIThing::kDEFAULTFRAMEJUMP;
     }
     return defaultWidgetMenuResult();
 }
@@ -1794,7 +1794,7 @@ void cFEStateOptionsDeviceSelect::onWidgetEvent(cUIThing* widget, unsigned int e
 {
     cMCOverlayManager* manager = SSXApp->getMCManager();
     switch (event) {
-    case 5:
+    case cUIState::kONNEXT:
         if (widget != 0 && !mIsProcessing) {
             mbChoseToSave = true;
             if (mScreenStatus == 3 && mMainButtonActive) {
@@ -1822,7 +1822,7 @@ void cFEStateOptionsDeviceSelect::onWidgetEvent(cUIThing* widget, unsigned int e
             }
         }
         break;
-    case 6: {
+    case cUIState::kONPREV: {
         mbChoseToSave = false;
         cMCOverlayManager* cancelManager = SSXApp->getMCManager();
         if (mIsProcessing != true && mState != 6) {
@@ -1834,7 +1834,7 @@ void cFEStateOptionsDeviceSelect::onWidgetEvent(cUIThing* widget, unsigned int e
         }
         break;
     }
-    case 7:
+    case cUIState::kONOPTION:
         if (mIsProcessing != true && mState != 6 && mIsSaveScreen) {
             cMCOverlayManager* deleteManager = SSXApp->getMCManager();
             if (deleteManager->mpMemCard->IsUsable(deleteManager->mSelectedDevice)) {

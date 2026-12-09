@@ -23,10 +23,10 @@ public:
     float getGateAnticipate() const { return GateAnticipate; }
     // PSP names.
     enum eGateState {
-        GS_GateRock = 0,
-        GS_GateLaunch = 1,
-        GS_Sit = 2,
-        GS_GetupFromSit = 3,
+        kGS_GateRock = 0,
+        kGS_GateLaunch = 1,
+        kGS_Sit = 2,
+        kGS_GetupFromSit = 3,
     };
 
     /* 0x00 */ eGateState GateState;
@@ -48,8 +48,8 @@ public:
     bool isLaunchAllowed();
     bool isForceLaunch();
     void doSit(const tGateCmd& cmd);
-    void setGateRock() { GateState = GS_GateRock; }
-    void setIsSitting() { GateState = GS_Sit; } // PSP name
+    void setGateRock() { GateState = kGS_GateRock; }
+    void setIsSitting() { GateState = kGS_Sit; } // PSP name
     void writeToReplayFrame(cReplayFramePtr* frame);
     void readFromReplayFrame(cReplayFramePtr* frame);
 };

@@ -52,7 +52,7 @@ void cUnknownOVState473248::onCreateScreen()
     }
     cUIScrollBar* slider = static_cast<cUIScrollBar*>(
         mpScreen->getObjectByHashName(GetHashValue32("AgreementSlider")));
-    slider->setOrientation(cUIThing::kOrientation_Vertical);
+    slider->setOrientation(cUIThing::kORIENTATION_VERTICAL);
     cUIThing* up = mpScreen->getObjectByHashName(GetHashValue32("ChatUpArrow"));
     cUIThing* down = mpScreen->getObjectByHashName(GetHashValue32("ChatDownArrow"));
     cUIThing* outline = mpScreen->getObjectByHashName(GetHashValue32("slideroutline2"));
@@ -131,7 +131,7 @@ void cUnknownOVState473248::onUpdate()
         bool closed = comm->mPauseTimeout == 0 || comm->mOverlayTimeout == 0;
         if (closed) {
             getEngine()->getStateStack()->func_0039F698();
-            setMode(7);
+            setMode(cUIState::kLOSEFOCUS);
             setPendingDelete(true);
         }
     }
@@ -161,21 +161,21 @@ void cUnknownOVState473248::onWidgetEvent(cUIThing* widget, unsigned int event)
         return;
     }
     switch (event) {
-    case 6:
+    case cUIState::kONPREV:
         if (!mpKeyboard) {
             getEngine()->getStateStack()->pop(1);
-            setMode(7);
+            setMode(cUIState::kLOSEFOCUS);
             setPendingDelete(true);
         }
         break;
-    case 5:
+    case cUIState::kONNEXT:
         if (!mpKeyboard) {
             func_00210F40(0, "", "", false, 0, 0x3D);
             mpKeyboard->setIncludeKey(static_cast<eScreenFullKeyboard>(0x4B), true,
                                                                    static_cast<eKeyStateType>(2));
         }
         break;
-    case 0xD: {
+    case cUIState::kONKEYBOARDEND: {
         if (cGameComm::mGameComm->func_00258160(mszChatText, 0x41)) {
             func_00210BD8(mszChatText, false);
         }

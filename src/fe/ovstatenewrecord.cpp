@@ -768,10 +768,10 @@ INCLUDE_ASM("fe/ovstatenewrecord", onWidgetMenu__21cUnknownOVState4725C8P7cUIMen
 #ifdef SKIP_ASM
 int cUnknownOVState4725C8::onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int index)
 {
-    if (event == 6) {
-        return 0x101;
+    if (event == cUIMenu::kONNEXT) {
+        return cUIThing::kDODEFAULT;
     }
-    return 0;
+    return cUIThing::kDONOTHING;
 }
 #endif
 
@@ -780,7 +780,7 @@ INCLUDE_ASM("fe/ovstatenewrecord", onWidgetEvent__21cUnknownOVState4725C8P8cUITh
 // Event 5 closes the screen and the overlay.
 void cUnknownOVState4725C8::onWidgetEvent(cUIThing* thing, unsigned int event)
 {
-    if (thing && event == 5) {
+    if (thing && event == cUIState::kONNEXT) {
         cOVStateManager::mStatus = kOVSTATUS_PURGENORMAL;
         SSXApp->getGame()->getCurrentStateInstance()->overlayDone();
         cAudioInterface::bxAudio()->func_002872A8();

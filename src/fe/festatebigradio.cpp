@@ -327,7 +327,7 @@ void cFEStateAudioOptions::onWidgetEvent(cUIThing* widget, unsigned int event)
                 cFEStateRequestLine* state =
                     new ("cFEStateRequestLine", 0, 0) cFEStateRequestLine(getEngine(), mUserNum, mInStore);
                 if (SSXApp->InGame()) {
-                    state->setMode(1);
+                    state->setMode(cUIState::kPENDINGNEXT);
                     getEngine()->getStateStack()->pushSpecial(state, false, false);
                 } else {
                     getEngine()->getStateStack()->push(state);
@@ -423,20 +423,20 @@ INCLUDE_ASM("fe/festatebigradio", onWidgetMenu__20cFEStateAudioOptionsP7cUIMenuU
 // the store); events 8 and 9 return 0.
 int cFEStateAudioOptions::onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int index)
 {
-    if (event == 6 && (index == 2 || index == 3 || index == 4)) {
+    if (event == cUIMenu::kONNEXT && (index == 2 || index == 3 || index == 4)) {
         if (index == 2 && !mCreatedRequestList) {
-            return 0x10;
+            return cUIThing::kERRORSOUND;
         }
         if (index == 3 && !mCreatedRequestList) {
-            return 0x10;
+            return cUIThing::kERRORSOUND;
         }
         if (index == 4 && !isInStore() && !mCreatedRequestList) {
-            return 0x10;
+            return cUIThing::kERRORSOUND;
         }
-    } else if (event == 8 || event == 9) {
-        return 0;
+    } else if (event == cUIMenu::kONOPTION || event == cUIMenu::kONMISC) {
+        return cUIThing::kDONOTHING;
     }
-    return 0x101;
+    return cUIThing::kDODEFAULT;
 }
 #endif
 
@@ -676,7 +676,7 @@ void cFEStateRequestLine::onWidgetEvent(cUIThing* widget, unsigned int event)
         return;
     }
     switch (event) {
-    case 5: {
+    case cUIState::kONNEXT: {
         if (mFirstVisibleSong + widget->getMiscData() >= mNumSongs) {
             return;
         }
@@ -699,7 +699,7 @@ void cFEStateRequestLine::onWidgetEvent(cUIThing* widget, unsigned int event)
         updateButtonsText(song);
         break;
     }
-    case 6: {
+    case cUIState::kONPREV: {
         cBERewardInterface* reward = static_cast<cBERewardInterface*>(cBE::getBE()->getInterface(kInt_Reward));
         reward->setPlayList(mUserNum, mCharID, mPlaylist);
         reward->setOwnedSongList(mUserNum, mCharID, mOwnedSong);
@@ -718,7 +718,7 @@ void cFEStateRequestLine::onWidgetEvent(cUIThing* widget, unsigned int event)
         }
         break;
     }
-    case 1: {
+    case cUIState::kONGAINFOCUS: {
         int song = mSongOrder[mFirstVisibleSong + widget->getMiscData()];
         updateHilightedSongInfo(song);
         updateHelpText(song);
@@ -735,28 +735,28 @@ INCLUDE_ASM("fe/festatebigradio", onWidgetMenu__19cFEStateRequestLineP7cUIMenuUi
 int cFEStateRequestLine::onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int index)
 {
     switch (event) {
-    case 6: {
+    case cUIMenu::kONNEXT: {
         int song = mSongOrder[mFirstVisibleSong + index];
         if (isOnlySongInPlaylist(song)) {
             if (mInStore && !isSongOwned(song)) {
-                return 0x101;
+                return cUIThing::kDODEFAULT;
             }
-            return 0x10;
+            return cUIThing::kERRORSOUND;
         }
         if ((!mInStore && !isSongOwned(song))
             || (mInStore && mMoney < getSongCost(song) && getNumOwnedSongs() >= 6)) {
-            return 0x10;
+            return cUIThing::kERRORSOUND;
         }
-        return 0x101;
+        return cUIThing::kDODEFAULT;
     }
-    case 9:
-        return 0;
-    case 8:
+    case cUIMenu::kONMISC:
+        return cUIThing::kDONOTHING;
+    case cUIMenu::kONOPTION:
         if (mFirstVisibleSong + static_cast<int>(index) < mNumSongs) {
             int song = mSongOrder[mFirstVisibleSong + index];
             if (SSXApp->InGame()) {
                 if (!isSongOwned(song)) {
-                    return 0x10;
+                    return cUIThing::kERRORSOUND;
                 }
                 cAudioInterface::bxAudio()->CurrentSong = song;
                 cAudioInterface::bxAudio()->func_0028CF98(0, 0, -1, 1);
@@ -766,12 +766,12 @@ int cFEStateRequestLine::onWidgetMenu(cUIMenu* menu, unsigned int event, unsigne
             }
         }
         break;
-    case 4:
+    case cUIMenu::kSCROLLUPDATE:
         mFirstVisibleSong = index;
         updatePlayList();
         break;
     }
-    return 0x101;
+    return cUIThing::kDODEFAULT;
 }
 #endif
 

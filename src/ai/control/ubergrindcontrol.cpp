@@ -45,7 +45,7 @@ void cUberGrindControl::gainFocus(eControlState prev)
     }
     flagEventBoostPowerUp(RiderMetrix->evUberGrindStart(anims.GrindName, RailslideMode), 1);
     RailslideMode = kRSM_FS;
-    GrindState = 0;
+    GrindState = kGS_Locked;
     verifyRailslideModeDEBUG();
     RiderAnim->blendOutAll(static_cast<tAIAnimSequencerID>(1), 0.33f);
     RiderAnim->blendOutAll(static_cast<tAIAnimSequencerID>(0), 0.33f);
@@ -63,7 +63,7 @@ void cUberGrindControl::update(const tUberGrindCmd& cmd)
     }
     const tBEUberGrindAnim& anims = kUberGrindAnim[CurrentGrind];
     if (checkRailBoardCollisions()) {
-        if (GrindState == 1) {
+        if (GrindState == kGS_Hold) {
             RiderAnim->play(anims.LandAnim, false, -1.0f);
         }
         return;
@@ -71,19 +71,19 @@ void cUberGrindControl::update(const tUberGrindCmd& cmd)
     setupBoostWarp(cmd.BoostHeld, cmd.BoostPressed);
     setupRailBalance(cmd.getRailBalance());
     setupCrouchBrake(0.0f, 0.0f);
-    if (GrindState == 0) {
+    if (GrindState == kGS_Locked) {
         AnimRailBalance.RateSlide(0.0f, 3.5f * (1.0f / 60.0f));
         if (RiderAnim->isCurrentAnimEndFlag(kSEQR_Body)) {
             RiderAnim->play(anims.CycleAnim, false, -1.0f);
             RiderAnim->getCurrentAnimSequence(kSEQR_Body)->setTimeScale(1.0f);
-            GrindState = 1;
+            GrindState = kGS_Hold;
         }
     }
-    if (GrindState == 1) {
+    if (GrindState == kGS_Hold) {
         if (cmd.UberGrindID != CurrentGrind || getMotionState() == MS_Ground) {
             RiderAnim->play(anims.OutOfAnim, false, -1.0f);
             RiderAnim->getCurrentAnimSequence(kSEQR_Body)->setTimeScale(1.0f);
-            GrindState = 2;
+            GrindState = kGS_Over;
         } else if (RiderAnim->getCurrentAnimID(kSEQR_Body) != anims.LandAnim
                    || RiderAnim->isCurrentAnimEndFlag(kSEQR_Body)) {
             if (getMotionState() != MS_Railslide) {
@@ -98,7 +98,7 @@ void cUberGrindControl::update(const tUberGrindCmd& cmd)
             }
         }
     }
-    if (GrindState == 2) {
+    if (GrindState == kGS_Over) {
         AnimRailBalance.RateSlide(0.0f, 3.5f * (1.0f / 60.0f));
         if (RiderAnim->getCurrentAnimCategory(kSEQR_Body) != kANCAT_UberGrind
             || RiderAnim->isCurrentAnimEndFlag(kSEQR_Body)

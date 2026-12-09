@@ -209,7 +209,7 @@ void cOVState_SAVEREPLAY::onWidgetEvent(cUIThing* widget, unsigned int event)
         return;
     }
     switch (event) {
-    case 5:
+    case cUIState::kONNEXT:
         if (mState != 6) {
             cMCOverlayManager* manager = SSXApp->getMCManager();
             if (mScreenStatus == 3) {
@@ -227,7 +227,7 @@ void cOVState_SAVEREPLAY::onWidgetEvent(cUIThing* widget, unsigned int event)
             }
         }
         break;
-    case 6: {
+    case cUIState::kONPREV: {
         cMCOverlayManager* manager = SSXApp->getMCManager();
         if (mIsProcessing != true && mState != 6) {
             mIsCancelPressed = true;
@@ -238,7 +238,7 @@ void cOVState_SAVEREPLAY::onWidgetEvent(cUIThing* widget, unsigned int event)
         }
         break;
     }
-    case 7:
+    case cUIState::kONOPTION:
         if (mState != 6) {
             cMCOverlayManager* manager = SSXApp->getMCManager();
             if (manager->mpMemCard->IsUsable(manager->mSelectedDevice)) {
@@ -456,7 +456,7 @@ void cOVState_SAVEOPTIONS::onWidgetEvent(cUIThing* widget, unsigned int event)
         return;
     }
     switch (event) {
-    case 5:
+    case cUIState::kONNEXT:
         if (mState != 6) {
             cMCOverlayManager* manager = SSXApp->getMCManager();
             int status = mScreenStatus;
@@ -470,7 +470,7 @@ void cOVState_SAVEOPTIONS::onWidgetEvent(cUIThing* widget, unsigned int event)
             }
         }
         break;
-    case 6: {
+    case cUIState::kONPREV: {
         cMCOverlayManager* manager = SSXApp->getMCManager();
         if (mIsProcessing != true && mState != 6) {
             mIsCancelPressed = true;
@@ -481,7 +481,7 @@ void cOVState_SAVEOPTIONS::onWidgetEvent(cUIThing* widget, unsigned int event)
         }
         break;
     }
-    case 7:
+    case cUIState::kONOPTION:
         if (mState != 6) {
             cMCOverlayManager* manager = SSXApp->getMCManager();
             if (manager->mpMemCard->IsUsable(manager->mSelectedDevice)) {

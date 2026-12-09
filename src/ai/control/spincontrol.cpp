@@ -42,7 +42,7 @@ void cSpinControl::gainFocus(eControlState prev)
     NullFlipSpinInputSec = 0.0f;
 
     if (PrewindSpin.Value != 0.0f || PrewindFlip.Value != 0.0f) {
-        SpinState = 0;
+        SpinState = kSS_Into;
         float absSpin = EA::Math::fAbs(PrewindSpin.Value);
         float absFlip = EA::Math::fAbs(PrewindFlip.Value);
         float prewind = absFlip < absSpin ? absSpin : absFlip;
@@ -58,10 +58,10 @@ void cSpinControl::gainFocus(eControlState prev)
                            ->getSpinAttrib(AIIndex, mForcedAttribLevel);
         float speed = (attrib * 0.50025916f + 1.0f) * (FlipAngVel >? SpinAngVel) * 0.1428493f;
         RiderAnim->getCurrentAnimSequence(static_cast<tAIAnimSequencerID>(2))->setTimeScale(speed);
-        AirAdjState = 1;
+        AirAdjState = kAS_Spin;
     } else {
-        AirAdjState = 0;
-        SpinState = 3;
+        AirAdjState = kAS_AirAdj;
+        SpinState = kSS_None;
     }
 }
 #endif

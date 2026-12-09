@@ -298,11 +298,11 @@ INCLUDE_ASM("fe/ovstatepause", onWidgetMenu__21cOVTemplate_PauseMenuP7cUIMenuUiU
 int cOVTemplate_PauseMenu::onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int item)
 {
     switch (event) {
-    case 8:
-    case 9:
-        return 0x100;
-    case 6:
-        return 0;
+    case cUIMenu::kONOPTION:
+    case cUIMenu::kONMISC:
+        return cUIThing::kDEFAULTFRAMEJUMP;
+    case cUIMenu::kONNEXT:
+        return cUIThing::kDONOTHING;
     }
     return defaultWidgetMenuResult();
 }
@@ -766,7 +766,7 @@ void cOVState_PAUSE_OPTIONS::onWidgetEvent(cUIThing* widget, unsigned int event)
             cUIEngine* ui = SSXApp->getGame()->getUI();
             cOVState_PROFILE* profile = new ("Save Profile", 0x100, 0)
                 cOVState_PROFILE(getEngine(), mCurrentCtrl, static_cast<tOVStateEnum>(0x2A));
-            profile->setMode(1);
+            profile->setMode(cUIState::kPENDINGNEXT);
             ui->mStateStack.pushSpecial(profile, false, false);
         }
         break;
@@ -844,13 +844,13 @@ INCLUDE_ASM("fe/ovstatepause", onWidgetMenu__22cOVState_PAUSE_OPTIONSP7cUIMenuUi
 int cOVState_PAUSE_OPTIONS::onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int item)
 {
     switch (event) {
-    case 6:
+    case cUIMenu::kONNEXT:
         if (static_cast<cUIThing*>(menu->mList.getByIndex(item))->getHashName() == GetHashValue32("save")) {
             break;
         }
-    case 8:
-    case 9:
-        return 0x100;
+    case cUIMenu::kONOPTION:
+    case cUIMenu::kONMISC:
+        return cUIThing::kDEFAULTFRAMEJUMP;
     }
     return defaultWidgetMenuResult();
 }
@@ -1028,10 +1028,10 @@ void cOVState_PAUSE_ONLINE_ERROR::onWidgetEvent(cUIThing* widget, unsigned int e
 {
     if (widget) {
         switch (event) {
-        case 5:
+        case cUIState::kONNEXT:
             doContinueCancel(widget, event);
             break;
-        case 1:
+        case cUIState::kONGAINFOCUS:
             if (widget->getHashName() == GetHashValue32("Text_CancelGame")) {
                 setCancelHighLight(true);
                 setContinueHighLight(false);
@@ -1082,7 +1082,7 @@ INCLUDE_ASM("fe/ovstatepause", doContinueCancel__27cOVState_PAUSE_ONLINE_ERRORP8
 void cOVState_PAUSE_ONLINE_ERROR::doContinueCancel(cUIThing* widget, unsigned int event)
 {
     getEngine()->getStateStack()->pop(1);
-    setMode(7);
+    setMode(cUIState::kLOSEFOCUS);
     setPendingDelete(true);
     switch (widget->getMiscData()) {
     case 4:

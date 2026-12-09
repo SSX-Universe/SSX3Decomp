@@ -259,7 +259,7 @@ void cFEStateRuleSelect::onCreateScreen()
     char rowName[3] = "0b";
     char labelName[2] = "0";
     for (signed char i = 0; i < 11; i++) {
-        mpScreen->getObjectByHashName(GetHashValue32(rowName))->setOrientation(cUIThing::kOrientation_Horizontal);
+        mpScreen->getObjectByHashName(GetHashValue32(rowName))->setOrientation(cUIThing::kORIENTATION_HORIZONTAL);
         cUIThing* label = mpScreen->getObjectByHashName(GetHashValue32(labelName));
         if (i >= numRules) {
             label->setVisible(false);
@@ -289,7 +289,7 @@ void cFEStateRuleSelect::onWidgetEvent(cUIThing* widget, unsigned int event)
 {
     if (widget) {
         switch (event) {
-        case 5: {
+        case cUIState::kONNEXT: {
             cUIPair* pair = static_cast<cUIPair*>(widget);
             if (pair->mpWidget->getMiscData() == 0) {
                 cUIState* next = getEngine()->getCustomInterface()->getNextState(this, widget->getMiscData());
@@ -299,7 +299,7 @@ void cFEStateRuleSelect::onWidgetEvent(cUIThing* widget, unsigned int event)
             }
             break;
         }
-        case 6: {
+        case cUIState::kONPREV: {
             cUIState* previous = getEngine()->getCustomInterface()->getPrevState(this, widget->getMiscData());
             if (previous) {
                 getEngine()->getStateStack()->push(previous);
@@ -307,16 +307,16 @@ void cFEStateRuleSelect::onWidgetEvent(cUIThing* widget, unsigned int event)
             MEM_fill(&cBERules::mRules, 0, sizeof(cBERules::mRules));
             break;
         }
-        case 9: {
+        case cUIState::kONCHANGE: {
             cUIListBox* listBox = static_cast<cUIListBox*>(widget);
             int rule = listBox->getMiscData();
             updateBE(rule, reinterpret_cast<int>(listBox->getCurrentEntryData()));
             checkConflictForMenu(listBox);
             break;
         }
-        case 7: {
+        case cUIState::kONOPTION: {
             cFEStateOptions* options = new ("FEOptions", 0x100, 0) cFEStateOptions(getEngine(), true);
-            options->setMode(1);
+            options->setMode(cUIState::kPENDINGNEXT);
             getEngine()->getStateStack()->pushSpecial(options, false, false);
             break;
         }
@@ -338,9 +338,9 @@ INCLUDE_ASM("fe/festateruleselect", onWidgetMenu__18cFEStateRuleSelectP7cUIMenuU
 int cFEStateRuleSelect::onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int item)
 {
     switch (event) {
-    case 9:
-        return 0x100;
-    case 1: {
+    case cUIMenu::kONMISC:
+        return cUIThing::kDEFAULTFRAMEJUMP;
+    case cUIMenu::kISHIGHLIGHTABLE: {
         bool changed = false;
         int rule = mpGameEventMapping[item];
         cUIThing* left = mpScreen->getObjectByHashName(GetHashValue32("arrw_left"));
@@ -380,11 +380,11 @@ int cFEStateRuleSelect::onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned
         }
         return enabled;
     }
-    case 4:
+    case cUIMenu::kSCROLLUPDATE:
         setupMenu(static_cast<signed char>(item));
         break;
     }
-    return 0x101;
+    return cUIThing::kDODEFAULT;
 }
 #endif
 
@@ -989,7 +989,7 @@ void cFEStateBraggingRights::onWidgetCreate(cUIThing* widget)
                     cUIListBox* listBox = static_cast<cUIListBox*>(widget);
                     menuCtrl.mpListBox[row] = listBox;
                     listBox->setMiscData(player);
-                    listBox->setOrientation(cUIThing::kOrientation_Horizontal);
+                    listBox->setOrientation(cUIThing::kORIENTATION_HORIZONTAL);
                     listBox->setUseStaticColour(true);
                 }
             }
@@ -1018,7 +1018,7 @@ void cFEStateBraggingRights::onWidgetEvent(cUIThing* widget, unsigned int event)
 {
     int player;
     switch (event) {
-    case 5: {
+    case cUIState::kONNEXT: {
         cUIListBox* listBox = static_cast<cUIListBox*>(widget);
         int i = 0;
         do {
@@ -1042,7 +1042,7 @@ void cFEStateBraggingRights::onWidgetEvent(cUIThing* widget, unsigned int event)
         }
         break;
     }
-    case 6: {
+    case cUIState::kONPREV: {
         bool online = D_004A1A70 == 1;
         if (online) {
             cScreenPopup* popup = createPopup();
@@ -1062,19 +1062,19 @@ void cFEStateBraggingRights::onWidgetEvent(cUIThing* widget, unsigned int event)
         }
         break;
     }
-    case 1:
-    case 2:
+    case cUIState::kONGAINFOCUS:
+    case cUIState::kONLOSEFOCUS:
         player = widget->getMiscData();
         mMenuCtrl[player].func_001927B0();
         break;
-    case 7: {
+    case cUIState::kONOPTION: {
         bool online = D_004A1A70 == 1;
         if (online) {
             cFEStateNet::onWidgetEvent(widget, event);
         }
         break;
     }
-    case 9: {
+    case cUIState::kONCHANGE: {
         cUIListBox* listBox = static_cast<cUIListBox*>(widget);
         bool online = D_004A1A70 == 1;
         if (online) {
@@ -1141,30 +1141,30 @@ int cFEStateBraggingRights::onWidgetMenu(cUIMenu* menu, unsigned int event, unsi
         }
     }
     switch (event) {
-    case 8:
-    case 9:
-        return 0x100;
-    case 5: {
+    case cUIMenu::kONOPTION:
+    case cUIMenu::kONMISC:
+        return cUIThing::kDEFAULTFRAMEJUMP;
+    case cUIMenu::kSCROLLCHANGE: {
         bool online = D_004A1A70 == 1;
         if (online && first) {
             cSetupMan::mSetupMan->func_00265458(menu->mScrollItemCurrent);
         }
         menuCtrl->func_001927B0();
-        return 0x101;
+        return cUIThing::kDODEFAULT;
     }
-    case 6:
+    case cUIMenu::kONNEXT:
         if (!mMenuCtrl[0].mbConfirmed || !mMenuCtrl[1].mbConfirmed) {
-            return 1;
+            return cUIThing::kDEFAULTSOUND;
         }
-        return 0x101;
-    case 7: {
+        return cUIThing::kDODEFAULT;
+    case cUIMenu::kONPREVIOUS: {
         bool online = D_004A1A70 == 1;
         if (online) {
-            return 0;
+            return cUIThing::kDONOTHING;
         }
     }
     default:
-        return 0x101;
+        return cUIThing::kDODEFAULT;
     }
 }
 #endif

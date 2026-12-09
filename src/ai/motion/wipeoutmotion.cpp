@@ -48,9 +48,9 @@ void cWipeoutMotion::gainFocus(eMotionState prev)
     BoardIntersectBox.MaxPoint = Orientation.P;
     if (prev == MS_Ground) {
         Velocity -= GroundNormal * (Velocity * GroundNormal);
-        WipeoutMotionState = 0;
+        WipeoutMotionState = kWMS_Ground;
     } else {
-        WipeoutMotionState = 1;
+        WipeoutMotionState = kWMS_Air;
         AirPredictor->startLaunchIntoAir(Orientation.P, Velocity, 3333.3335f);
     }
     ForceNaturalAir = false;
@@ -67,7 +67,7 @@ void cWipeoutMotion::func_00136D40(const t4Vector& velocity, const t4Vector& ang
     UseBoardOrientation = true;
     BoardAngVelocity = angVelocity;
     BoardVelocity = velocity;
-    if (WipeoutMotionState == 0) {
+    if (WipeoutMotionState == kWMS_Ground) {
         BoardVelocity -= GroundNormal * (GroundNormal * velocity);
     }
 }
@@ -79,7 +79,7 @@ void cWipeoutMotion::throwRider(const t4Vector& velocity, const t4Vector& angVel
 {
     RiderAngVelocity = angVelocity;
     Velocity = velocity;
-    if (WipeoutMotionState == 0) {
+    if (WipeoutMotionState == kWMS_Ground) {
         Velocity -= GroundNormal * (GroundNormal * velocity);
     } else {
         AirPredictor->startLaunchIntoAir(Orientation.P, Velocity, 3333.3335f); // kph2cps(120) in the PSP build
@@ -93,7 +93,7 @@ INCLUDE_ASM("ai/motion/wipeoutmotion", step__14cWipeoutMotion);
 void cWipeoutMotion::step()
 {
     func_00136F30();
-    if (WipeoutMotionState == 0) {
+    if (WipeoutMotionState == kWMS_Ground) {
         stepGroundMotion();
     } else {
         stepAirMotion();
@@ -106,7 +106,7 @@ INCLUDE_ASM("ai/motion/wipeoutmotion", resolve__14cWipeoutMotion);
 void cWipeoutMotion::resolve()
 {
     func_00137138();
-    if (WipeoutMotionState == 0) {
+    if (WipeoutMotionState == kWMS_Ground) {
         resolveGroundMotion();
     } else {
         resolveAirMotion();
@@ -291,7 +291,7 @@ void cWipeoutMotion::resolveAirMotion()
             if (below < 0.0f) {
                 moveFromCollision(ground.Inorm * -below);
             }
-            WipeoutMotionState = 0;
+            WipeoutMotionState = kWMS_Ground;
         } else {
             t4Vector out = 1.1f * info.Inorm * depth;
             moveFromCollision(out);
@@ -442,7 +442,7 @@ void cWipeoutMotion::resolveGroundMotion()
     checkOpponentCollisions();
     if (ForceNaturalAir) {
         ForceNaturalAir = false;
-        WipeoutMotionState = 1;
+        WipeoutMotionState = kWMS_Air;
     }
     if (~Velocity < 50.0f) {
         Velocity = t4Vector::Zero;

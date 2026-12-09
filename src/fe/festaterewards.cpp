@@ -1845,12 +1845,12 @@ INCLUDE_ASM("fe/festaterewards", onWidgetMenu__21cFEStatePreviewRewardP7cUIMenuU
 int cFEStatePreviewReward::onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int arg)
 {
     switch (event) {
-    case 6:
-    case 8:
-    case 9:
-        return 0x100;
+    case cUIMenu::kONNEXT:
+    case cUIMenu::kONOPTION:
+    case cUIMenu::kONMISC:
+        return cUIThing::kDEFAULTFRAMEJUMP;
     }
-    return 0x101;
+    return cUIThing::kDODEFAULT;
 }
 #endif
 
@@ -2315,7 +2315,7 @@ int cFEStateMountainRoom::onWidgetMenu(cUIMenu* menu, unsigned int event, unsign
         if (event < 8) {
             result = 0x101;
         } else {
-            return 0x100;
+            return cUIThing::kDEFAULTFRAMEJUMP;
         }
     }
     return result;
@@ -2621,7 +2621,7 @@ void cFEStatePeakRoom::onWidgetEvent(cUIThing* widget, unsigned int event)
         return;
     }
     switch (event) {
-    case 5: {
+    case cUIState::kONNEXT: {
         cBERewardInterface* reward = static_cast<cBERewardInterface*>(cBE::getBE()->getInterface(kInt_Reward));
         if (reward->isTrophyOwned(mUserNum, mCharID, mPeakNum, widget->getMiscData())) {
             cUIState* state =
@@ -2630,7 +2630,7 @@ void cFEStatePeakRoom::onWidgetEvent(cUIThing* widget, unsigned int event)
         }
         break;
     }
-    case 6: {
+    case cUIState::kONPREV: {
         int id = (mPeakNum << 16) | widget->getMiscData();
         for (int i = 0; i < 4; i++) {
             if (mpTrophyIcons[i]) {
@@ -2643,7 +2643,7 @@ void cFEStatePeakRoom::onWidgetEvent(cUIThing* widget, unsigned int event)
         }
         break;
     }
-    case 1:
+    case cUIState::kONGAINFOCUS:
         updateHelpText(widget->getMiscData());
         updateMedalsList(widget->getMiscData());
         break;
@@ -2657,19 +2657,19 @@ INCLUDE_ASM("fe/festaterewards", onWidgetMenu__16cFEStatePeakRoomP7cUIMenuUiUi);
 int cFEStatePeakRoom::onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int arg)
 {
     switch (event) {
-    case 8:
-    case 9:
-        return 0x100;
-    case 6: {
+    case cUIMenu::kONOPTION:
+    case cUIMenu::kONMISC:
+        return cUIThing::kDEFAULTFRAMEJUMP;
+    case cUIMenu::kONNEXT: {
         cBERewardInterface* reward = static_cast<cBERewardInterface*>(cBE::getBE()->getInterface(kInt_Reward));
         cUIThing* item = static_cast<cUIThing*>(menu->mList.getByIndex(arg));
         if (!reward->isTrophyOwned(mUserNum, mCharID, mPeakNum, item->getMiscData())) {
-            return 0x10;
+            return cUIThing::kERRORSOUND;
         }
         break;
     }
     }
-    return 0x101;
+    return cUIThing::kDODEFAULT;
 }
 #endif
 
@@ -2830,12 +2830,12 @@ INCLUDE_ASM("fe/festaterewards", onWidgetMenu__18cFEStateTrophyRoomP7cUIMenuUiUi
 int cFEStateTrophyRoom::onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int arg)
 {
     switch (event) {
-    case 6:
-    case 8:
-    case 9:
-        return 0x100;
+    case cUIMenu::kONNEXT:
+    case cUIMenu::kONOPTION:
+    case cUIMenu::kONMISC:
+        return cUIThing::kDEFAULTFRAMEJUMP;
     }
-    return 0x101;
+    return cUIThing::kDODEFAULT;
 }
 #endif
 
@@ -2847,7 +2847,7 @@ void cFEStateTrophyRoom::onWidgetEvent(cUIThing* widget, unsigned int event)
         return;
     }
     switch (event) {
-    case 6: {
+    case cUIState::kONPREV: {
         if (mpBigIcon) {
             mpBigIcon->setVisible(false);
         }
@@ -2857,7 +2857,7 @@ void cFEStateTrophyRoom::onWidgetEvent(cUIThing* widget, unsigned int event)
         }
         break;
     }
-    case 1:
+    case cUIState::kONGAINFOCUS:
         mCurSelection = widget->getMiscData();
         updateBigArt(widget->getMiscData());
         updateStats(widget->getMiscData());
@@ -3191,14 +3191,14 @@ void cFEStateRewardsRoom::onWidgetEvent(cUIThing* widget, unsigned int event)
         return;
     }
     switch (event) {
-    case 1: // retail tests below 5 separately, so there is an empty lower case
+    case cUIState::kONGAINFOCUS: // retail tests below 5 separately, so there is an empty lower case
         break;
-    case 5: {
+    case cUIState::kONNEXT: {
         cUIState* next = getEngine()->getCustomInterface()->getNextState(this, widget->getMiscData());
         getEngine()->getStateStack()->push(next);
         break;
     }
-    case 6: {
+    case cUIState::kONPREV: {
         cUIState* prev = getEngine()->getCustomInterface()->getPrevState(this, widget->getMiscData());
         if (prev != 0) {
             getEngine()->getStateStack()->push(prev);
@@ -3218,7 +3218,7 @@ int cFEStateRewardsRoom::onWidgetMenu(cUIMenu* menu, unsigned int event, unsigne
         if (event < 8) {
             result = 0x101;
         } else {
-            return 0x100;
+            return cUIThing::kDEFAULTFRAMEJUMP;
         }
     }
     return result;

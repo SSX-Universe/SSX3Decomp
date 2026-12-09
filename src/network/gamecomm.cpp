@@ -559,7 +559,7 @@ void cGameComm::updateDisplayError()
         return;
     }
     cUIState* state = ui->getStateStack()->getCurrentState();
-    if (state != 0 && state->getMode() != 5) {
+    if (state != 0 && state->getMode() != cUIState::kUPDATE) {
         return;
     }
     if (--mDisplayError <= 0) {

@@ -109,7 +109,7 @@ INCLUDE_ASM("visualfx/boardtrailfx", shouldPlow__13cBoardTrailFX);
 bool cBoardTrailFX::shouldPlow()
 {
     if (getMotionState() == MS_Wipeout) {
-        if (RiderHandler->getWipeoutMotionState() != 0) {
+        if (RiderHandler->getWipeoutMotionState() != cWipeoutMotionState::kWMS_Ground) {
             return false;
         }
     } else if (getMotionState() != 0) {

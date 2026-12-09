@@ -14,6 +14,12 @@ struct tPose;
 // The wipeout's saved state (PSP names, 4-byte bool). Size 0x40.
 class cWipeoutMotionState {
 public:
+    // PSP names.
+    enum eWMotionState {
+        kWMS_Ground = 0,
+        kWMS_Air = 1,
+    };
+
     /* 0x00 */ int WipeoutMotionState; // eWMotionState in the PSP build
     /* 0x04 */ bool ForceNaturalAir;
     /* 0x10 */ t4Vector BoardVelocity;

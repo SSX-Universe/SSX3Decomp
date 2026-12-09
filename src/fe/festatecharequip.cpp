@@ -502,7 +502,7 @@ void cFEStateCharEquip::onWidgetEvent(cUIThing* widget, unsigned int event)
     if (!widget)
         return;
     switch (event) {
-    case 5:
+    case cUIState::kONNEXT:
         if (mpMenu) {
             int index = mpMenu->mScrollItemOffset + widget->getMiscData();
             if (index < mNumItems) {
@@ -542,7 +542,7 @@ void cFEStateCharEquip::onWidgetEvent(cUIThing* widget, unsigned int event)
             }
         }
         break;
-    case 6:
+    case cUIState::kONPREV:
         if (mCurrentStackPos > 0) {
             if (mFolderStack[mCurrentStackPos] == D_004A11E0)
                 mCameraState = 4;
@@ -558,7 +558,7 @@ void cFEStateCharEquip::onWidgetEvent(cUIThing* widget, unsigned int event)
                 getEngine()->getStateStack()->push(previous);
         }
         break;
-    case 1: {
+    case cUIState::kONGAINFOCUS: {
         bool equipping = mMode == 1;
         if (equipping)
             func_0019A4E8(true);
@@ -599,29 +599,29 @@ int cFEStateCharEquip::onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned 
 {
     int index = item;
     switch (event) {
-    case 2:
-    case 3:
+    case cUIMenu::kSCROLLUP:
+    case cUIMenu::kSCROLLDOWN:
         func_0019B618(0, 0);
-        return 1;
-    case 0:
+        return cUIThing::kDEFAULTSOUND;
+    case cUIMenu::kISSELECTABLE:
         if (index < mNumItems)
         {
             int flag = mItems[index]->mFlags & 4;
             return flag != 0;
         }
-        return 0;
-    case 1:
+        return cUIThing::kDONOTHING;
+    case cUIMenu::kISHIGHLIGHTABLE:
         if (index == 0 || mNumItems == 0 || index < mNumItems)
-            return 1;
-        return 0;
-    case 6: {
+            return cUIThing::kDEFAULTSOUND;
+        return cUIThing::kDONOTHING;
+    case cUIMenu::kONNEXT: {
         int selected = static_cast<unsigned char>(mpMenu->getSelectedIndex());
         if (selected < 0)
             return 0x110;
         if (selected < mNumItems) {
             tUnknownEquipItem* entry = mItems[selected];
             if (entry->mFlags & 0x20)
-                return 0x101;
+                return cUIThing::kDODEFAULT;
             bool equipping = mMode == 1;
             if (equipping) {
                 int cost = entry->mCost;
@@ -629,30 +629,30 @@ int cFEStateCharEquip::onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned 
                     cost *= 10;
                 // Both outcomes are accepted; retail still compares the price.
                 if (cost < mPrice)
-                    return 0x101;
+                    return cUIThing::kDODEFAULT;
                 break;
             }
             if (mRowWidth[selected - mpMenu->mScrollItemOffset] + mScrollValue <= D_004A18D8)
-                return 0x101;
+                return cUIThing::kDODEFAULT;
         }
         return 0x110;
     }
-    case 7:
+    case cUIMenu::kONPREVIOUS:
         if (mCurrentStackPos > 0) {
             mCurrentStackPos--;
-            return 1;
+            return cUIThing::kDEFAULTSOUND;
         }
         break;
-    case 8:
+    case cUIMenu::kONOPTION:
         if (mCanSwitchMode) {
             func_0019A3D0();
-            return 0x101;
+            return cUIThing::kDODEFAULT;
         }
-        return 0x100;
-    case 9:
-        return 0x100;
+        return cUIThing::kDEFAULTFRAMEJUMP;
+    case cUIMenu::kONMISC:
+        return cUIThing::kDEFAULTFRAMEJUMP;
     }
-    return 0x101;
+    return cUIThing::kDODEFAULT;
 }
 #endif
 

@@ -456,7 +456,7 @@ void cOVStateManager::triggerOverlay(tOVStateEnum state)
     if (state == 0x28) {
         overlay = new ("cOVStateOverlay", 0, 0) cUnknownOVState473248(ui, state);
     }
-    overlay->setMode(1);
+    overlay->setMode(cUIState::kPENDINGNEXT);
     ui->getStateStack()->pushSpecial(overlay, false, false);
 }
 #endif
@@ -887,7 +887,7 @@ INCLUDE_ASM("fe/ovstates", onWidgetMenu__18cOVTemplate_SimpleP7cUIMenuUiUi);
 #ifdef SKIP_ASM
 int cOVTemplate_Simple::onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int value)
 {
-    return event == 6 ? 0x101 : 0;
+    return event == cUIMenu::kONNEXT ? 0x101 : 0;
 }
 #endif
 
@@ -895,7 +895,7 @@ INCLUDE_ASM("fe/ovstates", onWidgetEvent__18cOVTemplate_SimpleP8cUIThingUi);
 #ifdef SKIP_ASM
 void cOVTemplate_Simple::onWidgetEvent(cUIThing* widget, unsigned int event)
 {
-    if (widget != 0 && event == 5) {
+    if (widget != 0 && event == cUIState::kONNEXT) {
         cOVStateManager::setStatus(kOVSTATUS_GOTONEXT);
     }
 }
@@ -977,9 +977,9 @@ INCLUDE_ASM("fe/ovstates", onWidgetMenu__18cOVTemplate_DialogP7cUIMenuUiUi);
 int cOVTemplate_Dialog::onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int value)
 {
     switch (event) {
-    case 8:
-    case 9:
-        return 0x100;
+    case cUIMenu::kONOPTION:
+    case cUIMenu::kONMISC:
+        return cUIThing::kDEFAULTFRAMEJUMP;
     }
     return defaultWidgetMenuResult();
 }
@@ -1066,7 +1066,7 @@ void cOVTemplate_Dialog::onWidgetEvent(cUIThing* widget, unsigned int event)
                 } else if (autoLoad) {
                     cUIEngine* ui = SSXApp->getGame()->getUI();
                     cOVState_AUTOSAVE* save = new ("Save Profile", 0x100, 0) cOVState_AUTOSAVE(getEngine(), 1);
-                    save->setMode(1);
+                    save->setMode(cUIState::kPENDINGNEXT);
                     ui->mStateStack.pushSpecial(save, false, false);
                 } else {
                     cOVStateManager::triggerOverlay(static_cast<tOVStateEnum>(0x26));
@@ -1111,7 +1111,7 @@ void cOVTemplate_Dialog::onWidgetEvent(cUIThing* widget, unsigned int event)
                 cUIEngine* ui = SSXApp->getGame()->getUI();
                 cOVState_PROFILE* profile = new ("Save Profile", 0x100, 0)
                     cOVState_PROFILE(getEngine(), mCurrentCtrl, static_cast<tOVStateEnum>(0x18));
-                profile->setMode(1);
+                profile->setMode(cUIState::kPENDINGNEXT);
                 ui->mStateStack.pushSpecial(profile, false, false);
                 break;
             }
@@ -1235,7 +1235,7 @@ int cOVState_REPLAY::onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned in
             return defaultWidgetMenuResult();
         }
     }
-    return 0;
+    return cUIThing::kDONOTHING;
 }
 #endif
 

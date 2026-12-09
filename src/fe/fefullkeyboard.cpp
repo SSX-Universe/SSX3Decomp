@@ -129,8 +129,8 @@ INCLUDE_ASM("fe/fefullkeyboard", onWidgetEvent__14cKeyboardPopupP8cUIThingUi);
 void cKeyboardPopup::onWidgetEvent(cUIThing* pWidget, unsigned int event)
 {
     switch (event) {
-    case 5:
-    case 6:
+    case cUIState::kONNEXT:
+    case cUIState::kONPREV:
         mpEngine->mStateStack.pop(1);
         break;
     }
@@ -824,7 +824,7 @@ void cKeyboardPopup::pressKey(bool fromScan)
                     mpEngine->mStateStack.pop(1);
                 }
                 mbAcceptText = true;
-                mpParentState->onWidgetEvent(0, 0xD);
+                mpParentState->onWidgetEvent(0, cUIState::kONKEYBOARDEND);
                 break;
             case eKeyboard_SPACE:
                 if (allowSelection(eKeyboard_SPACE, 0)) {
@@ -833,7 +833,7 @@ void cKeyboardPopup::pressKey(bool fromScan)
                 break;
             case eKeyboard_ESC:
                 mpEngine->mStateStack.pop(1);
-                mpParentState->onWidgetEvent(0, 0xE);
+                mpParentState->onWidgetEvent(0, cUIState::kONKEYBOARDCANCEL);
                 break;
             case eKeyboard_Q1:
             case eKeyboard_Q2:
@@ -1602,7 +1602,7 @@ bool cKeyboardPopup::onInputBegin(cUIInput* input)
         mpEngine->mStateStack.pop(1);
         play = true;
         sound = 6;
-        mpParentState->onWidgetEvent(0, 0xE);
+        mpParentState->onWidgetEvent(0, cUIState::kONKEYBOARDCANCEL);
     } else if (input->isRShift1()) {
         play = true;
         mbCapsOn = !mbCapsOn;

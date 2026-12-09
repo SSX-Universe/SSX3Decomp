@@ -32,7 +32,7 @@ void cFEStateMPCircuit::onCreateScreen()
     }
     cUIThing* list = mpScreen->getObjectByHashName(GetHashValue32("ListBox"));
     if (list != 0) {
-        list->setOrientation(cUIThing::kOrientation_Horizontal);
+        list->setOrientation(cUIThing::kORIENTATION_HORIZONTAL);
         list->setWrap(true);
         func_001A34A0(list);
     }
@@ -70,21 +70,21 @@ void cFEStateMPCircuit::onWidgetEvent(cUIThing* widget, unsigned int event)
         return;
     }
     switch (event) {
-    case 5: {
+    case cUIState::kONNEXT: {
         cUIState* next = getEngine()->getCustomInterface()->getNextState(this, widget->getMiscData());
         if (next != 0) {
             getEngine()->getStateStack()->push(next);
         }
         break;
     }
-    case 6: {
+    case cUIState::kONPREV: {
         cUIState* prev = getEngine()->getCustomInterface()->getPrevState(this, widget->getMiscData());
         if (prev != 0) {
             getEngine()->getStateStack()->push(prev);
         }
         break;
     }
-    case 9: {
+    case cUIState::kONCHANGE: {
         unsigned int frame = mpScreen->getFrameByLabel(
             GetHashValue32(static_cast<cUIListBox*>(widget)->getCurrentAsciiText()));
         if (frame != 0xFFFF) {

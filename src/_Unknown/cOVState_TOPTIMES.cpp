@@ -200,10 +200,10 @@ INCLUDE_ASM("_Unknown/cOVState_TOPTIMES", onWidgetMenu__17cOVState_TOPTIMESP7cUI
 #ifdef SKIP_ASM
 int cOVState_TOPTIMES::onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int value)
 {
-    if (event == 6) {
+    if (event == cUIMenu::kONNEXT) {
         return defaultWidgetMenuResult();
     }
-    return 0;
+    return cUIThing::kDONOTHING;
 }
 #endif
 
@@ -211,7 +211,7 @@ INCLUDE_ASM("_Unknown/cOVState_TOPTIMES", onWidgetEvent__17cOVState_TOPTIMESP8cU
 #ifdef SKIP_ASM
 void cOVState_TOPTIMES::onWidgetEvent(cUIThing* thing, unsigned int event)
 {
-    if (thing && event == 5) {
+    if (thing && event == cUIState::kONNEXT) {
         handleNext(thing);
     }
 }

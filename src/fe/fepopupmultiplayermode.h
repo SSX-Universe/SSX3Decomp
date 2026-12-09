@@ -53,7 +53,7 @@ inline void cFEPopupSelectMultiplayerMode::onWidgetCreate(cUIThing* widget)
 {
     if (widget->getHashName() == GetHashValue32("menu0000")) {
         cUIMenu* menu = static_cast<cUIMenu*>(widget);
-        menu->setOrientation(cUIThing::kOrientation_Vertical);
+        menu->setOrientation(cUIThing::kORIENTATION_VERTICAL);
         menu->setScrollableMenu(2);
         menu->setWrap(true);
     } else if (widget->getHashName() == GetHashValue32("0")) {
@@ -67,12 +67,12 @@ inline void cFEPopupSelectMultiplayerMode::onWidgetCreate(cUIThing* widget)
 inline void cFEPopupSelectMultiplayerMode::onWidgetEvent(cUIThing* widget, unsigned int event)
 {
     switch (event) {
-    case 5:
+    case cUIState::kONNEXT:
         mMultiMode = 1;
         D_004A19D4 = widget->getMiscData() != 0;
         getEngine()->getStateStack()->pop(1);
         break;
-    case 6:
+    case cUIState::kONPREV:
         mMultiMode = 0;
         getEngine()->getStateStack()->pop(1);
         break;
@@ -83,16 +83,16 @@ inline void cFEPopupSelectMultiplayerMode::onWidgetEvent(cUIThing* widget, unsig
 inline int cFEPopupSelectMultiplayerMode::onWidgetMenu(cUIMenu* menu, unsigned int message, unsigned int index)
 {
     switch (message) {
-    case 2:
+    case cUIMenu::kSCROLLUP:
         menu->setSelectedByIndex(index - 1);
-    case 3:
+    case cUIMenu::kSCROLLDOWN:
         menu->setSelectedByIndex(index + 1);
         break;
-    case 6:
-    case 7:
-        return 0x101;
+    case cUIMenu::kONNEXT:
+    case cUIMenu::kONPREVIOUS:
+        return cUIThing::kDODEFAULT;
     }
-    return 0x101;
+    return cUIThing::kDODEFAULT;
 }
 
 // Returns the chosen mode (PSP: mMultiMode) as the data pointer.

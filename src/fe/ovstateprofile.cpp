@@ -260,16 +260,16 @@ int cOVState_PROFILE::onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned i
 {
     cMCOverlayManager* manager = SSXApp->getMCManager();
     switch (event) {
-    case 6:
-    case 8:
+    case cUIMenu::kONNEXT:
+    case cUIMenu::kONOPTION:
         if (!manager->mpMemCard->IsUsable(manager->mSelectedDevice)) {
-            return 0x100;
+            return cUIThing::kDEFAULTFRAMEJUMP;
         }
         break;
-    case 9:
-        return 0x100;
+    case cUIMenu::kONMISC:
+        return cUIThing::kDEFAULTFRAMEJUMP;
     }
-    return 0x101;
+    return cUIThing::kDODEFAULT;
 }
 #endif
 
@@ -299,7 +299,7 @@ INCLUDE_ASM("fe/ovstateprofile", onWidgetEvent__16cOVState_PROFILEP8cUIThingUi);
 void cOVState_PROFILE::onWidgetEvent(cUIThing* widget, unsigned int event)
 {
     switch (event) {
-    case 13: {
+    case cUIState::kONKEYBOARDEND: {
         const char* name = mpKeyboard->mszEditString;
         strcpy(SSXApp->getMCManager()->mNewFileName, name);
         cBENewPlayerInterface* players = static_cast<cBENewPlayerInterface*>(cBE::getBE()->getInterface(kInt_Newplayer));
@@ -319,7 +319,7 @@ void cOVState_PROFILE::onWidgetEvent(cUIThing* widget, unsigned int event)
         mState = 3;
         break;
     }
-    case 5: {
+    case cUIState::kONNEXT: {
         if (widget == 0 || mIsProcessing) {
             break;
         }
@@ -359,7 +359,7 @@ void cOVState_PROFILE::onWidgetEvent(cUIThing* widget, unsigned int event)
         mPopupType = 0;
         break;
     }
-    case 6: {
+    case cUIState::kONPREV: {
         cMCOverlayManager* manager = SSXApp->getMCManager();
         if (mIsProcessing == true || mState == 6) {
             break;
@@ -371,7 +371,7 @@ void cOVState_PROFILE::onWidgetEvent(cUIThing* widget, unsigned int event)
         mState = 6;
         break;
     }
-    case 7: {
+    case cUIState::kONOPTION: {
         if (mIsProcessing == true || mState == 6) {
             break;
         }
@@ -391,7 +391,7 @@ void cOVState_PROFILE::onWidgetEvent(cUIThing* widget, unsigned int event)
         }
         break;
     }
-    case 14:
+    case cUIState::kONKEYBOARDCANCEL:
         break;
     }
 }

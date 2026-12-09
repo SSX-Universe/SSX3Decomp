@@ -328,7 +328,7 @@ INCLUDE_ASM("ui/uiscreen", parseScreenFocusGain__9cUIScreenP14tUIFrameHeaderP10t
 void cUIScreen::parseScreenFocusGain(tUIFrameHeader* pHeader, tUIKCPBase* pKCP, cUIThread* pThread)
 {
     if (mpState) {
-        mpState->setMode(3);
+        mpState->setMode(cUIState::kGAINFOCUS);
     }
 }
 #endif
@@ -339,7 +339,7 @@ void cUIScreen::parseScreenFocusLose(tUIFrameHeader* pHeader, tUIKCPBase* pKCP, 
 {
     mRootGroup.setFocus(false);
     if (mpState) {
-        mpState->setMode(6);
+        mpState->setMode(cUIState::kLOSETRANSITION);
     }
 }
 #endif
@@ -358,7 +358,7 @@ void cUIScreen::parseScreenEnd(tUIFrameHeader* pHeader, tUIKCPBase* pKCP, cUIThr
 {
     pThread->setActive(false);
     if (mpState) {
-        mpState->setMode(7);
+        mpState->setMode(cUIState::kLOSEFOCUS);
     }
 }
 #endif
@@ -471,7 +471,7 @@ cUIThing* cUIScreen::createObjectByStruct(tUIBaseObject* pData)
         pHash++;
         cUIThing* widget = getObjectByHashName(*pHash);
         if (widget) {
-            widget->setOrientation(cUIThing::kOrientation_Horizontal);
+            widget->setOrientation(cUIThing::kORIENTATION_HORIZONTAL);
             widget->removeFromList();
             widget->setParent(pair);
             pair->setWidget(widget);

@@ -529,7 +529,7 @@ INCLUDE_ASM("fe/festatenetcreate", onWidgetEvent__19cFEStateCreateStep1P8cUIThin
 void cFEStateCreateStep1::onWidgetEvent(cUIThing* widget, unsigned int event)
 {
     switch (event) {
-    case 9:
+    case cUIState::kONCHANGE:
         if (widget->getHashName() == GetHashValue32("LBInformYesNo") && widget) {
             mpAccount->Unknown38 = reinterpret_cast<int>(static_cast<cUIListBox*>(widget)->getCurrentEntryData()) == 1;
         }
@@ -537,7 +537,7 @@ void cFEStateCreateStep1::onWidgetEvent(cUIThing* widget, unsigned int event)
             mpAccount->Unknown3C = reinterpret_cast<int>(static_cast<cUIListBox*>(widget)->getCurrentEntryData()) == 1;
         }
         break;
-    case 5:
+    case cUIState::kONNEXT:
         if (widget->getHashName() == GetHashValue32("StaticAccountName")) {
             cUIText* text = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("EnterAccountName")));
             if (text) {
@@ -575,7 +575,7 @@ void cFEStateCreateStep1::onWidgetEvent(cUIThing* widget, unsigned int event)
             }
         }
         break;
-    case 6:
+    case cUIState::kONPREV:
         if (Unknown6EC) {
             cFEStateNetAccountMem* account
                 = new ("cFEStateNetAccountMem", 0, 0) cFEStateNetAccountMem(mpEngine, this, 0, 0, 0);
@@ -586,13 +586,13 @@ void cFEStateCreateStep1::onWidgetEvent(cUIThing* widget, unsigned int event)
             func_001A8A40(new ("cFEStateSelectPersona", 0, 0) cFEStateSelectPersona(mpEngine));
         }
         break;
-    case 0xD:
+    case cUIState::kONKEYBOARDEND:
         func_001B9820();
         if (Unknown6F0) {
             Unknown6F0->setStatic(!func_001B9558());
         }
         break;
-    case 8: {
+    case cUIState::kONMISC: {
         cFEStateOnlineAgreement* agreement = new ("cFEStateOnlineAgreement", 0x100, 0) cFEStateOnlineAgreement(mpEngine);
         if (Unknown6EC) {
             agreement->miMiscData = 0x14;
@@ -602,7 +602,7 @@ void cFEStateCreateStep1::onWidgetEvent(cUIThing* widget, unsigned int event)
         func_001A8A40(agreement);
         break;
     }
-    case 0xE:
+    case cUIState::kONKEYBOARDCANCEL:
         break;
     default:
         cFEStateNet::onWidgetEvent(widget, event);
@@ -1233,7 +1233,7 @@ INCLUDE_ASM("fe/festatenetcreate", onWidgetEvent__19cFEStateCreateStep2P8cUIThin
 void cFEStateCreateStep2::onWidgetEvent(cUIThing* widget, unsigned int event)
 {
     switch (event) {
-    case 9:
+    case cUIState::kONCHANGE:
         if (Unknown6D4) {
             if (widget->getHashName() == GetHashValue32("LBMonth")) {
                 mpAccount->Unknown28 = reinterpret_cast<int>(static_cast<cUIListBox*>(widget)->getCurrentEntryData());
@@ -1264,15 +1264,15 @@ void cFEStateCreateStep2::onWidgetEvent(cUIThing* widget, unsigned int event)
             }
         }
         break;
-    case 5:
+    case cUIState::kONNEXT:
         if (widget->getHashName() == GetHashValue32("StaticSubmit") && func_001BBAA8()) {
             func_001BA9F8(1);
         }
         break;
-    case 6:
+    case cUIState::kONPREV:
         func_001A8A40(new ("cFEStateCreateStep1", 0, 0) cFEStateCreateStep1(mpEngine, reinterpret_cast<void*>(1)));
         break;
-    case 8: {
+    case cUIState::kONMISC: {
         cFEStateOnlineAgreement* agreement = new ("cFEStateOnlineAgreement", 0x100, 0) cFEStateOnlineAgreement(mpEngine);
         agreement->miMiscData = 0x16;
         func_001A8A40(agreement);
@@ -1646,7 +1646,7 @@ INCLUDE_ASM("fe/festatenetcreate", func_001BB520__19cFEStateCreateStep2P10cUILis
 #ifdef SKIP_ASM
 void cFEStateCreateStep2::func_001BB520(cUIListBox* list, int gender)
 {
-    list->setOrientation(cUIThing::kOrientation_Horizontal);
+    list->setOrientation(cUIThing::kORIENTATION_HORIZONTAL);
     list->setWrap(true);
     unsigned char index = 0;
     list->addEntryByStringID(GetHashValue32("kT_CMNMale"), 0);
@@ -1662,7 +1662,7 @@ INCLUDE_ASM("fe/festatenetcreate", func_001BB5D0__19cFEStateCreateStep2P10cUILis
 // Retail never reads month; January is always selected first.
 void cFEStateCreateStep2::func_001BB5D0(cUIListBox* list, int month)
 {
-    list->setOrientation(cUIThing::kOrientation_Horizontal);
+    list->setOrientation(cUIThing::kORIENTATION_HORIZONTAL);
     list->setWrap(true);
     unsigned char index = 0;
     list->addEntryByStringID(GetHashValue32("kT_CMNJanuary"), reinterpret_cast<void*>(1));
@@ -1689,7 +1689,7 @@ INCLUDE_ASM("fe/festatenetcreate", func_001BB798__19cFEStateCreateStep2P10cUILis
 void cFEStateCreateStep2::func_001BB798(cUIListBox* list, int year)
 {
     list->deleteAllEntries();
-    list->setOrientation(cUIThing::kOrientation_Horizontal);
+    list->setOrientation(cUIThing::kORIENTATION_HORIZONTAL);
     list->setWrap(true);
     list->setCallbackListBox(0x67);
     char text[16];
@@ -1706,7 +1706,7 @@ void cFEStateCreateStep2::func_001BB840(cUIListBox* list, int month, int year, i
 {
     int days = func_001BB9B0(month, year);
     list->deleteAllEntries();
-    list->setOrientation(cUIThing::kOrientation_Horizontal);
+    list->setOrientation(cUIThing::kORIENTATION_HORIZONTAL);
     list->setWrap(true);
     char text[16];
     for (int i = 1; i < days + 1; i++) {
@@ -1899,7 +1899,7 @@ INCLUDE_ASM("fe/festatenetcreate", onWidgetEvent__23cFEStateCreateDuplicateP8cUI
 void cFEStateCreateDuplicate::onWidgetEvent(cUIThing* widget, unsigned int event)
 {
     switch (event) {
-    case 5:
+    case cUIState::kONNEXT:
         if (widget->getMiscData() == 4) {
             // The keyboard setup is written in both branches: retail merges the two calls.
             if (mpAccount) {
@@ -1920,7 +1920,7 @@ void cFEStateCreateDuplicate::onWidgetEvent(cUIThing* widget, unsigned int event
             func_001BC300(Unknown6D8->Unknown14[widget->getMiscData()]);
         }
         break;
-    case 6:
+    case cUIState::kONPREV:
         if (mpAccount) {
             BuddyMan::func_unknownInstance()->func_00261408();
             LobbyMan::mLobbyMan->func_0025B800();
@@ -1932,7 +1932,7 @@ void cFEStateCreateDuplicate::onWidgetEvent(cUIThing* widget, unsigned int event
             func_001A8A40(new ("cFEStateSelectPersona", 0, 0) cFEStateSelectPersona(mpEngine));
         }
         break;
-    case 0xD:
+    case cUIState::kONKEYBOARDEND:
         if (mpAccount) {
             Unknown6D8->Unknown00 = static_cast<cKeyboardPopup*>(Unknown69C)->mszEditString;
             func_001BC290();
@@ -2359,7 +2359,7 @@ void cFEStateLobbyMenu::onWidgetCreate(cUIThing* widget)
         Unknown6D0->setFocus(true);
         Unknown6D0->setScrollableMenu(1);
         Unknown6D0->setWrap(false);
-        Unknown6D0->setOrientation(cUIThing::kOrientation_Vertical);
+        Unknown6D0->setOrientation(cUIThing::kORIENTATION_VERTICAL);
     } else if (hashName == GetHashValue32("TextVoiceChannel")) {
         static_cast<cUIText*>(widget)->setUnicodeStringByID(GetHashValue32("kT_231VoiceChannel"));
     } else if (hashName == GetHashValue32("3inroom")) {
@@ -2397,16 +2397,16 @@ void cFEStateLobbyMenu::onWidgetCreate(cUIThing* widget)
         Unknown72C = widget;
     } else if (hashName == GetHashValue32("ListBoxBeginnerChannel")) {
         Unknown708[0] = static_cast<cUIListBox*>(widget);
-        widget->setOrientation(cUIThing::kOrientation_Horizontal);
+        widget->setOrientation(cUIThing::kORIENTATION_HORIZONTAL);
     } else if (hashName == GetHashValue32("ListBoxVoiceChannel")) {
         Unknown708[1] = static_cast<cUIListBox*>(widget);
-        widget->setOrientation(cUIThing::kOrientation_Horizontal);
+        widget->setOrientation(cUIThing::kORIENTATION_HORIZONTAL);
     } else if (hashName == GetHashValue32("ListBoxAdvancedChannel")) {
         Unknown708[2] = static_cast<cUIListBox*>(widget);
-        widget->setOrientation(cUIThing::kOrientation_Horizontal);
+        widget->setOrientation(cUIThing::kORIENTATION_HORIZONTAL);
     } else if (hashName == GetHashValue32("ListBoxExpertChannel")) {
         Unknown708[3] = static_cast<cUIListBox*>(widget);
-        widget->setOrientation(cUIThing::kOrientation_Horizontal);
+        widget->setOrientation(cUIThing::kORIENTATION_HORIZONTAL);
     } else if (hashName == GetHashValue32("LockBeginner")) {
         Unknown740[0] = widget;
         widget->setVisible(false);
@@ -2490,7 +2490,7 @@ INCLUDE_ASM("fe/festatenetcreate", onWidgetEvent__17cFEStateLobbyMenuP8cUIThingU
 void cFEStateLobbyMenu::onWidgetEvent(cUIThing* widget, unsigned int event)
 {
     switch (event) {
-    case 9:
+    case cUIState::kONCHANGE:
         for (int i = 0; i < 4; i++) {
             if (widget == Unknown708[i]) {
                 Unknown750[i] = static_cast<cUIListBox*>(widget)->mCurrentEntry;
@@ -2503,7 +2503,7 @@ void cFEStateLobbyMenu::onWidgetEvent(cUIThing* widget, unsigned int event)
             }
         }
         break;
-    case 5: {
+    case cUIState::kONNEXT: {
         cUIListBox* list = 0;
         if (widget == Unknown700) {
             cFEStateNetCreateRoomPopup* popup =
@@ -2522,10 +2522,10 @@ void cFEStateLobbyMenu::onWidgetEvent(cUIThing* widget, unsigned int event)
         }
         break;
     }
-    case 6:
+    case cUIState::kONPREV:
         func_001A8A40(new ("cFEStateOnlineMainMenu", 0, 0) cFEStateOnlineMainMenu(mpEngine));
         break;
-    case 7: {
+    case cUIState::kONOPTION: {
         Unknown760 = 1;
         int item = Unknown6D4->getSelected()->getMiscData();
         Unknown764 = item;
@@ -2535,12 +2535,12 @@ void cFEStateLobbyMenu::onWidgetEvent(cUIThing* widget, unsigned int event)
         cFEStateNet::onWidgetEvent(widget, event);
         break;
     }
-    case 8:
+    case cUIState::kONMISC:
         if (mAttrState.mHasPopup == 0) {
             func_001A9B58();
         }
         break;
-    case 0xD:
+    case cUIState::kONKEYBOARDEND:
         func_001BD428();
         break;
     default:
@@ -2772,19 +2772,19 @@ INCLUDE_ASM("fe/festatenetcreate", onWidgetMenu__17cFEStateLobbyMenuP7cUIMenuUiU
 int cFEStateLobbyMenu::onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int item)
 {
     if (menu == Unknown6D4) {
-        if (event == 5) {
+        if (event == cUIMenu::kSCROLLCHANGE) {
             func_001BDF60(menu->getSelected());
             func_001BE3A8(menu->getSelected());
         }
-        return 0x101;
+        return cUIThing::kDODEFAULT;
     }
     if (menu == Unknown6D0) {
-        if (event == 4) {
+        if (event == cUIMenu::kSCROLLUPDATE) {
             Unknown778 = item;
             func_001BE510(Unknown774);
         }
     }
-    return 0x101;
+    return cUIThing::kDODEFAULT;
 }
 #endif
 

@@ -62,7 +62,7 @@ INCLUDE_ASM("fe/ovstatehiscorelist", onWidgetEvent__19cOVStateHiScoreListP8cUITh
 // Leaving the list: misc data 1 asks the front end for the next state; the stack gets whatever comes back.
 void cOVStateHiScoreList::onWidgetEvent(cUIThing* widget, unsigned int event)
 {
-    if (widget != 0 && event == 5) {
+    if (widget != 0 && event == cUIState::kONNEXT) {
         cUIState* next = 0;
         if (widget->getMiscData() == 1) {
             next = getEngine()->getCustomInterface()->getNextState(this, 1);

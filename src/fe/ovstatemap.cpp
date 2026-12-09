@@ -933,10 +933,10 @@ INCLUDE_ASM("fe/ovstatemap", onWidgetMenu__15cUITemplate_MAPP7cUIMenuUiUi);
 // 0x101 is cUIState::onWidgetMenu's result.
 int cUITemplate_MAP::onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int value)
 {
-    if (event == 6 || event == 9 || event == 8) {
-        return 0;
+    if (event == cUIMenu::kONNEXT || event == cUIMenu::kONMISC || event == cUIMenu::kONOPTION) {
+        return cUIThing::kDONOTHING;
     }
-    return 0x101;
+    return cUIThing::kDODEFAULT;
 }
 #endif
 
@@ -1165,7 +1165,7 @@ void cUITemplate_MAP::setupLayout()
 INCLUDE_ASM("fe/ovstatemap", setupMenuFocus__15cUITemplate_MAP9eMapState);
 #ifdef SKIP_ASM
 // Hides every menu of the map and gives the focus to the one for the new state (the transport popup's
-// confirm menu while it is up). it sets kOrientation_Vertical.
+// confirm menu while it is up). it sets kORIENTATION_VERTICAL.
 void cUITemplate_MAP::setupMenuFocus(eMapState state)
 {
     setShowInfo(false);
@@ -1259,7 +1259,7 @@ void cUITemplate_MAP::setupMenuFocus(eMapState state)
     case kMAPSTATE_SELECTPEAK:
         setupPeakInfo();
         if (peakList) {
-            peakList->setOrientation(cUIThing::kOrientation_Vertical);
+            peakList->setOrientation(cUIThing::kORIENTATION_VERTICAL);
             peakList->setFocus(true);
             peakList->setVisible(true);
         }
@@ -1271,15 +1271,15 @@ void cUITemplate_MAP::setupMenuFocus(eMapState state)
     case kMAPSTATE_SELECTGOAL:
         setupPeakGoals();
         if (mPeak == 0 && peak1Goals) {
-            peak1Goals->setOrientation(cUIThing::kOrientation_Vertical);
+            peak1Goals->setOrientation(cUIThing::kORIENTATION_VERTICAL);
             peak1Goals->setVisible(true);
             peak1Goals->setFocus(true);
         } else if (mPeak == 1 && peak2Goals) {
-            peak2Goals->setOrientation(cUIThing::kOrientation_Vertical);
+            peak2Goals->setOrientation(cUIThing::kORIENTATION_VERTICAL);
             peak2Goals->setVisible(true);
             peak2Goals->setFocus(true);
         } else if (peak3Goals) {
-            peak3Goals->setOrientation(cUIThing::kOrientation_Vertical);
+            peak3Goals->setOrientation(cUIThing::kORIENTATION_VERTICAL);
             peak3Goals->setVisible(true);
             peak3Goals->setFocus(true);
         }
@@ -1316,7 +1316,7 @@ void cUITemplate_MAP::setupMenuFocus(eMapState state)
             }
         }
         if (locations) {
-            locations->setOrientation(cUIThing::kOrientation_Vertical);
+            locations->setOrientation(cUIThing::kORIENTATION_VERTICAL);
             locations->setVisible(true);
             locations->setFocus(true);
         }
@@ -2529,7 +2529,7 @@ void cOVState_TRANSPORT::onWidgetEvent(cUIThing* widget, unsigned int event)
 {
     if (mMap.onWidgetEvent(widget, event) == 1) {
         getEngine()->mStateStack.pop(1);
-        setMode(7);
+        setMode(cUIState::kLOSEFOCUS);
         setPendingDelete(true);
     }
 }
@@ -2734,7 +2734,7 @@ void cOVState_MAP::onWidgetEvent(cUIThing* widget, unsigned int event)
         return;
     }
     switch (event) {
-    case 5:
+    case cUIState::kONNEXT:
         if (mSessionPopupActive) {
             if (widget->getMiscData() == 0) {
                 static_cast<cBEMissionInterface*>(cBE::getBE()->getInterface(kInt_Mission))->nextSessionID =
@@ -2758,7 +2758,7 @@ void cOVState_MAP::onWidgetEvent(cUIThing* widget, unsigned int event)
             no->setColour((colour.set(1.0f, 0.0f, 0.0f, 0.0f), colour));
         }
         break;
-    case 6:
+    case cUIState::kONPREV:
         if (mSessionPopupActive) {
             mSessionPopupActive = false;
             setupPopup();
@@ -2766,11 +2766,11 @@ void cOVState_MAP::onWidgetEvent(cUIThing* widget, unsigned int event)
             cleanupIndicators();
             setupScreenExit();
             getEngine()->getStateStack()->pop(1);
-            setMode(7);
+            setMode(cUIState::kLOSEFOCUS);
             setPendingDelete(true);
         }
         break;
-    case 1:
+    case cUIState::kONGAINFOCUS:
         if (mSessionPopupActive) {
             setWidgetHiliteColor(static_cast<cUIText*>(widget), true);
             if (widget->getMiscData() == 0) {
@@ -2790,13 +2790,13 @@ void cOVState_MAP::onWidgetEvent(cUIThing* widget, unsigned int event)
             }
         }
         break;
-    case 2:
+    case cUIState::kONLOSEFOCUS:
         if (mSessionPopupActive) {
             setWidgetUnHiliteColor(static_cast<cUIText*>(widget), true);
         }
         break;
     // Nothing to do; listing it gives retail's jump table.
-    case 7:
+    case cUIState::kONOPTION:
         break;
     }
 }
@@ -2808,7 +2808,7 @@ INCLUDE_ASM("fe/ovstatemap", onWidgetMenu__12cOVState_MAPP7cUIMenuUiUi);
 // inlined (it only returns 0x101).
 int cOVState_MAP::onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int value)
 {
-    return (event == 8 || event == 9) ? 0 : 0x101;
+    return (event == cUIMenu::kONOPTION || event == cUIMenu::kONMISC) ? 0 : 0x101;
 }
 #endif
 

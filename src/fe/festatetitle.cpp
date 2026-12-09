@@ -189,7 +189,7 @@ void cFEStateTitle::onWidgetCreate(cUIThing* thing)
 {
     if (thing->getHashName() == GetHashValue32("tReal")) {
         thing->setMiscData(0);
-        thing->setSound(0, 0);
+        thing->setSound(cUIThing::kSOUNDERROR, 0);
     }
 }
 #endif
@@ -199,7 +199,7 @@ INCLUDE_ASM("fe/festatetitle", onWidgetEvent__13cFEStateTitleP8cUIThingUi);
 // On accept, pushes whichever state the front end says follows the chosen item.
 void cFEStateTitle::onWidgetEvent(cUIThing* thing, unsigned int event)
 {
-    if (event == 5)
+    if (event == cUIState::kONNEXT)
     {
         cUIState* next = getEngine()->mpCustomInterface->getNextState(this, thing->getMiscData());
         if (next != 0)
@@ -214,11 +214,11 @@ INCLUDE_ASM("fe/festatetitle", onWidgetMenu__13cFEStateTitleP7cUIMenuUiUi);
 #ifdef SKIP_ASM
 int cFEStateTitle::onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int item)
 {
-    if (event == 6)
+    if (event == cUIMenu::kONNEXT)
     {
-        return 0x101;
+        return cUIThing::kDODEFAULT;
     }
-    return 0x100;
+    return cUIThing::kDEFAULTFRAMEJUMP;
 }
 #endif
 

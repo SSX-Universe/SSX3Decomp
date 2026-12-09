@@ -169,7 +169,7 @@ INCLUDE_ASM("fe/festatenetaccount", onWidgetEvent__11cFEStateNetP8cUIThingUi);
 // Event 7 opens the help popup.
 void cFEStateNet::onWidgetEvent(cUIThing* widget, unsigned int event)
 {
-    if (widget && event == 7) {
+    if (widget && event == cUIState::kONOPTION) {
         cFEStateNetHelpPopup* help = new ("cFEStateNetHelpPopup", 0x100, 0) cFEStateNetHelpPopup(mpEngine, this);
         help->mbReferEventsToParent = 1;
         func_001DE868(help);
@@ -732,7 +732,7 @@ void cFEStateNet::func_001A9BC0(cScreenPopup* popup)
             mpScreen->getEngine()->getStateStack()->pushPopup(popup);
         }
     } else {
-        popup->setMode(5);
+        popup->setMode(cUIState::kUPDATE);
         mPopup->redrawPopup();
     }
 }
@@ -1612,10 +1612,10 @@ INCLUDE_ASM("fe/festatenetaccount", onWidgetMenu__21cFEUseExistingAccountP7cUIMe
 #ifdef SKIP_ASM
 int cFEUseExistingAccount::onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int item)
 {
-    if (event == 9) {
-        return 0x100;
+    if (event == cUIMenu::kONMISC) {
+        return cUIThing::kDEFAULTFRAMEJUMP;
     }
-    return 0x101;
+    return cUIThing::kDODEFAULT;
 }
 #endif
 
@@ -2164,7 +2164,7 @@ INCLUDE_ASM("fe/festatenetaccount", onWidgetEvent__21cFEStateSelectPersonaP8cUIT
 void cFEStateSelectPersona::onWidgetEvent(cUIThing* widget, unsigned int event)
 {
     switch (event) {
-    case 5:
+    case cUIState::kONNEXT:
         if (widget->mMiscData == -1) {
             func_001A8A40(new ("cFEStateCreateStep1", 0, 0) cFEStateCreateStep1(mpEngine, 0));
         } else if (widget->mMiscData >= LobbyMan::mLobbyMan->Unknown6C) {
@@ -2179,7 +2179,7 @@ void cFEStateSelectPersona::onWidgetEvent(cUIThing* widget, unsigned int event)
             Unknown6D0 = 1;
         }
         break;
-    case 6: {
+    case cUIState::kONPREV: {
         BuddyMan::func_unknownInstance()->func_00261408();
         LobbyMan::mLobbyMan->func_0025B800();
         cFEStateNetAccountMem* account =
@@ -2188,7 +2188,7 @@ void cFEStateSelectPersona::onWidgetEvent(cUIThing* widget, unsigned int event)
         mpScreen->getEngine()->getStateStack()->pushPopup(account);
         break;
     }
-    case 8: {
+    case cUIState::kONMISC: {
         int persona = widget->mMiscData;
         if (persona >= 0 && persona < LobbyMan::mLobbyMan->Unknown6C) {
             Unknown6D4 = persona;
@@ -2204,13 +2204,13 @@ void cFEStateSelectPersona::onWidgetEvent(cUIThing* widget, unsigned int event)
         }
         break;
     }
-    case 0xD:
+    case cUIState::kONKEYBOARDEND:
         func_001AD208(static_cast<cKeyboardPopup*>(Unknown69C)->mszEditString);
         break;
     default:
         cFEStateNet::onWidgetEvent(widget, event);
         break;
-    case 0xE:
+    case cUIState::kONKEYBOARDCANCEL:
         break;
     }
 }

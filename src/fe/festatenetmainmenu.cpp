@@ -346,7 +346,7 @@ INCLUDE_ASM("fe/festatenetmainmenu", onWidgetMenu__23cFEStateOnlineAgreementP7cU
 #ifdef SKIP_ASM
 int cFEStateOnlineAgreement::onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int item)
 {
-    return event != 9 ? 0x101 : 0x100;
+    return event != cUIMenu::kONMISC ? 0x101 : 0x100;
 }
 #endif
 
@@ -656,12 +656,12 @@ INCLUDE_ASM("fe/festatenetmainmenu", onWidgetEvent__25cFEStateNetQuickPlayPopupP
 void cFEStateNetQuickPlayPopup::onWidgetEvent(cUIThing* widget, unsigned int event)
 {
     switch (event) {
-    case 7:
+    case cUIState::kONOPTION:
         if (Unknown6EC == 0) {
-            cFEStateNet::onWidgetEvent(widget, 7);
+            cFEStateNet::onWidgetEvent(widget, cUIState::kONOPTION);
         }
         return;
-    case 5: {
+    case cUIState::kONNEXT: {
         if (Unknown6F4 != widget) {
             return;
         }
@@ -693,7 +693,7 @@ void cFEStateNetQuickPlayPopup::onWidgetEvent(cUIThing* widget, unsigned int eve
         func_001C17F8(true);
         return;
     }
-    case 6:
+    case cUIState::kONPREV:
         func_001C13E0(!Unknown6EC);
         if (Unknown6EC != 0) {
             static_cast<cUIText*>(Unknown6E4)->setUnicodeStringByID(GetHashValue32("kT_233AbortingQuickmatch"));
@@ -722,7 +722,7 @@ INCLUDE_ASM("fe/festatenetmainmenu", onWidgetMenu__25cFEStateNetQuickPlayPopupP7
 #ifdef SKIP_ASM
 int cFEStateNetQuickPlayPopup::onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int item)
 {
-    return event != 9 ? 0x101 : 0x100;
+    return event != cUIMenu::kONMISC ? 0x101 : 0x100;
 }
 #endif
 
@@ -973,7 +973,7 @@ void cFEStateNetSSXWorld::onWidgetEvent(cUIThing* widget, unsigned int event)
         case 3:
             if (!mAttrState.mHasPopup) {
                 cFEStateOptions* options = new ("FEOptions", 0x100, 0) cFEStateOptions(mpEngine, false);
-                options->setMode(1);
+                options->setMode(cUIState::kPENDINGNEXT);
                 mpEngine->mStateStack.pushSpecial(options, false, false);
             }
             return;
@@ -1186,7 +1186,7 @@ INCLUDE_ASM("fe/festatenetmainmenu", onWidgetEvent__24cFEStateNetQuickMessagesP8
 void cFEStateNetQuickMessages::onWidgetEvent(cUIThing* widget, unsigned int event)
 {
     switch (event) {
-    case 5: {
+    case cUIState::kONNEXT: {
         unsigned int index = widget->mMiscData;
         if (index < 10) {
             cBEOptionInterface* option = static_cast<cBEOptionInterface*>(cBE::getBE()->getInterface(kInt_Option));
@@ -1204,7 +1204,7 @@ void cFEStateNetQuickMessages::onWidgetEvent(cUIThing* widget, unsigned int even
         }
         break;
     }
-    case 6:
+    case cUIState::kONPREV:
         if (Unknown6D0 != 0) {
             cScreenPopup* popup = createPopup();
             popup->info.setPopupType(2);
@@ -1218,15 +1218,15 @@ void cFEStateNetQuickMessages::onWidgetEvent(cUIThing* widget, unsigned int even
             func_001A8A40(new ("cFEStateNetSSXWorld", 0, 0) cFEStateNetSSXWorld(mpEngine));
         }
         break;
-    case 8:
+    case cUIState::kONMISC:
         if (mAttrState.mHasPopup == 0) {
             func_001A9B58();
         }
         break;
-    case 0xD:
+    case cUIState::kONKEYBOARDEND:
         func_001C2A18();
         break;
-    case 4: {
+    case cUIState::kONSELECT: {
         cScreenPopup* popup = createPopup();
         popup->info.setPopupType(2);
         popup->info.setPopupMessage(GetHashValue32("kT_POPUP206CheckResetMessages"));
@@ -1606,10 +1606,10 @@ void cFEStateStats::onWidgetEvent(cUIThing* widget, unsigned int event)
     }
     cUIThing* thing;
     switch (event) {
-    case 6:
+    case cUIState::kONPREV:
         func_001A8A40(new ("cFEStateOnlineMainMenu", 0, 0) cFEStateOnlineMainMenu(mpEngine));
         return;
-    case 9:
+    case cUIState::kONCHANGE:
         if (widget->getHashName() == GetHashValue32("EventList")) {
             func_001C49C8();
         } else if (widget->getHashName() == GetHashValue32("CourseList")) {
@@ -1617,7 +1617,7 @@ void cFEStateStats::onWidgetEvent(cUIThing* widget, unsigned int event)
             func_001C3310();
         }
         // fall through: the selection is handled like a focus gain
-    case 1:
+    case cUIState::kONGAINFOCUS:
         if (mpScreen) {
             if (widget->getHashName() == GetHashValue32("Txt_Overal")) {
                 func_001C3EE8(0);
@@ -1665,7 +1665,7 @@ void cFEStateStats::onWidgetEvent(cUIThing* widget, unsigned int event)
             }
         }
         break;
-    case 2:
+    case cUIState::kONLOSEFOCUS:
         if (widget->getHashName() == GetHashValue32("Txt_Overal")) {
             if (Unknown6E0 == 0) {
                 widget->setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
@@ -1696,12 +1696,12 @@ void cFEStateStats::onWidgetEvent(cUIThing* widget, unsigned int event)
             thing->setVisible(false);
         }
         break;
-    case 8:
+    case cUIState::kONMISC:
         if (!mAttrState.mHasPopup) {
             func_001A9B58();
         }
         return;
-    case 5:
+    case cUIState::kONNEXT:
         return;
     default:
         break;
@@ -1989,11 +1989,11 @@ INCLUDE_ASM("fe/festatenetmainmenu", onWidgetMenu__13cFEStateStatsP7cUIMenuUiUi)
 #ifdef SKIP_ASM
 int cFEStateStats::onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int item)
 {
-    if (event == 4) {
+    if (event == cUIMenu::kSCROLLUPDATE) {
         Unknown6E8 = item;
         func_001C3310();
-    } else if (event == 6) {
-        return 0x100;
+    } else if (event == cUIMenu::kONNEXT) {
+        return cUIThing::kDEFAULTFRAMEJUMP;
     }
     return defaultWidgetMenuResult();
 }
@@ -2199,14 +2199,14 @@ void cFEStateNetNews::onWidgetEvent(cUIThing* widget, unsigned int event)
         return;
     }
     switch (event) {
-    case 5:
+    case cUIState::kONNEXT:
         break;
-    case 8:
+    case cUIState::kONMISC:
         if (!mAttrState.mHasPopup) {
             func_001A9B58();
         }
         break;
-    case 6:
+    case cUIState::kONPREV:
         func_001A8A40(new ("cFEStateNetSSXWorld", 0, 0) cFEStateNetSSXWorld(mpEngine));
         break;
     default:
@@ -2220,7 +2220,7 @@ INCLUDE_ASM("fe/festatenetmainmenu", onWidgetMenu__15cFEStateNetNewsP7cUIMenuUiU
 #ifdef SKIP_ASM
 int cFEStateNetNews::onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int item)
 {
-    return event == 4 ? 0 : 0x101;
+    return event == cUIMenu::kSCROLLUPDATE ? 0 : 0x101;
 }
 #endif
 

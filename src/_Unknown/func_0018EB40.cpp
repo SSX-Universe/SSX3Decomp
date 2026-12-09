@@ -14,7 +14,7 @@ void cFEStateProfileSelect::onWidgetEvent(cUIThing* widget, unsigned int event)
         return;
     }
     switch (event) {
-    case 5: {
+    case cUIState::kONNEXT: {
         widget->setColour(tARGB(1.0f, 1.0f, 0.0f, 0.0f));
         cUIState* next = getEngine()->getCustomInterface()->getNextState(this, widget->getMiscData());
         if (next != 0) {
@@ -22,17 +22,17 @@ void cFEStateProfileSelect::onWidgetEvent(cUIThing* widget, unsigned int event)
         }
         break;
     }
-    case 6: {
+    case cUIState::kONPREV: {
         cUIState* prev = getEngine()->getCustomInterface()->getPrevState(this, widget->getMiscData());
         if (prev != 0) {
             getEngine()->getStateStack()->push(prev);
         }
         break;
     }
-    case 1:
+    case cUIState::kONGAINFOCUS:
         widget->setColour(tARGB(1.0f, 0.0f, 1.0f, 0.0f));
         break;
-    case 2:
+    case cUIState::kONLOSEFOCUS:
         widget->setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
         break;
     }

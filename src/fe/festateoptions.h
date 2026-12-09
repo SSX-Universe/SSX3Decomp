@@ -242,10 +242,10 @@ inline cFEPopupOptionReset::~cFEPopupOptionReset()
 inline int cFEPopupOptionReset::onWidgetMenu(cUIMenu* menu, unsigned int message, unsigned int index)
 {
     switch (message) {
-    case 7:
-    case 8:
-    case 9:
-        return 0x100;
+    case cUIMenu::kONPREVIOUS:
+    case cUIMenu::kONOPTION:
+    case cUIMenu::kONMISC:
+        return cUIThing::kDEFAULTFRAMEJUMP;
     }
     return defaultWidgetMenuResult();
 }
@@ -274,7 +274,7 @@ inline void cFEPopupOptionReset::onCreateScreen()
 // "yes" accepts the reset and "no" refuses it; either closes the popup.
 inline void cFEPopupOptionReset::onWidgetEvent(cUIThing* widget, unsigned int event)
 {
-    if (widget != 0 && event == 5) {
+    if (widget != 0 && event == cUIState::kONNEXT) {
         if (widget->getHashName() == GetHashValue32("yes")) {
             mAccept = 1;
             getEngine()->getStateStack()->pop(1);

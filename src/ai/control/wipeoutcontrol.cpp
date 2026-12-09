@@ -120,7 +120,7 @@ void cWipeoutControl::updateLaunch()
             angVel = t4Vector(spin.x, spin.y, spin.z, 0.0f) * (invDt * 2.0f);
             RiderHandler->func_00136D40(vel, angVel, *boardPose);
         }
-        if (RiderHandler->getWipeoutMotionState() == 1) {
+        if (RiderHandler->getWipeoutMotionState() == cWipeoutMotionState::kWMS_Air) {
             RiderState = kRS_Air;
             playWipeoutHitTransitionAnim();
         } else {
@@ -202,7 +202,7 @@ void cWipeoutControl::updateGround()
             }
             cAudioInterface::bxAudio()->WipeoutSlideEnd(this);
             cAudioInterface::bxAudio()->WipeoutTumbleEnd(this);
-        } else if (RiderHandler->getWipeoutMotionState() == 1) {
+        } else if (RiderHandler->getWipeoutMotionState() == cWipeoutMotionState::kWMS_Air) {
             playWipeoutAirAnim();
             RiderState = kRS_Air;
             cAudioInterface::bxAudio()->WipeoutSlideEnd(this);
@@ -222,7 +222,7 @@ void cWipeoutControl::updateAir()
 {
     chooseTumbleAnimRate();
     if (IsNewImpact) {
-        if (RiderHandler->getWipeoutMotionState() == 0) {
+        if (RiderHandler->getWipeoutMotionState() == cWipeoutMotionState::kWMS_Ground) {
             if (GroundNormal.z > 0.9f && LatestImpact * GroundNormal < ~LatestImpact * -0.9f) {
                 playWipeoutStuckAnim();
                 Velocity = GroundNormal * (GroundNormal * Velocity);
@@ -263,7 +263,7 @@ void cWipeoutControl::updateAir()
                 checkForReset(false, eAR_UberWipeout);
                 flagEventWipeoutRecover(true);
             }
-        } else if (RiderHandler->getWipeoutMotionState() == 0) {
+        } else if (RiderHandler->getWipeoutMotionState() == cWipeoutMotionState::kWMS_Ground) {
             playWipeoutGroundAnim();
             RiderState = kRS_Ground;
         } else if (RiderAnim->isCurrentAnimEndFlag(kSEQR_Body)) {
@@ -283,11 +283,11 @@ void cWipeoutControl::updateRecover()
         vibrationBump(~LatestImpact);
         cAudioInterface::bxAudio()->Land(this, 0.0f);
     }
-    if (RiderHandler->getWipeoutMotionState() == 0) {
+    if (RiderHandler->getWipeoutMotionState() == cWipeoutMotionState::kWMS_Ground) {
         vibrationRumble((1.0f - RiderAnim->getCurrentAnimFramePercent(kSEQR_Body)) * 2.0f);
     }
     if (RiderAnim->isCurrentAnimEndFlag(kSEQR_Body)) {
-        if (RiderHandler->getWipeoutMotionState() == 0) {
+        if (RiderHandler->getWipeoutMotionState() == cWipeoutMotionState::kWMS_Ground) {
             RiderAnim->play(static_cast<tAIAnimID>(5), false, -1.0f);
             setControlState(static_cast<eControlState>(0));
             setMotionState(static_cast<eMotionState>(0));

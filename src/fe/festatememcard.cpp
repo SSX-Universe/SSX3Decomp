@@ -73,7 +73,7 @@ INCLUDE_ASM("fe/festatememcard", onWidgetMenu__15cFEStateMemCardP7cUIMenuUiUi);
 #ifdef SKIP_ASM
 int cFEStateMemCard::onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int item)
 {
-    return 0x100;
+    return cUIThing::kDEFAULTFRAMEJUMP;
 }
 #endif
 

@@ -801,7 +801,7 @@ void cRider::doOpponentCollision(cRider* opponent, float impulse, t4Vector& dire
         Velocity += slide;
     } else {
         Velocity += push;
-        if (getMotionState() == 1 || (getMotionState() == 2 && RiderHandler->WipeoutMotionState == 1)) {
+        if (getMotionState() == MS_Air || (getMotionState() == MS_Wipeout && RiderHandler->WipeoutMotionState == cWipeoutMotionState::kWMS_Air)) {
             AirPredictor->startLaunchIntoAir(getPosition(), getVelocity(), TerminalVelocity);
             if (direction * getUp() * clamped > 0.0f) {
                 absImpulse = 0.0f;

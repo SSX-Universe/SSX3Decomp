@@ -905,7 +905,7 @@ void cFEStateNetConfig::func_001B5BD8(cUIState* state, unsigned int event)
             tARGB colour;
             thing->setColour((colour.set(1.0f, 0.5f, 0.5f, 0.5f), colour));
         }
-        setMode(7);
+        setMode(cUIState::kLOSEFOCUS);
         break;
     }
     case 0x10:
@@ -1218,7 +1218,7 @@ INCLUDE_ASM("fe/festatenetconfig", onWidgetEvent__16cFEStateAuthDNASP8cUIThingUi
 #ifdef SKIP_ASM
 void cFEStateAuthDNAS::onWidgetEvent(cUIThing* widget, unsigned int event)
 {
-    if (event != 0xD) {
+    if (event != cUIState::kONKEYBOARDEND) {
         cFEStateNet::onWidgetEvent(widget, event);
     }
 }
@@ -1305,9 +1305,9 @@ INCLUDE_ASM("fe/festatenetconfig", onWidgetMenu__16cFEStateAuthDNASP7cUIMenuUiUi
 int cFEStateAuthDNAS::onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int data)
 {
     switch (event) {
-    case 8:
-    case 9:
-        return 0x100;
+    case cUIMenu::kONOPTION:
+    case cUIMenu::kONMISC:
+        return cUIThing::kDEFAULTFRAMEJUMP;
     }
     return defaultWidgetMenuResult();
 }
@@ -1414,12 +1414,12 @@ INCLUDE_ASM("fe/festatenetconfig", onWidgetEvent__21cFEStateAuthDNASErrorP8cUITh
 void cFEStateAuthDNASError::onWidgetEvent(cUIThing* widget, unsigned int event)
 {
     switch (event) {
-    case 5:
-    case 6:
+    case cUIState::kONNEXT:
+    case cUIState::kONPREV:
         mpParentState->onPopupEvent(this, 0xF);
         break;
-    case 7:
-    case 8:
+    case cUIState::kONOPTION:
+    case cUIState::kONMISC:
         break;
     default:
         cFEStateNet::onWidgetEvent(widget, event);
@@ -1433,9 +1433,9 @@ INCLUDE_ASM("fe/festatenetconfig", onWidgetMenu__21cFEStateAuthDNASErrorP7cUIMen
 int cFEStateAuthDNASError::onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int data)
 {
     switch (event) {
-    case 8:
-    case 9:
-        return 0x100;
+    case cUIMenu::kONOPTION:
+    case cUIMenu::kONMISC:
+        return cUIThing::kDEFAULTFRAMEJUMP;
     }
     return defaultWidgetMenuResult();
 }

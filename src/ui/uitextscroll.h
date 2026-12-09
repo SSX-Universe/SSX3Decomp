@@ -24,6 +24,12 @@ struct tUITextScroll : public tUIBaseObject {
 
 class cUITextScroll : public cUIThing {
 public:
+    // PSP names.
+    enum eMode {
+        kTextScroll = 0,
+        kChatWindow = 1,
+    };
+
     cUITextScroll(cUIScreen* screen, cUIThing* parent);
     virtual ~cUITextScroll();
     void addUnicodeStringByID(unsigned int stringID);
@@ -48,7 +54,7 @@ public:
     struct tAttrTextScroll {
         tAttrTextScroll()
         {
-            mMode = 0;
+            mMode = kTextScroll;
             mShadow = 0;
             mUnicode = 0;
             mStaticColour = 0;
@@ -70,7 +76,7 @@ public:
     cListNode* last() { return mList.last(); }
     cListNode* getByIndex(int index) { return mList.getByIndex(index); }
     void addToFront(cListNode* node) { mList.addToFront(node); }
-    void setChatWindowMode() { mAttrTextScroll.mMode = 1; }
+    void setChatWindowMode() { mAttrTextScroll.mMode = cUITextScroll::kChatWindow; }
     void setSelectedColour(const tARGB& colour) { mSelectedColour = colour; }
     void setScrollBar(cUIScrollBar* scrollBar) { mpScrollBar = scrollBar; }
     void setLinesOffset(unsigned short offset) { mLinesOffset = offset; }

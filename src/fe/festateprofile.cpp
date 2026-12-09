@@ -103,18 +103,18 @@ int cFEStateProfileLoad::onWidgetMenu(cUIMenu* menu, unsigned int event, unsigne
 {
     cMCOverlayManager* manager = SSXApp->getMCManager();
     switch (event) {
-    case 6:
+    case cUIMenu::kONNEXT:
         if (!manager->mpMemCard->IsUsable(manager->mSelectedDevice)) {
-            return 0x100;
+            return cUIThing::kDEFAULTFRAMEJUMP;
         }
         break;
-    case 8:
+    case cUIMenu::kONOPTION:
         if (mScreenAction == 2 || !mDeleteButtonActive) {
-            return 0x100;
+            return cUIThing::kDEFAULTFRAMEJUMP;
         }
         break;
-    case 9:
-        return 0x100;
+    case cUIMenu::kONMISC:
+        return cUIThing::kDEFAULTFRAMEJUMP;
     }
     return defaultWidgetMenuResult();
 }

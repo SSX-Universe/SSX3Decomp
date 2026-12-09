@@ -160,7 +160,7 @@ void cFEStateCharSelect::onWidgetCreate(cUIThing* widget)
 {
     unsigned int hashName = widget->getHashName();
     if (hashName == GetHashValue32("names menu")) {
-        widget->setOrientation(cUIThing::kOrientation_Horizontal);
+        widget->setOrientation(cUIThing::kORIENTATION_HORIZONTAL);
         widget->setWrap(true);
         return;
     }

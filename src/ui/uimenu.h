@@ -69,6 +69,20 @@ public:
 // A menu: a group whose children are selectable items. Only the members used by decompiled code are declared.
 class cUIMenu : public cUIGroup {
 public:
+    // Menu events passed to onWidgetMenu (PSP names).
+    enum tUIMenuEvent {
+        kISSELECTABLE = 0,
+        kISHIGHLIGHTABLE = 1,
+        kSCROLLUP = 2,
+        kSCROLLDOWN = 3,
+        kSCROLLUPDATE = 4,
+        kSCROLLCHANGE = 5,
+        kONNEXT = 6,
+        kONPREVIOUS = 7,
+        kONOPTION = 8,
+        kONMISC = 9,
+    };
+
     // PSP name. The PS2 header declares its four flag bits directly at 0x90 (so the chars after them share the
     // word); the constructor, out of line in inline/uimenu_3A4FE0, clears them.
     struct tAttrMenu {

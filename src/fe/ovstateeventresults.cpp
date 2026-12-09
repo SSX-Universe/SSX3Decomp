@@ -279,10 +279,10 @@ INCLUDE_ASM("fe/ovstateeventresults", onWidgetMenu__23cOVState_HEAT_STANDINGSP7c
 #ifdef SKIP_ASM
 int cOVState_HEAT_STANDINGS::onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int index)
 {
-    if (event == 6) {
-        return 0x101;
+    if (event == cUIMenu::kONNEXT) {
+        return cUIThing::kDODEFAULT;
     }
-    return 0;
+    return cUIThing::kDONOTHING;
 }
 #endif
 
@@ -291,7 +291,7 @@ INCLUDE_ASM("fe/ovstateeventresults", onWidgetEvent__23cOVState_HEAT_STANDINGSP8
 // Choosing an item hands its misc data to the overlay manager and moves on.
 void cOVState_HEAT_STANDINGS::onWidgetEvent(cUIThing* thing, unsigned int event)
 {
-    if (thing && event == 5) {
+    if (thing && event == cUIState::kONNEXT) {
         cOVStateManager::setStatus(kOVSTATUS_GOTONEXT);
         cOVStateManager::mMiscData = thing->getMiscData();
     }
@@ -486,7 +486,7 @@ void cOVState_FINAL_STANDINGS::onGainFocus(cUIState* previous)
         }
         cUITextScroll* chat =
             static_cast<cUITextScroll*>(mpScreen->getObjectByHashName(GetHashValue32("textScrollChat")));
-        chat->mAttrTextScroll.mMode = 1;
+        chat->mAttrTextScroll.mMode = cUITextScroll::kChatWindow;
         chat->mSelectedColour = D_004C8408;
         chat->setInputMap(1);
         chat->setVisible(false);
@@ -560,10 +560,10 @@ INCLUDE_ASM("fe/ovstateeventresults", onWidgetMenu__24cOVState_FINAL_STANDINGSP7
 #ifdef SKIP_ASM
 int cOVState_FINAL_STANDINGS::onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int index)
 {
-    if (event == 6) {
-        return 0x101;
+    if (event == cUIMenu::kONNEXT) {
+        return cUIThing::kDODEFAULT;
     }
-    return 0;
+    return cUIThing::kDONOTHING;
 }
 #endif
 
@@ -572,7 +572,7 @@ INCLUDE_ASM("fe/ovstateeventresults", onWidgetEvent__24cOVState_FINAL_STANDINGSP
 // Choosing an item hands its misc data to the overlay manager and moves on.
 void cOVState_FINAL_STANDINGS::onWidgetEvent(cUIThing* thing, unsigned int event)
 {
-    if (thing && event == 5) {
+    if (thing && event == cUIState::kONNEXT) {
         cOVStateManager::setStatus(kOVSTATUS_GOTONEXT);
         cOVStateManager::mMiscData = thing->getMiscData();
     }
@@ -691,7 +691,7 @@ INCLUDE_ASM("fe/ovstateeventresults", onWidgetEvent__21cUnknownOVState473E00P8cU
 #ifdef SKIP_ASM
 void cUnknownOVState473E00::onWidgetEvent(cUIThing* thing, unsigned int event)
 {
-    if (thing && event == 5 && Unknown0A0) {
+    if (thing && event == cUIState::kONNEXT && Unknown0A0) {
         cGame* game = SSXApp->getGame();
         game->UI->getStateStack()->purgeNormalStates();
         game->doNextState();
@@ -703,10 +703,10 @@ INCLUDE_ASM("fe/ovstateeventresults", onWidgetMenu__21cUnknownOVState473E00P7cUI
 #ifdef SKIP_ASM
 int cUnknownOVState473E00::onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int index)
 {
-    if (event == 6 && Unknown0A0) {
+    if (event == cUIMenu::kONNEXT && Unknown0A0) {
         return defaultWidgetMenuResult();
     }
-    return 0;
+    return cUIThing::kDONOTHING;
 }
 #endif
 
@@ -869,7 +869,7 @@ INCLUDE_ASM("fe/ovstateeventresults", onWidgetEvent__21cUnknownOVState473D28P8cU
 #ifdef SKIP_ASM
 void cUnknownOVState473D28::onWidgetEvent(cUIThing* thing, unsigned int event)
 {
-    if (thing && event == 5 && Unknown0A0) {
+    if (thing && event == cUIState::kONNEXT && Unknown0A0) {
         cGame* game = SSXApp->getGame();
         game->UI->getStateStack()->purgeNormalStates();
         game->doNextState();
@@ -881,10 +881,10 @@ INCLUDE_ASM("fe/ovstateeventresults", onWidgetMenu__21cUnknownOVState473D28P7cUI
 #ifdef SKIP_ASM
 int cUnknownOVState473D28::onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int index)
 {
-    if (event == 6 && Unknown0A0) {
+    if (event == cUIMenu::kONNEXT && Unknown0A0) {
         return defaultWidgetMenuResult();
     }
-    return 0;
+    return cUIThing::kDONOTHING;
 }
 #endif
 
@@ -1024,10 +1024,10 @@ INCLUDE_ASM("fe/ovstateeventresults", onWidgetMenu__21cUnknownOVState473ED8P7cUI
 #ifdef SKIP_ASM
 int cUnknownOVState473ED8::onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int index)
 {
-    if (event == 6) {
-        return 0x101;
+    if (event == cUIMenu::kONNEXT) {
+        return cUIThing::kDODEFAULT;
     }
-    return 0;
+    return cUIThing::kDONOTHING;
 }
 #endif
 
@@ -1036,7 +1036,7 @@ INCLUDE_ASM("fe/ovstateeventresults", onWidgetEvent__21cUnknownOVState473ED8P8cU
 // Choosing an item hands its misc data to the overlay manager and moves on.
 void cUnknownOVState473ED8::onWidgetEvent(cUIThing* thing, unsigned int event)
 {
-    if (thing && event == 5) {
+    if (thing && event == cUIState::kONNEXT) {
         cOVStateManager::setStatus(kOVSTATUS_GOTONEXT);
         cOVStateManager::mMiscData = thing->getMiscData();
     }
@@ -1084,7 +1084,7 @@ INCLUDE_ASM("fe/ovstateeventresults", onWidgetEvent__21cUnknownOVState473C50P8cU
 // Choosing an item hands its misc data to the overlay manager and moves on.
 void cUnknownOVState473C50::onWidgetEvent(cUIThing* thing, unsigned int event)
 {
-    if (thing && event == 5) {
+    if (thing && event == cUIState::kONNEXT) {
         cOVStateManager::setStatus(kOVSTATUS_GOTONEXT);
         cOVStateManager::mMiscData = thing->getMiscData();
     }

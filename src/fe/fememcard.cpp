@@ -64,9 +64,9 @@ INCLUDE_ASM("fe/fememcard", onWidgetMenu__10cFEMemCardP7cUIMenuUiUi);
 int cFEMemCard::onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int item)
 {
     switch (event) {
-    case 8:
-    case 9:
-        return 0x100;
+    case cUIMenu::kONOPTION:
+    case cUIMenu::kONMISC:
+        return cUIThing::kDEFAULTFRAMEJUMP;
     }
     return defaultWidgetMenuResult();
 }

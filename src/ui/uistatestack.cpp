@@ -20,7 +20,7 @@ bool cUIStateStack::enableState(char mode)
             if (state->getMode() == mode && !state->isExplicit()) {
                 state->setVisible(true);
                 state->setEnabled(true);
-                state->setMode(2);
+                state->setMode(cUIState::kPENDINGCREATE);
                 state->setFirstTime(true);
                 return true;
             }
@@ -98,7 +98,7 @@ bool cUIStateStack::updateLoop()
                 case 2:
                     oncreate = true;
                     pState->onCreateScreen();
-                    pState->setMode(4);
+                    pState->setMode(cUIState::kGAINTRANSITION);
                     pState->updateScreens();
                     if (pState->isPopup()) {
                         cUIState* pParentState = pState->mpParentState;
@@ -110,7 +110,7 @@ bool cUIStateStack::updateLoop()
                     // fall through
                 case 4:
                     if (pState->onGainTransition(pState->isFirstTime())) {
-                        pState->setMode(3);
+                        pState->setMode(cUIState::kGAINFOCUS);
                     }
                     pState->setFirstTime(false);
                     pState->updateScreens();
@@ -121,7 +121,7 @@ bool cUIStateStack::updateLoop()
                         pState->setFirstTime(false);
                     }
                     pState->onGainFocus(0);
-                    pState->setMode(5);
+                    pState->setMode(cUIState::kUPDATE);
                     pState->updateScreens();
                     break;
                 case 5:
@@ -130,7 +130,7 @@ bool cUIStateStack::updateLoop()
                     break;
                 case 6:
                     if (pState->onLoseTransition()) {
-                        pState->setMode(7);
+                        pState->setMode(cUIState::kLOSEFOCUS);
                     }
                     pState->setFirstTime(true);
                     pState->updateScreens();
@@ -140,7 +140,7 @@ bool cUIStateStack::updateLoop()
                     ondestroy = true;
                     pState->onLoseFocus(0);
                     pState->onDestroyScreen();
-                    pState->setMode(8);
+                    pState->setMode(cUIState::kNOFOCUS);
                     pState->setEnabled(false);
                     if (pState->isPendingDelete()) {
                         pState->removeFromList();
@@ -228,7 +228,7 @@ cUIState* cUIStateStack::pop(int count)
             if (state == 0) {
                 break;
             }
-            state->setMode(6);
+            state->setMode(cUIState::kLOSETRANSITION);
             state->setPendingDelete(true);
             state = static_cast<cUIState*>(state->next());
             i++;
@@ -243,8 +243,8 @@ INCLUDE_ASM("ui/uistatestack", func_0039F200__13cUIStateStackP8cUIState);
 // Suspends (mode 6, marked for deletion) an enabled state that is in mode 5.
 void cUIStateStack::func_0039F200(cUIState* state)
 {
-    if (state->isEnabled() && state->getMode() == 5) {
-        state->setMode(6);
+    if (state->isEnabled() && state->getMode() == cUIState::kUPDATE) {
+        state->setMode(cUIState::kLOSETRANSITION);
         state->setPendingDelete(true);
     }
 }
@@ -291,12 +291,12 @@ void cUIStateStack::pushSpecial(cUIState* state, bool enabled, bool pendingDelet
 {
     cUIState* current = getCurrentState();
     if (current != 0) {
-        if (current->isEnabled() && current->getMode() == 5) {
-            current->setMode(7);
+        if (current->isEnabled() && current->getMode() == cUIState::kUPDATE) {
+            current->setMode(cUIState::kLOSEFOCUS);
             current->setPendingDelete(pendingDelete);
         }
     } else {
-        state->setMode(2);
+        state->setMode(cUIState::kPENDINGCREATE);
         enabled = true;
     }
     mStack.addToFront(state);
@@ -316,17 +316,17 @@ void cUIStateStack::push(cUIState* state)
         if (top->isEnabled() && !top->isExplicit()) {
             int mode = top->getMode();
             if (mode < 6) {
-                top->setMode(6);
+                top->setMode(cUIState::kLOSETRANSITION);
                 top->setPendingDelete(true);
                 covered = true;
             }
         }
     }
     if (covered) {
-        state->setMode(1);
+        state->setMode(cUIState::kPENDINGNEXT);
         state->setEnabled(false);
     } else {
-        state->setMode(2);
+        state->setMode(cUIState::kPENDINGCREATE);
         state->setEnabled(true);
     }
     mStack.addToFront(state);
@@ -346,7 +346,7 @@ void cUIStateStack::pushCheck(cUIState* state)
         if (top->isPopup()) {
             do {
                 if (top->getMode() < 6) {
-                    top->setMode(7);
+                    top->setMode(cUIState::kLOSEFOCUS);
                     top->setPendingDelete(true);
                 }
                 top->setPushCheck(true);
@@ -359,17 +359,17 @@ void cUIStateStack::pushCheck(cUIState* state)
                 int mode = top->getMode();
                 if (mode < 6) {
                     covered = true;
-                    top->setMode(6);
+                    top->setMode(cUIState::kLOSETRANSITION);
                     top->setPendingDelete(true);
                 }
             }
         }
     }
     if (covered) {
-        state->setMode(1);
+        state->setMode(cUIState::kPENDINGNEXT);
         state->setEnabled(false);
     } else {
-        state->setMode(2);
+        state->setMode(cUIState::kPENDINGCREATE);
         state->setEnabled(true);
     }
     mStack.addToFront(state);
@@ -385,7 +385,7 @@ cUIState* cUIStateStack::popToFloor()
     if (state != 0) {
         while (state->isPopup() && !state->isPopFloor()) {
             if (state->getMode() < 6) {
-                state->setMode(7);
+                state->setMode(cUIState::kLOSEFOCUS);
                 state->setPendingDelete(true);
             }
             state = static_cast<cUIState*>(state->next());
@@ -405,7 +405,7 @@ cUIState* cUIStateStack::func_0039F698()
     if (state != 0) {
         while (state->isPopup()) {
             if (state->getMode() < 6) {
-                state->setMode(7);
+                state->setMode(cUIState::kLOSEFOCUS);
                 state->setPendingDelete(true);
             }
             state = static_cast<cUIState*>(state->next());
@@ -425,13 +425,13 @@ cUIState* cUIStateStack::popToStateInclusive()
     if (state != 0) {
         while (state->isPopup()) {
             if (state->getMode() < 6) {
-                state->setMode(7);
+                state->setMode(cUIState::kLOSEFOCUS);
                 state->setPendingDelete(true);
             }
             state = static_cast<cUIState*>(state->next());
         }
         if (state->getMode() < 6) {
-            state->setMode(7);
+            state->setMode(cUIState::kLOSEFOCUS);
             state->setPendingDelete(true);
         }
         return static_cast<cUIState*>(state->next());
@@ -471,7 +471,7 @@ void cUIStateStack::purgeNormalStates()
     if (state != 0) {
         while (!state->isSentinel()) {
             cUIState* next = static_cast<cUIState*>(state->next());
-            state->setMode(7);
+            state->setMode(cUIState::kLOSEFOCUS);
             state->setPendingDelete(true);
             state->setEnabled(true);
             state = next;

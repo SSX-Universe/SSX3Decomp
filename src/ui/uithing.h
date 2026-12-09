@@ -79,6 +79,26 @@ public:
 // A UI element. The virtual order is the retail cUIText vtable's (D_00494588).
 class cUIThing : public cListNode {
 public:
+    // Sound slots for setSound/getSound (PSP names).
+    enum tSound {
+        kSOUNDERROR = 0,
+        kSOUNDSELECT = 1,
+        kSOUNDNUM = 2,
+    };
+
+    // What a widget handler returns: flags for the default sound and the default keyframer jump (PSP names).
+    enum tUIThingResult {
+        kDONOTHING = 0,
+        kNOFRAMEJUMP = 0,
+        kNOSOUND = 0,
+        kDEFAULTSOUND = 1,
+        kDOONLYSOUND = 1,
+        kERRORSOUND = 0x10,
+        kDEFAULTFRAMEJUMP = 0x100,
+        kDOONLYFRAMEJUMP = 0x100,
+        kDODEFAULT = 0x101,
+    };
+
     cUIThing(cUIScreen* screen, cUIThing* parent);
 
 protected:
@@ -134,10 +154,10 @@ public:
     void setHashName(unsigned int hashName) { mHashName = hashName; }
     void setDrawLayer(unsigned char layer) { mAttr.mLayer = layer; }
     unsigned char getDrawLayer() const { return mAttr.mLayer; }
-    // Orientation 0 is horizontal (isHorizontal); the value names are descriptive.
+    // PSP names.
     enum tOrientation {
-        kOrientation_Horizontal = 0,
-        kOrientation_Vertical = 1,
+        kORIENTATION_HORIZONTAL = 0,
+        kORIENTATION_VERTICAL = 1,
     };
     void setOrientation(tOrientation orientation) { mAttr.mOrientation = orientation; }
     void setWrap(bool wrap) { mAttr.mWrap = wrap; }

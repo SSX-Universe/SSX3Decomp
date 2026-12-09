@@ -271,9 +271,9 @@ INCLUDE_ASM("fe/festatenetchallenge", onWidgetMenu__22cFEStateChallengePopupP7cU
 int cFEStateChallengePopup::onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int data)
 {
     switch (event) {
-    case 8:
-    case 9:
-        return 0x100;
+    case cUIMenu::kONOPTION:
+    case cUIMenu::kONMISC:
+        return cUIThing::kDEFAULTFRAMEJUMP;
     }
     return defaultWidgetMenuResult();
 }
@@ -436,7 +436,7 @@ void cFEStateChallengePopup::onWidgetEvent(cUIThing* widget, unsigned int event)
                 cUITemplate_MAP::mMapStyle = kMAPSTYLE_FE_SELECTPEAKEVENT;
                 cUITemplate_MAP::mMapFEStart = kMAPFESTARTPOINT_PEAK;
                 cFEStateEventSelect* state = new ("cFEStateEventSelect", 0x100, 0) cFEStateEventSelect(mpEngine, 1);
-                state->setMode(1);
+                state->setMode(cUIState::kPENDINGNEXT);
                 mpEngine->getStateStack()->pushSpecial(state, false, false);
                 break;
             }
@@ -1153,9 +1153,9 @@ INCLUDE_ASM("fe/festatenetchallenge", onWidgetMenu__30cFEStateChallengeReceivedP
 int cFEStateChallengeReceivedPopup::onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int data)
 {
     switch (event) {
-    case 8:
-    case 9:
-        return 0x100;
+    case cUIMenu::kONOPTION:
+    case cUIMenu::kONMISC:
+        return cUIThing::kDEFAULTFRAMEJUMP;
     }
     return defaultWidgetMenuResult();
 }
@@ -1537,7 +1537,7 @@ void cFEStateOnlineCharacterSelect::onWidgetEvent(cUIThing* widget, unsigned int
 {
     if (widget) {
         switch (event) {
-        case 5:
+        case cUIState::kONNEXT:
             if (Unknown6DC == 0 && cSetupMan::mSetupMan) {
                 if (Unknown6E0 != reinterpret_cast<int>(Unknown6D0->getCurrentEntryData())) {
                     cBENewPlayerInterface* player = static_cast<cBENewPlayerInterface*>(
@@ -1553,7 +1553,7 @@ void cFEStateOnlineCharacterSelect::onWidgetEvent(cUIThing* widget, unsigned int
                 Unknown6DC = 1;
             }
             break;
-        case 6:
+        case cUIState::kONPREV:
             if (Unknown6DC == 0) {
                 cScreenPopup* popup = createPopup();
                 popup->info.setPopupType(2);
@@ -1570,7 +1570,7 @@ void cFEStateOnlineCharacterSelect::onWidgetEvent(cUIThing* widget, unsigned int
                 Unknown6DC = 0;
             }
             break;
-        case 9:
+        case cUIState::kONCHANGE:
             if (widget->getHashName() == GetHashValue32("LBChallengerSelect")) {
                 cSetupMan* setup = cSetupMan::mSetupMan;
                 setup->func_00264F88(Unknown6D0->getCurrentEntryData());
@@ -2332,7 +2332,7 @@ INCLUDE_ASM("fe/festatenetchallenge", onWidgetEvent__16cFEStateChatRoomP8cUIThin
 void cFEStateChatRoom::onWidgetEvent(cUIThing* widget, unsigned int event)
 {
     switch (event) {
-    case 5: {
+    case cUIState::kONNEXT: {
         int index = widget->getMiscData();
         if (!LobbyMan::mLobbyMan->func_0025F248(index)) {
             func_001A9890(LobbyMan::mLobbyMan->func_0025F1E0(index, 0));
@@ -2340,7 +2340,7 @@ void cFEStateChatRoom::onWidgetEvent(cUIThing* widget, unsigned int event)
         }
         break;
     }
-    case 1: {
+    case cUIState::kONGAINFOCUS: {
         for (int i = 0; i < 6; i++) {
             char name[0x20];
             sprintf(name, "PlayerListItem%02d", i);
@@ -2352,7 +2352,7 @@ void cFEStateChatRoom::onWidgetEvent(cUIThing* widget, unsigned int event)
         cFEStateNet::onWidgetEvent(widget, event);
         break;
     }
-    case 2: {
+    case cUIState::kONLOSEFOCUS: {
         for (int i = 0; i < 6; i++) {
             char name[0x20];
             sprintf(name, "PlayerListItem%02d", i);
@@ -2364,7 +2364,7 @@ void cFEStateChatRoom::onWidgetEvent(cUIThing* widget, unsigned int event)
         cFEStateNet::onWidgetEvent(widget, event);
         break;
     }
-    case 6: {
+    case cUIState::kONPREV: {
         Unknown6F8 = 1;
         cScreenPopup* popup = createPopup();
         popup->info.setPopupType(0);
@@ -2377,12 +2377,12 @@ void cFEStateChatRoom::onWidgetEvent(cUIThing* widget, unsigned int event)
         LobbyMan::mLobbyMan->func_0025D800(room, 0);
         break;
     }
-    case 8:
+    case cUIState::kONMISC:
         if (mAttrState.mHasPopup == 0) {
             func_001A9B58();
         }
         break;
-    case 0xD:
+    case cUIState::kONKEYBOARDEND:
         func_001B33D8();
         break;
     default:
@@ -2450,7 +2450,7 @@ INCLUDE_ASM("fe/festatenetchallenge", onWidgetMenu__16cFEStateChatRoomP7cUIMenuU
 #ifdef SKIP_ASM
 int cFEStateChatRoom::onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int data)
 {
-    if (event == 4) {
+    if (event == cUIMenu::kSCROLLUPDATE) {
         if (menu == Unknown6FC[0]) {
             Unknown704[0] = data;
             func_001B2378(0);

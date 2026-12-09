@@ -365,7 +365,7 @@ inline void cFEStateProgressiveVerifyPS2::onUpdate()
 // "Continue" goes on to the memory card check.
 inline void cFEStateProgressiveVerifyPS2::onWidgetEvent(cUIThing* widget, unsigned int event)
 {
-    if (widget && event == 5 && widget->getHashName() == GetHashValue32("yes")) {
+    if (widget && event == cUIState::kONNEXT && widget->getHashName() == GetHashValue32("yes")) {
         cUIState* state = new ("cFEStateMemCard", 0, 0) cFEStateMemCard(getEngine());
         getEngine()->getStateStack()->push(state);
     }
@@ -373,7 +373,7 @@ inline void cFEStateProgressiveVerifyPS2::onWidgetEvent(cUIThing* widget, unsign
 
 inline int cFEStateProgressiveVerifyPS2::onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int item)
 {
-    return event == 6 ? 0x101 : 0;
+    return event == cUIMenu::kONNEXT ? 0x101 : 0;
 }
 #endif
 
@@ -382,7 +382,7 @@ inline int cFEStateProgressiveVerifyPS2::onWidgetMenu(cUIMenu* menu, unsigned in
 
 inline int cFEStateProgressive::onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int item)
 {
-    return event == 6 ? 0x101 : 0;
+    return event == cUIMenu::kONNEXT ? 0x101 : 0;
 }
 // These use string literals, static data or other headers, so the real build (which links every function
 // from asm) only gets the declarations (docs/data_sections.md).
@@ -402,7 +402,7 @@ inline void cFEStateProgressive::onCreateScreen()
 // "yes" switches to progressive scan; either answer opens the confirmation.
 inline void cFEStateProgressive::onWidgetEvent(cUIThing* widget, unsigned int event)
 {
-    if (widget && event == 5) {
+    if (widget && event == cUIState::kONNEXT) {
         if (widget->getHashName() == GetHashValue32("yes")) {
             cUIState* verify = new ("cFEStateProgressiveVerifyPS2", 0, 0) cFEStateProgressiveVerifyPS2(getEngine(), false);
             getEngine()->getStateStack()->push(verify);

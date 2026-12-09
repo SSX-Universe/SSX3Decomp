@@ -81,8 +81,8 @@ INCLUDE_ASM("fe/festateeventselect", onWidgetEvent__19cFEStateEventSelectP8cUITh
 // next (or previous) state is pushed behind the transition.
 void cFEStateEventSelect::onWidgetEvent(cUIThing* widget, unsigned int event)
 {
-    if (event == 5) {
-        if (1 != mMap.onWidgetEvent(widget, 5)) {
+    if (event == cUIState::kONNEXT) {
+        if (1 != mMap.onWidgetEvent(widget, cUIState::kONNEXT)) {
             return;
         }
         bool online = D_004A1A70 == 1;
@@ -106,8 +106,8 @@ void cFEStateEventSelect::onWidgetEvent(cUIThing* widget, unsigned int event)
                 getEngine()->getStateStack()->push(state);
             }
         }
-    } else if (event == 6) {
-        if (1 != mMap.onWidgetEvent(widget, 6)) {
+    } else if (event == cUIState::kONPREV) {
+        if (1 != mMap.onWidgetEvent(widget, cUIState::kONPREV)) {
             return;
         }
         bool online = D_004A1A70 == 1;
@@ -143,9 +143,9 @@ INCLUDE_ASM("fe/festateeventselect", onWidgetMenu__19cFEStateEventSelectP7cUIMen
 int cFEStateEventSelect::onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int value)
 {
     if (!mMap.onWidgetMenu(menu, event, value)) {
-        return 0;
+        return cUIThing::kDONOTHING;
     }
-    return 0x101;
+    return cUIThing::kDODEFAULT;
 }
 #endif
 

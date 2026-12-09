@@ -93,7 +93,7 @@ inline bool cFEPopupVideoCalibration::onInputBegin(cUIInput* input)
             Unknown048 = 1;
         } else {
             setPendingDelete(true);
-            setMode(7);
+            setMode(cUIState::kLOSEFOCUS);
         }
         cUISoundInterface* sound = &D_004A5A58;
         cUISoundInterface* engineSound = getEngine()->mpSound;
