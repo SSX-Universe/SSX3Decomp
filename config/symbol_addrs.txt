@@ -9310,6 +9310,7 @@ __vn__FUiPCcii = 0x00317E30; //type:func
 __builtin_delete = 0x00317E50; //type:func
 __builtin_vec_delete = 0x00317E98; //type:func
 func_00317EE0__Fv = 0x00317EE0; //type:func
+func_00317F18__Fv = 0x00317F18; //type:func
 BXFILE_exists = 0x00317F38; //type:func
 BXFILE_sizez__FPCc = 0x00317F60; //type:func
 BXFILE_size = 0x00317F98; //type:func

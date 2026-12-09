@@ -57,7 +57,14 @@ void func_00317EE0()
 }
 #endif
 
-INCLUDE_ASM("bx/bx", func_00317F18);
+INCLUDE_ASM("bx/bx", func_00317F18__Fv);
+#ifdef SKIP_ASM
+// Unnamed: checks the memory manager's heap (no caller found; see docs/unnamed_symbols.md).
+void func_00317F18()
+{
+    cMemMan::validate();
+}
+#endif
 
 INCLUDE_ASM("bx/bx", BXFILE_exists);
 #ifdef SKIP_ASM
