@@ -10811,6 +10811,7 @@ func_003885E0__15cPS2GraphicsManPP16tBoardWakeVertexiiiiiff = 0x003885E0; //type
 GetTexel__15cPS2GraphicsManUiff13eGMFilterMode = 0x003889F0; //type:func
 SetScreenClearColour__15cPS2GraphicsManRC4tRGB = 0x00389098; //type:func
 loadexecpurge__15cPS2GraphicsMan = 0x00389118; //type:func
+__15tUnknownTenVec3ffffffffffffffffffffffffffffff = 0x00389160; //type:func
 Clear__11cIrradiance = 0x00389260; //type:func
 func_00389290__11cIrradiancePCf = 0x00389290; //type:func
 func_00389308__11cIrradianceffffRC8t3Vector = 0x00389308; //type:func

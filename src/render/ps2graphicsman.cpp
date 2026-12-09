@@ -2175,4 +2175,56 @@ void cPS2GraphicsMan::loadexecpurge()
 }
 #endif
 
-INCLUDE_ASM("render/ps2graphicsman", func_00389160);
+INCLUDE_ASM("render/ps2graphicsman", __15tUnknownTenVec3ffffffffffffffffffffffffffffff);
+#ifdef SKIP_ASM
+// Constructor of a struct of ten 3-float vectors (w = 0), 0xA0 bytes. No caller, no source name; descriptive
+// placeholder (docs/unnamed_symbols.md).
+struct tUnknownTenVec3 {
+    float v[10][4];
+    tUnknownTenVec3(float v0x, float v0y, float v0z, float v1x, float v1y, float v1z, float v2x, float v2y, float v2z, float v3x, float v3y, float v3z, float v4x, float v4y, float v4z, float v5x, float v5y, float v5z, float v6x, float v6y, float v6z, float v7x, float v7y, float v7z, float v8x, float v8y, float v8z, float v9x, float v9y, float v9z);
+};
+
+tUnknownTenVec3::tUnknownTenVec3(float v0x, float v0y, float v0z, float v1x, float v1y, float v1z, float v2x, float v2y, float v2z, float v3x, float v3y, float v3z, float v4x, float v4y, float v4z, float v5x, float v5y, float v5z, float v6x, float v6y, float v6z, float v7x, float v7y, float v7z, float v8x, float v8y, float v8z, float v9x, float v9y, float v9z)
+{
+    v[0][0] = v0x;
+    v[1][0] = v1x;
+    v[2][0] = v2x;
+    v[3][0] = v3x;
+    v[4][0] = v4x;
+    v[5][0] = v5x;
+    v[6][0] = v6x;
+    v[7][0] = v7x;
+    v[8][0] = v8x;
+    v[9][0] = v9x;
+    v[0][1] = v0y;
+    v[1][1] = v1y;
+    v[2][1] = v2y;
+    v[3][1] = v3y;
+    v[4][1] = v4y;
+    v[5][1] = v5y;
+    v[6][1] = v6y;
+    v[7][1] = v7y;
+    v[8][1] = v8y;
+    v[9][1] = v9y;
+    v[0][2] = v0z;
+    v[1][2] = v1z;
+    v[2][2] = v2z;
+    v[3][2] = v3z;
+    v[4][2] = v4z;
+    v[5][2] = v5z;
+    v[6][2] = v6z;
+    v[7][2] = v7z;
+    v[8][2] = v8z;
+    v[9][2] = v9z;
+    v[0][3] = 0.0f;
+    v[1][3] = 0.0f;
+    v[2][3] = 0.0f;
+    v[3][3] = 0.0f;
+    v[4][3] = 0.0f;
+    v[5][3] = 0.0f;
+    v[6][3] = 0.0f;
+    v[7][3] = 0.0f;
+    v[8][3] = 0.0f;
+    v[9][3] = 0.0f;
+}
+#endif

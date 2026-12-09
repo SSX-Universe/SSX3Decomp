@@ -922,3 +922,4 @@ No symbol table has names for these (config/symbol_addrs.txt, the PSP map and Ju
 - world/chunkresolve: `func_00210608__FPc`, called when a chunk of stream data type 21 is unloaded (cPS2ChunkResolve::unresolve).
 - snd/cmn/stpparse: `D_0044C580`, the default ENVELOPE (time 0x7FFFFFFF, volume 127) SNDI_parsetimbre uses when no tag gives one.
 - dirtysock/rpc-e: `D_00451300` (the "call queued" SIF command packet) and `D_004A5B08` (set while a synchronous call sleeps), used by _RpcCall.
+- render/ps2graphicsman `tUnknownTenVec3::tUnknownTenVec3(30 floats)` (was func_00389160, 0x389160): constructor of a 0xA0-byte struct of ten 3-float vectors with w = 0. No caller and no PSP name; the class name is a descriptive placeholder.
