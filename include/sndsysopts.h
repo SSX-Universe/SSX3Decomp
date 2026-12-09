@@ -60,9 +60,31 @@ struct SNDSYSVEC {
     /* 0x10 */ void* profileleave;
 };
 
+// The output capabilities block (SNDSYSCAP in the PSP build, 0x1C there). The PS2 one is 0x20 bytes; only the fields
+// SNDPLATFORM_outputcaps fills in are named, by offset.
+struct SNDSYSCAP {
+    /* 0x00 */ unsigned short Unknown00;
+    /* 0x02 */ unsigned short Unknown02;
+    /* 0x04 */ unsigned char Unknown04;
+    /* 0x05 */ unsigned char Unknown05;
+    /* 0x06 */ unsigned char Unknown06;
+    /* 0x07 */ unsigned char Unknown07;
+    /* 0x08 */ unsigned char Unknown08;
+    /* 0x09 */ char Unknown09[3];
+    /* 0x0C */ unsigned char Unknown0C;
+    /* 0x0D */ char Unknown0D[6];
+    /* 0x13 */ unsigned char Unknown13;
+    /* 0x14 */ unsigned short Unknown14;
+    /* 0x16 */ unsigned short Unknown16;
+    /* 0x18 */ unsigned short Unknown18;
+    /* 0x1A */ unsigned short Unknown1A;
+    /* 0x1C */ unsigned short Unknown1C;
+    /* 0x1E */ unsigned short Unknown1E;
+};
+
 // Size 0xD4 (0xCC in the PSP build).
 struct SNDSYSOPTS {
-    /* 0x00 */ char cap[0x20];      // a SNDSYSCAP in the PSP build (0x1C there; its PS2 layout is unknown)
+    /* 0x00 */ char cap[0x20];      // a SNDSYSCAP (see above); the PSP build has 0x1C bytes
     /* 0x20 */ struct SNDSYSSET set;
     /* 0xC0 */ struct SNDSYSVEC vec;
 };
