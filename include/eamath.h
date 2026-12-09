@@ -328,6 +328,36 @@ inline t4Vector splineSlope(const t4Matrix& emat, float w)
     return emat * v;
 }
 
+// t3Matrix helpers that need fSinCos (t3mat in the PSP build).
+inline void t3Matrix::setRotation(const t3Vector& axis, float angle)
+{
+    float s, c;
+    EA::Math::fSinCos(angle, s, c);
+    float t = 1.0f - c;
+    float tx = t * axis.x;
+    float ty = t * axis.y;
+    float tz = t * axis.z;
+    float sx = s * axis.x;
+    float sy = s * axis.y;
+    float sz = s * axis.z;
+    m[0][0] = tx * axis.x + c;
+    m[1][0] = tx * axis.y + sz;
+    m[2][0] = tx * axis.z - sy;
+    m[0][1] = ty * axis.x - sz;
+    m[1][1] = ty * axis.y + c;
+    m[2][1] = ty * axis.z + sx;
+    m[0][2] = tz * axis.x + sy;
+    m[1][2] = tz * axis.y - sx;
+    m[2][2] = tz * axis.z + c;
+}
+
+inline void t3Matrix::rotate(const t3Vector& axis, float angle)
+{
+    t3Matrix rotation;
+    rotation.setRotation(axis, angle);
+    *this *= rotation;
+}
+
 // t4Matrix helpers that need fSinCos (t4mat in the PSP build).
 inline void t4Matrix::makeAnimMat(const t3Vector& pos, const t3Vector& rot)
 {

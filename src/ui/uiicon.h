@@ -30,6 +30,7 @@ public:
     virtual ~cUIIcon() {}
     virtual char getType() { return 0x11; }
     virtual void setUIData(tUIBaseObject* data);
+    virtual void render2D(float x, float y);
 
     // Inline in the PSP build too.
     cUIIcon(cUIScreen* screen, cUIThing* parent) : cUIThing(screen, parent)
