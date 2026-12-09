@@ -10957,6 +10957,7 @@ func_003896C0__11cIrradianceRC8t4Vectorf = 0x003896C0; //type:func
 __pl__FRC11cIrradianceT0 = 0x00389730; //type:func
 __ml__FRC11cIrradiancef = 0x003897A0; //type:func
 __ml__11cIrradiancef = 0x00389810; //type:func
+func_00389840__11cIrradianceRC8t3Matrixii = 0x00389840; //type:func
 func_00389C38__11cIrradiancePC8t4Vector = 0x00389C38; //type:func
 func_00389CB8__11cIrradiancePC8t4Vectorf = 0x00389CB8; //type:func
 func_0038A530__FRC8t3VectorR8t4VectorPC12tLightRecordPfN23 = 0x0038A530; //type:func

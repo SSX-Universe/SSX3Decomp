@@ -1649,3 +1649,13 @@ in lib/spch, but only when it reaches MATCH. Functions that already match withou
   `t4Vector(info.Ipos)` (99.65%, kept); moving the 0.5 / speed locals before or after (99.39%, 97.43%); a const ref;
   a `cRiderState*` local; `t4Vector(info.Ivel)`; `+ t4Vector::Zero` (all worse).
 - `tSplineRecord::m_RID` (PSP name) is now declared at 0x00 for `SplineID`.
+
+## render/irradiance: cIrradiance::func_00389CB8 (99.69%)
+
+- Ported from DevvyDont addSunTerm in our names (setIdentity/translate/preRotate/transpose, `frame * axisSwap`,
+  the lobe as a local cIrradiance with func_00389840 and func_00389620 as members).
+- The only gap is `frame.translate(eye)`: retail reads and writes the matrix rows through s4 (`0x0(s4)`..
+  `0x30(s4)`), ours through `0x120(sp)`... because `t4Matrix::translate` passes the rows as "m" operands, which
+  cLookAtChaseAlgorithm::calcPose needs. A register-based ("r"(this)) translate would match here.
+- Tried: a pointer to the frame (99.13%: only row 0 goes through the register), setIdentity instead of copying
+  Identity (same 99.69%).
