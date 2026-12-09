@@ -942,8 +942,8 @@ bool cRider::isRailBoardIntersect(const t4Vector& start, const t4Vector& end)
     }
 
     float along = bracket(tolerance - reach, axis * (start - center), reach - tolerance);
-    t4Vector first = center + along * axis;
-    float distance = ~(first - start);
+    t4Vector delta = center + along * axis - start;
+    float distance = ~delta;
     if (distance <= tolerance) {
         return true;
     }
@@ -961,7 +961,8 @@ bool cRider::isRailBoardIntersect(const t4Vector& start, const t4Vector& end)
     if (!OverlapList->splineIntersect(point, &hit, 1, 300.0f)) {
         return false;
     }
-    distance = ~(point - hit.Ipos);
+    delta = point - hit.Ipos;
+    distance = ~delta;
     return distance <= tolerance;
 }
 #endif
