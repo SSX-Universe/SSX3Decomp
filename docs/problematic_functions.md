@@ -1653,3 +1653,13 @@ in lib/spch, but only when it reaches MATCH. Functions that already match withou
   (74%). Retail has no entry test (a do-while shape), copies the base into v1, and stores the final 0 into
   `D_004A2760` from `v0` (the loop's exit test, known 0). Same behaviour.
 - Tried: pointer loop with an end local (74%), index loop (82.72%), do-while storing the exit test (76.61%).
+
+## `ai/motion/railslidemotion` — `cRailslideMotion::step` (99.65%)
+
+- Ported from DevvyDont. The only difference is scheduling around `SurfacePos = info.Ipos; GroundVelocity = info.Ivel;`.
+  Retail loads the `lq` of Ipos before it reloads the rider pointer and stores via `a0`, then `v1`. Ours reloads
+  the rider first. The code does the same thing.
+- Tried: a plain assignment (99.39%); a scoped `t4Vector contact` copy (99.65%, but it spills to the stack);
+  `t4Vector(info.Ipos)` (99.65%, kept); moving the 0.5 / speed locals before or after (99.39%, 97.43%); a const ref;
+  a `cRiderState*` local; `t4Vector(info.Ivel)`; `+ t4Vector::Zero` (all worse).
+- `tSplineRecord::m_RID` (PSP name) is now declared at 0x00 for `SplineID`.
