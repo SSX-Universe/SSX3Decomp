@@ -100,7 +100,9 @@ cSimpleTube::~cSimpleTube() {
 INCLUDE_ASM("render/tube", render__11cSimpleTube);
 #ifdef SKIP_ASM
 // Draws the tube as two strips, one each side of the path, then the path itself as a line.
-// 93.1%: stack slots and registers differ, see docs/problematic_functions.md.
+// 97.52%: two loads scheduled earlier than retail, see docs/problematic_functions.md. The last strip index
+// is written with << 1: with * 2 GCC folds it into the 0x60 stride as for the third, where retail keeps
+// a shift and a 0x30 multiply.
 void cSimpleTube::render()
 {
     if (Enable()) {
@@ -109,12 +111,11 @@ void cSimpleTube::render()
         t4Vector left = right * -1.0f;
         right -= t4Vector::ZAxis * ScaleHeight();
         left -= t4Vector::ZAxis * ScaleHeight();
-        int i;
-        for (i = 0; i < m_numSegments + 1; i++) {
+        for (int i = 0; i < m_numSegments + 1; i++) {
             m_vertices[i * 2].p = m_positions[i] + left;
             m_vertices[i * 2 + 1].p = m_positions[i];
-            m_vertices[(m_numSegments + i) * 2 + 4].p = m_positions[i];
-            m_vertices[(m_numSegments + i) * 2 + 5].p = m_positions[i] + right;
+            m_vertices[(i + m_numSegments) * 2 + 4].p = m_positions[i];
+            m_vertices[((m_numSegments + i) << 1) + 5].p = m_positions[i] + right;
         }
         m_vertices[m_numSegments * 2 + 2] = m_vertices[m_numSegments * 2 + 1];
         m_vertices[m_numSegments * 2 + 3] = m_vertices[m_numSegments * 2 + 4];
@@ -123,7 +124,7 @@ void cSimpleTube::render()
         graphics->PushDrawState();
         graphics->SetDefaultDrawState();
         graphics->UnknownVirtual71((m_numSegments + 1) * 4 + 2, reinterpret_cast<tUnknownMenuVertex*>(m_vertices), 0);
-        for (i = 0; i < m_numSegments + 1; i++) {
+        for (int i = 0; i < m_numSegments + 1; i++) {
             m_vertices[i].p = m_positions[i];
         }
         graphics->RenderLineStrip(m_numSegments + 1, reinterpret_cast<tUnknownMenuVertex*>(m_vertices), 0);
