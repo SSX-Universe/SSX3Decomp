@@ -1434,7 +1434,8 @@ void cSSXAudio::ChangeMixFinalAndStepValues(int control, float value, float time
 
 INCLUDE_ASM("sound/ssxAudio", UpdateMix__9cSSXAudio);
 #ifdef SKIP_ASM
-// Moves the mix levels a step towards their targets, then reapplies them.
+// Moves the mix levels a step towards their targets and reapplies the ones that moved (as the PSP build: a level
+// with no step keeps its applied volume).
 void cSSXAudio::UpdateMix()
 {
     if (mMixing) {
@@ -1457,8 +1458,8 @@ void cSSXAudio::UpdateMix()
                         mMixing = true;
                     }
                 }
+                mVolumeControl[i].mAppliedVolume = mVolumeControl[i].mDuckedVolume * mMixLevel[i];
             }
-            mVolumeControl[i].mAppliedVolume = mVolumeControl[i].mDuckedVolume * mMixLevel[i];
         }
         mCharacterAppliedVolume[0] = mVolumeControl[keVolumeControl_Character].mAppliedVolume * D_004A352C;
         mCharacterAppliedVolume[1] = mVolumeControl[keVolumeControl_Character].mAppliedVolume * D_004A3530;
