@@ -9,5 +9,7 @@ int func_002D2210(unsigned char** pp, unsigned int value);
 int func_002D2248(unsigned char** pp, const float* values);
 // Writes four floats.
 int func_002D22A8(unsigned char** pp, const float* values);
+// Writes four floats, values[3] first.
+int func_002D2368(unsigned char** pp, const float* values);
 
 #endif /* SERIALWRITE_H */
