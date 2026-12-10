@@ -7,6 +7,15 @@
 #include "render/rendertoggles.h"
 
 // Out-of-line copies of the inlines in render/rendertoggles.h (#pragma implementation).
+#ifdef SKIP_ASM
+#pragma implementation "rendertoggles.h"
+#endif
+
+INCLUDE_ASM("inline/rendertoggles_3961D8", _$_14cRenderToggles);
+#ifdef SKIP_ASM
+// Emitted by #pragma implementation "rendertoggles.h".
+#endif
+
 INCLUDE_ASM("inline/rendertoggles_3961D8", AIUpdatesPerRender__14cRenderToggles);
 
 INCLUDE_ASM("inline/rendertoggles_3961D8", DisplayRenderStats__14cRenderToggles);

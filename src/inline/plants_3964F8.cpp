@@ -7,6 +7,15 @@
 #include "render/plants.h"
 
 // Out-of-line copies of the inlines in render/plants.h (#pragma implementation).
+#ifdef SKIP_ASM
+#pragma implementation "plants.h"
+#endif
+
+INCLUDE_ASM("inline/plants_3964F8", _$_7cPlants);
+#ifdef SKIP_ASM
+// Emitted by #pragma implementation "plants.h".
+#endif
+
 INCLUDE_ASM("inline/plants_3964F8", Enable__7cPlants);
 
 INCLUDE_ASM("inline/plants_3964F8", SwayAmplitude__7cPlants);

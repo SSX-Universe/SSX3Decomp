@@ -4,6 +4,15 @@
 #endif
 #include "render/screentint.h"
 
+#ifdef SKIP_ASM
+#pragma implementation "screentint.h"
+#endif
+
+INCLUDE_ASM("inline/screentint_396D60", _$_11cScreenTint);
+#ifdef SKIP_ASM
+// Emitted by #pragma implementation "screentint.h".
+#endif
+
 INCLUDE_ASM("inline/screentint_396D60", Enable__11cScreenTint);
 
 INCLUDE_ASM("inline/screentint_396D60", OverrideWP__11cScreenTint);

@@ -6,6 +6,15 @@
 #endif
 #include "ui/uitextscroll.h"
 
+INCLUDE_ASM("inline/uitextscroll_3A62A0", __13cUITextScroll);
+#ifdef SKIP_ASM
+// A cUITextScroll built with no screen or parent: the base class constructor with (0, 0), the attribute byte's
+// constructor and the line list's.
+cUITextScroll::cUITextScroll() : cUIThing(0, 0)
+{
+}
+#endif
+
 INCLUDE_ASM("inline/uitextscroll_3A62A0", _$_13cUITextScroll);
 
 INCLUDE_ASM("inline/uitextscroll_3A62A0", getType__13cUITextScroll);

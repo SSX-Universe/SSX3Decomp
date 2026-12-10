@@ -6,4 +6,11 @@
 #endif
 #include "ui/uivector.h"
 
+// The out-of-line copy of cUIVector's default constructor (see docs/decomp_workflow.md, "Inline copies").
+#ifdef SKIP_ASM
+#pragma implementation "uivector.h"
+#endif
+
+INCLUDE_ASM("inline/uivector_3A6540", __9cUIVector);
+
 INCLUDE_ASM("inline/uivector_3A6540", getType__9cUIVector);

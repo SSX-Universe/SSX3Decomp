@@ -25,6 +25,15 @@ DELTA = 0xFF000
 PLACEHOLDER = "//Known file in project"
 
 
+def _add_includes(old, missing):
+    """Adds #include lines after the file's last #include, so they come after an inline unit's
+    `#pragma implementation` block (a header read before the pragma is taken as interface only, and its inline
+    copies are no longer emitted)."""
+    incs = [m for m in re.finditer(r'^#include .*\n', old, re.M)]
+    k = incs[-1].end() if incs else 0
+    return old[:k] + "\n".join(missing) + "\n" + old[k:]
+
+
 def main():
     if len(sys.argv) < 4:
         sys.exit(__doc__)
@@ -91,13 +100,13 @@ def main():
         old = open(target).read()
         missing = [i for i in includes if i not in old]
         if missing:
-            old = old.replace('#include "common.h"\n', '#include "common.h"\n' + "\n".join(missing) + "\n", 1)
+            old = _add_includes(old, missing)
         text = old.rstrip("\n") + "\n\n" + "\n\n".join(bodies) + "\n"
     elif prepend:
         old = open(target).read()
         missing = [i for i in includes if i not in old]
         if missing:
-            old = old.replace('#include "common.h"\n', '#include "common.h"\n' + "\n".join(missing) + "\n", 1)
+            old = _add_includes(old, missing)
         k = old.index("INCLUDE_ASM(")
         text = old[:k] + "\n\n".join(bodies) + "\n\n" + old[k:]
     else:
