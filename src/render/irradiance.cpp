@@ -337,6 +337,8 @@ INCLUDE_ASM("render/irradiance", func_0038A6A8__11cIrradianceRC8t4VectorPC12tLig
 void cIrradiance::func_0038A6A8(const t4Vector& position, const tLightRecord* light)
 {
     t4Vector dir;
+    float intensity;
+    float distanceScale;
     float cosAngle;
     float invDistance;
     float distance;
@@ -346,8 +348,8 @@ void cIrradiance::func_0038A6A8(const t4Vector& position, const tLightRecord* li
     case eNEWLight_Spot:
         if (func_0038A530(reinterpret_cast<const t3Vector&>(position), dir, light, &distance, &invDistance, &cosAngle)) {
             if (cosAngle >= light->Unknown60) {
-                float distanceScale = cGraphicsMan::adjustDistanceIntensity(light->m_fMaxDistance, distance);
-                float intensity = cGraphicsMan::getIntensityInv(invDistance, light->m_cDecayRate) *
+                distanceScale = cGraphicsMan::adjustDistanceIntensity(light->m_fMaxDistance, distance);
+                intensity = cGraphicsMan::getIntensityInv(invDistance, light->m_cDecayRate) *
                                   light->m_fIntensity * distanceScale;
                 if (cosAngle >= light->Unknown5C) {
                     intensity *= cGraphicsMan::calcLightPowf(cosAngle, light->m_cDropOff);
@@ -362,9 +364,9 @@ void cIrradiance::func_0038A6A8(const t4Vector& position, const tLightRecord* li
         break;
     case eNEWLight_Point:
         if (func_0038A618(reinterpret_cast<const t3Vector&>(position), dir, light, &distance, &invDistance)) {
-            float distanceScale = cGraphicsMan::adjustDistanceIntensity(light->m_fMaxDistance, distance);
-            float intensity = cGraphicsMan::getIntensityInv(invDistance, light->m_cDecayRate);
-            intensity = intensity * light->m_fIntensity * distanceScale;
+            float scale = cGraphicsMan::adjustDistanceIntensity(light->m_fMaxDistance, distance);
+            float amount = cGraphicsMan::getIntensityInv(invDistance, light->m_cDecayRate);
+            intensity = amount * light->m_fIntensity * scale;
             intensity = bracket(0.0f, intensity, 5.0f);
             func_00389520(dir, light->m_fvColor * intensity);
         }
