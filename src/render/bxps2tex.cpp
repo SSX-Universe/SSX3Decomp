@@ -1042,6 +1042,7 @@ void cPS2TexMan::func_00367F18(int id, const tARGB& colour, unsigned long*& pack
         float f;
         int i;
     } q;
+    q.f = 1.0f;
     p[0] = 0x10000006;         // DMA cnt, 6 quadwords
     p[1] = 0;                  // VIF NOP
     p[2] = 0;                  // VIF NOP
@@ -1050,11 +1051,10 @@ void cPS2TexMan::func_00367F18(int id, const tARGB& colour, unsigned long*& pack
     p[5] = 0x5510;
     p[6] = 0x10E; // PRIM: sprite
     // RGBAQ
-    q.f = 1.0f;
-    p[7] = static_cast<long>(static_cast<int>(colour.R * 128.0f)) |
-           (static_cast<long>(static_cast<int>(colour.G * 128.0f)) << 8) |
-           (static_cast<long>(static_cast<int>(colour.B * 128.0f)) << 16) |
-           (static_cast<long>(static_cast<int>(colour.A * 128.0f)) << 24) | (static_cast<unsigned long>(q.i) << 32);
+    p[7] = static_cast<unsigned long>(static_cast<int>(colour.R * 128.0f)) |
+           (static_cast<unsigned long>(static_cast<int>(colour.G * 128.0f)) << 8) |
+           (static_cast<unsigned long>(static_cast<int>(colour.B * 128.0f)) << 16) |
+           (static_cast<unsigned long>(static_cast<int>(colour.A * 128.0f)) << 24) | (static_cast<unsigned long>(q.i) << 32);
     // XYZ2: the corners, one pixel in from each edge
     p[8] = static_cast<unsigned long>((0x800 - ((1 << info->mTex0.TW) >> 1)) << 4) |
            (static_cast<unsigned long>((0x800 - ((1 << info->mTex0.TH) >> 1)) << 4) << 16) | 0x100000000;
@@ -1063,8 +1063,10 @@ void cPS2TexMan::func_00367F18(int id, const tARGB& colour, unsigned long*& pack
     p[10] = 0x1000000000008001; // GIF tag: 1 A+D register, end of packet
     p[11] = 0xE;
     // SCISSOR_1: inside the border
-    p[12] = (static_cast<unsigned long>((1 << info->mTex0.TW) - 2) << 16) |
-            (static_cast<unsigned long>((1 << info->mTex0.TH) - 2) << 48) | 0x100000001;
+    {
+        unsigned long high = (static_cast<unsigned long>((1 << info->mTex0.TH) - 2) << 48) | 0x100000001;
+        p[12] = (static_cast<unsigned long>((1 << info->mTex0.TW) - 2) << 16) | high;
+    }
     p[13] = 0x40;
     p += 14;
     packet = p;
