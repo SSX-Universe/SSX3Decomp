@@ -630,17 +630,18 @@ void cSpringRailNode::updateNodes()
     for (int i = 0; i < NumNodes - 1; i++) {
         accel[i] += Nodes[i].T;
     }
-    t4Vector rotation;
     for (int i = 0; i < NumNodes - 1; i++) {
-        rotation = dt * accel[i];
+        t4Vector step;
+        step = dt * accel[i];
         Nodes[i].O += dt * Nodes[i].W;
-        Nodes[i].W += rotation;
+        Nodes[i].W += step;
     }
-    rotation = t4Vector::Zero;
+    t4Vector rotation = t4Vector::Zero;
     for (int i = 0; i < NumNodes - 1; i++) {
         rotation += Nodes[i].O;
         float length = ~Nodes[i].V;
-        Nodes[i + 1].P = Nodes[i].P + length * !(Nodes[i].V + Nodes[i].V % rotation);
+        t4Vector segment = length * !(Nodes[i].V + Nodes[i].V % rotation);
+        Nodes[i + 1].P = Nodes[i].P + segment;
     }
     for (int i = 0; i < NumNodes; i++) {
         Nodes[i].T = t4Vector::Zero;
