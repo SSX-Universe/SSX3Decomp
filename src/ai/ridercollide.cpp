@@ -454,7 +454,6 @@ void cRider::updateCollideInfo()
 
 INCLUDE_ASM("ai/ridercollide", checkRailBoardCollisions__6cRider);
 #ifdef SKIP_ASM
-// 90.42%: see docs/problematic_functions.md.
 // Lands the board on a rail it touches: picks the slide mode from the board's angle to the rail, fires the land
 // events and hands over to the railslide motion and control.
 bool cRider::checkRailBoardCollisions()
@@ -468,17 +467,13 @@ bool cRider::checkRailBoardCollisions()
         vel = -vel;
         info.Inorm *= -1.0f;
     }
-    if (!(vel <= 1.01f)) {
-        vel = 1.01f;
-    }
-    float speed = ~Velocity;
-    if (!(speed <= vel)) {
-        speed = vel;
-    }
-    t4Vector oldVelocity = Velocity;
+    vel = vel <= 555.55554f ? 555.55554f : vel;
+    float len = ~Velocity;
+    float speed = len <= vel ? len : vel;
+    t4Vector delta = Velocity;
     Velocity = info.Inorm * speed;
     Velocity.z *= 0.1f;
-    t4Vector delta = Velocity - oldVelocity;
+    delta = Velocity - delta;
     if (info.Inst && info.Inst->m_pActiveNode) {
         info.Inst->m_pActiveNode->applyForce(info, delta * -1.0f);
     }
@@ -487,25 +482,7 @@ bool cRider::checkRailBoardCollisions()
     t4Vector zAxis = static_cast<const tquat&>(board.Q).getZAxis();
     float x = xAxis * info.Inorm;
     float y = zAxis * info.Inorm;
-    float angle;
-    if (x == 0.0f) {
-        if (y == 0.0f) {
-            angle = y;
-        } else if (0.0f <= y) {
-            angle = 1.5707963f;
-        } else {
-            angle = -1.5707963f;
-        }
-    } else {
-        angle = EA::Math::fATan(y / x);
-        if (x < 0.0f) {
-            if (0.0f < y) {
-                angle += 3.1415927f;
-            } else {
-                angle -= 3.1415927f;
-            }
-        }
-    }
+    float angle = EA::Math::fATan2(y, x);
     int oldMode = RailslideMode;
     if (getControlState() == CS_BoardPress) {
         if (IsRidingFakie) {
@@ -523,9 +500,12 @@ bool cRider::checkRailBoardCollisions()
         RailslideMode = kRSM_FS;
     } else {
         t4Vector yAxis = static_cast<const tquat&>(board.Q).getYAxis();
-        float across = yAxis * info.Inorm;
-        if (across < 0.0f) {
-            RailslideMode = y < 0.0f ? kRSM_BS : kRSM_FS;
+        if (yAxis.z < 0.0f) {
+            if (y < 0.0f) {
+                RailslideMode = kRSM_BS;
+            } else {
+                RailslideMode = kRSM_FS;
+            }
         } else if (EA::Math::fAbs(angle) > deg2rad(150.0f)) {
             RailslideMode = kRSM_Fakie;
         } else if (EA::Math::fAbs(angle) < deg2rad(30.0f)) {
@@ -550,8 +530,11 @@ bool cRider::checkRailBoardCollisions()
         setControlState(CS_Void);
         doRailslideModeOrientation();
         if (PressMode != kPM_None) {
-            RiderAnim->play(PressMode == kPM_Nose ? kAID_NoseLand : kAID_TailLand, false,
-                            -1.0f);
+            if (PressMode == kPM_Nose) {
+                RiderAnim->play(kAID_NoseLand, false, -1.0f);
+            } else {
+                RiderAnim->play(kAID_TailLand, false, -1.0f);
+            }
             setControlState(CS_BoardPress);
         } else {
             RiderHandler->cRailslideControl::playGainFocusAnim(fromAir);
@@ -559,12 +542,12 @@ bool cRider::checkRailBoardCollisions()
         }
     } else if (oldMode != RailslideMode) {
         if (oldMode == kRSM_FS) {
-            rotateOrientation(getUp(), 1.5707963f);
-            RiderAnim->changeHeadingOffset(1.5707963f);
+            rotateOrientation(getUp(), 1.5707964f);
+            RiderAnim->changeHeadingOffset(1.5707964f);
             RiderAnim->setHeadingOffset(0.0f);
         } else if (oldMode == kRSM_BS) {
-            rotateOrientation(getUp(), -1.5707963f);
-            RiderAnim->changeHeadingOffset(-1.5707963f);
+            rotateOrientation(getUp(), -1.5707964f);
+            RiderAnim->changeHeadingOffset(-1.5707964f);
             RiderAnim->setHeadingOffset(0.0f);
         }
         doRailslideModeOrientation();
