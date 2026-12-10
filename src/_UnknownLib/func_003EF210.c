@@ -1,3 +1,136 @@
 #include "common.h"
+#include "string.h"
 
 INCLUDE_ASM("_UnknownLib/func_003EF210", func_003EF210);
+#ifdef SKIP_ASM
+void* func_002591E8(int size); // DirtySock's alloc
+void func_00259210(void* ptr); // DirtySock's free
+
+// 80.08%: same behaviour, see docs/problematic_functions.md. EA DirtySock (C).
+// DirtySock's stable sort: a natural merge sort over pointers to the elements, then the elements are moved into
+// place one permutation cycle at a time. Arrays under 512 entries and elements up to 0x400 bytes stay on the stack.
+void func_003EF210(void* ref, char* base, int count, int size, int (*compare)(void* ref, void* left, void* right))
+{
+    int stackRuns[0x200];
+    char** order[2];
+    char* stackOrder[2][0x200];
+    char stackElement[0x400];
+    int* runs;
+    char* element;
+    int pass;
+
+    if (count < 2) {
+        return;
+    }
+    if (count < 0x200) {
+        order[0] = stackOrder[0];
+        runs = stackRuns;
+        order[1] = stackOrder[1];
+    } else {
+        runs = func_002591E8(count * 4);
+        order[0] = func_002591E8(count * 4);
+        order[1] = func_002591E8(count * 4);
+    }
+    if (size <= 0x400) {
+        element = stackElement;
+    } else {
+        element = func_002591E8(size);
+    }
+
+    // Split into runs that are already in order.
+    {
+        char** out = order[0];
+        char* next;
+        char* end;
+        int* run;
+
+        end = base + count * size;
+        next = base + size;
+        *out = base;
+        run = runs;
+        *run = 1;
+        while (next != end) {
+            if (compare(ref, *out, next) > 0) {
+                *++run = 1;
+            } else {
+                (*run)++;
+            }
+            *++out = next;
+            next += size;
+        }
+        run++;
+        run[1] = 0;
+        run[0] = 0;
+    }
+
+    // Merge neighbouring runs until one is left.
+    pass = 0;
+    while (runs[1] != 0) {
+        char** left = order[pass & 1];
+        char** out = order[(pass & 1) ^ 1];
+        int* merged = runs;
+        int* pair = runs + 2;
+        int leftCount = runs[0];
+        int rightCount = runs[1];
+        char** right = left + leftCount;
+        char** rightEnd = right + rightCount;
+
+        pass++;
+        while (leftCount != 0) {
+            char** leftEnd = right;
+            int total = leftCount + rightCount;
+
+            while (left != leftEnd || right != rightEnd) {
+                if (left == leftEnd) {
+                    *out++ = *right++;
+                } else if (right == rightEnd) {
+                    *out++ = *left++;
+                } else if (compare(ref, *left, *right) > 0) {
+                    *out++ = *right++;
+                } else {
+                    *out++ = *left++;
+                }
+            }
+            *merged++ = total;
+            left = rightEnd;
+            leftCount = *pair++;
+            rightCount = *pair++;
+            right = left + leftCount;
+            rightEnd = right + rightCount;
+        }
+        merged[1] = 0;
+        merged[0] = 0;
+    }
+
+    if (pass != 0) {
+        char** sorted = order[pass & 1];
+        int i;
+
+        for (i = 0; i < count; i++) {
+            if (sorted[i] != 0) {
+                int to;
+                int from;
+
+                memcpy(element, sorted[i], size);
+                to = i;
+                for (from = (sorted[i] - base) / size; from != i; from = (sorted[from] - base) / size) {
+                    memcpy(sorted[to], sorted[from], size);
+                    sorted[to] = 0;
+                    to = from;
+                }
+                memcpy(sorted[to], element, size);
+                sorted[to] = 0;
+            }
+        }
+    }
+
+    if (runs != stackRuns) {
+        func_00259210(runs);
+        func_00259210(order[0]);
+        func_00259210(order[1]);
+    }
+    if (element != stackElement) {
+        func_00259210(element);
+    }
+}
+#endif
