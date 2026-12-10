@@ -3210,26 +3210,26 @@ void cPS2GridMesh::Render(const t4Matrix* instanceMatrix, int texture, t4Matrix*
 
 INCLUDE_ASM("render/ps2graphicsman", func_00385EB0__12cPS2GridMeshii);
 #ifdef SKIP_ASM
-// 87.29%, see docs/problematic_functions.md.
 // Splits the strips into chunks of at most 0xDB quadwords, then totals the DMA packet quadwords of one buffer.
 int cPS2GridMesh::func_00385EB0(int numStrip, int stripLen)
 {
     int step = stripLen * 3 + 1;
+    int nextHeader = 2;
+    int firstHeader = 0x1D;
     Unknown18C = 0;
     Unknown00C[0].NumStrips = 0;
     Unknown00C[0].NumVertices = 0;
     do {
         if (Unknown18C == 0) {
-            Unknown00C[0].Size = 0x1D;
+            Unknown00C[Unknown18C].Size = firstHeader;
         } else {
-            Unknown00C[Unknown18C].Size = 2;
+            Unknown00C[Unknown18C].Size = nextHeader;
         }
         Unknown00C[Unknown18C].Size += Unknown00C[Unknown18C].NumStrips;
         Unknown00C[Unknown18C].Size += Unknown00C[Unknown18C].NumVertices * 3;
-        int n = Unknown18C;
-        int size = Unknown00C[n].Size + step;
+        int size = Unknown00C[Unknown18C].Size + step;
         if (size < 0xDB) {
-            Unknown00C[n].Size = size;
+            Unknown00C[Unknown18C].Size = size;
             numStrip--;
             Unknown00C[Unknown18C].NumStrips++;
             Unknown00C[Unknown18C].NumVertices += stripLen;
@@ -3237,18 +3237,23 @@ int cPS2GridMesh::func_00385EB0(int numStrip, int stripLen)
                 Unknown18C++;
             }
         } else {
-            Unknown18C = n + 1;
+            Unknown18C++;
             Unknown00C[Unknown18C].NumStrips = 0;
             Unknown00C[Unknown18C].NumVertices = 0;
         }
     } while (numStrip > 0);
     Unknown1A8 = 1;
     for (int i = 0; i < Unknown18C; i++) {
-        int total = 6 + 1;
-        total += Unknown00C[i].NumStrips / 8 + (((Unknown00C[i].NumStrips * 2) & 0xF) != 0);
-        total += Unknown00C[i].NumVertices / 4 + (((Unknown00C[i].NumVertices * 4) & 0xF) != 0) + 1;
-        total += Unknown00C[i].NumVertices / 8 + (((Unknown00C[i].NumVertices * 2) & 0xF) != 0) + 1;
-        total += (Unknown00C[i].NumVertices * 6) / 16 + (((Unknown00C[i].NumVertices * 6) & 0xF) != 0) + 1;
+        // Each array's size in quadwords, rounded up (bytes / 16 plus one for a remainder).
+        int total = 6;
+        total += ((Unknown00C[i].NumStrips * 2) & 15 ? 1 : 0) + (Unknown00C[i].NumStrips * 2) / 16;
+        total += 1;
+        total += ((Unknown00C[i].NumVertices * 4) & 15 ? 1 : 0) + (Unknown00C[i].NumVertices * 4) / 16;
+        total += 1;
+        total += ((Unknown00C[i].NumVertices * 2) & 15 ? 1 : 0) + (Unknown00C[i].NumVertices * 2) / 16;
+        total += 1;
+        total += ((Unknown00C[i].NumVertices * 6) & 15 ? 1 : 0) + (Unknown00C[i].NumVertices * 6) / 16;
+        total += 1;
         Unknown1A8 += total;
     }
     Unknown1A8 += 2;
