@@ -26,6 +26,7 @@
 #include "render/bxps2tex.h"
 #include "render/bxps2intc.h"
 #include "render/ps2defermanager.h"
+#include "render/bxps2ds.h"
 #include "visualfx/transitionman.h"
 #include "render/rendertoggles.h"
 #include "render/ps2scratchpad.h"
@@ -2769,6 +2770,400 @@ void cPS2GraphicsMan::func_0037E120(const t4Matrix& matrix, const t4Vector* rows
 #endif
 
 INCLUDE_ASM("render/ps2graphicsman", RenderModel__15cPS2GraphicsManPC15tInstanceRecordPC20tMaterialBlockRecordRC8t4MatrixfPC8t4MatrixT5i);
+#ifdef SKIP_ASM
+// The work area RenderModel builds in the scratchpad at D_004A5B84 (no source names).
+struct tUnknownRenderModelScratch {
+    /* 0x000 */ t4Matrix Matrix;     // the current mesh's matrix, scaled by Scale (the packet's first matrix)
+    /* 0x040 */ t4Vector Scale;      // the model's vertex scale times the instance's scale, w 1
+    /* 0x080 */ t4Matrix Bones[24];  // the mesh hierarchy's matrices when no animation matrices are given
+    /* 0x680 */ t4Matrix Rows;       // the current mesh's world matrix again, for lit (flags bit 0) models
+    /* 0x6C0 */ t4Matrix Transform;  // the instance's transform (deformed if the instance asks)
+    /* 0x700 */ t4Matrix World;      // the current mesh's world matrix
+    /* 0x740 */ t4Matrix View;       // the view matrix (turned towards the model for reflections)
+    /* 0x780 */ t4Matrix Reflect;    // World * View with no offset
+    /* 0x7C0 */ t4Matrix ReflectTex; // Reflect into texture space (the packet's second matrix)
+};
+
+// One entry of a model's mesh hierarchy (tModelRecord::m_MeshHeirarchy; no source name). Size 0x10.
+struct tUnknownMeshHierarchy {
+    /* 0x0 */ int Parent; // -1 for a root
+    /* 0x4 */ tMeshRecord* Mesh;
+    /* 0x8 */ int Unknown8;
+    /* 0xC */ const t4Matrix* Matrix;
+};
+
+// The two texture ids packed as a defer key (as bxps2ds.cpp's file-local tUnknownTexKeyPair).
+union tUnknownRenderModelTexKey {
+    unsigned int Value;
+    struct {
+        short U;
+        short V;
+    } Ids;
+};
+
+// Irradiance of an instance (render/irradiance; no header declares it).
+cIrradiance* func_002F5148(tInstanceRecord* instance);
+// The texture-space projection of reflections (defined in _Unknown/func_00393048).
+extern t4Matrix D_00504760;
+
+// The byte hash of the defer manager's tables, as bxps2ds.cpp's deferTexHash (its helpers are file-local there).
+static inline int RenderModel_texHash(const cDrawStateList* list, cTexKey key)
+{
+    int texHash = static_cast<short>(key.Value) | (((static_cast<int>(key.Value) >> 16) + 2) << 16);
+    int k = reinterpret_cast<int>(list) ^ texHash;
+    return ((k << 5) + k) ^ ((((k >> 8) << 5) + k) >> 8) ^ ((((k >> 16) << 5) + k) >> 16) ^
+           ((((k >> 24) << 5) + k) >> 24);
+}
+
+// 81.80%: rough, written from the asm alone (no PSP or DevvyDont body); the calls and control flow follow retail.
+// Clips the instance's box, builds the mesh matrices in the scratchpad, then per mesh and per mesh context sets
+// the draw state from the material's flags and queues the context's packet (twice, blended, when alpha < 1).
+void cPS2GraphicsMan::RenderModel(const tInstanceRecord* instance, const tMaterialBlockRecord* materials,
+                                  const t4Matrix& transform, float alpha, const t4Matrix* animMats,
+                                  const t4Matrix* animMats2, int flags)
+{
+    if (cRenderToggles::m_DisableMeshes != 0 || alpha == 0.0f) {
+        return;
+    }
+    if (Unknown6B90 == 0) {
+        func_0037D968();
+    }
+    if (!(flags & 0x400)) {
+        t4Vector min(instance->m_fvMin, 1.0f);
+        t4Vector max(instance->m_fvMax, 1.0f);
+        int clip = ClipBoundBox(min, max, Unknown58A0);
+        if (clip == 1) {
+            return;
+        }
+        if (clip == 2) {
+            clip = ClipBoundBox(min, max, Unknown5800);
+        }
+        if (clip != 0) {
+            flags |= 0x20;
+        }
+    }
+    const t4Vector* irradiance = 0;
+    if (instance->m_iFlags & 0x4000) {
+        flags |= 1;
+        irradiance = reinterpret_cast<const t4Vector*>(func_002F5148(const_cast<tInstanceRecord*>(instance)));
+    }
+    tUnknownRenderModelScratch* scratch = static_cast<tUnknownRenderModelScratch*>(D_004A5B84);
+    int lit = flags & 1;
+    const tModelRecord* model = instance->m_pModel;
+    int packetData = lit ? model->m_iPacketData : instance->m_iPacketData;
+    const tMaterialID* materialIds = materials->m_Materials;
+    const t4Matrix* bones = animMats;
+    m_pCurrentDrawState->Unknown0[0] = (m_pCurrentDrawState->Unknown0[0] & ~0x3C0) | 0xC0;
+    m_pCurrentDrawState->clearUnknownC();
+    scratch->Scale = t4Vector(model->m_fvVertexScale * instance->m_fScale, 1.0f);
+    scratch->Transform = transform;
+    if (instance->Unknown92 & 1) {
+        DeformMeshMatrix(scratch->Transform);
+    }
+    scratch->World = scratch->Transform;
+    if (animMats == 0) {
+        const tUnknownMeshHierarchy* hier = reinterpret_cast<const tUnknownMeshHierarchy*>(model->m_MeshHeirarchy);
+        scratch->Matrix = scratch->World.scale(scratch->Scale);
+        if (model->m_iNumMeshes < 2 && hier->Matrix == &t4Matrix::Identity) {
+            if (lit) {
+                scratch->Rows = scratch->Transform;
+            }
+        } else {
+            float s = instance->m_fScale;
+            t4Vector scale(s, s, s, 1.0f);
+            bones = scratch->Bones;
+            t4Matrix* bone = scratch->Bones;
+            for (int i = 0; i < model->m_iNumMeshes; i++, hier++, bone++) {
+                if (hier->Parent == -1) {
+                    *bone = *hier->Matrix;
+                    t4Vector offset = bone->getOffset();
+                    offset.x *= scale.x;
+                    offset.y *= scale.y;
+                    offset.z *= scale.z;
+                    offset.w *= scale.w;
+                    bone->setOffset(offset);
+                } else {
+                    *bone = animscalemult(scratch->Bones[hier->Parent], *hier->Matrix, scale);
+                }
+            }
+        }
+    }
+    scratch->View = GetView();
+    int reflectFlags = 0;
+    if (model->Unknown10 & 2) {
+        t4Vector min(instance->m_fvMin, 1.0f);
+        t4Vector max(instance->m_fvMax, 1.0f);
+        t4Vector centre = (min + max) * 0.5f;
+        t4Vector toModel = t4Vector(0.0f, 0.0f, 0.0f, 1.0f) - scratch->View * centre;
+        t4Vector a = !t4Vector(0.0f, toModel.y, toModel.z, 0.0f);
+        t4Vector b = !t4Vector(toModel.x, 0.0f, toModel.z, 0.0f);
+        t4Matrix turn(b.z, 0.0f, -b.x, 0.0f, a.y * b.x, a.z, a.y * b.z, 0.0f, a.z * b.x, -a.y, a.z * b.z, 0.0f,
+                      0.0f, 0.0f, 0.0f, 1.0f);
+        scratch->View = scratch->View * turn;
+        scratch->Reflect = scratch->World * scratch->View;
+        scratch->Reflect.setOffset(t4Vector(0.0f, 0.0f, 0.0f, 1.0f));
+        scratch->ReflectTex = scratch->Reflect * D_00504760;
+        reflectFlags = 0x100;
+    }
+    if (model->Unknown10 & 8) {
+        PushDrawState();
+        m_pCurrentDrawState->setDrawLayer(7);
+        m_pCurrentDrawState->depthMaskMode(1);
+    }
+    const tUnknownMeshHierarchy* hier = reinterpret_cast<const tUnknownMeshHierarchy*>(model->m_MeshHeirarchy);
+    for (int i = 0; i < model->m_iNumMeshes; i++, hier++) {
+        const tMeshRecord* mesh = hier->Mesh;
+        if (mesh == 0 || mesh->m_iNumContexts == 0) {
+            continue;
+        }
+        if (bones != 0) {
+            scratch->World = bones[i] * scratch->Transform;
+            if (model->Unknown10 & 2) {
+                scratch->Reflect = scratch->World * scratch->View;
+                scratch->Reflect.setOffset(t4Vector(0.0f, 0.0f, 0.0f, 1.0f));
+                scratch->ReflectTex = scratch->Reflect * D_00504760;
+            }
+            if (lit) {
+                scratch->Rows = scratch->World;
+            }
+            scratch->Matrix = scratch->World.scale(scratch->Scale);
+        }
+        if (model->m_iNumMeshes >= 2 && (flags & 0x1020) == 0x1020) {
+            t4Matrix clip = scratch->World * Unknown58A0;
+            t4Vector min(mesh->m_fvMin, 1.0f);
+            t4Vector max(mesh->m_fvMax, 1.0f);
+            if (ClipBoundBox(min, max, clip) == 1) {
+                continue;
+            }
+        }
+        if (mesh->m_iNumContexts <= 0) {
+            continue;
+        }
+        for (int j = 0; j < mesh->m_iNumContexts; j++) {
+            const tMeshContextRecord* context = mesh->m_pContexts[j].m_pContext;
+            const tMaterialRecord* material = materialIds[context->m_sMaterialIndex].m_pMaterial;
+            int matFlags = material->Unknown0C;
+            if (context->m_iFlags & 0x80000) {
+                matFlags |= 0x40000;
+            }
+            m_pCurrentDrawState->m_textureState.m_texid[0] = material->m_sTexture;
+            m_pCurrentDrawState->m_textureState.m_texid[1] = material->Unknown02[0];
+            const t4Matrix* matrix2 = animMats2;
+            int packetFlags = flags;
+            tUnknownDeferStateSlot* slot = 0;
+            if (cRenderToggles::m_DisableMeshReflection != 0) {
+                matFlags &= ~0x600000;
+            }
+            int deferred = (flags >> 11) & 1;
+            switch (matFlags & 0x180000) {
+            case 0x100000:
+                m_pCurrentDrawState->textureClampMode(1);
+                deferred = 0;
+                break;
+            case 0x80000:
+                m_pCurrentDrawState->textureClampMode(2);
+                deferred = 0;
+                break;
+            case 0x180000:
+                m_pCurrentDrawState->textureClampMode(3);
+                deferred = 0;
+                break;
+            default:
+                m_pCurrentDrawState->textureClampMode(0);
+                break;
+            }
+            if (model->Unknown10 & 8) {
+                m_pCurrentDrawState->blendMode(7);
+                m_pCurrentDrawState->blendMode(3, 1);
+                int key = DrawCharModel_sortKey(this, *reinterpret_cast<t4Vector*>(scratch->Matrix.Unknown00[3]));
+                m_pCurrentDrawState->alphaSortMode(2);
+                m_pCurrentDrawState->alphaSortRef(key);
+                m_pCurrentDrawState->depthTestMode(1);
+                m_pCurrentDrawState->alphaTestMode(3);
+                m_pCurrentDrawState->alphaTestRef(0x14);
+            } else {
+                switch (matFlags & 0x660000) {
+                case 0:
+                    if (deferred) {
+                        slot = mpDeferMan->Unknown57488;
+                    } else {
+                        m_pCurrentDrawState->blendMode(1);
+                        m_pCurrentDrawState->blendMode(3, 1);
+                        m_pCurrentDrawState->alphaSortMode(0);
+                        m_pCurrentDrawState->alphaSortRef(0);
+                        m_pCurrentDrawState->depthTestMode(1);
+                        m_pCurrentDrawState->alphaTestMode(0);
+                        m_pCurrentDrawState->alphaTestRef(0x14);
+                    }
+                    break;
+                case 0x20000:
+                    if (deferred) {
+                        slot = mpDeferMan->Unknown57490;
+                    } else {
+                        m_pCurrentDrawState->blendMode(5);
+                        m_pCurrentDrawState->blendMode(3, 1);
+                        m_pCurrentDrawState->alphaSortMode(1);
+                        m_pCurrentDrawState->alphaSortRef(0);
+                        m_pCurrentDrawState->depthTestMode(1);
+                        m_pCurrentDrawState->alphaTestMode(3);
+                        m_pCurrentDrawState->alphaTestRef(0x5C);
+                    }
+                    break;
+                case 0x40000:
+                case 0x60000: {
+                    m_pCurrentDrawState->blendMode(5);
+                    m_pCurrentDrawState->blendMode(3, 1);
+                    int key = DrawCharModel_sortKey(this, *reinterpret_cast<t4Vector*>(scratch->Matrix.Unknown00[3]));
+                    m_pCurrentDrawState->alphaSortMode(2);
+                    m_pCurrentDrawState->alphaSortRef(key);
+                    m_pCurrentDrawState->depthTestMode(1);
+                    m_pCurrentDrawState->alphaTestMode(3);
+                    m_pCurrentDrawState->alphaTestRef(0x14);
+                    break;
+                }
+                case 0x200000:
+                    if (deferred) {
+                        slot = mpDeferMan->Unknown5748C;
+                    } else {
+                        m_pCurrentDrawState->blendMode(1);
+                        m_pCurrentDrawState->blendMode(2, 1);
+                        m_pCurrentDrawState->alphaSortMode(0);
+                        m_pCurrentDrawState->alphaSortRef(0);
+                        m_pCurrentDrawState->depthTestMode(1);
+                        m_pCurrentDrawState->alphaTestMode(3);
+                        m_pCurrentDrawState->alphaTestRef(0x14);
+                    }
+                    matrix2 = &scratch->ReflectTex;
+                    packetFlags = flags | reflectFlags;
+                    break;
+                case 0x600000:
+                    if (deferred) {
+                        slot = mpDeferMan->Unknown57488;
+                    } else {
+                        m_pCurrentDrawState->blendMode(1);
+                        m_pCurrentDrawState->blendMode(0x11, 1);
+                        m_pCurrentDrawState->alphaSortMode(0);
+                        m_pCurrentDrawState->alphaSortRef(0);
+                        m_pCurrentDrawState->depthTestMode(1);
+                        m_pCurrentDrawState->alphaTestMode(0);
+                        m_pCurrentDrawState->alphaTestRef(0x14);
+                    }
+                    matrix2 = &scratch->ReflectTex;
+                    packetFlags = flags | reflectFlags;
+                    break;
+                case 0x620000:
+                case 0x660000: {
+                    m_pCurrentDrawState->blendMode(5);
+                    m_pCurrentDrawState->blendMode(0x11, 1);
+                    int key = DrawCharModel_sortKey(this, *reinterpret_cast<t4Vector*>(scratch->Matrix.Unknown00[3]));
+                    m_pCurrentDrawState->alphaSortMode(2);
+                    m_pCurrentDrawState->alphaSortRef(key);
+                    matrix2 = &scratch->ReflectTex;
+                    packetFlags = flags | reflectFlags;
+                    m_pCurrentDrawState->depthTestMode(1);
+                    m_pCurrentDrawState->alphaTestMode(3);
+                    m_pCurrentDrawState->alphaTestRef(0x14);
+                    break;
+                }
+                case 0x220000:
+                case 0x260000: {
+                    m_pCurrentDrawState->blendMode(5);
+                    m_pCurrentDrawState->blendMode(2, 1);
+                    int key = DrawCharModel_sortKey(this, *reinterpret_cast<t4Vector*>(scratch->Matrix.Unknown00[3]));
+                    m_pCurrentDrawState->alphaSortMode(2);
+                    m_pCurrentDrawState->alphaSortRef(key);
+                    matrix2 = &scratch->ReflectTex;
+                    packetFlags = flags | reflectFlags;
+                    m_pCurrentDrawState->depthTestMode(1);
+                    m_pCurrentDrawState->alphaTestMode(3);
+                    m_pCurrentDrawState->alphaTestRef(0x14);
+                    break;
+                }
+                default: {
+                    m_pCurrentDrawState->blendMode(5);
+                    m_pCurrentDrawState->blendMode(3, 1);
+                    int key = DrawCharModel_sortKey(this, *reinterpret_cast<t4Vector*>(scratch->Matrix.Unknown00[3]));
+                    m_pCurrentDrawState->alphaSortMode(2);
+                    m_pCurrentDrawState->alphaSortRef(key);
+                    matrix2 = &scratch->ReflectTex;
+                    packetFlags = flags | reflectFlags;
+                    m_pCurrentDrawState->depthTestMode(1);
+                    m_pCurrentDrawState->alphaTestMode(3);
+                    m_pCurrentDrawState->alphaTestRef(0x14);
+                    break;
+                }
+                }
+            }
+            unsigned long* start = VifPtr;
+            unsigned long* packet =
+                reinterpret_cast<unsigned long*>(reinterpret_cast<unsigned int>(start) | 0x30000000);
+            func_0037E120(scratch->Matrix, reinterpret_cast<const t4Vector*>(&scratch->Rows),
+                          reinterpret_cast<int>(&scratch->Scale), matrix2, irradiance, packetFlags, packet);
+            packet[0] = static_cast<unsigned long>(context->m_iPacketData + packetData) << 32 | 0x50000000;
+            packet[1] = 0;
+            packet += 2;
+            unsigned long* end = reinterpret_cast<unsigned long*>(reinterpret_cast<unsigned int>(packet) & 0x0FFFFFFF);
+            if (alpha == 1.0f) {
+                if (slot != 0) {
+                    cPS2DeferManager* deferMan = mpDeferMan;
+                    tUnknownRenderModelTexKey pair;
+                    pair.Ids.U = m_pCurrentDrawState->m_textureState.m_texid[0];
+                    pair.Ids.V = m_pCurrentDrawState->m_textureState.m_texid[1];
+                    cTexKey key;
+                    key.Value = pair.Value;
+                    slot->State.Unknown8 = (slot->State.Unknown8 & ~0x1F) | (deferMan->mActivePortIndex & 0x1F);
+                    const cDrawStateList* list = reinterpret_cast<const cDrawStateList*>(slot);
+                    int unknown = deferMan->Unknown69CC0;
+                    unsigned char hash = RenderModel_texHash(list, key);
+                    tUnknownDeferEntry* entry = deferMan->Find(list, key, hash, unknown);
+                    if (entry == 0) {
+                        entry = &deferMan->Unknown57498[deferMan->Unknown57494++];
+                        entry->DrawStateList = list;
+                        entry->TexKey = key;
+                        entry->Unknown08 = unknown;
+                        entry->Unknown0C = 0;
+                        entry->Unknown14 = 0;
+                        entry->SortNext = 0;
+                        int sortKey = func_00364240(list, key);
+                        entry->Next = deferMan->Buckets[hash];
+                        deferMan->Buckets[hash] = entry;
+                        deferMan->SortSlots[deferMan->NumSortSlots].Unknown0 = sortKey;
+                        deferMan->SortSlots[deferMan->NumSortSlots++].Head = entry;
+                    }
+                    reinterpret_cast<tUnknownDMAChainer*>(entry)->func_00362978(reinterpret_cast<unsigned int>(start),
+                                                                                reinterpret_cast<unsigned int>(end));
+                    VifPtr = end + 2;
+                } else {
+                    VifPtr = end;
+                    AddDMAToWorld(start, end, false);
+                }
+            } else {
+                PushDrawState();
+                int key = DrawCharModel_sortKey(this, *reinterpret_cast<t4Vector*>(scratch->Matrix.Unknown00[3]));
+                m_pCurrentDrawState->alphaSortMode(2);
+                m_pCurrentDrawState->alphaSortRef(key);
+                m_pCurrentDrawState->blendMode(3);
+                m_pCurrentDrawState->blendMode(3, 1);
+                VifPtr = end;
+                AddDMAToWorld(start, end, false);
+                PopDrawState();
+                PushDrawState();
+                m_pCurrentDrawState->depthTestMode(1);
+                m_pCurrentDrawState->alphaTestMode(0);
+                m_pCurrentDrawState->alphaTestRef(0x14);
+                m_pCurrentDrawState->alphaFix(static_cast<unsigned char>(static_cast<int>(alpha * 128.0f)), 0);
+                m_pCurrentDrawState->blendMode(0xB);
+                VifPtr = end;
+                AddDMAToWorld(start, end, true);
+                PopDrawState();
+            }
+        }
+    }
+    if (model->Unknown10 & 8) {
+        PopDrawState();
+    }
+}
+#endif
 
 INCLUDE_ASM("render/ps2graphicsman", GetMeshQuad__15cPS2GraphicsManPC15tInstanceRecordiP8t3VectorP8t2VectorP5tARGB);
 #ifdef SKIP_ASM

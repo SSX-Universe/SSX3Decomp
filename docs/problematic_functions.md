@@ -1574,3 +1574,22 @@ written (user-reviewed 2026-12-10); the real current-buffer variable is unconfir
   products in five orders and with an x*y local; the rotation vector built from a t3Vector or member by member;
   decoding into a local and copying.
 | _UnknownLib/func_003D25F0 | `func_003D25F0` | 55.40% | equivalent | EA path library. First pass: retail keeps the track pointer and the player mask in different registers and spills, and the two bit searches compile differently, so most lines shift. |
+
+## render/ps2graphicsman: cPS2GraphicsMan::RenderModel (81.80%)
+
+- **Source:** none. The PSP build has no cPS2GraphicsMan::RenderModel and DevvyDont has no body, so this is written
+  from the asm:
+  - clipping: ClipBoundBox against Unknown58A0, then Unknown5800;
+  - the irradiance (func_002F5148);
+  - the scratchpad work area (placeholder tUnknownRenderModelScratch at D_004A5B84);
+  - the mesh hierarchy (animscalemult);
+  - the reflection set-up (model flags bit 1, D_00504760);
+  - per mesh context, the material switch: the clamp mode on flags 0x180000; the blend, sort and test settings on
+    0x660000, or the deferred state slots Unknown57488/8C/90 when flags bit 11 is set;
+  - func_0037E120, then the queueing: Find or a new entry for a state slot, AddDMAToWorld otherwise, and two
+    blended passes when alpha < 1.
+- **Differs:** register allocation and stack layout. Retail's frame is 0x290 and ours 0x270, and retail saves a
+  t-register quadword around the func_0037D968 calls, so most of the gap is spills. Calls and branches line up.
+- **Header changes:** the override is declared in ps2graphicsman.h, and tModelRecord::Unknown10 is now an int (flags).
+- **Not tried yet:** the order of the scratch copies (retail stores World and Rows through stack temporaries).
+
