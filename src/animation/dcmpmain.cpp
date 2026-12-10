@@ -4,7 +4,6 @@
 
 INCLUDE_ASM("animation/dcmpmain", dcmpGetFrame__FPC17tCmpFrameAccessorfiiPf);
 #ifdef SKIP_ASM
-// 90.65%: see docs/problematic_functions.md.
 // Evaluates channels firstChannel .. firstChannel + numChannels - 1 at the given time (in frames from the chunk's
 // start), blending between the two nearest frames of the quantized and raw data, and stores one float per channel.
 void dcmpGetFrame(const tCmpFrameAccessor* accessor, float time, int firstChannel, int numChannels, float* out)
@@ -30,7 +29,7 @@ void dcmpGetFrame(const tCmpFrameAccessor* accessor, float time, int firstChanne
         const unsigned char* qb2Next = qb2 + accessor->mNumQB2;
         const unsigned short* qsNext = qs + accessor->mNumQS;
         const float* rawNext = raw + accessor->mNumRaw;
-        do {
+        for (;;) {
             const tCmpChannel& param = *channel;
             switch (channel->channelType) {
             case eCT_Zero:
@@ -46,17 +45,22 @@ void dcmpGetFrame(const tCmpFrameAccessor* accessor, float time, int firstChanne
                 *out++ = time * (time * param.uParam.Polynomial.coef0 + param.uParam.Polynomial.coef1) + param.uParam.Polynomial.coef2;
                 break;
             case eCT_Cubic:
-                *out++ = (time * (time * param.uParam.Polynomial.coef0 + param.uParam.Polynomial.coef1) + param.uParam.Polynomial.coef2) * time
+                *out++ = time * (time * (time * param.uParam.Polynomial.coef0 + param.uParam.Polynomial.coef1)
+                                 + param.uParam.Polynomial.coef2)
                     + param.uParam.Polynomial.coef3;
                 break;
-            case eCT_TwoLine:
-                if (time <= param.uParam.Polynomial.coef3) {
-                    *out++ = time * param.uParam.Polynomial.coef0 + param.uParam.Polynomial.coef1;
+            case eCT_TwoLine: {
+                float split = param.uParam.Polynomial.coef3;
+                float slope = param.uParam.Polynomial.coef0;
+                float intercept = param.uParam.Polynomial.coef1;
+                float tailSlope = param.uParam.Polynomial.coef2;
+                if (time <= split) {
+                    *out++ = time * slope + intercept;
                 } else {
-                    *out++ = param.uParam.Polynomial.coef0 * param.uParam.Polynomial.coef3 + param.uParam.Polynomial.coef1
-                        + param.uParam.Polynomial.coef2 * (time - param.uParam.Polynomial.coef3);
+                    *out++ = slope * split + intercept + tailSlope * (time - split);
                 }
                 break;
+            }
             case eCT_QuantizeByte: {
                 float low = qb[param.uParam.Quantized.dataIndex];
                 float high = qbNext[param.uParam.Quantized.dataIndex];
@@ -83,9 +87,12 @@ void dcmpGetFrame(const tCmpFrameAccessor* accessor, float time, int firstChanne
             }
             }
             channel++;
-        } while (channel != end);
+            if (channel == end) {
+                return;
+            }
+        }
     } else {
-        do {
+        for (;;) {
             const tCmpChannel& param = *channel;
             switch (channel->channelType) {
             case eCT_Zero:
@@ -101,17 +108,22 @@ void dcmpGetFrame(const tCmpFrameAccessor* accessor, float time, int firstChanne
                 *out++ = time * (time * param.uParam.Polynomial.coef0 + param.uParam.Polynomial.coef1) + param.uParam.Polynomial.coef2;
                 break;
             case eCT_Cubic:
-                *out++ = (time * (time * param.uParam.Polynomial.coef0 + param.uParam.Polynomial.coef1) + param.uParam.Polynomial.coef2) * time
+                *out++ = time * (time * (time * param.uParam.Polynomial.coef0 + param.uParam.Polynomial.coef1)
+                                 + param.uParam.Polynomial.coef2)
                     + param.uParam.Polynomial.coef3;
                 break;
-            case eCT_TwoLine:
-                if (time <= param.uParam.Polynomial.coef3) {
-                    *out++ = time * param.uParam.Polynomial.coef0 + param.uParam.Polynomial.coef1;
+            case eCT_TwoLine: {
+                float split = param.uParam.Polynomial.coef3;
+                float slope = param.uParam.Polynomial.coef0;
+                float intercept = param.uParam.Polynomial.coef1;
+                float tailSlope = param.uParam.Polynomial.coef2;
+                if (time <= split) {
+                    *out++ = time * slope + intercept;
                 } else {
-                    *out++ = param.uParam.Polynomial.coef0 * param.uParam.Polynomial.coef3 + param.uParam.Polynomial.coef1
-                        + param.uParam.Polynomial.coef2 * (time - param.uParam.Polynomial.coef3);
+                    *out++ = slope * split + intercept + tailSlope * (time - split);
                 }
                 break;
+            }
             case eCT_QuantizeByte:
                 *out++ = qb[param.uParam.Quantized.dataIndex] * param.uParam.Quantized.scale + param.uParam.Quantized.offset;
                 break;
@@ -126,7 +138,10 @@ void dcmpGetFrame(const tCmpFrameAccessor* accessor, float time, int firstChanne
                 break;
             }
             channel++;
-        } while (channel != end);
+            if (channel == end) {
+                break;
+            }
+        }
     }
 }
 #endif
