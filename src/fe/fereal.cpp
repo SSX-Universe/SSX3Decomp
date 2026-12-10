@@ -656,7 +656,7 @@ void cRealFE::load()
     cRealFE* apt = SSXApp->m_pAptFE;
     tPose pose;
     pose.P = t4Vector(0.0f, 0.0f, -195.0f, 0.0f);
-    pose.Q = t4Vector(0.0f, 1.0f, 0.0f, 1.0f);
+    pose.Q = tQuaternion(1.0f, 0.0f, 1.0f, 0.0f);
     cSimpleCamera* camera = &apt->mCamera;
     camera->Pose = pose;
     camera->update();
