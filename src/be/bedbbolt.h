@@ -20,7 +20,8 @@ struct tUnknownCharBolt {
     /* 0x0C */ short Unknown0C;
     /* 0x0E */ short Unknown0E; // read through getUnknown0E
     /* 0x10 */ signed char Unknown10;
-    /* 0x11 */ char Unknown11[0x3];
+    /* 0x11 */ signed char Unknown11; // a bolt-on effect kind, or -1 (50 and up: kinds k - 50 and k - 49)
+    /* 0x12 */ signed char Unknown12[2]; // its two effect items, or -1 (cBoltOnFXInterface::func_002ECCB8)
     /* 0x14 */ const char* mName; // a string ID or a name
     /* 0x18 */ const char* Unknown18[4]; // strings, by the loader
     /* 0x28 */ const char* Unknown28; // the model file name (cRider::func_0011BD60 adds it to the model list)
