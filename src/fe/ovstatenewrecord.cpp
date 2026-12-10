@@ -116,28 +116,29 @@ void cOVState_HEAT_PREEVENT::onCreateScreen()
         text->setUnicodeStringByID(GetHashValue32("kT_OVRRaceObjectives15"));
     }
 
-    int* chrs = gameModeMan->iCharacters;
-    int* alts = gameModeMan->iCheatCharacters;
     int numRiders = SSXApp->Game->AI->NumberOfRidersAllocated;
     for (int i = 0; i < 6; i++) {
-        int chr = chrs[i];
-        int alt = alts[i];
+        int chr = gameModeMan->iCharacters[i];
+        int alt = gameModeMan->iCheatCharacters[i];
         sprintf(name, "rider%d", i + 1);
-        cUIText* rider = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32(name)));
+        text = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32(name)));
         if (i < numRiders) {
-            if (race->getGamePath() == 2 && (i == human0 || i == human1)) { // an eBEGamePath value
+            if (race->getGamePath() == 2 && i == human0) { // an eBEGamePath value
                 sprintf(buf, "%s (%s)", character->getShortNameByCharacter(chr, alt), player->func_00146F88(i));
-                rider->setAsciiString(buf);
+                text->setAsciiString(buf);
+            } else if (race->getGamePath() == 2 && i == human1) {
+                sprintf(buf, "%s (%s)", character->getShortNameByCharacter(chr, alt), player->func_00146F88(i));
+                text->setAsciiString(buf);
             } else {
-                rider->setAsciiString(character->getShortNameByCharacter(chr, alt));
+                text->setAsciiString(character->getShortNameByCharacter(chr, alt));
             }
         } else {
-            rider->setVisible(false);
+            text->setVisible(false);
         }
     }
 
-    cUIText* topTime = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("topTime")));
-    topTime->setAsciiString(func_0020A1A8(score->func_00155130(0)));
+    text = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("topTime")));
+    text->setAsciiString(func_0020A1A8(score->func_00155130(0)));
     cAudioInterface::bxAudio()->MenuSound(keMenuSoundType_IGOverlayPopup);
     cAudioInterface::bxAudio()->func_002A31C0();
 }
