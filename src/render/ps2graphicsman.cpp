@@ -1361,33 +1361,12 @@ cGridMesh* cPS2GraphicsMan::CreateGridMesh(int width, int height, int flags)
 }
 #endif
 
-INCLUDE_ASM("render/ps2graphicsman", DrawCharModel__15cPS2GraphicsManPC15tMdfModelHeaderPCcfbi);
-
-INCLUDE_ASM("render/ps2graphicsman", DrawCharShadowModel__15cPS2GraphicsManPC15tMdfModelHeaderPCcRC5tARGB);
 #ifdef SKIP_ASM
 extern char D_70[]; // VU1 micro addresses 0x70 and 0x80 (absolute in retail, no relocation)
 extern char D_80[];
+extern char D_398[]; // VU1 micro address 0x398 (the morph program)
 
-// DrawCharShadowModel's per-material GIF header: the shade as the vertex colour (scaled by 128, Q = 1). No PSP
-// counterpart (DevvyDont's inline; retail needs it to keep the packet pointer in memory).
-static inline void DrawCharShadowModel_colour(unsigned long*& p, const tARGB& shade)
-{
-    float one = 1.0f;
-    p[1] = 0;
-    p[2] = 0;
-    p[3] = 0x5000000211000000;
-    p[4] = 0x1000000000008001;
-    p[5] = 0xE;
-    p[6] = static_cast<unsigned long>(static_cast<int>(shade.R * 128.0f)) |
-           static_cast<unsigned long>(static_cast<int>(shade.G * 128.0f)) << 8 |
-           static_cast<unsigned long>(static_cast<int>(shade.B * 128.0f)) << 16 |
-           static_cast<unsigned long>(static_cast<int>(shade.A * 128.0f)) << 24 |
-           static_cast<unsigned long>(reinterpret_cast<unsigned int&>(one)) << 32;
-    p[7] = 1;
-    p += 8;
-}
-
-// DrawCharShadowModel's matrix upload: count matrices from matrices (by ids) unpacked to VU memory, then the
+// The character models' matrix upload (DrawCharModel, DrawCharShadowModel): count matrices from matrices (by ids) unpacked to VU memory, then the
 // microprogram calls. No PSP counterpart (DevvyDont's inline).
 static inline void DrawCharShadowModel_matrices(unsigned long*& p, const t4Matrix* matrices, int count, const int* ids)
 {
@@ -1407,6 +1386,283 @@ static inline void DrawCharShadowModel_matrices(unsigned long*& p, const t4Matri
     q += 2;
     p = q;
 }
+
+// The depth-sort key of v, inline: func_00395ED8's VU0 sequence on a copy. No PSP counterpart (DevvyDont's inline);
+// retail inlines it in DrawCharModel.
+static inline int DrawCharModel_sortKey(cPS2GraphicsMan* gm, t4Vector v)
+{
+    long sortZ;
+    if (gm->Unknown6B90 == 0) {
+        gm->func_0037D968();
+    }
+    __asm__ __volatile__("lqc2      $vf5, %1\n"
+                         "lqc2      $vf10, %2\n"
+                         "lqc2      $vf1, 0x0(%3)\n"
+                         "lqc2      $vf2, 0x10(%3)\n"
+                         "lqc2      $vf3, 0x20(%3)\n"
+                         "lqc2      $vf4, 0x30(%3)\n"
+                         "vmulax.xyzw ACC, $vf1, $vf10x\n"
+                         "vmadday.xyzw ACC, $vf2, $vf10y\n"
+                         "vmaddaz.xyzw ACC, $vf3, $vf10z\n"
+                         "vmaddw.xyzw $vf11, $vf4, $vf10w\n"
+                         "vmulw.w    $vf11, $vf11, $vf5w\n"
+                         "vmaxx.w    $vf11, $vf11, $vf0x\n"
+                         "vminix.w   $vf11, $vf11, $vf5x\n"
+                         "vftoi0.xyzw $vf11, $vf11\n"
+                         "vmtir      $vi1, $vf11w\n"
+                         "cfc2.ni    %0, $vi1\n"
+                         : "=&r"(sortZ)
+                         : "m"(gm->Unknown5920), "m"(v), "r"(&gm->Unknown58A0)
+                         : "memory");
+    return (int)sortZ;
+}
+
+// The specular blend for context 1 unless cRenderToggles disables it. No PSP counterpart (DevvyDont's inline).
+static inline void DrawCharModel_specular(cPS2GraphicsMan* gm)
+{
+    if (cRenderToggles::m_DisableCharacterSpecular == 0) {
+        gm->m_pCurrentDrawState->blendMode(0x11, 1);
+    } else {
+        gm->m_pCurrentDrawState->blendMode(3, 1);
+    }
+}
+
+#endif
+
+INCLUDE_ASM("render/ps2graphicsman", DrawCharModel__15cPS2GraphicsManPC15tMdfModelHeaderPCcfbi);
+#ifdef SKIP_ASM
+// Draws a character model (DevvyDont: DrawCharModel) unless player strips are off: pushes the draw state, starts
+// the batch, sorts by the root bone's depth and, per material, sets the texture and blend (alpha materials blend
+// with their fixed alpha and depth-sort; shadow passes are flat) and queues the material's tracks: plain ones as
+// one packet each, morphed ones (0x100) with the weights of the morph targets above 0.01.
+void cPS2GraphicsMan::DrawCharModel(const tMdfModelHeader* header, const char* data, float scale, bool flag,
+                                    int unknown)
+{
+    if (cRenderToggles::m_DisablePlayerStrips == 0) {
+        PushDrawState();
+        func_00396B40(1.0f);
+        if (Unknown6B90 == 0) {
+            func_0037D968();
+        }
+        int refIndex = 0;
+        const tUnknownMdfMaterial* material = reinterpret_cast<const tUnknownMdfMaterial*>(data + header->Unknown20);
+        t4Matrix* matrices = Unknown13E8;
+        SetTexture(GetCharSpecID(material->EnvMap), 1);
+        m_pCurrentDrawState->clampMode(3, 1);
+        int sortRef = 0x400 < DrawCharModel_sortKey(this, *reinterpret_cast<t4Vector*>(matrices->Unknown00[3])) + 0x10
+                          ? 0x400
+                          : DrawCharModel_sortKey(this, *reinterpret_cast<t4Vector*>(matrices->Unknown00[3])) + 0x10;
+        if (flag) {
+            m_pCurrentDrawState->alphaFix(0, 1);
+            m_pCurrentDrawState->blendMode(7);
+            DrawCharModel_specular(this);
+            m_pCurrentDrawState->alphaSortMode(2);
+            m_pCurrentDrawState->alphaSortRef(sortRef);
+            m_pCurrentDrawState->depthTestMode(1);
+            m_pCurrentDrawState->alphaTestMode(0);
+            m_pCurrentDrawState->alphaTestRef(20);
+        }
+        for (int i = 0; i < header->Unknown48; i++) {
+            func_0037CBC8(material->TextureId, 3);
+            SetTexture(material->TextureId, 0);
+            if (!flag) {
+                if (material->Flags & 0x8000) {
+                    m_pCurrentDrawState->blendMode(5);
+                    m_pCurrentDrawState->alphaFix(static_cast<unsigned char>(material->Alpha), 1);
+                    m_pCurrentDrawState->blendMode(0xC, 1);
+                    m_pCurrentDrawState->alphaSortMode(2);
+                    m_pCurrentDrawState->alphaSortRef(sortRef);
+                    m_pCurrentDrawState->depthTestMode(1);
+                    m_pCurrentDrawState->alphaTestMode(3);
+                    m_pCurrentDrawState->alphaTestRef(92);
+                } else {
+                    m_pCurrentDrawState->blendMode(1);
+                    m_pCurrentDrawState->alphaFix(0, 1);
+                    DrawCharModel_specular(this);
+                    m_pCurrentDrawState->alphaSortMode(0);
+                    m_pCurrentDrawState->alphaSortRef(0);
+                    m_pCurrentDrawState->depthTestMode(1);
+                    m_pCurrentDrawState->alphaTestMode(0);
+                    m_pCurrentDrawState->alphaTestRef(20);
+                }
+            }
+            if (material->Flags & 1) {
+                unsigned long* start = VifPtr;
+                unsigned long* packet = reinterpret_cast<unsigned long*>(reinterpret_cast<unsigned int>(start) | 0x30000000);
+                tUnknownMdfMatrixRefs* refs = &header->Unknown3C[refIndex];
+                tUnknownMdfTrack* tracksEnd = material->Tracks + material->NumTracks;
+                for (tUnknownMdfTrack* track = material->Tracks; track != tracksEnd; refs++, track++) {
+                    DrawCharShadowModel_matrices(packet, matrices, refs->Count, refs->Ids);
+                    packet[0] = static_cast<unsigned long>(static_cast<unsigned int>(track->Keys->Unknown0)) << 32 |
+                                0x50000000;
+                    packet[1] = 0;
+                    packet += 2;
+                }
+                unsigned long* end = reinterpret_cast<unsigned long*>(reinterpret_cast<unsigned int>(packet) & 0x0FFFFFFF);
+                cPS2DeferManager* deferMan = mpDeferMan;
+                VifPtr = end;
+                sDrawState* drawState = m_pCurrentDrawState;
+                if (deferMan->mNumSubmitDMA < 0xA28) {
+                    drawState->Unknown8 = (drawState->Unknown8 & ~0x1F) | (deferMan->mActivePortIndex & 0x1F);
+                    int unknown1C = deferMan->Unknown69CC0;
+                    tUnknownDeferPacket* entry = reinterpret_cast<tUnknownDeferPacket*>(
+                        (deferMan->mNumSubmitDMA++ << 7) + (reinterpret_cast<unsigned int>(deferMan->Packets) | 0x30000000));
+                    entry->DrawState = *drawState;
+                    entry->Start = start;
+                    entry->End = end;
+                    entry->Unknown1C = unknown1C;
+                    entry->Flag = false;
+                }
+                VifPtr += 2;
+            } else if (material->Flags & 0x100) {
+                unsigned long* start = VifPtr;
+                unsigned int program = reinterpret_cast<unsigned int>(D_398) >> 3;
+                unsigned long* packet = reinterpret_cast<unsigned long*>(reinterpret_cast<unsigned int>(start) | 0x30000000);
+                int numWeights = header->Unknown50;
+                float* weights = header->Unknown40;
+                int weighted = 0;
+                for (int j = 0; j < numWeights; j++) {
+                    if (weights[j] > 0.01f) {
+                        weighted = 1;
+                        break;
+                    }
+                }
+                if (weighted) {
+                    // A variable, not a literal: retail carries its bits in a register into each word.
+                    float morphScale = 12800.0f;
+                    tUnknownMdfMatrixRefs* refs = &header->Unknown3C[refIndex];
+                    tUnknownMdfTrack* tracksEnd = material->Tracks + material->NumTracks;
+                    for (tUnknownMdfTrack* track = material->Tracks; track != tracksEnd; refs++, track++) {
+                        DrawCharShadowModel_matrices(packet, matrices, refs->Count, refs->Ids);
+                        int numKeys = track->NumKeys;
+                        tUnknownMdfKey* key = track->Keys;
+                        int even = (numKeys & 1) == 0;
+                        for (int k = 0; k < numKeys; k += 2, key++) {
+                            unsigned short* first = reinterpret_cast<unsigned short*>(key->Unknown4);
+                            packet[0] = static_cast<unsigned long>(static_cast<unsigned int>(key->Unknown0)) << 32 | 0x50000000;
+                            packet[1] = 0;
+                            packet[2] = static_cast<unsigned long>(reinterpret_cast<unsigned int>(first)) << 32 | 0x50000001;
+                            packet[3] = 0;
+                            packet[4] = 0x640180B4UL << 32;
+                            if (weights[0] < 0.0f) {
+                                packet[5] = static_cast<unsigned long>(*reinterpret_cast<int*>(&morphScale)) << 32;
+                            } else {
+                                packet[5] = static_cast<long>(*reinterpret_cast<int*>(&weights[0])) |
+                                            static_cast<unsigned long>(*reinterpret_cast<int*>(&morphScale)) << 32;
+                            }
+                            packet += 6;
+                            if (even || k < numKeys - 1) {
+                                key++;
+                            }
+                            unsigned short* second = reinterpret_cast<unsigned short*>(key->Unknown4);
+                            packet[0] = static_cast<unsigned long>(static_cast<unsigned int>(key->Unknown0)) << 32 | 0x50000000;
+                            packet[1] = 0;
+                            packet[2] = static_cast<unsigned long>(reinterpret_cast<unsigned int>(second)) << 32 | 0x50000001;
+                            packet[3] = 0;
+                            packet[4] = 0x640180B4UL << 32 | 0x11000000;
+                            if (weights[0] < 0.0f) {
+                                packet[5] = static_cast<unsigned long>(*reinterpret_cast<int*>(&morphScale)) << 32;
+                            } else {
+                                packet[5] = static_cast<long>(*reinterpret_cast<int*>(&weights[0])) |
+                                            static_cast<unsigned long>(*reinterpret_cast<int*>(&morphScale)) << 32;
+                            }
+                            packet += 6;
+                            for (int j = 1; j < numWeights; j++) {
+                                first += (*first + 1) * 8;
+                                second += (*second + 1) * 8;
+                                if (weights[j] > 0.01f) {
+                                    packet[0] = static_cast<unsigned long>(reinterpret_cast<unsigned int>(first)) << 32 | 0x50000001;
+                                    packet[1] = 0;
+                                    packet[2] = 0x640180B4UL << 32;
+                                    packet[3] = static_cast<long>(*reinterpret_cast<int*>(&weights[j])) |
+                                                static_cast<unsigned long>(*reinterpret_cast<int*>(&morphScale)) << 32;
+                                    packet[4] = static_cast<unsigned long>(reinterpret_cast<unsigned int>(second)) << 32 | 0x50000001;
+                                    packet[5] = 0;
+                                    packet[6] = 0x640180B4UL << 32;
+                                    packet[7] = static_cast<long>(*reinterpret_cast<int*>(&weights[j])) |
+                                                static_cast<unsigned long>(*reinterpret_cast<int*>(&morphScale)) << 32;
+                                    packet += 8;
+                                }
+                            }
+                            packet[0] = 0x10000001;
+                            packet[1] = 0;
+                            packet[2] = static_cast<unsigned long>(program | 0x14000000) << 32 | 0x11000000;
+                            packet[3] = static_cast<unsigned long>(program | 0x14000000) << 32 | 0x11000000;
+                            packet += 4;
+                        }
+                    }
+                } else {
+                    tUnknownMdfMatrixRefs* refs = &header->Unknown3C[refIndex];
+                    tUnknownMdfTrack* tracksEnd = material->Tracks + material->NumTracks;
+                    for (tUnknownMdfTrack* track = material->Tracks; track != tracksEnd; refs++, track++) {
+                        DrawCharShadowModel_matrices(packet, matrices, refs->Count, refs->Ids);
+                        tUnknownMdfKey* key = track->Keys;
+                        tUnknownMdfKey* keysEnd = key + track->NumKeys;
+                        packet[0] = static_cast<unsigned long>(static_cast<unsigned int>(key->Unknown0)) << 32 | 0x50000000;
+                        packet[1] = 0;
+                        packet += 2;
+                        for (key++; key != keysEnd; key++) {
+                            packet[0] = static_cast<unsigned long>(static_cast<unsigned int>(key->Unknown0)) << 32 | 0x50000001;
+                            packet[1] = 0;
+                            packet[2] = 0x11000000UL << 32;
+                            packet[3] = static_cast<unsigned long>(program | 0x14000000) << 32;
+                            packet += 4;
+                        }
+                        packet[0] = 0x10000001;
+                        packet[1] = 0;
+                        packet[2] = 0x11000000UL << 32;
+                        packet[3] = static_cast<unsigned long>(program | 0x14000000) << 32;
+                        packet += 4;
+                    }
+                }
+                unsigned long* end = reinterpret_cast<unsigned long*>(reinterpret_cast<unsigned int>(packet) & 0x0FFFFFFF);
+                cPS2DeferManager* deferMan = mpDeferMan;
+                VifPtr = end;
+                sDrawState* drawState = m_pCurrentDrawState;
+                if (deferMan->mNumSubmitDMA < 0xA28) {
+                    drawState->Unknown8 = (drawState->Unknown8 & ~0x1F) | (deferMan->mActivePortIndex & 0x1F);
+                    int unknown1C = deferMan->Unknown69CC0;
+                    tUnknownDeferPacket* entry = reinterpret_cast<tUnknownDeferPacket*>(
+                        (deferMan->mNumSubmitDMA++ << 7) + (reinterpret_cast<unsigned int>(deferMan->Packets) | 0x30000000));
+                    entry->DrawState = *drawState;
+                    entry->Start = start;
+                    entry->End = end;
+                    entry->Unknown1C = unknown1C;
+                    entry->Flag = false;
+                }
+                VifPtr += 2;
+            }
+            refIndex += material->NumTracks;
+            material++;
+        }
+        PopDrawState();
+        m_pCurrentDrawState->clearUnknown0Bits6();
+        m_pCurrentDrawState->clearUnknownC();
+    }
+}
+#endif
+
+INCLUDE_ASM("render/ps2graphicsman", DrawCharShadowModel__15cPS2GraphicsManPC15tMdfModelHeaderPCcRC5tARGB);
+#ifdef SKIP_ASM
+// DrawCharShadowModel's per-material GIF header: the shade as the vertex colour (scaled by 128, Q = 1). No PSP
+// counterpart (DevvyDont's inline; retail needs it to keep the packet pointer in memory).
+static inline void DrawCharShadowModel_colour(unsigned long*& p, const tARGB& shade)
+{
+    float one = 1.0f;
+    p[1] = 0;
+    p[2] = 0;
+    p[3] = 0x5000000211000000;
+    p[4] = 0x1000000000008001;
+    p[5] = 0xE;
+    p[6] = static_cast<unsigned long>(static_cast<int>(shade.R * 128.0f)) |
+           static_cast<unsigned long>(static_cast<int>(shade.G * 128.0f)) << 8 |
+           static_cast<unsigned long>(static_cast<int>(shade.B * 128.0f)) << 16 |
+           static_cast<unsigned long>(static_cast<int>(shade.A * 128.0f)) << 24 |
+           static_cast<unsigned long>(reinterpret_cast<unsigned int&>(one)) << 32;
+    p[7] = 1;
+    p += 8;
+}
+
 
 // Draws a character model flat in shade, as its shadow: an untextured, fixed-alpha draw state, then for each
 // material flagged 1 a colour header and the blended matrices of each of its tracks. Ported from DevvyDont's

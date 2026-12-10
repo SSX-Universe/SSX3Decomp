@@ -159,7 +159,6 @@ public:
     // Unnamed: does the actual page flip; PageFlip passes true as the second argument.
     void func_00382AF0(bool flag, bool unknownFlag);
     // Unnamed (devvy: InitCharMatrices): starts a character model batch by sending the irradiance (0x6BB0) to VU1.
-    void func_00396B40(float scale);
     int GetCurrentField(); // the field being displayed (the GS status register's FIELD bit)
     // Unnamed (devvy: SetBlendMatrices): appends a VIF packet that uploads the listed matrices of an array to the
     // packet at *cursor (and advances it).
@@ -250,6 +249,7 @@ public:
     virtual void ShadowClearLockTexture(int textureId, const tARGB& colour);
     virtual void DrawSprite(const t4Vector& position, const t2Vector& size, const t2Vector& uv0, const t2Vector& uv1,
                             const tARGB& colour);
+    virtual void DrawCharModel(const tMdfModelHeader* header, const char* data, float scale, bool flag, int unknown);
     virtual void DrawString3D(cFont& font, float x, float y, const char* str, float scaleX, float scaleY,
                               float scaleU, float scaleV, const tARGB& colour, float z);
     virtual void DrawString3D(cFont& font, float x, float y, const unsigned short* str, float scaleX, float scaleY,
@@ -353,6 +353,9 @@ public:
     // SetDisplayMode and GetDisplayMode. 123 finds the mode that has these properties (-1 if none).
     virtual bool SetDisplayMode(int unknown1, int unknown2, int unknown3, int unknown4, int unknown5, int unknown6);
     virtual int GetDisplayMode(int unknown1, int unknown2, int unknown3, int unknown4, int unknown5, int unknown6);
+    // Slot 124, the last (retail vtable): starts a character model batch (devvy: InitCharMatrices) by sending the
+    // irradiance (0x6BB0) to VU1.
+    virtual void func_00396B40(float scale);
     // Unnamed; see docs/unnamed_symbols.md.
     void func_003825F8(); // the GS interrupt's work
     void func_00382688(); // the DMA channel 0 interrupt's work
