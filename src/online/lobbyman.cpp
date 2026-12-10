@@ -623,6 +623,132 @@ void LobbyMan::func_0025AB40(const char* player, const char* text)
 #endif
 
 INCLUDE_ASM("online/lobbyman", func_0025AC50__8LobbyMan);
+#ifdef SKIP_ASM
+// The per-frame update. With the lobby API up: runs it, takes its status and advertises the persona, then handles a
+// disconnect (event 0x115) or works the state: 2 waits for the server name lookup and connects (error dnsf when it
+// fails), 3 waits for the connection (down when the server says so, time on timeout), 0x1A waits for the buddy
+// server (its error, or state 1 and event 0xDA), 0x17 and 0x18 count the challenge down (event 0x112, then drop the
+// challenge or back out of it), 0x14 times the quick match out (event 0xE6); any other busy state but 0x16 and 0x19
+// times out with time. Outside a game (0x19) it shuts the race connection or channel 0, re-sorts the room lists when
+// in a room and counts the two timers down. Always runs the buddy manager and hands every queued event to
+// func_0017D260, deleting it after.
+void LobbyMan::func_0025AC50()
+{
+    if (LobbyApi) {
+        LobbyApiUpdate(LobbyApi);
+        unsigned int status = func_003E8FB8(LobbyApi);
+        func_0025A650();
+        if (Unknown10) {
+            Unknown10 = 0;
+            func_0025B800();
+            mEvents.push_back(new ("NetEvent", 0x20000000, 0) online::Event(0x115));
+        } else {
+            int state = Unknown00;
+            if (state == 2) {
+                int done = Unknown58->Done(Unknown58);
+                if (done > 0) {
+                    unsigned int address = Unknown58->addr;
+                    Unknown04 = address;
+                    gLobbyServerAddress = address;
+                    Unknown00 = 3;
+                    mRequestTimeout = 30.0f;
+                    LobbyApiConnect(LobbyApi, address, 11000, LobbyFunctor<&LobbyMan::onlobbyconnect>::invoke, this);
+                } else if (done < 0) {
+                    func_0025B800();
+                    mEvents.push_back(new ("NetEvent", 0x20000000, 0) online::ErrorEvent('dnsf'));
+                }
+                if (done != 0) {
+                    func_unknownFreeLookup();
+                }
+            } else if (state == 3) {
+                if (status == 0x400) {
+                    const char* text = LobbyApiInfoPtr(LobbyApi, 'down');
+                    mEvents.push_back(new ("NetEvent", 0x20000000, 0) online::tUnknownDownEvent(text));
+                    func_0025B800();
+                } else {
+                    int expired = mRequestTimeout < 0.0f;
+                    if (expired) {
+                        func_0025B800();
+                        mEvents.push_back(new ("NetEvent", 0x20000000, 0) online::ErrorEvent('time'));
+                        func_unknownFreeLookup();
+                    }
+                }
+            } else if (state == 0x1A) {
+                if (BuddyMan::mBuddyMan->UnknownD0) {
+                    BuddyMan::mBuddyMan->func_00261408();
+                    mEvents.push_back(new ("NetEvent", 0x20000000, 0) online::BuddyErrorEvent(BuddyMan::mBuddyMan->UnknownD0));
+                } else if (BuddyMan::mBuddyMan->func_00261460()) {
+                    Unknown00 = 1;
+                    mEvents.push_back(new ("NetEvent", 0x20000000, 0) online::Event(0xDA));
+                }
+            } else if (state == 0x16) {
+            } else if (state == 0x17) {
+                float timeout = mRequestTimeout;
+                if (timeout < D_004A5154 - 1.0f) {
+                    D_004A5154 = timeout;
+                }
+                int expired = timeout < 0.0f;
+                if (expired) {
+                    if (BuddyMan::func_unknownInstance()->func_00263128(Unknown98.Str)) {
+                        BuddyMan::func_unknownInstance()->func_00263018(Unknown98.Str);
+                    }
+                    postEvent(0x112);
+                    Unknown00 = 1;
+                }
+            } else if (state == 0x18) {
+                float timeout = mRequestTimeout;
+                if (timeout < D_004A5154 - 1.0f) {
+                    D_004A5154 = timeout;
+                }
+                int expired = timeout < 0.0f;
+                if (expired) {
+                    postEvent(0x112);
+                    func_0025F628(0, 1);
+                }
+            } else if (state == 0x14) {
+                int expired = mRequestTimeout < 0.0f;
+                if (expired) {
+                    mEvents.push_back(new ("NetEvent", 0x20000000, 0) online::Event(0xE6));
+                    func_0025EED8();
+                }
+            } else if (state != 0x19) {
+                int notIdle = state != 1;
+                int busy = notIdle || Unknown44 != 0;
+                if (busy) {
+                    int expired = mRequestTimeout < 0.0f;
+                    if (expired) {
+                        func_0025B800();
+                        mEvents.push_back(new ("NetEvent", 0x20000000, 0) online::ErrorEvent('time'));
+                        Unknown44 = 0;
+                        func_unknownFreeLookup();
+                    }
+                }
+            }
+        }
+        int inGame = Unknown00 == 0x19;
+        if (!inGame) {
+            if (func_002591D0()->Unknown0) {
+                func_00263BA8(func_002591D0(), 0);
+            } else if (cCommSystem::mCommSystem->isChannelOpen(0)) {
+                cCommSystem::mCommSystem->closeChannel(0);
+            }
+        }
+        if (Unknown0C) {
+            DispListOrder(Unknown5C);
+            DispListOrder(Unknown60);
+        }
+        mRequestTimeout -= SSXApp->TimerPeriod;
+        UnknownE4 -= SSXApp->TimerPeriod;
+    }
+    BuddyMan::mBuddyMan->func_00261490();
+    while (!mEvents.empty()) {
+        online::Event* event = mEvents.front();
+        mEvents.pop_front();
+        func_0017D260(this, event);
+        delete event;
+    }
+}
+#endif
 
 INCLUDE_ASM("online/lobbyman", func_0025B608__8LobbyManiiPCcPFP12LobbyApiRefTP12LobbyApiMsgTPv_vf);
 #ifdef SKIP_ASM

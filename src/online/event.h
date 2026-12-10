@@ -40,10 +40,11 @@ public:
     /* 0x8 */ int Error;
 };
 
-// Clones as a plain ErrorEvent (its clone builds one: same vtable 0x00481290 and type). Size 0xC.
+// A buddy server error (type 0x103). Clones as a plain ErrorEvent (its clone builds one: vtable 0x00481290 and type
+// 0x102). Size 0xC.
 class BuddyErrorEvent : public ErrorEvent {
 public:
-    BuddyErrorEvent(int error) : ErrorEvent(error) {}
+    BuddyErrorEvent(int error) : ErrorEvent(0) { Type = 0x103; Error = error; }
     virtual ~BuddyErrorEvent() {}
     virtual Event* clone() const;
 };
