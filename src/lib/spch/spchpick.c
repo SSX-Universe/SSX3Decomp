@@ -328,61 +328,72 @@ INCLUDE_ASM("lib/spch/spchpick", iSPCH_TestMatchParms);
 
 
 
+// Checks a sentence's chosen samples against its shared variables (k clears the variable words); 1 when they agree.
+// A phrase needing a variable nothing has bound yet waits for the next pass.
 int iSPCH_TestMatchParms(SentencePickInfo* q, VoxSentence* r) {
+    UnkSpan span;
     int ok = 1;
-    unsigned int* words = RECORD_WORDS(r);
     int i;
+    int k;
+    int j;
     int n;
     int again;
+    int cnt;
+    unsigned int* words;
+    VoxPhrase* p;
+    int c;
+    int m;
+    unsigned char* list;
 
-    {
-        int j;
-        for (j = 0; j < r->count; j++) {
-            words[j] = 0;
-        }
+    words = RECORD_WORDS(r);
+    for (k = 0; k < r->count; k++) {
+        words[k] = 0;
     }
     for (i = 11; i >= 0; i--) {
         q->entries[i].flag = 0;
     }
     n = r->b4 >> 2;
-    again = 1;
     do {
         again = 1;
-        for (i = 0; i < n; i++) {
-            VoxPhrase* p;
-            UnkSpan span;
-            int cnt;
-            int j;
-
-            if (q->entries[i].flag != 0) {
-                continue;
-            }
-            q->entries[i].flag = 1;
-            p = (VoxPhrase*)((unsigned char*)r + r->hdr[i] * 4);
-            cnt = p->count;
-            if (!iSPCH_GetSampleSizeData(D_004A4824[q->entries[i].id], q->buf[q->entries[i].sel], &span)) {
-                ok = 0;
-                goto end;
-            }
-            for (j = 0; j < cnt; j++) {
-                int c = p->idx[j];
-                if (c == 0xFF || !(c & 0x80)) {
-                    continue;
+        i = 0;
+        if (n != 0) {
+            list = r->hdr;
+            do {
+            if (q->entries[i].flag == 0) {
+                q->entries[i].flag = 1;
+                p = (VoxPhrase*)((int*)r + list[i]);
+                cnt = p->count;
+                if (!iSPCH_GetSampleSizeData(D_004A4824[q->entries[i].id], q->buf[q->entries[i].sel], &span)) {
+                    ok = 0;
+                    goto end;
                 }
-                c &= 0x7F;
-                if (p->ids[j] == 0xFF) {
-                    int m = words[c];
-                    if (m == 0) {
-                        q->entries[i].flag = 0;
-                        again = 0;
-                    } else if (!((m >> span.ids[j]) & 1)) {
-                        ok = 0;
-                        goto end;
+                for (j = 0; j < cnt; j++) {
+                    c = p->idx[j];
+                    if (c == 0xFF) {
+                        continue;
                     }
-                } else if (p->ids[j] == 0xFE) {
-                    words[c] = 1 << span.ids[j];
+                    if (!(c & 0x80)) {
+                        continue;
+                    }
+                    c &= 0x7F;
+                    if (p->ids[j] == 0xFF) {
+                        m = words[c];
+                        if (m == 0) {
+                            q->entries[i].flag = 0;
+                            again = 0;
+                            continue;
+                        }
+                        if (!((m >> span.ids[j]) & 1)) {
+                            ok = 0;
+                            goto end;
+                        }
+                    } else if (p->ids[j] == 0xFE) {
+                        words[c] = 1 << span.ids[j];
+                    }
                 }
             }
+                i++;
+            } while (i < n);
         }
     } while (!again);
 end:
