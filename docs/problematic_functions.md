@@ -1144,13 +1144,6 @@ pointer locals for both or for one (hoists the addiu out of the loop, 89-96%), a
   Inorm*into into a named vector (kept here).
 
 
-## _Unknown/func_00329DC8: `GetMaskBoundBox__C16cRiderSphereTreeR8t4VectorT1` (95.97%)
-
-Same logic (min/max start at +-1e10 with w = 1; the bounding sphere when sphMask is 0, else each masked sphere's
-+-radius). Retail keeps one 0x40 frame with the radius vector rebuilt at sp+0x10 for each use and the running
-vector at sp+0; ours uses 0x50 bytes and other slots, and stores the first vector's x/z in the other order. Tried
-separate radius/lo/hi locals (93.34%), one reused temporary with inline radius temporaries (95.97%), and the
-chained assignment in both directions.
 | ai/rider | `alignRiderAxis__6cRiderRC8t4VectorT1ff` | 97.85% | equivalent | Same calls and maths (prerotateto onto the axis, prerotate by -fATan2 of the inverse-rotated velocity, delta = target * Q.invert(), getAngleAxis, fMin(maxAngle, angle * blend) / 60, Q = turn * Q). Two diffs left: blend and maxAngle sit in swapped saved registers, and retail builds the final turn w-first in a temporary and copies it. The w-first tquat::setAxisAngle (animation/animmodel.h) took it from 97.56% to 97.85%; the `*this = tQuaternion(...)` form reaches 98.5% but costs cRider::OnStartObjectUse its match. |
 | ai/control/boardpresscontrol | `checkForWipeout__18cBoardPressControlRC14tBoardPressCmd` | 94.66% | equivalent | Retail loads the 1/31 literal again for getBoardPivot (a second .lit4 entry); ours reuses the register from getBoardPress, which shifts float and argument register allocation through the middle of the function (the rider pointer is a3, not a1). Tried: `>?`/if/`0.0f >?` floors, a rider local, explicit BoardPress/BoardPivot maths instead of the inlines, a BalanceSec local, if-forms of the min clamps, and statement orders (see below) |
 | _Unknown/func_00395288 | `__15cPS2GraphicsMan` | 91.19% | equivalent | The body is empty; the diff is in the compiler-made member array construction. Retail constructs arrays of 12, 8, 2, 2 and 4 elements (the t4Matrix view stack Unknown10E0, ProjTextures, Unknown5930, an unplaced one, ViewportStack); ours builds only 12, 8, 2, 4. The missing 2-element array of a type with a constructor lies somewhere between 0x5930 and 0x6D20. Ruled out: Unknown59B0 is tUnknownScissor (no constructor); the gaps Unknown5ACC and Unknown6B30 have no accesses that settle their type |
