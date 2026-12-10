@@ -33,14 +33,41 @@
 #include "render/depthfog.h"
 #include "object/objnode.h"
 
-// func_00229F30 and func_00229F88 are hand-written VU0 asm in the original: left as asm
-// (docs/problematic_functions.md).
 // Sets VU0 up for the frustum tests with the clip and guard band matrices (unnamed).
 void func_00229F30(const t4Matrix& clipmatrix, const t4Matrix& guardbandmat);
 // Empty on the PS2; called with the camera box (unnamed).
 void func_00229F80(const tBoundBox& box);
 
 INCLUDE_ASM("main/gamerender", func_00229F30__FRC8t4MatrixT0);
+#ifdef SKIP_ASM
+// EA hand-written VU0 code: copies the two matrices to VU0 data memory from quadword 0x40 on.
+void func_00229F30(const t4Matrix& clipmatrix, const t4Matrix& guardbandmat)
+{
+    asm volatile(".set push\n"
+                 ".set noreorder\n"
+                 "ctc2.ni %0, $vi1\n"
+                 "lqc2 $vf1, 0x0(%1)\n"
+                 "lqc2 $vf2, 0x10(%1)\n"
+                 "lqc2 $vf3, 0x20(%1)\n"
+                 "lqc2 $vf4, 0x30(%1)\n"
+                 "vsqi.xyzw $vf1, ($vi1++)\n"
+                 "vsqi.xyzw $vf2, ($vi1++)\n"
+                 "vsqi.xyzw $vf3, ($vi1++)\n"
+                 "vsqi.xyzw $vf4, ($vi1++)\n"
+                 "lqc2 $vf1, 0x0(%2)\n"
+                 "lqc2 $vf2, 0x10(%2)\n"
+                 "lqc2 $vf3, 0x20(%2)\n"
+                 "lqc2 $vf4, 0x30(%2)\n"
+                 "vsqi.xyzw $vf1, ($vi1++)\n"
+                 "vsqi.xyzw $vf2, ($vi1++)\n"
+                 "vsqi.xyzw $vf3, ($vi1++)\n"
+                 "vsqi.xyzw $vf4, ($vi1++)\n"
+                 ".set pop"
+                 :
+                 : "r"(0x40), "r"(&clipmatrix), "r"(&guardbandmat)
+                 : "memory");
+}
+#endif
 
 INCLUDE_ASM("main/gamerender", func_00229F80__FRC9tBoundBox);
 #ifdef SKIP_ASM
@@ -48,6 +75,29 @@ void func_00229F80(const tBoundBox& box) {}
 #endif
 
 INCLUDE_ASM("main/gamerender", func_00229F88__FiRC8t4VectorRC8t4Matrix);
+#ifdef SKIP_ASM
+// EA hand-written VU0 code: copies a vector and a matrix to VU0 data memory, five quadwords per slot from 0x50 on.
+void func_00229F88(int slot, const t4Vector& vector, const t4Matrix& matrix)
+{
+    asm volatile(".set push\n"
+                 ".set noreorder\n"
+                 "ctc2.ni %0, $vi1\n"
+                 "lqc2 $vf1, 0x0(%1)\n"
+                 "lqc2 $vf2, 0x0(%2)\n"
+                 "lqc2 $vf3, 0x10(%2)\n"
+                 "lqc2 $vf4, 0x20(%2)\n"
+                 "lqc2 $vf5, 0x30(%2)\n"
+                 "vsqi.xyzw $vf1, ($vi1++)\n"
+                 "vsqi.xyzw $vf2, ($vi1++)\n"
+                 "vsqi.xyzw $vf3, ($vi1++)\n"
+                 "vsqi.xyzw $vf4, ($vi1++)\n"
+                 "vsqi.xyzw $vf5, ($vi1++)\n"
+                 ".set pop"
+                 :
+                 : "r"(slot * 5 + 0x50), "r"(&vector), "r"(&matrix)
+                 : "memory");
+}
+#endif
 
 // Whether the instance can be drawn: both low flag bits set and its section and hull page loaded (PSP name).
 inline bool FrustumIntersector::instancetest(tInstanceRecord* instance)
