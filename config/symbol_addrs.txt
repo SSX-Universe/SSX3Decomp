@@ -11080,6 +11080,7 @@ PlayThunder__11cScreenTint = 0x00390EF8; //type:func
 func_003912A8__Fv = 0x003912A8; //type:func
 func_00391360__Fv = 0x00391360; //type:func
 func_00391418__15cAIFwdDiffCachePC8t4Matrix = 0x00391418; //type:func
+__5cFont = 0x00391508; //type:func
 __5cFontPCci = 0x003915E8; //type:func
 _$_5cFont = 0x003916C0; //type:func
 loadFont__5cFontPCci = 0x00391708; //type:func
