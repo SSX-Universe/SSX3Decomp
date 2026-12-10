@@ -1,5 +1,6 @@
 #ifdef SKIP_ASM
 #pragma implementation "ps2videodriver.h"
+#pragma implementation "movieplayer.h" // VIDEO_DRIVER's inline copies belong here
 #endif
 #include "common.h"
 #include "movie/ps2/ps2videodriver.h"

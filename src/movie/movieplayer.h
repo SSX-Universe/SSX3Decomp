@@ -1,6 +1,8 @@
 #ifndef MOVIE_MOVIEPLAYER_H
 #define MOVIE_MOVIEPLAYER_H
 
+#pragma interface
+
 #include "common.h"
 #include "render/graphicsman.h"
 #include "shape.h"
@@ -64,7 +66,7 @@ struct CODEC {
     // Frees through the movie library memory callbacks (inline here; defined after tRealMemFuncs below).
     static void operator delete(void* ptr);
 
-    virtual ~CODEC();
+    virtual ~CODEC(); // inline in retail too (defined below, after operator delete)
     virtual int Init(DECODER* decoder, CHUNK* chunk) = 0; // the decoder passes itself and its first chunk
     virtual FRAME* GetFrame(unsigned int frameNumber) = 0;
     virtual unsigned int GetCurrentFrameNumber() = 0;
@@ -227,6 +229,11 @@ extern char D_004A2E98[];  // the empty allocation name (an array: movieplayer.c
 inline void RCMP::CODEC::operator delete(void* ptr)
 {
     RCMP::rcmp_sys.Free(ptr);
+}
+
+// Its one out-of-line copy follows the movie code (0x0042E278).
+inline RCMP::CODEC::~CODEC()
+{
 }
 
 inline void RCMP::PspAvPlayer::operator delete(void* ptr)
