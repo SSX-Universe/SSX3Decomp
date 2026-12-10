@@ -25,7 +25,7 @@ void* memset(void* dst, int value, unsigned int size);
 // Time-stretches a voice's audio (SFILTER_timestretch in DevvyDont's decomp; name kept func_): works out the input it
 // needs (func_003CAEA0), waits (returns 0) until the packet player holds that many frames for a packet-fed voice, pulls the
 // input from the feeding node (passing on a result of 0 or less), stretches it (func_003CAFD0) and zero-fills any shortfall.
-// Returns n. 84.7%: retail keeps both results in a0 where ours uses v1.
+// Returns n.
 int func_003CB1A8(tUnknownTimeStretch* self, int n, int srcBuffer, int* buf)
 {
     int avail = func_003CAEA0(self, n);
@@ -44,7 +44,8 @@ int func_003CB1A8(tUnknownTimeStretch* self, int n, int srcBuffer, int* buf)
     }
     framesDone = func_003CAFD0(self, n, srcBuffer, buf);
     if (framesDone < n) {
-        memset(buf + framesDone, 0, (n - framesDone) * 4);
+        int* tail = buf + framesDone;
+        memset(tail, 0, (n - framesDone) * 4);
     }
     return n;
 }
