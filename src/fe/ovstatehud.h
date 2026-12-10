@@ -269,6 +269,12 @@ public:
     void renderText(cFont* font, const tHUDDef* defs, int idx1, int idx2, float blend, const unsigned short* str,
                     int reflect, const t2Vector* scaleMul, const t2Vector* posOff, const tARGB* color, tRect* rect,
                     int alignX, int alignY);
+    // Draws text at element idx (PSP name and signature): its position plus posOff, its scale times scaleMul, and
+    // color or the element's colour, with the alpha as the shadow; rect gets the placed extent. 127 for alignX or
+    // alignY takes the element pivots.
+    void renderText(cFont* font, const tHUDDef* defs, int idx, const char* str, int reflect, const t2Vector* scaleMul,
+                    const t2Vector* posOff, const tARGB* color = 0, tRect* rect = 0, int alignX = 127,
+                    int alignY = 127);
     // Draws the rider's speed: the units, then the number centred over them (PSP name and signature).
     void renderSpeed(const tHUDDef* defs, cRider* rider, int flags);
     // Unnamed (PS2 only): the collectible count of the current section (element 57 and its icon), grown while
