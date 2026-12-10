@@ -1552,3 +1552,4 @@ written (user-reviewed 2026-12-10); the real current-buffer variable is unconfir
 - Every object, value and call is there; the gap is scheduling. Retail computes all the VU program addresses
   right after cRandom::init and spills them (frame 0x120, ours 0xF0), and interleaves the stores differently.
 - Tried: the VU tables before the irradiance statics (58.28%); bitfields for the gp colour (59.54%, a reload).
+| _UnknownLib/func_003B0948 | `__23PS2_SONY_CODEC_INTERNAL` | 56.50% | equivalent | Retail keeps the poison (3) stores and links each list head to itself twice; our compiler deletes the dead stores. volatile links give the right size but a different order (50%), so they were not kept. |

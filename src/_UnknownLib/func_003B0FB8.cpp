@@ -9,7 +9,7 @@ struct tUnknownShapeHeader {
     int dataoffset;
 };
 
-// The PS2 Sony movie codec; only what DecodeFrame touches is known (see func_003B0948 and func_003B09A0).
+// The PS2 Sony movie codec; only what DecodeFrame touches is known (see the constructor and destructor units).
 class PS2_SONY_CODEC_INTERNAL : public RCMP::CODEC {
 public:
     RCMP::FRAME* func_003B0FB8(); // decodes the next picture (PSP DecodeFrame)
