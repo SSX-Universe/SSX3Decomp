@@ -9,6 +9,9 @@
 // allocation tag and source/be/beintbolt.cpp assert strings. Only what decompiled code uses is declared.
 class cBEBoltInterface : public cBEInterface {
 public:
+    cBEBoltInterface() : cBEInterface(kNoInit) {}
+    // Creates the interface on first use (tag "BEBoltInt"); the instance is D_004A11C8.
+    static cBEBoltInterface* getThis();
     int func_0014B2F8(int charID); // how many of the character's bolts have Unknown01 clear
     int func_0014B378(int charID, tUnknownCharBolt* list);
     const char* func_0014B700(int charID); // the character's icon file

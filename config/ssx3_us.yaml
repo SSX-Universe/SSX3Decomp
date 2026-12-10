@@ -58,7 +58,7 @@ segments:
     align: 4
     subsegments:
       - [0x1000, asm, sce/crt0]
-      - [0x1218, cpp, _Unknown/func_00100218]  # needs to be sorted
+      - [0x1218, asm]  # toolchain libgcc crtstuff (__do_global_dtors_aux, built with a frame pointer): prebuilt, stays asm
       - [0x1250, cpp, _Unknown/func_00100250]  # needs to be sorted
       - [0x1348, cpp, ai/cmpturn]
       - [0x2310, cpp, ai/dangerman]
@@ -146,8 +146,7 @@ segments:
       - [0x48f10, cpp, _Unknown/func_00147F10]  # needs to be sorted
       - [0x48f78, cpp, be/beintstat]
       - [0x4a860, cpp, be/belibrary]
-      - [0x4bbe0, cpp, _Unknown/func_0014ABE0]  # needs to be sorted
-      - [0x4bc30, cpp, be/beintbolt]
+      - [0x4bbe0, cpp, be/beintbolt]
       - [0x4ce70, cpp, be/bedbbolt]
       - [0x4ec80, cpp, be/be]
       - [0x4f0e0, cpp, be/beintnetwork]
@@ -167,8 +166,7 @@ segments:
       - [0x5b488, cpp, be/bedbreward]
       - [0x5bfe8, cpp, _Unknown/func_0015AFE8]  # needs to be sorted
       - [0x5c028, cpp, _Unknown/func_0015B028]  # needs to be sorted
-      - [0x5cb00, cpp, inline/beintreward_15BB00]
-      - [0x5cb10, cpp, inline/beintplayer_15BB10]
+      - [0x5cb00, cpp, inline/beintplayer_15BB00]
       - [0x5cb20, cpp, inline/beintnewrace_15BB20]
       - [0x5cc88, cpp, inline/beintplayer_15BC88]
       - [0x5ccc0, cpp, inline/beintmission_15BCC0]
@@ -186,7 +184,6 @@ segments:
       - [0x5d870, cpp, inline/bestaterace_15C870]
       - [0x5d8b0, cpp, inline/bestatepost_15C8B0]
       - [0x5d8f0, cpp, _Unknown/func_0015C8F0]  # needs to be sorted
-      - [0x5d910, cpp, _Unknown/func_0015C910]  # needs to be sorted
       - [0x5d930, cpp, camera/cameraalgolist]
       - [0x5dba0, cpp, camera/cameracontroller]
       - [0x5e698, cpp, camera/camera]
@@ -341,7 +338,6 @@ segments:
       - [0xe1e98, cpp, inline/festatenetmainmenu_1E0E98]
       - [0xe2048, cpp, inline/uisound_1E1048]
       - [0xe22b0, cpp, _Unknown/func_001E12B0]  # needs to be sorted
-      - [0xe22d0, cpp, _Unknown/func_001E12D0]  # needs to be sorted
       - [0xe22f0, cpp, _Unknown/func_001E12F0]  # needs to be sorted
       - [0xe2450, cpp, _Unknown/func_001E1450]  # needs to be sorted
       - [0xe2458, cpp, _Unknown/func_001E1458]  # needs to be sorted
@@ -483,7 +479,6 @@ segments:
       - [0x1461b0, cpp, _Unknown/func_002451B0]  # needs to be sorted
       - [0x146228, cpp, inline/loadscreens_245228]
       - [0x148e20, cpp, _Unknown/func_00247E20]  # needs to be sorted
-      - [0x148e40, cpp, _Unknown/func_00247E40]  # needs to be sorted
       - [0x148e60, cpp, main/visualeffectsmenu]
       - [0x1511e8, cpp, main/aivisualeffectsmenu]
       - [0x1526d0, cpp, mem/memblock]
@@ -2159,7 +2154,7 @@ segments:
       - [0x32f590, textbin, vutext]
 
       # --- .data
-      - [0x33de00, data, _Unknown/func_00100218]
+      - [0x33de00, data]  # toolchain libgcc crtstuff: __EH_FRAME_BEGIN__ (__do_global_dtors_aux deregisters it)
       - [0x33de38, data]
       - [0x33df40, data, _Unknown/gGenTrickName]
       - [0x33e388, .data, ai/ridermetrix]

@@ -18,6 +18,7 @@
 #include "fe/felocale.h"
 #include "main/ssxapp.h"
 #include "replay/frameptr.h"
+#include "be/beintbolt.h"
 
 INCLUDE_ASM("be/bestaterace", getState__12cBERaceState9eBE_State);
 #ifdef SKIP_ASM
@@ -33,9 +34,6 @@ cBEState* cBERaceState::getState(eBE_State state)
 
 INCLUDE_ASM("be/bestaterace", getInterface__12cBERaceState13eBE_Interface);
 #ifdef SKIP_ASM
-// The bolt interface's getThis (be/beintbolt, unnamed; see be/bestate.cpp).
-cBEInterface* func_0014ABE0();
-
 // Every interface is reachable during a race; the cases follow retail's block order (the save interface last).
 cBEInterface* cBERaceState::getInterface(eBE_Interface kind)
 {
@@ -57,7 +55,7 @@ cBEInterface* cBERaceState::getInterface(eBE_Interface kind)
     case kInt_Score:
         return cBEScoreInterface::getThis();
     case kInt_Unknown9:
-        return func_0014ABE0();
+        return cBEBoltInterface::getThis();
     case kInt_Mission:
         return cBEMissionInterface::getThis();
     case kInt_Economy:

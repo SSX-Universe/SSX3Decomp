@@ -158,6 +158,14 @@ def static_init_units() -> Set[str]:
         fields = line.split("#", 1)[0].split()
         if len(fields) == 4:
             units.add(fields[0])
+    # config/copy_names.txt: units holding a second out-of-line copy of a header inline, whose symbol gets the
+    # retail placeholder name the same way (scripts/rename_static_init.py).
+    copies = ROOT / "config" / "copy_names.txt"
+    if copies.exists():
+        for line in copies.read_text().splitlines():
+            fields = line.split("#", 1)[0].split()
+            if len(fields) == 3:
+                units.add(fields[0])
     return units
 
 

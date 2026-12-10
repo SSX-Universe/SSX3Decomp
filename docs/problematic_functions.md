@@ -1284,13 +1284,6 @@ config-file object declared before `mNumAudioMixes = 0` (94.82%), a per-branch c
 - **Tried (3):** switch with default; `case 2: default:`; an int initialised to 1 with cases 0, 1 and an empty
   case 2 (the current, closest version).
 
-## _Unknown: func_0014ABE0 (94%, left as a stub)
-
-- **Symbol:** `func_0014ABE0__Fv`: creates the "BEBoltInt" interface on first use (D_004A11C8) and returns it.
-- **Differs:** retail allocates 0x10 bytes but stores the vtable at 0x0045AE88, the one
-  cBERewardInterface::getThis also stores (`_vt$18cBERewardInterface`). `new cBERewardInterface` gives the right
-  vtable and the wrong size (0x18); `new cBEBoltInterface` the right size and its own vtable.
-- **Tried (2):** both classes. Needs the two classes' real relationship before it can be written.
 | lib/spch/spchpick | `iSPCH_ChooseSentence` | 74.30% | equivalent | Same logic and calls, 44 bytes short. Retail keeps the sentence count on the stack (frame 0x280; ours 0x270 with it in s7), keeps the flag t4 = 1 and tests it before the loop (ours folds it away), builds the context match flags with movz (ours sltu), and has the loop's hoisted rec+0xC and &q spilled. Tried: do/while, for and while(1) loops, flag forms for the two switch cases, an inline chance roll, an inline context-mask helper, the context pointer as a macro and as an inline. |
 | snd/cmn/sst | `SNDSTRM_destroy` | 93.38% | equivalent | Same instructions and logic; only the registers and order around the final flag test differ: retail holds the flag byte (0x11) in a0 and builds the table slot in v0/v1, ours holds it in v0 and builds the slot in v1/a0. Tried: all orders of the flag read, handle read and table store (reading the handle first scores 94.75% but reverses retail's two volatile reads), a slot pointer or table local, no flag local, signed char/const char/int flag, == 0 and early-return forms. |
 | lib/spch/spchpick | `iSPCH_ChooseSamples` | 94.89% | equivalent | Same logic and calls, 8 bytes long. Registers only for the most part: retail keeps q in s2 and the row pointer in s1 (ours swaps them), and puts the next-row pointer at 0x1C and s + 0xC at 0x20 (ours swaps them). Tried: declaration orders, a rows local against s->rows, pointer step in the for header, mask constants (~3 and 0xFFFFFFFC), one and two copies of the post helper. |

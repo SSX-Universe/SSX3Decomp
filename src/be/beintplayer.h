@@ -16,8 +16,10 @@ public:
     // For the interfaces whose retail constructor leaves bIsActive alone (cBEScoreInterface).
     enum eNoInit { kNoInit };
     cBEInterface(eNoInit) {}
-    virtual void submit() = 0;
-    virtual void discard() = 0;
+    // Not pure: the PSP build has empty bodies, and retail's cBERewardInterface and cBEBoltInterface override
+    // neither, so they store this class's vtable (0x0045AE88).
+    virtual void submit() {}
+    virtual void discard() {}
     virtual void writeToReplayFrame(cReplayFramePtr* frame) {}
     virtual void readFromReplayFrame(cReplayFramePtr* frame) {}
 

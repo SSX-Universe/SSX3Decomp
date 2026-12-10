@@ -17,3 +17,6 @@ INCLUDE_ASM("_Unknown/func_00179798", func_00179798);
 #endif
 
 INCLUDE_ASM("_Unknown/func_00179798", func_00179FA8);
+#ifdef SKIP_ASM
+// GCC's _GLOBAL_$I$ stub for the static initialiser above (named through config/static_inits.txt).
+#endif

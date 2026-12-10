@@ -15,6 +15,10 @@ keeps its random GCC name (objdiff leaves it unpaired).
 Usage (from the C++ compile rule, after the strip; obj/current objects only):
     python3 scripts/rename_static_init.py <source .cpp> <object>
 Units without an entry are left untouched, so this is a no-op for them.
+
+config/copy_names.txt does the same for a second out-of-line copy of a header inline (a destructor emitted
+again by another unit): each line `<unit> <compiled symbol> <retail name>` renames that symbol in the unit's
+object, since only one copy can carry the real name in config/symbol_addrs.txt.
 """
 import os
 import subprocess
@@ -22,6 +26,7 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TABLE = os.path.join(ROOT, "config", "static_inits.txt")
+COPIES = os.path.join(ROOT, "config", "copy_names.txt")
 CROSS = "mips-linux-gnu-"
 
 
@@ -41,8 +46,10 @@ def main():
         sys.exit(__doc__)
     src, obj = sys.argv[1], sys.argv[2]
     unit = os.path.splitext(os.path.relpath(src, os.path.join(ROOT, "src")))[0].replace(os.sep, "/")
+    copies = load_copies().get(unit, [])
     entry = load_table().get(unit)
     if entry is None:
+        rename(obj, copies)
         return
     sti, init_stub, fini_stub = entry
     names = subprocess.run([CROSS + "nm", obj], capture_output=True, text=True, check=True).stdout.split("\n")
@@ -63,6 +70,23 @@ def main():
     if len(renames) != len(wanted):
         sys.exit(f"rename_static_init: {unit} is listed in {TABLE} but {obj} has {len(renames)} of the "
                  f"{len(wanted)} symbols")
+    rename(obj, renames + copies)
+
+
+def load_copies():
+    copies = {}
+    if not os.path.exists(COPIES):
+        return copies
+    for line in open(COPIES):
+        line = line.split("#", 1)[0].split()
+        if len(line) == 3:
+            copies.setdefault(line[0], []).append((line[1], line[2]))
+    return copies
+
+
+def rename(obj, renames):
+    if not renames:
+        return
     args = [CROSS + "objcopy"]
     for old, new in renames:
         args += ["--redefine-sym", f"{old}={new}"]

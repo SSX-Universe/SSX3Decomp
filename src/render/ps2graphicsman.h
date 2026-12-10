@@ -1,6 +1,8 @@
 #ifndef RENDER_PS2GRAPHICSMAN_H
 #define RENDER_PS2GRAPHICSMAN_H
 
+#pragma interface
+
 #include "common.h"
 #include "render/graphicsman.h"
 #include "util/menu.h"

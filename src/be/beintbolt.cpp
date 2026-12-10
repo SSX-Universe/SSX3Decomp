@@ -1,5 +1,6 @@
 #include "common.h"
 #include "be/belibrary.h"
+#include "bx/memman.h"
 #include "be/beintbolt.h"
 #include "fe/festatecharequip.h"
 #include "be/be.h"
@@ -16,6 +17,18 @@ struct tUnknownSlotBackup : public tBEProfileSlot {
         Unknown2 = 0;
     }
 };
+#endif
+
+INCLUDE_ASM("be/beintbolt", getThis__16cBEBoltInterface);
+#ifdef SKIP_ASM
+cBEBoltInterface* cBEBoltInterface::getThis()
+{
+    if (D_004A11C8 == 0) {
+        D_004A11C8 = new ("BEBoltInt", 0, 0) cBEBoltInterface;
+        D_004A11C8->bIsActive = false;
+    }
+    return static_cast<cBEBoltInterface*>(D_004A11C8);
+}
 #endif
 
 INCLUDE_ASM("be/beintbolt", func_0014AC30__16cBEBoltInterfacei);

@@ -15,7 +15,6 @@ INCLUDE_ASM("_Unknown/func_002ECCB8", func_002ECCB8__18cBoltOnFXInterface);
 #include "ui/uistatestack.h"
 #include "ui/uistate.h"
 
-cBEInterface* func_0014ABE0();
 
 void cBoltOnFXInterface::func_002ECCB8()
 {
@@ -23,7 +22,7 @@ void cBoltOnFXInterface::func_002ECCB8()
     for (int z = 14; z >= 0; z--) {
         used[z] = 0;
     }
-    cBEBoltInterface* bolts = static_cast<cBEBoltInterface*>(func_0014ABE0());
+    cBEBoltInterface* bolts = cBEBoltInterface::getThis();
     cBEProfileLib* career = 0;
     int charID = -1;
     if (mRider) {

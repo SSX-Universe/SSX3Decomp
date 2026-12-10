@@ -18,13 +18,13 @@
 #include "be/beintreward.h"
 
 // Creates an unnamed interface (see docs/unnamed_symbols.md).
-void func_0014ABE0();
 #include "fe/felocale.h"
 #include "main/ssxapp.h"
 #include "util/bxustr.h"
 #include <string.h>
 #include "filesys.h"
 #include <stdio.h>
+#include "be/beintbolt.h"
 
 // The instance of the interface at slot 9 (see docs/unnamed_symbols.md).
 
@@ -383,7 +383,7 @@ cBELibrary::cBELibrary()
     cBEBAGTInterface::getThis();
     cBENetworkInterface::getThis();
     cBEScoreInterface::getThis();
-    func_0014ABE0(); // one more interface that the PSP build doesn't have
+    cBEBoltInterface::getThis(); // one more interface that the PSP build doesn't have
     cBEMissionInterface::getThis();
     cBEEconInterface::getThis();
     cBEAggressionInterface::getThis();

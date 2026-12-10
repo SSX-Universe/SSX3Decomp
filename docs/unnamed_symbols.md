@@ -188,7 +188,7 @@ n- `0x00441138`, `0x00441188`: the string table paths (`const char*[]`) and thei
 - `0x00266DF8` `func_00266DF8(void*)` and `0x004A33F4` `D_004A33F4` (gp+0x304): cGameComm::displayError passes the global to the function when it is set (the PSP calls stopSyncInput at that point).
 - `0x00266D58` `func_00266D58(void*, unsigned int)` and `0x00266E30` `func_00266E30(void*)`: called on `D_004A33F4` by fe/debugfe func_0017D0A8 once its network channel is up, the first with the local address (VoIP setup, by their place after online/voipman). Declared in online/voipman.h.
 - `0x00266E88` `func_00266E88(void*)`: called on `D_004A33F4` by cRealFE::loadStartState (after an online race) just before func_00266DF8; stops the VoIP session if the object has one (func_003F6B50, then clears +0x4). Declared in online/voipman.h.
-- D_004A11C8: small-data instance pointer of an unnamed back end interface (by its place in cBELibrary::~cBELibrary, slot 9 of eBE_Interface; slot 13 was cBERewardInterface::instance).
+- D_004A11C8: cBEBoltInterface's instance pointer (cBEBoltInterface::getThis creates it with the tag "BEBoltInt"; slot 9 of eBE_Interface in cBELibrary::~cBELibrary). Its real name is unknown (PSP has no bolt interface).
 - `func_00136F30__14cWipeoutMotion`, `func_00137138__14cWipeoutMotion`: called first by cWipeoutMotion::step and
   ::resolve, and do nothing unless UseBoardOrientation is set. The first moves the loose board (gravity, drag,
   rotation by BoardAngVelocity); the second collides it with the terrain. The PSP inlines a loop over the yardsale
@@ -218,7 +218,6 @@ n- `0x00441138`, `0x00441188`: the string table paths (`const char*[]`) and thei
 - replay/playbackman: `kPlaybackPath` (directory string pointer) and `D_004A3418` (path format pointer), used by the cPlaybackMan constructor to open playback.big.
 - `D_004A3AFC` (visualfx/splashfx.h): state of the effects' random stream used by the inline `FXRand`.
 - `func_003E1530(handle)` (EA STREAM library, declared in world/streamman.h): cStreamMan::update treats nonzero as the queued file being finished.
-- `func_0014ABE0` (called by the cBELibrary constructor between the score and mission interfaces' getThis): creates a back-end interface the PSP build doesn't have (probably the extra eBE_Interface entry 9).
 - `0x001E3408` `func_001E3408()`: cOVTemplate_PauseMenu::onUpdate pulses the NewMail text while it returns more than 0.
 - fe/festateprofile: `D_004A19D8` is cleared by `cFEStateProfileLoad::updateDone` before it pushes the title screen (the PSP clears a byte flag there).
 - `cCrowdSys::func_002A6F38()` (sound/crowdsys) and `cSSXAudio::func_0029F5E0()` (sound/ssxSpeech): the first and last calls of `cSSXAudio::InGamePurge`. func_002A6F38 frees the crowd instances and files; it is a cCrowdSys member (cSSXAudio's first base, at offset 0): `~cCrowdSys` calls it too, as it does `func_002A7718` (now `cCrowdSys::func_002A7718()`, was a free function taking cSSXAudio*).

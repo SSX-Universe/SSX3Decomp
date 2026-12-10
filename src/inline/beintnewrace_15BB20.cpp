@@ -1,5 +1,5 @@
 // Out-of-line copies of the inlines in beintnewrace.h (see docs/decomp_workflow.md, "Inline copies"). In retail they
-// follow inline/beintplayer_15BB10.
+// follow inline/beintplayer_15BB00.
 #include "common.h"
 #ifdef SKIP_ASM
 #pragma implementation "beintnewrace.h"

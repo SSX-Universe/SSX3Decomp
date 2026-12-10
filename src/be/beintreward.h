@@ -100,8 +100,6 @@ public:
     int getChallengesMedalTarget(int location, eBEMedalID medal);
     int getCollectibleMedalTarget(int location, eBEMedalID medal);
     static cBERewardInterface* getThis();
-    virtual void submit();
-    virtual void discard();
 
     static cBERewardInterface* instance;
 
@@ -189,16 +187,5 @@ public:
     int getAwardTrophyCategory(int profile, int character, eBEPeakID peak, eBETrophyID trophy) const;
     void awardUserTrophy(int profile, int character, eBEPeakID peak, eBETrophyID trophy) const;
 };
-
-
-// Out-of-line copies in inline/beintreward_15BB00 (#pragma implementation).
-
-inline void cBERewardInterface::submit()
-{
-}
-
-inline void cBERewardInterface::discard()
-{
-}
 
 #endif /* BE_BEINTREWARD_H */

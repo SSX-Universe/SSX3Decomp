@@ -15,9 +15,8 @@
 #include "be/beintmission.h"
 #include "be/beintaggression.h"
 #include "be/beintreward.h"
+#include "be/beintbolt.h"
 
-// Creates the interface at slot 9 (see docs/unnamed_symbols.md).
-cBEInterface* func_0014ABE0();
 
 INCLUDE_ASM("be/bestate", gotoNextState__8cBEState);
 #ifdef SKIP_ASM
@@ -66,7 +65,7 @@ cBEInterface* cBEPostRaceState::getInterface(eBE_Interface kind)
     case kInt_Score:
         return cBEScoreInterface::getThis();
     case kInt_Unknown9:
-        return func_0014ABE0();
+        return cBEBoltInterface::getThis();
     case kInt_BAGT:
         return cBEBAGTInterface::getThis();
     case kInt_Economy:
@@ -155,7 +154,7 @@ cBEInterface* cBEPreRaceState::getInterface(eBE_Interface kind)
     case kInt_Score:
         return cBEScoreInterface::getThis();
     case kInt_Unknown9:
-        return func_0014ABE0();
+        return cBEBoltInterface::getThis();
     case kInt_BAGT:
         return cBEBAGTInterface::getThis();
     case kInt_Economy:
