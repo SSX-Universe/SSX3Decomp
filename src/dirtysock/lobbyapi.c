@@ -47,22 +47,60 @@ typedef struct LobbyNameRecordT {
     /* 0x8 */ char name[0x130];
 } LobbyNameRecordT;
 
-// A room in list 0. Only what decompiled code uses is declared.
+// A room in list 0, made from a '+rom' message (field names ours, from its tags). Size 0x68.
 typedef struct LobbyRoomT {
-    /* 0x00 */ int unk0[2];
-    /* 0x08 */ int flags;
-    /* 0x0C */ int limit;
-    /* 0x10 */ int count;
-    /* 0x14 */ int unk14[2];
-    /* 0x1C */ char name[0x20];
+    /* 0x00 */ int id;        // I
+    /* 0x04 */ int unk4;
+    /* 0x08 */ int flags;     // F
+    /* 0x0C */ int limit;     // L
+    /* 0x10 */ int count;     // T
+    /* 0x14 */ char countText[4];
+    /* 0x18 */ char flagText[4]; // "Yes" when flags has 0x10000, else "No"
+    /* 0x1C */ char name[0x20]; // N
+    /* 0x3C */ char host[0x20]; // H
+    /* 0x5C */ char ping[8];
+    /* 0x64 */ int address;   // A
 } LobbyRoomT;
 
-// An entry of list 2, which func_003E9160 renumbers (no source name; its size isn't known).
+// A user in list 1, made from a '+usr' message (field names ours, from its tags). Size 0x138.
+typedef struct LobbyUserT {
+    /* 0x00 */ int id;          // I
+    /* 0x04 */ int flags;       // F
+    /* 0x08 */ char name[0x20]; // N
+    /* 0x28 */ char ping[8];    // P
+    /* 0x30 */ int address;     // A
+    /* 0x34 */ int rank;        // R
+    /* 0x38 */ char stats[0x80]; // S
+    /* 0xB8 */ char extra[0x80]; // X
+} LobbyUserT;
+
+// An entry of list 2 ('+rnk') or of the snapshot lists 4-7 ('+snp'), which func_003E9160 renumbers (no
+// source name). Size 0xA8.
 typedef struct LobbyUnknownEntryT {
-    /* 0x0 */ int unk0;      // a rank from 1 to 0x1FFF (func_003E9160 sets 500 for others, 0 to drop it)
-    /* 0x4 */ int unk4;      // its place, which func_003E9160 fills
-    /* 0x8 */ char name[0x20]; // the hash key (the length isn't known)
+    /* 0x00 */ int unk0;      // a rank from 1 to 0x1FFF (func_003E9160 sets 500 for others, 0 to drop it)
+    /* 0x04 */ int unk4;      // its place, which func_003E9160 fills
+    /* 0x08 */ char name[0x20]; // the hash key
+    /* 0x28 */ char stats[0x80]; // S
 } LobbyUnknownEntryT;
+
+// The game session of the last '+ses' message (field names ours, from its tags). Size 0x110.
+typedef struct LobbyPlayT {
+    /* 0x000 */ char name[0x20];
+    /* 0x020 */ char self[0x20];
+    /* 0x040 */ char host[0x20];
+    /* 0x060 */ char oppo[0x20];
+    /* 0x080 */ char player[4][0x10]; // P1-P4
+    /* 0x0C0 */ unsigned int address;
+    /* 0x0C4 */ unsigned int from;
+    /* 0x0C8 */ int seed;
+    /* 0x0CC */ int when; // nonzero once a session arrived (LobbyApiInfoPtr 'play')
+    /* 0x0D0 */ char auth[0x40];
+} LobbyPlayT;
+
+typedef struct LobbyCallbackT {
+    void (*callback)(struct LobbyApiRefT* ref, struct LobbyApiMsgT* msg, void* userData);
+    void* userData;
+} LobbyCallbackT;
 
 // The lobby API's state. Only what decompiled code uses is declared.
 struct LobbyApiRefT {
@@ -78,12 +116,12 @@ struct LobbyApiRefT {
     /* 0x024 */ char sessionKey[0x10];
     /* 0x034 */ char config[0x100];
     /* 0x134 */ char user[0x40];
-    /* 0x174 */ char persona[0x48];
+    /* 0x174 */ char persona[0x40];
+    /* 0x1B4 */ int userFlags; // F of '+who' and of our own '+usr' entry
+    /* 0x1B8 */ int roomId;
     /* 0x1BC */ int roomFlags;
     /* 0x1C0 */ char room[0x40];
-    /* 0x200 */ char play[0xCC];
-    /* 0x2CC */ int playValid;
-    /* 0x2D0 */ char unk2D0[0x40];
+    /* 0x200 */ LobbyPlayT play;
     /* 0x310 */ LobbyListT lists[8];
     /* 0x3B0 */ int unk3B0;
     /* 0x3B4 */ unsigned int serverAddress;
@@ -96,10 +134,9 @@ struct LobbyApiRefT {
     /* 0x508 */ int unk508;
     /* 0x50C */ int unk50C;
     /* 0x510 */ int slot;
-    /* 0x514 */ char unk514[0x18];
-    /* 0x52C */ void (*connCallback)(struct LobbyApiRefT* ref, struct LobbyApiMsgT* msg, void* userData);
-    /* 0x530 */ void* connData;
-    /* 0x534 */ char unk534[0x8];
+    // The callbacks for unrequested messages, by kind (func_003E8248): 0 every message, 1 chat, 3 the
+    // connection, 4 a game session.
+    /* 0x514 */ LobbyCallbackT callbacks[5];
     /* 0x53C */ LobbyRequestT* queue;
     /* 0x540 */ int unk540;
     /* 0x544 */ void* printData;
@@ -123,6 +160,10 @@ void* HashStrDel(void* hasher, const char* name);
 void HasherDestroy(void* hasher);
 void* HashStrFind(void* hasher, const char* name);
 int func_003F5D88(ProtoAriesRefT* ref); // the connection's millisecond tick
+int HashNumAdd(void* hasher, int key, void* value);
+void* HashNumDel(void* hasher, int key);
+int TagFieldGetBinary(const char* data, void* buffer, int buflen);
+int TagFieldDupl(char* buffer, int size, const char* string);
 int TagFieldSetAddress(char* record, int reclen, const char* name, unsigned int address);
 LobbyRequestT* _LobbyApiEnqueueRequestCallback(LobbyApiRefT* ref, int tag, void* callback, void* userData);
 void _LobbyApiClearQueue(LobbyApiRefT* ref);
@@ -382,14 +423,14 @@ void func_003E7F70(LobbyApiRefT* ref, int error, int flags)
     ref->status = 'term';
     ref->flags |= flags;
     _LobbyApiResetServerIcmpPingState(ref);
-    if (ref->connCallback != 0) {
+    if (ref->callbacks[3].callback != 0) {
         LobbyApiMsgT msg;
 
         msg.type = 3;
         msg.kind = 'disc';
         msg.error = error;
         msg.data = 0;
-        ref->connCallback(ref, &msg, ref->connData);
+        ref->callbacks[3].callback(ref, &msg, ref->callbacks[3].userData);
     }
 }
 #endif
@@ -706,7 +747,7 @@ const char* LobbyApiInfoPtr(LobbyApiRefT* ref, int tag)
         return ref->room;
     }
     if (tag == 'play') {
-        return ref->playValid != 0 ? ref->play : 0;
+        return ref->play.when != 0 ? ref->play.name : 0;
     }
     if (tag == 'down') {
         return ref->down[0] != 0 ? ref->down : 0;
@@ -1064,3 +1105,426 @@ void LobbyApiRoomEntry(LobbyApiRefT* ref)
 #endif
 
 INCLUDE_ASM("dirtysock/lobbyapi", LobbyApiUpdate);
+#ifdef SKIP_ASM
+// 99.38%: same instructions; only the raw `lui s5, 0x4a` of the shared .sdata literals is unpaired (see
+// docs/problematic_functions.md).
+// Runs the lobby: the inactivity timeout, ping replies and every message from the server. The '@dir' reply
+// gives the real server and moves to 'conn'; the connection sends 'skey', whose reply enters 'idle'. Replies
+// and pushed messages ('+ses', '+msg', '+who', '+rom', '+pop', '+usr', '+rnk', '+snp') keep the state and the
+// lists up to date; then the lists' callbacks are told and the server is pinged every 30 seconds.
+void LobbyApiUpdate(LobbyApiRefT* ref)
+{
+    char record[0x100];
+    LobbyApiMsgT msg;
+    LobbyRequestT request;
+    char popul[0x200];
+    int kind;
+    int error;
+    char* data;
+    unsigned int now;
+    int length;
+    void* entry;
+    int id;
+
+    if (ref->aries == 0) {
+        return;
+    }
+    now = func_003F5D88(ref->aries);
+    if (ref->status != 'offl') {
+        int elapsed = now - ref->startTime;
+
+        if (ref->startTime != 0 && elapsed > 5000) {
+            ref->expires += elapsed;
+        }
+        if ((int)(ref->expires - now) < 0) {
+            func_003E7F70(ref, 'time', 0x800);
+        }
+    }
+    ref->startTime = now;
+    if (ref->status == 'term' || ref->status == 'offl') {
+        return;
+    }
+    func_003E7C40(ref);
+    while ((length = ProtoAriesPeek(ref->aries, &kind, &error, &data)) >= 0) {
+        ref->expires = now + 60000;
+        if (kind == '~png') {
+            if (ref->pingValue != 0xFFFFFFFF) {
+                TagFieldDupl(record, sizeof(record), data);
+                TagFieldSetNumber(record, sizeof(record), "TIME", ref->pingValue);
+                data = record;
+                length = -1;
+            }
+            ProtoAriesSend(ref->aries, kind, error, data, length);
+        } else {
+            msg.kind = kind;
+            msg.error = error;
+            msg.data = data;
+            msg.type = 0;
+            if (ref->callbacks[0].callback != 0) {
+                ref->callbacks[0].callback(ref, &msg, ref->callbacks[0].userData);
+            }
+            _LobbyApiDequeueRequestCallback(ref, &request, kind);
+            if (request.callback != 0) {
+                ((void (*)(LobbyApiRefT*, LobbyApiMsgT*, void*))request.callback)(ref, &msg, request.userData);
+            }
+            if (ref->status == 'rdir') {
+                if (kind == '@dir') {
+                    int port = ProtoAriesStatus(ref->aries, 'lprt');
+
+                    ref->localAddress = ProtoAriesStatus(ref->aries, 'ladr');
+                    if (TagFieldFind(data, "DIRECT") == 0) {
+                        ref->serverAddress = TagFieldGetAddress(TagFieldFind(data, "ADDR"), 0);
+                        ref->unk3B0 = TagFieldGetNumber(TagFieldFind(data, "PORT"), 0);
+                    }
+                    ref->passMask = TagFieldGetNumber(TagFieldFind(data, "SESS"), 0);
+                    TagFieldGetString(TagFieldFind(data, "MASK"), ref->passKey, sizeof(ref->passKey), "");
+                    ProtoAriesUnlisten(ref->aries);
+                    if (ref->serverAddress != 0) {
+                        ref->status = 'conn';
+                        LobbyApiRoomEntry(ref);
+                        _LobbyApiPrintfCode(ref, "connecting to %08x:%d\n", ref->serverAddress, ref->unk3B0);
+                        ProtoAriesListen(ref->aries, ref->serverAddress, ref->unk3B0);
+                        record[0] = 0;
+                        TagFieldSetAddress(record, sizeof(record), "ADDR", ref->localAddress);
+                        TagFieldSetNumber(record, sizeof(record), "PORT", port);
+                        ProtoAriesSend(ref->aries, 'addr', 0, record, -1);
+                        break;
+                    }
+                    TagFieldGetString(TagFieldFind(data, "DOWN"), ref->down, sizeof(ref->down), "");
+                    ref->flags |= 0x400;
+                }
+                kind = 0;
+            }
+            if (kind == -1 && error == -1) {
+                record[0] = 0;
+                TagFieldSetBinary(record, sizeof(record), "SKEY", "Public Key", 10);
+                ProtoAriesSend(ref->aries, 'skey', 0, record, -1);
+                ref->more = 1;
+                ref->status = 'skey';
+                kind = 'conn';
+                error = 0;
+            }
+            if (ref->status == 'skey' && (kind == 'skey' || kind == 'sele') && error == 0) {
+                if (kind == 'skey') {
+                    TagFieldGetBinary(TagFieldFind(data, "SKEY"), ref->sessionKey, sizeof(ref->sessionKey));
+                }
+                ref->flags |= 1;
+                ref->status = 'idle';
+                kind = 'conn';
+                error = 0;
+                ref->pingTime = now;
+                if (ref->callbacks[3].callback != 0) {
+                    msg.type = 3;
+                    msg.kind = 'conn';
+                    msg.error = 0;
+                    msg.data = 0;
+                    ref->callbacks[3].callback(ref, &msg, ref->callbacks[3].userData);
+                }
+            }
+            if (kind == -1 && error == (int)0xFEFEFEFE && ref->status != 'conn') {
+                func_003E7F70(ref, 0xFEFEFEFE, 0x800);
+            }
+            if (error == 'auth') {
+                func_003E7F70(ref, 'auth', 2);
+            }
+            if (kind == 'auth' && error == 0) {
+                ref->status = 'auth';
+                ref->flags |= 2;
+                TagFieldGetString(TagFieldFind(data, "NAME"), ref->user, sizeof(ref->user), "");
+                ref->extAddress = TagFieldGetAddress(TagFieldFind(data, "ADDR"), 0);
+            }
+            if (kind == 'acct' && error == 0) {
+                ref->status = 'acct';
+                ref->flags |= 2;
+            }
+            if (kind == 'snap' && --ref->unk50C == 0 && error == 0) {
+                ref->unk508 = TagFieldGetNumber(TagFieldFind(data, "CHAN"), 0);
+            }
+            if (kind == 'sele' && error == 0) {
+                ref->more = TagFieldGetNumber(TagFieldFind(data, "MORE"), 0);
+                ref->slot = TagFieldGetNumber(TagFieldFind(data, "SLOTS"), 0);
+            }
+            if (kind == 'pers' && error == 0) {
+                TagFieldGetString(TagFieldFind(data, "PERS"), ref->persona, sizeof(ref->persona), "");
+                ref->pingTime = now;
+            }
+            if (kind == '+ses') {
+                memset(&ref->play, 0, sizeof(ref->play));
+                TagFieldGetString(TagFieldFind(data, "NAME"), ref->play.name, sizeof(ref->play.name), "");
+                TagFieldGetString(TagFieldFind(data, "SELF"), ref->play.self, sizeof(ref->play.self), "");
+                TagFieldGetString(TagFieldFind(data, "HOST"), ref->play.host, sizeof(ref->play.host), "");
+                TagFieldGetString(TagFieldFind(data, "OPPO"), ref->play.oppo, sizeof(ref->play.oppo), "");
+                TagFieldGetString(TagFieldFind(data, "P1"), ref->play.player[0], sizeof(ref->play.player[0]), "");
+                TagFieldGetString(TagFieldFind(data, "P2"), ref->play.player[1], sizeof(ref->play.player[1]), "");
+                TagFieldGetString(TagFieldFind(data, "P3"), ref->play.player[2], sizeof(ref->play.player[2]), "");
+                TagFieldGetString(TagFieldFind(data, "P4"), ref->play.player[3], sizeof(ref->play.player[3]), "");
+                TagFieldGetString(TagFieldFind(data, "AUTH"), ref->play.auth, sizeof(ref->play.auth), "");
+                ref->play.address = TagFieldGetAddress(TagFieldFind(data, "ADDR"), 0);
+                ref->play.from = TagFieldGetAddress(TagFieldFind(data, "FROM"), 0);
+                ref->play.seed = TagFieldGetNumber(TagFieldFind(data, "SEED"), 0);
+                ref->play.when = TagFieldGetEpoch(TagFieldFind(data, "WHEN"), 0);
+                ref->flags |= 0x200;
+                if (ref->callbacks[4].callback != 0) {
+                    msg.type = 4;
+                    msg.kind = 'play';
+                    msg.data = data;
+                    msg.error = 0;
+                    ref->callbacks[4].callback(ref, &msg, ref->callbacks[4].userData);
+                }
+            }
+            if (kind == '+msg') {
+                LobbyCallbackT* chat = &ref->callbacks[1];
+
+                if (chat->callback != 0) {
+                    msg.type = 1;
+                    msg.kind = 'chat';
+                    msg.error = 0;
+                    msg.data = data;
+                    msg.error = TagFieldGetFlags(TagFieldFind(data, "F"), 0);
+                    if (msg.error & 4) {
+                        msg.kind = 'cast';
+                    }
+                    if (msg.error & 0x10000) {
+                        msg.kind = 'priv';
+                    }
+                    chat->callback(ref, &msg, chat->userData);
+                }
+            }
+            if (kind == '+who') {
+                int room;
+                int count;
+
+                TagFieldGetString(TagFieldFind(data, "N"), ref->persona, sizeof(ref->persona), "");
+                ref->userFlags = TagFieldGetFlags(TagFieldFind(data, "F"), 0);
+                room = TagFieldGetNumber(TagFieldFind(data, "RI"), 0);
+                count = TagFieldGetNumber(TagFieldFind(data, "RT"), 0);
+                if (room != ref->roomId) {
+                    ref->roomId = room;
+                    _LobbyApiPopul(ref, room, count);
+                    TagFieldGetString(TagFieldFind(data, "R"), ref->room, sizeof(ref->room), "");
+                    ref->roomFlags = TagFieldGetFlags(TagFieldFind(data, "RF"), 0);
+                    ref->flags |= 8;
+                    if (ref->lists[1].hasher != 0) {
+                        while ((entry = HasherFlush(ref->lists[1].hasher)) != 0) {
+                            func_00259210(DispListDel(ref->lists[1].list, entry));
+                        }
+                        ref->flags |= 0x40;
+                    }
+                }
+            }
+            if (kind == '+rom' && ref->lists[0].hasher != 0) {
+                id = TagFieldGetNumber(TagFieldFind(data, "I"), -1);
+                if (id >= 0) {
+                    if (TagFieldFind(data, "N") != 0) {
+                        LobbyRoomT* room = func_002591E8(sizeof(LobbyRoomT));
+
+                        memset(room, 0, sizeof(LobbyRoomT));
+                        room->id = id;
+                        TagFieldGetString(TagFieldFind(data, "N"), room->name, sizeof(room->name), "");
+                        TagFieldGetString(TagFieldFind(data, "H"), room->host, sizeof(room->host), "");
+                        room->flags = TagFieldGetFlags(TagFieldFind(data, "F"), -1);
+                        room->address = TagFieldGetAddress(TagFieldFind(data, "A"), 0);
+                        room->count = TagFieldGetNumber(TagFieldFind(data, "T"), 0);
+                        room->limit = TagFieldGetNumber(TagFieldFind(data, "L"), 0);
+                        sprintf(room->countText, "%d", room->count);
+                        strcpy(room->flagText, (room->flags & 0x10000) ? "No" : "Yes");
+                        room->ping[0] = 0;
+                        length = TagFieldGetNumber(TagFieldFind(data, "P"), -1);
+                        if (length == 0) {
+                            memcpy(room->ping, "---", 4);
+                        } else if (length > 0) {
+                            sprintf(room->ping, "~%dms", length);
+                        }
+                        entry = HashNumFind(ref->lists[0].hasher, room->id);
+                        if (entry != 0) {
+                            LobbyRoomT* old = DispListGet(ref->lists[0].list, entry);
+
+                            if (old != 0 && old->ping[0] >= '0' && old->ping[0] <= '9') {
+                                strcpy(room->ping, old->ping);
+                            }
+                            func_00259210(old);
+                            DispListSet(ref->lists[0].list, entry, room);
+                        } else {
+                            HashNumAdd(ref->lists[0].hasher, room->id, DispListAdd(ref->lists[0].list, room));
+                        }
+                    } else {
+                        entry = HashNumFind(ref->lists[0].hasher, id);
+                        if (entry != 0) {
+                            HashNumDel(ref->lists[0].hasher, id);
+                            func_00259210(DispListDel(ref->lists[0].list, entry));
+                            ref->flags |= 0x20;
+                        }
+                    }
+                    ref->flags |= 0x20;
+                }
+            }
+            if (kind == '+pop' && ref->lists[0].hasher != 0) {
+                char* text;
+
+                TagFieldGetString(TagFieldFind(data, "Z"), popul, sizeof(popul), "");
+                text = popul;
+                while (*text != 0) {
+                    int count;
+
+                    {
+                        unsigned int digit;
+
+                        for (id = 0; (digit = (unsigned char)*text) - '0' < 10; text++) {
+                            id = id * 10 + (digit & 0xF);
+                        }
+                    }
+                    if (id == 0) {
+                        break;
+                    }
+                    if (*text != 0) {
+                        text++;
+                    }
+                    {
+                        unsigned int digit;
+
+                        for (count = 0; (digit = (unsigned char)*text) - '0' < 10; text++) {
+                            count = count * 10 + (digit & 0xF);
+                        }
+                    }
+                    if (*text != 0) {
+                        text++;
+                    }
+                    if (id != ref->roomId) {
+                        _LobbyApiPopul(ref, id, count);
+                    }
+                }
+            }
+            if (kind == '+usr' && ref->lists[1].hasher != 0) {
+                id = TagFieldGetNumber(TagFieldFind(data, "I"), -1);
+                if (id >= 0) {
+                    if (TagFieldFind(data, "N") != 0) {
+                        LobbyUserT* user = func_002591E8(sizeof(LobbyUserT));
+
+                        memset(user, 0, sizeof(LobbyUserT));
+                        user->id = id;
+                        TagFieldGetString(TagFieldFind(data, "N"), user->name, sizeof(user->name), "");
+                        user->address = TagFieldGetAddress(TagFieldFind(data, "A"), 0);
+                        TagFieldGetString(TagFieldFind(data, "P"), user->ping, sizeof(user->ping), "");
+                        user->flags = TagFieldGetFlags(TagFieldFind(data, "F"), 0);
+                        TagFieldGetString(TagFieldFind(data, "S"), user->stats, sizeof(user->stats), "");
+                        user->rank = TagFieldGetNumber(TagFieldFind(data, "R"), 0);
+                        TagFieldGetString(TagFieldFind(data, "X"), user->extra, sizeof(user->extra), "");
+                        entry = HashNumFind(ref->lists[1].hasher, user->id);
+                        if (entry != 0) {
+                            LobbyUserT* old = DispListGet(ref->lists[1].list, entry);
+
+                            *old = *user;
+                            DispListSet(ref->lists[1].list, entry, old);
+                            func_00259210(user);
+                            user = old;
+                        } else {
+                            HashNumAdd(ref->lists[1].hasher, user->id, DispListAdd(ref->lists[1].list, user));
+                        }
+                        if (user->flags & 0x200000) {
+                            ref->userFlags = user->flags;
+                        }
+                    } else {
+                        entry = HashNumFind(ref->lists[1].hasher, id);
+                        if (entry != 0) {
+                            HashNumDel(ref->lists[1].hasher, id);
+                            func_00259210(DispListDel(ref->lists[1].list, entry));
+                        }
+                    }
+                    _LobbyApiPopul(ref, ref->roomId, TagFieldGetNumber(TagFieldFind(data, "T"), 0));
+                    ref->flags |= 0x40;
+                }
+            }
+            if (kind == '+rnk' && ref->lists[2].hasher != 0) {
+                if (TagFieldGetNumber(TagFieldFind(data, "D"), 0) == -2) {
+                    while ((entry = HasherFlush(ref->lists[2].hasher)) != 0) {
+                        func_00259210(DispListDel(ref->lists[2].list, entry));
+                    }
+                } else {
+                    LobbyUnknownEntryT* rank = func_002591E8(sizeof(LobbyUnknownEntryT));
+
+                    rank->unk4 = 0;
+                    rank->unk0 = TagFieldGetNumber(TagFieldFind(data, "A"), 0);
+                    TagFieldGetString(TagFieldFind(data, "N"), rank->name, sizeof(rank->name), "");
+                    TagFieldGetString(TagFieldFind(data, "S"), rank->stats, sizeof(rank->stats), "");
+                    if (rank->unk0 >= 0x2000) {
+                        rank->unk0 = 0x1FFF;
+                    }
+                    entry = HashStrFind(ref->lists[2].hasher, rank->name);
+                    if (entry == 0 && rank->unk0 > 0) {
+                        HashStrAdd(ref->lists[2].hasher, rank->name, DispListAdd(ref->lists[2].list, rank));
+                    } else if (entry != 0) {
+                        if (rank->unk0 > 0) {
+                            LobbyUnknownEntryT* old = DispListGet(ref->lists[2].list, entry);
+
+                            *old = *rank;
+                            DispListSet(ref->lists[2].list, entry, old);
+                        } else {
+                            func_00259210(DispListDel(ref->lists[2].list, HashStrDel(ref->lists[2].hasher,
+                                                                                         rank->name)));
+                        }
+                        func_00259210(rank);
+                    } else {
+                        func_00259210(rank);
+                    }
+                }
+                ref->flags |= 0x80;
+            }
+            if (kind == '+snp' && ref->unk508 >= 4 && ref->unk508 < 8 && ref->lists[ref->unk508].hasher != 0) {
+                LobbyUnknownEntryT* rank = func_002591E8(sizeof(LobbyUnknownEntryT));
+
+                rank->unk4 = TagFieldGetNumber(TagFieldFind(data, "R"), 0);
+                rank->unk0 = TagFieldGetNumber(TagFieldFind(data, "P"), 0);
+                TagFieldGetString(TagFieldFind(data, "N"), rank->name, sizeof(rank->name), "");
+                TagFieldGetString(TagFieldFind(data, "S"), rank->stats, sizeof(rank->stats), "");
+                if (rank->unk0 >= 0x2000) {
+                    rank->unk0 = 0x1FFF;
+                }
+                entry = HashStrFind(ref->lists[ref->unk508].hasher, rank->name);
+                if (entry == 0) {
+                    void* added = DispListAdd(ref->lists[ref->unk508].list, rank);
+
+                    HashStrAdd(ref->lists[ref->unk508].hasher, rank->name, added);
+                } else {
+                    LobbyUnknownEntryT* old = DispListGet(ref->lists[ref->unk508].list, entry);
+
+                    *old = *rank;
+                    DispListSet(ref->lists[ref->unk508].list, entry, old);
+                    func_00259210(rank);
+                }
+                ref->flags |= 0x80;
+            }
+            if ((kind == 'move' || kind == 'room') && error == 0) {
+                int left = TagFieldGetNumber(TagFieldFind(data, "LIDENT"), -1);
+
+                if (left >= 0) {
+                    _LobbyApiPopul(ref, left, TagFieldGetNumber(TagFieldFind(data, "LCOUNT"), 0));
+                }
+            }
+            if (kind == 'move') {
+                int room = TagFieldGetNumber(TagFieldFind(data, "IDENT"), 0);
+                int count = TagFieldGetNumber(TagFieldFind(data, "COUNT"), 0);
+
+                if (room != ref->roomId) {
+                    ref->roomId = room;
+                    _LobbyApiPopul(ref, room, count);
+                    TagFieldGetString(TagFieldFind(data, "NAME"), ref->room, sizeof(ref->room), "");
+                    ref->roomFlags = TagFieldGetFlags(TagFieldFind(data, "FLAGS"), 0);
+                    ref->flags |= 8;
+                    if (ref->lists[1].hasher != 0) {
+                        while ((entry = HasherFlush(ref->lists[1].hasher)) != 0) {
+                            func_00259210(DispListDel(ref->lists[1].list, entry));
+                        }
+                        ref->flags |= 0x40;
+                    }
+                }
+            }
+        }
+        ProtoAriesRecv(ref->aries, 0, 0, 0, 0);
+    }
+    _LobbyApiUpdateDispLists(ref);
+    if (ref->pingTime != 0 && ref->pingTime <= now) {
+        LobbyApiRoomEntry(ref);
+        ref->pingTime = now + 30000;
+    }
+}
+#endif
