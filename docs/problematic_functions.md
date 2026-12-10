@@ -1560,3 +1560,17 @@ All three match. They index the one-entry halo arrays through a local `int buffe
 (SampleLens reads `[!buffer]`, past the one declared entry: an out-of-range read in the original). Probably how it was
 written (user-reviewed 2026-12-10); the real current-buffer variable is unconfirmed.
 | _Unknown/func_0035FE10 | `func_0035FE10` (static initialiser) | 97.99% | equivalent | Every instruction matches retail; only one relocation is unproven. GCC builds it from cfm_sav.h colours, CatmullRom, two unnamed colours (tARGB(tRGB(0.23, 0.28, 0.5)) and a copy of the sky colour) and TheBucketMan. Row 0x778 is a raw `lui a1, 0x50` in the retail asm against `%hi(cfm_sav::FE_HUD_WipeoutMeter_kWipeoutRecoverFillColour)` (0x4FFAB0, the unit last colour). splat never names that address in this function, so match_rules cannot pair the file static (its other raw rows resolve through D_ placeholders). Earlier raw rows (0x16C, 0x27C, 0x35C) pass; the rows after it share the same names and were compared by hand. A match_rules extension (pair a cfm_sav static by its order in the header) would turn it into a MATCH. |
+
+## `main/crowdman2d` — `func_00229BA8__11cCrowdMan2d` (73.13%)
+
+- Draws each live flash (Life > 0, of mFlashes[40]) with D_004A5B80->DrawSprite at its Position, size 100 x 100,
+  uv (0,0)-(1,1), white. Before the first one: PushDrawState, the default draw state, effect texture 65,
+  SetTextureClamp(3), SetDepthMask(1), SetPixelTest(0, 0, 0x14), SetAlphaSort(1, 0), SetDrawLayer(4),
+  SetBlendMode(7); PopDrawState after the loop if anything was drawn. The four sprite arguments are locals built
+  before the loop, which gives retail's stack layout (uv0 at sp, uv1 0x10, colour 0x20, size 0x30).
+- Left: loop invariant motion. Retail hoists the five two-instruction AND masks (0xE00003FF, 0xFFF00FFF,
+  0xFFCFFFFF, 0xFE7FFFFF, 0xFFBFFFFF) into s3-s7, keeps the counter in fp and the started flag in t2 (saved with
+  sq around the DrawSprite call). Ours hoists only %hi(s_defaultDrawState) and keeps the flag in s3.
+- Tried (all 73.13%): bool flag, flag declared after the locals, SetDefaultDrawState, a const graphics pointer, a
+  flash pointer walk, a count-down loop. Earlier attempt (2026-12-04, 69.5-71.8%): reference/index/pointer loops,
+  continue form, the setup as an inline helper.
