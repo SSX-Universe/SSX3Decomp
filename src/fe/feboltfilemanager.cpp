@@ -604,8 +604,9 @@ INCLUDE_ASM("fe/feboltfilemanager", func_0019DD10__FPCvT0);
 int func_0019DD10(const void* a, const void* b)
 {
     int key = *static_cast<const int*>(a);
-    tUnknownBoltFileSlot* first = &D_004A196C->mSlots[key >> 16][key & 0xFFFF];
-    tUnknownBoltFileSlot* second = &D_004A196C->mSlots[0][*static_cast<const unsigned short*>(b)];
+    tUnknownBoltFileSlot* bank = D_004A196C->mSlots[key >> 16];
+    tUnknownBoltFileSlot* first = &bank[key & 0xFFFF];
+    tUnknownBoltFileSlot* second = &bank[*static_cast<const int*>(b) & 0xFFFF];
     if (first->mState == 3 && first->Unknown110 == 8 && first->mLastUsed == 0) {
         if (second->mState == first->mState && second->Unknown110 == first->Unknown110 && second->mLastUsed == 0)
             return strcasecmp(first->mName, second->mName);
