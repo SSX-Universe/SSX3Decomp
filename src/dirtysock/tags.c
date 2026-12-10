@@ -844,6 +844,82 @@ int TagFieldGetToken(const char* data, int defval)
 #endif
 
 INCLUDE_ASM("dirtysock/tags", TagFieldGetDelim);
+#ifdef SKIP_ASM
+extern const unsigned char D_004961C0[256]; // the high and low half of a byte for each hex digit character
+extern const unsigned char D_004962C0[256];
+
+// DirtySock's TagFieldGetDelim: TagFieldGetString for the index'th item of a value split by delim.
+int TagFieldGetDelim(const char* data, char* buffer, int buflen, const char* defval, int index, int delim)
+{
+    int size;
+    unsigned char quote;
+    const unsigned char* cursor;
+
+    if (data != 0) {
+        if (*data == '"' || *data == '\'') {
+            quote = *data++;
+        } else {
+            quote = 0;
+        }
+        for (; index > 0; --index) {
+            for (;;) {
+                char c = *data;
+                if (c == quote || c < ' ' || c == delim) {
+                    break;
+                }
+                ++data;
+            }
+            if (*data++ != delim) {
+                data = 0;
+                break;
+            }
+        }
+    }
+    if (data == 0) {
+        if (defval == 0) {
+            return -1;
+        }
+        if (buffer == 0) {
+            return strlen(defval);
+        }
+        for (size = 1; size < buflen && *defval != 0; ++size) {
+            *buffer++ = *defval++;
+        }
+        *buffer = 0;
+        return size - 1;
+    }
+    if (buffer == 0) {
+        cursor = (const unsigned char*)data;
+        for (size = 0; *cursor != quote && *cursor >= ' ' && *cursor != delim; ++size) {
+            if (cursor[0] == '%' && cursor[1] >= ' ' && cursor[2] >= ' ') {
+                cursor += 2;
+            }
+            ++cursor;
+        }
+        return size;
+    }
+    if (buflen <= 0) {
+        return -1;
+    }
+    cursor = (const unsigned char*)data;
+    for (size = 1; size < buflen && *cursor != quote && *cursor >= ' ' && *cursor != delim;) {
+        if (cursor[0] == '%' && cursor[1] == '%') {
+            *buffer++ = '%';
+            cursor += 2;
+            ++size;
+        } else if (cursor[0] == '%' && cursor[1] >= ' ' && cursor[2] >= ' ') {
+            ++size;
+            *buffer++ = D_004961C0[cursor[1]] | D_004962C0[cursor[2]];
+            cursor += 3;
+        } else {
+            ++size;
+            *buffer++ = *cursor++;
+        }
+    }
+    *buffer = 0;
+    return size - 1;
+}
+#endif
 
 INCLUDE_ASM("dirtysock/tags", TagFieldGetString);
 
