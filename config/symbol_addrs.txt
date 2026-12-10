@@ -4522,6 +4522,7 @@ renderGlowStrip__13cOVStateHUD1PRC5tARGBR8t2Vectorffffff = 0x0021EA00; //type:fu
 renderUberChar__13cOVStateHUD1PPCQ213cOVStateHUD1P7tHUDDefPQ213cOVStateHUD1P13tHUDRiderInfoiiR8t2VectorRC8t2Vectorii = 0x0021ED48; //type:func
 func_0021F338__13cOVStateHUD1PPCQ213cOVStateHUD1P7tHUDDefiiPC8t2VectorT4f = 0x0021F338; //type:func
 renderFinishMessage__13cOVStateHUD1PPCQ213cOVStateHUD1P7tHUDDefPQ213cOVStateHUD1P13tHUDRiderInfoib = 0x0021F660; //type:func
+renderSpeed__13cOVStateHUD1PPCQ213cOVStateHUD1P7tHUDDefP6cRideri = 0x002200C0; //type:func
 func_002204A0__13cOVStateHUD1PPCQ213cOVStateHUD1P7tHUDDefb = 0x002204A0; //type:func
 __13cFEStateLodge = 0x00220D38; //type:func
 _$_13cFEStateLodge = 0x00220D70; //type:func

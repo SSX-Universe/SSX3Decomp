@@ -14,6 +14,7 @@ struct tRect;
 class cRider;
 class cTextureElement;
 class cFont;
+class cRider;
 
 // A member of the HUD's per-rider data that has a constructor and destructor (retail 0x20EAA0 and 0x20EB08).
 // Size 0x3C, vtable pointer at 0x38. The constructor lays it out for the 640x480 screen; the instance count
@@ -85,8 +86,8 @@ enum eHUDDef {
     kHUD_EarnRepPts,
     // 23: likely kHUD_Medal (order, layer and colour only)
     kHUD_Rank = 24, // renderRank uses it, as the PSP renderRank uses kHUD_Rank
-    // 25: likely kHUD_Speed (order, layer and colour only)
-    kHUD_Time = 26,
+    kHUD_Speed, // renderSpeed draws it
+    kHUD_Time,
     kHUD_TimeExpired,
     kHUD_TrickMultiplier,
     // 29: likely kHUD_Trick (order and layer only)
@@ -267,6 +268,8 @@ public:
     void renderText(cFont* font, const tHUDDef* defs, int idx1, int idx2, float blend, const unsigned short* str,
                     int reflect, const t2Vector* scaleMul, const t2Vector* posOff, const tARGB* color, tRect* rect,
                     int alignX, int alignY);
+    // Draws the rider's speed: the units, then the number centred over them (PSP name and signature).
+    void renderSpeed(const tHUDDef* defs, cRider* rider, int flags);
     // Draws text whose characters fly apart from its middle as t grows (PSP name and signature).
     void renderExplodeText(const char* text, float t, cFont* font, float x, float y);
     // Unnamed: draws count copies of the icon at defs[16] side by side, centred on pos or at the element place.
