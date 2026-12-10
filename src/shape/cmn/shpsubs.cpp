@@ -8,12 +8,46 @@ struct tShapeName {
 
 INCLUDE_ASM("shape/cmn/shpsubs", func_003B3CD8);
 #ifdef SKIP_ASM
+// 80.00%: the whole body is inline assembly, so GCC still adds its own return after it (8 extra bytes);
+// see docs/problematic_functions.md.
+// Returns the shape (image) that directory entry index of a shape file points to (the file plus its offset), or 0
+// when index is not below the entry count (an unsigned compare). Hand-written in the original: the bounds check uses
+// $9/$11/$1 and the work sits in the branch delay slots, so the body is inline assembly.
 void* func_003B3CD8(void* file, unsigned int index)
 {
-    tShapeFile* shapeFile = static_cast<tShapeFile*>(file);
-    if (index < static_cast<unsigned int>(shapeFile->ImageCount)) {
-        return static_cast<char*>(file) + shapeFile->ShapeImages[index].Offset;
-    }
+    __asm__ volatile(".set push
+"
+                     ".set noreorder
+"
+                     ".set noat
+"
+                     "lw $9, 0x8($4)
+"
+                     "sll $11, $5, 3
+"
+                     "sltu $1, $5, $9
+"
+                     "beqz $1, 1f
+"
+                     "addu $11, $4, $11
+"
+                     "lw $2, 0x14($11)
+"
+                     "jr $31
+"
+                     "addu $2, $4, $2
+"
+                     "1:
+"
+                     "jr $31
+"
+                     "addiu $2, $0, 0
+"
+                     ".set pop
+"
+                     :
+                     :
+                     : "$1", "$2", "$9", "$11", "memory");
     return 0;
 }
 #endif
