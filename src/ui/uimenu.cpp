@@ -188,8 +188,6 @@ bool cUIMenu::onInputChangeItem(unsigned char index)
 
 INCLUDE_ASM("ui/uimenu", onInput__7cUIMenuPC8cUIInput);
 #ifdef SKIP_ASM
-// 98.0%, see docs/problematic_functions.md: cUIThing::isEnabled and isHorizontal are written as mAttr reads
-// because their out-of-line copies are separate _Unknown units, so uithing.h can't define them inline.
 // The selected item gets the input first. Otherwise the menu's two direction keys move the selection, and the
 // button presses go to the screen's state (widget events 4 to 8, then widget menu events 6 to 9), which says
 // whether to play the item's keyframe and which sound.
@@ -198,15 +196,15 @@ bool cUIMenu::onInput(const cUIInput* input)
     if (isStatic() || mpSelected == 0 || !isFocused()) {
         return false;
     }
-    if (mpSelected->mAttr.mEnabled && !mpSelected->isStatic() && mpSelected->onInput(input)) {
+    if (mpSelected->isEnabled() && !mpSelected->isStatic() && mpSelected->onInput(input)) {
         return true;
     }
 
     int sound = 0;
     unsigned char previous = mScrollItemCurrent;
-    if ((input->getState(mInputMap[3]) && !mAttr.mOrientation) || (input->getState(mInputMap[1]) && mAttr.mOrientation)) {
+    if ((input->getState(mInputMap[3]) && isHorizontal()) || (input->getState(mInputMap[1]) && isVertical())) {
         unsigned short frame;
-        if (input->getState(mInputMap[3]) && !mAttr.mOrientation) {
+        if (input->getState(mInputMap[3]) && isHorizontal()) {
             frame = getKeyframerEvent(9);
         } else {
             frame = getKeyframerEvent(7);
@@ -223,10 +221,10 @@ bool cUIMenu::onInput(const cUIInput* input)
                 sound = mpSelected->getSound(cUIThing::kSOUNDERROR);
             }
         }
-    } else if ((input->getState(mInputMap[2]) && !mAttr.mOrientation) ||
-               (input->getState(mInputMap[0]) && mAttr.mOrientation)) {
+    } else if ((input->getState(mInputMap[2]) && isHorizontal()) ||
+               (input->getState(mInputMap[0]) && isVertical())) {
         unsigned short frame;
-        if (input->getState(mInputMap[2]) && !mAttr.mOrientation) {
+        if (input->getState(mInputMap[2]) && isHorizontal()) {
             frame = getKeyframerEvent(8);
         } else {
             frame = getKeyframerEvent(6);
