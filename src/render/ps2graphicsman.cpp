@@ -976,12 +976,28 @@ INCLUDE_ASM("render/ps2graphicsman", func_0037A430__15cPS2GraphicsMan);
 // Closes the packet func_0037A260 started: pads it to a quadword, queues it and clears the pending menu packet.
 void cPS2GraphicsMan::func_0037A430()
 {
-    VifPtr = reinterpret_cast<unsigned long*>(D_004A4474->func_0038F668(Unknown5A2C, 4));
-    AddDMAToWorld(Unknown5A28, VifPtr, false);
+    unsigned long* end = reinterpret_cast<unsigned long*>(D_004A4474->func_0038F668(Unknown5A2C, 4));
+    VifPtr = end;
+    unsigned long* start = Unknown5A28;
+    // AddDMAToWorld written out, as in LockFrameToTexture.
+    cPS2DeferManager* deferMan = mpDeferMan;
+    sDrawState* drawState = m_pCurrentDrawState;
+    if (deferMan->mNumSubmitDMA < 0xA28) {
+        drawState->Unknown8 = (drawState->Unknown8 & ~0x1F) | (deferMan->mActivePortIndex & 0x1F);
+        int unknown = deferMan->Unknown69CC0;
+        tUnknownDeferPacket* entry = reinterpret_cast<tUnknownDeferPacket*>(
+            (deferMan->mNumSubmitDMA++ << 7) + (reinterpret_cast<unsigned int>(deferMan->Packets) | 0x30000000));
+        entry->DrawState = *drawState;
+        entry->Start = start;
+        entry->End = end;
+        entry->Unknown1C = unknown;
+        entry->Flag = false;
+    }
+    VifPtr += 2;
     m_pCurrentDrawState->Unknown0[0] &= ~0x3C0;
     m_pCurrentDrawState->UnknownC &= 0xC0000000;
-    Unknown5A2C = 0;
     Unknown5A28 = 0;
+    Unknown5A2C = 0;
 }
 #endif
 
