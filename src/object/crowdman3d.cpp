@@ -93,16 +93,16 @@ INCLUDE_ASM("object/crowdman3d", func_00343C60__11cCrowdMan3dG11tResourceID);
 #ifdef SKIP_ASM
 void cCrowdMan3d::func_00343C60(tResourceID id)
 {
-    tModelRecord* model = cObjectInterface::getWorld()->getInstanceResource(id)->m_pModel;
+    tInstanceRecord* inst = cObjectInterface::getWorld()->getInstanceResource(id);
     for (int i = 0; i < 5; i++) {
-        if (model->m_RID.m_Index == Sections[i].ModelIndex) {
+        if (inst->m_pModel->m_RID.m_Index == Sections[i].ModelIndex) {
             Sections[i].add(id);
             return;
         }
     }
     for (int i = 0; i < 5; i++) {
         if (Sections[i].ModelIndex == 0xFFFFFFFF) {
-            Sections[i].ModelIndex = model->m_RID.m_Index;
+            Sections[i].ModelIndex = inst->m_pModel->m_RID.m_Index;
             Sections[i].add(id);
             return;
         }
