@@ -242,10 +242,10 @@ void cObjectInterface::renderSimpleLightHalo(const t4Vector& position, const t4V
         graphics->SetTexture(graphics->getEffectTexMap(type + 37), 0);
         if (rotation != 0.0f) {
             graphics->DrawRotatedSprite(position, t2Vector(size, size), t2Vector(0.0f, 0.0f), t2Vector(1.0f, 1.0f),
-                                        argb, 1, rotation * 0.0174532942f);
+                                        argb, rotation * 0.0174532942f, 1);
             if (type == 1 || type == 4) {
                 graphics->DrawRotatedSprite(position, t2Vector(size, size), t2Vector(0.0f, 0.0f),
-                                            t2Vector(1.0f, 1.0f), argb, 1, -rotation * 0.0174532942f);
+                                            t2Vector(1.0f, 1.0f), argb, -rotation * 0.0174532942f, 1);
             }
         } else {
             graphics->DrawSprite(position, t2Vector(size, size), t2Vector(0.0f, 0.0f), t2Vector(1.0f, 1.0f), argb);

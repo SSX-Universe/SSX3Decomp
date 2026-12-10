@@ -17,6 +17,8 @@
 #include "realmem.h"
 #include "bx/memman.h"
 #include "eekernel.h"
+#include "libgraph.h"
+#include "realtimer.h"
 #include "render/bxps2tex.h"
 #include "render/bxps2intc.h"
 #include "render/ps2defermanager.h"
@@ -151,15 +153,16 @@ bool cPS2GraphicsMan::SetDisplayMode(int unknown1, int unknown2, int unknown3, i
 
 INCLUDE_ASM("render/ps2graphicsman", SetDisplayMode__15cPS2GraphicsMani);
 #ifdef SKIP_ASM
-// 79%: the two 0x9C flags compile to compares, not conditional moves (see docs/problematic_functions.md).
 bool cPS2GraphicsMan::SetDisplayMode(int mode)
 {
-    if (CurrentDisplayMode != mode) {
-        tDisplayMode& m = DisplayModes[mode];
-        func_0037BD98(m.Unknown80, m.Unknown84, m.Unknown88, m.Unknown8C, m.Unknown90, m.Unknown94, m.Unknown98, 0,
-                      m.Unknown9C ? true : false, m.Unknown9C ? false : true, m.UnknownA0);
-        CurrentDisplayMode = mode;
+    if (CurrentDisplayMode == mode) {
+        return true;
     }
+    func_0037BD98(DisplayModes[mode].Unknown80, DisplayModes[mode].Unknown84, DisplayModes[mode].Unknown88,
+                  DisplayModes[mode].Unknown8C, DisplayModes[mode].Unknown90, DisplayModes[mode].Unknown94,
+                  DisplayModes[mode].Unknown98, 0, DisplayModes[mode].Unknown9C ? 1 : 0,
+                  DisplayModes[mode].Unknown9C ? 0 : 1, DisplayModes[mode].UnknownA0);
+    CurrentDisplayMode = mode;
     return true;
 }
 #endif
@@ -832,6 +835,98 @@ void cPS2GraphicsMan::DrawSprite(const t4Vector& position, const t2Vector& size,
 #endif
 
 INCLUDE_ASM("render/ps2graphicsman", DrawRotatedSprite__15cPS2GraphicsManRC8t4VectorRC8t2VectorN22RC5tARGBfi);
+#ifdef SKIP_ASM
+// out's rows are v's x and y through the first two columns of m (v.x * m[i][0] + v.y * m[i][1]). No PSP
+// counterpart; retail builds the sprite's rotated axes this way (bulletin 388).
+static inline void DrawRotatedSprite_rotate(t4Vector& out, const t4Matrix& m, const t4Vector& v)
+{
+    float x = v.x * m.Unknown00[0][0] + v.y * m.Unknown00[0][1];
+    float y = v.x * m.Unknown00[1][0] + v.y * m.Unknown00[1][1];
+    float z = v.x * m.Unknown00[2][0] + v.y * m.Unknown00[2][1];
+    float w = v.x * m.Unknown00[3][0] + v.y * m.Unknown00[3][1];
+    out.x = x;
+    out.y = y;
+    out.z = z;
+    out.w = w;
+}
+
+// A textured quad of size around position, turned by rotation in the view plane, queued count times as GS
+// triangle-strip packets. Ported from DevvyDont's DrawRotatedSprite.
+void cPS2GraphicsMan::DrawRotatedSprite(const t4Vector& position, const t2Vector& size, const t2Vector& uv0,
+                                        const t2Vector& uv1, const tARGB& colour, float rotation, int count)
+{
+    if (Unknown6B90 == 0) {
+        func_0037D968();
+    }
+    float q = 1.0f;
+    t4Vector centre = GetScreenCoord(position);
+    float sine;
+    float cosine;
+    EA::Math::fSinCos(rotation, sine, cosine);
+    t4Vector axisU;
+    t4Vector axisV(cosine, sine, 0.0f, 0.0f);
+    DrawRotatedSprite_rotate(axisU, *CurrentView, axisV);
+    DrawRotatedSprite_rotate(axisV, *CurrentView, t4Vector(-axisV.y, axisV.x, axisV.z, axisV.w));
+    t4Vector edgeU = position + axisU * size.x;
+    t4Vector edgeV = position + axisV * size.y;
+    edgeU.w = q;
+    edgeV.w = q;
+    t4Vector halfU = GetScreenCoord(edgeU) - centre;
+    t4Vector halfV = GetScreenCoord(edgeV) - centre;
+    t4Vector corner0 = centre - halfU - halfV;
+    t4Vector corner1 = centre + halfU - halfV;
+    t4Vector corner2 = centre - halfU + halfV;
+    t4Vector corner3 = centre + halfU + halfV;
+    unsigned long* start = VifPtr;
+    unsigned long* p = reinterpret_cast<unsigned long*>(reinterpret_cast<unsigned int>(start) | 0x30000000);
+    int offsetX = (0x800 - (Unknown5A30 >> 1)) << 4;
+    int offsetY = (0x800 - (Unknown5A34 >> 1)) << 4;
+    int x0 = offsetX + static_cast<int>(corner0.x * 16.0f);
+    int y0 = offsetY + static_cast<int>(corner0.y * 16.0f);
+    int x1 = offsetX + static_cast<int>(corner1.x * 16.0f);
+    int y1 = offsetY + static_cast<int>(corner1.y * 16.0f);
+    int x2 = offsetX + static_cast<int>(corner2.x * 16.0f);
+    int y2 = offsetY + static_cast<int>(corner2.y * 16.0f);
+    int x3 = offsetX + static_cast<int>(corner3.x * 16.0f);
+    int y3 = offsetY + static_cast<int>(corner3.y * 16.0f);
+    int z = static_cast<int>(centre.z);
+    int r = static_cast<int>(colour.R * 128.0f);
+    int g = static_cast<int>(colour.G * 128.0f);
+    int b = static_cast<int>(colour.B * 128.0f);
+    int a = static_cast<int>(colour.A * 128.0f);
+    for (int i = 0; i < count; i++) {
+        p[0] = 0x10000007;                     // DMA cnt, 7 quadwords
+        p[1] = 0;                              // VIF NOP
+        p[2] = 0;                              // VIF NOP
+        p[3] = 0x50000006UL << 32;             // VIF DIRECT, 6 quadwords
+        p[4] = (0xA4000000UL << 32) | 0x8001; // GIF tag: 10 registers, end of packet
+        p[5] = 0x5252525210;                   // PRIM, RGBAQ, then ST and XYZ2 four times
+        p[6] = 0x54;                           // PRIM: textured triangle strip
+        p[7] = static_cast<unsigned long>(r) | (static_cast<unsigned long>(g) << 8) |
+               (static_cast<unsigned long>(b) << 16) | (static_cast<unsigned long>(a) << 24) |
+               (static_cast<unsigned long>(*reinterpret_cast<unsigned int*>(&q)) << 32);
+        p[8] = *reinterpret_cast<const int*>(&uv0.x) |
+               (static_cast<unsigned long>(*reinterpret_cast<const int*>(&uv0.y)) << 32);
+        p[9] = static_cast<unsigned long>(x0) | (static_cast<unsigned long>(y0) << 16) |
+               (static_cast<unsigned long>(z) << 32);
+        p[10] = *reinterpret_cast<const int*>(&uv1.x) |
+                (static_cast<unsigned long>(*reinterpret_cast<const int*>(&uv0.y)) << 32);
+        p[11] = static_cast<unsigned long>(x1) | (static_cast<unsigned long>(y1) << 16) |
+                (static_cast<unsigned long>(z) << 32);
+        p[12] = *reinterpret_cast<const int*>(&uv0.x) |
+                (static_cast<unsigned long>(*reinterpret_cast<const int*>(&uv1.y)) << 32);
+        p[13] = static_cast<unsigned long>(x2) | (static_cast<unsigned long>(y2) << 16) |
+                (static_cast<unsigned long>(z) << 32);
+        p[14] = *reinterpret_cast<const int*>(&uv1.x) |
+                (static_cast<unsigned long>(*reinterpret_cast<const int*>(&uv1.y)) << 32);
+        p[15] = static_cast<unsigned long>(x3) | (static_cast<unsigned long>(y3) << 16) |
+                (static_cast<unsigned long>(z) << 32);
+        p += 16;
+    }
+    VifPtr = reinterpret_cast<unsigned long*>(reinterpret_cast<unsigned int>(p) & 0x0FFFFFFF);
+    AddDMAToWorld(start, VifPtr, false);
+}
+#endif
 
 INCLUDE_ASM("render/ps2graphicsman", DrawString3D__15cPS2GraphicsManR5cFontffPCcffffRC5tARGBf);
 
@@ -1235,7 +1330,114 @@ bool cPS2GraphicsMan::func_0037BD38(int frameFormat, int zFormat)
 }
 #endif
 
-INCLUDE_ASM("render/ps2graphicsman", func_0037BD98__15cPS2GraphicsManiiiiiiiibT9i);
+INCLUDE_ASM("render/ps2graphicsman", func_0037BD98__15cPS2GraphicsManUiUiUiUiUiUiUisssb);
+#ifdef SKIP_ASM
+// Ported from DevvyDont's applyDisplayMode.
+bool cPS2GraphicsMan::func_0037BD98(unsigned int displayWidth, unsigned int displayHeight, unsigned int frameWidth,
+                                    unsigned int frameHeight, unsigned int displayFormat, unsigned int frameFormat,
+                                    unsigned int zFormat, short resetMode, short interlace, short fieldMode, bool dtv)
+{
+    if (!func_0037BD38(frameFormat, zFormat)) {
+        return false;
+    }
+    Unknown5A58 = displayHeight;
+    Unknown5A30 = frameWidth;
+    Unknown5A34 = frameHeight;
+    Unknown5A3C = frameFormat;
+    Unknown5A38 = displayFormat;
+    Unknown5A40 = zFormat;
+    Unknown5A44 = interlace;
+    Unknown5A46 = fieldMode;
+    Unknown5A74 = 0;
+    Unknown5A54 = displayWidth;
+    Unknown5A48 = 2;
+    mDTV = dtv;
+    Unknown5A60 = 0;
+    switch (displayWidth) {
+    case 256:
+        Unknown5A64 = 9;
+        break;
+    case 320:
+        Unknown5A64 = 7;
+        break;
+    case 384:
+        Unknown5A64 = 6;
+        break;
+    case 512:
+        Unknown5A64 = 4;
+        break;
+    case 640:
+        Unknown5A64 = 3;
+        break;
+    }
+    Unknown5A50 = (Unknown5A30 + 0x3F) >> 6;
+    Unknown5A5C = (static_cast<unsigned int>(Unknown5A54) + 0x3F) >> 6;
+    switch (Unknown5A38) {
+    case 0x00: // PSMCT32
+    case 0x01: // PSMCT24
+    case 0x30: // PSMZ32
+    case 0x31: // PSMZ24
+        Unknown59D0 = 0;
+        Unknown5A68 = static_cast<unsigned int>(Unknown5A5C) * ((static_cast<unsigned int>(Unknown5A58) + 0x1F) >> 5);
+        break;
+    case 0x02: // PSMCT16
+    case 0x0A: // PSMCT16S
+    case 0x32: // PSMZ16
+    case 0x3A: // PSMZ16S
+        Unknown59D0 = 1;
+        Unknown5A68 = static_cast<unsigned int>(Unknown5A5C) * ((static_cast<unsigned int>(Unknown5A58) + 0x3F) >> 6);
+        break;
+    }
+    switch (Unknown5A3C) {
+    case 0x00:
+    case 0x01:
+    case 0x30:
+    case 0x31:
+        Unknown5A6C = Unknown5A50 * ((Unknown5A34 + 0x1F) >> 5);
+        break;
+    case 0x02:
+    case 0x0A:
+    case 0x32:
+    case 0x3A:
+        Unknown5A6C = Unknown5A50 * ((Unknown5A34 + 0x3F) >> 6);
+        break;
+    }
+    switch (static_cast<unsigned int>(Unknown5A40)) {
+    case 0x30:
+    case 0x31:
+        Unknown5A70 = Unknown5A50 * ((Unknown5A34 + 0x1F) >> 5);
+        break;
+    case 0x32:
+    case 0x3A:
+        Unknown5A70 = Unknown5A50 * ((Unknown5A34 + 0x3F) >> 6);
+        break;
+    }
+    cPS2TexMan* texMan = mpTexMan;
+    texMan->func_00367078();
+    Unknown5A78 = texMan->func_003673D8(Unknown5A6C << 13);
+    Unknown5A7C = texMan->func_003673D8(Unknown5A68 << 13);
+    Unknown5A80 = texMan->func_003673D8(Unknown5A70 << 13);
+    // Both the display and frame formats PSMCT24, read as one doubleword.
+    if (*reinterpret_cast<unsigned long*>(&Unknown5A38) == ((1UL << 32) | 1)) {
+        mpTexMan->func_00367340(Unknown5A78 << 11, static_cast<unsigned int>(Unknown5A54) * Unknown5A58 +
+                                                       Unknown5A30 * Unknown5A34 * 2);
+    } else if (Unknown5A38 == 1) {
+        mpTexMan->func_00367340(Unknown5A7C << 11, static_cast<unsigned int>(Unknown5A54) * Unknown5A58 +
+                                                       Unknown5A30 * Unknown5A34);
+    } else {
+        mpTexMan->func_00367340(Unknown5A80 << 11, Unknown5A30 * Unknown5A34);
+    }
+    FlushCache(0);
+    *reinterpret_cast<volatile unsigned long*>(0x12001000) = 8; // GS_CSR: clear the VSync interrupt flag
+    while (!(*reinterpret_cast<volatile unsigned long*>(0x12001000) & 8)) {
+    }
+    *reinterpret_cast<volatile unsigned long*>(0x12001000);
+    sceGsResetGraph(resetMode, Unknown5A44, dtv ? 0x50 : Unknown5A48, Unknown5A46);
+    func_003E6690(dtv ? 3 : 1);
+    func_00382AF0(false, true);
+    return true;
+}
+#endif
 
 INCLUDE_ASM("render/ps2graphicsman", func_0037C198__15cPS2GraphicsManPCi);
 #ifdef SKIP_ASM

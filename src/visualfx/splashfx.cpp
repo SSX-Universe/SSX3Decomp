@@ -99,7 +99,7 @@ void tDrop::render(t2Vector& offset)
 
     cGraphicsMan::TheGraphicsMan->SetTexture(cGraphicsMan::TheGraphicsMan->getEffectTexMap(0x42), 0);
 
-    D_004A5B80->DrawRotatedSprite(t4Vector(mPosition + offset, 0.0f, 1.0f), mSize, zero, one, colour, 1, deg2rad(rotation));
+    D_004A5B80->DrawRotatedSprite(t4Vector(mPosition + offset, 0.0f, 1.0f), mSize, zero, one, colour, deg2rad(rotation), 1);
 }
 #endif
 
@@ -205,8 +205,8 @@ void tCrystal::render(t2Vector& offset)
     cGraphicsMan::TheGraphicsMan->SetTexture(cGraphicsMan::TheGraphicsMan->getEffectTexMap(0x43), 0);
 
     float rotation = mRotation + mAge / mDeath * mRotationChangeOverLifetime;
-    D_004A5B80->DrawRotatedSprite(t4Vector(mPosition + offset, 0.0f, 1.0f), mSize, zero, one, colour, 1,
-                                 deg2rad(rotation));
+    D_004A5B80->DrawRotatedSprite(t4Vector(mPosition + offset, 0.0f, 1.0f), mSize, zero, one, colour,
+                                  deg2rad(rotation), 1);
 }
 #endif
 

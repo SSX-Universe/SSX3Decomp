@@ -91,7 +91,7 @@ void cLightHalo::Render(int view)
         break;
     }
     graphics->DrawRotatedSprite(t4Vector(mpHalo->m_fvWorldPos, 1.0f), t2Vector(radius, radius), t2Vector(0.0f, 0.0f),
-                               t2Vector(1.0f, 1.0f), colour, 2, mAngle);
+                               t2Vector(1.0f, 1.0f), colour, mAngle, 2);
 }
 #endif
 

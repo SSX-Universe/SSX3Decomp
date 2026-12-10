@@ -564,19 +564,6 @@ the index before or inside the loop didn't change it.
 Also tried (opus-2, 2026-11-30): `int i = index;` with an empty for-init (DevvyDont's form, 97.35%), the count after i (94.1%) and
 looping on index itself (94.1%).
 Also tried (2026-12-10, agent-1): DevvyDont's `engine = mpNISEngine` local in the by-index branch, alone and with `int i = index` before an empty for-init: both 97.35%.
-## render/ps2graphicsman: `SetDisplayMode__15cPS2GraphicsMani` (79%)
-
-Same calls, stack arguments and stores. The two flags that come from the mode's word at 0x9C (on and off) are
-`movz`/`movn` from a preloaded 1 in retail. Ours are `sltu`/`sltiu`, so the code is 4 instructions shorter and the
-registers differ. Tried: `x != 0` / `!x`, `x ? 1 : 0` / `x ? 0 : 1`, `? true : false`, and bool, int, short and char parameters.
-2026-12-06: retail loads one 1 (a2), copies it (v1), clears the copy when Unknown9C is 0 and the original when it
-is not. Twelve forms with bool locals (two `true` locals cleared by ifs in either order, one copied from the other,
-a shared `yes` local in the two ternaries: best 80.25%, which still zeroes one flag first and then `movn`s the 1 in).
-Same family as `func_00261460__8BuddyMan`.
-2026-12-08: the form that matched cMoviePlayer::init (`bool a = false; bool b = true; if (x) a = true; if (x) b =
-false;` before the call) gives 74.88-76.75% here: retail reloads 0x9C after the first flag's stack store, so the
-flags look like expressions in the argument list.
-
 ## render/ps2graphicsman: `EnumerateDisplayModes__15cPS2GraphicsMan` (83.87%)
 
 Same calls, arguments and stores. Retail reads each mode's 0x90 word through its own induction variable (i * 0xA4
@@ -1523,6 +1510,7 @@ in lib/spch, but only when it reaches MATCH. Functions that already match withou
 | _UnknownLib/func_003C27E0 | `SNDPLATFORM_setfxlevel` | 98.88% | equivalent | Same instructions and flow for all three render modes (SPU voice mask, byte level in the voice table, mixer call); only register numbers differ in the 0x100 branch's index sum (retail forms bus + (voice - voicesspu) * 16 in v0/v1, ours in the other order) and one operand order in the channel address (addu v0, s1, v0). Tried: the index as bus + (...) and as (...) + bus. 2026-12-10 (agent-1): the row-first index `(voice - voicesspu) * 16 + bus` (DevvyDont's v[row][bus] view) 98.85-98.88%. |
 | _Unknown/cFECustom | `cFECustom::getPrevState` | 76.92% | partial | Same dispatch (jump table over the state hash, each case allocating the previous screen with its tag and constructor arguments; D_004A1A70 and D_004A19D8 pick the online and lodge variants). Differences: retail loads D_004A19D8 straight into the cFEStateAudioOptions bool argument (ours emits sltu), keeps the lodge tests of cases 13/14/16 and 15/18 as separate branches (ours merges them), and the getGamePath switches compile to a different compare tree than retail (ours uses a range test, retail tests 1 then below 2 then 2). Draft by w7 (task 9400 notes); two more attempts at case order and flag types did not move the score. |
 | render/ps2graphicsman | `TakeScreenGrab__15cPS2GraphicsManRC17tScreenGrabHandle` | 83.59% | equivalent | Same reads, packet words and calls (push draw state, clear its texture/context bits, a 19-quadword DMA/GIF packet: FRAME_1 at the grab texture, masked ZBUF, 256x256 scissor, TEX0 at the display buffer, a UV sprite, TEXFLUSH, scissor back; AddDMAToWorld, SkipNextPageFlip, PopDrawState). Only scheduling and registers differ: retail keeps the second SCISSOR_1 register number (0x40) and the XYZ2 corner (0xFFFF00000000) apart from the first uses (ours CSEs them into one register), stores the GIF tag after FRAME_1, and swaps two registers in the AddDMAToWorld tail. Tried: header stores in the order retail writes them (no change), the four GS member reads as locals before the ring call (from 25.88%), the display base as int (the TEX0 word is not zero-extended in retail). |
+| render/ps2graphicsman | `func_0037BD98__15cPS2GraphicsManUiUiUiUiUiUiUisssb` | 99.45% | equivalent | Ported from DevvyDont applyDisplayMode (the display mode set-up). Same code; only v0/v1 are swapped in `func_003E6690(dtv ? 3 : 1)` (retail loads dtv into v1 and 1 into v0). Tried: `!dtv ? 1 : 3`, `dtv == false`, `dtv != 0`, an int cast, a rate local set by if (either default), the rate hoisted above sceGsResetGraph, and the output mode as an if/else local or a negated test. |
 | _Unknown/func_00316C60 | `func_00316C60` | 98.27% | equivalent | Same logic (find the pool block whose range holds the item, push the item on that block free list). Only register allocation differs: retail holds the block pointer in a2 and the offset in v1, ours the reverse, and it adds the shifted index to the table base (addu a2, a4, v1) where ours adds base then index. Index form variants (i[blocks], int arithmetic) moved it between 98.27 and 98.65 only. |
 
 ## `_Unknown/func_002108F8` — `func_002108F8__Fv`
