@@ -84,9 +84,13 @@ public:
     };
 
     // PSP name. The PS2 header declares its four flag bits directly at 0x90 (so the chars after them share the
-    // word); the constructor, out of line in inline/uimenu_3A4FE0, clears them.
+    // word); the constructor, out of line in inline/uimenu_3A4FE0, clears them through this struct's bits.
     struct tAttrMenu {
         tAttrMenu();
+        unsigned char mCreateThread : 1;
+        unsigned char mFlipInput : 1;
+        unsigned char mScrollMenu : 1;
+        unsigned char mDisableDirSound : 1;
         // Constructs it in place over the bits (not a PSP member).
         static void* operator new(unsigned int, void* place) { return place; }
     };
@@ -151,5 +155,14 @@ public:
     /* 0xA0 */ cUIThing* mpSelected; // PSP 0xB0
     /* 0xA4 */ unsigned char mStoredIndex; // PSP 0xB4: kept while the menu can't take a selection
 };
+
+// Defined after cUIMenu, so its constructor calls this (as retail does) instead of inlining it.
+inline cUIMenu::tAttrMenu::tAttrMenu()
+{
+    mCreateThread = 0;
+    mFlipInput = 0;
+    mScrollMenu = 0;
+    mDisableDirSound = 0;
+}
 
 #endif /* UI_UIMENU_H */

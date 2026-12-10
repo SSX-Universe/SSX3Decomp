@@ -1,6 +1,5 @@
 // Out-of-line copies of the inlines in uipair.h (see src/inline/README.md). In retail they follow
 // inline/uimenu_3A4FE0.
-// The two constructors stay asm for now.
 #include "common.h"
 #ifdef SKIP_ASM
 #pragma implementation "uipair.h"

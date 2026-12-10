@@ -67,6 +67,9 @@ public:
     virtual void AddPatch(tPatchRecord* patch, const unsigned char* lod, const int* indices, bool flag);
     virtual void AddPatch(tPatchRecord* patch, const unsigned char* lod, const int* indices, bool flag,
                           tLightMats* lights);
+    // The cache's first basis table and first derivative table.
+    t4Vector* GetBezST() { return mCache.Unknown190[0]; }
+    t4Vector* GetBezdST() { return mCache.Unknown310[0]; }
     // Unnamed; Init calls it. It only clears the patch lists.
     void func_0038D638();
     // Unnamed: func_0037DF88 for the bounding box of the patch.

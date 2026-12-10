@@ -7,6 +7,13 @@
 #include "ai/rider.h"
 
 INCLUDE_ASM("inline/rider_140738", __11cRiderState);
+#ifdef SKIP_ASM
+// The constructor is implicit, so it is only emitted where something needs it.
+void UnknownRiderStateCopy()
+{
+    cRiderState state;
+}
+#endif
 
 INCLUDE_ASM("inline/rider_140738", setLocal__6cRiderb);
 
@@ -43,8 +50,6 @@ INCLUDE_ASM("inline/rider_140738", getPositionPointer__C6cRider);
 INCLUDE_ASM("inline/rider_140738", getRotation__C6cRider);
 
 INCLUDE_ASM("inline/rider_140738", getVelocity__C6cRider);
-// const t4Vector& cRider::getVelocity() const { return Velocity; } (name from July 17). Not declared: it would hide
-// cBeing's non-const virtual getVelocity, which the callers use.
 
 INCLUDE_ASM("inline/rider_140738", setVelocity__6cRiderRC8t4Vector);
 

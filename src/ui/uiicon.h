@@ -27,6 +27,7 @@ public:
         unsigned char mIconRotate : 2;
     };
 
+    cUIIcon() : cUIThing(0, 0) {}
     virtual ~cUIIcon() {}
     virtual char getType() { return 0x11; }
     virtual void setUIData(tUIBaseObject* data);

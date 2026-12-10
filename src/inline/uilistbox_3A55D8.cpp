@@ -1,6 +1,5 @@
 // Out-of-line copies of the inlines in uilistbox.h (see src/inline/README.md). In retail they follow
 // inline/uipair_3A5420.
-// The default constructor stays asm for now.
 #include "common.h"
 #ifdef SKIP_ASM
 #pragma implementation "uilistbox.h"

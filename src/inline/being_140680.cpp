@@ -9,7 +9,7 @@
 // Out-of-line copies of the inlines in ai/being.h: cBeing's destructor and default virtuals (#pragma implementation).
 INCLUDE_ASM("inline/being_140680", _$_6cBeing);
 
-INCLUDE_ASM("inline/being_140680", getVelocity__6cBeing);
+INCLUDE_ASM("inline/being_140680", getVelocity__C6cBeing);
 
 INCLUDE_ASM("inline/being_140680", isIntersecting__C6cBeingP15tInstanceRecord);
 

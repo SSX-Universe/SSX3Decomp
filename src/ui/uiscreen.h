@@ -94,7 +94,7 @@ public:
         , mpState(state)
     {
     }
-    cUIScreen(); // PSP; its out-of-line copy stays asm
+    cUIScreen() {} // PSP
     virtual ~cUIScreen();
     void setFocus(bool focus) { mAttrScreen.mFocused = focus != 0; }
     void setData(tUIScreenHeader* pHeader);
