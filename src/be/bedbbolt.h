@@ -24,8 +24,8 @@ struct tUnknownCharBolt {
     /* 0x12 */ signed char Unknown12[2]; // its two effect items, or -1 (cBoltOnFXInterface::func_002ECCB8)
     /* 0x14 */ const char* mName; // a string ID or a name
     /* 0x18 */ const char* Unknown18[4]; // strings, by the loader
-    /* 0x28 */ const char* Unknown28; // the model file name (cRider::func_0011BD60 adds it to the model list)
-    /* 0x2C */ const char* Unknown2C; // the texture file name (cRider::func_0011BE88 adds it to the texture list)
+    /* 0x28 */ const char* Unknown28; // the model file name (cRider::populateMdlLoadList adds it to the model list)
+    /* 0x2C */ const char* Unknown2C; // the texture file name (cRider::populateTexLoadList adds it to the texture list)
     /* 0x30 */ const char* Unknown30; // a string
     /* 0x34 */ int Unknown34; // flags
 
@@ -61,7 +61,7 @@ public:
     ~cUnknownBoltDB();
     void func_0014C068(); // builds the lookup tables by bolt ID
     // Counts each character's bolts and notes where they start.
-    void func_0014C2B0();
+    void countCharBolts(); // descriptive name
     void func_0014BE70(); // reads the tables from the file
     void func_0014C320();
     void func_0014C3C8();
@@ -69,15 +69,15 @@ public:
     void func_0014C548(int charID, int boltID, int value);
     void func_0014C590(int charID, int boltID, int value);
     void func_0014C5D8(int charID, int boltID, int value);
-    void func_0014C6A0(); // loads the tables
+    void load(); // loads the tables
     void func_0014C7A0(); // compacts the tables to the bolts in use
     void func_0014D068();
-    void func_0014D240(); // frees the tables
-    int func_0014D368(tUnknownCharBolt* bolt);
-    tUnknownCharBolt* func_0014D558(int charID, int parentBoltID);
+    void purge(); // frees the tables
+    int getBoltIndex(tUnknownCharBolt* bolt); // descriptive name
+    tUnknownCharBolt* getChildBolts(int charID, int parentBoltID); // descriptive name
     int func_0014D7E8(int charID, int key, tUnknownCharBolt** list, int depth, int all);
     tUnknownBoltRecord08* func_0014DB40(int charID, int group, int set, int* count);
-    int func_0014D448(int charID, int boltID); // the bolt's index, or -1
+    int getBoltIndex(int charID, int boltID); // the bolt's index, or -1
     // The bolt at an index, or 0 (no source names).
     tUnknownCharBolt* getBoltAt(int index)
     {
@@ -85,11 +85,11 @@ public:
             return 0;
         return &mpCharBolts[index];
     }
-    tUnknownCharBolt* getBolt(int charID, int boltID) { return getBoltAt(func_0014D448(charID, boltID)); }
-    int func_0014D4C8(int charID, int parentBoltID);
-    bool func_0014D908(tUnknownCharBolt* bolt, int parentBoltID);
-    int func_0014D988(int charID);
-    tUnknownCharBolt* func_0014D998(int charID);
+    tUnknownCharBolt* getBolt(int charID, int boltID) { return getBoltAt(getBoltIndex(charID, boltID)); }
+    int getNumChildBolts(int charID, int parentBoltID); // descriptive name
+    bool hasParentBolt(tUnknownCharBolt* bolt, int parentBoltID); // descriptive name
+    int getNumCharBolts(int charID); // descriptive name
+    tUnknownCharBolt* getCharBolts(int charID); // descriptive name
     tUnknownCharBolt* func_0014D9D0(int charID);
     int func_0014DA08(int charID);
     int func_0014DA18(int charID);

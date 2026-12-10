@@ -22,9 +22,9 @@ unsigned int BXrand()
 #endif
 
 // Called _AIrand in the PSP build.
-INCLUDE_ASM("bx/bxutil", AIrand__Fv);
+INCLUDE_ASM("bx/bxutil", _AIrand__Fv);
 #ifdef SKIP_ASM
-unsigned int AIrand()
+unsigned int _AIrand()
 {
     return AIrandom.random();
 }
@@ -40,7 +40,7 @@ float AIfrand(float lo, float hi)
         float f;
     } v;
 
-    v.i = (AIrand() & 0x7FFFFF) | 0x3F800000;
+    v.i = (_AIrand() & 0x7FFFFF) | 0x3F800000;
     return lo + (hi - lo) * (v.f - 1.0f);
 }
 #endif

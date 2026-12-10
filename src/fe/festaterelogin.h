@@ -18,7 +18,7 @@ public:
     void onCreateScreen();
     void onWidgetCreate(cUIThing* widget);
     void onPopupEvent(cUIState* popup, unsigned int event);
-    virtual int func_001A8E40(int event, void* data);
+    virtual int onNetEvent(int event, void* data); // descriptive name
     virtual void func_001BF378(cUIState* popup, unsigned int event);
 };
 

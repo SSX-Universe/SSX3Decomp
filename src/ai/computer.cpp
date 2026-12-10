@@ -371,8 +371,8 @@ void cComputer::getSpinCmd(tSpinCmd& cmd)
             mIsUber = false;
         }
     } else if (mFlipAxis == 0.0f && mGrabID == -1) {
-        mGrabID = AIrand() % 15;
-        if (AIrand() & 1) {
+        mGrabID = _AIrand() % 15;
+        if (_AIrand() & 1) {
             mIsTweak = true;
         }
     }
@@ -410,7 +410,7 @@ void cComputer::getNaturalAirCmd(tNaturalAirCmd& cmd)
     if (airTime > 1.0f) {
         mIsSpinTrick = true;
         mSpinAxis = 1.0f;
-        if (AIrand() & 1) {
+        if (_AIrand() & 1) {
             mSpinAxis = -mSpinAxis;
         }
     } else {
@@ -419,7 +419,7 @@ void cComputer::getNaturalAirCmd(tNaturalAirCmd& cmd)
     if (airTime > 3.0f) {
         mIsSpinTrick = true;
         mFlipAxis = 1.0f;
-        if (AIrand() & 1) {
+        if (_AIrand() & 1) {
             mFlipAxis = -mFlipAxis;
         }
     } else {
@@ -455,8 +455,8 @@ void cComputer::getGateCmd(tGateCmd& cmd)
         cmd.Anticipate = -31;
     } else {
         if (AITick() % 20 == 0) {
-            mDesiredSpeed = AIrand() * 0.01f;
-            if ((AIrand() & 1) == 0) {
+            mDesiredSpeed = _AIrand() * 0.01f;
+            if ((_AIrand() & 1) == 0) {
                 mDesiredSpeed = -mDesiredSpeed;
             }
         }
@@ -539,10 +539,10 @@ bool cComputer::checkForBoardPress(bool& press)
 }
 #endif
 
-INCLUDE_ASM("ai/computer", func_0010BC98__9cComputer);
+INCLUDE_ASM("ai/computer", checkForRail__9cComputer);
 #ifdef SKIP_ASM
 // Whether a rail slide event lies on the path ahead.
-bool cComputer::func_0010BC98()
+bool cComputer::checkForRail()
 {
     tPathEventNode events[12];
     int count = getAIPath()->getEventsInRange(PrevPathParam, PathParam, events, 12);
@@ -612,10 +612,10 @@ void cComputer::setupPrewindState(bool spin, bool flip, bool toRail, bool toPipe
         mSpinAxis = spin ? 1.0f : 0.0f;
         mFlipAxis = flip ? 1.0f : 0.0f;
         // Either direction, at random.
-        if (AIrand() & 1) {
+        if (_AIrand() & 1) {
             mSpinAxis = -mSpinAxis;
         }
-        if (AIrand() & 1) {
+        if (_AIrand() & 1) {
             mFlipAxis = -mFlipAxis;
         }
     }
@@ -658,7 +658,7 @@ INCLUDE_ASM("ai/computer", shouldRiderWipeout__9cComputer);
 // The higher the trick difficulty, the rarer a wipeout.
 bool cComputer::shouldRiderWipeout()
 {
-    return mTrickDifficulty * 100.0f <= AIrand() % 100;
+    return mTrickDifficulty * 100.0f <= _AIrand() % 100;
 }
 #endif
 
@@ -674,7 +674,7 @@ bool cComputer::shouldRiderUber()
     if (race->getLocationID() == 14) {
         return false;
     }
-    unsigned int roll = AIrand();
+    unsigned int roll = _AIrand();
     float chance = mTrickDifficulty * 100.0f;
     return roll % 100 < chance;
 }
@@ -685,7 +685,7 @@ INCLUDE_ASM("ai/computer", shouldRiderTweak__9cComputer);
 // Tweaks with a 30% to 100% chance, rising with the trick difficulty.
 bool cComputer::shouldRiderTweak()
 {
-    unsigned int roll = AIrand();
+    unsigned int roll = _AIrand();
     float chance = mTrickDifficulty * 70.0f + 30.0f;
     return roll % 100 < chance;
 }
@@ -696,7 +696,7 @@ INCLUDE_ASM("ai/computer", shouldRiderGrab__9cComputer);
 // Grabs with a 60% to 100% chance, rising with the trick difficulty.
 bool cComputer::shouldRiderGrab()
 {
-    unsigned int roll = AIrand();
+    unsigned int roll = _AIrand();
     float chance = mTrickDifficulty * 40.0f + 60.0f;
     return roll % 100 < chance;
 }
@@ -912,9 +912,9 @@ void cComputer::updateRiderDifficulty()
 }
 #endif
 
-INCLUDE_ASM("ai/computer", func_0010C9A8__9cComputer);
+INCLUDE_ASM("ai/computer", setAttributeLevels__9cComputer);
 #ifdef SKIP_ASM
-void cComputer::func_0010C9A8()
+void cComputer::setAttributeLevels()
 {
     cBEStatInterface* stat = static_cast<cBEStatInterface*>(cBE::getBE()->getInterface(kInt_Stat));
     cBENewRaceInterface* race = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
@@ -970,7 +970,7 @@ int cComputer::chooseRandomGrab(float airTime)
     mIsTweak = false;
     mGrabStartTime = airTime;
 
-    int grab = AIrand() % 15;
+    int grab = _AIrand() % 15;
     cBEBAGTInterface* bagt = static_cast<cBEBAGTInterface*>(cBE::getBE()->getInterface(kInt_BAGT));
     tAIAnimID anim = bagt->getGrabAnim(getAIIndex(), grab);
     float speed = getGrabAnimSpeedScale();
@@ -1200,7 +1200,7 @@ float cComputer::scorePath(cAIPath* path)
     }
     weight = 2.0f / totalWeight;
     if (mShouldBeRandom) {
-        scores[6] = static_cast<float>(AIrand() % 100) * weight;
+        scores[6] = static_cast<float>(_AIrand() % 100) * weight;
     } else {
         scores[6] = 0.0f;
     }
@@ -1315,7 +1315,7 @@ bool cComputer::checkForBlock()
         if (i != getAIIndex()) {
             if (ai->getRider(i)->isHuman() && Opponents[i].XYDist < 200.0f &&
                 ai->getRider(i)->RiderAnim->getCurrentAnimCategory(kSEQR_Graft) == kANCAT_Punch) {
-                mShouldIBlock = AIrand() % 100 < 25.0f;
+                mShouldIBlock = _AIrand() % 100 < 25.0f;
                 mBlockTimer = 2.0f;
                 return mShouldIBlock;
             }

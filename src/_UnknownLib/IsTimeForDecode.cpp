@@ -1,8 +1,7 @@
 #include "common.h"
 #include "movie/movieplayer.h"
 
-// Unnamed: a time of the player in ms (func_003AE9A0) and the decoder's frame rate scale (func_003B05C0, declared in movie/movieplayer.h).
-unsigned int func_003AE9A0(RCMP::PspAvPlayer* player);
+// The decoder's frame rate scale is func_003B05C0 (declared in movie/movieplayer.h).
 
 INCLUDE_ASM("_UnknownLib/IsTimeForDecode", IsTimeForDecode__Q24RCMP11PspAvPlayer);
 #ifdef SKIP_ASM
@@ -10,7 +9,7 @@ INCLUDE_ASM("_UnknownLib/IsTimeForDecode", IsTimeForDecode__Q24RCMP11PspAvPlayer
 // shown.
 bool RCMP::PspAvPlayer::IsTimeForDecode()
 {
-    unsigned int count = func_003AE9A0(this);
+    unsigned int count = SyncedAudioTime();
     float scale = func_003B05C0(mDecoder);
     float goal = static_cast<float>(count + Unknown40) * 0.001f * scale;
     mGoalFrame = goal;

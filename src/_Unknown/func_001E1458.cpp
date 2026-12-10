@@ -12,14 +12,14 @@ int D_004A20C4 = 0;
 int D_004A20C8 = 0;
 unsigned int D_004A20CC = 0xFFFFFFFF;
 
-INCLUDE_ASM("_Unknown/func_001E1458", func_001E1458__Fv);
+INCLUDE_ASM("_Unknown/func_001E1458", updateMessages__Fv);
 #ifdef SKIP_ASM
-void func_001E1458()
+void updateMessages()
 {
     if (D_004A20C0 == 0) {
         if (D_004A20C8 == 0) {
             D_004A20C8 = 1;
-            func_001E12F0();
+            initMessageCategories();
         }
         int tick = cAppMan::TheAppMan->Tick;
         if (tick - D_004A20BC > 600) {

@@ -59,7 +59,7 @@ public:
     bool isRivalEventLocked(int rider);
     void setRivalEventLocked(int rider, eBECharacters character, eBEPeakID peak, bool isTime, bool locked);
     // The rider's name (0x146F88; see docs/unnamed_symbols.md).
-    const char* func_00146F88(int rider);
+    const char* getUserName(int rider); // descriptive name
     bool isRivalEventLocked(int rider, eBECharacters character, eBEPeakID peak, bool isTime);
     // The peak challenges (events 6-11).
     bool isEventLocked(int rider, eBECharacters character, eBEGameEvent gameEvent);
@@ -86,7 +86,7 @@ public:
     const char* getPlayerName(int player) const;
     static void purgeInterface();
     static void setNewPlayerActive(bool value);
-    void func_00146F40(int rider, const char* name);
+    void setUserName(int rider, const char* name); // descriptive name
     void setPlayerCheatCharID(int player, int charID);
     int getUseDualShock(int rider);
     void setUseDualShock(int rider, bool value);
@@ -96,15 +96,15 @@ public:
     void setCamera(int rider, int value);
     // Unnamed: cGMRaceHandler::raceFinish calls the first when the player wins a heat by a wide margin and the
     // second when the player goes out of the event early (both with 1).
-    void func_00147D20(int race);
-    void func_00147E18(int race);
+    void raiseDifficulty(int race); // descriptive name
+    void lowerDifficulty(int race); // descriptive name
     int func_00147718(int rider);
     void func_00147758(int rider, int value);
-    int func_001477B0(int player);
+    int getRiderHumanIndex(int player);
     // The rider's message list, one of its flags, and setting a flag (see docs/unnamed_symbols.md).
-    tUnknownMessageList* func_00147908(int rider);
-    bool func_00147980(int rider, int flag);
-    void func_00147A30(int rider, int flag, bool value);
+    tUnknownMessageList* getMessages(int rider); // descriptive name
+    bool getFlag(int rider, int flag); // descriptive name
+    void setFlag(int rider, int flag, bool value); // descriptive name
     unsigned int getNumRaceMedalsOnPeak(int rider, eBEPeakID peak) const;
     unsigned int getNumFreestyleMedalsOnPeak(int rider, eBEPeakID peak) const;
     void setDifficultyLevel(int level, bool race);

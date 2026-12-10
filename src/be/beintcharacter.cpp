@@ -131,9 +131,9 @@ INCLUDE_ASM("be/beintcharacter", func_0014F100__Fv);
 void func_0014F100() {}
 #endif
 
-INCLUDE_ASM("be/beintcharacter", func_0014F108__21cBECharacterInterfacei);
+INCLUDE_ASM("be/beintcharacter", getBloodType__21cBECharacterInterfacei);
 #ifdef SKIP_ASM
-const char* cBECharacterInterface::func_0014F108(int rider)
+const char* cBECharacterInterface::getBloodType(int rider)
 {
     return cBELibrary::characterDB[cBELibrary::getCharacterID(rider)].Unknown4C;
 }
@@ -147,33 +147,33 @@ bool cBECharacterInterface::getIsFemale(int rider) const
 }
 #endif
 
-INCLUDE_ASM("be/beintcharacter", func_0014F170__21cBECharacterInterfacei);
+INCLUDE_ASM("be/beintcharacter", getAge__21cBECharacterInterfacei);
 #ifdef SKIP_ASM
-int cBECharacterInterface::func_0014F170(int rider)
+int cBECharacterInterface::getAge(int rider)
 {
     return cBELibrary::characterDB[cBELibrary::getCharacterID(rider)].Unknown60;
 }
 #endif
 
-INCLUDE_ASM("be/beintcharacter", func_0014F1B0__21cBECharacterInterfacei);
+INCLUDE_ASM("be/beintcharacter", getHeight__21cBECharacterInterfacei);
 #ifdef SKIP_ASM
-const char* cBECharacterInterface::func_0014F1B0(int rider)
+const char* cBECharacterInterface::getHeight(int rider)
 {
     return cBELibrary::characterDB[cBELibrary::getCharacterID(rider)].Unknown64;
 }
 #endif
 
-INCLUDE_ASM("be/beintcharacter", func_0014F1E0__21cBECharacterInterfacei);
+INCLUDE_ASM("be/beintcharacter", getNationality__21cBECharacterInterfacei);
 #ifdef SKIP_ASM
-const char* cBECharacterInterface::func_0014F1E0(int rider)
+const char* cBECharacterInterface::getNationality(int rider)
 {
     return cBELibrary::characterDB[cBELibrary::getCharacterID(rider)].Unknown74;
 }
 #endif
 
-INCLUDE_ASM("be/beintcharacter", func_0014F210__21cBECharacterInterfacei);
+INCLUDE_ASM("be/beintcharacter", getVoiceID__21cBECharacterInterfacei);
 #ifdef SKIP_ASM
-int cBECharacterInterface::func_0014F210(int rider)
+int cBECharacterInterface::getVoiceID(int rider)
 {
     return cBELibrary::characterDB[cBELibrary::getCharacterID(rider)].Unknown84;
 }

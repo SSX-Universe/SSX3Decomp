@@ -345,7 +345,7 @@ INCLUDE_ASM("_Unknown/cPS2GraphicsMan_395288", ComputeNetMatrix__15cPS2GraphicsM
 void cPS2GraphicsMan::ComputeNetMatrix()
 {
     if (!Unknown6B90) {
-        func_0037D968();
+        UpdateViewMatrices();
     }
 }
 #endif
@@ -493,7 +493,7 @@ int cPS2GraphicsMan::func_00395ED8(void* point)
 {
     long sortZ;
     if (Unknown6B90 == 0) {
-        func_0037D968();
+        UpdateViewMatrices();
     }
     __asm__ __volatile__("lqc2      $vf5, 0x5920(%1)
 "

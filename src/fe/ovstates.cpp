@@ -136,7 +136,7 @@ bool cOVState::func_0020A4E0()
     cBENetworkInterface* network =
         static_cast<cBENetworkInterface*>(SSXApp->BE->getInterface(kInt_Network));
     if (network->getIsNetworkGame() && mpScreen && cGameComm::mGameComm && cGameComm::mGameComm->mConnected) {
-        if (cGameComm::mGameComm->func_00258160(mszChatBuff, 0x41)) {
+        if (cGameComm::mGameComm->readPacket(mszChatBuff, 0x41)) {
             cUIThing* help = mpScreen->getObjectByHashName(GetHashValue32("helptext"));
             if (help) {
                 help->setVisible(false);
@@ -156,7 +156,7 @@ bool cOVState::func_0020A4E0()
             line += ": ";
             line += mszChatBuff;
             chat->addAsciiString(line);
-            func_001A83D8(chat, 0x28, 4, lineSize, selected, linesOffset, empty, true);
+            keepScrollPosition(chat, 0x28, 4, lineSize, selected, linesOffset, empty, true);
             chat->setVisible(true);
         }
     }

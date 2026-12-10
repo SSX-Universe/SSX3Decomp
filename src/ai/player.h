@@ -12,7 +12,7 @@ class cPadDevice;
 class cReplayCache;
 
 // Updates a player's pad rumble from its two levels (cPlayer 0xDFC); off clears them and stops the pad.
-void func_00125B18(float* rumble, cPadDevice* pad, bool on);
+void updateRumble(float* rumble, cPadDevice* pad, bool on);
 
 // A human-controlled rider. Only what decompiled code uses is declared.
 class cPlayer : public cRiderHandler {

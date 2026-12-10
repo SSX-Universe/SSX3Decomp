@@ -6,7 +6,6 @@
 
 // Creates up to maxDevices (at most 2) cPS2PadDevices ("PS2Pad" allocations) into devices and returns how many
 // (input/ps2pad). Unnamed (see docs/unnamed_symbols.md).
-int func_00326D60(cPadDevice** devices, int maxDevices);
 
 // One pad's buttons for one frame (PSP name). Size 0x64.
 struct CacheLine {

@@ -72,7 +72,7 @@ public:
     virtual void loadStartState();
     static void playAttractMovie() { mMovieList |= 4; }
     // Loads the front end's character animations into the animation database and the game's map.
-    void func_001A2B00();
+    void loadCharAnimations();
     void purgeCharAnimations();
     static void setStartState(int state) { mStartState = state; }
     static int getStartState() { return mStartState; } // July 17 prototype name

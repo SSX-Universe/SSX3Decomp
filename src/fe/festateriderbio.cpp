@@ -64,16 +64,16 @@ void cFEStateRiderBio::onCreateScreen()
     mCharID = player->getPlayerCharID(mUserNum);
     player->discard();
     mScreen = 0;
-    func_00190A08();
-    func_00190CD8();
+    setupBioScreen();
+    setupCharPics();
 }
 #endif
 
-INCLUDE_ASM("fe/festateriderbio", func_00190A08__16cFEStateRiderBio);
+INCLUDE_ASM("fe/festateriderbio", setupBioScreen__16cFEStateRiderBio);
 #ifdef SKIP_ASM
 // Shows the objects of the chosen page (mScreen: 0 DNA, 1 favourites, 2 questions and answers, 3 biography),
 // hides the others' and fills the page.
-void cFEStateRiderBio::func_00190A08()
+void cFEStateRiderBio::setupBioScreen()
 {
     switch (mScreen) {
     case 0:
@@ -122,16 +122,16 @@ void cFEStateRiderBio::func_00190A08()
         showObjSafe("BIOAutoScrollText");
         hideObjSafe("vertical dash");
         hideObjSafe("horizontal dash");
-        func_00191228();
+        fillBioInfo();
         break;
     }
 }
 #endif
 
-INCLUDE_ASM("fe/festateriderbio", func_00190CD8__16cFEStateRiderBio);
+INCLUDE_ASM("fe/festateriderbio", setupCharPics__16cFEStateRiderBio);
 #ifdef SKIP_ASM
 // Shows the chosen rider's screen object and its "_s" partner, and hides the other riders'.
-void cFEStateRiderBio::func_00190CD8()
+void cFEStateRiderBio::setupCharPics()
 {
     char* riderNames[10] = {"moby", "kaori",   "aeriel", "mac",    "zoe",
                             "grommet", "elise", "roco",   "psymon", "deiter"};
@@ -263,9 +263,9 @@ void cFEStateRiderBio::fillQnAInfo()
 }
 #endif
 
-INCLUDE_ASM("fe/festateriderbio", func_00191228__16cFEStateRiderBio);
+INCLUDE_ASM("fe/festateriderbio", fillBioInfo__16cFEStateRiderBio);
 #ifdef SKIP_ASM
-void cFEStateRiderBio::func_00191228()
+void cFEStateRiderBio::fillBioInfo()
 {
     cUITextScroll* bio = static_cast<cUITextScroll*>(
         mpScreen->getObjectByHashName(GetHashValue32("BIOAutoScrollText")));
@@ -813,7 +813,7 @@ void cFEStateRiderBio::onWidgetEvent(cUIThing* widget, unsigned int event)
         }
         case cUIState::kONCHANGE:
             mScreen = static_cast<cUIListBox*>(widget)->mCurrentEntry;
-            func_00190A08();
+            setupBioScreen();
             break;
         }
     }

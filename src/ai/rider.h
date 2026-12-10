@@ -436,9 +436,9 @@ public:
     void parsePartsFromBuf(void* buf);
     // Unnamed (no PSP counterpart): fills bolts with the rider's bolt-on records (all of a cheat character's,
     // else the equipped ones) and returns how many.
-    int func_0011BBE8(struct tUnknownCharBolt** bolts);
-    void func_0011BD60(struct tUnknownCharBolt** bolts, int count); // PSP populateMdlLoadList, by its body
-    void func_0011BE88(struct tUnknownCharBolt** bolts, int count); // PSP populateTexLoadList, by its body
+    int getEquippedBolts(struct tUnknownCharBolt** bolts); // descriptive name
+    void populateMdlLoadList(struct tUnknownCharBolt** bolts, int count); // PSP populateMdlLoadList, by its body
+    void populateTexLoadList(struct tUnknownCharBolt** bolts, int count); // PSP populateTexLoadList, by its body
     cAIPath* getAIPath() { return AIPath; }
     float getStartGateKneeOffset();
     float getStartGateHorizOffset();
@@ -450,7 +450,7 @@ public:
     void updateSplit2();
     void updateSplit3();
     void updateSplit4();
-    void func_00120378(); // updates the animation sequence speeds; called first by updateSplit4 (no PSP counterpart found)
+    void updateAnimSpeeds(); // updates the animation sequence speeds; called first by updateSplit4 (no PSP counterpart found)
     void updateSplit12();
     void updateWind();
     void updateBoost();
@@ -550,9 +550,9 @@ public:
     void getControlCmd(tControlCmd& cmd);
     void renderFX();
     float getVertDangerAngleMin();
-    void func_00120EB8(bool unknown); // PS2 only: forwards to cRiderHandler::updateRiderFX
-    void func_00122638(); // PS2 only: renders Unknown88C's emitters
-    void func_00121F30(); // PS2 only: picks mRiderLOD from the rider's view depth
+    void updateRiderFX(bool unknown); // descriptive name; PS2 only: forwards to cRiderHandler::updateRiderFX
+    void renderMiscFX(); // PS2 only: renders Unknown88C's emitters
+    void updateLOD(); // descriptive name; PS2 only: picks mRiderLOD from the rider's view depth
     bool isLoaded();
     void initOnce(bool async);
     void loadRider();
@@ -716,7 +716,7 @@ public:
     /* 0x880 */ int LoadingState; // eLoadState in the PSP build (0x1424); 7 = loaded
     /* 0x884 */ bool RenderRider;   // PSP 0x1428
     /* 0x888 */ int SafeRenderTick; // PSP 0x142C
-    /* 0x88C */ cAttachedEmitterFX* Unknown88C; // updated by updateSplitMiscFX, rendered by func_00122638
+    /* 0x88C */ cAttachedEmitterFX* Unknown88C; // updated by updateSplitMiscFX, rendered by renderMiscFX
     /* 0x890 */ cBoltOnFXInterface* Unknown890; // its vtable pointer is at 0xC4; passed to func_002ECF78 in updateSplitMiscFX
     /* 0x894 */ tRiderLoadList* MdlTexLoader; // PSP 0x1430
     /* 0x898 */ int mRiderLOD; // PSP 0x1434 (const int)

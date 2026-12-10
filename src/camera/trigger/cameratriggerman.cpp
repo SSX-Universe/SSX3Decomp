@@ -184,10 +184,10 @@ void cCameraTriggerMan::loadTriggersIfNotStreaming(const char* name)
 }
 #endif
 
-INCLUDE_ASM("camera/trigger/cameratriggerman", func_0016CA18__17cCameraTriggerMan);
+INCLUDE_ASM("camera/trigger/cameratriggerman", reset__17cCameraTriggerMan);
 #ifdef SKIP_ASM
 // Takes every trigger out of the spatial tree, then resets the trigger list and the stacks.
-void cCameraTriggerMan::func_0016CA18()
+void cCameraTriggerMan::reset()
 {
     for (int i = 0; i < TriggerList.NumTriggers; i++) {
         tCameraTrigger* trigger = TriggerList.Triggers[i];
@@ -252,11 +252,11 @@ void cCameraTriggerMan::streamIn(char* fileBuffer)
 }
 #endif
 
-INCLUDE_ASM("camera/trigger/cameratriggerman", func_0016CEA8__17cCameraTriggerMan);
+INCLUDE_ASM("camera/trigger/cameratriggerman", streamOut__17cCameraTriggerMan);
 #ifdef SKIP_ASM
-void cCameraTriggerMan::func_0016CEA8()
+void cCameraTriggerMan::streamOut()
 {
-    func_0016CA18();
+    reset();
 }
 #endif
 

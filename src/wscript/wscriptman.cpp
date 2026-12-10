@@ -386,10 +386,10 @@ cWScriptMission* cWScriptMan::addProcess(unsigned int sectionId, const tWScriptM
 }
 #endif
 
-INCLUDE_ASM("wscript/wscriptman", func_00309618__11cWScriptManUi);
+INCLUDE_ASM("wscript/wscriptman", remProcess__11cWScriptManUi);
 #ifdef SKIP_ASM
 // Deletes the process with this ID.
-void cWScriptMan::func_00309618(unsigned int processId)
+void cWScriptMan::remProcess(unsigned int processId)
 {
     cWScriptProcess* process;
     if ((process = ActiveList.findProcess(processId)) != 0) {

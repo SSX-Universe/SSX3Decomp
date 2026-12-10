@@ -25,7 +25,7 @@ public:
     virtual void onInputAlways(cUIInput* input);
     virtual void onWidgetEvent(cUIThing* widget, unsigned int event);
     virtual void onPopupEvent(cUIState* popup, unsigned int event);
-    void func_001F5300(); // buys the chosen levels (unnamed)
+    void buyExperience(); // buys the chosen levels (unnamed)
     void updateExperienceDisplay(); // descriptive name
     void updateTotalCost();
     void updateBank();

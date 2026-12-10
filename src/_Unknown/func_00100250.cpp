@@ -1,12 +1,12 @@
 #include "common.h"
 #include "ai/computer.h"
 
-INCLUDE_ASM("_Unknown/func_00100250", func_00100250__9cComputerPC8t4Vector);
+INCLUDE_ASM("_Unknown/func_00100250", calcTilt__9cComputerPC8t4Vector);
 #ifdef SKIP_ASM
 // How steeply a direction runs along the rider's slope: removes the direction's component along the side axis,
 // normalises the rest and returns the negated dot product with the up axis, scaled by the accuracy setting when it
 // isn't 1.0 (devvy: cComputer::calcTilt).
-float cComputer::func_00100250(const t4Vector* direction)
+float cComputer::calcTilt(const t4Vector* direction)
 {
     cRider* rider = this;
     t4Vector side = rider->Transform.getXAxis();

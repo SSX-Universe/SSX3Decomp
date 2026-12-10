@@ -31,13 +31,13 @@ public:
     int getAttribCost(int level);
     // Unnamed (devvy: getCostForNextIncrement): the price of the character's next level of the attribute, from the
     // table at (level + 1) / 5 (buyAttribute charges the entry below the level's own); 0 for a profile of 2 or more.
-    int func_001511E8(int profile, eBECharacters character, unsigned int attribute);
+    int getCostForNextIncrement(int profile, eBECharacters character, unsigned int attribute);
     bool sellAttribute(int profile, eBECharacters character, int attribute);
     int getCashReward(int medal, int location, int gameEvent);
     // Sets, adds to and adds to the current rider's money (players 0 and 1 only).
     void setMoney(int profile, int character, int money);
-    int addMoney(int profile, int character, int amount);
-    int func_00150AE0(int rider, int amount);
+    int addMoney(int profile, int character, int amount); // descriptive name
+    int addMoney(int rider, int amount); // descriptive name
     virtual void submit();
     virtual void discard();
     cBEEconInterface() : cBEInterface(kNoInit) {}

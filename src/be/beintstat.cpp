@@ -72,17 +72,17 @@ char cBEStatInterface::getStatFromProfile(int profile, int stat)
 }
 #endif
 
-INCLUDE_ASM("be/beintstat", func_001482D0__C16cBEStatInterfacei);
+INCLUDE_ASM("be/beintstat", getStatDefault__C16cBEStatInterfacei);
 #ifdef SKIP_ASM
-tBEStatDefault cBEStatInterface::func_001482D0(int character) const
+tBEStatDefault cBEStatInterface::getStatDefault(int character) const
 {
     return cBELibrary::statDefault[character];
 }
 #endif
 
-INCLUDE_ASM("be/beintstat", func_00148328__C16cBEStatInterfacei);
+INCLUDE_ASM("be/beintstat", getRiderStatDefault__C16cBEStatInterfacei);
 #ifdef SKIP_ASM
-tBEStatDefault cBEStatInterface::func_00148328(int rider) const
+tBEStatDefault cBEStatInterface::getRiderStatDefault(int rider) const
 {
     return cBELibrary::statDefault[cBELibrary::getCharacterID(rider)];
 }

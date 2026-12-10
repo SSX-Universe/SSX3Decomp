@@ -1466,10 +1466,10 @@ void cScreenPopup::restoreElements()
 }
 #endif
 
-INCLUDE_ASM("fe/fepopup", func_001C8EF0__12cScreenPopupP13tPopupElementR8t3Vectorfb);
+INCLUDE_ASM("fe/fepopup", getTextBoxSize__12cScreenPopupP13tPopupElementR8t3Vectorfb);
 #ifdef SKIP_ASM
 // Like getTextBoxWrapSize, but measures without wrapping.
-void cScreenPopup::func_001C8EF0(tPopupElement* element, t3Vector& size, float margin, bool flag)
+void cScreenPopup::getTextBoxSize(tPopupElement* element, t3Vector& size, float margin, bool flag)
 {
     cUIText* text = flag ? mpMessageText : mpPostText;
     if (text) {
@@ -1932,10 +1932,10 @@ void cScreenPopup::adjustLayer(int layer)
 }
 #endif
 
-INCLUDE_ASM("fe/fepopup", func_001CA0F0__12cScreenPopupib);
+INCLUDE_ASM("fe/fepopup", setStatic__12cScreenPopupib);
 #ifdef SKIP_ASM
 // Sets whether option text index is static; it then uses its static colour.
-void cScreenPopup::func_001CA0F0(int index, bool isStatic)
+void cScreenPopup::setStatic(int index, bool isStatic)
 {
     cUIText* option = mpOptions[index];
     if (option) {
@@ -2444,9 +2444,9 @@ void cUIStateBuyPopup::initBuyTrick(const char* name, int cost, int cash)
 }
 #endif
 
-INCLUDE_ASM("fe/fepopup", func_001CAFC0__16cUIStateBuyPopupiii);
+INCLUDE_ASM("fe/fepopup", initBuyAttributes__16cUIStateBuyPopupiii);
 #ifdef SKIP_ASM
-void cUIStateBuyPopup::func_001CAFC0(int unknown, int cost, int cash)
+void cUIStateBuyPopup::initBuyAttributes(int unknown, int cost, int cash)
 {
     mInfo.setItemName("");
     mInfo.setCost(cost);

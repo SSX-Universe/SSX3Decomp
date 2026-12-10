@@ -367,9 +367,9 @@ const char* cBENewRaceInterface::getModeName(int mode) const
 
 INCLUDE_RODATA("be/beintnewrace", D_0045A0F0);
 
-INCLUDE_ASM("be/beintnewrace", func_001453D0__19cBENewRaceInterfaceiii);
+INCLUDE_ASM("be/beintnewrace", getSimThreshold__19cBENewRaceInterfaceiii);
 #ifdef SKIP_ASM
-int cBENewRaceInterface::func_001453D0(int heat, int column, int level)
+int cBENewRaceInterface::getSimThreshold(int heat, int column, int level)
 {
     float scale = 1.0f;
     if (heat == 0) {
@@ -436,9 +436,9 @@ int cBENewRaceInterface::getPeakTimeLimit(eBEGameEvent gameEvent, int difficulty
 }
 #endif
 
-INCLUDE_ASM("be/beintnewrace", func_00145630__19cBENewRaceInterfaceii);
+INCLUDE_ASM("be/beintnewrace", getPeakRewardAmount__19cBENewRaceInterfaceii);
 #ifdef SKIP_ASM
-int cBENewRaceInterface::func_00145630(int gameEvent, int difficulty)
+int cBENewRaceInterface::getPeakRewardAmount(int gameEvent, int difficulty)
 {
     difficulty += (gameEvent - 6) * 3;
     return cBELibrary::peakDB[difficulty].prize * 100;

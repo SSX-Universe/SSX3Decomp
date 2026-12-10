@@ -962,7 +962,7 @@ void cGame::update()
     if (SSXApp->FEAsyncManager) {
         SSXApp->FEAsyncManager->Update();
     }
-    func_001E1458();
+    updateMessages();
     LoadIndicator->Update();
 }
 #endif

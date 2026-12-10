@@ -84,7 +84,7 @@ INCLUDE_ASM("fe/festatenetmessenger", _$_20cFEStateNetMessenger);
 cFEStateNetMessenger::~cFEStateNetMessenger()
 {
     static_cast<cFEStateNet*>(mpParentState)->updateSkip();
-    func_001A5450();
+    clearNames();
 }
 #endif
 
@@ -96,8 +96,8 @@ void cFEStateNetMessenger::onCreateScreen()
     mpScreen = engine->addScreenByHashName(this, GetHashValue32("279EAMessenger"), 0);
     if (mpScreen) {
         mpScreen->playFrame(0, cUIThread::kTHREAD_PRIMARY);
-        func_001A5898();
-        func_001A6978();
+        sortNames();
+        redrawList();
     }
 }
 #endif
@@ -112,15 +112,15 @@ void cFEStateNetMessenger::onUpdate()
         cFEStateNet::onUpdate();
     } else {
         Unknown6DC = frame;
-        func_001A6978();
+        redrawList();
         cFEStateNet::onUpdate();
     }
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetmessenger", func_001DE868__20cFEStateNetMessengerP8cUIState);
+INCLUDE_ASM("fe/festatenetmessenger", setupHelp__20cFEStateNetMessengerP8cUIState);
 #ifdef SKIP_ASM
-void cFEStateNetMessenger::func_001DE868(cUIState* popup)
+void cFEStateNetMessenger::setupHelp(cUIState* popup)
 {
     cFEStateNetHelpPopup* help = static_cast<cFEStateNetHelpPopup*>(popup);
     help->setNumHelpOptions(5);
@@ -141,7 +141,7 @@ INCLUDE_ASM("fe/festatenetmessenger", onInputBegin__20cFEStateNetMessengerP8cUII
 bool cFEStateNetMessenger::onInputBegin(cUIInput* input)
 {
     if (input->isLShift1()) {
-        func_001A6C40(Unknown6F8);
+        setSelectedRow(Unknown6F8);
         return true;
     }
     return false;
@@ -176,7 +176,7 @@ int cFEStateNetMessenger::onWidgetMenu(cUIMenu* menu, unsigned int event, unsign
 {
     if (event == cUIMenu::kSCROLLUPDATE) {
         Unknown6F4 = item;
-        func_001A6978();
+        redrawList();
         return cUIThing::kDONOTHING;
     }
     return cUIThing::kDODEFAULT;
@@ -228,7 +228,7 @@ void cFEStateNetMessenger::onWidgetEvent(cUIThing* widget, unsigned int event)
         mpParentState->onPopupEvent(this, 0x14);
         break;
     case cUIState::kONMISC:
-        func_001A9150(0, GetHashValue32("kT_231FindPlayer"), "", false, 1, 0x10);
+        openKeyboard(0, GetHashValue32("kT_231FindPlayer"), "", false, 1, 0x10);
         static_cast<cKeyboardPopup*>(Unknown69C)->mbReferEventsToParent = 1;
         static_cast<cKeyboardPopup*>(Unknown69C)->mbDisableForFirst = true;
         static_cast<cKeyboardPopup*>(Unknown69C)->setIncludeKey(eKeyboard_SPACE, true, eKeyStateType_Both);
@@ -247,16 +247,16 @@ void cFEStateNetMessenger::onWidgetEvent(cUIThing* widget, unsigned int event)
         break;
     }
     case cUIState::kONKEYBOARDEND:
-        func_001A4750();
+        onKeyboardDone();
         break;
     case cUIState::kONGAINFOCUS:
         for (int i = 0; i < 15; i++) {
             char name[0x20];
             sprintf(name, "persona%02d", i);
             if (widget->getHashName() == GetHashValue32(name)) {
-                func_001A6070(i + Unknown6F4);
-                func_001A5FB8(i);
-                func_001A5128(i + Unknown6F4, Unknown6E4.size());
+                showBuddyInfo(i + Unknown6F4);
+                showXButton(i);
+                setScrollButton(i + Unknown6F4, Unknown6E4.size());
                 func_001A66A8(i, true);
                 break;
             }
@@ -287,9 +287,9 @@ void cFEStateNetMessenger::onWidgetEvent(cUIThing* widget, unsigned int event)
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetmessenger", func_001A4670__20cFEStateNetMessengeri);
+INCLUDE_ASM("fe/festatenetmessenger", getRowIconType__20cFEStateNetMessengeri);
 #ifdef SKIP_ASM
-int cFEStateNetMessenger::func_001A4670(int index)
+int cFEStateNetMessenger::getRowIconType(int index)
 {
     if (!BuddyMan::func_unknownInstance()->func_00262400(index)) {
         return !BuddyMan::func_unknownInstance()->func_00263338(index) ? 1 : 2;
@@ -298,23 +298,23 @@ int cFEStateNetMessenger::func_001A4670(int index)
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetmessenger", func_001A4740__20cFEStateNetMessengeri);
+INCLUDE_ASM("fe/festatenetmessenger", getListIndex__20cFEStateNetMessengeri);
 #ifdef SKIP_ASM
-int cFEStateNetMessenger::func_001A4740(int index)
+int cFEStateNetMessenger::getListIndex(int index)
 {
     return Unknown6F4 + index;
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetmessenger", func_001A4750__20cFEStateNetMessenger);
+INCLUDE_ASM("fe/festatenetmessenger", onKeyboardDone__20cFEStateNetMessenger);
 #ifdef SKIP_ASM
 // Acts on what the keyboard popup entered.
-void cFEStateNetMessenger::func_001A4750()
+void cFEStateNetMessenger::onKeyboardDone()
 {
     cKeyboardPopup* keyboard = static_cast<cKeyboardPopup*>(Unknown69C);
     switch (keyboard->miMiscData) {
     case 1:
-        func_001A4810(keyboard->mszEditString);
+        findUser(keyboard->mszEditString);
         break;
     case 2: {
         BuddyMan* buddy = BuddyMan::func_unknownInstance();
@@ -325,10 +325,10 @@ void cFEStateNetMessenger::func_001A4750()
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetmessenger", func_001A4810__20cFEStateNetMessengerPCc);
+INCLUDE_ASM("fe/festatenetmessenger", findUser__20cFEStateNetMessengerPCc);
 #ifdef SKIP_ASM
 // Searches for a user by name.
-void cFEStateNetMessenger::func_001A4810(const char* name)
+void cFEStateNetMessenger::findUser(const char* name)
 {
     if (static_cast<int>(strlen(name)) < 3) {
         cScreenPopup* popup = createPopup();
@@ -337,7 +337,7 @@ void cFEStateNetMessenger::func_001A4810(const char* name)
         popup->info.setPopupOptionNames(0, GetHashValue32("kT_BTNOK"));
         popup->info.setLayerOffset(3);
         popup->info.miMiscData = 0x806;
-        func_001A9BC0(popup);
+        showPopup(popup);
     } else {
         cScreenPopup* popup = createPopup();
         popup->info.setPopupType(0);
@@ -345,7 +345,7 @@ void cFEStateNetMessenger::func_001A4810(const char* name)
         popup->info.setReceivePrevCommand(false);
         popup->info.miMiscData = 0x807;
         popup->info.setLayerOffset(3);
-        func_001A9BC0(popup);
+        showPopup(popup);
         Unknown6D4 = name;
         LobbyMan::mLobbyMan->func_0025E6D0(name);
     }
@@ -383,23 +383,23 @@ void cFEStateNetMessenger::func_001A49A0(cUIState* popup, unsigned int event)
         int result;
         func_001ABE58(func_001A98B0(), &result);
         if (result == 1) {
-            func_001ABED8();
+            showMaxBuddiesPopup();
         } else {
             cFEStateNet::onPopupEvent(popup, 0x11);
         }
-        func_001A5898();
-        func_001A6978();
+        sortNames();
+        redrawList();
         break;
     }
     case 0x12: {
         int result;
         func_001ABC50(func_001A98B0(), &result);
         if (result == 1) {
-            func_001ABED8();
+            showMaxBuddiesPopup();
         } else {
             cFEStateNet::onPopupEvent(popup, 0x12);
         }
-        func_001A5898();
+        sortNames();
         break;
     }
     default:
@@ -422,24 +422,24 @@ void cFEStateNetMessenger::func_001A4B20(cUIState* popup, unsigned int event)
         int result;
         func_001ABE58(func_001A98B0(), &result);
         if (result == 1) {
-            func_001ABED8();
+            showMaxBuddiesPopup();
         } else {
             cFEStateNet::onPopupEvent(popup, 0x10);
         }
-        func_001A5898();
-        func_001A6978();
+        sortNames();
+        redrawList();
         break;
     }
     case 0x11: {
         int result;
         func_001ABC50(func_001A98B0(), &result);
         if (result == 1) {
-            func_001ABED8();
+            showMaxBuddiesPopup();
         } else {
             cFEStateNet::onPopupEvent(popup, 0x11);
         }
-        func_001A5898();
-        func_001A6978();
+        sortNames();
+        redrawList();
         break;
     }
     default:
@@ -470,9 +470,9 @@ void cFEStateNetMessenger::onPopupEvent(cUIState* popup, unsigned int event)
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetmessenger", func_001A4CE8__20cFEStateNetMessengerP17tUnknownUserReply);
+INCLUDE_ASM("fe/festatenetmessenger", onUserFound__20cFEStateNetMessengerP17tUnknownUserReply);
 #ifdef SKIP_ASM
-void cFEStateNetMessenger::func_001A4CE8(tUnknownUserReply* reply)
+void cFEStateNetMessenger::onUserFound(tUnknownUserReply* reply)
 {
     Unknown6D0 = reply->Unknown08;
     Unknown6D8 = reply->Unknown10;
@@ -482,13 +482,13 @@ void cFEStateNetMessenger::func_001A4CE8(tUnknownUserReply* reply)
     popup->info.setPopupOptionNames(0, static_cast<const char*>(Unknown6D0));
     popup->info.setLayerOffset(3);
     popup->info.miMiscData = 0x809;
-    func_001A9BC0(popup);
+    showPopup(popup);
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetmessenger", func_001A4D90__20cFEStateNetMessenger);
+INCLUDE_ASM("fe/festatenetmessenger", showLookingForSelf__20cFEStateNetMessenger);
 #ifdef SKIP_ASM
-void cFEStateNetMessenger::func_001A4D90()
+void cFEStateNetMessenger::showLookingForSelf()
 {
     cScreenPopup* popup = createPopup();
     popup->info.setPopupType(1);
@@ -496,14 +496,14 @@ void cFEStateNetMessenger::func_001A4D90()
     popup->info.setPopupOptionNames(0, GetHashValue32("kT_BTNOK"));
     popup->info.setLayerOffset(3);
     popup->info.miMiscData = 0x808;
-    func_001A9BC0(popup);
+    showPopup(popup);
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetmessenger", func_001A4E28__20cFEStateNetMessengerP17tUnknownUserReply);
+INCLUDE_ASM("fe/festatenetmessenger", onUserNotFound__20cFEStateNetMessengerP17tUnknownUserReply);
 #ifdef SKIP_ASM
 // The reply to a user search that failed: the codes are 'inam' (a bad name) and 'iper' (no such user).
-void cFEStateNetMessenger::func_001A4E28(tUnknownUserReply* reply)
+void cFEStateNetMessenger::onUserNotFound(tUnknownUserReply* reply)
 {
     switch (*reinterpret_cast<int*>(&reply->Unknown08)) {
     case 'iper': {
@@ -518,7 +518,7 @@ void cFEStateNetMessenger::func_001A4E28(tUnknownUserReply* reply)
         popup->info.setPopupOptionNames(0, GetHashValue32("kT_BTNOK"));
         popup->info.setLayerOffset(3);
         popup->info.miMiscData = 0x80A;
-        func_001A9BC0(popup);
+        showPopup(popup);
         break;
     }
     case 'inam': {
@@ -528,28 +528,28 @@ void cFEStateNetMessenger::func_001A4E28(tUnknownUserReply* reply)
         popup->info.setPopupOptionNames(0, GetHashValue32("kT_BTNOK"));
         popup->info.setLayerOffset(3);
         popup->info.miMiscData = 0x806;
-        func_001A9BC0(popup);
+        showPopup(popup);
         break;
     }
     default:
-        cFEStateNet::func_001A8E40(reply->Unknown00, reply);
+        cFEStateNet::onNetEvent(reply->Unknown00, reply);
         break;
     }
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetmessenger", func_001A4FB0__20cFEStateNetMessengeriP17tUnknownUserReply);
+INCLUDE_ASM("fe/festatenetmessenger", onUserReply__20cFEStateNetMessengeriP17tUnknownUserReply);
 #ifdef SKIP_ASM
-int cFEStateNetMessenger::func_001A4FB0(int event, tUnknownUserReply* reply)
+int cFEStateNetMessenger::onUserReply(int event, tUnknownUserReply* reply)
 {
     if (mAttrState.mHasPopup) {
         if (mPopup->getMiscData() == 0x807) {
-            func_001A4E28(reply);
+            onUserNotFound(reply);
         } else {
-            return cFEStateNet::func_001A8E40(event, reply);
+            return cFEStateNet::onNetEvent(event, reply);
         }
     } else {
-        return cFEStateNet::func_001A8E40(event, reply);
+        return cFEStateNet::onNetEvent(event, reply);
     }
 }
 #endif
@@ -568,13 +568,13 @@ INCLUDE_RODATA("fe/festatenetmessenger", D_00461678);
 
 INCLUDE_RODATA("fe/festatenetmessenger", D_00461690);
 
-INCLUDE_ASM("fe/festatenetmessenger", func_001A8E40__20cFEStateNetMessengeriPv);
+INCLUDE_ASM("fe/festatenetmessenger", onNetEvent__20cFEStateNetMessengeriPv);
 #ifdef SKIP_ASM
-int cFEStateNetMessenger::func_001A8E40(int event, void* data)
+int cFEStateNetMessenger::onNetEvent(int event, void* data)
 {
     switch (event) {
     case 0x107:
-        func_001A5898();
+        sortNames();
     case 0xEA:
     case 0xEC:
     case 0xED:
@@ -587,33 +587,33 @@ int cFEStateNetMessenger::func_001A8E40(int event, void* data)
     case 0x112:
     case 0x113:
         if (!Unknown6AC) {
-            func_001A54D8();
-            func_001A52B0();
-            func_001A6978();
+            addNewBuddies();
+            getNextBuddy();
+            redrawList();
             func_001AB3D0(func_001A98B0(), 0);
         }
         break;
     case 0x10E:
-        func_001A4D90();
+        showLookingForSelf();
         break;
     case 0xE3:
-        func_001A4CE8(static_cast<tUnknownUserReply*>(data));
+        onUserFound(static_cast<tUnknownUserReply*>(data));
         break;
     case 0x102:
-        func_001A4FB0(event, static_cast<tUnknownUserReply*>(data));
+        onUserReply(event, static_cast<tUnknownUserReply*>(data));
         break;
     default:
         func_001AB3D0(func_001A98B0(), 0);
-        return cFEStateNet::func_001A8E40(event, data);
+        return cFEStateNet::onNetEvent(event, data);
     }
     return 0;
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetmessenger", func_001A5128__20cFEStateNetMessengerii);
+INCLUDE_ASM("fe/festatenetmessenger", setScrollButton__20cFEStateNetMessengerii);
 #ifdef SKIP_ASM
 // Places the scroll bar's button.
-void cFEStateNetMessenger::func_001A5128(int selected, int count)
+void cFEStateNetMessenger::setScrollButton(int selected, int count)
 {
     if (mpScreen && selected >= 0 && selected <= count && count > 0) {
         cUIThing* bar = mpScreen->getObjectByHashName(GetHashValue32("ScrollVector"));
@@ -639,23 +639,23 @@ void cFEStateNetMessenger::func_001A5128(int selected, int count)
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetmessenger", func_001A52B0__20cFEStateNetMessenger);
+INCLUDE_ASM("fe/festatenetmessenger", getNextBuddy__20cFEStateNetMessenger);
 #ifdef SKIP_ASM
 // Picks the buddy to select: the first of mChallengers, or else the sender of the first message.
-void cFEStateNetMessenger::func_001A52B0()
+void cFEStateNetMessenger::getNextBuddy()
 {
     const cBXString* name;
     if (BuddyMan::func_unknownInstance()->mChallengers.size() != 0
         && (name = BuddyMan::func_unknownInstance()->func_00263308(0)) != 0) {
         cBXString copy(*name);
-        Unknown6F8 = func_001A5800(copy);
+        Unknown6F8 = findName(copy);
         return;
     }
     if (BuddyMan::func_unknownInstance()->func_00262938() > 0) {
         cPrivateMessage* message = BuddyMan::func_unknownInstance()->func_00263630(0);
         if (message) {
             cBXString copy(message->Unknown00);
-            Unknown6F8 = func_001A5800(copy);
+            Unknown6F8 = findName(copy);
             return;
         }
     }
@@ -663,10 +663,10 @@ void cFEStateNetMessenger::func_001A52B0()
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetmessenger", func_001A5450__20cFEStateNetMessenger);
+INCLUDE_ASM("fe/festatenetmessenger", clearNames__20cFEStateNetMessenger);
 #ifdef SKIP_ASM
 // Deletes the buddy names.
-void cFEStateNetMessenger::func_001A5450()
+void cFEStateNetMessenger::clearNames()
 {
     while (!Unknown6E4.empty()) {
         cBXString* name = Unknown6E4.back();
@@ -677,15 +677,15 @@ void cFEStateNetMessenger::func_001A5450()
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetmessenger", func_001A54D8__20cFEStateNetMessenger);
+INCLUDE_ASM("fe/festatenetmessenger", addNewBuddies__20cFEStateNetMessenger);
 #ifdef SKIP_ASM
 // Adds the buddies that aren't listed yet.
-void cFEStateNetMessenger::func_001A54D8()
+void cFEStateNetMessenger::addNewBuddies()
 {
     if (BuddyMan::func_unknownInstance()->UnknownE8) {
         for (int i = 0; i < BuddyMan::func_unknownInstance()->func_00262598(); i++) {
             const char* name = BuddyMan::func_unknownInstance()->func_002625C8(i)->Name;
-            if (name && BuddyMan::func_unknownInstance()->func_00262438(name) && !func_001A56D0(name)) {
+            if (name && BuddyMan::func_unknownInstance()->func_00262438(name) && !isNameListed(name)) {
                 Unknown6E4.push_back(new ("cBXString", 0x20000000, 0) cBXString(name));
             }
         }
@@ -693,9 +693,9 @@ void cFEStateNetMessenger::func_001A54D8()
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetmessenger", func_001A56D0__20cFEStateNetMessengerPCc);
+INCLUDE_ASM("fe/festatenetmessenger", isNameListed__20cFEStateNetMessengerPCc);
 #ifdef SKIP_ASM
-bool cFEStateNetMessenger::func_001A56D0(const char* name)
+bool cFEStateNetMessenger::isNameListed(const char* name)
 {
     for (unsigned int i = 0; i < Unknown6E4.size(); i++) {
         if (strcasecmp(*Unknown6E4[i], name) == 0) {
@@ -706,9 +706,9 @@ bool cFEStateNetMessenger::func_001A56D0(const char* name)
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetmessenger", func_001A5768__20cFEStateNetMessengerPCc);
+INCLUDE_ASM("fe/festatenetmessenger", findName__20cFEStateNetMessengerPCc);
 #ifdef SKIP_ASM
-int cFEStateNetMessenger::func_001A5768(const char* name)
+int cFEStateNetMessenger::findName(const char* name)
 {
     for (unsigned int i = 0; i < Unknown6E4.size(); i++) {
         if (strcasecmp(*Unknown6E4[i], name) == 0) {
@@ -719,9 +719,9 @@ int cFEStateNetMessenger::func_001A5768(const char* name)
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetmessenger", func_001A5800__20cFEStateNetMessengerRC9cBXString);
+INCLUDE_ASM("fe/festatenetmessenger", findName__20cFEStateNetMessengerRC9cBXString);
 #ifdef SKIP_ASM
-int cFEStateNetMessenger::func_001A5800(const cBXString& name)
+int cFEStateNetMessenger::findName(const cBXString& name)
 {
     for (unsigned int i = 0; i < Unknown6E4.size(); i++) {
         if (strcasecmp(*Unknown6E4[i], name) == 0) {
@@ -732,15 +732,15 @@ int cFEStateNetMessenger::func_001A5800(const cBXString& name)
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetmessenger", func_001A5898__20cFEStateNetMessenger);
+INCLUDE_ASM("fe/festatenetmessenger", sortNames__20cFEStateNetMessenger);
 #ifdef SKIP_ASM
 // Rebuilds the listed names: the buddies in mChallengers first, then the others by their two flags.
-void cFEStateNetMessenger::func_001A5898()
+void cFEStateNetMessenger::sortNames()
 {
     if (!BuddyMan::func_unknownInstance()->UnknownE8) {
         return;
     }
-    func_001A5450();
+    clearNames();
     int count = BuddyMan::func_unknownInstance()->func_00262598();
     if (!count) {
         return;
@@ -782,10 +782,10 @@ void cFEStateNetMessenger::func_001A5898()
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetmessenger", func_001A5FB8__20cFEStateNetMessengeri);
+INCLUDE_ASM("fe/festatenetmessenger", showXButton__20cFEStateNetMessengeri);
 #ifdef SKIP_ASM
 // Shows the X button picture beside the selected row.
-void cFEStateNetMessenger::func_001A5FB8(int selected)
+void cFEStateNetMessenger::showXButton(int selected)
 {
     for (int i = 0; i < 15; i++) {
         char name[32];
@@ -799,10 +799,10 @@ void cFEStateNetMessenger::func_001A5FB8(int selected)
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetmessenger", func_001A6070__20cFEStateNetMessengeri);
+INCLUDE_ASM("fe/festatenetmessenger", showBuddyInfo__20cFEStateNetMessengeri);
 #ifdef SKIP_ASM
 // Shows the buddy listed at index in the name and location texts; false when there is none.
-int cFEStateNetMessenger::func_001A6070(int index)
+int cFEStateNetMessenger::showBuddyInfo(int index)
 {
     if (!mpScreen) {
         return 0;
@@ -837,7 +837,7 @@ int cFEStateNetMessenger::func_001A6070(int index)
     nameText->setVisible(true);
     location->setVisible(true);
     if (BuddyMan::func_unknownInstance()->func_00263338(buddy)) {
-        func_001A7390(name, BuddyMan::func_unknownInstance()->func_002633F8(buddy));
+        showPresence(name, BuddyMan::func_unknownInstance()->func_002633F8(buddy));
     } else {
         static_cast<cUIText*>(location)->setUnicodeStringByID(GetHashValue32("kT_279PresenceOffline"));
     }
@@ -845,10 +845,10 @@ int cFEStateNetMessenger::func_001A6070(int index)
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetmessenger", func_001A63C8__20cFEStateNetMessengerii);
+INCLUDE_ASM("fe/festatenetmessenger", showRowIcon__20cFEStateNetMessengerii);
 #ifdef SKIP_ASM
 // Shows one of a row's three icons: 0 blocked, 1 message, 2 challenge.
-void cFEStateNetMessenger::func_001A63C8(int index, int state)
+void cFEStateNetMessenger::showRowIcon(int index, int state)
 {
     if (mpScreen && static_cast<unsigned int>(index) < 15) {
         char name[32];
@@ -908,9 +908,9 @@ void cFEStateNetMessenger::func_001A63C8(int index, int state)
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetmessenger", func_001A6618__20cFEStateNetMessengeriPCci);
+INCLUDE_ASM("fe/festatenetmessenger", setRowText__20cFEStateNetMessengeriPCci);
 #ifdef SKIP_ASM
-void cFEStateNetMessenger::func_001A6618(int index, const char* text, int miscData)
+void cFEStateNetMessenger::setRowText(int index, const char* text, int miscData)
 {
     if (mpScreen && static_cast<unsigned int>(index) < 15) {
         char name[32];
@@ -947,12 +947,12 @@ void cFEStateNetMessenger::func_001A66A8(int row, bool selected)
             overlay->setColour(unknownSetColour(colour, 1.0f, 155.0f * (1.0f / 255.0f), 62.0f * (1.0f / 255.0f), 0.0f));
             text->setColour(unknownSetColour(colour, 1.0f, 1.0f, 1.0f, 1.0f));
         } else {
-            int index = func_001A4740(row);
+            int index = getListIndex(row);
             if (static_cast<unsigned int>(index) >= Unknown6E4.size()) {
                 overlay->setColour(unknownSetColour(colour, 0.0f, 0.0f, 0.0f, 0.0f));
             } else {
                 text->setColour(unknownSetColour(colour, 1.0f, 0.0f, 0.0f, 0.0f));
-                switch (func_001A4670(
+                switch (getRowIconType(
                     BuddyMan::func_unknownInstance()->func_002624F8(Unknown6E4[index]))) {
                 case 2:
                     overlay->setColour(unknownSetColour(colour, 1.0f, 137.0f * (1.0f / 255.0f), 189.0f * (1.0f / 255.0f), 223.0f * (1.0f / 255.0f)));
@@ -971,14 +971,14 @@ void cFEStateNetMessenger::func_001A66A8(int row, bool selected)
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetmessenger", func_001A6978__20cFEStateNetMessenger);
+INCLUDE_ASM("fe/festatenetmessenger", redrawList__20cFEStateNetMessenger);
 #ifdef SKIP_ASM
 // Redraws the buddy list.
-void cFEStateNetMessenger::func_001A6978()
+void cFEStateNetMessenger::redrawList()
 {
     if (mpScreen) {
-        func_001A6E70();
-        func_001A6CA0();
+        remOldBuddies();
+        updateNextHint();
         unsigned int offset = Unknown6F4;
         if (Unknown6E4.size() > 15) {
             if (Unknown6E4.size() - offset < 15) {
@@ -991,10 +991,10 @@ void cFEStateNetMessenger::func_001A6978()
             cBXString* name = Unknown6E4[offset];
             int index = BuddyMan::func_unknownInstance()->func_002624F8(name);
             if (index < 0) {
-                func_001A71B0(row, 0, -1);
+                setRow(row, 0, -1);
             } else {
                 shown++;
-                func_001A71B0(row, BuddyMan::func_unknownInstance()->func_002625C8(index)->Name, index);
+                setRow(row, BuddyMan::func_unknownInstance()->func_002625C8(index)->Name, index);
                 func_001A66A8(row, false);
             }
         }
@@ -1006,24 +1006,24 @@ void cFEStateNetMessenger::func_001A6978()
                     menu->setScrollableMenu(1);
                 }
             }
-            if (func_001A6070(menu->mScrollItemCurrent) && Unknown6E4.size() != 0) {
-                func_001A5FB8(menu->mScrollItemCurrent - menu->mScrollItemOffset);
+            if (showBuddyInfo(menu->mScrollItemCurrent) && Unknown6E4.size() != 0) {
+                showXButton(menu->mScrollItemCurrent - menu->mScrollItemOffset);
                 func_001A66A8(menu->mScrollItemCurrent - menu->mScrollItemOffset, true);
             } else {
-                func_001A5FB8(-1);
+                showXButton(-1);
             }
         }
         for (row = shown; row < 15; row++) {
-            func_001A71B0(row, 0, -1);
+            setRow(row, 0, -1);
             func_001A66A8(row, false);
         }
     }
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetmessenger", func_001A6C40__20cFEStateNetMessengeri);
+INCLUDE_ASM("fe/festatenetmessenger", setSelectedRow__20cFEStateNetMessengeri);
 #ifdef SKIP_ASM
-void cFEStateNetMessenger::func_001A6C40(int index)
+void cFEStateNetMessenger::setSelectedRow(int index)
 {
     if (mpScreen && index >= 0) {
         cUIMenu* menu = static_cast<cUIMenu*>(mpScreen->getObjectByHashName(GetHashValue32("playerMenu")));
@@ -1034,13 +1034,13 @@ void cFEStateNetMessenger::func_001A6C40(int index)
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetmessenger", func_001A6CA0__20cFEStateNetMessenger);
+INCLUDE_ASM("fe/festatenetmessenger", updateNextHint__20cFEStateNetMessenger);
 #ifdef SKIP_ASM
 // Shows the "go to next" hint while there is a buddy to select, with a challenge or message icon.
-void cFEStateNetMessenger::func_001A6CA0()
+void cFEStateNetMessenger::updateNextHint()
 {
     if (mpScreen) {
-        func_001A52B0();
+        getNextBuddy();
         bool show = Unknown6F8 >= 0;
         cUIThing* button = mpScreen->getObjectByHashName(GetHashValue32("ps2L1"));
         if (button) {
@@ -1068,10 +1068,10 @@ void cFEStateNetMessenger::func_001A6CA0()
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetmessenger", func_001A6E70__20cFEStateNetMessenger);
+INCLUDE_ASM("fe/festatenetmessenger", remOldBuddies__20cFEStateNetMessenger);
 #ifdef SKIP_ASM
 // Drops the listed names that are no longer buddies.
-void cFEStateNetMessenger::func_001A6E70()
+void cFEStateNetMessenger::remOldBuddies()
 {
     for (int i = static_cast<int>(Unknown6E4.size()) - 1; i >= 0; i--) {
         cBXString* name = Unknown6E4[i];
@@ -1102,27 +1102,27 @@ void cFEStateNetMessenger::func_001A6F70()
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetmessenger", func_001A71B0__20cFEStateNetMessengeriPCci);
+INCLUDE_ASM("fe/festatenetmessenger", setRow__20cFEStateNetMessengeriPCci);
 #ifdef SKIP_ASM
 // Fills a row with a buddy and its icon.
-void cFEStateNetMessenger::func_001A71B0(int row, const char* name, int index)
+void cFEStateNetMessenger::setRow(int row, const char* name, int index)
 {
     if (static_cast<unsigned int>(row) < 15) {
         if (!name) {
-            func_001A63C8(row, 3);
-            func_001A6618(row, " ", index);
+            showRowIcon(row, 3);
+            setRowText(row, " ", index);
             func_001A66A8(row, true);
         } else {
             if (BuddyMan::func_unknownInstance()->func_00263128(name)) {
-                func_001A63C8(row, 2);
+                showRowIcon(row, 2);
             } else if (BuddyMan::func_unknownInstance()->func_002623B0(name)) {
-                func_001A63C8(row, 0);
+                showRowIcon(row, 0);
             } else if (BuddyMan::func_unknownInstance()->func_00262A38(name)) {
-                func_001A63C8(row, 1);
+                showRowIcon(row, 1);
             } else {
-                func_001A63C8(row, 3);
+                showRowIcon(row, 3);
             }
-            func_001A6618(row, name, index);
+            setRowText(row, name, index);
         }
     }
 }
@@ -1174,10 +1174,10 @@ INCLUDE_RODATA("fe/festatenetmessenger", D_00461930);
 
 INCLUDE_RODATA("fe/festatenetmessenger", D_00461950);
 
-INCLUDE_ASM("fe/festatenetmessenger", func_001A7390__20cFEStateNetMessengerPCcb);
+INCLUDE_ASM("fe/festatenetmessenger", showPresence__20cFEStateNetMessengerPCcb);
 #ifdef SKIP_ASM
 // Shows a buddy's presence in the location text; offline, the name and its extra text split across both.
-void cFEStateNetMessenger::func_001A7390(const char* record, bool unknown)
+void cFEStateNetMessenger::showPresence(const char* record, bool unknown)
 {
     unsigned short text[0x50];
     char sz1[0x20];
@@ -1252,7 +1252,7 @@ void cFEStateNetMessenger::func_001A7390(const char* record, bool unknown)
         unsigned short wideSpace[2];
 
         UIAsciiToUnicode(wideSpace, space);
-        func_001B25E0(sz1, room);
+        formatPlayerLevel(sz1, room);
         strcpy(text, label);
         func_002C2688(text, wideSpace);
         func_002C2688(text, room);
@@ -1365,17 +1365,17 @@ void cFEStateReadMessagePopup::onWidgetEvent(cUIThing* widget, unsigned int even
         mpParentState->onPopupEvent(this, 0x14);
         break;
     case cUIState::kONNEXT:
-        func_001A9090(0, Unknown6D0, "", false, 0, 0x3F);
+        openKeyboard(0, Unknown6D0, "", false, 0, 0x3F);
         static_cast<cKeyboardPopup*>(Unknown69C)->meType = 0;
         static_cast<cKeyboardPopup*>(Unknown69C)->setIncludeKey(eKeyboard_SPACE, true, eKeyStateType_Both);
         static_cast<cKeyboardPopup*>(Unknown69C)->setIncludeQuickKeyRow(true);
         static_cast<cKeyboardPopup*>(Unknown69C)->mbReferEventsToParent = 1;
         break;
     case cUIState::kONKEYBOARDEND: {
-        func_001A7ED8(static_cast<cKeyboardPopup*>(Unknown69C)->mszEditString);
+        addSentMessage(static_cast<cKeyboardPopup*>(Unknown69C)->mszEditString);
         BuddyMan* buddy = BuddyMan::func_unknownInstance();
         buddy->func_00262690(Unknown6D0, static_cast<cKeyboardPopup*>(Unknown69C)->mszEditString);
-        func_001A81F0();
+        updateText();
         break;
     }
     default:
@@ -1393,23 +1393,23 @@ int cFEStateReadMessagePopup::onWidgetMenu(cUIMenu* menu, unsigned int event, un
 {
     if (event == cUIMenu::kSCROLLUPDATE) {
         Unknown6D4 = item;
-        func_001A81F0();
+        updateText();
         return cUIThing::kDONOTHING;
     }
     return cUIThing::kDODEFAULT;
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetmessenger", func_001A8E40__24cFEStateReadMessagePopupiPv);
+INCLUDE_ASM("fe/festatenetmessenger", onNetEvent__24cFEStateReadMessagePopupiPv);
 #ifdef SKIP_ASM
-int cFEStateReadMessagePopup::func_001A8E40(int event, void* data)
+int cFEStateReadMessagePopup::onNetEvent(int event, void* data)
 {
     if (event == 0x109) {
-        func_001A7F78();
-        func_001A81F0();
+        collectMessages();
+        updateText();
         return 0;
     }
-    return cFEStateNet::func_001A8E40(event, data);
+    return cFEStateNet::onNetEvent(event, data);
 }
 #endif
 
@@ -1418,15 +1418,15 @@ INCLUDE_ASM("fe/festatenetmessenger", onGainTransition__24cFEStateReadMessagePop
 bool cFEStateReadMessagePopup::onGainTransition(bool firstTime)
 {
     updateSkip();
-    func_001A7F78();
-    func_001A81F0();
+    collectMessages();
+    updateText();
     return true;
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetmessenger", func_001A7DD8__24cFEStateReadMessagePopupPC15cPrivateMessage);
+INCLUDE_ASM("fe/festatenetmessenger", addMessage__24cFEStateReadMessagePopupPC15cPrivateMessage);
 #ifdef SKIP_ASM
-void cFEStateReadMessagePopup::func_001A7DD8(const cPrivateMessage* message)
+void cFEStateReadMessagePopup::addMessage(const cPrivateMessage* message)
 {
     while (Unknown6D8.size() > 30) {
         const cPrivateMessage* oldest = Unknown6D8.front();
@@ -1439,23 +1439,23 @@ void cFEStateReadMessagePopup::func_001A7DD8(const cPrivateMessage* message)
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetmessenger", func_001A7ED8__24cFEStateReadMessagePopupPCc);
+INCLUDE_ASM("fe/festatenetmessenger", addSentMessage__24cFEStateReadMessagePopupPCc);
 #ifdef SKIP_ASM
-void cFEStateReadMessagePopup::func_001A7ED8(const char* text)
+void cFEStateReadMessagePopup::addSentMessage(const char* text)
 {
-    func_001A7DD8(new ("cPrivateMessage", 0x20000000, 0) cPrivateMessage(
+    addMessage(new ("cPrivateMessage", 0x20000000, 0) cPrivateMessage(
         LobbyMan::mLobbyMan->Unknown80, text, ""));
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetmessenger", func_001A7F78__24cFEStateReadMessagePopup);
+INCLUDE_ASM("fe/festatenetmessenger", collectMessages__24cFEStateReadMessagePopup);
 #ifdef SKIP_ASM
-void cFEStateReadMessagePopup::func_001A7F78()
+void cFEStateReadMessagePopup::collectMessages()
 {
     for (int i = 0; i < BuddyMan::func_unknownInstance()->func_00262938(); i++) {
         cPrivateMessage* message = BuddyMan::func_unknownInstance()->func_00263630(i);
         if (message && strcasecmp(message->Unknown00, Unknown6D0) == 0) {
-            func_001A7DD8(new ("cPrivateMessage", 0x20000000, 0) cPrivateMessage(*message));
+            addMessage(new ("cPrivateMessage", 0x20000000, 0) cPrivateMessage(*message));
         }
     }
     for (int i2 = BuddyMan::func_unknownInstance()->func_00262938() - 1; i2 >= 0; i2--) {
@@ -1467,9 +1467,9 @@ void cFEStateReadMessagePopup::func_001A7F78()
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetmessenger", func_001A81F0__24cFEStateReadMessagePopup);
+INCLUDE_ASM("fe/festatenetmessenger", updateText__24cFEStateReadMessagePopup);
 #ifdef SKIP_ASM
-void cFEStateReadMessagePopup::func_001A81F0()
+void cFEStateReadMessagePopup::updateText()
 {
     if (mpScreen) {
         cUIText* from = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("TextFromX")));
@@ -1497,17 +1497,17 @@ void cFEStateReadMessagePopup::func_001A81F0()
                 strcat(line, message->Unknown04);
                 chat->addAsciiString(line);
             }
-            func_001A83D8(chat, 0x28, 8, lineSize, selected, offset, Unknown6E8, 0);
+            keepScrollPosition(chat, 0x28, 8, lineSize, selected, offset, Unknown6E8, 0);
             Unknown6E8 = 0;
         }
     }
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetmessenger", func_001A83D8__FP13cUITextScrolliiiiiii);
+INCLUDE_ASM("fe/festatenetmessenger", keepScrollPosition__FP13cUITextScrolliiiiiii);
 #ifdef SKIP_ASM
 // Keeps the view where it was, or at the end when it was there (or always on the first time).
-void func_001A83D8(cUITextScroll* scroll, int width, int numLines, int oldLineSize,
+void keepScrollPosition(cUITextScroll* scroll, int width, int numLines, int oldLineSize,
                    int oldSelected, int oldOffset, int first, int step)
 {
     if (scroll) {

@@ -817,9 +817,9 @@ extern const tARGB D_004C85A8;
 extern const tARGB D_004C85C8;
 extern const tARGB D_004C85E8;
 
-INCLUDE_ASM("fe/ovstatehud", func_0021F338__13cOVStateHUD1PPCQ213cOVStateHUD1P7tHUDDefiiPC8t2VectorT4f);
+INCLUDE_ASM("fe/ovstatehud", renderTrickLevel__13cOVStateHUD1PPCQ213cOVStateHUD1P7tHUDDefiiPC8t2VectorT4f);
 #ifdef SKIP_ASM
-void cOVStateHUD1P::func_0021F338(const tHUDDef* defs, int count, int flags, const t2Vector* pos,
+void cOVStateHUD1P::renderTrickLevel(const tHUDDef* defs, int count, int flags, const t2Vector* pos,
                                   const t2Vector* scaleMul, float alpha)
 {
     if (count > 0) {

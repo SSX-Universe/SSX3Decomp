@@ -675,7 +675,7 @@ void cPS2GraphicsMan::SetViewportZBias(float bias, const t4Vector& pos)
 {
     sViewportStack* viewport = &ViewportStack[mViewportStackIdx];
     if (Unknown6B90 == 0) {
-        func_0037D968();
+        UpdateViewMatrices();
     }
     float zBias;
     if (bias != 0.0f) {
@@ -956,7 +956,7 @@ void cPS2GraphicsMan::DrawSprite(const t4Vector& position, const t2Vector& size,
                                  const t2Vector& uv1, const tARGB& colour)
 {
     if (Unknown6B90 == 0) {
-        func_0037D968();
+        UpdateViewMatrices();
     }
     t4Vector centre = Unknown6B30 * position;
     float width = size.x;
@@ -1029,7 +1029,7 @@ void cPS2GraphicsMan::DrawRotatedSprite(const t4Vector& position, const t2Vector
                                         const t2Vector& uv1, const tARGB& colour, float rotation, int count)
 {
     if (Unknown6B90 == 0) {
-        func_0037D968();
+        UpdateViewMatrices();
     }
     float q = 1.0f;
     t4Vector centre = GetScreenCoord(position);
@@ -1132,7 +1132,7 @@ void cPS2GraphicsMan::DrawString3D(cFont& font, float x, float y, const char* te
                                    float scaleU, float scaleV, const tARGB& colour, float z)
 {
     if (Unknown6B90 == 0) {
-        func_0037D968();
+        UpdateViewMatrices();
     }
     unsigned long* start = VifPtr;
     unsigned long* packet = reinterpret_cast<unsigned long*>(reinterpret_cast<unsigned int>(start) | 0x30000000);
@@ -1250,7 +1250,7 @@ void cPS2GraphicsMan::DrawString3D(cFont& font, float x, float y, const unsigned
                                    float scaleU, float scaleV, const tARGB& colour, float z)
 {
     if (Unknown6B90 == 0) {
-        func_0037D968();
+        UpdateViewMatrices();
     }
     unsigned long* start = VifPtr;
     unsigned long* packet = reinterpret_cast<unsigned long*>(D_004A4474->func_0038F460(reinterpret_cast<char*>(start), -1, 0));
@@ -1377,7 +1377,7 @@ void cPS2GraphicsMan::func_00379860(int numVertices, const tUnknownMenuVertex* v
     m_pCurrentDrawState->Unknown0[0] = (m_pCurrentDrawState->Unknown0[0] & ~0x3C0) | 0xC0;
     m_pCurrentDrawState->UnknownC &= 0xC0000000;
     if (Unknown6B90 == 0) {
-        func_0037D968();
+        UpdateViewMatrices();
     }
     int gsReg0;
     unsigned long tag;
@@ -1444,7 +1444,7 @@ void cPS2GraphicsMan::RenderIndexedTriList(int numTriangles, int numVertices, co
     CurrentDrawState()->Unknown0[0] = (CurrentDrawState()->Unknown0[0] & ~0x3C0) | 0xC0;
     CurrentDrawState()->clearUnknownC();
     if (Unknown6B90 == 0) {
-        func_0037D968();
+        UpdateViewMatrices();
     }
     t4Matrix* matrix = static_cast<t4Matrix*>(D_004A5B84);
     matrix->setIdentity();
@@ -1536,7 +1536,7 @@ tUnknownMenuVertex* cPS2GraphicsMan::func_0037A260(int numVertices)
     m_pCurrentDrawState->Unknown0[0] = (m_pCurrentDrawState->Unknown0[0] & ~0x3C0) | 0xC0;
     m_pCurrentDrawState->UnknownC &= 0xC0000000;
     if (Unknown6B90 == 0) {
-        func_0037D968();
+        UpdateViewMatrices();
     }
     int gsReg0;
     int tag;
@@ -1652,7 +1652,7 @@ static inline int DrawCharModel_sortKey(cPS2GraphicsMan* gm, t4Vector v)
 {
     long sortZ;
     if (gm->Unknown6B90 == 0) {
-        gm->func_0037D968();
+        gm->UpdateViewMatrices();
     }
     __asm__ __volatile__("lqc2      $vf5, %1\n"
                          "lqc2      $vf10, %2\n"
@@ -1701,7 +1701,7 @@ void cPS2GraphicsMan::DrawCharModel(const tMdfModelHeader* header, const char* d
         PushDrawState();
         func_00396B40(1.0f);
         if (Unknown6B90 == 0) {
-            func_0037D968();
+            UpdateViewMatrices();
         }
         int refIndex = 0;
         const tUnknownMdfMaterial* material = reinterpret_cast<const tUnknownMdfMaterial*>(data + header->Unknown20);
@@ -2783,11 +2783,11 @@ unsigned int cPS2GraphicsMan::GetTextureHeight(int textureId)
 }
 #endif
 
-INCLUDE_ASM("render/ps2graphicsman", func_0037D968__15cPS2GraphicsMan);
+INCLUDE_ASM("render/ps2graphicsman", UpdateViewMatrices__15cPS2GraphicsMan);
 #ifdef SKIP_ASM
 // Rebuilds the clip transform (Unknown6B30) and the view products Unknown5800 and Unknown58A0 from the current
 // view, then hands the matrices to the defer manager.
-void cPS2GraphicsMan::func_0037D968()
+void cPS2GraphicsMan::UpdateViewMatrices()
 {
     Unknown6B90 = 1;
     const t4Matrix& other = Unknown6AF0;
@@ -2807,7 +2807,7 @@ INCLUDE_ASM("render/ps2graphicsman", GetOutCode__15cPS2GraphicsManRC8t4Vector);
 int cPS2GraphicsMan::GetOutCode(const t4Vector& pos)
 {
     if (Unknown6B90 == 0) {
-        func_0037D968();
+        UpdateViewMatrices();
     }
     t4Vector p = Unknown6B30 * pos;
     int code = 0;
@@ -2848,7 +2848,7 @@ INCLUDE_ASM("render/ps2graphicsman", GetScreenCoord__15cPS2GraphicsManRC8t4Vecto
 t4Vector cPS2GraphicsMan::GetScreenCoord(const t4Vector& pos)
 {
     if (Unknown6B90 == 0) {
-        func_0037D968();
+        UpdateViewMatrices();
     }
     t4Vector p = func_0037DEE0(pos);
     // The references stand in for the PSP build's t4vect::x()/y()/z() accessors (float&), which retail
@@ -3082,7 +3082,7 @@ void cPS2GraphicsMan::RenderModel(const tInstanceRecord* instance, const tMateri
         return;
     }
     if (Unknown6B90 == 0) {
-        func_0037D968();
+        UpdateViewMatrices();
     }
     if (!(flags & 0x400)) {
         int clip = ClipBoundBox(t4Vector(instance->m_fvMin, 1.0f), t4Vector(instance->m_fvMax, 1.0f), Unknown58A0);
@@ -3498,7 +3498,7 @@ void cPS2GraphicsMan::RenderParticleEmitter(const tParticleEmitter& emitter)
     q += 2;
     VifPtr = reinterpret_cast<unsigned long*>(D_004A4474->func_0038F668(reinterpret_cast<char*>(q), 4));
     if (Unknown6B90 == 0) {
-        func_0037D968();
+        UpdateViewMatrices();
     }
     AddDMAToWorld(start, VifPtr, false);
     PopDrawState();
@@ -3536,7 +3536,7 @@ void cPS2GraphicsMan::RenderDynamicParticleEmitter(const cDynamicEmitter* emitte
     CurrentDrawState()->Unknown0[0] = (CurrentDrawState()->Unknown0[0] & ~0x3C0) | 0x100;
     CurrentDrawState()->UnknownC &= 0xC0000000;
     if (Unknown6B90 == 0) {
-        func_0037D968();
+        UpdateViewMatrices();
     }
     int numSubEmitters = emitter->m_numSubEmitters;
     tDynamicEmitterBlockHeader header;
@@ -3624,7 +3624,7 @@ void cPS2GraphicsMan::RenderDynamicParticleEmitter(const cDynamicColourEmitter* 
     CurrentDrawState()->Unknown0[0] = (CurrentDrawState()->Unknown0[0] & ~0x3C0) | 0x100;
     CurrentDrawState()->UnknownC &= 0xC0000000;
     if (Unknown6B90 == 0) {
-        func_0037D968();
+        UpdateViewMatrices();
     }
     int numSubEmitters = emitter->m_numSubEmitters;
     tDynamicEmitterBlockHeader header;
@@ -3721,7 +3721,7 @@ void cPS2GraphicsMan::RenderSnowBoxFlakes(const tSnowBoxData& data)
     CurrentDrawState()->UnknownC &= 0xC0000000;
     SetAlphaSort(2, 0);
     if (Unknown6B90 == 0) {
-        func_0037D968();
+        UpdateViewMatrices();
     }
     const t4Matrix& view = Unknown5860;
     t4Matrix matrix = data.mSnowBoxToWorldMatrix * view;
@@ -3762,7 +3762,7 @@ void cPS2GraphicsMan::RenderSnowBoxFluffs(const tSnowBoxData& data)
     CurrentDrawState()->UnknownC &= 0xC0000000;
     SetAlphaSort(2, 0);
     if (Unknown6B90 == 0) {
-        func_0037D968();
+        UpdateViewMatrices();
     }
     const t4Matrix& view = Unknown5860;
     t4Matrix matrix = data.mSnowBoxToWorldMatrix * view;
@@ -3803,7 +3803,7 @@ void cPS2GraphicsMan::RenderLineStrip(int numVertices, const tUnknownMenuVertex*
     int prevCode;
 
     if (Unknown6B90 == 0) {
-        func_0037D968();
+        UpdateViewMatrices();
     }
     prevCode = -1;
     cLineBuilder builder(VifPtr);
@@ -3897,7 +3897,7 @@ void cPS2GraphicsMan::RenderSplineFast(const t4Matrix& matrix, const tARGB& colo
     m_pCurrentDrawState->Unknown0[0] = (m_pCurrentDrawState->Unknown0[0] & ~0x3C0) | 0xC0;
     m_pCurrentDrawState->UnknownC &= 0xC0000000;
     if (Unknown6B90 == 0) {
-        func_0037D968();
+        UpdateViewMatrices();
     }
     unsigned long* start = VifPtr;
     unsigned long* p = reinterpret_cast<unsigned long*>(reinterpret_cast<unsigned int>(start) | 0x30000000);
@@ -5099,7 +5099,7 @@ void cPS2GridMesh::Render(const t4Matrix* instanceMatrix, int texture, t4Matrix*
         Unknown1A0 = (Unknown1A0 + 1) & 1;
     }
     if (m_pGfxMan->Unknown6B90 == 0) {
-        m_pGfxMan->func_0037D968();
+        m_pGfxMan->UpdateViewMatrices();
     }
     m_pGfxMan->CurrentDrawState()->Unknown0[0] = (m_pGfxMan->CurrentDrawState()->Unknown0[0] & ~0x3C0) | 0xC0;
     m_pGfxMan->CurrentDrawState()->UnknownC &= 0xC0000000;
@@ -5639,7 +5639,7 @@ void cPS2GraphicsMan::RenderMultipleBoardTrails(BoardTrailInfoT* trails, int cou
     CurrentDrawState()->Unknown0[0] = (CurrentDrawState()->Unknown0[0] & ~0x3C0) | 0xC0;
     CurrentDrawState()->clearUnknownC();
     if (Unknown6B90 == 0) {
-        func_0037D968();
+        UpdateViewMatrices();
     }
     CurrentDrawState()->depthMaskMode(1);
     CurrentDrawState()->depthTestMode(2);
@@ -5935,7 +5935,7 @@ void cPS2GraphicsMan::RenderBoardWake(tBoardWakeVertex** verts, int numSegs, int
     CurrentDrawState()->Unknown0[0] = (CurrentDrawState()->Unknown0[0] & ~0x3C0) | 0xC0;
     CurrentDrawState()->UnknownC &= 0xC0000000;
     if (Unknown6B90 == 0) {
-        func_0037D968();
+        UpdateViewMatrices();
     }
     unsigned long* start = VifPtr;
     MEM_fill(D_004A5B84, 0, 0x30);

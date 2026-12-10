@@ -328,11 +328,11 @@ void cRider::reactToCollision(const tCollideInfo& collide, eSurfaceType surface)
                         float speed = ~Velocity;
                         unsigned int r;
                         if (height < 60.0f) {
-                            r = speed > kHighSpeedCollideThresh ? 99 : AIrand() % 3;
+                            r = speed > kHighSpeedCollideThresh ? 99 : _AIrand() % 3;
                         } else if (speed > kHighSpeedCollideThresh) {
-                            r = AIrand() % 6;
+                            r = _AIrand() % 6;
                         } else {
-                            r = AIrand() % 3;
+                            r = _AIrand() % 3;
                         }
                         if (r == 99) {
                             anim = 0x156;
@@ -348,7 +348,7 @@ void cRider::reactToCollision(const tCollideInfo& collide, eSurfaceType surface)
                             anim = 0x159;
                         }
                     } else {
-                        anim = (AIrand() & 1) ? 0x155 : 0x154;
+                        anim = (_AIrand() & 1) ? 0x155 : 0x154;
                     }
                 }
             } else if (EA::Math::fAbs(side) < EA::Math::fAbs(up) && EA::Math::fAbs(front) < EA::Math::fAbs(up)) {
@@ -371,11 +371,11 @@ void cRider::reactToCollision(const tCollideInfo& collide, eSurfaceType surface)
                         float speed = ~Velocity;
                         unsigned int r;
                         if (height < 60.0f) {
-                            r = speed > kHighSpeedCollideThresh ? 99 : AIrand() % 3;
+                            r = speed > kHighSpeedCollideThresh ? 99 : _AIrand() % 3;
                         } else if (speed > kHighSpeedCollideThresh) {
-                            r = AIrand() % 6;
+                            r = _AIrand() % 6;
                         } else {
-                            r = AIrand() % 3;
+                            r = _AIrand() % 3;
                         }
                         if (r == 99) {
                             anim = 0x14C;
@@ -391,7 +391,7 @@ void cRider::reactToCollision(const tCollideInfo& collide, eSurfaceType surface)
                             anim = 0x150;
                         }
                     } else {
-                        anim = (AIrand() & 1) ? 0x14B : 0x14A;
+                        anim = (_AIrand() & 1) ? 0x14B : 0x14A;
                     }
                 }
             } else if (!(EA::Math::fAbs(side) < EA::Math::fAbs(up) && EA::Math::fAbs(front) < EA::Math::fAbs(up))) {
@@ -817,9 +817,9 @@ void cRider::doOpponentCollision(cRider* opponent, float impulse, t4Vector& dire
             if (dy < 0.0f) {
                 unsigned int pick;
                 if (~Velocity > kHighSpeedCollideThresh) {
-                    pick = AIrand() % 6;
+                    pick = _AIrand() % 6;
                 } else {
-                    pick = AIrand() % 3;
+                    pick = _AIrand() % 3;
                 }
                 if (pick == 0) {
                     anim = kAID_WH_GrndFromFront2FwdFaceUp;
@@ -833,7 +833,7 @@ void cRider::doOpponentCollision(cRider* opponent, float impulse, t4Vector& dire
                     anim = kAID_WH_GrndFromFront2RollBwd;
                 }
             } else {
-                anim = (AIrand() & 1) == 0 ? kAID_WH_GrndFromBack2RollFwd : kAID_WH_GrndFromBack2FwdFaceDown;
+                anim = (_AIrand() & 1) == 0 ? kAID_WH_GrndFromBack2RollFwd : kAID_WH_GrndFromBack2FwdFaceDown;
             }
         } else if (EA::Math::fAbs(dx) < EA::Math::fAbs(dz) && EA::Math::fAbs(dy) < EA::Math::fAbs(dz)) {
             anim = kAID_WH_GrndFromBack2FwdFaceDown;
@@ -887,11 +887,11 @@ void cRider::doBump(const tCollideInfo& collide, bool playSound)
         if (collide.Vel < 1111.1111f && ~Velocity > 1388.8889f && getMotionState() != MS_Railslide) {
             if (EA::Math::fAbs(SpinAngVel) < 6.2831855f) {
                 if (SpinAngVel < 0.0f) {
-                    SpinAngVel += static_cast<int>(AIrand() % 3) * -3.1415927f;
+                    SpinAngVel += static_cast<int>(_AIrand() % 3) * -3.1415927f;
                 } else if (SpinAngVel > 0.0f) {
-                    SpinAngVel += static_cast<int>(AIrand() % 3) * 3.1415927f;
+                    SpinAngVel += static_cast<int>(_AIrand() % 3) * 3.1415927f;
                 } else {
-                    SpinAngVel += (static_cast<int>(AIrand() % 5) - 2) * 3.1415927f;
+                    SpinAngVel += (static_cast<int>(_AIrand() % 5) - 2) * 3.1415927f;
                 }
             }
             RiderAnim->play(side < 0.0f ? kAID_BumpHardFromTS : kAID_BumpHardFromHS, false, -1.0f);

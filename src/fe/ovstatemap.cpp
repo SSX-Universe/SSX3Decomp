@@ -435,7 +435,7 @@ void cUITemplate_MAP::setupMenus()
                             sprintf(string, stringformat, race->getLocationName(location.location));
                             text->setUnicodeString(string);
                         } else {
-                            text->setUnicodeString(func_001FD190(location.gameEvent));
+                            text->setUnicodeString(getPeakEventName(location.gameEvent));
                         }
                         text->setMiscData(index);
                     }
@@ -1909,7 +1909,7 @@ void cUITemplate_MAP::setupPeakGoals()
                 sprintf(event, format, race->getLocationName(location.location),
                         SSXApp->FELocale->getStringByHash(GetHashValue32("kT_cmnRaceCaps")));
             } else {
-                strcpy(event, func_001FD190(location.gameEvent));
+                strcpy(event, getPeakEventName(location.gameEvent));
             }
             sprintf(check, "SPG_Event%dcheck", i);
             char box[24];
@@ -1961,7 +1961,7 @@ void cUITemplate_MAP::setupPeakGoals()
                 strcpy(format, "%S Jam");
                 sprintf(event, format, race->getLocationName(location.location));
             } else {
-                strcpy(event, func_001FD190(location.gameEvent));
+                strcpy(event, getPeakEventName(location.gameEvent));
             }
             char check[24];
             sprintf(check, "SPG_Event%dcheck", i);
@@ -3007,14 +3007,14 @@ void cUITemplate_MAP::setupLocationInfo()
         cUIText* value = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("SE_Data2")));
         if (mSelectedEvent == kMAPEVENT_RACE) {
             label->setUnicodeStringByID(GetHashValue32("kT_CMNTopTime"));
-            int best = score->func_001550E8(0, location.location, location.gameEvent);
+            int best = score->getHighScore(0, location.location, location.gameEvent);
             value->setAsciiString(func_0020A1A8(best));
             if (best == 0) {
                 value->setAsciiString("-");
             }
         } else {
             label->setUnicodeStringByID(GetHashValue32("kT_CMNTopScore"));
-            int best = score->func_001550E8(0, location.location, location.gameEvent);
+            int best = score->getHighScore(0, location.location, location.gameEvent);
             char string[32];
             sprintf(string, "%d", best);
             value->setAsciiString(string);

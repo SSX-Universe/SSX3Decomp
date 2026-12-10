@@ -15,13 +15,13 @@ public:
     virtual void onCreateScreen();
     virtual void onWidgetEvent(cUIThing* widget, unsigned int event);
     // Unnamed; see docs/unnamed_symbols.md.
-    void func_00190A08();
-    void func_00190CD8();
+    void setupBioScreen();
+    void setupCharPics();
     void fillDNAInfo();
     void fillFavesInfo();
     void fillQnAInfo();
     // Fills the biography text.
-    void func_00191228();
+    void fillBioInfo();
 
     /* 0x48 */ int mCharID;
     /* 0x4C */ int mScreen;

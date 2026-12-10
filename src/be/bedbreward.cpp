@@ -350,7 +350,7 @@ void cBERewardDB::init(bool bAsync)
         initRewards(data);
         mRewardFileIndex = -1;
     } else {
-        mRewardFileIndex = SSXApp->m_pAptFE->mBoltFiles.func_0019DA10(0, gRewardsFileName, 10, bAsync, 0);
+        mRewardFileIndex = SSXApp->m_pAptFE->mBoltFiles.requestFile(0, gRewardsFileName, 10, bAsync, 0);
     }
 }
 #endif
@@ -361,8 +361,8 @@ void cBERewardDB::purge()
 {
     if (mRewardFileIndex >= 0) {
         tUnknownBoltFileManager* files = &SSXApp->m_pAptFE->mBoltFiles;
-        files->func_0019DC20(0, mRewardFileIndex);
-        files->func_0019D4B8(0, mRewardFileIndex);
+        files->releaseFile(0, mRewardFileIndex);
+        files->freeSlot(0, mRewardFileIndex);
     }
     if (mpRewardsFile) {
         delete[] mpRewardsFile;
@@ -391,15 +391,15 @@ void cBERewardDB::purge()
 
 INCLUDE_RODATA("be/bedbreward", D_0045AB78);
 
-INCLUDE_ASM("be/bedbreward", func_0015AEC0__11cBERewardDB);
+INCLUDE_ASM("be/bedbreward", update__11cBERewardDB);
 #ifdef SKIP_ASM
-void cBERewardDB::func_0015AEC0()
+void cBERewardDB::update()
 {
     if (mRewardFileIndex >= 0) {
         tUnknownBoltFileManager* files = &SSXApp->m_pAptFE->mBoltFiles;
-        if (files->func_0019E238(0, mRewardFileIndex)) {
-            initRewards((char*)files->func_0019E330(0, mRewardFileIndex));
-            files->func_0019DC20(0, mRewardFileIndex);
+        if (files->isLoaded(0, mRewardFileIndex)) {
+            initRewards((char*)files->takeData(0, mRewardFileIndex));
+            files->releaseFile(0, mRewardFileIndex);
             mRewardFileIndex = -1;
         }
     }

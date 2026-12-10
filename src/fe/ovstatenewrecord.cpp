@@ -62,7 +62,7 @@ void cOVState_TOPTIMES::onCreateScreen()
     case 9:
     case 10:
     case 11:
-        strcpy(title, func_001FD190(event));
+        strcpy(title, getPeakEventName(event));
         break;
     case 5:
         strcpy(format, "%S - Jam");
@@ -119,16 +119,16 @@ void cOVState_TOPTIMES::onCreateScreen()
     for (int i = 1; i < 6; i++) {
         sprintf(name, "name0%d", i);
         cUIText* text = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32(name)));
-        text->setAsciiString(score->func_00155208(i - 1));
+        text->setAsciiString(score->getCurrentHighScoreUserName(i - 1));
         sprintf(name, "with0%d", i);
         text = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32(name)));
-        text->setAsciiString(score->func_00155190(i - 1));
+        text->setAsciiString(score->getCurrentHighScoreCharName(i - 1));
         sprintf(name, "time0%d", i);
         text = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32(name)));
         if (isTime == true) {
-            sprintf(value, func_0020A1A8(score->func_00155130(i - 1)));
+            sprintf(value, func_0020A1A8(score->getCurrentHighScore(i - 1)));
         } else {
-            sprintf(value, "%d", score->func_00155130(i - 1));
+            sprintf(value, "%d", score->getCurrentHighScore(i - 1));
         }
         text->setAsciiString(value);
     }

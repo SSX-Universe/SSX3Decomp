@@ -972,7 +972,7 @@ tGameAnimDataID cAIAnimEventMap::mapAIDToGAD(tAIAnimID anim, unsigned int filter
             total += AnimProbVar[i].Prob;
         }
     }
-    int pick = AIrand() % total;
+    int pick = _AIrand() % total;
     for (int i = start; i < end; i++) {
         if ((AnimProbVar[i].Filter & filter) == filter) {
             pick -= AnimProbVar[i].Prob;

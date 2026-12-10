@@ -481,7 +481,7 @@ public:
     /* 0xB0 */ int UnknownB0; // the challenge race's seed (the debug lobby shows it)
     /* 0xB4 */ bool UnknownB4; // this machine hosts the challenge race
     /* 0xB8 */ tUnknownPlayerStats UnknownB8; // this player's record
-    /* 0xCC */ tUnknownPlayerStats UnknownCC; // the challenged player's record (func_001AFA60)
+    /* 0xCC */ tUnknownPlayerStats UnknownCC; // the challenged player's record (fillPlayerInfo)
     /* 0xE0 */ float mRequestTimeout; // seconds (func_0025B608)
     /* 0xE4 */ float UnknownE4; // counts down by the frame time (func_0025AC50)
     /* 0xE8 */ cBXString UnknownE8;

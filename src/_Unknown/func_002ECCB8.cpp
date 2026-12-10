@@ -26,21 +26,21 @@ void cBoltOnFXInterface::func_002ECCB8()
     cBEProfileLib* career = 0;
     int charID = -1;
     if (mRider) {
-        career = bolts->func_0014AD50(mRider->getAIIndex());
+        career = bolts->getCareer(mRider->getAIIndex());
         charID = mRider->getCheatIdentity();
         if (charID < 10) {
             charID = mRider->getIdentity();
         }
     } else if (mFERider) {
         cUIState* state = SSXApp->getAptFE()->getUI()->getStateStack()->getCurrentState();
-        career = bolts->func_0014AD28(state->getUserNum(), mFERider->mCharID);
+        career = bolts->getCareer(state->getUserNum(), mFERider->mCharID);
         charID = mFERider->mCharID;
     }
-    cUnknownBoltDB* db = cBEBoltInterface::func_0014BDB8();
+    cUnknownBoltDB* db = cBEBoltInterface::getBoltDB();
     int count;
     tUnknownBoltOnSlot* slots = mSlots;
-    count = db->func_0014D988(charID);
-    tUnknownCharBolt* bolt = db->func_0014D998(charID);
+    count = db->getNumCharBolts(charID);
+    tUnknownCharBolt* bolt = db->getCharBolts(charID);
     for (int i = 0; i < count; i++, bolt++) {
         int kind = bolt->Unknown11;
         if (kind == -1) {

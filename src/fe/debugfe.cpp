@@ -574,7 +574,7 @@ INCLUDE_ASM("fe/debugfe", update__16cDebugMenuScreen);
 void cDebugMenuScreen::update()
 {
     if (SSXApp->getInput(0)->getState(kIS_FEAdvance)) {
-        func_0017D0A8();
+        connectNetworkGame();
         if (SelectedItem == 14) {
             SSXApp->UseRealFE = true;
             SSXApp->setNextModule(new ("cPreFELoadScreen", 0x100, 0) cPreFELoadScreen);
@@ -1092,9 +1092,9 @@ void cDebugMenuScreen::setGamePath(int path)
 }
 #endif
 
-INCLUDE_ASM("fe/debugfe", func_0017D0A8__16cDebugMenuScreen);
+INCLUDE_ASM("fe/debugfe", connectNetworkGame__16cDebugMenuScreen);
 #ifdef SKIP_ASM
-void cDebugMenuScreen::func_0017D0A8()
+void cDebugMenuScreen::connectNetworkGame()
 {
     cBENetworkInterface* network = static_cast<cBENetworkInterface*>(SSXApp->BE->getInterface(kInt_Network));
     if (network->getIsNetworkGame()) {

@@ -113,8 +113,8 @@ INCLUDE_ASM("fe/festatenetaccount", onUpdate__11cFEStateNet);
 #ifdef SKIP_ASM
 void cFEStateNet::onUpdate()
 {
-    func_001AAB68();
-    func_001AA9B0();
+    updateNotifyHints();
+    blinkNotifyHints();
     cUIState::onUpdate();
     cFEStateNet::handleEvent(0x114, 0);
 }
@@ -176,36 +176,36 @@ void cFEStateNet::onWidgetEvent(cUIThing* widget, unsigned int event)
     if (widget && event == cUIState::kONOPTION) {
         cFEStateNetHelpPopup* help = new ("cFEStateNetHelpPopup", 0x100, 0) cFEStateNetHelpPopup(mpEngine, this);
         help->mbReferEventsToParent = 1;
-        func_001DE868(help);
+        setupHelp(help);
         mpEngine->getStateStack()->pushPopup(help);
     }
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetaccount", func_001A89B0__11cFEStateNetP8cUIState);
+INCLUDE_ASM("fe/festatenetaccount", checkConnection__11cFEStateNetP8cUIState);
 #ifdef SKIP_ASM
 // While online, a screen pushed after the connection dropped is deleted and the popup shown instead.
-cUIState* cFEStateNet::func_001A89B0(cUIState* state)
+cUIState* cFEStateNet::checkConnection(cUIState* state)
 {
     int name = state->getHashName();
     if (Unknown6A8 && name != 0x31 && name != 0x33 && name != 0x4D && name != 0x4E
         && LobbyMan::mLobbyMan->Unknown00 == 0) {
         delete state;
-        func_001A9930();
+        showConnectionLost();
         return 0;
     }
     return state;
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetaccount", func_001A8A40__11cFEStateNetP8cUIState);
+INCLUDE_ASM("fe/festatenetaccount", gotoState__11cFEStateNetP8cUIState);
 #ifdef SKIP_ASM
-bool cFEStateNet::func_001A8A40(cUIState* popup)
+bool cFEStateNet::gotoState(cUIState* popup)
 {
     if (mpParentState) {
-        return static_cast<cFEStateNet*>(mpParentState)->func_001A8A40(popup);
+        return static_cast<cFEStateNet*>(mpParentState)->gotoState(popup);
     }
-    cUIState* next = func_001A89B0(popup);
+    cUIState* next = checkConnection(popup);
     if (next) {
         int frame = mpScreen->getFrameByLabel(GetHashValue32("TransitionOut"));
         if (frame != 0xFFFF) {
@@ -218,10 +218,10 @@ bool cFEStateNet::func_001A8A40(cUIState* popup)
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetaccount", func_001A8AE8__11cFEStateNetPQ26online5Event);
+INCLUDE_ASM("fe/festatenetaccount", queueEvent__11cFEStateNetPQ26online5Event);
 #ifdef SKIP_ASM
 // Keeps a copy of an event until the screen can process it.
-void cFEStateNet::func_001A8AE8(online::Event* event)
+void cFEStateNet::queueEvent(online::Event* event)
 {
     if (event) {
         online::Event* copy = event->clone();
@@ -245,9 +245,9 @@ int cFEStateNet::handleEvent(int event, void* data)
             }
             if (func_001DE8A8()) {
                 if (static_cast<unsigned int>(event - 0x115) < 2) {
-                    func_001A8E40(static_cast<online::Event*>(data)->Type, data);
+                    onNetEvent(static_cast<online::Event*>(data)->Type, data);
                 } else {
-                    func_001A8E40(0x115, 0);
+                    onNetEvent(0x115, 0);
                 }
                 Unknown6B4 = 0;
             } else {
@@ -256,7 +256,7 @@ int cFEStateNet::handleEvent(int event, void* data)
             return 1;
         }
         if (event != 0x114) {
-            func_001A8AE8(static_cast<online::Event*>(data));
+            queueEvent(static_cast<online::Event*>(data));
         }
         if (!Unknown6C8.empty()) {
             if (!func_001DE8A8()) {
@@ -271,7 +271,7 @@ int cFEStateNet::handleEvent(int event, void* data)
             while (!Unknown6C8.empty()) {
                 const online::Event* next = Unknown6C8.front();
                 Unknown6C8.pop_front();
-                func_001A8E40(next->Type, const_cast<online::Event*>(next));
+                onNetEvent(next->Type, const_cast<online::Event*>(next));
                 switch (next->Type) {
                 case 0xEC:
                     cAudioInterface::bxAudio()->MenuSound(keMenuSoundType_FEChallenge);
@@ -280,18 +280,18 @@ int cFEStateNet::handleEvent(int event, void* data)
                 case 0xF1:
                 case 0x112:
                 case 0x113:
-                    func_001AAB68();
+                    updateNotifyHints();
                     break;
                 case 0x109:
                     cAudioInterface::bxAudio()->MenuSound(keMenuSoundType_FEMail);
-                    func_001AAB68();
+                    updateNotifyHints();
                     break;
                 }
                 delete next;
             }
         }
     } else {
-        func_001A8E40(event, data);
+        onNetEvent(event, data);
     }
     return 0;
 }
@@ -299,30 +299,30 @@ int cFEStateNet::handleEvent(int event, void* data)
 
 INCLUDE_RODATA("fe/festatenetaccount", D_00461B30);
 
-INCLUDE_ASM("fe/festatenetaccount", func_001A8E40__11cFEStateNetiPv);
+INCLUDE_ASM("fe/festatenetaccount", onNetEvent__11cFEStateNetiPv);
 #ifdef SKIP_ASM
-int cFEStateNet::func_001A8E40(int event, void* data)
+int cFEStateNet::onNetEvent(int event, void* data)
 {
     switch (event) {
     case 0x115:
     case 0x116:
-        func_001A9930();
+        showConnectionLost();
         break;
     case 0xDC:
         if (!LobbyMan::mLobbyMan->func_0025DA90()) {
-            func_001A8A40(new ("cFEStateLobbyMenu", 0, 0) cFEStateLobbyMenu(mpEngine));
+            gotoState(new ("cFEStateLobbyMenu", 0, 0) cFEStateLobbyMenu(mpEngine));
         }
         break;
     case 0xEF:
-        func_001A8A40(new ("cFEStateOnlineMainMenu", 0, 0) cFEStateOnlineMainMenu(mpEngine));
+        gotoState(new ("cFEStateOnlineMainMenu", 0, 0) cFEStateOnlineMainMenu(mpEngine));
         break;
     case 0x102:
         if (static_cast<tUnknownNetErrorReply*>(data)->Unknown08 == 'time') {
-            func_001A8F98();
+            showNetInterrupted();
         } else {
             cScreenPopup* popup = createPopup();
             func_001A9CC0(popup, this, data);
-            func_001A9BC0(popup);
+            showPopup(popup);
         }
         break;
     case 0xDD:
@@ -338,9 +338,9 @@ int cFEStateNet::func_001A8E40(int event, void* data)
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetaccount", func_001A8F98__11cFEStateNet);
+INCLUDE_ASM("fe/festatenetaccount", showNetInterrupted__11cFEStateNet);
 #ifdef SKIP_ASM
-void cFEStateNet::func_001A8F98()
+void cFEStateNet::showNetInterrupted()
 {
     cScreenPopup* popup = createPopup();
     popup->info.setPopupType(1);
@@ -348,7 +348,7 @@ void cFEStateNet::func_001A8F98()
     popup->info.setPopupMessage(GetHashValue32("kT_POPUPCMNNetInterrupted"));
     popup->info.miMiscData = 0x83E;
     popup->info.setLayerOffset(6);
-    func_001A9BC0(popup);
+    showPopup(popup);
     if (!BuddyMan::mBuddyMan) {
         BuddyMan::func_00260F80();
     }
@@ -364,42 +364,42 @@ void cFEStateNet::func_001A8F98()
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetaccount", func_001A9090__11cFEStateNetP7cUITextPCcT2bii);
+INCLUDE_ASM("fe/festatenetaccount", openKeyboard__11cFEStateNetP7cUITextPCcT2bii);
 #ifdef SKIP_ASM
-void cFEStateNet::func_001A9090(cUIText* target, const char* title, const char* input, bool password, int miscData,
+void cFEStateNet::openKeyboard(cUIText* target, const char* title, const char* input, bool password, int miscData,
                                 int maxChars)
 {
-    func_001A91B0(target, password, miscData, maxChars);
+    openKeyboard(target, password, miscData, maxChars);
     static_cast<cKeyboardPopup*>(Unknown69C)->setStatic(title);
     static_cast<cKeyboardPopup*>(Unknown69C)->setInputText(input);
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetaccount", func_001A90F0__11cFEStateNetP7cUITextPCUsPCcbii);
+INCLUDE_ASM("fe/festatenetaccount", openKeyboard__11cFEStateNetP7cUITextPCUsPCcbii);
 #ifdef SKIP_ASM
-void cFEStateNet::func_001A90F0(cUIText* target, const unsigned short* title, const char* input, bool password, int miscData,
+void cFEStateNet::openKeyboard(cUIText* target, const unsigned short* title, const char* input, bool password, int miscData,
                                 int maxChars)
 {
-    func_001A91B0(target, password, miscData, maxChars);
+    openKeyboard(target, password, miscData, maxChars);
     static_cast<cKeyboardPopup*>(Unknown69C)->setStatic(title);
     static_cast<cKeyboardPopup*>(Unknown69C)->setInputText(input);
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetaccount", func_001A9150__11cFEStateNetP7cUITextUiPCcbii);
+INCLUDE_ASM("fe/festatenetaccount", openKeyboard__11cFEStateNetP7cUITextUiPCcbii);
 #ifdef SKIP_ASM
-void cFEStateNet::func_001A9150(cUIText* target, unsigned int titleID, const char* input, bool password, int miscData,
+void cFEStateNet::openKeyboard(cUIText* target, unsigned int titleID, const char* input, bool password, int miscData,
                                 int maxChars)
 {
-    func_001A91B0(target, password, miscData, maxChars);
+    openKeyboard(target, password, miscData, maxChars);
     static_cast<cKeyboardPopup*>(Unknown69C)->setStatic(titleID);
     static_cast<cKeyboardPopup*>(Unknown69C)->setInputText(input);
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetaccount", func_001A91B0__11cFEStateNetP7cUITextbii);
+INCLUDE_ASM("fe/festatenetaccount", openKeyboard__11cFEStateNetP7cUITextbii);
 #ifdef SKIP_ASM
-void cFEStateNet::func_001A91B0(cUIText* target, bool password, int miscData, int maxChars)
+void cFEStateNet::openKeyboard(cUIText* target, bool password, int miscData, int maxChars)
 {
     cKeyboardPopup* keyboard = new ("cKeyboardPopup", 0x100, 0) cKeyboardPopup(mpEngine, this, password, 0xF);
     Unknown69C = keyboard;
@@ -417,7 +417,7 @@ void cFEStateNet::func_001A9268(cUIState* state, unsigned int event)
 {
     if (event == 0xF) {
         func_001A93D0(state, 0xF);
-        func_001A8A40(new ("cFEStateOnlineCharacterSelect", 0x100, 0) cFEStateOnlineCharacterSelect(mpEngine));
+        gotoState(new ("cFEStateOnlineCharacterSelect", 0x100, 0) cFEStateOnlineCharacterSelect(mpEngine));
     } else {
         func_001A93D0(state, event);
     }
@@ -488,7 +488,7 @@ void cFEStateNet::func_001A9438(cUIState* state, unsigned int event)
 {
     if (event == 0x16) {
         updateSkip();
-        func_001A8A40(new ("cFEStateLogin MemoryCard", 0, 0) cFEStateLogin(mpEngine));
+        gotoState(new ("cFEStateLogin MemoryCard", 0, 0) cFEStateLogin(mpEngine));
         func_001A93D0(state, 0x16);
     } else {
         func_001A93D0(state, event);
@@ -535,7 +535,7 @@ void cFEStateNet::func_001A9578(cUIState* state, unsigned int event)
         } else {
             next = new ("cFEStateOnlineMainMenu", 0, 0) cFEStateOnlineMainMenu(mpEngine);
         }
-        func_001A8A40(next);
+        gotoState(next);
     } else {
         func_001A93D0(state, event);
     }
@@ -562,7 +562,7 @@ void cFEStateNet::func_001A9668(cUIState* state, unsigned int event)
         mpEngine->getStateStack()->func_0039F698();
         Unknown58 = 1;
         mpEngine->getStateStack()->getCurrentState()->setPendingDelete(true);
-        func_001A8A40(new ("cFEStateLogin", 0, 0) cFEStateLogin(mpEngine));
+        gotoState(new ("cFEStateLogin", 0, 0) cFEStateLogin(mpEngine));
         Unknown6AC = 0;
     } else {
         func_001A93D0(state, event);
@@ -580,7 +580,7 @@ void cFEStateNet::func_001A9710(cUIState* state, unsigned int event)
         mpEngine->getStateStack()->func_0039F698();
         Unknown58 = 1;
         mpEngine->getStateStack()->getCurrentState()->setPendingDelete(true);
-        func_001A8A40(new ("cFEStateNetConfig", 0, 0) cFEStateNetConfig(mpEngine));
+        gotoState(new ("cFEStateNetConfig", 0, 0) cFEStateNetConfig(mpEngine));
         Unknown6AC = 0;
     } else {
         func_001A93D0(state, event);
@@ -647,9 +647,9 @@ const char* cFEStateNet::func_001A98B0()
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetaccount", func_001A98B8__11cFEStateNetPCc);
+INCLUDE_ASM("fe/festatenetaccount", maskPassword__11cFEStateNetPCc);
 #ifdef SKIP_ASM
-void cFEStateNet::func_001A98B8(const char* text)
+void cFEStateNet::maskPassword(const char* text)
 {
     int length = strlen(text);
     for (int i = 0; i < length && i < 0x3F; i++) {
@@ -663,10 +663,10 @@ void cFEStateNet::func_001A98B8(const char* text)
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetaccount", func_001A9930__11cFEStateNet);
+INCLUDE_ASM("fe/festatenetaccount", showConnectionLost__11cFEStateNet);
 #ifdef SKIP_ASM
 // Drops back and shows the connection-lost popup, once.
-void cFEStateNet::func_001A9930()
+void cFEStateNet::showConnectionLost()
 {
     if (!Unknown6AC) {
         Unknown6AC = 1;
@@ -684,15 +684,15 @@ void cFEStateNet::func_001A9930()
             popup->info.miMiscData = 0x83D;
             popup->info.setPopupMessage(GetHashValue32("kT_POPUPCMNDisconnected"));
         }
-        func_001A9BC0(popup);
+        showPopup(popup);
     }
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetaccount", func_001A9A18__11cFEStateNetP10cUIListBoxi);
+INCLUDE_ASM("fe/festatenetaccount", fillYesNoList__11cFEStateNetP10cUIListBoxi);
 #ifdef SKIP_ASM
 // Fills a yes/no list box.
-void cFEStateNet::func_001A9A18(cUIListBox* list, int no)
+void cFEStateNet::fillYesNoList(cUIListBox* list, int no)
 {
     list->mAttr.mOrientation = 0;
     list->mAttr.mWrap = 1;
@@ -703,10 +703,10 @@ void cFEStateNet::func_001A9A18(cUIListBox* list, int no)
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetaccount", func_001A9AB8__11cFEStateNetP10cUIListBoxi);
+INCLUDE_ASM("fe/festatenetaccount", fillOnOffList__11cFEStateNetP10cUIListBoxi);
 #ifdef SKIP_ASM
 // Fills an on/off list box.
-void cFEStateNet::func_001A9AB8(cUIListBox* list, int off)
+void cFEStateNet::fillOnOffList(cUIListBox* list, int off)
 {
     list->mAttr.mOrientation = 0;
     list->mAttr.mWrap = 1;
@@ -717,9 +717,9 @@ void cFEStateNet::func_001A9AB8(cUIListBox* list, int off)
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetaccount", func_001A9B58__11cFEStateNet);
+INCLUDE_ASM("fe/festatenetaccount", openMessenger__11cFEStateNet);
 #ifdef SKIP_ASM
-void cFEStateNet::func_001A9B58()
+void cFEStateNet::openMessenger()
 {
     cFEStateNetMessenger* messenger = new ("cFEStateNetMessenger", 0x100, 0) cFEStateNetMessenger(mpEngine, this);
     messenger->miMiscData = 0x833;
@@ -727,9 +727,9 @@ void cFEStateNet::func_001A9B58()
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetaccount", func_001A9BC0__11cFEStateNetP12cScreenPopup);
+INCLUDE_ASM("fe/festatenetaccount", showPopup__11cFEStateNetP12cScreenPopup);
 #ifdef SKIP_ASM
-void cFEStateNet::func_001A9BC0(cScreenPopup* popup)
+void cFEStateNet::showPopup(cScreenPopup* popup)
 {
     cUIState* top = mpScreen->getEngine()->getStateStack()->func_0039FAE8();
     if (popup->mbShowing == 0) {
@@ -1087,10 +1087,10 @@ void cFEStateNet::func_001A9CC0(cScreenPopup*& popup, cUIState* state, void* dat
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetaccount", func_001AA9B0__11cFEStateNet);
+INCLUDE_ASM("fe/festatenetaccount", blinkNotifyHints__11cFEStateNet);
 #ifdef SKIP_ASM
 // Blinks the challenge and message hints: off for the first 31 frames of every 60.
-void cFEStateNet::func_001AA9B0()
+void cFEStateNet::blinkNotifyHints()
 {
     unsigned int frame = cAppMan::TheAppMan->TimerTick;
     cUIThing* icon = mpScreen->getObjectByHashName(GetHashValue32("IconChallengeHint"));
@@ -1119,10 +1119,10 @@ void cFEStateNet::func_001AA9B0()
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetaccount", func_001AAB68__11cFEStateNet);
+INCLUDE_ASM("fe/festatenetaccount", updateNotifyHints__11cFEStateNet);
 #ifdef SKIP_ASM
 // Once a second, notes when messages or challenges are waiting and shows the number of messages.
-void cFEStateNet::func_001AAB68()
+void cFEStateNet::updateNotifyHints()
 {
     if (mpScreen && func_001DE870()) {
         int frame = cAppMan::TheAppMan->TimerTick;
@@ -1161,10 +1161,10 @@ void cFEStateNet::func_001AAB68()
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetaccount", func_001AAD50__FP9cUIScreenii);
+INCLUDE_ASM("fe/festatenetaccount", showConnectionQuality__FP9cUIScreenii);
 #ifdef SKIP_ASM
 // Colours the "quality<n><a-e>" bars of row no and shows as many as the ping allows.
-void func_001AAD50(cUIScreen* screen, int no, int ping)
+void showConnectionQuality(cUIScreen* screen, int no, int ping)
 {
     if (screen) {
         tARGB colour(1.0f, 0.22f, 0.54f, 0.1f);
@@ -1204,10 +1204,10 @@ void func_001AAD50(cUIScreen* screen, int no, int ping)
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetaccount", func_001AAF90__11cFEStateNetPC21tUnknownNetErrorReply);
+INCLUDE_ASM("fe/festatenetaccount", getErrorMessage__11cFEStateNetPC21tUnknownNetErrorReply);
 #ifdef SKIP_ASM
 // The message for an error event's four-character code.
-const unsigned short* cFEStateNet::func_001AAF90(const tUnknownNetErrorReply* reply)
+const unsigned short* cFEStateNet::getErrorMessage(const tUnknownNetErrorReply* reply)
 {
     unsigned int hash;
     switch (reply->Unknown08) {
@@ -1247,9 +1247,9 @@ const unsigned short* cFEStateNet::func_001AAF90(const tUnknownNetErrorReply* re
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetaccount", func_001AB108__11cFEStateNet);
+INCLUDE_ASM("fe/festatenetaccount", showWaitPlayerPopup__11cFEStateNet);
 #ifdef SKIP_ASM
-void cFEStateNet::func_001AB108()
+void cFEStateNet::showWaitPlayerPopup()
 {
     cScreenPopup* popup = createPopup();
     popup->info.setPopupType(0);
@@ -1259,7 +1259,7 @@ void cFEStateNet::func_001AB108()
     popup->info.mtMessage.Data = GetHashValue32("kT_OVRCMNWaitPlayer");
     popup->info.mtMessage.eType = 3;
     popup->info.setReceivePrevCommand(false);
-    func_001A9BC0(popup);
+    showPopup(popup);
 }
 #endif
 
@@ -1512,7 +1512,7 @@ void cFEStateNet::func_001AB178(int event)
         info.setPopupMessage(GetHashValue32("kT_POPUPCMNExitedChallenge"));
         break;
     }
-    func_001A9BC0(popup);
+    showPopup(popup);
 }
 #endif
 
@@ -1542,7 +1542,7 @@ void cFEStateNet::func_001AB288(int event)
         info.setPopupMessage(GetHashValue32("kT_POPUPCMNExitedChallenge"));
         break;
     }
-    func_001A9BC0(popup);
+    showPopup(popup);
 }
 #endif
 
@@ -1652,7 +1652,7 @@ void cFEStateNet::func_001AB478(cScreenPopup* popup, const char* name, int unkno
     }
     info->setDefaultOption(selected);
     info->mbCenterOptions = true;
-    func_001A9BC0(popup);
+    showPopup(popup);
 }
 #endif
 
@@ -1676,7 +1676,7 @@ void cFEStateNet::func_001ABB30(const char* name, cUIState* popup, unsigned int 
             = new ("cFEStateReadMessagePopup", 0x100, 0) cFEStateReadMessagePopup(mpEngine, this, name);
         mpScreen->getEngine()->getStateStack()->pushPopup(popup);
     } else {
-        func_001A9090(0, name, "", false, 2, 0x3F);
+        openKeyboard(0, name, "", false, 2, 0x3F);
         static_cast<cKeyboardPopup*>(Unknown69C)->meType = 0;
         static_cast<cKeyboardPopup*>(Unknown69C)->setIncludeKey(eKeyboard_SPACE, true,
                                                                 eKeyStateType_Both);
@@ -1758,9 +1758,9 @@ void cFEStateNet::func_001ABE58(const char* name, int* result)
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetaccount", func_001ABED8__11cFEStateNet);
+INCLUDE_ASM("fe/festatenetaccount", showMaxBuddiesPopup__11cFEStateNet);
 #ifdef SKIP_ASM
-void cFEStateNet::func_001ABED8()
+void cFEStateNet::showMaxBuddiesPopup()
 {
     cScreenPopup* popup = createPopup();
     popup->info.setPopupType(1);
@@ -1769,7 +1769,7 @@ void cFEStateNet::func_001ABED8()
     popup->info.mtMessage.eType = 3;
     popup->info.miMiscData = 0x845;
     popup->info.setLayerOffset(6);
-    func_001A9BC0(popup);
+    showPopup(popup);
 }
 #endif
 
@@ -1858,9 +1858,9 @@ void cFEUseExistingAccount::onWidgetCreate(cUIThing* widget)
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetaccount", func_001AC2B8__21cFEUseExistingAccount);
+INCLUDE_ASM("fe/festatenetaccount", validatePassword__21cFEUseExistingAccount);
 #ifdef SKIP_ASM
-bool cFEUseExistingAccount::func_001AC2B8()
+bool cFEUseExistingAccount::validatePassword()
 {
     if (strlen(LobbyMan::mLobbyMan->Unknown4C) == 0) {
         cScreenPopup* popup = createPopup();
@@ -1868,16 +1868,16 @@ bool cFEUseExistingAccount::func_001AC2B8()
         popup->info.setPopupMessage(GetHashValue32("kT_POPUP210PasswordMissing"));
         popup->info.setPopupOptionNames(0, GetHashValue32("kT_BTNOK"));
         popup->info.miMiscData = 0x80D;
-        func_001A9BC0(popup);
+        showPopup(popup);
         return false;
     }
     return true;
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetaccount", func_001AC360__21cFEUseExistingAccount);
+INCLUDE_ASM("fe/festatenetaccount", validateAccountName__21cFEUseExistingAccount);
 #ifdef SKIP_ASM
-bool cFEUseExistingAccount::func_001AC360()
+bool cFEUseExistingAccount::validateAccountName()
 {
     if (strlen(LobbyMan::mLobbyMan->Unknown48) == 0) {
         cScreenPopup* popup = createPopup();
@@ -1885,21 +1885,21 @@ bool cFEUseExistingAccount::func_001AC360()
         popup->info.setPopupMessage(GetHashValue32("kT_POPUP210AccountNameMissing"));
         popup->info.setPopupOptionNames(0, GetHashValue32("kT_BTNOK"));
         popup->info.miMiscData = 0x80D;
-        func_001A9BC0(popup);
+        showPopup(popup);
         return false;
     }
     return true;
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetaccount", func_001AC408__21cFEUseExistingAccount);
+INCLUDE_ASM("fe/festatenetaccount", validateFields__21cFEUseExistingAccount);
 #ifdef SKIP_ASM
-long cFEUseExistingAccount::func_001AC408()
+long cFEUseExistingAccount::validateFields()
 {
-    int ok = func_001AC360();
+    int ok = validateAccountName();
     long result = 0;
     if (ok) {
-        int second = func_001AC2B8();
+        int second = validatePassword();
         result = 1;
         if (!second) {
             result = 0;
@@ -1909,9 +1909,9 @@ long cFEUseExistingAccount::func_001AC408()
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetaccount", func_001AC448__21cFEUseExistingAccount);
+INCLUDE_ASM("fe/festatenetaccount", validateEmail__21cFEUseExistingAccount);
 #ifdef SKIP_ASM
-bool cFEUseExistingAccount::func_001AC448()
+bool cFEUseExistingAccount::validateEmail()
 {
     if (Unknown6DC.length() == 0) {
         cScreenPopup* popup = createPopup();
@@ -1919,16 +1919,16 @@ bool cFEUseExistingAccount::func_001AC448()
         popup->info.setPopupMessage(GetHashValue32("kT_POPUP210EmailMissing"));
         popup->info.setPopupOptionNames(0, GetHashValue32("kT_BTNOK"));
         popup->info.miMiscData = 0x80D;
-        func_001A9BC0(popup);
+        showPopup(popup);
         return false;
     }
     return true;
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetaccount", func_001DE868__21cFEUseExistingAccountP8cUIState);
+INCLUDE_ASM("fe/festatenetaccount", setupHelp__21cFEUseExistingAccountP8cUIState);
 #ifdef SKIP_ASM
-void cFEUseExistingAccount::func_001DE868(cUIState* state)
+void cFEUseExistingAccount::setupHelp(cUIState* state)
 {
     cFEStateNetHelpPopup* popup = static_cast<cFEStateNetHelpPopup*>(state);
     popup->setNumHelpOptions(3);
@@ -2035,26 +2035,26 @@ void cFEUseExistingAccount::onWidgetEvent(cUIThing* widget, unsigned int event)
     case 5:
         switch (widget->mMiscData) {
         case 4:
-            if (func_001AC408()) {
+            if (validateFields()) {
                 cScreenPopup* popup = createPopup();
                 popup->info.setPopupType(1);
                 popup->info.setPopupMessage(GetHashValue32("kT_POPUP201Verify"));
                 popup->info.setPopupOptionNames(0, GetHashValue32("kT_BTNCancel"));
                 popup->info.miMiscData = 0x80E;
-                func_001A9BC0(popup);
+                showPopup(popup);
                 Unknown6D8 = 4;
                 LobbyMan::mLobbyMan->func_0025B6D8(0);
             }
             break;
         case 2:
-            if (func_001AC360()) {
+            if (validateAccountName()) {
                 cScreenPopup* popup = createPopup();
                 popup->info.setPopupType(0);
                 popup->info.mtMessage.Data = GetHashValue32("kT_POPUP204RequestPassword");
                 popup->info.mtMessage.eType = 3;
                 popup->info.setReceivePrevCommand(false);
                 popup->info.miMiscData = 0x812;
-                func_001A9BC0(popup);
+                showPopup(popup);
                 Unknown6D8 = 2;
                 LobbyMan::mLobbyMan->func_0025B6D8(0);
             }
@@ -2067,14 +2067,14 @@ void cFEUseExistingAccount::onWidgetEvent(cUIThing* widget, unsigned int event)
             popup->info.setPopupEntryBoxTitle(GetHashValue32("kT_210EmailAddress"));
             popup->info.setPopupOptionNames(0, GetHashValue32("kT_BTNOK"));
             popup->info.miMiscData = 0x80F;
-            func_001A9BC0(popup);
+            showPopup(popup);
             break;
         }
         case 0: {
             cUIThing* text = mpScreen->getObjectByHashName(GetHashValue32("EnterAccountName"));
             if (text) {
                 const char* input = LobbyMan::mLobbyMan->Unknown48;
-                func_001A9150(static_cast<cUIText*>(text), GetHashValue32("kT_204AccountName"),
+                openKeyboard(static_cast<cUIText*>(text), GetHashValue32("kT_204AccountName"),
                               input, false, 6, 0x10);
                 static_cast<cKeyboardPopup*>(Unknown69C)->mbDisableForFirst = true;
                 static_cast<cKeyboardPopup*>(Unknown69C)->setIncludeKey(eKeyboard_SPACE, true, eKeyStateType_Both);
@@ -2087,7 +2087,7 @@ void cFEUseExistingAccount::onWidgetEvent(cUIThing* widget, unsigned int event)
             cUIThing* text = mpScreen->getObjectByHashName(GetHashValue32("EnterPassword"));
             if (text) {
                 const char* input = LobbyMan::mLobbyMan->Unknown4C;
-                func_001A9150(static_cast<cUIText*>(text), GetHashValue32("kT_210Password"), input,
+                openKeyboard(static_cast<cUIText*>(text), GetHashValue32("kT_210Password"), input,
                               true, 7, 0x10);
                 static_cast<cKeyboardPopup*>(Unknown69C)->setIncludeKey(eKeyboard_APOS,
                                                                         false, eKeyStateType_Both);
@@ -2104,7 +2104,7 @@ void cFEUseExistingAccount::onWidgetEvent(cUIThing* widget, unsigned int event)
         break;
     }
     case 0xD:
-        func_001ACDD0();
+        onKeyboardDone();
         break;
     default:
         cFEStateNet::onWidgetEvent(widget, event);
@@ -2150,8 +2150,8 @@ void cFEUseExistingAccount::func_001AC9C0(cUIState* popup, unsigned int event)
         wait->info.setPopupMessage(GetHashValue32("kT_POPUP204RequestAccount"));
         wait->info.miMiscData = 0x810;
         wait->info.setReceivePrevCommand(false);
-        func_001A9BC0(wait);
-        if (func_001AC448()) {
+        showPopup(wait);
+        if (validateEmail()) {
             Unknown6D8 = 3;
             LobbyMan::mLobbyMan->func_0025B6D8(0);
         }
@@ -2195,7 +2195,7 @@ void cFEUseExistingAccount::func_001ACB48(cUIState* popup, unsigned int event)
     case 0x10:
         Unknown6D4 = 0;
         cFEStateNet::onPopupEvent(popup, event);
-        func_001A8A40(new ("cFEStateSelectPersona", 0, 0) cFEStateSelectPersona(mpEngine));
+        gotoState(new ("cFEStateSelectPersona", 0, 0) cFEStateSelectPersona(mpEngine));
         break;
     case 0x11:
         Unknown6D4 = 1;
@@ -2212,7 +2212,7 @@ void cFEUseExistingAccount::func_001ACB48(cUIState* popup, unsigned int event)
             save->info.mtMessage.eType = 3;
             save->info.setDefaultOption(0);
             save->info.setReceivePrevCommand(false);
-            func_001A9BC0(save);
+            showPopup(save);
         }
         Unknown6D4 = 0;
         cFEStateNet::onPopupEvent(popup, 0x16);
@@ -2240,7 +2240,7 @@ void cFEUseExistingAccount::func_001ACCD0(cUIState* popup, unsigned int event)
     }
     case 0x10:
     case 0x14:
-        func_001A8A40(new ("cFEStateSelectPersona", 0, 0) cFEStateSelectPersona(mpEngine));
+        gotoState(new ("cFEStateSelectPersona", 0, 0) cFEStateSelectPersona(mpEngine));
         break;
     default:
         cFEStateNet::onPopupEvent(popup, event);
@@ -2249,10 +2249,10 @@ void cFEUseExistingAccount::func_001ACCD0(cUIState* popup, unsigned int event)
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetaccount", func_001ACDD0__21cFEUseExistingAccount);
+INCLUDE_ASM("fe/festatenetaccount", onKeyboardDone__21cFEUseExistingAccount);
 #ifdef SKIP_ASM
 // The keyboard popup's result: stores the account name or the password.
-void cFEUseExistingAccount::func_001ACDD0()
+void cFEUseExistingAccount::onKeyboardDone()
 {
     cKeyboardPopup* keyboard = static_cast<cKeyboardPopup*>(Unknown69C);
     switch (keyboard->miMiscData) {
@@ -2273,7 +2273,7 @@ void cFEUseExistingAccount::func_001ACDD0()
     case 7: {
         const char* text = keyboard->mszEditString;
         if (mpScreen->getObjectByHashName(GetHashValue32("EnterPassword"))) {
-            func_001A98B8(text);
+            maskPassword(text);
             Unknown6A4->setAsciiString(Unknown05C);
         }
         LobbyMan::mLobbyMan->Unknown4C = text;
@@ -2283,9 +2283,9 @@ void cFEUseExistingAccount::func_001ACDD0()
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetaccount", func_001A8E40__21cFEUseExistingAccountiPv);
+INCLUDE_ASM("fe/festatenetaccount", onNetEvent__21cFEUseExistingAccountiPv);
 #ifdef SKIP_ASM
-int cFEUseExistingAccount::func_001A8E40(int event, void* data)
+int cFEUseExistingAccount::onNetEvent(int event, void* data)
 {
     switch (event) {
     case 0xC9:
@@ -2307,7 +2307,7 @@ int cFEUseExistingAccount::func_001A8E40(int event, void* data)
         popup->info.setPopupMessage(GetHashValue32("kT_POPUP204MailAccount"));
         popup->info.setPopupOptionNames(0, GetHashValue32("kT_BTNOK"));
         popup->info.miMiscData = 0x811;
-        func_001A9BC0(popup);
+        showPopup(popup);
         break;
     }
     case 0xD2: {
@@ -2316,7 +2316,7 @@ int cFEUseExistingAccount::func_001A8E40(int event, void* data)
         popup->info.setPopupMessage(GetHashValue32("kT_POPUP204MailPassword"));
         popup->info.setPopupOptionNames(0, GetHashValue32("kT_BTNOK"));
         popup->info.miMiscData = 0x813;
-        func_001A9BC0(popup);
+        showPopup(popup);
         break;
     }
     case 0xD4: {
@@ -2329,11 +2329,11 @@ int cFEUseExistingAccount::func_001A8E40(int event, void* data)
         save->info.mtMessage.eType = 3;
         save->info.setDefaultOption(0);
         save->info.setReceivePrevCommand(false);
-        func_001A9BC0(save);
+        showPopup(save);
         break;
     }
     default:
-        return cFEStateNet::func_001A8E40(event, data);
+        return cFEStateNet::onNetEvent(event, data);
     }
     return 0;
 }
@@ -2369,10 +2369,10 @@ void cFEStateSelectPersona::onUpdate()
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetaccount", func_001AD208__21cFEStateSelectPersonaPCc);
+INCLUDE_ASM("fe/festatenetaccount", submitPersona__21cFEStateSelectPersonaPCc);
 #ifdef SKIP_ASM
 // Submits a new persona name of at least three characters.
-void cFEStateSelectPersona::func_001AD208(const char* name)
+void cFEStateSelectPersona::submitPersona(const char* name)
 {
     if (static_cast<int>(strlen(name)) < 3) {
         cScreenPopup* popup = createPopup();
@@ -2380,7 +2380,7 @@ void cFEStateSelectPersona::func_001AD208(const char* name)
         popup->info.setPopupMessage(GetHashValue32("kT_POPUP220PersonaNameLength"));
         popup->info.setPopupOptionNames(0, GetHashValue32("kT_BTNOK"));
         popup->info.miMiscData = 0x814;
-        func_001A9BC0(popup);
+        showPopup(popup);
     } else {
         cScreenPopup* popup = createPopup();
         popup->info.setPopupType(0);
@@ -2388,7 +2388,7 @@ void cFEStateSelectPersona::func_001AD208(const char* name)
         popup->info.mtMessage.eType = 3;
         popup->info.miMiscData = 0x815;
         popup->info.setReceivePrevCommand(false);
-        func_001A9BC0(popup);
+        showPopup(popup);
         LobbyMan::mLobbyMan->func_0025D1B8(name);
     }
 }
@@ -2400,7 +2400,7 @@ void cFEStateSelectPersona::onWidgetCreate(cUIThing* widget)
 {
     LobbyMan* lobby = LobbyMan::mLobbyMan;
     if (widget->getHashName() == GetHashValue32("PersonaMenu")) {
-        func_001AD3E8(static_cast<cUIMenu*>(widget));
+        fillPersonaMenu(static_cast<cUIMenu*>(widget));
     } else if (widget->getHashName() == GetHashValue32("EditAccount")) {
         widget->setMiscData(-1);
     } else if (widget->getHashName() == GetHashValue32("TextAccountName")) {
@@ -2411,10 +2411,10 @@ void cFEStateSelectPersona::onWidgetCreate(cUIThing* widget)
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetaccount", func_001AD3E8__21cFEStateSelectPersonaP7cUIMenu);
+INCLUDE_ASM("fe/festatenetaccount", fillPersonaMenu__21cFEStateSelectPersonaP7cUIMenu);
 #ifdef SKIP_ASM
 // Lists the account's personas, then "create new" entries up to four.
-void cFEStateSelectPersona::func_001AD3E8(cUIMenu* menu)
+void cFEStateSelectPersona::fillPersonaMenu(cUIMenu* menu)
 {
     LobbyMan* lobby = LobbyMan::mLobbyMan;
     int i;
@@ -2433,9 +2433,9 @@ void cFEStateSelectPersona::func_001AD3E8(cUIMenu* menu)
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetaccount", func_001DE868__21cFEStateSelectPersonaP8cUIState);
+INCLUDE_ASM("fe/festatenetaccount", setupHelp__21cFEStateSelectPersonaP8cUIState);
 #ifdef SKIP_ASM
-void cFEStateSelectPersona::func_001DE868(cUIState* state)
+void cFEStateSelectPersona::setupHelp(cUIState* state)
 {
     cFEStateNetHelpPopup* popup = static_cast<cFEStateNetHelpPopup*>(state);
     popup->setNumHelpOptions(4);
@@ -2498,9 +2498,9 @@ void cFEStateSelectPersona::onWidgetEvent(cUIThing* widget, unsigned int event)
     switch (event) {
     case cUIState::kONNEXT:
         if (widget->mMiscData == -1) {
-            func_001A8A40(new ("cFEStateCreateStep1", 0, 0) cFEStateCreateStep1(mpEngine, 0));
+            gotoState(new ("cFEStateCreateStep1", 0, 0) cFEStateCreateStep1(mpEngine, 0));
         } else if (widget->mMiscData >= LobbyMan::mLobbyMan->Unknown6C) {
-            func_001A9150(static_cast<cUIText*>(widget), GetHashValue32("kT_220CreateNewPersona"), "", false, -1, 0xC);
+            openKeyboard(static_cast<cUIText*>(widget), GetHashValue32("kT_220CreateNewPersona"), "", false, -1, 0xC);
             static_cast<cKeyboardPopup*>(Unknown69C)->mbDisableForFirst = true;
             static_cast<cKeyboardPopup*>(Unknown69C)->setIncludeKey(eKeyboard_SPACE, true, eKeyStateType_Both);
             static_cast<cKeyboardPopup*>(Unknown69C)->setIncludeKey(eKeyboard_APOS, false,
@@ -2532,12 +2532,12 @@ void cFEStateSelectPersona::onWidgetEvent(cUIThing* widget, unsigned int event)
             popup->info.setPopupConfirmation(0, GetHashValue32("kT_POPUP220DeleteFinal"), cScreenPopup::eConfirmDefault_No);
             popup->info.setDefaultOption(1);
             popup->info.miMiscData = 0x816;
-            func_001A9BC0(popup);
+            showPopup(popup);
         }
         break;
     }
     case cUIState::kONKEYBOARDEND:
-        func_001AD208(static_cast<cKeyboardPopup*>(Unknown69C)->mszEditString);
+        submitPersona(static_cast<cKeyboardPopup*>(Unknown69C)->mszEditString);
         break;
     default:
         cFEStateNet::onWidgetEvent(widget, event);
@@ -2601,9 +2601,9 @@ INCLUDE_RODATA("fe/festatenetaccount", D_00462F58);
 
 INCLUDE_RODATA("fe/festatenetaccount", D_00462F78);
 
-INCLUDE_ASM("fe/festatenetaccount", func_001A8E40__21cFEStateSelectPersonaiPv);
+INCLUDE_ASM("fe/festatenetaccount", onNetEvent__21cFEStateSelectPersonaiPv);
 #ifdef SKIP_ASM
-int cFEStateSelectPersona::func_001A8E40(int event, void* data)
+int cFEStateSelectPersona::onNetEvent(int event, void* data)
 {
     switch (event) {
     case 0xD9: {
@@ -2613,7 +2613,7 @@ int cFEStateSelectPersona::func_001A8E40(int event, void* data)
         popup->info.mtMessage.eType = 3;
         popup->info.miMiscData = 0x817;
         popup->info.setReceivePrevCommand(false);
-        func_001A9BC0(popup);
+        showPopup(popup);
         break;
     }
     case 0x104: {
@@ -2634,7 +2634,7 @@ int cFEStateSelectPersona::func_001A8E40(int event, void* data)
         popup->info.setPopupOptionNames(0, GetHashValue32("kT_BTNOK"));
         popup->info.miMiscData = 0x819;
         popup->info.setReceivePrevCommand(false);
-        func_001A9BC0(popup);
+        showPopup(popup);
     } // falls through
     case 0xD6:
         mpEngine->getStateStack()->pop(1);
@@ -2645,27 +2645,27 @@ int cFEStateSelectPersona::func_001A8E40(int event, void* data)
     case 0xE1:
         break;
     case 0x102:
-        func_001ADC30(data);
+        onPersonaError(data);
         break;
     case 0x111:
-        func_001A8A40(new ("cFEStateOnlineMainMenu", 0, 0) cFEStateOnlineMainMenu(mpEngine));
+        gotoState(new ("cFEStateOnlineMainMenu", 0, 0) cFEStateOnlineMainMenu(mpEngine));
         break;
     default:
-        return cFEStateNet::func_001A8E40(event, data);
+        return cFEStateNet::onNetEvent(event, data);
     }
     return -1;
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetaccount", func_001ADC30__21cFEStateSelectPersonaPv);
+INCLUDE_ASM("fe/festatenetaccount", onPersonaError__21cFEStateSelectPersonaPv);
 #ifdef SKIP_ASM
 // The lobby's answer to a new persona: a duplicate name, an invalid one, or a rejected one.
-void cFEStateSelectPersona::func_001ADC30(void* data)
+void cFEStateSelectPersona::onPersonaError(void* data)
 {
     tUnknownPersonaReply* reply = static_cast<tUnknownPersonaReply*>(data);
     switch (reply->Unknown08) {
     case 0x6475706C: // 'dupl'
-        func_001A8A40(new ("cFEStateCreateDuplicate", 0, 0) cFEStateCreateDuplicate(mpEngine, 0));
+        gotoState(new ("cFEStateCreateDuplicate", 0, 0) cFEStateCreateDuplicate(mpEngine, 0));
         break;
     case 0x696E616D: { // 'inam'
         cScreenPopup* popup = createPopup();
@@ -2673,7 +2673,7 @@ void cFEStateSelectPersona::func_001ADC30(void* data)
         popup->info.setPopupMessage(GetHashValue32("kT_POPUP220PersonaNameLength"));
         popup->info.setPopupOptionNames(0, GetHashValue32("kT_BTNOK"));
         popup->info.miMiscData = 0x818;
-        func_001A9BC0(popup);
+        showPopup(popup);
         break;
     }
     case 0x66696C74: { // 'filt'
@@ -2690,11 +2690,11 @@ void cFEStateSelectPersona::func_001ADC30(void* data)
             info.miMiscData = 0x83D;
         }
         info.setPopupOptionNames(0, GetHashValue32("kT_BTNOK"));
-        func_001A9BC0(popup);
+        showPopup(popup);
         break;
     }
     default:
-        cFEStateNet::func_001A8E40(reply->Unknown00, data);
+        cFEStateNet::onNetEvent(reply->Unknown00, data);
         break;
     }
 }

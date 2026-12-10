@@ -118,14 +118,14 @@ private:
 public:
     void updateAnimation();
     // Unnamed (see docs/unnamed_symbols.md).
-    bool func_0012A1F0(int aiIndex);
+    bool isRiderStillNeeded(int aiIndex);
     bool hasRaceStarted();
     void swaploadPathFile(const char* filename); // reloads the paths
     bool isPathFileLoaded();                     // whether a path file is loaded
     void reloadPathFile();                     // restarts the riders on the paths
     void teleportRiderToEnd(int index);             // PSP name
     void teleportRiderToEndInPosition(int position); // PSP name
-    void prepareToPurgeExpiredRiders(); // hides the computer riders that func_0012A1F0 picks
+    void prepareToPurgeExpiredRiders(); // hides the computer riders that isRiderStillNeeded picks
     bool isReadyToPurgeExpiredRiders(); // whether those are safe to delete
     void prepareToPurgeMissionRiders(); // hides the mission riders
     bool isReadyToPurgeMissionRiders(); // whether the mission riders are safe to delete

@@ -126,7 +126,7 @@ bool cBENewPlayerInterface::hasVisitedPeakWC(int rider, eBEPeakID peak) const
 {
     int profile = cBELibrary::getProfileIndex(rider);
     int player = getPlayerID(rider);
-    return cBELibrary::profileLib[profile][tempPlayers[player].cCharacterID].func_001523E8(peak);
+    return cBELibrary::profileLib[profile][tempPlayers[player].cCharacterID].hasVisitedPeak(peak);
 }
 #endif
 
@@ -428,19 +428,19 @@ int cBENewPlayerInterface::getHumanRider(bool second)
 }
 #endif
 
-INCLUDE_ASM("be/beintplayer", func_00146F40__21cBENewPlayerInterfaceiPCc);
+INCLUDE_ASM("be/beintplayer", setUserName__21cBENewPlayerInterfaceiPCc);
 #ifdef SKIP_ASM
-void cBENewPlayerInterface::func_00146F40(int rider, const char* name)
+void cBENewPlayerInterface::setUserName(int rider, const char* name)
 {
     strncpy(tempPlayers[getPlayerID(rider)].strUserName, name, 12);
 }
 #endif
 
-INCLUDE_ASM("be/beintplayer", func_00146F88__21cBENewPlayerInterfacei);
+INCLUDE_ASM("be/beintplayer", getUserName__21cBENewPlayerInterfacei);
 #ifdef SKIP_ASM
 // The rider's name: in a network game the first two riders use the names from the network settings (swapped
 // for the host and the guest). An empty name gets the language's default.
-const char* cBENewPlayerInterface::func_00146F88(int rider)
+const char* cBENewPlayerInterface::getUserName(int rider)
 {
     cBENetworkInterface* network = static_cast<cBENetworkInterface*>(SSXApp->BE->getInterface(kInt_Network));
     if (network->getIsNetworkGame() && rider < 2) {
@@ -711,9 +711,9 @@ int cBENewPlayerInterface::getPlayerID(int rider)
 }
 #endif
 
-INCLUDE_ASM("be/beintplayer", func_001477B0__21cBENewPlayerInterfacei);
+INCLUDE_ASM("be/beintplayer", getRiderHumanIndex__21cBENewPlayerInterfacei);
 #ifdef SKIP_ASM
-int cBENewPlayerInterface::func_001477B0(int player)
+int cBENewPlayerInterface::getRiderHumanIndex(int player)
 {
     if (tempPlayers[player].iControllerID == -1) {
         return -1;
@@ -750,26 +750,26 @@ void cBENewPlayerInterface::resetFromMissionMan(int rider)
 }
 #endif
 
-INCLUDE_ASM("be/beintplayer", func_00147908__21cBENewPlayerInterfacei);
+INCLUDE_ASM("be/beintplayer", getMessages__21cBENewPlayerInterfacei);
 #ifdef SKIP_ASM
-tUnknownMessageList* cBENewPlayerInterface::func_00147908(int rider)
+tUnknownMessageList* cBENewPlayerInterface::getMessages(int rider)
 {
     return &cBELibrary::profileLib[cBELibrary::getProfileIndex(rider)][tempPlayers[getPlayerID(rider)].cCharacterID].Messages;
 }
 #endif
 
-INCLUDE_ASM("be/beintplayer", func_00147980__21cBENewPlayerInterfaceii);
+INCLUDE_ASM("be/beintplayer", getFlag__21cBENewPlayerInterfaceii);
 #ifdef SKIP_ASM
-bool cBENewPlayerInterface::func_00147980(int rider, int flag)
+bool cBENewPlayerInterface::getFlag(int rider, int flag)
 {
     int profile = cBELibrary::getProfileIndex(rider);
     return cBELibrary::profileLib[profile][tempPlayers[getPlayerID(rider)].cCharacterID].getFlag(flag);
 }
 #endif
 
-INCLUDE_ASM("be/beintplayer", func_00147A30__21cBENewPlayerInterfaceiib);
+INCLUDE_ASM("be/beintplayer", setFlag__21cBENewPlayerInterfaceiib);
 #ifdef SKIP_ASM
-void cBENewPlayerInterface::func_00147A30(int rider, int flag, bool value)
+void cBENewPlayerInterface::setFlag(int rider, int flag, bool value)
 {
     int profile = cBELibrary::getProfileIndex(rider);
     cBELibrary::profileLib[profile][tempPlayers[getPlayerID(rider)].cCharacterID].setFlag(flag, value);
@@ -822,10 +822,10 @@ int cBENewPlayerInterface::getDifficultyLevel(bool race) const
 }
 #endif
 
-INCLUDE_ASM("be/beintplayer", func_00147D20__21cBENewPlayerInterfacei);
+INCLUDE_ASM("be/beintplayer", raiseDifficulty__21cBENewPlayerInterfacei);
 #ifdef SKIP_ASM
 // Counts the difference up; at 2 the difficulty goes up a level (at most 2) and the count restarts.
-void cBENewPlayerInterface::func_00147D20(int race)
+void cBENewPlayerInterface::raiseDifficulty(int race)
 {
     int profile = 0;
     int character = cBELibrary::getCharacterID(0);
@@ -855,10 +855,10 @@ void cBENewPlayerInterface::func_00147D20(int race)
 }
 #endif
 
-INCLUDE_ASM("be/beintplayer", func_00147E18__21cBENewPlayerInterfacei);
+INCLUDE_ASM("be/beintplayer", lowerDifficulty__21cBENewPlayerInterfacei);
 #ifdef SKIP_ASM
 // Counts the difference down; below -1 the difficulty goes down a level (at least 0) and the count restarts.
-void cBENewPlayerInterface::func_00147E18(int race)
+void cBENewPlayerInterface::lowerDifficulty(int race)
 {
     int profile = 0;
     int character = cBELibrary::getCharacterID(0);

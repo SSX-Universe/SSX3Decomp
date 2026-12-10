@@ -40,7 +40,7 @@ public:
     virtual ~cFEStateChallengePopup();
     virtual void onCreateScreen();
     virtual void onGainFocus(cUIState* state);
-    virtual int func_001A8E40(int event, void* data);
+    virtual int onNetEvent(int event, void* data); // descriptive name
     virtual bool onGainTransition(bool gain);
     virtual bool onLoseTransition();
     virtual void onUpdate();
@@ -52,12 +52,12 @@ public:
     // Slot 33, new in this class.
     virtual void func_001AF3E0(cUIState* state, unsigned int event);
     // Unnamed (see docs/unnamed_symbols.md).
-    void func_001AEC60(bool locked);
+    void lockSettings(bool locked); // descriptive name
     void func_001AF688();
-    void func_001AE680(); // writes the chosen settings to the back end
-    void func_001AF098(bool ranked);
-    void func_001AF208(cUIThing* widget, bool visible);
-    void func_001AF728(class cBENewRaceInterface* newRace, cUIScreen* screen); // fills the settings
+    void applySettings(); // writes the chosen settings to the back end
+    void setRankedSettings(bool ranked); // descriptive name
+    void showArrows(cUIThing* widget, bool visible); // descriptive name
+    void fillSettingsText(class cBENewRaceInterface* newRace, cUIScreen* screen); // fills the settings
     void func_001AF568(); // shows that the challenge was sent
 
     /* 0x6D0 */ bool Unknown6D0; // set while the challenge is sent (a 4-byte PS2 bool)
@@ -77,7 +77,7 @@ public:
     cFEStateChallengeReceivedPopup(cUIEngine* engine, cUIState* parentState, const char* name);
     virtual ~cFEStateChallengeReceivedPopup();
     virtual void onCreateScreen();
-    virtual int func_001A8E40(int event, void* data);
+    virtual int onNetEvent(int event, void* data); // descriptive name
     virtual bool onGainTransition(bool gain);
     virtual bool onLoseTransition();
     virtual void onUpdate();
@@ -90,9 +90,9 @@ public:
     virtual void func_001B0628(cUIState* state, unsigned int event);
     void func_001B0C08();
     void func_001B0D30();
-    void func_001B0E10();
+    void declineChallenge(); // descriptive name
     // Unnamed (see docs/unnamed_symbols.md).
-    void func_001B0850(cBEInterface* playerInterface, cUIScreen* screen);
+    void fillSettingsText(cBEInterface* playerInterface, cUIScreen* screen); // descriptive name
 
     /* 0x6D0 */ cBXString mName;
     /* 0x6D4 */ int Unknown6D4;
@@ -109,18 +109,18 @@ public:
     virtual void onUpdate();
     virtual bool onInputBegin(cUIInput* input);
     virtual void onPopupEvent(cUIState* state, unsigned int event);
-    virtual void func_001DE868(cUIState* popup); // fills the help popup
+    virtual void setupHelp(cUIState* popup); // fills the help popup
     virtual void onWidgetCreate(cUIThing* widget);
     virtual void onWidgetEvent(cUIThing* widget, unsigned int event);
-    virtual int func_001A8E40(int event, void* data);
+    virtual int onNetEvent(int event, void* data); // descriptive name
     // Unnamed (see docs/unnamed_symbols.md).
     void func_001B1F18(cUIState* state, unsigned int event);
-    void func_001B1760(int index);
+    void showOpponentChar(int index); // descriptive name
     // Moves the player's or the opponent's frame two draw layers up (selected) or down.
     void func_001B1A08(bool selected, bool opponent);
-    void func_001B1808();
-    void func_001B1B10(int selected, int unknown);
-    void func_001B1B98(int index, int unknown, bool selected);
+    void showPlayerName(); // descriptive name
+    void updateRiderFrames(int selected, int unknown); // descriptive name
+    void showRiderFrame(int index, int unknown, bool selected); // descriptive name
 
     /* 0x6D0 */ cUIListBox* Unknown6D0;
     /* 0x6D4 */ char Unknown6D4[0x4];
@@ -146,20 +146,20 @@ public:
     virtual void onPopupEvent(cUIState* state, unsigned int event);
     virtual int onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int data);
     virtual void updateSkip();
-    virtual void func_001DE868(cUIState* popup); // fills the help popup
-    virtual int func_001A8E40(int event, void* data);
+    virtual void setupHelp(cUIState* popup); // fills the help popup
+    virtual int onNetEvent(int event, void* data); // descriptive name
     // Unnamed (see docs/unnamed_symbols.md).
-    void func_001B2CD0(tUnknownChatMessage* message); // adds "name: text" to the chat window
-    void func_001B33D8();
+    void addChatMessage(tUnknownChatMessage* message); // adds "name: text" to the chat window
+    void onKeyboardDone(); // descriptive name
     void func_001B3D20(int item, bool unknown); // for the entry of "PlayerListItem00" to "05"
     // Selects the named player in PlayerListMenu.
-    void func_001B3978(const char* name);
-    void func_001B2378(int arg);
+    void selectPlayer(const char* name); // descriptive name
+    void fillPlayerList(int arg); // descriptive name
     void func_001B35B0(cUIState* state, unsigned int event);
     void func_001B3760(cUIState* state, unsigned int event);
     void func_001B37D8(cUIState* state, unsigned int event);
-    void func_001B3BF0();
-    void func_001B27B0(int player);
+    void updatePlayerList(); // descriptive name
+    void showPlayerInfo(int player); // descriptive name
 
     /* 0x6D0 */ cUIThing* Unknown6D0[6]; // the connection quality icons "quality1" to "quality6"
     /* 0x6E8 */ cUIThing* Unknown6E8;    // "TextRoomName"
@@ -242,17 +242,17 @@ public:
     virtual ~cFEStateNetConfig();
     virtual void onPopupEvent(cUIState* state, unsigned int event);
     virtual void onWidgetEvent(cUIThing* widget, unsigned int event);
-    virtual void func_001DE868(cUIState* popup); // fills the help popup
+    virtual void setupHelp(cUIState* popup); // fills the help popup
     virtual void onUpdate(); // slot 12 (+0x60)
     virtual void onWidgetCreate(cUIThing* widget); // slot 18 (+0x90)
-    virtual int func_001A8E40(int event, void* data); // slot 31 (+0xF8)
+    virtual int onNetEvent(int event, void* data); // slot 31 (+0xF8)
 
     // Unnamed (see docs/unnamed_symbols.md).
     void func_001B4198();
     void func_001B43A8();
     // Shows the popup of the given id (miMiscData) and kind; arg is -1 when unused.
-    void func_001B4888(int id, int kind, int arg);
-    void func_001B4CD8();
+    void showCardPopup(int id, int kind, int arg); // descriptive name
+    void readNetSettings(); // descriptive name
     void func_001B4FA0(int result);
     void func_001B5068(int arg);
     // onPopupEvent's handlers by popup id.
@@ -261,12 +261,12 @@ public:
     void func_001B5830(cUIState* state, unsigned int event);
     void func_001B5A58(cUIState* state, unsigned int event);
     void func_001B5BD8(cUIState* state, unsigned int event);
-    void func_001B47C0(int arg);
+    void showCheckingCard(int arg); // descriptive name
     void func_001B4C00(cUIState* state, unsigned int event);
     void func_001B4C40(cUIState* state, unsigned int event);
     void func_001B5268(int arg);
     void func_001B5CF8(cUIState* state, unsigned int event);
-    void func_001B4470();
+    void onCardChecked(); // descriptive name
     void func_001B45E8();
 
     /* 0x6D0 */ int Unknown6D0;
@@ -310,13 +310,13 @@ public:
     void func_001B8238();
     void func_001B83C0();
     // Shows the popup for a memory card result (unnamed).
-    void func_001B7E40(int result);
+    void showCardError(int result); // descriptive name
     // Shows a popup with up to two options (0 for none), and an optional title and message.
-    void func_001B7650(int id, int defaultOption, unsigned int option0, unsigned int option1,
+    void showCardPopup(int id, int defaultOption, unsigned int option0, unsigned int option1,
                        const unsigned short* title, const unsigned short* message);
     // Unnamed (see docs/unnamed_symbols.md).
     void func_001B70A8();
-    void func_001B70D0(int arg);
+    void setStep(int arg); // descriptive name
     void func_001B7778();
     // Steps that move on according to the memory card request's state (SharedLoginMan->State).
     void func_001B77A8();
@@ -344,13 +344,13 @@ public:
 };
 
 // Shows a player's connection quality (unnamed).
-void func_001AFD88(cUIScreen* screen, tUnknownNetPlayer* player);
+void fillConnectionQuality(cUIScreen* screen, tUnknownNetPlayer* player);
 
 // Splits "<level>.<name>" and writes the localised level, a space and the name (unnamed).
-void func_001B25E0(const char* source, unsigned short* dest);
+void formatPlayerLevel(const char* source, unsigned short* dest);
 
 // Returns the index of c in the ten characters at kCharSelectOrder, or -1.
-int func_001B0F28(int c);
+int getCharSelectIndex(int c);
 
 
 // Out-of-line copies in inline/festatenetconfig_1DF580 (#pragma implementation).

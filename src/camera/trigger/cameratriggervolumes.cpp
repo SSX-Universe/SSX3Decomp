@@ -59,7 +59,7 @@ INCLUDE_ASM("camera/trigger/cameratriggervolumes", boundBox__16cCTVolumeEllipse)
 #ifdef SKIP_ASM
 tBoundBox cCTVolumeEllipse::boundBox() return box
 {
-    float radius = func_001731C0(Scale);
+    float radius = GetMaxElement(Scale);
     t3Vector extent(radius, radius, radius);
     t4Vector minPoint;
     t3Vector low = Pos - extent;
@@ -99,7 +99,7 @@ INCLUDE_ASM("camera/trigger/cameratriggervolumes", boundBox__12cCTVolumeBox);
 #ifdef SKIP_ASM
 tBoundBox cCTVolumeBox::boundBox() return box
 {
-    float radius = func_001731C0(Scale);
+    float radius = GetMaxElement(Scale);
     t3Vector extent(radius, radius, radius);
     t4Vector minPoint;
     t3Vector low = Pos - extent;
@@ -202,9 +202,9 @@ int get_cCTVolumeBox(char** buffer, cCTVolumeBox& volume)
 }
 #endif
 
-INCLUDE_ASM("camera/trigger/cameratriggervolumes", func_001731C0__FRC8t3Vector);
+INCLUDE_ASM("camera/trigger/cameratriggervolumes", GetMaxElement__FRC8t3Vector);
 #ifdef SKIP_ASM
-float func_001731C0(const t3Vector& v)
+float GetMaxElement(const t3Vector& v)
 {
     return v.x > v.y ? (v.x > v.z ? v.x : v.z) : (v.y > v.z ? v.y : v.z);
 }

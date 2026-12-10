@@ -599,14 +599,14 @@ public:
     int getAnimID(); // a tAIAnimID (declared below this class)
     float getAnimPercent();
     void updateAnimModelParts();
-    bool func_0019FD58();  // loads the textures of the equipped items; true once all are in
-    bool func_001A0100();  // adds the model parts of the equipped items; true once all are in
+    bool updateTexturesLoad();  // loads the textures of the equipped items; true once all are in
+    bool updateModelsLoad();  // adds the model parts of the equipped items; true once all are in
     int getTextureID(const char* name);
     void addTextureFile(void* file, bool replace); // adds a shape file's images as textures
     void setPose(const tPose& pose);      // PSP name
     void setBoardPose(const tPose& pose); // PSP name
     void speak(); // clears mCustomized (else mSelected), telling cSSXAudio
-    void func_0019FA78(cBEProfileLib* career); // null: the rider's own career
+    void releaseTextures(cBEProfileLib* career); // null: the rider's own career
     void loadTextures(cBEProfileLib* profile, int unknown1, int unknown2);
     void loadModels(cBEProfileLib* career, struct tBEProfileSlot* previous, bool loadAll, int unknown);
 

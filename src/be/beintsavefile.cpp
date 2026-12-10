@@ -193,7 +193,7 @@ bool cBESaveInterface::loadSaveGame(char* data)
 INCLUDE_ASM("be/beintsavefile", loadSaveProfile__16cBESaveInterfacePci);
 #ifdef SKIP_ASM
 // Checks the CRC, then loads what generateSaveProfile wrote into the player's slot. Each career's Unknown288
-// table pointer is kept across the copy, and func_001515B8 then runs on every career.
+// table pointer is kept across the copy, and restoreEquipped then runs on every career.
 bool cBESaveInterface::loadSaveProfile(char* data, int player)
 {
     int size = getSaveProfileSize() - 4;
@@ -218,7 +218,7 @@ bool cBESaveInterface::loadSaveProfile(char* data, int player)
     cBEBAGTInterface::getThis()->discard();
     for (int j = 0; j < 10; j++) {
         cBELibrary::profileLib[player][j].Unknown288 = tables[j];
-        cBELibrary::profileLib[player][j].func_001515B8();
+        cBELibrary::profileLib[player][j].restoreEquipped();
     }
     return true;
 }

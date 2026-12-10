@@ -438,7 +438,7 @@ void cBELibrary::newProfile(char profile)
     char format[64];
     strcpy(format, SSXApp->FELocale->getString("kT_MEMPlayerName"));
     sprintf(player->strUserName, format, profile + 1);
-    profileLib[profile][0].func_001567B8(1);
+    profileLib[profile][0].initAll(1);
     cBENewPlayerInterface::getThis()->discard();
     cBEStatInterface::getThis()->discard();
     cBEBAGTInterface::getThis()->discard();
@@ -452,7 +452,7 @@ void cBELibrary::loadData()
 {
     int i;
 
-    gBoltDB.func_0014C6A0();
+    gBoltDB.load();
     cBELibrary::rewardDB.init(false);
 
     memset(&raceDB, 0, sizeof(raceDB));
@@ -494,7 +494,7 @@ void cBELibrary::loadData()
 
     memset(&cBELibrary::optionDB, 0, sizeof(cBELibrary::optionDB));
     for (int profile = 0; profile < 3; profile++) {
-        profileLib[profile][0].func_001567B8(1);
+        profileLib[profile][0].initAll(1);
     }
 
     // From 35 on, the entries are listed in the order retail stores them.

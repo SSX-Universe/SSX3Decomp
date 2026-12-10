@@ -55,7 +55,7 @@ inline float frand(float lo, float hi)
     value.i = (BXrand() & 0x7FFFFF) | 0x3F800000;
     return lo + (hi - lo) * (value.f - 1.0f);
 }
-unsigned int AIrand();
+unsigned int _AIrand();
 float AIfrand(float lo, float hi);
 float AIrangernd(float c, float r);
 void AIgetseed(unsigned int* seed);

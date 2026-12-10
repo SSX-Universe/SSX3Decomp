@@ -129,6 +129,16 @@ struct AV_MS_TIMER {
     /* 0x14 */ char Unknown14[0x4];
 };
 
+// The movie's audio player (PSP name). The PS2 build plays it through an SND stream; only the stream handle is
+// known.
+class PspAudioPlayer {
+public:
+    bool IsAudioFinished();
+
+    /* 0x00 */ char Unknown00[0xC];
+    /* 0x0C */ int Stream;
+};
+
 class PspAvPlayer {
 public:
     // Allocates through the movie library's memory callbacks (inline in the PSP build too).
@@ -154,6 +164,8 @@ public:
     int SetSpeed(unsigned int speed);
     bool IsTimeForDecode();
     bool IsAudioFinished();
+    // The playback time in ms, kept in step with the audio stream (PSP name).
+    unsigned int SyncedAudioTime();
     // Unnamed (func_003AE978): sets the audio stream's volume; 0 when the movie has no audio.
     int func_003AE978(int volume);
     float GetGoalFrame() const { return mGoalFrame; }
@@ -163,7 +175,7 @@ public:
     void func_003ADEC8(const char* videoFile, int unknown1, int videoBufferSize, const char* audioFile, int unknown2,
                        int audioBufferSize, int preload, int noSound);
 
-    /* 0x00 */ void* Unknown00; // the movie audio stream (func_003AEFA8 asks it whether it has finished)
+    /* 0x00 */ void* Unknown00; // the movie audio player (a PspAudioPlayer; IsAudioFinished asks it whether it has finished)
     /* 0x04 */ void* Unknown04; // freed through rcmp_sys by the destructor
     /* 0x08 */ void* Unknown08; // likewise
     /* 0x0C */ const char* Unknown0C; // the video file (or data)

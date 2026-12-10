@@ -228,7 +228,7 @@ public:
     void setLocalMissionId(unsigned int id) { LocalMissionId = id; }
     // Inlines named from the PS2 demo's linkonce sections.
     void setTrickDef(const tTrickNameDef* trickDef) { TrickDef = trickDef; }
-    // July 17 names, except getNumPointsGoal and getClockTicksDir (descriptive: fields July 17 doesn't have).
+    // July 17 names, except getNumPointsGoal and getClockDir (descriptive: fields July 17 doesn't have).
     bool isPointsEnabled() { return MissionPointsEnable; }
     int getNumPointsCurr() { return MissionPoints; }
     int getNumPointsGoal() { return MissionPointsGoal; }
@@ -237,7 +237,7 @@ public:
     int getCountMax() { return MissionCountMax; }
     bool isClockEnabled() { return MissionTicksEnable; }
     int getClockTicksCurr() { return MissionTicks; }
-    int getClockTicksDir() { return MissionTicksDir; }
+    int getClockDir() { return MissionTicksDir; }
     bool isHeightEnabled() { return MissionHeightEnable; }
     bool isTrickEnabled() { return MissionTrickEnable; }
     tTrickNameDef* getTrickCurr() { return &MissionTrick; }
@@ -260,7 +260,7 @@ public:
     void failActiveLocalMission();
     bool hasOnExpireScript(tInstanceRecord* instance) const;
     void doOnExpireScript(tInstanceRecord* instance);
-    void func_00309618(unsigned int processId); // deletes the process
+    void remProcess(unsigned int processId); // descriptive name; deletes the process
     void func_003096F0(cWScriptProcess* process); // unlinks the process
     void func_0030A610(tInstanceRecord* instance);
     bool func_0030A660(tInstanceRecord* instance);

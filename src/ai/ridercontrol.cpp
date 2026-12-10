@@ -547,7 +547,7 @@ void cRider::checkForProximityAction()
         return;
     }
     float heading = EA::Math::fATan2(getFront().y, getFront().x); // the inlined cRider::getHeading
-    if (static_cast<int>(AIrand() % 100) < 90) {
+    if (static_cast<int>(_AIrand() % 100) < 90) {
         for (int i = 0; i < 6; i++) {
             if (Opponents[i].IsValid && Opponents[i].ShouldTaunt && Opponents[i].LastTauntTick + 600 <= AITick()) {
                 float diff = minradian(Opponents[i].Theta - heading);
@@ -570,7 +570,7 @@ void cRider::checkForProximityAction()
             }
         }
     }
-    if (static_cast<int>(AIrand() % 100) < 100) {
+    if (static_cast<int>(_AIrand() % 100) < 100) {
         for (int i = 0; i < 6; i++) {
             if (Opponents[i].IsValid) {
                 float diff = minradian(Opponents[i].Theta - heading);

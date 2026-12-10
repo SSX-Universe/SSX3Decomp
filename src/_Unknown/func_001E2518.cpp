@@ -12,9 +12,9 @@ void func_001E2518()
     if (SSXApp->getGame()->getReplay()->isPlayback()) {
         return;
     }
-    if (!func_001E3A30(0x3C)) {
-        func_001E3A78(0x3C, true);
-        func_001E2FE0(0xFF, 0);
+    if (!getMessageFlag(0x3C)) {
+        setMessageFlag(0x3C, true);
+        postMessage(0xFF, 0);
     }
 }
 #endif

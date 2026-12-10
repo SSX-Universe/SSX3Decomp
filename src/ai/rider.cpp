@@ -167,10 +167,10 @@ void cRider::updateTerminalVelocity()
 }
 #endif
 
-INCLUDE_ASM("ai/rider", func_0011B678__FPCcT0);
+INCLUDE_ASM("ai/rider", compareLoadNames__FPCcT0);
 #ifdef SKIP_ASM
-// Case-insensitive name compare used by the rider part loaders (func_0011BD60, func_0011BE88).
-int func_0011B678(const char* a, const char* b)
+// Case-insensitive name compare used by the rider part loaders (populateMdlLoadList, populateTexLoadList).
+int compareLoadNames(const char* a, const char* b)
 {
     return strcasecmp(a, b);
 }
@@ -286,30 +286,30 @@ void cRider::addRiderMetrix()
 }
 #endif
 
-INCLUDE_ASM("ai/rider", func_0011BBE8__6cRiderPP16tUnknownCharBolt);
+INCLUDE_ASM("ai/rider", getEquippedBolts__6cRiderPP16tUnknownCharBolt);
 #ifdef SKIP_ASM
-int cRider::func_0011BBE8(tUnknownCharBolt** bolts)
+int cRider::getEquippedBolts(tUnknownCharBolt** bolts)
 {
     int count = 0;
     cBEBoltInterface* equipment =
         static_cast<cBEBoltInterface*>(cBE::getBE()->getInterface(kInt_Unknown9));
     int character = cBELibrary::getCharacterID(AIIndex);
     int cheat = cBELibrary::getCheatCharacterID(AIIndex);
-    cUnknownBoltDB* db = cBEBoltInterface::func_0014BDB8();
+    cUnknownBoltDB* db = cBEBoltInterface::getBoltDB();
 
     if (cheat) {
         character = cheat;
-        tUnknownCharBolt* bolt = db->func_0014D998(character);
-        int total = db->func_0014D988(character);
+        tUnknownCharBolt* bolt = db->getCharBolts(character);
+        int total = db->getNumCharBolts(character);
         for (int i = 0; i < total; i++, bolt++) {
             bolts[count++] = bolt;
         }
         return count;
     }
 
-    cBEProfileLib* career = equipment->func_0014AD50(AIIndex);
-    int total = db->func_0014D988(character);
-    tUnknownCharBolt* bolt = db->func_0014D998(character);
+    cBEProfileLib* career = equipment->getCareer(AIIndex);
+    int total = db->getNumCharBolts(character);
+    tUnknownCharBolt* bolt = db->getCharBolts(character);
     for (int i = 0; i < total; i++, bolt++) {
         int index = career->Unknown288[bolt->BoltID];
         tBEProfileSlot* item = index >= 0 ? &career->Unknown290[index] : 0;
@@ -321,35 +321,35 @@ int cRider::func_0011BBE8(tUnknownCharBolt** bolts)
 }
 #endif
 
-INCLUDE_ASM("ai/rider", func_0011BD60__6cRiderPP16tUnknownCharBolti);
+INCLUDE_ASM("ai/rider", populateMdlLoadList__6cRiderPP16tUnknownCharBolti);
 #ifdef SKIP_ASM
 // Adds the model file of each bolt to the load list, then sorts the model files by name.
-void cRider::func_0011BD60(tUnknownCharBolt** bolts, int count)
+void cRider::populateMdlLoadList(tUnknownCharBolt** bolts, int count)
 {
     for (int i = 0; i < count; i++, bolts++) {
         MdlTexLoader->addMdlFile((*bolts)->Unknown28);
     }
     qsort(MdlTexLoader->LoadList, MdlTexLoader->MdlLoadNum, sizeof(tRiderLoader),
-          reinterpret_cast<int (*)(const void*, const void*)>(func_0011B678));
+          reinterpret_cast<int (*)(const void*, const void*)>(compareLoadNames));
 }
 #endif
 
-INCLUDE_ASM("ai/rider", func_0011BE88__6cRiderPP16tUnknownCharBolti);
+INCLUDE_ASM("ai/rider", populateTexLoadList__6cRiderPP16tUnknownCharBolti);
 #ifdef SKIP_ASM
 // Adds the texture file of each bolt to the load list, then sorts the texture files by name. A cheat character
 // uses the bolts' own textures; otherwise the bolt interface builds the path for the rider's profile.
-void cRider::func_0011BE88(tUnknownCharBolt** bolts, int count)
+void cRider::populateTexLoadList(tUnknownCharBolt** bolts, int count)
 {
     cBEBoltInterface* equipment =
         static_cast<cBEBoltInterface*>(cBE::getBE()->getInterface(kInt_Unknown9));
-    int character = cBEBoltInterface::func_0014AC30(AIIndex);
+    int character = cBEBoltInterface::getCharacterID(AIIndex);
 
     if (cBELibrary::getCheatCharacterID(AIIndex)) {
         for (int i = 0; i < count; i++) {
             MdlTexLoader->addTexFile(bolts[i]->Unknown2C);
         }
     } else {
-        int profile = cBEBoltInterface::func_0014AC50(AIIndex);
+        int profile = cBEBoltInterface::getProfileIndex(AIIndex);
         for (int i = 0; i < count; i++) {
             char path[256];
             if (equipment->func_0014B988(profile, character, bolts[i], path)) {
@@ -358,7 +358,7 @@ void cRider::func_0011BE88(tUnknownCharBolt** bolts, int count)
         }
     }
     qsort(&MdlTexLoader->LoadList[MdlTexLoader->MdlLoadNum], MdlTexLoader->TexLoadNum, sizeof(tRiderLoader),
-          reinterpret_cast<int (*)(const void*, const void*)>(func_0011B678));
+          reinterpret_cast<int (*)(const void*, const void*)>(compareLoadNames));
 }
 #endif
 
@@ -383,7 +383,7 @@ void cRider::parsePartsFromBuf(void* buf)
     archive.attachArchive(buf);
 
     tUnknownCharBolt* bolts[50];
-    int count = func_0011BBE8(bolts);
+    int count = getEquippedBolts(bolts);
     for (int i = 0; i < count; i++) {
         tUnknownCharBolt* bolt = bolts[i];
         for (int lod = 0; lod < 4; lod++) {
@@ -562,11 +562,11 @@ void cRider::loadRider()
         LoadingState = 1;
     case 1: {
         tUnknownCharBolt* bolts[80];
-        int count = func_0011BBE8(bolts);
+        int count = getEquippedBolts(bolts);
         AnimModel->init(count + 1, 1);
         MdlTexLoader = new (D_004579A0, 0x100, 0) tRiderLoadList;
-        func_0011BD60(bolts, count);
-        func_0011BE88(bolts, count);
+        populateMdlLoadList(bolts, count);
+        populateTexLoadList(bolts, count);
         LoadingState = 2;
     }
     case 2: {
@@ -1444,12 +1444,12 @@ void cRider::updateBoost()
 }
 #endif
 
-INCLUDE_ASM("ai/rider", func_00120378__6cRider);
+INCLUDE_ASM("ai/rider", updateAnimSpeeds__6cRider);
 #ifdef SKIP_ASM
 // PS2 only: sets the speed of the head, torso and legs "relative 2nd" animations from the rider's speed over
 // the ground, then (every sixth AI tick, staggered by AIIndex) picks each part's look animation from where the
 // velocity points in that bone's frame.
-void cRider::func_00120378()
+void cRider::updateAnimSpeeds()
 {
     t4Vector velocity = Velocity - GroundVelocity;
     float speed = ~velocity;
@@ -1627,10 +1627,10 @@ void cRider::updateSplitMiscFX()
 }
 #endif
 
-INCLUDE_ASM("ai/rider", func_00120EB8__6cRiderb);
+INCLUDE_ASM("ai/rider", updateRiderFX__6cRiderb);
 #ifdef SKIP_ASM
 // PS2 only: forwards to cRiderHandler::updateRiderFX (no PSP counterpart).
-void cRider::func_00120EB8(bool unknown)
+void cRider::updateRiderFX(bool unknown)
 {
     RiderHandler->updateRiderFX(unknown);
 }
@@ -1719,10 +1719,10 @@ void cRider::updateSplit3()
 
 INCLUDE_ASM("ai/rider", updateSplit4__6cRider);
 #ifdef SKIP_ASM
-// Updates the animation speeds (func_00120378), then steps every slider toward its terminus.
+// Updates the animation speeds (updateAnimSpeeds), then steps every slider toward its terminus.
 void cRider::updateSplit4()
 {
-    func_00120378();
+    updateAnimSpeeds();
     Lean.Update();
     AnimLean.Update();
     TiltBwd.Update();
@@ -1883,11 +1883,11 @@ void cRider::alignRiderAxis(const t4Vector& axis, const t4Vector& velocity, floa
 }
 #endif
 
-INCLUDE_ASM("ai/rider", func_00121F30__6cRider);
+INCLUDE_ASM("ai/rider", updateLOD__6cRider);
 #ifdef SKIP_ASM
 // Picks the rider's model LOD from its depth in the view, scaled by the field of view: 0 below 6, 1 below 10,
 // else 2.
-void cRider::func_00121F30()
+void cRider::updateLOD()
 {
     const t4Matrix& view = cGraphicsMan::TheGraphicsMan->GetView();
     t4Vector viewPos = view * getPosition();
@@ -2005,7 +2005,7 @@ void cRider::renderBody()
         if (lights->mBoardIsAdditive || UberState >= eUS_UltraUber) {
             boardAdditive = true;
         }
-        func_00121F30();
+        updateLOD();
         cGraphicsMan::TheGraphicsMan->SetIrradiance(PlayerIrradiance, 1);
         cGraphicsMan::TheGraphicsMan->SetBlendMode(5);
         cGraphicsMan::TheGraphicsMan->SetViewportZBias(0.0f, Orientation.P);
@@ -2047,10 +2047,10 @@ void cRider::renderFX()
 }
 #endif
 
-INCLUDE_ASM("ai/rider", func_00122638__6cRider);
+INCLUDE_ASM("ai/rider", renderMiscFX__6cRider);
 #ifdef SKIP_ASM
 // PS2 only: the render step of the effect updateSplitMiscFX updates (called from cAI::render).
-void cRider::func_00122638()
+void cRider::renderMiscFX()
 {
     Unknown88C->func_002F2088();
 }
@@ -2527,11 +2527,11 @@ void cRider::OnStartObjectUse(int playerId)
     if (header->hideIllegalBoltOn) {
         cBEBoltInterface* equipment =
             static_cast<cBEBoltInterface*>(cBE::getBE()->getInterface(kInt_Unknown9));
-        cUnknownBoltDB* db = cBEBoltInterface::func_0014BDB8();
-        cBEProfileLib* career = equipment->func_0014AD50(AIIndex);
+        cUnknownBoltDB* db = cBEBoltInterface::getBoltDB();
+        cBEProfileLib* career = equipment->getCareer(AIIndex);
         int character = getIdentity();
-        int total = db->func_0014D988(character);
-        tUnknownCharBolt* bolt = db->func_0014D998(character);
+        int total = db->getNumCharBolts(character);
+        tUnknownCharBolt* bolt = db->getCharBolts(character);
         for (int i = 0; i < total; i++, bolt++) {
             int part = bolt->Unknown10;
             if (part >= 0 && (bolt->Unknown34 & 0x40)) {
@@ -2578,11 +2578,11 @@ void cRider::OnEndObjectUse(int playerId)
     if (GetSSXActorHeader(GetPlayer())->hideIllegalBoltOn) {
         cBEBoltInterface* equipment =
             static_cast<cBEBoltInterface*>(cBE::getBE()->getInterface(kInt_Unknown9));
-        cUnknownBoltDB* db = cBEBoltInterface::func_0014BDB8();
-        cBEProfileLib* career = equipment->func_0014AD50(AIIndex);
+        cUnknownBoltDB* db = cBEBoltInterface::getBoltDB();
+        cBEProfileLib* career = equipment->getCareer(AIIndex);
         int character = getIdentity();
-        int total = db->func_0014D988(character);
-        tUnknownCharBolt* bolt = db->func_0014D998(character);
+        int total = db->getNumCharBolts(character);
+        tUnknownCharBolt* bolt = db->getCharBolts(character);
         for (int i = 0; i < total; i++, bolt++) {
             int part = bolt->Unknown10;
             if (part >= 0 && (bolt->Unknown34 & 0x40)) {

@@ -22,11 +22,11 @@
 #include "ai/control/railslidecontrol.h"
 #include "ai/control/finishlinecontrol.h"
 
-INCLUDE_ASM("ai/player", func_00125B18__FPfP10cPadDeviceb);
+INCLUDE_ASM("ai/player", updateRumble__FPfP10cPadDeviceb);
 #ifdef SKIP_ASM
 // Decays the two rumble levels one tick and drives the two actuators of the pad from them. The g++ >? operator
 // keeps the operand order of retail's max.s, which EA::Math::fMax does not here.
-void func_00125B18(float* rumble, cPadDevice* pad, bool on)
+void updateRumble(float* rumble, cPadDevice* pad, bool on)
 {
     if (!on) {
         rumble[0] = rumble[1] = 0.0f;
@@ -184,7 +184,7 @@ void cPlayer::vibrationUpdate()
         if (players->getUseDualShock(getAIIndex())) {
             on = !SSXApp->getGame()->getReplay()->isPlayback();
         }
-        func_00125B18(&UnknownDFC, Pad, on);
+        updateRumble(&UnknownDFC, Pad, on);
     }
 }
 #endif

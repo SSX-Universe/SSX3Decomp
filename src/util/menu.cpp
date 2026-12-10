@@ -476,9 +476,9 @@ void cMenu::postRender()
 }
 #endif
 
-INCLUDE_ASM("util/menu", func_002CB350__FP18tUnknownMenuVertexRC5tRectT1);
+INCLUDE_ASM("util/menu", drawRect__FP18tUnknownMenuVertexRC5tRectT1);
 #ifdef SKIP_ASM
-void func_002CB350(tUnknownMenuVertex* vertices, const tRect& rect, const tRect& uv)
+void drawRect(tUnknownMenuVertex* vertices, const tRect& rect, const tRect& uv)
 {
     vertices[0].Position = t4Vector(rect.X, rect.Y, 0.0f, 1.0f);
     vertices[0].Uv.x = uv.X;
@@ -527,31 +527,31 @@ void cMenu::drawBox(const tRect& rect, const tARGB& colour)
     tRect uv;
     pos.set(rect.X, rect.Y, 5.0f, 5.0f);
     uv.set(0.0f, 0.0f, 0.25f, 0.25f);
-    func_002CB350(vertices, pos, uv);
+    drawRect(vertices, pos, uv);
     pos.set(right, rect.Y, 5.0f, 5.0f);
     uv.set(0.75f, 0.0f, 0.25f, 0.25f);
-    func_002CB350(vertices, pos, uv);
+    drawRect(vertices, pos, uv);
     pos.set(right, bottom, 5.0f, 5.0f);
     uv.set(0.75f, 0.75f, 0.25f, 0.25f);
-    func_002CB350(vertices, pos, uv);
+    drawRect(vertices, pos, uv);
     pos.set(rect.X, bottom, 5.0f, 5.0f);
     uv.set(0.0f, 0.75f, 0.25f, 0.25f);
-    func_002CB350(vertices, pos, uv);
+    drawRect(vertices, pos, uv);
     pos.set(left, rect.Y, width, 5.0f);
     uv.set(0.25f, 0.0f, 0.5f, 0.25f);
-    func_002CB350(vertices, pos, uv);
+    drawRect(vertices, pos, uv);
     pos.set(left, bottom, width, 5.0f);
     uv.set(0.25f, 0.75f, 0.5f, 0.25f);
-    func_002CB350(vertices, pos, uv);
+    drawRect(vertices, pos, uv);
     pos.set(rect.X, top, 5.0f, height);
     uv.set(0.0f, 0.25f, 0.25f, 0.5f);
-    func_002CB350(vertices, pos, uv);
+    drawRect(vertices, pos, uv);
     pos.set(right, top, 5.0f, height);
     uv.set(0.75f, 0.25f, 0.25f, 0.5f);
-    func_002CB350(vertices, pos, uv);
+    drawRect(vertices, pos, uv);
     pos.set(left, top, width, height);
     uv.set(0.25f, 0.25f, 0.5f, 0.5f);
-    func_002CB350(vertices, pos, uv);
+    drawRect(vertices, pos, uv);
 
     cGraphicsMan::TheGraphicsMan->SetDrawLayer(layer >? 0);
 }
@@ -2957,7 +2957,7 @@ void cUnknownGraphMenuItem::render(const tRect& rect)
         uv.Y = 0.0f;
         uv.W = 1.0f;
         uv.H = 1.0f;
-        func_002CB350(vertices, graph, uv);
+        drawRect(vertices, graph, uv);
     }
     float scaleX = graph.W / (Max.x - Min.x);
     float scaleY = graph.H / (Min.y - Max.y);
@@ -3014,7 +3014,7 @@ void cUnknownGraphMenuItem::render(const tRect& rect)
         markerUv.Y = 0.0f;
         markerUv.W = 1.0f;
         markerUv.H = 1.0f;
-        func_002CB350(vertices, marker, markerUv);
+        drawRect(vertices, marker, markerUv);
     }
     cGraphicsMan::TheGraphicsMan->SetDrawLayer(layer);
 }

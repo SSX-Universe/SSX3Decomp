@@ -643,7 +643,7 @@ void cRealFE::load()
     cAppMan::TheAppMan->LoadTimer.startload(3.5f);
     cAppMan::TheAppMan->LoadTimer.setnextpercent(20.0f);
     cBEBoltInterface* bolts = static_cast<cBEBoltInterface*>(cBE::getBE()->getInterface(static_cast<eBE_Interface>(9)));
-    bolts->func_0014BD78();
+    bolts->loadBoltDB();
     bolts->func_0014AF10();
     SSXApp->FELocale->loadFE();
     cAppMan::TheAppMan->LoadTimer.setnextpercent(50.0f);
@@ -651,8 +651,8 @@ void cRealFE::load()
     const char path[11] = "data/ui/fe";
     mpUIEngine->loadFile(path);
     cAppMan::TheAppMan->LoadTimer.setnextpercent(75.0f);
-    func_001A2B00();
-    mBoltFiles.func_0019CE68();
+    loadCharAnimations();
+    mBoltFiles.init();
     mRiders.init();
     cRealFE* apt = SSXApp->m_pAptFE;
     tPose pose;
@@ -704,7 +704,7 @@ void cRealFE::purge()
     cGraphicsMan::TheGraphicsMan->FlushRenderer();
     purgeCharAnimations();
     mRiders.purge();
-    mBoltFiles.func_0019CF40();
+    mBoltFiles.purge();
     cIrradianceDataBase::TheDataBase.Purge();
     SSXApp->m_pAptFE = 0;
     SSXApp->DebugFE = 0;
@@ -872,7 +872,7 @@ void cRealFE::update()
         }
         cSimpleCamera& camera = mCamera;
         camera.update();
-        mBoltFiles.func_0019D250();
+        mBoltFiles.update();
         mRiders.update();
         if (SSXApp->FEAsyncManager != 0) {
             SSXApp->FEAsyncManager->Update();
@@ -888,9 +888,9 @@ void cRealFE::update()
 }
 #endif
 
-INCLUDE_ASM("fe/fereal", func_001A2B00__7cRealFE);
+INCLUDE_ASM("fe/fereal", loadCharAnimations__7cRealFE);
 #ifdef SKIP_ASM
-void cRealFE::func_001A2B00()
+void cRealFE::loadCharAnimations()
 {
     int handle;
     FILESYS_addbigsync("data/char/anm.big", 0, 100, &handle);
@@ -906,7 +906,7 @@ void cRealFE::func_001A2B00()
 
 INCLUDE_ASM("fe/fereal", purgeCharAnimations__7cRealFE);
 #ifdef SKIP_ASM
-// Takes the animation sources loaded by func_001A2B00 out of the game's map and the database again.
+// Takes the animation sources loaded by loadCharAnimations out of the game's map and the database again.
 void cRealFE::purgeCharAnimations()
 {
     for (int i = 0; i < 1; i++) {

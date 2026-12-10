@@ -142,7 +142,7 @@ extern tARGB gStaticColour;
 extern const char* D_004A15BC;
 extern const char* D_004A15C0;
 // Checks the typed cheat code; returns 1 when it is one (unnamed; see docs/unnamed_symbols.md).
-int func_00187D38(const char* code);
+int applyCheatCode(const char* code);
 extern int D_004A14E0; // set while the save prompt is up
 extern int gReplayPadNum; // the pad of the last front-end input (PSP name)
 extern bool gInLodge; // when set, the save and load screen greys out two entries

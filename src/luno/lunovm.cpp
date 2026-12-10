@@ -72,7 +72,7 @@ luno::cLunoVar RiderDistanceFunc(int numArgs, luno::cLunoCArg* args);
 luno::cLunoVar RiderSpeedFunc(int numArgs, luno::cLunoCArg* args);
 luno::cLunoVar CurrentInstanceFunc(int numArgs, luno::cLunoCArg* args);
 luno::cLunoVar CurrentTaskFunc(int numArgs, luno::cLunoCArg* args);
-luno::cLunoVar func_003034F8(int numArgs, luno::cLunoCArg* args);
+luno::cLunoVar CurrentRailFunc(int numArgs, luno::cLunoCArg* args);
 luno::cLunoVar SetupMissionRiderFunc(int numArgs, luno::cLunoCArg* args);
 luno::cLunoVar RiderInVolumeFunc(int numArgs, luno::cLunoCArg* args);
 luno::cLunoVar SetGamePathFunc(int numArgs, luno::cLunoCArg* args);
@@ -186,7 +186,7 @@ tUnknownLunoCFunc gLunoCFuncHooks[114] = {
     RiderSpeedFunc,
     CurrentInstanceFunc,
     CurrentTaskFunc,
-    func_003034F8,
+    CurrentRailFunc,
     SetupMissionRiderFunc,
     RiderInVolumeFunc,
     SetGamePathFunc,

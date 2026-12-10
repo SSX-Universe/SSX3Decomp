@@ -104,7 +104,7 @@ public:
     void setGamePath(int path);
     // Unnamed: in a network game, connects to the other test machine (its address depends on this machine's own),
     // waits for the channel, then starts the game session and VoIP. It doesn't use this.
-    void func_0017D0A8();
+    void connectNetworkGame(); // descriptive name
     virtual void draw();
 
     // PSP names. The PS2 has no CurrentBoard, CurrentBoardTexture, CurrentMissionIdx or CurrentMovie.

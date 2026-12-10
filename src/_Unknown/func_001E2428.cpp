@@ -20,21 +20,21 @@ void func_001E2428(int peak)
     }
     switch (peak) {
     case 0:
-        if (!func_001E3A30(0x39)) {
-            func_001E3A78(0x39, true);
-            func_001E2FE0(0xFC, 0);
+        if (!getMessageFlag(0x39)) {
+            setMessageFlag(0x39, true);
+            postMessage(0xFC, 0);
         }
         break;
     case 1:
-        if (!func_001E3A30(0x3A)) {
-            func_001E3A78(0x39, true);
-            func_001E2FE0(0xFD, 0);
+        if (!getMessageFlag(0x3A)) {
+            setMessageFlag(0x39, true);
+            postMessage(0xFD, 0);
         }
         break;
     case 2:
-        if (!func_001E3A30(0x3B)) {
-            func_001E3A78(0x3B, true);
-            func_001E2FE0(0xFE, 0);
+        if (!getMessageFlag(0x3B)) {
+            setMessageFlag(0x3B, true);
+            postMessage(0xFE, 0);
         }
         break;
     }

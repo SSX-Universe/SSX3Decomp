@@ -59,9 +59,9 @@ void cWipeoutMotion::gainFocus(eMotionState prev)
 }
 #endif
 
-INCLUDE_ASM("ai/motion/wipeoutmotion", func_00136D40__14cWipeoutMotionRC8t4VectorT1RC5tPose);
+INCLUDE_ASM("ai/motion/wipeoutmotion", throwItem__14cWipeoutMotionRC8t4VectorT1RC5tPose);
 #ifdef SKIP_ASM
-void cWipeoutMotion::func_00136D40(const t4Vector& velocity, const t4Vector& angVelocity, const tPose& orientation)
+void cWipeoutMotion::throwItem(const t4Vector& velocity, const t4Vector& angVelocity, const tPose& orientation)
 {
     BoardOrientation = orientation;
     UseBoardOrientation = true;
@@ -92,7 +92,7 @@ INCLUDE_ASM("ai/motion/wipeoutmotion", step__14cWipeoutMotion);
 #ifdef SKIP_ASM
 void cWipeoutMotion::step()
 {
-    func_00136F30();
+    stepItemMotion();
     if (WipeoutMotionState == kWMS_Ground) {
         stepGroundMotion();
     } else {
@@ -105,7 +105,7 @@ INCLUDE_ASM("ai/motion/wipeoutmotion", resolve__14cWipeoutMotion);
 #ifdef SKIP_ASM
 void cWipeoutMotion::resolve()
 {
-    func_00137138();
+    resolveItemMotion();
     if (WipeoutMotionState == kWMS_Ground) {
         resolveGroundMotion();
     } else {
@@ -121,11 +121,11 @@ void cWipeoutMotion::loseFocus(eMotionState next)
 }
 #endif
 
-INCLUDE_ASM("ai/motion/wipeoutmotion", func_00136F30__14cWipeoutMotion);
+INCLUDE_ASM("ai/motion/wipeoutmotion", stepItemMotion__14cWipeoutMotion);
 #ifdef SKIP_ASM
 // Moves the loose board: its velocity with gravity and a little drag (capped at kph2cps(120)), and its rotation by
 // its spin, which slowly dies away.
-void cWipeoutMotion::func_00136F30()
+void cWipeoutMotion::stepItemMotion()
 {
     if (!UseBoardOrientation) {
         return;
@@ -148,11 +148,11 @@ void cWipeoutMotion::func_00136F30()
 }
 #endif
 
-INCLUDE_ASM("ai/motion/wipeoutmotion", func_00137138__14cWipeoutMotion);
+INCLUDE_ASM("ai/motion/wipeoutmotion", resolveItemMotion__14cWipeoutMotion);
 #ifdef SKIP_ASM
 // Collides the loose board with the terrain: pushes it out, then either bounces it (spinning it at random when it
 // has nearly stopped turning) or stops it where it lies.
-void cWipeoutMotion::func_00137138()
+void cWipeoutMotion::resolveItemMotion()
 {
     if (!UseBoardOrientation) {
         return;

@@ -9,10 +9,10 @@
 #include "main/game.h"
 #include "replay/replay.h"
 
-INCLUDE_ASM("_Unknown/func_001E1A30", func_001E1A30__Fii);
+INCLUDE_ASM("_Unknown/func_001E1A30", isMessageFromChar__Fii);
 #ifdef SKIP_ASM
 // Whether a message's sender is the given character (senders 0-9 are the riders).
-bool func_001E1A30(int sender, int character)
+bool isMessageFromChar(int sender, int character)
 {
     switch (sender) {
     case 0:

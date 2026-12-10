@@ -253,7 +253,7 @@ public:
                     const tARGB& colour, int alignX, int alignY, int alignFlags);
     // Unnamed (devvy: renderTime1): renderTime placed, scaled and coloured by element idx of defs (the position
     // plus posOff and the scale times scaleMul when given; color overrides the element's).
-    void func_001F16C0(int hour, int min, int sec, int frac, int flags, const tHUDDef* defs, int idx, int reflect,
+    void renderTime(int hour, int min, int sec, int frac, int flags, const tHUDDef* defs, int idx, int reflect,
                        const t2Vector* scaleMul, const t2Vector* posOff, const tARGB* color);
     // The wipeout recovery meter (PSP name): the square button icon, the capped bar and its fill, and with help the
     // RECOVER line. idx is the panel (its rider's controller mapping picks the icon) and the reflect flags.
@@ -290,7 +290,7 @@ public:
     // Draws text whose characters fly apart from its middle as t grows (PSP name and signature).
     void renderExplodeText(const char* text, float t, cFont* font, float x, float y);
     // Unnamed: draws count copies of the icon at defs[16] side by side, centred on pos or at the element place.
-    void func_0021F338(const tHUDDef* defs, int count, int flags, const t2Vector* pos, const t2Vector* scaleMul,
+    void renderTrickLevel(const tHUDDef* defs, int count, int flags, const t2Vector* pos, const t2Vector* scaleMul,
                        float alpha);
     // Draws text at element idx wrapped to the element width (PSP names and signatures); rect gets the extent.
     void renderMultiText(cFont* font, const tHUDDef* defs, int idx, const char* str, int reflect, tRect* rect);

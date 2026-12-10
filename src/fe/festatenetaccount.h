@@ -43,8 +43,8 @@ public:
     virtual void onWidgetCreate(cUIThing* widget);
     virtual void onWidgetEvent(cUIThing* widget, unsigned int event);
     virtual int onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int item);
-    virtual void func_001DE868(cUIState* popup);
-    virtual int func_001A8E40(int event, void* data);
+    virtual void setupHelp(cUIState* popup); // descriptive name
+    virtual int onNetEvent(int event, void* data); // descriptive name
     virtual void updateSkip();
     // The handlers of popups 0x809, 0x80B and 0x80C (unnamed).
     virtual void func_001A4928(cUIState* popup, unsigned int event);
@@ -52,34 +52,34 @@ public:
     virtual void func_001A4B20(cUIState* popup, unsigned int event);
 
     // Unnamed (see docs/unnamed_symbols.md).
-    int func_001A4670(int index);
-    int func_001A4740(int index);
-    void func_001A4750();
-    void func_001A4810(const char* name);
-    void func_001A4CE8(tUnknownUserReply* reply);
-    void func_001A4D90();
-    void func_001A4E28(tUnknownUserReply* reply);
-    int func_001A4FB0(int event, tUnknownUserReply* reply);
-    void func_001A5128(int selected, int count);
-    void func_001A52B0();
-    void func_001A5450();
-    void func_001A54D8();
-    bool func_001A56D0(const char* name);
-    int func_001A5768(const char* name);
-    int func_001A5800(const cBXString& name);
-    void func_001A5898();
-    void func_001A5FB8(int selected);
-    int func_001A6070(int index);
-    void func_001A63C8(int index, int state);
-    void func_001A6618(int index, const char* text, int miscData);
+    int getRowIconType(int index); // descriptive name
+    int getListIndex(int index); // descriptive name
+    void onKeyboardDone(); // descriptive name
+    void findUser(const char* name); // descriptive name
+    void onUserFound(tUnknownUserReply* reply); // descriptive name
+    void showLookingForSelf(); // descriptive name
+    void onUserNotFound(tUnknownUserReply* reply); // descriptive name
+    int onUserReply(int event, tUnknownUserReply* reply); // descriptive name
+    void setScrollButton(int selected, int count); // descriptive name
+    void getNextBuddy(); // descriptive name
+    void clearNames(); // descriptive name
+    void addNewBuddies(); // descriptive name
+    bool isNameListed(const char* name); // descriptive name
+    int findName(const char* name); // descriptive name
+    int findName(const cBXString& name); // descriptive name
+    void sortNames(); // descriptive name
+    void showXButton(int selected); // descriptive name
+    int showBuddyInfo(int index); // descriptive name
+    void showRowIcon(int index, int state); // descriptive name
+    void setRowText(int index, const char* text, int miscData); // descriptive name
     void func_001A66A8(int index, bool selected);
-    void func_001A6978();
-    void func_001A6C40(int index);
-    void func_001A6CA0();
-    void func_001A6E70();
+    void redrawList(); // descriptive name
+    void setSelectedRow(int index); // descriptive name
+    void updateNextHint(); // descriptive name
+    void remOldBuddies(); // descriptive name
     void func_001A6F70();
-    void func_001A7390(const char* record, bool unknown); // shows a buddy's presence
-    void func_001A71B0(int row, const char* name, int index);
+    void showPresence(const char* record, bool unknown); // shows a buddy's presence
+    void setRow(int row, const char* name, int index); // descriptive name
 
     /* 0x6D0 */ cBXString Unknown6D0; // the user found by a search
     /* 0x6D4 */ cBXString Unknown6D4; // the name searched for
@@ -104,14 +104,14 @@ public:
     virtual void onWidgetCreate(cUIThing* widget);
     virtual void onWidgetEvent(cUIThing* widget, unsigned int event);
     virtual int onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int item);
-    virtual int func_001A8E40(int event, void* data);
+    virtual int onNetEvent(int event, void* data); // descriptive name
     virtual void updateSkip();
 
     // Unnamed (see docs/unnamed_symbols.md).
-    void func_001A7DD8(const cPrivateMessage* message); // keeps the last 31 messages
-    void func_001A7ED8(const char* text);         // adds the player's own message
-    void func_001A7F78();                         // takes this sender's messages from the buddy list
-    void func_001A81F0();                         // shows the messages
+    void addMessage(const cPrivateMessage* message); // keeps the last 31 messages
+    void addSentMessage(const char* text);         // adds the player's own message
+    void collectMessages();                         // takes this sender's messages from the buddy list
+    void updateText();                         // shows the messages
 
     /* 0x6D0 */ cBXString Unknown6D0; // the other player
     /* 0x6D4 */ int Unknown6D4;
@@ -122,7 +122,7 @@ public:
 };
 
 // Scrolls the chat window after its text is rebuilt (unnamed).
-void func_001A83D8(cUITextScroll* scroll, int width, int numLines, int oldLineSize,
+void keepScrollPosition(cUITextScroll* scroll, int width, int numLines, int oldLineSize,
                    int oldSelected, int oldOffset, int first, int step);
 
 // "cFEUseExistingAccount" (retail vtable 0x00469068, constructor 0x001AC010).
@@ -138,19 +138,19 @@ public:
     virtual void onWidgetCreate(cUIThing* widget);
     virtual void onWidgetEvent(cUIThing* widget, unsigned int event);
     virtual int onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int item);
-    virtual void func_001DE868(cUIState* popup);
-    virtual int func_001A8E40(int event, void* data);
+    virtual void setupHelp(cUIState* popup); // descriptive name
+    virtual int onNetEvent(int event, void* data); // descriptive name
 
     // Unnamed (see docs/unnamed_symbols.md). The three checks show a popup and return false when a field is empty.
-    bool func_001AC2B8();
-    bool func_001AC360();
-    long func_001AC408();
-    bool func_001AC448();
+    bool validatePassword(); // descriptive name
+    bool validateAccountName(); // descriptive name
+    long validateFields(); // descriptive name
+    bool validateEmail(); // descriptive name
     void func_001AC9C0(cUIState* popup, unsigned int event);
     void func_001ACA88(cUIState* popup, unsigned int event);
     void func_001ACB48(cUIState* popup, unsigned int event);
     void func_001ACCD0(cUIState* popup, unsigned int event);
-    void func_001ACDD0();
+    void onKeyboardDone(); // descriptive name
 
     /* 0x6D0 */ int Unknown6D0;
     /* 0x6D4 */ int Unknown6D4; // set while popup 0x82C is answered with 0x11
@@ -172,15 +172,15 @@ public:
     virtual void onPopupEvent(cUIState* popup, unsigned int event);
     virtual void onWidgetCreate(cUIThing* widget);
     virtual void onWidgetEvent(cUIThing* widget, unsigned int event);
-    virtual void func_001DE868(cUIState* popup);
-    virtual int func_001A8E40(int event, void* data);
+    virtual void setupHelp(cUIState* popup); // descriptive name
+    virtual int onNetEvent(int event, void* data); // descriptive name
     virtual void func_001AD9C8(cUIState* popup, unsigned int event); // slot 33
 
     // Unnamed (see docs/unnamed_symbols.md).
-    void func_001AD208(const char* name);
-    void func_001AD3E8(cUIMenu* menu);
+    void submitPersona(const char* name); // descriptive name
+    void fillPersonaMenu(cUIMenu* menu); // descriptive name
     void func_001AD930(cUIState* popup, unsigned int event);
-    void func_001ADC30(void* data);
+    void onPersonaError(void* data); // descriptive name
 
     /* 0x6D0 */ int Unknown6D0; // set while a new persona's name is checked
     /* 0x6D4 */ int Unknown6D4; // the index of the persona to delete
