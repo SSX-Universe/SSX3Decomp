@@ -1400,7 +1400,8 @@ int cPS2GraphicsMan::AddTexture(const SHAPE* shape, const char* name, eGMTexLock
     if ((shape->Unknown0C & 0xF0000000) && *reinterpret_cast<const short*>(shape->Unknown08) != 0) {
         float distance = *reinterpret_cast<const short*>(shape->Unknown08) * (1.0f / 16384.0f);
         int k = static_cast<int>(-(log(240.0f / distance) * 1.4426950408889634) * 16.0);
-        func_0037D090(id, 5, 1, 0, bracket(-0x7FF, k, -0x87));
+        k = bracket(-0x7FF, k, -0x87);
+        func_0037D090(id, 5, 1, 0, k);
     }
     return id;
 }
