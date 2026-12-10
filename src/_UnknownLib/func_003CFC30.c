@@ -1,3 +1,579 @@
 #include "common.h"
 
 INCLUDE_ASM("_UnknownLib/func_003CFC30", func_003CFC30);
+#ifdef SKIP_ASM
+// One item of a path event (16 bytes).
+typedef struct {
+    unsigned int Unknown00; // the tracks it applies to
+    unsigned int Time;
+    unsigned int Flags;     // byte 1: what to do; bits 16-19: what to test; 20-21: block; 22: negate;
+                            // 23-25: the comparison; 26: done
+    unsigned int data;
+} tUnknownPathItem;
+
+typedef struct {
+    unsigned int Start;
+    unsigned int Unknown04;
+    unsigned int Stamp;
+    unsigned short Unknown0C;
+    unsigned short Unknown0E; // the low 6 bits: the item count
+    tUnknownPathItem Items[1];
+} tUnknownPathEvent;
+
+typedef struct {
+    short Unknown0;
+    unsigned short Unknown2;
+    unsigned int Unknown4;
+    unsigned int Unknown8;
+} tUnknownPathNode;
+
+typedef struct {
+    char Unknown00;
+    unsigned char Unknown01;
+    char Unknown02;
+    char Unknown03;
+    signed char Unknown04;
+    char Unknown05[0x2A];
+    unsigned char Unknown2F;
+    tUnknownPathNode* next;  // 0x30
+    signed char Unknown34;
+    char Unknown35;
+    short node;              // 0x36
+    char Unknown38[0x14];
+    int Unknown4C;
+    char Unknown50[4];
+    int sound;               // 0x54
+    char Unknown58[0xA8];
+    int state;               // 0x100
+    char Unknown104[0xC];
+} tUnknownPathTrack; // 0x110
+
+typedef struct {
+    unsigned int Unknown00[4];
+    int Unknown10;
+    int Unknown14;
+    int Unknown18;
+    int Unknown1C;
+} tUnknownPathTiming;
+
+typedef struct {
+    char Unknown00[8];
+    int Unknown08;
+    char Unknown0C[8];
+    int Unknown14;
+    int Unknown18;
+    int Unknown1C;
+    int Unknown20;
+    int Unknown24;
+    int Unknown28;
+    char Unknown2C[4];
+    unsigned int Unknown30;  // the player id
+    char* data;              // 0x34
+    short* offsets;          // 0x38: of the nodes, in words
+    char Unknown3C[4];
+    short* eventOffsets;     // 0x40
+    char Unknown44[0xBC - 0x44];
+    short vars[16];          // 0xBC
+    char UnknownDC[0x91C - 0xDC];
+    int Unknown91C;
+} tUnknownPathPlayer;
+
+extern tUnknownPathPlayer* D_0044F420;
+extern unsigned int D_0044F438; // the path tick
+extern int D_0044F43C;          // the log flags
+extern char D_004959D0[];       // the bad node message
+
+tUnknownPathTrack* func_003D5290(int id);
+int func_003D32B8(tUnknownPathTrack* track, tUnknownPathTiming* timing);
+int func_003D41A8(tUnknownPathTrack* track);
+int func_003D3900(int id, int start, int vel);
+int func_003D0CC8(tUnknownPathTrack* track);
+void func_003D0C20(tUnknownPathItem* first, tUnknownPathItem* last);
+void func_003D0B78(tUnknownPathItem* first, int count, tUnknownPathItem* last);
+void func_003D1658(const char* format, ...);
+void func_002AEC28(int sound);
+void func_002AF838(int sound);
+void func_002AF7A0(int sound, int pause);
+void func_002AF4E0(int sound, int fx, int level);
+void func_002AF580(int sound, int value);
+int func_002AF480(int sound);
+int func_002AF4B0(int sound);
+void func_003D6378(tUnknownPathTrack* track, int target, int time);
+void func_003D63F8(tUnknownPathTrack* track, int target, int time);
+void func_003D6448(tUnknownPathTrack* track, int target, int time);
+void func_003D62C8(tUnknownPathTrack* track, int level);
+void* func_003D2068(void* event);
+int func_003D1F80(unsigned int id, void* event);
+void func_003D2218(void);
+void func_003D21C0(void* event, int on);
+
+// 77.89%: same behaviour, see docs/problematic_functions.md. EA path library (C).
+// Runs one item of a path event on each track it names. Returns nonzero once the item is done.
+int func_003CFC30(tUnknownPathEvent* event, tUnknownPathItem* item)
+{
+    unsigned int data = item->data;
+    int saved = D_0044F420->Unknown91C;
+    int result = 0;
+    int i;
+
+    for (i = 0; i < 24; i++) {
+        tUnknownPathTrack* track;
+
+        if (!(item->Unknown00 & (1 << i))) {
+            continue;
+        }
+        track = func_003D5290((item->Unknown00 & 0xFF000000 & D_0044F420->Unknown30) | (1 << i));
+        if (!track) {
+            continue;
+        }
+        switch (((unsigned char*)&item->Flags)[1]) {
+        case 2: // wait for a time
+            if (D_0044F438 - event->Stamp >= data) {
+                item->Flags |= 0x4000000;
+            }
+            break;
+        case 3: { // wait for a point in the track
+            tUnknownPathTiming timing;
+            int mode;
+            func_002AEC28(track->sound);
+            if (func_003D32B8(track, &timing) < 0) {
+                break;
+            }
+            ((unsigned char*)&item->Flags)[1] = 2;
+            mode = (item->data >> 4) & 0xF;
+            switch (mode) {
+            case 0:
+                item->data = timing.Unknown10;
+                break;
+            case 1:
+                item->data = timing.Unknown14;
+                break;
+            case 2:
+                item->data = timing.Unknown18;
+                break;
+            case 3: {
+                tUnknownPathNode* node =
+                    (tUnknownPathNode*)(D_0044F420->data + D_0044F420->offsets[track->node] * 4);
+                if (!(item->data & 0xF)) {
+                    item->data = (item->data & 0xFF000FFF) | ((node->Unknown8 >> 20) << 12);
+                    item->data = (item->data & ~0xF) | 1;
+                }
+                if (((item->data >> 12) & 0xFFF) != node->Unknown8 >> 20) {
+                    ((unsigned char*)&item->Flags)[1] = 2;
+                    item->data = timing.Unknown18;
+                    event->Stamp = D_0044F438;
+                } else {
+                    ((unsigned char*)&item->Flags)[1] = mode;
+                }
+                break;
+            }
+            }
+            break;
+        }
+        case 4: { // branch to a node
+            tUnknownPathTrack save = *track;
+            int target = (short)data;
+            int part = (signed char)(data >> 16);
+            int current;
+
+            if ((unsigned int)(target + 0x1F) < 0x10) {
+                target = D_0044F420->vars[-target & 0xF];
+            }
+            if (part < -0xF && target >= -0x1F) {
+                part = D_0044F420->vars[-part & 0xF];
+            }
+            if (target < 0 || *(unsigned short*)(D_0044F420->data + 0x12) < target) {
+                if (D_0044F43C & 0x20) {
+                    func_003D1658(D_004959D0, target);
+                }
+                target = -1;
+            } else if (target == -0x21) {
+                target = track->node;
+            } else if (part == -0x20) {
+                part = D_0044F420->Unknown08;
+            }
+            current = track->node;
+            if (part >= 0) {
+                unsigned int n;
+                for (n = 0; n < *(unsigned short*)(D_0044F420->data + 0x12); n++) {
+                    char* node = D_0044F420->data + D_0044F420->offsets[n] * 4;
+                    if (((*(unsigned int*)node >> 21) & 0x3F) == part && *(short*)node == 0 && --target == 0) {
+                        target = n;
+                        break;
+                    }
+                }
+                if (n >= *(unsigned short*)(D_0044F420->data + 0x12)) {
+                    target = -1;
+                }
+            }
+            if (data & 0x1000000) {
+                func_002AF838(track->sound);
+            } else if (track->Unknown4C && !track->Unknown2F) {
+                func_003D0CC8(track);
+                if (track->state != 2 && track->state != 5) {
+                    result = -9999;
+                }
+            }
+            if (result != -9999) {
+                track->node = func_003D3900(current, target, track->Unknown01);
+                result = func_003D41A8(track);
+            }
+            if (result >= 0) {
+                item->Flags |= 0x4000000;
+            } else if (result != -9999) {
+                D_0044F420->Unknown91C = saved;
+                *track = save;
+            }
+            break;
+        }
+        case 5:
+            func_002AF7A0(track->sound, data & 1);
+            track->Unknown03 = data & 1;
+            item->Flags |= 0x4000000;
+            break;
+        case 6:
+            D_0044F420->Unknown14 = data >> 16;
+            D_0044F420->Unknown18 = (int)(data << 17) >> 25;
+            func_003D6378(track, (signed char)data, (int)(data << 17) >> 25);
+            item->Flags |= 0x4000000;
+            break;
+        case 11:
+            D_0044F420->Unknown1C = data >> 16;
+            D_0044F420->Unknown20 = (int)(data << 17) >> 25;
+            func_003D63F8(track, (signed char)data, (int)(data << 17) >> 25);
+            item->Flags |= 0x4000000;
+            break;
+        case 16:
+            D_0044F420->Unknown24 = data >> 16;
+            D_0044F420->Unknown28 = (int)(data << 17) >> 25;
+            func_003D6448(track, (signed char)data, (int)(data << 17) >> 25);
+            item->Flags |= 0x4000000;
+            break;
+        case 7:
+            func_002AF4E0(track->sound, (signed char)data, (signed char)(data >> 8));
+            item->Flags |= 0x4000000;
+            break;
+        case 8:
+            func_002AF580(track->sound, (signed char)data);
+            item->Flags |= 0x4000000;
+            break;
+        case 12:
+            func_003D1F80(D_0044F420->Unknown30,
+                          func_003D2068(D_0044F420->data + D_0044F420->eventOffsets[(signed char)data] * 4));
+            item->Flags |= 0x4000000;
+            break;
+        case 13:
+        case 14:
+        case 15:
+            if ((signed char)data == -1) {
+                func_003D2218();
+            } else {
+                func_003D21C0(D_0044F420->data + D_0044F420->eventOffsets[(signed char)data] * 4,
+                              (signed char)(data >> 8));
+            }
+            item->Flags |= 0x4000000;
+            break;
+        case 9:
+            track->Unknown34 = data;
+            func_003D62C8(track, track->Unknown04);
+            item->Flags |= 0x4000000;
+            break;
+        case 10: // set a variable
+            if (((data >> 16) & 0xFF) < 0x10) {
+                if ((short)data == -0x21) {
+                    data = (data & 0xFFFF0000) | (unsigned short)track->node;
+                } else if ((short)data == -0x20) {
+                    data = (data & 0xFFFF0000) | (unsigned short)D_0044F420->Unknown08;
+                }
+                D_0044F420->vars[(signed char)(data >> 16)] = data;
+            }
+            item->Flags |= 0x4000000;
+            break;
+        case 1: // test, and skip the block when false
+            switch ((item->Flags >> 16) & 0xF) {
+            case 0:
+                item->Flags |= 0x4000000;
+                break;
+            case 1: {
+                int state = func_003D0CC8(track);
+                if (data == 6) {
+                    item->Flags = (item->Flags & 0xFFF0FFFF) | 0x20000 | 0x400000 | 0x4000000;
+                    ((unsigned short*)&item->data)[1] = 0;
+                    ((unsigned short*)&item->data)[0] = track->node;
+                } else {
+                    if (data == 5 && state == 2) {
+                        item->Flags |= 0x4000000;
+                    }
+                    if (data == state) {
+                        item->Flags |= 0x4000000;
+                    }
+                }
+                break;
+            }
+            case 2: {
+                tUnknownPathNode* node =
+                    (tUnknownPathNode*)(D_0044F420->data + D_0044F420->offsets[(short)data] * 4);
+                switch ((item->Flags >> 23) & 7) {
+                case 0:
+                    item->Flags |= 0x4000000;
+                    break;
+                case 1:
+                    switch ((int)data >> 16) {
+                    case 0:
+                        if (track->node == (short)data) {
+                            item->Flags |= 0x4000000;
+                        }
+                        break;
+                    case 1:
+                        if (node && node->Unknown0 == 0 && track->next &&
+                            (node->Unknown8 & 0xFFF00000) == (track->next->Unknown8 & 0xFFF00000)) {
+                            item->Flags |= 0x4000000;
+                        }
+                        break;
+                    case 2:
+                        if (track->next && (int)((*(unsigned int*)track->next >> 21) & 0x3F) == (short)data) {
+                            item->Flags |= 0x4000000;
+                        }
+                        break;
+                    }
+                    break;
+                case 2:
+                    switch ((int)data >> 16) {
+                    case 0:
+                        if (track->node != (short)data) {
+                            item->Flags |= 0x4000000;
+                        }
+                        break;
+                    case 1:
+                        if (node && node->Unknown0 == 0 && track->next &&
+                            (node->Unknown8 & 0xFFF00000) != (track->next->Unknown8 & 0xFFF00000)) {
+                            item->Flags |= 0x4000000;
+                        }
+                        break;
+                    case 2:
+                        if (track->next && (int)((*(unsigned int*)track->next >> 21) & 0x3F) != (short)data) {
+                            item->Flags |= 0x4000000;
+                        }
+                        break;
+                    }
+                    break;
+                case 3:
+                    switch ((int)data >> 16) {
+                    case 0:
+                        if (track->node > (short)data) {
+                            item->Flags |= 0x4000000;
+                        }
+                        break;
+                    case 1:
+                        if (track->next && node && node->Unknown0 == 0 &&
+                            (track->next->Unknown8 >> 20) > (node->Unknown8 >> 20)) {
+                            item->Flags |= 0x4000000;
+                        }
+                        break;
+                    case 2:
+                        if (track->next && (int)((*(unsigned int*)track->next >> 21) & 0x3F) > (short)data) {
+                            item->Flags |= 0x4000000;
+                        }
+                        break;
+                    }
+                    break;
+                case 4:
+                    switch ((int)data >> 16) {
+                    case 0:
+                        if (track->node < (short)data) {
+                            item->Flags |= 0x4000000;
+                        }
+                        break;
+                    case 1:
+                        if (track->next && node && node->Unknown0 == 0 &&
+                            (track->next->Unknown8 >> 20) < (node->Unknown8 >> 20)) {
+                            item->Flags |= 0x4000000;
+                        }
+                        break;
+                    case 2:
+                        if (track->next && (int)((*(unsigned int*)track->next >> 21) & 0x3F) < (short)data) {
+                            item->Flags |= 0x4000000;
+                        }
+                        break;
+                    }
+                    break;
+                case 5:
+                    switch ((int)data >> 16) {
+                    case 0:
+                        if (track->node >= (short)data) {
+                            item->Flags |= 0x4000000;
+                        }
+                        break;
+                    case 1:
+                        if (track->next && node && node->Unknown0 == 0 &&
+                            (track->next->Unknown8 >> 20) >= (node->Unknown8 >> 20)) {
+                            item->Flags |= 0x4000000;
+                        }
+                        break;
+                    case 2:
+                        if (track->next && (int)((*(unsigned int*)track->next >> 21) & 0x3F) >= (short)data) {
+                            item->Flags |= 0x4000000;
+                        }
+                        break;
+                    }
+                    break;
+                case 6:
+                    switch ((int)data >> 16) {
+                    case 0:
+                        if (track->node <= (short)data) {
+                            item->Flags |= 0x4000000;
+                        }
+                        break;
+                    case 1:
+                        if (track->next && node && node->Unknown0 == 0 &&
+                            (track->next->Unknown8 >> 20) <= (node->Unknown8 >> 20)) {
+                            item->Flags |= 0x4000000;
+                        }
+                        break;
+                    case 2:
+                        if (track->next && (int)((*(unsigned int*)track->next >> 21) & 0x3F) <= (short)data) {
+                            item->Flags |= 0x4000000;
+                        }
+                        break;
+                    }
+                    break;
+                }
+                break;
+            }
+            case 3: {
+                int x = track->Unknown34;
+                switch ((item->Flags >> 23) & 7) {
+                case 0:
+                    item->Flags |= 0x4000000;
+                    break;
+                case 1:
+                    if (x == (int)data) {
+                        item->Flags |= 0x4000000;
+                    }
+                    break;
+                case 2:
+                    if (x != (int)data) {
+                        item->Flags |= 0x4000000;
+                    }
+                    break;
+                case 3:
+                    if (x > (int)data) {
+                        item->Flags |= 0x4000000;
+                    }
+                    break;
+                case 4:
+                    if (x < (int)data) {
+                        item->Flags |= 0x4000000;
+                    }
+                    break;
+                case 5:
+                    if (x >= (int)data) {
+                        item->Flags |= 0x4000000;
+                    }
+                    break;
+                case 6:
+                    if (x <= (int)data) {
+                        item->Flags |= 0x4000000;
+                    }
+                    break;
+                }
+                break;
+            }
+            case 5: {
+                int x = func_002AF480(track->sound);
+                switch ((item->Flags >> 23) & 7) {
+                case 0:
+                    item->Flags |= 0x4000000;
+                    break;
+                case 1:
+                    if (x == (int)data) {
+                        item->Flags |= 0x4000000;
+                    }
+                    break;
+                case 2:
+                    if (x != (int)data) {
+                        item->Flags |= 0x4000000;
+                    }
+                    break;
+                case 3:
+                    if (x > (int)data) {
+                        item->Flags |= 0x4000000;
+                    }
+                    break;
+                case 4:
+                    if (x < (int)data) {
+                        item->Flags |= 0x4000000;
+                    }
+                    break;
+                case 5:
+                    if (x >= (int)data) {
+                        item->Flags |= 0x4000000;
+                    }
+                    break;
+                case 6:
+                    if (x <= (int)data) {
+                        item->Flags |= 0x4000000;
+                    }
+                    break;
+                }
+                break;
+            }
+            case 4: {
+                int x = func_002AF4B0(track->sound);
+                switch ((item->Flags >> 23) & 7) {
+                case 0:
+                    item->Flags |= 0x4000000;
+                    break;
+                case 1:
+                    if (x == (int)data) {
+                        item->Flags |= 0x4000000;
+                    }
+                    break;
+                case 2:
+                    if (x != (int)data) {
+                        item->Flags |= 0x4000000;
+                    }
+                    break;
+                case 3:
+                    if (x > (int)data) {
+                        item->Flags |= 0x4000000;
+                    }
+                    break;
+                case 4:
+                    if (x < (int)data) {
+                        item->Flags |= 0x4000000;
+                    }
+                    break;
+                case 5:
+                    if (x >= (int)data) {
+                        item->Flags |= 0x4000000;
+                    }
+                    break;
+                case 6:
+                    if (x <= (int)data) {
+                        item->Flags |= 0x4000000;
+                    }
+                    break;
+                }
+                break;
+            }
+            }
+            if (!(item->Flags & 0x4000000)) {
+                func_003D0C20(item, (tUnknownPathItem*)((char*)event + (event->Unknown0E & 0x3F) * 0x10));
+            }
+            if (item->Flags & 0x400000) {
+                item->Flags = (item->Flags & ~0x4000000) | (((((int)item->Flags >> 26) ^ 1) & 1) << 26);
+            }
+            if ((item->Flags & 0x300000) == 0x100000 || (item->Flags & 0x300000) == 0x200000) {
+                if (item->Flags & 0x4000000) {
+                    func_003D0B78(item, (item->Flags >> 26) & 1,
+                                  (tUnknownPathItem*)((char*)event + (event->Unknown0E & 0x3F) * 0x10));
+                }
+                item->Flags |= 0x4000000;
+            }
+            break;
+        }
+    }
+    return (item->Flags >> 26) & 1;
+}
+#endif

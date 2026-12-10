@@ -1592,3 +1592,4 @@ written (user-reviewed 2026-12-10); the real current-buffer variable is unconfir
 - **Tried:** worldpainterquery.h before the curves (43%), the curves and menu colours before cfm_sav.h (33%),
   file-static curves (no change).
 
+| _UnknownLib/func_003CFC30 | `func_003CFC30` | 77.89% | equivalent | EA path library event item runner. First pass: ours is 276 bytes longer because retail shares the tails of the comparison switches and the done-flag stores more than our build does. |
