@@ -55,6 +55,7 @@ class cReplayFramePtr;
 
 class cCollectPool {
 public:
+    cCollectPool() { init(); }
     ~cCollectPool() {} // empty: retail keeps the array destructor loop
     void init();
     int collectCount();
@@ -66,7 +67,7 @@ public:
     /* 0x000 */ unsigned int PoolId;
     /* 0x004 */ int Size;
     /* 0x008 */ int NumInstIds;
-    /* 0x00C */ tResourceID InstIds[64];
+    /* 0x00C */ tInvalidResourceID InstIds[64]; // invalid until collected (the constructor loop)
 };
 class cWScriptMission;
 struct tWScriptMissionData;
@@ -158,7 +159,7 @@ public:
     /* 0x020 */ int MissionTicks;
     /* 0x024 */ int MissionTicksDir;
     /* 0x028 */ bool MissionHeightEnable;
-    /* 0x02C */ tResourceID MissionHeightInstId;
+    /* 0x02C */ tInvalidResourceID MissionHeightInstId; // -1 from the constructor
     /* 0x030 */ int MissionHeightBeing;
     /* 0x034 */ bool MissionTrickEnable;
     /* 0x038 */ tTrickNameDef MissionTrick;
