@@ -453,16 +453,6 @@ Same behaviour. Retail tests the game mode as `lb v0; xori v0,v0,4; bnel v0,zero
 uses `bne`. Tried: the cast getter and the raw char, `!(mode == 4)`, a halfPipe bool local, a negated && chain,
 a flag set by an if, a direct if, and isBackCountry() (PSP name) written two ways.
 
-## inseq/inseq: GetCubicSplineValue__FfPf (91.67%)
-
-Horner evaluation of a cubic. Same loads, multiplies and adds; retail gives each step's result a new float
-register (fv1, then fv0, ft0..ft2 for the loads), GCC here reuses fv0/fv1. Tried: the single Horner
-expression (91.67%), loading the four coefficients into locals first (91.67%), the expanded polynomial (53%).
-The stepwise form (`float result = coeffs[0]; result = result * t + coeffs[1];` and so on) gives retail's first
-step (product in $f1, coefficients in $f2-$f4) and second step, but the last product stays in $f0 where retail
-uses $f1. 60 combinations of the step spellings (`result *= t; result += c`, operand orders, a final
-`return result * t + coeffs[3]`) were compiled; none gives the last product its own register.
-
 ## object/animcombo: `__14cAnimComboNodeiP15tInstanceRecordPC18tMakeAnimComboData` (90.11%)
 
 Same size and behaviour. Retail loads TheAppMan (for the inline ticks2secs) before the AnimSpeed2 operands; ours
