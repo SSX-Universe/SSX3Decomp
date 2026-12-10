@@ -15,7 +15,7 @@ INCLUDE_ASM("bx/blockman", init__9cBlockManiPC21tUnknownBlockPoolDesci);
 #ifdef SKIP_ASM
 // Allocates one buffer holding the pool table and every pool's blocks, and links each pool's blocks into a
 // free list.
-// 96.42% (same behaviour): see docs/problematic_functions.md.
+// 96.47% (same behaviour): see docs/problematic_functions.md.
 void cBlockMan::init(int numPools, const tUnknownBlockPoolDesc* descs, int alignment)
 {
     Allignment = alignment;
@@ -39,7 +39,7 @@ void cBlockMan::init(int numPools, const tUnknownBlockPoolDesc* descs, int align
         for (int j = 0; j < descs[pool].NumBlocks - 1; j++) {
             *reinterpret_cast<char**>(blocks + j * blockSize) = blocks + (j + 1) * blockSize;
         }
-        *reinterpret_cast<char**>(blocks + (descs[pool].NumBlocks - 1) * blockSize) = 0;
+        *reinterpret_cast<char**>(blocks + blockSize * (descs[pool].NumBlocks - 1)) = 0;
         blocks += poolSize;
     }
 }

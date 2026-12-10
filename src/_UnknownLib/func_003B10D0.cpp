@@ -40,8 +40,8 @@ struct tUnknownDLList {
         tUnknownDLNode* tail = head.prev;
         tail->next = added;
         head.prev = added;
-        added->next = &head;
         added->prev = tail;
+        added->next = &head;
     }
 };
 
@@ -55,7 +55,6 @@ public:
 
 INCLUDE_ASM("_UnknownLib/func_003B10D0", func_003B10D0__FP23PS2_SONY_CODEC_INTERNAL);
 #ifdef SKIP_ASM
-// 94.04%: same code; the registers and the order of the two clearing stores differ (docs/problematic_functions.md).
 // Moves the first frame of the free list to the used list and returns it with one reference, or 0 if none is free.
 tUnknownSonyFrame* func_003B10D0(PS2_SONY_CODEC_INTERNAL* self)
 {
