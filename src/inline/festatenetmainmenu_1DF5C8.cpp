@@ -29,4 +29,4 @@ INCLUDE_ASM("inline/festatenetmainmenu_1DF5C8", __24cFEStateNetQuickMessages);
 
 INCLUDE_ASM("inline/festatenetmainmenu_1DF5C8", _$_24cFEStateNetQuickMessages);
 
-INCLUDE_ASM("inline/festatenetmainmenu_1DF5C8", func_001DF778);
+INCLUDE_ASM("inline/festatenetmainmenu_1DF5C8", func_001DF778__24cFEStateNetQuickMessages);

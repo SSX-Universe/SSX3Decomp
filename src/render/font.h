@@ -49,6 +49,8 @@ public:
     void text(float x, float y, const unsigned short* str);
     void vtextf(float x, float y, const char* format, char* args);
     void textf(float x, float y, const char* format, ...);
+    // Unnamed: the same body as textf(x, y, format, ...), emitted a second time (inline/font_1DC990).
+    void func_001DC990(float x, float y, const char* format, ...);
     void textf(float x, float y, float scaleX, float scaleY, const char* format, ...);
     void centertext(float x, float y, const char* str);
     void centertext(float x, float y, const unsigned short* str);
@@ -154,6 +156,13 @@ inline void cFont::textf(float x, float y, float scaleX, float scaleY, const cha
     Scale.y = BaseScale.y * scaleY;
     vtextf(x, y, format, args);
     Scale = BaseScale;
+}
+
+inline void cFont::func_001DC990(float x, float y, const char* format, ...)
+{
+    va_list args;
+    va_start(args, format);
+    vtextf(x, y, format, args);
 }
 
 inline void cFont::centertextf(float x, float y, const char* format, ...)

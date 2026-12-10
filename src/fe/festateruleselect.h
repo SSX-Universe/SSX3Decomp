@@ -45,6 +45,7 @@ extern int D_004A1A70;
 class cFEStateBraggingRights : public cFEStateNet {
 public:
     virtual void onMenuGainFocus(cUIGroup* group); // empty in retail
+    cFEStateBraggingRights(); // the default constructor (never called)
     cFEStateBraggingRights(cUIEngine* engine);
     virtual ~cFEStateBraggingRights();
     virtual void onGainFocus(cUIState* state);
@@ -148,6 +149,10 @@ inline cBraggingRightsMenu::~cBraggingRightsMenu()
 {
 }
 
+
+inline cFEStateBraggingRights::cFEStateBraggingRights() : cFEStateNet(0, 0)
+{
+}
 
 inline cFEStateBraggingRights::~cFEStateBraggingRights()
 {

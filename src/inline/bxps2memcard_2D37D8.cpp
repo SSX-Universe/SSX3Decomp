@@ -32,7 +32,7 @@ INCLUDE_ASM("inline/bxps2memcard_2D37D8", GetDeviceNameRaw__11cPS2MemCardiPUsi);
 
 INCLUDE_ASM("inline/bxps2memcard_2D37D8", HasCustomDeviceName__11cPS2MemCard);
 
-INCLUDE_ASM("inline/bxps2memcard_2D37D8", func_002D39B0);
+INCLUDE_ASM("inline/bxps2memcard_2D37D8", func_002D39B0__11cPS2MemCard);
 
 INCLUDE_ASM("inline/bxps2memcard_2D37D8", GetLastError__11cPS2MemCard);
 

@@ -6,7 +6,7 @@
 #endif
 #include "render/font.h"
 
-INCLUDE_ASM("inline/font_1DC990", func_001DC990);
+INCLUDE_ASM("inline/font_1DC990", func_001DC990__5cFontffPCce);
 
 INCLUDE_ASM("inline/font_1DC990", textf__5cFontffffPCce);
 

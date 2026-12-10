@@ -121,6 +121,7 @@ public:
     void func_001C2468(int index); // unnamed; shows the index+1 label and the message text
     void func_001C2A18(); // unnamed; stores the text the keyboard popup returned for message Unknown69C->miMiscData
     void func_001C2578(cUIText* text, const char* string); // unnamed
+    int func_001DF778() { return Unknown6D0; }              // unnamed
 
     /* 0x6D0 */ int Unknown6D0;
     /* 0x6D4 */ cUIText* Unknown6D4[10]; // the ten message widgets
