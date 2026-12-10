@@ -36,7 +36,7 @@ static inline int PreviousRow(int row)
     return row - 1 > -1 ? row - 1 : 0;
 }
 
-// 82.33%: same behaviour, see docs/problematic_functions.md.
+// 84.76%: same behaviour, see docs/problematic_functions.md.
 // Reads the subtitles from a tab-separated text. The header row (the first row naming a known column) says which
 // column holds which setting; each row after it makes one subtitle, starting as a copy of the one before.
 void tUnknownSubtitleArray::func_003AF7F0(char* text, unsigned int length)
@@ -53,9 +53,19 @@ void tUnknownSubtitleArray::func_003AF7F0(char* text, unsigned int length)
     int column;
     char saved = 0;
 
-    for (i = 0; i < 13; i++) {
-        columns[i] = -1;
-    }
+    columns[0] = -1;
+    columns[1] = -1;
+    columns[2] = -1;
+    columns[3] = -1;
+    columns[4] = -1;
+    columns[5] = -1;
+    columns[6] = -1;
+    columns[7] = -1;
+    columns[8] = -1;
+    columns[9] = -1;
+    columns[10] = -1;
+    columns[11] = -1;
+    columns[12] = -1;
     for (i = 0; i < 13; i++) {
         lengths[i] = strlen(words.word[i]);
     }
