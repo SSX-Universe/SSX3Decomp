@@ -11,12 +11,12 @@ Snapshot as of 2026-12-10.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 13,777 | 97.97% |
-| Partial | 240 | 1.71% |
-| Not started | 45 | 0.32% |
+| Matching | 13,779 | 97.99% |
+| Partial | 241 | 1.71% |
+| Not started | 42 | 0.30% |
 | **Total** | **14,062** | |
 
-Code matched: 2,713,804 of 3,135,828 bytes (86.54%).
+Code matched: 2,713,924 of 3,135,828 bytes (86.55%).
 
 Not counted above: 1,044 functions (197,664 bytes) in asm segments with no source file. They are the Sony SDK libraries, the toolchain's libc and libgcc, and hand-written assembly, which stay asm (see the roadmap in AGENTS.md).
 
@@ -32,7 +32,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `scripter/ssxscriptengine` | 170 | 2 | 0 | 172 |
 | `fe/festatenetcreate` | 134 | 1 | 0 | 135 |
 | `inseq/inseq` | 132 | 0 | 0 | 132 |
-| `render/ps2graphicsman` | 121 | 7 | 5 | 133 |
+| `render/ps2graphicsman` | 121 | 8 | 4 | 133 |
 | `main/memcard` | 118 | 2 | 0 | 120 |
 | `sound/ssxSFX` | 116 | 4 | 0 | 120 |
 | `fe/festaterewards` | 117 | 2 | 0 | 119 |
@@ -383,6 +383,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `inline/ssxscriptengine_283C20` | 9 | 0 | 0 | 9 |
 | `inline/uipair_3A5420` | 9 | 0 | 0 | 9 |
 | `input/inputmap` | 9 | 0 | 0 | 9 |
+| `intersect/aifwddiff` | 9 | 0 | 0 | 9 |
 | `intersect/overlaplist` | 7 | 2 | 0 | 9 |
 | `intersect/worldline` | 9 | 0 | 0 | 9 |
 | `object/meshanimnode` | 9 | 0 | 0 | 9 |
@@ -404,7 +405,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `inline/uithing_3A47A8` | 8 | 0 | 0 | 8 |
 | `input/padcache` | 8 | 0 | 0 | 8 |
 | `input/ps2pad` | 8 | 0 | 0 | 8 |
-| `intersect/aifwddiff` | 8 | 0 | 1 | 9 |
 | `lib/spch/spchinit` | 8 | 0 | 0 | 8 |
 | `object/boostnode` | 8 | 0 | 0 | 8 |
 | `object/railmannode` | 8 | 0 | 0 | 8 |
@@ -1236,6 +1236,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_00391360` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00391418` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00391480` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_003914F8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00391508` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00392DF0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00392E60` | 1 | 0 | 0 | 1 |
@@ -6658,7 +6659,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `cAIFwdDiffCache::func_00391418(t4Matrix const *)` | Matching | 96.15% | 104 |
+| `tUnknownVu0Patch::func_00391418(t4Matrix const *)` | Matching | 96.15% | 104 |
 
 ### `_Unknown/func_00391480`
 
@@ -6666,11 +6667,15 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_00391480` | Matching | 100.00% | 120 |
+| `tUnknownVu0Patch::func_00391480(t4Vector *)` | Matching | 100.00% | 120 |
 
 ### `_Unknown/func_003914F8`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `tUnknownVu0Patch::func_003914F8` | Matching | 75.00% | 16 |
 
 ### `_Unknown/func_00391508`
 
@@ -22557,7 +22562,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `intersect/aifwddiff`
 
-8 matching, 0 partial, 1 not started (9 total)
+9 matching, 0 partial, 0 not started (9 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -22568,6 +22573,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cAIFwdDiffCache::GetFwdDiff(tPatchRecord const &, tAIFwdDiff **)` | Matching | 98.33% | 240 |
 | `cAIFwdDiffCache::MoveToAgeQueueTail(tAIFwdDiff *)` | Matching | 96.43% | 112 |
 | `cAIFwdDiffCache::~cAIFwdDiffCache(void)` | Matching | 96.15% | 104 |
+| `cAIFwdDiffCache::TesselatePatch(tPatchRecord const &, tAIFwdDiff *)` | Matching | 96.12% | 104 |
 | `cAIFwdDiffCache::InitializeCache(tAIFwdDiff *)` | Matching | 95.75% | 96 |
 
 ### `intersect/bxtree`
@@ -26022,7 +26028,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `render/ps2graphicsman`
 
-121 matching, 7 partial, 5 not started (133 total)
+121 matching, 8 partial, 4 not started (133 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -26135,6 +26141,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cPS2GraphicsMan::func_0037BD38(int, int)` | Matching | 95.42% | 96 |
 | `cPS2GraphicsMan::GetScreenBrightness` | Matching | 95.00% | 80 |
 | `cPS2GraphicsMan::func_003826E0` | Matching | 95.00% | 80 |
+| `cPS2GraphicsMan::RenderIndexedTriList(int, int, unsigned char const *, t3Vector const *, t2Vector const *, tARGB const *, t3Vector const &)` | Partial | 94.65% | 1680 |
 | `cPS2GraphicsMan::CreateScreenGrabTexture(tScreenGrabHandle &, unsigned int, unsigned int)` | Matching | 94.44% | 72 |
 | `cPS2GraphicsMan::func_0037DF40(t4Vector const &)` | Matching | 94.44% | 72 |
 | `cPS2GridMesh::func_00385BA0(short *, int, t2Vector const &)` | Matching | 93.75% | 64 |
