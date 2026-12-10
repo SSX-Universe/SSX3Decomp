@@ -1083,18 +1083,24 @@ void cPS2TexMan::func_00368138(unsigned long*& packet)
 
 INCLUDE_ASM("render/bxps2tex", func_00368170__10cPS2TexManiRPUlT2);
 #ifdef SKIP_ASM
+// The larger of two ints (no source name; retail needs the level size as one inlined call).
+static inline int maxInt(int a, int b)
+{
+    return a >= b ? a : b;
+}
+
 void cPS2TexMan::func_00368170(int id, unsigned long*& chain, unsigned long*& packet)
 {
     tPS2TexInfo* info = TexSlots[id].Info;
-    int shift = 8;
-    unsigned long* c = chain;
     int format = info->Unknown0C;
-    int psm = info->mTex0.PSM;
+    unsigned long* c = chain;
     int width = 1 << info->mTex0.TW;
     int height = 1 << info->mTex0.TH;
+    int psm = info->mTex0.PSM;
     unsigned long* p = packet;
     char* data = static_cast<char*>(info->mData);
     int block = info->Unknown28[0];
+    int shift = 8;
     if (format == 10) {
         psm = 0;
         width >>= 1;
@@ -1114,32 +1120,35 @@ void cPS2TexMan::func_00368170(int id, unsigned long*& chain, unsigned long*& pa
     }
     // One upload per mip level.
     for (int level = 0; level <= info->Unknown24; level++) {
-        int depth = info->mClutBits;
         int levelWidth = (1 << info->mTex0.TW) >> level;
         int levelHeight = (1 << info->mTex0.TH) >> level;
-        int size = levelWidth * levelHeight * depth / 8;
-        int dmaSize = 0x100;
-        if (size > 0xFF)
-            dmaSize = size;
+        int size = maxInt(levelWidth * levelHeight * info->mClutBits / 8, 0x100);
         int pageSize = texLevelSize(info, level);
-        int qwc = dmaSize >> 4;
         *reinterpret_cast<u_long128*>(p) = 0x10000006; // DMA cnt, 6 quadwords; VIF NOP
         p[2] = 0x1000000000000004;                    // GIF tag: 4 A+D registers
         p[3] = 0xE;
         // BITBLTBUF: DBP, DBW, DPSM
-        p[4] = (static_cast<long>(block) << 32) | (static_cast<long>((width + 63) >> 6) << 48) |
-               (static_cast<long>(psm) << 56);
+        p[4] = (static_cast<unsigned long>(block) << 32) | (static_cast<unsigned long>((width + 63) >> 6) << 48) |
+               (static_cast<unsigned long>(psm) << 56);
         p[5] = 0x50;
         p[6] = 0; // TRXPOS
         p[7] = 0x51;
-        p[8] = width | (static_cast<long>(height) << 32); // TRXREG
+        p[8] = width | (static_cast<unsigned long>(height) << 32); // TRXREG
         p[9] = 0x52;
         p[10] = 0; // TRXDIR: host to local
         p[11] = 0x53;
-        p[12] = (qwc > 0 ? qwc : 1) | 0x800000000000000; // GIF tag: image data
+        int loops = size >> 4;
+        if (loops < 1) {
+            loops = 1;
+        }
+        p[12] = loops | 0x800000000000000; // GIF tag: image data
         p[13] = 0;
+        int qwc = size >> 4;
+        if (qwc < 1) {
+            qwc = 1;
+        }
         // DMA ref: the level's data
-        p[14] = (qwc > 0 ? qwc : 1) | 0x30000000 | (reinterpret_cast<unsigned long>(data) << 32);
+        p[14] = qwc | 0x30000000 | (reinterpret_cast<unsigned long>(data) << 32);
         p[15] = 0;
         p[16] = 0x10000002; // DMA cnt, 2 quadwords
         p[17] = 0;          // VIF NOP
@@ -1148,7 +1157,7 @@ void cPS2TexMan::func_00368170(int id, unsigned long*& chain, unsigned long*& pa
         p[19] = 0xE;
         p[20] = 0; // TEXFLUSH
         p[21] = 0x3F;
-        data += dmaSize;
+        data += size;
         block += pageSize >> shift;
         width >>= 1;
         height >>= 1;
