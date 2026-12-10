@@ -257,8 +257,8 @@ public:
     static int m_numNodes;
     // Adds a node for instance to avalanche id, making the avalanche if it's new. Times are in seconds (PSP name;
     // signature from the PS2 body).
-    static void addAvalancheNode(int id, tInstanceRecord* instance, int type, float life, float fadein,
-                                 float fadeout, float speed);
+    static void addAvalancheNode(int id, tInstanceRecord* instance, float life, float fadein,
+                                 float fadeout, float speed, int type);
     static float m_MaxVelocity;
     static float m_Brightness;
     static float m_PatchColourScale2;

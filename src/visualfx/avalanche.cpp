@@ -977,10 +977,10 @@ void cAvalanche::render()
 }
 #endif
 
-INCLUDE_ASM("visualfx/avalanche", addAvalancheNode__10cAvalancheiP15tInstanceRecordiffff);
+INCLUDE_ASM("visualfx/avalanche", addAvalancheNode__10cAvalancheiP15tInstanceRecordffffi);
 #ifdef SKIP_ASM
-void cAvalanche::addAvalancheNode(int id, tInstanceRecord* instance, int type, float life, float fadein,
-                                  float fadeout, float speed)
+void cAvalanche::addAvalancheNode(int id, tInstanceRecord* instance, float life, float fadein,
+                                  float fadeout, float speed, int type)
 {
     tAvalanche* avalanche = m_avalancheList;
     while (avalanche && avalanche->m_id != id) {
