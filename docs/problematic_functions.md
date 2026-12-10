@@ -1559,3 +1559,17 @@ written (user-reviewed 2026-12-10); the real current-buffer variable is unconfir
 | _UnknownLib/func_003D2350 | `func_003D2350` | 96.51% | equivalent | EA path library. Register choice only (the slot search counters, the table pointer chain and the clear loop) and one add folded into the 0x48 pointer. |
 | _UnknownLib/func_003C1638 | `func_003C1638` | 98.76% | equivalent | Only the registers of the SPDIF block differ. A pointer assigned there and never read would match (DevvyDont marks that FAKEMATCH); it was left out. |
 | _UnknownLib/func_003EF210 | `func_003EF210` | 80.08% | equivalent | DirtySock merge sort. Retail keeps the run-length array pointer on the stack where ours gives it a saved register, which shifts the frame and registers throughout. First pass. |
+## animation/animmodel: getFrameRoot__10cAnimModelRC15tAnimBlendFramei (96.84%)
+
+- **What it is:** ported from the PS2 asm with the PSP's structure: find the part's chunk, read the position and
+  rotation channels with getFramePartData, mirror them for a flipped frame, and put a root part into the frame's
+  OrientationOffset (the PSP tPose::xform, added to vector.h). The rotation is unpacked by DecodeQuat, inline on
+  the PS2: one EA hand-written VU0/MMI asm block (file-local in animmodel.cpp; blend uses the same block).
+- **Differs:** retail hoists &pose.Q into s5 (and so saves s7) and reads the first mirrored component through it;
+  ours computes the address in the block. A few int registers differ at the top, the three rotation floats are
+  copied in y, z, x order, and the four quaternion products are stored in another order.
+- **Needed:** the tAnimID copied to a local (one lw, then andi/srl), the frame read through a tAnimSourceFrame
+  reference (otherwise ld), the flip index as a const reference with `int i = index - 4` (the unfolded -4).
+- **Tried:** the flip index by value (unsigned char, int, unsigned int), a ternary, `4u`; the quaternion
+  products in five orders and with an x*y local; the rotation vector built from a t3Vector or member by member;
+  decoding into a local and copying.
