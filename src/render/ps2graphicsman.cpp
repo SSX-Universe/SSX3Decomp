@@ -1400,7 +1400,8 @@ int cPS2GraphicsMan::AddTexture(const SHAPE* shape, const char* name, eGMTexLock
     if ((shape->Unknown0C & 0xF0000000) && *reinterpret_cast<const short*>(shape->Unknown08) != 0) {
         float distance = *reinterpret_cast<const short*>(shape->Unknown08) * (1.0f / 16384.0f);
         int k = static_cast<int>(-(log(240.0f / distance) * 1.4426950408889634) * 16.0);
-        func_0037D090(id, 5, 1, 0, bracket(-0x7FF, k, -0x87));
+        k = bracket(-0x7FF, k, -0x87);
+        func_0037D090(id, 5, 1, 0, k);
     }
     return id;
 }
@@ -1686,23 +1687,11 @@ bool cPS2GraphicsMan::RestoreFrameLock()
            (static_cast<unsigned long>(Unknown5A3C) << 24);
     p[7] = 0x4C;
     // SCISSOR_1 and SCISSOR_2: the scissor
-    {
-        int right = Scissor.X - 1;
-        right += Scissor.W;
-        int bottom = Scissor.Y - 1;
-        bottom += Scissor.H;
-        p[8] = static_cast<unsigned long>(Scissor.X) | (static_cast<unsigned long>(right) << 16) |
-               (static_cast<unsigned long>(Scissor.Y) << 32) | (static_cast<unsigned long>(bottom) << 48);
-    }
+    p[8] = static_cast<unsigned long>(Scissor.X) | (static_cast<unsigned long>(Scissor.X + (Scissor.W - 1)) << 16) |
+           (static_cast<unsigned long>(Scissor.Y) << 32) | (static_cast<unsigned long>(Scissor.Y + (Scissor.H - 1)) << 48);
     p[9] = 0x40;
-    {
-        int right = Scissor.X - 1;
-        right += Scissor.W;
-        int bottom = Scissor.Y - 1;
-        bottom += Scissor.H;
-        p[10] = static_cast<unsigned long>(Scissor.X) | (static_cast<unsigned long>(right) << 16) |
-                (static_cast<unsigned long>(Scissor.Y) << 32) | (static_cast<unsigned long>(bottom) << 48);
-    }
+    p[10] = static_cast<unsigned long>(Scissor.X) | (static_cast<unsigned long>(Scissor.X + (Scissor.W - 1)) << 16) |
+            (static_cast<unsigned long>(Scissor.Y) << 32) | (static_cast<unsigned long>(Scissor.Y + (Scissor.H - 1)) << 48);
     p[11] = 0x41;
     // XYOFFSET_1: the frame centred on the GS's 2048 origin
     p[12] = static_cast<unsigned long>((0x800 - (Unknown5A30 >> 1)) << 4) |
@@ -2841,21 +2830,23 @@ cLineBuilder::~cLineBuilder()
         header[0] = (qwc - 1) | 0x10000000; // DMA cnt
         Unknown08[1] = 0;
         Unknown08[2] = 0;
-        Unknown08[3] = static_cast<unsigned long>((qwc - 2) | 0x50000000) << 32; // VIF DIRECT
-        Unknown08 = reinterpret_cast<unsigned long*>(reinterpret_cast<unsigned int>(Unknown08) & 0x0FFFFFFF);
-        mpUncached = reinterpret_cast<unsigned long*>(reinterpret_cast<unsigned int>(mpUncached) & 0x0FFFFFFF);
+        unsigned int count = qwc;
+        Unknown08[3] = static_cast<unsigned long>((count - 2) | 0x50000000) << 32; // VIF DIRECT
+        unsigned long* start =
+            reinterpret_cast<unsigned long*>(reinterpret_cast<unsigned int>(Unknown08) & 0x0FFFFFFF);
+        unsigned long* end =
+            reinterpret_cast<unsigned long*>(reinterpret_cast<unsigned int>(mpUncached) & 0x0FFFFFFF);
+        mpUncached = end;
+        Unknown08 = start;
         // cPS2GraphicsMan::AddDMAToWorld's body, without its VifPtr step
         cPS2GraphicsMan* gfxMan = static_cast<cPS2GraphicsMan*>(D_004A5B80);
-        unsigned long* start = Unknown08;
-        unsigned long* end = mpUncached;
         cPS2DeferManager* deferMan = gfxMan->mpDeferMan;
         sDrawState* drawState = gfxMan->m_pCurrentDrawState;
         if (deferMan->mNumSubmitDMA < 0xA28) {
             drawState->Unknown8 = (drawState->Unknown8 & ~0x1F) | (deferMan->mActivePortIndex & 0x1F);
             int unknown = deferMan->Unknown69CC0;
-            tUnknownDeferPacket* packets = reinterpret_cast<tUnknownDeferPacket*>(
-                reinterpret_cast<unsigned int>(deferMan->Packets) | 0x30000000);
-            tUnknownDeferPacket* packet = &packets[deferMan->mNumSubmitDMA++];
+            tUnknownDeferPacket* packet = reinterpret_cast<tUnknownDeferPacket*>(
+                (deferMan->mNumSubmitDMA++ << 7) + (reinterpret_cast<unsigned int>(deferMan->Packets) | 0x30000000));
             packet->DrawState = *drawState;
             packet->Start = start;
             packet->End = end;
@@ -3025,15 +3016,32 @@ void cPS2GridMesh::Update(t3Vector* verts, tARGB* colours)
     int buffer = Unknown1A0 == 0;
     for (int strip = 0; strip < m_iNumStrip; strip++) {
         tUnknownGridStrip* dest = &Unknown1B4[buffer][strip];
-        int row = strip * m_iWidth;
-        int nextRow = row + m_iWidth;
+        int width = m_iWidth;
+        int row = strip * width;
+        int nextRow = row + width;
         int k = 0;
-        for (int i = 0; i < m_iWidth; i++) {
-            func_00385AA0(dest->Colours, k, colours[row + i]);
-            func_00385A38(dest->Verts, k, verts[row + i]);
-            func_00385AA0(dest->Colours, k + 1, colours[nextRow + i]);
-            func_00385A38(dest->Verts, k + 1, verts[nextRow + i]);
-            k += 2;
+        int i = 0;
+        if (i < m_iWidth) {
+            t3Vector* nextVert = &verts[nextRow];
+            t3Vector* vert = &verts[row];
+            // The colour rows as byte offsets added to the base (DevvyDont form); &colours[row] adds the base
+            // first (98.78%).
+            tARGB* nextColour =
+                reinterpret_cast<tARGB*>(nextRow * static_cast<int>(sizeof(tARGB)) + reinterpret_cast<int>(colours));
+            tARGB* colour =
+                reinterpret_cast<tARGB*>(row * static_cast<int>(sizeof(tARGB)) + reinterpret_cast<int>(colours));
+            do {
+                func_00385AA0(dest->Colours, k, *colour);
+                func_00385A38(dest->Verts, k, *vert);
+                func_00385AA0(dest->Colours, k + 1, *nextColour);
+                func_00385A38(dest->Verts, k + 1, *nextVert);
+                k += 2;
+                vert++;
+                colour++;
+                nextVert++;
+                nextColour++;
+                i++;
+            } while (i < m_iWidth);
         }
     }
     m_bUpdate = 1;
@@ -3165,34 +3173,33 @@ void cPS2GridMesh::Render(const t4Matrix* instanceMatrix, int texture, t4Matrix*
     m_pGfxMan->CurrentDrawState()->Unknown0[0] = (m_pGfxMan->CurrentDrawState()->Unknown0[0] & ~0x3C0) | 0xC0;
     m_pGfxMan->CurrentDrawState()->UnknownC &= 0xC0000000;
     m_pGfxMan->SetTexture(texture, 0);
-    unsigned long* start = m_pGfxMan->VifPtr;
+    unsigned long* cursor = m_pGfxMan->VifPtr;
     t4Matrix matrix = *instanceMatrix;
     t4Vector scale(Scale, Scale, Scale, 1.0f);
     t4Matrix scaled = instanceMatrix->scale(scale);
     unsigned long* packet =
-        reinterpret_cast<unsigned long*>(D_004A4474->func_0038F460(reinterpret_cast<char*>(start), -1, 0));
+        reinterpret_cast<unsigned long*>(D_004A4474->func_0038F460(reinterpret_cast<char*>(cursor), -1, 0));
     m_pGfxMan->func_0037E120(scaled, reinterpret_cast<const t4Vector*>(&matrix), reinterpret_cast<int>(&scale),
                              textureMatrix, 0, textureMatrix ? 0x22 : 0x20, packet);
     packet[0] = static_cast<unsigned long>(reinterpret_cast<unsigned int>(Unknown1AC[Unknown1A0])) << 32 | 0x50000000;
     packet[1] = 0;
     packet += 2;
-    unsigned long* end = reinterpret_cast<unsigned long*>(D_004A4474->func_0038F668(reinterpret_cast<char*>(packet), 4));
+    cursor = reinterpret_cast<unsigned long*>(D_004A4474->func_0038F668(reinterpret_cast<char*>(packet), 4));
     cPS2DeferManager* deferMan = m_pGfxMan->mpDeferMan;
-    unsigned long* current = m_pGfxMan->VifPtr;
     sDrawState* state = m_pGfxMan->m_pCurrentDrawState;
+    unsigned long* current = m_pGfxMan->VifPtr;
     if (deferMan->mNumSubmitDMA < 0xA28) {
         state->Unknown8 = (state->Unknown8 & ~0x1F) | (deferMan->mActivePortIndex & 0x1F);
         int unknown = deferMan->Unknown69CC0;
-        tUnknownDeferPacket* packets =
-            reinterpret_cast<tUnknownDeferPacket*>(0x30000000 | reinterpret_cast<unsigned int>(deferMan->Packets));
-        tUnknownDeferPacket* deferPacket = &packets[deferMan->mNumSubmitDMA++];
+        tUnknownDeferPacket* deferPacket = reinterpret_cast<tUnknownDeferPacket*>(
+            (deferMan->mNumSubmitDMA++ << 7) + (reinterpret_cast<unsigned int>(deferMan->Packets) | 0x30000000));
         deferPacket->DrawState = *state;
         deferPacket->Start = current;
+        deferPacket->End = cursor;
         deferPacket->Unknown1C = unknown;
         deferPacket->Flag = false;
-        deferPacket->End = end;
     }
-    m_pGfxMan->VifPtr = end + 2;
+    m_pGfxMan->VifPtr = cursor + 2;
 }
 #endif
 
