@@ -318,8 +318,9 @@ INCLUDE_ASM("object/crowdman3d", func_00344898__22tUnknownCrowd3DSectionUi);
 void tUnknownCrowd3DSection::func_00344898(unsigned int section)
 {
     for (int i = 0; i < 32; i++) {
-        if (~Instances[i].Id.m_ID != 0 && Instances[i].Id.m_Section == section) {
-            remove(Instances[i].Id);
+        tResourceID id = Instances[i].Id;
+        if (~id.m_ID != 0 && id.m_Section == section) {
+            remove(id);
         }
     }
 }
@@ -392,18 +393,19 @@ void tUnknownCrowd3DSection::func_00344E18()
 {
     cGraphicsMan* graphics = D_004A5B80;
     for (int i = 0; i < 32; i++) {
-        tUnknownCrowd3DInstance* crowd = &Instances[i];
-        if (~crowd->Id.m_ID != 0) {
-            tInstanceRecord* instance = cObjectInterface::getWorld()->getInstanceResource(crowd->Id);
-            if (cWorld::getTheWorld()->isValid(instance)) {
-                if (NumTextures >= 2) {
-                    func_00344730(Instances[i].TextureFrame);
-                    graphics->RenderModel(instance, reinterpret_cast<tMaterialBlockRecord*>(&MaterialBlock),
-                                          instance->m_fmTransform, 1.0f, AnimMats, 0, 0);
-                } else {
-                    graphics->RenderModel(instance, AnimMats, 0, 0);
-                }
-            }
+        if (Instances[i].Id == tResourceID::Invalid()) {
+            continue;
+        }
+        tInstanceRecord* instance = cObjectInterface::getWorld()->getInstanceResource(Instances[i].Id);
+        if (!cWorld::getTheWorld()->isValid(instance)) {
+            continue;
+        }
+        if (NumTextures >= 2) {
+            func_00344730(Instances[i].TextureFrame);
+            graphics->RenderModel(instance, reinterpret_cast<tMaterialBlockRecord*>(&MaterialBlock),
+                                  instance->m_fmTransform, 1.0f, AnimMats, 0, 0);
+        } else {
+            graphics->RenderModel(instance, AnimMats, 0, 0);
         }
     }
 }
