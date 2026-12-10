@@ -1,0 +1,4 @@
+#include "common.h"
+#include "fe/debuglobbyscreen.h"
+
+INCLUDE_ASM("_Unknown/func_001DACB8", __t11PersonaMenu3ZQ217cDebugLobbyScreen15OnSelectPersonaZQ217cDebugLobbyScreen15OnCreatePersonaZQ217cDebugLobbyScreen15OnDeletePersonaRCQ217cDebugLobbyScreen15OnSelectPersonaRCQ217cDebugLobbyScreen15OnCreatePersonaRCQ217cDebugLobbyScreen15OnDeletePersona);

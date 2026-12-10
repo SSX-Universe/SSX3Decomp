@@ -288,7 +288,7 @@ segments:
       - [0xdb648, cpp, path/patheditmenu]
       - [0xdbac8, cpp, _Unknown/func_001DAAC8]  # needs to be sorted
       - [0xdbbd0, cpp, _Unknown/func_001DABD0]  # needs to be sorted
-      - [0xdbcb8, asm]
+      - [0xdbcb8, cpp, _Unknown/func_001DACB8]
       - [0xdbe20, cpp, _Unknown/func_001DAE20]  # needs to be sorted
       - [0xdbf08, cpp, _Unknown/func_001DAF08]  # needs to be sorted
       - [0xdc028, cpp, _Unknown/func_001DB028]  # needs to be sorted
@@ -2173,37 +2173,37 @@ segments:
       - [0x2feab0, asm, sce/libgraph/graph002]
       - [0x2feb18, asm, sce/libgraph/graph012]
       - [0x2fee30, asm, sce/libdma/libdma]
-      - [0x2ff678, asm]
+      - [0x2ff678, asm]  # Sony libdev (sceDevVu0/Vu1/Gif/Vif1 helpers, cfc2 vi28/vi29): prebuilt SDK, stays asm
       - [0x300060, asm, sce/libdev/devvif0]
-      - [0x300390, asm]
+      - [0x300390, asm]  # Sony SIF RPC client library (sceSifCallRpc, semaphores): prebuilt SDK, stays asm
       - [0x302df8, asm, sce/libcdvd/cdvd005]
       - [0x302fd8, asm, sce/libcdvd/cdvd009]
-      - [0x303268, asm]
+      - [0x303268, asm]  # Sony libcdvd sceCdGetDiskType: prebuilt SDK, stays asm
       - [0x303300, asm, sce/libcdvd/cdvd015]
       - [0x303398, asm, sce/libcdvd/cdvd035]
-      - [0x303450, asm]
+      - [0x303450, asm]  # Sony libcdvd sceCdMmode: prebuilt SDK, stays asm
       - [0x303520, asm, sce/libcdvd/cdvd039]
       - [0x303618, asm, sce/libcdvd/cdvd046]
-      - [0x303708, asm]
+      - [0x303708, asm]  # Sony libmpeg (sceMpegInit, sceMpegCreate, ...): prebuilt SDK, stays asm
       - [0x303d50, asm, sce/libmpeg/alalc]
-      - [0x303e10, asm]
+      - [0x303e10, asm]  # Sony libmpeg internals (_decPicture, _outputFrame callers): prebuilt SDK, stays asm
       - [0x3042a8, asm, sce/libmpeg/init]
       - [0x304db0, asm, sce/libmpeg/defhandler]
-      - [0x304e00, asm]
+      - [0x304e00, asm]  # Sony libmpeg motion compensation (_motionComp0, _doMC, ...): prebuilt SDK, stays asm
       - [0x30a310, asm, sce/libipu/libipu]
       - [0x30a6a0, asm, sce/libipu/ipuinit]
-      - [0x30a940, asm]
+      - [0x30a940, asm]  # Sony SIF RPC client library (sceSifCallRpc, sceSifWriteBackDCache): prebuilt SDK, stays asm
       - [0x30c130, asm, sce/libmrpc/msifrpc]
       - [0x30c938, asm, sce/libscf/libscf]
-      - [0x30d028, asm]
+      - [0x30d028, asm]  # toolchain libc (stdio/printf: soft-double dpmul/dpadd, __errno): prebuilt, stays asm
       - [0x311408, cpp, _Unknown/func_00410408]  # needs to be sorted
-      - [0x311410, asm]
+      - [0x311410, asm]  # toolchain libgcc C++ runtime (__terminate, new/delete): prebuilt, stays asm
       - [0x311c10, cpp, _Unknown/func_00410C10]  # needs to be sorted
-      - [0x311c18, asm]
+      - [0x311c18, asm]  # toolchain libgcc soft-float (fp-bit __pack_f/__unpack_d, __muldi3): prebuilt, stays asm
       - [0x3157f8, asm, libc/ctime]
-      - [0x315818, asm]
+      - [0x315818, asm]  # toolchain libgcc C++ runtime (type info, __builtin_delete): prebuilt, stays asm
       - [0x316fc8, asm, libc/memcmp]
-      - [0x31705c, asm]
+      - [0x31705c, asm]  # toolchain libc (memcpy, memset, strcmp, ...): prebuilt, stays asm
       - [0x324980, asm, sce/libkernl/klib]
       - [0x325220, asm, sce/libkernl/glue]
       - [0x3255f0, asm, sce/libkernl/cache]
@@ -2212,7 +2212,7 @@ segments:
       - [0x325e00, asm, sce/libkernl/tty]
       - [0x326320, asm, sce/libkernl/kprintf]
       - [0x326cc0, asm, sce/libkernl/sifcmd]
-      - [0x327408, asm]
+      - [0x327408, asm]  # Sony libkernl file I/O RPC (sceFsInit, sceSifCallRpc): prebuilt SDK, stays asm
       - [0x32bb18, asm, sce/libkernl/iopheap]
       - [0x32c068, asm, sce/libkernl/eeloadfile]
       - [0x32cdc8, asm, sce/libkernl/iopreset]
