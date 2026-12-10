@@ -51,7 +51,7 @@ void func_0031A268(int flags);
 }
 #endif
 
-// Interrupt handler (still asm): saves the FPU registers and calls the function passed as its argument.
+// Interrupt handler: saves the FPU registers and calls the function passed as its argument.
 int func_0031A490(int cause, void* arg, void* addr);
 
 // The PS2 execution manager; the name is its allocation tag, "PS2ExecutionMan" (PSP: cPSPExecutionMan;
