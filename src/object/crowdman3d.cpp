@@ -15,18 +15,14 @@
 inline void tUnknownCrowd3DSection::add(tResourceID id)
 {
     for (int i = 0; i < 32; i++) {
-        if (~Instances[i].Id.m_ID == 0) {
+        if (Instances[i].Id == tResourceID::Invalid()) {
             if (NumInstances <= 0) {
                 func_00344368(id);
             }
             tInstanceRecord* instance = cObjectInterface::getWorld()->getInstanceResource(id);
             instance->m_iFlags = (instance->m_iFlags & ~2u) | 4;
             Instances[i].Id = id;
-            if (NumTextures != 0) {
-                Instances[i].TextureFrame = BXrand() % NumTextures;
-            } else {
-                Instances[i].TextureFrame = 0;
-            }
+            Instances[i].TextureFrame = NumTextures != 0 ? BXrand() % NumTextures : 0;
             NumInstances++;
             return;
         }
@@ -98,14 +94,13 @@ INCLUDE_ASM("object/crowdman3d", func_00343C60__11cCrowdMan3dG11tResourceID);
 void cCrowdMan3d::func_00343C60(tResourceID id)
 {
     tModelRecord* model = cObjectInterface::getWorld()->getInstanceResource(id)->m_pModel;
-    int i;
-    for (i = 0; i < 5; i++) {
+    for (int i = 0; i < 5; i++) {
         if (model->m_RID.m_Index == Sections[i].ModelIndex) {
             Sections[i].add(id);
             return;
         }
     }
-    for (i = 0; i < 5; i++) {
+    for (int i = 0; i < 5; i++) {
         if (Sections[i].ModelIndex == 0xFFFFFFFF) {
             Sections[i].ModelIndex = model->m_RID.m_Index;
             Sections[i].add(id);
