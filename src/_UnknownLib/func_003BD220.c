@@ -43,15 +43,18 @@ void func_003BFE80(void* source, void* table, void* dest);
 void func_003BFFA0(void* source, void* table, void* dest);
 void func_003C01A0(void* source, void* table, void* dest, int stride);
 
-// Not matching: same behaviour, different registers (see docs/problematic_functions.md). Decodes the four
+// Decodes the four
 // parts of a block through the transform passes, using scratchpad DMA when both buffers are in main memory.
 void func_003BD220(char* source, char* output, char* line)
 {
-    int useDma;
+    short useDma; // the short type keeps retail's registers
     int i;
 
-    if (D_0050AC6C[0]->UnknownA3C && ((unsigned int)source & 0x70000000) != 0x70000000) {
-        useDma = ((unsigned int)line & 0x70000000) != 0x70000000;
+    if (D_0050AC6C[0]->UnknownA3C) {
+        useDma = 0;
+        if (((unsigned int)source & 0x70000000) != 0x70000000) {
+            useDma = ((unsigned int)line & 0x70000000) != 0x70000000;
+        }
     } else {
         useDma = 0;
     }
