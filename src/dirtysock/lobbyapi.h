@@ -67,10 +67,4 @@ int func_003EFD30(const char* text, int len, char* out, int max);
 
 }
 
-// The lobby callback that hands a 'chal' reply to LobbyMan::func_0025F8A0 through the member pointer at
-// D_004A3248 (unnamed).
-void func_00268EA0(LobbyApiRefT* ref, LobbyApiMsgT* msg, void* userData);
-// The same kind of callback for a private 'mesg' reply (unnamed).
-void func_00268EC8(LobbyApiRefT* ref, LobbyApiMsgT* msg, void* userData);
-
 #endif /* DIRTYSOCK_LOBBYAPI_H */

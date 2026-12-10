@@ -378,6 +378,7 @@ public:
     void func_00260C68(LobbyApiMsgT* msg); // unnamed; a reply: posts its error (except 'rank' in an unranked game), then event 0x101
     void func_0025A778(); // unnamed; makes the room, player and third lists
     void func_0025F8A0(LobbyApiMsgT* msg); // unnamed; the reply to a 'chal' request (its MODE: chal, idle or play)
+    void func_0025FC20(LobbyApiMsgT* msg); // unnamed; empty: the reply to a private 'mesg' (func_0025FB80) is ignored
     void func_0025FC70(const char* player, int state); // unnamed; sends "lockChal", sets the state, posts event 0x110
     void func_0025AA98(); // unnamed; called while LobbyApi is set
     void func_0025F740(int event); // unnamed; in state 0x19 sends 'chal' with PERS=* and goes to state 1; posts event when nonzero

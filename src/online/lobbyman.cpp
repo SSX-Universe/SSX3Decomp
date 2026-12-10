@@ -2020,7 +2020,7 @@ void LobbyMan::func_0025FA48(const char* player)
     TagFieldSetString(request, sizeof(request), "PERS", player);
     TagFieldSetString(request, sizeof(request), "HOST", "1");
     Unknown00 = 1;
-    func_0025B608(0x15, 'chal', request, func_00268EA0, 20.0f);
+    func_0025B608(0x15, 'chal', request, LobbyFunctor<&LobbyMan::func_0025F8A0>::invoke, 20.0f);
 }
 #endif
 
@@ -2033,7 +2033,7 @@ void LobbyMan::func_0025FAD0(const char* player)
     TagFieldSetString(request, sizeof(request), "PERS", player);
     TagFieldSetString(request, sizeof(request), "HOST", "0");
     Unknown00 = 1;
-    func_0025B608(0x18, 'chal', request, func_00268EA0, 20.0f);
+    func_0025B608(0x18, 'chal', request, LobbyFunctor<&LobbyMan::func_0025F8A0>::invoke, 20.0f);
 }
 #endif
 
@@ -2057,13 +2057,13 @@ void LobbyMan::func_0025FB80(const char* player, const char* reply)
     TagFieldSetString(request, sizeof(request), "PRIV", player);
     TagFieldSetString(request, sizeof(request), "TEXT", reply);
     TagFieldSetFlags(request, sizeof(request), "ATTR", 0x40004000);
-    LobbyApiRequestCB(LobbyApi, 'mesg', request, func_00268EC8, this);
+    LobbyApiRequestCB(LobbyApi, 'mesg', request, LobbyFunctor<&LobbyMan::func_0025FC20>::invoke, this);
 }
 #endif
 
-INCLUDE_ASM("online/lobbyman", func_0025FC20__Fv);
+INCLUDE_ASM("online/lobbyman", func_0025FC20__8LobbyManP12LobbyApiMsgT);
 #ifdef SKIP_ASM
-void func_0025FC20() {}
+void LobbyMan::func_0025FC20(LobbyApiMsgT* msg) {}
 #endif
 
 INCLUDE_ASM("online/lobbyman", func_0025FC28__8LobbyManPCc);

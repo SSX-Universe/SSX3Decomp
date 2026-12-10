@@ -13,7 +13,13 @@ tUnknownNetAccount::tUnknownNetAccount() {}
 
 INCLUDE_ASM("inline/lobbyman_268890", func_002688E0);
 
-INCLUDE_ASM("inline/lobbyman_268890", func_00268950);
+// cChallenger's destructor (its two strings); its vtable D_004810E0 comes right before cPrivateMessage's.
+INCLUDE_ASM("inline/lobbyman_268890", _$_11cChallenger);
+#ifdef SKIP_ASM
+cChallenger::~cChallenger()
+{
+}
+#endif
 
 // BuddyMan's destructor (its string and two vectors).
 INCLUDE_ASM("inline/lobbyman_268890", _$_8BuddyMan);
@@ -157,11 +163,20 @@ INCLUDE_ASM("inline/lobbyman_268890", invoke__Q28LobbyMant12LobbyFunctor1PM8Lobb
 template void LobbyMan::LobbyFunctor<&LobbyMan::onresultsreportresponse>::invoke(LobbyApiRefT*, LobbyApiMsgT*, void*);
 #endif
 
-INCLUDE_ASM("inline/lobbyman_268890", func_00268EA0__FP12LobbyApiRefTP12LobbyApiMsgTPv);
+INCLUDE_ASM("inline/lobbyman_268890", invoke__Q28LobbyMant12LobbyFunctor1PM8LobbyManFP8LobbyManP12LobbyApiMsgT_v0_m1_39func_0025F8A0__8LobbyManP12LobbyApiMsgTP12LobbyApiRefTP12LobbyApiMsgTPv);
+#ifdef SKIP_ASM
+template void LobbyMan::LobbyFunctor<&LobbyMan::func_0025F8A0>::invoke(LobbyApiRefT*, LobbyApiMsgT*, void*);
+#endif
 
-INCLUDE_ASM("inline/lobbyman_268890", func_00268EC8__FP12LobbyApiRefTP12LobbyApiMsgTPv);
+INCLUDE_ASM("inline/lobbyman_268890", invoke__Q28LobbyMant12LobbyFunctor1PM8LobbyManFP8LobbyManP12LobbyApiMsgT_v0_m1_39func_0025FC20__8LobbyManP12LobbyApiMsgTP12LobbyApiRefTP12LobbyApiMsgTPv);
+#ifdef SKIP_ASM
+template void LobbyMan::LobbyFunctor<&LobbyMan::func_0025FC20>::invoke(LobbyApiRefT*, LobbyApiMsgT*, void*);
+#endif
 
-INCLUDE_ASM("inline/lobbyman_268890", func_00268EF0);
+INCLUDE_ASM("inline/lobbyman_268890", invoke__Q28LobbyMant12LobbyFunctor1PM8LobbyManFP8LobbyManP12LobbyApiMsgT_v0_m1_39func_00260C68__8LobbyManP12LobbyApiMsgTP12LobbyApiRefTP12LobbyApiMsgTPv);
+#ifdef SKIP_ASM
+template void LobbyMan::LobbyFunctor<&LobbyMan::func_00260C68>::invoke(LobbyApiRefT*, LobbyApiMsgT*, void*);
+#endif
 
 INCLUDE_ASM("inline/lobbyman_268890", invoke__Q28BuddyMant12BuddyFunctor1PM8BuddyManFP8BuddyManP12BuddyApiMsgT_v0_m1_35onconnect__8BuddyManP12BuddyApiMsgTP12BuddyApiRefTP12BuddyApiMsgTPv);
 #ifdef SKIP_ASM
