@@ -2646,29 +2646,35 @@ INCLUDE_ASM("render/ps2graphicsman", __12cPS2GridMeshiiP15cPS2GraphicsMani);
 // One block holds both packed vertex buffers and both strip arrays; mbOK says whether it was allocated.
 cPS2GridMesh::cPS2GridMesh(int width, int height, cPS2GraphicsMan* gfxMan, int flags)
 {
-    m_iStripLen = width * 2;
+    int pitch = width * 2;
+    int rows = height - 1;
+    m_iNumStrip = rows;
+    m_iStripLen = pitch;
     m_pGfxMan = gfxMan;
     Scale = 20000.0f;
     PackScale = 32767.0f / 20000.0f;
     m_iWidth = width;
     m_iHeight = height;
-    m_iNumStrip = height - 1;
-    int size = func_00385EB0(m_iNumStrip, m_iStripLen);
-    char* mem = new ("GridMeshMem", flags, 0) char[size * 2 + m_iNumStrip * sizeof(tUnknownGridStrip) * 2];
+    int size = func_00385EB0(rows, pitch);
+    char* mem = new ("GridMeshMem", flags, 0) char[size * 2 + (m_iNumStrip << 5)];
     m_pMem = mem;
     if (mem == 0) {
         mbOK = false;
-        return;
+    } else {
+        char* cursor = mem + size;
+        int rowCount = m_iNumStrip;
+        Unknown1AC[1] = cursor;
+        cursor += size;
+        Unknown1B4[0] = reinterpret_cast<tUnknownGridStrip*>(cursor);
+        mbOK = true;
+        cursor += rowCount * 16;
+        Unknown1B4[1] = reinterpret_cast<tUnknownGridStrip*>(cursor);
+        Unknown1AC[0] = mem;
+        func_00386128(rowCount, m_iStripLen, Unknown1B4[0], mem);
+        func_00386128(m_iNumStrip, m_iStripLen, Unknown1B4[1], Unknown1AC[1]);
+        m_bUpdate = 0;
+        Unknown1A0 = -1;
     }
-    Unknown1AC[1] = mem + size;
-    Unknown1B4[0] = reinterpret_cast<tUnknownGridStrip*>(Unknown1AC[1] + size);
-    mbOK = true;
-    Unknown1B4[1] = Unknown1B4[0] + m_iNumStrip;
-    Unknown1AC[0] = mem;
-    func_00386128(m_iNumStrip, m_iStripLen, Unknown1B4[0], mem);
-    func_00386128(m_iNumStrip, m_iStripLen, Unknown1B4[1], Unknown1AC[1]);
-    m_bUpdate = 0;
-    Unknown1A0 = -1;
 }
 #endif
 
