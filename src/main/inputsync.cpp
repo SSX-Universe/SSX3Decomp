@@ -80,7 +80,7 @@ INCLUDE_RODATA("main/inputsync", D_0047C098);
 
 INCLUDE_ASM("main/inputsync", preupdate__10cInputSync);
 #ifdef SKIP_ASM
-// 94.01%: same logic. The queue tests are written latency + (1 - numsamples) so that GCC keeps retail's
+// 96.83%: same logic. The queue tests are written latency + (1 - numsamples) so that GCC keeps retail's
 // latency + 1 then - numsamples (the plain form folds to latency - (numsamples - 1)). See
 // docs/problematic_functions.md.
 void cInputSync::preupdate()
@@ -119,9 +119,9 @@ void cInputSync::preupdate()
                     }
                 }
             }
-        } else if (pad.writepos - pad.readpos < latency + (1 - numsamples)) {
-            tick = (tick + 1) % numsamples;
-            if (tick == 0) {
+        } else if (pad.writepos - pad.readpos < sendlimit + (1 - numsamples)) {
+            tick++;
+            if (tick % numsamples == 0) {
                 PadSample local;
                 local.NumButtons = pad.sourcepad->getNumButtons();
                 for (int button = 0; button < local.NumButtons; button++) {

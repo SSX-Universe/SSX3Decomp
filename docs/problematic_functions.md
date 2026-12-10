@@ -963,14 +963,18 @@ the table in a local first. 2026-12-06: no database local, the getBolt call insi
 - **Tried:** assigning `message` before, after and inside the sprintf call, a local destination pointer, a temporary
   inline buffer accessor, `getString` in place of `getStringByHash(GetHashValue32())`, and a second text pointer in
   the cases (it helps only for case 2).
-## main/inputsync: preupdate__10cInputSync (94.01%)
+## main/inputsync: preupdate__10cInputSync (96.83%)
 
 - **Fixed (2026-12-09, was 92.6%):** the queue tests as `latency + (1 - numsamples)` give retail's order: load
   latency, add 1, load numsamples, subtract. The plain `latency + 1 - numsamples` folds to
   latency - (numsamples - 1).
 - **Differs:** ours keeps the constant 24 in s5 (the pad stride mult and `compressed.NumButtons = 24` share it, so
-  the frame is 0x170 against 0x160); retail loads `li 0x18` again at each use. The `tick` modulo and its store are
-  scheduled differently after that.
+  the frame is 0x170 against 0x160); retail loads `li 0x18` again at each use. Everything else matches.
+- **Fixed (2026-12-10, was 94.01%):** two behaviour errors, both found against the DevvyDont body and retail: the
+  sending pad's queue test is against `sendlimit` (not latency), and `tick` is only incremented, with
+  `tick % numsamples == 0` as the test. DevvyDont's own match of the hoisted 24 is a marked fakematch (a redundant
+  pointer local), not ported. Also tried: the connected test as one && expression, readPacket in the while
+  condition (no change), a ternary clamp of delay (96.52%).
 - **Tried:** parentheses, `1 + latency`, reversed and <= forms; an inline returning latency + 1 gives 93.5% but has no
   known source name. 2026-12-09: `latency - numsamples + 1` (91.91%), `-numsamples + latency + 1` (93.94%, 1412
   bytes), a `window = latency + 1` local (90.40%), `(latency + 1)` and `latency + 1u` (92.58%). With the new form:
