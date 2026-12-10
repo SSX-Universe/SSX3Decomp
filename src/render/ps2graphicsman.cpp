@@ -1400,7 +1400,8 @@ int cPS2GraphicsMan::AddTexture(const SHAPE* shape, const char* name, eGMTexLock
     if ((shape->Unknown0C & 0xF0000000) && *reinterpret_cast<const short*>(shape->Unknown08) != 0) {
         float distance = *reinterpret_cast<const short*>(shape->Unknown08) * (1.0f / 16384.0f);
         int k = static_cast<int>(-(log(240.0f / distance) * 1.4426950408889634) * 16.0);
-        func_0037D090(id, 5, 1, 0, bracket(-0x7FF, k, -0x87));
+        k = bracket(-0x7FF, k, -0x87);
+        func_0037D090(id, 5, 1, 0, k);
     }
     return id;
 }
@@ -1686,23 +1687,11 @@ bool cPS2GraphicsMan::RestoreFrameLock()
            (static_cast<unsigned long>(Unknown5A3C) << 24);
     p[7] = 0x4C;
     // SCISSOR_1 and SCISSOR_2: the scissor
-    {
-        int right = Scissor.X - 1;
-        right += Scissor.W;
-        int bottom = Scissor.Y - 1;
-        bottom += Scissor.H;
-        p[8] = static_cast<unsigned long>(Scissor.X) | (static_cast<unsigned long>(right) << 16) |
-               (static_cast<unsigned long>(Scissor.Y) << 32) | (static_cast<unsigned long>(bottom) << 48);
-    }
+    p[8] = static_cast<unsigned long>(Scissor.X) | (static_cast<unsigned long>(Scissor.X + (Scissor.W - 1)) << 16) |
+           (static_cast<unsigned long>(Scissor.Y) << 32) | (static_cast<unsigned long>(Scissor.Y + (Scissor.H - 1)) << 48);
     p[9] = 0x40;
-    {
-        int right = Scissor.X - 1;
-        right += Scissor.W;
-        int bottom = Scissor.Y - 1;
-        bottom += Scissor.H;
-        p[10] = static_cast<unsigned long>(Scissor.X) | (static_cast<unsigned long>(right) << 16) |
-                (static_cast<unsigned long>(Scissor.Y) << 32) | (static_cast<unsigned long>(bottom) << 48);
-    }
+    p[10] = static_cast<unsigned long>(Scissor.X) | (static_cast<unsigned long>(Scissor.X + (Scissor.W - 1)) << 16) |
+            (static_cast<unsigned long>(Scissor.Y) << 32) | (static_cast<unsigned long>(Scissor.Y + (Scissor.H - 1)) << 48);
     p[11] = 0x41;
     // XYOFFSET_1: the frame centred on the GS's 2048 origin
     p[12] = static_cast<unsigned long>((0x800 - (Unknown5A30 >> 1)) << 4) |
@@ -3025,15 +3014,32 @@ void cPS2GridMesh::Update(t3Vector* verts, tARGB* colours)
     int buffer = Unknown1A0 == 0;
     for (int strip = 0; strip < m_iNumStrip; strip++) {
         tUnknownGridStrip* dest = &Unknown1B4[buffer][strip];
-        int row = strip * m_iWidth;
-        int nextRow = row + m_iWidth;
+        int width = m_iWidth;
+        int row = strip * width;
+        int nextRow = row + width;
         int k = 0;
-        for (int i = 0; i < m_iWidth; i++) {
-            func_00385AA0(dest->Colours, k, colours[row + i]);
-            func_00385A38(dest->Verts, k, verts[row + i]);
-            func_00385AA0(dest->Colours, k + 1, colours[nextRow + i]);
-            func_00385A38(dest->Verts, k + 1, verts[nextRow + i]);
-            k += 2;
+        int i = 0;
+        if (i < m_iWidth) {
+            t3Vector* nextVert = &verts[nextRow];
+            t3Vector* vert = &verts[row];
+            // The colour rows as byte offsets added to the base (DevvyDont form); &colours[row] adds the base
+            // first (98.78%).
+            tARGB* nextColour =
+                reinterpret_cast<tARGB*>(nextRow * static_cast<int>(sizeof(tARGB)) + reinterpret_cast<int>(colours));
+            tARGB* colour =
+                reinterpret_cast<tARGB*>(row * static_cast<int>(sizeof(tARGB)) + reinterpret_cast<int>(colours));
+            do {
+                func_00385AA0(dest->Colours, k, *colour);
+                func_00385A38(dest->Verts, k, *vert);
+                func_00385AA0(dest->Colours, k + 1, *nextColour);
+                func_00385A38(dest->Verts, k + 1, *nextVert);
+                k += 2;
+                vert++;
+                colour++;
+                nextVert++;
+                nextColour++;
+                i++;
+            } while (i < m_iWidth);
         }
     }
     m_bUpdate = 1;

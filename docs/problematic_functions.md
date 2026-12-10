@@ -603,14 +603,6 @@ identical. Likely fixed once the unit's rodata strings are split out as named sy
 A `long` (64-bit) result gives retail's `addiu v1,1; movz v1,zero,v0`: it solved `BuddyMan::func_00261460` and
 `cFEUseExistingAccount::func_001AC408`. `cFEStateCreateStep1::func_001B9558` is still 93.85% with long locals.
 
-## render/ps2graphicsman: `RestoreFrameLock__15cPS2GraphicsMan` (98.51%)
-
-Ends in the July 17 inline cPS2GraphicsMan::AddDMAToWorld (header), which matches since the packet address is
-built as `(n++ << 7) + (Packets | 0x30000000)` (LockFrameToTexture and ShadowClearLockTexture match with it).
-RestoreFrameLock needs each scissor term as `int right = X - 1; right += W;` in its own block (fold otherwise
-reassociates X + W - 1); its remaining differences are a3/a4 swaps for the 0xE and 0x800 constants and the
-halfword loads.
-
 ## render/ps2graphicsman: `func_00384FD0__12cLineBuilderRC18tUnknownLineVertexRC8t4Vector` (81.6%)
 
 Same three packet words. Retail moves the S float to an int through the stack (`swc1`/`lw`, sign-extended) and T with
@@ -630,7 +622,7 @@ copies of header inlines (the cCameraAlgorithm set matches in slot order).
 
 ## render/ps2graphicsman: cPS2GridMesh::Update overloads (partials)
 
-- `Update__12cPS2GridMeshP8t3Vector` (99.73%), `Update__12cPS2GridMeshP8t2Vector` (99.72%), `Update__12cPS2GridMeshP8t3VectorP5tARGB` (98.57%): same instructions; only the walking pointers into the two source rows are bumped in the other order at the end of the inner loop (retail bumps the first row's pointer first). Tried: operand order of both indexes, references taken before the calls, `k++` between the calls, `k = i * 2` in the body (91-95%), `k += 2` in the for header, a separate `i` declaration and a while loop (62-82%). The width is the unsigned short at 0x190, and the second row's start has to be computed once before the inner loop (`nextRow`); with `row + m_iWidth + i` at the use it drops to about 63%. 2026-12-06: twelve more forms (`i + row`, `(strip + 1) * width`, row pointers, explicit `row++`/`nextRow++` in either order, `k++` in the calls, `i * 2`): none better than 99.73%.
+- `Update__12cPS2GridMeshP8t3Vector` (99.73%), `Update__12cPS2GridMeshP8t2Vector` (99.72%): same instructions; only the walking pointers into the two source rows are bumped in the other order at the end of the inner loop (retail bumps the first row's pointer first). Tried: operand order of both indexes, references taken before the calls, `k++` between the calls, `k = i * 2` in the body (91-95%), `k += 2` in the for header, a separate `i` declaration and a while loop (62-82%). The width is the unsigned short at 0x190, and the second row's start has to be computed once before the inner loop (`nextRow`); with `row + m_iWidth + i` at the use it drops to about 63%. 2026-12-06: twelve more forms (`i + row`, `(strip + 1) * width`, row pointers, explicit `row++`/`nextRow++` in either order, `k++` in the calls, `i * 2`): none better than 99.73%.
 
 ## render/ps2graphicsman: `func_0038A618__FRC8t3VectorR8t4VectorPC12tLightRecordPfT3` (99.4%) 2026-12-06: pos.z in a local, `dz = light.z; dz -= pos.z` (96.39%), the squared range in a local before or after distSq, and the test reversed: all 99.39%.
 
@@ -1448,7 +1440,6 @@ chained assignment in both directions.
 | visualfx/ps2lensfx | `sampleZBuffer__13cPS2LensFxManR10cLightHaloRf` | 96.87% | equivalent | Same GS readback (FINISH packet, BITBLTBUF/TRXPOS/TRXREG/TRXDIR local-to-host packet, the D1/D2/VIF1/GS_CSR waits, the VIF1 receive into Unknown6510) and the same counting loop and result. The packet setup at the top differs in registers and store order (retail writes the TRXDIR address word 0x53 right after BITBLTBUF data). Tried: the TRXDIR line at every position in the packet block (93.65-96.87%), the display mode indexed in place instead of through a pointer (88.11%). The inner-loop sample pointer as `&Unknown6510[(y * W + x) * 3]` (a per-row pointer gives 87.90%), a single `depth = result` at the end and EA::Math::fMax for the clamp are needed. |
 | render/ps2graphicsman | `func_0037D968__15cPS2GraphicsMan` | 99.24% | equivalent | Same instructions; two adjacent addiu are swapped. |
 | render/ps2graphicsman | `DrawSprite__15cPS2GraphicsManRC8t4VectorRC8t2VectorN22RC5tARGB` | 99.34% | equivalent | Same packet and calls. Float register allocation differs; the rest is the reloc-only %lo(D_30000060) uncached-address artefact and register choices inside the AddDMAToWorld inline. Tried: reordering the statements in the inline (worse for every user of it). |
-| render/ps2graphicsman | `AddTexture__15cPS2GraphicsManPC5SHAPEPCc14eGMTexLockTypebi` | 98.59% | equivalent | Same code and size; only the LOD clamp's minimum differs: retail puts -0x87 in a register, copies it to the result and `movz`es the value in, ours copies the value and `movn`s -0x87 in. `bracket(-0x7FF, k, -0x87)` gives the right branches. Tried: a conditional expression with `k > -0x87` (94.86%), `-0x87 <? k` (96.13%), an if/else with a result local (96.13%), bracket on the expression without a local. |
 | render/ps2graphicsman | `RenderSnowBoxFlakes__15cPS2GraphicsManRC12tSnowBoxData` | 99.85% | equivalent | Same packet, draw state, matrix product (box matrix times Unknown5860) and copies. Retail forms &matrix before the view matrix's address, and the registers inside the AddDMAToWorld inline differ as in RenderParticleEmitter. Tried: the product the other way round (99.12%), a `const t4Matrix&` to the box matrix (98.74%), assigning the product (94.45%), the view reference at the top or before the Unknown6B90 test (96.54%) |
 | render/ps2graphicsman | `RenderSnowBoxFluffs__15cPS2GraphicsManRC12tSnowBoxData` | 99.86% | equivalent | The same code as RenderSnowBoxFlakes (the row above) with the fluff microprogram at VU1 address 0x81 (D_408), and the same two differences |
 | render/ps2graphicsman | `RenderParticleEmitter__15cPS2GraphicsManRC16tParticleEmitter` | 99.35% | equivalent | Same packet, draw state and calls. The registers inside the AddDMAToWorld inline differ (as in DrawSprite), and retail's MSCAL address is an absolute 0 with no relocation, which C++ can't produce (ours uses `extern char D_0[]`). |
