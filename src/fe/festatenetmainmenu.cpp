@@ -1618,7 +1618,10 @@ void cFEStateStats::onWidgetEvent(cUIThing* widget, unsigned int event)
         }
         // fall through: the selection is handled like a focus gain
     case cUIState::kONGAINFOCUS:
-        if (mpScreen) {
+        if (!mpScreen) {
+            return;
+        }
+        {
             if (widget->getHashName() == GetHashValue32("Txt_Overal")) {
                 func_001C3EE8(0);
             } else if (widget->getHashName() == GetHashValue32("Txt_FreeStyle")) {
@@ -1704,8 +1707,11 @@ void cFEStateStats::onWidgetEvent(cUIThing* widget, unsigned int event)
     case cUIState::kONNEXT:
         return;
     default:
-        break;
+        goto other;
     }
+    cFEStateNet::onWidgetEvent(widget, event);
+    return;
+other:
     cFEStateNet::onWidgetEvent(widget, event);
 }
 #endif
