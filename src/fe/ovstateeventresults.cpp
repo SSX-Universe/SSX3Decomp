@@ -884,9 +884,10 @@ INCLUDE_ASM("fe/ovstateeventresults", onCreateScreen__21cUnknownOVState473E00);
 // The results screen after a heat: the time, the place (1-6), the medal and the new record flag.
 void cUnknownOVState473E00::onCreateScreen()
 {
-    mpScreen = getEngine()->addScreenByHashName(this, GetHashValue32("finishov"), 0);
-    if (mpScreen) {
-        mpScreen->playFrame(0, cUIThread::kTHREAD_PRIMARY);
+    cUIScreen* screen = getEngine()->addScreenByHashName(this, GetHashValue32("finishov"), 0);
+    mpScreen = screen;
+    if (screen) {
+        screen->playFrame(0, cUIThread::kTHREAD_PRIMARY);
     }
     cOVState::onCreateScreen();
     Unknown9C = 0;
@@ -909,16 +910,16 @@ void cUnknownOVState473E00::onCreateScreen()
     hideObjSafe("thirdrun");
     hideObjSafe("finalrun");
 
-    cUIText* total = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("pointstotal")));
-    total->setAsciiString(
+    cUIThing* widget = mpScreen->getObjectByHashName(GetHashValue32("pointstotal"));
+    static_cast<cUIText*>(widget)->setAsciiString(
         func_0020A1A8(static_cast<unsigned int>(cGameModeMan::uiFinalScores[human] * (1.0f / 60.0f))));
     char name[0x20];
     for (int place = 1; place < 7; place++) {
         sprintf(name, "place%d", place);
-        cUIThing* thing = mpScreen->getObjectByHashName(GetHashValue32(name));
-        thing->setVisible(false);
+        widget = mpScreen->getObjectByHashName(GetHashValue32(name));
+        widget->setVisible(false);
         if (place == medal + 1) {
-            thing->setVisible(true);
+            widget->setVisible(true);
         }
     }
 
@@ -945,15 +946,20 @@ void cUnknownOVState473E00::onCreateScreen()
         hideObjSafe("bronze");
     }
 
-    cUIThing* record = mpScreen->getObjectByHashName(GetHashValue32("new_record"));
+    widget = mpScreen->getObjectByHashName(GetHashValue32("new_record"));
+    bool newRecord = false;
     if (score->mNewTrackHighScoreIndex[0] >= 0 || score->mNewTrackHighScoreIndex[1] >= 0) {
-        record->setVisible(true);
+        newRecord = true;
+    }
+    if (newRecord) {
+        widget->setVisible(true);
     } else {
-        record->setVisible(false);
+        widget->setVisible(false);
     }
 
+    cRider* rider = SSXApp->getGame()->getAI()->getRider(human);
     if (cBENewRaceInterface::newRace.cGamePath == kGAMEPATH_MULTIPLAYER
-        || SSXApp->getGame()->getAI()->getRider(human)->DidNotFinish
+        || rider->DidNotFinish
         || cBENewRaceInterface::newRace.cGameEvent == 6 || cBENewRaceInterface::newRace.cGameEvent == 7
         || cBENewRaceInterface::newRace.cGameEvent == 8) {
         hideObjSafe("screendata");
