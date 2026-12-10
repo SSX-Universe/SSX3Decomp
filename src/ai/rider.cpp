@@ -895,8 +895,6 @@ static const float kPutAtIdealParam = (7000.0f + 50.0f) / (7000.0f + 200.0f);
 
 // Places the rider at pos (height above the ground under it, or exactly at pos when height is negative) facing
 // desFront, and resets its motion values and animation.
-// 99.67%: same behaviour; the heading quaternion's x and y products use each other's registers. See
-// docs/problematic_functions.md.
 void cRider::putAt(const t4Vector& pos, const t4Vector& desFront, float height, tAIAnimID initAnim)
 {
     LineHint->Clear();
@@ -921,7 +919,19 @@ void cRider::putAt(const t4Vector& pos, const t4Vector& desFront, float height, 
     }
 
     Orientation.P = ipos;
-    static_cast<tquat&>(Orientation.Q).setrotation(t4Vector::ZAxis, heading - EA::Math::kPi / 2.0f);
+    {
+        // The heading rotation about z (the PSP calls tquat::setrotation; this unrolled form, w first, is what
+        // gives retail's register and store order).
+        float s, c;
+        EA::Math::fSinCos((heading - EA::Math::kPi / 2.0f) * 0.5f, s, c);
+        const t4Vector& axis = t4Vector::ZAxis;
+        tQuaternion q;
+        q.w = c;
+        q.y = s * axis.y;
+        q.x = s * axis.x;
+        q.z = s * axis.z;
+        Orientation.Q = q;
+    }
     UseBoardOrientation = false;
 
     t4Vector axis = t4Vector::ZAxis % inorm;
@@ -1171,15 +1181,14 @@ void cRider::updateSkeleton()
         }
         tPose child;
         child.P = AnimModel->getBoneOffset(BoardChildSkelIndex);
-        child.Q = static_cast<t4Vector*>(AnimModel->BoneQuaternion)[BoardChildSkelIndex];
-        AnimModel->getSkelPose()[BoardChildSkelIndex] = *board * child;
+        child.Q = AnimModel->getBoneQuaternion(BoardChildSkelIndex);
+        tPose* skel = &AnimModel->getSkelPose()[BoardChildSkelIndex];
+        *skel = *board * child;
     }
     if (getControlState() != CS_Void && LegIK != 0.0f) {
         tPose* boardChild = &AnimModel->getSkelPose()[BoardChildSkelIndex];
-        tPose target = *boardChild * RightLeg.BoardRelativePose;
-        doLegIK(RightLeg, target, LegIK);
-        target = *boardChild * LeftLeg.BoardRelativePose;
-        doLegIK(LeftLeg, target, LegIK);
+        doLegIK(RightLeg, *boardChild * RightLeg.BoardRelativePose, LegIK);
+        doLegIK(LeftLeg, *boardChild * LeftLeg.BoardRelativePose, LegIK);
     }
     pose.matrix(RiderRoot);
     updateCollideInfo();
@@ -1191,6 +1200,7 @@ INCLUDE_ASM("ai/rider", doLegIK__6cRiderRQ26cRider8tLegInfoRC5tPosef);
 // Two-bone leg IK: blends the foot toward target, bends the knee so the thigh and calf span the hip to foot
 // distance, turns the thigh so the leg reaches the foot, then rebuilds the calf pose. The PSP build's asserts
 // on the quaternions' w are compiled out.
+// 99.67%: same behaviour; only stack slots of the temporaries differ. See docs/problematic_functions.md.
 void cRider::doLegIK(tLegInfo& leg, const tPose& target, float blend)
 {
     tPose* foot = &AnimModel->getSkelPose()[leg.FootSkelIndex];
@@ -1214,10 +1224,9 @@ void cRider::doLegIK(tLegInfo& leg, const tPose& target, float blend)
     tquat bend;
     bend.setAxisAngle(t4Vector::ZAxis, kneeAngle);
     knee.Q = bend;
-    // The calf's end in the bent knee's frame (the PSP calls tPose::xform).
+    // The calf's end in the bent knee's frame.
     tPose kneeWorld = *thigh * knee;
-    t4Vector calfEnd(calfLength, 0.0f, 0.0f, 1.0f);
-    t4Vector kneeFoot = static_cast<const tquat&>(kneeWorld.Q).xform(calfEnd - t4Vector::Origin) + kneeWorld.P;
+    t4Vector kneeFoot = kneeWorld.xform(t4Vector(calfLength, 0.0f, 0.0f, 1.0f));
     t4Vector axis = !(kneeFoot - thigh->P) % !toFoot;
     float sine = ~axis;
     if (sine > 0.00001f) {
@@ -1862,10 +1871,14 @@ void cRider::alignRiderAxis(const t4Vector& axis, const t4Vector& velocity, floa
     float angle;
     t4Vector turnAxis;
     delta.getAngleAxis(angle, turnAxis);
-    angle = EA::Math::fMin(maxAngle, angle * blend) * (1.0f / 60.0f);
-    tquat turn;
-    turn.setAxisAngle(turnAxis, angle);
-    static_cast<tquat&>(Orientation.Q) = turn * Orientation.Q;
+    angle = (maxAngle <? angle * blend) * (1.0f / 60.0f); // g++ min: fMin keeps the operands swapped
+    // The turn reuses delta (retail keeps both in one stack slot), built w first as tquat::setrotation does.
+    {
+        float s, c;
+        EA::Math::fSinCos(angle * 0.5f, s, c);
+        delta = tQuaternion(c, s * turnAxis.x, s * turnAxis.y, s * turnAxis.z);
+    }
+    static_cast<tquat&>(Orientation.Q) = delta * Orientation.Q;
     updateOrientationImplicit();
 }
 #endif
