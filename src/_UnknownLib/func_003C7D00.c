@@ -11,17 +11,11 @@ typedef struct {
 } tUnknownConfig;
 
 typedef struct {
-    char Unknown00[0x18];
+    int Unknown00[6]; // word members keep the alignment retail addresses by
     short Unknown18;
     char Unknown1A;
     char Unknown1B;
 } tUnknownBus;
-
-typedef struct {
-    short Unknown0;
-    char Unknown2;
-    char Unknown3[0x19];
-} tUnknownBusState;
 
 typedef struct {
     tUnknownConfig Config;
@@ -45,8 +39,6 @@ typedef struct {
 } tUnknown0050A8E8;
 
 extern tUnknown00515B40 D_00515B40;
-// The same bytes as Unknown134[i].Unknown18 and 1A; retail addresses them separately from the bus pointer.
-#define BUS_STATE ((tUnknownBusState*)((char*)&D_00515B40 + 0x14C))
 extern tUnknown0050A8E8 sndgs;
 extern unsigned int D_00515D24[]; // what is left of the given memory
 
@@ -65,7 +57,7 @@ void func_003C8128(void);
 void func_003CA7A0(tUnknownBus* bus);
 void func_003C8F48(int* list, tUnknownBus* bus);
 
-// Not matching: one base address differs (see docs/problematic_functions.md). Sets up the mixing buffers and
+// Sets up the mixing buffers and
 // buses from the configuration, taking memory from the caller's block while it lasts.
 void func_003C7D00(const tUnknownConfig* config)
 {
@@ -119,8 +111,8 @@ void func_003C7D00(const tUnknownConfig* config)
     for (i = 0; i < D_00515B40.Config.Unknown5; i++) {
         D_00515B40.Unknown104[i] = 0;
         func_003CA7A0(&D_00515B40.Unknown134[i]);
-        BUS_STATE[i].Unknown0 = 0;
-        BUS_STATE[i].Unknown2 = 0;
+        D_00515B40.Unknown134[i].Unknown18 = 0;
+        D_00515B40.Unknown134[i].Unknown1A = 0;
         func_003C8F48(&D_00515B40.Unknown104[i], &D_00515B40.Unknown134[i]);
         memset(D_00515B40.UnknownD0[i], 0, 0x800);
     }
