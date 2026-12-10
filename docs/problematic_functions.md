@@ -799,20 +799,6 @@ what precedes the function in the compiled object: removing any earlier SKIP_ASM
 before it, gives MATCH. The linked build uses the INCLUDE_ASM, so the binary is not affected. Retry whenever the
 unit's earlier code changes.
 
-## fe/festatecharsetup: `updateCharacter3DPos__17cFEStateCharSetup` (97.9%), `updateCharacter3DPos__18cFEStateCharSelect` (98.95%) and `onUpdate__17cFEStateUberTrick` (98.5%)
-Both build a tPose (position, identity rotation turned about X, Y and Z with tquat::rotate) for cFERider::setPose.
-The code is right; only the stack layout differs: retail keeps the rotation inside the pose (pose at sp+0x10, its Q
-at sp+0x20) and also copies the position to sp+0x0, which looks like the PSP's tPose(const t4Vector&, const
-tQuaternion&) constructor. tPose has no constructors here (adding them changes every tPose user). Tried: the rotation
-in pose.Q through a tquat reference, aggregate initialisation, a separate position local, and two poses (99.03% for
-onUpdate, but a 0x20 bigger frame). These needed tquat::operator* as non-volatile asm with a "memory" clobber: with
-the volatile form retail's argument setup for the next fSinCos could not move above the VU0 block.
-2026-12-09 (opus-2, CharSelect): with the PSP ctor `tPose(const t4Vector&, const tQuaternion&) : P(p), Q(q) {}` added
-to vector.h (the PSP has it): the pose built after the three rotations 83.29%; from a position local 96.44% (either
-declaration order); built before them with Q reassigned 96.01%; built with an identity tQuaternion and turned in place
-through a `tQuaternion&` to pose.Q 94.47% (90.9% with position or identity locals). None beats 98.95%, so vector.h is
-unchanged.
-
 ## ai/motion/groundmotion: setupGroundVectors__13cGroundMotionR14tIntersectInfoRf (97.68%)
 
 Same behaviour and frame. Only the registers differ in the no-hit branch: retail sets the false return value in v0
