@@ -1110,9 +1110,10 @@ void cUnknownOVState473D28::onCreateScreen()
     }
 
     char name[0x20];
+    cUIThing* thing;
     for (int place = 1; place < 7; place++) {
         sprintf(name, "place%d", place);
-        cUIThing* thing = mpScreen->getObjectByHashName(GetHashValue32(name));
+        thing = mpScreen->getObjectByHashName(GetHashValue32(name));
         thing->setVisible(false);
         if (place == medal + 1) {
             thing->setVisible(true);
@@ -1122,23 +1123,24 @@ void cUnknownOVState473D28::onCreateScreen()
         showObjSafe("place6");
     }
 
-    cUIText* total = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("pointstotal")));
+    thing = mpScreen->getObjectByHashName(GetHashValue32("pointstotal"));
     unsigned short format[0x68];
     unsigned short text[0x68];
     strcpy(format, SSXApp->FELocale->getString("kT_OVRCMNPointstotal"));
     sprintf(text, format, cGameModeMan::uiFinalScores[human]);
-    total->setUnicodeString(text);
+    static_cast<cUIText*>(thing)->setUnicodeString(text);
 
-    cUIThing* record = mpScreen->getObjectByHashName(GetHashValue32("new_record"));
+    thing = mpScreen->getObjectByHashName(GetHashValue32("new_record"));
     bool isRecord = score->mNewTrackHighScoreIndex[0] >= 0 || score->mNewTrackHighScoreIndex[1] >= 0;
     if (isRecord) {
-        record->setVisible(true);
+        thing->setVisible(true);
     } else {
-        record->setVisible(false);
+        thing->setVisible(false);
     }
 
+    cRider* rider = SSXApp->getGame()->getAI()->getRider(human);
     if (cBENewRaceInterface::newRace.cGamePath == kGAMEPATH_MULTIPLAYER
-        || SSXApp->getGame()->getAI()->getRider(human)->DidNotFinish
+        || rider->DidNotFinish
         || cBENewRaceInterface::newRace.cGameEvent == 9 || cBENewRaceInterface::newRace.cGameEvent == 10
         || cBENewRaceInterface::newRace.cGameEvent == 11 || (heat == 1 && modes->iNextHeat == 3)) {
         hideObjSafe("screendata");
