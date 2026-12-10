@@ -7,6 +7,8 @@
 #include "bx/memman.h"
 #include "realmem.h"
 #include <string.h>
+#include <stdlib.h>
+#include "shape.h"
 
 #ifndef SKIP_ASM
 // This unit's .sdata string literals, for its functions linked from asm.
@@ -157,6 +159,208 @@ void cAnimModel::setScale(float lengthScale, float widthScale)
 #endif
 
 INCLUDE_ASM("animation/animmodel", compile__10cAnimModelb);
+#ifdef SKIP_ASM
+// Finishes the model once its parts are added: trims ModelRefs to the parts in use and sorts them by part ID, lays
+// the parts' bones and morph targets out one after another, allocates the skeleton arrays, resolves each level of
+// detail's blended matrices (one table per variant when allowVariance is set, else one per level of detail),
+// builds the inverse rest matrices and takes a copy of the graphics manager's texture references. From the PSP
+// cAnimModel::compile(bool); retail does the pose and matrix math inline on VU0.
+void cAnimModel::compile(bool allowVariance)
+{
+    char name[16];
+    tMdfBlendedMatrix table[1024];
+    int numMatrices;
+    int numBones;
+
+    AllowVariance = allowVariance;
+    if (NumModelParts < MaxModelParts) {
+        tModelPartRef* old = ModelRefs;
+        ModelRefs = new ("ModelRefs", 0, 0) tModelPartRef[NumModelParts];
+        for (int i = 0; i < NumModelParts; i++) {
+            ModelRefs[i] = old[i];
+        }
+        MaxModelParts = NumModelParts;
+        if (old) {
+            delete[] old;
+        }
+    }
+
+    numBones = 0;
+    qsort(ModelRefs, NumModelParts, sizeof(tModelPartRef), func_0030DB90);
+    int numMorphs = 0;
+    MaxPartID = ModelRefs[NumModelParts - 1].PartID;
+    int* partBoneOffset = new ("PartBoneOffset", 0x100, 0) int[MaxPartID + 1];
+    MEM_fill(partBoneOffset, 0xFFFFFFFF, (MaxPartID + 1) * sizeof(int));
+    PartModelOffset = new ("PartModelOffset", 0, 0) int[MaxPartID + 1];
+    MEM_fill(PartModelOffset, 0xFFFFFFFF, (MaxPartID + 1) * sizeof(int));
+
+    int morphIndex = 0;
+    for (int i = 0; i < NumModelParts; i++) {
+        int count = ModelRefs[i].NumBones;
+        ModelRefs[i].PartMask = ((~0UL << (64 - count - numBones)) >> (64 - count)) << numBones;
+        ModelRefs[i].PartBoneOffset = numBones;
+        ModelRefs[i].PartMorphOffset = numMorphs;
+        partBoneOffset[ModelRefs[i].PartID] = numBones;
+        numBones += count;
+        PartModelOffset[ModelRefs[i].PartID] = i;
+        numMorphs += ModelRefs[i].NumMorphTargs;
+        if (ModelRefs[i].NumMorphTargs > 0) {
+            ModelRefs[i].PartMorphIndex = morphIndex++;
+        } else {
+            ModelRefs[i].PartMorphIndex = -1;
+        }
+    }
+
+    AllEnabledPartsMask = 0;
+    for (int i = 0; i < NumModelParts; i++) {
+        if (ModelRefs[i].NumMorphTargs) {
+            ModelRefs[i].PartMask |= 1UL << (numBones + ModelRefs[i].PartMorphIndex);
+        }
+        AllEnabledPartsMask |= ModelRefs[i].PartMask;
+    }
+    AnimMinPartsMask = 0;
+
+    TotalBones = numBones;
+    SkelMatrices = new ("SkelMatrices", 0, 0) t4Matrix[numBones];
+    SkelMatricesScaled = new ("SkelMatrices", 0, 0) t4Matrix[numBones];
+    SkelPoses = new ("SkelPoses", 0, 0) tPose[numBones];
+    for (int bone = 0; bone < numBones; bone++) {
+        SkelMatrices[bone] = t4Matrix::Identity;
+        SkelMatricesScaled[bone] = t4Matrix::Identity;
+        SkelPoses[bone] = tPose::Identity;
+    }
+    BoneOffset = new ("BoneOffset", 0, 0) t4Vector[numBones];
+    BoneQuaternion = new ("BoneQuaternion", 0, 0) tQuaternion[numBones];
+    BoneChannelOffset = new ("BoneChannelOffset", 0, 0) int[numBones];
+
+    int channel = 0;
+    for (int i = 0; i < NumModelParts; i++) {
+        int count = ModelRefs[i].NumBones;
+        tMdfBone* bones = ModelRefs[i].Bones;
+        for (int j = 0; j < count; j++) {
+            BoneChannelOffset[ModelRefs[i].PartBoneOffset + j] = channel;
+            unsigned short mask = bones[j].mChanMask;
+            if (mask & 1) {
+                channel += 3;
+            }
+            if (mask & 2) {
+                channel += 3;
+            }
+        }
+    }
+    if (numMorphs) {
+        MorphChannels = new ("MorphChannels", 0, 0) float[numMorphs];
+    }
+
+    cGraphicsMan* graphics = D_004A5B80;
+    if (NumTextureFiles > 0) {
+        graphics->InitTextureFiles(NumTextureFiles, reinterpret_cast<const char**>(TextureFiles));
+        if (AllowVariance) {
+            for (int i = 0; i < NumTextureFiles; i++) {
+                int count = INLINESHAPE_count(TextureFiles[i]);
+                for (int j = 0; j < count; j++) {
+                    SHAPE_name(TextureFiles[i], j, name);
+                    graphics->GetTextureID(name);
+                }
+            }
+        }
+    }
+
+    numMatrices = 0;
+    for (int lod = 0; lod < 4; lod++) {
+        graphics->ResetBlendedMatrixHistory();
+        for (int i = 0; i < NumModelParts; i++) {
+            if (AllowVariance) {
+                for (int v = 0; v < MaxModelVariants; v++) {
+                    tMdfModelHeader* header = ModelRefs[i].ModelLOD[lod].Variants[v].Header;
+                    char* data = ModelRefs[i].ModelLOD[lod].Variants[v].Data;
+                    if (header) {
+                        float* weights =
+                            ModelRefs[i].PartMorphIndex >= 0 ? &MorphChannels[ModelRefs[i].PartMorphOffset] : 0;
+                        tModelPartVariant* variant = &ModelRefs[i].ModelLOD[lod].Variants[v];
+                        graphics->ResolveCharModel(header, data, partBoneOffset, numMatrices, table, weights);
+                        variant->BlendTable.NumEntries = numMatrices;
+                        if (numMatrices) {
+                            variant->BlendTable.Table =
+                                new ("BlendedMatrixTable", 0x20000000, 0) tMdfBlendedMatrix[numMatrices];
+                            MEM_copy(variant->BlendTable.Table, table, numMatrices * sizeof(tMdfBlendedMatrix));
+                            numMatrices = 0;
+                        }
+                    }
+                }
+            } else {
+                tMdfModelHeader* header = ModelRefs[i].ModelLOD[lod].Variants->Header;
+                char* data = ModelRefs[i].ModelLOD[lod].Variants->Data;
+                if (header) {
+                    float* weights =
+                        ModelRefs[i].PartMorphIndex >= 0 ? &MorphChannels[ModelRefs[i].PartMorphOffset] : 0;
+                    graphics->ResolveCharModel(header, data, partBoneOffset, numMatrices, table, weights);
+                }
+            }
+        }
+        if (!AllowVariance) {
+            MatrixTable[lod].NumEntries = numMatrices;
+            if (numMatrices) {
+                MatrixTable[lod].Table = new ("BlendedMatrixTable", 0x20000000, 0) tMdfBlendedMatrix[numMatrices];
+                MEM_copy(MatrixTable[lod].Table, table, numMatrices * sizeof(tMdfBlendedMatrix));
+                numMatrices = 0;
+            }
+        }
+        graphics->ResetBlendedMatrixHistory();
+    }
+    if (partBoneOffset) {
+        delete[] partBoneOffset;
+    }
+
+    InvDefaultMatrices = new ("InvDefaultMats", 0, 0) t4Matrix[numBones];
+    for (int i = 0; i < NumModelParts; i++) {
+        tMdfBone* bones = ModelRefs[i].Bones;
+        for (int j = 0; j < ModelRefs[i].NumBones; j++) {
+            tPose pose(as4Vector(bones[j].mOffset), asQuaternion(bones[j].mQuaternion));
+            t4Matrix rest;
+            pose.matrix(rest);
+            if (bones[j].mParentId >= 0) {
+                int index = ModelRefs[i].PartBoneOffset + j;
+                t4Matrix m = rest * InvDefaultMatrices[bones[j].mParentId];
+                InvDefaultMatrices[index] = m;
+            } else {
+                InvDefaultMatrices[ModelRefs[i].PartBoneOffset + j] = rest;
+            }
+        }
+    }
+    for (int b = 0; b < numBones; b++) {
+        InvDefaultMatrices[b].transposeInverse();
+    }
+
+    for (int lod = 0; lod < 4; lod++) {
+        for (int i = 0; i < NumModelParts; i++) {
+            if (AllowVariance) {
+                for (int v = 0; v < MaxModelVariants; v++) {
+                    if (ModelRefs[i].ModelLOD[lod].Variants[v].Header) {
+                        graphics->InitCharModelPart(ModelRefs[i].ModelLOD[lod].Variants[v].Header,
+                                                    ModelRefs[i].ModelLOD[lod].Variants[v].BlendTable.NumEntries,
+                                                    ModelRefs[i].ModelLOD[lod].Variants[v].BlendTable.Table, 0);
+                    }
+                }
+            } else {
+                tModelPartVariant* variant = ModelRefs[i].ModelLOD[lod].Variants;
+                if (variant->Header) {
+                    graphics->InitCharModelPart(variant->Header, MatrixTable[lod].NumEntries, MatrixTable[lod].Table,
+                                                0);
+                }
+            }
+        }
+    }
+
+    if (!AllowVariance) {
+        NumTextureRefs = graphics->GetNumTexRefs();
+        TextureRefs = new ("TextureRefs", 0, 0) tTextureRef[NumTextureRefs];
+        for (int i = 0; i < NumTextureRefs; i++) {
+            TextureRefs[i] = *graphics->GetTexRef(i);
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("animation/animmodel", func_0030E9E0__10cAnimModelii);
 #ifdef SKIP_ASM

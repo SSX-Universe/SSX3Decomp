@@ -1328,6 +1328,10 @@ inline void tquat::matrix(t4Matrix& m) const
 }
 
 // A bone's pose: position, then rotation (a quaternion, not declared yet). Size 0x20.
+// Four floats read as a vector or a quaternion (PSP names; cAnimModel::compile reads its bones' rest pose so).
+inline const t4Vector& as4Vector(const float* f) { return *reinterpret_cast<const t4Vector*>(f); }
+inline const tQuaternion& asQuaternion(const float* f) { return *reinterpret_cast<const tQuaternion*>(f); }
+
 struct tPose {
     /* 0x00 */ t4Vector P;
     /* 0x10 */ t4Vector Q;
@@ -1337,6 +1341,12 @@ struct tPose {
     tPose() {}
     // The pose with a transform matrix's position and rotation (in bx/math3d).
     tPose(const t4Matrix& m);
+    // PSP signature.
+    tPose(const t4Vector& p, const tQuaternion& q)
+    {
+        P = p;
+        Q = q;
+    }
 
     // Moves P by v turned by Q (PSP tPose::translate).
     void translate(const t4Vector& v) { P += static_cast<const tquat&>(Q).xform(v); }
