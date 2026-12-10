@@ -134,7 +134,9 @@ void cLightHalo::Process(tViewInfo& viewInfo)
                       viewInfo.mViewMat.Unknown00[2][2]);
     t4Vector front = pos - t4Vector(toCamera * radius, 0.0f);
     mZDist = graphics->GetScreenCoord(front).z;
-    mAngle = ((screen.x - viewInfo.mViewRect.X) * 2.0f / viewInfo.mViewRect.W - 1.0f) * 1.5707964f;
+    float frac = screen.x - viewInfo.mViewRect.X;
+    frac = (frac + frac) / viewInfo.mViewRect.W - 1.0f;
+    mAngle = frac * 1.5707964f;
 }
 #endif
 

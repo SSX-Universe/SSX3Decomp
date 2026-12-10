@@ -825,13 +825,6 @@ that clears the halo counts: retail runs it once over a leading dimension of 1 w
 and this+0x64, both stepping 8, spilled to the stack before the constructor loops); ours folds them into one base.
 Tried: `mNumHalo[i * 2]`/`[i * 2 + 1]`, an `int (*)[2]` view with nested and unrolled stores, a two-int struct view,
 and Reset calls.
-## visualfx/lensfx: `Process__10cLightHaloR9tViewInfo` (99.22%)
-
-Same instructions apart from registers in the last statement: retail reads the second projection's z into fv0 and
-the screen x into ft1, ours the other way round, which swaps the operands of the angle's first subtraction. Tried a
-local for the angle, `2.0f * (...)`, the constant first, a local for screen.x.
-
-Also tried (2026-12-09, agent-1): the PSP's normalised t2Vector with its y half (92.34%, 32 bytes longer, so the PS2 source has only x), an nx local, a coord local for the GetScreenCoord z, and file-local vecX/vecZ reference accessors (the PSP calls t4vect::x()/z()); all 99.22%.
 ## ai/motion/groundmotion: checkWallCollisions__13cGroundMotion (99.09%)
 
 Same behaviour and frame. The only difference is one instruction slot: after `Velocity - info.Ivel` retail
