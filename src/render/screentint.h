@@ -59,6 +59,7 @@ public:
     static float& OldGammaFillG() { return m_OldGammaFillG; } // named after the member like its siblings
     static float& OldGammaFillB() { return m_OldGammaFillB; } // named after the member like its siblings
     void update();                              // PSP name; cVisualEffect's second virtual
+    void render();                              // the third (vtable D_00492FA0): draws the lightning flash
     static void DoLightningFlash(float distance); // PSP name
     static bool PlayThunder();                  // PSP name (doubtful; see cSSXAudio::Update)
     static unsigned int Colour();
