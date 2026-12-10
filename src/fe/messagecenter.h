@@ -63,7 +63,7 @@ void func_001E3510(unsigned int titleId, unsigned int msgId);
 // The number of unread messages.
 int func_001E3408();
 // Whether the first rider's message list can take a new message.
-bool func_001E3570();
+bool func_001E3570(int titleId, int messageId); // both ignored
 // Posts the peak earnings-target messages for the first rider (see docs/unnamed_symbols.md).
 void func_001E3760(int rider, int amount);
 // Posts the peak trophy messages for the first rider (see docs/unnamed_symbols.md).

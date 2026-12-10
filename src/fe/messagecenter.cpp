@@ -403,10 +403,10 @@ void func_001E3510(unsigned int titleId, unsigned int msgId)
 }
 #endif
 
-INCLUDE_ASM("fe/messagecenter", func_001E3570__Fv);
+INCLUDE_ASM("fe/messagecenter", func_001E3570__Fii);
 #ifdef SKIP_ASM
 // Whether the first rider's message list can take a new message (world circuit, and not events 6 and 9).
-bool func_001E3570()
+bool func_001E3570(int titleId, int messageId)
 {
     cBENewRaceInterface* newRace = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
     if (newRace->getGamePath() != kGAMEPATH_WORLDCIRCUIT) {
