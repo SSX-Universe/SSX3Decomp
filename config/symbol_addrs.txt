@@ -12089,6 +12089,7 @@ getLinesOffset__C13cUITextScroll = 0x003A64D8; //type:func descriptive
 getLineSize__C13cUITextScroll = 0x003A64E0; //type:func
 setSelectedIndex__13cUITextScrollUs = 0x003A64E8; //type:func
 getSelectedIndex__C13cUITextScroll = 0x003A64F0; //type:func
+__9cUIVector = 0x003A64F8; //type:func
 getType__9cUIVector = 0x003A6540; //type:func
 __Q28cUIThing10tAttrThing = 0x003A6548; //type:func
 __Q210cUIListBox12tAttrListBox = 0x003A65A0; //type:func
