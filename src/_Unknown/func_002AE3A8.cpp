@@ -1,4 +1,5 @@
 #include "common.h"
+#include "sound/musicsys.h"
 
 INCLUDE_ASM("_Unknown/func_002AE3A8", func_002AE3A8);
 #ifdef SKIP_ASM
@@ -9,7 +10,6 @@ struct tUnknownMusicBank {
 };
 extern tUnknownMusicBank D_004D3EF8[];
 int func_002AE230(int owner, int id);
-extern "C" int func_002AE328(int owner, int id);
 
 // Removes the owner's bank with the smallest Unknown24 among ids 0-23 (unnamed). 0 when it has none. C: part of
 // the sound server's C code.

@@ -9,7 +9,7 @@ namespace RCMP {
 class PspSonyCodec;
 class PspSonyFrame {
 public:
-    PspSonyFrame(unsigned int width, unsigned int height, PspSonyCodec* codec);
+    PspSonyFrame(unsigned int width, unsigned int height); // the PSP's also takes the codec
 
     /* 0x00 */ int m_FrameType;
     /* 0x04 */ SHAPE* m_Shp;
@@ -21,10 +21,10 @@ public:
 
 void* SHAPE_create(int width, int height, int bpc, int clutBpc, int levels, int flags, int extraSize1, int extraSize2);
 
-INCLUDE_ASM("_UnknownLib/func_003B07F8", __Q24RCMP12PspSonyFrameUiUiPQ24RCMP12PspSonyCodec);
+INCLUDE_ASM("_UnknownLib/func_003B07F8", __Q24RCMP12PspSonyFrameUiUi);
 #ifdef SKIP_ASM
 // Makes the frame's image: a 32 bit shape of the given size, tagged and cleared.
-RCMP::PspSonyFrame::PspSonyFrame(unsigned int width, unsigned int height, PspSonyCodec* codec)
+RCMP::PspSonyFrame::PspSonyFrame(unsigned int width, unsigned int height)
 {
     m_FrameType = 2;
     Unknown08 = 3;
