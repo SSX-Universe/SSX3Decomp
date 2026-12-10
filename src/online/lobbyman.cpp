@@ -21,6 +21,7 @@
 #include "ui/uistate.h"
 #include "online/usbkeyboard.h"
 #include "online/voipman.h"
+#include "online/setupman.h"
 #include "netconn.h"
 
 // Data of this unit returned by address (unnamed; see docs/unnamed_symbols.md).
@@ -3105,6 +3106,31 @@ cGameConnMan::~cGameConnMan() {}
 INCLUDE_ASM("online/lobbyman", func_002639E0);
 
 INCLUDE_ASM("online/lobbyman", func_00263BA8__FPvi);
+#ifdef SKIP_ASM
+// Shuts the game connection down: closes its channel and the voice chat, destroys the setup manager, leaves the
+// lobby game and posts an event for the reason (1: 268, 0: 274, otherwise none; callers pass 2).
+void func_00263BA8(void* object, int reason)
+{
+    cGameConnMan* self = static_cast<cGameConnMan*>(object);
+    if (self->Unknown0 != 0 && cCommSystem::mCommSystem->isChannelOpen(*reinterpret_cast<int*>(&self->Unknown4[0])) != 0) {
+        cCommSystem::mCommSystem->closeChannel(*reinterpret_cast<int*>(&self->Unknown4[0]));
+        func_00266E88(D_004A33F4);
+        func_00266DF8(D_004A33F4);
+    }
+    if (cSetupMan::mSetupMan != 0) {
+        cSetupMan::func_00264098();
+    }
+    LobbyMan::mLobbyMan->func_0025F740(0);
+    self->Unknown0 = 0;
+    if (reason == 1) {
+        LobbyMan* lobbyMan = LobbyMan::mLobbyMan;
+        lobbyMan->postEvent(268);
+    } else if (reason == 0) {
+        LobbyMan* lobbyMan = LobbyMan::mLobbyMan;
+        lobbyMan->postEvent(274);
+    }
+}
+#endif
 
 INCLUDE_ASM("online/lobbyman", func_00263CF0__12cGameConnMan);
 
