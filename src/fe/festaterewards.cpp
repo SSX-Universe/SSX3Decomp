@@ -2094,35 +2094,38 @@ cFEStateMountainRoom::cFEStateMountainRoom(cUIEngine* engine, char userNum) : cF
     mpPassGroup = 0;
     mpPassIcon = 0;
     mpHelpText = 0;
-    for (int i0 = 4; i0 >= 0; i0--) {
-        mpRaceMarkers[i0] = 0;
+    for (int i = 4; i >= 0; i--) {
+        mpRaceMarkers[i] = 0;
     }
-    for (int i1 = 2; i1 >= 0; i1--) {
-        mpSlopeStyleMarkers[i1] = 0;
+    cUIIcon** raceBackCountry = mpRaceBackCountryMarkers;
+    cUIIcon** freestyleBackCountry = mpFreestyleBackCountryMarkers;
+    cUIIcon** superPipe = mpSuperPipeMarkers;
+    cUIIcon** bigAir = mpBigAirMarkers;
+    for (int i = 2; i >= 0; i--) {
+        mpSlopeStyleMarkers[i] = 0;
     }
-    for (int i2 = 2; i2 >= 0; i2--) {
-        mpRaceBackCountryMarkers[i2] = 0;
+    for (int i = 2; i >= 0; i--) {
+        raceBackCountry[i] = 0;
     }
-    for (int i3 = 2; i3 >= 0; i3--) {
-        mpFreestyleBackCountryMarkers[i3] = 0;
+    for (int i = 2; i >= 0; i--) {
+        freestyleBackCountry[i] = 0;
     }
-    for (int i4 = 2; i4 >= 0; i4--) {
-        mpSuperPipeMarkers[i4] = 0;
+    for (int i = 2; i >= 0; i--) {
+        superPipe[i] = 0;
     }
-    for (int i5 = 2; i5 >= 0; i5--) {
-        mpBigAirMarkers[i5] = 0;
+    for (int i = 2; i >= 0; i--) {
+        bigAir[i] = 0;
     }
     mpDoneElem = 0;
     mpNotDoneElem = 0;
     cBENewPlayerInterface* player = static_cast<cBENewPlayerInterface*>(cBE::getBE()->getInterface(kInt_Newplayer));
     mCharID = player->getPlayerCharID(mUserNum);
-    int peak = 0;
-    do {
+    // The last unlocked peak.
+    for (int peak = 0; peak < 3; peak++) {
         if (!player->isPeakLocked(mUserNum, static_cast<eBECharacters>(mCharID), static_cast<eBEPeakID>(peak))) {
             mPeakNum = peak;
-            break;
         }
-    } while (++peak < 3);
+    }
     cBEStatInterface* stat = static_cast<cBEStatInterface*>(cBE::getBE()->getInterface(kInt_Stat));
     mLevel = stat->getStatLevel(cBELibrary::getRiderIndex(mUserNum));
     cBERewardInterface* reward = static_cast<cBERewardInterface*>(cBE::getBE()->getInterface(kInt_Reward));
