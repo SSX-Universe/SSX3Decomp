@@ -25,6 +25,7 @@ path/pathsys func_0026BAE8 func_0026C438 -
 camera/race/racealgorithms func_001673F8 func_00168298 -
 _Unknown/func_00179798 func_00179798 - -
 _Unknown/func_001DBC98 func_001DBC98 - -
+_Unknown/func_002127E8 func_002127E8__Fii - -
 _Unknown/func_003AD290 func_003AD290 - -
 _Unknown/func_0015B028 func_0015B028 - -
 _Unknown/func_00315A20 func_00315A20 - -

@@ -11,27 +11,7 @@ class cUIIcon;
 class cTextureElement;
 #include "be/belibrary.h" // tUnknownMessageList (kept in each character's career record)
 
-// One career message category (no source name; table at 0x00441630, 61 entries). See docs/notes/data.md.
-struct tUnknownMessageCategory {
-    /* 0x00 */ int Type;
-    /* 0x04 */ int FirstItem; // the first message record of the category
-    /* 0x08 */ int Count;     // the number of message records
-    /* 0x0C */ int Kind;
-    /* 0x10 */ int Folder;
-};
-
-// One career message record (no source name; table at 0x004C6C08, 256 entries).
-struct tUnknownMessageRecord {
-    /* 0x00 */ int Item;
-    /* 0x04 */ int Category;
-    /* 0x08 */ int Flag;
-    /* 0x0C */ int Sender;
-    /* 0x10 */ unsigned int SubjectKey;
-    /* 0x14 */ unsigned int BodyKey;
-};
-
-extern tUnknownMessageCategory kCareerMessageCategories[61];
-extern tUnknownMessageRecord gCareerMessageRecords[256];
+#include "fe/messagerecord.h" // tUnknownMessageCategory, tUnknownMessageRecord and their tables
 
 // Unnamed (see docs/unnamed_symbols.md).
 int func_001E2BB8(int type, bool flag);

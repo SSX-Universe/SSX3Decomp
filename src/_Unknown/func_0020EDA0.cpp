@@ -1,6 +1,7 @@
 #include "common.h"
 #include <stdio.h>
 #include "fe/ovstatehud.h"
+#include "fe/radarriderinfo.h" // tUnknownRadarIcon
 #include "render/graphicsman.h"
 #include "render/font.h"
 #include "util/menu.h"
@@ -35,13 +36,6 @@ struct tUnknownRadarRider {
     /* 0x0C */ float Unknown0C; // the sideways position
     /* 0x10 */ float Unknown10; // the smoothed sideways offset from the viewer
     /* 0x14 */ int Unknown14;   // set once Unknown10 is valid
-};
-// A tracker icon (unnamed): func_0020EB50 looks the elements up from the hash names.
-struct tUnknownRadarIcon {
-    /* 0x0 */ unsigned int Unknown00; // hash name
-    /* 0x4 */ float Unknown04;        // width
-    /* 0x8 */ float Unknown08;        // height
-    /* 0xC */ cTextureElement* Unknown0C;
 };
 
 extern tUnknownRadarHeader* D_004A2750;

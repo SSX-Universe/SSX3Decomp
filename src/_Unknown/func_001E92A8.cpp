@@ -41,19 +41,19 @@ void splitTextPictLine(tTextPictLine* line)
             }
             *d = 0;
             unsigned int hash = GetHashValue32(name);
-            const tUnknownTextPict* pict = 0;
-            for (const tUnknownTextPict* entry = gTextPictDB; entry->hashName; entry++) {
-                if (entry->hashName == hash) {
+            const tHUDPictureDB* pict = 0;
+            for (const tHUDPictureDB* entry = gTextPictDB; entry->ident; entry++) {
+                if (entry->ident == hash) {
                     pict = entry;
                     break;
                 }
             }
             elems[count].pict = pict;
-            elems[count].width = pict->width;
+            elems[count].width = pict->size.x;
             width += elems[count].width;
             count++;
-            if (maxHeight < pict->height) {
-                maxHeight = pict->height;
+            if (maxHeight < pict->size.y) {
+                maxHeight = pict->size.y;
             }
             elems[count].text = p;
             elems[count].width = 0.0f;
