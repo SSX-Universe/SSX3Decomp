@@ -38,6 +38,9 @@
 #include "ai/focusbox.h"
 #include "ai/riderhandler.h"
 #include "sound/audiointerface.h"
+#include "refpack.h"
+#include "asyncfile.h"
+#include "intersect/overlaplist.h"
 #include "sound/ssxaudio.h"
 #include "thread.h"
 #include "render/bxshadow.h"
@@ -481,6 +484,312 @@ INCLUDE_RODATA("ai/rider", D_00457C10);
 INCLUDE_RODATA("ai/rider", D_00457C20);
 
 INCLUDE_ASM("ai/rider", loadRider__6cRider);
+#ifdef SKIP_ASM
+extern const char D_00457980[]; // allocation names and bone names (rodata above)
+extern const char D_00457990[];
+extern const char D_004579A0[];
+extern const char D_004579B0[];
+extern const char D_004579C0[];
+extern const char D_004579D0[];
+extern const char D_004579E0[];
+extern const char D_004579F0[];
+extern const char D_00457A00[];
+extern const char D_00457A10[];
+extern const char D_00457A20[];
+extern const char D_00457A30[];
+extern const char D_00457A40[];
+extern const char D_00457A50[];
+extern const char D_00457A60[];
+extern const char D_00457A70[];
+extern const char D_00457A80[];
+extern const char D_00457A90[];
+extern const char D_00457B38[];
+extern const char D_00457BC8[];
+extern const char D_00457BF0[];
+extern const char D_00457C00[];
+extern const char D_00457C10[];
+extern const char D_00457C20[];
+extern char D_004A1080[]; // "hips"
+extern char D_004A1088[]; // "head"
+extern char D_004A1090[]; // "morph"
+
+// Whether a file's load has finished; takes its data and closes the load if so (PSP tRiderLoadList::updateDone).
+static inline bool isLoadDone(tRiderLoader* loader)
+{
+    if (!ASYNCFILE_getstatus(loader->FileOp)) {
+        return false;
+    }
+    int size;
+    ASYNCFILE_release(loader->FileOp, &loader->DataPtr, &size);
+    loader->FileOp = -1;
+    return true;
+}
+
+// The inverse rotation, copied then negated (the PS2 build's form of PSP tquat::invert here).
+static inline tquat invertRotation(const tPose& pose)
+{
+    tquat result;
+    result.w = pose.Q.w;
+    result.x = pose.Q.x;
+    result.y = pose.Q.y;
+    result.z = pose.Q.z;
+    result.x = -result.x;
+    result.y = -result.y;
+    result.z = -result.z;
+    return result;
+}
+
+// The inverse pose (PSP tPose::invert) with the rotation from invertRotation.
+static inline tPose invertPose(const tPose& pose)
+{
+    tPose result;
+    result.Q = invertRotation(pose);
+    result.P = -static_cast<const tquat&>(result.Q).xform(pose.P - t4Vector::Origin) + t4Vector::Origin;
+    return result;
+}
+
+// Loads the rider a step at a time (PSP name; LoadingState is the PSP eLoadState): creates the air predictor and
+// model, queues the model and texture files of the character and its bolt-ons, streams and unpacks them, adds
+// the textures and compiles the model, frees the files, then finds the bones, sets the graft masks, scale and
+// shadow bones, poses the rider to take the board-relative feet and look references, and builds the sphere tree.
+void cRider::loadRider()
+{
+    switch (LoadingState) {
+    case 0:
+        AirPredictor = new (D_00457980, 0, 0) cAirPredictor;
+        AnimModel = new (D_00457990, 0, 0) cAnimModel;
+        Unknown88C->func_002F19F0(AnimModel);
+        LoadingState = 1;
+    case 1: {
+        tUnknownCharBolt* bolts[80];
+        int count = func_0011BBE8(bolts);
+        AnimModel->init(count + 1, 1);
+        MdlTexLoader = new (D_004579A0, 0x100, 0) tRiderLoadList;
+        func_0011BD60(bolts, count);
+        func_0011BE88(bolts, count);
+        LoadingState = 2;
+    }
+    case 2: {
+        tRiderLoadList* list = MdlTexLoader;
+        int pending = 0;
+        int total = list->MdlLoadNum + list->TexLoadNum;
+        for (int i = 0; i < total; i++) {
+            tRiderLoader* loader = &list->LoadList[i];
+            bool loaded = false;
+            if (loader->FileOp < 0 && loader->DataPtr) {
+                loaded = true;
+            }
+            if (loaded || loader->FileOp < 0) {
+                continue;
+            }
+            if (!isLoadDone(loader)) {
+                pending++;
+                continue;
+            }
+            if (i < list->MdlLoadNum) {
+                parsePartsFromBuf(loader->DataPtr);
+            } else {
+                int size = unpacksizez(loader->DataPtr);
+                if (size > 0) {
+                    void* buf = MEM_alloc(loader->FileName, size, 0x100);
+                    unpack(loader->DataPtr, buf);
+                    MEM_free(loader->DataPtr);
+                    loader->DataPtr = buf;
+                }
+            }
+        }
+        for (int j = 0; j < total && pending < 10; j++) {
+            tRiderLoader* loader = &list->LoadList[j];
+            bool loaded = false;
+            if (loader->FileOp < 0 && loader->DataPtr) {
+                loaded = true;
+            }
+            if (loaded || loader->FileOp >= 0) {
+                continue;
+            }
+            loader->FileOp = ASYNCFILE_load(loader->FileName, 0x100);
+            pending++;
+        }
+        if (!pending) {
+            LoadingState = 3;
+        }
+        break;
+    }
+    case 3: {
+        tRiderLoadList* list = MdlTexLoader;
+        cAnimModel* model = AnimModel;
+        int end = list->TexLoadNum + list->MdlLoadNum;
+        for (int i = list->MdlLoadNum; i < end; i++) {
+            model->addTextureFile(list->LoadList[i].DataPtr);
+        }
+        LoadingState = 5;
+    }
+    case 5:
+        mBoarderShadow->LockShadowTexture();
+        AnimModel->compile(false);
+        LoadingState = 4;
+    case 4: {
+        tRiderLoadList* list = MdlTexLoader;
+        if (list) {
+            int end = list->TexLoadNum + list->MdlLoadNum;
+            for (int i = list->MdlLoadNum; i < end; i++) {
+                MEM_free(list->LoadList[i].DataPtr);
+            }
+            delete list;
+        }
+        MdlTexLoader = 0;
+        LoadingState = 6;
+        break;
+    }
+    case 6: {
+        AnimModel->func_0030EA80(5, -1);
+        AnimModel->func_0030EA80(6, -1);
+        AnimModel->func_0030EA80(8, -1);
+        AnimModel->func_0030EA80(9, -1);
+        AnimModel->func_0030EA80(11, -1);
+        AnimModel->addAnimMinPart(0);
+        AnimModel->addAnimMinPart(1);
+        RiderAnim = new (D_004579B0, 0, 0) cRiderAnim;
+        RiderAnim->linkToRider(this);
+        BoardRootSkelIndex = AnimModel->getBoneSkelIndex(1, D_004579C0);
+        BoardChildSkelIndex = AnimModel->getBoneSkelIndex(1, D_004579D0);
+        HipSkelIndex = AnimModel->getBoneSkelIndex(0, D_004A1080);
+        HeadSkelIndex = AnimModel->getBoneSkelIndex(0, D_004A1088);
+        MidSpineSkelIndex = AnimModel->getBoneSkelIndex(0, D_004579E0);
+        LHandSkelIndex = AnimModel->getBoneSkelIndex(0, D_004579F0);
+        LForearmSkelIndex = AnimModel->getBoneSkelIndex(0, D_00457A00);
+        RHandSkelIndex = AnimModel->getBoneSkelIndex(0, D_00457A10);
+        RForearmSkelIndex = AnimModel->getBoneSkelIndex(0, D_00457A20);
+        RightLeg.ThighSkelIndex = AnimModel->getBoneSkelIndex(0, D_00457A30);
+        RightLeg.CalfSkelIndex = AnimModel->getBoneSkelIndex(0, D_00457A40);
+        RightLeg.FootSkelIndex = AnimModel->getBoneSkelIndex(0, D_00457A50);
+        LeftLeg.ThighSkelIndex = AnimModel->getBoneSkelIndex(0, D_00457A60);
+        LeftLeg.CalfSkelIndex = AnimModel->getBoneSkelIndex(0, D_00457A70);
+        LeftLeg.FootSkelIndex = AnimModel->getBoneSkelIndex(0, D_00457A80);
+        GraftFromLowerSpine = AnimModel->getGraftMask(0, D_00457A90);
+        ReactionGraftingMask = AnimModel->getGraftMask(0, D_00457B38);
+        GraftFromClavicles = AnimModel->getGraftMask(0, D_00457BC8);
+        unsigned long morph = AnimModel->getGraftMask(7, D_004A1090);
+        GraftFromLowerSpine |= morph;
+        ReactionGraftingMask |= morph;
+        switch (cBELibrary::getCharacterID(AIIndex)) {
+        case 0:
+            mAnimFilter = 1;
+            break;
+        case 1:
+            mAnimFilter = 4;
+            break;
+        case 2:
+            mAnimFilter = 0x20;
+            break;
+        case 3:
+            mAnimFilter = 2;
+            break;
+        case 4:
+            mAnimFilter = 8;
+            break;
+        case 5:
+            mAnimFilter = 0x100;
+            break;
+        case 6:
+            mAnimFilter = 0x200;
+            break;
+        case 7:
+            mAnimFilter = 0x80;
+            break;
+        case 8:
+            mAnimFilter = 0x10;
+            break;
+        case 9:
+            mAnimFilter = 0x40;
+            break;
+        default:
+            mAnimFilter = 0xFFFFFFFF;
+            break;
+        }
+        float scale =
+            static_cast<cBECharacterInterface*>(cBE::getBE()->getInterface(kInt_Character))->getScale(AIIndex);
+        AnimModel->setScale(scale, scale);
+        mBoarderShadow->InitBones(HeadSkelIndex, LHandSkelIndex, RHandSkelIndex, LeftLeg.FootSkelIndex,
+                                  RightLeg.FootSkelIndex, HipSkelIndex);
+        RiderAnim->play(static_cast<tAIAnimID>(5), false, -1.0f);
+        RiderAnim->setupAnimation(false);
+        // Pose the rider in the identity root pose to take the feet relative to the board and the look
+        // references, riding forwards and then (turned round and flipped) fakie.
+        tPose poses[2];
+        poses[0] = tPose::Identity;
+        poses[1] = tPose::Identity;
+        bool active = false;
+        AnimModel->transform(poses);
+        tPose rightFoot = AnimModel->getSkelPose()[RightLeg.FootSkelIndex];
+        tPose leftFoot = AnimModel->getSkelPose()[LeftLeg.FootSkelIndex];
+        tPose board = invertPose(AnimModel->getSkelPose()[BoardChildSkelIndex]);
+        {
+            RightLeg.BoardRelativePose = board * rightFoot;
+            LeftLeg.BoardRelativePose = board * leftFoot;
+            HeadRelAnim.RefQ = invertRotation(AnimModel->getSkelPose()[HeadSkelIndex]);
+            TorsoRelAnim.RefQ = invertRotation(AnimModel->getSkelPose()[MidSpineSkelIndex]);
+            LegsRelAnim.RefQ = invertRotation(AnimModel->getSkelPose()[HipSkelIndex]);
+            RiderAnim->reset();
+            RiderAnim->setHeadingOffset(3.14159265f);
+            RiderAnim->setIsFlipped(true);
+            RiderAnim->play(static_cast<tAIAnimID>(5), false, -1.0f);
+            RiderAnim->setupAnimation(false);
+            AnimModel->transform(poses);
+            HeadRelAnim.FakieRefQ = invertRotation(AnimModel->getSkelPose()[HeadSkelIndex]);
+            TorsoRelAnim.FakieRefQ = invertRotation(AnimModel->getSkelPose()[MidSpineSkelIndex]);
+            LegsRelAnim.FakieRefQ = invertRotation(AnimModel->getSkelPose()[HipSkelIndex]);
+            if (AnimModel->isPartEnabled(15, 0) || AnimModel->isPartEnabled(16, 0) ||
+                AnimModel->isPartEnabled(17, 0) || AnimModel->isPartEnabled(19, 0) ||
+                AnimModel->isPartEnabled(20, 0) || AnimModel->isPartEnabled(21, 0) ||
+                AnimModel->isPartEnabled(22, 0) || AnimModel->isPartEnabled(23, 0) ||
+                AnimModel->isPartEnabled(24, 0) || AnimModel->isPartEnabled(25, 0) ||
+                AnimModel->isPartEnabled(26, 0) || AnimModel->isPartEnabled(27, 0) ||
+                AnimModel->isPartEnabled(28, 0) || AnimModel->isPartEnabled(29, 0)) {
+                active = true;
+            }
+            HeadRelAnim.IsActive = active;
+            TorsoRelAnim.IsActive = AnimModel->isPartEnabled(30, 0) || AnimModel->isPartEnabled(31, 0) ||
+                                    AnimModel->isPartEnabled(32, 0) || AnimModel->isPartEnabled(34, 0);
+            LegsRelAnim.IsActive = AnimModel->isPartEnabled(36, 0) || AnimModel->isPartEnabled(38, 0) ||
+                                   AnimModel->isPartEnabled(39, 0) || AnimModel->isPartEnabled(42, 0);
+        }
+        updateBoundBox(0);
+        OverlapList->geteverything(BoundBox);
+        updateActiveLights();
+        int bones[10];
+        float radii[10];
+        bones[0] = AnimModel->getBoneSkelIndex(0, D_00457BF0);
+        radii[0] = 25.0f;
+        bones[1] = AnimModel->getBoneSkelIndex(0, D_004A1088);
+        radii[1] = 20.0f;
+        bones[2] = AnimModel->getBoneSkelIndex(0, D_00457C00);
+        radii[2] = 15.0f;
+        bones[3] = AnimModel->getBoneSkelIndex(0, D_00457A00);
+        radii[3] = 15.0f;
+        bones[4] = AnimModel->getBoneSkelIndex(0, D_00457C10);
+        radii[4] = 15.0f;
+        bones[5] = AnimModel->getBoneSkelIndex(0, D_00457A20);
+        radii[5] = 15.0f;
+        bones[6] = AnimModel->getBoneSkelIndex(0, D_00457A60);
+        radii[6] = 25.0f;
+        bones[7] = AnimModel->getBoneSkelIndex(0, D_00457A70);
+        radii[7] = 20.0f;
+        bones[8] = AnimModel->getBoneSkelIndex(0, D_00457A30);
+        radii[8] = 25.0f;
+        bones[9] = AnimModel->getBoneSkelIndex(0, D_00457A40);
+        radii[9] = 20.0f;
+        SphereTree = new (D_00457C20, 0, 0) cRiderSphereTree;
+        SphereTree->Init(AnimModel->getSkelPose(), 10, bones, radii, bones[0], scale * 92.0f);
+        LoadingState = 7;
+        initAlways();
+        break;
+    }
+    case 7:
+        break;
+    }
+}
+#endif
 
 INCLUDE_ASM("ai/rider", initAlways__6cRider);
 #ifdef SKIP_ASM

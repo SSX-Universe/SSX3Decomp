@@ -81,6 +81,11 @@ struct tRiderLoadList {
     /* 0x2940 */ int MdlLoadNum;
     /* 0x2944 */ int TexLoadNum;
 
+    tRiderLoadList() // PSP has it out of line
+    {
+        MdlLoadNum = 0;
+        TexLoadNum = 0;
+    }
     void addMdlFile(const char* name)
     {
         if (!name || !*name) {
