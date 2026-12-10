@@ -327,6 +327,67 @@ void tUnknownBezierCache::func_00373EA8(const t4Vector& u, const float (*m)[4][4
 #endif
 
 INCLUDE_ASM("render/beziercache", func_00374180__19tUnknownBezierCachePC12tPatchRecordP8t3Vectori);
+#ifdef SKIP_ASM
+// Writes the level's grid of positions: VU0 evaluates the patch's coefficient rows (m_fBm0 to m_fBm3) with the
+// level's basis rows in both directions (devvy: evalPatchPositions; the normals are func_00374518).
+void tUnknownBezierCache::func_00374180(const tPatchRecord* patch, t3Vector* out, int level)
+{
+    int num = Unknown19C[level];
+    t4Vector* rows = Unknown190[level];
+    int i;
+    asm volatile("lqc2 $vf1, 0x0(%0)\n"
+                 "lqc2 $vf2, 0x10(%0)\n"
+                 "lqc2 $vf3, 0x20(%0)\n"
+                 "lqc2 $vf4, 0x30(%0)\n"
+                 "lqc2 $vf5, 0x40(%0)\n"
+                 "lqc2 $vf6, 0x50(%0)\n"
+                 "lqc2 $vf7, 0x60(%0)\n"
+                 "lqc2 $vf8, 0x70(%0)\n"
+                 "lqc2 $vf9, 0x80(%0)\n"
+                 "lqc2 $vf10, 0x90(%0)\n"
+                 "lqc2 $vf11, 0xA0(%0)\n"
+                 "lqc2 $vf12, 0xB0(%0)\n"
+                 "lqc2 $vf13, 0xC0(%0)\n"
+                 "lqc2 $vf14, 0xD0(%0)\n"
+                 "lqc2 $vf15, 0xE0(%0)\n"
+                 "lqc2 $vf16, 0xF0(%0)"
+                 :
+                 : "r"(&patch->m_fBm0));
+    for (i = 0; i < num; i++) {
+        asm volatile("lqc2 $vf17, 0x0(%0)\n"
+                     "vmulax.xyzw ACC, $vf1, $vf17x\n"
+                     "vmadday.xyzw ACC, $vf2, $vf17y\n"
+                     "vmaddaz.xyzw ACC, $vf3, $vf17z\n"
+                     "vmaddw.xyzw $vf18, $vf4, $vf17w\n"
+                     "vmulax.xyzw ACC, $vf5, $vf17x\n"
+                     "vmadday.xyzw ACC, $vf6, $vf17y\n"
+                     "vmaddaz.xyzw ACC, $vf7, $vf17z\n"
+                     "vmaddw.xyzw $vf19, $vf8, $vf17w\n"
+                     "vmulax.xyzw ACC, $vf9, $vf17x\n"
+                     "vmadday.xyzw ACC, $vf10, $vf17y\n"
+                     "vmaddaz.xyzw ACC, $vf11, $vf17z\n"
+                     "vmaddw.xyzw $vf20, $vf12, $vf17w\n"
+                     "vmulax.xyzw ACC, $vf13, $vf17x\n"
+                     "vmadday.xyzw ACC, $vf14, $vf17y\n"
+                     "vmaddaz.xyzw ACC, $vf15, $vf17z\n"
+                     "vmaddw.xyzw $vf21, $vf16, $vf17w"
+                     :
+                     : "r"(&rows[i]));
+        for (int j = 0; j < num; j++) {
+            t4Vector point;
+            asm("lqc2 $vf22, 0x0(%1)\n"
+                "vmulax.xyzw ACC, $vf18, $vf22x\n"
+                "vmadday.xyzw ACC, $vf19, $vf22y\n"
+                "vmaddaz.xyzw ACC, $vf20, $vf22z\n"
+                "vmaddw.xyzw $vf23, $vf21, $vf22w\n"
+                "sqc2 $vf23, %0"
+                : "=m"(point)
+                : "r"(&rows[j]));
+            *out++ = reinterpret_cast<const t3Vector&>(point);
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("render/beziercache", func_00374298__19tUnknownBezierCachePC12tPatchRecordP8t2Vectori);
 #ifdef SKIP_ASM
