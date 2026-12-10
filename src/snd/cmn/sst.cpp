@@ -480,7 +480,7 @@ int SNDSTRM_create(SNDPLAYOPTS* opts, int requests, int priority, void* buffer, 
 
 INCLUDE_ASM("snd/cmn/sst", SNDSTRM_destroy);
 #ifdef SKIP_ASM
-// 93.38%, see docs/problematic_functions.md.
+// 94.75%, see docs/problematic_functions.md: retail loads the stream handle one slot later.
 int SNDSTRM_destroy(int handle)
 {
     tUnknownSndStream* stream = SNDSTRMI_getstreamptr(handle);
@@ -494,10 +494,10 @@ int SNDSTRM_destroy(int handle)
         sndgs.streamrestore = 0;
     }
     SNDPKTPLAY_destroy(stream->Unknown08);
-    char keepStream = stream->Unknown11;
     int realStream = stream->Unknown00;
+    signed char keepStream = static_cast<unsigned char>(stream->Unknown11);
     sndss[handle] = 0;
-    if (!keepStream) {
+    if (keepStream == 0) {
         STREAM_destroy(realStream);
     }
     return 0;
