@@ -658,6 +658,23 @@ bool cMCOverlayManager::func_0023D7A8()
 
 INCLUDE_ASM("main/memcard", ManagerLoadSaveUpdate__17cMCOverlayManager);
 #ifdef SKIP_ASM
+// Inline state tests. With one side by reference an equality compiles to retail's xori chain, and the
+// two grouped tests are built as 0/1 values before they are branched on.
+static inline bool func_unknownIsSame(int value, const int& other)
+{
+    return value == other;
+}
+
+static inline bool func_unknownIsActive(const tMCOverlayManagerState& state)
+{
+    return !(func_unknownIsSame(state, kMCOverlay_SaveFailed) || func_unknownIsSame(state, kMCOverlay_LoadFailed) || func_unknownIsSame(state, kMCOverlay_LoadCorrupt) || func_unknownIsSame(state, kMCOverlay_DeleteFailed) || func_unknownIsSame(state, kMCOverlay_FormatFailed));
+}
+
+static inline bool func_unknownCanCheck(const tMCOverlayManagerState& state, const int& device)
+{
+    return !(func_unknownIsSame(state, kMCOverlay_SaveFailed) || func_unknownIsSame(state, kMCOverlay_LoadFailed) || func_unknownIsSame(state, kMCOverlay_LoadCorrupt) || func_unknownIsSame(state, kMCOverlay_DeleteFailed) || func_unknownIsSame(state, kMCOverlay_FormatFailed) || func_unknownIsSame(state, kMCOverlay_InitCardsCheck) || func_unknownIsSame(state, kMCOverlay_InitCardsCheckDone) || func_unknownIsSame(state, kMCOverlay_InitFileCheck) || func_unknownIsSame(state, kMCOverlay_InitFileCheckDone) || func_unknownIsSame(state, kMCOverlay_InitFileCheckWait) || func_unknownIsSame(state, kMCOverlay_InitFileCheckDevice) || device < 0);
+}
+
 void cMCOverlayManager::ManagerLoadSaveUpdate()
 {
     if (mState == kMCOverlay_Done)
@@ -671,9 +688,7 @@ void cMCOverlayManager::ManagerLoadSaveUpdate()
     mCancelOk = false;
     mpMemCard->Update();
 
-    if (mpMemCard->IsBusy()
-        || (mState != kMCOverlay_SaveFailed && mState != kMCOverlay_LoadFailed && mState != kMCOverlay_LoadCorrupt
-            && mState != kMCOverlay_DeleteFailed && mState != kMCOverlay_FormatFailed))
+    if (mpMemCard->IsBusy() || func_unknownIsActive(mState))
     {
         if (mState == kMCOverlay_Save || mState == kMCOverlay_Load)
         {
@@ -700,11 +715,7 @@ void cMCOverlayManager::ManagerLoadSaveUpdate()
     }
 
     // Keep the info of the last device checked up to date.
-    if (!mpMemCard->IsBusy() && mState != kMCOverlay_SaveFailed && mState != kMCOverlay_LoadFailed
-        && mState != kMCOverlay_LoadCorrupt && mState != kMCOverlay_DeleteFailed && mState != kMCOverlay_FormatFailed
-        && mState != kMCOverlay_InitCardsCheck && mState != kMCOverlay_InitCardsCheckDone
-        && mState != kMCOverlay_InitFileCheck && mState != kMCOverlay_InitFileCheckDone
-        && mState != kMCOverlay_InitFileCheckWait && mState != kMCOverlay_InitFileCheckDevice && mLastCheckDevice >= 0)
+    if (!mpMemCard->IsBusy() && func_unknownCanCheck(mState, mLastCheckDevice))
     {
         if (!mDevices[mLastCheckDevice].bPluggedIn)
         {
@@ -780,7 +791,7 @@ void cMCOverlayManager::ManagerLoadSaveUpdate()
         mCheckDeviceTicks--;
         if (!mCheckCard && mCheckDeviceTicks <= 0)
         {
-            poll = !mpMemCard->IsBusy();
+            poll = mpMemCard->IsBusy() == false;
         }
     }
     if (poll)
@@ -795,7 +806,10 @@ void cMCOverlayManager::ManagerLoadSaveUpdate()
                 {
                     mCurrCheckDevice = i;
                     mLastCheckDevice = i;
-                    recheck = i != mSelectedDevice;
+                    if (i != mSelectedDevice)
+                    {
+                        recheck = true;
+                    }
                     mpMemCard->CheckDevice(i);
                     mCheckCard = true;
                     mpMemCard->ClearDeviceChanges(mCurrCheckDevice);
