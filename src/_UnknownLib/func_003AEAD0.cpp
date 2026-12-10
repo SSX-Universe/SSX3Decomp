@@ -1,3 +1,75 @@
 #include "common.h"
+#include "movie/movieplayer.h"
+#include "stream.h"
+#include "synctask.h"
+
+extern char D_00495210[]; // the empty allocation name
+void* func_003B11A0();    // makes the Sony codec (an RCMP CODEC)
+
+inline void* operator new(unsigned int, void* ptr) { return ptr; }
+
+static inline unsigned int ReadLittleEndian32(unsigned char* p)
+{
+    return (p[3] << 24) | (p[2] << 16) | (p[1] << 8) | p[0];
+}
 
 INCLUDE_ASM("_UnknownLib/func_003AEAD0", func_003AEAD0__FPvPQ24RCMP7DECODERPPQ24RCMP5CHUNK);
+#ifdef SKIP_ASM
+// Fetches the next video chunk from the movie player's video stream (+0x30) for the decoder: blocks are taken with
+// STREAM_get (running the sync tasks between tries) until one has a big-endian tag func_003B11F0 accepts; others go
+// back with STREAM_release, and it gives up when the stream has ended. A match is wrapped in a new CHUNK (block, data
+// after the 8-byte header, little-endian size at +4). If the decoder has no codec yet it creates the Sony codec and
+// chooses it, freeing it again unless it reports the stream usable. (The kind-2 branch, data without the header, is
+// never taken.)
+void func_003AEAD0(void* source, RCMP::DECODER* decoder, RCMP::CHUNK** out)
+{
+    int kind = 0;
+    int videoStream = static_cast<RCMP::PspAvPlayer*>(source)->Unknown30;
+    *out = 0;
+    for (;;) {
+        unsigned char* block = STREAM_get(videoStream);
+        SYNCTASK_run(0);
+        if (block != 0) {
+            unsigned int tag = (block[0] << 24) | (block[1] << 16) | (block[2] << 8) | block[3];
+            if (func_003B11F0(tag)) {
+                kind = 3;
+            }
+            if (kind != 0) {
+                RCMP::CHUNK* chunk = new (RCMP::rcmp_sys.Alloc(D_00495210, sizeof(RCMP::CHUNK), 0, 0,
+                                                               RCMP::rcmp_sys.Unknown8)) RCMP::CHUNK();
+                *out = chunk;
+                chunk->Unknown0 = reinterpret_cast<int>(block);
+                if (kind == 2) {
+                    unsigned int size = ReadLittleEndian32(block + 4);
+                    chunk->Unknown4 = reinterpret_cast<int>(block);
+                    chunk->Unknown8 = size;
+                } else {
+                    unsigned int size = ReadLittleEndian32(block + 4);
+                    chunk->Unknown4 = reinterpret_cast<int>(block + 8);
+                    chunk->Unknown8 = size;
+                }
+                if (decoder->m_codec != 0) {
+                    return;
+                }
+                if (kind != 3) {
+                    return;
+                }
+                if (decoder->ChooseCodec(static_cast<RCMP::CODEC*>(func_003B11A0()), chunk) != 2) {
+                    decoder->FreeChosenCodec();
+                }
+                return;
+            }
+            union {
+                unsigned int tag;
+                char text[8];
+            } name;
+            name.tag = tag;
+            name.text[4] = 0;
+            STREAM_release(videoStream, block);
+        }
+        if (STREAM_isendofstream(videoStream)) {
+            return;
+        }
+    }
+}
+#endif

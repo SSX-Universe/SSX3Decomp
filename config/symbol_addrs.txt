@@ -12247,6 +12247,7 @@ func_003B0FB8__23PS2_SONY_CODEC_INTERNAL = 0x003B0FB8; //type:func
 GetFrame__23PS2_SONY_CODEC_INTERNALUi = 0x003B1050; //type:func
 func_003B10D0__FP23PS2_SONY_CODEC_INTERNAL = 0x003B10D0; //type:func
 ReleaseFrame__23PS2_SONY_CODEC_INTERNALPQ24RCMP5FRAME = 0x003B1140; //type:func
+func_003B11A0__Fv = 0x003B11A0; //type:func
 func_003B11E8__Fv = 0x003B11E8; //type:func
 SHAPE_bpctobpp__Fi = 0x003B2528; //type:func
 SHAPE_imagesize__Fiiii = 0x003B2558; //type:func
