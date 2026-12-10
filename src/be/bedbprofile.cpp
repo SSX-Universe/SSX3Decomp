@@ -489,20 +489,20 @@ bool cBECharProfileDB::func_00152528(eBELocationID location, eBEGameEvent event,
             if (static_cast<unsigned int>(medal) < 2)
                 entry->iNumGoldOrPlat++;
             if (entry->BestMedal != -1) {
-                if (!(medal < entry->BestMedal))
-                    return false;
-                entry->BestMedal = medal;
-                return true;
+                if (medal >= entry->BestMedal)
+                    goto fail;
+            } else {
+                int peak = cBELibrary::locationDB[location].segmentID;
+                if (event == kGAMEEVENT_RACE)
+                    UnknownBA0[peak].raceCount++;
+                else if (static_cast<unsigned int>(event - 1) < 3)
+                    UnknownBA0[peak].scoreCount++;
             }
-            int peak = cBELibrary::locationDB[location].segmentID;
-            if (event == kGAMEEVENT_RACE)
-                UnknownBA0[peak].raceCount++;
-            else if (static_cast<unsigned int>(event - 1) < 3)
-                UnknownBA0[peak].scoreCount++;
             entry->BestMedal = medal;
             return true;
         }
     }
+fail:
     return false;
 }
 #endif
