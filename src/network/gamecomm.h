@@ -125,6 +125,8 @@ public:
     // Pauses the race or starts the unpause, and tells the other machine.
     void sendPauseCmd(bool pause);
     void update();
+    // PSP name; out of line there, inlined on the PS2.
+    bool networkGameActive() const { return mState == kGameComm_GameActive; }
     void syncGame();
     void syncWait();
     void updateTimeout();

@@ -951,9 +951,8 @@ void cGameComm::syncGame()
         player->setPlayerCtrlID(1, player->getPlayerCtrlID(0));
         player->submit();
     }
-    unsigned int* seed = mAIRandSeed;
-    AIgetseed(seed);
-    while (mState != kGameComm_GameActive && !mError) {
+    AIgetseed(mAIRandSeed);
+    while (!networkGameActive() && !mError) {
         update();
         THREAD_yieldticks(1);
     }
@@ -962,7 +961,7 @@ void cGameComm::syncGame()
     mBEBuffer = 0;
     if (!mError) {
         network->postInitBE();
-        AIsetseed(seed);
+        AIsetseed(mAIRandSeed);
         GMsrand(AIrand());
         cBENetworkInterface::networkOpt.fLatency = mLatency;
         if (mSync[0].Broadband && mSync[1].Broadband) {
