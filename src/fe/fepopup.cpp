@@ -1452,15 +1452,15 @@ void cScreenPopup::getTextBoxSize(cUIText* text, const unsigned short* string, t
             line[count] = 0;
             getStringSize(text, line, &rect);
             i += 2;
-            increaseBoxSize(size, rect);
             count = 0;
+            increaseBoxSize(size, rect);
             size.y += 3.0f;
         } else if (c == 0xD) {
             line[count] = 0;
             getStringSize(text, line, &rect);
             i++;
-            increaseBoxSize(size, rect);
             count = 0;
+            increaseBoxSize(size, rect);
             size.y += 3.0f;
         } else {
             line[count] = c;

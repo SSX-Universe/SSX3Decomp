@@ -599,11 +599,6 @@ Matched until #3152 added cDebugLobbyScreen's cBXString members and handlers to 
 difference objdiff reports is the relocation of the second `lui a0, %hi(D_0045D4F8)` (0xF8): ours pairs it as
 `%hi([.rodata])` with `%lo([.rodata]+0xa0)`, retail as `%hi(D_0045D4F8)`. The instruction bytes and the linked ELF are
 identical. Likely fixed once the unit's rodata strings are split out as named symbols.
-## fe/fepopup: `getTextBoxSize__12cScreenPopupP7cUITextPCUsR8t3Vector` (90.46%)
-
-- getTextBoxSize(wide string): same logic as the char overload, which matches. Retail keeps the write pointer into
-  the line in a saved register and loads 0xD each time; ours hoists 0xD instead. An explicit write pointer gets
-  91.25% but not a match.
 ## movz/movn of a constant 1 (lead; the cFEStateCreateStep1 pair is still open)
 
 A `long` (64-bit) result gives retail's `addiu v1,1; movz v1,zero,v0`: it solved `BuddyMan::func_00261460` and
