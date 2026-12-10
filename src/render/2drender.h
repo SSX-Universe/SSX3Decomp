@@ -28,6 +28,8 @@ public:
     void func_0038E200(struct tUnknownMenuVertex* verts, const float* rect);
     // Unnamed (devvy: drawRotRect1): func_0038E200 with every corner transformed by the 3x3 matrix.
     void func_0038E468(struct tUnknownMenuVertex* verts, const float* rect, const struct t3Matrix* mat);
+    // Unnamed (devvy: drawLine): draws a line from start to end in the colour {a, r, g, b} (0 to 1).
+    void func_0038ED90(t4Vector* start, t4Vector* end, float* colour);
 };
 
 // The 2D renderer (small data; its name isn't known).
