@@ -288,20 +288,27 @@ void cLookAtChaseAlgorithm::updateCamTarget(const cChaseSetup& setup)
 INCLUDE_ASM("camera/race/racealgorithms", updateCamTargetLate__21cLookAtChaseAlgorithmRC11cChaseSetupfffff);
 #ifdef SKIP_ASM
 // Raises the look-at point: higher with speed (above 50 km/h), boost and crouching, smoothed.
+// The smaller of a and b (g++ min operator, min.s). No PSP counterpart; retail needs the min inside an inline call
+// to match (bulletin 388): the operator in place or fMin gives 97.90%.
+static inline float updateCamTargetLate_min(float a, float b)
+{
+    return a <? b;
+}
+
 void cLookAtChaseAlgorithm::updateCamTargetLate(const cChaseSetup& setup, float baseHeight, float speedHeight,
                                                 float crouchHeight, float boostHeight, float smoothness)
 {
     float slowSpeed = kph2cps(50.0f);
     float overSpeed = setup.TargetSpeed - slowSpeed;
     overSpeed = 0.0f <= overSpeed ? overSpeed : 0.0f;
-    float speed = overSpeed * (3600.0f / (70.0f * 100000.0f)) <? 1.0f; // g++ min operator; fMin does not match here
+    float speed = updateCamTargetLate_min(overSpeed * (3600.0f / (70.0f * 100000.0f)), 1.0f);
     float crouch = setup.Airborne ? LastTargetCrouchFactor : setup.Crouch;
     LastTargetCrouchFactor = crouch;
-    float height = baseHeight + speed * speedHeight + setup.Boost * boostHeight
-        + crouchHeight * crouch;
-    LastHeight = smoothness * LastHeight + (1.0f - smoothness) * height;
+    float height = smoothness * LastHeight
+        + (1.0f - smoothness) * (baseHeight + speed * speedHeight + setup.Boost * boostHeight + crouchHeight * crouch);
+    LastHeight = height;
     const t4Vector& zAxis = t4Vector::ZAxis;
-    CamTargetPos += LastHeight * zAxis;
+    CamTargetPos += height * zAxis;
     verify();
 }
 #endif
