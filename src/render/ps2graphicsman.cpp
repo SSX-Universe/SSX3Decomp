@@ -1264,6 +1264,93 @@ void cPS2GraphicsMan::func_00379860(int numVertices, const tUnknownMenuVertex* v
 #endif
 
 INCLUDE_ASM("render/ps2graphicsman", RenderIndexedTriList__15cPS2GraphicsManiiPCUcPC8t3VectorPC8t2VectorPC5tARGBRC8t3Vector);
+#ifdef SKIP_ASM
+// Draws an indexed triangle list (the PSP cUIVector::render2D's call) straight to the GS: the vertices are moved
+// by offset and projected through the screen matrix (0x6B30) on VU0. Textured (a texture is set) they carry
+// their uvs and half their colour; untextured, flat colour with half alpha.
+void cPS2GraphicsMan::RenderIndexedTriList(int numTriangles, int numVertices, const unsigned char* triangles,
+                                           const t3Vector* positions, const t2Vector* uvs, const tARGB* colours,
+                                           const t3Vector& offset)
+{
+    CurrentDrawState()->Unknown0[0] = (CurrentDrawState()->Unknown0[0] & ~0x3C0) | 0xC0;
+    CurrentDrawState()->clearUnknownC();
+    if (Unknown6B90 == 0) {
+        func_0037D968();
+    }
+    t4Matrix* matrix = static_cast<t4Matrix*>(D_004A5B84);
+    matrix->setIdentity();
+    float one = 1.0f;
+    matrix->translate(t4Vector(offset.x, offset.y, offset.z, one));
+    *matrix = *matrix * Unknown6B30;
+    unsigned long* start = VifPtr;
+    unsigned long* packet = reinterpret_cast<unsigned long*>(reinterpret_cast<unsigned int>(start) | 0x30000000);
+    if (CurrentDrawState()->m_textureState.m_texid[0] >= 0) {
+        int odd = numTriangles & 1;
+        int qwords = numTriangles * 9 / 2 + odd;
+        packet[0] = (qwords + 4) | 0x10000000;
+        packet[1] = 0;
+        packet[2] = 0;
+        packet[3] = static_cast<unsigned long>((qwords + 3) | 0x50000000) << 32;
+        packet[4] = static_cast<unsigned long>(0x10000000) << 32 | 1;
+        packet[5] = 0xE;
+        packet[6] = 0x5B;
+        packet[7] = 0;
+        packet[8] = static_cast<unsigned long>(numTriangles | 0x8000) | static_cast<unsigned long>(0x9400) << 48;
+        packet[9] = 0x512512512;
+        packet += 10;
+        for (int i = 0; i < numTriangles; i++) {
+            int index = triangles[i];
+            t4Vector screen = *matrix * t4Vector(positions[index], 1.0f);
+            screen /= screen.w;
+            const int* uv = reinterpret_cast<const int*>(&uvs[index]);
+            packet[0] = static_cast<long>(uv[0]) | static_cast<long>(uv[1]) << 32;
+            const tARGB& colour = colours[index];
+            packet[1] = static_cast<long>(static_cast<int>(colour.R * 0.5f)) |
+                        static_cast<long>(static_cast<int>(colour.G * 0.5f)) << 8 |
+                        static_cast<long>(static_cast<int>(colour.B * 0.5f)) << 16 |
+                        static_cast<long>(static_cast<int>(colour.A * 0.5f)) << 24 |
+                        static_cast<unsigned long>(DrawString3D_bits(one)) << 32;
+            packet[2] = static_cast<long>(static_cast<int>(screen.x)) |
+                        static_cast<long>(static_cast<int>(screen.y)) << 16 |
+                        static_cast<unsigned long>(static_cast<int>(screen.z)) << 32;
+            packet += 3;
+        }
+        if (odd) {
+            packet[0] = 0;
+            packet += 1;
+        }
+    } else {
+        int qwords = numTriangles * 3;
+        packet[0] = (qwords + 4) | 0x10000000;
+        packet[1] = 0;
+        packet[2] = 0;
+        packet[3] = static_cast<unsigned long>((qwords + 3) | 0x50000000) << 32;
+        packet[4] = static_cast<unsigned long>(0x10000000) << 32 | 1;
+        packet[5] = 0xE;
+        packet[6] = 0x4B;
+        packet[7] = 0;
+        packet[8] = static_cast<unsigned long>(numTriangles | 0x8000) | static_cast<unsigned long>(0xC800) << 47;
+        packet[9] = 0x515151;
+        packet += 10;
+        for (int i = 0; i < qwords; i++) {
+            int index = triangles[i];
+            t4Vector screen = *matrix * t4Vector(positions[index], 1.0f);
+            screen /= screen.w;
+            const tARGB& colour = colours[index];
+            packet[0] = static_cast<long>(static_cast<int>(colour.R)) | static_cast<long>(static_cast<int>(colour.G)) << 8 |
+                        static_cast<long>(static_cast<int>(colour.B)) << 16 |
+                        static_cast<long>(static_cast<int>(colour.A * 0.5f)) << 24 |
+                        static_cast<unsigned long>(DrawString3D_bits(one)) << 32;
+            packet[1] = static_cast<long>(static_cast<int>(screen.x)) |
+                        static_cast<long>(static_cast<int>(screen.y)) << 16 |
+                        static_cast<unsigned long>(static_cast<int>(screen.z)) << 32;
+            packet += 2;
+        }
+    }
+    VifPtr = reinterpret_cast<unsigned long*>(reinterpret_cast<unsigned int>(packet) & 0x0FFFFFFF);
+    AddDMAToWorld(start, VifPtr, false);
+}
+#endif
 
 INCLUDE_ASM("render/ps2graphicsman", func_0037A260__15cPS2GraphicsMani);
 #ifdef SKIP_ASM

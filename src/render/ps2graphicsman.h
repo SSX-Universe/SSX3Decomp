@@ -268,6 +268,9 @@ public:
     virtual void RenderSnowBoxFluffs(const tSnowBoxData& data);
     virtual void DrawFrame();
     virtual void RenderSplineFast(const t4Matrix& coefficients, const tARGB& colour, int steps);
+    virtual void RenderIndexedTriList(int numTriangles, int numVertices, const unsigned char* triangles,
+                                      const t3Vector* positions, const t2Vector* uvs, const tARGB* colours,
+                                      const t3Vector& offset);
     virtual void RenderMultipleBoardTrails(BoardTrailInfoT* trails, int count);
     virtual void RenderBoardWake(tBoardWakeVertex** verts, int numSegs, int currentLine, int maxLines, int numLines,
                                  float taperStart, float taperStep);
