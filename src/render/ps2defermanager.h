@@ -26,6 +26,7 @@ struct tUnknownDeferEntry {
     /* 0x18 */ tUnknownDeferEntry* SortNext; // the next entry of the same sorted slot (func_00363490)
     /* 0x1C */ tUnknownDeferEntry* Next;
 
+    tUnknownDeferEntry() {}
     bool hasKey(const cDrawStateList* drawStateList, cTexKey texKey, int unknown) const
     {
         return TexKey == texKey && Unknown08 == unknown && DrawStateList == drawStateList;
@@ -117,6 +118,7 @@ public:
     /* 0x6AED0 */ int Unknown6AED0;
     /* 0x6AED4 */ tUnknownPortRect Unknown6AED4[32]; // the scissor table (func_00364B88's)
 
+    cPS2DeferManager(); // _Unknown/func_00394D50
     tUnknownDeferEntry* Find(const cDrawStateList* drawStateList, cTexKey texKey, unsigned char hash,
                              int unknown);
     // Unnamed: finds the scissor in its table or adds it, and makes it current (mActivePortIndex).
