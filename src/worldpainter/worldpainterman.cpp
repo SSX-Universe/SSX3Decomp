@@ -11,6 +11,9 @@
 #include "bx/bxstring.h"
 #include "realmem.h"
 #include "refpack.h"
+#include "ui/uivector.h"
+#include "render/visualeffectstest.h"
+#include "render/graphicsman.h"
 
 #ifndef SKIP_ASM
 // This unit's .sdata string literals, for its functions linked from asm.
@@ -207,4 +210,52 @@ void cWorldPainterManRender()
 #endif
 
 INCLUDE_ASM("worldpainter/worldpainterman", func_002BB6E0__16cWorldPainterMan);
+#ifdef SKIP_ASM
+#define WP_MIN(a, b) ((a) < (b) ? (a) : (b))
+#define WP_MAX(a, b) ((a) > (b) ? (a) : (b))
+
+// The debug view (cVisualEffectsTest): draws the quad tree of the current section's selected layer in green.
+void cWorldPainterMan::func_002BB6E0()
+{
+    if (cVisualEffectsTest::Enable()) {
+        cWorldPainterSection* section = &m_pCache[m_iCurrSection];
+        if (section) {
+            cWorldPainterLayer** layers = section->getWPLayers();
+            if (layers) {
+                // The layer ID clamped to the section's layers (min/max macros: each operand read again).
+                cWorldPainterLayer* layer =
+                    layers[WP_MIN(WP_MAX(cVisualEffectsTest::LayerId(), 0), section->getNumWPLayers() - 1)];
+                if (layer) {
+                    cQuadTree* tree = layer->m_pQuadTree;
+                    if (tree) {
+                        cGraphicsMan* graphics = D_004A5B80;
+                        graphics->PushDrawState();
+                        graphics->SetDefaultDrawState();
+                        tBxVertex verts[5];
+                        for (int i = 0; i < 5; i++) {
+                            tBxVertex* vert = &verts[i];
+                            vert->a = 255;
+                            vert->r = 0;
+                            vert->g = 255;
+                            vert->b = 0;
+                            vert->one = 1.0f;
+                            vert->pad = 0.0f;
+                            vert->u = 0.0f;
+                            vert->v = 0.0f;
+                        }
+                        t4Vector lo((int)tree->m_offsetX, (int)tree->m_offsetY, 0.0f, 1.0f);
+                        t4Vector hi((int)(32768.0f / tree->m_scale + tree->m_offsetX),
+                                    (int)(32768.0f / tree->m_scale + tree->m_offsetY), 0.0f, 1.0f);
+                        render(tree, &tree->m_nodes[tree->m_root], verts, lo, hi);
+                        graphics->PopDrawState();
+                    }
+                }
+            }
+        }
+    }
+}
+
+#undef WP_MIN
+#undef WP_MAX
+#endif
 
