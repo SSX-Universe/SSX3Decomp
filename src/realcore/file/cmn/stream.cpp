@@ -504,7 +504,6 @@ INCLUDE_ASM("realcore/file/cmn/stream", STREAM_create);
 // Builds a stream in the caller's buffer: the header, its requests, filters and taps, then the data buffer on a
 // 0x40 boundary. The block size read depends on how much data room is left. Returns the first tap's handle, or 0
 // when the arguments are out of range.
-// 99.88%: two registers swapped (docs/problematic_functions.md).
 int STREAM_create(int requests, int filters, int taps, void* buffer, int bufferSize)
 {
     STREAMHEADERtag* stream;
@@ -537,7 +536,6 @@ int STREAM_create(int requests, int filters, int taps, void* buffer, int bufferS
     stream->request = reinterpret_cast<REQUESTSTRUCTtag*>(stream + 1);
     stream->filter = reinterpret_cast<FILTERSTRUCTtag*>(stream->request + requests);
     stream->tap = reinterpret_cast<TAPSTRUCTtag*>(stream->filter + filters);
-    data = reinterpret_cast<char*>((reinterpret_cast<int>(stream->tap + taps) & ~0x3F) + 0x40);
     stream->state = 0;
     stream->greedylevel = 0;
     stream->greedystate = 0;
@@ -545,14 +543,15 @@ int STREAM_create(int requests, int filters, int taps, void* buffer, int bufferS
     stream->firstreq = 0;
     stream->curreq = 0;
     stream->lastreq = 0;
+    data = reinterpret_cast<char*>((reinterpret_cast<int>(stream->tap + taps) & ~0x3F) + 0x40);
+    stream->bufferend = static_cast<char*>(buffer) + bufferSize;
+    stream->prioritylow = 150;
+    stream->priorityhigh = 50;
     stream->actualbufferstart = data;
     stream->bufferstart = data;
     stream->datastart = data;
     stream->datatail = data;
     stream->dataend = data;
-    stream->prioritylow = 150;
-    stream->priorityhigh = 50;
-    stream->bufferend = static_cast<char*>(buffer) + bufferSize;
     stream->freereq = stream->request;
     MEM_clear(stream->fname, sizeof(stream->fname));
     stream->fhandle = 0;
