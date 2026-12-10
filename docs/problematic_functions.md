@@ -365,11 +365,11 @@ Tried (about 37 variants): `tResourceID::Invalid()`, `m_ID` with a literal, an u
 locals (the trick from #1952 does not help here), each combined with a direct store, a store through
 `m_pDummyCollideRecord`, local record pointers and an int reference for `CollideModel`. The best variant reaches
 87.22% with a local record pointer, which reads worse.
-## cBlockMan::init (bx/blockman, 0x00316A48), 96.42%
+## cBlockMan::init (bx/blockman, 0x00316A48), 96.47%
 `init__9cBlockManiPC21tUnknownBlockPoolDesci`: only the free-list loop differs. Retail keeps the block
 size in $t0 and copies it to $a1 as the loop's stride; ours uses $a1 directly, so it is one instruction shorter
 and the following registers shift. Tried: index, pointer-stepping and inline-helper loop forms, a separate
-stride local, a cached loop bound, and the order of the statements before the loop.
+stride local, a cached loop bound, and the order of the statements before the loop. 2026-12-11 (h2): the last block written `blockSize * (NumBlocks - 1)` (retail's mult operand order) gives 96.47%; an unsigned blockSize, a stride local, a hoisted bound, a walking block pointer (82.9%) and `j * blockSize + blockSize` (91.2%) don't remove the stride copy.
 ## cMultiSplineModifier::render (object/splinemodifier, 0x0035B418) - 97.08%
 
 - **Differs:** the same pattern as cLookAtChaseAlgorithm::snapCurrent: across the inner GetNetMatrix call retail
@@ -1574,17 +1574,17 @@ written (user-reviewed 2026-12-10); the real current-buffer variable is unconfir
 | _UnknownLib/func_003CB540 | `func_003CB540` | 77.16% | equivalent | EA sound library resampler with a hand-written MMI/VU0 loop. Retail keeps every argument on the stack (frame 0xE0, two copies of the object pointer) where ours keeps the object in fp, so the code around the loop differs. |
 | _UnknownLib/func_003D41A8 | `func_003D41A8` | 92.86% | equivalent | EA path library. Remaining: a few saved-register swaps (the branch value and the node offset), two stack slots swapped, and the two lead-timing arms laid out slightly differently. |
 | _UnknownLib/func_003AF7F0 | `func_003AF7F0__21tUnknownSubtitleArrayPcUi` | 82.33% | equivalent | RCMP subtitle text parser. First pass: frame is 0x10 larger than retail, so every stack offset differs, and the per-column cells allocate their locals and induction variables in another order. |
-## _Unknown/func_002D2988: func_002D2988__Fii (68.00%)
+## _Unknown/func_002D2988: func_002D2988__Fii (76.61%)
 
 - **What it is:** the unit's static initialiser (no calls; called as (1, 0xFFFF) by _Unknown/func_002D4060, paired
-  through config/static_inits.txt). It builds cfm_sav.h's colours, 20 copies of a four-point curve (0, 0.004) to
+  through config/static_inits.txt). It builds cfm_sav.h's colours, 19 copies of a four-point curve (0, 0.004) to
   (120, 0.07) at D_004D5120..D_004D5360 (placeholder struct tUnknownCurve), the menu colours kBoxSelectedColor to
   kGraphCursorColor (kText* are tRGB: retail stores three floats and the PSP objects are 0xC bytes), then
   worldpainterquery.h's region types. Values were recovered by simulating retail's stores; every float
   constant now matches retail's .lit4.
-- **Differs:** ours has 8 more float stores (7 swc1 + 1 sw): probably two cfm_sav.h colours that this unit's copy
-  of the header did not have, or two of retail's colours folded differently. Scheduling and register use differ
-  throughout, as expected for an unrolled initialiser of ~100 objects.
+- **Differs:** scheduling and register use, throughout, as expected for an unrolled initialiser of ~100 objects.
+  The 8 extra stores (7 swc1 + 1 sw) were a 20th curve, D_004D5380, which retail doesn't have: without it the
+  stores are the same (2026-12-11, h2: 68.00% to 76.61%, 3576 bytes against 3584).
 - **Tried:** worldpainterquery.h before the curves (43%), the curves and menu colours before cfm_sav.h (33%),
   file-static curves (no change).
 
