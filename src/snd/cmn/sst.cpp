@@ -366,10 +366,18 @@ int SNDSTRMI_numcreated()
 
 INCLUDE_ASM("snd/cmn/sst", SNDSTRMI_create);
 #ifdef SKIP_ASM
+// 91.45%: see docs/problematic_functions.md.
 int SNDSTRMI_create(SNDPLAYOPTS* opts, int requests, int priority, void* buffer, int size, int arg5, int arg6)
 {
+    tUnknownSndStream* stream;
     int i;
+    int handle;
+    int packetSize;
+    tUnknownSndRequest* node;
+    char* packetMemory;
+    char* mem;
 
+    mem = static_cast<char*>(buffer);
     for (i = 0; i < sndgs.sso.set.maxstreams; i++) {
         if (!sndss[i]) {
             goto found;
@@ -379,23 +387,22 @@ int SNDSTRMI_create(SNDPLAYOPTS* opts, int requests, int priority, void* buffer,
 found:
 
     // The buffer holds the stream, its request nodes, the packet player's memory and the realcore stream's.
-    tUnknownSndStream* stream = static_cast<tUnknownSndStream*>(buffer);
+    handle = i;
+    stream = reinterpret_cast<tUnknownSndStream*>(mem);
     memset(stream, 0, sizeof(tUnknownSndStream));
-    int handle = i;
-    char* mem = reinterpret_cast<char*>(stream + 1);
-    size -= sizeof(tUnknownSndStream);
-    tUnknownSndRequest* node = reinterpret_cast<tUnknownSndRequest*>(mem);
+    mem += sizeof(tUnknownSndStream);
+    node = reinterpret_cast<tUnknownSndRequest*>(mem);
     mem += requests * sizeof(tUnknownSndRequest);
+    size -= sizeof(tUnknownSndStream);
     size -= requests * sizeof(tUnknownSndRequest);
-    int packetSize = SNDPKTPLAY_overhead(priority);
-    char* packetMemory = mem;
+    packetSize = SNDPKTPLAY_overhead(priority);
+    packetMemory = mem;
     mem += packetSize;
     size -= packetSize;
     func_003C6278(&stream->Unknown11C);
     func_003C6278(stream->Unknown128);
     for (i = 0; i < requests; i++) {
-        func_003C6288(stream->Unknown128, node);
-        node++;
+        func_003C6288(stream->Unknown128, &node[i]);
     }
     stream->Unknown08 = SNDPKTPLAY_create(reinterpret_cast<void*>(reinterpret_cast<int>(SNDSTRMI_releasecallback)),
                                           reinterpret_cast<void*>(reinterpret_cast<int>(SNDSTRMI_framescallback)), stream, packetMemory,
@@ -404,8 +411,8 @@ found:
         return stream->Unknown08;
     }
     if (arg6) {
-        stream->Unknown11 = 1;
         stream->Unknown00 = arg5;
+        stream->Unknown11 = 1;
     } else {
         int realStream = STREAM_create(requests + 2, 1, 1, mem, size);
         if (!realStream) {
