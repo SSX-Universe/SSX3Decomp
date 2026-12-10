@@ -640,7 +640,18 @@ static inline int blendRank(const sDrawState* state)
     return static_cast<unsigned int>(state->Unknown0[0] & 0x3C0) >> 6;
 }
 
-// 95.04%, see docs/problematic_functions.md. Unnamed: sets up the draw state of a list for the entries that follow in the chain. A short block opens it, then
+// A word masked, with the mask given first (retail loads the word before it forms the other operands).
+static inline unsigned int maskBits(unsigned int mask, unsigned int word)
+{
+    return word & mask;
+}
+
+static inline sDrawState* currentState(cPS2DeferManager* self)
+{
+    return &self->Unknown69CA8;
+}
+
+// Unnamed: sets up the draw state of a list for the entries that follow in the chain. A short block opens it, then
 // the blend mode's setup is called when the mode, its parameter (unknown) or its address changes, and the
 // registers that differ from the last state (scissor, depth mask, tests, clamp, alpha) are written as a packet.
 void cPS2DeferManager::func_00363C20(const cDrawStateList* drawStateList, int unknown, unsigned long** chain)
@@ -652,8 +663,8 @@ void cPS2DeferManager::func_00363C20(const cDrawStateList* drawStateList, int un
     (*chain)[3] = 0x1000000000000000UL;
     *chain += 4;
     if (blendRank(asState(drawStateList)) != 0) {
-        unsigned int address = asState(drawStateList)->UnknownC & 0x3FFFFFFF;
-        if (blendRank(&Unknown69CA8) != blendRank(asState(drawStateList))) {
+        unsigned int address = maskBits(0x3FFFFFFF, asState(drawStateList)->UnknownC);
+        if (blendRank(currentState(this)) != blendRank(asState(drawStateList))) {
             Unknown69CC0 = unknown;
             Unknown69CBC = address;
             func_00364CD0(blendRank(asState(drawStateList)), 0, address, chain);
@@ -679,44 +690,32 @@ void cPS2DeferManager::func_00363C20(const cDrawStateList* drawStateList, int un
                                  Unknown6AED4[port].Height);
         }
     }
-    {
-        sDrawState* cur = &Unknown69CA8;
-    unsigned int depthMask = asState(drawStateList)->Unknown0[1] & 0x400000;
-    if ((cur->Unknown0[1] & 0x400000) != depthMask) {
+    if (((currentState(this)->Unknown0[1] & 0x400000) >> 22) != ((asState(drawStateList)->Unknown0[1] & 0x400000) >> 22)) {
         cPS2GraphicsMan* gfx = static_cast<cPS2GraphicsMan*>(D_004A5B80);
-        packet.func_00362660(gfx->Unknown5A80, gfx->Unknown5A40, depthMask >> 22, 0);
+        packet.func_00362660(gfx->Unknown5A80, gfx->Unknown5A40, (asState(drawStateList)->Unknown0[1] & 0x400000) >> 22, 0);
         packet.func_00362660(gfx->Unknown5A80, gfx->Unknown5A40, (asState(drawStateList)->Unknown0[1] & 0x400000) >> 22, 1);
     }
-    if ((cur->Unknown0[1] & 0x1800000) != (asState(drawStateList)->Unknown0[1] & 0x1800000) ||
-        (cur->Unknown0[1] & 0x300000) != (asState(drawStateList)->Unknown0[1] & 0x300000) ||
-        (cur->Unknown0[1] & 0xFF000) != (asState(drawStateList)->Unknown0[1] & 0xFF000)) {
+    if ((currentState(this)->Unknown0[1] & 0x1800000) != (asState(drawStateList)->Unknown0[1] & 0x1800000) ||
+        (currentState(this)->Unknown0[1] & 0x300000) != (asState(drawStateList)->Unknown0[1] & 0x300000) ||
+        (currentState(this)->Unknown0[1] & 0xFF000) != (asState(drawStateList)->Unknown0[1] & 0xFF000)) {
         packet.func_003626D8((asState(drawStateList)->Unknown0[1] & 0x1800000) >> 23, (asState(drawStateList)->Unknown0[1] & 0x300000) >> 20,
                              (asState(drawStateList)->Unknown0[1] & 0xFF000) >> 12, 0);
         packet.func_003626D8((asState(drawStateList)->Unknown0[1] & 0x1800000) >> 23, (asState(drawStateList)->Unknown0[1] & 0x300000) >> 20,
                              (asState(drawStateList)->Unknown0[1] & 0xFF000) >> 12, 1);
     }
+    if ((currentState(this)->Unknown0[0] & 0xC) != (asState(drawStateList)->Unknown0[0] & 0xC)) {
+        packet.func_003625C0((asState(drawStateList)->Unknown0[0] & 0xC) >> 2, 0);
     }
-    {
-        sDrawState* cur = &Unknown69CA8;
-    int clamp = asState(drawStateList)->Unknown0[0] & 0xC;
-    if ((cur->Unknown0[0] & 0xC) != clamp) {
-        packet.func_003625C0(clamp >> 2, 0);
-    }
-    if ((cur->Unknown0[1] & 0x7C) != (asState(drawStateList)->Unknown0[1] & 0x7C) ||
-        (static_cast<unsigned int>(cur->Unknown0[0]) >> 12 & 0xFF) != (static_cast<unsigned int>(asState(drawStateList)->Unknown0[0]) >> 12 & 0xFF)) {
+    if (((currentState(this)->Unknown0[1] & 0x7C) >> 2) != ((asState(drawStateList)->Unknown0[1] & 0x7C) >> 2) ||
+        (static_cast<unsigned int>(currentState(this)->Unknown0[0]) >> 12 & 0xFF) != (static_cast<unsigned int>(asState(drawStateList)->Unknown0[0]) >> 12 & 0xFF)) {
         packet.func_00362478((asState(drawStateList)->Unknown0[1] & 0x7C) >> 2, static_cast<unsigned int>(asState(drawStateList)->Unknown0[0]) >> 12 & 0xFF, 0);
     }
+    if ((currentState(this)->Unknown0[0] & 0x30) != (asState(drawStateList)->Unknown0[0] & 0x30)) {
+        packet.func_003625C0((asState(drawStateList)->Unknown0[0] & 0x30) >> 4, 1);
     }
-    {
-        sDrawState* cur = &Unknown69CA8;
-    int clamp2 = asState(drawStateList)->Unknown0[0] & 0x30;
-    if ((cur->Unknown0[0] & 0x30) != clamp2) {
-        packet.func_003625C0(clamp2 >> 4, 1);
-    }
-    if ((cur->Unknown0[1] & 0xF80) != (asState(drawStateList)->Unknown0[1] & 0xF80) ||
-        (static_cast<unsigned int>(cur->Unknown0[0]) >> 20 & 0xFF) != (static_cast<unsigned int>(asState(drawStateList)->Unknown0[0]) >> 20 & 0xFF)) {
+    if (((currentState(this)->Unknown0[1] & 0xF80) >> 7) != ((asState(drawStateList)->Unknown0[1] & 0xF80) >> 7) ||
+        (static_cast<unsigned int>(currentState(this)->Unknown0[0]) >> 20 & 0xFF) != (static_cast<unsigned int>(asState(drawStateList)->Unknown0[0]) >> 20 & 0xFF)) {
         packet.func_00362478((asState(drawStateList)->Unknown0[1] & 0xF80) >> 7, static_cast<unsigned int>(asState(drawStateList)->Unknown0[0]) >> 20 & 0xFF, 1);
-    }
     }
     Unknown69CA8 = *asState(drawStateList);
     packet.func_003627A8(*chain, 1);
