@@ -1001,9 +1001,18 @@ void cFEStateRequestLine::updateButtonsText(int song)
         mpSelectButtonText->setVisible(false);
         mpSelectButtonIcon->setVisible(false);
         if (isSongOwned(song)) {
-            if (!isOnlySongInPlaylist(song) && isSongSelected(song)) {
-                show = true;
-                mpSelectButtonText->setUnicodeStringByID(GetHashValue32("kT_BTNRemSong"));
+            // isOnlySongInPlaylist written out, the mask cleared in place (DevvyDont's form): the inline gives 97.53%.
+            unsigned long rest = mPlaylist;
+            rest &= ~(1UL << song);
+            int only = rest == 0;
+            if (!only) {
+                if (isSongSelected(song)) {
+                    show = true;
+                    mpSelectButtonText->setUnicodeStringByID(GetHashValue32("kT_BTNRemSong"));
+                } else {
+                    show = true;
+                    mpSelectButtonText->setUnicodeStringByID(GetHashValue32("kT_BTNAddSong"));
+                }
             } else if (!isSongSelected(song)) {
                 show = true;
                 mpSelectButtonText->setUnicodeStringByID(GetHashValue32("kT_BTNAddSong"));
