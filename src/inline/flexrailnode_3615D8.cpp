@@ -6,5 +6,4 @@
 #endif
 #include "object/flexrailnode.h"
 
-// cFlexRailNode::updateMat (task 11888).
-INCLUDE_ASM("inline/flexrailnode_3615D8", func_003615D8);
+INCLUDE_ASM("inline/flexrailnode_3615D8", updateMat__13cFlexRailNodeR8t4MatrixRC8t4VectorN32);
