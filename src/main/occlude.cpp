@@ -3,7 +3,6 @@
 #include "render/graphicsman.h"
 
 extern "C" void qsort(void* base, unsigned int count, unsigned int size, int (*cmp)(const void*, const void*));
-extern "C" void func_002429B0(cOcclusionMan* self, const t4Vector& eye, tVisCurtainRecord* pVis);
 void func_00229F88(int index, const t4Vector& plane, const t4Matrix& matrix);
 
 INCLUDE_ASM("main/occlude", __13cOcclusionMan);
@@ -101,7 +100,7 @@ void cOcclusionMan::updateView(const tBoundBox& box)
             m_iNumActive = m_iNumInView < 3 ? m_iNumInView : 2;
             for (int i = 0; i < m_iNumActive; i++) {
                 m_uiVisMask |= 1 << i;
-                func_002429B0(this, eye, m_InView[i].pVis);
+                updateVisPlane(eye, m_InView[i].pVis);
                 func_00229F88(i, m_InView[i].pVis->Unknown50[0],
                               *reinterpret_cast<const t4Matrix*>(&m_InView[i].pVis->Unknown50[1]));
             }
@@ -126,5 +125,32 @@ int cOcclusionMan::_VisSortFunc(const void* a, const void* b)
 }
 #endif
 
-INCLUDE_ASM("main/occlude", func_002429B0);
+INCLUDE_ASM("main/occlude", updateVisPlane__13cOcclusionManRC8t4VectorP17tVisCurtainRecord);
+#ifdef SKIP_ASM
+// The plane through the eye and one edge of a curtain: its unit normal, and in w its offset.
+static inline void func_unknownEdgePlane(t4Vector& plane, const t4Vector& eye, const t4Vector& from,
+                                         const t4Vector& to)
+{
+    t4Vector a;
+    t4Vector b;
+    t4Vector normal;
+    a = from - eye;
+    b = to - eye;
+    normal = !(a % b);
+    normal.w = -(eye * normal);
+    plane.x = normal.x;
+    plane.y = normal.y;
+    plane.z = normal.z;
+    plane.w = normal.w;
+}
+
+// The four planes through the eye and the curtain's edges (Unknown50[1] to [4]).
+void cOcclusionMan::updateVisPlane(const t4Vector& eye, tVisCurtainRecord* pVis)
+{
+    func_unknownEdgePlane(pVis->Unknown50[1], eye, pVis->Unknown10[1], pVis->Unknown10[0]);
+    func_unknownEdgePlane(pVis->Unknown50[2], eye, pVis->Unknown10[2], pVis->Unknown10[1]);
+    func_unknownEdgePlane(pVis->Unknown50[3], eye, pVis->Unknown10[3], pVis->Unknown10[2]);
+    func_unknownEdgePlane(pVis->Unknown50[4], eye, pVis->Unknown10[0], pVis->Unknown10[3]);
+}
+#endif
 
