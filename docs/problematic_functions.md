@@ -1041,15 +1041,6 @@ the table in a local first. 2026-12-06: no database local, the getBolt call insi
   bytes), a `window = latency + 1` local (90.40%), `(latency + 1)` and `latency + 1u` (92.58%). With the new form:
   NumButtons from a sizeof, sample and compressed at function scope, `*(syncedpads + i)` (no change).
 
-## sound/speechsys: `func_002AFD40__15cSpeechInstanceiPcii` (98.33%)
-
-- **Differs:** only two pairs of argument set-up instructions: around the strlen call retail copies the path into the
-  event-file pointer before the call and sets the length before the loop index, and before strncpy it loads a1 before a0.
-- **Tried:** the pointer declared before and after the length, a non-const pointer, the length declared in the for
-  statement, an unsigned-cast length, while and do forms of the loop, strncpy from the other pointer.
-- 2026-12-06: five more loop forms (`path[i++]` in a while or for, a char local, `i` declared outside the for,
-  `i + 1` in the three uses): 91.8-98.33%, none better.
-
 ## visualfx/snowfall: render__8cSnowBoxR8t4Matrixfff (98.28%)
 
 - **Differs:** scheduling only. Retail keeps every store to the stack in source order: the offset copy into the
