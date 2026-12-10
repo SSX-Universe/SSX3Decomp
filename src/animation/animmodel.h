@@ -3,6 +3,7 @@
 
 #include "common.h"
 #include "vector.h"
+#include "render/mdfblendedmatrix.h"
 
 namespace EA {
 namespace Math {
@@ -56,14 +57,6 @@ inline void tPose::rotate(const t4Vector& axis, float angle)
 struct tMdfModelHeader;
 struct tMdfBone;
 
-struct tMdfBlendedMatrixComponent;
-
-// PSP names and layout. Size 0xC.
-struct tMdfBlendedMatrix {
-    /* 0x0 */ int m_iNumMatrices;
-    /* 0x4 */ tMdfBlendedMatrixComponent* m_matrixList;
-    /* 0x8 */ int m_iMatrixId;
-};
 
 // PSP names and layout. Size 0x8.
 struct tBlendedMatrixTable {
