@@ -30,6 +30,7 @@ public:
         kChatWindow = 1,
     };
 
+    cUITextScroll(); // no screen or parent (out of line)
     cUITextScroll(cUIScreen* screen, cUIThing* parent);
     virtual ~cUITextScroll();
     void addUnicodeStringByID(unsigned int stringID);
@@ -52,13 +53,7 @@ public:
 
     // PSP names. One byte; the next member starts at 0x78.
     struct tAttrTextScroll {
-        tAttrTextScroll()
-        {
-            mMode = kTextScroll;
-            mShadow = 0;
-            mUnicode = 0;
-            mStaticColour = 0;
-        }
+        tAttrTextScroll(); // out of line; uitextscroll.cpp has its own inline copy
 
         unsigned char mMode : 1; // set for the chat window
         unsigned char mFont : 2;
