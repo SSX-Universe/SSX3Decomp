@@ -633,7 +633,7 @@ def apply(lines, segs, game, gaps):
             return ""
         src = open(os.path.join(ROOT, "src", f["seg"]["name"] + ".cpp"), encoding="utf-8").read()
         # the SKIP_ASM block right after the INCLUDE_ASM line (an earlier one may only guard #includes)
-        m = re.search(r"INCLUDE_ASM\([^\n]*\);\s*\n#ifdef SKIP_ASM\n(.*?)#endif", src, re.S)
+        m = re.search(r"INCLUDE_ASM(?:_FILE)?\([^\n]*\);\s*\n#ifdef SKIP_ASM\n(.*?)#endif", src, re.S)
         if not m:
             return ""
         # keep method bodies, and empty placeholder functions (an 8-byte `jr ra` stub that already

@@ -65,7 +65,7 @@ def main():
             path = os.path.join(dirpath, fn)
             text = open(path, encoding="utf-8", errors="replace").read()
             for name in names:
-                m = re.search(r'INCLUDE_ASM\("[^"]+",\s*' + re.escape(name) + r'(?:__\w*)?\);\s*\n#ifdef SKIP_ASM\n',
+                m = re.search(r'INCLUDE_ASM(?:_FILE)?\("[^"]+",\s*(?:[\w$]+,\s*)?' + re.escape(name) + r'(?:__\w*)?\);\s*\n#ifdef SKIP_ASM\n',
                               text)
                 if m:
                     body = skip_asm_block(text[m.end():])

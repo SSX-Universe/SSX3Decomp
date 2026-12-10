@@ -22,7 +22,7 @@ for dirpath, _, files in os.walk("src"):
             continue
         text = open(path, encoding="utf-8", errors="replace").read()
         unit = os.path.relpath(path, "src")[:-4].replace(os.sep, "/")
-        for m in re.finditer(r'INCLUDE_ASM\("([^"]+)",\s*([^)\s]+)\);\s*(#ifdef SKIP_ASM)?', text):
+        for m in re.finditer(r'INCLUDE_ASM(?:_FILE)?\("([^"]+)",\s*(?:[\w$]+,\s*)?([^)\s]+)\);\s*(#ifdef SKIP_ASM)?', text):
             folder, name, done = m.groups()
             if done or name.startswith("func_") or "__" not in name:
                 continue

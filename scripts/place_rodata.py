@@ -49,7 +49,7 @@ def main():
     # migrated symbols: glabels inside the .rodata block of each function file
     migrated = []   # (addr, sym, function)
     src_text = open(os.path.join(ROOT, "src", unit + ".cpp"), encoding="utf-8").read()
-    funcs = set(re.findall(r'^INCLUDE_ASM\("[^"]+", ([^)]+)\);', src_text, re.M))
+    funcs = set(re.findall(r'^INCLUDE_ASM(?:_FILE)?\("[^"]+", (?:[\w$]+, )?([^)]+)\);', src_text, re.M))
     for p in glob.glob(os.path.join(ROOT, "asm", "nonmatchings", unit, "*.s")):
         func = os.path.basename(p)[:-2]
         if func not in funcs:          # an INCLUDE_RODATA file, not a function
@@ -64,7 +64,7 @@ def main():
     migrated.sort()
     src_path = os.path.join(ROOT, "src", unit + ".cpp")
     src = open(src_path, encoding="utf-8").read()
-    order = [m.group(1) for m in re.finditer(r'^INCLUDE_ASM\("[^"]+", ([^)]+)\);', src, re.M)]
+    order = [m.group(1) for m in re.finditer(r'^INCLUDE_ASM(?:_FILE)?\("[^"]+", (?:[\w$]+, )?([^)]+)\);', src, re.M)]
     pos = {f: i for i, f in enumerate(order)}
     # the migrated symbols must already be in function order, or no placement can work
     seq = [pos[f] for _, _, f in migrated]

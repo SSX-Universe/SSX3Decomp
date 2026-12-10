@@ -156,7 +156,7 @@ def scan_candidates():
             if unit.startswith("inline/"):
                 continue        # out-of-line copies of header inlines: asm-only by design (src/inline/README.md)
             text = open(path, encoding="utf-8", errors="replace").read()
-            for m in re.finditer(r'INCLUDE_ASM\("([^"]+)",\s*([^)\s]+)\);[ \t]*\n?(#ifdef SKIP_ASM)?', text):
+            for m in re.finditer(r'INCLUDE_ASM(?:_FILE)?\("([^"]+)",\s*(?:[\w$]+,\s*)?([^)\s]+)\);[ \t]*\n?(#ifdef SKIP_ASM)?', text):
                 folder, name, done = m.groups()
                 if done:
                     continue

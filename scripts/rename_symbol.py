@@ -116,7 +116,7 @@ def main():
                 continue
             path = os.path.join(dirpath, fn)
             src = open(path, encoding="utf-8", errors="surrogateescape").read()
-            new_src = re.sub(r'(INCLUDE_(?:ASM|RODATA)\("[^"]+",\s*)([^)\s]+)(\s*\))',
+            new_src = re.sub(r'(INCLUDE_(?:ASM_FILE|ASM|RODATA)\("[^"]+",\s*(?:[\w$]+,\s*(?=[^)\s]+\s*\)))?)([^)\s]+)(\s*\))',
                              lambda m: m.group(1) + renames.get(m.group(2), m.group(2)) + m.group(3), src)
             if new_src != src:
                 open(path, "w", encoding="utf-8", errors="surrogateescape", newline="").write(new_src)
@@ -132,7 +132,7 @@ def main():
         for fn in files:
             if fn.endswith((".cpp", ".h", ".c")):
                 path = os.path.join(dirpath, fn)
-                text = re.sub(r'INCLUDE_(?:ASM|RODATA)\([^)]*\)', "", open(path, encoding="utf-8", errors="replace").read())
+                text = re.sub(r'INCLUDE_(?:ASM_FILE|ASM|RODATA)\([^)]*\)', "", open(path, encoding="utf-8", errors="replace").read())
                 for old in olds:
                     if (old.startswith("func_") or "_" in old) and re.search(r"\b" + re.escape(old) + r"\b", text):
                         stale.append((os.path.relpath(path, ROOT), old))

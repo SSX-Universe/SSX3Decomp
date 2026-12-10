@@ -35,7 +35,7 @@ def main():
     indent = re.match(r"(\s*)", lines[idx]).group(1)
     start = int(re.search(r"0x([0-9a-f]+)", lines[idx]).group(1), 16)
     if mode == "--head":
-        first = re.search(rf'^INCLUDE_ASM\("{re.escape(unit)}", ', s, re.M).start()
+        first = re.search(rf'^INCLUDE_ASM(?:_FILE)?\("{re.escape(unit)}", ', s, re.M).start()
         removed = s[first:i]
         new_start = address(unit, sym) - DELTA
         lines[idx:idx + 1] = [f"{indent}- [0x{start:x}, asm]", f"{indent}- [0x{new_start:x}, cpp, {unit}]"]
@@ -47,7 +47,7 @@ def main():
             end += m.end()
         rest = s[end:]
         removed = rest
-        names = re.findall(rf'INCLUDE_ASM\("{re.escape(unit)}", ([^)]+)\);', rest)
+        names = re.findall(rf'INCLUDE_ASM(?:_FILE)?\("{re.escape(unit)}", (?:[\w$]+, )?([^)]+)\);', rest)
         if not names:
             sys.exit("nothing after it")
         cut = address(unit, names[0]) - DELTA

@@ -143,7 +143,7 @@ compiler_type = "gcc"
 """)
 
 _INCLUDE_RE = re.compile(r'^\s*#\s*include\s+"([^"]+)"', re.M)
-_ASM_RE = re.compile(r'INCLUDE_(?:ASM|RODATA)\("([^"]+)",\s*([^)\s]+)\s*\)')
+_ASM_RE = re.compile(r'INCLUDE_(?:ASM_FILE|ASM|RODATA)\("([^"]+)",\s*([^,)\s]+)(?:,\s*[^)\s]+)?\s*\)')  # INCLUDE_ASM_FILE: the file arg
 _dep_cache: Dict[str, Set[str]] = {}
 
 
