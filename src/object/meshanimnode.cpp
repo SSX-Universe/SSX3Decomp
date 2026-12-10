@@ -16,7 +16,6 @@
 
 INCLUDE_ASM("object/meshanimnode", __13cMeshAnimNodeiP15tInstanceRecordP17tMakeMeshAnimDataPC12tCollideInfoP13cInstanceNode);
 #ifdef SKIP_ASM
-// 97.84%: register allocation and a 0x10 larger frame; see docs/problematic_functions.md.
 // Sets up the flying pieces of an instance: each mesh starts at its place in the world (under the parent node,
 // or under the root instance data names) and gets its pose, then init picks the spins and velocities.
 cMeshAnimNode::cMeshAnimNode(const int id, tInstanceRecord* instance, tMakeMeshAnimData* data,
@@ -46,6 +45,7 @@ cMeshAnimNode::cMeshAnimNode(const int id, tInstanceRecord* instance, tMakeMeshA
             mats = root->getAnimMats();
             if (data->RootMesh != -1) {
                 rootMat = &mats[data->RootMesh];
+                mats = local;
             }
         }
     }
@@ -62,8 +62,8 @@ cMeshAnimNode::cMeshAnimNode(const int id, tInstanceRecord* instance, tMakeMeshA
     }
     for (int i = 0; i < model->m_iNumMeshes; i++) {
         tPose pose(mats[i]);
-        Pos[i] = pose.P;
         Qrot[i] = *reinterpret_cast<tQuaternion*>(&pose.Q);
+        Pos[i] = pose.P;
     }
     if (parent) {
         delete parent;
