@@ -80,6 +80,7 @@ class cRiderHandler : public cGroundMotion,
                       public cPlayerLights {
 public:
     cRiderHandler();
+    ~cRiderHandler() {}
     // PSP names.
     void resetRiderFX();
     void updateRiderFX(bool unknown);

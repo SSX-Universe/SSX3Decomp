@@ -73,6 +73,7 @@ public:
     void followPathCruise(tCruiseCmd& cmd);
     void jumpSetupCruise(tCruiseCmd& cmd);
     cComputer(bool isActor);
+    ~cComputer();
     virtual void getControlCmd(tControlCmd& cmd);
     virtual float scorePath(cAIPath* path); // cRider slot 20 (PSP name)
     void writeToReplayFrame(cReplayFramePtr* frame);
