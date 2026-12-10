@@ -10801,6 +10801,7 @@ func_00371EA0__FPvi = 0x00371EA0; //type:func
 func_00371F98__FPvi = 0x00371F98; //type:func
 func_00372098__Fi = 0x00372098; //type:func
 func_003720F0__FPUl = 0x003720F0; //type:func
+func_00372198__FPciii = 0x00372198; //type:func
 update__5cTube = 0x00372500; //type:func
 __11cSimpleTubei = 0x00372520; //type:func
 updateColours__11cSimpleTube = 0x003725B0; //type:func
