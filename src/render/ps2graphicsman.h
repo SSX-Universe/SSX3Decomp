@@ -162,6 +162,7 @@ public:
                                          bool unknown1, bool unknown2);
     virtual void DrawSphere(const t4Vector& center, float radius, const tARGB& colour, int detail); // PSP name
     virtual void RenderLineStrip(int numVertices, const struct tUnknownMenuVertex* vertices, int unknown); // slot 73
+    virtual void DrawCharShadowModel(const tMdfModelHeader* header, const char* data, const tARGB& shade);
     virtual void ResolveCharModel(tMdfModelHeader* header, char* data, int* parts, int& numParts,
                                   tMdfBlendedMatrix* blendedMats, float* morphWeights); // slot 109
     virtual t4Matrix GetNetMatrix();
@@ -228,9 +229,9 @@ public:
         if (deferMan->mNumSubmitDMA < 0xA28) {
             drawState->Unknown8 = (drawState->Unknown8 & ~0x1F) | (deferMan->mActivePortIndex & 0x1F);
             int unknown = deferMan->Unknown69CC0;
-            tUnknownDeferPacket* packets = reinterpret_cast<tUnknownDeferPacket*>(
-                reinterpret_cast<unsigned int>(deferMan->Packets) | 0x30000000);
-            tUnknownDeferPacket* packet = &packets[deferMan->mNumSubmitDMA++];
+            // Retail indexes the uncached packet array by shifting (DevvyDont's form); &packets[n++] gives other registers.
+            tUnknownDeferPacket* packet = reinterpret_cast<tUnknownDeferPacket*>(
+                (deferMan->mNumSubmitDMA++ << 7) + (reinterpret_cast<unsigned int>(deferMan->Packets) | 0x30000000));
             packet->DrawState = *drawState;
             packet->Start = start;
             packet->End = end;
