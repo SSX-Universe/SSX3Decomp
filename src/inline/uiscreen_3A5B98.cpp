@@ -1,6 +1,6 @@
 // Out-of-line copies of the inlines in uiscreen.h (see src/inline/README.md). In retail they follow
-// _Unknown/func_003A5B48. func_003A5CA8 (a second copy of the tAttrScreen constructor, see __11tAttrScreen)
-// stays asm.
+// _Unknown/func_003A5B48. func_003A5CA8 is a second copy of the tAttrScreen constructor (see __11tAttrScreen);
+// config/copy_names.txt gives it the retail placeholder name.
 #include "common.h"
 #ifdef SKIP_ASM
 #pragma implementation "uiscreen.h"

@@ -195,7 +195,8 @@ void func_00265A68(cSharedLoginMan* login)
 
 INCLUDE_ASM("online/sharedloginman", func_00265CB0__FP15cSharedLoginMan);
 #ifdef SKIP_ASM
-bool func_00265CB0()
+// Whether the memory card is in but not formatted (the login manager isn't used).
+int func_00265CB0(cSharedLoginMan* login)
 {
     if (D_004A33D8->IsAvailable()) {
         return !D_004A33D8->IsFormatted();

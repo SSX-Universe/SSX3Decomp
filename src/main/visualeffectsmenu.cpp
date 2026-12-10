@@ -909,7 +909,7 @@ cPathArrowMenu::cPathArrowMenu()
 }
 #endif
 
-INCLUDE_ASM("main/visualeffectsmenu", cVisualEffectsMainMenu_cVisualEffectsMainMenu);
+INCLUDE_ASM("main/visualeffectsmenu", __22cVisualEffectsMainMenu);
 #ifdef SKIP_ASM
 // The sub-menu objects have no known names. They are defined here so that the static initialiser
 // (func_0024E8D8) builds them, after cfm_sav.h's colours.

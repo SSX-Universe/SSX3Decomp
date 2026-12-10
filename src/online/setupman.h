@@ -42,7 +42,6 @@ struct tUnknownSetupSettingEvent : public online::Event { // type 0xFC, size 0x1
 
 struct tUnknownSetupReadyEvent : public online::Event { // type 0xFD, size 0xC
     tUnknownSetupReadyEvent(int value08) : online::Event(0xFD), Unknown08(value08) {}
-    virtual ~tUnknownSetupReadyEvent() {}
     virtual online::Event* clone() const;
 
     /* 0x08 */ int Unknown08;
@@ -50,7 +49,6 @@ struct tUnknownSetupReadyEvent : public online::Event { // type 0xFD, size 0xC
 
 struct tUnknownSetupUnreadyEvent : public online::Event { // type 0xFE, size 0xC
     tUnknownSetupUnreadyEvent(int value08) : online::Event(0xFE), Unknown08(value08) {}
-    virtual ~tUnknownSetupUnreadyEvent() {}
     virtual online::Event* clone() const;
 
     /* 0x08 */ int Unknown08;

@@ -311,6 +311,7 @@ public:
     cGFReplayStartState() { mNextState = 4; }
     void gainFocus(int startupFlag);
     void loseFocus();
+    void update();
 };
 
 

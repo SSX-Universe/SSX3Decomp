@@ -11,6 +11,8 @@ INCLUDE_ASM("inline/lobbyman_268890", __18tUnknownNetAccount);
 tUnknownNetAccount::tUnknownNetAccount() {}
 #endif
 
+// A second copy of cPrivateMessage's destructor (the named one is at 0x1DCAF0); config/copy_names.txt gives it
+// the retail placeholder name.
 INCLUDE_ASM("inline/lobbyman_268890", func_002688E0);
 
 // cChallenger's destructor (its two strings); its vtable _vt$11cChallenger comes right before cPrivateMessage's.

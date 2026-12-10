@@ -1629,7 +1629,9 @@ void cGFReplayStartState::gainFocus(int startupFlag)
 
 INCLUDE_ASM("main/gamestate", update__19cGFReplayStartState);
 #ifdef SKIP_ASM
-void func_00237030() {}
+void cGFReplayStartState::update()
+{
+}
 #endif
 
 INCLUDE_ASM("main/gamestate", loseFocus__19cGFReplayStartState);

@@ -178,7 +178,10 @@ void func_0016CA08() {}
 
 INCLUDE_ASM("camera/trigger/cameratriggerman", loadTriggersIfNotStreaming__17cCameraTriggerManPCc);
 #ifdef SKIP_ASM
-void func_0016CA10() {}
+// Empty in this build.
+void cCameraTriggerMan::loadTriggersIfNotStreaming(const char* name)
+{
+}
 #endif
 
 INCLUDE_ASM("camera/trigger/cameratriggerman", func_0016CA18__17cCameraTriggerMan);
