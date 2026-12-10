@@ -706,7 +706,7 @@ void cGFTrackStartState::preloadUpdate()
         bool isBackCountry = static_cast<unsigned int>(location - 14) < 3;
         if (mPlayFirstTimeBCVideo) {
             if (location == 14) {
-                ScriptEngine->func_00278E20(keNISList_AuxTransition, 29, 3);
+                ScriptEngine->AddToNISListByVideoCategory(keNISList_AuxTransition, 29, 3);
                 cAudioInterface::bxAudio()->func_0028CD48();
                 cAudioInterface::bxAudio()->GetMusicSys()->func_002B3A70();
                 ScriptEngine->AddToNISListByScriptCategory(keNISList_AuxTransition, keSSXScriptCategory_wcentryfirsttimearrive,
@@ -714,7 +714,7 @@ void cGFTrackStartState::preloadUpdate()
                 ScriptEngine->AddToNISListByScriptCategory(keNISList_AuxTransition, keSSXScriptCategory_wcentryfirsttimeunload,
                                                           3, false, -1, -1, -1);
             } else {
-                ScriptEngine->func_00278E20(keNISList_AuxTransition, location == 15 ? 30 : 31, 3);
+                ScriptEngine->AddToNISListByVideoCategory(keNISList_AuxTransition, location == 15 ? 30 : 31, 3);
                 ScriptEngine->AddToNISListByScriptCategory(keNISList_AuxTransition, keSSXScriptCategory_wctransporthelibcarrive,
                                                           3, false, -1, -1, -1);
                 ScriptEngine->AddToNISListByScriptCategory(keNISList_AuxTransition, keSSXScriptCategory_wctransporthelibcunload,

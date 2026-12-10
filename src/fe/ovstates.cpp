@@ -128,15 +128,15 @@ void cOVState::onDestroyScreen()
 }
 #endif
 
-INCLUDE_ASM("fe/ovstates", func_0020A4E0__8cOVState);
+INCLUDE_ASM("fe/ovstates", onUpdate_HandleIncomingChat__8cOVState);
 #ifdef SKIP_ASM
-bool cOVState::func_0020A4E0()
+bool cOVState::onUpdate_HandleIncomingChat()
 {
     bool added = false;
     cBENetworkInterface* network =
         static_cast<cBENetworkInterface*>(SSXApp->BE->getInterface(kInt_Network));
     if (network->getIsNetworkGame() && mpScreen && cGameComm::mGameComm && cGameComm::mGameComm->mConnected) {
-        if (cGameComm::mGameComm->readPacket(mszChatBuff, 0x41)) {
+        if (cGameComm::mGameComm->getQueuedChat(mszChatBuff, 0x41)) {
             cUIThing* help = mpScreen->getObjectByHashName(GetHashValue32("helptext"));
             if (help) {
                 help->setVisible(false);

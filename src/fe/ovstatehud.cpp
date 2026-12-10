@@ -932,7 +932,7 @@ void cOVStateHUD1P::func_0021F9B0(float alpha, const tHUDDef* defs, cRider* ride
 {
     cSectionMan* sectionMan = SSXApp->getGame()->getSectionMan();
     eBELocationID location = sectionMan->mBELocationID;
-    if (!sectionMan->func_0022D390(location)) {
+    if (!sectionMan->isActive(location)) {
         return;
     }
     t2Vector one(1.0f, 1.0f);

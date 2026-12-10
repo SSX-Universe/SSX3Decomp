@@ -246,7 +246,7 @@ void loadfileopencallback(int op, int result, void* data)
 
 INCLUDE_ASM("realcore/file/cmn/hlafile", func_003DF3C0__FiiPv);
 #ifdef SKIP_ASM
-// loadfilereadcallback for a read from a file that stays open (func_003DF808): finishes instead of closing.
+// loadfilereadcallback for a read from a file that stays open (ASYNCFILE_read): finishes instead of closing.
 void func_003DF3C0(int op, int result, void* data)
 {
     REQUESTSTRUCTtag* req = (REQUESTSTRUCTtag*)data;
@@ -373,10 +373,10 @@ int ASYNCFILE_loadat(const char* name, void* address, int maxsize)
 }
 #endif
 
-INCLUDE_ASM("realcore/file/cmn/hlafile", func_003DF808__FiiPvi);
+INCLUDE_ASM("realcore/file/cmn/hlafile", ASYNCFILE_read__FiiPvi);
 #ifdef SKIP_ASM
 // Reads size bytes at offset from a file that is already open, as a request.
-int func_003DF808(int handle, int offset, void* data, int size)
+int ASYNCFILE_read(int handle, int offset, void* data, int size)
 {
     REQUESTSTRUCTtag* req = queuefetch(&freequeue);
     if (req == 0) {

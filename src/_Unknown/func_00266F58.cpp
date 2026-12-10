@@ -3,9 +3,9 @@
 
 extern "C" void func_003F6C10(int level, int unknown);
 
-INCLUDE_ASM("_Unknown/func_00266F58", func_00266F58__FPvii);
+INCLUDE_ASM("_Unknown/func_00266F58", voipSetLevel__FPvii);
 #ifdef SKIP_ASM
-void func_00266F58(void* voip, int level, int unknown)
+void voipSetLevel(void* voip, int level, int unknown)
 {
     if (*static_cast<int*>(voip) != 0)
         func_003F6C10(level, unknown);

@@ -77,7 +77,7 @@ struct tGameCmdPacket {
 // Unnamed (see docs/unnamed_symbols.md).
 void func_0031AD18();
 extern int D_004A3ED0;
-void func_00266DF8(void* object);
+void voipStop(void* object);
 extern class cVoipMan* D_004A33F4;
 
 // The in-race network session. Size 0x5F0 on the PS2 (0x101C in the PSP build). Only the members used by decompiled code are declared.
@@ -112,7 +112,7 @@ public:
     // on the PS2.)
     int readPacket(int type, void* pData, int size);
     // Unnamed (see docs/unnamed_symbols.md).
-    bool readPacket(void* pData, int size); // descriptive name
+    bool getQueuedChat(void* pData, int size);
     void pingServer(unsigned int address, int seconds); // descriptive name
     void updateReadQueue(); // see docs/unnamed_symbols.md
     void asyncWrite(void* pData, int size);

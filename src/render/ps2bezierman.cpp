@@ -28,7 +28,7 @@ struct tUnknownBezierUvTables {
 
 void cPS2BezierMan::Init()
 {
-    mCache.func_00372B78(900, 0xDC, 0x8C, 0, 0x92, 0x5D);
+    mCache.Init(900, 0xDC, 0x8C, 0, 0x92, 0x5D);
     Unknown440 = new ("4x4VifCache", 0, 0) tUnknownVifCacheEntry[900];
     Unknown444 = new ("6x6VifCache", 0, 0) tUnknownVifCacheEntry[220];
     Unknown448 = new ("8x8VifCache", 0, 0) tUnknownVifCacheEntry[140];
@@ -79,7 +79,7 @@ INCLUDE_ASM("render/ps2bezierman", Reset__13cPS2BezierMan);
 #ifdef SKIP_ASM
 void cPS2BezierMan::Reset()
 {
-    mCache.func_003739D0();
+    mCache.Reset();
 }
 #endif
 
@@ -194,7 +194,7 @@ static inline tUnknownDeferEntry* DrawPatches_find(cPS2DeferManager* deferMan, c
     newEntry->Unknown14 = 0;
     newEntry->SortNext = 0;
     entry = newEntry;
-    int sortKey = func_00364240(list, key);
+    int sortKey = getSortKey(list, key);
     entry->Next = deferMan->Buckets[hash];
     deferMan->Buckets[hash] = entry;
     deferMan->SortSlots[deferMan->NumSortSlots].Unknown0 = sortKey;
@@ -259,7 +259,7 @@ void cPS2BezierMan::DrawPatches()
     mCache.func_00374A88(Unknown4A60, Unknown4A64, 2, viewIndex);
     mCache.func_00374AE0(Unknown4D84, Unknown4D88, 2, viewIndex);
     if (viewIndex == 0) {
-        mCache.func_00374B38();
+        mCache.Age();
     }
     graphics->m_pCurrentDrawState->Unknown0[0] = (graphics->m_pCurrentDrawState->Unknown0[0] & ~0x3C0) | 0x40;
     graphics->m_pCurrentDrawState->UnknownC &= 0xC0000000;
@@ -274,9 +274,9 @@ void cPS2BezierMan::DrawPatches()
         tUnknownPatchEntry* entry = &Unknown4A64[i];
         tPatchRecord* patch = entry->Patch;
         if (entry->Unknown0C < 0) {
-            entry->Unknown0C = mCache.func_003747A0(patch, 2, viewIndex, (patch->m_iFlags & 0x600000) != 0);
+            entry->Unknown0C = mCache.CachePatch(patch, 2, viewIndex, (patch->m_iFlags & 0x600000) != 0);
             if (entry->Unknown0C >= 0) {
-                func_0038C788(2, entry->Unknown0C);
+                BuildVifCache(2, entry->Unknown0C);
             }
         }
         func_0038CA70(2, entry->Unknown0C, entry, packet);
@@ -285,9 +285,9 @@ void cPS2BezierMan::DrawPatches()
         tUnknownPatchEntry* entry = &Unknown3CA0[i];
         tPatchRecord* patch = entry->Patch;
         if (entry->Unknown0C < 0) {
-            entry->Unknown0C = mCache.func_003747A0(patch, 1, viewIndex, (patch->m_iFlags & 0x600000) != 0);
+            entry->Unknown0C = mCache.CachePatch(patch, 1, viewIndex, (patch->m_iFlags & 0x600000) != 0);
             if (entry->Unknown0C >= 0) {
-                func_0038C788(1, entry->Unknown0C);
+                BuildVifCache(1, entry->Unknown0C);
             }
         }
         func_0038CA70(1, entry->Unknown0C, entry, packet);
@@ -296,9 +296,9 @@ void cPS2BezierMan::DrawPatches()
         tUnknownPatchEntry* entry = &Unknown45C[i];
         tPatchRecord* patch = entry->Patch;
         if (entry->Unknown0C < 0) {
-            entry->Unknown0C = mCache.func_003747A0(patch, 0, viewIndex, false);
+            entry->Unknown0C = mCache.CachePatch(patch, 0, viewIndex, false);
             if (entry->Unknown0C >= 0) {
-                func_0038C788(0, entry->Unknown0C);
+                BuildVifCache(0, entry->Unknown0C);
             }
         }
         func_0038CA70(0, entry->Unknown0C, entry, packet);
@@ -309,9 +309,9 @@ void cPS2BezierMan::DrawPatches()
         tUnknownMixedPatchEntry* entry = &Unknown4D88[i];
         tPatchRecord* patch = entry->Patch;
         if (entry->Unknown0C < 0) {
-            entry->Unknown0C = mCache.func_003747A0(patch, 2, viewIndex, (patch->m_iFlags & 0x600000) != 0);
+            entry->Unknown0C = mCache.CachePatch(patch, 2, viewIndex, (patch->m_iFlags & 0x600000) != 0);
             if (entry->Unknown0C >= 0) {
-                func_0038C788(2, entry->Unknown0C);
+                BuildVifCache(2, entry->Unknown0C);
             }
         }
         func_0038CE20(entry->Unknown0C, entry, entry->Lod, packet);
@@ -333,7 +333,7 @@ void cPS2BezierMan::DrawPatches()
                 unsigned long* end = reinterpret_cast<unsigned long*>(reinterpret_cast<unsigned int>(p) & 0x0FFFFFFF);
                 packet = end;
                 reinterpret_cast<tUnknownDMAChainer*>(deferEntry)
-                    ->func_00362978(reinterpret_cast<unsigned int>(start), reinterpret_cast<unsigned int>(end));
+                    ->append(reinterpret_cast<unsigned int>(start), reinterpret_cast<unsigned int>(end));
                 packet += 2;
                 start = packet;
                 p = reinterpret_cast<unsigned long*>(reinterpret_cast<unsigned int>(start) | 0x30000000);
@@ -355,7 +355,7 @@ void cPS2BezierMan::DrawPatches()
         unsigned long* end = reinterpret_cast<unsigned long*>(reinterpret_cast<unsigned int>(p) & 0x0FFFFFFF);
         packet = end;
         reinterpret_cast<tUnknownDMAChainer*>(deferEntry)
-            ->func_00362978(reinterpret_cast<unsigned int>(start), reinterpret_cast<unsigned int>(end));
+            ->append(reinterpret_cast<unsigned int>(start), reinterpret_cast<unsigned int>(end));
         packet += 2;
     }
     graphics->PopDrawState();
@@ -367,11 +367,11 @@ void cPS2BezierMan::DrawPatches()
 }
 #endif
 
-INCLUDE_ASM("render/ps2bezierman", func_0038C590__FPC8t3VectorPC8t2Vectori);
+INCLUDE_ASM("render/ps2bezierman", drawWireGrid__FPC8t3VectorPC8t2Vectori);
 #ifdef SKIP_ASM
 // Draws a square grid of n x n points as n strips along its rows, then n strips along its columns, with
 // texture coordinates from uvs and a flat grey colour.
-void func_0038C590(const t3Vector* points, const t2Vector* uvs, int n)
+void drawWireGrid(const t3Vector* points, const t2Vector* uvs, int n)
 {
     cGraphicsMan* graphics = D_004A5B80;
     tUnknownMenuVertex verts[64];
@@ -408,11 +408,11 @@ void func_0038C590(const t3Vector* points, const t2Vector* uvs, int n)
 }
 #endif
 
-INCLUDE_ASM("render/ps2bezierman", func_0038C788__13cPS2BezierManii);
+INCLUDE_ASM("render/ps2bezierman", BuildVifCache__13cPS2BezierManii);
 #ifdef SKIP_ASM
 // Writes cache entry index's VIF packet for a level: DMA references that unpack the entry's position, UV and
 // lightmap UV grids (mCache.Unknown048/054/060) into VU memory, then a DMA return.
-void cPS2BezierMan::func_0038C788(int level, int index)
+void cPS2BezierMan::BuildVifCache(int level, int index)
 {
     int n = level * 2 + 4;
     t3Vector* pos;
@@ -492,9 +492,9 @@ void cPS2BezierMan::func_0038C788(int level, int index)
 }
 #endif
 
-INCLUDE_ASM("render/ps2bezierman", func_0038CA08__13cPS2BezierManP12tPatchRecord);
+INCLUDE_ASM("render/ps2bezierman", GetProjTexMask__13cPS2BezierManP12tPatchRecord);
 #ifdef SKIP_ASM
-unsigned int cPS2BezierMan::func_0038CA08(tPatchRecord* patch)
+unsigned int cPS2BezierMan::GetProjTexMask(tPatchRecord* patch)
 {
     return static_cast<cPS2GraphicsMan*>(D_004A5B80)
         ->CheckProjectiveTexturesHits(t4Vector(patch->m_fvMin, 1.0f), t4Vector(patch->m_fvMax, 1.0f));
@@ -529,7 +529,7 @@ void cPS2BezierMan::func_0038CA70(int level, int index, const tUnknownPatchEntry
 {
     bool queued = false;
     tUnknownBezierCacheEntry* cacheEntry = &mCache.Unknown018[level][index];
-    tPatchRecord* patch = static_cast<tPatchRecord*>(func_0038F708(entry->Patch, 0x1B0, 2));
+    tPatchRecord* patch = static_cast<tPatchRecord*>(loadScratchpad(entry->Patch, 0x1B0, 2));
     tUnknownVifCacheEntry* vif = &VifCache[level][index];
     int n = level * 2 + 4;
     cPS2GraphicsMan* graphics = static_cast<cPS2GraphicsMan*>(D_004A5B80);
@@ -543,7 +543,7 @@ void cPS2BezierMan::func_0038CA70(int level, int index, const tUnknownPatchEntry
     }
     unsigned int shadowMask = 0;
     if (level == 2) {
-        shadowMask = func_0038CA08(patch);
+        shadowMask = GetProjTexMask(patch);
     }
     bool shadows = shadowMask != 0;
     if (shadows) {
@@ -590,10 +590,10 @@ void cPS2BezierMan::func_0038CA70(int level, int index, const tUnknownPatchEntry
         queueDeferPacket(graphics, start, end, 0);
         packet += 2;
         if (reflection) {
-            func_0038D168(cacheEntry, patch, level, programs, entry, packet);
+            DrawSpecularPass(cacheEntry, patch, level, programs, entry, packet);
         }
         if (shadows) {
-            func_0038D448(level, programs, entry, shadowMask, packet);
+            DrawProjTexPasses(level, programs, entry, shadowMask, packet);
         }
     } else {
         Unknown5368[Unknown5364].Textures[0] = patch->m_sTextures[0];
@@ -612,7 +612,7 @@ void cPS2BezierMan::func_0038CE20(int index, const tUnknownPatchEntry* entry, co
                                   unsigned long*& packet)
 {
     tUnknownBezierCacheEntry* cacheEntry = &mCache.Unknown018[2][index];
-    tPatchRecord* patch = static_cast<tPatchRecord*>(func_0038F708(entry->Patch, 0x1B0, 2));
+    tPatchRecord* patch = static_cast<tPatchRecord*>(loadScratchpad(entry->Patch, 0x1B0, 2));
     tUnknownVifCacheEntry* vif = &VifCache[2][index];
     cPS2GraphicsMan* graphics = static_cast<cPS2GraphicsMan*>(D_004A5B80);
     bool reflection = (patch->m_iFlags & 0x600000) != 0;
@@ -621,7 +621,7 @@ void cPS2BezierMan::func_0038CE20(int index, const tUnknownPatchEntry* entry, co
             reflection = false;
         }
     }
-    unsigned int shadowMask = func_0038CA08(patch);
+    unsigned int shadowMask = GetProjTexMask(patch);
     bool shadows = shadowMask != 0;
     if (cRenderToggles::m_DisablePatchShadow != 0) {
         shadows = false;
@@ -669,19 +669,19 @@ void cPS2BezierMan::func_0038CE20(int index, const tUnknownPatchEntry* entry, co
     queueDeferPacket(graphics, start, end, 0);
     packet += 2;
     if (reflection) {
-        func_0038D168(cacheEntry, patch, 2, D_00504960, entry, packet);
+        DrawSpecularPass(cacheEntry, patch, 2, D_00504960, entry, packet);
     }
     if (shadows) {
-        func_0038D448(2, D_00504960, entry, shadowMask, packet);
+        DrawProjTexPasses(2, D_00504960, entry, shadowMask, packet);
     }
 }
 #endif
 
-INCLUDE_ASM("render/ps2bezierman", func_0038D168__13cPS2BezierManPC24tUnknownBezierCacheEntryPC12tPatchRecordiPCiPC18tUnknownPatchEntryRPUl);
+INCLUDE_ASM("render/ps2bezierman", DrawSpecularPass__13cPS2BezierManPC24tUnknownBezierCacheEntryPC12tPatchRecordiPCiPC18tUnknownPatchEntryRPUl);
 #ifdef SKIP_ASM
 // Queues a pass over the patch with its texture 2 (or the specular texture): a packet that unpacks the cache
 // entry's normal grid (mCache.Unknown1B4), loads Unknown360 and calls the cached VIF data.
-void cPS2BezierMan::func_0038D168(const tUnknownBezierCacheEntry* cacheEntry, const tPatchRecord* patch, int level,
+void cPS2BezierMan::DrawSpecularPass(const tUnknownBezierCacheEntry* cacheEntry, const tPatchRecord* patch, int level,
                                   const int* programs, const tUnknownPatchEntry* entry,
                                   unsigned long*& packet)
 {
@@ -742,12 +742,12 @@ void cPS2BezierMan::func_0038D168(const tUnknownBezierCacheEntry* cacheEntry, co
 }
 #endif
 
-INCLUDE_ASM("render/ps2bezierman", func_0038D448__13cPS2BezierManiPCiPC18tUnknownPatchEntryiRPUl);
+INCLUDE_ASM("render/ps2bezierman", DrawProjTexPasses__13cPS2BezierManiPCiPC18tUnknownPatchEntryiRPUl);
 #ifdef SKIP_ASM
 // Adds one pass over the patch for each projective texture in mask: a packet that loads the texture's matrix and
 // calls the cached VIF data, queued with the defer manager like cPS2GraphicsMan::AddDMAToWorld (the callers pass 2
 // as type).
-void cPS2BezierMan::func_0038D448(int type, const int* programs, const tUnknownPatchEntry* entry,
+void cPS2BezierMan::DrawProjTexPasses(int type, const int* programs, const tUnknownPatchEntry* entry,
                                   int mask, unsigned long*& packet)
 {
     cPS2GraphicsMan* graphics = static_cast<cPS2GraphicsMan*>(D_004A5B80);
@@ -790,16 +790,16 @@ INCLUDE_ASM("render/ps2bezierman", func_0038D660__Fv);
 void func_0038D660() {}
 #endif
 
-INCLUDE_ASM("render/ps2bezierman", func_0038D668__FPf);
+INCLUDE_ASM("render/ps2bezierman", vuRandom__FPf);
 #ifdef SKIP_ASM
 // Replaces *value with the next number of the VU0 random sequence, seeded by its old bits.
-void func_0038D668(float* value)
+void vuRandom(float* value)
 {
     *value = EA::Math::fVURandom(*value);
 }
 #endif
 
-INCLUDE_ASM("render/ps2bezierman", func_0038D690__13cPS2BezierManPC12tPatchRecordPC18tUnknownPatchEntryRPUl);
+INCLUDE_ASM("render/ps2bezierman", DrawSparkles__13cPS2BezierManPC12tPatchRecordPC18tUnknownPatchEntryRPUl);
 #ifdef SKIP_ASM
 // The VU1 microprogram the sparkle packet starts (an address in VU1 micro memory).
 extern char D_1460[];
@@ -819,7 +819,7 @@ static inline void func_0038D690_copy(unsigned long*& p, const void* source, int
 // Queues a packet that runs the sparkle microprogram over the patch's control points (built in the scratchpad
 // ring), with a sparkle count from the patch's diagonal and the snow sparkle settings (half for the 4x4 and 6x6
 // levels).
-void cPS2BezierMan::func_0038D690(const tPatchRecord* patch, const tUnknownPatchEntry* entry,
+void cPS2BezierMan::DrawSparkles(const tPatchRecord* patch, const tUnknownPatchEntry* entry,
                                   unsigned long*& packet)
 {
     if (patch->m_iFlags & 0x800000) {
@@ -833,7 +833,7 @@ void cPS2BezierMan::func_0038D690(const tPatchRecord* patch, const tUnknownPatch
         if (count > 0) {
             unsigned long* start = packet;
             unsigned long* q = reinterpret_cast<unsigned long*>(
-                D_004A4474->func_0038F460(reinterpret_cast<char*>(start), -1, 0));
+                D_004A4474->GetBuffer(reinterpret_cast<char*>(start), -1, 0));
             q[0] = 0x10000018;
             q[1] = 0;
             q[2] = 0;
@@ -847,7 +847,7 @@ void cPS2BezierMan::func_0038D690(const tPatchRecord* patch, const tUnknownPatch
             q[1] = 0x1100000000000000;
             q += 2;
             unsigned long* end =
-                reinterpret_cast<unsigned long*>(D_004A4474->func_0038F668(reinterpret_cast<char*>(q), 4));
+                reinterpret_cast<unsigned long*>(D_004A4474->FlushTo(reinterpret_cast<char*>(q), 4));
             packet = end;
             queueDeferPacket(graphics, start, end, 0);
             packet += 2;
@@ -876,15 +876,15 @@ void cPS2BezierMan::func_0038D968(unsigned long*& packet)
         graphics->SetAlphaSort(2, 0);
         for (int i = 0; i < Unknown4A60; i++) {
             const tUnknownPatchEntry* entry = &Unknown4A64[i];
-            tPatchRecord* patch = static_cast<tPatchRecord*>(func_0038F708(entry->Patch, 0x1B0, 2));
-            func_0038D690(patch, entry, packet);
+            tPatchRecord* patch = static_cast<tPatchRecord*>(loadScratchpad(entry->Patch, 0x1B0, 2));
+            DrawSparkles(patch, entry, packet);
         }
         for (int i = 0; i < Unknown4D84; i++) {
             const tUnknownMixedPatchEntry* entry = &Unknown4D88[i];
             if (entry->Type > 0) {
-                tPatchRecord* patch = static_cast<tPatchRecord*>(func_0038F708(entry->Patch, 0x1B0, 2));
+                tPatchRecord* patch = static_cast<tPatchRecord*>(loadScratchpad(entry->Patch, 0x1B0, 2));
                 // The mixed entries begin like tUnknownPatchEntry.
-                func_0038D690(patch, reinterpret_cast<const tUnknownPatchEntry*>(entry), packet);
+                DrawSparkles(patch, reinterpret_cast<const tUnknownPatchEntry*>(entry), packet);
             }
         }
         graphics->PopDrawState();

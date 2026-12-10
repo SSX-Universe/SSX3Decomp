@@ -12,8 +12,8 @@ public:
     bool FindSection(const char* section);        // finds a section
     char* GetName();                          // the next key
     char* FindNextSection();                          // the next section's name, or 0
-    bool func_002A7C68(const char* name);           // finds a section whose name starts, or is the start of, name (PS2 only)
-    bool func_002A7A20();                           // skips empty sections; IsEOF after them (unnamed)
+    bool FindPartialSection(const char* name);           // finds a section whose name starts, or is the start of, name (PS2 only)
+    bool SkipSectionNames();                           // skips empty sections; IsEOF after them (unnamed)
     bool IsEOF();                           // at the end of the section
     // Each reads the current key's value after an "=" when the key is the one asked for (PSP names; the
     // float pair is PS2 only, named after the others).

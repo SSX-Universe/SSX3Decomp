@@ -9,12 +9,12 @@ struct tUnknownGifQuad {
 // .data: written to the VIF1 FIFO before each GIF DMA (a path 3 unmask).
 tUnknownGifQuad D_0044B430 = {{0x6000000, 0x0, 0x0, 0x0}};
 
-INCLUDE_ASM("_Unknown/func_00371940", func_00371940__FPvii);
+INCLUDE_ASM("_Unknown/func_00371940", sendGifDma__FPvii);
 #ifdef SKIP_ASM
 // Starts a normal mode GIF DMA (D2) of qwc quadwords from data: first writes D_0044B430 to the VIF1 FIFO and 4 to
 // GIF_MODE (intermittent mode); an address above 0x6FFFFFFF (the scratchpad) becomes its scratchpad form. flags & 4
 // waits for the channel to be idle first, flags & 2 waits for the transfer to finish (devvy: dma_sendGifNormal).
-void func_00371940(void* data, int qwc, int flags)
+void sendGifDma(void* data, int qwc, int flags)
 {
     unsigned int madr = reinterpret_cast<unsigned int>(data);
     if (flags & 4) {

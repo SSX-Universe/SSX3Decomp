@@ -153,7 +153,7 @@ void cGraphicsMan::AddBlendedMatrix(tMdfBlendedMatrix& matrix)
     }
     tMdfBlendedMatrix* entry = m_blendedMatrixHistory;
     for (int i = 0; i < m_blendedMatrixHistorySize; i++, entry++) {
-        if (func_00369A78(entry, &matrix, 10, 20, 20)) {
+        if (isSameBlendedMatrix(entry, &matrix, 10, 20, 20)) {
             for (int j = 0; j < entry->m_iNumMatrices; j++) {
                 matrix.m_matrixList[j].m_iWeight = entry->m_matrixList[j].m_iWeight;
             }
@@ -179,14 +179,14 @@ static inline int AbsInt(int v)
     return v < 0 ? -v : v;
 }
 
-INCLUDE_ASM("render/graphicsman", func_00369A78__FPC17tMdfBlendedMatrixT0iii);
+INCLUDE_ASM("render/graphicsman", isSameBlendedMatrix__FPC17tMdfBlendedMatrixT0iii);
 #ifdef SKIP_ASM
 // Whether two blended matrices (a count and up to three weight/id components) name the same matrices with weights
 // within the tolerances. The counts and first ids must be equal; count 1 matches when the first weights are equal and
 // count 2 when the first weights, second ids and second weights are. Otherwise the second and third components are
 // compared in order, or crosswise when their ids are swapped. (An inexact count 1 or 2 falls into this test and reads
 // components such a record does not have.)
-bool func_00369A78(const tMdfBlendedMatrix* a, const tMdfBlendedMatrix* b, int tolerance0, int tolerance1,
+bool isSameBlendedMatrix(const tMdfBlendedMatrix* a, const tMdfBlendedMatrix* b, int tolerance0, int tolerance1,
                    int tolerance2)
 {
     if (a->m_iNumMatrices != b->m_iNumMatrices) {
@@ -458,11 +458,11 @@ void cGraphicsMan::DeformMeshMatrix(t4Matrix& matrix)
 }
 #endif
 
-INCLUDE_ASM("render/graphicsman", func_0036A3B0__FUi);
+INCLUDE_ASM("render/graphicsman", spreadBits__FUi);
 #ifdef SKIP_ASM
 #define SPREAD(x, shift, mask) ((((x) | ((x) << (shift))) & (mask)))
 // Spreads the 8 bits of the argument to the even bit positions of a 16-bit value (Morton interleave step).
-unsigned int func_0036A3B0(unsigned int x)
+unsigned int spreadBits(unsigned int x)
 {
     unsigned int a = x & 0xFF;
     unsigned int b = SPREAD(a, 4, 0xF0F);
@@ -471,13 +471,13 @@ unsigned int func_0036A3B0(unsigned int x)
 }
 #endif
 
-INCLUDE_ASM("render/graphicsman", func_0036A3E0__FUsUs);
+INCLUDE_ASM("render/graphicsman", interleaveBits__FUsUs);
 #ifdef SKIP_ASM
-unsigned int func_0036A3B0(unsigned int x);
+unsigned int spreadBits(unsigned int x);
 
 // Interleaves the low bytes of x and y into a 16-bit Morton code (x in the even bits, y in the odd bits).
-unsigned int func_0036A3E0(unsigned short x, unsigned short y)
+unsigned int interleaveBits(unsigned short x, unsigned short y)
 {
-    return func_0036A3B0(x) | (func_0036A3B0(y) << 1);
+    return spreadBits(x) | (spreadBits(y) << 1);
 }
 #endif

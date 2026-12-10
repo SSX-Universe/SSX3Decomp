@@ -1,13 +1,13 @@
 #include "common.h"
 #include "bx/ps2main.h"
 
-INCLUDE_ASM("_Unknown/func_0031A3C0", func_0031A3C0__16tUnknownVu0State);
+INCLUDE_ASM("_Unknown/func_0031A3C0", restore__16tUnknownVu0State);
 #ifdef SKIP_ASM
 // Restores the VU0 registers the matching save wrote (vu0_restoreState in DevvyDont's decomp; name kept func_):
 // Q (+0x208) and the clip flags (+0x20C), the accumulator (+0x1F0 through vf1), vf1..vf6, then the MAC flags from
 // +0x200 with func_0031A268 (which keeps vf1/vf2), then vf7..vf31 and the status flags (+0x204). Two hand-written
 // blocks around the call.
-void tUnknownVu0State::func_0031A3C0()
+void tUnknownVu0State::restore()
 {
     __asm__ __volatile__(".set push
 "

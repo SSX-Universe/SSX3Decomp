@@ -1295,10 +1295,10 @@ int cScriptPlayerEntity::GetScriptLength()
 }
 #endif
 
-INCLUDE_ASM("inseq/inseq", func_00274358__19cScriptPlayerEntity);
+INCLUDE_ASM("inseq/inseq", GetNumFrames__19cScriptPlayerEntity);
 #ifdef SKIP_ASM
 // The current variation's length in frames, read from the data rather than mpSystemHeader.
-int cScriptPlayerEntity::func_00274358()
+int cScriptPlayerEntity::GetNumFrames()
 {
     return reinterpret_cast<const tInSeqEntityHeader*>(mpData + mpVariationTable[mCurrVariation])->numFrames;
 }

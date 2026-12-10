@@ -71,7 +71,7 @@ public:
     bool getUseDisabledColour() const { return mAttrText.mDisabledColour; }
 
     cFont* getFont();
-    void func_003A1030(t3Vector& size); // the text's width and height (unnamed, see docs/unnamed_symbols.md)
+    void getTextExtent(t3Vector& size); // the text's width and height (unnamed, see docs/unnamed_symbols.md)
     void deleteText();
     char getNumTextLines();
     // PSP name and return type from its declaration (the PSP build emits no body).

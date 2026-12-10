@@ -75,7 +75,7 @@ public:
     void setSelectedColour(const tARGB& colour) { mSelectedColour = colour; }
     void setScrollBar(cUIScrollBar* scrollBar) { mpScrollBar = scrollBar; }
     void setLinesOffset(unsigned short offset) { mLinesOffset = offset; }
-    unsigned short getLinesOffset() const { return mLinesOffset; }
+    unsigned short getLineOffset() const { return mLinesOffset; }
     unsigned short getLineSize() const { return mLineSize; }
     void setSelectedIndex(unsigned short index) { mSelectedIndex = index; }
     unsigned short getSelectedIndex() const { return mSelectedIndex; }

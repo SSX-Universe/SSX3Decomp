@@ -3,18 +3,18 @@
 #include "bx/memman.h"
 #include "worldpainter/quadtree.h"
 
-INCLUDE_ASM("worldpainter/quadtree", func_002C16A8__13tQuadTreeNodeUiPv);
+INCLUDE_ASM("worldpainter/quadtree", setLeafNode__13tQuadTreeNodeUiPv);
 #ifdef SKIP_ASM
-void tQuadTreeNode::func_002C16A8(unsigned int key, void* data)
+void tQuadTreeNode::setLeafNode(unsigned int key, void* data)
 {
     m_leaf.m_key = key;
     m_leaf.m_data = data;
 }
 #endif
 
-INCLUDE_ASM("worldpainter/quadtree", func_002C16B8__13tQuadTreeNodeUsUsUsUs);
+INCLUDE_ASM("worldpainter/quadtree", setSubNodes__13tQuadTreeNodeUsUsUsUs);
 #ifdef SKIP_ASM
-void tQuadTreeNode::func_002C16B8(unsigned short child0, unsigned short child1, unsigned short child2,
+void tQuadTreeNode::setSubNodes(unsigned short child0, unsigned short child1, unsigned short child2,
                                   unsigned short child3)
 {
     m_subNode.m_children[0] = (child0 << 1) | 1;
@@ -24,9 +24,9 @@ void tQuadTreeNode::func_002C16B8(unsigned short child0, unsigned short child1, 
 }
 #endif
 
-INCLUDE_ASM("worldpainter/quadtree", func_002C1718__13tQuadTreeNode);
+INCLUDE_ASM("worldpainter/quadtree", init__13tQuadTreeNode);
 #ifdef SKIP_ASM
-void tQuadTreeNode::func_002C1718()
+void tQuadTreeNode::init()
 {
     m_leaf.m_data = 0;
     m_leaf.m_key = 0;
@@ -44,9 +44,9 @@ cQuadTree::cQuadTree(unsigned int key, void* data, float x, float y, float size)
     m_offsetX = x;
     m_offsetY = y;
     m_scale = 32768.0f / size;
-    m_root = func_002C17D0();
+    m_root = getFreeNode();
     m_pad = 0;
-    m_nodes[m_root].func_002C16A8(key, data);
+    m_nodes[m_root].setLeafNode(key, data);
     m_defaultNode.m_key = key;
     m_defaultNode.m_data = data;
 }
@@ -61,10 +61,10 @@ void cQuadTree::resolve()
 }
 #endif
 
-INCLUDE_ASM("worldpainter/quadtree", func_002C17D0__9cQuadTree);
+INCLUDE_ASM("worldpainter/quadtree", getFreeNode__9cQuadTree);
 #ifdef SKIP_ASM
 // A free node's first word is the index of the next free one; node 0 ends the list.
-unsigned short cQuadTree::func_002C17D0()
+unsigned short cQuadTree::getFreeNode()
 {
     if (m_freeNodes == m_nodes) {
         tQuadTreeNode* nodes = reinterpret_cast<tQuadTreeNode*>(
@@ -92,10 +92,10 @@ unsigned short cQuadTree::func_002C17D0()
 }
 #endif
 
-INCLUDE_ASM("worldpainter/quadtree", func_002C18E8__9cQuadTreeUsUsUsUs);
+INCLUDE_ASM("worldpainter/quadtree", setFreeNodes__9cQuadTreeUsUsUsUs);
 #ifdef SKIP_ASM
 // A free node's first word is the index of the next free one.
-void cQuadTree::func_002C18E8(unsigned short node0, unsigned short node1, unsigned short node2,
+void cQuadTree::setFreeNodes(unsigned short node0, unsigned short node1, unsigned short node2,
                               unsigned short node3)
 {
     tQuadTreeNode* nodes = m_nodes;
@@ -112,9 +112,9 @@ void cQuadTree::func_002C18E8(unsigned short node0, unsigned short node1, unsign
 }
 #endif
 
-INCLUDE_ASM("worldpainter/quadtree", func_002C1950__9cQuadTreefffUiPv);
+INCLUDE_ASM("worldpainter/quadtree", setData__9cQuadTreefffUiPv);
 #ifdef SKIP_ASM
-void cQuadTree::func_002C1950(float x, float y, float size, unsigned int key, void* data)
+void cQuadTree::setData(float x, float y, float size, unsigned int key, void* data)
 {
     float scale = m_scale;
     int cellX = static_cast<int>((x - m_offsetX) * scale);
@@ -124,14 +124,14 @@ void cQuadTree::func_002C1950(float x, float y, float size, unsigned int key, vo
         return;
     }
     int depth = 0x8000 / static_cast<int>(width);
-    func_002C1A00(&m_nodes[m_root], cellX << 1, cellY << 1, depth, key, data);
+    setData(&m_nodes[m_root], cellX << 1, cellY << 1, depth, key, data);
 }
 #endif
 
-INCLUDE_ASM("worldpainter/quadtree", func_002C1A00__9cQuadTreeP13tQuadTreeNodeUsUsiUiPv);
+INCLUDE_ASM("worldpainter/quadtree", setData__9cQuadTreeP13tQuadTreeNodeUsUsiUiPv);
 #ifdef SKIP_ASM
 // Splits leaves down to the wanted depth, and merges a branch whose four leaves end up equal.
-void cQuadTree::func_002C1A00(tQuadTreeNode* node, unsigned short bitsX, unsigned short bitsY, int depth,
+void cQuadTree::setData(tQuadTreeNode* node, unsigned short bitsX, unsigned short bitsY, int depth,
                               unsigned int key, void* data)
 {
     unsigned short index = static_cast<unsigned int>(reinterpret_cast<char*>(node)
@@ -141,30 +141,30 @@ void cQuadTree::func_002C1A00(tQuadTreeNode* node, unsigned short bitsX, unsigne
             unsigned int leafKey = node->m_leaf.m_key;
             void* leafData = node->m_leaf.m_data;
             unsigned short children[4];
-            children[0] = func_002C17D0();
-            children[1] = func_002C17D0();
-            children[2] = func_002C17D0();
-            children[3] = func_002C17D0();
+            children[0] = getFreeNode();
+            children[1] = getFreeNode();
+            children[2] = getFreeNode();
+            children[3] = getFreeNode();
             node = &m_nodes[index];
-            node->func_002C16B8(children[0], children[1], children[2], children[3]);
+            node->setSubNodes(children[0], children[1], children[2], children[3]);
             for (int i = 0; i < 4; i++) {
-                m_nodes[node->getSubNode(i)].func_002C16A8(leafKey, leafData);
+                m_nodes[node->getSubNode(i)].setLeafNode(leafKey, leafData);
             }
         }
-        func_002C1A00(&m_nodes[node->getSubNode(bitsX >> 15, bitsY >> 15)], bitsX << 1, bitsY << 1, depth >> 1, key, data);
+        setData(&m_nodes[node->getSubNode(bitsX >> 15, bitsY >> 15)], bitsX << 1, bitsY << 1, depth >> 1, key, data);
         node = &m_nodes[index];
     } else {
         if (node->isSubNode()) {
-            func_002C18E8(node->getSubNode(0), node->getSubNode(1), node->getSubNode(2), node->getSubNode(3));
+            setFreeNodes(node->getSubNode(0), node->getSubNode(1), node->getSubNode(2), node->getSubNode(3));
         }
-        node->func_002C16A8(key, data);
+        node->setLeafNode(key, data);
     }
     if (node->isSubNode()
         && m_nodes[node->getSubNode(0)].m_leaf == m_nodes[node->getSubNode(1)].m_leaf
         && m_nodes[node->getSubNode(0)].m_leaf == m_nodes[node->getSubNode(2)].m_leaf
         && m_nodes[node->getSubNode(0)].m_leaf == m_nodes[node->getSubNode(3)].m_leaf) {
-        func_002C18E8(node->getSubNode(0), node->getSubNode(1), node->getSubNode(2), node->getSubNode(3));
-        node->func_002C16A8(key, data);
+        setFreeNodes(node->getSubNode(0), node->getSubNode(1), node->getSubNode(2), node->getSubNode(3));
+        node->setLeafNode(key, data);
     }
 }
 #endif
@@ -212,7 +212,7 @@ void cQuadTree::exportTree(char** data, int* size, void* context, float (*conver
     exportNode(nodes, count, remap, &m_nodes[m_root]);
     for (i = 0; i < count; i++, nodes++) {
         if (nodes->isSubNode()) {
-            nodes->func_002C16B8(remap[nodes->getSubNode(0)], remap[nodes->getSubNode(1)],
+            nodes->setSubNodes(remap[nodes->getSubNode(0)], remap[nodes->getSubNode(1)],
                                  remap[nodes->getSubNode(2)], remap[nodes->getSubNode(3)]);
             nodes->m_subNode.m_children[0] = convert16(nodes->m_subNode.m_children[0], context);
             nodes->m_subNode.m_children[1] = convert16(nodes->m_subNode.m_children[1], context);

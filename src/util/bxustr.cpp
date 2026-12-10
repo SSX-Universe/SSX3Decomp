@@ -57,10 +57,10 @@ char* strcpy(char* dest, const unsigned short* src)
 }
 #endif
 
-INCLUDE_ASM("util/bxustr", func_002C25B8__FPUsPCUsi);
+INCLUDE_ASM("util/bxustr", strncpy__FPUsPCUsi);
 #ifdef SKIP_ASM
 // Copies at most size characters of a 16-bit string and terminates it.
-unsigned short* func_002C25B8(unsigned short* dest, const unsigned short* src, int size)
+unsigned short* strncpy(unsigned short* dest, const unsigned short* src, int size)
 {
     unsigned short* start = dest;
     while (*src && size > 0) {
@@ -72,10 +72,10 @@ unsigned short* func_002C25B8(unsigned short* dest, const unsigned short* src, i
 }
 #endif
 
-INCLUDE_ASM("util/bxustr", func_002C25F8__FPUsPCci);
+INCLUDE_ASM("util/bxustr", strncpy__FPUsPCci);
 #ifdef SKIP_ASM
 // Widens at most size characters of a string into 16-bit units.
-unsigned short* func_002C25F8(unsigned short* dest, const char* src, int size)
+unsigned short* strncpy(unsigned short* dest, const char* src, int size)
 {
     unsigned short* result = dest;
     while (*src && size > 0) {
@@ -87,10 +87,10 @@ unsigned short* func_002C25F8(unsigned short* dest, const char* src, int size)
 }
 #endif
 
-INCLUDE_ASM("util/bxustr", func_002C2640__FPcPCUsi);
+INCLUDE_ASM("util/bxustr", strncpy__FPcPCUsi);
 #ifdef SKIP_ASM
 // Narrows at most size 16-bit units into a string.
-char* func_002C2640(char* dest, const unsigned short* src, int size)
+char* strncpy(char* dest, const unsigned short* src, int size)
 {
     char* result = dest;
     while (*src && size > 0) {

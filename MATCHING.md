@@ -16,7 +16,7 @@ Snapshot as of 2026-12-11.
 | Not started | 0 | 0.00% |
 | **Total** | **14,061** | |
 
-Code matched: 2,744,660 of 3,135,772 bytes (87.53%).
+Code matched: 2,743,700 of 3,135,772 bytes (87.50%).
 
 Not counted above: 1,045 functions (197,720 bytes) in asm segments with no source file. They are the Sony SDK libraries, the toolchain's libc and libgcc, and hand-written assembly, which stay asm (see the roadmap in AGENTS.md).
 
@@ -163,7 +163,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ui/uiscreen` | 27 | 0 | 0 | 27 |
 | `world/worldview` | 27 | 0 | 0 | 27 |
 | `wscript/wscriptprocess` | 27 | 0 | 0 | 27 |
-| `online/setupman` | 26 | 0 | 0 | 26 |
+| `online/setupman` | 25 | 1 | 0 | 26 |
 | `util/objectinterface` | 26 | 0 | 0 | 26 |
 | `movie/ps2/ps2videodriver` | 25 | 0 | 0 | 25 |
 | `object/particlenode` | 25 | 0 | 0 | 25 |
@@ -523,7 +523,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `path/trackpath` | 5 | 0 | 0 | 5 |
 | `render/bxps2deferman` | 5 | 0 | 0 | 5 |
 | `render/playerlights` | 5 | 0 | 0 | 5 |
-| `shape/cmn/unpackf` | 3 | 2 | 0 | 5 |
+| `shape/cmn/unpackf` | 4 | 1 | 0 | 5 |
 | `snd/cmn/smemman` | 5 | 0 | 0 | 5 |
 | `snd/cmn/ssysinit` | 5 | 0 | 0 | 5 |
 | `sound/soundsys` | 5 | 0 | 0 | 5 |
@@ -2303,8 +2303,8 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `cSSXAudio::func_00289D60(int)` | Matching | 100.00% | 96 |
-| `cSSXAudio::func_00289DC0` | Matching | 87.50% | 32 |
+| `cSSXAudio::AudioModeToBEAudioMode(int)` | Matching | 100.00% | 96 |
+| `cSSXAudio::GetCurrentSoundMode` | Matching | 87.50% | 32 |
 | `cSSXAudio::func_00289DE0` | Matching | 75.00% | 16 |
 
 ### `_Unknown/cSSXAudio_29ED18`
@@ -2345,24 +2345,24 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `cSetupMan::func_00269608` | Matching | 99.65% | 240 |
-| `cSetupMan::func_00269A18(int, int)` | Matching | 99.58% | 200 |
-| `cSetupMan::func_00269890(int)` | Matching | 99.54% | 184 |
-| `cSetupMan::func_00269AE0(int)` | Matching | 99.52% | 176 |
-| `cSetupMan::func_00269C40(int)` | Matching | 99.52% | 176 |
-| `cSetupMan::func_00269240(int, int, unsigned char const *)` | Matching | 99.35% | 192 |
-| `cSetupMan::func_00269300(int, int)` | Matching | 99.35% | 192 |
-| `cSetupMan::func_00269188(int)` | Matching | 99.33% | 184 |
-| `cSetupMan::func_002693C0(int)` | Matching | 99.33% | 184 |
-| `cSetupMan::func_002696F8` | Matching | 97.76% | 216 |
-| `cSetupMan::func_00269538(int, int)` | Matching | 97.67% | 208 |
-| `cSetupMan::func_00269948(int, int)` | Matching | 97.67% | 208 |
-| `cSetupMan::func_00269478(int)` | Matching | 97.48% | 192 |
-| `cSetupMan::func_002697D0(int)` | Matching | 97.48% | 192 |
-| `cSetupMan::func_00269008(int, int)` | Matching | 97.27% | 192 |
-| `cSetupMan::func_002690C8(int, int)` | Matching | 97.27% | 192 |
-| `cSetupMan::func_00269B90(int)` | Matching | 97.25% | 176 |
-| `cSetupMan::func_00269CF0(int)` | Matching | 97.25% | 176 |
+| `cSetupMan::clientReady` | Matching | 99.65% | 240 |
+| `cSetupMan::settingAcknowledged(int, int)` | Matching | 99.58% | 200 |
+| `cSetupMan::rowAcknowledged(int)` | Matching | 99.54% | 184 |
+| `cSetupMan::hostReady(int)` | Matching | 99.52% | 176 |
+| `cSetupMan::hostUnready(int)` | Matching | 99.52% | 176 |
+| `cSetupMan::hostSelected(int, int, unsigned char const *)` | Matching | 99.35% | 192 |
+| `cSetupMan::hostConfirmed(int, int)` | Matching | 99.35% | 192 |
+| `cSetupMan::cancelAcknowledged(int)` | Matching | 99.33% | 184 |
+| `cSetupMan::hostCancelled(int)` | Matching | 99.33% | 184 |
+| `cSetupMan::clientUnready` | Matching | 97.76% | 216 |
+| `cSetupMan::clientSettingChanged(int, int)` | Matching | 97.67% | 208 |
+| `cSetupMan::hostSettingChanged(int, int)` | Matching | 97.67% | 208 |
+| `cSetupMan::clientRowSelected(int)` | Matching | 97.48% | 192 |
+| `cSetupMan::hostRowSelected(int)` | Matching | 97.48% | 192 |
+| `cSetupMan::selectAcknowledged(int, int)` | Matching | 97.27% | 192 |
+| `cSetupMan::confirmAcknowledged(int, int)` | Matching | 97.27% | 192 |
+| `cSetupMan::readyAcknowledged(int)` | Matching | 97.25% | 176 |
+| `cSetupMan::unreadyAcknowledged(int)` | Matching | 97.25% | 176 |
 
 ### `_Unknown/cUnknownOVState473248`
 
@@ -2376,7 +2376,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cUnknownOVState473248::onGainTransition(bool)` | Matching | 99.66% | 128 |
 | `cUnknownOVState473248::onCreateScreen` | Matching | 99.47% | 536 |
 | `cUnknownOVState473248::onWidgetEvent(cUIThing *, unsigned int)` | Matching | 98.67% | 336 |
-| `cUnknownOVState473248::func_00210BD8(char const *, bool)` | Matching | 98.40% | 328 |
+| `cUnknownOVState473248::addChatLine(char const *, bool)` | Matching | 98.40% | 328 |
 | `cUnknownOVState473248::onUpdate` | Matching | 97.68% | 176 |
 
 ### `_Unknown/cVisualEffectsMan_construct`
@@ -3152,7 +3152,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_002105D0(char*)` | Matching | 92.64% | 56 |
+| `loadRadarCourse(char*)` | Matching | 92.64% | 56 |
 
 ### `_Unknown/func_00210608`
 
@@ -3160,7 +3160,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_00210608(char*)` | Matching | 99.25% | 16 |
+| `unloadRadarCourse(char*)` | Matching | 99.25% | 16 |
 
 ### `_Unknown/func_00210618`
 
@@ -3272,7 +3272,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_00222448(const unsigned char*, int)` | Matching | 95.45% | 88 |
+| `calcChecksum(const unsigned char*, int)` | Matching | 95.45% | 88 |
 
 ### `_Unknown/func_00231B50`
 
@@ -3296,7 +3296,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_0023C770(int*, int)` | Matching | 100.00% | 152 |
+| `mixArray(int*, int)` | Matching | 100.00% | 152 |
 
 ### `_Unknown/func_00242D50`
 
@@ -3392,7 +3392,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_00245140()` | Matching | 89.90% | 40 |
+| `idleNetConn()` | Matching | 89.90% | 40 |
 
 ### `_Unknown/func_00245168`
 
@@ -3593,7 +3593,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_00256088()` | Matching | 98.90% | 40 |
+| `launchNetGui()` | Matching | 98.90% | 40 |
 
 ### `_Unknown/func_002560B0`
 
@@ -3601,7 +3601,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_002560B0()` | Matching | 100.00% | 216 |
+| `runDnasAuth()` | Matching | 100.00% | 216 |
 
 ### `_Unknown/func_00256188`
 
@@ -3609,7 +3609,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_00256188()` | Matching | 90.75% | 48 |
+| `loadOverlayBig()` | Matching | 90.75% | 48 |
 
 ### `_Unknown/func_00256BD8`
 
@@ -3625,7 +3625,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_00266D58(void*, unsigned int)` | Matching | 99.95% | 160 |
+| `voipStart(void*, unsigned int)` | Matching | 99.95% | 160 |
 
 ### `_Unknown/func_00266DF8`
 
@@ -3633,7 +3633,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_00266DF8(void*)` | Matching | 100.00% | 56 |
+| `voipStop(void*)` | Matching | 100.00% | 56 |
 
 ### `_Unknown/func_00266E30`
 
@@ -3673,7 +3673,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_00266F38(void*)` | Matching | 87.50% | 32 |
+| `voipGetStatus(void*)` | Matching | 87.50% | 32 |
 
 ### `_Unknown/func_00266F58`
 
@@ -3681,7 +3681,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_00266F58(void*, int, int)` | Matching | 99.93% | 56 |
+| `voipSetLevel(void*, int, int)` | Matching | 99.93% | 56 |
 
 ### `_Unknown/func_00266F90`
 
@@ -3689,7 +3689,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_00266F90(void *, int *, int *)` | Matching | 91.67% | 48 |
+| `voipGetLevel(void *, int *, int *)` | Matching | 91.67% | 48 |
 
 ### `_Unknown/func_00266FC0`
 
@@ -4570,7 +4570,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_002D23C8(char**, char)` | Matching | 87.50% | 32 |
+| `put_char(char**, char)` | Matching | 87.50% | 32 |
 
 ### `_Unknown/func_002D23E8`
 
@@ -4618,7 +4618,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_002D2790(char**, char&)` | Matching | 100.00% | 32 |
+| `get_char(char**, char&)` | Matching | 100.00% | 32 |
 
 ### `_Unknown/func_002D2948`
 
@@ -4706,7 +4706,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_002EA538(cBoardTrailFX**, int)` | Matching | 98.67% | 312 |
+| `renderBoardTrails(cBoardTrailFX**, int)` | Matching | 98.67% | 312 |
 
 ### `_Unknown/func_002ECCB8`
 
@@ -4730,7 +4730,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_002EFF90()` | Matching | 99.50% | 8 |
+| `getVisualEffectsMan()` | Matching | 99.50% | 8 |
 
 ### `_Unknown/func_002F5148`
 
@@ -4738,7 +4738,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_002F5148(tInstanceRecord*)` | Matching | 92.79% | 56 |
+| `getInstanceLights(tInstanceRecord*)` | Matching | 92.79% | 56 |
 
 ### `_Unknown/func_002F6B88`
 
@@ -4754,7 +4754,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_002F7A50()` | Matching | 75.00% | 16 |
+| `getIdentityMatrix()` | Matching | 75.00% | 16 |
 
 ### `_Unknown/func_002F7A60`
 
@@ -5114,7 +5114,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_00314D60(void const *, void const *)` | Matching | 99.93% | 56 |
+| `compareAnimSlots(void const *, void const *)` | Matching | 99.93% | 56 |
 
 ### `_Unknown/func_00315A20`
 
@@ -5162,7 +5162,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_00317B50(t4Vector *, t4Vector *, t4Vector *, t4Vector *)` | Matching | 100.00% | 248 |
+| `setPlaneFacing(t4Vector *, t4Vector *, t4Vector *, t4Vector *)` | Matching | 100.00% | 248 |
 
 ### `_Unknown/func_00317C48`
 
@@ -5226,7 +5226,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `tUnknownIopLoader::func_00319610` | Matching | 100.00% | 80 |
+| `tUnknownIopLoader::init` | Matching | 100.00% | 80 |
 
 ### `_Unknown/func_00319660`
 
@@ -5234,7 +5234,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `tUnknownIopLoader::func_00319660(char *)` | Matching | 90.00% | 48 |
+| `tUnknownIopLoader::getModuleFolder(char *)` | Matching | 90.00% | 48 |
 
 ### `_Unknown/func_00319D08`
 
@@ -5290,7 +5290,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `tUnknownVu0State::func_0031A308` | Matching | 97.83% | 184 |
+| `tUnknownVu0State::save` | Matching | 97.83% | 184 |
 
 ### `_Unknown/func_0031A3C0`
 
@@ -5298,7 +5298,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `tUnknownVu0State::func_0031A3C0` | Matching | 98.08% | 208 |
+| `tUnknownVu0State::restore` | Matching | 98.08% | 208 |
 
 ### `_Unknown/func_0031A490`
 
@@ -5330,7 +5330,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_0031B008(const char*, int, char**)` | Matching | 99.97% | 128 |
+| `loadExec(const char*, int, char**)` | Matching | 99.97% | 128 |
 
 ### `_Unknown/func_003200E0`
 
@@ -5626,7 +5626,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_003718E8()` | Matching | 95.45% | 88 |
+| `waitGifDma()` | Matching | 95.45% | 88 |
 
 ### `_Unknown/func_00371940`
 
@@ -5634,7 +5634,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_00371940(void*, int, int)` | Matching | 98.57% | 280 |
+| `sendGifDma(void*, int, int)` | Matching | 98.57% | 280 |
 
 ### `_Unknown/func_00371A58`
 
@@ -5642,7 +5642,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_00371A58(unsigned int, int, int)` | Matching | 98.28% | 232 |
+| `sendVif0Dma(unsigned int, int, int)` | Matching | 98.28% | 232 |
 
 ### `_Unknown/func_00371B40`
 
@@ -5666,7 +5666,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_00371D10(void *, void *, int, int)` | Matching | 98.00% | 200 |
+| `dmaToScratchpad(void *, void *, int, int)` | Matching | 98.00% | 200 |
 
 ### `_Unknown/func_00371DD8`
 
@@ -5674,7 +5674,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_00371DD8(void *, void *, int, int)` | Matching | 98.00% | 200 |
+| `dmaFromScratchpad(void *, void *, int, int)` | Matching | 98.00% | 200 |
 
 ### `_Unknown/func_00372B20`
 
@@ -5738,7 +5738,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_0038F7B0()` | Matching | 94.44% | 72 |
+| `waitToScratchpad()` | Matching | 94.44% | 72 |
 
 ### `_Unknown/func_0038F820`
 
@@ -5834,7 +5834,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `tUnknownVu0Patch::func_00391418(t4Matrix const *)` | Matching | 96.15% | 104 |
+| `tUnknownVu0Patch::LoadBasis(t4Matrix const *)` | Matching | 96.15% | 104 |
 
 ### `_Unknown/func_00391480`
 
@@ -5842,7 +5842,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `tUnknownVu0Patch::func_00391480(t4Vector *)` | Matching | 100.00% | 120 |
+| `tUnknownVu0Patch::ReadResults(t4Vector *)` | Matching | 100.00% | 120 |
 
 ### `_Unknown/func_003914F8`
 
@@ -5850,7 +5850,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `tUnknownVu0Patch::func_003914F8` | Matching | 75.00% | 16 |
+| `tUnknownVu0Patch::GetVi1` | Matching | 75.00% | 16 |
 
 ### `_Unknown/func_00392DF0`
 
@@ -5858,7 +5858,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_00392DF0(float*)` | Matching | 96.39% | 112 |
+| `buildSinTable(float*)` | Matching | 96.39% | 112 |
 
 ### `_Unknown/func_00392E60`
 
@@ -5954,7 +5954,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `cPS2TexMan::func_00396128` | Matching | 100.00% | 56 |
+| `cPS2TexMan::ResetActiveTextures` | Matching | 100.00% | 56 |
 
 ### `_Unknown/func_00396160`
 
@@ -6226,7 +6226,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_003A6038(cUIScrollBar*, char*)` | Matching | 100.00% | 80 |
+| `setUpHighlight(cUIScrollBar*, char*)` | Matching | 100.00% | 80 |
 
 ### `_Unknown/func_003A6088`
 
@@ -6234,7 +6234,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_003A6088(cUIScrollBar*, char*)` | Matching | 100.00% | 80 |
+| `setDownHighlight(cUIScrollBar*, char*)` | Matching | 100.00% | 80 |
 
 ### `_Unknown/func_003A60D8`
 
@@ -6298,7 +6298,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_003AD188()` | Matching | 74.75% | 16 |
+| `getGame()` | Matching | 74.75% | 16 |
 
 ### `_Unknown/func_003AD198`
 
@@ -6306,7 +6306,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_003AD198()` | Matching | 99.75% | 16 |
+| `getOcclusionMan()` | Matching | 99.75% | 16 |
 
 ### `_Unknown/func_003AD250`
 
@@ -6525,14 +6525,14 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `tUnknownIopLoader::func_00319690(char *, char const *)` | Matching | 100.00% | 136 |
-| `tUnknownIopLoader::func_00319718(char const *, int, int, char const *)` | Matching | 100.00% | 120 |
+| `tUnknownIopLoader::getModulePath(char *, char const *)` | Matching | 100.00% | 136 |
+| `tUnknownIopLoader::loadModule(char const *, int, int, char const *)` | Matching | 100.00% | 120 |
 | `func_003198A0` | Matching | 100.00% | 112 |
 | `func_00319820` | Matching | 99.69% | 128 |
 | `tUnknownIopLoader::func_00319930` | Matching | 99.40% | 160 |
-| `tUnknownIopLoader::func_003197D0` | Matching | 99.08% | 48 |
-| `tUnknownIopLoader::func_00319790(int)` | Matching | 93.75% | 64 |
-| `tUnknownIopLoader::func_00319800` | Matching | 87.50% | 32 |
+| `tUnknownIopLoader::loadMsifRpc` | Matching | 99.08% | 48 |
+| `tUnknownIopLoader::unloadModule(int)` | Matching | 93.75% | 64 |
+| `tUnknownIopLoader::exitMsifRpc` | Matching | 87.50% | 32 |
 | `func_00319910(int)` | Matching | 87.50% | 32 |
 
 ### `_Unknown/tUnknownSetupReadyEvent`
@@ -8336,7 +8336,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `SNDPLATFORM_set3dpos(int)` | Partial | 20.82% | 1480 |
+| `SNDPLATFORM_set3dpos(int)` | Partial | 21.48% | 1480 |
 
 ### `_UnknownLib/func_003C3EA8`
 
@@ -10248,7 +10248,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_003CFC30` | Partial | 77.89% | 3816 |
+| `func_003CFC30` | Partial | 95.78% | 3816 |
 
 ### `_UnknownLib/func_003D0B18`
 
@@ -11432,7 +11432,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_003EF210` | Partial | 80.08% | 1008 |
+| `LobbyMSort` | Partial | 80.08% | 1008 |
 
 ### `_UnknownLib/func_003EFC68`
 
@@ -12808,7 +12808,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cAnimModel::setModelPartVariant(int, int)` | Matching | 97.06% | 136 |
 | `cAnimModel::getFrameRoot(tAnimBlendFrame const &, int)` | Partial | 96.84% | 1496 |
 | `cAnimModel::buildSkelMatrices` | Matching | 96.15% | 104 |
-| `cAnimModel::func_0030EB60` | Matching | 95.83% | 96 |
+| `cAnimModel::disableAllParts` | Matching | 95.83% | 96 |
 | `cAnimModel::isPartEnabled(int, int) const` | Matching | 95.45% | 88 |
 | `cAnimModel::addAnimMinPart(int)` | Matching | 92.86% | 56 |
 | `cAnimModel::setScale(float, float)` | Matching | 91.67% | 48 |
@@ -12877,7 +12877,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `cGameAnimMap::setMap(unsigned int, tAnimID)` | Matching | 100.00% | 64 |
 | `cGameAnimMap::addSource(int, cAdfDataSource *)` | Matching | 100.00% | 184 |
-| `cGameAnimMap::func_00315070(tAnimID)` | Matching | 100.00% | 64 |
+| `cGameAnimMap::getAnimName(tAnimID)` | Matching | 100.00% | 64 |
 | `cGameAnimMap::testResolve` | Matching | 100.00% | 8 |
 | `cRiderAnimBase::getFrameRateFactor(void) const` | Matching | 100.00% | 8 |
 | `cRiderAnimBase::getGraftingMask(void) const` | Matching | 100.00% | 8 |
@@ -13781,7 +13781,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cBXString::find(char const *, int) const` | Matching | 100.00% | 64 |
 | `cBXString::makeUpper` | Matching | 100.00% | 104 |
 | `cBXString::makeLower` | Matching | 100.00% | 104 |
-| `cBXString::replace(char, char)` | Matching | 100.00% | 112 |
+| `cBXString::substitute(char, char)` | Matching | 100.00% | 112 |
 | `cBXString::allocCopy(cBXString &, int, int, int) const` | Matching | 99.97% | 120 |
 | `cBXString::cBXString(char const *)` | Matching | 99.97% | 120 |
 | `cBXString::cBXString(cBXString const &)` | Matching | 99.95% | 88 |
@@ -13877,7 +13877,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cDynamicMemMan::cDynamicMemMan(void)` | Matching | 100.00% | 24 |
 | `cDynamicMemMan::dlmorecore(long)` | Matching | 100.00% | 96 |
 | `cDynamicMemMan::dlmalloc(unsigned int)` | Matching | 99.70% | 1352 |
-| `cDynamicMemMan::iCOMALLOc(unsigned int, unsigned int *, int, void **)` | Matching | 99.32% | 592 |
+| `cDynamicMemMan::iALLOc(unsigned int, unsigned int *, int, void **)` | Matching | 99.32% | 592 |
 | `cDynamicMemMan::dlmemalign(unsigned int, unsigned int)` | Matching | 99.26% | 544 |
 | `cDynamicMemMan::dlmallinfo` | Matching | 99.23% | 520 |
 | `cDynamicMemMan::sYSTRIm(unsigned int, malloc_state *)` | Matching | 98.75% | 320 |
@@ -15656,7 +15656,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFEStateCheatCharSelect::onWidgetMenu(cUIMenu *, unsigned int, unsigned int)` | Matching | 100.00% | 104 |
 | `cFEStateCheatCharSelect::updateCharWidgets` | Matching | 100.00% | 80 |
 | `cFEStateCharSetup::onDestroyScreen` | Matching | 100.00% | 48 |
-| `setSizeToTexture(cUIThing*, const cTextureElement*, float)` | Matching | 100.00% | 216 |
+| `SetButtonSize(cUIThing*, const cTextureElement*, float)` | Matching | 100.00% | 216 |
 | `cFEStateCharSelect::updateCharacter3DPos` | Matching | 99.99% | 816 |
 | `cFEStateCharSetup::updateCharacter3DPos` | Matching | 99.98% | 784 |
 | `cFEStateUberTrick::onUpdate` | Matching | 99.98% | 736 |
@@ -17180,7 +17180,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cOVTemplate_Dialog::onWidgetEvent(cUIThing *, unsigned int)` | Matching | 99.75% | 1600 |
 | `cOVState::onCreateScreen` | Matching | 99.75% | 176 |
 | `cOVState_QUIT::onUpdate` | Matching | 99.71% | 152 |
-| `cOVState::func_0020A4E0` | Matching | 99.59% | 456 |
+| `cOVState::onUpdate_HandleIncomingChat` | Matching | 99.59% | 456 |
 | `cOVState_REPLAY::onWidgetCreate(cUIThing *)` | Matching | 99.45% | 224 |
 | `cOVStateManager::replayOverlayActive` | Matching | 99.39% | 72 |
 | `cOVStateManager::pauseOverlayActive` | Matching | 99.39% | 72 |
@@ -17377,8 +17377,8 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cAppMan::getFrameRate` | Matching | 0.00% | 8 |
 | `cAppMan::getTick` | Matching | 0.00% | 8 |
 | `cAppMan::getTimerTick` | Matching | 0.00% | 8 |
-| `cAppMan::getFrameRateLock` | Matching | 0.00% | 8 |
-| `cAppMan::setFrameRateLock(int)` | Matching | 0.00% | 8 |
+| `cAppMan::getAIUpdatesPerRender` | Matching | 0.00% | 8 |
+| `cAppMan::setAIUpdatesPerRender(int)` | Matching | 0.00% | 8 |
 | `cAppMan::getActiveModule` | Matching | 0.00% | 8 |
 | `cAppMan::wakeup` | Matching | 0.00% | 48 |
 | `cAppMan::wait` | Matching | 0.00% | 48 |
@@ -18236,7 +18236,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cKeyboardPopup::setReferEventsToParent(bool)` | Matching | 0.00% | 8 |
 | `cKeyboardPopup::getReferEventsToParent(void) const` | Matching | 0.00% | 8 |
 | `cKeyboardPopup::setCallParentsUpdate(bool)` | Matching | 0.00% | 8 |
-| `cKeyboardPopup::getAcceptText(void) const` | Matching | 0.00% | 8 |
+| `cKeyboardPopup::isAcceptText(void) const` | Matching | 0.00% | 8 |
 | `cKeyboardPopup::cursorRight` | Matching | 0.00% | 40 |
 | `cKeyboardPopup::cursorLeft` | Matching | 0.00% | 24 |
 
@@ -18255,7 +18255,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `tAttrScreen::tAttrScreen(void)` | Matching | 0.00% | 24 |
 | `cScreenKeyboard::~cScreenKeyboard(void)` | Matching | 0.00% | 32 |
 | `cScreenKeyboard::cScreenKeyboard(void)` | Matching | 0.00% | 144 |
-| `cScreenKeyboard::getHiScoreName` | Matching | 0.00% | 8 |
+| `cScreenKeyboard::getInputText` | Matching | 0.00% | 8 |
 | `cScreenKeyboard::getCurrentKey` | Matching | 0.00% | 8 |
 | `cScreenKeyboard::setIncludeNumbers(int)` | Matching | 0.00% | 8 |
 | `cScreenKeyboard::setIncludeShift(int)` | Matching | 0.00% | 8 |
@@ -18521,7 +18521,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `cFEStateCharEquip::isEquipMode` | Matching | 0.00% | 16 |
+| `cFEStateCharEquip::isInStore` | Matching | 0.00% | 16 |
 | `cFEStateCharEquip::isIconsLoaded` | Matching | 0.00% | 8 |
 | `cFEStateCharEquip::setCanSwitchEquipMode(int)` | Matching | 0.00% | 8 |
 | `cFEStateCharEquip::canSwitchEquipMode` | Matching | 0.00% | 8 |
@@ -19147,19 +19147,19 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cMCOverlayManager::isInSaveOperation` | Matching | 0.00% | 8 |
 | `cMCOverlayManager::isInDeleteOperation` | Matching | 0.00% | 8 |
 | `cMCOverlayManager::isInLoadOperation` | Matching | 0.00% | 32 |
-| `cMCOverlayManager::func_00244790` | Matching | 0.00% | 32 |
-| `cMCOverlayManager::func_002447B0` | Matching | 0.00% | 16 |
-| `cMCOverlayManager::func_002447C0` | Matching | 0.00% | 8 |
+| `cMCOverlayManager::isCardStatusErrorUnacknowledged` | Matching | 0.00% | 32 |
+| `cMCOverlayManager::isCardStatusError` | Matching | 0.00% | 16 |
+| `cMCOverlayManager::getCardStatus` | Matching | 0.00% | 8 |
 | `cMCOverlayManager::forceCardStatusAck` | Matching | 0.00% | 16 |
 | `cMCOverlayManager::func_002447D8` | Matching | 0.00% | 24 |
 | `cMCOverlayManager::setNewFileName(unsigned short const *)` | Matching | 0.00% | 32 |
 | `cMCOverlayManager::setNewFileName(char const *)` | Matching | 0.00% | 32 |
 | `cMCOverlayManager::getNewFileName` | Matching | 0.00% | 8 |
 | `cMCOverlayManager::PollForFullCard(bool)` | Matching | 0.00% | 8 |
-| `cMCOverlayManager::func_00244840(bool)` | Matching | 0.00% | 8 |
-| `cMCOverlayManager::func_00244848(bool)` | Matching | 0.00% | 8 |
-| `cMCOverlayManager::func_00244850(bool)` | Matching | 0.00% | 8 |
-| `cMCOverlayManager::func_00244858(bool)` | Matching | 0.00% | 8 |
+| `cMCOverlayManager::PollForUnformatted(bool)` | Matching | 0.00% | 8 |
+| `cMCOverlayManager::PollForNoCard(bool)` | Matching | 0.00% | 8 |
+| `cMCOverlayManager::ShowCardChangeNotify(bool)` | Matching | 0.00% | 8 |
+| `cMCOverlayManager::RetryToInit(bool)` | Matching | 0.00% | 8 |
 | `cMCOverlayManager::CallbackMemcard` | Matching | 0.00% | 8 |
 | `cMCOverlayManager::CallbackFalse` | Matching | 0.00% | 8 |
 | `cMCOverlayManager::CallbackTrue` | Matching | 0.00% | 8 |
@@ -19585,7 +19585,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `invoke__Q28LobbyMant12LobbyFunctor1PM8LobbyManFP8LobbyManP12LobbyApiMsgT_v0_m1_46onQuickMatchResponse__8LobbyManP12LobbyApiMsgTP12LobbyApiRefTP12LobbyApiMsgTPv` | Matching | 0.00% | 40 |
 | `invoke__Q28LobbyMant12LobbyFunctor1PM8LobbyManFP8LobbyManP12LobbyApiMsgT_v0_m1_45onchallengeresponse__8LobbyManP12LobbyApiMsgTP12LobbyApiRefTP12LobbyApiMsgTPv` | Matching | 0.00% | 40 |
 | `invoke__Q28LobbyMant12LobbyFunctor1PM8LobbyManFP8LobbyManP12LobbyApiMsgT_v0_m1_49onresultsreportresponse__8LobbyManP12LobbyApiMsgTP12LobbyApiRefTP12LobbyApiMsgTPv` | Matching | 0.00% | 40 |
-| `invoke__Q28LobbyMant12LobbyFunctor1PM8LobbyManFP8LobbyManP12LobbyApiMsgT_v0_m1_39func_0025F8A0__8LobbyManP12LobbyApiMsgTP12LobbyApiRefTP12LobbyApiMsgTPv` | Matching | 0.00% | 40 |
+| `invoke__Q28LobbyMant12LobbyFunctor1PM8LobbyManFP8LobbyManP12LobbyApiMsgT_v0_m1_43onchallengestatus__8LobbyManP12LobbyApiMsgTP12LobbyApiRefTP12LobbyApiMsgTPv` | Matching | 0.00% | 40 |
 | `invoke__Q28LobbyMant12LobbyFunctor1PM8LobbyManFP8LobbyManP12LobbyApiMsgT_v0_m1_39func_0025FC20__8LobbyManP12LobbyApiMsgTP12LobbyApiRefTP12LobbyApiMsgTPv` | Matching | 0.00% | 40 |
 | `invoke__Q28LobbyMant12LobbyFunctor1PM8LobbyManFP8LobbyManP12LobbyApiMsgT_v0_m1_39func_00260C68__8LobbyManP12LobbyApiMsgTP12LobbyApiRefTP12LobbyApiMsgTPv` | Matching | 0.00% | 40 |
 | `invoke__Q28BuddyMant12BuddyFunctor1PM8BuddyManFP8BuddyManP12BuddyApiMsgT_v0_m1_35onconnect__8BuddyManP12BuddyApiMsgTP12BuddyApiRefTP12BuddyApiMsgTPv` | Matching | 0.00% | 40 |
@@ -19705,7 +19705,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cCharMenuItem::setChar(char *)` | Matching | 0.00% | 8 |
 | `cCharMenuItem::setCaption(char const *)` | Matching | 0.00% | 8 |
 | `cIntMenuItem::~cIntMenuItem(void)` | Matching | 0.00% | 32 |
-| `cIntMenuItem::setInt(int *)` | Matching | 0.00% | 8 |
+| `cIntMenuItem::setValue(int *)` | Matching | 0.00% | 8 |
 | `cIntMenuItem::setCaption(char const *)` | Matching | 0.00% | 8 |
 | `cFloatMenuItem::~cFloatMenuItem(void)` | Matching | 0.00% | 32 |
 | `cFloatMenuItem::setFloat(float *)` | Matching | 0.00% | 8 |
@@ -20072,7 +20072,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cBoostModifier::~cBoostModifier(void)` | Matching | 0.00% | 48 |
-| `cBoostModifier::getType(void) const` | Matching | 0.00% | 8 |
+| `cBoostModifier::getPhysicsType(void) const` | Matching | 0.00% | 8 |
 | `cBoostModifier::boostStart` | Matching | 0.00% | 8 |
 | `cBoostModifier::boostEnd` | Matching | 0.00% | 8 |
 
@@ -21368,7 +21368,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cUITextScroll::setSelectedColour(tARGB const &)` | Matching | 0.00% | 40 |
 | `cUITextScroll::setScrollBar(cUIScrollBar *)` | Matching | 0.00% | 8 |
 | `cUITextScroll::setLinesOffset(unsigned short)` | Matching | 0.00% | 8 |
-| `cUITextScroll::getLinesOffset(void) const` | Matching | 0.00% | 8 |
+| `cUITextScroll::getLineOffset(void) const` | Matching | 0.00% | 8 |
 | `cUITextScroll::getLineSize(void) const` | Matching | 0.00% | 8 |
 | `cUITextScroll::setSelectedIndex(unsigned short)` | Matching | 0.00% | 8 |
 | `cUITextScroll::getSelectedIndex(void) const` | Matching | 0.00% | 8 |
@@ -21858,7 +21858,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cInSeq::Pause(int)` | Matching | 90.00% | 40 |
 | `cInSeq::Resume(int)` | Matching | 90.00% | 40 |
 | `cInSeq::GetScriptDataNumEntityVariations(char const *, int)` | Matching | 90.00% | 40 |
-| `cScriptPlayerEntity::func_00274358` | Matching | 90.00% | 40 |
+| `cScriptPlayerEntity::GetNumFrames` | Matching | 90.00% | 40 |
 | `cScriptMemOp::operator delete(void *)` | Matching | 89.90% | 40 |
 | `__vn(unsigned int, cScriptHeap&)` | Matching | 87.50% | 32 |
 | `cScriptMemOp::operator delete [](void *)` | Matching | 87.50% | 32 |
@@ -21970,7 +21970,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cRiderSphereTree::operator=(cRiderSphereTree const &)` | Matching | 100.00% | 104 |
 | `cRiderSphereTree::Update` | Matching | 100.00% | 96 |
 | `cRiderSphereTree::ApplyTransform(t4Matrix const &, float)` | Matching | 100.00% | 336 |
-| `cRiderSphereTree::func_00329CE0(tBoundBox &) const` | Matching | 100.00% | 232 |
+| `cRiderSphereTree::GetBoundBox(tBoundBox &) const` | Matching | 100.00% | 232 |
 | `cRiderSphereTree::IsRiderCollision(cRiderSphereTree const &, t4Vector &, t4Vector &)` | Matching | 100.00% | 552 |
 | `cRiderSphereTree::Is2SidedTriCollision(t4Vector const &, t4Vector const &, t4Vector const &, t4Vector const &, t4Vector &, t4Vector &)` | Matching | 99.99% | 2192 |
 | `cRiderSphereTree::IsTriCollision(t4Vector const &, t4Vector const &, t4Vector const &, t4Vector const &, t4Vector &, t4Vector &)` | Matching | 99.99% | 2152 |
@@ -22390,7 +22390,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `func_00230E90()` | Matching | 100.00% | 8 |
 | `cGame::setState(int, int, bool)` | Matching | 100.00% | 40 |
 | `cGame::setPreloadState(int)` | Matching | 100.00% | 8 |
-| `cGame::func_00231280` | Matching | 100.00% | 88 |
+| `cGame::cancelPreloadingState` | Matching | 100.00% | 88 |
 | `cGame::isPreloadedStateReady` | Matching | 100.00% | 72 |
 | `cGame::doNextState` | Matching | 100.00% | 40 |
 | `cGame::restart` | Matching | 99.97% | 144 |
@@ -22706,7 +22706,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cMCOverlayManager::UpdateInitFileCheckDone` | Matching | 100.00% | 8 |
 | `cMCOverlayManager::UpdateCheckCards` | Matching | 100.00% | 736 |
 | `cMCOverlayManager::UpdateNoCardsError` | Matching | 100.00% | 128 |
-| `cMCOverlayManager::func_0023E8A0(bool)` | Matching | 100.00% | 400 |
+| `cMCOverlayManager::CheckForCard(bool)` | Matching | 100.00% | 400 |
 | `cMCOverlayManager::UpdateCardInvalid` | Matching | 100.00% | 128 |
 | `cMCOverlayManager::UpdateFormatProgress` | Matching | 100.00% | 168 |
 | `cMCOverlayManager::UpdateSaveFailed` | Matching | 100.00% | 136 |
@@ -22734,7 +22734,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cMCOverlayManager::ManagerStart` | Matching | 100.00% | 128 |
 | `cMCOverlayManager::OnHighlightNextDevice` | Matching | 100.00% | 320 |
 | `cMCOverlayManager::OnHighlightPrevFile` | Matching | 100.00% | 72 |
-| `func_00241AA0(unsigned short*, int)` | Matching | 100.00% | 32 |
+| `getProductCode(unsigned short*, int)` | Matching | 100.00% | 32 |
 | `cMCOverlayManager::getFileName(tMCFileType, unsigned short *, int)` | Matching | 100.00% | 128 |
 | `cMCOverlayManager::func_00241DC0` | Matching | 100.00% | 8 |
 | `cMCOverlayManager::GetTitleString(int, unsigned short *)` | Matching | 99.99% | 312 |
@@ -22794,7 +22794,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cMCOverlayManager::cMCOverlayManager(void)` | Partial | 92.60% | 576 |
 | `cMCOverlayManager::readClose` | Matching | 91.67% | 48 |
 | `cMCOverlayManager::ManagerLoseState` | Matching | 91.67% | 48 |
-| `cMCOverlayManager::func_0023D7A8` | Matching | 91.67% | 48 |
+| `cMCOverlayManager::isLoadCardStatusErrorUnacknowledged` | Matching | 91.67% | 48 |
 | `cMCOverlayManager::TriggerPollNoCardError` | Matching | 91.67% | 48 |
 | `cMCOverlayManager::UpdateSaveDone` | Matching | 91.67% | 48 |
 | `cMCOverlayManager::UpdateLoadDone` | Matching | 91.67% | 48 |
@@ -22806,7 +22806,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cMCOverlayManager::writeSetSize(int)` | Matching | 87.50% | 32 |
 | `cMCOverlayManager::UpdateCardUnusable` | Matching | 87.50% | 32 |
 | `cMCOverlayManager::GatherDeviceInfo` | Matching | 87.50% | 32 |
-| `cMCOverlayManager::func_002419D8(int)` | Matching | 83.33% | 24 |
+| `cMCOverlayManager::GetFreeSpace(int)` | Matching | 83.33% | 24 |
 | `cMCOverlayManager::hasManager` | Matching | 74.75% | 16 |
 | `cMCOverlayManager::isSaveInProgress` | Matching | 74.75% | 16 |
 
@@ -22852,11 +22852,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cSectionMan::unloadSection(eBESectionID)` | Matching | 97.60% | 168 |
 | `cSectionMan::preLoadMode` | Matching | 96.84% | 128 |
 | `cSectionMan::setSky(eBELocationID)` | Matching | 96.17% | 168 |
-| `cSectionMan::func_0022E118(eBELocationID)` | Matching | 96.15% | 104 |
+| `cSectionMan::gotoLocation(eBELocationID)` | Matching | 96.15% | 104 |
 | `cSectionMan::activateMode(eSectionManMode)` | Matching | 95.83% | 96 |
 | `cSectionMan::removeActiveEvent(tSectionManEvent *, tSectionManEvent *)` | Matching | 95.45% | 88 |
 | `cSectionMan::initEventPool` | Matching | 95.00% | 80 |
-| `cSectionMan::func_0022D390(eBELocationID)` | Matching | 94.44% | 72 |
+| `cSectionMan::isActive(eBELocationID)` | Matching | 94.44% | 72 |
 | `cSectionMan::cSectionMan(cGame *)` | Matching | 91.67% | 48 |
 | `cSectionMan::~cSectionMan(void)` | Matching | 90.00% | 40 |
 | `cSectionMan::loadMode(eSectionManMode)` | Matching | 90.00% | 40 |
@@ -23246,7 +23246,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cGameComm::~cGameComm(void)` | Matching | 100.00% | 344 |
-| `cGameComm::readPacket(void *, int)` | Matching | 100.00% | 40 |
+| `cGameComm::getQueuedChat(void *, int)` | Matching | 100.00% | 40 |
 | `cGameComm::gameStartGate` | Matching | 100.00% | 32 |
 | `cGameComm::sendUnplugCmd` | Matching | 100.00% | 56 |
 | `cGameComm::func_00258C00` | Matching | 100.00% | 80 |
@@ -23693,8 +23693,8 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cMeshAnimFrame::transform(t4Matrix const &)` | Matching | 98.00% | 200 |
 | `cAnimFrame::cAnimFrame(tAnimRecord const *, float)` | Matching | 96.15% | 104 |
 | `cCamAnimFrame::cCamAnimFrame(tAnimRecord const *, float)` | Matching | 94.50% | 80 |
-| `cAnimFrame::func_00351410(cBxReplayFrame *)` | Matching | 92.86% | 56 |
-| `cAnimFrame::func_00351448(cBxReplayFrame *)` | Matching | 92.86% | 56 |
+| `cAnimFrame::writeToReplayFrame(cBxReplayFrame *)` | Matching | 92.86% | 56 |
+| `cAnimFrame::readFromReplayFrame(cBxReplayFrame *)` | Matching | 92.86% | 56 |
 | `cCamAnimFrame::update(float)` | Matching | 87.50% | 32 |
 
 ### `object/meshanimnode`
@@ -23919,7 +23919,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cPhysicsModifier::update` | Matching | 100.00% | 8 |
 | `cPhysicsModifier::signal(int, float)` | Matching | 100.00% | 8 |
 | `cPhysicsModifier::isActive(void) const` | Matching | 100.00% | 8 |
-| `cPhysicsModifier::getType(void) const` | Matching | 100.00% | 8 |
+| `cPhysicsModifier::getPhysicsType(void) const` | Matching | 100.00% | 8 |
 | `cPhysicsModifier::cPhysicsModifier(void)` | Matching | 0.00% | 32 |
 | `cPhysicsModifier::~cPhysicsModifier(void)` | Matching | 0.00% | 48 |
 
@@ -24096,15 +24096,15 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `tUnknownDNASAuth::tUnknownDNASAuth(void)` | Matching | 100.00% | 40 |
 | `tUnknownDNASAuth::func_00256250` | Matching | 100.00% | 8 |
-| `tUnknownDNASAuth::func_002563A8` | Matching | 100.00% | 80 |
-| `tUnknownDNASAuth::func_00256510` | Matching | 100.00% | 208 |
-| `tUnknownDNASAuth::func_002565E0` | Matching | 100.00% | 184 |
-| `tUnknownDNASAuth::func_002562D0` | Matching | 99.78% | 216 |
-| `tUnknownDNASAuth::func_002563F8` | Matching | 99.62% | 104 |
-| `tUnknownDNASAuth::func_00256460` | Matching | 97.27% | 176 |
-| `tUnknownDNASAuth::func_00256258(int)` | Matching | 96.00% | 120 |
+| `tUnknownDNASAuth::purge` | Matching | 100.00% | 80 |
+| `tUnknownDNASAuth::decodeAuthData` | Matching | 100.00% | 208 |
+| `tUnknownDNASAuth::updateAuth` | Matching | 100.00% | 184 |
+| `tUnknownDNASAuth::start` | Matching | 99.78% | 216 |
+| `tUnknownDNASAuth::update` | Matching | 99.62% | 104 |
+| `tUnknownDNASAuth::loadAuthData` | Matching | 97.27% | 176 |
+| `tUnknownDNASAuth::loadOverlay(int)` | Matching | 96.00% | 120 |
 | `tUnknownDNASAuth::~tUnknownDNASAuth(void)` | Matching | 94.44% | 72 |
-| `tUnknownDNASAuth::func_00256228` | Matching | 90.00% | 40 |
+| `tUnknownDNASAuth::reset` | Matching | 90.00% | 40 |
 
 ### `online/lobbyman`
 
@@ -24112,187 +24112,187 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_00259210` | Matching | 100.00% | 32 |
+| `LobbyFree` | Matching | 100.00% | 32 |
 | `func_00259390()` | Matching | 100.00% | 8 |
-| `func_00259398(void *, void *, void *, void *)` | Matching | 100.00% | 32 |
-| `func_002593B8(void *, void *, void *, void *)` | Matching | 100.00% | 32 |
-| `func_002593F0(void *, void *, void *, void *)` | Matching | 100.00% | 16 |
+| `compareRoomNames(void *, void *, void *, void *)` | Matching | 100.00% | 32 |
+| `compareUserNames(void *, void *, void *, void *)` | Matching | 100.00% | 32 |
+| `compareRankValues(void *, void *, void *, void *)` | Matching | 100.00% | 16 |
 | `LobbyMan::~LobbyMan(void)` | Matching | 100.00% | 640 |
-| `LobbyMan::func_0025A6F8` | Matching | 100.00% | 56 |
-| `LobbyMan::func_0025A850` | Matching | 100.00% | 96 |
-| `LobbyMan::func_0025A8B0` | Matching | 100.00% | 152 |
-| `LobbyMan::func_0025C878` | Matching | 100.00% | 48 |
+| `LobbyMan::destroyGameUtil` | Matching | 100.00% | 56 |
+| `LobbyMan::freeRankLists` | Matching | 100.00% | 96 |
+| `LobbyMan::freeLists` | Matching | 100.00% | 152 |
+| `LobbyMan::cancelAuthentication` | Matching | 100.00% | 48 |
 | `LobbyMan::func_0025DA90` | Matching | 100.00% | 48 |
-| `LobbyMan::func_0025F120` | Matching | 100.00% | 48 |
+| `LobbyMan::getRoomCount` | Matching | 100.00% | 48 |
 | `LobbyMan::func_0025F180(int)` | Matching | 100.00% | 48 |
-| `LobbyMan::func_0025F1B0` | Matching | 100.00% | 48 |
+| `LobbyMan::getUserCount` | Matching | 100.00% | 48 |
 | `LobbyMan::func_0025F248(int)` | Matching | 100.00% | 64 |
-| `LobbyMan::func_0025F430` | Matching | 100.00% | 72 |
-| `LobbyMan::func_0025FB58(char const *, int)` | Matching | 100.00% | 40 |
+| `LobbyMan::isInRoom` | Matching | 100.00% | 72 |
+| `LobbyMan::acceptChallenge(char const *, int)` | Matching | 100.00% | 40 |
 | `LobbyMan::func_0025FC20(LobbyApiMsgT *)` | Matching | 100.00% | 8 |
-| `BuddyMan::func_00261058` | Matching | 100.00% | 24 |
-| `BuddyMan::func_002613C8` | Matching | 100.00% | 64 |
+| `BuddyMan::resetServer` | Matching | 100.00% | 24 |
+| `BuddyMan::reconnect` | Matching | 100.00% | 64 |
 | `BuddyMan::func_00261460` | Matching | 100.00% | 48 |
 | `func_002614E0()` | Matching | 100.00% | 8 |
 | `BuddyMan::onBuddySend(BuddyApiMsgT *)` | Matching | 100.00% | 8 |
-| `BuddyMan::func_00262360(char const *)` | Matching | 100.00% | 48 |
-| `BuddyMan::func_00262390(int)` | Matching | 100.00% | 32 |
-| `BuddyMan::func_002623B0(char const *)` | Matching | 100.00% | 48 |
-| `BuddyMan::func_002623E0(int)` | Matching | 100.00% | 32 |
-| `BuddyMan::func_00262438(char const *)` | Matching | 100.00% | 48 |
-| `BuddyMan::func_00262468(char const *)` | Matching | 100.00% | 144 |
-| `BuddyMan::func_00262598` | Matching | 100.00% | 48 |
-| `BuddyMan::func_00262620(int)` | Matching | 100.00% | 56 |
-| `BuddyMan::func_00262658(int)` | Matching | 100.00% | 56 |
-| `BuddyMan::func_00262A08(char const *)` | Matching | 100.00% | 48 |
-| `BuddyMan::func_00262E20(char const *)` | Matching | 100.00% | 160 |
-| `BuddyMan::func_00263128(char const *)` | Matching | 100.00% | 184 |
-| `BuddyMan::func_00263270(char const *)` | Matching | 100.00% | 152 |
-| `BuddyMan::func_00263308(int)` | Matching | 100.00% | 48 |
+| `BuddyMan::isBuddy(char const *)` | Matching | 100.00% | 48 |
+| `BuddyMan::isBuddy(int)` | Matching | 100.00% | 32 |
+| `BuddyMan::isBlocked(char const *)` | Matching | 100.00% | 48 |
+| `BuddyMan::isBlocked(int)` | Matching | 100.00% | 32 |
+| `BuddyMan::isTemporary(char const *)` | Matching | 100.00% | 48 |
+| `BuddyMan::findBuddy(char const *)` | Matching | 100.00% | 144 |
+| `BuddyMan::getRosterCount` | Matching | 100.00% | 48 |
+| `BuddyMan::getBuddy(int)` | Matching | 100.00% | 56 |
+| `BuddyMan::getBlocked(int)` | Matching | 100.00% | 56 |
+| `BuddyMan::getMessageCount(char const *)` | Matching | 100.00% | 48 |
+| `BuddyMan::findChallenger(char const *)` | Matching | 100.00% | 160 |
+| `BuddyMan::hasChallenged(char const *)` | Matching | 100.00% | 184 |
+| `BuddyMan::getChallenger(char const *)` | Matching | 100.00% | 152 |
+| `BuddyMan::getChallengerName(int)` | Matching | 100.00% | 48 |
 | `BuddyMan::func_002633C8(char const *)` | Matching | 100.00% | 48 |
 | `BuddyMan::func_00263490(char const *)` | Matching | 100.00% | 48 |
-| `func_002634C0(void *, void *, void *, void *)` | Matching | 100.00% | 64 |
-| `BuddyMan::func_00263500(cPrivateMessage const *)` | Matching | 100.00% | 168 |
-| `BuddyMan::func_002635A8(int)` | Matching | 100.00% | 136 |
-| `BuddyMan::func_00263630(int)` | Matching | 100.00% | 48 |
+| `compareBuddyNames(void *, void *, void *, void *)` | Matching | 100.00% | 64 |
+| `BuddyMan::removeMessage(cPrivateMessage const *)` | Matching | 100.00% | 168 |
+| `BuddyMan::removeMessage(int)` | Matching | 100.00% | 136 |
+| `BuddyMan::getMessage(int)` | Matching | 100.00% | 48 |
 | `cGameConnMan::cGameConnMan(void)` | Matching | 100.00% | 24 |
 | `cGameConnMan::~cGameConnMan(void)` | Matching | 100.00% | 48 |
 | `BuddyMan::func_002620D8(char const *, int, int *, tUnknownBuddy *)` | Matching | 99.99% | 424 |
-| `BuddyMan::func_00262EC0(int)` | Matching | 99.99% | 344 |
-| `BuddyMan::func_00261530` | Matching | 99.97% | 152 |
-| `func_002639E0(void*, int, bool, int, int)` | Matching | 99.85% | 456 |
-| `func_002591B8()` | Matching | 99.83% | 24 |
-| `func_002591D0()` | Matching | 99.83% | 24 |
-| `tUnknownConnMan::func_002636A8(int)` | Matching | 99.78% | 72 |
-| `LobbyMan::func_0025A650` | Matching | 99.76% | 168 |
-| `LobbyMan::func_0025F4C0(char const *, int)` | Matching | 99.76% | 360 |
-| `LobbyMan::func_0025B688` | Matching | 99.75% | 80 |
+| `BuddyMan::removeTemporary(int)` | Matching | 99.99% | 344 |
+| `BuddyMan::destroyBuddyApi` | Matching | 99.97% | 152 |
+| `openRaceConnection(void*, int, bool, int, int)` | Matching | 99.85% | 456 |
+| `getConnMan()` | Matching | 99.83% | 24 |
+| `getGameConnMan()` | Matching | 99.83% | 24 |
+| `tUnknownConnMan::connect(int)` | Matching | 99.78% | 72 |
+| `LobbyMan::createGameUtil` | Matching | 99.76% | 168 |
+| `LobbyMan::challengePlayer(char const *, int)` | Matching | 99.76% | 360 |
+| `LobbyMan::destroy` | Matching | 99.75% | 80 |
 | `BuddyMan::onconnect(BuddyApiMsgT *)` | Matching | 99.71% | 424 |
-| `BuddyMan::func_002610D0` | Matching | 99.68% | 376 |
-| `LobbyMan::func_0025BC48(LobbyApiMsgT *)` | Matching | 99.66% | 232 |
-| `BuddyMan::func_00262AF0(char const *, int, int, int, bool, bool, bool, int, bool, char const *, int, int, int, int)` | Matching | 99.62% | 816 |
-| `LobbyMan::func_0025F1E0(int, int *)` | Matching | 99.62% | 104 |
-| `BuddyMan::func_00261CD0(char const *, char const *, char const *)` | Matching | 99.59% | 552 |
-| `LobbyMan::func_0025AAE0(char const *)` | Matching | 99.58% | 96 |
-| `LobbyMan::func_0025F628(int, int)` | Matching | 99.57% | 280 |
-| `LobbyMan::func_0025AB40(char const *, char const *)` | Matching | 99.56% | 272 |
-| `LobbyMan::func_0025B6D8(int)` | Matching | 99.51% | 296 |
-| `LobbyMan::func_0025AC50` | Matching | 99.50% | 2488 |
-| `tUnknownConnMan::func_002636F0(int)` | Matching | 99.49% | 312 |
+| `BuddyMan::addMessageSenders` | Matching | 99.68% | 376 |
+| `LobbyMan::readNameOptions(LobbyApiMsgT *)` | Matching | 99.66% | 232 |
+| `BuddyMan::addChallenger(char const *, int, int, int, bool, bool, bool, int, bool, char const *, int, int, int, int)` | Matching | 99.62% | 816 |
+| `LobbyMan::getUserName(int, int *)` | Matching | 99.62% | 104 |
+| `BuddyMan::addMessage(char const *, char const *, char const *)` | Matching | 99.59% | 552 |
+| `LobbyMan::sendChat(char const *)` | Matching | 99.58% | 96 |
+| `LobbyMan::cancelChallenge(int, int)` | Matching | 99.57% | 280 |
+| `LobbyMan::addChatEvent(char const *, char const *)` | Matching | 99.56% | 272 |
+| `LobbyMan::connect(int)` | Matching | 99.51% | 296 |
+| `LobbyMan::update` | Matching | 99.50% | 2488 |
+| `tUnknownConnMan::disconnect(int)` | Matching | 99.49% | 312 |
 | `LobbyMan::onconnectionmsg(LobbyApiMsgT *)` | Matching | 99.48% | 232 |
 | `LobbyMan::onplaymsg(LobbyApiMsgT *)` | Matching | 99.47% | 1152 |
-| `LobbyMan::func_0025E6D0(char const *)` | Matching | 99.44% | 288 |
-| `LobbyMan::func_0025F858` | Matching | 99.44% | 72 |
-| `BuddyMan::func_002614E8(char const *)` | Matching | 99.44% | 72 |
-| `LobbyMan::func_0025D428(int)` | Matching | 99.41% | 272 |
+| `LobbyMan::findPlayer(char const *)` | Matching | 99.44% | 288 |
+| `LobbyMan::clearChallenge` | Matching | 99.44% | 72 |
+| `BuddyMan::createBuddyApi(char const *)` | Matching | 99.44% | 72 |
+| `LobbyMan::deletePersona(int)` | Matching | 99.41% | 272 |
 | `LobbyMan::onchatmsg(LobbyApiMsgT *)` | Matching | 99.41% | 1728 |
 | `LobbyMan::onroomselected(LobbyApiMsgT *)` | Matching | 99.39% | 392 |
 | `LobbyMan::func_00260C68(LobbyApiMsgT *)` | Matching | 99.38% | 488 |
-| `LobbyMan::func_0025DAC0(char const *, char const *, char const *)` | Matching | 99.38% | 192 |
-| `LobbyMan::func_0025C1E0(char const *)` | Matching | 99.35% | 248 |
-| `LobbyMan::func_0025C3F8(char const *)` | Matching | 99.35% | 248 |
-| `LobbyMan::func_00260E50(int)` | Matching | 99.35% | 192 |
+| `LobbyMan::createRoom(char const *, char const *, char const *)` | Matching | 99.38% | 192 |
+| `LobbyMan::requestLostAccount(char const *)` | Matching | 99.35% | 248 |
+| `LobbyMan::requestLostPassword(char const *)` | Matching | 99.35% | 248 |
+| `LobbyMan::getErrorString(int)` | Matching | 99.35% | 192 |
 | `LobbyMan::func_0025F740(int)` | Matching | 99.29% | 280 |
 | `LobbyMan::onlobbyconnect(LobbyApiMsgT *)` | Matching | 99.27% | 384 |
-| `LobbyMan::func_0025FC70(char const *, int)` | Matching | 99.27% | 224 |
+| `LobbyMan::lockChallenge(char const *, int)` | Matching | 99.27% | 224 |
 | `LobbyMan::onpersonacreated(LobbyApiMsgT *)` | Matching | 99.24% | 368 |
 | `LobbyMan::onaccountedited(LobbyApiMsgT *)` | Matching | 99.24% | 288 |
 | `LobbyMan::onlostaccountrequestsent(LobbyApiMsgT *)` | Matching | 99.24% | 288 |
 | `LobbyMan::onlostpasswordrequestsent(LobbyApiMsgT *)` | Matching | 99.24% | 288 |
-| `LobbyMan::func_0025B650` | Matching | 99.21% | 56 |
-| `cGameConnMan::func_00263CF0` | Matching | 99.20% | 832 |
+| `LobbyMan::construct` | Matching | 99.21% | 56 |
+| `cGameConnMan::update` | Matching | 99.20% | 832 |
 | `BuddyMan::func_00261EF8(char const *, int, int *)` | Matching | 99.17% | 480 |
 | `tUnknownConnMan::~tUnknownConnMan(void)` | Matching | 99.17% | 48 |
-| `LobbyMan::func_0025FA48(char const *)` | Matching | 99.12% | 136 |
-| `LobbyMan::func_0025FAD0(char const *)` | Matching | 99.12% | 136 |
-| `LobbyMan::func_0025CD50(char const *)` | Matching | 99.09% | 352 |
+| `LobbyMan::hostChallenge(char const *)` | Matching | 99.12% | 136 |
+| `LobbyMan::joinChallenge(char const *)` | Matching | 99.12% | 136 |
+| `LobbyMan::selectPersona(char const *)` | Matching | 99.09% | 352 |
 | `LobbyMan::onRanklistRetrieved(LobbyApiMsgT *)` | Matching | 99.04% | 528 |
-| `func_002591E8` | Matching | 99.00% | 40 |
-| `LobbyMan::func_0025B9C8(tUnknownNetAccount *)` | Matching | 98.94% | 640 |
-| `LobbyMan::func_0025A948` | Matching | 98.93% | 336 |
-| `LobbyMan::func_0025FD50(int, int, int, tRiderStats const *, tRiderStats const *)` | Matching | 98.81% | 3864 |
+| `LobbyAlloc` | Matching | 99.00% | 40 |
+| `LobbyMan::createAccount(tUnknownNetAccount *)` | Matching | 98.94% | 640 |
+| `LobbyMan::createLobbyApi` | Matching | 98.93% | 336 |
+| `LobbyMan::reportResults(int, int, int, tRiderStats const *, tRiderStats const *)` | Matching | 98.81% | 3864 |
 | `LobbyMan::onchallengeresponse(LobbyApiMsgT *)` | Matching | 98.80% | 800 |
-| `LobbyMan::func_0025FC28(char const *)` | Matching | 98.75% | 32 |
-| `BuddyMan::func_00261248(char const *, int, char const *, char const *, char const *)` | Matching | 98.73% | 384 |
-| `BuddyMan::func_00262690(char const *, char const *)` | Matching | 98.70% | 216 |
+| `LobbyMan::declineChallenge(char const *)` | Matching | 98.75% | 32 |
+| `BuddyMan::connect(char const *, int, char const *, char const *, char const *)` | Matching | 98.73% | 384 |
+| `BuddyMan::sendMessage(char const *, char const *)` | Matching | 98.70% | 216 |
 | `LobbyMan::onQuickMatchResponse(LobbyApiMsgT *)` | Matching | 98.66% | 688 |
-| `LobbyMan::func_0025C610` | Matching | 98.62% | 616 |
+| `LobbyMan::authenticate` | Matching | 98.62% | 616 |
 | `LobbyMan::LobbyMan(void)` | Matching | 98.58% | 344 |
-| `tUnknownConnMan::func_00263828` | Matching | 98.54% | 368 |
+| `tUnknownConnMan::update` | Matching | 98.54% | 368 |
 | `BuddyMan::func_00263018(char const *)` | Matching | 98.51% | 272 |
-| `func_00259098(void*, int, int)` | Matching | 98.38% | 256 |
-| `LobbyMan::func_0025E420(int, int, int)` | Matching | 98.36% | 368 |
+| `startLobbyRace(void*, int, int)` | Matching | 98.38% | 256 |
+| `LobbyMan::requestRankList(int, int, int)` | Matching | 98.36% | 368 |
 | `tUnknownConnMan::tUnknownConnMan(void)` | Matching | 98.33% | 24 |
 | `LobbyMan::onaccountcreated(LobbyApiMsgT *)` | Matching | 98.32% | 488 |
-| `LobbyMan::func_0025F8A0(LobbyApiMsgT *)` | Matching | 98.29% | 424 |
+| `LobbyMan::onchallengestatus(LobbyApiMsgT *)` | Matching | 98.29% | 424 |
 | `LobbyMan::func_0025EED8` | Matching | 98.26% | 344 |
 | `LobbyMan::onRoomCreated(LobbyApiMsgT *)` | Matching | 98.24% | 408 |
-| `LobbyMan::func_0025BF18(tUnknownNetAccount *)` | Matching | 98.21% | 424 |
-| `func_00263BA8(void*, int)` | Matching | 98.18% | 328 |
+| `LobbyMan::editAccount(tUnknownNetAccount *)` | Matching | 98.21% | 424 |
+| `closeRaceConnection(void*, int)` | Matching | 98.18% | 328 |
 | `LobbyMan::onPingReceived(LobbyApiMsgT *)` | Matching | 98.16% | 392 |
-| `LobbyMan::func_0025A778` | Matching | 98.15% | 216 |
-| `LobbyMan::func_0025E348(int)` | Matching | 98.15% | 216 |
-| `LobbyMan::func_0025D1B8(char const *)` | Matching | 98.06% | 288 |
+| `LobbyMan::allocLists` | Matching | 98.15% | 216 |
+| `LobbyMan::setRankList(int)` | Matching | 98.15% | 216 |
+| `LobbyMan::createPersona(char const *)` | Matching | 98.06% | 288 |
 | `LobbyMan::onpersonadeleted(LobbyApiMsgT *)` | Matching | 98.04% | 336 |
-| `BuddyMan::func_00262768(int, int, char const *, char const *, char const *)` | Matching | 98.02% | 344 |
+| `BuddyMan::setPresence(int, int, char const *, char const *, char const *)` | Matching | 98.02% | 344 |
 | `BuddyMan::onrosterupdate(BuddyApiMsgT *)` | Matching | 98.01% | 336 |
 | `LobbyMan::onPlayerFound(LobbyApiMsgT *)` | Matching | 98.00% | 320 |
 | `LobbyMan::onNewsRetrieved(LobbyApiMsgT *)` | Matching | 97.96% | 304 |
 | `LobbyMan::onpersonaselected(LobbyApiMsgT *)` | Matching | 97.89% | 304 |
 | `LobbyMan::onresultsreportresponse(LobbyApiMsgT *)` | Matching | 97.83% | 240 |
-| `BuddyMan::func_00262950(int)` | Matching | 97.83% | 184 |
+| `BuddyMan::getMessageCount(int)` | Matching | 97.83% | 184 |
 | `LobbyMan::onAbuseReportReceived(LobbyApiMsgT *)` | Matching | 97.78% | 288 |
-| `LobbyMan::func_0025F288(int, tUnknownRoomPlayer *)` | Matching | 97.50% | 176 |
-| `BuddyMan::func_002624F8(cBXString const *)` | Matching | 97.50% | 160 |
-| `LobbyMan::func_0025F388(int, int *, int *)` | Matching | 97.38% | 168 |
-| `BuddyMan::func_002631E0(cBXString const &)` | Matching | 97.22% | 144 |
+| `LobbyMan::getUserInfo(int, tUnknownRoomPlayer *)` | Matching | 97.50% | 176 |
+| `BuddyMan::findBuddy(cBXString const *)` | Matching | 97.50% | 160 |
+| `LobbyMan::getRankEntry(int, int *, int *)` | Matching | 97.38% | 168 |
+| `BuddyMan::hasChallenged(cBXString const &)` | Matching | 97.22% | 144 |
 | `BuddyMan::func_00263338(int)` | Matching | 97.22% | 144 |
-| `func_00259288(char *, int, char const *, char const *)` | Matching | 97.06% | 136 |
+| `tagFieldSetEscaped(char *, int, char const *, char const *)` | Matching | 97.06% | 136 |
 | `LobbyMan::onuserlistupdate(LobbyApiMsgT *)` | Matching | 97.05% | 176 |
 | `LobbyMan::onranklistupdate(LobbyApiMsgT *)` | Matching | 97.05% | 176 |
 | `BuddyMan::onBuddyAdd(BuddyApiMsgT *)` | Matching | 97.02% | 176 |
 | `BuddyMan::onBuddyDelete(BuddyApiMsgT *)` | Matching | 97.02% | 176 |
-| `LobbyMan::func_0025EE20(void **, int)` | Matching | 96.96% | 184 |
-| `func_00259310(char const *, char *, int, char const *)` | Matching | 96.88% | 128 |
-| `LobbyMan::func_0025D860(char const *, char const *)` | Matching | 96.84% | 152 |
-| `LobbyMan::func_0025DF00(char const *)` | Matching | 96.84% | 152 |
+| `LobbyMan::requestQuickMatch(void **, int)` | Matching | 96.96% | 184 |
+| `tagFieldGetEscaped(char const *, char *, int, char const *)` | Matching | 96.88% | 128 |
+| `LobbyMan::joinRoom(char const *, char const *)` | Matching | 96.84% | 152 |
+| `LobbyMan::reportAbuse(char const *)` | Matching | 96.84% | 152 |
 | `BuddyMan::func_002633F8(int)` | Matching | 96.84% | 152 |
-| `LobbyMan::func_0025FB80(char const *, char const *)` | Matching | 96.75% | 160 |
-| `BuddyMan::func_00260F80` | Matching | 96.71% | 136 |
-| `LobbyMan::func_0025D770(int)` | Matching | 96.67% | 144 |
-| `LobbyMan::func_0025DD68(int)` | Matching | 96.67% | 120 |
+| `LobbyMan::sendPrivateMessage(char const *, char const *)` | Matching | 96.75% | 160 |
+| `BuddyMan::construct` | Matching | 96.71% | 136 |
+| `LobbyMan::peekRoom(int)` | Matching | 96.67% | 144 |
+| `LobbyMan::pingPlayer(int)` | Matching | 96.67% | 120 |
 | `BuddyMan::func_002628C0(int)` | Matching | 96.67% | 120 |
-| `BuddyMan::func_00262A38(char const *)` | Matching | 96.67% | 120 |
-| `LobbyMan::func_00260F10` | Matching | 96.43% | 112 |
-| `BuddyMan::func_00262280` | Matching | 96.43% | 112 |
-| `BuddyMan::func_002622F0` | Matching | 96.43% | 112 |
-| `LobbyMan::func_0025E0C8(int)` | Matching | 96.07% | 112 |
-| `LobbyMan::func_0025DD08(char const *, int)` | Matching | 95.83% | 96 |
-| `BuddyMan::func_00261070` | Matching | 95.83% | 96 |
-| `func_00259400(void *, void *, void *, void *)` | Matching | 95.77% | 104 |
-| `func_00259468(void *, void *, void *, void *)` | Matching | 95.77% | 104 |
-| `LobbyMan::func_0025CFE0` | Matching | 95.77% | 104 |
-| `BuddyMan::func_00261408` | Matching | 95.45% | 88 |
-| `BuddyMan::func_002625C8(int)` | Matching | 95.45% | 88 |
-| `LobbyMan::func_0025D800(int, char const *)` | Matching | 95.42% | 96 |
-| `LobbyMan::func_0025EAA0(char const *)` | Matching | 95.42% | 96 |
-| `func_00259230(online::Event*)` | Matching | 95.41% | 88 |
-| `LobbyMan::func_0025F338` | Matching | 95.00% | 80 |
-| `BuddyMan::func_00261490` | Matching | 95.00% | 80 |
-| `BuddyMan::func_00261008` | Matching | 94.70% | 80 |
-| `LobbyMan::func_0025AA98` | Matching | 94.44% | 72 |
-| `LobbyMan::func_0025B608(int, int, char const *, void (*)(LobbyApiRefT *, LobbyApiMsgT *, void *), float)` | Matching | 94.44% | 72 |
-| `LobbyMan::func_0025B800` | Matching | 94.44% | 72 |
-| `LobbyMan::func_0025F478(int, int)` | Matching | 94.44% | 72 |
-| `LobbyMan::func_0025A730(char const *, unsigned int)` | Matching | 93.89% | 72 |
+| `BuddyMan::hasMessageFrom(char const *)` | Matching | 96.67% | 120 |
+| `LobbyMan::resetAccount` | Matching | 96.43% | 112 |
+| `BuddyMan::getBuddyCount` | Matching | 96.43% | 112 |
+| `BuddyMan::getTemporaryCount` | Matching | 96.43% | 112 |
+| `LobbyMan::requestNews(int)` | Matching | 96.07% | 112 |
+| `LobbyMan::pingPlayer(char const *, int)` | Matching | 95.83% | 96 |
+| `BuddyMan::purgeMessages` | Matching | 95.83% | 96 |
+| `compareRankStats(void *, void *, void *, void *)` | Matching | 95.77% | 104 |
+| `compareUserPing(void *, void *, void *, void *)` | Matching | 95.77% | 104 |
+| `LobbyMan::requestPersonaRecord` | Matching | 95.77% | 104 |
+| `BuddyMan::disconnect` | Matching | 95.45% | 88 |
+| `BuddyMan::getRosterEntry(int)` | Matching | 95.45% | 88 |
+| `LobbyMan::joinRoom(int, char const *)` | Matching | 95.42% | 96 |
+| `LobbyMan::requestOnlineStatus(char const *)` | Matching | 95.42% | 96 |
+| `postFEEvent(online::Event*)` | Matching | 95.41% | 88 |
+| `LobbyMan::getRankCount` | Matching | 95.00% | 80 |
+| `BuddyMan::update` | Matching | 95.00% | 80 |
+| `BuddyMan::destroy` | Matching | 94.70% | 80 |
+| `LobbyMan::destroyLobbyApi` | Matching | 94.44% | 72 |
+| `LobbyMan::sendRequest(int, int, char const *, void (*)(LobbyApiRefT *, LobbyApiMsgT *, void *), float)` | Matching | 94.44% | 72 |
+| `LobbyMan::disconnect` | Matching | 94.44% | 72 |
+| `LobbyMan::challengePlayer(int, int)` | Matching | 94.44% | 72 |
+| `LobbyMan::lookupPlayerAddress(char const *, unsigned int)` | Matching | 93.89% | 72 |
 | `BuddyMan::func_00262AB0(cBXString const &)` | Matching | 93.75% | 64 |
-| `BuddyMan::func_00262400(int)` | Matching | 92.86% | 56 |
-| `LobbyMan::func_0025F150(int)` | Matching | 91.67% | 48 |
-| `LobbyMan::func_0025CD28(int)` | Matching | 90.00% | 40 |
-| `LobbyMan::func_0025FC48` | Matching | 89.00% | 40 |
+| `BuddyMan::isTemporary(int)` | Matching | 92.86% | 56 |
+| `LobbyMan::getRoomName(int)` | Matching | 91.67% | 48 |
+| `LobbyMan::selectPersona(int)` | Matching | 90.00% | 40 |
+| `LobbyMan::abortChallenge` | Matching | 89.00% | 40 |
 | `LobbyMan::onincomingmsg(LobbyApiMsgT *)` | Matching | 87.50% | 32 |
 | `func_002593D8(void *, void *, void *)` | Matching | 83.33% | 24 |
-| `BuddyMan::func_00262938` | Matching | 83.33% | 24 |
+| `BuddyMan::getMessageCount` | Matching | 83.33% | 24 |
 | `func_00259198()` | Matching | 75.00% | 16 |
 | `func_002591A8()` | Matching | 75.00% | 16 |
 | `LobbyMan::onauthentication(LobbyApiMsgT *)` | Matching | 0.00% | 1152 |
@@ -24301,36 +24301,36 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `online/setupman`
 
-26 matching, 0 partial, 0 not started (26 total)
+25 matching, 1 partial, 0 not started (26 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `cSetupMan::func_00265140` | Matching | 100.00% | 80 |
-| `cSetupMan::func_00265700` | Matching | 100.00% | 104 |
-| `cSetupMan::func_00264E50(int, int, int)` | Matching | 99.99% | 312 |
-| `cSetupMan::func_00264BE8(void const *, int)` | Matching | 99.98% | 208 |
-| `cSetupMan::func_00264A58` | Matching | 99.98% | 200 |
-| `cSetupMan::func_00264B20` | Matching | 99.98% | 200 |
-| `cSetupMan::func_00264CB8(char const *)` | Matching | 99.93% | 56 |
-| `cSetupMan::func_00264098` | Matching | 99.80% | 40 |
-| `cSetupMan::func_00265458(int)` | Matching | 99.69% | 272 |
-| `cSetupMan::func_002642B8` | Matching | 99.60% | 1704 |
-| `cSetupMan::func_00264030(int, bool, bool)` | Matching | 99.58% | 104 |
-| `cSetupMan::func_00265768(int)` | Matching | 99.54% | 280 |
-| `cSetupMan::func_00265290(int)` | Matching | 99.53% | 264 |
-| `cSetupMan::func_00265398` | Matching | 99.35% | 192 |
+| `cSetupMan::cancelCharacter` | Matching | 100.00% | 80 |
+| `cSetupMan::sendUnready` | Matching | 100.00% | 104 |
+| `cSetupMan::sendCharacter(int, int, int)` | Matching | 99.99% | 312 |
+| `cSetupMan::sendMessage(void const *, int)` | Matching | 99.98% | 208 |
+| `cSetupMan::receivePackets` | Matching | 99.98% | 200 |
+| `cSetupMan::sendPackets` | Matching | 99.98% | 200 |
+| `cSetupMan::sendRank(char const *)` | Matching | 99.93% | 56 |
+| `cSetupMan::destroy` | Matching | 99.80% | 40 |
+| `cSetupMan::selectRow(int)` | Matching | 99.69% | 272 |
+| `cSetupMan::construct(int, bool, bool)` | Matching | 99.58% | 104 |
+| `cSetupMan::abort(int)` | Matching | 99.54% | 280 |
+| `cSetupMan::opponentConfirmed(int)` | Matching | 99.53% | 264 |
+| `cSetupMan::opponentCancelled` | Matching | 99.35% | 192 |
+| `cSetupMan::update` | Partial | 98.96% | 1704 |
 | `cSetupMan::~cSetupMan(void)` | Matching | 98.96% | 384 |
-| `cSetupMan::func_00265568(int, int)` | Matching | 98.32% | 288 |
-| `cSetupMan::func_00265018(void *)` | Matching | 98.23% | 296 |
-| `cSetupMan::func_00264D80(int, unsigned char const *)` | Matching | 98.06% | 208 |
-| `cSetupMan::func_00265190(int, unsigned char const *)` | Matching | 97.95% | 256 |
-| `cSetupMan::func_002649B0(void *, int)` | Matching | 97.62% | 168 |
-| `cSetupMan::func_00264F88(void *)` | Matching | 97.22% | 144 |
-| `cSetupMan::func_00264CF0(int)` | Matching | 97.19% | 144 |
+| `cSetupMan::setSetting(int, int)` | Matching | 98.32% | 288 |
+| `cSetupMan::confirmCharacter(void *)` | Matching | 98.23% | 296 |
+| `cSetupMan::setOpponentCharacter(int, unsigned char const *)` | Matching | 98.06% | 208 |
+| `cSetupMan::opponentSelected(int, unsigned char const *)` | Matching | 97.95% | 256 |
+| `cSetupMan::readMessage(void *, int)` | Matching | 97.62% | 168 |
+| `cSetupMan::selectCharacter(void *)` | Matching | 97.22% | 144 |
+| `cSetupMan::setMyCharacter(int)` | Matching | 97.19% | 144 |
 | `cSetupMan::cSetupMan(int, bool, bool)` | Matching | 96.67% | 120 |
-| `cSetupMan::func_00265688` | Matching | 96.67% | 120 |
-| `cSetupMan::func_00264960` | Matching | 90.83% | 48 |
-| `cSetupMan::func_00264990(tGameCommPacket *)` | Matching | 87.50% | 32 |
+| `cSetupMan::sendReady` | Matching | 96.67% | 120 |
+| `cSetupMan::allocPacket` | Matching | 90.83% | 48 |
+| `cSetupMan::freePacket(tGameCommPacket *)` | Matching | 87.50% | 32 |
 
 ### `online/sharedloginman`
 
@@ -24339,40 +24339,40 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cSharedLoginMan::cSharedLoginMan(void)` | Matching | 100.00% | 40 |
-| `cSharedLoginMan::func_00265D98` | Matching | 99.95% | 88 |
+| `cSharedLoginMan::startLoad` | Matching | 99.95% | 88 |
 | `func_002660C8(char const *, char const *, void const *, int)` | Matching | 99.94% | 128 |
-| `func_00265880()` | Matching | 99.93% | 56 |
+| `createSharedLoginMan()` | Matching | 99.93% | 56 |
 | `func_00266170(const char*, int, const void*)` | Matching | 99.92% | 104 |
 | `func_002661D8(char const *, char const *, void const *)` | Matching | 99.92% | 104 |
-| `func_00265D68(cSharedLoginMan*)` | Matching | 99.92% | 48 |
+| `sharedLoginIsAvailable(cSharedLoginMan*)` | Matching | 99.92% | 48 |
 | `func_00266240(const char*, const void*)` | Matching | 99.91% | 88 |
 | `func_002662E8(void*, int, int)` | Matching | 99.86% | 56 |
-| `func_002659E8(cSharedLoginMan*)` | Matching | 99.85% | 80 |
-| `func_002658B8()` | Matching | 99.80% | 40 |
+| `sharedLoginCheckDevice(cSharedLoginMan*)` | Matching | 99.85% | 80 |
+| `destroySharedLoginMan()` | Matching | 99.80% | 40 |
 | `func_00266148()` | Matching | 99.80% | 40 |
 | `func_00266298(void*, char*, int)` | Matching | 99.80% | 40 |
 | `func_002662C0(void*, char*, int)` | Matching | 99.80% | 40 |
 | `func_00266320()` | Matching | 99.80% | 40 |
 | `func_00266060(const void*)` | Matching | 99.75% | 64 |
 | `TibExtMemAlloc` | Matching | 99.29% | 56 |
-| `func_00265A68(cSharedLoginMan*)` | Matching | 99.16% | 584 |
+| `sharedLoginUpdate(cSharedLoginMan*)` | Matching | 99.16% | 584 |
 | `func_00266550(char*)` | Matching | 98.90% | 40 |
 | `func_00266358(int *, int *)` | Matching | 98.88% | 504 |
 | `func_00266578(int)` | Matching | 98.69% | 432 |
-| `cSharedLoginMan::func_00265950` | Matching | 95.79% | 112 |
-| `func_00265CB0(cSharedLoginMan*)` | Matching | 95.36% | 88 |
+| `cSharedLoginMan::init` | Matching | 95.79% | 112 |
+| `sharedLoginIsUnformatted(cSharedLoginMan*)` | Matching | 95.36% | 88 |
 | `func_00265F18(const char*)` | Matching | 95.00% | 80 |
 | `func_00265F68(const char*)` | Matching | 95.00% | 80 |
 | `func_00265FB8(const char*, const void*)` | Matching | 94.91% | 88 |
 | `cSharedLoginMan::~cSharedLoginMan(void)` | Matching | 94.44% | 72 |
-| `cSharedLoginMan::func_00265E80` | Matching | 94.39% | 72 |
-| `cSharedLoginMan::func_00265E40` | Matching | 93.69% | 64 |
-| `cSharedLoginMan::func_00265EC8` | Matching | 92.79% | 56 |
-| `func_00265A38(cSharedLoginMan*)` | Matching | 91.58% | 48 |
-| `func_00265D08(cSharedLoginMan*)` | Matching | 91.58% | 48 |
-| `func_00265D38(cSharedLoginMan*)` | Matching | 91.58% | 48 |
+| `cSharedLoginMan::startCreate` | Matching | 94.39% | 72 |
+| `cSharedLoginMan::startSave` | Matching | 93.69% | 64 |
+| `cSharedLoginMan::startDelete` | Matching | 92.79% | 56 |
+| `sharedLoginGetFreeSpace(cSharedLoginMan*)` | Matching | 91.58% | 48 |
+| `sharedLoginClearCardChanged(cSharedLoginMan*)` | Matching | 91.58% | 48 |
+| `sharedLoginCardChanged(cSharedLoginMan*)` | Matching | 91.58% | 48 |
 | `TibExtMemFree` | Matching | 90.00% | 40 |
-| `cSharedLoginMan::func_002659C0` | Matching | 89.90% | 40 |
+| `cSharedLoginMan::shutdown` | Matching | 89.90% | 40 |
 | `func_00266010(const void*)` | Matching | 89.90% | 40 |
 | `func_00266038(const void*)` | Matching | 89.90% | 40 |
 | `func_002660A0(const void*)` | Matching | 89.90% | 40 |
@@ -24392,8 +24392,8 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `cUsbKeyboard::clearKeys(int)` | Matching | 100.00% | 40 |
 | `func_00266BA8(void *, int, int *, int *)` | Matching | 100.00% | 248 |
-| `func_00266788()` | Matching | 99.93% | 56 |
-| `func_002667C0()` | Matching | 99.80% | 40 |
+| `createUsbKeyboard()` | Matching | 99.93% | 56 |
+| `destroyUsbKeyboard()` | Matching | 99.80% | 40 |
 | `cUsbKeyboard::func_002668E8` | Matching | 99.40% | 664 |
 | `cUsbKeyboard::cUsbKeyboard(void)` | Matching | 95.77% | 104 |
 | `cUsbKeyboard::~cUsbKeyboard(void)` | Matching | 95.45% | 88 |
@@ -24406,8 +24406,8 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cVoipMan::cVoipMan(void)` | Matching | 100.00% | 16 |
-| `func_00266CA0()` | Matching | 99.93% | 56 |
-| `func_00266CD8()` | Matching | 99.80% | 40 |
+| `createVoipMan()` | Matching | 99.93% | 56 |
+| `destroyVoipMan()` | Matching | 99.80% | 40 |
 | `cVoipMan::~cVoipMan(void)` | Matching | 94.44% | 72 |
 
 ### `path/aipath`
@@ -24540,7 +24540,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `loadfilereadcallback(int, int, void*)` | Matching | 98.33% | 240 |
 | `ASYNCFILE_init` | Matching | 98.28% | 232 |
 | `loadfilesizecallback(int, int, void*)` | Matching | 98.21% | 224 |
-| `func_003DF808(int, int, void*, int)` | Matching | 98.21% | 224 |
+| `ASYNCFILE_read(int, int, void*, int)` | Matching | 98.21% | 224 |
 | `ASYNCFILE_cancel` | Matching | 98.21% | 224 |
 | `func_003DF3C0(int, int, void*)` | Matching | 98.00% | 200 |
 | `ASYNCFILE_loadat` | Matching | 97.92% | 192 |
@@ -24909,14 +24909,14 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_0038E0A8(const t2Vector*, const t3Matrix*)` | Matching | 100.00% | 112 |
+| `transformPoint(const t2Vector*, const t3Matrix*)` | Matching | 100.00% | 112 |
 | `c2DRender::drawRect(tBxVertex *, tRect const &, tRect const &, t3Matrix const &)` | Matching | 99.99% | 480 |
-| `c2DRender::func_0038E2E8(tUnknownMenuVertex *, float const *, t3Matrix const *)` | Matching | 99.99% | 384 |
-| `c2DRender::func_0038E468(tUnknownMenuVertex *, float const *, t3Matrix const *)` | Matching | 99.99% | 384 |
+| `c2DRender::drawRect(tUnknownMenuVertex *, float const *, t3Matrix const *)` | Matching | 99.99% | 384 |
+| `c2DRender::drawRotRect(tUnknownMenuVertex *, float const *, t3Matrix const *)` | Matching | 99.99% | 384 |
 | `c2DRender::drawRotRect(tBxVertex *, tRect const &, tRect const &)` | Matching | 99.99% | 328 |
-| `c2DRender::func_0038E118(tUnknownMenuVertex *, float const *)` | Matching | 99.98% | 232 |
-| `c2DRender::func_0038E200(tUnknownMenuVertex *, float const *)` | Matching | 99.98% | 232 |
-| `c2DRender::func_0038ED90(t4Vector *, t4Vector *, float *)` | Matching | 99.98% | 232 |
+| `c2DRender::drawRect(tUnknownMenuVertex *, float const *)` | Matching | 99.98% | 232 |
+| `c2DRender::drawRotRect(tUnknownMenuVertex *, float const *)` | Matching | 99.98% | 232 |
+| `c2DRender::drawLine(t4Vector *, t4Vector *, float *)` | Matching | 99.98% | 232 |
 | `c2DRender::drawRotRect(tBxVertex *, tRect const &, tRect const &, t3Matrix const &)` | Matching | 99.16% | 480 |
 | `c2DRender::drawRect(tBxVertex *, tRect const &, tRect const &)` | Matching | 98.80% | 336 |
 | `c2DRender::drawRect(t2Vector const &, t2Vector const &, tARGB const &, float)` | Matching | 98.80% | 336 |
@@ -24927,16 +24927,16 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `tUnknownBezierCache::func_003737D0` | Matching | 100.00% | 512 |
-| `tUnknownBezierCache::func_003739D0` | Matching | 100.00% | 600 |
+| `tUnknownBezierCache::Purge` | Matching | 100.00% | 512 |
+| `tUnknownBezierCache::Reset` | Matching | 100.00% | 600 |
 | `tUnknownBezierCache::func_00373C28(t3Vector const &, float const (*)[4][4], t3Vector const &, t3Vector &)` | Matching | 100.00% | 640 |
-| `tUnknownBezierCache::func_00374180(tPatchRecord const *, t3Vector *, int)` | Matching | 100.00% | 280 |
-| `tUnknownBezierCache::func_00374298(tPatchRecord const *, t2Vector *, int)` | Matching | 100.00% | 424 |
-| `tUnknownBezierCache::func_00374440(tPatchRecord const *, t2Vector *, int)` | Matching | 100.00% | 216 |
-| `tUnknownBezierCache::func_00374518(tPatchRecord const *, t3Vector *, int)` | Matching | 100.00% | 648 |
-| `tUnknownBezierCache::func_00374B38` | Matching | 100.00% | 344 |
-| `tUnknownBezierCache::func_00372B78(int, int, int, int, int, int)` | Matching | 99.99% | 3160 |
-| `tUnknownBezierCache::func_003747A0(tPatchRecord const *, int, int, bool)` | Matching | 99.46% | 744 |
+| `tUnknownBezierCache::BuildPositions(tPatchRecord const *, t3Vector *, int)` | Matching | 100.00% | 280 |
+| `tUnknownBezierCache::BuildUVs(tPatchRecord const *, t2Vector *, int)` | Matching | 100.00% | 424 |
+| `tUnknownBezierCache::BuildLightmapUVs(tPatchRecord const *, t2Vector *, int)` | Matching | 100.00% | 216 |
+| `tUnknownBezierCache::BuildNormals(tPatchRecord const *, t3Vector *, int)` | Matching | 100.00% | 648 |
+| `tUnknownBezierCache::Age` | Matching | 100.00% | 344 |
+| `tUnknownBezierCache::Init(int, int, int, int, int, int)` | Matching | 99.99% | 3160 |
+| `tUnknownBezierCache::CachePatch(tPatchRecord const *, int, int, bool)` | Matching | 99.46% | 744 |
 | `tUnknownBezierCache::func_00373EA8(t4Vector const &, float const (*)[4][4], t4Vector const &, t3Vector &)` | Matching | 99.45% | 728 |
 | `tUnknownBezierCache::func_00374A88(int, tUnknownPatchEntry const *, int, int)` | Matching | 95.45% | 88 |
 | `tUnknownBezierCache::func_00374AE0(int, tUnknownMixedPatchEntry const *, int, int)` | Matching | 95.45% | 88 |
@@ -24960,8 +24960,8 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cPS2DeferManager::func_00364CD0(int, int, unsigned int, unsigned long **)` | Matching | 99.86% | 4464 |
 | `cPS2DeferManager::func_003645B8(t4Matrix const *)` | Matching | 99.73% | 1488 |
 | `cPS2DeferManager::func_00364360(unsigned long **)` | Matching | 99.33% | 600 |
-| `cPS2DeferManager::func_00364B88(tUnknownScissor const &)` | Matching | 98.48% | 264 |
-| `cPS2DeferManager::func_00364C90(sDrawState const &)` | Matching | 93.75% | 64 |
+| `cPS2DeferManager::SetScissor(tUnknownScissor const &)` | Matching | 98.48% | 264 |
+| `cPS2DeferManager::SetDrawState(sDrawState const &)` | Matching | 93.75% | 64 |
 
 ### `render/bxps2ds`
 
@@ -24971,19 +24971,19 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `tUnknownGSPacket::func_00362448` | Matching | 100.00% | 48 |
 | `tUnknownGSPacket::func_003625C0(int, int)` | Matching | 100.00% | 160 |
-| `tUnknownGSPacket::func_00362660(int, int, int, int)` | Matching | 100.00% | 120 |
-| `tUnknownDMAChainer::func_00362978(unsigned int, unsigned int)` | Matching | 100.00% | 64 |
-| `func_00364240(cDrawStateList const *, cTexKey)` | Matching | 100.00% | 288 |
-| `cPS2DeferManager::func_00363C20(cDrawStateList const *, int, unsigned long **)` | Matching | 100.00% | 1072 |
-| `cPS2DeferManager::func_00364050` | Matching | 99.99% | 496 |
-| `cPS2DeferManager::func_00362CC8` | Matching | 99.99% | 288 |
+| `tUnknownGSPacket::setZBuffer(int, int, int, int)` | Matching | 100.00% | 120 |
+| `tUnknownDMAChainer::append(unsigned int, unsigned int)` | Matching | 100.00% | 64 |
+| `getSortKey(cDrawStateList const *, cTexKey)` | Matching | 100.00% | 288 |
+| `cPS2DeferManager::SetupDrawState(cDrawStateList const *, int, unsigned long **)` | Matching | 100.00% | 1072 |
+| `cPS2DeferManager::RadixSortSlots` | Matching | 99.99% | 496 |
+| `cPS2DeferManager::Clear` | Matching | 99.99% | 288 |
 | `cPS2DeferManager::func_00362DE8` | Matching | 99.74% | 1704 |
-| `cPS2DeferManager::func_00363490(unsigned long **, unsigned int *, char **, char **)` | Partial | 99.73% | 1936 |
-| `cPS2DeferManager::func_003629B8` | Matching | 99.48% | 784 |
+| `cPS2DeferManager::BuildChain(unsigned long **, unsigned int *, char **, char **)` | Partial | 99.73% | 1936 |
+| `cPS2DeferManager::Init` | Matching | 99.48% | 784 |
 | `tUnknownGSPacket::func_003627A8(unsigned long *&, int)` | Matching | 99.14% | 464 |
 | `tUnknownGSPacket::func_00362478(int, int, int)` | Matching | 98.78% | 328 |
-| `tUnknownGSPacket::func_003626D8(int, int, int, int)` | Matching | 98.08% | 208 |
-| `tUnknownGSPacket::func_003623D8(int, int, int, int)` | Matching | 96.43% | 112 |
+| `tUnknownGSPacket::setTest(int, int, int, int)` | Matching | 98.08% | 208 |
+| `tUnknownGSPacket::setScissor(int, int, int, int)` | Matching | 96.43% | 112 |
 
 ### `render/bxps2intc`
 
@@ -24992,19 +24992,19 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `tUnknownPS2IntC::func_00361F90` | Matching | 100.00% | 8 |
-| `tUnknownPS2IntC::func_00361F98(int, int (*)(int), int)` | Matching | 100.00% | 112 |
-| `tUnknownPS2IntC::func_00362008(int)` | Matching | 100.00% | 80 |
-| `tUnknownPS2IntC::func_00362058(int, int (*)(int), int)` | Matching | 100.00% | 112 |
-| `func_003623A8(int)` | Matching | 100.00% | 48 |
-| `func_00362120(unsigned long*)` | Matching | 98.53% | 272 |
-| `func_00362230(const unsigned long*)` | Matching | 98.53% | 272 |
-| `tUnknownPS2IntC::func_00361EB8` | Matching | 97.06% | 136 |
-| `func_00362340(int)` | Matching | 96.15% | 104 |
-| `tUnknownPS2IntC::func_003620C8(int)` | Matching | 95.45% | 88 |
-| `tUnknownPS2IntC::func_00361E30` | Matching | 95.00% | 80 |
-| `tUnknownPS2IntC::func_00361E80` | Matching | 92.86% | 56 |
-| `tUnknownPS2IntC::func_00361F60` | Matching | 91.67% | 48 |
-| `tUnknownPS2IntC::func_00361F40` | Matching | 87.50% | 32 |
+| `tUnknownPS2IntC::addIntcHandler(int, int (*)(int), int)` | Matching | 100.00% | 112 |
+| `tUnknownPS2IntC::removeIntcHandler(int)` | Matching | 100.00% | 80 |
+| `tUnknownPS2IntC::addDmacHandler(int, int (*)(int), int)` | Matching | 100.00% | 112 |
+| `vu1IntcHandler(int)` | Matching | 100.00% | 48 |
+| `saveRegisters(unsigned long*)` | Matching | 98.53% | 272 |
+| `restoreRegisters(const unsigned long*)` | Matching | 98.53% | 272 |
+| `tUnknownPS2IntC::init` | Matching | 97.06% | 136 |
+| `vif1IntcHandler(int)` | Matching | 96.15% | 104 |
+| `tUnknownPS2IntC::removeDmacHandler(int)` | Matching | 95.45% | 88 |
+| `tUnknownPS2IntC::addHandlers` | Matching | 95.00% | 80 |
+| `tUnknownPS2IntC::removeHandlers` | Matching | 92.86% | 56 |
+| `tUnknownPS2IntC::resetCounters` | Matching | 91.67% | 48 |
+| `tUnknownPS2IntC::purge` | Matching | 87.50% | 32 |
 
 ### `render/bxps2tex`
 
@@ -25012,22 +25012,22 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `tUnknownTexMemMan::func_00365E40(int, int, tPS2TexSlot *)` | Matching | 100.00% | 296 |
-| `tUnknownTexMemMan::func_00365FE8` | Matching | 100.00% | 32 |
-| `tUnknownTexMemMan::func_00366008(int)` | Matching | 100.00% | 160 |
-| `tUnknownTexMemMan::func_003663D8(int)` | Matching | 100.00% | 368 |
+| `tUnknownTexMemMan::init(int, int, tPS2TexSlot *)` | Matching | 100.00% | 296 |
+| `tUnknownTexMemMan::newBlock` | Matching | 100.00% | 32 |
+| `tUnknownTexMemMan::unlinkBlock(int)` | Matching | 100.00% | 160 |
+| `tUnknownTexMemMan::freeBlock(int)` | Matching | 100.00% | 368 |
 | `tUnknownTexMemMan::func_003668F8(int, int, int, int)` | Matching | 100.00% | 248 |
 | `tUnknownTexMemMan::func_003669F0(int, int, int, int)` | Matching | 100.00% | 752 |
 | `tUnknownTexMemMan::func_00366CE0(int, int, int, int, bool)` | Matching | 100.00% | 248 |
-| `tUnknownTexMemMan::func_00366DD8(int)` | Matching | 100.00% | 88 |
-| `tUnknownTexMemMan::func_00366E30(int)` | Matching | 100.00% | 96 |
-| `cPS2TexMan::func_00366FE0(int)` | Matching | 100.00% | 8 |
-| `cPS2TexMan::func_00367340(int, int)` | Matching | 100.00% | 32 |
+| `tUnknownTexMemMan::findBlock(int)` | Matching | 100.00% | 88 |
+| `tUnknownTexMemMan::freeTexture(int)` | Matching | 100.00% | 96 |
+| `cPS2TexMan::SetTextureMemType(int)` | Matching | 100.00% | 8 |
+| `cPS2TexMan::InitTextureMemory(int, int)` | Matching | 100.00% | 32 |
 | `cPS2TexMan::func_003673D0` | Matching | 100.00% | 8 |
-| `cPS2TexMan::func_00367BC0(int)` | Matching | 100.00% | 272 |
+| `cPS2TexMan::RemoveTexture(int)` | Matching | 100.00% | 272 |
 | `cPS2TexMan::func_00367F18(int, tARGB const &, unsigned long *&)` | Matching | 100.00% | 544 |
 | `cPS2TexMan::func_00368138(unsigned long *&)` | Matching | 100.00% | 56 |
-| `cPS2TexMan::func_003691B0(int, int)` | Matching | 100.00% | 72 |
+| `cPS2TexMan::SetTextureFunction(int, int)` | Matching | 100.00% | 72 |
 | `cPS2TexMan::func_00368660(int, int, int, unsigned long *&, char *&)` | Matching | 99.98% | 784 |
 | `cPS2TexMan::func_00368170(int, unsigned long *&, unsigned long *&)` | Matching | 99.96% | 896 |
 | `func_003666F8()` | Matching | 99.95% | 256 |
@@ -25038,27 +25038,27 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `tUnknownTexMemMan::func_003660A8(int)` | Matching | 99.00% | 400 |
 | `cPS2TexMan::func_003684F0(int, unsigned long *&, unsigned long *&)` | Matching | 98.91% | 368 |
 | `cPS2TexMan::func_00367DB8(int, unsigned long *&)` | Matching | 98.86% | 352 |
-| `tUnknownTexMemMan::func_003662D0(int, int)` | Matching | 98.48% | 264 |
-| `tUnknownTexMemMan::func_00366618` | Matching | 98.21% | 224 |
-| `tUnknownTexMemMan::func_00366548` | Matching | 98.08% | 208 |
-| `tUnknownTexMemMan::func_00366238(int)` | Matching | 97.37% | 152 |
+| `tUnknownTexMemMan::splitBlock(int, int)` | Matching | 98.48% | 264 |
+| `tUnknownTexMemMan::freeAll` | Matching | 98.21% | 224 |
+| `tUnknownTexMemMan::freeUnlocked` | Matching | 98.08% | 208 |
+| `tUnknownTexMemMan::unlinkFree(int)` | Matching | 97.37% | 152 |
 | `cPS2TexMan::SetNewTextureData(int, char const *, unsigned int, unsigned int, unsigned int, eGMTexelFormat, eGMClutFormat, char const *, bool)` | Matching | 97.37% | 152 |
-| `cPS2TexMan::func_00369098(int)` | Matching | 97.37% | 152 |
-| `tUnknownTexMemMan::func_003667F8(int)` | Matching | 97.22% | 144 |
-| `cPS2TexMan::func_00366FE8` | Matching | 97.22% | 144 |
-| `cPS2TexMan::func_00369130(int, int, int, int, int)` | Matching | 96.88% | 128 |
+| `cPS2TexMan::EvictTexture(int)` | Matching | 97.37% | 152 |
+| `tUnknownTexMemMan::findFree(int)` | Matching | 97.22% | 144 |
+| `cPS2TexMan::Init` | Matching | 97.22% | 144 |
+| `cPS2TexMan::SetTextureFilter(int, int, int, int, int)` | Matching | 96.88% | 128 |
 | `cPS2TexMan::NewNonBindTexID` | Matching | 96.67% | 120 |
-| `tUnknownTexMemMan::func_00366888` | Matching | 96.43% | 112 |
+| `tUnknownTexMemMan::findLargestFree` | Matching | 96.43% | 112 |
 | `cPS2TexMan::InitTexInfo` | Matching | 96.43% | 112 |
-| `cPS2TexMan::func_00367360` | Matching | 96.43% | 112 |
-| `cPS2TexMan::func_00367078` | Matching | 96.15% | 104 |
+| `cPS2TexMan::Purge` | Matching | 96.43% | 112 |
+| `cPS2TexMan::FlushTextureMemory` | Matching | 96.15% | 104 |
 | `cPS2TexMan::DeleteNonBindTexID(int)` | Matching | 96.15% | 104 |
-| `cPS2TexMan::func_003673D8(int)` | Matching | 96.15% | 104 |
+| `cPS2TexMan::AllocFrameBlock(int)` | Matching | 96.15% | 104 |
 | `cPS2TexMan::NewBindTexID(int)` | Matching | 95.83% | 96 |
-| `cPS2TexMan::func_00367B60(int)` | Matching | 95.83% | 96 |
+| `cPS2TexMan::UnlockTexture(int)` | Matching | 95.83% | 96 |
 | `cPS2TexMan::DeleteBindTexID(int)` | Matching | 95.00% | 80 |
-| `tUnknownTexMemMan::func_00365F68` | Matching | 93.75% | 64 |
-| `tUnknownTexMemMan::func_00365FA8` | Matching | 93.75% | 64 |
+| `tUnknownTexMemMan::copyToScratchpad` | Matching | 93.75% | 64 |
+| `tUnknownTexMemMan::copyFromScratchpad` | Matching | 93.75% | 64 |
 | `cPS2TexMan::func_00367230` | Matching | 91.67% | 48 |
 | `cPS2TexMan::func_00367310` | Matching | 91.67% | 48 |
 
@@ -25093,9 +25093,9 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `func_003720F0(unsigned long*)` | Matching | 99.76% | 168 |
 | `func_00372348(char*, int, int, int)` | Matching | 99.00% | 440 |
 | `func_00372198(char*, int, int, int)` | Matching | 98.98% | 432 |
-| `func_00371F98(void*, int)` | Matching | 98.44% | 256 |
-| `func_00371EA0(void*, int)` | Matching | 98.39% | 248 |
-| `func_00372098(int)` | Matching | 95.45% | 88 |
+| `sendGifChain(void*, int)` | Matching | 98.44% | 256 |
+| `sendVif1Chain(void*, int)` | Matching | 98.39% | 248 |
+| `setDmaEnable(int)` | Matching | 95.45% | 88 |
 
 ### `render/font`
 
@@ -25143,17 +25143,17 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cGarbageMan::Update` | Matching | 99.90% | 168 |
 | `cGraphicsMan::cGraphicsMan(void)` | Matching | 99.59% | 992 |
 | `cGraphicsMan::RenderIndexedTriList(int, int, unsigned char const *, t3Vector const *, t2Vector const *, tARGB const *, t3Vector const &)` | Matching | 99.47% | 760 |
-| `func_00369A78(tMdfBlendedMatrix const *, tMdfBlendedMatrix const *, int, int, int)` | Matching | 99.07% | 432 |
+| `isSameBlendedMatrix(tMdfBlendedMatrix const *, tMdfBlendedMatrix const *, int, int, int)` | Matching | 99.07% | 432 |
 | `cGraphicsMan::AddBlendedMatrix(tMdfBlendedMatrix &)` | Matching | 98.92% | 408 |
 | `cGraphicsMan::RenderSpline(t4Matrix const &, tARGB const &, int)` | Matching | 98.78% | 328 |
 | `cGraphicsMan::DeformMeshMatrix(t4Matrix &)` | Matching | 98.33% | 240 |
 | `cGraphicsMan::ForceActiveDrawState(sDrawState const &)` | Matching | 96.88% | 128 |
 | `cGraphicsMan::RenderModel(tInstanceRecord const *, t4Matrix const *, t4Matrix const *, int)` | Matching | 94.44% | 72 |
-| `func_0036A3E0(unsigned short, unsigned short)` | Matching | 94.44% | 72 |
+| `interleaveBits(unsigned short, unsigned short)` | Matching | 94.44% | 72 |
 | `cGraphicsMan::ResetBlendedMatrixHistory` | Matching | 93.75% | 64 |
 | `cGraphicsMan::~cGraphicsMan(void)` | Matching | 92.79% | 56 |
 | `cGarbageMan::Purge` | Matching | 91.67% | 48 |
-| `func_0036A3B0(unsigned int)` | Matching | 91.67% | 48 |
+| `spreadBits(unsigned int)` | Matching | 91.67% | 48 |
 | `cGarbageMan::Trash` | Matching | 89.90% | 40 |
 | `cGraphicsMan::DeleteGridMesh(cGridMesh *)` | Matching | 87.50% | 32 |
 
@@ -25163,29 +25163,29 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `cIrradiance::func_00389590(cIrradiance const &, t4Vector const &, float)` | Matching | 100.00% | 144 |
+| `cIrradiance::AddScaled(cIrradiance const &, t4Vector const &, float)` | Matching | 100.00% | 144 |
 | `operator+(cIrradiance const &, cIrradiance const &)` | Matching | 100.00% | 112 |
 | `operator*(const cIrradiance&, float)` | Matching | 100.00% | 112 |
 | `cIrradiance::operator*(float)` | Matching | 100.00% | 48 |
-| `func_0038A530(t3Vector const &, t4Vector &, tLightRecord const *, float *, float *, float *)` | Matching | 100.00% | 232 |
-| `func_0038A618(t3Vector const &, t4Vector &, tLightRecord const *, float *, float *)` | Matching | 100.00% | 144 |
-| `cIrradianceDataBase::func_0038AC20(char const *)` | Matching | 100.00% | 48 |
+| `getSpotLightDir(t3Vector const &, t4Vector &, tLightRecord const *, float *, float *, float *)` | Matching | 100.00% | 232 |
+| `getPointLightDir(t3Vector const &, t4Vector &, tLightRecord const *, float *, float *)` | Matching | 100.00% | 144 |
+| `cIrradianceDataBase::Get(char const *)` | Matching | 100.00% | 48 |
 | `cIrradianceDataBase::Purge` | Matching | 100.00% | 96 |
 | `cIrradiance::func_00389C38(t4Vector const *)` | Matching | 99.97% | 128 |
-| `cIrradiance::func_0038A6A8(t4Vector const &, tLightRecord const *)` | Matching | 99.92% | 1360 |
+| `cIrradiance::AddLight(t4Vector const &, tLightRecord const *)` | Matching | 99.92% | 1360 |
 | `cIrradiance::func_00389CB8(t4Vector const *, float)` | Matching | 99.74% | 2168 |
 | `cIrradianceDataBase::Load` | Matching | 97.68% | 224 |
 | `cIrradianceDataBase::GetIDByName(char const *)` | Matching | 96.88% | 128 |
-| `cIrradiance::func_00389290(float const *)` | Matching | 96.67% | 120 |
-| `cIrradiance::func_003896C0(t4Vector const &, float)` | Matching | 96.43% | 112 |
-| `cIrradiance::func_00389660(t4Vector const &)` | Matching | 95.83% | 96 |
+| `cIrradiance::SetCoefficients(float const *)` | Matching | 96.67% | 120 |
+| `cIrradiance::Scale(t4Vector const &, float)` | Matching | 96.43% | 112 |
+| `cIrradiance::Tint(t4Vector const &)` | Matching | 95.83% | 96 |
 | `cIrradiance::func_00389620(cIrradiance const &, float)` | Matching | 93.75% | 64 |
-| `cIrradiance::func_00389520(t4Vector const &, t3Vector const &)` | Matching | 92.86% | 56 |
-| `cIrradiance::func_00389558(t3Vector const &)` | Matching | 92.86% | 56 |
+| `cIrradiance::AddDirectional(t4Vector const &, t3Vector const &)` | Matching | 92.86% | 56 |
+| `cIrradiance::AddAmbient(t3Vector const &)` | Matching | 92.86% | 56 |
 | `cIrradiance::Clear` | Matching | 91.67% | 48 |
 | `cIrradianceDataBase::Get(int)` | Matching | 90.00% | 40 |
-| `cIrradiance::func_00389840(t3Matrix const &, int, int)` | Partial | 57.06% | 1016 |
-| `cIrradiance::func_00389308(float, float, float, float, t3Vector const &)` | Partial | 54.19% | 536 |
+| `cIrradiance::Rotate(t3Matrix const &, int, int)` | Partial | 57.06% | 1016 |
+| `cIrradiance::AddDirectional(float, float, float, float, t3Vector const &)` | Partial | 54.19% | 536 |
 
 ### `render/lightman`
 
@@ -25278,20 +25278,20 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cPS2BezierMan::Purge` | Matching | 100.00% | 96 |
 | `cPS2BezierMan::func_0038D638` | Matching | 100.00% | 40 |
 | `func_0038D660()` | Matching | 100.00% | 8 |
-| `func_0038C590(const t3Vector*, const t2Vector*, int)` | Matching | 99.99% | 504 |
-| `cPS2BezierMan::func_0038CA08(tPatchRecord *)` | Matching | 99.96% | 104 |
+| `drawWireGrid(const t3Vector*, const t2Vector*, int)` | Matching | 99.99% | 504 |
+| `cPS2BezierMan::GetProjTexMask(tPatchRecord *)` | Matching | 99.96% | 104 |
 | `cPS2BezierMan::Init` | Matching | 99.93% | 456 |
 | `cPS2BezierMan::AddPatch(tPatchRecord *, unsigned char const *, int const *, bool)` | Matching | 99.93% | 56 |
-| `cPS2BezierMan::func_0038D448(int, int const *, tUnknownPatchEntry const *, int, unsigned long *&)` | Matching | 99.91% | 496 |
-| `cPS2BezierMan::func_0038D168(tUnknownBezierCacheEntry const *, tPatchRecord const *, int, int const *, tUnknownPatchEntry const *, unsigned long *&)` | Partial | 99.64% | 736 |
+| `cPS2BezierMan::DrawProjTexPasses(int, int const *, tUnknownPatchEntry const *, int, unsigned long *&)` | Matching | 99.91% | 496 |
+| `cPS2BezierMan::DrawSpecularPass(tUnknownBezierCacheEntry const *, tPatchRecord const *, int, int const *, tUnknownPatchEntry const *, unsigned long *&)` | Partial | 99.64% | 736 |
 | `cPS2BezierMan::func_0038CE20(int, tUnknownPatchEntry const *, unsigned char const *, unsigned long *&)` | Matching | 99.46% | 840 |
-| `cPS2BezierMan::func_0038D690(tPatchRecord const *, tUnknownPatchEntry const *, unsigned long *&)` | Matching | 99.42% | 728 |
-| `cPS2BezierMan::func_0038C788(int, int)` | Matching | 99.34% | 640 |
+| `cPS2BezierMan::DrawSparkles(tPatchRecord const *, tUnknownPatchEntry const *, unsigned long *&)` | Matching | 99.42% | 728 |
+| `cPS2BezierMan::BuildVifCache(int, int)` | Matching | 99.34% | 640 |
 | `cPS2BezierMan::func_0038D968(unsigned long *&)` | Matching | 99.34% | 616 |
 | `cPS2BezierMan::AddPatch(tPatchRecord *, unsigned char const *, int const *, bool, tLightMats *)` | Matching | 99.06% | 424 |
 | `cPS2BezierMan::func_0038CA70(int, int, tUnknownPatchEntry const *, unsigned long *&)` | Partial | 98.25% | 944 |
 | `cPS2BezierMan::DrawPatches` | Partial | 96.42% | 4640 |
-| `func_0038D668(float*)` | Matching | 90.00% | 40 |
+| `vuRandom(float*)` | Matching | 90.00% | 40 |
 | `cPS2BezierMan::Reset` | Matching | 87.50% | 32 |
 | `cPS2BezierMan::ClearPatches` | Matching | 83.33% | 24 |
 
@@ -25312,7 +25312,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cPS2GraphicsMan::func_0036A428(char *, int)` | Partial | 97.23% | 1592 |
 | `cPS2GraphicsMan::func_0036ABA0(int)` | Matching | 95.67% | 96 |
 | `cPS2GraphicsMan::func_0036C740(int)` | Matching | 94.65% | 80 |
-| `cPS2GraphicsMan::func_0036B158(int, int, char **)` | Partial | 71.39% | 1168 |
+| `cPS2GraphicsMan::func_0036B158(int, int, char **)` | Partial | 72.60% | 1168 |
 
 ### `render/ps2graphicsman`
 
@@ -25351,11 +25351,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cGridMesh::~cGridMesh(void)` | Matching | 100.00% | 48 |
 | `cPS2GridMesh::Update(t3Vector *)` | Matching | 100.00% | 296 |
 | `cPS2GridMesh::Update(t2Vector *)` | Matching | 100.00% | 288 |
-| `cPS2GridMesh::func_003856B8(t3Vector *, tARGB *, t2Vector *)` | Matching | 100.00% | 896 |
-| `cPS2GridMesh::func_00385A38(short *, int, t3Vector const &)` | Matching | 100.00% | 104 |
+| `cPS2GridMesh::Update(t3Vector *, tARGB *, t2Vector *)` | Matching | 100.00% | 896 |
+| `cPS2GridMesh::PackVertex(short *, int, t3Vector const &)` | Matching | 100.00% | 104 |
 | `cPS2GridMesh::Render(t4Matrix const *, tMaterialBlockRecord const *, t4Matrix *)` | Matching | 100.00% | 48 |
-| `cPS2GridMesh::func_00385EB0(int, int)` | Matching | 100.00% | 632 |
-| `func_003865D8(tUnknownGarbageNode*, tUnknownGarbageNode**)` | Matching | 100.00% | 16 |
+| `cPS2GridMesh::GetPacketSize(int, int)` | Matching | 100.00% | 632 |
+| `addGarbageNode(tUnknownGarbageNode*, tUnknownGarbageNode**)` | Matching | 100.00% | 16 |
 | `cPS2GraphicsMan::UpdateFullScreenEffects(int)` | Matching | 100.00% | 72 |
 | `cPS2GraphicsMan::SetScreenClearColour(tRGB const &)` | Matching | 100.00% | 128 |
 | `cPS2GraphicsMan::loadexecpurge` | Matching | 100.00% | 72 |
@@ -25405,9 +25405,9 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cPS2GridMesh::cPS2GridMesh(int, int, cPS2GraphicsMan *, int)` | Matching | 98.49% | 296 |
 | `cPS2GraphicsMan::LockFrameToTexture(int, bool)` | Matching | 98.48% | 264 |
 | `cPS2GraphicsMan::ShadowClearLockTexture(int, tARGB const &)` | Matching | 98.48% | 264 |
-| `cPS2GridMesh::func_00385AA0(short *, int, tARGB const &)` | Matching | 98.44% | 256 |
+| `cPS2GridMesh::PackColour(short *, int, tARGB const &)` | Matching | 98.44% | 256 |
 | `cPS2GraphicsMan::func_0037C638` | Matching | 98.28% | 232 |
-| `cLineBuilder::func_00384FD0(tUnknownLineVertex const &, t4Vector const &)` | Matching | 98.15% | 216 |
+| `cLineBuilder::AddVertex(tUnknownLineVertex const &, t4Vector const &)` | Matching | 98.15% | 216 |
 | `cPS2GraphicsMan::func_0037BC40(int, int, int, int, int)` | Matching | 98.06% | 248 |
 | `cPS2GraphicsMan::func_0037C570(tRGB const &)` | Matching | 98.00% | 200 |
 | `cPS2GraphicsMan::func_00386D10(BoardTrailInfoT const *, int, int, int, bool, float, float)` | Matching | 97.92% | 192 |
@@ -25418,14 +25418,14 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cPS2GraphicsMan::SetDisplayMode(int)` | Matching | 97.50% | 160 |
 | `cPS2GraphicsMan::func_00383770(int, int, int, int, int)` | Matching | 97.37% | 152 |
 | `cPS2GraphicsMan::Purge` | Matching | 97.22% | 144 |
-| `cLineBuilder::func_00384DC0` | Matching | 97.22% | 144 |
-| `cLineBuilder::func_003850A8(tUnknownLineVertex const &, t4Vector const &)` | Matching | 97.22% | 144 |
+| `cLineBuilder::CloseStrip` | Matching | 97.22% | 144 |
+| `cLineBuilder::BeginStrip(tUnknownLineVertex const &, t4Vector const &)` | Matching | 97.22% | 144 |
 | `cPS2GraphicsMan::GetViewportWindow` | Matching | 96.88% | 128 |
 | `cPS2GraphicsMan::RemoveScreenGrabTexture(tScreenGrabHandle &)` | Matching | 96.15% | 104 |
 | `cPS2GraphicsMan::DrawCharModel(tMdfModelHeader const *, char const *, float, bool, int)` | Partial | 95.56% | 3896 |
 | `cPS2GraphicsMan::func_003825F8` | Matching | 95.45% | 88 |
 | `cPS2GridMesh::~cPS2GridMesh(void)` | Matching | 95.45% | 88 |
-| `func_003865E8(tUnknownGarbageNode*)` | Matching | 95.45% | 88 |
+| `purgeGarbageNodes(tUnknownGarbageNode*)` | Matching | 95.45% | 88 |
 | `cPS2GraphicsMan::RenderFullScreenEffects(int)` | Matching | 95.45% | 88 |
 | `cPS2GraphicsMan::func_0037BD38(int, int)` | Matching | 95.42% | 96 |
 | `cPS2GraphicsMan::GetScreenBrightness` | Matching | 95.00% | 80 |
@@ -25434,11 +25434,12 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cPS2GraphicsMan::CreateScreenGrabTexture(tScreenGrabHandle &, unsigned int, unsigned int)` | Matching | 94.44% | 72 |
 | `cPS2GraphicsMan::func_0037DF40(t4Vector const &)` | Matching | 94.44% | 72 |
 | `cPS2GraphicsMan::GetTexel(unsigned int, float, float, eGMFilterMode)` | Partial | 94.04% | 1704 |
-| `cPS2GridMesh::func_00385BA0(short *, int, t2Vector const &)` | Matching | 93.75% | 64 |
+| `cPS2GridMesh::PackUv(short *, int, t2Vector const &)` | Matching | 93.75% | 64 |
 | `cPS2GraphicsMan::IsValidTexture(int)` | Matching | 92.86% | 56 |
 | `func_003825C0(int, void *, void *)` | Matching | 92.86% | 56 |
 | `func_00382650(int, void *, void *)` | Matching | 92.86% | 56 |
 | `cPS2GraphicsMan::SetNewTextureData(int, char const *, unsigned int, unsigned int, unsigned int, int, int, char const *, bool)` | Matching | 91.67% | 48 |
+| `cPS2GraphicsMan::RenderModel(tInstanceRecord const *, tMaterialBlockRecord const *, t4Matrix const &, float, t4Matrix const *, t4Matrix const *, int)` | Partial | 90.48% | 8520 |
 | `cPS2GraphicsMan::PlatformUploadTextures` | Matching | 90.00% | 40 |
 | `cLineBuilder::cLineBuilder(unsigned long *&)` | Matching | 90.00% | 40 |
 | `cPS2GraphicsMan::SetTextureMemType(int)` | Matching | 87.50% | 32 |
@@ -25447,10 +25448,9 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cPS2GraphicsMan::AddLockedFrameTexture(int, int, int)` | Matching | 87.50% | 32 |
 | `cPS2GraphicsMan::func_00382740(void *)` | Matching | 87.50% | 32 |
 | `cPS2GraphicsMan::update` | Matching | 87.50% | 32 |
-| `cPS2GridMesh::func_00386128(int, int, tUnknownGridStrip *, char *)` | Partial | 85.38% | 1200 |
+| `cPS2GridMesh::BuildPacket(int, int, tUnknownGridStrip *, char *)` | Partial | 85.38% | 1200 |
 | `cPS2GraphicsMan::EnumerateDisplayModes` | Partial | 83.87% | 304 |
 | `cPS2GraphicsMan::GetDisplayModeName(int)` | Matching | 83.33% | 24 |
-| `cPS2GraphicsMan::RenderModel(tInstanceRecord const *, tMaterialBlockRecord const *, t4Matrix const &, float, t4Matrix const *, t4Matrix const *, int)` | Partial | 81.83% | 8520 |
 | `cPS2GraphicsMan::func_00382730` | Matching | 75.00% | 16 |
 | `cPS2GraphicsMan::SetLensFXCallBack(void (*)(void *), void *)` | Matching | 75.00% | 16 |
 
@@ -25476,17 +25476,17 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `tUnknownScratchpadRing::func_0038F460(char *, int, int)` | Matching | 100.00% | 152 |
-| `tUnknownScratchpadRing::func_0038F598(int, int)` | Matching | 100.00% | 208 |
-| `tUnknownScratchpadRing::func_0038F6D0(char *)` | Matching | 100.00% | 56 |
+| `tUnknownScratchpadRing::GetBuffer(char *, int, int)` | Matching | 100.00% | 152 |
+| `tUnknownScratchpadRing::Flush(int, int)` | Matching | 100.00% | 208 |
+| `tUnknownScratchpadRing::GetDestEnd(char *)` | Matching | 100.00% | 56 |
 | `tUnknownScratchpadRing::func_0038F300(int)` | Matching | 99.98% | 352 |
-| `tUnknownScratchpadRing::func_0038F4F8(char *, int, int)` | Matching | 96.15% | 104 |
-| `func_0038F768()` | Matching | 94.44% | 72 |
-| `tUnknownScratchpadRing::func_0038F668(char *, int)` | Matching | 93.75% | 64 |
-| `tUnknownScratchpadRing::func_0038F560(int)` | Matching | 92.86% | 56 |
-| `func_0038F738(void*, int, int)` | Matching | 91.58% | 48 |
-| `func_0038F708(void*, int, int)` | Matching | 91.50% | 48 |
-| `tUnknownScratchpadRing::func_0038F6A8` | Matching | 90.00% | 40 |
+| `tUnknownScratchpadRing::Load(char *, int, int)` | Matching | 96.15% | 104 |
+| `waitFromScratchpad()` | Matching | 94.44% | 72 |
+| `tUnknownScratchpadRing::FlushTo(char *, int)` | Matching | 93.75% | 64 |
+| `tUnknownScratchpadRing::FlushAll(int)` | Matching | 92.86% | 56 |
+| `storeScratchpad(void*, int, int)` | Matching | 91.58% | 48 |
+| `loadScratchpad(void*, int, int)` | Matching | 91.50% | 48 |
+| `tUnknownScratchpadRing::Next` | Matching | 90.00% | 40 |
 
 ### `render/renderToggles`
 
@@ -25690,7 +25690,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cReplayCache::cReplayCache(void)` | Matching | 100.00% | 72 |
 | `cReplayCache::purge` | Matching | 100.00% | 56 |
 | `cReplayCache::reset` | Matching | 100.00% | 16 |
-| `cReplayCache::func_0026D390(unsigned int)` | Matching | 100.00% | 144 |
+| `cReplayCache::truncate(unsigned int)` | Matching | 100.00% | 144 |
 | `cReplayCache::getControlCmd(tControlCmd &)` | Matching | 100.00% | 184 |
 | `cReplayCache::updateControlCmd(tControlCmd &)` | Matching | 99.98% | 176 |
 | `cReplayCache::addControlCmd(tControlCmd const &)` | Matching | 98.21% | 224 |
@@ -26045,7 +26045,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `tNISList::GetScriptIndex(int)` | Matching | 100.00% | 144 |
 | `tNISList::GetPlayState` | Matching | 100.00% | 208 |
 | `tNISList::IsSkipAllowed` | Matching | 100.00% | 96 |
-| `tNISList::func_00277248` | Matching | 100.00% | 80 |
+| `tNISList::IsPlayingVideo` | Matching | 100.00% | 80 |
 | `tNISList::IsPausedPendingNextScript` | Matching | 100.00% | 32 |
 | `tNISList::IsInTransition` | Matching | 100.00% | 8 |
 | `tNISList::RemoveFromHead(int)` | Matching | 100.00% | 328 |
@@ -26058,17 +26058,17 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cSSXScriptEngine::Init` | Matching | 100.00% | 8 |
 | `cSSXScriptEngine::DeInit` | Matching | 100.00% | 8 |
 | `cSSXScriptEngine::DisallowNISListSkip(int)` | Matching | 100.00% | 8 |
-| `cSSXScriptEngine::func_00278E20(eNISList, int, int)` | Matching | 100.00% | 48 |
+| `cSSXScriptEngine::AddToNISListByVideoCategory(eNISList, int, int)` | Matching | 100.00% | 48 |
 | `cSSXScriptEngine::AddToNISListByScriptCategory(eNISList, eSSXScriptCategory, int, bool, int, int, int)` | Matching | 100.00% | 64 |
 | `cSSXScriptEngine::SkipNISListScripts(eNISList, int, bool)` | Matching | 100.00% | 48 |
 | `cSSXScriptEngine::ResetNISList(eNISList)` | Matching | 100.00% | 88 |
 | `cSSXScriptEngine::GetNISListPlayState(eNISList)` | Matching | 100.00% | 40 |
 | `cSSXScriptEngine::GetNISListLength(eNISList)` | Matching | 100.00% | 40 |
-| `cSSXScriptEngine::func_00279270(eNISList)` | Matching | 100.00% | 40 |
+| `cSSXScriptEngine::IsNISListNextScriptReady(eNISList)` | Matching | 100.00% | 40 |
 | `cSSXScriptEngine::func_002793F8(eNISList, bool)` | Matching | 100.00% | 48 |
-| `cSSXScriptEngine::func_00279428(eNISList)` | Matching | 100.00% | 48 |
+| `cSSXScriptEngine::PlayIdleList(eNISList)` | Matching | 100.00% | 48 |
 | `cSSXScriptEngine::RequestScriptByCategory(eSSXScriptCategory, int, int, int)` | Matching | 100.00% | 168 |
-| `cSSXScriptEngine::func_002796B8(unsigned int, int, int, int)` | Matching | 100.00% | 104 |
+| `cSSXScriptEngine::RequestScriptByHashID(unsigned int, int, int, int)` | Matching | 100.00% | 104 |
 | `cSSXScriptEngine::SelectScriptFromCategory(eSSXScriptCategory, int, int, int)` | Matching | 100.00% | 40 |
 | `cSSXScriptEngine::OnScriptDataReleased(int)` | Matching | 100.00% | 56 |
 | `cSSXScriptEngine::OnDetachData(void *, int, void *, void *)` | Matching | 100.00% | 144 |
@@ -26120,7 +26120,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cSSXScriptEngine::OnAttachData(char const *, void *, int, void *&, void *&)` | Matching | 98.19% | 288 |
 | `tNISList::TransferFromNISList(tNISList *)` | Matching | 98.15% | 216 |
 | `cSSXScriptEngine::ForcePlayUpdate(int)` | Matching | 98.00% | 200 |
-| `tNISList::func_00277100` | Matching | 97.62% | 168 |
+| `tNISList::IsPendingScriptReady` | Matching | 97.62% | 168 |
 | `cSSXScriptEngine::UpdateLoad` | Matching | 97.62% | 168 |
 | `cSSXScriptEngine::RemoveObject(int)` | Matching | 97.62% | 168 |
 | `cSSXScriptEngine::PurgeScriptBank(int)` | Matching | 97.62% | 168 |
@@ -26148,11 +26148,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cSSXScriptEngine::GetNextAvailableAsyncBankID` | Matching | 95.00% | 80 |
 | `cSSXScriptEngine::IsLoadTrackComplete` | Matching | 94.44% | 72 |
 | `cSSXScriptEngine::IsPauseMenuAllowed` | Matching | 94.44% | 72 |
-| `cSSXScriptEngine::func_00278FF8(eNISList, eNISList)` | Matching | 94.44% | 72 |
+| `cSSXScriptEngine::TransferNISList(eNISList, eNISList)` | Matching | 94.44% | 72 |
 | `cSSXScriptEngine::GetNISListState(eNISList)` | Matching | 94.44% | 72 |
 | `cSSXScriptEngine::IsActiveNISInTransition` | Matching | 94.44% | 72 |
 | `cSSXScriptEngine::IsPlayingNISListPlayer(cScriptPlayerMain *)` | Matching | 94.44% | 72 |
-| `cSSXScriptEngine::func_002794E0(eNISList)` | Matching | 94.44% | 72 |
+| `cSSXScriptEngine::GetIdleListState(eNISList)` | Matching | 94.44% | 72 |
 | `cSSXScriptEngine::OnPendingDataCancelled(int)` | Matching | 94.44% | 72 |
 | `tNISList::GetState` | Matching | 93.75% | 64 |
 | `tNISList::IsPauseMenuAllowed` | Matching | 93.75% | 64 |
@@ -26161,13 +26161,13 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cSSXScriptEngine::DetachAnchorDataTable(int)` | Matching | 93.69% | 64 |
 | `cSSXScriptEngine::ForceEndScriptsAll` | Matching | 92.86% | 56 |
 | `cSSXScriptEngine::Restart` | Matching | 91.67% | 48 |
-| `cSSXScriptEngine::func_00278DF0(int)` | Matching | 91.67% | 48 |
+| `cSSXScriptEngine::SetNISListViewIndex(int)` | Matching | 91.67% | 48 |
 | `cSSXScriptEngine::ReadyNISList(eNISList)` | Matching | 91.67% | 48 |
 | `cSSXScriptEngine::PauseNISList(eNISList, bool)` | Matching | 91.67% | 48 |
 | `cSSXScriptEngine::GetNISListScriptCategory(eNISList, int)` | Matching | 91.67% | 48 |
 | `cSSXScriptEngine::GetNISListVideoCategory(eNISList, int)` | Matching | 91.67% | 48 |
 | `cSSXScriptEngine::GetNISListScriptIndex(eNISList, int)` | Matching | 91.67% | 48 |
-| `cSSXScriptEngine::func_00279458(eNISList)` | Matching | 91.67% | 48 |
+| `cSSXScriptEngine::ResetIdleList(eNISList)` | Matching | 91.67% | 48 |
 | `cSSXScriptEngine::ReleaseScriptSetupInfo(tSSXScriptSetupInfo *)` | Matching | 90.00% | 40 |
 | `tNISList::Pause(bool)` | Matching | 87.50% | 32 |
 | `tNISList::GetLength` | Matching | 87.50% | 32 |
@@ -26262,7 +26262,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `func_003B4218` | Matching | 97.37% | 152 |
 | `func_003B4338` | Partial | 88.38% | 136 |
 | `func_003B4010` | Partial | 83.95% | 520 |
-| `func_003B3E40` | Partial | 80.94% | 464 |
+| `func_003B3E40` | Partial | 81.89% | 464 |
 | `func_003B43C0` | Partial | 73.18% | 136 |
 
 ### `shape/cmn/shpisclut`
@@ -26319,15 +26319,15 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `shape/cmn/unpackf`
 
-3 matching, 2 partial, 0 not started (5 total)
+4 matching, 1 partial, 0 not started (5 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `SHAPE_unpack` | Matching | 100.00% | 832 |
+| `decodeAlpha(unsigned int*, int, const unsigned char*, int)` | Matching | 99.46% | 744 |
 | `undxtpack(const void*, void*, int, int, int)` | Matching | 99.12% | 456 |
 | `hasAlpha(const void*, int, int)` | Matching | 97.62% | 168 |
 | `decodeRGB(unsigned int*, int, const unsigned char*)` | Partial | 89.13% | 1168 |
-| `decodeAlpha(unsigned int*, int, const unsigned char*, int)` | Partial | 83.18% | 744 |
 
 ### `sharedfileio/llsharedfileio`
 
@@ -27316,7 +27316,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `FileParser::SkipComment` | Matching | 100.00% | 88 |
 | `FileParser::FindEOL` | Matching | 100.00% | 120 |
 | `FileParser::FindSection(char const *)` | Matching | 100.00% | 112 |
-| `FileParser::func_002A7C68(char const *)` | Matching | 100.00% | 136 |
+| `FileParser::FindPartialSection(char const *)` | Matching | 100.00% | 136 |
 | `FileParser::GetString` | Matching | 100.00% | 176 |
 | `FileParser::ExpectToken(char const *)` | Matching | 100.00% | 160 |
 | `FileParser::IsEOF` | Matching | 100.00% | 104 |
@@ -27325,7 +27325,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `FileParser::SkipSpace` | Matching | 98.08% | 208 |
 | `FileParser::GetName` | Matching | 97.92% | 192 |
 | `FileParser::FileParser(char const *, int)` | Matching | 97.37% | 152 |
-| `FileParser::func_002A7A20` | Matching | 96.43% | 112 |
+| `FileParser::SkipSectionNames` | Matching | 96.43% | 112 |
 | `FileParser::AssignFloat(char const *, float *)` | Matching | 96.15% | 104 |
 | `FileParser::AssignInt(char const *, int *)` | Matching | 96.15% | 104 |
 | `FileParser::GetFloat` | Matching | 94.44% | 72 |
@@ -27433,7 +27433,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cMonitorInstance::Disable` | Matching | 100.00% | 8 |
 | `cMonitor::MONITOR_BeginMonitoring` | Matching | 100.00% | 32 |
 | `cMonitor::MONITOR_Update` | Matching | 100.00% | 32 |
-| `cMonitor::func_002ADD78(int)` | Matching | 100.00% | 40 |
+| `cMonitor::MONITOR_Destroy(int)` | Matching | 100.00% | 40 |
 | `cMonitor::MONITOR_DestroyAll` | Matching | 100.00% | 64 |
 | `cMonitor::~cMonitor(void)` | Matching | 99.78% | 296 |
 | `cMonitor::cMonitor(int, eSOUNDDEF_MODE)` | Matching | 99.75% | 256 |
@@ -27646,9 +27646,9 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cSSXAudio::RestartEvent` | Matching | 100.00% | 104 |
 | `cSSXAudio::func_002872A8` | Matching | 100.00% | 304 |
 | `cSSXAudio::SetSFXVolume(int)` | Matching | 100.00% | 152 |
-| `cSSXAudio::func_00287670` | Matching | 100.00% | 48 |
+| `cSSXAudio::GetMusicVolume` | Matching | 100.00% | 48 |
 | `cSSXAudio::GetSFXVolume` | Matching | 100.00% | 48 |
-| `cSSXAudio::func_002876D0` | Matching | 100.00% | 48 |
+| `cSSXAudio::GetCharacterVolume` | Matching | 100.00% | 48 |
 | `cSSXAudio::GetCurrSetVolume(eVolumeControl)` | Matching | 100.00% | 16 |
 | `cSSXAudio::GetCurrSetVolumePtr(eVolumeControl)` | Matching | 100.00% | 16 |
 | `cSSXAudio::GetClosestCamera(t4Vector *)` | Matching | 100.00% | 224 |
@@ -27665,7 +27665,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cSSXAudio::ResumeAudio` | Matching | 100.00% | 96 |
 | `cSSXAudio::GetCharacterLevel(cRider *)` | Matching | 100.00% | 128 |
 | `cSSXAudio::ReactToWPMixEvent(cRider *, tWPInGameData *)` | Matching | 100.00% | 112 |
-| `cSSXAudio::func_002854F8(int, char const *, int, t4Vector *, int, void *, float, int, int)` | Matching | 100.00% | 1080 |
+| `cSSXAudio::PlayPositional(int, char const *, int, t4Vector *, int, void *, float, int, int)` | Matching | 100.00% | 1080 |
 | `cSSXAudio::func_00289520(char const *)` | Matching | 99.99% | 304 |
 | `cSSXAudio::InGameInit` | Matching | 99.98% | 664 |
 | `cSSXAudio::StartEvent` | Matching | 99.97% | 128 |
@@ -27673,7 +27673,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cSSXAudio::Calc3DPos(cBankMonitorInstance const *, SNDPLAYOPTS *)` | Matching | 99.94% | 688 |
 | `cSSXAudio::Volume2Float(int)` | Matching | 99.93% | 56 |
 | `cSSXAudio::HandleUserChunk(SNDUSERDATACBINFO *)` | Matching | 99.92% | 48 |
-| `cSSXAudio::func_00289448` | Matching | 99.90% | 40 |
+| `cSSXAudio::HandleDelayMonitorTriggers` | Matching | 99.90% | 40 |
 | `SSXAUDIO_DeInit()` | Matching | 99.88% | 64 |
 | `cSSXAudio::SetCurrVolume(eVolumeControl, float)` | Matching | 99.78% | 544 |
 | `cSSXAudio::cSSXAudio(int, int, int, eSOUNDDEF_MODE)` | Matching | 99.72% | 1448 |
@@ -27686,7 +27686,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cSSXAudio::FrontEndLoad` | Matching | 99.26% | 544 |
 | `cSSXAudio::DuckVolume(unsigned int, float, float)` | Matching | 99.22% | 568 |
 | `cSSXAudio::OnFinishEvent(cRider *)` | Matching | 99.20% | 512 |
-| `cSSXAudio::func_00289400` | Matching | 99.17% | 72 |
+| `cSSXAudio::DelayMonitorTriggers` | Matching | 99.17% | 72 |
 | `cSSXAudio::ApplyRMSData` | Matching | 99.05% | 424 |
 | `cSSXAudio::Update(float, bool)` | Matching | 99.03% | 416 |
 | `cSSXAudio::InitSoundLevels(eGameAudioStates)` | Matching | 98.99% | 584 |
@@ -27702,7 +27702,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cSSXAudio::PartialRestart` | Matching | 97.60% | 168 |
 | `cSSXAudio::SetArcadeSFX(bool)` | Matching | 97.50% | 160 |
 | `cSSXAudio::GetClosestCamera(cRider const *)` | Matching | 97.50% | 160 |
-| `cSSXAudio::func_00287410(int)` | Matching | 96.67% | 120 |
+| `cSSXAudio::SetMusicVolume(int)` | Matching | 96.67% | 120 |
 | `cSSXAudio::func_00287558(bool)` | Matching | 96.67% | 120 |
 | `cSSXAudio::AttachAudioBank(tResourceID, char *)` | Matching | 96.43% | 112 |
 | `SSXAUDIO_Init(int)` | Matching | 96.23% | 120 |
@@ -27710,7 +27710,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cSSXAudio::PauseAudio` | Matching | 94.44% | 72 |
 | `cSSXAudio::MixIntToFloat(int, int)` | Matching | 93.69% | 64 |
 | `cSSXAudio::BANKMONITOR_DestroyAll` | Matching | 92.86% | 56 |
-| `cSSXAudio::func_00287520(int)` | Matching | 92.86% | 56 |
+| `cSSXAudio::SetCharacterVolume(int)` | Matching | 92.86% | 56 |
 | `cSSXAudio::GetCurrAppliedVolume(eVolumeControl, int)` | Matching | 92.86% | 56 |
 | `cSSXAudio::GetCurrAppliedVolumePtr(eVolumeControl, int)` | Matching | 92.86% | 56 |
 | `cSSXAudio::NextPreset` | Matching | 92.86% | 56 |
@@ -27770,9 +27770,9 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cSSXAudio::func_0028E510(cMonitorInstance *)` | Matching | 92.86% | 56 |
 | `cSSXAudio::func_0028F520` | Matching | 92.86% | 56 |
 | `cSSXAudio::func_0028F700` | Matching | 91.58% | 48 |
+| `cSSXAudio::func_0028F108(cRider *)` | Partial | 84.29% | 56 |
 | `cSSXAudio::func_0028DEF0(int)` | Matching | 83.33% | 24 |
 | `cSSXAudio::func_0028DF08` | Matching | 75.00% | 16 |
-| `cSSXAudio::func_0028F108(cRider *)` | Partial | 63.93% | 56 |
 
 ### `sound/ssxSFX`
 
@@ -28382,8 +28382,8 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cUIState::hideScreens` | Matching | 96.67% | 120 |
 | `cUIState::showScreens` | Matching | 96.67% | 120 |
 | `cUIState::updateScreens` | Matching | 95.00% | 80 |
-| `cUIState::func_0039E438(char)` | Matching | 92.86% | 56 |
-| `cUIState::func_0039E470(char)` | Matching | 91.67% | 48 |
+| `cUIState::setCtrlBitsByCtrlIndex(char)` | Matching | 92.86% | 56 |
+| `cUIState::clearCtrlBits(char)` | Matching | 91.67% | 48 |
 | `cUIState::onDestroyScreen` | Matching | 87.50% | 32 |
 | `cUIState::addScreen(cUIScreen *)` | Matching | 87.50% | 32 |
 
@@ -28401,7 +28401,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cUIStateStack::pushPopup(cUIState *)` | Matching | 100.00% | 144 |
 | `cUIStateStack::push(cUIState *)` | Matching | 100.00% | 192 |
 | `cUIStateStack::popToFloor` | Matching | 100.00% | 152 |
-| `cUIStateStack::func_0039F698` | Matching | 100.00% | 128 |
+| `cUIStateStack::popToState` | Matching | 100.00% | 128 |
 | `cUIStateStack::popToStateInclusive` | Matching | 100.00% | 160 |
 | `cUIStateStack::setVisibleToChain(cUIState *, bool, bool)` | Matching | 100.00% | 136 |
 | `cUIStateStack::purgeNormalStates` | Matching | 100.00% | 136 |
@@ -28415,7 +28415,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cUIStateStack::render2D` | Matching | 98.00% | 200 |
 | `cUIStateStack::findState(unsigned int)` | Matching | 97.73% | 176 |
 | `cUIStateStack::pop(int)` | Matching | 96.43% | 112 |
-| `cUIStateStack::func_0039FAE8` | Matching | 87.50% | 32 |
+| `cUIStateStack::getTopState` | Matching | 87.50% | 32 |
 
 ### `ui/uitext`
 
@@ -28428,7 +28428,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cUIText::setAsciiString(char const *)` | Matching | 100.00% | 32 |
 | `cUIText::setUnicodeString(unsigned short const *)` | Matching | 100.00% | 32 |
 | `cUIText::setUnicodeStringByID(unsigned int)` | Matching | 100.00% | 48 |
-| `cUIText::func_003A1030(t3Vector &)` | Matching | 100.00% | 192 |
+| `cUIText::getTextExtent(t3Vector &)` | Matching | 100.00% | 192 |
 | `cUIText::getNumLinesOfString` | Matching | 100.00% | 88 |
 | `cUIText::setUnicodeStringWrap(unsigned short const *)` | Matching | 99.89% | 400 |
 | `cUIText::setUnicodeStringPrivate(unsigned short const *)` | Matching | 99.75% | 336 |
@@ -28627,11 +28627,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `func_002C2688(unsigned short*, const unsigned short*)` | Matching | 100.00% | 72 |
 | `usprintf(unsigned short*, const char*, ...)` | Matching | 100.00% | 168 |
 | `sprintf(unsigned short*, const char*, ...)` | Matching | 100.00% | 168 |
-| `func_002C25F8(unsigned short*, const char*, int)` | Matching | 94.44% | 72 |
-| `func_002C2640(char*, const unsigned short*, int)` | Matching | 94.44% | 72 |
+| `strncpy(unsigned short*, const char*, int)` | Matching | 94.44% | 72 |
+| `strncpy(char*, const unsigned short*, int)` | Matching | 94.44% | 72 |
 | `sprintf(unsigned short*, const unsigned short*, ...)` | Matching | 94.44% | 72 |
 | `strcpy(unsigned short*, const char*)` | Matching | 93.75% | 64 |
-| `func_002C25B8(unsigned short*, const unsigned short*, int)` | Matching | 93.75% | 64 |
+| `strncpy(unsigned short*, const unsigned short*, int)` | Matching | 93.75% | 64 |
 | `strlen(const unsigned short*)` | Matching | 92.86% | 56 |
 | `strcpy(unsigned short*, const unsigned short*)` | Matching | 92.86% | 56 |
 
@@ -28651,7 +28651,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `cConsoleConfig::func_002C6F78(unsigned short *, int, int, int, int, eConsoleTimeFormat)` | Matching | 100.00% | 192 |
+| `cConsoleConfig::setTimeString(unsigned short *, int, int, int, int, eConsoleTimeFormat)` | Matching | 100.00% | 192 |
 | `cConsoleConfig::getTime(int &, int &, int &)` | Matching | 100.00% | 96 |
 | `cConsoleConfig::getDate(int &, int &, int &)` | Matching | 100.00% | 96 |
 | `cConsoleConfig::isLeapYear(int)` | Matching | 100.00% | 72 |
@@ -29503,7 +29503,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cWorldLightMan::~cWorldLightMan(void)` | Matching | 100.00% | 104 |
 | `cWorldLightMan::CalcLightDist(t4Vector const *, tLightRecord const *, float *, float *, float *)` | Matching | 100.00% | 208 |
 | `cWorldLightMan::cWorldLightMan(cBXNash *)` | Matching | 99.95% | 176 |
-| `cWorldLightMan::func_002F5400(tInstanceRecord *, bool)` | Matching | 99.71% | 1432 |
+| `cWorldLightMan::getRealTimeLights(tInstanceRecord *, bool)` | Matching | 99.71% | 1432 |
 | `cWorldLightMan::GetIntensity(t4Vector const &, tLightRecord const &)` | Partial | 99.48% | 1080 |
 | `cWorldLightMan::IntersectLights(t4Vector const &, cOverlapList *, tLightRecord **, int)` | Matching | 99.12% | 456 |
 | `cWorldLightMan::initLightCache` | Matching | 98.43% | 280 |
@@ -29728,14 +29728,14 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cQuadTree::getLeaf(float, float) const` | Matching | 100.00% | 208 |
 | `cQuadTree::exportTree(char **, int *, void *, float (*)(float, void *), unsigned int (*)(unsigned int, void *), unsigned short (*)(unsigned short, void *)) const` | Matching | 100.00% | 736 |
 | `cQuadTree::exportNode(tQuadTreeNode *, int &, int *, tQuadTreeNode const *) const` | Matching | 100.00% | 240 |
-| `cQuadTree::func_002C1A00(tQuadTreeNode *, unsigned short, unsigned short, int, unsigned int, void *)` | Matching | 99.45% | 728 |
-| `cQuadTree::func_002C17D0` | Matching | 98.57% | 280 |
-| `cQuadTree::func_002C1950(float, float, float, unsigned int, void *)` | Matching | 97.73% | 176 |
+| `cQuadTree::setData(tQuadTreeNode *, unsigned short, unsigned short, int, unsigned int, void *)` | Matching | 99.45% | 728 |
+| `cQuadTree::getFreeNode` | Matching | 98.57% | 280 |
+| `cQuadTree::setData(float, float, float, unsigned int, void *)` | Matching | 97.73% | 176 |
 | `cQuadTree::cQuadTree(unsigned int, void *, float, float, float)` | Matching | 97.37% | 152 |
-| `cQuadTree::func_002C18E8(unsigned short, unsigned short, unsigned short, unsigned short)` | Matching | 96.15% | 104 |
-| `tQuadTreeNode::func_002C16B8(unsigned short, unsigned short, unsigned short, unsigned short)` | Matching | 95.83% | 96 |
-| `tQuadTreeNode::func_002C16A8(unsigned int, void *)` | Matching | 75.00% | 16 |
-| `tQuadTreeNode::func_002C1718` | Matching | 75.00% | 16 |
+| `cQuadTree::setFreeNodes(unsigned short, unsigned short, unsigned short, unsigned short)` | Matching | 96.15% | 104 |
+| `tQuadTreeNode::setSubNodes(unsigned short, unsigned short, unsigned short, unsigned short)` | Matching | 95.83% | 96 |
+| `tQuadTreeNode::setLeafNode(unsigned int, void *)` | Matching | 75.00% | 16 |
+| `tQuadTreeNode::init` | Matching | 75.00% | 16 |
 
 ### `worldpainter/worldpainterlayer`
 
@@ -29873,8 +29873,8 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `tWPInGameData_ScreenTint::setDefaults` | Matching | 100.00% | 40 |
 | `tWPInGameData_Danger::setDefaults` | Matching | 100.00% | 16 |
 | `cWorldPainterQuery::lookupRegion(cWorldPainterLayer *, float, float)` | Matching | 100.00% | 72 |
-| `tWPInGameData::func_002C0AA0(int &, int const &, float)` | Matching | 100.00% | 80 |
-| `tWPInGameData::func_002C0AF0(float &, float const &, float)` | Matching | 100.00% | 64 |
+| `tWPInGameData::blend(int &, int const &, float)` | Matching | 100.00% | 80 |
+| `tWPInGameData::blend(float &, float const &, float)` | Matching | 100.00% | 64 |
 | `func_002C1458()` | Matching | 100.00% | 8 |
 | `tWPInGameData_MusicTrigger::Type` | Matching | 100.00% | 8 |
 | `tWPInGameData_MusicTrigger::Value` | Matching | 100.00% | 8 |
@@ -30161,8 +30161,8 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cWScriptMan::doOnLoseFocusScript(tInstanceRecord *)` | Matching | 100.00% | 80 |
 | `cWScriptMan::hasOnExpireScript(tInstanceRecord *) const` | Matching | 100.00% | 40 |
 | `cWScriptMan::doOnExpireScript(tInstanceRecord *)` | Matching | 100.00% | 80 |
-| `cWScriptMan::func_0030A610(tInstanceRecord *)` | Matching | 100.00% | 80 |
-| `cWScriptMan::func_0030A660(tInstanceRecord *)` | Matching | 100.00% | 40 |
+| `cWScriptMan::doOnInitScript(tInstanceRecord *)` | Matching | 100.00% | 80 |
+| `cWScriptMan::hasOnFrameUpdateScript(tInstanceRecord *)` | Matching | 100.00% | 40 |
 | `cWScriptMan::doOnFrameUpdateScript(tInstanceRecord *)` | Matching | 100.00% | 80 |
 | `cWScriptMan::gotoTask(unsigned int)` | Matching | 100.00% | 40 |
 | `cWScriptMan::advanceToTask(unsigned int)` | Matching | 100.00% | 40 |
@@ -30193,7 +30193,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cWScriptMan::doMissionCmd(unsigned int, int, int)` | Matching | 99.92% | 1072 |
 | `cWScriptMan::doOnCollideScript(tCollideInfo const *, tIntersectInfo const *, cBeing *)` | Matching | 99.92% | 528 |
 | `cWScriptMan::startLocalMission` | Matching | 99.90% | 80 |
-| `cWScriptMan::func_0030B608` | Matching | 99.90% | 80 |
+| `cWScriptMan::cancelPreviewLocalMission` | Matching | 99.90% | 80 |
 | `cWScriptMan::updateWorld` | Matching | 99.90% | 384 |
 | `cWScriptMan::getCurrentTrick(int, int) const` | Matching | 99.88% | 336 |
 | `cWScriptMan::restartLocalMission` | Matching | 99.88% | 96 |
@@ -30223,7 +30223,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cWScriptMan::activeSection(unsigned int)` | Matching | 96.88% | 128 |
 | `cProcessList::~cProcessList(void)` | Matching | 96.88% | 128 |
 | `cWScriptMan::eventTrick(tTrickNameDef const *)` | Matching | 96.67% | 120 |
-| `cWScriptMan::func_0030B590` | Matching | 96.57% | 120 |
+| `cWScriptMan::previewLocalMission` | Matching | 96.57% | 120 |
 | `cWScriptMan::processPass(cWScriptProcess *)` | Matching | 96.43% | 112 |
 | `cWScriptMan::eventCollide(tResourceID)` | Matching | 96.15% | 104 |
 | `cWScriptMan::eventJump` | Matching | 96.15% | 104 |
@@ -30231,9 +30231,9 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cWScriptMan::eventWipeout` | Matching | 96.15% | 104 |
 | `cWScriptMan::eventReset` | Matching | 96.15% | 104 |
 | `cProcessList::findMission(unsigned int) const` | Matching | 96.15% | 104 |
-| `cWScriptMan::func_003096F0(cWScriptProcess *)` | Matching | 95.83% | 96 |
+| `cWScriptMan::removeProcess(cWScriptProcess *)` | Matching | 95.83% | 96 |
 | `cWScriptMan::processEnd(cWScriptProcess *)` | Matching | 95.83% | 96 |
-| `cWScriptMan::func_0030B458(unsigned int)` | Matching | 95.83% | 96 |
+| `cWScriptMan::findMission(unsigned int)` | Matching | 95.83% | 96 |
 | `cWScriptMan::allocateGlobalTable(unsigned int)` | Matching | 95.58% | 104 |
 | `cWScriptMan::purgeGlobalTables` | Matching | 95.45% | 88 |
 | `cWScriptMan::unloadSection(unsigned int)` | Matching | 95.00% | 80 |

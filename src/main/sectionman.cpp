@@ -263,9 +263,9 @@ bool cSectionMan::isLoaded(eBELocationID location)
 }
 #endif
 
-INCLUDE_ASM("main/sectionman", func_0022D390__11cSectionMan13eBELocationID);
+INCLUDE_ASM("main/sectionman", isActive__11cSectionMan13eBELocationID);
 #ifdef SKIP_ASM
-bool cSectionMan::func_0022D390(eBELocationID location)
+bool cSectionMan::isActive(eBELocationID location)
 {
     bool result = false;
     if (isLoaded(location)) {
@@ -762,9 +762,9 @@ int cSectionMan::getBESectionIDFromWorldSectionID(int worldSectionID)
 }
 #endif
 
-INCLUDE_ASM("main/sectionman", func_0022E118__11cSectionMan13eBELocationID);
+INCLUDE_ASM("main/sectionman", gotoLocation__11cSectionMan13eBELocationID);
 #ifdef SKIP_ASM
-void cSectionMan::func_0022E118(eBELocationID location)
+void cSectionMan::gotoLocation(eBELocationID location)
 {
     cBENewRaceInterface* race = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
     if (race->getGamePath() == 0) {

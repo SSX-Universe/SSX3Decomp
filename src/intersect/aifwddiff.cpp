@@ -154,10 +154,10 @@ INCLUDE_ASM("intersect/aifwddiff", TesselatePatch__15cAIFwdDiffCacheRC12tPatchRe
 void cAIFwdDiffCache::TesselatePatch(const tPatchRecord& patch, tAIFwdDiff* diff)
 {
     tUnknownVu0Patch* vu0 = &D_004A5A20;
-    vu0->func_00391418(&patch.m_fBm0);
+    vu0->LoadBasis(&patch.m_fBm0);
     InitializeCache(diff);
-    vu0->func_003914F8();
-    vu0->func_00391480(diff->mVertex[0]);
+    vu0->GetVi1();
+    vu0->ReadResults(diff->mVertex[0]);
 }
 #endif
 

@@ -248,8 +248,114 @@ DATA_START, DATA_END = 0x33DE00, 0x3A5C00  # file offsets of .data, .rodata, .li
 C_DATA_TYPES = {"c", "cpp", ".data", ".rodata", ".sdata", ".lit4", ".sbss", ".bss"}
 
 
+EA_ASM_UNITS = {"2C61E8.s", "2E7574.s"}  # EA's own asm text segments; they become code, so their data counts
+
+
+def prebuilt_only_data_bytes():
+    """Bytes of not-yet-split data (asm/data) used only by prebuilt code that stays asm: the Sony SDK, the
+    toolchain's libc and libgcc (asm/sce, asm/libc, asm/libgcc and the unnamed asm/<offset>.s text segments, except
+    EA's own asm). That data never moves into C/C++, so it is left out of the data progress total.
+
+    A data label counts when nothing outside the prebuilt code refers to it (no game asm, no C/C++ source, no other
+    data label except ones that are themselves prebuilt-only) and the prebuilt code reaches it directly or through
+    such data."""
+    asm_dir = ROOT / "asm"
+    tok = re.compile(r"\b([A-Za-z_$.][\w$.]*)\b")
+    addr_tok = re.compile(r"(?:D|jtbl)_([0-9A-F]{8})")
+    labels, file_end = [], {}
+    for f in sorted((asm_dir / "data").glob("*.s")):
+        cur, pending, top = None, False, 0
+        for line in f.read_text(errors="ignore").splitlines():
+            m = re.match(r"\s*(?:dlabel|glabel)\s+(\S+)", line)
+            if m:
+                cur, pending = m.group(1), True
+                continue
+            m = re.match(r"\s*/\* [0-9A-F]+ ([0-9A-F]{8}) ", line)
+            if m:
+                a = int(m.group(1), 16)
+                top = max(top, a)
+                if cur and pending:
+                    labels.append([a, 0, cur, f])
+                    pending = False
+        file_end[f] = top + 4
+    labels.sort(key=lambda x: x[0])
+    for k, lab in enumerate(labels):
+        nxt = labels[k + 1][0] if k + 1 < len(labels) and labels[k + 1][3] == lab[3] else file_end[lab[3]]
+        lab[1] = nxt - lab[0]
+    by_name = {lab[2]: i for i, lab in enumerate(labels)}
+    by_addr = {lab[0]: i for i, lab in enumerate(labels)}
+
+    def label_of(t):
+        i = by_name.get(t)
+        if i is None:
+            m = addr_tok.fullmatch(t)
+            if m:
+                i = by_addr.get(int(m.group(1), 16))
+        return i
+
+    def is_prebuilt(path):
+        rel = path.relative_to(asm_dir)
+        if rel.parts[0] in ("sce", "libc", "libgcc"):
+            return True
+        return len(rel.parts) == 1 and re.fullmatch(r"[0-9A-F]+\.s", rel.name) is not None and rel.name not in EA_ASM_UNITS
+
+    refs = defaultdict(set)
+    for f in asm_dir.rglob("*.s"):
+        if f.parent == asm_dir / "data":
+            continue
+        kind = "lib" if is_prebuilt(f) else "game"
+        for line in f.read_text(errors="ignore").splitlines():
+            if "label" in line or "*/" not in line:
+                continue
+            for t in tok.findall(line.split("*/")[-1]):
+                i = label_of(t)
+                if i is not None:
+                    refs[i].add(kind)
+    for pattern in ("src/**/*.c", "src/**/*.cpp", "src/**/*.h", "include/**/*.h"):
+        for f in ROOT.glob(pattern):
+            for t in set(tok.findall(f.read_text(errors="ignore"))):
+                i = by_name.get(t)
+                if i is not None:
+                    refs[i].add("game")
+    referrers = defaultdict(set)  # label -> data labels that point at it
+    for f in (asm_dir / "data").glob("*.s"):
+        cur = None
+        for line in f.read_text(errors="ignore").splitlines():
+            m = re.match(r"\s*(?:dlabel|glabel)\s+(\S+)", line)
+            if m:
+                cur = by_name.get(m.group(1))
+                continue
+            if cur is None or "*/" not in line:
+                continue
+            for t in tok.findall(line.split("*/")[-1]):
+                j = label_of(t)
+                if j is not None and j != cur:
+                    referrers[j].add(cur)
+    candidates = {i for i in range(len(labels)) if "game" not in refs[i]}
+    changed = True
+    while changed:
+        changed = False
+        for j in list(candidates):
+            if any(x not in candidates for x in referrers.get(j, ())):
+                candidates.discard(j)
+                changed = True
+    points_to = defaultdict(set)
+    for j, srcs in referrers.items():
+        for x in srcs:
+            points_to[x].add(j)
+    lib = {i for i in candidates if "lib" in refs[i]}
+    stack = list(lib)
+    while stack:
+        for j in points_to.get(stack.pop(), ()):
+            if j in candidates and j not in lib:
+                lib.add(j)
+                stack.append(j)
+    return sum(labels[i][1] for i in lib)
+
+
 def data_progress():
-    """(bytes of initialised data owned by C/C++ segments, total initialised data bytes) from the yaml."""
+    """(bytes of initialised data owned by C/C++ segments, initialised data bytes that will be C/C++) from the yaml.
+    The total leaves out the data that only the prebuilt Sony SDK, libc and libgcc asm uses."""
     import re
     entries = []
     for line in (ROOT / "config" / "ssx3_us.yaml").read_text().splitlines():
@@ -261,7 +367,7 @@ def data_progress():
     for (off, typ), (next_off, _) in zip(entries, entries[1:] + [(DATA_END, None)]):
         if DATA_START <= off < DATA_END and typ in C_DATA_TYPES:
             done += min(next_off, DATA_END) - off
-    return done, DATA_END - DATA_START
+    return done, DATA_END - DATA_START - prebuilt_only_data_bytes()
 
 
 # Data sections of the retail ELF (from its section headers): real variables live in these.
@@ -387,7 +493,7 @@ def write_graphic(final, snapshot_date):
   </style>
   <rect width="{width}" height="{height}" rx="10" class="bg"/>
   <text x="24" y="34" class="title">SSX 3 decompilation progress</text>
-  <text x="24" y="54" class="sub">NTSC-U SLUS_207.72 · matching C++ · updated {snapshot_date}</text>{bar(84, "Total matching", matched_bytes, partial_bytes, total_bytes, f"{matched_bytes:,} of {total_bytes:,} bytes of code matched")}{bar(158, "Functions", matching, partial, total, f"{matching:,} of {total:,} functions matched · {partial:,} partial")}{bar(232, "Data", data_done, 0, data_total, f"{data_done:,} of {data_total:,} bytes of initialised data in C++ (.data, .rodata, .lit4, .sdata)")}{bar(306, "Function names", funcs_named - funcs_created, funcs_created, funcs_total, f"{funcs_named:,} of {funcs_total:,} functions named · {funcs_named - funcs_created:,} original (green) · {funcs_created:,} created (blue)", "created", True)}{bar(380, "Variable names", vars_named - vars_created, vars_created, vars_total, f"{vars_named:,} of {vars_total:,} variables named · {vars_named - vars_created:,} original (green) · {vars_created:,} created (blue)", "created", True)}
+  <text x="24" y="54" class="sub">NTSC-U SLUS_207.72 · matching C++ · updated {snapshot_date}</text>{bar(84, "Total matching", matched_bytes, partial_bytes, total_bytes, f"{matched_bytes:,} of {total_bytes:,} bytes of code matched")}{bar(158, "Functions", matching, partial, total, f"{matching:,} of {total:,} functions matched · {partial:,} partial")}{bar(232, "Data", data_done, 0, data_total, f"{data_done:,} of {data_total:,} bytes of initialised game data in C++ (Sony SDK and libc/libgcc data left out)")}{bar(306, "Function names", funcs_named - funcs_created, funcs_created, funcs_total, f"{funcs_named:,} of {funcs_total:,} functions named · {funcs_named - funcs_created:,} original (green) · {funcs_created:,} created (blue)", "created", True)}{bar(380, "Variable names", vars_named - vars_created, vars_created, vars_total, f"{vars_named:,} of {vars_total:,} variables named · {vars_named - vars_created:,} original (green) · {vars_created:,} created (blue)", "created", True)}
 </svg>
 """
     GRAPHIC.parent.mkdir(exist_ok=True)

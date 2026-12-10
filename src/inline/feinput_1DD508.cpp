@@ -26,7 +26,7 @@ INCLUDE_ASM("inline/feinput_1DD508", _$_15cScreenKeyboard);
 
 INCLUDE_ASM("inline/feinput_1DD508", __15cScreenKeyboard);
 
-INCLUDE_ASM("inline/feinput_1DD508", getHiScoreName__15cScreenKeyboard);
+INCLUDE_ASM("inline/feinput_1DD508", getInputText__15cScreenKeyboard);
 
 INCLUDE_ASM("inline/feinput_1DD508", getCurrentKey__15cScreenKeyboard);
 

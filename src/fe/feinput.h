@@ -94,7 +94,7 @@ public:
     void getKeyObjName(int key, char* name);    // a key's text widget name
     void getCursorObjName(int key, char* name);    // a key's cursor widget name
     // Descriptive names, after the members and cKeyboardPopup's cursorLeft and cursorRight.
-    char* getHiScoreName() { return mHiScoreName; }
+    char* getInputText() { return mHiScoreName; }
     int getCurrentKey() { return mCurrentKey; }
     void setIncludeNumbers(int include) { mIncludeNumbers = include; }
     void setIncludeShift(int include) { mIncludeShift = include; }

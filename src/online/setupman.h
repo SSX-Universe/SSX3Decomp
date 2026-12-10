@@ -57,54 +57,54 @@ struct tUnknownSetupUnreadyEvent : public online::Event { // type 0xFE, size 0xC
 // The online race setup manager: the two machines of a challenge pick their characters and the rules. The class
 // name is its allocation tag ("cSetupMan"); the file and the instance's name are from the July 17 prototype's
 // assert ("!mSetupMan", d:/ssx/code/source/online/setupman.cpp). The methods have no source names.
-// func_002642B8 is the per-frame message handler. Size 0x12C.
+// update is the per-frame message handler. Size 0x12C.
 class cSetupMan {
 public:
-    static void func_00264030(int channel, bool isHost, bool isRanked); // creates the instance
-    static void func_00264098();                                        // destroys it
+    static void construct(int channel, bool isHost, bool isRanked); // creates the instance
+    static void destroy();                                        // destroys it
     cSetupMan(int channel, bool isHost, bool isRanked);
     ~cSetupMan();
-    tGameCommPacket* func_00264960();                 // allocates a packet
-    void func_00264990(tGameCommPacket* packet);      // frees one
-    int func_002649B0(void* data, int size);          // takes the next received packet's data
-    void func_00264A58();                             // moves received packets into the read queue
-    void func_00264B20();                             // sends the queued packets
-    bool func_00264BE8(const void* data, int size);   // sends data, or queues it
-    void func_00264CB8(const char* text);             // sends this player's rank (type 0x10)
-    void func_00264CF0(int charID);                   // sets player 0's character
-    void func_00264D80(int charID, const unsigned char* attributes); // sets the other player's
-    void func_00264E50(int type, int charID, int state);             // sends a character message
-    void func_00264F88(void* character);
-    void func_00265018(void* character);
-    void func_00265140();
-    void func_00265190(int charID, const unsigned char* attributes);
-    void func_00265290(int charID);
-    void func_00265398();
-    void func_00265458(int row);
-    void func_00265568(int row, int value); // a rules row's new setting
-    void func_00265688();                   // player 1 confirmed
-    void func_00265700();                   // player 1 took it back
-    void func_00265768(int event);
-    void func_002642B8();
+    tGameCommPacket* allocPacket();                 // allocates a packet
+    void freePacket(tGameCommPacket* packet);      // frees one
+    int readMessage(void* data, int size);          // takes the next received packet's data
+    void receivePackets();                             // moves received packets into the read queue
+    void sendPackets();                             // sends the queued packets
+    bool sendMessage(const void* data, int size);   // sends data, or queues it
+    void sendRank(const char* text);             // sends this player's rank (type 0x10)
+    void setMyCharacter(int charID);                   // sets player 0's character
+    void setOpponentCharacter(int charID, const unsigned char* attributes); // sets the other player's
+    void sendCharacter(int type, int charID, int state);             // sends a character message
+    void selectCharacter(void* character); // descriptive name
+    void confirmCharacter(void* character); // descriptive name
+    void cancelCharacter(); // descriptive name
+    void opponentSelected(int charID, const unsigned char* attributes); // descriptive name
+    void opponentConfirmed(int charID); // descriptive name
+    void opponentCancelled(); // descriptive name
+    void selectRow(int row); // descriptive name
+    void setSetting(int row, int value); // a rules row's new setting
+    void sendReady();                   // player 1 confirmed
+    void sendUnready();                   // player 1 took it back
+    void abort(int event); // descriptive name
+    void update(); // descriptive name
     // The handlers of the other machine's messages (each in its own _Unknown unit for now).
-    void func_00269008(int charID, int state);
-    void func_002690C8(int charID, int state);
-    void func_00269188(int state);
-    void func_00269240(int charID, int state, const unsigned char* attributes);
-    void func_00269300(int charID, int state);
-    void func_002693C0(int state);
-    void func_00269478(int row);
-    void func_00269538(int row, int value);
-    void func_00269608();
-    void func_002696F8();
-    void func_002697D0(int row);
-    void func_00269890(int row);
-    void func_00269948(int row, int value);
-    void func_00269A18(int row, int value);
-    void func_00269AE0(int state);
-    void func_00269B90(int state);
-    void func_00269C40(int state);
-    void func_00269CF0(int state);
+    void selectAcknowledged(int charID, int state); // descriptive name
+    void confirmAcknowledged(int charID, int state); // descriptive name
+    void cancelAcknowledged(int state); // descriptive name
+    void hostSelected(int charID, int state, const unsigned char* attributes); // descriptive name
+    void hostConfirmed(int charID, int state); // descriptive name
+    void hostCancelled(int state); // descriptive name
+    void clientRowSelected(int row); // descriptive name
+    void clientSettingChanged(int row, int value); // descriptive name
+    void clientReady(); // descriptive name
+    void clientUnready(); // descriptive name
+    void hostRowSelected(int row); // descriptive name
+    void rowAcknowledged(int row); // descriptive name
+    void hostSettingChanged(int row, int value); // descriptive name
+    void settingAcknowledged(int row, int value); // descriptive name
+    void hostReady(int state); // descriptive name
+    void readyAcknowledged(int state); // descriptive name
+    void hostUnready(int state); // descriptive name
+    void unreadyAcknowledged(int state); // descriptive name
     void func_unknownCancel(); // inline; the other machine gave up (types 0xF8 and 0xFA)
 
     static cSetupMan* mSetupMan;

@@ -27,8 +27,8 @@ typedef struct HasherRefT {
     HashCompareT* pCompare; // 0x20
 } HasherRefT;
 
-void* func_002591E8(int size); // DirtySock's alloc
-void func_00259210(void* ptr); // DirtySock's free
+void* LobbyAlloc(int size); // DirtySock's alloc
+void LobbyFree(void* ptr); // DirtySock's free
 // The key folding table: 1 for ignored characters, otherwise the character's sort value (unnamed).
 extern unsigned char D_00496A58[];
 
@@ -42,10 +42,10 @@ HasherRefT* HasherCreate(int iInitial, int iSize)
     HasherRefT* pRef;
     int iCount = (iInitial > 0) ? iInitial : 1;
     int iSlots = (iSize > 15) ? iSize : 16;
-    pRef = func_002591E8(sizeof(*pRef));
+    pRef = LobbyAlloc(sizeof(*pRef));
     memset(pRef, 0, sizeof(*pRef));
     pRef->iSize = iSlots;
-    pRef->ppTable = func_002591E8(iSlots * sizeof(HashElemT*));
+    pRef->ppTable = LobbyAlloc(iSlots * sizeof(HashElemT*));
     memset(pRef->ppTable, 0, pRef->iSize * sizeof(HashElemT*));
     pRef->pCompare = HashStrCmp;
     if (iCount > 0) {
@@ -63,10 +63,10 @@ void HasherDestroy(HasherRefT* pRef)
     while (pRef->pBlocks != 0) {
         pBlock = pRef->pBlocks;
         pRef->pBlocks = *(void**)pBlock;
-        func_00259210(pBlock);
+        LobbyFree(pBlock);
     }
-    func_00259210(pRef->ppTable);
-    func_00259210(pRef);
+    LobbyFree(pRef->ppTable);
+    LobbyFree(pRef);
 }
 #endif
 
@@ -109,7 +109,7 @@ int HasherExpand(HasherRefT* pRef, int iCount)
     }
     iCount++;
     iBytes = iCount * sizeof(HashElemT);
-    pBlock = func_002591E8(iBytes);
+    pBlock = LobbyAlloc(iBytes);
     if (pBlock == 0) {
         return -1;
     }

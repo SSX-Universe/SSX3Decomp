@@ -29,17 +29,17 @@ int D_004A33E4 = 0;
 char D_004A33E8[] = "%s/%s";
 #endif
 
-INCLUDE_ASM("online/sharedloginman", func_00265880__Fv);
+INCLUDE_ASM("online/sharedloginman", createSharedLoginMan__Fv);
 #ifdef SKIP_ASM
-void func_00265880()
+void createSharedLoginMan()
 {
     SharedLoginMan = new (D_00480F30, 0x20000000, 0) cSharedLoginMan;
 }
 #endif
 
-INCLUDE_ASM("online/sharedloginman", func_002658B8__Fv);
+INCLUDE_ASM("online/sharedloginman", destroySharedLoginMan__Fv);
 #ifdef SKIP_ASM
-void func_002658B8()
+void destroySharedLoginMan()
 {
     if (SharedLoginMan != 0) {
         delete SharedLoginMan;
@@ -52,7 +52,7 @@ INCLUDE_ASM("online/sharedloginman", __15cSharedLoginMan);
 #ifdef SKIP_ASM
 cSharedLoginMan::cSharedLoginMan()
 {
-    func_00265950();
+    init();
 }
 #endif
 
@@ -60,13 +60,13 @@ INCLUDE_ASM("online/sharedloginman", _$_15cSharedLoginMan);
 #ifdef SKIP_ASM
 cSharedLoginMan::~cSharedLoginMan()
 {
-    func_002659C0();
+    shutdown();
 }
 #endif
 
-INCLUDE_ASM("online/sharedloginman", func_00265950__15cSharedLoginMan);
+INCLUDE_ASM("online/sharedloginman", init__15cSharedLoginMan);
 #ifdef SKIP_ASM
-void cSharedLoginMan::func_00265950()
+void cSharedLoginMan::init()
 {
     State = 1;
     D_004A33D4 = 0;
@@ -82,9 +82,9 @@ void cSharedLoginMan::func_00265950()
 }
 #endif
 
-INCLUDE_ASM("online/sharedloginman", func_002659C0__15cSharedLoginMan);
+INCLUDE_ASM("online/sharedloginman", shutdown__15cSharedLoginMan);
 #ifdef SKIP_ASM
-void cSharedLoginMan::func_002659C0()
+void cSharedLoginMan::shutdown()
 {
     State = 0;
     SLoginShutdown();
@@ -92,9 +92,9 @@ void cSharedLoginMan::func_002659C0()
 }
 #endif
 
-INCLUDE_ASM("online/sharedloginman", func_002659E8__FP15cSharedLoginMan);
+INCLUDE_ASM("online/sharedloginman", sharedLoginCheckDevice__FP15cSharedLoginMan);
 #ifdef SKIP_ASM
-void func_002659E8(cSharedLoginMan* login)
+void sharedLoginCheckDevice(cSharedLoginMan* login)
 {
     if (!D_004A33D8->IsBusy()) {
         D_004A33D8->CheckDevice(D_004A33DC);
@@ -102,9 +102,9 @@ void func_002659E8(cSharedLoginMan* login)
 }
 #endif
 
-INCLUDE_ASM("online/sharedloginman", func_00265A38__FP15cSharedLoginMan);
+INCLUDE_ASM("online/sharedloginman", sharedLoginGetFreeSpace__FP15cSharedLoginMan);
 #ifdef SKIP_ASM
-int func_00265A38(cSharedLoginMan* login)
+int sharedLoginGetFreeSpace(cSharedLoginMan* login)
 {
     return D_004A33D8->GetFreeSpace();
 }
@@ -112,9 +112,9 @@ int func_00265A38(cSharedLoginMan* login)
 
 INCLUDE_RODATA("online/sharedloginman", D_00480F30);
 
-INCLUDE_ASM("online/sharedloginman", func_00265A68__FP15cSharedLoginMan);
+INCLUDE_ASM("online/sharedloginman", sharedLoginUpdate__FP15cSharedLoginMan);
 #ifdef SKIP_ASM
-void func_00265A68(cSharedLoginMan* login)
+void sharedLoginUpdate(cSharedLoginMan* login)
 {
     D_004A33D8->Update();
     int status = 0;
@@ -129,22 +129,22 @@ void func_00265A68(cSharedLoginMan* login)
         break;
     case 2:
         if (!D_004A33D8->IsBusy()) {
-            login->func_00265D98();
+            login->startLoad();
         }
         break;
     case 6:
         if (!D_004A33D8->IsBusy()) {
-            login->func_00265E40();
+            login->startSave();
         }
         break;
     case 10:
         if (!D_004A33D8->IsBusy()) {
-            login->func_00265E80();
+            login->startCreate();
         }
         break;
     case 14:
         if (!D_004A33D8->IsBusy()) {
-            login->func_00265EC8();
+            login->startDelete();
         }
         break;
     case 18:
@@ -193,10 +193,10 @@ void func_00265A68(cSharedLoginMan* login)
 }
 #endif
 
-INCLUDE_ASM("online/sharedloginman", func_00265CB0__FP15cSharedLoginMan);
+INCLUDE_ASM("online/sharedloginman", sharedLoginIsUnformatted__FP15cSharedLoginMan);
 #ifdef SKIP_ASM
 // Whether the memory card is in but not formatted (the login manager isn't used).
-int func_00265CB0(cSharedLoginMan* login)
+int sharedLoginIsUnformatted(cSharedLoginMan* login)
 {
     if (D_004A33D8->IsAvailable()) {
         return !D_004A33D8->IsFormatted();
@@ -205,33 +205,33 @@ int func_00265CB0(cSharedLoginMan* login)
 }
 #endif
 
-INCLUDE_ASM("online/sharedloginman", func_00265D08__FP15cSharedLoginMan);
+INCLUDE_ASM("online/sharedloginman", sharedLoginClearCardChanged__FP15cSharedLoginMan);
 #ifdef SKIP_ASM
-void func_00265D08(cSharedLoginMan* login)
+void sharedLoginClearCardChanged(cSharedLoginMan* login)
 {
     D_004A33D8->ClearCardChanged();
 }
 #endif
 
-INCLUDE_ASM("online/sharedloginman", func_00265D38__FP15cSharedLoginMan);
+INCLUDE_ASM("online/sharedloginman", sharedLoginCardChanged__FP15cSharedLoginMan);
 #ifdef SKIP_ASM
-bool func_00265D38(cSharedLoginMan* login)
+bool sharedLoginCardChanged(cSharedLoginMan* login)
 {
     return D_004A33D8->CardChanged();
 }
 #endif
 
-INCLUDE_ASM("online/sharedloginman", func_00265D68__FP15cSharedLoginMan);
+INCLUDE_ASM("online/sharedloginman", sharedLoginIsAvailable__FP15cSharedLoginMan);
 #ifdef SKIP_ASM
-bool func_00265D68(cSharedLoginMan* login)
+bool sharedLoginIsAvailable(cSharedLoginMan* login)
 {
     return !D_004A33D8->IsAvailable();
 }
 #endif
 
-INCLUDE_ASM("online/sharedloginman", func_00265D98__15cSharedLoginMan);
+INCLUDE_ASM("online/sharedloginman", startLoad__15cSharedLoginMan);
 #ifdef SKIP_ASM
-void cSharedLoginMan::func_00265D98()
+void cSharedLoginMan::startLoad()
 {
     Unknown4 = 0;
     D_004A33E0 = 0;
@@ -281,9 +281,9 @@ void cSharedLoginMan::func_00265E30()
 }
 #endif
 
-INCLUDE_ASM("online/sharedloginman", func_00265E40__15cSharedLoginMan);
+INCLUDE_ASM("online/sharedloginman", startSave__15cSharedLoginMan);
 #ifdef SKIP_ASM
-int cSharedLoginMan::func_00265E40()
+int cSharedLoginMan::startSave()
 {
     Unknown4 = 0;
     D_004A33E0 = 0;
@@ -293,9 +293,9 @@ int cSharedLoginMan::func_00265E40()
 }
 #endif
 
-INCLUDE_ASM("online/sharedloginman", func_00265E80__15cSharedLoginMan);
+INCLUDE_ASM("online/sharedloginman", startCreate__15cSharedLoginMan);
 #ifdef SKIP_ASM
-int cSharedLoginMan::func_00265E80()
+int cSharedLoginMan::startCreate()
 {
     Unknown4 = 0;
     D_004A33E0 = 0;
@@ -305,9 +305,9 @@ int cSharedLoginMan::func_00265E80()
 }
 #endif
 
-INCLUDE_ASM("online/sharedloginman", func_00265EC8__15cSharedLoginMan);
+INCLUDE_ASM("online/sharedloginman", startDelete__15cSharedLoginMan);
 #ifdef SKIP_ASM
-int cSharedLoginMan::func_00265EC8()
+int cSharedLoginMan::startDelete()
 {
     Unknown4 = 0;
     D_004A33E0 = 0;

@@ -170,8 +170,8 @@ public:
     virtual int handleEvent(int, void *) { return 0; }
 
     // Unnamed (not out of line in the PSP build): let a controller in (all of them when negative) or shut it out.
-    void func_0039E438(char ctrl);
-    void func_0039E470(char ctrl);
+    void setCtrlBitsByCtrlIndex(char ctrl);
+    void clearCtrlBits(char ctrl);
 
     /* 0x0C */ unsigned int mHashName;
     /* 0x10 */ cUIEngine* mpEngine;

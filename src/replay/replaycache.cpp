@@ -115,9 +115,9 @@ bool cReplayCache::addControlCmd(const tControlCmd& cmd)
 }
 #endif
 
-INCLUDE_ASM("replay/replaycache", func_0026D390__12cReplayCacheUi);
+INCLUDE_ASM("replay/replaycache", truncate__12cReplayCacheUi);
 #ifdef SKIP_ASM
-void cReplayCache::func_0026D390(unsigned int frame)
+void cReplayCache::truncate(unsigned int frame)
 {
     tControlCmd* cmd = CmdFrame;
     unsigned int total = 0;

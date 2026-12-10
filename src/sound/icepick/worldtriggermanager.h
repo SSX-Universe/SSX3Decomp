@@ -135,7 +135,7 @@ public:
     void StopTrigger(int audioTrigger);
     // Whether a trigger swaps a sound bank.
     bool SwapTrigger(int trigger);
-    // Turning monitoring on can be delayed (see cSSXAudio::func_00289400).
+    // Turning monitoring on can be delayed (see cSSXAudio::DelayMonitorTriggers).
     void MonitorTriggers(bool monitor, bool delayed);
     bool DuckAmbientAudioTrigger(int trigger);
     bool AdvancedTriggerToString(int type, char* text);

@@ -143,7 +143,7 @@ public:
     bool isVertical() const { return mAttr.mOrientation; }     // PSP name
     bool isVisible() const { return mAttr.mVisible; }
     bool isStatic() const { return mAttr.mStatic; }
-    // Inline: cUIText::func_003A1030 expands it, and retail keeps an out-of-line copy with the other inlines.
+    // Inline: cUIText::getTextExtent expands it, and retail keeps an out-of-line copy with the other inlines.
     bool isCached() const { return mAttr.mCached; }
     bool isWrap() const { return mAttr.mWrap; }
     bool isEnabled() const { return mAttr.mEnabled; }

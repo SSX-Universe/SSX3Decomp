@@ -2221,9 +2221,9 @@ cWorldPainterQuery* cWorldPainterMan::getQuery(const tWorldPainterRegionType& re
 }
 #endif
 
-INCLUDE_ASM("worldpainter/worldpainterquery", func_002C0AA0__13tWPInGameDataRiRCif);
+INCLUDE_ASM("worldpainter/worldpainterquery", blend__13tWPInGameDataRiRCif);
 #ifdef SKIP_ASM
-void tWPInGameData::func_002C0AA0(int& value, const int& target, float blend)
+void tWPInGameData::blend(int& value, const int& target, float blend)
 {
     if (blend == 1.0f) {
         value = target;
@@ -2233,9 +2233,9 @@ void tWPInGameData::func_002C0AA0(int& value, const int& target, float blend)
 }
 #endif
 
-INCLUDE_ASM("worldpainter/worldpainterquery", func_002C0AF0__13tWPInGameDataRfRCff);
+INCLUDE_ASM("worldpainter/worldpainterquery", blend__13tWPInGameDataRfRCff);
 #ifdef SKIP_ASM
-void tWPInGameData::func_002C0AF0(float& value, const float& target, float blend)
+void tWPInGameData::blend(float& value, const float& target, float blend)
 {
     if (blend == 1.0f) {
         value = target;

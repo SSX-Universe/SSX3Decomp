@@ -12,7 +12,7 @@ INCLUDE_ASM("online/dnasman", __16tUnknownDNASAuth);
 #ifdef SKIP_ASM
 tUnknownDNASAuth::tUnknownDNASAuth()
 {
-    func_00256228();
+    reset();
 }
 #endif
 
@@ -24,9 +24,9 @@ tUnknownDNASAuth::~tUnknownDNASAuth()
 }
 #endif
 
-INCLUDE_ASM("online/dnasman", func_00256228__16tUnknownDNASAuth);
+INCLUDE_ASM("online/dnasman", reset__16tUnknownDNASAuth);
 #ifdef SKIP_ASM
-void tUnknownDNASAuth::func_00256228()
+void tUnknownDNASAuth::reset()
 {
     Unknown18 = -1;
     Unknown04 = 0;
@@ -43,9 +43,9 @@ INCLUDE_ASM("online/dnasman", func_00256250__16tUnknownDNASAuth);
 void tUnknownDNASAuth::func_00256250() {}
 #endif
 
-INCLUDE_ASM("online/dnasman", func_00256258__16tUnknownDNASAuthi);
+INCLUDE_ASM("online/dnasman", loadOverlay__16tUnknownDNASAuthi);
 #ifdef SKIP_ASM
-void tUnknownDNASAuth::func_00256258(int unknown)
+void tUnknownDNASAuth::loadOverlay(int unknown)
 {
     Unknown20 = unknown;
     Unknown14 = 0;
@@ -56,9 +56,9 @@ void tUnknownDNASAuth::func_00256258(int unknown)
 }
 #endif
 
-INCLUDE_ASM("online/dnasman", func_002562D0__16tUnknownDNASAuth);
+INCLUDE_ASM("online/dnasman", start__16tUnknownDNASAuth);
 #ifdef SKIP_ASM
-void tUnknownDNASAuth::func_002562D0()
+void tUnknownDNASAuth::start()
 {
     Unknown1C = 0;
     MEM_fill(&Param, 0, sizeof(Param));
@@ -78,9 +78,9 @@ void tUnknownDNASAuth::func_002562D0()
 }
 #endif
 
-INCLUDE_ASM("online/dnasman", func_002563A8__16tUnknownDNASAuth);
+INCLUDE_ASM("online/dnasman", purge__16tUnknownDNASAuth);
 #ifdef SKIP_ASM
-void tUnknownDNASAuth::func_002563A8()
+void tUnknownDNASAuth::purge()
 {
     if (Unknown0C) {
         delete[] Unknown0C;
@@ -93,23 +93,23 @@ void tUnknownDNASAuth::func_002563A8()
 }
 #endif
 
-INCLUDE_ASM("online/dnasman", func_002563F8__16tUnknownDNASAuth);
+INCLUDE_ASM("online/dnasman", update__16tUnknownDNASAuth);
 #ifdef SKIP_ASM
-void tUnknownDNASAuth::func_002563F8()
+void tUnknownDNASAuth::update()
 {
     switch (Unknown00) {
     case 0:
         break;
     case 1:
-        func_00256460();
+        loadAuthData();
         break;
     case 2:
-        func_00256510();
+        decodeAuthData();
         break;
     case 3:
         break;
     case 4:
-        func_002565E0();
+        updateAuth();
         break;
     case 5:
         break;
@@ -117,9 +117,9 @@ void tUnknownDNASAuth::func_002563F8()
 }
 #endif
 
-INCLUDE_ASM("online/dnasman", func_00256460__16tUnknownDNASAuth);
+INCLUDE_ASM("online/dnasman", loadAuthData__16tUnknownDNASAuth);
 #ifdef SKIP_ASM
-void tUnknownDNASAuth::func_00256460()
+void tUnknownDNASAuth::loadAuthData()
 {
     if (ASYNCFILE_getstatus(Unknown18) == 1) {
         Unknown08 = 0;
@@ -139,9 +139,9 @@ INCLUDE_RODATA("online/dnasman", D_00480428);
 
 INCLUDE_RODATA("online/dnasman", D_00480438);
 
-INCLUDE_ASM("online/dnasman", func_00256510__16tUnknownDNASAuth);
+INCLUDE_ASM("online/dnasman", decodeAuthData__16tUnknownDNASAuth);
 #ifdef SKIP_ASM
-void tUnknownDNASAuth::func_00256510()
+void tUnknownDNASAuth::decodeAuthData()
 {
     if (ASYNCFILE_getstatus(Unknown18) == 1) {
         Unknown10 = 0;
@@ -160,9 +160,9 @@ void tUnknownDNASAuth::func_00256510()
 }
 #endif
 
-INCLUDE_ASM("online/dnasman", func_002565E0__16tUnknownDNASAuth);
+INCLUDE_ASM("online/dnasman", updateAuth__16tUnknownDNASAuth);
 #ifdef SKIP_ASM
-void tUnknownDNASAuth::func_002565E0()
+void tUnknownDNASAuth::updateAuth()
 {
     if (DirtyDnasUpdate(Unknown14) == 0) {
         MEM_fill(&Unknown0C4, 0, sizeof(Unknown0C4));

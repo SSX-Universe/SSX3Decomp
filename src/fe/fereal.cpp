@@ -878,10 +878,10 @@ void cRealFE::update()
             SSXApp->FEAsyncManager->Update();
         }
         if (EnableOnline) {
-            ConnMan.func_00263828();
-            GameConnMan.func_00263CF0();
+            ConnMan.update();
+            GameConnMan.update();
             if (LobbyMan::mLobbyMan != 0) {
-                LobbyMan::mLobbyMan->func_0025AC50();
+                LobbyMan::mLobbyMan->update();
             }
         }
     }
@@ -950,8 +950,8 @@ void cRealFE::loadStartState()
         mpUIEngine->getStateStack()->push(relogin);
         cCommSystem::mCommSystem->closeChannel(cGameComm::mGameComm->mChannel);
         func_00266E88(D_004A33F4);
-        func_00266DF8(D_004A33F4);
-        LobbyMan::mLobbyMan->func_0025B6D8(1);
+        voipStop(D_004A33F4);
+        LobbyMan::mLobbyMan->connect(1);
         static_cast<cBENetworkInterface*>(SSXApp->BE->getInterface(kInt_Network))->restoreCharProfile(0);
         cBE::getBE()->newProfile(1);
         cBE::getBE()->newProfile(2);

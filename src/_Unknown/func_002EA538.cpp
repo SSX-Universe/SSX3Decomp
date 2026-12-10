@@ -11,12 +11,12 @@ struct BoardTrailInfoT {
     /* 0x10 */ float alphaDelta;
 };
 
-INCLUDE_ASM("_Unknown/func_002EA538", func_002EA538__FPP13cBoardTrailFXi);
+INCLUDE_ASM("_Unknown/func_002EA538", renderBoardTrails__FPP13cBoardTrailFXi);
 #ifdef SKIP_ASM
 // Draws the board trails of several riders in one batch: for each trail with enough samples it builds a strip (the
 // vertex rings, where the ring starts, how many segments and the fade step); at most 16 strips go to
 // RenderMultipleBoardTrails.
-void func_002EA538(cBoardTrailFX** trails, int count)
+void renderBoardTrails(cBoardTrailFX** trails, int count)
 {
     BoardTrailInfoT strips[16];
     int numStrips = 0;

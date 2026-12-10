@@ -5,7 +5,7 @@
 
 INCLUDE_ASM("render/ps2scratchpad", func_0038F300__22tUnknownScratchpadRingi);
 #ifdef SKIP_ASM
-void func_0038F7B0(); // unnamed (_Unknown): waits for the toSPR DMA channel
+void waitToScratchpad(); // unnamed (_Unknown): waits for the toSPR DMA channel
 
 // Unnamed: switches the ring to a mode (its buffer count and size) and lays the buffers out in the scratchpad.
 void tUnknownScratchpadRing::func_0038F300(int mode)
@@ -69,17 +69,17 @@ void tUnknownScratchpadRing::func_0038F300(int mode)
     } else {
         D_004A5B84 = 0;
     }
-    func_0038F768();
-    func_0038F7B0();
+    waitFromScratchpad();
+    waitToScratchpad();
 }
 #endif
 
-INCLUDE_ASM("render/ps2scratchpad", func_0038F460__22tUnknownScratchpadRingPcii);
+INCLUDE_ASM("render/ps2scratchpad", GetBuffer__22tUnknownScratchpadRingPcii);
 #ifdef SKIP_ASM
-char* tUnknownScratchpadRing::func_0038F460(char* dest, int size, int flags)
+char* tUnknownScratchpadRing::GetBuffer(char* dest, int size, int flags)
 {
     if (flags & 4) {
-        func_0038F768();
+        waitFromScratchpad();
     }
     if (size < 0) {
         size = DefaultSize;
@@ -94,91 +94,91 @@ char* tUnknownScratchpadRing::func_0038F460(char* dest, int size, int flags)
 }
 #endif
 
-INCLUDE_ASM("render/ps2scratchpad", func_0038F4F8__22tUnknownScratchpadRingPcii);
+INCLUDE_ASM("render/ps2scratchpad", Load__22tUnknownScratchpadRingPcii);
 #ifdef SKIP_ASM
-char* tUnknownScratchpadRing::func_0038F4F8(char* source, int size, int flags)
+char* tUnknownScratchpadRing::Load(char* source, int size, int flags)
 {
-    char* buffer = func_0038F460(source, size, 0);
-    func_00371D10(source, buffer, size >> 4, flags);
+    char* buffer = GetBuffer(source, size, 0);
+    dmaToScratchpad(source, buffer, size >> 4, flags);
     return buffer;
 }
 #endif
 
-INCLUDE_ASM("render/ps2scratchpad", func_0038F560__22tUnknownScratchpadRingi);
+INCLUDE_ASM("render/ps2scratchpad", FlushAll__22tUnknownScratchpadRingi);
 #ifdef SKIP_ASM
-char* tUnknownScratchpadRing::func_0038F560(int flags)
+char* tUnknownScratchpadRing::FlushAll(int flags)
 {
-    return func_0038F598(Sizes[CurBuffer] << 4, flags);
+    return Flush(Sizes[CurBuffer] << 4, flags);
 }
 #endif
 
-INCLUDE_ASM("render/ps2scratchpad", func_0038F598__22tUnknownScratchpadRingii);
+INCLUDE_ASM("render/ps2scratchpad", Flush__22tUnknownScratchpadRingii);
 #ifdef SKIP_ASM
-char* tUnknownScratchpadRing::func_0038F598(int size, int flags)
+char* tUnknownScratchpadRing::Flush(int size, int flags)
 {
     if (size == 0) {
         if (flags & 6) {
-            func_0038F768();
+            waitFromScratchpad();
         }
         char* dest = DestAddrs[CurBuffer];
-        func_0038F6A8();
+        Next();
         return dest;
     }
     size >>= 4;
     EE_SYNC();
-    func_00371DD8(ScratchpadBuffers[CurBuffer], DestAddrs[CurBuffer], size, flags);
+    dmaFromScratchpad(ScratchpadBuffers[CurBuffer], DestAddrs[CurBuffer], size, flags);
     char* end = DestAddrs[CurBuffer] + (size << 4);
     CurBuffer = (CurBuffer + 1) % BufferCount;
     return end;
 }
 #endif
 
-INCLUDE_ASM("render/ps2scratchpad", func_0038F668__22tUnknownScratchpadRingPci);
+INCLUDE_ASM("render/ps2scratchpad", FlushTo__22tUnknownScratchpadRingPci);
 #ifdef SKIP_ASM
-char* tUnknownScratchpadRing::func_0038F668(char* end, int flags)
+char* tUnknownScratchpadRing::FlushTo(char* end, int flags)
 {
     int size = end - ScratchpadBuffers[CurBuffer];
-    return func_0038F598(size + (-size & 0xF), flags);
+    return Flush(size + (-size & 0xF), flags);
 }
 #endif
 
-INCLUDE_ASM("render/ps2scratchpad", func_0038F6A8__22tUnknownScratchpadRing);
+INCLUDE_ASM("render/ps2scratchpad", Next__22tUnknownScratchpadRing);
 #ifdef SKIP_ASM
-void tUnknownScratchpadRing::func_0038F6A8()
+void tUnknownScratchpadRing::Next()
 {
     CurBuffer = (CurBuffer + 1) % BufferCount;
 }
 #endif
 
-INCLUDE_ASM("render/ps2scratchpad", func_0038F6D0__22tUnknownScratchpadRingPc);
+INCLUDE_ASM("render/ps2scratchpad", GetDestEnd__22tUnknownScratchpadRingPc);
 #ifdef SKIP_ASM
-char* tUnknownScratchpadRing::func_0038F6D0(char* end)
+char* tUnknownScratchpadRing::GetDestEnd(char* end)
 {
     int size = end - ScratchpadBuffers[CurBuffer];
     return DestAddrs[CurBuffer] + ((size + (-size & 0xF)) >> 4 << 4);
 }
 #endif
 
-INCLUDE_ASM("render/ps2scratchpad", func_0038F708__FPvii);
+INCLUDE_ASM("render/ps2scratchpad", loadScratchpad__FPvii);
 #ifdef SKIP_ASM
-void* func_0038F708(void* ptr, int size, int mode)
+void* loadScratchpad(void* ptr, int size, int mode)
 {
-    func_00371D10(ptr, D_004A5B84, size >> 4, mode);
+    dmaToScratchpad(ptr, D_004A5B84, size >> 4, mode);
     return D_004A5B84;
 }
 #endif
 
-INCLUDE_ASM("render/ps2scratchpad", func_0038F738__FPvii);
+INCLUDE_ASM("render/ps2scratchpad", storeScratchpad__FPvii);
 #ifdef SKIP_ASM
-void func_0038F738(void* ptr, int size, int mode)
+void storeScratchpad(void* ptr, int size, int mode)
 {
-    func_00371DD8(D_004A5B84, ptr, size >> 4, mode);
+    dmaFromScratchpad(D_004A5B84, ptr, size >> 4, mode);
 }
 #endif
 
-INCLUDE_ASM("render/ps2scratchpad", func_0038F768__Fv);
+INCLUDE_ASM("render/ps2scratchpad", waitFromScratchpad__Fv);
 #ifdef SKIP_ASM
-void func_0038F768()
+void waitFromScratchpad()
 {
     // D8_CHCR: wait for the channel's STR bit to clear.
     while (*reinterpret_cast<volatile int*>(0x1000D000) & 0x100) {

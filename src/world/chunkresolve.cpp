@@ -533,7 +533,7 @@ char* cPS2ChunkResolve::resolve(eBxStreamDataType type, tResourceID id, char* da
     case kBxStreamData_ColdSpell:
         if (cWorld::m_pTheWorld) {
             cWorld::m_pTheWorld->getWScriptCache()->load(id.m_Section, reinterpret_cast<tScriptFileHeader*>(data));
-            func_003AD188()->loadWScriptManSection(id.m_Section);
+            getGame()->loadWScriptManSection(id.m_Section);
         }
         break;
     case kBxStreamData_NISTable:
@@ -547,10 +547,10 @@ char* cPS2ChunkResolve::resolve(eBxStreamDataType type, tResourceID id, char* da
             ->addStreamData(id.m_Section, reinterpret_cast<tBEMissionInfoDB*>(data + 4), *reinterpret_cast<int*>(data));
         break;
     case kBxStreamData_Radar:
-        func_002105D0(data);
+        loadRadarCourse(data);
         break;
     case kBxStreamData_VisCurtain:
-        func_003AD198()->addVisCurtain(reinterpret_cast<tVisCurtainRecord*>(data));
+        getOcclusionMan()->addVisCurtain(reinterpret_cast<tVisCurtainRecord*>(data));
         break;
     case kBxStreamData_AIPath:
         if (!SSXApp->getGame()->getAI()->swaploadInjectedPathFile(id.m_Section, id.m_Index, data)) {
@@ -646,10 +646,10 @@ char* cPS2ChunkResolve::unresolve(eBxStreamDataType type, tResourceID id, char* 
         static_cast<cBEMissionInterface*>(cBE::getBE()->getInterface(kInt_Mission))->remStreamData(id.m_Section);
         break;
     case kBxStreamData_Radar:
-        func_00210608(data);
+        unloadRadarCourse(data);
         break;
     case kBxStreamData_VisCurtain:
-        func_003AD198()->removeVisCurtain(reinterpret_cast<tVisCurtainRecord*>(data));
+        getOcclusionMan()->removeVisCurtain(reinterpret_cast<tVisCurtainRecord*>(data));
         break;
     case kBxStreamData_AIPath:
         SSXApp->getGame()->getAI()->removeInjectedFile(id.m_Section);

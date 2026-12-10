@@ -17,11 +17,11 @@ tUnknownBezierCache::tUnknownBezierCache()
 }
 #endif
 
-INCLUDE_ASM("render/beziercache", func_00372B78__19tUnknownBezierCacheiiiiii);
+INCLUDE_ASM("render/beziercache", Init__19tUnknownBezierCacheiiiiii);
 #ifdef SKIP_ASM
 // Allocates the tables for numN entries and blocksN normal blocks per level (4x4, 6x6 and 8x8 grids), frees every
 // entry and block, and fills the curve parameter rows.
-void tUnknownBezierCache::func_00372B78(int num0, int num1, int num2, int blocks0, int blocks1, int blocks2)
+void tUnknownBezierCache::Init(int num0, int num1, int num2, int blocks0, int blocks1, int blocks2)
 {
     float u;
     mCacheSize[0] = num0;
@@ -146,10 +146,10 @@ void tUnknownBezierCache::func_00372B78(int num0, int num1, int num2, int blocks
 }
 #endif
 
-INCLUDE_ASM("render/beziercache", func_003737D0__19tUnknownBezierCache);
+INCLUDE_ASM("render/beziercache", Purge__19tUnknownBezierCache);
 #ifdef SKIP_ASM
 // Frees the buffers.
-void tUnknownBezierCache::func_003737D0()
+void tUnknownBezierCache::Purge()
 {
     if (Unknown00C[0]) {
         delete[] Unknown00C[0];
@@ -238,10 +238,10 @@ void tUnknownBezierCache::func_003737D0()
 }
 #endif
 
-INCLUDE_ASM("render/beziercache", func_003739D0__19tUnknownBezierCache);
+INCLUDE_ASM("render/beziercache", Reset__19tUnknownBezierCache);
 #ifdef SKIP_ASM
 // Empties every level's tables and refills the free lists.
-void tUnknownBezierCache::func_003739D0()
+void tUnknownBezierCache::Reset()
 {
     int num0 = mCacheSize[0];
     int num1 = mCacheSize[1];
@@ -326,11 +326,11 @@ void tUnknownBezierCache::func_00373EA8(const t4Vector& u, const float (*m)[4][4
 }
 #endif
 
-INCLUDE_ASM("render/beziercache", func_00374180__19tUnknownBezierCachePC12tPatchRecordP8t3Vectori);
+INCLUDE_ASM("render/beziercache", BuildPositions__19tUnknownBezierCachePC12tPatchRecordP8t3Vectori);
 #ifdef SKIP_ASM
 // Writes the level's grid of positions: VU0 evaluates the patch's coefficient rows (m_fBm0 to m_fBm3) with the
-// level's basis rows in both directions (devvy: evalPatchPositions; the normals are func_00374518).
-void tUnknownBezierCache::func_00374180(const tPatchRecord* patch, t3Vector* out, int level)
+// level's basis rows in both directions (devvy: evalPatchPositions; the normals are BuildNormals).
+void tUnknownBezierCache::BuildPositions(const tPatchRecord* patch, t3Vector* out, int level)
 {
     int num = Unknown19C[level];
     t4Vector* rows = Unknown190[level];
@@ -389,10 +389,10 @@ void tUnknownBezierCache::func_00374180(const tPatchRecord* patch, t3Vector* out
 }
 #endif
 
-INCLUDE_ASM("render/beziercache", func_00374298__19tUnknownBezierCachePC12tPatchRecordP8t2Vectori);
+INCLUDE_ASM("render/beziercache", BuildUVs__19tUnknownBezierCachePC12tPatchRecordP8t2Vectori);
 #ifdef SKIP_ASM
 // Writes the level's grid of texture coordinates, interpolated between the patch's four corners.
-void tUnknownBezierCache::func_00374298(const tPatchRecord* patch, t2Vector* out, int level)
+void tUnknownBezierCache::BuildUVs(const tPatchRecord* patch, t2Vector* out, int level)
 {
     int num = Unknown19C[level];
     t2Vector left = patch->m_fUV0[0];
@@ -415,10 +415,10 @@ void tUnknownBezierCache::func_00374298(const tPatchRecord* patch, t2Vector* out
 }
 #endif
 
-INCLUDE_ASM("render/beziercache", func_00374440__19tUnknownBezierCachePC12tPatchRecordP8t2Vectori);
+INCLUDE_ASM("render/beziercache", BuildLightmapUVs__19tUnknownBezierCachePC12tPatchRecordP8t2Vectori);
 #ifdef SKIP_ASM
 // Writes the level's grid of light map coordinates over the patch's rectangle.
-void tUnknownBezierCache::func_00374440(const tPatchRecord* patch, t2Vector* out, int level)
+void tUnknownBezierCache::BuildLightmapUVs(const tPatchRecord* patch, t2Vector* out, int level)
 {
     int num = Unknown19C[level];
     t2Vector start = patch->m_fMapScale[0];
@@ -437,12 +437,12 @@ void tUnknownBezierCache::func_00374440(const tPatchRecord* patch, t2Vector* out
 }
 #endif
 
-INCLUDE_ASM("render/beziercache", func_00374518__19tUnknownBezierCachePC12tPatchRecordP8t3Vectori);
+INCLUDE_ASM("render/beziercache", BuildNormals__19tUnknownBezierCachePC12tPatchRecordP8t3Vectori);
 #ifdef SKIP_ASM
 // Writes the level's grid of unit normals: VU0 evaluates the patch's coefficient rows (m_fBm0 to m_fBm3) with the derivative
 // rows in one direction and the plain rows in the other, then again the other way round; each normal is the cross
 // product of the two tangents, scaled to unit length (left as it is when its length is 0).
-void tUnknownBezierCache::func_00374518(const tPatchRecord* patch, t3Vector* out, int level)
+void tUnknownBezierCache::BuildNormals(const tPatchRecord* patch, t3Vector* out, int level)
 {
     int num = Unknown19C[level];
     t4Vector* rows = Unknown190[level];
@@ -580,9 +580,9 @@ INCLUDE_RODATA("render/beziercache", D_00492858);
 
 INCLUDE_RODATA("render/beziercache", D_00492868);
 
-INCLUDE_ASM("render/beziercache", func_003747A0__19tUnknownBezierCachePC12tPatchRecordiib);
+INCLUDE_ASM("render/beziercache", CachePatch__19tUnknownBezierCachePC12tPatchRecordiib);
 #ifdef SKIP_ASM
-int tUnknownBezierCache::func_003747A0(const tPatchRecord* patch, int level, int view, bool flag)
+int tUnknownBezierCache::CachePatch(const tPatchRecord* patch, int level, int view, bool flag)
 {
     int index;
     if (mFreeListSP[level] > 0) {
@@ -636,9 +636,9 @@ int tUnknownBezierCache::func_003747A0(const tPatchRecord* patch, int level, int
         lightMap = 0;
         break;
     }
-    func_00374180(patch, pos, level);
-    func_00374298(patch, uv, level);
-    func_00374440(patch, lightMap, level);
+    BuildPositions(patch, pos, level);
+    BuildUVs(patch, uv, level);
+    BuildLightmapUVs(patch, lightMap, level);
     tUnknownBezierCacheEntry* entry = Unknown018[level] + slot;
     tPatchRecord* record = const_cast<tPatchRecord*>(patch);
     entry->Patch = record;
@@ -663,7 +663,7 @@ int tUnknownBezierCache::func_003747A0(const tPatchRecord* patch, int level, int
             normals = 0;
             break;
         }
-        func_00374518(patch, normals, level);
+        BuildNormals(patch, normals, level);
         entry->Unknown8 = block;
     }
     return index;
@@ -700,11 +700,11 @@ void tUnknownBezierCache::func_00374AE0(int count, const tUnknownMixedPatchEntry
 }
 #endif
 
-INCLUDE_ASM("render/beziercache", func_00374B38__19tUnknownBezierCache);
+INCLUDE_ASM("render/beziercache", Age__19tUnknownBezierCache);
 #ifdef SKIP_ASM
 // Ages the cache entries: an entry flagged 4 or 8 loses that flag, an entry with other flags set is released (its
 // patch forgets it and its indices go back to the free lists).
-void tUnknownBezierCache::func_00374B38()
+void tUnknownBezierCache::Age()
 {
     int level;
     for (level = 0; level < 3; level++) {

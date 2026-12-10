@@ -3,33 +3,33 @@
 #include "online/lobbyman.h"
 #include "bx/memman.h"
 
-INCLUDE_ASM("_Unknown/cSetupMan", func_00269008__9cSetupManii);
+INCLUDE_ASM("_Unknown/cSetupMan", selectAcknowledged__9cSetupManii);
 #ifdef SKIP_ASM
-void cSetupMan::func_00269008(int charID, int state)
+void cSetupMan::selectAcknowledged(int charID, int state)
 {
     int type = 0xF3;
     mState = state;
-    func_00264CF0(charID);
+    setMyCharacter(charID);
     LobbyMan* lobby = LobbyMan::mLobbyMan;
     lobby->mEvents.push_back(new ("NetEvent", 0x20000000, 0) online::Event(type));
 }
 #endif
 
-INCLUDE_ASM("_Unknown/cSetupMan", func_002690C8__9cSetupManii);
+INCLUDE_ASM("_Unknown/cSetupMan", confirmAcknowledged__9cSetupManii);
 #ifdef SKIP_ASM
-void cSetupMan::func_002690C8(int charID, int state)
+void cSetupMan::confirmAcknowledged(int charID, int state)
 {
     int type = 0xF4;
     mState = state;
-    func_00264CF0(charID);
+    setMyCharacter(charID);
     LobbyMan* lobby = LobbyMan::mLobbyMan;
     lobby->mEvents.push_back(new ("NetEvent", 0x20000000, 0) online::Event(type));
 }
 #endif
 
-INCLUDE_ASM("_Unknown/cSetupMan", func_00269188__9cSetupMani);
+INCLUDE_ASM("_Unknown/cSetupMan", cancelAcknowledged__9cSetupMani);
 #ifdef SKIP_ASM
-void cSetupMan::func_00269188(int state)
+void cSetupMan::cancelAcknowledged(int state)
 {
     int type = 0xF7;
     mState = state;
@@ -38,33 +38,33 @@ void cSetupMan::func_00269188(int state)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/cSetupMan", func_00269240__9cSetupManiiPCUc);
+INCLUDE_ASM("_Unknown/cSetupMan", hostSelected__9cSetupManiiPCUc);
 #ifdef SKIP_ASM
-void cSetupMan::func_00269240(int charID, int state, const unsigned char* attributes)
+void cSetupMan::hostSelected(int charID, int state, const unsigned char* attributes)
 {
     int type = 0xF3;
     mState = state;
-    func_00264D80(charID, attributes);
+    setOpponentCharacter(charID, attributes);
     LobbyMan* lobby = LobbyMan::mLobbyMan;
     lobby->mEvents.push_back(new ("NetEvent", 0x20000000, 0) online::Event(type));
 }
 #endif
 
-INCLUDE_ASM("_Unknown/cSetupMan", func_00269300__9cSetupManii);
+INCLUDE_ASM("_Unknown/cSetupMan", hostConfirmed__9cSetupManii);
 #ifdef SKIP_ASM
-void cSetupMan::func_00269300(int charID, int state)
+void cSetupMan::hostConfirmed(int charID, int state)
 {
     int type = 0xF5;
     mState = state;
-    func_00264D80(charID, 0);
+    setOpponentCharacter(charID, 0);
     LobbyMan* lobby = LobbyMan::mLobbyMan;
     lobby->mEvents.push_back(new ("NetEvent", 0x20000000, 0) online::Event(type));
 }
 #endif
 
-INCLUDE_ASM("_Unknown/cSetupMan", func_002693C0__9cSetupMani);
+INCLUDE_ASM("_Unknown/cSetupMan", hostCancelled__9cSetupMani);
 #ifdef SKIP_ASM
-void cSetupMan::func_002693C0(int state)
+void cSetupMan::hostCancelled(int state)
 {
     int type = 0xF7;
     mState = state;
@@ -73,25 +73,25 @@ void cSetupMan::func_002693C0(int state)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/cSetupMan", func_00269478__9cSetupMani);
+INCLUDE_ASM("_Unknown/cSetupMan", clientRowSelected__9cSetupMani);
 #ifdef SKIP_ASM
-void cSetupMan::func_00269478(int row)
+void cSetupMan::clientRowSelected(int row)
 {
     LobbyMan::mLobbyMan->mEvents.push_back(new ("cSetupMan_Update", 0x20000000, 0) tUnknownSetupRowEvent(row, 1));
 }
 #endif
 
-INCLUDE_ASM("_Unknown/cSetupMan", func_00269538__9cSetupManii);
+INCLUDE_ASM("_Unknown/cSetupMan", clientSettingChanged__9cSetupManii);
 #ifdef SKIP_ASM
-void cSetupMan::func_00269538(int row, int value)
+void cSetupMan::clientSettingChanged(int row, int value)
 {
     LobbyMan::mLobbyMan->mEvents.push_back(new ("cSetupMan_Update", 0x20000000, 0) tUnknownSetupSettingEvent(row, value, 1));
 }
 #endif
 
-INCLUDE_ASM("_Unknown/cSetupMan", func_00269608__9cSetupMan);
+INCLUDE_ASM("_Unknown/cSetupMan", clientReady__9cSetupMan);
 #ifdef SKIP_ASM
-void cSetupMan::func_00269608()
+void cSetupMan::clientReady()
 {
     switch (mState) {
     case 6:
@@ -102,85 +102,85 @@ void cSetupMan::func_00269608()
         mState = 10;
         break;
     }
-    func_00264E50(11, mState, 0);
+    sendCharacter(11, mState, 0);
     LobbyMan::mLobbyMan->mEvents.push_back(new ("cSetupMan_Update", 0x20000000, 0) tUnknownSetupReadyEvent(1));
 }
 #endif
 
-INCLUDE_ASM("_Unknown/cSetupMan", func_002696F8__9cSetupMan);
+INCLUDE_ASM("_Unknown/cSetupMan", clientUnready__9cSetupMan);
 #ifdef SKIP_ASM
-void cSetupMan::func_002696F8()
+void cSetupMan::clientUnready()
 {
     if (mState == 8) {
         mState = 7;
     }
-    func_00264E50(12, mState, 0);
+    sendCharacter(12, mState, 0);
     LobbyMan::mLobbyMan->mEvents.push_back(new ("cSetupMan_Update", 0x20000000, 0) tUnknownSetupUnreadyEvent(1));
 }
 #endif
 
-INCLUDE_ASM("_Unknown/cSetupMan", func_002697D0__9cSetupMani);
+INCLUDE_ASM("_Unknown/cSetupMan", hostRowSelected__9cSetupMani);
 #ifdef SKIP_ASM
-void cSetupMan::func_002697D0(int row)
+void cSetupMan::hostRowSelected(int row)
 {
     LobbyMan::mLobbyMan->mEvents.push_back(new ("cSetupMan_Update", 0x20000000, 0) tUnknownSetupRowEvent(row, 1));
 }
 #endif
 
-INCLUDE_ASM("_Unknown/cSetupMan", func_00269890__9cSetupMani);
+INCLUDE_ASM("_Unknown/cSetupMan", rowAcknowledged__9cSetupMani);
 #ifdef SKIP_ASM
-void cSetupMan::func_00269890(int row)
+void cSetupMan::rowAcknowledged(int row)
 {
     LobbyMan::mLobbyMan->mEvents.push_back(new ("cSetupMan_Update", 0x20000000, 0) tUnknownSetupRowEvent(row));
 }
 #endif
 
-INCLUDE_ASM("_Unknown/cSetupMan", func_00269948__9cSetupManii);
+INCLUDE_ASM("_Unknown/cSetupMan", hostSettingChanged__9cSetupManii);
 #ifdef SKIP_ASM
-void cSetupMan::func_00269948(int row, int value)
+void cSetupMan::hostSettingChanged(int row, int value)
 {
     LobbyMan::mLobbyMan->mEvents.push_back(new ("cSetupMan_Update", 0x20000000, 0) tUnknownSetupSettingEvent(row, value, 1));
 }
 #endif
 
-INCLUDE_ASM("_Unknown/cSetupMan", func_00269A18__9cSetupManii);
+INCLUDE_ASM("_Unknown/cSetupMan", settingAcknowledged__9cSetupManii);
 #ifdef SKIP_ASM
-void cSetupMan::func_00269A18(int row, int value)
+void cSetupMan::settingAcknowledged(int row, int value)
 {
     LobbyMan::mLobbyMan->mEvents.push_back(new ("cSetupMan_Update", 0x20000000, 0) tUnknownSetupSettingEvent(row, value));
 }
 #endif
 
-INCLUDE_ASM("_Unknown/cSetupMan", func_00269AE0__9cSetupMani);
+INCLUDE_ASM("_Unknown/cSetupMan", hostReady__9cSetupMani);
 #ifdef SKIP_ASM
-void cSetupMan::func_00269AE0(int state)
+void cSetupMan::hostReady(int state)
 {
     mState = state;
     LobbyMan::mLobbyMan->mEvents.push_back(new ("cSetupMan_Update", 0x20000000, 0) tUnknownSetupReadyEvent(1));
 }
 #endif
 
-INCLUDE_ASM("_Unknown/cSetupMan", func_00269B90__9cSetupMani);
+INCLUDE_ASM("_Unknown/cSetupMan", readyAcknowledged__9cSetupMani);
 #ifdef SKIP_ASM
-void cSetupMan::func_00269B90(int state)
+void cSetupMan::readyAcknowledged(int state)
 {
     mState = state;
     LobbyMan::mLobbyMan->mEvents.push_back(new ("cSetupMan_Update", 0x20000000, 0) tUnknownSetupReadyEvent(0));
 }
 #endif
 
-INCLUDE_ASM("_Unknown/cSetupMan", func_00269C40__9cSetupMani);
+INCLUDE_ASM("_Unknown/cSetupMan", hostUnready__9cSetupMani);
 #ifdef SKIP_ASM
-void cSetupMan::func_00269C40(int state)
+void cSetupMan::hostUnready(int state)
 {
     mState = state;
     LobbyMan::mLobbyMan->mEvents.push_back(new ("cSetupMan_Update", 0x20000000, 0) tUnknownSetupUnreadyEvent(1));
 }
 #endif
 
-INCLUDE_ASM("_Unknown/cSetupMan", func_00269CF0__9cSetupMani);
+INCLUDE_ASM("_Unknown/cSetupMan", unreadyAcknowledged__9cSetupMani);
 #ifdef SKIP_ASM
-void cSetupMan::func_00269CF0(int state)
+void cSetupMan::unreadyAcknowledged(int state)
 {
     mState = state;
     LobbyMan::mLobbyMan->mEvents.push_back(new ("cSetupMan_Update", 0x20000000, 0) tUnknownSetupUnreadyEvent(0));

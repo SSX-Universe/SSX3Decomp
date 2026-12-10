@@ -122,7 +122,7 @@ extern const char* D_004A29C8;
 extern const char* D_004A29CC;
 extern const char* kTextureBigFileNames[11];
 // Adds one more big file of its own (unnamed).
-void func_00256188();
+void loadOverlayBig();
 // The loading thread's id (a copy of LoadThreadId that ps2main stores).
 extern int D_004A3ECC;
 // Run by initload between starting the audio and setting its volumes (unnamed): sets the loading thread's priority

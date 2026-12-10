@@ -51,7 +51,7 @@ INCLUDE_ASM("inline/uitextscroll_3A62A0", setScrollBar__13cUITextScrollP12cUIScr
 
 INCLUDE_ASM("inline/uitextscroll_3A62A0", setLinesOffset__13cUITextScrollUs);
 
-INCLUDE_ASM("inline/uitextscroll_3A62A0", getLinesOffset__C13cUITextScroll);
+INCLUDE_ASM("inline/uitextscroll_3A62A0", getLineOffset__C13cUITextScroll);
 
 INCLUDE_ASM("inline/uitextscroll_3A62A0", getLineSize__C13cUITextScroll);
 

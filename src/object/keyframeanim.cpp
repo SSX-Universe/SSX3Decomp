@@ -40,17 +40,17 @@ void cAnimFrame::init()
 }
 #endif
 
-INCLUDE_ASM("object/keyframeanim", func_00351410__10cAnimFrameP14cBxReplayFrame);
+INCLUDE_ASM("object/keyframeanim", writeToReplayFrame__10cAnimFrameP14cBxReplayFrame);
 #ifdef SKIP_ASM
-void cAnimFrame::func_00351410(cBxReplayFrame* data)
+void cAnimFrame::writeToReplayFrame(cBxReplayFrame* data)
 {
     data->write(reinterpret_cast<const char*>(Seg), sizeof(Seg));
 }
 #endif
 
-INCLUDE_ASM("object/keyframeanim", func_00351448__10cAnimFrameP14cBxReplayFrame);
+INCLUDE_ASM("object/keyframeanim", readFromReplayFrame__10cAnimFrameP14cBxReplayFrame);
 #ifdef SKIP_ASM
-void cAnimFrame::func_00351448(cBxReplayFrame* data)
+void cAnimFrame::readFromReplayFrame(cBxReplayFrame* data)
 {
     data->read(reinterpret_cast<char*>(Seg), sizeof(Seg));
 }

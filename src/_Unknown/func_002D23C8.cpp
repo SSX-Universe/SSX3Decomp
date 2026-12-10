@@ -1,9 +1,9 @@
 #include "common.h"
 
-INCLUDE_ASM("_Unknown/func_002D23C8", func_002D23C8__FPPcc);
+INCLUDE_ASM("_Unknown/func_002D23C8", put_char__FPPcc);
 #ifdef SKIP_ASM
 // Writes one byte at a moving cursor and advances it; returns 1.
-int func_002D23C8(char** cursor, char c)
+int put_char(char** cursor, char c)
 {
     **cursor = c;
     (*cursor)++;

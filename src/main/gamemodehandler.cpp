@@ -333,7 +333,7 @@ void cGMFreestyleHandler::func_00239938()
             count++;
         }
     }
-    func_0023C770(roster, count);
+    mixArray(roster, count);
     cGameModeHandler::pManager->iCharacters[0] = humanChar;
     cGameModeHandler::pManager->iCheatCharacters[0] = players->getRiderCheatCharID(human);
     cGameModeHandler::pManager->iCharacters[1] = rivalChar;
@@ -640,7 +640,7 @@ void cGMRaceHandler::func_0023A4F0()
             break;
         }
     }
-    func_0023C770(roster, 10);
+    mixArray(roster, 10);
     iHeatRoster[0][0] = playerChar;
     iHeatRoster[0][1] = roster[0];
     iHeatRoster[0][2] = roster[1];
@@ -885,7 +885,7 @@ void cGMMPRaceHandler::generateAIRiders()
     for (i = 0; i < 10; i++) {
         order[i] = i;
     }
-    func_0023C770(order, 10);
+    mixArray(order, 10);
     int slot = 2;
     for (i = 0; i < 10; i++) {
         if (order[i] != cGameModeHandler::pManager->iCharacters[0] && order[i] != cGameModeHandler::pManager->iCharacters[1]) {

@@ -711,7 +711,7 @@ void cWorldTriggerManager::MonitorTriggers(bool monitor, bool delayed)
     if (!monitor || !delayed) {
         mMonitorTriggers = monitor;
     } else {
-        cAudioInterface::bxAudio()->func_00289400();
+        cAudioInterface::bxAudio()->DelayMonitorTriggers();
     }
 }
 #endif

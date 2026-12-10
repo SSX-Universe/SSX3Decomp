@@ -44,7 +44,7 @@ void cGameAnimMap::initMap()
         GameAnimSort[i] = i;
     }
     gameanimcmphack = GameAnimHashes;
-    qsort(GameAnimSort, kGAD_Num, sizeof(GameAnimSort[0]), func_00314D60);
+    qsort(GameAnimSort, kGAD_Num, sizeof(GameAnimSort[0]), compareAnimSlots);
     gameanimcmphack = 0;
     memset(GameAnimMap, -1, sizeof(GameAnimMap));
 }
@@ -113,9 +113,9 @@ void cGameAnimMap::remSource(cAdfDataSource* source)
 }
 #endif
 
-INCLUDE_ASM("animation/gameanimmap", func_00315070__12cGameAnimMapG7tAnimID);
+INCLUDE_ASM("animation/gameanimmap", getAnimName__12cGameAnimMapG7tAnimID);
 #ifdef SKIP_ASM
-const char* cGameAnimMap::func_00315070(tAnimID anim)
+const char* cGameAnimMap::getAnimName(tAnimID anim)
 {
     for (int i = 0; i < kGAD_Num; i++) {
         if (anim == GameAnimMap[i]) {

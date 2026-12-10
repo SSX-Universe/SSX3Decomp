@@ -9,7 +9,7 @@
 class c2DRender {
 public:
     // Unnamed (devvy: drawRect1): drawRect(verts, rect) with every corner transformed by the 3x3 matrix.
-    void func_0038E2E8(struct tUnknownMenuVertex* verts, const float* rect, const struct t3Matrix* mat);
+    void drawRect(struct tUnknownMenuVertex* verts, const float* rect, const struct t3Matrix* mat);
     // A rectangle between two corners in the current view, filled with colour at depth z (PSP signature).
     void drawRect(const t2Vector& min, const t2Vector& max, const tARGB& colour, float z);
     // Unnamed overloads (the PSP build has more drawRect and drawRotRect overloads): a textured quad from the four
@@ -23,13 +23,13 @@ public:
     void drawRotRect(struct tBxVertex* verts, const struct tRect& rect, const struct tRect& uv,
                      const struct t3Matrix& transform);
     // Unnamed (devvy: drawRect(verts, rect)): sets the four vertex positions from {x, y, w, h} and draws the quad.
-    void func_0038E118(struct tUnknownMenuVertex* verts, const float* rect);
-    // Unnamed (devvy: drawRotRect(verts, rect)): func_0038E118 with the quad turned 90 degrees.
-    void func_0038E200(struct tUnknownMenuVertex* verts, const float* rect);
-    // Unnamed (devvy: drawRotRect1): func_0038E200 with every corner transformed by the 3x3 matrix.
-    void func_0038E468(struct tUnknownMenuVertex* verts, const float* rect, const struct t3Matrix* mat);
+    void drawRect(struct tUnknownMenuVertex* verts, const float* rect);
+    // Unnamed (devvy: drawRotRect(verts, rect)): drawRect with the quad turned 90 degrees.
+    void drawRotRect(struct tUnknownMenuVertex* verts, const float* rect);
+    // Unnamed (devvy: drawRotRect1): drawRotRect with every corner transformed by the 3x3 matrix.
+    void drawRotRect(struct tUnknownMenuVertex* verts, const float* rect, const struct t3Matrix* mat);
     // Unnamed (devvy: drawLine): draws a line from start to end in the colour {a, r, g, b} (0 to 1).
-    void func_0038ED90(t4Vector* start, t4Vector* end, float* colour);
+    void drawLine(t4Vector* start, t4Vector* end, float* colour);
 };
 
 // The 2D renderer (small data; its name isn't known).

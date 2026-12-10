@@ -53,7 +53,7 @@ INCLUDE_ASM("util/objectinterface", runInitScript__16cObjectInterfaceP15tInstanc
 #ifdef SKIP_ASM
 void cObjectInterface::runInitScript(tInstanceRecord* instance)
 {
-    cWScriptMan::TheWScriptMan->func_0030A610(instance);
+    cWScriptMan::TheWScriptMan->doOnInitScript(instance);
 }
 #endif
 

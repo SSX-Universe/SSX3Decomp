@@ -49,9 +49,9 @@ void cTextureElement::render(tRect rect, tARGB colour, int flags)
     quadVerts[3].u = rightU;
     quadVerts[3].v = bottomV;
     if (flags & 4) {
-        G2D->func_0038E200(reinterpret_cast<tUnknownMenuVertex*>(quadVerts), &rect.X);
+        G2D->drawRotRect(reinterpret_cast<tUnknownMenuVertex*>(quadVerts), &rect.X);
     } else {
-        G2D->func_0038E118(reinterpret_cast<tUnknownMenuVertex*>(quadVerts), &rect.X);
+        G2D->drawRect(reinterpret_cast<tUnknownMenuVertex*>(quadVerts), &rect.X);
     }
 }
 #endif

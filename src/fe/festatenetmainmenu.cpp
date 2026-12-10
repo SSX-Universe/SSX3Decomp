@@ -134,9 +134,9 @@ void cFEStateOnlineMainMenu::func_001C0138(cUIState* popup, unsigned int event)
         cFEStateNet::onPopupEvent(popup, 0xF);
         Unknown6B0 = 1;
         if (gotoState(new ("cFEStateMainMenu", 0, 0) cFEStateMainMenu(mpEngine))) {
-            BuddyMan::func_unknownInstance()->func_00261408();
-            LobbyMan::mLobbyMan->func_0025B800();
-            func_002591B8()->func_002636F0(0);
+            BuddyMan::func_unknownInstance()->disconnect();
+            LobbyMan::mLobbyMan->disconnect();
+            getConnMan()->disconnect(0);
         }
     } else {
         cFEStateNet::onPopupEvent(popup, event);
@@ -160,10 +160,10 @@ void cFEStateOnlineMainMenu::func_001C0240(cUIState* popup, unsigned int event)
 {
     if (event == 0xF) {
         cFEStateNet::onPopupEvent(popup, 0xF);
-        BuddyMan::mBuddyMan->func_00261408();
-        BuddyMan::mBuddyMan->func_00261070();
-        BuddyMan::mBuddyMan->func_00261058();
-        LobbyMan::mLobbyMan->func_0025B800();
+        BuddyMan::mBuddyMan->disconnect();
+        BuddyMan::mBuddyMan->purgeMessages();
+        BuddyMan::mBuddyMan->resetServer();
+        LobbyMan::mLobbyMan->disconnect();
         cFEStateNetAccountMem* account = new ("cFEStateNetAccountMem", 0, 0) cFEStateNetAccountMem(mpEngine, this, 0, 0, 0);
         account->miMiscData = 0x832;
         mpScreen->getEngine()->getStateStack()->pushPopup(account);
@@ -686,7 +686,7 @@ void cFEStateNetQuickPlayPopup::onWidgetEvent(cUIThing* widget, unsigned int eve
         Unknown6D0[2] = static_cast<cUIListBox*>(Unknown6F8[7])->getCurrentEntryData();
         Unknown6D0[3] = static_cast<cUIListBox*>(Unknown6F8[8])->getCurrentEntryData();
         Unknown6D0[4] = static_cast<cUIListBox*>(Unknown6F8[9])->getCurrentEntryData();
-        LobbyMan::mLobbyMan->func_0025EE20(Unknown6D0, mCurrentCtrl);
+        LobbyMan::mLobbyMan->requestQuickMatch(Unknown6D0, mCurrentCtrl);
         Unknown6E4->setVisible(true);
         Unknown6F4->setUnicodeStringByID(GetHashValue32("kT_BTNCancel"));
         Unknown6E8 = 0x1E;
@@ -807,7 +807,7 @@ int cFEStateNetQuickPlayPopup::onNetEvent(int event, void* data)
         break;
     case 0x10C:
     case 0x112:
-        mpEngine->getStateStack()->func_0039F698();
+        mpEngine->getStateStack()->popToState();
         func_001AB178(event);
         break;
     case 0xE7:
@@ -1370,7 +1370,7 @@ INCLUDE_ASM("fe/festatenetmainmenu", updateSkip__13cFEStateStats);
 #ifdef SKIP_ASM
 void cFEStateStats::updateSkip()
 {
-    BuddyMan::func_unknownInstance()->func_00262768(1, 5, 0, 0, 0);
+    BuddyMan::func_unknownInstance()->setPresence(1, 5, 0, 0, 0);
 }
 #endif
 
@@ -1474,7 +1474,7 @@ void cFEStateStats::func_001C3310()
     int value;
     int rank;
     if (mpScreen) {
-        int count = LobbyMan::mLobbyMan->func_0025F338();
+        int count = LobbyMan::mLobbyMan->getRankCount();
         cUIMenu* menu = static_cast<cUIMenu*>(mpScreen->getObjectByHashName(GetHashValue32("ResultsMenu")));
         if (menu) {
             if (menu->mScrollItemNum != count) {
@@ -1502,7 +1502,7 @@ void cFEStateStats::func_001C3310()
             cUIText* results = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32(name)));
             sprintf(name, "pointsItem0%i", row);
             cUIText* points = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32(name)));
-            tUnknownListEntry* entry = LobbyMan::mLobbyMan->func_0025F388(first, pa, pb);
+            tUnknownListEntry* entry = LobbyMan::mLobbyMan->getRankEntry(first, pa, pb);
             if (entry && count > 0) {
                 if (points) {
                     if (Unknown6EC) {
@@ -1661,7 +1661,7 @@ void cFEStateStats::onWidgetEvent(cUIThing* widget, unsigned int event)
                             pos.x = pos.x + -40.0f;
                             rank->mPosition = pos;
                             rank->setVisible(true);
-                            setSlider(i + Unknown6E8, LobbyMan::mLobbyMan->func_0025F338());
+                            setSlider(i + Unknown6E8, LobbyMan::mLobbyMan->getRankCount());
                             break;
                         }
                     }
@@ -2004,7 +2004,7 @@ INCLUDE_ASM("fe/festatenetmainmenu", requestStats__13cFEStateStatsi);
 void cFEStateStats::requestStats(int unknown)
 {
     Unknown6E8 = 0;
-    LobbyMan::mLobbyMan->func_0025E348(unknown);
+    LobbyMan::mLobbyMan->setRankList(unknown);
 }
 #endif
 
@@ -2157,7 +2157,7 @@ void cFEStateNetNews::onCreateScreen()
     mpScreen = getEngine()->addScreenByHashName(this, GetHashValue32("252News"), 0);
     if (mpScreen) {
         mpScreen->playFrame(0, cUIThread::kTHREAD_PRIMARY);
-        LobbyMan::mLobbyMan->func_0025E0C8(1);
+        LobbyMan::mLobbyMan->requestNews(1);
     }
 }
 #endif
@@ -2166,7 +2166,7 @@ INCLUDE_ASM("fe/festatenetmainmenu", updateSkip__15cFEStateNetNews);
 #ifdef SKIP_ASM
 void cFEStateNetNews::updateSkip()
 {
-    BuddyMan::func_unknownInstance()->func_00262768(1, 4, 0, 0, 0);
+    BuddyMan::func_unknownInstance()->setPresence(1, 4, 0, 0, 0);
 }
 #endif
 

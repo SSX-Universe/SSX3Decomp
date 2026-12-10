@@ -98,8 +98,8 @@ void HasherDestroy(void* hasher);
 void HashStrAdd(void* hasher, const char* name, void* value);
 void* HashStrDel(void* hasher, const char* name);
 
-void* func_002591E8(int size); // DirtySock's alloc
-void func_00259210(void* ptr); // DirtySock's free
+void* LobbyAlloc(int size); // DirtySock's alloc
+void LobbyFree(void* ptr); // DirtySock's free
 int func_003F5D88(ProtoAriesRefT* ref); // the connection's millisecond tick
 extern BuddyProdT D_004512D8[];         // the product names
 extern int D_004512B0[];                // the tag of each request slot: 'addu', 'delu', 'send'
@@ -398,7 +398,7 @@ INCLUDE_ASM("dirtysock/buddyapi", BuddyApiCreate);
 #ifdef SKIP_ASM
 BuddyApiRefT* BuddyApiCreate(const char* resource, const char* date)
 {
-    BuddyApiRefT* ref = func_002591E8(sizeof(BuddyApiRefT));
+    BuddyApiRefT* ref = LobbyAlloc(sizeof(BuddyApiRefT));
 
     if (ref != 0) {
         memset(ref, 0, sizeof(BuddyApiRefT));
@@ -422,7 +422,7 @@ void BuddyApiDestroy(BuddyApiRefT* ref)
     BuddyApiDisconnect(ref);
     BuddyApiFlush(ref);
     ProtoAriesDestroy(ref->aries);
-    func_00259210(ref);
+    LobbyFree(ref);
 }
 #endif
 
@@ -564,7 +564,7 @@ void BuddyApiFlush(BuddyApiRefT* ref)
         void* entry;
 
         while ((entry = HasherFlush(ref->hasher)) != 0) {
-            func_00259210(DispListDel(ref->roster, entry));
+            LobbyFree(DispListDel(ref->roster, entry));
         }
         if (ref->rosterCallback != 0) {
             BuddyMsgT msg;
@@ -658,7 +658,7 @@ int BuddyApiAdd(BuddyApiRefT* ref, const BuddyRosterT* buddy, BuddyCallbackT cal
 
     entry = HashStrFind(ref->hasher, buddy->name);
     if (entry == 0) {
-        player = func_002591E8(sizeof(BuddyRosterT));
+        player = LobbyAlloc(sizeof(BuddyRosterT));
         *player = *buddy;
         HashStrAdd(ref->hasher, player->name, DispListAdd(ref->roster, player));
     } else {
@@ -752,7 +752,7 @@ int BuddyApiDel(BuddyApiRefT* ref, const BuddyRosterT* buddy, BuddyCallbackT cal
             }
             if ((player->flags & 0x100204) == 0) {
                 HashStrDel(ref->hasher, buddy->name);
-                func_00259210(DispListDel(ref->roster, entry));
+                LobbyFree(DispListDel(ref->roster, entry));
             }
             result = 0;
         }
@@ -1005,7 +1005,7 @@ void BuddyApiUpdate(BuddyApiRefT* ref)
                     entry = HashStrFind(ref->hasher, name);
                     if (entry == 0) {
                         if (strlen(name) < sizeof(name)) {
-                            player = func_002591E8(sizeof(BuddyRosterT));
+                            player = LobbyAlloc(sizeof(BuddyRosterT));
                             memset(player, 0, sizeof(BuddyRosterT));
                             strcpy(player->name, name);
                             entry = DispListAdd(ref->roster, player);
@@ -1056,7 +1056,7 @@ void BuddyApiUpdate(BuddyApiRefT* ref)
                                 ref->slots[0].callback(ref, &msg, ref->slots[0].userData);
                             }
                             DispListDel(ref->roster, HashStrDel(ref->hasher, player->name));
-                            func_00259210(player);
+                            LobbyFree(player);
                         } else {
                             TagFieldGetString(TagFieldFind(msg.data, "FUSR"), name, sizeof(name), "");
                             _BuddyApiTruncUsername(name);

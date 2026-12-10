@@ -1,9 +1,9 @@
 #include "common.h"
 #include "util/comm/commendian.h"
 
-INCLUDE_ASM("_Unknown/func_002D2790", func_002D2790__FPPcRc);
+INCLUDE_ASM("_Unknown/func_002D2790", get_char__FPPcRc);
 #ifdef SKIP_ASM
-int func_002D2790(char** stream, char& value)
+int get_char(char** stream, char& value)
 {
     value = **stream;
     (*stream)++;

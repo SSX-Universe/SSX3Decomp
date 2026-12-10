@@ -8,17 +8,17 @@
 // The keyboard library's state buffer.
 extern char D_005371D0[];
 
-INCLUDE_ASM("online/usbkeyboard", func_00266788__Fv);
+INCLUDE_ASM("online/usbkeyboard", createUsbKeyboard__Fv);
 #ifdef SKIP_ASM
-void func_00266788()
+void createUsbKeyboard()
 {
     D_004A33F0 = new ("cUsbKeyboard", 0x20000000, 0) cUsbKeyboard;
 }
 #endif
 
-INCLUDE_ASM("online/usbkeyboard", func_002667C0__Fv);
+INCLUDE_ASM("online/usbkeyboard", destroyUsbKeyboard__Fv);
 #ifdef SKIP_ASM
-void func_002667C0()
+void destroyUsbKeyboard()
 {
     if (D_004A33F0) {
         delete D_004A33F0;

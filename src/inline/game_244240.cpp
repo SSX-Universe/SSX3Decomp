@@ -161,11 +161,11 @@ INCLUDE_ASM("inline/game_244240", isInDeleteOperation__17cMCOverlayManager);
 
 INCLUDE_ASM("inline/game_244240", isInLoadOperation__17cMCOverlayManager);
 
-INCLUDE_ASM("inline/game_244240", func_00244790__17cMCOverlayManager);
+INCLUDE_ASM("inline/game_244240", isCardStatusErrorUnacknowledged__17cMCOverlayManager);
 
-INCLUDE_ASM("inline/game_244240", func_002447B0__17cMCOverlayManager);
+INCLUDE_ASM("inline/game_244240", isCardStatusError__17cMCOverlayManager);
 
-INCLUDE_ASM("inline/game_244240", func_002447C0__17cMCOverlayManager);
+INCLUDE_ASM("inline/game_244240", getCardStatus__17cMCOverlayManager);
 
 INCLUDE_ASM("inline/game_244240", forceCardStatusAck__17cMCOverlayManager);
 
@@ -179,13 +179,13 @@ INCLUDE_ASM("inline/game_244240", getNewFileName__17cMCOverlayManager);
 
 INCLUDE_ASM("inline/game_244240", PollForFullCard__17cMCOverlayManagerb);
 
-INCLUDE_ASM("inline/game_244240", func_00244840__17cMCOverlayManagerb);
+INCLUDE_ASM("inline/game_244240", PollForUnformatted__17cMCOverlayManagerb);
 
-INCLUDE_ASM("inline/game_244240", func_00244848__17cMCOverlayManagerb);
+INCLUDE_ASM("inline/game_244240", PollForNoCard__17cMCOverlayManagerb);
 
-INCLUDE_ASM("inline/game_244240", func_00244850__17cMCOverlayManagerb);
+INCLUDE_ASM("inline/game_244240", ShowCardChangeNotify__17cMCOverlayManagerb);
 
-INCLUDE_ASM("inline/game_244240", func_00244858__17cMCOverlayManagerb);
+INCLUDE_ASM("inline/game_244240", RetryToInit__17cMCOverlayManagerb);
 
 INCLUDE_ASM("inline/game_244240", CallbackMemcard__17cMCOverlayManager);
 

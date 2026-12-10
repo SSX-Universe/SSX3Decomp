@@ -131,9 +131,9 @@ void cRiderSphereTree::ApplyTransform(const t4Matrix& m, float scale)
 }
 #endif
 
-INCLUDE_ASM("intersect/riderspheretree", func_00329CE0__C16cRiderSphereTreeR9tBoundBox);
+INCLUDE_ASM("intersect/riderspheretree", GetBoundBox__C16cRiderSphereTreeR9tBoundBox);
 #ifdef SKIP_ASM
-void cRiderSphereTree::func_00329CE0(tBoundBox& box) const
+void cRiderSphereTree::GetBoundBox(tBoundBox& box) const
 {
     box.MinPoint = box.MaxPoint = boundCen;
     for (int i = 0; i < listLen; i++) {

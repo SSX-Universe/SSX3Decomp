@@ -25,7 +25,7 @@ public:
     void Update(); // PSP name
     void GetMaskBoundBox(t4Vector& min, t4Vector& max) const; // PSP name
     // The box around every sphere, ignoring the mask (no callers in retail).
-    void func_00329CE0(tBoundBox& box) const;
+    void GetBoundBox(tBoundBox& box) const;
     cRiderSphereTree();
     cRiderSphereTree(const cRiderSphereTree& other);
     ~cRiderSphereTree();

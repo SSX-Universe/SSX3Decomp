@@ -59,8 +59,8 @@ public:
     }
     float getStartTime() const;
     // Unnamed: write and read the segments (the cAnimFrameState part) to and from a replay frame.
-    void func_00351410(cBxReplayFrame* data);
-    void func_00351448(cBxReplayFrame* data);
+    void writeToReplayFrame(cBxReplayFrame* data);
+    void readFromReplayFrame(cBxReplayFrame* data);
 
     /* 0x00 */ int Seg[16]; // cAnimFrameState base (PSP): each active channel's current segment
     /* 0x40 */ const tAnimRecord* AnimRecord;

@@ -13,9 +13,9 @@
 #define D_CTRL EE_REG(0x1000E000)
 #define D_PCR EE_REG(0x1000E020)
 
-INCLUDE_ASM("render/dmautil", func_00371EA0__FPvi);
+INCLUDE_ASM("render/dmautil", sendVif1Chain__FPvi);
 #ifdef SKIP_ASM
-void func_00371EA0(void* data, int flags)
+void sendVif1Chain(void* data, int flags)
 {
     if (flags & 4) {
         while (*D1_CHCR & 0x100) {
@@ -39,9 +39,9 @@ void func_00371EA0(void* data, int flags)
 }
 #endif
 
-INCLUDE_ASM("render/dmautil", func_00371F98__FPvi);
+INCLUDE_ASM("render/dmautil", sendGifChain__FPvi);
 #ifdef SKIP_ASM
-void func_00371F98(void* data, int flags)
+void sendGifChain(void* data, int flags)
 {
     if (flags & 4) {
         while (*D2_CHCR & 0x100) {
@@ -65,9 +65,9 @@ void func_00371F98(void* data, int flags)
 }
 #endif
 
-INCLUDE_ASM("render/dmautil", func_00372098__Fi);
+INCLUDE_ASM("render/dmautil", setDmaEnable__Fi);
 #ifdef SKIP_ASM
-void func_00372098(int enable)
+void setDmaEnable(int enable)
 {
     if (enable) {
         *D_CTRL |= 1;

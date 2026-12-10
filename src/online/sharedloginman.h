@@ -10,7 +10,7 @@
 struct cSharedLoginMan;
 class cPS2MemCard;
 
-extern cSharedLoginMan* SharedLoginMan; // the object func_00265880 allocates
+extern cSharedLoginMan* SharedLoginMan; // the object createSharedLoginMan allocates
 extern int D_004A33D4; // the state the callbacks below leave for the manager
 extern cPS2MemCard* D_004A33D8; // the memory card the functions below drive
 extern int D_004A33DC; // its device
@@ -28,38 +28,38 @@ extern tUnknownLoginConfig D_004A5B48;
 extern char D_00536760[]; // the request's work buffer; also the first of two 0x11-byte strings
 extern char D_00536771[];
 
-// The 8-byte object func_00265880 allocates. Named from its allocation tag "cSharedLoginMan"; the instance's name
+// The 8-byte object createSharedLoginMan allocates. Named from its allocation tag "cSharedLoginMan"; the instance's name
 // is from the July 17 prototype's assert "!SharedLoginMan" (online/sharedloginman.cpp). Its states have no confirmed meanings.
 struct cSharedLoginMan {
     cSharedLoginMan();
     ~cSharedLoginMan();
     // Unnamed (see docs/unnamed_symbols.md): set up and shut down.
-    void func_00265950();
-    void func_002659C0();
-    void func_00265D98(); // starts the first request
+    void init(); // descriptive name
+    void shutdown(); // descriptive name
+    void startLoad(); // starts the first request
     void func_00265DF0();
     void func_00265E00();
     void func_00265E10();
     void func_00265E20();
     void func_00265E30();
-    int func_00265E40();
-    int func_00265E80();
-    int func_00265EC8();
+    int startSave(); // descriptive name
+    int startCreate(); // descriptive name
+    int startDelete(); // descriptive name
     void func_00265F00();
 
     /* 0x0 */ int State;
     /* 0x4 */ int Unknown4;
 };
 
-void func_00265880(); // unnamed; allocates SharedLoginMan
-void func_00265D08(cSharedLoginMan* login); // unnamed; ignores its argument
-int func_00265A38(cSharedLoginMan* login); // unnamed; ignores its argument
-void func_00265A68(cSharedLoginMan* login); // unnamed
-void func_002659E8(cSharedLoginMan* login); // unnamed; ignores its argument
-bool func_00265D38(cSharedLoginMan* login); // unnamed; ignores its argument
-void func_002658B8(); // unnamed
-int func_00265CB0(cSharedLoginMan* login); // unnamed
-bool func_00265D68(cSharedLoginMan* login); // unnamed; ignores its argument
+void createSharedLoginMan(); // unnamed; allocates SharedLoginMan
+void sharedLoginClearCardChanged(cSharedLoginMan* login); // unnamed; ignores its argument
+int sharedLoginGetFreeSpace(cSharedLoginMan* login); // unnamed; ignores its argument
+void sharedLoginUpdate(cSharedLoginMan* login); // unnamed
+void sharedLoginCheckDevice(cSharedLoginMan* login); // unnamed; ignores its argument
+bool sharedLoginCardChanged(cSharedLoginMan* login); // unnamed; ignores its argument
+void destroySharedLoginMan(); // unnamed
+int sharedLoginIsUnformatted(cSharedLoginMan* login); // unnamed
+bool sharedLoginIsAvailable(cSharedLoginMan* login); // unnamed; ignores its argument
 void func_00265F18(const char* string);
 void func_00265F68(const char* string);
 int func_00266010(const void* source);

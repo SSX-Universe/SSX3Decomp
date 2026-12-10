@@ -25,13 +25,13 @@ void cPS2DeferManager::func_00364360(unsigned long** chain)
     packet.Unknown4 = reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(*chain) + 0x30);
     packet.func_003625C0((state.Unknown0[0] & 0xC) >> 2, 0);
     packet.func_00362478((state.Unknown0[1] & 0x7C) >> 2, (static_cast<unsigned int>(state.Unknown0[0]) >> 12) & 0xFF, 0);
-    packet.func_00362660(graphics->Unknown5A80, graphics->Unknown5A40, (static_cast<unsigned int>(state.Unknown0[1]) >> 22) & 1, 0);
-    packet.func_003626D8((static_cast<unsigned int>(state.Unknown0[1]) >> 23) & 3, (static_cast<unsigned int>(state.Unknown0[1]) >> 20) & 3,
+    packet.setZBuffer(graphics->Unknown5A80, graphics->Unknown5A40, (static_cast<unsigned int>(state.Unknown0[1]) >> 22) & 1, 0);
+    packet.setTest((static_cast<unsigned int>(state.Unknown0[1]) >> 23) & 3, (static_cast<unsigned int>(state.Unknown0[1]) >> 20) & 3,
                          (state.Unknown0[1] & 0xFF000) >> 12, 0);
     packet.func_003625C0((state.Unknown0[0] & 0x30) >> 4, 1);
     packet.func_00362478((state.Unknown0[1] & 0xF80) >> 7, (static_cast<unsigned int>(state.Unknown0[0]) >> 20) & 0xFF, 1);
-    packet.func_00362660(graphics->Unknown5A80, graphics->Unknown5A40, (static_cast<unsigned int>(state.Unknown0[1]) >> 23) & 1, 1);
-    packet.func_003626D8((static_cast<unsigned int>(state.Unknown0[1]) >> 25) & 3, (static_cast<unsigned int>(state.Unknown0[1]) >> 22) & 3,
+    packet.setZBuffer(graphics->Unknown5A80, graphics->Unknown5A40, (static_cast<unsigned int>(state.Unknown0[1]) >> 23) & 1, 1);
+    packet.setTest((static_cast<unsigned int>(state.Unknown0[1]) >> 25) & 3, (static_cast<unsigned int>(state.Unknown0[1]) >> 22) & 3,
                          (state.Unknown0[1] & 0xFF000) >> 12, 1);
     packet.func_003627A8(*chain, 1);
 }
@@ -87,10 +87,10 @@ void cPS2DeferManager::func_003645B8(const t4Matrix* matrices)
 }
 #endif
 
-INCLUDE_ASM("render/bxps2deferman", func_00364B88__16cPS2DeferManagerRC15tUnknownScissor);
+INCLUDE_ASM("render/bxps2deferman", SetScissor__16cPS2DeferManagerRC15tUnknownScissor);
 #ifdef SKIP_ASM
 // Finds the scissor in the table and makes it current, or appends it (there is no capacity check).
-void cPS2DeferManager::func_00364B88(const tUnknownScissor& scissor)
+void cPS2DeferManager::SetScissor(const tUnknownScissor& scissor)
 {
     int i;
     mActivePortIndex = -1;
@@ -112,9 +112,9 @@ void cPS2DeferManager::func_00364B88(const tUnknownScissor& scissor)
 }
 #endif
 
-INCLUDE_ASM("render/bxps2deferman", func_00364C90__16cPS2DeferManagerRC10sDrawState);
+INCLUDE_ASM("render/bxps2deferman", SetDrawState__16cPS2DeferManagerRC10sDrawState);
 #ifdef SKIP_ASM
-void cPS2DeferManager::func_00364C90(const sDrawState& state)
+void cPS2DeferManager::SetDrawState(const sDrawState& state)
 {
     Unknown69CA8 = state;
 }

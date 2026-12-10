@@ -2,10 +2,10 @@
 #include "vector.h"
 #include "_Unknown/tUnknownVu0Patch.h"
 
-INCLUDE_ASM("_Unknown/func_00391480", func_00391480__16tUnknownVu0PatchP8t4Vector);
+INCLUDE_ASM("_Unknown/func_00391480", ReadResults__16tUnknownVu0PatchP8t4Vector);
 #ifdef SKIP_ASM
 // Copies 0x640 bytes of VU0 data memory (mapped at 0x11004200) to dest.
-void tUnknownVu0Patch::func_00391480(t4Vector* dest)
+void tUnknownVu0Patch::ReadResults(t4Vector* dest)
 {
     const t4Vector* src = reinterpret_cast<const t4Vector*>(0x11004200);
     for (int i = 9; i >= 0; i--) {

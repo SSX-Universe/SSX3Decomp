@@ -55,7 +55,7 @@ void cPS2GraphicsMan::func_0036A428(char* table, int index)
     D_004A5A40[index] = state->Exponent;
     D_004A5A48[index] = state->Density;
     tUnknownScratchpadRing* ring = D_004A4474;
-    int* clut = reinterpret_cast<int*>(ring->func_0038F460(table, 0x400, 0));
+    int* clut = reinterpret_cast<int*>(ring->GetBuffer(table, 0x400, 0));
     int i;
     switch (state->Exponent) {
     case 0:
@@ -85,7 +85,7 @@ void cPS2GraphicsMan::func_0036A428(char* table, int index)
     for (i = nearIndex; i < 0x100; i++) {
         clut[(i & ~0x18) | ((i & 8) << 1) | ((i & 0x10) >> 1)] = colour | 0x80000000;
     }
-    ring->func_0038F598(0x400, 4);
+    ring->Flush(0x400, 4);
 }
 #endif
 
@@ -155,21 +155,21 @@ void cPS2GraphicsMan::func_0036AC00(int index, unsigned long** chain, char** upl
     char* table = D_00507B80 + (index << 10);
     func_0036A428(table, index);
     tUnknownScratchpadRing* ring = D_004A4474;
-    char* packet = ring->func_0038F460(*upload, -1, 0);
+    char* packet = ring->GetBuffer(*upload, -1, 0);
     int block = mpTexMan->mTexMem.func_00366CE0(0x400, 0x7FFFFFFF, 0, 0, true);
     tUnknownTexBlock* record = &mpTexMan->mTexMem.mBlocks[block];
     func_0036AA60(reinterpret_cast<int>(table), record->mFlags >> 8, &packet);
-    *upload = ring->func_0038F668(packet, 4);
-    packet = ring->func_0038F460(*upload, -1, 0);
+    *upload = ring->FlushTo(packet, 4);
+    packet = ring->GetBuffer(*upload, -1, 0);
     int zPage = Unknown5A80;
     int framePage = Unknown5A84;
     int height = GetScreenHeight();
     func_0036AE20(index, zPage, framePage, height * 2, &packet);
-    *upload = ring->func_0038F668(packet, 4);
-    packet = ring->func_0038F460(*upload, -1, 0);
+    *upload = ring->FlushTo(packet, 4);
+    packet = ring->GetBuffer(*upload, -1, 0);
     func_0036B158(index, record->mFlags >> 8, &packet);
-    *upload = ring->func_0038F668(packet, 4);
-    mpTexMan->mTexMem.func_003663D8(block);
+    *upload = ring->FlushTo(packet, 4);
+    mpTexMan->mTexMem.freeBlock(block);
     mpTexMan->func_00368138(*chain);
 }
 #endif
@@ -419,7 +419,7 @@ void cPS2GraphicsMan::func_0036B9D8(int texBase, int texWidth, int u, int v, int
     int xEnd = width << 4;
     int x0;
     int x1;
-    unsigned long* packet = reinterpret_cast<unsigned long*>(ring->func_0038F460(*upload, -1, 0));
+    unsigned long* packet = reinterpret_cast<unsigned long*>(ring->GetBuffer(*upload, -1, 0));
     int grey = (int)(intensity / (float)passes);
     int frameWidth = width / 64;
     if (frameWidth <= 0) {
@@ -461,9 +461,9 @@ void cPS2GraphicsMan::func_0036B9D8(int texBase, int texWidth, int u, int v, int
     packet[2] = grey | ((unsigned long)grey << 8) | ((unsigned long)grey << 16) | 0x3F80000080000000;
     packet[3] = 1;
     packet += 4;
-    *upload = ring->func_0038F668(reinterpret_cast<char*>(packet), 4);
+    *upload = ring->FlushTo(reinterpret_cast<char*>(packet), 4);
 
-    packet = reinterpret_cast<unsigned long*>(ring->func_0038F460(*upload, -1, 0));
+    packet = reinterpret_cast<unsigned long*>(ring->GetBuffer(*upload, -1, 0));
     x1 = 0x200;
     x0 = 0;
     for (int i = 0; i < cols; i++) {
@@ -484,12 +484,12 @@ void cPS2GraphicsMan::func_0036B9D8(int texBase, int texWidth, int u, int v, int
     packet[0] = 0x156;
     packet[1] = 0;
     packet += 2;
-    *upload = ring->func_0038F668(reinterpret_cast<char*>(packet), 4);
+    *upload = ring->FlushTo(reinterpret_cast<char*>(packet), 4);
     if (passes < 2) {
         return;
     }
 
-    packet = reinterpret_cast<unsigned long*>(ring->func_0038F460(*upload, -1, 0));
+    packet = reinterpret_cast<unsigned long*>(ring->GetBuffer(*upload, -1, 0));
     x1 = 0x200;
     x0 = 0;
     for (int i = 0; i < cols; i++) {
@@ -507,12 +507,12 @@ void cPS2GraphicsMan::func_0036B9D8(int texBase, int texWidth, int u, int v, int
         x1 = (x1 + 0x200 < xEnd) ? x1 + 0x200 : xEnd;
         packet += 8;
     }
-    *upload = ring->func_0038F668(reinterpret_cast<char*>(packet), 4);
+    *upload = ring->FlushTo(reinterpret_cast<char*>(packet), 4);
     if (passes < 3) {
         return;
     }
 
-    packet = reinterpret_cast<unsigned long*>(ring->func_0038F460(*upload, -1, 0));
+    packet = reinterpret_cast<unsigned long*>(ring->GetBuffer(*upload, -1, 0));
     x1 = 0x200;
     x0 = 0;
     for (int i = 0; i < cols; i++) {
@@ -530,12 +530,12 @@ void cPS2GraphicsMan::func_0036B9D8(int texBase, int texWidth, int u, int v, int
         x1 = (x1 + 0x200 < xEnd) ? x1 + 0x200 : xEnd;
         packet += 8;
     }
-    *upload = ring->func_0038F668(reinterpret_cast<char*>(packet), 4);
+    *upload = ring->FlushTo(reinterpret_cast<char*>(packet), 4);
     if (passes < 4) {
         return;
     }
 
-    packet = reinterpret_cast<unsigned long*>(ring->func_0038F460(*upload, -1, 0));
+    packet = reinterpret_cast<unsigned long*>(ring->GetBuffer(*upload, -1, 0));
     x0 = 0;
     x1 = 0x200;
     for (int i = 0; i < cols; i++) {
@@ -553,7 +553,7 @@ void cPS2GraphicsMan::func_0036B9D8(int texBase, int texWidth, int u, int v, int
         x1 = (x1 + 0x200 < xEnd) ? x1 + 0x200 : xEnd;
         packet += 8;
     }
-    *upload = ring->func_0038F668(reinterpret_cast<char*>(packet), 4);
+    *upload = ring->FlushTo(reinterpret_cast<char*>(packet), 4);
 }
 #endif
 
@@ -568,7 +568,7 @@ void cPS2GraphicsMan::func_0036C188(int frameAddr, int width, int height, int gr
     int cols = width / 32;
     int step = (width / cols) << 4;
     tUnknownScratchpadRing* ring = D_004A4474;
-    unsigned long* packet = reinterpret_cast<unsigned long*>(ring->func_0038F460(*upload, -1, 0));
+    unsigned long* packet = reinterpret_cast<unsigned long*>(ring->GetBuffer(*upload, -1, 0));
     int frameWidth = width / 64;
     if (frameWidth <= 0) {
         frameWidth = 1;
@@ -603,7 +603,7 @@ void cPS2GraphicsMan::func_0036C188(int frameAddr, int width, int height, int gr
         x1 += step;
         packet += 4;
     }
-    *upload = ring->func_0038F668(reinterpret_cast<char*>(packet), 4);
+    *upload = ring->FlushTo(reinterpret_cast<char*>(packet), 4);
 }
 #endif
 
@@ -617,7 +617,7 @@ void cPS2GraphicsMan::func_0036C398(int texBase, int texWidth, int texHeight, in
     int step = (texWidth / cols) << 4;
     tUnknownScratchpadRing* ring = D_004A4474;
     int zPage = Unknown5A80;
-    unsigned long* packet = reinterpret_cast<unsigned long*>(ring->func_0038F460(*upload, -1, 0));
+    unsigned long* packet = reinterpret_cast<unsigned long*>(ring->GetBuffer(*upload, -1, 0));
     packet[0] = (cols * 4 + 13) | 0x10000000;
     packet[1] = 0;
     packet += 2;
@@ -678,7 +678,7 @@ void cPS2GraphicsMan::func_0036C398(int texBase, int texWidth, int texHeight, in
         u1 += step;
         packet += 8;
     }
-    *upload = ring->func_0038F668(reinterpret_cast<char*>(packet), 4);
+    *upload = ring->FlushTo(reinterpret_cast<char*>(packet), 4);
 }
 #endif
 

@@ -67,7 +67,7 @@ enum tMCOverlayManagerState {
 };
 
 // Copies a fixed string into the buffer (see docs/unnamed_symbols.md).
-void func_00241AA0(unsigned short* dest, int size);
+void getProductCode(unsigned short* dest, int size);
 
 // A memory card device's status. Size 0xE0 (bool is 4 bytes on PS2; 0xD4 in the PSP build).
 struct sdevice {
@@ -221,13 +221,13 @@ public:
     void setNewFileName(const char* name);
     unsigned short* getNewFileName() { return mNewFileName; }
     // Inline copies with no PSP name (main/gamerender).
-    void func_00244840(bool poll) { mPollForUnformatted = poll; }
-    void func_00244848(bool poll) { mPollForNoCard = poll; }
-    void func_00244850(bool show) { mShowCardChangeNotify = show; }
-    void func_00244858(bool retry) { mRetryToInit = retry; }
-    bool func_00244790() { return !mCurrDeviceStateAck && mCurrDeviceStateLast != 0; }
-    bool func_002447B0() { return mCurrDeviceStateLast != 0; }
-    int func_002447C0() { return mCurrDeviceStateLast; }
+    void PollForUnformatted(bool poll) { mPollForUnformatted = poll; }
+    void PollForNoCard(bool poll) { mPollForNoCard = poll; }
+    void ShowCardChangeNotify(bool show) { mShowCardChangeNotify = show; }
+    void RetryToInit(bool retry) { mRetryToInit = retry; }
+    bool isCardStatusErrorUnacknowledged() { return !mCurrDeviceStateAck && mCurrDeviceStateLast != 0; }
+    bool isCardStatusError() { return mCurrDeviceStateLast != 0; }
+    int getCardStatus() { return mCurrDeviceStateLast; }
     int func_002447D8() { return ((static_cast<unsigned int>(mCurrDeviceStateLast) >> 5) & 0xF) - 1; }
     bool updateDeviceStateMonitor();
     int getDeviceState(); // sDeviceState in the PSP build
@@ -289,8 +289,8 @@ public:
     void GetDeviceFreeString(int device, unsigned short* string);
     void setTitleString(int slot);
     void GetDeviceTotalString(int device, unsigned short* string);
-    void func_0023E8A0(bool proceed);
-    int func_002419D8(int device);
+    void CheckForCard(bool proceed);
+    int GetFreeSpace(int device);
     char func_00241DC0();
     bool hasCardStatusCriticalError();
     void ManagerLoseState();
@@ -340,7 +340,7 @@ public:
     bool isManagerSaved();
     static bool isSaveInProgress();
     // Unnamed (see docs/unnamed_symbols.md): the last device state has an error nobody has acknowledged.
-    bool func_0023D7A8();
+    bool isLoadCardStatusErrorUnacknowledged();
     void WriteFile(const char* name, char* data, int size);
     void WriteFile(int slot, char* data, int size);
     // The number of files to list: mMaxFiles, or the card's limit if that is smaller.

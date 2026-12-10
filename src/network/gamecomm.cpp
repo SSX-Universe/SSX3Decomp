@@ -531,7 +531,7 @@ void cGameComm::displayError()
             }
         }
         if (D_004A33F4) {
-            func_00266DF8(D_004A33F4);
+            voipStop(D_004A33F4);
         }
         updateMessageDisplay();
         m_bInGame = false;
@@ -779,9 +779,9 @@ void cGameComm::updateCmdQueue()
 }
 #endif
 
-INCLUDE_ASM("network/gamecomm", readPacket__9cGameCommPvi);
+INCLUDE_ASM("network/gamecomm", getQueuedChat__9cGameCommPvi);
 #ifdef SKIP_ASM
-bool cGameComm::readPacket(void* pData, int size)
+bool cGameComm::getQueuedChat(void* pData, int size)
 {
     return readPacket(1, pData, size) > 0;
 }
@@ -1092,17 +1092,17 @@ void cGameComm::gameStartRace()
 {
     if (mState < kGameComm_GameOver) {
         if (!BuddyMan::mBuddyMan) {
-            BuddyMan::func_00260F80();
+            BuddyMan::construct();
         }
         if (!BuddyMan::mBuddyMan->func_00261460()) {
-            BuddyMan::mBuddyMan->func_002613C8();
+            BuddyMan::mBuddyMan->reconnect();
         }
         if (!BuddyMan::mBuddyMan) {
-            LobbyMan::mLobbyMan->func_0025B800();
+            LobbyMan::mLobbyMan->disconnect();
         }
         BuddyMan* buddy = BuddyMan::mBuddyMan;
         if (buddy) {
-            buddy->func_00262768(1, 9, LobbyMan::mLobbyMan->Unknown98, 0, 0);
+            buddy->setPresence(1, 9, LobbyMan::mLobbyMan->Unknown98, 0, 0);
         }
         Unknown034 = SSXApp->TimerTick / SSXApp->TimerHz;
         mRaceInProgress = true;
@@ -1134,17 +1134,17 @@ INCLUDE_ASM("network/gamecomm", gameExit__9cGameComm);
 void cGameComm::gameExit()
 {
     if (!BuddyMan::mBuddyMan) {
-        BuddyMan::func_00260F80();
+        BuddyMan::construct();
     }
     if (!BuddyMan::mBuddyMan->func_00261460()) {
-        BuddyMan::mBuddyMan->func_002613C8();
+        BuddyMan::mBuddyMan->reconnect();
     }
     if (!BuddyMan::mBuddyMan) {
-        LobbyMan::mLobbyMan->func_0025B800();
+        LobbyMan::mLobbyMan->disconnect();
     }
     BuddyMan* buddy = BuddyMan::mBuddyMan;
     if (buddy) {
-        buddy->func_00262768(1, 0, 0, 0, 0);
+        buddy->setPresence(1, 0, 0, 0, 0);
     }
     sendUnplugCmd();
     gameEnded();

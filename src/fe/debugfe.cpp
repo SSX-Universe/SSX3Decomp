@@ -40,8 +40,8 @@ extern char D_004A12B0[];
 // The board names the debug menu shows (one on the PS2), indexed by CurrentHomo.
 extern const char* D_004A12E0[1];
 // Unnamed functions of the comm system (0x256088 is also called by cFEStateNetConfig).
-void func_00256088();
-void func_002560B0();
+void launchNetGui();
+void runDnasAuth();
 
 #ifdef SKIP_ASM
 // PSP free functions, inlined on the PS2.
@@ -514,15 +514,15 @@ cDebugMenuScreen::cDebugMenuScreen()
     currentLocation = 0;
     cBENetworkInterface::networkOpt.bIsNetworkGame = false;
     if (EnableOnline) {
-        func_00266CD8();
-        BuddyMan::func_00261008();
-        LobbyMan::func_0025B688();
+        destroyVoipMan();
+        BuddyMan::destroy();
+        LobbyMan::destroy();
         cCommSystem::destroy();
         cCommSystem::construct();
         cCommSystem::mCommSystem->func_00255F20(D_004A12B0);
-        LobbyMan::func_0025B650();
-        BuddyMan::func_00260F80();
-        func_00266CA0();
+        LobbyMan::construct();
+        BuddyMan::construct();
+        createVoipMan();
     }
     if (TrackFileMan.getNumWCBAMStartLocation()) {
         if (!TrackFileMan.isWCBAMStartLocation(currentLocation)) {
@@ -886,10 +886,10 @@ void cDebugMenuScreen::update()
         case 12: {
             if (key == 6) {
                 if (Unknown8C44 == 3) {
-                    func_00256088();
+                    launchNetGui();
                 }
                 if (Unknown8C44 == 4) {
-                    func_002560B0();
+                    runDnasAuth();
                 }
             }
             if (!cCommSystem::mCommSystem) {
@@ -1118,7 +1118,7 @@ void cDebugMenuScreen::connectNetworkGame()
             THREAD_yieldticks(1);
         }
         cGameComm::construct(channel, cBENetworkInterface::networkOpt.bIsHost);
-        func_00266D58(D_004A33F4, address);
+        voipStart(D_004A33F4, address);
         func_00266E30(D_004A33F4);
     }
 }
@@ -1207,7 +1207,7 @@ void func_0017D260(LobbyMan* lobby, online::Event* event)
     if (D_004A4E90) {
         D_004A4E90->func_0017D6F0(event);
     }
-    func_00259230(event);
+    postFEEvent(event);
 }
 #endif
 
@@ -1242,7 +1242,7 @@ INCLUDE_ASM("fe/debugfe", update__17cDebugLobbyScreen);
 void cDebugLobbyScreen::update()
 {
     cCommSystem::mCommSystem->update();
-    LobbyMan::mLobbyMan->func_0025AC50();
+    LobbyMan::mLobbyMan->update();
     cMenu* menu = MenuSys.MenuDepth > 0 ? MenuSys.MenuStack[MenuSys.MenuDepth - 1] : 0;
     if (menu) {
         MenuSys.input();
@@ -1282,7 +1282,7 @@ void cDebugLobbyScreen::func_0017D6F0(online::Event* event)
         if (SSXApp->Unknown74) {
             LobbyMan::mLobbyMan->Unknown48 = static_cast<const char*>(SSXApp->UserName);
             LobbyMan::mLobbyMan->Unknown4C = static_cast<const char*>(SSXApp->Password);
-            LobbyMan::mLobbyMan->func_0025C610();
+            LobbyMan::mLobbyMan->authenticate();
             Unknown0004 = 5;
         } else {
             Unknown0004 = 3;
@@ -1293,12 +1293,12 @@ void cDebugLobbyScreen::func_0017D6F0(online::Event* event)
         Unknown0004 = 5;
         LobbyMan::mLobbyMan->Unknown48 = static_cast<const char*>(Unknown1C04);
         LobbyMan::mLobbyMan->Unknown4C = static_cast<const char*>(Unknown1C08);
-        LobbyMan::mLobbyMan->func_0025C610();
+        LobbyMan::mLobbyMan->authenticate();
         break;
     case 0xD4:
         if (SSXApp->Unknown74) {
             Unknown0004 = 7;
-            LobbyMan::mLobbyMan->func_0025CD28(0);
+            LobbyMan::mLobbyMan->selectPersona(0);
         } else {
             mPersonaMenu.func_001DB418(LobbyMan::mLobbyMan);
             MenuSys.pushMenu(&mPersonaMenu);
@@ -1307,9 +1307,9 @@ void cDebugLobbyScreen::func_0017D6F0(online::Event* event)
         break;
     case 0xDA:
         if (SSXApp->Unknown74) {
-            for (int i = 0; i < LobbyMan::mLobbyMan->func_0025F120(); i++) {
-                if (strcmp(LobbyMan::mLobbyMan->func_0025F150(i), "A.West") == 0) {
-                    LobbyMan::mLobbyMan->func_0025D800(i, 0);
+            for (int i = 0; i < LobbyMan::mLobbyMan->getRoomCount(); i++) {
+                if (strcmp(LobbyMan::mLobbyMan->getRoomName(i), "A.West") == 0) {
+                    LobbyMan::mLobbyMan->joinRoom(i, 0);
                     Unknown0004 = 0xB;
                 }
             }
@@ -1325,7 +1325,7 @@ void cDebugLobbyScreen::func_0017D6F0(online::Event* event)
         Unknown0004 = 6;
         break;
     case 0xDC:
-        if (LobbyMan::mLobbyMan->func_0025F430()) {
+        if (LobbyMan::mLobbyMan->isInRoom()) {
             MenuSys.pushMenu(&mRoomMenu);
             Unknown0004 = 0xC;
         } else {
@@ -1352,7 +1352,7 @@ void cDebugLobbyScreen::func_0017D6F0(online::Event* event)
             mChallengeMenu.NameItem.Caption = Unknown1C0C;
             MenuSys.pushMenu(&mChallengeMenu);
         } else {
-            LobbyMan::mLobbyMan->func_0025FC28(static_cast<tUnknownChallengeEvent*>(event)->Player);
+            LobbyMan::mLobbyMan->declineChallenge(static_cast<tUnknownChallengeEvent*>(event)->Player);
         }
         break;
     }
@@ -1377,7 +1377,7 @@ void cDebugLobbyScreen::func_0017DA30(int result)
         if (SSXApp->Unknown74) {
             LobbyMan::mLobbyMan->Unknown48 = static_cast<const char*>(SSXApp->UserName);
             LobbyMan::mLobbyMan->Unknown4C = static_cast<const char*>(SSXApp->Password);
-            LobbyMan::mLobbyMan->func_0025C610();
+            LobbyMan::mLobbyMan->authenticate();
         } else {
             Unknown0004 = 0x15;
             MenuSys.pushMenu(&mContinueMenu);
@@ -1429,7 +1429,7 @@ void cDebugLobbyScreen::func_0017DB18()
             break;
         case 1:
             if (cCommSystem::mCommSystem->mNetConnState != 3 && cCommSystem::mCommSystem->mNetConnState != 4) {
-                LobbyMan::mLobbyMan->func_0025B6D8(0);
+                LobbyMan::mLobbyMan->connect(0);
                 Unknown0004 = 2;
             }
             break;
@@ -1500,7 +1500,7 @@ void cDebugLobbyScreen::func_0017DB18()
         case 12:
             if (!MenuSys.MenuDepth) {
                 int room = -1; // the argument is a room index (-1: the default room); see lobbyman.h
-                LobbyMan::mLobbyMan->func_0025D800(room, 0);
+                LobbyMan::mLobbyMan->joinRoom(room, 0);
                 Unknown0004 = 0xB;
             } else {
                 mRoomMenu.updateusers(LobbyMan::mLobbyMan);
@@ -1523,7 +1523,7 @@ void cDebugLobbyScreen::func_0017DB18()
                 SSXApp->setNextModule(new ("cPreGameLoadScreen", 0x100, 0) cPreGameLoadScreen);
                 unsigned int address;
                 cCommSystem::mCommSystem->netConnLocalAddr(&address);
-                func_00266D58(D_004A33F4, address);
+                voipStart(D_004A33F4, address);
                 func_00266E30(D_004A33F4);
             }
             break;
@@ -1593,7 +1593,7 @@ void cDebugLobbyScreen::func_0017E030(const char* first, const char* second)
     account->Unknown3C = 0;
     account->Unknown38 = 0;
     account->Unknown2C = 1;
-    LobbyMan::mLobbyMan->func_0025B9C8(account);
+    LobbyMan::mLobbyMan->createAccount(account);
 }
 #endif
 
@@ -1610,7 +1610,7 @@ void cDebugLobbyScreen::func_0017E118(const char* first, const char* second)
     Unknown0004 = 5;
     LobbyMan::mLobbyMan->Unknown48 = static_cast<const char*>(Unknown1C04);
     LobbyMan::mLobbyMan->Unknown4C = static_cast<const char*>(Unknown1C08);
-    LobbyMan::mLobbyMan->func_0025C610();
+    LobbyMan::mLobbyMan->authenticate();
 }
 #endif
 
@@ -1623,7 +1623,7 @@ void cDebugLobbyScreen::func_0017E1C0(const char* name)
         menus->popMenu();
     }
     Unknown0004 = 8;
-    LobbyMan::mLobbyMan->func_0025D1B8(name);
+    LobbyMan::mLobbyMan->createPersona(name);
 }
 #endif
 
@@ -1636,7 +1636,7 @@ void cDebugLobbyScreen::func_0017E228(int id)
         menus->popMenu();
     }
     Unknown0004 = 9;
-    LobbyMan::mLobbyMan->func_0025D428(id);
+    LobbyMan::mLobbyMan->deletePersona(id);
 }
 #endif
 
@@ -1649,7 +1649,7 @@ void cDebugLobbyScreen::func_0017E290(int id)
         menus->popMenu();
     }
     Unknown0004 = 7;
-    LobbyMan::mLobbyMan->func_0025CD28(id);
+    LobbyMan::mLobbyMan->selectPersona(id);
 }
 #endif
 
@@ -1662,7 +1662,7 @@ void cDebugLobbyScreen::func_0017E2F8(const char* room)
         menus->popMenu();
     }
     Unknown0004 = 11;
-    LobbyMan::mLobbyMan->func_0025D800(reinterpret_cast<int>(room), 0);
+    LobbyMan::mLobbyMan->joinRoom(reinterpret_cast<int>(room), 0);
 }
 #endif
 
@@ -1701,7 +1701,7 @@ void cDebugLobbyScreen::func_0017E418(const char* message)
     }
     MenuSys.pushMenu(&mRoomMenu);
     Unknown0004 = 12;
-    LobbyMan::mLobbyMan->func_0025AAE0(message);
+    LobbyMan::mLobbyMan->sendChat(message);
 }
 #endif
 
@@ -1714,7 +1714,7 @@ void cDebugLobbyScreen::func_0017E490()
         menus->popMenu();
     }
     Unknown0004 = 13;
-    LobbyMan::mLobbyMan->func_0025FB58(Unknown1C0C, 0);
+    LobbyMan::mLobbyMan->acceptChallenge(Unknown1C0C, 0);
 }
 #endif
 
@@ -1728,7 +1728,7 @@ void cDebugLobbyScreen::func_0017E4F0()
     }
     MenuSys.pushMenu(&mRoomMenu);
     Unknown0004 = 12;
-    LobbyMan::mLobbyMan->func_0025FC28(Unknown1C0C);
+    LobbyMan::mLobbyMan->declineChallenge(Unknown1C0C);
 }
 #endif
 
@@ -1742,7 +1742,7 @@ void cDebugLobbyScreen::func_0017E558()
     }
     MenuSys.pushMenu(&mRoomMenu);
     Unknown0004 = 12;
-    LobbyMan::mLobbyMan->func_0025F628(1, 0);
+    LobbyMan::mLobbyMan->cancelChallenge(1, 0);
 }
 #endif
 
@@ -1857,7 +1857,7 @@ void cDebugLobbyScreen::draw()
         font->centertext(320.0f, 100.0f, "Error Connecting!");
         font->setScale(0.8f, 0.8f);
         font->setColor(tARGB(1.0f, 0.9f, 0.9f, 0.9f));
-        font->centertext(320.0f, 150.0f, LobbyMan::mLobbyMan->func_00260E50(Unknown1C14));
+        font->centertext(320.0f, 150.0f, LobbyMan::mLobbyMan->getErrorString(Unknown1C14));
         break;
     }
     case 19: {
@@ -1866,7 +1866,7 @@ void cDebugLobbyScreen::draw()
         font->centertext(320.0f, 100.0f, "Disconnected from server!");
         font->setScale(0.8f, 0.8f);
         font->setColor(tARGB(1.0f, 0.9f, 0.9f, 0.9f));
-        font->centertext(320.0f, 150.0f, LobbyMan::mLobbyMan->func_00260E50(Unknown1C14));
+        font->centertext(320.0f, 150.0f, LobbyMan::mLobbyMan->getErrorString(Unknown1C14));
         break;
     }
     case 20: {
@@ -1875,7 +1875,7 @@ void cDebugLobbyScreen::draw()
         font->centertext(320.0f, 100.0f, "Error Creating Account!");
         font->setScale(0.8f, 0.8f);
         font->setColor(tARGB(1.0f, 0.9f, 0.9f, 0.9f));
-        font->centertext(320.0f, 150.0f, LobbyMan::mLobbyMan->func_00260E50(Unknown1C14));
+        font->centertext(320.0f, 150.0f, LobbyMan::mLobbyMan->getErrorString(Unknown1C14));
         break;
     }
     case 22: {
@@ -1884,7 +1884,7 @@ void cDebugLobbyScreen::draw()
         font->centertext(320.0f, 100.0f, "Persona Error!");
         font->setScale(0.8f, 0.8f);
         font->setColor(tARGB(1.0f, 0.9f, 0.9f, 0.9f));
-        font->centertext(320.0f, 150.0f, LobbyMan::mLobbyMan->func_00260E50(Unknown1C14));
+        font->centertext(320.0f, 150.0f, LobbyMan::mLobbyMan->getErrorString(Unknown1C14));
         break;
     }
     case 21: {
@@ -1893,7 +1893,7 @@ void cDebugLobbyScreen::draw()
         font->centertext(320.0f, 100.0f, "Error Authenticating Account!");
         font->setScale(0.8f, 0.8f);
         font->setColor(tARGB(1.0f, 0.9f, 0.9f, 0.9f));
-        font->centertext(320.0f, 150.0f, LobbyMan::mLobbyMan->func_00260E50(Unknown1C14));
+        font->centertext(320.0f, 150.0f, LobbyMan::mLobbyMan->getErrorString(Unknown1C14));
         break;
     }
     case 23: {
@@ -1902,7 +1902,7 @@ void cDebugLobbyScreen::draw()
         font->centertext(320.0f, 100.0f, "Error Entering room!");
         font->setScale(0.8f, 0.8f);
         font->setColor(tARGB(1.0f, 0.9f, 0.9f, 0.9f));
-        font->centertext(320.0f, 150.0f, LobbyMan::mLobbyMan->func_00260E50(Unknown1C14));
+        font->centertext(320.0f, 150.0f, LobbyMan::mLobbyMan->getErrorString(Unknown1C14));
         break;
     }
     case 24: {
@@ -1911,7 +1911,7 @@ void cDebugLobbyScreen::draw()
         font->centertext(320.0f, 100.0f, "Error Issueing Challenge!");
         font->setScale(0.8f, 0.8f);
         font->setColor(tARGB(1.0f, 0.9f, 0.9f, 0.9f));
-        font->centertext(320.0f, 150.0f, LobbyMan::mLobbyMan->func_00260E50(Unknown1C14));
+        font->centertext(320.0f, 150.0f, LobbyMan::mLobbyMan->getErrorString(Unknown1C14));
         break;
     }
     case 16: {

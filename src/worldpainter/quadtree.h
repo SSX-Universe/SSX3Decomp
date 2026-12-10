@@ -35,10 +35,10 @@ union tQuadTreeNode {
     unsigned short getSubNode(unsigned short x, unsigned short y) const { return m_subNode.getSubNode(x, y); }
     unsigned short getSubNode(int index) const { return m_subNode.getSubNode(index); } // PSP name
     // Makes this a leaf (unnamed; see docs/unnamed_symbols.md).
-    void func_002C16A8(unsigned int key, void* data);
+    void setLeafNode(unsigned int key, void* data);
     // Makes this a branch over four nodes (unnamed).
-    void func_002C16B8(unsigned short child0, unsigned short child1, unsigned short child2, unsigned short child3);
-    void func_002C1718(); // clears the leaf (unnamed)
+    void setSubNodes(unsigned short child0, unsigned short child1, unsigned short child2, unsigned short child3);
+    void init(); // clears the leaf (unnamed)
     const tQuadTreeLeafNode* getLeaf() const
     {
         const tQuadTreeLeafNode* leaf = 0;
@@ -60,16 +60,16 @@ public:
     // A tree whose only node is a leaf holding key and data, covering size units from (x, y).
     cQuadTree(unsigned int key, void* data, float x, float y, float size);
     // Puts four nodes back on the free list (unnamed).
-    void func_002C18E8(unsigned short node0, unsigned short node1, unsigned short node2, unsigned short node3);
+    void setFreeNodes(unsigned short node0, unsigned short node1, unsigned short node2, unsigned short node3);
     // Sets the leaf covering the size-wide square at (x, y) (unnamed).
-    void func_002C1950(float x, float y, float size, unsigned int key, void* data);
-    // The recursive part of func_002C1950: bitsX and bitsY pick the child at each level (unnamed).
-    void func_002C1A00(tQuadTreeNode* node, unsigned short bitsX, unsigned short bitsY, int width,
+    void setData(float x, float y, float size, unsigned int key, void* data);
+    // The recursive part of setData: bitsX and bitsY pick the child at each level (unnamed).
+    void setData(tQuadTreeNode* node, unsigned short bitsX, unsigned short bitsY, int width,
                        unsigned int key, void* data);
     // Points the node pointers at the data after the header.
     void resolve();
     // Takes a node off the free list, adding 1024 nodes when it is empty, and returns its index.
-    unsigned short func_002C17D0();
+    unsigned short getFreeNode();
     const tQuadTreeLeafNode* getLeaf(float x, float y) const;
     // Writes a self-contained copy of the tree for a file: a new buffer holding the header and the used nodes in
     // depth-first order (children renumbered), every field passed through the converters (byte swaps, context

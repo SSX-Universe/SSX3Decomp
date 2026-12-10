@@ -9,17 +9,17 @@ public:
     enum { kMaxInterrupts = 16, kMaxDMAs = 16 };
     void func_00361F90(); // unnamed; empty on the PS2 (cPS2GraphicsMan::DrawFrame calls it)
 
-    void func_00361E30(); // unnamed; installs the VIF1 (5) and VU1 (7) interrupt handlers
-    void func_00361E80(); // unnamed; removes them
-    void func_00361EB8(); // unnamed; marks every slot free, clears the counters and installs the handlers
-    void func_00361F40(); // unnamed; shuts down (removes the handlers)
-    void func_00361F60(); // unnamed; clears the counters
+    void addHandlers(); // unnamed; installs the VIF1 (5) and VU1 (7) interrupt handlers
+    void removeHandlers(); // unnamed; removes them
+    void init(); // unnamed; marks every slot free, clears the counters and installs the handlers
+    void purge(); // unnamed; shuts down (removes the handlers)
+    void resetCounters(); // unnamed; clears the counters
     // Unnamed: add and remove an interrupt handler, keeping its id in mIntCID.
-    void func_00361F98(int Interrupt, int (*handler)(int), int next);
-    void func_00362008(int Interrupt);
+    void addIntcHandler(int Interrupt, int (*handler)(int), int next); // descriptive name
+    void removeIntcHandler(int Interrupt); // descriptive name
     // Unnamed: the same for a DMA channel and mDMACID.
-    void func_00362058(int Channel, int (*handler)(int), int next);
-    void func_003620C8(int Channel);
+    void addDmacHandler(int Channel, int (*handler)(int), int next); // descriptive name
+    void removeDmacHandler(int Channel); // descriptive name
 
     /* 0x00 */ int mIntCID[kMaxInterrupts]; // -1 when free
     /* 0x40 */ int mDMACID[kMaxDMAs];
@@ -31,13 +31,13 @@ public:
 };
 
 // The VIF1 and VU1 interrupt handlers (hand-written: they save the FPU registers and end with ei).
-int func_00362340(int cause);
-int func_003623A8(int cause);
+int vif1IntcHandler(int cause);
+int vu1IntcHandler(int cause);
 
 extern tUnknownPS2IntC gPS2IntC;
 
 // Save and restore the 32 FPU registers (hand-written asm in this unit).
-void func_00362120(unsigned long* registers);
-void func_00362230(const unsigned long* registers);
+void saveRegisters(unsigned long* registers);
+void restoreRegisters(const unsigned long* registers);
 
 #endif /* RENDER_BXPS2INTC_H */

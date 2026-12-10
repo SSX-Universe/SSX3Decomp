@@ -22,7 +22,7 @@ extern int D_004A3ECC;
 void cPS2ExecutionMan::init(int)
 {
     Quit = 0;
-    Vu0State.func_0031A308();
+    Vu0State.save();
     MainThreadId = GetThreadId();
     ThreadParam status;
     memset(&status, 0, sizeof(status));
@@ -109,7 +109,7 @@ INCLUDE_ASM("bx/ps2main", prepause__16cPS2ExecutionMan);
 void cPS2ExecutionMan::prepause()
 {
     if (LoadModule != 0) {
-        Vu0State.func_0031A3C0();
+        Vu0State.restore();
     }
 }
 #endif
@@ -119,7 +119,7 @@ INCLUDE_ASM("bx/ps2main", postpause__16cPS2ExecutionMan);
 void cPS2ExecutionMan::postpause()
 {
     if (LoadModule != 0) {
-        Vu0State.func_0031A308();
+        Vu0State.save();
     }
 }
 #endif

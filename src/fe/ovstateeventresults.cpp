@@ -807,7 +807,7 @@ void cOVState_FINAL_STANDINGS::onUpdate()
     cOVState::onUpdate();
     if (cGameComm::mGameComm) {
         if (cGameComm::mGameComm->mConnected) {
-            if (func_0020A4E0()) {
+            if (onUpdate_HandleIncomingChat()) {
                 cUIThing* help = mpScreen->getObjectByHashName(GetHashValue32("helptext"));
                 if (help) {
                     help->setVisible(false);

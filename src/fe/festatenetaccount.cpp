@@ -88,15 +88,15 @@ void setFEPath(int path)
     if (path == 0) {
         if (BuddyMan::mBuddyMan && BuddyMan::mBuddyMan->func_00261460()) {
             if (!BuddyMan::mBuddyMan) {
-                BuddyMan::func_00260F80();
+                BuddyMan::construct();
             }
             if (!BuddyMan::mBuddyMan->func_00261460()) {
-                BuddyMan::mBuddyMan->func_002613C8();
+                BuddyMan::mBuddyMan->reconnect();
             }
             if (!BuddyMan::mBuddyMan) {
-                LobbyMan::mLobbyMan->func_0025B800();
+                LobbyMan::mLobbyMan->disconnect();
             }
-            BuddyMan::mBuddyMan->func_00261408();
+            BuddyMan::mBuddyMan->disconnect();
         }
     }
 }
@@ -144,26 +144,26 @@ void cFEStateNet::updateSkip()
 {
     if (func_001DE870()) {
         if (!BuddyMan::mBuddyMan) {
-            BuddyMan::func_00260F80();
+            BuddyMan::construct();
         }
         if (!BuddyMan::mBuddyMan->func_00261460()) {
-            BuddyMan::mBuddyMan->func_002613C8();
+            BuddyMan::mBuddyMan->reconnect();
         }
         if (!BuddyMan::mBuddyMan) {
-            LobbyMan::mLobbyMan->func_0025B800();
+            LobbyMan::mLobbyMan->disconnect();
         }
-        BuddyMan::mBuddyMan->func_00262768(1, 0, 0, 0, 0);
+        BuddyMan::mBuddyMan->setPresence(1, 0, 0, 0, 0);
     } else {
         if (!BuddyMan::mBuddyMan) {
-            BuddyMan::func_00260F80();
+            BuddyMan::construct();
         }
         if (!BuddyMan::mBuddyMan->func_00261460()) {
-            BuddyMan::mBuddyMan->func_002613C8();
+            BuddyMan::mBuddyMan->reconnect();
         }
         if (!BuddyMan::mBuddyMan) {
-            LobbyMan::mLobbyMan->func_0025B800();
+            LobbyMan::mLobbyMan->disconnect();
         }
-        BuddyMan::mBuddyMan->func_00262768(0, 1, 0, 0, 0);
+        BuddyMan::mBuddyMan->setPresence(0, 1, 0, 0, 0);
     }
 }
 #endif
@@ -240,8 +240,8 @@ int cFEStateNet::handleEvent(int event, void* data)
     if (static_cast<unsigned int>(event - 0xC8) < 0x4F) {
         if (static_cast<unsigned int>(event - 0x115) < 2 || Unknown6B4) {
             if (event == 0x115 && BuddyMan::mBuddyMan) {
-                BuddyMan::mBuddyMan->func_00261058();
-                BuddyMan::mBuddyMan->func_00261408();
+                BuddyMan::mBuddyMan->resetServer();
+                BuddyMan::mBuddyMan->disconnect();
             }
             if (func_001DE8A8()) {
                 if (static_cast<unsigned int>(event - 0x115) < 2) {
@@ -350,17 +350,17 @@ void cFEStateNet::showNetInterrupted()
     popup->info.setLayerOffset(6);
     showPopup(popup);
     if (!BuddyMan::mBuddyMan) {
-        BuddyMan::func_00260F80();
+        BuddyMan::construct();
     }
     if (!BuddyMan::mBuddyMan->func_00261460()) {
-        BuddyMan::mBuddyMan->func_002613C8();
+        BuddyMan::mBuddyMan->reconnect();
     }
     if (!BuddyMan::mBuddyMan) {
-        LobbyMan::mLobbyMan->func_0025B800();
+        LobbyMan::mLobbyMan->disconnect();
     }
-    BuddyMan::mBuddyMan->func_00261408();
-    LobbyMan::mLobbyMan->func_0025B800();
-    func_002591B8()->func_002636F0(0);
+    BuddyMan::mBuddyMan->disconnect();
+    LobbyMan::mLobbyMan->disconnect();
+    getConnMan()->disconnect(0);
 }
 #endif
 
@@ -559,7 +559,7 @@ void cFEStateNet::func_001A9668(cUIState* state, unsigned int event)
 {
     if (event == 0xF || event == 0x14) {
         func_001A93D0(state, event);
-        mpEngine->getStateStack()->func_0039F698();
+        mpEngine->getStateStack()->popToState();
         Unknown58 = 1;
         mpEngine->getStateStack()->getCurrentState()->setPendingDelete(true);
         gotoState(new ("cFEStateLogin", 0, 0) cFEStateLogin(mpEngine));
@@ -577,7 +577,7 @@ void cFEStateNet::func_001A9710(cUIState* state, unsigned int event)
 {
     if (event == 0xF || event == 0x14) {
         func_001A93D0(state, event);
-        mpEngine->getStateStack()->func_0039F698();
+        mpEngine->getStateStack()->popToState();
         Unknown58 = 1;
         mpEngine->getStateStack()->getCurrentState()->setPendingDelete(true);
         gotoState(new ("cFEStateNetConfig", 0, 0) cFEStateNetConfig(mpEngine));
@@ -670,14 +670,14 @@ void cFEStateNet::showConnectionLost()
 {
     if (!Unknown6AC) {
         Unknown6AC = 1;
-        mpEngine->getStateStack()->func_0039F698();
+        mpEngine->getStateStack()->popToState();
         cScreenPopup* popup = createPopup();
         popup->info.setPopupType(1);
         popup->info.setPopupOptionNames(0, GetHashValue32("kT_BTNOK"));
         popup->info.mbDeferEventsFlag = true;
         popup->info.setReceivePrevCommand(false);
         popup->info.setLayerOffset(6);
-        if (func_002591B8()->Unknown0 == 0) {
+        if (getConnMan()->Unknown0 == 0) {
             popup->info.miMiscData = 0x83E;
             popup->info.setPopupMessage(GetHashValue32("kT_POPUPCMNNetInterrupted"));
         } else {
@@ -731,7 +731,7 @@ INCLUDE_ASM("fe/festatenetaccount", showPopup__11cFEStateNetP12cScreenPopup);
 #ifdef SKIP_ASM
 void cFEStateNet::showPopup(cScreenPopup* popup)
 {
-    cUIState* top = mpScreen->getEngine()->getStateStack()->func_0039FAE8();
+    cUIState* top = mpScreen->getEngine()->getStateStack()->getTopState();
     if (popup->mbShowing == 0) {
         if (popup != top) {
             mpScreen->getEngine()->getStateStack()->pushPopup(popup);
@@ -1081,9 +1081,9 @@ void cFEStateNet::func_001A9CC0(cScreenPopup*& popup, cUIState* state, void* dat
         cCommSystem::mCommSystem->netConnDisconnect();
         info->setMiscData(2110);
     }
-    BuddyMan::func_unknownInstance()->func_00261408();
-    LobbyMan::mLobbyMan->func_0025B800();
-    func_002591B8()->func_002636F0(0);
+    BuddyMan::func_unknownInstance()->disconnect();
+    LobbyMan::mLobbyMan->disconnect();
+    getConnMan()->disconnect(0);
 }
 #endif
 
@@ -1128,7 +1128,7 @@ void cFEStateNet::updateNotifyHints()
         int frame = cAppMan::TheAppMan->TimerTick;
         if (static_cast<unsigned int>(frame - Unknown4C - 1) >= 59) {
             Unknown4C = frame;
-            int messages = BuddyMan::func_unknownInstance()->func_00262938();
+            int messages = BuddyMan::func_unknownInstance()->getMessageCount();
             if (Unknown50) {
                 if (messages <= 0) {
                     Unknown50 = 0;
@@ -1593,16 +1593,16 @@ void cFEStateNet::func_001AB478(cScreenPopup* popup, const char* name, int unkno
         info->setPopupType(5);
         info->miMiscData = 0x80B;
         info->clearPopupConfirmation(0);
-        if (BuddyMan::func_unknownInstance()->func_00263128(name)) {
+        if (BuddyMan::func_unknownInstance()->hasChallenged(name)) {
             info->setPopupOptionNames(0, GetHashValue32("kT_TITLEChallengeReceived"));
         } else {
             info->setPopupOptionNames(0, GetHashValue32("kT_TITLEChallenge"));
         }
         option = 1;
-    } else if (state && (flag || BuddyMan::func_unknownInstance()->func_00263128(name))) {
+    } else if (state && (flag || BuddyMan::func_unknownInstance()->hasChallenged(name))) {
         info->setPopupType(4);
         info->clearPopupConfirmation(0);
-        if (BuddyMan::func_unknownInstance()->func_00263128(name)) {
+        if (BuddyMan::func_unknownInstance()->hasChallenged(name)) {
             info->setPopupOptionNames(0, GetHashValue32("kT_TITLEChallengeReceived"));
         } else {
             info->setPopupOptionNames(0, GetHashValue32("kT_TITLEChallenge"));
@@ -1613,14 +1613,14 @@ void cFEStateNet::func_001AB478(cScreenPopup* popup, const char* name, int unkno
         info->setPopupType(3);
         info->miMiscData = 0x80C;
     }
-    if (BuddyMan::func_unknownInstance()->func_00262A38(name)) {
+    if (BuddyMan::func_unknownInstance()->hasMessageFrom(name)) {
         info->clearPopupConfirmation(option);
         info->setPopupOptionNames(option++, GetHashValue32("kT_POPUP235ReadMessage"));
     } else {
         info->clearPopupConfirmation(option);
         info->setPopupOptionNames(option++, GetHashValue32("kT_POPUP235SendMessage"));
     }
-    if (BuddyMan::func_unknownInstance()->func_00262360(name)) {
+    if (BuddyMan::func_unknownInstance()->isBuddy(name)) {
         unsigned short* message = reinterpret_cast<unsigned short*>(&Unknown09C[0x400]);
         sprintf(message, SSXApp->FELocale->getString("kT_POPUP279ConfirmRemoveMessenger"), name);
         info->setPopupConfirmation(option, message, cScreenPopup::eConfirmDefault_Yes);
@@ -1633,7 +1633,7 @@ void cFEStateNet::func_001AB478(cScreenPopup* popup, const char* name, int unkno
         info->setPopupOptionNames(option, GetHashValue32("kT_POPUP235AddMessenger"));
         option++;
     }
-    if (BuddyMan::func_unknownInstance()->func_002623B0(name)) {
+    if (BuddyMan::func_unknownInstance()->isBlocked(name)) {
         unsigned short* message = reinterpret_cast<unsigned short*>(&Unknown09C[0x500]);
         sprintf(message, SSXApp->FELocale->getString("kT_POPUP235RemoveBlockConfirm"), name);
         info->setPopupConfirmation(option, message, cScreenPopup::eConfirmDefault_Yes);
@@ -1663,15 +1663,15 @@ void cFEStateNet::func_001ABB30(const char* name, cUIState* popup, unsigned int 
 {
     Unknown6C4 = 0;
     if (!BuddyMan::mBuddyMan) {
-        BuddyMan::func_00260F80();
+        BuddyMan::construct();
     }
     if (!BuddyMan::mBuddyMan->func_00261460()) {
-        BuddyMan::mBuddyMan->func_002613C8();
+        BuddyMan::mBuddyMan->reconnect();
     }
     if (!BuddyMan::mBuddyMan) {
-        LobbyMan::mLobbyMan->func_0025B800();
+        LobbyMan::mLobbyMan->disconnect();
     }
-    if (BuddyMan::mBuddyMan->func_00262A38(name)) {
+    if (BuddyMan::mBuddyMan->hasMessageFrom(name)) {
         cFEStateReadMessagePopup* popup
             = new ("cFEStateReadMessagePopup", 0x100, 0) cFEStateReadMessagePopup(mpEngine, this, name);
         mpScreen->getEngine()->getStateStack()->pushPopup(popup);
@@ -1692,13 +1692,13 @@ void cFEStateNet::func_001ABC50(const char* name, int* result)
 {
     Unknown6C4 = 0;
     if (!BuddyMan::mBuddyMan) {
-        BuddyMan::func_00260F80();
+        BuddyMan::construct();
     }
     if (!BuddyMan::mBuddyMan->func_00261460()) {
-        BuddyMan::mBuddyMan->func_002613C8();
+        BuddyMan::mBuddyMan->reconnect();
     }
     if (!BuddyMan::mBuddyMan) {
-        LobbyMan::mLobbyMan->func_0025B800();
+        LobbyMan::mLobbyMan->disconnect();
     }
     BuddyMan::mBuddyMan->func_00261EF8(name, 1, result);
 }
@@ -1711,7 +1711,7 @@ void cFEStateNet::func_001ABCD0(const char* name, cUIState* popup, unsigned int 
 {
     Unknown6C4 = 0;
     cFEStateNet::onPopupEvent(popup, event);
-    if (BuddyMan::func_unknownInstance()->func_00263128(name)) {
+    if (BuddyMan::func_unknownInstance()->hasChallenged(name)) {
         cFEStateChallengeReceivedPopup* received =
             new ("cFEStateChallengeReceivedPopup", 0x100, 0) cFEStateChallengeReceivedPopup(mpEngine, this, name);
         if (unknown) {
@@ -1746,13 +1746,13 @@ void cFEStateNet::func_001ABE58(const char* name, int* result)
 {
     Unknown6C4 = 0;
     if (!BuddyMan::mBuddyMan) {
-        BuddyMan::func_00260F80();
+        BuddyMan::construct();
     }
     if (!BuddyMan::mBuddyMan->func_00261460()) {
-        BuddyMan::mBuddyMan->func_002613C8();
+        BuddyMan::mBuddyMan->reconnect();
     }
     if (!BuddyMan::mBuddyMan) {
-        LobbyMan::mLobbyMan->func_0025B800();
+        LobbyMan::mLobbyMan->disconnect();
     }
     BuddyMan::mBuddyMan->func_00261EF8(name, 0, result);
 }
@@ -2043,7 +2043,7 @@ void cFEUseExistingAccount::onWidgetEvent(cUIThing* widget, unsigned int event)
                 popup->info.miMiscData = 0x80E;
                 showPopup(popup);
                 Unknown6D8 = 4;
-                LobbyMan::mLobbyMan->func_0025B6D8(0);
+                LobbyMan::mLobbyMan->connect(0);
             }
             break;
         case 2:
@@ -2056,7 +2056,7 @@ void cFEUseExistingAccount::onWidgetEvent(cUIThing* widget, unsigned int event)
                 popup->info.miMiscData = 0x812;
                 showPopup(popup);
                 Unknown6D8 = 2;
-                LobbyMan::mLobbyMan->func_0025B6D8(0);
+                LobbyMan::mLobbyMan->connect(0);
             }
             break;
         case 3: {
@@ -2153,7 +2153,7 @@ void cFEUseExistingAccount::func_001AC9C0(cUIState* popup, unsigned int event)
         showPopup(wait);
         if (validateEmail()) {
             Unknown6D8 = 3;
-            LobbyMan::mLobbyMan->func_0025B6D8(0);
+            LobbyMan::mLobbyMan->connect(0);
         }
     } else {
         cFEStateNet::onPopupEvent(popup, event);
@@ -2168,16 +2168,16 @@ void cFEUseExistingAccount::func_001ACA88(cUIState* popup, unsigned int event)
 {
     if (event == 0xF || event == 0x14) {
         if (!BuddyMan::mBuddyMan) {
-            BuddyMan::func_00260F80();
+            BuddyMan::construct();
         }
         if (!BuddyMan::mBuddyMan->func_00261460()) {
-            BuddyMan::mBuddyMan->func_002613C8();
+            BuddyMan::mBuddyMan->reconnect();
         }
         if (!BuddyMan::mBuddyMan) {
-            LobbyMan::mLobbyMan->func_0025B800();
+            LobbyMan::mLobbyMan->disconnect();
         }
-        BuddyMan::mBuddyMan->func_00261408();
-        LobbyMan::mLobbyMan->func_0025B800();
+        BuddyMan::mBuddyMan->disconnect();
+        LobbyMan::mLobbyMan->disconnect();
         cFEStateNet::onPopupEvent(popup, event);
     } else {
         cFEStateNet::onPopupEvent(popup, event);
@@ -2291,13 +2291,13 @@ int cFEUseExistingAccount::onNetEvent(int event, void* data)
     case 0xC9:
         switch (Unknown6D8) {
         case 2:
-            LobbyMan::mLobbyMan->func_0025C3F8(LobbyMan::mLobbyMan->Unknown48);
+            LobbyMan::mLobbyMan->requestLostPassword(LobbyMan::mLobbyMan->Unknown48);
             break;
         case 3:
-            LobbyMan::mLobbyMan->func_0025C1E0(Unknown6DC);
+            LobbyMan::mLobbyMan->requestLostAccount(Unknown6DC);
             break;
         case 4:
-            LobbyMan::mLobbyMan->func_0025C610();
+            LobbyMan::mLobbyMan->authenticate();
             break;
         }
         break;
@@ -2389,7 +2389,7 @@ void cFEStateSelectPersona::submitPersona(const char* name)
         popup->info.miMiscData = 0x815;
         popup->info.setReceivePrevCommand(false);
         showPopup(popup);
-        LobbyMan::mLobbyMan->func_0025D1B8(name);
+        LobbyMan::mLobbyMan->createPersona(name);
     }
 }
 #endif
@@ -2507,13 +2507,13 @@ void cFEStateSelectPersona::onWidgetEvent(cUIThing* widget, unsigned int event)
                                                                     eKeyStateType_Both);
             Unknown6D0 = 0;
         } else {
-            LobbyMan::mLobbyMan->func_0025CD28(widget->mMiscData);
+            LobbyMan::mLobbyMan->selectPersona(widget->mMiscData);
             Unknown6D0 = 1;
         }
         break;
     case cUIState::kONPREV: {
-        BuddyMan::func_unknownInstance()->func_00261408();
-        LobbyMan::mLobbyMan->func_0025B800();
+        BuddyMan::func_unknownInstance()->disconnect();
+        LobbyMan::mLobbyMan->disconnect();
         cFEStateNetAccountMem* account =
             new ("cFEStateNetAccountMem", 0, 0) cFEStateNetAccountMem(mpEngine, this, 0, 0, 0);
         account->miMiscData = 0x832;
@@ -2589,7 +2589,7 @@ INCLUDE_ASM("fe/festatenetaccount", func_001AD9C8__21cFEStateSelectPersonaP8cUIS
 void cFEStateSelectPersona::func_001AD9C8(cUIState* popup, unsigned int event)
 {
     if (event == 0xF) {
-        LobbyMan::mLobbyMan->func_0025D428(Unknown6D4);
+        LobbyMan::mLobbyMan->deletePersona(Unknown6D4);
         cFEStateNet::onPopupEvent(popup, 0xF);
     } else {
         cFEStateNet::onPopupEvent(popup, event);
@@ -2618,16 +2618,16 @@ int cFEStateSelectPersona::onNetEvent(int event, void* data)
     }
     case 0x104: {
         if (!BuddyMan::mBuddyMan) {
-            BuddyMan::func_00260F80();
+            BuddyMan::construct();
         }
         if (!BuddyMan::mBuddyMan->func_00261460()) {
-            BuddyMan::mBuddyMan->func_002613C8();
+            BuddyMan::mBuddyMan->reconnect();
         }
         if (!BuddyMan::mBuddyMan) {
-            LobbyMan::mLobbyMan->func_0025B800();
+            LobbyMan::mLobbyMan->disconnect();
         }
-        BuddyMan::mBuddyMan->func_00261408();
-        LobbyMan::mLobbyMan->func_0025B800();
+        BuddyMan::mBuddyMan->disconnect();
+        LobbyMan::mLobbyMan->disconnect();
         cScreenPopup* popup = createPopup();
         popup->info.setPopupType(1);
         popup->info.setPopupMessage(GetHashValue32("kT_POPUPCMNErrorEAMessenger"));

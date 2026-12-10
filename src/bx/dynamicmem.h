@@ -78,14 +78,14 @@ public:
     // Moves the top of the used heap, like sbrk.
     void* dlmorecore(long increment);
     void* dlmemalign(unsigned int alignment, unsigned int size);
-    // dlmalloc 2.7 names (the public API is prefixed dl; iCOMALLOc is its internal helper).
+    // dlmalloc 2.7 names (the public API is prefixed dl; iALLOc is its internal helper).
     void* dlmalloc(unsigned int bytes);
     void* dlrealloc(void* oldmem, unsigned int bytes);
     void* dlcalloc(unsigned int n, unsigned int elemSize);
     void dlcfree(void* mem);
     void** dlindependent_calloc(unsigned int n, unsigned int elemSize, void** chunks);
     void** dlindependent_comalloc(unsigned int n, unsigned int* sizes, void** chunks);
-    void** iCOMALLOc(unsigned int n, unsigned int* sizes, int opts, void** chunks);
+    void** iALLOc(unsigned int n, unsigned int* sizes, int opts, void** chunks);
     void* dlvalloc(unsigned int bytes);
     void* dlpvalloc(unsigned int bytes);
     int dlmalloc_trim(unsigned int pad);

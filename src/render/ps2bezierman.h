@@ -73,10 +73,10 @@ public:
     // Unnamed; Init calls it. It only clears the patch lists.
     void func_0038D638();
     // Unnamed: CheckProjectiveTexturesHits for the bounding box of the patch.
-    unsigned int func_0038CA08(tPatchRecord* patch);
+    unsigned int GetProjTexMask(tPatchRecord* patch); // descriptive name
     tUnknownVifCacheEntry* GetVifCache(int entry, int buffer);
     // Unnamed: queues the snow sparkles of a patch, as many as its size and the sparkle settings ask for.
-    void func_0038D690(const tPatchRecord* patch, const tUnknownPatchEntry* entry, unsigned long*& packet);
+    void DrawSparkles(const tPatchRecord* patch, const tUnknownPatchEntry* entry, unsigned long*& packet); // descriptive name
     // Unnamed: sets up the sparkle draw state and queues the sparkles of patch list 3 and of the mixed list's
     // entries with a type above 0 (DrawPatches).
     void func_0038D968(unsigned long*& packet);
@@ -87,13 +87,13 @@ public:
     // control points first (DrawPatches passes the mixed list's).
     void func_0038CE20(int index, const tUnknownPatchEntry* entry, const unsigned char* lod, unsigned long*& packet);
     // Unnamed: writes a cache entry's VIF packet (DrawPatches).
-    void func_0038C788(int level, int index);
+    void BuildVifCache(int level, int index); // descriptive name
     // Unnamed: queues the reflection pass, which uploads the cache entry's normals and Unknown360, then starts a
     // VU1 program from programs (kBezierVUProgramsByLevel[level]) (DrawPatches).
-    void func_0038D168(const tUnknownBezierCacheEntry* cacheEntry, const tPatchRecord* patch, int level,
+    void DrawSpecularPass(const tUnknownBezierCacheEntry* cacheEntry, const tPatchRecord* patch, int level,
                        const int* programs, const tUnknownPatchEntry* entry, unsigned long*& packet);
     // Unnamed: adds a pass for each projective texture in mask, each starting a VU1 program from programs.
-    void func_0038D448(int type, const int* programs, const tUnknownPatchEntry* entry, int mask,
+    void DrawProjTexPasses(int type, const int* programs, const tUnknownPatchEntry* entry, int mask,
                        unsigned long*& packet);
 
     /* 0x0008 */ char Unknown008[0x8];
@@ -107,9 +107,9 @@ public:
     /* 0x0350 */ bool mShadowsEnabled;
     /* 0x0354 */ int mLmapStart;
     /* 0x0358 */ tUnknownBezierElement Unknown358[2];
-    /* 0x0360 */ t4Matrix Unknown360; // loaded into VU1 for the normal pass (func_0038D168)
+    /* 0x0360 */ t4Matrix Unknown360; // loaded into VU1 for the normal pass (DrawSpecularPass)
     /* 0x03A0 */ char Unknown3A0[0x40];
-    // VU1 parameters that func_0038D690 copies into the sparkle packet.
+    // VU1 parameters that DrawSparkles copies into the sparkle packet.
     /* 0x03E0 */ t4Matrix Unknown3E0;
     /* 0x0420 */ t4Vector Unknown420;
     // cDetailSystem::m_PS2SparkleSize, m_PS2MinSparkleSize and m_PS2MaxSparkleSize (DrawPatches).
@@ -146,8 +146,8 @@ extern t4Matrix D_005049C0;
 extern float D_004A4440;
 
 // Unnamed: see docs/unnamed_symbols.md.
-void func_0038C590(const t3Vector* points, const t2Vector* uvs, int n);
-void func_0038D668(float* value);
+void drawWireGrid(const t3Vector* points, const t2Vector* uvs, int n);
+void vuRandom(float* value);
 
 // Unnamed, empty; Purge calls it (render/ps2bezierman).
 void func_0038D660();

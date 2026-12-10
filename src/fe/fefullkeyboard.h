@@ -143,7 +143,7 @@ public:
     void setReferEventsToParent(bool refer) { mbReferEventsToParent = refer; }
     bool getReferEventsToParent() const { return mbReferEventsToParent; }
     void setCallParentsUpdate(bool call) { mbCallParentsUpdate = call; }
-    bool getAcceptText() const { return mbAcceptText; }
+    bool isAcceptText() const { return mbAcceptText; }
     void setStatic(const unsigned short* string);
     void setStatic(unsigned int stringID);
     void setStatic(const char* string);

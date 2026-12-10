@@ -261,12 +261,12 @@ public:
     bool hasOnExpireScript(tInstanceRecord* instance) const;
     void doOnExpireScript(tInstanceRecord* instance);
     void remProcess(unsigned int processId); // descriptive name; deletes the process
-    void func_003096F0(cWScriptProcess* process); // unlinks the process
-    void func_0030A610(tInstanceRecord* instance);
-    bool func_0030A660(tInstanceRecord* instance);
-    cWScriptMission* func_0030B458(unsigned int processId);
-    bool func_0030B590();
-    void func_0030B608();
+    void removeProcess(cWScriptProcess* process); // unlinks the process
+    void doOnInitScript(tInstanceRecord* instance);
+    bool hasOnFrameUpdateScript(tInstanceRecord* instance);
+    cWScriptMission* findMission(unsigned int processId);
+    bool previewLocalMission();
+    void cancelPreviewLocalMission(); // descriptive name
     void func_00309D20(const tResourceID& scriptId, tInstanceRecord* instance);
     void processLocalMissionCmd();
     void update();

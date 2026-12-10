@@ -56,9 +56,9 @@ void cFEStateMainMenu::onCreateScreen()
     MEM_fill(&cBERules::mRules, 0, sizeof(cBERules::mRules));
     mGoToNextState = false;
     mHackCheatTotal = 0;
-    func_00266CD8();
-    BuddyMan::func_00261008();
-    LobbyMan::func_0025B688();
+    destroyVoipMan();
+    BuddyMan::destroy();
+    LobbyMan::destroy();
     cGameComm::destroy();
     cCommSystem::destroy();
     cBENetworkInterface* network = static_cast<cBENetworkInterface*>(SSXApp->BE->getInterface(kInt_Network));
@@ -190,9 +190,9 @@ void cFEStateMainMenu::onWidgetEvent(cUIThing* widget, unsigned int event)
         case 0x31:
             newRace->setGamePath(kGAMEPATH_MULTIPLAYER);
             cCommSystem::construct();
-            LobbyMan::func_0025B650();
-            BuddyMan::func_00260F80();
-            func_00266CA0();
+            LobbyMan::construct();
+            BuddyMan::construct();
+            createVoipMan();
         case 5:
             mGoToNextState = true;
             break;

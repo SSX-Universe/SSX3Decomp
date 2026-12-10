@@ -139,7 +139,7 @@ public:
     int getBoneSkelIndex(int partID, const char* boneName);
     // Turns on one level of detail of a part, or all of them when lod is negative (unnamed).
     void func_0030E9E0(int partID, int lod);
-    void func_0030EB60(); // turns off every level of detail of every part (unnamed)
+    void disableAllParts(); // turns off every level of detail of every part (unnamed)
     // The PSP's setModelPartVariant, by what it does; it also turns on all the part's levels of detail.
     void setModelPartVariant(int partID, int variant);
     t4Vector transformHotSpot(int partID, int hotSpot);

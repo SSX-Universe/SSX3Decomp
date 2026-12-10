@@ -994,9 +994,9 @@ INCLUDE_RODATA("fe/festatecharsetup", D_0045D900);
 
 INCLUDE_RODATA("fe/festatecharsetup", D_0045D910);
 
-INCLUDE_ASM("fe/festatecharsetup", setSizeToTexture__FP8cUIThingPC15cTextureElementf);
+INCLUDE_ASM("fe/festatecharsetup", SetButtonSize__FP8cUIThingPC15cTextureElementf);
 #ifdef SKIP_ASM
-void setSizeToTexture(cUIThing* thing, const cTextureElement* element, float scale)
+void SetButtonSize(cUIThing* thing, const cTextureElement* element, float scale)
 {
     if (element) {
         t3Vector size;
@@ -1016,7 +1016,7 @@ INCLUDE_ASM("fe/festatecharsetup", sizeButtonIcons__17cFEStateUberTrick);
 // Sizes a button instruction icon to its texture. Retail reloads the 0.8 for each button, as an inline does.
 static inline void setInstButton(cUIIcon* button, const cTextureElement* element)
 {
-    setSizeToTexture(button, element, 0.8f);
+    SetButtonSize(button, element, 0.8f);
     button->setElement(element);
 }
 
@@ -1138,10 +1138,10 @@ void cFEStateUberTrick::sizeButtonIcons()
     t3Vector btnSize0;
     t3Vector btnSize1;
     t3Vector btnSize2;
-    inst0->func_003A1030(textSize0);
+    inst0->getTextExtent(textSize0);
     textSize0.x += 10.0f;
-    inst1->func_003A1030(textSize1);
-    inst2->func_003A1030(textSize2);
+    inst1->getTextExtent(textSize1);
+    inst2->getTextExtent(textSize2);
     textSize2.x += 10.0f;
     inst0->getAbsPosition(textPos0);
     inst2->getAbsPosition(textPos2);

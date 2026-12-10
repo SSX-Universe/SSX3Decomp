@@ -1,15 +1,15 @@
 #include "common.h"
 #include "string.h"
 
-INCLUDE_ASM("_UnknownLib/func_003EF210", func_003EF210);
+INCLUDE_ASM("_UnknownLib/func_003EF210", LobbyMSort);
 #ifdef SKIP_ASM
-void* func_002591E8(int size); // DirtySock's alloc
-void func_00259210(void* ptr); // DirtySock's free
+void* LobbyAlloc(int size); // DirtySock's alloc
+void LobbyFree(void* ptr); // DirtySock's free
 
 // 80.08%: same behaviour, see docs/problematic_functions.md. EA DirtySock (C).
 // DirtySock's stable sort: a natural merge sort over pointers to the elements, then the elements are moved into
 // place one permutation cycle at a time. Arrays under 512 entries and elements up to 0x400 bytes stay on the stack.
-void func_003EF210(void* ref, char* base, int count, int size, int (*compare)(void* ref, void* left, void* right))
+void LobbyMSort(void* ref, char* base, int count, int size, int (*compare)(void* ref, void* left, void* right))
 {
     int stackRuns[0x200];
     char** order[2];
@@ -27,14 +27,14 @@ void func_003EF210(void* ref, char* base, int count, int size, int (*compare)(vo
         runs = stackRuns;
         order[1] = stackOrder[1];
     } else {
-        runs = func_002591E8(count * 4);
-        order[0] = func_002591E8(count * 4);
-        order[1] = func_002591E8(count * 4);
+        runs = LobbyAlloc(count * 4);
+        order[0] = LobbyAlloc(count * 4);
+        order[1] = LobbyAlloc(count * 4);
     }
     if (size <= 0x400) {
         element = stackElement;
     } else {
-        element = func_002591E8(size);
+        element = LobbyAlloc(size);
     }
 
     // Split into runs that are already in order.
@@ -125,12 +125,12 @@ void func_003EF210(void* ref, char* base, int count, int size, int (*compare)(vo
     }
 
     if (runs != stackRuns) {
-        func_00259210(runs);
-        func_00259210(order[0]);
-        func_00259210(order[1]);
+        LobbyFree(runs);
+        LobbyFree(order[0]);
+        LobbyFree(order[1]);
     }
     if (element != stackElement) {
-        func_00259210(element);
+        LobbyFree(element);
     }
 }
 #endif

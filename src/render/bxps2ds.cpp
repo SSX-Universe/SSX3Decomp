@@ -8,10 +8,10 @@
 #include "eekernel.h"
 
 
-INCLUDE_ASM("render/bxps2ds", func_003623D8__16tUnknownGSPacketiiii);
+INCLUDE_ASM("render/bxps2ds", setScissor__16tUnknownGSPacketiiii);
 #ifdef SKIP_ASM
 // Sets SCISSOR_1 and SCISSOR_2 to the w by h rectangle at (x, y).
-void tUnknownGSPacket::func_003623D8(int x, int w, int y, int h)
+void tUnknownGSPacket::setScissor(int x, int w, int y, int h)
 {
     int x1 = x + (w - 1);
     int y1 = y + (h - 1);
@@ -145,9 +145,9 @@ void tUnknownGSPacket::func_003625C0(int mode, int context)
 }
 #endif
 
-INCLUDE_ASM("render/bxps2ds", func_00362660__16tUnknownGSPacketiiii);
+INCLUDE_ASM("render/bxps2ds", setZBuffer__16tUnknownGSPacketiiii);
 #ifdef SKIP_ASM
-void tUnknownGSPacket::func_00362660(int zbp, int psm, int zmsk, int context)
+void tUnknownGSPacket::setZBuffer(int zbp, int psm, int zmsk, int context)
 {
     int reg;
     switch (context) {
@@ -169,10 +169,10 @@ void tUnknownGSPacket::func_00362660(int zbp, int psm, int zmsk, int context)
 }
 #endif
 
-INCLUDE_ASM("render/bxps2ds", func_003626D8__16tUnknownGSPacketiiii);
+INCLUDE_ASM("render/bxps2ds", setTest__16tUnknownGSPacketiiii);
 #ifdef SKIP_ASM
 // Appends a TEST register write (alpha test and depth test) to the packet: context 1 selects TEST_2, else TEST_1.
-void tUnknownGSPacket::func_003626D8(int depthTest, int alphaTest, int aref, int context)
+void tUnknownGSPacket::setTest(int depthTest, int alphaTest, int aref, int context)
 {
     int reg;
     switch (context) {
@@ -271,9 +271,9 @@ void tUnknownGSPacket::func_003627A8(unsigned long*& chain, int type)
 }
 #endif
 
-INCLUDE_ASM("render/bxps2ds", func_00362978__18tUnknownDMAChainerUiUi);
+INCLUDE_ASM("render/bxps2ds", append__18tUnknownDMAChainerUiUi);
 #ifdef SKIP_ASM
-void tUnknownDMAChainer::func_00362978(unsigned int address, unsigned int tail)
+void tUnknownDMAChainer::append(unsigned int address, unsigned int tail)
 {
     if (Unknown0C) {
         unsigned long* tag = reinterpret_cast<unsigned long*>(Unknown10 | 0x30000000);
@@ -287,12 +287,12 @@ void tUnknownDMAChainer::func_00362978(unsigned int address, unsigned int tail)
 }
 #endif
 
-INCLUDE_ASM("render/bxps2ds", func_003629B8__16cPS2DeferManager);
+INCLUDE_ASM("render/bxps2ds", Init__16cPS2DeferManager);
 #ifdef SKIP_ASM
-void cPS2DeferManager::func_003629B8()
+void cPS2DeferManager::Init()
 {
     Unknown57484 = 0;
-    func_00362CC8();
+    Clear();
     cPS2GraphicsMan* gfx = static_cast<cPS2GraphicsMan*>(D_004A5B80);
     gfx->SetDefaultDrawState();
     gfx->SetAlphaSort(0, 0);
@@ -322,7 +322,7 @@ void cPS2DeferManager::func_003629B8()
 }
 #endif
 
-INCLUDE_ASM("render/bxps2ds", func_00362CC8__16cPS2DeferManager);
+INCLUDE_ASM("render/bxps2ds", Clear__16cPS2DeferManager);
 #ifdef SKIP_ASM
 // Retail takes the destination address first, as an inline copy through references does.
 static inline void copyDrawState(sDrawState& to, const sDrawState& from)
@@ -331,7 +331,7 @@ static inline void copyDrawState(sDrawState& to, const sDrawState& from)
 }
 
 // Unnamed: clears the packet queue and invalidates the hash tables (start of a frame).
-void cPS2DeferManager::func_00362CC8()
+void cPS2DeferManager::Clear()
 {
     mNumSubmitDMA = 0;
     Unknown51480 = Unknown57484;
@@ -339,8 +339,8 @@ void cPS2DeferManager::func_00362CC8()
     InvalidDCache(Unknown674A0, reinterpret_cast<char*>(Unknown674A0) + sizeof(Unknown674A0) - 1);
     InvalidDCache(Buckets, reinterpret_cast<char*>(Buckets) + sizeof(Buckets) - 1);
     MEM_fill(D_004A5B84, 0, 0x400);
-    func_0038F738(Unknown674A0, sizeof(Unknown674A0), 2);
-    func_0038F738(Buckets, sizeof(Buckets), 2);
+    storeScratchpad(Unknown674A0, sizeof(Unknown674A0), 2);
+    storeScratchpad(Buckets, sizeof(Buckets), 2);
     NumSortSlots = 0;
     copyDrawState(Unknown69CA8, sDrawState::s_defaultDrawState);
     Unknown69CC0 = -1;
@@ -419,7 +419,7 @@ static inline void addPacket(cPS2DeferManager* self, const tUnknownDeferPacket* 
         if (packet->Flag != 0 && self->Unknown67CA0 != 0) {
             entry->Unknown14 = 1;
         } else {
-            int sortKey = func_00364240(list, key);
+            int sortKey = getSortKey(list, key);
             int hash = deferTexHash(list, key);
             created->Next = self->Buckets[hash];
             self->Buckets[hash] = created;
@@ -427,7 +427,7 @@ static inline void addPacket(cPS2DeferManager* self, const tUnknownDeferPacket* 
             self->SortSlots[self->NumSortSlots++].Head = created;
         }
     }
-    reinterpret_cast<tUnknownDMAChainer*>(entry)->func_00362978(reinterpret_cast<unsigned int>(packet->Start),
+    reinterpret_cast<tUnknownDMAChainer*>(entry)->append(reinterpret_cast<unsigned int>(packet->Start),
                                                                 reinterpret_cast<unsigned int>(packet->End));
     if (packet->Flag != 0) {
         tUnknownDeferEntry* previous = self->Unknown67CA0;
@@ -449,26 +449,26 @@ void cPS2DeferManager::func_00362DE8()
     int chunks = mNumSubmitDMA / chunk;
     int chunkBytes = chunk * sizeof(tUnknownDeferPacket);
     tUnknownDeferPacket* buffer = reinterpret_cast<tUnknownDeferPacket*>(
-        ring->func_0038F4F8(reinterpret_cast<char*>(Packets), chunkBytes, 4));
+        ring->Load(reinterpret_cast<char*>(Packets), chunkBytes, 4));
     for (int i = 0; i < chunks; i++) {
         tUnknownDeferPacket* next = reinterpret_cast<tUnknownDeferPacket*>(
-            ring->func_0038F4F8(reinterpret_cast<char*>(&Packets[(i + 1) * chunk]), chunkBytes, 4));
+            ring->Load(reinterpret_cast<char*>(&Packets[(i + 1) * chunk]), chunkBytes, 4));
         for (int j = 0; j < chunk; j++) {
             addPacket(this, &buffer[j]);
         }
         buffer = next;
-        ring->func_0038F6A8();
-        func_0038F7B0();
+        ring->Next();
+        waitToScratchpad();
     }
-    func_0038F7B0();
+    waitToScratchpad();
     for (int j = 0; j < mNumSubmitDMA - chunk * chunks; j++) {
         addPacket(this, &buffer[j]);
     }
-    ring->func_0038F6A8();
+    ring->Next();
 }
 #endif
 
-INCLUDE_ASM("render/bxps2ds", func_00363490__16cPS2DeferManagerPPUlPUiPPcT3);
+INCLUDE_ASM("render/bxps2ds", BuildChain__16cPS2DeferManagerPPUlPUiPPcT3);
 #ifdef SKIP_ASM
 // Puts the manager's current draw state back to the default.
 static inline void resetDrawState(sDrawState* state)
@@ -477,7 +477,7 @@ static inline void resetDrawState(sDrawState* state)
 }
 
 // 99.73%, equivalent: spill slots only; see docs/problematic_functions.md.
-void cPS2DeferManager::func_00363490(unsigned long** chain, unsigned int* head, char** upload, char** uploadHead)
+void cPS2DeferManager::BuildChain(unsigned long** chain, unsigned int* head, char** upload, char** uploadHead)
 {
     func_00362DE8();
     *head = 0;
@@ -485,15 +485,15 @@ void cPS2DeferManager::func_00363490(unsigned long** chain, unsigned int* head, 
     unsigned long* p = reinterpret_cast<unsigned long*>(reinterpret_cast<unsigned int>(*chain) | 0x30000000);
     resetDrawState(&Unknown69CA8);
     func_00364360(&p);
-    func_00364050();
+    RadixSortSlots();
     func_003666F8();
     tUnknownScratchpadRing* ring = D_004A4474;
     int mode = ring->Unknown00;
     ring->func_0038F300(5);
     cPS2GraphicsMan* gfx = static_cast<cPS2GraphicsMan*>(D_004A5B80);
     cPS2TexMan* texMan = gfx->mpTexMan;
-    texMan->func_00396128();
-    texMan->mTexMem.func_00365F68();
+    texMan->ResetActiveTextures();
+    texMan->mTexMem.copyToScratchpad();
     if (NumSortSlots != 0) {
         int index = 0;
         for (int i = 0; i < NumSortSlots; i++) {
@@ -540,7 +540,7 @@ void cPS2DeferManager::func_00363490(unsigned long** chain, unsigned int* head, 
                 for (tUnknownDeferEntry* entry = SortSlots[i].Head; entry != 0; entry = entry->SortNext) {
                     const cDrawStateList* drawStateList = entry->DrawStateList;
                     if (drawStateList != current) {
-                        func_00363C20(drawStateList, entry->Unknown08, &p);
+                        SetupDrawState(drawStateList, entry->Unknown08, &p);
                         current = drawStateList;
                     }
                     cTexKey key = entry->TexKey;
@@ -622,12 +622,12 @@ void cPS2DeferManager::func_00363490(unsigned long** chain, unsigned int* head, 
     p += 2;
     *chain = reinterpret_cast<unsigned long*>(reinterpret_cast<unsigned int>(p) & 0x0FFFFFFF);
     asm volatile("sync");
-    texMan->mTexMem.func_00365FA8();
+    texMan->mTexMem.copyFromScratchpad();
     ring->func_0038F300(mode);
 }
 #endif
 
-INCLUDE_ASM("render/bxps2ds", func_00363C20__16cPS2DeferManagerPC14cDrawStateListiPPUl);
+INCLUDE_ASM("render/bxps2ds", SetupDrawState__16cPS2DeferManagerPC14cDrawStateListiPPUl);
 #ifdef SKIP_ASM
 static inline const sDrawState* asState(const cDrawStateList* list)
 {
@@ -653,7 +653,7 @@ static inline sDrawState* currentState(cPS2DeferManager* self)
 // Unnamed: sets up the draw state of a list for the entries that follow in the chain. A short block opens it, then
 // the blend mode's setup is called when the mode, its parameter (unknown) or its address changes, and the
 // registers that differ from the last state (scissor, depth mask, tests, clamp, alpha) are written as a packet.
-void cPS2DeferManager::func_00363C20(const cDrawStateList* drawStateList, int unknown, unsigned long** chain)
+void cPS2DeferManager::SetupDrawState(const cDrawStateList* drawStateList, int unknown, unsigned long** chain)
 {
     tUnknownGSPacket packet;
     (*chain)[0] = 0x10000001;
@@ -685,21 +685,21 @@ void cPS2DeferManager::func_00363C20(const cDrawStateList* drawStateList, int un
     if (port != mActivePortIndex) {
         mActivePortIndex = port;
         if (port >= 0) {
-            packet.func_003623D8(Unknown6AED4[port].X, Unknown6AED4[port].Width, Unknown6AED4[port].Y,
+            packet.setScissor(Unknown6AED4[port].X, Unknown6AED4[port].Width, Unknown6AED4[port].Y,
                                  Unknown6AED4[port].Height);
         }
     }
     if (((currentState(this)->Unknown0[1] & 0x400000) >> 22) != ((asState(drawStateList)->Unknown0[1] & 0x400000) >> 22)) {
         cPS2GraphicsMan* gfx = static_cast<cPS2GraphicsMan*>(D_004A5B80);
-        packet.func_00362660(gfx->Unknown5A80, gfx->Unknown5A40, (asState(drawStateList)->Unknown0[1] & 0x400000) >> 22, 0);
-        packet.func_00362660(gfx->Unknown5A80, gfx->Unknown5A40, (asState(drawStateList)->Unknown0[1] & 0x400000) >> 22, 1);
+        packet.setZBuffer(gfx->Unknown5A80, gfx->Unknown5A40, (asState(drawStateList)->Unknown0[1] & 0x400000) >> 22, 0);
+        packet.setZBuffer(gfx->Unknown5A80, gfx->Unknown5A40, (asState(drawStateList)->Unknown0[1] & 0x400000) >> 22, 1);
     }
     if ((currentState(this)->Unknown0[1] & 0x1800000) != (asState(drawStateList)->Unknown0[1] & 0x1800000) ||
         (currentState(this)->Unknown0[1] & 0x300000) != (asState(drawStateList)->Unknown0[1] & 0x300000) ||
         (currentState(this)->Unknown0[1] & 0xFF000) != (asState(drawStateList)->Unknown0[1] & 0xFF000)) {
-        packet.func_003626D8((asState(drawStateList)->Unknown0[1] & 0x1800000) >> 23, (asState(drawStateList)->Unknown0[1] & 0x300000) >> 20,
+        packet.setTest((asState(drawStateList)->Unknown0[1] & 0x1800000) >> 23, (asState(drawStateList)->Unknown0[1] & 0x300000) >> 20,
                              (asState(drawStateList)->Unknown0[1] & 0xFF000) >> 12, 0);
-        packet.func_003626D8((asState(drawStateList)->Unknown0[1] & 0x1800000) >> 23, (asState(drawStateList)->Unknown0[1] & 0x300000) >> 20,
+        packet.setTest((asState(drawStateList)->Unknown0[1] & 0x1800000) >> 23, (asState(drawStateList)->Unknown0[1] & 0x300000) >> 20,
                              (asState(drawStateList)->Unknown0[1] & 0xFF000) >> 12, 1);
     }
     if ((currentState(this)->Unknown0[0] & 0xC) != (asState(drawStateList)->Unknown0[0] & 0xC)) {
@@ -721,18 +721,18 @@ void cPS2DeferManager::func_00363C20(const cDrawStateList* drawStateList, int un
 }
 #endif
 
-INCLUDE_ASM("render/bxps2ds", func_00364050__16cPS2DeferManager);
+INCLUDE_ASM("render/bxps2ds", RadixSortSlots__16cPS2DeferManager);
 #ifdef SKIP_ASM
 extern tUnknownDeferSortSlot D_00505B70[]; // the radix sort's second buffer (no source name)
 
 // Unnamed: sorts the used sort slots by their keys (a radix sort, a byte at a time).
-void cPS2DeferManager::func_00364050()
+void cPS2DeferManager::RadixSortSlots()
 {
     tUnknownScratchpadRing* ring = D_004A4474;
     tUnknownDeferSortSlot* src = SortSlots;
     tUnknownDeferSortSlot* dst = D_00505B70;
     int count = NumSortSlots;
-    int (*counts)[257] = reinterpret_cast<int (*)[257]>(ring->func_0038F460(0, -1, 0));
+    int (*counts)[257] = reinterpret_cast<int (*)[257]>(ring->GetBuffer(0, -1, 0));
     int i;
     int shift;
     int j;
@@ -762,15 +762,15 @@ void cPS2DeferManager::func_00364050()
         dst = src;
         src = other;
     }
-    ring->func_0038F6A8();
+    ring->Next();
 }
 #endif
 
-INCLUDE_ASM("render/bxps2ds", func_00364240__FPC14cDrawStateListG7cTexKey);
+INCLUDE_ASM("render/bxps2ds", getSortKey__FPC14cDrawStateListG7cTexKey);
 #ifdef SKIP_ASM
 // Sort key of a draw state list and texture: the draw layer (reversed), the alpha sort reference, the blend mode
 // (mapped to a rank) and the texture, inverted so that bigger keys draw first. The list starts with an sDrawState.
-int func_00364240(const cDrawStateList* drawStateList, cTexKey texKey)
+int getSortKey(const cDrawStateList* drawStateList, cTexKey texKey)
 {
     const sDrawState* state = reinterpret_cast<const sDrawState*>(drawStateList);
     int layer = 31 - state->getDrawLayer();

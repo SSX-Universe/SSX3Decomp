@@ -22,7 +22,7 @@ void cGMDebugHandler::init()
     for (int i = 0; i < 10; i++) {
         line[i] = i;
     }
-    func_0023C770(line, 10);
+    mixArray(line, 10);
     int j = 0;
     int* next = line;
     for (; j < 10; j++) {

@@ -897,7 +897,7 @@ INCLUDE_ASM("bx/dynamicmem", dlindependent_calloc__14cDynamicMemManUiUiPPv);
 void** cDynamicMemMan::dlindependent_calloc(unsigned int n, unsigned int elemSize, void** chunks)
 {
     unsigned int size = elemSize;
-    return iCOMALLOc(n, &size, 3, chunks);
+    return iALLOc(n, &size, 3, chunks);
 }
 #endif
 
@@ -905,15 +905,15 @@ INCLUDE_ASM("bx/dynamicmem", dlindependent_comalloc__14cDynamicMemManUiPUiPPv);
 #ifdef SKIP_ASM
 void** cDynamicMemMan::dlindependent_comalloc(unsigned int n, unsigned int* sizes, void** chunks)
 {
-    return iCOMALLOc(n, sizes, 0, chunks);
+    return iALLOc(n, sizes, 0, chunks);
 }
 #endif
 
-INCLUDE_ASM("bx/dynamicmem", iCOMALLOc__14cDynamicMemManUiPUiiPPv);
+INCLUDE_ASM("bx/dynamicmem", iALLOc__14cDynamicMemManUiPUiiPPv);
 #ifdef SKIP_ASM
 // dlmalloc 2.7's independent_comalloc helper: carves one block into n chunks of the given sizes (all *sizes when bit 0
 // of opts is set; bit 1 clears them). Returns the pointers in chunks, or in an array placed after the block.
-void** cDynamicMemMan::iCOMALLOc(unsigned int n, unsigned int* sizes, int opts, void** chunks)
+void** cDynamicMemMan::iALLOc(unsigned int n, unsigned int* sizes, int opts, void** chunks)
 {
     malloc_state* av = static_cast<malloc_state*>(MallocState);
     if (av->max_fast == 0) {

@@ -2,9 +2,9 @@
 #include "dirtysock/displist.h"
 #include <string.h>
 
-void* func_002591E8(int size);
-void func_00259210(void* ptr);
-void func_003EF210(void* ref, void* base, int count, int size,
+void* LobbyAlloc(int size);
+void LobbyFree(void* ptr);
+void LobbyMSort(void* ref, void* base, int count, int size,
                    int (*compare)(DispListT* list, DispListEntryT** a, DispListEntryT** b));
 
 INCLUDE_ASM("dirtysock/displist", DispListExpand);
@@ -33,7 +33,7 @@ int DispListExpand(DispListT* list)
     }
     num += 2;
     size = num * sizeof(DispListEntryT);
-    block = func_002591E8(size);
+    block = LobbyAlloc(size);
     if (block == 0) {
         return 0;
     }
@@ -46,10 +46,10 @@ int DispListExpand(DispListT* list)
         list->Unknown38 = &block[num];
     }
     list->Unknown10 += num - 1;
-    index = func_002591E8((list->count + list->Unknown10) * 8);
+    index = LobbyAlloc((list->count + list->Unknown10) * 8);
     if (list->index != 0) {
         memcpy(index, list->index, list->count * sizeof(DispListEntryT*));
-        func_00259210(list->index);
+        LobbyFree(list->index);
     }
     list->index = index;
     return num - 1;
@@ -70,7 +70,7 @@ INCLUDE_ASM("dirtysock/displist", DispListCreate);
 // A new empty list with count free entries; later growth uses unknown1 and unknown2 (Unknown00/Unknown04).
 DispListT* DispListCreate(int count, int unknown1, int unknown2)
 {
-    DispListT* list = func_002591E8(sizeof(DispListT));
+    DispListT* list = LobbyAlloc(sizeof(DispListT));
     memset(list, 0, sizeof(DispListT));
     list->Unknown00 = count;
     DispListExpand(list);
@@ -87,10 +87,10 @@ void DispListDestroy(DispListT* list)
     while (list->Unknown3C != 0) {
         DispListEntryT* block = list->Unknown3C;
         list->Unknown3C = block->record;
-        func_00259210(block);
+        LobbyFree(block);
     }
-    func_00259210(list->index);
-    func_00259210(list);
+    LobbyFree(list->index);
+    LobbyFree(list);
 }
 #endif
 
@@ -298,7 +298,7 @@ int DispListOrder(DispListT* list)
     }
     list->count = dst - list->index;
     if (list->sortfunc != 0) {
-        func_003EF210(list, list->index, list->shown, sizeof(DispListEntryT*), DispListCompare);
+        LobbyMSort(list, list->index, list->shown, sizeof(DispListEntryT*), DispListCompare);
     }
     list->change = 0;
     list->dirty = 0;

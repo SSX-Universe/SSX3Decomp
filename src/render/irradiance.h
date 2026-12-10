@@ -12,19 +12,19 @@ class cIrradiance {
 public:
     void Clear(); // PSP name: zeroes every row
     // Unnamed; see docs/unnamed_symbols.md.
-    void func_00389290(const float* values); // fills the rows from a table, 3 floats apart
+    void SetCoefficients(const float* values); // fills the rows from a table, 3 floats apart
     // Adds a light of colour from (x, y, z), weighted by scale, to every row (spherical harmonics).
-    void func_00389308(float scale, float x, float y, float z, const t3Vector& colour);
-    void func_00389520(const t4Vector& dir, const t3Vector& colour); // func_00389308 at full strength
-    void func_00389558(const t3Vector& colour); // adds to the first row
-    void func_00389590(const cIrradiance& other, const t4Vector& colour, float scale);
+    void AddDirectional(float scale, float x, float y, float z, const t3Vector& colour); // descriptive name
+    void AddDirectional(const t4Vector& dir, const t3Vector& colour); // AddDirectional at full strength
+    void AddAmbient(const t3Vector& colour); // adds to the first row
+    void AddScaled(const cIrradiance& other, const t4Vector& colour, float scale); // descriptive name
     void func_00389620(const cIrradiance& other, float scale); // adds other's fourth components
-    void func_00389660(const t4Vector& colour);
-    void func_003896C0(const t4Vector& colour, float scale);
-    void func_0038A6A8(const t4Vector& position, const tLightRecord* light); // adds one light (not decompiled yet)
+    void Tint(const t4Vector& colour); // descriptive name
+    void Scale(const t4Vector& colour, float scale);
+    void AddLight(const t4Vector& position, const tLightRecord* light); // adds one light (not decompiled yet)
     void func_00389C38(const t4Vector* pos);
     // Unnamed: rotates the spherical harmonics of channels first to last by rotation (func_00389CB8: 3, 3).
-    void func_00389840(const t3Matrix& rotation, int first, int last);
+    void Rotate(const t3Matrix& rotation, int first, int last); // descriptive name
     void func_00389CB8(const t4Vector* pos, float scale); // adds a sun term towards pos
     cIrradiance& operator*(float scale); // PSP name: scales every row in place
 
@@ -47,7 +47,7 @@ public:
     void Purge(); // PSP name
     int GetIDByName(const char* name);
     cIrradiance& Get(int id);
-    cIrradiance& func_0038AC20(const char* name); // Get(GetIDByName(name))
+    cIrradiance& Get(const char* name); // Get(GetIDByName(name))
     cIrradiance& Get() { return Get(mDefaultId); }
     static cIrradianceDataBase& GetTheDataBase() { return TheDataBase; }
     void SetDefaultIDByName(const char* name) { mDefaultId = GetIDByName(name); }

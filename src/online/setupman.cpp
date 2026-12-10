@@ -11,17 +11,17 @@
 #include "be/beintstat.h"
 #include <string.h>
 
-INCLUDE_ASM("online/setupman", func_00264030__9cSetupManibT2);
+INCLUDE_ASM("online/setupman", construct__9cSetupManibT2);
 #ifdef SKIP_ASM
-void cSetupMan::func_00264030(int channel, bool isHost, bool isRanked)
+void cSetupMan::construct(int channel, bool isHost, bool isRanked)
 {
     mSetupMan = new ("cSetupMan", 0x20000000, 0) cSetupMan(channel, isHost, isRanked);
 }
 #endif
 
-INCLUDE_ASM("online/setupman", func_00264098__9cSetupMan);
+INCLUDE_ASM("online/setupman", destroy__9cSetupMan);
 #ifdef SKIP_ASM
-void cSetupMan::func_00264098()
+void cSetupMan::destroy()
 {
     if (mSetupMan) {
         delete mSetupMan;
@@ -55,38 +55,38 @@ INCLUDE_ASM("online/setupman", _$_9cSetupMan);
 cSetupMan::~cSetupMan()
 {
     if (mPacketCache) {
-        func_00264990(mPacketCache);
+        freePacket(mPacketCache);
     }
     while (mReadQueue.top()) {
-        func_00264990(mReadQueue.pop());
+        freePacket(mReadQueue.pop());
     }
     while (mWriteQueue.top()) {
-        func_00264990(mWriteQueue.pop());
+        freePacket(mWriteQueue.pop());
     }
     mState = 1;
 }
 #endif
 
-INCLUDE_ASM("online/setupman", func_002642B8__9cSetupMan);
+INCLUDE_ASM("online/setupman", update__9cSetupMan);
 #ifdef SKIP_ASM
 inline void cSetupMan::func_unknownCancel()
 {
     mState = 11;
-    if (BuddyMan::func_unknownInstance()->func_00263128(LobbyMan::mLobbyMan->Unknown98)) {
+    if (BuddyMan::func_unknownInstance()->hasChallenged(LobbyMan::mLobbyMan->Unknown98)) {
         BuddyMan::func_unknownInstance()->func_00263018(LobbyMan::mLobbyMan->Unknown98);
     }
 }
 
-void cSetupMan::func_002642B8()
+void cSetupMan::update()
 {
-    func_00264A58();
-    func_00264B20();
+    receivePackets();
+    sendPackets();
     if (mState == 5 || mState == 10) {
         if (mIsRanked || mState == 10) {
             if (mIsHost) {
                 mState = 12;
                 tUnknownSetupMsg msg(15, 0, 0);
-                func_00264BE8(&msg, sizeof(msg));
+                sendMessage(&msg, sizeof(msg));
             }
         } else {
             int type = 0xF6;
@@ -97,14 +97,14 @@ void cSetupMan::func_002642B8()
     }
 
     tUnknownSetupMsg msg;
-    if (!func_002649B0(&msg, sizeof(msg))) {
+    if (!readMessage(&msg, sizeof(msg))) {
         return;
     }
     if (msg.Type == 15) {
         if (!mIsHost) {
             mState = 12;
             tUnknownSetupMsg reply(msg.Type, 0, 0);
-            func_00264BE8(&reply, sizeof(reply));
+            sendMessage(&reply, sizeof(reply));
         }
         mState = 13;
     } else if (msg.Type == 0x10) {
@@ -113,18 +113,18 @@ void cSetupMan::func_002642B8()
         LobbyMan::mLobbyMan->UnknownCC = stats;
         cBENewPlayerInterface* player =
             static_cast<cBENewPlayerInterface*>(SSXApp->getBE()->getInterface(kInt_Newplayer));
-        func_00264F88(reinterpret_cast<void*>(player->getPlayerCharID(0)));
+        selectCharacter(reinterpret_cast<void*>(player->getPlayerCharID(0)));
     } else if (mIsHost) {
         if (mState < 7) {
             switch (static_cast<unsigned int>(msg.Type)) {
             case 1:
-                func_00265190(msg.Unknown04, msg.Attributes);
+                opponentSelected(msg.Unknown04, msg.Attributes);
                 break;
             case 3:
-                func_00265290(msg.Unknown04);
+                opponentConfirmed(msg.Unknown04);
                 break;
             case 5:
-                func_00265398();
+                opponentCancelled();
                 break;
             case 0xF8:
             case 0xFA:
@@ -135,16 +135,16 @@ void cSetupMan::func_002642B8()
         } else {
             switch (static_cast<unsigned int>(msg.Type)) {
             case 7:
-                func_00269478(msg.Unknown04);
+                clientRowSelected(msg.Unknown04);
                 break;
             case 9:
-                func_00269538(msg.Unknown04, msg.Unknown08);
+                clientSettingChanged(msg.Unknown04, msg.Unknown08);
                 break;
             case 11:
-                func_00269608();
+                clientReady();
                 break;
             case 13:
-                func_002696F8();
+                clientUnready();
                 break;
             case 0xF8:
             case 0xFA:
@@ -157,22 +157,22 @@ void cSetupMan::func_002642B8()
         if (mState < 7) {
             switch (static_cast<unsigned int>(msg.Type)) {
             case 1:
-                func_00269008(msg.Unknown04, msg.Unknown08);
+                selectAcknowledged(msg.Unknown04, msg.Unknown08);
                 break;
             case 3:
-                func_002690C8(msg.Unknown04, msg.Unknown08);
+                confirmAcknowledged(msg.Unknown04, msg.Unknown08);
                 break;
             case 5:
-                func_00269188(msg.Unknown08);
+                cancelAcknowledged(msg.Unknown08);
                 break;
             case 0:
-                func_00269240(msg.Unknown04, msg.Unknown08, msg.Attributes);
+                hostSelected(msg.Unknown04, msg.Unknown08, msg.Attributes);
                 break;
             case 2:
-                func_00269300(msg.Unknown04, msg.Unknown08);
+                hostConfirmed(msg.Unknown04, msg.Unknown08);
                 break;
             case 4:
-                func_002693C0(msg.Unknown08);
+                hostCancelled(msg.Unknown08);
                 break;
             case 0xF8:
             case 0xFA:
@@ -183,28 +183,28 @@ void cSetupMan::func_002642B8()
         } else {
             switch (static_cast<unsigned int>(msg.Type)) {
             case 6:
-                func_002697D0(msg.Unknown04);
+                hostRowSelected(msg.Unknown04);
                 break;
             case 7:
-                func_00269890(msg.Unknown04);
+                rowAcknowledged(msg.Unknown04);
                 break;
             case 8:
-                func_00269948(msg.Unknown04, msg.Unknown08);
+                hostSettingChanged(msg.Unknown04, msg.Unknown08);
                 break;
             case 9:
-                func_00269A18(msg.Unknown04, msg.Unknown08);
+                settingAcknowledged(msg.Unknown04, msg.Unknown08);
                 break;
             case 10:
-                func_00269AE0(msg.Unknown04);
+                hostReady(msg.Unknown04);
                 break;
             case 11:
-                func_00269B90(msg.Unknown04);
+                readyAcknowledged(msg.Unknown04);
                 break;
             case 12:
-                func_00269C40(msg.Unknown04);
+                hostUnready(msg.Unknown04);
                 break;
             case 13:
-                func_00269CF0(msg.Unknown04);
+                unreadyAcknowledged(msg.Unknown04);
                 break;
             case 0xF8:
             case 0xFA:
@@ -217,46 +217,46 @@ void cSetupMan::func_002642B8()
 }
 #endif
 
-INCLUDE_ASM("online/setupman", func_00264960__9cSetupMan);
+INCLUDE_ASM("online/setupman", allocPacket__9cSetupMan);
 #ifdef SKIP_ASM
-tGameCommPacket* cSetupMan::func_00264960()
+tGameCommPacket* cSetupMan::allocPacket()
 {
     return new ("tGameCommPacket", 0x20000000, 0) tGameCommPacket;
 }
 #endif
 
-INCLUDE_ASM("online/setupman", func_00264990__9cSetupManP15tGameCommPacket);
+INCLUDE_ASM("online/setupman", freePacket__9cSetupManP15tGameCommPacket);
 #ifdef SKIP_ASM
-void cSetupMan::func_00264990(tGameCommPacket* packet)
+void cSetupMan::freePacket(tGameCommPacket* packet)
 {
     delete packet;
 }
 #endif
 
-INCLUDE_ASM("online/setupman", func_002649B0__9cSetupManPvi);
+INCLUDE_ASM("online/setupman", readMessage__9cSetupManPvi);
 #ifdef SKIP_ASM
 // Returns the data's size; 0 when nothing has arrived.
-int cSetupMan::func_002649B0(void* data, int size)
+int cSetupMan::readMessage(void* data, int size)
 {
-    func_00264A58();
+    receivePackets();
     if (!mReadQueue.empty()) {
         tGameCommPacket* packet = mReadQueue.pop();
         int dataSize = packet->mHeader.mSize - sizeof(tGameCommHeader);
         MEM_copy(data, packet->mData, dataSize);
-        func_00264990(packet);
+        freePacket(packet);
         return dataSize;
     }
     return 0;
 }
 #endif
 
-INCLUDE_ASM("online/setupman", func_00264A58__9cSetupMan);
+INCLUDE_ASM("online/setupman", receivePackets__9cSetupMan);
 #ifdef SKIP_ASM
-void cSetupMan::func_00264A58()
+void cSetupMan::receivePackets()
 {
     for (;;) {
         if (!mPacketCache) {
-            mPacketCache = func_00264960();
+            mPacketCache = allocPacket();
             if (!cCommSystem::mCommSystem->readPacket(mChannel, mPacketCache, 0xF0)) {
                 delete mPacketCache;
                 mPacketCache = 0;
@@ -272,9 +272,9 @@ void cSetupMan::func_00264A58()
 }
 #endif
 
-INCLUDE_ASM("online/setupman", func_00264B20__9cSetupMan);
+INCLUDE_ASM("online/setupman", sendPackets__9cSetupMan);
 #ifdef SKIP_ASM
-void cSetupMan::func_00264B20()
+void cSetupMan::sendPackets()
 {
     while (!mWriteQueue.empty()) {
         tGameCommPacket* packet = mWriteQueue.top();
@@ -282,16 +282,16 @@ void cSetupMan::func_00264B20()
             break;
         }
         mWriteQueue.mTail++;
-        func_00264990(packet);
+        freePacket(packet);
     }
 }
 #endif
 
-INCLUDE_ASM("online/setupman", func_00264BE8__9cSetupManPCvi);
+INCLUDE_ASM("online/setupman", sendMessage__9cSetupManPCvi);
 #ifdef SKIP_ASM
-bool cSetupMan::func_00264BE8(const void* data, int size)
+bool cSetupMan::sendMessage(const void* data, int size)
 {
-    func_00264B20();
+    sendPackets();
     tGameCommPacket packet;
     packet.mHeader.mType = 0;
     packet.mHeader.mPlayerID = 0;
@@ -300,25 +300,25 @@ bool cSetupMan::func_00264BE8(const void* data, int size)
     if (cCommSystem::mCommSystem->writePacket(mChannel, &packet, packet.mHeader.mSize)) {
         return true;
     }
-    tGameCommPacket* queued = func_00264960();
+    tGameCommPacket* queued = allocPacket();
     MEM_copy(queued, &packet, packet.mHeader.mSize);
     mWriteQueue.push(queued);
     return true;
 }
 #endif
 
-INCLUDE_ASM("online/setupman", func_00264CB8__9cSetupManPCc);
+INCLUDE_ASM("online/setupman", sendRank__9cSetupManPCc);
 #ifdef SKIP_ASM
-void cSetupMan::func_00264CB8(const char* text)
+void cSetupMan::sendRank(const char* text)
 {
     tUnknownSetupMsg msg(0x10, LobbyMan::mLobbyMan->UnknownB8.Rank, 0);
-    func_00264BE8(&msg, sizeof(msg));
+    sendMessage(&msg, sizeof(msg));
 }
 #endif
 
-INCLUDE_ASM("online/setupman", func_00264CF0__9cSetupMani);
+INCLUDE_ASM("online/setupman", setMyCharacter__9cSetupMani);
 #ifdef SKIP_ASM
-void cSetupMan::func_00264CF0(int charID)
+void cSetupMan::setMyCharacter(int charID)
 {
     cBENewPlayerInterface* player =
         static_cast<cBENewPlayerInterface*>(cBE::getBE()->getInterface(kInt_Newplayer));
@@ -330,9 +330,9 @@ void cSetupMan::func_00264CF0(int charID)
 }
 #endif
 
-INCLUDE_ASM("online/setupman", func_00264D80__9cSetupManiPCUc);
+INCLUDE_ASM("online/setupman", setOpponentCharacter__9cSetupManiPCUc);
 #ifdef SKIP_ASM
-void cSetupMan::func_00264D80(int charID, const unsigned char* attributes)
+void cSetupMan::setOpponentCharacter(int charID, const unsigned char* attributes)
 {
     cBENewPlayerInterface* player =
         static_cast<cBENewPlayerInterface*>(cBE::getBE()->getInterface(kInt_Newplayer));
@@ -347,9 +347,9 @@ void cSetupMan::func_00264D80(int charID, const unsigned char* attributes)
 }
 #endif
 
-INCLUDE_ASM("online/setupman", func_00264E50__9cSetupManiii);
+INCLUDE_ASM("online/setupman", sendCharacter__9cSetupManiii);
 #ifdef SKIP_ASM
-void cSetupMan::func_00264E50(int type, int charID, int state)
+void cSetupMan::sendCharacter(int type, int charID, int state)
 {
     tUnknownSetupMsg msg;
     msg.Type = type;
@@ -370,31 +370,31 @@ void cSetupMan::func_00264E50(int type, int charID, int state)
         msg.Attributes[5] = stat->getHumanToughness(0, charID);
         msg.Attributes[6] = stat->getHumanTrick(0, charID);
     }
-    func_00264BE8(&msg, sizeof(msg));
+    sendMessage(&msg, sizeof(msg));
 }
 #endif
 
-INCLUDE_ASM("online/setupman", func_00264F88__9cSetupManPv);
+INCLUDE_ASM("online/setupman", selectCharacter__9cSetupManPv);
 #ifdef SKIP_ASM
-void cSetupMan::func_00264F88(void* character)
+void cSetupMan::selectCharacter(void* character)
 {
     if (mState != 12) {
         if (mIsHost) {
             if (mState == 1) {
                 mState = 2;
             }
-            func_00264CF0(reinterpret_cast<int>(character));
-            func_00264E50(0, reinterpret_cast<int>(character), mState);
+            setMyCharacter(reinterpret_cast<int>(character));
+            sendCharacter(0, reinterpret_cast<int>(character), mState);
         } else {
-            func_00264E50(1, reinterpret_cast<int>(character), 0);
+            sendCharacter(1, reinterpret_cast<int>(character), 0);
         }
     }
 }
 #endif
 
-INCLUDE_ASM("online/setupman", func_00265018__9cSetupManPv);
+INCLUDE_ASM("online/setupman", confirmCharacter__9cSetupManPv);
 #ifdef SKIP_ASM
-void cSetupMan::func_00265018(void* character)
+void cSetupMan::confirmCharacter(void* character)
 {
     if (mIsHost) {
         switch (mState) {
@@ -406,20 +406,20 @@ void cSetupMan::func_00265018(void* character)
             mState = 5;
             break;
         }
-        func_00264CF0(reinterpret_cast<int>(character));
+        setMyCharacter(reinterpret_cast<int>(character));
         int type = 0xF4;
-        func_00264E50(2, reinterpret_cast<int>(character), mState);
+        sendCharacter(2, reinterpret_cast<int>(character), mState);
         LobbyMan* lobby = LobbyMan::mLobbyMan;
         lobby->mEvents.push_back(new ("NetEvent", 0x20000000, 0) online::Event(type));
     } else {
-        func_00264E50(3, reinterpret_cast<int>(character), mState);
+        sendCharacter(3, reinterpret_cast<int>(character), mState);
     }
 }
 #endif
 
-INCLUDE_ASM("online/setupman", func_00265140__9cSetupMan);
+INCLUDE_ASM("online/setupman", cancelCharacter__9cSetupMan);
 #ifdef SKIP_ASM
-void cSetupMan::func_00265140()
+void cSetupMan::cancelCharacter()
 {
     if (mState != 12) {
         int type;
@@ -431,14 +431,14 @@ void cSetupMan::func_00265140()
         } else {
             type = 5;
         }
-        func_00264E50(type, -1, mState);
+        sendCharacter(type, -1, mState);
     }
 }
 #endif
 
-INCLUDE_ASM("online/setupman", func_00265190__9cSetupManiPCUc);
+INCLUDE_ASM("online/setupman", opponentSelected__9cSetupManiPCUc);
 #ifdef SKIP_ASM
-void cSetupMan::func_00265190(int charID, const unsigned char* attributes)
+void cSetupMan::opponentSelected(int charID, const unsigned char* attributes)
 {
     if (mState != 2) {
         if (mState < 3) {
@@ -447,17 +447,17 @@ void cSetupMan::func_00265190(int charID, const unsigned char* attributes)
             }
         }
     }
-    func_00264D80(charID, attributes);
+    setOpponentCharacter(charID, attributes);
     int type = 0xF3;
-    func_00264E50(1, charID, mState);
+    sendCharacter(1, charID, mState);
     LobbyMan* lobby = LobbyMan::mLobbyMan;
     lobby->mEvents.push_back(new ("NetEvent", 0x20000000, 0) online::Event(type));
 }
 #endif
 
-INCLUDE_ASM("online/setupman", func_00265290__9cSetupMani);
+INCLUDE_ASM("online/setupman", opponentConfirmed__9cSetupMani);
 #ifdef SKIP_ASM
-void cSetupMan::func_00265290(int charID)
+void cSetupMan::opponentConfirmed(int charID)
 {
     switch (mState) {
     case 1:
@@ -468,17 +468,17 @@ void cSetupMan::func_00265290(int charID)
         mState = 5;
         break;
     }
-    func_00264D80(charID, 0);
+    setOpponentCharacter(charID, 0);
     int type = 0xF5;
-    func_00264E50(3, charID, mState);
+    sendCharacter(3, charID, mState);
     LobbyMan* lobby = LobbyMan::mLobbyMan;
     lobby->mEvents.push_back(new ("NetEvent", 0x20000000, 0) online::Event(type));
 }
 #endif
 
-INCLUDE_ASM("online/setupman", func_00265398__9cSetupMan);
+INCLUDE_ASM("online/setupman", opponentCancelled__9cSetupMan);
 #ifdef SKIP_ASM
-void cSetupMan::func_00265398()
+void cSetupMan::opponentCancelled()
 {
     if (mState == 3) {
         mState = 2;
@@ -488,9 +488,9 @@ void cSetupMan::func_00265398()
 }
 #endif
 
-INCLUDE_ASM("online/setupman", func_00265458__9cSetupMani);
+INCLUDE_ASM("online/setupman", selectRow__9cSetupMani);
 #ifdef SKIP_ASM
-void cSetupMan::func_00265458(int row)
+void cSetupMan::selectRow(int row)
 {
     if (mState != 12) {
         int type;
@@ -505,15 +505,15 @@ void cSetupMan::func_00265458(int row)
             type = 7;
         }
         tUnknownSetupMsg msg(type, row, mState);
-        func_00264BE8(&msg, sizeof(msg));
+        sendMessage(&msg, sizeof(msg));
         LobbyMan::mLobbyMan->mEvents.push_back(new ("cSetupMan_Update", 0x20000000, 0) tUnknownSetupRowEvent(row));
     }
 }
 #endif
 
-INCLUDE_ASM("online/setupman", func_00265568__9cSetupManii);
+INCLUDE_ASM("online/setupman", setSetting__9cSetupManii);
 #ifdef SKIP_ASM
-void cSetupMan::func_00265568(int row, int value)
+void cSetupMan::setSetting(int row, int value)
 {
     if (mState != 12) {
         int type;
@@ -528,15 +528,15 @@ void cSetupMan::func_00265568(int row, int value)
             type = 9;
         }
         tUnknownSetupMsg msg(type, row, value);
-        func_00264BE8(&msg, sizeof(msg));
+        sendMessage(&msg, sizeof(msg));
         LobbyMan::mLobbyMan->mEvents.push_back(new ("cSetupMan_Update", 0x20000000, 0) tUnknownSetupSettingEvent(row, value));
     }
 }
 #endif
 
-INCLUDE_ASM("online/setupman", func_00265688__9cSetupMan);
+INCLUDE_ASM("online/setupman", sendReady__9cSetupMan);
 #ifdef SKIP_ASM
-void cSetupMan::func_00265688()
+void cSetupMan::sendReady()
 {
     int type;
     if (mIsHost) {
@@ -555,13 +555,13 @@ void cSetupMan::func_00265688()
         type = 11;
     }
     tUnknownSetupMsg msg(type, mState, 0xFFFFFFFF);
-    func_00264BE8(&msg, sizeof(msg));
+    sendMessage(&msg, sizeof(msg));
 }
 #endif
 
-INCLUDE_ASM("online/setupman", func_00265700__9cSetupMan);
+INCLUDE_ASM("online/setupman", sendUnready__9cSetupMan);
 #ifdef SKIP_ASM
-void cSetupMan::func_00265700()
+void cSetupMan::sendUnready()
 {
     if (mState != 12) {
         int type;
@@ -574,14 +574,14 @@ void cSetupMan::func_00265700()
             type = 13;
         }
         tUnknownSetupMsg msg(type, mState, 0xFFFFFFFF);
-        func_00264BE8(&msg, sizeof(msg));
+        sendMessage(&msg, sizeof(msg));
     }
 }
 #endif
 
-INCLUDE_ASM("online/setupman", func_00265768__9cSetupMani);
+INCLUDE_ASM("online/setupman", abort__9cSetupMani);
 #ifdef SKIP_ASM
-void cSetupMan::func_00265768(int event)
+void cSetupMan::abort(int event)
 {
     if (mState != 10) {
         int type = event;
@@ -592,7 +592,7 @@ void cSetupMan::func_00265768(int event)
             lobby->mEvents.push_back(new ("NetEvent", 0x20000000, 0) online::Event(lobbyEvent));
         }
         tUnknownSetupMsg msg(type, 0xFFFFFFFF, 0);
-        func_00264BE8(&msg, sizeof(msg));
+        sendMessage(&msg, sizeof(msg));
         LobbyMan::mLobbyMan->func_0025F740(event);
         mState = 11;
     }

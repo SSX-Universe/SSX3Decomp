@@ -71,9 +71,9 @@ public:
     void activate(eBELocationID location, eSectionManMode mode);
     void update();
     // Whether the location is loaded and activated (PS2 only; no PSP name).
-    bool func_0022D390(eBELocationID location);
+    bool isActive(eBELocationID location);
     // In the free-ride path (path 0), activates the location for free ride and asks for a mode reset (PS2 only).
-    void func_0022E118(eBELocationID location);
+    void gotoLocation(eBELocationID location);
     void changeMode();
     void setSky(eBELocationID location);
     static tLocationMap mLocationMap[23];

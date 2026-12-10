@@ -801,9 +801,9 @@ void cFEStateOptionsSound::onPopupEvent(cUIState* popup, unsigned int event)
             if (popup->getData(2)) {
                 options->defaultSound();
                 setSoundMode(cBEOptionInterface::mOption.iSoundMode);
-                cAudioInterface::bxAudio()->func_00287410(options->getOptions().iRadioBigVolume);
+                cAudioInterface::bxAudio()->SetMusicVolume(options->getOptions().iRadioBigVolume);
                 cAudioInterface::bxAudio()->SetSFXVolume(options->getOptions().iSFXVolume);
-                cAudioInterface::bxAudio()->func_00287520(options->getOptions().iCharVolume);
+                cAudioInterface::bxAudio()->SetCharacterVolume(options->getOptions().iCharVolume);
                 cAudioInterface::bxAudio()->func_00287558(options->getOptions().iUseDJSpeech);
                 cAudioInterface::bxAudio()->SetArcadeSFX(options->getOptions().iUseArcadeSFX);
                 updateWidget();
@@ -864,9 +864,9 @@ void cFEStateOptionsSound::onWidgetEvent(cUIThing* widget, unsigned int event)
     }
     case cUIState::kONPREV: {
         options->submit();
-        cAudioInterface::bxAudio()->func_00287410(options->getOptions().iRadioBigVolume);
+        cAudioInterface::bxAudio()->SetMusicVolume(options->getOptions().iRadioBigVolume);
         cAudioInterface::bxAudio()->SetSFXVolume(options->getOptions().iSFXVolume);
-        cAudioInterface::bxAudio()->func_00287520(options->getOptions().iCharVolume);
+        cAudioInterface::bxAudio()->SetCharacterVolume(options->getOptions().iCharVolume);
         cAudioInterface::bxAudio()->func_00287558(options->getOptions().iUseDJSpeech);
         cAudioInterface::bxAudio()->SetArcadeSFX(options->getOptions().iUseArcadeSFX);
         cUIState* prev = getEngine()->getCustomInterface()->getPrevState(this, widget->getMiscData());
@@ -883,7 +883,7 @@ void cFEStateOptionsSound::onWidgetEvent(cUIThing* widget, unsigned int event)
         } else if (widget->getHashName() == GetHashValue32("2sl")) {
             unsigned char value = static_cast<cUISlider*>(widget)->getValue();
             cBEOptionInterface::mOption.iRadioBigVolume = value;
-            cAudioInterface::bxAudio()->func_00287410(options->getOptions().iRadioBigVolume);
+            cAudioInterface::bxAudio()->SetMusicVolume(options->getOptions().iRadioBigVolume);
         } else if (widget->getHashName() == GetHashValue32("3sl")) {
             unsigned char value = static_cast<cUISlider*>(widget)->getValue();
             cBEOptionInterface::mOption.iSFXVolume = value;
@@ -891,7 +891,7 @@ void cFEStateOptionsSound::onWidgetEvent(cUIThing* widget, unsigned int event)
         } else if (widget->getHashName() == GetHashValue32("4sl")) {
             unsigned char value = static_cast<cUISlider*>(widget)->getValue();
             cBEOptionInterface::mOption.iCharVolume = value;
-            cAudioInterface::bxAudio()->func_00287520(options->getOptions().iCharVolume);
+            cAudioInterface::bxAudio()->SetCharacterVolume(options->getOptions().iCharVolume);
         } else if (widget->getHashName() == GetHashValue32("5lb")) {
             cBEOptionInterface::mOption.iUseDJSpeech
                 = static_cast<cUIListBox*>(widget)->getCurrentEntryData() != 0;
@@ -924,7 +924,7 @@ void cFEStateOptionsSound::updateWidget()
         speaker->addEntryByStringID(GetHashValue32("kT_20SpeakerMono"), reinterpret_cast<void*>(2));
         speaker->addEntryByStringID(GetHashValue32("kT_20SpeakerDTS"), reinterpret_cast<void*>(3));
         unsigned char index;
-        if (speaker->getEntryByData(reinterpret_cast<void*>(cAudioInterface::bxAudio()->func_00289DC0()), &index)) {
+        if (speaker->getEntryByData(reinterpret_cast<void*>(cAudioInterface::bxAudio()->GetCurrentSoundMode()), &index)) {
             speaker->setCurrentEntryByIndex(index);
         }
     }
@@ -932,7 +932,7 @@ void cFEStateOptionsSound::updateWidget()
     if (radio) {
         radio->setNumValues(12);
         radio->setValue(options->getOptions().iRadioBigVolume);
-        cAudioInterface::bxAudio()->func_00287410(options->getOptions().iRadioBigVolume);
+        cAudioInterface::bxAudio()->SetMusicVolume(options->getOptions().iRadioBigVolume);
     }
     cUISlider* sfx = static_cast<cUISlider*>(mpScreen->getObjectByHashName(GetHashValue32("3sl")));
     if (sfx) {
@@ -944,7 +944,7 @@ void cFEStateOptionsSound::updateWidget()
     if (character) {
         character->setNumValues(12);
         character->setValue(options->getOptions().iCharVolume);
-        cAudioInterface::bxAudio()->func_00287520(options->getOptions().iCharVolume);
+        cAudioInterface::bxAudio()->SetCharacterVolume(options->getOptions().iCharVolume);
     }
     cUIListBox* djSpeech = static_cast<cUIListBox*>(mpScreen->getObjectByHashName(GetHashValue32("5lb")));
     if (djSpeech) {
@@ -1008,18 +1008,18 @@ void cFEStateOptionsSound::setSoundMode(unsigned int mode)
     }
     if (cAudioInterface::bxAudio()->GetStreamSys()->SetMode(static_cast<eSOUNDDEF_MODE>(audioMode))
         == keSOUNDMANAGER_SETMODE_RESTART) {
-        float music = cAudioInterface::bxAudio()->func_00287670();
+        float music = cAudioInterface::bxAudio()->GetMusicVolume();
         float sfx = cAudioInterface::bxAudio()->GetSFXVolume();
-        float character = cAudioInterface::bxAudio()->func_002876D0();
+        float character = cAudioInterface::bxAudio()->GetCharacterVolume();
         bool useDJSpeech = cAudioInterface::bxAudio()->mUseDJSpeech;
         bool arcade = cAudioInterface::bxAudio()->mArcadeSFX;
         int unknown = cAudioInterface::bxAudio()->GetMusicSys()->Unknown41C;
         cAudioInterface::bxAudio()->FrontEndPurge();
         SSXAUDIO_DeInit();
         SSXAUDIO_Init(audioMode);
-        cAudioInterface::bxAudio()->func_00287410(static_cast<int>(music));
+        cAudioInterface::bxAudio()->SetMusicVolume(static_cast<int>(music));
         cAudioInterface::bxAudio()->SetSFXVolume(static_cast<int>(sfx));
-        cAudioInterface::bxAudio()->func_00287520(static_cast<int>(character));
+        cAudioInterface::bxAudio()->SetCharacterVolume(static_cast<int>(character));
         cAudioInterface::bxAudio()->func_00287558(useDJSpeech);
         cAudioInterface::bxAudio()->SetArcadeSFX(arcade);
         cAudioInterface::bxAudio()->FrontEndLoad();

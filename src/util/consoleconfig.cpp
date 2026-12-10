@@ -5,9 +5,9 @@
 #include "bx/memman.h"
 #include "util/bxustr.h"
 
-INCLUDE_ASM("util/consoleconfig", func_002C6F78__14cConsoleConfigPUsiiii18eConsoleTimeFormat);
+INCLUDE_ASM("util/consoleconfig", setTimeString__14cConsoleConfigPUsiiii18eConsoleTimeFormat);
 #ifdef SKIP_ASM
-void cConsoleConfig::func_002C6F78(unsigned short* dest, int size, int hour, int minute, int second,
+void cConsoleConfig::setTimeString(unsigned short* dest, int size, int hour, int minute, int second,
                                    eConsoleTimeFormat format)
 {
     unsigned short buffer[32];
@@ -24,7 +24,7 @@ void cConsoleConfig::func_002C6F78(unsigned short* dest, int size, int hour, int
         }
         break;
     }
-    func_002C25B8(dest, buffer, size);
+    strncpy(dest, buffer, size);
 }
 #endif
 
@@ -45,7 +45,7 @@ void cConsoleConfig::setDateString(unsigned short* dest, int size, int day, int 
         sprintf(buffer, "%02d:%02d:%04d", day, month, year);
         break;
     }
-    func_002C25B8(dest, buffer, size);
+    strncpy(dest, buffer, size);
 }
 #endif
 

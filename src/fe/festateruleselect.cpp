@@ -906,7 +906,7 @@ void cFEStateBraggingRights::onUpdate()
             }
             bool wasOnline = D_004A1A70 == 1;
             if (wasOnline) {
-                cSetupMan::mSetupMan->func_00265700();
+                cSetupMan::mSetupMan->sendUnready();
             }
         }
     }
@@ -1025,7 +1025,7 @@ void cFEStateBraggingRights::onWidgetEvent(cUIThing* widget, unsigned int event)
             if (mMenuCtrl[i].findListBoxP(listBox) != -1) {
                 bool online = D_004A1A70 == 1;
                 if (online && i == 0) {
-                    cSetupMan::mSetupMan->func_00265688();
+                    cSetupMan::mSetupMan->sendReady();
                 }
                 mMenuCtrl[i].setConfirmed(true);
                 updateConfirmedState();
@@ -1080,7 +1080,7 @@ void cFEStateBraggingRights::onWidgetEvent(cUIThing* widget, unsigned int event)
         if (online) {
             cSetupMan* setup = cSetupMan::mSetupMan;
             int row = mMenuCtrl[0].findListBoxP(listBox);
-            setup->func_00265568(row, reinterpret_cast<int>(listBox->getCurrentEntryData()));
+            setup->setSetting(row, reinterpret_cast<int>(listBox->getCurrentEntryData()));
         } else {
             player = widget->getMiscData();
             int row = mMenuCtrl[player].findListBoxP(listBox);
@@ -1147,7 +1147,7 @@ int cFEStateBraggingRights::onWidgetMenu(cUIMenu* menu, unsigned int event, unsi
     case cUIMenu::kSCROLLCHANGE: {
         bool online = D_004A1A70 == 1;
         if (online && first) {
-            cSetupMan::mSetupMan->func_00265458(menu->mScrollItemCurrent);
+            cSetupMan::mSetupMan->selectRow(menu->mScrollItemCurrent);
         }
         menuCtrl->setMenuItemColor();
         return cUIThing::kDODEFAULT;
@@ -1356,7 +1356,7 @@ void cFEStateBraggingRights::func_00194440(cUIState* state, unsigned int event)
 {
     if (event == 0xF) {
         if (cSetupMan::mSetupMan != 0) {
-            cSetupMan::mSetupMan->func_00265768(0xF9);
+            cSetupMan::mSetupMan->abort(0xF9);
         }
         func_001A94D8();
     } else {

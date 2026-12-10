@@ -178,7 +178,7 @@ void cFEMemCard::initFEMemCard(int type)
     unsigned short format[256];
     manager->getFileName(manager->mFileType, name, 256);
     strcpy(format, "%s-%s*");
-    func_00241AA0(prefix, 256);
+    getProductCode(prefix, 256);
     sprintf(mFileName, format, prefix, name);
 }
 #endif
@@ -234,7 +234,7 @@ void cFEMemCard::writeStart()
         cBE::getBE()->writeToData(mInstance->mpStartReadBuffer);
         manager->getFileName(kMCFileType_Replay, name, 65);
         strcpy(replayFormat, "%s-%s%04d");
-        func_00241AA0(prefix, 256);
+        getProductCode(prefix, 256);
         sprintf(path, replayFormat, prefix, name, manager->mFileCursor + 1);
         manager->WriteFile(path, mInstance->mpStartReadBuffer, size);
     } else {
@@ -244,7 +244,7 @@ void cFEMemCard::writeStart()
         int size = cBESaveInterface::getSaveProfileSize();
         profileManager->getFileName(kMCFileType_Profile, name, 65);
         strcpy(profileFormat, "%s-%s%04d");
-        func_00241AA0(prefix, 256);
+        getProductCode(prefix, 256);
         sprintf(path, profileFormat, prefix, name, profileManager->mFileCursor + 1);
         profileManager->WriteFile(path, data, size);
     }
@@ -368,9 +368,9 @@ bool cFEMemCard::readDone()
         if (cAudioInterface::bxAudio()) {
             cBEOptionInterface* options = static_cast<cBEOptionInterface*>(cBE::getBE()->getInterface(kInt_Option));
             setSoundMode(options->getOptions().iSoundMode);
-            cAudioInterface::bxAudio()->func_00287410(options->getOptions().iRadioBigVolume);
+            cAudioInterface::bxAudio()->SetMusicVolume(options->getOptions().iRadioBigVolume);
             cAudioInterface::bxAudio()->SetSFXVolume(options->getOptions().iSFXVolume);
-            cAudioInterface::bxAudio()->func_00287520(options->getOptions().iCharVolume);
+            cAudioInterface::bxAudio()->SetCharacterVolume(options->getOptions().iCharVolume);
             cAudioInterface::bxAudio()->func_00287558(options->getOptions().iUseDJSpeech);
             cAudioInterface::bxAudio()->SetArcadeSFX(options->getOptions().iUseArcadeSFX);
         }
@@ -416,18 +416,18 @@ void cFEMemCard::setSoundMode(unsigned int mode)
     }
     if (cAudioInterface::bxAudio()->GetStreamSys()->SetMode(static_cast<eSOUNDDEF_MODE>(audioMode))
         == keSOUNDMANAGER_SETMODE_RESTART) {
-        float music = cAudioInterface::bxAudio()->func_00287670();
+        float music = cAudioInterface::bxAudio()->GetMusicVolume();
         float sfx = cAudioInterface::bxAudio()->GetSFXVolume();
-        float character = cAudioInterface::bxAudio()->func_002876D0();
+        float character = cAudioInterface::bxAudio()->GetCharacterVolume();
         bool useDJSpeech = cAudioInterface::bxAudio()->mUseDJSpeech;
         bool arcade = cAudioInterface::bxAudio()->mArcadeSFX;
         int unknown = cAudioInterface::bxAudio()->GetMusicSys()->Unknown41C;
         cAudioInterface::bxAudio()->FrontEndPurge();
         SSXAUDIO_DeInit();
         SSXAUDIO_Init(audioMode);
-        cAudioInterface::bxAudio()->func_00287410(static_cast<int>(music));
+        cAudioInterface::bxAudio()->SetMusicVolume(static_cast<int>(music));
         cAudioInterface::bxAudio()->SetSFXVolume(static_cast<int>(sfx));
-        cAudioInterface::bxAudio()->func_00287520(static_cast<int>(character));
+        cAudioInterface::bxAudio()->SetCharacterVolume(static_cast<int>(character));
         cAudioInterface::bxAudio()->func_00287558(useDJSpeech);
         cAudioInterface::bxAudio()->SetArcadeSFX(arcade);
         cAudioInterface::bxAudio()->FrontEndLoad();

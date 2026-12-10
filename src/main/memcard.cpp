@@ -130,7 +130,7 @@ void cMCOverlayManager::readSetFileType(tMCFileType type)
         mpMemCard->SetDataSize(size);
     }
     strcpy(format, "%s-%s*");
-    func_00241AA0(prefix, sizeof(prefix));
+    getProductCode(prefix, sizeof(prefix));
     getFileName(mFileType, fileName, 256);
     sprintf(mMatch, format, prefix, fileName);
 }
@@ -189,7 +189,7 @@ void cMCOverlayManager::writeSetFileType(tMCFileType type, int player)
     unsigned short fileName[256];
     unsigned short format[256];
     strcpy(format, "%s-%s*");
-    func_00241AA0(prefix, sizeof(prefix));
+    getProductCode(prefix, sizeof(prefix));
     getFileName(mFileType, fileName, 256);
     sprintf(mMatch, format, prefix, fileName);
 }
@@ -385,13 +385,13 @@ void cMCOverlayManager::SetState(tMCOverlayManagerState state)
         {
             getFileName(kMCFileType_Replay, name, 0x100);
             strcpy(format, "%s-%s%04d");
-            func_00241AA0(prefix, 0x100);
+            getProductCode(prefix, 0x100);
             sprintf(mFileName, format, prefix, name, mFileCursor + 1);
         }
         else if (mFileType == kMCFileType_Settings)
         {
             strcpy(format, "%s-%s%04d");
-            func_00241AA0(name, 0x200);
+            getProductCode(name, 0x200);
             getFileName(kMCFileType_Settings, prefix, 0x200);
             sprintf(mFileName, format, name, prefix, 1);
         }
@@ -399,7 +399,7 @@ void cMCOverlayManager::SetState(tMCOverlayManagerState state)
         {
             getFileName(kMCFileType_Profile, name, 0x100);
             strcpy(format, "%s-%s%04d");
-            func_00241AA0(prefix, 0x100);
+            getProductCode(prefix, 0x100);
             sprintf(mFileName, format, prefix, name, mFileCursor + 1);
         }
         mpMemCard->SetFileSlotInfo("data/icon", 0);
@@ -645,9 +645,9 @@ void cMCOverlayManager::managerDeviceSelectUpdate()
 }
 #endif
 
-INCLUDE_ASM("main/memcard", func_0023D7A8__17cMCOverlayManager);
+INCLUDE_ASM("main/memcard", isLoadCardStatusErrorUnacknowledged__17cMCOverlayManager);
 #ifdef SKIP_ASM
-bool cMCOverlayManager::func_0023D7A8()
+bool cMCOverlayManager::isLoadCardStatusErrorUnacknowledged()
 {
     int state = mCurrDeviceStateLast;
     state &= ~4;
@@ -1212,11 +1212,11 @@ void cMCOverlayManager::UpdateNoCardsError()
 }
 #endif
 
-INCLUDE_ASM("main/memcard", func_0023E8A0__17cMCOverlayManagerb);
+INCLUDE_ASM("main/memcard", CheckForCard__17cMCOverlayManagerb);
 #ifdef SKIP_ASM
 // Unnamed: moves to the state that matches the card's status. A usable card only moves on when asked to
 // (the flag).
-void cMCOverlayManager::func_0023E8A0(bool proceed)
+void cMCOverlayManager::CheckForCard(bool proceed)
 {
     if (!mpMemCard->IsAvailable())
     {
@@ -2576,7 +2576,7 @@ void cMCOverlayManager::SettingsWriteStart()
     int size = cBESaveInterface::getSaveGameSize();
     strcpy(format, "%s-%s%04d");
     getFileName(kMCFileType_Settings, fileName, sizeof(fileName));
-    func_00241AA0(prefix, sizeof(prefix));
+    getProductCode(prefix, sizeof(prefix));
     sprintf(name, format, prefix, fileName, mFileCursor + 1);
     WriteFile(name, data, size);
 }
@@ -2769,10 +2769,10 @@ void cMCOverlayManager::GetDeviceFreeString(int device, unsigned short* string)
 }
 #endif
 
-INCLUDE_ASM("main/memcard", func_002419D8__17cMCOverlayManageri);
+INCLUDE_ASM("main/memcard", GetFreeSpace__17cMCOverlayManageri);
 #ifdef SKIP_ASM
 // Unnamed: the free space of a device (the PSP GetFreeSpace has no device argument).
-int cMCOverlayManager::func_002419D8(int device)
+int cMCOverlayManager::GetFreeSpace(int device)
 {
     return mDevices[device].iFreeSpace;
 }
@@ -2795,12 +2795,12 @@ void cMCOverlayManager::GetDeviceTotalString(int device, unsigned short* string)
 }
 #endif
 
-INCLUDE_ASM("main/memcard", func_00241AA0__FPUsi);
+INCLUDE_ASM("main/memcard", getProductCode__FPUsi);
 #ifdef SKIP_ASM
 extern char D_0047C3A8[]; // the product code
 
 // Copies the product code (the PSP's getProductCode); size isn't used.
-void func_00241AA0(unsigned short* dest, int size)
+void getProductCode(unsigned short* dest, int size)
 {
     strcpy(dest, D_0047C3A8);
 }

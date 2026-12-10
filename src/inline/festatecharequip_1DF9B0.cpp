@@ -6,7 +6,7 @@
 #endif
 #include "fe/festatecharequip.h"
 
-INCLUDE_ASM("inline/festatecharequip_1DF9B0", isEquipMode__17cFEStateCharEquip);
+INCLUDE_ASM("inline/festatecharequip_1DF9B0", isInStore__17cFEStateCharEquip);
 
 INCLUDE_ASM("inline/festatecharequip_1DF9B0", isIconsLoaded__17cFEStateCharEquip);
 

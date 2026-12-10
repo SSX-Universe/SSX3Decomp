@@ -396,10 +396,10 @@ cUIState* cUIStateStack::popToFloor()
 }
 #endif
 
-INCLUDE_ASM("ui/uistatestack", func_0039F698__13cUIStateStack);
+INCLUDE_ASM("ui/uistatestack", popToState__13cUIStateStack);
 #ifdef SKIP_ASM
 // Closes (mode 7) the popups on top; returns the first state under them.
-cUIState* cUIStateStack::func_0039F698()
+cUIState* cUIStateStack::popToState()
 {
     cUIState* state = static_cast<cUIState*>(mStack.first());
     if (state != 0) {
@@ -553,9 +553,9 @@ cUIState* cUIStateStack::getCurrentState()
 }
 #endif
 
-INCLUDE_ASM("ui/uistatestack", func_0039FAE8__13cUIStateStack);
+INCLUDE_ASM("ui/uistatestack", getTopState__13cUIStateStack);
 #ifdef SKIP_ASM
-cUIState* cUIStateStack::func_0039FAE8()
+cUIState* cUIStateStack::getTopState()
 {
     return static_cast<cUIState*>(mStack.first());
 }

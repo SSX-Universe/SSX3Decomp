@@ -608,7 +608,7 @@ void cSSXApp::initload()
     if (BXFILE_exists("data/audio/speech.big")) {
         FILESYS_addbigsync("data/audio/speech.big", 0, 100, &mSpeechBigFile);
     }
-    func_00256188();
+    loadOverlayBig();
     FILESYS_addbigsync("data/scripts/scdat.big", 0, 100, &mScriptDataBigFile);
     FILESYS_addbigsync(D_004A29C8, 0, 100, &mModelBigFile);
     for (int i = 0; i < 11; i++) {
@@ -641,9 +641,9 @@ void cSSXApp::initload()
     cBEOptionInterface* option = static_cast<cBEOptionInterface*>(cBE::getBE()->getInterface(kInt_Option));
     SSXAUDIO_Init(cAudioInterface::bxAudio()->BEAudioModeToAudioMode(cBEOptionInterface::mOption.iSoundMode));
     func_0031A6B8();
-    cAudioInterface::bxAudio()->func_00287410(option->getOptions().iRadioBigVolume);
+    cAudioInterface::bxAudio()->SetMusicVolume(option->getOptions().iRadioBigVolume);
     cAudioInterface::bxAudio()->SetSFXVolume(option->getOptions().iSFXVolume);
-    cAudioInterface::bxAudio()->func_00287520(option->getOptions().iCharVolume);
+    cAudioInterface::bxAudio()->SetCharacterVolume(option->getOptions().iCharVolume);
     cAudioInterface::bxAudio()->func_00287558(option->getOptions().iUseDJSpeech);
     cAudioInterface::bxAudio()->SetArcadeSFX(option->getOptions().iUseArcadeSFX);
     WORLDTRIGGERMANAGER_Init();
@@ -710,43 +710,43 @@ INCLUDE_ASM("main/ssxapp", initOnline__Fv);
 void initOnline()
 {
     char args[256];
-    D_004A3E94->func_00319718("USBD.IRX", 0, 0x2B, "hub=1\0dev=11\0ed=32\0gtd=64\0itd=64\0ioreq=128");
+    D_004A3E94->loadModule("USBD.IRX", 0, 0x2B, "hub=1\0dev=11\0ed=32\0gtd=64\0itd=64\0ioreq=128");
     int smap = 0;
-    D_004A3E94->func_00319718("USBKB.IRX", 0, 0x10, "keybd=2\0debug=0");
-    D_004A3E94->func_00319718("DEV9.IRX", 0, 0, 0);
+    D_004A3E94->loadModule("USBKB.IRX", 0, 0x10, "keybd=2\0debug=0");
+    D_004A3E94->loadModule("DEV9.IRX", 0, 0, 0);
     D_004A3E94->func_00319930();
-    D_004A3E94->func_00319718("INET.IRX", 1, 0x12, "mem=96KB\0debug=00");
+    D_004A3E94->loadModule("INET.IRX", 1, 0x12, "mem=96KB\0debug=00");
     int length = sprintf(args, "icon=%sCNF\\SYS_NET.ICO%s%ciconsys=%sCNF\\ICON.SYS%s", "cdrom0:\\", ";1", 0,
                          "cdrom0:\\", ";1");
-    D_004A3E94->func_00319718("NETCNF.IRX", 1, length + 1, args);
-    D_004A3E94->func_00319718("INETCTL.IRX", 1, 0x14, "-no_auto\0-no_decode");
+    D_004A3E94->loadModule("NETCNF.IRX", 1, length + 1, args);
+    D_004A3E94->loadModule("INETCTL.IRX", 1, 0x14, "-no_auto\0-no_decode");
     EnableOnline = false;
-    if (D_004A3E94->func_00319718("SMAP.IRX", 0, 0, 0) >= 0) {
+    if (D_004A3E94->loadModule("SMAP.IRX", 0, 0, 0) >= 0) {
         EnableOnline = true;
         smap = 1;
     }
-    D_004A3E94->func_00319718("PPP.IRX", 1, 0, 0);
+    D_004A3E94->loadModule("PPP.IRX", 1, 0, 0);
     length = sprintf(args, "dial=%sCNF\\DIAL_SPD.CNF%s%c-nogci", "cdrom0:\\", ";1", 0);
-    if (D_004A3E94->func_00319718("SPDUART.IRX", 0, length + 1, args) >= 0) {
+    if (D_004A3E94->loadModule("SPDUART.IRX", 0, length + 1, args) >= 0) {
         EnableOnline = true;
     }
     if (EnableOnline && smap) {
-        D_004A3E94->func_00319718("PPPOE.IRX", 1, 0, 0);
+        D_004A3E94->loadModule("PPPOE.IRX", 1, 0, 0);
     }
     THREAD_yieldticks(10);
     if (EnableOnline) {
-        D_004A3E94->func_003197D0();
-        D_004A3E94->func_00319718("LIBNET.IRX", 1, 0, 0);
+        D_004A3E94->loadMsifRpc();
+        D_004A3E94->loadModule("LIBNET.IRX", 1, 0, 0);
         sceSifMInitRpc(0);
-        D_004A3E94->func_00319718("DRTYSCKF.IRX", 1, 0, 0);
-        D_004A3E94->func_00319718("LGAUD.IRX", 0, 0x12, "rpc=0\0maxstream=0");
-        if (D_004A3E94->func_00319718("VOIPF.IRX", 0, 0, 0) >= 0) {
+        D_004A3E94->loadModule("DRTYSCKF.IRX", 1, 0, 0);
+        D_004A3E94->loadModule("LGAUD.IRX", 0, 0x12, "rpc=0\0maxstream=0");
+        if (D_004A3E94->loadModule("VOIPF.IRX", 0, 0, 0) >= 0) {
             func_003F6A40();
         } else {
             func_003F6AB0();
         }
     }
-    func_00266788();
+    createUsbKeyboard();
 }
 #endif
 

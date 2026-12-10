@@ -740,9 +740,9 @@ bool tNISList::IsPauseMenuAllowed()
 }
 #endif
 
-INCLUDE_ASM("scripter/ssxscriptengine", func_00277100__8tNISList);
+INCLUDE_ASM("scripter/ssxscriptengine", IsPendingScriptReady__8tNISList);
 #ifdef SKIP_ASM
-bool tNISList::func_00277100()
+bool tNISList::IsPendingScriptReady()
 {
     if (mState == 1) {
         return false;
@@ -782,10 +782,10 @@ bool tNISList::IsPlayingScriptOwner(cScriptPlayerMain* player)
 }
 #endif
 
-INCLUDE_ASM("scripter/ssxscriptengine", func_00277248__8tNISList);
+INCLUDE_ASM("scripter/ssxscriptengine", IsPlayingVideo__8tNISList);
 #ifdef SKIP_ASM
 // Whether a video is playing at the head of the list.
-int tNISList::func_00277248()
+int tNISList::IsPlayingVideo()
 {
     return mState == 3 ? IsVideo(&mList[0]) : 0;
 }
@@ -1572,10 +1572,10 @@ void cSSXScriptEngine::DisallowNISListSkip(int numFrames)
 }
 #endif
 
-INCLUDE_ASM("scripter/ssxscriptengine", func_00278DF0__16cSSXScriptEnginei);
+INCLUDE_ASM("scripter/ssxscriptengine", SetNISListViewIndex__16cSSXScriptEnginei);
 #ifdef SKIP_ASM
 // Sets both main lists' view.
-void cSSXScriptEngine::func_00278DF0(int viewIndex)
+void cSSXScriptEngine::SetNISListViewIndex(int viewIndex)
 {
     for (int i = 0; i < 2; i++) {
         mpNISLists[i].mViewIndex = viewIndex;
@@ -1583,9 +1583,9 @@ void cSSXScriptEngine::func_00278DF0(int viewIndex)
 }
 #endif
 
-INCLUDE_ASM("scripter/ssxscriptengine", func_00278E20__16cSSXScriptEngine8eNISListii);
+INCLUDE_ASM("scripter/ssxscriptengine", AddToNISListByVideoCategory__16cSSXScriptEngine8eNISListii);
 #ifdef SKIP_ASM
-int cSSXScriptEngine::func_00278E20(eNISList list, int category, int controlBits)
+int cSSXScriptEngine::AddToNISListByVideoCategory(eNISList list, int category, int controlBits)
 {
     return mpNISLists[list].AddByVideoCategory(category, controlBits);
 }
@@ -1645,10 +1645,10 @@ int cSSXScriptEngine::PlayNISList(eNISList list, bool arg0, bool arg1)
 }
 #endif
 
-INCLUDE_ASM("scripter/ssxscriptengine", func_00278FF8__16cSSXScriptEngine8eNISListT1);
+INCLUDE_ASM("scripter/ssxscriptengine", TransferNISList__16cSSXScriptEngine8eNISListT1);
 #ifdef SKIP_ASM
 // Moves one list's entries into another.
-int cSSXScriptEngine::func_00278FF8(eNISList to, eNISList from)
+int cSSXScriptEngine::TransferNISList(eNISList to, eNISList from)
 {
     if (to == from) {
         return 1;
@@ -1744,11 +1744,11 @@ int cSSXScriptEngine::GetNISListLength(eNISList list)
 }
 #endif
 
-INCLUDE_ASM("scripter/ssxscriptengine", func_00279270__16cSSXScriptEngine8eNISList);
+INCLUDE_ASM("scripter/ssxscriptengine", IsNISListNextScriptReady__16cSSXScriptEngine8eNISList);
 #ifdef SKIP_ASM
-bool cSSXScriptEngine::func_00279270(eNISList list)
+bool cSSXScriptEngine::IsNISListNextScriptReady(eNISList list)
 {
-    return mpNISLists[list].func_00277100();
+    return mpNISLists[list].IsPendingScriptReady();
 }
 #endif
 
@@ -1808,17 +1808,17 @@ int cSSXScriptEngine::func_002793F8(eNISList list, bool noTransition)
 }
 #endif
 
-INCLUDE_ASM("scripter/ssxscriptengine", func_00279428__16cSSXScriptEngine8eNISList);
+INCLUDE_ASM("scripter/ssxscriptengine", PlayIdleList__16cSSXScriptEngine8eNISList);
 #ifdef SKIP_ASM
-int cSSXScriptEngine::func_00279428(eNISList list)
+int cSSXScriptEngine::PlayIdleList(eNISList list)
 {
     return mpIdleLists[list].Play(false, false);
 }
 #endif
 
-INCLUDE_ASM("scripter/ssxscriptengine", func_00279458__16cSSXScriptEngine8eNISList);
+INCLUDE_ASM("scripter/ssxscriptengine", ResetIdleList__16cSSXScriptEngine8eNISList);
 #ifdef SKIP_ASM
-void cSSXScriptEngine::func_00279458(eNISList list)
+void cSSXScriptEngine::ResetIdleList(eNISList list)
 {
     mpIdleLists[list].Reset(true);
 }
@@ -1834,9 +1834,9 @@ void cSSXScriptEngine::ResetIdleListAll()
 }
 #endif
 
-INCLUDE_ASM("scripter/ssxscriptengine", func_002794E0__16cSSXScriptEngine8eNISList);
+INCLUDE_ASM("scripter/ssxscriptengine", GetIdleListState__16cSSXScriptEngine8eNISList);
 #ifdef SKIP_ASM
-int cSSXScriptEngine::func_002794E0(eNISList list)
+int cSSXScriptEngine::GetIdleListState(eNISList list)
 {
     UpdateLoad();
     return mpIdleLists[list].GetState();
@@ -1895,10 +1895,10 @@ int cSSXScriptEngine::RequestScriptByIndex(int scriptIndex, int mainCharAIIndex,
 }
 #endif
 
-INCLUDE_ASM("scripter/ssxscriptengine", func_002796B8__16cSSXScriptEngineUiiii);
+INCLUDE_ASM("scripter/ssxscriptengine", RequestScriptByHashID__16cSSXScriptEngineUiiii);
 #ifdef SKIP_ASM
 // Requests the script with this hash; -1 if the master table lacks it.
-int cSSXScriptEngine::func_002796B8(unsigned int hashID, int mainCharAIIndex, int supportChar0AIIndex,
+int cSSXScriptEngine::RequestScriptByHashID(unsigned int hashID, int mainCharAIIndex, int supportChar0AIIndex,
                                     int supportChar1AIIndex)
 {
     for (int i = 0; i < mpMasterTableHeader->numScripts; i++) {

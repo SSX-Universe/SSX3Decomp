@@ -247,9 +247,9 @@ eSOUNDMANAGER_SETMODE cSSXAudio::SetMode(eSOUNDDEF_MODE mode)
 }
 #endif
 
-INCLUDE_ASM("sound/ssxAudio", func_002854F8__9cSSXAudioiPCciP8t4VectoriPvfii);
+INCLUDE_ASM("sound/ssxAudio", PlayPositional__9cSSXAudioiPCciP8t4VectoriPvfii);
 #ifdef SKIP_ASM
-int cSSXAudio::func_002854F8(int stream, const char* name, int offset, t4Vector* position, int priority, void* ptr,
+int cSSXAudio::PlayPositional(int stream, const char* name, int offset, t4Vector* position, int priority, void* ptr,
                              float radius, int pan, int side)
 {
     int handle = GetStreamSys()->STREAM_Queue(stream, priority, name, offset);
@@ -892,10 +892,10 @@ float cSSXAudio::Volume2Float(int volume)
 }
 #endif
 
-INCLUDE_ASM("sound/ssxAudio", func_00287410__9cSSXAudioi);
+INCLUDE_ASM("sound/ssxAudio", SetMusicVolume__9cSSXAudioi);
 #ifdef SKIP_ASM
 // The music volume: ambience follows it, and so does the DJ while DJ speech is in use.
-void cSSXAudio::func_00287410(int volume)
+void cSSXAudio::SetMusicVolume(int volume)
 {
     float level = Volume2Float(volume);
     SetCurrVolume(keVolumeControl_Music, level);
@@ -923,10 +923,10 @@ void cSSXAudio::SetSFXVolume(int volume)
 }
 #endif
 
-INCLUDE_ASM("sound/ssxAudio", func_00287520__9cSSXAudioi);
+INCLUDE_ASM("sound/ssxAudio", SetCharacterVolume__9cSSXAudioi);
 #ifdef SKIP_ASM
 // The character volume.
-void cSSXAudio::func_00287520(int volume)
+void cSSXAudio::SetCharacterVolume(int volume)
 {
     SetCurrVolume(keVolumeControl_Character, Volume2Float(volume));
 }
@@ -962,10 +962,10 @@ void cSSXAudio::SetArcadeSFX(bool arcade)
 }
 #endif
 
-INCLUDE_ASM("sound/ssxAudio", func_00287670__9cSSXAudio);
+INCLUDE_ASM("sound/ssxAudio", GetMusicVolume__9cSSXAudio);
 #ifdef SKIP_ASM
 // The music volume as a menu slider step.
-int cSSXAudio::func_00287670()
+int cSSXAudio::GetMusicVolume()
 {
     return (int)(GetCurrSetVolume(keVolumeControl_Music) * 11.0f);
 }
@@ -980,10 +980,10 @@ int cSSXAudio::GetSFXVolume()
 }
 #endif
 
-INCLUDE_ASM("sound/ssxAudio", func_002876D0__9cSSXAudio);
+INCLUDE_ASM("sound/ssxAudio", GetCharacterVolume__9cSSXAudio);
 #ifdef SKIP_ASM
 // The character volume as a menu slider step.
-int cSSXAudio::func_002876D0()
+int cSSXAudio::GetCharacterVolume()
 {
     return (int)(GetCurrSetVolume(keVolumeControl_Character) * 11.0f);
 }
@@ -1753,17 +1753,17 @@ void cSSXAudio::NextPreset()
 }
 #endif
 
-INCLUDE_ASM("sound/ssxAudio", func_00289400__9cSSXAudio);
+INCLUDE_ASM("sound/ssxAudio", DelayMonitorTriggers__9cSSXAudio);
 #ifdef SKIP_ASM
-int cSSXAudio::func_00289400()
+int cSSXAudio::DelayMonitorTriggers()
 {
-    return GetStreamSys()->MONITOR_Create(0xFA, MUSIC_CALLBACK(func_00289448), 0, 0, 0, 0, 0);
+    return GetStreamSys()->MONITOR_Create(0xFA, MUSIC_CALLBACK(HandleDelayMonitorTriggers), 0, 0, 0, 0, 0);
 }
 #endif
 
-INCLUDE_ASM("sound/ssxAudio", func_00289448__9cSSXAudio);
+INCLUDE_ASM("sound/ssxAudio", HandleDelayMonitorTriggers__9cSSXAudio);
 #ifdef SKIP_ASM
-int cSSXAudio::func_00289448()
+int cSSXAudio::HandleDelayMonitorTriggers()
 {
     gWorldTriggerManager->MonitorTriggers(true, false);
     return 1;
@@ -1792,8 +1792,8 @@ void cSSXAudio::func_00289520(const char* name)
 {
     GetMusicSys()->func_002B3EB0();
     FileParser file(D_004A355C, 0x100);
-    if (file.func_002A7C68(name)) {
-        file.func_002A7A20();
+    if (file.FindPartialSection(name)) {
+        file.SkipSectionNames();
         while (!file.IsEOF()) {
             const char* key = file.GetName();
             if (!strcasecmp(D_004A3608, key)) {

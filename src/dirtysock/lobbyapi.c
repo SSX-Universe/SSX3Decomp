@@ -172,8 +172,8 @@ int TagFieldSetMerge(char* record, int reclen, const char* source);
 int TagFieldSetCrypt(char* record, int reclen, const char* name, const char* key, const char* value);
 void CryptSSC2StringEncrypt(char* out, int outlen, const char* in, const char* key, int keylen, int rounds);
 
-void* func_002591E8(int size); // DirtySock's alloc
-void func_00259210(void* ptr); // DirtySock's free
+void* LobbyAlloc(int size); // DirtySock's alloc
+void LobbyFree(void* ptr); // DirtySock's free
 void func_003E94F0();          // the callback for the server ping
 void _LobbyApiPrintfCode(LobbyApiRefT* ref, const char* format, ...);
 void _LobbyApiResetServerIcmpPingState(); // resets the server ping
@@ -202,7 +202,7 @@ INCLUDE_ASM("dirtysock/lobbyapi", _LobbyApiEnqueueRequestCallback);
 #ifdef SKIP_ASM
 LobbyRequestT* _LobbyApiEnqueueRequestCallback(LobbyApiRefT* ref, int tag, void* callback, void* userData)
 {
-    LobbyRequestT* request = func_002591E8(sizeof(LobbyRequestT));
+    LobbyRequestT* request = LobbyAlloc(sizeof(LobbyRequestT));
 
     if (request != 0) {
         LobbyRequestT** link;
@@ -236,7 +236,7 @@ int _LobbyApiDequeueRequestCallback(LobbyApiRefT* ref, void* out, int tag)
     if (request != 0 && (request->tag == tag || tag == 'DQUE')) {
         ref->queue = request->next;
         *(LobbyRequestT*)out = *request;
-        func_00259210(request);
+        LobbyFree(request);
     }
     return ref->queue != 0;
 }
@@ -256,7 +256,7 @@ int _LobbyApiDequeuePingRequest(LobbyApiRefT* ref, LobbyRequestT* out, const cha
                 (address == -1 && request->expires < now)) {
                 *link = request->next;
                 *out = *request;
-                func_00259210(request);
+                LobbyFree(request);
                 ref->unk540--;
                 return 1;
             }
@@ -439,7 +439,7 @@ INCLUDE_ASM("dirtysock/lobbyapi", LobbyApiCreate);
 #ifdef SKIP_ASM
 LobbyApiRefT* LobbyApiCreate(const char* config, void* printData, void (*print)(void* userData, const char* text))
 {
-    LobbyApiRefT* ref = func_002591E8(sizeof(LobbyApiRefT));
+    LobbyApiRefT* ref = LobbyAlloc(sizeof(LobbyApiRefT));
 
     if (ref != 0) {
         memset(ref, 0, sizeof(LobbyApiRefT));
@@ -473,7 +473,7 @@ void LobbyApiDisconnect(LobbyApiRefT* ref)
             void* entry;
 
             while ((entry = HasherFlush(ref->lists[i].hasher)) != 0) {
-                func_00259210(DispListDel(ref->lists[i].list, entry));
+                LobbyFree(DispListDel(ref->lists[i].list, entry));
             }
         }
     }
@@ -481,7 +481,7 @@ void LobbyApiDisconnect(LobbyApiRefT* ref)
         LobbyRequestT* request = ref->queue;
 
         ref->queue = request->next;
-        func_00259210(request);
+        LobbyFree(request);
     }
     _LobbyApiResetServerIcmpPingState(ref);
     ref->unk540 = 0;
@@ -504,7 +504,7 @@ void LobbyApiDestroy(LobbyApiRefT* ref)
     }
     ProtoPingDestroy(ref->ping);
     ProtoAriesDestroy(ref->aries);
-    func_00259210(ref);
+    LobbyFree(ref);
 }
 #endif
 
@@ -587,7 +587,7 @@ DispListT* func_003E8368(LobbyApiRefT* ref, unsigned int kind, int select)
     }
     if (!select && ref->lists[kind].hasher != 0) {
         while ((entry = HasherFlush(ref->lists[kind].hasher)) != 0) {
-            func_00259210(DispListDel(ref->lists[kind].list, entry));
+            LobbyFree(DispListDel(ref->lists[kind].list, entry));
         }
         HasherDestroy(ref->lists[kind].hasher);
         ref->lists[kind].hasher = 0;
@@ -644,7 +644,7 @@ void LobbyApiListFree(LobbyApiRefT* ref, unsigned int kind, DispListT* list)
         void* entry;
 
         while ((entry = HasherFlush(hasher)) != 0) {
-            func_00259210(DispListDel(list, entry));
+            LobbyFree(DispListDel(list, entry));
         }
         HasherDestroy(hasher);
         DispListDestroy(list);
@@ -672,7 +672,7 @@ int LobbyApiListAdd(LobbyApiRefT* ref, unsigned int kind, const char* record)
             if (HashStrFind(ref->lists[3].hasher, record) != 0) {
                 return 0;
             }
-            entry = func_002591E8(sizeof(LobbyNameRecordT));
+            entry = LobbyAlloc(sizeof(LobbyNameRecordT));
             memset(entry, 0, sizeof(LobbyNameRecordT));
             strcpy(entry->name, record);
             HashStrAdd(ref->lists[3].hasher, entry->name, DispListAdd(ref->lists[3].list, entry));
@@ -683,7 +683,7 @@ int LobbyApiListAdd(LobbyApiRefT* ref, unsigned int kind, const char* record)
             if (HashStrFind(ref->lists[kind].hasher, ((const LobbyRecordT*)record)->name) != 0) {
                 return 0;
             }
-            entry = func_002591E8(sizeof(LobbyRecordT));
+            entry = LobbyAlloc(sizeof(LobbyRecordT));
             *entry = *(const LobbyRecordT*)record;
             item = DispListAdd(ref->lists[kind].list, entry);
             HashStrAdd(ref->lists[kind].hasher, entry->name, item);
@@ -713,7 +713,7 @@ int LobbyApiListDel(LobbyApiRefT* ref, unsigned int kind, const char* name)
                 return 0;
             }
             HashStrDel(ref->lists[kind].hasher, name);
-            func_00259210(DispListDel(ref->lists[kind].list, entry));
+            LobbyFree(DispListDel(ref->lists[kind].list, entry));
             return 1;
         }
     }
@@ -808,7 +808,7 @@ int LobbyApiRequestCB(LobbyApiRefT* ref, int tag, const char* request, void* cal
             void* entry;
 
             while ((entry = HasherFlush(ref->lists[kind].hasher)) != 0) {
-                func_00259210(DispListDel(ref->lists[kind].list, entry));
+                LobbyFree(DispListDel(ref->lists[kind].list, entry));
             }
         }
         ref->unk508 = 0;
@@ -982,7 +982,7 @@ int func_003E9160(LobbyApiRefT* ref, int max)
     if (hasher == 0 || list == 0) {
         return -1;
     }
-    ranks = func_002591E8(0x2000 * sizeof(short));
+    ranks = LobbyAlloc(0x2000 * sizeof(short));
     memset(ranks, 0, 0x2000 * sizeof(short));
 
     for (i = 0; (entry = DispListIndex(list, i)) != 0; i++) {
@@ -1020,13 +1020,13 @@ int func_003E9160(LobbyApiRefT* ref, int max)
 
     for (i = 0; (entry = DispListIndex(list, i)) != 0;) {
         if (entry->unk0 == 0) {
-            func_00259210(DispListDel(list, HashStrDel(hasher, entry->name)));
+            LobbyFree(DispListDel(list, HashStrDel(hasher, entry->name)));
         } else {
             i++;
         }
     }
 
-    func_00259210(ranks);
+    LobbyFree(ranks);
     return count;
 }
 #endif
@@ -1306,7 +1306,7 @@ void LobbyApiUpdate(LobbyApiRefT* ref)
                     ref->flags |= 8;
                     if (ref->lists[1].hasher != 0) {
                         while ((entry = HasherFlush(ref->lists[1].hasher)) != 0) {
-                            func_00259210(DispListDel(ref->lists[1].list, entry));
+                            LobbyFree(DispListDel(ref->lists[1].list, entry));
                         }
                         ref->flags |= 0x40;
                     }
@@ -1316,7 +1316,7 @@ void LobbyApiUpdate(LobbyApiRefT* ref)
                 id = TagFieldGetNumber(TagFieldFind(data, "I"), -1);
                 if (id >= 0) {
                     if (TagFieldFind(data, "N") != 0) {
-                        LobbyRoomT* room = func_002591E8(sizeof(LobbyRoomT));
+                        LobbyRoomT* room = LobbyAlloc(sizeof(LobbyRoomT));
 
                         memset(room, 0, sizeof(LobbyRoomT));
                         room->id = id;
@@ -1342,7 +1342,7 @@ void LobbyApiUpdate(LobbyApiRefT* ref)
                             if (old != 0 && old->ping[0] >= '0' && old->ping[0] <= '9') {
                                 strcpy(room->ping, old->ping);
                             }
-                            func_00259210(old);
+                            LobbyFree(old);
                             DispListSet(ref->lists[0].list, entry, room);
                         } else {
                             HashNumAdd(ref->lists[0].hasher, room->id, DispListAdd(ref->lists[0].list, room));
@@ -1351,7 +1351,7 @@ void LobbyApiUpdate(LobbyApiRefT* ref)
                         entry = HashNumFind(ref->lists[0].hasher, id);
                         if (entry != 0) {
                             HashNumDel(ref->lists[0].hasher, id);
-                            func_00259210(DispListDel(ref->lists[0].list, entry));
+                            LobbyFree(DispListDel(ref->lists[0].list, entry));
                             ref->flags |= 0x20;
                         }
                     }
@@ -1398,7 +1398,7 @@ void LobbyApiUpdate(LobbyApiRefT* ref)
                 id = TagFieldGetNumber(TagFieldFind(data, "I"), -1);
                 if (id >= 0) {
                     if (TagFieldFind(data, "N") != 0) {
-                        LobbyUserT* user = func_002591E8(sizeof(LobbyUserT));
+                        LobbyUserT* user = LobbyAlloc(sizeof(LobbyUserT));
 
                         memset(user, 0, sizeof(LobbyUserT));
                         user->id = id;
@@ -1415,7 +1415,7 @@ void LobbyApiUpdate(LobbyApiRefT* ref)
 
                             *old = *user;
                             DispListSet(ref->lists[1].list, entry, old);
-                            func_00259210(user);
+                            LobbyFree(user);
                             user = old;
                         } else {
                             HashNumAdd(ref->lists[1].hasher, user->id, DispListAdd(ref->lists[1].list, user));
@@ -1427,7 +1427,7 @@ void LobbyApiUpdate(LobbyApiRefT* ref)
                         entry = HashNumFind(ref->lists[1].hasher, id);
                         if (entry != 0) {
                             HashNumDel(ref->lists[1].hasher, id);
-                            func_00259210(DispListDel(ref->lists[1].list, entry));
+                            LobbyFree(DispListDel(ref->lists[1].list, entry));
                         }
                     }
                     _LobbyApiPopul(ref, ref->roomId, TagFieldGetNumber(TagFieldFind(data, "T"), 0));
@@ -1437,10 +1437,10 @@ void LobbyApiUpdate(LobbyApiRefT* ref)
             if (kind == '+rnk' && ref->lists[2].hasher != 0) {
                 if (TagFieldGetNumber(TagFieldFind(data, "D"), 0) == -2) {
                     while ((entry = HasherFlush(ref->lists[2].hasher)) != 0) {
-                        func_00259210(DispListDel(ref->lists[2].list, entry));
+                        LobbyFree(DispListDel(ref->lists[2].list, entry));
                     }
                 } else {
-                    LobbyUnknownEntryT* rank = func_002591E8(sizeof(LobbyUnknownEntryT));
+                    LobbyUnknownEntryT* rank = LobbyAlloc(sizeof(LobbyUnknownEntryT));
 
                     rank->unk4 = 0;
                     rank->unk0 = TagFieldGetNumber(TagFieldFind(data, "A"), 0);
@@ -1459,18 +1459,18 @@ void LobbyApiUpdate(LobbyApiRefT* ref)
                             *old = *rank;
                             DispListSet(ref->lists[2].list, entry, old);
                         } else {
-                            func_00259210(DispListDel(ref->lists[2].list, HashStrDel(ref->lists[2].hasher,
+                            LobbyFree(DispListDel(ref->lists[2].list, HashStrDel(ref->lists[2].hasher,
                                                                                          rank->name)));
                         }
-                        func_00259210(rank);
+                        LobbyFree(rank);
                     } else {
-                        func_00259210(rank);
+                        LobbyFree(rank);
                     }
                 }
                 ref->flags |= 0x80;
             }
             if (kind == '+snp' && ref->unk508 >= 4 && ref->unk508 < 8 && ref->lists[ref->unk508].hasher != 0) {
-                LobbyUnknownEntryT* rank = func_002591E8(sizeof(LobbyUnknownEntryT));
+                LobbyUnknownEntryT* rank = LobbyAlloc(sizeof(LobbyUnknownEntryT));
 
                 rank->unk4 = TagFieldGetNumber(TagFieldFind(data, "R"), 0);
                 rank->unk0 = TagFieldGetNumber(TagFieldFind(data, "P"), 0);
@@ -1489,7 +1489,7 @@ void LobbyApiUpdate(LobbyApiRefT* ref)
 
                     *old = *rank;
                     DispListSet(ref->lists[ref->unk508].list, entry, old);
-                    func_00259210(rank);
+                    LobbyFree(rank);
                 }
                 ref->flags |= 0x80;
             }
@@ -1512,7 +1512,7 @@ void LobbyApiUpdate(LobbyApiRefT* ref)
                     ref->flags |= 8;
                     if (ref->lists[1].hasher != 0) {
                         while ((entry = HasherFlush(ref->lists[1].hasher)) != 0) {
-                            func_00259210(DispListDel(ref->lists[1].list, entry));
+                            LobbyFree(DispListDel(ref->lists[1].list, entry));
                         }
                         ref->flags |= 0x40;
                     }

@@ -639,7 +639,7 @@ void cOVState_PAUSE_OPTIONS::onCreateScreen()
     if (slider) {
         slider->setNumValues(12);
         slider->setValue(options->getOptions().iRadioBigVolume);
-        cAudioInterface::bxAudio()->func_00287410(options->getOptions().iRadioBigVolume);
+        cAudioInterface::bxAudio()->SetMusicVolume(options->getOptions().iRadioBigVolume);
     }
     slider = static_cast<cUISlider*>(mpScreen->getObjectByHashName(GetHashValue32("5sl")));
     if (slider) {
@@ -651,7 +651,7 @@ void cOVState_PAUSE_OPTIONS::onCreateScreen()
     if (slider) {
         slider->setNumValues(12);
         slider->setValue(options->getOptions().iCharVolume);
-        cAudioInterface::bxAudio()->func_00287520(options->getOptions().iCharVolume);
+        cAudioInterface::bxAudio()->SetCharacterVolume(options->getOptions().iCharVolume);
     }
     listBox = static_cast<cUIListBox*>(mpScreen->getObjectByHashName(GetHashValue32("7lb")));
     if (listBox) {
@@ -693,7 +693,7 @@ void cOVState_PAUSE_OPTIONS::onCreateScreen()
             talkSlider->setNumValues(10);
             int level;
             int unknown;
-            func_00266F90(D_004A33F4, &level, &unknown);
+            voipGetLevel(D_004A33F4, &level, &unknown);
             talkSlider->setValue(level / 10);
             if (level < 10) {
                 func_00266E88(D_004A33F4);
@@ -787,7 +787,7 @@ void cOVState_PAUSE_OPTIONS::onWidgetEvent(cUIThing* widget, unsigned int event)
             SSXApp->getGame()->ViewMan->getView(1)->getChaseController()->switchCamera_UserChange(type);
         } else if (widget->getHashName() == GetHashValue32("4sl")) {
             cBEOptionInterface::mOption.iRadioBigVolume = static_cast<unsigned char>(static_cast<cUISlider*>(widget)->getValue());
-            cAudioInterface::bxAudio()->func_00287410(options->getOptions().iRadioBigVolume);
+            cAudioInterface::bxAudio()->SetMusicVolume(options->getOptions().iRadioBigVolume);
         } else if (widget->getHashName() == GetHashValue32("5sl")) {
             unsigned char volume = static_cast<cUISlider*>(widget)->getValue();
             cBEOptionInterface::mOption.iSFXVolume = volume;
@@ -795,7 +795,7 @@ void cOVState_PAUSE_OPTIONS::onWidgetEvent(cUIThing* widget, unsigned int event)
         } else if (widget->getHashName() == GetHashValue32("6sl")) {
             unsigned char volume = static_cast<cUISlider*>(widget)->getValue();
             cBEOptionInterface::mOption.iCharVolume = volume;
-            cAudioInterface::bxAudio()->func_00287520(options->getOptions().iCharVolume);
+            cAudioInterface::bxAudio()->SetCharacterVolume(options->getOptions().iCharVolume);
         } else if (widget->getHashName() == GetHashValue32("7lb")) {
             cBEOptionInterface::mOption.iUseDJSpeech = static_cast<cUIListBox*>(widget)->getCurrentEntryData() != 0;
             cAudioInterface::bxAudio()->func_00287558(options->getOptions().iUseDJSpeech);
@@ -807,9 +807,9 @@ void cOVState_PAUSE_OPTIONS::onWidgetEvent(cUIThing* widget, unsigned int event)
         if (cBENetworkInterface::networkOpt.bIsNetworkGame && widget->getHashName() == GetHashValue32("EATalksl")) {
             int level;
             int unknown;
-            func_00266F90(D_004A33F4, &level, &unknown);
+            voipGetLevel(D_004A33F4, &level, &unknown);
             level = static_cast<cUISlider*>(widget)->getValue() * 10;
-            func_00266F58(D_004A33F4, level, unknown);
+            voipSetLevel(D_004A33F4, level, unknown);
             if (level < 10) {
                 func_00266E88(D_004A33F4);
             } else {

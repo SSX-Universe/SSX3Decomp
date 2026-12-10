@@ -54,7 +54,7 @@ public:
     bool updateControlCmd(tControlCmd& cmd);
     bool addControlCmd(const tControlCmd& cmd);
     // Cuts the recording off at the given frame (the covering command is shortened to end there). No PSP name.
-    void func_0026D390(unsigned int frame);
+    void truncate(unsigned int frame);
 
     // cReplayCacheState
     /* 0x0 */ int RecordCursor;

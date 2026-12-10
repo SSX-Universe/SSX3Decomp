@@ -120,7 +120,7 @@ public:
     static int GetNumVariations(const char* pData);
     static int GetType(const char* pData);
     unsigned int GetDataSize();
-    int func_00274358();
+    int GetNumFrames(); // descriptive name
     int GetScriptLength();
     unsigned int GetProjectID();
     cScriptPlayerChannel* GetChannel(int index);

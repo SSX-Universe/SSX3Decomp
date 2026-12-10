@@ -110,8 +110,9 @@ real names around it:
   Use `isX`/`hasX` (or `IsX`) for flags.
 - **Use the common verbs listed under Functions** (`init`, `purge`, `reset`, `update`, `render`, `add`/`rem`,
   `create`/`destroy`) rather than synonyms.
-- **Classes and structs** without a real name are `cUnknown...` / `tUnknown...` plus what they are
-  (`cUnknownMessageMenu`, `tUnknownMenuVertex`), with "(The real name isn't known.)" in the comment above them.
+- **Classes and structs** without a real name get a plain descriptive name in the same style as real ones
+  (`tRadarRider`, `cTerrainPatchPass`), with no `Unknown` in it, and "(The real name isn't known.)" in the comment
+  above them. EA library structs follow the library's own uppercase style (`SNDVOICERECORD`).
 - **Mark every descriptive name** with a `// descriptive name` comment on its declaration (a comment heading a
   group of them, such as `// Descriptive names (no PSP or prototype names)`, covers the group). This is how a
   later pass finds them to check against new sources, so don't leave it out.

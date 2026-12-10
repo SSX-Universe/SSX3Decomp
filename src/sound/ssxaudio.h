@@ -162,7 +162,7 @@ public:
     virtual int unknownSlot1(int stream, const char* name, int offset, t4Vector* position, int priority, void* ptr, float radius, int pan, int side);
     // The body of that slot (in _vt$9cSSXAudio$10cSpeechSys): starts the stream and its monitor instance with
     // the given position, radius and two-player pan; returns the stream handle (negative when it fails).
-    int func_002854F8(int stream, const char* name, int offset, t4Vector* position, int priority, void* ptr, float radius, int pan, int side);
+    int PlayPositional(int stream, const char* name, int offset, t4Vector* position, int priority, void* ptr, float radius, int pan, int side);
     virtual void unknownSlot4();
     // cMusicSys's four slots, all overridden (_vt$9cSSXAudio$9cMusicSys, 0x483688: the bodies are func_0028C430,
     // func_0028F478, func_0028F328 and func_0028F3C8). With -fno-rtti these give cSSXAudio its own cMusicSys vtable.
@@ -376,13 +376,13 @@ public:
     int GetSFXVolume();
     void SetSFXVolume(int volume);
     // Unnamed volume setters; see docs/unnamed_symbols.md.
-    void func_00287410(int volume);
-    void func_00287520(int volume);
+    void SetMusicVolume(int volume); // descriptive name
+    void SetCharacterVolume(int volume); // descriptive name
     void func_00287558(bool useDJSpeech);
-    int func_00287670(); // the music volume as a slider step
-    int func_002876D0(); // the character volume as a slider step
-    int func_00289DC0(); // the speaker list entry of the current mode (unnamed)
-    int func_00289D60(int mode); // the speaker list entry of a mode (unnamed; doesn't use this)
+    int GetMusicVolume(); // the music volume as a slider step
+    int GetCharacterVolume(); // the character volume as a slider step
+    int GetCurrentSoundMode(); // the speaker list entry of the current mode (unnamed)
+    int AudioModeToBEAudioMode(int mode); // the speaker list entry of a mode (unnamed; doesn't use this)
     void func_0029ED90(int unknown); // called when the language changes (unnamed)
     // PSP names.
     void BANKMONITOR_DestroyAll();
@@ -640,8 +640,8 @@ public:
     void func_002872A8();
     void func_00289470(); // reads the list of names at 0x60A4
     void func_00289520(const char* name);
-    int func_00289400();
-    int func_00289448(); // the monitor callback func_00289400 posts
+    int DelayMonitorTriggers();
+    int HandleDelayMonitorTriggers(); // the monitor callback DelayMonitorTriggers posts
     void StopTone(float fadeTime); // _Unknown/StopTone
     void ResetAttachedSounds();
     void TurboOff(class cRider* rider); // PSP name

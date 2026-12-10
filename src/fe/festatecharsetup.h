@@ -13,7 +13,7 @@ class cTextureElement;
 
 // Sizes a bar picture to scale times its texture's part of a 256 pixel page, or hides it without a
 // texture (unnamed).
-void setSizeToTexture(cUIThing* thing, const cTextureElement* element, float scale);
+void SetButtonSize(cUIThing* thing, const cTextureElement* element, float scale);
 
 // The cheat character select screen. PSP member names; the PS2 has room for 30 characters (82 in the PSP
 // build). Only the members used by decompiled code are declared.

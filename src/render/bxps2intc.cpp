@@ -5,27 +5,27 @@
 #define VIF1_STAT (*reinterpret_cast<int*>(0x10003C00))
 #define VIF1_FBRST (*reinterpret_cast<volatile int*>(0x10003C10))
 
-INCLUDE_ASM("render/bxps2intc", func_00361E30__15tUnknownPS2IntC);
+INCLUDE_ASM("render/bxps2intc", addHandlers__15tUnknownPS2IntC);
 #ifdef SKIP_ASM
-void tUnknownPS2IntC::func_00361E30()
+void tUnknownPS2IntC::addHandlers()
 {
-    func_00361F98(5, func_00362340, 0);
-    func_00361F98(7, func_003623A8, 0);
+    addIntcHandler(5, vif1IntcHandler, 0);
+    addIntcHandler(7, vu1IntcHandler, 0);
 }
 #endif
 
-INCLUDE_ASM("render/bxps2intc", func_00361E80__15tUnknownPS2IntC);
+INCLUDE_ASM("render/bxps2intc", removeHandlers__15tUnknownPS2IntC);
 #ifdef SKIP_ASM
-void tUnknownPS2IntC::func_00361E80()
+void tUnknownPS2IntC::removeHandlers()
 {
-    func_00362008(5);
-    func_00362008(7);
+    removeIntcHandler(5);
+    removeIntcHandler(7);
 }
 #endif
 
-INCLUDE_ASM("render/bxps2intc", func_00361EB8__15tUnknownPS2IntC);
+INCLUDE_ASM("render/bxps2intc", init__15tUnknownPS2IntC);
 #ifdef SKIP_ASM
-void tUnknownPS2IntC::func_00361EB8()
+void tUnknownPS2IntC::init()
 {
     for (int i = kMaxInterrupts - 1; i >= 0; i--) {
         mIntCID[i] = -1;
@@ -34,22 +34,22 @@ void tUnknownPS2IntC::func_00361EB8()
     for (int j = kMaxDMAs - 1; j >= 0; j--) {
         mDMACID[j] = free;
     }
-    func_00361F60();
-    func_00361E30();
+    resetCounters();
+    addHandlers();
 }
 #endif
 
-INCLUDE_ASM("render/bxps2intc", func_00361F40__15tUnknownPS2IntC);
+INCLUDE_ASM("render/bxps2intc", purge__15tUnknownPS2IntC);
 #ifdef SKIP_ASM
-void tUnknownPS2IntC::func_00361F40()
+void tUnknownPS2IntC::purge()
 {
-    func_00361E80();
+    removeHandlers();
 }
 #endif
 
-INCLUDE_ASM("render/bxps2intc", func_00361F60__15tUnknownPS2IntC);
+INCLUDE_ASM("render/bxps2intc", resetCounters__15tUnknownPS2IntC);
 #ifdef SKIP_ASM
-void tUnknownPS2IntC::func_00361F60()
+void tUnknownPS2IntC::resetCounters()
 {
     for (int i = 0; i < 3; i++) {
         Unknown80[i].Unknown0 = 0;
@@ -63,9 +63,9 @@ INCLUDE_ASM("render/bxps2intc", func_00361F90__15tUnknownPS2IntC);
 void tUnknownPS2IntC::func_00361F90() {}
 #endif
 
-INCLUDE_ASM("render/bxps2intc", func_00361F98__15tUnknownPS2IntCiPFi_ii);
+INCLUDE_ASM("render/bxps2intc", addIntcHandler__15tUnknownPS2IntCiPFi_ii);
 #ifdef SKIP_ASM
-void tUnknownPS2IntC::func_00361F98(int Interrupt, int (*handler)(int), int next)
+void tUnknownPS2IntC::addIntcHandler(int Interrupt, int (*handler)(int), int next)
 {
     DisableIntc(Interrupt);
     mIntCID[Interrupt] = AddIntcHandler(Interrupt, handler, next);
@@ -73,9 +73,9 @@ void tUnknownPS2IntC::func_00361F98(int Interrupt, int (*handler)(int), int next
 }
 #endif
 
-INCLUDE_ASM("render/bxps2intc", func_00362008__15tUnknownPS2IntCi);
+INCLUDE_ASM("render/bxps2intc", removeIntcHandler__15tUnknownPS2IntCi);
 #ifdef SKIP_ASM
-void tUnknownPS2IntC::func_00362008(int Interrupt)
+void tUnknownPS2IntC::removeIntcHandler(int Interrupt)
 {
     DisableIntc(Interrupt);
     int id = mIntCID[Interrupt];
@@ -84,9 +84,9 @@ void tUnknownPS2IntC::func_00362008(int Interrupt)
 }
 #endif
 
-INCLUDE_ASM("render/bxps2intc", func_00362058__15tUnknownPS2IntCiPFi_ii);
+INCLUDE_ASM("render/bxps2intc", addDmacHandler__15tUnknownPS2IntCiPFi_ii);
 #ifdef SKIP_ASM
-void tUnknownPS2IntC::func_00362058(int Channel, int (*handler)(int), int next)
+void tUnknownPS2IntC::addDmacHandler(int Channel, int (*handler)(int), int next)
 {
     DisableDmac(Channel);
     mDMACID[Channel] = AddDmacHandler(Channel, handler, next);
@@ -94,9 +94,9 @@ void tUnknownPS2IntC::func_00362058(int Channel, int (*handler)(int), int next)
 }
 #endif
 
-INCLUDE_ASM("render/bxps2intc", func_003620C8__15tUnknownPS2IntCi);
+INCLUDE_ASM("render/bxps2intc", removeDmacHandler__15tUnknownPS2IntCi);
 #ifdef SKIP_ASM
-void tUnknownPS2IntC::func_003620C8(int Channel)
+void tUnknownPS2IntC::removeDmacHandler(int Channel)
 {
     DisableDmac(Channel);
     int id = mDMACID[Channel];
@@ -109,9 +109,9 @@ void tUnknownPS2IntC::func_003620C8(int Channel)
 #define SAVE_FPR(n, offset) "mfc1 $2, $f" #n "\n" "sd $2, " #offset "(%0)\n"
 #define LOAD_FPR(n, offset) "ld $2, " #offset "(%0)\n" "mtc1 $2, $f" #n "\n"
 
-INCLUDE_ASM("render/bxps2intc", func_00362120__FPUl);
+INCLUDE_ASM("render/bxps2intc", saveRegisters__FPUl);
 #ifdef SKIP_ASM
-void func_00362120(unsigned long* registers)
+void saveRegisters(unsigned long* registers)
 {
     asm volatile(
         ".set push\n"
@@ -156,9 +156,9 @@ void func_00362120(unsigned long* registers)
 }
 #endif
 
-INCLUDE_ASM("render/bxps2intc", func_00362230__FPCUl);
+INCLUDE_ASM("render/bxps2intc", restoreRegisters__FPCUl);
 #ifdef SKIP_ASM
-void func_00362230(const unsigned long* registers)
+void restoreRegisters(const unsigned long* registers)
 {
     asm volatile(
         ".set push\n"
@@ -203,35 +203,35 @@ void func_00362230(const unsigned long* registers)
 }
 #endif
 
-INCLUDE_ASM("render/bxps2intc", func_00362340__Fi);
+INCLUDE_ASM("render/bxps2intc", vif1IntcHandler__Fi);
 #ifdef SKIP_ASM
 // The VIF1 interrupt handler: restarts a stalled VIF1 and counts the interrupt.
-int func_00362340(int cause)
+int vif1IntcHandler(int cause)
 {
     unsigned long fpRegisters[32];
 
-    func_00362120(fpRegisters);
+    saveRegisters(fpRegisters);
     tUnknownPS2IntC* intc = &gPS2IntC;
     if (VIF1_STAT & 0x400) {
         VIF1_FBRST = 8;
     }
     intc->Unknown80[0].Unknown0++;
-    func_00362230(fpRegisters);
+    restoreRegisters(fpRegisters);
     asm volatile("sync\n"
                  "ei");
     return 1;
 }
 #endif
 
-INCLUDE_ASM("render/bxps2intc", func_003623A8__Fi);
+INCLUDE_ASM("render/bxps2intc", vu1IntcHandler__Fi);
 #ifdef SKIP_ASM
 // The VU1 interrupt handler: does nothing.
-int func_003623A8(int cause)
+int vu1IntcHandler(int cause)
 {
     unsigned long fpRegisters[32];
 
-    func_00362120(fpRegisters);
-    func_00362230(fpRegisters);
+    saveRegisters(fpRegisters);
+    restoreRegisters(fpRegisters);
     asm volatile("sync\n"
                  "ei");
     return 1;

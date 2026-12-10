@@ -88,7 +88,7 @@ INCLUDE_ASM("inline/menu_2D39F8", setCaption__13cCharMenuItemPCc);
 
 INCLUDE_ASM("inline/menu_2D39F8", _$_12cIntMenuItem);
 
-INCLUDE_ASM("inline/menu_2D39F8", setInt__12cIntMenuItemPi);
+INCLUDE_ASM("inline/menu_2D39F8", setValue__12cIntMenuItemPi);
 
 INCLUDE_ASM("inline/menu_2D39F8", setCaption__12cIntMenuItemPCc);
 

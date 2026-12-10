@@ -45,22 +45,22 @@ struct tUnknownDNASResult {
 struct tUnknownDNASAuth {
     tUnknownDNASAuth(); // 0x002561B8
     ~tUnknownDNASAuth();
-    void func_00256228();
+    void reset(); // descriptive name
     void func_00256250(); // empty
     // Starts step 1: loads OVERLAY.DAT.
-    void func_00256258(int unknown);
+    void loadOverlay(int unknown); // descriptive name
     // Starts step 4: fills in Param and starts the library.
-    void func_002562D0();
+    void start(); // descriptive name
     // Frees the two loaded files.
-    void func_002563A8();
+    void purge(); // descriptive name
     // Advances the current step (all unnamed; see docs/unnamed_symbols.md).
-    void func_002563F8();
+    void update(); // descriptive name
     // Step 1: AUTH file loaded; passes it to the library and starts loading CONFIG.DAT.
-    void func_00256460();
+    void loadAuthData(); // descriptive name
     // Step 2: CONFIG.DAT loaded; decodes it.
-    void func_00256510();
+    void decodeAuthData(); // descriptive name
     // Step 4: waits for the library and copies its result.
-    void func_002565E0();
+    void updateAuth(); // descriptive name
     // Descriptive names: the files are loaded and decoded (step 3 on), and authentication has finished (step 5).
     bool isLoaded() { return Unknown00 >= 3; }
     bool isFinished() { return Unknown00 == 5; }

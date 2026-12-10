@@ -335,7 +335,7 @@ public:
     // Unnamed (not in the PSP build): pauses for a replay and starts it.
     void startReplay();
     // Unnamed (not in the PSP build): drops a pending preload and cancels the one in progress.
-    void func_00231280();
+    void cancelPreloadingState();
     cGameState* getCurrentStateInstance() { return mCurrentState; }
     cBXNash* getNash() { return BXNash; }
     cWorld* getWorld() { return World; }

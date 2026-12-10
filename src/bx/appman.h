@@ -102,8 +102,8 @@ public:
     float getGameRate() { return GameRate; }
     float getFrameRate() { return FrameRate; }
     int getTimerTick() { return TimerTick; }
-    int getFrameRateLock() { return AIUpdatesPerRender; } // the PSP build calls 0xC AIUpdatesPerRender
-    void setFrameRateLock(int lock) { AIUpdatesPerRender = lock; }
+    int getAIUpdatesPerRender() { return AIUpdatesPerRender; } // the PSP build calls 0xC AIUpdatesPerRender
+    void setAIUpdatesPerRender(int lock) { AIUpdatesPerRender = lock; }
     cAppModule* getActiveModule() { return ActiveModule; }
     cLoadTimer* getLoadTimer() { return &LoadTimer; }
     void lockThirtyFps(bool lock) { mLock30Fps = lock; }

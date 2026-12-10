@@ -41,7 +41,7 @@ enum eBxStreamDataType {
     kBxStreamData_NISTable = 18,
     kBxStreamData_Mission = 19,
     kBxStreamData_AudioBank = 20,
-    kBxStreamData_Radar = 21, // placed by position: PS2 resolve hands it to func_002105D0, between AudioBank and Avalanche
+    kBxStreamData_Radar = 21, // placed by position: PS2 resolve hands it to loadRadarCourse, between AudioBank and Avalanche
     kBxStreamData_Avalanche = 22,
     // 23..27 (PSP ModelBuffer, RGBBuffer, CoordBuffer, NormalBuffer, UVBuffer): no PS2 resolve/unresolve case,
     // so not declared; likely types only another platform's build streams.

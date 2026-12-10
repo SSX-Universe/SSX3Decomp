@@ -469,9 +469,9 @@ void cBXString::makeLower()
 }
 #endif
 
-INCLUDE_ASM("bx/bxstring", replace__9cBXStringcc);
+INCLUDE_ASM("bx/bxstring", substitute__9cBXStringcc);
 #ifdef SKIP_ASM
-void cBXString::replace(char oldCh, char newCh)
+void cBXString::substitute(char oldCh, char newCh)
 {
     copyBeforeWrite();
     char* ch = Str;

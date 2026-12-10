@@ -14,7 +14,7 @@ extern tAnimID D_004A5950;
 // The animation ID that playWipeoutStuckAnim and flagEventWipeout pass to getAIAnimFrame (unnamed; small data,
 // see docs/unnamed_symbols.md).
 extern tAnimID D_004A4C08;
-// The name hashes func_00314D60 compares, set while initMap sorts (see docs/unnamed_symbols.md).
+// The name hashes compareAnimSlots compares, set while initMap sorts (see docs/unnamed_symbols.md).
 extern unsigned int* gameanimcmphack;
 // The name returned for an animation that no slot uses.
 extern const char D_0048A4C0[];
@@ -31,7 +31,7 @@ struct tUnknownAnimFlags {
 
 // qsort comparator for GameAnimSort: orders two slot numbers by gameanimcmphack's hashes (unnamed; see
 // docs/unnamed_symbols.md).
-int func_00314D60(const void* a, const void* b);
+int compareAnimSlots(const void* a, const void* b);
 // A compiled-out printf-style function that returns its first argument (unnamed; see
 // docs/unnamed_symbols.md).
 char* func_003150B8(char* buffer, ...);
@@ -50,7 +50,7 @@ public:
     void setMap(unsigned int hash, tAnimID anim);
     void remSource(cAdfDataSource* source);
     // Unnamed (see docs/unnamed_symbols.md): the name of the first slot mapped to anim.
-    const char* func_00315070(tAnimID anim);
+    const char* getAnimName(tAnimID anim);
     // Unnamed (see docs/unnamed_symbols.md).
     void addSource(int sourceID, cAdfDataSource* source);
     void testResolve();

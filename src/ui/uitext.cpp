@@ -394,10 +394,10 @@ INCLUDE_RODATA("ui/uitext", D_00494088);
 
 INCLUDE_RODATA("ui/uitext", D_00494098);
 
-INCLUDE_ASM("ui/uitext", func_003A1030__7cUITextR8t3Vector);
+INCLUDE_ASM("ui/uitext", getTextExtent__7cUITextR8t3Vector);
 #ifdef SKIP_ASM
 // The text's width and height at its scale (zero with no string or font); refreshes the string first if needed.
-void cUIText::func_003A1030(t3Vector& size)
+void cUIText::getTextExtent(t3Vector& size)
 {
     if (mpString == 0 || !isCached()) {
         updateLocale();

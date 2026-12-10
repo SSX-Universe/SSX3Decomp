@@ -1944,17 +1944,17 @@ void cRider::SetRiderLights()
 
     for (int i = 0; i < 8; i++) {
         if (ActiveLights[i] != 0) {
-            PlayerIrradiance.func_0038A6A8(position, ActiveLights[i]);
+            PlayerIrradiance.AddLight(position, ActiveLights[i]);
         }
     }
 
     cPlayerLights* playerLights = RiderHandler;
     if (playerLights != 0) {
-        PlayerIrradiance.func_00389558(t3Vector(playerLights->mExtraAmbientLight.R,
+        PlayerIrradiance.AddAmbient(t3Vector(playerLights->mExtraAmbientLight.R,
                                                 playerLights->mExtraAmbientLight.G,
                                                 playerLights->mExtraAmbientLight.B));
         for (int i = 0; i < playerLights->mNumDirectionalLights; i++) {
-            PlayerIrradiance.func_00389520(playerLights->mDirectionalLightDirections[i],
+            PlayerIrradiance.AddDirectional(playerLights->mDirectionalLightDirections[i],
                                            t3Vector(playerLights->mDirectionalLightColours[i].R,
                                                     playerLights->mDirectionalLightColours[i].G,
                                                     playerLights->mDirectionalLightColours[i].B));

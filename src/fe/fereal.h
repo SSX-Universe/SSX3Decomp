@@ -16,12 +16,12 @@ class cUIEngine;
 // clears 0x0 and sets a vtable (D_004810C8) at 0x8.
 struct tUnknownConnMan {
     tUnknownConnMan();
-    void func_00263828(); // unnamed (see docs/unnamed_symbols.md): cRealFE::update calls it
+    void update(); // unnamed (see docs/unnamed_symbols.md): cRealFE::update calls it
     // Unnamed: starts the network connection with a saved setting; the timeout is 60 s on broadband, else 180 s.
-    void func_002636A8(int netConn);
+    void connect(int netConn); // descriptive name
     // Unnamed: resets the buddy and lobby managers and, unless the connection state is 1, disconnects, posts a
     // NetErrorEvent for a nonzero error and clears Unknown0.
-    void func_002636F0(int error);
+    void disconnect(int error); // descriptive name
 
     /* 0x0 */ int Unknown0; // 1 while connecting or connected
     /* 0x4 */ float Unknown4; // the connection timeout in seconds
@@ -33,7 +33,7 @@ class cGameConnMan {
 public:
     cGameConnMan();
     virtual ~cGameConnMan();
-    void func_00263CF0(); // unnamed (see docs/unnamed_symbols.md): cRealFE::update calls it
+    void update(); // unnamed (see docs/unnamed_symbols.md): cRealFE::update calls it
     bool func_unknownTimedOut() const { return Unknown10 < 0.0f; } // inline in retail; no name known
 
     /* 0x00 */ int Unknown0;   // the state: 1 once connecting

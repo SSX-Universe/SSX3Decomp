@@ -315,7 +315,7 @@ public:
     tRect preRender();
     void render(const tRect& rect);
     // Descriptive names (no PSP or prototype names); setEnum and setCaption follow cEnumMenuItem's PSP names.
-    void setInt(int* value) { Value = value; }
+    void setValue(int* value) { Value = value; }
     void setCaption(const char* caption) { Caption = caption; }
 
     /* 0x14 */ const char* Caption;

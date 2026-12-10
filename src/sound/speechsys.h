@@ -159,7 +159,7 @@ public:
     // vtable pointer at 0x1BC. Slot order from the retail vtable 0x483870. Slots 2 and 3 are the inline virtuals
     // July 17 emits out of line (8-byte stubs); cSpeechInstance::func_002B04D8 calls slot 2 with (int, char*) and
     // slot 3 with (int, int, int), which fixes which is which.
-    // Plays a speech stream (cSSXAudio::func_002854F8 fills it).
+    // Plays a speech stream (cSSXAudio::PlayPositional fills it).
     virtual int unknownSlot1(int stream, const char* name, int offset, t4Vector* position, int priority, void* ptr, float radius, int pan, int side) = 0;
     virtual int GetSpeechVolumeIdentifier(int channel, char* name);                 // retail stub: -1
     virtual float* UpdateSpeechVolume(int channel, int identifier, int unknown2); // the volume control, or 0

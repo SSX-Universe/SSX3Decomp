@@ -57,7 +57,7 @@ public:
     }
     // The index of the nth free callback slot, or -1.
     int MONITOR_GetFreeInstance(int nth);
-    void func_002ADD78(int slot); // resets one instance (unnamed)
+    void MONITOR_Destroy(int slot); // resets one instance (unnamed)
     // Frees every slot that would call callback.
     void MONITOR_DestroyAll(int (cController::*callback)(cController&, cMonitorInstance*));
     void MONITOR_DestroyAll(); // resets every instance (PSP name; GetStreamSys()->MONITOR_DestroyAll() on the PS2)

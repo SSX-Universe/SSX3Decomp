@@ -82,7 +82,7 @@ public:
     void update3DPositions(); // PSP name
     void openBuyPopup(tUnknownEquipItem* item); // opens the buy popup
     void updateHeading(int unknown);
-    bool isEquipMode(); // descriptive name (mMode == 1), after switchEquipMode
+    bool isInStore(); // mMode == 1, the store (buy) mode
     // PSP names; the PSP's return bool, the PS2 copies pass the int members straight through.
     int isIconsLoaded();
     void setCanSwitchEquipMode(int canSwitch);
@@ -161,7 +161,7 @@ const char* getDollarString(int amount);
 
 // Out-of-line copies in inline/festatecharequip_1DF9B0 (#pragma implementation).
 
-inline bool cFEStateCharEquip::isEquipMode()
+inline bool cFEStateCharEquip::isInStore()
 {
     bool equipping = mMode == 1;
     return equipping;

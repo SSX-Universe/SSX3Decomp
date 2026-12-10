@@ -23,9 +23,9 @@ void cPS2GraphicsMan::func_003904A0(int index, unsigned long** chain, char** upl
         return;
     }
     tUnknownScratchpadRing* ring = D_004A4474;
-    char* packet = ring->func_0038F460(*upload, -1, 0);
+    char* packet = ring->GetBuffer(*upload, -1, 0);
     func_003905E8(index, &packet);
-    *upload = ring->func_0038F668(packet, 4);
+    *upload = ring->FlushTo(packet, 4);
     mpTexMan->func_00368138(*chain);
 }
 #endif

@@ -436,9 +436,9 @@ template <class TCallback>
 void LobbyMenu<TCallback>::updaterooms(LobbyMan* lobby)
 {
     int i = 0;
-    int count = lobby->func_0025F120();
+    int count = lobby->getRoomCount();
     for (; i < count; i++) {
-        RoomItems[i].setCaption(lobby->func_0025F150(i));
+        RoomItems[i].setCaption(lobby->getRoomName(i));
         RoomItems[i].activate(1);
         RoomItems[i].ID = i;
     }
@@ -459,10 +459,10 @@ template <class TSelect, class TChat>
 void RoomMenu<TSelect, TChat>::updateusers(LobbyMan* lobby)
 {
     int i = 0;
-    int count = lobby->func_0025F1B0();
+    int count = lobby->getUserCount();
 
     for (; i < count; i++) {
-        UserItems[i].setCaption(lobby->func_0025F1E0(i, 0));
+        UserItems[i].setCaption(lobby->getUserName(i, 0));
         UserItems[i].activate(1);
         UserItems[i].ID = i;
     }

@@ -11,7 +11,7 @@ int get_data(char** cursor, tUnknownCommDataArray*& data)
     int size = get_uint(cursor, data->Count);
     data->Data = new (D_00486788, 0x100, 0) char[data->Count];
     for (unsigned int i = 0; i < data->Count; i++)
-        size += func_002D2790(cursor, data->Data[i]);
+        size += get_char(cursor, data->Data[i]);
     return size;
 }
 #endif

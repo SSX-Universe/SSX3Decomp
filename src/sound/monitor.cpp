@@ -164,9 +164,9 @@ int cMonitor::MONITOR_Create(int delayMs, int (cController::*callback)(cControll
 }
 #endif
 
-INCLUDE_ASM("sound/monitor", func_002ADD78__8cMonitori);
+INCLUDE_ASM("sound/monitor", MONITOR_Destroy__8cMonitori);
 #ifdef SKIP_ASM
-void cMonitor::func_002ADD78(int slot)
+void cMonitor::MONITOR_Destroy(int slot)
 {
     mMonitorInstance[slot].Reset();
 }

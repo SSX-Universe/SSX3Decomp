@@ -20,9 +20,9 @@ INCLUDE_ASM("inline/appman_320960", getTick__7cAppMan);
 
 INCLUDE_ASM("inline/appman_320960", getTimerTick__7cAppMan);
 
-INCLUDE_ASM("inline/appman_320960", getFrameRateLock__7cAppMan);
+INCLUDE_ASM("inline/appman_320960", getAIUpdatesPerRender__7cAppMan);
 
-INCLUDE_ASM("inline/appman_320960", setFrameRateLock__7cAppMani);
+INCLUDE_ASM("inline/appman_320960", setAIUpdatesPerRender__7cAppMani);
 
 INCLUDE_ASM("inline/appman_320960", getActiveModule__7cAppMan);
 

@@ -410,9 +410,9 @@ void cAnimModel::func_0030EA80(int partID, int lod)
 }
 #endif
 
-INCLUDE_ASM("animation/animmodel", func_0030EB60__10cAnimModel);
+INCLUDE_ASM("animation/animmodel", disableAllParts__10cAnimModel);
 #ifdef SKIP_ASM
-void cAnimModel::func_0030EB60()
+void cAnimModel::disableAllParts()
 {
     for (int i = 0; i < NumModelParts; i++) {
         for (int j = 0; j < 4; j++) {

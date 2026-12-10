@@ -89,9 +89,9 @@ bool FileParser::SkipComment()
 }
 #endif
 
-INCLUDE_ASM("sound/fileparser", func_002A7A20__10FileParser);
+INCLUDE_ASM("sound/fileparser", SkipSectionNames__10FileParser);
 #ifdef SKIP_ASM
-bool FileParser::func_002A7A20()
+bool FileParser::SkipSectionNames()
 {
     SkipSpace();
     while (*mCursor == '[') {
@@ -155,9 +155,9 @@ bool FileParser::FindSection(const char* name)
 }
 #endif
 
-INCLUDE_ASM("sound/fileparser", func_002A7C68__10FileParserPCc);
+INCLUDE_ASM("sound/fileparser", FindPartialSection__10FileParserPCc);
 #ifdef SKIP_ASM
-bool FileParser::func_002A7C68(const char* name)
+bool FileParser::FindPartialSection(const char* name)
 {
     char* section;
     while (*mCursor && (section = FindNextSection()) != 0) {

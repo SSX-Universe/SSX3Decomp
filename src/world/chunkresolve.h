@@ -127,12 +127,12 @@ struct tLightRecord {
 class cGame;
 class cOcclusionMan;
 // The running game and its occlusion manager (unnamed accessors).
-cGame* func_003AD188();
-cOcclusionMan* func_003AD198();
+cGame* getGame();
+cOcclusionMan* getOcclusionMan();
 // Takes a loaded chunk of stream data type 21 (unnamed).
-void func_002105D0(char* data);
+void loadRadarCourse(char* data);
 // Called when that chunk is unloaded (unnamed).
-void func_00210608(char* data);
+void unloadRadarCourse(char* data);
 
 // Turns the offsets in a loaded world chunk into pointers. Only the members used by decompiled code are
 // declared.

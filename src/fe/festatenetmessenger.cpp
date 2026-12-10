@@ -75,7 +75,7 @@ INCLUDE_ASM("fe/festatenetmessenger", updateSkip__20cFEStateNetMessenger);
 #ifdef SKIP_ASM
 void cFEStateNetMessenger::updateSkip()
 {
-    BuddyMan::func_unknownInstance()->func_00262768(1, 0xA, 0, 0, 0);
+    BuddyMan::func_unknownInstance()->setPresence(1, 0xA, 0, 0, 0);
 }
 #endif
 
@@ -238,7 +238,7 @@ void cFEStateNetMessenger::onWidgetEvent(cUIThing* widget, unsigned int event)
     case cUIState::kONNEXT: {
         int index = widget->mMiscData;
         if (index >= 0) {
-            const char* name = BuddyMan::func_unknownInstance()->func_002625C8(index)->Name;
+            const char* name = BuddyMan::func_unknownInstance()->getRosterEntry(index)->Name;
             if (name) {
                 func_001A9890(name);
                 func_001AB370(func_001A98B0(), 0);
@@ -291,7 +291,7 @@ INCLUDE_ASM("fe/festatenetmessenger", getRowIconType__20cFEStateNetMessengeri);
 #ifdef SKIP_ASM
 int cFEStateNetMessenger::getRowIconType(int index)
 {
-    if (!BuddyMan::func_unknownInstance()->func_00262400(index)) {
+    if (!BuddyMan::func_unknownInstance()->isTemporary(index)) {
         return !BuddyMan::func_unknownInstance()->func_00263338(index) ? 1 : 2;
     }
     return 0;
@@ -318,7 +318,7 @@ void cFEStateNetMessenger::onKeyboardDone()
         break;
     case 2: {
         BuddyMan* buddy = BuddyMan::func_unknownInstance();
-        buddy->func_00262690(func_001A98B0(), static_cast<cKeyboardPopup*>(Unknown69C)->mszEditString);
+        buddy->sendMessage(func_001A98B0(), static_cast<cKeyboardPopup*>(Unknown69C)->mszEditString);
         break;
     }
     }
@@ -347,7 +347,7 @@ void cFEStateNetMessenger::findUser(const char* name)
         popup->info.setLayerOffset(3);
         showPopup(popup);
         Unknown6D4 = name;
-        LobbyMan::mLobbyMan->func_0025E6D0(name);
+        LobbyMan::mLobbyMan->findPlayer(name);
     }
 }
 #endif
@@ -646,13 +646,13 @@ void cFEStateNetMessenger::getNextBuddy()
 {
     const cBXString* name;
     if (BuddyMan::func_unknownInstance()->mChallengers.size() != 0
-        && (name = BuddyMan::func_unknownInstance()->func_00263308(0)) != 0) {
+        && (name = BuddyMan::func_unknownInstance()->getChallengerName(0)) != 0) {
         cBXString copy(*name);
         Unknown6F8 = findName(copy);
         return;
     }
-    if (BuddyMan::func_unknownInstance()->func_00262938() > 0) {
-        cPrivateMessage* message = BuddyMan::func_unknownInstance()->func_00263630(0);
+    if (BuddyMan::func_unknownInstance()->getMessageCount() > 0) {
+        cPrivateMessage* message = BuddyMan::func_unknownInstance()->getMessage(0);
         if (message) {
             cBXString copy(message->Unknown00);
             Unknown6F8 = findName(copy);
@@ -683,9 +683,9 @@ INCLUDE_ASM("fe/festatenetmessenger", addNewBuddies__20cFEStateNetMessenger);
 void cFEStateNetMessenger::addNewBuddies()
 {
     if (BuddyMan::func_unknownInstance()->UnknownE8) {
-        for (int i = 0; i < BuddyMan::func_unknownInstance()->func_00262598(); i++) {
-            const char* name = BuddyMan::func_unknownInstance()->func_002625C8(i)->Name;
-            if (name && BuddyMan::func_unknownInstance()->func_00262438(name) && !isNameListed(name)) {
+        for (int i = 0; i < BuddyMan::func_unknownInstance()->getRosterCount(); i++) {
+            const char* name = BuddyMan::func_unknownInstance()->getRosterEntry(i)->Name;
+            if (name && BuddyMan::func_unknownInstance()->isTemporary(name) && !isNameListed(name)) {
                 Unknown6E4.push_back(new ("cBXString", 0x20000000, 0) cBXString(name));
             }
         }
@@ -741,35 +741,35 @@ void cFEStateNetMessenger::sortNames()
         return;
     }
     clearNames();
-    int count = BuddyMan::func_unknownInstance()->func_00262598();
+    int count = BuddyMan::func_unknownInstance()->getRosterCount();
     if (!count) {
         return;
     }
     int i;
     for (int n = 0; n < static_cast<int>(BuddyMan::func_unknownInstance()->mChallengers.size()); n++) {
-        const cBXString* entry = BuddyMan::func_unknownInstance()->func_00263308(n);
-        if (entry && BuddyMan::func_unknownInstance()->func_00262468(*entry) >= 0) {
+        const cBXString* entry = BuddyMan::func_unknownInstance()->getChallengerName(n);
+        if (entry && BuddyMan::func_unknownInstance()->findBuddy(*entry) >= 0) {
             Unknown6E4.push_back(new ("cBXString", 0x20000000, 0) cBXString(*entry));
         }
     }
     for (i = 0; i < count; i++) {
-        const char* name = BuddyMan::func_unknownInstance()->func_002625C8(i)->Name;
-        if (name && name[0xA7] && !BuddyMan::func_unknownInstance()->func_00263128(name)
-            && !BuddyMan::func_unknownInstance()->func_00262400(i)) {
+        const char* name = BuddyMan::func_unknownInstance()->getRosterEntry(i)->Name;
+        if (name && name[0xA7] && !BuddyMan::func_unknownInstance()->hasChallenged(name)
+            && !BuddyMan::func_unknownInstance()->isTemporary(i)) {
             Unknown6E4.push_back(new ("cBXString", 0x20000000, 0) cBXString(name));
         }
     }
     for (i = 0; i < count; i++) {
-        const char* name = BuddyMan::func_unknownInstance()->func_002625C8(i)->Name;
-        if (name && BuddyMan::func_unknownInstance()->func_00262400(i)
-            && !BuddyMan::func_unknownInstance()->func_00263128(name)) {
+        const char* name = BuddyMan::func_unknownInstance()->getRosterEntry(i)->Name;
+        if (name && BuddyMan::func_unknownInstance()->isTemporary(i)
+            && !BuddyMan::func_unknownInstance()->hasChallenged(name)) {
             Unknown6E4.push_back(new ("cBXString", 0x20000000, 0) cBXString(name));
         }
     }
     for (i = 0; i < count; i++) {
-        const char* name = BuddyMan::func_unknownInstance()->func_002625C8(i)->Name;
-        if (name && !name[0xA7] && !BuddyMan::func_unknownInstance()->func_00263128(name)
-            && !BuddyMan::func_unknownInstance()->func_00262400(i)) {
+        const char* name = BuddyMan::func_unknownInstance()->getRosterEntry(i)->Name;
+        if (name && !name[0xA7] && !BuddyMan::func_unknownInstance()->hasChallenged(name)
+            && !BuddyMan::func_unknownInstance()->isTemporary(i)) {
             Unknown6E4.push_back(new ("cBXString", 0x20000000, 0) cBXString(name));
         }
     }
@@ -827,8 +827,8 @@ int cFEStateNetMessenger::showBuddyInfo(int index)
         return 0;
     }
     cBXString* listed = Unknown6E4[index];
-    int buddy = BuddyMan::func_unknownInstance()->func_002624F8(listed);
-    const char* name = BuddyMan::func_unknownInstance()->func_002625C8(buddy)->Name;
+    int buddy = BuddyMan::func_unknownInstance()->findBuddy(listed);
+    const char* name = BuddyMan::func_unknownInstance()->getRosterEntry(buddy)->Name;
     if (!name) {
         return 0;
     }
@@ -953,7 +953,7 @@ void cFEStateNetMessenger::func_001A66A8(int row, bool selected)
             } else {
                 text->setColour(unknownSetColour(colour, 1.0f, 0.0f, 0.0f, 0.0f));
                 switch (getRowIconType(
-                    BuddyMan::func_unknownInstance()->func_002624F8(Unknown6E4[index]))) {
+                    BuddyMan::func_unknownInstance()->findBuddy(Unknown6E4[index]))) {
                 case 2:
                     overlay->setColour(unknownSetColour(colour, 1.0f, 137.0f * (1.0f / 255.0f), 189.0f * (1.0f / 255.0f), 223.0f * (1.0f / 255.0f)));
                     break;
@@ -989,12 +989,12 @@ void cFEStateNetMessenger::redrawList()
         int row;
         for (row = 0; row < 15 && offset < Unknown6E4.size(); row++, offset++) {
             cBXString* name = Unknown6E4[offset];
-            int index = BuddyMan::func_unknownInstance()->func_002624F8(name);
+            int index = BuddyMan::func_unknownInstance()->findBuddy(name);
             if (index < 0) {
                 setRow(row, 0, -1);
             } else {
                 shown++;
-                setRow(row, BuddyMan::func_unknownInstance()->func_002625C8(index)->Name, index);
+                setRow(row, BuddyMan::func_unknownInstance()->getRosterEntry(index)->Name, index);
                 func_001A66A8(row, false);
             }
         }
@@ -1075,7 +1075,7 @@ void cFEStateNetMessenger::remOldBuddies()
 {
     for (int i = static_cast<int>(Unknown6E4.size()) - 1; i >= 0; i--) {
         cBXString* name = Unknown6E4[i];
-        if (BuddyMan::func_unknownInstance()->func_002624F8(name) < 0) {
+        if (BuddyMan::func_unknownInstance()->findBuddy(name) < 0) {
             Unknown6E4.erase(Unknown6E4.begin() + i);
         }
     }
@@ -1087,12 +1087,12 @@ INCLUDE_ASM("fe/festatenetmessenger", func_001A6F70__20cFEStateNetMessenger);
 // Calls func_00261EF8 for each flagged buddy that is in neither of the two name lists.
 void cFEStateNetMessenger::func_001A6F70()
 {
-    int count = BuddyMan::func_unknownInstance()->func_00262598();
+    int count = BuddyMan::func_unknownInstance()->getRosterCount();
     for (int i = 0; i < count; i++) {
-        const char* name = BuddyMan::func_unknownInstance()->func_002625C8(i)->Name;
-        if (name && BuddyMan::func_unknownInstance()->func_00262400(i)) {
-            bool listed = BuddyMan::func_unknownInstance()->func_00263128(name);
-            bool other = BuddyMan::func_unknownInstance()->func_00262A38(name);
+        const char* name = BuddyMan::func_unknownInstance()->getRosterEntry(i)->Name;
+        if (name && BuddyMan::func_unknownInstance()->isTemporary(i)) {
+            bool listed = BuddyMan::func_unknownInstance()->hasChallenged(name);
+            bool other = BuddyMan::func_unknownInstance()->hasMessageFrom(name);
             if (!listed && !other) {
                 int result;
                 BuddyMan::func_unknownInstance()->func_00261EF8(name, 2, &result);
@@ -1113,11 +1113,11 @@ void cFEStateNetMessenger::setRow(int row, const char* name, int index)
             setRowText(row, " ", index);
             func_001A66A8(row, true);
         } else {
-            if (BuddyMan::func_unknownInstance()->func_00263128(name)) {
+            if (BuddyMan::func_unknownInstance()->hasChallenged(name)) {
                 showRowIcon(row, 2);
-            } else if (BuddyMan::func_unknownInstance()->func_002623B0(name)) {
+            } else if (BuddyMan::func_unknownInstance()->isBlocked(name)) {
                 showRowIcon(row, 0);
-            } else if (BuddyMan::func_unknownInstance()->func_00262A38(name)) {
+            } else if (BuddyMan::func_unknownInstance()->hasMessageFrom(name)) {
                 showRowIcon(row, 1);
             } else {
                 showRowIcon(row, 3);
@@ -1345,7 +1345,7 @@ INCLUDE_ASM("fe/festatenetmessenger", updateSkip__24cFEStateReadMessagePopup);
 #ifdef SKIP_ASM
 void cFEStateReadMessagePopup::updateSkip()
 {
-    BuddyMan::func_unknownInstance()->func_00262768(1, 0xA, 0, 0, 0);
+    BuddyMan::func_unknownInstance()->setPresence(1, 0xA, 0, 0, 0);
 }
 #endif
 
@@ -1374,7 +1374,7 @@ void cFEStateReadMessagePopup::onWidgetEvent(cUIThing* widget, unsigned int even
     case cUIState::kONKEYBOARDEND: {
         addSentMessage(static_cast<cKeyboardPopup*>(Unknown69C)->mszEditString);
         BuddyMan* buddy = BuddyMan::func_unknownInstance();
-        buddy->func_00262690(Unknown6D0, static_cast<cKeyboardPopup*>(Unknown69C)->mszEditString);
+        buddy->sendMessage(Unknown6D0, static_cast<cKeyboardPopup*>(Unknown69C)->mszEditString);
         updateText();
         break;
     }
@@ -1452,16 +1452,16 @@ INCLUDE_ASM("fe/festatenetmessenger", collectMessages__24cFEStateReadMessagePopu
 #ifdef SKIP_ASM
 void cFEStateReadMessagePopup::collectMessages()
 {
-    for (int i = 0; i < BuddyMan::func_unknownInstance()->func_00262938(); i++) {
-        cPrivateMessage* message = BuddyMan::func_unknownInstance()->func_00263630(i);
+    for (int i = 0; i < BuddyMan::func_unknownInstance()->getMessageCount(); i++) {
+        cPrivateMessage* message = BuddyMan::func_unknownInstance()->getMessage(i);
         if (message && strcasecmp(message->Unknown00, Unknown6D0) == 0) {
             addMessage(new ("cPrivateMessage", 0x20000000, 0) cPrivateMessage(*message));
         }
     }
-    for (int i2 = BuddyMan::func_unknownInstance()->func_00262938() - 1; i2 >= 0; i2--) {
-        cPrivateMessage* message = BuddyMan::func_unknownInstance()->func_00263630(i2);
+    for (int i2 = BuddyMan::func_unknownInstance()->getMessageCount() - 1; i2 >= 0; i2--) {
+        cPrivateMessage* message = BuddyMan::func_unknownInstance()->getMessage(i2);
         if (message && strcasecmp(message->Unknown00, Unknown6D0) == 0) {
-            BuddyMan::func_unknownInstance()->func_002635A8(i2);
+            BuddyMan::func_unknownInstance()->removeMessage(i2);
         }
     }
 }

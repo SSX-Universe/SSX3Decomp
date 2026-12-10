@@ -22,10 +22,10 @@ void cIrradiance::Clear()
 }
 #endif
 
-INCLUDE_ASM("render/irradiance", func_00389290__11cIrradiancePCf);
+INCLUDE_ASM("render/irradiance", SetCoefficients__11cIrradiancePCf);
 #ifdef SKIP_ASM
 // Component c of row k comes from values[3k + c]; row 2 is row 1 negated.
-void cIrradiance::func_00389290(const float* values)
+void cIrradiance::SetCoefficients(const float* values)
 {
     for (int i = 0; i < 4; i++) {
         Data[0][i] = values[0];
@@ -43,12 +43,12 @@ void cIrradiance::func_00389290(const float* values)
 }
 #endif
 
-INCLUDE_ASM("render/irradiance", func_00389308__11cIrradianceffffRC8t3Vector);
+INCLUDE_ASM("render/irradiance", AddDirectional__11cIrradianceffffRC8t3Vector);
 #ifdef SKIP_ASM
 // Adds a light of colour from direction (x, y, z), weighted by scale. Each colour channel is projected onto the
 // nine spherical-harmonic basis functions (the Y00..Y22 constants), then convolved with the cosine lobe into the
 // ten rows (row 2 takes the negated x^2 - y^2 term).
-void cIrradiance::func_00389308(float scale, float x, float y, float z, const t3Vector& colour)
+void cIrradiance::AddDirectional(float scale, float x, float y, float z, const t3Vector& colour)
 {
     float x2y2 = x * x - y * y;
     float z2 = 3.0f * z * z - 1.0f;
@@ -84,18 +84,18 @@ void cIrradiance::func_00389308(float scale, float x, float y, float z, const t3
 }
 #endif
 
-INCLUDE_ASM("render/irradiance", func_00389520__11cIrradianceRC8t4VectorRC8t3Vector);
+INCLUDE_ASM("render/irradiance", AddDirectional__11cIrradianceRC8t4VectorRC8t3Vector);
 #ifdef SKIP_ASM
 // Adds a full-strength light of colour from dir (cRider::SetRiderLights calls it once per light).
-void cIrradiance::func_00389520(const t4Vector& dir, const t3Vector& colour)
+void cIrradiance::AddDirectional(const t4Vector& dir, const t3Vector& colour)
 {
-    func_00389308(1.0f, dir.x, dir.y, dir.z, colour);
+    AddDirectional(1.0f, dir.x, dir.y, dir.z, colour);
 }
 #endif
 
-INCLUDE_ASM("render/irradiance", func_00389558__11cIrradianceRC8t3Vector);
+INCLUDE_ASM("render/irradiance", AddAmbient__11cIrradianceRC8t3Vector);
 #ifdef SKIP_ASM
-void cIrradiance::func_00389558(const t3Vector& colour)
+void cIrradiance::AddAmbient(const t3Vector& colour)
 {
     Row(0).x += colour.x;
     Row(0).y += colour.y;
@@ -103,10 +103,10 @@ void cIrradiance::func_00389558(const t3Vector& colour)
 }
 #endif
 
-INCLUDE_ASM("render/irradiance", func_00389590__11cIrradianceRC11cIrradianceRC8t4Vectorf);
+INCLUDE_ASM("render/irradiance", AddScaled__11cIrradianceRC11cIrradianceRC8t4Vectorf);
 #ifdef SKIP_ASM
 // Adds other, each row scaled by scale times the colour (its y, z, w and x scaling the rows' x, y, z and w).
-void cIrradiance::func_00389590(const cIrradiance& other, const t4Vector& colour, float scale)
+void cIrradiance::AddScaled(const cIrradiance& other, const t4Vector& colour, float scale)
 {
     float w = scale * colour.x;
     float x = scale * colour.y;
@@ -135,9 +135,9 @@ void cIrradiance::func_00389620(const cIrradiance& other, float scale)
 }
 #endif
 
-INCLUDE_ASM("render/irradiance", func_00389660__11cIrradianceRC8t4Vector);
+INCLUDE_ASM("render/irradiance", Tint__11cIrradianceRC8t4Vector);
 #ifdef SKIP_ASM
-void cIrradiance::func_00389660(const t4Vector& colour)
+void cIrradiance::Tint(const t4Vector& colour)
 {
     for (int i = 0; i < 10; i++) {
         Row(i).x *= colour.y;
@@ -148,9 +148,9 @@ void cIrradiance::func_00389660(const t4Vector& colour)
 }
 #endif
 
-INCLUDE_ASM("render/irradiance", func_003896C0__11cIrradianceRC8t4Vectorf);
+INCLUDE_ASM("render/irradiance", Scale__11cIrradianceRC8t4Vectorf);
 #ifdef SKIP_ASM
-void cIrradiance::func_003896C0(const t4Vector& colour, float scale)
+void cIrradiance::Scale(const t4Vector& colour, float scale)
 {
     for (int i = 0; i < 10; i++) {
         Row(i).x = Row(i).x * scale * colour.y;
@@ -196,11 +196,11 @@ cIrradiance& cIrradiance::operator*(float scale)
 }
 #endif
 
-INCLUDE_ASM("render/irradiance", func_00389840__11cIrradianceRC8t3Matrixii);
+INCLUDE_ASM("render/irradiance", Rotate__11cIrradianceRC8t3Matrixii);
 #ifdef SKIP_ASM
 // Rotates the lighting of channels first to last by rotation. Rows 7 to 9 are the linear terms, a vector;
 // rows 1 to 6 are the quadratic form (the three squares, then the three cross terms).
-void cIrradiance::func_00389840(const t3Matrix& rotation, int first, int last)
+void cIrradiance::Rotate(const t3Matrix& rotation, int first, int last)
 {
     float m00 = rotation[0][0];
     float m01 = rotation[0][1];
@@ -247,7 +247,7 @@ void cIrradiance::func_00389C38(const t4Vector* pos)
 {
     Clear();
     if (cIrradianceDataBase::TheDataBase.mNumItem > 0) {
-        func_00389590(cIrradianceDataBase::TheDataBase.Get(cIrradianceDataBase::mDefaultId), kv4White, 1.0f);
+        AddScaled(cIrradianceDataBase::TheDataBase.Get(cIrradianceDataBase::mDefaultId), kv4White, 1.0f);
     }
     if (pos) {
         func_00389CB8(pos, 1.0f);
@@ -305,15 +305,15 @@ void cIrradiance::func_00389CB8(const t4Vector* pos, float scale)
                              1.0f);
     t4Matrix basis = frame * axisSwap;
     t3Matrix rotation = basis.as3Matrix();
-    lobe.func_00389840(rotation, 3, 3);
+    lobe.Rotate(rotation, 3, 3);
     func_00389620(lobe, scale * 0.75000656f);
 }
 #endif
 
-INCLUDE_ASM("render/irradiance", func_0038A530__FRC8t3VectorR8t4VectorPC12tLightRecordPfN23);
+INCLUDE_ASM("render/irradiance", getSpotLightDir__FRC8t3VectorR8t4VectorPC12tLightRecordPfN23);
 #ifdef SKIP_ASM
 // Also gives how much the light faces pos (minus the cosine with its direction).
-bool func_0038A530(const t3Vector& pos, t4Vector& dir, const tLightRecord* light, float* dist, float* invDist,
+bool getSpotLightDir(const t3Vector& pos, t4Vector& dir, const tLightRecord* light, float* dist, float* invDist,
                    float* facing)
 {
     float len, inv;
@@ -345,9 +345,9 @@ bool func_0038A530(const t3Vector& pos, t4Vector& dir, const tLightRecord* light
 }
 #endif
 
-INCLUDE_ASM("render/irradiance", func_0038A618__FRC8t3VectorR8t4VectorPC12tLightRecordPfT3);
+INCLUDE_ASM("render/irradiance", getPointLightDir__FRC8t3VectorR8t4VectorPC12tLightRecordPfT3);
 #ifdef SKIP_ASM
-bool func_0038A618(const t3Vector& pos, t4Vector& dir, const tLightRecord* light, float* dist, float* invDist)
+bool getPointLightDir(const t3Vector& pos, t4Vector& dir, const tLightRecord* light, float* dist, float* invDist)
 {
     float dx = light->m_fvWorldPos.x - pos.x;
     float dy = light->m_fvWorldPos.y - pos.y;
@@ -372,11 +372,11 @@ bool func_0038A618(const t3Vector& pos, t4Vector& dir, const tLightRecord* light
 }
 #endif
 
-INCLUDE_ASM("render/irradiance", func_0038A6A8__11cIrradianceRC8t4VectorPC12tLightRecord);
+INCLUDE_ASM("render/irradiance", AddLight__11cIrradianceRC8t4VectorPC12tLightRecord);
 #ifdef SKIP_ASM
 // Adds a spot or point light as seen from position: its falloff (cWorldLightMan::GetIntensity's, without the RGB
 // intensity) clamped to [0, 5] scales the light's colour, added from the light's direction.
-void cIrradiance::func_0038A6A8(const t4Vector& position, const tLightRecord* light)
+void cIrradiance::AddLight(const t4Vector& position, const tLightRecord* light)
 {
     t4Vector dir;
     float intensity;
@@ -388,7 +388,7 @@ void cIrradiance::func_0038A6A8(const t4Vector& position, const tLightRecord* li
     case eNEWLight_Directional:
         break;
     case eNEWLight_Spot:
-        if (func_0038A530(reinterpret_cast<const t3Vector&>(position), dir, light, &distance, &invDistance, &cosAngle)) {
+        if (getSpotLightDir(reinterpret_cast<const t3Vector&>(position), dir, light, &distance, &invDistance, &cosAngle)) {
             if (cosAngle >= light->Unknown60) {
                 distanceScale = cGraphicsMan::adjustDistanceIntensity(light->m_fMaxDistance, distance);
                 intensity = cGraphicsMan::getIntensityInv(invDistance, light->m_cDecayRate) *
@@ -400,17 +400,17 @@ void cIrradiance::func_0038A6A8(const t4Vector& position, const tLightRecord* li
                     intensity *= (cosAngle - light->Unknown60) / (light->Unknown5C - light->Unknown60);
                 }
                 intensity = bracket(0.0f, intensity, 5.0f);
-                func_00389520(dir, light->m_fvColor * intensity);
+                AddDirectional(dir, light->m_fvColor * intensity);
             }
         }
         break;
     case eNEWLight_Point:
-        if (func_0038A618(reinterpret_cast<const t3Vector&>(position), dir, light, &distance, &invDistance)) {
+        if (getPointLightDir(reinterpret_cast<const t3Vector&>(position), dir, light, &distance, &invDistance)) {
             float scale = cGraphicsMan::adjustDistanceIntensity(light->m_fMaxDistance, distance);
             float amount = cGraphicsMan::getIntensityInv(invDistance, light->m_cDecayRate);
             intensity = amount * light->m_fIntensity * scale;
             intensity = bracket(0.0f, intensity, 5.0f);
-            func_00389520(dir, light->m_fvColor * intensity);
+            AddDirectional(dir, light->m_fvColor * intensity);
         }
         break;
     case eNEWLight_Ambient:
@@ -430,9 +430,9 @@ cIrradiance& cIrradianceDataBase::Get(int id)
 }
 #endif
 
-INCLUDE_ASM("render/irradiance", func_0038AC20__19cIrradianceDataBasePCc);
+INCLUDE_ASM("render/irradiance", Get__19cIrradianceDataBasePCc);
 #ifdef SKIP_ASM
-cIrradiance& cIrradianceDataBase::func_0038AC20(const char* name)
+cIrradiance& cIrradianceDataBase::Get(const char* name)
 {
     return Get(GetIDByName(name));
 }

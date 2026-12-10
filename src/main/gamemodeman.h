@@ -261,7 +261,7 @@ public:
 };
 
 // Shuffles an array of ints with GMrand.
-void func_0023C770(int* values, int count);
+void mixArray(int* values, int count);
 
 
 // Out-of-line copies in inline/game_244240 (#pragma implementation).

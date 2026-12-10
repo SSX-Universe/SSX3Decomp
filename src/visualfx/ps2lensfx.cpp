@@ -94,11 +94,11 @@ bool cPS2LensFxMan::sampleZBuffer(cLightHalo& halo, float& depth)
     }
     *GS_CSR = 2;
     sceGsSyncPath(0, 0);
-    func_00371940(Unknown64A0, 2, 6);
+    sendGifDma(Unknown64A0, 2, 6);
     while (!(*GS_CSR & 2)) {
     }
     *GS_CSR = 2;
-    func_00371940(Unknown64C0, 5, 6);
+    sendGifDma(Unknown64C0, 5, 6);
     *VIF1_STAT = 0x800000;
     *GS_BUSDIR = 1;
     *D1_MADR = reinterpret_cast<unsigned int>(Unknown6510);

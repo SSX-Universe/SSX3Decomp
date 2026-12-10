@@ -33,7 +33,7 @@ void cPS2FogParticleMan::platformrender()
             n = left;
         }
         unsigned long* packet =
-            reinterpret_cast<unsigned long*>(D_004A4474->func_0038F460(reinterpret_cast<char*>(buffer), -1, 0));
+            reinterpret_cast<unsigned long*>(D_004A4474->GetBuffer(reinterpret_cast<char*>(buffer), -1, 0));
         int odd;
         int qwc;
         float st0[2];
@@ -80,7 +80,7 @@ void cPS2FogParticleMan::platformrender()
             *packet++ = 0;
         }
         unsigned long* end =
-            reinterpret_cast<unsigned long*>(D_004A4474->func_0038F668(reinterpret_cast<char*>(packet), 4));
+            reinterpret_cast<unsigned long*>(D_004A4474->FlushTo(reinterpret_cast<char*>(packet), 4));
         // AddDMAToWorld, with VifPtr set past the end directly.
         cPS2DeferManager* deferMan = graphics->mpDeferMan;
         sDrawState* drawState = graphics->m_pCurrentDrawState;

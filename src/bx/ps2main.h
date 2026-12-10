@@ -13,19 +13,19 @@ void systemInit();
 struct tUnknownIopLoader {
     // Loads name with args (argLength bytes, NUL-separated); retries on failure when retry is set.
     // Returns the module's result, negative on failure.
-    int func_00319718(const char* name, int retry, int argLength, const char* args);
+    int loadModule(const char* name, int retry, int argLength, const char* args); // descriptive name
     // Writes the modules folder ("cdrom0:\\DATA\\MODULES\\") into path (unnamed; doesn't use this).
-    void func_00319660(char* path);
+    void getModuleFolder(char* path); // descriptive name
     // Builds a module's full path (unnamed).
-    void func_00319690(char* path, const char* name);
+    void getModulePath(char* path, const char* name); // descriptive name
     // Resets the IOP side (heap, CD and file system) and loads the modules func_00319820 knows (unnamed).
-    void func_00319610();
+    void init(); // descriptive name
     // Stops and unloads the module with this id (unnamed; doesn't use this).
-    void func_00319790(int moduleId);
+    void unloadModule(int moduleId); // descriptive name
     // Loads one more module (its name is at 0x0048D9E8).
-    void func_003197D0();
-    // Shuts down the multi-thread SIF RPC (the counterpart of func_003197D0's MSIFRPC.IRX; no caller found).
-    void func_00319800();
+    void loadMsifRpc(); // descriptive name
+    // Shuts down the multi-thread SIF RPC (the counterpart of loadMsifRpc's MSIFRPC.IRX; no caller found).
+    void exitMsifRpc(); // descriptive name
     // Starts a module looked up by name, behind a semaphore (doesn't use this).
     void func_00319930();
 };
@@ -35,9 +35,9 @@ extern tUnknownIopLoader* D_004A3E94;
 // Save area for the VU0 registers (placeholder name). Size 0x210.
 struct tUnknownVu0State {
     // Saves the VU0 registers.
-    void func_0031A308();
+    void save(); // descriptive name
     // Restores them.
-    void func_0031A3C0();
+    void restore(); // descriptive name
 
     char Unknown000[0x210];
 };

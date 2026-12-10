@@ -692,7 +692,7 @@ void cGame::exit(bool restart)
         cGameComm::mGameComm->gameExit();
     }
     if (D_004A33F4) {
-        func_00266DF8(D_004A33F4);
+        voipStop(D_004A33F4);
     }
     if (restart) {
         SSXApp->setNextModule(new ("PreGameLoadScreen", 0x100, 0) cPreGameLoadScreen);
@@ -1250,10 +1250,10 @@ void cGame::setPreloadState(int iNextState)
 }
 #endif
 
-INCLUDE_ASM("main/game", func_00231280__5cGame);
+INCLUDE_ASM("main/game", cancelPreloadingState__5cGame);
 #ifdef SKIP_ASM
 // Unnamed (not in the PSP build): drops a pending preload and cancels the one in progress.
-void cGame::func_00231280()
+void cGame::cancelPreloadingState()
 {
     if (mPendingPreloadStateID != 0) {
         mPendingPreloadStateID = 0;

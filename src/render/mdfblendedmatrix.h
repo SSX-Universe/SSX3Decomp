@@ -19,7 +19,7 @@ struct tMdfBlendedMatrix {
 
 // Whether two blended matrices use the same bones with weights within the tolerances (unnamed; see
 // docs/unnamed_symbols.md).
-bool func_00369A78(const tMdfBlendedMatrix* a, const tMdfBlendedMatrix* b, int tolerance0, int tolerance1,
+bool isSameBlendedMatrix(const tMdfBlendedMatrix* a, const tMdfBlendedMatrix* b, int tolerance0, int tolerance1,
                    int tolerance2);
 
 #endif /* RENDER_MDFBLENDEDMATRIX_H */

@@ -379,37 +379,37 @@ void cFERider::render()
         }
         switch (lighting) {
         case 0:
-            irradiance.func_00389590(cIrradianceDataBase::TheDataBase.func_0038AC20("moby"), cIrradiance::kv4White, 1.0f);
+            irradiance.AddScaled(cIrradianceDataBase::TheDataBase.Get("moby"), cIrradiance::kv4White, 1.0f);
             break;
         case 1:
-            irradiance.func_00389590(cIrradianceDataBase::TheDataBase.func_0038AC20("kaori"), cIrradiance::kv4White, 1.0f);
+            irradiance.AddScaled(cIrradianceDataBase::TheDataBase.Get("kaori"), cIrradiance::kv4White, 1.0f);
             break;
         case 2:
-            irradiance.func_00389590(cIrradianceDataBase::TheDataBase.func_0038AC20("allegra"), cIrradiance::kv4White, 1.0f);
+            irradiance.AddScaled(cIrradianceDataBase::TheDataBase.Get("allegra"), cIrradiance::kv4White, 1.0f);
             break;
         case 3:
-            irradiance.func_00389590(cIrradianceDataBase::TheDataBase.func_0038AC20("mac"), cIrradiance::kv4White, 1.0f);
+            irradiance.AddScaled(cIrradianceDataBase::TheDataBase.Get("mac"), cIrradiance::kv4White, 1.0f);
             break;
         case 4:
-            irradiance.func_00389590(cIrradianceDataBase::TheDataBase.func_0038AC20("zoe"), cIrradiance::kv4White, 1.0f);
+            irradiance.AddScaled(cIrradianceDataBase::TheDataBase.Get("zoe"), cIrradiance::kv4White, 1.0f);
             break;
         case 5:
-            irradiance.func_00389590(cIrradianceDataBase::TheDataBase.func_0038AC20("griff"), cIrradiance::kv4White, 1.0f);
+            irradiance.AddScaled(cIrradianceDataBase::TheDataBase.Get("griff"), cIrradiance::kv4White, 1.0f);
             break;
         case 6:
-            irradiance.func_00389590(cIrradianceDataBase::TheDataBase.func_0038AC20("elise"), cIrradiance::kv4White, 1.0f);
+            irradiance.AddScaled(cIrradianceDataBase::TheDataBase.Get("elise"), cIrradiance::kv4White, 1.0f);
             break;
         case 7:
-            irradiance.func_00389590(cIrradianceDataBase::TheDataBase.func_0038AC20("nate"), cIrradiance::kv4White, 1.0f);
+            irradiance.AddScaled(cIrradianceDataBase::TheDataBase.Get("nate"), cIrradiance::kv4White, 1.0f);
             break;
         case 8:
-            irradiance.func_00389590(cIrradianceDataBase::TheDataBase.func_0038AC20("psymon"), cIrradiance::kv4White, 1.0f);
+            irradiance.AddScaled(cIrradianceDataBase::TheDataBase.Get("psymon"), cIrradiance::kv4White, 1.0f);
             break;
         case 9:
-            irradiance.func_00389590(cIrradianceDataBase::TheDataBase.func_0038AC20("viggo"), cIrradiance::kv4White, 1.0f);
+            irradiance.AddScaled(cIrradianceDataBase::TheDataBase.Get("viggo"), cIrradiance::kv4White, 1.0f);
             break;
         default:
-            irradiance.func_00389590(cIrradianceDataBase::TheDataBase.func_0038AC20("fe_map"), cIrradiance::kv4White,
+            irradiance.AddScaled(cIrradianceDataBase::TheDataBase.Get("fe_map"), cIrradiance::kv4White,
                                      1.0f);
             break;
         }
@@ -615,7 +615,7 @@ void cFERider::updateAnimModelParts()
     cBEProfileLib* career = equipment->getCareer(mProfileIndex, mCharID);
     tBEProfileSlot* item = career->Unknown290;
     int count = career->Unknown28C;
-    mpAnimModel->func_0030EB60();
+    mpAnimModel->disableAllParts();
     for (int i = 0; i < count; i++, item++) {
         if (item->isEquipped()) {
             tUnknownCharBolt* bolt = db->getBolt(mCharID, item->Unknown0);

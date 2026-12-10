@@ -1,11 +1,11 @@
 #include "common.h"
 
-INCLUDE_ASM("_Unknown/func_00371D10", func_00371D10__FPvT0ii);
+INCLUDE_ASM("_Unknown/func_00371D10", dmaToScratchpad__FPvT0ii);
 #ifdef SKIP_ASM
 // Copies qwc quadwords from main memory at madr to the scratchpad offset sadr with the toSPR DMA channel (D9).
 // flags & 4 waits for the channel to be idle first, flags & 2 waits for the transfer to finish. Devvy:
 // dma_copyToScratchpad.
-void func_00371D10(void* madr, void* sadr, int qwc, int flags)
+void dmaToScratchpad(void* madr, void* sadr, int qwc, int flags)
 {
     if (flags & 4) {
         while (*(volatile unsigned int*)0x1000D400 & 0x100) {

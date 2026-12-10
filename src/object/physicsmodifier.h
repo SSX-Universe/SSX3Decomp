@@ -19,7 +19,7 @@ public:
     virtual void update();
     virtual void signal(int signal, float value);
     virtual bool isActive() const;
-    virtual int getType() const;
+    virtual int getPhysicsType() const;
     virtual void writeToReplayFrame(class cBxReplayFrame* frame);
 
     /* 0x0 */ bool Active;
@@ -80,7 +80,7 @@ public:
     virtual void update();
     virtual void signal(int signal, float value);
     virtual void writeToReplayFrame(class cBxReplayFrame* frame);
-    int getType() const { return 1; }
+    int getPhysicsType() const { return 1; }
     // Slots 7-10, in the PSP order.
     virtual void applyBoost(cBeing* being);
     virtual void applyDrag(cBeing* being);

@@ -12,7 +12,7 @@ class cPS2TexMan;
 class cPS2DeferManager;
 struct tLightRecord;
 
-// Node of a singly linked list of objects owned by the list (func_003865D8 pushes one, func_003865E8 deletes every
+// Node of a singly linked list of objects owned by the list (addGarbageNode pushes one, purgeGarbageNodes deletes every
 // one through its virtual destructor). Like the PSP cGarbageMan::Trash/Purge, but the list is passed in.
 struct tUnknownGarbageNodeBase {
     /* 0x00 */ int Unknown00;
@@ -28,8 +28,8 @@ public:
     /* 0x08 */ tUnknownGarbageNode* mNext;
 };
 
-void func_003865D8(tUnknownGarbageNode* node, tUnknownGarbageNode** head);
-void func_003865E8(tUnknownGarbageNode* node);
+void addGarbageNode(tUnknownGarbageNode* node, tUnknownGarbageNode** head);
+void purgeGarbageNodes(tUnknownGarbageNode* node);
 
 // One strip for func_00386D10/func_00386DD0 (no source name). Size 0x14.
 struct tBxVertex;
@@ -57,7 +57,7 @@ struct tDisplayMode {
 };
 
 // Four halfwords set from the viewport window (no source name): func_00376938 fits the window to the screen,
-// and cPS2DeferManager::func_00364B88 finds or adds them in its table.
+// and cPS2DeferManager::SetScissor finds or adds them in its table.
 struct tUnknownScissor {
     /* 0x0 */ unsigned short X;
     /* 0x2 */ unsigned short Y;
@@ -387,7 +387,7 @@ public:
                        unsigned int zFormat, short resetMode, short interlace, short fieldMode, bool dtv);
     void loadexecpurge(); // removes the GS and DMA interrupt handlers (slot 119)
     void InitCharModelPart(tMdfModelHeader* header, int part, tMdfBlendedMatrix* table, const t4Matrix* matrices);
-    void func_0037CBC8(int textureId, int value); // passes both on to the texture manager's func_003691B0
+    void func_0037CBC8(int textureId, int value); // passes both on to the texture manager's SetTextureFunction
     void UpdateFullScreenEffects(int index); // slot 115: resets entry index of three tables (each in its own _Unknown unit)
     void RenderFullScreenEffects(int index); // slot 116: saves Unknown6AF0 and the scissor as entry index
     void func_0036ABA0(int index); // Unknown6C64[index]: defaults and cDepthFog::m_Colour
@@ -472,7 +472,7 @@ public:
     /* 0x5A08 */ char* Unknown5A08; // the packet buffers' allocation (Init; VifPtr and VifBuff are it aligned to 0x80)
     /* 0x5A0C */ char* Unknown5A0C; // two 0xCCC80-byte packet buffers, one per frame (DrawFrame swaps them)
     /* 0x5A10 */ int Unknown5A10;   // which packet buffer this frame writes
-    /* 0x5A14 */ char* GifPtr; // where the next texture upload is written (cPS2DeferManager::func_00363490)
+    /* 0x5A14 */ char* GifPtr; // where the next texture upload is written (cPS2DeferManager::BuildChain)
     /* 0x5A18 */ char* GifBuff; // the start of this frame's upload buffer
     /* 0x5A1C */ char* Unknown5A1C; // the upload buffers' allocation (Init)
     /* 0x5A20 */ char* Unknown5A20; // two 0x26600-byte texture upload buffers
@@ -512,9 +512,9 @@ public:
     // The frame handed to the interrupt handlers by DrawFrame.
     /* 0x5AA4 */ volatile int Unknown5AA4;   // its packet buffer index (read by the interrupt handlers)
     /* 0x5AA8 */ unsigned long* Unknown5AA8; // its packet chain start
-    /* 0x5AAC */ unsigned int Unknown5AAC;   // the chain head func_00363490 returns
+    /* 0x5AAC */ unsigned int Unknown5AAC;   // the chain head BuildChain returns
     /* 0x5AB0 */ char* Unknown5AB0;          // its upload buffer start
-    /* 0x5AB4 */ char* Unknown5AB4;          // the upload head func_00363490 returns
+    /* 0x5AB4 */ char* Unknown5AB4;          // the upload head BuildChain returns
     /* 0x5AB8 */ int Unknown5AB8; // GS interrupts to wait for while Unknown5A8C is 4
     /* 0x5ABC */ int Unknown5ABC; // GS interrupts counted so far
     /* 0x5AC0 */ int IntcHandlerId; // the GS interrupt handler
@@ -586,9 +586,9 @@ public:
     cLineBuilder(unsigned long*& packet);
     ~cLineBuilder(); // closes the packet and queues it with the current draw state
     // Unnamed; see docs/unnamed_symbols.md.
-    void func_00384DC0();                                                     // closes the open strip
-    void func_00384FD0(const tUnknownLineVertex& vertex, const t4Vector& pos); // adds a vertex
-    void func_003850A8(const tUnknownLineVertex& vertex, const t4Vector& pos); // starts a strip
+    void CloseStrip();                                                     // closes the open strip
+    void AddVertex(const tUnknownLineVertex& vertex, const t4Vector& pos); // adds a vertex
+    void BeginStrip(const tUnknownLineVertex& vertex, const t4Vector& pos); // starts a strip
 
     /* 0x00 */ unsigned long** mppPacket;
     /* 0x04 */ unsigned long* mpUncached; // the packet pointer in the uncached-accelerated segment
@@ -601,9 +601,9 @@ public:
 int func_003825C0(int cause, void* arg, void* addr);
 int func_00382650(int channel, void* arg, void* addr);
 // The direction and distance from pos to a light, if pos is within the light's range (no source names).
-bool func_0038A530(const t3Vector& pos, t4Vector& dir, const tLightRecord* light, float* dist, float* invDist,
+bool getSpotLightDir(const t3Vector& pos, t4Vector& dir, const tLightRecord* light, float* dist, float* invDist,
                    float* facing);
-bool func_0038A618(const t3Vector& pos, t4Vector& dir, const tLightRecord* light, float* dist, float* invDist);
+bool getPointLightDir(const t3Vector& pos, t4Vector& dir, const tLightRecord* light, float* dist, float* invDist);
 // Packet pieces for cPS2GraphicsMan::func_0037E120 (no source names).
 void func_0037E040(const t4Matrix& matrix, unsigned long*& packet);
 void func_0037E098(const t4Vector* data, const t4Vector& unused, const t4Vector* rows,

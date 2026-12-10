@@ -55,7 +55,7 @@ INCLUDE_ASM("inline/fefullkeyboard_1DE288", getReferEventsToParent__C14cKeyboard
 
 INCLUDE_ASM("inline/fefullkeyboard_1DE288", setCallParentsUpdate__14cKeyboardPopupb);
 
-INCLUDE_ASM("inline/fefullkeyboard_1DE288", getAcceptText__C14cKeyboardPopup);
+INCLUDE_ASM("inline/fefullkeyboard_1DE288", isAcceptText__C14cKeyboardPopup);
 
 INCLUDE_ASM("inline/fefullkeyboard_1DE288", cursorRight__14cKeyboardPopup);
 

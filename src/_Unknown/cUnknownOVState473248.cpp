@@ -82,8 +82,8 @@ INCLUDE_ASM("_Unknown/cUnknownOVState473248", onGainTransition__21cUnknownOVStat
 bool cUnknownOVState473248::onGainTransition(bool firstTime)
 {
     if (firstTime) {
-        if (cGameComm::mGameComm->readPacket(mszChatText, 0x41)) {
-            func_00210BD8(mszChatText, false);
+        if (cGameComm::mGameComm->getQueuedChat(mszChatText, 0x41)) {
+            addChatLine(mszChatText, false);
         } else {
             func_00210F40(0, "", "", false, 0, 0x3D);
         }
@@ -92,10 +92,10 @@ bool cUnknownOVState473248::onGainTransition(bool firstTime)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/cUnknownOVState473248", func_00210BD8__21cUnknownOVState473248PCcb);
+INCLUDE_ASM("_Unknown/cUnknownOVState473248", addChatLine__21cUnknownOVState473248PCcb);
 #ifdef SKIP_ASM
 // Adds a chat line, prefixed with this player's name (local) or the other player's.
-void cUnknownOVState473248::func_00210BD8(const char* text, bool local)
+void cUnknownOVState473248::addChatLine(const char* text, bool local)
 {
     cUITextScroll* chat = static_cast<cUITextScroll*>(
         mpScreen->getObjectByHashName(GetHashValue32("textScrollChat")));
@@ -130,13 +130,13 @@ void cUnknownOVState473248::onUpdate()
     if (comm) {
         bool closed = comm->mPauseTimeout == 0 || comm->mOverlayTimeout == 0;
         if (closed) {
-            getEngine()->getStateStack()->func_0039F698();
+            getEngine()->getStateStack()->popToState();
             setMode(cUIState::kLOSEFOCUS);
             setPendingDelete(true);
         }
     }
-    if (mpScreen && cGameComm::mGameComm->readPacket(mszChatText, 0x41)) {
-        func_00210BD8(mszChatText, false);
+    if (mpScreen && cGameComm::mGameComm->getQueuedChat(mszChatText, 0x41)) {
+        addChatLine(mszChatText, false);
     }
 }
 #endif
@@ -176,13 +176,13 @@ void cUnknownOVState473248::onWidgetEvent(cUIThing* widget, unsigned int event)
         }
         break;
     case cUIState::kONKEYBOARDEND: {
-        if (cGameComm::mGameComm->readPacket(mszChatText, 0x41)) {
-            func_00210BD8(mszChatText, false);
+        if (cGameComm::mGameComm->getQueuedChat(mszChatText, 0x41)) {
+            addChatLine(mszChatText, false);
         }
         const char* text = mpKeyboard->mszEditString;
         if (strlen(text)) {
             cGameComm::mGameComm->sendChat(text);
-            func_00210BD8(text, true);
+            addChatLine(text, true);
         }
         break;
     }

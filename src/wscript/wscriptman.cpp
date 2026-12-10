@@ -405,10 +405,10 @@ void cWScriptMan::remProcess(unsigned int processId)
 }
 #endif
 
-INCLUDE_ASM("wscript/wscriptman", func_003096F0__11cWScriptManP15cWScriptProcess);
+INCLUDE_ASM("wscript/wscriptman", removeProcess__11cWScriptManP15cWScriptProcess);
 #ifdef SKIP_ASM
 // Unlinks the process from whichever list holds it.
-void cWScriptMan::func_003096F0(cWScriptProcess* process)
+void cWScriptMan::removeProcess(cWScriptProcess* process)
 {
     if (!ActiveList.removeProcess(process)) {
         if (!IdleList.removeProcess(process)) {
@@ -829,10 +829,10 @@ void cWScriptMan::doOnExpireScript(tInstanceRecord* instance)
 }
 #endif
 
-INCLUDE_ASM("wscript/wscriptman", func_0030A610__11cWScriptManP15tInstanceRecord);
+INCLUDE_ASM("wscript/wscriptman", doOnInitScript__11cWScriptManP15tInstanceRecord);
 #ifdef SKIP_ASM
 // Runs the instance's script of header type 0.
-void cWScriptMan::func_0030A610(tInstanceRecord* instance)
+void cWScriptMan::doOnInitScript(tInstanceRecord* instance)
 {
     Inst = instance;
     tResourceID scriptId = World->getWScriptHeaderId(instance, 0);
@@ -843,9 +843,9 @@ void cWScriptMan::func_0030A610(tInstanceRecord* instance)
 }
 #endif
 
-INCLUDE_ASM("wscript/wscriptman", func_0030A660__11cWScriptManP15tInstanceRecord);
+INCLUDE_ASM("wscript/wscriptman", hasOnFrameUpdateScript__11cWScriptManP15tInstanceRecord);
 #ifdef SKIP_ASM
-bool cWScriptMan::func_0030A660(tInstanceRecord* instance)
+bool cWScriptMan::hasOnFrameUpdateScript(tInstanceRecord* instance)
 {
     return World->getWScriptHeaderId(instance, 5) != tResourceID::Invalid();
 }
@@ -1390,9 +1390,9 @@ bool cProcessList::findProcess(cWScriptProcess* process) const
 }
 #endif
 
-INCLUDE_ASM("wscript/wscriptman", func_0030B458__11cWScriptManUi);
+INCLUDE_ASM("wscript/wscriptman", findMission__11cWScriptManUi);
 #ifdef SKIP_ASM
-cWScriptMission* cWScriptMan::func_0030B458(unsigned int processId)
+cWScriptMission* cWScriptMan::findMission(unsigned int processId)
 {
     cWScriptMission* mission;
     if ((mission = ActiveList.findMission(processId)) != 0) {
@@ -1472,10 +1472,10 @@ void cWScriptMan::startLocalMission()
 }
 #endif
 
-INCLUDE_ASM("wscript/wscriptman", func_0030B590__11cWScriptMan);
+INCLUDE_ASM("wscript/wscriptman", previewLocalMission__11cWScriptMan);
 #ifdef SKIP_ASM
 // Starts the current local mission's playback, if there is one for it.
-bool cWScriptMan::func_0030B590()
+bool cWScriptMan::previewLocalMission()
 {
     SSXApp->getGame()->getPlaybackMan()->stop();
     SSXApp->getGame()->getReplay()->reset();
@@ -1488,9 +1488,9 @@ bool cWScriptMan::func_0030B590()
 }
 #endif
 
-INCLUDE_ASM("wscript/wscriptman", func_0030B608__11cWScriptMan);
+INCLUDE_ASM("wscript/wscriptman", cancelPreviewLocalMission__11cWScriptMan);
 #ifdef SKIP_ASM
-void cWScriptMan::func_0030B608()
+void cWScriptMan::cancelPreviewLocalMission()
 {
     SSXApp->getGame()->getPlaybackMan()->stop();
     SSXApp->getGame()->getPlaybackMan()->reset();

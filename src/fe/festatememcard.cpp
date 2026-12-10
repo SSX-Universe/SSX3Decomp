@@ -44,9 +44,9 @@ cFEStateMemCard::cFEStateMemCard(cUIEngine* engine) : cFEMemCard(engine, 2)
     mMissingSavedFileTypeFlags = -1;
     mCard1MissingSavedFileTypeFlags = -1;
     cMCOverlayManager* manager = SSXApp->getMCManager();
-    manager->func_00244858(true);
-    manager->func_00244848(true);
-    manager->func_00244840(true);
+    manager->RetryToInit(true);
+    manager->PollForNoCard(true);
+    manager->PollForUnformatted(true);
     manager->callbackLoadReady = callbackLoadReady;
     manager->callbackFileNotFound = callbackFileNotFound;
     manager->callbackFileChecked = callbackFileChecked;
@@ -56,7 +56,7 @@ cFEStateMemCard::cFEStateMemCard(cUIEngine* engine) : cFEMemCard(engine, 2)
     manager->callbackConfirmNoCards = showNoCardAtStart;
     manager->callbackAcknowledgeCardStatusChange = callbackAcknowledgeCardStatusChange;
     manager->callbackConfirmNoFreeBlocks = callbackConfirmNoFreeBlocks;
-    manager->func_00244850(false);
+    manager->ShowCardChangeNotify(false);
     manager->PollForFullCard(false);
 }
 #endif
@@ -175,7 +175,7 @@ void cFEStateMemCard::callbackLoadReady()
         bool noSpace = false;
         cBE::getBE()->getInterface(kInt_Save);
         int filesNeeded = 0;
-        int freeSpace = manager->func_002419D8(manager->mSelectedDevice);
+        int freeSpace = manager->GetFreeSpace(manager->mSelectedDevice);
         mInstance->mTotalSpaceRequired = 0;
         if (mInstance->mMissingSavedFileTypeFlags & 1) {
             filesNeeded = 1;
@@ -304,7 +304,7 @@ void cFEStateMemCard::updateDone()
 {
     if (!mIsDone) {
         cMCOverlayManager* manager = SSXApp->getMCManager();
-        if (!manager->func_00244790()) {
+        if (!manager->isCardStatusErrorUnacknowledged()) {
             if (mStage == 4 && !(mCard1MissingSavedFileTypeFlags & 1)) {
                 manager->ReturnToDevSelectScreen();
                 startProfileRead();
@@ -403,7 +403,7 @@ void cFEStateMemCard::startProfileRead()
     unsigned short format[8];
     manager->getFileName(kMCFileType_Profile, fileName, 20);
     strcpy(format, "%s-%s*");
-    func_00241AA0(deviceName, 16);
+    getProductCode(deviceName, 16);
     sprintf(mInstance->mFileName, format, deviceName, fileName);
     mInstance->SetLoadPressed(true);
     mInstance->mIsProcessing = true;

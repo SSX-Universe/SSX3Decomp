@@ -75,13 +75,13 @@ void cWorldLightMan::purgeLightCache()
 }
 #endif
 
-INCLUDE_ASM("visualfx/worldlightman", func_002F5400__14cWorldLightManP15tInstanceRecordb);
+INCLUDE_ASM("visualfx/worldlightman", getRealTimeLights__14cWorldLightManP15tInstanceRecordb);
 #ifdef SKIP_ASM
 // Finds or makes the instance's light cache entry; when it is new or has moved, refreshes its overlap node (a
 // 1000-unit box around it) and its irradiance (the custom one, or the world painter's object or light irradiance at
 // its position, resolving each name to an ID once), then adds the nearby lights. The name resolution is
 // cRenderStateMan::resolveIrradianceName, inlined.
-cIrradiance* cWorldLightMan::func_002F5400(tInstanceRecord* instance, bool refresh)
+cIrradiance* cWorldLightMan::getRealTimeLights(tInstanceRecord* instance, bool refresh)
 {
     bool found = false;
     int hash = (instance->m_RID.m_ID >> 8) & 0x1F;
@@ -267,7 +267,7 @@ void cWorldLightMan::func_002F5AF0(const t4Vector& position, cOverlapList* overl
     IntersectLights(position, overlapList, lights, maxLights);
     for (int i = 0; i < maxLights; i++) {
         if (lights[i] != 0) {
-            irradiance->func_0038A6A8(position, lights[i]);
+            irradiance->AddLight(position, lights[i]);
         }
     }
 }

@@ -32,9 +32,9 @@ bool cPhysicsModifier::isActive() const
 }
 #endif
 
-INCLUDE_ASM("object/physicsmodifier", getType__C16cPhysicsModifier);
+INCLUDE_ASM("object/physicsmodifier", getPhysicsType__C16cPhysicsModifier);
 #ifdef SKIP_ASM
-int cPhysicsModifier::getType() const
+int cPhysicsModifier::getPhysicsType() const
 {
     return 0;
 }

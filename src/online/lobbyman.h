@@ -52,22 +52,22 @@ public:
 
     // Members found by their callers passing the instance or their own this (argument types provisional, from
     // the registers read).
-    void func_00261530();
-    void func_002610D0(); // unnamed; onrosterupdate calls it when the first roster has arrived
+    void destroyBuddyApi(); // descriptive name
+    void addMessageSenders(); // unnamed; onrosterupdate calls it when the first roster has arrived
     int func_002628C0(int kind); // unnamed; kind (0 to 3) when the buddy API exists, otherwise -1
     // Unnamed: stores a received message (sender, text, time text).
-    void func_00261CD0(const char* sender, const char* text, const char* time);
-    int func_00262A08(const char* name); // unnamed; onReceiveMessage compares the result with 31
-    int func_00262950(int index);        // unnamed; func_00262A08 for the buddy at index
-    void func_00261070();
-    void func_00261490();
+    void addMessage(const char* sender, const char* text, const char* time); // descriptive name
+    int getMessageCount(const char* name); // unnamed; onReceiveMessage compares the result with 31
+    int getMessageCount(int index);        // unnamed; getMessageCount for the buddy at index
+    void purgeMessages(); // descriptive name
+    void update(); // descriptive name
     // The challenge received from the named player, or null.
-    cChallenger* func_00263270(const char* player);
+    cChallenger* getChallenger(const char* player); // descriptive name
     int func_002633C8(const char* name);  // func_00263338 of the buddy with this name
     bool func_00263490(const char* name); // func_002633F8 of the buddy with this name
     bool func_unknownIsConnecting() const { return UnknownD8 == 1; } // inline in retail; no name known
-    // The constructor is inline in func_00260F80; the destructor is out of line at 0x2689B8.
-    ~BuddyMan(); // defined in inline/lobbyman_268890 (BuddyMan::func_00261008 calls it out of line)
+    // The constructor is inline in construct; the destructor is out of line at 0x2689B8.
+    ~BuddyMan(); // defined in inline/lobbyman_268890 (BuddyMan::destroy calls it out of line)
     BuddyMan()
         : Unknown40(-1), UnknownA4(86400), UnknownC8(0), UnknownCC(0), UnknownD0(0), UnknownD8(0), UnknownDC(0),
           UnknownE0(0), UnknownE4(0), UnknownE8(0)
@@ -75,64 +75,64 @@ public:
     }
     // Creates the instance (allocation tag "BuddyMan", 0xF0 bytes) and stores it in BuddyMan::mBuddyMan; the constructor is
     // inline (unnamed).
-    static void func_00260F80();
+    static void construct(); // descriptive name
     // Shuts down and deletes the instance (BuddyMan::mBuddyMan), then clears it (unnamed).
-    static void func_00261008();
+    static void destroy(); // descriptive name
     // The instance, made and reconnected when needed (inline in retail; no name known).
     static BuddyMan* func_unknownInstance();
     long func_00261460(); // 64-bit result (retail builds it in a 64-bit register); // nonzero 0xC8 and 0xE0 with 0xD8 not 1 (unnamed)
     // Unnamed: connects to the buddy server the lobby named (onRanklistRetrieved passes the server, port, room
     // name, an account text and the resource name).
-    void func_00261248(const char* server, int port, const char* unknown3, const char* unknown4, const char* resource);
-    void func_002613C8(); // unnamed
-    void func_002614E8(const char* resource); // unnamed; creates the buddy API and sets its message callback
-    void func_00262690(const char* player, const char* message); // unnamed; sends a message
+    void connect(const char* server, int port, const char* unknown3, const char* unknown4, const char* resource); // descriptive name
+    void reconnect(); // unnamed
+    void createBuddyApi(const char* resource); // unnamed; creates the buddy API and sets its message callback
+    void sendMessage(const char* player, const char* message); // unnamed; sends a message
     void func_00263018(const char* player); // unnamed; drops the player's challenge (and a temporary buddy with no messages)
-    int func_00262E20(const char* player);  // unnamed; the index of the player's challenge, or -1
-    void func_00261058(); // unnamed; handleEvent calls it before func_00261408 on event 0x115
-    void func_00261408(); // unnamed; resets the buddy connection state (func_00262768, func_00261530)
-    bool func_00262A38(const char* name); // unnamed; true when name is in the list at 0xAC
+    int findChallenger(const char* player);  // unnamed; the index of the player's challenge, or -1
+    void resetServer(); // unnamed; handleEvent calls it before disconnect on event 0x115
+    void disconnect(); // unnamed; resets the buddy connection state (setPresence, destroyBuddyApi)
+    bool hasMessageFrom(const char* name); // unnamed; true when name is in the list at 0xAC
     bool func_00262AB0(const cBXString& name); // unnamed and uncalled
-    bool func_002631E0(const cBXString& name); // unnamed and uncalled
-    void func_00263500(const cPrivateMessage* message); // unnamed and uncalled; removes a message
+    bool hasChallenged(const cBXString& name); // unnamed and uncalled
+    void removeMessage(const cPrivateMessage* message); // unnamed and uncalled; removes a message
     // Unnamed: makes the named player a buddy (kind 0), blocked (1; a blocked player becomes a temporary buddy
     // instead) or a temporary buddy (2), replacing the roster record they have. *result is func_002620D8's.
     void func_00261EF8(const char* name, int kind, int* result);
     // Sets the buddy presence (unnamed): two numbers and up to three strings go into a tag field sent to the
     // buddy server when connected. The online screens pass (1, 0) or (0, 1), the chat room (1, 3, room name).
-    void func_00262768(int state, int detail, const char* text0, const char* text1, const char* text2);
+    void setPresence(int state, int detail, const char* text0, const char* text1, const char* text2); // descriptive name
     // Unnamed (see docs/unnamed_symbols.md). The buddy list is a DirtySock display list.
-    int func_00262598();                       // the number of buddies
-    tUnknownBuddy* func_002625C8(int index);   // the buddy at index, or 0
-    int func_00262400(int index);              // flag bit 20 of the buddy at index (a temporary buddy)
-    int func_00262438(const char* name);       // func_00262400 of the buddy with this name
-    tUnknownBuddy* func_00262620(int index);   // the buddy at index when its flag 4 is set, or 0
-    tUnknownBuddy* func_00262658(int index);   // the buddy at index when its flag 0x200 is set, or 0
-    int func_002624F8(const cBXString* name);  // the index of the buddy with this name, or -1
-    bool func_00263128(const char* name);      // true when this player has challenged
-    bool func_002623B0(const char* name);      // true when this name is blocked
-    int func_00262938();                       // the number of messages
-    const cBXString* func_00263308(int index); // the name of the challenger at index, or 0
+    int getRosterCount();                       // the number of buddies
+    tUnknownBuddy* getRosterEntry(int index);   // the buddy at index, or 0
+    int isTemporary(int index);              // flag bit 20 of the buddy at index (a temporary buddy)
+    int isTemporary(const char* name);       // isTemporary of the buddy with this name
+    tUnknownBuddy* getBuddy(int index);   // the buddy at index when its flag 4 is set, or 0
+    tUnknownBuddy* getBlocked(int index);   // the buddy at index when its flag 0x200 is set, or 0
+    int findBuddy(const cBXString* name);  // the index of the buddy with this name, or -1
+    bool hasChallenged(const char* name);      // true when this player has challenged
+    bool isBlocked(const char* name);      // true when this name is blocked
+    int getMessageCount();                       // the number of messages
+    const cBXString* getChallengerName(int index); // the name of the challenger at index, or 0
     int func_00263338(int index);              // 1 when the buddy at index has UnknownA7 bit 0 or is temporary
     bool func_002633F8(int index);             // true when the "S" field of the buddy at index is UnknownEC
-    int func_00262468(const char* name);       // the index of the buddy with this name, or -1
-    cPrivateMessage* func_00263630(int index); // the message at index, or 0
-    void func_002635A8(int index);             // deletes the message at index
-    bool func_00262360(const char* name); // unnamed; func_00262390 of the buddy with this name
-    bool func_00262390(int index);        // unnamed; true when the buddy at index has flag 4
+    int findBuddy(const char* name);       // the index of the buddy with this name, or -1
+    cPrivateMessage* getMessage(int index); // the message at index, or 0
+    void removeMessage(int index);             // deletes the message at index
+    bool isBuddy(const char* name); // unnamed; isBuddy of the buddy with this name
+    bool isBuddy(int index);        // unnamed; true when the buddy at index has flag 4
     // Unnamed (see docs/unnamed_symbols.md).
     // Adds the named player to the roster as a buddy (kind 0), a blocked player (1) or a temporary buddy (2).
     // *result: 0 sent, 1 the list is full (40), 2 no room for a temporary buddy (10), 3 the name is our own.
     // existing is the player's current record, or 0.
     int func_002620D8(const char* name, int kind, int* result, tUnknownBuddy* existing);
-    int func_00262280(); // unnamed; the number of roster entries that aren't temporary buddies (at most 40)
-    int func_002622F0(); // unnamed; the number of temporary buddies (at most 10)
-    void func_00262EC0(int index);  // removes the buddy at index when func_00262400 is set for it
-    bool func_002623E0(int index);  // true when the buddy at index has flag 0x200 (blocked)
+    int getBuddyCount(); // unnamed; the number of roster entries that aren't temporary buddies (at most 40)
+    int getTemporaryCount(); // unnamed; the number of temporary buddies (at most 10)
+    void removeTemporary(int index);  // removes the buddy at index when isTemporary is set for it
+    bool isBlocked(int index);  // true when the buddy at index has flag 0x200 (blocked)
     void func_unknownDropMessageFrom(const char* name); // inline in onReceiveMessage
     // Unnamed: takes a received challenge: the challenger, the twelve numbers of the "challenge" message (four of
     // them as flags) and the message text.
-    void func_00262AF0(const char* player, int value0, int value1, int value2, bool flag3, bool flag4, bool flag5,
+    void addChallenger(const char* player, int value0, int value1, int value2, bool flag3, bool flag4, bool flag5,
                        int value6, bool flag7, const char* text, int value8, int value9, int value10, int value11);
     void onBuddySend(BuddyApiMsgT* msg);
     void onconnect(BuddyApiMsgT* msg);
@@ -150,12 +150,12 @@ public:
         }
     };
 
-    /* 0x00 */ char Unknown00[0x40]; // text (func_00261058 empties the three buffers)
+    /* 0x00 */ char Unknown00[0x40]; // text (resetServer empties the three buffers)
     /* 0x40 */ int Unknown40; // -1 until set
     /* 0x44 */ char Unknown44[0x20];
     /* 0x64 */ char Unknown64[0x40];
     /* 0xA4 */ int UnknownA4; // the lobby's BUDDYMSGTIMEOUT value
-    // The received messages (func_00262938 counts them). Retail has two copies of this vector's _M_insert_aux:
+    // The received messages (getMessageCount counts them). Retail has two copies of this vector's _M_insert_aux:
     // the July 17 name (BXAllocator<cBXString*>) is on the messenger screen's copy, so the allocator type here
     // is a guess that keeps the two symbols apart.
     /* 0xA8 */ vector<const cPrivateMessage*, BXAllocator<cPrivateMessage*> > mMessages;
@@ -204,14 +204,14 @@ struct tUnknownNetAccount {
 // docs/unnamed_symbols.md.
 struct tRiderStats;
 class cGameConnMan;
-cGameConnMan* func_002591D0();
+cGameConnMan* getGameConnMan();
 class LobbyMan;
 // Unnamed (fe/debugfe): handles each event LobbyMan queues; the debug lobby page sees it first.
 void func_0017D260(LobbyMan* lobby, online::Event* event);
-void func_00263BA8(void* object, int mode);
+void closeRaceConnection(void* object, int mode);
 // Unnamed: reads a tag field's text into buffer (see docs/unnamed_symbols.md).
-void func_00259310(const char* field, char* buffer, int length, const char* defval);
-void func_00259098(void* object, int unknown1, int unknown2); // unnamed; onplaymsg passes LobbyMan's UnknownA4 and 0
+void tagFieldGetEscaped(const char* field, char* buffer, int length, const char* defval);
+void startLobbyRace(void* object, int unknown1, int unknown2); // unnamed; onplaymsg passes LobbyMan's UnknownA4 and 0
 
 // A player's lobby record (no source name). Size 0x14.
 struct tUnknownPlayerStats {
@@ -240,7 +240,7 @@ public:
     virtual ~cChallenger(); // vtable pointer at 0x3C
 };
 
-// What LobbyMan::func_0025F288 fills in about one player of the room's list (no source name).
+// What LobbyMan::getUserInfo fills in about one player of the room's list (no source name).
 struct tUnknownRoomPlayer {
     /* 0x00 */ int Rank;
     /* 0x04 */ int Wins;
@@ -261,10 +261,10 @@ struct tUnknownRoom {
 // A player record of the room's player list (no source name).
 struct tUnknownLobbyUser {
     /* 0x00 */ int Unknown00;
-    /* 0x04 */ int Flags; // bit 21 is read by func_0025F1E0 and func_0025F248
+    /* 0x04 */ int Flags; // bit 21 is read by getUserName and func_0025F248
     /* 0x08 */ char Name[0x20];
     /* 0x28 */ char Unknown28[0x8]; // a number as text (the connection quality)
-    /* 0x30 */ unsigned int Unknown30; // the address the lobby sent (func_0025DD68 pings it)
+    /* 0x30 */ unsigned int Unknown30; // the address the lobby sent (pingPlayer pings it)
     /* 0x34 */ int Unknown34; // the rank
     /* 0x38 */ char Stat[1]; // the record's numbers as text (TagFieldGetStructure "l*")
 };
@@ -278,16 +278,16 @@ struct tUnknownListEntry {
 };
 
 // DispList sort and filter callbacks (unnamed).
-int func_00259398(void* ref, void* arg, void* reca, void* recb);
-int func_002593B8(void* ref, void* arg, void* reca, void* recb);
+int compareRoomNames(void* ref, void* arg, void* reca, void* recb);
+int compareUserNames(void* ref, void* arg, void* reca, void* recb);
 int func_002593D8(void* ref, void* arg, void* rec);
-int func_002593F0(void* ref, void* arg, void* reca, void* recb);
-int func_00259468(void* ref, void* arg, void* reca, void* recb); // unnamed and uncalled
-int func_00259400(void* ref, void* arg, void* reca, void* recb);
+int compareRankValues(void* ref, void* arg, void* reca, void* recb);
+int compareUserPing(void* ref, void* arg, void* reca, void* recb); // unnamed and uncalled
+int compareRankStats(void* ref, void* arg, void* reca, void* recb);
 void func_00259390(); // empty; passed to LobbyApiCreate
 
 // Unnamed: hands a lobby event to the state on top of the UI state stack.
-void func_00259230(online::Event* event);
+void postFEEvent(online::Event* event);
 
 // The challenge race's four strings in LobbyMan (no source name; DevvyDont's sMatchStrings). One sub-object: the
 // LobbyMan destructor destroys the four from one base address. Size 0x10.
@@ -302,25 +302,25 @@ class LobbyMan {
 public:
     // Members found by their callers passing the instance or their own this (argument types provisional, from
     // the registers read).
-    void func_0025BC48(LobbyApiMsgT* msg); // unnamed; takes the offered account names (OPTS)
+    void readNameOptions(LobbyApiMsgT* msg); // unnamed; takes the offered account names (OPTS)
     // Unnamed: onplaymsg passes a player's name and the address the lobby sent for them; returns the address to use.
-    unsigned int func_0025A730(const char* player, unsigned int address);
+    unsigned int lookupPlayerAddress(const char* player, unsigned int address); // descriptive name
     // Unnamed: the text for a lobby error code (two codes have their own text, the rest print the code).
-    cBXString func_00260E50(int error);
-    void func_0025A650();
-    void func_0025E420(int start, int range, int cancel); // unnamed; asks for part of the current rank list
-    void func_0025FA48(const char* player); // unnamed; a "lockChal" from the challenged player in state 0x16
-    void func_0025FAD0(const char* player); // unnamed; a "lockChal" in state 0x17
-    void func_0025F858();
-    void func_0025AB40(const char* player, const char* text); // unnamed; takes a chat line
-    void func_0025FB80(const char* player, const char* reply); // unnamed; answers a private message ("ignore", "abortChal", "badversion")
-    ~LobbyMan(); // calls func_0025B800
+    cBXString getErrorString(int error); // descriptive name
+    void createGameUtil(); // descriptive name
+    void requestRankList(int start, int range, int cancel); // unnamed; asks for part of the current rank list
+    void hostChallenge(const char* player); // unnamed; a "lockChal" from the challenged player in state 0x16
+    void joinChallenge(const char* player); // unnamed; a "lockChal" in state 0x17
+    void clearChallenge(); // descriptive name
+    void addChatEvent(const char* player, const char* text); // unnamed; takes a chat line
+    void sendPrivateMessage(const char* player, const char* reply); // unnamed; answers a private message ("ignore", "abortChal", "badversion")
+    ~LobbyMan(); // calls disconnect
     // Posts a new event of the given type (no source name). An inline: its type stays in a saved register across
     // the allocation, where a constant written straight into the constructor call is rebuilt after it. Defined in
     // lobbyman.cpp (its string literal would otherwise be emitted by every unit that includes this header).
     inline void postEvent(int type);
     // The current rank list's update handle, or 0 when not connected (no source name; an inline, from
-    // func_0025F338's branch shape).
+    // getRankCount's branch shape).
     DispListT* getCurrentRankList()
     {
         if (Unknown00 == 0) {
@@ -328,31 +328,31 @@ public:
         }
         return Unknown1EC[UnknownF8];
     }
-    void func_0025DD08(const char* player, int address); // unnamed; pings the player
-    void func_0025DF00(const char* player); // unnamed; reports the player
-    void func_0025E348(int list); // unnamed; switches rank list
-    void func_0025E0C8(int unknown); // unnamed; the news screen calls it with 1
-    void func_0025EE20(void** options, int controller); // unnamed; asks for a quick match
+    void pingPlayer(const char* player, int address); // unnamed; pings the player
+    void reportAbuse(const char* player); // unnamed; reports the player
+    void setRankList(int list); // unnamed; switches rank list
+    void requestNews(int unknown); // unnamed; the news screen calls it with 1
+    void requestQuickMatch(void** options, int controller); // unnamed; asks for a quick match
     void func_0025EED8(); // unnamed; asks for a quick match ('quik'), then state 1 and event 0xE7
-    void func_0025F288(int player, tUnknownRoomPlayer* info); // unnamed; the shown player at index
-    int func_0025F338(); // unnamed; the number of entries in the current list (0 with no connection)
+    void getUserInfo(int player, tUnknownRoomPlayer* info); // unnamed; the shown player at index
+    int getRankCount(); // unnamed; the number of entries in the current list (0 with no connection)
     // Unnamed: the entry at index of the current list, or null. Stores its first field in *value and its
     // field at 4 in *rank.
-    tUnknownListEntry* func_0025F388(int index, int* value, int* rank);
-    int func_0025F430(); // unnamed; nonzero once the lobby is in a room
+    tUnknownListEntry* getRankEntry(int index, int* value, int* rank); // descriptive name
+    int isInRoom(); // unnamed; nonzero once the lobby is in a room
     // Unnamed (DevvyDont: reportRaceResult): reports the finished online race ('rank'); see lobbyman.cpp.
-    void func_0025FD50(int sendAuth, int myIndex, int otherIndex, const tRiderStats* myStats, const tRiderStats* otherStats);
+    void reportResults(int sendAuth, int myIndex, int otherIndex, const tRiderStats* myStats, const tRiderStats* otherStats); // descriptive name
     LobbyMan();
     // Creates the instance (allocation tag "LobbyMan", 0x300 bytes) and stores it in LobbyMan::mLobbyMan (unnamed).
-    static void func_0025B650();
+    static void construct(); // descriptive name
     // Resets and deletes the instance (LobbyMan::mLobbyMan), then destroys cGameComm if it exists (unnamed).
-    static void func_0025B688();
-    void func_0025B800(); // unnamed; resets the connection state
-    void func_0025B9C8(tUnknownNetAccount* account); // unnamed; submits the account
-    void func_0025BF18(tUnknownNetAccount* account); // unnamed; submits an edited account
-    void func_0025A6F8(); // unnamed
-    void func_0025AAE0(const char* message); // unnamed; sends a message ("mesg")
-    void func_0025AC50(); // unnamed; the per-frame update
+    static void destroy(); // descriptive name
+    void disconnect(); // unnamed; resets the connection state
+    void createAccount(tUnknownNetAccount* account); // unnamed; submits the account
+    void editAccount(tUnknownNetAccount* account); // unnamed; submits an edited account
+    void destroyGameUtil(); // unnamed
+    void sendChat(const char* message); // unnamed; sends a message ("mesg")
+    void update(); // unnamed; the per-frame update
     // Releases the server name lookup, if any (inline in retail; no name known).
     void func_unknownFreeLookup()
     {
@@ -361,51 +361,51 @@ public:
             Unknown58 = 0;
         }
     }
-    void func_0025C610(); // unnamed; sends the account texts
-    void func_0025CD28(int persona); // unnamed
-    void func_0025D1B8(const char* persona); // unnamed
-    void func_0025DAC0(const char* unknown, const char* name, const char* password); // unnamed; creates a room
-    void func_0025D428(int persona); // unnamed
+    void authenticate(); // unnamed; sends the account texts
+    void selectPersona(int persona); // unnamed
+    void createPersona(const char* persona); // unnamed
+    void createRoom(const char* unknown, const char* name, const char* password); // unnamed; creates a room
+    void deletePersona(int persona); // unnamed
     // Unnamed: backs out of a challenge (states 0x15, 0x16, 0x18: cancels the request, telling the other player
     // when notify is set) or of a game (0x19), and posts event 0xEE when post is set.
-    void func_0025F628(int post, int notify);
-    void func_0025FC48(); // unnamed
-    void func_0025A948(); // unnamed; creates the lobby API
-    void func_0025F4C0(const char* player, int controller); // unnamed; sends the challenge
-    void func_0025C878(); // unnamed and uncalled
-    void func_0025EAA0(const char* persona); // unnamed and uncalled
-    void func_0025F478(int index, int controller); // unnamed and uncalled
-    void func_0025DD68(int index); // unnamed and uncalled
-    void func_0025FB58(const char* player, int unknown); // unnamed
-    void func_0025FC28(const char* player); // unnamed
-    void func_0025D770(int room); // unnamed; asks about the room at index ('peek'; -1 sends an empty name)
+    void cancelChallenge(int post, int notify); // descriptive name
+    void abortChallenge(); // unnamed
+    void createLobbyApi(); // unnamed; creates the lobby API
+    void challengePlayer(const char* player, int controller); // unnamed; sends the challenge
+    void cancelAuthentication(); // unnamed and uncalled
+    void requestOnlineStatus(const char* persona); // unnamed and uncalled
+    void challengePlayer(int index, int controller); // unnamed and uncalled
+    void pingPlayer(int index); // unnamed and uncalled
+    void acceptChallenge(const char* player, int unknown); // unnamed
+    void declineChallenge(const char* player); // unnamed
+    void peekRoom(int room); // unnamed; asks about the room at index ('peek'; -1 sends an empty name)
     bool func_0025F180(int room); // unnamed; true for a locked room
-    void func_0025D800(int room, const char* password); // unnamed; joins the room at index (-1: an empty name)
-    void func_0025D860(const char* room, const char* password); // unnamed; joins a room
-    const char* func_0025F150(int room); // unnamed; the name of the room at index
-    void func_0025CD50(const char* persona); // unnamed
-    void func_0025A8B0(); // unnamed; frees the lobby lists and the name lookup
-    void func_0025A850(); // unnamed; frees the rank lists
+    void joinRoom(int room, const char* password); // unnamed; joins the room at index (-1: an empty name)
+    void joinRoom(const char* room, const char* password); // unnamed; joins a room
+    const char* getRoomName(int room); // unnamed; the name of the room at index
+    void selectPersona(const char* persona); // unnamed
+    void freeLists(); // unnamed; frees the lobby lists and the name lookup
+    void freeRankLists(); // unnamed; frees the rank lists
     void func_00260C68(LobbyApiMsgT* msg); // unnamed; a reply: posts its error (except 'rank' in an unranked game), then event 0x101
-    void func_0025A778(); // unnamed; makes the room, player and third lists
-    void func_0025F8A0(LobbyApiMsgT* msg); // unnamed; the reply to a 'chal' request (its MODE: chal, idle or play)
-    void func_0025FC20(LobbyApiMsgT* msg); // unnamed; empty: the reply to a private 'mesg' (func_0025FB80) is ignored
-    void func_0025FC70(const char* player, int state); // unnamed; sends "lockChal", sets the state, posts event 0x110
-    void func_0025AA98(); // unnamed; called while LobbyApi is set
+    void allocLists(); // unnamed; makes the room, player and third lists
+    void onchallengestatus(LobbyApiMsgT* msg); // unnamed; the reply to a 'chal' request (its MODE: chal, idle or play)
+    void func_0025FC20(LobbyApiMsgT* msg); // unnamed; empty: the reply to a private 'mesg' (sendPrivateMessage) is ignored
+    void lockChallenge(const char* player, int state); // unnamed; sends "lockChal", sets the state, posts event 0x110
+    void destroyLobbyApi(); // unnamed; called while LobbyApi is set
     void func_0025F740(int event); // unnamed; in state 0x19 sends 'chal' with PERS=* and goes to state 1; posts event when nonzero
-    int func_0025F120(); // unnamed; the number of rooms
+    int getRoomCount(); // unnamed; the number of rooms
     int func_0025F248(int player); // unnamed
-    int func_0025F1B0();  // unnamed; the number of players shown in the room's list
+    int getUserCount();  // unnamed; the number of players shown in the room's list
     // Unnamed; the name of the shown player at index. When flag is given it gets one of the player's flag bits.
-    const char* func_0025F1E0(int index, int* flag);
-    void func_0025E6D0(const char* name); // unnamed; asks for a player's details ('user'); event 0x10E for our own name
-    void func_00260F10(); // unnamed
+    const char* getUserName(int index, int* flag); // descriptive name
+    void findPlayer(const char* name); // unnamed; asks for a player's details ('user'); event 0x10E for our own name
+    void resetAccount(); // unnamed
     // Unnamed requests the account screens send.
-    void func_0025B6D8(int address); // unnamed; connects to the lobby (by address when nonzero, else looks the name up)
+    void connect(int address); // unnamed; connects to the lobby (by address when nonzero, else looks the name up)
     // Sends a lobby request: sets the state (Unknown00) and the timeout, and keeps the request's id.
-    void func_0025B608(int state, int tag, const char* request, LobbyApiCallbackT callback, float timeout);
-    void func_0025C1E0(const char* email);
-    void func_0025C3F8(const char* accountName);
+    void sendRequest(int state, int tag, const char* request, LobbyApiCallbackT callback, float timeout); // descriptive name
+    void requestLostAccount(const char* email); // descriptive name
+    void requestLostPassword(const char* accountName); // descriptive name
     const char* func_0025DA90(); // Unknown84 when the lobby API is up and it is not empty, else 0 (unnamed)
     void onincomingmsg(LobbyApiMsgT* msg);
     void onuserlistupdate(LobbyApiMsgT* msg);
@@ -413,7 +413,7 @@ public:
     void onranklistupdate(LobbyApiMsgT* msg);
     void onchatmsg(LobbyApiMsgT* msg);
     void onconnectionmsg(LobbyApiMsgT* msg);
-    void func_0025CFE0(); // sends the current room name (Unknown80) in a tag-field request; see docs/unnamed_symbols.md
+    void requestPersonaRecord(); // sends the current room name (Unknown80) in a tag-field request; see docs/unnamed_symbols.md
     void onplaymsg(LobbyApiMsgT* msg);
     void onlobbyconnect(LobbyApiMsgT* msg);
     void onaccountcreated(LobbyApiMsgT* msg);
@@ -455,11 +455,11 @@ public:
     /* 0x14 */ int Unknown14;
     /* 0x18 */ int Unknown18; // set when the login reply had a CPAT field
     /* 0x1C */ char Unknown1C[0x24]; // the decoded CPAT field (up to 0x21 bytes)
-    /* 0x40 */ int mRequestId; // what the lobby library returned for the last request (func_0025B608)
+    /* 0x40 */ int mRequestId; // what the lobby library returned for the last request (sendRequest)
     /* 0x44 */ int Unknown44; // cleared when a find-player reply arrives
     /* 0x48 */ cBXString Unknown48; // the debug lobby's two account texts
     /* 0x4C */ cBXString Unknown4C;
-    /* 0x50 */ int Unknown50; // the persona func_0025D428 logs in with (an index into Unknown70)
+    /* 0x50 */ int Unknown50; // the persona deletePersona logs in with (an index into Unknown70)
     /* 0x54 */ LobbyApiRefT* LobbyApi;
     /* 0x58 */ HostentT* Unknown58; // the lookup of the lobby server's name (UnknownE8)
     /* 0x5C */ DispListT* Unknown5C; // the rooms
@@ -482,12 +482,12 @@ public:
     /* 0xB4 */ bool UnknownB4; // this machine hosts the challenge race
     /* 0xB8 */ tUnknownPlayerStats UnknownB8; // this player's record
     /* 0xCC */ tUnknownPlayerStats UnknownCC; // the challenged player's record (fillPlayerInfo)
-    /* 0xE0 */ float mRequestTimeout; // seconds (func_0025B608)
-    /* 0xE4 */ float UnknownE4; // counts down by the frame time (func_0025AC50)
+    /* 0xE0 */ float mRequestTimeout; // seconds (sendRequest)
+    /* 0xE4 */ float UnknownE4; // counts down by the frame time (update)
     /* 0xE8 */ cBXString UnknownE8;
     // The events the online screens read (each handler pushes a new online::Event; tag "NetEvent").
     /* 0xEC */ list<const online::Event*, BXAllocator<online::Event*> > mEvents; // const, as in cFEStateNet (retail's clear)
-    /* 0xF4 */ NetGameUtilRefT* UnknownF4; // made once the persona is known; advertises it (func_0025A650)
+    /* 0xF4 */ NetGameUtilRefT* UnknownF4; // made once the persona is known; advertises it (createGameUtil)
     /* 0xF8 */ int UnknownF8; // the rank list in use: the index into the three arrays below, sent as INDEX and SEQN
     /* 0xFC */ int UnknownFC;
     /* 0x100 */ int Unknown100;
@@ -501,26 +501,26 @@ public:
 // Unnamed (see docs/unnamed_symbols.md): a pointer into the lobby unit's data, nonzero at its start after a
 // disconnect, and the function that takes it.
 struct tUnknownConnMan;
-tUnknownConnMan* func_002591B8(); // the front end's connection manager
+tUnknownConnMan* getConnMan(); // the front end's connection manager
 
 // Sets a text field, with a leading "'" made a "`" first (unnamed).
-void func_00259288(char* record, int reclen, const char* name, const char* value);
+void tagFieldSetEscaped(char* record, int reclen, const char* name, const char* value);
 
 // The buddy list's sort function (unnamed).
-int func_002634C0(void* ref, void* arg, void* reca, void* recb);
+int compareBuddyNames(void* ref, void* arg, void* reca, void* recb);
 
 // The lobby and buddy managers' instances (unnamed globals).
 
 inline BuddyMan* BuddyMan::func_unknownInstance()
 {
     if (!BuddyMan::mBuddyMan) {
-        BuddyMan::func_00260F80();
+        BuddyMan::construct();
     }
     if (!BuddyMan::mBuddyMan->func_00261460()) {
-        BuddyMan::mBuddyMan->func_002613C8();
+        BuddyMan::mBuddyMan->reconnect();
     }
     if (!BuddyMan::mBuddyMan) {
-        LobbyMan::mLobbyMan->func_0025B800();
+        LobbyMan::mLobbyMan->disconnect();
     }
     return BuddyMan::mBuddyMan;
 }

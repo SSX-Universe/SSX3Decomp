@@ -8,7 +8,7 @@
 
 INCLUDE_ASM("inline/physicsmodifier_361488", _$_14cBoostModifier);
 
-INCLUDE_ASM("inline/physicsmodifier_361488", getType__C14cBoostModifier);
+INCLUDE_ASM("inline/physicsmodifier_361488", getPhysicsType__C14cBoostModifier);
 
 INCLUDE_ASM("inline/physicsmodifier_361488", boostStart__14cBoostModifier);
 

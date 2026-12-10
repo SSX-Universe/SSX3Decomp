@@ -131,7 +131,7 @@ public:
     void onDestroyScreen();
     void triggerTextFade(char* pTextName, char* pAnimName);
     // Adds a chat line from the other console to the chat window; true when one arrived (unnamed).
-    bool func_0020A4E0();
+    bool onUpdate_HandleIncomingChat();
     virtual void onRender2D();
     virtual void onUpdate();
     virtual bool allowPauseMenu() { return mAllowPauseMenu; } // slot 25
@@ -236,7 +236,7 @@ public:
     void onPopupEvent(cUIState* state, unsigned int event);
     void onWidgetEvent(cUIThing* widget, unsigned int event);
     // Adds a chat line with this player's name (local) or the other player's (unnamed).
-    void func_00210BD8(const char* text, bool local);
+    void addChatLine(const char* text, bool local); // descriptive name
     // Opens the keyboard with a title and starting text (unnamed).
     void func_00210F40(int unknown, const char* title, const char* input, bool password, int miscData, int maxChars);
     // Pushes the on-screen keyboard (unnamed).

@@ -218,8 +218,8 @@ INCLUDE_ASM("sound/speechsys", func_002B0088__15cSpeechInstanceiii);
 void cSpeechInstance::func_002B0088(int index, int unknown1, int unknown2)
 {
     FileParser file(D_004A37B0, 0x100);
-    if (file.func_002A7C68(reinterpret_cast<const char*>(unknown1))) {
-        file.func_002A7A20();
+    if (file.FindPartialSection(reinterpret_cast<const char*>(unknown1))) {
+        file.SkipSectionNames();
         char value[0x100];
         char bigFile[0x40];
         char bankPath[0x80];

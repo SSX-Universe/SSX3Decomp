@@ -25,29 +25,29 @@ struct tUnknownBezierGrid {
 };
 
 // The cache that cPS2BezierMan holds at 0x10 (render/beziercache; no source name). Size 0x320, 16-byte aligned
-// (func_00372B78 stores its parameter tables with sq). Its arrays have one element per detail level; the levels'
-// grids are 4, 6 and 8 vertices square. func_00372B78 allocates everything and fills the tables.
+// (Init stores its parameter tables with sq). Its arrays have one element per detail level; the levels'
+// grids are 4, 6 and 8 vertices square. Init allocates everything and fills the tables.
 struct tUnknownBezierCache {
     tUnknownBezierCache();
     // Unnamed (see docs/unnamed_symbols.md).
-    void func_00372B78(int a, int b, int c, int d, int e, int f);
-    void func_003737D0();
-    void func_003739D0();
+    void Init(int a, int b, int c, int d, int e, int f); // descriptive name
+    void Purge(); // descriptive name
+    void Reset(); // descriptive name
     void func_00373C28(const t3Vector& u, const float (*m)[4][4], const t3Vector& v, t3Vector& out);
     void func_00373EA8(const t4Vector& u, const float (*m)[4][4], const t4Vector& v, t3Vector& out);
-    // Unnamed (not decompiled yet): fills the positions of an entry's grid (func_003747A0).
-    void func_00374180(const tPatchRecord* patch, t3Vector* out, int level);
-    void func_00374298(const tPatchRecord* patch, t2Vector* out, int level);
-    void func_00374440(const tPatchRecord* patch, t2Vector* out, int level);
-    // Unnamed (not decompiled yet): fills the normals of a block's grid (func_003747A0).
-    void func_00374518(const tPatchRecord* patch, t3Vector* out, int level);
+    // Unnamed (not decompiled yet): fills the positions of an entry's grid (CachePatch).
+    void BuildPositions(const tPatchRecord* patch, t3Vector* out, int level); // descriptive name
+    void BuildUVs(const tPatchRecord* patch, t2Vector* out, int level); // descriptive name
+    void BuildLightmapUVs(const tPatchRecord* patch, t2Vector* out, int level); // descriptive name
+    // Unnamed (not decompiled yet): fills the normals of a block's grid (CachePatch).
+    void BuildNormals(const tPatchRecord* patch, t3Vector* out, int level); // descriptive name
     // Unnamed (cPS2BezierMan::DrawPatches): gets the patch a cache entry at level and returns its index (-1 if
     // none is free).
-    int func_003747A0(const tPatchRecord* patch, int level, int view, bool flag);
+    int CachePatch(const tPatchRecord* patch, int level, int view, bool flag); // descriptive name
     // Unnamed: marks the cache entries of count list entries as used in this view (bit view, and 0xC).
     void func_00374A88(int count, const tUnknownPatchEntry* entries, int level, int view);
     void func_00374AE0(int count, const tUnknownMixedPatchEntry* entries, int level, int view);
-    void func_00374B38(); // unnamed; DrawPatches calls it in view 0
+    void Age(); // unnamed; DrawPatches calls it in view 0
 
     /* 0x000 */ int mCacheSize[3];                     // entries per level
     /* 0x00C */ char* Unknown00C[3];                   // the entry buffers ("4x4CacheRecord" etc.), 12 bytes per entry

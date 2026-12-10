@@ -112,8 +112,8 @@ public:
     virtual void setDefaults();
 
     // Unnamed (see docs/unnamed_symbols.md): move a value towards a target by a blend factor.
-    void func_002C0AA0(int& value, const int& target, float blend);
-    void func_002C0AF0(float& value, const float& target, float blend);
+    void blend(int& value, const int& target, float blend);
+    void blend(float& value, const float& target, float blend);
 
     /* 0x0 */ float m_wpTravelDistance;
     // vtable pointer at 0x4

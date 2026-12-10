@@ -15,7 +15,7 @@
 
 INCLUDE_ASM("_Unknown/func_0020EDA0", func_0020EDA0__20tUnknownHUDRiderPartP6cRider);
 #ifdef SKIP_ASM
-// The course data block func_002105D0 sets up (unnamed; devvy: sRadarHeader).
+// The course data block loadRadarCourse sets up (unnamed; devvy: sRadarHeader).
 struct tUnknownRadarHeader {
     /* 0x00 */ char Unknown00[0x8];
     /* 0x08 */ int Unknown08;    // the number of course markers

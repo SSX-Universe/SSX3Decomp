@@ -12,9 +12,9 @@ class cPS2GraphicsMan;
 // One strip of a grid mesh's packed vertex data (unnamed). Size 0x10.
 struct tUnknownGridStrip {
     /* 0x0 */ int Unknown0;
-    /* 0x4 */ short* Verts;   // 16-bit fixed point (func_00385A38)
-    /* 0x8 */ short* Uvs;     // 4.12 fixed point (func_00385BA0)
-    /* 0xC */ short* Colours; // RGBA 5551 (func_00385AA0)
+    /* 0x4 */ short* Verts;   // 16-bit fixed point (PackVertex)
+    /* 0x8 */ short* Uvs;     // 4.12 fixed point (PackUv)
+    /* 0xC */ short* Colours; // RGBA 5551 (PackColour)
 };
 
 class cPS2GridMesh : public cGridMesh {
@@ -22,22 +22,22 @@ public:
     cPS2GridMesh(int width, int height, cPS2GraphicsMan* gfxMan, int flags); // cPSPGridMesh's has the PSP name
     virtual ~cPS2GridMesh();
     virtual bool IsOk();
-    virtual void Update(t3Vector* verts);
-    virtual void Update(t2Vector* uvs);
-    virtual void Update(t3Vector* verts, tARGB* colours);
+    virtual void Update(t3Vector* verts); // descriptive name
+    virtual void Update(t2Vector* uvs); // descriptive name
+    virtual void Update(t3Vector* verts, tARGB* colours); // descriptive name
     virtual void Render(const t4Matrix* instanceMatrix, const tMaterialBlockRecord* materials, t4Matrix* textureMatrix);
     virtual void Render(const t4Matrix* instanceMatrix, int texture, t4Matrix* textureMatrix);
     void SetScale(float scale);
     // Unnamed; see docs/unnamed_symbols.md.
-    void func_003856B8(t3Vector* verts, tARGB* colours, t2Vector* uvs); // updates all three
-    void func_00385A38(short* verts, int index, const t3Vector& pos); // packs a vertex to 16-bit fixed point
-    void func_00385AA0(short* colours, int index, const tARGB& colour); // packs a colour to 16-bit (RGBA 5551)
-    void func_00385BA0(short* uvs, int index, const t2Vector& uv);    // packs a UV to 4.12 fixed point
-    int func_00385EB0(int numStrip, int stripLen); // sets up the strips' DMA tags; returns one buffer's size
-    void func_00386128(int numStrip, int stripLen, tUnknownGridStrip* strips, char* mem); // points the strips into mem
+    void Update(t3Vector* verts, tARGB* colours, t2Vector* uvs); // updates all three
+    void PackVertex(short* verts, int index, const t3Vector& pos); // packs a vertex to 16-bit fixed point
+    void PackColour(short* colours, int index, const tARGB& colour); // packs a colour to 16-bit (RGBA 5551)
+    void PackUv(short* uvs, int index, const t2Vector& uv);    // packs a UV to 4.12 fixed point
+    int GetPacketSize(int numStrip, int stripLen); // sets up the strips' DMA tags; returns one buffer's size
+    void BuildPacket(int numStrip, int stripLen, tUnknownGridStrip* strips, char* mem); // points the strips into mem
 
     /* 0x008 */ char Unknown008[0x4];
-    // The strips are split into chunks that fit one DMA buffer (func_00385EB0 fills these): a running size and
+    // The strips are split into chunks that fit one DMA buffer (GetPacketSize fills these): a running size and
     // the number of strips and of vertices in each chunk.
     /* 0x00C */ struct tUnknownGridChunk {
         int Size;

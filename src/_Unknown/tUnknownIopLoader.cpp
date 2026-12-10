@@ -10,33 +10,33 @@ char D_004A3EA0[] = ";1";
 char D_004A3EA8[] = "dev9x:";
 #endif
 
-INCLUDE_ASM("_Unknown/tUnknownIopLoader", func_00319690__17tUnknownIopLoaderPcPCc);
+INCLUDE_ASM("_Unknown/tUnknownIopLoader", getModulePath__17tUnknownIopLoaderPcPCc);
 #ifdef SKIP_ASM
 #include <string.h>
 #include <stdio.h>
 
 // Builds a module's full path: a name with a device prefix ("host0:...") is used as is, anything else goes in
 // the modules folder with the ISO 9660 version suffix.
-void tUnknownIopLoader::func_00319690(char* path, const char* name)
+void tUnknownIopLoader::getModulePath(char* path, const char* name)
 {
     if (strchr(name, ':')) {
         strcpy(path, name);
     } else {
         char folder[256];
-        func_00319660(folder);
+        getModuleFolder(folder);
         sprintf(path, "%s%s%s", folder, name, ";1");
     }
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tUnknownIopLoader", func_00319718__17tUnknownIopLoaderPCciiT1);
+INCLUDE_ASM("_Unknown/tUnknownIopLoader", loadModule__17tUnknownIopLoaderPCciiT1);
 #ifdef SKIP_ASM
-int tUnknownIopLoader::func_00319718(const char* name, int retry, int argLength, const char* args)
+int tUnknownIopLoader::loadModule(const char* name, int retry, int argLength, const char* args)
 {
     char path[256];
     int result;
 
-    func_00319690(path, name);
+    getModulePath(path, name);
     do {
         result = sceSifLoadModule(path, argLength, args);
     } while (result < 0 && (retry != 0 || result == -0xCC));
@@ -44,9 +44,9 @@ int tUnknownIopLoader::func_00319718(const char* name, int retry, int argLength,
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tUnknownIopLoader", func_00319790__17tUnknownIopLoaderi);
+INCLUDE_ASM("_Unknown/tUnknownIopLoader", unloadModule__17tUnknownIopLoaderi);
 #ifdef SKIP_ASM
-void tUnknownIopLoader::func_00319790(int moduleId)
+void tUnknownIopLoader::unloadModule(int moduleId)
 {
     int result;
 
@@ -55,17 +55,17 @@ void tUnknownIopLoader::func_00319790(int moduleId)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tUnknownIopLoader", func_003197D0__17tUnknownIopLoader);
+INCLUDE_ASM("_Unknown/tUnknownIopLoader", loadMsifRpc__17tUnknownIopLoader);
 #ifdef SKIP_ASM
-void tUnknownIopLoader::func_003197D0()
+void tUnknownIopLoader::loadMsifRpc()
 {
-    D_004A3E94->func_00319718("MSIFRPC.IRX", 1, 0, 0);
+    D_004A3E94->loadModule("MSIFRPC.IRX", 1, 0, 0);
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tUnknownIopLoader", func_00319800__17tUnknownIopLoader);
+INCLUDE_ASM("_Unknown/tUnknownIopLoader", exitMsifRpc__17tUnknownIopLoader);
 #ifdef SKIP_ASM
-void tUnknownIopLoader::func_00319800()
+void tUnknownIopLoader::exitMsifRpc()
 {
     sceSifMExitRpc();
 }
@@ -87,7 +87,7 @@ extern "C" void func_00319820(tUnknownIopLoader* loader)
     func_00426408(0);
     sceCdInit(0);
     sceCdMmode(2);
-    loader->func_00319690(path, "DNAS271.IMG");
+    loader->getModulePath(path, "DNAS271.IMG");
     while (!sceSifRebootIop(path)) {
     }
     while (!sceSifSyncIop()) {

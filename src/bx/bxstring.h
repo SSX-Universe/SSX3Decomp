@@ -60,7 +60,7 @@ public:
     void copyBeforeWrite();
     void makeUpper();
     void makeLower();
-    void replace(char oldCh, char newCh);
+    void substitute(char oldCh, char newCh);
     void setAt(int index, char ch);
     void trimRight();
     void trimLeft();

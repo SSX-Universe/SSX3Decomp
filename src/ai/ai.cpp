@@ -364,7 +364,7 @@ void cAI::render()
     for (i = 0; i < count; i++) {
         trails[i] = handlers[i];
     }
-    func_002EA538(trails, count);
+    renderBoardTrails(trails, count);
     for (i = 0; i < count; i++) {
         handlers[i]->cPlayerIndicatorFX::render();
     }

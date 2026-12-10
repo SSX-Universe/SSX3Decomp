@@ -33,9 +33,9 @@ cUIState::~cUIState()
 }
 #endif
 
-INCLUDE_ASM("ui/uistate", func_0039E438__8cUIStatec);
+INCLUDE_ASM("ui/uistate", setCtrlBitsByCtrlIndex__8cUIStatec);
 #ifdef SKIP_ASM
-void cUIState::func_0039E438(char ctrl)
+void cUIState::setCtrlBitsByCtrlIndex(char ctrl)
 {
     if (ctrl < 0) {
         mCtrlBits = 0xFF;
@@ -46,9 +46,9 @@ void cUIState::func_0039E438(char ctrl)
 }
 #endif
 
-INCLUDE_ASM("ui/uistate", func_0039E470__8cUIStatec);
+INCLUDE_ASM("ui/uistate", clearCtrlBits__8cUIStatec);
 #ifdef SKIP_ASM
-void cUIState::func_0039E470(char ctrl)
+void cUIState::clearCtrlBits(char ctrl)
 {
     char mask = ~(1 << ctrl);
     mCtrlBits &= mask;

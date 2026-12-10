@@ -15,7 +15,7 @@ public:
     cConsoleConfig() : mTVAspect(0) {}
     static cConsoleConfig* construct();
     // Prints a time of day into dest, at most size characters.
-    void func_002C6F78(unsigned short* dest, int size, int hour, int minute, int second,
+    void setTimeString(unsigned short* dest, int size, int hour, int minute, int second,
                        eConsoleTimeFormat format);
     void setDateString(unsigned short* dest, int size, int day, int month, int year, int format);
     void getTime(int& hour, int& minute, int& second);

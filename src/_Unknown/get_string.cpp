@@ -13,7 +13,7 @@ int get_string(char** stream, char*& value)
     char c = 1;
     int length = 0;
     do {
-        length += func_002D2790(stream, c);
+        length += get_char(stream, c);
         D_004D49B8[length - 1] = c;
     } while (c != 0 && length < 1000);
     if (length == 1000) {

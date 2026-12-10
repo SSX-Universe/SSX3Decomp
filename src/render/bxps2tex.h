@@ -70,7 +70,7 @@ struct tUnknownTexBlock {
     /* 0x00 */ int mFlags; // bit 0: in use
     /* 0x04 */ int mSize;
     /* 0x08 */ int mId;
-    /* 0x0C */ int mPrev; // below 0: a list head, see func_00366008
+    /* 0x0C */ int mPrev; // below 0: a list head, see unlinkBlock
     /* 0x10 */ int mNext;
     /* 0x14 */ int mPrevFree;
     /* 0x18 */ int mNextFree;
@@ -91,26 +91,26 @@ extern tUnknownTexUsage gTexUsage[2000];
 struct tUnknownTexMemMan {
     tUnknownTexMemMan() { mBlocks = mBlockData; } // inlined in cPS2GraphicsMan::Init's new
     tUnknownTexBlock* GetBlock(int block) { return &mBlocks[block]; }
-    void func_00365E40(int base, int size, tPS2TexSlot* slots); // sets the memory range up
-    void func_00365F68();                                       // switches to the uncached block table
-    void func_00365FA8();                                       // switches back
-    int func_00365FE8();                                        // takes an unused block record
-    void func_00366008(int block);                              // moves a block to the unused list
+    void init(int base, int size, tPS2TexSlot* slots); // sets the memory range up
+    void copyToScratchpad();                                       // switches to the uncached block table
+    void copyFromScratchpad();                                       // switches back
+    int newBlock();                                        // takes an unused block record
+    void unlinkBlock(int block);                              // moves a block to the unused list
     void func_003660A8(int block);                              // puts a block on its free list
-    void func_003662D0(int block, int size);                    // takes a free block, splitting off the rest
-    int func_003667F8(int size);                                // finds a free block of at least size, or -1
+    void splitBlock(int block, int size);                    // takes a free block, splitting off the rest
+    int findFree(int size);                                // finds a free block of at least size, or -1
     // Frees the cheapest used block of at least size (not locked, not id or id2), weighing the blocks used since
     // frame; false if there is none.
     bool func_003668F8(int size, int id, int id2, int frame);
     void func_003669F0(int size, int id, int id2, int frame); // frees the cheapest run of neighbouring blocks
-    void func_00366238(int block);                              // takes a block off its free list
-    void func_00366548();
-    void func_00366618();
-    int func_00366888(); // the largest block that isn't in use, or -1
-    void func_003663D8(int block); // frees a block
+    void unlinkFree(int block);                              // takes a block off its free list
+    void freeUnlocked(); // descriptive name
+    void freeAll(); // descriptive name
+    int findLargestFree(); // the largest block that isn't in use, or -1
+    void freeBlock(int block); // frees a block
     int func_00366CE0(int size, int id, int unknown1, int unknown2, bool align); // allocates a block
-    int func_00366DD8(int id);     // the used block holding id, or -1
-    void func_00366E30(int id);    // frees a texture's blocks
+    int findBlock(int id);     // the used block holding id, or -1
+    void freeTexture(int id);    // frees a texture's blocks
 
     /* 0x0000 */ tUnknownTexBlock mBlockData[292];
     /* 0x1FF0 */ tUnknownTexBlock* mBlocks;
@@ -124,8 +124,8 @@ struct tUnknownTexMemMan {
 };
 
 // The uncached address of a range, and its release (defined in their own _Unknown units).
-void* func_0038F708(void* ptr, int size, int mode);
-void func_0038F738(void* ptr, int size, int mode);
+void* loadScratchpad(void* ptr, int size, int mode);
+void storeScratchpad(void* ptr, int size, int mode);
 
 // The PS2 texture slot table. The class's real name is unknown (the PSP build keeps the same counts and
 // array inside cPSPGraphicsMan). Only the members used by decompiled code are declared.
@@ -144,7 +144,7 @@ public:
     void SetNewTextureData(int id, const char* data, unsigned int width, unsigned int height, unsigned int depth,
                            eGMTexelFormat texelFormat, eGMClutFormat clutFormat, const char* clut, bool copy);
     void func_00366E90(tPS2TexInfo* info);
-    void func_00366FE0(int value);
+    void SetTextureMemType(int value); // descriptive name
     // Texture swizzling for upload, each in its own _Unknown unit (unnamed): whole textures (func_0038FED0 4-bit,
     // func_00390198 8-bit), their tiles (func_0038F9C0, func_0038FC48) and one block (func_0038F820, func_0038F930).
     int func_0038F820(unsigned char* src, unsigned char* dst);
@@ -154,7 +154,7 @@ public:
     int func_0038FED0(int width, int height, unsigned char* src, unsigned char* dst);
     int func_00390198(int width, int height, char* buffer, char* data);
     // In its own _Unknown unit: sets two bits (35-36) of a texture's 64-bit register word at Info+0x38.
-    void func_003691B0(int id, int value);
+    void SetTextureFunction(int id, int value); // descriptive name
     // Negative IDs count as valid. The PSP keeps this table in cPSPGraphicsMan, whose IsValidTexture this is;
     // on the PS2 it is inlined into cPS2GraphicsMan::IsValidTexture.
     bool IsValidTexture(int id)
@@ -167,15 +167,15 @@ public:
         }
         return true;
     }
-    void func_00366FE8();
-    void func_00367078();
+    void Init(); // descriptive name
+    void FlushTextureMemory(); // descriptive name
     void func_00367230();
     void func_00367310();
-    void func_00367340(int base, int size);
-    void func_00367360();
-    int func_003673D8(int size);
-    void func_00367B60(int id);
-    void func_00367BC0(int id); // frees a texture's slot and memory
+    void InitTextureMemory(int base, int size); // descriptive name
+    void Purge(); // descriptive name
+    int AllocFrameBlock(int size); // descriptive name
+    void UnlockTexture(int id); // descriptive name
+    void RemoveTexture(int id); // frees a texture's slot and memory
     // Adds a DMA packet that makes the texture the render target (FRAME_1, SCISSOR_1, XYOFFSET_1).
     void func_00367DB8(int id, unsigned long*& packet);
     // Adds a DMA packet that fills the texture with colour, leaving a one-pixel border (a sprite, then SCISSOR_1).
@@ -191,9 +191,9 @@ public:
     // Makes sure the textures of both GS contexts are in GS memory, queueing their uploads in the scratchpad
     // ring, then adds their register settings to the chain (unnamed).
     void func_00368660(int id, int otherId, int level, unsigned long*& chain, char*& upload);
-    void func_00396128(); // unnamed: sets Unknown1F4C and Unknown1F54 to -1
-    void func_00369098(int id);
-    void func_00369130(int id, int mmin, int mmag, int l, int k); // sets the texture's TEX1 filtering
+    void ResetActiveTextures(); // unnamed: sets Unknown1F4C and Unknown1F54 to -1
+    void EvictTexture(int id); // descriptive name
+    void SetTextureFilter(int id, int mmin, int mmag, int l, int k); // sets the texture's TEX1 filtering
 
     /* 0x0 */ int NumBindTextures;
     /* 0x4 */ int NumNonBindTextures;

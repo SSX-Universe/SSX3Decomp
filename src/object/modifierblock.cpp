@@ -414,7 +414,7 @@ void tModifierBlock::writeToReplayFrame(cBxReplayFrame* data)
     }
     if (Physics != 0) {
         state.Flags |= 8;
-        state.PhysicsType = Physics->getType();
+        state.PhysicsType = Physics->getPhysicsType();
     }
     for (cEffectLink* effect = Effect.getNext(); effect != 0; effect = effect->getNext()) {
         state.EffectTypes[state.NumEffects++] = effect->getType();
