@@ -8,6 +8,8 @@
 // Draws 2D shapes in screen space (PSP name; the PS2 object is allocated as "2DRender" in cSSXApp's constructor).
 class c2DRender {
 public:
+    // Unnamed (devvy: drawRect1): drawRect(verts, rect) with every corner transformed by the 3x3 matrix.
+    void func_0038E2E8(struct tUnknownMenuVertex* verts, const float* rect, const struct t3Matrix* mat);
     // A rectangle between two corners in the current view, filled with colour at depth z (PSP signature).
     void drawRect(const t2Vector& min, const t2Vector& max, const tARGB& colour, float z);
     // Unnamed overloads (the PSP build has more drawRect and drawRotRect overloads): a textured quad from the four
