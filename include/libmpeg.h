@@ -11,6 +11,8 @@ int sceMpegIsEnd(void* mpeg);
 
 // Feeds size bytes of the stream at data to the decoder.
 void sceMpegAddBs(void* mpeg, void* data, int size);
+// Decodes the next picture into data (macroblocks of 16x16 in the picture).
+void sceMpegGetPicture(void* mpeg, void* data, int macroblocks);
 
 #ifdef __cplusplus
 }
