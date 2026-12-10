@@ -297,6 +297,14 @@ public:
     int GetPreset() { return mPreset; }
     eUpdateState GetAudioUpdateState() { return mUpdateState; }
     // July 17 names (.gnu.linkonce.t sections).
+    // Unnamed: marks a first time on the peak as over and sets the flag the next one reads.
+    void func_002BAD30()
+    {
+        Unknown5790 = 0;
+        Unknown6254 = 1;
+        Unknown578C = 1;
+    }
+    int func_002BAD48() { return Unknown578C; }
     int GetFirstTimeOnPeak() { return Unknown5790; }
     int GetRadioModeID() { return Unknown608C; }
     unsigned long GetRadioPlayList() { return Unknown6098; }

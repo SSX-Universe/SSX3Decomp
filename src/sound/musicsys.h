@@ -138,6 +138,7 @@ public:
     int MUSIC_GetCurrentSongNum();
     int IsSongPlaying();
     unsigned long MUSIC_GetDefaultActiveMap();
+    void func_002BACC0(); // clears Unknown418 (what IsSongPlaying returns)
 
     void func_002B3A70();
     // The body of vtable slot 2 (unknownSlot2): starts a song under its own play-options level with the volume control.
@@ -236,6 +237,11 @@ extern cMusicSys* gMusicSys;
 int func_002B1780(SNDPLAYOPTS* opts, int requests, int priority, char* buffer, int size);
 
 // Inline bodies (their out-of-line copies are in inline/musicsys_2BAC30).
+inline void cMusicSys::func_002BACC0()
+{
+    Unknown418 = 0;
+}
+
 inline tUnknownMusicStream* cMusicSys::MUSIC_Current()
 {
     return Unknown408;

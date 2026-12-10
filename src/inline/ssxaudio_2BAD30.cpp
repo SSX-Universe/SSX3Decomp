@@ -6,9 +6,9 @@
 #endif
 #include "sound/ssxaudio.h"
 
-INCLUDE_ASM("inline/ssxaudio_2BAD30", func_002BAD30);
+INCLUDE_ASM("inline/ssxaudio_2BAD30", func_002BAD30__9cSSXAudio);
 
-INCLUDE_ASM("inline/ssxaudio_2BAD30", func_002BAD48);
+INCLUDE_ASM("inline/ssxaudio_2BAD30", func_002BAD48__9cSSXAudio);
 
 INCLUDE_ASM("inline/ssxaudio_2BAD30", GetFirstTimeOnPeak__9cSSXAudio);
 

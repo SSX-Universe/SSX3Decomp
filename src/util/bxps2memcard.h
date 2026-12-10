@@ -119,6 +119,7 @@ public:
     virtual bool HasCustomDeviceName();
     virtual bool DidErrorOccur();
     virtual bool FileExistsError();
+    virtual int func_002D39B0() { return Unknown003C; } // unnamed
 
     void func_002C4210();
     void func_002C4290(int slot);

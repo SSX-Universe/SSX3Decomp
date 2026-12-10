@@ -73,6 +73,7 @@ public:
 
     virtual void onUpdate();
     // The memory card manager's queries; those that clear their flag report a press once.
+    static bool func_001DDDC8() { return mInstance != 0; } // unnamed
     static bool isSavePressed();
     static bool isLoadPressed();
     static bool isDeletePressed();

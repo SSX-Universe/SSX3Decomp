@@ -12,6 +12,7 @@ class cFEStateEventSelect : public cFEState {
 public:
     virtual void onMenuGainFocus(cUIGroup* group); // empty in retail
     // The flag is unused on the PS2; char per manager decision 2026-12-03 (FE state ctors' first flag is a char).
+    cFEStateEventSelect(); // the default constructor (never called)
     cFEStateEventSelect(cUIEngine* engine, char flag);
     virtual ~cFEStateEventSelect();
     virtual void onCreateScreen();
@@ -30,6 +31,11 @@ public:
 
 
 // Out-of-line copies in inline/festateeventselect_1DE4E8 (#pragma implementation).
+
+inline cFEStateEventSelect::cFEStateEventSelect() : cFEState(0)
+{
+    mMap.init();
+}
 
 inline cFEStateEventSelect::~cFEStateEventSelect()
 {

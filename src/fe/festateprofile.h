@@ -32,6 +32,7 @@ public:
     void initLoadScreen();
     void initSaveScreen();
     void startSave();
+    void func_001DE280(int type) { mTypeOfQuit = type; } // unnamed
 
     static int mScreenAction; // 1 create, 2 load, 3 save
 
