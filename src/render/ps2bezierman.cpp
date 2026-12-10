@@ -18,10 +18,13 @@ int* kBezierVUProgramsByLevel[4] = {D_00504840, D_005048A0, D_00504900, D_005049
 
 INCLUDE_ASM("render/ps2bezierman", Init__13cPS2BezierMan);
 #ifdef SKIP_ASM
-// Two tables of texture coordinates for the 6x6 and 8x8 patch grids (see gBezierUvGrid6x6 and gBezierUvGrid8x8 in
-// docs/unnamed_symbols.md).
-extern t2Vector gBezierUvGrid6x6[6][6];
-extern t2Vector gBezierUvGrid8x8[8][8];
+// Texture coordinates for the 6x6 and 8x8 patch grids, in the block after the base matrix D_005049C0 (the 6x6 table
+// has room for eight columns; see docs/unnamed_symbols.md).
+struct tUnknownBezierUvTables {
+    /* 0x00 */ char Unknown00[0x40]; // D_005049C0, the base matrix
+    /* 0x40 */ t2Vector Grid6[8][6];
+    /* 0x1C0 */ t2Vector Grid8[8][8];
+};
 
 void cPS2BezierMan::Init()
 {
@@ -43,12 +46,13 @@ void cPS2BezierMan::Init()
     func_0038D638();
     for (int i = 0; i < 6; i++) {
         for (int j = 0; j < 6; j++) {
-            gBezierUvGrid6x6[j][i] = t2Vector(j * 0.2f, i * 0.2f);
+            reinterpret_cast<tUnknownBezierUvTables*>(&D_005049C0)->Grid6[j][i] = t2Vector(j * 0.2f, i * 0.2f);
         }
     }
     for (int i = 0; i < 8; i++) {
         for (int j = 0; j < 8; j++) {
-            gBezierUvGrid8x8[j][i] = t2Vector(j * (1.0f / 7.0f), i * (1.0f / 7.0f));
+            reinterpret_cast<tUnknownBezierUvTables*>(&D_005049C0)->Grid8[j][i] =
+                t2Vector(j * (1.0f / 7.0f), i * (1.0f / 7.0f));
         }
     }
 }
