@@ -777,9 +777,6 @@ include/vector.h was on hold (bulletin 103/106), so a clobber on the binary oper
 
 ## fe/festaterewards: three partials
 
-- `__20cFEStateMountainRoomP9cUIEnginec` (97.31%, equivalent): retail leaves the first-unlocked-peak loop with
-  a branch-likely whose delay slot stores mPeakNum, and sets up four of the clear loops' pointers before their
-  counter. Tried: for, while, do/while, an endless loop with two breaks, `continue` and an enum counter.
 - `updateMarkers__20cFEStateMountainRoom` (52.86%, equivalent): six marker counters live on the stack with their
   strength-reduced offsets; ours assigns the spill slots and registers differently and copies each marker array's
   base through another register. Tried: a switch or a shared element local (both merge the six branches),
