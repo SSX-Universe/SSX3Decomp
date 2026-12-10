@@ -15163,6 +15163,7 @@ kMAPCOLOR_REGULAR_LOCKED = 0x004C8B48; // size:0x10
 kMAPCOLOR_REGULAR = 0x004C8B58; // size:0x10
 D_004C8BC8 = 0x004C8BC8; // size:0x90
 D_004C8C58 = 0x004C8C58; // size:0xB0
+ssxApp = 0x004C9428; // size:0x120
 GMrandom = 0x004C9548; // size:0x18
 _7cfm_sav$FE_HUD_Mission_kMissionStatusCompleteColour = 0x004D1B28; // size:0x10 main/aivisualeffectsmenu's copy (cfm_sav.h file static)
 _7cfm_sav$FE_HUD_Trick_kLandRepeatTrickPointColourPeak = 0x004D1C08; // size:0x10 main/aivisualeffectsmenu's copy (cfm_sav.h file static)
