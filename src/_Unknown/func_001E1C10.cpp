@@ -11,7 +11,6 @@
 
 INCLUDE_ASM("_Unknown/func_001E1C10", func_001E1C10__Fi);
 #ifdef SKIP_ASM
-// 91.39%: see docs/problematic_functions.md (_Unknown/func_001E1C10).
 // Posts a random message of a peak's category once neither of its two flags is set; on each peak one character
 // (3, 7 and 8) gets the other category.
 void func_001E1C10(int peak)
@@ -28,9 +27,9 @@ void func_001E1C10(int peak)
         }
         tUnknownMessageCategory* category;
         if (character != 3) {
-            category = &kCareerMessageCategories[0x1C];
+            { tUnknownMessageCategory* tbl = kCareerMessageCategories; category = &tbl[0x1C]; }
         } else {
-            category = &kCareerMessageCategories[0x1D];
+            { tUnknownMessageCategory* tbl = kCareerMessageCategories; category = &tbl[0x1D]; }
         }
         int item = func_001E1AD0(category, character);
         if (item != 0x100) {
@@ -44,9 +43,9 @@ void func_001E1C10(int peak)
         }
         tUnknownMessageCategory* category;
         if (character != 7) {
-            category = &kCareerMessageCategories[0x1E];
+            { tUnknownMessageCategory* tbl = kCareerMessageCategories; category = &tbl[0x1E]; }
         } else {
-            category = &kCareerMessageCategories[0x1F];
+            { tUnknownMessageCategory* tbl = kCareerMessageCategories; category = &tbl[0x1F]; }
         }
         int item = func_001E1AD0(category, character);
         if (item != 0x100) {
@@ -60,9 +59,9 @@ void func_001E1C10(int peak)
         }
         tUnknownMessageCategory* category;
         if (character != 8) {
-            category = &kCareerMessageCategories[0x20];
+            { tUnknownMessageCategory* tbl = kCareerMessageCategories; category = &tbl[0x20]; }
         } else {
-            category = &kCareerMessageCategories[0x21];
+            { tUnknownMessageCategory* tbl = kCareerMessageCategories; category = &tbl[0x21]; }
         }
         int item = func_001E1AD0(category, character);
         if (item != 0x100) {
