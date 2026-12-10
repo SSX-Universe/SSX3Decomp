@@ -257,22 +257,14 @@ INCLUDE_ASM("visualfx/lensfx", ProcessLens__10cLensFxMani);
 // Takes the viewport's camera, then projects the view's halos with it.
 void cLensFxMan::ProcessLens(int view)
 {
-    cLensFxMan* self = this;
+    int buffer = 0;
     cGraphicsMan* graphics = D_004A5B80;
-    self->mViewInfo.mViewRect = graphics->GetViewportWindow();
-    self->mViewInfo.mViewMat = graphics->GetView();
-    int i = 0;
-    graphics->UnknownVirtual30(&self->mViewInfo.mFOV, &self->mViewInfo.mZNear, &self->mViewInfo.mZFar);
-    cSunHalo* sun = self->mSunHalo[0];
-    sun[view].Process(self->mViewInfo, view);
-    if (i < self->mNumHalo[0][view]) {
-        cLightHalo (*lights)[256] = self->mLightHalo[0];
-        cLightHalo* halo = lights[view];
-        do {
-            halo->Process(self->mViewInfo);
-            i++;
-            halo++;
-        } while (i < self->mNumHalo[0][view]);
+    mViewInfo.mViewRect = graphics->GetViewportWindow();
+    mViewInfo.mViewMat = graphics->GetView();
+    graphics->UnknownVirtual30(&mViewInfo.mFOV, &mViewInfo.mZNear, &mViewInfo.mZFar);
+    mSunHalo[buffer][view].Process(mViewInfo, view);
+    for (int i = 0; i < mNumHalo[buffer][view]; i++) {
+        mLightHalo[buffer][view][i].Process(mViewInfo);
     }
 }
 #endif
@@ -281,14 +273,14 @@ INCLUDE_ASM("visualfx/lensfx", DrawLens__10cLensFxMani);
 #ifdef SKIP_ASM
 void cLensFxMan::DrawLens(int view)
 {
+    int buffer = 0;
     if (cLensFxMan::mbDrawSun) {
-        cSunHalo* sun = mSunHalo[0];
-        sun[view].Render(mViewInfo, view);
+        mSunHalo[buffer][view].Render(mViewInfo, view);
     }
     beginDrawFrame();
-    for (int i = 0; i < mNumHalo[0][view]; i++) {
-        if (mLightHalo[0][view][i].mbOnScreen) {
-            mLightHalo[0][view][i].Render(view);
+    for (int i = 0; i < mNumHalo[buffer][view]; i++) {
+        if (mLightHalo[buffer][view][i].mbOnScreen) {
+            mLightHalo[buffer][view][i].Render(view);
         }
     }
     endDrawFrame();
