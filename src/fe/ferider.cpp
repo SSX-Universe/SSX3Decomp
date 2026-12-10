@@ -761,8 +761,8 @@ bool cFERider::func_0019FD58()
     if (done) {
         int added[256];
         MEM_fill(added, 0, sizeof(added));
-        tBEProfileSlot* slot = career->Unknown290;
-        for (int i = 0; i < count; i++, slot++) {
+        for (int i = 0; i < count; i++) {
+            tBEProfileSlot* slot = &career->Unknown290[i];
             int file = D_004A1968->func_0019CCE8(mProfileIndex, slot->Unknown0);
             if (file >= 0) {
                 if (files->func_0019E2B0(mCharID, file) && !added[file]) {
@@ -789,8 +789,8 @@ void cFERider::loadModels(cBEProfileLib* career, tBEProfileSlot* previous, bool 
     int count = career->Unknown28C;
     cUnknownBoltDB* db = cBEBoltInterface::func_0014BDB8();
     tUnknownBoltFileManager* files = &SSXApp->m_pAptFE->mBoltFiles;
-    tBEProfileSlot* item = career->Unknown290;
-    for (int i = 0; i < count; i++, item++) {
+    for (int i = 0; i < count; i++) {
+        tBEProfileSlot* item = &career->Unknown290[i];
         if (!loadAll && !item->isEquipped()) {
             if (D_004A1968->func_0019CBE0(mProfileIndex, item->Unknown0) >= 0) {
                 files->func_0019DC20(mCharID, D_004A1968->func_0019CBE0(mProfileIndex, item->Unknown0));
@@ -798,8 +798,8 @@ void cFERider::loadModels(cBEProfileLib* career, tBEProfileSlot* previous, bool 
             }
         }
     }
-    item = career->Unknown290;
-    for (int i = 0; i < count; i++, item++) {
+    for (int i = 0; i < count; i++) {
+        tBEProfileSlot* item = &career->Unknown290[i];
         if (D_004A1968->func_0019CBE0(mProfileIndex, item->Unknown0) < 0) {
             if (loadAll || (item->isEquipped() && (!previous || !previous->isEquipped()))) {
                 tUnknownCharBolt* bolt = db->getBolt(mCharID, item->Unknown0);
