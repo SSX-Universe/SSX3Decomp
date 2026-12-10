@@ -350,6 +350,8 @@ struct tBEStatDefault {
 
 // One entry of the profile's 525-slot table.
 struct tBEProfileSlot {
+    tBEProfileSlot() : Unknown0(-1), Unknown2(0) {} // retail's static initialiser builds the career slots so
+
     /* 0x0 */ short Unknown0; // an ID, -1 for none
     /* 0x2 */ short Unknown2; // flags
 
@@ -446,7 +448,8 @@ struct tBETrackScore {
 class cBEProfileLib {
 public:
     // The character record backupCharProfile saves (PSP name; a cBECharProfileDB there).
-    static char BackupCharProfile[];
+    static cBEProfileLib BackupCharProfile;
+    cBEProfileLib() { Unknown288 = 0; } // as the back end's static initialiser builds the records
     // Frees Unknown288 (0x151368; the PSP's cBECharProfileDB has no destructor).
     ~cBEProfileLib();
     // On the PS2 this copies all ten characters of a profile row, starting at this record.

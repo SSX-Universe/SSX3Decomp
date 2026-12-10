@@ -1662,6 +1662,7 @@ in lib/spch, but only when it reaches MATCH. Functions that already match withou
 | _UnknownLib/func_003D5330 | `func_003D5330` | 95.74% | equivalent | Counts the non-zero entries of the 24-entry table of each in-use slot of D_00517644[4] selected by a mask bit. Identical instruction sequence; only the registers of the four hoisted loop constants differ (retail: base+0x24 in t1, 0x1000000 in t4, 0x928 in t3 and t2; ours allocates them one register lower in a different order). Tried: slot pointer local, entry pointer local, (1 << (i + 24)), count += 1, declaration order, merged condition. |
 | _UnknownLib/func_003DBB68 | `func_003DBB68__FPCcUi` | 90.71% | equivalent | The string for a string table id (devvy LOCALE_getstr): index lookup through func_003DBAE8 when the flags bit 0 is set, then the language chunk and its string offset. Same loads and branches; the little-endian word reads differ in scheduling only: retail computes the field address once (addiu v1,s0,4), reads byte 0 straight off s0 and bytes 3..1 through v1, ours keeps all four through s0. Tried: int and unsigned return types, byte 0 read first into a local, high byte into a local, fields as byte arrays or typed words passed by address, with or without parentheses. The key goes to func_003DBAE8 as an int (the caller zero-extends 16 bits, no sll/sra), so include/localelib.h declares int where the C definition takes a short. |
 | animation/animmodel | `cAnimModel::compile(bool)` | 99.60% | partial | Ported from the PSP compile(bool) (no DevvyDont body): trims and qsorts ModelRefs, lays out bone/morph offsets and part masks, allocates the skeleton arrays (tag strings from the asm; PartBoneOffset is the only one with flags 0x100), resolves each level of detail's blended matrices per variant or per LOD, builds InvDefaultMatrices from each bone's rest tPose (local * parent, then transposeInverse) and copies the texture refs. Same instructions and size (3600 bytes); what is left is the stack-slot order of six spilled values (&BoneOffset, &BoneQuaternion, numBones-1, lod+1, &InvDefaultMatrices, numBones*64): retail spills them in that order, mine puts numBones-1 and numBones*64 first. The PSP-only setAxisAngle/rotate block has no PS2 code. Needed: the morph weights as a ?: expression (an if gave 96.6%), header/data locals before the variant address, the mask as 64 - count - numBones, the pose built with the PSP tPose(as4Vector, asQuaternion) constructor (added to vector.h). Tried for the slots: graphics declared first, the mask through a part pointer, a reference variant. |
+| _Unknown/func_0015B028 | `func_0015B028` | 76.40% | equivalent | The back end's static initialiser/destroyer. Same objects, calls and order; only the destruction of cBELibrary::profileLib differs: retail destroys it as 3 rows of 10 (nested loops with null checks, the shape of an array of a class holding cBEProfileLib[10]), ours as one flat loop of 30 elements. The rest of the difference is register allocation following from that. |
 
 ## render/irradiance: cIrradiance::func_00389CB8 (99.69%)
 
@@ -1672,3 +1673,15 @@ in lib/spch, but only when it reaches MATCH. Functions that already match withou
   cLookAtChaseAlgorithm::calcPose needs. A register-based ("r"(this)) translate would match here.
 - Tried: a pointer to the frame (99.13%: only row 0 goes through the register), setIdentity instead of copying
   Identity (same 99.69%).
+
+## `_Unknown/func_0015B028` — `func_0015B028`
+
+- The back end's statics in retail order: cfm_sav.h, kAnimIDInvalid, cBENewRaceInterface::commandLineTrack(""),
+  gBoltDB, cBELibrary::profileLib, rewardDB, userAwards, gBERules (PSP name; cBERules() calls reset()),
+  worldpainterquery.h, cBEProfileLib::BackupCharProfile (now a cBEProfileLib, not char[]).
+- Constructors this needed: tBEProfileSlot() (-1, 0), cBEProfileLib() (Unknown288 = 0), cBERules() { reset(); },
+  tAnimID(int, int) (the same hunk as func_00283E60). The be units that use them are unchanged.
+- Left: the profileLib destroy loop. Declaring profileLib as `tBEProfileRow profileLib[3]` (a struct holding
+  cBEProfileLib[10]) makes this function MATCH, but every user then compiles differently (with `operator[]` or with
+  a conversion to cBEProfileLib*: beintreward, beintstat, beintscore, beintplayer, beintsavefile and belibrary drop),
+  and the users index it as a plain [3][10] array in retail. How retail gets both isn't known.

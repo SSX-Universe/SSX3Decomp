@@ -52,7 +52,7 @@ extern signed char D_004A125C; // which character it is
 void cBEProfileLib::backupCharProfile(int character)
 {
     D_004A125C = character;
-    MEM_copy(BackupCharProfile, this + character, 0xF88);
+    MEM_copy(&BackupCharProfile, this + character, 0xF88);
 }
 #endif
 
@@ -62,6 +62,6 @@ extern signed char D_004A125C; // which character it is
 
 void cBEProfileLib::restoreCharProfile()
 {
-    MEM_copy(this + D_004A125C, BackupCharProfile, 0xF88);
+    MEM_copy(this + D_004A125C, &BackupCharProfile, 0xF88);
 }
 #endif

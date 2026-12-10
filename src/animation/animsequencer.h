@@ -20,6 +20,11 @@ struct tTrigger {
 // An animation in one of the animation banks (PSP layout). Size 0x4.
 struct tAnimID {
     tAnimID() {} // empty: retail keeps the array constructor loop's counter (cGameAnimMap's constructor)
+    tAnimID(int sourceID, int animID) // the PSP build has a third constructor; its arguments aren't known
+    {
+        SourceID = sourceID;
+        AnimID = animID;
+    }
 
     /* 0x0 */ unsigned int SourceID : 8;
     /* 0x0 */ unsigned int AnimID : 24;
