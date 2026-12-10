@@ -204,9 +204,10 @@ public:
     // One slope style place line (PSP name; 0x1C there, 0x18 here). Only aiIndex is placed (onCreateScreen
     // resets it to -1; the PSP aiIndex is also at 0x10).
     struct tSSPlaceInfo {
-        /* 0x00 */ char Unknown00[0x10];
+        // PSP names; the PS2 has no isTime (size 0x18, PSP 0x1C).
+        /* 0x00 */ char scoreText[16];
         /* 0x10 */ int aiIndex;
-        /* 0x14 */ char Unknown14[0x4];
+        /* 0x14 */ float scoreOffsetX;
     };
 
     cOVStateHUD1P();
@@ -214,6 +215,7 @@ public:
     virtual ~cOVStateHUD1P();
     virtual int handleEvent(int event, void* data);
     virtual void onCreateScreen();
+    virtual void onUpdate();
     // The left edge of an element of the given width (July 17 name; retail takes int where July 17 has char, as no
     // sign extension is made, and has no trailing bool: neither caller sets a3). align is 0 for centred and positive
     // for right aligned; flags bit 0 mirrors the position, and bit 1 then keeps the alignment.
@@ -277,8 +279,8 @@ public:
 
     /* 0x048 */ tHUDRiderInfo mRiderInfo[2]; // PSP name (0x50 on the PSP)
     /* 0x160 */ int Unknown160; // set to 1 by event 8; 0x160-0x168 are cleared by event 9 (no PSP equivalent)
-    /* 0x164 */ int Unknown164;
-    /* 0x168 */ int Unknown168;
+    /* 0x164 */ float Unknown164; // a looping animation frame
+    /* 0x168 */ float Unknown168; // a one-shot animation frame (5 seconds)
     // PSP names from here to 0x3B4 (PSP offsets 0x5C lower).
     /* 0x16C */ float mTimeSeparatorWidth;
     /* 0x170 */ float mTimeValueWidth;

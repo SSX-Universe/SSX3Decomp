@@ -20,6 +20,16 @@
 #include "sound/audiointerface.h"
 #include "sound/ssxaudio.h"
 #include "sound/musicsys.h"
+#include "be/beintnetwork.h"
+#include "be/beintnewrace.h"
+#include "be/beintplayer.h"
+#include "be/berules.h"
+#include "main/gamemodeman.h"
+#include "scripter/ssxscriptengine.h"
+#include "wscript/wscriptman.h"
+#include "ai/ridermetrix.h"
+#include "fe/textpictline.h"
+#include <stdio.h>
 
 INCLUDE_ASM("_Unknown/cOVStateHUD1P", __13cOVStateHUD1PP9cUIEnginei);
 #ifdef SKIP_ASM
@@ -269,7 +279,525 @@ void cOVStateHUD1P::onCreateScreen()
 }
 #endif
 
+
+// Advances a looping animation frame (PSP inline).
+static inline void updateAnimPlayCycle(float& frame, float rate, float max)
+{
+    frame += rate;
+    while (frame > max) {
+        frame -= max;
+    }
+}
+
+// Advances a one-shot animation frame; false (and -1) once it has finished (PSP inline).
+static inline bool updateAnimPlayOnce(float& frame, float rate, float max)
+{
+    if (frame >= max) {
+        frame = -1.0f;
+        return false;
+    }
+    frame += rate;
+    if (frame > max) {
+        frame = max;
+    }
+    return true;
+}
+
 INCLUDE_ASM("_Unknown/cOVStateHUD1P", onUpdate__13cOVStateHUD1P);
+#ifdef SKIP_ASM
+extern const unsigned int D_00478078[]; // the HUD parts each game event shows (mRenderFlags bits), by event
+extern const cOVStateHUD1P::tHUDDef D_00477120; // HUD element 56 (1P table): the big radio text
+extern const cOVStateHUD1P::tHUDDef D_00476BEC; // HUD element 19 (1P table): the slopestyle places
+extern const char* D_004A227C; // the big radio box's first line
+extern char D_004A2138[];      // "%d"
+// The uber glow colours by uber level: under 5, under 10, 10 and above.
+extern const tARGB D_004C8428;
+extern const tARGB D_004C8448;
+extern const tARGB D_004C8468;
+extern const tARGB D_004C8488;
+void func_0020ED20(); // clears the unnamed rider table (func_0020ED20.cpp)
+extern int D_004A275C; // set to whether the HUD shows its 0x40 part (read back by func_0021CB98)
+
+// Per frame (PSP name): picks the HUD parts the game mode, mission and options show, runs the big radio box,
+// slopestyle places, timer and message animations, then each local rider's place, uber, trick level and point
+// challenge state.
+void cOVStateHUD1P::onUpdate()
+{
+    t2Vector zero;
+    t2Vector scale;
+    t2Vector small;
+    cBE::getBE()->getInterface(kInt_Newrace);
+    mRenderFlags = D_00478078[cBENewRaceInterface::newRace.cGameEvent] | (mRenderFlags & 0x70000);
+    cGameModeMan* gameModeMan = SSXApp->getGameManager();
+    int mode = cBENewRaceInterface::newRace.cGameMode;
+    int heatScores = false;
+    if (gameModeMan->iHeatNum == 2) {
+        heatScores = static_cast<unsigned int>(mode - 1) <= static_cast<unsigned int>(gameModeMan->iHeatNum);
+    }
+    if (gameModeMan->bHasPointTarget) {
+        mRenderFlags |= 0x22;
+        mRenderFlags &= ~0x100;
+    }
+    cAI* ai = SSXApp->getGame()->getAI();
+    if (ai->NumberOfPlayersAllocated + ai->NumberOfComputersAllocated >= 2) {
+        mRenderFlags |= 1;
+        mRenderFlags &= ~0x30;
+        cBENetworkInterface* network = static_cast<cBENetworkInterface*>(cBE::getBE()->getInterface(kInt_Network));
+        if (cBENewRaceInterface::newRace.cGamePath != 2 || network->getIsNetworkGame()) {
+            if (mode != 0 && mode != 5) {
+                mRenderFlags |= 0x8000000;
+            }
+        }
+    }
+    int timer = 0;
+    if (mode != 4) {
+        tAIState state = SSXApp->getGame()->getAI()->getAIState();
+        if (state != AIS_EndRace) {
+            timer = 1;
+            if (state != AIS_Race) {
+                mRenderFlags &= ~1;
+            }
+        } else {
+            mRenderFlags &= ~0x30;
+        }
+    }
+    if (cPauseState::isActive(8) && ScriptEngine->IsNISActive() && ScriptEngine->IsActiveNISSkippable()) {
+        if (mNISSkipMessageFrame >= 0.0f) {
+            updateAnimPlayCycle(mNISSkipMessageFrame, 0.008333333768f, 1.0f);
+        } else {
+            mNISSkipMessageFrame = 0.0f;
+        }
+    } else {
+        mNISSkipMessageFrame = -1.0f;
+    }
+    if (cPauseState::isPaused(1)) {
+        return;
+    }
+
+    if (mRenderFlags & 0x10000) {
+        if (mBigRadioAnimFrame < 0.0f) {
+            mBigRadioAnimFrame = 0.0f;
+            mBigRadioBkgdAnimFrame = 0.0f;
+            mBigRadioTextAnimFrame = 0.0f;
+            mBigRadioTextLinesNum = 0;
+            mBigRadioTextLineSongIndexMax = 0;
+            zero.x = 0.0f;
+            zero.y = 0.0f;
+            float width = 0.0f;
+            float height = 0.0f;
+            D_00477120.getScale(scale);
+            mpHUDFont->setScale(scale);
+            small.x = scale.x * 0.7500171661f;
+            small.y = scale.y * 0.7500171661f;
+            Unknown428->setScale(small);
+            mpHUDFont->setShadowOffset(zero);
+            Unknown428->setShadowOffset(zero);
+            float lineHeight = Unknown428->getMaxCharHeight() * scale.y * 0.7500171661f;
+            cSSXAudio* audio = cAudioInterface::bxAudio();
+            strcpy(mBigRadioText[mBigRadioTextLinesNum].text, D_004A227C);
+            mBigRadioText[mBigRadioTextLinesNum].width =
+                mpHUDFont->textExtent(mBigRadioText[mBigRadioTextLinesNum].text, 0, false);
+            if (width < mBigRadioText[mBigRadioTextLinesNum].width) {
+                width = mBigRadioText[mBigRadioTextLinesNum].width;
+            }
+            height = 20.99884033f;
+            mBigRadioText[mBigRadioTextLinesNum].height = height;
+            mBigRadioTextLinesNum++;
+            const char* title = audio->GetMusicSys()->func_002B40F0(-1);
+            do {
+                title = Unknown428->textSmartLimit(Unknown428->Scale.x, title, 300.0f,
+                                                   mBigRadioText[mBigRadioTextLinesNum].text, 0x60);
+                mBigRadioText[mBigRadioTextLinesNum].width =
+                    Unknown428->textExtent(mBigRadioText[mBigRadioTextLinesNum].text, 0, false);
+                if (width < mBigRadioText[mBigRadioTextLinesNum].width) {
+                    width = mBigRadioText[mBigRadioTextLinesNum].width;
+                }
+                mBigRadioText[mBigRadioTextLinesNum].height = lineHeight;
+                height += mBigRadioText[mBigRadioTextLinesNum].height;
+                mBigRadioTextLineSongIndexMax = mBigRadioTextLinesNum++;
+            } while (title);
+            height += 2.999871016f;
+            mBigRadioText[mBigRadioTextLineSongIndexMax].height += 2.999871016f;
+            strcpy(mBigRadioText[mBigRadioTextLinesNum].text, audio->GetMusicSys()->func_002B4120(-1));
+            mBigRadioText[mBigRadioTextLinesNum].width =
+                Unknown428->textExtent(mBigRadioText[mBigRadioTextLinesNum].text, 0, false);
+            if (width < mBigRadioText[mBigRadioTextLinesNum].width) {
+                width = mBigRadioText[mBigRadioTextLinesNum].width;
+            }
+            mBigRadioText[mBigRadioTextLinesNum].height = lineHeight;
+            height += mBigRadioText[mBigRadioTextLinesNum++].height;
+            strcpy(mBigRadioText[mBigRadioTextLinesNum].text, audio->GetMusicSys()->func_002B4150(-1));
+            mBigRadioText[mBigRadioTextLinesNum].width =
+                Unknown428->textExtent(mBigRadioText[mBigRadioTextLinesNum].text, 0, false);
+            if (width < mBigRadioText[mBigRadioTextLinesNum].width) {
+                width = mBigRadioText[mBigRadioTextLinesNum].width;
+            }
+            mBigRadioText[mBigRadioTextLinesNum].height = lineHeight;
+            height += mBigRadioText[mBigRadioTextLinesNum++].height;
+            t2Vector one(1.0f, 1.0f);
+            small.y = 2.0f;
+            small.x = 2.0f;
+            mBigRadioBkgdSize.x = width + 40.0f;
+            mBigRadioBkgdSize.y = height + 28.00471306f;
+            mpHUDFont->setScale(one);
+            Unknown428->setScale(one);
+            mpHUDFont->setShadowOffset(small);
+            Unknown428->setShadowOffset(small);
+        } else {
+            float frame = mBigRadioAnimFrame += 0.01666666754f;
+            if (frame < 0.400000006f) {
+                mBigRadioTextAnimFrame = 0.0f;
+                mBigRadioBkgdAnimFrame = frame * 2.5f;
+            } else if (frame < 0.8000000119f) {
+                mBigRadioBkgdAnimFrame = 1.0f;
+                mBigRadioTextAnimFrame = (frame - 0.400000006f) * 2.5f;
+            } else if (frame < 7.199999809f) {
+                mBigRadioBkgdAnimFrame = 1.0f;
+                mBigRadioTextAnimFrame = 1.0f;
+            } else if (frame < 7.599999905f) {
+                mBigRadioBkgdAnimFrame = 1.0f;
+                mBigRadioTextAnimFrame = 1.0f - (frame - 7.199999809f) * 2.5f;
+            } else if (frame < 8.0f) {
+                mBigRadioTextAnimFrame = 0.0f;
+                mBigRadioBkgdAnimFrame = 1.0f - (frame - 7.599999905f) * 2.5f;
+            } else {
+                mLastSongNameHashId = 0xF0000000;
+                mRenderFlags &= ~0x10000;
+                mBigRadioAnimFrame = -1.0f;
+                mBigRadioBkgdAnimFrame = 0.0f;
+                mBigRadioTextAnimFrame = 0.0f;
+                mBigRadioTextLinesNum = 0;
+                mBigRadioTextLineSongIndexMax = 0;
+            }
+        }
+    }
+
+    if (mRenderFlags & 0x10) {
+        cPlayer* player = SSXApp->getGame()->getAI()->getPlayer(0);
+        int score = player->getMetrix()->getTotals().TotalPoints;
+        if (heatScores) {
+            score += gameModeMan->getHeatScore(player->getAIIndex(), 0);
+        }
+        D_00476BEC.getScale(zero);
+        mpHUDFont->setScale(zero);
+        mMaxScoreTextWidth = 0.0f;
+        const int* rank = cGameModeMan::iCharRank;
+        for (signed char i = 0; i < 3; i++) {
+            int other = cGameModeMan::uiFinalScores[static_cast<signed char>(*rank)];
+            if (score >= other) {
+                mSlopeStylePlaceInfo[i].aiIndex = player->getAIIndex();
+                sprintf(mSlopeStylePlaceInfo[i].scoreText, D_004A2138, score);
+                score = -1;
+            } else {
+                mSlopeStylePlaceInfo[i].aiIndex = -1;
+                sprintf(mSlopeStylePlaceInfo[i].scoreText, D_004A2138, other);
+                rank++;
+            }
+            float width = mSlopeStylePlaceInfo[i].scoreOffsetX = mpHUDFont->textExtent(mSlopeStylePlaceInfo[i].scoreText, 0, false);
+            if (mMaxScoreTextWidth < width) {
+                mMaxScoreTextWidth = width;
+            }
+        }
+        for (signed char i = 0; i < 3; i++) {
+            mSlopeStylePlaceInfo[i].scoreOffsetX = mMaxScoreTextWidth - mSlopeStylePlaceInfo[i].scoreOffsetX;
+        }
+    }
+
+    cWScriptMan* wscript = cWScriptMan::TheWScriptMan;
+    unsigned int mission = wscript->getLocalMissionId();
+    if (mission != 0xFFFFFFFF && wscript->isLocalMissionActive()) {
+        mLastMissionID = mission;
+        mRenderFlags |= 0x400000;
+        mRenderFlags &= ~0x80;
+        if (wscript->isPointsEnabled()) {
+            mRenderFlags |= 0x400;
+            mRenderFlags &= ~0x302;
+        }
+        if (wscript->isCountEnabled()) {
+            mRenderFlags |= 0x800;
+        }
+        if (wscript->isHeightEnabled()) {
+            mRenderFlags |= 0x1000;
+        }
+        if (wscript->isTrickEnabled()) {
+            mRenderFlags |= 0x6000;
+        }
+        if (wscript->isClockEnabled()) {
+            timer = 2;
+        }
+    }
+    if (mEventStateHFX != 0x50 && !updateAnimPlayOnce(mEventStateFrame, 0.01666666754f, 1.0f)) {
+        mEventStateFrame = 0.0f;
+        mEventStateHFX = 0x50;
+    }
+    if ((mRenderFlags & 0x20000) && !updateAnimPlayOnce(mMessageFrame, 0.003333485685f, 1.0f)) {
+        mMessage[0] = 0;
+        mRenderFlags &= ~0x20000;
+    }
+
+    bool eventSet = false;
+    if (timer) {
+        mRenderFlags |= 4;
+        int ticks;
+        int countDown;
+        if (timer == 1) {
+            countDown = false;
+            ticks = SSXApp->getGame()->getAI()->getEventTimerTick();
+            if (gameModeMan->bIsTimedEvent) {
+                countDown = !cBERules::getNoCheckPoints() ? timer : 0;
+            }
+            if (countDown) {
+                ticks = static_cast<unsigned int>(SSXApp->getGameManager()->uiTimeLimit * 0.01666666754f) * 60 - ticks;
+            }
+        } else {
+            ticks = wscript->MissionTicks;
+            countDown = wscript->MissionTicksDir < 0;
+            mRenderFlags |= 8;
+        }
+        if (ticks <= 0) {
+            mTimeHour = 0;
+            mTimeMin = 0;
+            mTimeSec = 0;
+            mTimeSecFrac = 0;
+        } else {
+            float secs = ticks * 0.01666666754f;
+            int whole = static_cast<int>(secs);
+            if (!(mRenderFlags & 8)) {
+                mTimeSecFrac = 0;
+                if (countDown) {
+                    whole += ticks - whole * 60 > 0;
+                }
+            } else {
+                mTimeSecFrac = static_cast<int>((secs - whole) * 100.0f);
+            }
+            mTimeHour = whole / 3600;
+            whole %= 3600;
+            mTimeMin = whole / 60;
+            mTimeSec = whole % 60;
+        }
+        if (countDown && ticks < 601) {
+            if (ticks > 0) {
+                if (mTimeAlertAnimFrame < 0.0f) {
+                    mTimeAlertAnimFrame = 0.0f;
+                } else {
+                    updateAnimPlayCycle(mTimeAlertAnimFrame, 0.01666666754f, 1.0f);
+                }
+            } else {
+                mTimeAlertAnimFrame = 0.5f;
+            }
+        } else {
+            mTimeAlertAnimFrame = -1.0f;
+        }
+    }
+    if (Unknown160 && !mbHideHUD && !mHideHUDOV) {
+        mRenderFlags |= 0x80000;
+        updateAnimPlayCycle(Unknown164, 0.01666666754f, 1.0f);
+        if (!updateAnimPlayOnce(Unknown168, 0.01666666754f, 5.0f)) {
+            Unknown160 = 0;
+            Unknown164 = 0.0f;
+            mRenderFlags &= ~0x80000;
+            Unknown168 = 0.0f;
+        }
+    }
+    if (SSXApp->getGame()->getViewMan()->m_uiNumView >= 2) {
+        mRenderFlags &= ~0x1000000;
+    }
+
+    bool lowDetail = false;
+    cBENewPlayerInterface* newPlayer = static_cast<cBENewPlayerInterface*>(cBE::getBE()->getInterface(kInt_Newplayer));
+    tBEOptionDB options = static_cast<cBEOptionInterface*>(cBE::getBE()->getInterface(kInt_Option))->getOptions();
+    if (options.iHUDDetail == 1) {
+        lowDetail = true;
+        mRenderFlags &= 0xF8EF7FBF;
+        if (!(mRenderFlags & 0x2000)) {
+            mRenderFlags &= ~0x4000;
+        }
+    }
+    if (SSXApp->getGame()->getAI()->isRaceFinished()) {
+        mRenderFlags &= 0x170000;
+    }
+
+    for (int i = 0; i < 2; i++) {
+        tHUDRiderInfo& info = mRiderInfo[i];
+        info.renderFilterMask = 0;
+        info.renderAddMask = 0;
+        info.pointOffset = 0;
+        info.renderCenterAreaDisplay = 0;
+        if (info.rider < 0) {
+            break;
+        }
+        cRider* rider = SSXApp->getGame()->getAI()->getRider(info.rider);
+        if (heatScores) {
+            info.pointOffset = gameModeMan->getHeatScore(rider->getAIIndex(), 0);
+        }
+        if (mode != 4 && rider->isPastFinishLine()) {
+            if (rider->getDidNotFinish()) {
+                info.renderCenterAreaDisplay = 2;
+            } else {
+                info.renderCenterAreaDisplay = 1;
+            }
+            info.renderFilterMask = ~0x100000;
+            continue;
+        }
+        if (newPlayer->hasVisitedPeakWC(info.rider, static_cast<eBEPeakID>(1)) ||
+            newPlayer->hasVisitedPeakWC(info.rider, static_cast<eBEPeakID>(2))) {
+            info.renderFilterMask |= 0x1000000;
+        }
+        cRiderMetrix* metrix = rider->getMetrix();
+        if (mRenderFlags & 0x100000) {
+            if ((mRenderFlags & 4) &&
+                (metrix->hasActiveHUDfx(kHFX_CheckpointTime) || metrix->hasActiveHUDfx(kHFX_SplitTime) ||
+                 metrix->hasActiveHUDfx(kHFX_SplitPoints))) {
+                info.renderFilterMask |= 0x100000;
+            } else if (metrix->hasActiveHUDfx(kHFX_WrongWay)) {
+                info.renderCenterAreaDisplay = 4;
+            } else if ((mRenderFlags & 0x4000) && metrix->hasActiveHUDfx(kHFX_EarnMonsterTrick)) {
+                info.renderCenterAreaDisplay = 5;
+            } else if (metrix->hasActiveHUDfx(kHFX_Frag)) {
+                info.renderCenterAreaDisplay = 6;
+            }
+        }
+        if (metrix->hasActiveHUDfx(kHFX_EarnCollectible)) {
+            info.renderAddMask |= 0x80;
+            info.renderFilterMask |= 0x8400031;
+            if (info.renderCenterAreaDisplay == 0 || info.renderCenterAreaDisplay >= 4) {
+                info.renderCenterAreaDisplay = 3;
+            }
+        }
+        if (metrix->hasActiveHUDfx(kHFX_WipeoutRecover) || metrix->hasActiveHUDfx(kHFX_EarnWipeoutRecover)) {
+            info.renderFilterMask |= 0x4000;
+        }
+        if (mRenderFlags & 1) {
+            bool first = rider->RaceRanking == 0;
+            if (info.currRank >= 0) {
+                if (info.rankAnimFrame >= 0.0f) {
+                    updateAnimPlayOnce(info.rankAnimFrame, first ? 0.02645688877f : 0.1484171599f, 1.0f);
+                }
+                if (info.currRank != rider->RaceRanking) {
+                    info.rankAnimFrame = 0.0f;
+                }
+            }
+            info.currRank = rider->RaceRanking;
+            if (first) {
+                if (info.rankGlowFrame >= 0.0f) {
+                    updateAnimPlayCycle(info.rankGlowFrame, 0.02678215876f, 2.0f);
+                } else {
+                    info.rankGlowFrame = 0.0f;
+                }
+            } else {
+                info.rankGlowFrame = -1.0f;
+            }
+        } else if (info.currRank >= 0) {
+            info.rankAnimFrame = -1.0f;
+            info.currRank = -1;
+            info.rankGlowFrame = -1.0f;
+        }
+
+        cHUDFX* fx = metrix->getHUDfx(kHFX_UberState);
+        if (!fx->isFree()) {
+            if (fx->Data < 5) {
+                info.uberGlowColour = D_004C8428;
+            } else if (fx->Data < 10) {
+                info.uberGlowColour = D_004C8448;
+            } else if (fx->Data == 10) {
+                info.uberGlowColour = D_004C8468;
+            } else {
+                info.uberGlowColour = D_004C8488;
+            }
+            float percent = fx->getAnimPercent();
+            if (percent == 1.0f) {
+                info.uberGlowFrame = -1.0f;
+                mTextUberIndexLast = (mTextUberIndexLast + 1) % 2;
+                makeTextPictLine(&mTextUberHelp, D_004A21D0[mTextUberIndexLast], Unknown428, D_004A4F50);
+            } else {
+                if (info.uberGlowFrame < 0.0f) {
+                    info.uberGlowFrame = 1.0f;
+                } else {
+                    updateAnimPlayCycle(info.uberGlowFrame,
+                                        0.03333333507f / ((1.0f - percent) * 0.9104143977f + 0.0299725607f), 2.0f);
+                }
+                if (!metrix->hasActiveHUDfx(kHFX_TrickName) && !metrix->hasActiveHUDfx(kHFX_EarnWipeoutRecover) &&
+                    !metrix->hasActiveHUDfx(kHFX_WipeoutRecover)) {
+                    info.renderAddMask |= 0x2000000;
+                }
+            }
+        } else {
+            info.uberGlowFrame = -1.0f;
+        }
+        fx = metrix->getHUDfx(kHFX_AirUber);
+        if (!fx->isFree()) {
+            if (info.uberSpinFrame < 0.0f) {
+                info.uberSpinFrame = 0.5f;
+            } else {
+                updateAnimPlayCycle(info.uberSpinFrame, 0.0879163444f, 1.0f);
+            }
+        } else {
+            info.uberSpinFrame = -1.0f;
+        }
+        fx = metrix->getHUDfx(kHFX_PotentialPoints);
+        if (!fx->isFree()) {
+            int level = fx->Data;
+            if (info.potentialTrickLevelChangeAnimFrame >= 0.0f) {
+                updateAnimPlayOnce(info.potentialTrickLevelChangeAnimFrame, 0.02083333395f, 1.0f);
+            }
+            if (info.lastPotentialTrickLevel >= 0 && info.lastPotentialTrickLevel != level) {
+                info.potentialTrickLevelChangeAnimFrame = 0.0f;
+            }
+            info.lastPotentialTrickLevel = level;
+        } else if (info.lastPotentialTrickLevel >= 0) {
+            info.potentialTrickLevelChangeAnimFrame = -1.0f;
+            info.lastPotentialTrickLevel = -1;
+        }
+        if (mRenderFlags & 0x20) {
+            int points = rider->getMetrix()->getTotals().TotalPoints;
+            int target = gameModeMan->uiPointTarget;
+            if (info.pointChallengeSuccessAnimFrame >= 0.0f) {
+                updateAnimPlayOnce(info.pointChallengeSuccessAnimFrame, 0.01666666754f, 1.0f);
+            } else if (!info.beatPointChallenge) {
+                if (points >= target) {
+                    info.pointChallengeSuccessAnimFrame = 0.0f;
+                    info.beatPointChallenge = 1;
+                }
+            } else if (points < target) {
+                info.beatPointChallenge = 0;
+                info.pointChallengeSuccessAnimFrame = -1.0f;
+            }
+        } else if (info.beatPointChallenge && !gameModeMan->bHasPointTarget) {
+            info.beatPointChallenge = 0;
+            info.pointChallengeSuccessAnimFrame = -1.0f;
+        }
+        if (!eventSet) {
+            fx = metrix->getHUDfx(kHFX_MissionStart);
+            if (!fx->isFree() && fx->getAnimPercent() == 0.0f) {
+                mEventStateFrame = 0.0f;
+                mEventStateHFX = 8;
+                eventSet = true;
+                mEventStateData = 0;
+            }
+            if (!eventSet) {
+                fx = metrix->getHUDfx(kHFX_MissionSuccess);
+                if (!fx->isFree()) {
+                    mRenderFlags |= 0x400000;
+                    if (fx->getAnimPercent() == 0.0f) {
+                        mEventStateFrame = 0.0f;
+                        mEventStateHFX = 0x3A;
+                        eventSet = true;
+                        mEventStateData = fx->DisplayInt;
+                    }
+                }
+            }
+        }
+        if (lowDetail) {
+            info.renderAddMask &= 0xF8EF7FBF;
+        }
+    }
+    if (mEventStateHFX != 0x50) {
+        mRenderFlags &= ~0x100000;
+    }
+    D_004A275C = (static_cast<int>(mRenderFlags) >> 6) & 1;
+    func_0020ED20();
+}
+#endif
 
 INCLUDE_ASM("_Unknown/cOVStateHUD1P", handleEvent__13cOVStateHUD1PiPv);
 #ifdef SKIP_ASM

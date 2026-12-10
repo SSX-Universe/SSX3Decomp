@@ -4427,6 +4427,7 @@ __20tUnknownHUDRiderPart = 0x0020EAA0; //type:func
 _$_20tUnknownHUDRiderPart = 0x0020EB08; //type:func
 func_0020EB50__20tUnknownHUDRiderPartRC5tRectT1 = 0x0020EB50; //type:func
 func_0020EC18__20tUnknownHUDRiderPartRC5tRectT1 = 0x0020EC18; //type:func
+func_0020ED20__Fv = 0x0020ED20; //type:func
 func_0020EDA0__20tUnknownHUDRiderPartP6cRider = 0x0020EDA0; //type:func
 func_0020FB40__20tUnknownHUDRiderPartP6cRideri = 0x0020FB40; //type:func
 func_002105B0__Fi = 0x002105B0; //type:func
