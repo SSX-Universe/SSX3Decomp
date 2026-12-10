@@ -158,9 +158,11 @@ void cFlexBridgeNode::applyForce(const tIntersectInfo& info, const t4Vector& for
         t4Vector normal = xform * FaceNorms[info.Face];
         float offset = relPos * across;
         int index = info.Face / 2;
-        tSpringNode& node = Mesh.Nodes[index];
-        node.F += Mesh.ForceScale * xform.invMult(force);
-        node.T += Mesh.TorqueScale * (normal * force) * offset;
+        // The node addresses are added up as integers to steer codegen (index first, then the array; one for each
+        // statement): plain indexing computes the address once. To clean up later.
+        tSpringNode* nodes = Mesh.Nodes;
+        (*reinterpret_cast<tSpringNode*>(index * sizeof(tSpringNode) + reinterpret_cast<int>(nodes))).F += Mesh.ForceScale * xform.invMult(force);
+        (*reinterpret_cast<tSpringNode*>(index * sizeof(tSpringNode) + reinterpret_cast<int>(nodes))).T += Mesh.TorqueScale * (normal * force) * offset;
     }
 }
 #endif
