@@ -35,7 +35,7 @@ public:
     /* 0x10 */ int m_iMaxLights;
 };
 
-// Inline bodies (their out-of-line copies are in inline/ps2lightman_394D30).
+// Inline bodies (their out-of-line copies are in inline/ps2lightman_394C68).
 inline void cPS2LightMan::SetAmbient(const tARGB& colour)
 {
 }

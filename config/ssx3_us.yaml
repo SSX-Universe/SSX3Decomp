@@ -1120,17 +1120,8 @@ segments:
       - [0x28ec20, cpp, _Unknown/func_0038DC20]  # needs to be sorted
       - [0x28ec28, cpp, _Unknown/func_0038DC28]  # needs to be sorted
       - [0x28ec48, cpp, _Unknown/func_0038DC48]  # needs to be sorted
-      - [0x28ec50, cpp, _Unknown/func_0038DC50]  # needs to be sorted
-      - [0x28ec58, cpp, _Unknown/func_0038DC58]  # needs to be sorted
-      - [0x28ec60, cpp, _Unknown/func_0038DC60]  # needs to be sorted
-      - [0x28ec68, cpp, _Unknown/func_0038DC68]  # needs to be sorted
-      - [0x28ec70, cpp, _Unknown/func_0038DC70]  # needs to be sorted
-      - [0x28eee8, cpp, _Unknown/func_0038DEE8]  # needs to be sorted
-      - [0x28ef38, cpp, _Unknown/func_0038DF38]  # needs to be sorted
-      - [0x28ef98, cpp, _Unknown/func_0038DF98]  # needs to be sorted
-      - [0x28f008, cpp, _Unknown/func_0038E008]  # needs to be sorted
-      - [0x28f0a8, cpp, _Unknown/func_0038E0A8]  # needs to be sorted
-      - [0x28f118, cpp, render/2drender]
+      - [0x28ec50, cpp, render/ps2lightman]
+      - [0x28f0a8, cpp, render/2drender]
       - [0x28fe78, cpp, _Unknown/func_0038EE78]  # needs to be sorted
       - [0x2902a8, cpp, _Unknown/func_0038F2A8]  # needs to be sorted
       - [0x290300, cpp, render/ps2scratchpad]
@@ -1168,8 +1159,6 @@ segments:
       - [0x295bc0, cpp, inline/ps2bezierman_394BC0]
       - [0x295c40, cpp, inline/lightman_394C40]
       - [0x295c68, cpp, inline/ps2lightman_394C68]
-      - [0x295c88, cpp, render/ps2lightman]
-      - [0x295d30, cpp, inline/ps2lightman_394D30]
       - [0x295d50, cpp, _Unknown/func_00394D50]  # needs to be sorted
       - [0x295ed0, cpp, _Unknown/func_00394ED0]  # needs to be sorted
       - [0x296000, cpp, inline/ps2defermanager_395000]

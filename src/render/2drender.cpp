@@ -5,6 +5,23 @@
 #include "render/graphicsman.h"
 #include "util/menu.h"
 
+INCLUDE_ASM("render/2drender", func_0038E0A8__FPC8t2VectorPC8t3Matrix);
+#ifdef SKIP_ASM
+// Transforms a 2D point by the matrix, rows 0 and 1 for the axes and row 2 for the offset; z is 0, w is 1
+// (unnamed; returns the vector through a hidden pointer).
+t4Vector func_0038E0A8(const t2Vector* point, const t3Matrix* m)
+{
+    float x = point->x;
+    float y = point->y;
+    t4Vector result;
+    result.x = (*m)[0][0] * x + (*m)[1][0] * y + (*m)[2][0];
+    result.y = (*m)[0][1] * x + (*m)[1][1] * y + (*m)[2][1];
+    result.z = 0.0f;
+    result.w = 1.0f;
+    return result;
+}
+#endif
+
 INCLUDE_ASM("render/2drender", func_0038E118__9c2DRenderP18tUnknownMenuVertexPCf);
 #ifdef SKIP_ASM
 // Sets the four vertex positions of a quad from rect {x, y, w, h}, in strip order, at z 0 and w 1, and draws it

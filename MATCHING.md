@@ -339,6 +339,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `network/dsockchannel` | 11 | 0 | 0 | 11 |
 | `online/dnasman` | 11 | 0 | 0 | 11 |
 | `realcore/system/cmn/printstr` | 11 | 0 | 0 | 11 |
+| `render/2drender` | 11 | 0 | 0 | 11 |
 | `render/ps2scratchpad` | 11 | 0 | 0 | 11 |
 | `replay/replaycache` | 11 | 0 | 0 | 11 |
 | `sharedfileio/llsharedfileio` | 11 | 0 | 0 | 11 |
@@ -356,6 +357,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `dirtysock/protoaries-e` | 10 | 0 | 0 | 10 |
 | `inline/commchannel_267D88` | 10 | 0 | 0 | 10 |
 | `inline/debugfe_1DBAB8` | 10 | 0 | 0 | 10 |
+| `inline/ps2lightman_394C68` | 10 | 0 | 0 | 10 |
 | `inline/tube_396838` | 10 | 0 | 0 | 10 |
 | `input/inputmap` | 10 | 0 | 0 | 10 |
 | `intersect/worldrider` | 10 | 0 | 0 | 10 |
@@ -363,7 +365,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `object/animcombo` | 9 | 1 | 0 | 10 |
 | `object/animobject` | 10 | 0 | 0 | 10 |
 | `realcore/file/cmn/syncfile` | 10 | 0 | 0 | 10 |
-| `render/2drender` | 10 | 0 | 0 | 10 |
 | `scripter/datamanager` | 10 | 0 | 0 | 10 |
 | `scripter/scriptobjcam` | 9 | 1 | 0 | 10 |
 | `sound/audiointerface` | 10 | 0 | 0 | 10 |
@@ -391,6 +392,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `intersect/worldline` | 9 | 0 | 0 | 9 |
 | `object/meshanimnode` | 9 | 0 | 0 | 9 |
 | `object/spline3d` | 9 | 0 | 0 | 9 |
+| `render/ps2lightman` | 9 | 0 | 0 | 9 |
 | `scripter/videngine` | 9 | 0 | 0 | 9 |
 | `sound/asyncsys` | 9 | 0 | 0 | 9 |
 | `visualfx/transitions` | 9 | 0 | 0 | 9 |
@@ -519,7 +521,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `render/bxps2deferman` | 5 | 0 | 0 | 5 |
 | `render/dmautil` | 5 | 0 | 0 | 5 |
 | `render/playerlights` | 5 | 0 | 0 | 5 |
-| `render/ps2lightman` | 5 | 0 | 0 | 5 |
 | `shape/cmn/unpackf` | 3 | 2 | 0 | 5 |
 | `snd/cmn/smemman` | 5 | 0 | 0 | 5 |
 | `snd/cmn/ssysinit` | 5 | 0 | 0 | 5 |
@@ -558,7 +559,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `inline/ovstaterewardslist_222100` | 4 | 0 | 0 | 4 |
 | `inline/physicsmodifier_361488` | 4 | 0 | 0 | 4 |
 | `inline/player_1446D0` | 4 | 0 | 0 | 4 |
-| `inline/ps2lightman_394D30` | 4 | 0 | 0 | 4 |
 | `inline/scriptentity_284850` | 4 | 0 | 0 | 4 |
 | `inline/setupman_268658` | 4 | 0 | 0 | 4 |
 | `inline/transitions_2F8030` | 4 | 0 | 0 | 4 |
@@ -1142,16 +1142,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_0038DC20` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0038DC28` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0038DC48` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_0038DC50` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_0038DC58` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_0038DC60` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_0038DC68` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_0038DC70` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_0038DEE8` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_0038DF38` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_0038DF98` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_0038E008` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_0038E0A8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0038EE78` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0038F2A8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0038F7B0` | 1 | 0 | 0 | 1 |
@@ -1945,7 +1935,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `inline/playbackman_1448A8` | 1 | 0 | 0 | 1 |
 | `inline/prewindcontrol_141888` | 1 | 0 | 0 | 1 |
 | `inline/ps2defermanager_395000` | 1 | 0 | 0 | 1 |
-| `inline/ps2lightman_394C68` | 1 | 0 | 0 | 1 |
 | `inline/radarriderinfo_21CB70` | 1 | 0 | 0 | 1 |
 | `inline/railmannode_361D78` | 1 | 0 | 0 | 1 |
 | `inline/railmodifier_360D40` | 1 | 0 | 0 | 1 |
@@ -5748,86 +5737,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `func_0038DC48()` | Matching | 100.00% | 8 |
-
-### `_Unknown/func_0038DC50`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cLightInst::CreateAmbient(tARGB const &, float)` | Matching | 100.00% | 8 |
-
-### `_Unknown/func_0038DC58`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cLightInst::CreateDirectional(tARGB const &, t3Vector const &, float)` | Matching | 100.00% | 8 |
-
-### `_Unknown/func_0038DC60`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cLightInst::CreatePoint(tARGB const &, t3Vector const &, float, int)` | Matching | 100.00% | 8 |
-
-### `_Unknown/func_0038DC68`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cLightInst::CreateSpot(tARGB const &, t3Vector const &, t3Vector const &, float, float, int, float)` | Matching | 100.00% | 8 |
-
-### `_Unknown/func_0038DC70`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cPS2LightMan::CreateLights(tLightRecord *, int, int)` | Matching | 99.99% | 632 |
-
-### `_Unknown/func_0038DEE8`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cPS2LightMan::CreateAmbient(int, tARGB const &, float)` | Matching | 100.00% | 80 |
-
-### `_Unknown/func_0038DF38`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cPS2LightMan::CreateDirectional(int, tARGB const &, t3Vector const &, float)` | Matching | 100.00% | 96 |
-
-### `_Unknown/func_0038DF98`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cPS2LightMan::CreatePoint(int, tARGB const &, t3Vector const &, float, int)` | Matching | 100.00% | 112 |
-
-### `_Unknown/func_0038E008`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cPS2LightMan::CreateSpot(int, tARGB const &, t3Vector const &, t3Vector const &, float, float, int, float)` | Matching | 100.00% | 160 |
-
-### `_Unknown/func_0038E0A8`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_0038E0A8(const t2Vector*, const t3Matrix*)` | Matching | 100.00% | 112 |
 
 ### `_Unknown/func_0038EE78`
 
@@ -20258,18 +20167,16 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `inline/ps2lightman_394C68`
 
-1 matching, 0 partial, 0 not started (1 total)
+10 matching, 0 partial, 0 not started (10 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `cPS2LightMan::GetLightObj(int)` | Matching | 100.00% | 16 |
+| `cPS2LightMan::Purge` | Matching | 100.00% | 40 |
+| `cPS2LightMan::ResetDynamicLights` | Matching | 100.00% | 8 |
+| `cPS2LightMan::GetDynamicLight` | Matching | 100.00% | 24 |
+| `cPS2LightMan::Init(int)` | Matching | 99.50% | 80 |
 | `cPS2LightMan::~cPS2LightMan(void)` | Matching | 0.00% | 32 |
-
-### `inline/ps2lightman_394D30`
-
-4 matching, 0 partial, 0 not started (4 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
 | `cPS2LightMan::SetAmbient(tARGB const &)` | Matching | 0.00% | 8 |
 | `cPS2LightMan::LoadLight(int, int)` | Matching | 0.00% | 8 |
 | `cPS2LightMan::SetChannel(int, int)` | Matching | 0.00% | 8 |
@@ -24977,10 +24884,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `render/2drender`
 
-10 matching, 0 partial, 0 not started (10 total)
+11 matching, 0 partial, 0 not started (11 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `func_0038E0A8(const t2Vector*, const t3Matrix*)` | Matching | 100.00% | 112 |
 | `c2DRender::drawRect(tBxVertex *, tRect const &, tRect const &, t3Matrix const &)` | Matching | 99.99% | 480 |
 | `c2DRender::func_0038E2E8(tUnknownMenuVertex *, float const *, t3Matrix const *)` | Matching | 99.99% | 384 |
 | `c2DRender::func_0038E468(tUnknownMenuVertex *, float const *, t3Matrix const *)` | Matching | 99.99% | 384 |
@@ -25517,15 +25425,19 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `render/ps2lightman`
 
-5 matching, 0 partial, 0 not started (5 total)
+9 matching, 0 partial, 0 not started (9 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `cPS2LightMan::GetLightObj(int)` | Matching | 100.00% | 16 |
-| `cPS2LightMan::Purge` | Matching | 100.00% | 40 |
-| `cPS2LightMan::ResetDynamicLights` | Matching | 100.00% | 8 |
-| `cPS2LightMan::GetDynamicLight` | Matching | 100.00% | 24 |
-| `cPS2LightMan::Init(int)` | Matching | 99.50% | 80 |
+| `cLightInst::CreateAmbient(tARGB const &, float)` | Matching | 100.00% | 8 |
+| `cLightInst::CreateDirectional(tARGB const &, t3Vector const &, float)` | Matching | 100.00% | 8 |
+| `cLightInst::CreatePoint(tARGB const &, t3Vector const &, float, int)` | Matching | 100.00% | 8 |
+| `cLightInst::CreateSpot(tARGB const &, t3Vector const &, t3Vector const &, float, float, int, float)` | Matching | 100.00% | 8 |
+| `cPS2LightMan::CreateAmbient(int, tARGB const &, float)` | Matching | 100.00% | 80 |
+| `cPS2LightMan::CreateDirectional(int, tARGB const &, t3Vector const &, float)` | Matching | 100.00% | 96 |
+| `cPS2LightMan::CreatePoint(int, tARGB const &, t3Vector const &, float, int)` | Matching | 100.00% | 112 |
+| `cPS2LightMan::CreateSpot(int, tARGB const &, t3Vector const &, t3Vector const &, float, float, int, float)` | Matching | 100.00% | 160 |
+| `cPS2LightMan::CreateLights(tLightRecord *, int, int)` | Matching | 99.99% | 632 |
 
 ### `render/ps2scratchpad`
 
