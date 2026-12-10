@@ -7,10 +7,11 @@
 extern const char D_004A2EE8[];
 
 // The key the library is given (small data).
+// Two words, not bytes: the word alignment lets GCC copy it with ldl/ldr straight off gp, as retail does.
 struct tUnknownDNASKey {
-    unsigned char Bytes[8];
+    int Words[2];
 };
-extern const tUnknownDNASKey D_004A2ED8;
+extern tUnknownDNASKey D_004A2ED8;
 
 // The parameters DirtyDnasStart starts the authentication with. Size 0xA0.
 struct tUnknownDNASParam {
