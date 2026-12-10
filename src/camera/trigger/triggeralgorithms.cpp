@@ -251,7 +251,17 @@ INCLUDE_ASM("camera/trigger/triggeralgorithms", func_00175A20);
 // config/static_inits.txt.
 #endif
 
-INCLUDE_ASM("camera/trigger/triggeralgorithms", func_00176270);
+INCLUDE_ASM("camera/trigger/triggeralgorithms", func_00176270__FP16cCameraAlgorithmi);
+#ifdef SKIP_ASM
+// Uncalled copy of cCameraAlgorithm's deleting destructor (docs/problematic_functions.md: second copies).
+void func_00176270(cCameraAlgorithm* algorithm, int flags)
+{
+    algorithm->cCameraAlgorithm::~cCameraAlgorithm();
+    if (flags & 1) {
+        ::operator delete(algorithm);
+    }
+}
+#endif
 
 INCLUDE_ASM("camera/trigger/triggeralgorithms", func_001762A0__Fv);
 #ifdef SKIP_ASM
@@ -296,7 +306,14 @@ INCLUDE_ASM("camera/trigger/triggeralgorithms", func_001762E8__Fv);
 void func_001762E8() {}
 #endif
 
-INCLUDE_ASM("camera/trigger/triggeralgorithms", func_001762F0);
+INCLUDE_ASM("camera/trigger/triggeralgorithms", func_001762F0__FP16cCameraAlgorithmb);
+#ifdef SKIP_ASM
+// Uncalled copy of cCameraAlgorithm::updateAlgorithm, which just calls update() (second copies).
+void func_001762F0(cCameraAlgorithm* algorithm, bool ignoreCollisions)
+{
+    algorithm->update();
+}
+#endif
 
 INCLUDE_ASM("camera/trigger/triggeralgorithms", func_00176318__Fv);
 #ifdef SKIP_ASM
@@ -355,7 +372,14 @@ INCLUDE_ASM("camera/trigger/triggeralgorithms", getBoundAction__17cBoundedAlgori
 // cBoundedAlgorithm::getBoundAction() is inline in cameraalgorithms.h; emitted here by the pragma.
 #endif
 
-INCLUDE_ASM("camera/trigger/triggeralgorithms", func_00176438);
+INCLUDE_ASM("camera/trigger/triggeralgorithms", func_00176438__FPC16cScriptAlgorithm);
+#ifdef SKIP_ASM
+// Uncalled copy of a one-line getter of the word at 0x18 (second copies); which inline it copies is not known.
+cScriptCameraController* func_00176438(const cScriptAlgorithm* algorithm)
+{
+    return algorithm->Controller;
+}
+#endif
 
 INCLUDE_ASM("camera/trigger/triggeralgorithms", pos__9cCTObject);
 #ifdef SKIP_ASM
