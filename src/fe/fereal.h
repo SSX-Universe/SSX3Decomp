@@ -34,9 +34,13 @@ public:
     cGameConnMan();
     virtual ~cGameConnMan();
     void func_00263CF0(); // unnamed (see docs/unnamed_symbols.md): cRealFE::update calls it
+    bool func_unknownTimedOut() const { return Unknown10 < 0.0f; } // inline in retail; no name known
 
-    /* 0x0 */ int Unknown0;
-    char Unknown4[0x10];
+    /* 0x00 */ int Unknown0;   // the state: 1 once connecting
+    /* 0x04 */ int Unknown04;  // the race channel
+    /* 0x08 */ bool Unknown08; // this console hosts
+    /* 0x0C */ int Unknown0C;  // the cancel flag
+    /* 0x10 */ float Unknown10; // the connection timeout
 };
 class cMoviePlayer;
 

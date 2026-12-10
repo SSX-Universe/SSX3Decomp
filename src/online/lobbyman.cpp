@@ -11,9 +11,11 @@
 #include <stdlib.h>
 #include "be/be.h"
 #include "be/beintnetwork.h"
+#include "be/beintoption.h"
 #include "be/beintnewrace.h"
 #include "be/berules.h"
 #include "main/ssxapp.h"
+#include "main/loadscreens.h"
 #include "network/commsystem.h"
 #include "network/gamecomm.h"
 #include "ui/uiengine.h"
@@ -30,6 +32,8 @@ extern int D_004A3180; // added to 4 for the CHAN field of a rank list request (
 extern float D_004A5154; // unnamed; set to 21 when a "lockChal" goes out
 extern float kLobbyTimeoutBroadband; // 60: the connection timeout on broadband (unnamed)
 extern float kLobbyTimeoutDefault; // 180: the timeout otherwise (unnamed)
+extern float kNetworkLatency; // 1/60: the race latency (unnamed)
+extern float kRaceConnectTimeout; // 60: the race connection timeout (unnamed)
 extern char D_004A2F18[]; // the language code sent as LANG
 extern char D_004A2F20[]; // the country code
 
@@ -42,7 +46,7 @@ inline void LobbyMan::postEvent(int type)
 
 INCLUDE_ASM("online/lobbyman", func_00259098__FPvii);
 #ifdef SKIP_ASM
-void func_002639E0(void* connMan, int address, int isHost, int controllerId, int cancelFlag); // starts the race connection
+void func_002639E0(void* connMan, int address, bool isHost, int controllerId, int cancelFlag); // starts the race connection
 
 // Starts the peer-to-peer race connection for the lobby's game: the opponent's address when hosting, else the host's;
 // gives the network interface the character and the two names, submits it and connects.
@@ -620,6 +624,132 @@ void LobbyMan::func_0025AB40(const char* player, const char* text)
 #endif
 
 INCLUDE_ASM("online/lobbyman", func_0025AC50__8LobbyMan);
+#ifdef SKIP_ASM
+// The per-frame update. With the lobby API up: runs it, takes its status and advertises the persona, then handles a
+// disconnect (event 0x115) or works the state: 2 waits for the server name lookup and connects (error dnsf when it
+// fails), 3 waits for the connection (down when the server says so, time on timeout), 0x1A waits for the buddy
+// server (its error, or state 1 and event 0xDA), 0x17 and 0x18 count the challenge down (event 0x112, then drop the
+// challenge or back out of it), 0x14 times the quick match out (event 0xE6); any other busy state but 0x16 and 0x19
+// times out with time. Outside a game (0x19) it shuts the race connection or channel 0, re-sorts the room lists when
+// in a room and counts the two timers down. Always runs the buddy manager and hands every queued event to
+// func_0017D260, deleting it after.
+void LobbyMan::func_0025AC50()
+{
+    if (LobbyApi) {
+        LobbyApiUpdate(LobbyApi);
+        unsigned int status = func_003E8FB8(LobbyApi);
+        func_0025A650();
+        if (Unknown10) {
+            Unknown10 = 0;
+            func_0025B800();
+            mEvents.push_back(new ("NetEvent", 0x20000000, 0) online::Event(0x115));
+        } else {
+            int state = Unknown00;
+            if (state == 2) {
+                int done = Unknown58->Done(Unknown58);
+                if (done > 0) {
+                    unsigned int address = Unknown58->addr;
+                    Unknown04 = address;
+                    gLobbyServerAddress = address;
+                    Unknown00 = 3;
+                    mRequestTimeout = 30.0f;
+                    LobbyApiConnect(LobbyApi, address, 11000, LobbyFunctor<&LobbyMan::onlobbyconnect>::invoke, this);
+                } else if (done < 0) {
+                    func_0025B800();
+                    mEvents.push_back(new ("NetEvent", 0x20000000, 0) online::ErrorEvent('dnsf'));
+                }
+                if (done != 0) {
+                    func_unknownFreeLookup();
+                }
+            } else if (state == 3) {
+                if (status == 0x400) {
+                    const char* text = LobbyApiInfoPtr(LobbyApi, 'down');
+                    mEvents.push_back(new ("NetEvent", 0x20000000, 0) online::tUnknownDownEvent(text));
+                    func_0025B800();
+                } else {
+                    int expired = mRequestTimeout < 0.0f;
+                    if (expired) {
+                        func_0025B800();
+                        mEvents.push_back(new ("NetEvent", 0x20000000, 0) online::ErrorEvent('time'));
+                        func_unknownFreeLookup();
+                    }
+                }
+            } else if (state == 0x1A) {
+                if (BuddyMan::mBuddyMan->UnknownD0) {
+                    BuddyMan::mBuddyMan->func_00261408();
+                    mEvents.push_back(new ("NetEvent", 0x20000000, 0) online::BuddyErrorEvent(BuddyMan::mBuddyMan->UnknownD0));
+                } else if (BuddyMan::mBuddyMan->func_00261460()) {
+                    Unknown00 = 1;
+                    mEvents.push_back(new ("NetEvent", 0x20000000, 0) online::Event(0xDA));
+                }
+            } else if (state == 0x16) {
+            } else if (state == 0x17) {
+                float timeout = mRequestTimeout;
+                if (timeout < D_004A5154 - 1.0f) {
+                    D_004A5154 = timeout;
+                }
+                int expired = timeout < 0.0f;
+                if (expired) {
+                    if (BuddyMan::func_unknownInstance()->func_00263128(Unknown98.Str)) {
+                        BuddyMan::func_unknownInstance()->func_00263018(Unknown98.Str);
+                    }
+                    postEvent(0x112);
+                    Unknown00 = 1;
+                }
+            } else if (state == 0x18) {
+                float timeout = mRequestTimeout;
+                if (timeout < D_004A5154 - 1.0f) {
+                    D_004A5154 = timeout;
+                }
+                int expired = timeout < 0.0f;
+                if (expired) {
+                    postEvent(0x112);
+                    func_0025F628(0, 1);
+                }
+            } else if (state == 0x14) {
+                int expired = mRequestTimeout < 0.0f;
+                if (expired) {
+                    mEvents.push_back(new ("NetEvent", 0x20000000, 0) online::Event(0xE6));
+                    func_0025EED8();
+                }
+            } else if (state != 0x19) {
+                int notIdle = state != 1;
+                int busy = notIdle || Unknown44 != 0;
+                if (busy) {
+                    int expired = mRequestTimeout < 0.0f;
+                    if (expired) {
+                        func_0025B800();
+                        mEvents.push_back(new ("NetEvent", 0x20000000, 0) online::ErrorEvent('time'));
+                        Unknown44 = 0;
+                        func_unknownFreeLookup();
+                    }
+                }
+            }
+        }
+        int inGame = Unknown00 == 0x19;
+        if (!inGame) {
+            if (func_002591D0()->Unknown0) {
+                func_00263BA8(func_002591D0(), 0);
+            } else if (cCommSystem::mCommSystem->isChannelOpen(0)) {
+                cCommSystem::mCommSystem->closeChannel(0);
+            }
+        }
+        if (Unknown0C) {
+            DispListOrder(Unknown5C);
+            DispListOrder(Unknown60);
+        }
+        mRequestTimeout -= SSXApp->TimerPeriod;
+        UnknownE4 -= SSXApp->TimerPeriod;
+    }
+    BuddyMan::mBuddyMan->func_00261490();
+    while (!mEvents.empty()) {
+        online::Event* event = mEvents.front();
+        mEvents.pop_front();
+        func_0017D260(this, event);
+        delete event;
+    }
+}
+#endif
 
 INCLUDE_ASM("online/lobbyman", func_0025B608__8LobbyManiiPCcPFP12LobbyApiRefTP12LobbyApiMsgTPv_vf);
 #ifdef SKIP_ASM
@@ -3164,7 +3294,42 @@ INCLUDE_ASM("online/lobbyman", _$_12cGameConnMan);
 cGameConnMan::~cGameConnMan() {}
 #endif
 
-INCLUDE_ASM("online/lobbyman", func_002639E0__FPviiii);
+INCLUDE_ASM("online/lobbyman", func_002639E0__FPvibii);
+#ifdef SKIP_ASM
+// Sets up a two-player online race and opens the peer-to-peer channel to the opponent: two humans, player 0 on the given
+// controller and player 1 on 0, the network options (network game, latency 1/60, port 3658, host flag), the channel to
+// the dotted address and the voice chat when it is on. Ends with the race timeout and state 1.
+void func_002639E0(void* object, int address, bool isHost, int controllerId, int cancelFlag)
+{
+    cGameConnMan* self = static_cast<cGameConnMan*>(object);
+    char host[256];
+    self->Unknown0C = cancelFlag;
+    cBENewPlayerInterface* player = static_cast<cBENewPlayerInterface*>(cBE::getBE()->getInterface(kInt_Newplayer));
+    cBENewRaceInterface* race = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
+    race->setNumberHumans(2);
+    race->submit();
+    player->setPlayerCtrlID(0, controllerId);
+    player->setPlayerCtrlID(1, 0);
+    player->submit();
+    cBENetworkInterface* network = static_cast<cBENetworkInterface*>(SSXApp->BE->getInterface(kInt_Network));
+    cBENetworkInterface::networkOpt.bIsNetworkGame = true;
+    cBENetworkInterface::networkOpt.fLatency = kNetworkLatency;
+    cBENetworkInterface::networkOpt.iPort = 3658;
+    cBENetworkInterface::networkOpt.bIsHost = isHost;
+    network->submit();
+    network->submit();
+    self->Unknown08 = isHost;
+    unsigned int ip = address;
+    sprintf(host, "%d.%d.%d.%d", ip >> 24, (ip >> 16) & 0xFF, (ip >> 8) & 0xFF, ip & 0xFF);
+    self->Unknown04 = cCommSystem::mCommSystem->openDSockChannel(host, cBENetworkInterface::networkOpt.iPort, isHost);
+    if (static_cast<cBEOptionInterface*>(cBE::getBE()->getInterface(kInt_Option))->getUseVOIP()) {
+        func_00266D58(D_004A33F4, ip);
+        func_00266E30(D_004A33F4);
+    }
+    self->Unknown10 = kRaceConnectTimeout;
+    self->Unknown0 = 1;
+}
+#endif
 
 INCLUDE_ASM("online/lobbyman", func_00263BA8__FPvi);
 #ifdef SKIP_ASM
@@ -3173,8 +3338,8 @@ INCLUDE_ASM("online/lobbyman", func_00263BA8__FPvi);
 void func_00263BA8(void* object, int reason)
 {
     cGameConnMan* self = static_cast<cGameConnMan*>(object);
-    if (self->Unknown0 != 0 && cCommSystem::mCommSystem->isChannelOpen(*reinterpret_cast<int*>(&self->Unknown4[0])) != 0) {
-        cCommSystem::mCommSystem->closeChannel(*reinterpret_cast<int*>(&self->Unknown4[0]));
+    if (self->Unknown0 != 0 && cCommSystem::mCommSystem->isChannelOpen(self->Unknown04) != 0) {
+        cCommSystem::mCommSystem->closeChannel(self->Unknown04);
         func_00266E88(D_004A33F4);
         func_00266DF8(D_004A33F4);
     }
@@ -3194,6 +3359,74 @@ void func_00263BA8(void* object, int reason)
 #endif
 
 INCLUDE_ASM("online/lobbyman", func_00263CF0__12cGameConnMan);
+#ifdef SKIP_ASM
+// Runs the race connection each front-end frame (cRealFE::update). State 1 waits for the channel: then it shuts down
+// (reason 1) when cancelled, or creates the setup manager, sends this player's rank and goes to state 2; a channel
+// error or the timeout shuts it down (reason 0). State 2 runs the setup manager: a channel error posts event 0x113
+// (unless setup failed, state 11) and shuts down (reason 2); setup state 11 shuts down, and state 13 starts the race:
+// the lobby disconnects, the front end will restart at state 0x34, the buddy presence shows the race, player 0 takes
+// the chosen character, a new cGameComm is made on the channel and the pre-game load screen comes next.
+void cGameConnMan::func_00263CF0()
+{
+    switch (Unknown0) {
+    case 0:
+        break;
+    case 1:
+        if (cCommSystem::mCommSystem->isChannelConnected(Unknown04)) {
+            if (Unknown0C) {
+                func_00263BA8(this, 1);
+                return;
+            }
+            cBENetworkInterface* network = static_cast<cBENetworkInterface*>(SSXApp->BE->getInterface(kInt_Network));
+            cSetupMan::func_00264030(Unknown04, Unknown08, network->getIsRankedGame());
+            cSetupMan::mSetupMan->func_00264CB8(LobbyMan::mLobbyMan->Unknown8C.Str);
+            Unknown0 = 2;
+        } else if (cCommSystem::mCommSystem->getError(Unknown04) || func_unknownTimedOut()) {
+            func_00263BA8(this, 0);
+            return;
+        } else {
+            Unknown10 -= SSXApp->TimerPeriod;
+        }
+        break;
+    case 2:
+        if (cCommSystem::mCommSystem->getError(Unknown04)) {
+            int failed = cSetupMan::mSetupMan->mState == 11;
+            if (!failed) {
+                LobbyMan* lobbyMan = LobbyMan::mLobbyMan;
+                lobbyMan->mEvents.push_back(new ("NetEvent", 0x20000000, 0) online::Event(0x113));
+            }
+            func_00263BA8(this, 2);
+            return;
+        }
+        cSetupMan::mSetupMan->func_002642B8();
+        int start = 0;
+        int state = cSetupMan::mSetupMan->mState;
+        if (state == 13) {
+            start = 1;
+        } else if (state == 11) {
+            func_00263BA8(this, 2);
+        }
+        if (start) {
+            cSetupMan::func_00264098();
+            LobbyMan::mLobbyMan->func_0025B800();
+            cRealFE::setStartState(0x34);
+            BuddyMan::func_unknownInstance()->func_00262768(1, 9, LobbyMan::mLobbyMan->Unknown98.Str, 0, 0);
+            cBENetworkInterface* network = static_cast<cBENetworkInterface*>(SSXApp->BE->getInterface(kInt_Network));
+            cBENewPlayerInterface* player = static_cast<cBENewPlayerInterface*>(SSXApp->BE->getInterface(kInt_Newplayer));
+            player->setRiderCharID(0, network->getMyCharacterID());
+            player->submit();
+            network->backupCharProfile(0);
+            if (cGameComm::mGameComm) {
+                cGameComm::destroy();
+            }
+            cGameComm::construct(Unknown04, Unknown08);
+            SSXApp->setNextModule(new ("cPreGameLoadScreen", 0x100, 0) cPreGameLoadScreen);
+            Unknown0 = 0;
+        }
+        break;
+    }
+}
+#endif
 
 INCLUDE_RODATA("online/lobbyman", D_00480610);
 
