@@ -537,60 +537,59 @@ void cFEStateChallengePopup::updateSkip()
 
 INCLUDE_ASM("fe/festatenetchallenge", func_001AEC60__22cFEStateChallengePopupb);
 #ifdef SKIP_ASM
-// 87.36%: retail builds each option flag with branches (see docs/problematic_functions.md).
-// Locks or unlocks the settings: each pair and its list box follow `locked`; when unlocked, an option the event
-// allows stays open only in a ranked game.
+// Locks or unlocks the settings: each pair and its list box follow `locked`; when unlocked, an option stays locked
+// if the event turns it off or the game is ranked.
 void cFEStateChallengePopup::func_001AEC60(bool locked)
 {
-    if (mpScreen) {
-        bool ranked =
-            static_cast<cBENetworkInterface*>(SSXApp->getBE()->getInterface(kInt_Network))->getIsRankedGame();
-        cUIThing* pair = mpScreen->getObjectByHashName(GetHashValue32("PairRankedGame"));
-        if (pair) {
-            pair->setStatic(locked);
-        }
-        pair = mpScreen->getObjectByHashName(GetHashValue32("PairNumCPURiders"));
-        if (pair) {
-            Unknown6E0->setStatic(locked);
-            pair->setStatic(locked);
-            if (!locked) {
-                pair->setStatic(Unknown6D8->Unknown00 && ranked);
-                Unknown6E0->setStatic(Unknown6D8->Unknown00 && ranked);
-            }
-        }
-        pair = mpScreen->getObjectByHashName(GetHashValue32("PairPowerUps"));
-        if (pair) {
-            pair->setStatic(locked);
-            Unknown6E4->setStatic(locked);
-            if (!locked) {
-                Unknown6E4->setStatic(Unknown6D8->Unknown04 && ranked);
-                pair->setStatic(Unknown6D8->Unknown04 && ranked);
-            }
-        }
-        pair = mpScreen->getObjectByHashName(GetHashValue32("PairMultipliers"));
-        if (pair) {
-            pair->setStatic(locked);
-            Unknown6E8->setStatic(locked);
-            if (!locked) {
-                Unknown6E8->setStatic(Unknown6D8->Unknown0C && ranked);
-                pair->setStatic(Unknown6D8->Unknown0C && ranked);
-            }
-        }
-        pair = mpScreen->getObjectByHashName(GetHashValue32("PairPointIcons"));
-        if (pair) {
-            pair->setStatic(locked);
-            Unknown6EC->setStatic(locked);
-            if (!locked) {
-                Unknown6EC->setStatic(Unknown6D8->Unknown08 && ranked);
-                pair->setStatic(Unknown6D8->Unknown08 && ranked);
-            }
-        }
-        cUIThing* text = mpScreen->getObjectByHashName(GetHashValue32("Textselectevent"));
-        if (text) {
-            text->setStatic(locked);
-            Unknown6DC->setStatic(locked);
+    if (mpScreen == 0) {
+        return;
+    }
+    bool ranked = static_cast<cBENetworkInterface*>(SSXApp->getBE()->getInterface(kInt_Network))->getIsRankedGame();
+    cUIThing* pair = mpScreen->getObjectByHashName(GetHashValue32("PairRankedGame"));
+    if (pair != 0) {
+        pair->setStatic(locked);
+    }
+    pair = mpScreen->getObjectByHashName(GetHashValue32("PairNumCPURiders"));
+    if (pair != 0) {
+        Unknown6E0->setStatic(locked);
+        pair->setStatic(locked);
+        if (!locked) {
+            pair->setStatic(Unknown6D8->Unknown00 == 0 || ranked);
+            Unknown6E0->setStatic(Unknown6D8->Unknown00 == 0 || ranked);
         }
     }
+    pair = mpScreen->getObjectByHashName(GetHashValue32("PairPowerUps"));
+    if (pair != 0) {
+        pair->setStatic(locked);
+        Unknown6E4->setStatic(locked);
+        if (!locked) {
+            Unknown6E4->setStatic(Unknown6D8->Unknown04 == 0 || ranked);
+            pair->setStatic(Unknown6D8->Unknown04 == 0 || ranked);
+        }
+    }
+    pair = mpScreen->getObjectByHashName(GetHashValue32("PairMultipliers"));
+    if (pair != 0) {
+        pair->setStatic(locked);
+        Unknown6E8->setStatic(locked);
+        if (!locked) {
+            Unknown6E8->setStatic(Unknown6D8->Unknown0C == 0 || ranked);
+            pair->setStatic(Unknown6D8->Unknown0C == 0 || ranked);
+        }
+    }
+    pair = mpScreen->getObjectByHashName(GetHashValue32("PairPointIcons"));
+    if (pair != 0) {
+        pair->setStatic(locked);
+        Unknown6EC->setStatic(locked);
+        if (!locked) {
+            Unknown6EC->setStatic(Unknown6D8->Unknown08 == 0 || ranked);
+            pair->setStatic(Unknown6D8->Unknown08 == 0 || ranked);
+        }
+    }
+    pair = mpScreen->getObjectByHashName(GetHashValue32("Textselectevent"));
+    if (pair != 0) {
+        pair->setStatic(locked);
+    }
+    Unknown6DC->setStatic(locked);
 }
 #endif
 
@@ -2691,41 +2690,46 @@ INCLUDE_ASM("fe/festatenetchallenge", func_001B3D20__16cFEStateChatRoomib);
 #ifdef SKIP_ASM
 void cFEStateChatRoom::func_001B3D20(int item, bool unknown)
 {
-    if (mpScreen) {
-        char name[0x20];
-        sprintf(name, "PlayerListItem%02d", item);
-        cUIThing* entry = mpScreen->getObjectByHashName(GetHashValue32(name));
-        Unknown6EC->setValues(Unknown704[0], 6, LobbyMan::mLobbyMan->func_0025F1B0());
-        if (entry || item < 0 || item >= 6) {
-            for (int i = 0; i < 6; i++) {
-                sprintf(name, "PlayerListItem%02d", i);
-                tARGB colour;
-                colour.set(1.0f, 0.0f, 0.0f, 0.0f);
-                mpScreen->getObjectByHashName(GetHashValue32(name))->setColour(colour);
-            }
-            cUIThing* highlight = mpScreen->getObjectByHashName(GetHashValue32("hl"));
-            if (highlight) {
-                if (!unknown) {
-                    highlight->setVisible(false);
-                } else {
-                    sprintf(name, "whitebar%02d", item);
-                    cUIThing* bar = mpScreen->getObjectByHashName(GetHashValue32(name));
-                    if (bar) {
-                        t3Vector pos;
-                        bar->getAbsPosition(pos);
-                        pos.x += 2.0f;
-                        pos.y += 3.0f;
-                        highlight->setPosition(pos);
-                        highlight->setVisible(true);
-                        func_001B27B0(entry->getMiscData());
-                        tARGB selected;
-                        selected.set(1.0f, 1.0f, 1.0f, 1.0f);
-                        entry->setColour(selected);
-                    }
-                }
+    char name[0x20];
+    if (mpScreen == 0) {
+        return;
+    }
+    sprintf(name, "PlayerListItem%02d", item);
+    cUIThing* entry = mpScreen->getObjectByHashName(GetHashValue32(name));
+    Unknown6EC->setValues(Unknown704[0], 6, LobbyMan::mLobbyMan->func_0025F1B0());
+    if (entry == 0) {
+        if (item >= 0) {
+            if (item < 6) {
+                return;
             }
         }
     }
+    int i;
+    for (i = 0; i < 6; i++) {
+        sprintf(name, "PlayerListItem%02d", i);
+        mpScreen->getObjectByHashName(GetHashValue32(name))->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
+    }
+    cUIThing* highlight = mpScreen->getObjectByHashName(GetHashValue32("hl"));
+    if (highlight == 0) {
+        return;
+    }
+    if (!unknown) {
+        highlight->setVisible(false);
+        return;
+    }
+    sprintf(name, "whitebar%02d", item);
+    cUIThing* bar = mpScreen->getObjectByHashName(GetHashValue32(name));
+    if (bar == 0) {
+        return;
+    }
+    t3Vector pos;
+    bar->getAbsPosition(pos);
+    pos.x += 2.0f;
+    pos.y += 3.0f;
+    highlight->setPosition(pos);
+    highlight->setVisible(true);
+    func_001B27B0(entry->getMiscData());
+    entry->setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
 }
 #endif
 

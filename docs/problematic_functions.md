@@ -79,7 +79,6 @@ Add new entries at the bottom of the table, and put details in a section below i
 | main/gamestate | `preloadUpdate__18cGFTrackStartState` | 97.69% | equivalent | Four small differences. (1) The lists-loaded flag: retail sets it with `movn s0, 1, v0` after the second GetNISListState, ours with `sltu`. (2) The event range test: retail has `li v0,11; slt v0,v0,a1`, ours `slti v0,a1,12`. (3) v0/v1 swapped loading the section manager. (4) Retail loads ScriptEngine once more before the `location == 15 ? 30 : 31` argument. Tried: five forms of the flag (nested ifs, bool locals, one expression, int), enum casts and `11 < event` for the range. |
 | fe/festatenetaccount | `func_001ABCD0__11cFEStateNetPCcP8cUIStateUii` | 95.60% | equivalent | Only the order of four instructions around the cBXString temporary: retail stores D_004A4E8C before the constructor call and sets its this in the delay slot; ours the reverse. Tried the store before and after taking the lobby pointer, inline setters and a const reference temporary |
 | fe/festatenetchallenge | `func_001AF098__22cFEStateChallengePopupb` | 94.50% | equivalent | Same code; at the end retail loads the AI count (D_004A4E8C) before the list box pointer, ours after. Tried: the count in an `unsigned char` or `int` local, a cast, one call after the if/else with a count local (83.80%), an early return (81.90%) and the test inverted. |
-| fe/festatenetchallenge | `func_001B3D20__16cFEStateChatRoomib` | 87.79% | equivalent | Same calls and branches; retail sets up the arguments and the colour stores in the clearing loop differently |
 | sound/ssxSpeech | `func_002A1E68__9cSSXAudioP6cRider` | 92.41% | equivalent | Same size. The jump table's case 5 (a movn on a constant 1 in retail), the register holding cGameModeMan::iRanking[0], and one shared movz tail in the ranking branch. Tried (14): if chains, switches, inline helpers, bool and int flags |
 | object/crowdman3d | `func_00343C60__11cCrowdMan3dG11tResourceID` | 83.14% | equivalent | The inlined add(): retail keeps a byte-offset induction variable for the instance slots next to the slot pointer, so it saves one more register (frame 0x50, ours 0x40). Tried a slot reference, `==` against Invalid(), a direct -1 compare |
 | object/crowdman3d | `func_00344898__22tUnknownCrowd3DSectionUi` | 85.22% | equivalent | The inlined remove() loop: retail forms the slot pointer inside the outer loop, ours hoists it and saves one more register (frame 0x80, ours 0x90). Comparing m_ID by hand gives 92.8% but breaks func_00343F38, which shares remove(). Tried a by-reference parameter, continue, a local ID |
@@ -732,13 +731,6 @@ unsigned char (all four declarations say int).
 Event 9 on the CPU-riders list box: retail stores the entry into D_004A4E8C and then loads newRace's vtable for
 submit(); ours loads the vtable first (v0/v1 swapped). Tried an int local for the count, submit through a
 cBEInterface cast and through a second local.
-## fe/festatenetchallenge: `func_001AEC60__22cFEStateChallengePopupb` (87.36%)
-
-Each "option allowed and ranked" flag passed to setStatic: retail loads the vtable slot first and builds the flag
-with branches into a3 (0, then 1 when both are non-zero); ours computes it with `sltu` and no a3. Tried `&&` with
-ranked as int and as bool (getIsRankedGame), `? true : false`, `ranked != 0`, and an explicit `bool open` local
-with an if (68%).
-
 ## fe/festatenetchallenge: `func_001B35B0__16cFEStateChatRoomP8cUIStateUi` (98.77%)
 
 Retail stores the message data before its element type. Tried the orders of setPopupType, setReceivePrevCommand,
@@ -750,6 +742,7 @@ In the loop that clears the six entries retail builds sprintf's arguments in ano
 last lines also differ in where the entry's colour is built.
 
 ## be/beintbagt: `func_00150558__FiP16tUnknownBAGTData` (89.93%)
+## be/beintbagt: `func_00150558__FiP16tUnknownBAGTData` (86.94%)
 
 Fills the first 15 slots of a career's tUnknownBAGTData with a character's default uber variants (a 9-case
 switch plus default, which matches, shared tails included), then sets each slot's two variant masks. In the
