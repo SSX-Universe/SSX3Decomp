@@ -650,8 +650,9 @@ INCLUDE_ASM("fe/ferider", addTextureFile__8cFERiderPvb);
 void cFERider::addTextureFile(void* file, bool replace)
 {
     int count = INLINESHAPE_count(file);
-    tShapeImage* image = static_cast<tShapeFile*>(file)->ShapeImages;
-    for (int i = 0; i < count; i++, image++) {
+    int i;
+    for (i = 0; i < count; i++) {
+        tShapeImage* image = &static_cast<tShapeFile*>(file)->ShapeImages[i];
         SHAPE* shape = reinterpret_cast<SHAPE*>(static_cast<char*>(file) + image->Offset);
         char name[8] = "\0";
         SHAPE_name(file, i, name);
