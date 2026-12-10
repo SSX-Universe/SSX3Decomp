@@ -46,8 +46,8 @@ void drawTextPictLine(tTextPictLine* line, t2Vector pos, const t2Vector& scale, 
                     pos.x += scale.x * elem->width;
                 }
             } else {
-                const tUnknownTextPict* pict = elem->pict;
-                t2Vector size(pict->width * scale.x, pict->height * scale.y);
+                const tHUDPictureDB* pict = elem->pict;
+                t2Vector size(pict->size.x * scale.x, pict->size.y * scale.y);
                 float top = midY - size.y * 0.5f;
                 float bottom = top + size.y;
                 verts[0].Uv.x = pict->uv0.x;
@@ -62,7 +62,7 @@ void drawTextPictLine(tTextPictLine* line, t2Vector pos, const t2Vector& scale, 
                 verts[1].Position = t4Vector(pos.x + size.x, top, 0.0f, 1.0f);
                 verts[2].Position = t4Vector(pos.x, bottom, 0.0f, 1.0f);
                 verts[3].Position = t4Vector(pos.x + size.x, bottom, 0.0f, 1.0f);
-                cGraphicsMan::TheGraphicsMan->CurrentDrawState()->m_textureState.m_texid[0] = pict->texId;
+                cGraphicsMan::TheGraphicsMan->CurrentDrawState()->m_textureState.m_texid[0] = pict->texID;
                 cGraphicsMan::TheGraphicsMan->UnknownVirtual71(4, verts, 0);
                 pos.x += size.x;
             }

@@ -99,9 +99,9 @@ static inline void setupVertBar(cOVStateHUD1P::tBarConfig& bar, const float& hei
 void cOVStateHUD1P::onCreateScreen()
 {
     mHashName = GetHashValue32(D_004A20D0);
-    for (tUnknownTextPict* pict = gTextPictDB; pict->hashName; pict++) {
-        cTextureElement* elem = mpEngine->mTextureBank.getElementByHashname(pict->Unknown04);
-        pict->texId = elem->mSourceShape;
+    for (tHUDPictureDB* pict = gTextPictDB; pict->ident; pict++) {
+        cTextureElement* elem = mpEngine->mTextureBank.getElementByHashname(pict->texHashID);
+        pict->texID = elem->mSourceShape;
         pict->uv0 = t2Vector(elem->mLeft, elem->mTop);
         pict->uv1 = t2Vector(elem->mRight, elem->mBottom);
     }

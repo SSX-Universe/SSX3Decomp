@@ -6,25 +6,25 @@
 
 class cFont;
 
-// A picture that "@name" in a line stands for; no source name. Size 0x24.
-struct tUnknownTextPict {
-    /* 0x00 */ unsigned int hashName; // 0 ends the table
-    /* 0x04 */ int Unknown04;
-    /* 0x08 */ int texId; // texture id for the draw state
-    /* 0x0C */ float width;
-    /* 0x10 */ float height;
-    /* 0x14 */ t2Vector uv0; // top left (onCreateScreen copies the texture element's left and top)
-    /* 0x1C */ t2Vector uv1; // bottom right
+// A picture that "@name" in a line stands for (PSP name and layout). Size 0x24. The vectors are t2vect, so the
+// table's static initialiser (func_002127E8) slices them from t2Vector temporaries.
+struct tHUDPictureDB {
+    /* 0x00 */ unsigned int ident;     // hash of the "@name"; 0 ends the table
+    /* 0x04 */ unsigned int texHashID; // hash name of the texture element
+    /* 0x08 */ int texID;              // texture id for the draw state
+    /* 0x0C */ t2vect size;            // width, height
+    /* 0x14 */ t2vect uv0;             // top left (onCreateScreen copies the texture element's left and top)
+    /* 0x1C */ t2vect uv1;             // bottom right
 };
 
-extern tUnknownTextPict gTextPictDB[];
+extern tHUDPictureDB gTextPictDB[];
 
 // PSP name and layout. Even elements are runs of text and odd ones pictures.
 struct tTextPictElemSpec {
     /* 0x0 */ float width;
     /* 0x4 */ union {
         unsigned short* text;
-        const tUnknownTextPict* pict;
+        const tHUDPictureDB* pict;
     };
 };
 
