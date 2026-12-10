@@ -887,6 +887,73 @@ INCLUDE_ASM("dirtysock/tags", TagFieldGetStructure);
 INCLUDE_ASM("dirtysock/tags", TagFieldGetCrypt);
 
 INCLUDE_ASM("dirtysock/tags", TagFieldGetEpoch);
+#ifdef SKIP_ASM
+extern const unsigned char D_004962C0[256]; // the low half of a byte for each hex digit character
+
+// DirtySock's TagFieldGetEpoch: a time in seconds since 1970, from "$" hex, a number or "year.month.day h:m:s".
+// With nothing to parse it gives defval, or the current time.
+int TagFieldGetEpoch(const char* data, int defval)
+{
+    struct tm time;
+    int value;
+    unsigned int result = 0;
+
+    if (data != 0) {
+        if (*data == '$') {
+            for (++data; *data >= '0'; ++data) {
+                result = (result << 4) | D_004962C0[*data];
+            }
+        } else if (*data >= '0' && *data <= '9') {
+            const char* end = (const char*)_ParseNumber((const unsigned char*)data, &value);
+            if (*end <= ' ') {
+                result = value;
+            } else if (*data >= '0' && *data <= '9') {
+                memset(&time, 0, sizeof(time));
+                time.tm_isdst = -1;
+                data = (const char*)_ParseNumber((const unsigned char*)data, &time.tm_year);
+                if ((unsigned char)(*data - '-') <= 1) {
+                    data++;
+                }
+                data = (const char*)_ParseNumber((const unsigned char*)data, &time.tm_mon);
+                if ((unsigned char)(*data - '-') <= 1) {
+                    data++;
+                }
+                data = (const char*)_ParseNumber((const unsigned char*)data, &time.tm_mday);
+                if (*data == ' ') {
+                    data++;
+                }
+                data = (const char*)_ParseNumber((const unsigned char*)data, &time.tm_hour);
+                if (*data == ':') {
+                    data++;
+                }
+                data = (const char*)_ParseNumber((const unsigned char*)data, &time.tm_min);
+                if (*data == ':') {
+                    data++;
+                }
+                data = (const char*)_ParseNumber((const unsigned char*)data, &time.tm_sec);
+                if (time.tm_year < 1970 || time.tm_year > 2099 || time.tm_mon < 1 || time.tm_mon > 12 || time.tm_mday < 1 || time.tm_mday > 31) {
+                    time.tm_year = 0;
+                }
+                if (time.tm_hour < 0 || time.tm_hour > 23 || time.tm_min < 0 || time.tm_min > 59 || time.tm_sec < 0 || time.tm_sec > 61) {
+                    time.tm_year = 0;
+                }
+                if (time.tm_year != 0) {
+                    time.tm_year -= 1900;
+                    time.tm_mon -= 1;
+                    result = _TimeToSecs(&time);
+                }
+            }
+        }
+    }
+    if (result == 0) {
+        result = defval;
+        if (result == 0) {
+            result = func_003EF088();
+        }
+    }
+    return result;
+}
+#endif
 
 INCLUDE_ASM("dirtysock/tags", TagFieldGetDate);
 #ifdef SKIP_ASM
