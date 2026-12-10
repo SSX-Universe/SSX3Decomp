@@ -35,7 +35,7 @@ struct tUIText : public tUIBaseObject {
 
 class cUIText : public cUIThing {
 protected:
-    cUIText() {} // for the derived classes whose constructors aren't declared yet
+    cUIText(); // for the derived classes whose constructors aren't declared yet
 
 public:
     cUIText(cUIScreen* screen, cUIThing* parent);
@@ -56,14 +56,7 @@ public:
     void setStaticColour(tARGB* colour) { mStaticColour = *colour; }
     // One byte of flags.
     struct tAttrText {
-        tAttrText()
-        {
-            mShadow = 1;
-            mUnicode = 0;
-            mStaticColour = 0;
-            mDisabledColour = 0;
-            mEllipses = 0;
-        }
+        tAttrText(); // out of line (_Unknown/func_003A65E8); uitext.cpp has its own inline copy
 
         unsigned char mFont : 2;
         unsigned char mShadow : 1;
