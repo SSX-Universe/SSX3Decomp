@@ -107,26 +107,27 @@ void* _MEM_allocaligna(const char* name, int size, int align, int offset, int fl
             nextfree->prevfree = prevfree;
             block->signature = 0x424F;
             block->type &= ~0x4000;
-            MEMBLOCK* next = block->next;
-            MEMBLOCK* prev = block->prev;
+            MEMBLOCK save;
+            save.next = block->next;
+            save.prev = block->prev;
             if (fromTop) {
-                rest = reinterpret_cast<MEMBLOCK*>(block);
                 result = reinterpret_cast<char*>(
                     ((reinterpret_cast<int>(block) + blocksize - length + offset) & ~blockmask) - offset);
+                rest = reinterpret_cast<MEMBLOCK*>(block);
             } else {
-                result = reinterpret_cast<char*>(
-                    ((reinterpret_cast<int>(block) + header + offset) & ~blockmask) - offset);
+                char* start = reinterpret_cast<char*>(block) + (blockmask + sizeof(MEMBLOCK));
+                result = reinterpret_cast<char*>(((reinterpret_cast<int>(start) + offset) & ~blockmask) - offset);
             }
             // The block handed out reuses `block`: retail keeps the found block and this one in the same saved
             // register (s0), which also spills size, align and offset as it does.
             block = reinterpret_cast<FREEBLOCK*>(reinterpret_cast<MEMBLOCK*>(result) - 1);
-            block->next = next;
-            block->prev = prev;
+            block->next = save.next;
+            block->prev = save.prev;
             if (blocksize - need > alignmask + 0x30) {
                 if (fromTop) {
                     rest->next->prev = reinterpret_cast<MEMBLOCK*>(block);
-                    block->prev = rest;
                     block->next = rest->next;
+                    block->prev = rest;
                     MEM_initblock(rest, 0, 0, 0, 0, rest->prev, reinterpret_cast<MEMBLOCK*>(block));
                     FREEBLOCK* free = reinterpret_cast<FREEBLOCK*>(rest);
                     FREEBLOCK* after = &mem->freehead;
@@ -188,7 +189,7 @@ void* _MEM_allocaligna(const char* name, int size, int align, int offset, int fl
                 block->next->prev = reinterpret_cast<MEMBLOCK*>(block);
                 block->prev->next = reinterpret_cast<MEMBLOCK*>(block);
             }
-            MEM_initblock(reinterpret_cast<MEMBLOCK*>(block), 0, size, mem->infosize, type, block->prev, block->next);
+            MEM_initblock(reinterpret_cast<MEMBLOCK*>(result) - 1, 0, size, mem->infosize, type, block->prev, block->next);
         } else if (MEM_allocfailcallback) {
             retry = MEM_allocfailcallback(0, size, type);
         }
