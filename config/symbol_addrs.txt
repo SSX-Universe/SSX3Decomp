@@ -6718,6 +6718,7 @@ GetBaseRotX__16cScriptObjCamera = 0x00284A60; //type:func
 GetBaseRotY__16cScriptObjCamera = 0x00284A68; //type:func
 GetBaseRotZ__16cScriptObjCamera = 0x00284A70; //type:func
 GetViewIndex__C16cScriptObjCamera = 0x00284A78; //type:func
+GetCameraManager__16cScriptObjCamera = 0x00284A80; //type:func
 GetNumScriptEntities__16cScriptObjCamera = 0x00284A88; //type:func
 GetScriptEntity__16cScriptObjCamerai = 0x00284A90; //type:func
 SetCameraAlgorithm__16cScriptObjCameraP16cCameraAlgorithm = 0x00284A98; //type:func

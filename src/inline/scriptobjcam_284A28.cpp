@@ -22,7 +22,7 @@ INCLUDE_ASM("inline/scriptobjcam_284A28", GetBaseRotZ__16cScriptObjCamera);
 
 INCLUDE_ASM("inline/scriptobjcam_284A28", GetViewIndex__C16cScriptObjCamera);
 
-INCLUDE_ASM("inline/scriptobjcam_284A28", func_00284A80);
+INCLUDE_ASM("inline/scriptobjcam_284A28", GetCameraManager__16cScriptObjCamera);
 
 INCLUDE_ASM("inline/scriptobjcam_284A28", GetNumScriptEntities__16cScriptObjCamera);
 
