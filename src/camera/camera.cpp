@@ -556,6 +556,7 @@ void cCamera::switchChaseControllerTargetRider(cRider* rider)
 }
 #endif
 
+// 95.58%, see docs/problematic_functions.md.
 INCLUDE_ASM("camera/camera", avoidGround__7cCamera);
 #ifdef SKIP_ASM
 void cCamera::avoidGround()
@@ -567,37 +568,32 @@ void cCamera::avoidGround()
     t4Vector raised = ResultAlgorithm.Position + t4Vector::ZAxis * LastGroundMove;
     t4Vector toTarget = ResultAlgorithm.CamTargetPos - raised;
     float fullLength = ~toTarget;
-    float fullSq = fullLength * fullLength;
     t4Vector flat = toTarget;
     flat.z = lowest;
     float flatLength = ~flat;
-    float flatSq = flatLength * flatLength;
     float distance = ~(ResultAlgorithm.CamTargetPos - ResultAlgorithm.Position);
-    float ratio = flatLength / (flatSq + fullSq);
+    float ratio = flatLength / EA::Math::fSqrt(fullLength * fullLength + flatLength * flatLength);
     t4Vector middle = ResultAlgorithm.Position + t4Vector::ZAxis * LastGroundMove;
-    ratio = EA::Math::fMax(ratio, 0.05f);
-    ratio = one / ratio;
-    float reach = ratio * 300.0f;
-    float margin = ratio * 50.0f;
+    float scalar = one / EA::Math::fMax(ratio, 0.05f);
+    float reach = scalar * 300.0f;
+    float margin = scalar * 50.0f;
     t4Vector vertical = t4Vector::ZAxis * reach;
     t4Vector bottom = middle - vertical;
     t4Vector top = middle + vertical;
     t4Vector sideways = toTarget % t4Vector::ZAxis;
     float sign = one;
-    if (!(lowest < LastGroundNormal * sideways)) {
+    if (lowest < LastGroundNormal * sideways) {
         sign = -1.0f;
     }
     float sideLength = ~sideways;
     float scale = sign * 50.0f / sideLength;
-    sideways = sideways * scale;
-    t4Vector start = top + sideways;
-    t4Vector end = bottom + sideways;
-    cWorldLine line(start, end, 0.5f, kIntPrecision_High);
+    sideways *= scale;
+    cWorldLine line(top + sideways, bottom + sideways, 0.5f, kIntPrecision_High);
     float overlap = nash->terrainIntersect(line, info, reinterpret_cast<tIntHint*>(Unknown480));
     if (lowest < overlap) {
         float adjust;
-        if (0.5f < LastGroundMove) {
-            float depth = reach * (LastGroundMove + LastGroundMove - one);
+        if (0.5f < overlap) {
+            float depth = reach * (overlap + overlap - one);
             if (lowest < info.Inorm.z) {
                 adjust = lowest;
                 if (depth < margin) {
@@ -612,7 +608,7 @@ void cCamera::avoidGround()
                 LastGroundMove = LastGroundMove - adjust;
             }
         } else {
-            float depth = reach * (one - (LastGroundMove + LastGroundMove));
+            float depth = reach * (one - (overlap + overlap));
             if (lowest < info.Inorm.z) {
                 adjust = depth + margin;
                 if (150.0f < adjust) {
@@ -629,18 +625,17 @@ void cCamera::avoidGround()
         }
         LastGroundNormal = info.Inorm;
     }
-    t4Vector lift = t4Vector::ZAxis * LastGroundMove;
-    ResultAlgorithm.Position = ResultAlgorithm.Position + lift;
+    ResultAlgorithm.Position += t4Vector::ZAxis * LastGroundMove;
     t4Vector back = ResultAlgorithm.CamTargetPos - ResultAlgorithm.Position;
-    back = back * (distance / ~back);
+    back *= distance / ~back;
     ResultAlgorithm.Position = ResultAlgorithm.CamTargetPos - back;
     LastGroundMove = LastGroundMove * 0.97f;
     if (ChaseController->shouldDoExtraGroundTest()) {
-        t4Vector above = t4Vector::ZAxis * 100.0f;
-        t4Vector probeStart = ResultAlgorithm.CamTargetPos + above;
-        cWorldLine probe(probeStart, ResultAlgorithm.Position, 0.5f, kIntPrecision_High);
+        t4Vector probeStart = ResultAlgorithm.CamTargetPos + t4Vector::ZAxis * 100.0f;
+        t4Vector probeEnd = ResultAlgorithm.Position;
+        cWorldLine probe(probeStart, probeEnd, 0.5f, kIntPrecision_High);
         tIntersectInfo probeInfo;
-        if (lowest < SSXApp->Game->getNash()->terrainIntersect(probe, probeInfo, 0)) {
+        if (SSXApp->Game->getNash()->terrainIntersect(probe, probeInfo, 0) > 0.0f) {
             if (LastSafePositionInvalid) {
                 ResultAlgorithm.Position = ResultAlgorithm.CamTargetPos + t4Vector::ZAxis * 180.0f
                     + t4Vector::XAxis * 180.0f;
@@ -648,7 +643,7 @@ void cCamera::avoidGround()
                 ResultAlgorithm.Position = LastSafePosition;
             }
             if (!UsingSafePositionLastFrame) {
-                ResultAlgorithm.Position = ResultAlgorithm.Position + probeInfo.Inorm * 50.0f;
+                ResultAlgorithm.Position += probeInfo.Inorm * 50.0f;
             }
             UsingSafePositionLastFrame = true;
             t4Vector gap = ResultAlgorithm.CamTargetPos - ResultAlgorithm.Position;
