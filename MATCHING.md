@@ -11,12 +11,12 @@ Snapshot as of 2026-12-11.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 13,787 | 98.04% |
-| Partial | 247 | 1.76% |
-| Not started | 28 | 0.20% |
+| Matching | 13,795 | 98.10% |
+| Partial | 240 | 1.71% |
+| Not started | 27 | 0.19% |
 | **Total** | **14,062** | |
 
-Code matched: 2,731,236 of 3,135,828 bytes (87.10%).
+Code matched: 2,739,716 of 3,135,828 bytes (87.37%).
 
 Not counted above: 1,044 functions (197,664 bytes) in asm segments with no source file. They are the Sony SDK libraries, the toolchain's libc and libgcc, and hand-written assembly, which stay asm (see the roadmap in AGENTS.md).
 
@@ -29,7 +29,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `worldpainter/worldpainterquery` | 238 | 0 | 0 | 238 |
 | `online/lobbyman` | 186 | 0 | 0 | 186 |
 | `util/menu` | 172 | 1 | 0 | 173 |
-| `scripter/ssxscriptengine` | 138 | 2 | 0 | 140 |
+| `scripter/ssxscriptengine` | 139 | 1 | 0 | 140 |
 | `fe/festatenetcreate` | 134 | 1 | 0 | 135 |
 | `render/ps2graphicsman` | 122 | 11 | 0 | 133 |
 | `inseq/inseq` | 132 | 0 | 0 | 132 |
@@ -40,7 +40,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `wscript/wscriptfunc` | 112 | 3 | 0 | 115 |
 | `camera/race/racealgorithms` | 111 | 2 | 0 | 113 |
 | `wscript/wscriptman` | 111 | 0 | 0 | 111 |
-| `ai/rider` | 100 | 6 | 0 | 106 |
+| `ai/rider` | 103 | 3 | 0 | 106 |
 | `sound/ssxSpeech` | 102 | 0 | 0 | 102 |
 | `be/beintreward` | 101 | 0 | 0 | 101 |
 | `inline/rider_140738` | 100 | 0 | 0 | 100 |
@@ -174,7 +174,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `intersect/tree` | 24 | 0 | 0 | 24 |
 | `render/graphicsman` | 24 | 0 | 0 | 24 |
 | `camera/script/scriptalgorithms` | 23 | 0 | 0 | 23 |
-| `fe/fereal` | 21 | 2 | 0 | 23 |
+| `fe/fereal` | 22 | 1 | 0 | 23 |
 | `fe/festatememcard` | 22 | 1 | 0 | 23 |
 | `inline/ssxapp_2438F0` | 23 | 0 | 0 | 23 |
 | `inline/uitextscroll_3A62A0` | 23 | 0 | 0 | 23 |
@@ -402,7 +402,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/cOVState_AUTOSAVE` | 8 | 0 | 0 | 8 |
 | `_Unknown/cUnknownOVState473248` | 8 | 0 | 0 | 8 |
 | `ai/dangerman` | 8 | 0 | 0 | 8 |
-| `ai/motion/handplantmotion` | 7 | 1 | 0 | 8 |
+| `ai/motion/handplantmotion` | 8 | 0 | 0 | 8 |
 | `crypt/cryptxor` | 8 | 0 | 0 | 8 |
 | `fe/festatemainmenu` | 7 | 1 | 0 | 8 |
 | `inline/fepopupmultiplayermode_1E02D0` | 8 | 0 | 0 | 8 |
@@ -970,7 +970,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_002C2210` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002C2268` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002C2338` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_002C2430` | 0 | 1 | 0 | 1 |
+| `_Unknown/func_002C2430` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002C2868` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002C28A0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002C28C0` | 1 | 0 | 0 | 1 |
@@ -1145,6 +1145,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_0038DC28` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0038DC48` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0038F7B0` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_0038F820` | 0 | 1 | 0 | 1 |
 | `_Unknown/func_0038F930` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0038F9C0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0038FC48` | 1 | 0 | 0 | 1 |
@@ -1337,7 +1338,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_UnknownLib/func_003B0FA8` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003B0FB8` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003B1050` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003B10D0` | 0 | 1 | 0 | 1 |
+| `_UnknownLib/func_003B10D0` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003B1140` | 0 | 1 | 0 | 1 |
 | `_UnknownLib/func_003B11A0` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003B11F0` | 1 | 0 | 0 | 1 |
@@ -4302,11 +4303,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_002C2430`
 
-0 matching, 1 partial, 0 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_002C2430(short)` | Partial | 89.83% | 160 |
+| `func_002C2430(int)` | Matching | 99.95% | 160 |
 
 ### `_Unknown/func_002C2868`
 
@@ -4602,7 +4603,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_002D2988(int, int)` | Partial | 68.00% | 3584 |
+| `func_002D2988(int, int)` | Partial | 76.61% | 3584 |
 
 ### `_Unknown/func_002D3FD8`
 
@@ -5706,7 +5707,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_0038F820`
 
-0 matching, 0 partial, 1 not started (1 total)
+0 matching, 1 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cPS2TexMan::func_0038F820(unsigned char *, unsigned char *)` | Partial | 94.88% | 272 |
 
 ### `_Unknown/func_0038F930`
 
@@ -7294,11 +7299,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_UnknownLib/func_003B10D0`
 
-0 matching, 1 partial, 0 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_003B10D0(PS2_SONY_CODEC_INTERNAL*)` | Partial | 94.04% | 112 |
+| `func_003B10D0(PS2_SONY_CODEC_INTERNAL*)` | Matching | 96.43% | 112 |
 
 ### `_UnknownLib/func_003B1140`
 
@@ -12183,6 +12188,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cWipeoutControl::playWipeoutGroundAnim` | Matching | 99.83% | 232 |
 | `cWipeoutControl::playWipeoutAirRecoverAnim` | Matching | 99.80% | 200 |
 | `cWipeoutControl::playWipeoutGroundRecoverAnim` | Matching | 99.80% | 200 |
+| `cWipeoutControl::updateLaunch` | Partial | 99.58% | 1088 |
 | `cWipeoutControl::updateAir` | Matching | 99.53% | 864 |
 | `cWipeoutControl::playWipeoutHitTransitionAnim` | Matching | 99.20% | 552 |
 | `cWipeoutControl::update(tWipeoutCmd const &)` | Matching | 98.95% | 440 |
@@ -12190,7 +12196,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cWipeoutControl::gainFocus(eControlState)` | Matching | 98.68% | 312 |
 | `cWipeoutControl::updateStuck` | Matching | 97.73% | 176 |
 | `cWipeoutControl::playWipeoutGroundImpactAnim` | Matching | 97.71% | 192 |
-| `cWipeoutControl::updateLaunch` | Partial | 96.35% | 1088 |
 | `cWipeoutControl::writeToReplayFrame(cReplayFramePtr *)` | Matching | 92.86% | 56 |
 | `cWipeoutControl::readFromReplayFrame(cReplayFramePtr *)` | Matching | 92.86% | 56 |
 
@@ -12264,15 +12269,15 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ai/motion/handplantmotion`
 
-7 matching, 1 partial, 0 not started (8 total)
+8 matching, 0 partial, 0 not started (8 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cHandplantMotion::loseFocus(eMotionState)` | Matching | 100.00% | 48 |
 | `cHandplantMotion::resolve` | Matching | 100.00% | 32 |
 | `cHandplantMotion::calcExitVel` | Matching | 99.98% | 1064 |
+| `cHandplantMotion::init(float, tIntersectInfo const &)` | Matching | 99.72% | 1496 |
 | `cHandplantMotion::step` | Matching | 99.53% | 896 |
-| `cHandplantMotion::init(float, tIntersectInfo const &)` | Partial | 97.97% | 1496 |
 | `cHandplantMotion::gainFocus(eMotionState)` | Matching | 95.45% | 88 |
 | `cHandplantMotion::writeToReplayFrame(cReplayFramePtr *)` | Matching | 92.86% | 56 |
 | `cHandplantMotion::readFromReplayFrame(cReplayFramePtr *)` | Matching | 92.86% | 56 |
@@ -12348,7 +12353,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ai/rider`
 
-100 matching, 6 partial, 0 not started (106 total)
+103 matching, 3 partial, 0 not started (106 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -12373,6 +12378,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cRider::setUbersAllowed(int)` | Matching | 100.00% | 24 |
 | `cRider::updateTestSurface` | Matching | 100.00% | 8 |
 | `cRider::syncCheckSum` | Matching | 100.00% | 64 |
+| `cRider::updateSkeleton` | Matching | 99.99% | 2112 |
 | `cRider::initAlways` | Matching | 99.99% | 688 |
 | `cRider::OnStartObjectUse(int)` | Matching | 99.99% | 1288 |
 | `cRider::func_00120378` | Matching | 99.99% | 2528 |
@@ -12387,6 +12393,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cRider::renderClip` | Matching | 99.97% | 464 |
 | `cRider::initForMission(t4Matrix const &)` | Matching | 99.97% | 296 |
 | `cRider::updateBoost` | Matching | 99.97% | 680 |
+| `cRider::alignRiderAxis(t4Vector const &, t4Vector const &, float, float)` | Matching | 99.97% | 1168 |
 | `cRider::applyBoost(t4Vector const &)` | Matching | 99.96% | 96 |
 | `cRider::renderBody` | Matching | 99.95% | 376 |
 | `cRider::updateTerminalVelocity` | Matching | 99.94% | 640 |
@@ -12398,11 +12405,10 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cRider::cRider(void)` | Matching | 99.88% | 736 |
 | `cRider::RenderShadow` | Matching | 99.86% | 912 |
 | `cRider::updateBoundBox(t4Vector *)` | Matching | 99.84% | 2576 |
+| `cRider::putAt(t4Vector const &, t4Vector const &, float, tAIAnimID)` | Matching | 99.76% | 1848 |
 | `cRider::DoInSeqSoundUpdate(tSSXFrameActor *, float, float, int)` | Matching | 99.69% | 1296 |
 | `cRider::updateSplit4` | Matching | 99.68% | 1256 |
-| `cRider::putAt(t4Vector const &, t4Vector const &, float, tAIAnimID)` | Partial | 99.67% | 1848 |
-| `cRider::doLegIK(cRider::tLegInfo &, tPose const &, float)` | Partial | 99.52% | 1592 |
-| `cRider::updateSkeleton` | Partial | 99.39% | 2112 |
+| `cRider::doLegIK(cRider::tLegInfo &, tPose const &, float)` | Partial | 99.67% | 1592 |
 | `cRider::func_0011BE88(tUnknownCharBolt **, int)` | Matching | 99.33% | 600 |
 | `cRider::GetNISEndPosition` | Matching | 99.29% | 648 |
 | `cRider::getMissionInt(eMissionQuery) const` | Matching | 99.24% | 576 |
@@ -12418,7 +12424,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cRider::parsePartsFromBuf(void *)` | Matching | 98.39% | 248 |
 | `cRider::putAtDropOffBC` | Matching | 97.98% | 200 |
 | `cRider::loadRider` | Partial | 97.85% | 4344 |
-| `cRider::alignRiderAxis(t4Vector const &, t4Vector const &, float, float)` | Partial | 97.85% | 1168 |
 | `cRider::putAtStartpoint(int, tPathStartType)` | Matching | 97.83% | 184 |
 | `cRider::updateSplit10` | Matching | 97.80% | 184 |
 | `cRider::updateSplit8` | Matching | 97.62% | 168 |
@@ -13690,7 +13695,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cBlockMan::isBlock(void *)` | Matching | 100.00% | 32 |
 | `cBlockMan::alloc(int)` | Matching | 100.00% | 96 |
 | `cBlockMan::free(void *)` | Matching | 100.00% | 104 |
-| `cBlockMan::init(int, tUnknownBlockPoolDesc const *, int)` | Partial | 96.42% | 408 |
+| `cBlockMan::init(int, tUnknownBlockPoolDesc const *, int)` | Partial | 96.47% | 408 |
 | `cBlockMan::allignSize(int)` | Matching | 90.00% | 40 |
 
 ### `bx/bx`
@@ -15369,7 +15374,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/fereal`
 
-21 matching, 2 partial, 0 not started (23 total)
+22 matching, 1 partial, 0 not started (23 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -15380,11 +15385,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cRealFE::loseFocus` | Matching | 99.92% | 104 |
 | `cRealFE::purgeCharAnimations` | Matching | 99.91% | 128 |
 | `cRealFE::update` | Matching | 99.87% | 864 |
+| `cRealFE::load` | Matching | 99.65% | 616 |
 | `cRealFE::render` | Matching | 99.65% | 1432 |
 | `cFECustom::onScreenEvent(cUIScreen *, unsigned int)` | Matching | 99.62% | 104 |
 | `cFECustom::getNextState(cUIState *, int)` | Matching | 99.17% | 3728 |
 | `cRealFE::loadStartState` | Matching | 98.73% | 480 |
-| `cRealFE::load` | Partial | 98.34% | 616 |
 | `cRealFE::gainFocus` | Matching | 98.30% | 256 |
 | `tUnknownFEUISound::playSound(int)` | Matching | 98.04% | 224 |
 | `cRealFE::func_001A2B00` | Matching | 97.42% | 192 |
@@ -25978,7 +25983,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `scripter/ssxscriptengine`
 
-138 matching, 2 partial, 0 not started (140 total)
+139 matching, 1 partial, 0 not started (140 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -26041,7 +26046,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cSSXScriptEngine::MakeTransitionObject(int, int)` | Matching | 99.91% | 456 |
 | `cSSXScriptEngine::GetTransportWorldSectionID` | Matching | 99.90% | 40 |
 | `cSSXScriptEngine::BuildCharacterBitRoleArray(int *, int, int, int)` | Matching | 99.89% | 408 |
-| `cSSXScriptEngine::GetAnchorOrientation(int, cScriptPlayerMain *, t4Vector &, float &, float &, float &)` | Partial | 99.85% | 968 |
+| `cSSXScriptEngine::GetAnchorOrientation(int, cScriptPlayerMain *, t4Vector &, float &, float &, float &)` | Matching | 99.85% | 968 |
 | `tNISList::Reset(bool)` | Matching | 99.83% | 304 |
 | `cSSXScriptEngine::ProcessAsyncLoadScriptBankComplete(int)` | Matching | 99.81% | 216 |
 | `cSSXScriptEngine::Load` | Matching | 99.78% | 568 |
