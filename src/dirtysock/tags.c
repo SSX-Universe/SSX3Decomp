@@ -143,7 +143,8 @@ INCLUDE_ASM("dirtysock/tags", TagFieldFormat);
 
 INCLUDE_ASM("dirtysock/tags", TagFieldFind);
 #ifdef SKIP_ASM
-// 19.0%: same behaviour, see docs/problematic_functions.md.
+// DirtySock's TagFieldFind: the value text of the named field, 0 if there is none. Each '=' or ':' is a candidate;
+// the name before it is compared backwards, ignoring case. A lone separator ends the search.
 const char* TagFieldFind(const char* record, const char* name)
 {
     const unsigned char* data = (const unsigned char*)record;
@@ -152,45 +153,31 @@ const char* TagFieldFind(const char* record, const char* name)
     const unsigned char* cursor;
     const unsigned char* src;
     const unsigned char* match;
-    const unsigned char* value;
-    unsigned char next;
+    long next;
+    int c;
 
-    if ((data == 0) || (*data == 0) || (key == 0) || (*key == 0)) {
-        return 0;
-    }
-    for (last = key + 1; *last != 0; last++) {
-    }
-    last--;
-    for (cursor = data; *cursor != 0; cursor++) {
-        if ((*cursor != '=') && (*cursor != ':')) {
-            continue;
+    if (data != 0 && *data != 0 && key != 0 && *key != 0) {
+        for (last = key; *last != 0; last++) {
         }
-        next = cursor[1];
-        if ((next < 0x20) && (cursor[-1] <= 0x20)) {
-            return 0;
-        }
-        src = cursor - 1;
-        if (src < data) {
-            continue;
-        }
-        match = last;
-        if (D_004963C0[cursor[-1]] != D_004963C0[*match]) {
-            continue;
-        }
-        value = (next == ' ') ? cursor + 2 : cursor + 1;
-        for (;;) {
-            if (match == key) {
-                if ((src == data) || (src[-1] <= 0x20)) {
-                    return (const char*)value;
+        last--;
+        for (cursor = data; *cursor != 0; cursor++) {
+            if (*cursor == '=' || *cursor == ':') {
+                c = cursor[1];
+                next = c;
+                if ((unsigned char)c < 0x20 && cursor[-1] <= 0x20) {
+                    break;
                 }
-            }
-            src--;
-            if (src < data) {
-                break;
-            }
-            match--;
-            if (D_004963C0[*src] != D_004963C0[*match]) {
-                break;
+                src = cursor - 1;
+                match = last;
+                while (src >= data && D_004963C0[*src] == D_004963C0[*match]) {
+                    if (match == key) {
+                        if (src == data || src[-1] <= 0x20) {
+                            return (const char*)(cursor + (((unsigned char)next == ' ') ? 2 : 1));
+                        }
+                    }
+                    src--;
+                    match--;
+                }
             }
         }
     }
