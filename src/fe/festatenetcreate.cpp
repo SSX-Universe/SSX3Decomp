@@ -2332,6 +2332,7 @@ INCLUDE_ASM("fe/festatenetcreate", onWidgetCreate__17cFEStateLobbyMenuP8cUIThing
 #ifdef SKIP_ASM
 void cFEStateLobbyMenu::onWidgetCreate(cUIThing* widget)
 {
+    char name[16];
     unsigned int hashName = widget->getHashName();
     if (hashName == GetHashValue32("MenuRoomMenus")) {
         Unknown6D4 = static_cast<cUIMenu*>(widget);
@@ -2402,15 +2403,19 @@ void cFEStateLobbyMenu::onWidgetCreate(cUIThing* widget)
         Unknown740[3] = widget;
         widget->setVisible(false);
     } else {
-        for (int i = 0; i < 10; i++) {
-            char name[16];
+        cUIText** slot = Unknown6D8;
+        int i;
+        for (i = 0;; slot++, i++) {
+            if (i >= 10) {
+                return;
+            }
             sprintf(name, "TextPlayer%d", i);
             if (hashName == GetHashValue32(name)) {
-                Unknown6D8[i] = static_cast<cUIText*>(widget);
-                widget->setMiscData(i);
                 break;
             }
         }
+        *slot = static_cast<cUIText*>(widget);
+        widget->setMiscData(i);
     }
 }
 #endif

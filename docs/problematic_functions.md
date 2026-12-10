@@ -497,11 +497,6 @@ pointer (92.60%), two pointers (87.08%).
   entry count and never uses it; the load disappears from every form tried here.
 - `func_001B8860` and `func_001B8890` are methods of the popup with vtable 0x004687D0 (fe/festatenetconfig.h).
 
-## fe/festatenetcreate: `onWidgetCreate__17cFEStateLobbyMenuP8cUIThing` (97.07%)
-- Only difference: retail keeps the widget's hash name in s1 and `this` in s2, ours the other way round (the
-  trailing nop is alignment). Tried: other TextPlayer loop forms (find-then-store, return, while, pointer), `int`
-  hash name, reading mHashName directly, and using the widget in place of Unknown6D0 in the menu block.
-
 ## luno/lunovm: cLunoVM::run, both overloads (partials)
 
 - `run__Q24luno7cLunoVMRCQ24luno9cLunoFuncRCQ24luno10cLunoTableRQ24luno8cLunoVar` (98.84%) and `run__Q24luno7cLunoVMRCQ24luno9cLunoFuncRCQ24luno10cLunoTableRCQ24luno8cLunoVarRQ24luno8cLunoVar` (98.82%): same instructions; in the inlined `cLunoVar::remove()` for `Registers[1]`, retail stores `Type` through the element pointer (`sw zero, 0x8(s1)`) where ours uses the array base (`sw zero, 0x14(s0)`), the same address. Tried: a reference to `Registers[1]`, `*(Registers + 1)`, a local copy of `Registers` (81%), and `remove()` with its two stores swapped (98.79%) or through `this->` (no change).
