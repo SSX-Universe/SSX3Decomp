@@ -243,7 +243,6 @@ segments:
       - [0x87a08, cpp, fe/festatememcard]
       - [0x88c18, cpp, fe/festatelegal]
       - [0x88d38, cpp, fe/festateoptions]
-      - [0x8fa98, cpp, _Unknown/cFEStateProfileSelect_onCreateScreen]  # needs to be sorted
       - [0x8fb40, cpp, _Unknown/func_0018EB40]  # needs to be sorted
       - [0x8fca0, cpp, fe/festateprofile]
       - [0x91858, cpp, fe/festateriderbio]
@@ -555,9 +554,6 @@ segments:
       - [0x165030, cpp, online/setupman]
       - [0x166880, cpp, online/sharedloginman]
       - [0x167788, cpp, online/usbkeyboard]
-      - [0x1678e8, cpp, _Unknown/func_002668E8]  # needs to be sorted
-      - [0x167b80, cpp, _Unknown/func_00266B80]  # needs to be sorted
-      - [0x167ba8, cpp, _Unknown/func_00266BA8]  # needs to be sorted
       - [0x167ca0, cpp, online/voipman]
       - [0x167d58, cpp, _Unknown/func_00266D58]  # needs to be sorted
       - [0x167df8, cpp, _Unknown/func_00266DF8]  # needs to be sorted
@@ -705,9 +701,7 @@ segments:
       - [0x1b0838, cpp, _Unknown/func_002AF838]  # needs to be sorted
       - [0x1b08a8, cpp, _Unknown/func_002AF8A8]  # needs to be sorted
       - [0x1b08e0, cpp, sound/speechsys]
-      - [0x1b2780, cpp, _Unknown/func_002B1780]  # needs to be sorted
-      - [0x1b2a70, cpp, _Unknown/func_002B1A70]  # needs to be sorted
-      - [0x1b2a98, cpp, sound/musicsys]
+      - [0x1b2780, cpp, sound/musicsys]
       - [0x1b5b08, cpp, sound/icepick/worldtriggermanager]
       - [0x1b7aa0, cpp, sound/icepick/worldsound]
       - [0x1b93b8, cpp, _Unknown/func_002B83B8]  # needs to be sorted
@@ -819,7 +813,6 @@ segments:
       - [0x1dc6d8, cpp, visualfx/crowdrender2d]
       - [0x1dcd10, cpp, visualfx/fxloader]
       - [0x1dcf80, cpp, visualfx/fog]
-      - [0x1dd190, cpp, _Unknown/func_002DC190]  # needs to be sorted
       - [0x1dd7b0, cpp, _Unknown/func_002DC7B0]  # needs to be sorted
       - [0x1ddb88, cpp, visualfx/boardwakefx]
       - [0x1df398, cpp, visualfx/dynamicsprayfx]
@@ -971,8 +964,7 @@ segments:
       - [0x21b308, cpp, _Unknown/func_0031A308]  # needs to be sorted
       - [0x21b3c0, cpp, _Unknown/func_0031A3C0]  # needs to be sorted
       - [0x21b490, cpp, _Unknown/func_0031A490]  # needs to be sorted
-      - [0x21b6b8, cpp, _Unknown/func_0031A6B8]  # needs to be sorted
-      - [0x21b6d8, cpp, bx/ps2main]
+      - [0x21b6b8, cpp, bx/ps2main]
       - [0x21bd18, cpp, _Unknown/func_0031AD18]  # needs to be sorted
       - [0x21bd20, cpp, _Unknown/func_0031AD20]  # needs to be sorted
       - [0x21bdb0, cpp, _Unknown/systemInit]  # needs to be sorted
@@ -981,7 +973,6 @@ segments:
       - [0x21c088, cpp, bx/math3d]
       - [0x21d350, cpp, bx/md5]
       - [0x21e5a8, cpp, bx/cubicspline]
-      - [0x21f0e0, cpp, _Unknown/func_0031E0E0]  # needs to be sorted
       - [0x21f190, cpp, _Unknown/func_0031E190]  # needs to be sorted
       - [0x21f1d8, cpp, bx/dlmall]
       - [0x2210e0, cpp, _Unknown/func_003200E0]  # needs to be sorted
@@ -1125,10 +1116,6 @@ segments:
       - [0x262e30, cpp, render/bxps2intc]
       - [0x2633d8, cpp, render/bxps2ds]
       - [0x265360, cpp, render/bxps2deferman]
-      - [0x2655b8, cpp, _Unknown/func_003645B8]  # needs to be sorted
-      - [0x265b88, cpp, _Unknown/func_00364B88]  # needs to be sorted
-      - [0x265c90, cpp, _Unknown/func_00364C90]  # needs to be sorted
-      - [0x265cd0, cpp, _Unknown/func_00364CD0]  # needs to be sorted
       - [0x266e40, cpp, render/bxps2tex]
       - [0x26a1f8, cpp, _Unknown/func_003691F8]  # needs to be sorted
       - [0x26a5d8, cpp, _Unknown/func_003695D8]  # needs to be sorted
@@ -1164,8 +1151,6 @@ segments:
       - [0x272d10, cpp, _Unknown/func_00371D10]  # needs to be sorted
       - [0x272dd8, cpp, _Unknown/func_00371DD8]  # needs to be sorted
       - [0x272ea0, cpp, render/dmautil]
-      - [0x2730f0, cpp, _Unknown/func_003720F0]  # needs to be sorted
-      - [0x273198, cpp, _Unknown/func_00372198]  # needs to be sorted
       - [0x273348, cpp, _Unknown/func_00372348]  # needs to be sorted
       - [0x273500, cpp, render/tube]
       - [0x273aa0, cpp, _Unknown/func_00372AA0]  # needs to be sorted
@@ -2315,7 +2300,7 @@ segments:
       - [0x34bf98, .data, intersect/tree]
       - [0x34bfd0, .data, object/fencenode]
       - [0x34bff0, data]
-      - [0x34c080, .data, _Unknown/func_00364CD0]
+      - [0x34c080, .data, render/bxps2deferman]
       - [0x34c200, .data, render/bxps2tex]
       - [0x34c420, .data, render/particle]
       - [0x34c430, .data, _Unknown/func_00371940]
@@ -2887,7 +2872,7 @@ segments:
       - [0x3a03e0, lit4]
       - [0x3a0430, lit4, _Unknown/func_002DA1C0]
       - [0x3a0440, lit4]
-      - [0x3a0498, lit4, _Unknown/func_002DC190]
+      - [0x3a0498, lit4, visualfx/fog]
       - [0x3a04b0, lit4]
       - [0x3a0518, lit4, visualfx/dynamicsprayfx]
       - [0x3a0568, lit4, _Unknown/func_002DF920]
@@ -2942,7 +2927,6 @@ segments:
       - [0x3a1210, lit4, _Unknown/func_0031A268]
       - [0x3a1218, lit4, bx/math3d]
       - [0x3a12a8, lit4, bx/cubicspline]
-      - [0x3a12b0, lit4, _Unknown/func_0031E0E0]
       - [0x3a12b8, lit4]
       - [0x3a12e0, lit4, input/ps2pad]
       - [0x3a12f0, lit4, _Unknown/func_00328360]
@@ -2985,7 +2969,7 @@ segments:
       - [0x3a1708, lit4]
       - [0x3a1718, lit4, _Unknown/cRollerModifier_collide]
       - [0x3a1728, lit4, _Unknown/func_0035FE10]
-      - [0x3a1848, lit4, _Unknown/func_00364CD0]
+      - [0x3a1848, lit4, render/bxps2deferman]
       - [0x3a1858, lit4]
       - [0x3a1880, lit4, render/particle]
       - [0x3a18e0, lit4, render/beziercache]

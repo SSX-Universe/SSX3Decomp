@@ -1,4 +1,5 @@
 #include "common.h"
+#include "snd.h"
 #include "asyncfile.h"
 #include "sound/musicsys.h"
 #include "sound/ssxaudio.h"
@@ -22,6 +23,28 @@ extern const char* D_004A37E8; // "data/config/music.inf", the song list cMusicS
 // member-pointer constants have that delta.
 #define MUSIC_CALLBACK(method) \
     static_cast<int (cController::*)(cController&, cMonitorInstance*)>(&cMusicSys::method)
+
+INCLUDE_ASM("sound/musicsys", func_002B1780__FP11SNDPLAYOPTSiiPci);
+#ifdef SKIP_ASM
+int func_002B1780(SNDPLAYOPTS* opts, int requests, int priority, char* buffer, int size)
+{
+    gMusicSys->OPTS_Open();
+    *gMusicSys->OPTS_Current() = *opts;
+    gMusicSys->STREAM_CreateInstance(2, 0, buffer, size, requests, priority);
+    gMusicSys->OPTS_Close();
+    return gMusicSys->STREAM_GetHandle(2);
+}
+#endif
+
+INCLUDE_ASM("sound/musicsys", func_002B1A70__Fv);
+#ifdef SKIP_ASM
+
+// Purges music stream 2.
+void func_002B1A70()
+{
+    gMusicSys->STREAM_Purge(2);
+}
+#endif
 
 INCLUDE_ASM("sound/musicsys", __18cSongConfiguration);
 #ifdef SKIP_ASM

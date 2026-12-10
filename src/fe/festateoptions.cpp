@@ -1,4 +1,5 @@
 #include "common.h"
+#include "fe/festateprofileselect.h"
 #include <stdio.h>
 #include "bx/hashname.h"
 #include "bx/memman.h"
@@ -2010,3 +2011,21 @@ void cFEStateOptionsDeviceSelect::displayStatus()
 }
 #endif
 
+INCLUDE_ASM("fe/festateoptions", __21cFEStateProfileSelectP9cUIEngine);
+#ifdef SKIP_ASM
+cFEStateProfileSelect::cFEStateProfileSelect(cUIEngine* engine) : cFEState(engine)
+{
+    setHashName(8);
+}
+#endif
+
+INCLUDE_ASM("fe/festateoptions", onCreateScreen__21cFEStateProfileSelect);
+#ifdef SKIP_ASM
+void cFEStateProfileSelect::onCreateScreen()
+{
+    mpScreen = getEngine()->addScreenByHashName(this, GetHashValue32("05sel_prof"), 0);
+    if (mpScreen != 0) {
+        mpScreen->playFrame(0, cUIThread::kTHREAD_PRIMARY);
+    }
+}
+#endif

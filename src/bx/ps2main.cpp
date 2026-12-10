@@ -1,8 +1,17 @@
 #include "common.h"
+#include "main/ssxapp.h"
 #include <string.h>
 #include "eekernel.h"
 #include "_Unknown/cAppModule.h"
 #include "bx/ps2main.h"
+
+INCLUDE_ASM("bx/ps2main", func_0031A6B8__Fv);
+#ifdef SKIP_ASM
+void func_0031A6B8()
+{
+    ChangeThreadPriority(D_004A3ECC, 0x65);
+}
+#endif
 
 INCLUDE_ASM("bx/ps2main", init__16cPS2ExecutionMani);
 #ifdef SKIP_ASM
