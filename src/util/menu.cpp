@@ -1968,113 +1968,77 @@ cTextMenuItem::cTextMenuItem(const char* caption, const char* text) : cMenuItem(
 
 INCLUDE_ASM("util/menu", input__13cTextMenuItem);
 #ifdef SKIP_ASM
+// Whether c may be typed into a cTextMenuItem: letters, '_' and '!'. No PSP counterpart (DevvyDont's inline).
+static inline bool cTextMenuItem_validChar(char c)
+{
+    return (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') || c == '_' || c == '!';
+}
+
+// Steps *c by step until it is a valid character. No PSP counterpart; retail needs the inline's pointer argument
+// (&Text[CursorPos] built as index + this, then + the offset).
+static inline void cTextMenuItem_stepChar(char* c, int step)
+{
+    do {
+        *c += step;
+    } while (!cTextMenuItem_validChar(*c));
+}
+
 // Left/right move the cursor, the shoulder keys cycle the character under it, and a keyboard types
-// into the text. The accepted characters are letters, '_' and '!'.
+// into the text. Ported from DevvyDont's matching body.
 tMIR cTextMenuItem::input()
 {
     tMIR result = cMenuItem::input();
-    if (result == MIR_Null)
-    {
-    int length = strlen(Text);
-    int positions = (length + 1) <? 15;  // the cursor can sit one past the end
-
-    tMenuKeys key = getKey();
-    if (key == kMenuKeyLeft)
-    {
-        CursorPos = (CursorPos + positions - 1) % positions;
-    }
-    else if (key == kMenuKeyRight)
-    {
-        CursorPos = (CursorPos + 1) % positions;
-    }
-    else if (key == kMenuKeyLeftShift)
-    {
-        char& c = Text[CursorPos];
-        bool valid;
-        do
-        {
-            char changed = --c;
-            valid = false;
-            if ((changed >= 'a' && changed <= 'z') || (changed >= 'A' && changed <= 'Z') || changed == '_' || changed == '!')
-            {
-                valid = true;
-            }
-        } while (!valid);
-    }
-    else if (key == kMenuKeyRightShift)
-    {
-        char& c = Text[CursorPos];
-        bool valid;
-        do
-        {
-            char changed = ++c;
-            valid = false;
-            if ((changed >= 'a' && changed <= 'z') || (changed >= 'A' && changed <= 'Z') || changed == '_' || changed == '!')
-            {
-                valid = true;
-            }
-        } while (!valid);
-    }
-    else if (key == kMenuKeyOpt1)
-    {
-        if (length < 14)
-        {
-            for (int i = CursorPos; i < length; i++)
-            {
-                Text[i + 1] = Text[i];
-            }
-            Text[CursorPos] = '_';
+    if (result == MIR_Null) {
+        int length = strlen(Text);
+        int positions = length + 1; // the cursor can sit one past the end
+        if (positions >= 16) {
+            positions = 15;
         }
-    }
-    else if (key == kMenuKeyOpt2)
-    {
-        if (length != 0 && CursorPos < length)
-        {
-            for (int i = CursorPos; i < length - 1; i++)
-            {
-                Text[i] = Text[i + 1];
+        tMenuKeys key = getKey();
+        if (key == kMenuKeyLeft) {
+            CursorPos = (CursorPos + positions - 1) % positions;
+        } else if (key == kMenuKeyRight) {
+            CursorPos = (CursorPos + 1) % positions;
+        } else if (key == kMenuKeyLeftShift) {
+            cTextMenuItem_stepChar(&Text[CursorPos], -1);
+        } else if (key == kMenuKeyRightShift) {
+            cTextMenuItem_stepChar(&Text[CursorPos], 1);
+        } else if (key == kMenuKeyOpt1) {
+            if (length < 14) {
+                for (int i = CursorPos; i < length; i++) {
+                    Text[i + 1] = Text[i];
+                }
+                Text[CursorPos] = '_';
             }
-            Text[length - 1] = 0;
-        }
-    }
-    else if (key == kMenuKeySelect)
-    {
-        result = MIR_NextItem;
-    }
-    else
-    {
-        int vkey = getMenu().getMenuSys()->getVKey();
-        int ascii = getMenu().getMenuSys()->getAsciiKey();
-        if (vkey == 8)  // backspace
-        {
-            if (length != 0 && CursorPos > 0)
-            {
-                for (int i = CursorPos; i < length - 1; i++)
-                {
+        } else if (key == kMenuKeyOpt2) {
+            if (length != 0 && CursorPos < length) {
+                for (int i = CursorPos; i < length - 1; i++) {
                     Text[i] = Text[i + 1];
                 }
                 Text[length - 1] = 0;
-                CursorPos--;
             }
-        }
-        else
-        {
-            char c = ascii;
-            bool valid = false;
-            if ((c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') || c == '_' || c == '!')
-            {
-                valid = true;
-            }
-            if (valid && length < 14)
-            {
-                for (int i = CursorPos; i < length; i++)
-                {
-                    Text[i + 1] = Text[i];
+        } else if (key == kMenuKeySelect) {
+            result = MIR_NextItem;
+        } else {
+            int vkey = getMenu().getMenuSys()->getVKey();
+            int ascii = getMenu().getMenuSys()->getAsciiKey();
+            if (vkey == 8) { // backspace
+                if (length != 0 && CursorPos > 0) {
+                    for (int i = CursorPos; i < length - 1; i++) {
+                        Text[i] = Text[i + 1];
+                    }
+                    Text[length - 1] = 0;
+                    CursorPos--;
                 }
-                Text[CursorPos++] = ascii;
+            } else if (cTextMenuItem_validChar(ascii)) {
+                if (length < 14) {
+                    for (int i = CursorPos; i < length; i++) {
+                        Text[i + 1] = Text[i];
+                    }
+                    Text[CursorPos++] = ascii;
+                }
             }
         }
-    }
     }
     return result;
 }
