@@ -15,6 +15,8 @@
 #include "be/beintnewrace.h"
 #include "be/berules.h"
 #include "main/ssxapp.h"
+#include "main/gamemodeman.h"
+#include "ai/ridermetrix.h"
 #include "main/loadscreens.h"
 #include "network/commsystem.h"
 #include "network/gamecomm.h"
@@ -418,9 +420,9 @@ void LobbyMan::onplaymsg(LobbyApiMsgT* msg)
     TagFieldGetString(TagFieldFind(msg->Data, "P1"), location, 256, "");
     UnknownA8 = func_0025A730(host, TagFieldGetAddress(TagFieldFind(msg->Data, "FROM"), 0));
     UnknownAC = func_0025A730(oppo, TagFieldGetAddress(TagFieldFind(msg->Data, "ADDR"), 0));
-    Unknown88 = name;
-    Unknown90 = host;
-    Unknown94 = oppo;
+    Unknown88.Unknown00 = name;
+    Unknown88.Unknown08 = host;
+    Unknown88.Unknown0C = oppo;
     Unknown9C = auth;
     UnknownB4 = strcmp(self, host) == 0;
     Unknown98 = UnknownB4 ? oppo : host;
@@ -743,9 +745,9 @@ void LobbyMan::func_0025AC50()
     }
     BuddyMan::mBuddyMan->func_00261490();
     while (!mEvents.empty()) {
-        online::Event* event = mEvents.front();
+        const online::Event* event = mEvents.front();
         mEvents.pop_front();
-        func_0017D260(this, event);
+        func_0017D260(this, const_cast<online::Event*>(event));
         delete event;
     }
 }
@@ -2095,7 +2097,257 @@ void LobbyMan::func_0025FC70(const char* player, int state)
 }
 #endif
 
-INCLUDE_ASM("online/lobbyman", func_0025FD50__8LobbyManiiiii);
+INCLUDE_ASM("online/lobbyman", func_0025FD50__8LobbyManiiiPC11tRiderStatsT4);
+#ifdef SKIP_ASM
+// 1 when value is set (inline in retail; no name known).
+static inline int func_unknownIsSet(int value)
+{
+    int set = 0;
+    if (value) {
+        set = 1;
+    }
+    return set;
+}
+
+// The time from the race start to an end time, 0 when it is not set (inline in retail; no name known).
+static inline int func_unknownRaceTime(int end)
+{
+    int time = 0;
+    if (end) {
+        time = end - cGameComm::mGameComm->Unknown034;
+    }
+    return time;
+}
+// Reports a finished online race to the lobby ('rank', DevvyDont's LobbyMan_reportRaceResult): a tag record of the
+// race (when, the reporter, the auth text when sendAuth is set, the connection errors, who quit, finished or did not
+// finish, the location and whether it was scored, the desync flag) and, for the host (0) and the other player (1),
+// the name, quit and disconnect times, cheat count, character, final time or score and the race statistics. This
+// machine's side is myIndex and myStats when it hosts, otherIndex and otherStats when it does not. Posts event 0x100.
+void LobbyMan::func_0025FD50(int sendAuth, int myIndex, int otherIndex, const tRiderStats* myStats,
+                             const tRiderStats* otherStats)
+{
+    char record[0x800];
+    if (Unknown00 == 0) {
+        return;
+    }
+    cBENewRaceInterface* race = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
+    cBENetworkInterface* network = static_cast<cBENetworkInterface*>(SSXApp->BE->getInterface(kInt_Network));
+    cGameModeMan* gameMode = SSXApp->GameModeMan;
+    int localDropped = 0;
+    int remoteDropped = 0;
+    if (cGameComm::mGameComm->mCommErrorWasSignificant) {
+        if (cGameComm::mGameComm->Unknown09C == 0) {
+            localDropped = 1;
+        } else {
+            remoteDropped = 1;
+        }
+    }
+    int localQuit = 0;
+    int remoteQuit = 0;
+    if (!cGameComm::mGameComm->mLocalFinishedRace) {
+        localQuit = 1;
+    }
+    if (!cGameComm::mGameComm->mRemoteFinishedRace) {
+        remoteQuit = 1;
+    }
+    int hostIndex;
+    const char* reporter;
+    int hostQuitTime;
+    int hostDiscTime;
+    int hostDisconnected;
+    int hostFinished;
+    const tRiderStats* hostStats;
+    int hostCheats;
+    int guestIndex;
+    int guestCharacter;
+    int guestQuitTime;
+    int guestDiscTime;
+    int guestFinished;
+    int guestDisconnected;
+    const tRiderStats* guestStats;
+    int guestCheats;
+    if (network->getIsHost()) {
+        hostIndex = myIndex;
+        reporter = Unknown88.Unknown08.Str;
+        hostQuitTime = localQuit ? func_unknownRaceTime(cGameComm::mGameComm->LocalEndSec) : 0;
+        hostDiscTime = localDropped ? func_unknownRaceTime(cGameComm::mGameComm->LocalEndSec) : 0;
+        hostDisconnected = 0;
+        if (cGameComm::mGameComm->mLocalDisconnected) {
+            hostDisconnected = 1;
+        }
+        hostFinished = 0;
+        if (cGameComm::mGameComm->mLocalFinishedRace) {
+            hostFinished = 1;
+        }
+        hostStats = myStats;
+        hostCheats = cGameComm::mGameComm->mCheating[0];
+        guestIndex = otherIndex;
+        guestCharacter = network->getOpponentCharacterID();
+        guestQuitTime = remoteQuit ? func_unknownRaceTime(cGameComm::mGameComm->Unknown03C) : 0;
+        guestDiscTime = remoteDropped ? func_unknownRaceTime(cGameComm::mGameComm->Unknown03C) : 0;
+        guestDisconnected = 0;
+        if (cGameComm::mGameComm->mRemoteDisconnected) {
+            guestDisconnected = 1;
+        }
+        guestStats = otherStats;
+        guestCheats = cGameComm::mGameComm->mCheating[1];
+        guestFinished = 0;
+        if (cGameComm::mGameComm->mRemoteFinishedRace) {
+            guestFinished = 1;
+        }
+    } else {
+        hostIndex = otherIndex;
+        reporter = Unknown88.Unknown0C.Str;
+        hostQuitTime = remoteQuit ? func_unknownRaceTime(cGameComm::mGameComm->Unknown03C) : 0;
+        hostDiscTime = remoteDropped ? func_unknownRaceTime(cGameComm::mGameComm->Unknown03C) : 0;
+        hostDisconnected = 0;
+        if (cGameComm::mGameComm->mRemoteDisconnected) {
+            hostDisconnected = 1;
+        }
+        hostFinished = 0;
+        if (cGameComm::mGameComm->mRemoteFinishedRace) {
+            hostFinished = 1;
+        }
+        hostStats = otherStats;
+        hostCheats = cGameComm::mGameComm->mCheating[1];
+        guestIndex = myIndex;
+        guestCharacter = network->getMyCharacterID();
+        guestQuitTime = localQuit ? func_unknownRaceTime(cGameComm::mGameComm->LocalEndSec) : 0;
+        guestDiscTime = localDropped ? func_unknownRaceTime(cGameComm::mGameComm->LocalEndSec) : 0;
+        guestDisconnected = 0;
+        if (cGameComm::mGameComm->mLocalDisconnected) {
+            guestDisconnected = 1;
+        }
+        guestStats = myStats;
+        guestCheats = cGameComm::mGameComm->mCheating[0];
+        guestFinished = 0;
+        if (cGameComm::mGameComm->mLocalFinishedRace) {
+            guestFinished = 1;
+        }
+    }
+    record[0] = 0;
+    TagFieldSetEpoch(record, sizeof(record), "WHEN", UnknownA0);
+    TagFieldSetString(record, sizeof(record), "REPT", reporter);
+    if (sendAuth) {
+        TagFieldSetString(record, sizeof(record), "AUTH", Unknown9C.Str);
+    }
+    TagFieldSetNumber(record, sizeof(record), "COMMERR", cGameComm::mGameComm->mCommError);
+    TagFieldSetNumber(record, sizeof(record), "SCOMERR", cGameComm::mGameComm->mCommErrorWasSignificant);
+    TagFieldSetNumber(record, sizeof(record), "PINGRSLT", cGameComm::mGameComm->Unknown09C);
+    TagFieldSetNumber(record, sizeof(record), "STALLCNT", cGameComm::mGameComm->Unknown0B4);
+    TagFieldSetNumber(record, sizeof(record), "CERRSTAT", cGameComm::mGameComm->mStateOnCommError);
+    TagFieldSetNumber(record, sizeof(record), "CERRFLGS", cGameComm::mGameComm->mFlagsOnCommError);
+    TagFieldSetNumber(record, sizeof(record), "DIDQUIT0", hostDisconnected);
+    TagFieldSetNumber(record, sizeof(record), "DIDQUIT1", guestDisconnected);
+    TagFieldSetNumber(record, sizeof(record), "FINISH0", hostFinished);
+    TagFieldSetNumber(record, sizeof(record), "FINISH1", guestFinished);
+    TagFieldSetNumber(record, sizeof(record), "DNF0", func_unknownIsSet(cGameModeMan::bDidNotFinish[hostIndex]));
+    TagFieldSetNumber(record, sizeof(record), "DNF1", func_unknownIsSet(cGameModeMan::bDidNotFinish[guestIndex]));
+    TagFieldSetNumber(record, sizeof(record), "RSLTSLCK", func_unknownIsSet(gameMode->bAreResultsLocked));
+    int location = race->getLocationID();
+    TagFieldSetNumber(record, sizeof(record), "RACETRA0", location);
+    int scored = race->getGameEvent();
+    if (location >= kLOCATION_ABC1 && location <= kLOCATION_EBC3) {
+        if (scored == kGAMEEVENT_RIVALTIME) {
+            scored = 0;
+        } else {
+            scored = 1;
+        }
+    }
+    TagFieldSetNumber(record, sizeof(record), "RACEEVE0", scored);
+    TagFieldSetNumber(record, sizeof(record), "DESYNC", cGameComm::mGameComm->mDesync);
+    TagFieldSetString(record, sizeof(record), "NAME0", Unknown88.Unknown08.Str);
+    TagFieldSetNumber(record, sizeof(record), "QUIT0", hostQuitTime);
+    TagFieldSetNumber(record, sizeof(record), "CHEAT0", hostCheats);
+    TagFieldSetNumber(record, sizeof(record), "DISC0", hostDiscTime);
+    TagFieldSetNumber(record, sizeof(record), "CHARACTER0", network->getMyCharacterID());
+    if (!scored) {
+        TagFieldSetNumber(record, sizeof(record), "RACETIM0", cGameModeMan::uiFinalScores[hostIndex]);
+    } else {
+        TagFieldSetNumber(record, sizeof(record), "SCORE0", cGameModeMan::uiFinalScores[hostIndex]);
+    }
+    TagFieldSetNumber(record, sizeof(record), "SPINDEG0", hostStats->SpinDegs);
+    TagFieldSetNumber(record, sizeof(record), "FLIPDEG0", hostStats->FlipDegs);
+    TagFieldSetNumber(record, sizeof(record), "NUMGRAB0", hostStats->NumGrabs);
+    TagFieldSetNumber(record, sizeof(record), "NUMRAIL0", hostStats->NumRails);
+    TagFieldSetNumber(record, sizeof(record), "NUMTLAN0", hostStats->NumTricksLanded);
+    TagFieldSetNumber(record, sizeof(record), "NUMUTRI0", hostStats->NumUberTricks);
+    TagFieldSetNumber(record, sizeof(record), "NUMRESE0", hostStats->NumResets);
+    TagFieldSetNumber(record, sizeof(record), "NUMWIPE0", hostStats->NumWipeouts);
+    TagFieldSetNumber(record, sizeof(record), "NUMFRAG0", hostStats->NumFrags);
+    TagFieldSetNumber(record, sizeof(record), "NUMDEAD0", hostStats->NumDeaths);
+    TagFieldSetNumber(record, sizeof(record), "NUMPLAY0", hostStats->NumMultipliers);
+    TagFieldSetNumber(record, sizeof(record), "NUMCCHL0", hostStats->NumComboChainLinks);
+    TagFieldSetNumber(record, sizeof(record), "NUMPLAB0", hostStats->NumPerfectLandingBonus);
+    TagFieldSetNumber(record, sizeof(record), "NUMSLAB0", hostStats->NumLastSecondLandingBonus);
+    TagFieldSetNumber(record, sizeof(record), "AIRTIME0", (unsigned int)hostStats->AirTime);
+    TagFieldSetNumber(record, sizeof(record), "GRABTIM0", (unsigned int)hostStats->GrabTime);
+    TagFieldSetNumber(record, sizeof(record), "RAILDIS0", (unsigned int)hostStats->RailDist);
+    TagFieldSetNumber(record, sizeof(record), "BAIRTIM0", (unsigned int)hostStats->BiggestAirTime);
+    TagFieldSetNumber(record, sizeof(record), "BGRABTI0", (unsigned int)hostStats->BiggestGrabTime);
+    TagFieldSetNumber(record, sizeof(record), "BRAILDI0", (unsigned int)hostStats->BiggestRailDist);
+    TagFieldSetNumber(record, sizeof(record), "MAXSPEE0", (unsigned int)hostStats->MaxSpeedCPS);
+    TagFieldSetNumber(record, sizeof(record), "MAXAVSP0", (unsigned int)hostStats->MaxAvgSpeedCPS);
+    TagFieldSetNumber(record, sizeof(record), "SUMSPEE0", (unsigned int)hostStats->SumSpeedCPS);
+    TagFieldSetNumber(record, sizeof(record), "SUMTICK0", (unsigned int)hostStats->SumTick);
+    TagFieldSetNumber(record, sizeof(record), "TRICKL10", hostStats->TricksAtLevel[0]);
+    TagFieldSetNumber(record, sizeof(record), "TRICKL20", hostStats->TricksAtLevel[1]);
+    TagFieldSetNumber(record, sizeof(record), "TRICKL30", hostStats->TricksAtLevel[2]);
+    TagFieldSetNumber(record, sizeof(record), "TRICKL40", hostStats->TricksAtLevel[3]);
+    TagFieldSetNumber(record, sizeof(record), "TRICKL50", hostStats->TricksAtLevel[4]);
+    TagFieldSetNumber(record, sizeof(record), "TRICKL60", hostStats->TricksAtLevel[5]);
+    TagFieldSetNumber(record, sizeof(record), "BESTRPO0", hostStats->BestTrickPoints);
+    TagFieldSetNumber(record, sizeof(record), "POINTS0", hostStats->TotalPoints);
+    TagFieldSetNumber(record, sizeof(record), "PLOSTWI0", hostStats->TotalPointsLostToWipeouts);
+    TagFieldSetNumber(record, sizeof(record), "PLOSTRE0", hostStats->TotalPointsLostToResets);
+    TagFieldSetNumber(record, sizeof(record), "CHARACTER1", guestCharacter);
+    if (!scored) {
+        TagFieldSetNumber(record, sizeof(record), "RACETIM1", cGameModeMan::uiFinalScores[guestIndex]);
+    } else {
+        TagFieldSetNumber(record, sizeof(record), "SCORE1", cGameModeMan::uiFinalScores[guestIndex]);
+    }
+    TagFieldSetString(record, sizeof(record), "NAME1", Unknown88.Unknown0C.Str);
+    TagFieldSetNumber(record, sizeof(record), "QUIT1", guestQuitTime);
+    TagFieldSetNumber(record, sizeof(record), "CHEAT1", guestCheats);
+    TagFieldSetNumber(record, sizeof(record), "DISC1", guestDiscTime);
+    TagFieldSetNumber(record, sizeof(record), "SPINDEG1", guestStats->SpinDegs);
+    TagFieldSetNumber(record, sizeof(record), "FLIPDEG1", guestStats->FlipDegs);
+    TagFieldSetNumber(record, sizeof(record), "NUMGRAB1", guestStats->NumGrabs);
+    TagFieldSetNumber(record, sizeof(record), "NUMRAIL1", guestStats->NumRails);
+    TagFieldSetNumber(record, sizeof(record), "NUMTLAN1", guestStats->NumTricksLanded);
+    TagFieldSetNumber(record, sizeof(record), "NUMUTRI1", guestStats->NumUberTricks);
+    TagFieldSetNumber(record, sizeof(record), "NUMRESE1", guestStats->NumResets);
+    TagFieldSetNumber(record, sizeof(record), "NUMWIPE1", guestStats->NumWipeouts);
+    TagFieldSetNumber(record, sizeof(record), "NUMFRAG1", guestStats->NumFrags);
+    TagFieldSetNumber(record, sizeof(record), "NUMDEAD1", guestStats->NumDeaths);
+    TagFieldSetNumber(record, sizeof(record), "NUMPLAY1", guestStats->NumMultipliers);
+    TagFieldSetNumber(record, sizeof(record), "NUMCCHL1", guestStats->NumComboChainLinks);
+    TagFieldSetNumber(record, sizeof(record), "NUMPLAB1", guestStats->NumPerfectLandingBonus);
+    TagFieldSetNumber(record, sizeof(record), "NUMSLAB1", guestStats->NumLastSecondLandingBonus);
+    TagFieldSetNumber(record, sizeof(record), "AIRTIME1", (unsigned int)guestStats->AirTime);
+    TagFieldSetNumber(record, sizeof(record), "GRABTIM1", (unsigned int)guestStats->GrabTime);
+    TagFieldSetNumber(record, sizeof(record), "RAILDIS1", (unsigned int)guestStats->RailDist);
+    TagFieldSetNumber(record, sizeof(record), "BAIRTIM1", (unsigned int)guestStats->BiggestAirTime);
+    TagFieldSetNumber(record, sizeof(record), "BGRABTI1", (unsigned int)guestStats->BiggestGrabTime);
+    TagFieldSetNumber(record, sizeof(record), "BRAILDI1", (unsigned int)guestStats->BiggestRailDist);
+    TagFieldSetNumber(record, sizeof(record), "MAXSPEE1", (unsigned int)guestStats->MaxSpeedCPS);
+    TagFieldSetNumber(record, sizeof(record), "MAXAVSP1", (unsigned int)guestStats->MaxAvgSpeedCPS);
+    TagFieldSetNumber(record, sizeof(record), "SUMSPEE1", (unsigned int)guestStats->SumSpeedCPS);
+    TagFieldSetNumber(record, sizeof(record), "SUMTICK1", (unsigned int)guestStats->SumTick);
+    TagFieldSetNumber(record, sizeof(record), "TRICKL11", guestStats->TricksAtLevel[0]);
+    TagFieldSetNumber(record, sizeof(record), "TRICKL21", guestStats->TricksAtLevel[1]);
+    TagFieldSetNumber(record, sizeof(record), "TRICKL31", guestStats->TricksAtLevel[2]);
+    TagFieldSetNumber(record, sizeof(record), "TRICKL41", guestStats->TricksAtLevel[3]);
+    TagFieldSetNumber(record, sizeof(record), "TRICKL51", guestStats->TricksAtLevel[4]);
+    TagFieldSetNumber(record, sizeof(record), "TRICKL61", guestStats->TricksAtLevel[5]);
+    TagFieldSetNumber(record, sizeof(record), "BESTRPO1", guestStats->BestTrickPoints);
+    TagFieldSetNumber(record, sizeof(record), "POINTS1", guestStats->TotalPoints);
+    TagFieldSetNumber(record, sizeof(record), "PLOSTWI1", guestStats->TotalPointsLostToWipeouts);
+    TagFieldSetNumber(record, sizeof(record), "PLOSTRE1", guestStats->TotalPointsLostToResets);
+    func_0025B608(Unknown00, 'rank', record, LobbyFunctor<&LobbyMan::func_00260C68>::invoke, 20.0f);
+    postEvent(0x100);
+}
+#endif
 
 INCLUDE_ASM("online/lobbyman", func_00260C68__8LobbyManP12LobbyApiMsgT);
 #ifdef SKIP_ASM
@@ -2134,7 +2386,6 @@ cBXString LobbyMan::func_00260E50(int error)
 
 INCLUDE_ASM("online/lobbyman", func_00260F10__8LobbyMan);
 #ifdef SKIP_ASM
-// 96.3%: same behaviour, the stores of 1 come out in another order, see docs/problematic_functions.md.
 // Clears the account being entered and sets its defaults (born 1 January 1985).
 void LobbyMan::func_00260F10()
 {
@@ -2143,11 +2394,11 @@ void LobbyMan::func_00260F10()
     Unknown260.Unknown08.release();
     Unknown260.Unknown0C.release();
     Unknown260.Unknown10.release();
-    Unknown260.Unknown28 = 1;
-    Unknown260.Unknown2C = 1;
     Unknown260.Unknown38 = 1;
-    Unknown260.Unknown34 = 0;
     Unknown260.Unknown3C = 1;
+    Unknown260.Unknown28 = 1;
+    Unknown260.Unknown34 = 0;
+    Unknown260.Unknown2C = 1;
     Unknown260.Unknown30 = 1985;
     Unknown260.Unknown40 = 0;
 }
@@ -3379,7 +3630,7 @@ void cGameConnMan::func_00263CF0()
             }
             cBENetworkInterface* network = static_cast<cBENetworkInterface*>(SSXApp->BE->getInterface(kInt_Network));
             cSetupMan::func_00264030(Unknown04, Unknown08, network->getIsRankedGame());
-            cSetupMan::mSetupMan->func_00264CB8(LobbyMan::mLobbyMan->Unknown8C.Str);
+            cSetupMan::mSetupMan->func_00264CB8(LobbyMan::mLobbyMan->Unknown88.Unknown04.Str);
             Unknown0 = 2;
         } else if (cCommSystem::mCommSystem->getError(Unknown04) || func_unknownTimedOut()) {
             func_00263BA8(this, 0);

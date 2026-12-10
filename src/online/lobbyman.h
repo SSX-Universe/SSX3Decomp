@@ -202,6 +202,7 @@ struct tUnknownNetAccount {
 // are declared.
 // The object at SSXApp->[0x7C] + 0xB5ABC and a call on it with a mode (2 on a lobby disconnect). Unnamed; see
 // docs/unnamed_symbols.md.
+struct tRiderStats;
 class cGameConnMan;
 cGameConnMan* func_002591D0();
 class LobbyMan;
@@ -288,6 +289,15 @@ void func_00259390(); // empty; passed to LobbyApiCreate
 // Unnamed: hands a lobby event to the state on top of the UI state stack.
 void func_00259230(online::Event* event);
 
+// The challenge race's four strings in LobbyMan (no source name; DevvyDont's sMatchStrings). One sub-object: the
+// LobbyMan destructor destroys the four from one base address. Size 0x10.
+struct tUnknownMatchStrings {
+    /* 0x0 */ cBXString Unknown00; // its NAME (the debug lobby shows it)
+    /* 0x4 */ cBXString Unknown04; // the challenger's text (cFEStateChallengeReceivedPopup)
+    /* 0x8 */ cBXString Unknown08; // its HOST player
+    /* 0xC */ cBXString Unknown0C; // its OPPO player
+};
+
 class LobbyMan {
 public:
     // Members found by their callers passing the instance or their own this (argument types provisional, from
@@ -330,7 +340,8 @@ public:
     // field at 4 in *rank.
     tUnknownListEntry* func_0025F388(int index, int* value, int* rank);
     int func_0025F430(); // unnamed; nonzero once the lobby is in a room
-    void func_0025FD50(int unknown, int unknown2, int unknown3, int unknown4, int unknown5);
+    // Unnamed (DevvyDont: reportRaceResult): reports the finished online race ('rank'); see lobbyman.cpp.
+    void func_0025FD50(int sendAuth, int myIndex, int otherIndex, const tRiderStats* myStats, const tRiderStats* otherStats);
     LobbyMan();
     // Creates the instance (allocation tag "LobbyMan", 0x300 bytes) and stores it in LobbyMan::mLobbyMan (unnamed).
     static void func_0025B650();
@@ -460,10 +471,7 @@ public:
     /* 0x80 */ cBXString Unknown80; // the current room's name
     /* 0x84 */ cBXString Unknown84; // the NAME of the last room reply (onPingReceived, onRoomCreated)
     // The challenge race, from the lobby's play message (onplaymsg):
-    /* 0x88 */ cBXString Unknown88; // its NAME (the debug lobby shows it)
-    /* 0x8C */ cBXString Unknown8C; // the challenger's text (cFEStateChallengeReceivedPopup)
-    /* 0x90 */ cBXString Unknown90; // its HOST player
-    /* 0x94 */ cBXString Unknown94; // its OPPO player
+    /* 0x88 */ tUnknownMatchStrings Unknown88;
     /* 0x98 */ cBXString Unknown98; // the other player (the one being challenged); also the buddy presence text
     /* 0x9C */ cBXString Unknown9C; // its AUTH text
     /* 0xA0 */ int UnknownA0; // its WHEN time
@@ -478,7 +486,7 @@ public:
     /* 0xE4 */ float UnknownE4; // counts down by the frame time (func_0025AC50)
     /* 0xE8 */ cBXString UnknownE8;
     // The events the online screens read (each handler pushes a new online::Event; tag "NetEvent").
-    /* 0xEC */ list<online::Event*, BXAllocator<online::Event*> > mEvents;
+    /* 0xEC */ list<const online::Event*, BXAllocator<online::Event*> > mEvents; // const, as in cFEStateNet (retail's clear)
     /* 0xF4 */ NetGameUtilRefT* UnknownF4; // made once the persona is known; advertises it (func_0025A650)
     /* 0xF8 */ int UnknownF8; // the rank list in use: the index into the three arrays below, sent as INDEX and SEQN
     /* 0xFC */ int UnknownFC;

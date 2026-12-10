@@ -1922,7 +1922,7 @@ void cDebugLobbyScreen::draw()
         font->setColor(tARGB(1.0f, 0.9f, 0.9f, 0.6f));
         float y = 200.0f;
         font->text(110.0f, y, "Game:");
-        font->righttext(530.0f, y, LobbyMan::mLobbyMan->Unknown88);
+        font->righttext(530.0f, y, LobbyMan::mLobbyMan->Unknown88.Unknown00);
         y += 20.0f;
         font->text(110.0f, y, "Opponent:");
         font->righttext(530.0f, y, LobbyMan::mLobbyMan->Unknown98);
