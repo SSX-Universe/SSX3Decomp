@@ -133,6 +133,7 @@ void cBoardSparkFX::reset()
 }
 #endif
 
+// 99.63%, see docs/problematic_functions.md.
 INCLUDE_ASM("visualfx/boardsparkfx", update__13cBoardSparkFX);
 #ifdef SKIP_ASM
 void cBoardSparkFX::update()
@@ -160,15 +161,13 @@ void cBoardSparkFX::update()
                 mRenderSparkFlash = 1;
             }
         }
-        if (grinding && surface->GrindingParticles) {
-            mRenderChunks = 1;
-        } else if (SurfaceType == 9) {
+        if ((grinding && surface->GrindingParticles) || SurfaceType == 9) {
             mRenderChunks = 1;
         }
     }
 
-    mFlashBasePosition = SurfacePos + Velocity * 0.01f;
-    t4Vector position = mFlashBasePosition;
+    t4Vector position = SurfacePos + Velocity * 0.01f;
+    mFlashBasePosition = position;
     if (mRenderChunks) {
         t4Vector colour;
         float intensity = 0.6f;
@@ -177,17 +176,15 @@ void cBoardSparkFX::update()
             intensity = 0.1f;
         } else {
             tARGB ground = cRenderStateMan::m_state[getAIIndex()].m_colour;
-            colour = t4Vector(ground.R, ground.G, ground.B, ground.A) * 2.0f;
+            colour = t4Vector(ground.R, ground.G, ground.B, ground.A);
+            colour *= 2.0f;
             colour.w = 1.0f;
         }
         t4Vector along = Transform.getXAxis() * speed * 0.25f;
         t4Vector base = Velocity * 1.2f + along;
         float chance = speed / 1666.6667f * 0.1f;
         t4Vector velocity = base - along * FXRand(2.0f);
-        float limit = intensity;
-        if (chance < intensity) {
-            limit = chance;
-        }
+        float limit = chance < intensity ? chance : intensity;
         bool enabled = FXRand(1.0f) < limit;
         mEmitter->update(&position, &velocity, &colour, enabled, 0.016666668f);
     } else {
@@ -195,19 +192,21 @@ void cBoardSparkFX::update()
     }
 
     if (mRenderSparks) {
-        t4Vector axis0 = AnimModel->SkelMatricesScaled[BoardChildSkelIndex].getZAxis();
-        t4Vector axis1 = AnimModel->SkelMatricesScaled[BoardChildSkelIndex].getXAxis();
+        // Each axis takes the board matrix afresh (retail forms the address twice) and is held by reference.
+        const t4Matrix& sideMat = AnimModel->SkelMatricesScaled[BoardChildSkelIndex];
+        const t4Vector& axis0 = sideMat.getZAxis();
+        const t4Matrix& frontMat = AnimModel->SkelMatricesScaled[BoardChildSkelIndex];
+        const t4Vector& axis1 = frontMat.getXAxis();
         bool lit = false;
         if (cPowerUpFXToggles::SuperUberStateTest() || cPowerUpFXToggles::UberStateTest() || UberStateSec > 0.0f) {
             lit = true;
         }
-        t4Vector zero(0.0f, 0.0f, 0.0f, 0.0f);
         if (lit) {
             mSparkEmitter->setColour(t4Vector(255.0f, 0.0f, 255.0f, 153.0f), t4Vector(255.0f, 0.0f, 255.0f, 102.0f),
-                                     zero, zero, 0.194f);
+                                     t4Vector(0.0f, 0.0f, 0.0f, 0.0f), t4Vector(0.0f, 0.0f, 0.0f, 0.0f), 0.194f);
         } else {
             mSparkEmitter->setColour(t4Vector(77.0f, 77.0f, 255.0f, 153.0f), t4Vector(255.0f, 51.0f, 51.0f, 102.0f),
-                                     zero, zero, 0.194f);
+                                     t4Vector(0.0f, 0.0f, 0.0f, 0.0f), t4Vector(0.0f, 0.0f, 0.0f, 0.0f), 0.194f);
         }
         mSparkEmitter->setVelocity(t4Vector(0.0f, 0.0f, 400.0f, 0.0f), t4Vector(600.0f, 0.0f, 0.0f, 0.0f),
                                    t4Vector(0.0f, 600.0f, 0.0f, 0.0f), t4Vector(0.0f, 0.0f, 600.0f, 0.0f));
