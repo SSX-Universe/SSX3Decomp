@@ -354,16 +354,47 @@ void cPS2DeferManager::func_00362CC8()
 INCLUDE_ASM("render/bxps2ds", func_00362DE8__16cPS2DeferManager);
 #ifdef SKIP_ASM
 // The byte hash of a key that the defer manager's tables use.
-static inline unsigned char deferHash(int key)
+static inline int deferHashPart(int key, int shift)
 {
-    return ((key << 5) + key) ^ ((((key >> 8) << 5) + key) >> 8) ^ ((((key >> 16) << 5) + key) >> 16) ^
-           ((((key >> 24) << 5) + key) >> 24);
+    return (((key >> shift) << 5) + key) >> shift;
 }
 
-static inline unsigned char deferTexHash(const cDrawStateList* list, cTexKey key)
+static inline int deferHash(int key)
+{
+    return (deferHashPart(key, 0) ^ deferHashPart(key, 8) ^ deferHashPart(key, 16) ^ deferHashPart(key, 24)) & 0xFF;
+}
+
+static inline int deferTexHash(const cDrawStateList* list, cTexKey key)
 {
     int texHash = static_cast<short>(key.Value) | (((static_cast<int>(key.Value) >> 16) + 2) << 16);
     return deferHash(reinterpret_cast<int>(list) ^ texHash);
+}
+
+// The two texture ids packed as the key (no source name).
+union tUnknownTexKeyPair {
+    unsigned int Value;
+    struct {
+        short U;
+        short V;
+    } Ids;
+    void set(short u, short v)
+    {
+        Ids.U = u;
+        Ids.V = v;
+    }
+};
+
+// Takes the next entry of the pool and clears it (no source name).
+static inline tUnknownDeferEntry* newEntry(cPS2DeferManager* self, const cDrawStateList* list, cTexKey key, int unknown)
+{
+    tUnknownDeferEntry* created = &self->Unknown57498[self->Unknown57494++];
+    created->DrawStateList = list;
+    created->TexKey = key;
+    created->Unknown08 = unknown;
+    created->Unknown0C = 0;
+    created->Unknown14 = 0;
+    created->SortNext = 0;
+    return created;
 }
 
 // Adds one queued packet: finds or makes its draw state list and entry, sorts a new entry in, and chains the
@@ -373,30 +404,28 @@ static inline void addPacket(cPS2DeferManager* self, const tUnknownDeferPacket* 
     const sDrawState* state = &packet->DrawState;
     const cDrawStateList* list = self->func_00394ED0(
         state, deferHash(state->Unknown0[0] ^ state->Unknown0[1] ^ state->Unknown8 ^ state->UnknownC));
-    short ids[2];
-    ids[1] = state->m_textureState.m_texid[1];
-    ids[0] = state->m_textureState.m_texid[0];
-    cTexKey key = *reinterpret_cast<cTexKey*>(ids);
-    tUnknownDeferEntry* entry = 0;
-    if (packet->Flag == 0) {
+    tUnknownTexKeyPair pair;
+    pair.set(state->m_textureState.m_texid[0], state->m_textureState.m_texid[1]);
+    cTexKey key;
+    key.Value = pair.Value;
+    tUnknownDeferEntry* entry;
+    if (packet->Flag != 0) {
+        entry = 0;
+    } else {
         entry = self->Find(list, key, deferTexHash(list, key), packet->Unknown1C);
     }
     if (entry == 0) {
-        entry = &self->Unknown57498[self->Unknown57494++];
-        entry->Unknown08 = packet->Unknown1C;
-        entry->DrawStateList = list;
-        entry->TexKey = key;
-        entry->Unknown0C = 0;
-        entry->Unknown14 = 0;
-        entry->SortNext = 0;
+        tUnknownDeferEntry* created = newEntry(self, list, key, packet->Unknown1C);
+        entry = created;
         if (packet->Flag != 0 && self->Unknown67CA0 != 0) {
             entry->Unknown14 = 1;
         } else {
             int sortKey = func_00364240(list, key);
-            entry->Next = self->Buckets[deferTexHash(list, key)];
-            self->Buckets[deferTexHash(list, key)] = entry;
+            int hash = deferTexHash(list, key);
+            created->Next = self->Buckets[hash];
+            self->Buckets[hash] = created;
             self->SortSlots[self->NumSortSlots].Unknown0 = sortKey;
-            self->SortSlots[self->NumSortSlots++].Head = entry;
+            self->SortSlots[self->NumSortSlots++].Head = created;
         }
     }
     reinterpret_cast<tUnknownDMAChainer*>(entry)->func_00362978(reinterpret_cast<unsigned int>(packet->Start),
@@ -414,39 +443,27 @@ static inline void addPacket(cPS2DeferManager* self, const tUnknownDeferPacket* 
 void cPS2DeferManager::func_00362DE8()
 {
     Unknown67CA0 = 0;
-    SyncDCache(Packets, reinterpret_cast<char*>(Packets) + mNumSubmitDMA * sizeof(tUnknownDeferPacket) - 1);
+    SyncDCache(Packets, reinterpret_cast<char*>(&Packets[mNumSubmitDMA]) - 1);
     tUnknownScratchpadRing* ring = D_004A4474;
-    unsigned int perBuffer = static_cast<unsigned int>(ring->DefaultSize << 4) >> 7;
-    int bytes = perBuffer << 7;
-    int chunks = mNumSubmitDMA / static_cast<int>(perBuffer);
+    int bytes = ring->DefaultSize << 4;
+    int chunk = bytes / sizeof(tUnknownDeferPacket);
+    int chunks = mNumSubmitDMA / chunk;
+    int chunkBytes = chunk * sizeof(tUnknownDeferPacket);
     tUnknownDeferPacket* buffer = reinterpret_cast<tUnknownDeferPacket*>(
-        ring->func_0038F4F8(reinterpret_cast<char*>(Packets), bytes, 4));
-    int i = 0;
-    int total = chunks;
-    if (chunks > 0) {
-        do {
-            i++;
-            tUnknownDeferPacket* next = reinterpret_cast<tUnknownDeferPacket*>(
-                ring->func_0038F4F8(reinterpret_cast<char*>(&Packets[i * perBuffer]), bytes, 4));
-            if (perBuffer != 0) {
-                tUnknownDeferPacket* packet = buffer;
-                for (unsigned int count = perBuffer; count != 0; count--) {
-                    addPacket(this, packet);
-                    packet++;
-                }
-            }
-            ring->func_0038F6A8();
-            buffer = next;
-            func_0038F7B0();
-        } while (i < total);
+        ring->func_0038F4F8(reinterpret_cast<char*>(Packets), chunkBytes, 4));
+    for (int i = 0; i < chunks; i++) {
+        tUnknownDeferPacket* next = reinterpret_cast<tUnknownDeferPacket*>(
+            ring->func_0038F4F8(reinterpret_cast<char*>(&Packets[(i + 1) * chunk]), chunkBytes, 4));
+        for (int j = 0; j < chunk; j++) {
+            addPacket(this, &buffer[j]);
+        }
+        buffer = next;
+        ring->func_0038F6A8();
+        func_0038F7B0();
     }
     func_0038F7B0();
-    if (mNumSubmitDMA - chunks * static_cast<int>(perBuffer) > 0) {
-        tUnknownDeferPacket* packet = buffer;
-        for (int count = 0; count < mNumSubmitDMA - chunks * static_cast<int>(perBuffer); count++) {
-            addPacket(this, packet);
-            packet++;
-        }
+    for (int j = 0; j < mNumSubmitDMA - chunk * chunks; j++) {
+        addPacket(this, &buffer[j]);
     }
     ring->func_0038F6A8();
 }
