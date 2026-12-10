@@ -1,5 +1,5 @@
 // Out-of-line copies of the inlines in ovstatereplay.h (see docs/decomp_workflow.md, "Inline copies"). In retail they
-// follow inline/ovstatenewrecord_221DF0.
+// follow inline/ovstatepreevent_221DF0.
 #include "common.h"
 #ifdef SKIP_ASM
 #pragma implementation "ovstatereplay.h"

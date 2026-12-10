@@ -9,7 +9,7 @@
 #include "be/beintsavefile.h"
 #include "fe/ovstatepause.h"
 #include "_Unknown/cOVTemplate_PauseMenu.h"
-#include "fe/ovstatenewrecord.h"
+#include "fe/ovstatepreevent.h"
 #include "fe/ovstateeventresults.h"
 #include "fe/ovstaterewardslist.h"
 #include "fe/ovstatereplay.h"

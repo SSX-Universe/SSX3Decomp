@@ -56,7 +56,7 @@ extern const tMapLocation kPeakFreerideLocations[3][8];
 // other type (PSP name and signature).
 tMapLocation getMapLocationInfo(int peak, int index, int event);
 
-// The localised name of peak event 6-11 (defined in fe/ovstatenewrecord; see docs/unnamed_symbols.md).
+// The localised name of peak event 6-11 (defined in fe/ovstatepreevent; see docs/unnamed_symbols.md).
 unsigned short* func_001FD190(int event);
 
 // The overlay world map screen. Size 0x124 in the PSP build; only the members and methods used by
