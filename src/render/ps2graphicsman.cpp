@@ -3171,34 +3171,33 @@ void cPS2GridMesh::Render(const t4Matrix* instanceMatrix, int texture, t4Matrix*
     m_pGfxMan->CurrentDrawState()->Unknown0[0] = (m_pGfxMan->CurrentDrawState()->Unknown0[0] & ~0x3C0) | 0xC0;
     m_pGfxMan->CurrentDrawState()->UnknownC &= 0xC0000000;
     m_pGfxMan->SetTexture(texture, 0);
-    unsigned long* start = m_pGfxMan->VifPtr;
+    unsigned long* cursor = m_pGfxMan->VifPtr;
     t4Matrix matrix = *instanceMatrix;
     t4Vector scale(Scale, Scale, Scale, 1.0f);
     t4Matrix scaled = instanceMatrix->scale(scale);
     unsigned long* packet =
-        reinterpret_cast<unsigned long*>(D_004A4474->func_0038F460(reinterpret_cast<char*>(start), -1, 0));
+        reinterpret_cast<unsigned long*>(D_004A4474->func_0038F460(reinterpret_cast<char*>(cursor), -1, 0));
     m_pGfxMan->func_0037E120(scaled, reinterpret_cast<const t4Vector*>(&matrix), reinterpret_cast<int>(&scale),
                              textureMatrix, 0, textureMatrix ? 0x22 : 0x20, packet);
     packet[0] = static_cast<unsigned long>(reinterpret_cast<unsigned int>(Unknown1AC[Unknown1A0])) << 32 | 0x50000000;
     packet[1] = 0;
     packet += 2;
-    unsigned long* end = reinterpret_cast<unsigned long*>(D_004A4474->func_0038F668(reinterpret_cast<char*>(packet), 4));
+    cursor = reinterpret_cast<unsigned long*>(D_004A4474->func_0038F668(reinterpret_cast<char*>(packet), 4));
     cPS2DeferManager* deferMan = m_pGfxMan->mpDeferMan;
-    unsigned long* current = m_pGfxMan->VifPtr;
     sDrawState* state = m_pGfxMan->m_pCurrentDrawState;
+    unsigned long* current = m_pGfxMan->VifPtr;
     if (deferMan->mNumSubmitDMA < 0xA28) {
         state->Unknown8 = (state->Unknown8 & ~0x1F) | (deferMan->mActivePortIndex & 0x1F);
         int unknown = deferMan->Unknown69CC0;
-        tUnknownDeferPacket* packets =
-            reinterpret_cast<tUnknownDeferPacket*>(0x30000000 | reinterpret_cast<unsigned int>(deferMan->Packets));
-        tUnknownDeferPacket* deferPacket = &packets[deferMan->mNumSubmitDMA++];
+        tUnknownDeferPacket* deferPacket = reinterpret_cast<tUnknownDeferPacket*>(
+            (deferMan->mNumSubmitDMA++ << 7) + (reinterpret_cast<unsigned int>(deferMan->Packets) | 0x30000000));
         deferPacket->DrawState = *state;
         deferPacket->Start = current;
+        deferPacket->End = cursor;
         deferPacket->Unknown1C = unknown;
         deferPacket->Flag = false;
-        deferPacket->End = end;
     }
-    m_pGfxMan->VifPtr = end + 2;
+    m_pGfxMan->VifPtr = cursor + 2;
 }
 #endif
 
