@@ -20,6 +20,7 @@ public:
     static int& NumFadeSegments() { return m_NumFadeSegments; }
     static float& OuterWidthScale() { return m_OuterWidthScale; }
     static int& Texture() { return m_Texture; } // PSP name
+    static int& DrawFixupLayer() { return m_DrawFixupLayer; } // PSP name
     static int m_Texture;
     static float& BaseU() { return m_BaseU; }
     static float& InnerU() { return m_InnerU; }

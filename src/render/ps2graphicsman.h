@@ -30,12 +30,14 @@ void func_003865D8(tUnknownGarbageNode* node, tUnknownGarbageNode** head);
 void func_003865E8(tUnknownGarbageNode* node);
 
 // One strip for func_00386D10/func_00386DD0 (no source name). Size 0x14.
-struct tUnknownStrip {
-    /* 0x00 */ const void* Unknown00;
-    /* 0x04 */ const void* Unknown04;
-    /* 0x08 */ int NumVerts; // strips with fewer than 2 are skipped
-    /* 0x0C */ float Unknown0C;
-    /* 0x10 */ float Unknown10;
+struct tBxVertex;
+// A board trail (PSP layout): a ring of vertex pairs. Size 0x14.
+struct BoardTrailInfoT {
+    /* 0x00 */ tBxVertex** verts;
+    /* 0x04 */ int startIndex;
+    /* 0x08 */ int stripLength; // trails shorter than 2 are skipped
+    /* 0x0C */ float alphaMultiplier;
+    /* 0x10 */ float alphaDelta;
 };
 
 // One display mode: the name comes first. Size 0xA4 (PSP type name; the PS2 layout isn't known).
@@ -266,6 +268,7 @@ public:
     virtual void RenderSnowBoxFluffs(const tSnowBoxData& data);
     virtual void DrawFrame();
     virtual void RenderSplineFast(const t4Matrix& coefficients, const tARGB& colour, int steps);
+    virtual void RenderMultipleBoardTrails(BoardTrailInfoT* trails, int count);
     virtual void RenderBoardWake(tBoardWakeVertex** verts, int numSegs, int currentLine, int maxLines, int numLines,
                                  float taperStart, float taperStep);
     // July 17 prototype inline: queues the packet from start to end with the current draw state and scissor.
@@ -362,11 +365,11 @@ public:
     bool func_00383770(int unknown1, int unknown2, int unknown3, int unknown4, int unknown5); // flushes, then func_00383808
     void func_00383808(int unknown5, int unknown6, int unknown3, int unknown4, int unknown7, int unknown8, int unknown1,
                        int unknown2);
-    void func_00386D10(const tUnknownStrip* strips, int numStrips, int unknown1, int unknown2, bool unknown3,
+    void func_00386D10(const BoardTrailInfoT* strips, int numStrips, int unknown1, int unknown2, bool unknown3,
                        float unknown4, float unknown5);
-    void func_00386DD0(const tUnknownStrip* strips, int numStrips, int unknown1, int unknown2, bool unknown3);
-    void func_00387EC0(const void* unknown00, const void* unknown04, int numVerts, int unknown1, int unknown2,
-                       bool unknown3, float unknown4, float unknown5); // draws one strip
+    void func_00386DD0(const BoardTrailInfoT* strips, int numStrips, int unknown1, int unknown2, bool unknown3);
+    void func_00387EC0(tBxVertex** verts, int startIndex, int stripLength, int unknown1, int unknown2,
+                       bool unknown3, float alphaMultiplier, float alphaDelta); // draws one trail
     // Sets the display up from one mode's values (DevvyDont: applyDisplayMode): the display and frame buffer
     // sizes and formats, the GS reset arguments, the VRAM pages; false if zFormat does not suit frameFormat.
     bool func_0037BD98(unsigned int displayWidth, unsigned int displayHeight, unsigned int frameWidth,
