@@ -146,6 +146,7 @@ template <class TCallback>
 class DeletePersonaMenu : public cMenu {
 public:
     virtual tMIR onCommand(cMenuItem* item, int command);
+    void func_001DB330(LobbyMan* lobby); // unnamed; refreshes the items from the lobby personas
 
     // Item types from the constructor; plain descriptive names.
     /* 0x130 */ TCallback Callback;
