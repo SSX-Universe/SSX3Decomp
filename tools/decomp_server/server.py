@@ -156,11 +156,12 @@ def scan_candidates():
             if unit.startswith("inline/"):
                 continue        # out-of-line copies of header inlines: asm-only by design (src/inline/README.md)
             text = open(path, encoding="utf-8", errors="replace").read()
-            for m in re.finditer(r'INCLUDE_ASM(?:_FILE)?\("([^"]+)",\s*(?:[\w$]+,\s*)?([^)\s]+)\);[ \t]*\n?(#ifdef SKIP_ASM)?', text):
-                folder, name, done = m.groups()
+            for m in re.finditer(r'INCLUDE_ASM(?:_FILE)?\("([^"]+)",\s*(?:([\w$]+),\s*)?([^)\s]+)\);[ \t]*\n?(#ifdef SKIP_ASM)?', text):
+                folder, file, name, done = m.groups()
                 if done:
                     continue
-                s = os.path.join(ROOT, "asm", "nonmatchings", folder, name + ".s")
+                # INCLUDE_ASM_FILE names its asm file separately (a symbol too long for a file name)
+                s = os.path.join(ROOT, "asm", "nonmatchings", folder, (file or name) + ".s")
                 if not os.path.exists(s):
                     continue
                 addrs = asm_code_addresses(s)

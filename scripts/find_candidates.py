@@ -22,11 +22,11 @@ for dirpath, _, files in os.walk("src"):
             continue
         text = open(path, encoding="utf-8", errors="replace").read()
         unit = os.path.relpath(path, "src")[:-4].replace(os.sep, "/")
-        for m in re.finditer(r'INCLUDE_ASM(?:_FILE)?\("([^"]+)",\s*(?:[\w$]+,\s*)?([^)\s]+)\);\s*(#ifdef SKIP_ASM)?', text):
-            folder, name, done = m.groups()
+        for m in re.finditer(r'INCLUDE_ASM(?:_FILE)?\("([^"]+)",\s*(?:([\w$]+),\s*)?([^)\s]+)\);\s*(#ifdef SKIP_ASM)?', text):
+            folder, file, name, done = m.groups()
             if done or name.startswith("func_") or "__" not in name:
                 continue
-            s = f"asm/nonmatchings/{folder}/{name}.s"
+            s = f"asm/nonmatchings/{folder}/{file or name}.s"   # INCLUDE_ASM_FILE: its own file name
             if not os.path.exists(s):
                 continue
             n = sum(1 for l in open(s) if re.match(r"\s*/\* [0-9A-F]+ [0-9A-F]+ [0-9A-F]{8} \*/", l))
