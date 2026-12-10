@@ -1649,3 +1649,11 @@ in lib/spch, but only when it reaches MATCH. Functions that already match withou
   The devvy body reaches 100% only with fakematch pins (an empty `do {} while (0)` barrier, a `do {...} while (0)` around
   the insert block and two register pins); not used here.
 - Tried: `Count = Count + 1`, direct `Segments[i].Start` stores, a driver pointer local in the insert block.
+## `_UnknownLib/func_003C1B80` — `SNDPLATFORM_init__Fv` (99.29%)
+
+- Ported from DevvyDont SNDPLATFORM_init in our names (sndgs.sso.set fields, the platform state D_0050AD00, func_
+  callees). The only gap is the snddrv RPC bind loop: retail hoists the state's base as `client - 0xC80` and reads
+  `serve` as `0xCA4(s1)` (one more instruction, then a loop-alignment nop); ours reads it as `0x24(s0)` from the
+  client pointer. Same behaviour.
+- Tried: the client as a sceSifClientData member (kept) or a char[0x24] with a separate int at 0xCA4, a volatile
+  `serve`, a `for (;;)` with break, and a state pointer local (99.27%: base and client the other way round).
