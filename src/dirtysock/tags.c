@@ -125,6 +125,121 @@ char* _TagFieldNametag(char* message, char* buffer, char* key)
 #endif
 
 INCLUDE_ASM("dirtysock/tags", _TagFieldInsert);
+#ifdef SKIP_ASM
+extern char D_004A4A70; // the field divider
+extern const unsigned char D_004964C0[256]; // the class of each name character: 0 none, 1 '=' and ':', else itself
+
+// DirtySDK's _TagFieldInsert: puts the "name=value" term field into the record, over a term of the same name or at
+// the end; a name starting with '~' is only appended. Returns its length, 0 if it was there already, -1 on failure.
+int _TagFieldInsert(char* record, int reclen, const char* field)
+{
+    unsigned char* rec = (unsigned char*)record;
+    unsigned char* cursor;
+    unsigned char* start;
+    unsigned char* end;
+    int n;
+    int delta;
+    unsigned int recordClass;
+    unsigned int fieldClass;
+    int old;
+
+    if (rec == 0) {
+        return -1;
+    }
+    if (field == 0 || (unsigned char)*field <= ' ') {
+        return -1;
+    }
+    if (*field == '~') {
+        cursor = rec;
+        while (*cursor != 0) {
+            cursor++;
+        }
+        if (cursor != rec && cursor[-1] >= 0x20 && cursor[-1] != D_004A4A70 && cursor < rec + reclen - 1) {
+            *cursor++ = D_004A4A70;
+            *cursor = 0;
+        }
+        end = cursor;
+        start = cursor;
+    } else {
+        cursor = rec;
+        for (;;) {
+            if (*cursor == 0) {
+                if (cursor != rec && cursor[-1] >= 0x20 && cursor[-1] != D_004A4A70 && cursor < rec + reclen - 1) {
+                    *cursor++ = D_004A4A70;
+                    *cursor = 0;
+                }
+                end = cursor;
+                start = cursor;
+                break;
+            }
+            if (*cursor <= ' ') {
+                cursor++;
+                continue;
+            }
+            if (D_004964C0[*cursor] == 1) {
+                end = cursor;
+                start = cursor;
+                break;
+            }
+            recordClass = D_004964C0[*cursor];
+            fieldClass = D_004964C0[*field];
+            n = 0;
+            while (recordClass == fieldClass && recordClass >= 2) {
+                n++;
+                recordClass = D_004964C0[cursor[n]];
+                fieldClass = D_004964C0[field[n]];
+            }
+            if (recordClass + fieldClass == 2) {
+                end = cursor;
+                start = cursor;
+                while (*end >= 0x20) {
+                    end++;
+                }
+                if (*end != 0) {
+                    end++;
+                }
+                goto found;
+            }
+            cursor++;
+            while (*cursor >= 0x20) {
+                cursor++;
+            }
+        }
+    }
+found:
+    old = end - cursor;
+    n = 0;
+    while (field[n] >= 0x20) {
+        n++;
+    }
+    cursor = end;
+    n++;
+    delta = n - old;
+    while (*cursor != 0) {
+        cursor++;
+    }
+    cursor++;
+    if (delta > 0 && rec + reclen - cursor < delta) {
+        return -1;
+    }
+    if (delta == 0 && memcmp(start, field, n) == 0) {
+        return 0;
+    }
+    if (delta > 0) {
+        memmove(end + delta, end, cursor - end);
+    }
+    if (delta < 0) {
+        memmove(start, start - delta, cursor - (start - delta));
+    }
+    memcpy(start, field, n);
+    if (start[n] == 0 && D_004A4A70 != '\n') {
+        start[n - 1] = 0;
+    } else {
+        start[n - 1] = D_004A4A70;
+    }
+    return n - 1;
+}
+#endif
 
 INCLUDE_ASM("dirtysock/tags", TagFieldDivider);
 #ifdef SKIP_ASM
