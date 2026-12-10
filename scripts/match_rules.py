@@ -176,7 +176,7 @@ def _raw_hi_own_section(a, b):
     return lo_addr <= DATA_END and hi_addr >= DATA_START
 
 
-SYM_OPERAND = re.compile(r"%(hi|lo)\(([A-Za-z_$][\w$:]*)([+-]0x[0-9a-fA-F]+)?\)")
+SYM_OPERAND = re.compile(r"%(hi|lo)\(([A-Za-z_$][\w$:.]*)([+-]0x[0-9a-fA-F]+)?\)")
 
 
 def _resolve(name, off):
@@ -213,6 +213,7 @@ def _same_address(a, b):
     return x & 0xFFFF == y & 0xFFFF
 
 
+LOCAL_STATIC = re.compile(r"[A-Za-z_]\w*\.\d+")   # a function-local static, e.g. dummy.4167
 FILE_STATIC = re.compile(r"^_\d+[A-Za-z_]\w*\$")   # a file static's mangled name, e.g. _7cfm_sav$Render_...
 
 
@@ -220,7 +221,7 @@ def _pairable_static(name):
     """A C++ data name whose retail address comes from the function's own %hi/%lo(D_XXXXXXXX) pairing: a mangled
     file static (_N<file>$name), or a plain-named one (a file-scope `static` such as pathsys's kPEEventColors,
     which GCC leaves unmangled) that has no address in config/symbol_addrs.txt."""
-    if FILE_STATIC.match(name):
+    if FILE_STATIC.match(name) or LOCAL_STATIC.fullmatch(name):
         return True
     return re.fullmatch(r"[A-Za-z_]\w*", name) is not None and not DATA_SYM.fullmatch(name) \
         and _symbol_address(name) is None
