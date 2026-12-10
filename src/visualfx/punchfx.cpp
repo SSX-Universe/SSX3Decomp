@@ -100,11 +100,8 @@ void cPunchFX::render()
     cGraphicsMan::TheGraphicsMan->CurrentDrawState()->blendMode(7);
     cGraphicsMan::TheGraphicsMan->CurrentDrawState()->depthMaskMode(1);
     for (int i = 0; i < 4; i++) {
-        t2Vector size(Unknown90[i], Unknown90[i]);
-        t2Vector uv0(0.0f, 0.0f);
-        t2Vector uv1(1.0f, 1.0f);
-        cGraphicsMan* gm = cGraphicsMan::TheGraphicsMan;
-        gm->DrawSprite(Unknown10[i], size, uv0, uv1, reinterpret_cast<const tARGB&>(Unknown50[i]));
+        cGraphicsMan::TheGraphicsMan->DrawSprite(Unknown10[i], t2Vector(Unknown90[i], Unknown90[i]), t2Vector(0.0f, 0.0f),
+                                                 t2Vector(1.0f, 1.0f), reinterpret_cast<const tARGB&>(Unknown50[i]));
     }
     cGraphicsMan::TheGraphicsMan->PopDrawState();
 }
