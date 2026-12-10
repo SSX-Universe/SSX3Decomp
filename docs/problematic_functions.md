@@ -1549,3 +1549,4 @@ written (user-reviewed 2026-12-10); the real current-buffer variable is unconfir
 - Every object, value and call is there; the gap is scheduling. Retail computes all the VU program addresses
   right after cRandom::init and spills them (frame 0x120, ours 0xF0), and interleaves the stores differently.
 - Tried: the VU tables before the irradiance statics (58.28%); bitfields for the gp colour (59.54%, a reload).
+| _UnknownLib/func_003D2350 | `func_003D2350` | 96.51% | equivalent | EA path library. Register choice only (the slot search counters, the table pointer chain and the clear loop) and one add folded into the 0x48 pointer. |
