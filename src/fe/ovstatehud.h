@@ -11,6 +11,7 @@
 #include "ui/uiengine.h"
 
 struct tRect;
+class cRider;
 class cTextureElement;
 class cFont;
 
@@ -27,8 +28,30 @@ struct tUnknownHUDRiderPart {
     // shared "loaded" flag, then lays the part out with func_0020EC18. onCreateScreen calls it with the screen
     // and the HUD element's rect.
     void func_0020EB50(const tRect& rect, const tRect& area);
+    // Unnamed (devvy: cHUDRadar::renderTracker): draws the course progress tracker for the rider: the percentage
+    // done, arrows for the riders outside the window, the bar with its filled part, the riders and the course
+    // markers.
+    void func_0020EDA0(cRider* rider);
+    // Unnamed (devvy: cHUDRadar::renderSplitTracker): the split-screen tracker, a line down one side of the rect at
+    // 0x20 with the riders and course markers beside it. right: the line at the rect's left edge, icons to its right.
+    void func_0020FB40(cRider* rider, int right);
 
-    /* 0x00 */ char Unknown00[0x38];
+    // Laid out by func_0020EC18. The bar runs from Unknown18 (the viewer's end of the window) up to Unknown14.
+    /* 0x00 */ float Unknown00; // the percentage text's centre
+    /* 0x04 */ float Unknown04;
+    /* 0x08 */ float Unknown08; // the y of the arrows for riders ahead of the window
+    /* 0x0C */ float Unknown0C; // the y of the arrows for riders behind it
+    /* 0x10 */ float Unknown10; // the bar's centre x
+    /* 0x14 */ float Unknown14; // the bar's far end (the top)
+    /* 0x18 */ float Unknown18; // the bar's near end (the bottom)
+    /* 0x1C */ float Unknown1C; // pixels per unit of course distance (func_0020EDA0)
+    // The split-screen panel's rect (x, y, width, height).
+    /* 0x20 */ float Unknown20;
+    /* 0x24 */ float Unknown24;
+    /* 0x28 */ float Unknown28;
+    /* 0x2C */ float Unknown2C;
+    /* 0x30 */ float Unknown30; // pixels per unit of course distance (func_0020FB40)
+    /* 0x34 */ int Unknown34; // the AI index the trackers last drew for
     // 0x38: vtable pointer
 };
 extern int D_004A2768; // set while the parts' icons and font are loaded; cleared with the last instance

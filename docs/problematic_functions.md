@@ -1650,6 +1650,7 @@ in lib/spch, but only when it reaches MATCH. Functions that already match withou
   `D_004A2760` from `v0` (the loop's exit test, known 0). Same behaviour.
 - Tried: pointer loop with an end local (74%), index loop (82.72%), do-while storing the exit test (76.61%).
 | _Unknown/func_0016E560 | `cCTBoundObjEllipse::limitPoint(t4Vector&)` | 99.37% | equivalent | Same logic as the PSP twin and DevvyDont (into the unit sphere by 1/Scale, -Heading/-Roll/-Pitch and -Pos; leave a point inside alone; else normalise and take it back by Pos/Pitch/Roll/Heading/Scale, w = 1). Only the inverse translate and the following matrix * point differ: ours keeps the matrix row addresses sp+0x10/0x20/0x30 in a0/a1/v1 for both inline-asm blocks, retail addresses the rows off sp (3 extra instructions). The matched cCTVolumeEllipse::containsPoint has the same two statements without the CSE. Tried: a second matrix for the way back (98.17%), block-scoped matrices (93.33%), t4Matrix::Identity assignment, explicit negated Pos, an if block instead of the early return, a separately declared local. |
+| _Unknown/func_0020EDA0 | `func_0020EDA0__20tUnknownHUDRiderPartP6cRider` | 97.06% | equivalent | cHUDRadar::renderTracker (DevvyDont). Same reads, vertices, calls and stores. Only the loop optimizer differs in the two marker loops: retail keeps the layer mask (-0x3E1) in a saved register and rebuilds the rider-table address each pass; ours hoists the table address instead. |
 
 ## `ai/motion/railslidemotion` — `cRailslideMotion::step` (99.65%)
 
@@ -1690,3 +1691,16 @@ in lib/spch, but only when it reaches MATCH. Functions that already match withou
   cBEProfileLib[10]) makes this function MATCH, but every user then compiles differently (with `operator[]` or with
   a conversion to cBEProfileLib*: beintreward, beintstat, beintscore, beintplayer, beintsavefile and belibrary drop),
   and the users index it as a plain [3][10] array in retail. How retail gets both isn't known.
+## `_Unknown/func_0020EDA0` — `func_0020EDA0__20tUnknownHUDRiderPartP6cRider`
+
+- DevvyDont's cHUDRadar::renderTracker (src/fe/ovstatetrophy.cpp), ported into tUnknownHUDRiderPart. The PSP build has
+  no radar code to compare.
+- Left: in the rider-arrow loop and the marker loop, retail hoists `-0x3E1` (the draw-layer mask) into s8/s4 and forms
+  `D_004C8BC8 + 0x10` (or `D_004C8C58 + 0x50`) inside the loop; ours hoists the address and loads the mask per pass.
+  A few registers in between are renamed as a result.
+- Fixed on the way: the corner `t4Vector` declared after the text buffer (stack slot 0xD0), copy-initialised
+  function statics (the shadow colour's zero stores), and the 0.6667 scale written through `float&` locals so the
+  font pointer is reloaded as in retail (the PSP setScale goes through t2vect::x()/y()).
+- Tried: a `tUnknownRadarRider&` slot local (97.01%, shorter), reordering the arrow's x/uv reads, reversed compare,
+  corner declared per scope, SetTexture as direct texid stores, a reference-returning setScale in font.h (worse
+  here and in cBXLoadIndicator), all no better.
