@@ -181,6 +181,7 @@ int func_003B5B68(int* base);          // returns the memory's size and stores i
 // System
 void SNDSYS_entercritical();
 void SNDSYS_leavecritical();
+int SNDPROFILE_outputlatency(); // the output latency in ms
 // A server client; declared here so the C-linkage type is shared by the declarations and definitions.
 typedef void (*SNDSERVERCLIENT)();
 void SNDSYS_add100hzclient(SNDSERVERCLIENT callback);

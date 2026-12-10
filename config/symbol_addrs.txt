@@ -12266,6 +12266,7 @@ SNDMEMI_init__FPvi = 0x003B5BD0; //type:func
 SNDMEMI_restore__Fv = 0x003B5C40; //type:func
 SNDMEMI_allocz__Fi = 0x003B5C60; //type:func
 SNDMEMI_free__FPv = 0x003B5E98; //type:func
+SNDPROFILE_outputlatency = 0x003B5F60; //type:func
 SNDBANKI_userdatacallback__FP15SNDIPATCHHEADERi = 0x003B5F98; //type:func
 SNDbankadd = 0x003B6098; //type:func
 SNDbankremove = 0x003B6300; //type:func
