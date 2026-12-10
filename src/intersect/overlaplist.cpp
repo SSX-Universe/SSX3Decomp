@@ -119,22 +119,17 @@ int cOverlapList::terrainIntersect(cWorldIntersectType& test, tIntersectInfo* in
             continue;
         }
         if (inst->m_iFlags & 0x20) {
-            if (!test.IsInBox(inst->m_fvMin, inst->m_fvMax)) {
-                continue;
+            if (test.IsInBox(inst->m_fvMin, inst->m_fvMax)) {
+                count += intersect::instanceIntersect(test, inst, &info[count], max - count, 2);
             }
-        } else {
-            if (!(inst->m_iFlags & 0x40)) {
-                continue;
-            }
-            if (inst->m_pActiveNode == 0 || !inst->m_pActiveNode->hasBoundBox()) {
-                continue;
-            }
-            const tBoundBox* box = inst->m_pActiveNode->getBoundBox();
-            if (!test.IsInBox(box->MinPoint, box->MaxPoint)) {
-                continue;
+        } else if (inst->m_iFlags & 0x40) {
+            if (inst->m_pActiveNode != 0 && inst->m_pActiveNode->hasBoundBox()) {
+                const tBoundBox* box = inst->m_pActiveNode->getBoundBox();
+                if (test.IsInBox(box->MinPoint, box->MaxPoint)) {
+                    count += intersect::instanceIntersect(test, inst, &info[count], max - count, 2);
+                }
             }
         }
-        count += intersect::instanceIntersect(test, inst, &info[count], max - count, 2);
     }
     return count;
 }
@@ -181,22 +176,17 @@ int cOverlapList::staticObjectIntersect(cWorldIntersectType& test, tIntersectInf
     for (unsigned int i = 0; i < numinstances; i++) {
         tInstanceRecord* inst = instances[i];
         if (inst->m_iFlags & 0x20) {
-            if (!test.IsInBox(inst->m_fvMin, inst->m_fvMax)) {
-                continue;
+            if (test.IsInBox(inst->m_fvMin, inst->m_fvMax)) {
+                count += intersect::instanceIntersect(test, inst, &info[count], max - count, flags);
             }
-        } else {
-            if (!(inst->m_iFlags & 0x40)) {
-                continue;
-            }
-            if (!inst->m_pActiveNode->hasBoundBox()) {
-                continue;
-            }
-            const tBoundBox* box = inst->m_pActiveNode->getBoundBox();
-            if (!test.IsInBox(box->MinPoint, box->MaxPoint)) {
-                continue;
+        } else if (inst->m_iFlags & 0x40) {
+            if (inst->m_pActiveNode->hasBoundBox()) {
+                const tBoundBox* box = inst->m_pActiveNode->getBoundBox();
+                if (test.IsInBox(box->MinPoint, box->MaxPoint)) {
+                    count += intersect::instanceIntersect(test, inst, &info[count], max - count, flags);
+                }
             }
         }
-        count += intersect::instanceIntersect(test, inst, &info[count], max - count, flags);
     }
     return count;
 }
