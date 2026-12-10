@@ -2335,11 +2335,10 @@ luno::cLunoVar UpdateDisplayHeightFunc(int numArgs, luno::cLunoCArg* args)
     tUpdateDisplayHeightData* params = &data;
     GET_SCRIPT_ARGS(params, &sDefaults, sTypes, numArgs, args);
 
-    cWScriptMan* man = cWScriptMan::TheWScriptMan;
-    int being = man->Being;
+    int being = cWScriptMan::getTheWScriptMan()->Being;
     tInstanceRecord* inst = GetScriptInstance(params->InstId);
     if (inst != 0) {
-        man->updateMissionHeight(being, inst);
+        cWScriptMan::getTheWScriptMan()->updateMissionHeight(being, inst);
     }
     return D_004C9098;
 }
