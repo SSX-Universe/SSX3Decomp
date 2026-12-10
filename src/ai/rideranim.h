@@ -536,14 +536,9 @@ enum tGameAnimDataID {
     kGAD_Invalid = 519, // 804 in the PSP build
 };
 #include "animation/animmodel.h"
+#include "render/graphicsman.h" // tTextureRef
 class cRider;
 struct tAnimID;
-
-// One texture a front-end rider holds (PSP name and layout). Size 0xC.
-struct tTextureRef {
-    /* 0x0 */ int TextureID; // below 0: none
-    /* 0x4 */ char Name[8];
-};
 
 // The bones a front-end rider maps (PSP name and values); the index into cFERider::mBoneMap.
 enum tBoneID {

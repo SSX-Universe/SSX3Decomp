@@ -242,6 +242,12 @@ inline float ipowf(float x, int n)
     return result;
 }
 
+// One texture a front-end rider holds (PSP name and layout). Size 0xC.
+struct tTextureRef {
+    /* 0x0 */ int TextureID; // below 0: none
+    /* 0x4 */ char Name[8];
+};
+
 class cGraphicsMan {
 public:
     // Makes the matrix's weights those of a near-equal matrix in the history, or adds it.
@@ -297,7 +303,7 @@ public:
     void InitTextureFiles(int numFiles, const char** files);
     void ResetBlendedMatrixHistory();
     // Unnamed (see docs/unnamed_symbols.md): copies count texture references into mTexRefs.
-    void func_00369690(int count, const struct tTextureRef* refs);
+    void func_00369690(int count, const tTextureRef* refs);
     // PSP name: the texture id of a 4 character name from the texture refs, loading it from the shape files when new.
     int GetTextureID(char* name);
     void PushDrawState()
@@ -368,11 +374,7 @@ public:
         return static_cast<unsigned int>(CurrentDrawState()->Unknown8 & 0x1FFFFC00) >> 10;
     }
     int GetNumTexRefs() const { return mNumTexRefs; } // PSP name
-    // PSP name (tTextureRef is 0xC bytes)
-    const struct tTextureRef* GetTexRef(int index) const
-    {
-        return reinterpret_cast<const struct tTextureRef*>(&mTexRefs[index * 0xC]);
-    }
+    const tTextureRef* GetTexRef(int index) const { return &mTexRefs[index]; } // PSP name
     static cGraphicsMan* getGraphicsMan() { return TheGraphicsMan; } // PSP name
     void SetSpecID(int id) { mSpecTexID = id; } // PSP name
     void SetPatchSpecID(int id) { mPatchSpecTexID = id; } // PSP name
@@ -678,7 +680,7 @@ public:
     /* 0x274 */ int mViewIndex;
     /* 0x278 */ int mNumTextureFiles; // PSP names from here to m_drawStateStack (0x20 later there)
     /* 0x27C */ const char** mTextureFiles;
-    /* 0x280 */ char mTexRefs[0xC00]; // 256 tTextureRef (ai/rideranim.h), copied in by func_00369690
+    /* 0x280 */ tTextureRef mTexRefs[256]; // copied in by func_00369690
     /* 0xE80 */ int mNumTexRefs;
     /* 0xE84 */ sDrawState* m_pCurrentDrawState; // the top of the draw state stack
     /* 0xE88 */ sDrawState m_drawStateStack[4];
