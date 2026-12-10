@@ -394,8 +394,8 @@ bool cCameraTriggerStack::recordExitGetNext(unsigned int id, bool* haveNext, uns
 
 INCLUDE_ASM("camera/trigger/cameratriggerman", checkCollisions__17cCameraTriggerManR6cRider);
 #ifdef SKIP_ASM
-// 98.4%: same code; retail recomputes &ActiveTriggerList[view] after the clearFlags call and keeps two loop
-// values in other stack slots (see docs/problematic_functions.md).
+// 99.20%: same code; retail recomputes &ActiveTriggerList[view] after the clearFlags call from the view*4 it kept
+// in s0 (see docs/problematic_functions.md).
 // Finds the triggers a local human rider is inside. Each one it has left plays its exit action, or, while
 // triggers are still around it, the entry action of the one now on top; each new one plays its entry action.
 void cCameraTriggerMan::checkCollisions(cRider& rider)
@@ -408,7 +408,7 @@ void cCameraTriggerMan::checkCollisions(cRider& rider)
     ActiveTriggerList[view].clearFlags();
     cBXNash* nash = SSXApp->Game->getNash();
     CameraCollisionCallback callback;
-    callback.list = &ActiveTriggerList[view];
+    callback.list = &ActiveTriggerList[rider.ViewIndex];
     callback.rider = &rider;
     nash->intersect(callback, tBoundBox(rider.getPosition(), rider.getPosition()));
 

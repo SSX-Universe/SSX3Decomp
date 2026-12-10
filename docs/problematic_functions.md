@@ -956,7 +956,7 @@ the table in a local first. 2026-12-06: no database local, the getBolt call insi
 - **Tried:** the colour as one t4Vector(...) or tARGB(...) assignment, the PSP statement order, devvy's order with
   one reused temporary (kept: retail's store order), the temporary declared first, the colour floats written inline,
   tSnowBoxData through a reference or a pointer, the temporary through a pointer.
-## camera/trigger/cameratriggerman: checkCollisions__17cCameraTriggerManR6cRider (98.37%)
+## camera/trigger/cameratriggerman: checkCollisions__17cCameraTriggerManR6cRider (99.20%)
 
 - **Differs:** retail computes &ActiveTriggerList[view] twice (for clearFlags and again for the callback, after
   loading the nash pointer); ours keeps the first in s0. That shifts a few registers, and four of the inlined
@@ -964,6 +964,11 @@ the table in a local first. 2026-12-06: no database local, the getBolt call insi
   nash::Nash::intersect) and the exit/enter processing are the same.
 - **Tried:** member assignment of the callback (98.4%, kept), an aggregate initialiser (93.2%), the aggregate
   after a nash local (93.8%).
+- **2026-12-10 (opus-hard-1):** `callback.list = &ActiveTriggerList[rider.ViewIndex]` (99.20%, kept): retail
+  recomputes the address after clearFlags, ours now does too, but from a reload of ViewIndex where retail reuses the
+  view*4 it kept in s0 and adds the spilled this again ((view*4 + this) + 0x14). Also tried: `ActiveTriggerList +
+  view`, clearFlags through rider.ViewIndex, list after rider, no view local (98.12%), nash fetched inside the call
+  (97.66%).
 ## ai/airpredictor: simStep__13cAirPredictor (99.50%)
 The only code difference: retail keeps the address of the line's first endpoint (sp+0x40) in s5 and of the
 second (sp+0x30) in s6; ours swaps the two registers (the stack slots and all values agree). Tried: other
