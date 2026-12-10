@@ -1,11 +1,15 @@
 #include "common.h"
+#include "ui/uitext.h"
 
-INCLUDE_ASM("_Unknown/func_003A65E8", func_003A65E8);
+INCLUDE_ASM("_Unknown/func_003A65E8", __Q27cUIText9tAttrText);
 #ifdef SKIP_ASM
-// Sets bit 2, clears the bits outside 0x87 and returns the pointer.
-extern "C" unsigned char* func_003A65E8(unsigned char* p)
+// The attribute byte's constructor, out of line: sets bit 2 (shadow) and clears the other flags.
+cUIText::tAttrText::tAttrText()
 {
-    *p = (*p | 4) & 0x87;
-    return p;
+    mShadow = 1;
+    mUnicode = 0;
+    mStaticColour = 0;
+    mDisabledColour = 0;
+    mEllipses = 0;
 }
 #endif

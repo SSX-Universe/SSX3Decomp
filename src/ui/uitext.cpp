@@ -12,6 +12,19 @@
 // The new-line character (small data); its real name isn't known.
 unsigned short gUSTRBackSlash = '\\';
 
+#ifdef SKIP_ASM
+// Retail inlines the attribute byte's constructor into the constructor below (and calls its out-of-line copy from
+// the default constructor).
+inline cUIText::tAttrText::tAttrText()
+{
+    mShadow = 1;
+    mUnicode = 0;
+    mStaticColour = 0;
+    mDisabledColour = 0;
+    mEllipses = 0;
+}
+#endif
+
 INCLUDE_ASM("ui/uitext", __7cUITextP9cUIScreenP8cUIThing);
 #ifdef SKIP_ASM
 // The colour new text widgets start with, static and disabled (PSP name).
