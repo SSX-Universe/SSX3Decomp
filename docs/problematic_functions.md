@@ -600,14 +600,6 @@ identical. Likely fixed once the unit's rodata strings are split out as named sy
 A `long` (64-bit) result gives retail's `addiu v1,1; movz v1,zero,v0`: it solved `BuddyMan::func_00261460` and
 `cFEUseExistingAccount::func_001AC408`. `cFEStateCreateStep1::func_001B9558` is still 93.85% with long locals.
 
-## render/ps2graphicsman: `RestoreFrameLock__15cPS2GraphicsMan` (98.51%)
-
-Ends in the July 17 inline cPS2GraphicsMan::AddDMAToWorld (header), which matches since the packet address is
-built as `(n++ << 7) + (Packets | 0x30000000)` (LockFrameToTexture and ShadowClearLockTexture match with it).
-RestoreFrameLock needs each scissor term as `int right = X - 1; right += W;` in its own block (fold otherwise
-reassociates X + W - 1); its remaining differences are a3/a4 swaps for the 0xE and 0x800 constants and the
-halfword loads.
-
 ## render/ps2graphicsman: `func_00384FD0__12cLineBuilderRC18tUnknownLineVertexRC8t4Vector` (81.6%)
 
 Same three packet words. Retail moves the S float to an int through the stack (`swc1`/`lw`, sign-extended) and T with

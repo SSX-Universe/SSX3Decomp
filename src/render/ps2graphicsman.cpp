@@ -1686,23 +1686,11 @@ bool cPS2GraphicsMan::RestoreFrameLock()
            (static_cast<unsigned long>(Unknown5A3C) << 24);
     p[7] = 0x4C;
     // SCISSOR_1 and SCISSOR_2: the scissor
-    {
-        int right = Scissor.X - 1;
-        right += Scissor.W;
-        int bottom = Scissor.Y - 1;
-        bottom += Scissor.H;
-        p[8] = static_cast<unsigned long>(Scissor.X) | (static_cast<unsigned long>(right) << 16) |
-               (static_cast<unsigned long>(Scissor.Y) << 32) | (static_cast<unsigned long>(bottom) << 48);
-    }
+    p[8] = static_cast<unsigned long>(Scissor.X) | (static_cast<unsigned long>(Scissor.X + (Scissor.W - 1)) << 16) |
+           (static_cast<unsigned long>(Scissor.Y) << 32) | (static_cast<unsigned long>(Scissor.Y + (Scissor.H - 1)) << 48);
     p[9] = 0x40;
-    {
-        int right = Scissor.X - 1;
-        right += Scissor.W;
-        int bottom = Scissor.Y - 1;
-        bottom += Scissor.H;
-        p[10] = static_cast<unsigned long>(Scissor.X) | (static_cast<unsigned long>(right) << 16) |
-                (static_cast<unsigned long>(Scissor.Y) << 32) | (static_cast<unsigned long>(bottom) << 48);
-    }
+    p[10] = static_cast<unsigned long>(Scissor.X) | (static_cast<unsigned long>(Scissor.X + (Scissor.W - 1)) << 16) |
+            (static_cast<unsigned long>(Scissor.Y) << 32) | (static_cast<unsigned long>(Scissor.Y + (Scissor.H - 1)) << 48);
     p[11] = 0x41;
     // XYOFFSET_1: the frame centred on the GS's 2048 origin
     p[12] = static_cast<unsigned long>((0x800 - (Unknown5A30 >> 1)) << 4) |
