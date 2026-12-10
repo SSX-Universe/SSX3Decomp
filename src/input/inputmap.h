@@ -22,6 +22,9 @@ public:
     // getValue with a button modifier and eight config values (Config[1-8]) for the expression
     float func_00321010(cInputPad* pad, int state, eButtonModifiers modifier, float c1, float c2, float c3,
                         float c4, float c5, float c6, float c7, float c8);
+    // func_00321010 compared with 0.0 (unnamed; devvy: getState1).
+    bool func_00321188(cInputPad* pad, int state, eButtonModifiers modifier, float c1, float c2, float c3, float c4,
+                       float c5, float c6, float c7, float c8);
 
     /* 0x00 */ int MaxMaps;
     /* 0x04 */ int* MapOffset; // -1 for a map with no code
