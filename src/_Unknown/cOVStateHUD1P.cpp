@@ -803,7 +803,6 @@ INCLUDE_ASM("_Unknown/cOVStateHUD1P", handleEvent__13cOVStateHUD1PiPv);
 #ifdef SKIP_ASM
 // The HUD's events (numbers have no names): hiding the HUD, the current song title, the event state, the on-screen
 // message and the network status line.
-// 95.51%: see docs/problematic_functions.md (_Unknown/cOVStateHUD1P).
 int cOVStateHUD1P::handleEvent(int event, void* data)
 {
     switch (event) {
@@ -826,12 +825,12 @@ int cOVStateHUD1P::handleEvent(int event, void* data)
         break;
     case 12:
         mRenderFlags |= 0x20000;
-        mMessageFrame = 0;
+        mMessageFrame = 0.0f;
         strcpy(mMessage, (const unsigned short*)data);
         break;
     case 13:
         mMessage[0] = 0;
-        mMessageFrame = 0;
+        mMessageFrame = 0.0f;
         mRenderFlags &= ~0x20000;
         break;
     case 14:
@@ -853,34 +852,34 @@ int cOVStateHUD1P::handleEvent(int event, void* data)
         if (!(mRenderFlags & 0x10000) || hash != mLastSongNameHashId) {
             mLastSongNameHashId = hash;
             mBigRadioAnimFrame = -1.0f;
-            mBigRadioBkgdAnimFrame = 0;
-            mBigRadioTextAnimFrame = 0;
+            mBigRadioTextAnimFrame = 0.0f;
             mBigRadioTextLinesNum = 0;
             mBigRadioTextLineSongIndexMax = 0;
+            mBigRadioBkgdAnimFrame = 0.0f;
         }
         break;
     }
     case 6:
-        mEventStateFrame = 0;
-        mEventStateHFX = 8;
         mEventStateData = 0;
+        mEventStateFrame = 0.0f;
+        mEventStateHFX = 8;
         break;
     case 7:
         mRenderFlags &= 0xFFBDC3FF;
-        mLastMissionID = 0xFFFFFFFF;
-        mEventStateHFX = 0x50;
-        mEventStateFrame = 0;
-        mMessageFrame = 0;
+        mEventStateHFX = 80;
+        mEventStateFrame = 0.0f;
+        mMessageFrame = 0.0f;
         mMessage[0] = 0;
+        mLastMissionID = 0xFFFFFFFF;
         break;
     case 8:
-        Unknown168 = 0;
+        Unknown168 = 0.0f;
         Unknown160 = 1;
         break;
     case 9:
         Unknown160 = 0;
-        Unknown168 = 0;
-        Unknown164 = 0;
+        Unknown168 = 0.0f;
+        Unknown164 = 0.0f;
         break;
     }
     return 0;
