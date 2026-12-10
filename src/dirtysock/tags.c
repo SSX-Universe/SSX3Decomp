@@ -788,6 +788,72 @@ int TagFieldSetMerge(char* record, int reclen, const char* source)
 #endif
 
 INCLUDE_ASM("dirtysock/tags", TagFieldPrintf);
+#ifdef SKIP_ASM
+#include <stdarg.h>
+
+extern char D_004A4A90[]; // the empty field name
+
+
+// DirtySock's TagFieldPrintf: builds a record from a template; white space becomes the divider and %s, %d, %a, %f,
+// %e and %r take arguments. Returns the length written.
+int TagFieldPrintf(char* buffer, int buflen, const char* format, ...)
+{
+    va_list args;
+    int size;
+    unsigned char c;
+
+    va_start(args, format);
+    size = buflen;
+    c = *format++;
+    while (c != 0 && buflen >= 2) {
+        if (c <= ' ') {
+            *buffer++ = D_004A4A70;
+            buflen--;
+            while (*format != 0 && *format <= ' ') {
+                format++;
+            }
+        } else if (c != '%') {
+            *buffer++ = c;
+            buflen--;
+        } else if (*format != 0) {
+            int n = 0;
+            c = *format++;
+            if (buffer[-1] == '=') {
+                buffer--;
+                buflen++;
+            }
+            *buffer = 0;
+            if (c == 's') {
+                n = TagFieldSetString(buffer, buflen, D_004A4A90, va_arg(args, char*));
+            } else if (c == 'd') {
+                n = TagFieldSetNumber(buffer, buflen, D_004A4A90, va_arg(args, int));
+            } else if (c == 'a') {
+                n = TagFieldSetAddress(buffer, buflen, D_004A4A90, va_arg(args, unsigned int));
+            } else if (c == 'f') {
+                n = TagFieldSetFlags(buffer, buflen, D_004A4A90, va_arg(args, int));
+            } else if (c == 'e') {
+                n = TagFieldSetEpoch(buffer, buflen, D_004A4A90, va_arg(args, unsigned int));
+            } else if (c == 'r') {
+                const char* text = va_arg(args, char*);
+                while (*text != 0 && buflen > 0) {
+                    *buffer++ = *text++;
+                    buflen--;
+                }
+            }
+            if (n > 0) {
+                buffer += n;
+                buflen -= n;
+            }
+        }
+        c = *format++;
+    }
+    if (buflen > 0) {
+        *buffer = 0;
+    }
+    va_end(args);
+    return size - buflen;
+}
+#endif
 
 INCLUDE_ASM("dirtysock/tags", TagFieldGetBulk);
 #ifdef SKIP_ASM
