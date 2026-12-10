@@ -11039,6 +11039,7 @@ CreateDirectional__12cPS2LightManiRC5tARGBRC8t3Vectorf = 0x0038DF38; //type:func
 CreatePoint__12cPS2LightManiRC5tARGBRC8t3Vectorfi = 0x0038DF98; //type:func
 CreateSpot__12cPS2LightManiRC5tARGBRC8t3VectorT3ffif = 0x0038E008; //type:func
 func_0038E0A8__FPC8t2VectorPC8t3Matrix = 0x0038E0A8; //type:func
+func_0038E118__9c2DRenderP18tUnknownMenuVertexPCf = 0x0038E118; //type:func
 func_0038E2E8__9c2DRenderP18tUnknownMenuVertexPCfPC8t3Matrix = 0x0038E2E8; //type:func
 drawRect__9c2DRenderP9tBxVertexRC5tRectT2 = 0x0038E5E8; //type:func
 drawRotRect__9c2DRenderP9tBxVertexRC5tRectT2 = 0x0038E738; //type:func
