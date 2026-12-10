@@ -9,6 +9,9 @@ extern "C" {
 // Non-zero when the decoder has reached the end of the stream.
 int sceMpegIsEnd(void* mpeg);
 
+// Feeds size bytes of the stream at data to the decoder.
+void sceMpegAddBs(void* mpeg, void* data, int size);
+
 #ifdef __cplusplus
 }
 #endif
