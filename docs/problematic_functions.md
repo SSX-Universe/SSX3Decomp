@@ -1696,3 +1696,10 @@ in lib/spch, but only when it reaches MATCH. Functions that already match withou
 - Tried: a `tUnknownRadarRider&` slot local (97.01%, shorter), reordering the arrow's x/uv reads, reversed compare,
   corner declared per scope, SetTexture as direct texid stores, a reference-returning setScale in font.h (worse
   here and in cBXLoadIndicator), all no better.
+## `_UnknownLib/func_003CBEC8` (95.38%)
+
+- Sound effects shutdown (no devvy body). Code, sizes and every instruction match; only the `lui` registers differ:
+  retail hoists `%hi` of D_00515D44, D_00515D48, D_005175FC, D_00515D50, D_00515D4C and D_00515D80 into s3, s4, fp,
+  s7, s6, s5 before the first call but loads `%hi(D_005175F8)` late into v0; ours hoists D_005175F8 too.
+- Tried: all 24 orders of the four clearing stores (best 95.38%, kept), array vs scalar declarations of
+  D_005175F8/D_005175FC, `count != 0 && count > 0` (worse: the loop guard folds into blez).
