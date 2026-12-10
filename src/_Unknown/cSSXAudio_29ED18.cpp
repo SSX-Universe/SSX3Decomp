@@ -2,6 +2,7 @@
 #include "sound/ssxaudio.h"
 #include "sound/audiointerface.h"
 #include "ai/ai.h"
+#include "filesys.h"
 
 INCLUDE_ASM("_Unknown/cSSXAudio_29ED18", func_0029ED18__9cSSXAudio);
 #ifdef SKIP_ASM
@@ -18,6 +19,51 @@ void cSSXAudio::func_0029ED18()
 #endif
 
 INCLUDE_ASM("_Unknown/cSSXAudio_29ED18", func_0029ED90__9cSSXAudioi);
+#ifdef SKIP_ASM
+extern char D_00482DF8[]; // the French speech .big
+extern char D_00482E10[]; // the German
+extern char D_00482E28[]; // the Spanish
+extern char D_00482E40[]; // the English
+extern char D_004A3568[]; // "CHAR"
+
+static inline void loadSpeechBig(const char* name, int* handle)
+{
+    if (BXFILE_exists(name)) {
+        FILESYS_addbigsync(name, 0, 100, handle);
+    }
+}
+
+// Opens the speech .big file of the language chosen in the options (OpenSpeechLanguage in the DevvyDont decomp; name
+// kept func_), and optionally restarts the speech system on it. Does nothing when that language is already open.
+void cSSXAudio::func_0029ED90(int restart)
+{
+    int mode = func_0029F198();
+    if (mode == Unknown572C) {
+        return;
+    }
+    if (restart) {
+        static_cast<cSpeechSys*>(this)->func_002B0DA0();
+    }
+    int* streamHandle = &Unknown5728;
+    if (*streamHandle) {
+        FILESYS_delbigsync(*streamHandle, 100);
+    }
+    if (mode == 2) {
+        loadSpeechBig(D_00482DF8, streamHandle);
+    } else if (mode == 4) {
+        loadSpeechBig(D_00482E10, streamHandle);
+    } else if (mode == 8) {
+        loadSpeechBig(D_00482E28, streamHandle);
+    } else {
+        loadSpeechBig(D_00482E40, streamHandle);
+    }
+    Unknown572C = mode;
+    if (restart) {
+        static_cast<cSpeechSys*>(this)->func_002B0CE0();
+        static_cast<cSpeechSys*>(this)->func_002B0E60(0, 0, (int)D_004A3568, (int)GetCurrAppliedVolumePtr(keVolumeControl_Character, 0), 1, -1);
+    }
+}
+#endif
 
 INCLUDE_ASM("_Unknown/cSSXAudio_29ED18", func_0029EEE0__FP9cSSXAudioiPc);
 #ifdef SKIP_ASM
