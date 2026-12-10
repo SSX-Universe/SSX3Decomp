@@ -120,7 +120,19 @@ void cAngerFX::update()
 
 INCLUDE_ASM("visualfx/angerfx", render__8cAngerFX);
 #ifdef SKIP_ASM
-// 82.52%: see docs/problematic_functions.md.
+// Fills one strip vertex (PSP name, as in cPlayerIndicatorFX's beam; the alpha is scaled by 128 on the PS2).
+static inline void makebxvert(tUnknownMenuVertex& vert, const t4Vector& pos, const tARGB& colour, float u, float v)
+{
+    vert.R = (int)(colour.R * 255.0f);
+    vert.G = (int)(colour.G * 255.0f);
+    vert.B = (int)(colour.B * 255.0f);
+    vert.A = (int)(colour.A * 128.0f);
+    vert.Uv.z = 1.0f;
+    vert.Position = pos;
+    vert.Uv.x = u;
+    vert.Uv.y = v;
+}
+
 // Draws the anger glow of a computer rider for the current view: a camera-facing quad over its head, taller
 // and wider with the glow pulses, faded out past 1500 units.
 void cAngerFX::render()
@@ -135,7 +147,8 @@ void cAngerFX::render()
     }
     cGraphicsMan* gfx = cGraphicsMan::TheGraphicsMan;
     const t4Matrix* view = &gfx->GetView();
-    t4Vector head = AnimModel->SkelMatrices[HeadSkelIndex].getOffset();
+    const t4Matrix& headMat = AnimModel->SkelMatrices[HeadSkelIndex];
+    t4Vector head = headMat.getOffset();
     t4Vector eye = *view * head;
     float depth = eye.z;
     if (depth <= 0.0f) {
@@ -145,11 +158,11 @@ void cAngerFX::render()
         return;
     }
     float widen = depth * 0.003f;
+    float glowA = streamer->GlowA + widen;
+    float glowB = streamer->GlowB + widen;
     if (1500.0f < depth) {
         fade = (2000.0f - depth) * 0.002f;
     }
-    float glowA = streamer->GlowA + widen;
-    float glowB = streamer->GlowB + widen;
     t4Vector right(view->Unknown00[0][0], view->Unknown00[1][0], view->Unknown00[2][0], 0.0f);
     t4Vector up(view->Unknown00[0][1], view->Unknown00[1][1], view->Unknown00[2][1], 0.0f);
     t4Vector low = head + up * 35.0f;
@@ -166,38 +179,10 @@ void cAngerFX::render()
     tARGB colour = streamer->Colour;
     colour.A *= fade;
     tUnknownMenuVertex verts[4];
-    verts[0].Uv.x = 0.0f;
-    verts[0].Uv.y = 1.0f;
-    verts[0].Uv.z = 1.0f;
-    verts[0].R = (int)(colour.R * 255.0f);
-    verts[0].G = (int)(colour.G * 255.0f);
-    verts[0].B = (int)(colour.B * 255.0f);
-    verts[0].A = (int)(colour.A * 128.0f);
-    verts[0].Position = low - side;
-    verts[1].Uv.x = 1.0f;
-    verts[1].Uv.y = 1.0f;
-    verts[1].Uv.z = 1.0f;
-    verts[1].R = (int)(colour.R * 255.0f);
-    verts[1].G = (int)(colour.G * 255.0f);
-    verts[1].B = (int)(colour.B * 255.0f);
-    verts[1].A = (int)(colour.A * 128.0f);
-    verts[1].Position = low + side;
-    verts[2].Uv.x = 0.0f;
-    verts[2].Uv.y = 0.0f;
-    verts[2].Uv.z = 1.0f;
-    verts[2].R = (int)(colour.R * 255.0f);
-    verts[2].G = (int)(colour.G * 255.0f);
-    verts[2].B = (int)(colour.B * 255.0f);
-    verts[2].A = (int)(colour.A * 128.0f);
-    verts[2].Position = high - side;
-    verts[3].Uv.x = 1.0f;
-    verts[3].Uv.y = 0.0f;
-    verts[3].Uv.z = 1.0f;
-    verts[3].R = (int)(colour.R * 255.0f);
-    verts[3].G = (int)(colour.G * 255.0f);
-    verts[3].B = (int)(colour.B * 255.0f);
-    verts[3].A = (int)(colour.A * 128.0f);
-    verts[3].Position = high + side;
+    makebxvert(verts[0], low - side, colour, 0.0f, 1.0f);
+    makebxvert(verts[1], low + side, colour, 1.0f, 1.0f);
+    makebxvert(verts[2], high - side, colour, 0.0f, 0.0f);
+    makebxvert(verts[3], high + side, colour, 1.0f, 0.0f);
     cGraphicsMan::TheGraphicsMan->UnknownVirtual71(4, verts, 0);
     cGraphicsMan::TheGraphicsMan->PopDrawState();
 }
