@@ -92,7 +92,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `sharedfileio/sharedfileio` | 48 | 0 | 0 | 48 |
 | `fe/festatecharequip` | 44 | 3 | 0 | 47 |
 | `render/particle` | 44 | 2 | 0 | 46 |
-| `wscript/wscriptprocess` | 46 | 0 | 0 | 46 |
 | `dirtysock/tags` | 44 | 1 | 0 | 45 |
 | `inline/instancenode_3608E8` | 45 | 0 | 0 | 45 |
 | `input/inputparse` | 45 | 0 | 0 | 45 |
@@ -162,6 +161,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `object/flagnode` | 26 | 1 | 0 | 27 |
 | `ui/uiscreen` | 27 | 0 | 0 | 27 |
 | `world/worldview` | 27 | 0 | 0 | 27 |
+| `wscript/wscriptprocess` | 27 | 0 | 0 | 27 |
 | `online/setupman` | 26 | 0 | 0 | 26 |
 | `util/objectinterface` | 26 | 0 | 0 | 26 |
 | `movie/ps2/ps2videodriver` | 25 | 0 | 0 | 25 |
@@ -212,6 +212,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `sound/fileparser` | 19 | 0 | 0 | 19 |
 | `visualfx/attachedemitterfx` | 19 | 0 | 0 | 19 |
 | `world/world` | 19 | 0 | 0 | 19 |
+| `wscript/wscripttask` | 19 | 0 | 0 | 19 |
 | `_Unknown/cSetupMan` | 18 | 0 | 0 | 18 |
 | `ai/control/wipeoutcontrol` | 17 | 1 | 0 | 18 |
 | `ai/motion/wipeoutmotion` | 17 | 1 | 0 | 18 |
@@ -562,6 +563,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `inline/scriptentity_284850` | 4 | 0 | 0 | 4 |
 | `inline/setupman_268658` | 4 | 0 | 0 | 4 |
 | `inline/transitions_2F8030` | 4 | 0 | 0 | 4 |
+| `inline/wscripttask_30D420` | 4 | 0 | 0 | 4 |
 | `input/input` | 4 | 0 | 0 | 4 |
 | `mem/memclass` | 4 | 0 | 0 | 4 |
 | `netgame/netgameutil` | 4 | 0 | 0 | 4 |
@@ -611,7 +613,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `inline/scriptobj_2847C8` | 3 | 0 | 0 | 3 |
 | `inline/scriptobjevent_284950` | 3 | 0 | 0 | 3 |
 | `inline/uianimation_3A4778` | 3 | 0 | 0 | 3 |
-| `inline/wscripttask_30D450` | 3 | 0 | 0 | 3 |
 | `intersect/worldinttypes` | 2 | 1 | 0 | 3 |
 | `lib/spch/spchrand` | 3 | 0 | 0 | 3 |
 | `lib/spch/spchsamp` | 3 | 0 | 0 | 3 |
@@ -2043,7 +2044,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `snd/cmn/svol` | 1 | 0 | 0 | 1 |
 | `system/cmn/assert` | 1 | 0 | 0 | 1 |
 | `ui/uisound` | 1 | 0 | 0 | 1 |
-| `wscript/wscripttask` | 1 | 0 | 0 | 1 |
 
 ## Full per-file breakdown
 
@@ -21597,12 +21597,13 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cWScriptProcess::runScriptCode(cWScriptProcess *, char const *)` | Matching | 0.00% | 32 |
 | `cWScriptProcess::runScriptCode(cWScriptTask *, char const *)` | Matching | 0.00% | 32 |
 
-### `inline/wscripttask_30D450`
+### `inline/wscripttask_30D420`
 
-3 matching, 0 partial, 0 not started (3 total)
+4 matching, 0 partial, 0 not started (4 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `cWScriptTask::~cWScriptTask(void)` | Matching | 100.00% | 48 |
 | `cWScriptTask::getLocalTable` | Matching | 0.00% | 16 |
 | `cWScriptTask::getTaskId(void) const` | Matching | 0.00% | 8 |
 | `cWScriptTask::abortTask` | Matching | 0.00% | 16 |
@@ -30226,7 +30227,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `wscript/wscriptprocess`
 
-46 matching, 0 partial, 0 not started (46 total)
+27 matching, 0 partial, 0 not started (27 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -30236,23 +30237,15 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cWScriptProcess::processComplete` | Matching | 100.00% | 72 |
 | `cWScriptProcess::endTask` | Matching | 100.00% | 176 |
 | `cWScriptProcess::gotoTask(unsigned int)` | Matching | 100.00% | 152 |
-| `cWScriptTask::initTask(cWScriptProcess *, tWScriptTaskData *)` | Matching | 100.00% | 176 |
-| `cWScriptTask::update` | Matching | 100.00% | 120 |
-| `cWScriptTask::taskStart` | Matching | 100.00% | 64 |
-| `cWScriptTask::taskEnd` | Matching | 100.00% | 64 |
 | `cWScriptProcess::writeToReplayFrame(cReplayFramePtr *)` | Matching | 99.98% | 224 |
 | `cWScriptProcess::cWScriptProcess(cWScriptMan *, unsigned int, tWScriptProcessData const *)` | Matching | 99.90% | 416 |
 | `cWScriptProcess::readFromReplayFrame(cReplayFramePtr *)` | Matching | 99.84% | 272 |
 | `cWScriptProcess::processStart` | Matching | 99.69% | 192 |
-| `cWScriptTask::dispatchTaskEvent(tWScriptEvent const &)` | Matching | 98.55% | 304 |
 | `cWScriptProcess::dispatchProcessEvent(tWScriptEvent const &)` | Matching | 98.43% | 280 |
 | `cWScriptProcess::update` | Matching | 98.00% | 200 |
 | `cWScriptProcess::advanceToTask(unsigned int)` | Matching | 97.92% | 192 |
 | `cWScriptProcess::end` | Matching | 95.00% | 80 |
-| `cWScriptTask::cWScriptTask(void)` | Matching | 95.00% | 80 |
 | `cWScriptProcess::getRunningTaskId(void) const` | Matching | 92.86% | 56 |
-| `cWScriptTask::writeToReplayFrame(cReplayFramePtr *)` | Matching | 92.86% | 56 |
-| `cWScriptTask::readFromReplayFrame(cReplayFramePtr *)` | Matching | 92.86% | 56 |
 | `cWScriptProcess::eventOnCollide` | Matching | 91.67% | 48 |
 | `cWScriptProcess::eventOnJump` | Matching | 91.67% | 48 |
 | `cWScriptProcess::eventOnLand` | Matching | 91.67% | 48 |
@@ -30264,6 +30257,22 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cWScriptProcess::eventOnEvent2` | Matching | 91.67% | 48 |
 | `cWScriptProcess::eventOnEvent3` | Matching | 91.67% | 48 |
 | `cWScriptProcess::processUpdate` | Matching | 91.67% | 48 |
+| `cWScriptProcess::getScriptCode(tResourceID) const` | Matching | 87.50% | 32 |
+
+### `wscript/wscripttask`
+
+19 matching, 0 partial, 0 not started (19 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cWScriptTask::initTask(cWScriptProcess *, tWScriptTaskData *)` | Matching | 100.00% | 176 |
+| `cWScriptTask::update` | Matching | 100.00% | 120 |
+| `cWScriptTask::taskStart` | Matching | 100.00% | 64 |
+| `cWScriptTask::taskEnd` | Matching | 100.00% | 64 |
+| `cWScriptTask::dispatchTaskEvent(tWScriptEvent const &)` | Matching | 98.55% | 304 |
+| `cWScriptTask::cWScriptTask(void)` | Matching | 95.00% | 80 |
+| `cWScriptTask::writeToReplayFrame(cReplayFramePtr *)` | Matching | 92.86% | 56 |
+| `cWScriptTask::readFromReplayFrame(cReplayFramePtr *)` | Matching | 92.86% | 56 |
 | `cWScriptTask::eventOnCollide` | Matching | 91.67% | 48 |
 | `cWScriptTask::eventOnJump` | Matching | 91.67% | 48 |
 | `cWScriptTask::eventOnLand` | Matching | 91.67% | 48 |
@@ -30275,13 +30284,4 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cWScriptTask::eventOnEvent2` | Matching | 91.67% | 48 |
 | `cWScriptTask::eventOnEvent3` | Matching | 91.67% | 48 |
 | `cWScriptTask::taskUpdate` | Matching | 91.67% | 48 |
-| `cWScriptProcess::getScriptCode(tResourceID) const` | Matching | 87.50% | 32 |
-
-### `wscript/wscripttask`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cWScriptTask::~cWScriptTask(void)` | Matching | 100.00% | 48 |
 

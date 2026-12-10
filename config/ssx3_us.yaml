@@ -885,6 +885,7 @@ segments:
       - [0x208020, cpp, _Unknown/func_00307020]  # needs to be sorted
       - [0x208128, cpp, wscript/wscriptmission]
       - [0x208598, cpp, wscript/wscriptprocess]
+      - [0x209228, cpp, wscript/wscripttask]
       - [0x2097d0, cpp, wscript/wscriptman]
       - [0x20d898, cpp, _Unknown/func_0030C898]  # needs to be sorted
       - [0x20d8d8, cpp, _Unknown/func_0030C8D8]  # needs to be sorted
@@ -893,8 +894,7 @@ segments:
       - [0x20e250, cpp, _Unknown/func_0030D250]  # needs to be sorted
       - [0x20e258, cpp, inline/wscriptman_30D258]
       - [0x20e390, cpp, inline/wscriptprocess_30D390]
-      - [0x20e420, cpp, wscript/wscripttask]
-      - [0x20e450, cpp, inline/wscripttask_30D450]
+      - [0x20e420, cpp, inline/wscripttask_30D420]
       - [0x20e478, cpp, _Unknown/func_0030D478]  # needs to be sorted
       - [0x20e480, cpp, inline/wscriptmission_30D480]
       - [0x20e498, cpp, _Unknown/func_0030D498]  # needs to be sorted

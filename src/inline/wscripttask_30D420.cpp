@@ -1,0 +1,21 @@
+// Out-of-line copies of the inlines in wscripttask.h (see src/inline/README.md). In retail they follow
+// inline/wscriptprocess_30D390.
+#include "common.h"
+#ifdef SKIP_ASM
+#pragma implementation "wscripttask.h"
+#endif
+#include "wscript/wscripttask.h"
+
+// Implicit destructor.
+INCLUDE_ASM("inline/wscripttask_30D420", _$_12cWScriptTask);
+#ifdef SKIP_ASM
+cWScriptTask::~cWScriptTask()
+{
+}
+#endif
+
+INCLUDE_ASM("inline/wscripttask_30D420", getLocalTable__12cWScriptTask);
+
+INCLUDE_ASM("inline/wscripttask_30D420", getTaskId__C12cWScriptTask);
+
+INCLUDE_ASM("inline/wscripttask_30D420", abortTask__12cWScriptTask);
