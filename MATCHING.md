@@ -11,12 +11,12 @@ Snapshot as of 2026-12-10.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 13,779 | 97.99% |
-| Partial | 241 | 1.71% |
-| Not started | 42 | 0.30% |
+| Matching | 13,780 | 97.99% |
+| Partial | 250 | 1.78% |
+| Not started | 32 | 0.23% |
 | **Total** | **14,062** | |
 
-Code matched: 2,713,924 of 3,135,828 bytes (86.55%).
+Code matched: 2,714,908 of 3,135,828 bytes (86.58%).
 
 Not counted above: 1,044 functions (197,664 bytes) in asm segments with no source file. They are the Sony SDK libraries, the toolchain's libc and libgcc, and hand-written assembly, which stay asm (see the roadmap in AGENTS.md).
 
@@ -32,7 +32,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `scripter/ssxscriptengine` | 170 | 2 | 0 | 172 |
 | `fe/festatenetcreate` | 134 | 1 | 0 | 135 |
 | `inseq/inseq` | 132 | 0 | 0 | 132 |
-| `render/ps2graphicsman` | 121 | 8 | 4 | 133 |
+| `render/ps2graphicsman` | 121 | 10 | 2 | 133 |
 | `main/memcard` | 118 | 2 | 0 | 120 |
 | `sound/ssxSFX` | 116 | 4 | 0 | 120 |
 | `fe/festaterewards` | 117 | 2 | 0 | 119 |
@@ -1031,6 +1031,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_002D26F8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002D2790` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002D2948` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_002D2988` | 0 | 1 | 0 | 1 |
 | `_Unknown/func_002D4008` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002D4030` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002D4060` | 1 | 0 | 0 | 1 |
@@ -1038,6 +1039,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_002D40C0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002D48D0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002DC190` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_002DC7B0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002EA538` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002ECCB8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002ECF78` | 1 | 0 | 0 | 1 |
@@ -1231,6 +1233,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_00390198` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00390458` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003904A0` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_003905E8` | 0 | 1 | 0 | 1 |
 | `_Unknown/func_00390F20` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003912A8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00391360` | 1 | 0 | 0 | 1 |
@@ -1383,6 +1386,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_UnknownLib/func_003AF428` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003AF560` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003AF670` | 1 | 0 | 0 | 1 |
+| `_UnknownLib/func_003AF7F0` | 0 | 1 | 0 | 1 |
 | `_UnknownLib/func_003B0340` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003B03A8` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003B03B0` | 1 | 0 | 0 | 1 |
@@ -1547,6 +1551,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_UnknownLib/func_003C36C8` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003C3728` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003C3780` | 1 | 0 | 0 | 1 |
+| `_UnknownLib/func_003C38E0` | 0 | 1 | 0 | 1 |
 | `_UnknownLib/func_003C3EA8` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003C3EE0` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003C42D8` | 1 | 0 | 0 | 1 |
@@ -1707,6 +1712,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_UnknownLib/func_003CB4A8` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003CB528` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003CB538` | 1 | 0 | 0 | 1 |
+| `_UnknownLib/func_003CB540` | 0 | 1 | 0 | 1 |
 | `_UnknownLib/func_003CBB28` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003CBB78` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003CBC00` | 1 | 0 | 0 | 1 |
@@ -1784,6 +1790,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_UnknownLib/func_003CFB38` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003CFB68` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003CFB98` | 1 | 0 | 0 | 1 |
+| `_UnknownLib/func_003CFC30` | 0 | 1 | 0 | 1 |
 | `_UnknownLib/func_003D0B18` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003D0B78` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003D0C20` | 1 | 0 | 0 | 1 |
@@ -1835,6 +1842,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_UnknownLib/func_003D3C90` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003D3D20` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003D4050` | 1 | 0 | 0 | 1 |
+| `_UnknownLib/func_003D41A8` | 0 | 1 | 0 | 1 |
 | `_UnknownLib/func_003D4898` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003D4900` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003D4950` | 1 | 0 | 0 | 1 |
@@ -5007,7 +5015,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_002D2988`
 
-0 matching, 0 partial, 1 not started (1 total)
+0 matching, 1 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `func_002D2988(int, int)` | Partial | 68.00% | 3584 |
 
 ### `_Unknown/func_002D3FD8`
 
@@ -5071,7 +5083,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_002DC7B0`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cPS2FogParticleMan::platformrender` | Matching | 99.57% | 984 |
 
 ### `_Unknown/func_002EA538`
 
@@ -6627,7 +6643,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_003905E8`
 
-0 matching, 0 partial, 1 not started (1 total)
+0 matching, 1 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cPS2GraphicsMan::func_003905E8(int, char **)` | Partial | 74.68% | 1592 |
 
 ### `_Unknown/func_00390F20`
 
@@ -7895,7 +7915,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_UnknownLib/func_003AF7F0`
 
-0 matching, 0 partial, 1 not started (1 total)
+0 matching, 1 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `tUnknownSubtitleArray::func_003AF7F0(char *, unsigned int)` | Partial | 82.33% | 2896 |
 
 ### `_UnknownLib/func_003B0340`
 
@@ -9211,7 +9235,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_UnknownLib/func_003C38E0`
 
-0 matching, 0 partial, 1 not started (1 total)
+0 matching, 1 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `SNDPLATFORM_set3dpos(int)` | Partial | 20.82% | 1480 |
 
 ### `_UnknownLib/func_003C3EA8`
 
@@ -10495,7 +10523,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_UnknownLib/func_003CB540`
 
-0 matching, 0 partial, 1 not started (1 total)
+0 matching, 1 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `func_003CB540` | Partial | 77.16% | 1512 |
 
 ### `_UnknownLib/func_003CBB28`
 
@@ -11115,7 +11147,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_UnknownLib/func_003CFC30`
 
-0 matching, 0 partial, 1 not started (1 total)
+0 matching, 1 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `func_003CFC30` | Partial | 77.89% | 3816 |
 
 ### `_UnknownLib/func_003D0B18`
 
@@ -11527,7 +11563,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_UnknownLib/func_003D41A8`
 
-0 matching, 0 partial, 1 not started (1 total)
+0 matching, 1 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `func_003D41A8` | Partial | 92.86% | 1776 |
 
 ### `_UnknownLib/func_003D4898`
 
@@ -23239,9 +23279,9 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cGFTrackStartState::update` | Matching | 99.82% | 112 |
 | `cGFReplayStartState::loseFocus` | Matching | 99.80% | 40 |
 | `cGFTrackStartState::gainFocus(int)` | Matching | 99.22% | 568 |
+| `cGFTrackStartState::preloadUpdate` | Partial | 98.96% | 1264 |
 | `cGFSectionLoadState::update` | Matching | 98.93% | 400 |
 | `cGFSessionTeleportState::gainFocus(int)` | Matching | 98.67% | 320 |
-| `cGFTrackStartState::preloadUpdate` | Partial | 98.13% | 1264 |
 | `cGFPostEventState::gainFocus(int)` | Matching | 97.85% | 192 |
 | `cGFFinishlineState::loseFocus` | Matching | 97.61% | 176 |
 | `cGFRidingState::gainFocus(int)` | Matching | 97.29% | 152 |
@@ -26028,7 +26068,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `render/ps2graphicsman`
 
-121 matching, 8 partial, 4 not started (133 total)
+121 matching, 10 partial, 2 not started (133 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -26144,6 +26184,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cPS2GraphicsMan::RenderIndexedTriList(int, int, unsigned char const *, t3Vector const *, t2Vector const *, tARGB const *, t3Vector const &)` | Partial | 94.65% | 1680 |
 | `cPS2GraphicsMan::CreateScreenGrabTexture(tScreenGrabHandle &, unsigned int, unsigned int)` | Matching | 94.44% | 72 |
 | `cPS2GraphicsMan::func_0037DF40(t4Vector const &)` | Matching | 94.44% | 72 |
+| `cPS2GraphicsMan::GetTexel(unsigned int, float, float, eGMFilterMode)` | Partial | 94.04% | 1704 |
 | `cPS2GridMesh::func_00385BA0(short *, int, t2Vector const &)` | Matching | 93.75% | 64 |
 | `cPS2GraphicsMan::IsValidTexture(int)` | Matching | 92.86% | 56 |
 | `func_003825C0(int, void *, void *)` | Matching | 92.86% | 56 |
@@ -26159,6 +26200,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cPS2GraphicsMan::update` | Matching | 87.50% | 32 |
 | `cPS2GraphicsMan::EnumerateDisplayModes` | Partial | 83.87% | 304 |
 | `cPS2GraphicsMan::GetDisplayModeName(int)` | Matching | 83.33% | 24 |
+| `cPS2GraphicsMan::RenderModel(tInstanceRecord const *, tMaterialBlockRecord const *, t4Matrix const &, float, t4Matrix const *, t4Matrix const *, int)` | Partial | 81.83% | 8520 |
 | `cPS2GraphicsMan::func_00382730` | Matching | 75.00% | 16 |
 | `cPS2GraphicsMan::SetLensFXCallBack(void (*)(void *), void *)` | Matching | 75.00% | 16 |
 
