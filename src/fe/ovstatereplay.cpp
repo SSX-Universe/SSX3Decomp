@@ -200,59 +200,81 @@ void cOVState_SAVEREPLAY::hideMainButton(bool hide, bool other)
 
 INCLUDE_ASM("fe/ovstatereplay", onWidgetEvent__19cOVState_SAVEREPLAYP8cUIThingUi);
 #ifdef SKIP_ASM
-// 96.02%: register choice for the constants 1/6 and the order of the last stores differ
-// (see docs/problematic_functions.md).
 // 5 saves into the chosen slot, 6 cancels and 7 deletes the highlighted file.
 void cOVState_SAVEREPLAY::onWidgetEvent(cUIThing* widget, unsigned int event)
 {
-    if (widget == 0 || mIsProcessing) {
+    if (widget == 0) {
+        return;
+    }
+    if (mIsProcessing) {
         return;
     }
     switch (event) {
-    case cUIState::kONNEXT:
-        if (mState != 6) {
-            cMCOverlayManager* manager = SSXApp->getMCManager();
-            if (mScreenStatus == 3) {
-                mSlot = widget->getMiscData();
-                manager->mFileCursor = mSlot;
-                mIsProcessing = true;
-                if (mIsReplayAlloc == true) {
-                    SSXApp->getGame()->getReplay()->purgeSave();
-                    mIsReplayAlloc = false;
-                }
-                manager->writeSetFileType(kMCFileType_Replay, -1);
-                mState = 3;
-                mIsProcessing = true;
-                mIsSavePressed = true;
-            }
+    case cUIState::kONNEXT: {
+        int one = 1;
+        if (mState == 6) {
+            return;
         }
-        break;
-    case cUIState::kONPREV: {
         cMCOverlayManager* manager = SSXApp->getMCManager();
-        if (mIsProcessing != true && mState != 6) {
-            mIsCancelPressed = true;
-            if (mState == 0 || mState == 2 || mState == 1) {
-                manager->SetState(kMCOverlay_Idle);
-            }
-            mState = 6;
+        int status = mScreenStatus;
+        if (status != 3) {
+            return;
         }
+        int slot = widget->getMiscData();
+        mSlot = slot;
+        manager->mFileCursor = slot;
+        mIsProcessing = one;
+        if (mIsReplayAlloc == one) {
+            SSXApp->getGame()->getReplay()->purgeSave();
+            mIsReplayAlloc = false;
+        }
+        manager->writeSetFileType(kMCFileType_Replay, -1);
+        mIsSavePressed = one;
+        mIsProcessing = one;
+        mState = status;
         break;
     }
-    case cUIState::kONOPTION:
-        if (mState != 6) {
-            cMCOverlayManager* manager = SSXApp->getMCManager();
-            if (manager->mpMemCard->IsUsable(manager->mSelectedDevice)) {
-                mSlot = widget->getMiscData();
-                manager->mFileCursor = mSlot;
-                if (mState == 1 && manager->mpMemCard->HasFileName(mSlot)) {
-                    mIsProcessing = true;
-                    mState = 4;
-                    manager->SetAction(kMCOVAction_LoadSave);
-                    manager->SetState(kMCOverlay_DeleteConfirm);
-                }
-            }
+    case cUIState::kONPREV: {
+        cMCOverlayManager* manager = SSXApp->getMCManager();
+        if (mIsProcessing == true) {
+            return;
         }
+        int state = mState;
+        if (state == 6) {
+            return;
+        }
+        mIsCancelPressed = true;
+        if (state == 0 || state == 2 || state == 1) {
+            manager->SetState(kMCOverlay_Idle);
+        }
+        mState = 6;
         break;
+    }
+    case cUIState::kONOPTION: {
+        int one = 1;
+        if (mState == 6) {
+            return;
+        }
+        cMCOverlayManager* manager = SSXApp->getMCManager();
+        if (!manager->mpMemCard->IsUsable(manager->mSelectedDevice)) {
+            return;
+        }
+        int slot = widget->getMiscData();
+        mSlot = slot;
+        manager->mFileCursor = slot;
+        int state = mState;
+        if (state != one) {
+            return;
+        }
+        if (!manager->mpMemCard->HasFileName(mSlot)) {
+            return;
+        }
+        mIsProcessing = state;
+        mState = 4;
+        manager->SetAction(kMCOVAction_LoadSave);
+        manager->SetState(kMCOverlay_DeleteConfirm);
+        break;
+    }
     }
 }
 #endif
@@ -448,54 +470,77 @@ void cOVState_SAVEOPTIONS::hideMainButton(bool hide, bool other)
 
 INCLUDE_ASM("fe/ovstatereplay", onWidgetEvent__20cOVState_SAVEOPTIONSP8cUIThingUi);
 #ifdef SKIP_ASM
-// 93.09%: as SAVEREPLAY's (see docs/problematic_functions.md).
 // 5 saves the options into the slot, 6 cancels and 7 deletes the highlighted file.
 void cOVState_SAVEOPTIONS::onWidgetEvent(cUIThing* widget, unsigned int event)
 {
-    if (widget == 0 || mIsProcessing) {
+    if (widget == 0) {
+        return;
+    }
+    if (mIsProcessing) {
         return;
     }
     switch (event) {
-    case cUIState::kONNEXT:
-        if (mState != 6) {
-            cMCOverlayManager* manager = SSXApp->getMCManager();
-            int status = mScreenStatus;
-            if (status == 3) {
-                mSlot = widget->getMiscData();
-                manager->mFileCursor = mSlot;
-                manager->writeSetFileType(kMCFileType_Settings, -1);
-                mIsProcessing = true;
-                mState = status;
-                mIsSavePressed = true;
-            }
+    case cUIState::kONNEXT: {
+        int one = 1;
+        if (mState == 6) {
+            return;
         }
-        break;
-    case cUIState::kONPREV: {
         cMCOverlayManager* manager = SSXApp->getMCManager();
-        if (mIsProcessing != true && mState != 6) {
-            mIsCancelPressed = true;
-            if (mState == 0 || mState == 2 || mState == 1) {
-                manager->SetState(kMCOverlay_Idle);
-            }
-            mState = 6;
+        int status = mScreenStatus;
+        if (status != 3) {
+            return;
         }
+        int slot = widget->getMiscData();
+        mSlot = slot;
+        manager->mFileCursor = slot;
+        mIsProcessing = one;
+        manager->writeSetFileType(kMCFileType_Settings, -1);
+        mIsSavePressed = one;
+        mIsProcessing = one;
+        mState = status;
         break;
     }
-    case cUIState::kONOPTION:
-        if (mState != 6) {
-            cMCOverlayManager* manager = SSXApp->getMCManager();
-            if (manager->mpMemCard->IsUsable(manager->mSelectedDevice)) {
-                mSlot = widget->getMiscData();
-                manager->mFileCursor = mSlot;
-                if (mState == 1 && manager->mpMemCard->HasFileName(mSlot)) {
-                    mIsProcessing = true;
-                    mState = 4;
-                    manager->SetAction(kMCOVAction_LoadSave);
-                    manager->SetState(kMCOverlay_DeleteConfirm);
-                }
-            }
+    case cUIState::kONPREV: {
+        cMCOverlayManager* manager = SSXApp->getMCManager();
+        if (mIsProcessing == true) {
+            return;
         }
+        int state = mState;
+        if (state == 6) {
+            return;
+        }
+        mIsCancelPressed = true;
+        if (state == 0 || state == 2 || state == 1) {
+            manager->SetState(kMCOverlay_Idle);
+        }
+        mState = 6;
         break;
+    }
+    case cUIState::kONOPTION: {
+        int one = 1;
+        if (mState == 6) {
+            return;
+        }
+        cMCOverlayManager* manager = SSXApp->getMCManager();
+        if (!manager->mpMemCard->IsUsable(manager->mSelectedDevice)) {
+            return;
+        }
+        int slot = widget->getMiscData();
+        mSlot = slot;
+        manager->mFileCursor = slot;
+        int state = mState;
+        if (state != one) {
+            return;
+        }
+        if (!manager->mpMemCard->HasFileName(mSlot)) {
+            return;
+        }
+        mIsProcessing = state;
+        mState = 4;
+        manager->SetAction(kMCOVAction_LoadSave);
+        manager->SetState(kMCOverlay_DeleteConfirm);
+        break;
+    }
     }
 }
 #endif
