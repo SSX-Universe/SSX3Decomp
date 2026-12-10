@@ -194,6 +194,9 @@ public:
     // diagonally by offset sixteenths of a texel and added to the last, with the colour intensity / passes.
     void func_0036B9D8(int texBase, int texWidth, int u, int v, int uWidth, int vHeight, int frameAddr, float intensity,
                        int width, int height, int offset, int passes, char** upload);
+    // Unnamed (DevvyDont: queueGreySubtract): subtracts a grey level from the frame-buffer area at frameAddr
+    // (width by height) and scales the rest by alpha / 128.
+    void func_0036C188(int frameAddr, int width, int height, int grey, int alpha, char** upload);
     void func_0036C790(int index, unsigned long** chain, char** upload);
     void func_003904A0(int index, unsigned long** chain, char** upload);
     // Unnamed (devvy: queueScreenTintPass helper): writes the screen tint pass for the view at *upload.

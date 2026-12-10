@@ -183,7 +183,55 @@ void cPS2GraphicsMan::func_0036B9D8(int texBase, int texWidth, int u, int v, int
 }
 #endif
 
-INCLUDE_ASM("_Unknown/cPS2GraphicsMan_36ABA0", func_0036C188);
+INCLUDE_ASM("_Unknown/cPS2GraphicsMan_36ABA0", func_0036C188__15cPS2GraphicsManiiiiiPPc);
+#ifdef SKIP_ASM
+// Ported from DevvyDont's cPS2GraphicsMan_queueGreySubtract. Queues a GS pass that subtracts a grey level from a
+// frame-buffer area and scales what is left: (Cd - grey) * alpha / 128 (FRAME_1 24-bit with alpha masked, ALPHA
+// (Cd - Cs) * FIX with FIX = alpha, PRIM 0x146 in the grey colour). It draws width / 32 sprites covering width by
+// height. A width below 32 makes the strip count 0 (and the step a division by zero).
+void cPS2GraphicsMan::func_0036C188(int frameAddr, int width, int height, int grey, int alpha, char** upload)
+{
+    int cols = width / 32;
+    int step = (width / cols) << 4;
+    tUnknownScratchpadRing* ring = D_004A4474;
+    unsigned long* packet = reinterpret_cast<unsigned long*>(ring->func_0038F460(*upload, -1, 0));
+    int frameWidth = width / 64;
+    if (frameWidth <= 0) {
+        frameWidth = 1;
+    }
+    packet[0] = (cols * 2 + 7) | 0x10000000;
+    packet[1] = 0;
+    packet += 2;
+    packet[0] = (cols * 2 + 6) | ((unsigned long)0x8000 << 45);
+    packet[1] = 0xE;
+    packet[2] = (frameAddr >> 5) | ((unsigned long)frameWidth << 16) | 0xFF00000001000000;
+    packet[3] = 0x4C;
+    packet[4] = 0;
+    packet[5] = 0x18;
+    packet[6] = 0xA1 | ((unsigned long)alpha << 32);
+    packet[7] = 0x42;
+    packet[8] = 0;
+    packet[9] = 0x3F;
+    packet += 10;
+    packet[0] = 0x146;
+    packet[1] = 0;
+    packet[2] = grey | ((unsigned long)grey << 8) | ((unsigned long)grey << 16) | 0x3F80000080000000;
+    packet[3] = 1;
+    packet += 4;
+    int x0 = 0;
+    int x1 = step;
+    for (int i = 0; i < cols; i++) {
+        packet[0] = x0;
+        packet[1] = 5;
+        packet[2] = x1 | ((unsigned long)(height << 4) << 16);
+        packet[3] = 5;
+        x0 += step;
+        x1 += step;
+        packet += 4;
+    }
+    *upload = ring->func_0038F668(reinterpret_cast<char*>(packet), 4);
+}
+#endif
 
 INCLUDE_ASM("_Unknown/cPS2GraphicsMan_36ABA0", func_0036C398);
 
