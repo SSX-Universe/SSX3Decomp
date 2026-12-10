@@ -7,6 +7,13 @@
 extern "C" {
 #endif
 int sceGsSyncPath(int mode, unsigned short timeout);
+
+// The GS set-up sceGsResetGraph chose (the SDK's sceGsGParam); only the first fields are declared.
+struct sceGsGParam {
+    /* 0x0 */ short sceGsInterMode;
+    /* 0x2 */ short sceGsOutMode; // 2 for NTSC, 3 for PAL
+};
+struct sceGsGParam* sceGsGetGParam(void);
 #ifdef __cplusplus
 }
 #endif

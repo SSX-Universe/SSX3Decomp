@@ -1671,3 +1671,12 @@ in lib/spch, but only when it reaches MATCH. Functions that already match withou
   s7, s6, s5 before the first call but loads `%hi(D_005175F8)` late into v0; ours hoists D_005175F8 too.
 - Tried: all 24 orders of the four clearing stores (best 95.38%, kept), array vs scalar declarations of
   D_005175F8/D_005175FC, `count != 0 && count > 0` (worse: the loop guard folds into blez).
+
+## `_UnknownLib/func_003C1B80` — `SNDPLATFORM_init__Fv` (99.29%)
+
+- Ported from DevvyDont SNDPLATFORM_init in our names (sndgs.sso.set fields, the platform state D_0050AD00, func_
+  callees). The only gap is the snddrv RPC bind loop: retail hoists the state's base as `client - 0xC80` and reads
+  `serve` as `0xCA4(s1)` (one more instruction, then a loop-alignment nop); ours reads it as `0x24(s0)` from the
+  client pointer. Same behaviour.
+- Tried: the client as a sceSifClientData member (kept) or a char[0x24] with a separate int at 0xCA4, a volatile
+  `serve`, a `for (;;)` with break, and a state pointer local (99.27%: base and client the other way round).

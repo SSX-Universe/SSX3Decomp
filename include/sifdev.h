@@ -16,6 +16,9 @@ int sceSifLoadModule(const char* filename, int args, const char* argp);
 // Stops a loaded IOP module (its result goes to *result); sceSifUnloadModule then removes it.
 int sceSifStopModule(int modid, int args, const char* argp, int* result);
 int sceSifUnloadModule(int modid);
+// The IOP heap: set it up, and allocate from it (null when there is no room).
+void sceSifInitIopHeap(void);
+void* sceSifAllocIopHeap(int size);
 
 #ifdef __cplusplus
 }

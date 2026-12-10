@@ -149,6 +149,7 @@ struct tUnknownSndRequest {
 };
 
 #include "sndsysopts.h"
+#include "sifrpc.h"
 
 #ifdef __cplusplus
 extern "C" {
@@ -364,6 +365,57 @@ void MIX_setpitch(int voice, int pitch); // SNDPLATFORM_setpitch's path for voic
 void MIX_setlowpass(int voice, float ratio); // SNDPLATFORM_lowpass's per-voice call; ratio is cutoff / half the output rate
 void MIX_settimemult(int voice, int timemult); // SNDPLATFORM_timemult's per-voice call
 
+// The PS2 platform's unnamed helpers (what SNDPLATFORM_init calls and installs).
+void func_003C15D8(char* dest, const char* text); // appends text to dest
+void func_003C1638(int rate);                      // lays out the IOP command buffer for an output rate
+void func_003C35F8(int bus);
+void func_003C36C8(int a, int b);
+void func_003C7480(); // sets up the default speaker layouts
+// The settings func_003C7D00 creates the software mixer with (names unknown). Size 0xC.
+struct tUnknownSndMixParams {
+    /* 0x0 */ int Unknown0;           // the output rate
+    /* 0x4 */ unsigned char Unknown4; // the number of voices (sso.set.voicesmaincpu)
+    /* 0x5 */ unsigned char Unknown5; // the number of buses (the output channels, LFE included)
+    /* 0x6 */ unsigned char Unknown6;
+    /* 0x8 */ void (*Unknown8)(void* voice); // func_003C0BE8
+};
+void func_003C7D00(struct tUnknownSndMixParams* params);
+void func_003C0B10(int function, void* data, int size); // an RPC call to snddrv
+void func_003C0BE8(void* voice);
+void func_003C1578(void* packet, void* data); // the SIF command handler
+void func_003C19A8(void* arg);                // the sound thread
+int func_003C1980(int cause);                 // the VBlank handler
+// The snddrv init command SNDPLATFORM_init sends (names unknown). Size 0x14.
+struct tUnknownSndInitCommand {
+    /* 0x00 */ int Unknown00; // 0x80303
+    /* 0x04 */ void* Unknown04; // &D_0050B740
+    /* 0x08 */ int Unknown08;
+    /* 0x0C */ unsigned short Unknown0C; // sso.set.outputrate
+    /* 0x0E */ unsigned short Unknown0E; // sso.set.outputrateiopcpu
+    /* 0x10 */ unsigned char Unknown10; // sso.set.outputchannels
+    /* 0x11 */ unsigned char Unknown11; // sso.set.outputlfe
+    /* 0x12 */ unsigned char Unknown12; // sso.set.voicesiopcpu
+    /* 0x13 */ unsigned char Unknown13; // sso.set.routespufxtoiopcpu with 4 or more channels
+};
+extern struct tUnknownSndInitCommand D_0050ACC8;
+struct tUnknownSnd0050B740 {
+    /* 0x0000 */ char Unknown0000[0x1098];
+    /* 0x1098 */ int Unknown1098;
+};
+extern struct tUnknownSnd0050B740 D_0050B740;
+// The DTS encoder hooks: the state and work sizes for a mode (2 for 5 channels, else 1) and quality, and the
+// state's set-up.
+extern int (*D_0050C840)(int mode, int quality, int* stateSize, int* workSize);
+extern int (*D_0050C844)(int mode, int quality, char* state);
+extern int D_0044DD40;          // set once SNDPLATFORM_init has loaded the IOP modules and bound the RPC
+extern int D_00512B20;          // the sound thread
+extern unsigned int D_00515D24; // fast RAM in use elsewhere (SNDPLATFORM_init keeps the rest)
+extern struct SemaParam D_0050ACB0;  // the sound thread semaphore's parameters
+extern struct ThreadParam D_0050AC80; // the sound thread's parameters
+extern char D_0050CB20[];       // the sound thread's stack (0x6000 bytes)
+extern char D_0050C880[];       // the SIF command handler table
+extern char D_0050C900[];       // the data passed to func_003C1578
+
 // Sound files
 // Looks an entry up by name, or by number when name is null, and gives its offset in the file.
 
@@ -377,6 +429,7 @@ int SNDVOICEI_get(int handle); // the voice playing a handle, negative once the 
 int iSNDpatchkey(int voice, int* key); // steps key through the voice's keys; 0 when there are no more
 int SNDPLATFORM_stop(int key); // keys a channel's voices off; returns 0
 int SNDPLATFORM_outputcaps(); // the output capabilities; SNDSYS_getopts keeps and returns them
+int SNDPLATFORM_init(); // starts the PS2 sound platform; 0, or -1 when an IOP module or the RPC bind fails
 int SNDPLATFORM_outputset(); // applies sso.set's output settings (SNDSYS_setopts calls it)
 void iSNDcalcpitch(int key);
 int iSNDdetunetolinear(int detune); // a detune in cents as a linear pitch (0x1000 = unchanged)
@@ -449,7 +502,7 @@ struct SNDGLOBALSTATE {
     /* 0x1B4 */ struct tUnknownSndTimerClient* Unknown1B4; // list SNDSYSI_variabletimerservice calls
     /* 0x1B8 */ char Unknown1B8[0x8];
     /* 0x1C0 */ int Unknown1C0; // the list is called once each time this changes
-    /* 0x1C4 */ char Unknown1C4[0x4];
+    /* 0x1C4 */ float Unknown1C4; // milliseconds per timer tick (SNDPLATFORM_init)
     /* 0x1C8 */ void (*userdataclient[4])(struct SNDUSERDATACBINFO* info); // PSP name; 4 entries in the PSP build
     /* 0x1D8 */ void (*aemsrestore)(void);       // PSP names; SNDSYS_restore calls whichever of these hooks are set
     /* 0x1DC */ void (*aemsstreamrestore)(void);
@@ -477,11 +530,12 @@ extern int lasthandle;
 
 // What D_0050AD00's pointer at 0xCB0 points to (layout from SNDPLATFORM_stop; names unknown).
 struct tUnknownSndVoiceTable {
-    /* 0x000 */ char Unknown000[0x10];
+    /* 0x000 */ char Unknown000[0x8];
+    /* 0x008 */ unsigned long Unknown008; // SNDPLATFORM_init sets the low 48 bits
     /* 0x010 */ unsigned char Unknown010; // the reverb mode (func_003C3500)
     /* 0x011 */ unsigned char Unknown011; // copied from sndgs.Unknown224
     /* 0x012 */ unsigned char Unknown012; // copied from sndgs.Unknown228
-    /* 0x013 */ char Unknown013;
+    /* 0x013 */ unsigned char Unknown013; // sndgs.sso.set.iopcpuresamplequality (SNDPLATFORM_init)
     /* 0x014 */ short Unknown014; // func_003C36C8 sets it from D_0050AB08
     /* 0x016 */ short Unknown016;
     /* 0x018 */ char Unknown018[8];
@@ -496,18 +550,50 @@ struct tUnknownSndVoiceTable {
         char Unknown6[0xA];
     } Unknown1A0[1]; // indexed by voice - sndgs.Unknown030; the count is unknown
 };
-// Sound platform state at 0x0050AD00 (name unknown); only the member decompiled code uses is declared.
+// Sound platform state at 0x0050AD00 (name unknown); only the members decompiled code uses are declared.
 struct tUnknownSndPlatformState {
-    /* 0x000 */ char Unknown000[0xCB0];
+    /* 0x000 */ char Unknown000[0xC80];
+    /* 0xC80 */ struct sceSifClientData UnknownC80; // the snddrv RPC client (id 0x534E44, "SND")
+    /* 0xCA8 */ char UnknownCA8[0x8];
     /* 0xCB0 */ tUnknownSndVoiceTable* Unknown0CB0;
-    /* 0xCB4 */ char Unknown0CB4[0xDE6];
+    /* 0xCB4 */ char Unknown0CB4[0x1D8];
+    /* 0xE8C */ struct {
+        void* Unknown0; // 0x1000 bytes of IOP heap
+        int Unknown4;
+        int Unknown8;
+        int UnknownC;
+    } Unknown0E8C[1];
+    /* 0xE9C */ char Unknown0E9C[0xBFE];
     /* 0x1A9A */ unsigned short Unknown1A9A; // the lowest SPU memory limit (SNDPLATFORM_memlimits)
     /* 0x1A9C */ unsigned short Unknown1A9C; // an upper SPU memory limit
     /* 0x1A9E */ unsigned short Unknown1A9E; // another upper limit, in 64-byte units
-    /* 0x1AA0 */ char Unknown1AA0[0x70];
+    /* 0x1AA0 */ void* Unknown1AA0;     // a word per bank (sndgs.sso.set.maxbanks)
+    /* 0x1AA4 */ int Unknown1AA4;       // the sound thread's semaphore
+    /* 0x1AA8 */ int Unknown1AA8;       // the VBlank handler, -1 when the timer runs every 10.67 ms
+    /* 0x1AAC */ char Unknown1AAC;
+    /* 0x1AAD */ unsigned char Unknown1AAD; // set once SNDPLATFORM_init has finished
+    /* 0x1AAE */ unsigned short Unknown1AAE; // the fast RAM work area size
+    /* 0x1AB0 */ short Unknown1AB0;      // samples per frame: 0x100, 0x180 or 0x200 for 24, 36 or 48 kHz
+    /* 0x1AB2 */ char Unknown1AB2[0x22];
+    // The DTS input buffers (sso.set.outputspdifmode bit 2): the allocation, its 64-byte aligned start, then a
+    // 0x400-byte buffer per output channel.
+    /* 0x1AD4 */ char* Unknown1AD4;
+    /* 0x1AD8 */ unsigned int Unknown1AD8;
+    /* 0x1ADC */ unsigned int Unknown1ADC;
+    /* 0x1AE0 */ unsigned int Unknown1AE0;
+    /* 0x1AE4 */ unsigned int Unknown1AE4;
+    /* 0x1AE8 */ unsigned int Unknown1AE8;
+    /* 0x1AEC */ unsigned int Unknown1AEC;
+    /* 0x1AF0 */ unsigned int Unknown1AF0;
+    /* 0x1AF4 */ char Unknown1AF4[0x4];
+    /* 0x1AF8 */ char* Unknown1AF8; // the DTS encoder's state (D_0050C844 sets it up)
+    /* 0x1AFC */ char* Unknown1AFC; // its work area (fast RAM when it fits)
+    /* 0x1B00 */ char Unknown1B00[0x10];
     /* 0x1B10 */ int Unknown1B10; // the sound library's mutex semaphore (SNDI_mutexfree deletes it)
     /* 0x1B14 */ int Unknown1B14; // the thread holding the mutex, -1 when free
     /* 0x1B18 */ int Unknown1B18; // how many times that thread has locked it
+    /* 0x1B1C */ char Unknown1B1C[0x1C];
+    /* 0x1B38 */ void* Unknown1B38; // Unknown1AAE + 0x10 bytes of sound heap
 };
 extern tUnknownSndPlatformState D_0050AD00;
 extern struct SemaParam D_0050ACE0; // the parameters the mutex semaphore is created with (unnamed)
