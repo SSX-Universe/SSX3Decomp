@@ -50,6 +50,12 @@ public:
 #include "bx/appman.h"
 #include "ui/uiengine.h"
 #include "ui/uiscreen.h"
+#include "ui/uiicon.h"
+#include "be/beintplayer.h"
+#include "be/beintcharacter.h"
+#include "be/beintstat.h"
+#include "be/berules.h"
+#include "main/loadscreens.h"
 #include <stdio.h>
 
 inline cGameLoadState::~cGameLoadState() {}
@@ -149,6 +155,180 @@ inline void cGameLoadState::widgetCreateMultiP(cUIThing* widget)
             widget->setVisible(true);
         }
         break;
+    }
+}
+
+// The quick-play event screen: the location text ("<peak name>-<location name>"), the titles of the event's game
+// mode and difficulty, the course's vertical drop and length, the rider's name and level and the map picture.
+inline void cGameLoadState::widgetCreateQP(cUIThing* widget)
+{
+    // Per location, in feet.
+    int courseLength[17] = {11155, 11450, 11024, 12664, 11647, 8071, 8150, 6664, 1499,
+                            1447,  1681,  885,   1264,  1049,  10198, 11833, 9906};
+    int verticalDrop[17] = {6946, 7755, 8316, 8910, 9438, 5115, 5610, 6105, 2805,
+                            3465, 4224, 594,  825,  1023, 8910, 9405, 9966};
+    cBENewRaceInterface* newRace = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
+    unsigned short text[100];
+    unsigned short format[100];
+    unsigned short format2[100];
+
+    if (widget->getHashName() == GetHashValue32("Location")) {
+        memset(text, 0, sizeof(text));
+        const char* fmt = "%s-%S";
+        switch (newRace->getLocationPeak()) {
+        case 0:
+            sprintf(text, fmt, SSXApp->getFELocale()->getString("kT_Peak1name"), newRace->getLocationName());
+            break;
+        case 1:
+            sprintf(text, fmt, SSXApp->getFELocale()->getString("kT_Peak2name"), newRace->getLocationName());
+            break;
+        case 2:
+            sprintf(text, fmt, SSXApp->getFELocale()->getString("kT_Peak3name"), newRace->getLocationName());
+            break;
+        }
+        static_cast<cUIText*>(widget)->setUnicodeString(text);
+        return;
+    }
+
+    switch (newRace->getGameMode()) {
+    case 0:
+        if (widget->getHashName() == GetHashValue32("Title Quick Race")) {
+            widget->setVisible(true);
+            return;
+        }
+        break;
+    case 1:
+        if (widget->getHashName() == GetHashValue32("Title Quick SS")) {
+            widget->setVisible(true);
+            return;
+        }
+        break;
+    case 2:
+        if (widget->getHashName() == GetHashValue32("Title Quick BA")) {
+            widget->setVisible(true);
+            return;
+        }
+        break;
+    case 3:
+        if (widget->getHashName() == GetHashValue32("Title Quick SP")) {
+            widget->setVisible(true);
+            return;
+        }
+        break;
+    case 4:
+        if (widget->getHashName() == GetHashValue32("Title Quick Race")) {
+            widget->setVisible(true);
+            return;
+        }
+        break;
+    case 5:
+        if (widget->getHashName() == GetHashValue32("Title Quick BC")) {
+            widget->setVisible(true);
+            return;
+        }
+        break;
+    case 6:
+        if (widget->getHashName() == GetHashValue32("Title Quick BC")) {
+            widget->setVisible(true);
+            return;
+        }
+        break;
+    }
+
+    switch (newRace->getGameMode()) {
+    case 0:
+        if (widget->getHashName() == GetHashValue32("et_race")) {
+            widget->setVisible(true);
+            return;
+        }
+        break;
+    case 1:
+        if (widget->getHashName() == GetHashValue32("et_SS")) {
+            widget->setVisible(true);
+            return;
+        }
+        break;
+    case 2:
+        if (widget->getHashName() == GetHashValue32("et_BA")) {
+            widget->setVisible(true);
+            return;
+        }
+        break;
+    case 3:
+        if (widget->getHashName() == GetHashValue32("et_SP")) {
+            widget->setVisible(true);
+            return;
+        }
+        break;
+    case 5:
+        if (widget->getHashName() == GetHashValue32("et_TChal")) {
+            widget->setVisible(true);
+            return;
+        }
+        break;
+    case 6:
+        if (widget->getHashName() == GetHashValue32("et_PChal")) {
+            widget->setVisible(true);
+            return;
+        }
+        break;
+    case 7:
+        break;
+    }
+
+    switch (newRace->getLocationDifficulty(newRace->getLocationID())) {
+    case 0:
+        if (widget->getHashName() == GetHashValue32("ec_beg")) {
+            widget->setVisible(true);
+            return;
+        }
+        break;
+    case 1:
+        if (widget->getHashName() == GetHashValue32("ec_inter")) {
+            widget->setVisible(true);
+            return;
+        }
+        break;
+    case 2:
+        if (widget->getHashName() == GetHashValue32("ec_expert")) {
+            widget->setVisible(true);
+            return;
+        }
+        break;
+    }
+
+    if (widget->getHashName() == GetHashValue32("vert drop percent")) {
+        strcpy(format, SSXApp->getFELocale()->getString("kT_OVRCMNNumberOfFeet"));
+        sprintf(text, format, verticalDrop[newRace->getLocationID()]);
+        static_cast<cUIText*>(widget)->setUnicodeString(text);
+    } else if (widget->getHashName() == GetHashValue32("cou leng percent")) {
+        strcpy(format2, SSXApp->getFELocale()->getString("kT_OVRCMNNumberOfFeet"));
+        sprintf(text, format2, courseLength[newRace->getLocationID()]);
+        static_cast<cUIText*>(widget)->setUnicodeString(text);
+    } else if (widget->getHashName() == GetHashValue32("rider name")) {
+        cBENewPlayerInterface* player =
+            static_cast<cBENewPlayerInterface*>(cBE::getBE()->getInterface(kInt_Newplayer));
+        cBECharacterInterface* character =
+            static_cast<cBECharacterInterface*>(cBE::getBE()->getInterface(kInt_Character));
+        static_cast<cUIText*>(widget)->setAsciiString(character->getShortName(player->getHumanRider(false)));
+    } else if (widget->getHashName() == GetHashValue32("player rank num")) {
+        cBENewPlayerInterface* player =
+            static_cast<cBENewPlayerInterface*>(cBE::getBE()->getInterface(kInt_Newplayer));
+        cBEStatInterface* stat = static_cast<cBEStatInterface*>(cBE::getBE()->getInterface(kInt_Stat));
+        strcpy(format, SSXApp->getFELocale()->getString("kT_OVRCMNLevelNum"));
+        int level = stat->getStatLevel(player->getHumanRider(false));
+        if (cBERules::getLevel1Character(player->getHumanRider(false))) {
+            level = 1;
+        }
+        sprintf(text, format, level);
+        static_cast<cUIText*>(widget)->setUnicodeString(text);
+    } else if (widget->getHashName() == GetHashValue32("map box")) {
+        if (mpParentModule) {
+            int texture = mpParentModule->mTexID[0];
+            if (texture) {
+                static_cast<cUIIcon*>(widget)->setTexture(texture);
+            }
+        }
     }
 }
 #endif
