@@ -1276,7 +1276,6 @@ void cSSXAudio::PlayHistoryTimeout(int instance)
 
 INCLUDE_ASM("sound/ssxSFX", CollisionSound__9cSSXAudioPC6cRiderP15tInstanceRecordi);
 #ifdef SKIP_ASM
-// 98.9%: same behaviour; two temporaries swap registers (docs/problematic_functions.md).
 // A rider hit an instance with sounds: if the camera is within 100 and this mesh hasn't sounded recently, plays
 // the mesh's sound (or the first one) at a volume from the rider's speed, and remembers it for 1000 ticks.
 void cSSXAudio::CollisionSound(const cRider* rider, tInstanceRecord* inst, int mesh)
@@ -1303,8 +1302,10 @@ void cSSXAudio::CollisionSound(const cRider* rider, tInstanceRecord* inst, int m
     if (mesh >= data->NumUnknown00) {
         mesh = 0;
     }
-    int* sound = sounds[mesh] ? &sounds[mesh] : sounds;
-    int handle = gWorldTriggerManager->HandleCollision(reinterpret_cast<int>(inst), *sound, rider, vol);
+    if (sounds[mesh]) {
+        sounds = &sounds[mesh];
+    }
+    int handle = gWorldTriggerManager->HandleCollision(reinterpret_cast<int>(inst), *sounds, rider, vol);
     if (handle < 0) {
         return;
     }
