@@ -1,8 +1,9 @@
 #include "common.h"
+#include "visualfx/avalanche.h"
 
-INCLUDE_ASM("_Unknown/func_00372AA0", func_00372AA0);
+INCLUDE_ASM("_Unknown/func_00372AA0", __10cPathArrow);
 #ifdef SKIP_ASM
-// A set of eight records the unnamed class shares, filled in the first time an object is made (unnamed).
+// A set of eight records the path arrows share, filled in the first time an object is made (unnamed).
 struct tUnknownSharedRecord {
     /* 0x00 */ int Unknown00;
     /* 0x04 */ int Unknown04;
@@ -14,10 +15,6 @@ struct tUnknownSharedRecord {
     /* 0x1C */ int Unknown1C;
     char Unknown20[0x10];
 };
-struct tUnknownSharedOwner {
-    /* 0x0 */ void* VTable;
-};
-extern char D_00493038[]; // the class vtable
 extern tUnknownSharedRecord D_00504560[8];
 extern int D_004A4208; // gp + 0x1118
 extern int D_004A420C;
@@ -25,9 +22,8 @@ extern int D_004A4210;
 extern int D_004A4214;
 extern int D_004A423C; // set once D_00504560 is filled in
 
-extern "C" tUnknownSharedOwner* func_00372AA0(tUnknownSharedOwner* self)
+cPathArrow::cPathArrow()
 {
-    self->VTable = D_00493038;
     if (!D_004A423C) {
         for (int i = 0; i < 8; i++) {
             D_00504560[i].Unknown1C = D_004A4214;
@@ -41,6 +37,5 @@ extern "C" tUnknownSharedOwner* func_00372AA0(tUnknownSharedOwner* self)
         }
         D_004A423C = 1;
     }
-    return self;
 }
 #endif

@@ -5,9 +5,10 @@
 #pragma interface
 
 #include "common.h"
+#include "_Unknown/cVisualEffect.h"
 
 // Screen tint and lightning flashes. Only the members decompiled so far are declared.
-class cScreenTint {
+class cScreenTint : public cVisualEffect {
 public:
     // Static accessors, in member order (their out-of-line copies are in _Unknown units).
     static int& Enable() { return m_Enable; }
@@ -58,8 +59,8 @@ public:
     static float& OldGammaFillR() { return m_OldGammaFillR; } // named after the member like its siblings
     static float& OldGammaFillG() { return m_OldGammaFillG; } // named after the member like its siblings
     static float& OldGammaFillB() { return m_OldGammaFillB; } // named after the member like its siblings
-    void update();                              // PSP name; cVisualEffect's second virtual
-    void render();                              // the third (vtable D_00492FA0): draws the lightning flash
+    virtual void update(); // PSP name
+    virtual void render(); // draws the lightning flash
     static void DoLightningFlash(float distance); // PSP name
     static bool PlayThunder();                  // PSP name (doubtful; see cSSXAudio::Update)
     static unsigned int Colour();

@@ -1,10 +1,14 @@
 #ifndef VISUALFX_LIGHTGLOW_H
 #define VISUALFX_LIGHTGLOW_H
 
+// Inline methods have out-of-line copies in _Unknown units (#pragma implementation).
+#pragma interface
+
 #include "common.h"
+#include "_Unknown/cVisualEffect.h"
 
 // The light glow effect. Only the members used by decompiled code are declared.
-class cLightGlow {
+class cLightGlow : public cVisualEffect {
 public:
     static int& OverrideWP() { return m_OverrideWP; }
     static float& PS2CopyIntensity() { return m_PS2CopyIntensity; }

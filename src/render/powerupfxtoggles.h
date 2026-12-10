@@ -1,10 +1,14 @@
 #ifndef RENDER_POWERUPFXTOGGLES_H
 #define RENDER_POWERUPFXTOGGLES_H
 
+// Inline methods have out-of-line copies in _Unknown units (#pragma implementation).
+#pragma interface
+
 #include "common.h"
+#include "_Unknown/cVisualEffect.h"
 
 // Debug-menu settings of the power-up effects (PSP names).
-class cPowerUpFXToggles {
+class cPowerUpFXToggles : public cVisualEffect {
 public:
     static int& EnableSpeedBoostFX() { return m_EnableSpeedBoostFX; }
     static int& EnableSpeedBoostStreamers() { return m_EnableSpeedBoostStreamers; }

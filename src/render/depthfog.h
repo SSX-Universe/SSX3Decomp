@@ -1,11 +1,15 @@
 #ifndef RENDER_DEPTHFOG_H
 #define RENDER_DEPTHFOG_H
 
+// Inline methods have out-of-line copies in _Unknown units (#pragma implementation).
+#pragma interface
+
 #include "common.h"
+#include "_Unknown/cVisualEffect.h"
 #include "argb.h"
 
 // The depth fog. Only the settings used by decompiled code are declared (PSP names).
-class cDepthFog {
+class cDepthFog : public cVisualEffect {
 public:
     static tARGB& Colour() { return m_Colour; }
     static float& Density() { return m_Density; }

@@ -109,8 +109,9 @@ struct tActiveAvalancheNode {
 };
 
 // The path arrow effect (PSP name). Only the switch cAvalanche::render reads is declared.
-class cPathArrow {
+class cPathArrow : public cVisualEffect {
 public:
+    cPathArrow();
     static int& A() { return m_A; }
     static int& B() { return m_B; }
     static int& Enable() { return m_Enable; }

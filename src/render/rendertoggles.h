@@ -5,9 +5,10 @@
 #pragma interface
 
 #include "common.h"
+#include "_Unknown/cVisualEffect.h"
 
 // Debug-menu render switches (PSP names).
-class cRenderToggles {
+class cRenderToggles : public cVisualEffect {
 public:
     // Static accessors, in member order (their out-of-line copies are in _Unknown units).
     static int& AIUpdatesPerRender() { return m_AIUpdatesPerRender; }
@@ -58,7 +59,7 @@ public:
     static int& ProfileIndividualFX() { return m_ProfileIndividualFX; }
     static int& ShowSurfaceTypes() { return m_ShowSurfaceTypes; } // named after the member like its siblings
     // Passes m_AIUpdatesPerRender to the graphics manager and clears m_ResetStats (the PS2 build has no stats reset).
-    static void update();
+    virtual void update();
 
     static int m_AIUpdatesPerRender;
     static int m_DisplayRenderStats;
