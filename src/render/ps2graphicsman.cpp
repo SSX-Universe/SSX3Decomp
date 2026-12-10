@@ -2830,21 +2830,23 @@ cLineBuilder::~cLineBuilder()
         header[0] = (qwc - 1) | 0x10000000; // DMA cnt
         Unknown08[1] = 0;
         Unknown08[2] = 0;
-        Unknown08[3] = static_cast<unsigned long>((qwc - 2) | 0x50000000) << 32; // VIF DIRECT
-        Unknown08 = reinterpret_cast<unsigned long*>(reinterpret_cast<unsigned int>(Unknown08) & 0x0FFFFFFF);
-        mpUncached = reinterpret_cast<unsigned long*>(reinterpret_cast<unsigned int>(mpUncached) & 0x0FFFFFFF);
+        unsigned int count = qwc;
+        Unknown08[3] = static_cast<unsigned long>((count - 2) | 0x50000000) << 32; // VIF DIRECT
+        unsigned long* start =
+            reinterpret_cast<unsigned long*>(reinterpret_cast<unsigned int>(Unknown08) & 0x0FFFFFFF);
+        unsigned long* end =
+            reinterpret_cast<unsigned long*>(reinterpret_cast<unsigned int>(mpUncached) & 0x0FFFFFFF);
+        mpUncached = end;
+        Unknown08 = start;
         // cPS2GraphicsMan::AddDMAToWorld's body, without its VifPtr step
         cPS2GraphicsMan* gfxMan = static_cast<cPS2GraphicsMan*>(D_004A5B80);
-        unsigned long* start = Unknown08;
-        unsigned long* end = mpUncached;
         cPS2DeferManager* deferMan = gfxMan->mpDeferMan;
         sDrawState* drawState = gfxMan->m_pCurrentDrawState;
         if (deferMan->mNumSubmitDMA < 0xA28) {
             drawState->Unknown8 = (drawState->Unknown8 & ~0x1F) | (deferMan->mActivePortIndex & 0x1F);
             int unknown = deferMan->Unknown69CC0;
-            tUnknownDeferPacket* packets = reinterpret_cast<tUnknownDeferPacket*>(
-                reinterpret_cast<unsigned int>(deferMan->Packets) | 0x30000000);
-            tUnknownDeferPacket* packet = &packets[deferMan->mNumSubmitDMA++];
+            tUnknownDeferPacket* packet = reinterpret_cast<tUnknownDeferPacket*>(
+                (deferMan->mNumSubmitDMA++ << 7) + (reinterpret_cast<unsigned int>(deferMan->Packets) | 0x30000000));
             packet->DrawState = *drawState;
             packet->Start = start;
             packet->End = end;
