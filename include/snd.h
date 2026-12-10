@@ -162,6 +162,12 @@ void func_003C4D78(int type, void* mem);       // frees sound memory
 // for one with no stream, else 0 (devvy: pathxSND_refreshPlayer; _Unknown/func_002AEC58, called by the path
 // library func_003D32B8).
 int func_002AEC58(int index, int* elapsed, int* remaining);
+// Plays a bank patch or queues a file section on a sound server slot (devvy: pathxSND_play; _Unknown/func_002AE7A8,
+// called by the path library func_003D41A8).
+int func_002AE7A8(int index, int priority, const char* fileName, unsigned int key, int length, signed char volume,
+                  int patchOffset, int purge);
+// Sets a sound server slot's volume (devvy: pathxSND_setVolume; _Unknown/func_002AF6C0).
+int func_002AF6C0(int index, int volume);
 
 // The library's 64-bit helpers (names unknown): a 32x32-bit product as two words, and that divided by a 32-bit value.
 struct tUnknownSndU64 {
@@ -306,6 +312,7 @@ void* func_003C62E8(void* list); // takes the list's first node, or 0
 void func_003C6320(void* list, void* node);
 int SNDSTRMI_queue(int handle, int priority, const char* name, int offset, int flags); // queues a file (SNDSTRM_queuefile passes flags 0)
 int SNDSTRM_queuefile(int handle, int priority, const char* name, int offset); // queues a file
+int SNDSTRM_queuemem(int handle, int priority, const char* mem, int offset); // queues from memory
 int SNDSTRM_status(int handle, tUnknownStreamStatus* status);
 int SNDSTRM_modifyhold(int request, int arg);
 // Stream setters (names unknown): each returns 0, or -8 for a bad handle.
