@@ -29,6 +29,7 @@ struct _tResourceID {
 struct tResourceID : _tResourceID {
     tResourceID() {}
     tResourceID(unsigned int id) { m_ID = id; }
+    tResourceID(unsigned int section, unsigned int index) { m_Section = section; m_Index = index; }
     tResourceID(const _tResourceID& id) { m_ID = id.m_ID; }
     static tResourceID Invalid()
     {

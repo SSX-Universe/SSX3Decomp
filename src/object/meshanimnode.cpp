@@ -16,7 +16,6 @@
 
 INCLUDE_ASM("object/meshanimnode", __13cMeshAnimNodeiP15tInstanceRecordP17tMakeMeshAnimDataPC12tCollideInfoP13cInstanceNode);
 #ifdef SKIP_ASM
-// 97.84%: register allocation and a 0x10 larger frame; see docs/problematic_functions.md.
 // Sets up the flying pieces of an instance: each mesh starts at its place in the world (under the parent node,
 // or under the root instance data names) and gets its pose, then init picks the spins and velocities.
 cMeshAnimNode::cMeshAnimNode(const int id, tInstanceRecord* instance, tMakeMeshAnimData* data,
@@ -46,6 +45,7 @@ cMeshAnimNode::cMeshAnimNode(const int id, tInstanceRecord* instance, tMakeMeshA
             mats = root->getAnimMats();
             if (data->RootMesh != -1) {
                 rootMat = &mats[data->RootMesh];
+                mats = local;
             }
         }
     }
@@ -62,8 +62,8 @@ cMeshAnimNode::cMeshAnimNode(const int id, tInstanceRecord* instance, tMakeMeshA
     }
     for (int i = 0; i < model->m_iNumMeshes; i++) {
         tPose pose(mats[i]);
-        Pos[i] = pose.P;
         Qrot[i] = *reinterpret_cast<tQuaternion*>(&pose.Q);
+        Pos[i] = pose.P;
     }
     if (parent) {
         delete parent;
@@ -187,7 +187,6 @@ void cMeshAnimNode::loseFocus()
 
 INCLUDE_ASM("object/meshanimnode", render__13cMeshAnimNode);
 #ifdef SKIP_ASM
-// 96.33%, see docs/problematic_functions.md.
 // Draws each mesh at its own place and rotation once all of the model's textures are loaded; it fades out over the
 // last FadeTime of its life.
 void cMeshAnimNode::render()
@@ -199,15 +198,14 @@ void cMeshAnimNode::render()
         reinterpret_cast<const tMaterialBlockRecord*>(Instance->m_pModel->m_MaterialBlock)->m_iNumMaterials;
     for (int i = 0; i < numMaterials; i++) {
         const tMaterialBlockRecord* block = reinterpret_cast<const tMaterialBlockRecord*>(Instance->m_MaterialBlock);
-        tResourceID id;
-        id.m_Section = 0xFF;
-        id.m_Index = block->m_Materials[i].m_pMaterial->m_sTexture;
+        tResourceID id(0xFF, block->m_Materials[i].m_pMaterial->m_sTexture);
         if (!cWorld::getTheWorld()->isValidResouce(kBxStreamData_Image, id)) {
             return;
         }
     }
     t4Matrix mats[24];
-    for (int j = 0; j < Instance->m_pModel->m_iNumMeshes; j++) {
+    tModelRecord* model = Instance->m_pModel;
+    for (int j = 0; j < model->m_iNumMeshes; j++) {
         Qrot[j].matrix(mats[j]);
         mats[j].setOffset(Pos[j]);
     }
