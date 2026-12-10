@@ -1103,22 +1103,6 @@ Same instructions, stack slots and constants. Retail spills the hoisted `&mAudio
 `paLevel`-style addresses through a0/v0 in a different order in the prologue, and each `mAudioMixes[mNumAudioMixes].x =
 value` store puts the index in v1 and the value in v0 (ours swaps them). Tried: `value` at function or loop scope, the
 config-file object declared before `mNumAudioMixes = 0` (94.82%), a per-branch copy of `value`.
-## online/sharedloginman: `func_00266578__Fi` (88.39%)
-
-The memory card error mapper: a switch on D_004A33D4 (the request) and, inside, one on the error code (-2 to -8) giving a
-result code (3 when unknown). Same switch tables and values as retail, but retail shares its tails (one `return 4`, one
-`return 9`, one `return 3`, reached by jumps from several states) and tests with branches, where ours makes separate
-returns or movn/movz conditional moves. Tried: nested switches everywhere, `if` chains, `!=` forms for the -2 test, and
-`break` vs `return 3` for the default states 1/3/10.
-
-2026-12-09, 76.69% -> 88.39%: every state whose inner switch falls through to 3 now ends with `break;` (to the
-function's single `return 3`) instead of its own `return 3;`. Case 8 keeps `return 0x11;`. Still different: retail
-cross-jumps the shared `if (error == -2) return 9; return 3;` tail of case 2 from later states and tests -2 with
-`bne` to the shared 3, where ours tests it with `beq` to the 9 and jumps to the 3 (ours is 448 bytes, retail 432).
-Tried: one `int result = 3` with a single `return result` (47.5%), `default:` labels inside the inner switches
-(76.7%, or 71.8% with default first), `if (error != -2) break;` for case 9 (no change), and listing `case -2` before
-`case -4` in the two-case switches (72.9-81.3%).
-
 | _Unknown/cPS2GraphicsMan_36ABA0 | `func_0036B158__15cPS2GraphicsManiiPPc` | 71.39% | equivalent | Fresh decomp (no DevvyDont body): the depth fog draw packet. Same packet words and loop; only register allocation and spills differ. Retail keeps 0x1000 in a saved register across the calls, spills x and the scissor bottom to separate stack slots (frame 0xD0 against our 0xB0) and keeps the column count in s5. Tried a scissor pointer local (68.10%), direct Unknown59B0[index] fields Y first (71.39%), and the screen height read early with the Y offset computed late (71.39%). |
 | _Unknown/cUIThing_ctor | `__8cUIThing` (and `__Q28cUIThing10tAttrThing`) | not attempted in source | - | Both match with an inline `tAttrThing()` that sets mOrientation, mActive, mEnabled, mVisible = 1 and mPivot = 9 (the rest 0), as #pragma implementation copies of ui/uithing.h. But adding that constructor makes cUIThing(cUIScreen*, cUIThing*) in ui/uithing stop matching (it would run it too), so it is left out for now. |
 | inline/rider_140738 | `__11cRiderState` | missing | equivalent | The constructor is now the implicit one: PatchRID and IntersectRIDList are tInvalidResourceID (whose constructor stores -1), which gives retail's array-constructor loop, and synthesizing it where cRider::cRider first needs it is why that calls it instead of inlining it (cRider::cRider matches). The objdiff build of inline/rider_140738 doesn't emit it because nothing in that unit uses the constructor. |
