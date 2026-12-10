@@ -431,9 +431,15 @@ void tUnknownMusicStream::func_002B2850(cMusicSys* sys)
 
 INCLUDE_ASM("sound/musicsys", __9cMusicSysiii14eSOUNDDEF_MODE);
 #ifdef SKIP_ASM
-// 97.94%, equivalent: register allocation only (see docs/problematic_functions.md).
+// 99.28%, equivalent: register allocation only (see docs/problematic_functions.md).
 // Reads the song list from data/config/music.inf: the GLOBAL section's BASEPATH, then one cSongConfiguration per
 // other section (up to 64), with its display title, artist and album, front-end flag and categories.
+// An inline test keeps the constructor from holding the constant 1 in a saved register.
+static inline bool func_unknownIsSame(int value, const int& other)
+{
+    return value == other;
+}
+
 cMusicSys::cMusicSys(int maxBanks, int numStreams, eSOUNDDEF_MODE mode)
     : cSoundSys(mode), cBankManager(maxBanks, mode), cStreamSys(maxBanks, numStreams, mode)
 {
@@ -497,7 +503,7 @@ cMusicSys::cMusicSys(int maxBanks, int numStreams, eSOUNDDEF_MODE mode)
                 parser.AssignString("ALBUM", mDisplaySongAlbum[mNumSongs]);
             } else if (strcasecmp(key, "ADDTOFE") == 0) {
                 parser.AssignInt("ADDTOFE", &addToFE);
-                if (addToFE == 1) {
+                if (func_unknownIsSame(addToFE, 1)) {
                     mNumFESongs++;
                 }
             } else if (strcasecmp(key, "CATEGORY") == 0) {
