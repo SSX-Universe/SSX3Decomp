@@ -5,6 +5,7 @@
 #pragma interface
 
 #include "common.h"
+#include "_Unknown/cVisualEffect.h"
 #include "object/objnode.h"
 #include "object/instancenode.h"
 #include "wscript/wscriptnulltype.h"
@@ -18,7 +19,7 @@ struct tInstanceRecord;
 struct tMaterialBlockRecord;
 
 // The debug switches for flags. Only what decompiled code uses is declared.
-class cFlags {
+class cFlags : public cVisualEffect {
 public:
     static int& EnableRender() { return m_EnableRender; }
     static int EnableUpdate() { return m_EnableUpdate; }

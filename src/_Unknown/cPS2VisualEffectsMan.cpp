@@ -4,6 +4,24 @@
 #include "main/ssxapp.h"
 #include "main/game.h"
 #include "render/graphicsman.h"
+#include "render/rendertoggles.h"
+#include "render/visualeffectstest.h"
+#include "visualfx/lightglow.h"
+#include "render/plants.h"
+#include "render/depthfog.h"
+#include "render/heightfog.h"
+#include "render/detailsystem.h"
+#include "render/screentint.h"
+#include "render/shadow.h"
+#include "render/snowsurface.h"
+#include "visualfx/boardtrailfx.h"
+#include "object/flagnode.h"
+#include "render/powerupfxtoggles.h"
+#include "render/snowfalltoggles.h"
+#include "visualfx/splashfx.h"
+#include "render/tube.h"
+#include "visualfx/avalanche.h"
+#include "bx/memman.h"
 
 #ifndef SKIP_ASM
 // This unit's .sdata string literals, for its functions linked from asm.
@@ -16,29 +34,52 @@ int D_004A3BA8[2] = {6, 7};
 #endif
 
 INCLUDE_ASM("_Unknown/cPS2VisualEffectsMan", __20cPS2VisualEffectsMan);
+#ifdef SKIP_ASM
+// Makes every effect, tagged with its member name.
+cPS2VisualEffectsMan::cPS2VisualEffectsMan()
+{
+    m_RenderToggles = new ("RenderToggles", 0, 0) cRenderToggles;
+    m_VisualEffectsTest = new ("VisualEffectsTest", 0, 0) cVisualEffectsTest;
+    m_LightGlow = new ("LightGlow", 0, 0) cLightGlow;
+    m_Plants = new ("Plants", 0, 0) cPlants;
+    m_DepthFog = new ("DepthFog", 0, 0) cDepthFog;
+    m_HeightFog = new ("HeightFog", 0, 0) cHeightFog;
+    m_DetailSystem = new ("DetailSystem", 0, 0) cDetailSystem;
+    m_ScreenTint = new ("ScreenTint", 0, 0) cScreenTint;
+    m_Shadow = new ("Shadow", 0, 0) cShadow;
+    m_SnowSurface = new ("SnowSurface", 0, 0) cSnowSurface;
+    m_BoardTrail = new ("BoardTrail", 0, 0) cBoardTrail;
+    m_Flags = new ("Flags", 0, 0) cFlags;
+    m_PowerUpFXToggles = new ("PowerUpFXToggles", 0, 0) cPowerUpFXToggles;
+    m_SnowfallToggles = new ("SnowfallToggles", 0, 0) cSnowfallToggles;
+    m_SplashToggles = new ("SplashToggles", 0, 0) cSplashToggles;
+    m_Tube = new ("Tube", 0, 0) cTube;
+    m_PathArrow = new ("PathArrow", 0, 0) cPathArrow;
+}
+#endif
 
 INCLUDE_ASM("_Unknown/cPS2VisualEffectsMan", _$_20cPS2VisualEffectsMan);
 #ifdef SKIP_ASM
 // Deletes every effect through cVisualEffect's virtual destructor, in member order.
 cPS2VisualEffectsMan::~cPS2VisualEffectsMan()
 {
-    delete reinterpret_cast<cVisualEffect*>(m_RenderToggles);
-    delete reinterpret_cast<cVisualEffect*>(m_VisualEffectsTest);
-    delete reinterpret_cast<cVisualEffect*>(m_LightGlow);
-    delete reinterpret_cast<cVisualEffect*>(m_Plants);
-    delete reinterpret_cast<cVisualEffect*>(m_DepthFog);
-    delete reinterpret_cast<cVisualEffect*>(m_HeightFog);
-    delete reinterpret_cast<cVisualEffect*>(m_DetailSystem);
-    delete reinterpret_cast<cVisualEffect*>(m_ScreenTint);
-    delete reinterpret_cast<cVisualEffect*>(m_Shadow);
-    delete reinterpret_cast<cVisualEffect*>(m_SnowSurface);
-    delete reinterpret_cast<cVisualEffect*>(m_BoardTrail);
-    delete reinterpret_cast<cVisualEffect*>(m_Flags);
-    delete reinterpret_cast<cVisualEffect*>(m_PowerUpFXToggles);
-    delete reinterpret_cast<cVisualEffect*>(m_SnowfallToggles);
-    delete reinterpret_cast<cVisualEffect*>(m_SplashToggles);
-    delete reinterpret_cast<cVisualEffect*>(m_Tube);
-    delete reinterpret_cast<cVisualEffect*>(m_PathArrow);
+    delete m_RenderToggles;
+    delete m_VisualEffectsTest;
+    delete m_LightGlow;
+    delete m_Plants;
+    delete m_DepthFog;
+    delete m_HeightFog;
+    delete m_DetailSystem;
+    delete m_ScreenTint;
+    delete m_Shadow;
+    delete m_SnowSurface;
+    delete m_BoardTrail;
+    delete m_Flags;
+    delete m_PowerUpFXToggles;
+    delete m_SnowfallToggles;
+    delete m_SplashToggles;
+    delete m_Tube;
+    delete m_PathArrow;
 }
 #endif
 
@@ -48,23 +89,23 @@ INCLUDE_ASM("_Unknown/cPS2VisualEffectsMan", update__20cPS2VisualEffectsMan);
 void cPS2VisualEffectsMan::update()
 {
     static const int viewRenderStates[2] = {6, 7};
-    reinterpret_cast<cVisualEffect*>(m_RenderToggles)->update();
-    reinterpret_cast<cVisualEffect*>(m_VisualEffectsTest)->update();
-    reinterpret_cast<cVisualEffect*>(m_LightGlow)->update();
-    reinterpret_cast<cVisualEffect*>(m_Plants)->update();
-    reinterpret_cast<cVisualEffect*>(m_DepthFog)->update();
-    reinterpret_cast<cVisualEffect*>(m_HeightFog)->update();
-    reinterpret_cast<cVisualEffect*>(m_DetailSystem)->update();
-    reinterpret_cast<cVisualEffect*>(m_ScreenTint)->update();
-    reinterpret_cast<cVisualEffect*>(m_Shadow)->update();
-    reinterpret_cast<cVisualEffect*>(m_SnowSurface)->update();
-    reinterpret_cast<cVisualEffect*>(m_BoardTrail)->update();
-    reinterpret_cast<cVisualEffect*>(m_Flags)->update();
-    reinterpret_cast<cVisualEffect*>(m_PowerUpFXToggles)->update();
-    reinterpret_cast<cVisualEffect*>(m_SnowfallToggles)->update();
-    reinterpret_cast<cVisualEffect*>(m_SplashToggles)->update();
-    reinterpret_cast<cVisualEffect*>(m_Tube)->update();
-    reinterpret_cast<cVisualEffect*>(m_PathArrow)->update();
+    m_RenderToggles->update();
+    m_VisualEffectsTest->update();
+    m_LightGlow->update();
+    m_Plants->update();
+    m_DepthFog->update();
+    m_HeightFog->update();
+    m_DetailSystem->update();
+    m_ScreenTint->update();
+    m_Shadow->update();
+    m_SnowSurface->update();
+    m_BoardTrail->update();
+    m_Flags->update();
+    m_PowerUpFXToggles->update();
+    m_SnowfallToggles->update();
+    m_SplashToggles->update();
+    m_Tube->update();
+    m_PathArrow->update();
     for (int i = 0; i < static_cast<int>(SSXApp->getGame()->ViewMan->getNumView()); i++) {
         commonUpdate(static_cast<eRenderStateQueryId>(viewRenderStates[i]));
         cGraphicsMan::getGraphicsMan()->UpdateFullScreenEffects(i);
@@ -77,22 +118,22 @@ INCLUDE_ASM("_Unknown/cPS2VisualEffectsMan", render__20cPS2VisualEffectsMan);
 // Renders every effect, in member order (they all share cVisualEffect's virtual interface).
 void cPS2VisualEffectsMan::render()
 {
-    reinterpret_cast<cVisualEffect*>(m_RenderToggles)->render();
-    reinterpret_cast<cVisualEffect*>(m_VisualEffectsTest)->render();
-    reinterpret_cast<cVisualEffect*>(m_LightGlow)->render();
-    reinterpret_cast<cVisualEffect*>(m_Plants)->render();
-    reinterpret_cast<cVisualEffect*>(m_DepthFog)->render();
-    reinterpret_cast<cVisualEffect*>(m_HeightFog)->render();
-    reinterpret_cast<cVisualEffect*>(m_DetailSystem)->render();
-    reinterpret_cast<cVisualEffect*>(m_ScreenTint)->render();
-    reinterpret_cast<cVisualEffect*>(m_Shadow)->render();
-    reinterpret_cast<cVisualEffect*>(m_SnowSurface)->render();
-    reinterpret_cast<cVisualEffect*>(m_BoardTrail)->render();
-    reinterpret_cast<cVisualEffect*>(m_Flags)->render();
-    reinterpret_cast<cVisualEffect*>(m_PowerUpFXToggles)->render();
-    reinterpret_cast<cVisualEffect*>(m_SnowfallToggles)->render();
-    reinterpret_cast<cVisualEffect*>(m_SplashToggles)->render();
-    reinterpret_cast<cVisualEffect*>(m_Tube)->render();
-    reinterpret_cast<cVisualEffect*>(m_PathArrow)->render();
+    m_RenderToggles->render();
+    m_VisualEffectsTest->render();
+    m_LightGlow->render();
+    m_Plants->render();
+    m_DepthFog->render();
+    m_HeightFog->render();
+    m_DetailSystem->render();
+    m_ScreenTint->render();
+    m_Shadow->render();
+    m_SnowSurface->render();
+    m_BoardTrail->render();
+    m_Flags->render();
+    m_PowerUpFXToggles->render();
+    m_SnowfallToggles->render();
+    m_SplashToggles->render();
+    m_Tube->render();
+    m_PathArrow->render();
 }
 #endif
