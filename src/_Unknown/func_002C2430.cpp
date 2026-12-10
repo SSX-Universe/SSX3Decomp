@@ -9,11 +9,10 @@ INCLUDE_ASM("_Unknown/func_002C2430", func_002C2430__Fs);
 // none (DevvyDont's convertShiftJisCharToAscii, structure only). Lead 0x81 looks the trail byte up in the
 // punctuation table; lead 0x82 covers digits (trail 0x4F-0x58), upper case (0x60-0x79) and lower case (0x81-0x9A)
 // through the range table (a trail byte outside all three is mapped with the digits' entry).
-// Takes the unextended 16 bits, so it is defined as an unsigned int under the symbol the caller's short declaration
-// mangles to.
-unsigned char func_002C2430(unsigned int code) __asm__("func_002C2430__Fs");
-unsigned char func_002C2430(unsigned int code)
+// Takes the 16 bits unextended (the short is only a calling-convention type: the caller passes the halfword as is).
+unsigned char func_002C2430(short character)
 {
+    unsigned int code = static_cast<unsigned short>(character);
     unsigned int trail = (code >> 8) & 0xFF;
     int i = 0;
     unsigned char* ascii = &D_004A3890[1];

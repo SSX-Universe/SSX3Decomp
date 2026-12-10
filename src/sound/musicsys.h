@@ -19,6 +19,11 @@ class cMusicSys;
 int* func_002ADFB0(int index);
 extern int* D_004D3E98[];
 
+// Removes an owner's music bank (unnamed; _Unknown/func_002AE328). It is a C function: a .c unit calls it too.
+extern "C" {
+int func_002AE328(int owner, int id);
+}
+
 // One song's configuration (name from the July 17 prototype's _vt$18cSongConfiguration; mSongConfigurations
 // there). Size 0xAC. Only the members used by decompiled code are declared. mNumBankData is named by a July 17
 // assert; the other member names are descriptive, taken from the music.inf key each one is read from.
