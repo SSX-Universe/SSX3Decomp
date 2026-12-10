@@ -29,6 +29,12 @@
 #include "wscript/wscriptman.h"
 #include "ai/ridermetrix.h"
 #include "fe/textpictline.h"
+#include "fe/festatecharequip.h"
+#include "ai/trickname.h"
+#include "ai/computer.h"
+#include "be/beintcharacter.h"
+#include "network/gamecomm.h"
+#include "replay/replay.h"
 #include <stdio.h>
 
 INCLUDE_ASM("_Unknown/cOVStateHUD1P", __13cOVStateHUD1PP9cUIEnginei);
@@ -886,7 +892,1290 @@ int cOVStateHUD1P::handleEvent(int event, void* data)
 }
 #endif
 
+// NON_MATCHING: 83.67%, a rough port; see docs/problematic_functions.md.
 INCLUDE_ASM("_Unknown/cOVStateHUD1P", onRender2D__13cOVStateHUD1P);
+#ifdef SKIP_ASM
+// The text the HUD draws (unnamed .rodata and .sdata strings).
+extern char D_0046EB50[]; // "GOAL: %d"
+extern char D_0046EB60[]; // "OPPONENT"
+extern char D_0046EB70[]; // "%dX Combo"
+extern char D_0046EB80[]; // "LONG RAIL"
+extern char D_0046EB90[]; // "LONG PRESS"
+extern char D_0046EBA0[]; // "LONG PLANT"
+extern char D_0046EBB0[]; // "LONG GRAB"
+extern char D_0046EBC0[]; // "Collect +%s"
+extern char D_0046EBD0[]; // "RECOVERED!"
+extern char D_0046EBE0[]; // "Goal: %d"
+extern char D_0046EBF0[]; // "Count: %d / %d"
+extern char D_0046EC00[]; // "Height: %d.%02dm"
+extern char D_0046EC18[]; // "MISSION SUCCESS"
+extern char D_0046EC28[]; // "kT_OVRCMNResumingGame"
+extern char D_0046EC40[]; // "kT_OVRCMNTimeLeft"
+extern char D_0046EC58[]; // "kT_OVRCMNWaitPlayer"
+extern char D_004A2138[]; // "%d"
+extern char D_004A2280[]; // "ST"
+extern char D_004A2288[]; // "ND"
+extern char D_004A2290[]; // "RD"
+extern char D_004A2298[]; // "+%d"
+extern char D_004A22A0[]; // "%s"
+extern char D_004A22B0[]; // "%dX"
+extern char D_004A22C0[]; // "+%s"
+extern char D_004A22C8[]; // "Combo"
+extern char D_004A22D8[]; // "X%s"
+extern char D_004A22E0[]; // "BIG AIR"
+// Small .sdata constants: the combo count's scale (2.0, 2.4), its offset (0, -1) and the combo icons' gaps.
+extern const t2Vector D_004A22A4;
+extern const t2Vector D_004A22B4;
+extern const float D_004A22BC;
+extern const float D_004A22D0;
+// The HUD colours (runtime-initialised tARGB globals in .bss, not yet named).
+extern const tARGB D_004C84A8; // the boost gauges while the uber glow runs
+extern const tARGB D_004C84C8; // the boost gauge's three fill colours, low to high
+extern const tARGB D_004C84E8;
+extern const tARGB D_004C8508;
+extern const tARGB D_004C8528; // points and cash while they pop
+extern const tARGB D_004C8548; // repeated trick points while they pop
+extern const tARGB D_004C8608; // the trick multiplier while it pops
+extern const tARGB D_004C8628; // the slopestyle place line behind the player's score
+extern const tARGB D_004C8688; // the timer while the time alert flashes
+extern const tARGB D_004C8708; // the point challenge goal
+extern const tARGB D_004C8728; // the combo bonus potential while it pops
+extern const tARGB D_004C8748; // the bonus potential while it pops
+extern const tARGB D_004C8768; // the earned combo while it pops
+extern const tARGB D_004C8788; // the element 61 icon, and while Unknown164 is over 0.5
+extern const tARGB D_004C87A8;
+extern const tARGB D_004C87C8; // the box behind the message
+extern const tARGB D_004C87E8; // the time bonus
+extern const tARGB D_004C8888; // red, amber and green for the point and time differences
+extern const tARGB D_004C88A8;
+extern const tARGB D_004C88C8;
+extern const cOVStateHUD1P::tHUDDef D_004768B0[kHUD_Num]; // the one player HUD layout
+extern const cOVStateHUD1P::tHUDDef D_004773F0[kHUD_Num]; // the split screen HUD layout
+
+// A pop in size: 1 plus a sine wave of the given size that dies away as t goes from 0 to 1.
+static inline float popScale(float t, float amount)
+{
+    return cSinCosTable::gSinCosTable[static_cast<int>(t * 12.566371f * (256.0f / EA::Math::kPi)) & 0x1FF] * amount *
+               (1.0f - t * t) +
+           1.0f;
+}
+
+// Blends two colours by k.
+static inline void blendColour(tARGB& out, const tARGB& from, const tARGB& to, float k)
+{
+    out.A = from.A + (to.A - from.A) * k;
+    out.R = from.R + (to.R - from.R) * k;
+    out.G = from.G + (to.G - from.G) * k;
+    out.B = from.B + (to.B - from.B) * k;
+}
+
+// Draws the HUD (PSP name): the message boxes, then each local rider's HUD fx, gauges and mission lines, then the
+// countdown, network timers and clock.
+void cOVStateHUD1P::onRender2D()
+{
+    t2Vector one;
+    tARGB shadow;
+    shadow.A = 1.0f;
+    one.x = 1.0f;
+    one.y = 1.0f;
+    shadow.R = 0.0f;
+    shadow.G = 0.0f;
+    shadow.B = 0.0f;
+    if (D_004A4540) {
+        return;
+    }
+    cBEOptionInterface* option = static_cast<cBEOptionInterface*>(cBE::getBE()->getInterface(kInt_Option));
+    cGraphicsMan::TheGraphicsMan->PushDrawState();
+    cGraphicsMan::TheGraphicsMan->PushViewport();
+    cGraphicsMan::TheGraphicsMan->PushView();
+    *cGraphicsMan::TheGraphicsMan->CurrentDrawState() = sDrawState::s_defaultDrawState;
+    cGraphicsMan::TheGraphicsMan->SetPixelTest(2, 0, 0x14);
+    cGraphicsMan::TheGraphicsMan->SetBlendMode(5);
+    cGraphicsMan::TheGraphicsMan->SetView(t4Matrix::Identity);
+    cGraphicsMan::TheGraphicsMan->SetViewportWindow(0.0f, 0.0f, cGraphicsMan::TheGraphicsMan->GetScreenWidth(),
+                                                    cGraphicsMan::TheGraphicsMan->GetScreenHeight(), true);
+    cGraphicsMan::TheGraphicsMan->SetViewportOrthographic(0.0f, 0.0f, 640.0f, 480.0f, 0.0f, 1.0f, true, false);
+    unsigned int numViews = SSXApp->getGame()->getViewMan()->m_uiNumView;
+    const tHUDDef* defs;
+    const tBarConfig* uberBar;
+    const tBarConfig* wipeoutBar;
+    if (numViews == 1) {
+        uberBar = &Unknown53C[0];
+        defs = D_004768B0;
+        wipeoutBar = &mWipeoutMeterConfig1P;
+    } else {
+        uberBar = &Unknown53C[1];
+        defs = D_004773F0;
+        wipeoutBar = &mWipeoutMeterConfig2P;
+    }
+    if (mRenderFlags & 0x20000) {
+        tRect box;
+        renderMultiText(Unknown428, defs, kHUD_Message, mMessage, 0, &box);
+        box.H += 10.0f;
+        box.W += 10.0f;
+        box.Y -= 5.0f;
+        box.X -= 5.0f;
+        tARGB colour = D_004C87C8;
+        t2Vector pos(box.X, box.Y);
+        t2Vector size(box.W, box.H);
+        cGraphicsMan::TheGraphicsMan->SetDrawLayer(defs[kHUD_Message].layer - 1);
+        renderQuad(pos, size, one, colour);
+    }
+    if (mRenderFlags & 0x40000) {
+        renderMultiText(Unknown428, defs, kHUD_NetStatus, mNetStatusMessage, 0, 0);
+    }
+    if (!mHideHUDOV && (mRenderFlags & 0x10000) && mBigRadioAnimFrame > 0.0f) {
+        func_002204A0(defs, numViews == 1);
+    }
+    if (mNISSkipMessageFrame >= 0.0f) {
+        renderNISSkipMessage(defs, mNISSkipMessageFrame);
+    }
+    int hideAll = option->getOptions().iHUDDetail == 2;
+    if (mbHideHUD || mHideHUDOV || SSXApp->getGame()->getReplay()->isPlayback()) {
+        cGraphicsMan::TheGraphicsMan->PopDrawState();
+        cGraphicsMan::TheGraphicsMan->PopViewport();
+        cGraphicsMan::TheGraphicsMan->PopView();
+        return;
+    }
+
+    Unknown428->ShadowColor = shadow;
+    Unknown428->setShadowOffset(t2Vector(2.0f, 2.0f));
+    mpHUDFont->ShadowColor = shadow;
+    mpHUDFont->setShadowOffset(t2Vector(2.0f, 2.0f));
+    mpHUDFont->setScale(one);
+    for (signed char i = 0; i < 2; i++) {
+        tHUDRiderInfo* info = &mRiderInfo[i];
+        if (info->rider < 0) {
+            break;
+        }
+        signed char letter = 0;
+        cRider* rider = SSXApp->getGame()->getAI()->getRider(info->rider);
+        cRiderMetrix* metrix = rider->getMetrix();
+        if (rider->getViewIndex() >= static_cast<int>(numViews)) {
+            continue;
+        }
+        unsigned int flags = (mRenderFlags & ~info->renderFilterMask) | info->renderAddMask;
+        if (flags & 0x100000) {
+            if (info->renderCenterAreaDisplay == 2) {
+                renderFinishMessage(defs, info, i, true);
+            } else if (info->renderCenterAreaDisplay == 1) {
+                renderFinishMessage(defs, info, i, false);
+            }
+        }
+        float wipeFrame = -1.0f;
+        int recovered = 0;
+        float wipeFill = 0.0f;
+        cHUDFX* cashFx = metrix->getHUDfx(kHFX_CashOrPointsAdded);
+        float cashScale = 1.0f;
+        float cashT = -1.0f;
+        if (!cashFx->isFree()) {
+            cashT = cashFx->getAnimPercent();
+            cashScale = popScale(cashT, 0.2f);
+        }
+        float collectT = 1.0f;
+        const char* bonusLabel = 0;
+        if (hideAll) {
+            continue;
+        }
+        for (int j = 0; j < metrix->NumHUDfx; j++) {
+            cHUDFX* fx = metrix->getHUDfx(j);
+            const char* str = fx->DisplayStr;
+            int data = fx->Data;
+            float t = fx->getAnimPercent();
+            int extra = fx->AdditionalData;
+            switch (fx->ID) {
+            case kHFX_PotentialPower:
+                if (flags & 0x200000) {
+                    tARGB colour;
+                    if (info->uberGlowFrame >= 0.0f) {
+                        colour = D_004C84A8;
+                    } else {
+                        defs[7].getColour(colour);
+                    }
+                    func_0021D1A0(t, cashScale, 1.0f, defs, 7, 4, uberBar, colour, i, 0);
+                }
+                break;
+            case kHFX_CurrentPower:
+                if (flags & 0x200000) {
+                    tARGB colour;
+                    if (info->uberGlowFrame >= 0.0f) {
+                        colour = D_004C84A8;
+                    } else if (t <= 0.35004237f) {
+                        colour = D_004C84C8;
+                    } else if (t < 0.45003298f) {
+                        tARGB from = D_004C84C8;
+                        tARGB to = D_004C84E8;
+                        blendColour(colour, from, to, ((t - 0.40003768f) + 0.049995296f) * 10.000941f);
+                    } else if (t <= 0.74995935f) {
+                        colour = D_004C84E8;
+                    } else if (t < 0.84994996f) {
+                        tARGB from = D_004C84E8;
+                        tARGB to = D_004C8508;
+                        blendColour(colour, from, to, ((t - 0.79995465f) + 0.049995296f) * 10.000941f);
+                    } else {
+                        colour = D_004C8508;
+                    }
+                    func_0021D1A0(t, cashScale, 1.0f, defs, 6, 2, uberBar, colour, i, 0);
+                }
+                break;
+            case kHFX_TotalPoints:
+                if (flags & 0x402) {
+                    char buf[32];
+                    int points = fx->DisplayInt + info->pointOffset;
+                    if (flags & 0x400) {
+                        points = cWScriptMan::TheWScriptMan->MissionPoints;
+                    }
+                    sprintf(buf, D_004A2138, points);
+                    if (cashT < 0.0f) {
+                        renderText(mpHUDFont, defs, kHUD_TotalPts, buf, i, 0, 0);
+                    } else {
+                        t2Vector scale(cashScale, cashScale);
+                        tARGB colour = D_004C8528;
+                        renderText(mpHUDFont, defs, kHUD_TotalPts, buf, i, &scale, 0, &colour);
+                    }
+                    if (flags & 0x10) {
+                        const char* places[3] = {D_004A2280, D_004A2288, D_004A2290};
+                        const tHUDDef* def = &defs[23];
+                        t2Vector pos;
+                        t2Vector scale;
+                        tARGB colour;
+                        def->getPos(pos);
+                        def->getScale(scale);
+                        float lineHeight = mpHUDFont->getMaxCharHeight() * scale.y;
+                        def->getColour(colour);
+                        mpHUDFont->Color = colour;
+                        mpHUDFont->setScale(scale);
+                        float x = pos.x + scale.x * 66.997185f;
+                        float y = pos.y;
+                        for (int k = 0; k < 3; k++) {
+                            cGraphicsMan::TheGraphicsMan->SetDrawLayer(def->layer);
+                            mpHUDFont->text(x + mSlopeStylePlaceInfo[k].scoreOffsetX, y,
+                                            mSlopeStylePlaceInfo[k].scoreText);
+                            y += lineHeight;
+                        }
+                        t2Vector half(scale.x * 0.5f, scale.y * 0.5f);
+                        for (int k = 0; k < 3; k++) {
+                            char name[16];
+                            if (mSlopeStylePlaceInfo[k].aiIndex < 0) {
+                                cGraphicsMan::TheGraphicsMan->SetDrawLayer(def->layer);
+                                name[0] = k + '1';
+                                name[1] = 0;
+                                mpHUDFont->setScale(scale);
+                                mpHUDFont->text(pos.x, pos.y, name);
+                                float width = mpHUDFont->textExtent(mpHUDFont->Scale.x, mpHUDFont->Scale.y, name, 0,
+                                                                    false);
+                                mpHUDFont->setScale(half);
+                                mpHUDFont->text(pos.x + 1.0f + width, pos.y + 1.5995806f, places[k]);
+                            } else {
+                                cGraphicsMan::TheGraphicsMan->SetDrawLayer(def->layer);
+                                mpHUDFont->setScale(scale);
+                                cBECharacterInterface* character =
+                                    static_cast<cBECharacterInterface*>(cBE::getBE()->getInterface(kInt_Character));
+                                strcpy(name, character->getShortName(mSlopeStylePlaceInfo[k].aiIndex));
+                                name[3] = 0;
+                                mpHUDFont->text(pos.x, pos.y, name);
+                                t2Vector boxPos(pos.x, pos.y);
+                                t2Vector boxSize((x - pos.x) + mMaxScoreTextWidth, lineHeight);
+                                tARGB boxColour = D_004C8628;
+                                cGraphicsMan::TheGraphicsMan->SetDrawLayer(def->layer - 1);
+                                renderQuad(boxPos, boxSize, one, boxColour);
+                            }
+                            pos.y += lineHeight;
+                        }
+                    }
+                    if (flags & 0x20) {
+                        char goal[32];
+                        sprintf(goal, D_0046EB50, SSXApp->getGameManager()->uiPointTarget);
+                        float frame = info->pointChallengeSuccessAnimFrame;
+                        t2Vector* scaleMul = 0;
+                        t2Vector pop;
+                        if (frame > 0.0f) {
+                            scaleMul = &pop;
+                            pop.x = popScale(frame, 0.2f);
+                            pop.y = pop.x;
+                        }
+                        tARGB colour = D_004C8708;
+                        renderText(mpHUDFont, defs, 23, goal, i, scaleMul, 0, &colour);
+                    }
+                    if ((flags & 0x8000001) == 0x8000001) {
+                        cAI* ai = SSXApp->getGame()->getAI();
+                        cRiderHandler* handler;
+                        if (ai->NumberOfPlayersAllocated < 2) {
+                            handler = ai->Computers[0];
+                        } else {
+                            handler = ai->Players[1 - info->playerID];
+                        }
+                        cRider* opponent = handler;
+                        tARGB colour = D_004C88C8;
+                        int diff = opponent->getMetrix()->getTotals().TotalPoints -
+                                   rider->getMetrix()->getTotals().TotalPoints;
+                        if (diff < -5000) {
+                            colour = D_004C8888;
+                        } else if (diff < 1) {
+                            colour = D_004C88A8;
+                        }
+                        renderText(mpHUDFont, defs, kHUD_OppScorePointDiffTitle, D_0046EB60, i, 0, 0, &colour);
+                        char value[32];
+                        if (diff >= 0) {
+                            sprintf(value, D_004A2298, diff);
+                        } else {
+                            sprintf(value, D_004A2138, diff);
+                        }
+                        renderText(mpHUDFont, defs, kHUD_OppScorePointDiffValue, value, i, 0, 0);
+                    }
+                }
+                break;
+            case kHFX_BuildUber:
+                if (flags & 0x200000) {
+                    if (data != 0) {
+                        mpHUDFont->setShadowOffset(t2Vector(0.0f, 0.0f));
+                        signed char k = 0;
+                        if (k < data) {
+                            t2Vector bkgdScale = one;
+                            if (t >= 0.0f) {
+                                float lo = 0.0f;
+                                float hi = 0.11111111f;
+                                bool more;
+                                do {
+                                    int layer = 0;
+                                    if (t < hi && lo <= t) {
+                                        float grow = (hi - t) * 1.8001313f + 1.0f;
+                                        layer = 2;
+                                        bkgdScale.y *= grow;
+                                        bkgdScale.x *= grow;
+                                    }
+                                    t2Vector scale = bkgdScale;
+                                    letter = k + 1;
+                                    renderUberChar(defs, info, i, k, scale, bkgdScale, 2, layer);
+                                    k = letter;
+                                    if (k >= data) {
+                                        break;
+                                    }
+                                    bkgdScale = one;
+                                    more = hi <= t;
+                                    lo = hi;
+                                    hi += 0.11111111f;
+                                } while (more);
+                            }
+                        }
+                        mpHUDFont->setShadowOffset(t2Vector(2.0f, 2.0f));
+                    }
+                }
+                break;
+            case kHFX_TrickName:
+                if (flags & 0x4000) {
+                    renderMultiText(Unknown428, defs, 29, str, i, 0);
+                }
+                break;
+            case kHFX_StyleLabel:
+                if (numViews == 1 && (flags & 0x4000000)) {
+                    renderText(Unknown428, defs, kHUD_TrickStyle, str, i, 0, 0);
+                }
+                break;
+            case kHFX_CheckpointTime:
+            case kHFX_SplitTime:
+                if (flags & 4) {
+                    if (mEventStateHFX == 0x50) {
+                        float grow = 1.0f;
+                        if (t < 0.5f) {
+                            t += t;
+                            grow = popScale(t, 0.1f);
+                        }
+                        int elem = kHUD_TimeBonusText;
+                        tARGB colour = D_004C87E8;
+                        cTextureElement* texture = mpGenTexElem[7];
+                        int time = fx->DisplayInt;
+                        if (fx->ID == kHFX_SplitTime) {
+                            texture = mpGenTexElem[6];
+                            colour = D_004C88C8;
+                            elem = kHUD_CheckpointText;
+                            if (time < 0) {
+                                colour = D_004C8888;
+                            }
+                        }
+                        const tHUDDef* def = &defs[elem];
+                        t2Vector pos;
+                        t2Vector size;
+                        t2Vector scale;
+                        t2Vector at;
+                        tARGB elemColour;
+                        def->getPos(pos);
+                        def->getSize(size, texture);
+                        def->getScale(scale);
+                        scale.x *= grow;
+                        scale.y *= grow;
+                        size.x *= scale.x;
+                        size.y *= scale.y;
+                        calcElemPos(at, pos, size, one, def->pivotX, def->pivotY, i);
+                        def->getColour(elemColour);
+                        cGraphicsMan::TheGraphicsMan->SetDrawLayer(def->layer);
+                        renderBitmap(texture, at, size, one, elemColour);
+                        int sign = 4;
+                        if (time < 0) {
+                            time = -time;
+                            sign = 2;
+                        }
+                        at.x += size.x * 0.5f;
+                        at.y += size.y;
+                        scale.x *= 1.0001246f;
+                        scale.y *= 1.0001246f;
+                        renderTime(time / 3600, time % 3600 / 60, time % 3600 % 60, 0, sign, at, scale, colour, 0, -1,
+                                   0);
+                    }
+                }
+                break;
+            case kHFX_SplitPoints:
+                if (flags & 2) {
+                    if (mEventStateHFX != 0x50) {
+                        break;
+                    }
+                    float grow = 1.0f;
+                    if (t < 0.5f) {
+                        t += t;
+                        grow = popScale(t, 0.1f);
+                    }
+                    const tHUDDef* def = &defs[kHUD_CheckpointText];
+                    t2Vector pos;
+                    t2Vector size;
+                    t2Vector scale;
+                    t2Vector at;
+                    tARGB elemColour;
+                    def->getPos(pos);
+                    def->getSize(size, mpGenTexElem[6]);
+                    def->getScale(scale);
+                    scale.x *= grow;
+                    scale.y *= grow;
+                    size.x *= scale.x;
+                    size.y *= scale.y;
+                    calcElemPos(at, pos, size, one, def->pivotX, def->pivotY, i);
+                    def->getColour(elemColour);
+                    cGraphicsMan::TheGraphicsMan->SetDrawLayer(def->layer);
+                    renderBitmap(mpGenTexElem[6], at, size, one, elemColour);
+                    at.x += size.x * 0.5f;
+                    at.y += size.y;
+                    scale.x *= 1.0001246f;
+                    scale.y *= 1.0001246f;
+                    int points = fx->DisplayInt;
+                    tARGB colour = D_004C88C8;
+                    char buf[16];
+                    if (points < 0) {
+                        sprintf(buf, D_004A2138, points);
+                    } else {
+                        colour = D_004C8888;
+                        sprintf(buf, D_004A2298, points);
+                    }
+                    mpHUDFont->setScale(scale);
+                    mpHUDFont->Color = colour;
+                    mpHUDFont->centertext(at.x, at.y, buf);
+                    mpHUDFont->setScale(one);
+                }
+                break;
+            case kHFX_Frag:
+                if (flags & 0x100000) {
+                    if (info->renderCenterAreaDisplay == 6) {
+                        const tHUDDef* def = &defs[kHUD_Frag];
+                        t2Vector pos;
+                        t2Vector size;
+                        t2Vector scale;
+                        t2Vector at;
+                        tARGB colour;
+                        def->getPos(pos);
+                        def->getSize(size, mpGenTexElem[1]);
+                        def->getScale(scale);
+                        calcElemPos(at, pos, size, scale, def->pivotX, def->pivotY, i);
+                        def->getColour(colour);
+                        cGraphicsMan::TheGraphicsMan->SetDrawLayer(def->layer);
+                        renderBitmap(mpGenTexElem[1], at, size, scale, colour);
+                    }
+                }
+                break;
+            case kHFX_WrongWay:
+                if (flags & 0x100000) {
+                    if (info->renderCenterAreaDisplay == 4) {
+                        const tHUDDef* def = &defs[kHUD_WrongWay];
+                        t2Vector pos;
+                        t2Vector size;
+                        t2Vector scale;
+                        t2Vector at;
+                        tARGB colour;
+                        def->getPos(pos);
+                        def->getSize(size, mpGenTexElem[25]);
+                        def->getScale(scale);
+                        calcElemPos(at, pos, size, scale, def->pivotX, def->pivotY, i);
+                        def->getColour(colour);
+                        cGraphicsMan::TheGraphicsMan->SetDrawLayer(def->layer);
+                        renderBitmap(mpGenTexElem[25], at, size, scale, colour);
+                    }
+                }
+                break;
+            case kHFX_EarnMonsterTrick:
+                if (flags & 0x100000) {
+                    if (info->renderCenterAreaDisplay == 5) {
+                        const tHUDDef* def = &defs[kHUD_MonsterTrick];
+                        t2Vector pos;
+                        t2Vector size;
+                        t2Vector scale;
+                        t2Vector at;
+                        tARGB colour;
+                        def->getPos(pos);
+                        def->getSize(size, mpGenTexElem[24]);
+                        def->getScale(scale);
+                        calcElemPos(at, pos, size, scale, def->pivotX, def->pivotY, i);
+                        def->getColour(colour);
+                        cGraphicsMan::TheGraphicsMan->SetDrawLayer(def->layer);
+                        renderBitmap(mpGenTexElem[24], at, size, scale, colour);
+                    }
+                }
+                break;
+            case kHFX_EarnPoints:
+            case kHFX_EarnRepeatPoints:
+                if (flags & 0x4000000) {
+                    if (!(flags & 0x200)) {
+                        bool settled = t >= 0.20715196f;
+                        bool repeat = fx->ID == kHFX_EarnRepeatPoints;
+                        mpHUDFont->setShadowOffset(t2Vector(0.0f, 0.0f));
+                        int elem = kHUD_EarnPts;
+                        float grow = 1.0f;
+                        tRect rect;
+                        tARGB colour;
+                        t2Vector scale;
+                        if (repeat) {
+                            elem = kHUD_EarnRepPts;
+                        }
+                        if (settled) {
+                            renderText(mpHUDFont, defs, elem, kHUD_TotalPts, t, str, i, 0, 0, 0, &rect, 127, 127);
+                        } else {
+                            float u = t * 4.827374f;
+                            colour = D_004C8528;
+                            grow = popScale(u, 0.2f);
+                            if (repeat) {
+                                colour = D_004C8548;
+                            }
+                            scale.x = grow;
+                            scale.y = grow;
+                            renderText(mpHUDFont, defs, elem, kHUD_TotalPts, t, str, i, &scale, 0, &colour, &rect, 127,
+                                       127);
+                        }
+                        float alpha = 1.0f;
+                        t2Vector scaleMul(grow, grow);
+                        if (t > 1.0f) {
+                            alpha = 0.0f;
+                        } else if (t > 0.0f) {
+                            alpha -= t;
+                        }
+                        t2Vector centre(rect.X + rect.W * 0.5f, rect.Y + rect.H * 0.5f);
+                        func_0021F338(defs, data, i, &centre, &scaleMul, alpha);
+                        mpHUDFont->setShadowOffset(t2Vector(2.0f, 2.0f));
+                    }
+                }
+                break;
+            case kHFX_EarnComboPoints:
+                if (flags & 0x4000000) {
+                    if (!(flags & 0x200)) {
+                        mpHUDFont->setShadowOffset(t2Vector(0.0f, 0.0f));
+                        tARGB colour;
+                        defs[kHUD_EarnCombo].getColour(colour);
+                        float grow = 1.0f;
+                        if (t < 0.3f) {
+                            float u = t * 3.3333333f;
+                            colour = D_004C8768;
+                            grow = popScale(u, 0.2f);
+                        }
+                        t2Vector scale(grow, grow);
+                        char buf[32];
+                        sprintf(buf, D_004A22A0, str);
+                        tRect rect;
+                        renderText(mpHUDFont, defs, kHUD_EarnCombo, kHUD_TotalPts, t, buf, i, &scale, 0, &colour,
+                                   &rect, 127, 127);
+                        if (t < 0.6f) {
+                            if (t > 0.3f) {
+                                colour.A *= 1.0f - (t - 0.3f) * 3.3333333f;
+                            }
+                            t2Vector offset(0.0f, -rect.H);
+                            char combo[32];
+                            sprintf(combo, D_0046EB70, data);
+                            renderText(mpHUDFont, defs, kHUD_EarnCombo, combo, i, &scale, &offset, &colour, &rect);
+                        }
+                        mpHUDFont->setShadowOffset(t2Vector(2.0f, 2.0f));
+                    }
+                }
+                break;
+            case kHFX_EarnComboCash:
+                if (flags & 0x4000000) {
+                    if (flags & 0x200) {
+                        mpHUDFont->setShadowOffset(t2Vector(0.0f, 0.0f));
+                        tARGB colour;
+                        defs[kHUD_EarnCombo].getColour(colour);
+                        float grow = 1.0f;
+                        if (t < 0.3f) {
+                            float u = t * 3.3333333f;
+                            colour = D_004C8768;
+                            grow = popScale(u, 0.2f);
+                        }
+                        t2Vector scale(grow, grow);
+                        tRect rect;
+                        renderText(mpHUDFont, defs, kHUD_EarnCombo, kHUD_TotalPts, t, getDollarString(fx->DisplayInt),
+                                   i, &scale, 0, &colour, &rect, 127, 127);
+                        if (t < 0.6f) {
+                            if (t > 0.3f) {
+                                colour.A *= 1.0f - (t - 0.3f) * 3.3333333f;
+                            }
+                            t2Vector offset(0.0f, -rect.H);
+                            char combo[32];
+                            sprintf(combo, D_0046EB70, data);
+                            renderText(mpHUDFont, defs, kHUD_EarnCombo, combo, i, &scale, &offset, &colour, &rect);
+                        }
+                        mpHUDFont->setShadowOffset(t2Vector(2.0f, 2.0f));
+                    }
+                }
+                break;
+            case kHFX_PotentialComboPoints:
+                if (flags & 0x4000000) {
+                    float grow = 1.0f;
+                    tARGB colour = D_004C8728;
+                    const tARGB* colourPtr = 0;
+                    float u = fx->getAnimPercent();
+                    if (u < grow) {
+                        colourPtr = &colour;
+                        grow = popScale(u, 0.2f);
+                    }
+                    t2Vector scale(grow, grow);
+                    t2Vector countScale(D_004A22A4.x * grow, D_004A22A4.y * grow);
+                    int reflect = i | 2;
+                    tRect rect;
+                    t2Vector offset;
+                    int alignX = 0;
+                    if (data >= 2) {
+                        char count[16];
+                        sprintf(count, D_004A22B0, data);
+                        offset = D_004A22B4;
+                        renderText(mpHUDFont, defs, 13, count, reflect, &countScale, &offset,
+                                   colourPtr, &rect, 1, 0);
+                        alignX = -1;
+                        t2Vector size(rect.H, rect.H);
+                        t2Vector iconScale(1.0f, 1.0f);
+                        const tHUDDef* def = &defs[13];
+                        t2Vector pos;
+                        tARGB iconColour;
+                        def->getPos(pos);
+                        def->getColour(iconColour);
+                        offset.x += D_004A22BC - rect.W;
+                        offset.y = 0.0f;
+                        if (i) {
+                            pos.x = 640.0f - pos.x;
+                        }
+                        pos.x += offset.x;
+                        t2Vector at;
+                        calcElemPos(at, pos, size, iconScale, 1, 0, 0);
+                        cGraphicsMan::TheGraphicsMan->SetDrawLayer(def->layer);
+                        renderBitmap(mpGenTexElem[9], at, size, iconScale, iconColour);
+                        cGraphicsMan::TheGraphicsMan->SetDrawLayer(def->layer + 1);
+                        cTextureElement* texture;
+                        switch (extra) {
+                        case 1:
+                            texture = mpGenTexElem[12];
+                            break;
+                        case 0:
+                            texture = mpGenTexElem[13];
+                            break;
+                        case 2:
+                            texture = mpGenTexElem[11];
+                            break;
+                        case 3:
+                            texture = mpGenTexElem[10];
+                            break;
+                        default:
+                            goto noIcon;
+                        }
+                        renderBitmap(texture, at, size, iconScale, iconColour);
+                    noIcon:;
+                    }
+                    char buf[32];
+                    sprintf(buf, D_004A22C0, str);
+                    renderText(mpHUDFont, defs, 13, buf, static_cast<signed char>(reflect),
+                               &scale, 0, colourPtr, &rect, alignX, -1);
+                    offset.y = -rect.H;
+                    offset.x = 0.0f;
+                    renderText(mpHUDFont, defs, 13, D_004A22C8, static_cast<signed char>(reflect),
+                               &scale, &offset, colourPtr, &rect, alignX, -1);
+                    if (data == 1) {
+                        t2Vector size(rect.H * 2.4f, rect.H * 2.4f);
+                        t2Vector iconScale(1.0f, 1.0f);
+                        const tHUDDef* def = &defs[13];
+                        t2Vector pos;
+                        tARGB iconColour;
+                        def->getPos(pos);
+                        def->getColour(iconColour);
+                        offset.x += D_004A22D0 - rect.W * 0.5f;
+                        offset.y = 0.0f;
+                        if (i) {
+                            pos.x = 640.0f - pos.x;
+                        }
+                        pos.x += offset.x;
+                        t2Vector at;
+                        calcElemPos(at, pos, size, iconScale, 1, 0, 0);
+                        cGraphicsMan::TheGraphicsMan->SetDrawLayer(def->layer);
+                        renderBitmap(mpGenTexElem[9], at, size, iconScale, iconColour);
+                        cGraphicsMan::TheGraphicsMan->SetDrawLayer(def->layer + 1);
+                        cTextureElement* texture;
+                        if (extra == data) {
+                            texture = mpGenTexElem[12];
+                        } else if (extra == 0) {
+                            texture = mpGenTexElem[13];
+                        } else if (extra == 2) {
+                            texture = mpGenTexElem[11];
+                        } else if (extra == 3) {
+                            texture = mpGenTexElem[10];
+                        } else {
+                            break;
+                        }
+                        renderBitmap(texture, at, size, iconScale, iconColour);
+                    }
+                }
+                break;
+            case kHFX_PotentialBonusPoints:
+                if (flags & 0x4000000) {
+                    float grow = 1.0f;
+                    tARGB colour = D_004C8748;
+                    const tARGB* colourPtr = 0;
+                    float u = fx->getAnimPercent();
+                    if (u < grow) {
+                        colourPtr = &colour;
+                        grow = popScale(u, 0.2f);
+                    }
+                    const tHUDDef* def = &defs[kHUD_BonusPotentialDesc];
+                    t2Vector scale(grow, grow);
+                    char buf[32];
+                    sprintf(buf, D_004A22C0, str);
+                    renderText(mpHUDFont, defs, kHUD_BonusPotential, buf, i, &scale, 0, colourPtr);
+                    cTextureElement* texture = mpGenTexElem[23];
+                    t2Vector pos;
+                    t2Vector size;
+                    t2Vector elemScale;
+                    t2Vector at;
+                    tARGB elemColour;
+                    def->getPos(pos);
+                    def->getSize(size, texture);
+                    def->getScale(elemScale);
+                    size.x = size.x * elemScale.x * grow;
+                    size.y = size.y * elemScale.y * grow;
+                    elemScale.x *= grow;
+                    elemScale.y *= grow;
+                    calcElemPos(at, pos, size, one, def->pivotX, def->pivotY, i);
+                    if (colourPtr == 0) {
+                        def->getColour(elemColour);
+                    } else {
+                        elemColour = *colourPtr;
+                    }
+                    cGraphicsMan::TheGraphicsMan->SetDrawLayer(def->layer);
+                    renderBitmap(texture, at, size, one, elemColour);
+                }
+                break;
+            case kHFX_LosePoints:
+            case kHFX_LoseComboBonusPoints:
+            case kHFX_LoseBonusPoints:
+                if (flags & 0x4000000) {
+                    int elem = kHUD_LosePts0;
+                    if (fx->ID == kHFX_LoseComboBonusPoints) {
+                        elem = 13;
+                    } else if (fx->ID == kHFX_LoseBonusPoints) {
+                        elem = kHUD_BonusPotential;
+                    }
+                    mpHUDFont->setShadowOffset(t2Vector(0.0f, 0.0f));
+                    const tHUDDef* from = &defs[elem];
+                    const tHUDDef* to = &defs[kHUD_LosePts1];
+                    float t2 = t * t;
+                    t2Vector fromPos;
+                    t2Vector toPos;
+                    from->getPos(fromPos);
+                    to->getPos(toPos);
+                    float width = mpHUDFont->textExtent(mpHUDFont->Scale.x, mpHUDFont->Scale.y, str, 0, false);
+                    t2Vector size(width, 0.0f);
+                    t2Vector fromAt;
+                    t2Vector toAt;
+                    calcElemPos(fromAt, fromPos, size, one, from->pivotX, from->pivotY, i);
+                    calcElemPos(toAt, toPos, size, one, to->pivotX, to->pivotY, i);
+                    t2Vector move(toAt.x - fromAt.x, toAt.y - fromAt.y);
+                    t2Vector at(move.x * t2 + fromAt.x, move.y * t2 + fromAt.y);
+                    t4Vector fromColour;
+                    t4Vector toColour;
+                    from->getColour(fromColour);
+                    to->getColour(toColour);
+                    t4Vector colour = (toColour - fromColour) * t + fromColour;
+                    mpHUDFont->Color = tARGB(colour.w, colour.x, colour.y, colour.z);
+                    t2Vector fromScale;
+                    t2Vector toScale;
+                    from->getScale(fromScale);
+                    to->getScale(toScale);
+                    t2Vector scale((toScale.x - fromScale.x) * t + fromScale.x,
+                                   (toScale.y - fromScale.y) * t + fromScale.y);
+                    mpHUDFont->setScale(scale);
+                    cGraphicsMan::TheGraphicsMan->SetDrawLayer(from->layer);
+                    renderExplodeText(str, t, mpHUDFont, at.x, at.y);
+                    mpHUDFont->setShadowOffset(t2Vector(2.0f, 2.0f));
+                }
+                break;
+            case kHFX_PotentialPoints:
+                if (flags & 0x4000000) {
+                    t2Vector scale(1.0f, 1.0f);
+                    float frame = info->potentialTrickLevelChangeAnimFrame;
+                    if (frame >= 0.0f) {
+                        float grow = popScale(frame, 0.2f);
+                        scale.x = grow;
+                        scale.y = grow;
+                    }
+                    renderText(mpHUDFont, defs, kHUD_PotentialPts, str, i, 0, 0);
+                    func_0021F338(defs, data, i, 0, &scale, 1.0f);
+                }
+                break;
+            case kHFX_TrickMultiplier:
+                if (flags & 0x4000000) {
+                    char buf[32];
+                    sprintf(buf, D_004A22D8, str);
+                    if (t >= 1.0f) {
+                        renderText(mpHUDFont, defs, kHUD_TrickMultiplier, buf, i, 0, 0);
+                    } else {
+                        tARGB colour = D_004C8608;
+                        float grow = popScale(t, 0.15f);
+                        t2Vector scale(grow, grow);
+                        renderText(mpHUDFont, defs, kHUD_TrickMultiplier, buf, i, &scale, 0, &colour);
+                    }
+                }
+                break;
+            case kHFX_EarnAirTimePoints:
+                bonusLabel = D_004A22E0;
+                break;
+            case kHFX_EarnLongRailPoints:
+                bonusLabel = D_0046EB80;
+                break;
+            case kHFX_EarnLongPressPoints:
+                bonusLabel = D_0046EB90;
+                break;
+            case kHFX_EarnLongHandplantPoints:
+                bonusLabel = D_0046EBA0;
+                break;
+            case kHFX_EarnLongGrabPoints:
+                bonusLabel = D_0046EBB0;
+                break;
+            case kHFX_EarnCollectible:
+                collectT = t;
+                if (flags & 0x100000) {
+                    if (info->renderCenterAreaDisplay == 3) {
+                        char buf[32];
+                        sprintf(buf, D_0046EBC0, getDollarString(fx->DisplayInt));
+                        renderText(mpHUDFont, defs, kHUD_EarnCollectible, buf, i, 0, 0);
+                    }
+                }
+                break;
+            case kHFX_AirUber:
+                if (flags & 0x200000) {
+                    if (info->uberSpinFrame >= 0.0f) {
+                        signed char k = letter;
+                        mpHUDFont->setShadowOffset(t2Vector(0.0f, 0.0f));
+                        int end = letter + data;
+                        t2Vector bkgdScale(one.x * ((info->uberSpinFrame - 0.5f) + (info->uberSpinFrame - 0.5f)),
+                                           one.y);
+                        for (; k < end; k++) {
+                            t2Vector scale = one;
+                            renderUberChar(defs, info, i, k, scale, bkgdScale, 1, 0);
+                        }
+                        mpHUDFont->setShadowOffset(t2Vector(2.0f, 2.0f));
+                        letter = end;
+                    }
+                }
+                break;
+            case kHFX_EarnWipeoutRecover:
+                renderText(Unknown428, defs, kHUD_WipeOutRecoverMsg, D_0046EBD0, i, 0, 0);
+                recovered = 1;
+                wipeFrame = t;
+                wipeFill = 1.0f;
+                break;
+            case kHFX_WipeoutRecover:
+                if (wipeFrame < 0.0f) {
+                    wipeFrame = 0.0f;
+                    wipeFill = t;
+                }
+                break;
+            case kHFX_TotalCash:
+                if (flags & 0x100) {
+                    if (cashT < 0.0f) {
+                        renderText(mpHUDFont, defs, 56, getDollarString(fx->DisplayInt), i, 0, 0);
+                    } else {
+                        t2Vector scale(cashScale, cashScale);
+                        tARGB colour = D_004C8528;
+                        renderText(mpHUDFont, defs, 56, getDollarString(fx->DisplayInt), i, &scale, 0, &colour);
+                    }
+                }
+                break;
+            case kHFX_EarnBonusCash:
+            case kHFX_EarnTrickPointCash:
+                if (flags & 0x4000000) {
+                    if (flags & 0x200) {
+                        bool settled = t >= 0.20715196f;
+                        mpHUDFont->setShadowOffset(t2Vector(0.0f, 0.0f));
+                        if (settled) {
+                            renderText(mpHUDFont, defs, kHUD_PotentialPts, 56, t, getDollarString(fx->DisplayInt), i,
+                                       0, 0, 0, 0, 127, 127);
+                        } else {
+                            float u = t * 4.827374f;
+                            tARGB colour = D_004C8528;
+                            float grow = popScale(u, 0.2f);
+                            t2Vector scale(grow, grow);
+                            renderText(mpHUDFont, defs, kHUD_PotentialPts, 56, t, getDollarString(fx->DisplayInt), i,
+                                       &scale, 0, &colour, 0, 127, 127);
+                        }
+                        mpHUDFont->setShadowOffset(t2Vector(2.0f, 2.0f));
+                    }
+                }
+                break;
+            }
+        }
+
+        if (bonusLabel && numViews == 1 && (flags & 0x4000000)) {
+            renderText(Unknown428, defs, kHUD_Bonus, bonusLabel, i, 0, 0);
+        }
+        if (wipeFrame >= 0.0f) {
+            float grow = 1.0f;
+            if (wipeFrame < 0.30002192f) {
+                float u = wipeFrame * 3.3330898f;
+                grow = cSinCosTable::gSinCosTable[static_cast<int>(u * 12.566371f * (256.0f / EA::Math::kPi)) & 0x1FF] *
+                           0.15003453f * (1.0f - u * u) +
+                       1.0f;
+            }
+            float alpha = 1.0f;
+            if (wipeFrame > 0.50003684f) {
+                alpha = 0.0f;
+            } else if (wipeFrame > 0.29996312f) {
+                alpha = 1.0f - (wipeFrame - 0.29996312f) * 4.9981575f;
+            }
+            t2Vector scale(grow, grow);
+            renderWipeoutMeter(defs, wipeoutBar, wipeFill, i, !recovered && (flags & 0x1000000), scale, alpha);
+        }
+        if (flags & 0x200000) {
+            bool noGlow = info->uberGlowFrame < 0.0f;
+            int glowLayer = defs[5].layer - 1;
+            const tHUDDef* def = &defs[3];
+            t2Vector pos;
+            t2Vector size;
+            tARGB colour;
+            def->getPos(pos);
+            def->getSize(size, Unknown538);
+            if (noGlow) {
+                def->getColour(colour);
+            } else {
+                colour = info->uberGlowColour;
+                float frame = info->uberGlowFrame;
+                if (frame < 1.0f) {
+                    size.x *= frame;
+                } else {
+                    size.x *= 2.0f - frame;
+                }
+            }
+            t2Vector at;
+            calcElemPos(at, pos, size, one, def->pivotX, def->pivotY, i);
+            cGraphicsMan::TheGraphicsMan->SetDrawLayer(def->layer);
+            renderBitmap(Unknown538, at, size, one, colour);
+            at.x -= 17.000978f;
+            at.y -= 17.000978f;
+            size.x += 34.001957f;
+            size.y += 34.001957f;
+            if (info->uberGlowFrame >= 0.0f) {
+                cGraphicsMan::TheGraphicsMan->SetDrawLayer(glowLayer);
+                t2Vector glowPos = at;
+                t2Vector glowSize = size;
+                tARGB glowColour = info->uberGlowColour;
+                renderGlow(glowColour, glowPos, glowSize, info->uberGlowFrame, 1.0f, 1.0f, 0.26035488f, 0.49998537f);
+            }
+            if (noGlow) {
+                defs[4].getColour(colour);
+            } else {
+                colour = info->uberGlowColour;
+            }
+            tRect rect;
+            func_0021D1A0(1.0f, cashScale, 1.0f, defs, 4, 0, uberBar, colour, i, &rect);
+            if (info->uberGlowFrame >= 0.0f) {
+                t2Vector rectPos(rect.X, rect.Y);
+                t2Vector rectSize(rect.W, rect.H);
+                cGraphicsMan::TheGraphicsMan->SetDrawLayer(glowLayer);
+                t2Vector glowPos = rectPos;
+                tARGB glowColour = info->uberGlowColour;
+                renderGlow(glowColour, glowPos, rectSize, info->uberGlowFrame, 1.5807327f, 1.0296714f, 0.26035488f,
+                           0.49998537f);
+            }
+            int set;
+            if (noGlow) {
+                defs[5].getColour(colour);
+                set = 1;
+            } else {
+                colour = info->uberGlowColour;
+                set = 3;
+            }
+            func_0021D1A0(1.0f, cashScale, 1.0f, defs, 5, set, uberBar, colour, i, &rect);
+            if (info->uberGlowFrame >= 0.0f) {
+                t2Vector rectPos(rect.X, rect.Y);
+                t2Vector rectSize(rect.W, rect.H);
+                cGraphicsMan::TheGraphicsMan->SetDrawLayer(glowLayer);
+                t2Vector glowPos = rectPos;
+                tARGB glowColour = info->uberGlowColour;
+                renderGlow(glowColour, glowPos, rectSize, info->uberGlowFrame, 3.8958261f, 1.1872449f, 0.26035488f,
+                           0.49998537f);
+            }
+            if (letter < 9) {
+                mpHUDFont->setShadowOffset(t2Vector(0.0f, 0.0f));
+                for (signed char k = letter; k < 9; k++) {
+                    t2Vector scale = one;
+                    renderUberChar(defs, info, i, k, scale, one, 0, 0);
+                }
+                mpHUDFont->setShadowOffset(t2Vector(2.0f, 2.0f));
+            }
+            if ((flags & 0x3000000) == 0x3000000) {
+                const tHUDDef* help = &defs[kHUD_UberHelpText];
+                t2Vector helpPos;
+                t2Vector helpScale;
+                tARGB helpColour;
+                help->getPos(helpPos);
+                help->getScale(helpScale);
+                help->getColour(helpColour);
+                drawTextPictLine(&mTextUberHelp, helpPos, helpScale, helpColour, help->pivotX, help->pivotY);
+            }
+        }
+        if ((flags & 1) && info->currRank >= 0) {
+            renderRank(defs, info, i);
+        }
+        if (flags & 0x8000) {
+            renderSpeed(defs, rider, i);
+        }
+        if (flags & 0x10000000) {
+            const tHUDDef* def = &defs[kHUD_Switch];
+            t2Vector pos;
+            t2Vector size;
+            t2Vector scale;
+            t2Vector at;
+            tARGB colour;
+            def->getPos(pos);
+            def->getSize(size, Unknown470);
+            def->getScale(scale);
+            calcElemPos(at, pos, size, scale, def->pivotX, def->pivotY, i);
+            def->getColour(colour);
+            if (rider->IsRidingFakie == rider->IsGoofyStance) {
+                colour.A *= 0.2f;
+            }
+            cGraphicsMan::TheGraphicsMan->SetDrawLayer(def->layer);
+            renderBitmap(Unknown470, at, size, scale, colour);
+        }
+        cBENetworkInterface* network = static_cast<cBENetworkInterface*>(cBE::getBE()->getInterface(kInt_Network));
+        int showTracker = 1;
+        if (network->getIsNetworkGame() && rider->isLocal()) {
+            showTracker = (static_cast<int>(flags) >> 6) & 1;
+        }
+        if (showTracker) {
+            if (numViews < 2) {
+                info->Unknown08.func_0020EDA0(rider);
+            } else {
+                info->Unknown08.func_0020FB40(rider, i != 0);
+            }
+        }
+        if (flags & 0x80) {
+            func_0021F9B0(collectT, defs, rider, i);
+        }
+        if (flags & 0x403C00) {
+            if (flags & 0x400000) {
+                renderMissionIndicator(defs);
+            }
+            cWScriptMan* wscript = cWScriptMan::TheWScriptMan;
+            int elem = kHUD_MissionMeter1;
+            char buf[128];
+            if (flags & 0x400) {
+                if (wscript->MissionPointsGoal >= 0) {
+                    sprintf(buf, D_0046EBE0, wscript->MissionPointsGoal);
+                    renderText(mpHUDFont, defs, elem++, buf, 0, 0, 0);
+                }
+            }
+            if (flags & 0x800) {
+                sprintf(buf, D_0046EBF0, wscript->MissionCount, wscript->MissionCountMax);
+                renderText(mpHUDFont, defs, elem++, buf, 0, 0, 0);
+            }
+            if (flags & 0x1000) {
+                float height = wscript->getHeightCurr();
+                int metres = static_cast<int>(height * 0.01f);
+                sprintf(buf, D_0046EC00, metres, static_cast<int>((height * 0.01f - metres) * 100.0f + 0.5f));
+                renderText(mpHUDFont, defs, elem, buf, 0, 0, 0);
+            }
+            if (flags & 0x2000) {
+                char lines[5][50];
+                gGenTrickName(buf, wscript->getTrickCurr(), 0x80);
+                const tHUDDef* def = &defs[kHUD_MissionTrick];
+                t2Vector size;
+                t2Vector pos;
+                t2Vector scale;
+                def->getSize(size, 0);
+                def->getPos(pos);
+                def->getScale(scale);
+                mpHUDFont->setScale(scale);
+                const char* text = buf;
+                signed char numLines = 0;
+                do {
+                    text = mpHUDFont->textSmartLimit(mpHUDFont->Scale.x, text, size.x, lines[numLines], 50);
+                    numLines++;
+                } while (text);
+                tARGB colour;
+                def->getColour(colour);
+                mpHUDFont->Color = colour;
+                cGraphicsMan::TheGraphicsMan->SetDrawLayer(def->layer);
+                float lineHeight = mpHUDFont->getMaxCharHeight() * scale.y;
+                float y = calcElemPosY(pos.y, lineHeight * numLines, 1.0f, def->pivotY);
+                for (signed char k = 0; k < numLines; k++) {
+                    float width = mpHUDFont->textExtent(mpHUDFont->Scale.x, mpHUDFont->Scale.y, lines[k], 0, false);
+                    float x = calcElemPosX(pos.x, width, 1.0f, def->pivotX, 0);
+                    mpHUDFont->text(x, y, lines[k]);
+                    y += lineHeight;
+                }
+                mpHUDFont->setScale(one);
+            }
+        }
+    }
+
+    switch (mEventStateHFX) {
+    case 8: {
+        cTextureElement* texture = mpCountdownElements[0];
+        const tHUDDef* def = &defs[kHUD_CountGo];
+        t2Vector pos;
+        t2Vector size;
+        t2Vector scale;
+        t2Vector at;
+        tARGB colour;
+        def->getPos(pos);
+        def->getSize(size, texture);
+        def->getScale(scale);
+        float grow = mEventStateFrame * 0.6f + 0.4f;
+        size.x *= grow;
+        size.y *= grow;
+        calcElemPos(at, pos, size, scale, def->pivotX, def->pivotY, 0);
+        def->getColour(colour);
+        colour.A = 1.0f - (mEventStateFrame - 0.6f) * 1.6666666f;
+        cGraphicsMan::TheGraphicsMan->SetDrawLayer(def->layer);
+        renderBitmap(texture, at, size, scale, colour);
+        break;
+    }
+    case 0x3A: {
+        float frame = mEventStateFrame;
+        float alpha = 1.0f;
+        if (frame > 0.6f) {
+            alpha = 1.0f - (frame - 0.6f) * 1.6666666f;
+        }
+        float grow = frame * 0.6f + 0.4f;
+        t2Vector scale(grow, grow);
+        tARGB colour;
+        defs[kHUD_MissionSuccessText].getColour(colour);
+        colour.A *= alpha;
+        renderText(mpHUDFont, defs, kHUD_MissionSuccessText, D_0046EC18, 0, &scale, 0, &colour);
+        if (mEventStateData > 0) {
+            defs[kHUD_MissionSuccessText + 1].getColour(colour);
+            colour.A *= alpha;
+            renderText(mpHUDFont, defs, kHUD_MissionSuccessText + 1, getDollarString(mEventStateData), 0, &scale, 0,
+                       &colour);
+        }
+        break;
+    }
+    case 0x50: {
+        int ticks = SSXApp->getGame()->getAI()->getCountdownTicksLeft();
+        if (ticks > 0) {
+            int part = ticks % 60;
+            float alpha = 1.0f;
+            int number = ticks / 60 + (part != 0);
+            float frame = part * 0.016666668f;
+            cTextureElement* texture = mpCountdownElements[number];
+            if (frame < 0.1f) {
+                alpha = frame * 10.0f;
+            } else if (frame > 0.6f) {
+                alpha = 1.0f - (frame - 0.6f) * 1.6666666f;
+            }
+            const tHUDDef* def = &defs[number + kHUD_CountGo];
+            t2Vector pos;
+            t2Vector size;
+            t2Vector scale;
+            t2Vector at;
+            tARGB colour;
+            def->getPos(pos);
+            def->getSize(size, texture);
+            def->getScale(scale);
+            float grow = frame * 0.6f + 0.4f;
+            size.x *= grow;
+            size.y *= grow;
+            calcElemPos(at, pos, size, scale, def->pivotX, def->pivotY, 0);
+            def->getColour(colour);
+            colour.A = alpha;
+            cGraphicsMan::TheGraphicsMan->SetDrawLayer(def->layer);
+            renderBitmap(texture, at, size, scale, colour);
+        }
+        break;
+    }
+    }
+    if (cGameComm::mGameComm) {
+        int unpause = cGameComm::mGameComm->mUnPauseTimer;
+        if (unpause > 0) {
+            float alpha = 1.0f;
+            float frame = (unpause % 60) * 0.016666668f;
+            if (frame < 0.1f) {
+                alpha = frame * 10.0f;
+            } else if (frame > 0.6f) {
+                alpha = 1.0f - (frame - 0.6f) * 1.6666666f;
+            }
+            tARGB colour;
+            defs[kHUD_NetCountdown].getColour(colour);
+            float grow = frame * 0.6f + 0.4f;
+            colour.A *= alpha;
+            t2Vector scale(grow, grow);
+            char buf[16];
+            sprintf(buf, D_004A2138, (unpause - 1) / 60 + 1);
+            renderText(Unknown428, defs, kHUD_NetCountdownStart, SSXApp->getFELocale()->getString(D_0046EC28), 0, 0,
+                       0);
+            renderText(Unknown428, defs, kHUD_NetCountdown, buf, 0, &scale, 0, &colour);
+        }
+        int endTimer = SSXApp->getGame()->getAI()->getEndOfRaceTimer();
+        if (endTimer > 0) {
+            int secs = static_cast<int>(endTimer * 0.016666668f);
+            unsigned short* title = SSXApp->getFELocale()->getString(D_0046EC40);
+            for (int k = 0; k < 2; k++) {
+                cRider* rider = SSXApp->getGame()->getAI()->Riders[k];
+                if (rider->isPastFinishLine() && rider->isLocal()) {
+                    title = SSXApp->getFELocale()->getString(D_0046EC58);
+                    break;
+                }
+            }
+            renderText(Unknown428, defs, kHUD_EndOfRaceTitle, title, 0, 0, 0);
+            func_001F16C0(0, secs / 60, secs % 60, 0, 0, defs, kHUD_EndOfRaceTimer, 0, 0, 0, 0);
+        }
+    }
+    if (!hideAll) {
+        if (mRenderFlags & 4) {
+            tARGB alert = D_004C8688;
+            func_001F16C0(mTimeHour, mTimeMin, mTimeSec, mTimeSecFrac, (static_cast<int>(mRenderFlags) >> 3) & 1,
+                          defs, kHUD_Time, 0, 0, 0, mTimeAlertAnimFrame >= 0.5f ? &alert : 0);
+        }
+        if (mRenderFlags & 0x80000) {
+            tARGB colour = D_004C8788;
+            if (Unknown164 > 0.5f) {
+                colour = D_004C87A8;
+            }
+            const tHUDDef* def = &defs[61];
+            t2Vector pos;
+            t2Vector size;
+            t2Vector scale;
+            t2Vector at;
+            def->getPos(pos);
+            def->getSize(size, mpGenTexElem[4]);
+            def->getScale(scale);
+            calcElemPos(at, pos, size, scale, def->pivotX, def->pivotY, 0);
+            cGraphicsMan::TheGraphicsMan->SetDrawLayer(def->layer);
+            renderBitmap(mpGenTexElem[4], at, size, scale, colour);
+        }
+    }
+    cGraphicsMan::TheGraphicsMan->PopDrawState();
+    cGraphicsMan::TheGraphicsMan->PopViewport();
+    cGraphicsMan::TheGraphicsMan->PopView();
+}
+#endif
 
 INCLUDE_ASM("_Unknown/cOVStateHUD1P", calcElemPos__13cOVStateHUD1PR8t2VectorRC8t2VectorN22iii);
 #ifdef SKIP_ASM
