@@ -11,6 +11,9 @@ struct tUnknownVDTexture {
     /* 0x0 */ int m_iTexID; // from cGraphicsMan::AddTexture; -1 once removed
     /* 0x4 */ int Unknown4;   // 16, the texture's width
     /* 0x8 */ int Unknown8;   // the tile's width (an Unknown24 entry), the texture's height
+
+    static void* operator new(unsigned int size); // from the video heap (inline in ps2videodriver.cpp)
+    tUnknownVDTexture(const char* pixels, int height);
 };
 
 // The PS2 video driver (the July 17 prototype's class name; its operator new and delete are listed there
