@@ -23,6 +23,7 @@ struct tUIListBox : public tUIBaseObject {
 // declared.
 class cUIListBox : public cUIThing {
 public:
+    cUIListBox() : cUIThing(0, 0) {}
     cUIListBox(cUIScreen* screen, cUIThing* parent);
     virtual ~cUIListBox() { deleteAllEntries(); }
     virtual char getType() { return 0x12; }

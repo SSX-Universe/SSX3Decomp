@@ -26,7 +26,7 @@ public:
         /* 0x1 */ unsigned char m_ucFlags2;
     };
 
-    cUIPair();                                          // PSP name
+    cUIPair() : cUIThing(0, 0) {}                       // PSP name
     cUIPair(cUIScreen* screen, cUIThing* parent) : cUIThing(screen, parent) // PSP name
     {
         mpEntry = 0;

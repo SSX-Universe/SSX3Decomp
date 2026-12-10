@@ -15,7 +15,7 @@ public:
     // The defaults are inline: retail emits them, the destructor and the vtable (0x00459CC8) once
     // (#pragma implementation in inline/being_140680).
     virtual ~cBeing() {}
-    virtual const t4Vector& getVelocity() { return t4Vector::Zero; }
+    virtual const t4Vector& getVelocity() const { return t4Vector::Zero; } // const: cRider overrides it
     virtual bool isIntersecting(tInstanceRecord* instance) const { return false; } // PSP signature
     virtual void applyBoost(const t4Vector& boost) {}
     virtual const t4Vector& getPosition() { return t4Vector::Zero; }

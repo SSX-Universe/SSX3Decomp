@@ -415,6 +415,7 @@ public:
     void initPath(bool unknown);
     void updateBoundBox(t4Vector* box);
     void setVelocity(const t4Vector& velocity) { Velocity = velocity; }
+    const t4Vector& getVelocity() const { return Velocity; } // overrides cBeing's (the vtable holds it)
     t4Matrix getRoot() const { return RiderRoot; } // PSP name
     int getLaunchDelaySecs() { return mLaunchDelaySecs; }
     bool isLocal() const { return Local; }

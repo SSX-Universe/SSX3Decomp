@@ -245,6 +245,16 @@ inline cUILocaleInterface::tAttrLocale::tAttrLocale()
     mFlags &= ~0x1F; // clears the five option bits
 }
 
+// Bit 3 of mAttrLocale (the PSP's mTextNumChar): retail writes it through the word that starts the object.
+inline void cUILocaleInterface::setTextNumCharFlag(bool flag)
+{
+    struct tLocaleWord {
+        unsigned int mOther : 27;
+        unsigned int mTextNumChar : 1;
+    };
+    reinterpret_cast<tLocaleWord*>(this)->mTextNumChar = flag != 0;
+}
+
 inline unsigned short* cUILocaleInterface::getStringByHash(unsigned int hash)
 {
     return 0;
