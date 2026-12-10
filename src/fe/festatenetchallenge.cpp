@@ -957,7 +957,7 @@ void cFEStateChallengeReceivedPopup::onCreateScreen()
         LobbyMan::mLobbyMan->Unknown98 = mName;
         LobbyMan::mLobbyMan->UnknownCC = challenge->Stats;
         if (challenge) {
-            LobbyMan::mLobbyMan->Unknown8C = static_cast<const char*>(challenge->Unknown04);
+            LobbyMan::mLobbyMan->Unknown88.Unknown04 = static_cast<const char*>(challenge->Unknown04);
             MEM_fill(&cBERules::mRules, 0, sizeof(cBERules::mRules));
             cBERules::mRules.MyRules.UnknownBit6 = challenge->Unknown18;
             cBERules::mRules.MyRules.UnknownBit7 = challenge->Unknown24;

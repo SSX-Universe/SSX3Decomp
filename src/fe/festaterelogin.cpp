@@ -59,11 +59,10 @@ int cFEStateRelogin::func_001A8E40(int event, void* data)
         func_001A8A40(new ("cFEStateOnlineMainMenu", 0, 0) cFEStateOnlineMainMenu(mpEngine));
         break;
     case 0x111: {
-        SSXApp->BE->getInterface(kInt_Network);
-        tBENetworkDB& options = cBENetworkInterface::networkOpt;
-        LobbyMan::mLobbyMan->func_0025FD50(options.bIsRankedGame, options.bIsHost == false, options.bIsHost != false,
-                                           reinterpret_cast<int>(&options.Unknown330),
-                                           reinterpret_cast<int>(&options.Unknown3DC));
+        cBENetworkInterface* network = static_cast<cBENetworkInterface*>(SSXApp->BE->getInterface(kInt_Network));
+        LobbyMan::mLobbyMan->func_0025FD50(network->getIsRankedGame(), network->getIsHost() == false,
+                                           network->getIsHost() != false, network->getMyStats(),
+                                           network->getOpponentStats());
         break;
     }
     default:

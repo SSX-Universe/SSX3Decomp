@@ -56,6 +56,9 @@ int TagFieldSetString(char* record, int reclen, const char* name, const char* va
 // Sets a field to a number.
 int TagFieldSetNumber(char* record, int reclen, const char* name, int value);
 
+// Sets a field to a date and time ("y.m.d h:mm:ss"); a time of 0 means now.
+int TagFieldSetEpoch(char* record, int reclen, const char* name, unsigned int epoch);
+
 // Sets a field to "$" and the bytes of value in hex.
 int TagFieldSetBinary(char* record, int reclen, char* name, const void* value, int length);
 
