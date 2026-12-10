@@ -1555,36 +1555,34 @@ bool cKeyboardPopup::onInputBegin(cUIInput* input)
         return true;
     }
     char name[32];
-    getObjName(miCurrentKey, name, true);
-    bool play = false;
-    bool fromScan;
+    int play = 0;
     int sound = 1;
+    getObjName(miCurrentKey, name, true);
     cUIThing* key = mpScreen->getObjectByHashName(GetHashValue32(name));
     if (key) {
         key->setColour(tARGB(0.3f, 0.0f, 0.0f, 0.0f));
     }
     if (input->isLeft()) {
-        play = true;
+        play = 1;
         kbMoveLeft(true);
     } else if (input->isRight()) {
-        play = true;
+        play = 1;
         kbMoveRight(true);
     } else if (input->isUp()) {
-        play = true;
+        play = 1;
         kbMoveUp(true);
     } else if (input->isDown()) {
-        play = true;
+        play = 1;
         kbMoveDown(true);
     } else if (input->isNext()) {
-        play = true;
+        play = 1;
         pressKey(false);
     } else if (input->isOption()) {
         bool showHelp = D_004A1A70 == 1;
         if (showHelp) {
-            sound = 5;
             if (!SSXApp->InGame()) {
+                play = 1;
                 cFEStateNetHelpPopup* help = new ("cFEStateNetHelpPopup", 0x100, 0) cFEStateNetHelpPopup(mpEngine, this);
-                play = true;
                 help->setNumHelpOptions(6);
                 help->muiScreenName = GetHashValue32("kT_HELPKeyboard");
                 help->setDescription(0, GetHashValue32("kT_HELPKeyboardMessage"));
@@ -1597,30 +1595,31 @@ bool cKeyboardPopup::onInputBegin(cUIInput* input)
                 help->setOption(5, GetHashValue32("kT_HELPKeyboardCancel"), 1);
                 mpEngine->mStateStack.pushPopup(help);
             }
+            sound = 5;
         }
     } else if (input->isPrevious()) {
-        mpEngine->mStateStack.pop(1);
-        play = true;
+        play = 1;
         sound = 6;
+        mpEngine->mStateStack.pop(1);
         mpParentState->onWidgetEvent(0, cUIState::kONKEYBOARDCANCEL);
     } else if (input->isRShift1()) {
-        play = true;
+        play = 1;
         mbCapsOn = !mbCapsOn;
         redrawScreen();
     } else if (input->isLShift1()) {
-        play = true;
+        play = 1;
         mbShiftOn = !mbShiftOn;
         redrawScreen();
     } else {
-        bool failed = false;
+        int failed = 0;
         if (input->getKeyReady()) {
-            fromScan = false;
+            int typed = 0;
             switch (input->getVKey()) {
             case 8:
                 if (allowSelection(eKeyboard_BACKSPACE, 0)) {
                     miCurrentKey = eKeyboard_BACKSPACE;
                 } else {
-                    failed = true;
+                    failed = 1;
                 }
                 break;
             case 13:
@@ -1630,56 +1629,56 @@ bool cKeyboardPopup::onInputBegin(cUIInput* input)
                 if (allowSelection(eKeyboard_LSHIFT, 0)) {
                     miCurrentKey = eKeyboard_LSHIFT;
                 } else {
-                    failed = true;
+                    failed = 1;
                 }
                 break;
             case 20:
                 if (allowSelection(eKeyboard_CAPS, 0)) {
                     miCurrentKey = eKeyboard_CAPS;
                 } else {
-                    failed = true;
+                    failed = 1;
                 }
                 break;
             case 27:
-                if (!allowSelection(eKeyboard_ESC, 0)) {
-                    failed = true;
-                } else {
+                if (allowSelection(eKeyboard_ESC, 0)) {
                     miCurrentKey = eKeyboard_ESC;
+                } else {
+                    failed = 1;
                 }
                 break;
             case 37:
                 if (allowSelection(eKeyboard_LARROW, 0)) {
                     miCurrentKey = eKeyboard_LARROW;
                 } else {
-                    failed = true;
+                    failed = 1;
                 }
                 break;
             case 39:
                 if (allowSelection(eKeyboard_RARROW, 0)) {
                     miCurrentKey = eKeyboard_RARROW;
                 } else {
-                    failed = true;
+                    failed = 1;
                 }
                 break;
             case 38:
                 if (allowSelection(eKeyboard_UARROW, 0)) {
                     miCurrentKey = eKeyboard_UARROW;
                 } else {
-                    failed = true;
+                    failed = 1;
                 }
                 break;
             case 40:
                 if (allowSelection(eKeyboard_DARROW, 0)) {
                     miCurrentKey = eKeyboard_DARROW;
                 } else {
-                    failed = true;
+                    failed = 1;
                 }
                 break;
             case 9:
                 if (allowSelection(eKeyboard_TAB, 0)) {
                     miCurrentKey = eKeyboard_TAB;
                 } else {
-                    failed = true;
+                    failed = 1;
                 }
                 break;
             case 112:
@@ -1694,19 +1693,17 @@ bool cKeyboardPopup::onInputBegin(cUIInput* input)
             case 121: {
                 // F1 to F10 are the ten quick-message keys.
                 int quickKey = input->getVKey() - 0x6C;
-                if (!allowSelection(quickKey, 0)) {
-                    failed = true;
-                } else {
+                if (allowSelection(quickKey, 0)) {
                     miCurrentKey = quickKey;
+                } else {
+                    failed = 1;
                 }
                 break;
             }
             default:
-                fromScan = true;
                 if (input->getAsciiKey() >= 0x20) {
                     char ch = input->getAsciiKey();
                     failed = !func_001CC6E8(ch);
-                    fromScan = true;
                     if (!failed) {
                         if (allowSelection(miCurrentKey, 0)) {
                             if (ch == 0x60) {
@@ -1714,18 +1711,17 @@ bool cKeyboardPopup::onInputBegin(cUIInput* input)
                             } else {
                                 AddAsciiEdit(ch);
                             }
-                            fromScan = true;
                         } else {
-                            failed = true;
-                            fromScan = true;
+                            failed = 1;
                         }
                     }
                 }
+                typed = 1;
                 break;
             }
             if (!failed) {
-                play = true;
-                pressKey(fromScan);
+                play = 1;
+                pressKey(typed);
             }
         }
     }
@@ -1734,9 +1730,9 @@ bool cKeyboardPopup::onInputBegin(cUIInput* input)
     if (key) {
         key->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
     }
-    cUISoundInterface* snd = &D_004A5A58;
-    if (mpEngine->mpSound) {
-        snd = mpEngine->mpSound;
+    cUISoundInterface* snd = mpEngine->mpSound;
+    if (!snd) {
+        snd = &D_004A5A58;
     }
     if (play && snd) {
         snd->playSound(sound);

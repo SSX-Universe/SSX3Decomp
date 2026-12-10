@@ -247,13 +247,6 @@ the caps store and the `meType == 1` compare) in s1; ours puts `this` in s1 and 
 order, a switch with an explicit case 1 sharing the default (this gave the right branch layout), the caps flag as a
 ternary, and storing mbCapsOn before mbTransistionDone.
 
-## fe/fefullkeyboard: onInputBegin__14cKeyboardPopupP8cUIInput (97.64%)
-
-Same code, 12 bytes shorter; the sound id (`sound`, 1/5/6) and the key-press flag (`fromScan`) are in swapped
-saved registers (s4/s5), and the key cases' shared failure label is reached by different branches. Tried: declaring
-the locals in each order, `fromScan` declared at the top, the help flag as a bool local (matches retail's xori test),
-and `if (!allowSelection(..))` on the ESC and F1-F10 cases (retail's branch-likely form).
-
 ## Function boundaries added from DevvyDont's split (review later)
 
 Not unmatched functions: splat had merged these into the function before them (or left them as local labels),
