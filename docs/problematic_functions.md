@@ -883,6 +883,15 @@ include/vector.h was on hold (bulletin 103/106), so a clobber on the binary oper
   base through another register. Tried: a switch or a shared element local (both merge the six branches),
   a loop condition for the table's end test, a wrapped or ranged trophy test and function-scope loop counters.
 - `updateMedalsList__16cFEStatePeakRoomi` (99.98%, equivalent): two strength-reduced pointers use each other's 2026-12-10 (agent-1): DevvyDont's array pointer locals for the second loop 99.95% (with or without a function-scope i); a function-scope i alone 99.98%.
+- `updateMarkers__20cFEStateMountainRoom` (91.34%, equivalent): six marker counters live on the stack with their
+  strength-reduced offsets. 2026-12-10 (agent-1): each marker written as DevvyDont does, `if (level < 4)
+  setElement(done) else setElement(not done)` then `markers[count++]->setVisible(true)`, in place of one ternary
+  argument (52.86% -> 91.34%). Left: ours hoists the race markers' base (`this + 0x58`) out of the loop into one more
+  stack slot, so every later slot is 4 higher and the race case reads the base back. Tried since: the two field
+  stores written out in DevvyDont's order (86.30%), and a static inline taking the marker pointer, in either order
+  (no change). Earlier: a switch or a shared element local (both merge the six branches), a loop condition for the
+  table's end test, a wrapped or ranged trophy test and function-scope loop counters.
+- `updateMedalsList__16cFEStatePeakRoomi` (99.98%, equivalent): two strength-reduced pointers use each other's
   stack spill slot. Tried: shared or separate loop counters and locals declared in other places.
 - `SetCurrVolume__9cSSXAudio14eVolumeControlf`: matches only with the g++ `<?` and `>?` operators for the 0 to 1 clamp.
 
