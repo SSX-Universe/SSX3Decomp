@@ -56,6 +56,9 @@ public:
 #include "be/beintstat.h"
 #include "be/berules.h"
 #include "main/loadscreens.h"
+#include "ui/uiprogress.h"
+#include "be/beintnetwork.h"
+#include "network/commsystem.h"
 #include <stdio.h>
 
 inline cGameLoadState::~cGameLoadState() {}
@@ -328,6 +331,103 @@ inline void cGameLoadState::widgetCreateQP(cUIThing* widget)
             if (texture) {
                 static_cast<cUIIcon*>(widget)->setTexture(texture);
             }
+        }
+    }
+}
+
+// A multiplayer match: one player's level and seven attribute bars, and the player's picture. An online
+// opponent (or anyone in a ranked game) shows the network game's values instead of the local rider's.
+inline void cGameLoadState::updateWidget(char userNum)
+{
+    cBENewRaceInterface* newRace = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
+    if (newRace->getGamePath() != kGAMEPATH_MULTIPLAYER) {
+        return;
+    }
+
+    char levelName[] = "100";  // "<player + 1>0<attribute>"
+    char pictureName[] = "0";  // "<player>"
+    char barName[] = "00pb";   // "<player><attribute>pb"
+    int attributes[12]; // seven used; retail's frame has room for 12
+    char text[0x20];
+    unsigned short label[0x68];
+
+    pictureName[0] = userNum + '0';
+    levelName[0] = userNum + '1';
+
+    cBENewPlayerInterface* player = static_cast<cBENewPlayerInterface*>(cBE::getBE()->getInterface(kInt_Newplayer));
+    int rider = player->getHumanRider(userNum != 0);
+    cBEStatInterface* stat = static_cast<cBEStatInterface*>(cBE::getBE()->getInterface(kInt_Stat));
+    int level = stat->getStatLevel(player->getHumanRider(userNum != 0));
+    if (cBERules::getLevel1Character(player->getHumanRider(userNum != 0))) {
+        level = 1;
+    }
+
+    cBENetworkInterface* network = static_cast<cBENetworkInterface*>(SSXApp->getBE()->getInterface(kInt_Network));
+    if (cCommSystem::mCommSystem && (userNum == 1 || network->getIsRankedGame())) {
+        if (network->getIsRankedGame()) {
+            level = network->getRankedGameCharacterLevel();
+            for (int i = 0; i < 7; i++) {
+                attributes[i] = 40;
+            }
+        } else if (cBERules::getLevel1Character(rider)) {
+            for (int i = 0; i < 7; i++) {
+                attributes[i] = 5;
+            }
+        } else {
+            level = network->getOverallOpponentLevel();
+            const unsigned char* opponent = network->getOpponentAttributes();
+            for (int i = 0; i < 7; i++) {
+                attributes[i] = opponent[i];
+            }
+        }
+    } else if (cBERules::getLevel1Character(rider)) {
+        for (int i = 0; i < 7; i++) {
+            attributes[i] = 5;
+        }
+    } else {
+        attributes[0] = stat->getAccel(rider);
+        attributes[1] = stat->getEdging(rider);
+        attributes[2] = stat->getSpeed(rider);
+        attributes[3] = stat->getSpin(rider);
+        attributes[4] = stat->getStability(rider);
+        attributes[5] = stat->getToughness(rider);
+        attributes[6] = stat->getTrick(rider);
+    }
+
+    const char* format = "%d";
+    cUIText* levelText;
+    if (userNum == 0) {
+        levelText = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("ranking00")));
+    } else {
+        levelText = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("ranking01")));
+    }
+    sprintf(text, format, level);
+    if (levelText) {
+        levelText->setAsciiString(text);
+    }
+
+    for (int i = 0; i < 7; i++) {
+        levelName[2] = i + '0';
+        cUIText* levelLabel = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32(levelName)));
+        barName[0] = userNum + '0';
+        barName[1] = i + '0';
+        cUIProgress* bar = static_cast<cUIProgress*>(mpScreen->getObjectByHashName(GetHashValue32(barName)));
+        if (levelLabel && bar) {
+            int value = attributes[i];
+            int barLevel = value / 5;
+            sprintf(label, SSXApp->getFELocale()->getString("kT_CMNLvNum"), barLevel);
+            levelLabel->setVisible(true);
+            levelLabel->setUnicodeString(label);
+            bar->mNumValues = 55;
+            bar->setValue(value);
+        }
+    }
+
+    cUIIcon* picture = static_cast<cUIIcon*>(mpScreen->getObjectByHashName(GetHashValue32(pictureName)));
+    if (mpParentModule && picture) {
+        int texture = mpParentModule->mTexID[userNum];
+        if (texture) {
+            picture->setTexture(texture);
         }
     }
 }
