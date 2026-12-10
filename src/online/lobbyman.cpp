@@ -3110,6 +3110,45 @@ void tUnknownConnMan::func_002636F0(int error)
 #endif
 
 INCLUDE_ASM("online/lobbyman", func_00263828__15tUnknownConnMan);
+#ifdef SKIP_ASM
+// Updates the connection manager once per front-end frame (cConnMan_update in the DevvyDont decomp; name kept
+// func_). Connecting: a connected network posts a NetEvent of type 261 and moves to 2, a failed one disconnects with
+// its error, otherwise the timeout counts down by the frame time and disconnects once it has run out. Connected: a
+// failed network disconnects with its error.
+static inline bool isNetState(int state)
+{
+    return cCommSystem::mCommSystem->mNetConnState == state;
+}
+
+void tUnknownConnMan::func_00263828()
+{
+    switch (Unknown0) {
+    case 0:
+        break;
+    case 1:
+        if (isNetState(5)) {
+            Unknown0 = 2;
+            LobbyMan* lobbyMan = LobbyMan::mLobbyMan;
+            lobbyMan->mEvents.push_back(new ("NetEvent", 0x20000000, 0) online::Event(261));
+        } else if (isNetState(6)) {
+            func_002636F0(cCommSystem::mCommSystem->mNetConnError);
+        } else {
+            int expired = Unknown4 < 0.0f;
+            if (expired) {
+                func_002636F0(0x2D3F3F3F);
+            } else {
+                Unknown4 -= SSXApp->TimerPeriod;
+            }
+        }
+        break;
+    case 2:
+        if (isNetState(6)) {
+            func_002636F0(cCommSystem::mCommSystem->mNetConnError);
+        }
+        break;
+    }
+}
+#endif
 
 INCLUDE_ASM("online/lobbyman", __12cGameConnMan);
 #ifdef SKIP_ASM
