@@ -77,6 +77,43 @@ enum VUCodeInitType {};
 struct tLightMats;
 
 // The PS2 graphics manager. Only what decompiled code uses is declared.
+// The GS DIMX register: a 4x4 dither matrix of 3-bit entries, each followed by a reserved bit (Sony eestruct.h
+// tGS_DIMX).
+struct tGS_DIMX {
+    unsigned long DM00 : 3;
+    unsigned long DM00Reserved : 1;
+    unsigned long DM01 : 3;
+    unsigned long DM01Reserved : 1;
+    unsigned long DM02 : 3;
+    unsigned long DM02Reserved : 1;
+    unsigned long DM03 : 3;
+    unsigned long DM03Reserved : 1;
+    unsigned long DM10 : 3;
+    unsigned long DM10Reserved : 1;
+    unsigned long DM11 : 3;
+    unsigned long DM11Reserved : 1;
+    unsigned long DM12 : 3;
+    unsigned long DM12Reserved : 1;
+    unsigned long DM13 : 3;
+    unsigned long DM13Reserved : 1;
+    unsigned long DM20 : 3;
+    unsigned long DM20Reserved : 1;
+    unsigned long DM21 : 3;
+    unsigned long DM21Reserved : 1;
+    unsigned long DM22 : 3;
+    unsigned long DM22Reserved : 1;
+    unsigned long DM23 : 3;
+    unsigned long DM23Reserved : 1;
+    unsigned long DM30 : 3;
+    unsigned long DM30Reserved : 1;
+    unsigned long DM31 : 3;
+    unsigned long DM31Reserved : 1;
+    unsigned long DM32 : 3;
+    unsigned long DM32Reserved : 1;
+    unsigned long DM33 : 3;
+    unsigned long DM33Reserved : 1;
+};
+
 class cPS2GraphicsMan : public cGraphicsMan {
 public:
     // One entry of the viewport stack (name from the retail operator= symbol). Size 0x230. The window and
@@ -184,7 +221,7 @@ public:
     // Clips the segment between vertices[0] and vertices[1] (clip-space points and outcodes alongside) to the
     // bounds, moving the outside ends onto them; false when nothing is left (unnamed).
     bool func_00383A10(struct tUnknownMenuVertex* vertices, t4Vector* points, int* codes);
-    // Sets the sixteen fields of Unknown59E0 from the low three bits of each of 16 ints. Unnamed.
+    // Sets the dither matrix Unknown59E0 from 16 ints, clearing each entry's reserved bit. Unnamed.
     void func_0037C198(const int* fields);
     void func_0037A430();
     void func_0037D968();
@@ -400,7 +437,7 @@ public:
     /* 0x59C8 */ int CurrentDisplayMode;
     /* 0x59CC */ tDisplayMode* DisplayModes;
     /* 0x59D0 */ char Unknown59D0[0x10];
-    /* 0x59E0 */ unsigned long Unknown59E0; // sixteen 3-bit fields, one to a nibble (func_0037C198 sets them)
+    /* 0x59E0 */ tGS_DIMX Unknown59E0; // the GS dither matrix (func_0037C198 sets it)
     /* 0x59E8 */ int Unknown59E8; // EnableFilter and DisableFilter set it
     /* 0x59EC */ unsigned int Unknown59EC[3]; // an RGB scale, 128 is 1.0 (func_0037C570/func_0037C638)
     /* 0x59F8 */ unsigned int ScreenFade; // 128 is black, 0 full brightness
