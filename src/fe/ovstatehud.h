@@ -269,6 +269,9 @@ public:
                     int alignX, int alignY);
     // Draws the rider's speed: the units, then the number centred over them (PSP name and signature).
     void renderSpeed(const tHUDDef* defs, cRider* rider, int flags);
+    // Unnamed (PS2 only): the collectible count of the current section (element 57 and its icon), grown while
+    // alpha is under 0.44.
+    void func_0021F9B0(float alpha, const tHUDDef* defs, cRider* rider, int flags);
     // Draws text whose characters fly apart from its middle as t grows (PSP name and signature).
     void renderExplodeText(const char* text, float t, cFont* font, float x, float y);
     // Unnamed: draws count copies of the icon at defs[16] side by side, centred on pos or at the element place.
