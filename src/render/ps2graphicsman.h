@@ -30,12 +30,14 @@ void func_003865D8(tUnknownGarbageNode* node, tUnknownGarbageNode** head);
 void func_003865E8(tUnknownGarbageNode* node);
 
 // One strip for func_00386D10/func_00386DD0 (no source name). Size 0x14.
-struct tUnknownStrip {
-    /* 0x00 */ const void* Unknown00;
-    /* 0x04 */ const void* Unknown04;
-    /* 0x08 */ int NumVerts; // strips with fewer than 2 are skipped
-    /* 0x0C */ float Unknown0C;
-    /* 0x10 */ float Unknown10;
+struct tBxVertex;
+// A board trail (PSP layout): a ring of vertex pairs. Size 0x14.
+struct BoardTrailInfoT {
+    /* 0x00 */ tBxVertex** verts;
+    /* 0x04 */ int startIndex;
+    /* 0x08 */ int stripLength; // trails shorter than 2 are skipped
+    /* 0x0C */ float alphaMultiplier;
+    /* 0x10 */ float alphaDelta;
 };
 
 // One display mode: the name comes first. Size 0xA4 (PSP type name; the PS2 layout isn't known).
@@ -159,7 +161,6 @@ public:
     // Unnamed: does the actual page flip; PageFlip passes true as the second argument.
     void func_00382AF0(bool flag, bool unknownFlag);
     // Unnamed (devvy: InitCharMatrices): starts a character model batch by sending the irradiance (0x6BB0) to VU1.
-    void func_00396B40(float scale);
     int GetCurrentField(); // the field being displayed (the GS status register's FIELD bit)
     // Unnamed (devvy: SetBlendMatrices): appends a VIF packet that uploads the listed matrices of an array to the
     // packet at *cursor (and advances it).
@@ -250,6 +251,7 @@ public:
     virtual void ShadowClearLockTexture(int textureId, const tARGB& colour);
     virtual void DrawSprite(const t4Vector& position, const t2Vector& size, const t2Vector& uv0, const t2Vector& uv1,
                             const tARGB& colour);
+    virtual void DrawCharModel(const tMdfModelHeader* header, const char* data, float scale, bool flag, int unknown);
     virtual void DrawString3D(cFont& font, float x, float y, const char* str, float scaleX, float scaleY,
                               float scaleU, float scaleV, const tARGB& colour, float z);
     virtual void DrawString3D(cFont& font, float x, float y, const unsigned short* str, float scaleX, float scaleY,
@@ -266,6 +268,7 @@ public:
     virtual void RenderSnowBoxFluffs(const tSnowBoxData& data);
     virtual void DrawFrame();
     virtual void RenderSplineFast(const t4Matrix& coefficients, const tARGB& colour, int steps);
+    virtual void RenderMultipleBoardTrails(BoardTrailInfoT* trails, int count);
     virtual void RenderBoardWake(tBoardWakeVertex** verts, int numSegs, int currentLine, int maxLines, int numLines,
                                  float taperStart, float taperStep);
     // July 17 prototype inline: queues the packet from start to end with the current draw state and scissor.
@@ -353,17 +356,20 @@ public:
     // SetDisplayMode and GetDisplayMode. 123 finds the mode that has these properties (-1 if none).
     virtual bool SetDisplayMode(int unknown1, int unknown2, int unknown3, int unknown4, int unknown5, int unknown6);
     virtual int GetDisplayMode(int unknown1, int unknown2, int unknown3, int unknown4, int unknown5, int unknown6);
+    // Slot 124, the last (retail vtable): starts a character model batch (devvy: InitCharMatrices) by sending the
+    // irradiance (0x6BB0) to VU1.
+    virtual void func_00396B40(float scale);
     // Unnamed; see docs/unnamed_symbols.md.
     void func_003825F8(); // the GS interrupt's work
     void func_00382688(); // the DMA channel 0 interrupt's work
     bool func_00383770(int unknown1, int unknown2, int unknown3, int unknown4, int unknown5); // flushes, then func_00383808
     void func_00383808(int unknown5, int unknown6, int unknown3, int unknown4, int unknown7, int unknown8, int unknown1,
                        int unknown2);
-    void func_00386D10(const tUnknownStrip* strips, int numStrips, int unknown1, int unknown2, bool unknown3,
+    void func_00386D10(const BoardTrailInfoT* strips, int numStrips, int unknown1, int unknown2, bool unknown3,
                        float unknown4, float unknown5);
-    void func_00386DD0(const tUnknownStrip* strips, int numStrips, int unknown1, int unknown2, bool unknown3);
-    void func_00387EC0(const void* unknown00, const void* unknown04, int numVerts, int unknown1, int unknown2,
-                       bool unknown3, float unknown4, float unknown5); // draws one strip
+    void func_00386DD0(const BoardTrailInfoT* strips, int numStrips, int unknown1, int unknown2, bool unknown3);
+    void func_00387EC0(tBxVertex** verts, int startIndex, int stripLength, int unknown1, int unknown2,
+                       bool unknown3, float alphaMultiplier, float alphaDelta); // draws one trail
     // Sets the display up from one mode's values (DevvyDont: applyDisplayMode): the display and frame buffer
     // sizes and formats, the GS reset arguments, the VRAM pages; false if zFormat does not suit frameFormat.
     bool func_0037BD98(unsigned int displayWidth, unsigned int displayHeight, unsigned int frameWidth,
