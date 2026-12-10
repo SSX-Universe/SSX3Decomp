@@ -68,81 +68,93 @@ INCLUDE_ASM("ui/uilistbox", onInput__10cUIListBoxPC8cUIInput);
 // state's answer plays sound 1, bit 4 the thing's sound 0.
 bool cUIListBox::onInput(const cUIInput* input)
 {
-    if (mNumEntries != 0) {
-        cUISoundInterface* sound = &D_004A5A58;
-        cUISoundInterface* engineSound = getEngine()->mpSound;
-        if (engineSound) {
-            sound = engineSound;
-        }
-        int soundID = 0;
-        if ((input->isLeft() && (mAttr.mOrientation == 0)) || (input->isDown() && mAttr.mOrientation)) {
-            if (mCurrentEntry != 0) {
-                mCurrentEntry--;
-                mpScreen->getParentState()->onWidgetEvent(this, cUIState::kONCHANGE);
-            } else if (isWrap()) {
+    if (mNumEntries == 0) {
+        return false;
+    }
+    int soundID = 0;
+    cUISoundInterface* sound = &D_004A5A58;
+    cUIEngine* engine = getEngine();
+    if (engine->mpSound != 0) {
+        sound = engine->mpSound;
+    }
+    int flags;
+    if ((input->isLeft() && isHorizontal()) || (input->isDown() && isVertical())) {
+        int current = mCurrentEntry;
+        if (current != 0) {
+            mCurrentEntry = current - 1;
+            mpScreen->getParentState()->onWidgetEvent(this, cUIState::kONCHANGE);
+        } else {
+            if (isWrap()) {
                 mCurrentEntry = mNumEntries - 1;
                 mpScreen->getParentState()->onWidgetEvent(this, cUIState::kONCHANGE);
             }
-            int flags;
-            if ((mAttr.mOrientation == 0)) {
-                flags = mpScreen->getParentState()->onWidgetListBox(this, 0);
-            } else {
-                flags = mpScreen->getParentState()->onWidgetListBox(this, 3);
+        }
+        if (isHorizontal()) {
+            flags = mpScreen->getParentState()->onWidgetListBox(this, 0);
+        } else {
+            flags = mpScreen->getParentState()->onWidgetListBox(this, 3);
+        }
+        if (flags & 0x100) {
+            unsigned short frame = getKeyframerEvent(8);
+            if (frame != 0xFFFF && mpScreen != 0) {
+                mpScreen->playFrame(frame, cUIThread::kTHREAD_NORMAL);
             }
-            if (flags & 0x100) {
-                unsigned short frame = getKeyframerEvent(8);
-                if (frame != 0xFFFF && getScreen() != 0) {
-                    getScreen()->playFrame(frame, cUIThread::kTHREAD_NORMAL);
-                }
-            }
-            if (flags & 1) {
-                soundID = 1;
-            } else if (flags & 0x10) {
-                soundID = getSound(cUIThing::kSOUNDERROR);
-            }
-        } else if ((input->isRight() && (mAttr.mOrientation == 0)) || (input->isUp() && mAttr.mOrientation)) {
-            if (mCurrentEntry + 1 < mNumEntries) {
-                mCurrentEntry++;
-                mpScreen->getParentState()->onWidgetEvent(this, cUIState::kONCHANGE);
-            } else if (isWrap()) {
+        }
+        if (flags & 1) {
+            soundID = 1;
+        } else if (flags & 0x10) {
+            soundID = getSound(cUIThing::kSOUNDERROR);
+        }
+        if (sound != 0) {
+            sound->playSound(soundID);
+        }
+        return true;
+    } else if ((input->isRight() && isHorizontal()) || (input->isUp() && isVertical())) {
+        int next = mCurrentEntry + 1;
+        if (next < mNumEntries) {
+            mCurrentEntry = next;
+            mpScreen->getParentState()->onWidgetEvent(this, cUIState::kONCHANGE);
+        } else {
+            if (isWrap()) {
                 mCurrentEntry = 0;
                 mpScreen->getParentState()->onWidgetEvent(this, cUIState::kONCHANGE);
             }
-            int flags;
-            if ((mAttr.mOrientation == 0)) {
-                flags = mpScreen->getParentState()->onWidgetListBox(this, 1);
-            } else {
-                flags = mpScreen->getParentState()->onWidgetListBox(this, 2);
-            }
-            if (flags & 0x100) {
-                unsigned short frame = getKeyframerEvent(9);
-                if (frame != 0xFFFF && getScreen() != 0) {
-                    getScreen()->playFrame(frame, cUIThread::kTHREAD_NORMAL);
-                }
-            }
-            if (flags & 1) {
-                soundID = 1;
-            } else if (flags & 0x10) {
-                soundID = getSound(cUIThing::kSOUNDERROR);
-            }
-        } else if (input->isPrevious()) {
-            mpScreen->getParentState()->onWidgetEvent(this, cUIState::kONPREV);
-            int flags = mpScreen->getParentState()->onWidgetListBox(this, 4);
-            if (flags & 0x100) {
-                unsigned short frame = getKeyframerEvent(3);
-                if (frame != 0xFFFF) {
-                    mpScreen->playFrame(frame, cUIThread::kTHREAD_NORMAL);
-                }
-            }
-            if (flags & 1) {
-                soundID = getSound(cUIThing::kSOUNDSELECT);
-            } else if (flags & 0x10) {
-                soundID = getSound(cUIThing::kSOUNDERROR);
-            }
-        } else {
-            return false;
         }
-        if (sound) {
+        if (isHorizontal()) {
+            flags = mpScreen->getParentState()->onWidgetListBox(this, 1);
+        } else {
+            flags = mpScreen->getParentState()->onWidgetListBox(this, 2);
+        }
+        if (flags & 0x100) {
+            unsigned short frame = getKeyframerEvent(9);
+            if (frame != 0xFFFF && mpScreen != 0) {
+                mpScreen->playFrame(frame, cUIThread::kTHREAD_NORMAL);
+            }
+        }
+        if (flags & 1) {
+            soundID = 1;
+        } else if (flags & 0x10) {
+            soundID = getSound(cUIThing::kSOUNDERROR);
+        }
+        if (sound != 0) {
+            sound->playSound(soundID);
+        }
+        return true;
+    } else if (input->isPrevious()) {
+        mpScreen->getParentState()->onWidgetEvent(this, cUIState::kONPREV);
+        flags = mpScreen->getParentState()->onWidgetListBox(this, 4);
+        if (flags & 0x100) {
+            unsigned short frame = getKeyframerEvent(3);
+            if (frame != 0xFFFF) {
+                mpScreen->playFrame(frame, cUIThread::kTHREAD_NORMAL);
+            }
+        }
+        if (flags & 1) {
+            soundID = getSound(cUIThing::kSOUNDSELECT);
+        } else if (flags & 0x10) {
+            soundID = getSound(cUIThing::kSOUNDERROR);
+        }
+        if (sound != 0) {
             sound->playSound(soundID);
         }
         return true;
