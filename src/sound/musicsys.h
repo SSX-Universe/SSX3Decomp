@@ -231,6 +231,10 @@ public:
 // The music system (the July 17 prototype's assert names it).
 extern cMusicSys* gMusicSys;
 
+// Unnamed (see docs/unnamed_symbols.md): creates music stream 2 in buffer under the play options opts and returns
+// its handle. No callers.
+int func_002B1780(SNDPLAYOPTS* opts, int requests, int priority, char* buffer, int size);
+
 // Inline bodies (their out-of-line copies are in inline/musicsys_2BAC30).
 inline tUnknownMusicStream* cMusicSys::MUSIC_Current()
 {
