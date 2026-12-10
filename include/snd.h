@@ -307,6 +307,10 @@ int SNDCTRL_getprogvol(int handle); // the voice's volume
 int func_003B8700(int handle, int value);
 int SNDCTRL_timemult(int handle, int value);
 int SNDfxlevel(int handle, int index, int value);
+// Sets the level of the effect buses the flags select (all if none) and reapplies every channel's send; returns 0.
+int func_003B83A0(int flags, int level);
+// Sets a bus's pan pair (unnamed).
+void func_003B84E0(int index, int a, int b, float* values);
 int SNDtimeremaining(int handle);
 int SNDCTRL_lowpass(int handle, int value);
 int SNDbankinuse(int handle); // 1 while a bank sound is playing
@@ -405,6 +409,21 @@ struct SNDMEMSTATE {
     /* 0x14 */ int nummallocs;        // minus the number of records
 };
 
+// One effect bus record (size 0x14). Bus 0's Unknown00 is compared with 1 by func_003C35F8 and its Unknown04 is the
+// output rate argument of func_003CC630; bus 2's Unknown04 and Unknown08 are copied into the reverb settings by
+// func_003C3500. Unknown02 is the level func_003B83A0 stores.
+struct tUnknownFxBus {
+    /* 0x00 */ short Unknown00;
+    /* 0x02 */ signed char Unknown02;
+    /* 0x03 */ char Unknown03;
+    /* 0x04 */ union {
+        int Word;
+        unsigned char Byte;
+    } Unknown04;
+    /* 0x08 */ unsigned char Unknown08;
+    /* 0x09 */ char Unknown09[0xB];
+};
+
 struct SNDGLOBALSTATE {
     /* 0x000 */ SNDSYSOPTS sso;     // PSP name; the options SNDSYS_setopts applied
     /* 0x0D4 */ SNDSYSSET prevset; // PSP name; a copy of sso.set, kept by SNDSYS_setopts
@@ -432,14 +451,9 @@ struct SNDGLOBALSTATE {
     /* 0x1EC */ int (*streamrestore)(); // PSP name; SNDSTRM_destroy clears it with the last stream
     /* 0x1F0 */ struct CHANPUB* chan; // PSP name; indexed by key (iSNDpatchkey)
     /* 0x1F4 */ struct BANKLIST* banklist; // indexed by bank handle
-    /* 0x1F8 */ short Unknown1F8; // func_003C35F8 compares it with 1
-    /* 0x1FA */ char Unknown1FA[2];
-    /* 0x1FC */ int Unknown1FC;
-    /* 0x200 */ char Unknown200[0x24];
-    /* 0x224 */ unsigned char Unknown224; // copied into the reverb settings by func_003C3500
-    /* 0x225 */ char Unknown225[3];
-    /* 0x228 */ unsigned char Unknown228; // likewise
-    /* 0x229 */ char Unknown229[0xB];
+    /* 0x1F8 */ struct tUnknownFxBus fxbus0[1]; // effect bus records (0x14 each, three in a row); SNDFX_setBusLevel indexes
+    /* 0x20C */ struct tUnknownFxBus fxbus1[1]; // each of the three starting at its own member, by bus number
+    /* 0x220 */ struct tUnknownFxBus fxbus2[1];
     /* 0x234 */ struct SNDMEMSTATE* mm; // PSP name; the sound heap
     /* 0x238 */ char Unknown238[0xA8];
     /* 0x2E0 */ unsigned short srcchancfg3d[6][6]; // PSP name; speaker azimuths by channel count (SNDSYSI_init)

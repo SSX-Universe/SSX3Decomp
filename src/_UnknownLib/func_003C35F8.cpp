@@ -21,13 +21,13 @@ extern "C" void func_003C35F8(int rendermode)
     } else if (rendermode == 0x100) {
         func_003C3450(D_0050AAF4[0]);
     } else if (rendermode == 0x4) {
-        if (sndgs.Unknown1F8 != 1 || sndgs.sso.set.routemaincpufxtoiopcpu != 0) {
+        if (sndgs.fxbus0[0].Unknown00 != 1 || sndgs.sso.set.routemaincpufxtoiopcpu != 0) {
             if (sndgs.sso.set.routemaincpufxtoiopcpu == 0) {
                 D_00515B50 = 0;
             }
             func_003CC848();
         } else {
-            func_003CC630(sndgs.sso.set.outputrate, sndgs.Unknown1FC);
+            func_003CC630(sndgs.sso.set.outputrate, sndgs.fxbus0[0].Unknown04.Word);
         }
     }
     SNDSYS_leavecritical();

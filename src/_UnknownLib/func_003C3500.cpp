@@ -32,7 +32,7 @@ extern "C" void func_003C3500(unsigned int setting)
     }
     D_0050AD00.Unknown1A9E = (0x200000 - D_0044DD48[setting]) >> 6;
     D_0050AD00.Unknown0CB0->Unknown010 = setting;
-    D_0050AD00.Unknown0CB0->Unknown011 = sndgs.Unknown224;
-    D_0050AD00.Unknown0CB0->Unknown012 = sndgs.Unknown228;
+    D_0050AD00.Unknown0CB0->Unknown011 = sndgs.fxbus2[0].Unknown04.Byte;
+    D_0050AD00.Unknown0CB0->Unknown012 = sndgs.fxbus2[0].Unknown08;
 }
 #endif
