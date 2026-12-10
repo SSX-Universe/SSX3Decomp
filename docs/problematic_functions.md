@@ -1694,3 +1694,11 @@ in lib/spch, but only when it reaches MATCH. Functions that already match withou
   s7, s6, s5 before the first call but loads `%hi(D_005175F8)` late into v0; ours hoists D_005175F8 too.
 - Tried: all 24 orders of the four clearing stores (best 95.38%, kept), array vs scalar declarations of
   D_005175F8/D_005175FC, `count != 0 && count > 0` (worse: the loop guard folds into blez).
+
+## `_UnknownLib/func_003C4B70` (93.88%)
+
+- Sound memory allocator (devvy SNDPLATFORM_memalloc). Plain form; the only differing instruction is the copy of the
+  hoisted `%hi(D_0050AD00)` into the loop's register (retail `daddu s5, v0, zero` and s6 in the loop, ours s6 and s5).
+  The devvy body reaches 100% only with fakematch pins (an empty `do {} while (0)` barrier, a `do {...} while (0)` around
+  the insert block and two register pins); not used here.
+- Tried: `Count = Count + 1`, direct `Segments[i].Start` stores, a driver pointer local in the insert block.
