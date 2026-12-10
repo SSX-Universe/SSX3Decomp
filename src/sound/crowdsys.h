@@ -102,7 +102,7 @@ public:
     ~cCrowdSys();
     // Slot 2 of the primary vtable (0x4837F8), pure here: cSSXAudio::func_00290FD0 is the only override, and
     // cController, between them, shares this vtable. With -fno-rtti this slot is what gives cCrowdSys its own vtable.
-    virtual int func_00290FD0(int view) = 0;
+    virtual int func_00290FD0(int view, int* pitch, int* volume) = 0;
     void func_002A6F38(); // frees the instances and the loaded files (unnamed)
     void func_002A7718(); // stops every instance, then the crowd swell callbacks (unnamed)
     // The crowd loops' monitor callback (pointer to member D_004A3700): forwards to the instance in the

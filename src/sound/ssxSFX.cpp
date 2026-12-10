@@ -97,10 +97,10 @@ void cSSXAudio::SetCurTrickPower(cRider* rider, float power)
 }
 #endif
 
-INCLUDE_ASM("sound/ssxSFX", func_00290FD0__9cSSXAudioi);
+INCLUDE_ASM("sound/ssxSFX", func_00290FD0__9cSSXAudioiPiT2);
 #ifdef SKIP_ASM
 // 3 normally; in the air with at most 3 seconds left, 0 to 2 by how much trick power the view's rider has.
-int cSSXAudio::func_00290FD0(int view)
+int cSSXAudio::func_00290FD0(int view, int*, int*)
 {
     int result = 3;
     cRider* rider = GetFocusRider(view);

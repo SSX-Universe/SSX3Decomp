@@ -705,7 +705,7 @@ public:
     int func_0029F198(); // the speaker bit for the announcer option
     int func_0029F378(cRider* rider);
     cRider* GetFocusRider(int unknown); // PSP name
-    int func_00290FD0(int view); // unnamed: how far a trick is charged, for the air sounds
+    int func_00290FD0(int view, int* pitch, int* volume); // unnamed: how far a trick is charged, for the air sounds
     int func_002A1028(int value); // ends the current speech stream if its monitor holds value
     void func_002A16B0(int identity);
     void func_002A1778(int identity);
