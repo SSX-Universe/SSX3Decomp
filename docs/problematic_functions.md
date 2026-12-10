@@ -253,7 +253,7 @@ surrounding code is decompiled and matched, and drop any that turn out not to be
 
 | Address | Name | Where | Why it looks like a function |
 |---|---|---|---|
-| 0x00319910 | `func_00319910` | asm/21A610.s | after an endless loop (`b` back + `nop`), opens a stack frame |
+| 0x00319910 | `func_00319910__Fi` | asm/21A610.s | after an endless loop (`b` back + `nop`), opens a stack frame |
 | 0x0031AB30 | `func_0031AB30` | bx/ps2main (new INCLUDE_ASM) | after an endless loop; a rodata table (D_0048DB68) points at it |
 | 0x003C52C8 | `func_003C52C8` | asm/2C3440.s | after `jr $ra`; same `andi $t0, $a0, 0xF` start as MEM_copy |
 | 0x003E665C | `func_003E665C` | asm/2E6290.s | after `jr $ra`; MEM_copy-style start (DevvyDont: MEM_copy_2) |

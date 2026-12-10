@@ -117,13 +117,19 @@ extern "C" void func_003198A0(int semaId)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tUnknownIopLoader", func_00319910);
+INCLUDE_ASM("_Unknown/tUnknownIopLoader", func_00319910__Fi);
+#ifdef SKIP_ASM
+// The drive power-off callback (unnamed): wakes the power-off thread (func_003198A0) through its semaphore.
+void func_00319910(int semaId)
+{
+    iSignalSema(semaId);
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tUnknownIopLoader", func_00319930__17tUnknownIopLoader);
 #ifdef SKIP_ASM
 extern "C" int sceSifSearchModuleByName(const char* name);
 extern "C" void sceCdPOffCallback(void (*callback)(int), int arg);
-extern "C" void func_00319910(int semaId); // the power-off callback (unnamed): wakes the thread
 extern char D_00538B10[];                  // the 0x2000-byte stack of the power-off thread
 extern int D_004A5B54;                     // its semaphore (gp data)
 extern int D_004A5B70;                     // its thread id (gp data)
