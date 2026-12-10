@@ -13,7 +13,7 @@ const t4Vector gSphTreeAlignAxis[8] = {
 };
 #endif
 
-INCLUDE_ASM("_Unknown/func_003400D8", func_003400D8);
+INCLUDE_ASM("_Unknown/func_003400D8", func_003400D8__Fii);
 #ifdef SKIP_ASM
 // The static initialiser, which GCC builds from the colours and the table above. Its symbol gets this name
 // through config/static_inits.txt (scripts/rename_static_init.py); its stub func_00341368 is another _Unknown file.

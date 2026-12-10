@@ -1,6 +1,6 @@
 #include "common.h"
 
-INCLUDE_ASM("_Unknown/func_00315A20", func_00315A20);
+INCLUDE_ASM("_Unknown/func_00315A20", func_00315A20__Fii);
 #ifdef SKIP_ASM
 // The static initialiser of the unit holding the tuning curves' defaults (DevvyDont: animation/gameanimmap.cpp).
 // Its objects in retail order: the nine physics curves, cfm_sav's Render colours, 18 surface slip-friction curves,

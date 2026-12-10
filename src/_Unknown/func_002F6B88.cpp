@@ -1,6 +1,6 @@
 #include "common.h"
 
-INCLUDE_ASM("_Unknown/func_002F6B88", func_002F6B88);
+INCLUDE_ASM("_Unknown/func_002F6B88", func_002F6B88__Fii);
 #ifdef SKIP_ASM
 // The visual effects' static initialiser and destroyer (DevvyDont: visualfx/worldlightman.cpp), written as the
 // unit's objects in retail order. Its symbol gets this name through config/static_inits.txt.

@@ -26,7 +26,7 @@ tUnknownMscalPacket D_00509410(D_2270);
 tUnknownMscalPacket D_00509420(D_22C8);
 #endif
 
-INCLUDE_ASM("_Unknown/func_003AD290", func_003AD290);
+INCLUDE_ASM("_Unknown/func_003AD290", func_003AD290__Fii);
 #ifdef SKIP_ASM
 // The static initialiser, which GCC builds from the colours, the world painter statics and the packets above.
 // Its symbol gets this name through config/static_inits.txt (scripts/rename_static_init.py); its stub
