@@ -2,6 +2,9 @@
 #include "be/bedbbolt.h"
 #include "realmem.h"
 #include "be/belibrary.h"
+#include <string.h>
+#include "be/beintplayer.h"
+#include "be/be.h"
 #include "bx/bx.h"
 #include "bx/memman.h"
 #include "filesys.h"
@@ -265,6 +268,195 @@ void cUnknownBoltDB::func_0014C6A0()
 #endif
 
 INCLUDE_ASM("be/bedbbolt", func_0014C7A0__14cUnknownBoltDB);
+#ifdef SKIP_ASM
+// The string bytes a kept bolt needs (its four strings, the texture and the model names; not its name).
+#define BOLT_STRING_BYTES(bolt)                                     \
+    {                                                               \
+        int k;                                                      \
+        for (k = 0; k < 4; k++) {                                   \
+            if ((bolt)->Unknown18[k]) {                             \
+                bytes += strlen((bolt)->Unknown18[k]) + 1;          \
+            }                                                       \
+        }                                                           \
+        if ((bolt)->Unknown2C) {                                    \
+            bytes += strlen((bolt)->Unknown2C) + 1;                 \
+        }                                                           \
+        if ((bolt)->Unknown28) {                                    \
+            bytes += strlen((bolt)->Unknown28) + 1;                 \
+        }                                                           \
+    }
+
+// The low bits of Unknown34 (bit 7: kept by func_0014C7A0).
+struct tUnknownBoltFlags {
+    int Low : 7;
+    int Kept : 1;
+};
+
+// Bit 7 of the flags (the low byte of Unknown34): the bolt is kept.
+static inline int isKept(tUnknownCharBolt* bolt)
+{
+    return reinterpret_cast<tUnknownBoltFlags*>(&bolt->Unknown34)->Kept;
+}
+
+// One flag test; a call, so the four tests below stay separate as in retail.
+static inline int hasFlag(int flags, int bit)
+{
+    return flags & bit;
+}
+
+// Compacts the tables: keeps the bolts the two players' characters (and every character's third career) can
+// use, copies them, their strings and the third table into one new block, and frees the old one.
+void cUnknownBoltDB::func_0014C7A0()
+{
+    int bytes = 0;
+    int keep = 0;
+    cBENewPlayerInterface* players = static_cast<cBENewPlayerInterface*>(cBE::getBE()->getInterface(kInt_Newplayer));
+    int numRecords = Unknown024;
+    int i;
+    int charID2;
+    int numOut;
+    int j;
+    int charID;
+    int player;
+    for (i = 0; i < mTotalNumCharBolts; i++) {
+        mpCharBolts[i].Unknown34 &= ~0x80;
+    }
+    for (player = 0; player < 2; player++) {
+        int id = players->getPlayerCheatCharID(player);
+        if (!(id >= 10 && id < 30)) {
+            id = players->getPlayerCharID(player);
+        }
+        if (id >= 0 && id < 10) {
+            tUnknownCharBolt* bolt = func_0014D9D0(id);
+            int n = func_0014D988(id);
+            cBEProfileLib& career = cBELibrary::getCareer(player, id);
+            int j;
+            for (j = 0; j < n; j++, bolt++) {
+                int flags = bolt->Unknown34;
+                if (flags & 0x80) {
+                    continue;
+                }
+                tBEProfileSlot* slot = career.findSlot(bolt->BoltID);
+                if (hasFlag(flags, 0x100) || hasFlag(flags, 0x200) || hasFlag(flags, 0x400) || hasFlag(flags, 0x800)) {
+                    if (!(slot->Unknown2 & 0x10)) {
+                        if (slot->Unknown2 & 2) {
+                            continue;
+                        }
+                    }
+                    if (bolt->mName) {
+                        bytes += strlen(bolt->mName) + 1;
+                    }
+                    BOLT_STRING_BYTES(bolt);
+                    keep++;
+                    bolt->Unknown34 |= 0x80;
+                } else if (slot->Unknown2 & 0x10) {
+                    BOLT_STRING_BYTES(bolt);
+                    keep++;
+                    bolt->Unknown34 |= 0x80;
+                }
+            }
+        } else if (id >= 10 && id < 30) {
+            tUnknownCharBolt* bolt = func_0014D9D0(id);
+            int n = func_0014D988(id);
+            int j;
+            for (j = 0; j < n; j++, bolt++) {
+                if (isKept(bolt)) {
+                    continue;
+                }
+                BOLT_STRING_BYTES(bolt);
+                keep++;
+                bolt->Unknown34 |= 0x80;
+            }
+        }
+    }
+    for (charID = 0; charID < 10; charID++) {
+        cBEProfileLib& career = cBELibrary::profileLib[2][charID];
+        tUnknownCharBolt* bolt = func_0014D9D0(charID);
+        int n = func_0014D988(charID);
+        int j;
+        for (j = 0; j < n; j++, bolt++) {
+            if (isKept(bolt)) {
+                continue;
+            }
+            if (!(career.findSlot(bolt->BoltID)->Unknown2 & 0x10)) {
+                continue;
+            }
+            BOLT_STRING_BYTES(bolt);
+            keep++;
+            bolt->Unknown34 |= 0x80;
+        }
+    }
+    for (charID2 = 10; charID2 < 30; charID2++) {
+        tUnknownCharBolt* bolt = func_0014D9D0(charID2);
+        int n = func_0014D988(charID2);
+        int j;
+        for (j = 0; j < n; j++, bolt++) {
+            if (isKept(bolt)) {
+                continue;
+            }
+            BOLT_STRING_BYTES(bolt);
+            keep++;
+            bolt->Unknown34 |= 0x80;
+        }
+    }
+    tUnknownCharBolt* out =
+        reinterpret_cast<tUnknownCharBolt*>(new (D_0045A628, 0, 0) char[keep * 0x38 + bytes + numRecords * 8]);
+    tUnknownBoltRecord0C* records = reinterpret_cast<tUnknownBoltRecord0C*>(out + keep);
+    char* strings = reinterpret_cast<char*>(records + numRecords);
+    char* str = strings;
+    numOut = 0;
+    tUnknownCharBolt* bolt = mpCharBolts;
+    for (j = 0; j < mTotalNumCharBolts; j++, bolt++) {
+        if (!isKept(bolt)) {
+            continue;
+        }
+        out[numOut] = *bolt;
+        out[numOut].Unknown34 &= ~0x80;
+        int flags = bolt->Unknown34;
+        if (hasFlag(flags, 0x100) || hasFlag(flags, 0x200) || hasFlag(flags, 0x400) || hasFlag(flags, 0x800)) {
+            if (bolt->mName) {
+                strcpy(str, bolt->mName);
+                out[numOut].mName = str;
+                str += strlen(bolt->mName) + 1;
+            }
+        } else {
+            out[numOut].mName = 0;
+        }
+        int k;
+        for (k = 0; k < 4; k++) {
+            if (bolt->Unknown18[k]) {
+                strcpy(str, bolt->Unknown18[k]);
+                out[numOut].Unknown18[k] = str;
+                str += strlen(bolt->Unknown18[k]) + 1;
+            }
+        }
+        if (bolt->Unknown2C) {
+            strcpy(str, bolt->Unknown2C);
+            out[numOut].Unknown2C = str;
+            str += strlen(bolt->Unknown2C) + 1;
+        }
+        if (bolt->Unknown28) {
+            strcpy(str, bolt->Unknown28);
+            out[numOut].Unknown28 = str;
+            str += strlen(bolt->Unknown28) + 1;
+        }
+        out[numOut].Unknown30 = 0;
+        numOut++;
+    }
+    if (numRecords > 0) {
+        MEM_copy(records, Unknown00C, Unknown024 * 8);
+    }
+    func_0014D240();
+    Unknown000 = reinterpret_cast<char*>(out);
+    mpCharBolts = out;
+    mTotalNumCharBolts = keep;
+    Unknown014 = strings;
+    Unknown00C = records;
+    Unknown024 = numRecords;
+}
+
+#undef BOLT_STRING_BYTES
+#endif
 
 INCLUDE_ASM("be/bedbbolt", func_0014D068__14cUnknownBoltDB);
 #ifdef SKIP_ASM
@@ -276,14 +468,15 @@ void cUnknownBoltDB::func_0014D068()
             tUnknownBoltRecord0C* records = func_0014DC10(character);
             int numRecords = func_0014DC00(character);
             cBEProfileLib& career = cBELibrary::getCareer(profile, character);
+            int i;
             int count = career.getNumSlots();
             tBEProfileSlot* slot = career.getSlots();
-            for (int i = 0; i < count; i++, slot++) {
+            for (i = 0; i < count; i++, slot++) {
                 if (slot->Unknown2 & 4) {
                     slot->Unknown2 |= 0x10;
                 }
             }
-            for (int j = 0; j < numRecords; j++, records++) {
+            for (i = 0; i < numRecords; i++, records++) {
                 tBEProfileSlot* owner = career.findSlot(records->Unknown04);
                 if (owner->Unknown2 & 4) {
                     if (records->Unknown06 >= 0) {

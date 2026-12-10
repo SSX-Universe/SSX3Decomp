@@ -69,7 +69,7 @@ public:
     void func_0014C590(int charID, int boltID, int value);
     void func_0014C5D8(int charID, int boltID, int value);
     void func_0014C6A0(); // loads the tables
-    void func_0014C7A0(); // not decompiled yet
+    void func_0014C7A0(); // compacts the tables to the bolts in use
     void func_0014D068();
     void func_0014D240(); // frees the tables
     int func_0014D368(tUnknownCharBolt* bolt);
@@ -131,6 +131,8 @@ extern const char* D_004A11CC;
 extern const char D_0045A600[];
 // The memory tracker name of the lookup tables.
 extern const char D_0045A610[];
+// The memory tracker name of the compacted tables.
+extern const char D_0045A628[];
 
 // The one bolt table (see docs/unnamed_symbols.md).
 extern cUnknownBoltDB gBoltDB;
