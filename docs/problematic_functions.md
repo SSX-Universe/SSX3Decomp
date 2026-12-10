@@ -1576,3 +1576,4 @@ written (user-reviewed 2026-12-10); the real current-buffer variable is unconfir
   decoding into a local and copying.
 | _UnknownLib/func_003D25F0 | `func_003D25F0` | 55.40% | equivalent | EA path library. First pass: retail keeps the track pointer and the player mask in different registers and spills, and the two bit searches compile differently, so most lines shift. |
 | _UnknownLib/func_003C38E0 | `SNDPLATFORM_set3dpos__Fi` | 20.82% | equivalent | EA sound library. The blocks line up with retail by eye, but retail rebuilds the sndgs address in the loops where ours keeps it in a saved register, which shifts the registers and offsets of most later lines. First pass. |
+| _UnknownLib/func_003CB540 | `func_003CB540` | 77.16% | equivalent | EA sound library resampler with a hand-written MMI/VU0 loop. Retail keeps every argument on the stack (frame 0xE0, two copies of the object pointer) where ours keeps the object in fp, so the code around the loop differs. |
