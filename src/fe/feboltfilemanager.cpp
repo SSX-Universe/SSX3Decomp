@@ -288,46 +288,43 @@ void tUnknownBoltFileManager::func_0019D000(int group, tUnknownBoltFileSlot* slo
 
 INCLUDE_ASM("fe/feboltfilemanager", func_0019D140__23tUnknownBoltFileManageri);
 #ifdef SKIP_ASM
-// Loads the least recently used waiting slot, from this group first. 92.57%: register allocation only;
-// see docs/problematic_functions.md.
+// Loads the least recently used waiting slot, from this group first.
 void tUnknownBoltFileManager::func_0019D140(int group)
 {
     unsigned int bestUsed = 0;
     int best = -1;
-    int bestGroup = group;
-    {
-        tUnknownBoltFileSlot* file = mSlots[group];
-        for (int i = 0; i < 256; i++, file++) {
-            if (file->mState == 3) {
-                unsigned int used = file->mLastUsed;
-                if (bestUsed == 0 || used < bestUsed) {
-                    bestUsed = used;
-                    best = i;
-                }
-            }
+    int bestGroup;
+    int i;
+    tUnknownBoltFileSlot* file = mSlots[group];
+    bestGroup = group;
+    for (i = 0; i < 256; i++, file++) {
+        if (file->mState == 3 && (bestUsed == 0 || file->mLastUsed < bestUsed)) {
+            bestUsed = file->mLastUsed;
+            best = i;
         }
     }
     if (best == -1) {
-        for (int other = 0; other < 10; other++) {
-            if (other != group) {
-                tUnknownBoltFileSlot* file = mSlots[other];
-                for (int i = 0; i < 256; i++, file++) {
-                    if (file->mState == 3) {
-                        unsigned int used = file->mLastUsed;
-                        if (bestUsed == 0 || used < bestUsed) {
-                            bestUsed = used;
-                            bestGroup = other;
-                            best = i;
-                        }
-                    }
+        int other;
+        for (other = 0; other < 10; other++) {
+            if (other == group) {
+                continue;
+            }
+            file = mSlots[other];
+            for (i = 0; i < 256; i++, file++) {
+                if (file->mState == 3 && (bestUsed == 0 || file->mLastUsed < bestUsed)) {
+                    bestUsed = file->mLastUsed;
+                    bestGroup = other;
+                    best = i;
                 }
-                if (best >= 0)
-                    break;
+            }
+            if (best >= 0) {
+                break;
             }
         }
     }
-    if (best >= 0)
+    if (best >= 0) {
         func_0019D8B8(bestGroup, best);
+    }
 }
 #endif
 
