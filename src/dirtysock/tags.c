@@ -140,6 +140,48 @@ char TagFieldDivider(char divider)
 #endif
 
 INCLUDE_ASM("dirtysock/tags", TagFieldFormat);
+#ifdef SKIP_ASM
+// DirtySock's TagFieldFormat: normalizes a record in place. Control character runs become the divider up to the
+// first lone separator line, a trailing divider becomes a newline or the end, and each later run becomes one newline.
+void TagFieldFormat(char* record, unsigned char divider)
+{
+    unsigned char* dst = (unsigned char*)record;
+    unsigned char* start = dst;
+    unsigned char* src = dst;
+    unsigned char run;
+
+    if (*src != 0) {
+        do {
+            if (*src < 0x20) {
+                *dst++ = divider;
+                while (*src != 0 && *src < 0x20) {
+                    src++;
+                }
+                if ((*src == '=' || *src == ':') && src[1] < 0x20) {
+                    break;
+                }
+            } else {
+                *dst++ = *src++;
+            }
+        } while (*src != 0);
+    }
+    if (dst != start && dst[-1] == divider) {
+        dst[-1] = (divider == '\n' || *src != 0) ? '\n' : 0;
+    }
+    while (*src != 0) {
+        if (*src < 0x20) {
+            *dst++ = '\n';
+            run = *src++;
+            while (*src != 0 && *src < 0x20 && *src != run) {
+                src++;
+            }
+        } else {
+            *dst++ = *src++;
+        }
+    }
+    *dst = 0;
+}
+#endif
 
 INCLUDE_ASM("dirtysock/tags", TagFieldFind);
 #ifdef SKIP_ASM
