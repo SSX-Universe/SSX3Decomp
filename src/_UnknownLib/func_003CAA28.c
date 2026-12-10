@@ -2,42 +2,29 @@
 
 INCLUDE_ASM("_UnknownLib/func_003CAA28", func_003CAA28);
 #ifdef SKIP_ASM
-// Crossfades: out[i] mixes a[i + shift] (weight w) with a[i] (weight 1 - w) while w ramps over n samples, then the
-// last `shift` samples mix b (weight w) with a. A negative shift ramps up from 0 instead of down from 1 (name
-// unknown).
+// Cross-fades a window of samples with itself shifted by shift frames, the splice of the time-stretcher (crossfade in
+// DevvyDont's decomp; name kept func_): for a positive shift the weight runs from 1 down to 0 over the window, blending
+// a[i] with a[i - shift] and, for the last shift frames, the next window b with a; a negative shift ramps the other way.
 void func_003CAA28(float* a, float* b, float* out, int n, int shift)
 {
-    float w;
-    float step;
+    float weight, step;
+    int i;
+
     if (shift > 0) {
         step = -1.0f / n;
-        w = 1.0f;
+        weight = 1.0f;
     } else {
         shift = -shift;
         step = 1.0f / n;
-        w = 0.0f;
+        weight = 0.0f;
     }
-    if (shift < n) {
-        float* far = a + shift;
-        float* near = a;
-        float* dest = out;
-        int count = n - shift;
-        do {
-            *dest++ = w * *far++ + (1.0f - w) * *near++;
-            w += step;
-            count--;
-        } while (count != 0);
+    for (i = shift; i < n; i++) {
+        out[i - shift] = weight * a[i] + (1.0f - weight) * a[i - shift];
+        weight += step;
     }
-    if (shift > 0) {
-        float* far = b;
-        float* near = a + (n - shift);
-        float* dest = out + (n - shift);
-        int count = shift;
-        do {
-            *dest++ = w * *far++ + (1.0f - w) * *near++;
-            w += step;
-            count--;
-        } while (count != 0);
+    for (i = 0; i < shift; i++) {
+        out[n - shift + i] = weight * b[i] + (1.0f - weight) * a[n - shift + i];
+        weight += step;
     }
 }
 #endif
