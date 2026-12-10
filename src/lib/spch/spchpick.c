@@ -773,6 +773,7 @@ void iSPCH_SaveChosenSentence(SentencePickInfo* q, int key, int w0, VoxSentence*
     int n;
     int i;
     int m;
+    int j;
 
     if (STATE.key < 0 || STATE.key == key) {
         n = STATE.value++;
@@ -786,13 +787,11 @@ void iSPCH_SaveChosenSentence(SentencePickInfo* q, int key, int w0, VoxSentence*
             }
             STATE.records[n].b9 = 1;
             m = rec->b4 >> 2;
-            if (m != 0) {
-                UnkStateEntry* e = &STATE.entries[STATE.w8];
-                for (i = 0; i < m; i++) {
-                    e[i].a = q->entries[i].id;
-                    e[i].b = q->entries[i].row;
-                    e[i].c = q->buf[q->entries[i].sel];
-                }
+            j = STATE.w8;
+            for (i = 0; i < m; i++) {
+                STATE.entries[j + i].a = q->entries[i].id;
+                STATE.entries[j + i].b = q->entries[i].row;
+                STATE.entries[j + i].c = q->buf[q->entries[i].sel];
             }
             STATE.w8 += m;
         }
