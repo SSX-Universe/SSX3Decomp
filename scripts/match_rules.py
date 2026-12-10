@@ -150,6 +150,25 @@ def _same_raw_hi(a, b):
     return (int(r.group(1), 16) & 0xFFFF) == (((addr + 0x8000) >> 16) & 0xFFFF)
 
 
+# Retail's data, from the first data segment (0x43CE00) to the end of bss: a raw lui's high half must point here.
+DATA_START, DATA_END = 0x0043CE00, 0x0054ED3C
+OWN_SECTION_HI = re.compile(r"%hi\(\[\.[a-z0-9.]+\](?:\+0x[0-9a-fA-F]+)?\)$")
+
+
+def _raw_hi_own_section(a, b):
+    """Retail `lui rd, 0xNN` (splat left the %hi raw) against the C++'s `lui rd, %hi([.rodata]+off)`, a section of its
+    own object that has no address until the full link: the same instruction when 0xNN is the high half of an
+    address inside retail's data. Like the other own-section pairs it is reported as static data not linked yet."""
+    a, b = a.strip(), b.strip()
+    r = RAW_IMM_END.search(a)
+    m = OWN_SECTION_HI.search(b)
+    if not a.startswith("lui") or not r or not m or a[:r.start()].strip() != b[:m.start()].strip():
+        return False
+    hi = int(r.group(1), 16) & 0xFFFF
+    lo_addr, hi_addr = (hi << 16) - 0x8000, (hi << 16) + 0x7FFF
+    return lo_addr <= DATA_END and hi_addr >= DATA_START
+
+
 SYM_OPERAND = re.compile(r"%(hi|lo)\(([A-Za-z_$][\w$:]*)([+-]0x[0-9a-fA-F]+)?\)")
 
 
@@ -320,6 +339,9 @@ def compare(left, right):
         if _same_raw_hi(a, b):
             raw, sym = (a, b) if HI_SYM.search(b) else (b, a)
             data_renames.add((RAW_IMM_END.search(raw.strip()).group(1), HI_SYM.search(sym).group(0)))
+            return True
+        if _raw_hi_own_section(a, b):
+            data_renames.add((RAW_IMM_END.search(a.strip()).group(1), OWN_SECTION_HI.search(b.strip()).group(0)))
             return True
         if smap and _same_static_copy(a, b, smap):
             return True
