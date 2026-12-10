@@ -2,6 +2,9 @@
 #include "fe/ovstatehud.h"
 #include "util/menu.h"
 #include "render/font.h"
+#include "main/ssxapp.h"
+#include "main/game.h"
+#include "ui/uiengine.h"
 
 extern cFont* D_004A2764; // the shared font the part loads
 extern float D_004C8CA0[]; // the arrow icon record's height (the icon table at D_004C8C58, entry 4)
@@ -28,6 +31,30 @@ tUnknownHUDRiderPart::~tUnknownHUDRiderPart()
 #endif
 
 INCLUDE_ASM("_Unknown/tUnknownHUDRiderPart", func_0020EB50__20tUnknownHUDRiderPartRC5tRectT1);
+#ifdef SKIP_ASM
+// One of the 11 icons the parts share: the texture name hash, two words and the texture element it is looked up as.
+struct tUnknownHUDIcon {
+    /* 0x0 */ unsigned int Unknown0;
+    /* 0x4 */ int Unknown4;
+    /* 0x8 */ int Unknown8;
+    /* 0xC */ cTextureElement* element;
+};
+extern tUnknownHUDIcon D_004C8C58[11];
+
+// The first part to be laid out loads the shared icons and the "fefont" font; every call then lays the part out.
+void tUnknownHUDRiderPart::func_0020EB50(const tRect& rect, const tRect& area)
+{
+    if (D_004A2768 == 0) {
+        cUIEngine* engine = SSXApp->getGame()->getUI();
+        for (int i = 0; i < 11; i++) {
+            D_004C8C58[i].element = engine->mTextureBank.getElementByHashname(D_004C8C58[i].Unknown0);
+        }
+        D_004A2764 = engine->getFontInterface()->getFontByHashName(GetHashValue32("fefont"));
+        D_004A2768 = 1;
+    }
+    func_0020EC18(rect, area);
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tUnknownHUDRiderPart", func_0020EC18__20tUnknownHUDRiderPartRC5tRectT1);
 #ifdef SKIP_ASM
