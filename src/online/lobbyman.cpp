@@ -15,6 +15,7 @@
 #include "be/beintnewrace.h"
 #include "be/berules.h"
 #include "main/ssxapp.h"
+#include "main/loadscreens.h"
 #include "network/commsystem.h"
 #include "network/gamecomm.h"
 #include "ui/uiengine.h"
@@ -3358,6 +3359,74 @@ void func_00263BA8(void* object, int reason)
 #endif
 
 INCLUDE_ASM("online/lobbyman", func_00263CF0__12cGameConnMan);
+#ifdef SKIP_ASM
+// Runs the race connection each front-end frame (cRealFE::update). State 1 waits for the channel: then it shuts down
+// (reason 1) when cancelled, or creates the setup manager, sends this player's rank and goes to state 2; a channel
+// error or the timeout shuts it down (reason 0). State 2 runs the setup manager: a channel error posts event 0x113
+// (unless setup failed, state 11) and shuts down (reason 2); setup state 11 shuts down, and state 13 starts the race:
+// the lobby disconnects, the front end will restart at state 0x34, the buddy presence shows the race, player 0 takes
+// the chosen character, a new cGameComm is made on the channel and the pre-game load screen comes next.
+void cGameConnMan::func_00263CF0()
+{
+    switch (Unknown0) {
+    case 0:
+        break;
+    case 1:
+        if (cCommSystem::mCommSystem->isChannelConnected(Unknown04)) {
+            if (Unknown0C) {
+                func_00263BA8(this, 1);
+                return;
+            }
+            cBENetworkInterface* network = static_cast<cBENetworkInterface*>(SSXApp->BE->getInterface(kInt_Network));
+            cSetupMan::func_00264030(Unknown04, Unknown08, network->getIsRankedGame());
+            cSetupMan::mSetupMan->func_00264CB8(LobbyMan::mLobbyMan->Unknown8C.Str);
+            Unknown0 = 2;
+        } else if (cCommSystem::mCommSystem->getError(Unknown04) || func_unknownTimedOut()) {
+            func_00263BA8(this, 0);
+            return;
+        } else {
+            Unknown10 -= SSXApp->TimerPeriod;
+        }
+        break;
+    case 2:
+        if (cCommSystem::mCommSystem->getError(Unknown04)) {
+            int failed = cSetupMan::mSetupMan->mState == 11;
+            if (!failed) {
+                LobbyMan* lobbyMan = LobbyMan::mLobbyMan;
+                lobbyMan->mEvents.push_back(new ("NetEvent", 0x20000000, 0) online::Event(0x113));
+            }
+            func_00263BA8(this, 2);
+            return;
+        }
+        cSetupMan::mSetupMan->func_002642B8();
+        int start = 0;
+        int state = cSetupMan::mSetupMan->mState;
+        if (state == 13) {
+            start = 1;
+        } else if (state == 11) {
+            func_00263BA8(this, 2);
+        }
+        if (start) {
+            cSetupMan::func_00264098();
+            LobbyMan::mLobbyMan->func_0025B800();
+            cRealFE::setStartState(0x34);
+            BuddyMan::func_unknownInstance()->func_00262768(1, 9, LobbyMan::mLobbyMan->Unknown98.Str, 0, 0);
+            cBENetworkInterface* network = static_cast<cBENetworkInterface*>(SSXApp->BE->getInterface(kInt_Network));
+            cBENewPlayerInterface* player = static_cast<cBENewPlayerInterface*>(SSXApp->BE->getInterface(kInt_Newplayer));
+            player->setRiderCharID(0, network->getMyCharacterID());
+            player->submit();
+            network->backupCharProfile(0);
+            if (cGameComm::mGameComm) {
+                cGameComm::destroy();
+            }
+            cGameComm::construct(Unknown04, Unknown08);
+            SSXApp->setNextModule(new ("cPreGameLoadScreen", 0x100, 0) cPreGameLoadScreen);
+            Unknown0 = 0;
+        }
+        break;
+    }
+}
+#endif
 
 INCLUDE_RODATA("online/lobbyman", D_00480610);
 

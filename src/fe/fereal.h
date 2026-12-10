@@ -34,6 +34,7 @@ public:
     cGameConnMan();
     virtual ~cGameConnMan();
     void func_00263CF0(); // unnamed (see docs/unnamed_symbols.md): cRealFE::update calls it
+    bool func_unknownTimedOut() const { return Unknown10 < 0.0f; } // inline in retail; no name known
 
     /* 0x00 */ int Unknown0;   // the state: 1 once connecting
     /* 0x04 */ int Unknown04;  // the race channel
