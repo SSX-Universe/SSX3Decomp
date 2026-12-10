@@ -1560,3 +1560,4 @@ written (user-reviewed 2026-12-10); the real current-buffer variable is unconfir
 - Tried (all 73.13%): bool flag, flag declared after the locals, SetDefaultDrawState, a const graphics pointer, a
   flash pointer walk, a count-down loop. Earlier attempt (2026-12-04, 69.5-71.8%): reference/index/pointer loops,
   continue form, the setup as an inline helper.
+| _UnknownLib/func_003B0948 | `__23PS2_SONY_CODEC_INTERNAL` | 56.50% | equivalent | Retail keeps the poison (3) stores and links each list head to itself twice; our compiler deletes the dead stores. volatile links give the right size but a different order (50%), so they were not kept. |
