@@ -131,8 +131,6 @@ SSX_VD_PS2_SINGLE_BUFFERD::~SSX_VD_PS2_SINGLE_BUFFERD()
 INCLUDE_ASM("movie/ps2/ps2videodriver", func_002548D0__25SSX_VD_PS2_SINGLE_BUFFERD);
 #ifdef SKIP_ASM
 // Draws the frame's tiles as textured quads, column by column, over an orthographic screen-sized viewport.
-// 97.14%: retail holds 1.0 in f22 and loads mGraphicsMan after the vertex copies (see
-// docs/problematic_functions.md).
 void SSX_VD_PS2_SINGLE_BUFFERD::func_002548D0()
 {
     while (!m_pGrMan->IsRenderReady()) {
@@ -153,9 +151,9 @@ void SSX_VD_PS2_SINGLE_BUFFERD::func_002548D0()
     }
     float width = Unknown4C * 16.0f;
     float left = Unknown40 + 0.5f;
-    float right = left + width;
     vertices[0].Uv.x = 0.0f;
     vertices[0].Uv.y = 0.0f;
+    float right = left + width;
     vertices[1].Uv.x = 1.0f;
     vertices[1].Uv.y = 0.0f;
     vertices[2].Uv.x = 0.0f;
@@ -167,24 +165,14 @@ void SSX_VD_PS2_SINGLE_BUFFERD::func_002548D0()
     for (int row = 0; row < Unknown1C; row++) {
         float offset = 0.0f;
         for (int j = 0; j < Unknown20; j++) {
-            float height = Unknown24[j] * Unknown50;
             float top = Unknown44 + 0.5f + offset;
-            float bottom = top + height;
+            float height = Unknown24[j] * Unknown50;
             D_004A5B80->SetTexture(m_ppTex[tile]->m_iTexID, 0);
-            t4Vector position;
-            position.x = left;
-            position.y = top;
-            position.z = Unknown48;
-            position.w = 1.0f;
+            vertices[0].Position = t4Vector(left, top, Unknown48, 1.0f);
+            vertices[1].Position = t4Vector(right, top, Unknown48, 1.0f);
+            vertices[2].Position = t4Vector(left, top + height, Unknown48, 1.0f);
+            vertices[3].Position = t4Vector(right, top + height, Unknown48, 1.0f);
             offset += height;
-            vertices[0].Position = position;
-            position.x = right;
-            vertices[1].Position = position;
-            position.x = left;
-            position.y = bottom;
-            vertices[2].Position = position;
-            position.x = right;
-            vertices[3].Position = position;
             m_pGrMan->UnknownVirtual71(4, vertices, 0);
             tile++;
         }
