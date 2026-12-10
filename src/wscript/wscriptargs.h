@@ -1588,6 +1588,28 @@ struct tAddChildData {
     /* 0x18 */ WScriptNullType Null;
 };
 
+// The checking function's arguments (func_00306E68; PSP layout of tCheckGateData). Size 0x10.
+struct tCheckGateData {
+    tCheckGateData()
+    {
+        InstId1.m_ID = 0xFFFFFFFF;
+        InstId2.m_ID = 0xFFFFFFFF;
+        InstId3.m_ID = 0xFFFFFFFF;
+    }
+    tCheckGateData(const WScriptNullType& null)
+    {
+        InstId1.m_ID = 0xFFFFFFFF;
+        InstId2.m_ID = 0xFFFFFFFF;
+        InstId3.m_ID = 0xFFFFFFFF;
+        Null = null;
+    }
+
+    /* 0x00 */ tResourceID InstId1; // the gate before
+    /* 0x04 */ tResourceID InstId2; // the gate checked
+    /* 0x08 */ tResourceID InstId3; // the gate after
+    /* 0x0C */ WScriptNullType Null;
+};
+
 // The instance a script argument names, or the script's own instance.
 static inline tInstanceRecord* GetScriptInstance(const tResourceID& instId)
 {
