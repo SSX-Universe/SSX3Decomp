@@ -48,8 +48,8 @@ struct tDisplayMode {
     /* 0x90 */ int Unknown90; // a GS frame buffer PSM
     /* 0x94 */ int Unknown94; // a GS frame buffer PSM: 0, 1 and 2 name the mode 32, 24 and 16 bpp
     /* 0x98 */ int Unknown98; // the GS z buffer PSM
-    /* 0x9C */ int Unknown9C;
-    /* 0xA0 */ int UnknownA0;
+    /* 0x9C */ bool Unknown9C; // interlaced (SetDisplayMode passes it and its inverse to func_0037BD98)
+    /* 0xA0 */ bool UnknownA0; // func_0037BD98's dtv flag
 };
 
 // Four halfwords set from the viewport window (no source name): func_00376938 fits the window to the screen,
@@ -250,6 +250,8 @@ public:
     virtual void ShadowClearLockTexture(int textureId, const tARGB& colour);
     virtual void DrawSprite(const t4Vector& position, const t2Vector& size, const t2Vector& uv0, const t2Vector& uv1,
                             const tARGB& colour);
+    virtual void DrawRotatedSprite(const t4Vector& position, const t2Vector& size, const t2Vector& uv0,
+                                   const t2Vector& uv1, const tARGB& colour, float rotation, int count);
     virtual void GenerateBlendedMatrices(const t4Matrix* matrices, int* unknown, const tMdfBlendedMatrix* table,
                                          int count, t4Matrix* out); // slot 111
     virtual int GetOutCode(const t4Vector& pos);
@@ -358,9 +360,11 @@ public:
     void func_00386DD0(const tUnknownStrip* strips, int numStrips, int unknown1, int unknown2, bool unknown3);
     void func_00387EC0(const void* unknown00, const void* unknown04, int numVerts, int unknown1, int unknown2,
                        bool unknown3, float unknown4, float unknown5); // draws one strip
-    // Sets the display up from one mode's values.
-    void func_0037BD98(int unknown80, int unknown84, int unknown88, int unknown8C, int unknown90, int unknown94,
-                       int unknown98, int unknown1, bool unknown2, bool unknown3, int unknownA0);
+    // Sets the display up from one mode's values (DevvyDont: applyDisplayMode): the display and frame buffer
+    // sizes and formats, the GS reset arguments, the VRAM pages; false if zFormat does not suit frameFormat.
+    bool func_0037BD98(unsigned int displayWidth, unsigned int displayHeight, unsigned int frameWidth,
+                       unsigned int frameHeight, unsigned int displayFormat, unsigned int frameFormat,
+                       unsigned int zFormat, short resetMode, short interlace, short fieldMode, bool dtv);
     void loadexecpurge(); // removes the GS and DMA interrupt handlers (slot 119)
     void InitCharModelPart(tMdfModelHeader* header, int part, tMdfBlendedMatrix* table, const t4Matrix* matrices);
     void func_0037CBC8(int textureId, int value); // passes both on to the texture manager's func_003691B0
@@ -436,7 +440,8 @@ public:
     /* 0x59C4 */ int NumDisplayModes;
     /* 0x59C8 */ int CurrentDisplayMode;
     /* 0x59CC */ tDisplayMode* DisplayModes;
-    /* 0x59D0 */ char Unknown59D0[0x10];
+    /* 0x59D0 */ int Unknown59D0; // 1 when the display buffer is 16-bit (func_0037BD98)
+    /* 0x59D4 */ char Unknown59D4[0xC];
     /* 0x59E0 */ tGS_DIMX Unknown59E0; // the GS dither matrix (func_0037C198 sets it)
     /* 0x59E8 */ int Unknown59E8; // EnableFilter and DisableFilter set it
     /* 0x59EC */ unsigned int Unknown59EC[3]; // an RGB scale, 128 is 1.0 (func_0037C570/func_0037C638)
@@ -456,18 +461,26 @@ public:
     /* 0x5A2C */ char* Unknown5A2C;          // where it ends
     /* 0x5A30 */ unsigned int Unknown5A30; // the frame buffer's width in pixels (XYOFFSET centres on it)
     /* 0x5A34 */ unsigned int Unknown5A34; // its height
-    /* 0x5A38 */ char Unknown5A38[0x4];
+    /* 0x5A38 */ unsigned int Unknown5A38; // the display buffer's PSM
     /* 0x5A3C */ unsigned int Unknown5A3C; // the frame buffer's PSM (FRAME register)
     /* 0x5A40 */ int Unknown5A40; // a GS z buffer format (0x31 is PSMZ24)
-    /* 0x5A44 */ char Unknown5A44[0x8];
+    /* 0x5A44 */ short Unknown5A44; // sceGsResetGraph's interlace argument
+    /* 0x5A46 */ short Unknown5A46; // its field/frame mode argument
+    /* 0x5A48 */ short Unknown5A48; // its output mode argument (2)
+    /* 0x5A4A */ char Unknown5A4A[0x2];
     /* 0x5A4C */ bool mDTV; // GetDTV returns it
     /* 0x5A50 */ unsigned int Unknown5A50; // the frame buffer's width in 64-pixel units (FRAME register)
     /* 0x5A54 */ int Unknown5A54; // the displayed picture's width in pixels (TakeScreenGrab copies it)
     /* 0x5A58 */ int Unknown5A58; // its height
     /* 0x5A5C */ int Unknown5A5C; // the displayed buffer's width in 64-pixel units
-    /* 0x5A60 */ char Unknown5A60[0x14];
+    /* 0x5A60 */ int Unknown5A60; // DISPLAY MAGV (0)
+    /* 0x5A64 */ int Unknown5A64; // DISPLAY MAGH, from the display width
+    /* 0x5A68 */ unsigned int Unknown5A68; // the display buffer's size in VRAM pages
+    /* 0x5A6C */ unsigned int Unknown5A6C; // the frame buffer's size in VRAM pages
+    /* 0x5A70 */ unsigned int Unknown5A70; // the z buffer's size in VRAM pages
     /* 0x5A74 */ int Unknown5A74; // getCurrentFrameCount returns it
-    /* 0x5A78 */ char Unknown5A78[0x8];
+    /* 0x5A78 */ unsigned int Unknown5A78; // the frame buffer's base page as allocated
+    /* 0x5A7C */ unsigned int Unknown5A7C; // the display buffer's base page
     /* 0x5A80 */ unsigned int Unknown5A80; // the z buffer's base page
     /* 0x5A84 */ unsigned int Unknown5A84; // the frame buffer's base page (FRAME register)
     /* 0x5A88 */ unsigned int Unknown5A88; // GetDisplayBufferAddress returns it

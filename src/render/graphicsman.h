@@ -503,9 +503,9 @@ public:
     // in cBoardSparkFX::render draws one sprite at a position, with a size, a UV range and a colour.
     virtual void DrawSprite(const t4Vector& position, const t2Vector& size, const t2Vector& uv0, const t2Vector& uv1,
                             const tARGB& colour);
+    // slot 79: draws a rotated textured quad, count times (PSP signature)
     virtual void DrawRotatedSprite(const t4Vector& position, const t2Vector& size, const t2Vector& uv0,
-                                  const t2Vector& uv1, const tARGB& colour, int unknown,
-                                  float rotation); // slot 79: draws a rotated textured quad
+                                   const t2Vector& uv1, const tARGB& colour, float rotation, int count);
     // slot 80 (PSP name): draws str with font at a screen position
     virtual void DrawString3D(cFont& font, float x, float y, const char* str, float scaleX, float scaleY,
                               float uScale, float vScale, const tARGB& colour, float z);
