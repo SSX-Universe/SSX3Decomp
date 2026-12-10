@@ -213,27 +213,27 @@ void cLensFxMan::_drawFrameCallBack(void* data)
 
 INCLUDE_ASM("visualfx/lensfx", SampleLens__10cLensFxMan);
 #ifdef SKIP_ASM
-// Samples the Z buffer for the halos that asked. A sample that fails takes the value from index 1 of the arrays,
-// past their one declared entry. Partial: retail has that entry's offset folded to a constant (0x6088), where
-// these locals multiply it out at run time.
+// Samples the Z buffer for the halos that asked. A sample that fails takes the value from the other buffer's entry
+// (!buffer), which is past the one declared entry of the arrays: an out-of-range read in the original.
 void cLensFxMan::SampleLens()
 {
     if (!mbLocked) {
-        int last = 1;
         int buffer = 0;
         if (cLensFxMan::mbDrawSun) {
             for (int i = 0; i < mNumViews; i++) {
-                if (mSunHalo[0][i].mbRequestZSample) {
+                int prev = !buffer;
+                if (mSunHalo[buffer][i].mbRequestZSample) {
                     float depth = 0.0f;
-                    if (sampleZBuffer(mSunHalo[0][i], depth)) {
-                        mSunHalo[0][i].mfOcclude = depth;
+                    if (sampleZBuffer(mSunHalo[buffer][i], depth)) {
+                        mSunHalo[buffer][i].mfOcclude = depth;
                     } else {
-                        mSunHalo[0][i].mfOcclude = mSunHalo[last][i].mfOcclude;
+                        mSunHalo[buffer][i].mfOcclude = mSunHalo[prev][i].mfOcclude;
                     }
                 }
             }
         }
         for (int view = 0; view < mNumViews; view++) {
+            int prev = !buffer;
             for (int j = 0; j < mNumHalo[buffer][view]; j++) {
                 if (mLightHalo[buffer][view][j].mbRequestZSample) {
                     float depth = 0.0f;
@@ -241,7 +241,7 @@ void cLensFxMan::SampleLens()
                         mLightHalo[buffer][view][j].mpHalo->m_fOcclude[view] = depth;
                     } else {
                         mLightHalo[buffer][view][j].mpHalo->m_fOcclude[view] =
-                            mLightHalo[last][view][j].mpHalo->m_fOcclude[view];
+                            mLightHalo[prev][view][j].mpHalo->m_fOcclude[view];
                     }
                 }
             }
@@ -255,22 +255,14 @@ INCLUDE_ASM("visualfx/lensfx", ProcessLens__10cLensFxMani);
 // Takes the viewport's camera, then projects the view's halos with it.
 void cLensFxMan::ProcessLens(int view)
 {
-    cLensFxMan* self = this;
+    int buffer = 0;
     cGraphicsMan* graphics = D_004A5B80;
-    self->mViewInfo.mViewRect = graphics->GetViewportWindow();
-    self->mViewInfo.mViewMat = graphics->GetView();
-    int i = 0;
-    graphics->UnknownVirtual30(&self->mViewInfo.mFOV, &self->mViewInfo.mZNear, &self->mViewInfo.mZFar);
-    cSunHalo* sun = self->mSunHalo[0];
-    sun[view].Process(self->mViewInfo, view);
-    if (i < self->mNumHalo[0][view]) {
-        cLightHalo (*lights)[256] = self->mLightHalo[0];
-        cLightHalo* halo = lights[view];
-        do {
-            halo->Process(self->mViewInfo);
-            i++;
-            halo++;
-        } while (i < self->mNumHalo[0][view]);
+    mViewInfo.mViewRect = graphics->GetViewportWindow();
+    mViewInfo.mViewMat = graphics->GetView();
+    graphics->UnknownVirtual30(&mViewInfo.mFOV, &mViewInfo.mZNear, &mViewInfo.mZFar);
+    mSunHalo[buffer][view].Process(mViewInfo, view);
+    for (int i = 0; i < mNumHalo[buffer][view]; i++) {
+        mLightHalo[buffer][view][i].Process(mViewInfo);
     }
 }
 #endif
@@ -279,14 +271,14 @@ INCLUDE_ASM("visualfx/lensfx", DrawLens__10cLensFxMani);
 #ifdef SKIP_ASM
 void cLensFxMan::DrawLens(int view)
 {
+    int buffer = 0;
     if (cLensFxMan::mbDrawSun) {
-        cSunHalo* sun = mSunHalo[0];
-        sun[view].Render(mViewInfo, view);
+        mSunHalo[buffer][view].Render(mViewInfo, view);
     }
     beginDrawFrame();
-    for (int i = 0; i < mNumHalo[0][view]; i++) {
-        if (mLightHalo[0][view][i].mbOnScreen) {
-            mLightHalo[0][view][i].Render(view);
+    for (int i = 0; i < mNumHalo[buffer][view]; i++) {
+        if (mLightHalo[buffer][view][i].mbOnScreen) {
+            mLightHalo[buffer][view][i].Render(view);
         }
     }
     endDrawFrame();
