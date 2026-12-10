@@ -72,6 +72,8 @@ public:
     // Cruise behaviours (PSP names).
     void followPathCruise(tCruiseCmd& cmd);
     void jumpSetupCruise(tCruiseCmd& cmd);
+    void avoidTargetCruise(tCruiseCmd& cmd);
+    void attackTargetCruise(tCruiseCmd& cmd);
     cComputer(bool isActor);
     ~cComputer();
     virtual void getControlCmd(tControlCmd& cmd);
