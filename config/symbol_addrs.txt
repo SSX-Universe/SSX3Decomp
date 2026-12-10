@@ -4184,6 +4184,8 @@ renderText__13cOVStateHUD1PP5cFontPCQ213cOVStateHUD1P7tHUDDefiPCciPC8t2VectorT6P
 renderText__13cOVStateHUD1PP5cFontPCQ213cOVStateHUD1P7tHUDDefiifPCciPC8t2VectorT8PC5tARGBP5tRectii = 0x001F1E28; //type:func
 renderText__13cOVStateHUD1PP5cFontPCQ213cOVStateHUD1P7tHUDDefiPCUsiPC8t2VectorT6PC5tARGBP5tRectii = 0x001F22E8; //type:func
 renderText__13cOVStateHUD1PP5cFontPCQ213cOVStateHUD1P7tHUDDefiifPCUsiPC8t2VectorT8PC5tARGBP5tRectii = 0x001F25E0; //type:func
+renderMultiText__13cOVStateHUD1PP5cFontPCQ213cOVStateHUD1P7tHUDDefiPCciP5tRect = 0x001F2AA0; //type:func
+renderMultiText__13cOVStateHUD1PP5cFontPCQ213cOVStateHUD1P7tHUDDefiPCUsiP5tRect = 0x001F2DB0; //type:func
 __16cBXLoadIndicator = 0x001F30C0; //type:func
 Init__16cBXLoadIndicator = 0x001F30D8; //type:func
 DeInit__16cBXLoadIndicator = 0x001F3170; //type:func
@@ -4541,6 +4543,7 @@ func_0021F9B0__13cOVStateHUD1PfPCQ213cOVStateHUD1P7tHUDDefP6cRideri = 0x0021F9B0
 renderMissionIndicator__13cOVStateHUD1PPCQ213cOVStateHUD1P7tHUDDef = 0x0021FD38; //type:func
 renderSpeed__13cOVStateHUD1PPCQ213cOVStateHUD1P7tHUDDefP6cRideri = 0x002200C0; //type:func
 func_002204A0__13cOVStateHUD1PPCQ213cOVStateHUD1P7tHUDDefb = 0x002204A0; //type:func
+renderNISSkipMessage__13cOVStateHUD1PPCQ213cOVStateHUD1P7tHUDDeff = 0x00220AD0; //type:func
 __13cFEStateLodge = 0x00220D38; //type:func
 _$_13cFEStateLodge = 0x00220D70; //type:func
 __24cFEStateLodgeRiderDetail = 0x00220D98; //type:func

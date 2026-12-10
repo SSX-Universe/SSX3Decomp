@@ -216,6 +216,7 @@ public:
     virtual int handleEvent(int event, void* data);
     virtual void onCreateScreen();
     virtual void onUpdate();
+    virtual void onRender2D();
     // The left edge of an element of the given width (July 17 name; retail takes int where July 17 has char, as no
     // sign extension is made, and has no trailing bool: neither caller sets a3). align is 0 for centred and positive
     // for right aligned; flags bit 0 mirrors the position, and bit 1 then keeps the alignment.
@@ -291,6 +292,12 @@ public:
     // Unnamed: draws count copies of the icon at defs[16] side by side, centred on pos or at the element place.
     void func_0021F338(const tHUDDef* defs, int count, int flags, const t2Vector* pos, const t2Vector* scaleMul,
                        float alpha);
+    // Draws text at element idx wrapped to the element width (PSP names and signatures); rect gets the extent.
+    void renderMultiText(cFont* font, const tHUDDef* defs, int idx, const char* str, int reflect, tRect* rect);
+    void renderMultiText(cFont* font, const tHUDDef* defs, int idx, const unsigned short* str, int reflect,
+                         tRect* rect);
+    // Draws the NIS skip message (PSP name and signature).
+    void renderNISSkipMessage(const tHUDDef* defs, float frame);
 
     /* 0x048 */ tHUDRiderInfo mRiderInfo[2]; // PSP name (0x50 on the PSP)
     /* 0x160 */ int Unknown160; // set to 1 by event 8; 0x160-0x168 are cleared by event 9 (no PSP equivalent)
