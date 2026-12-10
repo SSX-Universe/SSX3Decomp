@@ -197,6 +197,48 @@ cIrradiance& cIrradiance::operator*(float scale)
 #endif
 
 INCLUDE_ASM("render/irradiance", func_00389840__11cIrradianceRC8t3Matrixii);
+#ifdef SKIP_ASM
+// Rotates the lighting of channels first to last by rotation. Rows 7 to 9 are the linear terms, a vector;
+// rows 1 to 6 are the quadratic form (the three squares, then the three cross terms).
+void cIrradiance::func_00389840(const t3Matrix& rotation, int first, int last)
+{
+    float m00 = rotation[0][0];
+    float m01 = rotation[0][1];
+    float m02 = rotation[0][2];
+    float m10 = rotation[1][0];
+    float m11 = rotation[1][1];
+    float m12 = rotation[1][2];
+    float m20 = rotation[2][0];
+    float m21 = rotation[2][1];
+    float m22 = rotation[2][2];
+    for (int i = first; i <= last; i++) {
+        float r1 = Data[1][i];
+        float r2 = Data[2][i];
+        float r3 = Data[3][i];
+        float r4 = Data[4][i];
+        float r5 = Data[5][i];
+        float r6 = Data[6][i];
+        float r7 = Data[7][i];
+        float r8 = Data[8][i];
+        float r9 = Data[9][i];
+        Data[1][i] = r2 * m01 * m01 + r3 * m02 * m02 + r4 * m00 * m01 + r1 * m00 * m00 + r6 * m01 * m02
+                     + r5 * m00 * m02;
+        Data[2][i] = r6 * m11 * m12 + r5 * m10 * m12 + r2 * m11 * m11 + r3 * m12 * m12 + r1 * m10 * m10
+                     + r4 * m10 * m11;
+        Data[3][i] = r3 * m22 * m22 + r5 * m20 * m22 + r4 * m20 * m21 + r2 * m21 * m21 + r1 * m20 * m20
+                     + r6 * m21 * m22;
+        Data[4][i] = r4 * m10 * m01 + 2.0f * r2 * m01 * m11 + r5 * m00 * m12 + 2.0f * r3 * m02 * m12
+                     + r6 * m11 * m02 + r6 * m01 * m12 + r5 * m10 * m02 + r4 * m00 * m11 + 2.0f * r1 * m00 * m10;
+        Data[5][i] = r4 * m20 * m01 + r6 * m21 * m02 + r4 * m00 * m21 + r5 * m00 * m22 + 2.0f * r1 * m00 * m20
+                     + 2.0f * r2 * m01 * m21 + 2.0f * r3 * m02 * m22 + r5 * m20 * m02 + r6 * m01 * m22;
+        Data[6][i] = 2.0f * r1 * m10 * m20 + r4 * m10 * m21 + r5 * m20 * m12 + 2.0f * r3 * m12 * m22
+                     + r6 * m21 * m12 + r5 * m10 * m22 + r6 * m11 * m22 + r4 * m20 * m11 + 2.0f * r2 * m11 * m21;
+        Data[7][i] = r9 * m02 + r8 * m01 + r7 * m00;
+        Data[8][i] = r7 * m10 + r9 * m12 + r8 * m11;
+        Data[9][i] = r9 * m22 + r8 * m21 + r7 * m20;
+    }
+}
+#endif
 
 INCLUDE_ASM("render/irradiance", func_00389C38__11cIrradiancePC8t4Vector);
 #ifdef SKIP_ASM

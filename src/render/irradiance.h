@@ -23,8 +23,8 @@ public:
     void func_003896C0(const t4Vector& colour, float scale);
     void func_0038A6A8(const t4Vector& position, const tLightRecord* light); // adds one light (not decompiled yet)
     void func_00389C38(const t4Vector* pos);
-    // Unnamed: rotates the rows' spherical harmonics by rotation (not decompiled yet; func_00389CB8 passes 3, 3).
-    void func_00389840(const t3Matrix& rotation, int unknown1, int unknown2);
+    // Unnamed: rotates the spherical harmonics of channels first to last by rotation (func_00389CB8: 3, 3).
+    void func_00389840(const t3Matrix& rotation, int first, int last);
     void func_00389CB8(const t4Vector* pos, float scale); // adds a sun term towards pos
     cIrradiance& operator*(float scale); // PSP name: scales every row in place
 
