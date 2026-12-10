@@ -10758,6 +10758,7 @@ AddBlendedMatrix__12cGraphicsManR17tMdfBlendedMatrix = 0x003698E0; //type:func
 func_00369A78__FPC17tMdfBlendedMatrixT0iii = 0x00369A78; //type:func
 FlushRenderer__12cGraphicsMan = 0x00369C28; //type:func
 RenderModel__12cGraphicsManPC15tInstanceRecordPC8t4MatrixT2i = 0x00369CB0; //type:func
+RenderIndexedTriList__12cGraphicsManiiPCUcPC8t3VectorPC8t2VectorPC5tARGBRC8t3Vector = 0x00369CF8; //type:func
 update__12cGraphicsMan = 0x00369FF0; //type:func PSP twin - cGraphicsMan.update (empty virtual base update, called non-virtually by cPS2GraphicsMan.update)
 UploadTextures__12cGraphicsMan = 0x00369FF8; //type:func
 PurgeTextures__12cGraphicsMan = 0x0036A020; //type:func
