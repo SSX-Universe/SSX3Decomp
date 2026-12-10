@@ -288,7 +288,7 @@ segments:
       - [0xdb648, cpp, path/patheditmenu]
       - [0xdbac8, cpp, _Unknown/func_001DAAC8]  # needs to be sorted
       - [0xdbbd0, cpp, _Unknown/func_001DABD0]  # needs to be sorted
-      - [0xdbcb8, cpp, _Unknown/func_001DACB8]
+      - [0xdbcb8, asm]  # game code: the debug lobby PersonaMenu<...> constructor. Its mangled name is 254 bytes, over splat's 253-byte filename limit, so splat writes func_001DACB8.s and INCLUDE_ASM (which names the file after the symbol) cannot include it
       - [0xdbe20, cpp, _Unknown/func_001DAE20]  # needs to be sorted
       - [0xdbf08, cpp, _Unknown/func_001DAF08]  # needs to be sorted
       - [0xdc028, cpp, _Unknown/func_001DB028]  # needs to be sorted
