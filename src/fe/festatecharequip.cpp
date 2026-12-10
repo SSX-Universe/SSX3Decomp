@@ -497,51 +497,55 @@ bool cFEStateCharEquip::onInputBegin(cUIInput* input)
 
 INCLUDE_ASM("fe/festatecharequip", onWidgetEvent__17cFEStateCharEquipP8cUIThingUi);
 #ifdef SKIP_ASM
+// Next opens a folder or buys/equips the item under the cursor, previous goes up a folder or leaves the
+// screen, and gaining focus refreshes the preview. Ported from DevvyDont's matching body.
 void cFEStateCharEquip::onWidgetEvent(cUIThing* widget, unsigned int event)
 {
     if (!widget)
         return;
     switch (event) {
-    case cUIState::kONNEXT:
-        if (mpMenu) {
-            int index = mpMenu->mScrollItemOffset + widget->getMiscData();
-            if (index < mNumItems) {
-                tUnknownEquipItem* item = mItems[index];
-                if (item->mFlags & 0x20) {
-                    int folder = item->mId;
-                    mCurrentStackPos++;
-                    updateHeading(folder);
-                    mFolderStack[mCurrentStackPos] = folder;
-                    func_0019B180(folder);
-                    func_0019B618(1, 1);
-                    if (folder == D_004A11E0)
-                        mCameraState = 3;
-                } else if (item->mFlags & 4) {
-                    bool equipping = mMode == 1;
-                    if (equipping) {
-                        int cost = item->mCost;
-                        if (cost > 0)
-                            cost *= 10;
-                        if (mPrice >= cost)
-                            func_0019C7E8(item);
-                    } else {
-                        int* widths = mRowWidth;
-                        cBEBoltInterface* bolts =
-                            static_cast<cBEBoltInterface*>(cBE::getBE()->getInterface(kInt_Unknown9));
-                        if (!(widths[widget->getMiscData()] + mScrollValue > D_004A18D8)) {
-                            if (func_0019BEE8()) {
-                                mScrollValue = bolts->func_0014B478(mUserNum, mCategory);
-                                func_0019B618(0, 1);
-                                func_0019BC90();
-                                func_0019BD48(widths[widget->getMiscData()]);
-                                func_0019ACA0();
-                            }
-                        }
-                    }
-                }
-            }
+    case cUIState::kONNEXT: {
+        if (!mpMenu)
+            return;
+        int index = mpMenu->mScrollItemOffset + widget->getMiscData();
+        if (index >= mNumItems)
+            return;
+        tUnknownEquipItem* item = mItems[index];
+        int folder = item->mId;
+        if (item->mFlags & 0x20) {
+            mCurrentStackPos++;
+            updateHeading(folder);
+            mFolderStack[mCurrentStackPos] = folder;
+            func_0019B180(folder);
+            func_0019B618(1, 1);
+            if (folder == D_004A11E0)
+                mCameraState = 3;
+            return;
         }
-        break;
+        if (!(item->mFlags & 4))
+            return;
+        bool equipping = mMode == 1;
+        if (equipping) {
+            int cost = item->mCost;
+            if (cost > 0)
+                cost *= 10;
+            if (mPrice < cost)
+                return;
+            func_0019C7E8(item);
+            return;
+        }
+        cBEBoltInterface* bolts = static_cast<cBEBoltInterface*>(cBE::getBE()->getInterface(kInt_Unknown9));
+        if (D_004A18D8 < mRowWidth[widget->getMiscData()] + mScrollValue)
+            return;
+        if (!func_0019BEE8())
+            return;
+        mScrollValue = bolts->func_0014B478(mUserNum, mCategory);
+        func_0019B618(0, 1);
+        func_0019BC90();
+        func_0019BD48(mRowWidth[widget->getMiscData()]);
+        func_0019ACA0();
+        return;
+    }
     case cUIState::kONPREV:
         if (mCurrentStackPos > 0) {
             if (mFolderStack[mCurrentStackPos] == D_004A11E0)
