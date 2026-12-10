@@ -859,7 +859,7 @@ extern char D_12B0[];
 extern char D_12B8[];
 extern int D_004A4380;
 
-// 84.50%: register allocation; see docs/problematic_functions.md.
+// 84.94%: register allocation; see docs/problematic_functions.md.
 // Draws a strip of menu vertices in packets of at most 0x48, each overlapping the last by two.
 void cPS2GraphicsMan::func_00379860(int numVertices, const tUnknownMenuVertex* vertices)
 {
@@ -1023,6 +1023,90 @@ cGridMesh* cPS2GraphicsMan::CreateGridMesh(int width, int height, int flags)
 INCLUDE_ASM("render/ps2graphicsman", DrawCharModel__15cPS2GraphicsManPC15tMdfModelHeaderPCcfbi);
 
 INCLUDE_ASM("render/ps2graphicsman", DrawCharShadowModel__15cPS2GraphicsManPC15tMdfModelHeaderPCcRC5tARGB);
+#ifdef SKIP_ASM
+extern char D_70[]; // VU1 micro addresses 0x70 and 0x80 (absolute in retail, no relocation)
+extern char D_80[];
+
+// DrawCharShadowModel's per-material GIF header: the shade as the vertex colour (scaled by 128, Q = 1). No PSP
+// counterpart (DevvyDont's inline; retail needs it to keep the packet pointer in memory).
+static inline void DrawCharShadowModel_colour(unsigned long*& p, const tARGB& shade)
+{
+    float one = 1.0f;
+    p[1] = 0;
+    p[2] = 0;
+    p[3] = 0x5000000211000000;
+    p[4] = 0x1000000000008001;
+    p[5] = 0xE;
+    p[6] = static_cast<unsigned long>(static_cast<int>(shade.R * 128.0f)) |
+           static_cast<unsigned long>(static_cast<int>(shade.G * 128.0f)) << 8 |
+           static_cast<unsigned long>(static_cast<int>(shade.B * 128.0f)) << 16 |
+           static_cast<unsigned long>(static_cast<int>(shade.A * 128.0f)) << 24 |
+           static_cast<unsigned long>(reinterpret_cast<unsigned int&>(one)) << 32;
+    p[7] = 1;
+    p += 8;
+}
+
+// DrawCharShadowModel's matrix upload: count matrices from matrices (by ids) unpacked to VU memory, then the
+// microprogram calls. No PSP counterpart (DevvyDont's inline).
+static inline void DrawCharShadowModel_matrices(unsigned long*& p, const t4Matrix* matrices, int count, const int* ids)
+{
+    unsigned long* q = p;
+    q[0] = static_cast<long>(((count << 2) + 2) | 0x10000000);
+    q[1] = 0;
+    q[2] = static_cast<unsigned long>(0x8000) << 45;
+    q[3] = static_cast<unsigned long>(static_cast<unsigned int>((count << 18) | 0x6C000011)) << 32 | 0x1000101;
+    q += 4;
+    for (int k = 0; k < count; k++) {
+        *reinterpret_cast<t4Matrix*>(q) = matrices[ids[k]];
+        q += 8;
+    }
+    q[0] = static_cast<unsigned long>(count) << 32 | 0x600103FF;
+    q[1] = static_cast<unsigned long>((reinterpret_cast<unsigned int>(D_80) >> 3) | 0x14000000) |
+           static_cast<unsigned long>((reinterpret_cast<unsigned int>(D_70) >> 3) | 0x14000000) << 32;
+    q += 2;
+    p = q;
+}
+
+// Draws a character model flat in shade, as its shadow: an untextured, fixed-alpha draw state, then for each
+// material flagged 1 a colour header and the blended matrices of each of its tracks. Ported from DevvyDont's
+// matching body.
+void cPS2GraphicsMan::DrawCharShadowModel(const tMdfModelHeader* header, const char* data, const tARGB& shade)
+{
+    unsigned long* start = VifPtr;
+    unsigned long* packet = reinterpret_cast<unsigned long*>(reinterpret_cast<unsigned int>(start) | 0x30000000);
+    m_pCurrentDrawState->clampMode(3, 1);
+    m_pCurrentDrawState->blendMode(1);
+    int refIndex = 0;
+    m_pCurrentDrawState->blendMode(0xB, 1);
+    m_pCurrentDrawState->alphaFix(0x64, 1);
+    m_pCurrentDrawState->depthTestMode(2);
+    m_pCurrentDrawState->alphaTestMode(3);
+    m_pCurrentDrawState->alphaTestRef(0x14);
+    m_pCurrentDrawState->m_textureState.m_texid[0] = -1;
+    m_pCurrentDrawState->m_textureState.m_texid[1] = -1;
+    const tUnknownMdfMaterial* material = reinterpret_cast<const tUnknownMdfMaterial*>(data + header->Unknown20);
+    for (int i = 0; i < header->Unknown48; i++, material++) {
+        if (material->Flags & 1) {
+            packet[0] = 0x10000003;
+            DrawCharShadowModel_colour(packet, shade);
+            tUnknownMdfMatrixRefs* refs = &header->Unknown3C[refIndex];
+            for (int j = 0; j < material->NumTracks; j++, refs++) {
+                DrawCharShadowModel_matrices(packet, Unknown13E8, refs->Count, refs->Ids);
+                packet[0] = static_cast<unsigned long>(
+                                static_cast<unsigned int>(material->Tracks[j].Keys->Unknown0)) << 32 |
+                            0x50000000;
+                packet[1] = 0;
+                packet += 2;
+            }
+        }
+        refIndex += material->NumTracks;
+    }
+    VifPtr = reinterpret_cast<unsigned long*>(reinterpret_cast<unsigned int>(packet) & 0x0FFFFFFF);
+    AddDMAToWorld(start, VifPtr, true);
+    m_pCurrentDrawState->clearUnknown0Bits6();
+    m_pCurrentDrawState->clearUnknownC();
+}
+#endif
 
 INCLUDE_ASM("render/ps2graphicsman", SetShadowCharMatrices__15cPS2GraphicsManRC8t4MatrixRC8t4VectorT2);
 #ifdef SKIP_ASM
@@ -2039,7 +2123,7 @@ static inline void RenderParticleEmitter_copy(unsigned long*& p, const void* sou
     p = reinterpret_cast<unsigned long*>(dest);
 }
 
-// 98.40%: registers in the AddDMAToWorld inline, as in DrawSprite. See docs/problematic_functions.md.
+// 99.35%: registers. See docs/problematic_functions.md.
 // Queues a packet that uploads the emitter to VU1 and runs the particle microprogram on it, drawn in layer 7
 // with alpha sort mode 2.
 void cPS2GraphicsMan::RenderParticleEmitter(const tParticleEmitter& emitter)
@@ -2078,7 +2162,7 @@ INCLUDE_ASM("render/ps2graphicsman", RenderDynamicParticleEmitter__15cPS2Graphic
 
 INCLUDE_ASM("render/ps2graphicsman", RenderSnowBoxFlakes__15cPS2GraphicsManRC12tSnowBoxData);
 #ifdef SKIP_ASM
-// 99.15%: registers in the AddDMAToWorld inline, as in RenderParticleEmitter. See docs/problematic_functions.md.
+// 99.85%: registers. See docs/problematic_functions.md.
 // Queues a VU1 job for one snow box's flakes: the box-to-screen matrix, two constant vectors and the box's first
 // five quadwords, then the particle microprogram, drawn with alpha sort mode 2.
 void cPS2GraphicsMan::RenderSnowBoxFlakes(const tSnowBoxData& data)
@@ -2119,7 +2203,7 @@ INCLUDE_ASM("render/ps2graphicsman", RenderSnowBoxFluffs__15cPS2GraphicsManRC12t
 #ifdef SKIP_ASM
 extern char D_408[]; // VU1 micro address 0x81: the snow fluff microprogram (relocated in retail)
 
-// 99.15%: the same code as RenderSnowBoxFlakes with the fluff microprogram, and the same differences. See docs/problematic_functions.md.
+// 99.86%: the same code as RenderSnowBoxFlakes with the fluff microprogram, and the same differences. See docs/problematic_functions.md.
 // Queues a VU1 job for one snow box's fluffs: the box-to-screen matrix, two constant vectors and the box's first
 // five quadwords, then the fluff microprogram, drawn with alpha sort mode 2.
 void cPS2GraphicsMan::RenderSnowBoxFluffs(const tSnowBoxData& data)
@@ -2257,7 +2341,6 @@ INCLUDE_ASM("render/ps2graphicsman", RenderSplineFast__15cPS2GraphicsManRC8t4Mat
 #ifdef SKIP_ASM
 extern char D_3BF0[]; // VU1 micro address 0x7DE: the spline microprogram (absolute in retail, no relocation)
 
-// 98.19%, see docs/problematic_functions.md.
 // Sends one VU1 spline job: a 0xB0 byte packet (GIF tag with the colour, the matrix, the count) and an MSCAL.
 void cPS2GraphicsMan::RenderSplineFast(const t4Matrix& matrix, const tARGB& colour, int count)
 {
@@ -3229,7 +3312,6 @@ INCLUDE_ASM("render/ps2graphicsman", func_00387EC0__15cPS2GraphicsManPCvT1iiibff
 
 INCLUDE_ASM("render/ps2graphicsman", RenderBoardWake__15cPS2GraphicsManPP16tBoardWakeVertexiiiiff);
 #ifdef SKIP_ASM
-// 98.00%: registers in the AddDMAToWorld inline. See docs/problematic_functions.md.
 // Draws the wake strips segment by segment into one packet, then restores the default draw state.
 void cPS2GraphicsMan::RenderBoardWake(tBoardWakeVertex** verts, int numSegs, int currentLine, int maxLines,
                                       int numLines, float taperStart, float taperStep)
