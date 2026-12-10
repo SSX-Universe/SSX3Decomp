@@ -7393,6 +7393,7 @@ func_002B1520__10cSpeechSysii = 0x002B1520; //type:func
 func_002B16A0__10cSpeechSysii = 0x002B16A0; //type:func
 func_002B1720__10cSpeechSys = 0x002B1720; //type:func
 func_002B1758__10cSpeechSysi = 0x002B1758; //type:func
+func_002B1780__FP11SNDPLAYOPTSiiPci = 0x002B1780; //type:func
 func_002B1A70__Fv = 0x002B1A70; //type:func
 __18cSongConfiguration = 0x002B1A98; //type:func
 _$_18cSongConfiguration = 0x002B1B68; //type:func
