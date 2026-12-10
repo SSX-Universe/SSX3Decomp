@@ -293,6 +293,391 @@ void cPS2MemCard::SetReadClose()
 #endif
 
 INCLUDE_ASM("util/bxps2memcard", func_002C48C0__11cPS2MemCardi);
+#ifdef SKIP_ASM
+void func_002C2210(void*, unsigned short* dest, const char* src); // ASCII to Shift-JIS
+
+// The icon.sys file image (0x3C4 bytes).
+struct tUnknownIconSys {
+    char Magic[4];
+    unsigned short Unknown004;
+    unsigned short LineFeed;
+    unsigned int Unknown008;
+    unsigned int Transparency;
+    int Background[4][4];
+    float LightDirection[3][4];
+    float LightColor[3][4];
+    float Ambient[4];
+    unsigned short Title[34];
+    char ListIcon[64];
+    char CopyIcon[64];
+    char DeleteIcon[64];
+    char Unknown1C4[512];
+};
+extern tUnknownIconSys D_005376F8;
+
+// Which of the three icon files a state works on.
+static inline int func_unknownIconIndex(int state, int copyState, int deleteState)
+{
+    return state == copyState ? 1 : (state == deleteState ? 2 : 0);
+}
+
+// Enters a state of the card state machine and starts its libmc call (cPS2MemCard_enterState in DevvyDont's
+// decomp; name kept func_). A call that fails at once moves to state 1 (or 0x10 while listing the files).
+void cPS2MemCard::func_002C48C0(int state)
+{
+    State = state;
+    switch (state) {
+    case 1: {
+        Devices[Device].Result = D_004A3940;
+        if (Unknown0030 != 0) {
+            MEM_free(Unknown0030);
+            Unknown0030 = 0;
+        }
+        if (Unknown0018 >= 0) {
+            int result = func_00409E70(Unknown0018);
+            D_004A3940 = result;
+            if (result >= 0) {
+                func_002C48C0(2);
+            }
+            Unknown0018 = -1;
+        }
+        TransferData = 0;
+        DeleteSlot = -1;
+        TransferSize = 0;
+        break;
+    }
+    case 3:
+        func_002C50E0();
+        break;
+    case 36: {
+        WriteFailed = 0;
+        int result = func_00409E38(Device, 0, FilePath);
+        D_004A3940 = result;
+        if (result < 0) {
+            func_002C48C0(1);
+        }
+        break;
+    }
+    case 37: {
+        char* path = Unknown0079;
+        sprintf(path, "%s/%s", FilePath, "icon.sys");
+        int result = func_00409D10(Device, 0, path, 0x203);
+        D_004A3940 = result;
+        Unknown0018 = -1;
+        if (result < 0) {
+            func_002C48C0(1);
+        }
+        break;
+    }
+    case 38: {
+        char* title = TitleString;
+        MEM_fill(&D_005376F8, 0, 0x3C4);
+        memcpy(&D_005376F8, "PS2D", 5);
+        func_002C2210(this, D_005376F8.Title, title);
+        if (Unknown0008 > 0) {
+            D_005376F8.LineFeed = Unknown0008;
+        } else {
+            D_005376F8.LineFeed = strlen(title) * 2;
+        }
+        D_005376F8.Transparency = 0x60;
+        MEM_copy(D_005376F8.Background, D_00445A00, 0x40);
+        MEM_copy(D_005376F8.LightDirection, D_00445A40, 0x30);
+        MEM_copy(D_005376F8.LightColor, D_00445A70, 0x30);
+        MEM_copy(D_005376F8.Ambient, D_00445AA0, 0x10);
+        strcpy(D_005376F8.ListIcon, D_004459F0[0]);
+        strcpy(D_005376F8.CopyIcon, D_004459F0[1]);
+        strcpy(D_005376F8.DeleteIcon, D_004459F0[2]);
+        int result = func_0040A1A8(Unknown0018, &D_005376F8, 0x3C4);
+        D_004A3940 = result;
+        if (result < 0) {
+            func_002C48C0(1);
+        }
+        break;
+    }
+    case 39: {
+        int result = func_00409E70(Unknown0018);
+        D_004A3940 = result;
+        if (result < 0) {
+            Unknown0018 = -1;
+            func_002C48C0(1);
+        } else {
+            Unknown0018 = -1;
+        }
+        break;
+    }
+    case 40:
+    case 44:
+    case 48: {
+        char path[64];
+        if (Unknown0030 != 0) {
+            MEM_free(Unknown0030);
+            Unknown0030 = 0;
+        }
+        int icon = func_unknownIconIndex(State, 44, 48);
+        sprintf(path, "%s/%s", ProductCode, D_004459F0[icon]);
+        Unknown0038 = (int)ASYNCFILE_load(path, 0x100);
+        break;
+    }
+    case 41:
+    case 45:
+    case 49: {
+        int icon = func_unknownIconIndex(State, 45, 49);
+        char* path = Unknown0079;
+        sprintf(path, "/%s/%s", FileName, D_004459F0[icon]);
+        int result = func_00409D10(Device, 0, path, 0x203);
+        D_004A3940 = result;
+        if (result < 0) {
+            Unknown0018 = -1;
+            func_002C48C0(1);
+        } else {
+            Unknown0018 = -1;
+        }
+        break;
+    }
+    case 42:
+    case 46:
+    case 50: {
+        int result = func_0040A1A8(Unknown0018, Unknown0030, Unknown0034);
+        D_004A3940 = result;
+        if (result < 0) {
+            func_002C48C0(1);
+        }
+        break;
+    }
+    case 43:
+    case 47:
+    case 51: {
+        if (Unknown0030 != 0) {
+            MEM_free(Unknown0030);
+            Unknown0030 = 0;
+        }
+        int result = func_00409E70(Unknown0018);
+        D_004A3940 = result;
+        if (result < 0) {
+            Unknown0018 = -1;
+            func_002C48C0(1);
+        } else {
+            Unknown0018 = -1;
+        }
+        break;
+    }
+    case 22: {
+        int result = func_00409D10(Device, 0, FilePath, 0x203);
+        D_004A3940 = result;
+        if (result < 0) {
+            Unknown0018 = -1;
+            func_002C48C0(1);
+        } else {
+            Unknown0018 = -1;
+        }
+        break;
+    }
+    case 23: {
+        int result = func_0040A1A8(Unknown0018, TransferData, TransferSize);
+        D_004A3940 = result;
+        TransferData = 0;
+        TransferSize = 0;
+        if (result < 0) {
+            func_002C48C0(1);
+        }
+        break;
+    }
+    case 24:
+        if (Unknown0018 >= 0) {
+            int result = func_00409E70(Unknown0018);
+            D_004A3940 = result;
+            if (result < 0) {
+                Unknown0018 = -1;
+                func_002C48C0(1);
+            } else {
+                Unknown0018 = -1;
+            }
+        } else {
+            func_002C48C0(25);
+        }
+        break;
+    case 28: {
+        ReadFailed = 0;
+        int result = func_00409D10(Device, 0, FilePath, 1);
+        D_004A3940 = result;
+        Unknown0018 = -1;
+        if (result != 0) {
+            func_002C48C0(1);
+        }
+        break;
+    }
+    case 29: {
+        int result = func_0040A090(Unknown0018, TransferData, TransferSize);
+        D_004A3940 = result;
+        if (result != 0) {
+            func_002C48C0(1);
+        }
+        break;
+    }
+    case 30:
+        if (Unknown0018 >= 0) {
+            int result = func_00409E70(Unknown0018);
+            D_004A3940 = result;
+            if (result < 0) {
+                Unknown0018 = -1;
+                func_002C48C0(1);
+            } else {
+                Unknown0018 = -1;
+            }
+        } else {
+            func_002C48C0(31);
+        }
+        break;
+    case 54: {
+        Devices[Device].Result = 0;
+        int result = func_0040AA68(Device, 0, FilePath);
+        D_004A3940 = result;
+        if (result < 0) {
+            func_002C48C0(1);
+        }
+        break;
+    }
+    case 55:
+    case 56:
+    case 57: {
+        int icon = func_unknownIconIndex(State, 56, 57);
+        char* path = Unknown0079;
+        sprintf(path, "/%s/%s", FileName, D_004459F0[icon]);
+        int result = func_0040AA68(Device, 0, path);
+        D_004A3940 = result;
+        if (result < 0) {
+            func_002C48C0(1);
+        }
+        break;
+    }
+    case 58: {
+        char* path = Unknown0079;
+        sprintf(path, "/%s/%s", FileName, "icon.sys");
+        int result = func_0040AA68(Device, 0, path);
+        D_004A3940 = result;
+        if (result < 0) {
+            func_002C48C0(1);
+        }
+        break;
+    }
+    case 59: {
+        int result = func_0040AA68(Device, 0, FileName);
+        D_004A3940 = result;
+        if (result < 0) {
+            func_002C48C0(1);
+        }
+        break;
+    }
+    case 7:
+        for (Unknown0028 = 0; Unknown0028 < MaxFiles; Unknown0028++) {
+            if (HasFileName(Unknown0028)) {
+                sprintf(Unknown0079, "/%s/%s", Files[Unknown0028].Name, "icon.sys");
+                func_002C48C0(8);
+                break;
+            }
+        }
+        break;
+    case 8: {
+        int result = func_00409D10(Device, 0, Unknown0079, 1);
+        D_004A3940 = result;
+        if (result < 0) {
+            Unknown0018 = -1;
+            func_002C5570(Unknown0028);
+            func_002C48C0(16);
+        } else {
+            Unknown0018 = -1;
+        }
+        break;
+    }
+    case 10: {
+        int result = func_0040A090(Unknown0018, &D_005376F8, 0x3C4);
+        D_004A3940 = result;
+        if (result < 0) {
+            func_002C5570(Unknown0028);
+            func_002C48C0(15);
+        }
+        break;
+    }
+    case 9: {
+        int result = func_00409E70(Unknown0018);
+        D_004A3940 = result;
+        if (result < 0) {
+            func_002C48C0(16);
+        } else {
+            Unknown0018 = -1;
+        }
+        break;
+    }
+    case 11: {
+        char* path = FilePath;
+        Unknown003C = 0;
+        char* entry = Unknown0480;
+        char* name = Files[Unknown0028].Name;
+        sprintf(path, "/%s/%s", name, name);
+        MEM_fill(entry, 0, 0x40);
+        int result = func_0040A688(Device, 0, path, 0, 1, (tUnknownMemCardDirEntry*)entry);
+        D_004A3940 = result;
+        if (result < 0) {
+            func_002C48C0(16);
+        }
+        break;
+    }
+    case 12:
+    case 13:
+    case 14: {
+        int icon = func_unknownIconIndex(State, 13, 14);
+        char* path = Unknown0079;
+        char* entry = Unknown0480;
+        sprintf(path, "/%s/%s", Files[Unknown0028].Name, D_004459F0[icon]);
+        MEM_fill(entry, 0, 0x40);
+        int result = func_0040A688(Device, 0, path, 0, 1, (tUnknownMemCardDirEntry*)entry);
+        D_004A3940 = result;
+        if (result < 0) {
+            func_002C48C0(16);
+        }
+        break;
+    }
+    case 15: {
+        int result = func_00409E70(Unknown0018);
+        D_004A3940 = result;
+        if (result < 0) {
+            Unknown0018 = -1;
+            func_002C48C0(16);
+        } else {
+            Unknown0018 = -1;
+        }
+        break;
+    }
+    case 2:
+    case 4:
+    case 6:
+    case 16:
+    case 18:
+    case 21:
+    case 25:
+    case 27:
+    case 31:
+    case 35:
+    case 52:
+    case 53:
+    case 61:
+    case 64:
+    case 66:
+    case 68:
+    case 70:
+    case 72:
+    case 74:
+    case 76:
+    case 78:
+        break;
+    default:
+        if (Unknown0040 == 0) {
+            func_002C50E0();
+        }
+        break;
+    }
+}
+#endif
 
 INCLUDE_ASM("util/bxps2memcard", func_002C50E0__11cPS2MemCard);
 #ifdef SKIP_ASM
