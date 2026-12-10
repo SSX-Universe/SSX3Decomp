@@ -5184,6 +5184,93 @@ int cPS2GridMesh::func_00385EB0(int numStrip, int stripLen)
 #endif
 
 INCLUDE_ASM("render/ps2graphicsman", func_00386128__12cPS2GridMeshiiP17tUnknownGridStripPc);
+#ifdef SKIP_ASM
+extern char D_2320[], D_2358[]; // the VU1 grid mesh programs (first chunk, later chunks)
+
+// Unnamed: builds one strip buffer's DMA packet in mem (a VIF unpack of the strip lengths, UVs, vertices and
+// colours for each chunk, then the program call) and points the strips at their data in it.
+void cPS2GridMesh::func_00386128(int numStrip, int stripLen, tUnknownGridStrip* strips, char* mem)
+{
+    unsigned int first = reinterpret_cast<unsigned int>(D_2320) >> 3;
+    unsigned int next = reinterpret_cast<unsigned int>(D_2358) >> 3;
+    MEM_fill(mem, 0, Unknown1A8 << 4);
+    unsigned long* p = reinterpret_cast<unsigned long*>(mem);
+    p[0] = (Unknown1A8 - 3) | 0x10000000;
+    p[1] = 0;
+    int strip = 0;
+    p += 2;
+    // Each chunk: the row/mode set-up, a GIF tag, the strip lengths, then the UVs, vertices and colours
+    // (each padded to a quadword), then the program call.
+    for (int i = 0; i < Unknown18C; i++) {
+        int base = 0x1B;
+        if (i != 0) {
+            base = 0;
+        }
+        p[0] = 0x0500000001000101;
+        p[1] = 0x3000000000000000;
+        p[2] = 0x3F8000003F800000;
+        p[3] = 0x3F8000003F800000;
+        p += 4;
+        p[0] = 0x0400000000000000;
+        p[1] = static_cast<unsigned long>(base | 0x6C028000) << 32;
+        p[2] = Unknown00C[i].NumVertices | 0x8000 | (1UL << 46) | (0x5CUL << 47) | (3UL << 60);
+        p[3] = 0x412;
+        p[4] = Unknown00C[i].NumStrips;
+        p[5] = Unknown00C[i].NumVertices;
+        p[6] = 0;
+        p[7] = static_cast<unsigned long>((base + 2) | (Unknown00C[i].NumStrips << 16 | 0x8000) | 0x66000000) << 32;
+        p += 8;
+        short* lengths = reinterpret_cast<short*>(p);
+        for (int j = 0; j < Unknown00C[i].NumStrips; j++) {
+            lengths[j] = stripLen;
+        }
+        int lengthQwords = (Unknown00C[i].NumStrips * 2) / 16;
+        p += (((Unknown00C[i].NumStrips * 2) & 15) ? lengthQwords + 1 : lengthQwords) * 2;
+        int vertAddr = base + (Unknown00C[i].NumStrips + 2);
+        p[0] = 0x5050505020000000;
+        int uvAddr = vertAddr + Unknown00C[i].NumVertices;
+        int colourAddr = uvAddr + Unknown00C[i].NumVertices;
+        p[1] = static_cast<unsigned long>(uvAddr | (Unknown00C[i].NumVertices << 16 | 0x8000) | 0x75000000) << 32;
+        p += 2;
+        short* uvs = reinterpret_cast<short*>(p);
+        int uvQwords = (Unknown00C[i].NumVertices * 4) / 16;
+        p += (((Unknown00C[i].NumVertices * 4) & 15) ? uvQwords + 1 : uvQwords) * 2;
+        p[0] = 0x4040404020000000;
+        p[1] = static_cast<unsigned long>(vertAddr | (Unknown00C[i].NumVertices << 16 | 0x8000) | 0x79000000) << 32;
+        p += 2;
+        short* verts = reinterpret_cast<short*>(p);
+        int vertQwords = (Unknown00C[i].NumVertices * 6) / 16;
+        p += (((Unknown00C[i].NumVertices * 6) & 15) ? vertQwords + 1 : vertQwords) * 2;
+        p[0] = 0x0100010100000000;
+        p[1] = static_cast<unsigned long>(colourAddr | (Unknown00C[i].NumVertices << 16 | 0x8000) | 0x6F000000) << 32;
+        p += 2;
+        short* colours = reinterpret_cast<short*>(p);
+        int colourQwords = (Unknown00C[i].NumVertices * 2) / 16;
+        p += (((Unknown00C[i].NumVertices * 2) & 15) ? colourQwords + 1 : colourQwords) * 2;
+        if (i == 0) {
+            p[0] = 0;
+            p[1] = static_cast<unsigned long>(first | 0x14000000) << 32;
+        } else {
+            p[0] = 0;
+            p[1] = static_cast<unsigned long>(next | 0x14000000) << 32;
+        }
+        p += 2;
+        int vertex = 0;
+        for (int j = 0; j < Unknown00C[i].NumStrips; j++) {
+            strips[strip].Uvs = uvs + vertex * 2;
+            strips[strip].Colours = colours + vertex;
+            strips[strip].Unknown0 = stripLen;
+            strips[strip].Verts = verts + vertex * 3;
+            strip++;
+            vertex += stripLen;
+        }
+    }
+    p[3] = 0x0100010100000000;
+    p[0] = 0x60000001;
+    p[2] = 0;
+    p[1] = 0;
+}
+#endif
 
 INCLUDE_ASM("render/ps2graphicsman", func_003865D8__FP19tUnknownGarbageNodePP19tUnknownGarbageNode);
 #ifdef SKIP_ASM
