@@ -10738,6 +10738,7 @@ RenderModel__12cGraphicsManPC15tInstanceRecordPC8t4MatrixT2i = 0x00369CB0; //typ
 update__12cGraphicsMan = 0x00369FF0; //type:func PSP twin - cGraphicsMan.update (empty virtual base update, called non-virtually by cPS2GraphicsMan.update)
 UploadTextures__12cGraphicsMan = 0x00369FF8; //type:func
 PurgeTextures__12cGraphicsMan = 0x0036A020; //type:func
+func_0036A048__12cGraphicsManRC8t4MatrixRC5tARGBi = 0x0036A048; //type:func
 DeleteGridMesh__12cGraphicsManP9cGridMesh = 0x0036A190; //type:func
 Trash__11cGarbageMan = 0x0036A1C0; //type:func
 Update__11cGarbageMan = 0x0036A1E8; //type:func
