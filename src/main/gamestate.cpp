@@ -685,7 +685,7 @@ INCLUDE_ASM("main/gamestate", preloadUpdate__18cGFTrackStartState);
 #ifdef SKIP_ASM
 // Preloads a track in steps: queues the arrival sequences once the track has loaded, waits for the NIS lists,
 // swaps the computer riders for the next event's, loads them and resolves the race.
-// 97.69%: same behaviour; see docs/problematic_functions.md.
+// 98.07%: same behaviour; see docs/problematic_functions.md.
 void cGFTrackStartState::preloadUpdate()
 {
     mPreLoadTicks++;
@@ -736,6 +736,8 @@ void cGFTrackStartState::preloadUpdate()
         break;
     }
     case 2: {
+        int first = kGAMEEVENT_TIME_PEAK1;
+        int last = kGAMEEVENT_POINTS_PEAK3;
         if (!mpGame->getAI()->isReadyToPurgeComputerRiders()) {
             break;
         }
@@ -746,7 +748,7 @@ void cGFTrackStartState::preloadUpdate()
         cBENewPlayerInterface* newPlayer =
             static_cast<cBENewPlayerInterface*>(cBE::getBE()->getInterface(kInt_Newplayer));
         cGameModeMan* pGameModeManager = SSXApp->getGameManager();
-        if (newRace->getGameEvent() < kGAMEEVENT_TIME_PEAK1 || newRace->getGameEvent() > kGAMEEVENT_POINTS_PEAK3) {
+        if (newRace->getGameEvent() < first || newRace->getGameEvent() > last) {
             pGameModeManager->initGameMode(newRace->getGameEvent());
         }
         int numAI = pGameModeManager->iNumberAI - pGameModeManager->iSimAI;
@@ -1145,8 +1147,13 @@ cGFUserSelectState::cGFUserSelectState()
 
 INCLUDE_ASM("main/gamestate", gainFocus__18cGFUserSelectStatei);
 #ifdef SKIP_ASM
-// 93.5%: same behaviour; retail keeps startupFlag (not a constant 1) for the mOverlayDone store
-// (docs/problematic_functions.md).
+// The pause menu test, shared by update and gainFocus. Taking the mode by reference makes update read mMode
+// again after the test, and in gainFocus it stops GCC holding the constant 1 across calls.
+static inline bool func_unknownIsPauseTransport(const cGFUserSelectState::eUserSelectMode& mode)
+{
+    return mode == cGFUserSelectState::keUserSelectMode_TransportPauseMenu;
+}
+
 // Mode 0 plays the lodge arrive and leave sequences; modes 1-3 the world circuit transport (mode 1 without the
 // transport start sequence). Staying at the same location restarts it.
 void cGFUserSelectState::gainFocus(int startupFlag)
@@ -1160,7 +1167,7 @@ void cGFUserSelectState::gainFocus(int startupFlag)
     mMode = static_cast<eUserSelectMode>(startupFlag);
     mOverlayDone = false;
     mWaitingForOverlay = false;
-    if (mMode == keUserSelectMode_TransportPauseMenu) {
+    if (startupFlag == keUserSelectMode_TransportPauseMenu) {
         mOverlayDone = true;
         cBE::getBE()->getInterface(kInt_Newrace);
         mNextLocation = cBENewRaceInterface::mNextLocation;
@@ -1180,7 +1187,7 @@ void cGFUserSelectState::gainFocus(int startupFlag)
     case keUserSelectMode_TransportPauseMenu:
     case keUserSelectMode_Transport:
     case keUserSelectMode_TransportNoTransitionIn:
-        if (mMode != keUserSelectMode_TransportPauseMenu) {
+        if (!func_unknownIsPauseTransport(mMode)) {
             ScriptEngine->AddToNISListByScriptCategory(keNISList_AuxTransition, keSSXScriptCategory_wctransportstart,
                                                       3, false, -1, -1, -1);
         }
@@ -1196,7 +1203,6 @@ INCLUDE_ASM("main/gamestate", update__18cGFUserSelectState);
 #ifdef SKIP_ASM
 // Runs the lodge or transport choice: waits for the transition NIS, shows the overlay, then plays the
 // transport sequence and loads the next location while it loops.
-// 99.27%: retail reads mMode again after the pause state pop (docs/problematic_functions.md).
 void cGFUserSelectState::update()
 {
     switch (mCurrState) {
@@ -1233,8 +1239,7 @@ void cGFUserSelectState::update()
             return;
         }
         ScriptEngine->DisallowNISListSkip(30);
-        bool fromPauseMenu = mMode == keUserSelectMode_TransportPauseMenu;
-        if (!fromPauseMenu) {
+        if (!func_unknownIsPauseTransport(mMode)) {
             cPauseState::pop();
         }
         if (mMode != keUserSelectMode_Lodge) {

@@ -1623,9 +1623,9 @@ void cSSXScriptEngine::AddToNISListByScriptHashID(eNISList list, unsigned int ha
 
 INCLUDE_ASM("scripter/ssxscriptengine", ReadyNISList__16cSSXScriptEngine8eNISList);
 #ifdef SKIP_ASM
-void cSSXScriptEngine::ReadyNISList(eNISList list)
+int cSSXScriptEngine::ReadyNISList(eNISList list)
 {
-    mpNISLists[list].ReadyList(tNISList::kePlayOnReady_No);
+    return mpNISLists[list].ReadyList(tNISList::kePlayOnReady_No);
 }
 #endif
 
