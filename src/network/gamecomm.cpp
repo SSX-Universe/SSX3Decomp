@@ -1222,44 +1222,48 @@ void cGameComm::updateMessageDisplay()
     }
     switch (Unknown098) {
     case 0:
-        if (mPauseMenu[0]) {
-            return;
-        }
-        if (mPauseMenu[1]) {
-            tAIState state = SSXApp->getGame()->getAI()->getAIState();
-            if (state == AIS_Countdown || state == AIS_Race || ScriptEngine->IsNISActive()) {
-                hud->handleEvent(0xE, text);
-                Unknown098 = 1;
-            }
-            return;
-        }
-        if (mWaitingMessage) {
-            hud->handleEvent(0xE, text);
-            Unknown098 = 2;
-        }
-        return;
-    case 2:
         if (!mPauseMenu[0]) {
             if (mPauseMenu[1]) {
+                tAIState state = SSXApp->getGame()->getAI()->getAIState();
+                if (state == AIS_Countdown || state == AIS_Race || ScriptEngine->IsNISActive()) {
+                    hud->handleEvent(0xE, text);
+                    Unknown098 = 1;
+                }
+            } else if (mWaitingMessage) {
                 hud->handleEvent(0xE, text);
-                Unknown098 = 1;
-                return;
+                Unknown098 = 2;
             }
-            if (mWaitingMessage && mUnPauseTimer <= 0) {
-                return;
-            }
+        }
+        break;
+    case 2:
+        if (mPauseMenu[0]) {
+            hud->handleEvent(0xF, 0);
+            Unknown098 = 0;
+        } else if (mPauseMenu[1]) {
+            hud->handleEvent(0xE, text);
+            Unknown098 = 1;
+        } else if (!mWaitingMessage) {
+            hud->handleEvent(0xF, 0);
+            Unknown098 = 0;
+        } else if (mUnPauseTimer > 0) {
+            hud->handleEvent(0xF, 0);
+            Unknown098 = 0;
         }
         break;
     case 1:
-        if (SSXApp->getGame()->getCurrentState() != kGFSM_PreEvent || ScriptEngine->IsNISActive()) {
-            if (mPauseMenu[1] && !mPauseMenu[0]) {
-                return;
-            }
+        if (SSXApp->getGame()->getCurrentState() == kGFSM_PreEvent && !ScriptEngine->IsNISActive()) {
+            hud->handleEvent(0xF, 0);
+            Unknown098 = 0;
+        } else if (!mPauseMenu[1] || mPauseMenu[0]) {
+            hud->handleEvent(0xF, 0);
+            Unknown098 = 0;
         }
         break;
+    default:
+        hud->handleEvent(0xF, 0);
+        Unknown098 = 0;
+        break;
     }
-    hud->handleEvent(0xF, 0);
-    Unknown098 = 0;
 }
 #endif
 
