@@ -782,8 +782,10 @@ INCLUDE_ASM("sharedlogin/sharedlogin", _SLoginStepCurrentStartup);
 #ifdef SKIP_ASM
 int _SLoginStepCurrentStartup(void)
 {
-    int result = 0;
+    int result;
     unsigned int i;
+
+    i = result = 0;
 
     _SLoginDynamicData->state.action.step.current = 4;
     _SLoginDynamicData->previous.action.step = _SLoginDynamicData->state.action.step;
