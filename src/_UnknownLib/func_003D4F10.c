@@ -1,3 +1,122 @@
 #include "common.h"
 
 INCLUDE_ASM("_UnknownLib/func_003D4F10", func_003D4F10);
+#ifdef SKIP_ASM
+// A path voice (only what the service loop uses is named).
+typedef struct {
+    char Unknown00[3];
+    unsigned char Skip;           // set for a voice that is not serviced
+    char Unknown04[0xD - 0x4];
+    signed char VolumeRamp;       // negative when idle
+    signed char Unknown0E;        // set to -1 when the monitor reports volume 0
+    char Unknown0F[0x15 - 0xF];
+    signed char SendRamp;
+    char Unknown16[0x1D - 0x16];
+    signed char DryRamp;
+    char Unknown1E[0x24 - 0x1E];
+    int LookAhead;
+    char Unknown28[0x2F - 0x28];
+    unsigned char Stream;
+    int Unknown30;
+    char Unknown34[2];
+    short Unknown36;
+    char Unknown38[0x48 - 0x38];
+    unsigned int EndTime;
+    unsigned int HoldTime;
+    char Unknown50[4];
+    int Sound;
+} tUnknownPathVoice;
+
+typedef struct {
+    char Unknown00[0xC];
+    unsigned int StepA;
+    unsigned int StepB;
+    char Unknown14[0x58 - 0x14];
+    tUnknownPathVoice* Voices[24];
+} tUnknownPathPlayer;
+
+extern unsigned char D_0044F434; // the pass kind
+extern tUnknownPathPlayer* D_0044F420; // the selected path player
+extern unsigned int D_0044F438; // the path tick
+
+int func_003D1E80(void);                       // services the pending events
+void func_003D5A98(tUnknownPathVoice* voice);  // steps the volume ramp
+void func_003D5CC0(tUnknownPathVoice* voice);  // steps the send ramp
+void func_003D5EE8(tUnknownPathVoice* voice);  // steps the dry ramp
+void func_002AE9F8(int sound, int value);      // releases the hold
+int func_002AEBD0__Fi(int sound);              // is the monitor streaming
+int func_003D4950(tUnknownPathVoice* voice);   // the amount queued
+int func_002AF428__Fi(int sound);              // the monitor's volume
+void func_003D3D20(int index);                 // advances a voice
+
+// Services the selected player's voices: ramps their volumes, releases holds and advances the voices that have run
+// out (PATHI_serviceVoices in DevvyDont's decomp; name kept func_). The 'B' pass takes the second step size and
+// skips the events.
+void func_003D4F10(void)
+{
+    int isB = D_0044F434 == 'B';
+    unsigned int step;
+    unsigned int i;
+    tUnknownPathVoice* voice;
+    unsigned int end;
+    int ok;
+    int queued;
+    int skip;
+
+    if (isB) {
+        step = D_0044F420->StepB;
+    } else {
+        step = D_0044F420->StepA;
+    }
+    if (!isB) {
+        func_003D1E80();
+    }
+    for (i = 0; i < 24; i++) {
+        voice = D_0044F420->Voices[i];
+        if (voice == 0 || voice->Skip != 0) {
+            continue;
+        }
+        ok = 0;
+        end = D_0044F438 + voice->LookAhead;
+        if (voice->Unknown36 >= 0) {
+            ok = voice->Unknown30 != 0;
+        }
+        if (ok) {
+            if (voice->VolumeRamp >= 0) {
+                func_003D5A98(voice);
+            }
+            if (voice->SendRamp >= 0) {
+                func_003D5CC0(voice);
+            }
+            if (voice->DryRamp >= 0) {
+                func_003D5EE8(voice);
+            }
+        }
+        if ((voice->Stream != 0) != isB || !ok) {
+            continue;
+        }
+        if (voice->HoldTime != 0) {
+            if (D_0044F438 + (step >> 1) >= voice->HoldTime) {
+                func_002AE9F8(voice->Sound, 0);
+                voice->HoldTime = 0;
+            }
+        } else if (func_002AEBD0__Fi(voice->Sound) != 0) {
+            queued = func_003D4950(voice);
+            if (voice->EndTime != 0) {
+                end += step;
+                skip = end < voice->EndTime;
+            } else {
+                skip = voice->LookAhead < queued;
+            }
+            if (!skip) {
+                if (voice->Unknown0E == 0 && func_002AF428__Fi(voice->Sound) == 0) {
+                    voice->Unknown0E = -1;
+                }
+                func_003D3D20(i);
+            }
+        }
+    }
+    while (!isB && func_003D1E80() != 0) {
+    }
+}
+#endif
