@@ -11,12 +11,12 @@ Snapshot as of 2026-12-10.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 13,614 | 96.81% |
+| Matching | 13,616 | 96.83% |
 | Partial | 252 | 1.79% |
-| Not started | 196 | 1.39% |
+| Not started | 194 | 1.38% |
 | **Total** | **14,062** | |
 
-Code matched: 2,607,964 of 3,135,828 bytes (83.17%).
+Code matched: 2,609,764 of 3,135,828 bytes (83.22%).
 
 Not counted above: 1,044 functions (197,664 bytes) in asm segments with no source file. They are the Sony SDK libraries, the toolchain's libc and libgcc, and hand-written assembly, which stay asm (see the roadmap in AGENTS.md).
 
@@ -35,7 +35,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `main/memcard` | 118 | 2 | 0 | 120 |
 | `sound/ssxSFX` | 116 | 4 | 0 | 120 |
 | `fe/festaterewards` | 116 | 3 | 0 | 119 |
-| `render/ps2graphicsman` | 111 | 6 | 16 | 133 |
+| `render/ps2graphicsman` | 113 | 6 | 14 | 133 |
 | `render/graphicsman` | 115 | 0 | 0 | 115 |
 | `wscript/wscriptfunc` | 112 | 3 | 0 | 115 |
 | `camera/race/racealgorithms` | 110 | 3 | 0 | 113 |
@@ -25629,7 +25629,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `render/ps2graphicsman`
 
-111 matching, 6 partial, 16 not started (133 total)
+113 matching, 6 partial, 14 not started (133 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -25676,6 +25676,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cPS2GraphicsMan::RenderDynamicParticleEmitter(cDynamicEmitter const *)` | Matching | 99.99% | 1344 |
 | `cLineBuilder::~cLineBuilder(void)` | Matching | 99.99% | 384 |
 | `cPS2GridMesh::Render(t4Matrix const *, int, t4Matrix *)` | Matching | 99.99% | 672 |
+| `cPS2GraphicsMan::DrawRotatedSprite(t4Vector const &, t2Vector const &, t2Vector const &, t2Vector const &, tARGB const &, float, int)` | Matching | 99.99% | 1640 |
 | `cPS2GraphicsMan::func_00379860(int, tUnknownMenuVertex const *)` | Matching | 99.99% | 880 |
 | `cPS2GraphicsMan::func_0037A430` | Matching | 99.99% | 272 |
 | `cPS2GraphicsMan::SetViewportZBias(float, t4Vector const &)` | Matching | 99.98% | 480 |
@@ -25694,6 +25695,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cPS2GraphicsMan::DrawSprite(t4Vector const &, t2Vector const &, t2Vector const &, t2Vector const &, tARGB const &)` | Matching | 99.65% | 1200 |
 | `cPS2GraphicsMan::RenderLineStrip(int, tUnknownMenuVertex const *, int)` | Matching | 99.63% | 1088 |
 | `cPS2GraphicsMan::DrawFrame` | Matching | 99.46% | 736 |
+| `cPS2GraphicsMan::func_0037BD98(unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, short, short, short, bool)` | Partial | 99.45% | 1024 |
 | `cPS2GraphicsMan::RenderParticleEmitter(tParticleEmitter const &)` | Partial | 99.35% | 648 |
 | `cPS2GraphicsMan::SetNewTextureData(int, SHAPE const *, bool)` | Matching | 99.29% | 616 |
 | `cPS2GraphicsMan::RenderSplineFast(t4Matrix const &, tARGB const &, int)` | Matching | 99.28% | 608 |
@@ -25717,6 +25719,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cPS2GraphicsMan::func_0037DF88(t4Vector const &, t4Vector const &)` | Matching | 97.83% | 184 |
 | `cPS2GraphicsMan::SetShadowCharMatrices(t4Matrix const &, t4Vector const &, t4Vector const &)` | Matching | 97.71% | 192 |
 | `cPS2GraphicsMan::func_00386DD0(tUnknownStrip const *, int, int, int, bool)` | Matching | 97.62% | 168 |
+| `cPS2GraphicsMan::SetDisplayMode(int)` | Matching | 97.50% | 160 |
 | `cPS2GraphicsMan::func_00383770(int, int, int, int, int)` | Matching | 97.37% | 152 |
 | `cPS2GraphicsMan::Purge` | Matching | 97.22% | 144 |
 | `cLineBuilder::func_00384DC0` | Matching | 97.22% | 144 |
@@ -25747,7 +25750,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cPS2GraphicsMan::update` | Matching | 87.50% | 32 |
 | `cPS2GraphicsMan::EnumerateDisplayModes` | Partial | 83.87% | 304 |
 | `cPS2GraphicsMan::GetDisplayModeName(int)` | Matching | 83.33% | 24 |
-| `cPS2GraphicsMan::SetDisplayMode(int)` | Partial | 79.00% | 160 |
 | `cPS2GraphicsMan::func_00382730` | Matching | 75.00% | 16 |
 | `cPS2GraphicsMan::SetLensFXCallBack(void (*)(void *), void *)` | Matching | 75.00% | 16 |
 
