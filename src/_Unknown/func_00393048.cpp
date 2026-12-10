@@ -9,6 +9,7 @@
 #include "visualfx/splashfx.h"
 #include "bx/bxutil.h"
 #include "eamath.h"
+#include "_Unknown/tUnknownVu0Patch.h"
 
 #ifdef SKIP_ASM
 // The draw state field masks (PSP names: DS_x_MASK(int) gives the bits of field x set to a value; the masks are
@@ -152,17 +153,7 @@ t4Matrix cPlants::m_meshDeformationMatrixList[8];
 
 tUnknownScratchpadRing D_00504F80;
 
-// Builds cSinCosTable::gSinCosTable at start-up (the PSP build's table is a cSinCosTable whose constructor fills
-// it; no source name for this object).
-struct tUnknownSinCosInit {
-    tUnknownSinCosInit()
-    {
-        Unknown0 = 0;
-        func_00392DF0(cSinCosTable::gSinCosTable);
-    }
-    int Unknown0;
-};
-tUnknownSinCosInit D_004A5A20;
+tUnknownVu0Patch D_004A5A20;
 
 tARGB cSnowfallToggles::m_SnowFlakeColour(1.0f, 1.0f, 1.0f, 1.0f);
 tARGB cSnowfallToggles::m_SnowFluffColour(0.06f, 1.0f, 1.0f, 1.0f);

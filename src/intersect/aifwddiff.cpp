@@ -3,6 +3,7 @@
 #include "intersect/aifwddiff.h"
 #include "bx/memman.h"
 #include "world/worldcache.h"
+#include "_Unknown/tUnknownVu0Patch.h"
 
 INCLUDE_ASM("intersect/aifwddiff", __15cAIFwdDiffCache);
 #ifdef SKIP_ASM
@@ -147,6 +148,18 @@ void cAIFwdDiffCache::AddToHash(tAIFwdDiff* diff)
 #endif
 
 INCLUDE_ASM("intersect/aifwddiff", TesselatePatch__15cAIFwdDiffCacheRC12tPatchRecordP10tAIFwdDiff);
+#ifdef SKIP_ASM
+// Runs the patch's basis through the VU0 tesselation program, resets the cells while it runs, then copies the
+// 10 x 10 points back (PSP name; the PSP evaluates the patch in C).
+void cAIFwdDiffCache::TesselatePatch(const tPatchRecord& patch, tAIFwdDiff* diff)
+{
+    tUnknownVu0Patch* vu0 = &D_004A5A20;
+    vu0->func_00391418(&patch.m_fBm0);
+    InitializeCache(diff);
+    vu0->func_003914F8();
+    vu0->func_00391480(diff->mVertex[0]);
+}
+#endif
 
 INCLUDE_ASM("intersect/aifwddiff", InitializeCache__15cAIFwdDiffCacheP10tAIFwdDiff);
 #ifdef SKIP_ASM

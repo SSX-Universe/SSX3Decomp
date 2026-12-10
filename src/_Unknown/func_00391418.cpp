@@ -1,12 +1,12 @@
 #include "common.h"
 #include "vector.h"
-#include "intersect/bxnash.h"
+#include "_Unknown/tUnknownVu0Patch.h"
 
-INCLUDE_ASM("_Unknown/func_00391418", func_00391418__15cAIFwdDiffCachePC8t4Matrix);
+INCLUDE_ASM("_Unknown/func_00391418", func_00391418__16tUnknownVu0PatchPC8t4Matrix);
 #ifdef SKIP_ASM
 // Ported from DevvyDont's vu0_runProgramWithMatrices: the 16 basis rows go to vf1-vf16, then VU0 runs its
 // microprogram from address 0 (vcallmsr through vi27).
-void cAIFwdDiffCache::func_00391418(const t4Matrix* basis)
+void tUnknownVu0Patch::func_00391418(const t4Matrix* basis)
 {
     asm volatile(".set push\n"
                  ".set noreorder\n"
