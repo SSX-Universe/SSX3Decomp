@@ -13,7 +13,7 @@ tUnknownNetAccount::tUnknownNetAccount() {}
 
 INCLUDE_ASM("inline/lobbyman_268890", func_002688E0);
 
-// cChallenger's destructor (its two strings); its vtable D_004810E0 comes right before cPrivateMessage's.
+// cChallenger's destructor (its two strings); its vtable _vt$11cChallenger comes right before cPrivateMessage's.
 INCLUDE_ASM("inline/lobbyman_268890", _$_11cChallenger);
 #ifdef SKIP_ASM
 cChallenger::~cChallenger()

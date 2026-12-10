@@ -743,9 +743,6 @@ Still placeholders, with no PSP method that fits (July 17: no cFERider sections)
   BIG_debuginfo; 0x003E2D60/0x003E2DA8 return the address of member number `index`, and 0x003E2F70/0x003E2FC8
   copy its name (each pair through BIG_locateentry and BIG_locateentryz); 0x003E2E50 runs BIG_locate over a
   comma-separated name list. Declared in include/filesys.h.
-- `func_003E2490` (its own `_UnknownLib` C unit): a case-insensitive strcmp sitting just before BIG_typeofheader,
-  where the PSP has `BIG_stricmp(const char*, const char*)` (0x0032823C, just before its BIG_typeofheader).
-  BIG_locateentryz calls it. It probably belongs to locatbig (a split and a rename for the naming pass).
 
 ## camera/race/racealgorithms static data (2026-12-04, w2)
 

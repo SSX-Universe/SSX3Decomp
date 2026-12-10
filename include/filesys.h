@@ -218,8 +218,6 @@ void* func_003E2DA8(const void* data, int index);                      // member
 void func_003E2E50(const void* data, char* names, void** addresses);   // BIG_locate for a comma-separated list
 char* func_003E2F70(const void* data, int index, char* buffer);        // member index's name (BIG_locateentry)
 char* func_003E2FC8(const void* data, int index, char* buffer);        // member index's name (BIG_locateentryz)
-// A case-blind strcmp (the PSP's BIG_stricmp sits at the same place, just before BIG_typeofheader).
-int func_003E2490(const char* s1, const char* s2);
 // Sets up the file name table in buffer for count names (FILESYS_initadr).
 int func_003E4040(int count, char* buffer);
 // Stored in a newly opened HANDLE_def at 0xC (the PSP stores DVDstartsector after bigoffset).
@@ -309,6 +307,8 @@ int FILEDEV_write(int fd, void* data, int offset, int size); // returns 0
 // C++ linkage, as in the PSP map (BIG_debuginfo__FPCvPiPUi).
 // The size of a BIG header's debug trailer (8), or 0 when there is none; stores its version and stamp.
 int BIG_debuginfo(const void* data, int* version, unsigned int* stamp);
+// A case-blind strcmp: the difference at the first mismatch, or 0 (C++ linkage, as in the PSP map).
+int BIG_stricmp(const char* s1, const char* s2);
 
 #ifdef __cplusplus
 #include "mutex.h"

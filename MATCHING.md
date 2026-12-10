@@ -5936,7 +5936,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_00340A08()` | Matching | 100.00% | 8 |
+| `cWorldIntersectType::IntersectSubPatch(tPatchRecord const *, float &, float &, t4Vector &, t4Vector &, float &) const` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_00340A18`
 
@@ -11972,7 +11972,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_003E2490` | Matching | 100.00% | 112 |
+| `BIG_stricmp(char const *, char const *)` | Matching | 100.00% | 112 |
 
 ### `_UnknownLib/func_003E3020`
 
@@ -13353,9 +13353,9 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `func_00122048()` | Matching | 99.94% | 64 |
 | `cRider::updateWind` | Matching | 99.93% | 352 |
 | `cRider::cancelRiderTransitions` | Matching | 99.93% | 112 |
+| `cRider::cRider(void)` | Matching | 99.88% | 736 |
 | `cRider::RenderShadow` | Matching | 99.86% | 912 |
 | `cRider::updateBoundBox(t4Vector *)` | Matching | 99.84% | 2576 |
-| `cRider::cRider(void)` | Matching | 99.82% | 736 |
 | `cRider::DoInSeqSoundUpdate(tSSXFrameActor *, float, float, int)` | Matching | 99.69% | 1296 |
 | `cRider::updateSplit4` | Matching | 99.68% | 1256 |
 | `cRider::putAt(t4Vector const &, t4Vector const &, float, tAIAnimID)` | Partial | 99.67% | 1848 |
@@ -13367,8 +13367,8 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `func_00122680` | Matching | 99.16% | 536 |
 | `cRider::SetRiderLights` | Matching | 99.04% | 416 |
 | `cRider::updateFinishTest` | Matching | 99.03% | 424 |
+| `cRider::~cRider(void)` | Matching | 98.94% | 456 |
 | `cRider::func_0011BBE8(tUnknownCharBolt **)` | Matching | 98.94% | 376 |
-| `cRider::~cRider(void)` | Matching | 98.85% | 456 |
 | `cRider::updateSplit3` | Matching | 98.74% | 328 |
 | `cRider::updateSplit12` | Matching | 98.70% | 336 |
 | `cRider::doFinishEvent` | Matching | 98.56% | 288 |
@@ -14219,7 +14219,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cBENewRaceInterface::setNumberHumans(int)` | Matching | 95.00% | 80 |
 | `cBENewRaceInterface::func_00145818(int)` | Matching | 95.00% | 88 |
 | `cBENewRaceInterface::func_00145870(int)` | Matching | 95.00% | 88 |
-| `cBENewRaceInterface::getThis` | Matching | 94.35% | 80 |
+| `cBENewRaceInterface::getThis` | Matching | 94.85% | 80 |
 | `cBENewRaceInterface::getLocationIDFromScript(int) const` | Matching | 92.86% | 56 |
 | `cBENewRaceInterface::func_00145630(int, int)` | Matching | 92.86% | 56 |
 | `cBENewRaceInterface::getPeakSplitTimePoints(eBEGameEvent, int, int) const` | Matching | 92.86% | 56 |
@@ -14250,8 +14250,8 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cBEOptionInterface::submit` | Matching | 97.83% | 184 |
 | `cBEOptionInterface::discard` | Matching | 97.83% | 184 |
 | `cBERules::func_0014F898` | Matching | 96.15% | 104 |
+| `cBEOptionInterface::getThis` | Matching | 95.32% | 88 |
 | `cBEOptionInterface::resetAllQuickKeys` | Matching | 95.00% | 80 |
-| `cBEOptionInterface::getThis` | Matching | 94.86% | 88 |
 | `cBEOptionInterface::defaultHUD` | Matching | 94.39% | 72 |
 | `cBEOptionInterface::revert` | Matching | 93.75% | 64 |
 | `cBEOptionInterface::getQuickKeyMessage(int)` | Matching | 93.75% | 64 |
@@ -14540,7 +14540,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cBEStatInterface::setToughness(int, int)` | Matching | 96.43% | 112 |
 | `cBEStatInterface::setStability(int, int)` | Matching | 96.43% | 112 |
 | `cBEStatInterface::func_001482D0(int) const` | Matching | 95.45% | 88 |
-| `cBEStatInterface::getThis` | Matching | 94.88% | 96 |
+| `cBEStatInterface::getThis` | Matching | 95.29% | 96 |
 
 ### `be/belibrary`
 
@@ -20300,7 +20300,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `tUnknownLobbyWordA::getUnknown00(void) const` | Matching | 100.00% | 8 |
 | `tUnknownLobbyWordB::getUnknown00(void) const` | Matching | 100.00% | 8 |
 | `BuddyMan::~BuddyMan(void)` | Matching | 98.00% | 200 |
-| `cChallenger::~cChallenger(void)` | Matching | 95.77% | 104 |
+| `cChallenger::~cChallenger(void)` | Matching | 96.15% | 104 |
 | `tUnknownNetAccount::tUnknownNetAccount(void)` | Matching | 94.95% | 80 |
 | `invoke__Q28LobbyMant12LobbyFunctor1PM8LobbyManFP8LobbyManP12LobbyApiMsgT_v0_m1_42onroomlistupdate__8LobbyManP12LobbyApiMsgTP12LobbyApiRefTP12LobbyApiMsgTPv` | Matching | 0.00% | 40 |
 | `invoke__Q28LobbyMant12LobbyFunctor1PM8LobbyManFP8LobbyManP12LobbyApiMsgT_v0_m1_42onuserlistupdate__8LobbyManP12LobbyApiMsgTP12LobbyApiRefTP12LobbyApiMsgTPv` | Matching | 0.00% | 40 |
@@ -24887,11 +24887,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `BuddyMan::onconnect(BuddyApiMsgT *)` | Matching | 99.71% | 424 |
 | `BuddyMan::func_002610D0` | Matching | 99.68% | 376 |
 | `LobbyMan::func_0025BC48(LobbyApiMsgT *)` | Matching | 99.66% | 232 |
+| `BuddyMan::func_00262AF0(char const *, int, int, int, bool, bool, bool, int, bool, char const *, int, int, int, int)` | Matching | 99.62% | 816 |
 | `LobbyMan::func_0025F1E0(int, int *)` | Matching | 99.62% | 104 |
 | `BuddyMan::func_00261CD0(char const *, char const *, char const *)` | Matching | 99.59% | 552 |
 | `LobbyMan::func_0025AAE0(char const *)` | Matching | 99.58% | 96 |
 | `LobbyMan::func_0025F628(int, int)` | Matching | 99.57% | 280 |
-| `BuddyMan::func_00262AF0(char const *, int, int, int, bool, bool, bool, int, bool, char const *, int, int, int, int)` | Matching | 99.57% | 816 |
 | `LobbyMan::func_0025AB40(char const *, char const *)` | Matching | 99.56% | 272 |
 | `LobbyMan::func_0025B6D8(int)` | Matching | 99.51% | 296 |
 | `LobbyMan::func_0025AC50` | Matching | 99.50% | 2488 |
@@ -29244,7 +29244,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cPS2MemCard::Init` | Matching | 99.95% | 328 |
-| `cPS2MemCard::~cPS2MemCard(void)` | Matching | 95.89% | 112 |
+| `cPS2MemCard::~cPS2MemCard(void)` | Matching | 96.43% | 112 |
 | `cPS2MemCard::cPS2MemCard(void)` | Matching | 92.86% | 56 |
 
 ### `util/bxps2memcard`

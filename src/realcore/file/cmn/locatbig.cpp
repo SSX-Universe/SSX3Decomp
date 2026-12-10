@@ -142,7 +142,7 @@ char* BIG_locateentryz(const void* data, const char* name, int index, int* offse
     if (name != 0) {
         while (entry < end) {
             entryname = (char*)entry + offsetbytes + sizebytes;
-            if (func_003E2490(entryname, name) == 0) {
+            if (BIG_stricmp(entryname, name) == 0) {
                 if (offset != 0) {
                     *offset = getm64(entry, offsetbytes);
                 }
