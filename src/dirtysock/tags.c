@@ -339,6 +339,41 @@ int TagFieldDupl(char* buffer, int size, const char* string)
 #endif
 
 INCLUDE_ASM("dirtysock/tags", TagFieldFirst);
+#ifdef SKIP_ASM
+// DirtySock's TagFieldFirst: copies the name of the record's first field; returns its length.
+int TagFieldFirst(const char* record, char* buffer, int buflen)
+{
+    const unsigned char* data = (const unsigned char*)record;
+    const unsigned char* cursor;
+    const unsigned char* name;
+    int length = 0;
+
+    if (buflen > 0) {
+        *buffer = 0;
+    }
+    if (data == 0 || *data == 0) {
+        return 0;
+    }
+    for (cursor = data; *cursor != 0; cursor++) {
+        if (*cursor != '=' && *cursor != ':') {
+            continue;
+        }
+        if (cursor[1] < 0x20 && cursor[-1] <= 0x20) {
+            break;
+        }
+        name = cursor;
+        while (name != data && name[-1] > 0x20) {
+            name--;
+        }
+        while (name != cursor && length + 1 < buflen) {
+            buffer[length++] = *name++;
+        }
+        buffer[length] = 0;
+        break;
+    }
+    return length;
+}
+#endif
 
 INCLUDE_ASM("dirtysock/tags", TagFieldSetBulk);
 #ifdef SKIP_ASM
