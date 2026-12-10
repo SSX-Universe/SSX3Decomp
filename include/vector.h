@@ -1,9 +1,16 @@
 #ifndef VECTOR_H
 #define VECTOR_H
 
-// EA's small vector types. The PSP build derives t2Vector from t2vect, which holds the components in an
-// anonymous union; only the plain components are declared here so far.
-struct t2Vector {
+// EA's small vector types. The PSP build derives t2Vector from t2vect, which holds the components (in an
+// anonymous union there; only the plain components are declared here so far).
+struct t2vect {
+    /* 0x0 */ float x;
+    /* 0x4 */ float y;
+};
+
+// A t2vect member initialised from a t2Vector is a slice: GCC builds the t2Vector in a temporary and copies it
+// (tHUDPictureDB, built by the front end's static initialiser func_002127E8).
+struct t2Vector : t2vect {
     t2Vector() {}
     t2Vector(float x_, float y_)
     {
@@ -25,9 +32,6 @@ struct t2Vector {
         y += v.y;
         return *this;
     }
-
-    /* 0x0 */ float x;
-    /* 0x4 */ float y;
 
     static const t2Vector Zero; // t2vect::Zero in the PSP build
 };
