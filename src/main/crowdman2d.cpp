@@ -230,6 +230,41 @@ void cCrowdMan2d::func_00229B90(int slot)
 #endif
 
 INCLUDE_ASM("main/crowdman2d", func_00229BA8__11cCrowdMan2d);
+#ifdef SKIP_ASM
+// 73.13%: same calls and draw-state writes; GCC hoists different constants out of the loop, see
+// docs/problematic_functions.md.
+// Draws each live flash as a 100 x 100 white sprite of effect texture 65; the draw state is set up before the first
+// one and popped after the loop.
+void cCrowdMan2d::func_00229BA8()
+{
+    cGraphicsMan* graphics = D_004A5B80;
+    int started = 0;
+    t2Vector uv0(0.0f, 0.0f);
+    t2Vector uv1(1.0f, 1.0f);
+    tARGB colour(1.0f, 1.0f, 1.0f, 1.0f);
+    t2Vector size(100.0f, 100.0f);
+    for (int i = 0; i < 40; i++) {
+        if (mFlashes[i].Life > 0) {
+            if (!started) {
+                started = 1;
+                graphics->PushDrawState();
+                graphics->SetDrawState(sDrawState::s_defaultDrawState);
+                graphics->SetTexture(graphics->getEffectTexMap(65), 0);
+                graphics->SetTextureClamp(3);
+                graphics->SetDepthMask(1);
+                graphics->SetPixelTest(0, 0, 0x14);
+                graphics->SetAlphaSort(1, 0);
+                graphics->SetDrawLayer(4);
+                graphics->SetBlendMode(7);
+            }
+            graphics->DrawSprite(mFlashes[i].Position, size, uv0, uv1, colour);
+        }
+    }
+    if (started) {
+        graphics->PopDrawState();
+    }
+}
+#endif
 
 INCLUDE_ASM("main/crowdman2d", func_00229E20__11cCrowdMan2dP15cReplayFramePtr);
 #ifdef SKIP_ASM
