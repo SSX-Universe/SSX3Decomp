@@ -166,6 +166,8 @@ public:
     virtual void DrawSphere(const t4Vector& center, float radius, const tARGB& colour, int detail); // PSP name
     virtual void RenderLineStrip(int numVertices, const struct tUnknownMenuVertex* vertices, int unknown); // slot 73
     virtual void DrawCharShadowModel(const tMdfModelHeader* header, const char* data, const tARGB& shade);
+    virtual void RenderDynamicParticleEmitter(const cDynamicEmitter* emitter);
+    virtual void RenderDynamicParticleEmitter(const cDynamicColourEmitter* emitter);
     virtual void ResolveCharModel(tMdfModelHeader* header, char* data, int* parts, int& numParts,
                                   tMdfBlendedMatrix* blendedMats, float* morphWeights); // slot 109
     virtual t4Matrix GetNetMatrix();
@@ -328,6 +330,16 @@ public:
     void UpdateFullScreenEffects(int index); // slot 115: resets entry index of three tables (each in its own _Unknown unit)
     void RenderFullScreenEffects(int index); // slot 116: saves Unknown6AF0 and the scissor as entry index
     void func_0036ABA0(int index); // Unknown6C64[index]: defaults and cDepthFog::m_Colour
+    void func_0036A428(char* table, int index); // builds view index's 1KB depth fog table
+    // Copies z to the frame buffer for the fog pass (DevvyDont: writeZToFrameCopy); advances *packet.
+    void func_0036AE20(int index, int zPage, int framePage, int height, char** packet);
+    void func_0036B158(int index, int texBase, char** packet); // the fog pass's draw; advances *packet
+    // Blends the fog colour over view index's scissor rectangle (DevvyDont: writeFogBlend); advances *packet.
+    void func_0036B5E8(int index, char** packet);
+    // Adds the texture at texBase (texWidth by texHeight) over the rectangle (x, y, width, height) of the frame
+    // buffer at frameAddr, in 32-pixel strips, with the given grey and alpha (DevvyDont: queueTextureAdd).
+    void func_0036C398(int texBase, int texWidth, int texHeight, int frameAddr, int x, int y, int width, int height,
+                       int grey, int alpha, char** upload);
     void func_00390458(int index); // Unknown6CA4[index]: six float defaults
     void func_0036C740(int index); // Unknown6CD4[index]: seven float defaults
     // Writes a VU packet: the matrix, flags, then matrix2 and data if given (unknown isn't read).
