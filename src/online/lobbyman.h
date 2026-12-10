@@ -204,6 +204,9 @@ struct tUnknownNetAccount {
 // docs/unnamed_symbols.md.
 class cGameConnMan;
 cGameConnMan* func_002591D0();
+class LobbyMan;
+// Unnamed (fe/debugfe): handles each event LobbyMan queues; the debug lobby page sees it first.
+void func_0017D260(LobbyMan* lobby, online::Event* event);
 void func_00263BA8(void* object, int mode);
 // Unnamed: reads a tag field's text into buffer (see docs/unnamed_symbols.md).
 void func_00259310(const char* field, char* buffer, int length, const char* defval);
@@ -339,6 +342,14 @@ public:
     void func_0025A6F8(); // unnamed
     void func_0025AAE0(const char* message); // unnamed; sends a message ("mesg")
     void func_0025AC50(); // unnamed; the per-frame update
+    // Releases the server name lookup, if any (inline in retail; no name known).
+    void func_unknownFreeLookup()
+    {
+        if (Unknown58) {
+            Unknown58->Free(Unknown58);
+            Unknown58 = 0;
+        }
+    }
     void func_0025C610(); // unnamed; sends the account texts
     void func_0025CD28(int persona); // unnamed
     void func_0025D1B8(const char* persona); // unnamed
@@ -463,7 +474,7 @@ public:
     /* 0xB8 */ tUnknownPlayerStats UnknownB8; // this player's record
     /* 0xCC */ tUnknownPlayerStats UnknownCC; // the challenged player's record (func_001AFA60)
     /* 0xE0 */ float mRequestTimeout; // seconds (func_0025B608)
-    /* 0xE4 */ char UnknownE4[0x4];
+    /* 0xE4 */ float UnknownE4; // counts down by the frame time (func_0025AC50)
     /* 0xE8 */ cBXString UnknownE8;
     // The events the online screens read (each handler pushes a new online::Event; tag "NetEvent").
     /* 0xEC */ list<online::Event*, BXAllocator<online::Event*> > mEvents;
