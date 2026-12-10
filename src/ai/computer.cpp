@@ -91,6 +91,12 @@ void cComputer::func_00108F88()
 #endif
 
 INCLUDE_ASM("ai/computer", _$_9cComputer);
+#ifdef SKIP_ASM
+// Nothing of its own to release; g++ destroys the cRiderHandler bases and the shared cRider.
+cComputer::~cComputer()
+{
+}
+#endif
 
 INCLUDE_ASM("ai/computer", getControlCmd__9cComputerR11tControlCmd);
 #ifdef SKIP_ASM
