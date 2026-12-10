@@ -2455,79 +2455,75 @@ bool cPS2GraphicsMan::func_00383770(int unknown1, int unknown2, int unknown3, in
 
 INCLUDE_ASM("render/ps2graphicsman", func_00383808__15cPS2GraphicsManiiiiiiii);
 #ifdef SKIP_ASM
-// 84.66%, see docs/problematic_functions.md.
-// Uploads rows of an image from main memory to the GS through the scratchpad: one 0x90-byte packet per chunk of at
-// most 0x7FFF0 bytes (BITBLTBUF, TRXPOS, TRXREG, TEXFLUSH, TRXDIR, then the image data by DMA reference), sent with
-// func_00371F98. dbp is Unknown5A84 << 5 from func_00383770; pixelFormat is the GS PSM.
-void cPS2GraphicsMan::func_00383808(int unknown5, int unknown6, int unknown3, int unknown4, int unknown7, int unknown8,
-                                    int unknown1, int unknown2)
+// Uploads rows of an image from main memory to the GS through the scratchpad (gs_uploadImage in the DevvyDont
+// decomp): the bytes per row come from the pixel format, then each chunk of at most 0x7FFF0 bytes gets a 0x90-byte
+// packet (DMA cnt tag, an A+D GIF tag with BITBLTBUF, TRXPOS, TRXREG, TEXFLUSH and TRXDIR, an IMAGE GIF tag and a DMA ref,
+// refe on the last chunk) and the chain is kicked with func_00371F98. dbp is Unknown5A84 << 5 from func_00383770.
+void cPS2GraphicsMan::func_00383808(int src, int dbp, int w, int height, int dbw, int psm, int dsax, int dsay)
 {
-    int source = unknown5;
-    int width = unknown3;
-    int rowsLeft = unknown4;
-    int pixelFormat = unknown8;
-    int rowBytes = 0;
-    switch (pixelFormat) {
+    int bpr = 0;
+    unsigned long* packet = reinterpret_cast<unsigned long*>(0x70000000);
+    unsigned long bitbltbuf;
+    int id = 3;
+
+    switch (psm) {
     case 0:
-        rowBytes = width << 2;
+        bpr = w << 2;
         break;
     case 1:
-        rowBytes = width * 3;
+        bpr = w * 3;
         break;
     case 2:
     case 10:
-        rowBytes = width << 1;
+        bpr = w << 1;
         break;
     case 0x13:
-        rowBytes = width;
+        bpr = w;
         break;
     case 0x14:
-        rowBytes = width >> 1;
+        bpr = w >> 1;
         break;
     }
+
     while (*reinterpret_cast<volatile int*>(0x1000A000) & 0x100) {
     }
-    unsigned long bitbltbuf = (static_cast<unsigned long>(unknown6) << 32) |
-                              (static_cast<unsigned long>(unknown7 >> 6) << 48) |
-                              (static_cast<unsigned long>(pixelFormat) << 56);
-    unsigned long trxposX = static_cast<unsigned long>(unknown1) << 32;
-    unsigned long* packet = reinterpret_cast<unsigned long*>(0x70000000);
-    int y = unknown2;
+    bitbltbuf = (static_cast<unsigned long>(dbp) << 32) | (static_cast<unsigned long>(dbw >> 6) << 48) |
+                (static_cast<unsigned long>(psm) << 56);
+
     do {
-        int chunkRows = 0x7FFF0 / rowBytes;
-        if (rowsLeft < chunkRows) {
-            chunkRows = rowsLeft;
+        int rows;
+        int qwc;
+        unsigned long* dmaTag = packet + 16;
+        rows = 0x7FFF0 / bpr;
+        if (height < rows) {
+            rows = height;
         }
-        rowsLeft -= chunkRows;
-        int bytes = rowBytes * chunkRows;
-        int quads = bytes >> 4;
         packet[0] = 0x10000007;
         packet[1] = 0;
         packet[2] = 0x1000000000000005UL;
         packet[3] = 0xE;
         packet[4] = bitbltbuf;
-        packet[5] = 0x50;
-        packet[6] = trxposX | (static_cast<unsigned long>(y) << 48);
-        packet[7] = 0x51;
-        packet[8] = width | (static_cast<unsigned long>(chunkRows) << 32);
-        packet[9] = 0x52;
+        packet[5] = 80;
+        packet[6] = (static_cast<unsigned long>(dsax) << 32) | (static_cast<unsigned long>(dsay) << 48);
+        packet[7] = 81;
+        packet[9] = 82;
         packet[10] = 0;
         packet[11] = 0x3F;
         packet[12] = 0;
-        packet[13] = 0x53;
-        packet[14] = (quads | 0x8000) | (0x8000UL << 44);
+        packet[13] = 83;
+        packet[8] = w | (static_cast<unsigned long>(rows) << 32);
+        height -= rows;
+        qwc = (bpr * rows) >> 4;
+        packet[14] = qwc | 0x8000 | 0x0800000000000000UL;
         packet[15] = 0;
-        unsigned long reference = static_cast<unsigned long>(source) << 32;
-        if (rowsLeft != 0) {
-            packet[16] = quads | reference | 0x30000000;
-        } else {
-            packet[16] = quads | reference;
-        }
+        unsigned long srcHi = static_cast<unsigned long>(src) << 32;
+        *dmaTag = qwc | (height != 0 ? srcHi | (static_cast<unsigned long>(id) << 28) : srcHi);
+        dsay += rows;
         packet[17] = 0;
-        y += chunkRows;
-        source += rowBytes * chunkRows;
         packet += 18;
-    } while (rowsLeft != 0);
+        src += bpr * rows;
+    } while (height != 0);
+
     func_00371F98(reinterpret_cast<void*>(0x70000000), 6);
 }
 #endif
