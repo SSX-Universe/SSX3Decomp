@@ -119,7 +119,7 @@ INCLUDE_ASM("ui/uipair", onInput__7cUIPairPC8cUIInput);
 bool cUIPair::onInput(const cUIInput* input)
 {
     int soundID = 0;
-    cUISoundInterface* sound = &D_004A5A58;
+    cUISoundInterface* sound = &gUISoundNull;
     cUISoundInterface* engineSound = getEngine()->mpSound;
     if (engineSound)
         sound = engineSound;

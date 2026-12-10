@@ -112,7 +112,7 @@ public:
     /* 0x0C4 */ int mScrollValue;
     /* 0x0C8 */ int mMode; // 1 while equipping
     /* 0x0CC */ int mStoreNum; // -1, or the value an item's byte 2 must have
-    /* 0x0D0 */ int mFolderStack[20]; // the folders opened, from the root (D_004A11D0)
+    /* 0x0D0 */ int mFolderStack[20]; // the folders opened, from the root (gRootBoltFolder)
     /* 0x120 */ int mCurrentStackPos; // PSP name
     /* 0x124 */ tUnknownEquipItem* mItems[525];
     /* 0x958 */ int mNumItems;
@@ -142,8 +142,8 @@ public:
 };
 
 // The size of Unknown0D0's fill value, and the scroll bar's maximum (small data).
-extern int D_004A11D0;
-extern int D_004A18D8;
+extern int gRootBoltFolder;
+extern int gMaxRowWidth;
 // A folder id: opening it moves the camera (camera state 3), leaving it moves it back (4).
 extern int D_004A11E0;
 // The outfit bar's colours: over the limit, and within it.
@@ -152,8 +152,8 @@ extern tARGB kOriginalColour;
 // The colour of the "empty" row.
 extern tARGB kColourEnabled;
 // The widget names of the six rows' texts and icons.
-extern const char* D_00441218[6];
-extern const char* D_00441230[6];
+extern const char* kEquipCheckWidgetNames[6];
+extern const char* kEquipCheckIconNames[6];
 
 // The text for a money amount, e.g. "$1,000".
 const char* getDollarString(int amount);

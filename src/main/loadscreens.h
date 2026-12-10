@@ -357,7 +357,7 @@ inline void cFEStateProgressiveVerifyPS2::onUpdate()
             no->setVisible(false);
             no->setStatic(true);
         }
-        D_004A5B80->SetDTV(false);
+        GrMan->SetDTV(false);
     }
     cUIState::onUpdate();
 }
@@ -406,7 +406,7 @@ inline void cFEStateProgressive::onWidgetEvent(cUIThing* widget, unsigned int ev
         if (widget->getHashName() == GetHashValue32("yes")) {
             cUIState* verify = new ("cFEStateProgressiveVerifyPS2", 0, 0) cFEStateProgressiveVerifyPS2(getEngine(), false);
             getEngine()->getStateStack()->push(verify);
-            D_004A5B80->SetDTV(true);
+            GrMan->SetDTV(true);
         } else {
             cUIState* verify = new ("cFEStateProgressiveVerifyPS2", 0, 0) cFEStateProgressiveVerifyPS2(getEngine(), true);
             getEngine()->getStateStack()->push(verify);

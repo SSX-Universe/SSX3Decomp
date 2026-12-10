@@ -37,9 +37,9 @@ public:
 };
 
 // The one keyboard (small data).
-extern cUsbKeyboard* D_004A33F0;
+extern cUsbKeyboard* gpUsbKeyboard;
 
-// Create and destroy D_004A33F0 (unnamed; see docs/unnamed_symbols.md).
+// Create and destroy gpUsbKeyboard (unnamed; see docs/unnamed_symbols.md).
 void createUsbKeyboard();
 void destroyUsbKeyboard();
 // Reads a key from a keyboard (unnamed; see docs/unnamed_symbols.md): true when one was ready, with its

@@ -17,10 +17,10 @@ void voipStart(void* voip, unsigned int address)
     int* words = static_cast<int*>(voip);
     if (words[0] == 0) {
         func_003F6AB8(address, 6000, 6000);
-        int level = D_004A33F8;
+        int level = gVoipLevel;
         words[0] = 1;
         func_003F6C10(level, 85);
-        if (D_004A33F8 < 10) {
+        if (gVoipLevel < 10) {
             func_00266E88(voip);
         } else {
             cBE::getBE()->getInterface(kInt_Option);

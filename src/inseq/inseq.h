@@ -91,7 +91,7 @@ void func_00272550(void* memory);
 
 // Raw script data helpers (unnamed; see docs/unnamed_symbols.md).
 int func_002743C0(const char* record);
-const char* func_00274318(const char* entity, int variation);
-const char* func_00274D90(const char* data, int index);
+const char* getEntityHeader(const char* entity, int variation); // descriptive name
+const char* getEntity(const char* data, int index); // descriptive name
 
 #endif /* INSEQ_INSEQ_H */

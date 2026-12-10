@@ -269,7 +269,7 @@ typedef struct tUnknownFileDevReadReq {
     /* 0x0C */ int offset;
     /* 0x10 */ int size;
 } tUnknownFileDevReadReq;
-extern volatile tUnknownFileDevReadReq D_00519C20;
+extern volatile tUnknownFileDevReadReq gReadRequest;
 // A host file descriptor FILEDEV_close resets to -1 when it closes that file (unnamed).
 // Declared without a size so it is reached by address, not $gp.
 extern int D_00450C40[];

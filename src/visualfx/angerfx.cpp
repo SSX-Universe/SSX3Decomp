@@ -75,13 +75,13 @@ void cAngerFX::update()
         int previous = streamer->Aggression;
         streamer->Aggression = aggression;
         if (aggression >= kAGG_CHASE) {
-            streamer->Colour = D_004D5B30;
+            streamer->Colour = gAngerColour1;
         } else if (aggression >= kAGG_HARD) {
-            streamer->Colour = D_004D5B40;
+            streamer->Colour = gAngerColour2;
         } else if (aggression >= kAGG_MOD) {
-            streamer->Colour = D_004D5B50;
+            streamer->Colour = gAngerColour3;
         } else {
-            streamer->Colour = D_004D5B60;
+            streamer->Colour = gAngerColour4;
         }
         if (aggression >= kAGG_MOD) {
             streamer->Level = rateslide(streamer->Level, 1.0f, 0.10000000894f);

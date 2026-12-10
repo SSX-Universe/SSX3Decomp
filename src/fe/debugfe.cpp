@@ -38,7 +38,7 @@ extern char D_004A1298[];
 // "mc0:", in retail small data.
 extern char D_004A12B0[];
 // The board names the debug menu shows (one on the PS2), indexed by CurrentHomo.
-extern const char* D_004A12E0[1];
+extern const char* kDebugMenuItemNames[1];
 // Unnamed functions of the comm system (0x256088 is also called by cFEStateNetConfig).
 void launchNetGui();
 void runDnasAuth();
@@ -71,7 +71,7 @@ char D_004A12C8[] = "%s (%s)";
 char D_004A12D0[] = "Track: ";
 char D_004A12D8[] = "Board: ";
 #endif
-const char* D_004A12E0[1] = { D_004A12B8 };
+const char* kDebugMenuItemNames[1] = { D_004A12B8 };
 #ifndef SKIP_ASM
 // This unit's .sdata string literals, for its functions linked from asm.
 char D_004A12E8[] = "HDTV: ";
@@ -519,7 +519,7 @@ cDebugMenuScreen::cDebugMenuScreen()
         LobbyMan::destroy();
         cCommSystem::destroy();
         cCommSystem::construct();
-        cCommSystem::mCommSystem->func_00255F20(D_004A12B0);
+        cCommSystem::mCommSystem->queryNetConn(D_004A12B0);
         LobbyMan::construct();
         BuddyMan::construct();
         createVoipMan();
@@ -1024,7 +1024,7 @@ void cDebugMenuScreen::draw()
 
         font->setColor(SelectedItem == 7 ? selected : normal);
         font->text(60.0f, y, "Board: ");
-        font->righttext(580.0f, y, D_004A12E0[CurrentHomo]);
+        font->righttext(580.0f, y, kDebugMenuItemNames[CurrentHomo]);
         y += lineHeight;
 
         font->setColor(SelectedItem == 8 ? selected : normal);
@@ -1118,8 +1118,8 @@ void cDebugMenuScreen::connectNetworkGame()
             THREAD_yieldticks(1);
         }
         cGameComm::construct(channel, cBENetworkInterface::networkOpt.bIsHost);
-        voipStart(D_004A33F4, address);
-        func_00266E30(D_004A33F4);
+        voipStart(VoipMan, address);
+        func_00266E30(VoipMan);
     }
 }
 #endif
@@ -1204,8 +1204,8 @@ INCLUDE_ASM("fe/debugfe", func_0017D260__FP8LobbyManPQ26online5Event);
 // Unnamed: what LobbyMan runs for each event it queues; the debug lobby page sees it first, if it exists.
 void func_0017D260(LobbyMan* lobby, online::Event* event)
 {
-    if (D_004A4E90) {
-        D_004A4E90->func_0017D6F0(event);
+    if (gpDebugLobbyScreen) {
+        gpDebugLobbyScreen->func_0017D6F0(event);
     }
     postFEEvent(event);
 }
@@ -1226,14 +1226,14 @@ cDebugLobbyScreen::cDebugLobbyScreen()
     MenuSys.Font = SSXApp->DebugFE->Font;
     MenuSys.Input = SSXApp->Inputs[0];
     MenuSys.BoxTexture = SSXApp->DebugFE->BoxTID;
-    D_004A4E90 = this;
+    gpDebugLobbyScreen = this;
 }
 #endif
 
 INCLUDE_ASM("fe/debugfe", _$_17cDebugLobbyScreen);
 #ifdef SKIP_ASM
 cDebugLobbyScreen::~cDebugLobbyScreen() {
-    D_004A4E90 = 0;
+    gpDebugLobbyScreen = 0;
 }
 #endif
 
@@ -1523,8 +1523,8 @@ void cDebugLobbyScreen::func_0017DB18()
                 SSXApp->setNextModule(new ("cPreGameLoadScreen", 0x100, 0) cPreGameLoadScreen);
                 unsigned int address;
                 cCommSystem::mCommSystem->netConnLocalAddr(&address);
-                voipStart(D_004A33F4, address);
-                func_00266E30(D_004A33F4);
+                voipStart(VoipMan, address);
+                func_00266E30(VoipMan);
             }
             break;
         }
@@ -2032,7 +2032,7 @@ void cDebugFE::load()
     if (file) {
         SHAPE* shape = static_cast<SHAPE*>(INLINESHAPE_pointer(file, 0));
         if (shape) {
-            ParticleTID = D_004A5B80->AddTexture(shape, "part", GM_TEXTYPE_DYNAMIC, true, -1);
+            ParticleTID = GrMan->AddTexture(shape, "part", GM_TEXTYPE_DYNAMIC, true, -1);
         }
         delete[] static_cast<char*>(file);
     }

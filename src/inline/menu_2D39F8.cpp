@@ -30,7 +30,7 @@ INCLUDE_ASM("inline/menu_2D39F8", getFont__9cMenuItem);
 
 INCLUDE_ASM("inline/menu_2D39F8", _$_13cBoolMenuItem);
 
-INCLUDE_ASM("inline/menu_2D39F8", setBool__13cBoolMenuItemPb);
+INCLUDE_ASM("inline/menu_2D39F8", setValue__13cBoolMenuItemPb);
 
 INCLUDE_ASM("inline/menu_2D39F8", setCaption__13cBoolMenuItemPCc);
 
@@ -46,7 +46,7 @@ INCLUDE_ASM("inline/menu_2D39F8", getCaption__13cEnumMenuItem);
 
 INCLUDE_ASM("inline/menu_2D39F8", _$_12cSubMenuItem);
 
-INCLUDE_ASM("inline/menu_2D39F8", setSubMenu__12cSubMenuItemP5cMenu);
+INCLUDE_ASM("inline/menu_2D39F8", setMenu__12cSubMenuItemP5cMenu);
 
 INCLUDE_ASM("inline/menu_2D39F8", getSubMenu__12cSubMenuItem);
 
@@ -82,7 +82,7 @@ INCLUDE_ASM("inline/menu_2D39F8", _$_14cSpaceMenuItem);
 
 INCLUDE_ASM("inline/menu_2D39F8", _$_13cCharMenuItem);
 
-INCLUDE_ASM("inline/menu_2D39F8", setChar__13cCharMenuItemPc);
+INCLUDE_ASM("inline/menu_2D39F8", setValue__13cCharMenuItemPc);
 
 INCLUDE_ASM("inline/menu_2D39F8", setCaption__13cCharMenuItemPCc);
 
@@ -94,7 +94,7 @@ INCLUDE_ASM("inline/menu_2D39F8", setCaption__12cIntMenuItemPCc);
 
 INCLUDE_ASM("inline/menu_2D39F8", _$_14cFloatMenuItem);
 
-INCLUDE_ASM("inline/menu_2D39F8", setFloat__14cFloatMenuItemPf);
+INCLUDE_ASM("inline/menu_2D39F8", setValue__14cFloatMenuItemPf);
 
 INCLUDE_ASM("inline/menu_2D39F8", setMinMax__14cFloatMenuItemff);
 
@@ -108,7 +108,7 @@ INCLUDE_ASM("inline/menu_2D39F8", getValue__14cFloatMenuItem);
 
 INCLUDE_ASM("inline/menu_2D39F8", _$_14cAngleMenuItem);
 
-INCLUDE_ASM("inline/menu_2D39F8", setAngle__14cAngleMenuItemPf);
+INCLUDE_ASM("inline/menu_2D39F8", setValue__14cAngleMenuItemPf);
 
 INCLUDE_ASM("inline/menu_2D39F8", setMinMax__14cAngleMenuItemff);
 

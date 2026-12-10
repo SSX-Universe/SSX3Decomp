@@ -57,7 +57,7 @@ void tDrop::update(float speed)
     component(mVelocity.x) += FXRand(cSplashToggles::DropMinVelocityJiggleX(), cSplashToggles::DropMaxVelocityJiggleX());
     component(mVelocity.y) += FXRand(cSplashToggles::DropMinVelocityJiggleY(), cSplashToggles::DropMaxVelocityJiggleY());
 
-    t2Vector direction = !(mPosition - D_004A55B8);
+    t2Vector direction = !(mPosition - kSplashScreenCenter);
     float push = bracket(0.0f,
                          (speed - cSplashToggles::MinVelocityForPushoff()) /
                              (120.0f - cSplashToggles::MinVelocityForPushoff()),
@@ -99,7 +99,7 @@ void tDrop::render(t2Vector& offset)
 
     cGraphicsMan::TheGraphicsMan->SetTexture(cGraphicsMan::TheGraphicsMan->getEffectTexMap(0x42), 0);
 
-    D_004A5B80->DrawRotatedSprite(t4Vector(mPosition + offset, 0.0f, 1.0f), mSize, zero, one, colour, deg2rad(rotation), 1);
+    GrMan->DrawRotatedSprite(t4Vector(mPosition + offset, 0.0f, 1.0f), mSize, zero, one, colour, deg2rad(rotation), 1);
 }
 #endif
 
@@ -163,7 +163,7 @@ void tCrystal::update(float speed)
     mVelocity.x += mSmallMovementX;
     mVelocity.y += mSmallMovementY;
 
-    t2Vector direction = !(mPosition - D_004A55B8);
+    t2Vector direction = !(mPosition - kSplashScreenCenter);
     float push = bracket(0.0f,
                          (speed - cSplashToggles::MinVelocityForPushoff()) /
                              (120.0f - cSplashToggles::MinVelocityForPushoff()),
@@ -205,7 +205,7 @@ void tCrystal::render(t2Vector& offset)
     cGraphicsMan::TheGraphicsMan->SetTexture(cGraphicsMan::TheGraphicsMan->getEffectTexMap(0x43), 0);
 
     float rotation = mRotation + mAge / mDeath * mRotationChangeOverLifetime;
-    D_004A5B80->DrawRotatedSprite(t4Vector(mPosition + offset, 0.0f, 1.0f), mSize, zero, one, colour,
+    GrMan->DrawRotatedSprite(t4Vector(mPosition + offset, 0.0f, 1.0f), mSize, zero, one, colour,
                                   deg2rad(rotation), 1);
 }
 #endif
@@ -384,7 +384,7 @@ void cSplashManager::render()
         if (cRenderStateMan::isIndoor()) {
             reset();
         } else {
-            cGraphicsMan* graphics = D_004A5B80;
+            cGraphicsMan* graphics = GrMan;
             int i;
             graphics->PushViewport();
             tRect window = graphics->GetViewportWindow();

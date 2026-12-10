@@ -8,13 +8,13 @@ typedef struct {
     int Unknown10;
 } tUnknown00515B40;
 
-extern tUnknown00515B40 D_00515B40;
+extern tUnknown00515B40 sndmix;
 void func_003CBEC8();
 
 void func_003CC848()
 {
-    D_00515B40.Unknown10 = 0;
+    sndmix.Unknown10 = 0;
     func_003CBEC8();
-    D_00515B40.Unknown0F = 0;
+    sndmix.Unknown0F = 0;
 }
 #endif

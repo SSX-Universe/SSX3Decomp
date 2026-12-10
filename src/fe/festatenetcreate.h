@@ -169,11 +169,11 @@ public:
 };
 
 // The default channel name the create-room popup starts with (unnamed global).
-extern const char* D_004A1A6C;
+extern const char* kpLevelBeginner;
 // The other channel names (unnamed globals).
-extern const char* D_004A1A60;
-extern const char* D_004A1A64;
-extern const char* D_004A1A68;
+extern const char* kpLevelElite;
+extern const char* kpLevelAdvanced;
+extern const char* kpLevelIntermediate;
 
 // "cFEStateNetCreateRoomPopup", 0x6E8 bytes.
 class cFEStateNetCreateRoomPopup : public cFEStateNet {
@@ -191,9 +191,9 @@ public:
     virtual int onNetEvent(int event, void* data); // descriptive name
 
     bool validateRoomName(); // false, with a popup, while the room has no name (unnamed)
-    const char* getRoomName() { return Unknown6DC; }    // descriptive name
-    const char* getChannelName() { return Unknown6E0; } // descriptive name
-    const char* getPassword() { return Unknown6E4; }    // descriptive name
+    const char* getRoomName() { return Unknown6DC; }   
+    const char* getChannelName() { return Unknown6E0; }
+    const char* getPassword() { return Unknown6E4; }   
 
     /* 0x6D0 */ cUIThing* Unknown6D0; // "EnterRoomName"
     /* 0x6D4 */ cUIThing* Unknown6D4; // "EnterPassword"

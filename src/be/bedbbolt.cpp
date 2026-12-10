@@ -12,7 +12,7 @@
 // This unit's .sdata. The bolt-on file's name is in the unplaced .rodata piece before this unit's.
 extern char D_0045A5E8[]; // "data/char/boltps2.dat"
 cBEInterface* D_004A11C8 = 0;
-const char* D_004A11CC = D_0045A5E8;
+const char* kpBoltDBFilename = D_0045A5E8;
 
 INCLUDE_ASM("be/bedbbolt", func_0014BE70__14cUnknownBoltDB);
 #ifdef SKIP_ASM
@@ -20,10 +20,10 @@ INCLUDE_ASM("be/bedbbolt", func_0014BE70__14cUnknownBoltDB);
 // fields hold offsets one past their place in the string table.
 void cUnknownBoltDB::func_0014BE70()
 {
-    int size = BXFILE_sizez(D_004A11CC);
+    int size = BXFILE_sizez(kpBoltDBFilename);
     Unknown000 = new (D_0045A600, 0, 0) char[size];
-    FILE_loadatz(D_004A11CC, Unknown000, size);
-    D_004A11E8 = *reinterpret_cast<int*>(Unknown000);
+    FILE_loadatz(kpBoltDBFilename, Unknown000, size);
+    gTotalNumBolts = *reinterpret_cast<int*>(Unknown000);
     mTotalNumCharBolts = *reinterpret_cast<int*>(Unknown000 + 4);
     int offset = 8;
     mpCharBolts = reinterpret_cast<tUnknownCharBolt*>(Unknown000 + offset);
@@ -42,8 +42,8 @@ void cUnknownBoltDB::func_0014BE70()
     offset += Unknown028 * sizeof(tUnknownBoltRecord0C);
     offset += 4;
     Unknown014 = Unknown000 + offset;
-    if (D_004A11E8 & 1) {
-        D_004A11E8++;
+    if (gTotalNumBolts & 1) {
+        gTotalNumBolts++;
     }
     for (int i = 0; i < mTotalNumCharBolts; i++) {
         if (mpCharBolts[i].mName) {
@@ -73,20 +73,20 @@ INCLUDE_ASM("be/bedbbolt", func_0014C068__14cUnknownBoltDB);
 // the first one's index.
 void cUnknownBoltDB::func_0014C068()
 {
-    int last = D_004A11E8; // no bolt ID reaches it
-    Unknown018 = reinterpret_cast<char*>(new (D_0045A610, 0, 0) short[D_004A11E8 * 90]);
+    int last = gTotalNumBolts; // no bolt ID reaches it
+    Unknown018 = reinterpret_cast<char*>(new (D_0045A610, 0, 0) short[gTotalNumBolts * 90]);
     short* table = reinterpret_cast<short*>(Unknown018);
     for (int i = 0; i < 30; i++) {
         Unknown11C[i] = table;
-        table += D_004A11E8;
+        table += gTotalNumBolts;
     }
     for (int i = 0; i < 30; i++) {
         Unknown194[i] = table;
-        table += D_004A11E8;
+        table += gTotalNumBolts;
     }
     for (int i = 0; i < 30; i++) {
         PathEventsCur[i] = table;
-        int count = D_004A11E8;
+        int count = gTotalNumBolts;
         table += count;
         MEM_fill(PathEventsCur[i], 0, count * sizeof(short));
     }
@@ -94,8 +94,8 @@ void cUnknownBoltDB::func_0014C068()
         PathEventsCur[mpCharBolts[i].CharID][mpCharBolts[i].BoltID] = i;
     }
     for (int i = 0; i < 30; i++) {
-        MEM_fill(Unknown194[i], 0, D_004A11E8 * sizeof(short));
-        MEM_fill(Unknown11C[i], 0, D_004A11E8 * sizeof(short));
+        MEM_fill(Unknown194[i], 0, gTotalNumBolts * sizeof(short));
+        MEM_fill(Unknown11C[i], 0, gTotalNumBolts * sizeof(short));
     }
     for (int i = 0; i < mTotalNumCharBolts; i++) {
         int parent = mpCharBolts[i].ParentBoltID;

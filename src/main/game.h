@@ -312,7 +312,7 @@ public:
     int getCurrentState() { return mCurrentStateID; }
     int getPreviousState() { return mPrevStateID; }
     cFXLoader* getFXLoader() { return FXLoader; }
-    cAIVisualEffectsObjNode* getAIVisualEffectsObjNode() { return AIVisualEffectsMan; }
+    cAIVisualEffectsObjNode* getAIVisualEffectsObjNode() { return aivisualEffectsMan; }
     cVisualEffectsObjNode* getVisualEffectsObjNode() { return VisualEffectsMan; }
     cSnowFall* getSnowFall() { return SnowFall; }
     // Unnamed (see docs/unnamed_symbols.md).
@@ -371,13 +371,13 @@ public:
     /* 0x2C */ cFXLoader* FXLoader; // PSP 0x34
     /* 0x30 */ cWScriptMan* WScriptMan;
     /* 0x34 */ cPlaybackMan* PlaybackMan;
-    /* 0x38 */ cCrowdMan2d* Unknown38; // restarted by func_00229498
-    /* 0x3C */ cCrowdMan3d* Unknown3C; // restarted by func_00343BC0
+    /* 0x38 */ cCrowdMan2d* Unknown38; // restarted by clear
+    /* 0x3C */ cCrowdMan3d* Unknown3C; // restarted by reset
     /* 0x40 */ cMultiParticleMan* MultiParticleMan;
     /* 0x44 */ cSurfPropCache* SurfPropCache;
     /* 0x48 */ cUIEngine* UI; // the PSP build has its Apt in-game UI after it
     /* 0x4C */ cWorldSound* WorldSound; // PSP 0x50
-    /* 0x50 */ cAIVisualEffectsObjNode* AIVisualEffectsMan; // PSP 0x54
+    /* 0x50 */ cAIVisualEffectsObjNode* aivisualEffectsMan; // PSP 0x54
     /* 0x54 */ cVisualEffectsObjNode* VisualEffectsMan; // PSP 0x58
     /* 0x58 */ cSSXStatsObjNode* SSXStatsMan; // PSP 0x5C
     /* 0x5C */ cTransitionMan* TransitionMan[2]; // one per player
@@ -430,12 +430,12 @@ public:
 };
 
 // Unnamed (see docs/unnamed_symbols.md): called at the end of every cGame::update; its file's globals include
-// D_004A20CC.
+// gNetworkErrorMessage.
 void updateMessages();
 // The pad of the last front-end input (PSP name; also declared in fe/festateoptions.h).
 extern int gReplayPadNum;
 // Unnamed: set (not -1) when cGame::update must open the network error overlay.
-extern unsigned int D_004A20CC;
+extern unsigned int gNetworkErrorMessage;
 
 
 // Out-of-line copies in inline/game_244240 (#pragma implementation).

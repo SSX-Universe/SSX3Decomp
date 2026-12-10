@@ -162,7 +162,7 @@ public:
     cComputer* getActor(int index) { return Actors[index]; } // descriptive
     void setComputerRidersActive(bool active) { ComputerRidersActive = active; }
     void setComputerActorsActive(bool active) { ComputerActorsActive = active; }
-    bool areComputerActorsActive() { return ComputerActorsActive; } // descriptive
+    bool getComputerActorsActive() { return ComputerActorsActive; } // descriptive
     void setPodiumActor(int index, eBECharacters character) { PodiumActorList[index] = character; } // descriptive
     eBECharacters getPodiumActor(int index) { return PodiumActorList[index]; } // descriptive
     cDangerMan* getDangerMan() const { return DangerMan; }

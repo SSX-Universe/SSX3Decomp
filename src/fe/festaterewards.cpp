@@ -40,7 +40,7 @@
 #include "be/beintmission.h"
 
 #ifdef SKIP_ASM
-extern cUISoundInterface D_004A5A58; // the silent default sound interface
+extern cUISoundInterface gUISoundNull; // the silent default sound interface
 #endif
 
 #ifndef SKIP_ASM
@@ -197,28 +197,28 @@ extern char D_004A1FD0[];
 extern char D_004A1FD8[];
 extern char D_004A1FE0[];
 extern const char D_004676B8[];
-const char* D_00441440[4][8] = {
+const char* kGalleryIconNames[4][8] = {
     {D_004A1CE0, D_004A1CE8, D_004A1CF0, D_004A1CF8, D_004A1D00, D_004A1D08, D_004A1D10, D_004A1D18},
     {D_004A1D20, D_004A1D28, D_004A1D30, D_004A1D38, D_004A1D40, D_004A1D48, D_004A1D50, D_004A1D58},
     {D_004A1D60, D_004A1D68, D_004A1D70, D_004A1D78, D_004A1D80, D_004A1D88, D_004A1D90, D_004A1D98},
     {D_004A1DA0, D_004A1DA8, D_004A1DB0, D_004A1DB8, D_004A1DC0, D_004A1DC8, D_004A1DD0, D_004A1DD8},
 };
-const char* D_004414C0[4][8] = {
+const char* kGalleryBackgroundNames[4][8] = {
     {D_004A1DE0, D_004A1DE8, D_004A1DF0, D_004A1DF8, D_004A1E00, D_004A1E08, D_004A1E10, D_004A1E18},
     {D_004A1E20, D_004A1E28, D_004A1E30, D_004A1E38, D_004A1E40, D_004A1E48, D_004A1E50, D_004A1E58},
     {D_004A1E60, D_004A1E68, D_004A1E70, D_004A1E78, D_004A1E80, D_004A1E88, D_004A1E90, D_004A1E98},
     {D_004A1EA0, D_004A1EA8, D_004A1EB0, D_004A1EB8, D_004A1EC0, D_004A1EC8, D_004A1ED0, D_004A1ED8},
 };
-const char* D_00441540[6] = {D_004674A8, D_004674B8, D_004674C8, D_004674D8, D_004674E8, 0};
-const char* D_00441558[6] = {D_004674F8, D_00467508, D_00467518, D_00467528, D_00467538, 0};
-const char* D_00441570[6] = {D_004A1F48, D_004A1F50, D_004A1F58, D_004A1F60, D_004A1F68, 0};
-const char* D_00441588[6] = {D_00467548, D_00467558, D_00467568, D_00467578, D_00467588, 0};
-const char* D_004415A0[6] = {D_004A1F70, D_004A1F78, D_004A1F80, D_004A1F88, D_004A1F90, 0};
-const char* D_004415B8[10] = {D_00467598, D_004675A8, D_004675B8, D_004675C8, D_004675D8, 0, D_004675E8, D_004675F8, D_00467608, D_00467618};
-const char* D_004415E0[4] = {D_004A1F98, D_00467628, D_004A1FA0, D_00467638};
-const char* D_004415F0[4] = {D_004675E8, D_004675F8, D_00467608, D_00467618};
-const char* D_00441600[6] = {D_004A1FB8, D_004A1FC0, D_004A1FC8, D_004A1FD0, D_004A1FD8, D_004A1FE0};
-const char* D_00441618[6] = {D_004674F8, D_00467508, D_00467518, D_00467528, D_00467538, D_004676B8};
+const char* kPeakRoomTextModelNames[6] = {D_004674A8, D_004674B8, D_004674C8, D_004674D8, D_004674E8, 0};
+const char* kPeakRoomTextBlockNames[6] = {D_004674F8, D_00467508, D_00467518, D_00467528, D_00467538, 0};
+const char* kPeakRoomModelNames[6] = {D_004A1F48, D_004A1F50, D_004A1F58, D_004A1F60, D_004A1F68, 0};
+const char* kPeakRoomModelBackNames[6] = {D_00467548, D_00467558, D_00467568, D_00467578, D_00467588, 0};
+const char* kPeakRoomCheckNames[6] = {D_004A1F70, D_004A1F78, D_004A1F80, D_004A1F88, D_004A1F90, 0};
+const char* kPeakRoomNoCheckNames[10] = {D_00467598, D_004675A8, D_004675B8, D_004675C8, D_004675D8, 0, D_004675E8, D_004675F8, D_00467608, D_00467618};
+const char* kPeakRoomEventNames[4] = {D_004A1F98, D_00467628, D_004A1FA0, D_00467638};
+const char* kPeakRoomTrophyNames[4] = {D_004675E8, D_004675F8, D_00467608, D_00467618};
+const char* kTrophyRoomTrophyNames[6] = {D_004A1FB8, D_004A1FC0, D_004A1FC8, D_004A1FD0, D_004A1FD8, D_004A1FE0};
+const char* kTrophyRoomTextBlockNames[6] = {D_004674F8, D_00467508, D_00467518, D_00467528, D_00467538, D_004676B8};
 
 INCLUDE_ASM("fe/festaterewards", func_001CE6F0__Fii);
 #ifdef SKIP_ASM
@@ -372,9 +372,9 @@ void setChallengeStats(cUIText* text, int userNum, int character, int peak, int 
 }
 #endif
 
-INCLUDE_ASM("fe/festaterewards", getTrophyMedal__Fiiiii);
+INCLUDE_ASM("fe/festaterewards", getChallengeMedal__Fiiiii);
 #ifdef SKIP_ASM
-int getTrophyMedal(int userNum, int character, int peak, int trophy, int medal)
+int getChallengeMedal(int userNum, int character, int peak, int trophy, int medal)
 {
     cBERewardInterface* reward = static_cast<cBERewardInterface*>(cBE::getBE()->getInterface(kInt_Reward));
     if (trophy == 2) {
@@ -568,7 +568,7 @@ bool cFEStateRewardGalleryBase::onInputBegin(cUIInput* input)
 {
     // cUIEngine::getSoundInterface() in the PSP build: the UI's sounds, or a silent default
     cUIEngine* engine = getEngine();
-    cUISoundInterface* sound = &D_004A5A58;
+    cUISoundInterface* sound = &gUISoundNull;
     if (engine->mpSound) {
         sound = engine->mpSound;
     }
@@ -847,11 +847,11 @@ void cFEStateRewardGalleryBase::onWidgetCreate(cUIThing* widget)
     } else {
         for (int row = 0; row < mMaxRewardRows; row++) {
             for (int column = 0; column < mMaxRewardColumns; column++) {
-                if (name == GetHashValue32(D_00441440[row][column])) {
+                if (name == GetHashValue32(kGalleryIconNames[row][column])) {
                     widget->setMiscData(row * mMaxRewardColumns + column);
                     widget->setVisible(false);
                     mpIcons[row][column] = static_cast<cUIIcon*>(widget);
-                } else if (name == GetHashValue32(D_004414C0[row][column])) {
+                } else if (name == GetHashValue32(kGalleryBackgroundNames[row][column])) {
                     mpIconBacks[row][column] = widget;
                     widget->setVisible(false);
                 }
@@ -1872,7 +1872,7 @@ bool cFEStatePreviewReward::onInputBegin(cUIInput* input)
     if (input->isPrevious()) {
         // cUIEngine::getSoundInterface() in the PSP build: the UI's sounds, or a silent default
         cUIEngine* engine = getEngine();
-        cUISoundInterface* sound = engine->mpSound ? engine->mpSound : &D_004A5A58;
+        cUISoundInterface* sound = engine->mpSound ? engine->mpSound : &gUISoundNull;
         if (sound) {
             sound->playSound(3);
         }
@@ -2065,7 +2065,7 @@ INCLUDE_ASM("fe/festaterewards", Start__19cFEStateVideoPlayer);
 // Starts the movie.
 void cFEStateVideoPlayer::Start()
 {
-    cAudioInterface::bxAudio()->GetMusicSys()->func_002B3A70();
+    cAudioInterface::bxAudio()->GetMusicSys()->MUSIC_Pause();
     mOptions.bSoundOn = true;
     mpMoviePlayer->init(mOptions);
     mpMoviePlayer->asyncPlay();
@@ -2078,7 +2078,7 @@ INCLUDE_ASM("fe/festaterewards", Stop__19cFEStateVideoPlayer);
 #ifdef SKIP_ASM
 void cFEStateVideoPlayer::Stop()
 {
-    func_002B3A98(cAudioInterface::bxAudio()->GetMusicSys());
+    MUSIC_Resume(cAudioInterface::bxAudio()->GetMusicSys());
     mStopPending = false;
     getEngine()->getStateStack()->pop(1);
 }
@@ -2298,7 +2298,7 @@ bool cFEStateMountainRoom::onInputBegin(cUIInput* input)
             cUIEngine* engine = getEngine();
             cUISoundInterface* sound = engine->mpSound;
             if (!sound) {
-                sound = &D_004A5A58;
+                sound = &gUISoundNull;
             }
             sound->playSound(3);
             mpPassGroup->setVisible(false);
@@ -2457,7 +2457,7 @@ void cFEStateMountainRoom::updateMarkers()
                 if (gameEvent < 0) {
                     break;
                 }
-                unsigned int level = getTrophyMedal(mUserNum, mCharID, peak, trophy, medal);
+                unsigned int level = getChallengeMedal(mUserNum, mCharID, peak, trophy, medal);
                 if (gameEvent == 0) {
                     if (level < 4) {
                         mpRaceMarkers[numRace]->setElement(mpDoneElem);
@@ -2574,7 +2574,7 @@ void cFEStatePeakRoom::onWidgetCreate(cUIThing* widget)
     } else {
         cBERewardInterface* reward = static_cast<cBERewardInterface*>(cBE::getBE()->getInterface(kInt_Reward));
         for (int i = 0; i < 4; i++) {
-            if (name == GetHashValue32(D_004415F0[i])) {
+            if (name == GetHashValue32(kPeakRoomTrophyNames[i])) {
                 mpTrophyIcons[i] = static_cast<cUIIcon*>(widget);
                 if (reward->isTrophyOwned(mUserNum, mCharID, mPeakNum, i)) {
                     const char* iconName = reward->getTrophy(mPeakNum, i)->mpIconName;
@@ -2583,38 +2583,38 @@ void cFEStatePeakRoom::onWidgetCreate(cUIThing* widget)
                 }
                 mpTrophyIcons[i]->setVisible(false);
                 return;
-            } else if (name == GetHashValue32(D_004415E0[i])) {
+            } else if (name == GetHashValue32(kPeakRoomEventNames[i])) {
                 widget->setMiscData(i);
                 return;
             }
         }
         for (int j = 0; j < 5; j++) {
-            if (name == GetHashValue32(D_00441588[j])) {
+            if (name == GetHashValue32(kPeakRoomModelBackNames[j])) {
                 mpMedalsBackground[j] = static_cast<cUIIcon*>(widget);
                 widget->setVisible(false);
                 widget->setMiscData(j);
                 return;
-            } else if (name == GetHashValue32(D_00441570[j])) {
+            } else if (name == GetHashValue32(kPeakRoomModelNames[j])) {
                 mpMedals[j] = static_cast<cUIIcon*>(widget);
                 widget->setVisible(false);
                 widget->setMiscData(j);
                 return;
-            } else if (name == GetHashValue32(D_00441540[j])) {
+            } else if (name == GetHashValue32(kPeakRoomTextModelNames[j])) {
                 mpMedalsText[j] = static_cast<cUIText*>(widget);
                 widget->setVisible(false);
                 widget->setMiscData(j);
                 return;
-            } else if (name == GetHashValue32(D_00441558[j])) {
+            } else if (name == GetHashValue32(kPeakRoomTextBlockNames[j])) {
                 mpMedalsTextBackground[j] = widget;
                 widget->setVisible(false);
                 widget->setMiscData(j);
                 return;
-            } else if (name == GetHashValue32(D_004415A0[j])) {
+            } else if (name == GetHashValue32(kPeakRoomCheckNames[j])) {
                 mpMedalsCheckMark[j] = static_cast<cUIIcon*>(widget);
                 widget->setVisible(false);
                 widget->setMiscData(j);
                 return;
-            } else if (name == GetHashValue32(D_004415B8[j])) {
+            } else if (name == GetHashValue32(kPeakRoomNoCheckNames[j])) {
                 mpMedalsCrossMark[j] = static_cast<cUIIcon*>(widget);
                 widget->setVisible(false);
                 widget->setMiscData(j);
@@ -2725,7 +2725,7 @@ void cFEStatePeakRoom::updateMedalsList(int trophy)
     }
     cBERewardInterface* reward = static_cast<cBERewardInterface*>(cBE::getBE()->getInterface(kInt_Reward));
     for (int j = 0; j < numMedals; j++) {
-        int medal = getTrophyMedal(mUserNum, mCharID, mPeakNum, trophy, j);
+        int medal = getChallengeMedal(mUserNum, mCharID, mPeakNum, trophy, j);
         setChallengeName(mpMedalsText[j], mPeakNum, trophy, j);
         mpMedalsText[j]->setVisible(true);
         mpMedalsTextBackground[j]->setVisible(true);
@@ -2820,7 +2820,7 @@ void cFEStateTrophyRoom::onWidgetCreate(cUIThing* widget)
         static_cast<cUIText*>(widget)->setUnicodeStringByID(title);
     } else {
         for (int i = 0; i < 6; i++) {
-            if (name == GetHashValue32(D_00441600[i])) {
+            if (name == GetHashValue32(kTrophyRoomTrophyNames[i])) {
                 int count = func_001CE6F0(mPeakNum, mTrophyType);
                 widget->setMiscData(i);
                 if (count < i) {
@@ -2834,7 +2834,7 @@ void cFEStateTrophyRoom::onWidgetCreate(cUIThing* widget)
                 } else {
                     setChallengeName(static_cast<cUIText*>(widget), mPeakNum, mTrophyType, i - 1);
                 }
-            } else if (name == GetHashValue32(D_00441618[i])) {
+            } else if (name == GetHashValue32(kTrophyRoomTextBlockNames[i])) {
                 if (func_001CE6F0(mPeakNum, mTrophyType) < i) {
                     widget->setVisible(false);
                     widget->setStatic(true);
@@ -2912,7 +2912,7 @@ void cFEStateTrophyRoom::updateBigArt(int trophy)
             textureID = mTextureIDs[0];
         }
     } else {
-        int medal = getTrophyMedal(mUserNum, mCharID, mPeakNum, mTrophyType, trophy - 1);
+        int medal = getChallengeMedal(mUserNum, mCharID, mPeakNum, mTrophyType, trophy - 1);
         if (medal != -1) {
             textureID = mTextureIDs[medal + 1];
         }

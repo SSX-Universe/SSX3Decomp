@@ -191,7 +191,7 @@ cIrradiance* cWorldLightMan::getRealTimeLights(tInstanceRecord* instance, bool r
         // The new irradiance (at 0xD0) becomes the current one (at 0x10).
         cIrradiance* current = reinterpret_cast<cIrradiance*>(&entry->Unknown008[8]);
         *current = reinterpret_cast<cIrradiance&>(entry->Unknown0C4[0xC]);
-        func_002F5AF0(entry->pos, entry->pOverlapNode->pOverlapList, current, 4);
+        IntersectLights(entry->pos, entry->pOverlapNode->pOverlapList, current, 4);
     }
     return reinterpret_cast<cIrradiance*>(&entry->Unknown008[8]);
 }
@@ -257,10 +257,10 @@ tOverlapListNode* cWorldLightMan::evictOverlapNode(int tick)
 }
 #endif
 
-INCLUDE_ASM("visualfx/worldlightman", func_002F5AF0__14cWorldLightManRC8t4VectorP12cOverlapListP11cIrradiancei);
+INCLUDE_ASM("visualfx/worldlightman", IntersectLights__14cWorldLightManRC8t4VectorP12cOverlapListP11cIrradiancei);
 #ifdef SKIP_ASM
 // Adds the lights at position (at most maxLights) to irradiance.
-void cWorldLightMan::func_002F5AF0(const t4Vector& position, cOverlapList* overlapList, cIrradiance* irradiance,
+void cWorldLightMan::IntersectLights(const t4Vector& position, cOverlapList* overlapList, cIrradiance* irradiance,
                                    int maxLights)
 {
     tLightRecord* lights[32];

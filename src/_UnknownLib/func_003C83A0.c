@@ -20,12 +20,12 @@ typedef struct {
     tUnknown00515B40Voice* Unknown1DC;
 } tUnknown00515B40;
 
-extern tUnknown00515B40 D_00515B40;
+extern tUnknown00515B40 sndmix;
 
 // Jumps a voice to its target levels.
 void func_003C83A0(int index)
 {
-    tUnknown00515B40Voice* voice = &D_00515B40.Unknown1DC[index];
+    tUnknown00515B40Voice* voice = &sndmix.Unknown1DC[index];
     int i;
     voice->Unknown3C = 0;
     voice->Unknown01 = 0;
@@ -36,7 +36,7 @@ void func_003C83A0(int index)
             level++;
         }
     }
-    for (i = 0; i < D_00515B40.Unknown005; i++) {
+    for (i = 0; i < sndmix.Unknown005; i++) {
         voice->Unknown04[i] = voice->Unknown1C[i];
     }
     voice->Unknown00 = 2;

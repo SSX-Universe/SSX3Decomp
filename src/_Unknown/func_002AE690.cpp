@@ -14,11 +14,11 @@ extern tUnknownStreamSlot* D_004D3E98[];
 // One loaded music bank record (unnamed, see func_002AE328). Size 0x28.
 struct tUnknownMusicBank {
     char Unknown00[0x14];
-    /* 0x14 */ void* Unknown14; // a block freed through D_004A3794
+    /* 0x14 */ void* Unknown14; // a block freed through gpSndFreeHook
     char Unknown18[0x10];
 };
 extern tUnknownMusicBank D_004D3EF8[];
-extern void (*D_004A3794)(void* block); // the music system's free hook (func_002AE000)
+extern void (*gpSndFreeHook)(void* block); // the music system's free hook (func_002AE000)
 
 int func_002AE230(int owner, int id);
 extern "C" void func_002AE1F0(tUnknownMusicBank* record);
@@ -33,8 +33,8 @@ extern "C" void func_002AE690(int index)
         int record = func_002AE230(index, -1);
         while (record >= 0) {
             tUnknownMusicBank* bank = &D_004D3EF8[record];
-            if (D_004A3794 && bank->Unknown14) {
-                D_004A3794(bank->Unknown14);
+            if (gpSndFreeHook && bank->Unknown14) {
+                gpSndFreeHook(bank->Unknown14);
             }
             func_002AE1F0(bank);
             record = func_002AE230(index, -1);

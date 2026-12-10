@@ -415,7 +415,7 @@ public:
 };
 
 // The debug lobby page while it exists (unnamed; the constructor sets it and the destructor clears it).
-extern cDebugLobbyScreen* D_004A4E90;
+extern cDebugLobbyScreen* gpDebugLobbyScreen;
 
 
 // The real build links every function from asm; only the objdiff build instantiates these (an implicit

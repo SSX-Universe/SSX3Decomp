@@ -558,7 +558,7 @@ void cRider::loadRider()
     case 0:
         AirPredictor = new (D_00457980, 0, 0) cAirPredictor;
         AnimModel = new (D_00457990, 0, 0) cAnimModel;
-        Unknown88C->func_002F19F0(AnimModel);
+        Unknown88C->setAnimModel(AnimModel);
         LoadingState = 1;
     case 1: {
         tUnknownCharBolt* bolts[80];
@@ -642,11 +642,11 @@ void cRider::loadRider()
         break;
     }
     case 6: {
-        AnimModel->func_0030EA80(5, -1);
-        AnimModel->func_0030EA80(6, -1);
-        AnimModel->func_0030EA80(8, -1);
-        AnimModel->func_0030EA80(9, -1);
-        AnimModel->func_0030EA80(11, -1);
+        AnimModel->disablePart(5, -1);
+        AnimModel->disablePart(6, -1);
+        AnimModel->disablePart(8, -1);
+        AnimModel->disablePart(9, -1);
+        AnimModel->disablePart(11, -1);
         AnimModel->addAnimMinPart(0);
         AnimModel->addAnimMinPart(1);
         RiderAnim = new (D_004579B0, 0, 0) cRiderAnim;
@@ -2052,7 +2052,7 @@ INCLUDE_ASM("ai/rider", renderMiscFX__6cRider);
 // PS2 only: the render step of the effect updateSplitMiscFX updates (called from cAI::render).
 void cRider::renderMiscFX()
 {
-    Unknown88C->func_002F2088();
+    Unknown88C->render();
 }
 #endif
 
@@ -2517,12 +2517,12 @@ void cRider::OnStartObjectUse(int playerId)
     rider->KneeOffset.Value = 0.0f;
     rider->KneeOffset.Rate = 0.0f;
 
-    AnimModel->func_0030E9E0(5, 0);
-    AnimModel->func_0030E9E0(6, 0);
-    AnimModel->func_0030E9E0(8, 0);
-    AnimModel->func_0030E9E0(9, 0);
-    AnimModel->func_0030EA80(4, 0);
-    AnimModel->func_0030EA80(7, 0);
+    AnimModel->enablePart(5, 0);
+    AnimModel->enablePart(6, 0);
+    AnimModel->enablePart(8, 0);
+    AnimModel->enablePart(9, 0);
+    AnimModel->disablePart(4, 0);
+    AnimModel->disablePart(7, 0);
 
     if (header->hideIllegalBoltOn) {
         cBEBoltInterface* equipment =
@@ -2538,10 +2538,10 @@ void cRider::OnStartObjectUse(int playerId)
                 int index = career->Unknown288[bolt->BoltID];
                 tBEProfileSlot* item = index >= 0 ? &career->Unknown290[index] : 0;
                 if (item->isEquipped()) {
-                    AnimModel->func_0030EA80(part, 0);
-                    AnimModel->func_0030EA80(part, 1);
-                    AnimModel->func_0030EA80(part, 2);
-                    AnimModel->func_0030EA80(part, 3);
+                    AnimModel->disablePart(part, 0);
+                    AnimModel->disablePart(part, 1);
+                    AnimModel->disablePart(part, 2);
+                    AnimModel->disablePart(part, 3);
                 }
             }
         }
@@ -2567,13 +2567,13 @@ void cRider::OnEndObjectUse(int playerId)
     mPlayingNIS = false;
     mHiddenNIS = false;
     mOnGroundNIS = true;
-    AnimModel->func_0030EA80(5, 0);
-    AnimModel->func_0030EA80(6, 0);
-    AnimModel->func_0030EA80(8, 0);
-    AnimModel->func_0030EA80(9, 0);
-    AnimModel->func_0030EA80(11, 0);
-    AnimModel->func_0030E9E0(4, 0);
-    AnimModel->func_0030E9E0(7, 0);
+    AnimModel->disablePart(5, 0);
+    AnimModel->disablePart(6, 0);
+    AnimModel->disablePart(8, 0);
+    AnimModel->disablePart(9, 0);
+    AnimModel->disablePart(11, 0);
+    AnimModel->enablePart(4, 0);
+    AnimModel->enablePart(7, 0);
 
     if (GetSSXActorHeader(GetPlayer())->hideIllegalBoltOn) {
         cBEBoltInterface* equipment =
@@ -2589,10 +2589,10 @@ void cRider::OnEndObjectUse(int playerId)
                 int index = career->Unknown288[bolt->BoltID];
                 tBEProfileSlot* item = index >= 0 ? &career->Unknown290[index] : 0;
                 if (item->isEquipped()) {
-                    AnimModel->func_0030E9E0(part, 0);
-                    AnimModel->func_0030E9E0(part, 1);
-                    AnimModel->func_0030E9E0(part, 2);
-                    AnimModel->func_0030E9E0(part, 3);
+                    AnimModel->enablePart(part, 0);
+                    AnimModel->enablePart(part, 1);
+                    AnimModel->enablePart(part, 2);
+                    AnimModel->enablePart(part, 3);
                 }
             }
         }
@@ -2886,10 +2886,10 @@ void cRider::DoInSeqAnimUpdate(tSSXFrameActor* pFrameInfo, float currFrame, floa
 
     cAnimSequence* sequence = RiderAnim->getCurrentAnimSequence(kSEQR_Body);
     if (sequence->isEventJustSet(0)) {
-        AnimModel->func_0030E9E0(11, 0);
+        AnimModel->enablePart(11, 0);
         sequence->clearEvent(0);
     } else if (sequence->isEventJustSet(1)) {
-        AnimModel->func_0030EA80(11, 0);
+        AnimModel->disablePart(11, 0);
         sequence->clearEvent(1);
     }
 

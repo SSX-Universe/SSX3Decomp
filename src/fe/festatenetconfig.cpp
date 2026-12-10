@@ -52,19 +52,19 @@
 
 #ifdef SKIP_ASM
 // The room-name level prefixes formatPlayerLevel looks for (small data).
-extern const char* D_004A1A60;
-extern const char* D_004A1A64;
-extern const char* D_004A1A68;
-extern const char* D_004A1A6C;
+extern const char* kpLevelElite;
+extern const char* kpLevelAdvanced;
+extern const char* kpLevelIntermediate;
+extern const char* kpLevelBeginner;
 extern char D_004A1390[]; // an empty string
 extern const char D_004A12C0[]; // "%d"
 extern char D_004A1B98[]; // "%d: "
-extern const char* D_004A1B90[2]; // the netconfig path of each memory card slot
-extern const char* D_004A1B7C;
+extern const char* kNetConfigPaths[2]; // the netconfig path of each memory card slot
+extern const char* kpNetAdaptorName;
 extern const char D_004A19F8[]; // "%s%s"
 extern const char D_004A1B18[]; // "R"
 extern const char D_004A1B20[]; // "L"
-extern const char* D_004412C8[]; // the riders' widget name prefixes
+extern const char* kOnlineRiderWidgetPrefixes[]; // the riders' widget name prefixes
 // Widget names whose first character is overwritten with the stat's digit.
 extern char D_00441340[]; // "0LeftValue"
 extern char D_00441350[]; // "0RightValue"
@@ -72,8 +72,8 @@ extern char D_00441360[]; // "0LeftAttribute"
 extern char D_00441378[]; // "0RightAttribute"
 extern char D_004A1A88[]; // "%s %d"
 extern char kCharSelectOrder[];
-extern cMemCard* D_004A1B78;
-extern int D_004A1B80;
+extern cMemCard* gpNetConfigMemCard;
+extern int gNetConfigMemCardPort;
 
 // What fillConnectionQuality reads (no source name).
 struct tUnknownNetPlayer {
@@ -103,7 +103,7 @@ extern tUnknownEventOptions D_00441288;
 extern tUnknownEventOptions D_00441298;
 extern tUnknownEventOptions D_004412A8;
 extern tUnknownEventOptions D_004412B8;
-extern int D_004A4E8C; // the number of AI riders to preselect
+extern int gNumAIRidersToPreselect; // the number of AI riders to preselect
 
 // Free functions that have no names yet (see docs/unnamed_symbols.md).
 void showConnectionQuality(cUIScreen* screen, int unknown, int quality);
@@ -119,14 +119,14 @@ void launchNetGui();
 extern char D_00463EA0[];
 extern char D_004A12B0[];
 extern char D_004A1B88[];
-cMemCard* D_004A1B78 = 0;
-const char* D_004A1B7C = D_00463EA0 + 0x10;
-int D_004A1B80 = 0;
+cMemCard* gpNetConfigMemCard = 0;
+const char* kpNetAdaptorName = D_00463EA0 + 0x10;
+int gNetConfigMemCardPort = 0;
 #ifndef SKIP_ASM
 // This unit's .sdata string literals, for its functions linked from asm.
 char D_004A1B88[] = "mc1:";
 #endif
-const char* D_004A1B90[2] = { D_004A12B0, D_004A1B88 };
+const char* kNetConfigPaths[2] = { D_004A12B0, D_004A1B88 };
 #ifndef SKIP_ASM
 // This unit's .sdata string literals, for its functions linked from asm.
 char D_004A1B98[] = "%d: ";
@@ -159,8 +159,8 @@ cFEStateNetConfig::cFEStateNetConfig(cUIEngine* engine)
     Unknown718 = 0;
     Unknown6A8 = 0;
     mHashName = 0x31;
-    D_004A1B78 = cMemCard::CreateInstance();
-    D_004A1B78->Init();
+    gpNetConfigMemCard = cMemCard::CreateInstance();
+    gpNetConfigMemCard->Init();
     Unknown6E0 = -1;
 }
 #endif
@@ -185,9 +185,9 @@ cFEStateNetConfig::~cFEStateNetConfig()
         delete[] Unknown704;
         Unknown704 = 0;
     }
-    if (D_004A1B78) {
-        cMemCard::DeleteInstance(D_004A1B78);
-        D_004A1B78 = 0;
+    if (gpNetConfigMemCard) {
+        cMemCard::DeleteInstance(gpNetConfigMemCard);
+        gpNetConfigMemCard = 0;
     }
 }
 #endif
@@ -233,21 +233,21 @@ INCLUDE_ASM("fe/festatenetconfig", onUpdate__17cFEStateNetConfig);
 // Steps the memory card checks (Unknown708 is the step).
 void cFEStateNetConfig::onUpdate()
 {
-    if (D_004A1B78) {
-        D_004A1B78->Update();
+    if (gpNetConfigMemCard) {
+        gpNetConfigMemCard->Update();
     }
     switch (Unknown708) {
     case 1:
         Unknown708 = 2;
         break;
     case 2:
-        if (!D_004A1B78->IsBusy()) {
-            static_cast<cPS2MemCard*>(D_004A1B78)->func_002C67E8(D_004A1B80);
+        if (!gpNetConfigMemCard->IsBusy()) {
+            static_cast<cPS2MemCard*>(gpNetConfigMemCard)->SelectDevice(gNetConfigMemCardPort);
             Unknown708 = 3;
         }
         break;
     case 3:
-        if (!D_004A1B78->IsBusy()) {
+        if (!gpNetConfigMemCard->IsBusy()) {
             onCardChecked();
         }
         break;
@@ -256,9 +256,9 @@ void cFEStateNetConfig::onUpdate()
         break;
     case 5:
         if (Unknown6E0-- < 0) {
-            if (!D_004A1B78->IsAvailable()) {
+            if (!gpNetConfigMemCard->IsAvailable()) {
                 func_001B5068(-1);
-                showCardPopup(0x842, 0x18, D_004A1B80);
+                showCardPopup(0x842, 0x18, gNetConfigMemCardPort);
             } else {
                 mpEngine->getStateStack()->popToState();
             }
@@ -267,21 +267,21 @@ void cFEStateNetConfig::onUpdate()
         }
         // fall through: keep checking the device until the wait runs out
     case 0:
-        if (!D_004A1B78->IsBusy()) {
-            D_004A1B78->CheckDevice(D_004A1B80);
+        if (!gpNetConfigMemCard->IsBusy()) {
+            gpNetConfigMemCard->CheckDevice(gNetConfigMemCardPort);
         }
         break;
     case 6:
         Unknown708 = 7;
         break;
     case 7:
-        if (!D_004A1B78->IsBusy()) {
-            static_cast<cPS2MemCard*>(D_004A1B78)->func_002C67E8(D_004A1B80);
+        if (!gpNetConfigMemCard->IsBusy()) {
+            static_cast<cPS2MemCard*>(gpNetConfigMemCard)->SelectDevice(gNetConfigMemCardPort);
             Unknown708 = 8;
         }
         break;
     case 8:
-        if (!D_004A1B78->IsBusy()) {
+        if (!gpNetConfigMemCard->IsBusy()) {
             func_001B45E8();
         }
         break;
@@ -294,8 +294,8 @@ INCLUDE_ASM("fe/festatenetconfig", func_001B43A8__17cFEStateNetConfig);
 #ifdef SKIP_ASM
 void cFEStateNetConfig::func_001B43A8()
 {
-    bool available = D_004A1B78->IsAvailable();
-    if (!D_004A1B78->IsFormatted()) {
+    bool available = gpNetConfigMemCard->IsAvailable();
+    if (!gpNetConfigMemCard->IsFormatted()) {
         Unknown708 = 0;
         func_001B5068(-1);
         showCardPopup(0x840, 0x14, -1);
@@ -314,16 +314,16 @@ INCLUDE_ASM("fe/festatenetconfig", onCardChecked__17cFEStateNetConfig);
 // Handles the memory card check's result: the card is missing, or present and possibly formatted.
 void cFEStateNetConfig::onCardChecked()
 {
-    if (!D_004A1B78->IsAvailable()) {
-        if (D_004A1B80 == 0) {
-            D_004A1B80 = 1;
+    if (!gpNetConfigMemCard->IsAvailable()) {
+        if (gNetConfigMemCardPort == 0) {
+            gNetConfigMemCardPort = 1;
             showCheckingCard(2);
             Unknown708 = 2;
             return;
         }
         Unknown708 = 0;
         if (Unknown70C != 1) {
-            D_004A1B80 = (D_004A1B80 + 1) % 2;
+            gNetConfigMemCardPort = (gNetConfigMemCardPort + 1) % 2;
             func_001B4FA0(Unknown70C);
         } else {
             func_001B5068(-1);
@@ -331,17 +331,17 @@ void cFEStateNetConfig::onCardChecked()
         }
         return;
     }
-    if (!D_004A1B78->IsFormatted()) {
-        if (D_004A1B80 == 0) {
+    if (!gpNetConfigMemCard->IsFormatted()) {
+        if (gNetConfigMemCardPort == 0) {
             Unknown70C = -200;
-            D_004A1B80 = 1;
+            gNetConfigMemCardPort = 1;
             showCheckingCard(2);
             Unknown708 = 2;
             return;
         }
         Unknown708 = 0;
         if (Unknown70C != 1) {
-            D_004A1B80 = (D_004A1B80 + 1) % 2;
+            gNetConfigMemCardPort = (gNetConfigMemCardPort + 1) % 2;
             func_001B4FA0(Unknown70C);
         } else {
             showCardPopup(0x841, 0x14, 1);
@@ -358,12 +358,12 @@ INCLUDE_ASM("fe/festatenetconfig", func_001B45E8__17cFEStateNetConfig);
 // Tells the player the memory card is missing, or starts connecting.
 void cFEStateNetConfig::func_001B45E8()
 {
-    if (!D_004A1B78->IsAvailable()) {
+    if (!gpNetConfigMemCard->IsAvailable()) {
         Unknown708 = 0;
         func_001B5068(-1);
         cScreenPopup* popup = createPopup();
         unsigned short* network = SSXApp->FELocale->getString("kT_POPUPCMNYourNetwork");
-        sprintf(Unknown71C, SSXApp->FELocale->getString("kT_MEMFENotDetectedFile"), D_004A1B80 + 1, network);
+        sprintf(Unknown71C, SSXApp->FELocale->getString("kT_MEMFENotDetectedFile"), gNetConfigMemCardPort + 1, network);
         popup->info.setPopupMessage(Unknown71C);
         popup->info.setPopupType(1);
         popup->info.setPopupOptionNames(0, GetHashValue32("kT_CMNContinue"));
@@ -472,7 +472,7 @@ void cFEStateNetConfig::func_001B4C40(cUIState* state, unsigned int event)
 {
     switch (event) {
     case 0xF:
-        D_004A1B80 = 0;
+        gNetConfigMemCardPort = 0;
         Unknown70C = 1;
         showCheckingCard(1);
         Unknown708 = 1;
@@ -499,14 +499,14 @@ void cFEStateNetConfig::readNetSettings()
     tRect rect;
     t3Vector scale;
     t3Vector size;
-    cCommSystem::mCommSystem->func_00255F20(D_004A1B90[D_004A1B80]);
+    cCommSystem::mCommSystem->queryNetConn(kNetConfigPaths[gNetConfigMemCardPort]);
     Unknown6D4 = D_004A2EBC;
     if (Unknown6D4 > 4) {
         Unknown6D4 = 4;
     }
     if (Unknown6D4 <= 0) {
-        if (D_004A1B80 == 0) {
-            D_004A1B80 = 1;
+        if (gNetConfigMemCardPort == 0) {
+            gNetConfigMemCardPort = 1;
             showCheckingCard(2);
             Unknown708 = 1;
             Unknown70C = Unknown6D4;
@@ -514,7 +514,7 @@ void cFEStateNetConfig::readNetSettings()
         }
         if (Unknown6D4 != 0) {
             if (Unknown70C == 0) {
-                D_004A1B80 = 0;
+                gNetConfigMemCardPort = 0;
                 Unknown708 = 5;
                 Unknown6E0 = 0xF;
             } else {
@@ -546,7 +546,7 @@ void cFEStateNetConfig::readNetSettings()
             Unknown6E8->getFont()->textSmartLimit(scale.x, title, width, entry + length, 0x40 - length);
             Unknown6E8->addEntryByUnicodeString(entry, reinterpret_cast<void*>(i + 0x14));
             char* name = D_00536794[i];
-            if (strcmp(D_004A1B7C, name) == 0) {
+            if (strcmp(kpNetAdaptorName, name) == 0) {
                 Unknown6E4->addEntryByAsciiString(name, reinterpret_cast<void*>(i + 0x1E));
             } else {
                 Unknown6E4->addEntryByAsciiString(name, reinterpret_cast<void*>(i + 0x1E));
@@ -569,7 +569,7 @@ void cFEStateNetConfig::func_001B4FA0(int result)
         break;
     case -21 ... -16:
     case -14 ... -1:
-        showCardPopup(0x842, 0x18, D_004A1B80);
+        showCardPopup(0x842, 0x18, gNetConfigMemCardPort);
         break;
     case -15:
         showCardPopup(0x841, 6, -1);
@@ -619,7 +619,7 @@ INCLUDE_ASM("fe/festatenetconfig", func_001B5268__17cFEStateNetConfigi);
 void cFEStateNetConfig::func_001B5268(int arg)
 {
     Unknown6F4->setSelectedByIndex(0);
-    D_004A1B80 = 0;
+    gNetConfigMemCardPort = 0;
     Unknown70C = 1;
     Unknown6E4->deleteAllEntries();
     Unknown6E8->deleteAllEntries();
@@ -1473,7 +1473,7 @@ cFEStateNetAccountMem::cFEStateNetAccountMem(cUIEngine* engine, cUIState* parent
         UnknownB0C = 0xB;
         break;
     case 3: {
-        const char* account = D_00536760;
+        const char* account = gLoginWorkBuffer;
         const char* accountPassword = account + 0x11;
         if (account) {
             strcpy(Unknown6E0, account);
@@ -1896,7 +1896,7 @@ void cFEStateNetAccountMem::func_001B7A98()
     int state = SharedLoginMan->State;
     bool done = state == 4;
     if (done) {
-        if (strcmp(D_00536760, Unknown6E0) == 0 && strcmp(D_00536760 + 0x11, Unknown6F1) == 0) {
+        if (strcmp(gLoginWorkBuffer, Unknown6E0) == 0 && strcmp(gLoginWorkBuffer + 0x11, Unknown6F1) == 0) {
             setStep(0x15);
         } else {
             Unknown6D4 = 0x18;

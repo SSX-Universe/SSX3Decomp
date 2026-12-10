@@ -7,7 +7,7 @@ INCLUDE_ASM("online/voipman", createVoipMan__Fv);
 #ifdef SKIP_ASM
 void createVoipMan()
 {
-    D_004A33F4 = new ("cVoipMan", 0x20000000, 0) cVoipMan;
+    VoipMan = new ("cVoipMan", 0x20000000, 0) cVoipMan;
 }
 #endif
 
@@ -15,9 +15,9 @@ INCLUDE_ASM("online/voipman", destroyVoipMan__Fv);
 #ifdef SKIP_ASM
 void destroyVoipMan()
 {
-    if (D_004A33F4) {
-        delete D_004A33F4;
-        D_004A33F4 = 0;
+    if (VoipMan) {
+        delete VoipMan;
+        VoipMan = 0;
     }
 }
 #endif

@@ -693,9 +693,9 @@ INCLUDE_ASM("util/menu", sortItems__5cMenuPFP9cMenuItemP9cMenuItem_i);
 #ifdef SKIP_ASM
 void cMenu::sortItems(int (*compare)(cMenuItem*, cMenuItem*))
 {
-    D_004A54BC = compare;
+    gpMenuSortCompare = compare;
     qsort(Items, NumItems, sizeof(cMenuItem*), compareItems);
-    D_004A54BC = 0;
+    gpMenuSortCompare = 0;
     checkFocus();
 }
 #endif
@@ -809,7 +809,7 @@ void cMenuSys::activate(int active)
 #ifdef SKIP_ASM
 // Inline in the PSP build: there is a pad with buttons to read.
 // The USB keyboard's object and reader (online/usbkeyboard, not decompiled).
-extern void* D_004A33F0;
+extern void* gpUsbKeyboard;
 bool func_00266BA8(void* keyboard, int port, int* vkey, int* asciiKey);
 #endif
 
@@ -829,7 +829,7 @@ void cMenuSys::input()
     *vkey = -1;
     *asciiKey = -1;
     if (key == -1) {
-        if (D_004A33F0 && func_00266BA8(D_004A33F0, 0, vkey, asciiKey)) {
+        if (gpUsbKeyboard && func_00266BA8(gpUsbKeyboard, 0, vkey, asciiKey)) {
             if (AsciiKey < 0x20) {
                 AsciiKey = -1;
             }
@@ -2977,7 +2977,7 @@ void cUnknownGraphMenuItem::render(const tRect& rect)
         position.z = 0.0f;
         position.w = 1.0f;
         vertices[1].Position = position;
-        D_004A5B80->RenderLineStrip(2, vertices, 0);
+        GrMan->RenderLineStrip(2, vertices, 0);
     }
     cGraphicsMan::TheGraphicsMan->SetDrawLayer((layer + 2) <? 31);
     setGraphColour(vertices, 2, kGraphLineColor);
@@ -2997,7 +2997,7 @@ void cUnknownGraphMenuItem::render(const tRect& rect)
         position.z = 0.0f;
         position.w = 1.0f;
         vertices[1].Position = position;
-        D_004A5B80->RenderLineStrip(2, vertices, 0);
+        GrMan->RenderLineStrip(2, vertices, 0);
     }
     if (Editing) {
         cGraphicsMan::TheGraphicsMan->SetDrawLayer((layer + 3) <? 31);

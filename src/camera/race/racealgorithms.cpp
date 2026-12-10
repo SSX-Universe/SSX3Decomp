@@ -535,13 +535,13 @@ int func_001635E0()
 INCLUDE_ASM("camera/race/racealgorithms", func_001635E8__Fv);
 #ifdef SKIP_ASM
 // The splines the air and half pipe cameras evaluated last, null when they didn't (debug getters).
-extern cCubicSplineInterpolant* D_004A4DD8;
-extern cCubicSplineInterpolant* D_004A4DDC;
-extern cCubicSplineInterpolant* D_004A4DE0;
+extern cCubicSplineInterpolant* positionCSI;
+extern cCubicSplineInterpolant* targetCSI;
+extern cCubicSplineInterpolant* halfpipeAngleCSI;
 
 cCubicSplineInterpolant* func_001635E8()
 {
-    return D_004A4DD8;
+    return positionCSI;
 }
 #endif
 
@@ -549,7 +549,7 @@ INCLUDE_ASM("camera/race/racealgorithms", func_001635F0__Fv);
 #ifdef SKIP_ASM
 cCubicSplineInterpolant* func_001635F0()
 {
-    return D_004A4DDC;
+    return targetCSI;
 }
 #endif
 
@@ -694,12 +694,12 @@ void cLookAtChaseAlgorithm::updateAirCam(const cChaseSetup& setup, float fullSca
         LastAirPositionDelta = position;
         LastAirTargetDelta = target;
         D_004A1288 = 1;
-        D_004A4DD8 = &AirPositionSpline;
-        D_004A4DDC = &AirTargetSpline;
+        positionCSI = &AirPositionSpline;
+        targetCSI = &AirTargetSpline;
     } else {
         D_004A1288 = 0;
-        D_004A4DD8 = 0;
-        D_004A4DDC = 0;
+        positionCSI = 0;
+        targetCSI = 0;
     }
     if (!setup.Airborne) {
         if (!HitGroundSinceStartingAirFunc) {
@@ -845,7 +845,7 @@ INCLUDE_ASM("camera/race/racealgorithms", func_00164870__Fv);
 #ifdef SKIP_ASM
 cCubicSplineInterpolant* func_00164870()
 {
-    return D_004A4DE0;
+    return halfpipeAngleCSI;
 }
 #endif
 
@@ -927,7 +927,7 @@ void cLookAtChaseAlgorithm::updateHalfPipeCam(const cChaseSetup& setup, float bl
             if (HalfPipeTimeInAir < HalfPipeTimeToLand) {
                 float timeFraction = HalfPipeTimeInAir / HalfPipeTimeToLand;
                 D_004A128C = 1;
-                D_004A4DE0 = &HalfPipeAngleSpline;
+                halfpipeAngleCSI = &HalfPipeAngleSpline;
                 float fraction = HalfPipeAngleSpline.evaluate(timeFraction);
                 tquat rotation;
                 {

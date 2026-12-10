@@ -14,7 +14,7 @@ typedef struct {
     void* Unknown1DC;
 } tUnknown00515B40;
 
-extern tUnknown00515B40 D_00515B40;
+extern tUnknown00515B40 sndmix;
 
 void SNDSYS_entercritical(void);
 void SNDSYS_leavecritical(void);
@@ -28,26 +28,26 @@ void func_003C8018(void)
     int i;
     unsigned int buffer;
     SNDSYS_entercritical();
-    if (D_00515B40.Unknown1DC != 0) {
-        SNDMEMI_free__FPv(D_00515B40.Unknown1DC);
-        D_00515B40.Unknown1DC = 0;
+    if (sndmix.Unknown1DC != 0) {
+        SNDMEMI_free__FPv(sndmix.Unknown1DC);
+        sndmix.Unknown1DC = 0;
     }
     for (i = 0; i < 2; i++) {
-        buffer = D_00515B40.UnknownA8[i];
+        buffer = sndmix.UnknownA8[i];
         if ((buffer & 0x70000000) == 0x70000000) {
-            D_00515B40.UnknownA8[i] = 0;
+            sndmix.UnknownA8[i] = 0;
         } else if (buffer != 0) {
             SNDMEMI_free__FPv((void*)buffer);
-            D_00515B40.UnknownA8[i] = 0;
+            sndmix.UnknownA8[i] = 0;
         }
     }
-    for (i = 0; i < D_00515B40.Unknown005; i++) {
-        buffer = D_00515B40.UnknownB8[i];
+    for (i = 0; i < sndmix.Unknown005; i++) {
+        buffer = sndmix.UnknownB8[i];
         if ((buffer & 0x70000000) == 0x70000000) {
-            D_00515B40.UnknownB8[i] = 0;
+            sndmix.UnknownB8[i] = 0;
         } else if (buffer != 0) {
             SNDMEMI_free__FPv((void*)buffer);
-            D_00515B40.UnknownB8[i] = 0;
+            sndmix.UnknownB8[i] = 0;
         }
     }
     func_003C7AA8__Fv(2.0f);

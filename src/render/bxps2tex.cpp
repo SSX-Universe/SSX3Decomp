@@ -51,7 +51,7 @@ static inline int texLevelSize(const tPS2TexInfo* info, int level)
 }
 
 // A GS packet (DMA and GIF tags with their register data) that the texture upload packets chain to.
-unsigned long D_0044B200[68] = {
+unsigned long gTexUploadPacket[68] = {
     0x0000000000000000, 0x1100000000000000, 0x0000000000000000, 0x5000000100000000,
     0x1000000000008000, 0x000000000000000E, 0x0000000000000000, 0x1300000000000000,
     0x0000000000000000, 0x0600000000000000, 0x0000000000000000, 0x0000000000000000,
@@ -343,10 +343,10 @@ void tUnknownTexMemMan::freeAll()
 
 INCLUDE_ASM("render/bxps2tex", func_003666F8__Fv);
 #ifdef SKIP_ASM
-// The bytes of scratchpad from D_004A5B84 to its end (retail has this twice).
+// The bytes of scratchpad from gpScratchpadWork to its end (retail has this twice).
 static inline unsigned int scratchpadBytesLeft()
 {
-    return D_004A5B84 ? 0x70004000 - reinterpret_cast<unsigned int>(D_004A5B84) : 0;
+    return gpScratchpadWork ? 0x70004000 - reinterpret_cast<unsigned int>(gpScratchpadWork) : 0;
 }
 
 // Resets every texture usage entry to never used: fills the scratchpad with empty entries and DMAs them out.
@@ -359,7 +359,7 @@ void func_003666F8()
     empty.entries[1] = empty.entries[0] = 0xFFFFFFFF;
     u_long128 quad = empty.quad;
     InvalidDCache(gTexUsage, reinterpret_cast<char*>(gTexUsage) + sizeof(gTexUsage) - 1);
-    u_long128* out = static_cast<u_long128*>(D_004A5B84);
+    u_long128* out = static_cast<u_long128*>(gpScratchpadWork);
     for (unsigned int n = scratchpadBytesLeft() / sizeof(u_long128); n != 0; n--) {
         *out++ = quad;
     }
@@ -1077,7 +1077,7 @@ INCLUDE_ASM("render/bxps2tex", func_00368138__10cPS2TexManRPUl);
 #ifdef SKIP_ASM
 void cPS2TexMan::func_00368138(unsigned long*& packet)
 {
-    packet[0] = (reinterpret_cast<unsigned long>(D_0044B200) << 32) | 0x30000022;
+    packet[0] = (reinterpret_cast<unsigned long>(gTexUploadPacket) << 32) | 0x30000022;
     packet[1] = 0;
     packet += 2;
 }
@@ -1265,7 +1265,7 @@ void cPS2TexMan::func_00368660(int id, int otherId, int level, unsigned long*& c
             info->mBlock[0] = block;
             info->Unknown28[0] = (flags >> 8) << shift;
             if (packet == 0) {
-                packet = reinterpret_cast<unsigned long*>(D_004A4474->GetBuffer(upload, -1, 0));
+                packet = reinterpret_cast<unsigned long*>(SPRMan->GetBuffer(upload, -1, 0));
             }
             func_00368170(slot, cur, packet);
             sent = 1;
@@ -1280,14 +1280,14 @@ void cPS2TexMan::func_00368660(int id, int otherId, int level, unsigned long*& c
             info->mBlock[1] = block;
             info->Unknown28[1] = flags >> 8;
             if (packet == 0) {
-                packet = reinterpret_cast<unsigned long*>(D_004A4474->GetBuffer(upload, -1, 0));
+                packet = reinterpret_cast<unsigned long*>(SPRMan->GetBuffer(upload, -1, 0));
             }
             func_003684F0(slot, cur, packet);
             sent = 1;
         }
     }
     if (packet != 0) {
-        upload = D_004A4474->FlushTo(reinterpret_cast<char*>(packet), 4);
+        upload = SPRMan->FlushTo(reinterpret_cast<char*>(packet), 4);
     }
     if (!sent) {
         cur[0] = 0x10000001;

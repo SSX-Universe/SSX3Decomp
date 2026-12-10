@@ -64,7 +64,7 @@ extern const tUnknownNISSequenceStep D_00481E68[];
 extern const tUnknownNISSequenceStep D_00481E80[]; // the network game's start sequence
 
 // One start sequence per game path.
-const tUnknownNISSequenceStep* D_00445488[4] = {D_00481E48, D_00481E68, D_00481E68, 0};
+const tUnknownNISSequenceStep* kNISStartSequences[4] = {D_00481E48, D_00481E68, D_00481E68, 0};
 // A table of 256 ints that no decompiled code reads.
 int D_00445498[256] = {
     0x23, 0x25, 0x26, 0x28, 0x29, 0x29, 0x2B, 0x2C, 0x2D, 0x2E, 0x2F, 0x30, 0x31, 0x31, 0x32, 0x33,
@@ -1789,19 +1789,19 @@ bool cSSXScriptEngine::IsPlayingNISListPlayer(cScriptPlayerMain* pPlayer)
 }
 #endif
 
-INCLUDE_ASM("scripter/ssxscriptengine", func_002793B8__16cSSXScriptEngine8eNISList18eSSXScriptCategorybiii);
+INCLUDE_ASM("scripter/ssxscriptengine", AddToIdleListByScriptCategory__16cSSXScriptEngine8eNISList18eSSXScriptCategorybiii);
 #ifdef SKIP_ASM
 // The idle lists' version of AddToNISListByScriptCategory.
-int cSSXScriptEngine::func_002793B8(eNISList list, eSSXScriptCategory category, bool flag, int arg0, int arg1,
+int cSSXScriptEngine::AddToIdleListByScriptCategory(eNISList list, eSSXScriptCategory category, bool flag, int arg0, int arg1,
                                     int arg2)
 {
     return mpIdleLists[list].AddByScriptCategory(category, flag ? 8 : 0, false, arg0, arg1, arg2);
 }
 #endif
 
-INCLUDE_ASM("scripter/ssxscriptengine", func_002793F8__16cSSXScriptEngine8eNISListb);
+INCLUDE_ASM("scripter/ssxscriptengine", ReadyIdleList__16cSSXScriptEngine8eNISListb);
 #ifdef SKIP_ASM
-int cSSXScriptEngine::func_002793F8(eNISList list, bool noTransition)
+int cSSXScriptEngine::ReadyIdleList(eNISList list, bool noTransition)
 {
     return mpIdleLists[list].ReadyList(noTransition ? tNISList::kePlayOnReady_YesWithNoTransition
                                                     : tNISList::kePlayOnReady_No);
@@ -2567,7 +2567,7 @@ void cSSXScriptEngine::AppendStartSequence(eNISStartSituation situation)
     case 0: {
         cBE::getBE()->getInterface(kInt_Newrace);
         // Pairs of script category and view, ending with a negative category.
-        const tUnknownNISSequenceStep* sequence = D_00445488[cBENewRaceInterface::newRace.cGamePath];
+        const tUnknownNISSequenceStep* sequence = kNISStartSequences[cBENewRaceInterface::newRace.cGamePath];
         cBENetworkInterface* network =
             static_cast<cBENetworkInterface*>(SSXApp->getBE()->getInterface(kInt_Network));
         if (network->getIsNetworkGame()) {

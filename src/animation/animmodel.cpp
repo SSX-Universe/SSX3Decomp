@@ -45,7 +45,7 @@ INCLUDE_ASM("animation/animmodel", _$_10cAnimModel);
 #ifdef SKIP_ASM
 cAnimModel::~cAnimModel()
 {
-    cGraphicsMan* graphics = D_004A5B80;
+    cGraphicsMan* graphics = GrMan;
     int i;
     int part;
     int variant;
@@ -138,10 +138,10 @@ void cAnimModel::addTextureFile(const void* pFile)
 }
 #endif
 
-INCLUDE_ASM("animation/animmodel", func_0030DB90__FPCvT0);
+INCLUDE_ASM("animation/animmodel", compareInts__FPCvT0);
 #ifdef SKIP_ASM
 // Orders two records by their first word (a sort callback).
-int func_0030DB90(const void* a, const void* b)
+int compareInts(const void* a, const void* b)
 {
     return *static_cast<const int*>(a) - *static_cast<const int*>(b);
 }
@@ -188,7 +188,7 @@ void cAnimModel::compile(bool allowVariance)
     }
 
     numBones = 0;
-    qsort(ModelRefs, NumModelParts, sizeof(tModelPartRef), func_0030DB90);
+    qsort(ModelRefs, NumModelParts, sizeof(tModelPartRef), compareInts);
     int numMorphs = 0;
     MaxPartID = ModelRefs[NumModelParts - 1].PartID;
     int* partBoneOffset = new ("PartBoneOffset", 0x100, 0) int[MaxPartID + 1];
@@ -254,7 +254,7 @@ void cAnimModel::compile(bool allowVariance)
         MorphChannels = new ("MorphChannels", 0, 0) float[numMorphs];
     }
 
-    cGraphicsMan* graphics = D_004A5B80;
+    cGraphicsMan* graphics = GrMan;
     if (NumTextureFiles > 0) {
         graphics->InitTextureFiles(NumTextureFiles, reinterpret_cast<const char**>(TextureFiles));
         if (AllowVariance) {
@@ -364,9 +364,9 @@ void cAnimModel::compile(bool allowVariance)
 }
 #endif
 
-INCLUDE_ASM("animation/animmodel", func_0030E9E0__10cAnimModelii);
+INCLUDE_ASM("animation/animmodel", enablePart__10cAnimModelii);
 #ifdef SKIP_ASM
-void cAnimModel::func_0030E9E0(int partID, int lod)
+void cAnimModel::enablePart(int partID, int lod)
 {
     int index;
     if (partID > MaxPartID || PartModelOffset == 0 || (index = PartModelOffset[partID]) < 0) {
@@ -384,9 +384,9 @@ void cAnimModel::func_0030E9E0(int partID, int lod)
 }
 #endif
 
-INCLUDE_ASM("animation/animmodel", func_0030EA80__10cAnimModelii);
+INCLUDE_ASM("animation/animmodel", disablePart__10cAnimModelii);
 #ifdef SKIP_ASM
-void cAnimModel::func_0030EA80(int partID, int lod)
+void cAnimModel::disablePart(int partID, int lod)
 {
     int index;
     if (partID > MaxPartID || PartModelOffset == 0 || (index = PartModelOffset[partID]) < 0) {
@@ -987,7 +987,7 @@ INCLUDE_ASM("animation/animmodel", render__10cAnimModelibT2);
 // Draws every enabled part at one level of detail. Part 2 takes unknown2, the others unknown3.
 void cAnimModel::render(int lod, bool unknown2, bool unknown3)
 {
-    cGraphicsMan* graphics = D_004A5B80;
+    cGraphicsMan* graphics = GrMan;
     static t4Matrix sMatrices[64];
     for (int bone = 0; bone < TotalBones; bone++) {
         t4Matrix* scaled = SkelMatricesScaled;
@@ -1027,7 +1027,7 @@ INCLUDE_ASM("animation/animmodel", rendershadow__10cAnimModeliRC5tARGBT2);
 void cAnimModel::rendershadow(int lod, const tARGB& shade12, const tARGB& shade)
 {
     static t4Matrix sMatrices[64];
-    cGraphicsMan* graphics = D_004A5B80;
+    cGraphicsMan* graphics = GrMan;
     for (int bone = 0; bone < TotalBones; bone++) {
         t4Matrix* skel = SkelMatrices;
         sMatrices[bone] = InvDefaultMatrices[bone] * skel[bone];

@@ -73,7 +73,7 @@ void cFEStateEventSelect::onDestroyScreen()
 }
 #endif
 
-extern int D_004A1A70; // 1 on the online path (see docs/unnamed_symbols.md)
+extern int gFEPath; // 1 on the online path (see docs/unnamed_symbols.md)
 
 INCLUDE_ASM("fe/festateeventselect", onWidgetEvent__19cFEStateEventSelectP8cUIThingUi);
 #ifdef SKIP_ASM
@@ -85,7 +85,7 @@ void cFEStateEventSelect::onWidgetEvent(cUIThing* widget, unsigned int event)
         if (1 != mMap.onWidgetEvent(widget, cUIState::kONNEXT)) {
             return;
         }
-        bool online = D_004A1A70 == 1;
+        bool online = gFEPath == 1;
         if (online) {
             unsigned int frame = mpScreen->getFrameByLabel(GetHashValue32("TransitionOut"));
             if (frame != 0xFFFF) {
@@ -110,7 +110,7 @@ void cFEStateEventSelect::onWidgetEvent(cUIThing* widget, unsigned int event)
         if (1 != mMap.onWidgetEvent(widget, cUIState::kONPREV)) {
             return;
         }
-        bool online = D_004A1A70 == 1;
+        bool online = gFEPath == 1;
         if (online) {
             unsigned int frame = mpScreen->getFrameByLabel(GetHashValue32("TransitionOut"));
             if (frame != 0xFFFF) {

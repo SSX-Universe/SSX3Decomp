@@ -3,16 +3,16 @@
 #include "string.h"
 
 // Whether SNDSYS_getopts has set the defaults yet, and the output capabilities it got then.
-extern int D_0044C45C;
+extern int gotcaps;
 extern int D_0044C460;
 
 INCLUDE_ASM("snd/cmn/ssysinit", SNDSYS_getopts);
 #ifdef SKIP_ASM
 int SNDSYS_getopts(SNDSYSOPTS* options)
 {
-    if (D_0044C45C == 0) {
+    if (gotcaps == 0) {
         D_0044C460 = SNDPLATFORM_outputcaps();
-        D_0044C45C = 1;
+        gotcaps = 1;
         sndgs.sso.set.maxbanks = 16;
         sndgs.sso.set.sndheapthreshold = 90;
         sndgs.sso.set.stealequalpriorityvoices = 1;
@@ -43,7 +43,7 @@ int SNDSYSI_init(void* heap, int size, int flags)
 {
     int result;
 
-    D_0044E180[0] = 0x53;
+    sndlibauthor[0] = 0x53;
     if (sndgs.installed) {
         return 0;
     }

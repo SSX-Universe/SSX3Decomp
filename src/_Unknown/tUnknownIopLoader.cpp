@@ -59,7 +59,7 @@ INCLUDE_ASM("_Unknown/tUnknownIopLoader", loadMsifRpc__17tUnknownIopLoader);
 #ifdef SKIP_ASM
 void tUnknownIopLoader::loadMsifRpc()
 {
-    D_004A3E94->loadModule("MSIFRPC.IRX", 1, 0, 0);
+    gpIopLoader->loadModule("MSIFRPC.IRX", 1, 0, 0);
 }
 #endif
 
@@ -130,9 +130,9 @@ INCLUDE_ASM("_Unknown/tUnknownIopLoader", func_00319930__17tUnknownIopLoader);
 #ifdef SKIP_ASM
 extern "C" int sceSifSearchModuleByName(const char* name);
 extern "C" void sceCdPOffCallback(void (*callback)(int), int arg);
-extern char D_00538B10[];                  // the 0x2000-byte stack of the power-off thread
-extern int D_004A5B54;                     // its semaphore (gp data)
-extern int D_004A5B70;                     // its thread id (gp data)
+extern char gPowerOffThreadStack[];                  // the 0x2000-byte stack of the power-off thread
+extern int gPowerOffSema;                     // its semaphore (gp data)
+extern int gPowerOffThreadId;                     // its thread id (gp data)
 
 // Only when the DEV9 module is loaded: creates the semaphore and the thread (func_003198A0, which waits on it) that
 // power the console off, and registers func_00319910 as the drive power-off callback.
@@ -144,15 +144,15 @@ void tUnknownIopLoader::func_00319930()
         sema.initCount = 0;
         sema.maxCount = 1;
         sema.option = 0;
-        D_004A5B54 = CreateSema(&sema);
+        gPowerOffSema = CreateSema(&sema);
         thread.stackSize = 0x2000;
         thread.gpReg = &_gp;
         thread.entry = reinterpret_cast<void (*)(void*)>(func_003198A0);
-        thread.stack = D_00538B10;
+        thread.stack = gPowerOffThreadStack;
         thread.initPriority = 1;
-        D_004A5B70 = CreateThread(&thread);
-        StartThread(D_004A5B70, reinterpret_cast<void*>(D_004A5B54));
-        sceCdPOffCallback(func_00319910, D_004A5B54);
+        gPowerOffThreadId = CreateThread(&thread);
+        StartThread(gPowerOffThreadId, reinterpret_cast<void*>(gPowerOffSema));
+        sceCdPOffCallback(func_00319910, gPowerOffSema);
     }
 }
 #endif

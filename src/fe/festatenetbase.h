@@ -32,10 +32,10 @@ protected:
     cFEStateNet();
 
 public:
-    // True on the online path (D_004A1A70 == 1).
+    // True on the online path (gFEPath == 1).
     bool fePathIsOnline();
     // Unnamed, with no callers (see docs/unnamed_symbols.md).
-    static int getFEPath(); // July 17 name; returns the front end's path (D_004A1A70)
+    static int getFEPath(); // July 17 name; returns the front end's path (gFEPath)
     void func_001DE890();       // sets Unknown6B0
     void func_001DE8A0(int value); // sets Unknown6C4
     cFEStateNet(cUIEngine* engine, cUIState* parentState);
@@ -133,7 +133,7 @@ public:
     /* 0x6C8 */ list<const online::Event*, BXAllocator<online::Event*> > Unknown6C8; // events held back
 };
 
-// Stores the front-end path (D_004A1A70; getFEPath reads it); path 0 also resets the buddy connection.
+// Stores the front-end path (gFEPath; getFEPath reads it); path 0 also resets the buddy connection.
 // descriptive name
 void setFEPath(int path);
 
@@ -152,7 +152,7 @@ public:
 };
 
 // Cleared by the challenge popup's constructor; nonzero keeps func_001A9578 out of the chat room (unnamed global).
-extern int D_004A4E88;
+extern int gNetChallengePending;
 
 
 // Out-of-line copies in inline/festatenetbase_1DE7B0 (#pragma implementation).
@@ -171,16 +171,16 @@ inline bool cFEStateNet::func_001DE870()
     return true;
 }
 
-extern int D_004A1A70; // the front end path
+extern int gFEPath; // the front end path
 
 inline int cFEStateNet::getFEPath()
 {
-    return D_004A1A70;
+    return gFEPath;
 }
 
 inline bool cFEStateNet::fePathIsOnline()
 {
-    return D_004A1A70 == 1;
+    return gFEPath == 1;
 }
 
 inline void cFEStateNet::func_001DE890()

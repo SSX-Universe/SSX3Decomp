@@ -33,53 +33,53 @@
 #include "worldpainter/worldpainterquery.h"
 
 // The tuning scales the volume controls and the character channels are multiplied by (all 1.0; unnamed).
-extern float D_004A3504;
-extern float D_004A3508;
-extern float D_004A350C;
-extern float D_004A3510;
-extern float D_004A3514;
-extern float D_004A3518;
-extern float D_004A351C;
-extern float D_004A3520;
-extern float D_004A3524;
-extern float D_004A3528;
-extern float D_004A352C;
-extern float D_004A3530;
-extern float D_004A3534;
-extern float D_004A3538;
-extern float D_004A353C;
-extern float D_004A3540;
-extern float D_004A3544;
-extern float D_004A3548;
-extern float D_004A354C;
-extern float D_004A3550;
+extern float gSFXScaling;
+extern float gMusicScaling;
+extern float gCharSpchScaling;
+extern float gDJSpchScaling;
+extern float gPASpchScaling;
+extern float gBoardScaling;
+extern float gCollisionScaling;
+extern float gAmbientScaling;
+extern float gArcadeSFXScaling;
+extern float gArcadeSpeechScaling;
+extern float gMobyScaling;
+extern float gKaoriScaling;
+extern float gAerielScaling;
+extern float gMacScaling;
+extern float gZoeScaling;
+extern float gGrommetScaling;
+extern float gEliseScaling;
+extern float gRocoScaling;
+extern float gPsymonScaling;
+extern float gDeiterScaling;
 
 extern const char D_00482820[];
 cSSXAudio* gSSXAudio = 0;
-float D_004A3504 = 1.0f;
-float D_004A3508 = 1.0f;
-float D_004A350C = 1.0f;
-float D_004A3510 = 1.0f;
-float D_004A3514 = 1.0f;
-float D_004A3518 = 1.0f;
-float D_004A351C = 1.0f;
-float D_004A3520 = 1.0f;
-float D_004A3524 = 1.0f;
-float D_004A3528 = 1.0f;
-float D_004A352C = 1.0f;
-float D_004A3530 = 1.0f;
-float D_004A3534 = 1.0f;
-float D_004A3538 = 1.0f;
-float D_004A353C = 1.0f;
-float D_004A3540 = 1.0f;
-float D_004A3544 = 1.0f;
-float D_004A3548 = 1.0f;
-float D_004A354C = 1.0f;
-float D_004A3550 = 1.0f;
-const char* D_004A3554 = D_00482820 + 0x28;
-const char* D_004A3558 = D_00482820 + 0x40;
-const char* D_004A355C = D_00482820 + 0x58;
-const char* D_004A3560 = D_00482820 + 0x78;
+float gSFXScaling = 1.0f;
+float gMusicScaling = 1.0f;
+float gCharSpchScaling = 1.0f;
+float gDJSpchScaling = 1.0f;
+float gPASpchScaling = 1.0f;
+float gBoardScaling = 1.0f;
+float gCollisionScaling = 1.0f;
+float gAmbientScaling = 1.0f;
+float gArcadeSFXScaling = 1.0f;
+float gArcadeSpeechScaling = 1.0f;
+float gMobyScaling = 1.0f;
+float gKaoriScaling = 1.0f;
+float gAerielScaling = 1.0f;
+float gMacScaling = 1.0f;
+float gZoeScaling = 1.0f;
+float gGrommetScaling = 1.0f;
+float gEliseScaling = 1.0f;
+float gRocoScaling = 1.0f;
+float gPsymonScaling = 1.0f;
+float gDeiterScaling = 1.0f;
+const char* kpSoundBankConfigFilename = D_00482820 + 0x28;
+const char* kpCrowdConfigFilename = D_00482820 + 0x40;
+const char* kpPlaylistConfigFilename = D_00482820 + 0x58;
+const char* kpAudioMixFilename = D_00482820 + 0x78;
 #ifndef SKIP_ASM
 // This unit's .sdata string literals, for its functions linked from asm.
 char D_004A3568[] = "CHAR";
@@ -117,13 +117,13 @@ int StreamToDuckVolumeControl(int stream)
 #endif
 
 // The file with the list of names (small data), and the key looked up in it (both unnamed).
-extern const char* D_004A355C;
+extern const char* kpPlaylistConfigFilename;
 extern const char D_004A3608[];
 
 // FrontEndLoad's config file (a name, small data), its section and key names, and the front end's music.
-extern const char* D_004A3554;
+extern const char* kpSoundBankConfigFilename;
 // InGameLoad's crowd config file, "data/config/crowd.inf" (small data, unnamed).
-extern const char* D_004A3558;
+extern const char* kpCrowdConfigFilename;
 extern const char D_004828C0[]; // "BASEPATH"
 extern char D_004A3570[];
 extern char D_004A3578[];
@@ -214,8 +214,8 @@ cSSXAudio::cSSXAudio(int maxBanks, int numStreams, eSOUNDDEF_MODE mode)
     }
     func_002A4590(1);
     func_0029ED90(0);
-    func_002B0CE0();
-    func_002B0E60(0, 0, (int)D_004A3568, (int)GetCurrAppliedVolumePtr(keVolumeControl_Character, 0), 1, -1);
+    SPEECH_Init();
+    SPEECH_CreateChannel(0, 0, (int)D_004A3568, (int)GetCurrAppliedVolumePtr(keVolumeControl_Character, 0), 1, -1);
     func_0028F700();
 }
 #endif
@@ -228,7 +228,7 @@ cSSXAudio::~cSSXAudio()
 {
     func_0028F730();
     SNDSYS_removeuserdataclient(HandleUserChunk);
-    GetSpeechSys()->func_002B0DA0();
+    GetSpeechSys()->SPEECH_Deinit();
     if (Unknown5728) {
         FILESYS_delbigsync(Unknown5728, 100);
     }
@@ -426,7 +426,7 @@ INCLUDE_ASM("sound/ssxAudio", BANKMONITOR_DestroyAll__9cSSXAudio);
 #ifdef SKIP_ASM
 void cSSXAudio::BANKMONITOR_DestroyAll()
 {
-    func_002A7718();
+    CROWD_StopAll();
     GetStreamSys()->cBankMonitor::BANKMONITOR_DestroyAll();
 }
 #endif
@@ -446,7 +446,7 @@ void cSSXAudio::FrontEndLoad()
 {
     InitSoundLevels(eGameAudioState_FE);
     SetAudioUpdateState(FE_UPDATE);
-    FileParser file(D_004A3554, 0x100);
+    FileParser file(kpSoundBankConfigFilename, 0x100);
     char basePath[0x80];
     file.rewind();
     if (file.FindSection(D_004A3570)) {
@@ -494,9 +494,9 @@ INCLUDE_ASM("sound/ssxAudio", FrontEndPurge__9cSSXAudio);
 void cSSXAudio::FrontEndPurge()
 {
     if (Unknown608C == 2 || Unknown6090 == 2) {
-        GetMusicSys()->func_002B3AC0();
+        GetMusicSys()->MUSIC_Stop();
     } else {
-        GetMusicSys()->func_002B3D48(1.0f);
+        GetMusicSys()->MUSIC_FadeOut(1.0f);
     }
     SetAudioUpdateState(DEFAULT_UPDATE);
     GetStreamSys()->MONITOR_DestroyAll();
@@ -517,7 +517,7 @@ void cSSXAudio::InGameLoad()
     strcpy(Unknown5838, "");
     Unknown5878 = 0;
     char basePath[0x80];
-    FileParser file(D_004A3554, 0x100);
+    FileParser file(kpSoundBankConfigFilename, 0x100);
     file.rewind();
     if (file.FindSection(D_004A3570)) {
         while (!file.IsEOF()) {
@@ -585,9 +585,9 @@ void cSSXAudio::InGameLoad()
     // One crowd instance per view: two in multiplayer. (cCrowdSys is one of cSSXAudio's bases, not modelled yet:
     // the cast stands in for the base call until they are.)
     if (race->getGamePath() == kGAMEPATH_MULTIPLAYER) {
-        reinterpret_cast<cCrowdSys*>(this)->func_002A6D78(D_004A3558, world, 2, 5);
+        reinterpret_cast<cCrowdSys*>(this)->CROWD_Init(kpCrowdConfigFilename, world, 2, 5);
     } else {
-        reinterpret_cast<cCrowdSys*>(this)->func_002A6D78(D_004A3558, world, 1, 5);
+        reinterpret_cast<cCrowdSys*>(this)->CROWD_Init(kpCrowdConfigFilename, world, 1, 5);
     }
     func_0029F3F8(0);
     Unknown627C = 1;
@@ -652,7 +652,7 @@ void cSSXAudio::InGameDeInit()
 {
     ResumeAudio();
     SetAudioUpdateState(DEFAULT_UPDATE);
-    GetMusicSys()->func_002B3AC0();
+    GetMusicSys()->MUSIC_Stop();
     StopTone(0.0f);
     func_002A4550();
     StopAllRiderSounds();
@@ -672,7 +672,7 @@ void cSSXAudio::InGameDeInit()
     MixVolume(0);
     GetStreamSys()->MONITOR_DestroyAll();
     GetStreamSys()->BANKMONITOR_DestroyAll();
-    func_002B11B0(GetSpeechSys(), 0);
+    SPEECH_Purge(GetSpeechSys(), 0);
 }
 #endif
 
@@ -681,7 +681,7 @@ INCLUDE_ASM("sound/ssxAudio", InGamePurge__9cSSXAudio);
 // Cancels pending loads and unloads every bank but 13.
 void cSSXAudio::InGamePurge()
 {
-    func_002A6F38();
+    CROWD_Free();
     GetStreamSys()->ASYNCSYS_CancelAll();
     for (int i = 0; i < 17; i++) {
         if (i != 13) {
@@ -757,7 +757,7 @@ void cSSXAudio::OnFinishEvent(cRider* rider)
     if (rider == GetFocusRider(rider->ViewIndex)) {
         // The cast is a stand-in, as in sound/crowdsys: cSSXAudio holds the crowd system's members at the same
         // offsets (probably its base class), and the cSSXAudio bases aren't declared yet.
-        reinterpret_cast<cCrowdSys*>(gSSXAudio)->func_002A73A8(2, ReplayMode() ? 0 : rider->ViewIndex);
+        reinterpret_cast<cCrowdSys*>(gSSXAudio)->CROWD_PlayTrick(2, ReplayMode() ? 0 : rider->ViewIndex);
         bool plainFinish = true;
         WipeoutSlideEnd(rider);
         WipeoutTumbleEnd(rider);
@@ -874,11 +874,11 @@ void cSSXAudio::func_002872A8()
                     Unknown5788 = 1;
                 } else {
                     func_002A26F0(0, 0);
-                    GetSpeechSys()->func_002B1758(0);
+                    GetSpeechSys()->SPEECH_Choose(0);
                 }
             }
             Unknown5774 = 1;
-            Unknown5778 = music->func_002B4908();
+            Unknown5778 = music->MUSIC_GetSongSEDValue();
         }
     }
 }
@@ -1011,44 +1011,44 @@ void cSSXAudio::SetCurrVolume(eVolumeControl control, float volume)
         break;
     case keVolumeControl_Music:
         info.mSetVolume = volume;
-        info.mCurVolume = volume * D_004A3508;
+        info.mCurVolume = volume * gMusicScaling;
         GetMusicSys()->func_002B4388();
         break;
     case keVolumeControl_DJ:
         info.mSetVolume = volume;
-        info.mCurVolume = volume * D_004A3510;
+        info.mCurVolume = volume * gDJSpchScaling;
         break;
     case keVolumeControl_PA:
         info.mSetVolume = volume;
-        info.mCurVolume = volume * D_004A3514;
+        info.mCurVolume = volume * gPASpchScaling;
         break;
     case keVolumeControl_Character:
         info.mSetVolume = volume;
-        info.mCurVolume = volume * D_004A350C;
+        info.mCurVolume = volume * gCharSpchScaling;
         break;
     case keVolumeControl_SFX:
         info.mSetVolume = volume;
-        info.mCurVolume = volume * D_004A3504;
+        info.mCurVolume = volume * gSFXScaling;
         break;
     case keVolumeControl_Board:
         info.mSetVolume = volume;
-        info.mCurVolume = volume * D_004A3518;
+        info.mCurVolume = volume * gBoardScaling;
         break;
     case keVolumeControl_Collision:
         info.mSetVolume = volume;
-        info.mCurVolume = volume * D_004A351C;
+        info.mCurVolume = volume * gCollisionScaling;
         break;
     case keVolumeControl_Ambient:
         info.mSetVolume = volume;
-        info.mCurVolume = volume * D_004A3520;
+        info.mCurVolume = volume * gAmbientScaling;
         break;
     case keVolumeControl_ArcadeSFX:
         info.mSetVolume = volume;
-        info.mCurVolume = volume * D_004A3524;
+        info.mCurVolume = volume * gArcadeSFXScaling;
         break;
     case keVolumeControl_ArcadeSpeech:
         info.mSetVolume = volume;
-        info.mCurVolume = volume * D_004A3528;
+        info.mCurVolume = volume * gArcadeSpeechScaling;
         break;
     }
     info.mDuckedVolume = info.mCurVolume * mDuckLevel[control];
@@ -1061,16 +1061,16 @@ void cSSXAudio::SetCurrVolume(eVolumeControl control, float volume)
         GetMusicSys()->func_002B4388();
         break;
     case keVolumeControl_Character:
-        mCharacterAppliedVolume[0] = info.mAppliedVolume * D_004A352C;
-        mCharacterAppliedVolume[1] = info.mAppliedVolume * D_004A3530;
-        mCharacterAppliedVolume[2] = info.mAppliedVolume * D_004A3534;
-        mCharacterAppliedVolume[3] = info.mAppliedVolume * D_004A3538;
-        mCharacterAppliedVolume[4] = info.mAppliedVolume * D_004A353C;
-        mCharacterAppliedVolume[5] = info.mAppliedVolume * D_004A3540;
-        mCharacterAppliedVolume[6] = info.mAppliedVolume * D_004A3544;
-        mCharacterAppliedVolume[7] = info.mAppliedVolume * D_004A3548;
-        mCharacterAppliedVolume[8] = info.mAppliedVolume * D_004A354C;
-        mCharacterAppliedVolume[9] = info.mAppliedVolume * D_004A3550;
+        mCharacterAppliedVolume[0] = info.mAppliedVolume * gMobyScaling;
+        mCharacterAppliedVolume[1] = info.mAppliedVolume * gKaoriScaling;
+        mCharacterAppliedVolume[2] = info.mAppliedVolume * gAerielScaling;
+        mCharacterAppliedVolume[3] = info.mAppliedVolume * gMacScaling;
+        mCharacterAppliedVolume[4] = info.mAppliedVolume * gZoeScaling;
+        mCharacterAppliedVolume[5] = info.mAppliedVolume * gGrommetScaling;
+        mCharacterAppliedVolume[6] = info.mAppliedVolume * gEliseScaling;
+        mCharacterAppliedVolume[7] = info.mAppliedVolume * gRocoScaling;
+        mCharacterAppliedVolume[8] = info.mAppliedVolume * gPsymonScaling;
+        mCharacterAppliedVolume[9] = info.mAppliedVolume * gDeiterScaling;
         break;
     }
 }
@@ -1148,16 +1148,16 @@ void cSSXAudio::DuckVolume(unsigned int duck, float level, float time)
             mDuckLevel[keVolumeControl_Character] = level;
             info.mDuckedVolume = info.mCurVolume * level;
             info.mAppliedVolume = info.mDuckedVolume * mMixLevel[keVolumeControl_Character];
-            mCharacterAppliedVolume[0] = info.mAppliedVolume * D_004A352C;
-            mCharacterAppliedVolume[1] = info.mAppliedVolume * D_004A3530;
-            mCharacterAppliedVolume[2] = info.mAppliedVolume * D_004A3534;
-            mCharacterAppliedVolume[3] = info.mAppliedVolume * D_004A3538;
-            mCharacterAppliedVolume[4] = info.mAppliedVolume * D_004A353C;
-            mCharacterAppliedVolume[5] = info.mAppliedVolume * D_004A3540;
-            mCharacterAppliedVolume[6] = info.mAppliedVolume * D_004A3544;
-            mCharacterAppliedVolume[7] = info.mAppliedVolume * D_004A3548;
-            mCharacterAppliedVolume[8] = info.mAppliedVolume * D_004A354C;
-            mCharacterAppliedVolume[9] = info.mAppliedVolume * D_004A3550;
+            mCharacterAppliedVolume[0] = info.mAppliedVolume * gMobyScaling;
+            mCharacterAppliedVolume[1] = info.mAppliedVolume * gKaoriScaling;
+            mCharacterAppliedVolume[2] = info.mAppliedVolume * gAerielScaling;
+            mCharacterAppliedVolume[3] = info.mAppliedVolume * gMacScaling;
+            mCharacterAppliedVolume[4] = info.mAppliedVolume * gZoeScaling;
+            mCharacterAppliedVolume[5] = info.mAppliedVolume * gGrommetScaling;
+            mCharacterAppliedVolume[6] = info.mAppliedVolume * gEliseScaling;
+            mCharacterAppliedVolume[7] = info.mAppliedVolume * gRocoScaling;
+            mCharacterAppliedVolume[8] = info.mAppliedVolume * gPsymonScaling;
+            mCharacterAppliedVolume[9] = info.mAppliedVolume * gDeiterScaling;
         }
         if (duck & 0x8) {
             ApplyDuck(keVolumeControl_DJ, level);
@@ -1220,16 +1220,16 @@ void cSSXAudio::UpdateDuck()
             mDuckLevel[keVolumeControl_Character] = mDuckCurValue;
             info.mDuckedVolume = info.mCurVolume * mDuckCurValue;
             info.mAppliedVolume = info.mDuckedVolume * mMixLevel[keVolumeControl_Character];
-            mCharacterAppliedVolume[0] = info.mAppliedVolume * D_004A352C;
-            mCharacterAppliedVolume[1] = info.mAppliedVolume * D_004A3530;
-            mCharacterAppliedVolume[2] = info.mAppliedVolume * D_004A3534;
-            mCharacterAppliedVolume[3] = info.mAppliedVolume * D_004A3538;
-            mCharacterAppliedVolume[4] = info.mAppliedVolume * D_004A353C;
-            mCharacterAppliedVolume[5] = info.mAppliedVolume * D_004A3540;
-            mCharacterAppliedVolume[6] = info.mAppliedVolume * D_004A3544;
-            mCharacterAppliedVolume[7] = info.mAppliedVolume * D_004A3548;
-            mCharacterAppliedVolume[8] = info.mAppliedVolume * D_004A354C;
-            mCharacterAppliedVolume[9] = info.mAppliedVolume * D_004A3550;
+            mCharacterAppliedVolume[0] = info.mAppliedVolume * gMobyScaling;
+            mCharacterAppliedVolume[1] = info.mAppliedVolume * gKaoriScaling;
+            mCharacterAppliedVolume[2] = info.mAppliedVolume * gAerielScaling;
+            mCharacterAppliedVolume[3] = info.mAppliedVolume * gMacScaling;
+            mCharacterAppliedVolume[4] = info.mAppliedVolume * gZoeScaling;
+            mCharacterAppliedVolume[5] = info.mAppliedVolume * gGrommetScaling;
+            mCharacterAppliedVolume[6] = info.mAppliedVolume * gEliseScaling;
+            mCharacterAppliedVolume[7] = info.mAppliedVolume * gRocoScaling;
+            mCharacterAppliedVolume[8] = info.mAppliedVolume * gPsymonScaling;
+            mCharacterAppliedVolume[9] = info.mAppliedVolume * gDeiterScaling;
         }
         if (mCurDuck & 0x8) {
             ApplyDuck(keVolumeControl_DJ, mDuckCurValue);
@@ -1286,7 +1286,7 @@ void cSSXAudio::LoadMixes()
 {
     int value;
     mNumAudioMixes = 0;
-    FileParser file(D_004A3560, 0x100);
+    FileParser file(kpAudioMixFilename, 0x100);
     file.rewind();
     for (int i = 0; i < 25; i++) {
         mAudioMixes[i].musicLevel = 100;
@@ -1390,16 +1390,16 @@ void cSSXAudio::MixVolume(int mix)
             mVolumeControl[i].mAppliedVolume = mVolumeControl[i].mDuckedVolume * mMixLevel[i];
         }
         float applied = mVolumeControl[keVolumeControl_Character].mAppliedVolume;
-        mCharacterAppliedVolume[0] = applied * D_004A352C;
-        mCharacterAppliedVolume[1] = applied * D_004A3530;
-        mCharacterAppliedVolume[2] = applied * D_004A3534;
-        mCharacterAppliedVolume[3] = applied * D_004A3538;
-        mCharacterAppliedVolume[4] = applied * D_004A353C;
-        mCharacterAppliedVolume[5] = applied * D_004A3540;
-        mCharacterAppliedVolume[6] = applied * D_004A3544;
-        mCharacterAppliedVolume[7] = applied * D_004A3548;
-        mCharacterAppliedVolume[8] = applied * D_004A354C;
-        mCharacterAppliedVolume[9] = applied * D_004A3550;
+        mCharacterAppliedVolume[0] = applied * gMobyScaling;
+        mCharacterAppliedVolume[1] = applied * gKaoriScaling;
+        mCharacterAppliedVolume[2] = applied * gAerielScaling;
+        mCharacterAppliedVolume[3] = applied * gMacScaling;
+        mCharacterAppliedVolume[4] = applied * gZoeScaling;
+        mCharacterAppliedVolume[5] = applied * gGrommetScaling;
+        mCharacterAppliedVolume[6] = applied * gEliseScaling;
+        mCharacterAppliedVolume[7] = applied * gRocoScaling;
+        mCharacterAppliedVolume[8] = applied * gPsymonScaling;
+        mCharacterAppliedVolume[9] = applied * gDeiterScaling;
     } else {
         // A level of -1 means "leave this control alone": it is stepped without a final value.
         ChangeMixFinalAndStepValues(keVolumeControl_Music, music, time, mAudioMixes[mix].musicLevel != -1);
@@ -1461,16 +1461,16 @@ void cSSXAudio::UpdateMix()
                 mVolumeControl[i].mAppliedVolume = mVolumeControl[i].mDuckedVolume * mMixLevel[i];
             }
         }
-        mCharacterAppliedVolume[0] = mVolumeControl[keVolumeControl_Character].mAppliedVolume * D_004A352C;
-        mCharacterAppliedVolume[1] = mVolumeControl[keVolumeControl_Character].mAppliedVolume * D_004A3530;
-        mCharacterAppliedVolume[2] = mVolumeControl[keVolumeControl_Character].mAppliedVolume * D_004A3534;
-        mCharacterAppliedVolume[3] = mVolumeControl[keVolumeControl_Character].mAppliedVolume * D_004A3538;
-        mCharacterAppliedVolume[4] = mVolumeControl[keVolumeControl_Character].mAppliedVolume * D_004A353C;
-        mCharacterAppliedVolume[5] = mVolumeControl[keVolumeControl_Character].mAppliedVolume * D_004A3540;
-        mCharacterAppliedVolume[6] = mVolumeControl[keVolumeControl_Character].mAppliedVolume * D_004A3544;
-        mCharacterAppliedVolume[7] = mVolumeControl[keVolumeControl_Character].mAppliedVolume * D_004A3548;
-        mCharacterAppliedVolume[8] = mVolumeControl[keVolumeControl_Character].mAppliedVolume * D_004A354C;
-        mCharacterAppliedVolume[9] = mVolumeControl[keVolumeControl_Character].mAppliedVolume * D_004A3550;
+        mCharacterAppliedVolume[0] = mVolumeControl[keVolumeControl_Character].mAppliedVolume * gMobyScaling;
+        mCharacterAppliedVolume[1] = mVolumeControl[keVolumeControl_Character].mAppliedVolume * gKaoriScaling;
+        mCharacterAppliedVolume[2] = mVolumeControl[keVolumeControl_Character].mAppliedVolume * gAerielScaling;
+        mCharacterAppliedVolume[3] = mVolumeControl[keVolumeControl_Character].mAppliedVolume * gMacScaling;
+        mCharacterAppliedVolume[4] = mVolumeControl[keVolumeControl_Character].mAppliedVolume * gZoeScaling;
+        mCharacterAppliedVolume[5] = mVolumeControl[keVolumeControl_Character].mAppliedVolume * gGrommetScaling;
+        mCharacterAppliedVolume[6] = mVolumeControl[keVolumeControl_Character].mAppliedVolume * gEliseScaling;
+        mCharacterAppliedVolume[7] = mVolumeControl[keVolumeControl_Character].mAppliedVolume * gRocoScaling;
+        mCharacterAppliedVolume[8] = mVolumeControl[keVolumeControl_Character].mAppliedVolume * gPsymonScaling;
+        mCharacterAppliedVolume[9] = mVolumeControl[keVolumeControl_Character].mAppliedVolume * gDeiterScaling;
     }
 }
 #endif
@@ -1583,47 +1583,47 @@ INCLUDE_ASM("sound/ssxAudio", InitSoundLevels__9cSSXAudio16eGameAudioStates);
 void cSSXAudio::InitSoundLevels(eGameAudioStates state)
 {
     if (state == 0) {
-        D_004A3504 = 1.0f;
-        D_004A3508 = 1.0f;
-        D_004A350C = 60 * 0.01f;
-        D_004A3510 = 1.0f;
-        D_004A3514 = 1.0f;
-        D_004A3518 = 1.0f;
-        D_004A351C = 1.0f;
-        D_004A3520 = 1.0f;
-        D_004A3524 = 1.0f;
-        D_004A3528 = 1.0f;
-        D_004A352C = 1.0f;
-        D_004A3530 = 1.0f;
-        D_004A3534 = 1.0f;
-        D_004A3538 = 1.0f;
-        D_004A353C = 1.0f;
-        D_004A3540 = 1.0f;
-        D_004A3544 = 1.0f;
-        D_004A3548 = 1.0f;
-        D_004A354C = 1.0f;
-        D_004A3550 = 1.0f;
+        gSFXScaling = 1.0f;
+        gMusicScaling = 1.0f;
+        gCharSpchScaling = 60 * 0.01f;
+        gDJSpchScaling = 1.0f;
+        gPASpchScaling = 1.0f;
+        gBoardScaling = 1.0f;
+        gCollisionScaling = 1.0f;
+        gAmbientScaling = 1.0f;
+        gArcadeSFXScaling = 1.0f;
+        gArcadeSpeechScaling = 1.0f;
+        gMobyScaling = 1.0f;
+        gKaoriScaling = 1.0f;
+        gAerielScaling = 1.0f;
+        gMacScaling = 1.0f;
+        gZoeScaling = 1.0f;
+        gGrommetScaling = 1.0f;
+        gEliseScaling = 1.0f;
+        gRocoScaling = 1.0f;
+        gPsymonScaling = 1.0f;
+        gDeiterScaling = 1.0f;
     } else if (state == 1) {
-        D_004A3504 = 80 * 0.01f;
-        D_004A3508 = 1.0f;
-        D_004A350C = 80 * 0.01f;
-        D_004A3510 = 55 * 0.01f;
-        D_004A3514 = 43 * 0.01f;
-        D_004A3518 = 75 * 0.01f;
-        D_004A351C = 80 * 0.01f;
-        D_004A3520 = 50 * 0.01f;
-        D_004A3524 = 75 * 0.01f;
-        D_004A3528 = 75 * 0.01f;
-        D_004A352C = 90 * 0.01f;
-        D_004A3530 = 90 * 0.01f;
-        D_004A3534 = 90 * 0.01f;
-        D_004A3538 = 90 * 0.01f;
-        D_004A353C = 80 * 0.01f;
-        D_004A3540 = 85 * 0.01f;
-        D_004A3544 = 90 * 0.01f;
-        D_004A3548 = 1.0f;
-        D_004A354C = 1.0f;
-        D_004A3550 = 95 * 0.01f;
+        gSFXScaling = 80 * 0.01f;
+        gMusicScaling = 1.0f;
+        gCharSpchScaling = 80 * 0.01f;
+        gDJSpchScaling = 55 * 0.01f;
+        gPASpchScaling = 43 * 0.01f;
+        gBoardScaling = 75 * 0.01f;
+        gCollisionScaling = 80 * 0.01f;
+        gAmbientScaling = 50 * 0.01f;
+        gArcadeSFXScaling = 75 * 0.01f;
+        gArcadeSpeechScaling = 75 * 0.01f;
+        gMobyScaling = 90 * 0.01f;
+        gKaoriScaling = 90 * 0.01f;
+        gAerielScaling = 90 * 0.01f;
+        gMacScaling = 90 * 0.01f;
+        gZoeScaling = 80 * 0.01f;
+        gGrommetScaling = 85 * 0.01f;
+        gEliseScaling = 90 * 0.01f;
+        gRocoScaling = 1.0f;
+        gPsymonScaling = 1.0f;
+        gDeiterScaling = 95 * 0.01f;
     }
     SetCurrVolume(keVolumeControl_Master, GetCurrSetVolume(keVolumeControl_Master));
     SetCurrVolume(keVolumeControl_Music, GetCurrSetVolume(keVolumeControl_Music));
@@ -1774,8 +1774,8 @@ INCLUDE_ASM("sound/ssxAudio", func_00289470__9cSSXAudio);
 #ifdef SKIP_ASM
 void cSSXAudio::func_00289470()
 {
-    if (BXFILE_exists(D_004A355C)) {
-        FileParser file(D_004A355C, 0x100);
+    if (BXFILE_exists(kpPlaylistConfigFilename)) {
+        FileParser file(kpPlaylistConfigFilename, 0x100);
         char* name;
         for (Unknown6234 = 0; Unknown6234 < 20 && (name = file.FindNextSection()); Unknown6234++) {
             strcpy(Unknown60A4[Unknown6234], name);
@@ -1790,8 +1790,8 @@ INCLUDE_ASM("sound/ssxAudio", func_00289520__9cSSXAudioPCc);
 #ifdef SKIP_ASM
 void cSSXAudio::func_00289520(const char* name)
 {
-    GetMusicSys()->func_002B3EB0();
-    FileParser file(D_004A355C, 0x100);
+    GetMusicSys()->MUSIC_ClearActiveSongs();
+    FileParser file(kpPlaylistConfigFilename, 0x100);
     if (file.FindPartialSection(name)) {
         file.SkipSectionNames();
         while (!file.IsEOF()) {
@@ -1799,7 +1799,7 @@ void cSSXAudio::func_00289520(const char* name)
             if (!strcasecmp(D_004A3608, key)) {
                 char song[0x40];
                 file.AssignString(D_004A3608, song);
-                GetMusicSys()->func_002B3EE8(song);
+                GetMusicSys()->MUSIC_AddActiveSongByName(song);
             }
         }
     }
@@ -2018,7 +2018,7 @@ void cSSXAudio::PauseAudio()
 {
     if (!mAudioPaused) {
         PauseSFX();
-        GetMusicSys()->func_002B3A70();
+        GetMusicSys()->MUSIC_Pause();
         mAudioPaused = true;
     }
 }
@@ -2029,11 +2029,11 @@ INCLUDE_ASM("sound/ssxAudio", ResumeAudio__9cSSXAudio);
 void cSSXAudio::ResumeAudio()
 {
     if (mAudioPaused) {
-        func_002B3A98(GetMusicSys());
+        MUSIC_Resume(GetMusicSys());
         ResumeSFX();
         mAudioPaused = false;
         if (Unknown5828) {
-            func_002B11B0(GetSpeechSys(), 0);
+            SPEECH_Purge(GetSpeechSys(), 0);
             func_002A4550();
             Unknown5828 = 0;
         }

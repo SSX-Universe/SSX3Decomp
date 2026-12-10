@@ -78,8 +78,8 @@ cKeyboardPopup::cKeyboardPopup(cUIEngine* engine, cUIState* parentState, bool pa
     mpBackCompact = 0;
     mpBackRegular = 0;
     mpBackExpand = 0;
-    if (D_004A33F0) {
-        mbCapsOn = (D_004A33F0->mKeyboards[0].Flags >> 1) & 1;
+    if (gpUsbKeyboard) {
+        mbCapsOn = (gpUsbKeyboard->mKeyboards[0].Flags >> 1) & 1;
     }
     fillSelectableKeys();
     mbCallParentsUpdate = false;
@@ -139,12 +139,12 @@ void cKeyboardPopup::onWidgetEvent(cUIThing* pWidget, unsigned int event)
 
 INCLUDE_ASM("fe/fefullkeyboard", onWidgetCreate__14cKeyboardPopupP8cUIThing);
 #ifdef SKIP_ASM
-// The help only shows when D_004A1A70 is 1 and no game is running; the three backgrounds are kept.
+// The help only shows when gFEPath is 1 and no game is running; the three backgrounds are kept.
 void cKeyboardPopup::onWidgetCreate(cUIThing* widget)
 {
     if (widget->getHashName() == GetHashValue32("HelpGroup")) {
         widget->setVisible(false);
-        bool showHelp = D_004A1A70 == 1;
+        bool showHelp = gFEPath == 1;
         if (showHelp) {
             widget->setVisible(true);
         }
@@ -1276,8 +1276,8 @@ bool cKeyboardPopup::onGainTransition(bool gain)
     if (gain) {
         mbCapsOn = true;
         mbTransistionDone = true;
-        if (D_004A33F0) {
-            mbCapsOn = (D_004A33F0->mKeyboards[0].Flags >> 1) & 1;
+        if (gpUsbKeyboard) {
+            mbCapsOn = (gpUsbKeyboard->mKeyboards[0].Flags >> 1) & 1;
         }
         mbShiftOn = false;
         if (!mbSetInputText) {
@@ -1578,7 +1578,7 @@ bool cKeyboardPopup::onInputBegin(cUIInput* input)
         play = 1;
         pressKey(false);
     } else if (input->isOption()) {
-        bool showHelp = D_004A1A70 == 1;
+        bool showHelp = gFEPath == 1;
         if (showHelp) {
             if (!SSXApp->InGame()) {
                 play = 1;
@@ -1732,7 +1732,7 @@ bool cKeyboardPopup::onInputBegin(cUIInput* input)
     }
     cUISoundInterface* snd = mpEngine->mpSound;
     if (!snd) {
-        snd = &D_004A5A58;
+        snd = &gUISoundNull;
     }
     if (play && snd) {
         snd->playSound(sound);

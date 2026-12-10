@@ -33,7 +33,7 @@ public:
 #include "ui/uithing.h"
 #include "ui/uistatestack.h"
 
-extern int D_004A19D4; // the multiplayer mode picked (see docs/unnamed_symbols.md)
+extern int gMultiplayerMode; // the multiplayer mode picked (see docs/unnamed_symbols.md)
 
 inline cFEPopupSelectMultiplayerMode::~cFEPopupSelectMultiplayerMode()
 {
@@ -69,7 +69,7 @@ inline void cFEPopupSelectMultiplayerMode::onWidgetEvent(cUIThing* widget, unsig
     switch (event) {
     case cUIState::kONNEXT:
         mMultiMode = 1;
-        D_004A19D4 = widget->getMiscData() != 0;
+        gMultiplayerMode = widget->getMiscData() != 0;
         getEngine()->getStateStack()->pop(1);
         break;
     case cUIState::kONPREV:

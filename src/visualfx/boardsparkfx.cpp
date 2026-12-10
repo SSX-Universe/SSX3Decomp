@@ -252,7 +252,7 @@ void cBoardSparkFX::render()
         static tARGB colour(1.0f, 1.0f, 1.0f, 1.0f);
         for (int i = 0; i < 3; i++) {
             t2Vector size(mFlashSizes[i], mFlashSizes[i]);
-            D_004A5B80->DrawSprite(mFlashPositions[i], size, uv0, uv1, colour);
+            GrMan->DrawSprite(mFlashPositions[i], size, uv0, uv1, colour);
         }
         cGraphicsMan::TheGraphicsMan->PopDrawState();
     }

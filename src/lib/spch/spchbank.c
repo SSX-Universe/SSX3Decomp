@@ -8,7 +8,7 @@ int SPCH_AddBank(VOXBANKHDR* s) {
     int result = -1;
     int i;
 
-    if (D_004A4824 != 0) {
+    if (gVoxBanks != 0) {
         if (s->count != 0) {
             unsigned char* p = SLOT_DATA(s);
             int skip = 0;
@@ -27,8 +27,8 @@ int SPCH_AddBank(VOXBANKHDR* s) {
         }
         {
             int idx = -1;
-            for (i = 0; i < D_004A4828; i++) {
-                if (D_004A4824[i] == 0) {
+            for (i = 0; i < gNumBanks; i++) {
+                if (gVoxBanks[i] == 0) {
                     idx = i;
                     break;
                 }
@@ -40,7 +40,7 @@ int SPCH_AddBank(VOXBANKHDR* s) {
                 unsigned char* bm = SLOT_DATA(s);
                 unsigned int n = bm[0];
                 if ((int)n > 0) {
-                    unsigned int r = (unsigned int)D_004A4834 % n;
+                    unsigned int r = (unsigned int)gGameNum % n;
                     unsigned int start = r * s->width / n;
                     unsigned int end = (r + 1) * s->width / n;
                     int bit = start & 7;
@@ -58,7 +58,7 @@ int SPCH_AddBank(VOXBANKHDR* s) {
                     }
                 }
             }
-            D_004A4824[result] = s;
+            gVoxBanks[result] = s;
         }
     }
 end:
@@ -73,11 +73,11 @@ void SPCH_ReinitBanks(int a) {
     int i;
     VOXBANKHDR* slot;
 
-    if (D_004A4820 != 0) {
-        D_004A4834 = a;
-        if (D_004A4824 != 0) {
-            for (i = 0; i < D_004A4828; i++) {
-                slot = D_004A4824[i];
+    if (gSPCH_Initialized != 0) {
+        gGameNum = a;
+        if (gVoxBanks != 0) {
+            for (i = 0; i < gNumBanks; i++) {
+                slot = gVoxBanks[i];
                 if (slot != 0 && (slot->flags & 0x80)) {
                     iSPCH_ClearCycleBits(slot);
                     iSPCH_SetCycleBits(slot);
@@ -101,11 +101,11 @@ INCLUDE_ASM("lib/spch/spchbank", SPCH_InitBankMem);
 void SPCH_InitBankMem(int count, VOXBANKHDR** table) {
     int i;
 
-    D_004A4828 = count;
-    D_004A4824 = table;
+    gNumBanks = count;
+    gVoxBanks = table;
     if (table != 0) {
-        for (i = 0; i < D_004A4828; i++) {
-            D_004A4824[i] = 0;
+        for (i = 0; i < gNumBanks; i++) {
+            gVoxBanks[i] = 0;
         }
     }
 }
@@ -115,8 +115,8 @@ INCLUDE_ASM("lib/spch/spchbank", SPCH_FreeBank);
 #ifdef SKIP_ASM
 
 void SPCH_FreeBank(int index) {
-    if (D_004A4824 != 0) {
-        D_004A4824[index] = 0;
+    if (gVoxBanks != 0) {
+        gVoxBanks[index] = 0;
     }
 }
 #endif
@@ -127,8 +127,8 @@ INCLUDE_ASM("lib/spch/spchbank", SPCH_GetBankPtr);
 VOXBANKHDR* SPCH_GetBankPtr(int index) {
     VOXBANKHDR* result = 0;
 
-    if (D_004A4820 == SN114LIB_INIT_MAGIC && D_004A4824 != 0) {
-        result = D_004A4824[index];
+    if (gSPCH_Initialized == SN114LIB_INIT_MAGIC && gVoxBanks != 0) {
+        result = gVoxBanks[index];
     }
     return result;
 }
@@ -140,8 +140,8 @@ INCLUDE_ASM("lib/spch/spchbank", iSPCH_TestSubBankBounds);
 int iSPCH_TestSubBankBounds(int index, unsigned int value) {
     int result = 0;
 
-    if (D_004A4824 != 0 && index >= 0) {
-        VOXBANKHDR* slot = D_004A4824[index];
+    if (gVoxBanks != 0 && index >= 0) {
+        VOXBANKHDR* slot = gVoxBanks[index];
         if (slot->limit != 0xFFFF) {
             result = value < slot->limit;
         }
@@ -154,8 +154,8 @@ INCLUDE_ASM("lib/spch/spchbank", iSPCH_DisposeBanks);
 #ifdef SKIP_ASM
 
 void iSPCH_DisposeBanks(void) {
-    D_004A4824 = 0;
-    D_004A4828 = 0;
+    gVoxBanks = 0;
+    gNumBanks = 0;
 }
 #endif
 
@@ -163,8 +163,8 @@ INCLUDE_ASM("lib/spch/spchbank", iSPCH_InitBanks);
 #ifdef SKIP_ASM
 
 void iSPCH_InitBanks(void) {
-    D_004A4824 = 0;
-    D_004A4828 = 0;
+    gVoxBanks = 0;
+    gNumBanks = 0;
 }
 #endif
 
@@ -174,9 +174,9 @@ INCLUDE_ASM("lib/spch/spchbank", iSPCH_FindBank);
 int iSPCH_FindBank(unsigned short id) {
     short i;
 
-    if (D_004A4824 != 0) {
-        for (i = 0; i < D_004A4828; i++) {
-            if (D_004A4824[i] != 0 && D_004A4824[i]->id == id) {
+    if (gVoxBanks != 0) {
+        for (i = 0; i < gNumBanks; i++) {
+            if (gVoxBanks[i] != 0 && gVoxBanks[i]->id == id) {
                 return i;
             }
         }
@@ -191,9 +191,9 @@ INCLUDE_ASM("lib/spch/spchbank", iSPCH_FindSubBank);
 int iSPCH_FindSubBank(unsigned short id, unsigned short subId) {
     short i;
 
-    if (D_004A4824 != 0) {
-        for (i = 0; i < D_004A4828; i++) {
-            if (D_004A4824[i] != 0 && D_004A4824[i]->id == id && D_004A4824[i]->subId == subId) {
+    if (gVoxBanks != 0) {
+        for (i = 0; i < gNumBanks; i++) {
+            if (gVoxBanks[i] != 0 && gVoxBanks[i]->id == id && gVoxBanks[i]->subId == subId) {
                 return i;
             }
         }
@@ -286,7 +286,7 @@ void iSPCH_SetCycleBits(VOXBANKHDR* slot) {
 
     if (n > 0) {
         width = slot->width;
-        r = (unsigned int)D_004A4834 % n;
+        r = (unsigned int)gGameNum % n;
         first = r * width / n;
         last = (r + 1) * width / n;
         bit = first & 7;
@@ -328,8 +328,8 @@ int iSPCH_FindInsertPosition(void) {
     int result = -1;
     int i;
 
-    for (i = 0; i < D_004A4828; i++) {
-        if (D_004A4824[i] == 0) {
+    for (i = 0; i < gNumBanks; i++) {
+        if (gVoxBanks[i] == 0) {
             result = i;
             break;
         }

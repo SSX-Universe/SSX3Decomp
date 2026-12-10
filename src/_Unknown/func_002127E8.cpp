@@ -271,85 +271,85 @@ tUnknownMessageRecord gCareerMessageRecords[256] = {
 static tAnimID kAnimIDInvalid(-1, -1);
 #include "worldpainter/worldpainterquery.h"
 
-tARGB D_004C8408(1.0f, 1.0f, 1.0f, 1.0f);
+tARGB kChatSelectedLineColour(1.0f, 1.0f, 1.0f, 1.0f);
 tARGB D_004C8418(1.0f, 1.0f, 1.0f, 1.0f);
-tARGB D_004C8428 = cfm_sav::FE_HUD_Boost_kUberGlowColourLevel1;
+tARGB kUberGlowColourLevel1 = cfm_sav::FE_HUD_Boost_kUberGlowColourLevel1;
 tARGB D_004C8438(1.0f, 0.0f, 1.0f, 1.0f);
-tARGB D_004C8448 = cfm_sav::FE_HUD_Boost_kUberGlowColourLevel2;
+tARGB kUberGlowColourLevel2 = cfm_sav::FE_HUD_Boost_kUberGlowColourLevel2;
 tARGB D_004C8458(1.0f, 1.0f, 0.0f, 0.0f);
-tARGB D_004C8468 = cfm_sav::FE_HUD_Boost_kUberGlowColourLevel3;
+tARGB kUberGlowColourLevel3 = cfm_sav::FE_HUD_Boost_kUberGlowColourLevel3;
 tARGB D_004C8478(1.0f, 0.8f, 0.45f, 1.0f);
-tARGB D_004C8488 = cfm_sav::FE_HUD_Boost_kUberGlowColourLevel4;
+tARGB kUberGlowColourLevel4 = cfm_sav::FE_HUD_Boost_kUberGlowColourLevel4;
 tARGB D_004C8498(1.0f, 1.0f, 1.0f, 1.0f);
-tARGB D_004C84A8 = cfm_sav::FE_HUD_Boost_kUberPowerGlowColour;
+tARGB kUberPowerGlowColour = cfm_sav::FE_HUD_Boost_kUberPowerGlowColour;
 tARGB D_004C84B8(1.0f, 0.0f, 1.0f, 0.0f);
-tARGB D_004C84C8 = cfm_sav::FE_HUD_Boost_kBoostBarLowColour;
+tARGB kBoostBarLowColour = cfm_sav::FE_HUD_Boost_kBoostBarLowColour;
 tARGB D_004C84D8(1.0f, 1.0f, 1.0f, 0.0f);
-tARGB D_004C84E8 = cfm_sav::FE_HUD_Boost_kBoostBarMidColour;
+tARGB kBoostBarMidColour = cfm_sav::FE_HUD_Boost_kBoostBarMidColour;
 tARGB D_004C84F8(1.0f, 1.0f, 0.0f, 0.0f);
-tARGB D_004C8508 = cfm_sav::FE_HUD_Boost_kBoostBarHighColour;
+tARGB kBoostBarHighColour = cfm_sav::FE_HUD_Boost_kBoostBarHighColour;
 tARGB D_004C8518(1.0f, 0.85f, 1.0f, 0.85f);
-tARGB D_004C8528 = cfm_sav::FE_HUD_Trick_kLandTrickPointColourPeak;
+tARGB kLandTrickPointColourPeak = cfm_sav::FE_HUD_Trick_kLandTrickPointColourPeak;
 tARGB D_004C8538(1.0f, 1.0f, 0.061f, 0.039f);
-tARGB D_004C8548 = cfm_sav::FE_HUD_Trick_kLandRepeatTrickPointColourPeak;
+tARGB kLandRepeatTrickPointColourPeak = cfm_sav::FE_HUD_Trick_kLandRepeatTrickPointColourPeak;
 tARGB D_004C8558(1.0f, 1.0f, 1.0f, 0.0f);
-tARGB D_004C8568 = cfm_sav::FE_HUD_Trick_kTrickColourLevel1;
+tARGB kTrickColourLevel1 = cfm_sav::FE_HUD_Trick_kTrickColourLevel1;
 tARGB D_004C8578(1.0f, 1.0f, 0.8f, 0.0f);
-tARGB D_004C8588 = cfm_sav::FE_HUD_Trick_kTrickColourLevel2;
+tARGB kTrickColourLevel2 = cfm_sav::FE_HUD_Trick_kTrickColourLevel2;
 tARGB D_004C8598(1.0f, 1.0f, 0.4f, 0.0f);
-tARGB D_004C85A8 = cfm_sav::FE_HUD_Trick_kTrickColourLevel3;
+tARGB kTrickColourLevel3 = cfm_sav::FE_HUD_Trick_kTrickColourLevel3;
 tARGB D_004C85B8(1.0f, 1.0f, 0.2f, 0.0f);
-tARGB D_004C85C8 = cfm_sav::FE_HUD_Trick_kTrickColourLevel4;
+tARGB kTrickColourLevel4 = cfm_sav::FE_HUD_Trick_kTrickColourLevel4;
 tARGB D_004C85D8(1.0f, 1.0f, 0.0f, 0.0f);
-tARGB D_004C85E8 = cfm_sav::FE_HUD_Trick_kTrickColourLevel5;
+tARGB kTrickColourLevel5 = cfm_sav::FE_HUD_Trick_kTrickColourLevel5;
 tARGB D_004C85F8(1.0f, 0.0f, 1.0f, 0.0f);
-tARGB D_004C8608 = cfm_sav::FE_HUD_Trick_kTrickMultAnimColour;
+tARGB kTrickMultAnimColour = cfm_sav::FE_HUD_Trick_kTrickMultAnimColour;
 tARGB D_004C8618(1.0f, 1.0f, 0.0f, 0.0f);
-tARGB D_004C8628 = cfm_sav::FE_HUD_SlopeStyle_kSSPlayerRankBoxColour;
+tARGB kSSPlayerRankBoxColour = cfm_sav::FE_HUD_SlopeStyle_kSSPlayerRankBoxColour;
 tARGB D_004C8638(1.0f, 0.0f, 1.0f, 1.0f);
-tARGB D_004C8648 = cfm_sav::FE_HUD_Collectibles_kGetCollectibleCountChangeColour;
+tARGB kGetCollectibleCountChangeColour = cfm_sav::FE_HUD_Collectibles_kGetCollectibleCountChangeColour;
 tARGB D_004C8658(1.0f, 1.0f, 0.0f, 0.0f);
-tARGB D_004C8668 = cfm_sav::FE_HUD_WipeoutMeter_kWipeoutRecoverFillColour;
+tARGB kWipeoutRecoverFillColour = cfm_sav::FE_HUD_WipeoutMeter_kWipeoutRecoverFillColour;
 tARGB D_004C8678(1.0f, 1.0f, 0.0f, 0.0f);
-tARGB D_004C8688 = cfm_sav::FE_HUD_Time_kTimeExpiryWarningColour;
+tARGB kTimeExpiryWarningColour = cfm_sav::FE_HUD_Time_kTimeExpiryWarningColour;
 tARGB D_004C8698(1.0f, 1.0f, 0.0f, 0.0f);
-tARGB D_004C86A8 = cfm_sav::FE_HUD_BigRadio_kBigRadioTextHeaderColour;
+tARGB kBigRadioTextHeaderColour = cfm_sav::FE_HUD_BigRadio_kBigRadioTextHeaderColour;
 tARGB D_004C86B8(1.0f, 1.0f, 1.0f, 1.0f);
-tARGB D_004C86C8 = cfm_sav::FE_HUD_BigRadio_kBigRadioTextSongColour;
+tARGB kBigRadioTextSongColour = cfm_sav::FE_HUD_BigRadio_kBigRadioTextSongColour;
 tARGB D_004C86D8(1.0f, 1.0f, 1.0f, 1.0f);
-tARGB D_004C86E8 = cfm_sav::FE_HUD_BigRadio_kBigRadioTextGeneralColour;
+tARGB kBigRadioTextGeneralColour = cfm_sav::FE_HUD_BigRadio_kBigRadioTextGeneralColour;
 tARGB D_004C86F8(1.0f, 1.0f, 0.0f, 0.0f);
-tARGB D_004C8708 = cfm_sav::FE_HUD_PtChallenge_kPtChallengeSuccessColour;
+tARGB kPtChallengeSuccessColour = cfm_sav::FE_HUD_PtChallenge_kPtChallengeSuccessColour;
 tARGB D_004C8718(1.0f, 0.5f, 1.0f, 0.5f);
-tARGB D_004C8728 = cfm_sav::FE_HUD_Bonus_kComboIncreaseAnimColour;
+tARGB kComboIncreaseAnimColour = cfm_sav::FE_HUD_Bonus_kComboIncreaseAnimColour;
 tARGB D_004C8738(1.0f, 0.5f, 1.0f, 0.5f);
-tARGB D_004C8748 = cfm_sav::FE_HUD_Bonus_kBonusIncreaseAnimColour;
+tARGB kBonusIncreaseAnimColour = cfm_sav::FE_HUD_Bonus_kBonusIncreaseAnimColour;
 tARGB D_004C8758(1.0f, 0.5f, 1.0f, 0.5f);
-tARGB D_004C8768 = cfm_sav::FE_HUD_Bonus_kEarnBonusConfirmAnimColour;
+tARGB kEarnBonusConfirmAnimColour = cfm_sav::FE_HUD_Bonus_kEarnBonusConfirmAnimColour;
 tARGB D_004C8778(1.0f, 1.0f, 1.0f, 1.0f);
-tARGB D_004C8788 = cfm_sav::FE_HUD_Mail_kMailColourNormal;
+tARGB kMailColourNormal = cfm_sav::FE_HUD_Mail_kMailColourNormal;
 tARGB D_004C8798(1.0f, 1.0f, 1.0f, 0.0f);
-tARGB D_004C87A8 = cfm_sav::FE_HUD_Mail_kMailColourHilite;
+tARGB kMailColourHilite = cfm_sav::FE_HUD_Mail_kMailColourHilite;
 tARGB D_004C87B8(0.7f, 0.0f, 0.0f, 0.0f);
-tARGB D_004C87C8 = cfm_sav::FE_HUD_Net_kMessageBkgdColour;
+tARGB kMessageBkgdColour = cfm_sav::FE_HUD_Net_kMessageBkgdColour;
 tARGB D_004C87D8(1.0f, 1.0f, 1.0f, 1.0f);
-tARGB D_004C87E8 = cfm_sav::FE_HUD_GeneralStatus_kRiderStatusValueMsgColour;
+tARGB kRiderStatusValueMsgColour = cfm_sav::FE_HUD_GeneralStatus_kRiderStatusValueMsgColour;
 tARGB D_004C87F8(1.0f, 1.0f, 1.0f, 1.0f);
-tARGB D_004C8808 = cfm_sav::FE_HUD_Finish_kFinishResultsMsgColour;
+tARGB kFinishResultsMsgColour = cfm_sav::FE_HUD_Finish_kFinishResultsMsgColour;
 tARGB D_004C8818(1.0f, 0.0f, 1.0f, 0.0f);
-tARGB D_004C8828 = cfm_sav::FE_HUD_Mission_kMissionStatusCompleteColour;
+tARGB kMissionStatusCompleteColour = cfm_sav::FE_HUD_Mission_kMissionStatusCompleteColour;
 tARGB D_004C8838(1.0f, 1.0f, 0.0f, 0.0f);
-tARGB D_004C8848 = cfm_sav::FE_HUD_Mission_kMissionStatusIncompleteColour;
+tARGB kMissionStatusIncompleteColour = cfm_sav::FE_HUD_Mission_kMissionStatusIncompleteColour;
 tARGB D_004C8858(1.0f, 1.0f, 1.0f, 1.0f);
-tARGB D_004C8868 = cfm_sav::FE_HUD_Mission_kMissionIDColour;
+tARGB kMissionIDColour = cfm_sav::FE_HUD_Mission_kMissionIDColour;
 tARGB D_004C8878(1.0f, 0.0f, 1.0f, 0.0f);
-tARGB D_004C8888 = cfm_sav::FE_HUD_OppPointDiff_kOppPointDiffBehindColour;
+tARGB kOppPointDiffBehindColour = cfm_sav::FE_HUD_OppPointDiff_kOppPointDiffBehindColour;
 tARGB D_004C8898(1.0f, 1.0f, 1.0f, 0.0f);
-tARGB D_004C88A8 = cfm_sav::FE_HUD_OppPointDiff_kOppPointDiffJustBehindColour;
+tARGB kOppPointDiffJustBehindColour = cfm_sav::FE_HUD_OppPointDiff_kOppPointDiffJustBehindColour;
 tARGB D_004C88B8(1.0f, 1.0f, 0.0f, 0.0f);
-tARGB D_004C88C8 = cfm_sav::FE_HUD_OppPointDiff_kOppPointDiffAheadColour;
+tARGB kOppPointDiffAheadColour = cfm_sav::FE_HUD_OppPointDiff_kOppPointDiffAheadColour;
 
-unsigned int D_004C88D8[26] = {
+unsigned int kHUDTextureNames[26] = {
     GetHashValue32("ubercharbkgd"),
     GetHashValue32("knkd"),
     GetHashValue32("timeup"),
@@ -377,7 +377,7 @@ unsigned int D_004C88D8[26] = {
     GetHashValue32("monster trick"),
     GetHashValue32("Off Limits"),
 };
-unsigned int D_004C8940[5][3] = {
+unsigned int kBoostGaugePieceNames[5][3] = {
     {GetHashValue32("Empty Coil Top"), GetHashValue32("Empty Coil Mid Stacker"), GetHashValue32("Empty Coil Bottom")},
     {GetHashValue32("Empty Stem BG Top"), GetHashValue32("Empty Stem BG Mid Stacker"), GetHashValue32("Empty Stem BG Bottom")},
     {GetHashValue32("White Coil Top"), GetHashValue32("White Coil Mid Stacker"), GetHashValue32("White Coil Bottom")},
@@ -398,8 +398,8 @@ tHUDPictureDB gTextPictDB[10] = {
     {0, 0, 0, t2Vector(0.0f, 0.0f), t2Vector(0.0f, 0.0f), t2Vector(0.0f, 0.0f)},
 };
 
-t2Vector D_004A4F50(0.7f, 0.7f); // font scale of the help lines
-t2Vector D_004A4F58(0.7f, 0.7f); // font scale of the skip message
+t2Vector gHelpLineFontScale(0.7f, 0.7f); // font scale of the help lines
+t2Vector gSkipMessageFontScale(0.7f, 0.7f); // font scale of the skip message
 tARGB kTEXTCOLOR_HIGHLIGHTED_LOCKED(1.0f, 0.65f, 0.65f, 0.65f);
 tARGB kTEXTCOLOR_HIGHLIGHTED(1.0f, 1.0f, 1.0f, 1.0f);
 tARGB kTEXTCOLOR_REGULAR_LOCKED(1.0f, 0.3f, 0.3f, 0.3f);

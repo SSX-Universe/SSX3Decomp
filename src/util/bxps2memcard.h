@@ -7,18 +7,18 @@
 #include "libmc.h"
 
 // cPS2MemCard's libmc globals; no source names.
-extern int D_004A3938;
-extern int D_004A393C;
-extern int D_004A3940; // the result of the last sceMcSync
-extern int D_004A3944;
+extern int gMcInfoType;
+extern int gMcInfoFree;
+extern int gLastMcSyncResult; // the result of the last sceMcSync
+extern int gMcInfoFormat;
 
 // A device's slot in cPS2MemCard. Size 0x14; no source name.
 struct tUnknownMemCardDevice {
     /* 0x00 */ int Unknown00;
-    /* 0x04 */ int Unknown04; // func_002C5320 returns it; GetFreeSpace gives the current device's
+    /* 0x04 */ int Unknown04; // GetFreeSpace returns it; GetFreeSpace gives the current device's
     /* 0x08 */ int Result;    // the last libmc result for the device
     /* 0x0C */ int Formatted;
-    /* 0x10 */ int Changed;   // func_002C53C8 tests it for CardChanged
+    /* 0x10 */ int Changed;   // CardChanged tests it for CardChanged
 };
 
 // A save file's entry in cPS2MemCard. Size 0x78; no source name.
@@ -67,13 +67,13 @@ public:
     virtual int GetLastSavedFile();
     virtual int GetDataSize();
     virtual void SetDataSize(int size);
-    virtual int GetFreeSpace();
+    virtual int GetFreeSpace(); // descriptive name
     virtual int GetTotalSpace();
     virtual int SpaceRequired(int size);
     virtual int SpaceRequired();
     virtual int GetBlockSize();
     virtual int GetFreeDirEntries();
-    virtual void StartFileSlotRead(int slot, char* data, int size);
+    virtual void StartFileSlotRead(int slot, char* data, int size); // descriptive name
     virtual void ReadData(char* data, int size);
     virtual int IsReadWaiting();
     virtual void SetReadClose();
@@ -107,8 +107,8 @@ public:
     virtual bool IsWrongDevice(int device);
     virtual bool IsRemovable(int device);
     virtual bool IsRemovable();
-    virtual bool CardChanged();
-    virtual void GetStatus(unsigned short* text);
+    virtual bool CardChanged(); // descriptive name
+    virtual void GetStatus(unsigned short* text); // descriptive name
     virtual bool IsFileSlotBroken(int slot);
     virtual bool IsFileSlotDisabled(int slot);
     virtual bool HasFileName(int slot);
@@ -121,50 +121,50 @@ public:
     virtual bool FileExistsError();
     virtual int func_002D39B0() { return Unknown003C; } // unnamed
 
-    void func_002C4210();
-    void func_002C4290(int slot);
-    void func_002C42B0();
-    void func_002C4388();
-    int func_002C50E0();
-    void func_002C4410();
-    void func_002C5250();
-    void func_002C52D8();
-    void func_002C5570(int slot);
-    bool func_002C63E8(int result);
-    void func_002C67E8(int device);
-    void func_002C6848();
-    void func_002C69A0();
-    void func_002C6A28();
-    void func_002C6A88();
-    void func_002C6B00();
-    void func_002C6B78();
-    void func_002C6BF8();
-    void func_002C6C88();
-    void func_002C6D18();
-    void func_002C6810(const char* dir);
-    void func_002C68C8(int index, char* name);
-    void func_002C6968(const char* path, int mode);
-    void func_002C6A08();
-    void func_002C6A60(int unknown1, int unknown2);
-    void func_002C6AE0();
-    void func_002C6B50(char* data, int size);
-    void func_002C6BD0(char* data, int size);
-    void func_002C6C50(const char* path, int size);
-    void func_002C6CE0(const char* path);
-    void func_002C6280();
-    void func_002C4788(const char* name, char* data, int size); // starts reading the named file
-    void func_002C48C0(int state); // runs the card state machine from this state
-    int func_002C51D0(int device); // the device's error result, or -10
+    void StartGetSaveDir(); // descriptive name
+    void RequestDeleteSlot(int slot); // descriptive name
+    void StartDeleteLookup(); // descriptive name
+    void StartFormat(); // descriptive name
+    int StartGetInfo(); // descriptive name
+    void StartDeleteIcon(); // descriptive name
+    void ClearDeviceInfo(); // descriptive name
+    void ClearDirEntry(); // descriptive name
+    void SetBadFile(int slot); // descriptive name
+    bool IsSystemError(int result); // descriptive name
+    void SelectDevice(int device); // descriptive name
+    void StartGetDir(); // descriptive name
+    void StartOpen(); // descriptive name
+    void StartClose(); // descriptive name
+    void StartSeek(); // descriptive name
+    void StartFlush(); // descriptive name
+    void StartRead(); // descriptive name
+    void StartWrite(); // descriptive name
+    void StartMakeDir(); // descriptive name
+    void StartDelete(); // descriptive name
+    void RequestGetDir(const char* dir); // descriptive name
+    void GetDirEntryName(int index, char* name); // descriptive name
+    void OpenFile(const char* path, int mode); // descriptive name
+    void CloseFile(); // descriptive name
+    void SeekFile(int unknown1, int unknown2); // descriptive name
+    void FlushFile(); // descriptive name
+    void ReadFile(char* data, int size); // descriptive name
+    void WriteFile(char* data, int size); // descriptive name
+    void MakeDir(const char* path, int size); // descriptive name
+    void DeleteFile(const char* path); // descriptive name
+    void DisableFullSlots(); // descriptive name
+    void StartFileSlotRead(const char* name, char* data, int size); // starts reading the named file
+    void SetState(int state); // runs the card state machine from this state
+    int GetResult(int device); // the device's error result, or -10
     int GetLastError(); // the current device's error result
     int GetState(); // July 17 name
     void UnMount(); // July 17 name; empty
     int GetUnknown0054(); // descriptive name: the last inline in the header, returns Unknown0054
-    int GetLastSyncResult(); // descriptive name: returns D_004A3940, the last sceMcSync result
-    void func_002C5278(); // clears the file list
-    int func_002C5320(int device);
-    bool func_002C53C8(int device); // the device's Changed flag
-    void func_002C53E0(int device, unsigned short* text); // the status line for a device
-    void func_002C54D0(int slot, char* name); // copies a slot's file name
+    int GetLastSyncResult(); // descriptive name: returns gLastMcSyncResult, the last sceMcSync result
+    void ClearFiles(); // clears the file list
+    int GetFreeSpace(int device); // descriptive name
+    bool CardChanged(int device); // the device's Changed flag
+    void GetStatus(int device, unsigned short* text); // the status line for a device
+    void GetFileSlotName(int slot, char* name); // copies a slot's file name
 
     /* 0x0004 */ int State;
     /* 0x0008 */ int Unknown0008;
@@ -249,12 +249,12 @@ inline bool cPS2MemCard::IsWrongDevice(int device)
 
 inline bool cPS2MemCard::CardChanged()
 {
-    return func_002C53C8(Device);
+    return CardChanged(Device); // descriptive name
 }
 
 inline void cPS2MemCard::GetStatus(unsigned short* text)
 {
-    func_002C53E0(Device, text);
+    GetStatus(Device, text); // descriptive name
 }
 
 inline int cPS2MemCard::GetMaxFiles()
@@ -279,7 +279,7 @@ inline bool cPS2MemCard::HasCustomDeviceName()
 
 inline int cPS2MemCard::GetLastError()
 {
-    return func_002C51D0(Device);
+    return GetResult(Device); // descriptive name
 }
 
 inline int cPS2MemCard::GetState()
@@ -298,7 +298,7 @@ inline int cPS2MemCard::GetUnknown0054()
 
 inline int cPS2MemCard::GetLastSyncResult()
 {
-    return D_004A3940;
+    return gLastMcSyncResult;
 }
 
 #endif /* UTIL_BXPS2MEMCARD_H */

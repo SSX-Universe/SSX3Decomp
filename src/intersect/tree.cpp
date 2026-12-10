@@ -15,7 +15,7 @@ void BXSORT_shell(int num, int* keys, int* values);
 #endif
 
 // The shell sort gaps sortKeys steps through.
-int D_0044AF98[] = {
+int kShellSortGaps[] = {
     1, 4, 13, 40, 121, 364, 1093,
     3280, 9841, 29524, 88573, 265720, 797161, 2147483647
 };
@@ -422,16 +422,16 @@ void SphereTree::checkTriCollision(const t4Vector& a, const t4Vector& b, const t
 
 INCLUDE_ASM("intersect/tree", BXSORT_shell__FiPiT1);
 #ifdef SKIP_ASM
-// Shell sort of the keys, largest first, carrying the values along. D_0044AF98 holds the gaps.
+// Shell sort of the keys, largest first, carrying the values along. kShellSortGaps holds the gaps.
 void BXSORT_shell(int num, int* keys, int* values)
 {
     int h = 1;
-    while (D_0044AF98[h] < num) {
+    while (kShellSortGaps[h] < num) {
         h++;
     }
     int gap;
     do {
-        gap = D_0044AF98[--h];
+        gap = kShellSortGaps[--h];
         for (int i = gap; i < num; i++) {
             int key = keys[i];
             int value = values[i];

@@ -37,9 +37,9 @@ static inline float minf(float a, float b)
 }
 #endif
 
-INCLUDE_ASM("visualfx/dynamicsprayfx", func_002DE398__15cDynamicSprayFXR8t4Vector);
+INCLUDE_ASM("visualfx/dynamicsprayfx", jitterPosition__15cDynamicSprayFXR8t4Vector);
 #ifdef SKIP_ASM
-void cDynamicSprayFX::func_002DE398(t4Vector& pos)
+void cDynamicSprayFX::jitterPosition(t4Vector& pos)
 {
     float spread = (1.0f - EA::Math::fAbs(Unknown12C)) * 55.0f;
     pos += Unknown50 * (Unknown12C * 55.0f + FXRand(-spread, spread));
@@ -646,7 +646,7 @@ cDynamicSprayFX::cDynamicSprayFX()
     Profiles[9].Unknown[3] = 0.0f;
     Unknown7C = new ("BoneIndicies", 0, 0) int[30];
     func_002E26B8();
-    func_002DF448();
+    setupEmitters();
     reset();
 }
 #endif
@@ -678,16 +678,16 @@ void cDynamicSprayFX::reset()
     if (Unknown124 != (ViewIndex >= 0)) {
         func_002E26B8();
     }
-    func_002E2550();
+    updateLOD();
 }
 #endif
 
-INCLUDE_ASM("visualfx/dynamicsprayfx", func_002DF448__15cDynamicSprayFX);
+INCLUDE_ASM("visualfx/dynamicsprayfx", setupEmitters__15cDynamicSprayFX);
 #ifdef SKIP_ASM
 // The float is read from the emitter at 0x58, which is tParticleEmitter::SeedX0 in the current layout;
 // what it is for this class is not known. The emitter address is built as offset + base: retail's addu has the
 // operands in that order, and only the integer form gives it (matching device).
-void cDynamicSprayFX::func_002DF448()
+void cDynamicSprayFX::setupEmitters()
 {
     int i = 0;
     do {
@@ -700,10 +700,10 @@ void cDynamicSprayFX::func_002DF448()
 }
 #endif
 
-INCLUDE_ASM("visualfx/dynamicsprayfx", func_002DF4D0__15cDynamicSprayFX);
+INCLUDE_ASM("visualfx/dynamicsprayfx", findBones__15cDynamicSprayFX);
 #ifdef SKIP_ASM
 // Looks up the 30 bones emitter 9 cycles through (func_002E2260) and marks them found (0x80).
-void cDynamicSprayFX::func_002DF4D0()
+void cDynamicSprayFX::findBones()
 {
     Unknown7C[0] = AnimModel->getBoneSkelIndex(0, "shinleft");
     Unknown7C[1] = AnimModel->getBoneSkelIndex(0, "footleft");
@@ -749,10 +749,10 @@ INCLUDE_ASM("visualfx/dynamicsprayfx", update__15cDynamicSprayFX);
 void cDynamicSprayFX::update()
 {
     if (Unknown60) {
-        func_002DF448();
+        setupEmitters();
     }
     if (!Unknown80) {
-        func_002DF4D0();
+        findBones();
     }
     Unknown12C = 0;
     if (PressMode) {
@@ -815,26 +815,26 @@ void cDynamicSprayFX::update()
     }
     Unknown74 = UnknownB8;
     if (Unknown128 != mRiderLOD) {
-        func_002E2550();
+        updateLOD();
     }
     const tARGB& colour = cRenderStateMan::m_state[getAIIndex()].m_colour;
     Unknown90 = t4Vector(colour.R, colour.G, colour.B, colour.A);
     Unknown90 *= 2.0f;
     Unknown90.w = 1.0f;
     if (Emitters[1].m_enabled) {
-        func_002E02B8();
+        updateChunkySpray();
     }
     if (Emitters[3].m_enabled) {
-        func_002DFE88();
+        updateRockSpray();
     }
     if (Emitters[0].m_enabled) {
-        func_002E0EE8();
+        updateSnowTrail();
     }
     if (Emitters[4].m_enabled) {
         func_002E1120();
     }
     if (Emitters[5].m_enabled) {
-        func_002E1598();
+        updateImpact();
     }
     if (Emitters[7].m_enabled) {
         func_002E1A80();
@@ -843,21 +843,21 @@ void cDynamicSprayFX::update()
         func_002E2260();
     }
     if (Emitters[8].m_enabled) {
-        func_002E1F70();
+        updateSnowBuildup();
     }
 }
 #endif
 
-INCLUDE_ASM("visualfx/dynamicsprayfx", func_002DFE88__15cDynamicSprayFX);
+INCLUDE_ASM("visualfx/dynamicsprayfx", updateRockSpray__15cDynamicSprayFX);
 #ifdef SKIP_ASM
 // Updates emitter 3: rock spray off the board's edge on surfaces that have it, more likely the harder the rider
 // brakes or carves and the faster they go.
-void cDynamicSprayFX::func_002DFE88()
+void cDynamicSprayFX::updateRockSpray()
 {
     cDynamicColourEmitter* emitter = &Emitters[3];
     if (UnknownB0 && FXRand(1.0f) < UnknownD0->RockSprayChance) {
         t4Vector position = UnknownA0 + Unknown30 * 15.0f;
-        func_002DE398(position);
+        jitterPosition(position);
         float facing = EA::Math::fAbs(DigDir * UnknownC0) * 1.5f;
         float across = facing < 1.0f ? facing : 1.0f;
         float brake = (EA::Math::fAbs(Brake.Value) - 0.2f) * 3.0f;
@@ -879,13 +879,13 @@ void cDynamicSprayFX::func_002DFE88()
 }
 #endif
 
-INCLUDE_ASM("visualfx/dynamicsprayfx", func_002E02B8__15cDynamicSprayFX);
+INCLUDE_ASM("visualfx/dynamicsprayfx", updateChunkySpray__15cDynamicSprayFX);
 #ifdef SKIP_ASM
 // Updates emitters 2 and 1: chunky spray. Just after a landing (0xE0 strength, while 0x114 is clear) both
 // burst from the landing position along its normal; otherwise, on surfaces with chunky spray, they throw chunks off
 // the board edge, more likely the harder the rider carves or brakes and the faster they go. Carving chunks follow
 // the board wake's velocity on surfaces that ask for it.
-void cDynamicSprayFX::func_002E02B8()
+void cDynamicSprayFX::updateChunkySpray()
 {
     int ids[2] = { 2, 1 };
     float chances[2] = { UnknownD0->SmallChunkySprayChanceScale, UnknownD0->LargeChunkySprayChanceScale };
@@ -939,7 +939,7 @@ void cDynamicSprayFX::func_002E02B8()
         for (int i = 0; i < 2; i++) {
             t4Vector position = UnknownA0;
             bool emit = false;
-            func_002DE398(position);
+            jitterPosition(position);
             int id = ids[i];
             if (FXRand(1.0f) < amount * chances[i]) {
                 emit = true;
@@ -975,15 +975,15 @@ void cDynamicSprayFX::func_002E02B8()
 }
 #endif
 
-INCLUDE_ASM("visualfx/dynamicsprayfx", func_002E0EE8__15cDynamicSprayFX);
+INCLUDE_ASM("visualfx/dynamicsprayfx", updateSnowTrail__15cDynamicSprayFX);
 #ifdef SKIP_ASM
-void cDynamicSprayFX::func_002E0EE8()
+void cDynamicSprayFX::updateSnowTrail()
 {
     cDynamicColourEmitter* emitter = Emitters;
     int attached = Unknown88C->UnknownA0;
     if (UnknownB0 && UnknownBC > kph2cps(8.0f) && UnknownD0->ParticleSnowTrailActive && !attached) {
         t4Vector position = UnknownA0 + Unknown30 * 15.0f;
-        func_002DE398(position);
+        jitterPosition(position);
         t4Vector velocity = getVelocity() * Profiles[0].Unknown[0] + GroundNormal * Profiles[0].Unknown[1] +
                             GroundNormal * Profiles[0].Unknown[2] * UnknownBC;
         emitter->update(&position, &velocity, &Unknown90, true, 1.0f / 60.0f);
@@ -1059,12 +1059,12 @@ void cDynamicSprayFX::func_002E1120()
 }
 #endif
 
-INCLUDE_ASM("visualfx/dynamicsprayfx", func_002E1598__15cDynamicSprayFX);
+INCLUDE_ASM("visualfx/dynamicsprayfx", updateImpact__15cDynamicSprayFX);
 #ifdef SKIP_ASM
 // Updates emitters 5 and 6: the impact burst after a landing (0xF0 position, 0x100 normal, 0xE0 strength) on a
 // surface with impacts. Emitter 5 takes the big ones on surfaces with large impacts and reports them to the
 // splash managers; emitter 6 the rest.
-void cDynamicSprayFX::func_002E1598()
+void cDynamicSprayFX::updateImpact()
 {
     const tSurfData* surf = UnknownD0;
     if (UnknownE0 > kph2cps(1.0f) && surf->ImpactActive) {
@@ -1191,9 +1191,9 @@ void cDynamicSprayFX::func_002E1A80()
 }
 #endif
 
-INCLUDE_ASM("visualfx/dynamicsprayfx", func_002E1F70__15cDynamicSprayFX);
+INCLUDE_ASM("visualfx/dynamicsprayfx", updateSnowBuildup__15cDynamicSprayFX);
 #ifdef SKIP_ASM
-void cDynamicSprayFX::func_002E1F70()
+void cDynamicSprayFX::updateSnowBuildup()
 {
     bool growing = false;
     cDynamicColourEmitter* emitter = &Emitters[8];
@@ -1220,7 +1220,7 @@ void cDynamicSprayFX::func_002E1F70()
         colour.w = alpha;
         t4Vector velocity = getVelocity() * Profiles[8].Unknown[0] + Unknown30 * Profiles[8].Unknown[1] +
                             Unknown30 * Profiles[8].Unknown[2] * UnknownBC;
-        func_002DE398(position);
+        jitterPosition(position);
         emitter->update(&position, &velocity, &colour, true, 1.0f / 60.0f);
     } else {
         emitter->update(&UnknownA0, 0, 0, false, 1.0f / 60.0f);
@@ -1299,10 +1299,10 @@ void cDynamicSprayFX::render()
 }
 #endif
 
-INCLUDE_ASM("visualfx/dynamicsprayfx", func_002E2550__15cDynamicSprayFX);
+INCLUDE_ASM("visualfx/dynamicsprayfx", updateLOD__15cDynamicSprayFX);
 #ifdef SKIP_ASM
 // Picks which of the ten emitters run for the rider's level of detail (cRider::mRiderLOD, copied to 0x128).
-void cDynamicSprayFX::func_002E2550()
+void cDynamicSprayFX::updateLOD()
 {
     int lod = mRiderLOD;
     bool nearOrNIS;

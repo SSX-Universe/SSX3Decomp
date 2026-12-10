@@ -82,7 +82,7 @@ INCLUDE_ASM("render/renderToggles", update__14cRenderToggles);
 #ifdef SKIP_ASM
 void cRenderToggles::update()
 {
-    D_004A5B80->SetAIUpdatesPerRender(m_AIUpdatesPerRender);
+    GrMan->SetAIUpdatesPerRender(m_AIUpdatesPerRender);
     if (m_ResetStats) {
         m_ResetStats = 0;
     }

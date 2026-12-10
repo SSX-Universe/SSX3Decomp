@@ -99,10 +99,10 @@ void cController::Update(float elapsed)
 {
     cBankManager* banks = cMusicSys::GetBankManager();
     banks->ASYNCSYS_Update();
-    cCrowdSys::func_002A6D18();
+    cCrowdSys::CROWD_Update();
     cMusicSys::GetBankManager()->BANKMONITOR_Update(elapsed);
     cMusicSys::func_002B4388();
-    cSpeechSys::func_002B0C78();
+    cSpeechSys::SPEECH_Update();
     cMusicSys::STREAM_Update();
 }
 #endif

@@ -215,7 +215,7 @@ int iSPCH_ChooseSamples(SentencePickInfo* q, VoxSentence* r, PhrasePickInfo* e, 
     int best = -1;
     int stride;
     int hasPost = Unk_hasMatchParmToPost(pat);
-    VOXBANKHDR* s = D_004A4824[e->id];
+    VOXBANKHDR* s = gVoxBanks[e->id];
 
     width = s->width;
     if (Unk_bankHasValidSamples(pat, s, data)) {
@@ -363,7 +363,7 @@ int iSPCH_TestMatchParms(SentencePickInfo* q, VoxSentence* r) {
                 q->entries[i].flag = 1;
                 p = (VoxPhrase*)((int*)r + list[i]);
                 cnt = p->count;
-                if (!iSPCH_GetSampleSizeData(D_004A4824[q->entries[i].id], q->buf[q->entries[i].sel], &span)) {
+                if (!iSPCH_GetSampleSizeData(gVoxBanks[q->entries[i].id], q->buf[q->entries[i].sel], &span)) {
                     ok = 0;
                     goto end;
                 }
@@ -568,13 +568,13 @@ static __inline__ int UnkQueue_percent(VoxSentence* r, SentencePickInfo* q) {
 
     for (i = 0; i < n; i++) {
         int v;
-        if (iSPCH_GetSampleSizeData(D_004A4824[q->entries[i].id], q->buf[q->entries[i].sel], &v)) {
+        if (iSPCH_GetSampleSizeData(gVoxBanks[q->entries[i].id], q->buf[q->entries[i].sel], &v)) {
             total += v;
         }
     }
     result = 0;
-    if (D_004A4838 != 0) {
-        result = total * 100 / D_004A4838;
+    if (gDataRate != 0) {
+        result = total * 100 / gDataRate;
     }
     return result;
 }
@@ -679,7 +679,7 @@ int iSPCH_SentenceMakeChoice(EventSpec* key, SentencePickInfo* q, VoxSentence* r
                 if (p->ids[j] != 0xFE || (p->idx[j] & 0x80)) {
                     continue;
                 }
-                if (iSPCH_GetSampleSizeData(D_004A4824[q->entries[i].id], q->buf[q->entries[i].sel], &span)) {
+                if (iSPCH_GetSampleSizeData(gVoxBanks[q->entries[i].id], q->buf[q->entries[i].sel], &span)) {
                     map[p->idx[j]] = span.ids[j];
                 }
             }
@@ -707,7 +707,7 @@ typedef struct {
     int keyVal;  /* 0x18: iSPCH_GetDatID's */
 } UnkPlayInfo;
 
-extern int D_004A4830; /* gp+0x1740 */
+extern int gClearCycle; /* gp+0x1740 */
 
 int iSPCH_GetDatID(EventSpec* key, int* out);
 int iSPCH_FindEventChannel(EventSpec* key, int* value);
@@ -730,11 +730,11 @@ int iSPCH_MakeSampleRequests(VoxSentence* r, EventSpec* key, int first) {
         {
             UnkStateEntry* e = &STATE.entries[i + first];
             int id = e->a;
-            VOXBANKHDR* slot = (VOXBANKHDR*)D_004A4824[id];
+            VOXBANKHDR* slot = (VOXBANKHDR*)gVoxBanks[id];
             int sub = (unsigned short)e->c;
             UnkSpan span;
 
-            if ((slot->flags & 0x80) && D_004A4830 != 0) {
+            if ((slot->flags & 0x80) && gClearCycle != 0) {
                 int byte = sub / 8 + 1;
                 SLOT_DATA(slot)[byte] &= ~(1 << (sub - (sub / 8) * 8));
             }
@@ -760,8 +760,8 @@ int iSPCH_MakeSampleRequests(VoxSentence* r, EventSpec* key, int first) {
     }
     {
         int result = 0;
-        if (D_004A4838 != 0) {
-            result = total * 100 / D_004A4838;
+        if (gDataRate != 0) {
+            result = total * 100 / gDataRate;
         }
         return result;
     }
@@ -860,7 +860,7 @@ static __inline__ void Unk_constantRuleSet(EventSpec* key, void* table, VoxSente
             }
             r = iSPCH_GetRuleID(table, c);
             v = (unsigned short)STATE.entries[i + first].c;
-            if (iSPCH_GetSampleSizeData(D_004A4824[STATE.entries[i + first].a], v, &span)) {
+            if (iSPCH_GetSampleSizeData(gVoxBanks[STATE.entries[i + first].a], v, &span)) {
                 bits = 1 << span.ids[j];
                 ((void (*)(EventSpec*, int, int, int))D_0044FF90[2])(key, r, (int)bits, keyVal);
             }
@@ -892,11 +892,11 @@ int iSPCH_PlayChosen(int a) {
             iSPCH_MakeSampleRequests((VoxSentence*)STATE.records[i].w4, &key, total);
             total += ((VoxSentence*)STATE.records[i].w4)->b4 >> 2;
             if (i == 0) {
-                if (key.id == D_00450660[a].id) {
-                    D_00450660[a].value++;
+                if (key.id == gVoxInGame[a].id) {
+                    gVoxInGame[a].value++;
                 } else {
-                    *(EventSpec*)&D_00450660[a] = key;
-                    D_00450660[a].value = 1;
+                    *(EventSpec*)&gVoxInGame[a] = key;
+                    gVoxInGame[a].value = 1;
                 }
             }
         }
@@ -972,7 +972,7 @@ static __inline__ char* Unk_context(UnkEventRec* rec) {
     return p;
 }
 
-extern int D_004506A0[];
+extern int gFilterSetting[];
 
 unsigned short* iSPCH_FindEvent(EventSpec* key);
 int iSPCH_FindEventChannel(EventSpec* key, int* channel);
@@ -988,9 +988,9 @@ void iSPCH_SaveChosenSentence();
 static __inline__ int Unk_repeatEvent(UnkEventRec* rec, int channel) {
     int result = 1;
 
-    if (rec->id == D_00450660[channel].id) {
+    if (rec->id == gVoxInGame[channel].id) {
         int need = rec->need;
-        if (need > 0 && D_00450660[channel].value >= need) {
+        if (need > 0 && gVoxInGame[channel].value >= need) {
             result = 0;
         }
     }
@@ -1033,7 +1033,7 @@ int iSPCH_ChooseSentence(int* data) {
     if (!Unk_repeatEvent(rec, channel)) {
         goto end;
     }
-    mode = D_004506A0[channel];
+    mode = gFilterSetting[channel];
     if (!(rec->flags & 1) && mode == 1) {
         mode = 0;
     }
@@ -1142,7 +1142,7 @@ INCLUDE_ASM("lib/spch/spchpick", SPCH_SetPreLoadTicks);
 #ifdef SKIP_ASM
 
 void SPCH_SetPreLoadTicks(int a) {
-    D_004A483C = a;
+    gPreLoadTicks = a;
 }
 #endif
 
@@ -1170,7 +1170,7 @@ int iSPCH_OneChosen(int a) {
 INCLUDE_ASM("lib/spch/spchpick", iSPCH_ChooseSingleSentence);
 #ifdef SKIP_ASM
 
-/* D_0045006C is D_0044FFF8.voices[0].data: one 0x60-byte voice per index. */
+/* D_0045006C is gVoxEvents.voices[0].data: one 0x60-byte voice per index. */
 typedef struct {
     int words[24];
 } UnkVoiceData;
@@ -1404,8 +1404,8 @@ INCLUDE_ASM("lib/spch/spchpick", iSPCH_ConvertTime);
 int iSPCH_ConvertTime(int a) {
     int result = 0;
 
-    if (D_004A4838 != 0) {
-        result = a * 100 / D_004A4838;
+    if (gDataRate != 0) {
+        result = a * 100 / gDataRate;
     }
     return result;
 }
@@ -1424,13 +1424,13 @@ int iSPCH_SentenceLength(VoxSentence* r, SentencePickInfo* q) {
 
     for (i = 0; i < n; i++) {
         int v;
-        if (iSPCH_GetSampleSizeData(D_004A4824[q->entries[i].id], q->buf[q->entries[i].sel], &v)) {
+        if (iSPCH_GetSampleSizeData(gVoxBanks[q->entries[i].id], q->buf[q->entries[i].sel], &v)) {
             total += v;
         }
     }
     result = 0;
-    if (D_004A4838 != 0) {
-        result = total * 100 / D_004A4838;
+    if (gDataRate != 0) {
+        result = total * 100 / gDataRate;
     }
     return result;
 }
@@ -1448,9 +1448,9 @@ typedef struct {
 int iSPCH_RepeatEvent(UnkRequest* req, int index) {
     int result = 1;
 
-    if (req->id == D_00450660[index].id) {
+    if (req->id == gVoxInGame[index].id) {
         int need = req->need;
-        if (need > 0 && D_00450660[index].value >= need) {
+        if (need > 0 && gVoxInGame[index].value >= need) {
             result = 0;
         }
     }
@@ -1612,7 +1612,7 @@ void iSPCH_PostGlobalMatchParms(EventSpec* key, SentencePickInfo* q, VoxSentence
             int j;
             for (j = 0; j < pat->count; j++) {
                 if (pat->ids[j] == 0xFE && !(pat->idx[j] & 0x80)) {
-                    if (iSPCH_GetSampleSizeData(D_004A4824[q->entries[i].id], q->buf[q->entries[i].sel], &span)) {
+                    if (iSPCH_GetSampleSizeData(gVoxBanks[q->entries[i].id], q->buf[q->entries[i].sel], &span)) {
                         map[pat->idx[j]] = span.ids[j];
                     }
                 }
@@ -1655,7 +1655,7 @@ void iSPCH_ConstantRuleSet(int a, void* table, VoxSentence* rec, int first) {
             }
             r = iSPCH_GetRuleID(table, c);
             v = (unsigned short)STATE.entries[i + first].c;
-            if (iSPCH_GetSampleSizeData(D_004A4824[STATE.entries[i + first].a], v, &span)) {
+            if (iSPCH_GetSampleSizeData(gVoxBanks[STATE.entries[i + first].a], v, &span)) {
                 /* The callback takes an int; the shift goes through a long first (dsll32/dsra32). */
                 bits = 1 << span.ids[j];
                 ((void (*)(int, int, int, int))D_0044FF90[2])(a, r, (int)bits, key);

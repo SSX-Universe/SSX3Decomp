@@ -4,7 +4,7 @@
 #include "common.h"
 
 // A reader for the sound .INF files (PSP name; CROWD.INF, the speech and mix files). The size is only an
-// upper bound from cCrowdSys::func_002A6D78's frame.
+// upper bound from cCrowdSys::CROWD_Init's frame.
 class FileParser {
 public:
     FileParser(const char* name, int memFlags); // loads the whole file

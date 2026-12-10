@@ -8,8 +8,8 @@
 #include "eamath.h"
 
 // The two balance-rate graphs checkForWipeout blends (unnamed; small data in ai/ai, see docs/unnamed_symbols.md).
-extern const t2Vector* D_004A1114;
-extern const t2Vector* D_004A111C;
+extern const t2Vector* kBPEasyBalanceRate;
+extern const t2Vector* kBPHardBalanceRate;
 
 INCLUDE_ASM("ai/control/boardpresscontrol", gainFocus__18cBoardPressControl13eControlState);
 #ifdef SKIP_ASM
@@ -478,8 +478,8 @@ bool cBoardPressControl::checkForWipeout(const tBoardPressCmd& cmd)
     if ((press <= 0.5f && BoardPressBal.Value > 0.5f) || (press >= 0.5f && BoardPressBal.Value < 0.5f)) {
         rate = 1.0f;
     } else {
-        float low = cfmGraphEval(D_004A1114, BoardPressBal.Value);
-        float high = cfmGraphEval(D_004A111C, BoardPressBal.Value);
+        float low = cfmGraphEval(kBPEasyBalanceRate, BoardPressBal.Value);
+        float high = cfmGraphEval(kBPHardBalanceRate, BoardPressBal.Value);
         float t = BalanceSec * 0.2000089586f <? 1.0f;
         rate = low * (1.0f - t) + high * t;
         if (BoardPressBal.Value > 0.8f) {

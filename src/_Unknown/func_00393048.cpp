@@ -74,7 +74,7 @@ struct tUnknownSharedRecord {
     tUnknownSharedRecord() {}
     char Unknown00[0x30];
 };
-tUnknownSharedRecord D_00504560[8];
+tUnknownSharedRecord gTubeRecords[8];
 
 // A 32-bit colour: an 8-bit field, then 24 bits, all set (no source name).
 struct tUnknownColour32 {
@@ -88,25 +88,25 @@ struct tUnknownColour32 {
         unsigned int Word;
     };
 };
-tUnknownColour32 D_004A5A18;
+tUnknownColour32 kOpaqueWhite32;
 
 tARGB cSplashToggles::m_DropTintMin(0.6f, 0.8f, 0.85f, 1.0f);
 tARGB cSplashToggles::m_DropTintMax(0.8f, 0.8f, 0.85f, 1.0f);
 tARGB cSplashToggles::m_CrystalTintMin(0.6f, 0.8f, 0.85f, 1.0f);
 tARGB cSplashToggles::m_CrystalTintMax(0.8f, 0.8f, 0.85f, 1.0f);
 tARGB cDepthFog::m_Colour(1.0f, 0.462f, 0.568f, 0.741f);
-t4Vector D_00504730[3];
+t4Vector gLightSetup[3];
 
 // The screen-to-texture projection (x and y halved, y flipped, then moved to the middle).
-t4Matrix D_00504760(0.5f, 0.0f, 0.0f, 0.5f, 0.0f, -0.5f, 0.0f, 0.5f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 1.0f);
+t4Matrix gModelViewMatrix(0.5f, 0.0f, 0.0f, 0.5f, 0.0f, -0.5f, 0.0f, 0.5f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 1.0f);
 // An axis swap.
-t4Matrix D_005047A0(0.0f, -1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f);
-cRandom D_005047E0;
+t4Matrix kAxisSwapMatrix(0.0f, -1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f);
+cRandom gRenderRandom;
 
 cIrradianceDataBase cIrradianceDataBase::TheDataBase;
 const t4Vector cIrradiance::kv4White(1.0f, 1.0f, 1.0f, 1.0f);
 tARGB D_00504820(tRGB(1.0f, 1.0f, 1.0f));
-tARGB D_00504830 = cfm_sav::Render_Irradiance_kAmbientModulate;
+tARGB kAmbientModulate = cfm_sav::Render_Irradiance_kAmbientModulate;
 
 // The VU1 microprograms the bezier patches run, per level of detail (render/ps2bezierman's
 // kBezierVUProgramsByLevel): each entry is a program's VU address in doublewords.
@@ -134,26 +134,26 @@ extern char D_C48[];
 extern char D_CF0[];
 // A VU program address in doublewords (MSCAL's operand).
 #define VU_PROGRAM(program) (reinterpret_cast<int>(program) >> 3)
-long D_00504840[12] = {VU_PROGRAM(D_610), VU_PROGRAM(D_610), VU_PROGRAM(D_6B8), VU_PROGRAM(D_790),
+long kBezierVUProgramsLevel0[12] = {VU_PROGRAM(D_610), VU_PROGRAM(D_610), VU_PROGRAM(D_6B8), VU_PROGRAM(D_790),
                        VU_PROGRAM(D_868), VU_PROGRAM(D_8A0), VU_PROGRAM(D_8D8), VU_PROGRAM(D_910),
                        VU_PROGRAM(D_948), VU_PROGRAM(D_980), VU_PROGRAM(D_948), VU_PROGRAM(D_980)};
-long D_005048A0[12] = {VU_PROGRAM(D_648), VU_PROGRAM(D_648), VU_PROGRAM(D_700), VU_PROGRAM(D_7D8),
+long kBezierVUProgramsLevel1[12] = {VU_PROGRAM(D_648), VU_PROGRAM(D_648), VU_PROGRAM(D_700), VU_PROGRAM(D_7D8),
                        VU_PROGRAM(D_868), VU_PROGRAM(D_8A0), VU_PROGRAM(D_8D8), VU_PROGRAM(D_910),
                        VU_PROGRAM(D_948), VU_PROGRAM(D_980), VU_PROGRAM(D_948), VU_PROGRAM(D_980)};
-long D_00504900[12] = {VU_PROGRAM(D_680), VU_PROGRAM(D_680), VU_PROGRAM(D_748), VU_PROGRAM(D_820),
+long kBezierVUProgramsLevel2[12] = {VU_PROGRAM(D_680), VU_PROGRAM(D_680), VU_PROGRAM(D_748), VU_PROGRAM(D_820),
                        VU_PROGRAM(D_868), VU_PROGRAM(D_8A0), VU_PROGRAM(D_8D8), VU_PROGRAM(D_910),
                        VU_PROGRAM(D_948), VU_PROGRAM(D_980), VU_PROGRAM(D_948), VU_PROGRAM(D_980)};
-long D_00504960[12] = {VU_PROGRAM(D_930), VU_PROGRAM(D_930), VU_PROGRAM(D_9A0), VU_PROGRAM(D_A38),
+long kBezierVUProgramsLevel3[12] = {VU_PROGRAM(D_930), VU_PROGRAM(D_930), VU_PROGRAM(D_9A0), VU_PROGRAM(D_A38),
                        VU_PROGRAM(D_B00), VU_PROGRAM(D_B68), VU_PROGRAM(D_C48), VU_PROGRAM(D_C48),
                        VU_PROGRAM(D_CF0), VU_PROGRAM(D_CF0), VU_PROGRAM(D_CF0), VU_PROGRAM(D_CF0)};
-t4Matrix D_005049C0(0.5f, 0.0f, 0.0f, 0.5f, 0.0f, -0.5f, 0.0f, 0.5f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 1.0f);
+t4Matrix gPatchBaseMatrix(0.5f, 0.0f, 0.0f, 0.5f, 0.0f, -0.5f, 0.0f, 0.5f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 1.0f);
 t4Vector D_00504A00[5][5];
 t4Vector D_00504B90[8][8];
 t4Matrix cPlants::m_meshDeformationMatrixList[8];
 
-tUnknownScratchpadRing D_00504F80;
+tUnknownScratchpadRing gScratchpadRing;
 
-tUnknownVu0Patch D_004A5A20;
+tUnknownVu0Patch gVu0Patch;
 
 tARGB cSnowfallToggles::m_SnowFlakeColour(1.0f, 1.0f, 1.0f, 1.0f);
 tARGB cSnowfallToggles::m_SnowFluffColour(0.06f, 1.0f, 1.0f, 1.0f);

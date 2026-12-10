@@ -37,12 +37,12 @@ public:
 // Updates and renders the AI visual effects. Size 0x14.
 class cAIVisualEffectsObjNode : public cObjNode {
 public:
-    cAIVisualEffectsObjNode() : cObjNode(6) { AIVisualEffectsMan = cAIVisualEffectsMan::construct(); }
+    cAIVisualEffectsObjNode() : cObjNode(6) { aivisualEffectsMan = cAIVisualEffectsMan::construct(); }
     ~cAIVisualEffectsObjNode();
     void update();
     void render();
 
-    /* 0x10 */ cAIVisualEffectsMan* AIVisualEffectsMan;
+    /* 0x10 */ cAIVisualEffectsMan* aivisualEffectsMan;
 };
 
 
@@ -66,17 +66,17 @@ inline void cVisualEffectsObjNode::render()
 
 inline cAIVisualEffectsObjNode::~cAIVisualEffectsObjNode()
 {
-    delete AIVisualEffectsMan;
+    delete aivisualEffectsMan;
 }
 
 inline void cAIVisualEffectsObjNode::update()
 {
-    AIVisualEffectsMan->update();
+    aivisualEffectsMan->update(); // descriptive name
 }
 
 inline void cAIVisualEffectsObjNode::render()
 {
-    AIVisualEffectsMan->render();
+    aivisualEffectsMan->render(); // descriptive name
 }
 
 inline cSSXStatsObjNode::~cSSXStatsObjNode()

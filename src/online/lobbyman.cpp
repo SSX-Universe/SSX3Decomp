@@ -31,7 +31,7 @@
 // Data of this unit returned by address (unnamed; see docs/unnamed_symbols.md).
 extern unsigned int gLobbyServerAddress; // the lobby server's address when it is given directly (unnamed)
 extern int D_004A3180; // added to 4 for the CHAN field of a rank list request (unnamed)
-extern float D_004A5154; // unnamed; set to 21 when a "lockChal" goes out
+extern float gChallengeLockTimer; // unnamed; set to 21 when a "lockChal" goes out
 extern float kLobbyTimeoutBroadband; // 60: the connection timeout on broadband (unnamed)
 extern float kLobbyTimeoutDefault; // 180: the timeout otherwise (unnamed)
 extern float kNetworkLatency; // 1/60: the race latency (unnamed)
@@ -687,8 +687,8 @@ void LobbyMan::update()
             } else if (state == 0x16) {
             } else if (state == 0x17) {
                 float timeout = mRequestTimeout;
-                if (timeout < D_004A5154 - 1.0f) {
-                    D_004A5154 = timeout;
+                if (timeout < gChallengeLockTimer - 1.0f) {
+                    gChallengeLockTimer = timeout;
                 }
                 int expired = timeout < 0.0f;
                 if (expired) {
@@ -700,8 +700,8 @@ void LobbyMan::update()
                 }
             } else if (state == 0x18) {
                 float timeout = mRequestTimeout;
-                if (timeout < D_004A5154 - 1.0f) {
-                    D_004A5154 = timeout;
+                if (timeout < gChallengeLockTimer - 1.0f) {
+                    gChallengeLockTimer = timeout;
                 }
                 int expired = timeout < 0.0f;
                 if (expired) {
@@ -1040,9 +1040,9 @@ void LobbyMan::authenticate()
     }
     hwMask |= 0x800;
     int i = 0;
-    cVoipMan* voip = D_004A33F4;
+    cVoipMan* voip = VoipMan;
     for (; i < 8; i++) {
-        if (D_004A33F0->mKeyboards[i].Flags & 1) {
+        if (gpUsbKeyboard->mKeyboards[i].Flags & 1) {
             hwFlag |= 0x800;
             break;
         }
@@ -2007,7 +2007,7 @@ void LobbyMan::onchallengestatus(LobbyApiMsgT* msg)
         if (Unknown00 == 0x15) {
             Unknown00 = 0x18;
             mRequestTimeout = 20.0f;
-            D_004A5154 = 20.0f;
+            gChallengeLockTimer = 20.0f;
         }
     }
 }
@@ -2093,7 +2093,7 @@ void LobbyMan::lockChallenge(const char* player, int state)
     Unknown00 = state;
     mEvents.push_back(new ("NetEvent", 0x20000000, 0) online::Event(type));
     mRequestTimeout = 20.0f;
-    D_004A5154 = 21.0f;
+    gChallengeLockTimer = 21.0f;
 }
 #endif
 
@@ -3574,8 +3574,8 @@ void openRaceConnection(void* object, int address, bool isHost, int controllerId
     sprintf(host, "%d.%d.%d.%d", ip >> 24, (ip >> 16) & 0xFF, (ip >> 8) & 0xFF, ip & 0xFF);
     self->Unknown04 = cCommSystem::mCommSystem->openDSockChannel(host, cBENetworkInterface::networkOpt.iPort, isHost);
     if (static_cast<cBEOptionInterface*>(cBE::getBE()->getInterface(kInt_Option))->getUseVOIP()) {
-        voipStart(D_004A33F4, ip);
-        func_00266E30(D_004A33F4);
+        voipStart(VoipMan, ip);
+        func_00266E30(VoipMan);
     }
     self->Unknown10 = kRaceConnectTimeout;
     self->Unknown0 = 1;
@@ -3591,8 +3591,8 @@ void closeRaceConnection(void* object, int reason)
     cGameConnMan* self = static_cast<cGameConnMan*>(object);
     if (self->Unknown0 != 0 && cCommSystem::mCommSystem->isChannelOpen(self->Unknown04) != 0) {
         cCommSystem::mCommSystem->closeChannel(self->Unknown04);
-        func_00266E88(D_004A33F4);
-        voipStop(D_004A33F4);
+        func_00266E88(VoipMan);
+        voipStop(VoipMan);
     }
     if (cSetupMan::mSetupMan != 0) {
         cSetupMan::destroy();

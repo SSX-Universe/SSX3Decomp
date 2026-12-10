@@ -40,8 +40,8 @@ char D_004A3408[] = "AIPaths";
 // block D_00481478 ("data\missions", "%s%s\%s_%08x.pb" and "|%s\playback.big").
 extern char D_00481478[];
 const char* kPlaybackPath = D_00481478 + 0xA0;
-const char* D_004A3414 = D_00481478 + 0xB0;
-const char* D_004A3418 = D_00481478 + 0xC0;
+const char* kpPlaybackFileFormat = D_00481478 + 0xB0;
+const char* kpPlaybackBigFile = D_00481478 + 0xC0;
 
 INCLUDE_ASM("path/pathsys", getProximity__C5cPathRC8t4Vector);
 #ifdef SKIP_ASM

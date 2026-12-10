@@ -309,7 +309,7 @@ bool cUIMenu::onInput(const cUIInput* input)
     }
 
     cUISoundInterface* engineSound = getEngine()->mpSound;
-    cUISoundInterface* soundInterface = &D_004A5A58;
+    cUISoundInterface* soundInterface = &gUISoundNull;
     if (engineSound) {
         soundInterface = engineSound;
     }

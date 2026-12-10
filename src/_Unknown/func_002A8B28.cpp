@@ -16,10 +16,10 @@ struct tUnknownEchoMonitor {
 // monitor sequence again at its volume through the crowd system.
 int cCrowdSys::func_002A8B28(tUnknownEchoMonitor* obj)
 {
-    gpCrowdSys->func_002A8450(obj->Unknown1C, obj->Unknown20);
+    gpCrowdSys->MIDI_Open(obj->Unknown1C, obj->Unknown20);
     gpCrowdSys->OPTS_VolControl(obj->Unknown18);
     gpCrowdSys->OPTS_Vol(obj->Unknown24);
-    gpCrowdSys->func_002A86B8();
+    gpCrowdSys->MIDI_Play();
     return 1;
 }
 #endif

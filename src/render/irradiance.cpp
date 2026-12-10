@@ -272,7 +272,7 @@ void cIrradiance::func_00389CB8(const t4Vector* pos, float scale)
     lobe.Data[7][3] = 0.20466559f;
     lobe.Data[8][3] = 0.0f;
     lobe.Data[9][3] = 0.0f;
-    t4Matrix view = D_004A5B80->GetView();
+    t4Matrix view = GrMan->GetView();
     t4Vector eye = -view.getOffset();
     view.transpose();
     eye = view * eye;

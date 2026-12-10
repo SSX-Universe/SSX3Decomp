@@ -397,7 +397,7 @@ public:
     int func_0025F248(int player); // unnamed
     int getUserCount();  // unnamed; the number of players shown in the room's list
     // Unnamed; the name of the shown player at index. When flag is given it gets one of the player's flag bits.
-    const char* getUserName(int index, int* flag); // descriptive name
+    const char* getUserName(int index, int* flag);
     void findPlayer(const char* name); // unnamed; asks for a player's details ('user'); event 0x10E for our own name
     void resetAccount(); // unnamed
     // Unnamed requests the account screens send.

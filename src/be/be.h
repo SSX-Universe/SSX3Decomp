@@ -74,7 +74,7 @@ public:
 };
 
 // Set before loading the back end data stored at the start of a replay file (see docs/unnamed_symbols.md).
-extern bool D_004A19B8;
+extern bool gResetProfilesOnGainFocus;
 
 // The back end (career, unlocks, stats). Only the methods decompiled so far are declared.
 class cBE {

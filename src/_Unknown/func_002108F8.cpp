@@ -22,9 +22,9 @@ struct tUnknown2108F8Entry {
 };
 
 extern tUnknown2108F8Entry D_004C8BC8[6];
-extern int D_004A2760;
+extern int gRadarRidersReset;
 
-// Resets six 0x18-byte entries (first word 1, the rest 0) and sets the flag D_004A2760 (devvy: the radar's
+// Resets six 0x18-byte entries (first word 1, the rest 0) and sets the flag gRadarRidersReset (devvy: the radar's
 // riders-reset flag).
 void func_002108F8()
 {
@@ -32,6 +32,6 @@ void func_002108F8()
     for (i = 0; i < 6; i++) {
         D_004C8BC8[i].Reset();
     }
-    D_004A2760 = 1;
+    gRadarRidersReset = 1;
 }
 #endif

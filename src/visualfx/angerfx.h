@@ -24,10 +24,10 @@ struct tUnknownAngerStreamer {
 
 // Colours by aggression level (4 or more, 3, 2, below) and the pulse tables of cAngerFX::update, which are
 // indexed by its three counters (41, 31 and 24 entries each, one table per glow). Unnamed data.
-extern tARGB D_004D5B30;
-extern tARGB D_004D5B40;
-extern tARGB D_004D5B50;
-extern tARGB D_004D5B60;
+extern tARGB gAngerColour1;
+extern tARGB gAngerColour2;
+extern tARGB gAngerColour3;
+extern tARGB gAngerColour4;
 extern float D_00488EA0[41];
 extern float D_00488F48[41];
 extern float D_00488FF0[31];

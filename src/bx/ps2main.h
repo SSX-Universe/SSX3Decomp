@@ -30,7 +30,7 @@ struct tUnknownIopLoader {
     void func_00319930();
 };
 // The loader systemInit and initOnline use (unnamed gp data).
-extern tUnknownIopLoader* D_004A3E94;
+extern tUnknownIopLoader* gpIopLoader;
 
 // Save area for the VU0 registers (placeholder name). Size 0x210.
 struct tUnknownVu0State {
@@ -77,11 +77,11 @@ public:
     virtual void signalHalt();
     void waitHalt();
     // The interrupt handler's callback; signals the timer thread.
-    static void func_0031ABD0();
+    static void timerTick(); // descriptive name
     // The timer thread (PSP name).
     static void _timerFunction(void* arg);
     // The load thread.
-    static void func_0031AC60(void* arg);
+    static void loadThread(void* arg); // descriptive name
 
     /* 0x0000C */ int HaltSema;
     /* 0x00010 */ int MainThreadId;

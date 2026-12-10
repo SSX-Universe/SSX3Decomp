@@ -7,7 +7,7 @@
 #include "object/particlenode.h"
 #include "util/surfprop.h"
 
-// One spray emitter's profile: a tParticleData and 0x10 more bytes (stride 0xE8 in the ctor and func_002DF448).
+// One spray emitter's profile: a tParticleData and 0x10 more bytes (stride 0xE8 in the ctor and setupEmitters).
 struct tUnknownSprayProfile {
     /* 0x00 */ tParticleData Data;
     /* 0xD8 */ float Unknown[4]; // [0..2] scale the rider velocity / ground normal in the emitter updates
@@ -29,23 +29,23 @@ public:
     // Unnamed: takes a landing (see docs/unnamed_symbols.md).
     void func_002E23E0(const t4Vector& pos, const t4Vector& normal, int surface, float speed, int unknown);
     // Unnamed: sets up each emitter from its particle data (see docs/unnamed_symbols.md).
-    void func_002DF448();
+    void setupEmitters(); // descriptive name
     // Unnamed: set from the rider's view index (see docs/unnamed_symbols.md).
     void func_002E26B8();
     // Unnamed: sets 0x18 to 1, clears 0x20 and picks 0x24 at random (see docs/unnamed_symbols.md).
     void func_002E10B8();
     // Unnamed: nudges pos by two random offsets along 0x50 and 0x40 (see docs/unnamed_symbols.md).
-    void func_002DE398(t4Vector& pos);
-    void func_002E2550();
+    void jitterPosition(t4Vector& pos); // descriptive name
+    void updateLOD(); // descriptive name
     void func_002E2260(); // updates emitter 9 from the hip skeleton position
-    void func_002E0EE8();
-    void func_002E1F70(); // updates emitter 8
+    void updateSnowTrail(); // descriptive name
+    void updateSnowBuildup(); // updates emitter 8
     void func_002E1120(); // updates emitter 4
-    void func_002E1598(); // updates emitters 5 and 6 (landing impacts)
+    void updateImpact(); // updates emitters 5 and 6 (landing impacts)
     void func_002E1A80(); // updates emitter 7 (cloudy spray)
-    void func_002DF4D0(); // looks up the skeleton indices
-    void func_002DFE88(); // updates emitter 3
-    void func_002E02B8(); // updates emitters 2 and 1 (chunky spray)
+    void findBones(); // looks up the skeleton indices
+    void updateRockSpray(); // updates emitter 3
+    void updateChunkySpray(); // updates emitters 2 and 1 (chunky spray)
     /* 0x04 */ float Unknown04;
     /* 0x08 */ float Unknown08;
     /* 0x0C */ int Unknown0C;

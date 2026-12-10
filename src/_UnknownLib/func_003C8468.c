@@ -29,7 +29,7 @@ typedef struct {
     tUnknownVoice* Unknown1DC;
 } tUnknown00515B40;
 
-extern tUnknown00515B40 D_00515B40;
+extern tUnknown00515B40 sndmix;
 
 void SNDMEMI_free__FPv(void* memory);
 
@@ -37,14 +37,14 @@ void SNDMEMI_free__FPv(void* memory);
 // and marks the voice unused.
 void func_003C8468(int index)
 {
-    tUnknownVoice* voice = &D_00515B40.Unknown1DC[index];
+    tUnknownVoice* voice = &sndmix.Unknown1DC[index];
     tUnknownNode* node;
     int i;
     for (i = 0; i < 1; i++) {
-        D_00515B40.Unknown100[i] += voice->Unknown34[i] * voice->Unknown3C;
+        sndmix.Unknown100[i] += voice->Unknown34[i] * voice->Unknown3C;
     }
-    for (i = 0; i < D_00515B40.Unknown005; i++) {
-        D_00515B40.UnknownE8[i] += voice->Unknown04[i] * voice->Unknown3C;
+    for (i = 0; i < sndmix.Unknown005; i++) {
+        sndmix.UnknownE8[i] += voice->Unknown04[i] * voice->Unknown3C;
     }
     do {
         if (voice->Unknown40->Unknown04 != 0) {

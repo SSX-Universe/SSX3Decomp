@@ -26,7 +26,7 @@ typedef struct {
     tUnknownVoice* Unknown1DC; // the mixer's voices
 } tUnknown00515B40;
 
-extern tUnknown00515B40 D_00515B40;
+extern tUnknown00515B40 sndmix;
 extern unsigned char D_0050AA62; // in sndgs
 void* SNDMEMI_allocz__Fi(int size);
 void func_003CBB28(tUnknownVoiceBus* bus, int unknown1, int unknown2);
@@ -40,11 +40,11 @@ void MIX_setpitch(int voice, int pitch)
     if (pitch > 0x20000) {
         pitch = 0x20000;
     }
-    item = D_00515B40.Unknown1DC + voice;
+    item = sndmix.Unknown1DC + voice;
     if (item->Unknown50 == 0) {
         int flag;
         item->Unknown50 = SNDMEMI_allocz__Fi(0x38);
-        flag = D_00515B40.UnknownE >= 0x32;
+        flag = sndmix.UnknownE >= 0x32;
         item->Unknown50->Unknown04 = 0;
         item->Unknown50->Unknown18 = 0xA0;
         item->Unknown50->Unknown1A = 0;

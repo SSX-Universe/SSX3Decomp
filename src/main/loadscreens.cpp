@@ -57,7 +57,7 @@ char D_004A2B28[] = "viggo";
 char D_004A2B30[] = "_flat";
 #endif
 const char* D_004A2B38 = D_004A2B30;
-const char* D_004A2B3C = D_0047BA00 + 0x18;
+const char* kpLoadScreenTexSuffix = D_0047BA00 + 0x18;
 #ifndef SKIP_ASM
 // This unit's .sdata string literals, for its functions linked from asm.
 char D_004A2B40[] = "ARA1";
@@ -545,7 +545,7 @@ bool cStartScreen::render()
 // Set to show the leaving-the-lodge loading screen next (cleared once shown), and a second flag cleared with the
 // world circuit one (small data; unnamed).
 extern int gInLodge;
-extern int D_004A19DC;
+extern int gWorldCircuitFromFE;
 
 INCLUDE_ASM("main/loadscreens", load__15cGameLoadScreen);
 #ifdef SKIP_ASM
@@ -577,7 +577,7 @@ void cGameLoadScreen::load()
         }
         if (worldCircuit) {
             state = new ("cGameLoadStateConquer", 0, 0) cGameLoadStateConquer(mpUI);
-            D_004A19DC = 0;
+            gWorldCircuitFromFE = 0;
         } else {
             cGameLoadState* loadState = new ("cGameLoadState", 0, 0) cGameLoadState(mpUI);
             state = loadState;
@@ -593,7 +593,7 @@ INCLUDE_ASM("main/loadscreens", loadTexture__15cGameLoadScreeni);
 #ifdef SKIP_ASM
 extern const char* kLoadScreenCharacterPictureNames[10]; // character picture names, by character ID
 extern const char* kLoadScreenLocationPictureNames[17]; // course picture names, by location ID
-extern const char* D_004A2B3C;
+extern const char* kpLoadScreenTexSuffix;
 
 // Loads the loading screen's pictures: both riders for game path 2, otherwise the course. The argument is never
 // read (load passes 0; the hint and plain screens' loadTexture take a kind).
@@ -606,7 +606,7 @@ void cGameLoadScreen::loadTexture(int)
     if (race->getGamePath() == 2) {
         cBigFile bigFile("data/ui/charpic.big", 0x100);
         for (int i = 0; i < 2; i++) {
-            sprintf(path, "|%s%s.ssh", kLoadScreenCharacterPictureNames[players->getPlayerCharID(i != 0)], D_004A2B3C);
+            sprintf(path, "|%s%s.ssh", kLoadScreenCharacterPictureNames[players->getPlayerCharID(i != 0)], kpLoadScreenTexSuffix);
             char* file = FILE_loadpackz(path, 0x3000100);
             mTexID[i] = cGraphicsMan::TheGraphicsMan->AddTexture(
                 static_cast<SHAPE*>(INLINESHAPE_pointer(file, 0)), "CharaPics",
@@ -751,7 +751,7 @@ void cFELoadScreen::loadTexture(int kind)
     } else if (kind == 2) {
         if (race->getGamePath() == 2) {
             for (int i = 0; i < 2; i++) {
-                sprintf(path, "|%s%s.ssh", kLoadScreenCharacterPictureNames[players->getPlayerCharID(i)], D_004A2B3C);
+                sprintf(path, "|%s%s.ssh", kLoadScreenCharacterPictureNames[players->getPlayerCharID(i)], kpLoadScreenTexSuffix);
                 char* file = FILE_loadpackz(path, 0x3000100);
                 mTexID[i] = cGraphicsMan::TheGraphicsMan->AddTexture(
                     static_cast<SHAPE*>(INLINESHAPE_pointer(file, 0)), "CharaPics", GM_TEXTYPE_DYNAMIC,

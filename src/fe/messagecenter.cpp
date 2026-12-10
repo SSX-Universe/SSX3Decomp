@@ -397,7 +397,7 @@ INCLUDE_ASM("fe/messagecenter", func_001E3510__FUiUi);
 void func_001E3510(unsigned int titleId, unsigned int msgId)
 {
     if (static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace))->getGamePath() == kGAMEPATH_WORLDCIRCUIT) {
-        D_004A20CC = 0;
+        gNetworkErrorMessage = 0;
         static_cast<cBENewPlayerInterface*>(cBE::getBE()->getInterface(kInt_Newplayer))->setHelpDone(0, true);
     }
 }
@@ -453,7 +453,7 @@ INCLUDE_ASM("fe/messagecenter", func_001E3680__Fi);
 // from the end, then the category slots), or 0xFF.
 unsigned char func_001E3680(int item)
 {
-    if (D_004A20C4) {
+    if (gMessageCenterSeriesMode) {
         return item;
     }
     int slots = getNumMessageSlots(4, false);
@@ -620,7 +620,7 @@ cOVState_MESSAGECENTER::cOVState_MESSAGECENTER(cUIEngine* engine, tOVStateEnum i
         cUIEngine* e = mpEngine;
         mQuestmarkTexture = e->getElement(GetHashValue32("questmark"));
     }
-    if (~D_004A20CC) {
+    if (~gNetworkErrorMessage) {
         if (getMessageFlag(7)) {
             miMiscData = 0;
         } else {
@@ -652,7 +652,7 @@ void cOVState_MESSAGECENTER::onCreateScreen()
     updateMessageCounts();
     updateButtons();
     updateArrows();
-    D_004A20C0 = 1;
+    gMessageCenterOpen = 1;
 }
 #endif
 
@@ -806,7 +806,7 @@ void cOVState_MESSAGECENTER::onWidgetEvent(cUIThing* widget, unsigned int event)
             mMessageScreen->playFrame(static_cast<unsigned short>(frame), cUIThread::kTHREAD_NORMAL);
         }
         mpEngine->mStateStack.pop(1);
-        D_004A20C0 = 0;
+        gMessageCenterOpen = 0;
         break;
     }
     case cUIState::kONGAINFOCUS:
@@ -933,7 +933,7 @@ void cOVState_MESSAGECENTER::updateArrows()
         mArrowUp->setVisible(true);
     }
     int count;
-    if (D_004A20C4) {
+    if (gMessageCenterSeriesMode) {
         count = getNumMessages() + getNumMessageSlots(4, true);
     } else {
         count = getNumMessages() + getNumMessageSlots(4, false);
@@ -987,7 +987,7 @@ INCLUDE_ASM("fe/messagecenter", func_001E48B0__22cOVState_MESSAGECENTER);
 void cOVState_MESSAGECENTER::func_001E48B0()
 {
     int extra;
-    if (D_004A20C4) {
+    if (gMessageCenterSeriesMode) {
         extra = getNumMessageSlots(4, true);
     } else {
         extra = getNumMessageSlots(4, false);
@@ -1026,7 +1026,7 @@ void cOVState_MESSAGECENTER::func_001E48B0()
             } else if (index + extra >= 0) {
                 int inverse = ~index;
                 int record;
-                if (D_004A20C4) {
+                if (gMessageCenterSeriesMode) {
                     record = getSlotRecord(4, inverse, false);
                 } else {
                     record = getSlotRecord(4, inverse, true);
@@ -1056,7 +1056,7 @@ INCLUDE_ASM("fe/messagecenter", getSeriesPosition__22cOVState_MESSAGECENTERi);
 unsigned char cOVState_MESSAGECENTER::getSeriesPosition(int record)
 {
     unsigned char result = 0xFF;
-    if (D_004A20C4 == 0) {
+    if (gMessageCenterSeriesMode == 0) {
         return 0xFF;
     }
     tUnknownMessageRecord* entry = &gCareerMessageRecords[record];
@@ -1400,7 +1400,7 @@ void cOVState_ViewPopup::setNumberedSubject(int item)
 {
     char name[32];
     int number;
-    if (D_004A20C4) {
+    if (gMessageCenterSeriesMode) {
         number = getSeriesPosition(item);
     } else {
         number = getMessageVariant(findMessage(item));
@@ -1543,7 +1543,7 @@ INCLUDE_ASM("fe/messagecenter", getSeriesPosition__18cOVState_ViewPopupi);
 // message center is not shown.
 unsigned char cOVState_ViewPopup::getSeriesPosition(int item)
 {
-    if (D_004A20C4 == 0) {
+    if (gMessageCenterSeriesMode == 0) {
         return 0xFF;
     }
     int number = getRecordPosition(item);

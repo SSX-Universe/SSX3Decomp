@@ -42,17 +42,17 @@ extern char D_004A62F0[];
 extern char D_004FE9E0[];
 
 const t2Vector* kPowderTiltBwd = reinterpret_cast<const t2Vector*>(D_004FE960);
-char* D_004A112C = D_004A6250;
+char* kMaxTurnKickAngleDef = D_004A6250;
 const t2Vector* kMaxTurnKickAngle = reinterpret_cast<const t2Vector*>(D_004FE9A0);
-char* D_004A1134 = D_004A6270;
+char* kKickAngleSpeedDef = D_004A6270;
 const t2Vector* kKickAngleSpeed = reinterpret_cast<const t2Vector*>(D_004FE9C0);
-char* D_004A113C = D_004A6290;
+char* kDigMultDef = D_004A6290;
 const t2Vector* kDigMult = reinterpret_cast<const t2Vector*>(D_004FE980);
-char* D_004A1144 = D_004A62B0;
+char* kSteerTuneMinAttribEffectDef = D_004A62B0;
 const t2Vector* kSteerTuneMinAttribEffect = reinterpret_cast<const t2Vector*>(D_004FEA20);
-char* D_004A114C = D_004A62D0;
+char* kSteerTuneMaxAttribEffectDef = D_004A62D0;
 const t2Vector* kSteerTuneMaxAttribEffect = reinterpret_cast<const t2Vector*>(D_004FEA00);
-char* D_004A1154 = D_004A62F0;
+char* kLowSpeedRotationDef = D_004A62F0;
 const t2Vector* kLowSpeedRotation = reinterpret_cast<const t2Vector*>(D_004FE9E0);
 unsigned int kOnGroundSphereMask = 3;
 

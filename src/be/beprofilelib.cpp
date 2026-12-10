@@ -31,7 +31,7 @@ void cBEProfileLib::copy(const cBEProfileLib* source)
         short* map = record->Unknown288;
         MEM_copy(record, &source[i], sizeof(cBEProfileLib));
         record->Unknown288 = map;
-        for (int j = 0; j < D_004A11E8; j++) {
+        for (int j = 0; j < gTotalNumBolts; j++) {
             map[j] = -1;
         }
         const tBEProfileSlot* slots = this[i].Unknown290;
@@ -47,21 +47,21 @@ void cBEProfileLib::copy(const cBEProfileLib* source)
 
 INCLUDE_ASM("be/beprofilelib", backupCharProfile__13cBEProfileLibi);
 #ifdef SKIP_ASM
-extern signed char D_004A125C; // which character it is
+extern signed char gBackupCharacter; // which character it is
 
 void cBEProfileLib::backupCharProfile(int character)
 {
-    D_004A125C = character;
+    gBackupCharacter = character;
     MEM_copy(&BackupCharProfile, this + character, 0xF88);
 }
 #endif
 
 INCLUDE_ASM("be/beprofilelib", restoreCharProfile__13cBEProfileLib);
 #ifdef SKIP_ASM
-extern signed char D_004A125C; // which character it is
+extern signed char gBackupCharacter; // which character it is
 
 void cBEProfileLib::restoreCharProfile()
 {
-    MEM_copy(this + D_004A125C, &BackupCharProfile, 0xF88);
+    MEM_copy(this + gBackupCharacter, &BackupCharProfile, 0xF88);
 }
 #endif

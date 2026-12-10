@@ -36,7 +36,7 @@ cVisualEffectsMan::cVisualEffectsMan()
     cBoardTrail::Texture() = 0x37;
     cLightGlow::Texture() = 0x30;
 
-    cGraphicsMan* gm = D_004A5B80;
+    cGraphicsMan* gm = GrMan;
     gm->m_SpecularTextureId[eRSCamera0] = 0x2E;
     gm->m_PatchSpecularTextureId[eRSCamera0] = 0x31;
     gm->m_RimTextureId[eRSCamera0] = 0x2F;
@@ -78,7 +78,7 @@ INCLUDE_ASM("visualfx/visualeffectsman", commonUpdate__17cVisualEffectsMan19eRen
 #ifdef SKIP_ASM
 void cVisualEffectsMan::commonUpdate(eRenderStateQueryId id)
 {
-    cGraphicsMan* gm = D_004A5B80;
+    cGraphicsMan* gm = GrMan;
 
     if (!cDepthFog::m_OverrideWP) {
         cDepthFog::m_Density = cRenderStateMan::FogDensity(id);

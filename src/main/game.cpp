@@ -434,7 +434,7 @@ void cGame::load()
         }
     }
 
-    AIVisualEffectsMan = new ("AIVisualEffectsMan", 0, 0) cAIVisualEffectsObjNode;
+    aivisualEffectsMan = new ("aivisualEffectsMan", 0, 0) cAIVisualEffectsObjNode;
     VisualEffectsMan = new ("VisualEffectsMan", 0, 0) cVisualEffectsObjNode;
     SSXStatsMan = new ("SSXStatsMan", 0, 0) cSSXStatsObjNode;
 }
@@ -611,8 +611,8 @@ void cGame::partialRestart()
     Replay->reset();
     ScriptEngine->Restart();
     cCamera::onRestart();
-    Unknown38->func_00229498();
-    Unknown3C->func_00343BC0();
+    Unknown38->clear();
+    Unknown3C->reset();
     MultiParticleMan->reset();
     cUIState* hud = UI->getStateStack()->findState(GetHashValue32("hud"));
     if (hud) {
@@ -656,8 +656,8 @@ void cGame::sectionUnloading(unsigned int section)
 {
     cRailManNode::unloadSection(section);
     cBucketMan& buckets = TheBucketMan; // retail takes the address before the other calls
-    TheCrowdMan2d->func_00229408(section);
-    TheCrowdMan3d->func_00343C08(section);
+    TheCrowdMan2d->removeSection(section);
+    TheCrowdMan3d->removeSection(section);
     cMultiParticleMan::TheMultiParticleMan->unloadSection(section);
     buckets.mergeBucket(1);
     buckets.purgeBucket(1, section);
@@ -691,8 +691,8 @@ void cGame::exit(bool restart)
     if (cGameComm::mGameComm) {
         cGameComm::mGameComm->gameExit();
     }
-    if (D_004A33F4) {
-        voipStop(D_004A33F4);
+    if (VoipMan) {
+        voipStop(VoipMan);
     }
     if (restart) {
         SSXApp->setNextModule(new ("PreGameLoadScreen", 0x100, 0) cPreGameLoadScreen);
@@ -820,10 +820,10 @@ inline bool cGame::updateUI()
             }
         }
     }
-    if (~D_004A20CC) {
+    if (~gNetworkErrorMessage) {
         cOVStateManager::triggerOverlay(kOVSTATE_MESSAGECENTER);
         cPauseState::push(kPauseState_NetworkError);
-        D_004A20CC = 0xFFFFFFFF;
+        gNetworkErrorMessage = 0xFFFFFFFF;
         cAudioInterface::bxAudio()->func_0029ED18();
         return false;
     }
@@ -900,8 +900,8 @@ inline void cGame::updateAI()
             TheBucketMan.updateBucket(3);
         }
         WScriptMan->update();
-        Unknown38->func_002294C8();
-        Unknown3C->func_003440C8();
+        Unknown38->update();
+        Unknown3C->update();
         MultiParticleMan->update();
         TheBucketMan.mergeBucket(1);
     } else {

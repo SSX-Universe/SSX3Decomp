@@ -157,8 +157,8 @@ void cReplay::saveFrame(cReplayFramePtr* data)
     SSXApp->getGame()->getAI()->writeToReplayFrame(data);
     cAvalanche::writeToReplayFrame(data);
     cWScriptMan::TheWScriptMan->writeToReplayFrame(data);
-    TheCrowdMan2d->func_00229E20(data);
-    TheCrowdMan3d->func_003441A8(data);
+    TheCrowdMan2d->writeToReplayFrame(data);
+    TheCrowdMan3d->writeToReplayFrame(data);
     cMultiParticleMan::TheMultiParticleMan->writeToReplayFrame(data);
     saveBucket(data, 1);
     saveDeadBucket(data);
@@ -248,8 +248,8 @@ void cReplay::restoreFrame(cReplayFramePtr* data)
     SSXApp->getGame()->getAI()->readFromReplayFrame(data);
     cAvalanche::readFromReplayFrame(data);
     cWScriptMan::TheWScriptMan->readFromReplayFrame(data);
-    TheCrowdMan2d->func_00229E58(data);
-    TheCrowdMan3d->func_00344240(data);
+    TheCrowdMan2d->readFromReplayFrame(data);
+    TheCrowdMan3d->readFromReplayFrame(data);
     cMultiParticleMan::TheMultiParticleMan->readFromReplayFrame(data);
     restoreBucket(1, data);
     restoreDeadBucket(data);

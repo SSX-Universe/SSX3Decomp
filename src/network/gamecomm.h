@@ -76,9 +76,9 @@ struct tGameCmdPacket {
 
 // Unnamed (see docs/unnamed_symbols.md).
 void func_0031AD18();
-extern int D_004A3ED0;
+extern int gDiscTrayOpened;
 void voipStop(void* object);
-extern class cVoipMan* D_004A33F4;
+extern class cVoipMan* VoipMan;
 
 // The in-race network session. Size 0x5F0 on the PS2 (0x101C in the PSP build). Only the members used by decompiled code are declared.
 class cGameComm {

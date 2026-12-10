@@ -997,10 +997,10 @@ static inline eSectionManMode GetScriptSectionMode(unsigned int mode)
 }
 #endif
 
-INCLUDE_ASM("wscript/wscriptfunc", func_002FEE98__FiPQ24luno9cLunoCArg);
+INCLUDE_ASM("wscript/wscriptfunc", AddDynamicParticleFunc__FiPQ24luno9cLunoCArg);
 #ifdef SKIP_ASM
 // Adds a particle effect to a mesh of a moving instance (PS2 only; no source name, see docs/unnamed_symbols.md).
-luno::cLunoVar func_002FEE98(int numArgs, luno::cLunoCArg* args)
+luno::cLunoVar AddDynamicParticleFunc(int numArgs, luno::cLunoCArg* args)
 {
     static tUnknownDynamicParticleData sDefaults = tUnknownDynamicParticleData(WScriptNullType());
     static const luno::eLunoVarType sTypes[] = {
@@ -2171,9 +2171,9 @@ luno::cLunoVar Crowd3dFunc(int numArgs, luno::cLunoCArg* args)
     if (inst != 0) {
         tResourceID id = inst->m_RID;
         if (params->Cmd == 0) {
-            TheCrowdMan3d->func_00343C60(id);
+            TheCrowdMan3d->add(id);
         } else if (params->Cmd == 1) {
-            TheCrowdMan3d->func_00343F38(id);
+            TheCrowdMan3d->remove(id);
         }
     }
     return D_004C9098;
@@ -2202,9 +2202,9 @@ luno::cLunoVar Crowd2dFunc(int numArgs, luno::cLunoCArg* args)
             TheCrowdMan2d->func_00229820(id, mesh, context);
         } else if (cmd == 1) {
         } else if (cmd == 2) {
-            TheCrowdMan2d->func_00229788(id);
+            TheCrowdMan2d->add(id);
         } else if (cmd == 3) {
-            TheCrowdMan2d->func_002297D8(id);
+            TheCrowdMan2d->remove(id);
         }
     }
     return D_004C9098;

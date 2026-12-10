@@ -37,7 +37,7 @@ typedef struct {
     void (*Mix)(int frames, tUnknownTempBuffer* source, void* dest, float gain);
 } tUnknownMixer;
 
-extern tUnknownMixer D_00515B40;
+extern tUnknownMixer sndmix;
 extern char D_00515D80[]; // the effect send buffer
 
 void func_003C7828(tUnknownTempBuffer* source, void* dest, float from, float to); // mixes with a gain ramp
@@ -50,32 +50,32 @@ int func_003C7AB0(tUnknownVoice* voice)
 {
     int i;
 
-    if (voice->Source->Pull(voice->Source, 0x10, D_00515B40.TempBuffer0, D_00515B40.TempBuffer1, 0) <= 0) {
+    if (voice->Source->Pull(voice->Source, 0x10, sndmix.TempBuffer0, sndmix.TempBuffer1, 0) <= 0) {
         for (i = 0; i < 1; i++) {
             voice->SendCurrent[i] = voice->SendWanted[i];
         }
-        for (i = 0; i < D_00515B40.Outputs; i++) {
+        for (i = 0; i < sndmix.Outputs; i++) {
             voice->Current[i] = voice->Wanted[i];
         }
         return 0;
     }
-    voice->Last = D_00515B40.TempBuffer1->Last;
+    voice->Last = sndmix.TempBuffer1->Last;
     for (i = 0; i < 1; i++) {
-        if (D_00515B40.Sends[i] != 0) {
+        if (sndmix.Sends[i] != 0) {
             if (voice->SendCurrent[i] != voice->SendWanted[i]) {
-                func_003C7828(D_00515B40.TempBuffer1, D_00515D80, voice->SendCurrent[i], voice->SendWanted[i]);
+                func_003C7828(sndmix.TempBuffer1, D_00515D80, voice->SendCurrent[i], voice->SendWanted[i]);
                 voice->SendCurrent[i] = voice->SendWanted[i];
             } else if (voice->SendWanted[i] != 0.0f) {
-                D_00515B40.Mix(0x10, D_00515B40.TempBuffer1, D_00515D80, voice->SendWanted[i]);
+                sndmix.Mix(0x10, sndmix.TempBuffer1, D_00515D80, voice->SendWanted[i]);
             }
         }
     }
-    for (i = 0; i < D_00515B40.Outputs; i++) {
+    for (i = 0; i < sndmix.Outputs; i++) {
         if (voice->Current[i] != voice->Wanted[i]) {
-            func_003C7828(D_00515B40.TempBuffer1, D_00515B40.MixBuffers[i], voice->Current[i], voice->Wanted[i]);
+            func_003C7828(sndmix.TempBuffer1, sndmix.MixBuffers[i], voice->Current[i], voice->Wanted[i]);
             voice->Current[i] = voice->Wanted[i];
         } else if (voice->Wanted[i] != 0.0f) {
-            D_00515B40.Mix(0x10, D_00515B40.TempBuffer1, D_00515B40.MixBuffers[i], voice->Wanted[i]);
+            sndmix.Mix(0x10, sndmix.TempBuffer1, sndmix.MixBuffers[i], voice->Wanted[i]);
         }
     }
     return 0x10;

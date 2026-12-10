@@ -26,8 +26,8 @@ struct tUnknownRadarRider {
     int Unknown10[2];
 };
 
-extern tUnknownRadarCourse* D_004A2750;
-extern tUnknownRadarSegment* D_004A2754;
+extern tUnknownRadarCourse* gpRadarCourse;
+extern tUnknownRadarSegment* gpRadarSegments;
 extern tUnknownRadarRider D_004C8BC8[];
 float func_00210820(int index);
 
@@ -38,8 +38,8 @@ INCLUDE_ASM("_Unknown/func_00210618", func_00210618__Fi);
 // data or past the race's rider count (devvy: updateRadarRider).
 void func_00210618(int index)
 {
-    tUnknownRadarCourse* course = D_004A2750;
-    tUnknownRadarSegment* segments = D_004A2754;
+    tUnknownRadarCourse* course = gpRadarCourse;
+    tUnknownRadarSegment* segments = gpRadarSegments;
     if (course == 0) {
         return;
     }

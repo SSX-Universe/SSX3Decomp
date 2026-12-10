@@ -48,7 +48,7 @@ public:
     void readFromReplayFrame(cBxReplayFrame* frame, const char* scriptBase);
     const cLunoVar& get(const cLunoVar& index) const;
     void set(const cLunoVar& index, const cLunoVar& value);
-    const cLunoVar& func_002250E0(unsigned int index) const;
+    const cLunoVar& get(unsigned int index) const;
 
     /* 0x0 */ cLunoTableData* Data;
 };

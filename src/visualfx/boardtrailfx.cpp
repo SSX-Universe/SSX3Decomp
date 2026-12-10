@@ -275,22 +275,22 @@ void cBoardTrailFX::update()
     t4Vector top;
     t4Vector bottom;
     if (side0 < side1 && side3 < side1 && side2 < side1) {
-        top = corner1 - GroundNormal * (GroundNormal * toCorner1 - D_004A3B28);
+        top = corner1 - GroundNormal * (GroundNormal * toCorner1 - gBoardTrailTime);
     } else if (side1 < side0 && side3 < side0 && side2 < side0) {
-        top = corner0 - GroundNormal * (GroundNormal * toCorner0 - D_004A3B28);
+        top = corner0 - GroundNormal * (GroundNormal * toCorner0 - gBoardTrailTime);
     } else if (side1 < side3 && side0 < side3 && side2 < side3) {
-        top = corner3 - GroundNormal * (GroundNormal * toCorner3 - D_004A3B28);
+        top = corner3 - GroundNormal * (GroundNormal * toCorner3 - gBoardTrailTime);
     } else {
-        top = corner2 - GroundNormal * (GroundNormal * toCorner2 - D_004A3B28);
+        top = corner2 - GroundNormal * (GroundNormal * toCorner2 - gBoardTrailTime);
     }
     if (side1 < side0 && side1 < side3 && side1 < side2) {
-        bottom = corner1 - GroundNormal * (GroundNormal * toCorner1 - D_004A3B28);
+        bottom = corner1 - GroundNormal * (GroundNormal * toCorner1 - gBoardTrailTime);
     } else if (side0 < side1 && side0 < side3 && side0 < side2) {
-        bottom = corner0 - GroundNormal * (GroundNormal * toCorner0 - D_004A3B28);
+        bottom = corner0 - GroundNormal * (GroundNormal * toCorner0 - gBoardTrailTime);
     } else if (side3 < side1 && side3 < side0 && side3 < side2) {
-        bottom = corner3 - GroundNormal * (GroundNormal * toCorner3 - D_004A3B28);
+        bottom = corner3 - GroundNormal * (GroundNormal * toCorner3 - gBoardTrailTime);
     } else {
-        bottom = corner2 - GroundNormal * (GroundNormal * toCorner2 - D_004A3B28);
+        bottom = corner2 - GroundNormal * (GroundNormal * toCorner2 - gBoardTrailTime);
     }
     t4Vector topOffset = top - SurfacePos;
     t4Vector bottomOffset = bottom - SurfacePos;
@@ -299,8 +299,8 @@ void cBoardTrailFX::update()
     float topSide = topOffset * across;
     float bottomSide = bottomOffset * across;
     if (getMotionState() == MS_Wipeout) {
-        top = SurfacePos + across * (topSide * 0.75f) + GroundNormal * D_004A3B28;
-        bottom = SurfacePos + across * (bottomSide * 0.75f) + GroundNormal * D_004A3B28;
+        top = SurfacePos + across * (topSide * 0.75f) + GroundNormal * gBoardTrailTime;
+        bottom = SurfacePos + across * (bottomSide * 0.75f) + GroundNormal * gBoardTrailTime;
     }
     BufVerts[2][BufHead].Position = top;
     BufVerts[0][BufHead].Position = top;
@@ -320,7 +320,7 @@ void cBoardTrailFX::update()
     if (speed * 0.0036000001709908247f <= 1.0f) {
         pull *= speed * 0.0036000001709908247f;
     }
-    t4Vector ground = SurfacePos + GroundNormal * D_004A3B28;
+    t4Vector ground = SurfacePos + GroundNormal * gBoardTrailTime;
     t4Vector centre;
     if (topAlong < bottomAlong) {
         centre = ground + dir * (pull * topAlong);
@@ -360,9 +360,9 @@ void cBoardTrailFX::update()
     if (back0) {
         if (back1) {
             BufVerts[0][BufHead].Position = BufVerts[2][BufHead].Position = BufVerts[3][BufHead].Position
-                = BufVerts[0][prev].Position + dir * D_004A3B2C;
+                = BufVerts[0][prev].Position + dir * kBoardTrailRate;
             BufVerts[1][BufHead].Position = BufVerts[5][BufHead].Position = BufVerts[4][BufHead].Position
-                = BufVerts[1][prev].Position + dir * D_004A3B2C;
+                = BufVerts[1][prev].Position + dir * kBoardTrailRate;
         } else {
             BufVerts[0][BufHead].Position = BufVerts[2][BufHead].Position = BufVerts[3][BufHead].Position
                 = BufVerts[1][BufHead].Position;

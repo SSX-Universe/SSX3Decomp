@@ -159,11 +159,11 @@ void cAppMan::mainLoop()
 }
 #endif
 
-INCLUDE_ASM("bx/appman", func_00317308__7cAppManPFPv_vPv);
+INCLUDE_ASM("bx/appman", halt__7cAppManPFPv_vPv);
 #ifdef SKIP_ASM
-void cAppMan::func_00317308(void (*callback)(void* data), void* data)
+void cAppMan::halt(void (*callback)(void* data), void* data)
 {
-    ExecutionMan->func_00317478(callback, data);
+    ExecutionMan->halt(callback, data);
 }
 #endif
 
@@ -209,10 +209,10 @@ cExecutionMan::cExecutionMan()
 }
 #endif
 
-INCLUDE_ASM("bx/appman", func_00317478__13cExecutionManPFPv_vPv);
+INCLUDE_ASM("bx/appman", halt__13cExecutionManPFPv_vPv);
 #ifdef SKIP_ASM
 // Sets the callback that checkHalt runs, then halts.
-void cExecutionMan::func_00317478(void (*callback)(void* data), void* data)
+void cExecutionMan::halt(void (*callback)(void* data), void* data)
 {
     HaltData = data;
     HaltCallback = callback;

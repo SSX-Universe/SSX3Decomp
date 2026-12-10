@@ -9,7 +9,7 @@ typedef struct {
     unsigned short Unknown0C;
 } tUnknown00515B40;
 
-extern tUnknown00515B40 D_00515B40;
+extern tUnknown00515B40 sndmix;
 
 void func_003C85D0(int* values, int count);
 
@@ -17,13 +17,13 @@ void func_003C8968(int* source, int count)
 {
     int values[8];
     int i;
-    for (i = 0; i < D_00515B40.Unknown05; i++) {
+    for (i = 0; i < sndmix.Unknown05; i++) {
         values[i] = source[i];
     }
     while (count > 0) {
         func_003C85D0(values, count < 0x201 ? count : 0x200);
-        for (i = 0; i < D_00515B40.Unknown05; i++) {
-            values[i] += D_00515B40.Unknown0C;
+        for (i = 0; i < sndmix.Unknown05; i++) {
+            values[i] += sndmix.Unknown0C;
         }
         count -= 0x200;
     }

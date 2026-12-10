@@ -9,12 +9,12 @@ typedef struct {
     void (*Unknown1E0)();
 } tUnknown00515B40;
 
-extern tUnknown00515B40 D_00515B40;
+extern tUnknown00515B40 sndmix;
 void func_003CBB78();
 
 void func_003C8128()
 {
-    D_00515B40.Unknown1E0 = func_003CBB78;
-    D_00515B40.Unknown00C = 0x400;
+    sndmix.Unknown1E0 = func_003CBB78;
+    sndmix.Unknown00C = 0x400;
 }
 #endif

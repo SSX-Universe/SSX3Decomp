@@ -80,8 +80,8 @@ enum { kTrailNumSeg = 54 };
 
 // Unnamed .sdata floats cBoardTrailFX::update reads: how far above the ground the trail is laid, and the shortest
 // step its inner edges take when they would go backwards.
-extern float D_004A3B28;
-extern float D_004A3B2C;
+extern float gBoardTrailTime;
+extern float kBoardTrailRate;
 
 // A board's trail in the snow (the PSP's cRiderHandler holds two as members; on the PS2 it is one of
 // cRiderHandler's bases). It derives from cRider virtually: its pointer to the shared cRider is at 0x0 (its

@@ -4,14 +4,14 @@
 #include "common.h"
 
 // The four bytes the downloaded configuration is XORed with (small data).
-extern const char D_004A2EE8[];
+extern const char kDNASAuthDecodeKey[];
 
 // The key the library is given (small data).
 // Two words, not bytes: the word alignment lets GCC copy it with ldl/ldr straight off gp, as retail does.
 struct tUnknownDNASKey {
     int Words[2];
 };
-extern tUnknownDNASKey D_004A2ED8;
+extern tUnknownDNASKey gDNASAuthKey;
 
 // The parameters DirtyDnasStart starts the authentication with. Size 0xA0.
 struct tUnknownDNASParam {

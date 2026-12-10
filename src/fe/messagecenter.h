@@ -51,11 +51,11 @@ void func_001E38B8(int rider);
 // The position of a record among the message center's type-4 messages, or 0xFF.
 unsigned char func_001E3680(int item);
 // Unnamed global (see docs/unnamed_symbols.md): when set, func_001E3680 returns its argument unchanged.
-extern int D_004A20C4;
+extern int gMessageCenterSeriesMode;
 // Unnamed global (see docs/unnamed_symbols.md): set while the message center is shown.
-extern int D_004A20C0;
-extern int D_004A20C8; // set once initMessageCategories has run
-extern int D_004A20BC; // the tick of the last func_001E14C0(1)
+extern int gMessageCenterOpen;
+extern int gMessageCategoriesInit; // set once initMessageCategories has run
+extern int gLastMessageUpdateTick; // the tick of the last func_001E14C0(1)
 void initMessageCategories();
 void func_001E14C0(int unknown);
 void func_001E2648(int location, int rank);

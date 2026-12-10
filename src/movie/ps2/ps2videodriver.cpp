@@ -62,7 +62,7 @@ inline tUnknownVDTexture::tUnknownVDTexture(const char* pixels, int height)
 {
     Unknown8 = height;
     Unknown4 = 16;
-    cPS2GraphicsMan* gm = static_cast<cPS2GraphicsMan*>(D_004A5B80);
+    cPS2GraphicsMan* gm = static_cast<cPS2GraphicsMan*>(GrMan);
     m_iTexID = gm->AddTexture(pixels, "VIDTEX", Unknown4, Unknown8, 0, 0, 0, 0, GM_TEXTYPE_DYNAMIC, false, -1);
     gm->func_0037D090(m_iTexID, 0, 0, 0, 0);
 }
@@ -122,7 +122,7 @@ SSX_VD_PS2_SINGLE_BUFFERD::~SSX_VD_PS2_SINGLE_BUFFERD()
     for (int i = 0; i < mNumTextures; i++) {
         tUnknownVDTexture* texture = m_ppTex[i];
         if (texture) {
-            D_004A5B80->RemoveTexture(texture->m_iTexID);
+            GrMan->RemoveTexture(texture->m_iTexID);
             texture->m_iTexID = -1;
             RCMP::rcmp_sys.Free(texture);
         }
@@ -177,7 +177,7 @@ void SSX_VD_PS2_SINGLE_BUFFERD::func_002548D0()
         for (int j = 0; j < Unknown20; j++) {
             float top = Unknown44 + 0.5f + offset;
             float height = Unknown24[j] * Unknown50;
-            D_004A5B80->SetTexture(m_ppTex[tile]->m_iTexID, 0);
+            GrMan->SetTexture(m_ppTex[tile]->m_iTexID, 0);
             vertices[0].Position = t4Vector(left, top, Unknown48, 1.0f);
             vertices[1].Position = t4Vector(right, top, Unknown48, 1.0f);
             vertices[2].Position = t4Vector(left, top + height, Unknown48, 1.0f);
@@ -215,7 +215,7 @@ void SSX_VD_PS2_SINGLE_BUFFERD::Draw(RCMP::FRAME* frame)
         int x = 0;
         for (int col = 0; col < Unknown20; col++) {
             tUnknownVDTexture* texture = m_ppTex[index++];
-            D_004A5B80->SetNewTextureData(texture->m_iTexID, data + ((x << 6) + stride * (row << 6)),
+            GrMan->SetNewTextureData(texture->m_iTexID, data + ((x << 6) + stride * (row << 6)),
                                           texture->Unknown4, texture->Unknown8, 0, 0, 0, 0, false);
             x += Unknown24[col];
         }

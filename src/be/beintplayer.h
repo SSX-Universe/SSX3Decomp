@@ -59,7 +59,7 @@ public:
     bool isRivalEventLocked(int rider);
     void setRivalEventLocked(int rider, eBECharacters character, eBEPeakID peak, bool isTime, bool locked);
     // The rider's name (0x146F88; see docs/unnamed_symbols.md).
-    const char* getUserName(int rider); // descriptive name
+    const char* getUserName(int rider);
     bool isRivalEventLocked(int rider, eBECharacters character, eBEPeakID peak, bool isTime);
     // The peak challenges (events 6-11).
     bool isEventLocked(int rider, eBECharacters character, eBEGameEvent gameEvent);

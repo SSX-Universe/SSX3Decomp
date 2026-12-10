@@ -129,24 +129,24 @@ public:
 };
 
 // The effects' own random stream: its state is the bits of the last float it made, in [1, 2).
-extern unsigned int D_004A3AFC;
+extern unsigned int gFXRandSeed;
 
 // A random float in [lo, hi) from the effects' stream (FXRand in the PSP build).
 inline float FXRand(float lo, float hi)
 {
-    D_004A3AFC = ((D_004A3AFC * 0x18FCD + 0xE9507C) & 0x7FFFFF) | 0x3F800000;
-    return lo + (hi - lo) * (*reinterpret_cast<float*>(&D_004A3AFC) - 1.0f);
+    gFXRandSeed = ((gFXRandSeed * 0x18FCD + 0xE9507C) & 0x7FFFFF) | 0x3F800000;
+    return lo + (hi - lo) * (*reinterpret_cast<float*>(&gFXRandSeed) - 1.0f);
 }
 
 // The same in [0, range). Like frand in bx/bxutil.h, retail adds no low bound here.
 inline float FXRand(float range)
 {
-    D_004A3AFC = ((D_004A3AFC * 0x18FCD + 0xE9507C) & 0x7FFFFF) | 0x3F800000;
-    return range * (*reinterpret_cast<float*>(&D_004A3AFC) - 1.0f);
+    gFXRandSeed = ((gFXRandSeed * 0x18FCD + 0xE9507C) & 0x7FFFFF) | 0x3F800000;
+    return range * (*reinterpret_cast<float*>(&gFXRandSeed) - 1.0f);
 }
 
 // Unnamed zero-filled global in .sbss: drops are pushed away from this screen point.
-extern t2Vector D_004A55B8;
+extern t2Vector kSplashScreenCenter;
 
 // One drop on the screen. Size 0x3C on the PS2 (0x50 in the PSP build); PSP member names.
 struct tDrop {

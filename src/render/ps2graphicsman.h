@@ -213,7 +213,7 @@ public:
                                   tMdfBlendedMatrix* blendedMats, float* morphWeights); // slot 109
     virtual t4Matrix GetNetMatrix();
     // Rebuilds the screen transforms when the view changed (PSP name).
-    void ComputeNetMatrix();
+    void updateNetMat();
     virtual void SetViewportZBias(float bias, const t4Vector& pos); // slot 27 (PSP name and signature)
     virtual int ClipBoundBox(const t4Vector& min, const t4Vector& max, const t4Matrix& transform); // slot 93
     // Unnamed: the cSpeedBoostFX render fills numVertices strip vertices in the returned buffer, then calls
@@ -228,7 +228,7 @@ public:
     // Sets the dither matrix Unknown59E0 from 16 ints, clearing each entry's reserved bit. Unnamed.
     void func_0037C198(const int* fields);
     void func_0037A430();
-    void UpdateViewMatrices(); // descriptive name
+    void ComputeNetMatrix();
     // The depth-sort key of the point (a t4Vector): its w through the net matrix, scaled and clamped (unnamed).
     int func_00395ED8(void* point);
     // Unnamed: draws one wake segment, between lines seg and nextSeg (RenderBoardWake calls it per segment).
@@ -527,7 +527,7 @@ public:
     /* 0x6AE0 */ unsigned int ScreenClearColour; // 0xBBGGRR
     /* 0x6AE4 */ char Unknown6AE4[0xC];
     /* 0x6AF0 */ t4Matrix Unknown6AF0;
-    /* 0x6B30 */ t4Matrix Unknown6B30; // the clip transform GetOutCode uses (UpdateViewMatrices builds it)
+    /* 0x6B30 */ t4Matrix Unknown6B30; // the clip transform GetOutCode uses (ComputeNetMatrix builds it)
     /* 0x6B70 */ t4Vector Unknown6B70;
     /* 0x6B80 */ t4Vector Unknown6B80;
     /* 0x6B90 */ int Unknown6B90; // PopViewport clears it

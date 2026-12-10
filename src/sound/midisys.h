@@ -18,6 +18,6 @@ public:
 };
 
 // The MIDI system, set by its constructor and cleared by its destructor (gp-relative; see docs/unnamed_symbols.md).
-extern cMidiSys* D_004A3744;
+extern cMidiSys* gpMidiSys;
 
 #endif /* SOUND_MIDISYS_H */

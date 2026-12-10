@@ -9,18 +9,18 @@ typedef struct {
     int Unknown060[6];
 } tUnknown00515B40;
 
-extern tUnknown00515B40 D_00515B40;
+extern tUnknown00515B40 sndmix;
 void func_003CA028();
 void func_003CA388();
 void func_003CA610();
 
 void func_003C92B0()
 {
-    D_00515B40.Unknown018[3] = func_003CA028;
-    D_00515B40.Unknown060[3] = 0x2C;
-    D_00515B40.Unknown060[4] = 0x54;
-    D_00515B40.Unknown018[4] = func_003CA388;
-    D_00515B40.Unknown018[5] = func_003CA610;
-    D_00515B40.Unknown060[5] = 0x3C;
+    sndmix.Unknown018[3] = func_003CA028;
+    sndmix.Unknown060[3] = 0x2C;
+    sndmix.Unknown060[4] = 0x54;
+    sndmix.Unknown018[4] = func_003CA388;
+    sndmix.Unknown018[5] = func_003CA610;
+    sndmix.Unknown060[5] = 0x3C;
 }
 #endif

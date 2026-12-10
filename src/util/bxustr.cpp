@@ -102,10 +102,10 @@ char* strncpy(char* dest, const unsigned short* src, int size)
 }
 #endif
 
-INCLUDE_ASM("util/bxustr", func_002C2688__FPUsPCUs);
+INCLUDE_ASM("util/bxustr", strcat__FPUsPCUs);
 #ifdef SKIP_ASM
 // Appends a 16-bit string.
-unsigned short* func_002C2688(unsigned short* dest, const unsigned short* src)
+unsigned short* strcat(unsigned short* dest, const unsigned short* src)
 {
     while (*dest) {
         dest++;

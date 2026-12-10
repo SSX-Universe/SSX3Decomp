@@ -30,7 +30,7 @@ struct cTerminalVelocityTableStaticInitializer {
 static cTerminalVelocityTableStaticInitializer sTerminalVelocityTableStaticInitializer;
 
 // PSP nFinishLineControl::kFinishStopThreshCPS (10 km/h in cm/s).
-float D_004A4C8C = kph2cps(10.0f);
+float kFinishStopThreshCPS = kph2cps(10.0f);
 
 // The cfm tuning curves' data: four (x, y) keys each. PSP names cfm_def...<Physics::...>::data, in this order:
 // BoardPress kBPEasyBalanceRate, kBPHardBalanceRate; Cruise kPowderTiltBwd; Turn kMaxTurnKickAngle,

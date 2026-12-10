@@ -13,17 +13,17 @@ int RpcPeek(void* buffer, int* size);
 void NetFree(void* ptr);
 
 // The call headers, one per command.
-extern int D_0051EE98[];
-extern int D_0051EEA8[];
-extern int D_0051EEB8[];
-extern int D_0051EEC8[];
+extern int sLinkDestroyState[];
+extern int sLinkStatusState[];
+extern int sLinkRecvState[];
+extern int sLinkSendState[];
 
 INCLUDE_ASM("netgame/netgamelink", NetGameLinkDestroy);
 #ifdef SKIP_ASM
 void NetGameLinkDestroy(NetGameLinkRefT* link)
 {
-    RpcBind(D_0051EE98, 'gmlk', 'dest');
-    RpcCall(D_0051EE98, 0, link->handle, 0, 0, 0, 0, 0, 1, 0);
+    RpcBind(sLinkDestroyState, 'gmlk', 'dest');
+    RpcCall(sLinkDestroyState, 0, link->handle, 0, 0, 0, 0, 0, 1, 0);
     NetFree(link);
 }
 #endif
@@ -53,12 +53,12 @@ NetGameLinkStatusT* NetGameLinkStatus(NetGameLinkRefT* link)
     }
     if (link->statusBusy == 0) {
         link->statusBusy = 1;
-        RpcBind(D_0051EEA8, 'gmlk', 'stat');
+        RpcBind(sLinkStatusState, 'gmlk', 'stat');
         if (!sync) {
-            RpcCall(D_0051EEA8, 0, link->handle, 0, 0, 0, (int)link->statusBuf, 0x150, (int)func_003E6878,
+            RpcCall(sLinkStatusState, 0, link->handle, 0, 0, 0, (int)link->statusBuf, 0x150, (int)func_003E6878,
                           link);
         } else {
-            RpcCall(D_0051EEA8, 1, link->handle, 0, 0, 0, (int)link->statusBuf, 0x150, 1, 0);
+            RpcCall(sLinkStatusState, 1, link->handle, 0, 0, 0, (int)link->statusBuf, 0x150, 1, 0);
             func_003E6878(0, 0, 0, 0, 0, 0, 0, 0, link);
         }
     }
@@ -114,8 +114,8 @@ int NetGameLinkRecv(NetGameLinkRefT* link, void* packet, int len)
         link->recvPos = 0;
         link->recvLen = -1;
         link->recvTime = RpcElapsed();
-        RpcBind(D_0051EEB8, 'gmlk', 'recv');
-        RpcCall(D_0051EEB8, 1, link->handle, (int)link->recvBuf, 0, 0, 0, 0, 0, 0);
+        RpcBind(sLinkRecvState, 'gmlk', 'recv');
+        RpcCall(sLinkRecvState, 1, link->handle, (int)link->recvBuf, 0, 0, 0, 0, 0, 0);
     }
     return result;
 }
@@ -136,8 +136,8 @@ int NetGameLinkSend(NetGameLinkRefT* link, void* packet, int len)
         return 0;
     }
     link->sendPos += len;
-    RpcBind(D_0051EEC8, 'gmlk', 'send');
-    RpcCall(D_0051EEC8, 1, link->handle, 0, (int)packet, len, 0, 0, 0, 0);
+    RpcBind(sLinkSendState, 'gmlk', 'send');
+    RpcCall(sLinkSendState, 1, link->handle, 0, (int)packet, len, 0, 0, 0, 0);
     return 1;
 }
 #endif

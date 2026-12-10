@@ -359,7 +359,7 @@ struct tBEProfileSlot {
 };
 
 // How many entries Unknown288 has (see docs/unnamed_symbols.md).
-extern int D_004A11E8;
+extern int gTotalNumBolts;
 
 // What one career has collected of one kind at one location (PSP names). Size 0xC.
 struct tBEProfileCollectBits {
@@ -465,7 +465,7 @@ public:
     bool hasVisitedLocation(eBELocationID location) { return (mVisitLocFlags & (1 << location)) != 0; }
     void setLocationVisited(eBELocationID location, bool visited);
     // Whether a location on the peak has been visited (0x1523E8; see docs/unnamed_symbols.md).
-    bool hasVisitedPeak(eBEPeakID peak); // descriptive name
+    bool hasVisitedPeak(eBEPeakID peak);
 
     /* 0x000 */ bool bFirstTimeWorldCircuit; // PSP 0x19 (cBECharProfileDB)
     /* 0x004 */ tBEProfileCollectBits mCollectibles[23][1]; // by location; there is one kind

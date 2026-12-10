@@ -8,7 +8,7 @@ typedef struct {
     char Unknown0F; // the IOP effect is active
     void* Unknown10; // the effect callback
 } tUnknown00515B40;
-extern tUnknown00515B40 D_00515B40;
+extern tUnknown00515B40 sndmix;
 
 typedef struct {
     char Unknown00[0x42];
@@ -32,18 +32,18 @@ void func_003C3450(int busType)
     char* driverState = busRecord - 0x20C;
     char* effectData;
     if (*(unsigned char*)(driverState + 0x42) != 0) {
-        D_00515B40.Unknown10 = (void*)func_003CC878;
-        D_00515B40.Unknown0F = 1;
+        sndmix.Unknown10 = (void*)func_003CC878;
+        sndmix.Unknown0F = 1;
     }
     if (busType != 1) {
         func_003C0B10(2, D_0044DD70, 4);
         if (*(unsigned char*)(driverState + 0x42) != 0) {
-            D_00515B40.Unknown0F = 0;
+            sndmix.Unknown0F = 0;
         }
     } else {
         effectData = *(char**)(busRecord + 4);
         if (*(unsigned char*)(driverState + 0x42) != 0) {
-            D_00515B40.Unknown0F = busType;
+            sndmix.Unknown0F = busType;
         }
         func_003C0B10(2, effectData, SNDI_getb__FPvi(effectData + 4, 4));
     }

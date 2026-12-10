@@ -139,11 +139,11 @@ public:
 // the passes read the first).
 extern int* kBezierVUProgramsByLevel[4];
 // The fourth of those tables (kBezierVUProgramsByLevel[3]), which func_0038CE20 uses directly.
-extern int D_00504960[24];
+extern int kBezierVUProgramsLevel3[24];
 // The matrix DrawPatches multiplies its camera-driven rotation by for Unknown360 (bss).
-extern t4Matrix D_005049C0;
+extern t4Matrix gPatchBaseMatrix;
 // The scale DrawPatches gives the camera position for the angles of that rotation (-0.0005).
-extern float D_004A4440;
+extern float kBezierDepthBias;
 
 // Unnamed: see docs/unnamed_symbols.md.
 void drawWireGrid(const t3Vector* points, const t2Vector* uvs, int n);

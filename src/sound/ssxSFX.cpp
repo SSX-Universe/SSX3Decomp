@@ -931,7 +931,7 @@ void cSSXAudio::LiftWithAirTime(cRider* rider)
         view = rider->ViewIndex;
     }
     if (GetFocusRider(view) == rider && 2.0f < airTime) {
-        reinterpret_cast<cCrowdSys*>(this)->func_002A7408(view);
+        reinterpret_cast<cCrowdSys*>(this)->CROWD_StartAnticipate(view);
     }
 }
 #endif
@@ -1002,13 +1002,13 @@ void cSSXAudio::Land(cRider* rider, float speed)
     }
     if (GetFocusRider(view) == rider) {
         if (speed <= 0.0f) {
-            reinterpret_cast<cCrowdSys*>(this)->func_002A7438(view);
+            reinterpret_cast<cCrowdSys*>(this)->CROWD_StopAnticipate(view);
         } else if (speed < 0.25f) {
-            reinterpret_cast<cCrowdSys*>(this)->func_002A73A8(0, view);
+            reinterpret_cast<cCrowdSys*>(this)->CROWD_PlayTrick(0, view);
         } else if (speed < 0.65f) {
-            reinterpret_cast<cCrowdSys*>(this)->func_002A73A8(1, view);
+            reinterpret_cast<cCrowdSys*>(this)->CROWD_PlayTrick(1, view);
         } else {
-            reinterpret_cast<cCrowdSys*>(this)->func_002A73A8(2, view);
+            reinterpret_cast<cCrowdSys*>(this)->CROWD_PlayTrick(2, view);
         }
     }
     if (rider->isComputer() || !rider->isLocal()) {
@@ -1326,13 +1326,13 @@ void cSSXAudio::Wipeout(cRider* rider, float boost)
     }
     if (GetFocusRider(view) == rider) {
         if (EA::Math::fAbs(boost) <= 0.0f) {
-            reinterpret_cast<cCrowdSys*>(this)->func_002A7438(view);
+            reinterpret_cast<cCrowdSys*>(this)->CROWD_StopAnticipate(view);
         } else if (EA::Math::fAbs(boost) < 0.25f) {
-            reinterpret_cast<cCrowdSys*>(this)->func_002A73D8(0, view);
+            reinterpret_cast<cCrowdSys*>(this)->CROWD_PlayFall(0, view);
         } else if (EA::Math::fAbs(boost) < 0.65f) {
-            reinterpret_cast<cCrowdSys*>(this)->func_002A73D8(1, view);
+            reinterpret_cast<cCrowdSys*>(this)->CROWD_PlayFall(1, view);
         } else {
-            reinterpret_cast<cCrowdSys*>(this)->func_002A73D8(2, view);
+            reinterpret_cast<cCrowdSys*>(this)->CROWD_PlayFall(2, view);
         }
         func_0028F108(rider);
     }
@@ -2357,7 +2357,7 @@ void cSSXAudio::CountdownBeep(int count)
         int state = GetMusicSys()->func_002B49E0();
         if (state == 0xC9 || state == 1 || state == 2 || state == 3) {
             if (Unknown627C) {
-                GetMusicSys()->func_002B3D48(2.0f);
+                GetMusicSys()->MUSIC_FadeOut(2.0f);
             }
         }
     }
@@ -2367,7 +2367,7 @@ void cSSXAudio::CountdownBeep(int count)
             if (Unknown627C) {
                 func_0028D488();
                 func_0028CF98(0, 0, -1, 0);
-                GetMusicSys()->func_002B3A70();
+                GetMusicSys()->MUSIC_Pause();
             }
         }
     }
@@ -2379,7 +2379,7 @@ INCLUDE_ASM("sound/ssxSFX", CountdownGateDrop__9cSSXAudio);
 // The start gate drops: plays the gate sounds, starts the event's music and picks the opening speech.
 void cSSXAudio::CountdownGateDrop()
 {
-    func_002B3A98(GetMusicSys());
+    MUSIC_Resume(GetMusicSys());
     func_0028DF08();
     Unknown582C = cAudioInterface::getGame()->getAI()->getAITick();
     SFX_Play2D(0, 98);
@@ -2398,18 +2398,18 @@ void cSSXAudio::CountdownGateDrop()
             func_002A3170();
         } else if (SSXApp->GameModeMan->bIsLastHeat) {
             func_002A3400();
-            GetSpeechSys()->func_002B1758(0);
+            GetSpeechSys()->SPEECH_Choose(0);
             if (func_002A4078() || func_002A40E8()) {
                 Unknown5774 = 1;
-                Unknown5778 = GetMusicSys()->func_002B4908();
+                Unknown5778 = GetMusicSys()->MUSIC_GetSongSEDValue();
             }
         } else if (SSXApp->GameModeMan->iHeatNum == 1) {
             Unknown5774 = 1;
-            Unknown5778 = GetMusicSys()->func_002B4908();
+            Unknown5778 = GetMusicSys()->MUSIC_GetSongSEDValue();
         } else if (SSXApp->GameModeMan->iHeatNum == 2) {
             if (func_002A4078() || func_002A40E8()) {
                 Unknown5774 = 1;
-                Unknown5778 = GetMusicSys()->func_002B4908();
+                Unknown5778 = GetMusicSys()->MUSIC_GetSongSEDValue();
             }
         }
     }
@@ -2620,7 +2620,7 @@ void cSSXAudio::BigChallengeBegin(unsigned int missionId)
     WipeoutSlideEnd(cAudioInterface::getAI()->getRider(0));
     WipeoutTumbleEnd(cAudioInterface::getAI()->getRider(0));
     EndUberSpin(0);
-    if (GetMusicSys()->func_002B46E8()) {
+    if (GetMusicSys()->MUSIC_IsTransitioning()) {
         if (func_0028D960()) {
             GetMusicSys()->unknownSlot3(8);
         }

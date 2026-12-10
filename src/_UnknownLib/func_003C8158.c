@@ -48,7 +48,7 @@ typedef struct {
     tUnknownMixVoice* Unknown1DC;
 } tUnknownMixer;
 
-extern tUnknownMixer D_00515B40;
+extern tUnknownMixer sndmix;
 extern unsigned char D_0050AA62;
 
 void* SNDMEMI_allocz__Fi(int size);
@@ -66,7 +66,7 @@ void func_003C8158(int id, int format, int type, int sampleData, int loopStart, 
     tUnknownMixVoice* voice;
     int n, k;
 
-    voice = &D_00515B40.Unknown1DC[id];
+    voice = &sndmix.Unknown1DC[id];
     voice->Unknown40 = 0;
     voice->Unknown48 = 0;
     voice->Unknown50 = 0;
@@ -100,8 +100,8 @@ void func_003C8158(int id, int format, int type, int sampleData, int loopStart, 
             k = 0;
         }
     }
-    if (D_00515B40.Unknown18[n][k] != 0) {
-        voice->Unknown48 = SNDMEMI_allocz__Fi(D_00515B40.Unknown60[n][k]);
+    if (sndmix.Unknown18[n][k] != 0) {
+        voice->Unknown48 = SNDMEMI_allocz__Fi(sndmix.Unknown60[n][k]);
         init.Unknown00 = sampleData;
         init.Unknown04 = loopStart;
         init.Unknown08 = channels;
@@ -114,7 +114,7 @@ void func_003C8158(int id, int format, int type, int sampleData, int loopStart, 
         voice->Unknown48->Unknown04 = 0;
         voice->Unknown48->Unknown18 = 0xF0;
         voice->Unknown48->Unknown1A = priority;
-        D_00515B40.Unknown18[n][k](voice->Unknown48, &init);
+        sndmix.Unknown18[n][k](voice->Unknown48, &init);
         voice->Unknown44 = init.Unknown28;
         func_003C8F48(&voice->Unknown40, voice->Unknown48);
     }

@@ -550,7 +550,7 @@ public:
     void getControlCmd(tControlCmd& cmd);
     void renderFX();
     float getVertDangerAngleMin();
-    void updateRiderFX(bool unknown); // descriptive name; PS2 only: forwards to cRiderHandler::updateRiderFX
+    void updateRiderFX(bool unknown); // PS2 only: forwards to cRiderHandler::updateRiderFX
     void renderMiscFX(); // PS2 only: renders Unknown88C's emitters
     void updateLOD(); // descriptive name; PS2 only: picks mRiderLOD from the rider's view depth
     bool isLoaded();
@@ -609,12 +609,12 @@ public:
     void SetWipeoutSlideHandle(int handle) { mWipeoutSlideHandle = handle; }
     int GetWipeoutTumbleHandle() { return mWipeoutTumbleHandle; }
     void SetWipeoutTumbleHandle(int handle) { mWipeoutTumbleHandle = handle; }
-    int getRiderLOD() { return mRiderLOD; } // descriptive
+    int GetRiderLOD() { return mRiderLOD; } // descriptive
     cFocusBox* getFocusBox() { return FocusBox; }
     cPlayerShadow* getBoarderShadow() { return mBoarderShadow; } // descriptive
     float getVertAngle() { return VertAngle; } // descriptive
     bool IsInNIS() { return mPlayingNIS; }
-    bool isRiderOnScreen() { return mIsRiderOnScreen; } // descriptive
+    bool IsRiderOnScreen() { return mIsRiderOnScreen; } // descriptive
     void setWipeoutRecoveryMode(int mode) { mWipeoutRecoveryMode = mode; }
     void setInitialBoost(float power) { mInitialBoostPower = power; }
     void setBoostPowerSource(int sources) { mAllowedBoostPowerSources = sources; }

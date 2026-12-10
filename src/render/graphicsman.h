@@ -369,7 +369,7 @@ public:
     }
     int GetBlendMode() const { return static_cast<unsigned int>(CurrentDrawState()->Unknown0[1] & 0x7C) >> 2; }
     int GetAlphaSort() const { return CurrentDrawState()->Unknown0[1] & 0x3; }
-    unsigned int GetAlphaSortRef() const
+    unsigned int GetAlphaSortKey() const
     {
         return static_cast<unsigned int>(CurrentDrawState()->Unknown8 & 0x1FFFFC00) >> 10;
     }
@@ -702,6 +702,6 @@ public:
 };
 
 // The graphics manager pointer that its constructor sets (see docs/unnamed_symbols.md).
-extern cGraphicsMan* D_004A5B80;
+extern cGraphicsMan* GrMan;
 
 #endif /* RENDER_GRAPHICSMAN_H */

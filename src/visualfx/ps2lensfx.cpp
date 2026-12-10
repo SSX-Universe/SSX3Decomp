@@ -64,7 +64,7 @@ bool cPS2LensFxMan::sampleZBuffer(cLightHalo& halo, float& depth)
     int boxW = (int)halo.mZRect.W;
     int boxH = (int)halo.mZRect.H;
     unsigned int haloZ = (unsigned int)halo.mZDist;
-    cPS2GraphicsMan* graphics = static_cast<cPS2GraphicsMan*>(D_004A5B80);
+    cPS2GraphicsMan* graphics = static_cast<cPS2GraphicsMan*>(GrMan);
     tDisplayMode* mode = &graphics->DisplayModes[graphics->CurrentDisplayMode];
     Unknown64A0[0] = 0x1000000000008001;
     Unknown64A0[1] = 0xE;

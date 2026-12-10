@@ -43,7 +43,7 @@ eCamAlgoType instantReplayCams[9] = {
     CAMERA_ALGORITHM_CHASE_MATRIX,
 };
 // The default (silent) UI sounds, used when the UI engine has none.
-extern cUISoundInterface D_004A5A58;
+extern cUISoundInterface gUISoundNull;
 
 INCLUDE_ASM("replay/replay", cycleReplayCameraAlgorithm__7cReplay);
 #ifdef SKIP_ASM
@@ -500,7 +500,7 @@ bool cReplay::updateInput(bool stop)
 {
     // cUIEngine::getSoundInterface() in the PSP build: the UI's sounds, or a silent default
     cUIEngine* ui = SSXApp->getGame()->getUI();
-    cUISoundInterface* sound = &D_004A5A58;
+    cUISoundInterface* sound = &gUISoundNull;
     if (ui->mpSound) {
         sound = ui->mpSound;
     }

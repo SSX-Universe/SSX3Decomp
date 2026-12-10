@@ -332,7 +332,7 @@ void cSnowFall::render()
     t4Vector moved = cameraPos - mLastCameraPosition[view];
     mLastCameraPosition[view] = cameraPos;
 
-    cGraphicsMan* graphics = D_004A5B80;
+    cGraphicsMan* graphics = GrMan;
     graphics->PushDrawState();
     graphics->SetDefaultDrawState();
     graphics->SetDepthMask(1);

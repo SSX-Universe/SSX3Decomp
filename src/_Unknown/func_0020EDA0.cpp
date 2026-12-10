@@ -38,11 +38,11 @@ struct tUnknownRadarRider {
     /* 0x14 */ int Unknown14;   // set once Unknown10 is valid
 };
 
-extern tUnknownRadarHeader* D_004A2750;
-extern tUnknownRadarMarker* D_004A2758;
-extern int D_004A275C; // the tracker is shown
-extern int D_004A2760; // the rider table has been reset and not filled in yet
-extern cFont* D_004A2764;
+extern tUnknownRadarHeader* gpRadarCourse;
+extern tUnknownRadarMarker* gpRadarMarkers;
+extern int gHUDTrackerShown; // the tracker is shown
+extern int gRadarRidersReset; // the rider table has been reset and not filled in yet
+extern cFont* gpHUDPartFont;
 extern tUnknownRadarRider D_004C8BC8[6];
 extern tUnknownRadarIcon D_004C8C58[11]; // the bar, the viewer, AI riders, humans, the arrow, then the markers
 extern char D_004A2690[]; // "%d%%"
@@ -62,17 +62,17 @@ static inline float limitStep(float value, float previous, float limit)
 // The window shows 10000 units of course centred on the viewer.
 void tUnknownHUDRiderPart::func_0020EDA0(cRider* rider)
 {
-    if (D_004A2760 != 0) {
+    if (gRadarRidersReset != 0) {
         return;
     }
-    if (D_004A275C == 0) {
+    if (gHUDTrackerShown == 0) {
         return;
     }
     if (rider == 0) {
         return;
     }
-    tUnknownRadarMarker* markers = D_004A2758;
-    tUnknownRadarHeader* header = D_004A2750;
+    tUnknownRadarMarker* markers = gpRadarMarkers;
+    tUnknownRadarHeader* header = gpRadarCourse;
     if (header == 0) {
         return;
     }
@@ -125,21 +125,21 @@ void tUnknownHUDRiderPart::func_0020EDA0(cRider* rider)
     char text[16];
     t4Vector corner;
     sprintf(text, D_004A2690, static_cast<int>(done * 100.0f + 0.5f));
-    D_004A2764->Color = textColour;
+    gpHUDPartFont->Color = textColour;
     {
         // setScale(0.6667f, 0.6667f) written through references: retail's stores are not struct stores, so the
         // font pointer is loaded again after them (the PSP setScale goes through t2vect::x() and y()).
-        cFont* font = D_004A2764;
+        cFont* font = gpHUDPartFont;
         float& scaleX = font->Scale.x;
         float& scaleY = font->Scale.y;
         scaleX = font->BaseScale.x * 0.6667f;
         scaleY = font->BaseScale.y * 0.6667f;
     }
-    D_004A2764->ShadowColor = shadowColour;
-    D_004A2764->ShadowOffset = shadowOffset;
+    gpHUDPartFont->ShadowColor = shadowColour;
+    gpHUDPartFont->ShadowOffset = shadowOffset;
     cGraphicsMan::TheGraphicsMan->CurrentDrawState()->setDrawLayer(10);
-    D_004A2764->centertext(Unknown00.x, Unknown00.y, text);
-    D_004A2764->setScale(1.0f, 1.0f);
+    gpHUDPartFont->centertext(Unknown00.x, Unknown00.y, text);
+    gpHUDPartFont->setScale(1.0f, 1.0f);
 
     // Arrows for the riders outside the window: at the top for those ahead, at the bottom (flipped) for those
     // behind.

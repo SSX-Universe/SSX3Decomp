@@ -22,7 +22,7 @@ void cPS2GraphicsMan::func_003904A0(int index, unsigned long** chain, char** upl
         state->FillG == 0.0f && state->FillB == 0.0f) {
         return;
     }
-    tUnknownScratchpadRing* ring = D_004A4474;
+    tUnknownScratchpadRing* ring = SPRMan;
     char* packet = ring->GetBuffer(*upload, -1, 0);
     func_003905E8(index, &packet);
     *upload = ring->FlushTo(packet, 4);

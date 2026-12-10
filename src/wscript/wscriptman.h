@@ -266,7 +266,7 @@ public:
     bool hasOnFrameUpdateScript(tInstanceRecord* instance);
     cWScriptMission* findMission(unsigned int processId);
     bool previewLocalMission();
-    void cancelPreviewLocalMission(); // descriptive name
+    void cancelPreviewLocalMission();
     void func_00309D20(const tResourceID& scriptId, tInstanceRecord* instance);
     void processLocalMissionCmd();
     void update();

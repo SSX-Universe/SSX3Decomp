@@ -45,8 +45,8 @@ char D_004A1888[] = "3free";
 char D_004A1890[] = "4free";
 char D_004A1898[] = "5free";
 #endif
-const char* D_004A18A0 = D_004A15E0;
-const char* D_004A18A4 = D_004A13A0 + 0xC0;
+const char* gSelectButtonIconName = D_004A15E0;
+const char* gPreviewButtonIconName = D_004A13A0 + 0xC0;
 #ifndef SKIP_ASM
 // This unit's .sdata string literals, for its functions linked from asm.
 char D_004A18A8[] = "hud";
@@ -559,8 +559,8 @@ INCLUDE_ASM("fe/festatebigradio", onWidgetCreate__19cFEStateRequestLineP8cUIThin
 #ifdef SKIP_ASM
 // The widget names of the eight song rows ("songs0".."songs7"), their check boxes ("0box".."7box") and the six
 // free song markers ("0free".."5free"), and of the two button icons ("ps2x", "ps2sq"). Unnamed.
-extern const char* D_004A18A0;
-extern const char* D_004A18A4;
+extern const char* gSelectButtonIconName;
+extern const char* gPreviewButtonIconName;
 
 // Keeps the named widgets and sets what they show first: the cost and cash lines only in the store.
 void cFEStateRequestLine::onWidgetCreate(cUIThing* widget)
@@ -628,10 +628,10 @@ void cFEStateRequestLine::onWidgetCreate(cUIThing* widget)
     } else if (hash == GetHashValue32("btext_preview")) {
         mpPreviewButtonText = static_cast<cUIText*>(widget);
         widget->setVisible(true);
-    } else if (hash == GetHashValue32(D_004A18A0)) {
+    } else if (hash == GetHashValue32(gSelectButtonIconName)) {
         mpSelectButtonIcon = widget;
         mpSelectButtonText->setVisible(false);
-    } else if (hash == GetHashValue32(D_004A18A4)) {
+    } else if (hash == GetHashValue32(gPreviewButtonIconName)) {
         mpPreviewButtonIcon = widget;
         widget->setVisible(true);
     } else {
@@ -762,7 +762,7 @@ int cFEStateRequestLine::onWidgetMenu(cUIMenu* menu, unsigned int event, unsigne
                 cAudioInterface::bxAudio()->func_0028CF98(0, 0, -1, 1);
                 updateCurrentlyPlaying();
             } else {
-                func_002B4978(cAudioInterface::bxAudio()->GetMusicSys(), song);
+                MUSIC_PlayPreview(cAudioInterface::bxAudio()->GetMusicSys(), song);
             }
         }
         break;

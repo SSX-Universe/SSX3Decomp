@@ -531,8 +531,8 @@ public:
     int AddToNISListByVideoCategory(eNISList list, int category, int controlBits);
     int TransferNISList(eNISList to, eNISList from);
     bool IsNISListNextScriptReady(eNISList list);
-    int func_002793B8(eNISList list, eSSXScriptCategory category, bool flag, int arg0, int arg1, int arg2);
-    int func_002793F8(eNISList list, bool noTransition);
+    int AddToIdleListByScriptCategory(eNISList list, eSSXScriptCategory category, bool flag, int arg0, int arg1, int arg2);
+    int ReadyIdleList(eNISList list, bool noTransition);
     int PlayIdleList(eNISList list);
     void ResetIdleList(eNISList list);
     int GetIdleListState(eNISList list);

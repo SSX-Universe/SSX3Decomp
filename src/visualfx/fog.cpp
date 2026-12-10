@@ -90,9 +90,9 @@ static inline int fogOutCode(const cPS2GraphicsMan* graphicsMan, const t4Vector&
 // hierarchy is read, once per mesh, and miNumSphere is never checked against the 256 sprites.
 void cPS2FogParticleMan::addFogInstance(const tParticleInstanceRecord** volumes, int count, GMClipCodes clipCodes)
 {
-    cPS2GraphicsMan* graphicsMan = static_cast<cPS2GraphicsMan*>(D_004A5B80);
+    cPS2GraphicsMan* graphicsMan = static_cast<cPS2GraphicsMan*>(GrMan);
     if (graphicsMan->Unknown6B90 == 0) {
-        graphicsMan->UpdateViewMatrices();
+        graphicsMan->ComputeNetMatrix();
     }
     for (int i = 0; i < count; i++) {
         const tParticleInstanceRecord* volume = volumes[i];

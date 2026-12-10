@@ -37,8 +37,8 @@
 #include "sound/audiointerface.h"
 #include "sound/ssxaudio.h"
 
-extern int D_004A1A70;
-extern int D_004A4E8C; // unnamed; set to 4 before the challenge popup opens
+extern int gFEPath;
+extern int gNumAIRidersToPreselect; // unnamed; set to 4 before the challenge popup opens
 
 // The data of event 0x102 (no source name).
 struct tUnknownNetErrorReply {
@@ -84,7 +84,7 @@ INCLUDE_ASM("fe/festatenetaccount", setFEPath__Fi);
 #ifdef SKIP_ASM
 void setFEPath(int path)
 {
-    D_004A1A70 = path;
+    gFEPath = path;
     if (path == 0) {
         if (BuddyMan::mBuddyMan && BuddyMan::mBuddyMan->func_00261460()) {
             if (!BuddyMan::mBuddyMan) {
@@ -530,7 +530,7 @@ void cFEStateNet::func_001A9578(cUIState* state, unsigned int event)
     if (event == 0xF || event == 0x14) {
         func_001A93D0(state, event);
         cUIState* next;
-        if (LobbyMan::mLobbyMan->func_0025DA90() && D_004A4E88 == 0) {
+        if (LobbyMan::mLobbyMan->func_0025DA90() && gNetChallengePending == 0) {
             next = new ("cFEStateChatRoom", 0, 0) cFEStateChatRoom(mpEngine);
         } else {
             next = new ("cFEStateOnlineMainMenu", 0, 0) cFEStateOnlineMainMenu(mpEngine);
@@ -1724,7 +1724,7 @@ void cFEStateNet::func_001ABCD0(const char* name, cUIState* popup, unsigned int 
         MEM_fill(&cBERules::mRules, 0, 0x20);
         {
             LobbyMan* lobby = LobbyMan::mLobbyMan;
-            D_004A4E8C = 4;
+            gNumAIRidersToPreselect = 4;
             cBXString player(name);
             lobby->Unknown98 = player;
         }

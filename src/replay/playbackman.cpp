@@ -31,7 +31,7 @@ INCLUDE_ASM("replay/playbackman", __12cPlaybackMani);
 #ifdef SKIP_ASM
 // The directory and path format of the playback file (unnamed; see docs/unnamed_symbols.md).
 extern const char* kPlaybackPath;
-extern const char* D_004A3418;
+extern const char* kpPlaybackBigFile;
 
 // Records and plays with its own pad and input, on the first player's input map.
 cPlaybackMan::cPlaybackMan(int maxPlaybackFiles)
@@ -53,7 +53,7 @@ cPlaybackMan::cPlaybackMan(int maxPlaybackFiles)
     InputPad = new ("cInputPad", 0x20000000, 0) cInputPad;
     Input = new ("cInput", 0x20000000, 0) cInput(InputPad, map);
     char path[256];
-    sprintf(path, D_004A3418, kPlaybackPath);
+    sprintf(path, kpPlaybackBigFile, kPlaybackPath);
     BigFile = new ("BigFile", 0, 0) cBigFile;
     BigFile->open(path, 0);
 }
@@ -172,7 +172,7 @@ bool cPlaybackMan::isLoaded(unsigned int id)
 INCLUDE_ASM("replay/playbackman", load__12cPlaybackManUi);
 #ifdef SKIP_ASM
 // The path format and extension of a playback file (unnamed; see docs/unnamed_symbols.md).
-extern const char* D_004A3414;
+extern const char* kpPlaybackFileFormat;
 extern char D_004A3430[];
 
 // Starts loading the mission's playback file in the background, if it isn't already in memory.
@@ -185,7 +185,7 @@ bool cPlaybackMan::load(unsigned int id)
         AsyncFileNum = index;
         AsyncHandle = -1;
         char path[256];
-        sprintf(path, D_004A3414, D_004A3430, kPlaybackPath, Location, PlaybackFiles[index].Id);
+        sprintf(path, kpPlaybackFileFormat, D_004A3430, kPlaybackPath, Location, PlaybackFiles[index].Id);
         AsyncHandle = ASYNCFILE_load(path, 0x100);
         if (AsyncHandle >= 0)
             return true;

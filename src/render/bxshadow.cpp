@@ -63,8 +63,8 @@ float cSplashToggles::m_CrystalMinPushOffSpeed = 0.02f;
 float cSplashToggles::m_CrystalMaxPushOffSpeed = 0.02f;
 float cSplashToggles::m_CrystalMaxVelocity = 5.0f;
 float cSplashToggles::m_CrystalMaxRotationChange = 360.0f;
-float D_004A431C = 3.4028235e+38f; // FLT_MAX: the starting minimum of the bone bounds
-float D_004A4320 = -3.4028235e+38f; // -FLT_MAX: the starting maximum
+float kShadowBoundsMin = 3.4028235e+38f; // FLT_MAX: the starting minimum of the bone bounds
+float kShadowBoundsMax = -3.4028235e+38f; // -FLT_MAX: the starting maximum
 int cDepthFog::m_Enable = 1;
 int cDepthFog::m_OverrideWP = 0;
 float cDepthFog::m_NearPlane = 8500.0f;
@@ -158,12 +158,12 @@ void cPlayerShadow::CalculateShadowProjection(const t3Vector& pos, const t3Vecto
     mProjMat.Unknown00[1][3] = -trans.y;
     mProjMat.Unknown00[2][3] = -trans.z;
 
-    float minX = D_004A431C;
-    float minY = D_004A431C;
-    float minZ = D_004A431C;
-    float maxX = D_004A4320;
-    float maxY = D_004A4320;
-    float maxZ = D_004A4320;
+    float minX = kShadowBoundsMin;
+    float minY = kShadowBoundsMin;
+    float minZ = kShadowBoundsMin;
+    float maxX = kShadowBoundsMax;
+    float maxY = kShadowBoundsMax;
+    float maxZ = kShadowBoundsMax;
     for (int i = 0; i < 6; i++) {
         t4Vector bone = skelMatrices[ShadowBone[i]].getOffset();
         t4Vector p = transform(mProjMat, bone);
@@ -265,7 +265,7 @@ INCLUDE_ASM("render/bxshadow", AddShadow__13cPlayerShadow);
 #ifdef SKIP_ASM
 void cPlayerShadow::AddShadow()
 {
-    D_004A5B80->AddProjectiveTexture(t4Vector(mProjPos, 1.0f), mCProjMat, mUVProjMat, 1.0f,
+    GrMan->AddProjectiveTexture(t4Vector(mProjPos, 1.0f), mCProjMat, mUVProjMat, 1.0f,
                                                        mLockTexture);
 }
 #endif
@@ -285,8 +285,8 @@ INCLUDE_ASM("render/bxshadow", _$_13cPlayerShadow);
 cPlayerShadow::~cPlayerShadow()
 {
     if (mLockTexture >= 0) {
-        static_cast<cPS2GraphicsMan*>(D_004A5B80)->mpTexMan->UnlockTexture(mLockTexture);
-        D_004A5B80->RemoveTexture(mLockTexture);
+        static_cast<cPS2GraphicsMan*>(GrMan)->mpTexMan->UnlockTexture(mLockTexture);
+        GrMan->RemoveTexture(mLockTexture);
         mLockTexture = -1;
     }
 }
@@ -298,7 +298,7 @@ INCLUDE_ASM("render/bxshadow", LockShadowTexture__13cPlayerShadow);
 void cPlayerShadow::LockShadowTexture()
 {
     if (mLockTexture < 0) {
-        mLockTexture = D_004A5B80->AddLockedFrameTexture(mShadowTexWidth, mShadowTexHeight, 2);
+        mLockTexture = GrMan->AddLockedFrameTexture(mShadowTexWidth, mShadowTexHeight, 2);
     }
 }
 #endif

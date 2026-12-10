@@ -29,7 +29,7 @@ public:
     int getIndexB(int first, int second);             // value B for the key, or -1
     void setIndexB(int first, int second, int value); // sets value B; -1 clears it
     int getIndexA(int first, int second);             // value A
-    void setIndexA(int first, int second, int value); // descriptive name
+    void setIndexA(int first, int second, int value);
 
     /* 0x0000 */ tUnknownBoltIndexNode mNodes[400];
     /* 0x1900 */ tUnknownBoltIndexNode* mBuckets[400];
@@ -93,7 +93,7 @@ int func_0019DD10(const void* a, const void* b);
 int func_0019DE18(const void* a, const void* b);
 
 // The index (small data), and the manager (set while it exists).
-extern cBoltFileIndexManager* D_004A1968;
-extern tUnknownBoltFileManager* D_004A196C;
+extern cBoltFileIndexManager* gpBoltFileIndexManager;
+extern tUnknownBoltFileManager* gpBoltFileManager;
 
 #endif /* FE_FEBOLTFILEMANAGER_H */

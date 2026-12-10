@@ -214,9 +214,9 @@ INCLUDE_ASM("animation/gameanimmap", clearGraftingMask__14cRiderAnimBase);
 // Out-of-line copy of cRiderAnimBase::clearGraftingMask (ai/rideranim.h).
 #endif
 
-INCLUDE_ASM("animation/gameanimmap", func_003159B8__17tUnknownAnimFlagsi);
+INCLUDE_ASM("animation/gameanimmap", moveFlag__17tUnknownAnimFlagsi);
 #ifdef SKIP_ASM
-void tUnknownAnimFlags::func_003159B8(int bit)
+void tUnknownAnimFlags::moveFlag(int bit)
 {
     unsigned long mask = 1ul << bit;
     unsigned long moved = mask & Unknown0;
@@ -225,9 +225,9 @@ void tUnknownAnimFlags::func_003159B8(int bit)
 }
 #endif
 
-INCLUDE_ASM("animation/gameanimmap", func_003159E8__C17tUnknownAnimFlagsi);
+INCLUDE_ASM("animation/gameanimmap", isSet__C17tUnknownAnimFlagsi);
 #ifdef SKIP_ASM
-bool tUnknownAnimFlags::func_003159E8(int bit) const
+bool tUnknownAnimFlags::isSet(int bit) const
 {
     unsigned long mask = 1ul << bit;
     return (Unknown0 & mask) != 0;

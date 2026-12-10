@@ -372,10 +372,10 @@ INCLUDE_ASM("fe/feinput", update__8cFEInput);
 void cFEInput::update()
 {
     mbKeyReady = false;
-    if (D_004A33F0) {
+    if (gpUsbKeyboard) {
         miAsciiKey = 0;
         miVKey = 0;
-        if (func_00266BA8(D_004A33F0, 0, &miVKey, &miAsciiKey)) {
+        if (func_00266BA8(gpUsbKeyboard, 0, &miVKey, &miAsciiKey)) {
             mbKeyReady = true;
         }
     }

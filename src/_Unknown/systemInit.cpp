@@ -31,13 +31,13 @@ void systemInit()
     char* heap;
     int heapStart;
 
-    D_004A3E94->init();
-    D_004A3E94->loadModule("SIO2MAN.IRX", 1, 0, 0);
-    D_004A3E94->loadModule("PADMAN.IRX", 1, 0, 0);
-    D_004A3E94->loadModule("LIBSD.IRX", 1, 0, 0);
-    D_004A3E94->loadModule("SNDDRV.IRX", 1, 0, 0);
-    D_004A3E94->loadModule("MCMAN.IRX", 1, 0, 0);
-    D_004A3E94->loadModule("MCSERV.IRX", 1, 0, 0);
+    gpIopLoader->init();
+    gpIopLoader->loadModule("SIO2MAN.IRX", 1, 0, 0);
+    gpIopLoader->loadModule("PADMAN.IRX", 1, 0, 0);
+    gpIopLoader->loadModule("LIBSD.IRX", 1, 0, 0);
+    gpIopLoader->loadModule("SNDDRV.IRX", 1, 0, 0);
+    gpIopLoader->loadModule("MCMAN.IRX", 1, 0, 0);
+    gpIopLoader->loadModule("MCSERV.IRX", 1, 0, 0);
     func_00409940();
     func_003FF4A8(0);
     sceCdReadClock(&clock);

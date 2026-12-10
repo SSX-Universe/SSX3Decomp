@@ -88,7 +88,7 @@ void cConveyorNode::render()
     if (!cWorld::getTheWorld()->isValid(Instance)) {
         return;
     }
-    cGraphicsMan* graphics = D_004A5B80;
+    cGraphicsMan* graphics = GrMan;
     if (graphics->ClipBoundBox(t4Vector(Instance->m_fvMin, 1.0f), t4Vector(Instance->m_fvMax, 1.0f),
                                graphics->GetNetMatrix()) == 1) {
         return;

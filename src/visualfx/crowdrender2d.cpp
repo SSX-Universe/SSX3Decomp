@@ -10,7 +10,7 @@
 // cCrowdRender2D/cCrowdAnim2D methods; see docs/unnamed_symbols.md). They take the object as a plain pointer
 // until the class is known.
 
-// The one texture set: 16 shape names, the located shapes (zero) and texture IDs (-1) filled in by func_002DB748.
+// The one texture set: 16 shape names, the located shapes (zero) and texture IDs (-1) filled in by loadCrowdTextures.
 tUnknownCrowdTexSet D_00445D38[1] = {{0, 16, {"an00", "an01", "an02", "an03", "an04", "an05", "an06", "an07", "an08", "an09", "an10", "an11", "an12", "an13", "an14", "an15"}, {0}, {-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1}}};
 // One step of a crowd animation's state change (no source name).
 struct tUnknownCrowdAnimStep {
@@ -18,14 +18,14 @@ struct tUnknownCrowdAnimStep {
     int PlayType; // how to play it
     int When;     // 0: at the first frame, 1: at the last frame, 2: at once
 };
-tUnknownCrowdAnimStep D_00445E10[1] = {{0, 4, 3}}; // the next 4 bytes are alignment padding
-int D_00445E20[4] = {0}; // each state's first step
+tUnknownCrowdAnimStep gCrowdAnimSteps[1] = {{0, 4, 3}}; // the next 4 bytes are alignment padding
+int gCrowdStateFirstStep[4] = {0}; // each state's first step
 
 INCLUDE_ASM("visualfx/crowdrender2d", func_002DB6D8__FPv);
 #ifdef SKIP_ASM
 void* func_002DB6D8(void* object)
 {
-    func_002DB748(static_cast<tUnknownCrowdRender2D*>(object));
+    loadCrowdTextures(static_cast<tUnknownCrowdRender2D*>(object));
     return object;
 }
 #endif
@@ -34,23 +34,23 @@ INCLUDE_ASM("visualfx/crowdrender2d", func_002DB700__FPvi);
 #ifdef SKIP_ASM
 void func_002DB700(void* object, int flags)
 {
-    func_002DB890(static_cast<tUnknownCrowdRender2D*>(object));
+    purgeCrowdTextures(static_cast<tUnknownCrowdRender2D*>(object));
     if ((flags & 1) != 0) {
         operator delete(object);
     }
 }
 #endif
 
-INCLUDE_ASM("visualfx/crowdrender2d", func_002DB748__FP21tUnknownCrowdRender2D);
+INCLUDE_ASM("visualfx/crowdrender2d", loadCrowdTextures__FP21tUnknownCrowdRender2D);
 #ifdef SKIP_ASM
 // Loads the shape file and adds a texture for every shape of every set.
-void func_002DB748(tUnknownCrowdRender2D* crowd)
+void loadCrowdTextures(tUnknownCrowdRender2D* crowd)
 {
     crowd->Unknown00 = FILE_load(D_004875C0, 0x5000000);
     for (int i = 0; i < 1; i++) {
         for (int j = 0; j < D_00445D38[i].Unknown04; j++) {
             D_00445D38[i].Unknown58[j] = SHAPE_locate(crowd->Unknown00, D_00445D38[i].Unknown08[j]);
-            D_00445D38[i].Unknown98[j] = D_004A5B80->AddTexture(
+            D_00445D38[i].Unknown98[j] = GrMan->AddTexture(
                 D_00445D38[i].Unknown58[j], D_00445D38[i].Unknown08[j], GM_TEXTYPE_DYNAMIC, false, -1);
         }
     }
@@ -61,34 +61,34 @@ void func_002DB748(tUnknownCrowdRender2D* crowd)
 }
 #endif
 
-INCLUDE_ASM("visualfx/crowdrender2d", func_002DB890__FP21tUnknownCrowdRender2D);
+INCLUDE_ASM("visualfx/crowdrender2d", purgeCrowdTextures__FP21tUnknownCrowdRender2D);
 #ifdef SKIP_ASM
-void func_002DB890(tUnknownCrowdRender2D* crowd)
+void purgeCrowdTextures(tUnknownCrowdRender2D* crowd)
 {
     for (int i = 0; i < 1; i++) {
         for (int j = 0; j < D_00445D38[i].Unknown04; j++) {
-            D_004A5B80->RemoveTexture(D_00445D38[i].Unknown98[j]);
+            GrMan->RemoveTexture(D_00445D38[i].Unknown98[j]);
         }
     }
     MEM_free(crowd->Unknown00);
 }
 #endif
 
-INCLUDE_ASM("visualfx/crowdrender2d", func_002DB980__FPv);
+INCLUDE_ASM("visualfx/crowdrender2d", newCrowdAnim__FPv);
 #ifdef SKIP_ASM
 // Allocates a 0x20-byte object and constructs it from data. The class is not known yet, so the new expression
-// is written as its operator new call followed by the constructor, func_002DB9C8.
-void* func_002DB980(void* data)
+// is written as its operator new call followed by the constructor, initCrowdAnim.
+void* newCrowdAnim(void* data)
 {
     void* memory = operator new(0x20, D_004875D8, 0x20000000, 0);
-    return func_002DB9C8(memory, data);
+    return initCrowdAnim(memory, data);
 }
 #endif
 
-INCLUDE_ASM("visualfx/crowdrender2d", func_002DB9C8__FPvT0);
+INCLUDE_ASM("visualfx/crowdrender2d", initCrowdAnim__FPvT0);
 #ifdef SKIP_ASM
 // Constructs the 0x20-byte crowd animation object in memory (see tUnknownCrowdAnim2D).
-void* func_002DB9C8(void* memory, void* data)
+void* initCrowdAnim(void* memory, void* data)
 {
     tUnknownCrowdAnim2D* anim = static_cast<tUnknownCrowdAnim2D*>(memory);
     anim->Data = data;
@@ -107,11 +107,11 @@ INCLUDE_RODATA("visualfx/crowdrender2d", D_004875C0);
 
 INCLUDE_RODATA("visualfx/crowdrender2d", D_004875D8);
 
-INCLUDE_ASM("visualfx/crowdrender2d", func_002DBA08__FPviiP13eAnimPlayType);
+INCLUDE_ASM("visualfx/crowdrender2d", nextAnimFrame__FPviiP13eAnimPlayType);
 #ifdef SKIP_ASM
 // The next frame of a crowd animation. The two ping-pong types turn into each other at either end.
 // object is the cCrowdAnim2D; it isn't used.
-int func_002DBA08(void* object, int frame, int numFrames, eAnimPlayType* playType)
+int nextAnimFrame(void* object, int frame, int numFrames, eAnimPlayType* playType)
 {
     switch (*playType) {
     case kAT_Fwd:
@@ -157,11 +157,11 @@ int func_002DBA08(void* object, int frame, int numFrames, eAnimPlayType* playTyp
 }
 #endif
 
-INCLUDE_ASM("visualfx/crowdrender2d", func_002DBAC0__FPv);
+INCLUDE_ASM("visualfx/crowdrender2d", updateCrowdAnim__FPv);
 #ifdef SKIP_ASM
 // Advances a crowd animation: after its interval, steps the frame, changing to the state's texture set when
 // the step allows it.
-void func_002DBAC0(void* object)
+void updateCrowdAnim(void* object)
 {
     tUnknownCrowdAnim2D* anim = static_cast<tUnknownCrowdAnim2D*>(object);
     int tick = cAppMan::TheAppMan->Tick;
@@ -169,12 +169,12 @@ void func_002DBAC0(void* object)
         return;
     }
     anim->Unknown18 = tick;
-    tUnknownCrowdAnimStep* row = &D_00445E10[D_00445E20[anim->Unknown00]];
+    tUnknownCrowdAnimStep* row = &gCrowdAnimSteps[gCrowdStateFirstStep[anim->Unknown00]];
     // Retail adds the offset first, as integer arithmetic does.
     tUnknownCrowdAnimStep* step = reinterpret_cast<tUnknownCrowdAnimStep*>(
         anim->Unknown04 * sizeof(tUnknownCrowdAnimStep) + reinterpret_cast<unsigned int>(row));
     if (step->Set == anim->Unknown04) {
-        anim->Unknown0C = func_002DBA08(anim, anim->Unknown0C, D_00445D38[step->Set].Unknown04,
+        anim->Unknown0C = nextAnimFrame(anim, anim->Unknown0C, D_00445D38[step->Set].Unknown04,
                                         reinterpret_cast<eAnimPlayType*>(&anim->Unknown08));
     } else {
         switch (step->When) {
@@ -191,7 +191,7 @@ void func_002DBAC0(void* object)
                     anim->Unknown0C = 0;
                 }
             } else {
-                anim->Unknown0C = func_002DBA08(anim, anim->Unknown0C, D_00445D38[anim->Unknown04].Unknown04,
+                anim->Unknown0C = nextAnimFrame(anim, anim->Unknown0C, D_00445D38[anim->Unknown04].Unknown04,
                                                 reinterpret_cast<eAnimPlayType*>(&anim->Unknown08));
             }
             break;
@@ -208,14 +208,14 @@ void func_002DBAC0(void* object)
                     anim->Unknown0C = 0;
                 }
             } else {
-                anim->Unknown0C = func_002DBA08(anim, anim->Unknown0C, D_00445D38[anim->Unknown04].Unknown04,
+                anim->Unknown0C = nextAnimFrame(anim, anim->Unknown0C, D_00445D38[anim->Unknown04].Unknown04,
                                                 reinterpret_cast<eAnimPlayType*>(&anim->Unknown08));
             }
             break;
         case 2:
             anim->Unknown04 = step->Set;
             anim->Unknown08 = step->PlayType;
-            anim->Unknown0C = func_002DBA08(anim, anim->Unknown0C, D_00445D38[anim->Unknown04].Unknown04,
+            anim->Unknown0C = nextAnimFrame(anim, anim->Unknown0C, D_00445D38[anim->Unknown04].Unknown04,
                                             reinterpret_cast<eAnimPlayType*>(&anim->Unknown08));
             break;
         }

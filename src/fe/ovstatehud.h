@@ -50,8 +50,8 @@ struct tUnknownHUDRiderPart {
     /* 0x34 */ int Unknown34; // the AI index the trackers last drew for
     // 0x38: vtable pointer
 };
-extern int D_004A2768; // set while the parts' icons and font are loaded; cleared with the last instance
-extern int D_004A276C; // number of live tUnknownHUDRiderPart instances
+extern int gHUDRiderPartLoaded; // set while the parts' icons and font are loaded; cleared with the last instance
+extern int gHUDRiderPartCount; // number of live tUnknownHUDRiderPart instances
 
 // The HUD elements: the index into a layout table of tHUDDef (D_004768B0 one player, D_004773F0 split screen,
 // 80 entries each). PSP names (gHUD1P has 92), placed by aligning the two tables in order: the matched entries
@@ -238,7 +238,7 @@ public:
                       const tARGB& colour);
     // Unnamed: draws boost gauge set `set` as a bottom piece, numMidSegments middle pieces and a top piece, filled
     // from the bottom by fill (1.0 draws it all); rect, if given, receives the drawn area.
-    void func_0021D1A0(float fill, float sx, float sy, const tHUDDef* defs, char element, int set,
+    void renderBar(float fill, float sx, float sy, const tHUDDef* defs, char element, int set, // descriptive name
                        const tBarConfig* bar, const tARGB& colour, int flags, tRect* rect);
     void renderFinishMessage(const tHUDDef* defs, tHUDRiderInfo* info, int flags, bool timeUp);
     // One letter of "UBERSUPER" (PSP name): letter idx in the HUD font, with kind 1 or 2 also its background, and

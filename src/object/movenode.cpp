@@ -494,7 +494,7 @@ void cMoveNode::render()
         return;
     }
     int flags = 0;
-    cGraphicsMan* graphics = D_004A5B80;
+    cGraphicsMan* graphics = GrMan;
     if (ModifierBlock) {
         ModifierBlock->render();
         if (ModifierBlock->getTransformModifier() && ModifierBlock->getTransformModifier()->getTransformType() == 7) {
@@ -558,7 +558,7 @@ void cMoveNode::renderModel(const t4Matrix* animMats, int flags)
         return;
     }
     const t4Matrix* textureMat = 0;
-    cGraphicsMan* graphics = D_004A5B80;
+    cGraphicsMan* graphics = GrMan;
     t4Matrix mat;
     if (hasTextureMat()) {
         textureMat = getTextureMat(mat);

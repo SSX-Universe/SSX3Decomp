@@ -102,7 +102,7 @@ void cUIText::updateLocale()
 INCLUDE_ASM("ui/uitext", render2D__7cUITextff);
 #ifdef SKIP_ASM
 extern unsigned short gpUINumChars[];
-extern t2Vector D_004A5A60;
+extern t2Vector gTextShadowOffset;
 void usprintf(unsigned short* dest, const char* format, ...);
 
 // Draws the text at its position plus the parent's offset, one line at a time. Lines that don't fit are cut
@@ -147,7 +147,7 @@ void cUIText::render2D(float x, float y)
         tARGB colour = mShadowColour;
         colour.A = mColour.A;
         font->ShadowColor = colour;
-        font->setShadowOffset(D_004A5A60);
+        font->setShadowOffset(gTextShadowOffset);
     } else {
         font->clearShadowOffset();
     }

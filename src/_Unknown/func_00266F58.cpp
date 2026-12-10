@@ -9,6 +9,6 @@ void voipSetLevel(void* voip, int level, int unknown)
 {
     if (*static_cast<int*>(voip) != 0)
         func_003F6C10(level, unknown);
-    D_004A33F8 = level;
+    gVoipLevel = level;
 }
 #endif

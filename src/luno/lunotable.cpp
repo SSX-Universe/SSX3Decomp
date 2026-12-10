@@ -89,10 +89,10 @@ luno::cLunoTable& luno::cLunoTable::operator=(const luno::cLunoTable& other)
 }
 #endif
 
-INCLUDE_ASM("luno/lunotable", func_002250E0__CQ24luno10cLunoTableUi);
+INCLUDE_ASM("luno/lunotable", get__CQ24luno10cLunoTableUi);
 #ifdef SKIP_ASM
 // get for an index key: each entry is compared with a temporary index value.
-const luno::cLunoVar& luno::cLunoTable::func_002250E0(unsigned int index) const
+const luno::cLunoVar& luno::cLunoTable::get(unsigned int index) const
 {
     const cLunoTableEntry* entry = &Data->Entries[index % Data->Modulus];
     if (entry->Value.Type != kLunoVarNil) {

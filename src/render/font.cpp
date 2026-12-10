@@ -151,7 +151,7 @@ void cFont::purge()
     delete[] Glyphs;
     Glyphs = 0;
     NumGlyphs = 0;
-    cGraphicsMan* graphics = D_004A5B80;
+    cGraphicsMan* graphics = GrMan;
     if (TextureID >= 0) {
         graphics->RemoveTexture(TextureID);
     }
@@ -163,7 +163,7 @@ INCLUDE_ASM("render/font", downloadTexture__5cFontPC5SHAPE);
 // Uploads the font's 4-bit image with a white palette whose alpha ramps from clear to solid.
 void cFont::downloadTexture(const SHAPE* shape)
 {
-    cGraphicsMan* graphics = D_004A5B80;
+    cGraphicsMan* graphics = GrMan;
     int height = 1;
     do {
         height <<= 1;
@@ -209,7 +209,7 @@ INCLUDE_ASM("render/font", text__5cFontffPCc);
 // Draws str at (x, y), with a drop shadow one layer further back when the font has a shadow offset.
 void cFont::text(float x, float y, const char* str)
 {
-    cGraphicsMan* graphics = D_004A5B80;
+    cGraphicsMan* graphics = GrMan;
     graphics->m_pCurrentDrawState->m_textureState.m_texid[0] = getTextureID();
     t4Vector position(x + Offset.x * Scale.x, y + Offset.y * Scale.y, 0.0f, 0.0f);
 
@@ -233,7 +233,7 @@ INCLUDE_ASM("render/font", text__5cFontffPCUs);
 #ifdef SKIP_ASM
 void cFont::text(float x, float y, const unsigned short* str)
 {
-    cGraphicsMan* graphics = D_004A5B80;
+    cGraphicsMan* graphics = GrMan;
     graphics->m_pCurrentDrawState->m_textureState.m_texid[0] = getTextureID();
     t4Vector position(x + Offset.x * Scale.x, y + Offset.y * Scale.y, 0.0f, 0.0f);
 

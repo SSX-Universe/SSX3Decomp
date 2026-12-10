@@ -65,9 +65,9 @@ void tUnknownScratchpadRing::func_0038F300(int mode)
     }
     int total = DefaultSize * BufferCount;
     if (total < 0x400) {
-        D_004A5B84 = reinterpret_cast<void*>(0x70000000 + total * 16);
+        gpScratchpadWork = reinterpret_cast<void*>(0x70000000 + total * 16);
     } else {
-        D_004A5B84 = 0;
+        gpScratchpadWork = 0;
     }
     waitFromScratchpad();
     waitToScratchpad();
@@ -163,8 +163,8 @@ INCLUDE_ASM("render/ps2scratchpad", loadScratchpad__FPvii);
 #ifdef SKIP_ASM
 void* loadScratchpad(void* ptr, int size, int mode)
 {
-    dmaToScratchpad(ptr, D_004A5B84, size >> 4, mode);
-    return D_004A5B84;
+    dmaToScratchpad(ptr, gpScratchpadWork, size >> 4, mode);
+    return gpScratchpadWork;
 }
 #endif
 
@@ -172,7 +172,7 @@ INCLUDE_ASM("render/ps2scratchpad", storeScratchpad__FPvii);
 #ifdef SKIP_ASM
 void storeScratchpad(void* ptr, int size, int mode)
 {
-    dmaFromScratchpad(D_004A5B84, ptr, size >> 4, mode);
+    dmaFromScratchpad(gpScratchpadWork, ptr, size >> 4, mode);
 }
 #endif
 

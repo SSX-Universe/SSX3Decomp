@@ -37,7 +37,7 @@ public:
 };
 
 // Moves a block to a new one of size bytes (0x00319BD8; no known name).
-void* func_00319BD8(void* ptr, unsigned int size);
+void* resizeBlock(void* ptr, unsigned int size); // descriptive name
 
 // new with a debug name for the memory tracker (cMemMan). flags and align as for the array form below.
 void* operator new(unsigned int size, const char* name, int flags, int align);

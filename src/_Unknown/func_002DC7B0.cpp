@@ -20,8 +20,8 @@ void cPS2FogParticleMan::platformrender()
     int left = miNumSphere;
     int start = 0;
     // The size is read as a signed 28-bit field.
-    int max = ((D_004A4474->DefaultSize << 4 >> 4) - 4) * 2 / 5 - 1;
-    cPS2GraphicsMan* graphics = static_cast<cPS2GraphicsMan*>(D_004A5B80);
+    int max = ((SPRMan->DefaultSize << 4 >> 4) - 4) * 2 / 5 - 1;
+    cPS2GraphicsMan* graphics = static_cast<cPS2GraphicsMan*>(GrMan);
     if (left <= 0) {
         return;
     }
@@ -33,7 +33,7 @@ void cPS2FogParticleMan::platformrender()
             n = left;
         }
         unsigned long* packet =
-            reinterpret_cast<unsigned long*>(D_004A4474->GetBuffer(reinterpret_cast<char*>(buffer), -1, 0));
+            reinterpret_cast<unsigned long*>(SPRMan->GetBuffer(reinterpret_cast<char*>(buffer), -1, 0));
         int odd;
         int qwc;
         float st0[2];
@@ -80,7 +80,7 @@ void cPS2FogParticleMan::platformrender()
             *packet++ = 0;
         }
         unsigned long* end =
-            reinterpret_cast<unsigned long*>(D_004A4474->FlushTo(reinterpret_cast<char*>(packet), 4));
+            reinterpret_cast<unsigned long*>(SPRMan->FlushTo(reinterpret_cast<char*>(packet), 4));
         // AddDMAToWorld, with VifPtr set past the end directly.
         cPS2DeferManager* deferMan = graphics->mpDeferMan;
         sDrawState* drawState = graphics->m_pCurrentDrawState;

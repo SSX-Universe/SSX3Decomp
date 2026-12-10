@@ -438,7 +438,7 @@ INCLUDE_ASM("inline/graphicsman_393FB8", GetBlendMode__C12cGraphicsMan);
 
 INCLUDE_ASM("inline/graphicsman_393FB8", GetAlphaSort__C12cGraphicsMan);
 
-INCLUDE_ASM("inline/graphicsman_393FB8", GetAlphaSortRef__C12cGraphicsMan);
+INCLUDE_ASM("inline/graphicsman_393FB8", GetAlphaSortKey__C12cGraphicsMan);
 
 INCLUDE_ASM("inline/graphicsman_393FB8", ClearProjTextures__12cGraphicsMan);
 

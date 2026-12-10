@@ -213,7 +213,7 @@ void SNDSYS_removeuserdataclient(void (*callback)(struct SNDUSERDATACBINFO* info
 // Packs an event header into one word.
 int SPCH_MakeEventSpec(int type, int unknown, int id);
 // The speech library's event handler; numArgs word arguments follow.
-extern void (*D_004A482C)(int header, int numArgs, ...);
+extern void (*gSPCH_AddEvent)(int header, int numArgs, ...);
 
 // Banks and voices
 int SNDbankadd(int* pHandle, void* pData);
@@ -341,7 +341,7 @@ int SNDSTRM_timemult(int handle, int value);
 void func_003D0D70(int id);
 // What SNDSYSI_init calls (the PSP SNDSYSI_init calls SNDMEMI_init, SNDI_randomseed, SNDI_mutexalloc,
 // SNDMEMI_allocd, SNDPLATFORM_init, SNDPLATFORM_restore, SNDI_mutexfree and SNDI_spkrconfig in the same places).
-extern signed char D_0044E180[]; // SNDSYSI_init sets its first byte to 0x53 (not gp-addressed)
+extern signed char sndlibauthor[]; // SNDSYSI_init sets its first byte to 0x53 (not gp-addressed)
 void func_003C8468(int voice);
 unsigned int func_003D2350(int slot); // sets a slot up
 int func_003D25F0(int id, const char* path, int latency, void* stream, int requests, int unknown, char* buffer, int size);
@@ -753,8 +753,8 @@ void SNDI_midiparsepitchbend(int seqindex, SNDMIDICHAN* smc, int channel, int ls
 void SNDI_midiprocesstick(int seqindex);
 int SNDI_pantoazimuth(int pan);
 // The lock and unlock hooks SNDSYS_entercritical/leavecritical call (PSP: Snd::gMutexLockFn, gMutexUnlockFn).
-extern void (*D_0044C46C)();
-extern void (*D_0044C470)();
+extern void (*gMutexLockFn)();
+extern void (*gMutexUnlockFn)();
 
 // The library's internal (...I_) functions are C++-mangled on the PS2, so they're declared outside extern "C".
 // Sets the sound system up on a heap of size bytes; 0, or the negative error from SNDSYS_getopts or the platform.
@@ -855,7 +855,7 @@ void SNDI_mutexlock();
 void SNDI_mutexunlock();
 void* SNDBANKI_getppatch(BANKVER5* header, int patch); // a patch of a bank
 // The envelope a timbre gets when its tags give none (unnamed).
-extern signed char D_0044C580[8];
+extern signed char snddefaultenvelope[8];
 int SNDI_parsetimbre(void** cursor, SNDIPATCHHEADER* patch); // reads the next timbre; 0 after the last
 // What a user-data client is told (PSP names).
 struct SNDUSERDATACBINFO {

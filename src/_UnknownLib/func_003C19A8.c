@@ -41,8 +41,8 @@ typedef struct {
 
 extern tUnknownDriver D_0050AD00;
 extern tUnknownSoundState sndgs;
-extern void (*D_0044C46C)(void);       // locks the sound thread's mutex
-extern void (*D_0044C470)(void);       // unlocks it
+extern void (*gMutexLockFn)(void);       // locks the sound thread's mutex
+extern void (*gMutexUnlockFn)(void);       // unlocks it
 extern void (*D_0050C848)(void* a, int b, int c); // the DTS encoder
 extern char D_0050C910[];
 extern char D_0050C800[];
@@ -72,7 +72,7 @@ void func_003C19A8(void)
         if (D_0050AD00.Started == 0) {
             continue;
         }
-        D_0044C46C();
+        gMutexLockFn();
         if (sndgs.PreTick != 0) {
             sndgs.PreTick();
         }
@@ -111,7 +111,7 @@ void func_003C19A8(void)
         if (sndgs.PostTick != 0) {
             sndgs.PostTick();
         }
-        D_0044C470();
+        gMutexUnlockFn();
     }
 }
 #endif

@@ -16,7 +16,7 @@
 
 // Unnamed (see docs/unnamed_symbols.md).
 extern tARGB gStaticColour;
-extern cUISoundInterface D_004A5A58; // the silent default sound interface
+extern cUISoundInterface gUISoundNull; // the silent default sound interface
 
 INCLUDE_ASM("ui/uilistbox", __10cUIListBoxP9cUIScreenP8cUIThing);
 #ifdef SKIP_ASM
@@ -72,7 +72,7 @@ bool cUIListBox::onInput(const cUIInput* input)
         return false;
     }
     int soundID = 0;
-    cUISoundInterface* sound = &D_004A5A58;
+    cUISoundInterface* sound = &gUISoundNull;
     cUIEngine* engine = getEngine();
     if (engine->mpSound != 0) {
         sound = engine->mpSound;

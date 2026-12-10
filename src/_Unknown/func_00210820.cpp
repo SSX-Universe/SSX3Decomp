@@ -23,7 +23,7 @@ struct tUnknownRadarSlot {
     /* 0x14 */ int RelLateralValid;
 };
 
-extern tUnknownRadarPathNode* D_004A2754;
+extern tUnknownRadarPathNode* gpRadarSegments;
 extern tUnknownRadarSlot D_004C8BC8[];
 
 // Single reads of the node, inlined in the original.
@@ -51,7 +51,7 @@ static inline float AxisYOf(tUnknownRadarPathNode* node)
 // the node's axis; clears the slot's flag when the slot's first word is set (devvy: getRadarRiderLateralPos).
 float func_00210820(int index)
 {
-    tUnknownRadarPathNode* nodes = D_004A2754;
+    tUnknownRadarPathNode* nodes = gpRadarSegments;
     cRider* rider = SSXApp->Game->AI->Riders[index];
     t4Vector pos = rider->getPosition();
     float dy = SubY(&nodes[D_004C8BC8[index].PathNode], pos);

@@ -15,6 +15,6 @@ void usprintf(unsigned short* dest, const char* format, ...);
 unsigned short* strncpy(unsigned short* dest, const unsigned short* src, int size);
 
 // Appends src to dest (unnamed; see docs/unnamed_symbols.md).
-unsigned short* func_002C2688(unsigned short* dest, const unsigned short* src);
+unsigned short* strcat(unsigned short* dest, const unsigned short* src); // descriptive name
 
 #endif /* UTIL_BXUSTR_H */

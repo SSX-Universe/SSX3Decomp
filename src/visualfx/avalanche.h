@@ -276,7 +276,7 @@ public:
     static void* m_filedata;
     static bool m_fileDataDeleteable;
     static bool m_badCookie;
-    static bool isFileDataDeleteable() { return m_fileDataDeleteable; } // descriptive name
+    static bool fileDataDeleteable() { return m_fileDataDeleteable; }
     static bool isBadCookie() { return m_badCookie; } // PSP name
     static bool m_resolved;
     static int m_Enable;

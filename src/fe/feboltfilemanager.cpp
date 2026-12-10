@@ -9,8 +9,8 @@
 #include <string.h>
 #include <stdlib.h>
 
-cBoltFileIndexManager* D_004A1968 = 0;
-tUnknownBoltFileManager* D_004A196C = 0;
+cBoltFileIndexManager* gpBoltFileIndexManager = 0;
+tUnknownBoltFileManager* gpBoltFileManager = 0;
 
 INCLUDE_ASM("fe/feboltfilemanager", allocNode__21cBoltFileIndexManager);
 #ifdef SKIP_ASM
@@ -203,7 +203,7 @@ INCLUDE_ASM("fe/feboltfilemanager", __23tUnknownBoltFileManager);
 #ifdef SKIP_ASM
 tUnknownBoltFileManager::tUnknownBoltFileManager()
 {
-    D_004A196C = this;
+    gpBoltFileManager = this;
     init();
 }
 #endif
@@ -212,7 +212,7 @@ INCLUDE_ASM("fe/feboltfilemanager", _$_23tUnknownBoltFileManager);
 #ifdef SKIP_ASM
 tUnknownBoltFileManager::~tUnknownBoltFileManager()
 {
-    D_004A196C = 0;
+    gpBoltFileManager = 0;
     purge();
 }
 #endif
@@ -236,10 +236,10 @@ void tUnknownBoltFileManager::init()
     }
     UnknownB4004 = 0;
     mTotalSize = 0;
-    if (!D_004A1968)
-        D_004A1968 = new ("BoltFileIndexManager", 0, 0) cBoltFileIndexManager;
+    if (!gpBoltFileIndexManager)
+        gpBoltFileIndexManager = new ("BoltFileIndexManager", 0, 0) cBoltFileIndexManager;
     else
-        D_004A1968->reset();
+        gpBoltFileIndexManager->reset();
 }
 #endif
 
@@ -253,9 +253,9 @@ void tUnknownBoltFileManager::purge()
             freeSlot(group, i);
         UnknownB4008[group] = 1;
     }
-    if (D_004A1968)
-        operator delete(D_004A1968);
-    D_004A1968 = 0;
+    if (gpBoltFileIndexManager)
+        operator delete(gpBoltFileIndexManager);
+    gpBoltFileIndexManager = 0;
 }
 #endif
 
@@ -601,7 +601,7 @@ INCLUDE_ASM("fe/feboltfilemanager", func_0019DD10__FPCvT0);
 int func_0019DD10(const void* a, const void* b)
 {
     int key = *static_cast<const int*>(a);
-    tUnknownBoltFileSlot* bank = D_004A196C->mSlots[key >> 16];
+    tUnknownBoltFileSlot* bank = gpBoltFileManager->mSlots[key >> 16];
     tUnknownBoltFileSlot* first = &bank[key & 0xFFFF];
     tUnknownBoltFileSlot* second = &bank[*static_cast<const int*>(b) & 0xFFFF];
     if (first->mState == 3 && first->Unknown110 == 8 && first->mLastUsed == 0) {
@@ -624,7 +624,7 @@ INCLUDE_ASM("fe/feboltfilemanager", func_0019DE18__FPCvT0);
 int func_0019DE18(const void* a, const void* b)
 {
     int key = *static_cast<const int*>(a);
-    tUnknownBoltFileSlot* bank = D_004A196C->mSlots[key >> 16];
+    tUnknownBoltFileSlot* bank = gpBoltFileManager->mSlots[key >> 16];
     tUnknownBoltFileSlot* first = &bank[key & 0xFFFF];
     tUnknownBoltFileSlot* second = &bank[*static_cast<const int*>(b) & 0xFFFF];
     if (first->mState == 3 && first->Unknown110 == 0xB && first->mLastUsed == 0) {

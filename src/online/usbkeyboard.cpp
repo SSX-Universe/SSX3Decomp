@@ -12,7 +12,7 @@ INCLUDE_ASM("online/usbkeyboard", createUsbKeyboard__Fv);
 #ifdef SKIP_ASM
 void createUsbKeyboard()
 {
-    D_004A33F0 = new ("cUsbKeyboard", 0x20000000, 0) cUsbKeyboard;
+    gpUsbKeyboard = new ("cUsbKeyboard", 0x20000000, 0) cUsbKeyboard;
 }
 #endif
 
@@ -20,9 +20,9 @@ INCLUDE_ASM("online/usbkeyboard", destroyUsbKeyboard__Fv);
 #ifdef SKIP_ASM
 void destroyUsbKeyboard()
 {
-    if (D_004A33F0) {
-        delete D_004A33F0;
-        D_004A33F0 = 0;
+    if (gpUsbKeyboard) {
+        delete gpUsbKeyboard;
+        gpUsbKeyboard = 0;
     }
 }
 #endif

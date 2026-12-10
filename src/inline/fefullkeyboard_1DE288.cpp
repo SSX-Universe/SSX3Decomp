@@ -37,9 +37,9 @@ INCLUDE_ASM("inline/fefullkeyboard_1DE288", setIncludeSpace__14cKeyboardPopupb);
 
 INCLUDE_ASM("inline/fefullkeyboard_1DE288", setIncludeTab__14cKeyboardPopupb);
 
-INCLUDE_ASM("inline/fefullkeyboard_1DE288", setIncludeUpArrow__14cKeyboardPopupb);
+INCLUDE_ASM("inline/fefullkeyboard_1DE288", setIncludeUp__14cKeyboardPopupb);
 
-INCLUDE_ASM("inline/fefullkeyboard_1DE288", setIncludeDownArrow__14cKeyboardPopupb);
+INCLUDE_ASM("inline/fefullkeyboard_1DE288", setIncludeDown__14cKeyboardPopupb);
 
 INCLUDE_ASM("inline/fefullkeyboard_1DE288", setIncludeBackslash__14cKeyboardPopupb);
 

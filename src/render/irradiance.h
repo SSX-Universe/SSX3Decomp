@@ -24,7 +24,7 @@ public:
     void AddLight(const t4Vector& position, const tLightRecord* light); // adds one light (not decompiled yet)
     void func_00389C38(const t4Vector* pos);
     // Unnamed: rotates the spherical harmonics of channels first to last by rotation (func_00389CB8: 3, 3).
-    void Rotate(const t3Matrix& rotation, int first, int last); // descriptive name
+    void Rotate(const t3Matrix& rotation, int first, int last);
     void func_00389CB8(const t4Vector* pos, float scale); // adds a sun term towards pos
     cIrradiance& operator*(float scale); // PSP name: scales every row in place
 

@@ -64,8 +64,8 @@ public:
     cDebugFE* getDebugFE() { return DebugFE; }      // PSP name
     cUIFontInterface* getFonts() { return FontInterface; } // PSP name
     cInputMap* getInputMap(int index) { return static_cast<cInputMap*>(InputMaps[index]); } // PSP name
-    cBXString& getUserName() { return UserName; }   // descriptive name
-    cBXString& getPassword() { return Password; }   // descriptive name
+    cBXString& getUserName() { return UserName; }  
+    cBXString& getPassword() { return Password; }  
     void* getNetMan() { return NetMan; }            // July 17 name
     int getLoadIconTextureID() const { return LoadIconTextureID; } // PSP name
     void setLoadIconTextureID(int id) { LoadIconTextureID = id; } // PSP name
@@ -118,15 +118,15 @@ extern bool EnableOnline;
 // Loads the IOP modules for the network adaptor, modem, USB keyboard and DirtySock, and sets EnableOnline.
 void initOnline();
 // The model, rewards and character texture big files initload adds (see docs/unnamed_symbols.md).
-extern const char* D_004A29C8;
-extern const char* D_004A29CC;
+extern const char* kpCharModelBigFile;
+extern const char* kpRewardModelBigFile;
 extern const char* kTextureBigFileNames[11];
 // Adds one more big file of its own (unnamed).
 void loadOverlayBig();
 // The loading thread's id (a copy of LoadThreadId that ps2main stores).
-extern int D_004A3ECC;
+extern int gMainThreadId;
 // Run by initload between starting the audio and setting its volumes (unnamed): sets the loading thread's priority
 // to 0x65.
-void func_0031A6B8();
+void raiseMainThreadPriority(); // descriptive name
 
 #endif /* MAIN_SSXAPP_H */

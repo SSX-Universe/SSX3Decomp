@@ -120,7 +120,7 @@ void cSimpleTube::render()
         m_vertices[m_numSegments * 2 + 2] = m_vertices[m_numSegments * 2 + 1];
         m_vertices[m_numSegments * 2 + 3] = m_vertices[m_numSegments * 2 + 4];
 
-        cGraphicsMan* graphics = D_004A5B80;
+        cGraphicsMan* graphics = GrMan;
         graphics->PushDrawState();
         graphics->SetDefaultDrawState();
         graphics->UnknownVirtual71((m_numSegments + 1) * 4 + 2, reinterpret_cast<tUnknownMenuVertex*>(m_vertices), 0);
@@ -147,25 +147,25 @@ struct tUnknownSharedRecord {
     /* 0x1C */ int Unknown1C;
     char Unknown20[0x10];
 };
-extern tUnknownSharedRecord D_00504560[8];
+extern tUnknownSharedRecord gTubeRecords[8];
 extern int D_004A4208; // gp + 0x1118
 extern int D_004A420C;
 extern int D_004A4210;
 extern int D_004A4214;
-extern int D_004A423C; // set once D_00504560 is filled in
+extern int D_004A423C; // set once gTubeRecords is filled in
 
 cPathArrow::cPathArrow()
 {
     if (!D_004A423C) {
         for (int i = 0; i < 8; i++) {
-            D_00504560[i].Unknown1C = D_004A4214;
-            D_00504560[i].Unknown10 = D_004A4208;
-            D_00504560[i].Unknown14 = D_004A420C;
-            D_00504560[i].Unknown18 = D_004A4210;
-            D_00504560[i].Unknown08 = 1.0f;
-            D_00504560[i].Unknown0C = 0;
-            D_00504560[i].Unknown00 = 0;
-            D_00504560[i].Unknown04 = 0;
+            gTubeRecords[i].Unknown1C = D_004A4214;
+            gTubeRecords[i].Unknown10 = D_004A4208;
+            gTubeRecords[i].Unknown14 = D_004A420C;
+            gTubeRecords[i].Unknown18 = D_004A4210;
+            gTubeRecords[i].Unknown08 = 1.0f;
+            gTubeRecords[i].Unknown0C = 0;
+            gTubeRecords[i].Unknown00 = 0;
+            gTubeRecords[i].Unknown04 = 0;
         }
         D_004A423C = 1;
     }

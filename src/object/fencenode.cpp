@@ -10,7 +10,7 @@
 
 // .data
 // Half a sine wave sampled across the eight grid columns (sin 0 to sin 180 degrees, skipping the peak).
-float D_0044AFD0[8] = {0.0f, 0.38266998529434204f, 0.707099974155426f, 0.9238700270652771f, 0.9238700270652771f, 0.707099974155426f, 0.38266998529434204f, 0.0f};
+float kFenceWaveShape[8] = {0.0f, 0.38266998529434204f, 0.707099974155426f, 0.9238700270652771f, 0.9238700270652771f, 0.707099974155426f, 0.38266998529434204f, 0.0f};
 
 #ifndef SKIP_ASM
 // This unit's .sdata string literals, for its functions linked from asm.
@@ -72,7 +72,7 @@ INCLUDE_ASM("object/fencenode", _$_10cFenceNode);
 cFenceNode::~cFenceNode()
 {
     if (GridMesh) {
-        D_004A5B80->DeleteGridMesh(GridMesh);
+        GrMan->DeleteGridMesh(GridMesh);
     }
 }
 #endif
@@ -180,7 +180,7 @@ void cFenceNode::updateGrid()
         t4Vector offsets[8];
         t4Vector* offset = offsets;
         for (int i = 0; i < 8; i++) {
-            *offset++ = amplitude * D_0044AFD0[i];
+            *offset++ = amplitude * kFenceWaveShape[i];
         }
         t3Vector verts[16];
         if (FenceData.Type == 1) {
@@ -207,7 +207,7 @@ void cFenceNode::setupFence()
     NextInstance = 0;
     PrevInstance = 0;
     Instance->m_iFlags = (Instance->m_iFlags & 0xFFFFFFFD) | 4;
-    cGraphicsMan* gfx = D_004A5B80;
+    cGraphicsMan* gfx = GrMan;
     GridMesh = gfx->CreateGridMesh(8, 2, 0x60000000);
     t3Vector pos[4];
     t2Vector quv[4];
@@ -283,7 +283,7 @@ void cFenceNode::render()
     if (!cWorld::getTheWorld()->isValid(Instance)) {
         return;
     }
-    cGraphicsMan* graphics = D_004A5B80;
+    cGraphicsMan* graphics = GrMan;
     if (graphics->ClipBoundBox(t4Vector(Instance->m_fvMin, 1.0f), t4Vector(Instance->m_fvMax, 1.0f),
                                graphics->GetNetMatrix()) == 1) {
         return;

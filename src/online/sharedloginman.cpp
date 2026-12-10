@@ -19,8 +19,8 @@ unsigned char kSaveIconData[] = {
 };
 
 cSharedLoginMan* SharedLoginMan = 0;
-int D_004A33D4 = 0;
-cPS2MemCard* D_004A33D8 = 0;
+int gLoginMemCardRequest = 0;
+cPS2MemCard* gpLoginMemCard = 0;
 int D_004A33DC = 0;
 int D_004A33E0 = 0;
 int D_004A33E4 = 0;
@@ -69,16 +69,16 @@ INCLUDE_ASM("online/sharedloginman", init__15cSharedLoginMan);
 void cSharedLoginMan::init()
 {
     State = 1;
-    D_004A33D4 = 0;
+    gLoginMemCardRequest = 0;
     Unknown4 = 0;
-    D_004A5B48.Unknown0 = &gSharedLoginCallbacks;
+    gSharedLoginConfig.Unknown0 = &gSharedLoginCallbacks;
     D_004A33E0 = 0;
     D_004A33DC = 0;
     D_004A33E4 = 0;
-    D_004A5B48.Unknown4 = 0;
-    SLoginInit(&D_004A5B48);
+    gSharedLoginConfig.Unknown4 = 0;
+    SLoginInit(&gSharedLoginConfig);
     MEM_fill(D_00537190, 0, 0x40);
-    D_004A33D8 = static_cast<cPS2MemCard*>(cMemCard::CreateInstance());
+    gpLoginMemCard = static_cast<cPS2MemCard*>(cMemCard::CreateInstance());
 }
 #endif
 
@@ -88,7 +88,7 @@ void cSharedLoginMan::shutdown()
 {
     State = 0;
     SLoginShutdown();
-    cMemCard::DeleteInstance(D_004A33D8);
+    cMemCard::DeleteInstance(gpLoginMemCard);
 }
 #endif
 
@@ -96,8 +96,8 @@ INCLUDE_ASM("online/sharedloginman", sharedLoginCheckDevice__FP15cSharedLoginMan
 #ifdef SKIP_ASM
 void sharedLoginCheckDevice(cSharedLoginMan* login)
 {
-    if (!D_004A33D8->IsBusy()) {
-        D_004A33D8->CheckDevice(D_004A33DC);
+    if (!gpLoginMemCard->IsBusy()) {
+        gpLoginMemCard->CheckDevice(D_004A33DC);
     }
 }
 #endif
@@ -106,7 +106,7 @@ INCLUDE_ASM("online/sharedloginman", sharedLoginGetFreeSpace__FP15cSharedLoginMa
 #ifdef SKIP_ASM
 int sharedLoginGetFreeSpace(cSharedLoginMan* login)
 {
-    return D_004A33D8->GetFreeSpace();
+    return gpLoginMemCard->GetFreeSpace();
 }
 #endif
 
@@ -116,7 +116,7 @@ INCLUDE_ASM("online/sharedloginman", sharedLoginUpdate__FP15cSharedLoginMan);
 #ifdef SKIP_ASM
 void sharedLoginUpdate(cSharedLoginMan* login)
 {
-    D_004A33D8->Update();
+    gpLoginMemCard->Update();
     int status = 0;
     switch (login->State) {
     case 0:
@@ -128,27 +128,27 @@ void sharedLoginUpdate(cSharedLoginMan* login)
     case 22:
         break;
     case 2:
-        if (!D_004A33D8->IsBusy()) {
+        if (!gpLoginMemCard->IsBusy()) {
             login->startLoad();
         }
         break;
     case 6:
-        if (!D_004A33D8->IsBusy()) {
+        if (!gpLoginMemCard->IsBusy()) {
             login->startSave();
         }
         break;
     case 10:
-        if (!D_004A33D8->IsBusy()) {
+        if (!gpLoginMemCard->IsBusy()) {
             login->startCreate();
         }
         break;
     case 14:
-        if (!D_004A33D8->IsBusy()) {
+        if (!gpLoginMemCard->IsBusy()) {
             login->startDelete();
         }
         break;
     case 18:
-        if (!D_004A33D8->IsBusy()) {
+        if (!gpLoginMemCard->IsBusy()) {
             login->func_00265F00();
         }
         break;
@@ -170,19 +170,19 @@ void sharedLoginUpdate(cSharedLoginMan* login)
     case 12:
     case 16:
     case 21:
-        if (!D_004A33D8->IsBusy()) {
-            D_004A33D8->CheckDevice(0);
+        if (!gpLoginMemCard->IsBusy()) {
+            gpLoginMemCard->CheckDevice(0);
         }
         break;
     case 19:
-        if (!D_004A33D8->IsBusy()) {
-            D_004A33D8->Format();
+        if (!gpLoginMemCard->IsBusy()) {
+            gpLoginMemCard->Format();
             login->State = 0x14;
         }
         break;
     case 20:
-        if (!D_004A33D8->IsBusy()) {
-            if (D_004A3940) {
+        if (!gpLoginMemCard->IsBusy()) {
+            if (gLastMcSyncResult) {
                 login->State = 0x16;
             } else {
                 login->State = 0x15;
@@ -198,8 +198,8 @@ INCLUDE_ASM("online/sharedloginman", sharedLoginIsUnformatted__FP15cSharedLoginM
 // Whether the memory card is in but not formatted (the login manager isn't used).
 int sharedLoginIsUnformatted(cSharedLoginMan* login)
 {
-    if (D_004A33D8->IsAvailable()) {
-        return !D_004A33D8->IsFormatted();
+    if (gpLoginMemCard->IsAvailable()) {
+        return !gpLoginMemCard->IsFormatted();
     }
     return false;
 }
@@ -209,7 +209,7 @@ INCLUDE_ASM("online/sharedloginman", sharedLoginClearCardChanged__FP15cSharedLog
 #ifdef SKIP_ASM
 void sharedLoginClearCardChanged(cSharedLoginMan* login)
 {
-    D_004A33D8->ClearCardChanged();
+    gpLoginMemCard->ClearCardChanged();
 }
 #endif
 
@@ -217,7 +217,7 @@ INCLUDE_ASM("online/sharedloginman", sharedLoginCardChanged__FP15cSharedLoginMan
 #ifdef SKIP_ASM
 bool sharedLoginCardChanged(cSharedLoginMan* login)
 {
-    return D_004A33D8->CardChanged();
+    return gpLoginMemCard->CardChanged();
 }
 #endif
 
@@ -225,7 +225,7 @@ INCLUDE_ASM("online/sharedloginman", sharedLoginIsAvailable__FP15cSharedLoginMan
 #ifdef SKIP_ASM
 bool sharedLoginIsAvailable(cSharedLoginMan* login)
 {
-    return !D_004A33D8->IsAvailable();
+    return !gpLoginMemCard->IsAvailable();
 }
 #endif
 
@@ -235,8 +235,8 @@ void cSharedLoginMan::startLoad()
 {
     Unknown4 = 0;
     D_004A33E0 = 0;
-    MEM_fill(D_00536760, 0, 0x24);
-    int result = SLoginLoadStart(D_00536760); // unused; keeping it in a local gives retail's registers
+    MEM_fill(gLoginWorkBuffer, 0, 0x24);
+    int result = SLoginLoadStart(gLoginWorkBuffer); // unused; keeping it in a local gives retail's registers
     State = 3;
 }
 #endif
@@ -287,7 +287,7 @@ int cSharedLoginMan::startSave()
 {
     Unknown4 = 0;
     D_004A33E0 = 0;
-    int result = SLoginSaveStart(D_00536760);
+    int result = SLoginSaveStart(gLoginWorkBuffer);
     State = 7;
     return result;
 }
@@ -299,7 +299,7 @@ int cSharedLoginMan::startCreate()
 {
     Unknown4 = 0;
     D_004A33E0 = 0;
-    int result = SLoginCreateStart(kSaveIconData, D_00536760);
+    int result = SLoginCreateStart(kSaveIconData, gLoginWorkBuffer);
     State = 0xB;
     return result;
 }
@@ -331,8 +331,8 @@ INCLUDE_ASM("online/sharedloginman", func_00265F18__FPCc);
 #ifdef SKIP_ASM
 void func_00265F18(const char* string)
 {
-    MEM_fill(D_00536760, 0, 0x11);
-    strcpy(D_00536760, string);
+    MEM_fill(gLoginWorkBuffer, 0, 0x11);
+    strcpy(gLoginWorkBuffer, string);
 }
 #endif
 
@@ -340,8 +340,8 @@ INCLUDE_ASM("online/sharedloginman", func_00265F68__FPCc);
 #ifdef SKIP_ASM
 void func_00265F68(const char* string)
 {
-    MEM_fill(D_00536771, 0, 0x11);
-    strcpy(D_00536771, string);
+    MEM_fill(gLoginWorkString2, 0, 0x11);
+    strcpy(gLoginWorkString2, string);
 }
 #endif
 
@@ -352,8 +352,8 @@ void func_00265FB8(const char* dir, const void* source)
     char converted[0x10];
     SFIOGetDeviceInformation(source, converted);
     MEM_fill(D_00537190, 0, 0x40);
-    D_004A33D8->func_002C6810(dir);
-    D_004A33D4 = 2;
+    gpLoginMemCard->RequestGetDir(dir);
+    gLoginMemCardRequest = 2;
 }
 #endif
 
@@ -363,7 +363,7 @@ int func_00266010(const void* source)
 {
     char text[16];
     int result = SFIOGetDeviceInformation(source, text);
-    D_004A33D4 = 9;
+    gLoginMemCardRequest = 9;
     return result;
 }
 #endif
@@ -374,7 +374,7 @@ int func_00266038(const void* source)
 {
     char text[16];
     int result = SFIOGetDeviceInformation(source, text);
-    D_004A33D4 = 0xA;
+    gLoginMemCardRequest = 0xA;
     return result;
 }
 #endif
@@ -388,8 +388,8 @@ void func_00266060(const void* source)
     D_004A33E4 = 9;
     int device = converted[0];
     D_004A33DC = device;
-    D_004A33D8->func_002C67E8(device);
-    D_004A33D4 = 1;
+    gpLoginMemCard->SelectDevice(device);
+    gLoginMemCardRequest = 1;
 }
 #endif
 
@@ -399,7 +399,7 @@ int func_002660A0(const void* source)
 {
     char text[16];
     int result = SFIOGetDeviceInformation(source, text);
-    D_004A33D4 = 3;
+    gLoginMemCardRequest = 3;
     return result;
 }
 #endif
@@ -412,8 +412,8 @@ void func_002660C8(const char* first, const char* second, const void* source, in
     char name[0x50];
     SFIOGetDeviceInformation(source, converted);
     sprintf(name, D_004A33E8, first, second);
-    D_004A33D8->func_002C6968(name, size);
-    D_004A33D4 = 4;
+    gpLoginMemCard->OpenFile(name, size);
+    gLoginMemCardRequest = 4;
 }
 #endif
 
@@ -421,8 +421,8 @@ INCLUDE_ASM("online/sharedloginman", func_00266148__Fv);
 #ifdef SKIP_ASM
 void func_00266148()
 {
-    D_004A33D8->func_002C6A08();
-    D_004A33D4 = 8;
+    gpLoginMemCard->CloseFile();
+    gLoginMemCardRequest = 8;
 }
 #endif
 
@@ -434,8 +434,8 @@ void func_00266170(const char* first, int size, const void* source)
     char name[0x50];
     SFIOGetDeviceInformation(source, converted);
     strcpy(name, first);
-    D_004A33D8->func_002C6C50(name, size);
-    D_004A33D4 = 0xB;
+    gpLoginMemCard->MakeDir(name, size);
+    gLoginMemCardRequest = 0xB;
 }
 #endif
 
@@ -447,8 +447,8 @@ void func_002661D8(const char* first, const char* second, const void* source)
     char name[0x50];
     SFIOGetDeviceInformation(source, converted);
     sprintf(name, D_004A33E8, first, second);
-    D_004A33D8->func_002C6CE0(name);
-    D_004A33D4 = 0xC;
+    gpLoginMemCard->DeleteFile(name);
+    gLoginMemCardRequest = 0xC;
 }
 #endif
 
@@ -460,8 +460,8 @@ void func_00266240(const char* first, const void* source)
     char name[0x50];
     SFIOGetDeviceInformation(source, converted);
     strcpy(name, first);
-    D_004A33D8->func_002C6CE0(name);
-    D_004A33D4 = 0xD;
+    gpLoginMemCard->DeleteFile(name);
+    gLoginMemCardRequest = 0xD;
 }
 #endif
 
@@ -469,8 +469,8 @@ INCLUDE_ASM("online/sharedloginman", func_00266298__FPvPci);
 #ifdef SKIP_ASM
 void func_00266298(void* unused, char* data, int size)
 {
-    D_004A33D8->func_002C6B50(data, size);
-    D_004A33D4 = 6;
+    gpLoginMemCard->ReadFile(data, size);
+    gLoginMemCardRequest = 6;
 }
 #endif
 
@@ -478,8 +478,8 @@ INCLUDE_ASM("online/sharedloginman", func_002662C0__FPvPci);
 #ifdef SKIP_ASM
 void func_002662C0(void* unused, char* data, int size)
 {
-    D_004A33D8->func_002C6BD0(data, size);
-    D_004A33D4 = 0xE;
+    gpLoginMemCard->WriteFile(data, size);
+    gLoginMemCardRequest = 0xE;
 }
 #endif
 
@@ -491,8 +491,8 @@ void func_002662E8(void* unused, int slot, int mode)
     if (mode != 0) {
         value = mode == 1;
     }
-    D_004A33D8->func_002C6A60(slot, value);
-    D_004A33D4 = 5;
+    gpLoginMemCard->SeekFile(slot, value);
+    gLoginMemCardRequest = 5;
 }
 #endif
 
@@ -500,8 +500,8 @@ INCLUDE_ASM("online/sharedloginman", func_00266320__Fv);
 #ifdef SKIP_ASM
 void func_00266320()
 {
-    D_004A33D8->func_002C6AE0();
-    D_004A33D4 = 7;
+    gpLoginMemCard->FlushFile();
+    gLoginMemCardRequest = 7;
 }
 #endif
 
@@ -509,19 +509,19 @@ INCLUDE_ASM("online/sharedloginman", func_00266348__Fv);
 #ifdef SKIP_ASM
 void func_00266348()
 {
-    D_004A33D4 = 0xF;
+    gLoginMemCardRequest = 0xF;
 }
 #endif
 
 INCLUDE_ASM("online/sharedloginman", func_00266358__FPiT0);
 #ifdef SKIP_ASM
-// Polls the request in D_004A33D4: status 1 while the card is busy, 2 when done. Writes the
+// Polls the request in gLoginMemCardRequest: status 1 while the card is busy, 2 when done. Writes the
 // request's result to value (a size in bytes, a flag or the last libmc result) and returns
 // func_00266578's code when the card reported an error, else 0.
 int func_00266358(int* status, int* value)
 {
     *value = 0;
-    switch (D_004A33D4) {
+    switch (gLoginMemCardRequest) {
     case 3:
     case 15:
     case 16:
@@ -532,31 +532,31 @@ int func_00266358(int* status, int* value)
         *value = 0x800;
         return 0;
     }
-    if (D_004A33D8->IsBusy()) {
+    if (gpLoginMemCard->IsBusy()) {
         *status = 1;
         return 0;
     }
     *status = 2;
-    if (D_004A33D8->func_002C51D0(D_004A33D8->Device)) {
-        return func_00266578(D_004A33D8->func_002C51D0(D_004A33D8->Device));
+    if (gpLoginMemCard->GetResult(gpLoginMemCard->Device)) {
+        return func_00266578(gpLoginMemCard->GetResult(gpLoginMemCard->Device));
     }
-    switch (D_004A33D4) {
+    switch (gLoginMemCardRequest) {
     case 1:
         if (D_004A33E4 > 0) {
             *status = 1;
             D_004A33E4--;
-            D_004A33D8->func_002C67E8(D_004A33DC);
+            gpLoginMemCard->SelectDevice(D_004A33DC);
             return 0;
         }
         D_004A33E0 = 1;
         break;
     case 2:
-        if (D_004A33D8->Unknown0054 <= 0) {
+        if (gpLoginMemCard->Unknown0054 <= 0) {
             *value = 0;
             break;
         }
-        for (int i = 0; i < D_004A33D8->Unknown0054; i++) {
-            D_004A33D8->func_002C68C8(i, D_00537190);
+        for (int i = 0; i < gpLoginMemCard->Unknown0054; i++) {
+            gpLoginMemCard->GetDirEntryName(i, D_00537190);
             if (SFIOValidateFilename(D_00537190)) {
                 *value = 1;
                 return 0;
@@ -565,16 +565,16 @@ int func_00266358(int* status, int* value)
         *value = 0;
         break;
     case 5:
-        *value = D_004A3940;
+        *value = gLastMcSyncResult;
         break;
     case 6:
-        *value = D_004A3940;
+        *value = gLastMcSyncResult;
         break;
     case 14:
-        *value = D_004A3940;
+        *value = gLastMcSyncResult;
         break;
     case 9:
-        *value = D_004A33D8->GetFreeSpace() << 10;
+        *value = gpLoginMemCard->GetFreeSpace() << 10;
         break;
     case 0:
     case 3:
@@ -596,16 +596,16 @@ INCLUDE_ASM("online/sharedloginman", func_00266550__FPc);
 void func_00266550(char* dest)
 {
     strcpy(dest, D_00537190);
-    D_004A33D4 = 0x10;
+    gLoginMemCardRequest = 0x10;
 }
 #endif
 
 INCLUDE_ASM("online/sharedloginman", func_00266578__Fi);
 #ifdef SKIP_ASM
-// Maps a memory card error code to a result code, depending on the request in D_004A33D4. 3 when unknown.
+// Maps a memory card error code to a result code, depending on the request in gLoginMemCardRequest. 3 when unknown.
 int func_00266578(int error)
 {
-    switch (D_004A33D4) {
+    switch (gLoginMemCardRequest) {
     case 1:
         break;
     case 2:

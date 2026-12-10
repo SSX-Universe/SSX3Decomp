@@ -21,9 +21,9 @@ public:
     ~cWorldPainterSection();
     void unload();
     void update();
-    void load(unsigned int section, tWPHeader* header);
+    void load(unsigned int section, tWPHeader* header); // descriptive name
     // Unnamed (see docs/unnamed_symbols.md): starts loading the section's data from the file called name.
-    void func_002BB4D8(const cBXString& name);
+    void load(const cBXString& name); // descriptive name
     void resolve();
     cWorldPainterLayer** getWPLayers() { return reinterpret_cast<cWorldPainterLayer**>(m_pWPHeader + 1); }
     int getNumWPLayers() const { return m_pWPHeader->m_iNumLayers; }
@@ -48,7 +48,7 @@ public:
     void init(int numSections);
     void update();
     // Unnamed (see docs/unnamed_symbols.md): loads a section's data from the file called name.
-    void func_002BB318(unsigned int section, const cBXString& name);
+    void loadSection(unsigned int section, const cBXString& name); // descriptive name
     void load(unsigned int section, tWPHeader* header);
     // PSP name (the same calls as the PSP render(void)): draws the world painter debug view (cWorldPainterManRender
     // calls it).

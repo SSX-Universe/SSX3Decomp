@@ -15,7 +15,7 @@ class cSpeechBank {
 public:
     cSpeechBank();
     ~cSpeechBank();
-    bool func_002AFA58(int bank); // true when bank is this one's handle
+    bool IsBank(int bank); // true when bank is this one's handle
 
     /* 0x00 */ int mBank;
     /* 0x04 */ char mName[0x3C];
@@ -25,7 +25,7 @@ public:
 };
 
 // Loads a speech bank, or returns 0 (sound/speechsys; not decompiled yet).
-cSpeechBank* func_002AF960(const char* name, int unknown, void* data);
+cSpeechBank* LoadSpeechBank(const char* name, int unknown, void* data); // descriptive name
 
 // One speaking channel ("SpeechInstance" is the retail allocation tag). Size 0x904; only what decompiled
 // code uses is declared.
@@ -36,18 +36,18 @@ public:
     // The number of banks loaded by all channels (name from a July 17 assert).
     static int mNumTotalBanks;
     // Starts a library speech request (an SPCHType_SampleRequestData*) on this channel's stream: the handle, or -1.
-    int func_002B04D8(int unknown);
-    void func_002AFC88(int index);
-    void func_002AFD10(int value);
-    void func_002B0088(int index, int unknown1, int unknown2);
+    int FindBank(int unknown); // descriptive name
+    void Update(int index); // descriptive name
+    void Choose(int value); // descriptive name
+    void LoadConfig(int index, int unknown1, int unknown2); // descriptive name
     // Loads the speech headers from the archive at path (also used as a scratch buffer). 0 if that fails.
-    int func_002AFD40(int unknown1, char* path, int index, int unknown2);
-    int func_002B0290();
-    void func_002B0320();
-    void func_002B0348(const char* name, int unknown, void* data); // adds a bank
-    int func_002B07C0();
-    void func_002B07E8(int value);
-    void func_002B07F0(int value);
+    int LoadSlot(int unknown1, char* path, int index, int unknown2); // descriptive name
+    int IsReady(); // descriptive name
+    void Purge(); // descriptive name
+    void AddBank(const char* name, int unknown, void* data); // adds a bank
+    int IsPlaying(); // descriptive name
+    void SetUnknown8C4(int value); // descriptive name
+    void SetUnknown8C8(int value); // descriptive name
 
     /* 0x000 */ int mIndex;
     /* 0x004 */ int mStream;
@@ -73,18 +73,18 @@ public:
 };
 
 // The speech config file's name (small data).
-extern const char* D_004A37B0;
+extern const char* kpSpeechConfigFilename;
 
-// The speech library's request callback (_Unknown/func_002AF8A8; calls func_002B0F48).
+// The speech library's request callback (_Unknown/func_002AF8A8; calls SPEECH_FindBank).
 int func_002AF8A8(int range);
 
-// Set while func_002B1128 silences a channel (small data).
-extern int D_004A37BC;
+// Set while SPEECH_ClearRequests silences a channel (small data).
+extern int gSpeechEnabled;
 
 // One of the speech system's ten entries (no source name). Size 0x20.
 struct tUnknownSpeechEntry {
     /* 0x00 */ int mActive;
-    /* 0x04 */ int mTimer; // counted down by func_002B1720; the entry ends at 0
+    /* 0x04 */ int mTimer; // counted down by SPEECH_UpdateEntries; the entry ends at 0
     /* 0x08 */ int mChannel;
     /* 0x0C */ int Unknown0C;
     /* 0x10 */ class cRider* mRider; // the speaking rider, or 0
@@ -100,7 +100,7 @@ struct EventSpec {
     /* 0x3 */ unsigned char projectID;
 };
 
-// A sample request from the speech library, as cSpeechInstance::func_002B04D8 reads it (name and fields from
+// A sample request from the speech library, as cSpeechInstance::FindBank reads it (name and fields from
 // NFS Most Wanted's DWARF; the later members there are not read here).
 struct SPCHType_SampleRequestData {
     /* 0x0 */ int bankNum;      // the bank handle SPCH_AddBank returned
@@ -110,7 +110,7 @@ struct SPCHType_SampleRequestData {
 };
 
 // Looks at a bank name's suffix: 1 "_eng", 2 "_frn", 3 "_grm", 4 "_spn", else 0.
-int func_002B03B8(const char* name);
+int GetLanguageFromName(const char* name); // descriptive name
 
 // The speech system, at cSSXAudio + 0x5560. The name is the July 17 prototype's (_vt$10cSpeechSys and
 // _vt$9cSSXAudio$10cSpeechSys); the PSP build has no such class. The base list agrees with July 17: like cStreamSys,
@@ -121,32 +121,32 @@ class cSpeechSys : virtual public cStreamSys {
 public:
     cSpeechSys(int maxBanks, int numStreams, eSOUNDDEF_MODE mode);
     ~cSpeechSys();
-    void func_002B0CE0(); // starts the speech library
-    void func_002B0DA0(); // deletes the channels and shuts the speech library down
-    void func_002B0E60(int index, int stream, int unknown1, int unknown2, int unknown3, int unknown4);
-    int func_002B0F48(int unknown); // the first channel that accepts it, or -1
-    void func_002B1058(int index, int unknown1, void (*callback)(int), int unknown2, float unknown3);
-    void func_002B1128(int index);
+    void SPEECH_Init(); // starts the speech library
+    void SPEECH_Deinit(); // deletes the channels and shuts the speech library down
+    void SPEECH_CreateChannel(int index, int stream, int unknown1, int unknown2, int unknown3, int unknown4); // descriptive name
+    int SPEECH_FindBank(int unknown); // the first channel that accepts it, or -1
+    void SPEECH_SetRequest(int index, int unknown1, void (*callback)(int), int unknown2, float unknown3); // descriptive name
+    void SPEECH_ClearRequests(int index); // descriptive name
     // Monitor callbacks.
-    int func_002B1268(cMonitorInstance* instance);
-    int func_002B1348(cMonitorInstance* instance);
-    int func_002B0E28(int index);
-    void func_002B0F10(int index, int unknown);
-    void func_002B0FE8(int index, int value);
-    void func_002B1020(int index, int value);
-    int func_002B11E8(int index);
-    int func_002B1220(int index); // the channel's mStream, or -1
-    int func_002B1248(cMonitorInstance* instance); // forwards a monitor callback to cStreamSys::STREAM_ReleaseHoldCallback
-    void func_002B0C78();
-    void func_002B1758(int index);             // passes index on to that channel
-    void func_002B1428();                      // clears the entries
-    int func_002B1520(int channel, int id);    // hands a queued entry to its channel; 1 if one was found
-    void func_002B16A0(int channel, int value); // ends the matching entries
-    void func_002B1720();                      // counts the entries down
+    int SPEECH_SampleChangeCallback(cMonitorInstance* instance); // descriptive name
+    int SPEECH_StreamEndCallback(cMonitorInstance* instance); // descriptive name
+    int SPEECH_IsReady(int index); // descriptive name
+    void SPEECH_LoadConfig(int index, int unknown); // descriptive name
+    void SPEECH_SetUnknown8C4(int index, int value); // descriptive name
+    void SPEECH_SetUnknown8C8(int index, int value); // descriptive name
+    int SPEECH_IsPlaying(int index); // descriptive name
+    int SPEECH_GetStreamHandle(int index); // the channel's mStream, or -1
+    int SPEECH_ReleaseHoldCallback(cMonitorInstance* instance); // forwards a monitor callback to cStreamSys::STREAM_ReleaseHoldCallback
+    void SPEECH_Update(); // descriptive name
+    void SPEECH_Choose(int index);             // passes index on to that channel
+    void SPEECH_ClearEntries();                      // clears the entries
+    int SPEECH_PlayEntry(int channel, int id);    // hands a queued entry to its channel; 1 if one was found
+    void SPEECH_RemoveEntry(int channel, int value); // ends the matching entries
+    void SPEECH_UpdateEntries();                      // counts the entries down
     // Queues a speech request in a free entry (180 ticks), or, for one already queued on the same channel and id,
     // refreshes its timer when refresh is set. 1 when queued or refreshed (unnamed; parameter order follows the
     // entry's fields).
-    int func_002B1458(int channel, int id, int unknown3, int unknown4, float unknown5, int unknown6, bool refresh);
+    int SPEECH_AddEntry(int channel, int id, int unknown3, int unknown4, float unknown5, int unknown6, bool refresh); // descriptive name
 
     // virtual base pointer (cStreamSys) at 0x000
     /* 0x004 */ cSpeechInstance** mChannels;
@@ -157,7 +157,7 @@ public:
     /* 0x018 */ tUnknownSpeechEntry mEntries[10];
     /* 0x158 */ char mBigFiles[5][20]; // the speech archives: common, then one per language
     // vtable pointer at 0x1BC. Slot order from the retail vtable 0x483870. Slots 2 and 3 are the inline virtuals
-    // July 17 emits out of line (8-byte stubs); cSpeechInstance::func_002B04D8 calls slot 2 with (int, char*) and
+    // July 17 emits out of line (8-byte stubs); cSpeechInstance::FindBank calls slot 2 with (int, char*) and
     // slot 3 with (int, int, int), which fixes which is which.
     // Plays a speech stream (cSSXAudio::PlayPositional fills it).
     virtual int unknownSlot1(int stream, const char* name, int offset, t4Vector* position, int priority, void* ptr, float radius, int pan, int side) = 0;
@@ -167,7 +167,7 @@ public:
 };
 
 // The speech system (cSSXAudio + 0x5560): the global the speech code reaches it through ($gp + 0x6C4; unnamed).
-extern cSpeechSys* D_004A37B4;
+extern cSpeechSys* gpSpeechSys;
 
 // Inline bodies (their out-of-line copies are in inline/speechsys_2BACF0).
 // The retail build has no per-bank speech volume: there is no identifier.

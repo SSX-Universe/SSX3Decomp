@@ -328,7 +328,7 @@ void cOVTemplate_PauseMenu::onWidgetEvent(cUIThing* widget, unsigned int event)
     }
     switch (event) {
     case 5: {
-        cUISoundInterface* sound = &D_004A5A58;
+        cUISoundInterface* sound = &gUISoundNull;
         cUISoundInterface* engineSound = getEngine()->mpSound;
         if (engineSound) {
             sound = engineSound;
@@ -693,12 +693,12 @@ void cOVState_PAUSE_OPTIONS::onCreateScreen()
             talkSlider->setNumValues(10);
             int level;
             int unknown;
-            voipGetLevel(D_004A33F4, &level, &unknown);
+            voipGetLevel(VoipMan, &level, &unknown);
             talkSlider->setValue(level / 10);
             if (level < 10) {
-                func_00266E88(D_004A33F4);
+                func_00266E88(VoipMan);
             } else {
-                func_00266E30(D_004A33F4);
+                func_00266E30(VoipMan);
             }
         }
     } else {
@@ -807,13 +807,13 @@ void cOVState_PAUSE_OPTIONS::onWidgetEvent(cUIThing* widget, unsigned int event)
         if (cBENetworkInterface::networkOpt.bIsNetworkGame && widget->getHashName() == GetHashValue32("EATalksl")) {
             int level;
             int unknown;
-            voipGetLevel(D_004A33F4, &level, &unknown);
+            voipGetLevel(VoipMan, &level, &unknown);
             level = static_cast<cUISlider*>(widget)->getValue() * 10;
-            voipSetLevel(D_004A33F4, level, unknown);
+            voipSetLevel(VoipMan, level, unknown);
             if (level < 10) {
-                func_00266E88(D_004A33F4);
+                func_00266E88(VoipMan);
             } else {
-                func_00266E30(D_004A33F4);
+                func_00266E30(VoipMan);
             }
         }
         options->submit();

@@ -913,44 +913,44 @@ INCLUDE_ASM("main/visualeffectsmenu", __22cVisualEffectsMainMenu);
 #ifdef SKIP_ASM
 // The sub-menu objects have no known names. They are defined here so that the static initialiser
 // (func_0024E8D8) builds them, after cfm_sav.h's colours.
-cRenderTogglesMenu D_004C98E0;
-cVisualEffectsTestMenu D_004CA328;
-cLightGlowMenu D_004CA7C0;
-cPlantsMenu D_004CAEF8;
-cDepthFogMenu D_004CB2C8;
-cHeightFogMenu D_004CBBE8;
-cDetailSystemMenu D_004CBDE8;
-cScreenTintMenu D_004CC150;
-cShadowMenu D_004CCAB0;
-cSnowSurfaceMenu D_004CCDE0;
-cBoardTrailMenu D_004CD0A8;
-cFlagsMenu D_004CD678;
-cPowerUpFXTogglesMenu D_004CD840;
-cSnowfallTogglesMenu D_004CDC88;
-cSplashTogglesMenu D_004CECA8;
-cTubeMenu D_004D11F0;
-cPathArrowMenu D_004D1480;
+cRenderTogglesMenu gRenderTogglesMenu;
+cVisualEffectsTestMenu gVisualEffectsTestMenu;
+cLightGlowMenu gLightGlowMenu;
+cPlantsMenu gPlantsMenu;
+cDepthFogMenu gDepthFogMenu;
+cHeightFogMenu gHeightFogMenu;
+cDetailSystemMenu gDetailSystemMenu;
+cScreenTintMenu gScreenTintMenu;
+cShadowMenu gShadowMenu;
+cSnowSurfaceMenu gSnowSurfaceMenu;
+cBoardTrailMenu gBoardTrailMenu;
+cFlagsMenu gFlagsMenu;
+cPowerUpFXTogglesMenu gPowerUpFXTogglesMenu;
+cSnowfallTogglesMenu gSnowfallTogglesMenu;
+cSplashTogglesMenu gSplashTogglesMenu;
+cTubeMenu gTubeMenu;
+cPathArrowMenu gPathArrowMenu;
 
 cVisualEffectsMainMenu::cVisualEffectsMainMenu()
     : TitleItem("Visual Effects Main Menu"),
       SpaceItem(40),
-      RenderTogglesItem(&D_004C98E0, "Render Toggles"),
-      VisualEffectsTestItem(&D_004CA328, "Visual Effects Test"),
-      LightGlowItem(&D_004CA7C0, "Light Glow"),
-      PlantsItem(&D_004CAEF8, "Plants"),
-      DepthFogItem(&D_004CB2C8, "Depth Fog"),
-      HeightFogItem(&D_004CBBE8, "Height Fog"),
-      DetailSystemItem(&D_004CBDE8, "Detail System"),
-      ScreenTintItem(&D_004CC150, "Screen Tint"),
-      ShadowItem(&D_004CCAB0, "Shadow"),
-      SnowSurfaceItem(&D_004CCDE0, "Snow Surface"),
-      BoardTrailItem(&D_004CD0A8, "Board Trail"),
-      FlagsItem(&D_004CD678, "Flags"),
-      PowerUpFXTogglesItem(&D_004CD840, "Power Up Effects Toggles"),
-      SnowfallTogglesItem(&D_004CDC88, "Snowfall Test Effects"),
-      SplashTogglesItem(&D_004CECA8, "Camera Snow Splash Effects"),
-      TubeItem(&D_004D11F0, "Tube Effects"),
-      PathArrowItem(&D_004D1480, "Path Arrow Effects")
+      RenderTogglesItem(&gRenderTogglesMenu, "Render Toggles"),
+      VisualEffectsTestItem(&gVisualEffectsTestMenu, "Visual Effects Test"),
+      LightGlowItem(&gLightGlowMenu, "Light Glow"),
+      PlantsItem(&gPlantsMenu, "Plants"),
+      DepthFogItem(&gDepthFogMenu, "Depth Fog"),
+      HeightFogItem(&gHeightFogMenu, "Height Fog"),
+      DetailSystemItem(&gDetailSystemMenu, "Detail System"),
+      ScreenTintItem(&gScreenTintMenu, "Screen Tint"),
+      ShadowItem(&gShadowMenu, "Shadow"),
+      SnowSurfaceItem(&gSnowSurfaceMenu, "Snow Surface"),
+      BoardTrailItem(&gBoardTrailMenu, "Board Trail"),
+      FlagsItem(&gFlagsMenu, "Flags"),
+      PowerUpFXTogglesItem(&gPowerUpFXTogglesMenu, "Power Up Effects Toggles"),
+      SnowfallTogglesItem(&gSnowfallTogglesMenu, "Snowfall Test Effects"),
+      SplashTogglesItem(&gSplashTogglesMenu, "Camera Snow Splash Effects"),
+      TubeItem(&gTubeMenu, "Tube Effects"),
+      PathArrowItem(&gPathArrowMenu, "Path Arrow Effects")
 {
     addItem(&RenderTogglesItem, -1);
     addItem(&VisualEffectsTestItem, -1);

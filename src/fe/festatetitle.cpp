@@ -21,7 +21,7 @@
 char D_004A17B8[] = "start";
 #endif
 // The frames left before the title menu takes focus (small data; real name unknown).
-int D_004A17C0 = 300;
+int gTitleScreenDelay = 300;
 #ifndef SKIP_ASM
 // This unit's .sdata string literals, for its functions linked from asm.
 char D_004A17C8[] = "06title";
@@ -128,10 +128,10 @@ INCLUDE_ASM("fe/festatetitle", onGainTransition__13cFEStateTitleb);
 #ifdef SKIP_ASM
 bool cFEStateTitle::onGainTransition(bool gained)
 {
-    if (D_004A17C0 != 0) {
-        D_004A17C0--;
+    if (gTitleScreenDelay != 0) {
+        gTitleScreenDelay--;
     }
-    if (D_004A17C0 == 0) {
+    if (gTitleScreenDelay == 0) {
         cUIThing* menu = mpScreen->getObjectByHashName(GetHashValue32("Menu0000"));
         if (menu) {
             menu->setFocus(true);

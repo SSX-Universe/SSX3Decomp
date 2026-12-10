@@ -9,7 +9,7 @@
 
 class cReplayFramePtr;
 // The name used when there is no high score table (see docs/unnamed_symbols.md).
-extern char* D_004A1244;
+extern char* kpEmptyScoreName;
 class cBECharProfileDB;
 struct tUnknownCareerBests;
 

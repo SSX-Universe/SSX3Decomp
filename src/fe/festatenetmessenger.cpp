@@ -35,8 +35,8 @@
 #include "sound/audiointerface.h"
 #include "sound/ssxaudio.h"
 
-extern int D_004A1A70;
-extern int D_004A4E8C; // unnamed; set to 4 before the challenge popup opens
+extern int gFEPath;
+extern int gNumAIRidersToPreselect; // unnamed; set to 4 before the challenge popup opens
 
 // The data of event 0x102 (no source name).
 struct tUnknownNetErrorReply {
@@ -1254,8 +1254,8 @@ void cFEStateNetMessenger::showPresence(const char* record, bool unknown)
         UIAsciiToUnicode(wideSpace, space);
         formatPlayerLevel(sz1, room);
         strcpy(text, label);
-        func_002C2688(text, wideSpace);
-        func_002C2688(text, room);
+        strcat(text, wideSpace);
+        strcat(text, room);
         location->setUnicodeString(text);
         break;
     }

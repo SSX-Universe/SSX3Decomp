@@ -354,7 +354,7 @@ void cSpeedBoostFX::render()
     }
 
     if (mSpeedBoostTrailNumSegs >= 2) {
-        cPS2GraphicsMan* graphics = static_cast<cPS2GraphicsMan*>(D_004A5B80);
+        cPS2GraphicsMan* graphics = static_cast<cPS2GraphicsMan*>(GrMan);
         tUnknownMenuVertex* tv = graphics->func_0037A260(mSpeedBoostTrailNumSegs * 2);
         float length = mTrailLength <? mSpeedBoostTrailCurrentLength;
         float dist = 0.0f;

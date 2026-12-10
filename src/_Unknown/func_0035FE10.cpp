@@ -11,7 +11,7 @@ t4Matrix CatmullRom(-0.5f, 1.5f, -1.5f, 0.5f, 1.0f, -2.5f, 2.0f, -0.5f, -0.5f, 0
 // Two colours nothing else in retail reads (no source names): one from an RGB with alpha 1, one a copy of this
 // unit copy of the sky colour.
 static tARGB D_004FFB00 = tARGB(tRGB(0.23f, 0.28f, 0.5f));
-static tARGB D_004FFB10 = cfm_sav::Render_Sky_kSkyColor;
+static tARGB kSkyColor = cfm_sav::Render_Sky_kSkyColor;
 cBucketMan TheBucketMan;
 #endif
 

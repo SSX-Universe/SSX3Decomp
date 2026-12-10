@@ -92,7 +92,7 @@ void tRenderState::blendToColour(const tARGB& colour, const tARGB& lightMapColou
 INCLUDE_ASM("visualfx/renderstateman", update__15cRenderStateMan19eRenderStateQueryIdfff);
 #ifdef SKIP_ASM
 // A cRenderStateMan static that only update uses (the name isn't known; see docs/unnamed_symbols.md):
-extern float D_004A3B70; // the share of the new irradiance blended in each update
+extern float kIrradianceBlend; // the share of the new irradiance blended in each update
 // kDefaultGroundColour, kDefaultLightMapColour: the colours an airborne rider starts from (set up by func_002F6B88).
 extern tARGB kDefaultGroundColour;
 extern tARGB kDefaultLightMapColour;
@@ -171,14 +171,14 @@ void cRenderStateMan::update(eRenderStateQueryId id, float x, float y, float z)
     }
 
     if (m_state[id].m_inTunnel > 0.1f) {
-        m_state[id].m_irradiance = static_cast<const cIrradiance&>(TunnelIrradiance(id)) * D_004A3B70 +
-                             m_state[id].m_irradiance * (1.0f - D_004A3B70);
+        m_state[id].m_irradiance = static_cast<const cIrradiance&>(TunnelIrradiance(id)) * kIrradianceBlend +
+                             m_state[id].m_irradiance * (1.0f - kIrradianceBlend);
     } else {
         cIrradiance light = LightIrradiance(id);
         cIrradiance shadow = ShadowIrradiance(id);
         float lit = calculateIrradianceBlend(m_state[id].m_lightMapColour) * AmbientLightIntensityOffset(id);
         cIrradiance target = light * lit + shadow * (1.0f - lit);
-        m_state[id].m_irradiance = target * D_004A3B70 + m_state[id].m_irradiance * (1.0f - D_004A3B70);
+        m_state[id].m_irradiance = target * kIrradianceBlend + m_state[id].m_irradiance * (1.0f - kIrradianceBlend);
     }
 }
 #endif

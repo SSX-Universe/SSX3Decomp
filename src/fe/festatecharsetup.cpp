@@ -39,7 +39,7 @@
 
 // A trick name's display string (a lookup in the gStrTrickNameGrab table; see docs/unnamed_symbols.md).
 const char* func_00116938(int name);
-extern cUISoundInterface D_004A5A58; // the silent default sound interface
+extern cUISoundInterface gUISoundNull; // the silent default sound interface
 
 // The character at each place in the names menu (see docs/unnamed_symbols.md).
 extern char kCharSelectOrder[10];
@@ -97,7 +97,7 @@ extern char D_004A13E8[];
 extern char D_004A13F0[];
 extern char D_004A13F8[];
 const char* kCharSetupElementNames[10] = {D_0045D700, D_0045D710, D_0045D720, D_004A13C0, D_004A13C8, D_0045D730, D_0045D740, D_0045D750, D_0045D760, D_0045D770};
-const char* D_00440FA0[6] = {D_004A13D0, D_004A13D8, D_004A13E0, D_004A13E8, D_004A13F0, D_004A13F8};
+const char* kCheatCharPicNames[6] = {D_004A13D0, D_004A13D8, D_004A13E0, D_004A13E8, D_004A13F0, D_004A13F8};
 
 INCLUDE_ASM("fe/festatecharsetup", onWidgetEvent__18cFEStateCharSelectP8cUIThingUi);
 #ifdef SKIP_ASM
@@ -359,7 +359,7 @@ void cFEStateCheatCharSelect::onWidgetCreate(cUIThing* widget)
         mpNameWidget->setAsciiString("");
     } else {
         for (int i = 0; i < 6; i++) {
-            if (hashName == GetHashValue32(D_00440FA0[i])) {
+            if (hashName == GetHashValue32(kCheatCharPicNames[i])) {
                 mpCharWidget[i] = static_cast<cUIIcon*>(widget);
                 widget->setMiscData(i);
                 if (i == 0) {
@@ -1515,7 +1515,7 @@ void cFEStateUberTrick::onWidgetEvent(cUIThing* widget, unsigned int event)
                         popup->initBuyTrick(name, vars[trick].Cost, cash);
                         getEngine()->getStateStack()->pushPopup(popup);
                     } else {
-                        cUISoundInterface* sound = &D_004A5A58;
+                        cUISoundInterface* sound = &gUISoundNull;
                         cUISoundInterface* engineSound = getEngine()->mpSound;
                         if (engineSound) {
                             sound = engineSound;
@@ -1526,7 +1526,7 @@ void cFEStateUberTrick::onWidgetEvent(cUIThing* widget, unsigned int event)
                     }
                 }
             } else {
-                cUISoundInterface* sound = &D_004A5A58;
+                cUISoundInterface* sound = &gUISoundNull;
                 cUISoundInterface* engineSound = getEngine()->mpSound;
                 if (engineSound) {
                     sound = engineSound;

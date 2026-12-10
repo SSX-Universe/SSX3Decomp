@@ -35,7 +35,7 @@ luno::cLunoVar AddTexFlipFunc(int numArgs, luno::cLunoCArg* args);
 luno::cLunoVar AddRiderPositionFunc(int numArgs, luno::cLunoCArg* args);
 luno::cLunoVar AddBoostFunc(int numArgs, luno::cLunoCArg* args);
 luno::cLunoVar AddParticleFunc(int numArgs, luno::cLunoCArg* args);
-luno::cLunoVar func_002FEE98(int numArgs, luno::cLunoCArg* args);
+luno::cLunoVar AddDynamicParticleFunc(int numArgs, luno::cLunoCArg* args);
 luno::cLunoVar AIEventFunc(int numArgs, luno::cLunoCArg* args);
 luno::cLunoVar SignalFunc(int numArgs, luno::cLunoCArg* args);
 luno::cLunoVar HideInstanceFunc(int numArgs, luno::cLunoCArg* args);
@@ -118,8 +118,8 @@ luno::cLunoVar MultiParticleFunc(int numArgs, luno::cLunoCArg* args);
 luno::cLunoVar MultiParticleInstFunc(int numArgs, luno::cLunoCArg* args);
 luno::cLunoVar IsGameEventFunc(int numArgs, luno::cLunoCArg* args);
 luno::cLunoVar AnimDirFunc(int numArgs, luno::cLunoCArg* args);
-luno::cLunoVar func_00306E68(int numArgs, luno::cLunoCArg* args);
-luno::cLunoVar func_00307020(int numArgs, luno::cLunoCArg* args);
+luno::cLunoVar CheckGateFunc(int numArgs, luno::cLunoCArg* args);
+luno::cLunoVar ShowMessageIconFunc(int numArgs, luno::cLunoCArg* args);
 
 typedef luno::cLunoVar (*tUnknownLunoCFunc)(int numArgs, luno::cLunoCArg* args);
 tUnknownLunoCFunc gLunoCFuncHooks[114] = {
@@ -149,7 +149,7 @@ tUnknownLunoCFunc gLunoCFuncHooks[114] = {
     AddRiderPositionFunc,
     AddBoostFunc,
     AddParticleFunc,
-    func_002FEE98,
+    AddDynamicParticleFunc,
     AIEventFunc,
     SignalFunc,
     HideInstanceFunc,
@@ -230,10 +230,10 @@ tUnknownLunoCFunc gLunoCFuncHooks[114] = {
     DisableDangerZoneFunc,
     MultiParticleFunc,
     MultiParticleInstFunc,
-    func_00306E68,
+    CheckGateFunc,
     IsGameEventFunc,
     AnimDirFunc,
-    func_00307020,
+    ShowMessageIconFunc,
     0,
     0,
     0,

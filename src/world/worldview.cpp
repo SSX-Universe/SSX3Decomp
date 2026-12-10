@@ -151,7 +151,7 @@ void cWorldView::update()
         case kSection_Loading:
             if (mp_WorldCache->isPageLoaded(mp_Section[i].m_iGlobalHull)) {
                 mp_SectionState[i].state = kSection_Loaded;
-                D_004A5B80->SectionLoaded(i);
+                GrMan->SectionLoaded(i);
             }
             break;
         case kSection_UnLoading:

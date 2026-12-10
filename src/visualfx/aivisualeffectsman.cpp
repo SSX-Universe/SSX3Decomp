@@ -3,9 +3,9 @@
 #include "visualfx/avalanche.h"
 #include "bx/memman.h"
 
-INCLUDE_ASM("visualfx/aivisualeffectsman", AIVisualEffectsMan__Fv);
+INCLUDE_ASM("visualfx/aivisualeffectsman", aivisualEffectsMan__Fv);
 #ifdef SKIP_ASM
-cAIVisualEffectsMan* AIVisualEffectsMan()
+cAIVisualEffectsMan* aivisualEffectsMan()
 {
     return gAIVisualEffectsMan;
 }

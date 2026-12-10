@@ -3,7 +3,7 @@
 
 // A ring of scratchpad output buffers, each copied back to main memory by fromSPR DMA. No source name is known.
 struct tUnknownScratchpadRing {
-    tUnknownScratchpadRing() : Unknown00(0) { func_0038F300(3); } // the render statics build one (D_00504F80)
+    tUnknownScratchpadRing() : Unknown00(0) { func_0038F300(3); } // the render statics build one (gScratchpadRing)
     /* 0x00 */ int Unknown00; // a mode func_0038F300 switches (cPS2DeferManager::BuildChain sets 5, then restores it)
     /* 0x04 */ int BufferCount;
     /* 0x08 */ int Unknown08; // next slot handed out by GetBuffer
@@ -32,7 +32,7 @@ struct tUnknownScratchpadRing {
 };
 
 // The ring texture uploads are built in (unnamed gp data at 0x004A4474).
-extern tUnknownScratchpadRing* D_004A4474;
+extern tUnknownScratchpadRing* SPRMan;
 
 // Waits for the toSPR DMA channel (unnamed).
 void waitToScratchpad();
@@ -42,7 +42,7 @@ void dmaFromScratchpad(void* sadr, void* madr, int qwc, int flags);
 // The toSPR counterpart (unnamed).
 void dmaToScratchpad(void* madr, void* sadr, int qwc, int flags);
 // The scratchpad address loadScratchpad and storeScratchpad copy through (unnamed gp data).
-extern void* D_004A5B84;
+extern void* gpScratchpadWork;
 // Waits for the fromSPR DMA channel.
 void waitFromScratchpad();
 

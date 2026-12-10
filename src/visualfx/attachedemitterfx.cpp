@@ -7,8 +7,8 @@
 #include "ai/rideranim.h"
 #include "animation/animmodel.h"
 
-tUnknownAttachedEmitterType* D_004A3BB0 = 0;
-int D_004A3BB4 = 0;
+tUnknownAttachedEmitterType* gpAttachedEmitterTypes = 0;
+int gNumAttachedEmitters = 0;
 #ifndef SKIP_ASM
 // This unit's .sdata string literals, for its functions linked from asm.
 char D_004A3BB8[] = "head";
@@ -29,25 +29,25 @@ INCLUDE_ASM("visualfx/attachedemitterfx", _$_23cAttachedDynamicEmitter);
 cAttachedDynamicEmitter::~cAttachedDynamicEmitter() {}
 #endif
 
-INCLUDE_ASM("visualfx/attachedemitterfx", func_002F17D0__Fv);
+INCLUDE_ASM("visualfx/attachedemitterfx", initAttachedEmitterTypes__Fv);
 #ifdef SKIP_ASM
-void func_002F17D0()
+void initAttachedEmitterTypes()
 {
-    D_004A3BB0 = reinterpret_cast<tUnknownAttachedEmitterType*>(
+    gpAttachedEmitterTypes = reinterpret_cast<tUnknownAttachedEmitterType*>(
         new ("AttachedEmitterTypeData", 0, 0) char[20 * sizeof(tUnknownAttachedEmitterType)]);
     func_002F83B0();
     func_002F9838();
 }
 #endif
 
-INCLUDE_ASM("visualfx/attachedemitterfx", func_002F1810__Fv);
+INCLUDE_ASM("visualfx/attachedemitterfx", purgeAttachedEmitterTypes__Fv);
 #ifdef SKIP_ASM
-void func_002F1810()
+void purgeAttachedEmitterTypes()
 {
     func_002F8FF8();
     func_002FA5F8();
-    delete[] D_004A3BB0;
-    D_004A3BB0 = 0;
+    delete[] gpAttachedEmitterTypes;
+    gpAttachedEmitterTypes = 0;
 }
 #endif
 
@@ -58,7 +58,7 @@ cAttachedEmitterFX::cAttachedEmitterFX(cRider* rider)
     mAnimModel = 0;
     mFERider = 0;
     mRider = rider;
-    func_002F18D8();
+    init();
 }
 #endif
 
@@ -69,18 +69,18 @@ cAttachedEmitterFX::cAttachedEmitterFX(cFERider* rider)
     mAnimModel = 0;
     mRider = 0;
     mFERider = rider;
-    func_002F18D8();
+    init();
     func_002F1A00();
 }
 #endif
 
-INCLUDE_ASM("visualfx/attachedemitterfx", func_002F18D8__18cAttachedEmitterFX);
+INCLUDE_ASM("visualfx/attachedemitterfx", init__18cAttachedEmitterFX);
 #ifdef SKIP_ASM
-void cAttachedEmitterFX::func_002F18D8()
+void cAttachedEmitterFX::init()
 {
-    if (D_004A3BB4 == 0)
-        func_002F17D0();
-    D_004A3BB4++;
+    if (gNumAttachedEmitters == 0)
+        initAttachedEmitterTypes();
+    gNumAttachedEmitters++;
     for (int i = 9; i >= 0; i--)
         mEmitters[i] = 0;
 }
@@ -90,8 +90,8 @@ INCLUDE_ASM("visualfx/attachedemitterfx", _$_18cAttachedEmitterFX);
 #ifdef SKIP_ASM
 cAttachedEmitterFX::~cAttachedEmitterFX()
 {
-    if (--D_004A3BB4 == 0)
-        func_002F1810();
+    if (--gNumAttachedEmitters == 0)
+        purgeAttachedEmitterTypes();
     for (int i = 0; i < 10; i++) {
         delete mEmitters[i];
         mEmitters[i] = 0;
@@ -99,9 +99,9 @@ cAttachedEmitterFX::~cAttachedEmitterFX()
 }
 #endif
 
-INCLUDE_ASM("visualfx/attachedemitterfx", func_002F19F0__18cAttachedEmitterFXP10cAnimModel);
+INCLUDE_ASM("visualfx/attachedemitterfx", setAnimModel__18cAttachedEmitterFXP10cAnimModel);
 #ifdef SKIP_ASM
-void cAttachedEmitterFX::func_002F19F0(cAnimModel* model)
+void cAttachedEmitterFX::setAnimModel(cAnimModel* model)
 {
     mAnimModel = model;
     mBonesFound = 0;
@@ -125,7 +125,7 @@ void func_002F1A08(void* data)
 {
     cAttachedEmitterFX* fx = static_cast<cAttachedEmitterFX*>(data);
     if (!fx->mBonesFound) {
-        fx->func_002F22C8();
+        fx->findBones();
     }
     t4Vector velocity = t4Vector::Zero;
     fx->UnknownA0 = 0;
@@ -224,9 +224,9 @@ void func_002F1A08(void* data)
 }
 #endif
 
-INCLUDE_ASM("visualfx/attachedemitterfx", func_002F2088__18cAttachedEmitterFX);
+INCLUDE_ASM("visualfx/attachedemitterfx", render__18cAttachedEmitterFX);
 #ifdef SKIP_ASM
-void cAttachedEmitterFX::func_002F2088()
+void cAttachedEmitterFX::render()
 {
     for (int i = 0; i < 10; i++) {
         if (mEmitters[i]) {
@@ -241,16 +241,16 @@ void cAttachedEmitterFX::func_002F2088()
 }
 #endif
 
-INCLUDE_ASM("visualfx/attachedemitterfx", func_002F2130__18cAttachedEmitterFXii);
+INCLUDE_ASM("visualfx/attachedemitterfx", addEmitter__18cAttachedEmitterFXii);
 #ifdef SKIP_ASM
-int cAttachedEmitterFX::func_002F2130(int type, int unknown)
+int cAttachedEmitterFX::addEmitter(int type, int unknown)
 {
     for (int i = 0; i < 10; i++) {
         if (!mEmitters[i]) {
             mEmitters[i] = new ("cAttachedDynamicEmitter", 0, 0) cAttachedDynamicEmitter;
             mEmitters[i]->Unknown200 = unknown;
             mEmitters[i]->Unknown204 = 0;
-            mEmitters[i]->mType = D_004A3BB0 + type;
+            mEmitters[i]->mType = gpAttachedEmitterTypes + type;
             mEmitters[i]->setupEmitter(reinterpret_cast<const tParticleData*>(mEmitters[i]->mType),
                                        mEmitters[i]->m_emitter.SeedX0);
             mEmitters[i]->reset();
@@ -261,9 +261,9 @@ int cAttachedEmitterFX::func_002F2130(int type, int unknown)
 }
 #endif
 
-INCLUDE_ASM("visualfx/attachedemitterfx", func_002F2218__18cAttachedEmitterFXi);
+INCLUDE_ASM("visualfx/attachedemitterfx", removeEmitter__18cAttachedEmitterFXi);
 #ifdef SKIP_ASM
-void cAttachedEmitterFX::func_002F2218(int slot)
+void cAttachedEmitterFX::removeEmitter(int slot)
 {
     delete mEmitters[slot];
     mEmitters[slot] = 0;
@@ -286,25 +286,25 @@ void cAttachedEmitterFX::func_002F2280(int slot)
 }
 #endif
 
-INCLUDE_ASM("visualfx/attachedemitterfx", func_002F2298__18cAttachedEmitterFXi);
+INCLUDE_ASM("visualfx/attachedemitterfx", disableEmitter__18cAttachedEmitterFXi);
 #ifdef SKIP_ASM
-void cAttachedEmitterFX::func_002F2298(int slot)
+void cAttachedEmitterFX::disableEmitter(int slot)
 {
     mEmitters[slot]->m_enabled = false;
 }
 #endif
 
-INCLUDE_ASM("visualfx/attachedemitterfx", func_002F22B0__18cAttachedEmitterFXi);
+INCLUDE_ASM("visualfx/attachedemitterfx", enableEmitter__18cAttachedEmitterFXi);
 #ifdef SKIP_ASM
-void cAttachedEmitterFX::func_002F22B0(int slot)
+void cAttachedEmitterFX::enableEmitter(int slot)
 {
     mEmitters[slot]->m_enabled = true;
 }
 #endif
 
-INCLUDE_ASM("visualfx/attachedemitterfx", func_002F22C8__18cAttachedEmitterFX);
+INCLUDE_ASM("visualfx/attachedemitterfx", findBones__18cAttachedEmitterFX);
 #ifdef SKIP_ASM
-void cAttachedEmitterFX::func_002F22C8()
+void cAttachedEmitterFX::findBones()
 {
     mBoneIndices[0] = mAnimModel->getBoneSkelIndex(0, "head");
     mBoneIndices[1] = mAnimModel->getBoneSkelIndex(0, "neck");

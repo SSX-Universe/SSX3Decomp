@@ -20,10 +20,10 @@ void cUIIcon::setUIData(tUIBaseObject* data)
 }
 #endif
 
-INCLUDE_ASM("ui/uiicon", func_00398A60__FRfT0);
+INCLUDE_ASM("ui/uiicon", swapFloats__FRfT0);
 #ifdef SKIP_ASM
 // Swaps two floats.
-void func_00398A60(float& a, float& b)
+void swapFloats(float& a, float& b)
 {
     float t = a;
     a = b;
@@ -79,10 +79,10 @@ void cUIIcon::render2D(float x, float y)
     }
 
     if (mAttrIcon.mIconFlip) {
-        func_00398A60(vertices[0].Uv.x, vertices[1].Uv.x);
-        func_00398A60(vertices[0].Uv.y, vertices[1].Uv.y);
-        func_00398A60(vertices[2].Uv.x, vertices[3].Uv.x);
-        func_00398A60(vertices[2].Uv.y, vertices[3].Uv.y);
+        swapFloats(vertices[0].Uv.x, vertices[1].Uv.x);
+        swapFloats(vertices[0].Uv.y, vertices[1].Uv.y);
+        swapFloats(vertices[2].Uv.x, vertices[3].Uv.x);
+        swapFloats(vertices[2].Uv.y, vertices[3].Uv.y);
     }
 
     for (char i = 0; i < mAttrIcon.mIconRotate; i++) {

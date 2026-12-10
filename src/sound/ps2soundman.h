@@ -28,8 +28,8 @@ public:
     virtual void RestoreSoundMemLoadLimits();
     virtual ~cPS2SoundManager(); // slot 8: cSoundManager declares no destructor
 
-    tUnknownSoundBlock* func_002A92B8();                 // takes a block from the unused list
-    void func_002A92F8(tUnknownSoundBlock* block);       // gives back the lowest block
+    tUnknownSoundBlock* AllocBlock();                 // takes a block from the unused list
+    void FreeBlock(tUnknownSoundBlock* block);       // gives back the lowest block
 
     /* 0x004 */ char* mSoundHeap; // named from the allocation tag
     /* 0x008 */ int mMode;        // 1 stereo or mono, 2 surround (as set up in the library)

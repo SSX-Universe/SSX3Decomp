@@ -47,7 +47,7 @@ public:
     /* 0x84 */ int mDelayLevel;
     /* 0x88 */ int mPathLevel;
     /* 0x8C */ int mAsyncLevel;
-    /* 0x90 */ float mBPM; // divides 60.0f in func_002B2690: a tempo in beats per minute
+    /* 0x90 */ float mBPM; // divides 60.0f in GetBeatLength: a tempo in beats per minute
     /* 0x94 */ int mDuckToLoops;
     /* 0x98 */ int mSEDValue;
     /* 0x9C */ int mLowPass;
@@ -62,33 +62,33 @@ struct tUnknownMusicStream {
                         signed char volume, float* volControl, int bank, int load);
     ~tUnknownMusicStream();
     int func_002B27C0(cBankManager* banks); // whether the stream's bank is still in use
-    void func_002B2018(); // sets the stream's pitch to 0 and calls func_003D1038(..., 1)
-    void func_002B2070(); // sets the pitch back to 0x1000 and calls func_003D1038(..., 0)
+    void Pause(); // sets the stream's pitch to 0 and calls func_003D1038(..., 1)
+    void Resume(); // sets the pitch back to 0x1000 and calls func_003D1038(..., 0)
     void func_002B20C8(int value, int force);
     void func_002B2120();
     void func_002B2140();
     void func_002B2160(int value); // clamps to 0..0xFFFF
     void func_002B21E0(int value);
     void func_002B23E8(signed char value);
-    void func_002B2418(float seconds);
-    int func_002B2488(); // the stream's handle
-    int func_002B24C0(); // a random number below Song->Unknown40
-    int func_002B2500();
+    void FadeOut(float seconds); // descriptive name
+    int GetHandle(); // the stream's handle
+    int GetRandomBank(); // a random number below Song->Unknown40
+    int GetRandomPhraseOffset(); // descriptive name
     int func_002B2550();
-    int func_002B2578(tUnknownStreamStatus* overhead);
-    void func_002B25C8(SNDREQUESTSTATUS* status);
-    float func_002B2600(); // the request's current time, or 0
-    float func_002B2640(); // the request's time to end, or func_002B26B8()
-    float func_002B2690(); // the length of a beat in ms
-    float func_002B26B8(); // func_002B2690() times Unknown64 and Unknown68
-    float func_002B26F8();
-    float func_002B2718(); // the time left in the current beat
-    int func_002B2778(); // the current beat number
+    int GetStatus(tUnknownStreamStatus* overhead); // descriptive name
+    void GetRequestStatus(SNDREQUESTSTATUS* status); // descriptive name
+    float GetCurrentTime(); // the request's current time, or 0
+    float GetTimeToEnd(); // the request's time to end, or GetBarLength()
+    float GetBeatLength(); // the length of a beat in ms
+    float GetBarLength(); // GetBeatLength() times Unknown64 and Unknown68
+    float GetTimeRemaining(); // descriptive name
+    float GetTimeToNextBeat(); // the time left in the current beat
+    int GetCurrentBeat(); // the current beat number
     // Copies the system's delay settings into the stream (sound/musicsys).
-    void func_002B2850(cMusicSys* sys);
+    void ApplyDelay(cMusicSys* sys); // descriptive name
     void SetUnknown40(signed char value) { Unknown40 = value; }
-    int func_002B4868(); // Song->Unknown94
-    int func_002B48B8(); // Song->Unknown98
+    int GetDuckToLoops(); // Song->Unknown94
+    int GetSEDValue(); // Song->Unknown98
 
     /* 0x00 */ cSongConfiguration* Song;
     /* 0x04 */ SNDPLAYOPTS Unknown04; // the bank manager's play options when constructed, passed to both streams
@@ -114,7 +114,7 @@ struct tUnknownMusicStream {
 };
 
 // Allocates a stream and constructs it (sound/musicsys).
-tUnknownMusicStream* func_002B1B98(const char* path, const char* name, cSongConfiguration* song, cMonitor* monitor,
+tUnknownMusicStream* NewSongInstance(const char* path, const char* name, cSongConfiguration* song, cMonitor* monitor, // descriptive name
                                    signed char volume, float* volControl, int bank, int load);
 
 // The music system: cSSXAudio's base at 0x118 (see docs/notes/musicsys.md). Only the members used by decompiled
@@ -140,62 +140,62 @@ public:
     unsigned long MUSIC_GetDefaultActiveMap();
     void func_002BACC0(); // clears Unknown418 (what IsSongPlaying returns)
 
-    void func_002B3A70();
+    void MUSIC_Pause(); // descriptive name
     // The body of vtable slot 2 (unknownSlot2): starts a song under its own play-options level with the volume control.
-    void func_002B35A0(const char* name, int bank, float* volControl, int load);
-    void func_002B3838(const char* name, int bank, int load);
+    void MUSIC_Play(const char* name, int bank, float* volControl, int load); // descriptive name
+    void MUSIC_Start(const char* name, int bank, int load); // descriptive name
     void func_002B3B88(int value);
     int func_002B3BC0(int value); // calls unknownSlot3 when the value changes
     void func_002B3C28(int unused); // callers pass 0x7F
-    void func_002B3AC0();
+    void MUSIC_Stop(); // descriptive name
     void func_002B3C60();
-    void func_002B3C98(signed char value);
+    void MUSIC_SetVolume(signed char value); // descriptive name
     void func_002B3CC0(int value);
     void func_002B3CD8(int value);
     void func_002B3D10(signed char value);
-    void func_002B3D48(float seconds);
+    void MUSIC_FadeOut(float seconds); // descriptive name
     // Fades the stream volume to value over the given time.
-    void func_002B3D80(signed char value, float seconds);
-    int func_002B3E20(cController& controller, cMonitorInstance* instance); // the fade's monitor callback
-    void func_002B3EB0(); // clears the played-song counts
-    void func_002B3EE8(const char* song);
-    void func_002B4070(unsigned long songs); // marks each song in the mask as played
-    void func_002B41E8(int a, int group); // steps CurrentSong back
+    void MUSIC_FadeVolume(signed char value, float seconds); // descriptive name
+    int MUSIC_FadeVolumeCallback(cController& controller, cMonitorInstance* instance); // the fade's monitor callback
+    void MUSIC_ClearActiveSongs(); // clears the played-song counts
+    void MUSIC_AddActiveSongByName(const char* song); // descriptive name
+    void MUSIC_SetActiveMap(unsigned long songs); // marks each song in the mask as played
+    void MUSIC_PrevSong(int a, int group); // steps CurrentSong back
     void func_002B43D8();
     void func_002B4470();
     void func_002B44D8();
     void func_002B4568(tUnknownMusicStream* stream);
     int func_002B4740(cController& controller, cMonitorInstance* instance); // monitor callback
     int func_002B47C0(cController& controller, cMonitorInstance* instance); // monitor callback
-    void func_002B4A20(const char* name, int sync); // loads a file into the buffer
-    void func_002B3FE8(int song); // counts a played song
+    void MUSIC_LoadFile(const char* name, int sync); // loads a file into the buffer
+    void MUSIC_AddActiveSong(int song); // counts a played song
     void func_002B4060(); // empty
-    long func_002B4068(); // the mask of played songs
+    long MUSIC_GetActiveMap(); // the mask of played songs
     char* func_002B40F0(int song); // the display title (song < 0: the current one)
     char* func_002B4120(int song); // the display artist
     char* func_002B4150(int song); // the display album
-    void func_002B4180(int count);
-    void func_002B42B8(int a, int b);
+    void MUSIC_SelectSong(int count); // descriptive name
+    void MUSIC_NextSong(int a, int b); // descriptive name
     void func_002B4388();
     int func_002B4540(cController& controller, cMonitorInstance* instance); // monitor callback
     int func_002B4620();
     void func_002B46D0();
-    int func_002B46E8();
+    int MUSIC_IsTransitioning(); // descriptive name
     void func_002B4708();
-    int func_002B4720();
-    int func_002B4878();
-    int func_002B48C8();
-    int func_002B4908(); // the current song's Unknown98
-    float func_002B4920(); // the time left in the current beat, or 0
+    int MUSIC_GetVolume(); // descriptive name
+    int MUSIC_GetDuckToLoops(); // descriptive name
+    int MUSIC_GetSEDValue(); // descriptive name
+    int MUSIC_GetSongSEDValue(); // the current song's Unknown98
+    float MUSIC_GetTimeToNextBeat(); // the time left in the current beat, or 0
     void func_002B49C0(int value);
     int func_002B49E0();
-    unsigned long func_002B4AF0(); // true when the current song is marked in PlayedSongMask
+    unsigned long MUSIC_IsCurrentSongActive(); // true when the current song is marked in PlayedSongMask
     void func_002B4A08(int value);
-    int func_002B4AA0(int force); // 1 when forced or the file load has finished
+    int MUSIC_IsFileLoaded(int force); // 1 when forced or the file load has finished
     int func_002B4AE8();
 
     // The slots at vtable +0x8 and +0x18 that cMusicSys calls on itself; their names aren't known. Slot 1 is pure in
-    // retail (_vt$9cMusicSys, 0x4838F8); slots 2-4 are func_002B35A0, func_002B3B88 and func_002B3BC0.
+    // retail (_vt$9cMusicSys, 0x4838F8); slots 2-4 are MUSIC_Play, func_002B3B88 and func_002B3BC0.
     virtual int unknownSlot1(cController& controller) = 0;
     virtual void unknownSlot2(const char* name, int unknown1, float* volume, int unknown2);
     virtual void unknownSlot3(int value);
@@ -234,7 +234,7 @@ extern cMusicSys* gMusicSys;
 
 // Unnamed (see docs/unnamed_symbols.md): creates music stream 2 in buffer under the play options opts and returns
 // its handle. No callers.
-int func_002B1780(SNDPLAYOPTS* opts, int requests, int priority, char* buffer, int size);
+int CreateMusicStream(SNDPLAYOPTS* opts, int requests, int priority, char* buffer, int size); // descriptive name
 
 // Inline bodies (their out-of-line copies are in inline/musicsys_2BAC30).
 inline void cMusicSys::func_002BACC0()
@@ -257,7 +257,7 @@ inline unsigned long cMusicSys::MUSIC_GetDefaultActiveMap()
 inline int cMusicSys::MUSIC_GetStreamHandle()
 {
     if (Unknown408) {
-        return Unknown408->func_002B2488();
+        return Unknown408->GetHandle(); // descriptive name
     }
     return -1;
 }
@@ -289,7 +289,7 @@ inline int cMusicSys::MUSIC_GetCurrentSongNum()
 
 inline void cMusicSys::MUSIC_SetDelay()
 {
-    Unknown408->func_002B2850(this);
+    Unknown408->ApplyDelay(this); // descriptive name
 }
 
 inline int cMusicSys::IsSongPlaying()

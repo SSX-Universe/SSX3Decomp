@@ -190,9 +190,9 @@ static inline void setQuadPos(tUnknownMenuVertex* vertices, float x0, float y0, 
     vertices[3].Position.y = y1;
 }
 
-INCLUDE_ASM("fe/ovstatehud", func_0021D1A0__13cOVStateHUD1PfffPCQ213cOVStateHUD1P7tHUDDefciPCQ213cOVStateHUD1P10tBarConfigRC5tARGBiP5tRect);
+INCLUDE_ASM("fe/ovstatehud", renderBar__13cOVStateHUD1PfffPCQ213cOVStateHUD1P7tHUDDefciPCQ213cOVStateHUD1P10tBarConfigRC5tARGBiP5tRect);
 #ifdef SKIP_ASM
-void cOVStateHUD1P::func_0021D1A0(float fill, float sx, float sy, const tHUDDef* defs, char element, int set,
+void cOVStateHUD1P::renderBar(float fill, float sx, float sy, const tHUDDef* defs, char element, int set,
                                   const tBarConfig* bar, const tARGB& colour, int flags, tRect* rect)
 {
     t2Vector hudPos;
@@ -372,7 +372,7 @@ void cOVStateHUD1P::func_0021D1A0(float fill, float sx, float sy, const tHUDDef*
 INCLUDE_ASM("fe/ovstatehud", renderWipeoutMeter__13cOVStateHUD1PPCQ213cOVStateHUD1P7tHUDDefPCQ213cOVStateHUD1P10tBarConfigfibR8t2Vectorf);
 #ifdef SKIP_ASM
 // The wipeout bar fill colour (a runtime-initialised tARGB global in .bss, not yet named).
-extern const tARGB D_004C8668;
+extern const tARGB kWipeoutRecoverFillColour;
 
 void cOVStateHUD1P::renderWipeoutMeter(const tHUDDef* defs, const tBarConfig* bar, float fill, int idx, bool help,
                                        t2Vector& scaleMul, float alpha)
@@ -509,7 +509,7 @@ void cOVStateHUD1P::renderWipeoutMeter(const tHUDDef* defs, const tBarConfig* ba
     t2Vector fillSize;
     fillSize.x = (size.x - (border.x + border.x)) * fill;
     fillSize.y = size.y - (border.y + border.y);
-    tARGB colour = D_004C8668;
+    tARGB colour = kWipeoutRecoverFillColour;
     colour.A *= alpha;
     tmp.x += border.x;
     tmp.y += border.y;
@@ -746,7 +746,7 @@ void cOVStateHUD1P::renderGlowStrip(const tARGB& colour, t2Vector& pos, float wi
 INCLUDE_ASM("fe/ovstatehud", renderUberChar__13cOVStateHUD1PPCQ213cOVStateHUD1P7tHUDDefPQ213cOVStateHUD1P13tHUDRiderInfoiiR8t2VectorRC8t2Vectorii);
 #ifdef SKIP_ASM
 // "UBERSUPER" (unnamed .sdata pointer; see docs/unnamed_symbols.md).
-extern const char* D_004A21C8;
+extern const char* kpUberSuperLetters;
 
 // The letter's element is 30 + 2 * idx (with mode set, the mirrored order below) and its background the next one.
 void cOVStateHUD1P::renderUberChar(const tHUDDef* defs, tHUDRiderInfo* info, int mode, int idx, t2Vector& scale,
@@ -775,7 +775,7 @@ void cOVStateHUD1P::renderUberChar(const tHUDDef* defs, tHUDRiderInfo* info, int
     if (kind == 2) {
         defs[element].getColour(*c);
     }
-    text[0] = D_004A21C8[idx];
+    text[0] = kpUberSuperLetters[idx];
     defs[element].getPos(pos);
     defs[element].getSize(size, 0);
     calcElemPos(at, pos, size, scale, defs[element].pivotX, defs[element].pivotY, mode);
@@ -811,11 +811,11 @@ void cOVStateHUD1P::renderUberChar(const tHUDDef* defs, tHUDRiderInfo* info, int
 #endif
 
 // The icon colours by count (1 to 5); runtime-initialised tARGB globals in .bss, not yet named.
-extern const tARGB D_004C8568;
-extern const tARGB D_004C8588;
-extern const tARGB D_004C85A8;
-extern const tARGB D_004C85C8;
-extern const tARGB D_004C85E8;
+extern const tARGB kTrickColourLevel1;
+extern const tARGB kTrickColourLevel2;
+extern const tARGB kTrickColourLevel3;
+extern const tARGB kTrickColourLevel4;
+extern const tARGB kTrickColourLevel5;
 
 INCLUDE_ASM("fe/ovstatehud", renderTrickLevel__13cOVStateHUD1PPCQ213cOVStateHUD1P7tHUDDefiiPC8t2VectorT4f);
 #ifdef SKIP_ASM
@@ -823,7 +823,7 @@ void cOVStateHUD1P::renderTrickLevel(const tHUDDef* defs, int count, int flags, 
                                   const t2Vector* scaleMul, float alpha)
 {
     if (count > 0) {
-        tARGB colours[5] = {D_004C8568, D_004C8588, D_004C85A8, D_004C85C8, D_004C85E8};
+        tARGB colours[5] = {kTrickColourLevel1, kTrickColourLevel2, kTrickColourLevel3, kTrickColourLevel4, kTrickColourLevel5};
         t2Vector hudPos;
         t2Vector at;
         t2Vector texSize;
@@ -860,7 +860,7 @@ void cOVStateHUD1P::renderTrickLevel(const tHUDDef* defs, int count, int flags, 
 INCLUDE_ASM("fe/ovstatehud", renderFinishMessage__13cOVStateHUD1PPCQ213cOVStateHUD1P7tHUDDefPQ213cOVStateHUD1P13tHUDRiderInfoib);
 #ifdef SKIP_ASM
 // The finish text colour (a runtime-initialised tARGB global in .bss, not yet named).
-extern const tARGB D_004C8808;
+extern const tARGB kFinishResultsMsgColour;
 
 // The "fini" banner with the rider's final time (hh:mm:ss in the timed modes) or score centred under it, or the
 // "timeup" banner alone.
@@ -910,7 +910,7 @@ void cOVStateHUD1P::renderFinishMessage(const tHUDDef* defs, tHUDRiderInfo* info
         elemScale.x *= 1.9075785f;
         elemScale.y *= 1.9075785f;
         mpHUDFont->setScale(elemScale);
-        textColour = D_004C8808;
+        textColour = kFinishResultsMsgColour;
         mpHUDFont->Color = textColour;
         mpHUDFont->centertext(at.x, at.y, text);
         mpHUDFont->setScale(scale);
@@ -924,7 +924,7 @@ INCLUDE_RODATA("fe/ovstatehud", D_00478008);
 
 INCLUDE_RODATA("fe/ovstatehud", D_0047802C);
 
-extern const tARGB D_004C8648;
+extern const tARGB kGetCollectibleCountChangeColour;
 
 INCLUDE_ASM("fe/ovstatehud", func_0021F9B0__13cOVStateHUD1PfPCQ213cOVStateHUD1P7tHUDDefP6cRideri);
 #ifdef SKIP_ASM
@@ -961,7 +961,7 @@ void cOVStateHUD1P::func_0021F9B0(float alpha, const tHUDDef* defs, cRider* ride
     if (alpha > 0.4399542809f) {
         defs[57].getColour(colour);
     } else {
-        colour = D_004C8648;
+        colour = kGetCollectibleCountChangeColour;
     }
     mpHUDFont->setScale(scale);
     mpHUDFont->setColor(colour);
@@ -974,9 +974,9 @@ void cOVStateHUD1P::func_0021F9B0(float alpha, const tHUDDef* defs, cRider* ride
 #endif
 
 extern const char D_004A2138[]; // "%d"
-extern const tARGB D_004C8828;
-extern const tARGB D_004C8848;
-extern const tARGB D_004C8868;
+extern const tARGB kMissionStatusCompleteColour;
+extern const tARGB kMissionStatusIncompleteColour;
+extern const tARGB kMissionIDColour;
 
 INCLUDE_ASM("fe/ovstatehud", renderMissionIndicator__13cOVStateHUD1PPCQ213cOVStateHUD1P7tHUDDef);
 #ifdef SKIP_ASM
@@ -1000,9 +1000,9 @@ void cOVStateHUD1P::renderMissionIndicator(const tHUDDef* defs)
     renderBitmap(mpGenTexElem[14], at, size, one, colour);
     cBEMissionInterface* mission = static_cast<cBEMissionInterface*>(cBE::getBE()->getInterface(kInt_Mission));
     if (!mission->isMissionCompleted(mLastMissionID)) {
-        colour = D_004C8848;
+        colour = kMissionStatusIncompleteColour;
     } else {
-        colour = D_004C8828;
+        colour = kMissionStatusCompleteColour;
     }
     // The PSP build has the same y from at.x.
     t2Vector iconAt(at.x + border.x, at.x + border.y);
@@ -1011,7 +1011,7 @@ void cOVStateHUD1P::renderMissionIndicator(const tHUDDef* defs)
     renderBitmap(mpGenTexElem[15], iconAt, iconSize, one, colour);
     float textHeight = mpHUDFont->getMaxCharHeight() * 0.3880567849f;
     int idx = mission->getMissionIdx(mLastMissionID);
-    colour = D_004C8868;
+    colour = kMissionIDColour;
     mpHUDFont->setColor(colour);
     mpHUDFont->setScale(0.7761135697f, 0.7761135697f);
     layer += 2;
@@ -1077,9 +1077,9 @@ INCLUDE_ASM("fe/ovstatehud", func_002204A0__13cOVStateHUD1PPCQ213cOVStateHUD1P7t
 #ifdef SKIP_ASM
 // The big radio text colours: lines past the song lines, the first line and the other song lines (runtime-initialised
 // tARGB globals in .bss, not yet named).
-extern const tARGB D_004C86E8;
-extern const tARGB D_004C86A8;
-extern const tARGB D_004C86C8;
+extern const tARGB kBigRadioTextGeneralColour;
+extern const tARGB kBigRadioTextHeaderColour;
+extern const tARGB kBigRadioTextSongColour;
 
 // Draws the big radio box at HUD element 60: the background (the left, middle and right pieces of mpGenTexElem[20]
 // to [22]), sliding in while mBigRadioBkgdAnimFrame is under 1, then the text lines, the first one in the HUD
@@ -1159,12 +1159,12 @@ void cOVStateHUD1P::func_002204A0(const tHUDDef* defs, bool sideways)
     for (int i = 0; i < mBigRadioTextLinesNum; i++) {
         cFont* font = Unknown428;
         if (i > mBigRadioTextLineSongIndexMax) {
-            colour = D_004C86E8;
+            colour = kBigRadioTextGeneralColour;
         } else if (i == 0) {
             font = mpHUDFont;
-            colour = D_004C86A8;
+            colour = kBigRadioTextHeaderColour;
         } else {
-            colour = D_004C86C8;
+            colour = kBigRadioTextSongColour;
         }
         colour.A *= mBigRadioTextAnimFrame;
         font->setColor(colour);

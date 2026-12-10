@@ -96,7 +96,7 @@ cFEStateLodge::cFEStateLodge(cUIEngine* engine)
 INCLUDE_ASM("fe/ovstatelodge", onCreateScreen__13cFEStateLodge);
 #ifdef SKIP_ASM
 // Cleared when the lodge opens (unnamed; see docs/unnamed_symbols.md).
-extern int D_00441B14[]; // unsized: it is not in small data
+extern int gLodgeState[]; // unsized: it is not in small data
 
 void cFEStateLodge::onCreateScreen()
 {
@@ -108,7 +108,7 @@ void cFEStateLodge::onCreateScreen()
     cBENewPlayerInterface* players =
         static_cast<cBENewPlayerInterface*>(cBE::getBE()->getInterface(kInt_Newplayer));
     mCheatCharID = players->getPlayerCheatCharID(mUserNum);
-    D_00441B14[0] = 0;
+    gLodgeState[0] = 0;
     cAudioInterface::bxAudio()->func_0028F140(1);
 
     bToNextState = false;
@@ -592,13 +592,13 @@ void cFEStateBuyAttrib::onPopupEvent(cUIState* popup, unsigned int event)
 INCLUDE_ASM("fe/ovstatelodge", onWidgetEvent__17cFEStateBuyAttribP8cUIThingUi);
 #ifdef SKIP_ASM
 // The silent default sound interface, used when the engine has none.
-extern cUISoundInterface D_004A5A58;
+extern cUISoundInterface gUISoundNull;
 
 static inline void playEngineSound(cUIEngine* engine, int sound)
 {
     cUISoundInterface* interface = engine->mpSound;
     if (!interface) {
-        interface = &D_004A5A58;
+        interface = &gUISoundNull;
     }
     if (interface) {
         interface->playSound(sound);
@@ -1250,7 +1250,7 @@ void cFEStateCareerStats::setupRacePlatinumMedalsList()
             }
             sprintf(text, "time%d", i);
             widget = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32(text)));
-            widget->setAsciiString(func_0020A1A8(goal));
+            widget->setAsciiString(formatTime(goal));
             sprintf(medalName, "race_medal%d", i);
             if (mbitOwnedRaceMedal & (1 << event)) {
                 showObjSafe(medalName);

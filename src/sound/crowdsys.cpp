@@ -21,13 +21,13 @@ INCLUDE_ASM("sound/crowdsys", _$_21tUnknownCrowdFileList);
 #ifdef SKIP_ASM
 tUnknownCrowdFileList::~tUnknownCrowdFileList()
 {
-    func_002A4CF8();
+    Purge();
 }
 #endif
 
-INCLUDE_ASM("sound/crowdsys", func_002A4C28__21tUnknownCrowdFileListPCci);
+INCLUDE_ASM("sound/crowdsys", Load__21tUnknownCrowdFileListPCci);
 #ifdef SKIP_ASM
-bool tUnknownCrowdFileList::func_002A4C28(const char* name, int memFlags)
+bool tUnknownCrowdFileList::Load(const char* name, int memFlags)
 {
     // One condition with a comma: separate early returns lay out the two return paths differently.
     if (mNumFiles >= 5 || (mFiles[mNumFiles] = static_cast<char*>(FILE_loadz(name, memFlags)), !mFiles[mNumFiles]))
@@ -37,9 +37,9 @@ bool tUnknownCrowdFileList::func_002A4C28(const char* name, int memFlags)
 }
 #endif
 
-INCLUDE_ASM("sound/crowdsys", func_002A4CA0__21tUnknownCrowdFileList);
+INCLUDE_ASM("sound/crowdsys", GetRandom__21tUnknownCrowdFileList);
 #ifdef SKIP_ASM
-char* tUnknownCrowdFileList::func_002A4CA0()
+char* tUnknownCrowdFileList::GetRandom()
 {
     if (mNumFiles == 0)
         return 0;
@@ -47,9 +47,9 @@ char* tUnknownCrowdFileList::func_002A4CA0()
 }
 #endif
 
-INCLUDE_ASM("sound/crowdsys", func_002A4CF8__21tUnknownCrowdFileList);
+INCLUDE_ASM("sound/crowdsys", Purge__21tUnknownCrowdFileList);
 #ifdef SKIP_ASM
-void tUnknownCrowdFileList::func_002A4CF8()
+void tUnknownCrowdFileList::Purge()
 {
     for (int i = 0; i < mNumFiles; i++) {
         delete[] mFiles[i];
@@ -90,12 +90,12 @@ INCLUDE_ASM("sound/crowdsys", _$_21tUnknownCrowdInstance);
 #ifdef SKIP_ASM
 tUnknownCrowdInstance::~tUnknownCrowdInstance()
 {
-    func_002A6848();
-    func_002A6430(0.0f);
+    StopSwell();
+    StopAll(0.0f);
 }
 #endif
 
-INCLUDE_ASM("sound/crowdsys", func_002A4E88__21tUnknownCrowdInstance);
+INCLUDE_ASM("sound/crowdsys", Update__21tUnknownCrowdInstance);
 #ifdef SKIP_ASM
 // A vector component by index (no source name); the plain members compile differently here.
 static inline float& func_unknownComponent(const t4Vector& v, int i)
@@ -106,7 +106,7 @@ static inline float& func_unknownComponent(const t4Vector& v, int i)
 // Updates a crowd each frame (cCrowdInstance_Update in DevvyDont's decomp; name kept func_): finds the loudness
 // weighted centre of the active slots (per sound as well when there are several), moves or restarts the looping
 // ambience there, runs the anticipation cheer while a trick is charging, and remembers the centre and volume.
-void tUnknownCrowdInstance::func_002A4E88()
+void tUnknownCrowdInstance::Update()
 {
     if (mNumActive == 0) {
         return;
@@ -227,16 +227,16 @@ void tUnknownCrowdInstance::func_002A4E88()
             Unknown18C = level;
         }
         if (mState == 1 && level != 3) {
-            func_002A6848();
-            char* name = gpCrowdSys->CrowdData[level].mAnticipate.func_002A4CA0();
+            StopSwell();
+            char* name = gpCrowdSys->CrowdData[level].mAnticipate.GetRandom();
             if (name) {
-                gpCrowdSys->func_002A8450(mBank, name);
+                gpCrowdSys->MIDI_Open(mBank, name);
                 gpCrowdSys->OPTS_Position(&mPosition);
                 gpCrowdSys->OPTS_Vol(best * volume >> 12);
                 gpCrowdSys->OPTS_VolControl(mVolControl);
                 gpCrowdSys->OPTS_ExternalVol(true);
                 gpCrowdSys->OPTS_Viewport(Unknown000);
-                mHandle = gpCrowdSys->func_002A86B8();
+                mHandle = gpCrowdSys->MIDI_Play();
                 if (mHandle >= 0) {
                     mState = 2;
                 }
@@ -246,7 +246,7 @@ void tUnknownCrowdInstance::func_002A4E88()
     if (mHandle >= 0) {
         cBankMonitorInstance* voice = gpCrowdSys->BANKMONITOR_GetHandle(mHandle, MONITOR_MIDI);
         if (voice == 0) {
-            func_002A6848();
+            StopSwell();
             Unknown18C = 0;
         } else {
             int cheerVolume = best;
@@ -262,21 +262,21 @@ void tUnknownCrowdInstance::func_002A4E88()
 }
 #endif
 
-INCLUDE_ASM("sound/crowdsys", func_002A5CD8__21tUnknownCrowdInstanceii);
+INCLUDE_ASM("sound/crowdsys", SetSlotVolume__21tUnknownCrowdInstanceii);
 #ifdef SKIP_ASM
-void tUnknownCrowdInstance::func_002A5CD8(int slot, int value)
+void tUnknownCrowdInstance::SetSlotVolume(int slot, int value)
 {
     if (slot >= 0 && mSlots[slot].mPosition)
         mSlots[slot].Unknown4 = value;
 }
 #endif
 
-INCLUDE_ASM("sound/crowdsys", func_002A5D08__21tUnknownCrowdInstanceR12cSndPlayOptsi);
+INCLUDE_ASM("sound/crowdsys", AddSound__21tUnknownCrowdInstanceR12cSndPlayOptsi);
 #ifdef SKIP_ASM
 // Takes a free slot for a sound positioned by the caller's current play options. The slot shares the instance's
 // entry for that sound if one is playing; otherwise the sound is started on a free entry with the crowd
 // system's own play options. Returns the slot, or -1.
-int tUnknownCrowdInstance::func_002A5D08(cSndPlayOpts& opts, int sound)
+int tUnknownCrowdInstance::AddSound(cSndPlayOpts& opts, int sound)
 {
     int index = -1;
     if (mNumActive >= 15 || !opts.OPTS_GetPos()) {
@@ -334,9 +334,9 @@ int tUnknownCrowdInstance::func_002A5D08(cSndPlayOpts& opts, int sound)
 }
 #endif
 
-INCLUDE_ASM("sound/crowdsys", func_002A62F0__21tUnknownCrowdInstanceif);
+INCLUDE_ASM("sound/crowdsys", StopSlot__21tUnknownCrowdInstanceif);
 #ifdef SKIP_ASM
-void tUnknownCrowdInstance::func_002A62F0(int slot, float fadeTime)
+void tUnknownCrowdInstance::StopSlot(int slot, float fadeTime)
 {
     if (slot >= 0 && mSlots[slot].mPosition) {
         tUnknownCrowdEntry* sound = mSlots[slot].mSound;
@@ -368,87 +368,87 @@ void tUnknownCrowdInstance::func_002A62F0(int slot, float fadeTime)
 }
 #endif
 
-INCLUDE_ASM("sound/crowdsys", func_002A6430__21tUnknownCrowdInstancef);
+INCLUDE_ASM("sound/crowdsys", StopAll__21tUnknownCrowdInstancef);
 #ifdef SKIP_ASM
-void tUnknownCrowdInstance::func_002A6430(float fadeTime)
+void tUnknownCrowdInstance::StopAll(float fadeTime)
 {
     for (int i = 0; i < 15; i++) {
         if (mSlots[i].mPosition)
-            func_002A62F0(i, fadeTime);
+            StopSlot(i, fadeTime);
     }
 }
 #endif
 
-INCLUDE_ASM("sound/crowdsys", func_002A64A0__21tUnknownCrowdInstancei);
+INCLUDE_ASM("sound/crowdsys", PlayTrick__21tUnknownCrowdInstancei);
 #ifdef SKIP_ASM
-void tUnknownCrowdInstance::func_002A64A0(int intensity)
+void tUnknownCrowdInstance::PlayTrick(int intensity)
 {
-    func_002A6848();
+    StopSwell();
     if (mNumActive != 0) {
         mIntensity = intensity;
         tUnknownCrowdData* data = &gpCrowdSys->CrowdData[intensity];
         Unknown188 = data->mAttack + data->mDecay;
-        char* name = data->mTrick.func_002A4CA0();
+        char* name = data->mTrick.GetRandom();
         if (name) {
-            gpCrowdSys->func_002A8450(mBank, name);
+            gpCrowdSys->MIDI_Open(mBank, name);
             gpCrowdSys->OPTS_Position(&mPosition);
             gpCrowdSys->OPTS_Vol(mVolume);
             gpCrowdSys->OPTS_VolControl(mVolControl);
             gpCrowdSys->OPTS_ExternalVol(true);
             gpCrowdSys->OPTS_Viewport(Unknown000);
-            mHandle = gpCrowdSys->func_002A86B8();
+            mHandle = gpCrowdSys->MIDI_Play();
             Unknown18C = intensity + 1;
         }
     }
 }
 #endif
 
-INCLUDE_ASM("sound/crowdsys", func_002A6648__21tUnknownCrowdInstancei);
+INCLUDE_ASM("sound/crowdsys", PlayFall__21tUnknownCrowdInstancei);
 #ifdef SKIP_ASM
-void tUnknownCrowdInstance::func_002A6648(int intensity)
+void tUnknownCrowdInstance::PlayFall(int intensity)
 {
-    func_002A6848();
+    StopSwell();
     if (mNumActive != 0) {
         mIntensity = intensity;
         tUnknownCrowdData* data = &gpCrowdSys->CrowdData[intensity];
         Unknown188 = data->mAttack + data->mDecay;
-        char* name = data->mFall.func_002A4CA0();
+        char* name = data->mFall.GetRandom();
         if (name) {
-            gpCrowdSys->func_002A8450(mBank, name);
+            gpCrowdSys->MIDI_Open(mBank, name);
             gpCrowdSys->OPTS_Position(&mPosition);
             gpCrowdSys->OPTS_Vol(mVolume);
             gpCrowdSys->OPTS_VolControl(mVolControl);
             gpCrowdSys->OPTS_ExternalVol(true);
             gpCrowdSys->OPTS_Viewport(Unknown000);
-            mHandle = gpCrowdSys->func_002A86B8();
+            mHandle = gpCrowdSys->MIDI_Play();
             Unknown18C = ~intensity;
         }
     }
 }
 #endif
 
-INCLUDE_ASM("sound/crowdsys", func_002A67F0__21tUnknownCrowdInstance);
+INCLUDE_ASM("sound/crowdsys", StartAnticipate__21tUnknownCrowdInstance);
 #ifdef SKIP_ASM
-void tUnknownCrowdInstance::func_002A67F0()
+void tUnknownCrowdInstance::StartAnticipate()
 {
     if (mState == 0)
         mState = 1;
 }
 #endif
 
-INCLUDE_ASM("sound/crowdsys", func_002A6808__21tUnknownCrowdInstance);
+INCLUDE_ASM("sound/crowdsys", StopAnticipate__21tUnknownCrowdInstance);
 #ifdef SKIP_ASM
-void tUnknownCrowdInstance::func_002A6808()
+void tUnknownCrowdInstance::StopAnticipate()
 {
     if (mState == 2)
-        func_002A6848();
+        StopSwell();
     mState = 0;
 }
 #endif
 
-INCLUDE_ASM("sound/crowdsys", func_002A6848__21tUnknownCrowdInstance);
+INCLUDE_ASM("sound/crowdsys", StopSwell__21tUnknownCrowdInstance);
 #ifdef SKIP_ASM
-void tUnknownCrowdInstance::func_002A6848()
+void tUnknownCrowdInstance::StopSwell()
 {
     if (Unknown188 > 0.25f)
         Unknown188 = 0.25f;
@@ -460,9 +460,9 @@ void tUnknownCrowdInstance::func_002A6848()
 }
 #endif
 
-INCLUDE_ASM("sound/crowdsys", func_002A68B0__21tUnknownCrowdInstanceP20cBankMonitorInstancef);
+INCLUDE_ASM("sound/crowdsys", UpdateSwell__21tUnknownCrowdInstanceP20cBankMonitorInstancef);
 #ifdef SKIP_ASM
-void tUnknownCrowdInstance::func_002A68B0(cBankMonitorInstance* monitor, float delta)
+void tUnknownCrowdInstance::UpdateSwell(cBankMonitorInstance* monitor, float delta)
 {
     if (monitor->mHandle < 0) {
         monitor->Reset();
@@ -497,23 +497,23 @@ INCLUDE_ASM("sound/crowdsys", _$_9cCrowdSys);
 #ifdef SKIP_ASM
 cCrowdSys::~cCrowdSys()
 {
-    func_002A6F38();
+    CROWD_Free();
     gpCrowdSys = 0;
 }
 #endif
 
-INCLUDE_ASM("sound/crowdsys", func_002A6D18__9cCrowdSys);
+INCLUDE_ASM("sound/crowdsys", CROWD_Update__9cCrowdSys);
 #ifdef SKIP_ASM
-void cCrowdSys::func_002A6D18()
+void cCrowdSys::CROWD_Update()
 {
     for (int i = 0; i < mNumInstances; i++)
-        mpCrowdInstances[i].func_002A4E88();
+        mpCrowdInstances[i].Update();
 }
 #endif
 
-INCLUDE_ASM("sound/crowdsys", func_002A6D78__9cCrowdSysPCcT1ii);
+INCLUDE_ASM("sound/crowdsys", CROWD_Init__9cCrowdSysPCcT1ii);
 #ifdef SKIP_ASM
-void cCrowdSys::func_002A6D78(const char* configName, const char* level, int numInstances, int bank)
+void cCrowdSys::CROWD_Init(const char* configName, const char* level, int numInstances, int bank)
 {
     mNumInstances = numInstances;
     mpCrowdInstances = new ("CrowdInstances", 0, 0) tUnknownCrowdInstance[numInstances];
@@ -523,18 +523,18 @@ void cCrowdSys::func_002A6D78(const char* configName, const char* level, int num
     FileParser file(configName, 0x100);
     file.rewind();
     if (file.FindSection("GLOBAL"))
-        func_002A7040(file);
+        CROWD_ReadSection(file);
     file.rewind();
     if (file.FindSection(level))
-        func_002A7040(file);
+        CROWD_ReadSection(file);
 }
 #endif
 
-INCLUDE_ASM("sound/crowdsys", func_002A6F38__9cCrowdSys);
+INCLUDE_ASM("sound/crowdsys", CROWD_Free__9cCrowdSys);
 #ifdef SKIP_ASM
-void cCrowdSys::func_002A6F38()
+void cCrowdSys::CROWD_Free()
 {
-    func_002A7718();
+    CROWD_StopAll();
     if (mpCrowdInstances) {
         delete[] mpCrowdInstances;
         mpCrowdInstances = 0;
@@ -544,9 +544,9 @@ void cCrowdSys::func_002A6F38()
 }
 #endif
 
-INCLUDE_ASM("sound/crowdsys", func_002A7040__9cCrowdSysR10FileParser);
+INCLUDE_ASM("sound/crowdsys", CROWD_ReadSection__9cCrowdSysR10FileParser);
 #ifdef SKIP_ASM
-void cCrowdSys::func_002A7040(FileParser& file)
+void cCrowdSys::CROWD_ReadSection(FileParser& file)
 {
     char value[0x200];
     while (!file.IsEOF()) {
@@ -556,19 +556,19 @@ void cCrowdSys::func_002A7040(FileParser& file)
             sprintf(name, "TRICK%d", i + 1);
             if (strcasecmp(key, name) == 0) {
                 file.AssignString(key, value);
-                CrowdData[i].mTrick.func_002A4C28(value, 0);
+                CrowdData[i].mTrick.Load(value, 0);
                 break;
             }
             sprintf(name, "FALL%d", i + 1);
             if (strcasecmp(key, name) == 0) {
                 file.AssignString(key, value);
-                CrowdData[i].mFall.func_002A4C28(value, 0);
+                CrowdData[i].mFall.Load(value, 0);
                 break;
             }
             sprintf(name, "ANTICIPATE%d", i + 1);
             if (strcasecmp(key, name) == 0) {
                 file.AssignString(key, value);
-                CrowdData[i].mAnticipate.func_002A4C28(value, 0);
+                CrowdData[i].mAnticipate.Load(value, 0);
                 break;
             }
             sprintf(name, "ATTACK%d", i + 1);
@@ -591,93 +591,93 @@ void cCrowdSys::func_002A7040(FileParser& file)
 }
 #endif
 
-INCLUDE_ASM("sound/crowdsys", func_002A72C0__9cCrowdSysiPiT2);
+INCLUDE_ASM("sound/crowdsys", CROWD_SplitHandle__9cCrowdSysiPiT2);
 #ifdef SKIP_ASM
-void cCrowdSys::func_002A72C0(int handle, int* instance, int* slot)
+void cCrowdSys::CROWD_SplitHandle(int handle, int* instance, int* slot)
 {
     *instance = handle & 0xFF;
     *slot = handle >> 8;
 }
 #endif
 
-INCLUDE_ASM("sound/crowdsys", func_002A72D8__9cCrowdSysif);
+INCLUDE_ASM("sound/crowdsys", CROWD_Stop__9cCrowdSysif);
 #ifdef SKIP_ASM
 // Stops a crowd sound over fadeTime.
-void cCrowdSys::func_002A72D8(int handle, float fadeTime)
+void cCrowdSys::CROWD_Stop(int handle, float fadeTime)
 {
     if (handle >= 0 && mpCrowdInstances) {
         int instance;
         int slot;
-        func_002A72C0(handle, &instance, &slot);
-        mpCrowdInstances[instance].func_002A62F0(slot, fadeTime);
+        CROWD_SplitHandle(handle, &instance, &slot);
+        mpCrowdInstances[instance].StopSlot(slot, fadeTime);
     }
 }
 #endif
 
-INCLUDE_ASM("sound/crowdsys", func_002A7340__9cCrowdSysii);
+INCLUDE_ASM("sound/crowdsys", CROWD_SetVolume__9cCrowdSysii);
 #ifdef SKIP_ASM
-void cCrowdSys::func_002A7340(int handle, int value)
+void cCrowdSys::CROWD_SetVolume(int handle, int value)
 {
     if (handle >= 0 && mpCrowdInstances) {
         int instance;
         int slot;
-        func_002A72C0(handle, &instance, &slot);
-        mpCrowdInstances[instance].func_002A5CD8(slot, value);
+        CROWD_SplitHandle(handle, &instance, &slot);
+        mpCrowdInstances[instance].SetSlotVolume(slot, value);
     }
 }
 #endif
 
-INCLUDE_ASM("sound/crowdsys", func_002A73A8__9cCrowdSysii);
+INCLUDE_ASM("sound/crowdsys", CROWD_PlayTrick__9cCrowdSysii);
 #ifdef SKIP_ASM
-void cCrowdSys::func_002A73A8(int intensity, int instance)
+void cCrowdSys::CROWD_PlayTrick(int intensity, int instance)
 {
     if (mpCrowdInstances)
-        mpCrowdInstances[instance].func_002A64A0(intensity);
+        mpCrowdInstances[instance].PlayTrick(intensity);
 }
 #endif
 
-INCLUDE_ASM("sound/crowdsys", func_002A73D8__9cCrowdSysii);
+INCLUDE_ASM("sound/crowdsys", CROWD_PlayFall__9cCrowdSysii);
 #ifdef SKIP_ASM
-void cCrowdSys::func_002A73D8(int intensity, int instance)
+void cCrowdSys::CROWD_PlayFall(int intensity, int instance)
 {
     if (mpCrowdInstances)
-        mpCrowdInstances[instance].func_002A6648(intensity);
+        mpCrowdInstances[instance].PlayFall(intensity);
 }
 #endif
 
-INCLUDE_ASM("sound/crowdsys", func_002A7408__9cCrowdSysi);
+INCLUDE_ASM("sound/crowdsys", CROWD_StartAnticipate__9cCrowdSysi);
 #ifdef SKIP_ASM
-void cCrowdSys::func_002A7408(int instance)
+void cCrowdSys::CROWD_StartAnticipate(int instance)
 {
     if (mpCrowdInstances)
-        mpCrowdInstances[instance].func_002A67F0();
+        mpCrowdInstances[instance].StartAnticipate();
 }
 #endif
 
-INCLUDE_ASM("sound/crowdsys", func_002A7438__9cCrowdSysi);
+INCLUDE_ASM("sound/crowdsys", CROWD_StopAnticipate__9cCrowdSysi);
 #ifdef SKIP_ASM
-void cCrowdSys::func_002A7438(int instance)
+void cCrowdSys::CROWD_StopAnticipate(int instance)
 {
     if (mpCrowdInstances)
-        mpCrowdInstances[instance].func_002A6808();
+        mpCrowdInstances[instance].StopAnticipate();
 }
 #endif
 
-INCLUDE_ASM("sound/crowdsys", func_002A7468__9cCrowdSys);
+INCLUDE_ASM("sound/crowdsys", CROWD_Open__9cCrowdSys);
 #ifdef SKIP_ASM
-void cCrowdSys::func_002A7468()
+void cCrowdSys::CROWD_Open()
 {
     OPTS_Open();
 }
 #endif
 
-INCLUDE_ASM("sound/crowdsys", func_002A7678__9cCrowdSysi);
+INCLUDE_ASM("sound/crowdsys", CROWD_Play__9cCrowdSysi);
 #ifdef SKIP_ASM
-int cCrowdSys::func_002A7678(int unknown)
+int cCrowdSys::CROWD_Play(int unknown)
 {
     if (!mpCrowdInstances)
         return -1;
-    int slot = mpCrowdInstances[OPTS_GetViewport()].func_002A5D08(*this, unknown);
+    int slot = mpCrowdInstances[OPTS_GetViewport()].AddSound(*this, unknown);
     if (slot >= 0)
         slot = (slot << 8) | OPTS_GetViewport();
     OPTS_Close();
@@ -685,13 +685,13 @@ int cCrowdSys::func_002A7678(int unknown)
 }
 #endif
 
-INCLUDE_ASM("sound/crowdsys", func_002A7718__9cCrowdSys);
+INCLUDE_ASM("sound/crowdsys", CROWD_StopAll__9cCrowdSys);
 #ifdef SKIP_ASM
 // Stops every instance, then the bank monitor's crowd swell callbacks.
-void cCrowdSys::func_002A7718()
+void cCrowdSys::CROWD_StopAll()
 {
     for (int i = 0; i < mNumInstances; i++)
-        mpCrowdInstances[i].func_002A6430(0.0f);
+        mpCrowdInstances[i].StopAll(0.0f);
     BANKMONITOR_DestroyAll(&cCrowdSys::func_002A77A8);
 }
 #endif

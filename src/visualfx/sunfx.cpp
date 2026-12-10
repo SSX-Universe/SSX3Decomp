@@ -155,7 +155,7 @@ void cSunHalo::Render(tViewInfo& viewInfo, int view)
     if (colour.A <= 0.0f) {
         return;
     }
-    cGraphicsMan* graphics = D_004A5B80;
+    cGraphicsMan* graphics = GrMan;
     graphics->PushDrawState();
     graphics->SetDefaultDrawState();
     graphics->PushViewport();
@@ -184,7 +184,7 @@ INCLUDE_ASM("visualfx/sunfx", Process__8cSunHaloR9tViewInfoi);
 // hidden; on screen, it asks for a Z buffer sample around the sun's screen position.
 void cSunHalo::Process(tViewInfo& viewInfo, int view)
 {
-    cGraphicsMan* graphics = D_004A5B80;
+    cGraphicsMan* graphics = GrMan;
     if (cRenderStateMan::SunType(eRSCamera0) == -1) {
         mbOnScreen = 0;
         mbRequestZSample = 0;

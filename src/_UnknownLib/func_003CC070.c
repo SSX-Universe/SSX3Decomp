@@ -29,7 +29,7 @@ extern void** D_00515D48[];
 extern unsigned char* D_00515D4C[];
 extern unsigned char* D_00515D50[];
 extern int D_00515D58[];
-extern tUnknown00515B40 D_00515B40[];
+extern tUnknown00515B40 sndmix[];
 extern tUnknown00515D80 D_00515D80;
 extern int D_00517600[]; // the number of effect records
 extern int D_0044E848[]; // each effect type's size
@@ -156,10 +156,10 @@ void func_003CC070(int rate)
         if (record[1]) {
             if (record[0] == 9 && D_00515D40[0]->Unknown02 > 10) {
                 unsigned char channels = record[1];
-                D_00515D48[0][func_003CBC20(D_00515D58[0], D_00515B40[0].Unknown05, channels & 0xF)] = D_00515D44[0][i];
-                D_00515D48[0][func_003CBC20(D_00515D58[0], D_00515B40[0].Unknown05, channels >> 4)] = D_00515D44[0][i];
+                D_00515D48[0][func_003CBC20(D_00515D58[0], sndmix[0].Unknown05, channels & 0xF)] = D_00515D44[0][i];
+                D_00515D48[0][func_003CBC20(D_00515D58[0], sndmix[0].Unknown05, channels >> 4)] = D_00515D44[0][i];
             } else {
-                D_00515D48[0][func_003CBC20(D_00515D58[0], D_00515B40[0].Unknown05, record[1])] = D_00515D44[0][i];
+                D_00515D48[0][func_003CBC20(D_00515D58[0], sndmix[0].Unknown05, record[1])] = D_00515D44[0][i];
             }
         }
         record += D_0044E870[record[0]];

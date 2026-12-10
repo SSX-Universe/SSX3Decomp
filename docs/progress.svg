@@ -33,15 +33,15 @@
   <rect x="293.7" y="242" width="0.0" height="18" class="partial"/>
   <text x="24" y="278" class="detail">180,952 of 397,137 bytes of initialised game data in C++ (Sony SDK and libc/libgcc data left out)</text>
   <text x="24" y="306" class="label">Function names</text>
-  <text x="616" y="306" class="pct" text-anchor="end">85.81%</text>
+  <text x="616" y="306" class="pct" text-anchor="end">87.59%</text>
   <rect x="24" y="316" width="592" height="18" rx="4" class="track"/>
-  <rect x="24" y="316" width="465.4" height="18" rx="4" class="done"/>
-  <rect x="489.4" y="316" width="42.6" height="18" class="created"/>
-  <text x="24" y="352" class="detail">12,066 of 14,061 functions named · 11,053 original (green) · 1,013 created (blue)</text>
+  <rect x="24" y="316" width="469.4" height="18" rx="4" class="done"/>
+  <rect x="493.4" y="316" width="49.1" height="18" class="created"/>
+  <text x="24" y="352" class="detail">12,316 of 14,061 functions named · 11,150 original (green) · 1,166 created (blue)</text>
   <text x="24" y="380" class="label">Variable names</text>
-  <text x="616" y="380" class="pct" text-anchor="end">22.07%</text>
+  <text x="616" y="380" class="pct" text-anchor="end">28.63%</text>
   <rect x="24" y="390" width="592" height="18" rx="4" class="track"/>
-  <rect x="24" y="390" width="123.6" height="18" rx="4" class="done"/>
-  <rect x="147.6" y="390" width="7.1" height="18" class="created"/>
-  <text x="24" y="426" class="detail">1,425 of 6,457 variables named · 1,348 original (green) · 77 created (blue)</text>
+  <rect x="24" y="390" width="136.1" height="18" rx="4" class="done"/>
+  <rect x="160.1" y="390" width="33.3" height="18" class="created"/>
+  <text x="24" y="426" class="detail">1,851 of 6,466 variables named · 1,487 original (green) · 364 created (blue)</text>
 </svg>

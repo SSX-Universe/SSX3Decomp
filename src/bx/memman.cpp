@@ -90,10 +90,10 @@ unsigned int cMemMan::internalBlockSize(const void* ptr)
 }
 #endif
 
-INCLUDE_ASM("bx/memman", func_00319BD8__FPvUi);
+INCLUDE_ASM("bx/memman", resizeBlock__FPvUi);
 #ifdef SKIP_ASM
 // Allocates a new block, copies what fits and frees the old one.
-void* func_00319BD8(void* ptr, unsigned int size)
+void* resizeBlock(void* ptr, unsigned int size)
 {
     void* newPtr = new ("resizeBlock", 0x100, 0) char[size];
     memcpy(newPtr, ptr, size < cMemMan::blockSize(ptr) ? size : cMemMan::blockSize(ptr));

@@ -13,7 +13,7 @@ enum eAnimPlayType {
     kAT_CycLoop = 4,
 };
 
-// The 0x20-byte object func_002DB9C8 builds (DevvyDont calls it cCrowdAnim2D; no PSP counterpart). The field
+// The 0x20-byte object initCrowdAnim builds (DevvyDont calls it cCrowdAnim2D; no PSP counterpart). The field
 // meanings are not known yet.
 struct tUnknownCrowdAnim2D {
     /* 0x00 */ int Unknown00;
@@ -26,7 +26,7 @@ struct tUnknownCrowdAnim2D {
     /* 0x1C */ void* Data;
 };
 
-// What the 2D crowd renderer keeps (name unknown); func_002DB748 fills it. Size 0x10.
+// What the 2D crowd renderer keeps (name unknown); loadCrowdTextures fills it. Size 0x10.
 struct tUnknownCrowdRender2D {
     /* 0x0 */ char* Unknown00; // the loaded shape file
     /* 0x4 */ int Unknown04;   // width of the first shape
@@ -52,12 +52,12 @@ extern const char D_004875C0[];
 // (see docs/unnamed_symbols.md).
 void* func_002DB6D8(void* object);
 void func_002DB700(void* object, int flags);
-void func_002DB748(tUnknownCrowdRender2D* crowd);
-void func_002DB890(tUnknownCrowdRender2D* crowd);
-void* func_002DB980(void* data);
-void func_002DBAC0(void* anim); // advances a crowd animation
-void* func_002DB9C8(void* memory, void* data);
-int func_002DBA08(void* object, int frame, int numFrames, eAnimPlayType* playType);
+void loadCrowdTextures(tUnknownCrowdRender2D* crowd); // descriptive name
+void purgeCrowdTextures(tUnknownCrowdRender2D* crowd); // descriptive name
+void* newCrowdAnim(void* data); // descriptive name
+void updateCrowdAnim(void* anim); // advances a crowd animation
+void* initCrowdAnim(void* memory, void* data); // descriptive name
+int nextAnimFrame(void* object, int frame, int numFrames, eAnimPlayType* playType); // descriptive name
 
 extern const char D_004875D8[];
 

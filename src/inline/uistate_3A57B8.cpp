@@ -56,9 +56,9 @@ INCLUDE_ASM("inline/uistate_3A57B8", setPendingDelete__8cUIStateb);
 
 INCLUDE_ASM("inline/uistate_3A57B8", hasPopup__C8cUIState);
 
-INCLUDE_ASM("inline/uistate_3A57B8", getPopupCount__C8cUIState);
+INCLUDE_ASM("inline/uistate_3A57B8", numPopup__C8cUIState);
 
-INCLUDE_ASM("inline/uistate_3A57B8", setPopupCount__8cUIStateUc);
+INCLUDE_ASM("inline/uistate_3A57B8", setHasPopup__8cUIStateUc);
 
 INCLUDE_ASM("inline/uistate_3A57B8", incrementPopup__8cUIState);
 

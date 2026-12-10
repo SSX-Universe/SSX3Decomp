@@ -32,7 +32,7 @@ void c2DRender::drawRect(tUnknownMenuVertex* verts, const float* rect)
     verts[1].Position = t4Vector(rect[0] + rect[2], rect[1], 0.0f, 1.0f);
     verts[2].Position = t4Vector(rect[0], rect[1] + rect[3], 0.0f, 1.0f);
     verts[3].Position = t4Vector(rect[0] + rect[2], rect[1] + rect[3], 0.0f, 1.0f);
-    cGraphicsMan* graphics = D_004A5B80;
+    cGraphicsMan* graphics = GrMan;
     graphics->UnknownVirtual71(4, verts, 0);
 }
 #endif
@@ -47,7 +47,7 @@ void c2DRender::drawRotRect(tUnknownMenuVertex* verts, const float* rect)
     verts[3].Position = t4Vector(rect[0] + rect[2], rect[1], 0.0f, 1.0f);
     verts[0].Position = t4Vector(rect[0], rect[1] + rect[3], 0.0f, 1.0f);
     verts[2].Position = t4Vector(rect[0] + rect[2], rect[1] + rect[3], 0.0f, 1.0f);
-    D_004A5B80->UnknownVirtual71(4, verts, 0);
+    GrMan->UnknownVirtual71(4, verts, 0);
 }
 #endif
 
@@ -72,7 +72,7 @@ void c2DRender::drawRect(tUnknownMenuVertex* verts, const float* rect, const t3M
     *corner1 = transformPoint(reinterpret_cast<const t2Vector*>(&corner1->x), mat);
     *corner2 = transformPoint(reinterpret_cast<const t2Vector*>(&corner2->x), mat);
     *corner3 = transformPoint(reinterpret_cast<const t2Vector*>(&corner3->x), mat);
-    cGraphicsMan* graphics = D_004A5B80;
+    cGraphicsMan* graphics = GrMan;
     graphics->UnknownVirtual71(4, verts, 0);
 }
 #endif
@@ -98,7 +98,7 @@ void c2DRender::drawRotRect(tUnknownMenuVertex* verts, const float* rect, const 
     *corner1 = transformPoint(reinterpret_cast<const t2Vector*>(corner1), mat);
     *corner2 = transformPoint(reinterpret_cast<const t2Vector*>(corner2), mat);
     *corner3 = transformPoint(reinterpret_cast<const t2Vector*>(corner3), mat);
-    cGraphicsMan* graphics = D_004A5B80;
+    cGraphicsMan* graphics = GrMan;
     graphics->UnknownVirtual71(4, verts, 0);
 }
 #endif
@@ -121,7 +121,7 @@ void c2DRender::drawRect(tBxVertex* verts, const tRect& rect, const tRect& uv)
     verts[3].p = t4Vector(rect.X + rect.W, rect.Y + rect.H, 0.0f, 1.0f);
     verts[3].u = uv.X + uv.W;
     verts[3].v = uv.Y + uv.H;
-    cGraphicsMan* graphics = D_004A5B80;
+    cGraphicsMan* graphics = GrMan;
     graphics->UnknownVirtual71(4, reinterpret_cast<const tUnknownMenuVertex*>(verts), 0);
 }
 #endif
@@ -144,7 +144,7 @@ void c2DRender::drawRotRect(tBxVertex* verts, const tRect& rect, const tRect& uv
     verts[3].p = t4Vector(rect.X + rect.W, rect.Y + rect.H, 0.0f, 1.0f);
     verts[3].u = uv.X;
     verts[3].v = uv.Y + uv.H;
-    cGraphicsMan* graphics = D_004A5B80;
+    cGraphicsMan* graphics = GrMan;
     graphics->UnknownVirtual71(4, reinterpret_cast<const tUnknownMenuVertex*>(verts), 0);
 }
 #endif
@@ -172,7 +172,7 @@ void c2DRender::drawRect(tBxVertex* verts, const tRect& rect, const tRect& uv, c
     verts[1].p = transformPoint(reinterpret_cast<t2Vector*>(&verts[1].p), &matrix);
     verts[2].p = transformPoint(reinterpret_cast<t2Vector*>(&verts[2].p), &matrix);
     verts[3].p = transformPoint(reinterpret_cast<t2Vector*>(&verts[3].p), &matrix);
-    cGraphicsMan* graphics = D_004A5B80;
+    cGraphicsMan* graphics = GrMan;
     graphics->UnknownVirtual71(4, reinterpret_cast<const tUnknownMenuVertex*>(verts), 0);
 }
 #endif
@@ -206,7 +206,7 @@ void c2DRender::drawRotRect(tBxVertex* verts, const tRect& rect, const tRect& uv
     *corner1 = transformPoint(reinterpret_cast<const t2Vector*>(&corner1->x), &transform);
     *corner2 = transformPoint(reinterpret_cast<const t2Vector*>(&corner2->x), &transform);
     *corner3 = transformPoint(reinterpret_cast<const t2Vector*>(&corner3->x), &transform);
-    cGraphicsMan* graphics = D_004A5B80;
+    cGraphicsMan* graphics = GrMan;
     graphics->UnknownVirtual71(4, reinterpret_cast<const tUnknownMenuVertex*>(verts), 0);
 }
 #endif
@@ -240,7 +240,7 @@ void c2DRender::drawRect(const t2Vector& min, const t2Vector& max, const tARGB& 
     vertices[2].Uv.y = u1;
     vertices[3].Uv.x = u1;
     vertices[3].Uv.y = u1;
-    D_004A5B80->UnknownVirtual71(4, vertices, 0);
+    GrMan->UnknownVirtual71(4, vertices, 0);
 }
 #endif
 
@@ -265,6 +265,6 @@ void c2DRender::drawLine(t4Vector* start, t4Vector* end, float* colour)
     verts[0].G = green;
     verts[0].B = blue;
     verts[0].A = alpha;
-    D_004A5B80->RenderLineStrip(2, verts, 0);
+    GrMan->RenderLineStrip(2, verts, 0);
 }
 #endif

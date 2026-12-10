@@ -12,7 +12,7 @@ INCLUDE_ASM("visualfx/transitions", FigureOutTransitionUVs__Fv);
 // its height.
 void FigureOutTransitionUVs()
 {
-    const tTVDisplayFormat& format = D_004A5B80->GetTVDisplayFormat();
+    const tTVDisplayFormat& format = GrMan->GetTVDisplayFormat();
     gVStart = format.mfTVYOffset;
     gVEnd = format.mfTVYScale + format.mfTVYOffset;
     gVHeight = gVEnd - format.mfTVYOffset;
@@ -24,7 +24,7 @@ INCLUDE_ASM("visualfx/transitions", drawRect__FRC5tRectT0RC5tARGBf);
 void drawRect(const tRect& pos, const tRect& uv, const tARGB& colour, float z)
 {
     tBxVertex verts[4];
-    if (D_004A5B80->m_pCurrentDrawState->m_textureState.m_texid[0] != -1) {
+    if (GrMan->m_pCurrentDrawState->m_textureState.m_texid[0] != -1) {
         verts[0].r = static_cast<int>(colour.R * 128.0f);
         verts[0].g = static_cast<int>(colour.G * 128.0f);
         verts[0].b = static_cast<int>(colour.B * 128.0f);
@@ -50,7 +50,7 @@ void drawRect(const tRect& pos, const tRect& uv, const tARGB& colour, float z)
     verts[2].v = uv.Y + uv.H;
     verts[3].u = uv.X + uv.W;
     verts[3].v = uv.Y + uv.H;
-    D_004A5B80->UnknownVirtual71(4, reinterpret_cast<tUnknownMenuVertex*>(verts), 0);
+    GrMan->UnknownVirtual71(4, reinterpret_cast<tUnknownMenuVertex*>(verts), 0);
 }
 #endif
 
@@ -140,7 +140,7 @@ INCLUDE_ASM("visualfx/transitions", InitVertex__FR9tBxVertexffRC5tARGB);
 #ifdef SKIP_ASM
 void InitVertex(tBxVertex& vertex, float x, float y, const tARGB& colour)
 {
-    if (D_004A5B80->m_pCurrentDrawState->m_textureState.m_texid[0] != -1) {
+    if (GrMan->m_pCurrentDrawState->m_textureState.m_texid[0] != -1) {
         vertex.r = static_cast<int>(colour.R * 128.0f);
         vertex.g = static_cast<int>(colour.G * 128.0f);
         vertex.b = static_cast<int>(colour.B * 128.0f);
@@ -196,8 +196,8 @@ void cCircle_TObj::Draw(float alpha)
         InitVertex(bottom[j * 2], columns[j], clipY(mOriginY + heights[j]), mScreenColour);
         InitVertex(bottom[j * 2 + 1], columns[j], 480.0f, mScreenColour);
     }
-    D_004A5B80->UnknownVirtual71(80, reinterpret_cast<tUnknownMenuVertex*>(top), 0);
-    D_004A5B80->UnknownVirtual71(80, reinterpret_cast<tUnknownMenuVertex*>(bottom), 0);
+    GrMan->UnknownVirtual71(80, reinterpret_cast<tUnknownMenuVertex*>(top), 0);
+    GrMan->UnknownVirtual71(80, reinterpret_cast<tUnknownMenuVertex*>(bottom), 0);
 }
 #endif
 

@@ -15,9 +15,9 @@ enum eCrowdIntensity {};
 struct tUnknownCrowdFileList {
     tUnknownCrowdFileList();
     ~tUnknownCrowdFileList();
-    bool func_002A4C28(const char* name, int memFlags); // loads a file into the next free slot
-    char* func_002A4CA0();                              // a random loaded file, or 0
-    void func_002A4CF8();                               // frees the files
+    bool Load(const char* name, int memFlags); // loads a file into the next free slot
+    char* GetRandom();                              // a random loaded file, or 0
+    void Purge();                               // frees the files
 
     /* 0x00 */ int mNumFiles;
     /* 0x04 */ char* mFiles[5];
@@ -41,7 +41,7 @@ class cSndPlayOpts;
 // One of an instance's three sounds at 0xE0 (no source name), shared by the slots that play it. Size 0x30.
 struct tUnknownCrowdEntry {
     tUnknownCrowdEntry() {}
-    /* 0x00 */ int Unknown00; // the sound id it plays (func_002A5D08's last argument), -1 when free
+    /* 0x00 */ int Unknown00; // the sound id it plays (AddSound's last argument), -1 when free
     /* 0x04 */ int mHandle;   // the bank monitor handle, -1 when stopped
     /* 0x08 */ int mRefCount; // how many slots use it
     /* 0x0C */ char Unknown0C[0x4];
@@ -63,18 +63,18 @@ struct tUnknownCrowdInstance {
     tUnknownCrowdInstance();
     ~tUnknownCrowdInstance();
     // The crowd loop's pitch-bend swell, called while it plays.
-    void func_002A68B0(cBankMonitorInstance* monitor, float delta);
-    void func_002A4E88();
+    void UpdateSwell(cBankMonitorInstance* monitor, float delta); // descriptive name
+    void Update(); // descriptive name
     // Starts a sound with the current play options; returns its slot, or -1.
-    int func_002A5D08(cSndPlayOpts& opts, int sound);
-    void func_002A5CD8(int slot, int value); // sets an active slot's Unknown4
-    void func_002A62F0(int slot, float fadeTime); // stops one slot
-    void func_002A6430(float fadeTime);           // stops every active slot
-    void func_002A64A0(int intensity);
-    void func_002A6648(int intensity);
-    void func_002A67F0();
-    void func_002A6808();
-    void func_002A6848(); // stops the sound in mHandle
+    int AddSound(cSndPlayOpts& opts, int sound); // descriptive name
+    void SetSlotVolume(int slot, int value); // sets an active slot's Unknown4
+    void StopSlot(int slot, float fadeTime); // stops one slot
+    void StopAll(float fadeTime);           // stops every active slot
+    void PlayTrick(int intensity); // descriptive name
+    void PlayFall(int intensity); // descriptive name
+    void StartAnticipate(); // descriptive name
+    void StopAnticipate(); // descriptive name
+    void StopSwell(); // stops the sound in mHandle
 
     /* 0x000 */ int Unknown000;
     /* 0x010 */ t4Vector mPosition;
@@ -103,18 +103,18 @@ public:
     // Slot 2 of the primary vtable (0x4837F8), pure here: cSSXAudio::func_00290FD0 is the only override, and
     // cController, between them, shares this vtable. With -fno-rtti this slot is what gives cCrowdSys its own vtable.
     virtual int func_00290FD0(int view, int* pitch, int* volume) = 0;
-    void func_002A6F38(); // frees the instances and the loaded files (unnamed)
-    void func_002A7718(); // stops every instance, then the crowd swell callbacks (unnamed)
+    void CROWD_Free(); // frees the instances and the loaded files (unnamed)
+    void CROWD_StopAll(); // stops every instance, then the crowd swell callbacks (unnamed)
     // The crowd loops' monitor callback (pointer to member D_004A3700): forwards to the instance in the
     // monitor's mPtr. Unnamed.
     void func_002A77A8(cBankMonitorInstance* monitor, float delta);
     tUnknownCrowdData* CROWD_GetData(eCrowdIntensity intensity);
-    void func_002A6D18(); // updates every instance
+    void CROWD_Update(); // updates every instance
     // Creates the instances and reads the "GLOBAL" and level sections of the config file.
-    void func_002A6D78(const char* configName, const char* level, int numInstances, int bank);
-    void func_002A7040(FileParser& file); // reads the current section
-    void func_002A7468();                         // opens a level of play options
-    int func_002A7678(int unknown);               // plays on the options' viewport's instance and closes them
+    void CROWD_Init(const char* configName, const char* level, int numInstances, int bank); // descriptive name
+    void CROWD_ReadSection(FileParser& file); // reads the current section
+    void CROWD_Open();                         // opens a level of play options
+    int CROWD_Play(int unknown);               // plays on the options' viewport's instance and closes them
     // Frees the loaded files and clears the intensity levels' numbers.
     void clearData()
     {
@@ -122,23 +122,23 @@ public:
             CrowdData[i].mAttack = 0.0f;
             CrowdData[i].mDecay = 0.0f;
             CrowdData[i].mMaxBend = 0.0f;
-            CrowdData[i].mAnticipate.func_002A4CF8();
-            CrowdData[i].mFall.func_002A4CF8();
-            CrowdData[i].mTrick.func_002A4CF8();
+            CrowdData[i].mAnticipate.Purge(); // descriptive name
+            CrowdData[i].mFall.Purge(); // descriptive name
+            CrowdData[i].mTrick.Purge(); // descriptive name
         }
     }
-    void func_002A72C0(int handle, int* instance, int* slot); // splits a crowd handle
-    void func_002A72D8(int handle, float fadeTime); // stops a crowd sound
-    void func_002A7340(int handle, int value);
-    void func_002A73A8(int intensity, int instance);
-    void func_002A73D8(int intensity, int instance);
-    void func_002A7408(int instance);
-    void func_002A7438(int instance);
+    void CROWD_SplitHandle(int handle, int* instance, int* slot); // splits a crowd handle
+    void CROWD_Stop(int handle, float fadeTime); // stops a crowd sound
+    void CROWD_SetVolume(int handle, int value); // descriptive name
+    void CROWD_PlayTrick(int intensity, int instance); // descriptive name
+    void CROWD_PlayFall(int intensity, int instance); // descriptive name
+    void CROWD_StartAnticipate(int instance); // descriptive name
+    void CROWD_StopAnticipate(int instance); // descriptive name
     // An instance's crowd intensity (its Unknown18C), or 0 past the last one; the 2D crowd manager uses it as its
     // level (unnamed).
     int func_002A77C8(int instance);
-    void func_002A8450(int bank, char* data); // in _Unknown/func_002A8450
-    int func_002A86B8();                      // plays it with the current options (_Unknown/func_002A86B8)
+    void MIDI_Open(int bank, char* data); // in _Unknown/MIDI_Open
+    int MIDI_Play();                      // plays it with the current options (_Unknown/MIDI_Play)
     // The MIDI echo monitor callback (_Unknown/func_002A8B28): plays the monitor sequence again at its volume through
     // gpCrowdSys; this is unused.
     int func_002A8B28(struct tUnknownEchoMonitor* monitor);

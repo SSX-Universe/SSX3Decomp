@@ -564,7 +564,7 @@ bool cOVState_FINAL_STANDINGS::onGainTransition(bool)
                     gaveUp = true;
                 } else if (gameMode == kGAMEMODE_RACE || gameMode == kGAMEMODE_TIMECHALLENGE) {
                     text->setAsciiString(
-                        func_0020A1A8(static_cast<unsigned int>(cGameModeMan::uiFinalScores[rider] * (1.0f / 60.0f))));
+                        formatTime(static_cast<unsigned int>(cGameModeMan::uiFinalScores[rider] * (1.0f / 60.0f))));
                 } else {
                     unsigned int points = cGameModeMan::uiFinalScores[rider];
                     sprintf(text2.ascii, "%d", points);
@@ -733,7 +733,7 @@ void cOVState_FINAL_STANDINGS::onWidgetCreate(cUIThing* thing)
 }
 #endif
 
-extern tARGB D_004C8408; // the chat window's selected line colour
+extern tARGB kChatSelectedLineColour; // the chat window's selected line colour
 
 INCLUDE_ASM("fe/ovstateeventresults", onGainFocus__24cOVState_FINAL_STANDINGSP8cUIState);
 #ifdef SKIP_ASM
@@ -785,7 +785,7 @@ void cOVState_FINAL_STANDINGS::onGainFocus(cUIState* previous)
         cUITextScroll* chat =
             static_cast<cUITextScroll*>(mpScreen->getObjectByHashName(GetHashValue32("textScrollChat")));
         chat->mAttrTextScroll.mMode = cUITextScroll::kChatWindow;
-        chat->mSelectedColour = D_004C8408;
+        chat->mSelectedColour = kChatSelectedLineColour;
         chat->setInputMap(1);
         chat->setVisible(false);
     }
@@ -912,7 +912,7 @@ void cUnknownOVState473E00::onCreateScreen()
 
     cUIThing* widget = mpScreen->getObjectByHashName(GetHashValue32("pointstotal"));
     static_cast<cUIText*>(widget)->setAsciiString(
-        func_0020A1A8(static_cast<unsigned int>(cGameModeMan::uiFinalScores[human] * (1.0f / 60.0f))));
+        formatTime(static_cast<unsigned int>(cGameModeMan::uiFinalScores[human] * (1.0f / 60.0f))));
     char name[0x20];
     for (int place = 1; place < 7; place++) {
         sprintf(name, "place%d", place);
@@ -1257,12 +1257,12 @@ void cUnknownOVState473ED8::onCreateScreen()
     if (static_cast<unsigned int>(kind) < 3) {
         targetLabel->setUnicodeStringByID(GetHashValue32("kT_OVRCMNTimeToBeatColon"));
         label->setUnicodeStringByID(GetHashValue32("kT_OVRCMNYourTimeColon"));
-        target->setAsciiString(func_0020A1A8(static_cast<unsigned int>(modes->uiTimeLimit * (1.0f / 60.0f))));
+        target->setAsciiString(formatTime(static_cast<unsigned int>(modes->uiTimeLimit * (1.0f / 60.0f))));
         if (cGameModeMan::bDidNotFinish[0]) {
             result->setAsciiString("DNF");
         } else {
             result->setAsciiString(
-                func_0020A1A8(static_cast<unsigned int>(cGameModeMan::uiFinalScores[0] * (1.0f / 60.0f))));
+                formatTime(static_cast<unsigned int>(cGameModeMan::uiFinalScores[0] * (1.0f / 60.0f))));
         }
     } else {
         targetLabel->setUnicodeStringByID(GetHashValue32("kT_OVRCMNScoreToBeatColon"));

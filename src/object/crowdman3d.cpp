@@ -17,7 +17,7 @@ inline void tUnknownCrowd3DSection::add(tResourceID id)
     for (int i = 0; i < 32; i++) {
         if (Instances[i].Id == tResourceID::Invalid()) {
             if (NumInstances <= 0) {
-                func_00344368(id);
+                setInstance(id);
             }
             tInstanceRecord* instance = cObjectInterface::getWorld()->getInstanceResource(id);
             instance->m_iFlags = (instance->m_iFlags & ~2u) | 4;
@@ -37,8 +37,8 @@ inline void tUnknownCrowd3DSection::remove(tResourceID id)
             instance->m_iFlags = (instance->m_iFlags & ~4u) | 2;
             Instances[i].Id.m_ID = 0xFFFFFFFF;
             if (--NumInstances <= 0) {
-                func_00344800();
-                func_003442E0();
+                freeAnim();
+                init();
             }
             return;
         }
@@ -51,7 +51,7 @@ cCrowdMan3d::cCrowdMan3d()
 {
     TheCrowdMan3d = this;
     for (int i = 0; i < 5; i++) {
-        Sections[i].func_003442E0();
+        Sections[i].init();
     }
 }
 #endif
@@ -61,37 +61,37 @@ INCLUDE_ASM("object/crowdman3d", _$_11cCrowdMan3d);
 cCrowdMan3d::~cCrowdMan3d()
 {
     for (int i = 0; i < 5; i++) {
-        Sections[i].func_00344348();
+        Sections[i].purge();
     }
     TheCrowdMan3d = 0;
 }
 #endif
 
-INCLUDE_ASM("object/crowdman3d", func_00343BC0__11cCrowdMan3d);
+INCLUDE_ASM("object/crowdman3d", reset__11cCrowdMan3d);
 #ifdef SKIP_ASM
 // Restarts each of the five blocks.
-void cCrowdMan3d::func_00343BC0()
+void cCrowdMan3d::reset()
 {
     for (int i = 0; i < 5; i++) {
-        Sections[i].func_00344348();
-        Sections[i].func_003442E0();
+        Sections[i].purge();
+        Sections[i].init();
     }
 }
 #endif
 
-INCLUDE_ASM("object/crowdman3d", func_00343C08__11cCrowdMan3dUi);
+INCLUDE_ASM("object/crowdman3d", removeSection__11cCrowdMan3dUi);
 #ifdef SKIP_ASM
-void cCrowdMan3d::func_00343C08(unsigned int section)
+void cCrowdMan3d::removeSection(unsigned int section)
 {
     for (int i = 0; i < 5; i++) {
-        Sections[i].func_00344898(section);
+        Sections[i].removeSection(section);
     }
 }
 #endif
 
-INCLUDE_ASM("object/crowdman3d", func_00343C60__11cCrowdMan3dG11tResourceID);
+INCLUDE_ASM("object/crowdman3d", add__11cCrowdMan3dG11tResourceID);
 #ifdef SKIP_ASM
-void cCrowdMan3d::func_00343C60(tResourceID id)
+void cCrowdMan3d::add(tResourceID id)
 {
     tInstanceRecord* inst = cObjectInterface::getWorld()->getInstanceResource(id);
     for (int i = 0; i < 5; i++) {
@@ -110,9 +110,9 @@ void cCrowdMan3d::func_00343C60(tResourceID id)
 }
 #endif
 
-INCLUDE_ASM("object/crowdman3d", func_00343F38__11cCrowdMan3dG11tResourceID);
+INCLUDE_ASM("object/crowdman3d", remove__11cCrowdMan3dG11tResourceID);
 #ifdef SKIP_ASM
-void cCrowdMan3d::func_00343F38(tResourceID id)
+void cCrowdMan3d::remove(tResourceID id)
 {
     tModelRecord* model = cObjectInterface::getWorld()->getInstanceResource(id)->m_pModel;
     for (int i = 0; i < 5; i++) {
@@ -124,60 +124,60 @@ void cCrowdMan3d::func_00343F38(tResourceID id)
 }
 #endif
 
-INCLUDE_ASM("object/crowdman3d", func_003440C8__11cCrowdMan3d);
+INCLUDE_ASM("object/crowdman3d", update__11cCrowdMan3d);
 #ifdef SKIP_ASM
-void cCrowdMan3d::func_003440C8()
+void cCrowdMan3d::update()
 {
     for (int i = 0; i < 5; i++) {
         if (Sections[i].ModelIndex != 0xFFFFFFFF) {
-            Sections[i].func_003449F0();
+            Sections[i].update();
         }
     }
 }
 #endif
 
-INCLUDE_ASM("object/crowdman3d", func_00344138__11cCrowdMan3d);
+INCLUDE_ASM("object/crowdman3d", render__11cCrowdMan3d);
 #ifdef SKIP_ASM
-void cCrowdMan3d::func_00344138()
+void cCrowdMan3d::render()
 {
     for (int i = 0; i < 5; i++) {
         if (Sections[i].ModelIndex != 0xFFFFFFFF) {
-            Sections[i].func_00344E18();
+            Sections[i].render();
         }
     }
 }
 #endif
 
-INCLUDE_ASM("object/crowdman3d", func_003441A8__11cCrowdMan3dP15cReplayFramePtr);
+INCLUDE_ASM("object/crowdman3d", writeToReplayFrame__11cCrowdMan3dP15cReplayFramePtr);
 #ifdef SKIP_ASM
-void cCrowdMan3d::func_003441A8(cReplayFramePtr* data)
+void cCrowdMan3d::writeToReplayFrame(cReplayFramePtr* data)
 {
     for (int i = 0; i < 5; i++) {
         data->write(reinterpret_cast<const char*>(&Sections[i].ModelIndex), sizeof(Sections[i].ModelIndex));
         if (Sections[i].ModelIndex != 0xFFFFFFFF) {
-            Sections[i].func_00344FC0(data);
+            Sections[i].writeToReplayFrame(data);
         }
     }
 }
 #endif
 
-INCLUDE_ASM("object/crowdman3d", func_00344240__11cCrowdMan3dP15cReplayFramePtr);
+INCLUDE_ASM("object/crowdman3d", readFromReplayFrame__11cCrowdMan3dP15cReplayFramePtr);
 #ifdef SKIP_ASM
-void cCrowdMan3d::func_00344240(cReplayFramePtr* data)
+void cCrowdMan3d::readFromReplayFrame(cReplayFramePtr* data)
 {
-    func_00343BC0();
+    reset();
     for (int i = 0; i < 5; i++) {
         data->read(reinterpret_cast<char*>(&Sections[i].ModelIndex), sizeof(Sections[i].ModelIndex));
         if (Sections[i].ModelIndex != 0xFFFFFFFF) {
-            Sections[i].func_00344FF8(data);
+            Sections[i].readFromReplayFrame(data);
         }
     }
 }
 #endif
 
-INCLUDE_ASM("object/crowdman3d", func_003442E0__22tUnknownCrowd3DSection);
+INCLUDE_ASM("object/crowdman3d", init__22tUnknownCrowd3DSection);
 #ifdef SKIP_ASM
-void tUnknownCrowd3DSection::func_003442E0()
+void tUnknownCrowd3DSection::init()
 {
     NumInstances = 0;
     Time = 0.0f;
@@ -195,28 +195,28 @@ void tUnknownCrowd3DSection::func_003442E0()
 }
 #endif
 
-INCLUDE_ASM("object/crowdman3d", func_00344348__22tUnknownCrowd3DSection);
+INCLUDE_ASM("object/crowdman3d", purge__22tUnknownCrowd3DSection);
 #ifdef SKIP_ASM
-void tUnknownCrowd3DSection::func_00344348()
+void tUnknownCrowd3DSection::purge()
 {
-    func_00344800();
+    freeAnim();
 }
 #endif
 
-INCLUDE_ASM("object/crowdman3d", func_00344368__22tUnknownCrowd3DSectionG11tResourceID);
+INCLUDE_ASM("object/crowdman3d", setInstance__22tUnknownCrowd3DSectionG11tResourceID);
 #ifdef SKIP_ASM
-void tUnknownCrowd3DSection::func_00344368(tResourceID id)
+void tUnknownCrowd3DSection::setInstance(tResourceID id)
 {
     InstanceId = id;
     Time = 0.0f;
     TimeStep = 1.0f / cAppMan::getAppMan()->getTimerHz();
-    func_003443A8();
+    setupAnim();
 }
 #endif
 
-INCLUDE_ASM("object/crowdman3d", func_003443A8__22tUnknownCrowd3DSection);
+INCLUDE_ASM("object/crowdman3d", setupAnim__22tUnknownCrowd3DSection);
 #ifdef SKIP_ASM
-void tUnknownCrowd3DSection::func_003443A8()
+void tUnknownCrowd3DSection::setupAnim()
 {
     tInstanceRecord* instance = cObjectInterface::getWorld()->getInstanceResource(InstanceId);
     Model = instance->m_pModel;
@@ -282,9 +282,9 @@ void tUnknownCrowd3DSection::func_003443A8()
 }
 #endif
 
-INCLUDE_ASM("object/crowdman3d", func_00344730__22tUnknownCrowd3DSectioni);
+INCLUDE_ASM("object/crowdman3d", setTextureFrame__22tUnknownCrowd3DSectioni);
 #ifdef SKIP_ASM
-void tUnknownCrowd3DSection::func_00344730(int frame)
+void tUnknownCrowd3DSection::setTextureFrame(int frame)
 {
     tInstanceRecord* instance = cObjectInterface::getWorld()->getInstanceResource(InstanceId);
     for (int i = 0; i < NumMaterials; i++) {
@@ -297,9 +297,9 @@ void tUnknownCrowd3DSection::func_00344730(int frame)
 }
 #endif
 
-INCLUDE_ASM("object/crowdman3d", func_00344800__22tUnknownCrowd3DSection);
+INCLUDE_ASM("object/crowdman3d", freeAnim__22tUnknownCrowd3DSection);
 #ifdef SKIP_ASM
-void tUnknownCrowd3DSection::func_00344800()
+void tUnknownCrowd3DSection::freeAnim()
 {
     delete[] AnimFrames;
     delete[] AnimMats;
@@ -308,9 +308,9 @@ void tUnknownCrowd3DSection::func_00344800()
 }
 #endif
 
-INCLUDE_ASM("object/crowdman3d", func_00344898__22tUnknownCrowd3DSectionUi);
+INCLUDE_ASM("object/crowdman3d", removeSection__22tUnknownCrowd3DSectionUi);
 #ifdef SKIP_ASM
-void tUnknownCrowd3DSection::func_00344898(unsigned int section)
+void tUnknownCrowd3DSection::removeSection(unsigned int section)
 {
     for (int i = 0; i < 32; i++) {
         tResourceID id = Instances[i].Id;
@@ -321,9 +321,9 @@ void tUnknownCrowd3DSection::func_00344898(unsigned int section)
 }
 #endif
 
-INCLUDE_ASM("object/crowdman3d", func_003449F0__22tUnknownCrowd3DSection);
+INCLUDE_ASM("object/crowdman3d", update__22tUnknownCrowd3DSection);
 #ifdef SKIP_ASM
-void tUnknownCrowd3DSection::func_003449F0()
+void tUnknownCrowd3DSection::update()
 {
     Time += TimeStep;
     if (Time > AnimTime) {
@@ -382,11 +382,11 @@ void tUnknownCrowd3DSection::func_00344AA0()
 }
 #endif
 
-INCLUDE_ASM("object/crowdman3d", func_00344E18__22tUnknownCrowd3DSection);
+INCLUDE_ASM("object/crowdman3d", render__22tUnknownCrowd3DSection);
 #ifdef SKIP_ASM
-void tUnknownCrowd3DSection::func_00344E18()
+void tUnknownCrowd3DSection::render()
 {
-    cGraphicsMan* graphics = D_004A5B80;
+    cGraphicsMan* graphics = GrMan;
     for (int i = 0; i < 32; i++) {
         if (Instances[i].Id == tResourceID::Invalid()) {
             continue;
@@ -396,7 +396,7 @@ void tUnknownCrowd3DSection::func_00344E18()
             continue;
         }
         if (NumTextures >= 2) {
-            func_00344730(Instances[i].TextureFrame);
+            setTextureFrame(Instances[i].TextureFrame);
             graphics->RenderModel(instance, reinterpret_cast<tMaterialBlockRecord*>(&MaterialBlock),
                                   instance->m_fmTransform, 1.0f, AnimMats, 0, 0);
         } else {
@@ -406,23 +406,23 @@ void tUnknownCrowd3DSection::func_00344E18()
 }
 #endif
 
-INCLUDE_ASM("object/crowdman3d", func_00344FC0__22tUnknownCrowd3DSectionP15cReplayFramePtr);
+INCLUDE_ASM("object/crowdman3d", writeToReplayFrame__22tUnknownCrowd3DSectionP15cReplayFramePtr);
 #ifdef SKIP_ASM
-void tUnknownCrowd3DSection::func_00344FC0(cReplayFramePtr* data)
+void tUnknownCrowd3DSection::writeToReplayFrame(cReplayFramePtr* data)
 {
     data->write(reinterpret_cast<const char*>(static_cast<tUnknownCrowd3DSectionState*>(this)),
                 sizeof(tUnknownCrowd3DSectionState));
 }
 #endif
 
-INCLUDE_ASM("object/crowdman3d", func_00344FF8__22tUnknownCrowd3DSectionP15cReplayFramePtr);
+INCLUDE_ASM("object/crowdman3d", readFromReplayFrame__22tUnknownCrowd3DSectionP15cReplayFramePtr);
 #ifdef SKIP_ASM
-void tUnknownCrowd3DSection::func_00344FF8(cReplayFramePtr* data)
+void tUnknownCrowd3DSection::readFromReplayFrame(cReplayFramePtr* data)
 {
     data->read(reinterpret_cast<char*>(static_cast<tUnknownCrowd3DSectionState*>(this)),
                sizeof(tUnknownCrowd3DSectionState));
-    func_00344800();
-    func_003443A8();
+    freeAnim();
+    setupAnim();
 }
 #endif
 

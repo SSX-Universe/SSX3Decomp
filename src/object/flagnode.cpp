@@ -209,7 +209,7 @@ void cFlagSet::CreateMesh(tInstanceRecord* instance)
     }
     mScrollU = 0.0f;
     mScrollV = 0.0f;
-    cGraphicsMan* gfx = D_004A5B80;
+    cGraphicsMan* gfx = GrMan;
     t2Vector quv[4];
     tARGB qcol[4];
     t3Vector pos[4];
@@ -258,7 +258,7 @@ INCLUDE_ASM("object/flagnode", PurgeMesh__8cFlagSet);
 void cFlagSet::PurgeMesh()
 {
     if (mGridMesh != 0) {
-        D_004A5B80->DeleteGridMesh(mGridMesh);
+        GrMan->DeleteGridMesh(mGridMesh);
         mGridMesh = 0;
     }
     if (mVerts != 0) {
@@ -311,13 +311,13 @@ void cFlagSet::render()
     if (!cFlags::m_EnableRender) {
         return;
     }
-    cGraphicsMan* gfx = D_004A5B80;
+    cGraphicsMan* gfx = GrMan;
     gfx->PushDrawState();
     *gfx->CurrentDrawState() = sDrawState::s_defaultDrawState;
     if (mFlagData.mOverSaturate) {
-        sDrawState* state = D_004A5B80->CurrentDrawState();
+        sDrawState* state = GrMan->CurrentDrawState();
         state->Unknown0[0] = (state->Unknown0[0] & ~0xFF000) | ((0xFF << 12) & 0xFF000);
-        D_004A5B80->CurrentDrawState()->blendMode(11);
+        GrMan->CurrentDrawState()->blendMode(11);
     } else {
         gfx->CurrentDrawState()->blendMode(5);
     }

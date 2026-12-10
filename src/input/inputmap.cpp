@@ -105,9 +105,9 @@ float cInputMap::getValue(cInputPad* pad, int state)
 }
 #endif
 
-INCLUDE_ASM("input/inputmap", func_00321010__9cInputMapP9cInputPadi16eButtonModifiersffffffff);
+INCLUDE_ASM("input/inputmap", getValue__9cInputMapP9cInputPadi16eButtonModifiersffffffff);
 #ifdef SKIP_ASM
-float cInputMap::func_00321010(cInputPad* pad, int state, eButtonModifiers modifier, float c1, float c2, float c3,
+float cInputMap::getValue(cInputPad* pad, int state, eButtonModifiers modifier, float c1, float c2, float c3,
                                float c4, float c5, float c6, float c7, float c8)
 {
     cInputExec exec;
@@ -133,11 +133,11 @@ bool cInputMap::getState(cInputPad* pad, int state)
 }
 #endif
 
-INCLUDE_ASM("input/inputmap", func_00321188__9cInputMapP9cInputPadi16eButtonModifiersffffffff);
+INCLUDE_ASM("input/inputmap", getState__9cInputMapP9cInputPadi16eButtonModifiersffffffff);
 #ifdef SKIP_ASM
 // Whether the map's expression for the state is nonzero, with a button modifier and eight config values (Config[1-8])
-// (devvy: cInputMap::getState1; func_00321010 compared with 0.0).
-bool cInputMap::func_00321188(cInputPad* pad, int state, eButtonModifiers modifier, float c1, float c2, float c3,
+// (devvy: cInputMap::getState1; getValue compared with 0.0).
+bool cInputMap::getState(cInputPad* pad, int state, eButtonModifiers modifier, float c1, float c2, float c3,
                               float c4, float c5, float c6, float c7, float c8)
 {
     cInputExec exec;

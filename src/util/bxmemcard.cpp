@@ -32,9 +32,9 @@ void cPS2MemCard::Init()
     Unknown0010 = 0;
     Unknown0040 = 0;
     Unknown004C = 0;
-    D_004A3938 = 0;
-    D_004A393C = 0;
-    D_004A3940 = 0;
+    gMcInfoType = 0;
+    gMcInfoFree = 0;
+    gLastMcSyncResult = 0;
     Unknown0018 = -1;
     DeleteSlot = -1;
     Unknown0038 = -1;
@@ -48,7 +48,7 @@ void cPS2MemCard::Init()
     Unknown0034 = 0;
     ReadFailed = 0;
     WriteFailed = 0;
-    D_004A3944 = 0;
+    gMcInfoFormat = 0;
     Unknown0028 = 0;
     Unknown14E0 = 0;
     Unknown14E8 = 0;

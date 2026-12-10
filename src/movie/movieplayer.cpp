@@ -93,7 +93,7 @@ INCLUDE_ASM("movie/movieplayer", purge__12cMoviePlayer);
 void cMoviePlayer::purge()
 {
     if (m_pPlayer != 0 && m_pVd != 0) {
-        D_004A5B80->FlushRenderer();
+        GrMan->FlushRenderer();
     }
     if (mbNewFrame && mpCurrFrame != 0) {
         m_pPlayer->GetDecoder()->ReleaseFrame(mpCurrFrame);
@@ -126,7 +126,7 @@ void cMoviePlayer::startPlay()
     mpCurrFrame = m_pPlayer->GetFirstFrame(1, 33);
     mbNewFrame = true;
     m_pPlayer->Pause();
-    m_pVd = RCMP::SSX_VD_create(m_pPlayer->GetDecoder(), mpCurrFrame, D_004A5B80,
+    m_pVd = RCMP::SSX_VD_create(m_pPlayer->GetDecoder(), mpCurrFrame, GrMan,
                                 static_cast<eGMDrawLayer>(m_PlayOp.iDrawLayer));
     m_pPlayer->UnPause();
     m_isPlaying++;
@@ -148,7 +148,7 @@ void cMoviePlayer::syncPlay()
         } else {
             m_pVd->Draw(mpCurrFrame);
         }
-        D_004A5B80->DrawFrame();
+        GrMan->DrawFrame();
         SYNCTASK_run(0);
         THREAD_yield(0);
         if (m_pPlayer->IsTimeForDecode()) {

@@ -27,6 +27,31 @@ no original code; you need your own copy of the game to build it.
   never triggers it, while EA's (later) compiler did. `configure.py` makes the patched copy automatically; why and
   what was checked is in [docs/notes/compiler_versions.md](docs/notes/compiler_versions.md).
 
+## Why some code is still assembly
+
+Not everything in the executable was compiled from SSX 3's source, so not everything gets decompiled. The
+`asm/` segments in `config/ssx3_us.yaml` that stay assembly are prebuilt libraries that EA linked in as they were:
+
+- **The Sony PS2 SDK** (`sce/...`: libkernl, libgraph, libdma, libdev, libcdvd, libmpeg, libipu, SIF RPC, ...).
+  The retail executable carries Sony's library stamps from SDK 2.7.0/2.7.1. EA received these libraries already
+  compiled and never had their source.
+- **The toolchain's runtime**: SN's `crt0`/`crtstuff`, libc (`memcpy`, `printf`, the soft-double `dpmul`/`dpadd`, ...)
+  and libgcc (soft-float, 64-bit division, the C++ runtime's `new`/`delete` and type info). These came with the
+  compiler, not from the game.
+
+Decompiling them would only reproduce Sony's and the toolchain's code, so they are left as their original
+assembly. The progress figures count game code only: the function totals cover the game's and EA's library
+units, and the data percentage leaves out data that only these prebuilt libraries use.
+
+Two more `asm` segments (`2C61E8.s` and `2E7574.s`) are EA code where one function branches straight into the
+middle of another. splat can't split that pair into separate functions, so each pair stays one block for now.
+EA's own libraries (sound, file I/O, DirtySock, ...) are decompiled like the rest of the game. Where EA
+hand-wrote assembly, it stays as inline `asm` blocks inside the C/C++.
+
+At the end of the project these prebuilt files move to a folder of their own (for example `lib/sdk/`). There will
+be two build paths: the matching build links these `.s` files, and the second build links a user-supplied Sony SDK
+instead. See the roadmap in [AGENTS.md](AGENTS.md).
+
 ## Where the names come from
 
 The goal is the original source, not just matching instructions, so names and file layout are only taken from

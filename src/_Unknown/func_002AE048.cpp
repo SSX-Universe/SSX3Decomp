@@ -19,13 +19,13 @@ extern tUnknownMusicBank D_004D3EF8[];
 extern void* D_004D3E98[]; // the music stream slots
 
 // The music system hooks (unnamed gp data).
-extern void* D_004A3780; // REAL_abortmessage
-extern void* D_004A3784;
-extern void* D_004A378C; // MEM_alloc
-extern void* D_004A3790;
-extern void* D_004A3794;
-extern int D_004A3798;
-extern SNDSERVERCLIENT D_004A379C;
+extern void* gpSndAbortHook; // REAL_abortmessage
+extern void* gpSndHook1;
+extern void* gpSndAllocHook; // MEM_alloc
+extern void* gpSndHook2;
+extern void* gpSndFreeHook;
+extern int gpSndUpdateHook;
+extern SNDSERVERCLIENT gSndServerClient;
 
 extern "C" void func_004175C8();
 void func_002526B8(void* block, unsigned int size);
@@ -43,14 +43,14 @@ extern "C" void func_002AE048(int arg, SNDSERVERCLIENT client)
         D_004D3EF8[i].Id = -1;
         D_004D3EF8[i].Unknown18 = 0;
     }
-    D_004A3798 = arg;
-    D_004A379C = client;
+    gpSndUpdateHook = arg;
+    gSndServerClient = client;
     SNDSYS_add100hzclient(client);
     SYNCTASK_add((void*)func_002AE020, 5, 100);
-    D_004A3780 = (void*)REAL_abortmessage;
-    D_004A3784 = (void*)func_004175C8;
-    D_004A378C = (void*)MEM_alloc;
-    D_004A3790 = (void*)func_002526B8;
-    D_004A3794 = (void*)func_002AE000;
+    gpSndAbortHook = (void*)REAL_abortmessage;
+    gpSndHook1 = (void*)func_004175C8;
+    gpSndAllocHook = (void*)MEM_alloc;
+    gpSndHook2 = (void*)func_002526B8;
+    gpSndFreeHook = (void*)func_002AE000;
 }
 #endif

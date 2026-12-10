@@ -530,8 +530,8 @@ void cGameComm::displayError()
                 mCheating[0] = 4;
             }
         }
-        if (D_004A33F4) {
-            voipStop(D_004A33F4);
+        if (VoipMan) {
+            voipStop(VoipMan);
         }
         updateMessageDisplay();
         m_bInGame = false;
@@ -611,7 +611,7 @@ void cGameComm::checkActive()
             }
         }
     }
-    if (D_004A3ED0) {
+    if (gDiscTrayOpened) {
         mCheating[0] = 1;
         displayError();
     }

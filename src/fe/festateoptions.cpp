@@ -19,7 +19,7 @@
 #include "ai/rideranim.h"
 #include "ui/uimenu.h"
 
-extern cUISoundInterface D_004A5A58; // the silent default sound interface
+extern cUISoundInterface gUISoundNull; // the silent default sound interface
 #include "fe/ovstatepause.h"
 #include "ui/uiinput.h"
 #include "fe/feflowstate.h"
@@ -63,17 +63,17 @@ extern const char D_0045DE88[];
 extern const char D_0045DEA0[];
 extern const char D_0045DEB0[];
 extern const char D_0045DEC0[];
-const char* D_00440FB8[4] = {D_0045DE00, D_0045DE10, D_0045DE20, 0};
-const char* D_00440FC8[4] = {D_0045DE30, D_0045DE40, D_0045DE50, 0};
-const char* D_00440FD8[4] = {D_004A1568, D_004A1570, D_004A1578, 0};
-const char* D_00440FE8[4] = {D_0045DE60, D_0045DE70, D_0045DE88, 0};
-const char* D_00440FF8[4] = {D_0045DEA0, D_0045DEB0, D_0045DEC0, 0};
+const char* kGameOptionLabelWidgetNames[4] = {D_0045DE00, D_0045DE10, D_0045DE20, 0};
+const char* kGameOptionLabelStrings[4] = {D_0045DE30, D_0045DE40, D_0045DE50, 0};
+const char* kGameOptionListWidgetNames[4] = {D_004A1568, D_004A1570, D_004A1578, 0};
+const char* kGameOptionHelpStrings[4] = {D_0045DE60, D_0045DE70, D_0045DE88, 0};
+const char* kGameOptionHelpWidgetNames[4] = {D_0045DEA0, D_0045DEB0, D_0045DEC0, 0};
 
-INCLUDE_ASM("fe/festateoptions", applyCheatCode__FPCc);
+INCLUDE_ASM("fe/festateoptions", CheatToggle__FPCc);
 #ifdef SKIP_ASM
 // Applies the typed cheat code (case-insensitive, matched by hash); returns 1 when it is one.
 // 99.94%: two saved registers are swapped, see docs/problematic_functions.md.
-int applyCheatCode(const char* code)
+int CheatToggle(const char* code)
 {
     cBEEconInterface* econ = static_cast<cBEEconInterface*>(cBE::getBE()->getInterface(kInt_Economy));
     cBERewardInterface* reward =
@@ -360,11 +360,11 @@ void cFEStateOptions::onWidgetEvent(cUIThing* widget, unsigned int event)
             break;
         }
         if (widget->getHashName() == GetHashValue32("8")) {
-            if (D_004A14E0 == 0 && (D_004A14D0 || D_004A14D4 || D_004A14DC || D_004A14D8)) {
+            if (gSavePromptUp == 0 && (gGameOptionsChanged || gSoundOptionsChanged || gControllerOptionsChanged || gHUDOptionsChanged)) {
                 saveOptionPrompt();
                 break;
             }
-            D_004A14E0 = 0;
+            gSavePromptUp = 0;
             setPendingDelete(true);
             unsigned int frame = mpScreen->getFrameByLabel(GetHashValue32("TransitionOut"));
             if (frame != 0xFFFF) {
@@ -385,10 +385,10 @@ void cFEStateOptions::onWidgetEvent(cUIThing* widget, unsigned int event)
         }
         break;
     case cUIState::kONPREV:
-        if (D_004A14E0 == 0 && (D_004A14D0 || D_004A14D4 || D_004A14DC || D_004A14D8)) {
+        if (gSavePromptUp == 0 && (gGameOptionsChanged || gSoundOptionsChanged || gControllerOptionsChanged || gHUDOptionsChanged)) {
             saveOptionPrompt();
         } else {
-            D_004A14E0 = 0;
+            gSavePromptUp = 0;
             setPendingDelete(true);
             unsigned int frame = mpScreen->getFrameByLabel(GetHashValue32("TransitionOut"));
             if (frame != 0xFFFF) {
@@ -397,9 +397,9 @@ void cFEStateOptions::onWidgetEvent(cUIThing* widget, unsigned int event)
         }
         break;
     case cUIState::kONKEYBOARDEND: {
-        int result = applyCheatCode(mpKeyboard->mszEditString);
+        int result = CheatToggle(mpKeyboard->mszEditString);
         cUIEngine* engine = getEngine();
-        cUISoundInterface* sound = &D_004A5A58;
+        cUISoundInterface* sound = &gUISoundNull;
         if (engine->mpSound) {
             sound = engine->mpSound;
         }
@@ -486,11 +486,11 @@ void cFEStateOptions::saveOptionPrompt()
 {
     cFEPopupOptionReset* popup = new ("cFEPopupOptionReset", 0x100, 0) cFEPopupOptionReset(getEngine(), this);
     getEngine()->getStateStack()->pushPopup(popup);
-    D_004A14D0 = 0;
-    D_004A14D4 = 0;
-    D_004A14D8 = 0;
-    D_004A14DC = 0;
-    D_004A14E0 = 1;
+    gGameOptionsChanged = 0;
+    gSoundOptionsChanged = 0;
+    gHUDOptionsChanged = 0;
+    gControllerOptionsChanged = 0;
+    gSavePromptUp = 1;
     mbLetFrameGo = false;
 }
 #endif
@@ -525,7 +525,7 @@ void cFEStateOptionsGame::onCreateScreen()
     }
     if (mLanguageSlot >= 0) {
         cUIListBox* language
-            = static_cast<cUIListBox*>(mpScreen->getObjectByHashName(GetHashValue32(D_00440FD8[mLanguageSlot])));
+            = static_cast<cUIListBox*>(mpScreen->getObjectByHashName(GetHashValue32(kGameOptionListWidgetNames[mLanguageSlot])));
         if (language) {
             language->addEntryByStringID(GetHashValue32("kT_LANGAmerican"), reinterpret_cast<void*>(0));
             language->addEntryByStringID(GetHashValue32("kT_LANGFrench"), reinterpret_cast<void*>(1));
@@ -537,38 +537,38 @@ void cFEStateOptionsGame::onCreateScreen()
             }
         }
         cUIText* label
-            = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32(D_00440FB8[mLanguageSlot])));
+            = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32(kGameOptionLabelWidgetNames[mLanguageSlot])));
         if (label) {
-            label->setUnicodeStringByID(GetHashValue32(D_00440FC8[0]));
+            label->setUnicodeStringByID(GetHashValue32(kGameOptionLabelStrings[0]));
         }
         cUIText* help
-            = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32(D_00440FF8[mLanguageSlot])));
+            = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32(kGameOptionHelpWidgetNames[mLanguageSlot])));
         if (help) {
-            help->setUnicodeStringByID(GetHashValue32(D_00440FE8[0]));
+            help->setUnicodeStringByID(GetHashValue32(kGameOptionHelpStrings[0]));
         }
     }
     if (mSpeedSlot >= 0) {
         cUIListBox* speed
-            = static_cast<cUIListBox*>(mpScreen->getObjectByHashName(GetHashValue32(D_00440FD8[mSpeedSlot])));
+            = static_cast<cUIListBox*>(mpScreen->getObjectByHashName(GetHashValue32(kGameOptionListWidgetNames[mSpeedSlot])));
         if (speed) {
             speed->addEntryByStringID(GetHashValue32("kT_CMNMPH"), reinterpret_cast<void*>(0));
             speed->addEntryByStringID(GetHashValue32("kT_CMNKPH"), reinterpret_cast<void*>(0));
             speed->setCurrentEntryByIndex(options->getOptions().iUseMetricUnits);
         }
         cUIText* label
-            = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32(D_00440FB8[mSpeedSlot])));
+            = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32(kGameOptionLabelWidgetNames[mSpeedSlot])));
         if (label) {
-            label->setUnicodeStringByID(GetHashValue32(D_00440FC8[1]));
+            label->setUnicodeStringByID(GetHashValue32(kGameOptionLabelStrings[1]));
         }
         cUIText* help
-            = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32(D_00440FF8[mSpeedSlot])));
+            = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32(kGameOptionHelpWidgetNames[mSpeedSlot])));
         if (help) {
-            help->setUnicodeStringByID(GetHashValue32(D_00440FE8[1]));
+            help->setUnicodeStringByID(GetHashValue32(kGameOptionHelpStrings[1]));
         }
     }
     if (mScreenSlot >= 0) {
         cUIListBox* shape
-            = static_cast<cUIListBox*>(mpScreen->getObjectByHashName(GetHashValue32(D_00440FD8[mScreenSlot])));
+            = static_cast<cUIListBox*>(mpScreen->getObjectByHashName(GetHashValue32(kGameOptionListWidgetNames[mScreenSlot])));
         if (shape) {
             shape->addEntryByStringID(GetHashValue32("kT_CMNOff"), reinterpret_cast<void*>(0));
             shape->addEntryByStringID(GetHashValue32("kT_19Widescreen169"), reinterpret_cast<void*>(0));
@@ -576,14 +576,14 @@ void cFEStateOptionsGame::onCreateScreen()
             shape->setCurrentEntryByIndex(options->getOptions().iUseWidescreen);
         }
         cUIText* label
-            = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32(D_00440FB8[mScreenSlot])));
+            = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32(kGameOptionLabelWidgetNames[mScreenSlot])));
         if (label) {
-            label->setUnicodeStringByID(GetHashValue32(D_00440FC8[2]));
+            label->setUnicodeStringByID(GetHashValue32(kGameOptionLabelStrings[2]));
         }
         cUIText* help
-            = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32(D_00440FF8[mScreenSlot])));
+            = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32(kGameOptionHelpWidgetNames[mScreenSlot])));
         if (help) {
-            help->setUnicodeStringByID(GetHashValue32(D_00440FE8[2]));
+            help->setUnicodeStringByID(GetHashValue32(kGameOptionHelpStrings[2]));
         }
     }
 }
@@ -609,7 +609,7 @@ void cFEStateOptionsGame::onPopupEvent(cUIState* popup, unsigned int event)
         if (popup->getHashName() == GetHashValue32("111resetopts")) {
             if (popup->getData(2)) {
                 options->defaultGame();
-                D_004A14D0 = 1;
+                gGameOptionsChanged = 1;
                 updateWidget();
                 cAudioInterface::bxAudio()->func_0029ED90(1);
             }
@@ -617,7 +617,7 @@ void cFEStateOptionsGame::onPopupEvent(cUIState* popup, unsigned int event)
             if (popup->getData(2)) {
                 int hzDelta = reinterpret_cast<int>(popup->getData(0));
                 int vtDelta = reinterpret_cast<int>(popup->getData(1));
-                D_004A14D0 = 1;
+                gGameOptionsChanged = 1;
                 cBEOptionInterface::mOption.iHzDelta = hzDelta;
                 cBEOptionInterface::mOption.iVtDelta = vtDelta;
             } else {
@@ -627,7 +627,7 @@ void cFEStateOptionsGame::onPopupEvent(cUIState* popup, unsigned int event)
         } else if (popup->getHashName() == 0x1B) {
             if (popup->getData(2)) {
                 options->defaultGame();
-                D_004A14D0 = 1;
+                gGameOptionsChanged = 1;
                 updateWidget();
             }
         }
@@ -695,7 +695,7 @@ void cFEStateOptionsGame::onWidgetEvent(cUIThing* widget, unsigned int event)
         break;
     }
     case cUIState::kONCHANGE:
-        if (mLanguageSlot >= 0 && widget->getHashName() == GetHashValue32(D_00440FD8[mLanguageSlot])) {
+        if (mLanguageSlot >= 0 && widget->getHashName() == GetHashValue32(kGameOptionListWidgetNames[mLanguageSlot])) {
             cUIListBox* list = static_cast<cUIListBox*>(widget);
             cBEOptionInterface::mOption.iLanguage = reinterpret_cast<int>(list->getCurrentEntryData());
             SSXApp->getFELocale()->setLanguage(reinterpret_cast<int>(list->getCurrentEntryData()));
@@ -703,15 +703,15 @@ void cFEStateOptionsGame::onWidgetEvent(cUIThing* widget, unsigned int event)
             root->updateLocale();
             cAudioInterface::bxAudio()->func_0029ED90(1);
         }
-        if (mSpeedSlot >= 0 && widget->getHashName() == GetHashValue32(D_00440FD8[mSpeedSlot])) {
+        if (mSpeedSlot >= 0 && widget->getHashName() == GetHashValue32(kGameOptionListWidgetNames[mSpeedSlot])) {
             bool metric = static_cast<cUIListBox*>(widget)->mCurrentEntry != 0;
             cBEOptionInterface::mOption.iUseMetricUnits = metric;
         }
-        if (mScreenSlot >= 0 && widget->getHashName() == GetHashValue32(D_00440FD8[mScreenSlot])) {
+        if (mScreenSlot >= 0 && widget->getHashName() == GetHashValue32(kGameOptionListWidgetNames[mScreenSlot])) {
             cBEOptionInterface::mOption.iUseWidescreen = static_cast<cUIListBox*>(widget)->mCurrentEntry;
         }
         SSXApp->activateBEOptions();
-        D_004A14D0 = 1;
+        gGameOptionsChanged = 1;
         break;
     }
 }
@@ -724,7 +724,7 @@ void cFEStateOptionsGame::updateWidget()
     cBEOptionInterface* options = static_cast<cBEOptionInterface*>(cBE::getBE()->getInterface(kInt_Option));
     if (mLanguageSlot >= 0) {
         cUIListBox* list
-            = static_cast<cUIListBox*>(mpScreen->getObjectByHashName(GetHashValue32(D_00440FD8[mLanguageSlot])));
+            = static_cast<cUIListBox*>(mpScreen->getObjectByHashName(GetHashValue32(kGameOptionListWidgetNames[mLanguageSlot])));
         if (list) {
             list->setCurrentEntryByIndex(options->getOptions().iLanguage);
             SSXApp->getFELocale()->setLanguage(reinterpret_cast<int>(list->getCurrentEntryData()));
@@ -734,14 +734,14 @@ void cFEStateOptionsGame::updateWidget()
     }
     if (mSpeedSlot >= 0) {
         cUIListBox* list
-            = static_cast<cUIListBox*>(mpScreen->getObjectByHashName(GetHashValue32(D_00440FD8[mSpeedSlot])));
+            = static_cast<cUIListBox*>(mpScreen->getObjectByHashName(GetHashValue32(kGameOptionListWidgetNames[mSpeedSlot])));
         if (list) {
             list->setCurrentEntryByIndex(options->getOptions().iUseMetricUnits);
         }
     }
     if (mScreenSlot >= 0) {
         cUIListBox* list
-            = static_cast<cUIListBox*>(mpScreen->getObjectByHashName(GetHashValue32(D_00440FD8[mScreenSlot])));
+            = static_cast<cUIListBox*>(mpScreen->getObjectByHashName(GetHashValue32(kGameOptionListWidgetNames[mScreenSlot])));
         if (list) {
             list->setCurrentEntryByIndex(options->getOptions().iUseWidescreen);
         }
@@ -756,13 +756,13 @@ INCLUDE_ASM("fe/festateoptions", __20cFEStateOptionsSoundP9cUIEngine);
 cFEStateOptionsSound::cFEStateOptionsSound(cUIEngine* engine) : cFEState(engine)
 {
     setHashName(0x1D);
-    D_004A14D4 = 0;
+    gSoundOptionsChanged = 0;
 }
 #endif
 
 INCLUDE_ASM("fe/festateoptions", onCreateScreen__20cFEStateOptionsSound);
 #ifdef SKIP_ASM
-// The in-game widgets (and item 7) are only there when D_004A1A70 is 1; otherwise the front-end ones.
+// The in-game widgets (and item 7) are only there when gFEPath is 1; otherwise the front-end ones.
 void cFEStateOptionsSound::onCreateScreen()
 {
     mpScreen = getEngine()->addScreenByHashName(this, GetHashValue32("141advsettings"), 0);
@@ -771,7 +771,7 @@ void cFEStateOptionsSound::onCreateScreen()
     }
     updateWidget();
 
-    bool inGame = D_004A1A70 == 1;
+    bool inGame = gFEPath == 1;
     cUIThing* onGroup = mpScreen->getObjectByHashName(GetHashValue32("ongroup"));
     if (onGroup) {
         onGroup->setVisible(inGame);
@@ -808,7 +808,7 @@ void cFEStateOptionsSound::onPopupEvent(cUIState* popup, unsigned int event)
                 cAudioInterface::bxAudio()->SetArcadeSFX(options->getOptions().iUseArcadeSFX);
                 updateWidget();
             }
-            D_004A14D4 = 1;
+            gSoundOptionsChanged = 1;
         }
         break;
     }
@@ -901,11 +901,11 @@ void cFEStateOptionsSound::onWidgetEvent(cUIThing* widget, unsigned int event)
                 = static_cast<cUIListBox*>(widget)->getCurrentEntryData() != 0;
             cAudioInterface::bxAudio()->SetArcadeSFX(options->getOptions().iUseArcadeSFX);
         }
-        bool inGame = D_004A1A70 == 1;
+        bool inGame = gFEPath == 1;
         if (inGame && widget->getHashName() == GetHashValue32("7lb")) {
             cBEOptionInterface::mOption.iUseVOIP = static_cast<cUIListBox*>(widget)->getCurrentEntryData() != 0;
         }
-        D_004A14D4 = 1;
+        gSoundOptionsChanged = 1;
         break;
     }
 }
@@ -968,7 +968,7 @@ void cFEStateOptionsSound::updateWidget()
         }
         cAudioInterface::bxAudio()->SetArcadeSFX(options->getOptions().iUseArcadeSFX);
     }
-    bool inGame = D_004A1A70 == 1;
+    bool inGame = gFEPath == 1;
     if (inGame) {
         cUIListBox* voip = static_cast<cUIListBox*>(mpScreen->getObjectByHashName(GetHashValue32("7lb")));
         if (voip) {
@@ -1033,7 +1033,7 @@ INCLUDE_ASM("fe/festateoptions", __18cFEStateOptionsHUDP9cUIEngine);
 cFEStateOptionsHUD::cFEStateOptionsHUD(cUIEngine* engine) : cFEState(engine)
 {
     setHashName(0x1E);
-    D_004A14D8 = 0;
+    gHUDOptionsChanged = 0;
 }
 #endif
 
@@ -1069,7 +1069,7 @@ void cFEStateOptionsHUD::onPopupEvent(cUIState* popup, unsigned int event)
         if (popup->getHashName() == GetHashValue32("111resetopts") && popup->getData(2)) {
             options->defaultHUD();
             updateWidget();
-            D_004A14D8 = 1;
+            gHUDOptionsChanged = 1;
         }
         break;
     }
@@ -1115,7 +1115,7 @@ void cFEStateOptionsHUD::onWidgetEvent(cUIThing* widget, unsigned int event)
     }
     case cUIState::kONGAINFOCUS:
         widget->setVisible(true);
-        D_004A14D8 = 1;
+        gHUDOptionsChanged = 1;
         cBEOptionInterface::mOption.iHUDDetail = static_cast<unsigned char>(widget->getMiscData());
         break;
     case cUIState::kONLOSEFOCUS:
@@ -1161,7 +1161,7 @@ cFEStateOptionsController::cFEStateOptionsController(cUIEngine* engine) : cFESta
 {
     setHashName(0x1F);
     mVibrateOn = 0;
-    D_004A14DC = 0;
+    gControllerOptionsChanged = 0;
 }
 #endif
 
@@ -1226,7 +1226,7 @@ void cFEStateOptionsController::onPopupEvent(cUIState* popup, unsigned int event
         if (popup->getHashName() == GetHashValue32("111resetopts") && popup->getData(2)) {
             players->defaultCtrl();
             updateWidget();
-            D_004A14DC = 1;
+            gControllerOptionsChanged = 1;
         }
         break;
     }
@@ -1283,7 +1283,7 @@ void cFEStateOptionsController::onWidgetEvent(cUIThing* widget, unsigned int eve
             players->setControllerMapping(1, reinterpret_cast<int>(list->getCurrentEntryData()));
             displayPadConfig(list->getCurrentEntryData() == 0);
         }
-        D_004A14DC = 1;
+        gControllerOptionsChanged = 1;
         break;
     }
     }
@@ -1364,11 +1364,11 @@ INCLUDE_ASM("fe/festateoptions", displayPadConfig__25cFEStateOptionsControllerb)
 // Shows the button layout picture and text for the default or the pro controls.
 void cFEStateOptionsController::displayPadConfig(bool isDefault)
 {
-    cUIThing* thing = mpScreen->getObjectByHashName(GetHashValue32(D_004A15BC));
+    cUIThing* thing = mpScreen->getObjectByHashName(GetHashValue32(kpPadConfigDefaultPic));
     if (thing) {
         thing->setVisible(isDefault);
     }
-    thing = mpScreen->getObjectByHashName(GetHashValue32(D_004A15C0));
+    thing = mpScreen->getObjectByHashName(GetHashValue32(kpPadConfigProPic));
     if (thing) {
         thing->setVisible(!isDefault);
     }

@@ -79,8 +79,8 @@ void cAirStreamerFX::update()
 
 INCLUDE_ASM("visualfx/airstreamer", render__14cAirStreamerFX);
 #ifdef SKIP_ASM
-// D_004A3B74: the colour channels of a trick-boost streamer (0.5).
-extern float D_004A3B74;
+// kTrickBoostStreamerColour: the colour channels of a trick-boost streamer (0.5).
+extern float kTrickBoostStreamerColour;
 
 // Writes one streamer vertex: an 8-bit colour from colour (alpha out of 128), UVs and a position.
 static inline void addStreamerVertex(tBxVertex* vertex, const tARGB& colour, float u, float v, const t4Vector& position)
@@ -140,7 +140,7 @@ void cAirStreamerFX::render()
     const t4Matrix& boardScaled = AnimModel->SkelMatricesScaled[BoardChildSkelIndex];
     t4Vector side = boardScaled.getZAxis();
     if (boost) {
-        colour = tARGB(1.0f, D_004A3B74, D_004A3B74, D_004A3B74);
+        colour = tARGB(1.0f, kTrickBoostStreamerColour, kTrickBoostStreamerColour, kTrickBoostStreamerColour);
         width = 37.5f;
     }
     t4Vector halfSide = side * (width * 0.5f);

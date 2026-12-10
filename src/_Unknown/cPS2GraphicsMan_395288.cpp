@@ -76,7 +76,7 @@ INCLUDE_ASM("_Unknown/cPS2GraphicsMan_395288", GetNetMatrix__15cPS2GraphicsMan);
 #ifdef SKIP_ASM
 t4Matrix cPS2GraphicsMan::GetNetMatrix()
 {
-    ComputeNetMatrix();
+    updateNetMat();
     return Unknown58A0;
 }
 #endif
@@ -340,12 +340,12 @@ int cPS2GraphicsMan::GS_ID()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/cPS2GraphicsMan_395288", ComputeNetMatrix__15cPS2GraphicsMan);
+INCLUDE_ASM("_Unknown/cPS2GraphicsMan_395288", updateNetMat__15cPS2GraphicsMan);
 #ifdef SKIP_ASM
-void cPS2GraphicsMan::ComputeNetMatrix()
+void cPS2GraphicsMan::updateNetMat()
 {
     if (!Unknown6B90) {
-        UpdateViewMatrices();
+        ComputeNetMatrix();
     }
 }
 #endif
@@ -493,7 +493,7 @@ int cPS2GraphicsMan::func_00395ED8(void* point)
 {
     long sortZ;
     if (Unknown6B90 == 0) {
-        UpdateViewMatrices();
+        ComputeNetMatrix();
     }
     __asm__ __volatile__("lqc2      $vf5, 0x5920(%1)
 "

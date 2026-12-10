@@ -456,11 +456,11 @@ char* cPS2ChunkResolve::resolve(eBxStreamDataType type, tResourceID id, char* da
         break;
     }
     case kBxStreamData_Image:
-        D_004A5B80->AddTexture(reinterpret_cast<const SHAPE*>(data), "strm_tex", GM_TEXTYPE_DYNAMIC, false,
+        GrMan->AddTexture(reinterpret_cast<const SHAPE*>(data), "strm_tex", GM_TEXTYPE_DYNAMIC, false,
                                id.m_Index);
         break;
     case kBxStreamData_LightPage:
-        D_004A5B80->AddTexture(reinterpret_cast<const SHAPE*>(data), "strm_lpg", GM_TEXTYPE_DYNAMIC, false,
+        GrMan->AddTexture(reinterpret_cast<const SHAPE*>(data), "strm_lpg", GM_TEXTYPE_DYNAMIC, false,
                                id.m_Index + Unknown10);
         break;
     case kBxStreamData_Instance: {
@@ -579,10 +579,10 @@ char* cPS2ChunkResolve::unresolve(eBxStreamDataType type, tResourceID id, char* 
         break;
     }
     case kBxStreamData_Image:
-        D_004A5B80->RemoveTexture(id.m_Index);
+        GrMan->RemoveTexture(id.m_Index);
         break;
     case kBxStreamData_LightPage:
-        D_004A5B80->RemoveTexture(id.m_Index + Unknown10);
+        GrMan->RemoveTexture(id.m_Index + Unknown10);
         break;
     case kBxStreamData_Instance: {
         tInstanceRecord* instance = reinterpret_cast<tInstanceRecord*>(data);

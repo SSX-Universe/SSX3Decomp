@@ -16,7 +16,7 @@ extern "C" void* func_002C2940(void* block, const char* name, int size, int temp
         return 0;
     }
     MUTEX_lock(&cMemMan::m_mutex);
-    block = func_00319BD8(block, size);
+    block = resizeBlock(block, size);
     MUTEX_unlock(&cMemMan::m_mutex);
     return block;
 }

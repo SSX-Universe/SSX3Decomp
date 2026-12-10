@@ -42,7 +42,7 @@ void cSSXAudio::func_0029ED90(int restart)
         return;
     }
     if (restart) {
-        static_cast<cSpeechSys*>(this)->func_002B0DA0();
+        static_cast<cSpeechSys*>(this)->SPEECH_Deinit();
     }
     int* streamHandle = &Unknown5728;
     if (*streamHandle) {
@@ -59,8 +59,8 @@ void cSSXAudio::func_0029ED90(int restart)
     }
     Unknown572C = mode;
     if (restart) {
-        static_cast<cSpeechSys*>(this)->func_002B0CE0();
-        static_cast<cSpeechSys*>(this)->func_002B0E60(0, 0, (int)D_004A3568, (int)GetCurrAppliedVolumePtr(keVolumeControl_Character, 0), 1, -1);
+        static_cast<cSpeechSys*>(this)->SPEECH_Init();
+        static_cast<cSpeechSys*>(this)->SPEECH_CreateChannel(0, 0, (int)D_004A3568, (int)GetCurrAppliedVolumePtr(keVolumeControl_Character, 0), 1, -1);
     }
 }
 #endif

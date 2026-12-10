@@ -30,7 +30,7 @@ INCLUDE_ASM("object/skybox", render__7cSkyBox);
 void cSkyBox::render()
 {
     if (D_004A452C == 0) {
-        cGraphicsMan* graphics = D_004A5B80;
+        cGraphicsMan* graphics = GrMan;
         if (m_pInstanceSky) {
             t4Matrix transform;
             transform = t4Matrix::Identity;

@@ -66,7 +66,7 @@ void cFEStateOnlineMainMenu::onWidgetEvent(cUIThing* widget, unsigned int event)
     case 5: {
         switch (widget->mMiscData) {
         case 1: {
-            D_004A4E88 = 1;
+            gNetChallengePending = 1;
             cFEStateNetQuickPlayPopup* popup =
                 new ("cFEStateNetQuickPlayPopup", 0, 0) cFEStateNetQuickPlayPopup(mpEngine, this);
             popup->miMiscData = 0x82E;
@@ -2054,7 +2054,7 @@ INCLUDE_ASM("fe/festatenetmainmenu", func_001C4D28__13cFEStateStats);
 #ifdef SKIP_ASM
 void cFEStateStats::func_001C4D28()
 {
-    cUISoundInterface* sound = &D_004A5A58;
+    cUISoundInterface* sound = &gUISoundNull;
     cUISoundInterface* engineSound = getEngine()->mpSound;
     if (engineSound) {
         sound = engineSound;
@@ -2087,7 +2087,7 @@ INCLUDE_ASM("fe/festatenetmainmenu", func_001C4E40__13cFEStateStats);
 #ifdef SKIP_ASM
 void cFEStateStats::func_001C4E40()
 {
-    cUISoundInterface* sound = &D_004A5A58;
+    cUISoundInterface* sound = &gUISoundNull;
     cUISoundInterface* engineSound = getEngine()->mpSound;
     if (engineSound) {
         sound = engineSound;

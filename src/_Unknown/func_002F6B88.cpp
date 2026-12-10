@@ -11,10 +11,10 @@ INCLUDE_ASM("_Unknown/func_002F6B88", func_002F6B88__Fii);
 static tAnimID kAnimIDInvalid(-1, -1);
 
 // The anger effect's colours by aggression level (4 or more, 3, 2, below).
-tARGB D_004D5B30(1.0f, 1.0f, 0.0f, 0.0f);
-tARGB D_004D5B40(1.0f, 1.0f, 0.5f, 0.0f);
-tARGB D_004D5B50(1.0f, 1.0f, 1.0f, 0.0f);
-tARGB D_004D5B60(1.0f, 1.0f, 1.0f, 1.0f);
+tARGB gAngerColour1(1.0f, 1.0f, 0.0f, 0.0f);
+tARGB gAngerColour2(1.0f, 1.0f, 0.5f, 0.0f);
+tARGB gAngerColour3(1.0f, 1.0f, 1.0f, 0.0f);
+tARGB gAngerColour4(1.0f, 1.0f, 1.0f, 1.0f);
 
 #include "worldpainter/worldpainterquery.h"
 #include "ui/uivector.h"

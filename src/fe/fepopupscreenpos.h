@@ -41,7 +41,7 @@ public:
 #include "ui/uiinput.h"
 #include "ui/uisound.h"
 
-extern cUISoundInterface D_004A5A58; // the silent default sound interface
+extern cUISoundInterface gUISoundNull; // the silent default sound interface
 
 inline cFEPopupScreenPos::~cFEPopupScreenPos()
 {
@@ -81,7 +81,7 @@ inline bool cFEPopupScreenPos::onLoseTransition()
 // The engine's sound interface, or the silent default when it has none.
 static inline cUISoundInterface* getSoundOrDefault(cUIEngine* engine)
 {
-    cUISoundInterface* silent = &D_004A5A58;
+    cUISoundInterface* silent = &gUISoundNull;
     return engine->mpSound ? engine->mpSound : silent;
 }
 

@@ -4,8 +4,8 @@
 
 INCLUDE_ASM("_Unknown/func_002AE100", func_002AE100);
 #ifdef SKIP_ASM
-extern int D_004A3798;
-extern SNDSERVERCLIENT D_004A379C;
+extern int gpSndUpdateHook;
+extern SNDSERVERCLIENT gSndServerClient;
 
 extern "C" void func_002AE020();
 
@@ -13,11 +13,11 @@ extern "C" void func_002AE020();
 // the sound server's C code.
 extern "C" void func_002AE100()
 {
-    if (D_004A3798) {
-        SNDSYS_remove100hzclient(D_004A379C);
+    if (gpSndUpdateHook) {
+        SNDSYS_remove100hzclient(gSndServerClient);
         SYNCTASK_del((void*)func_002AE020);
-        D_004A3798 = 0;
-        D_004A379C = 0;
+        gpSndUpdateHook = 0;
+        gSndServerClient = 0;
     }
 }
 #endif

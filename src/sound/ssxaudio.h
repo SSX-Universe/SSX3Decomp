@@ -89,10 +89,10 @@ enum eUpdateState {
 };
 
 // Unnamed (sound/musicsys, sound/speechsys); see docs/unnamed_symbols.md.
-void func_002B3A98(void* music);
+void MUSIC_Resume(void* music); // descriptive name
 // Called with &cSSXAudio::Unknown118 and a song; see docs/unnamed_symbols.md.
-void func_002B4978(void* music, int song);
-void func_002B11B0(void* speech, int index);
+void MUSIC_PlayPreview(void* music, int song); // descriptive name
+void SPEECH_Purge(void* speech, int index); // descriptive name
 // A rider's speech identity bit (sound/ssxSpeech).
 int func_0029F330(cRider* rider);
 // Passed to cSSXAudio::func_002A4660 after each race (unnamed).
@@ -128,7 +128,7 @@ struct tAudioMix {
 };
 
 // The mix preset file's name, "data/config/mix.inf" (unnamed).
-extern const char* D_004A3560;
+extern const char* kpAudioMixFilename;
 
 class tInstanceRecord;
 

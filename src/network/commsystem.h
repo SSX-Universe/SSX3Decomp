@@ -26,7 +26,7 @@ public:
     const char* getSignature(); // not static: LobbyMan::onchatmsg calls it on mCommSystem
     // Lists the network settings saved on a device into D_00536790 (mNumNetConn of them) and returns true; the
     // debug menu passes "mc0:" (unnamed).
-    bool func_00255F20(const char* name);
+    bool queryNetConn(const char* name); // descriptive name
     int getNetConnError() const { return mNetConnError; }
     void netConnConnect(int netConn);
     void netConnDisconnect();

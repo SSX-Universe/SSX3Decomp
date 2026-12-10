@@ -27,11 +27,11 @@ public:
     virtual bool isLoadDone();
     virtual void prepause();
     virtual void postpause();
-    virtual void halt();
+    virtual void halt(); // descriptive name
     virtual void signalHalt();
     void checkHalt(bool signal);
     static cExecutionMan* getTheExecutionMan();
-    void func_00317478(void (*callback)(void* data), void* data);
+    void halt(void (*callback)(void* data), void* data); // descriptive name
     // Runs cAppMan's timer function (PSP name).
     void timerFunction();
 
@@ -92,7 +92,7 @@ public:
     void postpause() { ExecutionMan->postpause(); }
     // The application manager (small data, PSP name).
     static cAppMan* TheAppMan;
-    void func_00317308(void (*callback)(void* data), void* data);
+    void halt(void (*callback)(void* data), void* data); // descriptive name
     int getTick() { return Tick; }
     int getTimerHz() { return TimerHz; }
     bool isLoading() { return LoadingModule != 0; }

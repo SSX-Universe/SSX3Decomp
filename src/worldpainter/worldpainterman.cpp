@@ -70,11 +70,11 @@ void cWorldPainterMan::update()
 }
 #endif
 
-INCLUDE_ASM("worldpainter/worldpainterman", func_002BB318__16cWorldPainterManUiRC9cBXString);
+INCLUDE_ASM("worldpainter/worldpainterman", loadSection__16cWorldPainterManUiRC9cBXString);
 #ifdef SKIP_ASM
-void cWorldPainterMan::func_002BB318(unsigned int section, const cBXString& name)
+void cWorldPainterMan::loadSection(unsigned int section, const cBXString& name)
 {
-    m_pCache[section].func_002BB4D8(name);
+    m_pCache[section].load(name);
 }
 #endif
 
@@ -132,10 +132,10 @@ void cWorldPainterSection::update()
 }
 #endif
 
-INCLUDE_ASM("worldpainter/worldpainterman", func_002BB4D8__20cWorldPainterSectionRC9cBXString);
+INCLUDE_ASM("worldpainter/worldpainterman", load__20cWorldPainterSectionRC9cBXString);
 #ifdef SKIP_ASM
 // Starts loading the section's data from its own file.
-void cWorldPainterSection::func_002BB4D8(const cBXString& name)
+void cWorldPainterSection::load(const cBXString& name)
 {
     m_iStreamed = 0;
     m_iAsyncHandle = ASYNCFILE_load("|" + name + ".swp", 0);
@@ -231,7 +231,7 @@ void cWorldPainterMan::render()
                 if (layer) {
                     cQuadTree* tree = layer->m_pQuadTree;
                     if (tree) {
-                        cGraphicsMan* graphics = D_004A5B80;
+                        cGraphicsMan* graphics = GrMan;
                         graphics->PushDrawState();
                         graphics->SetDefaultDrawState();
                         tBxVertex verts[5];
@@ -277,7 +277,7 @@ void cWorldPainterMan::render(cQuadTree* tree, const tQuadTreeNode* node, tBxVer
         render(tree, &tree->m_nodes[node->getSubNode(2)], verts, bottom, right);
         render(tree, &tree->m_nodes[node->getSubNode(3)], verts, mid, hi);
     } else {
-        cGraphicsMan* graphics = D_004A5B80;
+        cGraphicsMan* graphics = GrMan;
         t4Vector pos = SSXApp->getGame()->getAI()->getPlayer(0)->getPosition();
         verts[0].p = t4Vector(lo.x, lo.y, pos.z, 1.0f);
         verts[1].p = t4Vector(hi.x, lo.y, pos.z, 1.0f);

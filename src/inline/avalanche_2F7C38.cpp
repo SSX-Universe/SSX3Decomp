@@ -75,6 +75,6 @@ INCLUDE_ASM("inline/avalanche_2F7C38", Seed__10cAvalanche);
 
 INCLUDE_ASM("inline/avalanche_2F7C38", unresolve__10cAvalanche);
 
-INCLUDE_ASM("inline/avalanche_2F7C38", isFileDataDeleteable__10cAvalanche);
+INCLUDE_ASM("inline/avalanche_2F7C38", fileDataDeleteable__10cAvalanche);
 
 INCLUDE_ASM("inline/avalanche_2F7C38", isBadCookie__10cAvalanche);

@@ -10,7 +10,7 @@ cMidiSys::cMidiSys(int maxBanks, eSOUNDDEF_MODE mode)
 {
     SNDmidiinit();
     Unknown10 = new ("MIDIBANKS", 0, 0) char[0x20];
-    D_004A3744 = this;
+    gpMidiSys = this;
 }
 #endif
 
@@ -19,18 +19,18 @@ INCLUDE_ASM("sound/midisys", _$_8cMidiSys);
 cMidiSys::~cMidiSys()
 {
     delete[] Unknown10;
-    D_004A3744 = 0;
+    gpMidiSys = 0;
     SNDmidirestore();
 }
 #endif
 
 INCLUDE_RODATA("sound/midisys", D_00483148);
 
-INCLUDE_ASM("sound/midisys", func_002A8450__9cCrowdSysiPc);
+INCLUDE_ASM("sound/midisys", MIDI_Open__9cCrowdSysiPc);
 #ifdef SKIP_ASM
 // Opens a level of play options for a MIDI sound and records its bank and data in that level's 8-byte MIDIBANKS
 // entry (cMidiSys::Unknown10: the bank, then the data).
-void cCrowdSys::func_002A8450(int bank, char* data)
+void cCrowdSys::MIDI_Open(int bank, char* data)
 {
     OPTS_Open();
     *reinterpret_cast<int*>(Unknown10 + mInst * 8) = bank;
@@ -38,9 +38,9 @@ void cCrowdSys::func_002A8450(int bank, char* data)
 }
 #endif
 
-INCLUDE_ASM("sound/midisys", func_002A86B8__9cCrowdSys);
+INCLUDE_ASM("sound/midisys", MIDI_Play__9cCrowdSys);
 #ifdef SKIP_ASM
-// The current level's 8-byte MIDIBANKS entry (cMidiSys::Unknown10, filled by func_002A8450): the bank, then the data.
+// The current level's 8-byte MIDIBANKS entry (cMidiSys::Unknown10, filled by MIDI_Open): the bank, then the data.
 static inline int& midiBank(cCrowdSys* sys, int inst)
 {
     return *reinterpret_cast<int*>(sys->Unknown10 + inst * 8);
@@ -54,7 +54,7 @@ static inline char*& midiData(cCrowdSys* sys, int inst)
 // func_): scales its volume, starts it when its bank is loaded and it has no radius, gives it a MIDI monitor, posts
 // its echoes (func_002A8B28) and closes the level. Returns the sound handle, or -1.
 // 96.53%, see docs/problematic_functions.md.
-int cCrowdSys::func_002A86B8()
+int cCrowdSys::MIDI_Play()
 {
     int baseVol = OPTS_GetVol();
     if (OPTS_GetPos()) {

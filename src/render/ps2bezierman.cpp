@@ -10,18 +10,18 @@
 #include "render/bxps2tex.h"
 #include "render/bxps2ds.h"
 
-extern int D_00504840[];
-extern int D_005048A0[];
-extern int D_00504900[];
-extern int D_00504960[];
-int* kBezierVUProgramsByLevel[4] = {D_00504840, D_005048A0, D_00504900, D_00504960};
+extern int kBezierVUProgramsLevel0[];
+extern int kBezierVUProgramsLevel1[];
+extern int kBezierVUProgramsLevel2[];
+extern int kBezierVUProgramsLevel3[];
+int* kBezierVUProgramsByLevel[4] = {kBezierVUProgramsLevel0, kBezierVUProgramsLevel1, kBezierVUProgramsLevel2, kBezierVUProgramsLevel3};
 
 INCLUDE_ASM("render/ps2bezierman", Init__13cPS2BezierMan);
 #ifdef SKIP_ASM
-// Texture coordinates for the 6x6 and 8x8 patch grids, in the block after the base matrix D_005049C0 (the 6x6 table
+// Texture coordinates for the 6x6 and 8x8 patch grids, in the block after the base matrix gPatchBaseMatrix (the 6x6 table
 // has room for eight columns; see docs/unnamed_symbols.md).
 struct tUnknownBezierUvTables {
-    /* 0x00 */ char Unknown00[0x40]; // D_005049C0, the base matrix
+    /* 0x00 */ char Unknown00[0x40]; // gPatchBaseMatrix, the base matrix
     /* 0x40 */ t2Vector Grid6[8][6];
     /* 0x1C0 */ t2Vector Grid8[8][8];
 };
@@ -46,12 +46,12 @@ void cPS2BezierMan::Init()
     func_0038D638();
     for (int i = 0; i < 6; i++) {
         for (int j = 0; j < 6; j++) {
-            reinterpret_cast<tUnknownBezierUvTables*>(&D_005049C0)->Grid6[j][i] = t2Vector(j * 0.2f, i * 0.2f);
+            reinterpret_cast<tUnknownBezierUvTables*>(&gPatchBaseMatrix)->Grid6[j][i] = t2Vector(j * 0.2f, i * 0.2f);
         }
     }
     for (int i = 0; i < 8; i++) {
         for (int j = 0; j < 8; j++) {
-            reinterpret_cast<tUnknownBezierUvTables*>(&D_005049C0)->Grid8[j][i] =
+            reinterpret_cast<tUnknownBezierUvTables*>(&gPatchBaseMatrix)->Grid8[j][i] =
                 t2Vector(j * (1.0f / 7.0f), i * (1.0f / 7.0f));
         }
     }
@@ -204,14 +204,14 @@ static inline tUnknownDeferEntry* DrawPatches_find(cPS2DeferManager* deferMan, c
 
 void cPS2BezierMan::DrawPatches()
 {
-    cPS2GraphicsMan* graphics = static_cast<cPS2GraphicsMan*>(D_004A5B80);
+    cPS2GraphicsMan* graphics = static_cast<cPS2GraphicsMan*>(GrMan);
     unsigned long*& packet = graphics->VifPtr;
     Unknown5364 = 0;
     graphics->SetTextureClamp(0);
     graphics->m_pCurrentDrawState->Unknown0[0] |= 0x30;
     cPS2DeferManager* deferMan = graphics->mpDeferMan;
     if (graphics->Unknown6B90 == 0) {
-        graphics->UpdateViewMatrices();
+        graphics->ComputeNetMatrix();
     }
     int unknown = deferMan->Unknown69CC0;
     t4Matrix view = graphics->GetView();
@@ -220,8 +220,8 @@ void cPS2BezierMan::DrawPatches()
     camera.transposeInverse();
     t4Vector position = camera.getOffset();
 
-    float angleA = DrawPatches_wrap(position.y * D_004A4440);
-    float angleB = DrawPatches_wrap(position.x * D_004A4440);
+    float angleA = DrawPatches_wrap(position.y * kBezierDepthBias);
+    float angleB = DrawPatches_wrap(position.x * kBezierDepthBias);
     float sinA, cosA, sinB, cosB;
     EA::Math::fSinCos(angleA, sinA, cosA);
     EA::Math::fSinCos(angleB, sinB, cosB);
@@ -229,7 +229,7 @@ void cPS2BezierMan::DrawPatches()
         t4Matrix a(1.0f, 0.0f, 0.0f, 0.0f, 0.0f, sinA, -cosA, 0.0f, 0.0f, cosA, sinA, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f);
         t4Matrix b(sinB, 0.0f, cosB, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, -cosB, 0.0f, sinB, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f);
         t4Matrix rotation = b * a;
-        Unknown360 = rotation * D_005049C0;
+        Unknown360 = rotation * gPatchBaseMatrix;
     }
 
     float spinX = DrawPatches_wrap(position.y * cDetailSystem::m_SpinScale);
@@ -373,7 +373,7 @@ INCLUDE_ASM("render/ps2bezierman", drawWireGrid__FPC8t3VectorPC8t2Vectori);
 // texture coordinates from uvs and a flat grey colour.
 void drawWireGrid(const t3Vector* points, const t2Vector* uvs, int n)
 {
-    cGraphicsMan* graphics = D_004A5B80;
+    cGraphicsMan* graphics = GrMan;
     tUnknownMenuVertex verts[64];
     for (int row = 0; row < n; row++) {
         for (int i = 0; i < n; i++) {
@@ -496,7 +496,7 @@ INCLUDE_ASM("render/ps2bezierman", GetProjTexMask__13cPS2BezierManP12tPatchRecor
 #ifdef SKIP_ASM
 unsigned int cPS2BezierMan::GetProjTexMask(tPatchRecord* patch)
 {
-    return static_cast<cPS2GraphicsMan*>(D_004A5B80)
+    return static_cast<cPS2GraphicsMan*>(GrMan)
         ->CheckProjectiveTexturesHits(t4Vector(patch->m_fvMin, 1.0f), t4Vector(patch->m_fvMax, 1.0f));
 }
 #endif
@@ -532,7 +532,7 @@ void cPS2BezierMan::func_0038CA70(int level, int index, const tUnknownPatchEntry
     tPatchRecord* patch = static_cast<tPatchRecord*>(loadScratchpad(entry->Patch, 0x1B0, 2));
     tUnknownVifCacheEntry* vif = &VifCache[level][index];
     int n = level * 2 + 4;
-    cPS2GraphicsMan* graphics = static_cast<cPS2GraphicsMan*>(D_004A5B80);
+    cPS2GraphicsMan* graphics = static_cast<cPS2GraphicsMan*>(GrMan);
     bool reflection = (patch->m_iFlags & 0x600000) && n;
     if (reflection) {
         if (cRenderToggles::m_DisablePatchReflection != 0) {
@@ -614,7 +614,7 @@ void cPS2BezierMan::func_0038CE20(int index, const tUnknownPatchEntry* entry, co
     tUnknownBezierCacheEntry* cacheEntry = &mCache.Unknown018[2][index];
     tPatchRecord* patch = static_cast<tPatchRecord*>(loadScratchpad(entry->Patch, 0x1B0, 2));
     tUnknownVifCacheEntry* vif = &VifCache[2][index];
-    cPS2GraphicsMan* graphics = static_cast<cPS2GraphicsMan*>(D_004A5B80);
+    cPS2GraphicsMan* graphics = static_cast<cPS2GraphicsMan*>(GrMan);
     bool reflection = (patch->m_iFlags & 0x600000) != 0;
     if (reflection) {
         if (cRenderToggles::m_DisablePatchReflection != 0) {
@@ -662,17 +662,17 @@ void cPS2BezierMan::func_0038CE20(int index, const tUnknownPatchEntry* entry, co
     p[3] = 0;
     int extra = entry->Flag;
     p[4] = 0;
-    p[5] = (unsigned long)(D_00504960[(extra + 2) * 2] | 0x14000000) << 32; // VIF MSCAL
+    p[5] = (unsigned long)(kBezierVUProgramsLevel3[(extra + 2) * 2] | 0x14000000) << 32; // VIF MSCAL
     p += 6;
     unsigned long* end = reinterpret_cast<unsigned long*>(reinterpret_cast<unsigned int>(p) & 0x0FFFFFFF);
     packet = end;
     queueDeferPacket(graphics, start, end, 0);
     packet += 2;
     if (reflection) {
-        DrawSpecularPass(cacheEntry, patch, 2, D_00504960, entry, packet);
+        DrawSpecularPass(cacheEntry, patch, 2, kBezierVUProgramsLevel3, entry, packet);
     }
     if (shadows) {
-        DrawProjTexPasses(2, D_00504960, entry, shadowMask, packet);
+        DrawProjTexPasses(2, kBezierVUProgramsLevel3, entry, shadowMask, packet);
     }
 }
 #endif
@@ -685,7 +685,7 @@ void cPS2BezierMan::DrawSpecularPass(const tUnknownBezierCacheEntry* cacheEntry,
                                   const int* programs, const tUnknownPatchEntry* entry,
                                   unsigned long*& packet)
 {
-    cPS2GraphicsMan* graphics = static_cast<cPS2GraphicsMan*>(D_004A5B80);
+    cPS2GraphicsMan* graphics = static_cast<cPS2GraphicsMan*>(GrMan);
     graphics->PushDrawState();
     int index = cacheEntry->Unknown8;
     t3Vector* normals;
@@ -750,7 +750,7 @@ INCLUDE_ASM("render/ps2bezierman", DrawProjTexPasses__13cPS2BezierManiPCiPC18tUn
 void cPS2BezierMan::DrawProjTexPasses(int type, const int* programs, const tUnknownPatchEntry* entry,
                                   int mask, unsigned long*& packet)
 {
-    cPS2GraphicsMan* graphics = static_cast<cPS2GraphicsMan*>(D_004A5B80);
+    cPS2GraphicsMan* graphics = static_cast<cPS2GraphicsMan*>(GrMan);
     int extra = entry->Flag;
     for (unsigned int i = 0; i < (unsigned int)graphics->NumProjTextures; i++) {
         if ((mask >> i) & 1) {
@@ -823,7 +823,7 @@ void cPS2BezierMan::DrawSparkles(const tPatchRecord* patch, const tUnknownPatchE
                                   unsigned long*& packet)
 {
     if (patch->m_iFlags & 0x800000) {
-        cPS2GraphicsMan* graphics = static_cast<cPS2GraphicsMan*>(D_004A5B80);
+        cPS2GraphicsMan* graphics = static_cast<cPS2GraphicsMan*>(GrMan);
         t3Vector diagonal = patch->m_fvMin - patch->m_fvMax;
         int count = (int)(diagonal * diagonal * (cDetailSystem::m_PS2SparkleCount * 3.3333333e-7f) *
                           graphics->m_SnowSparkleDensity[eRSCamera0]);
@@ -833,7 +833,7 @@ void cPS2BezierMan::DrawSparkles(const tPatchRecord* patch, const tUnknownPatchE
         if (count > 0) {
             unsigned long* start = packet;
             unsigned long* q = reinterpret_cast<unsigned long*>(
-                D_004A4474->GetBuffer(reinterpret_cast<char*>(start), -1, 0));
+                SPRMan->GetBuffer(reinterpret_cast<char*>(start), -1, 0));
             q[0] = 0x10000018;
             q[1] = 0;
             q[2] = 0;
@@ -847,7 +847,7 @@ void cPS2BezierMan::DrawSparkles(const tPatchRecord* patch, const tUnknownPatchE
             q[1] = 0x1100000000000000;
             q += 2;
             unsigned long* end =
-                reinterpret_cast<unsigned long*>(D_004A4474->FlushTo(reinterpret_cast<char*>(q), 4));
+                reinterpret_cast<unsigned long*>(SPRMan->FlushTo(reinterpret_cast<char*>(q), 4));
             packet = end;
             queueDeferPacket(graphics, start, end, 0);
             packet += 2;
@@ -861,7 +861,7 @@ INCLUDE_ASM("render/ps2bezierman", func_0038D968__13cPS2BezierManRPUl);
 void cPS2BezierMan::func_0038D968(unsigned long*& packet)
 {
     if (cRenderToggles::m_DisableSparkles == 0) {
-        cPS2GraphicsMan* graphics = static_cast<cPS2GraphicsMan*>(D_004A5B80);
+        cPS2GraphicsMan* graphics = static_cast<cPS2GraphicsMan*>(GrMan);
         graphics->PushDrawState();
         graphics->SetTexture(graphics->getEffectTexMap(graphics->m_SnowSparkleTextureId[eRSCamera0]), 0);
         graphics->SetBlendMode(0x15);
@@ -869,7 +869,7 @@ void cPS2BezierMan::func_0038D968(unsigned long*& packet)
         graphics->SetPixelTest(1, 3, 0x5C);
         graphics->SetDepthMask(1);
         if (graphics->Unknown6B90 == 0) {
-            graphics->UpdateViewMatrices();
+            graphics->ComputeNetMatrix();
         }
         graphics->m_pCurrentDrawState->Unknown0[0] = (graphics->m_pCurrentDrawState->Unknown0[0] & ~0x3C0) | 0x100;
         graphics->m_pCurrentDrawState->UnknownC &= 0xC0000000;

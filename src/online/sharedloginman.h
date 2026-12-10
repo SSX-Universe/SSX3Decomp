@@ -11,8 +11,8 @@ struct cSharedLoginMan;
 class cPS2MemCard;
 
 extern cSharedLoginMan* SharedLoginMan; // the object createSharedLoginMan allocates
-extern int D_004A33D4; // the state the callbacks below leave for the manager
-extern cPS2MemCard* D_004A33D8; // the memory card the functions below drive
+extern int gLoginMemCardRequest; // the state the callbacks below leave for the manager
+extern cPS2MemCard* gpLoginMemCard; // the memory card the functions below drive
 extern int D_004A33DC; // its device
 extern int D_004A33E4;
 extern char D_004A33E8[]; // a sprintf format that joins two strings
@@ -24,9 +24,9 @@ struct tUnknownLoginConfig {
     /* 0x0 */ const struct tUnknownLoginCallbacks* Unknown0;
     /* 0x4 */ int Unknown4;
 };
-extern tUnknownLoginConfig D_004A5B48;
-extern char D_00536760[]; // the request's work buffer; also the first of two 0x11-byte strings
-extern char D_00536771[];
+extern tUnknownLoginConfig gSharedLoginConfig;
+extern char gLoginWorkBuffer[]; // the request's work buffer; also the first of two 0x11-byte strings
+extern char gLoginWorkString2[];
 
 // The 8-byte object createSharedLoginMan allocates. Named from its allocation tag "cSharedLoginMan"; the instance's name
 // is from the July 17 prototype's assert "!SharedLoginMan" (online/sharedloginman.cpp). Its states have no confirmed meanings.

@@ -15,7 +15,7 @@ extern char D_004613E8[]; // "|map_peakB"
 extern char D_004613F8[]; // "|map_peakC"
 const char* gMap_1PeakFilenames[] = { D_004613D8, D_004613E8, D_004613F8 };
 
-const char* D_004A19F0 = D_004613F8 + 0x10;
+const char* gMap_3PeakFilename = D_004613F8 + 0x10;
 #ifndef SKIP_ASM
 // This unit's .sdata string literals, for its functions linked from asm.
 char D_004A19F8[] = "%s%s";
@@ -78,7 +78,7 @@ INCLUDE_ASM("fe/feasyncfile", Load3PeakPic__15cFEAsyncManagerib);
 // Asks for the picture of the three peaks.
 void cFEAsyncManager::Load3PeakPic(int fileNum, bool isAsync)
 {
-    sprintf(fileList[fileNum].fileName, "%s%s", D_004A19F0, ".ssh");
+    sprintf(fileList[fileNum].fileName, "%s%s", gMap_3PeakFilename, ".ssh");
     fileList[fileNum].useAsync = isAsync;
     SetFileStatus(fileNum, 1);
 }

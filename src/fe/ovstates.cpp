@@ -22,7 +22,7 @@
 #include "ui/uistatestack.h"
 #include "ui/uiinput.h"
 #include "ui/uisound.h"
-#include "ui/uipair.h" // D_004A5A58, the silent default sound interface
+#include "ui/uipair.h" // gUISoundNull, the silent default sound interface
 #include "input/input.h"
 #include "replay/replay.h"
 #include "main/game.h"
@@ -56,17 +56,17 @@
 extern const char* kOverlayOptionLabelNames[];
 // Declared with 2 entries although up to 5 may be indexed (only [0] is read in retail): an object of 8 bytes or
 // less is small data, which gives retail's gp-relative access. The real size isn't known.
-extern int D_004A2860[2];
+extern int kSimpleOverlayOptions[2];
 
-// The text func_0020A1A8 returns, and a flag the pause menu clears (unnamed globals).
-extern char D_004C6848[];
+// The text formatTime returns, and a flag the pause menu clears (unnamed globals).
+extern char gTimeString[];
 // Cleared before overlay 0x17 is shown (unnamed global).
 extern int D_004A2708;
 
-INCLUDE_ASM("fe/ovstates", func_0020A1A8__Fi);
+INCLUDE_ASM("fe/ovstates", formatTime__Fi);
 #ifdef SKIP_ASM
 // A time in seconds as text: minutes and seconds, punctuated for the language option.
-char* func_0020A1A8(int time)
+char* formatTime(int time)
 {
     cBEOptionInterface* option = static_cast<cBEOptionInterface*>(cBE::getBE()->getInterface(kInt_Option));
     int minutes = time / 60;
@@ -74,14 +74,14 @@ char* func_0020A1A8(int time)
     switch (option->getOptions().iLanguage) {
     case 0:
     case 2:
-        sprintf(D_004C6848, "%02.0f:%02.0f", static_cast<float>(minutes), static_cast<float>(seconds));
+        sprintf(gTimeString, "%02.0f:%02.0f", static_cast<float>(minutes), static_cast<float>(seconds));
         break;
     case 1:
     case 3:
-        sprintf(D_004C6848, "%02.0f\x27%02.0f\"", static_cast<float>(minutes), static_cast<float>(seconds));
+        sprintf(gTimeString, "%02.0f\x27%02.0f\"", static_cast<float>(minutes), static_cast<float>(seconds));
         break;
     }
-    return D_004C6848;
+    return gTimeString;
 }
 #endif
 
@@ -871,7 +871,7 @@ void cOVTemplate_Simple::onCreateScreen()
         cUIThing* option = mpScreen->getObjectByHashName(GetHashValue32(name));
         if (option) {
             if (i <= 0) {
-                int id = D_004A2860[i];
+                int id = kSimpleOverlayOptions[i];
                 static_cast<cUIText*>(option)->setUnicodeStringByID(GetHashValue32(kOverlayOptionLabelNames[id]));
                 option->mMiscData = id;
             } else {
@@ -1248,7 +1248,7 @@ INCLUDE_ASM("fe/ovstates", onInputBegin__15cOVState_REPLAYP8cUIInput);
 // (hidden) save entry. Returns true when handled here, false while the menu is open, else the replay's input.
 bool cOVState_REPLAY::onInputBegin(cUIInput* input)
 {
-    cUISoundInterface* sound = &D_004A5A58;
+    cUISoundInterface* sound = &gUISoundNull;
     cUISoundInterface* engineSound = getEngine()->mpSound;
     if (engineSound) {
         sound = engineSound;

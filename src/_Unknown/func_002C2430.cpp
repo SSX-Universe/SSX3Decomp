@@ -1,7 +1,7 @@
 #include "common.h"
 
 extern unsigned char D_00445998[]; // the full-width punctuation, from trail byte 0x40 (so index = trail - 0x40)
-extern unsigned char D_004A3890[6]; // {first trail byte, ASCII of it} per range: digits, upper case, lower case
+extern unsigned char kSjisTrailRanges[6]; // {first trail byte, ASCII of it} per range: digits, upper case, lower case
 
 INCLUDE_ASM("_Unknown/func_002C2430", func_002C2430__Fi);
 #ifdef SKIP_ASM
@@ -16,7 +16,7 @@ unsigned char func_002C2430(int character)
     unsigned int code = character;
     unsigned int trail = (code >> 8) & 0xFF;
     int i = 0;
-    unsigned char* ascii = &D_004A3890[1];
+    unsigned char* ascii = &kSjisTrailRanges[1];
     code &= 0xFF;
     if (code == 0x81) {
         return D_00445998[trail - 0x40];
@@ -31,7 +31,7 @@ unsigned char func_002C2430(int character)
         } else {
             i = 0;
         }
-        return ascii[i * 2] + (trail - D_004A3890[i * 2]);
+        return ascii[i * 2] + (trail - kSjisTrailRanges[i * 2]);
     }
     return 0;
 }

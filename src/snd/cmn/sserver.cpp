@@ -137,7 +137,7 @@ INCLUDE_ASM("snd/cmn/sserver", SNDSYS_entercritical);
 #ifdef SKIP_ASM
 void SNDSYS_entercritical()
 {
-    D_0044C46C();
+    gMutexLockFn();
     sndgs.incritical++;
 }
 #endif
@@ -147,6 +147,6 @@ INCLUDE_ASM("snd/cmn/sserver", SNDSYS_leavecritical);
 void SNDSYS_leavecritical()
 {
     sndgs.incritical--;
-    D_0044C470();
+    gMutexUnlockFn();
 }
 #endif

@@ -17,7 +17,7 @@ const char* gLocaleFilenames[20] = {
     D_00460300, D_00460318, D_00460330, D_00460348, D_00460360,
     D_00460378, D_00460390, D_004603A8, D_004603C0, D_004603D8,
 };
-char D_00441188[20] = { 0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3 };
+char kLocaleFileLanguages[20] = { 0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3 };
 
 INCLUDE_ASM("fe/felocale", __9cFELocale);
 #ifdef SKIP_ASM
@@ -51,14 +51,14 @@ INCLUDE_ASM("fe/felocale", addFile__9cFELocalec);
 #ifdef SKIP_ASM
 // The string table paths and their language numbers, by file number (the real names aren't known).
 extern const char* gLocaleFilenames[];
-extern char D_00441188[];
+extern char kLocaleFileLanguages[];
 
 // Loads a string table if it isn't loaded yet.
 void cFELocale::addFile(char file)
 {
     if (file >= 0 && !mpLocaleFile[file]) {
         mpLocaleFile[file] = new ("LocaleFile", 0, 0) cLocaleFile;
-        mpLocaleFile[file]->InitLocale(gLocaleFilenames[file], D_00441188[file]);
+        mpLocaleFile[file]->InitLocale(gLocaleFilenames[file], kLocaleFileLanguages[file]);
     }
 }
 #endif

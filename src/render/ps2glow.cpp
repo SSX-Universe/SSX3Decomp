@@ -7,12 +7,12 @@
 #include "visualfx/lightglow.h"
 
 // The inputs func_0036A428 last built each view's table from; it returns early when none has changed.
-extern int D_004A41A8[2];   // 1 once the view's table has been built
-extern int D_004A5A28[2];   // near index
-extern int D_004A5A30[2];   // far index
-extern int D_004A5A38[2];   // fog colour (red, green, blue bytes)
-extern int D_004A5A40[2];   // exponent
-extern float D_004A5A48[2]; // density
+extern int gGlowFogTableBuilt[2];   // 1 once the view's table has been built
+extern int gGlowNearIndex[2];   // near index
+extern int gGlowFarIndex[2];   // far index
+extern int gGlowFogColour[2];   // fog colour (red, green, blue bytes)
+extern int gGlowFogExponent[2];   // exponent
+extern float gGlowFogDensity[2]; // density
 
 // exp(x) as its Taylor series up to x^7. No PSP counterpart; retail evaluates the fog falloff this way
 // (bulletin 388).
@@ -44,17 +44,17 @@ void cPS2GraphicsMan::func_0036A428(char* table, int index)
     int colour = static_cast<int>(state->Colour.R * 255.0f) | static_cast<int>(state->Colour.G * 255.0f) << 8 |
                  static_cast<int>(state->Colour.B * 255.0f) << 16;
     float scale = 1.0f / range;
-    if (D_004A41A8[index] != 0 && nearIndex == D_004A5A28[index] && farIndex == D_004A5A30[index] &&
-        colour == D_004A5A38[index] && state->Exponent == D_004A5A40[index] && state->Density == D_004A5A48[index]) {
+    if (gGlowFogTableBuilt[index] != 0 && nearIndex == gGlowNearIndex[index] && farIndex == gGlowFarIndex[index] &&
+        colour == gGlowFogColour[index] && state->Exponent == gGlowFogExponent[index] && state->Density == gGlowFogDensity[index]) {
         return;
     }
-    D_004A41A8[index] = 1;
-    D_004A5A28[index] = nearIndex;
-    D_004A5A30[index] = farIndex;
-    D_004A5A38[index] = colour;
-    D_004A5A40[index] = state->Exponent;
-    D_004A5A48[index] = state->Density;
-    tUnknownScratchpadRing* ring = D_004A4474;
+    gGlowFogTableBuilt[index] = 1;
+    gGlowNearIndex[index] = nearIndex;
+    gGlowFarIndex[index] = farIndex;
+    gGlowFogColour[index] = colour;
+    gGlowFogExponent[index] = state->Exponent;
+    gGlowFogDensity[index] = state->Density;
+    tUnknownScratchpadRing* ring = SPRMan;
     int* clut = reinterpret_cast<int*>(ring->GetBuffer(table, 0x400, 0));
     int i;
     switch (state->Exponent) {
@@ -137,7 +137,7 @@ void cPS2GraphicsMan::func_0036ABA0(int index)
 
 INCLUDE_ASM("render/ps2glow", func_0036AC00__15cPS2GraphicsManiPPUlPPc);
 #ifdef SKIP_ASM
-extern char D_00507B80[]; // the depth fog tables, 1KB per view
+extern char gDepthFogTables[]; // the depth fog tables, 1KB per view
 
 // Ported from DevvyDont's queueDepthFogPass.
 void cPS2GraphicsMan::func_0036AC00(int index, unsigned long** chain, char** upload)
@@ -152,9 +152,9 @@ void cPS2GraphicsMan::func_0036AC00(int index, unsigned long** chain, char** upl
     if (state->Density == 0.0f && state->Exponent != 0) {
         return;
     }
-    char* table = D_00507B80 + (index << 10);
+    char* table = gDepthFogTables + (index << 10);
     func_0036A428(table, index);
-    tUnknownScratchpadRing* ring = D_004A4474;
+    tUnknownScratchpadRing* ring = SPRMan;
     char* packet = ring->GetBuffer(*upload, -1, 0);
     int block = mpTexMan->mTexMem.func_00366CE0(0x400, 0x7FFFFFFF, 0, 0, true);
     tUnknownTexBlock* record = &mpTexMan->mTexMem.mBlocks[block];
@@ -414,7 +414,7 @@ void cPS2GraphicsMan::func_0036B9D8(int texBase, int texWidth, int u, int v, int
     int vStart = (v << 4) + 8 + offset;
     int vEnd = ((v + vHeight) << 4) + 8 - offset;
     int cols = width / 32;
-    tUnknownScratchpadRing* ring = D_004A4474;
+    tUnknownScratchpadRing* ring = SPRMan;
     int zBase = Unknown5A80;
     int xEnd = width << 4;
     int x0;
@@ -567,7 +567,7 @@ void cPS2GraphicsMan::func_0036C188(int frameAddr, int width, int height, int gr
 {
     int cols = width / 32;
     int step = (width / cols) << 4;
-    tUnknownScratchpadRing* ring = D_004A4474;
+    tUnknownScratchpadRing* ring = SPRMan;
     unsigned long* packet = reinterpret_cast<unsigned long*>(ring->GetBuffer(*upload, -1, 0));
     int frameWidth = width / 64;
     if (frameWidth <= 0) {
@@ -615,7 +615,7 @@ void cPS2GraphicsMan::func_0036C398(int texBase, int texWidth, int texHeight, in
 {
     int cols = width / 32;
     int step = (texWidth / cols) << 4;
-    tUnknownScratchpadRing* ring = D_004A4474;
+    tUnknownScratchpadRing* ring = SPRMan;
     int zPage = Unknown5A80;
     unsigned long* packet = reinterpret_cast<unsigned long*>(ring->GetBuffer(*upload, -1, 0));
     packet[0] = (cols * 4 + 13) | 0x10000000;

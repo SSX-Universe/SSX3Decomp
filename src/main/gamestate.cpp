@@ -708,7 +708,7 @@ void cGFTrackStartState::preloadUpdate()
             if (location == 14) {
                 ScriptEngine->AddToNISListByVideoCategory(keNISList_AuxTransition, 29, 3);
                 cAudioInterface::bxAudio()->func_0028CD48();
-                cAudioInterface::bxAudio()->GetMusicSys()->func_002B3A70();
+                cAudioInterface::bxAudio()->GetMusicSys()->MUSIC_Pause();
                 ScriptEngine->AddToNISListByScriptCategory(keNISList_AuxTransition, keSSXScriptCategory_wcentryfirsttimearrive,
                                                           3, false, -1, -1, -1);
                 ScriptEngine->AddToNISListByScriptCategory(keNISList_AuxTransition, keSSXScriptCategory_wcentryfirsttimeunload,
@@ -885,7 +885,7 @@ void cGFTrackStartState::gainFocus(int startupFlag)
     } else if (mPlayFirstTimeBCVideo) {
         ScriptEngine->PlayNISList(keNISList_AuxTransition, true, false);
     }
-    func_002B3A98(cAudioInterface::bxAudio()->GetMusicSys());
+    MUSIC_Resume(cAudioInterface::bxAudio()->GetMusicSys());
     cAudioInterface::bxAudio()->func_002A4B68();
 }
 #endif

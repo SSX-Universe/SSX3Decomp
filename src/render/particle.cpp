@@ -448,7 +448,7 @@ INCLUDE_ASM("render/particle", render__14cStaticEmitter);
 // Draws the emitter with its own draw state unless its bounding box is entirely outside the view.
 void cStaticEmitter::render()
 {
-    cGraphicsMan* graphics = D_004A5B80;
+    cGraphicsMan* graphics = GrMan;
     if (graphics->ClipBoundBox(BoundBox.MinPoint, BoundBox.MaxPoint, graphics->GetNetMatrix()) == 1) {
         return;
     }
@@ -461,7 +461,7 @@ void cStaticEmitter::render()
     graphics->SetDepthMask(1);
     graphics->SetPixelTest(0, 0, 0x14);
     graphics->SetBlendMode(blendMode);
-    graphics->SetTexture(D_004A5B80->getEffectTexMap(TextureId + static_cast<int>(mCurrentFlipTexture)), 0);
+    graphics->SetTexture(GrMan->getEffectTexMap(TextureId + static_cast<int>(mCurrentFlipTexture)), 0);
     graphics->RenderParticleEmitter(Emitter);
     graphics->PopDrawState();
 }
@@ -702,7 +702,7 @@ INCLUDE_ASM("render/particle", render__15cDynamicEmitter12eGMDrawLayer);
 void cDynamicEmitter::render(eGMDrawLayer layer)
 {
     if (m_enabled && m_enabledCount) {
-        cGraphicsMan* graphics = D_004A5B80;
+        cGraphicsMan* graphics = GrMan;
         int textureId = graphics->getEffectTexMap(TextureId + static_cast<int>(mCurrentFlipTexture));
         if (textureId >= 0) {
             // sDrawState::blendMode and setDrawLayer written out, as in cDynamicColourEmitter::render.
@@ -777,7 +777,7 @@ INCLUDE_ASM("render/particle", render__21cDynamicColourEmitter12eGMDrawLayer);
 void cDynamicColourEmitter::render(eGMDrawLayer layer)
 {
     if (m_enabled && m_enabledCount) {
-        cGraphicsMan* graphics = D_004A5B80;
+        cGraphicsMan* graphics = GrMan;
         int textureId = graphics->getEffectTexMap(TextureId + static_cast<int>(mCurrentFlipTexture));
         if (textureId >= 0) {
             // sDrawState::blendMode and setDrawLayer written out: through the inline methods retail's load order

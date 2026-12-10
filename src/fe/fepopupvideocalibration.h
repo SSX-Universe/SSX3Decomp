@@ -36,7 +36,7 @@ public:
 #include "ui/uiinput.h"
 #include "ui/uisound.h"
 extern const char* D_004A1540[2]; // "brightps2", ...
-extern cUISoundInterface D_004A5A58; // the silent default sound interface
+extern cUISoundInterface gUISoundNull; // the silent default sound interface
 
 inline cFEPopupVideoCalibration::~cFEPopupVideoCalibration()
 {
@@ -95,7 +95,7 @@ inline bool cFEPopupVideoCalibration::onInputBegin(cUIInput* input)
             setPendingDelete(true);
             setMode(cUIState::kLOSEFOCUS);
         }
-        cUISoundInterface* sound = &D_004A5A58;
+        cUISoundInterface* sound = &gUISoundNull;
         cUISoundInterface* engineSound = getEngine()->mpSound;
         if (engineSound)
             sound = engineSound;

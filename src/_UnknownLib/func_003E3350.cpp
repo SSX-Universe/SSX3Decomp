@@ -13,11 +13,11 @@ int FILEDEV_readreq(int fd, void* data, int offset, int size)
     if (device == 1) {
         return func_003E4648(handle, data, offset, size);
     } else {
-        D_00519C20.Unknown00 = 1;
-        D_00519C20.fd = handle;
-        D_00519C20.data = data;
-        D_00519C20.offset = offset;
-        D_00519C20.size = size;
+        gReadRequest.Unknown00 = 1;
+        gReadRequest.fd = handle;
+        gReadRequest.data = data;
+        gReadRequest.offset = offset;
+        gReadRequest.size = size;
         return 1;
     }
 }

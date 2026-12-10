@@ -125,8 +125,8 @@ public:
             mAttrState.mHasPopup--;
         }
     }
-    unsigned char getPopupCount() const { return mAttrState.mHasPopup; }
-    void setPopupCount(unsigned char count) { mAttrState.mHasPopup = count; }
+    unsigned char numPopup() const { return mAttrState.mHasPopup; }
+    void setHasPopup(unsigned char count) { mAttrState.mHasPopup = count; }
     void setPopFloor(bool popFloor) { mAttrState.mPopFloor = popFloor; }
     bool isEnabled() const { return mAttrState.mEnabled; }
     bool isExplicit() const { return mAttrState.mExplicit; }

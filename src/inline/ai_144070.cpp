@@ -31,7 +31,7 @@ INCLUDE_ASM("inline/ai_144070", setComputerRidersActive__3cAIb);
 
 INCLUDE_ASM("inline/ai_144070", setComputerActorsActive__3cAIb);
 
-INCLUDE_ASM("inline/ai_144070", areComputerActorsActive__3cAI);
+INCLUDE_ASM("inline/ai_144070", getComputerActorsActive__3cAI);
 
 INCLUDE_ASM("inline/ai_144070", getAITick__3cAI);
 

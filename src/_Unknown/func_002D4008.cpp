@@ -6,6 +6,6 @@ INCLUDE_ASM("_Unknown/func_002D4008", compareItems__FPCvT0);
 // cMenu::sortItems' qsort comparator: compares the two items with the function sortItems was given.
 int compareItems(const void* a, const void* b)
 {
-    return D_004A54BC(*static_cast<cMenuItem* const*>(a), *static_cast<cMenuItem* const*>(b));
+    return gpMenuSortCompare(*static_cast<cMenuItem* const*>(a), *static_cast<cMenuItem* const*>(b));
 }
 #endif

@@ -33,7 +33,7 @@ cFXLoader::cFXLoader(bool particlesOnly)
             break;
         }
     }
-    cGraphicsMan* graphicsMan = D_004A5B80;
+    cGraphicsMan* graphicsMan = GrMan;
     for (int effect = 0; effect < 81; effect++) {
         shape = 0;
         for (int i = 0; i < numFiles; i++) {
@@ -44,7 +44,7 @@ cFXLoader::cFXLoader(bool particlesOnly)
         }
         textureId = -1;
         if (shape) {
-            textureId = D_004A5B80->AddTexture(shape, gFXShape[effect].Name, gFXShape[effect].LockType, true, -1);
+            textureId = GrMan->AddTexture(shape, gFXShape[effect].Name, gFXShape[effect].LockType, true, -1);
         }
         graphicsMan->setEffectTexMap(effect, textureId);
     }
@@ -62,7 +62,7 @@ INCLUDE_ASM("visualfx/fxloader", _$_9cFXLoader);
 // Removes the effect textures that were loaded.
 cFXLoader::~cFXLoader()
 {
-    cGraphicsMan* graphicsMan = D_004A5B80;
+    cGraphicsMan* graphicsMan = GrMan;
     for (int i = 0; i < 81; i++) {
         if (graphicsMan->getEffectTexMap(i) != -1) {
             graphicsMan->RemoveTexture(graphicsMan->getEffectTexMap(i));

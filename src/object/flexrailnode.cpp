@@ -120,7 +120,7 @@ static float sFlexRailBasis[8][4];
 // then the per-segment loops are empty.
 void cFlexRailNode::render()
 {
-    cGraphicsMan* graphics = D_004A5B80;
+    cGraphicsMan* graphics = GrMan;
     if (graphics->ClipBoundBox(BoundBox.MinPoint, BoundBox.MaxPoint, graphics->GetNetMatrix()) == 1) {
         return;
     }

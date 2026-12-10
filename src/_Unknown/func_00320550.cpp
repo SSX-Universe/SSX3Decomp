@@ -19,7 +19,7 @@ struct tUnknownBlockManRecord {
     tUnknownBlockManRecord() { func_00316A00(Unknown00); }
     int Unknown00[6];
 };
-tUnknownBlockManRecord D_004FF000;
+tUnknownBlockManRecord gBlockManRecord;
 
 cRandom BXrandom;
 cRandom AIrandom;
@@ -35,9 +35,9 @@ tRGB D_004FF0A8(0.0f, 0.0f, 0.0f);
 tRGB D_004FF0B8(1.0f, 1.0f, 1.0f);
 tRGB D_004FF0C8(0.25f, 0.25f, 0.25f);
 
-// The IOP loader object; D_004A3E94 points at it.
-extern tUnknownIopLoader D_004A5958;
-tUnknownIopLoader* D_004A3E94 = &D_004A5958;
+// The IOP loader object; gpIopLoader points at it.
+extern tUnknownIopLoader gIopLoader;
+tUnknownIopLoader* gpIopLoader = &gIopLoader;
 
 const t2Vector t2Vector::Zero(0.0f, 0.0f);
 t2Vector D_004A5968(1.0f, 0.0f); // the 2D X axis

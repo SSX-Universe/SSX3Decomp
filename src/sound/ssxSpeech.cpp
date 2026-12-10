@@ -25,7 +25,7 @@
 #include <stdio.h>
 
 // How close a camera must be for the rider speech events (small data; unnamed).
-extern float D_004A36D8;
+extern float gSpeechRepeatDelay;
 
 // A cSSXAudio method as a monitor callback (the retail member pointers have a delta of 0).
 #define SPEECH_CALLBACK(method) \
@@ -335,23 +335,23 @@ void cSSXAudio::func_0029FCC8(cRider* rider)
             return;
         }
         cSpeechSys* speech = GetSpeechSys();
-        if (speech->func_002B0E28(0)) {
+        if (speech->SPEECH_IsReady(0)) {
             int speaker = func_0029F330(rider);
-            if (CameraInRange(rider->getPosition(), D_004A36D8) >= 0) {
+            if (CameraInRange(rider->getPosition(), gSpeechRepeatDelay) >= 0) {
                 cBENewRaceInterface* newRace =
                     static_cast<cBENewRaceInterface*>(cAudioInterface::getBE()->getInterface(kInt_Newrace));
                 int track = func_002A1E20(newRace->getLocation()->locationID);
                 if (track == 1) {
-                    if (speech->func_002B1458(0, 0x2084, reinterpret_cast<int>(rider), rider->getIdentity(), 0.0f, 0, false)) {
-                        D_004A482C(SPCH_MakeEventSpec(1, 0, 0x2084), 2, speaker, 3);
+                    if (speech->SPEECH_AddEntry(0, 0x2084, reinterpret_cast<int>(rider), rider->getIdentity(), 0.0f, 0, false)) {
+                        gSPCH_AddEvent(SPCH_MakeEventSpec(1, 0, 0x2084), 2, speaker, 3);
                     }
                 } else if (track == 2) {
-                    if (speech->func_002B1458(0, 0x2083, reinterpret_cast<int>(rider), rider->getIdentity(), 0.0f, 0, false)) {
-                        D_004A482C(SPCH_MakeEventSpec(1, 0, 0x2083), 2, speaker, 3);
+                    if (speech->SPEECH_AddEntry(0, 0x2083, reinterpret_cast<int>(rider), rider->getIdentity(), 0.0f, 0, false)) {
+                        gSPCH_AddEvent(SPCH_MakeEventSpec(1, 0, 0x2083), 2, speaker, 3);
                     }
                 } else {
-                    if (speech->func_002B1458(0, 0x2091, reinterpret_cast<int>(rider), rider->getIdentity(), 0.0f, 0, false)) {
-                        D_004A482C(SPCH_MakeEventSpec(1, 0, 0x2091), 2, speaker, 3);
+                    if (speech->SPEECH_AddEntry(0, 0x2091, reinterpret_cast<int>(rider), rider->getIdentity(), 0.0f, 0, false)) {
+                        gSPCH_AddEvent(SPCH_MakeEventSpec(1, 0, 0x2091), 2, speaker, 3);
                     }
                 }
             }
@@ -377,25 +377,25 @@ void cSSXAudio::func_0029FF80(cRider* rider, int flag)
             return;
         }
         int speaker = func_0029F330(rider);
-        if (CameraInRange(rider->getPosition(), D_004A36D8) >= 0) {
+        if (CameraInRange(rider->getPosition(), gSpeechRepeatDelay) >= 0) {
             if (flag) {
                 cBENewRaceInterface* newRace =
                     static_cast<cBENewRaceInterface*>(cAudioInterface::getBE()->getInterface(kInt_Newrace));
                 int track = func_002A1E20(newRace->getLocation()->locationID);
                 if (track == 1) {
-                    if (GetSpeechSys()->func_002B1458(0, 0x2090, reinterpret_cast<int>(rider), rider->getIdentity(), 0.0f, 0,
+                    if (GetSpeechSys()->SPEECH_AddEntry(0, 0x2090, reinterpret_cast<int>(rider), rider->getIdentity(), 0.0f, 0,
                                                      false)) {
-                        D_004A482C(SPCH_MakeEventSpec(1, 0, 0x2090), 1, speaker);
+                        gSPCH_AddEvent(SPCH_MakeEventSpec(1, 0, 0x2090), 1, speaker);
                     }
                 } else if (track == 2) {
-                    if (GetSpeechSys()->func_002B1458(0, 0x209B, reinterpret_cast<int>(rider), rider->getIdentity(), 0.0f, 0,
+                    if (GetSpeechSys()->SPEECH_AddEntry(0, 0x209B, reinterpret_cast<int>(rider), rider->getIdentity(), 0.0f, 0,
                                                      false)) {
-                        D_004A482C(SPCH_MakeEventSpec(1, 0, 0x209B), 1, speaker);
+                        gSPCH_AddEvent(SPCH_MakeEventSpec(1, 0, 0x209B), 1, speaker);
                     }
                 } else {
-                    if (GetSpeechSys()->func_002B1458(0, 0x209D, reinterpret_cast<int>(rider), rider->getIdentity(), 0.0f, 0,
+                    if (GetSpeechSys()->SPEECH_AddEntry(0, 0x209D, reinterpret_cast<int>(rider), rider->getIdentity(), 0.0f, 0,
                                                      false)) {
-                        D_004A482C(SPCH_MakeEventSpec(1, 0, 0x209D), 1, speaker);
+                        gSPCH_AddEvent(SPCH_MakeEventSpec(1, 0, 0x209D), 1, speaker);
                     }
                 }
             } else {
@@ -403,19 +403,19 @@ void cSSXAudio::func_0029FF80(cRider* rider, int flag)
                     static_cast<cBENewRaceInterface*>(cAudioInterface::getBE()->getInterface(kInt_Newrace));
                 int track = func_002A1E20(newRace->getLocation()->locationID);
                 if (track == 1) {
-                    if (GetSpeechSys()->func_002B1458(0, 0x2082, reinterpret_cast<int>(rider), rider->getIdentity(), 0.0f, 0,
+                    if (GetSpeechSys()->SPEECH_AddEntry(0, 0x2082, reinterpret_cast<int>(rider), rider->getIdentity(), 0.0f, 0,
                                                      false)) {
-                        D_004A482C(SPCH_MakeEventSpec(1, 0, 0x2082), 1, speaker);
+                        gSPCH_AddEvent(SPCH_MakeEventSpec(1, 0, 0x2082), 1, speaker);
                     }
                 } else if (track == 2) {
-                    if (GetSpeechSys()->func_002B1458(0, 0x209A, reinterpret_cast<int>(rider), rider->getIdentity(), 0.0f, 0,
+                    if (GetSpeechSys()->SPEECH_AddEntry(0, 0x209A, reinterpret_cast<int>(rider), rider->getIdentity(), 0.0f, 0,
                                                      false)) {
-                        D_004A482C(SPCH_MakeEventSpec(1, 0, 0x209A), 1, speaker);
+                        gSPCH_AddEvent(SPCH_MakeEventSpec(1, 0, 0x209A), 1, speaker);
                     }
                 } else {
-                    if (GetSpeechSys()->func_002B1458(0, 0x209C, reinterpret_cast<int>(rider), rider->getIdentity(), 0.0f, 0,
+                    if (GetSpeechSys()->SPEECH_AddEntry(0, 0x209C, reinterpret_cast<int>(rider), rider->getIdentity(), 0.0f, 0,
                                                      false)) {
-                        D_004A482C(SPCH_MakeEventSpec(1, 0, 0x209C), 1, speaker);
+                        gSPCH_AddEvent(SPCH_MakeEventSpec(1, 0, 0x209C), 1, speaker);
                     }
                 }
             }
@@ -440,27 +440,27 @@ void cSSXAudio::func_002A02D8(cRider* rider)
         if (other && GetFocusRider(-1) != rider) {
             return;
         }
-        if (GetSpeechSys()->func_002B0E28(0)) {
+        if (GetSpeechSys()->SPEECH_IsReady(0)) {
             int speaker = func_0029F330(rider);
             int kind = (func_002A3F90() || func_002A4040()) ? 1 : 3;
-            if (CameraInRange(rider->getPosition(), D_004A36D8) >= 0) {
+            if (CameraInRange(rider->getPosition(), gSpeechRepeatDelay) >= 0) {
                 cBENewRaceInterface* newRace =
                     static_cast<cBENewRaceInterface*>(cAudioInterface::getBE()->getInterface(kInt_Newrace));
                 int track = func_002A1E20(newRace->getLocation()->locationID);
                 if (track == 1) {
-                    if (GetSpeechSys()->func_002B1458(0, 0x2088, reinterpret_cast<int>(rider), rider->getIdentity(), 0.0f,
+                    if (GetSpeechSys()->SPEECH_AddEntry(0, 0x2088, reinterpret_cast<int>(rider), rider->getIdentity(), 0.0f,
                                               0, false)) {
-                        D_004A482C(SPCH_MakeEventSpec(1, 0, 0x2088), 2, speaker, kind);
+                        gSPCH_AddEvent(SPCH_MakeEventSpec(1, 0, 0x2088), 2, speaker, kind);
                     }
                 } else if (track == 2) {
-                    if (GetSpeechSys()->func_002B1458(0, 0x20A0, reinterpret_cast<int>(rider), rider->getIdentity(), 0.0f,
+                    if (GetSpeechSys()->SPEECH_AddEntry(0, 0x20A0, reinterpret_cast<int>(rider), rider->getIdentity(), 0.0f,
                                               0, false)) {
-                        D_004A482C(SPCH_MakeEventSpec(1, 0, 0x20A0), 2, speaker, kind);
+                        gSPCH_AddEvent(SPCH_MakeEventSpec(1, 0, 0x20A0), 2, speaker, kind);
                     }
                 } else {
-                    if (GetSpeechSys()->func_002B1458(0, 0x20A1, reinterpret_cast<int>(rider), rider->getIdentity(), 0.0f,
+                    if (GetSpeechSys()->SPEECH_AddEntry(0, 0x20A1, reinterpret_cast<int>(rider), rider->getIdentity(), 0.0f,
                                               0, false)) {
-                        D_004A482C(SPCH_MakeEventSpec(1, 0, 0x20A1), 2, speaker, kind);
+                        gSPCH_AddEvent(SPCH_MakeEventSpec(1, 0, 0x20A1), 2, speaker, kind);
                     }
                 }
             }
@@ -506,12 +506,12 @@ void cSSXAudio::func_002A0560(cRider* rider, cRider* other)
             return;
         }
         cSpeechSys* speech = GetSpeechSys();
-        if (speech->func_002B0E28(0)) {
-            int view = CameraInRange(rider->getPosition(), D_004A36D8);
+        if (speech->SPEECH_IsReady(0)) {
+            int view = CameraInRange(rider->getPosition(), gSpeechRepeatDelay);
             if (view < 0) {
                 return;
             }
-            if (view != CameraInRange(other->getPosition(), D_004A36D8)) {
+            if (view != CameraInRange(other->getPosition(), gSpeechRepeatDelay)) {
                 return;
             }
             float sine;
@@ -530,23 +530,23 @@ void cSSXAudio::func_002A0560(cRider* rider, cRider* other)
                 }
                 int type = func_002A1820(rider, other);
                 if (type == 2) {
-                    if (speech->func_002B1458(0, 0x2081, reinterpret_cast<int>(rider), rider->getIdentity(), 0.0f, 0,
+                    if (speech->SPEECH_AddEntry(0, 0x2081, reinterpret_cast<int>(rider), rider->getIdentity(), 0.0f, 0,
                                              false)) {
-                        D_004A482C(SPCH_MakeEventSpec(1, 0, 0x2081), 2, speaker, level);
+                        gSPCH_AddEvent(SPCH_MakeEventSpec(1, 0, 0x2081), 2, speaker, level);
                     }
-                    if (speech->func_002B1458(0, 0x207F, reinterpret_cast<int>(other), other->getIdentity(), 0.0f, 0,
+                    if (speech->SPEECH_AddEntry(0, 0x207F, reinterpret_cast<int>(other), other->getIdentity(), 0.0f, 0,
                                              false)) {
-                        D_004A482C(SPCH_MakeEventSpec(1, 0, 0x207F), 2, listener, level);
+                        gSPCH_AddEvent(SPCH_MakeEventSpec(1, 0, 0x207F), 2, listener, level);
                     }
                 } else if (type == 0 || type == 1) {
-                    if (speech->func_002B1458(0, 0x2080, reinterpret_cast<int>(rider), rider->getIdentity(), 0.0f, 0,
+                    if (speech->SPEECH_AddEntry(0, 0x2080, reinterpret_cast<int>(rider), rider->getIdentity(), 0.0f, 0,
                                              false)) {
                         name |= 0x1000;
-                        D_004A482C(SPCH_MakeEventSpec(1, 0, 0x2080), 3, speaker, level, name);
+                        gSPCH_AddEvent(SPCH_MakeEventSpec(1, 0, 0x2080), 3, speaker, level, name);
                     }
-                    if (speech->func_002B1458(0, 0x207D, reinterpret_cast<int>(other), other->getIdentity(), 0.0f, 0,
+                    if (speech->SPEECH_AddEntry(0, 0x207D, reinterpret_cast<int>(other), other->getIdentity(), 0.0f, 0,
                                              false)) {
-                        D_004A482C(SPCH_MakeEventSpec(1, 0, 0x207D), 2, listener, level);
+                        gSPCH_AddEvent(SPCH_MakeEventSpec(1, 0, 0x207D), 2, listener, level);
                     }
                 }
             }
@@ -589,9 +589,9 @@ void cSSXAudio::func_002A0A30(cRider* attacker, cRider* victim, int arg3, int kn
         }
         PlayGrunt(victim, 0, 1);
         cSpeechSys* speech = GetSpeechSys();
-        if (speech->func_002B0E28(0)) {
-            bool otherSeen = CameraInRange(victim->getPosition(), D_004A36D8) >= 0;
-            bool riderSeen = CameraInRange(attacker->getPosition(), D_004A36D8) >= 0;
+        if (speech->SPEECH_IsReady(0)) {
+            bool otherSeen = CameraInRange(victim->getPosition(), gSpeechRepeatDelay) >= 0;
+            bool riderSeen = CameraInRange(attacker->getPosition(), gSpeechRepeatDelay) >= 0;
             if (!otherSeen && !riderSeen) {
                 return;
             }
@@ -600,31 +600,31 @@ void cSSXAudio::func_002A0A30(cRider* attacker, cRider* victim, int arg3, int kn
             if (!knockdown && !arg3) {
                 int type = func_002A1820(attacker, victim);
                 if (type == 2) {
-                    if (speech->func_002B1458(0, 0x208F, reinterpret_cast<int>(victim), victim->getIdentity(),
+                    if (speech->SPEECH_AddEntry(0, 0x208F, reinterpret_cast<int>(victim), victim->getIdentity(),
                                               0.0f, 0, false)) {
-                        D_004A482C(SPCH_MakeEventSpec(1, 0, 0x208F), 2, listener, 3);
+                        gSPCH_AddEvent(SPCH_MakeEventSpec(1, 0, 0x208F), 2, listener, 3);
                     }
-                    if (speech->func_002B1458(0, 0x208A, reinterpret_cast<int>(attacker), attacker->getIdentity(),
+                    if (speech->SPEECH_AddEntry(0, 0x208A, reinterpret_cast<int>(attacker), attacker->getIdentity(),
                                               0.0f, 0, false)) {
-                        D_004A482C(SPCH_MakeEventSpec(1, 0, 0x208A), 2, speaker, 3);
+                        gSPCH_AddEvent(SPCH_MakeEventSpec(1, 0, 0x208A), 2, speaker, 3);
                     }
                 } else if (type == 1) {
-                    if (speech->func_002B1458(0, 0x207E, reinterpret_cast<int>(victim), victim->getIdentity(),
+                    if (speech->SPEECH_AddEntry(0, 0x207E, reinterpret_cast<int>(victim), victim->getIdentity(),
                                               0.0f, 0, false)) {
-                        D_004A482C(SPCH_MakeEventSpec(1, 0, 0x207E), 2, listener, 3);
+                        gSPCH_AddEvent(SPCH_MakeEventSpec(1, 0, 0x207E), 2, listener, 3);
                     }
-                    if (speech->func_002B1458(0, 0x208A, reinterpret_cast<int>(attacker), attacker->getIdentity(),
+                    if (speech->SPEECH_AddEntry(0, 0x208A, reinterpret_cast<int>(attacker), attacker->getIdentity(),
                                               0.0f, 0, false)) {
-                        D_004A482C(SPCH_MakeEventSpec(1, 0, 0x208A), 2, speaker, 3);
+                        gSPCH_AddEvent(SPCH_MakeEventSpec(1, 0, 0x208A), 2, speaker, 3);
                     }
                 } else if (type == 0) {
-                    if (speech->func_002B1458(0, 0x2078, reinterpret_cast<int>(victim), victim->getIdentity(),
+                    if (speech->SPEECH_AddEntry(0, 0x2078, reinterpret_cast<int>(victim), victim->getIdentity(),
                                               0.0f, 0, false)) {
-                        D_004A482C(SPCH_MakeEventSpec(1, 0, 0x2078), 2, listener, 3);
+                        gSPCH_AddEvent(SPCH_MakeEventSpec(1, 0, 0x2078), 2, listener, 3);
                     }
-                    if (speech->func_002B1458(0, 0x208E, reinterpret_cast<int>(attacker), attacker->getIdentity(),
+                    if (speech->SPEECH_AddEntry(0, 0x208E, reinterpret_cast<int>(attacker), attacker->getIdentity(),
                                               0.0f, 0, false)) {
-                        D_004A482C(SPCH_MakeEventSpec(1, 0, 0x208E), 2, speaker, 3);
+                        gSPCH_AddEvent(SPCH_MakeEventSpec(1, 0, 0x208E), 2, speaker, 3);
                     }
                 }
             }
@@ -649,14 +649,14 @@ void cSSXAudio::func_002A0E70(cRider* rider, int local)
         if (finished) {
             return;
         }
-        if (GetSpeechSys()->func_002B0E28(0)) {
-            if (CameraInRange(rider->getPosition(), D_004A36D8) >= 0) {
+        if (GetSpeechSys()->SPEECH_IsReady(0)) {
+            if (CameraInRange(rider->getPosition(), gSpeechRepeatDelay) >= 0) {
                 PlayGrunt(rider, 2, 0);
                 if (local && rider->isLocalHuman()) {
                     int speaker = func_0029F330(rider);
-                    if (GetSpeechSys()->func_002B1458(0, 0x2077, reinterpret_cast<int>(rider), rider->getIdentity(),
+                    if (GetSpeechSys()->SPEECH_AddEntry(0, 0x2077, reinterpret_cast<int>(rider), rider->getIdentity(),
                                                      0.0f, 0, false)) {
-                        D_004A482C(SPCH_MakeEventSpec(1, 0, 0x2077), 1, speaker);
+                        gSPCH_AddEvent(SPCH_MakeEventSpec(1, 0, 0x2077), 1, speaker);
                     }
                 }
             }
@@ -670,7 +670,7 @@ INCLUDE_ASM("sound/ssxSpeech", func_002A1028__9cSSXAudioi);
 int cSSXAudio::func_002A1028(int value)
 {
     cSpeechSys* speech = GetSpeechSys();
-    int stream = speech->func_002B1220(0);
+    int stream = speech->SPEECH_GetStreamHandle(0);
     int handle = GetStreamSys()->STREAM_GetCurrActiveSampleHandle(stream);
     if (handle < 0) {
         return 1;
@@ -680,7 +680,7 @@ int cSSXAudio::func_002A1028(int value)
         return 0;
     }
     if ((int)instance->mPtr == value) {
-        func_002B11B0(speech, 0);
+        SPEECH_Purge(speech, 0);
         return 1;
     }
     return 0;
@@ -691,7 +691,7 @@ INCLUDE_ASM("sound/ssxSpeech", func_002A10C0__9cSSXAudioi);
 #ifdef SKIP_ASM
 int cSSXAudio::func_002A10C0(int value)
 {
-    int stream = GetSpeechSys()->func_002B1220(0);
+    int stream = GetSpeechSys()->SPEECH_GetStreamHandle(0);
     int handle = GetStreamSys()->STREAM_GetCurrActiveSampleHandle(stream);
     if (handle < 0) {
         return 0;
@@ -716,12 +716,12 @@ void cSSXAudio::func_002A1138(cRider* rider, cRider* other)
         if (!other) {
             other = cAudioInterface::getAI()->getRider(0);
         }
-        if (CameraInRange(rider->getPosition(), D_004A36D8) >= 0) {
-            if (GetSpeechSys()->func_002B1458(0, 0x20D3, reinterpret_cast<int>(rider), rider->getIdentity(), 0.0f, 0,
+        if (CameraInRange(rider->getPosition(), gSpeechRepeatDelay) >= 0) {
+            if (GetSpeechSys()->SPEECH_AddEntry(0, 0x20D3, reinterpret_cast<int>(rider), rider->getIdentity(), 0.0f, 0,
                                              false)) {
                 int speaker = func_0029F330(rider);
                 int listener = func_002A1D48(other);
-                D_004A482C(SPCH_MakeEventSpec(1, 0, 0x20D3), 3, speaker, listener, 4);
+                gSPCH_AddEvent(SPCH_MakeEventSpec(1, 0, 0x20D3), 3, speaker, listener, 4);
             }
         }
     }
@@ -733,12 +733,12 @@ INCLUDE_ASM("sound/ssxSpeech", func_002A1280__9cSSXAudioP6cRiderT1);
 void cSSXAudio::func_002A1280(cRider* rider, cRider* other)
 {
     if (func_0029F0A0() && !ReplayMode()) {
-        if (CameraInRange(rider->getPosition(), D_004A36D8) >= 0) {
-            if (GetSpeechSys()->func_002B1458(0, 0x20D4, reinterpret_cast<int>(rider), rider->getIdentity(), 0.0f, 0,
+        if (CameraInRange(rider->getPosition(), gSpeechRepeatDelay) >= 0) {
+            if (GetSpeechSys()->SPEECH_AddEntry(0, 0x20D4, reinterpret_cast<int>(rider), rider->getIdentity(), 0.0f, 0,
                                              false)) {
                 int speaker = func_0029F330(rider);
                 int listener = func_002A1D48(other);
-                D_004A482C(SPCH_MakeEventSpec(1, 0, 0x20D4), 2, speaker, listener);
+                gSPCH_AddEvent(SPCH_MakeEventSpec(1, 0, 0x20D4), 2, speaker, listener);
             }
         }
     }
@@ -766,8 +766,8 @@ INCLUDE_ASM("sound/ssxSpeech", func_002A1400__9cSSXAudioP6cRider);
 void cSSXAudio::func_002A1400(cRider* rider)
 {
     if (func_0029F0A0() && !ReplayMode()) {
-        if (CameraInRange(rider->getPosition(), D_004A36D8) >= 0) {
-            if (GetSpeechSys()->func_002B1458(0, 0x20B9, reinterpret_cast<int>(rider), rider->getIdentity(), 0.0f, 0,
+        if (CameraInRange(rider->getPosition(), gSpeechRepeatDelay) >= 0) {
+            if (GetSpeechSys()->SPEECH_AddEntry(0, 0x20B9, reinterpret_cast<int>(rider), rider->getIdentity(), 0.0f, 0,
                                              false)) {
                 int speaker = func_0029F330(rider);
                 int place = func_002A1E68(rider);
@@ -784,7 +784,7 @@ void cSSXAudio::func_002A1400(cRider* rider)
                 } else {
                     kind = 2;
                 }
-                D_004A482C(SPCH_MakeEventSpec(1, 0, 0x20B9), 2, speaker, kind);
+                gSPCH_AddEvent(SPCH_MakeEventSpec(1, 0, 0x20B9), 2, speaker, kind);
             }
         }
     }
@@ -803,12 +803,12 @@ void cSSXAudio::func_002A1560(cRider* rider)
         if (other && GetFocusRider(-1) != rider) {
             return;
         }
-        if (GetSpeechSys()->func_002B0E28(0)) {
-            if (CameraInRange(rider->getPosition(), D_004A36D8) >= 0) {
-                if (GetSpeechSys()->func_002B1458(0, 0x20B8, reinterpret_cast<int>(rider), rider->getIdentity(), 0.0f,
+        if (GetSpeechSys()->SPEECH_IsReady(0)) {
+            if (CameraInRange(rider->getPosition(), gSpeechRepeatDelay) >= 0) {
+                if (GetSpeechSys()->SPEECH_AddEntry(0, 0x20B8, reinterpret_cast<int>(rider), rider->getIdentity(), 0.0f,
                                                  0, false)) {
                     int speaker = func_0029F330(rider);
-                    D_004A482C(SPCH_MakeEventSpec(1, 0, 0x20B8), 1, speaker);
+                    gSPCH_AddEvent(SPCH_MakeEventSpec(1, 0, 0x20B8), 1, speaker);
                 }
             }
         }
@@ -822,12 +822,12 @@ void cSSXAudio::func_002A16B0(int identity)
 {
     if (func_0029F0A0()) {
         cSpeechSys* speech = GetSpeechSys();
-        if (speech->func_002B0E28(0)) {
+        if (speech->SPEECH_IsReady(0)) {
             cBE::getBE()->getInterface(kInt_Newrace);
             if (cBENewRaceInterface::newRace.cGamePath != 0) {
-                if (speech->func_002B1458(0, 0x20BC, 0, identity, 0.0f, 0, true)) {
+                if (speech->SPEECH_AddEntry(0, 0x20BC, 0, identity, 0.0f, 0, true)) {
                     int rider = func_0029F2B0(identity, 0);
-                    D_004A482C(SPCH_MakeEventSpec(1, 0, 0x20BC), 1, rider);
+                    gSPCH_AddEvent(SPCH_MakeEventSpec(1, 0, 0x20BC), 1, rider);
                 }
             }
         }
@@ -841,10 +841,10 @@ void cSSXAudio::func_002A1778(int identity)
 {
     if (func_0029F0A0()) {
         cSpeechSys* speech = GetSpeechSys();
-        if (speech->func_002B0E28(0)) {
-            if (speech->func_002B1458(0, 0x20BD, 0, identity, 0.0f, 0, true)) {
+        if (speech->SPEECH_IsReady(0)) {
+            if (speech->SPEECH_AddEntry(0, 0x20BD, 0, identity, 0.0f, 0, true)) {
                 int rider = func_0029F2B0(identity, 0);
-                D_004A482C(SPCH_MakeEventSpec(1, 0, 0x20BD), 1, rider);
+                gSPCH_AddEvent(SPCH_MakeEventSpec(1, 0, 0x20BD), 1, rider);
             }
         }
     }
@@ -1231,11 +1231,11 @@ INCLUDE_ASM("sound/ssxSpeech", func_002A2018__9cSSXAudio);
 void cSSXAudio::func_002A2018()
 {
     if (func_0029F0D8()) {
-        if (GetSpeechSys()->func_002B1458(0, 0x20C8, 0, 10, 0.0f, 0, false)) {
+        if (GetSpeechSys()->SPEECH_AddEntry(0, 0x20C8, 0, 10, 0.0f, 0, false)) {
             int speaker = func_0029F198();
             int location = static_cast<cBENewRaceInterface*>(cAudioInterface::getBE()->getInterface(kInt_Newrace))->getLocation()->locationID;
             int place = func_002A1E20(location);
-            D_004A482C(SPCH_MakeEventSpec(1, 0, 0x20C8), 2, speaker, place);
+            gSPCH_AddEvent(SPCH_MakeEventSpec(1, 0, 0x20C8), 2, speaker, place);
         }
     }
 }
@@ -1246,11 +1246,11 @@ INCLUDE_ASM("sound/ssxSpeech", func_002A20D0__9cSSXAudio);
 void cSSXAudio::func_002A20D0()
 {
     if (func_0029F0D8()) {
-        if (GetSpeechSys()->func_002B1458(0, 0x20C9, 0, 10, 0.0f, 0, false)) {
+        if (GetSpeechSys()->SPEECH_AddEntry(0, 0x20C9, 0, 10, 0.0f, 0, false)) {
             int speaker = func_0029F198();
             int location = static_cast<cBENewRaceInterface*>(cAudioInterface::getBE()->getInterface(kInt_Newrace))->getLocation()->locationID;
             int place = func_002A1E20(location);
-            D_004A482C(SPCH_MakeEventSpec(1, 0, 0x20C9), 2, speaker, place);
+            gSPCH_AddEvent(SPCH_MakeEventSpec(1, 0, 0x20C9), 2, speaker, place);
         }
     }
 }
@@ -1261,12 +1261,12 @@ INCLUDE_ASM("sound/ssxSpeech", func_002A2188__9cSSXAudio);
 void cSSXAudio::func_002A2188()
 {
     if (func_0029F0D8()) {
-        if (GetSpeechSys()->func_002B1458(0, 0x20CA, 0, 10, 0.0f, 0, false)) {
+        if (GetSpeechSys()->SPEECH_AddEntry(0, 0x20CA, 0, 10, 0.0f, 0, false)) {
             int speaker = func_0029F198();
             int rider = func_002A1D48(cAudioInterface::getAI()->getRider(0));
             int location = static_cast<cBENewRaceInterface*>(cAudioInterface::getBE()->getInterface(kInt_Newrace))->getLocation()->locationID;
             int place = func_002A1E20(location);
-            D_004A482C(SPCH_MakeEventSpec(1, 0, 0x20CA), 3, speaker, rider, place);
+            gSPCH_AddEvent(SPCH_MakeEventSpec(1, 0, 0x20CA), 3, speaker, rider, place);
         }
     }
 }
@@ -1277,11 +1277,11 @@ INCLUDE_ASM("sound/ssxSpeech", func_002A2260__9cSSXAudio);
 void cSSXAudio::func_002A2260()
 {
     if (func_0029F0D8()) {
-        if (GetSpeechSys()->func_002B1458(0, 0x20E7, 0, 10, 0.0f, 0, false)) {
+        if (GetSpeechSys()->SPEECH_AddEntry(0, 0x20E7, 0, 10, 0.0f, 0, false)) {
             int speaker = func_0029F198();
             int location = static_cast<cBENewRaceInterface*>(cAudioInterface::getBE()->getInterface(kInt_Newrace))->getLocation()->locationID;
             int place = func_002A1E20(location);
-            D_004A482C(SPCH_MakeEventSpec(1, 0, 0x20E7), 2, speaker, place);
+            gSPCH_AddEvent(SPCH_MakeEventSpec(1, 0, 0x20E7), 2, speaker, place);
         }
     }
 }
@@ -1292,11 +1292,11 @@ INCLUDE_ASM("sound/ssxSpeech", func_002A2318__9cSSXAudio);
 void cSSXAudio::func_002A2318()
 {
     if (func_0029F0D8()) {
-        if (GetSpeechSys()->func_002B1458(0, 0x20E8, 0, 10, 0.0f, 0, false)) {
+        if (GetSpeechSys()->SPEECH_AddEntry(0, 0x20E8, 0, 10, 0.0f, 0, false)) {
             int speaker = func_0029F198();
             int location = static_cast<cBENewRaceInterface*>(cAudioInterface::getBE()->getInterface(kInt_Newrace))->getLocation()->locationID;
             int place = func_002A1E20(location);
-            D_004A482C(SPCH_MakeEventSpec(1, 0, 0x20E8), 2, speaker, place);
+            gSPCH_AddEvent(SPCH_MakeEventSpec(1, 0, 0x20E8), 2, speaker, place);
         }
     }
 }
@@ -1307,11 +1307,11 @@ INCLUDE_ASM("sound/ssxSpeech", func_002A23D0__9cSSXAudioi);
 void cSSXAudio::func_002A23D0(int location)
 {
     if (func_0029F0D8()) {
-        if (GetSpeechSys()->func_002B1458(0, 0x20E9, 0, 10, 0.0f, 0, false)) {
+        if (GetSpeechSys()->SPEECH_AddEntry(0, 0x20E9, 0, 10, 0.0f, 0, false)) {
             int speaker = func_0029F198();
             int place = location == -1 ? func_002A1E20(static_cast<cBENewRaceInterface*>(cAudioInterface::getBE()->getInterface(kInt_Newrace))->getLocation()->locationID)
                                        : func_002A1E20(location);
-            D_004A482C(SPCH_MakeEventSpec(1, 0, 0x20E9), 2, speaker, place);
+            gSPCH_AddEvent(SPCH_MakeEventSpec(1, 0, 0x20E9), 2, speaker, place);
         }
     }
 }
@@ -1322,10 +1322,10 @@ INCLUDE_ASM("sound/ssxSpeech", func_002A24B0__9cSSXAudioi);
 void cSSXAudio::func_002A24B0(int value)
 {
     if (func_0029F0D8()) {
-        if (GetSpeechSys()->func_002B1458(0, 0x20CC, 0, 10, 0.0f, 0, false)) {
+        if (GetSpeechSys()->SPEECH_AddEntry(0, 0x20CC, 0, 10, 0.0f, 0, false)) {
             int speaker = func_0029F198();
             int place = func_002A1BD8(value, -1);
-            D_004A482C(SPCH_MakeEventSpec(1, 0, 0x20CC), 3, speaker, place, 3);
+            gSPCH_AddEvent(SPCH_MakeEventSpec(1, 0, 0x20CC), 3, speaker, place, 3);
         }
     }
 }
@@ -1336,11 +1336,11 @@ INCLUDE_ASM("sound/ssxSpeech", func_002A2568__9cSSXAudioi);
 void cSSXAudio::func_002A2568(int value)
 {
     if (func_0029F0D8()) {
-        if (GetSpeechSys()->func_002B1458(0, 0x20CC, 0, 10, 0.0f, 0, false)) {
+        if (GetSpeechSys()->SPEECH_AddEntry(0, 0x20CC, 0, 10, 0.0f, 0, false)) {
             int speaker = func_0029F198();
             int location = static_cast<cBENewRaceInterface*>(cAudioInterface::getBE()->getInterface(kInt_Newrace))->getLocation()->locationID;
             int place = func_002A1BD8(location, value);
-            D_004A482C(SPCH_MakeEventSpec(1, 0, 0x20CC), 3, speaker, place, 3);
+            gSPCH_AddEvent(SPCH_MakeEventSpec(1, 0, 0x20CC), 3, speaker, place, 3);
         }
     }
 }
@@ -1351,11 +1351,11 @@ INCLUDE_ASM("sound/ssxSpeech", func_002A2638__9cSSXAudio);
 void cSSXAudio::func_002A2638()
 {
     if (func_0029F0D8()) {
-        if (GetSpeechSys()->func_002B1458(0, 0x20BA, 0, 10, 0.0f, 0, false)) {
+        if (GetSpeechSys()->SPEECH_AddEntry(0, 0x20BA, 0, 10, 0.0f, 0, false)) {
             int speaker = func_0029F198();
             int location = static_cast<cBENewRaceInterface*>(cAudioInterface::getBE()->getInterface(kInt_Newrace))->getLocation()->locationID;
             int place = func_002A1E20(location);
-            D_004A482C(SPCH_MakeEventSpec(1, 0, 0x20BA), 2, speaker, place);
+            gSPCH_AddEvent(SPCH_MakeEventSpec(1, 0, 0x20BA), 2, speaker, place);
         }
     }
 }
@@ -1366,15 +1366,15 @@ INCLUDE_ASM("sound/ssxSpeech", func_002A26F0__9cSSXAudioii);
 void cSSXAudio::func_002A26F0(int arg1, int arg2)
 {
     if (func_0029F0D8()) {
-        func_002B11B0(GetSpeechSys(), 0);
-        if (GetSpeechSys()->func_002B1458(0, 0x20E5, 0, 10, 0.0f, 0, false)) {
+        SPEECH_Purge(GetSpeechSys(), 0);
+        if (GetSpeechSys()->SPEECH_AddEntry(0, 0x20E5, 0, 10, 0.0f, 0, false)) {
             int speaker = func_0029F198();
             int first = arg1 ? 1 : 2;
             if (Unknown5794) {
                 Unknown5794 = 0;
             }
             int second = !arg2 ? 1 : 2;
-            D_004A482C(SPCH_MakeEventSpec(1, 0, 0x20E5), 3, speaker, first, second);
+            gSPCH_AddEvent(SPCH_MakeEventSpec(1, 0, 0x20E5), 3, speaker, first, second);
         }
     }
 }
@@ -1385,9 +1385,9 @@ INCLUDE_ASM("sound/ssxSpeech", func_002A27D8__9cSSXAudio);
 void cSSXAudio::func_002A27D8()
 {
     if (func_0029F0D8()) {
-        if (GetSpeechSys()->func_002B1458(0, 0x20E6, 0, 10, 0.0f, 0, false)) {
+        if (GetSpeechSys()->SPEECH_AddEntry(0, 0x20E6, 0, 10, 0.0f, 0, false)) {
             int speaker = func_0029F198();
-            D_004A482C(SPCH_MakeEventSpec(1, 0, 0x20E6), 1, speaker);
+            gSPCH_AddEvent(SPCH_MakeEventSpec(1, 0, 0x20E6), 1, speaker);
         }
     }
 }
@@ -1398,7 +1398,7 @@ INCLUDE_ASM("sound/ssxSpeech", func_002A2860__9cSSXAudioi);
 void cSSXAudio::func_002A2860(int index)
 {
     if (func_0029F0D8()) {
-        if (GetSpeechSys()->func_002B1458(0, 0x20CF, 0, 10, 0.0f, 0, false)) {
+        if (GetSpeechSys()->SPEECH_AddEntry(0, 0x20CF, 0, 10, 0.0f, 0, false)) {
             int speaker = func_0029F198();
             int lowBit = 0;
             int highBit = 0;
@@ -1410,7 +1410,7 @@ void cSSXAudio::func_002A2860(int index)
                     highBit = 1 << index;
                 }
             }
-            D_004A482C(SPCH_MakeEventSpec(1, 0, 0x20CF), 4, speaker, 3, lowBit, highBit);
+            gSPCH_AddEvent(SPCH_MakeEventSpec(1, 0, 0x20CF), 4, speaker, 3, lowBit, highBit);
         }
     }
 }
@@ -1421,12 +1421,12 @@ INCLUDE_ASM("sound/ssxSpeech", func_002A2938__9cSSXAudio);
 void cSSXAudio::func_002A2938()
 {
     if (func_0029F0D8()) {
-        if (GetSpeechSys()->func_002B1458(0, 0x2102, 0, 10, 0.0f, 0, false)) {
+        if (GetSpeechSys()->SPEECH_AddEntry(0, 0x2102, 0, 10, 0.0f, 0, false)) {
             int speaker = func_0029F198();
             int rider = func_002A1D48(cAudioInterface::getAI()->getRider(0));
             int location = static_cast<cBENewRaceInterface*>(cAudioInterface::getBE()->getInterface(kInt_Newrace))->getLocation()->locationID;
             int place = func_002A1E20(location);
-            D_004A482C(SPCH_MakeEventSpec(1, 0, 0x2102), 3, speaker, rider, place);
+            gSPCH_AddEvent(SPCH_MakeEventSpec(1, 0, 0x2102), 3, speaker, rider, place);
         }
     }
 }
@@ -1437,11 +1437,11 @@ INCLUDE_ASM("sound/ssxSpeech", func_002A2A10__9cSSXAudio);
 void cSSXAudio::func_002A2A10()
 {
     if (func_0029F0D8()) {
-        if (GetSpeechSys()->func_002B1458(0, 0x210B, 0, 10, 0.0f, 0, false)) {
+        if (GetSpeechSys()->SPEECH_AddEntry(0, 0x210B, 0, 10, 0.0f, 0, false)) {
             int speaker = func_0029F198();
             int rival = static_cast<cBENewRaceInterface*>(cAudioInterface::getBE()->getInterface(kInt_Newrace))->getRival();
             int rider = func_002A1DA0(rival, 0);
-            D_004A482C(SPCH_MakeEventSpec(1, 0, 0x210B), 2, speaker, rider);
+            gSPCH_AddEvent(SPCH_MakeEventSpec(1, 0, 0x210B), 2, speaker, rider);
         }
     }
 }
@@ -1452,11 +1452,11 @@ INCLUDE_ASM("sound/ssxSpeech", func_002A2AD0__9cSSXAudio);
 void cSSXAudio::func_002A2AD0()
 {
     if (func_0029F0D8()) {
-        if (GetSpeechSys()->func_002B1458(0, 0x212B, 0, 10, 0.0f, 0, false)) {
+        if (GetSpeechSys()->SPEECH_AddEntry(0, 0x212B, 0, 10, 0.0f, 0, false)) {
             int speaker = func_0029F198();
             int location = static_cast<cBENewRaceInterface*>(cAudioInterface::getBE()->getInterface(kInt_Newrace))->getLocation()->locationID;
             int place = func_002A1E20(location);
-            D_004A482C(SPCH_MakeEventSpec(1, 0, 0x212B), 2, speaker, place);
+            gSPCH_AddEvent(SPCH_MakeEventSpec(1, 0, 0x212B), 2, speaker, place);
         }
     }
 }
@@ -1467,10 +1467,10 @@ INCLUDE_ASM("sound/ssxSpeech", func_002A2B88__9cSSXAudio);
 void cSSXAudio::func_002A2B88()
 {
     if (func_0029F0D8()) {
-        if (GetSpeechSys()->func_002B1458(0, 0x212C, 0, 10, 0.0f, 0, false)) {
+        if (GetSpeechSys()->SPEECH_AddEntry(0, 0x212C, 0, 10, 0.0f, 0, false)) {
             int speaker = func_0029F198();
             int previous = Unknown5780;
-            D_004A482C(SPCH_MakeEventSpec(1, 0, 0x212C), 2, speaker, previous);
+            gSPCH_AddEvent(SPCH_MakeEventSpec(1, 0, 0x212C), 2, speaker, previous);
         }
         Unknown5780 = 1;
     }
@@ -1482,11 +1482,11 @@ INCLUDE_ASM("sound/ssxSpeech", func_002A2C30__9cSSXAudio);
 void cSSXAudio::func_002A2C30()
 {
     if (func_0029F0D8()) {
-        if (GetSpeechSys()->func_002B1458(0, 0x212D, 0, 10, 0.0f, 0, false)) {
+        if (GetSpeechSys()->SPEECH_AddEntry(0, 0x212D, 0, 10, 0.0f, 0, false)) {
             int speaker = func_0029F198();
             int location = static_cast<cBENewRaceInterface*>(cAudioInterface::getBE()->getInterface(kInt_Newrace))->getLocation()->locationID;
             int place = func_002A1BD8(location, -1);
-            D_004A482C(SPCH_MakeEventSpec(1, 0, 0x212D), 2, speaker, place);
+            gSPCH_AddEvent(SPCH_MakeEventSpec(1, 0, 0x212D), 2, speaker, place);
         }
     }
 }
@@ -1497,10 +1497,10 @@ INCLUDE_ASM("sound/ssxSpeech", func_002A2CF0__9cSSXAudioi);
 void cSSXAudio::func_002A2CF0(int value)
 {
     if (func_0029F0D8()) {
-        if (GetSpeechSys()->func_002B1458(0, 0x212E, 0, 10, 0.0f, 0, false)) {
+        if (GetSpeechSys()->SPEECH_AddEntry(0, 0x212E, 0, 10, 0.0f, 0, false)) {
             int speaker = func_0029F198();
             int place = func_002A1BD8(value, -1);
-            D_004A482C(SPCH_MakeEventSpec(1, 0, 0x212E), 2, speaker, place);
+            gSPCH_AddEvent(SPCH_MakeEventSpec(1, 0, 0x212E), 2, speaker, place);
         }
     }
 }
@@ -1511,10 +1511,10 @@ INCLUDE_ASM("sound/ssxSpeech", func_002A2DA0__9cSSXAudioi);
 void cSSXAudio::func_002A2DA0(int value)
 {
     if (func_0029F0D8()) {
-        if (GetSpeechSys()->func_002B1458(0, 0x212F, 0, 10, 0.0f, 0, false)) {
+        if (GetSpeechSys()->SPEECH_AddEntry(0, 0x212F, 0, 10, 0.0f, 0, false)) {
             int speaker = func_0029F198();
             int place = func_002A1BD8(value, -1);
-            D_004A482C(SPCH_MakeEventSpec(1, 0, 0x212F), 2, speaker, place);
+            gSPCH_AddEvent(SPCH_MakeEventSpec(1, 0, 0x212F), 2, speaker, place);
         }
     }
 }
@@ -1602,7 +1602,7 @@ void cSSXAudio::func_002A2E50(int shortList)
         func_002A20D0();
         break;
     }
-    GetSpeechSys()->func_002B1758(0);
+    GetSpeechSys()->SPEECH_Choose(0);
 }
 #endif
 
@@ -1611,9 +1611,9 @@ INCLUDE_ASM("sound/ssxSpeech", func_002A3170__9cSSXAudio);
 void cSSXAudio::func_002A3170()
 {
     func_002A26F0(0, 0);
-    GetSpeechSys()->func_002B1758(0);
+    GetSpeechSys()->SPEECH_Choose(0);
     Unknown5774 = 1;
-    Unknown5778 = GetMusicSys()->func_002B4908();
+    Unknown5778 = GetMusicSys()->MUSIC_GetSongSEDValue();
 }
 #endif
 
@@ -1626,9 +1626,9 @@ void cSSXAudio::func_002A31C0()
             cBE::getBE()->getInterface(kInt_Newrace);
             if (cBENewRaceInterface::newRace.cGamePath == 0) {
                 if (SSXApp->GameModeMan->iHeatNum < 2 && !PlayHistoryExists(0, 0)) {
-                    if (GetSpeechSys()->func_002B1458(0, 0x20C0, 0, 11, 0.0f, 0, false)) {
+                    if (GetSpeechSys()->SPEECH_AddEntry(0, 0x20C0, 0, 11, 0.0f, 0, false)) {
                         int speaker = func_0029F198();
-                        D_004A482C(SPCH_MakeEventSpec(1, 0, 0x20C0), 2, speaker, 1);
+                        gSPCH_AddEvent(SPCH_MakeEventSpec(1, 0, 0x20C0), 2, speaker, 1);
                     }
                 }
             }
@@ -1642,10 +1642,10 @@ INCLUDE_ASM("sound/ssxSpeech", func_002A32B0__9cSSXAudio);
 void cSSXAudio::func_002A32B0()
 {
     if (func_0029F128()) {
-        if (GetSpeechSys()->func_002B1458(0, 0x20C1, 0, 11, 0.0f, 0, false)) {
+        if (GetSpeechSys()->SPEECH_AddEntry(0, 0x20C1, 0, 11, 0.0f, 0, false)) {
             int speaker = func_0029F198();
             int rider = func_002A1D48(cAudioInterface::getAI()->getRider(0));
-            D_004A482C(SPCH_MakeEventSpec(1, 0, 0x20C1), 2, speaker, rider);
+            gSPCH_AddEvent(SPCH_MakeEventSpec(1, 0, 0x20C1), 2, speaker, rider);
         }
     }
 }
@@ -1656,10 +1656,10 @@ INCLUDE_ASM("sound/ssxSpeech", func_002A3358__9cSSXAudio);
 void cSSXAudio::func_002A3358()
 {
     if (func_0029F128()) {
-        if (GetSpeechSys()->func_002B1458(0, 0x20C2, 0, 11, 0.0f, 0, false)) {
+        if (GetSpeechSys()->SPEECH_AddEntry(0, 0x20C2, 0, 11, 0.0f, 0, false)) {
             int speaker = func_0029F198();
             int rider = func_002A1D48(cAudioInterface::getAI()->getRider(0));
-            D_004A482C(SPCH_MakeEventSpec(1, 0, 0x20C2), 2, speaker, rider);
+            gSPCH_AddEvent(SPCH_MakeEventSpec(1, 0, 0x20C2), 2, speaker, rider);
         }
     }
 }
@@ -1670,11 +1670,11 @@ INCLUDE_ASM("sound/ssxSpeech", func_002A3400__9cSSXAudio);
 void cSSXAudio::func_002A3400()
 {
     if (func_0029F128() && !ReplayMode()) {
-        if (GetSpeechSys()->func_002B1458(0, 0x20C3, 0, 11, 0.0f, 0, false)) {
+        if (GetSpeechSys()->SPEECH_AddEntry(0, 0x20C3, 0, 11, 0.0f, 0, false)) {
             int speaker = func_0029F198();
             int location = static_cast<cBENewRaceInterface*>(cAudioInterface::getBE()->getInterface(kInt_Newrace))->getLocation()->locationID;
             int place = func_002A1BD8(location, -1);
-            D_004A482C(SPCH_MakeEventSpec(1, 0, 0x20C3), 2, speaker, place);
+            gSPCH_AddEvent(SPCH_MakeEventSpec(1, 0, 0x20C3), 2, speaker, place);
         }
     }
 }
@@ -1694,7 +1694,7 @@ bool cSSXAudio::func_002A34D0(cRider* rider, bool flag, int viewPort)
     if (func_002A42C8()) {
         return true;
     }
-    if (flag && !GetSpeechSys()->func_002B0E28(0)) {
+    if (flag && !GetSpeechSys()->SPEECH_IsReady(0)) {
         return false;
     }
     bool given = true;
@@ -1711,7 +1711,7 @@ bool cSSXAudio::func_002A34D0(cRider* rider, bool flag, int viewPort)
     if (rider->getCheatIdentity()) {
         return true;
     }
-    if (GetSpeechSys()->func_002B1458(0, 0x20C4, 0, 0xB, 0.0f, 0, false)) {
+    if (GetSpeechSys()->SPEECH_AddEntry(0, 0x20C4, 0, 0xB, 0.0f, 0, false)) {
         int speaker = func_0029F198();
         int identity = func_002A1D48(rider);
         int place;
@@ -1742,7 +1742,7 @@ bool cSSXAudio::func_002A34D0(cRider* rider, bool flag, int viewPort)
                 break;
             }
         }
-        D_004A482C(SPCH_MakeEventSpec(1, 0, 0x20C4), 3, speaker, identity, place);
+        gSPCH_AddEvent(SPCH_MakeEventSpec(1, 0, 0x20C4), 3, speaker, identity, place);
     }
     return true;
 }
@@ -1756,11 +1756,11 @@ void cSSXAudio::func_002A3708(cRider* rider)
         if (func_002A4248()) {
             GetStreamSys()->MONITOR_Create(1000, SPEECH_CALLBACK(func_002A1388), 0, rider->getAIIndex(), 0, 0, 0);
         } else {
-            if (GetSpeechSys()->func_002B1458(0, 0x20C5, 0, 0xB, 0.0f, 0, false)) {
+            if (GetSpeechSys()->SPEECH_AddEntry(0, 0x20C5, 0, 0xB, 0.0f, 0, false)) {
                 int speaker = func_0029F198();
                 int identity = func_002A1D48(rider);
                 int place = func_002A1E68(rider);
-                D_004A482C(SPCH_MakeEventSpec(1, 0, 0x20C5), 3, speaker, identity, place);
+                gSPCH_AddEvent(SPCH_MakeEventSpec(1, 0, 0x20C5), 3, speaker, identity, place);
             }
         }
     }
@@ -1789,7 +1789,7 @@ void cSSXAudio::func_002A3860()
         if (cBENewRaceInterface::newRace.cGamePath == 2) {
             index = cGameModeMan::iRanking[1] < cGameModeMan::iRanking[0];
         }
-        if (GetSpeechSys()->func_002B1458(0, 0x20C7, 0, 0xB, 0.0f, 0, false)) {
+        if (GetSpeechSys()->SPEECH_AddEntry(0, 0x20C7, 0, 0xB, 0.0f, 0, false)) {
             int speaker = func_0029F198();
             int identity = func_002A1D48(cAudioInterface::getAI()->getRider(index));
             cBERewardInterface* rewards =
@@ -1800,7 +1800,7 @@ void cSSXAudio::func_002A3860()
             } else {
                 place = resultBit(cGameModeMan::iRanking[index]);
             }
-            D_004A482C(SPCH_MakeEventSpec(1, 0, 0x20C7), 3, speaker, identity, place);
+            gSPCH_AddEvent(SPCH_MakeEventSpec(1, 0, 0x20C7), 3, speaker, identity, place);
         }
     }
 }
@@ -1811,11 +1811,11 @@ INCLUDE_ASM("sound/ssxSpeech", func_002A39E0__9cSSXAudio);
 void cSSXAudio::func_002A39E0()
 {
     if (func_0029F128()) {
-        if (GetSpeechSys()->func_002B1458(0, 0x20BB, 0, 0xB, 0.0f, 0, false)) {
+        if (GetSpeechSys()->SPEECH_AddEntry(0, 0x20BB, 0, 0xB, 0.0f, 0, false)) {
             int speaker = func_0029F198();
             int location = static_cast<cBENewRaceInterface*>(cAudioInterface::getBE()->getInterface(kInt_Newrace))->getLocation()->locationID;
             int place = func_002A1BD8(location, -1);
-            D_004A482C(SPCH_MakeEventSpec(1, 0, 0x20BB), 2, speaker, place);
+            gSPCH_AddEvent(SPCH_MakeEventSpec(1, 0, 0x20BB), 2, speaker, place);
         }
     }
 }
@@ -1830,7 +1830,7 @@ int cSSXAudio::func_002A3AA0(cMonitorInstance* instance)
     int result = SNDSTRM_requeststatus(instance->mData1, &status);
     SNDSYS_leavecritical();
     if (result >= 0 && status.state == 3) {
-        reinterpret_cast<cCrowdSys*>(this)->func_002A73A8(0, 0);
+        reinterpret_cast<cCrowdSys*>(this)->CROWD_PlayTrick(0, 0);
         return 1;
     }
     return 0;
@@ -1845,8 +1845,8 @@ void cSSXAudio::func_002A3B18(cRider* rider, int value)
         if (rider) {
             bool finished = rider->PostFinishSec >= 0.0f;
             if (!finished && rider == GetFocusRider(-1) && !ReplayMode()) {
-                if (GetSpeechSys()->func_002B1458(0, 0x20A7, 0, 12, 0.0f, 0, false)) {
-                    D_004A482C(SPCH_MakeEventSpec(1, 0, 0x20A7), 1, value);
+                if (GetSpeechSys()->SPEECH_AddEntry(0, 0x20A7, 0, 12, 0.0f, 0, false)) {
+                    gSPCH_AddEvent(SPCH_MakeEventSpec(1, 0, 0x20A7), 1, value);
                 }
             }
         }
@@ -1867,8 +1867,8 @@ void cSSXAudio::func_002A3C00(cRider* rider, int value)
                 }
             }
             if (rider == GetFocusRider(-1) && !ReplayMode()) {
-                if (GetSpeechSys()->func_002B1458(0, 0x20A8, 0, 12, 0.0f, 0, false)) {
-                    D_004A482C(SPCH_MakeEventSpec(1, 0, 0x20A8), 1, value);
+                if (GetSpeechSys()->SPEECH_AddEntry(0, 0x20A8, 0, 12, 0.0f, 0, false)) {
+                    gSPCH_AddEvent(SPCH_MakeEventSpec(1, 0, 0x20A8), 1, value);
                 }
             }
         }
@@ -1886,8 +1886,8 @@ void cSSXAudio::func_002A3CE8(cRider* rider, int value)
             if (!finished) {
                 if (value == 1 || rider == GetFocusRider(-1)) {
                     if (!ReplayMode() && value != 0) {
-                        if (GetSpeechSys()->func_002B1458(0, 0x20A9, 0, 12, 0.0f, 0, false)) {
-                            D_004A482C(SPCH_MakeEventSpec(1, 0, 0x20A9), 1, value);
+                        if (GetSpeechSys()->SPEECH_AddEntry(0, 0x20A9, 0, 12, 0.0f, 0, false)) {
+                            gSPCH_AddEvent(SPCH_MakeEventSpec(1, 0, 0x20A9), 1, value);
                         }
                     }
                 }
@@ -1905,8 +1905,8 @@ void cSSXAudio::func_002A3DE0(cRider* rider, int value)
         if (rider) {
             bool finished = rider->PostFinishSec >= 0.0f;
             if (!finished && !ReplayMode()) {
-                if (GetSpeechSys()->func_002B1458(0, 0x2133, 0, 12, 0.0f, 0, false)) {
-                    D_004A482C(SPCH_MakeEventSpec(1, 0, 0x2133), 1, value);
+                if (GetSpeechSys()->SPEECH_AddEntry(0, 0x2133, 0, 12, 0.0f, 0, false)) {
+                    gSPCH_AddEvent(SPCH_MakeEventSpec(1, 0, 0x2133), 1, value);
                 }
             }
         }
@@ -1922,8 +1922,8 @@ void cSSXAudio::func_002A3EB8(cRider* rider, int value)
         if (rider) {
             bool finished = rider->PostFinishSec >= 0.0f;
             if (!finished && !ReplayMode()) {
-                if (GetSpeechSys()->func_002B1458(0, 0x2145, 0, 12, 0.0f, 0, false)) {
-                    D_004A482C(SPCH_MakeEventSpec(1, 0, 0x2145), 1, value);
+                if (GetSpeechSys()->SPEECH_AddEntry(0, 0x2145, 0, 12, 0.0f, 0, false)) {
+                    gSPCH_AddEvent(SPCH_MakeEventSpec(1, 0, 0x2145), 1, value);
                 }
             }
         }
@@ -2399,7 +2399,7 @@ void cSSXAudio::func_002A4A78()
             func_0028DEF0(0xD);
             GetStreamSys()->MONITOR_Create(2, SPEECH_CALLBACK(func_0028E548), 0, 2, 0, 0, 0);
         } else {
-            GetStreamSys()->MONITOR_Create(2, SPEECH_CALLBACK(func_0028E548), 0, 4, GetMusicSys()->func_002B4908(), 0,
+            GetStreamSys()->MONITOR_Create(2, SPEECH_CALLBACK(func_0028E548), 0, 4, GetMusicSys()->MUSIC_GetSongSEDValue(), 0,
                                           0);
         }
     }

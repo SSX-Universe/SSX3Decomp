@@ -160,10 +160,10 @@ bool cGame::updateUI()
             }
         }
     }
-    if (~D_004A20CC) {
+    if (~gNetworkErrorMessage) {
         cOVStateManager::triggerOverlay(kOVSTATE_MESSAGECENTER);
         cPauseState::push(kPauseState_NetworkError);
-        D_004A20CC = 0xFFFFFFFF;
+        gNetworkErrorMessage = 0xFFFFFFFF;
         cAudioInterface::bxAudio()->func_0029ED18();
         return false;
     }
@@ -241,8 +241,8 @@ void cGame::updateAI()
             TheBucketMan.updateBucket(3);
         }
         WScriptMan->update();
-        Unknown38->func_002294C8();
-        Unknown3C->func_003440C8();
+        Unknown38->update();
+        Unknown3C->update();
         MultiParticleMan->update();
         TheBucketMan.mergeBucket(1);
     } else {

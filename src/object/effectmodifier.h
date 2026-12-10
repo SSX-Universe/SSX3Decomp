@@ -45,7 +45,7 @@ public:
     virtual void writeToReplayFrame(cBxReplayFrame* data);
 
     static int EffectCount;
-    static int getEffectCount() { return EffectCount; }  // descriptive name
+    static int getEffectCount() { return EffectCount; } 
 
     /* 0xC */ tInstanceRecord* Instance;
 };
@@ -97,7 +97,7 @@ public:
     void updatePosition();
 
     static int DynamicParticleCount;
-    static int getDynamicParticleCount() { return DynamicParticleCount; }  // descriptive name
+    static int getDynamicParticleCount() { return DynamicParticleCount; } 
 
     /* 0x060 */ cDynamicEmitter Emitter;
     /* 0x260 */ tParticleData* ParticleData;

@@ -5,11 +5,11 @@
 #include "_Unknown/cAppModule.h"
 #include "bx/ps2main.h"
 
-INCLUDE_ASM("bx/ps2main", func_0031A6B8__Fv);
+INCLUDE_ASM("bx/ps2main", raiseMainThreadPriority__Fv);
 #ifdef SKIP_ASM
-void func_0031A6B8()
+void raiseMainThreadPriority()
 {
-    ChangeThreadPriority(D_004A3ECC, 0x65);
+    ChangeThreadPriority(gMainThreadId, 0x65);
 }
 #endif
 
@@ -17,7 +17,7 @@ INCLUDE_ASM("bx/ps2main", init__16cPS2ExecutionMani);
 #ifdef SKIP_ASM
 extern int _gp;
 // The load thread's id.
-extern int D_004A3ECC;
+extern int gMainThreadId;
 
 void cPS2ExecutionMan::init(int)
 {
@@ -45,7 +45,7 @@ void cPS2ExecutionMan::init(int)
     ThreadParam thread;
     memset(&thread, 0, sizeof(thread));
     thread.status = 0x10;
-    thread.entry = func_0031AC60;
+    thread.entry = loadThread;
     thread.stack = LoadStack;
     thread.stackSize = sizeof(LoadStack);
     thread.initPriority = MainThreadPriority + 1;
@@ -55,7 +55,7 @@ void cPS2ExecutionMan::init(int)
     thread.option = 0;
     int threadId = CreateThread(&thread);
     LoadThreadId = threadId;
-    D_004A3ECC = threadId;
+    gMainThreadId = threadId;
     StartThread(threadId, this);
 
     Halting = 0;
@@ -76,7 +76,7 @@ void cPS2ExecutionMan::init(int)
     StartThread(TimerThreadId, this);
 
     DisableIntc(3);
-    IntcHandlerId = AddIntcHandler2(3, func_0031A490, 0, reinterpret_cast<void*>(reinterpret_cast<unsigned int>(func_0031ABD0)));
+    IntcHandlerId = AddIntcHandler2(3, func_0031A490, 0, reinterpret_cast<void*>(reinterpret_cast<unsigned int>(timerTick)));
     EnableIntc(3);
 }
 #endif
@@ -200,9 +200,9 @@ int cPS2ExecutionMan::getTimerHz()
 }
 #endif
 
-INCLUDE_ASM("bx/ps2main", func_0031ABD0__16cPS2ExecutionMan);
+INCLUDE_ASM("bx/ps2main", timerTick__16cPS2ExecutionMan);
 #ifdef SKIP_ASM
-void cPS2ExecutionMan::func_0031ABD0()
+void cPS2ExecutionMan::timerTick()
 {
     cPS2ExecutionMan* execMan = static_cast<cPS2ExecutionMan*>(getTheExecutionMan());
     if (!execMan->Halting) {
@@ -228,9 +228,9 @@ void cPS2ExecutionMan::_timerFunction(void* arg)
 }
 #endif
 
-INCLUDE_ASM("bx/ps2main", func_0031AC60__16cPS2ExecutionManPv);
+INCLUDE_ASM("bx/ps2main", loadThread__16cPS2ExecutionManPv);
 #ifdef SKIP_ASM
-void cPS2ExecutionMan::func_0031AC60(void* arg)
+void cPS2ExecutionMan::loadThread(void* arg)
 {
     cPS2ExecutionMan* execMan = static_cast<cPS2ExecutionMan*>(arg);
     while (true) {

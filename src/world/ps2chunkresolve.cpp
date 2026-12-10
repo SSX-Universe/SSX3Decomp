@@ -65,9 +65,9 @@ INCLUDE_ASM("world/ps2chunkresolve", func_003AC048__16cPS2ChunkResolveP18tMeshCo
 // VU1 microprogram entry points (VU memory addresses) and the shared packets func_003AD290 builds.
 extern char D_2270[];
 extern char D_22C8[];
-extern char D_00509400[];
-extern char D_00509410[];
-extern char D_00509420[];
+extern char gChunkResolveTagA[];
+extern char gChunkResolveTagB[];
+extern char gChunkResolveTagC[];
 
 // A ref tag for one quadword of a shared packet.
 #define DMA_REF_PACKET(packet) ((static_cast<unsigned long>(reinterpret_cast<unsigned int>(packet)) << 32) | 0x30000001)
@@ -110,12 +110,12 @@ bool cPS2ChunkResolve::func_003AC048(tMeshContextRecord* context, tModelRecord* 
             if (extra) {
                 if ((static_cast<int>((chain[1].Dword[0] << 4) >> 32) & 7) == 6) {
                     chain[0].Dword[1] = 0;
-                    chain[0].Dword[0] = DMA_REF_PACKET(D_00509400);
+                    chain[0].Dword[0] = DMA_REF_PACKET(gChunkResolveTagA);
                     if (first) {
-                        chain[1].Dword[0] = DMA_REF_PACKET(D_00509410);
+                        chain[1].Dword[0] = DMA_REF_PACKET(gChunkResolveTagB);
                         chain[1].Dword[1] = 0;
                     } else {
-                        chain[1].Dword[0] = DMA_REF_PACKET(D_00509420);
+                        chain[1].Dword[0] = DMA_REF_PACKET(gChunkResolveTagC);
                         chain[1].Dword[1] = 0;
                     }
                     chain[2].Dword[0] = 0x60000000;
@@ -137,12 +137,12 @@ bool cPS2ChunkResolve::func_003AC048(tMeshContextRecord* context, tModelRecord* 
                     last += count;
                     last->Word[2] = (reinterpret_cast<unsigned int>(D_22C8) >> 3) | 0x14000000;
                     if (first) {
-                        chain[0].Dword[0] = DMA_REF_PACKET(D_00509410);
+                        chain[0].Dword[0] = DMA_REF_PACKET(gChunkResolveTagB);
                     } else {
-                        chain[0].Dword[0] = DMA_REF_PACKET(D_00509420);
+                        chain[0].Dword[0] = DMA_REF_PACKET(gChunkResolveTagC);
                     }
                     chain[0].Dword[1] = 0;
-                    chain[1].Dword[0] = DMA_REF_PACKET(D_00509420);
+                    chain[1].Dword[0] = DMA_REF_PACKET(gChunkResolveTagC);
                     chain[1].Dword[1] = 0;
                 }
                 chain += 2;
@@ -295,7 +295,7 @@ tUnknownDmaTag* cPS2ChunkResolve::func_003AC508(tInstanceRecord* instance, tMode
                     chain[1].Dword[0] = (static_cast<unsigned long>(block) << 32)
                                         | (0x30000000 | count);
                     chain[2].Dword[0] = 0x60000000;
-                    chain[0].Dword[0] = DMA_REF_PACKET(D_00509400);
+                    chain[0].Dword[0] = DMA_REF_PACKET(gChunkResolveTagA);
                     chain[0].Dword[1] = 0;
                     chain[1].Dword[1] = 0;
                     chain[2].Dword[1] = 0;

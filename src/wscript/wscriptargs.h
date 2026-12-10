@@ -1588,7 +1588,7 @@ struct tAddChildData {
     /* 0x18 */ WScriptNullType Null;
 };
 
-// The checking function's arguments (func_00306E68; PSP layout of tCheckGateData). Size 0x10.
+// The checking function's arguments (CheckGateFunc; PSP layout of tCheckGateData). Size 0x10.
 struct tCheckGateData {
     tCheckGateData()
     {

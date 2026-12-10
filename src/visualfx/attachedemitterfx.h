@@ -30,8 +30,8 @@ struct tUnknownAttachedEmitterType {
 };
 
 // The emitter type table (20 entries) and the number of cAttachedEmitterFX objects using it.
-extern tUnknownAttachedEmitterType* D_004A3BB0;
-extern int D_004A3BB4;
+extern tUnknownAttachedEmitterType* gpAttachedEmitterTypes;
+extern int gNumAttachedEmitters;
 
 // Load the emitter type data; each is defined in its own _Unknown unit.
 void func_002F83B0();
@@ -46,7 +46,7 @@ public:
     cAttachedDynamicEmitter();
     virtual ~cAttachedDynamicEmitter();
 
-    /* 0x200 */ int Unknown200; // set from the second argument of func_002F2130
+    /* 0x200 */ int Unknown200; // set from the second argument of addEmitter
     /* 0x204 */ int Unknown204; // 1 while func_002F2268 has set it
     /* 0x208 */ float Unknown208; // the pulse phase (0 to 4), advanced by func_002F1A08
     /* 0x20C */ tUnknownAttachedEmitterType* mType;
@@ -58,17 +58,17 @@ public:
     cAttachedEmitterFX(cRider* rider);
     cAttachedEmitterFX(cFERider* rider);
     virtual ~cAttachedEmitterFX();
-    void func_002F18D8(); // takes a reference on the type table and clears the emitters
-    void func_002F19F0(cAnimModel* model);
+    void init(); // takes a reference on the type table and clears the emitters
+    void setAnimModel(cAnimModel* model); // descriptive name
     void func_002F1A00();
-    void func_002F2088(); // renders the emitters
-    int func_002F2130(int type, int unknown); // starts an emitter of the type; returns its slot or -1
-    void func_002F2218(int slot);             // deletes the emitter in the slot
+    void render(); // renders the emitters
+    int addEmitter(int type, int unknown); // starts an emitter of the type; returns its slot or -1
+    void removeEmitter(int slot);             // deletes the emitter in the slot
     void func_002F2268(int slot);
     void func_002F2280(int slot);
-    void func_002F2298(int slot);
-    void func_002F22B0(int slot);
-    void func_002F22C8(); // looks up the bone indices
+    void disableEmitter(int slot); // descriptive name
+    void enableEmitter(int slot); // descriptive name
+    void findBones(); // looks up the bone indices
 
     /* 0x00 */ int mBonesFound;
     /* 0x04 */ int mBoneIndices[26];
@@ -81,7 +81,7 @@ public:
 };
 
 // Load and free the emitter type table.
-void func_002F17D0();
-void func_002F1810();
+void initAttachedEmitterTypes(); // descriptive name
+void purgeAttachedEmitterTypes(); // descriptive name
 
 #endif /* VISUALFX_ATTACHEDEMITTERFX_H */

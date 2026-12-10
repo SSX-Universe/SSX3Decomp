@@ -8,7 +8,7 @@ INCLUDE_ASM("_Unknown/func_00266E30", func_00266E30__FPv);
 void func_00266E30(void* voip)
 {
     cVoipMan* self = static_cast<cVoipMan*>(voip);
-    if (self->Unknown0 != 0 && self->Unknown4 == 0 && D_004A33F8 >= 10) {
+    if (self->Unknown0 != 0 && self->Unknown4 == 0 && gVoipLevel >= 10) {
         func_003F6B20();
         self->Unknown4 = 1;
     }

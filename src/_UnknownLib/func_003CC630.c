@@ -25,7 +25,7 @@ extern int D_00515D54;
 extern int D_00515D58;
 extern unsigned char* D_005175F8;
 extern unsigned char* D_005175FC;
-extern tUnknownMixer D_00515B40;
+extern tUnknownMixer sndmix;
 
 void func_003CC848(void);                  // stops the current effect
 void func_003C51E8(void* dest, void* source, int size);
@@ -48,9 +48,9 @@ void func_003CC630(int outputRate, unsigned char* data)
     func_003CC848();
     D_0044E898 = 1;
     func_003C51E8(&D_005175C0, data, 0x38);
-    n = D_00515B40.Channels - 1;
+    n = sndmix.Channels - 1;
     if (SNDI_getb__FPvi(&D_005175C0.Counts[n], 4) != 0) {
-        D_00515D58 = D_00515B40.Channels;
+        D_00515D58 = sndmix.Channels;
     } else {
         while (SNDI_getb__FPvi(&D_005175C8[n], 4) == 0) {
             n--;
@@ -72,7 +72,7 @@ void func_003CC630(int outputRate, unsigned char* data)
     }
     D_005175FC = nodeCursor;
     func_003CC070(outputRate, data);
-    D_00515B40.Output = func_003CBC58;
-    D_00515B40.Send = 1;
+    sndmix.Output = func_003CBC58;
+    sndmix.Send = 1;
 }
 #endif

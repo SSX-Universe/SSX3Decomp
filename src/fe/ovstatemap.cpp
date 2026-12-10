@@ -45,7 +45,7 @@ extern char D_004A26E8[]; // the transport overlay's screen name
 extern const tARGB kMAPCOLOR_REGULAR_LOCKED;
 extern const tARGB kMAPCOLOR_REGULAR;
 extern const tARGB kMAPCOLOR_HIGHLIGHTED; // the highlighted text colour
-extern cUISoundInterface D_004A5A58; // the silent default sound interface
+extern cUISoundInterface gUISoundNull; // the silent default sound interface
 extern char D_004A25F8[]; // "pghl", the peak goal highlight
 extern char D_004A2600[]; // "ehl", the event highlight
 
@@ -96,11 +96,11 @@ char D_004A2690[] = "%d%%";
 char D_004A2698[] = "%S %s";
 char D_004A26A0[] = "%S Jam";
 #endif
-const char* D_004A26A8[2] = { D_00471348, D_00471358 };
-const char* D_004A26B0[2] = { D_004713F0, D_00471410 };
-const char* D_004A26B8[2] = { D_004713F0, D_00471400 };
-const char* D_004A26C0[2] = { D_00471438, D_00471448 };
-const char* D_004A26C8[2] = { D_00471438, D_00471478 };
+const char* kEventPathPeak1[2] = { D_00471348, D_00471358 };
+const char* kEventPathPeak2a[2] = { D_004713F0, D_00471410 };
+const char* kEventPathPeak2b[2] = { D_004713F0, D_00471400 };
+const char* kEventPathPeak3a[2] = { D_00471438, D_00471448 };
+const char* kEventPathPeak3b[2] = { D_00471438, D_00471478 };
 #ifndef SKIP_ASM
 // This unit's .sdata string literals, for its functions linked from asm.
 char D_004A26D0[] = "SE_Run";
@@ -604,7 +604,7 @@ int cUITemplate_MAP::onWidgetEvent(cUIThing* widget, unsigned int event)
     cBENewPlayerInterface* newPlayer =
         static_cast<cBENewPlayerInterface*>(cBE::getBE()->getInterface(kInt_Newplayer));
     // cUIEngine::getSoundInterface() in the PSP build: the UI's sounds, or a silent default
-    cUISoundInterface* sound = &D_004A5A58;
+    cUISoundInterface* sound = &gUISoundNull;
     cUISoundInterface* engineSound = mpState->getEngine()->mpSound;
     if (engineSound) {
         sound = engineSound;
@@ -3008,7 +3008,7 @@ void cUITemplate_MAP::setupLocationInfo()
         if (mSelectedEvent == kMAPEVENT_RACE) {
             label->setUnicodeStringByID(GetHashValue32("kT_CMNTopTime"));
             int best = score->getHighScore(0, location.location, location.gameEvent);
-            value->setAsciiString(func_0020A1A8(best));
+            value->setAsciiString(formatTime(best));
             if (best == 0) {
                 value->setAsciiString("-");
             }

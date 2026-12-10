@@ -361,7 +361,7 @@ INCLUDE_ASM("visualfx/avalanche", calculate__14tAvalancheNodeP10tAvalanche);
 // Sub-steps per frame (2). Unnamed: a function-local static in the PSP build (see docs/unnamed_symbols.md).
 extern int D_004A3AC8;
 // Whether static-object hits bounce the node (0). Unnamed: a bool in the PSP build (see docs/unnamed_symbols.md).
-extern int D_004A3ACC;
+extern int gAvalancheBounceStatic;
 
 // Works out the node's path for its whole life: each frame of the history gets a position offset, a colour from the
 // patch below it and a rotation. Hits on animated instances and on the ground are added to avalanche, and both
@@ -429,7 +429,7 @@ void tAvalancheNode::calculate(tAvalanche* avalanche)
                         avalanche->m_numCollisions++;
                     }
                 }
-                if (D_004A3ACC) {
+                if (gAvalancheBounceStatic) {
                     t4Vector normal = -(info.Inorm * (info.Inorm * velocity));
                     t4Vector along = velocity + normal;
                     t4Vector push = !along * (~normal * cAvalanche::m_NormalToForwardScale);
@@ -914,7 +914,7 @@ INCLUDE_ASM("visualfx/avalanche", render__16tActiveAvalanche);
 // Draws the nodes debug lines and emitters, then a line from each collision to the first rider.
 void tActiveAvalanche::render()
 {
-    cGraphicsMan* graphics = D_004A5B80;
+    cGraphicsMan* graphics = GrMan;
     if (!isActive()) {
         return;
     }
@@ -956,7 +956,7 @@ INCLUDE_ASM("visualfx/avalanche", render__10cAvalanche);
 void cAvalanche::render()
 {
     if ((m_Enable && m_resolved) || cPathArrow::m_Enable) {
-        cGraphicsMan* graphics = D_004A5B80;
+        cGraphicsMan* graphics = GrMan;
         cCamera* camera = SSXApp->getGame()->ViewMan->getCurrentView();
         graphics->PushDrawState();
         graphics->SetDefaultDrawState();

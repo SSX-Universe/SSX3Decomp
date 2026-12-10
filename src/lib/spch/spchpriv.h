@@ -56,7 +56,7 @@ typedef struct {
     int value;
 } UnkEntry_00450660;
 
-/* The bank table D_0044FFB8: 8 entries. SPCH_RemoveEventDB reads the first word as a plain key. */
+/* The bank table gEventDats: 8 entries. SPCH_RemoveEventDB reads the first word as a plain key. */
 typedef struct {
     unsigned short id; /* 0x0 */
     unsigned char b2;  /* 0x2: matched against VoxDat.b9 */
@@ -81,11 +81,11 @@ typedef struct {
     int value;
 } UnkBankEntry;
 
-extern UnkBankEntry D_0044FFB8[];
+extern UnkBankEntry gEventDats[];
 
 /* iSPCH_FindEventDatInfo, also inlined into the bank lookups. */
 static __inline__ int UnkBank_find(EventSpec* key, UnkBankEntry** out) {
-    UnkBankEntry* entry = D_0044FFB8;
+    UnkBankEntry* entry = gEventDats;
     int found = 0;
     int i;
 
@@ -162,7 +162,7 @@ typedef struct {
     int data[20];         /* 0x10 */
 } UnkVoice;
 
-/* The voice state D_0044FFF8. */
+/* The voice state gVoxEvents. */
 typedef struct {
     int counts[8];        /* 0x00 */
     int a[8];             /* 0x20 */
@@ -171,7 +171,7 @@ typedef struct {
     UnkVoice voices[16];  /* 0x64 */
 } UnkVoiceState;
 
-extern UnkVoiceState D_0044FFF8;
+extern UnkVoiceState gVoxEvents;
 
 /* The state block at D_00450700. */
 typedef struct {
@@ -202,14 +202,14 @@ typedef struct {
 /* D_00450700 stays an int array: accessing it through this cast reloads the base on each use, as retail does. */
 #define STATE (*(UnkState*)D_00450700)
 
-extern int D_004A4820;                 /* gp+0x1730: SN114LIB_INIT_MAGIC once initialised */
-extern VOXBANKHDR** D_004A4824;  /* gp+0x1734: slot table */
-extern int D_004A4828;                 /* gp+0x1738: slot count */
-extern void (*D_004A482C)(int first, int count, ...); /* gp+0x173C: callback, set to SPCH_AddEventV */
-extern int D_004A4834;                 /* gp+0x1744 */
-extern int D_004A4838;                 /* gp+0x1748: divisor for iSPCH_ConvertTime's percentage */
-extern int D_004A483C;                 /* gp+0x174C: set by SPCH_SetPreLoadTicks */
-extern int D_004A484C;                 /* gp+0x175C: re-entry guard */
+extern int gSPCH_Initialized;                 /* gp+0x1730: SN114LIB_INIT_MAGIC once initialised */
+extern VOXBANKHDR** gVoxBanks;  /* gp+0x1734: slot table */
+extern int gNumBanks;                 /* gp+0x1738: slot count */
+extern void (*gSPCH_AddEvent)(int first, int count, ...); /* gp+0x173C: callback, set to SPCH_AddEventV */
+extern int gGameNum;                 /* gp+0x1744 */
+extern int gDataRate;                 /* gp+0x1748: divisor for iSPCH_ConvertTime's percentage */
+extern int gPreLoadTicks;                 /* gp+0x174C: set by SPCH_SetPreLoadTicks */
+extern int gSPCHPlayStatus;                 /* gp+0x175C: re-entry guard */
 
 extern unsigned int (*D_0044FFB0[])(void); /* [0]: clock callback read by SPCHEXT_gettick */
 extern int D_004506E0[];               /* 8 per-range scales for iSPCH_DecodeWeight */
@@ -217,7 +217,7 @@ extern int D_00450700[];               /* {key, value} checked by iSPCH_OneChose
 extern int D_0044FF90[];
 extern int D_0044FF9C[];
 extern int D_0044FFA0[];
-extern UnkEntry_00450660 D_00450660[];
+extern UnkEntry_00450660 gVoxInGame[];
 
 void iSPCH_DisposeBanks(void);
 void iSPCH_InitBanks(void);

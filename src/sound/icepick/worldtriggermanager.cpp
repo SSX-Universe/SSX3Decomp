@@ -132,7 +132,7 @@ void cWorldTriggerInstance::Update()
                 return;
             }
             if (m_bCrowdTrigger) {
-                reinterpret_cast<cCrowdSys*>(cAudioInterface::bxAudio())->func_002A7468();
+                reinterpret_cast<cCrowdSys*>(cAudioInterface::bxAudio())->CROWD_Open();
                 cAudioInterface::bxAudio()->GetStreamSys()->OPTS_Vol(static_cast<int>(m_fVolume * 127.0f));
                 cAudioInterface::bxAudio()->GetStreamSys()->OPTS_VolControl(
                     cAudioInterface::bxAudio()->GetCurrAppliedVolumePtr(keVolumeControl_SFX, 0));
@@ -142,7 +142,7 @@ void cWorldTriggerInstance::Update()
                     cAudioInterface::bxAudio()->GetStreamSys()->OPTS_CloseOnEnd(false);
                 }
                 cAudioInterface::bxAudio()->GetStreamSys()->OPTS_Viewport(m_iViewPort);
-                m_iAudioHandle = reinterpret_cast<cCrowdSys*>(cAudioInterface::bxAudio())->func_002A7678(patch);
+                m_iAudioHandle = reinterpret_cast<cCrowdSys*>(cAudioInterface::bxAudio())->CROWD_Play(patch);
             } else {
                 cAudioInterface::bxAudio()->SFX_Begin(bank, patch);
                 cAudioInterface::bxAudio()->GetStreamSys()->OPTS_Vol(static_cast<int>(m_fVolume * 127.0f));
@@ -178,7 +178,7 @@ void cWorldTriggerInstance::Update()
     } else if (m_bCrowdTrigger) {
         if (m_iAudioHandle != -9999) {
             reinterpret_cast<cCrowdSys*>(cAudioInterface::bxAudio())
-                ->func_002A7340(m_iAudioHandle, static_cast<int>(m_fVolume * 127.0f));
+                ->CROWD_SetVolume(m_iAudioHandle, static_cast<int>(m_fVolume * 127.0f));
         }
     } else if (m_iAudioHandle != -9999) {
         cBankMonitorInstance* instance =
@@ -197,7 +197,7 @@ void cWorldTriggerInstance::Stop()
 {
     if (m_bCrowdTrigger) {
         if (m_iAudioHandle != -9999) {
-            reinterpret_cast<cCrowdSys*>(cAudioInterface::bxAudio())->func_002A72D8(m_iAudioHandle, 0.25f);
+            reinterpret_cast<cCrowdSys*>(cAudioInterface::bxAudio())->CROWD_Stop(m_iAudioHandle, 0.25f);
         }
     } else if (m_iAudioHandle != -9999) {
         cAudioInterface::bxAudio()->GetStreamSys()->BANKMONITOR_StopHandle(m_iAudioHandle, 0.25f, MONITOR_BANK);

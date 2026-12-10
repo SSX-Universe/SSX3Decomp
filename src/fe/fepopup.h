@@ -86,7 +86,7 @@ public:
     void setPassUpdate(bool passUpdate) { mbPassUpdate = passUpdate; }
     void setReceivePrevCommand(bool receive) { mbReceivePrev = receive; }
     void setLayerOffset(int offset) { miLayerOffset = offset; }
-    void setMiscData(int data) { miMiscData = data; } // descriptive name
+    void setMiscData(int data) { miMiscData = data; }
     bool getPassUpdate() { return mbPassUpdate; }      // PSP name
     int getDefaultOption() { return miDefaultOption; } // PSP name
     bool getReceivePrevCommand() { return mbReceivePrev; } // PSP name
@@ -283,8 +283,8 @@ public:
     };
 
     // PSP names and signatures.
-    void getTextBoxSize(cUIText* text, const unsigned short* string, t3Vector& size); // descriptive name
-    void getTextBoxSize(cUIText* text, const char* string, t3Vector& size); // descriptive name
+    void getTextBoxSize(cUIText* text, const unsigned short* string, t3Vector& size);
+    void getTextBoxSize(cUIText* text, const char* string, t3Vector& size);
     cScreenPopup() : cUIState(0, 0) {}
     cScreenPopup(cUIEngine* engine, cUIState* parentState);
     cPopupInfo* getPopupInfo() { return &info; }           // PSP name

@@ -144,7 +144,7 @@ public:
     void SetNewTextureData(int id, const char* data, unsigned int width, unsigned int height, unsigned int depth,
                            eGMTexelFormat texelFormat, eGMClutFormat clutFormat, const char* clut, bool copy);
     void func_00366E90(tPS2TexInfo* info);
-    void SetTextureMemType(int value); // descriptive name
+    void SetTextureMemType(int value);
     // Texture swizzling for upload, each in its own _Unknown unit (unnamed): whole textures (func_0038FED0 4-bit,
     // func_00390198 8-bit), their tiles (func_0038F9C0, func_0038FC48) and one block (func_0038F820, func_0038F930).
     int func_0038F820(unsigned char* src, unsigned char* dst);
@@ -191,7 +191,7 @@ public:
     // Makes sure the textures of both GS contexts are in GS memory, queueing their uploads in the scratchpad
     // ring, then adds their register settings to the chain (unnamed).
     void func_00368660(int id, int otherId, int level, unsigned long*& chain, char*& upload);
-    void ResetActiveTextures(); // unnamed: sets Unknown1F4C and Unknown1F54 to -1
+    void ClearActiveTextures(); // unnamed: sets Unknown1F4C and Unknown1F54 to -1
     void EvictTexture(int id); // descriptive name
     void SetTextureFilter(int id, int mmin, int mmag, int l, int k); // sets the texture's TEX1 filtering
 

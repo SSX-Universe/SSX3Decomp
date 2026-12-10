@@ -34,14 +34,14 @@
 #include "object/objnode.h"
 
 // Sets VU0 up for the frustum tests with the clip and guard band matrices (unnamed).
-void func_00229F30(const t4Matrix& clipmatrix, const t4Matrix& guardbandmat);
+void loadClipMatrices(const t4Matrix& clipmatrix, const t4Matrix& guardbandmat);
 // Empty on the PS2; called with the camera box (unnamed).
 void func_00229F80(const tBoundBox& box);
 
-INCLUDE_ASM("main/gamerender", func_00229F30__FRC8t4MatrixT0);
+INCLUDE_ASM("main/gamerender", loadClipMatrices__FRC8t4MatrixT0);
 #ifdef SKIP_ASM
 // EA hand-written VU0 code: copies the two matrices to VU0 data memory from quadword 0x40 on.
-void func_00229F30(const t4Matrix& clipmatrix, const t4Matrix& guardbandmat)
+void loadClipMatrices(const t4Matrix& clipmatrix, const t4Matrix& guardbandmat)
 {
     asm volatile(".set push\n"
                  ".set noreorder\n"
@@ -357,7 +357,7 @@ INCLUDE_ASM("main/gamerender", __cl__C15FrustumCallbackRCQ24nash4CellRCQ24nash7C
 #ifdef SKIP_ASM
 // The corners of a nash cell's box in cell units, grown by 0.2 of a cell on each side (data split
 // _Unknown/func_0022A830).
-extern t4Vector D_00442130[2];
+extern t4Vector kFrustumCellBounds[2];
 
 // A cell's bounding sphere: its middle, with a radius of 0.7 * sqrt(3) cell sizes.
 static inline void cellSphere(t4Vector& sphere, const nash::CellKey& key)
@@ -428,7 +428,7 @@ void FrustumCallback::operator()(const nash::Cell& cell, const nash::CellKey& ke
         box[1] = key.y;
         box[2] = key.z;
         box[3] = (key.level + 127) << 23;
-        vu0Micro570Cell(box, D_00442130, frustumintersector.clipmatrix);
+        vu0Micro570Cell(box, kFrustumCellBounds, frustumintersector.clipmatrix);
         if (mask != 0) {
             cellSphere(sphere, key);
         }
@@ -478,7 +478,7 @@ FrustumIntersector::FrustumIntersector(nash::Nash* nash, cOcclusionMan& om, cons
     clipmatrix = cGraphicsMan::TheGraphicsMan->GetNetMatrix();
     guardbandmat = static_cast<cPS2GraphicsMan*>(cGraphicsMan::TheGraphicsMan)->Unknown5800;
     occlusionman.updateView(camerabox);
-    func_00229F30(clipmatrix, guardbandmat);
+    loadClipMatrices(clipmatrix, guardbandmat);
     func_00229F80(camerabox);
     nash->traverse(FrustumCallback(*this, occlusionman, occlusionman.getVisMask(), false));
     AddAllPatchesInside(cellsinside, numcellsinside);
@@ -576,8 +576,8 @@ bool cGame::render()
         calcboundboxfromfrustum(box, cGraphicsMan::TheGraphicsMan->GetNetMatrix(), camera->Near, camera->Far);
         FrustumIntersector frustum(BXNash, *OcclusionMan, box, World);
         renderBuckets();
-        Unknown38->func_00229BA8();
-        Unknown3C->func_00344138();
+        Unknown38->renderFlashes();
+        Unknown3C->render();
         MultiParticleMan->render();
         cGraphicsMan::TheGraphicsMan->SetDrawLayer(4);
         AI->render();
@@ -663,7 +663,7 @@ public:
 };
 
 // The edge level of detail for each whole level (unnamed).
-extern const unsigned char D_004A2A10[4];
+extern const unsigned char kPatchLODLevels[4];
 
 INCLUDE_ASM("main/gamerender", __17cUnknownPatchPass);
 #ifdef SKIP_ASM
@@ -737,10 +737,10 @@ void cUnknownPatchPass::func_0022C410(tPatchRecord* patch, bool crossing)
     level2 = bracket(Unknown28, level2, Unknown2C);
     level3 = bracket(Unknown28, level3, Unknown2C);
     unsigned char lod[4];
-    lod[0] = D_004A2A10[static_cast<int>(level0)];
-    lod[1] = D_004A2A10[static_cast<int>(level1)];
-    lod[2] = D_004A2A10[static_cast<int>(level2)];
-    lod[3] = D_004A2A10[static_cast<int>(level3)];
+    lod[0] = kPatchLODLevels[static_cast<int>(level0)];
+    lod[1] = kPatchLODLevels[static_cast<int>(level1)];
+    lod[2] = kPatchLODLevels[static_cast<int>(level2)];
+    lod[3] = kPatchLODLevels[static_cast<int>(level3)];
     int indices[2];
     indices[0] = patch->m_sTextures[0];
     indices[1] = patch->m_sTextures[1];

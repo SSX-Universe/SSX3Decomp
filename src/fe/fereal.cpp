@@ -75,23 +75,23 @@ extern const char D_004612B8[];
 extern const char D_004612D0[];
 extern const char D_004612E8[];
 extern const char D_00461308[];
-const char* D_00441248[4] = { D_004612B8, D_004612D0, D_004612E8, D_00461308 };
+const char* kIntroMovieFilenames[4] = { D_004612B8, D_004612D0, D_004612E8, D_00461308 };
 
 // This unit's small data, in retail order (see docs/unnamed_symbols.md). D_00460B68 is the front end's character
 // animation list file ("|data/char/fe.afl"); D_004A1408 is the empty string in fe/festatecharsetup's small data.
 extern const char D_00460B68[];
 extern const char D_004A1408[];
-bool D_004A19B8 = false;
-const char* D_004A19C0[1] = { D_00460B68 };
+bool gResetProfilesOnGainFocus = false;
+const char* kFEAnimListFiles[1] = { D_00460B68 };
 int cRealFE::mStartState = 0;
 int D_004A19C8 = 1; // no users
 unsigned int cRealFE::mMovieList = 7;
-int D_004A19D0 = 0; // the movie being played, as a movie play flag
-int D_004A19D4 = 0;
+int gFEMoviePlaying = 0; // the movie being played, as a movie play flag
+int gMultiplayerMode = 0;
 bool gInLodge = false;
-int D_004A19DC = 0;
-const char* D_004A19E0 = D_004A1408; // the last movie's two sound tracks
-const char* D_004A19E4 = D_004A1408;
+int gWorldCircuitFromFE = 0;
+const char* kpMovieSoundTrack1 = D_004A1408; // the last movie's two sound tracks
+const char* kpMovieSoundTrack2 = D_004A1408;
 
 INCLUDE_ASM("fe/fereal", setNumStates__12cFEFlowStatec);
 #ifdef SKIP_ASM
@@ -132,7 +132,7 @@ void cFEFlowState::setValue(char state, char value)
 }
 #endif
 
-extern int D_004A19DC; // set when the world circuit starts from the front end (the game load screen clears it)
+extern int gWorldCircuitFromFE; // set when the world circuit starts from the front end (the game load screen clears it)
 
 // True on the online front-end path (cFEStateNet::fePathIsOnline without a state).
 static inline bool onlinePath()
@@ -212,7 +212,7 @@ cUIState* cFECustom::getNextState(cUIState* state, int id)
             return new ("cFEStateNetConfig", 0, 0) cFEStateNetConfig(mpEngine);
         }
     case 22:
-        D_004A19D4 = id != 0;
+        gMultiplayerMode = id != 0;
         return new ("cFEStateCharSelect", 0, 0) cFEStateCharSelect(mpEngine, 0);
     case 23:
         SSXApp->setNextModule(new ("cPreGameLoadScreen", 0x100, 0) cPreGameLoadScreen);
@@ -241,7 +241,7 @@ cUIState* cFECustom::getNextState(cUIState* state, int id)
                     cBENewRaceInterface::bIsBamLocation = one;
                 }
                 race->submit();
-                D_004A19DC = 1;
+                gWorldCircuitFromFE = 1;
                 SSXApp->setNextModule(new ("cPreGameLoadScreen", 0x100, 0) cPreGameLoadScreen);
                 break;
             case kGAMEPATH_MULTIPLAYER:
@@ -257,7 +257,7 @@ cUIState* cFECustom::getNextState(cUIState* state, int id)
             if (onlinePath()) {
                 return new ("cFEStateOnlineMainMenu", 0, 0) cFEStateOnlineMainMenu(mpEngine);
             }
-            if (D_004A19D4 != 0 && state->mUserNum == 1) {
+            if (gMultiplayerMode != 0 && state->mUserNum == 1) {
                 return new ("cFEStateMPCircuit", 0, 0) cFEStateMPCircuit(mpEngine);
             }
             switch (static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace))->getGamePath()) {
@@ -274,7 +274,7 @@ cUIState* cFECustom::getNextState(cUIState* state, int id)
                 if (state->mUserNum == 0) {
                     return new ("cFEStateCharSelect", 0, 0) cFEStateCharSelect(mpEngine, 1);
                 }
-                if (D_004A19D4 != 0) {
+                if (gMultiplayerMode != 0) {
                     return new ("cFEStateMPCircuit", 0, 0) cFEStateMPCircuit(mpEngine);
                 }
                 cUITemplate_MAP::mPeak = 1;
@@ -446,7 +446,7 @@ cUIState* cFECustom::getPrevState(cUIState* state, int id)
 {
     switch (state->getHashName()) {
     case 9:
-        if (D_004A1A70 == 1) {
+        if (gFEPath == 1) {
             return new ("cFEStateOnlineMainMenu", 0, 0) cFEStateOnlineMainMenu(mpEngine);
         }
         switch (static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace))->getGamePath()) {
@@ -526,7 +526,7 @@ cUIState* cFECustom::getPrevState(cUIState* state, int id)
             SSXApp->setNextModule(new ("cPreGameLoadScreen", 0x100, 0) cPreGameLoadScreen);
             return 0;
         case 2:
-            if (D_004A1A70 == 1) {
+            if (gFEPath == 1) {
                 return new ("cFEStateNetSSXWorld", 0, 0) cFEStateNetSSXWorld(mpEngine);
             }
             return 0;
@@ -611,16 +611,16 @@ cRealFE::~cRealFE()
 
 INCLUDE_ASM("fe/fereal", gainFocus__7cRealFE);
 #ifdef SKIP_ASM
-// D_004A19B8 (be/be.h) has the next gainFocus start from new profiles and cleared rules.
+// gResetProfilesOnGainFocus (be/be.h) has the next gainFocus start from new profiles and cleared rules.
 
 void cRealFE::gainFocus()
 {
-    if (D_004A19B8) {
+    if (gResetProfilesOnGainFocus) {
         cBE::getBE()->newProfile(0);
         cBE::getBE()->newProfile(1);
         cBE::getBE()->newProfile(2);
         MEM_fill(&cBERules::mRules, 0, sizeof(cBERules::mRules));
-        D_004A19B8 = false;
+        gResetProfilesOnGainFocus = false;
     }
     mMovieSkippable = false;
     mWaitRenderNum = 0;
@@ -809,30 +809,30 @@ void cRealFE::update()
     cFadeScreen::update();
     if (mpMoviePlayer == 0 && mMovieList != 0) {
         mpMoviePlayer = new ("MoviePlayer", 0x100, 0) cMoviePlayer;
-        cAudioInterface::bxAudio()->GetMusicSys()->func_002B3A70();
+        cAudioInterface::bxAudio()->GetMusicSys()->MUSIC_Pause();
         tMoviePlayOptions options;
         options.SetDefaults();
         mMovieSkippable = false;
         if (mMovieList & 1) {
-            options.sVideoFileName = D_00441248[0];
+            options.sVideoFileName = kIntroMovieFilenames[0];
             mMovieList &= ~1u;
-            D_004A19D0 = 1;
+            gFEMoviePlaying = 1;
         } else if (mMovieList & 2) {
-            options.sVideoFileName = D_00441248[1];
+            options.sVideoFileName = kIntroMovieFilenames[1];
             mMovieList &= ~2u;
-            D_004A19D0 = 2;
+            gFEMoviePlaying = 2;
         } else if (mMovieList & 4) {
             cBE::getBE()->getInterface(kInt_Option);
             int language = cBEOptionInterface::mOption.iLanguage;
             if (language == 0 && cAudioInterface::bxAudio()->func_00289DE0()) {
-                options.sVideoFileName = D_00441248[2];
-                options.sAudioFileName = D_004A19E0;
+                options.sVideoFileName = kIntroMovieFilenames[2];
+                options.sAudioFileName = kpMovieSoundTrack1;
             } else {
-                options.sVideoFileName = D_00441248[3];
-                options.sAudioFileName = D_004A19E4;
+                options.sVideoFileName = kIntroMovieFilenames[3];
+                options.sAudioFileName = kpMovieSoundTrack2;
             }
             mMovieList &= ~4u;
-            D_004A19D0 = 4;
+            gFEMoviePlaying = 4;
             mMovieSkippable = true;
         }
         options.bSoundOn = true;
@@ -861,7 +861,7 @@ void cRealFE::update()
             mpMoviePlayer = 0;
             mMovieSkippable = false;
             if (mMovieList == 0) {
-                func_002B3A98(cAudioInterface::bxAudio()->GetMusicSys());
+                MUSIC_Resume(cAudioInterface::bxAudio()->GetMusicSys());
             }
         }
     } else {
@@ -895,7 +895,7 @@ void cRealFE::loadCharAnimations()
     int handle;
     FILESYS_addbigsync("data/char/anm.big", 0, 100, &handle);
     for (int i = 0; i < 1; i++) {
-        cAdfDataSource* source = new ("AdfDataSourceFE", 0, 0) cAdfDataSource(D_004A19C0[i]);
+        cAdfDataSource* source = new ("AdfDataSourceFE", 0, 0) cAdfDataSource(kFEAnimListFiles[i]);
         cAnimDataBase::TheAnimDataBase->DataSources[static_cast<unsigned char>(i)] = source;
         cGameAnimMap::TheGameAnimMap->addSource(i, source);
     }
@@ -949,8 +949,8 @@ void cRealFE::loadStartState()
         cFEStateRelogin* relogin = new ("cFEStateRelogin", 0, 0) cFEStateRelogin(mpUIEngine);
         mpUIEngine->getStateStack()->push(relogin);
         cCommSystem::mCommSystem->closeChannel(cGameComm::mGameComm->mChannel);
-        func_00266E88(D_004A33F4);
-        voipStop(D_004A33F4);
+        func_00266E88(VoipMan);
+        voipStop(VoipMan);
         LobbyMan::mLobbyMan->connect(1);
         static_cast<cBENetworkInterface*>(SSXApp->BE->getInterface(kInt_Network))->restoreCharProfile(0);
         cBE::getBE()->newProfile(1);

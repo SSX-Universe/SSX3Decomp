@@ -222,7 +222,7 @@ void tUnknownGSPacket::setTest(int depthTest, int alphaTest, int aref, int conte
 #endif
 
 // Where func_003627A8 builds the tags of a list sent as a DMA subroutine (no source name).
-extern unsigned long D_00505A80[];
+extern unsigned long gGSPacketCall[];
 
 INCLUDE_ASM("render/bxps2ds", func_003627A8__16tUnknownGSPacketRPUli);
 #ifdef SKIP_ASM
@@ -233,7 +233,7 @@ void tUnknownGSPacket::func_003627A8(unsigned long*& chain, int type)
     }
     switch (type) {
     case 0:
-        Unknown4 = D_00505A80;
+        Unknown4 = gGSPacketCall;
         Unknown4[0] = (Unknown0 + 2) | 0x60000000; // DMA ret
         Unknown4[1] = 0;
         Unknown4[2] = 0;
@@ -241,7 +241,7 @@ void tUnknownGSPacket::func_003627A8(unsigned long*& chain, int type)
         Unknown4[4] = static_cast<unsigned long>(Unknown0 | 0x8000) | static_cast<unsigned long>(1) << 60; // GIF tag
         Unknown4[5] = 0xE;
         Unknown4 += 6;
-        chain[0] = static_cast<unsigned long>(reinterpret_cast<unsigned int>(D_00505A80)) << 32 | 0x50000000; // DMA call
+        chain[0] = static_cast<unsigned long>(reinterpret_cast<unsigned int>(gGSPacketCall)) << 32 | 0x50000000; // DMA call
         chain[1] = 0;
         chain += 2;
         break;
@@ -293,7 +293,7 @@ void cPS2DeferManager::Init()
 {
     Unknown57484 = 0;
     Clear();
-    cPS2GraphicsMan* gfx = static_cast<cPS2GraphicsMan*>(D_004A5B80);
+    cPS2GraphicsMan* gfx = static_cast<cPS2GraphicsMan*>(GrMan);
     gfx->SetDefaultDrawState();
     gfx->SetAlphaSort(0, 0);
     gfx->SetPixelTest(1, 0, 0x14);
@@ -338,7 +338,7 @@ void cPS2DeferManager::Clear()
     Unknown57494 = 0;
     InvalidDCache(Unknown674A0, reinterpret_cast<char*>(Unknown674A0) + sizeof(Unknown674A0) - 1);
     InvalidDCache(Buckets, reinterpret_cast<char*>(Buckets) + sizeof(Buckets) - 1);
-    MEM_fill(D_004A5B84, 0, 0x400);
+    MEM_fill(gpScratchpadWork, 0, 0x400);
     storeScratchpad(Unknown674A0, sizeof(Unknown674A0), 2);
     storeScratchpad(Buckets, sizeof(Buckets), 2);
     NumSortSlots = 0;
@@ -443,7 +443,7 @@ void cPS2DeferManager::func_00362DE8()
 {
     Unknown67CA0 = 0;
     SyncDCache(Packets, reinterpret_cast<char*>(&Packets[mNumSubmitDMA]) - 1);
-    tUnknownScratchpadRing* ring = D_004A4474;
+    tUnknownScratchpadRing* ring = SPRMan;
     int bytes = ring->DefaultSize << 4;
     int chunk = bytes / sizeof(tUnknownDeferPacket);
     int chunks = mNumSubmitDMA / chunk;
@@ -487,12 +487,12 @@ void cPS2DeferManager::BuildChain(unsigned long** chain, unsigned int* head, cha
     func_00364360(&p);
     RadixSortSlots();
     func_003666F8();
-    tUnknownScratchpadRing* ring = D_004A4474;
+    tUnknownScratchpadRing* ring = SPRMan;
     int mode = ring->Unknown00;
     ring->func_0038F300(5);
-    cPS2GraphicsMan* gfx = static_cast<cPS2GraphicsMan*>(D_004A5B80);
+    cPS2GraphicsMan* gfx = static_cast<cPS2GraphicsMan*>(GrMan);
     cPS2TexMan* texMan = gfx->mpTexMan;
-    texMan->ResetActiveTextures();
+    texMan->ClearActiveTextures();
     texMan->mTexMem.copyToScratchpad();
     if (NumSortSlots != 0) {
         int index = 0;
@@ -690,7 +690,7 @@ void cPS2DeferManager::SetupDrawState(const cDrawStateList* drawStateList, int u
         }
     }
     if (((currentState(this)->Unknown0[1] & 0x400000) >> 22) != ((asState(drawStateList)->Unknown0[1] & 0x400000) >> 22)) {
-        cPS2GraphicsMan* gfx = static_cast<cPS2GraphicsMan*>(D_004A5B80);
+        cPS2GraphicsMan* gfx = static_cast<cPS2GraphicsMan*>(GrMan);
         packet.setZBuffer(gfx->Unknown5A80, gfx->Unknown5A40, (asState(drawStateList)->Unknown0[1] & 0x400000) >> 22, 0);
         packet.setZBuffer(gfx->Unknown5A80, gfx->Unknown5A40, (asState(drawStateList)->Unknown0[1] & 0x400000) >> 22, 1);
     }
@@ -723,14 +723,14 @@ void cPS2DeferManager::SetupDrawState(const cDrawStateList* drawStateList, int u
 
 INCLUDE_ASM("render/bxps2ds", RadixSortSlots__16cPS2DeferManager);
 #ifdef SKIP_ASM
-extern tUnknownDeferSortSlot D_00505B70[]; // the radix sort's second buffer (no source name)
+extern tUnknownDeferSortSlot gRadixSortBuffer[]; // the radix sort's second buffer (no source name)
 
 // Unnamed: sorts the used sort slots by their keys (a radix sort, a byte at a time).
 void cPS2DeferManager::RadixSortSlots()
 {
-    tUnknownScratchpadRing* ring = D_004A4474;
+    tUnknownScratchpadRing* ring = SPRMan;
     tUnknownDeferSortSlot* src = SortSlots;
-    tUnknownDeferSortSlot* dst = D_00505B70;
+    tUnknownDeferSortSlot* dst = gRadixSortBuffer;
     int count = NumSortSlots;
     int (*counts)[257] = reinterpret_cast<int (*)[257]>(ring->GetBuffer(0, -1, 0));
     int i;

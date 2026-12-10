@@ -134,8 +134,8 @@ public:
     void setPopOnEnd(bool pop) { mbPopOnEnd = pop; }
     void setPassword(bool password) { mbPassword = password; }
     void setIncludeTab(bool include) { setIncludeKey(eKeyboard_TAB, include, eKeyStateType_Both); }
-    void setIncludeUpArrow(bool include) { setIncludeKey(eKeyboard_UARROW, include, eKeyStateType_Both); }
-    void setIncludeDownArrow(bool include) { setIncludeKey(eKeyboard_DARROW, include, eKeyStateType_Both); }
+    void setIncludeUp(bool include) { setIncludeKey(eKeyboard_UARROW, include, eKeyStateType_Both); }
+    void setIncludeDown(bool include) { setIncludeKey(eKeyboard_DARROW, include, eKeyStateType_Both); }
     void setIncludeBackslash(bool include) { setIncludeKey(eKeyboard_BACKSLASH, include, eKeyStateType_Both); }
     void setIncludeForwardSlash(bool include) { setIncludeKey(eKeyboard_FORWARDSLASH, include, eKeyStateType_Both); }
     int getMinCharacters() const { return miMinCharacters; }

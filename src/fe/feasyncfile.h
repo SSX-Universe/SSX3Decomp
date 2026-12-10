@@ -5,7 +5,7 @@
 #include "be/belibrary.h"
 
 // The path prefix of the map pictures (unnamed small data; points at "|map_mtn").
-extern const char* D_004A19F0;
+extern const char* gMap_3PeakFilename;
 // The path prefixes of the three single-peak pictures.
 extern const char* gMap_1PeakFilenames[];
 

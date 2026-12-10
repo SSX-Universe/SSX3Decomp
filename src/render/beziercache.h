@@ -43,7 +43,7 @@ struct tUnknownBezierCache {
     void BuildNormals(const tPatchRecord* patch, t3Vector* out, int level); // descriptive name
     // Unnamed (cPS2BezierMan::DrawPatches): gets the patch a cache entry at level and returns its index (-1 if
     // none is free).
-    int CachePatch(const tPatchRecord* patch, int level, int view, bool flag); // descriptive name
+    int CachePatch(const tPatchRecord* patch, int level, int view, bool flag);
     // Unnamed: marks the cache entries of count list entries as used in this view (bit view, and 0xC).
     void func_00374A88(int count, const tUnknownPatchEntry* entries, int level, int view);
     void func_00374AE0(int count, const tUnknownMixedPatchEntry* entries, int level, int view);

@@ -14,7 +14,7 @@ struct tUnknownBoltOnSlot {
     tUnknownBoltOnSlot();
 
     /* 0x0 */ int mEmitterSlot; // cAttachedEmitterFX's slot, or -1
-    /* 0x4 */ int Unknown4;     // the second argument of cAttachedEmitterFX::func_002F2130
+    /* 0x4 */ int Unknown4;     // the second argument of cAttachedEmitterFX::addEmitter
     /* 0x8 */ int mType;        // its first argument
 };
 
@@ -25,9 +25,9 @@ public:
     cBoltOnFXInterface(cRider* rider, cAttachedEmitterFX* emitters);
     cBoltOnFXInterface(cFERider* rider, cAttachedEmitterFX* emitters);
     void BoltOnsHaveBeenUpdated(); // sets Unknown00
-    void func_002ECAF0();                       // marks every slot free
-    int func_002ECBC0(int type, int unknown);   // the slot running that effect, else starts it
-    int func_002ECC28(int type, int unknown);   // starts the effect in a free slot; returns the slot, or 0
+    void resetSlots();                       // marks every slot free
+    int findSlot(int type, int unknown);   // the slot running that effect, else starts it
+    int addSlot(int type, int unknown);   // starts the effect in a free slot; returns the slot, or 0
     // Starts the effects of the rider's fitted bolt-ons and stops the rest (unnamed; func_002ECF78 calls it
     // while Unknown00 is set).
     void func_002ECCB8();

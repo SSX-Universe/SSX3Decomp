@@ -6,8 +6,8 @@ struct tUnknownSjisRange {
     unsigned short base;
     unsigned short first;
 };
-extern tUnknownSjisRange D_00445940[]; // digits, upper case, lower case
-extern unsigned short D_00445950[];    // the punctuation, in ASCII order from the space
+extern tUnknownSjisRange kSjisAsciiRanges[]; // digits, upper case, lower case
+extern unsigned short kSjisPunctuation[];    // the punctuation, in ASCII order from the space
 
 INCLUDE_ASM("_Unknown/func_002C2338", func_002C2338__FUc);
 #ifdef SKIP_ASM
@@ -36,9 +36,9 @@ short func_002C2338(unsigned char ascii)
         return 0;
     }
     if (offset != 0) {
-        code = D_00445950[(ascii - 0x20) + 1 - offset];
+        code = kSjisPunctuation[(ascii - 0x20) + 1 - offset];
     } else {
-        code = D_00445940[range].base + ascii - D_00445940[range].first;
+        code = kSjisAsciiRanges[range].base + ascii - kSjisAsciiRanges[range].first;
     }
     return (code << 8) | (code >> 8);
 }

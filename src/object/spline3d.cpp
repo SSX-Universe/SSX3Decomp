@@ -60,7 +60,7 @@ bool cSpline::isVisible() const
     tSplineRecord* spline = cObjectInterface::getWorld()->getSplineResource(SplineId);
     t4Vector boxMin(spline->mBoxMin, 1.0f);
     t4Vector boxMax(spline->mBoxMax, 1.0f);
-    return D_004A5B80->ClipBoundBox(boxMin, boxMax, D_004A5B80->GetNetMatrix()) != 1;
+    return GrMan->ClipBoundBox(boxMin, boxMax, GrMan->GetNetMatrix()) != 1;
 }
 #endif
 
@@ -71,7 +71,7 @@ void cSpline::draw(const tARGB& colour)
 {
     cSplineSegment* segment = getStartSegment();
     int numSegments = getNumSegments();
-    cGraphicsMan* graphics = D_004A5B80;
+    cGraphicsMan* graphics = GrMan;
     graphics->SetTexture(-1, 0);
     graphics->SetBlendMode(1);
     for (int i = 0; i < numSegments; i++) {
@@ -123,8 +123,8 @@ INCLUDE_ASM("object/spline3d", isVisible__C14cSplineSegment);
 #ifdef SKIP_ASM
 bool cSplineSegment::isVisible() const
 {
-    return D_004A5B80->ClipBoundBox(t4Vector(mBoxMin, 1.0f), t4Vector(mBoxMax, 1.0f),
-                                    D_004A5B80->GetNetMatrix()) != 1;
+    return GrMan->ClipBoundBox(t4Vector(mBoxMin, 1.0f), t4Vector(mBoxMax, 1.0f),
+                                    GrMan->GetNetMatrix()) != 1;
 }
 #endif
 

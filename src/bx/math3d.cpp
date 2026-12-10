@@ -5,18 +5,18 @@
 
 // The arcsine/arctangent polynomial shared by fASin and fATan, in small data (unnamed; see
 // docs/unnamed_symbols.md).
-extern float D_004A3EE0;
-extern float D_004A3EE4;
-extern float D_004A3EE8;
-extern float D_004A3EEC;
+extern float kASinCoeff1;
+extern float kASinCoeff2;
+extern float kASinCoeff3;
+extern float kASinCoeff4;
 
 // bx/math3d.cpp (the July 17 prototype asserts name it): 3D math helpers and, on the PS2, the out-of-line
 // EA::Math functions (fSinCos, fSin, fCos, fASin, fATan).
 
-float D_004A3EE0 = 0.167702273f;
-float D_004A3EE4 = 0.0676585063f;
-float D_004A3EE8 = 0.0520050302f;
-float D_004A3EEC = 0.0549847297f;
+float kASinCoeff1 = 0.167702273f;
+float kASinCoeff2 = 0.0676585063f;
+float kASinCoeff3 = 0.0520050302f;
+float kASinCoeff4 = 0.0549847297f;
 
 INCLUDE_ASM("bx/math3d", det2x2__Fffff);
 #ifdef SKIP_ASM
@@ -403,27 +403,27 @@ INCLUDE_ASM("bx/math3d", fASin__Q22EA4Mathf);
 float EA::Math::fASin(float x)
 {
     if (x < -0.70710677f) {
-        float c0 = D_004A3EE0;
-        float c1 = D_004A3EE4;
-        float c2 = D_004A3EE8;
-        float c3 = D_004A3EEC;
+        float c0 = kASinCoeff1;
+        float c1 = kASinCoeff2;
+        float c2 = kASinCoeff3;
+        float c3 = kASinCoeff4;
         float t = 1.0f - x * x;
         x = fSqrt(t);
         return x * (t * (c0 + t * (c1 + t * (c2 + t * c3))) + 1.0f) + -kPi / 2.0f;
     }
     if (x > 0.70710677f) {
-        float c0 = D_004A3EE0;
-        float c1 = D_004A3EE4;
-        float c2 = D_004A3EE8;
-        float c3 = D_004A3EEC;
+        float c0 = kASinCoeff1;
+        float c1 = kASinCoeff2;
+        float c2 = kASinCoeff3;
+        float c3 = kASinCoeff4;
         float t = 1.0f - x * x;
         x = fSqrt(t);
         return kPi / 2.0f - x * (t * (c0 + t * (c1 + t * (c2 + t * c3))) + 1.0f);
     }
-    float c0 = D_004A3EE0;
-    float c1 = D_004A3EE4;
-    float c2 = D_004A3EE8;
-    float c3 = D_004A3EEC;
+    float c0 = kASinCoeff1;
+    float c1 = kASinCoeff2;
+    float c2 = kASinCoeff3;
+    float c3 = kASinCoeff4;
     float t = x * x;
     return t * (c0 + t * (c1 + t * (c2 + t * c3))) * x + x;
 }
@@ -439,27 +439,27 @@ INCLUDE_ASM("bx/math3d", fATan__Q22EA4Mathf);
 float EA::Math::fATan(float x)
 {
     if (x < -1.0f) {
-        float c0 = D_004A3EE0;
-        float c1 = D_004A3EE4;
-        float c2 = D_004A3EE8;
-        float c3 = D_004A3EEC;
+        float c0 = kASinCoeff1;
+        float c1 = kASinCoeff2;
+        float c2 = kASinCoeff3;
+        float c3 = kASinCoeff4;
         float t = 1.0f / (x * x + 1.0f);
         x = fSqrt(t);
         return x * (t * (c0 + t * (c1 + t * (c2 + t * c3))) + 1.0f) + -kPi / 2.0f;
     }
     if (x > 1.0f) {
-        float c0 = D_004A3EE0;
-        float c1 = D_004A3EE4;
-        float c2 = D_004A3EE8;
-        float c3 = D_004A3EEC;
+        float c0 = kASinCoeff1;
+        float c1 = kASinCoeff2;
+        float c2 = kASinCoeff3;
+        float c3 = kASinCoeff4;
         float t = 1.0f / (x * x + 1.0f);
         x = fSqrt(t);
         return kPi / 2.0f - x * (t * (c0 + t * (c1 + t * (c2 + t * c3))) + 1.0f);
     }
-    float c0 = D_004A3EE0;
-    float c1 = D_004A3EE4;
-    float c2 = D_004A3EE8;
-    float c3 = D_004A3EEC;
+    float c0 = kASinCoeff1;
+    float c1 = kASinCoeff2;
+    float c2 = kASinCoeff3;
+    float c3 = kASinCoeff4;
     float x2 = x * x;
     float t = x2 / (x2 + 1.0f);
     float root = fSqrt(t);

@@ -26,7 +26,7 @@
 // other files only refer to them, so they are all defined here. D_004A1240 is the "---" shown for an empty score entry.
 extern char D_0045AAC0[];
 
-int D_004A11E8 = 0;
+int gTotalNumBolts = 0;
 cBE* cBE::instance = 0;
 int cBE::BEInitialized = 0;
 int cBE::currentState = 4;
@@ -41,7 +41,7 @@ cBECharacterInterface* cBECharacterInterface::instance = 0;
 cBEOptionInterface* cBEOptionInterface::instance = 0;
 cBEBAGTInterface* cBEBAGTInterface::instance = 0;
 cBEEconInterface* cBEEconInterface::instance = 0;
-tBERelationDB D_004A1218[1] = { { 1, 0, 0 } };
+tBERelationDB kDefaultRelation[1] = { { 1, 0, 0 } };
 cBESaveInterface* cBESaveInterface::instance = 0;
 char* cBESaveInterface::buffer = 0;
 char* cBESaveInterface::replayBuffer = 0;
@@ -53,16 +53,16 @@ char D_004A1230[] = "BERace";
 cBEMissionInterface* cBEMissionInterface::instance = 0;
 int D_004A123C = 0;
 char D_004A1240[] = "---";
-char* D_004A1244 = D_004A1240;
+char* kpEmptyScoreName = D_004A1240;
 cBEScoreInterface* cBEScoreInterface::instance = 0;
 cBEAggressionInterface* cBEAggressionInterface::instance = 0;
 cBE* cBEState::pBE = 0;
 cBEPostRaceState* cBEPostRaceState::instance = 0;
 cBEPreRaceState* cBEPreRaceState::instance = 0;
-signed char D_004A125C = -1;
+signed char gBackupCharacter = -1;
 int gNextEarningsLimit = 0;
 cBERewardInterface* cBERewardInterface::instance = 0;
-int D_004A1268[2] = { -1, -1 };
+int gLastAwardedReward[2] = { -1, -1 };
 char* gRewardsFileName = D_0045AAC0;
 
 INCLUDE_ASM("be/be", getBE__3cBE);

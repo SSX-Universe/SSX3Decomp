@@ -21,7 +21,7 @@ typedef struct {
     void (*Unknown1E0)(int frames, void* source, void* dest, float gain);
 } tUnknownMixer;
 
-extern tUnknownMixer D_00515B40;
+extern tUnknownMixer sndmix;
 extern char D_00515D80[];                 // the effect send buffer; the idle count is at 0x1800
 extern char* D_00515D40;                  // the effect description
 extern tUnknownNode** D_00515D44;         // its nodes
@@ -50,33 +50,33 @@ void func_003CBC58(int frames)
     char* buffer;
 
     memset(done, 0, 0x18);
-    if (D_00515B40.Unknown14 != 0) {
-        func_003C51E8(D_00515B40.Unknown14, D_00515D80, frames * 4);
+    if (sndmix.Unknown14 != 0) {
+        func_003C51E8(sndmix.Unknown14, D_00515D80, frames * 4);
         memset(D_00515D80, 0, frames * 4);
         return;
     }
     buffer = D_00515D80;
-    scratch = D_00515B40.UnknownB0;
-    wet = D_00515B40.UnknownB4;
+    scratch = sndmix.UnknownB0;
+    wet = sndmix.UnknownB4;
     if (++*(int*)(buffer + 0x1800) >= 3000) {
         return;
     }
     if (SNDI_getb__FPvi(D_00515D40 + (D_00515D58 * 4 + 4), 4) != 0) {
         func_003CF798(D_00515D44[D_00517600], buffer);
-        for (i = 0; i < D_00515B40.Unknown05; i++) {
+        for (i = 0; i < sndmix.Unknown05; i++) {
             if (done[i] != 0)
                 continue;
             node = D_00515D48[i + 1];
             if (node == 0)
                 continue;
             node->Process(node, frames, scratch, wet, i + 1);
-            D_00515B40.Unknown1E0(frames, wet, D_00515B40.UnknownD0[i], 1.0f);
+            sndmix.Unknown1E0(frames, wet, sndmix.UnknownD0[i], 1.0f);
             done[i] = 1;
             table = (signed char*)D_0044E164[D_00515D58];
-            route = table + D_00515B40.Unknown05 * 36 + i * 6;
-            for (j = 0; j < D_00515B40.Unknown05; j++, route++) {
+            route = table + sndmix.Unknown05 * 36 + i * 6;
+            for (j = 0; j < sndmix.Unknown05; j++, route++) {
                 if (*route >= 0) {
-                    D_00515B40.Unknown1E0(frames, wet, D_00515B40.UnknownD0[*route], 1.0f);
+                    sndmix.Unknown1E0(frames, wet, sndmix.UnknownD0[*route], 1.0f);
                     done[*route] = 1;
                 }
             }

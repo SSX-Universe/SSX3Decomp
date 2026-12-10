@@ -228,7 +228,7 @@ void cObjectInterface::renderSimpleLightHalo(const t4Vector& position, const t4V
 {
     if (!cGraphicsMan::TheGraphicsMan->GetOutCode(position)) {
         tARGB argb(colour.w, colour.x, colour.y, colour.z);
-        cGraphicsMan* graphics = D_004A5B80;
+        cGraphicsMan* graphics = GrMan;
         graphics->PushDrawState();
         graphics->SetDrawState(sDrawState::s_defaultDrawState);
         graphics->CurrentDrawState()->depthMaskMode(1);

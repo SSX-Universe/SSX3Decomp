@@ -36,8 +36,8 @@ public:
     int getCashReward(int medal, int location, int gameEvent);
     // Sets, adds to and adds to the current rider's money (players 0 and 1 only).
     void setMoney(int profile, int character, int money);
-    int addMoney(int profile, int character, int amount); // descriptive name
-    int addMoney(int rider, int amount); // descriptive name
+    int addMoney(int profile, int character, int amount);
+    int addMoney(int rider, int amount);
     virtual void submit();
     virtual void discard();
     cBEEconInterface() : cBEInterface(kNoInit) {}

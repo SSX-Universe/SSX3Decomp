@@ -38,21 +38,21 @@ public:
     cCrowdMan2d();
     ~cCrowdMan2d();
 
-    void func_002292E0();                                  // resets the timers and flashes
-    void func_00229398();                                  // removes all instances
-    void func_00229408(unsigned int section);              // removes the instances of a world section
-    void func_00229498();                                  // restarts
-    void func_002294C8();                                  // advances the animation and the flashes
-    void func_00229530();                                  // makes new flashes
-    void func_00229738(const t4Vector& position, int life); // adds a flash
-    void func_00229788(tResourceID id);                    // adds an instance
-    void func_002297D8(tResourceID id);                    // removes an instance
+    void reset();                                  // resets the timers and flashes
+    void removeAll();                                  // removes all instances
+    void removeSection(unsigned int section);              // removes the instances of a world section
+    void clear();                                  // restarts
+    void update();                                  // advances the animation and the flashes
+    void updateLevel();                                  // makes new flashes
+    void addFlash(const t4Vector& position, int life); // adds a flash
+    void add(tResourceID id);                    // adds an instance
+    void remove(tResourceID id);                    // removes an instance
     void func_00229820(tResourceID id, int mesh, int context); // gives a mesh context the crowd material
-    void func_00229910(int slot, tResourceID id);          // puts an instance in a slot
-    void func_00229B90(int slot);                          // frees a slot
-    void func_00229BA8();                                  // draws the crowd (cGame::render)
-    void func_00229E20(cReplayFramePtr* data);             // saves to a replay frame
-    void func_00229E58(cReplayFramePtr* data);             // restores from a replay frame
+    void setSlot(int slot, tResourceID id);          // puts an instance in a slot
+    void clearSlot(int slot);                          // frees a slot
+    void renderFlashes();                                  // draws the crowd (cGame::render)
+    void writeToReplayFrame(cReplayFramePtr* data);             // saves to a replay frame
+    void readFromReplayFrame(cReplayFramePtr* data);             // restores from a replay frame
 
     /* 0x0000 */ void* mRender; // the 2D crowd renderer (visualfx/crowdrender2d)
     /* 0x0004 */ tUnknownCrowdAnim2D* mAnim;

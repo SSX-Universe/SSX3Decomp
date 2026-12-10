@@ -42,7 +42,7 @@ typedef struct {
     void (*Unknown1E0)(int frames, float* source, float* dest, float gain);
 } tUnknownMixer;
 
-extern tUnknownMixer D_00515B40;
+extern tUnknownMixer sndmix;
 extern float D_00515D80[]; // the effect send buffer
 
 void* memset(void* dest, int value, int size);
@@ -63,18 +63,18 @@ void func_003C85D0(float** outs, int frames)
     int framesMixed;
 
     for (i = 0; i < 1; i++) {
-        if (D_00515B40.Unknown0F[i] != 0 && D_00515B40.Unknown100[i] != 0.0f) {
-            func_003C7600(&D_00515B40.Unknown100[i], D_00515D80);
+        if (sndmix.Unknown0F[i] != 0 && sndmix.Unknown100[i] != 0.0f) {
+            func_003C7600(&sndmix.Unknown100[i], D_00515D80);
         }
     }
-    for (i = 0; i < D_00515B40.Unknown05; i++) {
-        memset(D_00515B40.UnknownD0[i], 0, frames * 4);
-        if (D_00515B40.UnknownE8[i] != 0.0f) {
-            func_003C7600(&D_00515B40.UnknownE8[i], D_00515B40.UnknownD0[i]);
+    for (i = 0; i < sndmix.Unknown05; i++) {
+        memset(sndmix.UnknownD0[i], 0, frames * 4);
+        if (sndmix.UnknownE8[i] != 0.0f) {
+            func_003C7600(&sndmix.UnknownE8[i], sndmix.UnknownD0[i]);
         }
     }
-    for (j = 0; j < D_00515B40.Unknown04; j++) {
-        voice = &D_00515B40.Unknown1DC[j];
+    for (j = 0; j < sndmix.Unknown04; j++) {
+        voice = &sndmix.Unknown1DC[j];
         if (voice->Unknown00 == 2) {
             if (voice->Unknown01 != 0) {
                 k = func_003C7AB0(voice);
@@ -85,21 +85,21 @@ void func_003C85D0(float** outs, int frames)
                 framesLeft = frames;
             }
             if (framesLeft != 0) {
-                framesMixed = voice->Unknown40->Process(voice->Unknown40, framesLeft, D_00515B40.UnknownB0,
-                                                        D_00515B40.UnknownB4, 0);
+                framesMixed = voice->Unknown40->Process(voice->Unknown40, framesLeft, sndmix.UnknownB0,
+                                                        sndmix.UnknownB4, 0);
                 if (framesMixed < 0) {
                     func_003C8430(j);
                 } else if (framesMixed != 0) {
-                    voice->Unknown3C = D_00515B40.UnknownB4[framesMixed - 1];
-                    for (i = 0; i < D_00515B40.Unknown05; i++) {
+                    voice->Unknown3C = sndmix.UnknownB4[framesMixed - 1];
+                    for (i = 0; i < sndmix.Unknown05; i++) {
                         if (voice->Unknown1C[i] != 0.0f) {
-                            D_00515B40.Unknown1E0(framesMixed, D_00515B40.UnknownB4, D_00515B40.UnknownD0[i] + k,
+                            sndmix.Unknown1E0(framesMixed, sndmix.UnknownB4, sndmix.UnknownD0[i] + k,
                                                   voice->Unknown1C[i]);
                         }
                     }
                     for (i = 0; i < 1; i++) {
-                        if (D_00515B40.Unknown0F[i] != 0 && voice->Unknown38[i] != 0.0f) {
-                            D_00515B40.Unknown1E0(framesMixed, D_00515B40.UnknownB4, D_00515D80 + k,
+                        if (sndmix.Unknown0F[i] != 0 && voice->Unknown38[i] != 0.0f) {
+                            sndmix.Unknown1E0(framesMixed, sndmix.UnknownB4, D_00515D80 + k,
                                                   voice->Unknown38[i]);
                             *(int*)((char*)D_00515D80 + 0x1800) = 0;
                         }
@@ -108,16 +108,16 @@ void func_003C85D0(float** outs, int frames)
             }
         }
     }
-    if (D_00515B40.Unknown10 != 0) {
-        D_00515B40.Unknown10(frames);
+    if (sndmix.Unknown10 != 0) {
+        sndmix.Unknown10(frames);
     }
-    for (i = 0; i < D_00515B40.Unknown05; i++) {
-        if (D_00515B40.Unknown11C[i] != 0) {
-            D_00515B40.Unknown11C[i]->Process(D_00515B40.Unknown11C[i], frames, D_00515B40.UnknownD0[i],
-                                              D_00515B40.UnknownB0, 0);
-            D_00515B40.Unknown104[i]->Process(D_00515B40.Unknown104[i], frames, D_00515B40.UnknownB0, outs[i], 0);
+    for (i = 0; i < sndmix.Unknown05; i++) {
+        if (sndmix.Unknown11C[i] != 0) {
+            sndmix.Unknown11C[i]->Process(sndmix.Unknown11C[i], frames, sndmix.UnknownD0[i],
+                                              sndmix.UnknownB0, 0);
+            sndmix.Unknown104[i]->Process(sndmix.Unknown104[i], frames, sndmix.UnknownB0, outs[i], 0);
         } else {
-            D_00515B40.Unknown104[i]->Process(D_00515B40.Unknown104[i], frames, D_00515B40.UnknownD0[i], outs[i], 0);
+            sndmix.Unknown104[i]->Process(sndmix.Unknown104[i], frames, sndmix.UnknownD0[i], outs[i], 0);
         }
     }
 }

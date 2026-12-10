@@ -56,16 +56,16 @@ void cBoltOnFXInterface::func_002ECCB8()
                 continue;
             }
             if (kind >= 50) {
-                used[func_002ECBC0(kind - 50, item)] = 1;
-                used[func_002ECBC0(kind - 49, item)] = 1;
+                used[findSlot(kind - 50, item)] = 1;
+                used[findSlot(kind - 49, item)] = 1;
             } else {
-                used[func_002ECBC0(kind, item)] = 1;
+                used[findSlot(kind, item)] = 1;
             }
         }
     }
     for (int k = 0; k < 15; k++) {
         if (slots[k].mEmitterSlot != -1 && !used[k]) {
-            mEmitters->func_002F2218(slots[k].mEmitterSlot);
+            mEmitters->removeEmitter(slots[k].mEmitterSlot);
             slots[k].mEmitterSlot = -1;
         }
     }

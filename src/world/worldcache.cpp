@@ -520,7 +520,7 @@ void cWorldCache::signalPageLoadComplete(unsigned int uiPage)
 INCLUDE_ASM("world/worldcache", updatePages__11cWorldCache);
 #ifdef SKIP_ASM
 // A second graphics manager pointer (small data; see docs/unnamed_symbols.md).
-extern cGraphicsMan* D_004A5B80;
+extern cGraphicsMan* GrMan;
 
 // Retires the hull pages nothing has touched lately, then loads the queued page that matters most once the
 // stream is free.
@@ -549,12 +549,12 @@ void cWorldCache::updatePages()
         case kHullPage_Active:
             if (stale) {
                 m_HullPages[i].m_State = kHullPage_InActive;
-                m_HullPages[i].m_iRenderTick = D_004A5B80->getCurrentFrameCount();
+                m_HullPages[i].m_iRenderTick = GrMan->getCurrentFrameCount();
             }
             break;
         case kHullPage_InActive:
             // The page is kept until the frames that might still draw it are done.
-            if (D_004A5B80->getCurrentFrameCount() - m_HullPages[i].m_iRenderTick >= 5) {
+            if (GrMan->getCurrentFrameCount() - m_HullPages[i].m_iRenderTick >= 5) {
                 purgePage(i);
                 m_HullPages[i].m_State = kHullPage_Empty;
             }

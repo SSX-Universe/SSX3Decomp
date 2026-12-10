@@ -429,7 +429,7 @@ void setChallengeName(cUIText* text, int peak, int trophy, int medal);
 // Formats one trophy medal's statistics into the text.
 void setChallengeStats(cUIText* text, int userNum, int character, int peak, int trophy, int medal);
 // The best medal level of one trophy event (see docs/unnamed_symbols.md).
-int getTrophyMedal(int userNum, int character, int peak, int trophy, int medal);
+int getChallengeMedal(int userNum, int character, int peak, int trophy, int medal);
 
 // Counts the entries of gMedalsInfo[a][b] before the first negative one (at most 5, at least 1); unnamed.
 int func_001CE6F0(int a, int b);

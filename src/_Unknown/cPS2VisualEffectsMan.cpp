@@ -30,7 +30,7 @@ char D_004A3B90[] = "Shadow";
 char D_004A3B98[] = "Flags";
 char D_004A3BA0[] = "Tube";
 // The render states update() passes commonUpdate for each view.
-int D_004A3BA8[2] = {6, 7};
+int kVisualEffectsViewStates[2] = {6, 7};
 #endif
 
 INCLUDE_ASM("_Unknown/cPS2VisualEffectsMan", __20cPS2VisualEffectsMan);

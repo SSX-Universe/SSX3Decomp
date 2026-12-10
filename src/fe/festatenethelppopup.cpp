@@ -161,7 +161,7 @@ void cFEStateNetHelpPopup::createAndSetDescriptionString()
         description = new ("cFEStateNetHelpPopup", 0x100, 0) unsigned short[length];
         description[0] = 0;
         for (int i = 0; i < numStrings; i++) {
-            func_002C2688(description, strings[i]);
+            strcat(description, strings[i]);
         }
     }
     mpDescription->setUnicodeStringWrap(description);

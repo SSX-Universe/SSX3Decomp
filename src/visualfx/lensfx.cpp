@@ -64,7 +64,7 @@ void cLightHalo::Render(int view)
     colour.R = rgb.x;
     colour.G = rgb.y;
     colour.B = rgb.z;
-    cGraphicsMan* graphics = D_004A5B80;
+    cGraphicsMan* graphics = GrMan;
     if (mbRequestZSample) {
         colour.A = mpHalo->m_fOcclude[view];
         graphics->SetPixelTest(2, 0, 0x14);
@@ -101,7 +101,7 @@ INCLUDE_ASM("visualfx/lensfx", Process__10cLightHaloR9tViewInfo);
 // its depth is taken a radius towards the camera.
 void cLightHalo::Process(tViewInfo& viewInfo)
 {
-    cGraphicsMan* graphics = D_004A5B80;
+    cGraphicsMan* graphics = GrMan;
     t4Vector pos(mpHalo->m_fvWorldPos, 1.0f);
     if (graphics->GetOutCode(pos)) {
         mbOnScreen = 0;
@@ -150,7 +150,7 @@ cLensFxMan::cLensFxMan()
         mNumHalo[i][0] = 0;
         mNumHalo[i][1] = 0;
     }
-    D_004A5B80->SetLensFXCallBack(_drawFrameCallBack, this);
+    GrMan->SetLensFXCallBack(_drawFrameCallBack, this);
     cLensFxMan::mbDrawSun = 1;
 }
 #endif
@@ -191,7 +191,7 @@ INCLUDE_ASM("visualfx/lensfx", _$_10cLensFxMan);
 #ifdef SKIP_ASM
 cLensFxMan::~cLensFxMan()
 {
-    D_004A5B80->SetLensFXCallBack(0, 0);
+    GrMan->SetLensFXCallBack(0, 0);
     cLensFxMan::mbDrawSun = 0;
 }
 #endif
@@ -258,7 +258,7 @@ INCLUDE_ASM("visualfx/lensfx", ProcessLens__10cLensFxMani);
 void cLensFxMan::ProcessLens(int view)
 {
     int buffer = 0;
-    cGraphicsMan* graphics = D_004A5B80;
+    cGraphicsMan* graphics = GrMan;
     mViewInfo.mViewRect = graphics->GetViewportWindow();
     mViewInfo.mViewMat = graphics->GetView();
     graphics->UnknownVirtual30(&mViewInfo.mFOV, &mViewInfo.mZNear, &mViewInfo.mZFar);
@@ -291,7 +291,7 @@ INCLUDE_ASM("visualfx/lensfx", beginDrawFrame__10cLensFxMan);
 #ifdef SKIP_ASM
 void cLensFxMan::beginDrawFrame()
 {
-    cGraphicsMan* gm = D_004A5B80;
+    cGraphicsMan* gm = GrMan;
     gm->PushDrawState();
     gm->SetDefaultDrawState();
     gm->SetDepthMask(1);

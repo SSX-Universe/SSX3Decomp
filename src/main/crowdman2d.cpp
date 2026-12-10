@@ -21,7 +21,7 @@ cCrowdMan2d::cCrowdMan2d()
 {
     TheCrowdMan2d = this;
     mRender = func_002DB6D8(operator new(0x10, D_0047B320, 0x20000000, 0));
-    mAnim = static_cast<tUnknownCrowdAnim2D*>(func_002DB980(mRender));
+    mAnim = static_cast<tUnknownCrowdAnim2D*>(newCrowdAnim(mRender));
     int texture = mAnim->Unknown10;
     gCrowdMaterial.m_sTexture = texture;
     gCrowdMaterial.Unknown02[0] = -1;
@@ -30,7 +30,7 @@ cCrowdMan2d::cCrowdMan2d()
     gCrowdMaterial.Unknown08 = 0;
     gCrowdMaterial.Unknown0C = 0x20000;
     gCrowdMaterial.m_TextureFlip.m_iTextureFlip = 0;
-    func_002292E0();
+    reset();
 }
 #endif
 
@@ -38,7 +38,7 @@ INCLUDE_ASM("main/crowdman2d", _$_11cCrowdMan2d);
 #ifdef SKIP_ASM
 cCrowdMan2d::~cCrowdMan2d()
 {
-    func_00229398();
+    removeAll();
     TheCrowdMan2d = 0;
     delete mAnim;
     if (mRender != 0) {
@@ -47,9 +47,9 @@ cCrowdMan2d::~cCrowdMan2d()
 }
 #endif
 
-INCLUDE_ASM("main/crowdman2d", func_002292E0__11cCrowdMan2d);
+INCLUDE_ASM("main/crowdman2d", reset__11cCrowdMan2d);
 #ifdef SKIP_ASM
-void cCrowdMan2d::func_002292E0()
+void cCrowdMan2d::reset()
 {
     mLevel = 0;
     MEM_fill(mAreas, 0, sizeof(mAreas));
@@ -62,46 +62,46 @@ void cCrowdMan2d::func_002292E0()
 }
 #endif
 
-INCLUDE_ASM("main/crowdman2d", func_00229398__11cCrowdMan2d);
+INCLUDE_ASM("main/crowdman2d", removeAll__11cCrowdMan2d);
 #ifdef SKIP_ASM
-void cCrowdMan2d::func_00229398()
+void cCrowdMan2d::removeAll()
 {
     for (int i = 0; i < 128; i++) {
         if (mSlots[i].Id != tUnknownCrowd2DSlot().Id) {
-            func_00229B90(i);
+            clearSlot(i);
         }
     }
 }
 #endif
 
-INCLUDE_ASM("main/crowdman2d", func_00229408__11cCrowdMan2dUi);
+INCLUDE_ASM("main/crowdman2d", removeSection__11cCrowdMan2dUi);
 #ifdef SKIP_ASM
-void cCrowdMan2d::func_00229408(unsigned int section)
+void cCrowdMan2d::removeSection(unsigned int section)
 {
     for (int i = 0; i < 128; i++) {
         if (mSlots[i].Id != tUnknownCrowd2DSlot().Id) {
             if (mSlots[i].Id.m_Section == section) {
-                func_00229B90(i);
+                clearSlot(i);
             }
         }
     }
 }
 #endif
 
-INCLUDE_ASM("main/crowdman2d", func_00229498__11cCrowdMan2d);
+INCLUDE_ASM("main/crowdman2d", clear__11cCrowdMan2d);
 #ifdef SKIP_ASM
-void cCrowdMan2d::func_00229498()
+void cCrowdMan2d::clear()
 {
-    func_00229398();
-    func_002292E0();
+    removeAll();
+    reset();
 }
 #endif
 
-INCLUDE_ASM("main/crowdman2d", func_002294C8__11cCrowdMan2d);
+INCLUDE_ASM("main/crowdman2d", update__11cCrowdMan2d);
 #ifdef SKIP_ASM
-void cCrowdMan2d::func_002294C8()
+void cCrowdMan2d::update()
 {
-    func_002DBAC0(mAnim);
+    updateCrowdAnim(mAnim);
     int texture = mAnim->Unknown10;
     gCrowdMaterial.m_sTexture = texture;
     for (int i = 0; i < 40; i++) {
@@ -109,13 +109,13 @@ void cCrowdMan2d::func_002294C8()
             mFlashes[i].Life--;
         }
     }
-    func_00229530();
+    updateLevel();
 }
 #endif
 
-INCLUDE_ASM("main/crowdman2d", func_00229530__11cCrowdMan2d);
+INCLUDE_ASM("main/crowdman2d", updateLevel__11cCrowdMan2d);
 #ifdef SKIP_ASM
-void cCrowdMan2d::func_00229530()
+void cCrowdMan2d::updateLevel()
 {
     int level = gSSXAudio->func_002A77C8(0);
     if (level < 0) {
@@ -133,7 +133,7 @@ void cCrowdMan2d::func_00229530()
             if (mAreas[i].Timer <= 0) {
                 float x = frand(-1.0f, 1.0f);
                 float y = frand(-1.0f, 1.0f);
-                func_00229738(mAreas[i].Center + mAreas[i].AxisX * x + mAreas[i].AxisY * y, 3);
+                addFlash(mAreas[i].Center + mAreas[i].AxisX * x + mAreas[i].AxisY * y, 3);
                 mAreas[i].Timer = BXrand() % 300 + 300;
             }
         }
@@ -141,9 +141,9 @@ void cCrowdMan2d::func_00229530()
 }
 #endif
 
-INCLUDE_ASM("main/crowdman2d", func_00229738__11cCrowdMan2dRC8t4Vectori);
+INCLUDE_ASM("main/crowdman2d", addFlash__11cCrowdMan2dRC8t4Vectori);
 #ifdef SKIP_ASM
-void cCrowdMan2d::func_00229738(const t4Vector& position, int life)
+void cCrowdMan2d::addFlash(const t4Vector& position, int life)
 {
     mFlashes[mNextFlash].Position = position;
     mFlashes[mNextFlash].Life = life;
@@ -152,26 +152,26 @@ void cCrowdMan2d::func_00229738(const t4Vector& position, int life)
 }
 #endif
 
-INCLUDE_ASM("main/crowdman2d", func_00229788__11cCrowdMan2dG11tResourceID);
+INCLUDE_ASM("main/crowdman2d", add__11cCrowdMan2dG11tResourceID);
 #ifdef SKIP_ASM
-void cCrowdMan2d::func_00229788(tResourceID id)
+void cCrowdMan2d::add(tResourceID id)
 {
     for (int i = 0; i < 64; i++) {
         if (mSlots[i].Id == tUnknownCrowd2DSlot().Id) {
-            func_00229910(i, id);
+            setSlot(i, id);
             break;
         }
     }
 }
 #endif
 
-INCLUDE_ASM("main/crowdman2d", func_002297D8__11cCrowdMan2dG11tResourceID);
+INCLUDE_ASM("main/crowdman2d", remove__11cCrowdMan2dG11tResourceID);
 #ifdef SKIP_ASM
-void cCrowdMan2d::func_002297D8(tResourceID id)
+void cCrowdMan2d::remove(tResourceID id)
 {
     for (int i = 0; i < 64; i++) {
         if (mSlots[i].Id == id) {
-            func_00229B90(i);
+            clearSlot(i);
             break;
         }
     }
@@ -197,16 +197,16 @@ void cCrowdMan2d::func_00229820(tResourceID id, int mesh, int context)
 }
 #endif
 
-INCLUDE_ASM("main/crowdman2d", func_00229910__11cCrowdMan2diG11tResourceID);
+INCLUDE_ASM("main/crowdman2d", setSlot__11cCrowdMan2diG11tResourceID);
 #ifdef SKIP_ASM
-void cCrowdMan2d::func_00229910(int slot, tResourceID id)
+void cCrowdMan2d::setSlot(int slot, tResourceID id)
 {
     mSlots[slot].Id = id;
     t4Vector corners[4];
     t3Vector verts[4];
     t2Vector uvs[4];
     tARGB colours[4];
-    cGraphicsMan* graphics = D_004A5B80;
+    cGraphicsMan* graphics = GrMan;
     tInstanceRecord* instance = cWorld::getTheWorld()->getInstanceResource(id);
     graphics->GetMeshQuad(instance, 0, verts, uvs, colours);
     for (int i = 0; i < 4; i++) {
@@ -221,23 +221,23 @@ void cCrowdMan2d::func_00229910(int slot, tResourceID id)
 }
 #endif
 
-INCLUDE_ASM("main/crowdman2d", func_00229B90__11cCrowdMan2di);
+INCLUDE_ASM("main/crowdman2d", clearSlot__11cCrowdMan2di);
 #ifdef SKIP_ASM
-void cCrowdMan2d::func_00229B90(int slot)
+void cCrowdMan2d::clearSlot(int slot)
 {
     mSlots[slot] = tUnknownCrowd2DSlot();
 }
 #endif
 
-INCLUDE_ASM("main/crowdman2d", func_00229BA8__11cCrowdMan2d);
+INCLUDE_ASM("main/crowdman2d", renderFlashes__11cCrowdMan2d);
 #ifdef SKIP_ASM
 // 73.13%: same calls and draw-state writes; GCC hoists different constants out of the loop, see
 // docs/problematic_functions.md.
 // Draws each live flash as a 100 x 100 white sprite of effect texture 65; the draw state is set up before the first
 // one and popped after the loop.
-void cCrowdMan2d::func_00229BA8()
+void cCrowdMan2d::renderFlashes()
 {
-    cGraphicsMan* graphics = D_004A5B80;
+    cGraphicsMan* graphics = GrMan;
     int started = 0;
     t2Vector uv0(0.0f, 0.0f);
     t2Vector uv1(1.0f, 1.0f);
@@ -266,25 +266,25 @@ void cCrowdMan2d::func_00229BA8()
 }
 #endif
 
-INCLUDE_ASM("main/crowdman2d", func_00229E20__11cCrowdMan2dP15cReplayFramePtr);
+INCLUDE_ASM("main/crowdman2d", writeToReplayFrame__11cCrowdMan2dP15cReplayFramePtr);
 #ifdef SKIP_ASM
-void cCrowdMan2d::func_00229E20(cReplayFramePtr* data)
+void cCrowdMan2d::writeToReplayFrame(cReplayFramePtr* data)
 {
     data->write(reinterpret_cast<const char*>(mSlots), sizeof(mSlots));
 }
 #endif
 
-INCLUDE_ASM("main/crowdman2d", func_00229E58__11cCrowdMan2dP15cReplayFramePtr);
+INCLUDE_ASM("main/crowdman2d", readFromReplayFrame__11cCrowdMan2dP15cReplayFramePtr);
 #ifdef SKIP_ASM
-void cCrowdMan2d::func_00229E58(cReplayFramePtr* data)
+void cCrowdMan2d::readFromReplayFrame(cReplayFramePtr* data)
 {
-    func_00229398();
-    func_002292E0();
+    removeAll();
+    reset();
     tUnknownCrowd2DSlot slots[128];
     data->read(reinterpret_cast<char*>(slots), sizeof(slots));
     for (int i = 0; i < 128; i++) {
         if (slots[i].Id.m_ID != 0xFFFFFFFF) {
-            func_00229910(i, slots[i].Id);
+            setSlot(i, slots[i].Id);
         }
     }
 }

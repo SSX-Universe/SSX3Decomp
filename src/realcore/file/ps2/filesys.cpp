@@ -32,7 +32,7 @@ int FILESYS_init(int handles, int names, int ops)
 INCLUDE_ASM("realcore/file/ps2/filesys", FILESYS_initadr);
 #ifdef SKIP_ASM
 // Nonzero when the file name table is used (unnamed global).
-extern int D_00450C60;
+extern int UseDisc;
 
 // Sets up the file system in buffer (FILESYS_overhead bytes) for the given numbers of open files, file names and
 // operations (0 picks 16, 1000 and 32). Returns 1, or 0 if it was already set up.
@@ -56,7 +56,7 @@ int FILESYS_initadr(int handles, int names, int ops, void* buffer)
         gFileDevice.Unknown28 = (FILEOPERATION_def*)buffer;
         MEM_fill(gFileDevice.Unknown28, 0, FILESYS_overhead(handles, names, ops));
         gFileDevice.Unknown2C = (char*)(gFileDevice.Unknown28 + gFileDevice.Unknown00);
-        if (D_00450C60 != 0) {
+        if (UseDisc != 0) {
             nameTable = func_003E4040(names, gFileDevice.Unknown2C + gFileDevice.Unknown04 * 0x110);
         } else {
             nameTable = 0;

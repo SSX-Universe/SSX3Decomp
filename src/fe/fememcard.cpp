@@ -283,7 +283,7 @@ bool cFEMemCard::callbackReadUpdate(int size)
                 mInstance->mBufferState = keBufferState_Invalid;
                 return false;
             }
-            D_004A19B8 = true;
+            gResetProfilesOnGainFocus = true;
             cBE::getBE()->readFromData(data);
         }
         if (size > 0) {

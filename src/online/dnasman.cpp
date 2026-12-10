@@ -66,8 +66,8 @@ void tUnknownDNASAuth::start()
     Param.Unknown4C = Unknown10;
     Param.Unknown6C = 0;
     Param.Unknown68 = 0;
-    Param.Key = D_004A2ED8;
-    Param.Unknown60 = sizeof(D_004A2ED8);
+    Param.Key = gDNASAuthKey;
+    Param.Unknown60 = sizeof(gDNASAuthKey);
     strcpy(Param.Unknown74, NetConnMAC());
     strcpy(Param.Unknown84, "SLUS_20772");
     Param.Unknown94 = 0;
@@ -149,7 +149,7 @@ void tUnknownDNASAuth::decodeAuthData()
         if (Unknown0C && Unknown10 > 0) {
             Unknown00 = 3;
             char key[4];
-            memcpy(key, D_004A2EE8, 4);
+            memcpy(key, kDNASAuthDecodeKey, 4);
             int i;
             unsigned char* data;
             for (i = 0, data = Unknown0C; i < Unknown10; i++, data++) {

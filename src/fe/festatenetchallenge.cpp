@@ -54,24 +54,24 @@
 
 #ifdef SKIP_ASM
 // The room-name level prefixes formatPlayerLevel looks for (small data).
-extern const char* D_004A1A60;
-extern const char* D_004A1A64;
-extern const char* D_004A1A68;
-extern const char* D_004A1A6C;
-extern const char* D_004A1B30; // "%s %d", for the ranking
-extern const char* D_004A1B34; // "%s %d", for the games played
-extern const char* D_004A1B38; // the win ratio line's format
-extern const char* D_004A1B3C; // "%s %d", for the disconnects
-extern const char* D_004A1B40; // "%s %d", for the overall ranking
+extern const char* kpLevelElite;
+extern const char* kpLevelAdvanced;
+extern const char* kpLevelIntermediate;
+extern const char* kpLevelBeginner;
+extern const char* kpRankingFormat; // "%s %d", for the ranking
+extern const char* kpGamesPlayedFormat; // "%s %d", for the games played
+extern const char* kpWinRatioFormat; // the win ratio line's format
+extern const char* kpDisconnectsFormat; // "%s %d", for the disconnects
+extern const char* kpOverallRankingFormat; // "%s %d", for the overall ranking
 extern char D_004A1390[]; // an empty string
 extern const char D_004A12C0[]; // "%d"
 extern const char D_004A1B98[]; // "%d: "
-extern const char* D_004A1B90[2]; // the netconfig path of each memory card slot
-extern const char* D_004A1B7C;
+extern const char* kNetConfigPaths[2]; // the netconfig path of each memory card slot
+extern const char* kpNetAdaptorName;
 extern const char D_004A19F8[]; // "%s%s"
 extern char D_004A1B18[]; // "R"
 extern char D_004A1B20[]; // "L"
-extern const char* D_004412C8[]; // the riders' widget name prefixes
+extern const char* kOnlineRiderWidgetPrefixes[]; // the riders' widget name prefixes
 // Widget names whose first character is overwritten with the stat's digit.
 extern char D_00441340[]; // "0LeftValue"
 extern char D_00441350[]; // "0RightValue"
@@ -79,8 +79,8 @@ extern char D_00441360[]; // "0LeftAttribute"
 extern char D_00441378[]; // "0RightAttribute"
 extern char D_004A1A88[]; // "%s %d"
 extern char kCharSelectOrder[];
-extern cMemCard* D_004A1B78;
-extern int D_004A1B80;
+extern cMemCard* gpNetConfigMemCard;
+extern int gNetConfigMemCardPort;
 
 // What fillConnectionQuality reads (no source name).
 struct tUnknownNetPlayer {
@@ -110,7 +110,7 @@ extern tUnknownEventOptions D_00441288;
 extern tUnknownEventOptions D_00441298;
 extern tUnknownEventOptions D_004412A8;
 extern tUnknownEventOptions D_004412B8;
-extern int D_004A4E8C; // the number of AI riders to preselect
+extern int gNumAIRidersToPreselect; // the number of AI riders to preselect
 
 // Free functions that have no names yet (see docs/unnamed_symbols.md).
 void showConnectionQuality(cUIScreen* screen, int unknown, int quality);
@@ -149,11 +149,11 @@ char D_004A1B18[] = "R";
 char D_004A1B20[] = "L";
 char D_004A1B28[] = "%s %d%";
 #endif
-const char* D_004A1B30 = D_004A1B28;
-const char* D_004A1B34 = D_004A1B28;
-const char* D_004A1B38 = D_004639E0 + 0x10;
-const char* D_004A1B3C = D_004A1A88;
-const char* D_004A1B40 = D_004A1A88;
+const char* kpRankingFormat = D_004A1B28;
+const char* kpGamesPlayedFormat = D_004A1B28;
+const char* kpWinRatioFormat = D_004639E0 + 0x10;
+const char* kpDisconnectsFormat = D_004A1A88;
+const char* kpOverallRankingFormat = D_004A1A88;
 #ifndef SKIP_ASM
 // This unit's .sdata string literals, for its functions linked from asm.
 char D_004A1B48[] = "hlu2";
@@ -170,7 +170,7 @@ cFEStateChallengePopup::cFEStateChallengePopup(cUIEngine* engine, cUIState* pare
     : cFEStateNet(engine, parentState), Unknown6D0(0), Unknown6D8(&D_00441268), Unknown6DC(0)
 {
     mHashName = 0x3F;
-    D_004A4E88 = 0;
+    gNetChallengePending = 0;
     cBENewRaceInterface* newRace =
         static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
     newRace->setLocationID(0);
@@ -192,7 +192,7 @@ void cFEStateChallengePopup::onCreateScreen()
         mpScreen->playFrame(0, cUIThread::kTHREAD_PRIMARY);
         cBENewRaceInterface* newRace =
             static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
-        newRace->setNumberAI(D_004A4E8C);
+        newRace->setNumberAI(gNumAIRidersToPreselect);
         newRace->submit();
         fillSettingsText(newRace, mpScreen);
         func_001AF688();
@@ -334,7 +334,7 @@ void cFEStateChallengePopup::onWidgetCreate(cUIThing* widget)
         list->setVisible(true);
         list->setUseStaticColour(true);
         Unknown6E0 = list;
-        list->setCurrentEntryByIndex(D_004A4E8C);
+        list->setCurrentEntryByIndex(gNumAIRidersToPreselect);
     } else if (widget->getHashName() == GetHashValue32("ListBoxPowerUps")) {
         cUIListBox* list = static_cast<cUIListBox*>(widget);
         list->addEntryByStringID(GetHashValue32("kT_CMNYes"), reinterpret_cast<void*>(0));
@@ -422,7 +422,7 @@ INCLUDE_RODATA("fe/festatenetchallenge", D_00463260);
 
 INCLUDE_ASM("fe/festatenetchallenge", onWidgetEvent__22cFEStateChallengePopupP8cUIThingUi);
 #ifdef SKIP_ASM
-// 99.09%: in the ListBoxCPURiders case retail stores D_004A4E8C before loading submit's vtable slot (see
+// 99.09%: in the ListBoxCPURiders case retail stores gNumAIRidersToPreselect before loading submit's vtable slot (see
 // docs/problematic_functions.md).
 void cFEStateChallengePopup::onWidgetEvent(cUIThing* widget, unsigned int event)
 {
@@ -498,7 +498,7 @@ void cFEStateChallengePopup::onWidgetEvent(cUIThing* widget, unsigned int event)
                 cBENewRaceInterface* newRace =
                     static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
                 newRace->setNumberAI(reinterpret_cast<int>(Unknown6E0->getCurrentEntryData()));
-                D_004A4E8C = reinterpret_cast<int>(Unknown6E0->getCurrentEntryData());
+                gNumAIRidersToPreselect = reinterpret_cast<int>(Unknown6E0->getCurrentEntryData());
                 newRace->submit();
             }
             break;
@@ -625,7 +625,7 @@ void cFEStateChallengePopup::setRankedSettings(bool ranked)
             newRace->submit();
             Unknown6E0->setCurrentEntryByIndex(0);
         } else {
-            Unknown6E0->setCurrentEntryByIndex(D_004A4E8C);
+            Unknown6E0->setCurrentEntryByIndex(gNumAIRidersToPreselect);
         }
     }
 }
@@ -940,7 +940,7 @@ cFEStateChallengeReceivedPopup::cFEStateChallengeReceivedPopup(cUIEngine* engine
 {
     Unknown6D4 = 0;
     mHashName = 0x40;
-    D_004A4E88 = 0;
+    gNetChallengePending = 0;
 }
 #endif
 
@@ -1666,7 +1666,7 @@ int cFEStateOnlineCharacterSelect::onNetEvent(int event, void* data)
         gotoState(new ("cFEStateBraggingRights", 0, 0) cFEStateBraggingRights(mpEngine));
         break;
     case 0x10C:
-        if (LobbyMan::mLobbyMan->func_0025DA90() && D_004A4E88 == 0) {
+        if (LobbyMan::mLobbyMan->func_0025DA90() && gNetChallengePending == 0) {
             gotoState(new ("cFEStateChatRoom", 0, 0) cFEStateChatRoom(mpEngine));
         } else {
             gotoState(new ("cFEStateOnlineMainMenu", 0, 0) cFEStateOnlineMainMenu(mpEngine));
@@ -1781,9 +1781,9 @@ void cFEStateOnlineCharacterSelect::showRiderFrame(int index, int opponent, bool
     if (static_cast<unsigned int>(index) <= 0x1E) {
         char name[0x30];
         if (opponent) {
-            sprintf(name, D_004A19F8, D_004412C8[index], D_004A1B18);
+            sprintf(name, D_004A19F8, kOnlineRiderWidgetPrefixes[index], D_004A1B18);
         } else {
-            sprintf(name, D_004A19F8, D_004412C8[index], D_004A1B20);
+            sprintf(name, D_004A19F8, kOnlineRiderWidgetPrefixes[index], D_004A1B20);
         }
         cUIThing* frame = mpScreen->getObjectByHashName(GetHashValue32(name));
         if (frame) {
@@ -2033,19 +2033,19 @@ void formatPlayerLevel(const char* source, unsigned short* dest)
             name[j] = source[i];
         }
         name[j] = 0;
-        if (strcmp(level, D_004A1A60) == 0) {
+        if (strcmp(level, kpLevelElite) == 0) {
             strcpy(dest, SSXApp->FELocale->getString("kT_POPUP232Elite"));
-        } else if (strcmp(level, D_004A1A64) == 0) {
+        } else if (strcmp(level, kpLevelAdvanced) == 0) {
             strcpy(dest, SSXApp->FELocale->getString("kT_POPUP232Advanced"));
-        } else if (strcmp(level, D_004A1A68) == 0) {
+        } else if (strcmp(level, kpLevelIntermediate) == 0) {
             strcpy(dest, SSXApp->FELocale->getString("kT_POPUP232Voice"));
-        } else if (strcmp(level, D_004A1A6C) == 0) {
+        } else if (strcmp(level, kpLevelBeginner) == 0) {
             strcpy(dest, SSXApp->FELocale->getString("kT_POPUP232Beginner"));
         } else {
             strcpy(dest, level);
         }
         UIAsciiToUnicode(wideName, name);
-        func_002C2688(dest, wideName);
+        strcat(dest, wideName);
     }
 }
 #endif
@@ -2093,7 +2093,7 @@ void cFEStateChatRoom::showPlayerInfo(int player)
     cUIText* item = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("TextRanking")));
     if (item) {
         if (show) {
-            sprintf(text, D_004A1B30, SSXApp->getFELocale()->getString("kT_CMNRaceRanking"), info.Rank);
+            sprintf(text, kpRankingFormat, SSXApp->getFELocale()->getString("kT_CMNRaceRanking"), info.Rank);
             item->setUnicodeString(text);
         } else {
             item->setAsciiString("");
@@ -2102,7 +2102,7 @@ void cFEStateChatRoom::showPlayerInfo(int player)
     item = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("TextGamesPlayed")));
     if (item) {
         if (show) {
-            sprintf(text, D_004A1B34, SSXApp->getFELocale()->getString("kT_CMNGamesPlayed"), info.NumGames);
+            sprintf(text, kpGamesPlayedFormat, SSXApp->getFELocale()->getString("kT_CMNGamesPlayed"), info.NumGames);
             item->setUnicodeString(text);
         } else {
             item->setAsciiString("");
@@ -2117,7 +2117,7 @@ void cFEStateChatRoom::showPlayerInfo(int player)
             } else if (info.Wins) {
                 ratio = 100.0f;
             }
-            sprintf(text, D_004A1B38, SSXApp->getFELocale()->getString("kT_CMNWinRatio"), info.Wins, info.NumGames,
+            sprintf(text, kpWinRatioFormat, SSXApp->getFELocale()->getString("kT_CMNWinRatio"), info.Wins, info.NumGames,
                     ratio);
             item->setUnicodeString(text);
         } else {
@@ -2127,7 +2127,7 @@ void cFEStateChatRoom::showPlayerInfo(int player)
     item = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("TextDisconnects")));
     if (item) {
         if (show) {
-            sprintf(text, D_004A1B3C, SSXApp->getFELocale()->getString("kT_CMNDisconnects"), info.Disconnects);
+            sprintf(text, kpDisconnectsFormat, SSXApp->getFELocale()->getString("kT_CMNDisconnects"), info.Disconnects);
             item->setUnicodeString(text);
         } else {
             item->setAsciiString("");
@@ -2136,7 +2136,7 @@ void cFEStateChatRoom::showPlayerInfo(int player)
     item = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("TextOverallRanking")));
     if (item) {
         if (show) {
-            sprintf(text, D_004A1B40, SSXApp->getFELocale()->getString("kT_235OverallRanking"), info.Rank);
+            sprintf(text, kpOverallRankingFormat, SSXApp->getFELocale()->getString("kT_235OverallRanking"), info.Rank);
             item->setUnicodeString(text);
         } else {
             item->setAsciiString("");

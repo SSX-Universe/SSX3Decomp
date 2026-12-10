@@ -88,7 +88,7 @@ INCLUDE_ASM("scripter/ssxinseq", func_0027C0C0__FPCcii);
 // The header of an entity's variation in raw script data, for one of the typed header getters (unnamed).
 const char* func_0027C0C0(const char* data, int entity, int variation)
 {
-    return func_00274318(func_00274D90(data, entity), variation);
+    return getEntityHeader(getEntity(data, entity), variation);
 }
 #endif
 
@@ -130,7 +130,7 @@ INCLUDE_ASM("scripter/ssxinseq", func_0027C2D0__FPCcii);
 // The header of an entity's variation in raw script data, for one of the typed header getters (unnamed).
 const char* func_0027C2D0(const char* data, int entity, int variation)
 {
-    return func_00274318(func_00274D90(data, entity), variation);
+    return getEntityHeader(getEntity(data, entity), variation);
 }
 #endif
 
@@ -172,7 +172,7 @@ INCLUDE_ASM("scripter/ssxinseq", func_0027C4E0__FPCcii);
 // The header of an entity's variation in raw script data, for one of the typed header getters (unnamed).
 const char* func_0027C4E0(const char* data, int entity, int variation)
 {
-    return func_00274318(func_00274D90(data, entity), variation);
+    return getEntityHeader(getEntity(data, entity), variation);
 }
 #endif
 
@@ -214,7 +214,7 @@ INCLUDE_ASM("scripter/ssxinseq", func_0027C6C8__FPCcii);
 // The header of an entity's variation in raw script data, for one of the typed header getters (unnamed).
 const char* func_0027C6C8(const char* data, int entity, int variation)
 {
-    return func_00274318(func_00274D90(data, entity), variation);
+    return getEntityHeader(getEntity(data, entity), variation);
 }
 #endif
 
@@ -255,7 +255,7 @@ INCLUDE_ASM("scripter/ssxinseq", func_0027C8B0__FPCcii);
 // The header of an entity's variation in raw script data, for one of the typed header getters (unnamed).
 const char* func_0027C8B0(const char* data, int entity, int variation)
 {
-    return func_00274318(func_00274D90(data, entity), variation);
+    return getEntityHeader(getEntity(data, entity), variation);
 }
 #endif
 
@@ -290,7 +290,7 @@ INCLUDE_ASM("scripter/ssxinseq", func_0027C980__FPCcii);
 // The header of an entity's variation in raw script data, for one of the typed header getters (unnamed).
 const char* func_0027C980(const char* data, int entity, int variation)
 {
-    return func_00274318(func_00274D90(data, entity), variation);
+    return getEntityHeader(getEntity(data, entity), variation);
 }
 #endif
 

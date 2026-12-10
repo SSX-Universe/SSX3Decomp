@@ -125,30 +125,30 @@ public:
 };
 
 // Set by the ctors of the screens they belong to and by cFEStateOptions::onInputBegin (unnamed).
-extern int D_004A14D4;
-extern int D_004A14D8;
-extern int D_004A14DC;
-extern int D_004A14D0;
+extern int gSoundOptionsChanged;
+extern int gHUDOptionsChanged;
+extern int gControllerOptionsChanged;
+extern int gGameOptionsChanged;
 // String tables of the game options rows (unnamed): the label, list and help widget names by slot, then the
 // label and help string names by row (language, speed units, screen shape).
-extern const char* D_00440FB8[];
-extern const char* D_00440FC8[];
-extern const char* D_00440FD8[];
-extern const char* D_00440FE8[];
-extern const char* D_00440FF8[];
+extern const char* kGameOptionLabelWidgetNames[];
+extern const char* kGameOptionLabelStrings[];
+extern const char* kGameOptionListWidgetNames[];
+extern const char* kGameOptionHelpStrings[];
+extern const char* kGameOptionHelpWidgetNames[];
 // The colour of static text (PSP name; also ui/uitext).
 extern tARGB gStaticColour;
 // The two control layout picture names.
-extern const char* D_004A15BC;
-extern const char* D_004A15C0;
+extern const char* kpPadConfigDefaultPic;
+extern const char* kpPadConfigProPic;
 // Checks the typed cheat code; returns 1 when it is one (unnamed; see docs/unnamed_symbols.md).
-int applyCheatCode(const char* code);
-extern int D_004A14E0; // set while the save prompt is up
+int CheatToggle(const char* code);
+extern int gSavePromptUp; // set while the save prompt is up
 extern int gReplayPadNum; // the pad of the last front-end input (PSP name)
 extern bool gInLodge; // when set, the save and load screen greys out two entries
 
 // 1 when the on-game group of the options is shown (unnamed; see docs/unnamed_symbols.md).
-extern int D_004A1A70;
+extern int gFEPath;
 
 // The "save the options?" popup (PSP class; vtable D_0046B3D0). Retail expands the constructor in
 // cFEStateOptions::saveOptionPrompt.

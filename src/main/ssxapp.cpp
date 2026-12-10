@@ -92,8 +92,8 @@ char D_004A29B0[] = "track";
 char D_004A29B8[] = "realfe";
 char D_004A29C0[] = "nohud";
 #endif
-const char* D_004A29C8 = D_0047A888 + 0x18;
-const char* D_004A29CC = D_0047A888 + 0x30;
+const char* kpCharModelBigFile = D_0047A888 + 0x18;
+const char* kpRewardModelBigFile = D_0047A888 + 0x30;
 #ifndef SKIP_ASM
 // This unit's .sdata string literals, for its functions linked from asm.
 char D_004A29D0[] = "Input";
@@ -463,8 +463,8 @@ bool cSSXApp::preUpdate()
         if (cCommSystem::mCommSystem) {
             cCommSystem::mCommSystem->update();
         }
-        if (D_004A33F0) {
-            D_004A33F0->func_002668E8();
+        if (gpUsbKeyboard) {
+            gpUsbKeyboard->func_002668E8();
         }
         for (int i = 0; i < 2; i++) {
             InputPads[i]->update(PadCache->numButtons(i), PadCache->buttonValues(i));
@@ -610,11 +610,11 @@ void cSSXApp::initload()
     }
     loadOverlayBig();
     FILESYS_addbigsync("data/scripts/scdat.big", 0, 100, &mScriptDataBigFile);
-    FILESYS_addbigsync(D_004A29C8, 0, 100, &mModelBigFile);
+    FILESYS_addbigsync(kpCharModelBigFile, 0, 100, &mModelBigFile);
     for (int i = 0; i < 11; i++) {
         FILESYS_addbigsync(kTextureBigFileNames[i], 0, 100, &mTextureBigFile[i]);
     }
-    FILESYS_addbigsync(D_004A29CC, 0, 100, &mRewardsBigFile);
+    FILESYS_addbigsync(kpRewardModelBigFile, 0, 100, &mRewardsBigFile);
 
     ScriptEngine = new ("ScriptEngine", 0, 0) cSSXScriptEngine;
     ScriptEngine->InitOnce();
@@ -640,7 +640,7 @@ void cSSXApp::initload()
 
     cBEOptionInterface* option = static_cast<cBEOptionInterface*>(cBE::getBE()->getInterface(kInt_Option));
     SSXAUDIO_Init(cAudioInterface::bxAudio()->BEAudioModeToAudioMode(cBEOptionInterface::mOption.iSoundMode));
-    func_0031A6B8();
+    raiseMainThreadPriority();
     cAudioInterface::bxAudio()->SetMusicVolume(option->getOptions().iRadioBigVolume);
     cAudioInterface::bxAudio()->SetSFXVolume(option->getOptions().iSFXVolume);
     cAudioInterface::bxAudio()->SetCharacterVolume(option->getOptions().iCharVolume);
@@ -676,7 +676,7 @@ void cSSXApp::loadexecpurge()
     WORLDTRIGGERMANAGER_DeInit();
     SSXAUDIO_DeInit();
     cAppMan::loadexecpurge();
-    D_004A5B80->loadexecpurge();
+    GrMan->loadexecpurge();
 }
 #endif
 
@@ -688,19 +688,19 @@ void cSSXApp::activateBEOptions()
     cBEOptionInterface* options = static_cast<cBEOptionInterface*>(cBE::getBE()->getInterface(kInt_Option));
     switch (options->getOptions().iUseWidescreen) {
     case 0:
-        D_004A5B80->SetTVDisplayFormat(GM_FULLSCREEN);
+        GrMan->SetTVDisplayFormat(GM_FULLSCREEN);
         break;
     case 1:
-        D_004A5B80->SetTVDisplayFormat(GM_WIDESCREEN);
+        GrMan->SetTVDisplayFormat(GM_WIDESCREEN);
         break;
     case 2:
-        D_004A5B80->SetTVDisplayFormat(GM_ANIMORPHIC);
+        GrMan->SetTVDisplayFormat(GM_ANIMORPHIC);
         break;
     default:
-        D_004A5B80->SetTVDisplayFormat(GM_FULLSCREEN);
+        GrMan->SetTVDisplayFormat(GM_FULLSCREEN);
         break;
     }
-    D_004A5B80->SetScreenOffset(options->getOptions().iHzDelta, options->getOptions().iVtDelta);
+    GrMan->SetScreenOffset(options->getOptions().iHzDelta, options->getOptions().iVtDelta);
 }
 #endif
 
@@ -710,37 +710,37 @@ INCLUDE_ASM("main/ssxapp", initOnline__Fv);
 void initOnline()
 {
     char args[256];
-    D_004A3E94->loadModule("USBD.IRX", 0, 0x2B, "hub=1\0dev=11\0ed=32\0gtd=64\0itd=64\0ioreq=128");
+    gpIopLoader->loadModule("USBD.IRX", 0, 0x2B, "hub=1\0dev=11\0ed=32\0gtd=64\0itd=64\0ioreq=128");
     int smap = 0;
-    D_004A3E94->loadModule("USBKB.IRX", 0, 0x10, "keybd=2\0debug=0");
-    D_004A3E94->loadModule("DEV9.IRX", 0, 0, 0);
-    D_004A3E94->func_00319930();
-    D_004A3E94->loadModule("INET.IRX", 1, 0x12, "mem=96KB\0debug=00");
+    gpIopLoader->loadModule("USBKB.IRX", 0, 0x10, "keybd=2\0debug=0");
+    gpIopLoader->loadModule("DEV9.IRX", 0, 0, 0);
+    gpIopLoader->func_00319930();
+    gpIopLoader->loadModule("INET.IRX", 1, 0x12, "mem=96KB\0debug=00");
     int length = sprintf(args, "icon=%sCNF\\SYS_NET.ICO%s%ciconsys=%sCNF\\ICON.SYS%s", "cdrom0:\\", ";1", 0,
                          "cdrom0:\\", ";1");
-    D_004A3E94->loadModule("NETCNF.IRX", 1, length + 1, args);
-    D_004A3E94->loadModule("INETCTL.IRX", 1, 0x14, "-no_auto\0-no_decode");
+    gpIopLoader->loadModule("NETCNF.IRX", 1, length + 1, args);
+    gpIopLoader->loadModule("INETCTL.IRX", 1, 0x14, "-no_auto\0-no_decode");
     EnableOnline = false;
-    if (D_004A3E94->loadModule("SMAP.IRX", 0, 0, 0) >= 0) {
+    if (gpIopLoader->loadModule("SMAP.IRX", 0, 0, 0) >= 0) {
         EnableOnline = true;
         smap = 1;
     }
-    D_004A3E94->loadModule("PPP.IRX", 1, 0, 0);
+    gpIopLoader->loadModule("PPP.IRX", 1, 0, 0);
     length = sprintf(args, "dial=%sCNF\\DIAL_SPD.CNF%s%c-nogci", "cdrom0:\\", ";1", 0);
-    if (D_004A3E94->loadModule("SPDUART.IRX", 0, length + 1, args) >= 0) {
+    if (gpIopLoader->loadModule("SPDUART.IRX", 0, length + 1, args) >= 0) {
         EnableOnline = true;
     }
     if (EnableOnline && smap) {
-        D_004A3E94->loadModule("PPPOE.IRX", 1, 0, 0);
+        gpIopLoader->loadModule("PPPOE.IRX", 1, 0, 0);
     }
     THREAD_yieldticks(10);
     if (EnableOnline) {
-        D_004A3E94->loadMsifRpc();
-        D_004A3E94->loadModule("LIBNET.IRX", 1, 0, 0);
+        gpIopLoader->loadMsifRpc();
+        gpIopLoader->loadModule("LIBNET.IRX", 1, 0, 0);
         sceSifMInitRpc(0);
-        D_004A3E94->loadModule("DRTYSCKF.IRX", 1, 0, 0);
-        D_004A3E94->loadModule("LGAUD.IRX", 0, 0x12, "rpc=0\0maxstream=0");
-        if (D_004A3E94->loadModule("VOIPF.IRX", 0, 0, 0) >= 0) {
+        gpIopLoader->loadModule("DRTYSCKF.IRX", 1, 0, 0);
+        gpIopLoader->loadModule("LGAUD.IRX", 0, 0x12, "rpc=0\0maxstream=0");
+        if (gpIopLoader->loadModule("VOIPF.IRX", 0, 0, 0) >= 0) {
             func_003F6A40();
         } else {
             func_003F6AB0();

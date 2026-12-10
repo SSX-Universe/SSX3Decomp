@@ -35,15 +35,15 @@ tARGB kColourNormal(1.0f, 1.0f, 1.0f, 1.0f);
 tARGB kColourHeader(1.0f, 0.5f, 1.0f, 1.0f);
 // The front end's flow state (PSP name; every cFEFlowState call uses this one).
 cFEFlowState gFlowState;
-// festatenet's flag D_004A4E88 (set by the net main menu, cleared by the challenge screens) and the word after
+// festatenet's flag gNetChallengePending (set by the net main menu, cleared by the challenge screens) and the word after
 // it, zeroed by a constructor (unnamed; the PSP initialiser has no such pair).
 struct tUnknownNetChallengeFlags {
     tUnknownNetChallengeFlags() : Unknown00(0), Unknown04(0) {}
     int Unknown00;
     int Unknown04;
 };
-tUnknownNetChallengeFlags D_004A4E88;
-tARGB D_004C6778(1.0f, 0.0f, 0.1f, 0.9f);
+tUnknownNetChallengeFlags gNetChallengePending;
+tARGB kFEUnknownColour(1.0f, 0.0f, 0.1f, 0.9f);
 tARGB gPopupWhite(1.0f, 1.0f, 1.0f, 1.0f);
 tARGB gPopupBlack(1.0f, 0.0f, 0.0f, 0.0f);
 tARGB gPopupBlue(1.0f, 0.4f, 0.72f, 0.79f);

@@ -5,7 +5,7 @@
 #include "vector.h"
 #include "eamath.h"
 
-// The object at D_004A5A20 that cAIFwdDiffCache::TesselatePatch runs the VU0 patch tesselation through (unnamed,
+// The object at gVu0Patch that cAIFwdDiffCache::TesselatePatch runs the VU0 patch tesselation through (unnamed,
 // PS2 only; the PSP evaluates patches in C). The render statics (func_00393048) build it, and its constructor fills
 // cSinCosTable::gSinCosTable. cPS2GraphicsMan::Init stores the VIF0 DMA channel in it and has it upload the two VU0
 // microprogram chains (retail passes the object to both). The patch methods are EA hand-written VU0 code.
@@ -27,6 +27,6 @@ struct tUnknownVu0Patch {
     /* 0x0 */ struct sceDmaChan* Unknown0; // the VIF0 DMA channel (sceDmaGetChan(0))
 };
 
-extern tUnknownVu0Patch D_004A5A20;
+extern tUnknownVu0Patch gVu0Patch;
 
 #endif /* UNKNOWN_TUNKNOWNVU0PATCH_H */

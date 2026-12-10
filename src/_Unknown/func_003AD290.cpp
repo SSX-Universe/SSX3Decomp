@@ -21,9 +21,9 @@ struct tUnknownMscalPacket {
 } __attribute__((aligned(16)));
 
 // Defined after cfm_sav.h colours and worldpainterquery.h statics, as in retail (DevvyDont: world/wscriptcache).
-tUnknownMscalPacket D_00509400(D_2400);
-tUnknownMscalPacket D_00509410(D_2270);
-tUnknownMscalPacket D_00509420(D_22C8);
+tUnknownMscalPacket gChunkResolveTagA(D_2400);
+tUnknownMscalPacket gChunkResolveTagB(D_2270);
+tUnknownMscalPacket gChunkResolveTagC(D_22C8);
 #endif
 
 INCLUDE_ASM("_Unknown/func_003AD290", func_003AD290__Fii);

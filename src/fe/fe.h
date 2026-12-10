@@ -51,8 +51,8 @@ public:
     cFERider* getHuman(int index) { return mRiders.getHuman(index); }
     const cFERiderManager* getRiderManager() const { return &mRiders; }
     cFERiderManager* getRiderManager() { return &mRiders; }
-    const tUnknownBoltFileManager* getBoltFiles() const { return &mBoltFiles; } // descriptive name
-    tUnknownBoltFileManager* getBoltFiles() { return &mBoltFiles; }             // descriptive name
+    const tUnknownBoltFileManager* getBoltFileManager() const { return &mBoltFiles; }
+    tUnknownBoltFileManager* getBoltFileManager() { return &mBoltFiles; }            
     cUIEngine* getUI() { return mpUIEngine; }
 
     /* 0x0000C */ cUIEngine* mpUIEngine; // mpUI in the PSP build

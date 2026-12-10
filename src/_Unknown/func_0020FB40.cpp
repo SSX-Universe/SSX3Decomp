@@ -38,10 +38,10 @@ struct tUnknownRadarIcon {
     /* 0xC */ cTextureElement* Unknown0C;
 };
 
-extern tUnknownRadarHeader* D_004A2750;
-extern tUnknownRadarMarker* D_004A2758;
-extern int D_004A275C;
-extern int D_004A2760;
+extern tUnknownRadarHeader* gpRadarCourse;
+extern tUnknownRadarMarker* gpRadarMarkers;
+extern int gHUDTrackerShown;
+extern int gRadarRidersReset;
 extern tUnknownRadarRider D_004C8BC8[6];
 extern tUnknownRadarIcon D_004C8C58[11];
 
@@ -61,17 +61,17 @@ static inline float limitStep(float value, float previous, float limit)
 // viewer, with the riders and the course markers beside it. Icons fade out over the 60 pixels nearest the ends.
 void tUnknownHUDRiderPart::func_0020FB40(cRider* rider, int right)
 {
-    if (D_004A2760 != 0) {
+    if (gRadarRidersReset != 0) {
         return;
     }
-    if (D_004A275C == 0) {
+    if (gHUDTrackerShown == 0) {
         return;
     }
     if (rider == 0) {
         return;
     }
-    tUnknownRadarMarker* markers = D_004A2758;
-    tUnknownRadarHeader* header = D_004A2750;
+    tUnknownRadarMarker* markers = gpRadarMarkers;
+    tUnknownRadarHeader* header = gpRadarCourse;
     if (header == 0) {
         return;
     }

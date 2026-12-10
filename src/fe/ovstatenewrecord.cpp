@@ -126,7 +126,7 @@ void cOVState_TOPTIMES::onCreateScreen()
         sprintf(name, "time0%d", i);
         text = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32(name)));
         if (isTime == true) {
-            sprintf(value, func_0020A1A8(score->getCurrentHighScore(i - 1)));
+            sprintf(value, formatTime(score->getCurrentHighScore(i - 1)));
         } else {
             sprintf(value, "%d", score->getCurrentHighScore(i - 1));
         }

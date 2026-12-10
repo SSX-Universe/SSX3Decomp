@@ -11,7 +11,7 @@
 // Sets up the screen UVs the transitions draw with.
 void FigureOutTransitionUVs();
 
-extern void* D_004A3B1C;
+extern void* gTransitionObjPool;
 
 INCLUDE_ASM("visualfx/transitionman", __14cTransitionManii);
 #ifdef SKIP_ASM
@@ -41,7 +41,7 @@ cTransitionMan::~cTransitionMan()
     EndTransition();
     cScriptObject* script = this; // retail holds the script object base across the grab removal
     if (mRequestingDelete) {
-        D_004A5B80->RemoveScreenGrabTexture(mScreenGrabHandle);
+        GrMan->RemoveScreenGrabTexture(mScreenGrabHandle);
         mRequestingDelete = false;
     }
     script->DeInitScriptObject();
@@ -66,7 +66,7 @@ bool cTransitionMan::StartTransition(eTransitionInitiator initiator, cTransition
             mRequestingDelete = false;
         }
         if (!mScreenGrabHandle.initialized()) {
-            D_004A5B80->CreateScreenGrabTexture(mScreenGrabHandle, 256, 256);
+            GrMan->CreateScreenGrabTexture(mScreenGrabHandle, 256, 256);
             if (!mScreenGrabHandle.initialized()) {
                 delete transitionIn;
                 delete transitionOut;
@@ -137,7 +137,7 @@ void cTransitionMan::EndTransition()
         mExternalTimePercentage = 0;
         if (mScreenGrabHandle.initialized()) {
             mRequestingDelete = true;
-            mRequestDeleteFrame = D_004A5B80->getCurrentFrameCount();
+            mRequestDeleteFrame = GrMan->getCurrentFrameCount();
             mRequestingScreenGrab = false;
             mUsingScreenGrab = false;
         }
@@ -183,7 +183,7 @@ INCLUDE_ASM("visualfx/transitionman", update__14cTransitionMan);
 // driving it, by the caller's percentage, or by one tick.
 void cTransitionMan::update()
 {
-    cGraphicsMan* graphicsMan = D_004A5B80;
+    cGraphicsMan* graphicsMan = GrMan;
     if (mRequestingDelete) {
         if (graphicsMan->getCurrentFrameCount() - mRequestDeleteFrame >= 3) {
             graphicsMan->RemoveScreenGrabTexture(mScreenGrabHandle);
@@ -214,7 +214,7 @@ void cTransitionMan::render()
         return;
     }
     FigureOutTransitionUVs();
-    cGraphicsMan* graphicsMan = D_004A5B80;
+    cGraphicsMan* graphicsMan = GrMan;
     if (!mbPlayingTransition) {
         return;
     }
@@ -330,7 +330,7 @@ void* cTransitionObj::operator new(unsigned int size)
             return mBuffer[i];
         }
     }
-    return D_004A3B1C;
+    return gTransitionObjPool;
 }
 #endif
 

@@ -2920,19 +2920,19 @@ void cFEStateLobbyMenu::fillRoomLists()
         room = name.right(last - dot);
         cUIListBox* list;
         int type;
-        if (strcmp(channel, D_004A1A6C) == 0) {
+        if (strcmp(channel, kpLevelBeginner) == 0) {
             type = 0;
             list = Unknown708[0];
             count[0]++;
-        } else if (strcmp(channel, D_004A1A68) == 0) {
+        } else if (strcmp(channel, kpLevelIntermediate) == 0) {
             type = 1;
             list = Unknown708[1];
             count[1]++;
-        } else if (strcmp(channel, D_004A1A64) == 0) {
+        } else if (strcmp(channel, kpLevelAdvanced) == 0) {
             type = 2;
             list = Unknown708[2];
             count[2]++;
-        } else if (strcmp(channel, D_004A1A60) == 0) {
+        } else if (strcmp(channel, kpLevelElite) == 0) {
             type = 3;
             list = Unknown708[3];
             count[3]++;
@@ -3086,7 +3086,7 @@ void cFEStateNetCreateRoomPopup::onWidgetCreate(cUIThing* widget)
         list->addEntryByStringID(GetHashValue32("kT_POPUP232Advanced"), reinterpret_cast<void*>(1));
         list->addEntryByStringID(GetHashValue32("kT_POPUP232Elite"), 0);
         list->addEntryByStringID(GetHashValue32("kT_POPUP232Voice"), reinterpret_cast<void*>(3));
-        Unknown6E0 = D_004A1A6C;
+        Unknown6E0 = kpLevelBeginner;
         Unknown6D8 = widget;
     } else if (hashName == GetHashValue32("EnterRoomName")) {
         static_cast<cUIText*>(widget)->setAsciiString("");
@@ -3143,16 +3143,16 @@ void cFEStateNetCreateRoomPopup::onWidgetEvent(cUIThing* widget, unsigned int ev
         if (widget == Unknown6D8) {
             switch (reinterpret_cast<int>(static_cast<cUIListBox*>(widget)->getCurrentEntryData())) {
             case 0:
-                Unknown6E0 = D_004A1A60;
+                Unknown6E0 = kpLevelElite;
                 break;
             case 1:
-                Unknown6E0 = D_004A1A64;
+                Unknown6E0 = kpLevelAdvanced;
                 break;
             case 2:
-                Unknown6E0 = D_004A1A6C;
+                Unknown6E0 = kpLevelBeginner;
                 break;
             case 3:
-                Unknown6E0 = D_004A1A68;
+                Unknown6E0 = kpLevelIntermediate;
                 break;
             }
         }
@@ -3266,22 +3266,22 @@ void cFEStateLogin::onWidgetCreate(cUIThing* widget)
         widget->setMiscData(0);
         unsigned short text[64];
         const unsigned short* label = SSXApp->getFELocale()->getStringByHash(GetHashValue32("kT_CMNUse"));
-        usprintf(text, D_004A1BF8, label, D_00536760);
+        usprintf(text, D_004A1BF8, label, gLoginWorkBuffer);
         static_cast<cUIText*>(widget)->setUnicodeString(text);
         widget->setVisible(true);
-        if (!strlen(D_00536760)) {
+        if (!strlen(gLoginWorkBuffer)) {
             static_cast<cUIText*>(widget)->setUseStaticColour(true);
             widget->setStatic(true);
             widget->setVisible(false);
         }
     } else if (widget->getHashName() == GetHashValue32("1rectangle")) {
-        if (!strlen(D_00536760)) {
+        if (!strlen(gLoginWorkBuffer)) {
             widget->setVisible(false);
         } else {
             widget->setVisible(true);
         }
     } else if (widget->getHashName() == GetHashValue32("4rectangle")) {
-        if (!strlen(D_00536760)) {
+        if (!strlen(gLoginWorkBuffer)) {
             widget->setVisible(false);
         } else {
             widget->setVisible(true);
@@ -3296,10 +3296,10 @@ void cFEStateLogin::onWidgetCreate(cUIThing* widget)
         widget->setMiscData(3);
         unsigned short text[64];
         const unsigned short* label = SSXApp->getFELocale()->getStringByHash(GetHashValue32("kT_BTNDelete"));
-        usprintf(text, D_004A1BF8, label, D_00536760);
+        usprintf(text, D_004A1BF8, label, gLoginWorkBuffer);
         static_cast<cUIText*>(widget)->setUnicodeString(text);
         widget->setVisible(true);
-        if (!strlen(D_00536760)) {
+        if (!strlen(gLoginWorkBuffer)) {
             static_cast<cUIText*>(widget)->setUseStaticColour(true);
             widget->setStatic(true);
             widget->setVisible(false);
@@ -3323,8 +3323,8 @@ int cFEStateLogin::onNetEvent(int event, void* data)
         break;
     }
     case 0xC9:
-        LobbyMan::mLobbyMan->Unknown48 = D_00536760;
-        LobbyMan::mLobbyMan->Unknown4C = D_00536760 + 0x11;
+        LobbyMan::mLobbyMan->Unknown48 = gLoginWorkBuffer;
+        LobbyMan::mLobbyMan->Unknown4C = gLoginWorkBuffer + 0x11;
         LobbyMan::mLobbyMan->authenticate();
         break;
     case 0xD4:

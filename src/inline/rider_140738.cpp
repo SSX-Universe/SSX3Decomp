@@ -169,7 +169,7 @@ INCLUDE_ASM("inline/rider_140738", vibrationRumble__6cRiderf);
 
 INCLUDE_ASM("inline/rider_140738", vibrationUpdate__6cRider);
 
-INCLUDE_ASM("inline/rider_140738", getRiderLOD__6cRider);
+INCLUDE_ASM("inline/rider_140738", GetRiderLOD__6cRider);
 
 INCLUDE_ASM("inline/rider_140738", getFocusBox__6cRider);
 
@@ -185,7 +185,7 @@ INCLUDE_ASM("inline/rider_140738", IsInNIS__6cRider);
 
 INCLUDE_ASM("inline/rider_140738", GetAttachedRider__6cRider);
 
-INCLUDE_ASM("inline/rider_140738", isRiderOnScreen__6cRider);
+INCLUDE_ASM("inline/rider_140738", IsRiderOnScreen__6cRider);
 
 INCLUDE_ASM("inline/rider_140738", setBoostMode__6cRideri);
 

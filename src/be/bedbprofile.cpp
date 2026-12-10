@@ -18,7 +18,7 @@ cBEProfileLib::~cBEProfileLib()
 
 INCLUDE_ASM("be/bedbprofile", equipDefaultBolts__13cBEProfileLib);
 #ifdef SKIP_ASM
-extern tBERelationDB D_004A1218[];
+extern tBERelationDB kDefaultRelation[];
 extern const char D_0045A7A8[];
 
 void cBEProfileLib::equipDefaultBolts()
@@ -163,7 +163,7 @@ INCLUDE_ASM("be/bedbprofile", initAggression__13cBEProfileLibi);
 #ifdef SKIP_ASM
 void cBEProfileLib::initAggression(int character)
 {
-    tBERelationDB relation = D_004A1218[0];
+    tBERelationDB relation = kDefaultRelation[0];
     for (int i = 0; i < 10; i++) {
         mAggression[i] = relation;
         if (i == D_004406F8[character].Unknown4) {
@@ -186,10 +186,10 @@ void cBEProfileLib::initSlots(int character)
     UnknownBC0 = character;
     Unknown28C = numBolts;
     if (Unknown288 == 0) {
-        Unknown288 = new (D_0045A7A8, 0, 0) short[D_004A11E8];
+        Unknown288 = new (D_0045A7A8, 0, 0) short[gTotalNumBolts];
     }
     int i;
-    for (i = 0; i < D_004A11E8; i++) {
+    for (i = 0; i < gTotalNumBolts; i++) {
         Unknown288[i] = -1;
     }
     for (i = 0; i < numBolts; i++, bolt++) {

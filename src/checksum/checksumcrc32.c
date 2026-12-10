@@ -11,8 +11,8 @@ typedef struct ChecksumCRC32DataT {
 } ChecksumCRC32DataT;
 
 extern ChecksumCRC32DataT _ChecksumCRC32_Data;
-extern const char D_00497508[]; // the checksum type's description (ChecksumCRC32QueryType)
-extern unsigned int D_004A5B1C; // the final checksum _ChecksumCRC32_Stop hands out (unnamed small global)
+extern const char _ChecksumCRC32_Type[]; // the checksum type's description (ChecksumCRC32QueryType)
+extern unsigned int gChecksumCRC32; // the final checksum _ChecksumCRC32_Stop hands out (unnamed small global)
 
 unsigned int _ChecksumCRC32_Calculate(unsigned int value);
 void _ChecksumCRC32_CreateLookupTable(unsigned int* table);
@@ -133,9 +133,9 @@ int _ChecksumCRC32_Stop(int** result)
     if (result == 0) {
         return 2;
     }
-    _ChecksumCRC32_Data.unk08 = &D_004A5B1C;
+    _ChecksumCRC32_Data.unk08 = &gChecksumCRC32;
     _ChecksumCRC32_Data.size = 4;
-    D_004A5B1C = ~_ChecksumCRC32_Data.crc;
+    gChecksumCRC32 = ~_ChecksumCRC32_Data.crc;
     *result = &_ChecksumCRC32_Data.size;
     return 0;
 }
@@ -160,6 +160,6 @@ INCLUDE_ASM("checksum/checksumcrc32", ChecksumCRC32QueryType);
 #ifdef SKIP_ASM
 const void* ChecksumCRC32QueryType(void)
 {
-    return &D_00497508;
+    return &_ChecksumCRC32_Type;
 }
 #endif

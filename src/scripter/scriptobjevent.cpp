@@ -54,7 +54,7 @@ void cScriptObjEvent::Update()
 
     if (mCheckForStopOnSpeechEnd) {
         mCheckForStopOnSpeechEnd = false;
-        if (audio->GetSpeechSys()->func_002B0E28(0)) {
+        if (audio->GetSpeechSys()->SPEECH_IsReady(0)) {
             ScriptEngine->SkipNISListScripts(static_cast<eNISList>(ScriptEngine->mPlayingNISList), 1, true);
         }
     }

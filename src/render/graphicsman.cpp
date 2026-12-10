@@ -28,7 +28,7 @@ INCLUDE_ASM("render/graphicsman", __12cGraphicsMan);
 cGraphicsMan::cGraphicsMan()
 {
     mSkipNextPageFlip = false;
-    D_004A5B80 = this;
+    GrMan = this;
 
     sTextureState::initDefaults();
     sDrawState::initDefaults();
@@ -52,7 +52,7 @@ INCLUDE_ASM("render/graphicsman", _$_12cGraphicsMan);
 #ifdef SKIP_ASM
 cGraphicsMan::~cGraphicsMan()
 {
-    D_004A5B80 = 0;
+    GrMan = 0;
 }
 #endif
 

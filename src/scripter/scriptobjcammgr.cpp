@@ -244,7 +244,7 @@ void cScriptObjCameraManager::OnInSeqUpdate(cScriptPlayerEntity* pEntity, int ty
         mBeatOccurred = false;
         cSSXAudio* audio = cAudioInterface::bxAudio();
         if (audio->Unknown418) {
-            float timeLeft = audio->GetMusicSys()->func_002B4920();
+            float timeLeft = audio->GetMusicSys()->MUSIC_GetTimeToNextBeat();
             if (mLastBeatTimeLeft < timeLeft) {
                 mBeatOccurred = true;
                 if (mCutOnBeat) {

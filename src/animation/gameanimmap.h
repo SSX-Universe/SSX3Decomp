@@ -22,8 +22,8 @@ extern const char D_0048A4C0[];
 // Two 64-bit flag sets (class unknown). Size 0x10.
 struct tUnknownAnimFlags {
     // Unnamed (see docs/unnamed_symbols.md): move one bit of Unknown0 into Unknown8; test a bit of Unknown0.
-    void func_003159B8(int bit);
-    bool func_003159E8(int bit) const;
+    void moveFlag(int bit); // descriptive name
+    bool isSet(int bit) const; // descriptive name
 
     /* 0x0 */ unsigned long Unknown0;
     /* 0x8 */ unsigned long Unknown8;

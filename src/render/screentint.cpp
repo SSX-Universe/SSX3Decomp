@@ -157,7 +157,7 @@ void cScreenTint::render()
         lightning = true;
     }
     if (lightning) {
-        cGraphicsMan* graphics = D_004A5B80;
+        cGraphicsMan* graphics = GrMan;
         graphics->PushDrawState();
         graphics->PushViewport();
         graphics->PushView();

@@ -48,7 +48,7 @@ int SNDI_parsetimbre(void** cursor, SNDIPATCHHEADER* patch)
     val[19] = 0;
     patch->numuserdata = 0;
     val[23] = 0;
-    val[25] = reinterpret_cast<int>(D_0044C580);
+    val[25] = reinterpret_cast<int>(snddefaultenvelope);
     val[26] = 0;
     val[28] = 127;
     val[38] = 0;

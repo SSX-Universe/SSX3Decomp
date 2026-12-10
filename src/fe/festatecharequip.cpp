@@ -29,7 +29,7 @@
 #include "eamath.h"
 
 // getDollarString's result (see docs/unnamed_symbols.md).
-extern char D_004C6310[];
+extern char gDollarString[];
 // The "%d" format string, in retail small data (shared, so not a literal here).
 extern const char D_004A12C0[];
 
@@ -41,11 +41,11 @@ INCLUDE_RODATA("fe/festatecharequip", D_004607B8);
 // .sdata literals of fe/festateoptions ("1" to "6") and of the unplaced piece after fe/festatebigradio's.
 extern char D_004A14F8[], D_004A1500[], D_004A1508[], D_004A1510[], D_004A1518[], D_004A1520[];
 extern char D_004A18E0[], D_004A18E8[], D_004A18F0[], D_004A18F8[], D_004A1900[], D_004A1908[];
-const char* D_00441218[6] = { D_004A14F8, D_004A1500, D_004A1508, D_004A1510, D_004A1518, D_004A1520 };
-const char* D_00441230[6] = { D_004A18E0, D_004A18E8, D_004A18F0, D_004A18F8, D_004A1900, D_004A1908 };
+const char* kEquipCheckWidgetNames[6] = { D_004A14F8, D_004A1500, D_004A1508, D_004A1510, D_004A1518, D_004A1520 };
+const char* kEquipCheckIconNames[6] = { D_004A18E0, D_004A18E8, D_004A18F0, D_004A18F8, D_004A1900, D_004A1908 };
 
 // The widest scroll position of a row (small data; real name unknown).
-int D_004A18D8 = 3392;
+int gMaxRowWidth = 3392;
 
 #ifndef SKIP_ASM
 // This unit's .sdata string literals, for its functions linked from asm.
@@ -93,30 +93,30 @@ const char* getDollarString(int amount)
     }
     char n = 0;
     if (prefix) {
-        D_004C6310[0] = '$';
-        D_004C6310[1] = ' ';
+        gDollarString[0] = '$';
+        gDollarString[1] = ' ';
         n = 2;
     }
     if (amount < 0) {
-        D_004C6310[n++] = '-';
+        gDollarString[n++] = '-';
         amount = -amount;
     }
     char value[32];
     sprintf(value, D_004A12C0, amount);
     char length = strlen(value);
     for (char i = 0; i != length; i++) {
-        D_004C6310[n++] = value[i];
+        gDollarString[n++] = value[i];
         char left = length - i - 1;
         if (left != 0 && left % 3 == 0) {
-            D_004C6310[n++] = separator;
+            gDollarString[n++] = separator;
         }
     }
     if (!prefix) {
-        D_004C6310[n++] = ' ';
-        D_004C6310[n++] = '$';
+        gDollarString[n++] = ' ';
+        gDollarString[n++] = '$';
     }
-    D_004C6310[n] = 0;
-    return D_004C6310;
+    gDollarString[n] = 0;
+    return gDollarString;
 }
 #endif
 
@@ -175,7 +175,7 @@ cFEStateCharEquip::cFEStateCharEquip(cUIEngine* engine, char userNum, bool equip
     mIconTexture = -1;
     mPreviewSlot = -1;
     mPreviewTexture = -1;
-    MEM_fill(mFolderStack, D_004A11D0, 0x50);
+    MEM_fill(mFolderStack, gRootBoltFolder, 0x50);
     mCurrentStackPos = 0;
     for (int i = 0; i < 6; i++) {
         mpRowText[i] = 0;
@@ -221,7 +221,7 @@ cFEStateCharEquip::cFEStateCharEquip(cUIEngine* engine, char userNum, bool equip
     } else {
         mStoreNum = -1;
     }
-    buildItemList(D_004A11D0);
+    buildItemList(gRootBoltFolder);
     const char* iconFile = bolts->getIconFile(mCategory);
     mFileSlot = SSXApp->m_pAptFE->mBoltFiles.requestFile(mCategory, iconFile, 9, 1, 0);
 }
@@ -343,7 +343,7 @@ void cFEStateCharEquip::onWidgetCreate(cUIThing* widget)
             widget->setVisible(false);
     } else if (hashName == GetHashValue32("heading")) {
         mpHeadingText = static_cast<cUIText*>(widget);
-        updateHeading(D_004A11D0);
+        updateHeading(gRootBoltFolder);
     } else if (hashName == GetHashValue32("MnuGroups")) {
         mpMenu = static_cast<cUIMenu*>(widget);
         mpMenu->setScrollableMenu(mNumItems);
@@ -382,7 +382,7 @@ void cFEStateCharEquip::onWidgetCreate(cUIThing* widget)
         widget->setVisible(false);
     } else {
         for (int i = 0; i < 6; i++) {
-            if (hashName == GetHashValue32(D_00441218[i])) {
+            if (hashName == GetHashValue32(kEquipCheckWidgetNames[i])) {
                 mpRowText[i] = static_cast<cUIText*>(widget);
                 widget->setMiscData(i);
                 if (i < mNumItems) {
@@ -396,7 +396,7 @@ void cFEStateCharEquip::onWidgetCreate(cUIThing* widget)
                 }
                 return;
             }
-            if (hashName == GetHashValue32(D_00441230[i])) {
+            if (hashName == GetHashValue32(kEquipCheckIconNames[i])) {
                 mpRowIcon[i] = static_cast<cUIIcon*>(widget);
                 if (i < mNumItems) {
                     bool equipping = mMode == 1;
@@ -534,7 +534,7 @@ void cFEStateCharEquip::onWidgetEvent(cUIThing* widget, unsigned int event)
             return;
         }
         cBEBoltInterface* bolts = static_cast<cBEBoltInterface*>(cBE::getBE()->getInterface(kInt_Unknown9));
-        if (D_004A18D8 < mRowWidth[widget->getMiscData()] + mScrollValue)
+        if (gMaxRowWidth < mRowWidth[widget->getMiscData()] + mScrollValue)
             return;
         if (!func_0019BEE8())
             return;
@@ -635,7 +635,7 @@ int cFEStateCharEquip::onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned 
                     return cUIThing::kDODEFAULT;
                 break;
             }
-            if (mRowWidth[selected - mpMenu->mScrollItemOffset] + mScrollValue <= D_004A18D8)
+            if (mRowWidth[selected - mpMenu->mScrollItemOffset] + mScrollValue <= gMaxRowWidth)
                 return cUIThing::kDODEFAULT;
         }
         return 0x110;
@@ -748,9 +748,9 @@ void cFEStateCharEquip::switchEquipMode()
             mpBuyText->setUnicodeStringByID(GetHashValue32("kT_CMNEquipGear"));
     }
     mCurrentStackPos = 0;
-    MEM_fill(mFolderStack, D_004A11D0, sizeof(mFolderStack));
-    updateHeading(D_004A11D0);
-    buildItemList(D_004A11D0);
+    MEM_fill(mFolderStack, gRootBoltFolder, sizeof(mFolderStack));
+    updateHeading(gRootBoltFolder);
+    buildItemList(gRootBoltFolder);
     refreshMenu(1, 1);
 }
 #endif
@@ -880,7 +880,7 @@ void cFEStateCharEquip::updateHelpText()
                             ->getCareer(mUserNum, mCategory);
                     int slot = career->Unknown288[item->mId];
                     tBEProfileSlot* entry = slot >= 0 ? &career->Unknown290[slot] : 0;
-                    if (!(mScrollValue + mRowWidth[index - mpMenu->mScrollItemOffset] > D_004A18D8)) {
+                    if (!(mScrollValue + mRowWidth[index - mpMenu->mScrollItemOffset] > gMaxRowWidth)) {
                         // Both sides use the same string; retail still tests the flag.
                         if (entry->Unknown2 & 4)
                             mpHelpText->setUnicodeStringByID(GetHashValue32("kT_FEYourCurrentOutfit"));
@@ -1323,7 +1323,7 @@ INCLUDE_ASM("fe/festatecharequip", updateHeading__17cFEStateCharEquipi);
 void cFEStateCharEquip::updateHeading(int folder)
 {
     if (mpHeadingText) {
-        if (folder == D_004A11D0) {
+        if (folder == gRootBoltFolder) {
             mpHeadingText->setUnicodeStringByID(GetHashValue32("kT_FECategories"));
         } else {
             tUnknownCharBolt* bolt = cBEBoltInterface::getBoltDB()->getBolt(mCategory, folder);
@@ -1338,7 +1338,7 @@ INCLUDE_ASM("fe/festatecharequip", updatePolyBar__17cFEStateCharEquip);
 void cFEStateCharEquip::updatePolyBar()
 {
     if (mpScrollThumb) {
-        float position = static_cast<float>(mScrollValue - 1500) / static_cast<float>(D_004A18D8 - 1500);
+        float position = static_cast<float>(mScrollValue - 1500) / static_cast<float>(gMaxRowWidth - 1500);
         if (position < 0.0f)
             position = 0.0f;
         mpScrollThumb->setVisible(true);
@@ -1352,12 +1352,12 @@ INCLUDE_ASM("fe/festatecharequip", updatePolyEquipPreviewBar__17cFEStateCharEqui
 void cFEStateCharEquip::updatePolyEquipPreviewBar(int width)
 {
     if (mpOutfitBar) {
-        float fraction = static_cast<float>(mScrollValue + width - 1500) / static_cast<float>(D_004A18D8 - 1500);
+        float fraction = static_cast<float>(mScrollValue + width - 1500) / static_cast<float>(gMaxRowWidth - 1500);
         if (fraction > 1.0f)
             fraction = 1.0f;
         else if (fraction < 0.0f)
             fraction = 0.0f;
-        if (mScrollValue + width > D_004A18D8)
+        if (mScrollValue + width > gMaxRowWidth)
             mpOutfitBar->setColour(kInvalidColour);
         else
             mpOutfitBar->setColour(kOriginalColour);

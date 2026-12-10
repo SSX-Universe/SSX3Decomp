@@ -6,8 +6,8 @@
 #ifdef SKIP_ASM
 // The UI globals this initialiser sets up after cfm_sav.h colours (DevvyDont: the end of all_in_one_ui). No
 // source names; the placeholders are the ones the ui units already declare.
-cUISoundInterface D_004A5A58;       // the silent default sound interface
-t2Vector D_004A5A60(2.0f, 2.0f);    // the text shadow offset (cUIText::render2D)
+cUISoundInterface gUISoundNull;       // the silent default sound interface
+t2Vector gTextShadowOffset(2.0f, 2.0f);    // the text shadow offset (cUIText::render2D)
 #endif
 
 INCLUDE_ASM("_Unknown/func_003A3F48", func_003A3F48__Fii);

@@ -146,7 +146,7 @@ public:
     tRect preRender();
     void render(const tRect& rect);
     void setCaption(const char* caption) { Caption = caption; }  // PSP name
-    void setStateText(const char* state) { State = state; }  // descriptive name
+    void setStateText(const char* state) { State = state; } 
 
     /* 0x14 */ const char* Caption;
     /* 0x18 */ const char* State;
@@ -171,7 +171,7 @@ public:
     tRect preRender();
     void render(const tRect& rect);
     // Descriptive names (no PSP or prototype names); setEnum and setCaption follow cEnumMenuItem's PSP names.
-    void setSubMenu(cMenu* sub) { Sub = sub; }
+    void setMenu(cMenu* sub) { Sub = sub; }
     cMenu* getSubMenu() { return Sub; }
 
     /* 0x14 */ const char* Caption;
@@ -185,7 +185,7 @@ public:
     tMIR input();
     tRect preRender();
     void render(const tRect& rect);
-    void setCaption(const char* caption) { Caption = caption; }  // descriptive name
+    void setCaption(const char* caption) { Caption = caption; } 
 
     /* 0x14 */ const char* Caption;
 };
@@ -241,7 +241,7 @@ public:
     int canHaveFocus();
     tRect preRender();
     void render(const tRect& rect);
-    void setCaption(const char* caption) { Caption = caption; }  // descriptive name
+    void setCaption(const char* caption) { Caption = caption; } 
 
     /* 0x14 */ tARGB* Color;
     /* 0x18 */ const char* Caption;
@@ -256,7 +256,7 @@ public:
     int canHaveFocus();
     tRect preRender();
     void render(const tRect& rect);
-    void setCaption(const char* caption) { Caption = caption; }  // descriptive name
+    void setCaption(const char* caption) { Caption = caption; } 
 
     /* 0x14 */ t3Vector* Vector;
     /* 0x18 */ const char* Caption;
@@ -291,7 +291,7 @@ public:
     tRect preRender();
     void render(const tRect& rect);
     // Descriptive names (no PSP or prototype names); setEnum and setCaption follow cEnumMenuItem's PSP names.
-    void setChar(char* value) { Value = value; }
+    void setValue(char* value) { Value = value; }
     void setCaption(const char* caption) { Caption = caption; }
 
     /* 0x14 */ const char* Caption;
@@ -340,7 +340,7 @@ public:
     tRect preRender();
     void render(const tRect& rect);
     // Descriptive names (no PSP or prototype names); setEnum and setCaption follow cEnumMenuItem's PSP names.
-    void setFloat(float* value) { Value = value; }
+    void setValue(float* value) { Value = value; }
     void setMinMax(float min, float max) { Min = min; Max = max; }
     void setCaption(const char* caption) { Caption = caption; }
 
@@ -362,7 +362,7 @@ public:
     tRect preRender();
     void render(const tRect& rect);
     // Descriptive names (no PSP or prototype names); setEnum and setCaption follow cEnumMenuItem's PSP names.
-    void setAngle(float* value) { Value = value; }
+    void setValue(float* value) { Value = value; }
     void setMinMax(float min, float max) { Min = min; Max = max; }
     void setCaption(const char* caption) { Caption = caption; }
 
@@ -381,7 +381,7 @@ public:
     tMIR input();
     tRect preRender();
     void render(const tRect& rect);
-    const char* gettext() { return Text; }  // descriptive name
+    const char* gettext() { return Text; } 
     void settext(const char* text) { Text[0] = 0; strncat(Text, text, sizeof(Text) - 1); }
 
     /* 0x14 */ const char* Caption;
@@ -400,7 +400,7 @@ public:
     tRect preRender();
     void render(const tRect& rect);
     // Descriptive names (no PSP or prototype names); setEnum and setCaption follow cEnumMenuItem's PSP names.
-    void setBool(bool* flag) { Flag = flag; }
+    void setValue(bool* flag) { Flag = flag; }
     void setCaption(const char* caption) { Caption = caption; }
 
     /* 0x14 */ const char* Caption;
@@ -629,7 +629,7 @@ public:
     tRect preRender();
     void render(const tRect& rect);
     void gainFocus(tMIGainFocus from);
-    void setCaption(const char* caption) { Caption = caption; }  // descriptive name, as the other items
+    void setCaption(const char* caption) { Caption = caption; }  // as the other items
 
     /* 0x14 */ const char* Caption;
     /* 0x18 */ int NumPoints;
@@ -655,7 +655,7 @@ inline cFont& cMenu::getFont()
 
 // cMenu::sortItems' compare function while it sorts (see docs/unnamed_symbols.md), and the qsort comparator that
 // calls it on two item pointers (descriptive name).
-extern int (*D_004A54BC)(cMenuItem*, cMenuItem*);
+extern int (*gpMenuSortCompare)(cMenuItem*, cMenuItem*);
 int compareItems(const void* a, const void* b); // descriptive name
 
 #endif /* UTIL_MENU_H */

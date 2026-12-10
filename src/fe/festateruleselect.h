@@ -39,7 +39,7 @@ public:
 };
 
 // 1 on the online path (see cFEStateNet::fePathIsOnline).
-extern int D_004A1A70;
+extern int gFEPath;
 
 // The bragging rights screen. Only what decompiled code uses is declared.
 class cFEStateBraggingRights : public cFEStateNet {
@@ -112,31 +112,31 @@ public:
 };
 
 // The rows' rules for each game event (unnamed tables).
-extern signed char D_00441098[16];
-extern signed char D_004410A8[16];
-extern signed char D_004410B8[16];
-extern signed char D_004A1690[8];
-extern signed char D_004A1698[8];
-extern signed char D_004A16A0[8];
+extern signed char kRaceRuleRows[16];
+extern signed char kSlopestyleRuleRows[16];
+extern signed char kRivalTimeRuleRows[16];
+extern signed char kBigAirRuleRows[8];
+extern signed char kSuperpipeRuleRows[8];
+extern signed char kRivalPointsRuleRows[8];
 
 // The options each bragging rights game event shows, and each option's title string name (unnamed tables).
-extern signed char D_004A1710[8];
-extern signed char D_004A1718[8];
-extern signed char D_004A1720[8];
-extern signed char D_004A1728[8];
-extern signed char D_004A1730[8];
-extern signed char D_004A1738[8];
-extern const char* D_00441108[];
+extern signed char kRaceBraggingOptions[8];
+extern signed char kSlopestyleBraggingOptions[8];
+extern signed char kBigAirBraggingOptions[8];
+extern signed char kSuperpipeBraggingOptions[8];
+extern signed char kRivalTimeBraggingOptions[8];
+extern signed char kRivalPointsBraggingOptions[8];
+extern const char* kBraggingRightsTitleStrings[];
 
 // Each rule's list type (1-6) and title string name (unnamed tables).
-extern signed char D_00441008[16];
-extern const char* D_00441018[16];
+extern signed char kRuleListTypes[16];
+extern const char* kRuleTitleStrings[16];
 
 // Each rule's help string name (unnamed table).
-extern const char* D_00441058[];
+extern const char* kRuleHelpStrings[];
 
 // For each rule, the rules that can stay on beside it (bit n - 1 is rule n; unnamed table).
-extern int D_004410C8[15];
+extern int kRuleCompatibility[15];
 
 
 // Out-of-line copies in inline/festateruleselect_1DF3E0 (#pragma implementation).
