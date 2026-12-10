@@ -1081,28 +1081,15 @@ config-file object declared before `mNumAudioMixes = 0` (94.82%), a per-branch c
   arms (no change). Retail does not cross-jump the lose-focus event_hl/course_hl tails, while ours does. DevvyDont
   keeps them apart only with fake vtable classes whose setVisible returns different types (not used).
 
-## ai/motion/handplantmotion: init__16cHandplantMotionfRC14tIntersectInfo (97.97%)
+## ai/control/wipeoutcontrol: updateLaunch__15cWipeoutControl (99.58%)
 
-- **Best:** 97.97% (`scripts/check_func.py ai/motion/handplantmotion init__16cHandplantMotionfRC14tIntersectInfo`).
-- **Now:** uses the inline `tquat::invert` and `tquat::getAngleAxis` (include/vector.h, eamath.h): 97.65% to 97.75%, then 97.97% with invert filling a tquat w first. An invert returning tQuaternion (97.2%) or building a copy and then negating it (97.1%) is worse.
-- **Differs:** logic and instructions match apart from the conjugate of `Orientation.Q` (PSP `tquat::invert`).
-  Retail builds it in a temporary (copies w, x, y, z, then stores the negated x, y, z again) and copies that to
-  the multiply operand, as an inline returning a tQuaternion would; our named local gets its own stack slot, so
-  the frame is 0x10 bigger (0xF0) and the later slots shift. The HeadSkelIndex load also swaps registers.
-- **Tried:** the local in a block scope, a copy through `tQuaternion(const tquat&)`, an indexed and a pointer
-  form for the skeleton pose. A PS2 `tquat::invert` inline would need a declaration in include/vector.h.
-## ai/control/wipeoutcontrol: updateLaunch__15cWipeoutControl (96.35%)
-
-- **Best:** 96.35% (`scripts/check_func.py ai/control/wipeoutcontrol updateLaunch__15cWipeoutControl`).
-- **Now:** uses the inline `tquat::invert` (include/vector.h): 90.79% to 94.60%, then 96.35% with invert filling a tquat w first (x, y, z, w order: 94.9%). Returning tQuaternion gives 94.7% but costs alignRiderAxis and cHandplantMotion::init.
-- **Differs:** same logic, calls and stores. As in cHandplantMotion::init, retail builds the conjugate of the pose
-  quaternion (PSP `tquat::invert`) in a temporary (copy w, x, y, z, then store the negated x, y, z) and copies
-  it to the multiply operand; our named tQuaternion local takes its own slot, so the frame is 0x10 bigger and
-  the later slots shift. The velocity math is written out twice (the PSP calls cWipeoutControl::calcVelFromAnim
-  for the board): the rider copy initialises vel/diff/spin/angVel and the board copy assigns them, which gives
-  the extra stores retail has.
-- **Tried:** calcVelFromAnim as an inline member (92.88%, but without those stores), the clip time in a local.
-  Likely fix: a PS2 `tquat::invert() const` inline in include/vector.h returning a tQuaternion by value.
+- **Best:** 99.58% (`scripts/check_func.py ai/control/wipeoutcontrol updateLaunch__15cWipeoutControl`).
+- **Now:** 2026-12-11 (h1): the conjugates go through a file-local inline that copies the quaternion w first and then
+  negates x, y and z, returned by value (as retail builds it in a temporary): 96.35% to 99.58%. The same form matched
+  cHandplantMotion::init. The velocity math is written out twice (the PSP calls cWipeoutControl::calcVelFromAnim
+  for the board): the rider copy initialises vel/diff/spin/angVel and the board copy assigns them.
+- **Differs:** only the two loads for invDt: retail loads the sequence's TotalTime before its TimeScale. Tried: a
+  total or dt local, the product operands swapped (99.53%), 1 / (dt / scale) (88.88%).
 ## ai/riderhandler: `__13cRiderHandleri` (97.89%)
 
 - **Best:** 97.89% (`scripts/check_func.py ai/riderhandler __13cRiderHandleri`).

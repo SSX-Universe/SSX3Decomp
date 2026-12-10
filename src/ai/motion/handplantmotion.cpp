@@ -18,6 +18,21 @@ void cHandplantMotion::gainFocus(eMotionState prev)
 
 INCLUDE_ASM("ai/motion/handplantmotion", init__16cHandplantMotionfRC14tIntersectInfo);
 #ifdef SKIP_ASM
+// The inverse rotation (the PSP calls tquat::invert): a copy with x, y and z negated, which is how retail builds
+// it here (descriptive name).
+static inline tquat conjugate(const t4Vector& q)
+{
+    tquat result;
+    result.w = q.w;
+    result.x = q.x;
+    result.y = q.y;
+    result.z = q.z;
+    result.x = -result.x;
+    result.y = -result.y;
+    result.z = -result.z;
+    return result;
+}
+
 // Starts a handplant at the intersection point: records the approach, picks toeside or heelside, and works out
 // the rotation that stands the rider up across the spline, as a rate over the entry time.
 void cHandplantMotion::init(float enterSec, const tIntersectInfo& info)
@@ -26,7 +41,8 @@ void cHandplantMotion::init(float enterSec, const tIntersectInfo& info)
     ExitVel = t4Vector::Zero;
     SplineDir = info.Inorm;
     SplinePos = info.Ipos;
-    ApproachDir = !(SplinePos - AnimModel->getSkelPose()[HeadSkelIndex].P);
+    tPose* head = &AnimModel->getSkelPose()[HeadSkelIndex];
+    ApproachDir = !(SplinePos - head->P);
     EnterSec = enterSec;
     ElapsedSec = 0.0f;
     InitTangentSpeed = Velocity * SplineDir;
@@ -72,7 +88,7 @@ void cHandplantMotion::init(float enterSec, const tIntersectInfo& info)
     }
 
     // The turn from the current orientation (PSP tquat::invert, then tquat::getAngleAxis).
-    rotation = target * static_cast<const tquat&>(Orientation.Q).invert();
+    rotation = target * conjugate(Orientation.Q);
     rotation.getAngleAxis(SnapRotationRate, SnapRotationAxis);
     SnapRotationRate /= EnterSec;
 }

@@ -96,8 +96,24 @@ void cWipeoutControl::update(const tWipeoutCmd& cmd)
 
 INCLUDE_ASM("ai/control/wipeoutcontrol", updateLaunch__15cWipeoutControl);
 #ifdef SKIP_ASM
+// The inverse rotation (the PSP calls tquat::invert): a copy with x, y and z negated, which is how retail builds
+// it here (descriptive name).
+static inline tquat conjugate(const t4Vector& q)
+{
+    tquat result;
+    result.w = q.w;
+    result.x = q.x;
+    result.y = q.y;
+    result.z = q.z;
+    result.x = -result.x;
+    result.y = -result.y;
+    result.z = -result.z;
+    return result;
+}
+
 // Throws the rider (and, when the board comes off, the board) with the velocity the hit clip had at its last frame,
 // then starts the air or ground part of the wipeout.
+// 99.58%: same behaviour; two loads are scheduled the other way round. See docs/problematic_functions.md.
 void cWipeoutControl::updateLaunch()
 {
     tPose* riderPose = &AnimModel->getSkelPose()[HipSkelIndex];
@@ -110,13 +126,13 @@ void cWipeoutControl::updateLaunch()
         // read directly (PSP cRiderAnimBase::getFrameRateFactor) and the conjugate is PSP tquat::invert.
         t4Vector vel = (riderPose->P - RiderPrevPose.P) * RiderAnim->FrameRateFactor * invDt;
         t4Vector diff = riderPose->Q - RiderPrevPose.Q;
-        tquat spin = static_cast<const tquat&>(diff) * static_cast<const tquat&>(riderPose->Q).invert();
+        tquat spin = static_cast<const tquat&>(diff) * conjugate(riderPose->Q);
         t4Vector angVel = t4Vector(spin.x, spin.y, spin.z, 0.0f) * (invDt * 2.0f);
         RiderHandler->throwRider(Velocity, angVel);
         if (RiderAnim->getCurrentAnimCategory(kSEQR_Body) == kANCAT_WHitLoseBoard) {
             vel = (boardPose->P - BoardPrevPose.P) * RiderAnim->FrameRateFactor * invDt;
             diff = boardPose->Q - BoardPrevPose.Q;
-            spin = static_cast<const tquat&>(diff) * static_cast<const tquat&>(boardPose->Q).invert();
+            spin = static_cast<const tquat&>(diff) * conjugate(boardPose->Q);
             angVel = t4Vector(spin.x, spin.y, spin.z, 0.0f) * (invDt * 2.0f);
             RiderHandler->func_00136D40(vel, angVel, *boardPose);
         }
