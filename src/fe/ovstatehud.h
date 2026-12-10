@@ -230,6 +230,10 @@ public:
     void renderText(cFont* font, const tHUDDef* defs, int idx1, int idx2, float blend, const char* str, int reflect,
                     const t2Vector* scaleMul, const t2Vector* posOff, const tARGB* color, tRect* rect, int alignX,
                     int alignY);
+    // The same with a 16-bit string (unnamed form of the PSP overload; nothing in retail calls it).
+    void renderText(cFont* font, const tHUDDef* defs, int idx1, int idx2, float blend, const unsigned short* str,
+                    int reflect, const t2Vector* scaleMul, const t2Vector* posOff, const tARGB* color, tRect* rect,
+                    int alignX, int alignY);
     // Draws text whose characters fly apart from its middle as t grows (PSP name and signature).
     void renderExplodeText(const char* text, float t, cFont* font, float x, float y);
     // Unnamed: draws count copies of the icon at defs[16] side by side, centred on pos or at the element place.
