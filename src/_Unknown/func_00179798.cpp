@@ -15,3 +15,5 @@ INCLUDE_ASM("_Unknown/func_00179798", func_00179798);
 // this name through config/static_inits.txt (scripts/rename_static_init.py); its $I stub func_00179FA8 is another
 // _Unknown file.
 #endif
+
+INCLUDE_ASM("_Unknown/func_00179798", func_00179FA8);

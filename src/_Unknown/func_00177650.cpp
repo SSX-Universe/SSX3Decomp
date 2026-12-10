@@ -6,3 +6,10 @@ INCLUDE_ASM("_Unknown/func_00177650", func_00177650);
 // The static initialiser, which GCC builds from cfm_sav.h's colours. Its symbol gets this name through
 // config/static_inits.txt (scripts/rename_static_init.py).
 #endif
+
+INCLUDE_ASM("_Unknown/func_00177650", func_00177E28__Fv);
+#ifdef SKIP_ASM
+void func_00177E28() {}
+#endif
+
+INCLUDE_ASM("_Unknown/func_00177650", func_00177E30);
