@@ -613,7 +613,7 @@ public:
 };
 
 // The edge level of detail for each whole level (unnamed).
-extern unsigned char D_004A2A10[4];
+extern const unsigned char D_004A2A10[4];
 
 INCLUDE_ASM("main/gamerender", __17cUnknownPatchPass);
 #ifdef SKIP_ASM
