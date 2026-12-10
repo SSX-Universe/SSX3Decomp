@@ -226,7 +226,6 @@ extern unsigned long D_00505A80[];
 
 INCLUDE_ASM("render/bxps2ds", func_003627A8__16tUnknownGSPacketRPUli);
 #ifdef SKIP_ASM
-// 95.22%: registers only (see docs/problematic_functions.md).
 void tUnknownGSPacket::func_003627A8(unsigned long*& chain, int type)
 {
     if (Unknown0 == 0) {
@@ -235,11 +234,11 @@ void tUnknownGSPacket::func_003627A8(unsigned long*& chain, int type)
     switch (type) {
     case 0:
         Unknown4 = D_00505A80;
-        D_00505A80[0] = (Unknown0 + 2) | 0x60000000; // DMA ret
+        Unknown4[0] = (Unknown0 + 2) | 0x60000000; // DMA ret
         Unknown4[1] = 0;
         Unknown4[2] = 0;
-        Unknown4[3] = static_cast<unsigned long>((Unknown0 + 1) | 0x50000000) << 32; // VIF DIRECT
-        Unknown4[4] = Unknown0 | 0x8000 | static_cast<unsigned long>(0x8000) << 45; // GIF tag
+        Unknown4[3] = static_cast<unsigned long>(static_cast<unsigned int>((Unknown0 + 1) | 0x50000000)) << 32; // VIF DIRECT
+        Unknown4[4] = static_cast<unsigned long>(Unknown0 | 0x8000) | static_cast<unsigned long>(1) << 60; // GIF tag
         Unknown4[5] = 0xE;
         Unknown4 += 6;
         chain[0] = static_cast<unsigned long>(reinterpret_cast<unsigned int>(D_00505A80)) << 32 | 0x50000000; // DMA call
@@ -252,8 +251,8 @@ void tUnknownGSPacket::func_003627A8(unsigned long*& chain, int type)
         Unknown4[0] = (Unknown0 + 2) | 0x10000000; // DMA cnt
         Unknown4[1] = 0;
         Unknown4[2] = 0;
-        Unknown4[3] = static_cast<unsigned long>((Unknown0 + 1) | 0x50000000) << 32; // VIF DIRECT
-        Unknown4[4] = Unknown0 | 0x8000 | static_cast<unsigned long>(0x8000) << 45;
+        Unknown4[3] = static_cast<unsigned long>(static_cast<unsigned int>((Unknown0 + 1) | 0x50000000)) << 32; // VIF DIRECT
+        Unknown4[4] = static_cast<unsigned long>(Unknown0 | 0x8000) | static_cast<unsigned long>(1) << 60; // GIF tag
         Unknown4[5] = 0xE;
         Unknown4 += 6;
         break;
@@ -263,8 +262,8 @@ void tUnknownGSPacket::func_003627A8(unsigned long*& chain, int type)
         Unknown4[0] = (Unknown0 + 2) | 0x10000000; // DMA cnt
         Unknown4[1] = 0;
         Unknown4[2] = 0;
-        Unknown4[3] = static_cast<unsigned long>(((Unknown0 + 1) << 16) | 0x6C0003F2) << 32; // VIF UNPACK
-        Unknown4[4] = Unknown0 | 0x8000 | static_cast<unsigned long>(0x8000) << 45;
+        Unknown4[3] = static_cast<unsigned long>(static_cast<unsigned int>(((Unknown0 + 1) << 16) | 0x6C0003F2)) << 32; // VIF UNPACK
+        Unknown4[4] = static_cast<unsigned long>(Unknown0 | 0x8000) | static_cast<unsigned long>(1) << 60; // GIF tag
         Unknown4[5] = 0xE;
         Unknown4 += 6;
         break;
