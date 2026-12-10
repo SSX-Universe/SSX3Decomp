@@ -885,6 +885,60 @@ int TagFieldGetBinary(const char* data, void* buffer, int buflen)
 INCLUDE_ASM("dirtysock/tags", TagFieldGetStructure);
 
 INCLUDE_ASM("dirtysock/tags", TagFieldGetCrypt);
+#ifdef SKIP_ASM
+// The default key and the hex digit tables are declared with the functions above.
+
+int TagFieldGetString(const char* data, char* buffer, int buflen, const char* defval);
+
+// DirtySock's TagFieldGetCrypt: reads a "$" field of key-encrypted hex bytes; other fields are read as text. With no
+// buffer, returns the length.
+int TagFieldGetCrypt(const char* data, char* buffer, int buflen, const unsigned char* key, const char* defval)
+{
+    int count;
+    const unsigned char* cursor;
+    const unsigned char* base = key;
+    const unsigned char* k;
+    int prev;
+
+    if (data == 0) {
+        return -1;
+    }
+    if (*data != '$') {
+        return TagFieldGetString(data, buffer, buflen, defval);
+    }
+    if (base == 0 || *base == 0) {
+        base = (const unsigned char*)D_004A4A88;
+    }
+    if (buffer == 0) {
+        for (count = 0, cursor = (const unsigned char*)data + 1; cursor[0] >= '0' && cursor[1] >= '0'; count++) {
+            cursor += 2;
+        }
+        return count;
+    }
+    count = 1;
+    if (buflen <= 0) {
+        return -1;
+    }
+    cursor = (const unsigned char*)data + 1;
+    k = base;
+    prev = 0;
+    for (; count < buflen && cursor[0] >= '0' && cursor[1] >= '0'; count++) {
+        unsigned int decoded = *k ^ (D_004961C0[cursor[0]] | D_004962C0[cursor[1]]);
+        int hi;
+        int lo;
+        if (*++k == 0) {
+            k = base;
+        }
+        *buffer++ = ((decoded << 5) | (decoded >> 3)) ^ prev;
+        hi = D_004961C0[cursor[0]];
+        lo = D_004962C0[cursor[1]];
+        prev = lo | hi;
+        cursor += 2;
+    }
+    *buffer = 0;
+    return count - 1;
+}
+#endif
 
 INCLUDE_ASM("dirtysock/tags", TagFieldGetEpoch);
 
