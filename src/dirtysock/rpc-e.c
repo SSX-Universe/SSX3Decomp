@@ -347,7 +347,6 @@ int _RpcCall(RpcCallT* pCall, int iFlags, int iArg0, int iArg1, int iArg2, int i
 
 INCLUDE_ASM("dirtysock/rpc-e", RpcDone);
 #ifdef SKIP_ASM
-// 99.2%: same behaviour, see docs/problematic_functions.md.
 // Handles every call at the tail of the queue the IOP has replied to; returns how many.
 int RpcDone(void)
 {
@@ -366,24 +365,25 @@ int RpcDone(void)
 
         D_004A5B00 = 1;
         WaitSema(pState->iSemaId);
-        pReply = &pState->pDone[pState->iTail];
-        pSent = &pState->pSent[pState->iTail];
+        // Retail adds the scaled index to the table, so these are integer sums rather than &table[tail].
+        pReply = (RpcReplyT*)(pState->iTail * sizeof(RpcReplyT) + (int)pState->pDone);
+        pSent = (RpcQueueT*)(pState->iTail * sizeof(RpcQueueT) + (int)pState->pSent);
         D_004A5B00 = 0;
         iTag = pReply->iTag;
         if (iTag != pSent->iTag) {
             SignalSema(pState->iSemaId);
             return iCount;
         }
-        pWait = &pState->pWait[pState->iTail];
+        pWait = (RpcWaitT*)(pState->iTail * sizeof(RpcWaitT) + (int)pState->pWait);
         iThreadId = 0;
-        pData = pState->pEEData + (pSent->uData - pState->uIOPData);
-        iResult3 = pReply->aResult[3];
-        iResult0 = pReply->aResult[0];
-        iResult1 = pReply->aResult[1];
         iMode = pWait->iMode;
+        iResult0 = pReply->aResult[0];
         iArg = pWait->iCallbackArg;
         iLength = pSent->iLength;
+        iResult1 = pReply->aResult[1];
         iResult2 = pReply->aResult[2];
+        iResult3 = pReply->aResult[3];
+        pData = pState->pEEData + (pSent->uData - pState->uIOPData);
         if (iMode != 0) {
             if (iMode == 1) {
                 if (pWait->pResult != 0) {
