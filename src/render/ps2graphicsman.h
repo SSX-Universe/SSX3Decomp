@@ -250,6 +250,10 @@ public:
     virtual void ShadowClearLockTexture(int textureId, const tARGB& colour);
     virtual void DrawSprite(const t4Vector& position, const t2Vector& size, const t2Vector& uv0, const t2Vector& uv1,
                             const tARGB& colour);
+    virtual void DrawString3D(cFont& font, float x, float y, const char* str, float scaleX, float scaleY,
+                              float scaleU, float scaleV, const tARGB& colour, float z);
+    virtual void DrawString3D(cFont& font, float x, float y, const unsigned short* str, float scaleX, float scaleY,
+                              float scaleU, float scaleV, const tARGB& colour, float z);
     virtual void DrawRotatedSprite(const t4Vector& position, const t2Vector& size, const t2Vector& uv0,
                                    const t2Vector& uv1, const tARGB& colour, float rotation, int count);
     virtual void GenerateBlendedMatrices(const t4Matrix* matrices, int* unknown, const tMdfBlendedMatrix* table,
@@ -486,7 +490,9 @@ public:
     /* 0x5A88 */ unsigned int Unknown5A88; // GetDisplayBufferAddress returns it
     /* 0x5A8C */ volatile int Unknown5A8C; // a state the interrupt handlers move on
     /* 0x5A90 */ volatile int Unknown5A90[2];
-    /* 0x5A98 */ char Unknown5A98[0xC];
+    /* 0x5A98 */ volatile int Unknown5A98; // the packet buffer index being sent (func_00382760)
+    /* 0x5A9C */ unsigned int Unknown5A9C; // its second VIF1 chain (copied from Unknown5AAC)
+    /* 0x5AA0 */ char* Unknown5AA0;        // its second GIF chain (copied from Unknown5AB4)
     // The frame handed to the interrupt handlers by DrawFrame.
     /* 0x5AA4 */ volatile int Unknown5AA4;   // its packet buffer index (read by the interrupt handlers)
     /* 0x5AA8 */ unsigned long* Unknown5AA8; // its packet chain start
@@ -536,8 +542,8 @@ public:
         float IntensityTex2;
         float IntensityTex3;
     } Unknown6CD4[2];
-    /* 0x6D0C */ int Unknown6D0C;
-    /* 0x6D10 */ int Unknown6D10;
+    /* 0x6D0C */ void (*Unknown6D0C)(void* data); // SetLensFXCallBack; func_00382760 calls it between DMA phases
+    /* 0x6D10 */ void* Unknown6D10;               // its argument
     /* 0x6D14 */ int Unknown6D14; // SetShinyBoarder sets it
     /* 0x6D18 */ char Unknown6D18[0x8];
     /* 0x6D20 */ sViewportStack ViewportStack[4]; // PSP name

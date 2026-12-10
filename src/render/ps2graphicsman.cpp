@@ -10,6 +10,7 @@
 #include <string.h>
 #include "world/chunkresolve.h"
 #include "eamath.h"
+#include "render/font.h"
 #include "math.h"
 #include "shape.h"
 #include "refpack.h"
@@ -928,9 +929,262 @@ void cPS2GraphicsMan::DrawRotatedSprite(const t4Vector& position, const t2Vector
 }
 #endif
 
+#ifdef SKIP_ASM
+// f's bit pattern, from its register (no stack round trip). No PSP counterpart; retail packs the GS ST words this
+// way (bulletin 388).
+static inline int DrawString3D_bits(float f)
+{
+    union {
+        float f;
+        int i;
+    } u;
+    u.f = f;
+    return u.i;
+}
+
+// Stores a pair with both values computed before either store. No PSP counterpart; retail's order (bulletin 388).
+static inline void DrawString3D_setPair(float* pair, float a, float b)
+{
+    pair[0] = a;
+    pair[1] = b;
+}
+#endif
+
 INCLUDE_ASM("render/ps2graphicsman", DrawString3D__15cPS2GraphicsManR5cFontffPCcffffRC5tARGBf);
+#ifdef SKIP_ASM
+// Draws text at (x, y) on the plane at depth z as one GS sprite per glyph, scaled by (scaleX, scaleY), with texture
+// coordinates scaled by (scaleU, scaleV), and queues the packet. An orthographic view maps the corners through the
+// screen matrix directly; a perspective one projects each glyph's centre and sizes it by 1/w (DevvyDont:
+// DrawString3D).
+void cPS2GraphicsMan::DrawString3D(cFont& font, float x, float y, const char* text, float scaleX, float scaleY,
+                                   float scaleU, float scaleV, const tARGB& colour, float z)
+{
+    if (Unknown6B90 == 0) {
+        func_0037D968();
+    }
+    unsigned long* start = VifPtr;
+    unsigned long* packet = reinterpret_cast<unsigned long*>(reinterpret_cast<unsigned int>(start) | 0x30000000);
+    unsigned long* out = packet + 10;
+    int count = 0;
+    if (ViewportStack[mViewportStackIdx].Unknown020 != 0) {
+        float depth = Unknown6AF0.Unknown00[2][2] * z + Unknown6AF0.Unknown00[3][2];
+        t4Vector topLeft;
+        t4Vector bottomRight;
+        topLeft.z = depth;
+        topLeft.w = 1.0f;
+        bottomRight.z = depth;
+        bottomRight.w = 1.0f;
+        for (; *text; text++) {
+            const tGlyph* glyph = font.findChar(static_cast<unsigned char>(*text));
+            if (glyph) {
+                count++;
+                float uv0[2];
+                float uv1[2];
+                DrawString3D_setPair(uv0, glyph->u * scaleU, glyph->v * scaleV);
+                DrawString3D_setPair(uv1, (glyph->u + glyph->width) * scaleU, (glyph->v + glyph->height) * scaleV);
+                topLeft.x = (x + glyph->xoffset * scaleX) * Unknown6AF0.Unknown00[0][0] + Unknown6AF0.Unknown00[3][0];
+                topLeft.y = (y + glyph->yoffset * scaleY) * Unknown6AF0.Unknown00[1][1] + Unknown6AF0.Unknown00[3][1];
+                bottomRight.x = topLeft.x + glyph->width * scaleX * Unknown6AF0.Unknown00[0][0];
+                bottomRight.y = topLeft.y + glyph->height * scaleY * Unknown6AF0.Unknown00[1][1];
+                out[0] = DrawString3D_bits(uv0[0]) |
+                         (static_cast<long>(DrawString3D_bits(uv0[1])) << 32);
+                out[1] = static_cast<int>(topLeft.x) | (static_cast<long>(static_cast<int>(topLeft.y)) << 16) |
+                         (static_cast<long>(static_cast<int>(topLeft.z)) << 32);
+                out[2] = DrawString3D_bits(uv1[0]) |
+                         (static_cast<long>(DrawString3D_bits(uv1[1])) << 32);
+                out[3] = static_cast<int>(bottomRight.x) |
+                         (static_cast<long>(static_cast<int>(bottomRight.y)) << 16) |
+                         (static_cast<long>(static_cast<int>(bottomRight.z)) << 32);
+                out += 4;
+                x += glyph->advance * scaleX;
+            }
+        }
+    } else {
+        for (; *text; text++) {
+            const tGlyph* glyph = font.findChar(static_cast<unsigned char>(*text));
+            if (glyph) {
+                count++;
+                float uv0[2];
+                float uv1[2];
+                float half[2];
+                DrawString3D_setPair(uv0, glyph->u * scaleU, glyph->v * scaleV);
+                DrawString3D_setPair(uv1, (glyph->u + glyph->width) * scaleU, (glyph->v + glyph->height) * scaleV);
+                DrawString3D_setPair(half, glyph->width * scaleX * 0.5f, glyph->height * scaleY * 0.5f);
+                t4Vector centre(x + glyph->xoffset * scaleX + half[0], y + glyph->yoffset * scaleY + half[1], z, 1.0f);
+                t4Vector projected = Unknown6B30 * centre;
+                float inverseW = 1.0f / projected.w;
+                projected.x *= inverseW;
+                projected.y *= inverseW;
+                float dx = Unknown6AF0.Unknown00[0][0] * half[0] * inverseW;
+                projected.w = inverseW;
+                float dy = Unknown6AF0.Unknown00[1][1] * half[1] * inverseW;
+                t4Vector extent(dx, dy, 0.0f, 0.0f);
+                t4Vector topLeft = projected - extent;
+                t4Vector bottomRight = projected + extent;
+                out[0] = DrawString3D_bits(uv0[0]) |
+                         (static_cast<long>(DrawString3D_bits(uv0[1])) << 32);
+                out[1] = static_cast<int>(topLeft.x) | (static_cast<long>(static_cast<int>(topLeft.y)) << 16) |
+                         (static_cast<long>(static_cast<int>(topLeft.z * topLeft.w)) << 32);
+                out[2] = DrawString3D_bits(uv1[0]) |
+                         (static_cast<long>(DrawString3D_bits(uv1[1])) << 32);
+                out[3] = static_cast<int>(bottomRight.x) |
+                         (static_cast<long>(static_cast<int>(bottomRight.y)) << 16) |
+                         (static_cast<long>(static_cast<int>(bottomRight.z * bottomRight.w)) << 32);
+                out += 4;
+                x += glyph->advance * scaleX;
+            }
+        }
+    }
+    packet[0] = (count * 2 + 4) | 0x10000000; // DMA cnt
+    packet[1] = 0;
+    packet[2] = 0;
+    packet[3] = static_cast<unsigned long>((count * 2 + 3) | 0x50000000U) << 32; // VIF DIRECT
+    packet[4] = 0x2400000000000001UL; // GIF tag: PRIM, RGBAQ
+    packet[5] = 0x10;
+    packet[6] = 0x56; // PRIM: textured sprite
+    packet[7] = static_cast<long>(static_cast<int>(colour.R * 204.0f)) |
+                (static_cast<long>(static_cast<int>(colour.G * 204.0f)) << 8) |
+                (static_cast<long>(static_cast<int>(colour.B * 204.0f)) << 16) |
+                (static_cast<long>(static_cast<int>(colour.A * 128.0f)) << 24) |
+                (static_cast<long>(DrawString3D_bits(1.0f)) << 32);
+    packet[8] = static_cast<unsigned long>(count | 0x8000) | (0x8800UL << 47); // GIF tag: count loops, UV, XYZ2 x2
+    packet[9] = 0x5252;
+    unsigned long* end = reinterpret_cast<unsigned long*>(reinterpret_cast<unsigned int>(out) & 0x0FFFFFFF);
+    cPS2DeferManager* deferMan = mpDeferMan;
+    sDrawState* drawState = m_pCurrentDrawState;
+    VifPtr = end + 2;
+    if (deferMan->mNumSubmitDMA < 0xA28) {
+        drawState->Unknown8 = (drawState->Unknown8 & ~0x1F) | (deferMan->mActivePortIndex & 0x1F);
+        int unknown = deferMan->Unknown69CC0;
+        tUnknownDeferPacket* entry = reinterpret_cast<tUnknownDeferPacket*>(
+            (deferMan->mNumSubmitDMA++ << 7) + (reinterpret_cast<unsigned int>(deferMan->Packets) | 0x30000000));
+        entry->DrawState = *drawState;
+        entry->Start = start;
+        entry->End = end;
+        entry->Unknown1C = unknown;
+        entry->Flag = false;
+    }
+}
+#endif
+
 
 INCLUDE_ASM("render/ps2graphicsman", DrawString3D__15cPS2GraphicsManR5cFontffPCUsffffRC5tARGBf);
+#ifdef SKIP_ASM
+// Draws text at (x, y) on the plane at depth z as one GS sprite per glyph, scaled by (scaleX, scaleY), with texture
+// coordinates scaled by (scaleU, scaleV), and queues the packet. An orthographic view maps the corners through the
+// screen matrix directly; a perspective one projects each glyph's centre and sizes it by 1/w (DevvyDont:
+// DrawString3D). This UTF-16 overload builds the packet in a scratchpad ring buffer and flushes it back.
+void cPS2GraphicsMan::DrawString3D(cFont& font, float x, float y, const unsigned short* text, float scaleX, float scaleY,
+                                   float scaleU, float scaleV, const tARGB& colour, float z)
+{
+    if (Unknown6B90 == 0) {
+        func_0037D968();
+    }
+    unsigned long* start = VifPtr;
+    unsigned long* packet = reinterpret_cast<unsigned long*>(D_004A4474->func_0038F460(reinterpret_cast<char*>(start), -1, 0));
+    unsigned long* out = packet + 10;
+    int count = 0;
+    if (ViewportStack[mViewportStackIdx].Unknown020 != 0) {
+        float depth = Unknown6AF0.Unknown00[2][2] * z + Unknown6AF0.Unknown00[3][2];
+        t4Vector topLeft;
+        t4Vector bottomRight;
+        topLeft.z = depth;
+        topLeft.w = 1.0f;
+        bottomRight.z = depth;
+        bottomRight.w = 1.0f;
+        for (; *text; text++) {
+            const tGlyph* glyph = font.findChar(*text);
+            if (glyph) {
+                count++;
+                float uv0[2];
+                float uv1[2];
+                DrawString3D_setPair(uv0, glyph->u * scaleU, glyph->v * scaleV);
+                DrawString3D_setPair(uv1, (glyph->u + glyph->width) * scaleU, (glyph->v + glyph->height) * scaleV);
+                topLeft.x = (x + glyph->xoffset * scaleX) * Unknown6AF0.Unknown00[0][0] + Unknown6AF0.Unknown00[3][0];
+                topLeft.y = (y + glyph->yoffset * scaleY) * Unknown6AF0.Unknown00[1][1] + Unknown6AF0.Unknown00[3][1];
+                bottomRight.x = topLeft.x + glyph->width * scaleX * Unknown6AF0.Unknown00[0][0];
+                bottomRight.y = topLeft.y + glyph->height * scaleY * Unknown6AF0.Unknown00[1][1];
+                out[0] = DrawString3D_bits(uv0[0]) |
+                         (static_cast<long>(DrawString3D_bits(uv0[1])) << 32);
+                out[1] = static_cast<int>(topLeft.x) | (static_cast<long>(static_cast<int>(topLeft.y)) << 16) |
+                         (static_cast<long>(static_cast<int>(topLeft.z)) << 32);
+                out[2] = DrawString3D_bits(uv1[0]) |
+                         (static_cast<long>(DrawString3D_bits(uv1[1])) << 32);
+                out[3] = static_cast<int>(bottomRight.x) |
+                         (static_cast<long>(static_cast<int>(bottomRight.y)) << 16) |
+                         (static_cast<long>(static_cast<int>(bottomRight.z)) << 32);
+                out += 4;
+                x += glyph->advance * scaleX;
+            }
+        }
+    } else {
+        for (; *text; text++) {
+            const tGlyph* glyph = font.findChar(*text);
+            if (glyph) {
+                count++;
+                float uv0[2];
+                float uv1[2];
+                float half[2];
+                DrawString3D_setPair(uv0, glyph->u * scaleU, glyph->v * scaleV);
+                DrawString3D_setPair(uv1, (glyph->u + glyph->width) * scaleU, (glyph->v + glyph->height) * scaleV);
+                DrawString3D_setPair(half, glyph->width * scaleX * 0.5f, glyph->height * scaleY * 0.5f);
+                t4Vector centre(x + glyph->xoffset * scaleX + half[0], y + glyph->yoffset * scaleY + half[1], z, 1.0f);
+                t4Vector projected = Unknown6B30 * centre;
+                float inverseW = 1.0f / projected.w;
+                projected.x *= inverseW;
+                projected.y *= inverseW;
+                float dx = Unknown6AF0.Unknown00[0][0] * half[0] * inverseW;
+                projected.w = inverseW;
+                float dy = Unknown6AF0.Unknown00[1][1] * half[1] * inverseW;
+                t4Vector extent(dx, dy, 0.0f, 0.0f);
+                t4Vector topLeft = projected - extent;
+                t4Vector bottomRight = projected + extent;
+                out[0] = DrawString3D_bits(uv0[0]) |
+                         (static_cast<long>(DrawString3D_bits(uv0[1])) << 32);
+                out[1] = static_cast<int>(topLeft.x) | (static_cast<long>(static_cast<int>(topLeft.y)) << 16) |
+                         (static_cast<long>(static_cast<int>(topLeft.z * topLeft.w)) << 32);
+                out[2] = DrawString3D_bits(uv1[0]) |
+                         (static_cast<long>(DrawString3D_bits(uv1[1])) << 32);
+                out[3] = static_cast<int>(bottomRight.x) |
+                         (static_cast<long>(static_cast<int>(bottomRight.y)) << 16) |
+                         (static_cast<long>(static_cast<int>(bottomRight.z * bottomRight.w)) << 32);
+                out += 4;
+                x += glyph->advance * scaleX;
+            }
+        }
+    }
+    packet[0] = (count * 2 + 4) | 0x10000000; // DMA cnt
+    packet[1] = 0;
+    packet[2] = 0;
+    packet[3] = static_cast<unsigned long>((count * 2 + 3) | 0x50000000U) << 32; // VIF DIRECT
+    packet[4] = 0x2400000000000001UL; // GIF tag: PRIM, RGBAQ
+    packet[5] = 0x10;
+    packet[6] = 0x56; // PRIM: textured sprite
+    packet[7] = static_cast<long>(static_cast<int>(colour.R * 204.0f)) |
+                (static_cast<long>(static_cast<int>(colour.G * 204.0f)) << 8) |
+                (static_cast<long>(static_cast<int>(colour.B * 204.0f)) << 16) |
+                (static_cast<long>(static_cast<int>(colour.A * 128.0f)) << 24) |
+                (static_cast<long>(DrawString3D_bits(1.0f)) << 32);
+    packet[8] = static_cast<unsigned long>(count | 0x8000) | (0x8800UL << 47); // GIF tag: count loops, UV, XYZ2 x2
+    packet[9] = 0x5252;
+    unsigned long* end = reinterpret_cast<unsigned long*>(D_004A4474->func_0038F668(reinterpret_cast<char*>(out), 4));
+    cPS2DeferManager* deferMan = mpDeferMan;
+    sDrawState* drawState = m_pCurrentDrawState;
+    VifPtr = end + 2;
+    if (deferMan->mNumSubmitDMA < 0xA28) {
+        drawState->Unknown8 = (drawState->Unknown8 & ~0x1F) | (deferMan->mActivePortIndex & 0x1F);
+        int unknown = deferMan->Unknown69CC0;
+        tUnknownDeferPacket* entry = reinterpret_cast<tUnknownDeferPacket*>(
+            (deferMan->mNumSubmitDMA++ << 7) + (reinterpret_cast<unsigned int>(deferMan->Packets) | 0x30000000));
+        entry->DrawState = *drawState;
+        entry->Start = start;
+        entry->End = end;
+        entry->Unknown1C = unknown;
+        entry->Flag = false;
+    }
+}
+#endif
+
 
 INCLUDE_ASM("render/ps2graphicsman", func_00379860__15cPS2GraphicsManiPC18tUnknownMenuVertex);
 #ifdef SKIP_ASM
@@ -2906,8 +3160,334 @@ void cPS2GraphicsMan::func_00382740()
 #endif
 
 INCLUDE_ASM("render/ps2graphicsman", func_00382760__15cPS2GraphicsMan);
+#ifdef SKIP_ASM
+// The DMA kick thread (DevvyDont: runDmaKickThread). Forever: waits on SemaId, takes Unknown5ACC, and when the flip is
+// due frees the sent buffer and flips. When idle with a queued buffer (state 2) it waits for VIF1, GIF and the GS FIFO
+// to drain, makes that buffer the one being sent, masks PATH3 through the VIF1 FIFO and starts the first GIF and VIF1
+// chains. After the first phase (state 2) it calls the lens FX callback and starts the second chains. The interrupt
+// handlers move the state on and signal SemaId.
+void cPS2GraphicsMan::func_00382760()
+{
+    for (;;) {
+        WaitSema(SemaId);
+        WaitSema(Unknown5ACC);
+        if (Unknown5A8C == 5) {
+            Unknown5A90[Unknown5A98] = 0;
+            Unknown5A8C = 0;
+            func_00382AF0(true, false);
+        }
+        if (Unknown5A8C == 0 && Unknown5A90[Unknown5AA4] == 2) {
+            while (*reinterpret_cast<volatile int*>(0x10009000) & 0x100) { // D1_CHCR busy
+            }
+            while (*reinterpret_cast<volatile int*>(0x1000A000) & 0x100) { // D2_CHCR busy
+            }
+            while (*reinterpret_cast<volatile int*>(0x10003C00) & 0x1F000003) { // VIF1_STAT
+            }
+            while ((*reinterpret_cast<volatile long*>(0x12001000) & 0xC000) != 0x4000) { // GS_CSR FIFO not empty
+            }
+            Unknown5A98 = Unknown5AA4;
+            Unknown5A90[Unknown5A98] = 3;
+            Unknown5A8C = 1;
+            Unknown5A9C = Unknown5AAC;
+            Unknown5AA0 = Unknown5AB4;
+            FlushCache(0);
+            while (*reinterpret_cast<volatile int*>(0x1000D000) & 0x100) { // D8_CHCR busy
+            }
+            *reinterpret_cast<volatile u_long128*>(0x10005000) = *reinterpret_cast<u_long128*>(D_0044B9C0); // VIF1_FIFO
+            *reinterpret_cast<volatile int*>(0x10003010) = 4; // GIF_MODE: PATH3 intermittent
+            while (*reinterpret_cast<volatile int*>(0x10003C00) & 0x1F000003) {
+            }
+            while ((*reinterpret_cast<volatile long*>(0x12001000) & 0xC000) != 0x4000) {
+            }
+            *reinterpret_cast<volatile int*>(0x1000A030) = reinterpret_cast<int>(Unknown5AB0); // D2_TADR
+            *reinterpret_cast<volatile int*>(0x1000A000) = 0x105;
+            *reinterpret_cast<volatile int*>(0x10009030) = reinterpret_cast<int>(Unknown5AA8); // D1_TADR
+            *reinterpret_cast<volatile int*>(0x10009000) = 0x185;
+        } else if (Unknown5A8C == 2) {
+            if (Unknown6D0C) {
+                Unknown6D0C(Unknown6D10);
+            }
+            *reinterpret_cast<volatile u_long128*>(0x10005000) = *reinterpret_cast<u_long128*>(D_0044B9C0);
+            *reinterpret_cast<volatile int*>(0x10003010) = 4;
+            while (*reinterpret_cast<volatile int*>(0x10003C00) & 0x1F000003) {
+            }
+            while ((*reinterpret_cast<volatile long*>(0x12001000) & 0xC000) != 0x4000) {
+            }
+            *reinterpret_cast<volatile int*>(0x1000A030) = reinterpret_cast<int>(Unknown5AA0);
+            *reinterpret_cast<volatile int*>(0x1000A000) = 0x105;
+            Unknown5A8C = 3;
+            *reinterpret_cast<volatile int*>(0x10009030) = Unknown5A9C;
+            *reinterpret_cast<volatile int*>(0x10009000) = 0x185;
+        }
+        SignalSema(Unknown5ACC);
+    }
+}
+#endif
 
 INCLUDE_ASM("render/ps2graphicsman", func_00382AF0__15cPS2GraphicsManbT1);
+#ifdef SKIP_ASM
+extern unsigned long D_004FFCC0[]; // the flip's GS packet buffer
+
+// Flips the display and frame buffers (DevvyDont: flipDisplayBuffers) unless a flip is to be skipped, waits for the
+// DMA channels, VIF1 and the GS FIFO to drain (and for a vsync if waitVsync), writes the display registers (PMODE with
+// enable1, SMODE2, DISPFB1, DISPLAY1, BGCOLOR), then sends the GS the frame's set-up: with the filter on, a copy of
+// the drawn frame into the display buffer through the brightness colour; then the draw context, a clear of the frame
+// buffer in 32-pixel strips, and the scissor.
+void cPS2GraphicsMan::func_00382AF0(bool enable1, bool waitVsync)
+{
+    unsigned long* p;
+    int count = ++Unknown5A74;
+    if (mSkipNextPageFlip) {
+        mSkipNextPageFlip = false;
+    } else if (Unknown59E8 == 0 && (count & 1) == 0) {
+        Unknown5A84 = Unknown5A7C;
+        Unknown5A88 = Unknown5A78;
+    } else {
+        Unknown5A84 = Unknown5A78;
+        Unknown5A88 = Unknown5A7C;
+    }
+
+    while (*reinterpret_cast<volatile int*>(0x10009000) & 0x100) { // D1_CHCR busy
+    }
+    while (*reinterpret_cast<volatile int*>(0x1000A000) & 0x100) { // D2_CHCR busy
+    }
+    while (*reinterpret_cast<volatile int*>(0x1000D000) & 0x100) { // D8_CHCR busy
+    }
+    while (*reinterpret_cast<volatile int*>(0x10003C00) & 0x1F000003) { // VIF1_STAT
+    }
+    while ((*reinterpret_cast<volatile unsigned long*>(0x12001000) & 0xC000) != 0x4000) { // GS_CSR FIFO not empty
+    }
+    if (waitVsync) {
+        *reinterpret_cast<volatile unsigned long*>(0x12001000) = 8; // GS_CSR: clear VSINT
+        while (!(*reinterpret_cast<volatile unsigned long*>(0x12001000) & 8)) {
+        }
+        *reinterpret_cast<volatile unsigned long*>(0x12001000);
+    }
+
+    // PMODE: EN1, MMOD, ALP 0xFF
+    *reinterpret_cast<volatile unsigned long*>(0x12000000) =
+        static_cast<unsigned long>(enable1) | (1UL << 5) | (0xFFUL << 8);
+    // SMODE2: INT, FFMD
+    *reinterpret_cast<volatile unsigned long*>(0x12000020) =
+        static_cast<unsigned long>(Unknown5A44) | (static_cast<unsigned long>(Unknown5A46) << 1);
+    // DISPFB1: FBP, FBW, PSM
+    *reinterpret_cast<volatile unsigned long*>(0x12000070) =
+        static_cast<unsigned long>(Unknown5A88) |
+        (static_cast<unsigned long>(static_cast<unsigned int>(Unknown5A5C)) << 9) |
+        (static_cast<unsigned long>(Unknown5A38) << 15);
+    // DISPLAY1: DX, DY, MAGH, MAGV, DW, DH
+    if (mDTV) {
+        int width = Unknown5A54;
+        int height = Unknown5A58;
+        *reinterpret_cast<volatile unsigned long*>(0x12000080) =
+            static_cast<unsigned long>(static_cast<int>(m_screenOffset.x * 4.0f + -43.0f) + 344) |
+            (static_cast<unsigned long>(static_cast<int>(12.0f - m_screenOffset.y * 2.0f) + 35) << 12) |
+            (static_cast<unsigned long>(1550 / width - 1) << 23) |
+            (static_cast<unsigned long>(width * (1550 / width) - 1) << 32) |
+            (static_cast<unsigned long>(height - 1) << 44);
+    } else {
+        int fieldScale = 1;
+        if (Unknown5A44 != 0) {
+            fieldScale = Unknown5A46 == 1 ? 2 : 1;
+        }
+        *reinterpret_cast<volatile unsigned long*>(0x12000080) =
+            static_cast<unsigned long>(m_screenOffset.x * 8.0f + 5.0f + 636.0f) |
+            (static_cast<unsigned long>(50.0f - m_screenOffset.y * 2.0f) << 12) |
+            (static_cast<unsigned long>(static_cast<unsigned int>(Unknown5A64)) << 23) |
+            (static_cast<unsigned long>(static_cast<unsigned int>(Unknown5A60)) << 27) | (2560UL << 32) |
+            (static_cast<unsigned long>((Unknown5A34 - 1) * fieldScale) << 44);
+    }
+    *reinterpret_cast<volatile unsigned long*>(0x120000E0) = 0; // BGCOLOR
+
+    p = reinterpret_cast<unsigned long*>(reinterpret_cast<unsigned int>(D_004FFCC0) | 0x30000000);
+
+    if (Unknown59E8 != 0) {
+        // Copy the drawn frame into the display buffer: GIF tag, 11 A+D
+        p[0] = (1UL << 60) | 11;
+        p[1] = 0xE;
+        p[2] = static_cast<unsigned long>(Unknown5A88) |
+               (static_cast<unsigned long>(static_cast<unsigned int>(Unknown5A5C)) << 16) |
+               (static_cast<unsigned long>(Unknown5A38) << 24) | (0xFF000000UL << 32);
+        p[3] = 0x4C; // FRAME_1
+        p[4] = 0x61;
+        p[5] = 0x14; // TEX1_1
+        p[6] = static_cast<unsigned long>(Unknown5A84 << 5) | (static_cast<unsigned long>(Unknown5A50) << 14) |
+               (static_cast<unsigned long>(Unknown5A3C) << 20) | (10UL << 26) | (9UL << 30);
+        p[7] = 6; // TEX0_1
+        p[8] = (0x80UL << 32) | 0x64;
+        p[9] = 0x42; // ALPHA_1
+        p[10] = 5;
+        p[11] = 8; // CLAMP_1
+        p[12] = (static_cast<unsigned long>(static_cast<unsigned int>(Unknown5A54) - 1) << 16) |
+                (static_cast<unsigned long>(static_cast<unsigned int>(Unknown5A58) - 1) << 48);
+        p[13] = 0x40; // SCISSOR_1
+        p[14] = (static_cast<unsigned long>(static_cast<unsigned int>(Unknown5A54) - 1) << 16) |
+                (static_cast<unsigned long>(static_cast<unsigned int>(Unknown5A58) - 1) << 48);
+        p[15] = 0x41; // SCISSOR_2
+        p[16] = static_cast<unsigned long>((0x800 - (static_cast<unsigned int>(Unknown5A54) >> 1)) << 4) |
+                (static_cast<unsigned long>((0x800 - (static_cast<unsigned int>(Unknown5A58) >> 1)) << 4) << 32);
+        p[17] = 0x18; // XYOFFSET_1
+        p[18] = static_cast<unsigned long>(Unknown5A80) |
+                (static_cast<unsigned long>(static_cast<unsigned int>(Unknown5A40) - 0x30) << 24) | (1UL << 32);
+        p[19] = 0x4E; // ZBUF_1
+        p[20] = 0x30000;
+        p[21] = 0x47; // TEST_1
+        p[22] = 0;
+        p[23] = 0x3F; // TEXFLUSH
+        int blend = ScreenFade != 0x80;
+        // GIF tag: 1 loop, PRIM and RGBAQ
+        p[24] = (2UL << 60) | (1UL << 58) | 1;
+        p[25] = 0x10;
+        p[26] = (static_cast<unsigned long>(blend) << 6) | 0x11E; // sprite, IIP, TME, FST
+        int red = bracket(0, static_cast<int>(static_cast<float>(Unknown59EC[0]) * Unknown59FC), 0xFF);
+        int green = bracket(0, static_cast<int>(static_cast<float>(Unknown59EC[1]) * Unknown59FC), 0xFF);
+        int blue = bracket(0, static_cast<int>(static_cast<float>(Unknown59EC[2]) * Unknown59FC), 0xFF);
+        union {
+            float f;
+            int i;
+        } q;
+        q.f = 1.0f;
+        p[27] = static_cast<unsigned long>(red) | (static_cast<unsigned long>(green) << 8) |
+                (static_cast<unsigned long>(blue) << 16) | (static_cast<unsigned long>(ScreenFade) << 24) |
+                (static_cast<unsigned long>(q.i) << 32);
+        // 32-pixel vertical sprite strips
+        unsigned int width = Unknown5A54;
+        int stripWidth = 32;
+        int strips = width / stripWidth;
+        int du = (Unknown5A30 / strips) << 4;
+        int x0 = (-(width >> 1) << 4) + 0x8000;
+        int yBase = 0x8000 - ((static_cast<unsigned int>(Unknown5A58) >> 1) << 4);
+        int uOffset;
+        int xOffset;
+        int yOffset;
+        if (mDTV) {
+            uOffset = 8;
+            xOffset = 0;
+            yOffset = 0;
+        } else {
+            uOffset = 0;
+            xOffset = -8;
+            yOffset = -8;
+        }
+        int y0 = yOffset + yBase;
+        int x = xOffset + x0;
+        int v1 = ((Unknown5A34 - 1) << 4) + 8;
+        int y1 = y0 + ((static_cast<unsigned int>(Unknown5A58) - 1) << 4);
+        int u0 = uOffset;
+        int u1 = u0 + du;
+        // GIF tag: strips + 1 loops, UV, XYZ2, UV, XYZ2
+        p[28] = static_cast<unsigned long>(strips + 1) | (1UL << 58) | (4UL << 60);
+        p[29] = 0x5353;
+        p += 30;
+        for (int i = 0; i < strips; i++) {
+            p[0] = static_cast<unsigned long>(u0) | (8UL << 16);
+            p[1] = static_cast<unsigned long>(x) | (static_cast<unsigned long>(y0) << 16);
+            p[2] = static_cast<unsigned long>(u1) | (static_cast<unsigned long>(v1) << 16);
+            p[3] = static_cast<unsigned long>(x + 0x200) | (static_cast<unsigned long>(y1) << 16);
+            x += 0x200;
+            u0 += du;
+            u1 += du;
+            p += 4;
+        }
+        p[0] = static_cast<unsigned long>(uOffset) | (static_cast<unsigned long>((Unknown5A34 << 4) - 8) << 16);
+        p[1] = static_cast<unsigned long>(static_cast<unsigned int>((-(static_cast<unsigned int>(Unknown5A54) >> 1) << 4) + 0x8000)) |
+               (static_cast<unsigned long>(((static_cast<unsigned int>(Unknown5A58) >> 1) << 4) + 0x7FE8) << 16) |
+               (0x8000UL << 32);
+        p[2] = static_cast<unsigned long>(Unknown5A30 << 4) | (static_cast<unsigned long>((Unknown5A34 << 4) - 8) << 16);
+        p[3] = static_cast<unsigned long>(((static_cast<unsigned int>(Unknown5A54) >> 1) << 4) + 0x8000) |
+               (static_cast<unsigned long>(((static_cast<unsigned int>(Unknown5A58) >> 1) << 4) + 0x7FF8) << 16) |
+               (0x8000UL << 32);
+        p += 4;
+    }
+
+    // The draw context: GIF tag, 16 A+D, end of packet
+    p[0] = (1UL << 60) | 0x8000 | 16;
+    p[1] = 0xE;
+    p[2] = static_cast<unsigned long>(Unknown5A84) | (static_cast<unsigned long>(Unknown5A50) << 16) |
+           (static_cast<unsigned long>(Unknown5A3C) << 24);
+    p[3] = 0x4C; // FRAME_1
+    p[4] = static_cast<unsigned long>(Unknown5A84) | (static_cast<unsigned long>(Unknown5A50) << 16) |
+           (static_cast<unsigned long>(Unknown5A3C) << 24) | (0xFF000000UL << 32);
+    p[5] = 0x4D; // FRAME_2
+    p[6] = static_cast<unsigned long>(Unknown5A80) |
+           (static_cast<unsigned long>(static_cast<unsigned int>(Unknown5A40) - 0x30) << 24);
+    p[7] = 0x4E; // ZBUF_1
+    p[8] = static_cast<unsigned long>(Unknown5A80) |
+           (static_cast<unsigned long>(static_cast<unsigned int>(Unknown5A40) - 0x30) << 24);
+    p[9] = 0x4F; // ZBUF_2
+    p[10] = static_cast<unsigned long>((0x800 - (Unknown5A30 >> 1)) << 4) |
+            (static_cast<unsigned long>((0x800 - (Unknown5A34 >> 1)) << 4) << 32);
+    p[11] = 0x18; // XYOFFSET_1
+    p[12] = static_cast<unsigned long>((0x800 - (Unknown5A30 >> 1)) << 4) |
+            (static_cast<unsigned long>((0x800 - (Unknown5A34 >> 1)) << 4) << 32);
+    p[13] = 0x19; // XYOFFSET_2
+    p[14] = 0;
+    p[15] = 0x4A; // FBA_1
+    p[16] = 0;
+    p[17] = 0x4B; // FBA_2
+    p[18] = (0x80UL << 32) | 0x80;
+    p[19] = 0x3B; // TEXA
+    p[20] = 1;
+    p[21] = 0x1A; // PRMODECONT
+    p[22] = 1;
+    p[23] = 0x46; // COLCLAMP
+    p[24] = static_cast<unsigned int>(Unknown59D0);
+    p[25] = 0x45; // DTHE
+    p[26] = *reinterpret_cast<unsigned long*>(&Unknown59E0);
+    p[27] = 0x44; // DIMX
+    p[28] = 0;
+    p[29] = 0x49; // PABE
+    p[30] = 0;
+    p[31] = 0x22; // SCANMSK
+    p[32] = 0;
+    p[33] = 0x3F; // TEXFLUSH
+    p += 34;
+    // Clear the frame buffer in 32-pixel sprite strips
+    unsigned int frameWidth = Unknown5A30;
+    unsigned int frameHeight = Unknown5A34;
+    int strips = frameWidth >> 5;
+    int top = 0x800 - (frameHeight >> 1);
+    int x = (0x800 - (frameWidth >> 1)) << 4;
+    int y0 = top << 4;
+    int y1 = (frameHeight + top) << 4;
+    // GIF tag: 2 * strips + 4 A+D, end of packet
+    p[0] = static_cast<unsigned long>(strips * 2 + 4) | 0x8000 | (1UL << 60);
+    p[1] = 0xE;
+    p[2] = 0x30000;
+    p[3] = 0x47; // TEST_1
+    p[4] = 6;
+    p[5] = 0; // PRIM: sprite
+    p[6] = static_cast<unsigned long>(ScreenClearColour | 0x80000000) | (0x3F800000UL << 32);
+    p[7] = 1; // RGBAQ
+    p += 8;
+    for (; strips != 0; strips--) {
+        p[0] = static_cast<unsigned long>(x) | (static_cast<unsigned long>(y0) << 16);
+        p[1] = 5; // XYZ2
+        p[2] = static_cast<unsigned long>(x + 0x200) | (static_cast<unsigned long>(y1) << 16);
+        p[3] = 5; // XYZ2
+        x += 0x200;
+        p += 4;
+    }
+    p[0] = 0x500AD;
+    p[1] = 0x47; // TEST_1
+    p += 2;
+    // GIF tag: 2 A+D, end of packet: SCISSOR_1 and SCISSOR_2
+    p[0] = (1UL << 60) | 0x8000 | 2;
+    p[1] = 0xE;
+    p[2] = static_cast<unsigned long>(Scissor.X) | (static_cast<unsigned long>(Scissor.X + (Scissor.W - 1)) << 16) |
+           (static_cast<unsigned long>(Scissor.Y) << 32) |
+           (static_cast<unsigned long>(Scissor.Y + (Scissor.H - 1)) << 48);
+    p[3] = 0x40;
+    p[4] = static_cast<unsigned long>(Scissor.X) | (static_cast<unsigned long>(Scissor.X + (Scissor.W - 1)) << 16) |
+           (static_cast<unsigned long>(Scissor.Y) << 32) |
+           (static_cast<unsigned long>(Scissor.Y + (Scissor.H - 1)) << 48);
+    p[5] = 0x41;
+    p += 6;
+    unsigned int size = (reinterpret_cast<unsigned int>(p) & 0x0FFFFFFF) - reinterpret_cast<unsigned int>(D_004FFCC0);
+    asm volatile("sync.l");
+    func_00371940(D_004FFCC0, size >> 4, 6);
+}
+#endif
 
 INCLUDE_ASM("render/ps2graphicsman", func_00383770__15cPS2GraphicsManiiiii);
 #ifdef SKIP_ASM
@@ -2995,6 +3575,230 @@ void cPS2GraphicsMan::func_00383808(int src, int dbp, int w, int height, int dbw
 #endif
 
 INCLUDE_ASM("render/ps2graphicsman", func_00383A10__15cPS2GraphicsManP18tUnknownMenuVertexP8t4VectorPi);
+#ifdef SKIP_ASM
+// Clips the segment from vertices[0] to vertices[1] against the near and far planes (w), then y and x, moving each
+// outside end onto the plane and interpolating its texture coordinates and colour; codes are the two ends'
+// outcodes. False when both ends end up outside the same plane (DevvyDont: clipLineSegment).
+bool cPS2GraphicsMan::func_00383A10(struct tUnknownMenuVertex* vertices, t4Vector* points, int* codes)
+{
+    int outside = codes[0] | codes[1];
+    if (outside & 0x20) {
+        float w0 = points[0].w;
+        float plane = Unknown6B70.w;
+        float t = (w0 - plane) / (w0 - points[1].w);
+        int k = (codes[0] & 0x20) == 0;
+        float dx = t * (points[0].x - points[1].x);
+        float dy = t * (points[0].y - points[1].y);
+        float tv = t * points[1].w / plane;
+        points[k].x = points[0].x - dx;
+        points[k].y = points[0].y - dy;
+        points[k].z = Unknown6B70.z;
+        points[k].w = Unknown6B70.w;
+        vertices[k].Uv.x = vertices[0].Uv.x + tv * (vertices[1].Uv.x - vertices[0].Uv.x);
+        vertices[k].Uv.y = vertices[0].Uv.y + tv * (vertices[1].Uv.y - vertices[0].Uv.y);
+        vertices[k].R = static_cast<int>(static_cast<float>(static_cast<unsigned int>(vertices[0].R)) +
+                                         tv * static_cast<float>(static_cast<unsigned int>(vertices[1].R) -
+                                                                   static_cast<unsigned int>(vertices[0].R)));
+        vertices[k].G = static_cast<int>(static_cast<float>(static_cast<unsigned int>(vertices[0].G)) +
+                                         tv * static_cast<float>(static_cast<unsigned int>(vertices[1].G) -
+                                                                   static_cast<unsigned int>(vertices[0].G)));
+        vertices[k].B = static_cast<int>(static_cast<float>(static_cast<unsigned int>(vertices[0].B)) +
+                                         tv * static_cast<float>(static_cast<unsigned int>(vertices[1].B) -
+                                                                   static_cast<unsigned int>(vertices[0].B)));
+        vertices[k].A = static_cast<int>(static_cast<float>(static_cast<unsigned int>(vertices[0].A)) +
+                                         tv * static_cast<float>(static_cast<unsigned int>(vertices[1].A) -
+                                                                   static_cast<unsigned int>(vertices[0].A)));
+        codes[k] = 0;
+        if (points[k].x < Unknown6B70.x) {
+            codes[k] |= 2;
+        }
+        if (points[k].x > Unknown6B80.x) {
+            codes[k] |= 1;
+        }
+        if (points[k].y < Unknown6B70.y) {
+            codes[k] |= 8;
+        }
+        if (points[k].y > Unknown6B80.y) {
+            codes[k] |= 4;
+        }
+        if (codes[0] & codes[1]) {
+            return false;
+        }
+        outside = codes[0] | codes[1];
+    }
+    if (outside & 0x10) {
+        float w0 = points[0].w;
+        float plane = Unknown6B80.w;
+        float t = (w0 - plane) / (w0 - points[1].w);
+        int k = (codes[0] & 0x10) == 0;
+        float dx = t * (points[0].x - points[1].x);
+        float dy = t * (points[0].y - points[1].y);
+        float tv = t * points[1].w / plane;
+        points[k].x = points[0].x - dx;
+        points[k].y = points[0].y - dy;
+        points[k].z = Unknown6B80.z;
+        points[k].w = Unknown6B80.w;
+        vertices[k].Uv.x = vertices[0].Uv.x + tv * (vertices[1].Uv.x - vertices[0].Uv.x);
+        vertices[k].Uv.y = vertices[0].Uv.y + tv * (vertices[1].Uv.y - vertices[0].Uv.y);
+        vertices[k].R = static_cast<int>(static_cast<float>(static_cast<unsigned int>(vertices[0].R)) +
+                                         tv * static_cast<float>(static_cast<unsigned int>(vertices[1].R) -
+                                                                   static_cast<unsigned int>(vertices[0].R)));
+        vertices[k].G = static_cast<int>(static_cast<float>(static_cast<unsigned int>(vertices[0].G)) +
+                                         tv * static_cast<float>(static_cast<unsigned int>(vertices[1].G) -
+                                                                   static_cast<unsigned int>(vertices[0].G)));
+        vertices[k].B = static_cast<int>(static_cast<float>(static_cast<unsigned int>(vertices[0].B)) +
+                                         tv * static_cast<float>(static_cast<unsigned int>(vertices[1].B) -
+                                                                   static_cast<unsigned int>(vertices[0].B)));
+        vertices[k].A = static_cast<int>(static_cast<float>(static_cast<unsigned int>(vertices[0].A)) +
+                                         tv * static_cast<float>(static_cast<unsigned int>(vertices[1].A) -
+                                                                   static_cast<unsigned int>(vertices[0].A)));
+        codes[k] = 0;
+        if (points[k].x < Unknown6B70.x) {
+            codes[k] |= 2;
+        }
+        if (points[k].x > Unknown6B80.x) {
+            codes[k] |= 1;
+        }
+        if (points[k].y < Unknown6B70.y) {
+            codes[k] |= 8;
+        }
+        if (points[k].y > Unknown6B80.y) {
+            codes[k] |= 4;
+        }
+        if (codes[0] & codes[1]) {
+            return false;
+        }
+        outside = codes[0] | codes[1];
+    }
+    if (outside & 8) {
+        float t = (points[0].y - Unknown6B70.y) / (points[0].y - points[1].y);
+        int k = (codes[0] & 8) == 0;
+        float dx = t * (points[0].x - points[1].x);
+        float dz = t * (points[0].z - points[1].z);
+        float dw = t * (points[0].w - points[1].w);
+        points[k].x = points[0].x - dx;
+        points[k].y = Unknown6B70.y;
+        points[k].z = points[0].z - dz;
+        points[k].w = points[0].w - dw;
+        vertices[k].Uv.x = vertices[0].Uv.x + t * (vertices[1].Uv.x - vertices[0].Uv.x);
+        vertices[k].Uv.y = vertices[0].Uv.y + t * (vertices[1].Uv.y - vertices[0].Uv.y);
+        vertices[k].R = static_cast<int>(static_cast<float>(static_cast<unsigned int>(vertices[0].R)) +
+                                         t * static_cast<float>(static_cast<unsigned int>(vertices[1].R) -
+                                                                   static_cast<unsigned int>(vertices[0].R)));
+        vertices[k].G = static_cast<int>(static_cast<float>(static_cast<unsigned int>(vertices[0].G)) +
+                                         t * static_cast<float>(static_cast<unsigned int>(vertices[1].G) -
+                                                                   static_cast<unsigned int>(vertices[0].G)));
+        vertices[k].B = static_cast<int>(static_cast<float>(static_cast<unsigned int>(vertices[0].B)) +
+                                         t * static_cast<float>(static_cast<unsigned int>(vertices[1].B) -
+                                                                   static_cast<unsigned int>(vertices[0].B)));
+        vertices[k].A = static_cast<int>(static_cast<float>(static_cast<unsigned int>(vertices[0].A)) +
+                                         t * static_cast<float>(static_cast<unsigned int>(vertices[1].A) -
+                                                                   static_cast<unsigned int>(vertices[0].A)));
+        codes[k] = 0;
+        if (points[k].x < Unknown6B70.x) {
+            codes[k] |= 2;
+        }
+        if (points[k].x > Unknown6B80.x) {
+            codes[k] |= 1;
+        }
+        if (codes[0] & codes[1]) {
+            return false;
+        }
+        outside = codes[0] | codes[1];
+    }
+    if (outside & 4) {
+        float t = (points[0].y - Unknown6B80.y) / (points[0].y - points[1].y);
+        int k = (codes[0] & 4) == 0;
+        float dx = t * (points[0].x - points[1].x);
+        float dz = t * (points[0].z - points[1].z);
+        float dw = t * (points[0].w - points[1].w);
+        points[k].x = points[0].x - dx;
+        points[k].y = Unknown6B80.y;
+        points[k].z = points[0].z - dz;
+        points[k].w = points[0].w - dw;
+        vertices[k].Uv.x = vertices[0].Uv.x + t * (vertices[1].Uv.x - vertices[0].Uv.x);
+        vertices[k].Uv.y = vertices[0].Uv.y + t * (vertices[1].Uv.y - vertices[0].Uv.y);
+        vertices[k].R = static_cast<int>(static_cast<float>(static_cast<unsigned int>(vertices[0].R)) +
+                                         t * static_cast<float>(static_cast<unsigned int>(vertices[1].R) -
+                                                                   static_cast<unsigned int>(vertices[0].R)));
+        vertices[k].G = static_cast<int>(static_cast<float>(static_cast<unsigned int>(vertices[0].G)) +
+                                         t * static_cast<float>(static_cast<unsigned int>(vertices[1].G) -
+                                                                   static_cast<unsigned int>(vertices[0].G)));
+        vertices[k].B = static_cast<int>(static_cast<float>(static_cast<unsigned int>(vertices[0].B)) +
+                                         t * static_cast<float>(static_cast<unsigned int>(vertices[1].B) -
+                                                                   static_cast<unsigned int>(vertices[0].B)));
+        vertices[k].A = static_cast<int>(static_cast<float>(static_cast<unsigned int>(vertices[0].A)) +
+                                         t * static_cast<float>(static_cast<unsigned int>(vertices[1].A) -
+                                                                   static_cast<unsigned int>(vertices[0].A)));
+        codes[k] = 0;
+        if (points[k].x < Unknown6B70.x) {
+            codes[k] |= 2;
+        }
+        if (points[k].x > Unknown6B80.x) {
+            codes[k] |= 1;
+        }
+        if (codes[0] & codes[1]) {
+            return false;
+        }
+        outside = codes[0] | codes[1];
+    }
+    if (outside & 2) {
+        float plane = Unknown6B70.x;
+        float t = (points[0].x - plane) / (points[0].x - points[1].x);
+        int k = (codes[0] & 2) == 0;
+        float dy = t * (points[0].y - points[1].y);
+        float dz = t * (points[0].z - points[1].z);
+        float dw = t * (points[0].w - points[1].w);
+        points[k].x = plane;
+        points[k].y = points[0].y - dy;
+        points[k].z = points[0].z - dz;
+        points[k].w = points[0].w - dw;
+        vertices[k].Uv.x = vertices[0].Uv.x + t * (vertices[1].Uv.x - vertices[0].Uv.x);
+        vertices[k].Uv.y = vertices[0].Uv.y + t * (vertices[1].Uv.y - vertices[0].Uv.y);
+        vertices[k].R = static_cast<int>(static_cast<float>(static_cast<unsigned int>(vertices[0].R)) +
+                                         t * static_cast<float>(static_cast<unsigned int>(vertices[1].R) -
+                                                                   static_cast<unsigned int>(vertices[0].R)));
+        vertices[k].G = static_cast<int>(static_cast<float>(static_cast<unsigned int>(vertices[0].G)) +
+                                         t * static_cast<float>(static_cast<unsigned int>(vertices[1].G) -
+                                                                   static_cast<unsigned int>(vertices[0].G)));
+        vertices[k].B = static_cast<int>(static_cast<float>(static_cast<unsigned int>(vertices[0].B)) +
+                                         t * static_cast<float>(static_cast<unsigned int>(vertices[1].B) -
+                                                                   static_cast<unsigned int>(vertices[0].B)));
+        vertices[k].A = static_cast<int>(static_cast<float>(static_cast<unsigned int>(vertices[0].A)) +
+                                         t * static_cast<float>(static_cast<unsigned int>(vertices[1].A) -
+                                                                   static_cast<unsigned int>(vertices[0].A)));
+        codes[k] = 0;
+    }
+    if (outside & 1) {
+        float plane = Unknown6B80.x;
+        float t = (points[0].x - plane) / (points[0].x - points[1].x);
+        int k = (codes[0] & 1) == 0;
+        float dy = t * (points[0].y - points[1].y);
+        float dz = t * (points[0].z - points[1].z);
+        float dw = t * (points[0].w - points[1].w);
+        points[k].x = plane;
+        points[k].y = points[0].y - dy;
+        points[k].z = points[0].z - dz;
+        points[k].w = points[0].w - dw;
+        vertices[k].Uv.x = vertices[0].Uv.x + t * (vertices[1].Uv.x - vertices[0].Uv.x);
+        vertices[k].Uv.y = vertices[0].Uv.y + t * (vertices[1].Uv.y - vertices[0].Uv.y);
+        vertices[k].R = static_cast<int>(static_cast<float>(static_cast<unsigned int>(vertices[0].R)) +
+                                         t * static_cast<float>(static_cast<unsigned int>(vertices[1].R) -
+                                                                   static_cast<unsigned int>(vertices[0].R)));
+        vertices[k].G = static_cast<int>(static_cast<float>(static_cast<unsigned int>(vertices[0].G)) +
+                                         t * static_cast<float>(static_cast<unsigned int>(vertices[1].G) -
+                                                                   static_cast<unsigned int>(vertices[0].G)));
+        vertices[k].B = static_cast<int>(static_cast<float>(static_cast<unsigned int>(vertices[0].B)) +
+                                         t * static_cast<float>(static_cast<unsigned int>(vertices[1].B) -
+                                                                   static_cast<unsigned int>(vertices[0].B)));
+        vertices[k].A = static_cast<int>(static_cast<float>(static_cast<unsigned int>(vertices[0].A)) +
+                                         t * static_cast<float>(static_cast<unsigned int>(vertices[1].A) -
+                                                                   static_cast<unsigned int>(vertices[0].A)));
+        codes[k] = 0;
+    }
+    return true;
+}
+#endif
 
 INCLUDE_ASM("render/ps2graphicsman", __12cLineBuilderRPUl);
 #ifdef SKIP_ASM
@@ -3518,8 +4322,8 @@ INCLUDE_ASM("render/ps2graphicsman", SetLensFXCallBack__15cPS2GraphicsManPFPv_vP
 #ifdef SKIP_ASM
 void cPS2GraphicsMan::SetLensFXCallBack(void (*callback)(void* data), void* data)
 {
-    Unknown6D0C = reinterpret_cast<int>(callback);
-    Unknown6D10 = reinterpret_cast<int>(data);
+    Unknown6D0C = callback;
+    Unknown6D10 = data;
 }
 #endif
 
