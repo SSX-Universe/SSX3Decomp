@@ -1014,9 +1014,10 @@ Speed load, a local for the advanced time (that one helped: 86% to 94%).
   (retail builds at sp+0 and copies to sp+0x20; ours the reverse). 2026-12-10 tried: a copy constructor around it,
   identity inlines by value and by reference (all 99.47%), a named box in the constructor or a set-box inline
   (97.39-97.61%). Earlier: chained assignments, a const reference and a copy-initialised local (96.21-97.39%).
-- `buildXform__13cRailModifier` (95.83%): same instructions; the pointer temporaries of the parent-chain loop (matrix temps at
+- `buildXform__13cRailModifier` (96.61%): same instructions; the pointer temporaries of the parent-chain loop (matrix temps at
   sp+0x30/0x70/0xD0) are allocated to different registers (t4/a6 instead of a6/a5). Tried: local `xform` pointer, the scaled
   offset declared before/after the copy (the order in the file fixes the stack layout).
+  2026-12-10 (w5): the mesh as an index into the hierarchy (not a pointer) gives 96.61%.
 ## fe/debugfe: `update__16cDebugMenuScreen` (98.9%)
 Same instructions and control flow, same frame; only register choices differ in two cases. Playlist (case 11): retail
 keeps `this + 0x8000` in s0 across the bxAudio() calls (and the first call's count in s1); ours recomputes the base

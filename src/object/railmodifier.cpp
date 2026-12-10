@@ -152,8 +152,8 @@ void cRailModifier::buildXform()
     } else {
         float scale = Instance->m_fScale;
         t4Vector scaleVec(scale, scale, scale, 1.0f);
-        tMeshHeirarchyRecord* mesh = &meshes[Mesh];
-        XForm = *mesh->m_MeshMatrix.m_pMatrix;
+        int mesh = Mesh;
+        XForm = *meshes[mesh].m_MeshMatrix.m_pMatrix;
         t4Vector scaledOffset;
         t4Vector offset = XForm.getOffset();
         scaledOffset.x = offset.x * scaleVec.x;
@@ -161,11 +161,10 @@ void cRailModifier::buildXform()
         scaledOffset.z = offset.z * scaleVec.z;
         scaledOffset.w = offset.w * scaleVec.w;
         XForm.setOffset(scaledOffset);
-        int parent = mesh->m_iParentID;
+        int parent = meshes[mesh].m_iParentID;
         while (parent != -1) {
-            mesh = &meshes[parent];
-            XForm = animscalemult(XForm, *mesh->m_MeshMatrix.m_pMatrix, scaleVec);
-            parent = mesh->m_iParentID;
+            XForm = animscalemult(XForm, *meshes[parent].m_MeshMatrix.m_pMatrix, scaleVec);
+            parent = meshes[parent].m_iParentID;
         }
         XForm = XForm * Instance->m_fmTransform;
     }
