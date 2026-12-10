@@ -11,12 +11,12 @@ Snapshot as of 2026-12-10.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 13,308 | 94.64% |
+| Matching | 13,311 | 94.67% |
 | Partial | 349 | 2.48% |
-| Not started | 404 | 2.87% |
+| Not started | 401 | 2.85% |
 | **Total** | **14,061** | |
 
-Code matched: 2,373,924 of 3,135,468 bytes (75.71%).
+Code matched: 2,374,660 of 3,135,468 bytes (75.74%).
 
 Not counted above: 1,045 functions (198,020 bytes) in asm segments with no source file. They are the Sony SDK libraries, the toolchain's libc and libgcc, and hand-written assembly, which stay asm (see the roadmap in AGENTS.md).
 
@@ -130,7 +130,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `replay/replaysaveload` | 35 | 0 | 0 | 35 |
 | `be/bedbbolt` | 33 | 1 | 1 | 35 |
 | `dirtysock/lobbyapi` | 34 | 0 | 1 | 35 |
-| `fe/ferider` | 29 | 5 | 0 | 34 |
+| `fe/ferider` | 30 | 4 | 0 | 34 |
 | `fe/festatebigradio` | 32 | 2 | 0 | 34 |
 | `fe/ovstateeventresults` | 30 | 4 | 0 | 34 |
 | `fe/ovstatepause` | 34 | 0 | 0 | 34 |
@@ -576,6 +576,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/cSSXAudio_289D60` | 3 | 0 | 0 | 3 |
 | `_Unknown/cSSXAudio_28BF78` | 3 | 0 | 2 | 5 |
 | `_Unknown/cSSXAudio_29ED18` | 3 | 0 | 2 | 5 |
+| `_Unknown/tUnknownHUDRiderPart` | 3 | 0 | 1 | 4 |
 | `dirtysock/netconn` | 3 | 0 | 0 | 3 |
 | `fe/festatelegal` | 3 | 0 | 0 | 3 |
 | `inline/animsequencer_144670` | 3 | 0 | 0 | 3 |
@@ -624,7 +625,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `visualfx/fog` | 3 | 0 | 0 | 3 |
 | `visualfx/ps2lensfx` | 3 | 0 | 1 | 4 |
 | `_Unknown/cFEStateProfileSelect_onCreateScreen` | 2 | 0 | 0 | 2 |
-| `_Unknown/tUnknownHUDRiderPart` | 2 | 0 | 2 | 4 |
 | `_Unknown/tUnknownSetupReadyEvent` | 2 | 0 | 2 | 4 |
 | `ai/motion/staticmotion` | 2 | 0 | 0 | 2 |
 | `animation/dcmpmain` | 1 | 1 | 0 | 2 |
@@ -786,6 +786,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_001DB028` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001DB148` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001DB2B0` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_001DB418` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001DC970` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001DC978` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001DC980` | 1 | 0 | 0 | 1 |
@@ -1646,6 +1647,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_UnknownLib/func_003DBAA8` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003DBAC8` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003DBAE8` | 1 | 0 | 0 | 1 |
+| `_UnknownLib/func_003DBB68` | 0 | 1 | 0 | 1 |
 | `_UnknownLib/func_003DBC98` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003DBED0` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003DBEF0` | 1 | 0 | 0 | 1 |
@@ -2788,7 +2790,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_001DB418`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `PersonaMenu<cDebugLobbyScreen::OnSelectPersona, cDebugLobbyScreen::OnCreatePersona, cDebugLobbyScreen::OnDeletePersona>::func_001DB418(LobbyMan *)` | Matching | 0.00% | 272 |
 
 ### `_Unknown/func_001DBC98`
 
@@ -6672,10 +6678,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/tUnknownHUDRiderPart`
 
-2 matching, 0 partial, 2 not started (4 total)
+3 matching, 0 partial, 1 not started (4 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `tUnknownHUDRiderPart::func_0020EC18(tRect const &, tRect const &)` | Matching | 99.94% | 264 |
 | `tUnknownHUDRiderPart::tUnknownHUDRiderPart(void)` | Matching | 99.54% | 104 |
 | `tUnknownHUDRiderPart::~tUnknownHUDRiderPart(void)` | Matching | 99.28% | 72 |
 
@@ -10677,7 +10684,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_UnknownLib/func_003DBB68`
 
-0 matching, 0 partial, 1 not started (1 total)
+0 matching, 1 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `func_003DBB68(const char*, unsigned int)` | Partial | 90.71% | 304 |
 
 ### `_UnknownLib/func_003DBC98`
 
@@ -12770,13 +12781,13 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cBEBAGTInterface::chooseUberVar(int, int, bool) const` | Matching | 98.28% | 232 |
 | `cBEBAGTInterface::func_0014FFB8(int, int, int) const` | Matching | 97.22% | 144 |
 | `cBEBAGTInterface::func_00150048(int, int, int) const` | Matching | 97.22% | 144 |
+| `func_00150558(int, tUnknownBAGTData*)` | Partial | 89.93% | 896 |
 | `cBEBAGTInterface::getGrabAnim(int, int) const` | Matching | 87.50% | 32 |
 | `cBEBAGTInterface::getGrabCycleAnim(int, int) const` | Matching | 87.50% | 32 |
 | `cBEBAGTInterface::getGrabName(int, int) const` | Matching | 87.50% | 32 |
 | `cBEBAGTInterface::getTweakAnim(int, int) const` | Matching | 87.50% | 32 |
 | `cBEBAGTInterface::getTweakCycleAnim(int, int) const` | Matching | 87.50% | 32 |
 | `cBEBAGTInterface::getTweakName(int, int) const` | Matching | 87.50% | 32 |
-| `func_00150558(int, tUnknownBAGTData*)` | Partial | 86.94% | 896 |
 
 ### `be/beintbolt`
 
@@ -15097,10 +15108,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/ferider`
 
-29 matching, 5 partial, 0 not started (34 total)
+30 matching, 4 partial, 0 not started (34 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `cFERider::cFERider(void)` | Matching | 100.00% | 200 |
 | `cFERider::setVisible(bool)` | Matching | 100.00% | 80 |
 | `cFERider::initBoneMap` | Matching | 100.00% | 368 |
 | `cFERider::init(int, int, bool)` | Matching | 100.00% | 576 |
@@ -15118,7 +15130,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFERider::compileModel` | Matching | 99.97% | 264 |
 | `cFERider::loadTextures(cBEProfileLib *, int, int)` | Matching | 99.97% | 376 |
 | `cFERider::func_0019FA78(cBEProfileLib *)` | Matching | 99.97% | 360 |
-| `cFERider::cFERider(void)` | Partial | 99.56% | 200 |
 | `cFERider::queueLoadExtraTextures` | Matching | 98.88% | 368 |
 | `cFERider::render` | Matching | 98.76% | 688 |
 | `cFERider::updateModelPose` | Matching | 98.57% | 280 |
