@@ -33,6 +33,8 @@ struct tUnknownSubtitleArray {
     // each the position, the size and its index as string id. Nothing calls it.
     void func_003AF0C8(unsigned int count, int posX, int posY, int width, int height);
 
+    // Unnamed: reads the subtitles from a tab-separated text file whose header row names the columns.
+    void func_003AF7F0(char* text, unsigned int length);
     /* 0x0 */ tUnknownSubtitle* Subtitles;
     /* 0x4 */ unsigned int Count;
 };

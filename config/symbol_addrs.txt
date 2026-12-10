@@ -12317,6 +12317,7 @@ func_003AF378__FPCcT0 = 0x003AF378; //type:func
 func_003AF428__FPcUi = 0x003AF428; //type:func
 func_003AF560__FPPcPUiPi = 0x003AF560; //type:func
 func_003AF670__FPPcPUiT0T1UiT1 = 0x003AF670; //type:func
+func_003AF7F0__21tUnknownSubtitleArrayPcUi = 0x003AF7F0; //type:func
 func_003B0340__FP16tUnknownSubtitle = 0x003B0340; //type:func
 func_003B03A8__FPii = 0x003B03A8; //type:func
 func_003B03B0__FPii = 0x003B03B0; //type:func
