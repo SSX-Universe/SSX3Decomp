@@ -43,14 +43,14 @@ void tUnknownHUDRiderPart::func_0020EC18(const tRect& rect, const tRect& area)
         textHeight = 30.0f;
     }
     float arrowHeight = D_004C8CA0[0];
-    *(t2Vector*)&Unknown00[0x00] = t2Vector(area.X + area.W * 0.5f, (area.Y + area.H) - textHeight);
-    *(float*)&Unknown00[0x08] = area.Y;
-    *(float*)&Unknown00[0x0C] = area.Y + area.H - textHeight - arrowHeight;
-    *(float*)&Unknown00[0x10] = area.X + area.W * 0.5f;
-    *(float*)&Unknown00[0x14] = area.Y + arrowHeight;
-    *(float*)&Unknown00[0x18] = *(float*)&Unknown00[0x0C];
-    *(float*)&Unknown00[0x1C] = (*(float*)&Unknown00[0x0C] - *(float*)&Unknown00[0x08] - arrowHeight) * 0.0001f;
-    *(tRect*)&Unknown00[0x20] = area;
-    *(float*)&Unknown00[0x30] = ((tRect*)&Unknown00[0x20])->H * 0.0001f;
+    *(t2Vector*)&Unknown00 = t2Vector(area.X + area.W * 0.5f, (area.Y + area.H) - textHeight);
+    Unknown08 = area.Y;
+    Unknown0C = area.Y + area.H - textHeight - arrowHeight;
+    Unknown10 = area.X + area.W * 0.5f;
+    Unknown14 = area.Y + arrowHeight;
+    Unknown18 = Unknown0C;
+    Unknown1C = (Unknown0C - Unknown08 - arrowHeight) * 0.0001f;
+    *(tRect*)&Unknown20 = area;
+    Unknown30 = ((tRect*)&Unknown20)->H * 0.0001f;
 }
 #endif
