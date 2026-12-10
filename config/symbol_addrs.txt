@@ -7189,6 +7189,7 @@ __8cMidiSysii14eSOUNDDEF_MODE = 0x002A8140; //type:func
 _$_8cMidiSys = 0x002A82D8; //type:func
 func_002A8450__9cCrowdSysiPc = 0x002A8450; //type:func
 func_002A86B8__9cCrowdSys = 0x002A86B8; //type:func
+func_002A8B28__9cCrowdSysP19tUnknownEchoMonitor = 0x002A8B28; //type:func
 __16cPS2SoundManager = 0x002A8C20; //type:func
 _$_16cPS2SoundManager = 0x002A8C50; //type:func
 Init__16cPS2SoundManager14eSOUNDDEF_MODE = 0x002A8CB0; //type:func
