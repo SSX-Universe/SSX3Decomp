@@ -1148,15 +1148,18 @@ Tried: one `int result = 3` with a single `return result` (47.5%), `default:` la
 Logic and frame match (0x110). Only the order of two argument-address spills differs: retail stores &value (sp+0x60)
 to 0x6C(sp) first and &rank (sp+0x64) to 0x68(sp) second; ours stores them the other way round. Tried: explicit
 pointer locals for both or for one (hoists the addiu out of the loop, 89-96%), a struct holding both (frame grows to 0x120).
-## fe/festatenetmainmenu: onWidgetEvent__13cFEStateStatsP8cUIThingUi (90.34%)
+## fe/festatenetmainmenu: onWidgetEvent__13cFEStateStatsP8cUIThingUi (92.24%)
 
-- **Best:** 90.34% (`scripts/check_func.py fe/festatenetmainmenu onWidgetEvent__13cFEStateStatsP8cUIThingUi`).
+- **Best:** 92.24% (`scripts/check_func.py fe/festatenetmainmenu onWidgetEvent__13cFEStateStatsP8cUIThingUi`). The default case jumps to its own copy of the cFEStateNet::onWidgetEvent tail (`goto other`, as retail lays it out: +1.9%), and a null mpScreen returns.
 - **Differs:** logic matches. Retail keeps `this` in s3 and the widget in s2 (we swap s3/s4 with the loop counter). In
   case 1 the "event_hl" branch jumps into the "course_hl" branch's GetHashValue32/getObjectByHashName/setVisible tail
   (a0 loaded in the delay slot), while in case 2 the two highlight hides stay separate; ours inlines the event_hl pair
   and merges case 2 differently (24 bytes short in total).
 - **Tried:** a shared `const char* highlight` (88.7%, loads it through v0 and puts the shared tail after the loop),
   testing CourseList first with the loop in the if (71%), chained getObjectByHashName()->setVisible (82%).
+  2026-12-10 (w2): separate locals for the shown and hidden objects, `if (mode != n) break;` in the lose-focus
+  arms (no change). Retail does not cross-jump the lose-focus event_hl/course_hl tails, while ours does. DevvyDont
+  keeps them apart only with fake vtable classes whose setVisible returns different types (not used).
 
 ## ai/motion/handplantmotion: init__16cHandplantMotionfRC14tIntersectInfo (97.97%)
 
