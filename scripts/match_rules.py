@@ -89,7 +89,12 @@ def _symbol_address(name):
                         _sym_addrs.setdefault(m.group(1), int(m.group(2), 16))
             except OSError:
                 pass
-    return _sym_addrs.get(name)
+    addr = _sym_addrs.get(name)
+    if addr is None:
+        d = re.fullmatch(r"D_([0-9A-F]+)", name)      # a splat placeholder names its own address (D_0 too)
+        if d:
+            addr = int(d.group(1), 16)
+    return addr
 
 
 def _same_raw_lo(a, b):
@@ -117,12 +122,14 @@ def _same_raw_lo_mem(a, b, hi_syms):
     """`op rt, 0xNNNN(reg)` in retail against `op rt, %lo(symbol[+off])(reg)` in the C++: the raw %lo of a load
     or store (splat leaves it raw when the lui feeds several such accesses). Accepted only when the low 16 bits
     equal the symbol's address in config/symbol_addrs.txt AND the same function's code also pairs the symbol
-    through its %hi (hi_syms): the static-initialiser file statics that every including unit copies."""
+    through its %hi (hi_syms): the static-initialiser file statics that every including unit copies. A splat
+    placeholder (D_XXXXXXXX) needs no %hi of its own: its name is its retail address, and the base register's
+    %hi is checked on its own lui row (a neighbour sharing the %hi set it up)."""
     m = LO_MEM_SYM.search(b.strip())
     r = RAW_MEM_END.search(a.strip())
     if not m or not r or m.group(3) != r.group(2) or a[:r.start()].strip() != b[:m.start()].strip():
         return False
-    if m.group(1) not in hi_syms:
+    if m.group(1) not in hi_syms and not re.fullmatch(r"D_[0-9A-F]+", m.group(1)):
         return False
     addr = _symbol_address(m.group(1))
     if addr is None:
@@ -238,7 +245,33 @@ def _static_pairs(lr, rr):
         addr = int(d.group(1), 16) + (int(ma.group(3), 16) if ma.group(3) else 0) \
             - (int(mb.group(3), 16) if mb.group(3) else 0)
         seen.setdefault(mb.group(2), set()).add(addr)
-    return {k: next(iter(v)) for k, v in seen.items() if len(v) == 1}
+    out = {k: next(iter(v)) for k, v in seen.items() if len(v) == 1}
+    # A static that retail only ever addresses raw (`lui rd, 0xNN` and `0xNNNN(reg)` or `addiu rd, rs, 0xNNNN`,
+    # splat found no pair to name): its address is the one %hi and the one %lo the function gives it, when each is
+    # the same on every row (the same self-consistency the placeholder pairing above relies on).
+    his, los = {}, {}
+    for (a, _), (b, _) in zip(lr, rr):
+        mb = SYM_OPERAND.search(b)
+        if not mb or not _pairable_static(mb.group(2)) or mb.group(2) in out or SYM_OPERAND.search(a):
+            continue
+        tail = b[mb.end():].strip()
+        raw = re.search(r"(-?0x[0-9a-fA-F]+)" + re.escape(tail) + r"$", a.strip())
+        if not raw or a.strip()[:raw.start()].strip() != b[:mb.start()].strip():
+            continue
+        off = int(mb.group(3), 16) if mb.group(3) else 0
+        val = int(raw.group(1), 16)
+        if mb.group(1) == "hi":
+            his.setdefault(mb.group(2), set()).add((val & 0xFFFF, off))
+        else:
+            los.setdefault(mb.group(2), set()).add(((val & 0xFFFF) - off) & 0xFFFF)
+    for k in his.keys() & los.keys():
+        if len(his[k]) == 1 and len(los[k]) == 1:
+            (hi, hoff), lo = next(iter(his[k])), next(iter(los[k]))
+            lo_s = lo - 0x10000 if lo >= 0x8000 else lo
+            addr = ((hi << 16) + lo_s - hoff) & 0xFFFFFFFF
+            if 0x00400000 <= addr < 0x00600000:      # inside retail's data
+                out[k] = addr
+    return out
 
 
 def _same_static_copy(a, b, smap):

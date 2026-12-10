@@ -11,12 +11,12 @@ Snapshot as of 2026-12-10.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 13,780 | 97.99% |
-| Partial | 254 | 1.81% |
+| Matching | 13,786 | 98.04% |
+| Partial | 248 | 1.76% |
 | Not started | 28 | 0.20% |
 | **Total** | **14,062** | |
 
-Code matched: 2,714,908 of 3,135,828 bytes (86.58%).
+Code matched: 2,728,788 of 3,135,828 bytes (87.02%).
 
 Not counted above: 1,044 functions (197,664 bytes) in asm segments with no source file. They are the Sony SDK libraries, the toolchain's libc and libgcc, and hand-written assembly, which stay asm (see the roadmap in AGENTS.md).
 
@@ -31,7 +31,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `util/menu` | 172 | 1 | 0 | 173 |
 | `scripter/ssxscriptengine` | 170 | 2 | 0 | 172 |
 | `fe/festatenetcreate` | 134 | 1 | 0 | 135 |
-| `render/ps2graphicsman` | 121 | 12 | 0 | 133 |
+| `render/ps2graphicsman` | 122 | 11 | 0 | 133 |
 | `inseq/inseq` | 132 | 0 | 0 | 132 |
 | `main/memcard` | 118 | 2 | 0 | 120 |
 | `sound/ssxSFX` | 116 | 4 | 0 | 120 |
@@ -167,7 +167,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `movie/ps2/ps2videodriver` | 25 | 0 | 0 | 25 |
 | `object/particlenode` | 25 | 0 | 0 | 25 |
 | `world/chunkresolve` | 24 | 1 | 0 | 25 |
-| `animation/gameanimmap` | 23 | 1 | 0 | 24 |
+| `animation/gameanimmap` | 24 | 0 | 0 | 24 |
 | `inline/ovstatepause_2215F0` | 24 | 0 | 0 | 24 |
 | `intersect/tree` | 24 | 0 | 0 | 24 |
 | `be/beintscore` | 23 | 0 | 0 | 23 |
@@ -752,7 +752,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_00128680` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0013F8B8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0013F8F8` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_0013FB20` | 0 | 1 | 0 | 1 |
+| `_Unknown/func_0013FB20` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001411A0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001411B0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001411B8` | 1 | 0 | 0 | 1 |
@@ -917,7 +917,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_0026A920` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0026A970` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00283BE0` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_00283E60` | 0 | 1 | 0 | 1 |
+| `_Unknown/func_00283E60` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0028B0F0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0028B240` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0028FC38` | 1 | 0 | 0 | 1 |
@@ -1092,7 +1092,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_0030D478` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0030D498` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00314D60` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_00315A20` | 0 | 1 | 0 | 1 |
+| `_Unknown/func_00315A20` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00316878` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00316A00` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00316CC8` | 1 | 0 | 0 | 1 |
@@ -1156,7 +1156,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_003584B8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0035CFE0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0035FDD0` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_0035FE10` | 0 | 1 | 0 | 1 |
+| `_Unknown/func_0035FE10` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00360C78` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00360D90` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00361D48` | 1 | 0 | 0 | 1 |
@@ -2694,11 +2694,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_0013FB20`
 
-0 matching, 1 partial, 0 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_0013FB20` | Partial | 98.31% | 2912 |
+| `func_0013FB20` | Matching | 98.31% | 2912 |
 
 ### `_Unknown/func_001411A0`
 
@@ -4087,11 +4087,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_00283E60`
 
-0 matching, 1 partial, 0 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_00283E60` | Partial | 97.75% | 2376 |
+| `func_00283E60` | Matching | 97.75% | 2376 |
 
 ### `_Unknown/func_00284B80`
 
@@ -5508,11 +5508,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_00315A20`
 
-0 matching, 1 partial, 0 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_00315A20(int, int)` | Partial | 98.77% | 3672 |
+| `func_00315A20(int, int)` | Matching | 98.77% | 3672 |
 
 ### `_Unknown/func_00316878`
 
@@ -6020,11 +6020,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_0035FE10`
 
-0 matching, 1 partial, 0 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_0035FE10(int, int)` | Partial | 97.99% | 2288 |
+| `func_0035FE10(int, int)` | Matching | 97.99% | 2288 |
 
 ### `_Unknown/func_00360C78`
 
@@ -13775,7 +13775,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `animation/gameanimmap`
 
-23 matching, 1 partial, 0 not started (24 total)
+24 matching, 0 partial, 0 not started (24 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -13791,7 +13791,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `tUnknownAnimFlags::func_003159E8(int) const` | Matching | 100.00% | 24 |
 | `func_00315A00` | Matching | 100.00% | 32 |
 | `cGameAnimMap::~cGameAnimMap(void)` | Matching | 99.90% | 40 |
-| `func_003150F8` | Partial | 97.83% | 1984 |
+| `func_003150F8` | Matching | 97.83% | 1984 |
 | `cGameAnimMap::initMap` | Matching | 97.68% | 176 |
 | `cGameAnimMap::remSource(cAdfDataSource *)` | Matching | 97.03% | 136 |
 | `cGameAnimMap::lookupGAD(unsigned int)` | Matching | 96.15% | 104 |
@@ -26074,7 +26074,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `render/ps2graphicsman`
 
-121 matching, 12 partial, 0 not started (133 total)
+122 matching, 11 partial, 0 not started (133 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -26149,7 +26149,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cPS2GraphicsMan::func_003885E0(tBoardWakeVertex **, int, int, int, int, int, float, float)` | Matching | 99.59% | 1040 |
 | `cPS2GraphicsMan::DrawFrame` | Matching | 99.46% | 736 |
 | `cPS2GraphicsMan::func_0037BD98(unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, short, short, short, bool)` | Partial | 99.45% | 1024 |
-| `cPS2GraphicsMan::RenderParticleEmitter(tParticleEmitter const &)` | Partial | 99.35% | 648 |
+| `cPS2GraphicsMan::RenderParticleEmitter(tParticleEmitter const &)` | Matching | 99.35% | 648 |
 | `cPS2GraphicsMan::SetNewTextureData(int, SHAPE const *, bool)` | Matching | 99.29% | 616 |
 | `cPS2GraphicsMan::RenderSplineFast(t4Matrix const &, tARGB const &, int)` | Matching | 99.28% | 608 |
 | `cPS2GraphicsMan::RenderBoardWake(tBoardWakeVertex **, int, int, int, int, float, float)` | Matching | 99.27% | 552 |
