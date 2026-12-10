@@ -251,14 +251,18 @@ void cFEStateCharSelect::updateCharacter3DPos()
         const t4Vector& xAxis = t4Vector::XAxis;
         const t4Vector& yAxis = t4Vector::YAxis;
         const t4Vector& zAxis = t4Vector::ZAxis;
-        tQuaternion rotation(1.0f, 0.0f, 0.0f, 0.0f);
+        t4Vector pos;
         tPose pose;
-        pose.P = t4Vector(136.0f, -250.0f, -82.0f, 1.0f);
+        pos = t4Vector(136.0f, -250.0f, -82.0f, 1.0f);
+        pose.P = pos;
+        pose.Q.w = 1.0f;
+        pose.Q.x = 0.0f;
+        pose.Q.y = 0.0f;
+        pose.Q.z = 0.0f;
         float angle = mPlayerRotation;
-        rotation.rotate(xAxis, 0.0f);
-        rotation.rotate(yAxis, 0.0f);
-        rotation.rotate(zAxis, deg2rad(angle + 100.0f));
-        pose.Q = rotation;
+        static_cast<tquat&>(pose.Q).rotate(xAxis, 0.0f);
+        static_cast<tquat&>(pose.Q).rotate(yAxis, 0.0f);
+        static_cast<tquat&>(pose.Q).rotate(zAxis, deg2rad(angle + 100.0f));
         rider->setPose(pose);
         if (mbIsFirst) {
             cRiderAnim* anim = rider->mpRiderAnim;
@@ -609,13 +613,17 @@ void cFEStateCharSetup::updateCharacter3DPos()
         const t4Vector& xAxis = t4Vector::XAxis;
         const t4Vector& yAxis = t4Vector::YAxis;
         const t4Vector& zAxis = t4Vector::ZAxis;
-        tQuaternion rotation(1.0f, 0.0f, 0.0f, 0.0f);
+        t4Vector pos;
         tPose pose;
-        pose.P = t4Vector(136.0f, -250.0f, -82.0f, 1.0f);
-        rotation.rotate(xAxis, 0.0f);
-        rotation.rotate(yAxis, 0.0f);
-        rotation.rotate(zAxis, deg2rad(100.0f));
-        pose.Q = rotation;
+        pos = t4Vector(136.0f, -250.0f, -82.0f, 1.0f);
+        pose.P = pos;
+        pose.Q.w = 1.0f;
+        pose.Q.x = 0.0f;
+        pose.Q.y = 0.0f;
+        pose.Q.z = 0.0f;
+        static_cast<tquat&>(pose.Q).rotate(xAxis, 0.0f);
+        static_cast<tquat&>(pose.Q).rotate(yAxis, 0.0f);
+        static_cast<tquat&>(pose.Q).rotate(zAxis, deg2rad(100.0f));
         rider->setPose(pose);
         pose.P = t4Vector(0.0f, 10000.0f, 0.0f, 1.0f);
         rider->setBoardPose(pose);
@@ -626,8 +634,8 @@ void cFEStateCharSetup::updateCharacter3DPos()
                 anim->play(static_cast<tAIAnimID>(0x1B3), false, -1.0f);
             }
             rider->mAnimateBoard = false;
-            rider->speak();
             Unknown048 = 0;
+            rider->speak();
         }
         rider->setVisible(true);
     }
@@ -1357,15 +1365,18 @@ void cFEStateUberTrick::onUpdate()
             const t4Vector& xAxis = t4Vector::XAxis;
             const t4Vector& yAxis = t4Vector::YAxis;
             const t4Vector& zAxis = t4Vector::ZAxis;
-            tPose start;
-            tQuaternion rotation(1.0f, 0.0f, 0.0f, 0.0f);
+            t4Vector pos;
             tPose pose;
-            pose.P = t4Vector(-228.0f, -205.0f, 63.0f, 1.0f);
+            pos = t4Vector(-228.0f, -205.0f, 63.0f, 1.0f);
+            pose.P = pos;
             mbModelVisible = 1;
-            rotation.rotate(xAxis, 0.0f);
-            rotation.rotate(yAxis, 0.0f);
-            rotation.rotate(zAxis, deg2rad(62.0f));
-            pose.Q = rotation;
+            pose.Q.w = 1.0f;
+            pose.Q.x = 0.0f;
+            pose.Q.y = 0.0f;
+            pose.Q.z = 0.0f;
+            static_cast<tquat&>(pose.Q).rotate(xAxis, 0.0f);
+            static_cast<tquat&>(pose.Q).rotate(yAxis, 0.0f);
+            static_cast<tquat&>(pose.Q).rotate(zAxis, deg2rad(62.0f));
             rider->setPose(pose);
             SSXApp->m_pAptFE->mRiders.setHumanVisible(mUserNum, 1);
         }

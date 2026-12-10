@@ -440,6 +440,7 @@ cUIState* cFECustom::getNextState(cUIState* state, int id)
 
 INCLUDE_ASM("fe/fereal", getPrevState__9cFECustomP8cUIStatei);
 #ifdef SKIP_ASM
+// 80.91%: same behaviour; some identical case bodies are merged differently. See docs/problematic_functions.md.
 // Makes the screen that going back from state leads to, or 0; id is what the caller passed on.
 cUIState* cFECustom::getPrevState(cUIState* state, int id)
 {
@@ -450,6 +451,7 @@ cUIState* cFECustom::getPrevState(cUIState* state, int id)
         }
         switch (static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace))->getGamePath()) {
         case 1:
+            return new ("cFEStateMainMenu", 0, 0) cFEStateMainMenu(mpEngine);
         case 0:
             return new ("cFEStateMainMenu", 0, 0) cFEStateMainMenu(mpEngine);
         case 2:
@@ -505,12 +507,11 @@ cUIState* cFECustom::getPrevState(cUIState* state, int id)
         }
         // fall through
     case 35:
-        switch (Unknown0C) {
-        case 0x18:
+        if (Unknown0C == 0x18) {
             return new ("cFEStateOptionsSaveLoad", 0, 0) cFEStateOptionsSaveLoad(mpEngine);
-        case 9:
+        } else if (Unknown0C == 9) {
             return new ("cFEStateCharSelect", 0, 0) cFEStateCharSelect(mpEngine, state->mUserNum);
-        case 0x27:
+        } else if (Unknown0C == 0x27) {
             return new ("cFEStateLodge", 0, 0) cFEStateLodge(mpEngine);
         }
         return 0;

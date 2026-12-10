@@ -131,6 +131,7 @@ int cFEStateCharEquip::func_00198DA0(const void* first, const void* second)
 
 INCLUDE_ASM("fe/festatecharequip", __17cFEStateCharEquipP9cUIEnginecbT3);
 #ifdef SKIP_ASM
+// 97.57%: same behaviour; two runs of member stores are scheduled in another order. See docs/problematic_functions.md.
 cFEStateCharEquip::cFEStateCharEquip(cUIEngine* engine, char userNum, bool equip, bool canSwitch) : cFEState(engine)
 {
     mCharPos.x = -105.0f;
@@ -139,8 +140,8 @@ cFEStateCharEquip::cFEStateCharEquip(cUIEngine* engine, char userNum, bool equip
     mBoardPos.x = 265.75f;
     mBoardPos.y = -1073.5f;
     mBoardPos.z = -232.0f;
-    mBoardPos.w = 1.0f;
     mCharPos.w = 1.0f;
+    mBoardPos.w = 1.0f;
     setHashName(0xE);
     mUserNum = userNum;
     mCtrlBits = static_cast<cFECustom*>(getEngine()->getCustomInterface())->getPlayerCtrlMask(userNum);
@@ -184,10 +185,10 @@ cFEStateCharEquip::cFEStateCharEquip(cUIEngine* engine, char userNum, bool equip
     mpSmallIconPreviewGroup = 0;
     mpIcon = 0;
     mpPreviewIcon = 0;
-    mpAffordElement = getEngine()->mTextureBank.getElementByHashname(GetHashValue32("dollargreen"));
-    mpTooDearElement = getEngine()->mTextureBank.getElementByHashname(GetHashValue32("dollarred"));
-    UnknownA98 = getEngine()->mTextureBank.getElementByHashname(GetHashValue32("checkbox"));
-    UnknownA9C = getEngine()->mTextureBank.getElementByHashname(GetHashValue32("empty box"));
+    mpAffordElement = getEngine()->getElement(GetHashValue32("dollargreen"));
+    mpTooDearElement = getEngine()->getElement(GetHashValue32("dollarred"));
+    UnknownA98 = getEngine()->getElement(GetHashValue32("checkbox"));
+    UnknownA9C = getEngine()->getElement(GetHashValue32("empty box"));
     mpFolderElement = 0;
     SSXApp->m_pAptFE->mRiders.setHumanCharacter(mUserNum, mCategory, 1);
     mPrice = static_cast<cBEEconInterface*>(cBE::getBE()->getInterface(kInt_Economy))
@@ -197,28 +198,26 @@ cFEStateCharEquip::cFEStateCharEquip(cUIEngine* engine, char userNum, bool equip
     mScrollValue = bolts->func_0014B478(mUserNum, mCategory);
     mCanSwitchMode = canSwitch;
     if (equip || canSwitch) {
-        int store;
         switch (players->getLastHub(cBELibrary::getRiderIndex(mUserNum))) {
         case 0x11:
-            store = 1;
+            mStoreNum = 1;
             break;
         case 0x12:
-            store = 1;
+            mStoreNum = 1;
             break;
         case 0x13:
-            store = 2;
+            mStoreNum = 2;
             break;
         case 0x14:
-            store = 2;
+            mStoreNum = 2;
             break;
         case 0x15:
-            store = 3;
+            mStoreNum = 3;
             break;
         default:
-            store = 1;
+            mStoreNum = 1;
             break;
         }
-        mStoreNum = store;
     } else {
         mStoreNum = -1;
     }
