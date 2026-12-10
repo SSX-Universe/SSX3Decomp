@@ -48,7 +48,7 @@ public:
 
     /* 0x200 */ int Unknown200; // set from the second argument of func_002F2130
     /* 0x204 */ int Unknown204; // 1 while func_002F2268 has set it
-    /* 0x208 */ int Unknown208;
+    /* 0x208 */ float Unknown208; // the pulse phase (0 to 4), advanced by func_002F1A08
     /* 0x20C */ tUnknownAttachedEmitterType* mType;
 };
 
