@@ -213,13 +213,13 @@ void cFEStateProfileLoad::displayOn()
     cUIText* text = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("1percentage")));
     text->setVisible(false);
     char name[64];
-    for (int i = 1, slot = 0; i < 7; i++, slot++) {
+    for (int i = 1; i < 7; i++) {
         sprintf(name, "player%d", i);
         text = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32(name)));
         text->mStaticColour = gStaticColour;
-        if (!manager->mpMemCard->HasFileName(slot) && !manager->mpMemCard->IsFileSlotDisabled(slot) &&
+        if (!manager->mpMemCard->HasFileName(i - 1) && !manager->mpMemCard->IsFileSlotDisabled(i - 1) &&
             manager->mpMemCard->IsFormatted()) {
-            manager->mpMemCard->GetTitleString(slot, mTitle);
+            manager->mpMemCard->GetTitleString(i - 1, mTitle);
             text->setUnicodeString(mTitle);
             if (mScreenAction != 2 && !firstEmpty) {
                 firstEmpty = true;
@@ -236,9 +236,9 @@ void cFEStateProfileLoad::displayOn()
             text = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32(name)));
             text->setVisible(false);
         } else if (manager->mpMemCard->IsUsable(manager->mSelectedDevice)) {
-            manager->mpMemCard->GetTitleString(slot, mTitle);
+            manager->mpMemCard->GetTitleString(i - 1, mTitle);
             text->setUnicodeString(mTitle);
-            if (manager->mpMemCard->IsFileSlotDisabled(slot)) {
+            if (manager->mpMemCard->IsFileSlotDisabled(i - 1)) {
                 text->setStatic(true);
                 text->setUseStaticColour(true);
             } else {
@@ -247,16 +247,16 @@ void cFEStateProfileLoad::displayOn()
             }
             sprintf(name, "date%d", i);
             text = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32(name)));
-            manager->mpMemCard->GetFileDate(slot, string);
+            manager->mpMemCard->GetFileDate(i - 1, string);
             text->setUnicodeString(string);
             text->setVisible(true);
             sprintf(name, "time%d", i);
             text = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32(name)));
-            manager->mpMemCard->GetFileTime(slot, string);
+            manager->mpMemCard->GetFileTime(i - 1, string);
             text->setUnicodeString(string);
             text->setVisible(true);
         } else {
-            manager->mpMemCard->GetTitleString(slot, mTitle);
+            manager->mpMemCard->GetTitleString(i - 1, mTitle);
             text->setUnicodeString(mTitle);
             text->setUseStaticColour(true);
             text->setStatic(true);
