@@ -263,6 +263,9 @@ public:
                                          int count, t4Matrix* out); // slot 111
     virtual int GetOutCode(const t4Vector& pos);
     virtual t4Vector GetScreenCoord(const t4Vector& pos);
+    virtual void RenderModel(const tInstanceRecord* instance, const tMaterialBlockRecord* materials,
+                             const t4Matrix& transform, float alpha, const t4Matrix* animMats,
+                             const t4Matrix* animMats2, int flags);
     virtual void GetMeshQuad(const tInstanceRecord* instance, int mesh, t3Vector* verts, t2Vector* uvs, tARGB* colours);
     virtual void RenderParticleEmitter(const tParticleEmitter& emitter);
     virtual void RenderSnowBoxFlakes(const tSnowBoxData& data);

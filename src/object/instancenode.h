@@ -67,7 +67,7 @@ struct tModelRecord {
     /* 0x4 */ int m_iNumMeshes;
     /* 0x8 */ int m_MeshHeirarchy;
     /* 0xC */ int m_MaterialBlock;
-    /* 0x10 */ char Unknown10[0x4];
+    /* 0x10 */ int Unknown10; // flags: bit 1 a reflection map, bit 3 a decal layer (cPS2GraphicsMan::RenderModel)
     /* 0x14 */ float m_fAnimTime; // the length of the model's animation (PSP 0x1C)
     /* 0x18 */ t3Vector m_fvVertexScale; // PSP name; the packed vertex positions are scaled by it / 32767
     /* 0x24 */ int m_iPacketData; // the model's DMA chains; an offset from the record until resolved
