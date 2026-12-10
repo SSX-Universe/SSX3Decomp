@@ -3,6 +3,7 @@
 
 // A ring of scratchpad output buffers, each copied back to main memory by fromSPR DMA. No source name is known.
 struct tUnknownScratchpadRing {
+    tUnknownScratchpadRing() : Unknown00(0) { func_0038F300(3); } // the render statics build one (D_00504F80)
     /* 0x00 */ int Unknown00; // a mode func_0038F300 switches (cPS2DeferManager::func_00363490 sets 5, then restores it)
     /* 0x04 */ int BufferCount;
     /* 0x08 */ int Unknown08; // next slot handed out by func_0038F460
