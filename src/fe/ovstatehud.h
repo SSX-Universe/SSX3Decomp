@@ -169,6 +169,13 @@ public:
         /* 0x23 */ char Unknown23;
     };
 
+    // One line of the big radio box: the song or station text and its extent (PSP name and layout). Size 0x68.
+    struct tBigRadioText {
+        /* 0x00 */ char text[96];
+        /* 0x60 */ float width;
+        /* 0x64 */ float height;
+    };
+
     // A vertical gauge's piece sizes (PSP name and layout).
     struct tBarConfig {
         /* 0x0 */ float partScale;
@@ -200,6 +207,9 @@ public:
     void renderGlowStrip(const tARGB& colour, t2Vector& pos, float width, float height, float u0, float v0, float u1,
                        float v1);
     // Both have PSP names (calcElemPos calls calcElemPosX and calcElemPosY; renderBitmap has the PSP signature).
+    // Unnamed (no PSP equivalent; the PSP draws it inside onRender2D): the big radio box, HUD element 60's
+    // background in three pieces and then its text lines. sideways: it slides in from the left, else from below.
+    void func_002204A0(const tHUDDef* defs, bool sideways);
     void calcElemPos(t2Vector& out, const t2Vector& pos, const t2Vector& size, const t2Vector& scale, int alignX,
                      int alignY, int flags);
     void renderBitmap(cTextureElement* texture, const t2Vector& pos, const t2Vector& size, const t2Vector& scale,
@@ -253,10 +263,10 @@ public:
     /* 0x190 */ float mBigRadioAnimFrame;
     /* 0x194 */ float mBigRadioBkgdAnimFrame;
     /* 0x198 */ float mBigRadioTextAnimFrame;
-    /* 0x19C */ char Unknown19C[0x208]; // mBigRadioText[5] in the PSP build (0x68 each)
+    /* 0x19C */ tBigRadioText mBigRadioText[5]; // PSP name
     /* 0x3A4 */ int mBigRadioTextLinesNum;
     /* 0x3A8 */ int mBigRadioTextLineSongIndexMax;
-    /* 0x3AC */ char Unknown3AC[0x8]; // mBigRadioBkgdSize in the PSP build
+    /* 0x3AC */ t2Vector mBigRadioBkgdSize; // PSP name
     /* 0x3B4 */ unsigned int mLastSongNameHashId;
     // PSP names from here on (PSP offsets 0x58 lower; the PS2 has one field fewer before them).
     /* 0x3B8 */ char Unknown3B8[0x8]; // mShowLoadMessage and mLoadAnimFrame in the PSP build
