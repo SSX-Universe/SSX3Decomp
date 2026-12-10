@@ -18,6 +18,10 @@
 #include "world/worldcache.h"
 #include "object/avasplinemodifier.h"
 #include "visualfx/avalanche.h"
+#include "intersect/worldinttypes.h"
+#include "object/instancenode.h"
+#include "intersect/intersectinfo.h"
+#include "ai/being.h"
 
 INCLUDE_ASM("object/movenode", __9cMoveNodei12tObjNodeTypeP15tInstanceRecord);
 #ifdef SKIP_ASM
@@ -856,3 +860,21 @@ INCLUDE_RODATA("object/movenode", D_0048E9D8);
 
 INCLUDE_RODATA("object/movenode", D_0048E9E8);
 
+INCLUDE_ASM("object/movenode", updateRootTransform__17cPositionModifier);
+#ifdef SKIP_ASM
+// The transform's translation follows Offset.
+void cPositionModifier::updateRootTransform()
+{
+    Transform.setOffset(Offset);
+    RootTransformDirty = false;
+}
+#endif
+
+INCLUDE_ASM("object/movenode", writeToReplayFrame__17cPositionModifierP14cBxReplayFrame);
+#ifdef SKIP_ASM
+void cPositionModifier::writeToReplayFrame(cBxReplayFrame* frame)
+{
+    frame->write(reinterpret_cast<const char*>(static_cast<cPositionModifierState*>(this)),
+                 sizeof(cPositionModifierState));
+}
+#endif

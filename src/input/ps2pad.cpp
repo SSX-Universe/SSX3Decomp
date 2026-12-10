@@ -9,29 +9,6 @@
 #include "libpad.h"
 #include "string.h"
 
-INCLUDE_ASM("input/ps2pad", clearAllVibrations__10cPadDevice);
-#ifdef SKIP_ASM
-void cPadDevice::clearAllVibrations()
-{
-    for (int i = 0; i < numActuators(); i++) {
-        setActuator(i, 0.0f);
-    }
-}
-#endif
-
-INCLUDE_ASM("input/ps2pad", func_00326D60__FPP10cPadDevicei);
-#ifdef SKIP_ASM
-int func_00326D60(cPadDevice** devices, int maxDevices)
-{
-    const int numDevices = maxDevices < 3 ? maxDevices : 2;
-
-    for (int i = 0; i < numDevices; i++) {
-        devices[i] = new ("PS2Pad", 0x4000000, 0) cPS2PadDevice(i, 0);
-    }
-    return numDevices;
-}
-#endif
-
 INCLUDE_ASM("input/ps2pad", __13cPS2PadDeviceii);
 #ifdef SKIP_ASM
 cPS2PadDevice::cPS2PadDevice(int port, int slot)
@@ -331,4 +308,3 @@ INCLUDE_ASM("input/ps2pad", _$_10cPadDevice);
 INCLUDE_RODATA("input/ps2pad", _vt$13cPS2PadDevice);
 
 INCLUDE_RODATA("input/ps2pad", _vt$10cPadDevice);
-

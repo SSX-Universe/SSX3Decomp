@@ -9,6 +9,106 @@
 #include "animation/animmodel.h"
 #include "main/ssxapp.h"
 #include "main/game.h"
+#include "bx/memman.h"
+#include "camera/cameracontroller.h"
+#include "camera/cameraalgolist.h"
+#include "camera/cameratarget.h"
+#include "camera/camera.h"
+
+INCLUDE_ASM("camera/script/scriptalgorithms", __16cScriptAlgorithm);
+#ifdef SKIP_ASM
+cScriptAlgorithm::cScriptAlgorithm()
+{
+    ScriptObj = 0;
+    AlgorithmType = CAMERA_ALGORITHM_SCRIPT_GENERIC;
+    Controller = SSXApp->getGame()->getGameView(0)->ScriptController;
+    Target = t4Vector::Origin;
+}
+#endif
+
+INCLUDE_ASM("camera/script/scriptalgorithms", setScriptObj__16cScriptAlgorithmP16cScriptObjCamera);
+#ifdef SKIP_ASM
+void cScriptAlgorithm::setScriptObj(cScriptObjCamera* scriptCamera)
+{
+    ScriptObj = scriptCamera;
+}
+#endif
+
+INCLUDE_ASM("camera/script/scriptalgorithms", getScriptObj__16cScriptAlgorithm);
+#ifdef SKIP_ASM
+cScriptObjCamera* cScriptAlgorithm::getScriptObj()
+{
+    return ScriptObj;
+}
+#endif
+
+INCLUDE_ASM("camera/script/scriptalgorithms", __22cScriptManualAlgorithm);
+#ifdef SKIP_ASM
+cScriptManualAlgorithm::cScriptManualAlgorithm()
+{
+    Position = t4Vector::Origin;
+    Heading = 0.0f;
+    Pitch = 0.0f;
+    Roll = 0.0f;
+    AlgorithmType = CAMERA_ALGORITHM_SCRIPT_MANUAL;
+}
+#endif
+
+INCLUDE_ASM("camera/script/scriptalgorithms", snap__22cScriptManualAlgorithmi);
+#ifdef SKIP_ASM
+void cScriptManualAlgorithm::snap(int viewIndex)
+{
+    update();
+}
+#endif
+
+INCLUDE_ASM("camera/script/scriptalgorithms", snapCurrent__22cScriptManualAlgorithm);
+#ifdef SKIP_ASM
+void cScriptManualAlgorithm::snapCurrent()
+{
+    snap(0);
+}
+#endif
+
+INCLUDE_ASM("camera/script/scriptalgorithms", update__22cScriptManualAlgorithm);
+#ifdef SKIP_ASM
+void cScriptManualAlgorithm::update()
+{
+    cScriptPlayerEntity* player = ScriptObj->GetCameraEntity()->GetPlayer();
+    tSSXHeaderCameraManual* header = GetSSXCameraManualHeader(player);
+    const t4Matrix& base = ScriptObj->mBaseTransform;
+    Near = header->nearPlane;
+    Far = header->farPlane;
+    GetSSXCameraManualFrame(player, &FrameInfo);
+    View = deg2rad(FrameInfo.fov);
+    Position = t4Vector(FrameInfo.posX, FrameInfo.posY, FrameInfo.posZ, 1.0f);
+    Position = base * Position;
+    Roll = deg2rad(FrameInfo.roll) + ScriptObj->mBaseRotX;
+    Target = base * t4Vector(FrameInfo.targetX, FrameInfo.targetY, FrameInfo.targetZ, 1.0f);
+
+    t4Vector direction = Target - Position;
+    Heading = EA::Math::fATan2(direction.y, direction.x);
+    Pitch = EA::Math::fATan2(direction.z, ~t2Vector(direction));
+
+    Jitterer.updatePositionalJitter(FrameInfo.jitterFocus);
+    Jitterer.updateRollJitter(FrameInfo.jitterRoll);
+}
+#endif
+
+INCLUDE_ASM("camera/script/scriptalgorithms", getPose__22cScriptManualAlgorithm);
+#ifdef SKIP_ASM
+// The camera's matrix: the jittered position, then roll, pitch and heading.
+tPose cScriptManualAlgorithm::getPose()
+{
+    t4Matrix transform;
+    transform.setIdentity();
+    transform.translate(Position + Jitterer.getPositionalJitter(Heading, Pitch));
+    transform.rotate(t4Vector::XAxis, Roll + Jitterer.getRollJitter());
+    transform.rotate(t4Vector::YAxis, -Pitch);
+    transform.rotate(t4Vector::ZAxis, Heading);
+    return tPose(transform);
+}
+#endif
 
 INCLUDE_ASM("camera/script/scriptalgorithms", __21cScriptPointAlgorithm);
 #ifdef SKIP_ASM

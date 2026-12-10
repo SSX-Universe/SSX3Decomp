@@ -8,6 +8,49 @@
 #include "object/instancenode.h"
 #include "realmem.h"
 #include "huff.h"
+#include "main/crowdman2d.h"
+#include "object/objnode.h"
+#include "replay/replay.h"
+#include "replay/replaycache.h"
+#include "replay/frame.h"
+#include "util/objectinterface.h"
+#include "bx/bxutil.h"
+#include "be/be.h"
+#include "ai/ai.h"
+#include "ai/focusbox.h"
+#include "visualfx/avalanche.h"
+#include "wscript/wscriptman.h"
+#include "object/particlenode.h"
+#include "worldpainter/worldpainterman.h"
+#include "object/crowdman3d.h"
+#include "object/debouncenode.h"
+#include "object/animobject.h"
+#include "object/animdelta.h"
+#include "object/animcombo.h"
+#include "object/animteeter.h"
+#include "object/flexbridgenode.h"
+#include "object/counternode.h"
+#include "object/boostnode.h"
+#include "object/fencenode.h"
+#include "object/flagnode.h"
+#include "object/meshanimnode.h"
+#include "object/railmannode.h"
+#include "object/floatingnode.h"
+#include "object/conveyornode.h"
+#include "object/movenode.h"
+#include "object/floatrailnode.h"
+#include "object/springrailnode.h"
+
+INCLUDE_ASM("replay/frameptr", __15cReplayFramePtr);
+#ifdef SKIP_ASM
+cReplayFramePtr::cReplayFramePtr()
+{
+    Block = 0;
+    WriteData = 0;
+    ReadData = 0;
+    Size = 0;
+}
+#endif
 
 INCLUDE_ASM("replay/frameptr", initBlock__15cReplayFramePtri);
 #ifdef SKIP_ASM
@@ -197,4 +240,3 @@ void cReplayFramePtr::getFrameBlock(bool) {}
 #endif
 
 INCLUDE_RODATA("replay/frameptr", D_00481730);
-

@@ -1,5 +1,9 @@
 #include "common.h"
 #include "input/padcache.h"
+#include "input/ps2pad.h"
+#include "bx/memman.h"
+#include "libpad.h"
+#include "string.h"
 
 INCLUDE_ASM("input/padcache", init__9cPadCache);
 #ifdef SKIP_ASM
@@ -86,3 +90,25 @@ const float* cPadCache::buttonValues(int pad) const
 }
 #endif
 
+INCLUDE_ASM("input/padcache", clearAllVibrations__10cPadDevice);
+#ifdef SKIP_ASM
+void cPadDevice::clearAllVibrations()
+{
+    for (int i = 0; i < numActuators(); i++) {
+        setActuator(i, 0.0f);
+    }
+}
+#endif
+
+INCLUDE_ASM("input/padcache", func_00326D60__FPP10cPadDevicei);
+#ifdef SKIP_ASM
+int func_00326D60(cPadDevice** devices, int maxDevices)
+{
+    const int numDevices = maxDevices < 3 ? maxDevices : 2;
+
+    for (int i = 0; i < numDevices; i++) {
+        devices[i] = new ("PS2Pad", 0x4000000, 0) cPS2PadDevice(i, 0);
+    }
+    return numDevices;
+}
+#endif

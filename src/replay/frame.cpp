@@ -624,15 +624,3 @@ bool cReplayHighlight::setRanking(const tRiderStats* stats, bool landed)
     return true;
 }
 #endif
-
-INCLUDE_ASM("replay/frame", __15cReplayFramePtr);
-#ifdef SKIP_ASM
-cReplayFramePtr::cReplayFramePtr()
-{
-    Block = 0;
-    WriteData = 0;
-    ReadData = 0;
-    Size = 0;
-}
-#endif
-

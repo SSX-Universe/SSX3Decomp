@@ -158,7 +158,7 @@ segments:
       - [0x52368, cpp, be/bedbprofile]
       - [0x53638, cpp, be/beintsavefile]
       - [0x54088, cpp, be/bestaterace]
-      - [0x54200, cpp, be/beintmission]
+      - [0x542a0, cpp, be/beintmission]
       - [0x55948, cpp, be/beintscore]
       - [0x56a50, cpp, be/beintaggression]
       - [0x572b8, cpp, be/bestate]
@@ -198,7 +198,7 @@ segments:
       - [0x69650, cpp, camera/race/lookbackchasealgo]
       - [0x699c8, cpp, camera/race/midslightsidechasealgo]
       - [0x69fe8, cpp, camera/script/scriptcontroller]
-      - [0x6acf8, cpp, camera/script/scriptalgorithms]
+      - [0x6a418, cpp, camera/script/scriptalgorithms]
       - [0x6cc88, cpp, _Unknown/func_0016BC88]  # needs to be sorted
       - [0x6ccb8, cpp, _Unknown/func_0016BCB8]  # needs to be sorted
       - [0x6cce0, cpp, _Unknown/func_0016BCE0]  # needs to be sorted
@@ -259,7 +259,7 @@ segments:
       - [0xb4f78, cpp, fe/festatenetconfig]
       - [0xb8e40, cpp, fe/festatenetcreate]
       - [0xc0e70, cpp, fe/festatenetmainmenu]
-      - [0xc6780, cpp, fe/fepopup]
+      - [0xc65f8, cpp, fe/fepopup]
       - [0xcc030, cpp, fe/fefullkeyboard]
       - [0xcf6f0, cpp, fe/festaterewards]
       - [0xd6038, cpp, fe/festaterelogin]
@@ -563,7 +563,7 @@ segments:
       - [0x16ada0, cpp, _Unknown/tUnknownSetupReadyEvent]  # needs to be sorted
       - [0x16aea0, cpp, _Unknown/func_00269EA0]  # needs to be sorted
       - [0x16aec0, cpp, path/aipath]
-      - [0x16b070, cpp, path/trackpath]
+      - [0x16b068, cpp, path/trackpath]
       - [0x16b180, cpp, path/basepath]
       - [0x16b920, cpp, _Unknown/func_0026A920]  # needs to be sorted
       - [0x16b970, cpp, _Unknown/func_0026A970]  # needs to be sorted
@@ -571,7 +571,7 @@ segments:
       - [0x16d458, cpp, replay/playbackman]
       - [0x16e0a0, cpp, replay/replaycache]
       - [0x16e5e8, cpp, replay/frame]
-      - [0x16f908, cpp, replay/frameptr]
+      - [0x16f8e0, cpp, replay/frameptr]
       - [0x16fd98, cpp, replay/replay]
       - [0x171e68, cpp, replay/replaysaveload]
       - [0x1732e0, cpp, inseq/inseq]
@@ -968,7 +968,7 @@ segments:
       - [0x222298, cpp, input/inputpad]
       - [0x222428, cpp, input/inputparse]
       - [0x227a28, cpp, input/padcache]
-      - [0x227cf0, cpp, input/ps2pad]
+      - [0x227df0, cpp, input/ps2pad]
       - [0x228800, cpp, _Unknown/func_00327800]  # needs to be sorted
       - [0x228808, cpp, _Unknown/func_00327808]  # needs to be sorted
       - [0x228810, cpp, intersect/aifwddiff]
@@ -1034,7 +1034,7 @@ segments:
       - [0x254da8, cpp, object/spring]
       - [0x255648, cpp, object/objnode]
       - [0x256280, cpp, object/movenode]
-      - [0x257ff0, cpp, object/parentmodifier]
+      - [0x258038, cpp, object/parentmodifier]
       - [0x2588a8, cpp, object/particlenode]
       - [0x259468, cpp, _Unknown/func_00358468]  # needs to be sorted
       - [0x2594b8, cpp, _Unknown/func_003584B8]  # needs to be sorted

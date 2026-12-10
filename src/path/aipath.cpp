@@ -69,11 +69,3 @@ bool cAIPath::isResetPermitted(float dist) const
     return true;
 }
 #endif
-
-INCLUDE_ASM("path/aipath", populateDataWithDefaults__10cTrackPath);
-#ifdef SKIP_ASM
-void cTrackPath::populateDataWithDefaults()
-{
-    BaseDistanceLeft = 0.0f;
-}
-#endif

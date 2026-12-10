@@ -14,6 +14,10 @@
 #include "be/beintmission.h"
 #include "be/beintaggression.h"
 #include "be/beintreward.h"
+#include "replay/frameptr.h"
+#include "fe/felocale.h"
+#include "main/ssxapp.h"
+#include "replay/frameptr.h"
 
 INCLUDE_ASM("be/bestaterace", getState__12cBERaceState9eBE_State);
 #ifdef SKIP_ASM
@@ -66,5 +70,38 @@ cBEInterface* cBERaceState::getInterface(eBE_Interface kind)
         return cBESaveInterface::getThis();
     }
     return 0;
+}
+#endif
+
+INCLUDE_ASM("be/bestaterace", onExit__12cBERaceState);
+#ifdef SKIP_ASM
+// Deactivates the back end interfaces when the race is left.
+void cBERaceState::onExit()
+{
+    cBEOptionInterface::instance->bIsActive = false;
+    cBEScoreInterface::instance->bIsActive = false;
+    D_004A11C8->bIsActive = false;
+    cBENewPlayerInterface::instance->bIsActive = false;
+    cBENewRaceInterface::instance->bIsActive = false;
+    cBEMissionInterface::instance->bIsActive = false;
+    cBEEconInterface::instance->bIsActive = false;
+    cBEAggressionInterface::instance->bIsActive = false;
+    cBERewardInterface::instance->bIsActive = false;
+    cBESaveInterface::instance->bIsActive = false;
+}
+#endif
+
+INCLUDE_ASM("be/bestaterace", onEnter__12cBERaceState);
+#ifdef SKIP_ASM
+void cBERaceState::onEnter()
+{
+    cBEOptionInterface::instance->bIsActive = true;
+    cBEScoreInterface::instance->bIsActive = true;
+    D_004A11C8->bIsActive = true;
+    cBEMissionInterface::instance->bIsActive = true;
+    cBEEconInterface::instance->bIsActive = true;
+    cBEAggressionInterface::instance->bIsActive = true;
+    cBERewardInterface::instance->bIsActive = true;
+    cBESaveInterface::instance->bIsActive = true;
 }
 #endif

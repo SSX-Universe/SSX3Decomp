@@ -19,6 +19,29 @@
 #include <stdio.h>
 #include <string.h>
 #include "ustr.h"
+#include "fe/festatenetmainmenu.h"
+#include "online/lobbyman.h"
+#include "fe/fereal.h"
+#include "ui/uithread.h"
+#include "ui/uimenu.h"
+#include "util/menu.h"
+#include "be/beintoption.h"
+#include "ui/uilistbox.h"
+#include "be/beintnewrace.h"
+#include "be/beintnetwork.h"
+#include "ui/uisound.h"
+#include "ui/uipair.h"
+#include "ui/uitextscroll.h"
+#include "be/berules.h"
+#include "be/beintoption.h"
+#include "be/be.h"
+#include "fe/festatenethelppopup.h"
+#include "fe/festatenetconfig.h"
+#include "fe/festatenetcreate.h"
+#include "fe/festateoptions.h"
+#include "fe/festatemainmenu.h"
+#include "bx/bxstring.h"
+#include "ui/uiinput.h"
 
 // "Start", in retail small data (shared, so not a literal here).
 extern char D_004A1C48[];
@@ -49,6 +72,49 @@ char D_004A1C60[] = "whitefg";
 char D_004A1C68[] = "redbg";
 char D_004A1C70[] = "Shadow";
 char D_004A1C78[] = "buttons";
+#endif
+
+INCLUDE_ASM("fe/fepopup", __10cPopupInfo);
+#ifdef SKIP_ASM
+cPopupInfo::cPopupInfo()
+{
+    clear();
+}
+#endif
+
+INCLUDE_ASM("fe/fepopup", clear__10cPopupInfo);
+#ifdef SKIP_ASM
+void cPopupInfo::clear()
+{
+    memset(&mtMessage, 0, sizeof(tPopupElement));
+    memset(&mtTitle, 0, sizeof(tPopupElement));
+    memset(&mtEntryBoxTitle, 0, sizeof(tPopupElement));
+    memset(&mtEntryBoxInitial, 0, sizeof(tPopupElement));
+    for (int i = 0; i < 5; i++) {
+        memset(&mtOptionNames[i], 0, sizeof(tPopupElement));
+        memset(&mtConfirmation[i], 0, sizeof(tConfirmElement));
+    }
+    memset(&mtPostPending, 0, sizeof(tPopupElement));
+    mbPassUpdate = false;
+    mbReceivePrev = true;
+    mbCenterText = true;
+    miMiscData = 0;
+    mbCenterOptions = false;
+    mfMinSize = 0.0f;
+    meType = 0;
+    miLayerOffset = 0;
+    mvOffset = t3Vector::Zero;
+    miDefaultOption = -1;
+    meBackgroundType = ePopupBackground_Online;
+    mbDeferEventsFlag = false;
+}
+#endif
+
+INCLUDE_ASM("fe/fepopup", _$_10cPopupInfo);
+#ifdef SKIP_ASM
+cPopupInfo::~cPopupInfo()
+{
+}
 #endif
 
 INCLUDE_ASM("fe/fepopup", setPopupOptionNames__10cPopupInfoiPCc);
@@ -2390,4 +2456,3 @@ void cUIStateBuyPopup::func_001CAFC0(int unknown, int cost, int cash)
     mInfo.mItemType.eType = 3;
 }
 #endif
-

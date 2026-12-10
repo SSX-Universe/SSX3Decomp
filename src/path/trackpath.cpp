@@ -1,5 +1,14 @@
 #include "common.h"
 #include "path/pathsys.h"
+#include "eamath.h"
+
+INCLUDE_ASM("path/trackpath", populateDataWithDefaults__10cTrackPath);
+#ifdef SKIP_ASM
+void cTrackPath::populateDataWithDefaults()
+{
+    BaseDistanceLeft = 0.0f;
+}
+#endif
 
 INCLUDE_ASM("path/trackpath", populateData__10cTrackPathPcii);
 #ifdef SKIP_ASM
