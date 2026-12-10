@@ -196,6 +196,7 @@ public:
     virtual bool IsRenderIdle();
     virtual void SetIrradiance(const cIrradiance& irradiance, int unknown); // slot 69
     virtual cIrradiance& GetIrradiance();
+    virtual tARGB GetTexel(unsigned int texture, float u, float v, eGMFilterMode filter); // slot 58
     virtual void SetViewportWindow(float x, float y, float w, float h, bool flag);
     virtual void SetViewportWindow(const tRect& rect, bool flag);
     virtual void SetViewportPerspective(float fov, float nearZ, float farZ);
