@@ -142,6 +142,19 @@ INCLUDE_ASM("visualfx/snowfall", render__8cSnowBoxR8t4Matrixfff);
 #ifdef SKIP_ASM
 // Draws the box's flakes in the cell from (minX, minY, minZ) to one unit beyond, in box units: the particle offset is
 // the box offset over the box size, moved by a whole box towards the cell and then centred.
+// a -= b on VU0 with a "memory" clobber, so later loads stay after the store (retail loads the box type after
+// it; operator-= has no clobber). No PSP counterpart; retail needs it to match (bulletin 388).
+static inline void cSnowBox_subtractInPlace(t4Vector& a, const t4Vector& b)
+{
+    asm("lqc2 $vf3, %1\n"
+        "lqc2 $vf4, %2\n"
+        "vsub.xyzw $vf5, $vf3, $vf4\n"
+        "sqc2 $vf5, %0"
+        : "=m"(a)
+        : "o"(a), "o"(b)
+        : "memory");
+}
+
 void cSnowBox::render(t4Matrix& view, float minX, float minY, float minZ)
 {
     if (mNumFlakes == 0)
@@ -191,7 +204,7 @@ void cSnowBox::render(t4Matrix& view, float minX, float minY, float minZ)
     temp.y = 1.5f;
     temp.z = 1.5f;
     temp.w = 0.0f;
-    data.mParticleOffset -= temp;
+    cSnowBox_subtractInPlace(data.mParticleOffset, temp);
     switch (mSnowBoxType) {
     case eSnowBoxFlake:
         cGraphicsMan::TheGraphicsMan->RenderSnowBoxFlakes(data);
