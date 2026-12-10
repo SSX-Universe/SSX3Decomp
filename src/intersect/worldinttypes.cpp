@@ -72,53 +72,68 @@ static inline float TriangleNormal(t4Vector* out, const t4Vector* a, const t4Vec
     return inverseLength.value;
 }
 
+// Builds a cell's triangle normal on first use (1.0e10 = not built); 1.0e11 marks a degenerate triangle.
+static inline t4Vector& CellTriNormal(t4Vector& n, const t4Vector* a, const t4Vector* b, const t4Vector* c)
+{
+    if (n.x == 1.0e10f) {
+        if (10.0f < TriangleNormal(&n, a, b, c)) {
+            n.x = 1.0e11f;
+        }
+    }
+    return n;
+}
+
 // Intersects the test with a patch's cached triangles, trying the hint's triangle first; fills in the hit point,
 // normal, distance and the patch's (u, v) at the hit.
-// 88.25%: see docs/problematic_functions.md.
+// 97.51%: see docs/problematic_functions.md.
 // Intersects the test with a patch's cached triangles, trying the hint's cell first; fills in the hit point,
 // normal, distance and the patch's (u, v) at the hit.
 bool cWorldIntersectType::IsPatchInt(const tPatchRecord* patch, tAIFwdDiff* diff, t4Vector& point, t4Vector& normal,
                                      float& dist, t2Vector& uv, tIntHint* hint)
 {
+    int rowStep;
+    int step;
     int cells;
     int rowSkip;
-    int step;
     float uvScale;
     float uvOffset;
-    tAIFwdInfo* infos;
+    tAIFwdInfo* cell;
     if (mPrecision == kIntPrecision_Low) {
-        infos = &diff->mLowInfo[0][0];
-        cells = 3;
-        rowSkip = 21;
         step = 3;
+        rowStep = 3;
+        rowSkip = 21;
+        cells = 3;
         uvScale = 0.33333334f;
         uvOffset = 0.16666667f;
+        cell = &diff->mLowInfo[0][0];
     } else {
-        infos = &diff->mInfo[0][0];
-        cells = 9;
-        rowSkip = 1;
         step = 1;
+        rowStep = 1;
+        rowSkip = 1;
+        cells = 9;
         uvScale = 0.11111111f;
         uvOffset = 0.055555556f;
+        cell = &diff->mInfo[0][0];
     }
     if (hint && hint->mPatch == patch && hint->mPrecision == mPrecision) {
-        tAIFwdInfo* cell = infos + hint->mU * cells + hint->mV;
-        const t4Vector* v00 = &diff->mVertex[hint->mU * step][hint->mV * step];
+        tAIFwdInfo* cachedCell;
+        if (hint->mPrecision == kIntPrecision_Low) {
+            cachedCell = &diff->mLowInfo[hint->mU][hint->mV];
+        } else {
+            cachedCell = &diff->mInfo[hint->mU][hint->mV];
+        }
+        const t4Vector* v00 = &diff->mVertex[hint->mU * rowStep][hint->mV * step];
         const t4Vector* v10 = v00 + step * 10;
         const t4Vector* v01 = v00 + step;
         const t4Vector* v11 = v10 + step;
-        if (cell->mMin.x == 1.0e10f) {
-            SetCellBounds(cell, v00, v10, v01, v11);
+        if (cachedCell->mMin.x == 1.0e10f) {
+            SetCellBounds(cachedCell, v00, v10, v01, v11);
         }
         if (hint->mFirstTri) {
-            if (cell->mNorm0.x == 1.0e10f) {
-                if (10.0f < TriangleNormal(&cell->mNorm0, v11, v10, v01)) {
-                    cell->mNorm0.x = 1.0e11f;
-                }
-            }
-            if (cell->mNorm0.x != 1.0e11f) {
-                if ((!useRejectNormal || cell->mNorm0 * rejectNormal <= 0.8f) &&
-                    IsTriInt(*v11, *v10, *v01, cell->mNorm0, point, normal, dist)) {
+            t4Vector& norm0 = CellTriNormal(cachedCell->mNorm0, v11, v10, v01);
+            if (norm0.x != 1.0e11f) {
+                if ((!useRejectNormal || norm0 * rejectNormal <= 0.8f) &&
+                    IsTriInt(*v11, *v10, *v01, norm0, point, normal, dist)) {
                     float u = hint->mU * uvScale + uvOffset;
                     float v = hint->mV * uvScale + uvOffset;
                     if (mPrecision == kIntPrecision_High) {
@@ -130,14 +145,10 @@ bool cWorldIntersectType::IsPatchInt(const tPatchRecord* patch, tAIFwdDiff* diff
                 }
             }
         } else {
-            if (cell->mNorm1.x == 1.0e10f) {
-                if (10.0f < TriangleNormal(&cell->mNorm1, v01, v10, v00)) {
-                    cell->mNorm1.x = 1.0e11f;
-                }
-            }
-            if (cell->mNorm1.x != 1.0e11f) {
-                if ((!useRejectNormal || cell->mNorm1 * rejectNormal <= 0.8f) &&
-                    IsTriInt(*v01, *v10, *v00, cell->mNorm1, point, normal, dist)) {
+            t4Vector& norm1 = CellTriNormal(cachedCell->mNorm1, v01, v10, v00);
+            if (norm1.x != 1.0e11f) {
+                if ((!useRejectNormal || norm1 * rejectNormal <= 0.8f) &&
+                    IsTriInt(*v01, *v10, *v00, norm1, point, normal, dist)) {
                     float u = hint->mU * uvScale + uvOffset;
                     float v = hint->mV * uvScale + uvOffset;
                     if (mPrecision == kIntPrecision_High) {
@@ -151,73 +162,66 @@ bool cWorldIntersectType::IsPatchInt(const tPatchRecord* patch, tAIFwdDiff* diff
         }
         hint->Clear();
     }
-    const t4Vector* row = &diff->mVertex[0][0];
-    tAIFwdInfo* cell = infos;
+    const t4Vector* v00 = &diff->mVertex[0][0];
     for (int i = 0; i < cells; i++) {
-        for (int j = 0; j < cells; j++, cell++) {
-            const t4Vector* v00 = row;
-            const t4Vector* v10 = v00 + step * 10;
-            const t4Vector* v01 = v00 + step;
-            const t4Vector* v11 = v10 + step;
-            row += step;
+        const t4Vector* v10 = v00 + step * 10;
+        const t4Vector* v01 = v00 + step;
+        const t4Vector* v11 = v10 + step;
+        for (int j = 0; j < cells; j++) {
             if (cell->mMin.x == 1.0e10f) {
                 SetCellBounds(cell, v00, v10, v01, v11);
             }
-            if (!IsInBox(cell->mMin, cell->mMax)) {
-                continue;
-            }
-            if (cell->mNorm0.x == 1.0e10f) {
-                if (10.0f < TriangleNormal(&cell->mNorm0, v11, v10, v01)) {
-                    cell->mNorm0.x = 1.0e11f;
+            if (IsInBox(cell->mMin, cell->mMax)) {
+                t4Vector& norm0 = CellTriNormal(cell->mNorm0, v11, v10, v01);
+                if (norm0.x != 1.0e11f) {
+                    if ((!useRejectNormal || norm0 * rejectNormal <= 0.8f) &&
+                        IsTriInt(*v11, *v10, *v01, norm0, point, normal, dist)) {
+                        float u = i * uvScale + uvOffset;
+                        float v = j * uvScale + uvOffset;
+                        if (mPrecision == kIntPrecision_High) {
+                            IntersectSubPatch(patch, u, v, point, normal, dist);
+                        }
+                        uv.x = u;
+                        uv.y = v;
+                        if (hint) {
+                            hint->mPatch = patch;
+                            hint->mU = i;
+                            hint->mV = j;
+                            hint->mFirstTri = true;
+                            hint->mPrecision = mPrecision;
+                        }
+                        return true;
+                    }
+                }
+                t4Vector& norm1 = CellTriNormal(cell->mNorm1, v01, v10, v00);
+                if (norm1.x != 1.0e11f) {
+                    if ((!useRejectNormal || norm1 * rejectNormal <= 0.8f) &&
+                        IsTriInt(*v01, *v10, *v00, norm1, point, normal, dist)) {
+                        float u = i * uvScale + uvOffset;
+                        float v = j * uvScale + uvOffset;
+                        if (mPrecision == kIntPrecision_High) {
+                            IntersectSubPatch(patch, u, v, point, normal, dist);
+                        }
+                        uv.x = u;
+                        uv.y = v;
+                        if (hint) {
+                            hint->mPatch = patch;
+                            hint->mU = i;
+                            hint->mV = j;
+                            hint->mFirstTri = false;
+                            hint->mPrecision = mPrecision;
+                        }
+                        return true;
+                    }
                 }
             }
-            if (cell->mNorm0.x != 1.0e11f) {
-                if ((!useRejectNormal || cell->mNorm0 * rejectNormal <= 0.8f) &&
-                    IsTriInt(*v11, *v10, *v01, cell->mNorm0, point, normal, dist)) {
-                    float u = i * uvScale + uvOffset;
-                    float v = j * uvScale + uvOffset;
-                    if (mPrecision == kIntPrecision_High) {
-                        IntersectSubPatch(patch, u, v, point, normal, dist);
-                    }
-                    uv.x = u;
-                    uv.y = v;
-                    if (hint) {
-                        hint->mU = i;
-                        hint->mPatch = patch;
-                        hint->mV = j;
-                        hint->mFirstTri = true;
-                        hint->mPrecision = mPrecision;
-                    }
-                    return true;
-                }
-            }
-            if (cell->mNorm1.x == 1.0e10f) {
-                if (10.0f < TriangleNormal(&cell->mNorm1, v01, v10, v00)) {
-                    cell->mNorm1.x = 1.0e11f;
-                }
-            }
-            if (cell->mNorm1.x != 1.0e11f) {
-                if ((!useRejectNormal || cell->mNorm1 * rejectNormal <= 0.8f) &&
-                    IsTriInt(*v01, *v10, *v00, cell->mNorm1, point, normal, dist)) {
-                    float u = i * uvScale + uvOffset;
-                    float v = j * uvScale + uvOffset;
-                    if (mPrecision == kIntPrecision_High) {
-                        IntersectSubPatch(patch, u, v, point, normal, dist);
-                    }
-                    uv.x = u;
-                    uv.y = v;
-                    if (hint) {
-                        hint->mU = i;
-                        hint->mPatch = patch;
-                        hint->mV = j;
-                        hint->mFirstTri = false;
-                        hint->mPrecision = mPrecision;
-                    }
-                    return true;
-                }
-            }
+            v00 += step;
+            v10 += step;
+            v01 += step;
+            v11 += step;
+            cell++;
         }
-        row += rowSkip;
+        v00 += rowSkip;
     }
     return false;
 }
