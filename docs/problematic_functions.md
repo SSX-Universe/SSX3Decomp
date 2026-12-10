@@ -1578,3 +1578,17 @@ written (user-reviewed 2026-12-10); the real current-buffer variable is unconfir
 | _UnknownLib/func_003CB540 | `func_003CB540` | 77.16% | equivalent | EA sound library resampler with a hand-written MMI/VU0 loop. Retail keeps every argument on the stack (frame 0xE0, two copies of the object pointer) where ours keeps the object in fp, so the code around the loop differs. |
 | _UnknownLib/func_003D41A8 | `func_003D41A8` | 92.86% | equivalent | EA path library. Remaining: a few saved-register swaps (the branch value and the node offset), two stack slots swapped, and the two lead-timing arms laid out slightly differently. |
 | _UnknownLib/func_003AF7F0 | `func_003AF7F0__21tUnknownSubtitleArrayPcUi` | 82.33% | equivalent | RCMP subtitle text parser. First pass: frame is 0x10 larger than retail, so every stack offset differs, and the per-column cells allocate their locals and induction variables in another order. |
+## _Unknown/func_002D2988: func_002D2988__Fii (68.00%)
+
+- **What it is:** the unit's static initialiser (no calls; called as (1, 0xFFFF) by _Unknown/func_002D4060, paired
+  through config/static_inits.txt). It builds cfm_sav.h's colours, 20 copies of a four-point curve (0, 0.004) to
+  (120, 0.07) at D_004D5120..D_004D5360 (placeholder struct tUnknownCurve), the menu colours kBoxSelectedColor to
+  kGraphCursorColor (kText* are tRGB: retail stores three floats and the PSP objects are 0xC bytes), then
+  worldpainterquery.h's region types. Values were recovered by simulating retail's stores; every float
+  constant now matches retail's .lit4.
+- **Differs:** ours has 8 more float stores (7 swc1 + 1 sw): probably two cfm_sav.h colours that this unit's copy
+  of the header did not have, or two of retail's colours folded differently. Scheduling and register use differ
+  throughout, as expected for an unrolled initialiser of ~100 objects.
+- **Tried:** worldpainterquery.h before the curves (43%), the curves and menu colours before cfm_sav.h (33%),
+  file-static curves (no change).
+
