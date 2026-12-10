@@ -263,6 +263,8 @@ int SNDSTRM_overhead(int requests, int priority);
 // Creates a stream in buffer; returns its handle.
 int SNDSTRM_create(SNDPLAYOPTS* opts, int requests, int priority, void* buffer, int size);
 int SNDSTRM_destroy(int handle);                                             // destroys a stream
+int SNDSTRM_createtap(int tap, SNDPLAYOPTS* opts, int requests, int priority, void* buffer, int size); // creates a tap stream
+int SNDSTRM_queuerequestid(int handle, int priority, int id);                  // queues a request by its id
 // SNDSTRM_create is this with the last two arguments 0 (their meaning is unknown).
 int SNDSTRMI_create(SNDPLAYOPTS* opts, int requests, int priority, void* buffer, int size, int arg5, int arg6);
 int SNDSTRMI_numcreated();                        // how many streams are in the table

@@ -6,7 +6,8 @@
 
 inline void* operator new(unsigned int, void* ptr) { return ptr; }
 extern char D_00495210[]; // the empty allocation name
-extern "C" void* func_003AED40(void* mem, int stream, int size); // builds the audio stream in mem
+struct tUnknownMovieAudioObject;
+tUnknownMovieAudioObject* func_003AED40(tUnknownMovieAudioObject* mem, int stream, int size); // builds the audio stream in mem
 void func_003AECB8(RCMP::DECODER* decoder, RCMP::STREAMER* streamer, RCMP::CHUNK** chunk);
 void func_003AED20(RCMP::DECODER* decoder, RCMP::STREAMER* streamer, RCMP::CHUNK* chunk);
 int func_003AEEF8(void* audio); // releases the audio stream hold
@@ -38,7 +39,7 @@ RCMP::FRAME* RCMP::PspAvPlayer::GetFirstFrame(unsigned int flags, int timeout)
     }
     if (!Unknown1C) {
         Unknown00 = func_003AED40(
-            rcmp_sys.Alloc(D_00495210, 0x14, 0, 0, rcmp_sys.Unknown8), Unknown34, Unknown3C);
+            static_cast<tUnknownMovieAudioObject*>(rcmp_sys.Alloc(D_00495210, 0x14, 0, 0, rcmp_sys.Unknown8)), Unknown34, Unknown3C);
         Unknown54 = *(int*)((char*)Unknown00 + 0xC) >= 0;
     } else {
         Unknown54 = 0;
