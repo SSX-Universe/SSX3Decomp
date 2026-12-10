@@ -117,33 +117,38 @@ extern "C" void func_003198A0(int semaId)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tUnknownIopLoader", func_00319910);
+INCLUDE_ASM("_Unknown/tUnknownIopLoader", func_00319910__Fi);
+#ifdef SKIP_ASM
+// The drive power-off callback (unnamed): wakes the power-off thread (func_003198A0) through its semaphore.
+void func_00319910(int semaId)
+{
+    iSignalSema(semaId);
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tUnknownIopLoader", func_00319930__17tUnknownIopLoader);
 #ifdef SKIP_ASM
 extern "C" int sceSifSearchModuleByName(const char* name);
 extern "C" void sceCdPOffCallback(void (*callback)(int), int arg);
-extern "C" void func_00319910(int semaId); // the power-off callback (unnamed): wakes the thread
 extern char D_00538B10[];                  // the 0x2000-byte stack of the power-off thread
 extern int D_004A5B54;                     // its semaphore (gp data)
 extern int D_004A5B70;                     // its thread id (gp data)
-extern char D_004A30F0[];                  // the gp value
 
 // Only when the DEV9 module is loaded: creates the semaphore and the thread (func_003198A0, which waits on it) that
 // power the console off, and registers func_00319910 as the drive power-off callback.
 void tUnknownIopLoader::func_00319930()
 {
+    ThreadParam thread;
+    SemaParam sema;
     if (sceSifSearchModuleByName("dev9") >= 0) {
-        ThreadParam thread;
-        SemaParam sema;
         sema.initCount = 0;
         sema.maxCount = 1;
         sema.option = 0;
         D_004A5B54 = CreateSema(&sema);
-        thread.stack = D_00538B10;
-        thread.entry = reinterpret_cast<void (*)(void*)>(func_003198A0);
         thread.stackSize = 0x2000;
-        thread.gpReg = D_004A30F0;
+        thread.gpReg = &_gp;
+        thread.entry = reinterpret_cast<void (*)(void*)>(func_003198A0);
+        thread.stack = D_00538B10;
         thread.initPriority = 1;
         D_004A5B70 = CreateThread(&thread);
         StartThread(D_004A5B70, reinterpret_cast<void*>(D_004A5B54));
