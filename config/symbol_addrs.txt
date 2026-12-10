@@ -4428,6 +4428,7 @@ func_0020EC18__20tUnknownHUDRiderPartRC5tRectT1 = 0x0020EC18; //type:func
 func_002105B0__Fi = 0x002105B0; //type:func
 func_002105D0__FPc = 0x002105D0; //type:func
 func_00210608__FPc = 0x00210608; //type:func
+func_00210618__Fi = 0x00210618; //type:func
 func_00210820__Fi = 0x00210820; //type:func
 func_002108F8__Fv = 0x002108F8; //type:func
 onCreateScreen__21cUnknownOVState473248 = 0x00210940; //type:func

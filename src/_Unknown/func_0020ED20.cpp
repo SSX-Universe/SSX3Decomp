@@ -12,7 +12,7 @@ struct tUnknownRiderEntry {
     char Unknown04[0x14];
 };
 extern tUnknownRiderEntry D_004C8BC8[];
-extern "C" void func_00210618(int index);
+void func_00210618(int index);
 
 // Clears the table of entries for the riders in the AI and the flag that says it is in use (unnamed).
 extern "C" void func_0020ED20()
