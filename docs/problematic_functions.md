@@ -750,7 +750,7 @@ setPopupMessage and the miMiscData store.
 In the loop that clears the six entries retail builds sprintf's arguments in another order and ends with `bnezl`; the
 last lines also differ in where the entry's colour is built.
 
-## be/beintbagt: `func_00150558__FiP16tUnknownBAGTData` (86.94%)
+## be/beintbagt: `func_00150558__FiP16tUnknownBAGTData` (89.93%)
 
 Fills the first 15 slots of a career's tUnknownBAGTData with a character's default uber variants (a 9-case
 switch plus default, which matches, shared tails included), then sets each slot's two variant masks. In the
@@ -763,6 +763,7 @@ the two masks, then reloads both masks from memory inside the `numUbers != 0` bl
 zero stores instead. It also recomputes `i*6` per access with the stride in separate registers. Tried
 (2026-12-08): every access as `data->Slots[i]` with in-memory `|=` (79-82%), the final mask as two `&=` or
 one expression, stores and loads through different expressions (`ubers` local vs `data->Slots`, 83-86.6%).
+2026-12-10 (agent-1): the DevvyDont loop (`i` at function scope, both masks cleared then or-ed in place in the inner loop, then `Unknown4 &= 0xFFFC` and `Unknown2 = (Unknown2 & 0xFFFC) & ~(1 << UberVar[1])`) through a `slots` pointer: 89.93%, 20 bytes short. Retail keeps the masks in registers across the inner loop and saves s2 (a 0x40 frame where ours is 0x30). Tried since: the same loop through `data->Slots[i]` (80.91%), `slots` used in the switch too (no change), our accumulating loop with `i` at function scope (86.94%), that loop with the DevvyDont tail (89.26%) or with no count guard (86.62%).
 
 ## be/beintbagt: `func_0014FF90__C16cBEBAGTInterfaceiiPi` (79.00%) 2026-12-06: four more orders of the two reads and the store (45.00–75.50%).
 
