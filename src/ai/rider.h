@@ -550,9 +550,9 @@ public:
     void getControlCmd(tControlCmd& cmd);
     void renderFX();
     float getVertDangerAngleMin();
-    void func_00120EB8(bool unknown); // PS2 only: forwards to cRiderHandler::updateRiderFX
+    void updateRiderFX(bool unknown); // descriptive name; PS2 only: forwards to cRiderHandler::updateRiderFX
     void func_00122638(); // PS2 only: renders Unknown88C's emitters
-    void func_00121F30(); // PS2 only: picks mRiderLOD from the rider's view depth
+    void updateLOD(); // descriptive name; PS2 only: picks mRiderLOD from the rider's view depth
     bool isLoaded();
     void initOnce(bool async);
     void loadRider();

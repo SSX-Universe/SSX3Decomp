@@ -78,10 +78,10 @@ public:
     /* 0x180 */ char Unknown180[0xB0]; // getThis allocates 0x230; discard() clears only two LastEventStats
     static void purgeInterface();
     static void setScoreActive(bool value);
-    int func_001550E8(int index, int location, int gameEvent);
-    int func_00155130(int index);
-    const char* func_00155190(int index);
-    const char* func_00155208(int index);
+    int getHighScore(int index, int location, int gameEvent); // descriptive name
+    int getCurrentHighScore(int index); // descriptive name
+    const char* getCurrentHighScoreCharName(int index); // descriptive name
+    const char* getCurrentHighScoreUserName(int index); // descriptive name
     // Stores a medal in the rider's character's record for an event at a location (devvy: setBestMedalOnTrack).
     void func_001559A8(int rider, eBELocationID location, eBEGameEvent gameEvent, int medal);
 };

@@ -15,6 +15,8 @@ public:
     virtual int numActuators();
     virtual void setActuator(int actuator, float strength);
     void clearAllVibrations();
+    // Creates up to maxDevices platform pad devices in devices and returns how many (PSP name; defined in padcache).
+    static int construct(cPadDevice** devices, int maxDevices);
 };
 
 #endif /* INPUT_PADDEVICE_H */

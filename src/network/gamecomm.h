@@ -112,8 +112,8 @@ public:
     // on the PS2.)
     int readPacket(int type, void* pData, int size);
     // Unnamed (see docs/unnamed_symbols.md).
-    bool func_00258160(void* pData, int size);
-    void func_002583A8(unsigned int address, int seconds);
+    bool readPacket(void* pData, int size); // descriptive name
+    void pingServer(unsigned int address, int seconds); // descriptive name
     void updateReadQueue(); // see docs/unnamed_symbols.md
     void asyncWrite(void* pData, int size);
     void asyncWriteUpdate();

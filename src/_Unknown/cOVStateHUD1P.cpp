@@ -1464,7 +1464,7 @@ void cOVStateHUD1P::onRender2D()
                             alpha -= t;
                         }
                         t2Vector centre(rect.X + rect.W * 0.5f, rect.Y + rect.H * 0.5f);
-                        func_0021F338(defs, data, i, &centre, &scaleMul, alpha);
+                        renderTrickLevel(defs, data, i, &centre, &scaleMul, alpha);
                         mpHUDFont->setShadowOffset(t2Vector(2.0f, 2.0f));
                     }
                 }
@@ -1725,7 +1725,7 @@ void cOVStateHUD1P::onRender2D()
                         scale.y = grow;
                     }
                     renderText(mpHUDFont, defs, kHUD_PotentialPts, str, i, 0, 0);
-                    func_0021F338(defs, data, i, 0, &scale, 1.0f);
+                    renderTrickLevel(defs, data, i, 0, &scale, 1.0f);
                 }
                 break;
             case kHFX_TrickMultiplier:
@@ -2144,13 +2144,13 @@ void cOVStateHUD1P::onRender2D()
                 }
             }
             renderText(Unknown428, defs, kHUD_EndOfRaceTitle, title, 0, 0, 0);
-            func_001F16C0(0, secs / 60, secs % 60, 0, 0, defs, kHUD_EndOfRaceTimer, 0, 0, 0, 0);
+            renderTime(0, secs / 60, secs % 60, 0, 0, defs, kHUD_EndOfRaceTimer, 0, 0, 0, 0);
         }
     }
     if (!hideAll) {
         if (mRenderFlags & 4) {
             tARGB alert = D_004C8688;
-            func_001F16C0(mTimeHour, mTimeMin, mTimeSec, mTimeSecFrac, (static_cast<int>(mRenderFlags) >> 3) & 1,
+            renderTime(mTimeHour, mTimeMin, mTimeSec, mTimeSecFrac, (static_cast<int>(mRenderFlags) >> 3) & 1,
                           defs, kHUD_Time, 0, 0, 0, mTimeAlertAnimFrame >= 0.5f ? &alert : 0);
         }
         if (mRenderFlags & 0x80000) {

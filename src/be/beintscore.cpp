@@ -198,9 +198,9 @@ void cBEScoreInterface::processRiderRanking(int iRider, int iRank, unsigned int 
 }
 #endif
 
-INCLUDE_ASM("be/beintscore", func_001550E8__17cBEScoreInterfaceiii);
+INCLUDE_ASM("be/beintscore", getHighScore__17cBEScoreInterfaceiii);
 #ifdef SKIP_ASM
-int cBEScoreInterface::func_001550E8(int index, int location, int gameEvent)
+int cBEScoreInterface::getHighScore(int index, int location, int gameEvent)
 {
     tBEHighScore* table = cBELibrary::getHighScoreTable(location, gameEvent);
     if (table != 0) {
@@ -210,9 +210,9 @@ int cBEScoreInterface::func_001550E8(int index, int location, int gameEvent)
 }
 #endif
 
-INCLUDE_ASM("be/beintscore", func_00155130__17cBEScoreInterfacei);
+INCLUDE_ASM("be/beintscore", getCurrentHighScore__17cBEScoreInterfacei);
 #ifdef SKIP_ASM
-int cBEScoreInterface::func_00155130(int index)
+int cBEScoreInterface::getCurrentHighScore(int index)
 {
     cBE::getBE()->getInterface(kInt_Newrace); // the result isn't used
     tBEHighScore* table = cBELibrary::getHighScoreTable(cBELibrary::raceDB.iLocationIdx, cBENewRaceInterface::newRace.cGameEvent);
@@ -223,9 +223,9 @@ int cBEScoreInterface::func_00155130(int index)
 }
 #endif
 
-INCLUDE_ASM("be/beintscore", func_00155190__17cBEScoreInterfacei);
+INCLUDE_ASM("be/beintscore", getCurrentHighScoreCharName__17cBEScoreInterfacei);
 #ifdef SKIP_ASM
-const char* cBEScoreInterface::func_00155190(int index)
+const char* cBEScoreInterface::getCurrentHighScoreCharName(int index)
 {
     cBE::getBE()->getInterface(kInt_Newrace); // the result isn't used
     tBEHighScore* table = cBELibrary::getHighScoreTable(cBELibrary::raceDB.iLocationIdx, cBENewRaceInterface::newRace.cGameEvent);
@@ -233,9 +233,9 @@ const char* cBEScoreInterface::func_00155190(int index)
 }
 #endif
 
-INCLUDE_ASM("be/beintscore", func_00155208__17cBEScoreInterfacei);
+INCLUDE_ASM("be/beintscore", getCurrentHighScoreUserName__17cBEScoreInterfacei);
 #ifdef SKIP_ASM
-const char* cBEScoreInterface::func_00155208(int index)
+const char* cBEScoreInterface::getCurrentHighScoreUserName(int index)
 {
     cBE::getBE()->getInterface(kInt_Newrace); // the result isn't used
     tBEHighScore* table = cBELibrary::getHighScoreTable(cBELibrary::raceDB.iLocationIdx, cBENewRaceInterface::newRace.cGameEvent);

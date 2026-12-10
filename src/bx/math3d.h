@@ -18,6 +18,6 @@ float det3x3(float m00, float m01, float m02, float m10, float m11, float m12, f
 float det4x4(t4mat* mat);
 void adjoint(t4mat* mat);
 // The rotation of a transform matrix as a quaternion (0x31B7A8; see docs/unnamed_symbols.md).
-tquat func_0031B7A8(const t4Matrix& m);
+tquat matrixToQuat(const t4Matrix& m); // descriptive name
 
 #endif /* BX_MATH3D_H */

@@ -121,9 +121,9 @@ void cScriptHeap::FreeMem(char* memory)
 }
 #endif
 
-INCLUDE_ASM("inseq/inseq", func_00272488__FUiR11cScriptHeap);
+INCLUDE_ASM("inseq/inseq", __nw__FUiR11cScriptHeap);
 #ifdef SKIP_ASM
-void* func_00272488(unsigned int size, cScriptHeap& heap)
+void* operator new(unsigned int size, cScriptHeap& heap)
 {
     char* memory = heap.AllocMem(size + D_004A3488);
     *reinterpret_cast<cScriptHeap**>(memory) = &heap;
@@ -135,7 +135,7 @@ INCLUDE_ASM("inseq/inseq", __vn__FUiR11cScriptHeap);
 #ifdef SKIP_ASM
 void* operator new[](unsigned int size, cScriptHeap& heap)
 {
-    return func_00272488(size, heap);
+    return operator new(size, heap);
 }
 #endif
 

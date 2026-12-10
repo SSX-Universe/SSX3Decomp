@@ -136,7 +136,7 @@ bool cOVState::func_0020A4E0()
     cBENetworkInterface* network =
         static_cast<cBENetworkInterface*>(SSXApp->BE->getInterface(kInt_Network));
     if (network->getIsNetworkGame() && mpScreen && cGameComm::mGameComm && cGameComm::mGameComm->mConnected) {
-        if (cGameComm::mGameComm->func_00258160(mszChatBuff, 0x41)) {
+        if (cGameComm::mGameComm->readPacket(mszChatBuff, 0x41)) {
             cUIThing* help = mpScreen->getObjectByHashName(GetHashValue32("helptext"));
             if (help) {
                 help->setVisible(false);

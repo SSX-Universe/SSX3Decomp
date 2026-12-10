@@ -82,7 +82,7 @@ INCLUDE_ASM("_Unknown/cUnknownOVState473248", onGainTransition__21cUnknownOVStat
 bool cUnknownOVState473248::onGainTransition(bool firstTime)
 {
     if (firstTime) {
-        if (cGameComm::mGameComm->func_00258160(mszChatText, 0x41)) {
+        if (cGameComm::mGameComm->readPacket(mszChatText, 0x41)) {
             func_00210BD8(mszChatText, false);
         } else {
             func_00210F40(0, "", "", false, 0, 0x3D);
@@ -135,7 +135,7 @@ void cUnknownOVState473248::onUpdate()
             setPendingDelete(true);
         }
     }
-    if (mpScreen && cGameComm::mGameComm->func_00258160(mszChatText, 0x41)) {
+    if (mpScreen && cGameComm::mGameComm->readPacket(mszChatText, 0x41)) {
         func_00210BD8(mszChatText, false);
     }
 }
@@ -176,7 +176,7 @@ void cUnknownOVState473248::onWidgetEvent(cUIThing* widget, unsigned int event)
         }
         break;
     case cUIState::kONKEYBOARDEND: {
-        if (cGameComm::mGameComm->func_00258160(mszChatText, 0x41)) {
+        if (cGameComm::mGameComm->readPacket(mszChatText, 0x41)) {
             func_00210BD8(mszChatText, false);
         }
         const char* text = mpKeyboard->mszEditString;

@@ -367,9 +367,9 @@ const char* cBENewRaceInterface::getModeName(int mode) const
 
 INCLUDE_RODATA("be/beintnewrace", D_0045A0F0);
 
-INCLUDE_ASM("be/beintnewrace", func_001453D0__19cBENewRaceInterfaceiii);
+INCLUDE_ASM("be/beintnewrace", getSimThreshold__19cBENewRaceInterfaceiii);
 #ifdef SKIP_ASM
-int cBENewRaceInterface::func_001453D0(int heat, int column, int level)
+int cBENewRaceInterface::getSimThreshold(int heat, int column, int level)
 {
     float scale = 1.0f;
     if (heat == 0) {

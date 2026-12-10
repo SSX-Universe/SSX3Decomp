@@ -779,9 +779,9 @@ void cGameComm::updateCmdQueue()
 }
 #endif
 
-INCLUDE_ASM("network/gamecomm", func_00258160__9cGameCommPvi);
+INCLUDE_ASM("network/gamecomm", readPacket__9cGameCommPvi);
 #ifdef SKIP_ASM
-bool cGameComm::func_00258160(void* pData, int size)
+bool cGameComm::readPacket(void* pData, int size)
 {
     return readPacket(1, pData, size) > 0;
 }
@@ -902,10 +902,10 @@ float cGameComm::getLatency()
 }
 #endif
 
-INCLUDE_ASM("network/gamecomm", func_002583A8__9cGameCommUii);
+INCLUDE_ASM("network/gamecomm", pingServer__9cGameCommUii);
 #ifdef SKIP_ASM
 // Pings the server unless a ping is still being waited for.
-void cGameComm::func_002583A8(unsigned int address, int seconds)
+void cGameComm::pingServer(unsigned int address, int seconds)
 {
     if (mPingTimer <= 0) {
         mNumPings = 0;
@@ -959,7 +959,7 @@ void cGameComm::syncGame()
     if (!mError) {
         network->postInitBE();
         AIsetseed(mAIRandSeed);
-        GMsrand(AIrand());
+        GMsrand(_AIrand());
         cBENetworkInterface::networkOpt.fLatency = mLatency;
         if (mSync[0].Broadband && mSync[1].Broadband) {
             mNumSamples = 2;

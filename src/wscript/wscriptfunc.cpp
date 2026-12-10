@@ -942,7 +942,7 @@ INCLUDE_RODATA("wscript/wscriptfunc", D_00489740);
 #include "object/movenode.h"
 #include "object/modifierblock.h"
 
-void func_00303D88(int path);
+void setGamePath(int path);
 bool isGamePath(unsigned int path);
 bool isGameMode(unsigned int mode);
 bool isGameEvent(unsigned int gameEvent);
@@ -1648,7 +1648,7 @@ luno::cLunoVar SetGamePathFunc(int numArgs, luno::cLunoCArg* args)
     tSetGamePathData* params = &data;
     GET_SCRIPT_ARGS(params, &sDefaults, sTypes, numArgs, args);
 
-    func_00303D88(params->Path);
+    setGamePath(params->Path);
     return D_004C9098;
 }
 #endif
@@ -2033,10 +2033,10 @@ luno::cLunoVar CurrentTaskFunc(int numArgs, luno::cLunoCArg* args)
 }
 #endif
 
-INCLUDE_ASM("wscript/wscriptfunc", func_003034F8__FiPQ24luno9cLunoCArg);
+INCLUDE_ASM("wscript/wscriptfunc", CurrentRailFunc__FiPQ24luno9cLunoCArg);
 #ifdef SKIP_ASM
 // The spline of the rail the script rider is sliding on, or invalid.
-luno::cLunoVar func_003034F8(int numArgs, luno::cLunoCArg* args)
+luno::cLunoVar CurrentRailFunc(int numArgs, luno::cLunoCArg* args)
 {
     cRider* rider = GetScriptRider();
     tResourceID splineId;
@@ -2211,9 +2211,9 @@ luno::cLunoVar Crowd2dFunc(int numArgs, luno::cLunoCArg* args)
 }
 #endif
 
-INCLUDE_ASM("wscript/wscriptfunc", func_00303D88__Fi);
+INCLUDE_ASM("wscript/wscriptfunc", setGamePath__Fi);
 #ifdef SKIP_ASM
-void func_00303D88(int path) {}
+void setGamePath(int path) {}
 #endif
 
 INCLUDE_ASM("wscript/wscriptfunc", isGamePath__FUi);

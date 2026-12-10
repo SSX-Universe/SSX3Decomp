@@ -134,15 +134,15 @@ INCLUDE_ASM("bx/math3d", __5tPoseRC8t4Matrix);
 tPose::tPose(const t4Matrix& m)
 {
     P = t4Vector(m.Unknown00[3][0], m.Unknown00[3][1], m.Unknown00[3][2], m.Unknown00[3][3]);
-    Q = func_0031B7A8(m);
+    Q = matrixToQuat(m);
 }
 #endif
 
-INCLUDE_ASM("bx/math3d", func_0031B7A8__FRC8t4Matrix);
+INCLUDE_ASM("bx/math3d", matrixToQuat__FRC8t4Matrix);
 #ifdef SKIP_ASM
 // Rotation matrix to quaternion (Shoemake): from the trace when positive, otherwise from the largest diagonal
 // term. Returns the quaternion through the caller's result slot (named return value).
-tquat func_0031B7A8(const t4Matrix& m) return q
+tquat matrixToQuat(const t4Matrix& m) return q
 {
     float tr = m.Unknown00[0][0] + m.Unknown00[1][1] + m.Unknown00[2][2];
     if (0.0f < tr) {

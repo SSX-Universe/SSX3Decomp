@@ -27,7 +27,7 @@ INCLUDE_ASM("inline/wscriptman_30D258", isClockEnabled__11cWScriptMan);
 
 INCLUDE_ASM("inline/wscriptman_30D258", getClockTicksCurr__11cWScriptMan);
 
-INCLUDE_ASM("inline/wscriptman_30D258", getClockTicksDir__11cWScriptMan);
+INCLUDE_ASM("inline/wscriptman_30D258", getClockDir__11cWScriptMan);
 
 INCLUDE_ASM("inline/wscriptman_30D258", isHeightEnabled__11cWScriptMan);
 

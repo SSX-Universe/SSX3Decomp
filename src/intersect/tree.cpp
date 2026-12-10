@@ -11,7 +11,7 @@ extern const t4Vector gSphTreeAlignAxis[8];
 
 bool gIsBoxSphereInt(const t3Vector& boxMin, const t3Vector& boxMax, const t4Vector& center, float radius,
                      t4Vector& normal, t4Vector& dir, float& distance);
-void func_0032DA40(int num, int* keys, int* values);
+void BXSORT_shell(int num, int* keys, int* values);
 #endif
 
 // The shell sort gaps sortKeys steps through.
@@ -420,10 +420,10 @@ void SphereTree::checkTriCollision(const t4Vector& a, const t4Vector& b, const t
 }
 #endif
 
-INCLUDE_ASM("intersect/tree", func_0032DA40__FiPiT1);
+INCLUDE_ASM("intersect/tree", BXSORT_shell__FiPiT1);
 #ifdef SKIP_ASM
 // Shell sort of the keys, largest first, carrying the values along. D_0044AF98 holds the gaps.
-void func_0032DA40(int num, int* keys, int* values)
+void BXSORT_shell(int num, int* keys, int* values)
 {
     int h = 1;
     while (D_0044AF98[h] < num) {
@@ -465,7 +465,7 @@ void SphereTree::populateSortAxis(const t4Vector& direction)
         sortAxis[i] = i;
         sortAxis[7 - i] = 7 - i;
     }
-    func_0032DA40(8, keys, sortAxis);
+    BXSORT_shell(8, keys, sortAxis);
 }
 #endif
 

@@ -373,7 +373,7 @@ void cGMFreestyleHandler::fillScoreTable()
             if (copy) {
                 uiScore[heat][rider] = uiScore[0][rider];
             } else {
-                uiScore[heat][rider] = race->func_001453D0(heat + 1, j, players->getDifficultyLevel(false));
+                uiScore[heat][rider] = race->getSimThreshold(heat + 1, j, players->getDifficultyLevel(false));
             }
         }
         cGameModeMan::uiFinalScores[rider] = uiScore[0][rider];

@@ -3007,14 +3007,14 @@ void cUITemplate_MAP::setupLocationInfo()
         cUIText* value = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("SE_Data2")));
         if (mSelectedEvent == kMAPEVENT_RACE) {
             label->setUnicodeStringByID(GetHashValue32("kT_CMNTopTime"));
-            int best = score->func_001550E8(0, location.location, location.gameEvent);
+            int best = score->getHighScore(0, location.location, location.gameEvent);
             value->setAsciiString(func_0020A1A8(best));
             if (best == 0) {
                 value->setAsciiString("-");
             }
         } else {
             label->setUnicodeStringByID(GetHashValue32("kT_CMNTopScore"));
-            int best = score->func_001550E8(0, location.location, location.gameEvent);
+            int best = score->getHighScore(0, location.location, location.gameEvent);
             char string[32];
             sprintf(string, "%d", best);
             value->setAsciiString(string);

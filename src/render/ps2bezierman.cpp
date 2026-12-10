@@ -211,7 +211,7 @@ void cPS2BezierMan::DrawPatches()
     graphics->m_pCurrentDrawState->Unknown0[0] |= 0x30;
     cPS2DeferManager* deferMan = graphics->mpDeferMan;
     if (graphics->Unknown6B90 == 0) {
-        graphics->func_0037D968();
+        graphics->UpdateViewMatrices();
     }
     int unknown = deferMan->Unknown69CC0;
     t4Matrix view = graphics->GetView();
@@ -869,7 +869,7 @@ void cPS2BezierMan::func_0038D968(unsigned long*& packet)
         graphics->SetPixelTest(1, 3, 0x5C);
         graphics->SetDepthMask(1);
         if (graphics->Unknown6B90 == 0) {
-            graphics->func_0037D968();
+            graphics->UpdateViewMatrices();
         }
         graphics->m_pCurrentDrawState->Unknown0[0] = (graphics->m_pCurrentDrawState->Unknown0[0] & ~0x3C0) | 0x100;
         graphics->m_pCurrentDrawState->UnknownC &= 0xC0000000;

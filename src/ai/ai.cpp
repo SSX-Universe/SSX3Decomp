@@ -588,7 +588,7 @@ void cAI::initComputerRiders()
         players->submit();
         Riders[riderIndex]->setViewIndex(-1);
         computer->addRiderMetrix();
-        computer->func_0010C9A8();
+        computer->initRiderStatLevel();
         computer->updateRiderDifficulty();
         applyComputerRulesCustom(computer);
         race->assignPlayer(riderIndex, riderIndex);
@@ -1126,7 +1126,7 @@ INCLUDE_ASM("ai/ai", syncCheckSum__3cAI);
 #ifdef SKIP_ASM
 unsigned int cAI::syncCheckSum()
 {
-    unsigned int checkSum = AIrand();
+    unsigned int checkSum = _AIrand();
     for (int i = 0; i < NumberOfRidersAllocated; i++) {
         checkSum += Riders[i]->syncCheckSum();
     }

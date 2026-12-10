@@ -189,9 +189,9 @@ void cAirMotion::resolve()
                         if (!(up < 0.0f)) {
                             unsigned int r;
                             if (~Velocity > 2222.2222f) {
-                                r = AIrand() & 3;
+                                r = _AIrand() & 3;
                             } else {
-                                r = AIrand() & 1;
+                                r = _AIrand() & 1;
                             }
                             anim = kAID_WH_LandOnFeet2BwdFaceUp;
                             if (r != 0) {

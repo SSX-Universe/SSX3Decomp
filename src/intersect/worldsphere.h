@@ -30,9 +30,9 @@ public:
 };
 
 // Unnamed (see docs/unnamed_symbols.md): minus the dot product of the two vectors (the plane offset).
-float func_003300F8(const t4Vector& a, const t4Vector& b);
+float planeDistance(const t4Vector& a, const t4Vector& b);
 
 // Unnamed (see docs/unnamed_symbols.md): the point of the segment a-b closest to p.
-t4Vector func_00330128(const t4Vector& a, const t4Vector& b, const t4Vector& p);
+t4Vector closestPointOnLine(const t4Vector& a, const t4Vector& b, const t4Vector& p);
 
 #endif /* INTERSECT_WORLDSPHERE_H */

@@ -1627,10 +1627,10 @@ void cRider::updateSplitMiscFX()
 }
 #endif
 
-INCLUDE_ASM("ai/rider", func_00120EB8__6cRiderb);
+INCLUDE_ASM("ai/rider", updateRiderFX__6cRiderb);
 #ifdef SKIP_ASM
 // PS2 only: forwards to cRiderHandler::updateRiderFX (no PSP counterpart).
-void cRider::func_00120EB8(bool unknown)
+void cRider::updateRiderFX(bool unknown)
 {
     RiderHandler->updateRiderFX(unknown);
 }
@@ -1883,11 +1883,11 @@ void cRider::alignRiderAxis(const t4Vector& axis, const t4Vector& velocity, floa
 }
 #endif
 
-INCLUDE_ASM("ai/rider", func_00121F30__6cRider);
+INCLUDE_ASM("ai/rider", updateLOD__6cRider);
 #ifdef SKIP_ASM
 // Picks the rider's model LOD from its depth in the view, scaled by the field of view: 0 below 6, 1 below 10,
 // else 2.
-void cRider::func_00121F30()
+void cRider::updateLOD()
 {
     const t4Matrix& view = cGraphicsMan::TheGraphicsMan->GetView();
     t4Vector viewPos = view * getPosition();
@@ -2005,7 +2005,7 @@ void cRider::renderBody()
         if (lights->mBoardIsAdditive || UberState >= eUS_UltraUber) {
             boardAdditive = true;
         }
-        func_00121F30();
+        updateLOD();
         cGraphicsMan::TheGraphicsMan->SetIrradiance(PlayerIrradiance, 1);
         cGraphicsMan::TheGraphicsMan->SetBlendMode(5);
         cGraphicsMan::TheGraphicsMan->SetViewportZBias(0.0f, Orientation.P);

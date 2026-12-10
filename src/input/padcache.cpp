@@ -9,7 +9,7 @@ INCLUDE_ASM("input/padcache", init__9cPadCache);
 #ifdef SKIP_ASM
 void cPadCache::init()
 {
-    NumPadDevices = func_00326D60(PadDevices, 4);
+    NumPadDevices = cPadDevice::construct(PadDevices, 4);
     CacheReadPos = 29;
     CacheWritePos = 0;
 }
@@ -100,9 +100,9 @@ void cPadDevice::clearAllVibrations()
 }
 #endif
 
-INCLUDE_ASM("input/padcache", func_00326D60__FPP10cPadDevicei);
+INCLUDE_ASM("input/padcache", construct__10cPadDevicePP10cPadDevicei);
 #ifdef SKIP_ASM
-int func_00326D60(cPadDevice** devices, int maxDevices)
+int cPadDevice::construct(cPadDevice** devices, int maxDevices)
 {
     const int numDevices = maxDevices < 3 ? maxDevices : 2;
 

@@ -143,17 +143,17 @@ bool cWorldSphere::Is2SidedTriInt(const t4Vector& p0, const t4Vector& p1, const 
 }
 #endif
 
-INCLUDE_ASM("intersect/worldsphere", func_003300F8__FRC8t4VectorT0);
+INCLUDE_ASM("intersect/worldsphere", planeDistance__FRC8t4VectorT0);
 #ifdef SKIP_ASM
-float func_003300F8(const t4Vector& a, const t4Vector& b)
+float planeDistance(const t4Vector& a, const t4Vector& b)
 {
     return -(a * b);
 }
 #endif
 
-INCLUDE_ASM("intersect/worldsphere", func_00330128__FRC8t4VectorN20);
+INCLUDE_ASM("intersect/worldsphere", closestPointOnLine__FRC8t4VectorN20);
 #ifdef SKIP_ASM
-t4Vector func_00330128(const t4Vector& a, const t4Vector& b, const t4Vector& p)
+t4Vector closestPointOnLine(const t4Vector& a, const t4Vector& b, const t4Vector& p)
 {
     t4Vector toPoint = p - a;
     t4Vector edge = b - a;
@@ -178,7 +178,7 @@ bool cWorldSphere::edgeSphereCollision(const t4Vector& p0, const t4Vector& p1, c
     t4Vector closest;
     t4Vector tri[3] = { p0, p1, p2 };
     for (int i = 0; i < 3; i++) {
-        closest = func_00330128(tri[i], tri[(i + 1) % 3], cen);
+        closest = closestPointOnLine(tri[i], tri[(i + 1) % 3], cen);
         t4Vector offset = cen - closest;
         if (~offset < rad) {
             return true;
@@ -192,7 +192,7 @@ INCLUDE_ASM("intersect/worldsphere", isIntersectingPlane__C12cWorldSphereRC8t4Ve
 #ifdef SKIP_ASM
 bool cWorldSphere::isIntersectingPlane(const t4Vector& normal, const t4Vector& point, float& dist) const
 {
-    float offset = func_003300F8(normal, point);
+    float offset = planeDistance(normal, point);
     dist = normal * cen + offset;
     return EA::Math::fAbs(dist) < rad;
 }

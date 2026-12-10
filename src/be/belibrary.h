@@ -675,7 +675,7 @@ class cBEUserAwards;
 struct tUnknownHeatTimeLimit {
     /* 0x00 */ short Location;
     /* 0x02 */ short Heat;
-    /* 0x04 */ short Score[5]; // score / 100 for heat 1, heat 2 and the solo final (func_001453D0)
+    /* 0x04 */ short Score[5]; // score / 100 for heat 1, heat 2 and the solo final (getSimThreshold)
     /* 0x0E */ short TimeLimit; // seconds
 };
 

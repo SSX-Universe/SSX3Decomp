@@ -138,7 +138,7 @@ void cOVState_HEAT_PREEVENT::onCreateScreen()
     }
 
     text = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("topTime")));
-    text->setAsciiString(func_0020A1A8(score->func_00155130(0)));
+    text->setAsciiString(func_0020A1A8(score->getCurrentHighScore(0)));
     cAudioInterface::bxAudio()->MenuSound(keMenuSoundType_IGOverlayPopup);
     cAudioInterface::bxAudio()->func_002A31C0();
 }
@@ -380,7 +380,7 @@ void cUnknownOVState472778::onCreateScreen()
     }
 
     text = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("topScore")));
-    int best = score->func_00155130(0);
+    int best = score->getCurrentHighScore(0);
     sprintf(name, "%d", best);
     text->setAsciiString(name);
 }
@@ -522,12 +522,12 @@ void cUnknownOVState4726A0::onCreateScreen()
     text = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("topScoreLabel")));
     if (event == 4 || event == 0) {
         text->setUnicodeStringByID(GetHashValue32("kT_OVRCMNRecordTime"));
-        int best = score->func_00155130(0);
+        int best = score->getCurrentHighScore(0);
         text = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("topScore")));
         text->setAsciiString(func_0020A1A8(best));
     } else {
         text->setUnicodeStringByID(GetHashValue32("kT_OVRCMNRecordScore"));
-        int best = score->func_00155130(0);
+        int best = score->getCurrentHighScore(0);
         text = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("topScore")));
         sprintf(number, "%d", best);
         text->setAsciiString(number);

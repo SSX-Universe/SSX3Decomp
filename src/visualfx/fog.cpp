@@ -92,7 +92,7 @@ void cPS2FogParticleMan::addFogInstance(const tParticleInstanceRecord** volumes,
 {
     cPS2GraphicsMan* graphicsMan = static_cast<cPS2GraphicsMan*>(D_004A5B80);
     if (graphicsMan->Unknown6B90 == 0) {
-        graphicsMan->func_0037D968();
+        graphicsMan->UpdateViewMatrices();
     }
     for (int i = 0; i < count; i++) {
         const tParticleInstanceRecord* volume = volumes[i];

@@ -56,7 +56,7 @@ struct tUnknownMenuVertex {
 };
 
 // Draws a textured quad covering rect, with the texture coordinates of uv.
-void func_002CB350(tUnknownMenuVertex* vertices, const tRect& rect, const tRect& uv);
+void drawRect(tUnknownMenuVertex* vertices, const tRect& rect, const tRect& uv);
 
 // Result of cMenuItem::input / cMenu::input.
 enum tMIR {

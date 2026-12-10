@@ -47,7 +47,7 @@ public:
     int func_00145630(int gameEvent, int difficulty);
     // The posted freestyle score of a heat (column 0/1/2 of the heat table), scaled by difficulty level and
     // jittered by +-5%, rounded down to a multiple of 20.
-    int func_001453D0(int heat, int column, int level);
+    int getSimThreshold(int heat, int column, int level);
     // The time limit of a heat, in seconds.
     int getTimeLimit(int heat) const;
     int getRival() const;
