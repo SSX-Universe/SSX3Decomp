@@ -661,6 +661,26 @@ def pad_owned_data():
         path.write_text("\n".join(out), encoding="utf-8")
 
 
+def _teach_splat_include_asm_file():
+    """splat only writes the asm of functions it finds in an `INCLUDE_ASM(` line. INCLUDE_ASM_FILE(FOLDER, FILE, NAME)
+    (include/include_asm.h) is for symbols too long for a file name; its symbol is the third argument."""
+    from splat.segtypes.common.c import CommonSegC
+    if getattr(CommonSegC, "_include_asm_file_taught", False):
+        return
+    plain = CommonSegC.find_include_asm
+
+    def find_include_asm(text):
+        yield from plain(text)
+        for pos in CommonSegC.find_all_instances(text, "INCLUDE_ASM_FILE("):
+            end = CommonSegC.get_close_parenthesis(text, pos + len("INCLUDE_ASM_FILE("))
+            args = text[pos:end].split(",")
+            if len(args) >= 3:
+                yield args[2].strip(" )")
+
+    CommonSegC.find_include_asm = staticmethod(find_include_asm)
+    CommonSegC._include_asm_file_taught = True
+
+
 def run_splat():
     """Run splat without its cache (cached segments keep old symbol names after a rename), then give every asm
     file whose content didn't change its old timestamp back, so ninja only rebuilds what really changed."""
@@ -675,6 +695,7 @@ def run_splat():
     cache = ROOT / (BUILD_DIR + ".splache" if BUILD_DIR else ".splache")
     if cache.exists():
         cache.unlink()
+    _teach_splat_include_asm_file()
     split.main([YAML_FILE], modes="all", verbose=False)
     fix_vu_acc_registers()
     pad_owned_data()
