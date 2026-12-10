@@ -744,6 +744,36 @@ void cPS2GraphicsMan::DrawFrame()
 
 INCLUDE_ASM("render/ps2graphicsman", DrawSprite__15cPS2GraphicsManRC8t4VectorRC8t2VectorN22RC5tARGB);
 #ifdef SKIP_ASM
+// The clip code of v against the clip box (GetOutCode's test, minus the transform). No PSP counterpart as an inline;
+// retail needs the two codes built in an inline to match (bulletin 388).
+static inline int DrawSprite_outCode(const cPS2GraphicsMan& gm, const t4Vector& v)
+{
+    int code = 0;
+    if (v.x < gm.Unknown6B70.x) {
+        code |= 2;
+    }
+    if (gm.Unknown6B80.x < v.x) {
+        code |= 1;
+    }
+    if (v.y < gm.Unknown6B70.y) {
+        code |= 8;
+    }
+    if (gm.Unknown6B80.y < v.y) {
+        code |= 4;
+    }
+    if (v.w < 0.0f) {
+        code ^= 0x2F;
+    } else {
+        if (v.z > gm.Unknown6B70.z) {
+            code |= 0x20;
+        }
+        if (v.z < gm.Unknown6B80.z) {
+            code |= 0x10;
+        }
+    }
+    return code;
+}
+
 // A screen-facing sprite of size around position: skipped when both corners are outside the same side of the
 // clip bounds, otherwise a GS SPRITE packet (ST, RGBAQ and XYZ2 for each corner) queued with the draw state.
 void cPS2GraphicsMan::DrawSprite(const t4Vector& position, const t2Vector& size, const t2Vector& uv0,
@@ -753,68 +783,22 @@ void cPS2GraphicsMan::DrawSprite(const t4Vector& position, const t2Vector& size,
         func_0037D968();
     }
     t4Vector centre = Unknown6B30 * position;
-    t4Vector half;
+    float width = size.x;
+    float height = size.y;
     float invw = 1.0f / centre.w;
-    half.x = Unknown6AF0.Unknown00[0][0] * size.x;
-    half.y = Unknown6AF0.Unknown00[1][1] * size.y;
+    float halfX = Unknown6AF0.Unknown00[0][0] * width;
+    float halfY = Unknown6AF0.Unknown00[1][1] * height;
+    centre.x *= invw;
+    centre.y *= invw;
+    centre.w = invw;
+    t4Vector half;
+    half.x = halfX * invw;
+    half.y = halfY * invw;
     half.z = 0.0f;
     half.w = 0.0f;
-    centre.y *= invw;
-    half.y *= invw;
-    centre.x *= invw;
-    half.x *= invw;
-    centre.w = invw;
     t4Vector lo = centre - half;
     t4Vector hi = centre + half;
-    int loCode = 0;
-    if (lo.x < Unknown6B70.x) {
-        loCode = 2;
-    }
-    if (Unknown6B80.x < lo.x) {
-        loCode |= 1;
-    }
-    if (lo.y < Unknown6B70.y) {
-        loCode |= 8;
-    }
-    if (Unknown6B80.y < lo.y) {
-        loCode |= 4;
-    }
-    float z = lo.z;
-    if (lo.w < 0.0f) {
-        loCode ^= 0x2F;
-    } else {
-        if (Unknown6B70.z < z) {
-            loCode |= 0x20;
-        }
-        if (z < Unknown6B80.z) {
-            loCode |= 0x10;
-        }
-    }
-    int hiCode = 0;
-    if (hi.x < Unknown6B70.x) {
-        hiCode = 2;
-    }
-    if (Unknown6B80.x < hi.x) {
-        hiCode |= 1;
-    }
-    if (hi.y < Unknown6B70.y) {
-        hiCode |= 8;
-    }
-    if (Unknown6B80.y < hi.y) {
-        hiCode |= 4;
-    }
-    z = hi.z;
-    if (hi.w < 0.0f) {
-        hiCode ^= 0x2F;
-    } else {
-        if (Unknown6B70.z < z) {
-            hiCode |= 0x20;
-        }
-        if (z < Unknown6B80.z) {
-            hiCode |= 0x10;
-        }
-    }
-    if ((loCode & hiCode) != 0) {
+    if (DrawSprite_outCode(*this, lo) & DrawSprite_outCode(*this, hi)) {
         return;
     }
     unsigned long* start = VifPtr;
@@ -2157,8 +2141,209 @@ void cPS2GraphicsMan::RenderParticleEmitter(const tParticleEmitter& emitter)
 #endif
 
 INCLUDE_ASM("render/ps2graphicsman", RenderDynamicParticleEmitter__15cPS2GraphicsManPC15cDynamicEmitter);
+#ifdef SKIP_ASM
+extern char D_510[]; // VU1 micro address 0x510: the dynamic particle microprogram (absolute in retail)
+
+// The quadword after the emitter in each block RenderDynamicParticleEmitter sends: the block's sub-emitter count,
+// the particles per sub-emitter (as int and float) and the block's starting time. No PSP counterpart.
+struct tDynamicEmitterBlockHeader {
+    int Count;
+    int Step;
+    float StepF;
+    float Time;
+} __attribute__((aligned(16)));
+
+// Ring index i counted from start, wrapped to size. No PSP counterpart; retail needs it as a separate inline in
+// RenderDynamicParticleEmitter (written in place the two modulos are shared).
+static inline int RenderDynamicParticleEmitter_wrap(int i, int start, int size)
+{
+    return (i + start) % size;
+}
+
+// Sends a dynamic emitter's ring of sub-emitter positions and velocities to VU1 in blocks of 64 (oldest first,
+// each block followed by the next entry and padded to 64), each with the emitter and a block header, and queues
+// each block. Ported from DevvyDont's matching body.
+void cPS2GraphicsMan::RenderDynamicParticleEmitter(const cDynamicEmitter* emitter)
+{
+    if (cRenderToggles::m_DisableDynamicEmitters) {
+        return;
+    }
+    CurrentDrawState()->Unknown0[0] = (CurrentDrawState()->Unknown0[0] & ~0x3C0) | 0x100;
+    CurrentDrawState()->UnknownC &= 0xC0000000;
+    if (Unknown6B90 == 0) {
+        func_0037D968();
+    }
+    int numSubEmitters = emitter->m_numSubEmitters;
+    tDynamicEmitterBlockHeader header;
+    int done = 0;
+    header.Step = emitter->m_emitter.NumParticles / numSubEmitters;
+    header.StepF = (float)header.Step;
+    int numBlocks = numSubEmitters / 64 + 1;
+    for (int i = 0; i < numBlocks; i++) {
+        unsigned long* start = VifPtr;
+        unsigned long* q =
+            reinterpret_cast<unsigned long*>(D_004A4474->func_0038F460(reinterpret_cast<char*>(start), -1, 0));
+        q[0] = 0x1000009A;
+        q[1] = 0;
+        q[2] = 0;
+        q[3] = 0x6C98800000000000;
+        header.Time = header.StepF * (float)(i * 64) * emitter->m_emitter.TimeStep;
+        int count = emitter->m_numSubEmitters - done;
+        if (count >= 65) {
+            count = 64;
+        }
+        header.Count = count;
+        q += 4;
+        RenderParticleEmitter_copy(q, &emitter->m_emitter, 21);
+        RenderParticleEmitter_copy(q, &header, 1);
+        int oldest = emitter->m_subEmitterId + 1;
+        int ringSize = emitter->m_numSubEmitters;
+        int firstIndex = (done + oldest) % ringSize;
+        done += header.Count;
+        int over = firstIndex + header.Count - ringSize;
+        if (over < 0) {
+            over = 0;
+        }
+        int first = firstIndex + header.Count - firstIndex;
+        if (ringSize - firstIndex < first) {
+            first = ringSize - firstIndex;
+        }
+        int padding = 64 - first - over;
+        const t4Vector* lastPosition;
+        const t4Vector* lastVelocity;
+        if (done < ringSize) {
+            int lastIndex = RenderDynamicParticleEmitter_wrap(done, oldest, ringSize);
+            lastVelocity = &emitter->m_velocities[lastIndex];
+            lastPosition = &emitter->m_positions[lastIndex];
+        } else {
+            int lastIndex = RenderDynamicParticleEmitter_wrap(done - 1, oldest, ringSize);
+            lastVelocity = &emitter->m_velocities[lastIndex];
+            lastPosition = &emitter->m_positions[lastIndex];
+        }
+        RenderParticleEmitter_copy(q, &emitter->m_positions[firstIndex], first);
+        if (over > 0) {
+            RenderParticleEmitter_copy(q, emitter->m_positions, over);
+        }
+        RenderParticleEmitter_copy(q, lastPosition, 1);
+        q += padding * 2;
+        RenderParticleEmitter_copy(q, &emitter->m_velocities[firstIndex], first);
+        if (over > 0) {
+            RenderParticleEmitter_copy(q, emitter->m_velocities, over);
+        }
+        RenderParticleEmitter_copy(q, lastVelocity, 1);
+        q += padding * 2;
+        q[0] = (unsigned long)((reinterpret_cast<unsigned int>(D_510) >> 3) | 0x14000000) << 32; // VIF MSCAL
+        q[1] = 0x1100000000000000;
+        q += 2;
+        VifPtr = reinterpret_cast<unsigned long*>(D_004A4474->func_0038F668(reinterpret_cast<char*>(q), 4));
+        AddDMAToWorld(start, VifPtr, false);
+    }
+    CurrentDrawState()->clearUnknown0Bits6();
+    CurrentDrawState()->clearUnknownC();
+}
+#endif
 
 INCLUDE_ASM("render/ps2graphicsman", RenderDynamicParticleEmitter__15cPS2GraphicsManPC21cDynamicColourEmitter);
+#ifdef SKIP_ASM
+extern char D_A00[]; // VU1 micro addresses 0xA00 and 0xF10: the coloured and avalanche dynamic particle
+extern char D_F10[]; // microprograms (absolute in retail)
+
+// The coloured RenderDynamicParticleEmitter: blocks of 43 sub-emitters, each with positions and velocities as in
+// the plain one plus a GIF-unpacked block of their byte colours, run by the avalanche microprogram when
+// m_IsAvalanche is set. Ported from DevvyDont's matching body.
+void cPS2GraphicsMan::RenderDynamicParticleEmitter(const cDynamicColourEmitter* emitter)
+{
+    if (cRenderToggles::m_DisableDynamicEmitters) {
+        return;
+    }
+    CurrentDrawState()->Unknown0[0] = (CurrentDrawState()->Unknown0[0] & ~0x3C0) | 0x100;
+    CurrentDrawState()->UnknownC &= 0xC0000000;
+    if (Unknown6B90 == 0) {
+        func_0037D968();
+    }
+    int numSubEmitters = emitter->m_numSubEmitters;
+    tDynamicEmitterBlockHeader header;
+    int done = 0;
+    header.Step = emitter->m_emitter.NumParticles / numSubEmitters;
+    header.StepF = (float)header.Step;
+    int numBlocks = numSubEmitters / 43 + 1;
+    unsigned int program = reinterpret_cast<unsigned int>(emitter->m_IsAvalanche ? D_F10 : D_A00) >> 3;
+    for (int i = 0; i < numBlocks; i++) {
+        unsigned long* start = VifPtr;
+        unsigned long* q =
+            reinterpret_cast<unsigned long*>(D_004A4474->func_0038F460(reinterpret_cast<char*>(start), -1, 0));
+        q[0] = 0x1000007C;
+        q[1] = 0;
+        q[2] = 0;
+        q[3] = 0x6C6E800000000000;
+        header.Time = header.StepF * (float)(i * 43) * emitter->m_emitter.TimeStep;
+        int count = emitter->m_numSubEmitters - done;
+        if (count >= 44) {
+            count = 43;
+        }
+        header.Count = count;
+        q += 4;
+        RenderParticleEmitter_copy(q, &emitter->m_emitter, 21);
+        RenderParticleEmitter_copy(q, &header, 1);
+        int oldest = emitter->m_subEmitterId + 1;
+        int ringSize = emitter->m_numSubEmitters;
+        int firstIndex = (done + oldest) % ringSize;
+        done += header.Count;
+        int over = firstIndex + header.Count - ringSize;
+        if (over < 0) {
+            over = 0;
+        }
+        int first = firstIndex + header.Count - firstIndex;
+        if (ringSize - firstIndex < first) {
+            first = ringSize - firstIndex;
+        }
+        int padding = 43 - first - over;
+        const t4Vector* lastPosition;
+        const t4Vector* lastVelocity;
+        const tUnknownByteColour* lastColour;
+        if (done < ringSize) {
+            int lastIndex = RenderDynamicParticleEmitter_wrap(done, oldest, ringSize);
+            lastPosition = &emitter->m_positions[lastIndex];
+            lastVelocity = &emitter->m_velocities[lastIndex];
+            lastColour = &emitter->m_colours[lastIndex];
+        } else {
+            int lastIndex = RenderDynamicParticleEmitter_wrap(done - 1, oldest, ringSize);
+            lastPosition = &emitter->m_positions[lastIndex];
+            lastVelocity = &emitter->m_velocities[lastIndex];
+            lastColour = &emitter->m_colours[lastIndex];
+        }
+        RenderParticleEmitter_copy(q, &emitter->m_positions[firstIndex], first);
+        if (over > 0) {
+            RenderParticleEmitter_copy(q, emitter->m_positions, over);
+        }
+        RenderParticleEmitter_copy(q, lastPosition, 1);
+        q += padding * 2;
+        RenderParticleEmitter_copy(q, &emitter->m_velocities[firstIndex], first);
+        if (over > 0) {
+            RenderParticleEmitter_copy(q, emitter->m_velocities, over);
+        }
+        RenderParticleEmitter_copy(q, lastVelocity, 1);
+        q += padding * 2;
+        q[0] = 0;
+        q[1] = static_cast<unsigned long>(0x6E2CC06E) << 32;
+        q += 2;
+        tUnknownByteColour colours[44];
+        MEM_copy(colours, &emitter->m_colours[firstIndex], first * 4);
+        if (over > 0) {
+            MEM_copy(&colours[first], emitter->m_colours, over * 4);
+        }
+        colours[first + over] = *lastColour;
+        RenderParticleEmitter_copy(q, colours, 11);
+        q[0] = (unsigned long)(program | 0x14000000) << 32; // VIF MSCAL
+        q[1] = 0x1100000000000000;
+        q += 2;
+        VifPtr = reinterpret_cast<unsigned long*>(D_004A4474->func_0038F668(reinterpret_cast<char*>(q), 4));
+        AddDMAToWorld(start, VifPtr, false);
+    }
+    CurrentDrawState()->clearUnknown0Bits6();
+    CurrentDrawState()->clearUnknownC();
+}
+#endif
 
 INCLUDE_ASM("render/ps2graphicsman", RenderSnowBoxFlakes__15cPS2GraphicsManRC12tSnowBoxData);
 #ifdef SKIP_ASM
