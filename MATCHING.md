@@ -12796,8 +12796,8 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cAI::purgeAnims` | Matching | 99.91% | 128 |
 | `cAI::initComputerActors` | Matching | 99.90% | 392 |
 | `cAI::update` | Matching | 99.75% | 1648 |
+| `cAI::initMissionRiders` | Matching | 99.70% | 544 |
 | `cAI::render` | Matching | 99.69% | 1304 |
-| `cAI::initMissionRiders` | Matching | 99.62% | 544 |
 | `cAI::applyPlayerRulesCustom(cPlayer *, int)` | Matching | 99.21% | 512 |
 | `cAI::readFromReplayFrame(cReplayFramePtr *)` | Matching | 98.94% | 376 |
 | `cAI::writeToReplayFrame(cReplayFramePtr *)` | Matching | 98.84% | 344 |
@@ -12930,13 +12930,13 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cComputer::setupCrouch(tCruiseCmd &)` | Matching | 99.95% | 152 |
 | `cComputer::setupRecklessCrouch(tCruiseCmd &)` | Matching | 99.94% | 144 |
 | `cComputer::getRival` | Matching | 99.94% | 64 |
+| `cComputer::~cComputer(void)` | Matching | 99.83% | 6080 |
 | `cComputer::setIndividualRiderDifficulty(int, eBEDifficultyLevel)` | Matching | 99.70% | 608 |
 | `cComputer::cComputer(int, bool)` | Matching | 99.65% | 520 |
 | `cComputer::scorePath(cAIPath *)` | Matching | 99.62% | 1120 |
 | `cComputer::getSpinCmd(tSpinCmd &)` | Matching | 99.51% | 832 |
 | `cComputer::getPrewindCmd(tPrewindCmd &)` | Matching | 99.48% | 776 |
 | `cComputer::chooseRandomUberGrab(float)` | Matching | 99.23% | 520 |
-| `cComputer::~cComputer(void)` | Matching | 99.18% | 6080 |
 | `cComputer::getNaturalAirCmd(tNaturalAirCmd &)` | Matching | 99.11% | 448 |
 | `cComputer::chooseRandomGrab(float)` | Matching | 98.75% | 320 |
 | `cComputer::getControlCmd(tControlCmd &)` | Matching | 98.68% | 304 |
@@ -13215,8 +13215,8 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cGroundMotion::getDigForce(tSurfData const *, float, float, float)` | Matching | 99.97% | 400 |
 | `cGroundMotion::loseFocus(eMotionState)` | Matching | 99.93% | 120 |
 | `cGroundMotion::gainFocus(eMotionState)` | Matching | 99.92% | 208 |
+| `cGroundMotion::cGroundMotion(int)` | Matching | 99.88% | 344 |
 | `cGroundMotion::getBoostForce(tSurfData const *)` | Matching | 99.50% | 936 |
-| `cGroundMotion::cGroundMotion(int)` | Matching | 99.48% | 344 |
 | `cGroundMotion::getSlipForce(tSurfData const *, float, float)` | Matching | 99.46% | 824 |
 | `cGroundMotion::step` | Partial | 97.18% | 6496 |
 | `cGroundMotion::writeToReplayFrame(cReplayFramePtr *)` | Matching | 92.86% | 56 |
@@ -13297,9 +13297,9 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cPlayer::vibrationBump(float)` | Matching | 100.00% | 16 |
 | `cPlayer::vibrationRumble(float)` | Matching | 100.00% | 8 |
 | `cPlayer::vibrationUpdate` | Matching | 99.98% | 176 |
+| `cPlayer::cPlayer(int)` | Matching | 99.92% | 584 |
 | `cPlayer::getControlCmd(tControlCmd &)` | Matching | 99.87% | 3272 |
-| `cPlayer::cPlayer(int)` | Matching | 99.62% | 584 |
-| `cPlayer::~cPlayer(void)` | Partial | 98.95% | 6200 |
+| `cPlayer::~cPlayer(void)` | Partial | 99.59% | 6200 |
 | `cPlayer::getGrabHeld` | Matching | 98.84% | 344 |
 | `func_00125B18(float*, cPadDevice*, bool)` | Matching | 98.76% | 344 |
 | `cPlayer::vibrationReset` | Matching | 75.00% | 16 |
@@ -13562,7 +13562,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cRiderHandler::writeToReplayFrame(cReplayFramePtr *)` | Matching | 99.45% | 728 |
 | `cRiderHandler::_getMotionStateName(void) const` | Matching | 99.17% | 48 |
 | `cRiderHandler::_getControlStateName(void) const` | Matching | 99.17% | 48 |
-| `cRiderHandler::cRiderHandler(int)` | Partial | 97.89% | 5600 |
+| `cRiderHandler::cRiderHandler(int)` | Partial | 98.47% | 5600 |
 | `cRiderHandler::updateRiderFX(bool)` | Matching | 97.70% | 176 |
 | `cRiderHandler::renderRiderFX` | Matching | 97.60% | 168 |
 
@@ -16344,8 +16344,8 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cRealFE::update` | Matching | 99.87% | 864 |
 | `cRealFE::render` | Matching | 99.65% | 1432 |
 | `cRealFE::loadStartState` | Matching | 98.73% | 480 |
+| `cRealFE::load` | Partial | 98.34% | 616 |
 | `cRealFE::gainFocus` | Matching | 98.30% | 256 |
-| `cRealFE::load` | Partial | 98.27% | 616 |
 | `tUnknownFEUISound::playSound(int)` | Matching | 98.04% | 224 |
 | `cRealFE::func_001A2B00` | Matching | 97.42% | 192 |
 | `cRealFE::purge` | Matching | 96.60% | 120 |
@@ -20128,7 +20128,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `cHandplantMotion::cHandplantMotion(int)` | Matching | 99.45% | 328 |
+| `cHandplantMotion::cHandplantMotion(int)` | Matching | 99.88% | 328 |
 | `cHandplantMotion::~cHandplantMotion(void)` | Matching | 0.00% | 352 |
 
 ### `inline/instancenode_3608E8`
@@ -22252,7 +22252,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `cWipeoutControl::cWipeoutControl(int)` | Matching | 99.45% | 328 |
+| `cWipeoutControl::cWipeoutControl(int)` | Matching | 99.88% | 328 |
 | `cWipeoutControl::~cWipeoutControl(void)` | Matching | 0.00% | 352 |
 
 ### `inline/worldinttypes_340A10`
@@ -23132,7 +23132,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cGame::exit(bool)` | Matching | 99.52% | 208 |
 | `cGame::readFromReplayFrame(cReplayFramePtr *)` | Matching | 99.45% | 880 |
 | `cGame::updateState` | Matching | 99.37% | 784 |
-| `cGame::load` | Matching | 99.28% | 2792 |
+| `cGame::load` | Matching | 99.29% | 2792 |
 | `cGame::writeToReplayFrame(cReplayFramePtr *)` | Matching | 98.98% | 392 |
 | `cGameViewMan::cGameViewMan(unsigned int)` | Matching | 98.87% | 408 |
 | `cGame::sectionUnloading(unsigned int)` | Matching | 98.00% | 208 |
@@ -23384,12 +23384,12 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cInitLoadScreen::update` | Matching | 99.68% | 200 |
 | `cPreStartScreen::update` | Matching | 99.62% | 320 |
 | `cGameLoadScreen::loadTexture(int)` | Matching | 99.53% | 536 |
+| `cGameLoadScreen::load` | Matching | 99.53% | 552 |
+| `cFELoadScreen::load` | Matching | 99.51% | 520 |
 | `cLoadIndicator::render` | Matching | 99.46% | 872 |
-| `cGameLoadScreen::load` | Matching | 99.46% | 552 |
-| `cFELoadScreen::load` | Matching | 99.43% | 520 |
 | `cFadeScreen::drawFade` | Matching | 99.21% | 544 |
 | `cFELoadScreen::loadTexture(int)` | Matching | 99.04% | 648 |
-| `cStartScreen::load` | Matching | 98.23% | 368 |
+| `cStartScreen::load` | Matching | 98.34% | 368 |
 | `cStartScreen::render` | Matching | 96.57% | 120 |
 | `cGameLoadScreen::render` | Matching | 96.57% | 120 |
 | `cFELoadScreen::render` | Matching | 96.57% | 120 |
@@ -27927,9 +27927,9 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cBankManager::ASYNCSYS_OnAsyncMainMemSize(int)` | Matching | 100.00% | 40 |
 | `cBankInstance::OnEndAsyncLoad(int, eAsyncSysEndState, char *, void *, int)` | Matching | 99.97% | 136 |
 | `cBankInstance::OnBeginAsyncLoad` | Matching | 99.96% | 96 |
-| `cBankManager::~cBankManager(void)` | Matching | 99.56% | 328 |
+| `cBankManager::~cBankManager(void)` | Matching | 99.68% | 328 |
 | `cBankInstance::SyncLoad(char *, int)` | Matching | 99.22% | 520 |
-| `cBankManager::cBankManager(int, int, eSOUNDDEF_MODE)` | Matching | 98.42% | 344 |
+| `cBankManager::cBankManager(int, int, eSOUNDDEF_MODE)` | Matching | 98.53% | 344 |
 | `cBankInstance::AllocMem(int, int, int)` | Matching | 97.98% | 200 |
 | `cBankManager::BANK_SyncLoad(int, char *, int)` | Matching | 97.22% | 144 |
 | `cBankInstance::DeallocMem` | Matching | 96.63% | 120 |
@@ -27968,8 +27968,8 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cBankMonitor::BANKMONITOR_StopBank(int, float)` | Matching | 100.00% | 224 |
 | `cBankMonitor::BANKMONITOR_Active` | Matching | 100.00% | 120 |
 | `cBankMonitor::BANKMONITOR_Used` | Matching | 100.00% | 104 |
-| `cBankMonitor::cBankMonitor(int, eSOUNDDEF_MODE)` | Matching | 99.68% | 312 |
-| `cBankMonitor::~cBankMonitor(void)` | Matching | 99.65% | 288 |
+| `cBankMonitor::cBankMonitor(int, eSOUNDDEF_MODE)` | Matching | 99.81% | 312 |
+| `cBankMonitor::~cBankMonitor(void)` | Matching | 99.79% | 288 |
 | `cBankMonitorInstance::PosUpdate(int, int)` | Matching | 98.28% | 232 |
 | `cBankMonitorInstance::StopSound` | Matching | 97.50% | 160 |
 | `cBankMonitor::BANKMONITOR_GetHandle(int, eMonitorType)` | Matching | 97.50% | 160 |
@@ -27995,8 +27995,8 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cBankSys::Play2DCallback(cMonitorInstance *)` | Matching | 99.50% | 832 |
-| `cBankSys::cBankSys(int, int, eSOUNDDEF_MODE)` | Matching | 98.84% | 416 |
-| `cBankSys::~cBankSys(void)` | Matching | 98.71% | 376 |
+| `cBankSys::cBankSys(int, int, eSOUNDDEF_MODE)` | Matching | 98.93% | 416 |
+| `cBankSys::~cBankSys(void)` | Matching | 98.82% | 376 |
 
 ### `sound/controller`
 
@@ -28028,12 +28028,12 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cCrowdSys::func_002A7408(int)` | Matching | 100.00% | 48 |
 | `cCrowdSys::func_002A7438(int)` | Matching | 100.00% | 48 |
 | `cCrowdSys::func_002A7468` | Matching | 100.00% | 528 |
+| `cCrowdSys::cCrowdSys(int, int, int, eSOUNDDEF_MODE)` | Matching | 99.99% | 432 |
 | `tUnknownCrowdInstance::func_002A68B0(cBankMonitorInstance *, float)` | Matching | 99.98% | 240 |
 | `tUnknownCrowdInstance::func_002A6848` | Matching | 99.96% | 104 |
-| `cCrowdSys::cCrowdSys(int, int, int, eSOUNDDEF_MODE)` | Matching | 99.90% | 432 |
 | `tUnknownCrowdInstance::func_002A4E88` | Matching | 99.84% | 3664 |
 | `cCrowdSys::func_002A7040(FileParser &)` | Matching | 99.19% | 640 |
-| `cCrowdSys::~cCrowdSys(void)` | Matching | 99.03% | 456 |
+| `cCrowdSys::~cCrowdSys(void)` | Matching | 99.11% | 456 |
 | `cCrowdSys::func_002A6D78(char const *, char const *, int, int)` | Matching | 99.02% | 448 |
 | `tUnknownCrowdInstance::func_002A64A0(int)` | Matching | 98.99% | 424 |
 | `tUnknownCrowdInstance::func_002A6648(int)` | Matching | 98.99% | 424 |
@@ -28155,8 +28155,8 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `cMidiSys::cMidiSys(int, int, eSOUNDDEF_MODE)` | Matching | 99.79% | 408 |
-| `cMidiSys::~cMidiSys(void)` | Matching | 98.71% | 376 |
+| `cMidiSys::cMidiSys(int, int, eSOUNDDEF_MODE)` | Matching | 99.89% | 408 |
+| `cMidiSys::~cMidiSys(void)` | Matching | 98.82% | 376 |
 
 ### `sound/monitor`
 
@@ -28227,8 +28227,8 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cMusicSys::func_002B43D8` | Matching | 99.74% | 152 |
 | `tUnknownMusicStream::tUnknownMusicStream(char const *, char const *, cSongConfiguration *, cMonitor *, signed char, float *, int, int)` | Matching | 99.45% | 808 |
 | `cMusicSys::func_002B35A0(char const *, int, float *, int)` | Matching | 99.40% | 664 |
-| `cMusicSys::cMusicSys(int, int, int, eSOUNDDEF_MODE)` | Partial | 99.28% | 2776 |
-| `cMusicSys::~cMusicSys(void)` | Matching | 99.15% | 520 |
+| `cMusicSys::cMusicSys(int, int, int, eSOUNDDEF_MODE)` | Partial | 99.29% | 2776 |
+| `cMusicSys::~cMusicSys(void)` | Matching | 99.22% | 520 |
 | `tUnknownMusicStream::func_002B21E0(int)` | Matching | 99.12% | 520 |
 | `cMusicSys::func_002B44D8` | Matching | 98.85% | 104 |
 | `cMusicSys::func_002B41E8(int, int)` | Matching | 98.08% | 208 |
@@ -28339,10 +28339,10 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cSpeechInstance::func_002AFC88(int)` | Matching | 99.97% | 136 |
 | `cSpeechInstance::~cSpeechInstance(void)` | Matching | 99.96% | 336 |
 | `cSpeechInstance::func_002B0290` | Matching | 99.92% | 144 |
-| `cSpeechSys::cSpeechSys(int, int, int, eSOUNDDEF_MODE)` | Matching | 99.78% | 752 |
+| `cSpeechSys::cSpeechSys(int, int, int, eSOUNDDEF_MODE)` | Matching | 99.84% | 752 |
 | `cSpeechSys::func_002B1268(cMonitorInstance *)` | Matching | 99.70% | 224 |
 | `cSpeechSys::func_002B1348(cMonitorInstance *)` | Matching | 99.70% | 224 |
-| `cSpeechSys::~cSpeechSys(void)` | Matching | 99.59% | 400 |
+| `cSpeechSys::~cSpeechSys(void)` | Matching | 99.69% | 400 |
 | `cSpeechInstance::func_002AFD40(int, char *, int, int)` | Matching | 99.48% | 840 |
 | `cSpeechInstance::func_002B0088(int, int, int)` | Matching | 99.45% | 520 |
 | `cSpeechInstance::func_002B04D8(int)` | Partial | 99.12% | 744 |
@@ -28766,8 +28766,8 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cStreamSys::STREAM_SetVolControl(int, float *)` | Matching | 100.00% | 32 |
 | `cStreamSys::STREAM_GetHandle(int)` | Matching | 100.00% | 40 |
 | `cStreamInstance::cStreamInstance(cSndPlayOpts *, char *, int, int, int)` | Matching | 99.15% | 472 |
-| `cStreamSys::cStreamSys(int, int, int, eSOUNDDEF_MODE)` | Matching | 98.73% | 440 |
-| `cStreamSys::~cStreamSys(void)` | Matching | 98.68% | 424 |
+| `cStreamSys::cStreamSys(int, int, int, eSOUNDDEF_MODE)` | Matching | 98.82% | 440 |
+| `cStreamSys::~cStreamSys(void)` | Matching | 98.77% | 424 |
 | `cStreamSys::STREAM_CreateInstance(int, int, char *, int, int, int)` | Matching | 97.50% | 160 |
 | `cStreamInstance::~cStreamInstance(void)` | Matching | 97.06% | 136 |
 | `cStreamSys::STREAM_CreateInstance(int, int, int)` | Matching | 96.88% | 128 |

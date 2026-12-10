@@ -68,9 +68,9 @@ cPlayer::~cPlayer()
 }
 #endif
 
-INCLUDE_RODATA("ai/player", D_00458360);
+INCLUDE_RODATA("ai/player", _vt$7cPlayer$13cScriptObject);
 
-INCLUDE_RODATA("ai/player", D_004583A8);
+INCLUDE_RODATA("ai/player", _vt$7cPlayer$6cRider);
 
 INCLUDE_ASM("ai/player", getGrabHeld__7cPlayer);
 #ifdef SKIP_ASM
