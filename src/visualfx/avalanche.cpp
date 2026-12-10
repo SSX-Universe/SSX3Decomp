@@ -412,7 +412,8 @@ void tAvalancheNode::calculate(tAvalanche* avalanche)
             rotation = axis;
             rotation.w = angle;
 
-            cWorldSphere sphere(position, radius, false);
+            const t4Vector& at = position;
+            cWorldSphere sphere(at, radius, false);
             int hits = nash->staticObjectIntersect(sphere, info, true);
             if (hits > 0 && info.Inst) {
                 if (avalanche->m_numCollisions < 32 && cInstanceNode::hasAnimationChannels(info.Inst)) {
