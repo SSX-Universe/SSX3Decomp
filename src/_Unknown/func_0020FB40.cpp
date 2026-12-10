@@ -106,9 +106,9 @@ void tUnknownHUDRiderPart::func_0020FB40(cRider* rider, int right)
         verts[i].A = 0x80;
         verts[i].Uv.z = 1.0f;
     }
-    float x = Unknown20;
+    float x = Unknown20.X;
     if (right == 0) {
-        x += Unknown28;
+        x += Unknown20.W;
     }
     cGraphicsMan::TheGraphicsMan->PushView();
     cGraphicsMan::TheGraphicsMan->PushDrawState();
@@ -121,8 +121,8 @@ void tUnknownHUDRiderPart::func_0020FB40(cRider* rider, int right)
 
     // The line.
     cTextureElement* lineTexture = D_004C8C58[0].Unknown0C;
-    float top = Unknown24;
-    float bottom = top + Unknown2C;
+    float top = Unknown20.Y;
+    float bottom = top + Unknown20.H;
     float windowStart = myDistance - 5000.0f;
     float windowEnd = windowStart + 10000.0f;
     t4Vector corner;

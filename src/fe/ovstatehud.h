@@ -9,8 +9,8 @@
 #include "argb.h"
 #include "fe/textpictline.h"
 #include "ui/uiengine.h"
+#include "util/menu.h"
 
-struct tRect;
 class cRider;
 class cTextureElement;
 class cFont;
@@ -37,19 +37,14 @@ struct tUnknownHUDRiderPart {
     void func_0020FB40(cRider* rider, int right);
 
     // Laid out by func_0020EC18. The bar runs from Unknown18 (the viewer's end of the window) up to Unknown14.
-    /* 0x00 */ float Unknown00; // the percentage text's centre
-    /* 0x04 */ float Unknown04;
+    /* 0x00 */ t2Vector Unknown00; // the percentage text's centre (func_0020EC18 stores it as one t2Vector)
     /* 0x08 */ float Unknown08; // the y of the arrows for riders ahead of the window
     /* 0x0C */ float Unknown0C; // the y of the arrows for riders behind it
     /* 0x10 */ float Unknown10; // the bar's centre x
     /* 0x14 */ float Unknown14; // the bar's far end (the top)
     /* 0x18 */ float Unknown18; // the bar's near end (the bottom)
     /* 0x1C */ float Unknown1C; // pixels per unit of course distance (func_0020EDA0)
-    // The split-screen panel's rect (x, y, width, height).
-    /* 0x20 */ float Unknown20;
-    /* 0x24 */ float Unknown24;
-    /* 0x28 */ float Unknown28;
-    /* 0x2C */ float Unknown2C;
+    /* 0x20 */ tRect Unknown20; // the split-screen panel's rect (func_0020EC18 copies the area into it)
     /* 0x30 */ float Unknown30; // pixels per unit of course distance (func_0020FB40)
     /* 0x34 */ int Unknown34; // the AI index the trackers last drew for
     // 0x38: vtable pointer

@@ -144,7 +144,7 @@ void tUnknownHUDRiderPart::func_0020EDA0(cRider* rider)
     D_004A2764->ShadowColor = shadowColour;
     D_004A2764->ShadowOffset = shadowOffset;
     cGraphicsMan::TheGraphicsMan->CurrentDrawState()->setDrawLayer(10);
-    D_004A2764->centertext(Unknown00, Unknown04, text);
+    D_004A2764->centertext(Unknown00.x, Unknown00.y, text);
     D_004A2764->setScale(1.0f, 1.0f);
 
     // Arrows for the riders outside the window: at the top for those ahead, at the bottom (flipped) for those
