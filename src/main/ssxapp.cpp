@@ -44,9 +44,6 @@
 #include "dirtysock.h"
 #include "online/usbkeyboard.h"
 
-// Polls the USB keyboard (unnamed; D_004A33F0 is declared in online/usbkeyboard.h).
-void func_002668E8(void* object);
-
 // Set when the command line turns the HUD off.
 
 // The 2D renderer object (one byte; created here, its class isn't named yet).
@@ -467,7 +464,7 @@ bool cSSXApp::preUpdate()
             cCommSystem::mCommSystem->update();
         }
         if (D_004A33F0) {
-            func_002668E8(D_004A33F0);
+            D_004A33F0->func_002668E8();
         }
         for (int i = 0; i < 2; i++) {
             InputPads[i]->update(PadCache->numButtons(i), PadCache->buttonValues(i));
