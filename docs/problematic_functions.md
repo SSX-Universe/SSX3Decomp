@@ -796,13 +796,6 @@ do-while, a `none = -1` local before the pointer) gets the -1 first but swaps v0
 count-down counter (99.06%); every walking-pointer form (comma for-init, `while (--i >= 0)`) keeps retail's registers
 and loads the -1 after the pointer (99.56%). The three loads land in fixed slots; which register the second and third
 get follows their order.
-## visualfx/boardwakefx: `render__12cBoardWakeFX` (97.8%)
-
-Same instructions and order apart from the two copies of the line count. Retail keeps `mNumWakeLines` in two registers
-(a5 for the clamped draw count, a6 for the copy that feeds the newest-line index and the float conversion); ours
-propagates the copy and uses one register for both, so the `addu` for the index and the `mtc1` read a5 instead of a6.
-Tried: either variable first, one local or two, a second read of the member, computing the overflow before or after the
-index, and `over = n + 2; over -= max` (matches retail's `(n + 2) - max` scheduling but not the registers).
 ## visualfx/lensfx: `__10cLensFxMan` (89.6%)
 
 The halo and sun-halo constructor loops, the callback registration and the flags match. The difference is the loop

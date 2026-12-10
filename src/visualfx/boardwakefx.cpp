@@ -219,17 +219,17 @@ void cBoardWakeFX::render()
     cGraphicsMan::TheGraphicsMan->SetAlphaSort(2, 0);
     cGraphicsMan::TheGraphicsMan->SetDrawLayer(7);
     cGraphicsMan::TheGraphicsMan->SetBlendMode(5);
+    float taperStart = 1.25f;
     int drawLines = mNumWakeLines;
     int numLines = drawLines;
-    int newest = (mCurrentWakeLine + numLines - 1) % mWakeMaxNumLines;
     int over = drawLines + 2;
     over -= mWakeMaxNumLines;
     // The PS2 never draws more than two fewer lines than the strips hold.
     if (over > 0) {
         drawLines -= over;
     }
+    int newest = (mCurrentWakeLine + numLines - 1) % mWakeMaxNumLines;
     float fade = (mWakeLife - mWakeLines[newest].mAge) / mWakeLife;
-    float taperStart = 1.25f;
     float taper = 1.0f;
     if (fade <= 0.8f) {
         taper = fade * taperStart;
