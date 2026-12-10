@@ -1553,3 +1553,4 @@ written (user-reviewed 2026-12-10); the real current-buffer variable is unconfir
   right after cRandom::init and spills them (frame 0x120, ours 0xF0), and interleaves the stores differently.
 - Tried: the VU tables before the irradiance statics (58.28%); bitfields for the gp colour (59.54%, a reload).
 | _UnknownLib/func_003B0948 | `__23PS2_SONY_CODEC_INTERNAL` | 56.50% | equivalent | Retail keeps the poison (3) stores and links each list head to itself twice; our compiler deletes the dead stores. volatile links give the right size but a different order (50%), so they were not kept. |
+| _UnknownLib/func_003CFC30 | `func_003CFC30` | 77.89% | equivalent | EA path library event item runner. First pass: ours is 276 bytes longer because retail shares the tails of the comparison switches and the done-flag stores more than our build does. |
