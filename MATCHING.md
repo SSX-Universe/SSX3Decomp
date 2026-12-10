@@ -11,12 +11,12 @@ Snapshot as of 2026-12-10.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 13,381 | 95.16% |
+| Matching | 13,383 | 95.18% |
 | Partial | 332 | 2.36% |
-| Not started | 348 | 2.47% |
+| Not started | 346 | 2.46% |
 | **Total** | **14,061** | |
 
-Code matched: 2,421,684 of 3,135,468 bytes (77.24%).
+Code matched: 2,425,972 of 3,135,468 bytes (77.37%).
 
 Not counted above: 1,045 functions (198,020 bytes) in asm segments with no source file. They are the Sony SDK libraries, the toolchain's libc and libgcc, and hand-written assembly, which stay asm (see the roadmap in AGENTS.md).
 
@@ -78,7 +78,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `be/beintmission` | 52 | 0 | 0 | 52 |
 | `sharedlogin/sharedlogin` | 51 | 1 | 0 | 52 |
 | `camera/trigger/triggeralgorithms` | 51 | 0 | 3 | 54 |
-| `fe/ovstatelodge` | 49 | 1 | 0 | 50 |
+| `fe/ovstatelodge` | 50 | 0 | 0 | 50 |
 | `inline/uithing_3A4900` | 50 | 0 | 0 | 50 |
 | `ai/computer` | 49 | 0 | 0 | 49 |
 | `camera/camera` | 45 | 4 | 0 | 49 |
@@ -822,6 +822,8 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_001F25E0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0020E9A0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0020ED20` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_0020EDA0` | 0 | 1 | 0 | 1 |
+| `_Unknown/func_0020FB40` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002105B0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002105D0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00210608` | 1 | 0 | 0 | 1 |
@@ -3144,11 +3146,19 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_0020EDA0`
 
-0 matching, 0 partial, 1 not started (1 total)
+0 matching, 1 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `tUnknownHUDRiderPart::func_0020EDA0(cRider *)` | Partial | 97.06% | 3488 |
 
 ### `_Unknown/func_0020FB40`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `tUnknownHUDRiderPart::func_0020FB40(cRider *, int)` | Matching | 99.80% | 2672 |
 
 ### `_Unknown/func_002105B0`
 
@@ -6780,7 +6790,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `tUnknownHUDRiderPart::func_0020EC18(tRect const &, tRect const &)` | Matching | 99.94% | 264 |
+| `tUnknownHUDRiderPart::func_0020EC18(tRect const &, tRect const &)` | Matching | 99.79% | 264 |
 | `tUnknownHUDRiderPart::tUnknownHUDRiderPart(void)` | Matching | 99.54% | 104 |
 | `tUnknownHUDRiderPart::~tUnknownHUDRiderPart(void)` | Matching | 99.28% | 72 |
 
@@ -16745,7 +16755,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/ovstatelodge`
 
-49 matching, 1 partial, 0 not started (50 total)
+50 matching, 0 partial, 0 not started (50 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -16779,7 +16789,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFEStateBuyAttrib::onWidgetCreate(cUIThing *)` | Matching | 98.96% | 192 |
 | `cFEStateCareerStats::func_001F60E0` | Matching | 98.90% | 944 |
 | `cFEStateBuyAttrib::onWidgetEvent(cUIThing *, unsigned int)` | Matching | 98.74% | 416 |
-| `cFEStateCareerStats::setupRidersBest` | Partial | 98.50% | 1616 |
+| `cFEStateCareerStats::setupRidersBest` | Matching | 98.50% | 1616 |
 | `cFEStateBuyAttrib::updateLevels` | Matching | 98.29% | 280 |
 | `cFEStateCareerStats::func_001F5A38` | Matching | 98.10% | 368 |
 | `cFEStateBuyAttrib::onCreateScreen` | Matching | 98.04% | 224 |
