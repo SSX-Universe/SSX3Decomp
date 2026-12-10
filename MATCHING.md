@@ -12,8 +12,8 @@ Snapshot as of 2026-12-10.
 | | Count | % of total |
 |---|---|---|
 | Matching | 13,680 | 97.28% |
-| Partial | 235 | 1.67% |
-| Not started | 147 | 1.05% |
+| Partial | 236 | 1.68% |
+| Not started | 146 | 1.04% |
 | **Total** | **14,062** | |
 
 Code matched: 2,666,892 of 3,135,828 bytes (85.05%).
@@ -771,6 +771,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_0016BE90` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0016BEC0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0016E560` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_0016F068` | 0 | 1 | 0 | 1 |
 | `_Unknown/func_0016FBB8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00177610` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00177650` | 1 | 0 | 0 | 1 |
@@ -2831,7 +2832,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_0016F068`
 
-0 matching, 0 partial, 1 not started (1 total)
+0 matching, 1 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cCTBoundObjBox::limitPoint(t4Vector &)` | Partial | 97.52% | 2896 |
 
 ### `_Unknown/func_0016FBB8`
 

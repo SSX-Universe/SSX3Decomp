@@ -2,7 +2,7 @@
 #include "camera/trigger/cameratriggeractions.h"
 #include "eamath.h"
 
-INCLUDE_ASM("_Unknown/func_0016F068", boundBox__14cCTBoundObjBox);
+INCLUDE_ASM("_Unknown/func_0016F068", limitPoint__14cCTBoundObjBoxR8t4Vector);
 #ifdef SKIP_ASM
 // 96.62% (same behaviour): see docs/problematic_functions.md.
 // Moves a point outside the box to the nearest point of the box (PSP cCTBoundObjBox::limitPoint): takes it into
