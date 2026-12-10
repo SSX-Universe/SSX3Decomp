@@ -42,6 +42,15 @@ struct tUnknownVu0State {
     char Unknown000[0x210];
 };
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+// Recreates the VU0 MAC flags from flags, keeping vf1 and vf2 (a C unit; unnamed).
+void func_0031A268(int flags);
+#ifdef __cplusplus
+}
+#endif
+
 // Interrupt handler (still asm): saves the FPU registers and calls the function passed as its argument.
 int func_0031A490(int cause, void* arg, void* addr);
 
