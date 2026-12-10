@@ -92,12 +92,11 @@ extern unsigned short gpUINumChars[];
 extern t2Vector D_004A5A60;
 void usprintf(unsigned short* dest, const char* format, ...);
 
-// 94.44%: see docs/problematic_functions.md.
 // Draws the text at its position plus the parent's offset, one line at a time. Lines that don't fit are cut
 // short with "..." when the ellipses flag is set.
 void cUIText::render2D(float x, float y)
 {
-    if (!mpString || !mAttr.mCached) {
+    if (!mpString || !isCached()) {
         updateLocale();
     }
     cUILocaleInterface* locale = getScreen()->getEngine()->getLocaleInterface();
@@ -124,9 +123,9 @@ void cUIText::render2D(float x, float y)
     }
     t2Vector scale(mScale.x, mScale.y);
     font->setScale(scale);
-    if (static_cast<bool>(mAttr.mStatic) && getUseStaticColour()) {
+    if (isStatic() && getUseStaticColour()) {
         font->Color = mStaticColour;
-    } else if (!static_cast<bool>(mAttr.mEnabled) && getUseDisabledColour()) {
+    } else if (!isEnabled() && getUseDisabledColour()) {
         font->Color = mDisabledColour;
     } else {
         font->Color = mColour;
@@ -144,11 +143,8 @@ void cUIText::render2D(float x, float y)
     position.z = 0.0f;
     position.x = mPosition.x + x;
     position.y = mPosition.y + y;
-    if (mNumLines <= 0) {
-        return;
-    }
     int line = 0;
-    do {
+    if (mNumLines > 0) do {
         unsigned short* string = line ? mpLineOffset[line] : mpString;
         if (locale && ((*reinterpret_cast<int*>(locale) >> 27) & 1)) {
             string = gpUINumChars;
@@ -158,10 +154,10 @@ void cUIText::render2D(float x, float y)
             usprintf(buffer, "%s...", string);
             tRect bounds;
             font->textExtent(scale.x, scale.y, buffer, &bounds, false);
-            t3Vector size(bounds.W, mScale.y * (font->MaxCharHeight * font->Scale.y), 0.0f);
+            t3Vector size(bounds.W, mScale.y * font->getMaxCharHeight(), 0.0f);
             t3Vector textPosition = position;
             applyPivot(&textPosition, size);
-            position.y += scale.y * (font->MaxCharHeight * font->Scale.y) + 3.0f;
+            position.y += font->getMaxCharHeight() * scale.y + 3.0f;
             font->text(textPosition.x, textPosition.y, buffer);
             if (buffer) {
                 delete[] buffer;
@@ -171,10 +167,10 @@ void cUIText::render2D(float x, float y)
         tRect bounds;
         font->textExtent(scale.x, scale.y, string, &bounds, false);
         line++;
-        t3Vector size(bounds.W, mScale.y * (font->MaxCharHeight * font->Scale.y), 0.0f);
+        t3Vector size(bounds.W, mScale.y * font->getMaxCharHeight(), 0.0f);
         t3Vector textPosition = position;
         applyPivot(&textPosition, size);
-        position.y += scale.y * (font->MaxCharHeight * font->Scale.y) + 3.0f;
+        position.y += font->getMaxCharHeight() * scale.y + 3.0f;
         font->text(textPosition.x, textPosition.y, string);
     } while (line < mNumLines);
 }
