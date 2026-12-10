@@ -15,6 +15,7 @@
 #include "ui/uitext.h"
 #include "util/bxustr.h"
 #include "be/beintplayer.h"
+#include "be/beintreward.h"
 #include "main/gamemodeman.h"
 #include "sound/audiointerface.h"
 #include "sound/ssxaudio.h"
@@ -763,6 +764,146 @@ INCLUDE_RODATA("fe/ovstatenewrecord", D_00470080);
 INCLUDE_RODATA("fe/ovstatenewrecord", D_00470098);
 
 INCLUDE_ASM("fe/ovstatenewrecord", onGainTransition__21cUnknownOVState4725C8b);
+#ifdef SKIP_ASM
+// Fills the rival challenge texts on the first transition: the player's name, the title and challenge line, and
+// the objectives and target for the event (4 and 5 the rival races, 6-8 the timed peaks, 9-11 the scored peaks).
+bool cUnknownOVState4725C8::onGainTransition(bool gained)
+{
+    unsigned short out[304];
+    unsigned short format[0x18];
+    unsigned short title[0x18];
+    unsigned short name[0x20];
+    unsigned short line[400];
+    unsigned short number[0x20];
+    unsigned short text[304];
+    if (gained) {
+        cBENewPlayerInterface* player =
+            static_cast<cBENewPlayerInterface*>(cBE::getBE()->getInterface(kInt_Newplayer));
+        cBENewRaceInterface* race = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
+        cBECharacterInterface* character =
+            static_cast<cBECharacterInterface*>(cBE::getBE()->getInterface(kInt_Character));
+        cBERewardInterface* reward = static_cast<cBERewardInterface*>(cBE::getBE()->getInterface(kInt_Reward));
+        cGameModeMan* gameMode = SSXApp->getGameManager();
+        int event = race->getGameEvent();
+        cUIText* thing = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("name")));
+        thing->setAsciiString(character->getShortName(player->getHumanRider(false)));
+        thing = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("title2")));
+        switch (event) {
+        case kGAMEEVENT_RIVALTIME:
+            strcpy(title, race->getLocationName());
+            strcpy(format, "%s - %s");
+            sprintf(out, format, title, SSXApp->getFELocale()->getStringByHash(GetHashValue32("kT_cmnRaceCaps")));
+            thing->setUnicodeString(out);
+            break;
+        case kGAMEEVENT_RIVALPOINTS:
+            strcpy(title, race->getLocationName());
+            strcpy(format, "%s - Jam");
+            sprintf(out, format, title);
+            thing->setUnicodeString(out);
+            break;
+        case kGAMEEVENT_TIME_PEAK1:
+        case kGAMEEVENT_TIME_PEAK2:
+        case kGAMEEVENT_TIME_PEAK3:
+        case kGAMEEVENT_POINTS_PEAK1:
+        case kGAMEEVENT_POINTS_PEAK2:
+        case kGAMEEVENT_POINTS_PEAK3:
+            thing->setUnicodeString(func_001FD190(event));
+            break;
+        }
+        cUIText* objective1 = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("obj1")));
+        cUIText* objective2 = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("obj2")));
+        thing = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("title1")));
+        thing->setUnicodeStringByID(GetHashValue32("kT_TITLERivalChallenge"));
+        strcpy(name, character->getShortNameByCharacter(race->getRival(), 0));
+        unsigned short* lineFormat;
+        if (event >= kGAMEEVENT_RIVALTIME && event <= kGAMEEVENT_RIVALPOINTS) {
+            lineFormat = SSXApp->getFELocale()->getStringByHash(GetHashValue32("kT_OVRCMNChallengeBy"));
+        } else if (event >= kGAMEEVENT_TIME_PEAK1 && event <= kGAMEEVENT_TIME_PEAK3) {
+            lineFormat = SSXApp->getFELocale()->getStringByHash(GetHashValue32("kT_HELPChalPeakRace"));
+        } else {
+            lineFormat = SSXApp->getFELocale()->getStringByHash(GetHashValue32("kT_HELPChalPeakJam"));
+        }
+        sprintf(line, lineFormat, name);
+        static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("name")))->setUnicodeStringWrap(line);
+        switch (event) {
+        case kGAMEEVENT_RIVALTIME:
+            objective1->setUnicodeStringByID(GetHashValue32("kT_HELPFirstToBottom"));
+            objective2->setUnicodeStringByID(GetHashValue32("kT_HELPBeatChallengePeakRace"));
+            if (race->getGamePath() == kGAMEPATH_SINGLEEVENT ||
+                (race->getLocationID() == kLOCATION_ABC1 &&
+                 !player->isEventLocked(0, static_cast<eBECharacters>(cBELibrary::getCharacterID(0)),
+                                        kGAMEEVENT_TIME_PEAK1)) ||
+                (race->getLocationID() == kLOCATION_DBC2 &&
+                 !player->isEventLocked(0, static_cast<eBECharacters>(cBELibrary::getCharacterID(0)),
+                                        kGAMEEVENT_TIME_PEAK2)) ||
+                (race->getLocationID() == kLOCATION_EBC3 &&
+                 !player->isEventLocked(0, static_cast<eBECharacters>(cBELibrary::getCharacterID(0)),
+                                        kGAMEEVENT_TIME_PEAK3))) {
+                hideObjSafe("obj2");
+                hideObjSafe("bullet2");
+            }
+            hideObjSafe("timescoretobeat");
+            break;
+        case kGAMEEVENT_RIVALPOINTS:
+            objective1->setUnicodeStringByID(GetHashValue32("kT_HELPGetToBottomPoints"));
+            objective2->setUnicodeStringByID(GetHashValue32("kT_HELPBeatChallPeakJam"));
+            if (race->getGamePath() == kGAMEPATH_SINGLEEVENT ||
+                (race->getLocationID() == kLOCATION_ABC1 &&
+                 !player->isEventLocked(0, static_cast<eBECharacters>(cBELibrary::getCharacterID(0)),
+                                        kGAMEEVENT_POINTS_PEAK1)) ||
+                (race->getLocationID() == kLOCATION_DBC2 &&
+                 !player->isEventLocked(0, static_cast<eBECharacters>(cBELibrary::getCharacterID(0)),
+                                        kGAMEEVENT_POINTS_PEAK2)) ||
+                (race->getLocationID() == kLOCATION_EBC3 &&
+                 !player->isEventLocked(0, static_cast<eBECharacters>(cBELibrary::getCharacterID(0)),
+                                        kGAMEEVENT_POINTS_PEAK3))) {
+                hideObjSafe("obj2");
+                hideObjSafe("bullet2");
+            }
+            hideObjSafe("timescoretobeat");
+            break;
+        case kGAMEEVENT_TIME_PEAK1:
+        case kGAMEEVENT_TIME_PEAK2:
+        case kGAMEEVENT_TIME_PEAK3: {
+            thing = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("timescoretobeat")));
+            int seconds = gameMode->getTimeLimitSec();
+            strcpy(number, func_0020A1A8(seconds));
+            unsigned short* label = SSXApp->getFELocale()->getStringByHash(GetHashValue32("kT_OVRCMNTimeToBeatColon"));
+            strcpy(title, "%s %s");
+            sprintf(text, title, label, number);
+            thing->setUnicodeStringWrap(text);
+            objective1->setUnicodeStringByID(GetHashValue32("kT_HELPRaceToBottom"));
+            if (event == kGAMEEVENT_TIME_PEAK3 || (event == kGAMEEVENT_TIME_PEAK2 && !reward->isPeakLocked(0, 2)) ||
+                (event == kGAMEEVENT_TIME_PEAK1 && !reward->isPeakLocked(0, 1))) {
+                objective2->setUnicodeStringByID(GetHashValue32("kT_HELPBeatPostedTime"));
+            } else {
+                objective2->setUnicodeStringByID(GetHashValue32("kT_HELPBeatPostedTimePass"));
+            }
+            break;
+        }
+        case kGAMEEVENT_POINTS_PEAK1:
+        case kGAMEEVENT_POINTS_PEAK2:
+        case kGAMEEVENT_POINTS_PEAK3: {
+            int target = gameMode->uiPointTarget;
+            unsigned short* label = SSXApp->getFELocale()->getStringByHash(GetHashValue32("kT_OVRCMNScoreToBeatColon"));
+            strcpy(title, "%s %d");
+            sprintf(number, title, label, target);
+            static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("timescoretobeat")))
+                ->setUnicodeStringWrap(number);
+            objective1->setUnicodeStringByID(GetHashValue32("kT_HELPMakeWayDnSlope"));
+            if (event == kGAMEEVENT_POINTS_PEAK3 || (event == kGAMEEVENT_POINTS_PEAK2 && !reward->isPeakLocked(0, 2)) ||
+                (event == kGAMEEVENT_POINTS_PEAK1 && !reward->isPeakLocked(0, 1))) {
+                objective2->setUnicodeStringByID(GetHashValue32("kT_HELPBeatPostedScore"));
+            } else {
+                objective2->setUnicodeStringByID(GetHashValue32("kT_HELPBeatPostedScorePass"));
+            }
+            break;
+        }
+        }
+    }
+    return false;
+}
+#endif
 
 INCLUDE_ASM("fe/ovstatenewrecord", onWidgetMenu__21cUnknownOVState4725C8P7cUIMenuUiUi);
 #ifdef SKIP_ASM
