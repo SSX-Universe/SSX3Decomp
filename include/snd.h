@@ -40,6 +40,12 @@ struct tUnknownStreamStatus {
     /* 0xC */ int Unknown0C;
 };
 
+// What SNDBANK_patchinfo fills in after the format (unnamed); only the sample count is used. Size 0x20.
+struct tUnknownPatchInfo {
+    int Samples;
+    int Unknown04[7];
+};
+
 // What func_003D11B8 fills in for the stream with the given ID (no known name).
 struct tUnknownStreamInfo {
     /* 0x00 */ char Unknown00[0x24];
@@ -241,6 +247,8 @@ int SNDpitchmult(int handle, int pitch); // returns the voice, 0 if the pitch is
 int SNDstop(int handle); // stops a bank sound; returns its voice, or negative if it isn't playing
 // Start a bank sound and a MIDI sequence with the given options; each returns a handle.
 int SNDBANK_play(int bank, int patch, SNDPLAYOPTS* opts);
+// Reads a bank patch's sample format and details (no known name for the last two).
+int SNDBANK_patchinfo(int bank, int patch, SNDSAMPLEFORMAT* format, void* buffer, tUnknownPatchInfo* info);
 int SNDMIDI_play(SNDPLAYOPTS* opts, int bank, int patch, int unknown);
 int SNDmastervol(int volume); // sets the master volume (0 to 127); returns 0
 
