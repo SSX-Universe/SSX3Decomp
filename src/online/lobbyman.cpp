@@ -11,6 +11,7 @@
 #include <stdlib.h>
 #include "be/be.h"
 #include "be/beintnetwork.h"
+#include "be/beintoption.h"
 #include "be/beintnewrace.h"
 #include "be/berules.h"
 #include "main/ssxapp.h"
@@ -30,6 +31,8 @@ extern int D_004A3180; // added to 4 for the CHAN field of a rank list request (
 extern float D_004A5154; // unnamed; set to 21 when a "lockChal" goes out
 extern float kLobbyTimeoutBroadband; // 60: the connection timeout on broadband (unnamed)
 extern float kLobbyTimeoutDefault; // 180: the timeout otherwise (unnamed)
+extern float kNetworkLatency; // 1/60: the race latency (unnamed)
+extern float kRaceConnectTimeout; // 60: the race connection timeout (unnamed)
 extern char D_004A2F18[]; // the language code sent as LANG
 extern char D_004A2F20[]; // the country code
 
@@ -42,7 +45,7 @@ inline void LobbyMan::postEvent(int type)
 
 INCLUDE_ASM("online/lobbyman", func_00259098__FPvii);
 #ifdef SKIP_ASM
-void func_002639E0(void* connMan, int address, int isHost, int controllerId, int cancelFlag); // starts the race connection
+void func_002639E0(void* connMan, int address, bool isHost, int controllerId, int cancelFlag); // starts the race connection
 
 // Starts the peer-to-peer race connection for the lobby's game: the opponent's address when hosting, else the host's;
 // gives the network interface the character and the two names, submits it and connects.
@@ -3164,7 +3167,42 @@ INCLUDE_ASM("online/lobbyman", _$_12cGameConnMan);
 cGameConnMan::~cGameConnMan() {}
 #endif
 
-INCLUDE_ASM("online/lobbyman", func_002639E0__FPviiii);
+INCLUDE_ASM("online/lobbyman", func_002639E0__FPvibii);
+#ifdef SKIP_ASM
+// Sets up a two-player online race and opens the peer-to-peer channel to the opponent: two humans, player 0 on the given
+// controller and player 1 on 0, the network options (network game, latency 1/60, port 3658, host flag), the channel to
+// the dotted address and the voice chat when it is on. Ends with the race timeout and state 1.
+void func_002639E0(void* object, int address, bool isHost, int controllerId, int cancelFlag)
+{
+    cGameConnMan* self = static_cast<cGameConnMan*>(object);
+    char host[256];
+    self->Unknown0C = cancelFlag;
+    cBENewPlayerInterface* player = static_cast<cBENewPlayerInterface*>(cBE::getBE()->getInterface(kInt_Newplayer));
+    cBENewRaceInterface* race = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
+    race->setNumberHumans(2);
+    race->submit();
+    player->setPlayerCtrlID(0, controllerId);
+    player->setPlayerCtrlID(1, 0);
+    player->submit();
+    cBENetworkInterface* network = static_cast<cBENetworkInterface*>(SSXApp->BE->getInterface(kInt_Network));
+    cBENetworkInterface::networkOpt.bIsNetworkGame = true;
+    cBENetworkInterface::networkOpt.fLatency = kNetworkLatency;
+    cBENetworkInterface::networkOpt.iPort = 3658;
+    cBENetworkInterface::networkOpt.bIsHost = isHost;
+    network->submit();
+    network->submit();
+    self->Unknown08 = isHost;
+    unsigned int ip = address;
+    sprintf(host, "%d.%d.%d.%d", ip >> 24, (ip >> 16) & 0xFF, (ip >> 8) & 0xFF, ip & 0xFF);
+    self->Unknown04 = cCommSystem::mCommSystem->openDSockChannel(host, cBENetworkInterface::networkOpt.iPort, isHost);
+    if (static_cast<cBEOptionInterface*>(cBE::getBE()->getInterface(kInt_Option))->getUseVOIP()) {
+        func_00266D58(D_004A33F4, ip);
+        func_00266E30(D_004A33F4);
+    }
+    self->Unknown10 = kRaceConnectTimeout;
+    self->Unknown0 = 1;
+}
+#endif
 
 INCLUDE_ASM("online/lobbyman", func_00263BA8__FPvi);
 #ifdef SKIP_ASM
@@ -3173,8 +3211,8 @@ INCLUDE_ASM("online/lobbyman", func_00263BA8__FPvi);
 void func_00263BA8(void* object, int reason)
 {
     cGameConnMan* self = static_cast<cGameConnMan*>(object);
-    if (self->Unknown0 != 0 && cCommSystem::mCommSystem->isChannelOpen(*reinterpret_cast<int*>(&self->Unknown4[0])) != 0) {
-        cCommSystem::mCommSystem->closeChannel(*reinterpret_cast<int*>(&self->Unknown4[0]));
+    if (self->Unknown0 != 0 && cCommSystem::mCommSystem->isChannelOpen(self->Unknown04) != 0) {
+        cCommSystem::mCommSystem->closeChannel(self->Unknown04);
         func_00266E88(D_004A33F4);
         func_00266DF8(D_004A33F4);
     }
