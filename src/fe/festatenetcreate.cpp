@@ -59,70 +59,63 @@ char D_004A1BF8[] = "%s %S";
 
 INCLUDE_ASM("fe/festatenetcreate", func_001B7E40__21cFEStateNetAccountMemi);
 #ifdef SKIP_ASM
-// 94%: same calls; register allocation and where retail loads sprintf's destination differ. See
-// docs/problematic_functions.md.
+// The card error popup of the account memory-card step: the message and Retry/Continue options for each error.
 void cFEStateNetAccountMem::func_001B7E40(int result)
 {
-    unsigned int option0 = GetHashValue32("kT_BTNOK");
-    unsigned int option1 = 0;
-    unsigned short* message = 0;
-    bool showCardRemoved = true;
     unsigned short slot[0x10];
+    unsigned short* message = 0;
+    unsigned int option1 = 0;
+    bool showCardRemoved = true;
+    unsigned int option0 = GetHashValue32("kT_BTNOK");
     usprintf(slot, "%d", 1);
     switch (result) {
-    case 2: {
-        unsigned short* text;
+    case 2:
         if (UnknownB04 == 0) {
             if (func_00265CB0(SharedLoginMan)) {
                 sprintf(Unknown702,
                         SSXApp->getFELocale()->getStringByHash(GetHashValue32("kT_MEMOVNotFormattedPS2")), slot);
-                text = Unknown702;
             } else {
                 func_001B8238();
-                text = Unknown702;
             }
         } else {
             func_001B83C0();
-            text = Unknown702;
         }
-        message = text;
         showCardRemoved = false;
         option0 = GetHashValue32("kT_MEMOVRetry");
         option1 = GetHashValue32("kT_CMNContinue");
+        message = Unknown702;
         break;
-    }
     case 3:
         sprintf(Unknown702, SSXApp->getFELocale()->getStringByHash(GetHashValue32("kT_MEMOnlineTooBigPS2")), slot,
                 0x11);
-        message = Unknown702;
         showCardRemoved = false;
         option0 = GetHashValue32("kT_MEMOVRetry");
         option1 = GetHashValue32("kT_CMNContinue");
+        message = Unknown702;
         break;
     case 5:
         if (Unknown6DC == 3) {
+            showCardRemoved = false;
             const unsigned short* login =
                 SSXApp->getFELocale()->getStringByHash(GetHashValue32("kT_POPUPCMNEABigLogin"));
             const unsigned short* format =
                 SSXApp->getFELocale()->getStringByHash(GetHashValue32("kT_MEMOnlineCorruptPS2"));
             sprintf(Unknown702, format, login, slot);
-            message = Unknown702;
-            showCardRemoved = false;
         } else {
             func_001B83C0();
-            message = Unknown702;
         }
         option0 = GetHashValue32("kT_MEMOVRetry");
         option1 = GetHashValue32("kT_CMNContinue");
+        message = Unknown702;
         break;
     case 1:
     case 4:
     case 6: case 7: case 8: case 9: case 10: case 11: case 12: case 13: case 14: case 15:
     case 16: case 17: case 18: case 19: case 20: case 21: case 22: case 23: case 24:
         func_001B83C0();
-        message = Unknown702;
         option0 = GetHashValue32("kT_MEMOVRetry");
         option1 = GetHashValue32("kT_CMNContinue");
+        message = Unknown702;
         break;
     case 0: {
         bool failed = SharedLoginMan->State == 0x16;
@@ -130,23 +123,22 @@ void cFEStateNetAccountMem::func_001B7E40(int result)
             if (func_00265D68(SharedLoginMan)) {
                 sprintf(Unknown702,
                         SSXApp->getFELocale()->getStringByHash(GetHashValue32("kT_MEMOVNotDetectedPS2")), slot);
-                message = Unknown702;
             } else {
                 sprintf(Unknown702, SSXApp->getFELocale()->getStringByHash(GetHashValue32("kT_MEMFEFormatFailed")),
                         slot);
-                message = Unknown702;
             }
             option0 = GetHashValue32("kT_MEMOVRetry");
             option1 = GetHashValue32("kT_CMNContinue");
+            message = Unknown702;
         }
         break;
     }
     }
     if (showCardRemoved && Unknown6D8) {
         sprintf(Unknown702, SSXApp->getFELocale()->getStringByHash(GetHashValue32("kT_POPUPCMNCardRemoved")), slot);
-        message = Unknown702;
         option0 = GetHashValue32("kT_MEMOVRetry");
         option1 = GetHashValue32("kT_CMNContinue");
+        message = Unknown702;
     }
     int defaultOption = -1;
     if (option1 == 0) {

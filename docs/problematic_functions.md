@@ -945,15 +945,6 @@ Retail keeps the bolt that getBolt returns in s0, ours in v0. Tried: reusing the
 the table in a local first. 2026-12-06: no database local, the getBolt call inside the reduceMoney argument (92.79%), a price local, and the test inverted (90.48%): retail still reuses the database pointer's s0 for the bolt.
 2026-12-10 (agent-1): db declared at its first use after the loop, reusing the loop pointer or a new local: 98.80%; DevvyDont's if-form price (`v = price; if (v > 0) v *= 10`) in place of the getUnknown0E ternary: 98.80%.
 
-## fe/festatenetcreate: func_001B7E40__21cFEStateNetAccountMemi (94%)
-
-- **Differs:** which saved register holds `this`, the result and the second option, and the order retail loads
-  sprintf's destination where the buffer address is also copied into `message`.
-- **Tried:** assigning `message` before, after and inside the sprintf call, a local destination pointer, a temporary
-  inline buffer accessor, `getString` in place of `getStringByHash(GetHashValue32())`, and a second text pointer in
-  the cases (it helps only for case 2).
-- **2026-12-10 (w2, 94.42% on main):** case 2 without the text pointer (92.51%), a buffer pointer local for the
-  three case-2 arms (91.98%).
 ## main/inputsync: preupdate__10cInputSync (94.01%)
 ## main/inputsync: preupdate__10cInputSync (96.83%)
 
