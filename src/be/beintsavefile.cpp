@@ -156,7 +156,6 @@ int cBESaveInterface::getSaveProfileSize()
 INCLUDE_ASM("be/beintsavefile", loadSaveGame__16cBESaveInterfacePc);
 #ifdef SKIP_ASM
 // Checks the CRC, then loads what generateSaveGame wrote; each interface drops its edits to pick up the new data.
-// 96.94%: retail keeps the pointer past the options in s1 (see docs/problematic_functions.md).
 bool cBESaveInterface::loadSaveGame(char* data)
 {
     int size = getSaveGameSize() - 4;
@@ -169,8 +168,8 @@ bool cBESaveInterface::loadSaveGame(char* data)
     char* in = data;
     cBEInterface* interface;
     memcpy(&cBELibrary::optionDB, in, sizeof(cBELibrary::optionDB));
-    in += sizeof(cBELibrary::optionDB);
     interface = cBEOptionInterface::getThis();
+    in += sizeof(cBELibrary::optionDB);
     interface->discard();
     int highScoreSize = sizeof(cBELibrary::highScores);
     memcpy(cBELibrary::highScores, in, highScoreSize);
