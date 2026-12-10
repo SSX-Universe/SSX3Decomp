@@ -52,6 +52,14 @@ struct tUnknownDeferStateSlot {
     /* 0x14 */ int Unknown14;
 };
 
+// One draw state of Unknown674A0's chains (no source name; the same entries as StateSlots): the state and the next one
+// in its hash chain.
+class cDrawStateList {
+public:
+    /* 0x00 */ sDrawState mDrawState;
+    /* 0x14 */ cDrawStateList* mpNext;
+};
+
 // One slot of cPS2DeferManager's draw-layer-sorted list (no source name).
 struct tUnknownDeferSortSlot {
     /* 0x0 */ int Unknown0;
