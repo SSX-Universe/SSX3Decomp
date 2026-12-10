@@ -898,6 +898,11 @@ intersect/worldsphtree and object/movenode, so it stays volatile. Statement orde
 - **Ruling (2026-12-01):** leave them as INCLUDE_ASM with no SKIP_ASM block; don't redefine the inline in the .cpp
   (other units would stop inlining it). They count as done when the tooling can map a duplicate name (local
   symbols) or the build drops the duplicate.
+- **2026-12-10 (opus-hard-1, not-started push):** the last three copies now match as uncalled free functions with
+  the same body, renamed in symbol_addrs.txt like the others: func_00176270__FP16cCameraAlgorithmi (the deleting
+  destructor: an explicit ~cCameraAlgorithm() call, then ::operator delete when flags & 1),
+  func_001762F0__FP16cCameraAlgorithmb (updateAlgorithm calling update()) and func_00176438__FPC16cScriptAlgorithm
+  (the word at 0x18). The unit is 54/54.
 - **First copies (2026-12-03, w3):** camera/race/racealgorithms also has `#pragma implementation
   "cameraalgorithms.h"`. Retail emits the header's inlines in both units (the first copies at 0x167DE8-0x167F70,
   the second ones here), so the four destructors there now MATCH: _$_16cCameraAlgorithm (was func_00167DE8),
