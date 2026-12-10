@@ -35,6 +35,9 @@ struct tUIVector : public tUIBaseObject {
 // A vector-drawn UI element. Only what decompiled code uses is declared.
 class cUIVector : public cUIThing {
 public:
+    // Out of line at 0x3A64F8 (July 17 .gnu.linkonce.t.__9cUIVector). Declared before tAttrVector: there retail
+    // calls the tAttrVector constructor instead of inlining it.
+    cUIVector() : cUIThing(0, 0) {}
     // Names from the PSP build. Size 4.
     struct tAttrVector {
         tAttrVector()
