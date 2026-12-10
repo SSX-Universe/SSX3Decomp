@@ -1205,15 +1205,6 @@ Same logic (min/max start at +-1e10 with w = 1; the bounding sphere when sphMask
 vector at sp+0; ours uses 0x50 bytes and other slots, and stores the first vector's x/z in the other order. Tried
 separate radius/lo/hi locals (93.34%), one reused temporary with inline radius temporaries (95.97%), and the
 chained assignment in both directions.
-## object/meshanimnode: render__13cMeshAnimNode (96.33%)
-
-- **Best:** 96.33% (`scripts/check_func.py object/meshanimnode render__13cMeshAnimNode`).
-- **Differs:** same instructions in the same order, only the register numbering of the texture check: retail keeps
-  `this` in t4, the material count in a7 and the counter in a6, ours `this` in a4, the count in t4 and the counter in
-  a7, which also swaps the two 0xFF/-0x100 constant registers of the inlined cWorld::isValidResouce.
-- **Tried:** the count in the loop condition (94.49%), a local for the model or its material block (96.33% / 94.49%),
-  an instance local (94.76%), the matrix array declared first (91%), the texture index or the world in a local, the
-  resource ID fields in the other order (92.56%).
 | ai/rider | `alignRiderAxis__6cRiderRC8t4VectorT1ff` | 97.85% | equivalent | Same calls and maths (prerotateto onto the axis, prerotate by -fATan2 of the inverse-rotated velocity, delta = target * Q.invert(), getAngleAxis, fMin(maxAngle, angle * blend) / 60, Q = turn * Q). Two diffs left: blend and maxAngle sit in swapped saved registers, and retail builds the final turn w-first in a temporary and copies it. The w-first tquat::setAxisAngle (animation/animmodel.h) took it from 97.56% to 97.85%; the `*this = tQuaternion(...)` form reaches 98.5% but costs cRider::OnStartObjectUse its match. |
 | ai/control/boardpresscontrol | `checkForWipeout__18cBoardPressControlRC14tBoardPressCmd` | 94.66% | equivalent | Retail loads the 1/31 literal again for getBoardPivot (a second .lit4 entry); ours reuses the register from getBoardPress, which shifts float and argument register allocation through the middle of the function (the rider pointer is a3, not a1). Tried: `>?`/if/`0.0f >?` floors, a rider local, explicit BoardPress/BoardPivot maths instead of the inlines, a BalanceSec local, if-forms of the min clamps, and statement orders (see below) |
 | _Unknown/func_00395288 | `__15cPS2GraphicsMan` | 91.19% | equivalent | The body is empty; the diff is in the compiler-made member array construction. Retail constructs arrays of 12, 8, 2, 2 and 4 elements (the t4Matrix view stack Unknown10E0, ProjTextures, Unknown5930, an unplaced one, ViewportStack); ours builds only 12, 8, 2, 4. The missing 2-element array of a type with a constructor lies somewhere between 0x5930 and 0x6D20. Ruled out: Unknown59B0 is tUnknownScissor (no constructor); the gaps Unknown5ACC and Unknown6B30 have no accesses that settle their type |
@@ -1223,7 +1214,6 @@ chained assignment in both directions.
 | _Unknown/func_002A86B8 | `func_002A86B8__9cCrowdSys` | 96.53% | equivalent | First written 2026-12-10 from the DevvyDont body (cMidiSys_PlayMidi): same calls, stores and loop. Left: retail computes the MIDIBANKS entry address (inst*8 + Unknown10) again for the data read inside the radius test, keeping only Unknown10 in a register (a3); ours reuses the entry address from the bank read, which frees a register and shifts the allocation (1124 bytes against 1136). Tried: the data read straight into the SNDMIDI_play call (93.44%), offset-first address order, an int-array view (90.04%), a typed 8-byte entry, the handle declared after the bank (95.12%), the radius and bank tests split. |
 | render/ps2graphicsman | `__12cPS2GridMeshiiP15cPS2GraphicsMani` | 80.18% | equivalent | Same stores and calls. Retail stores the members in the order m_iStripLen, m_pGfxMan, Scale, PackScale, m_iWidth, m_iHeight, m_iNumStrip, and stores Unknown1AC[1] and Unknown1B4[0] as soon as it computes them, then reloads Unknown1B4[0] for the first func_00386128 call (4 bytes longer). Ours keeps them in registers and stores them after Unknown1B4[1]/mbOK. Tried: an initializer list (72.70%), several assignment orders (72.55-72.70%), SetScale (58.16%), an else branch instead of the early return, a local mem pointer (best, 80.18%), Unknown1B4[0] from Unknown1AC[1] |
 
-- **Also tried (2026-12-09, agent-1):** the PSP builds the ID with a `tResourceID(unsigned int section, unsigned int index)` constructor (body: m_Section = section; m_Index = index); added to wscriptman.h it gives 96.45% as a local, through a material local or as the call argument (not kept: too small for a header change); a material local alone 96.33%.
 
 ## visualfx/worldlightman: GetIntensity__14cWorldLightManRC8t4VectorRC12tLightRecord (99.48%)
 

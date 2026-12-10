@@ -187,7 +187,6 @@ void cMeshAnimNode::loseFocus()
 
 INCLUDE_ASM("object/meshanimnode", render__13cMeshAnimNode);
 #ifdef SKIP_ASM
-// 96.33%, see docs/problematic_functions.md.
 // Draws each mesh at its own place and rotation once all of the model's textures are loaded; it fades out over the
 // last FadeTime of its life.
 void cMeshAnimNode::render()
@@ -199,15 +198,14 @@ void cMeshAnimNode::render()
         reinterpret_cast<const tMaterialBlockRecord*>(Instance->m_pModel->m_MaterialBlock)->m_iNumMaterials;
     for (int i = 0; i < numMaterials; i++) {
         const tMaterialBlockRecord* block = reinterpret_cast<const tMaterialBlockRecord*>(Instance->m_MaterialBlock);
-        tResourceID id;
-        id.m_Section = 0xFF;
-        id.m_Index = block->m_Materials[i].m_pMaterial->m_sTexture;
+        tResourceID id(0xFF, block->m_Materials[i].m_pMaterial->m_sTexture);
         if (!cWorld::getTheWorld()->isValidResouce(kBxStreamData_Image, id)) {
             return;
         }
     }
     t4Matrix mats[24];
-    for (int j = 0; j < Instance->m_pModel->m_iNumMeshes; j++) {
+    tModelRecord* model = Instance->m_pModel;
+    for (int j = 0; j < model->m_iNumMeshes; j++) {
         Qrot[j].matrix(mats[j]);
         mats[j].setOffset(Pos[j]);
     }
