@@ -1568,10 +1568,10 @@ void cUITemplate_MAP::setupPeakInfo()
 
         // Free ride: the peak's challenges and collectibles.
         completed = 0;
-        if (missions->getNumberCompletedMissionsOnPeak(peak) >= rewards->getChallengesMedalTarget(peak, kMEDAL_NUM)) {
+        if (missions->getNumberCompletedMissionsOnPeak(peak) >= rewards->getChallengesMedalTarget(peak, kMEDAL_BRONZE)) {
             completed++;
         }
-        if (missions->getCurrentCollectForPeak(0, peak) >= rewards->getCollectibleMedalTarget(peak, kMEDAL_NUM)) {
+        if (missions->getCurrentCollectForPeak(0, peak) >= rewards->getCollectibleMedalTarget(peak, kMEDAL_BRONZE)) {
             completed++;
         }
         text = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("SP_FreerideGoal")));
@@ -1623,7 +1623,7 @@ void cUITemplate_MAP::setupPeakInfo()
                 }
                 if (counted) {
                     int medal = rewards->getTrackMedal(0, character, location.gameEvent, location.location);
-                    if (medal == kMEDAL_GOLD || medal == kMEDAL_SILVER) {
+                    if (medal == kMEDAL_PLATINUM || medal == kMEDAL_GOLD) {
                         golds++;
                     }
                 }
@@ -1646,7 +1646,7 @@ void cUITemplate_MAP::setupPeakInfo()
                 }
                 if (counted) {
                     int medal = rewards->getTrackMedal(0, character, location.gameEvent, location.location);
-                    if (medal == kMEDAL_GOLD || medal == kMEDAL_SILVER) {
+                    if (medal == kMEDAL_PLATINUM || medal == kMEDAL_GOLD) {
                         golds++;
                     }
                 }
@@ -1802,8 +1802,7 @@ INCLUDE_ASM("fe/ovstatemap", setupPeakGoals__15cUITemplate_MAP);
 #ifdef SKIP_ASM
 // Fills the selected peak's goal panel: the trophy checks, then the goals of the chosen group (races, freestyle
 // events, challenges and collectibles, or earnings) with their medals and counts. The challenge and collectible
-// targets go from the best tier down: the kMEDAL_GOLD (0) target is shown as "PlatinumAt", kMEDAL_SILVER as
-// "GoldAt", kMEDAL_BRONZE as "SilverAt" and kMEDAL_NUM (3) as "BronzeAt", as setupPeakInfo uses kMEDAL_NUM.
+// targets go from the best tier down, kMEDAL_PLATINUM to kMEDAL_BRONZE.
 void cUITemplate_MAP::setupPeakGoals()
 {
     unsigned short string[200];
@@ -2013,27 +2012,27 @@ void cUITemplate_MAP::setupPeakGoals()
         static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("SPG_ChallengesLabel")))
             ->setUnicodeString(string);
         text = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("SPG_ChallengesCurrent")));
-        if (current >= rewards->getChallengesMedalTarget(mPeak, kMEDAL_GOLD)) {
+        if (current >= rewards->getChallengesMedalTarget(mPeak, kMEDAL_PLATINUM)) {
             text->setVisible(false);
             reached = 1;
-        } else if (current >= rewards->getChallengesMedalTarget(mPeak, kMEDAL_SILVER)) {
+        } else if (current >= rewards->getChallengesMedalTarget(mPeak, kMEDAL_GOLD)) {
             reached = 1;
             sprintf(string, SSXApp->getFELocale()->getString("kT_CMNPlatinumAt"),
+                    rewards->getChallengesMedalTarget(mPeak, kMEDAL_PLATINUM));
+            text->setUnicodeString(string);
+        } else if (current >= rewards->getChallengesMedalTarget(mPeak, kMEDAL_SILVER)) {
+            reached = 1;
+            sprintf(string, SSXApp->getFELocale()->getString("kT_CMNGoldAt"),
                     rewards->getChallengesMedalTarget(mPeak, kMEDAL_GOLD));
             text->setUnicodeString(string);
         } else if (current >= rewards->getChallengesMedalTarget(mPeak, kMEDAL_BRONZE)) {
             reached = 1;
-            sprintf(string, SSXApp->getFELocale()->getString("kT_CMNGoldAt"),
-                    rewards->getChallengesMedalTarget(mPeak, kMEDAL_SILVER));
-            text->setUnicodeString(string);
-        } else if (current >= rewards->getChallengesMedalTarget(mPeak, kMEDAL_NUM)) {
-            reached = 1;
             sprintf(string, SSXApp->getFELocale()->getString("kT_CMNSilverAt"),
-                    rewards->getChallengesMedalTarget(mPeak, kMEDAL_BRONZE));
+                    rewards->getChallengesMedalTarget(mPeak, kMEDAL_SILVER));
             text->setUnicodeString(string);
         } else {
             sprintf(string, SSXApp->getFELocale()->getString("kT_CMNBronzeAt"),
-                    rewards->getChallengesMedalTarget(mPeak, kMEDAL_NUM));
+                    rewards->getChallengesMedalTarget(mPeak, kMEDAL_BRONZE));
             text->setUnicodeString(string);
         }
         if (reached) {
@@ -2049,27 +2048,27 @@ void cUITemplate_MAP::setupPeakGoals()
         static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("SPG_CollectablesLabel")))
             ->setUnicodeString(string);
         text = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("SPG_CollectablesCurrent")));
-        if (current >= rewards->getCollectibleMedalTarget(mPeak, kMEDAL_GOLD)) {
+        if (current >= rewards->getCollectibleMedalTarget(mPeak, kMEDAL_PLATINUM)) {
             text->setVisible(false);
             reached = 1;
-        } else if (current >= rewards->getCollectibleMedalTarget(mPeak, kMEDAL_SILVER)) {
+        } else if (current >= rewards->getCollectibleMedalTarget(mPeak, kMEDAL_GOLD)) {
             reached = 1;
             sprintf(string, SSXApp->getFELocale()->getString("kT_CMNPlatinumAt"),
+                    rewards->getCollectibleMedalTarget(mPeak, kMEDAL_PLATINUM));
+            text->setUnicodeString(string);
+        } else if (current >= rewards->getCollectibleMedalTarget(mPeak, kMEDAL_SILVER)) {
+            reached = 1;
+            sprintf(string, SSXApp->getFELocale()->getString("kT_CMNGoldAt"),
                     rewards->getCollectibleMedalTarget(mPeak, kMEDAL_GOLD));
             text->setUnicodeString(string);
         } else if (current >= rewards->getCollectibleMedalTarget(mPeak, kMEDAL_BRONZE)) {
             reached = 1;
-            sprintf(string, SSXApp->getFELocale()->getString("kT_CMNGoldAt"),
-                    rewards->getCollectibleMedalTarget(mPeak, kMEDAL_SILVER));
-            text->setUnicodeString(string);
-        } else if (current >= rewards->getCollectibleMedalTarget(mPeak, kMEDAL_NUM)) {
-            reached = 1;
             sprintf(string, SSXApp->getFELocale()->getString("kT_CMNSilverAt"),
-                    rewards->getCollectibleMedalTarget(mPeak, kMEDAL_BRONZE));
+                    rewards->getCollectibleMedalTarget(mPeak, kMEDAL_SILVER));
             text->setUnicodeString(string);
         } else {
             sprintf(string, SSXApp->getFELocale()->getString("kT_CMNBronzeAt"),
-                    rewards->getCollectibleMedalTarget(mPeak, kMEDAL_NUM));
+                    rewards->getCollectibleMedalTarget(mPeak, kMEDAL_BRONZE));
             text->setUnicodeString(string);
         }
         if (reached) {

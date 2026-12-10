@@ -8,12 +8,16 @@
 enum eBECharacters {
 };
 
+// The medal tiers, best first. The PS2 has four (cUITemplate_MAP::getMedalStr maps 0 to "Platinum" ... 3 to
+// "Bronze"; the peak medal tables are [peak][4]); the PSP build's enum, where the names come from, has only
+// Gold, Silver and Bronze.
 enum eBEMedalID {
     kMEDAL_NONE = -1,
-    kMEDAL_GOLD = 0,
-    kMEDAL_SILVER = 1,
-    kMEDAL_BRONZE = 2,
-    kMEDAL_NUM = 3,
+    kMEDAL_PLATINUM = 0,
+    kMEDAL_GOLD = 1,
+    kMEDAL_SILVER = 2,
+    kMEDAL_BRONZE = 3,
+    kMEDAL_NUM = 4,
 };
 
 enum eBE_Interface {

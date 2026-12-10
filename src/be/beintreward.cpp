@@ -573,10 +573,10 @@ bool cBERewardInterface::isPeakConquered(int profile, int character, int peak) c
                 continue;
             }
             if (trophy == 2) {
-                if (getCollectiblesMedal(profile, character, peak) != kMEDAL_GOLD) {
+                if (getCollectiblesMedal(profile, character, peak) != kMEDAL_PLATINUM) {
                     return false;
                 }
-                if (getBigChallengesMedal(profile, character, peak) != kMEDAL_GOLD) {
+                if (getBigChallengesMedal(profile, character, peak) != kMEDAL_PLATINUM) {
                     return false;
                 }
             } else {
@@ -585,7 +585,7 @@ bool cBERewardInterface::isPeakConquered(int profile, int character, int peak) c
                     if (!isBetterMedal(kMEDAL_NONE, static_cast<eBEMedalID>(medal))) {
                         return false;
                     }
-                } else if (medal != kMEDAL_GOLD && medal != kMEDAL_SILVER) {
+                } else if (medal != kMEDAL_PLATINUM && medal != kMEDAL_GOLD) {
                     return false;
                 }
             }
