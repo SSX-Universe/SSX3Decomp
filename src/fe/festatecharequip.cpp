@@ -1193,7 +1193,7 @@ void cFEStateCharEquip::func_0019B618(int reset, int select)
         int row;
         if (rows == 0) {
             mpRowText[0]->setVisible(true);
-            mpRowText[0]->setColour(D_004C6708);
+            mpRowText[0]->setColour(kColourEnabled);
             mpRowText[0]->setUnicodeStringByID(GetHashValue32("kT_FEEmpty"));
             mpMenu->mScrollItemNum = 1;
             mpMenu->mScrollItemOffset = 0;

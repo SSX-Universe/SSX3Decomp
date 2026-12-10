@@ -1,3 +1,65 @@
 #include "common.h"
 
 INCLUDE_ASM("_Unknown/func_002F6B88", func_002F6B88);
+#ifdef SKIP_ASM
+// The visual effects' static initialiser and destroyer (DevvyDont: visualfx/worldlightman.cpp), written as the
+// unit's objects in retail order. Its symbol gets this name through config/static_inits.txt.
+#include "cfm_sav.h"
+#include "visualfx/angerfx.h"
+
+#include "animation/animsequencer.h"
+static tAnimID kAnimIDInvalid(-1, -1);
+
+// The anger effect's colours by aggression level (4 or more, 3, 2, below).
+tARGB D_004D5B30(1.0f, 1.0f, 0.0f, 0.0f);
+tARGB D_004D5B40(1.0f, 1.0f, 0.5f, 0.0f);
+tARGB D_004D5B50(1.0f, 1.0f, 1.0f, 0.0f);
+tARGB D_004D5B60(1.0f, 1.0f, 1.0f, 1.0f);
+
+#include "worldpainter/worldpainterquery.h"
+#include "ui/uivector.h"
+#include "visualfx/avalanche.h"
+#include "visualfx/renderstateman.h"
+#include "eamath.h"
+
+// The avalanche's vertex buffers (cAvalanche::render and its collision drawing).
+tBxVertex vertlist[2048];
+tBxVertex collisionvertlist[64];
+tActiveAvalancheNode cAvalanche::m_activeNodes[64];
+
+// The player indicator beam's pulse rate, a full turn a second.
+float kBeamPulseRate = deg2rad(360.0f);
+
+tRenderState cRenderStateMan::m_state[kNumRenderStateQueryIds];
+tWPNameField cRenderStateMan::m_customIrradiance;
+
+// The effects' colours, each after a fixed colour of its own (unnamed): the copies take cfm_sav's render colours.
+tARGB D_004FAAF0 = tARGB(1.0f, 0.55f, 0.535f, 0.55f);
+tARGB ColourScale = cfm_sav::Render_VisualFX_RenderState_ColourScale;
+tARGB D_004FAB10 = tARGB(1.0f, 1.0f, 1.0f, 1.0f);
+tARGB kDefaultGroundColour = cfm_sav::Render_VisualFX_RenderState_kDefaultGroundColour;
+tARGB D_004FAB30 = tARGB(1.0f, 1.0f, 1.0f, 1.0f);
+tARGB kDefaultLightMapColour = cfm_sav::Render_VisualFX_RenderState_kDefaultLightMapColour;
+// The splash screen's centre (defined between the colour pairs: retail sets it there).
+t2Vector kSplashScreenCenter(320.0f, 240.0f);
+tARGB D_004FAB50 = tARGB(tRGB(1.0f, 1.0f, 0.5f));
+tARGB kSunColour = cfm_sav::Render_Halo_SUN_kSunColour;
+tARGB D_004FAB70 = tARGB(1.0f, 1.0f, 1.0f, 0.0f);
+tARGB kLens0Colour = cfm_sav::Render_Halo_SUN_LENS0_kLens0Colour;
+tARGB D_004FAB90 = tARGB(1.0f, 1.0f, 1.0f, 0.0f);
+tARGB kLens1Colour = cfm_sav::Render_Halo_SUN_LENS1_kLens1Colour;
+tARGB D_004FABB0 = tARGB(1.0f, 1.0f, 1.0f, 0.0f);
+tARGB kLens2Colour = cfm_sav::Render_Halo_SUN_LENS2_kLens2Colour;
+tARGB D_004FABD0 = tARGB(1.0f, 1.0f, 1.0f, 0.0f);
+tARGB kLens3Colour = cfm_sav::Render_Halo_SUN_LENS3_kLens3Colour;
+tARGB D_004FABF0 = tARGB(1.0f, 1.0f, 1.0f, 0.0f);
+tARGB kLens4Colour = cfm_sav::Render_Halo_SUN_LENS4_kLens4Colour;
+tARGB D_004FAC10 = tARGB(1.0f, 1.0f, 1.0f, 0.0f);
+tARGB kLens5Colour = cfm_sav::Render_Halo_SUN_LENS5_kLens5Colour;
+tARGB D_004FAC30 = tARGB(1.0f, 1.0f, 1.0f, 0.0f);
+tARGB kLens6Colour = cfm_sav::Render_Halo_SUN_LENS6_kLens6Colour;
+tARGB D_004FAC50 = tARGB(1.0f, 1.0f, 1.0f, 0.0f);
+tARGB kLens7Colour = cfm_sav::Render_Halo_SUN_LENS7_kLens7Colour;
+tARGB D_004FAC70 = tARGB(1.0f, 1.0f, 1.0f, 0.0f);
+tARGB kLens8Colour = cfm_sav::Render_Halo_SUN_LENS8_kLens8Colour;
+#endif
