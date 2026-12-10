@@ -292,3 +292,14 @@ void USTR_vsprintf(unsigned short* dest, const unsigned short* format, va_list a
 #endif
 
 INCLUDE_ASM("realcore/std/cmn/ustrspf", USTR_sprintf);
+#ifdef SKIP_ASM
+// The wide-character sprintf.
+void USTR_sprintf(unsigned short* dest, const unsigned short* format, ...)
+{
+    va_list args;
+
+    va_start(args, format);
+    USTR_vsprintf(dest, format, args);
+    va_end(args);
+}
+#endif
