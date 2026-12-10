@@ -1475,8 +1475,6 @@ INCLUDE_ASM("sound/ssxSFX", WipeoutTumbleStart__9cSSXAudioP15cWipeoutControl);
 #ifdef SKIP_ASM
 // Starts a wiping-out rider's tumble sound (unless one is already playing) when the rider is a local human or a
 // camera is in range; its volume comes from the rider's last landing speed and HandleWipeoutTumble updates it.
-// Equivalent, 99.08%: ours schedules the patch constant (0x34) with OPTS_Open's constants, retail just before
-// its store (see docs/problematic_functions.md). SFX_Begin written out: the inline keeps 0x34 in a saved register.
 void cSSXAudio::WipeoutTumbleStart(cWipeoutControl* control)
 {
     if (control->mWipeoutTumbleHandle >= 0) {
@@ -1498,6 +1496,8 @@ void cSSXAudio::WipeoutTumbleStart(cWipeoutControl* control)
     if (vol < 0) {
         vol = 0;
     }
+    int bank = 0;
+    int patch = 0x34;
     bool twoPlayer = false;
     if (control->isLocalHuman()) {
         cBE::getBE()->getInterface(kInt_Newrace);
@@ -1505,9 +1505,7 @@ void cSSXAudio::WipeoutTumbleStart(cWipeoutControl* control)
             twoPlayer = ReplayMode() == 0;
         }
     }
-    static_cast<cBankSys*>(this)->OPTS_Open();
-    cBankSys::mBank[static_cast<cBankSys*>(this)->mInst] = 0;
-    cBankSys::mPatch[static_cast<cBankSys*>(this)->mInst] = 0x34;
+    static_cast<cBankSys*>(this)->SFX_Begin(bank, patch);
     GetStreamSys()->OPTS_Vol(vol);
     GetStreamSys()->OPTS_VolControl(GetCurrAppliedVolumePtr(keVolumeControl_SFX, 0));
     GetStreamSys()->OPTS_Position(&control->Orientation.P);
