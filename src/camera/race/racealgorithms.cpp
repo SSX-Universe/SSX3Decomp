@@ -41,9 +41,9 @@ struct cCamShakeValuesTableStaticInitializer {
 };
 static cCamShakeValuesTableStaticInitializer camShakeValuesTableStaticInitializer;
 
-// The unit's own file static: a region type with every bit set (layer 0xFF, id 0xFFFFFF), the same as
+// The unit's own file static: a region type with every bit set (layer -1 = 0xFF, id 0xFFFFFF), the same as
 // animation/gameanimmap's. No source name; a descriptive placeholder (docs/unnamed_symbols.md).
-static tWorldPainterRegionType UnknownInvalidRegionType(0xFF, 0xFFFFFF);
+static tWorldPainterRegionType UnknownInvalidRegionType(-1, 0xFFFFFF);
 
 eCamAlgoType cChaseCameraController::persistentPlayerChoiceType[2];
 

@@ -2,7 +2,7 @@
 
 Auto-generated from [objdiff](tools/objdiff) by diffing every unit's `obj/target` against `obj/current`. Regenerate with a dual build (`./configure.py -c -o && ninja`) followed by `python3 scripts/matching_report.py`; see [CONTRIBUTING.md](CONTRIBUTING.md).
 
-Snapshot as of 2026-12-10.
+Snapshot as of 2026-12-11.
 
 **Status definitions:**
 - **Matching**: the C++ compiles to the same instructions as retail, by the rules of `scripts/check_func.py` (it also counts a function whose only differences are the retail alignment nop after it, or the name of a data symbol that hasn't been split out yet).
@@ -11,12 +11,12 @@ Snapshot as of 2026-12-10.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 13,786 | 98.04% |
-| Partial | 248 | 1.76% |
+| Matching | 13,787 | 98.04% |
+| Partial | 247 | 1.76% |
 | Not started | 28 | 0.20% |
 | **Total** | **14,062** | |
 
-Code matched: 2,728,788 of 3,135,828 bytes (87.02%).
+Code matched: 2,731,236 of 3,135,828 bytes (87.10%).
 
 Not counted above: 1,044 functions (197,664 bytes) in asm segments with no source file. They are the Sony SDK libraries, the toolchain's libc and libgcc, and hand-written assembly, which stay asm (see the roadmap in AGENTS.md).
 
@@ -38,7 +38,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/festaterewards` | 117 | 2 | 0 | 119 |
 | `render/graphicsman` | 115 | 0 | 0 | 115 |
 | `wscript/wscriptfunc` | 112 | 3 | 0 | 115 |
-| `camera/race/racealgorithms` | 110 | 3 | 0 | 113 |
+| `camera/race/racealgorithms` | 111 | 2 | 0 | 113 |
 | `wscript/wscriptman` | 111 | 0 | 0 | 111 |
 | `ai/rider` | 100 | 6 | 0 | 106 |
 | `sound/ssxSpeech` | 102 | 0 | 0 | 102 |
@@ -15173,7 +15173,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `camera/race/racealgorithms`
 
-110 matching, 3 partial, 0 not started (113 total)
+111 matching, 2 partial, 0 not started (113 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -15252,7 +15252,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cLookAtChaseAlgorithm::setupInitialCamDir(float, float)` | Matching | 98.33% | 240 |
 | `cLookAtChaseAlgorithm::updateCamTargetLate(cChaseSetup const &, float, float, float, float, float)` | Matching | 98.24% | 232 |
 | `cLookAtChaseAlgorithm::updateDropWithSpeed(cChaseSetup const &, float, float, float, float, float)` | Partial | 98.20% | 320 |
-| `func_001673F8` | Partial | 97.93% | 2448 |
+| `func_001673F8` | Matching | 97.93% | 2448 |
 | `cLookAtChaseAlgorithm::updateAlgorithm(bool)` | Matching | 96.67% | 120 |
 | `cLookAtChaseAlgorithm::doRaceCamFinalPhase(bool)` | Matching | 96.67% | 120 |
 | `cLookAtChaseAlgorithm::snapCurrent` | Matching | 96.15% | 104 |
