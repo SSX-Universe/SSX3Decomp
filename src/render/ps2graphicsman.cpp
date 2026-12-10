@@ -1231,42 +1231,41 @@ INCLUDE_ASM("render/ps2graphicsman", func_0037BD98__15cPS2GraphicsManiiiiiiiibT9
 
 INCLUDE_ASM("render/ps2graphicsman", func_0037C198__15cPS2GraphicsManPCi);
 #ifdef SKIP_ASM
-// 88.62%, see docs/problematic_functions.md.
-// Sets one 3-bit field per nibble of Unknown59E0 from 16 ints, then clears each nibbles top bit.
+// Sets each dither matrix entry from fields, then clears each entry's reserved bit.
 void cPS2GraphicsMan::func_0037C198(const int* fields)
 {
-    Unknown59E0 = (Unknown59E0 & ~(7UL << 0)) | (static_cast<unsigned long>(fields[0] & 7) << 0);
-    Unknown59E0 = (Unknown59E0 & ~(7UL << 4)) | (static_cast<unsigned long>(fields[1] & 7) << 4);
-    Unknown59E0 = (Unknown59E0 & ~(7UL << 8)) | (static_cast<unsigned long>(fields[2] & 7) << 8);
-    Unknown59E0 = (Unknown59E0 & ~(7UL << 12)) | (static_cast<unsigned long>(fields[3] & 7) << 12);
-    Unknown59E0 = (Unknown59E0 & ~(7UL << 16)) | (static_cast<unsigned long>(fields[4] & 7) << 16);
-    Unknown59E0 = (Unknown59E0 & ~(7UL << 20)) | (static_cast<unsigned long>(fields[5] & 7) << 20);
-    Unknown59E0 = (Unknown59E0 & ~(7UL << 24)) | (static_cast<unsigned long>(fields[6] & 7) << 24);
-    Unknown59E0 = (Unknown59E0 & ~(7UL << 28)) | (static_cast<unsigned long>(fields[7] & 7) << 28);
-    Unknown59E0 = (Unknown59E0 & ~(7UL << 32)) | (static_cast<unsigned long>(fields[8] & 7) << 32);
-    Unknown59E0 = (Unknown59E0 & ~(7UL << 36)) | (static_cast<unsigned long>(fields[9] & 7) << 36);
-    Unknown59E0 = (Unknown59E0 & ~(7UL << 40)) | (static_cast<unsigned long>(fields[10] & 7) << 40);
-    Unknown59E0 = (Unknown59E0 & ~(7UL << 44)) | (static_cast<unsigned long>(fields[11] & 7) << 44);
-    Unknown59E0 = (Unknown59E0 & ~(7UL << 48)) | (static_cast<unsigned long>(fields[12] & 7) << 48);
-    Unknown59E0 = (Unknown59E0 & ~(7UL << 52)) | (static_cast<unsigned long>(fields[13] & 7) << 52);
-    Unknown59E0 = (Unknown59E0 & ~(7UL << 56)) | (static_cast<unsigned long>(fields[14] & 7) << 56);
-    Unknown59E0 = (Unknown59E0 & ~(7UL << 60)) | (static_cast<unsigned long>(fields[15] & 7) << 60);
-    Unknown59E0 &= ~(1UL << 3);
-    Unknown59E0 &= ~(1UL << 7);
-    Unknown59E0 &= ~(1UL << 11);
-    Unknown59E0 &= ~(1UL << 15);
-    Unknown59E0 &= ~(1UL << 19);
-    Unknown59E0 &= ~(1UL << 23);
-    Unknown59E0 &= ~(1UL << 27);
-    Unknown59E0 &= ~(1UL << 31);
-    Unknown59E0 &= ~(1UL << 35);
-    Unknown59E0 &= ~(1UL << 39);
-    Unknown59E0 &= ~(1UL << 43);
-    Unknown59E0 &= ~(1UL << 47);
-    Unknown59E0 &= ~(1UL << 51);
-    Unknown59E0 &= ~(1UL << 55);
-    Unknown59E0 &= ~(1UL << 59);
-    Unknown59E0 &= ~(1UL << 63);
+    Unknown59E0.DM00 = fields[0];
+    Unknown59E0.DM01 = fields[1];
+    Unknown59E0.DM02 = fields[2];
+    Unknown59E0.DM03 = fields[3];
+    Unknown59E0.DM10 = fields[4];
+    Unknown59E0.DM11 = fields[5];
+    Unknown59E0.DM12 = fields[6];
+    Unknown59E0.DM13 = fields[7];
+    Unknown59E0.DM20 = fields[8];
+    Unknown59E0.DM21 = fields[9];
+    Unknown59E0.DM22 = fields[10];
+    Unknown59E0.DM23 = fields[11];
+    Unknown59E0.DM30 = fields[12];
+    Unknown59E0.DM31 = fields[13];
+    Unknown59E0.DM32 = fields[14];
+    Unknown59E0.DM33 = fields[15];
+    Unknown59E0.DM00Reserved = 0;
+    Unknown59E0.DM01Reserved = 0;
+    Unknown59E0.DM02Reserved = 0;
+    Unknown59E0.DM03Reserved = 0;
+    Unknown59E0.DM10Reserved = 0;
+    Unknown59E0.DM11Reserved = 0;
+    Unknown59E0.DM12Reserved = 0;
+    Unknown59E0.DM13Reserved = 0;
+    Unknown59E0.DM20Reserved = 0;
+    Unknown59E0.DM21Reserved = 0;
+    Unknown59E0.DM22Reserved = 0;
+    Unknown59E0.DM23Reserved = 0;
+    Unknown59E0.DM30Reserved = 0;
+    Unknown59E0.DM31Reserved = 0;
+    Unknown59E0.DM32Reserved = 0;
+    Unknown59E0.DM33Reserved = 0;
 }
 #endif
 
