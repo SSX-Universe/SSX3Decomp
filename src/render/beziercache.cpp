@@ -645,18 +645,22 @@ INCLUDE_ASM("render/beziercache", func_00374B38__19tUnknownBezierCache);
 // patch forgets it and its indices go back to the free lists).
 void tUnknownBezierCache::func_00374B38()
 {
-    for (int level = 0; level < 3; level++) {
-        tUnknownBezierCacheEntry* entry = Unknown018[level];
+    int level;
+    for (level = 0; level < 3; level++) {
+        int i;
         int count = mCacheSize[level];
-        for (int i = 0; i < count; i++, entry++) {
+        tUnknownBezierCacheEntry* list = Unknown018[level];
+        for (i = 0; i < count; i++) {
+            tUnknownBezierCacheEntry* entry = &list[i];
             int flags = entry->Unknown4;
             if (flags & 4) {
-                entry->Unknown4 = flags & -5;
+                entry->Unknown4 = flags & ~4;
             } else if (flags & 8) {
-                entry->Unknown4 = flags & -9;
+                entry->Unknown4 = flags & ~8;
             } else if (flags != 0) {
                 entry->Unknown4 = 0;
-                ((short*)&entry->Patch->Unknown1A6)[level] = -1;
+                short* patchSlots = reinterpret_cast<short*>(&entry->Patch->Unknown1A6);
+                patchSlots[level] = -1;
                 if (entry->Unknown8 >= 0) {
                     Unknown1CC[level][mFreeNrmListSP[level]++] = entry->Unknown8;
                     entry->Unknown8 = -1;
