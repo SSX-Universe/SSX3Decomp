@@ -196,6 +196,8 @@ public:
                        int width, int height, int offset, int passes, char** upload);
     void func_0036C790(int index, unsigned long** chain, char** upload);
     void func_003904A0(int index, unsigned long** chain, char** upload);
+    // Unnamed (devvy: queueScreenTintPass helper): writes the screen tint pass for the view at *upload.
+    void func_003905E8(int index, char** upload);
     // Slots 53-55 (PSP names and order).
     virtual bool LockFrameToTexture(int textureId, bool flag);
     virtual bool RestoreFrameLock();
