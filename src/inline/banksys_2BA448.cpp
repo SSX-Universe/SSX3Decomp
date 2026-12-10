@@ -6,5 +6,4 @@
 #endif
 #include "sound/banksys.h"
 
-// cBankSys::SFX_Begin(int bank, int patch) (task 9483).
-INCLUDE_ASM("inline/banksys_2BA448", func_002BA448);
+INCLUDE_ASM("inline/banksys_2BA448", SFX_Begin__8cBankSysii);

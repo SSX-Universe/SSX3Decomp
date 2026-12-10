@@ -395,30 +395,6 @@ void cFloatRailNode::getPosition(tFloatRailNode& node) const
 }
 #endif
 
-// The spline basis the rail segments use (PSP name).
-extern t4Matrix CatmullRom;
-
-// Builds the cubic of one segment from its four control points: each coordinate's row is the basis times the four
-// points' values of that coordinate, and the result is transposed so that the rows are the coefficients.
-inline void cFlexRailNode::updateMat(t4Matrix& mat, const t4Vector& p0, const t4Vector& p1, const t4Vector& p2,
-                                     const t4Vector& p3)
-{
-    // The PSP reads the coordinates through the accessors t4vect::x()/y()/z(); the component pointers stand in for
-    // them (written as p0.x etc., GCC forms each point's address in a register before the first segment).
-    const float* c0 = &p0.x;
-    const float* c1 = &p1.x;
-    const float* c2 = &p2.x;
-    const float* c3 = &p3.x;
-    t4Vector x = CatmullRom * t4Vector(c0[0], c1[0], c2[0], c3[0]);
-    t4Vector y = CatmullRom * t4Vector(c0[1], c1[1], c2[1], c3[1]);
-    t4Vector z = CatmullRom * t4Vector(c0[2], c1[2], c2[2], c3[2]);
-    mat.setXAxis(x);
-    mat.setYAxis(y);
-    mat.setZAxis(z);
-    mat.setOffset(t4Vector(0.0f, 0.0f, 0.0f, 1.0f));
-    mat.transpose();
-}
-
 INCLUDE_ASM("object/flexrailnode", updateMats__14cFloatRailNode);
 #ifdef SKIP_ASM
 // Rebuilds the segment cubics from the node positions; the end segments repeat the end node.
