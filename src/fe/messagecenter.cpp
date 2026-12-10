@@ -1008,8 +1008,8 @@ void cOVState_MESSAGECENTER::func_001E48B0()
         func_001E4840(mButtonSquare);
         func_001E4840(mButtonText3);
     } else {
-        count = sum;
         showObjSafe("MessageNumbers");
+        count = sum;
         showObjSafe("MessageFroms");
         showObjSafe("MessageSubjects");
         showObjSafe("UnreadMailBitmaps");
@@ -1046,8 +1046,8 @@ void cOVState_MESSAGECENTER::func_001E48B0()
     unsigned char selected = mMenuFroms->mScrollItemCurrent;
     mMenuFroms->setScrollableMenu(count);
     mMenuFroms->mScrollItemCurrent = selected;
-    cUIMenu* menu = mMenuFroms;
-    menu->mScrollItemOffset = mFirstRow;
+    unsigned char firstRow = mFirstRow;
+    mMenuFroms->mScrollItemOffset = firstRow;
 }
 #endif
 
