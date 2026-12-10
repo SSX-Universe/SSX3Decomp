@@ -229,14 +229,12 @@ bool cWorldIntersectType::IsPatchInt(const tPatchRecord* patch, tAIFwdDiff* diff
 
 INCLUDE_ASM("intersect/worldinttypes", IsMeshInt__19cWorldIntersectTypeP14tPolyModelMeshbP14tIntersectInfoi);
 #ifdef SKIP_ASM
-// 99.08%: only scheduling and register choice; see docs/problematic_functions.md.
 // Tests a mesh's faces (directly up to ten, else by ten-face bound boxes) and records each hit.
 int cWorldIntersectType::IsMeshInt(tPolyModelMesh* mesh, bool flag, tIntersectInfo* info, int max)
 {
     int numHits = 0;
     float t;
     if (mesh->NumFaces <= 10) {
-        tIntersectInfo* out = info;
         for (int i = 0; i < mesh->NumFaces; i++) {
             const t4Vector& normal = mesh->Normal[i];
             if (!useRejectNormal || !(normal * rejectNormal > 0.8f)) {
@@ -252,13 +250,13 @@ int cWorldIntersectType::IsMeshInt(tPolyModelMesh* mesh, bool flag, tIntersectIn
                     hit = IsTriInt(v0, v1, v2, normal, point, hitNormal, t);
                 }
                 if (hit) {
+                    tIntersectInfo* out = &info[numHits];
                     out->Init();
                     out->Ipos = point;
                     out->Inorm = hitNormal;
                     out->Iparam = t;
                     out->Face = i;
                     out->Patch = 0;
-                    out++;
                     numHits++;
                 }
             }
@@ -270,10 +268,7 @@ int cWorldIntersectType::IsMeshInt(tPolyModelMesh* mesh, bool flag, tIntersectIn
             if (!IsInBoxTransformed(box[0], box[1])) {
                 continue;
             }
-            int last = (b + 1) * 10;
-            if (mesh->NumFaces < last) {
-                last = mesh->NumFaces;
-            }
+            int last = (b + 1) * 10 < mesh->NumFaces ? (b + 1) * 10 : mesh->NumFaces;
             for (int i = b * 10; i < last; i++) {
                 const t4Vector& normal = mesh->Normal[i];
                 if (!useRejectNormal || !(normal * rejectNormal > 0.8f)) {
