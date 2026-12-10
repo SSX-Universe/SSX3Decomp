@@ -1553,3 +1553,4 @@ written (user-reviewed 2026-12-10); the real current-buffer variable is unconfir
   right after cRandom::init and spills them (frame 0x120, ours 0xF0), and interleaves the stores differently.
 - Tried: the VU tables before the irradiance statics (58.28%); bitfields for the gp colour (59.54%, a reload).
 | _UnknownLib/func_003B0948 | `__23PS2_SONY_CODEC_INTERNAL` | 56.50% | equivalent | Retail keeps the poison (3) stores and links each list head to itself twice; our compiler deletes the dead stores. volatile links give the right size but a different order (50%), so they were not kept. |
+| _UnknownLib/func_003C38E0 | `SNDPLATFORM_set3dpos__Fi` | 20.82% | equivalent | EA sound library. The blocks line up with retail by eye, but retail rebuilds the sndgs address in the loops where ours keeps it in a saved register, which shifts the registers and offsets of most later lines. First pass. |
