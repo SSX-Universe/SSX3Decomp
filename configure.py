@@ -181,6 +181,11 @@ UNIT_CFLAGS = {
                "src/realcore/codec/cmn/unpack.cpp": " -fno-force-addr",
                # FILEDEV_init: realcore file code split out to _UnknownLib; reaches its globals by lui/%lo like realcore
                "src/_UnknownLib/func_003E3020.cpp": " -G0",
+               # The RCMP movie library was built with RTTI, unlike the game code: word 1 of its retail vtables
+               # (CODEC 0x456810, PS2_SONY_CODEC_INTERNAL 0x456850, RCMP_SYSTEM 0x456890, DECODER 0x4568A8) points
+               # at each class's __tf function, where RTTI off leaves 0. These units emit those functions.
+               "src/_UnknownLib/func_0042E200.cpp": " -frtti -G0", "src/_UnknownLib/func_0042E2B0.cpp": " -frtti -G0",
+               "src/_UnknownLib/func_0042E458.cpp": " -frtti -G0", "src/_UnknownLib/func_0042E4C8.cpp": " -frtti -G0",
                }
 
 # _UnknownLib units whose yaml segment starts in 0x3AE000-0x3D5FFF (the RCMP movie and snd libraries) are -G0 like src/snd/: retail builds
