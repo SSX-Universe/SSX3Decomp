@@ -4952,6 +4952,7 @@ raceFinish__20cGMRivalPointHandleri = 0x0023BDB8; //type:func
 init__15cGMPointHandler = 0x0023C0D0; //type:func
 raceFinish__15cGMPointHandleri = 0x0023C2D8; //type:func
 riderCheckpointHit__15cGMPointHandlerii = 0x0023C560; //type:func
+init__15cGMDebugHandler = 0x0023C618; //type:func
 func_0023C770__FPii = 0x0023C770; //type:func
 getManager__17cMCOverlayManager = 0x0023C808; //type:func
 hasManager__17cMCOverlayManager = 0x0023C850; //type:func
