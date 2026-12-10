@@ -1,5 +1,5 @@
 // Out-of-line copies of the inlines in flagnode.h (see docs/decomp_workflow.md, "Inline copies"). In retail they
-// follow _Unknown/func_003615D8.
+// follow inline/flexrailnode_3615D8.
 #include "common.h"
 #ifdef SKIP_ASM
 #pragma implementation "flagnode.h"

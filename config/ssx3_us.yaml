@@ -728,7 +728,7 @@ segments:
       - [0x1bafb8, cpp, inline/banksys_2B9FB8]
       - [0x1baff8, cpp, _Unknown/func_002B9FF8]  # needs to be sorted
       - [0x1bb208, cpp, _Unknown/func_002BA208]  # needs to be sorted
-      - [0x1bb448, cpp, _Unknown/func_002BA448]  # needs to be sorted
+      - [0x1bb448, cpp, inline/banksys_2BA448]
       - [0x1bb6b0, cpp, _Unknown/func_002BA6B0]  # needs to be sorted
       - [0x1bb920, cpp, _Unknown/func_002BA920]  # needs to be sorted
       - [0x1bbc30, cpp, inline/musicsys_2BAC30]
@@ -1113,7 +1113,7 @@ segments:
       - [0x262578, cpp, inline/flexrailnode_361578]
       - [0x2625a8, cpp, inline/floatrailnode_3615A8]
       - [0x2625c0, cpp, inline/springrailnode_3615C0]
-      - [0x2625d8, cpp, _Unknown/func_003615D8]  # needs to be sorted
+      - [0x2625d8, cpp, inline/flexrailnode_3615D8]
       - [0x262750, cpp, inline/flagnode_361750]
       - [0x262768, cpp, inline/floatingnode_361768]
       - [0x2628c8, cpp, inline/parentmodifier_3618C8]
