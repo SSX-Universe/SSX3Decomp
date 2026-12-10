@@ -164,9 +164,10 @@ public:
     /* 0x00 */ void* Unknown00; // the movie audio stream (func_003AEFA8 asks it whether it has finished)
     /* 0x04 */ void* Unknown04; // freed through rcmp_sys by the destructor
     /* 0x08 */ void* Unknown08; // likewise
-    /* 0x0C */ char Unknown0C[0x8];
+    /* 0x0C */ const char* Unknown0C; // the video file (or data)
+    /* 0x10 */ const char* Unknown10; // the audio file (or data)
     /* 0x14 */ int Unknown14; // non-zero when Unknown34 is a stream too
-    /* 0x18 */ char Unknown18[0x4];
+    /* 0x18 */ int Unknown18; // how the sources are read: 0 streamed, 1 loaded first, 2 from memory
     /* 0x1C */ int Unknown1C; // when zero, GetFirstFrame makes the audio stream
     /* 0x20 */ void* Unknown20; // a buffer the destructor frees through the memory callbacks func_003DE928 fills in
     /* 0x24 */ int Unknown24; // an async file handle; Unknown20 receives its data
@@ -186,7 +187,8 @@ public:
     /* 0x5C */ AV_MS_TIMER* Unknown5C; // freed through rcmp_sys by the destructor
     /* 0x60 */ int Unknown60; // cleared by the constructors before the init call
     /* 0x64 */ DECODER* mDecoder;
-    /* 0x68 */ char Unknown68[0xC];
+    /* 0x68 */ char Unknown68[0x8];
+    /* 0x70 */ int Unknown70;
     /* 0x74 */ FRAME* mFrame; // the frame GetFrame decoded (no source name)
 };
 
