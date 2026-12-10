@@ -1130,59 +1130,73 @@ int cSSXAudio::func_002A1E20(int index)
 
 INCLUDE_ASM("sound/ssxSpeech", func_002A1E68__9cSSXAudioP6cRider);
 #ifdef SKIP_ASM
-// A finishing place as a speech event bit.
-static inline int placeBit(int place)
-{
-    switch (place) {
-    case 0:
-        return 0x1;
-    case 1:
-        return 0x2;
-    case 2:
-        return 0x4;
-    case 3:
-        return 0x8;
-    case 4:
-        return 0x10;
-    case 5:
-        {
-        bool last = place == 5;
-        return last ? 0x200 : 0x20;
-    }
-    case 6:
-        return 0x40;
-    case 7:
-        return 0x80;
-    case 8:
-        return 0x100;
-    case 9:
-        return 0x200;
-    }
-    return 0;
-}
-
+// The speech event bit for the rider's finishing place: in a multiplayer race, 1 to 0x10 for the first five
+// (0x200 beyond, and 1 or 2 outside a race event); otherwise from the ranked place (0x200 for the sixth). Ported
+// from DevvyDont's matching body.
 int cSSXAudio::func_002A1E68(cRider* rider)
 {
-    cBE::getBE()->getInterface(kInt_Newrace);
     int bit;
+    int place;
+
+    cBE::getBE()->getInterface(kInt_Newrace);
     if (cBENewRaceInterface::newRace.cGamePath == 2) {
         if (func_002A4078()) {
-            if (rider->RaceRanking == 0) {
+            place = rider->RaceRanking;
+            if (place == 0) {
                 bit = 0x1;
-            } else if (rider->RaceRanking == 1) {
+            } else if (place == 1) {
                 bit = 0x2;
-            } else if (rider->RaceRanking == 2) {
+            } else if (place == 2) {
                 bit = 0x4;
-            } else if (rider->RaceRanking == 3) {
+            } else if (place == 3) {
                 bit = 0x8;
             } else {
-                bit = rider->RaceRanking == 4 ? 0x10 : 0x200;
+                bit = place == 4 ? 0x10 : 0x200;
             }
         } else {
-            bit = rider->RaceRanking == 0 ? 0x1 : 0x2;
+            place = rider->RaceRanking;
+            bit = place == 0 ? 0x1 : 0x2;
         }
+        return bit;
     } else {
-        bit = placeBit(cGameModeMan::iRanking[0]);
+        // Retail selects case 5's bit on a condition the compiler folded to true (li 1; movn): a local flag that
+        // is constant here. Testing the place instead gives a run-time compare.
+        int sixthIsLast = 1;
+        switch (cGameModeMan::iRanking[0]) {
+        case 0:
+            bit = 0x1;
+            break;
+        case 1:
+            bit = 0x2;
+            break;
+        case 2:
+            bit = 0x4;
+            break;
+        case 3:
+            bit = 0x8;
+            break;
+        case 4:
+            bit = 0x10;
+            break;
+        case 5:
+            bit = sixthIsLast ? 0x200 : 0x20;
+            break;
+        case 6:
+            bit = 0x40;
+            break;
+        case 7:
+            bit = 0x80;
+            break;
+        case 8:
+            bit = 0x100;
+            break;
+        case 9:
+            bit = 0x200;
+            break;
+        default:
+            bit = 0;
+            break;
+        }
     }
     return bit;
 }
