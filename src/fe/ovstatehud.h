@@ -275,6 +275,10 @@ public:
     void renderText(cFont* font, const tHUDDef* defs, int idx, const char* str, int reflect, const t2Vector* scaleMul,
                     const t2Vector* posOff, const tARGB* color = 0, tRect* rect = 0, int alignX = 127,
                     int alignY = 127);
+    // The same with a 16-bit string (PSP name and signature).
+    void renderText(cFont* font, const tHUDDef* defs, int idx, const unsigned short* str, int reflect,
+                    const t2Vector* scaleMul, const t2Vector* posOff, const tARGB* color = 0, tRect* rect = 0,
+                    int alignX = 127, int alignY = 127);
     // Draws the rider's speed: the units, then the number centred over them (PSP name and signature).
     void renderSpeed(const tHUDDef* defs, cRider* rider, int flags);
     // Unnamed (PS2 only): the collectible count of the current section (element 57 and its icon), grown while
