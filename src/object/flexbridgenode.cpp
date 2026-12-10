@@ -158,9 +158,11 @@ void cFlexBridgeNode::applyForce(const tIntersectInfo& info, const t4Vector& for
         t4Vector normal = xform * FaceNorms[info.Face];
         float offset = relPos * across;
         int index = info.Face / 2;
-        tSpringNode& node = Mesh.Nodes[index];
-        node.F += Mesh.ForceScale * xform.invMult(force);
-        node.T += Mesh.TorqueScale * (normal * force) * offset;
+        // The node addresses are added up as integers to steer codegen (index first, then the array; one for each
+        // statement): plain indexing computes the address once. To clean up later.
+        tSpringNode* nodes = Mesh.Nodes;
+        (*reinterpret_cast<tSpringNode*>(index * sizeof(tSpringNode) + reinterpret_cast<int>(nodes))).F += Mesh.ForceScale * xform.invMult(force);
+        (*reinterpret_cast<tSpringNode*>(index * sizeof(tSpringNode) + reinterpret_cast<int>(nodes))).T += Mesh.TorqueScale * (normal * force) * offset;
     }
 }
 #endif
@@ -169,23 +171,20 @@ INCLUDE_ASM("object/flexbridgenode", updateIntersectInfo__15cFlexBridgeNodeR14tI
 #ifdef SKIP_ASM
 // Adds the motion of the bridge at the point that was hit: each spring node (one per two faces) turns about
 // the bridge's x axis.
-// 96.53%: stack slots of the vector temporaries (see docs/problematic_functions.md). The temporary reused
-// for the position and the final velocity follows the PSP build.
 void cFlexBridgeNode::updateIntersectInfo(tIntersectInfo& info)
 {
     if (info.Face >= 0) {
         int index = info.Face / 2;
         const tSpringNode* nodes = Mesh.Nodes;
         const t4Matrix& xform = *getRootTransform();
-        const tSpringNode& node = nodes[index];
-        t4Vector temp = t4Vector::XAxis * node.W;
-        t4Vector angVel = xform * temp;
-        temp = xform * node.P;
-        t4Vector arm = info.Ipos - temp;
-        t4Vector linear = xform * node.V;
-        t4Vector cross = arm % angVel;
-        temp = linear + cross;
-        info.Ivel += temp;
+        // The address is added up as an integer to steer codegen (index first, then the array); nodes[index]
+        // keeps the result in the other register. To clean up later.
+        const tSpringNode& node =
+            *reinterpret_cast<const tSpringNode*>(index * sizeof(tSpringNode) + reinterpret_cast<int>(nodes));
+        t4Vector angVel = xform * (t4Vector::XAxis * node.W);
+        t4Vector arm = info.Ipos - xform * node.P;
+        t4Vector velocity = xform * node.V + arm % angVel;
+        info.Ivel += velocity;
         info.Iangvel += angVel;
     }
 }
