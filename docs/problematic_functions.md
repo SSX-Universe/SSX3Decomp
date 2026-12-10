@@ -1553,3 +1553,17 @@ written (user-reviewed 2026-12-10); the real current-buffer variable is unconfir
   right after cRandom::init and spills them (frame 0x120, ours 0xF0), and interleaves the stores differently.
 - Tried: the VU tables before the irradiance statics (58.28%); bitfields for the gp colour (59.54%, a reload).
 | _UnknownLib/func_003B0948 | `__23PS2_SONY_CODEC_INTERNAL` | 56.50% | equivalent | Retail keeps the poison (3) stores and links each list head to itself twice; our compiler deletes the dead stores. volatile links give the right size but a different order (50%), so they were not kept. |
+## _Unknown/func_002D2988: func_002D2988__Fii (68.00%)
+
+- **What it is:** the unit's static initialiser (no calls; called as (1, 0xFFFF) by _Unknown/func_002D4060, paired
+  through config/static_inits.txt). It builds cfm_sav.h's colours, 20 copies of a four-point curve (0, 0.004) to
+  (120, 0.07) at D_004D5120..D_004D5360 (placeholder struct tUnknownCurve), the menu colours kBoxSelectedColor to
+  kGraphCursorColor (kText* are tRGB: retail stores three floats and the PSP objects are 0xC bytes), then
+  worldpainterquery.h's region types. Values were recovered by simulating retail's stores; every float
+  constant now matches retail's .lit4.
+- **Differs:** ours has 8 more float stores (7 swc1 + 1 sw): probably two cfm_sav.h colours that this unit's copy
+  of the header did not have, or two of retail's colours folded differently. Scheduling and register use differ
+  throughout, as expected for an unrolled initialiser of ~100 objects.
+- **Tried:** worldpainterquery.h before the curves (43%), the curves and menu colours before cfm_sav.h (33%),
+  file-static curves (no change).
+
