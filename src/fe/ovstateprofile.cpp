@@ -137,12 +137,12 @@ void cOVState_PROFILE::displayOn()
     status->setUnicodeString(text);
     status->setVisible(false);
     char name[64];
-    for (int i = 1, slot = 0; i < 7; i++, slot++) {
+    for (int i = 1; i < 7; i++) {
         sprintf(name, "player%d", i);
         cUIText* player = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32(name)));
-        manager->mpMemCard->GetTitleString(slot, mTitle);
+        manager->mpMemCard->GetTitleString(i - 1, mTitle);
         player->setUnicodeString(mTitle);
-        if (!manager->mpMemCard->HasFileName(slot) && !manager->mpMemCard->IsFileSlotDisabled(slot) &&
+        if (!manager->mpMemCard->HasFileName(i - 1) && !manager->mpMemCard->IsFileSlotDisabled(i - 1) &&
             manager->mpMemCard->IsFormatted()) {
             if (!firstEmpty) {
                 firstEmpty = true;
@@ -152,7 +152,7 @@ void cOVState_PROFILE::displayOn()
                 player->setStatic(true);
             }
         } else if (manager->mpMemCard->IsUsable(manager->mSelectedDevice)) {
-            if (manager->mpMemCard->IsFileSlotDisabled(slot)) {
+            if (manager->mpMemCard->IsFileSlotDisabled(i - 1)) {
                 player->setStatic(true);
                 player->setUseStaticColour(true);
             } else {
