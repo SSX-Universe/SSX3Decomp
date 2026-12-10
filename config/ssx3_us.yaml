@@ -1091,31 +1091,8 @@ segments:
       - [0x2633d8, cpp, render/bxps2ds]
       - [0x265360, cpp, render/bxps2deferman]
       - [0x266e40, cpp, render/bxps2tex]
-      - [0x26a1f8, cpp, _Unknown/func_003691F8]  # needs to be sorted
-      - [0x26a5d8, cpp, _Unknown/func_003695D8]  # needs to be sorted
-      - [0x26a610, cpp, _Unknown/func_00369610]  # needs to be sorted
-      - [0x26a690, cpp, _Unknown/func_00369690]  # needs to be sorted
-      - [0x26a6c8, cpp, _Unknown/func_003696C8]  # needs to be sorted
-      - [0x26a890, cpp, _Unknown/func_00369890]  # needs to be sorted
-      - [0x26a8a0, cpp, _Unknown/func_003698A0]  # needs to be sorted
-      - [0x26a8e0, cpp, _Unknown/cGraphicsMan_AddBlendedMatrix]  # needs to be sorted
-      - [0x26aa78, cpp, _Unknown/func_00369A78]  # needs to be sorted
-      - [0x26ac28, cpp, _Unknown/func_00369C28]  # needs to be sorted
-      - [0x26acb0, cpp, _Unknown/func_00369CB0]  # needs to be sorted
-      - [0x26acf8, cpp, _Unknown/func_00369CF8]  # needs to be sorted
-      - [0x26aff0, cpp, _Unknown/func_00369FF0]  # needs to be sorted
-      - [0x26aff8, cpp, _Unknown/cGraphicsMan_UploadTextures]  # needs to be sorted
-      - [0x26b020, cpp, _Unknown/func_0036A020]  # needs to be sorted
-      - [0x26b048, cpp, _Unknown/func_0036A048]  # needs to be sorted
-      - [0x26b190, cpp, _Unknown/func_0036A190]  # needs to be sorted
-      - [0x26b1b0, cpp, _Unknown/func_0036A1B0]  # needs to be sorted
-      - [0x26b1c0, cpp, _Unknown/cGarbageMan]
-      - [0x26b2c0, cpp, _Unknown/func_0036A2C0]  # needs to be sorted
-      - [0x26b3b0, cpp, _Unknown/func_0036A3B0]  # needs to be sorted
-      - [0x26b3e0, cpp, _Unknown/func_0036A3E0]  # needs to be sorted
-      - [0x26b428, cpp, _Unknown/func_0036A428]  # needs to be sorted
-      - [0x26ba60, cpp, _Unknown/func_0036AA60]  # needs to be sorted
-      - [0x26bba0, cpp, _Unknown/cPS2GraphicsMan_36ABA0]
+      - [0x26a1f8, cpp, render/graphicsman]
+      - [0x26b428, cpp, render/ps2glow]
       - [0x26dbf8, cpp, render/particle]
       - [0x2728e8, cpp, _Unknown/func_003718E8]  # needs to be sorted
       - [0x272940, cpp, _Unknown/func_00371940]  # needs to be sorted
@@ -1186,7 +1163,7 @@ segments:
       - [0x294048, cpp, _Unknown/func_00393048]  # needs to be sorted
       - [0x294fa8, cpp, _Unknown/func_00393FA8]  # needs to be sorted
       - [0x294fb0, cpp, _Unknown/func_00393FB0]  # needs to be sorted
-      - [0x294fb8, cpp, render/graphicsman]
+      - [0x294fb8, cpp, inline/graphicsman_393FB8]
       - [0x295b38, cpp, inline/garbageman_394B38]
       - [0x295b68, cpp, _Unknown/func_00394B68]  # needs to be sorted
       - [0x295b70, cpp, inline/bezierman_394B78]
@@ -2601,7 +2578,7 @@ segments:
       - [0x393f30, .rodata, render/font]
       - [0x393f60, rodata]
       - [0x3946d8, rodata]
-      - [0x394d30, .rodata, render/graphicsman]
+      - [0x394d30, .rodata, inline/graphicsman_393FB8]
       - [0x394d50, rodata]
       - [0x394d60, .rodata, ui/uianimation]
       - [0x394d80, .rodata, ui/uiengine]
@@ -3196,7 +3173,7 @@ segments:
       - [0x3a5040, sdata, object/railmannode]
       - [0x3a5058, sdata, _Unknown/func_00363490]
       - [0x3a5060, sdata, render/bxps2tex]
-      - [0x3a51a0, .sdata, _Unknown/func_003696C8]
+      - [0x3a51a0, .sdata, render/graphicsman]
       - [0x3a51a8, sdata]
       - [0x3a51b0, .sdata, render/tube]
       - [0x3a5240, sdata]

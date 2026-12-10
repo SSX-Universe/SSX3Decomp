@@ -36,7 +36,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `main/memcard` | 118 | 2 | 0 | 120 |
 | `sound/ssxSFX` | 116 | 4 | 0 | 120 |
 | `fe/festaterewards` | 117 | 2 | 0 | 119 |
-| `render/graphicsman` | 115 | 0 | 0 | 115 |
+| `inline/graphicsman_393FB8` | 115 | 0 | 0 | 115 |
 | `wscript/wscriptfunc` | 112 | 3 | 0 | 115 |
 | `camera/race/racealgorithms` | 111 | 2 | 0 | 113 |
 | `wscript/wscriptman` | 111 | 0 | 0 | 111 |
@@ -171,6 +171,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `be/beintscore` | 24 | 0 | 0 | 24 |
 | `inline/ovstatepause_2215F0` | 24 | 0 | 0 | 24 |
 | `intersect/tree` | 24 | 0 | 0 | 24 |
+| `render/graphicsman` | 24 | 0 | 0 | 24 |
 | `fe/fereal` | 21 | 2 | 0 | 23 |
 | `fe/festatememcard` | 22 | 1 | 0 | 23 |
 | `inline/ssxapp_2438F0` | 23 | 0 | 0 | 23 |
@@ -318,6 +319,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `object/flexbridgenode` | 11 | 1 | 0 | 12 |
 | `object/floatingnode` | 12 | 0 | 0 | 12 |
 | `object/railmodifier` | 10 | 2 | 0 | 12 |
+| `render/ps2glow` | 10 | 2 | 0 | 12 |
 | `sound/ps2soundman` | 12 | 0 | 0 | 12 |
 | `ui/uianimation` | 12 | 0 | 0 | 12 |
 | `util/ssxstatsman` | 12 | 0 | 0 | 12 |
@@ -344,7 +346,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `util/consoleconfig` | 11 | 0 | 0 | 11 |
 | `visualfx/snowfall` | 11 | 0 | 0 | 11 |
 | `world/streamman` | 11 | 0 | 0 | 11 |
-| `_Unknown/cPS2GraphicsMan_36ABA0` | 9 | 1 | 0 | 10 |
 | `ai/control/gatecontrol` | 10 | 0 | 0 | 10 |
 | `ai/motion/airmotion` | 9 | 1 | 0 | 10 |
 | `animation/animdatabase` | 10 | 0 | 0 | 10 |
@@ -582,7 +583,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `visualfx/fog` | 4 | 0 | 0 | 4 |
 | `visualfx/ps2lensfx` | 3 | 1 | 0 | 4 |
 | `worldpainter/worldpainterlayer` | 4 | 0 | 0 | 4 |
-| `_Unknown/cGarbageMan` | 3 | 0 | 0 | 3 |
 | `_Unknown/cSSXAudio_289D60` | 3 | 0 | 0 | 3 |
 | `_Unknown/func_00177650` | 3 | 0 | 0 | 3 |
 | `_Unknown/func_00178F58` | 3 | 0 | 0 | 3 |
@@ -729,8 +729,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/cDangerMan_DeleteTrackedDangerElemRecord` | 1 | 0 | 0 | 1 |
 | `_Unknown/cExecutionMan_postpause` | 1 | 0 | 0 | 1 |
 | `_Unknown/cExecutionMan_prepause` | 1 | 0 | 0 | 1 |
-| `_Unknown/cGraphicsMan_AddBlendedMatrix` | 1 | 0 | 0 | 1 |
-| `_Unknown/cGraphicsMan_UploadTextures` | 1 | 0 | 0 | 1 |
 | `_Unknown/cLightMan_ctor` | 1 | 0 | 0 | 1 |
 | `_Unknown/cMemCard_CreateInstance` | 1 | 0 | 0 | 1 |
 | `_Unknown/cMemCard_DeleteInstance` | 1 | 0 | 0 | 1 |
@@ -1129,27 +1127,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_00361D48` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00361D90` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00361E10` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_003691F8` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_003695D8` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_00369610` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_00369690` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_003696C8` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_00369890` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_003698A0` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_00369A78` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_00369C28` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_00369CB0` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_00369CF8` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_00369FF0` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_0036A020` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_0036A048` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_0036A190` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_0036A1B0` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_0036A2C0` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_0036A3B0` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_0036A3E0` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_0036A428` | 0 | 1 | 0 | 1 |
-| `_Unknown/func_0036AA60` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003718E8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00371940` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00371A58` | 1 | 0 | 0 | 1 |
@@ -2182,32 +2159,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cGame::updateAI` | Matching | 99.33% | 696 |
 | `cGame::preUpdateOnline` | Matching | 89.90% | 40 |
 
-### `_Unknown/cGarbageMan`
-
-3 matching, 0 partial, 0 not started (3 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cGarbageMan::Update` | Matching | 99.90% | 168 |
-| `cGarbageMan::Purge` | Matching | 91.67% | 48 |
-| `cGarbageMan::Trash` | Matching | 89.90% | 40 |
-
-### `_Unknown/cGraphicsMan_AddBlendedMatrix`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cGraphicsMan::AddBlendedMatrix(tMdfBlendedMatrix &)` | Matching | 98.92% | 408 |
-
-### `_Unknown/cGraphicsMan_UploadTextures`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cGraphicsMan::UploadTextures` | Matching | 100.00% | 40 |
-
 ### `_Unknown/cLightMan_ctor`
 
 1 matching, 0 partial, 0 not started (1 total)
@@ -2291,23 +2242,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cPS2BezierMan::cPS2BezierMan(void)` | Matching | 95.00% | 80 |
-
-### `_Unknown/cPS2GraphicsMan_36ABA0`
-
-9 matching, 1 partial, 0 not started (10 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cPS2GraphicsMan::func_0036B5E8(int, char **)` | Matching | 100.00% | 1008 |
-| `cPS2GraphicsMan::func_0036C188(int, int, int, int, int, char **)` | Matching | 99.99% | 528 |
-| `cPS2GraphicsMan::func_0036AC00(int, unsigned long **, char **)` | Matching | 99.98% | 544 |
-| `cPS2GraphicsMan::func_0036C790(int, unsigned long **, char **)` | Matching | 99.96% | 1128 |
-| `cPS2GraphicsMan::func_0036B9D8(int, int, int, int, int, int, int, float, int, int, int, int, char **)` | Matching | 99.79% | 1968 |
-| `cPS2GraphicsMan::func_0036C398(int, int, int, int, int, int, int, int, int, int, char **)` | Matching | 99.57% | 936 |
-| `cPS2GraphicsMan::func_0036AE20(int, int, int, int, char **)` | Matching | 99.51% | 824 |
-| `cPS2GraphicsMan::func_0036ABA0(int)` | Matching | 95.67% | 96 |
-| `cPS2GraphicsMan::func_0036C740(int)` | Matching | 94.65% | 80 |
-| `cPS2GraphicsMan::func_0036B158(int, int, char **)` | Partial | 71.39% | 1168 |
 
 ### `_Unknown/cPS2GraphicsMan_395288`
 
@@ -5720,174 +5654,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `func_00361E10()` | Matching | 100.00% | 32 |
-
-### `_Unknown/func_003691F8`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cGraphicsMan::cGraphicsMan(void)` | Matching | 99.59% | 992 |
-
-### `_Unknown/func_003695D8`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cGraphicsMan::~cGraphicsMan(void)` | Matching | 92.79% | 56 |
-
-### `_Unknown/func_00369610`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cGraphicsMan::ForceActiveDrawState(sDrawState const &)` | Matching | 96.88% | 128 |
-
-### `_Unknown/func_00369690`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cGraphicsMan::func_00369690(int, tTextureRef const *)` | Matching | 100.00% | 56 |
-
-### `_Unknown/func_003696C8`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cGraphicsMan::GetTextureID(char *)` | Matching | 100.00% | 456 |
-
-### `_Unknown/func_00369890`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cGraphicsMan::InitTextureFiles(int, char const **)` | Matching | 100.00% | 16 |
-
-### `_Unknown/func_003698A0`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cGraphicsMan::ResetBlendedMatrixHistory` | Matching | 93.75% | 64 |
-
-### `_Unknown/func_00369A78`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_00369A78(tMdfBlendedMatrix const *, tMdfBlendedMatrix const *, int, int, int)` | Matching | 99.07% | 432 |
-
-### `_Unknown/func_00369C28`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cGraphicsMan::FlushRenderer` | Matching | 99.94% | 136 |
-
-### `_Unknown/func_00369CB0`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cGraphicsMan::RenderModel(tInstanceRecord const *, t4Matrix const *, t4Matrix const *, int)` | Matching | 94.44% | 72 |
-
-### `_Unknown/func_00369CF8`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cGraphicsMan::RenderIndexedTriList(int, int, unsigned char const *, t3Vector const *, t2Vector const *, tARGB const *, t3Vector const &)` | Matching | 99.47% | 760 |
-
-### `_Unknown/func_00369FF0`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cGraphicsMan::update` | Matching | 100.00% | 8 |
-
-### `_Unknown/func_0036A020`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cGraphicsMan::PurgeTextures` | Matching | 100.00% | 40 |
-
-### `_Unknown/func_0036A048`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cGraphicsMan::func_0036A048(t4Matrix const &, tARGB const &, int)` | Matching | 98.78% | 328 |
-
-### `_Unknown/func_0036A190`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cGraphicsMan::DeleteGridMesh(cGridMesh *)` | Matching | 87.50% | 32 |
-
-### `_Unknown/func_0036A1B0`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_0036A1B0` | Matching | 100.00% | 16 |
-
-### `_Unknown/func_0036A2C0`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cGraphicsMan::DeformMeshMatrix(t4Matrix &)` | Matching | 98.33% | 240 |
-
-### `_Unknown/func_0036A3B0`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_0036A3B0(unsigned int)` | Matching | 91.67% | 48 |
-
-### `_Unknown/func_0036A3E0`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_0036A3E0(unsigned short, unsigned short)` | Matching | 94.44% | 72 |
-
-### `_Unknown/func_0036A428`
-
-0 matching, 1 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cPS2GraphicsMan::func_0036A428(char *, int)` | Partial | 97.23% | 1592 |
-
-### `_Unknown/func_0036AA60`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cPS2GraphicsMan::func_0036AA60(int, int, char **)` | Matching | 98.75% | 320 |
 
 ### `_Unknown/func_003718E8`
 
@@ -19647,6 +19413,128 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `cGateControl::~cGateControl(void)` | Matching | 0.00% | 352 |
 
+### `inline/graphicsman_393FB8`
+
+115 matching, 0 partial, 0 not started (115 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cGraphicsMan::SetAIUpdatesPerRender(int)` | Matching | 100.00% | 8 |
+| `cGraphicsMan::IsRenderReady` | Matching | 100.00% | 8 |
+| `cGraphicsMan::IsRenderIdle` | Matching | 100.00% | 8 |
+| `cGraphicsMan::SetNumViews(int)` | Matching | 100.00% | 8 |
+| `cGraphicsMan::GetNumViews(void) const` | Matching | 100.00% | 8 |
+| `cGraphicsMan::SetViewIndex(int)` | Matching | 100.00% | 8 |
+| `cGraphicsMan::GetViewIndex(void) const` | Matching | 100.00% | 8 |
+| `cGraphicsMan::setSpecularTextureId(int, eRenderStateQueryId)` | Matching | 100.00% | 16 |
+| `cGraphicsMan::getSpecularTextureId(eRenderStateQueryId) const` | Matching | 100.00% | 16 |
+| `cGraphicsMan::setPatchSpecularTextureId(int, eRenderStateQueryId)` | Matching | 100.00% | 16 |
+| `cGraphicsMan::getPatchSpecularTextureId(eRenderStateQueryId) const` | Matching | 100.00% | 16 |
+| `cGraphicsMan::setSnowSparkleTextureId(int, eRenderStateQueryId)` | Matching | 100.00% | 16 |
+| `cGraphicsMan::getSnowSparkleTextureId(eRenderStateQueryId) const` | Matching | 100.00% | 16 |
+| `cGraphicsMan::setRimTextureId(int, eRenderStateQueryId)` | Matching | 100.00% | 16 |
+| `cGraphicsMan::getRimTextureId(eRenderStateQueryId) const` | Matching | 100.00% | 16 |
+| `cGraphicsMan::setisInNIS(int, eRenderStateQueryId)` | Matching | 100.00% | 16 |
+| `cGraphicsMan::getisInNIS(eRenderStateQueryId) const` | Matching | 100.00% | 16 |
+| `cGraphicsMan::setSnowSparkleDensity(float, eRenderStateQueryId)` | Matching | 100.00% | 16 |
+| `cGraphicsMan::getSnowSparkleDensity(eRenderStateQueryId) const` | Matching | 100.00% | 16 |
+| `cGraphicsMan::setDrawDistance(float, eRenderStateQueryId)` | Matching | 100.00% | 16 |
+| `cGraphicsMan::getDrawDistance(eRenderStateQueryId) const` | Matching | 100.00% | 16 |
+| `cGraphicsMan::setFogDensity(float, eRenderStateQueryId)` | Matching | 100.00% | 16 |
+| `cGraphicsMan::getFogDensity(eRenderStateQueryId) const` | Matching | 100.00% | 16 |
+| `cGraphicsMan::setFogColourR(float, eRenderStateQueryId)` | Matching | 100.00% | 16 |
+| `cGraphicsMan::getFogColourR(eRenderStateQueryId) const` | Matching | 100.00% | 16 |
+| `cGraphicsMan::setFogColourG(float, eRenderStateQueryId)` | Matching | 100.00% | 16 |
+| `cGraphicsMan::getFogColourG(eRenderStateQueryId) const` | Matching | 100.00% | 16 |
+| `cGraphicsMan::setFogColourB(float, eRenderStateQueryId)` | Matching | 100.00% | 16 |
+| `cGraphicsMan::getFogColourB(eRenderStateQueryId) const` | Matching | 100.00% | 16 |
+| `cGraphicsMan::setFogNear(float, eRenderStateQueryId)` | Matching | 100.00% | 16 |
+| `cGraphicsMan::getFogNear(eRenderStateQueryId) const` | Matching | 100.00% | 16 |
+| `cGraphicsMan::setFogFar(float, eRenderStateQueryId)` | Matching | 100.00% | 16 |
+| `cGraphicsMan::getFogFar(eRenderStateQueryId) const` | Matching | 100.00% | 16 |
+| `cGraphicsMan::setScreenTintScaleR(float, eRenderStateQueryId)` | Matching | 100.00% | 16 |
+| `cGraphicsMan::getScreenTintScaleR(eRenderStateQueryId) const` | Matching | 100.00% | 16 |
+| `cGraphicsMan::setScreenTintScaleG(float, eRenderStateQueryId)` | Matching | 100.00% | 16 |
+| `cGraphicsMan::getScreenTintScaleG(eRenderStateQueryId) const` | Matching | 100.00% | 16 |
+| `cGraphicsMan::setScreenTintScaleB(float, eRenderStateQueryId)` | Matching | 100.00% | 16 |
+| `cGraphicsMan::getScreenTintScaleB(eRenderStateQueryId) const` | Matching | 100.00% | 16 |
+| `cGraphicsMan::setScreenTintOffsetR(float, eRenderStateQueryId)` | Matching | 100.00% | 16 |
+| `cGraphicsMan::getScreenTintOffsetR(eRenderStateQueryId) const` | Matching | 100.00% | 16 |
+| `cGraphicsMan::setScreenTintOffsetG(float, eRenderStateQueryId)` | Matching | 100.00% | 16 |
+| `cGraphicsMan::getScreenTintOffsetG(eRenderStateQueryId) const` | Matching | 100.00% | 16 |
+| `cGraphicsMan::setScreenTintOffsetB(float, eRenderStateQueryId)` | Matching | 100.00% | 16 |
+| `cGraphicsMan::getScreenTintOffsetB(eRenderStateQueryId) const` | Matching | 100.00% | 16 |
+| `cGraphicsMan::GetTexel(unsigned int, float, float, eGMFilterMode)` | Matching | 100.00% | 32 |
+| `cGraphicsMan::SetScreenOffset(int, int)` | Matching | 87.50% | 32 |
+| `cGraphicsMan::GetScreenXOffset` | Matching | 83.33% | 24 |
+| `cGraphicsMan::GetScreenYOffset` | Matching | 83.33% | 24 |
+| `cGraphicsMan::RemoveScreenGrabTexture(tScreenGrabHandle &)` | Matching | 0.00% | 8 |
+| `cGraphicsMan::TakeScreenGrab(tScreenGrabHandle const &)` | Matching | 0.00% | 8 |
+| `cGraphicsMan::SetActiveDrawState(sDrawState const &)` | Matching | 0.00% | 8 |
+| `cGraphicsMan::ActiveDrawState(void) const` | Matching | 0.00% | 8 |
+| `cGraphicsMan::SetActiveTexture(int, unsigned int)` | Matching | 0.00% | 8 |
+| `cGraphicsMan::SetDefaultDrawState` | Matching | 0.00% | 64 |
+| `cGraphicsMan::SetDrawState(sDrawState const &)` | Matching | 0.00% | 48 |
+| `cGraphicsMan::CurrentDrawState` | Matching | 0.00% | 8 |
+| `cGraphicsMan::CurrentDrawState(void) const` | Matching | 0.00% | 8 |
+| `cGraphicsMan::SetDepthMask(int)` | Matching | 0.00% | 48 |
+| `cGraphicsMan::SetDrawLayer(int)` | Matching | 0.00% | 40 |
+| `cGraphicsMan::SetConstantColour(tARGB, int)` | Matching | 0.00% | 88 |
+| `cGraphicsMan::func_00394418(tARGB, int)` | Matching | 0.00% | 88 |
+| `cGraphicsMan::SetBlendMode(int, unsigned int)` | Matching | 0.00% | 56 |
+| `cGraphicsMan::SetAlphaSort(int, unsigned int)` | Matching | 0.00% | 80 |
+| `cGraphicsMan::SetTextureClamp(int, unsigned int)` | Matching | 0.00% | 56 |
+| `cGraphicsMan::SetAlphaSortKey(unsigned int)` | Matching | 0.00% | 40 |
+| `cGraphicsMan::GetDrawLayer(void) const` | Matching | 0.00% | 24 |
+| `cGraphicsMan::GetBlendMode(void) const` | Matching | 0.00% | 24 |
+| `cGraphicsMan::GetAlphaSort(void) const` | Matching | 0.00% | 16 |
+| `cGraphicsMan::GetAlphaSortRef(void) const` | Matching | 0.00% | 32 |
+| `cGraphicsMan::ClearProjTextures` | Matching | 0.00% | 8 |
+| `cGraphicsMan::AddProjectiveTexture(t4Vector const &, t4Matrix const &, t4Matrix const &, float, int)` | Matching | 0.00% | 8 |
+| `cGraphicsMan::RenderLineStrip(int, char *, float)` | Matching | 0.00% | 8 |
+| `cGraphicsMan::RenderBoardTrail(t3Vector const &, tColourUVVertex *, unsigned short *, int, unsigned short *, int, unsigned short *, int)` | Matching | 0.00% | 8 |
+| `cGraphicsMan::RenderMultipleBoardTrails(BoardTrailInfoT *, int)` | Matching | 0.00% | 8 |
+| `cGraphicsMan::RenderBoardWake(tBoardWakeVertex **, int, int, int, int, float, float)` | Matching | 0.00% | 8 |
+| `cGraphicsMan::SetShinyBoarder(bool)` | Matching | 0.00% | 8 |
+| `cGraphicsMan::GetNumTexRefs(void) const` | Matching | 0.00% | 8 |
+| `cGraphicsMan::GetTexRef(int) const` | Matching | 0.00% | 24 |
+| `cGraphicsMan::DrawCharShadowModel(tMdfModelHeader const *, char const *, tARGB const &)` | Matching | 0.00% | 8 |
+| `cGraphicsMan::SectionLoaded(unsigned int)` | Matching | 0.00% | 8 |
+| `cGraphicsMan::InitGlobalBuffer(tGlobalBuffer *, tResourceID const *)` | Matching | 0.00% | 8 |
+| `cGraphicsMan::PurgeGlobalBuffer(tResourceID const *)` | Matching | 0.00% | 8 |
+| `cGraphicsMan::InitGlobalRGBBuffer(tGlobalBuffer *, tResourceID const *)` | Matching | 0.00% | 8 |
+| `cGraphicsMan::PurgeGlobalRGBBuffer(tResourceID const *)` | Matching | 0.00% | 8 |
+| `cGraphicsMan::PurgeMeshData` | Matching | 0.00% | 8 |
+| `cGraphicsMan::RemapModelMaterialId(tMdfModelHeader *, char *, char *, int)` | Matching | 0.00% | 8 |
+| `cGraphicsMan::ResolveCharModel(tMdfModelHeader *, char *, int *, int &, tMdfBlendedMatrix *, float *)` | Matching | 0.00% | 8 |
+| `cGraphicsMan::InitCharModelPart(tMdfModelHeader *, int, tMdfBlendedMatrix *, t4Matrix const *)` | Matching | 0.00% | 8 |
+| `cGraphicsMan::GenerateBlendedMatrices(t4Matrix const *, int *, tMdfBlendedMatrix const *, int, t4Matrix *)` | Matching | 0.00% | 8 |
+| `cGraphicsMan::PurgeCharModel(tMdfModelHeader *)` | Matching | 0.00% | 8 |
+| `cGraphicsMan::PurgeCharModels` | Matching | 0.00% | 8 |
+| `cGraphicsMan::getCurrentFrameCount` | Matching | 0.00% | 8 |
+| `cGraphicsMan::UpdateFullScreenEffects(int)` | Matching | 0.00% | 8 |
+| `cGraphicsMan::RenderFullScreenEffects(int)` | Matching | 0.00% | 8 |
+| `cGraphicsMan::getGraphicsMan` | Matching | 0.00% | 8 |
+| `cGraphicsMan::SetSpecID(int)` | Matching | 0.00% | 8 |
+| `cGraphicsMan::GetSpecID` | Matching | 0.00% | 8 |
+| `cGraphicsMan::SetCharSpecID(int, int)` | Matching | 0.00% | 16 |
+| `cGraphicsMan::GetCharSpecID(int)` | Matching | 0.00% | 16 |
+| `cGraphicsMan::SetPatchSpecID(int)` | Matching | 0.00% | 8 |
+| `cGraphicsMan::GetPatchSpecID` | Matching | 0.00% | 8 |
+| `cGraphicsMan::SkipNextPageFlip` | Matching | 0.00% | 16 |
+| `cGraphicsMan::loadexecpurge` | Matching | 0.00% | 8 |
+| `cGraphicsMan::SetPixelTest(int, int, unsigned int)` | Matching | 0.00% | 128 |
+| `cGraphicsMan::SetTexture(int, unsigned int)` | Matching | 0.00% | 24 |
+| `cGraphicsMan::PushDrawState` | Matching | 0.00% | 64 |
+| `cGraphicsMan::PopDrawState` | Matching | 0.00% | 16 |
+| `cGraphicsMan::DrawStateChanged` | Matching | 0.00% | 216 |
+| `cGraphicsMan::setEffectTexMap(int, int)` | Matching | 0.00% | 16 |
+| `cGraphicsMan::getEffectTexMap(int) const` | Matching | 0.00% | 16 |
+| `cGraphicsMan::getIntensity(float, int)` | Matching | 0.00% | 208 |
+| `cGraphicsMan::getIntensityInv(float, int)` | Matching | 0.00% | 128 |
+| `cGraphicsMan::calcLightPowf(float, int)` | Matching | 0.00% | 184 |
+| `cGraphicsMan::adjustDistanceIntensity(float, float)` | Matching | 0.00% | 96 |
+
 ### `inline/groundmotion_140D80`
 
 1 matching, 0 partial, 0 not started (1 total)
@@ -25390,125 +25278,34 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `render/graphicsman`
 
-115 matching, 0 partial, 0 not started (115 total)
+24 matching, 0 partial, 0 not started (24 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `cGraphicsMan::SetAIUpdatesPerRender(int)` | Matching | 100.00% | 8 |
-| `cGraphicsMan::IsRenderReady` | Matching | 100.00% | 8 |
-| `cGraphicsMan::IsRenderIdle` | Matching | 100.00% | 8 |
-| `cGraphicsMan::SetNumViews(int)` | Matching | 100.00% | 8 |
-| `cGraphicsMan::GetNumViews(void) const` | Matching | 100.00% | 8 |
-| `cGraphicsMan::SetViewIndex(int)` | Matching | 100.00% | 8 |
-| `cGraphicsMan::GetViewIndex(void) const` | Matching | 100.00% | 8 |
-| `cGraphicsMan::setSpecularTextureId(int, eRenderStateQueryId)` | Matching | 100.00% | 16 |
-| `cGraphicsMan::getSpecularTextureId(eRenderStateQueryId) const` | Matching | 100.00% | 16 |
-| `cGraphicsMan::setPatchSpecularTextureId(int, eRenderStateQueryId)` | Matching | 100.00% | 16 |
-| `cGraphicsMan::getPatchSpecularTextureId(eRenderStateQueryId) const` | Matching | 100.00% | 16 |
-| `cGraphicsMan::setSnowSparkleTextureId(int, eRenderStateQueryId)` | Matching | 100.00% | 16 |
-| `cGraphicsMan::getSnowSparkleTextureId(eRenderStateQueryId) const` | Matching | 100.00% | 16 |
-| `cGraphicsMan::setRimTextureId(int, eRenderStateQueryId)` | Matching | 100.00% | 16 |
-| `cGraphicsMan::getRimTextureId(eRenderStateQueryId) const` | Matching | 100.00% | 16 |
-| `cGraphicsMan::setisInNIS(int, eRenderStateQueryId)` | Matching | 100.00% | 16 |
-| `cGraphicsMan::getisInNIS(eRenderStateQueryId) const` | Matching | 100.00% | 16 |
-| `cGraphicsMan::setSnowSparkleDensity(float, eRenderStateQueryId)` | Matching | 100.00% | 16 |
-| `cGraphicsMan::getSnowSparkleDensity(eRenderStateQueryId) const` | Matching | 100.00% | 16 |
-| `cGraphicsMan::setDrawDistance(float, eRenderStateQueryId)` | Matching | 100.00% | 16 |
-| `cGraphicsMan::getDrawDistance(eRenderStateQueryId) const` | Matching | 100.00% | 16 |
-| `cGraphicsMan::setFogDensity(float, eRenderStateQueryId)` | Matching | 100.00% | 16 |
-| `cGraphicsMan::getFogDensity(eRenderStateQueryId) const` | Matching | 100.00% | 16 |
-| `cGraphicsMan::setFogColourR(float, eRenderStateQueryId)` | Matching | 100.00% | 16 |
-| `cGraphicsMan::getFogColourR(eRenderStateQueryId) const` | Matching | 100.00% | 16 |
-| `cGraphicsMan::setFogColourG(float, eRenderStateQueryId)` | Matching | 100.00% | 16 |
-| `cGraphicsMan::getFogColourG(eRenderStateQueryId) const` | Matching | 100.00% | 16 |
-| `cGraphicsMan::setFogColourB(float, eRenderStateQueryId)` | Matching | 100.00% | 16 |
-| `cGraphicsMan::getFogColourB(eRenderStateQueryId) const` | Matching | 100.00% | 16 |
-| `cGraphicsMan::setFogNear(float, eRenderStateQueryId)` | Matching | 100.00% | 16 |
-| `cGraphicsMan::getFogNear(eRenderStateQueryId) const` | Matching | 100.00% | 16 |
-| `cGraphicsMan::setFogFar(float, eRenderStateQueryId)` | Matching | 100.00% | 16 |
-| `cGraphicsMan::getFogFar(eRenderStateQueryId) const` | Matching | 100.00% | 16 |
-| `cGraphicsMan::setScreenTintScaleR(float, eRenderStateQueryId)` | Matching | 100.00% | 16 |
-| `cGraphicsMan::getScreenTintScaleR(eRenderStateQueryId) const` | Matching | 100.00% | 16 |
-| `cGraphicsMan::setScreenTintScaleG(float, eRenderStateQueryId)` | Matching | 100.00% | 16 |
-| `cGraphicsMan::getScreenTintScaleG(eRenderStateQueryId) const` | Matching | 100.00% | 16 |
-| `cGraphicsMan::setScreenTintScaleB(float, eRenderStateQueryId)` | Matching | 100.00% | 16 |
-| `cGraphicsMan::getScreenTintScaleB(eRenderStateQueryId) const` | Matching | 100.00% | 16 |
-| `cGraphicsMan::setScreenTintOffsetR(float, eRenderStateQueryId)` | Matching | 100.00% | 16 |
-| `cGraphicsMan::getScreenTintOffsetR(eRenderStateQueryId) const` | Matching | 100.00% | 16 |
-| `cGraphicsMan::setScreenTintOffsetG(float, eRenderStateQueryId)` | Matching | 100.00% | 16 |
-| `cGraphicsMan::getScreenTintOffsetG(eRenderStateQueryId) const` | Matching | 100.00% | 16 |
-| `cGraphicsMan::setScreenTintOffsetB(float, eRenderStateQueryId)` | Matching | 100.00% | 16 |
-| `cGraphicsMan::getScreenTintOffsetB(eRenderStateQueryId) const` | Matching | 100.00% | 16 |
-| `cGraphicsMan::GetTexel(unsigned int, float, float, eGMFilterMode)` | Matching | 100.00% | 32 |
-| `cGraphicsMan::SetScreenOffset(int, int)` | Matching | 87.50% | 32 |
-| `cGraphicsMan::GetScreenXOffset` | Matching | 83.33% | 24 |
-| `cGraphicsMan::GetScreenYOffset` | Matching | 83.33% | 24 |
-| `cGraphicsMan::RemoveScreenGrabTexture(tScreenGrabHandle &)` | Matching | 0.00% | 8 |
-| `cGraphicsMan::TakeScreenGrab(tScreenGrabHandle const &)` | Matching | 0.00% | 8 |
-| `cGraphicsMan::SetActiveDrawState(sDrawState const &)` | Matching | 0.00% | 8 |
-| `cGraphicsMan::ActiveDrawState(void) const` | Matching | 0.00% | 8 |
-| `cGraphicsMan::SetActiveTexture(int, unsigned int)` | Matching | 0.00% | 8 |
-| `cGraphicsMan::SetDefaultDrawState` | Matching | 0.00% | 64 |
-| `cGraphicsMan::SetDrawState(sDrawState const &)` | Matching | 0.00% | 48 |
-| `cGraphicsMan::CurrentDrawState` | Matching | 0.00% | 8 |
-| `cGraphicsMan::CurrentDrawState(void) const` | Matching | 0.00% | 8 |
-| `cGraphicsMan::SetDepthMask(int)` | Matching | 0.00% | 48 |
-| `cGraphicsMan::SetDrawLayer(int)` | Matching | 0.00% | 40 |
-| `cGraphicsMan::SetConstantColour(tARGB, int)` | Matching | 0.00% | 88 |
-| `cGraphicsMan::func_00394418(tARGB, int)` | Matching | 0.00% | 88 |
-| `cGraphicsMan::SetBlendMode(int, unsigned int)` | Matching | 0.00% | 56 |
-| `cGraphicsMan::SetAlphaSort(int, unsigned int)` | Matching | 0.00% | 80 |
-| `cGraphicsMan::SetTextureClamp(int, unsigned int)` | Matching | 0.00% | 56 |
-| `cGraphicsMan::SetAlphaSortKey(unsigned int)` | Matching | 0.00% | 40 |
-| `cGraphicsMan::GetDrawLayer(void) const` | Matching | 0.00% | 24 |
-| `cGraphicsMan::GetBlendMode(void) const` | Matching | 0.00% | 24 |
-| `cGraphicsMan::GetAlphaSort(void) const` | Matching | 0.00% | 16 |
-| `cGraphicsMan::GetAlphaSortRef(void) const` | Matching | 0.00% | 32 |
-| `cGraphicsMan::ClearProjTextures` | Matching | 0.00% | 8 |
-| `cGraphicsMan::AddProjectiveTexture(t4Vector const &, t4Matrix const &, t4Matrix const &, float, int)` | Matching | 0.00% | 8 |
-| `cGraphicsMan::RenderLineStrip(int, char *, float)` | Matching | 0.00% | 8 |
-| `cGraphicsMan::RenderBoardTrail(t3Vector const &, tColourUVVertex *, unsigned short *, int, unsigned short *, int, unsigned short *, int)` | Matching | 0.00% | 8 |
-| `cGraphicsMan::RenderMultipleBoardTrails(BoardTrailInfoT *, int)` | Matching | 0.00% | 8 |
-| `cGraphicsMan::RenderBoardWake(tBoardWakeVertex **, int, int, int, int, float, float)` | Matching | 0.00% | 8 |
-| `cGraphicsMan::SetShinyBoarder(bool)` | Matching | 0.00% | 8 |
-| `cGraphicsMan::GetNumTexRefs(void) const` | Matching | 0.00% | 8 |
-| `cGraphicsMan::GetTexRef(int) const` | Matching | 0.00% | 24 |
-| `cGraphicsMan::DrawCharShadowModel(tMdfModelHeader const *, char const *, tARGB const &)` | Matching | 0.00% | 8 |
-| `cGraphicsMan::SectionLoaded(unsigned int)` | Matching | 0.00% | 8 |
-| `cGraphicsMan::InitGlobalBuffer(tGlobalBuffer *, tResourceID const *)` | Matching | 0.00% | 8 |
-| `cGraphicsMan::PurgeGlobalBuffer(tResourceID const *)` | Matching | 0.00% | 8 |
-| `cGraphicsMan::InitGlobalRGBBuffer(tGlobalBuffer *, tResourceID const *)` | Matching | 0.00% | 8 |
-| `cGraphicsMan::PurgeGlobalRGBBuffer(tResourceID const *)` | Matching | 0.00% | 8 |
-| `cGraphicsMan::PurgeMeshData` | Matching | 0.00% | 8 |
-| `cGraphicsMan::RemapModelMaterialId(tMdfModelHeader *, char *, char *, int)` | Matching | 0.00% | 8 |
-| `cGraphicsMan::ResolveCharModel(tMdfModelHeader *, char *, int *, int &, tMdfBlendedMatrix *, float *)` | Matching | 0.00% | 8 |
-| `cGraphicsMan::InitCharModelPart(tMdfModelHeader *, int, tMdfBlendedMatrix *, t4Matrix const *)` | Matching | 0.00% | 8 |
-| `cGraphicsMan::GenerateBlendedMatrices(t4Matrix const *, int *, tMdfBlendedMatrix const *, int, t4Matrix *)` | Matching | 0.00% | 8 |
-| `cGraphicsMan::PurgeCharModel(tMdfModelHeader *)` | Matching | 0.00% | 8 |
-| `cGraphicsMan::PurgeCharModels` | Matching | 0.00% | 8 |
-| `cGraphicsMan::getCurrentFrameCount` | Matching | 0.00% | 8 |
-| `cGraphicsMan::UpdateFullScreenEffects(int)` | Matching | 0.00% | 8 |
-| `cGraphicsMan::RenderFullScreenEffects(int)` | Matching | 0.00% | 8 |
-| `cGraphicsMan::getGraphicsMan` | Matching | 0.00% | 8 |
-| `cGraphicsMan::SetSpecID(int)` | Matching | 0.00% | 8 |
-| `cGraphicsMan::GetSpecID` | Matching | 0.00% | 8 |
-| `cGraphicsMan::SetCharSpecID(int, int)` | Matching | 0.00% | 16 |
-| `cGraphicsMan::GetCharSpecID(int)` | Matching | 0.00% | 16 |
-| `cGraphicsMan::SetPatchSpecID(int)` | Matching | 0.00% | 8 |
-| `cGraphicsMan::GetPatchSpecID` | Matching | 0.00% | 8 |
-| `cGraphicsMan::SkipNextPageFlip` | Matching | 0.00% | 16 |
-| `cGraphicsMan::loadexecpurge` | Matching | 0.00% | 8 |
-| `cGraphicsMan::SetPixelTest(int, int, unsigned int)` | Matching | 0.00% | 128 |
-| `cGraphicsMan::SetTexture(int, unsigned int)` | Matching | 0.00% | 24 |
-| `cGraphicsMan::PushDrawState` | Matching | 0.00% | 64 |
-| `cGraphicsMan::PopDrawState` | Matching | 0.00% | 16 |
-| `cGraphicsMan::DrawStateChanged` | Matching | 0.00% | 216 |
-| `cGraphicsMan::setEffectTexMap(int, int)` | Matching | 0.00% | 16 |
-| `cGraphicsMan::getEffectTexMap(int) const` | Matching | 0.00% | 16 |
-| `cGraphicsMan::getIntensity(float, int)` | Matching | 0.00% | 208 |
-| `cGraphicsMan::getIntensityInv(float, int)` | Matching | 0.00% | 128 |
-| `cGraphicsMan::calcLightPowf(float, int)` | Matching | 0.00% | 184 |
-| `cGraphicsMan::adjustDistanceIntensity(float, float)` | Matching | 0.00% | 96 |
+| `cGraphicsMan::func_00369690(int, tTextureRef const *)` | Matching | 100.00% | 56 |
+| `cGraphicsMan::GetTextureID(char *)` | Matching | 100.00% | 456 |
+| `cGraphicsMan::InitTextureFiles(int, char const **)` | Matching | 100.00% | 16 |
+| `cGraphicsMan::update` | Matching | 100.00% | 8 |
+| `cGraphicsMan::UploadTextures` | Matching | 100.00% | 40 |
+| `cGraphicsMan::PurgeTextures` | Matching | 100.00% | 40 |
+| `func_0036A1B0` | Matching | 100.00% | 16 |
+| `cGraphicsMan::FlushRenderer` | Matching | 99.94% | 136 |
+| `cGarbageMan::Update` | Matching | 99.90% | 168 |
+| `cGraphicsMan::cGraphicsMan(void)` | Matching | 99.59% | 992 |
+| `cGraphicsMan::RenderIndexedTriList(int, int, unsigned char const *, t3Vector const *, t2Vector const *, tARGB const *, t3Vector const &)` | Matching | 99.47% | 760 |
+| `func_00369A78(tMdfBlendedMatrix const *, tMdfBlendedMatrix const *, int, int, int)` | Matching | 99.07% | 432 |
+| `cGraphicsMan::AddBlendedMatrix(tMdfBlendedMatrix &)` | Matching | 98.92% | 408 |
+| `cGraphicsMan::func_0036A048(t4Matrix const &, tARGB const &, int)` | Matching | 98.78% | 328 |
+| `cGraphicsMan::DeformMeshMatrix(t4Matrix &)` | Matching | 98.33% | 240 |
+| `cGraphicsMan::ForceActiveDrawState(sDrawState const &)` | Matching | 96.88% | 128 |
+| `cGraphicsMan::RenderModel(tInstanceRecord const *, t4Matrix const *, t4Matrix const *, int)` | Matching | 94.44% | 72 |
+| `func_0036A3E0(unsigned short, unsigned short)` | Matching | 94.44% | 72 |
+| `cGraphicsMan::ResetBlendedMatrixHistory` | Matching | 93.75% | 64 |
+| `cGraphicsMan::~cGraphicsMan(void)` | Matching | 92.79% | 56 |
+| `cGarbageMan::Purge` | Matching | 91.67% | 48 |
+| `func_0036A3B0(unsigned int)` | Matching | 91.67% | 48 |
+| `cGarbageMan::Trash` | Matching | 89.90% | 40 |
+| `cGraphicsMan::DeleteGridMesh(cGridMesh *)` | Matching | 87.50% | 32 |
 
 ### `render/irradiance`
 
@@ -25638,6 +25435,25 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `func_0038D668(float*)` | Matching | 90.00% | 40 |
 | `cPS2BezierMan::Reset` | Matching | 87.50% | 32 |
 | `cPS2BezierMan::ClearPatches` | Matching | 83.33% | 24 |
+
+### `render/ps2glow`
+
+10 matching, 2 partial, 0 not started (12 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cPS2GraphicsMan::func_0036B5E8(int, char **)` | Matching | 100.00% | 1008 |
+| `cPS2GraphicsMan::func_0036C188(int, int, int, int, int, char **)` | Matching | 99.99% | 528 |
+| `cPS2GraphicsMan::func_0036AC00(int, unsigned long **, char **)` | Matching | 99.98% | 544 |
+| `cPS2GraphicsMan::func_0036C790(int, unsigned long **, char **)` | Matching | 99.96% | 1128 |
+| `cPS2GraphicsMan::func_0036B9D8(int, int, int, int, int, int, int, float, int, int, int, int, char **)` | Matching | 99.79% | 1968 |
+| `cPS2GraphicsMan::func_0036C398(int, int, int, int, int, int, int, int, int, int, char **)` | Matching | 99.57% | 936 |
+| `cPS2GraphicsMan::func_0036AE20(int, int, int, int, char **)` | Matching | 99.51% | 824 |
+| `cPS2GraphicsMan::func_0036AA60(int, int, char **)` | Matching | 98.75% | 320 |
+| `cPS2GraphicsMan::func_0036A428(char *, int)` | Partial | 97.23% | 1592 |
+| `cPS2GraphicsMan::func_0036ABA0(int)` | Matching | 95.67% | 96 |
+| `cPS2GraphicsMan::func_0036C740(int)` | Matching | 94.65% | 80 |
+| `cPS2GraphicsMan::func_0036B158(int, int, char **)` | Partial | 71.39% | 1168 |
 
 ### `render/ps2graphicsman`
 

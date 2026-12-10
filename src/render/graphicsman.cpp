@@ -1,529 +1,483 @@
-#ifdef SKIP_ASM
-#pragma implementation "graphicsman.h"
-#endif
 #include "common.h"
-#include "render/ps2graphicsman.h"
 #include "render/graphicsman.h"
+#include "realmem.h"
+#include "render/ps2graphicsman.h"
+#include "ai/rideranim.h"
+#include "shape.h"
+#include "string.h"
+#include "render/mdfblendedmatrix.h"
+#include "bx/memman.h"
+#include "bx/appman.h"
+#include "synctask.h"
+#include "thread.h"
+#include "object/instancenode.h"
+#include "util/menu.h"
+#include "argb.h"
+#include "ui/uivector.h"
+#include "object/flagnode.h"
+#include "render/garbageman.h"
+#include "render/plants.h"
 
-INCLUDE_ASM("render/graphicsman", SetScreenOffset__12cGraphicsManii);
+#ifndef SKIP_ASM
+// This unit's .sdata string literals, for its functions linked from asm.
+char D_004A41A0[] = "charshp";
+#endif
+
+INCLUDE_ASM("render/graphicsman", __12cGraphicsMan);
 #ifdef SKIP_ASM
-void cGraphicsMan::SetScreenOffset(int x, int y)
+cGraphicsMan::cGraphicsMan()
 {
-    m_screenOffset.x = x;
-    m_screenOffset.y = y;
+    mSkipNextPageFlip = false;
+    D_004A5B80 = this;
+
+    sTextureState::initDefaults();
+    sDrawState::initDefaults();
+    for (int i = 0; i < 4; i++) {
+        m_drawStateStack[i].SetDefaults();
+    }
+    m_pCurrentDrawState = &m_drawStateStack[0];
+
+    m_screenOffset = t2Vector::Zero;
+    m_AIUpdatesPerRender = 0;
+    MEM_fill(m_EffectTexMap, 0xFFFFFFFF, sizeof(m_EffectTexMap));
+    mFarPlane = 0.0f;
+    mNumViews = 1;
+    mViewIndex = 0;
+    m_blendedMatrixHistory = 0;
+    m_blendedMatrixHistorySize = 0;
 }
 #endif
 
-INCLUDE_ASM("render/graphicsman", GetScreenXOffset__12cGraphicsMan);
+INCLUDE_ASM("render/graphicsman", _$_12cGraphicsMan);
 #ifdef SKIP_ASM
-int cGraphicsMan::GetScreenXOffset()
+cGraphicsMan::~cGraphicsMan()
 {
-    return (int)m_screenOffset.x;
+    D_004A5B80 = 0;
 }
 #endif
 
-INCLUDE_ASM("render/graphicsman", GetScreenYOffset__12cGraphicsMan);
+INCLUDE_ASM("render/graphicsman", ForceActiveDrawState__12cGraphicsManRC10sDrawState);
 #ifdef SKIP_ASM
-int cGraphicsMan::GetScreenYOffset()
+void cGraphicsMan::ForceActiveDrawState(const sDrawState& state)
 {
-    return (int)m_screenOffset.y;
+    // Every bit of the active state is made different from the new one, so all of it is sent.
+    const int* bits = reinterpret_cast<const int*>(&state);
+    for (int i = 0; i < 4; i++) {
+        reinterpret_cast<int*>(&m_activeDrawState)[i] = ~bits[i];
+    }
+    for (unsigned int i = 0; i < 2; i++) {
+        m_activeDrawState.m_textureState.m_texid[i] = 0x7FFF;
+    }
+    SetActiveDrawState(state);
 }
 #endif
 
-INCLUDE_ASM("render/graphicsman", SetAIUpdatesPerRender__12cGraphicsMani);
+INCLUDE_ASM("render/graphicsman", func_00369690__12cGraphicsManiPC11tTextureRef);
 #ifdef SKIP_ASM
-void cGraphicsMan::SetAIUpdatesPerRender(int updates) {}
-#endif
-
-INCLUDE_ASM("render/graphicsman", IsRenderReady__12cGraphicsMan);
-#ifdef SKIP_ASM
-bool cGraphicsMan::IsRenderReady()
+void cGraphicsMan::func_00369690(int count, const tTextureRef* refs)
 {
-    return true;
+    mNumTexRefs = count;
+    MEM_copy(mTexRefs, refs, count * sizeof(tTextureRef));
 }
 #endif
 
-INCLUDE_ASM("render/graphicsman", IsRenderIdle__12cGraphicsMan);
+INCLUDE_ASM("render/graphicsman", GetTextureID__12cGraphicsManPc);
 #ifdef SKIP_ASM
-bool cGraphicsMan::IsRenderIdle()
+// Looks the first 4 characters of name up in the texture refs; a new name gets a ref, and its texture is added from
+// the first texture file that has a shape of that name (-1 if none does).
+int cGraphicsMan::GetTextureID(char* name)
 {
-    return true;
+    char shortName[0x10];
+    char* src = name;
+    if (*src != 0) {
+        char* dest = shortName;
+        do {
+            *dest++ = *src++;
+        } while (*src != 0 && src - name < 4);
+    }
+    shortName[src - name] = 0;
+    for (int i = 0; i < mNumTexRefs; i++) {
+        if (strcmp(shortName, mTexRefs[i].Name) == 0) {
+            return mTexRefs[i].TextureID;
+        }
+    }
+    strcpy(mTexRefs[mNumTexRefs].Name, shortName);
+    for (int file = 0; file < mNumTextureFiles; file++) {
+        SHAPE* shape = SHAPE_locatez(const_cast<char*>(mTextureFiles[file]), mTexRefs[mNumTexRefs].Name);
+        if (shape) {
+            mTexRefs[mNumTexRefs].TextureID = AddTexture(shape, "charshp", GM_TEXTYPE_DYNAMIC, true, -1);
+            return mTexRefs[mNumTexRefs++].TextureID;
+        }
+    }
+    mTexRefs[mNumTexRefs].TextureID = -1;
+    return mTexRefs[mNumTexRefs++].TextureID;
 }
 #endif
 
-INCLUDE_ASM("render/graphicsman", SetNumViews__12cGraphicsMani);
+INCLUDE_ASM("render/graphicsman", InitTextureFiles__12cGraphicsManiPPCc);
 #ifdef SKIP_ASM
-void cGraphicsMan::SetNumViews(int numViews)
+void cGraphicsMan::InitTextureFiles(int numFiles, const char** files)
 {
-    mNumViews = numViews;
+    mTextureFiles = files;
+    mNumTextureFiles = numFiles;
+    mNumTexRefs = 0;
 }
 #endif
 
-INCLUDE_ASM("render/graphicsman", GetNumViews__C12cGraphicsMan);
+INCLUDE_ASM("render/graphicsman", ResetBlendedMatrixHistory__12cGraphicsMan);
 #ifdef SKIP_ASM
-int cGraphicsMan::GetNumViews() const
+void cGraphicsMan::ResetBlendedMatrixHistory()
 {
-    return mNumViews;
+    if (m_blendedMatrixHistory) {
+        delete[] m_blendedMatrixHistory;
+    }
+    m_blendedMatrixHistory = 0;
+    m_blendedMatrixHistorySize = 0;
 }
 #endif
 
-INCLUDE_ASM("render/graphicsman", SetViewIndex__12cGraphicsMani);
+INCLUDE_ASM("render/graphicsman", AddBlendedMatrix__12cGraphicsManR17tMdfBlendedMatrix);
 #ifdef SKIP_ASM
-void cGraphicsMan::SetViewIndex(int viewIndex)
+void cGraphicsMan::AddBlendedMatrix(tMdfBlendedMatrix& matrix)
 {
-    mViewIndex = viewIndex;
+    if (!m_blendedMatrixHistory) {
+        // 512 matrices followed by three weights for each.
+        m_blendedMatrixHistory =
+            reinterpret_cast<tMdfBlendedMatrix*>(new ("BlendedMatrixHistory", 0x100, 0) char[0x3000]);
+        tMdfBlendedMatrixComponent* components =
+            reinterpret_cast<tMdfBlendedMatrixComponent*>(m_blendedMatrixHistory + 512);
+        for (int i = 0; i < 512; i++) {
+            m_blendedMatrixHistory[i].m_matrixList = components;
+            components += 3;
+        }
+    }
+    tMdfBlendedMatrix* entry = m_blendedMatrixHistory;
+    for (int i = 0; i < m_blendedMatrixHistorySize; i++, entry++) {
+        if (func_00369A78(entry, &matrix, 10, 20, 20)) {
+            for (int j = 0; j < entry->m_iNumMatrices; j++) {
+                matrix.m_matrixList[j].m_iWeight = entry->m_matrixList[j].m_iWeight;
+            }
+            return;
+        }
+    }
+    m_blendedMatrixHistory[m_blendedMatrixHistorySize].m_iNumMatrices = matrix.m_iNumMatrices;
+    for (int j = 0; j < matrix.m_iNumMatrices; j++) {
+        m_blendedMatrixHistory[m_blendedMatrixHistorySize].m_matrixList[j] = matrix.m_matrixList[j];
+    }
+    m_blendedMatrixHistorySize++;
 }
 #endif
 
-INCLUDE_ASM("render/graphicsman", GetViewIndex__C12cGraphicsMan);
-#ifdef SKIP_ASM
-int cGraphicsMan::GetViewIndex() const
+// A component's matrix id and part id as one halfword: retail compares the two bytes with a single lhu.
+static inline unsigned short componentKey(const tMdfBlendedMatrixComponent* c)
 {
-    return mViewIndex;
+    return *(const unsigned short*)&c->m_iMatrixId;
+}
+
+static inline int AbsInt(int v)
+{
+    return v < 0 ? -v : v;
+}
+
+INCLUDE_ASM("render/graphicsman", func_00369A78__FPC17tMdfBlendedMatrixT0iii);
+#ifdef SKIP_ASM
+// Whether two blended matrices (a count and up to three weight/id components) name the same matrices with weights
+// within the tolerances. The counts and first ids must be equal; count 1 matches when the first weights are equal and
+// count 2 when the first weights, second ids and second weights are. Otherwise the second and third components are
+// compared in order, or crosswise when their ids are swapped. (An inexact count 1 or 2 falls into this test and reads
+// components such a record does not have.)
+bool func_00369A78(const tMdfBlendedMatrix* a, const tMdfBlendedMatrix* b, int tolerance0, int tolerance1,
+                   int tolerance2)
+{
+    if (a->m_iNumMatrices != b->m_iNumMatrices) {
+        goto fail;
+    }
+    if (componentKey(&a->m_matrixList[0]) != componentKey(&b->m_matrixList[0])) {
+        goto fail;
+    }
+    switch (a->m_iNumMatrices) {
+    case 1:
+        if (a->m_matrixList[0].m_iWeight == b->m_matrixList[0].m_iWeight) {
+            return true;
+        }
+        break;
+    case 2:
+        if (a->m_matrixList[0].m_iWeight == b->m_matrixList[0].m_iWeight &&
+            componentKey(&a->m_matrixList[1]) == componentKey(&b->m_matrixList[1]) &&
+            a->m_matrixList[1].m_iWeight == b->m_matrixList[1].m_iWeight) {
+            return true;
+        }
+        break;
+    case 3:
+        break;
+    default:
+        goto fail;
+    }
+    if (componentKey(&a->m_matrixList[1]) == componentKey(&b->m_matrixList[1]) &&
+        componentKey(&a->m_matrixList[2]) == componentKey(&b->m_matrixList[2])) {
+        if (AbsInt(a->m_matrixList[0].m_iWeight - b->m_matrixList[0].m_iWeight) > tolerance0 ||
+            AbsInt(a->m_matrixList[1].m_iWeight - b->m_matrixList[1].m_iWeight) > tolerance1 ||
+            AbsInt(a->m_matrixList[2].m_iWeight - b->m_matrixList[2].m_iWeight) > tolerance2) {
+            goto fail;
+        }
+        return true;
+    }
+    if (componentKey(&a->m_matrixList[2]) == componentKey(&b->m_matrixList[1]) &&
+        componentKey(&a->m_matrixList[1]) == componentKey(&b->m_matrixList[2])) {
+        if (AbsInt(a->m_matrixList[0].m_iWeight - b->m_matrixList[0].m_iWeight) <= tolerance0 &&
+            AbsInt(a->m_matrixList[2].m_iWeight - b->m_matrixList[1].m_iWeight) <= tolerance1 &&
+            AbsInt(a->m_matrixList[1].m_iWeight - b->m_matrixList[2].m_iWeight) <= tolerance2) {
+            return true;
+        }
+    }
+fail:
+    return false;
 }
 #endif
 
-INCLUDE_ASM("render/graphicsman", setSpecularTextureId__12cGraphicsMani19eRenderStateQueryId);
+INCLUDE_ASM("render/graphicsman", FlushRenderer__12cGraphicsMan);
 #ifdef SKIP_ASM
-void cGraphicsMan::setSpecularTextureId(int value, eRenderStateQueryId id)
+void cGraphicsMan::FlushRenderer()
 {
-    m_SpecularTextureId[id] = value;
+    while (!IsRenderIdle()) {
+        cAppMan::getAppMan()->prepause();
+        SYNCTASK_run(0);
+        THREAD_yield(0);
+        cAppMan::getAppMan()->postpause();
+    }
 }
 #endif
 
-INCLUDE_ASM("render/graphicsman", getSpecularTextureId__C12cGraphicsMan19eRenderStateQueryId);
+INCLUDE_ASM("render/graphicsman", RenderModel__12cGraphicsManPC15tInstanceRecordPC8t4MatrixT2i);
 #ifdef SKIP_ASM
-int cGraphicsMan::getSpecularTextureId(eRenderStateQueryId id) const
+// Draws the instance with its own material block and transform, fully opaque.
+void cGraphicsMan::RenderModel(const tInstanceRecord* instance, const t4Matrix* animMats, const t4Matrix* textureMat,
+                               int flags)
 {
-    return m_SpecularTextureId[id];
+    RenderModel(instance, reinterpret_cast<tMaterialBlockRecord*>(instance->m_MaterialBlock), instance->m_fmTransform,
+                1.0f, animMats, textureMat, flags);
 }
 #endif
 
-INCLUDE_ASM("render/graphicsman", setPatchSpecularTextureId__12cGraphicsMani19eRenderStateQueryId);
+INCLUDE_ASM("render/graphicsman", RenderIndexedTriList__12cGraphicsManiiPCUcPC8t3VectorPC8t2VectorPC5tARGBRC8t3Vector);
 #ifdef SKIP_ASM
-void cGraphicsMan::setPatchSpecularTextureId(int value, eRenderStateQueryId id)
+// A component read through a reference (the PSP's t2vect::x() and y() return float&; no PS2 source name).
+static inline const float& component(const float& value)
 {
-    m_PatchSpecularTextureId[id] = value;
+    return value;
+}
+
+// Draws an indexed triangle list one triangle at a time as a three-vertex strip. Each vertex is the indexed position
+// moved by offset, with the indexed colour halved and the indexed texture coordinates (0, 0 without uvs).
+void cGraphicsMan::RenderIndexedTriList(int numTriangles, int numVertices, const unsigned char* triangles,
+                                        const t3Vector* positions, const t2Vector* uvs, const tARGB* colours,
+                                        const t3Vector& offset)
+{
+    tUnknownMenuVertex verts[3];
+    verts[2].Uv.z = 1.0f;
+    verts[1].Uv.z = 1.0f;
+    verts[0].Uv.z = 1.0f;
+    if (uvs) {
+        for (int i = 0; i < numTriangles; i++) {
+            for (int j = 0; j < 3; j++) {
+                int index = triangles[j];
+                verts[j].Position = t4Vector(positions[index] + offset, 1.0f);
+                verts[j].A = static_cast<int>(colours[index].A * 0.5f);
+                verts[j].R = static_cast<int>(colours[index].R * 0.5f);
+                verts[j].G = static_cast<int>(colours[index].G * 0.5f);
+                verts[j].B = static_cast<int>(colours[index].B * 0.5f);
+                verts[j].Uv.x = component(uvs[index].x);
+                verts[j].Uv.y = component(uvs[index].y);
+            }
+            triangles += 3;
+            UnknownVirtual71(3, verts, 0);
+        }
+    } else {
+        for (int i = 0; i < numTriangles; i++) {
+            for (int j = 0; j < 3; j++) {
+                int index = triangles[j];
+                verts[j].Position = t4Vector(positions[index] + offset, 1.0f);
+                verts[j].A = static_cast<int>(colours[index].A * 0.5f);
+                verts[j].R = static_cast<int>(colours[index].R * 0.5f);
+                verts[j].G = static_cast<int>(colours[index].G * 0.5f);
+                verts[j].B = static_cast<int>(colours[index].B * 0.5f);
+                verts[j].Uv.z = 1.0f;
+                verts[j].Uv.x = 0.0f;
+                verts[j].Uv.y = 0.0f;
+            }
+            triangles += 3;
+            UnknownVirtual71(3, verts, 0);
+        }
+    }
 }
 #endif
 
-INCLUDE_ASM("render/graphicsman", getPatchSpecularTextureId__C12cGraphicsMan19eRenderStateQueryId);
+INCLUDE_ASM("render/graphicsman", update__12cGraphicsMan);
 #ifdef SKIP_ASM
-int cGraphicsMan::getPatchSpecularTextureId(eRenderStateQueryId id) const
+// The base class's empty update (PSP cGraphicsMan::update); cPS2GraphicsMan::update calls it.
+void cGraphicsMan::update() {}
+#endif
+
+INCLUDE_ASM("render/graphicsman", UploadTextures__12cGraphicsMan);
+#ifdef SKIP_ASM
+void cGraphicsMan::UploadTextures()
 {
-    return m_PatchSpecularTextureId[id];
+    PlatformUploadTextures();
 }
 #endif
 
-INCLUDE_ASM("render/graphicsman", setSnowSparkleTextureId__12cGraphicsMani19eRenderStateQueryId);
+INCLUDE_ASM("render/graphicsman", PurgeTextures__12cGraphicsMan);
 #ifdef SKIP_ASM
-void cGraphicsMan::setSnowSparkleTextureId(int value, eRenderStateQueryId id)
+void cGraphicsMan::PurgeTextures()
 {
-    m_SnowSparkleTextureId[id] = value;
+    PlatformPurgeTextures();
 }
 #endif
 
-INCLUDE_ASM("render/graphicsman", getSnowSparkleTextureId__C12cGraphicsMan19eRenderStateQueryId);
+INCLUDE_ASM("render/graphicsman", func_0036A048__12cGraphicsManRC8t4MatrixRC5tARGBi);
 #ifdef SKIP_ASM
-int cGraphicsMan::getSnowSparkleTextureId(eRenderStateQueryId id) const
+// The vector times the matrix (a VU0 multiply: the four rows scaled by x, y, z and w and summed).
+static inline t4Vector MultiplyMatrix(const t4Matrix* m, const t4Vector& v)
 {
-    return m_SnowSparkleTextureId[id];
+    t4Vector r;
+    __asm__("lqc2         $vf8, %1
+"
+            "lqc2         $vf4, 0x0(%2)
+"
+            "lqc2         $vf5, 0x10(%2)
+"
+            "lqc2         $vf6, 0x20(%2)
+"
+            "lqc2         $vf7, 0x30(%2)
+"
+            "vmulax.xyzw  ACC, $vf4, $vf8x
+"
+            "vmadday.xyzw ACC, $vf5, $vf8y
+"
+            "vmaddaz.xyzw ACC, $vf6, $vf8z
+"
+            "vmaddw.xyzw  $vf12, $vf7, $vf8w
+"
+            "sqc2         $vf12, %0
+"
+            : "=m"(r)
+            : "m"(v), "r"(m)
+            : "memory");
+    return r;
+}
+
+// Draws a cubic as a strip of count points through RenderLineStrip: point i is (t^3, t^2, t, 1) times the matrix at
+// t = i / (count - 1), all with texture coordinates (0, 0, 1) and the colour scaled by 128 (devvy: RenderSpline).
+void cGraphicsMan::func_0036A048(const t4Matrix& matrix, const tARGB& colour, int count)
+{
+    float step = 1.0f / ((float)count - 1.0f);
+    int red = (int)(colour.R * 128.0f);
+    int green = (int)(colour.G * 128.0f);
+    int blue = (int)(colour.B * 128.0f);
+    int alpha = (int)(colour.A * 128.0f);
+    float t = 0.0f;
+    t4Vector pos;
+    tBxVertex verts[20];
+    for (int i = 0; i < count; i++) {
+        float t2 = t * t;
+        pos = MultiplyMatrix(&matrix, t4Vector(t * t2, t2, t, 1.0f));
+        verts[i].u = 0.0f;
+        verts[i].v = 0.0f;
+        verts[i].one = 1.0f;
+        verts[i].r = red;
+        verts[i].g = green;
+        verts[i].b = blue;
+        verts[i].a = alpha;
+        verts[i].p = pos;
+        t += step;
+    }
+    RenderLineStrip(count, reinterpret_cast<const tUnknownMenuVertex*>(verts), 0);
 }
 #endif
 
-INCLUDE_ASM("render/graphicsman", setRimTextureId__12cGraphicsMani19eRenderStateQueryId);
+INCLUDE_ASM("render/graphicsman", DeleteGridMesh__12cGraphicsManP9cGridMesh);
 #ifdef SKIP_ASM
-void cGraphicsMan::setRimTextureId(int value, eRenderStateQueryId id)
+void cGraphicsMan::DeleteGridMesh(cGridMesh* mesh)
 {
-    m_RimTextureId[id] = value;
+    mesh->Trash();
 }
 #endif
 
-INCLUDE_ASM("render/graphicsman", getRimTextureId__C12cGraphicsMan19eRenderStateQueryId);
+INCLUDE_ASM("render/graphicsman", func_0036A1B0);
 #ifdef SKIP_ASM
-int cGraphicsMan::getRimTextureId(eRenderStateQueryId id) const
+// Clears the first word, sets the second to -1 and returns -1.
+extern "C" int func_0036A1B0(int unused, int* p)
 {
-    return m_RimTextureId[id];
+    p[0] = 0;
+    p[1] = -1;
+    return -1;
 }
 #endif
 
-INCLUDE_ASM("render/graphicsman", setisInNIS__12cGraphicsMani19eRenderStateQueryId);
+INCLUDE_ASM("render/graphicsman", Trash__11cGarbageMan);
 #ifdef SKIP_ASM
-void cGraphicsMan::setisInNIS(int value, eRenderStateQueryId id)
+void cGarbageMan::Trash()
 {
-    m_isInNIS[id] = value;
+    mNext = mCan[mCurCan];
+    mCan[mCurCan] = this;
 }
 #endif
 
-INCLUDE_ASM("render/graphicsman", getisInNIS__C12cGraphicsMan19eRenderStateQueryId);
+INCLUDE_ASM("render/graphicsman", Update__11cGarbageMan);
 #ifdef SKIP_ASM
-int cGraphicsMan::getisInNIS(eRenderStateQueryId id) const
+void cGarbageMan::Update()
 {
-    return m_isInNIS[id];
+    mCurCan = (mCurCan + 1) % 4;
+    cGarbageMan* garbage = mCan[mCurCan];
+    while (garbage != 0) {
+        cGarbageMan* next = garbage->mNext;
+        delete garbage;
+        garbage = next;
+    }
+    mCan[mCurCan] = 0;
 }
 #endif
 
-INCLUDE_ASM("render/graphicsman", setSnowSparkleDensity__12cGraphicsManf19eRenderStateQueryId);
+INCLUDE_ASM("render/graphicsman", Purge__11cGarbageMan);
 #ifdef SKIP_ASM
-void cGraphicsMan::setSnowSparkleDensity(float value, eRenderStateQueryId id)
+void cGarbageMan::Purge()
 {
-    m_SnowSparkleDensity[id] = value;
+    for (int i = 3; i >= 0; i--) {
+        Update();
+    }
 }
 #endif
 
-INCLUDE_ASM("render/graphicsman", getSnowSparkleDensity__C12cGraphicsMan19eRenderStateQueryId);
+INCLUDE_ASM("render/graphicsman", DeformMeshMatrix__12cGraphicsManR8t4Matrix);
 #ifdef SKIP_ASM
-float cGraphicsMan::getSnowSparkleDensity(eRenderStateQueryId id) const
+void cGraphicsMan::DeformMeshMatrix(t4Matrix& matrix)
 {
-    return m_SnowSparkleDensity[id];
+    if (m_isInNIS[eRSCamera0]) {
+        matrix = cPlants::getDeformationMatrix(matrix.getOffset()) * matrix;
+    }
 }
 #endif
 
-INCLUDE_ASM("render/graphicsman", setDrawDistance__12cGraphicsManf19eRenderStateQueryId);
+INCLUDE_ASM("render/graphicsman", func_0036A3B0__FUi);
 #ifdef SKIP_ASM
-void cGraphicsMan::setDrawDistance(float value, eRenderStateQueryId id)
+#define SPREAD(x, shift, mask) ((((x) | ((x) << (shift))) & (mask)))
+// Spreads the 8 bits of the argument to the even bit positions of a 16-bit value (Morton interleave step).
+unsigned int func_0036A3B0(unsigned int x)
 {
-    m_DrawDistance[id] = value;
+    unsigned int a = x & 0xFF;
+    unsigned int b = SPREAD(a, 4, 0xF0F);
+    unsigned int c = SPREAD(b, 2, 0x3333);
+    return SPREAD(c, 1, 0x5555);
 }
 #endif
 
-INCLUDE_ASM("render/graphicsman", getDrawDistance__C12cGraphicsMan19eRenderStateQueryId);
+INCLUDE_ASM("render/graphicsman", func_0036A3E0__FUsUs);
 #ifdef SKIP_ASM
-float cGraphicsMan::getDrawDistance(eRenderStateQueryId id) const
+unsigned int func_0036A3B0(unsigned int x);
+
+// Interleaves the low bytes of x and y into a 16-bit Morton code (x in the even bits, y in the odd bits).
+unsigned int func_0036A3E0(unsigned short x, unsigned short y)
 {
-    return m_DrawDistance[id];
+    return func_0036A3B0(x) | (func_0036A3B0(y) << 1);
 }
 #endif
-
-INCLUDE_ASM("render/graphicsman", setFogDensity__12cGraphicsManf19eRenderStateQueryId);
-#ifdef SKIP_ASM
-void cGraphicsMan::setFogDensity(float value, eRenderStateQueryId id)
-{
-    m_FogDensity[id] = value;
-}
-#endif
-
-INCLUDE_ASM("render/graphicsman", getFogDensity__C12cGraphicsMan19eRenderStateQueryId);
-#ifdef SKIP_ASM
-float cGraphicsMan::getFogDensity(eRenderStateQueryId id) const
-{
-    return m_FogDensity[id];
-}
-#endif
-
-INCLUDE_ASM("render/graphicsman", setFogColourR__12cGraphicsManf19eRenderStateQueryId);
-#ifdef SKIP_ASM
-void cGraphicsMan::setFogColourR(float value, eRenderStateQueryId id)
-{
-    m_FogColourR[id] = value;
-}
-#endif
-
-INCLUDE_ASM("render/graphicsman", getFogColourR__C12cGraphicsMan19eRenderStateQueryId);
-#ifdef SKIP_ASM
-float cGraphicsMan::getFogColourR(eRenderStateQueryId id) const
-{
-    return m_FogColourR[id];
-}
-#endif
-
-INCLUDE_ASM("render/graphicsman", setFogColourG__12cGraphicsManf19eRenderStateQueryId);
-#ifdef SKIP_ASM
-void cGraphicsMan::setFogColourG(float value, eRenderStateQueryId id)
-{
-    m_FogColourG[id] = value;
-}
-#endif
-
-INCLUDE_ASM("render/graphicsman", getFogColourG__C12cGraphicsMan19eRenderStateQueryId);
-#ifdef SKIP_ASM
-float cGraphicsMan::getFogColourG(eRenderStateQueryId id) const
-{
-    return m_FogColourG[id];
-}
-#endif
-
-INCLUDE_ASM("render/graphicsman", setFogColourB__12cGraphicsManf19eRenderStateQueryId);
-#ifdef SKIP_ASM
-void cGraphicsMan::setFogColourB(float value, eRenderStateQueryId id)
-{
-    m_FogColourB[id] = value;
-}
-#endif
-
-INCLUDE_ASM("render/graphicsman", getFogColourB__C12cGraphicsMan19eRenderStateQueryId);
-#ifdef SKIP_ASM
-float cGraphicsMan::getFogColourB(eRenderStateQueryId id) const
-{
-    return m_FogColourB[id];
-}
-#endif
-
-INCLUDE_ASM("render/graphicsman", setFogNear__12cGraphicsManf19eRenderStateQueryId);
-#ifdef SKIP_ASM
-void cGraphicsMan::setFogNear(float value, eRenderStateQueryId id)
-{
-    m_FogNear[id] = value;
-}
-#endif
-
-INCLUDE_ASM("render/graphicsman", getFogNear__C12cGraphicsMan19eRenderStateQueryId);
-#ifdef SKIP_ASM
-float cGraphicsMan::getFogNear(eRenderStateQueryId id) const
-{
-    return m_FogNear[id];
-}
-#endif
-
-INCLUDE_ASM("render/graphicsman", setFogFar__12cGraphicsManf19eRenderStateQueryId);
-#ifdef SKIP_ASM
-void cGraphicsMan::setFogFar(float value, eRenderStateQueryId id)
-{
-    m_FogFar[id] = value;
-}
-#endif
-
-INCLUDE_ASM("render/graphicsman", getFogFar__C12cGraphicsMan19eRenderStateQueryId);
-#ifdef SKIP_ASM
-float cGraphicsMan::getFogFar(eRenderStateQueryId id) const
-{
-    return m_FogFar[id];
-}
-#endif
-
-INCLUDE_ASM("render/graphicsman", setScreenTintScaleR__12cGraphicsManf19eRenderStateQueryId);
-#ifdef SKIP_ASM
-void cGraphicsMan::setScreenTintScaleR(float value, eRenderStateQueryId id)
-{
-    m_ScreenTintScaleR[id] = value;
-}
-#endif
-
-INCLUDE_ASM("render/graphicsman", getScreenTintScaleR__C12cGraphicsMan19eRenderStateQueryId);
-#ifdef SKIP_ASM
-float cGraphicsMan::getScreenTintScaleR(eRenderStateQueryId id) const
-{
-    return m_ScreenTintScaleR[id];
-}
-#endif
-
-INCLUDE_ASM("render/graphicsman", setScreenTintScaleG__12cGraphicsManf19eRenderStateQueryId);
-#ifdef SKIP_ASM
-void cGraphicsMan::setScreenTintScaleG(float value, eRenderStateQueryId id)
-{
-    m_ScreenTintScaleG[id] = value;
-}
-#endif
-
-INCLUDE_ASM("render/graphicsman", getScreenTintScaleG__C12cGraphicsMan19eRenderStateQueryId);
-#ifdef SKIP_ASM
-float cGraphicsMan::getScreenTintScaleG(eRenderStateQueryId id) const
-{
-    return m_ScreenTintScaleG[id];
-}
-#endif
-
-INCLUDE_ASM("render/graphicsman", setScreenTintScaleB__12cGraphicsManf19eRenderStateQueryId);
-#ifdef SKIP_ASM
-void cGraphicsMan::setScreenTintScaleB(float value, eRenderStateQueryId id)
-{
-    m_ScreenTintScaleB[id] = value;
-}
-#endif
-
-INCLUDE_ASM("render/graphicsman", getScreenTintScaleB__C12cGraphicsMan19eRenderStateQueryId);
-#ifdef SKIP_ASM
-float cGraphicsMan::getScreenTintScaleB(eRenderStateQueryId id) const
-{
-    return m_ScreenTintScaleB[id];
-}
-#endif
-
-INCLUDE_ASM("render/graphicsman", setScreenTintOffsetR__12cGraphicsManf19eRenderStateQueryId);
-#ifdef SKIP_ASM
-void cGraphicsMan::setScreenTintOffsetR(float value, eRenderStateQueryId id)
-{
-    m_ScreenTintOffsetR[id] = value;
-}
-#endif
-
-INCLUDE_ASM("render/graphicsman", getScreenTintOffsetR__C12cGraphicsMan19eRenderStateQueryId);
-#ifdef SKIP_ASM
-float cGraphicsMan::getScreenTintOffsetR(eRenderStateQueryId id) const
-{
-    return m_ScreenTintOffsetR[id];
-}
-#endif
-
-INCLUDE_ASM("render/graphicsman", setScreenTintOffsetG__12cGraphicsManf19eRenderStateQueryId);
-#ifdef SKIP_ASM
-void cGraphicsMan::setScreenTintOffsetG(float value, eRenderStateQueryId id)
-{
-    m_ScreenTintOffsetG[id] = value;
-}
-#endif
-
-INCLUDE_ASM("render/graphicsman", getScreenTintOffsetG__C12cGraphicsMan19eRenderStateQueryId);
-#ifdef SKIP_ASM
-float cGraphicsMan::getScreenTintOffsetG(eRenderStateQueryId id) const
-{
-    return m_ScreenTintOffsetG[id];
-}
-#endif
-
-INCLUDE_ASM("render/graphicsman", setScreenTintOffsetB__12cGraphicsManf19eRenderStateQueryId);
-#ifdef SKIP_ASM
-void cGraphicsMan::setScreenTintOffsetB(float value, eRenderStateQueryId id)
-{
-    m_ScreenTintOffsetB[id] = value;
-}
-#endif
-
-INCLUDE_ASM("render/graphicsman", getScreenTintOffsetB__C12cGraphicsMan19eRenderStateQueryId);
-#ifdef SKIP_ASM
-float cGraphicsMan::getScreenTintOffsetB(eRenderStateQueryId id) const
-{
-    return m_ScreenTintOffsetB[id];
-}
-#endif
-
-INCLUDE_ASM("render/graphicsman", GetTexel__12cGraphicsManUiff13eGMFilterMode);
-#ifdef SKIP_ASM
-// Not implemented here: always returns opaque magenta.
-tARGB cGraphicsMan::GetTexel(unsigned int texture, float u, float v, eGMFilterMode filter)
-{
-    return tARGB(1.0f, 1.0f, 0.0f, 1.0f);
-}
-#endif
-
-INCLUDE_ASM("render/graphicsman", RemoveScreenGrabTexture__12cGraphicsManR17tScreenGrabHandle);
-
-INCLUDE_ASM("render/graphicsman", TakeScreenGrab__12cGraphicsManRC17tScreenGrabHandle);
-
-INCLUDE_ASM("render/graphicsman", SetActiveDrawState__12cGraphicsManRC10sDrawState);
-
-INCLUDE_ASM("render/graphicsman", ActiveDrawState__C12cGraphicsMan);
-
-INCLUDE_ASM("render/graphicsman", SetActiveTexture__12cGraphicsManiUi);
-
-INCLUDE_ASM("render/graphicsman", SetDefaultDrawState__12cGraphicsMan);
-
-INCLUDE_ASM("render/graphicsman", SetDrawState__12cGraphicsManRC10sDrawState);
-
-INCLUDE_ASM("render/graphicsman", CurrentDrawState__12cGraphicsMan);
-
-INCLUDE_ASM("render/graphicsman", CurrentDrawState__C12cGraphicsMan);
-
-INCLUDE_ASM("render/graphicsman", SetDepthMask__12cGraphicsMani);
-
-INCLUDE_ASM("render/graphicsman", SetDrawLayer__12cGraphicsMani);
-
-INCLUDE_ASM("render/graphicsman", SetConstantColour__12cGraphicsManG5tARGBi);
-
-INCLUDE_ASM("render/graphicsman", func_00394418__12cGraphicsManG5tARGBi);
-
-INCLUDE_ASM("render/graphicsman", SetBlendMode__12cGraphicsManiUi);
-
-INCLUDE_ASM("render/graphicsman", SetAlphaSort__12cGraphicsManiUi);
-
-INCLUDE_ASM("render/graphicsman", SetTextureClamp__12cGraphicsManiUi);
-
-INCLUDE_ASM("render/graphicsman", SetAlphaSortKey__12cGraphicsManUi);
-
-INCLUDE_ASM("render/graphicsman", GetDrawLayer__C12cGraphicsMan);
-
-INCLUDE_ASM("render/graphicsman", GetBlendMode__C12cGraphicsMan);
-
-INCLUDE_ASM("render/graphicsman", GetAlphaSort__C12cGraphicsMan);
-
-INCLUDE_ASM("render/graphicsman", GetAlphaSortRef__C12cGraphicsMan);
-
-INCLUDE_ASM("render/graphicsman", ClearProjTextures__12cGraphicsMan);
-
-INCLUDE_ASM("render/graphicsman", AddProjectiveTexture__12cGraphicsManRC8t4VectorRC8t4MatrixT2fi);
-
-INCLUDE_ASM("render/graphicsman", RenderLineStrip__12cGraphicsManiPcf);
-
-INCLUDE_ASM("render/graphicsman", RenderBoardTrail__12cGraphicsManRC8t3VectorP15tColourUVVertexPUsiT3iT3i);
-
-INCLUDE_ASM("render/graphicsman", RenderMultipleBoardTrails__12cGraphicsManP15BoardTrailInfoTi);
-
-INCLUDE_ASM("render/graphicsman", RenderBoardWake__12cGraphicsManPP16tBoardWakeVertexiiiiff);
-
-INCLUDE_ASM("render/graphicsman", SetShinyBoarder__12cGraphicsManb);
-
-INCLUDE_ASM("render/graphicsman", GetNumTexRefs__C12cGraphicsMan);
-
-INCLUDE_ASM("render/graphicsman", GetTexRef__C12cGraphicsMani);
-
-INCLUDE_ASM("render/graphicsman", DrawCharShadowModel__12cGraphicsManPC15tMdfModelHeaderPCcRC5tARGB);
-
-INCLUDE_ASM("render/graphicsman", SectionLoaded__12cGraphicsManUi);
-
-INCLUDE_ASM("render/graphicsman", InitGlobalBuffer__12cGraphicsManP13tGlobalBufferPC11tResourceID);
-
-INCLUDE_ASM("render/graphicsman", PurgeGlobalBuffer__12cGraphicsManPC11tResourceID);
-
-INCLUDE_ASM("render/graphicsman", InitGlobalRGBBuffer__12cGraphicsManP13tGlobalBufferPC11tResourceID);
-
-INCLUDE_ASM("render/graphicsman", PurgeGlobalRGBBuffer__12cGraphicsManPC11tResourceID);
-
-INCLUDE_ASM("render/graphicsman", PurgeMeshData__12cGraphicsMan);
-
-INCLUDE_ASM("render/graphicsman", RemapModelMaterialId__12cGraphicsManP15tMdfModelHeaderPcT2i);
-
-INCLUDE_ASM("render/graphicsman", ResolveCharModel__12cGraphicsManP15tMdfModelHeaderPcPiRiP17tMdfBlendedMatrixPf);
-
-INCLUDE_ASM("render/graphicsman", InitCharModelPart__12cGraphicsManP15tMdfModelHeaderiP17tMdfBlendedMatrixPC8t4Matrix);
-
-INCLUDE_ASM("render/graphicsman", GenerateBlendedMatrices__12cGraphicsManPC8t4MatrixPiPC17tMdfBlendedMatrixiP8t4Matrix);
-
-INCLUDE_ASM("render/graphicsman", PurgeCharModel__12cGraphicsManP15tMdfModelHeader);
-
-INCLUDE_ASM("render/graphicsman", PurgeCharModels__12cGraphicsMan);
-
-INCLUDE_ASM("render/graphicsman", getCurrentFrameCount__12cGraphicsMan);
-
-INCLUDE_ASM("render/graphicsman", UpdateFullScreenEffects__12cGraphicsMani);
-
-INCLUDE_ASM("render/graphicsman", RenderFullScreenEffects__12cGraphicsMani);
-
-INCLUDE_ASM("render/graphicsman", getGraphicsMan__12cGraphicsMan);
-
-INCLUDE_ASM("render/graphicsman", SetSpecID__12cGraphicsMani);
-
-INCLUDE_ASM("render/graphicsman", GetSpecID__12cGraphicsMan);
-
-INCLUDE_ASM("render/graphicsman", SetCharSpecID__12cGraphicsManii);
-
-INCLUDE_ASM("render/graphicsman", GetCharSpecID__12cGraphicsMani);
-
-INCLUDE_ASM("render/graphicsman", SetPatchSpecID__12cGraphicsMani);
-
-INCLUDE_ASM("render/graphicsman", GetPatchSpecID__12cGraphicsMan);
-
-INCLUDE_ASM("render/graphicsman", SkipNextPageFlip__12cGraphicsMan);
-
-INCLUDE_ASM("render/graphicsman", loadexecpurge__12cGraphicsMan);
-
-INCLUDE_ASM("render/graphicsman", SetPixelTest__12cGraphicsManiiUi);
-
-INCLUDE_ASM("render/graphicsman", SetTexture__12cGraphicsManiUi);
-
-INCLUDE_ASM("render/graphicsman", PushDrawState__12cGraphicsMan);
-
-INCLUDE_ASM("render/graphicsman", PopDrawState__12cGraphicsMan);
-
-INCLUDE_ASM("render/graphicsman", DrawStateChanged__12cGraphicsMan);
-
-INCLUDE_ASM("render/graphicsman", setEffectTexMap__12cGraphicsManii);
-
-INCLUDE_ASM("render/graphicsman", getEffectTexMap__C12cGraphicsMani);
-
-INCLUDE_ASM("render/graphicsman", getIntensity__12cGraphicsManfi);
-
-INCLUDE_ASM("render/graphicsman", getIntensityInv__12cGraphicsManfi);
-
-INCLUDE_ASM("render/graphicsman", calcLightPowf__12cGraphicsManfi);
-
-INCLUDE_ASM("render/graphicsman", adjustDistanceIntensity__12cGraphicsManff);
