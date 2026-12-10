@@ -4759,6 +4759,7 @@ writeToReplayFrame__5cGameP15cReplayFramePtr = 0x00231348; //type:func
 readFromReplayFrame__5cGameP15cReplayFramePtr = 0x002314D0; //type:func
 activatePauseMenu__5cGameb = 0x00231840; //type:func
 canUserActivatePauseMenu__5cGame = 0x00231AB8; //type:func
+func_00231B50__FPvi = 0x00231B50; //type:func
 loseFocus__11cLoadScreen = 0x00231C70; //type:func
 update__11cLoadScreen = 0x00231CB0; //type:func
 __11cFadeScreen = 0x00231CD0; //type:func
