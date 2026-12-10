@@ -1616,3 +1616,20 @@ written (user-reviewed 2026-12-10); the real current-buffer variable is unconfir
 - **Header changes:** the override is declared in ps2graphicsman.h, and tModelRecord::Unknown10 is now an int (flags).
 - **Not tried yet:** the order of the scratch copies (retail stores World and Rows through stack temporaries).
 
+## animation/animmodel: blend__10cAnimModeliPC15tAnimBlendFrameb (88.70%)
+
+- **What it is:** ported from the PS2 asm with the PSP's calls as a guide (getNumFrameParts/getFramePartID,
+  getFramePartData, as4Vector/scale, tPose::xform, OffsetBlend, DecodeQuat, tquat::operator[], QuaternionBlend,
+  asQuaternion). Three passes: split the bones into levels (local struct tUnknownBlendLevel, 0x110 bytes, 64 of
+  them) and give each frame its share per level, with lower priorities getting what the higher ones left (0.03
+  and 0.97 thresholds); blend each frame's morph, offset and rotation channels into the model; put unset bones
+  back to their rest pose. OffsetBlend and QuaternionBlend (PSP names) are EA hand-written VU0/MMI blocks, inline
+  on the PS2 (file-local, next to DecodeQuat from getFrameRoot).
+- **Differs:** register allocation only, as far as I can see. Retail spills the current priority to the stack
+  and keeps the part and level loop counters in t registers saved around each call (caller-saves); ours keeps
+  them in s registers. Ours also hoists 1.0f into f21 over the part loop (retail rebuilds it per test), so the
+  frame is 0x40 smaller and the s/f registers shift from there.
+- **Needed:** the offset channels assigned member by member (lets w = 1 fold into the flip scale), a
+  morphOffset local used for both morph pointers, the bone mask bit tested with `== 0` (no sign extension).
+- **Tried:** a ternary for the morph pointer, a pointer walk for the morph blend, the priority declared apart,
+  the level count as a loop variable.

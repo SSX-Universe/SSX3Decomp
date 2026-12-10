@@ -612,7 +612,299 @@ tPose cAnimModel::getFrameRoot(const tAnimBlendFrame& frame, int part)
 }
 #endif
 
+// Moves offset toward target by t (the PSP's OffsetBlend; EA hand-written VU0 code, inline on the PS2).
+static inline void OffsetBlend(t4Vector& offset, const t4Vector& target, float t)
+{
+    asm("lqc2 $vf4, %1\n"
+        "qmtc2.ni %2, $vf3\n"
+        "lqc2 $vf5, %3\n"
+        "vmulaw.xyzw ACC, $vf4, $vf0w\n"
+        "vmsubax.xyzw ACC, $vf4, $vf3x\n"
+        "vmaddx.xyzw $vf4, $vf5, $vf3x\n"
+        "sqc2 $vf4, %0"
+        : "=m"(offset)
+        : "m"(offset), "r"(t), "m"(target));
+}
+
+// Turns rotation toward target by t (the PSP's QuaternionBlend; EA hand-written VU0 and MMI code, inline on the
+// PS2): target is negated when the two point apart, then the linear blend is normalised. The block reuses the
+// register holding t.
+static inline void QuaternionBlend(tQuaternion& rotation, const tQuaternion& target, float t)
+{
+    asm("lqc2 $vf4, %1\n"
+        "qmtc2.ni %2, $vf3\n"
+        "lqc2 $vf5, %3\n"
+        "vaddw.x $vf6, $vf0, $vf0w\n"
+        "vmul.xyzw $vf7, $vf4, $vf5\n"
+        "vadday.x ACC, $vf7, $vf7y\n"
+        "vmaddaz.x ACC, $vf6, $vf7z\n"
+        "vmaddw.x $vf7, $vf6, $vf7w\n"
+        "qmfc2.ni %2, $vf7\n"
+        "lui $3, 0x8000\n"
+        "and $3, $3, %2\n"
+        "pextlw $3, $3, $3\n"
+        "pextlw $3, $3, $3\n"
+        "qmfc2.ni %2, $vf5\n"
+        "pxor %2, %2, $3\n"
+        "qmtc2.ni %2, $vf5\n"
+        "vmulaw.xyzw ACC, $vf4, $vf0w\n"
+        "vmsubax.xyzw ACC, $vf4, $vf3x\n"
+        "vmaddx.xyzw $vf3, $vf5, $vf3x\n"
+        "vaddw.x $vf6, $vf0, $vf0w\n"
+        "vmul.xyzw $vf4, $vf3, $vf3\n"
+        "vadday.x ACC, $vf4, $vf4y\n"
+        "vmaddaz.x ACC, $vf6, $vf4z\n"
+        "vmaddw.x $vf4, $vf6, $vf4w\n"
+        "vrsqrt Q, $vf0w, $vf4x\n"
+        "vwaitq\n"
+        "vmulq.xyzw $vf5, $vf3, Q\n"
+        "sqc2 $vf5, %0"
+        : "=m"(rotation)
+        : "m"(rotation), "r"(t), "m"(target)
+        : "$3");
+}
+
+// The bones and morph targets that the frames so far blend the same way (no source name; a local of
+// cAnimModel::blend). Size 0x110.
+struct tUnknownBlendLevel {
+    /* 0x000 */ unsigned long Mask; // 64-bit
+    /* 0x008 */ float Weights[64]; // each frame's share
+    /* 0x108 */ float Total; // the weight given at higher priorities
+    /* 0x10C */ float Pending; // the weight of the current priority so far
+};
+
 INCLUDE_ASM("animation/animmodel", blend__10cAnimModeliPC15tAnimBlendFrameb);
+#ifdef SKIP_ASM
+// 88.70%: same logic and calls; register allocation differs (retail spills the priority and keeps two loop
+// counters in caller-saved registers around the calls, ours hoists 1.0f into f21; see docs/problematic_functions.md).
+// Splits the bones into levels that the frames cover alike and gives each frame its share in each level (a lower
+// priority only gets what the higher ones left), then reads every frame's channels and blends them into the bone
+// offsets, rotations and morph weights. Bones no frame set go back to their rest pose.
+void cAnimModel::blend(int numFrames, const tAnimBlendFrame* frames, bool minimalOnly)
+{
+    cAnimDataBase* db = cAnimDataBase::TheAnimDataBase;
+    t4Vector offset;
+    tQuaternion rotation;
+    float morphs[128];
+    float flipMorphs[128];
+    float channels[128];
+    int rotationSet[64];
+    int offsetSet[64];
+    int morphSet[8];
+    tUnknownBlendLevel levels[64];
+
+    MEM_fill(rotationSet, 0, sizeof(rotationSet));
+    int numLevels = 1;
+    MEM_fill(offsetSet, 0, sizeof(offsetSet));
+    MEM_fill(morphSet, 0, sizeof(morphSet));
+    levels[0].Mask = ~0UL;
+    levels[0].Total = 0.0f;
+    levels[0].Pending = 0.0f;
+    int priority = frames[0].Priority;
+    for (int f = 0; f < numFrames; f++) {
+        const tAnimBlendFrame& frame = frames[f];
+        if (frame.Weight < 0.03f) {
+            for (int l = 0; l < numLevels; l++) {
+                levels[l].Weights[f] = 0.0f;
+            }
+            continue;
+        }
+        if (frame.Priority < priority) {
+            for (int l = 0; l < numLevels; l++) {
+                levels[l].Total += (1.0f - levels[l].Total) * levels[l].Pending;
+                if (levels[l].Total > 1.0f) {
+                    levels[l].Total = 1.0f;
+                }
+                levels[l].Pending = 0.0f;
+            }
+            priority = frame.Priority;
+        }
+
+        unsigned long mask = 0;
+        const tAnimSourceFrame& sf = frame.SourceFrame;
+        tAnimID id = sf.AnimID;
+        cAdfDataSource* source = db->DataSources[id.SourceID];
+        const tAdfAnimHeader* anim = &source->Anims[id.AnimID];
+        int numParts = anim->mNumParts;
+        for (int p = 0; p < numParts; p++) {
+            int partID = source->Chunks[anim->mAnimChunkIndex + p * anim->mNumChunksPerPart].mPartID;
+            if (partID > MaxPartID) {
+                continue;
+            }
+            int ref = PartModelOffset[partID];
+            if (ref >= 0) {
+                mask |= ModelRefs[ref].PartMask;
+            }
+        }
+        mask &= AllEnabledPartsMask;
+        mask &= frame.Mask;
+        if (minimalOnly) {
+            mask &= AnimMinPartsMask;
+        }
+
+        int count = numLevels;
+        for (int l = 0; l < count; l++) {
+            tUnknownBlendLevel& level = levels[l];
+            unsigned long in = level.Mask & mask;
+            unsigned long out = level.Mask & ~mask;
+            if (in == 0) {
+                level.Mask = out;
+                level.Weights[f] = 0.0f;
+                continue;
+            }
+            if (out != 0) {
+                tUnknownBlendLevel& split = levels[numLevels];
+                split.Mask = out;
+                split.Weights[f] = 0.0f;
+                split.Total = level.Total;
+                split.Pending = level.Pending;
+                if (f != 0) {
+                    MEM_copy(split.Weights, level.Weights, f * sizeof(float));
+                }
+                numLevels++;
+            }
+            level.Mask = in;
+            level.Pending += frame.Weight;
+            float weight = (1.0f - level.Total) * frame.Weight / level.Pending;
+            if (weight < 0.03f) {
+                weight = 0.0f;
+            } else if (weight >= 0.97f) {
+                weight = 1.0f;
+            }
+            level.Weights[f] = weight;
+        }
+    }
+
+    for (int l = 0; l < numLevels; l++) {
+        for (int f = 0; f < numFrames; f++) {
+            float w = levels[l].Weights[f];
+            if (w == 0.0f) {
+                continue;
+            }
+            const tAnimBlendFrame& frame = frames[f];
+            const tAnimSourceFrame& sf = frame.SourceFrame;
+            tAnimID id = sf.AnimID;
+            int numParts = db->DataSources[id.SourceID]->Anims[id.AnimID].mNumParts;
+            for (int p = 0; p < numParts; p++) {
+                id = sf.AnimID;
+                cAdfDataSource* source = db->DataSources[id.SourceID];
+                const tAdfAnimHeader* anim = &source->Anims[id.AnimID];
+                int partID = source->Chunks[anim->mAnimChunkIndex + p * anim->mNumChunksPerPart].mPartID;
+                if (partID > MaxPartID) {
+                    continue;
+                }
+                int refIndex = PartModelOffset[partID];
+                if (refIndex < 0) {
+                    continue;
+                }
+                tModelPartRef* ref = &ModelRefs[refIndex];
+                unsigned long levelMask = levels[l].Mask;
+                if ((ref->PartMask & levelMask) == 0) {
+                    continue;
+                }
+                int numMorphs = ref->NumMorphTargs;
+                if (numMorphs != 0 && ((levelMask >> (TotalBones + ref->PartMorphIndex)) & 1)) {
+                    int morphOffset = ref->PartMorphOffset;
+                    float* morph;
+                    if (w == 1.0f) {
+                        morph = &MorphChannels[morphOffset];
+                    } else {
+                        morph = &morphs[morphOffset];
+                    }
+                    if (frame.IsFlipped) {
+                        db->DataSources[sf.AnimID.SourceID]->getFramePartData(flipMorphs, &sf, p, 0, numMorphs);
+                        for (int k = 0; k < numMorphs; k++) {
+                            morph[k] = flipMorphs[reinterpret_cast<const int*>(ref->Unknown40)[k]];
+                        }
+                    } else {
+                        db->DataSources[sf.AnimID.SourceID]->getFramePartData(morph, &sf, p, 0, numMorphs);
+                    }
+                    if (w == 1.0f) {
+                        morphSet[ref->PartMorphIndex] = 1;
+                    } else {
+                        float* out = &MorphChannels[morphOffset];
+                        for (int k = 0; k < numMorphs; k++) {
+                            out[k] = (1.0f - w) * out[k] + w * morph[k];
+                        }
+                    }
+                }
+
+                if (ref->NumBones > 0) {
+                    db->DataSources[sf.AnimID.SourceID]->getFramePartData(channels, &sf, p, 0, 128);
+                }
+                int first = ref->PartBoneOffset;
+                tMdfBone* bone = ref->Bones;
+                for (int b = first; b < first + ref->NumBones; b++, bone++) {
+                    if (((levels[l].Mask >> b) & 1) == 0) {
+                        continue;
+                    }
+                    int chan;
+                    if (frame.IsFlipped) {
+                        chan = BoneChannelOffset[bone->mFlipSourceChanID + first];
+                    } else {
+                        chan = BoneChannelOffset[b];
+                    }
+                    chan -= BoneChannelOffset[first];
+                    if (bone->mChanMask & 1) {
+                        t4Vector* target = (w == 1.0f) ? &BoneOffset[b] : &offset;
+                        target->x = channels[chan];
+                        target->y = channels[chan + 1];
+                        target->z = channels[chan + 2];
+                        target->w = 1.0f;
+                        chan += 3;
+                        if (frame.IsFlipped) {
+                            *target = target->scale(as4Vector(bone->mFlipOffsetScale));
+                        }
+                        if (bone->mParentPartId == -1) {
+                            *target = frame.OrientationOffset.xform(*target);
+                        }
+                        if (w == 1.0f) {
+                            offsetSet[b] = 1;
+                        } else {
+                            OffsetBlend(BoneOffset[b], *target, w);
+                        }
+                    }
+                    if (bone->mChanMask & 2) {
+                        tQuaternion* quats = reinterpret_cast<tQuaternion*>(BoneQuaternion);
+                        tQuaternion* target = (w == 1.0f) ? &quats[b] : &rotation;
+                        DecodeQuat(target, &channels[chan]);
+                        if (frame.IsFlipped) {
+                            *target = tQuaternion(FlipQuatComponent(*target, bone->mFlipQuat[3]),
+                                                  FlipQuatComponent(*target, bone->mFlipQuat[0]),
+                                                  FlipQuatComponent(*target, bone->mFlipQuat[1]),
+                                                  FlipQuatComponent(*target, bone->mFlipQuat[2]));
+                        }
+                        if (bone->mParentPartId == -1) {
+                            *target = static_cast<const tquat&>(frame.OrientationOffset.Q) * *target;
+                        }
+                        if (w == 1.0f) {
+                            rotationSet[b] = 1;
+                        } else {
+                            QuaternionBlend(quats[b], *target, w);
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    for (int i = 0; i < NumModelParts; i++) {
+        tMdfBone* bone = ModelRefs[i].Bones;
+        for (int k = 0; k < ModelRefs[i].NumBones; k++, bone++) {
+            int b = ModelRefs[i].PartBoneOffset + k;
+            if (!offsetSet[b]) {
+                BoneOffset[b] = as4Vector(bone->mOffset);
+            }
+            if (!rotationSet[b]) {
+                reinterpret_cast<tQuaternion*>(BoneQuaternion)[b] = asQuaternion(bone->mQuaternion);
+            }
+        }
+        if (ModelRefs[i].PartMorphIndex >= 0 && !morphSet[ModelRefs[i].PartMorphIndex]) {
+            MEM_fill(&MorphChannels[ModelRefs[i].PartMorphOffset], 0, ModelRefs[i].NumMorphTargs * sizeof(float));
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("animation/animmodel", transform__10cAnimModeliPC5tPose);
 #ifdef SKIP_ASM
