@@ -24,9 +24,10 @@
 #include "ai/ai.h"
 #include "visualfx/avalanche.h"
 
+extern unsigned int D_00508F58[]; // dummy.Collide.InstanceScriptId (unnamed split of the shared record)
+
 INCLUDE_ASM("world/chunkresolve", __13cChunkResolve);
 #ifdef SKIP_ASM
-// 87.14%, see docs/problematic_functions.md: the two all-ones stores are emitted differently.
 // Sets up the one shared collision record that instances without their own use.
 cChunkResolve::cChunkResolve()
 {
@@ -35,8 +36,9 @@ cChunkResolve::cChunkResolve()
     static tInstCollideRecord dummy;
     m_pDummyCollideRecord = &dummy.Collide;
     MEM_fill(&dummy, 0, sizeof(dummy));
-    dummy.Collide.InstanceScriptId = tResourceID::Invalid();
-    dummy.Collide.CollideModel = reinterpret_cast<tCollideModelRecord*>(-1);
+    // The shared record's script id is a data symbol of its own in retail (dummy + 8); the store goes through it.
+    D_00508F58[0] = 0xFFFFFFFF;
+    *reinterpret_cast<int*>(&dummy.Collide.CollideModel) = -1;
     dummy.Collide.Method = 0;
     for (int i = 0; i < 24; i++) {
         dummy.Mesh[i].Mass = 1000.0f;
