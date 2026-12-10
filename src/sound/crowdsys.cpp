@@ -96,6 +96,171 @@ tUnknownCrowdInstance::~tUnknownCrowdInstance()
 #endif
 
 INCLUDE_ASM("sound/crowdsys", func_002A4E88__21tUnknownCrowdInstance);
+#ifdef SKIP_ASM
+// A vector component by index (no source name); the plain members compile differently here.
+static inline float& func_unknownComponent(const t4Vector& v, int i)
+{
+    return ((float*)&v.x)[i];
+}
+
+// Updates a crowd each frame (cCrowdInstance_Update in DevvyDont's decomp; name kept func_): finds the loudness
+// weighted centre of the active slots (per sound as well when there are several), moves or restarts the looping
+// ambience there, runs the anticipation cheer while a trick is charging, and remembers the centre and volume.
+void tUnknownCrowdInstance::func_002A4E88()
+{
+    if (mNumActive == 0) {
+        return;
+    }
+    int k = 0;
+    int bonus = 0;
+    t4Vector mean;
+    func_unknownComponent(mean, 0) = 0.0f;
+    func_unknownComponent(mean, 1) = 0.0f;
+    func_unknownComponent(mean, 2) = 0.0f;
+    func_unknownComponent(mean, 3) = 0.0f;
+    t4Vector entryPos[3];
+    int entryMax[3];
+    int entrySum[3];
+    int i;
+    for (i = 0; i < 3; i++) {
+        func_unknownComponent(entryPos[i], 0) = 0.0f;
+        func_unknownComponent(entryPos[i], 1) = 0.0f;
+        func_unknownComponent(entryPos[i], 2) = 0.0f;
+        func_unknownComponent(entryPos[i], 3) = 0.0f;
+        entryMax[i] = 0;
+        entrySum[i] = 0;
+    }
+    tUnknownCrowdSlot* slot;
+    tUnknownCrowdEntry* entry;
+    do {
+        slot = &mSlots[k];
+        entry = slot->mSound;
+        k++;
+        if (slot->mPosition != 0) {
+            break;
+        }
+    } while (k < 15);
+    mean = *slot->mPosition;
+    int best = slot->Unknown4;
+    entryPos[entry->mIndex] = mean;
+    entryMax[entry->mIndex] = slot->Unknown4;
+    for (i = 1; i < mNumActive; i++) {
+        do {
+            slot = &mSlots[k];
+            entry = slot->mSound;
+            k++;
+            if (slot->mPosition != 0) {
+                break;
+            }
+        } while (k < 15);
+        float weight = (float)slot->Unknown4 / (float)(best + slot->Unknown4);
+        func_unknownComponent(mean, 0) += (func_unknownComponent(*slot->mPosition, 0) - func_unknownComponent(mean, 0)) * weight;
+        func_unknownComponent(mean, 1) += (func_unknownComponent(*slot->mPosition, 1) - func_unknownComponent(mean, 1)) * weight;
+        func_unknownComponent(mean, 2) += (func_unknownComponent(*slot->mPosition, 2) - func_unknownComponent(mean, 2)) * weight;
+        if (best < slot->Unknown4) {
+            bonus += best >> 2;
+            best = slot->Unknown4;
+        } else {
+            bonus += slot->Unknown4 >> 2;
+        }
+        if (mNumCrowdAmbience >= 2) {
+            weight = (float)slot->Unknown4 / (float)(entryMax[entry->mIndex] + slot->Unknown4);
+            func_unknownComponent(entryPos[entry->mIndex], 0) += (func_unknownComponent(*slot->mPosition, 0) - func_unknownComponent(entryPos[entry->mIndex], 0)) * weight;
+            func_unknownComponent(entryPos[entry->mIndex], 1) += (func_unknownComponent(*slot->mPosition, 1) - func_unknownComponent(entryPos[entry->mIndex], 1)) * weight;
+            func_unknownComponent(entryPos[entry->mIndex], 2) += (func_unknownComponent(*slot->mPosition, 2) - func_unknownComponent(entryPos[entry->mIndex], 2)) * weight;
+            if (entryMax[entry->mIndex] < slot->Unknown4) {
+                entrySum[entry->mIndex] += entryMax[entry->mIndex] >> 2;
+                entryMax[entry->mIndex] = slot->Unknown4;
+            } else {
+                entrySum[entry->mIndex] += slot->Unknown4 >> 2;
+            }
+        }
+    }
+    best += bonus;
+    if (mNumCrowdAmbience == 1) {
+        if (entry->mHandle >= 0) {
+            entry->mPosition = mean;
+            cBankMonitorInstance* voice = gpCrowdSys->BANKMONITOR_GetHandle(entry->mHandle, MONITOR_BANK);
+            if (voice == 0) {
+                gpCrowdSys->SFX_Begin(mBank, entry->Unknown00);
+                gpCrowdSys->OPTS_Position(&entry->mPosition);
+                gpCrowdSys->OPTS_Vol(best);
+                gpCrowdSys->OPTS_VolControl(mVolControl);
+                gpCrowdSys->OPTS_ExternalVol(true);
+                gpCrowdSys->OPTS_Callback(&cCrowdSys::func_002A77A8);
+                gpCrowdSys->OPTS_Ptr(this);
+                gpCrowdSys->OPTS_CloseOnEnd(false);
+                gpCrowdSys->OPTS_Viewport(Unknown000);
+                entry->mHandle = reinterpret_cast<cSSXAudio*>(gpCrowdSys)->func_002906B8();
+            } else {
+                voice->mBaseVol = best;
+            }
+        }
+    } else {
+        for (i = 0; i < 3; i++) {
+            entry = &mEntries[i];
+            if (entry->mRefCount != 0 && entry->mHandle >= 0) {
+                entry->mPosition = entryPos[entry->mIndex];
+                cBankMonitorInstance* voice = gpCrowdSys->BANKMONITOR_GetHandle(entry->mHandle, MONITOR_BANK);
+                if (voice == 0) {
+                    gpCrowdSys->SFX_Begin(mBank, entry->Unknown00);
+                    gpCrowdSys->OPTS_Position(&entry->mPosition);
+                    gpCrowdSys->OPTS_Vol(entryMax[entry->mIndex] + entrySum[entry->mIndex]);
+                    gpCrowdSys->OPTS_VolControl(mVolControl);
+                    gpCrowdSys->OPTS_ExternalVol(true);
+                    gpCrowdSys->OPTS_Viewport(Unknown000);
+                    gpCrowdSys->OPTS_Callback(&cCrowdSys::func_002A77A8);
+                    gpCrowdSys->OPTS_Ptr(this);
+                    gpCrowdSys->OPTS_CloseOnEnd(false);
+                    entry->mHandle = reinterpret_cast<cSSXAudio*>(gpCrowdSys)->func_002906B8();
+                } else {
+                    voice->mBaseVol = entryMax[entry->mIndex] + entrySum[entry->mIndex];
+                }
+            }
+        }
+    }
+    int pitch = 0x1000;
+    int volume = 0x1000;
+    if (mState != 0) {
+        int level = gpCrowdSys->func_00290FD0(Unknown000, &pitch, &volume);
+        if (level == 1 || level == 2) {
+            Unknown18C = level;
+        }
+        if (mState == 1 && level != 3) {
+            func_002A6848();
+            char* name = gpCrowdSys->CrowdData[level].mAnticipate.func_002A4CA0();
+            if (name) {
+                gpCrowdSys->func_002A8450(mBank, name);
+                gpCrowdSys->OPTS_Position(&mPosition);
+                gpCrowdSys->OPTS_Vol(best * volume >> 12);
+                gpCrowdSys->OPTS_VolControl(mVolControl);
+                gpCrowdSys->OPTS_ExternalVol(true);
+                gpCrowdSys->OPTS_Viewport(Unknown000);
+                mHandle = gpCrowdSys->func_002A86B8();
+                if (mHandle >= 0) {
+                    mState = 2;
+                }
+            }
+        }
+    }
+    if (mHandle >= 0) {
+        cBankMonitorInstance* voice = gpCrowdSys->BANKMONITOR_GetHandle(mHandle, MONITOR_MIDI);
+        if (voice == 0) {
+            func_002A6848();
+            Unknown18C = 0;
+        } else {
+            int cheerVolume = best;
+            if (mState == 2) {
+                voice->PitchUpdate(pitch);
+                cheerVolume = best * volume >> 12;
+            }
+            voice->mBaseVol = cheerVolume;
+        }
+    }
+    mVolume = best;
+    mPosition = mean;
+}
+#endif
 
 INCLUDE_ASM("sound/crowdsys", func_002A5CD8__21tUnknownCrowdInstanceii);
 #ifdef SKIP_ASM
