@@ -219,7 +219,16 @@ public:
         s = gSinCosTable[index];
         c = gSinCosTable[index + 0x80];
     }
+    // The sine from the table (PSP name).
+    static float use_fsin(float angle) { return gSinCosTable[static_cast<int>(angle * (256.0f / EA::Math::kPi)) & 0x1FF]; }
 };
+
+// The grow of a confirm pulse: a sine wobble of the given amplitude that settles as t reaches 1 (a global helper in
+// the PSP build).
+inline float getConfirmScaleMult(float t, float amp)
+{
+    return cSinCosTable::use_fsin(t * 12.566371f) * amp * (1.0f - t * t) + 1.0f;
+}
 
 // Wraps an angle in radians into [-pi, pi).
 inline float minradian(float angle)
