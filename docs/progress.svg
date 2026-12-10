@@ -15,17 +15,17 @@
   <text x="24" y="34" class="title">SSX 3 decompilation progress</text>
   <text x="24" y="54" class="sub">NTSC-U SLUS_207.72 · matching C++ · updated 2026-12-10</text>
   <text x="24" y="84" class="label">Total matching</text>
-  <text x="616" y="84" class="pct" text-anchor="end">80.36%</text>
+  <text x="616" y="84" class="pct" text-anchor="end">80.55%</text>
   <rect x="24" y="94" width="592" height="18" rx="4" class="track"/>
-  <rect x="24" y="94" width="475.7" height="18" rx="4" class="done"/>
-  <rect x="499.7" y="94" width="66.6" height="18" class="partial"/>
-  <text x="24" y="130" class="detail">2,519,868 of 3,135,828 bytes of code matched</text>
+  <rect x="24" y="94" width="476.9" height="18" rx="4" class="done"/>
+  <rect x="500.9" y="94" width="65.9" height="18" class="partial"/>
+  <text x="24" y="130" class="detail">2,525,924 of 3,135,828 bytes of code matched</text>
   <text x="24" y="158" class="label">Functions</text>
-  <text x="616" y="158" class="pct" text-anchor="end">96.02%</text>
+  <text x="616" y="158" class="pct" text-anchor="end">96.09%</text>
   <rect x="24" y="168" width="592" height="18" rx="4" class="track"/>
-  <rect x="24" y="168" width="568.5" height="18" rx="4" class="done"/>
-  <rect x="592.5" y="168" width="12.5" height="18" class="partial"/>
-  <text x="24" y="204" class="detail">13,503 of 14,062 functions matched · 298 partial</text>
+  <rect x="24" y="168" width="568.8" height="18" rx="4" class="done"/>
+  <rect x="592.8" y="168" width="12.3" height="18" class="partial"/>
+  <text x="24" y="204" class="detail">13,512 of 14,062 functions matched · 291 partial</text>
   <text x="24" y="232" class="label">Data</text>
   <text x="616" y="232" class="pct" text-anchor="end">42.53%</text>
   <rect x="24" y="242" width="592" height="18" rx="4" class="track"/>

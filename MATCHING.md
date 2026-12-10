@@ -11,12 +11,12 @@ Snapshot as of 2026-12-10.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 13,503 | 96.02% |
-| Partial | 298 | 2.12% |
-| Not started | 261 | 1.86% |
+| Matching | 13,512 | 96.09% |
+| Partial | 291 | 2.07% |
+| Not started | 259 | 1.84% |
 | **Total** | **14,062** | |
 
-Code matched: 2,519,868 of 3,135,828 bytes (80.36%).
+Code matched: 2,525,924 of 3,135,828 bytes (80.55%).
 
 Not counted above: 1,044 functions (197,664 bytes) in asm segments with no source file. They are the Sony SDK libraries, the toolchain's libc and libgcc, and hand-written assembly, which stay asm (see the roadmap in AGENTS.md).
 
@@ -37,7 +37,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/festaterewards` | 116 | 3 | 0 | 119 |
 | `render/ps2graphicsman` | 101 | 16 | 16 | 133 |
 | `render/graphicsman` | 115 | 0 | 0 | 115 |
-| `wscript/wscriptfunc` | 110 | 5 | 0 | 115 |
+| `wscript/wscriptfunc` | 111 | 4 | 0 | 115 |
 | `camera/race/racealgorithms` | 110 | 3 | 0 | 113 |
 | `wscript/wscriptman` | 109 | 1 | 1 | 111 |
 | `ai/rider` | 100 | 6 | 0 | 106 |
@@ -95,7 +95,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `wscript/wscriptprocess` | 46 | 0 | 0 | 46 |
 | `inline/instancenode_3608E8` | 45 | 0 | 0 | 45 |
 | `input/inputparse` | 45 | 0 | 0 | 45 |
-| `network/gamecomm` | 42 | 3 | 0 | 45 |
+| `network/gamecomm` | 43 | 2 | 0 | 45 |
 | `fe/festatecharsetup` | 41 | 3 | 0 | 44 |
 | `online/sharedloginman` | 43 | 1 | 1 | 45 |
 | `sound/speechsys` | 42 | 1 | 0 | 43 |
@@ -121,7 +121,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `realcore/file/ps2/filesys` | 36 | 1 | 0 | 37 |
 | `inline/avalanche_2F7C38` | 36 | 0 | 0 | 36 |
 | `inline/gamestate_243C80` | 36 | 0 | 0 | 36 |
-| `realcore/file/cmn/stream` | 34 | 2 | 0 | 36 |
+| `realcore/file/cmn/stream` | 35 | 1 | 0 | 36 |
 | `be/beintbolt` | 34 | 1 | 0 | 35 |
 | `camera/cameraalgorithms` | 34 | 1 | 0 | 35 |
 | `dirtysock/lobbyapi` | 35 | 0 | 0 | 35 |
@@ -181,7 +181,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `inline/ovstates_21C640` | 22 | 0 | 0 | 22 |
 | `inline/uitextscroll_3A62A0` | 22 | 0 | 0 | 22 |
 | `object/crowdman3d` | 19 | 3 | 0 | 22 |
-| `render/irradiance` | 19 | 3 | 1 | 23 |
+| `render/irradiance` | 20 | 2 | 1 | 23 |
 | `ai/aistate` | 21 | 0 | 0 | 21 |
 | `ai/ridercontrol` | 21 | 0 | 0 | 21 |
 | `main/gamerender` | 19 | 2 | 2 | 23 |
@@ -253,7 +253,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `realcore/file/cmn/locatbig` | 15 | 1 | 0 | 16 |
 | `realcore/system/ps2/threads` | 16 | 0 | 0 | 16 |
 | `ui/uidef` | 16 | 0 | 0 | 16 |
-| `visualfx/lensfx` | 13 | 3 | 0 | 16 |
+| `visualfx/lensfx` | 15 | 1 | 0 | 16 |
 | `be/beintcharacter` | 15 | 0 | 0 | 15 |
 | `bx/math3d` | 13 | 2 | 0 | 15 |
 | `camera/script/scriptalgorithms` | 15 | 0 | 0 | 15 |
@@ -415,7 +415,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `scripter/scsndmgr` | 8 | 0 | 0 | 8 |
 | `ui/uigroup` | 8 | 0 | 0 | 8 |
 | `visualfx/aivisualeffectsman` | 8 | 0 | 0 | 8 |
-| `visualfx/boardwakefx` | 6 | 2 | 0 | 8 |
+| `visualfx/boardwakefx` | 7 | 1 | 0 | 8 |
 | `visualfx/crowdrender2d` | 8 | 0 | 0 | 8 |
 | `visualfx/cutscenetransitionman` | 8 | 0 | 0 | 8 |
 | `visualfx/transitions` | 8 | 0 | 1 | 9 |
@@ -838,6 +838,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_00212788` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0021CB90` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0021CB98` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_0021F9B0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002200C0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002204A0` | 0 | 1 | 0 | 1 |
 | `_Unknown/func_002212C0` | 1 | 0 | 0 | 1 |
@@ -1118,7 +1119,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_003695D8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00369610` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00369690` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_003696C8` | 0 | 1 | 0 | 1 |
+| `_Unknown/func_003696C8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00369890` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003698A0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00369A78` | 1 | 0 | 0 | 1 |
@@ -1432,6 +1433,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_UnknownLib/func_003C15D8` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003C1980` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003C19A8` | 1 | 0 | 0 | 1 |
+| `_UnknownLib/func_003C1B80` | 0 | 1 | 0 | 1 |
 | `_UnknownLib/func_003C2268` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003C2440` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003C25E0` | 1 | 0 | 0 | 1 |
@@ -3349,7 +3351,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_0021F9B0`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cOVStateHUD1P::func_0021F9B0(float, cOVStateHUD1P::tHUDDef const *, cRider *, int)` | Matching | 99.48% | 904 |
 
 ### `_Unknown/func_0021FD38`
 
@@ -5797,11 +5803,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_003696C8`
 
-0 matching, 1 partial, 0 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `cGraphicsMan::GetTextureID(char *)` | Partial | 90.93% | 456 |
+| `cGraphicsMan::GetTextureID(char *)` | Matching | 100.00% | 456 |
 
 ### `_Unknown/func_00369890`
 
@@ -8544,7 +8550,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_UnknownLib/func_003C1B80`
 
-0 matching, 0 partial, 1 not started (1 total)
+0 matching, 1 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `SNDPLATFORM_init()` | Partial | 99.29% | 1768 |
 
 ### `_UnknownLib/func_003C2268`
 
@@ -16521,7 +16531,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFEStateNetNews::cFEStateNetNews(void)` | Matching | 93.75% | 64 |
 | `cFEStateNetQuickMessages::func_001C2578(cUIText *, char const *)` | Partial | 93.11% | 456 |
 | `cPopupInfo::cPopupInfo(void)` | Matching | 92.86% | 56 |
-| `cFEStateStats::onWidgetEvent(cUIThing *, unsigned int)` | Partial | 90.34% | 1792 |
+| `cFEStateStats::onWidgetEvent(cUIThing *, unsigned int)` | Partial | 92.24% | 1792 |
 | `cFEStateOnlineMainMenu::func_001C0218(cUIState *, unsigned int)` | Matching | 90.00% | 40 |
 | `cFEStateOnlineAgreement::func_001A8E40(int, void *)` | Matching | 87.50% | 32 |
 | `cFEStateNetSSXWorld::onUpdate` | Matching | 87.50% | 32 |
@@ -23214,7 +23224,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `network/gamecomm`
 
-42 matching, 3 partial, 0 not started (45 total)
+43 matching, 2 partial, 0 not started (45 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -23235,6 +23245,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cGameComm::construct(int, int)` | Matching | 99.50% | 88 |
 | `cGameComm::syncGame` | Matching | 99.14% | 616 |
 | `cGameComm::updateCmdQueue` | Matching | 99.03% | 456 |
+| `cGameComm::func_00258F20(int, unsigned int)` | Matching | 98.93% | 376 |
 | `cGameComm::readPacket(int, void *, int)` | Matching | 98.44% | 256 |
 | `cGameComm::writePacket(int, void const *, int)` | Matching | 98.42% | 256 |
 | `cGameComm::updateReadQueue` | Matching | 98.26% | 232 |
@@ -23252,7 +23263,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cGameComm::asyncWriteUpdate` | Matching | 97.22% | 144 |
 | `cGameComm::asyncReadUpdate` | Matching | 97.06% | 136 |
 | `cGameComm::updateTimeout` | Matching | 96.67% | 120 |
-| `cGameComm::func_00258F20(int, unsigned int)` | Partial | 95.89% | 376 |
 | `cGameComm::sendChat(char const *)` | Matching | 95.83% | 96 |
 | `cGameComm::getLatency` | Matching | 94.33% | 72 |
 | `cGameComm::func_00258870(int, int)` | Matching | 92.86% | 56 |
@@ -24575,7 +24585,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `realcore/file/cmn/stream`
 
-34 matching, 2 partial, 0 not started (36 total)
+35 matching, 1 partial, 0 not started (36 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -24588,6 +24598,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `parsechunks(STREAMHEADERtag*)` | Matching | 100.00% | 520 |
 | `startnextrequest(STREAMHEADERtag*, int)` | Matching | 100.00% | 352 |
 | `STREAM_overhead` | Matching | 100.00% | 40 |
+| `STREAM_create` | Matching | 100.00% | 624 |
 | `STREAM_destroy` | Matching | 100.00% | 176 |
 | `STREAM_setpriority` | Matching | 100.00% | 80 |
 | `STREAM_setgreedystate` | Matching | 100.00% | 96 |
@@ -24602,7 +24613,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `STREAM_state` | Matching | 100.00% | 56 |
 | `STREAM_buffersize` | Matching | 100.00% | 56 |
 | `func_003E15B8` | Matching | 100.00% | 48 |
-| `STREAM_create` | Partial | 99.88% | 624 |
 | `getfreerequest(STREAMHEADERtag*)` | Matching | 99.22% | 128 |
 | `STREAM_queuemem` | Matching | 98.53% | 272 |
 | `readcallback(int, int, void*)` | Matching | 98.44% | 256 |
@@ -25192,7 +25202,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `render/irradiance`
 
-19 matching, 3 partial, 1 not started (23 total)
+20 matching, 2 partial, 1 not started (23 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -25205,8 +25215,8 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cIrradianceDataBase::func_0038AC20(char const *)` | Matching | 100.00% | 48 |
 | `cIrradianceDataBase::Purge` | Matching | 100.00% | 96 |
 | `cIrradiance::func_00389C38(t4Vector const *)` | Matching | 99.97% | 128 |
+| `cIrradiance::func_0038A6A8(t4Vector const &, tLightRecord const *)` | Matching | 99.92% | 1360 |
 | `cIrradiance::func_00389CB8(t4Vector const *, float)` | Partial | 99.69% | 2168 |
-| `cIrradiance::func_0038A6A8(t4Vector const &, tLightRecord const *)` | Partial | 99.14% | 1360 |
 | `cIrradianceDataBase::Load` | Matching | 97.68% | 224 |
 | `cIrradianceDataBase::GetIDByName(char const *)` | Matching | 96.88% | 128 |
 | `cIrradiance::func_00389290(float const *)` | Matching | 96.67% | 120 |
@@ -29058,16 +29068,16 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `visualfx/boardwakefx`
 
-6 matching, 2 partial, 0 not started (8 total)
+7 matching, 1 partial, 0 not started (8 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cBoardWakeFX::createSeg(tSurfData const *, t4Vector const &)` | Matching | 99.99% | 784 |
 | `cBoardWakeFX::fillCurrentSeg(t4Vector const &, t4Vector const &, float)` | Matching | 99.99% | 808 |
 | `cBoardWakeFX::reset` | Matching | 99.96% | 400 |
+| `cBoardWakeFX::render` | Matching | 99.95% | 632 |
 | `cBoardWakeFX::cBoardWakeFX(int)` | Matching | 99.66% | 536 |
 | `cBoardWakeFX::~cBoardWakeFX(void)` | Matching | 98.52% | 392 |
-| `cBoardWakeFX::render` | Partial | 97.80% | 632 |
 | `cBoardWakeFX::update` | Partial | 97.80% | 2560 |
 | `cBoardWakeFX::cWakeParams::Clear` | Matching | 91.67% | 48 |
 
@@ -29183,7 +29193,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `visualfx/lensfx`
 
-13 matching, 3 partial, 0 not started (16 total)
+15 matching, 1 partial, 0 not started (16 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -29192,15 +29202,15 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cLensFxMan::AddHalo(tHaloRecord *, int)` | Matching | 100.00% | 80 |
 | `cLensFxMan::AddLightHalos(tHaloRecord const **, int, GMClipCodes, int)` | Matching | 100.00% | 104 |
 | `cLightHalo::Render(int)` | Matching | 99.99% | 664 |
+| `cLensFxMan::SampleLens` | Matching | 99.99% | 520 |
 | `cLensFxMan::beginDrawFrame` | Matching | 99.98% | 240 |
-| `cLightHalo::Process(tViewInfo &)` | Partial | 99.22% | 792 |
+| `cLightHalo::Process(tViewInfo &)` | Matching | 99.47% | 792 |
 | `cLensFxMan::cLensFxMan(void)` | Matching | 98.94% | 384 |
 | `cLensFxMan::ProcessLens(int)` | Matching | 98.74% | 320 |
 | `cLensFxMan::DrawLens(int)` | Partial | 97.61% | 256 |
 | `cLensFxMan::getHaloRadius(int)` | Matching | 96.67% | 120 |
 | `cLensFxMan::~cLensFxMan(void)` | Matching | 96.36% | 112 |
 | `cLensFxMan::render(int)` | Matching | 93.75% | 64 |
-| `cLensFxMan::SampleLens` | Partial | 93.55% | 520 |
 | `cLensFxMan::_drawFrameCallBack(void *)` | Matching | 87.50% | 32 |
 | `cLensFxMan::endDrawFrame` | Matching | 83.17% | 24 |
 
@@ -29975,7 +29985,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `wscript/wscriptfunc`
 
-110 matching, 5 partial, 0 not started (115 total)
+111 matching, 4 partial, 0 not started (115 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -29987,6 +29997,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `RiderHeightFunc(int, luno::cLunoCArg*)` | Matching | 99.93% | 488 |
 | `ShowInstanceFunc(int, luno::cLunoCArg*)` | Matching | 99.92% | 424 |
 | `AnimDirFunc(int, luno::cLunoCArg*)` | Matching | 99.92% | 408 |
+| `UpdateDisplayHeightFunc(int, luno::cLunoCArg*)` | Matching | 99.92% | 392 |
 | `RiderInVolumeFunc(int, luno::cLunoCArg*)` | Matching | 99.91% | 464 |
 | `LightningFunc(int, luno::cLunoCArg*)` | Matching | 99.91% | 352 |
 | `DangerEndFunc(int, luno::cLunoCArg*)` | Matching | 99.91% | 392 |
@@ -30091,7 +30102,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `TriggerMiniAvalancheFunc(int, luno::cLunoCArg*)` | Matching | 98.38% | 264 |
 | `RiderDistanceFunc(int, luno::cLunoCArg*)` | Matching | 97.85% | 192 |
 | `func_003034F8(int, luno::cLunoCArg*)` | Matching | 97.45% | 160 |
-| `UpdateDisplayHeightFunc(int, luno::cLunoCArg*)` | Partial | 96.64% | 392 |
 | `RiderInTunnelFunc(int, luno::cLunoCArg*)` | Matching | 96.36% | 112 |
 | `CurrentInstanceFunc(int, luno::cLunoCArg*)` | Matching | 95.79% | 96 |
 
