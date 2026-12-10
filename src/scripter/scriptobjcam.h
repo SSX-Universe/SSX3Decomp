@@ -30,6 +30,7 @@ public:
 
     cCameraAlgorithm* GetCameraAlgorithm() const { return mpCameraAlgorithm; }
     int GetViewIndex() const { return mViewIndex; }
+    cScriptObjCameraManager* GetCameraManager() { return mpCameraManager; } // named after SetCameraManager
     void SetCameraAlgorithm(cCameraAlgorithm* algorithm) { mpCameraAlgorithm = algorithm; }
     cScriptEntityCamera* GetCameraEntity() { return mpCameraEntity; }
     float GetCameraWeight() const { return mWeight; }
