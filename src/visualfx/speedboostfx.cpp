@@ -269,6 +269,19 @@ void cSpeedBoostFX::UpdateSpeedBoostTrail()
 }
 #endif
 
+// Fills one strip vertex (PSP name, from cPlayerIndicatorFX's beam; the alpha is scaled by 128 on the PS2).
+static inline void makebxvert(tUnknownMenuVertex& vert, const t4Vector& pos, const tARGB& colour, float u, float v)
+{
+    vert.R = (int)(colour.R * 255.0f);
+    vert.G = (int)(colour.G * 255.0f);
+    vert.B = (int)(colour.B * 255.0f);
+    vert.A = (int)(colour.A * 128.0f);
+    vert.Uv.z = 1.0f;
+    vert.Position = pos;
+    vert.Uv.x = u;
+    vert.Uv.y = v;
+}
+
 INCLUDE_ASM("visualfx/speedboostfx", render__13cSpeedBoostFX);
 #ifdef SKIP_ASM
 // render (PSP cSpeedBoostFX::render(cRider*)): the two streamers from the hands, then the trail ribbon.
@@ -301,14 +314,16 @@ void cSpeedBoostFX::render()
         tUnknownMenuVertex right[42];
         int numVerts = 0;
         float fadeScale = 1.0f / static_cast<float>((mStreamBufLen - 1) * (mStreamBufLen - 1));
-        t4Vector hipOffset = AnimModel->SkelMatrices[HipSkelIndex].getOffset() * 0.7f;
+        const t4Matrix& hipMat = AnimModel->SkelMatrices[HipSkelIndex];
+        t4Vector hipOffset = hipMat.getOffset() * 0.7f;
         tARGB colour(1.0f, 1.0f, 1.0f, 1.0f);
         t4Vector l;
         t4Vector r;
         float vStep = 1.0f / static_cast<float>(mStreamBufLen);
         float fade = 0.0f;
-        t4Vector halfWidth = Transform.getXAxis() * (mWidth * 0.5f);
         float v = mVOffset;
+        t4Vector xAxis = Transform.getXAxis();
+        t4Vector halfWidth = xAxis * (mWidth * 0.5f);
         int seg = mStreamBufHead;
         int n = 0;
         for (int i = 0; i < mStreamBufLen; i++) {
@@ -319,44 +334,16 @@ void cSpeedBoostFX::render()
             if (colour.A < 0.0f) {
                 colour.A = 0.0f;
             }
+            numVerts += 2;
             l = mStreamBuf[seg].l + hipOffset;
             r = mStreamBuf[seg].r + hipOffset;
             seg--;
-            numVerts += 2;
             fade += 1.0f;
-            left[n].Position = l - halfWidth;
-            left[n].R = static_cast<int>(colour.R * 255.0f);
-            left[n].G = static_cast<int>(colour.G * 255.0f);
-            left[n].B = static_cast<int>(colour.B * 255.0f);
-            left[n].A = static_cast<int>(colour.A * 128.0f);
-            left[n].Uv.x = 0.0f;
-            left[n].Uv.y = v;
-            left[n].Uv.z = 1.0f;
-            right[n].Position = r - halfWidth;
-            right[n].R = static_cast<int>(colour.R * 255.0f);
-            right[n].G = static_cast<int>(colour.G * 255.0f);
-            right[n].B = static_cast<int>(colour.B * 255.0f);
-            right[n].A = static_cast<int>(colour.A * 128.0f);
-            right[n].Uv.x = 0.0f;
-            right[n].Uv.y = v;
-            right[n].Uv.z = 1.0f;
+            makebxvert(left[n], l - halfWidth, colour, 0.0f, v);
+            makebxvert(right[n], r - halfWidth, colour, 0.0f, v);
             n++;
-            left[n].Position = l + halfWidth;
-            left[n].R = static_cast<int>(colour.R * 255.0f);
-            left[n].G = static_cast<int>(colour.G * 255.0f);
-            left[n].B = static_cast<int>(colour.B * 255.0f);
-            left[n].A = static_cast<int>(colour.A * 128.0f);
-            left[n].Uv.x = 1.0f;
-            left[n].Uv.y = v;
-            left[n].Uv.z = 1.0f;
-            right[n].Position = r + halfWidth;
-            right[n].R = static_cast<int>(colour.R * 255.0f);
-            right[n].G = static_cast<int>(colour.G * 255.0f);
-            right[n].B = static_cast<int>(colour.B * 255.0f);
-            right[n].A = static_cast<int>(colour.A * 128.0f);
-            right[n].Uv.x = 1.0f;
-            right[n].Uv.y = v;
-            right[n].Uv.z = 1.0f;
+            makebxvert(left[n], l + halfWidth, colour, 1.0f, v);
+            makebxvert(right[n], r + halfWidth, colour, 1.0f, v);
             n++;
             v += vStep;
         }
@@ -371,28 +358,16 @@ void cSpeedBoostFX::render()
         tUnknownMenuVertex* tv = graphics->func_0037A260(mSpeedBoostTrailNumSegs * 2);
         float length = mTrailLength <? mSpeedBoostTrailCurrentLength;
         float dist = 0.0f;
-        for (int k = 0; k < mSpeedBoostTrailNumSegs; k++) {
+        int k;
+        int vert = 0;
+        for (k = 0; k < mSpeedBoostTrailNumSegs; k++) {
             dist += mSpeedBoostTrail[k].mLength;
             float t = dist / length;
             float v = mVOffset + t;
             tARGB c(bracket(0.0f, bracket(0.0f, mAlpha * (1.0f - t), 1.0f), 1.0f), 1.0f, 1.0f, 1.0f);
             int idx = (mSpeedBoostTrailCurrentSeg + k) % 30;
-            tv[k * 2].Position = t4Vector(mSpeedBoostTrail[idx].mLeft.x, mSpeedBoostTrail[idx].mLeft.y, mSpeedBoostTrail[idx].mLeft.z, 1.0f);
-            tv[k * 2].R = static_cast<int>(c.R * 255.0f);
-            tv[k * 2].G = static_cast<int>(c.G * 255.0f);
-            tv[k * 2].B = static_cast<int>(c.B * 255.0f);
-            tv[k * 2].A = static_cast<int>(c.A * 128.0f);
-            tv[k * 2].Uv.x = 0.0f;
-            tv[k * 2].Uv.y = v;
-            tv[k * 2].Uv.z = 1.0f;
-            tv[k * 2 + 1].Position = t4Vector(mSpeedBoostTrail[idx].mRight.x, mSpeedBoostTrail[idx].mRight.y, mSpeedBoostTrail[idx].mRight.z, 1.0f);
-            tv[k * 2 + 1].R = static_cast<int>(c.R * 255.0f);
-            tv[k * 2 + 1].G = static_cast<int>(c.G * 255.0f);
-            tv[k * 2 + 1].B = static_cast<int>(c.B * 255.0f);
-            tv[k * 2 + 1].A = static_cast<int>(c.A * 128.0f);
-            tv[k * 2 + 1].Uv.x = 1.0f;
-            tv[k * 2 + 1].Uv.y = v;
-            tv[k * 2 + 1].Uv.z = 1.0f;
+            makebxvert(tv[vert++], t4Vector(mSpeedBoostTrail[idx].mLeft, 1.0f), c, 0.0f, v);
+            makebxvert(tv[vert++], t4Vector(mSpeedBoostTrail[idx].mRight, 1.0f), c, 1.0f, v);
         }
         graphics->func_0037A430();
     }
