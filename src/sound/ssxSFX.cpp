@@ -1065,7 +1065,7 @@ INCLUDE_ASM("sound/ssxSFX", PlayPauseSound__9cSSXAudio);
 // Plays the pause sound: the one cBankSys virtual (slot 1), with both arguments 0.
 void cSSXAudio::PlayPauseSound()
 {
-    func_002BA6B0(0, 0);
+    SFX_Play2D(0, 0);
 }
 #endif
 
@@ -1139,7 +1139,7 @@ void cSSXAudio::MenuSound(eMenuSoundType type)
         break;
     }
     if (sound != -1) {
-        func_002BA6B0(0, sound);
+        SFX_Play2D(0, sound);
     }
 }
 #endif
@@ -2382,7 +2382,7 @@ void cSSXAudio::CountdownGateDrop()
     func_002B3A98(GetMusicSys());
     func_0028DF08();
     Unknown582C = cAudioInterface::getGame()->getAI()->getAITick();
-    func_002BA6B0(0, 98);
+    SFX_Play2D(0, 98);
     if (!ReplayMode()) {
         static_cast<cBankSys*>(this)->SFX_Begin(0, 94);
         GetStreamSys()->OPTS_Vol(127);

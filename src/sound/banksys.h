@@ -12,8 +12,12 @@ class cBankSys : virtual public cBankManager {
 public:
     cBankSys(int maxBanks, eSOUNDDEF_MODE mode);
     ~cBankSys();
-    // Returns the handle of the sound it starts (func_002906B8). See docs/unnamed_symbols.md.
-    virtual int func_002BA6B0(int unknown1, int unknown2);
+    // PSP name (the PSP body is SFX_Begin then SFX_End, and PlayPauseSound calls it virtually): plays the bank's
+    // patch, returning the handle of the sound it starts (func_002906B8, the PSP SFX_End).
+    virtual int SFX_Play2D(int bank, int patch);
+    // PSP name (DWARF method list only: it follows SFX_Play2D, as 0x2BA920 follows 0x2BA6B0): SFX_Play2D at volume.
+    // No callers.
+    int SFX_Play2DVol(int bank, int patch, int volume);
     void SFX_Bank(int bank);
     void SFX_Patch(int patch);
     int Play2DCallback(class cMonitorInstance* instance); // PSP name: plays a delayed 2D sound
