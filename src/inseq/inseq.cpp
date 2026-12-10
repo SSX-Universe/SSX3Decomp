@@ -174,14 +174,19 @@ void func_00272550(void* memory)
 
 INCLUDE_ASM("inseq/inseq", GetCubicSplineValue__FfPf);
 #ifdef SKIP_ASM
-// 91.67%: only the float registers differ. See docs/problematic_functions.md.
 // Evaluates the cubic coeffs[0]*t^3 + coeffs[1]*t^2 + coeffs[2]*t + coeffs[3].
 float GetCubicSplineValue(float t, float* coeffs)
 {
-    if (t == 0.0f) {
-        return coeffs[3];
+    float result;
+    if (t != 0.0f) {
+        result = coeffs[0];
+        result = result * t + coeffs[1];
+        result = result * t + coeffs[2];
+        result = result * t + coeffs[3];
+    } else {
+        result = coeffs[3];
     }
-    return ((coeffs[0] * t + coeffs[1]) * t + coeffs[2]) * t + coeffs[3];
+    return result;
 }
 #endif
 
