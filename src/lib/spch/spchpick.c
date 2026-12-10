@@ -401,7 +401,7 @@ int iSPCH_ChooseSamples(SentencePickInfo* q, VoxSentence* r, PhrasePickInfo* e, 
 
 /* The record's words, as RECORD_WORDS but with the b6 words' size rounded up too. */
 static __inline__ unsigned int* Unk_words(VoxSentence* r) {
-    return (unsigned int*)((unsigned char*)r + ((((r->b4 >> 2) + 3) & ~3) + 8) + ((r->b6 * 4 + 3) & ~3));
+    return (unsigned int*)((unsigned char*)r + ((((r->b4 >> 2) + 3) & 0xFFFFFFFC) + 8) + ((r->b6 * 4 + 3) & 0xFFFFFFFC));
 }
 
 /* The sentence's kind (b4 & 3) against the filter mode: 1 = only mode 2, 2 = never mode 2. */
@@ -417,9 +417,9 @@ typedef struct {
 
 /* iSPCH_GetPhraseBank, inlined here: the out-of-line copy is at the end of the file. */
 static __inline__ int Unk_getPhraseBank(EventSpec* key, int* table, UnkBankRef* out) {
-    unsigned int sel = key->b2;
+    unsigned short id = key->id;
     unsigned int mode = key->b3;
-    unsigned int id = key->id;
+    unsigned int sel = key->b2;
     int slot;
     int none = -1;
 
@@ -436,22 +436,28 @@ static __inline__ int Unk_getPhraseBank(EventSpec* key, int* table, UnkBankRef* 
             out->slot = iSPCH_FindSubBank(id, *(unsigned short*)&table[sel]);
         }
         break;
-    case 2:
-        slot = iSPCH_FindBank(id);
-        if (iSPCH_TestSubBankBounds(slot, table[sel])) {
-            out->sub = *(unsigned short*)&table[sel];
+    case 2: {
+        int* entry;
+        int bank = iSPCH_FindBank(id);
+        entry = (int*)(sel * 4 + (int)table);
+        if (iSPCH_TestSubBankBounds(bank, *entry)) {
+            out->sub = *(unsigned short*)entry;
         } else {
-            slot = -1;
+            bank = -1;
         }
-        out->slot = slot;
+        out->slot = bank;
         break;
     }
-    if (out->slot > -1) {
-        return 1;
     }
-    return 0;
+    slot = out->slot;
+    if (slot <= -1) {
+        return 0;
+    }
+    return 1;
 }
 
+// Fills in the candidate samples of every phrase of a sentence, in up to 200 passes so a phrase can wait for a
+// variable another one binds; 1 on success.
 int iSPCH_SentenceGetChoices(SentencePickInfo* q, VoxSentence* r, int* data, int settings, int missed, int mode) {
     int result = 1;
     int done;
@@ -475,24 +481,33 @@ int iSPCH_SentenceGetChoices(SentencePickInfo* q, VoxSentence* r, int* data, int
     }
     q->b60 = n;
     do {
+        unsigned char* list;
+
         done = 1;
         tries--;
-        for (i = 0; i < n; i++) {
+        i = 0;
+        if (n != 0) {
+            list = r->hdr;
+            do {
             PhrasePickInfo* e = &q->entries[i];
-            VoxPhrase* pat = (VoxPhrase*)((unsigned char*)r + r->hdr[i] * 4);
+            VoxPhrase* pat = (VoxPhrase*)((int*)r + list[i]);
             int ok = 1;
             int j;
+            int total = pat->count;
 
-            for (j = 0; j < pat->count; j++) {
+            for (j = 0; j < total; j++) {
                 if (pat->ids[j] == 0xFF) {
                     int idx = pat->idx[j];
 
                     if (idx != 0xFF && (idx & 0x80)) {
                         unsigned int* words = Unk_words(r);
 
-                        if (words != 0 && words[idx & 0x7F] == 0) {
-                            ok = 0;
-                            break;
+                        if (words != 0) {
+                            idx &= 0x7F;
+                            if (words[idx] == 0) {
+                                ok = 0;
+                                break;
+                            }
                         }
                     }
                 }
@@ -514,6 +529,8 @@ int iSPCH_SentenceGetChoices(SentencePickInfo* q, VoxSentence* r, int* data, int
                 e->count = count;
                 e->flag = 1;
             }
+                i++;
+            } while (i < n);
         }
     } while (!done && tries > 0);
     if (tries == 0) {
