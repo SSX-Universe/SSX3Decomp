@@ -667,17 +667,19 @@ inline t4Vector t4Vector::projectedOnto(const t4Vector& onto) const { return ont
 // An axis-aligned bounding box (names from the PSP debug info). Size 0x20.
 struct tBoundBox {
     tBoundBox() {}
-    // The box between two corners, with both w components 1.
+    // The box between two corners, with both w components 1. The 1.0f is one local, loaded before the corners
+    // (cPS2ChunkResolve::resolve keeps it in its own register for all six boxes).
     tBoundBox(const t3Vector& min, const t3Vector& max)
     {
+        float one = 1.0f;
         MinPoint.x = min.x;
         MinPoint.y = min.y;
         MinPoint.z = min.z;
-        MinPoint.w = 1.0f;
+        MinPoint.w = one;
         MaxPoint.x = max.x;
         MaxPoint.y = max.y;
         MaxPoint.z = max.z;
-        MaxPoint.w = 1.0f;
+        MaxPoint.w = one;
     }
     // The box between two corners (PSP signature).
     tBoundBox(const t4Vector& min, const t4Vector& max) : MinPoint(min), MaxPoint(max) {}

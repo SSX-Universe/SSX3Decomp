@@ -445,7 +445,6 @@ INCLUDE_ASM("world/chunkresolve", resolve__16cPS2ChunkResolve17eBxStreamDataType
 #ifdef SKIP_ASM
 // Resolves one streamed resource by its type, adds the placed ones to the octree and hands the rest to their
 // owners.
-// 99.01%, see docs/problematic_functions.md.
 char* cPS2ChunkResolve::resolve(eBxStreamDataType type, tResourceID id, char* data)
 {
     switch (type) {
