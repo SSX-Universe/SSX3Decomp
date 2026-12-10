@@ -3790,7 +3790,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `cSSXAudio::func_002906B8` | Partial | 92.72% | 1184 |
+| `cBankSys::SFX_End` | Partial | 92.72% | 1184 |
 
 ### `_Unknown/func_002A4B68`
 
@@ -23219,7 +23219,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cGameComm::syncGame` | Matching | 99.14% | 616 |
 | `cGameComm::updateMessageDisplay` | Matching | 99.13% | 624 |
 | `cGameComm::updateCmdQueue` | Matching | 99.03% | 456 |
-| `cGameComm::func_00258F20(int, unsigned int)` | Matching | 98.93% | 376 |
+| `cGameComm::updateSyncPacket(int, unsigned int)` | Matching | 98.93% | 376 |
 | `cGameComm::readPacket(int, void *, int)` | Matching | 98.44% | 256 |
 | `cGameComm::writePacket(int, void const *, int)` | Matching | 98.42% | 256 |
 | `cGameComm::updateReadQueue` | Matching | 98.26% | 232 |
@@ -25099,7 +25099,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cGraphicsMan::RenderIndexedTriList(int, int, unsigned char const *, t3Vector const *, t2Vector const *, tARGB const *, t3Vector const &)` | Matching | 99.47% | 760 |
 | `func_00369A78(tMdfBlendedMatrix const *, tMdfBlendedMatrix const *, int, int, int)` | Matching | 99.07% | 432 |
 | `cGraphicsMan::AddBlendedMatrix(tMdfBlendedMatrix &)` | Matching | 98.92% | 408 |
-| `cGraphicsMan::func_0036A048(t4Matrix const &, tARGB const &, int)` | Matching | 98.78% | 328 |
+| `cGraphicsMan::RenderSpline(t4Matrix const &, tARGB const &, int)` | Matching | 98.78% | 328 |
 | `cGraphicsMan::DeformMeshMatrix(t4Matrix &)` | Matching | 98.33% | 240 |
 | `cGraphicsMan::ForceActiveDrawState(sDrawState const &)` | Matching | 96.88% | 128 |
 | `cGraphicsMan::RenderModel(tInstanceRecord const *, t4Matrix const *, t4Matrix const *, int)` | Matching | 94.44% | 72 |
@@ -25366,7 +25366,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cPS2GraphicsMan::func_0037C570(tRGB const &)` | Matching | 98.00% | 200 |
 | `cPS2GraphicsMan::func_00386D10(BoardTrailInfoT const *, int, int, int, bool, float, float)` | Matching | 97.92% | 192 |
 | `cPS2GraphicsMan::CreateGridMesh(int, int, int)` | Matching | 97.88% | 208 |
-| `cPS2GraphicsMan::func_0037DF88(t4Vector const &, t4Vector const &)` | Matching | 97.83% | 184 |
+| `cPS2GraphicsMan::CheckProjectiveTexturesHits(t4Vector const &, t4Vector const &)` | Matching | 97.83% | 184 |
 | `cPS2GraphicsMan::SetShadowCharMatrices(t4Matrix const &, t4Vector const &, t4Vector const &)` | Matching | 97.71% | 192 |
 | `cPS2GraphicsMan::func_00386DD0(BoardTrailInfoT const *, int, int, int, bool)` | Matching | 97.62% | 168 |
 | `cPS2GraphicsMan::SetDisplayMode(int)` | Matching | 97.50% | 160 |

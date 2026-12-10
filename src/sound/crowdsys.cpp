@@ -191,7 +191,7 @@ void tUnknownCrowdInstance::func_002A4E88()
                 gpCrowdSys->OPTS_Ptr(this);
                 gpCrowdSys->OPTS_CloseOnEnd(false);
                 gpCrowdSys->OPTS_Viewport(Unknown000);
-                entry->mHandle = reinterpret_cast<cSSXAudio*>(gpCrowdSys)->func_002906B8();
+                entry->mHandle = reinterpret_cast<cSSXAudio*>(gpCrowdSys)->SFX_End();
             } else {
                 voice->mBaseVol = best;
             }
@@ -212,7 +212,7 @@ void tUnknownCrowdInstance::func_002A4E88()
                     gpCrowdSys->OPTS_Callback(&cCrowdSys::func_002A77A8);
                     gpCrowdSys->OPTS_Ptr(this);
                     gpCrowdSys->OPTS_CloseOnEnd(false);
-                    entry->mHandle = reinterpret_cast<cSSXAudio*>(gpCrowdSys)->func_002906B8();
+                    entry->mHandle = reinterpret_cast<cSSXAudio*>(gpCrowdSys)->SFX_End();
                 } else {
                     voice->mBaseVol = entryMax[entry->mIndex] + entrySum[entry->mIndex];
                 }
@@ -328,7 +328,7 @@ int tUnknownCrowdInstance::func_002A5D08(cSndPlayOpts& opts, int sound)
         gpCrowdSys->OPTS_Callback(&cCrowdSys::func_002A77A8);
         gpCrowdSys->OPTS_Ptr(this);
         gpCrowdSys->OPTS_CloseOnEnd(false);
-        slot->mSound->mHandle = reinterpret_cast<cSSXAudio*>(gpCrowdSys)->func_002906B8();
+        slot->mSound->mHandle = reinterpret_cast<cSSXAudio*>(gpCrowdSys)->SFX_End();
     }
     return index;
 }

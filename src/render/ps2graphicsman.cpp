@@ -2944,10 +2944,10 @@ t4Vector cPS2GraphicsMan::func_0037DF40(const t4Vector& v)
 }
 #endif
 
-INCLUDE_ASM("render/ps2graphicsman", func_0037DF88__15cPS2GraphicsManRC8t4VectorT1);
+INCLUDE_ASM("render/ps2graphicsman", CheckProjectiveTexturesHits__15cPS2GraphicsManRC8t4VectorT1);
 #ifdef SKIP_ASM
 // Bit i is set when the box isn't clipped away by projected texture i's matrix.
-unsigned int cPS2GraphicsMan::func_0037DF88(const t4Vector& min, const t4Vector& max)
+unsigned int cPS2GraphicsMan::CheckProjectiveTexturesHits(const t4Vector& min, const t4Vector& max)
 {
     unsigned int mask = 0;
     for (unsigned int i = 0; i < NumProjTextures; i++) {

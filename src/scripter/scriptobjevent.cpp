@@ -218,7 +218,7 @@ void cScriptObjEvent::OnInSeqKeyEvent(cScriptPlayerEntity* pEntity, int type, fl
                 audio->GetStreamSys()->OPTS_Vol(sound->pCustom->volume);
                 audio->GetStreamSys()->OPTS_VolControl(audio->GetCurrAppliedVolumePtr(keVolumeControl_Character, 0));
                 audio->GetStreamSys()->OPTS_Viewport(0);
-                mSounds[track].soundHandle = audio->func_002906B8();
+                mSounds[track].soundHandle = audio->SFX_End();
                 mSounds[track].soundID = sound->data.objectID;
                 mSounds[track].endSound = false;
             }

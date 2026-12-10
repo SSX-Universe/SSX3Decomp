@@ -13,11 +13,14 @@ public:
     cBankSys(int maxBanks, eSOUNDDEF_MODE mode);
     ~cBankSys();
     // PSP name (the PSP body is SFX_Begin then SFX_End, and PlayPauseSound calls it virtually): plays the bank's
-    // patch, returning the handle of the sound it starts (func_002906B8, the PSP SFX_End).
+    // patch, returning the handle of the sound it starts (SFX_End).
     virtual int SFX_Play2D(int bank, int patch);
     // PSP name (DWARF method list only: it follows SFX_Play2D, as 0x2BA920 follows 0x2BA6B0): SFX_Play2D at volume.
     // No callers.
     int SFX_Play2DVol(int bank, int patch, int volume);
+    // PSP name (the same calls in the same order): plays the current play-options level's patch and closes the
+    // level; returns the sound handle, or -1.
+    int SFX_End();
     void SFX_Bank(int bank);
     void SFX_Patch(int patch);
     int Play2DCallback(class cMonitorInstance* instance); // PSP name: plays a delayed 2D sound

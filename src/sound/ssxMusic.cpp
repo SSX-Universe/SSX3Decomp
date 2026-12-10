@@ -167,7 +167,7 @@ int cSSXAudio::func_0028C430(cMonitorInstance* cue)
         GetMusicSys()->OPTS_VolControl(&Unknown60A0);
         GetMusicSys()->OPTS_ScaleVol(volume * 0.01f);
         GetMusicSys()->Unknown408->func_002B2850(GetMusicSys());
-        func_002906B8();
+        SFX_End();
         (*beatIndex)++;
         cue->mCountReset = beatLength;
     }
@@ -1358,7 +1358,7 @@ void cSSXAudio::func_0028F768()
     cBankSys::mPatch[static_cast<cBankSys*>(this)->mInst] = 0;
     GetStreamSys()->OPTS_Vol(127);
     GetStreamSys()->OPTS_VolControl(GetCurrAppliedVolumePtr(keVolumeControl_Music, 0));
-    Unknown62A8 = func_002906B8();
+    Unknown62A8 = SFX_End();
 }
 #endif
 

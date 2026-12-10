@@ -497,7 +497,7 @@ INCLUDE_ASM("render/ps2bezierman", func_0038CA08__13cPS2BezierManP12tPatchRecord
 unsigned int cPS2BezierMan::func_0038CA08(tPatchRecord* patch)
 {
     return static_cast<cPS2GraphicsMan*>(D_004A5B80)
-        ->func_0037DF88(t4Vector(patch->m_fvMin, 1.0f), t4Vector(patch->m_fvMax, 1.0f));
+        ->CheckProjectiveTexturesHits(t4Vector(patch->m_fvMin, 1.0f), t4Vector(patch->m_fvMax, 1.0f));
 }
 #endif
 

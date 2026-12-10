@@ -80,7 +80,7 @@ int cSSXAudio::SFX_Play2D(int bank, int patch)
 {
     static_cast<cBankSys*>(this)->SFX_Begin(bank, patch);
     GetStreamSys()->OPTS_VolControl(GetCurrAppliedVolumePtr(keVolumeControl_SFX, 0));
-    return func_002906B8();
+    return SFX_End();
 }
 #endif
 
@@ -136,7 +136,7 @@ void cSSXAudio::BeginWind()
         GetStreamSys()->OPTS_VolControl(&mWindVolume);
         GetStreamSys()->OPTS_CloseOnEnd(false);
         GetStreamSys()->OPTS_Callback(D_004A3680[0]);
-        func_002906B8();
+        SFX_End();
         mWindPlaying = true;
     }
 }
@@ -172,7 +172,7 @@ void cSSXAudio::func_00291438(float value)
     }
     static_cast<cBankSys*>(this)->SFX_Begin(8, 16);
     GetStreamSys()->OPTS_VolControl(GetCurrAppliedVolumePtr(keVolumeControl_SFX, 0));
-    Unknown5FCC = func_002906B8();
+    Unknown5FCC = SFX_End();
 }
 #endif
 
@@ -253,7 +253,7 @@ void cSSXAudio::BeginChatter(cRider* rider)
             GetStreamSys()->mTwoPlayerPan[GetStreamSys()->mInst] = true;
             GetStreamSys()->mTwoPlayerSide[GetStreamSys()->mInst] = rider->ViewIndex;
         }
-        func_002906B8();
+        SFX_End();
     }
 }
 #endif
@@ -287,7 +287,7 @@ void cSSXAudio::BeginGlide(cRider* rider, int surface)
             GetStreamSys()->mTwoPlayerPan[GetStreamSys()->mInst] = true;
             GetStreamSys()->mTwoPlayerSide[GetStreamSys()->mInst] = rider->ViewIndex;
         }
-        func_002906B8();
+        SFX_End();
     } else {
         static_cast<cBankSys*>(this)->SFX_Begin(GetBoardBank(surface), surface * 8 + 6);
         GetStreamSys()->OPTS_Vol(0);
@@ -297,7 +297,7 @@ void cSSXAudio::BeginGlide(cRider* rider, int surface)
         GetStreamSys()->OPTS_CloseOnEnd(false);
         GetStreamSys()->OPTS_Ptr(rider);
         GetStreamSys()->OPTS_Radius(100.0f, -1.0f);
-        func_002906B8();
+        SFX_End();
     }
 }
 #endif
@@ -329,7 +329,7 @@ void cSSXAudio::BeginCarve(cRider* rider, int surface)
             GetStreamSys()->mTwoPlayerPan[GetStreamSys()->mInst] = true;
             GetStreamSys()->mTwoPlayerSide[GetStreamSys()->mInst] = rider->ViewIndex;
         }
-        func_002906B8();
+        SFX_End();
     }
 }
 #endif
@@ -904,7 +904,7 @@ void cSSXAudio::Lift(cRider* rider)
             GetStreamSys()->mTwoPlayerPan[GetStreamSys()->mInst] = true;
             GetStreamSys()->mTwoPlayerSide[GetStreamSys()->mInst] = rider->ViewIndex;
         }
-        mCharLiftHandle = func_002906B8();
+        mCharLiftHandle = SFX_End();
     }
     LiftWithAirTime(rider);
 }
@@ -1056,7 +1056,7 @@ void cSSXAudio::Land(cRider* rider, float speed)
         GetStreamSys()->mTwoPlayerPan[GetStreamSys()->mInst] = true;
         GetStreamSys()->mTwoPlayerSide[GetStreamSys()->mInst] = rider->ViewIndex;
     }
-    mCharLandHandle = func_002906B8();
+    mCharLandHandle = SFX_End();
 }
 #endif
 
@@ -1396,7 +1396,7 @@ void cSSXAudio::WipeoutHit(cRider* rider)
         GetStreamSys()->mTwoPlayerPan[GetStreamSys()->mInst] = true;
         GetStreamSys()->mTwoPlayerSide[GetStreamSys()->mInst] = rider->ViewIndex;
     }
-    func_002906B8();
+    SFX_End();
 }
 #endif
 
@@ -1448,7 +1448,7 @@ void cSSXAudio::WipeoutSlideStart(cWipeoutControl* wipeout)
         GetStreamSys()->mTwoPlayerPan[GetStreamSys()->mInst] = true;
         GetStreamSys()->mTwoPlayerSide[GetStreamSys()->mInst] = wipeout->ViewIndex;
     }
-    wipeout->SetWipeoutSlideHandle(func_002906B8());
+    wipeout->SetWipeoutSlideHandle(SFX_End());
 }
 #endif
 
@@ -1517,7 +1517,7 @@ void cSSXAudio::WipeoutTumbleStart(cWipeoutControl* control)
         GetStreamSys()->mTwoPlayerPan[GetStreamSys()->mInst] = true;
         GetStreamSys()->mTwoPlayerSide[GetStreamSys()->mInst] = control->ViewIndex;
     }
-    control->mWipeoutTumbleHandle = func_002906B8();
+    control->mWipeoutTumbleHandle = SFX_End();
 }
 #endif
 
@@ -1590,7 +1590,7 @@ void cSSXAudio::WorldSound(tInstanceRecord* inst, int sound)
     GetStreamSys()->OPTS_Radius(300.0f, -1.0f);
     GetStreamSys()->OPTS_Viewport(GetClosestCamera(&pos));
     GetStreamSys()->OPTS_MapToMaxVol(maxVol);
-    int handle = func_002906B8();
+    int handle = SFX_End();
     PlayHistoryAdd(reinterpret_cast<int>(inst), handle, GetStreamSys()->mCounter + 50, 0, 0);
 }
 #endif
@@ -1674,7 +1674,7 @@ void cSSXAudio::AttachSound(tInstanceRecord* inst, int sound, int mesh)
     GetStreamSys()->OPTS_Position(&AttachedSounds[i].pos);
     GetStreamSys()->OPTS_Radius(radius, -1.0f);
     GetStreamSys()->OPTS_MapToMaxVol(maxVol);
-    AttachedSounds[i].handle = func_002906B8();
+    AttachedSounds[i].handle = SFX_End();
 }
 #endif
 
@@ -1757,7 +1757,7 @@ void cSSXAudio::Punch(cRider* puncher, cRider* victim)
             GetStreamSys()->OPTS_VolControl(GetCurrAppliedVolumePtr(keVolumeControl_SFX, 0));
             GetStreamSys()->OPTS_Position(&puncher->Orientation.P);
             GetStreamSys()->OPTS_Viewport(GetClosestCamera(puncher));
-            int slot = func_002906B8();
+            int slot = SFX_End();
             PlayHistoryAdd(5, slot, GetStreamSys()->mCounter + 50, 0, 0);
         }
     }
@@ -1788,7 +1788,7 @@ void cSSXAudio::RiderCollision(cRider* rider, cRider* other)
             GetStreamSys()->OPTS_Radius(100.0f, -1.0f);
             GetStreamSys()->OPTS_Viewport(GetClosestCamera(rider));
             GetStreamSys()->OPTS_Position(&rider->Orientation.P);
-            int slot = func_002906B8();
+            int slot = SFX_End();
             PlayHistoryAdd(7, slot, GetStreamSys()->mCounter + 50, 0, 0);
         }
     }
@@ -1807,7 +1807,7 @@ void cSSXAudio::WallCollision(cRider* rider)
             GetStreamSys()->OPTS_Radius(100.0f, -1.0f);
             GetStreamSys()->OPTS_Viewport(GetClosestCamera(rider));
             GetStreamSys()->OPTS_Position(&rider->Orientation.P);
-            int slot = func_002906B8();
+            int slot = SFX_End();
             PlayHistoryAdd(6, slot, GetStreamSys()->mCounter + 50, 0, 0);
         }
     }
@@ -1853,12 +1853,12 @@ void cSSXAudio::TurboOn(cRider* rider, bool on)
         if (mTurboRef == 0) {
             static_cast<cBankSys*>(this)->SFX_Begin(0, loopPatch);
             GetStreamSys()->OPTS_VolControl(GetCurrAppliedVolumePtr(keVolumeControl_ArcadeSFX, 0));
-            mTurboHandle = func_002906B8();
+            mTurboHandle = SFX_End();
         }
         if (on) {
             static_cast<cBankSys*>(this)->SFX_Begin(0, 74);
             GetStreamSys()->OPTS_VolControl(GetCurrAppliedVolumePtr(keVolumeControl_ArcadeSFX, 0));
-            func_002906B8();
+            SFX_End();
         }
         mTurboRef++;
     }
@@ -1899,7 +1899,7 @@ void cSSXAudio::TurboDeny(cRider* rider)
             reinterpret_cast<int (cController::*)(cController&, cMonitorInstance*)>(&cSSXAudio::TurboUseCheck));
         static_cast<cBankSys*>(this)->SFX_Begin(0, 108);
         GetStreamSys()->OPTS_VolControl(GetCurrAppliedVolumePtr(keVolumeControl_ArcadeSFX, 0));
-        func_002906B8();
+        SFX_End();
     }
 }
 #endif
@@ -1961,7 +1961,7 @@ void cSSXAudio::LoseMaxPowerEvent(cRider* rider)
             static_cast<cBankSys*>(this)->SFX_Begin(0, 105);
             GetStreamSys()->OPTS_Vol(127);
             GetStreamSys()->OPTS_VolControl(GetCurrAppliedVolumePtr(keVolumeControl_ArcadeSFX, 0));
-            func_002906B8();
+            SFX_End();
         }
     }
 }
@@ -1978,7 +1978,7 @@ void cSSXAudio::UberRailDeny(cRider* rider)
     if (rider->isLocalHuman()) {
         static_cast<cBankSys*>(this)->SFX_Begin(0, 108);
         GetStreamSys()->OPTS_VolControl(GetCurrAppliedVolumePtr(keVolumeControl_ArcadeSFX, 0));
-        func_002906B8();
+        SFX_End();
     }
 }
 #endif
@@ -2012,7 +2012,7 @@ void cSSXAudio::ChangePosition(cRider* rider1, cRider* rider2, cRider* rider3, i
     if (unknown2 == 0 && !PlayHistoryExists(1, 0) && !ReplayMode()) {
         static_cast<cBankSys*>(this)->SFX_Begin(0, 109);
         GetStreamSys()->OPTS_VolControl(GetCurrAppliedVolumePtr(keVolumeControl_ArcadeSFX, 0));
-        int slot = func_002906B8();
+        int slot = SFX_End();
         PlayHistoryAdd(1, slot, GetStreamSys()->mCounter + 200, 0, 0);
     }
     if (unknown2 < unknown1) {
@@ -2037,7 +2037,7 @@ void cSSXAudio::PlayerResetEvent(cRider* rider)
         if (!ReplayMode()) {
             static_cast<cBankSys*>(this)->SFX_Begin(0, 123);
             GetStreamSys()->OPTS_VolControl(GetCurrAppliedVolumePtr(keVolumeControl_SFX, 0));
-            func_002906B8();
+            SFX_End();
         }
     }
     WipeoutSlideEnd(rider);
@@ -2059,7 +2059,7 @@ void cSSXAudio::Tweak(cRider* rider)
     if (rider->isLocalHuman()) {
         static_cast<cBankSys*>(this)->SFX_Begin(0, 119);
         GetStreamSys()->OPTS_VolControl(GetCurrAppliedVolumePtr(keVolumeControl_ArcadeSFX, 0));
-        func_002906B8();
+        SFX_End();
     }
 }
 #endif
@@ -2083,7 +2083,7 @@ void cSSXAudio::PointsEvent(cRider* rider, int points)
             }
             static_cast<cBankSys*>(this)->SFX_Begin(0, 77);
             GetStreamSys()->OPTS_VolControl(GetCurrAppliedVolumePtr(keVolumeControl_ArcadeSFX, 0));
-            mPointsEventHandle = func_002906B8();
+            mPointsEventHandle = SFX_End();
         }
         mPointsLastValue = value;
     }
@@ -2147,7 +2147,7 @@ void cSSXAudio::UpdateBoostBar()
                 static_cast<cBankSys*>(this)->SFX_Begin(0, 0x68); // the PSP uses 0x93
                 GetStreamSys()->OPTS_Vol(127);
                 GetStreamSys()->OPTS_VolControl(GetCurrAppliedVolumePtr(keVolumeControl_ArcadeSFX, 0));
-                func_002906B8();
+                SFX_End();
             }
         }
         mUberSecPreviousValue[i] = uber;
@@ -2169,7 +2169,7 @@ void cSSXAudio::StartUberSpin(cRider* rider)
         }
         static_cast<cBankSys*>(this)->SFX_Begin(0, 102);
         GetStreamSys()->OPTS_VolControl(GetCurrAppliedVolumePtr(keVolumeControl_ArcadeSFX, 0));
-        mUberSpinHandle = func_002906B8();
+        mUberSpinHandle = SFX_End();
     }
 }
 #endif
@@ -2199,7 +2199,7 @@ void cSSXAudio::LandedUberTrick(cRider* rider, int numUbers, int totalUbers)
     if (rider->isLocalHuman()) {
         static_cast<cBankSys*>(this)->SFX_Begin(0, 103);
         GetStreamSys()->OPTS_VolControl(GetCurrAppliedVolumePtr(keVolumeControl_ArcadeSFX, 0));
-        func_002906B8();
+        SFX_End();
         int total = totalUbers + numUbers;
         if (totalUbers < 4 && total >= 4) {
             if (total < 9) {
@@ -2301,7 +2301,7 @@ void cSSXAudio::BindingsOn(cRider* rider)
         GetStreamSys()->OPTS_VolControl(GetCurrAppliedVolumePtr(keVolumeControl_SFX, 0));
         GetStreamSys()->OPTS_Position(&rider->Orientation.P);
         GetStreamSys()->OPTS_Viewport(GetClosestCamera(rider));
-        func_002906B8();
+        SFX_End();
     }
 }
 #endif
@@ -2316,7 +2316,7 @@ void cSSXAudio::BindingsOff(cRider* rider)
         GetStreamSys()->OPTS_VolControl(GetCurrAppliedVolumePtr(keVolumeControl_SFX, 0));
         GetStreamSys()->OPTS_Position(&rider->Orientation.P);
         GetStreamSys()->OPTS_Viewport(GetClosestCamera(rider));
-        func_002906B8();
+        SFX_End();
     }
 }
 #endif
@@ -2331,7 +2331,7 @@ void cSSXAudio::UndoBindings(cRider* rider)
         GetStreamSys()->OPTS_VolControl(GetCurrAppliedVolumePtr(keVolumeControl_SFX, 0));
         GetStreamSys()->OPTS_Position(&rider->Orientation.P);
         GetStreamSys()->OPTS_Viewport(GetClosestCamera(rider));
-        func_002906B8();
+        SFX_End();
     }
 }
 #endif
@@ -2352,7 +2352,7 @@ void cSSXAudio::CountdownBeep(int count)
     }
     static_cast<cBankSys*>(this)->SFX_Begin(0, 78);
     GetStreamSys()->OPTS_VolControl(GetCurrAppliedVolumePtr(keVolumeControl_SFX, 0));
-    func_002906B8();
+    SFX_End();
     if (count == 3) {
         int state = GetMusicSys()->func_002B49E0();
         if (state == 0xC9 || state == 1 || state == 2 || state == 3) {
@@ -2387,7 +2387,7 @@ void cSSXAudio::CountdownGateDrop()
         static_cast<cBankSys*>(this)->SFX_Begin(0, 94);
         GetStreamSys()->OPTS_Vol(127);
         GetStreamSys()->OPTS_VolControl(GetCurrAppliedVolumePtr(keVolumeControl_ArcadeSFX, 0));
-        func_002906B8();
+        SFX_End();
     }
     if (Unknown627C) {
         GetMusicSys()->unknownSlot4(0);
@@ -2506,7 +2506,7 @@ void cSSXAudio::PlayIconSound(eIconType type, cRider* rider, float multiplier)
     }
     static_cast<cBankSys*>(this)->SFX_Begin(0, patch);
     GetStreamSys()->OPTS_VolControl(GetCurrAppliedVolumePtr(keVolumeControl_ArcadeSFX, 0));
-    func_002906B8();
+    SFX_End();
     if (type == keIcon_TrickMultiplier) {
         if (multiplier == 2.0f) {
             func_002A3EB8(rider, 1);
@@ -2557,7 +2557,7 @@ void cSSXAudio::StartTone()
     if (mBankAttached[1]) {
         static_cast<cBankSys*>(this)->SFX_Begin(9, 0);
         GetStreamSys()->OPTS_VolControl(GetCurrAppliedVolumePtr(keVolumeControl_SFX, 0));
-        mToneHandle = func_002906B8();
+        mToneHandle = SFX_End();
     }
     mPlayingTone = 1;
 }
@@ -2680,7 +2680,7 @@ void cSSXAudio::BigChallengeComplete()
     }
     static_cast<cBankSys*>(this)->SFX_Begin(0, 109);
     GetStreamSys()->OPTS_VolControl(GetCurrAppliedVolumePtr(keVolumeControl_ArcadeSFX, 0));
-    func_002906B8();
+    SFX_End();
     func_002A3C00(cAudioInterface::getAI()->getRider(0), 1);
 }
 #endif
@@ -2712,7 +2712,7 @@ void cSSXAudio::HandPlantSound(cRider* rider)
     if (rider->isLocalHuman()) {
         static_cast<cBankSys*>(this)->SFX_Begin(0, 97);
         GetStreamSys()->OPTS_VolControl(GetCurrAppliedVolumePtr(keVolumeControl_ArcadeSFX, 0));
-        func_002906B8();
+        SFX_End();
     }
 }
 #endif
@@ -2743,7 +2743,7 @@ void cSSXAudio::Avalanche(bool start)
             GetStreamSys()->OPTS_Callback(D_004A36D0[0]);
             GetStreamSys()->OPTS_Viewport(GetClosestCamera(rider));
             GetStreamSys()->OPTS_ExternalVol(true);
-            mAvalancheLoopHandle = func_002906B8();
+            mAvalancheLoopHandle = SFX_End();
         }
     } else if (--mAvalancheInstanceCount == 0) {
         GetStreamSys()->BANKMONITOR_StopHandle(mAvalancheLoopHandle, 2.0f, MONITOR_BANK);
@@ -2817,7 +2817,7 @@ void cSSXAudio::PlayWipeoutRecoverHit(cRider* rider, float percent)
         GetStreamSys()->OPTS_Vol(127);
         GetStreamSys()->OPTS_VolControl(GetCurrAppliedVolumePtr(keVolumeControl_ArcadeSFX, 0));
         GetStreamSys()->OPTS_PitchMult(pitch);
-        func_002906B8();
+        SFX_End();
         mLastWipeoutRecoverPercent[view] = percent;
     }
 }
@@ -2837,7 +2837,7 @@ void cSSXAudio::PlayWipeoutRecoverFull(cRider* rider)
             static_cast<cBankSys*>(this)->SFX_Begin(0, 96);
             GetStreamSys()->OPTS_Vol(127);
             GetStreamSys()->OPTS_VolControl(GetCurrAppliedVolumePtr(keVolumeControl_ArcadeSFX, 0));
-            func_002906B8();
+            SFX_End();
             mLastWipeoutRecoverPercent[view] = 1.0f;
         }
     }

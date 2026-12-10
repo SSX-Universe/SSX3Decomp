@@ -288,7 +288,6 @@ n- `0x00441138`, `0x00441188`: the string table paths (`const char*[]`) and thei
 - fe/festatenetconfig: `cFEStateChallengePopup::func_001AF208(widget, visible)` shows the two arrows beside a settings list box; `func_001AF728(newRace, screen)` fills the peak, event and course texts; `func_001AF098(ranked)` sets the rule list boxes. `func_001AF930(screen)` blanks the other player's details. `cFEStateChatRoom::func_001B3BF0` refreshes the six quality icons; `func_001B3D20(item, show)` moves the highlight bar. `LobbyMan::func_0025F288(player, info)` fills tUnknownRoomPlayer, `func_0025DD08(name, int)` takes the challenged player, `func_0025DF00(name)` reports a player. `LobbyMan::func_0025F4C0(player, controller)` (0x0025F4C0) sends the challenge: it stores the player name at +0x98 and the controller at +0xA4 (called by cFEStateChallengePopup::onWidgetEvent on Submit).
 - ui/uistatestack: `cUIStateStack::func_0039F698` closes the popups on top and returns the first state under them (popToFloor, 0x39F600, does the same but stops at a pop floor). `func_0039F200(cUIState*)` suspends an enabled state in mode 5.
 | `func_00258C00` | `cGameComm` member: while connected with no error, counts Unknown054[0] up and sends command packet (type 3) command 2. |
-| `func_00258F20__9cGameCommiUi` | `cGameComm` member: takes the AI tick and a checksum; cAI::onlineAICheck calls it once a second. |
 - sound/ssxAudio: `func_00287410__9cSSXAudioi` sets controls 1, 8 and (outside WP ambience) 2 from a 0..11 setting; cFEMemCard::readDone passes iRadioBigVolume. `func_00287520__9cSSXAudioi` sets keVolumeControl_Character from iCharVolume. `func_00287558__9cSSXAudiob` turns control 2 on or off; readDone passes iUseDJSpeech.
 - `0x004A19B8` `D_004A19B8`: bool that cFEMemCard::callbackReadUpdate sets just before cBE::readFromData loads a replay file back end data.
 
@@ -584,7 +583,7 @@ No PSP or July 17 symbol (the retail game never builds a quad tree, so the PSP h
 ## render/ps2bezierman (2026-12-01, w2)
 
 - `func_0038D638__13cPS2BezierMan` (0x0038D638): only calls ClearPatches (virtually); Init calls it.
-- `func_0038CA08__13cPS2BezierManP12tPatchRecord` (0x0038CA08): returns cPS2GraphicsMan::func_0037DF88 for the patch's bounding box; called by 0x0038CA70 and 0x0038CE20.
+- `func_0038CA08__13cPS2BezierManP12tPatchRecord` (0x0038CA08): returns cPS2GraphicsMan::CheckProjectiveTexturesHits for the patch's bounding box; called by 0x0038CA70 and 0x0038CE20.
 - `func_00372B78__19tUnknownBezierCacheiiiiii` (0x00372B78, render/beziercache): the cache set-up Init calls with 900, 220 and 140 entries and 0, 0x92 and 0x5D normal blocks for the 4x4, 6x6 and 8x8 levels. It allocates the named buffers ("4x4CacheRecord", "4x4FreeList", "4x4PosCache", "4x4UVCache", "4x4LMUVCache", "4x4NrmCache", "4x4FreeNrmList" and the 6x6/8x8 ones), frees every entry and block, and fills the (u^3, u^2, u, 1) and (3u^2, 2u, 1, 0) rows. The grids are `tUnknownBezierGrid<T, n>` (no source name).
 - `func_0038C590__FPC8t3VectorPC8t2Vectori` (0x0038C590): draws an n x n grid of points as line strips along rows then columns (graphics vtable slot 73, UnknownVirtual73, taking the menu vertex layout).
 - `func_0038D668__FPf` (0x0038D668): replaces *value with the next VU0 R-register random number seeded by its bits.
@@ -870,11 +869,6 @@ No symbol table has names for these (config/symbol_addrs.txt, the PSP map and Ju
   unnamed). 3 normally; in the air with at most 3 seconds left, 0 to 2 by the view's trick power.
 - `cSSXAudio::func_00291438(float)`: a per-frame step of Update; replays patch 16 of bank 8 on volume control 5,
   keeping the handle in `Unknown5FCC`.
-- `cSSXAudio::func_002906B8`: is the PSP's `cBankSys::SFX_End()` (same callers and calls; touches only cBankSys's
-  members). Not applied: sound/banksys was claimed when this was checked.
-- `cSSXAudio::func_002906B8`: lead, not applied. The PSP's SFX_Play2D calls `cBankSys::SFX_End()` where the
-  PS2's calls this.
-- `cSSXAudio::func_002906B8`: second lead, not applied (w7, 2026-12-09). The PSP's `cSSXAudio::PlayGrunt` calls `cBankSys::SFX_Begin(int, int)` at the point where the PS2's `PlayGrunt` (0x0029F660) calls this, and the PS2 callers use its return as a sound handle. So it may be SFX_Begin rather than SFX_End. The class (cSSXAudio vs cBankSys) and the signature differ, so it stays unnamed.
 - main/ssxapp: `D_004A29C8` and `D_004A29CC` (the model and rewards big file names) and `D_00442100` (the 11 character texture big file names) that cSSXApp::initload adds.
 - main/ssxapp: `func_00256188__Fv` (adds data from D_004803D0 as one more big file) and `func_0031A6B8__Fv`, both called by cSSXApp::initload.
 - world/chunkresolve: `func_003AD188__Fv` (returns the running game) and `func_003AD198__Fv` (returns its occlusion manager), called by cPS2ChunkResolve::resolve.

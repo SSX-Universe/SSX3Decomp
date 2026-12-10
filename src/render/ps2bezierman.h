@@ -72,7 +72,7 @@ public:
     t4Vector* GetBezdST() { return mCache.Unknown310[0]; }
     // Unnamed; Init calls it. It only clears the patch lists.
     void func_0038D638();
-    // Unnamed: func_0037DF88 for the bounding box of the patch.
+    // Unnamed: CheckProjectiveTexturesHits for the bounding box of the patch.
     unsigned int func_0038CA08(tPatchRecord* patch);
     tUnknownVifCacheEntry* GetVifCache(int entry, int buffer);
     // Unnamed: queues the snow sparkles of a patch, as many as its size and the sparkle settings ask for.

@@ -334,7 +334,7 @@ void cGraphicsMan::PurgeTextures()
 }
 #endif
 
-INCLUDE_ASM("render/graphicsman", func_0036A048__12cGraphicsManRC8t4MatrixRC5tARGBi);
+INCLUDE_ASM("render/graphicsman", RenderSpline__12cGraphicsManRC8t4MatrixRC5tARGBi);
 #ifdef SKIP_ASM
 // The vector times the matrix (a VU0 multiply: the four rows scaled by x, y, z and w and summed).
 static inline t4Vector MultiplyMatrix(const t4Matrix* m, const t4Vector& v)
@@ -368,7 +368,7 @@ static inline t4Vector MultiplyMatrix(const t4Matrix* m, const t4Vector& v)
 
 // Draws a cubic as a strip of count points through RenderLineStrip: point i is (t^3, t^2, t, 1) times the matrix at
 // t = i / (count - 1), all with texture coordinates (0, 0, 1) and the colour scaled by 128 (devvy: RenderSpline).
-void cGraphicsMan::func_0036A048(const t4Matrix& matrix, const tARGB& colour, int count)
+void cGraphicsMan::RenderSpline(const t4Matrix& matrix, const tARGB& colour, int count)
 {
     float step = 1.0f / ((float)count - 1.0f);
     int red = (int)(colour.R * 128.0f);

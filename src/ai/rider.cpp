@@ -3012,7 +3012,7 @@ void cRider::DoInSeqSoundUpdate(tSSXFrameActor* pFrameInfo, float currFrame, flo
             pAudio->GetStreamSys()->OPTS_VolControl(pAudio->GetCurrAppliedVolumePtr(keVolumeControl_Character, 0));
             pAudio->GetStreamSys()->OPTS_Position(&Orientation.P);
             pAudio->GetStreamSys()->OPTS_Viewport(pAudio->GetClosestCamera(this));
-            mSoundHandles[pCurrSound->data.trackIndex] = pAudio->func_002906B8();
+            mSoundHandles[pCurrSound->data.trackIndex] = pAudio->SFX_End();
         }
     } else if (eventBits & 2) {
         bool soundStopped[4];

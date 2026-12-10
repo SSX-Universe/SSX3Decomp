@@ -304,7 +304,7 @@ void cSSXAudio::PlayGrunt(cRider* rider, int kind, int force)
             GetStreamSys()->mTwoPlayerPan[GetStreamSys()->mInst] = true;
             GetStreamSys()->mTwoPlayerSide[GetStreamSys()->mInst] = rider->ViewIndex;
         }
-        int slot = func_002906B8();
+        int slot = SFX_End();
         PlayHistoryAdd(3, slot, GetStreamSys()->mCounter + 50, 0, 0);
     }
 }

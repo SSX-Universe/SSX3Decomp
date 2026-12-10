@@ -1267,11 +1267,11 @@ void cGameComm::updateMessageDisplay()
 }
 #endif
 
-INCLUDE_ASM("network/gamecomm", func_00258F20__9cGameCommiUi);
+INCLUDE_ASM("network/gamecomm", updateSyncPacket__9cGameCommiUi);
 #ifdef SKIP_ASM
 // Called once a second by cAI::onlineAICheck: records and sends the local checksum, and compares it with
 // the one received for the same second (PSP name: updateSyncPacket).
-void cGameComm::func_00258F20(int tick, unsigned int checkSum)
+void cGameComm::updateSyncPacket(int tick, unsigned int checkSum)
 {
     tAIState aiState = SSXApp->getGame()->getAI()->getAIState();
     if (aiState == AIS_Race || (aiState == AIS_PreRace && SSXApp->getGame()->getCurrentState() == 3)) {

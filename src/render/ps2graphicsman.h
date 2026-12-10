@@ -409,7 +409,7 @@ public:
     tRGB func_0037C638();
     t4Vector func_0037DEE0(const t4Vector& v); // to screen coordinates
     t4Vector func_0037DF40(const t4Vector& v);
-    unsigned int func_0037DF88(const t4Vector& min, const t4Vector& max); // the projected textures the box is in
+    unsigned int CheckProjectiveTexturesHits(const t4Vector& min, const t4Vector& max); // the projected textures the box is in
     void func_0037D090(int textureId, int mmin, int mmag, int l, int k); // sets a texture's TEX1 filtering
     void PlatformUploadTextures();
     void EnumerateDisplayModes(); // PSP name

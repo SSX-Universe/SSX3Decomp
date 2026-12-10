@@ -47,7 +47,7 @@ int cBankSys::Play2DCallback(cMonitorInstance* instance)
     gBankSys->SFX_Begin(instance->mData1, instance->mData2);
     gBankSys->OPTS_VolControl(static_cast<float*>(instance->mPtr));
     gBankSys->OPTS_Vol(instance->mData3);
-    static_cast<cSSXAudio*>(gBankSys)->func_002906B8();
+    gBankSys->SFX_End();
     return 1;
 }
 #endif
@@ -62,7 +62,7 @@ int cBankSys::Play2DCallbackWithPitchMult(cMonitorInstance* instance)
     gBankSys->OPTS_VolControl(static_cast<float*>(instance->mPtr));
     gBankSys->OPTS_Vol(instance->mData3);
     gBankSys->OPTS_PitchMult(instance->mData4);
-    static_cast<cSSXAudio*>(gBankSys)->func_002906B8();
+    gBankSys->SFX_End();
     return 1;
 }
 #endif

@@ -1338,7 +1338,7 @@ void cAI::onlineAICheck()
         }
     }
     if (!SSXApp->getGame()->getReplay()->isPlayback() && AITick % 60 == 0) {
-        cGameComm::mGameComm->func_00258F20(AITick, checkSum);
+        cGameComm::mGameComm->updateSyncPacket(AITick, checkSum);
     }
 }
 #endif

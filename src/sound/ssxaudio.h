@@ -188,8 +188,6 @@ public:
     void func_0028FC58(); // unnamed
     void func_0029FCC8(cRider* rider);             // long-air speech (unnamed)
     void func_0029FF80(cRider* rider, int unknown);
-    // Uses only this; called by most of the rider sound events (unnamed, ~52 callers).
-    int func_002906B8();
     int GetGruntVol(cRider* rider); // PSP name (by order); the volume of a rider's grunts
     // A rider finish sound (sound/ssxSpeech; see docs/unnamed_symbols.md). cRider::updateFinishTest calls it with 2.
     void func_002A3C00(cRider* rider, int unknown);

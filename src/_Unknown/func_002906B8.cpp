@@ -3,13 +3,13 @@
 #include "sound/banksys.h"
 #include "sound/ssxaudio.h"
 
-INCLUDE_ASM("_Unknown/func_002906B8", func_002906B8__9cSSXAudio);
+INCLUDE_ASM("_Unknown/func_002906B8", SFX_End__8cBankSys);
 #ifdef SKIP_ASM
 // Plays the current play-options level's patch from its bank and closes the level (the PSP's cBankSys::SFX_End; see
 // docs/unnamed_symbols.md): scales the volume, starts the sound, and unless it failed with close-on-end set, gives it
 // a bank monitor and posts its echoes (Play2DCallback). Returns the sound handle, or -1.
 // 92.72%, see docs/problematic_functions.md.
-int cSSXAudio::func_002906B8()
+int cBankSys::SFX_End()
 {
     cBankSys* sys = this; // the PSP SFX_End is a cBankSys method: everything goes through its virtual base pointer
     int baseVol = sys->OPTS_GetVol();

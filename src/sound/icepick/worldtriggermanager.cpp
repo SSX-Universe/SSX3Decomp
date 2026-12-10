@@ -154,7 +154,7 @@ void cWorldTriggerInstance::Update()
                     cAudioInterface::bxAudio()->GetStreamSys()->OPTS_CloseOnEnd(false);
                 }
                 cAudioInterface::bxAudio()->GetStreamSys()->OPTS_Viewport(m_iViewPort);
-                m_iAudioHandle = cAudioInterface::bxAudio()->func_002906B8();
+                m_iAudioHandle = cAudioInterface::bxAudio()->SFX_End();
             }
         } else {
             Reset();
@@ -174,7 +174,7 @@ void cWorldTriggerInstance::Update()
             cAudioInterface::bxAudio()->GetStreamSys()->OPTS_CloseOnEnd(false);
         }
         cAudioInterface::bxAudio()->GetStreamSys()->OPTS_Viewport(m_iViewPort);
-        m_iAudioHandle = cAudioInterface::bxAudio()->func_002906B8();
+        m_iAudioHandle = cAudioInterface::bxAudio()->SFX_End();
     } else if (m_bCrowdTrigger) {
         if (m_iAudioHandle != -9999) {
             reinterpret_cast<cCrowdSys*>(cAudioInterface::bxAudio())
@@ -478,7 +478,7 @@ int cWorldTriggerManager::HandleCollision(int instance, int sound, const cRider*
             cAudioInterface::bxAudio()->GetStreamSys()->OPTS_Viewport(cAudioInterface::bxAudio()->GetClosestCamera(rider));
             cAudioInterface::bxAudio()->GetStreamSys()->OPTS_StaticPos();
         }
-        return cAudioInterface::bxAudio()->func_002906B8();
+        return cAudioInterface::bxAudio()->SFX_End();
     }
     return -1;
 }

@@ -140,7 +140,7 @@ public:
     void sendUnplugCmd();
     void func_00258C00(); // see docs/unnamed_symbols.md
     void sendChat(const char* text);
-    void func_00258F20(int tick, unsigned int checkSum); // see docs/unnamed_symbols.md
+    void updateSyncPacket(int tick, unsigned int checkSum); // see docs/unnamed_symbols.md
     void updateMessageDisplay(); // see docs/unnamed_symbols.md
     void startOverlayTimeout(int seconds) { mOverlayTimeout = seconds * 60; } // PSP name
     bool isOverlayTimeout() const { return mOverlayTimeout == 0; }
