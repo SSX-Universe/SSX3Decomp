@@ -20,6 +20,39 @@ void FigureOutTransitionUVs()
 #endif
 
 INCLUDE_ASM("visualfx/transitions", drawRect__FRC5tRectT0RC5tARGBf);
+#ifdef SKIP_ASM
+void drawRect(const tRect& pos, const tRect& uv, const tARGB& colour, float z)
+{
+    tBxVertex verts[4];
+    if (D_004A5B80->m_pCurrentDrawState->m_textureState.m_texid[0] != -1) {
+        verts[0].r = static_cast<int>(colour.R * 128.0f);
+        verts[0].g = static_cast<int>(colour.G * 128.0f);
+        verts[0].b = static_cast<int>(colour.B * 128.0f);
+        verts[0].a = static_cast<int>(colour.A * 128.0f);
+    } else {
+        verts[0].r = static_cast<int>(colour.R * 255.0f);
+        verts[0].g = static_cast<int>(colour.G * 255.0f);
+        verts[0].b = static_cast<int>(colour.B * 255.0f);
+        verts[0].a = static_cast<int>(colour.A * 128.0f);
+    }
+    verts[0].one = 1.0f;
+    // The other corners start as copies of the first, for its colour.
+    verts[1] = verts[2] = verts[3] = verts[0];
+    verts[0].p = t4Vector(pos.X, pos.Y, z, 1.0f);
+    verts[1].p = t4Vector(pos.X + pos.W, pos.Y, z, 1.0f);
+    verts[2].p = t4Vector(pos.X, pos.Y + pos.H, z, 1.0f);
+    verts[3].p = t4Vector(pos.X + pos.W, pos.Y + pos.H, z, 1.0f);
+    verts[0].u = uv.X;
+    verts[0].v = uv.Y;
+    verts[1].u = uv.X + uv.W;
+    verts[1].v = uv.Y;
+    verts[2].u = uv.X;
+    verts[2].v = uv.Y + uv.H;
+    verts[3].u = uv.X + uv.W;
+    verts[3].v = uv.Y + uv.H;
+    D_004A5B80->UnknownVirtual71(4, reinterpret_cast<tUnknownMenuVertex*>(verts), 0);
+}
+#endif
 
 INCLUDE_ASM("visualfx/transitions", Draw__10cFade_TObjf);
 #ifdef SKIP_ASM
