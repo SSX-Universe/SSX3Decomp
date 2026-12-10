@@ -732,6 +732,7 @@ INCLUDE_RODATA("render/bxps2tex", D_00492068);
 
 INCLUDE_RODATA("render/bxps2tex", D_00492078);
 
+// 99.52%, see docs/problematic_functions.md.
 INCLUDE_ASM("render/bxps2tex", AddTexture__10cPS2TexManPCcT1UiUiUi14eGMTexelFormat13eGMClutFormatT114eGMTexLockTypebi);
 #ifdef SKIP_ASM
 int cPS2TexMan::AddTexture(const char* data, const char* name, unsigned int width, unsigned int height,
@@ -747,13 +748,13 @@ int cPS2TexMan::AddTexture(const char* data, const char* name, unsigned int widt
     }
     tPS2TexInfo* info = TexSlots[id].Info;
     strncpy(info->mName, name, 8);
-    info->mBlock[1] = -1;
     info->Unknown00 = copy;
     info->Unknown0C = texelFormat;
     info->Unknown28[0] = -1;
     info->mBlock[0] = -1;
     info->Unknown28[1] = -1;
     info->Unknown24 = lastLevel;
+    info->mBlock[1] = -1;
     int psm;
     switch (texelFormat) {
     case 8:
@@ -813,7 +814,9 @@ int cPS2TexMan::AddTexture(const char* data, const char* name, unsigned int widt
             int levelWidth = width >> level;
             int levelHeight = height >> level;
             int size = levelWidth * levelHeight * depth / 8;
-            dataSize += size < 0x100 ? 0x100 : size;
+            if (size < 0x100)
+                size = 0x100;
+            dataSize += size;
             memSize += texLevelSize(levelWidth, levelHeight, depth);
         }
         info->Unknown14 = memSize;
@@ -871,6 +874,7 @@ int cPS2TexMan::AddTexture(const char* data, const char* name, unsigned int widt
         mmin = 1;
     }
     // TEX0: TBW, PSM, TW, TH, TCC, CPSM, and CLD for the clut formats
+    unsigned long* tex0 = reinterpret_cast<unsigned long*>(&info->mTex0);
     int tw = INLINE_intlog2(width - 1);
     int th = INLINE_intlog2(height - 1);
     int cpsm;
@@ -886,12 +890,10 @@ int cPS2TexMan::AddTexture(const char* data, const char* name, unsigned int widt
         cpsm = 2; // PSMCT16
         break;
     }
-    unsigned long tex0 = (static_cast<unsigned long>((width + 63) >> 6) << 14) | (static_cast<long>(psm) << 20) |
-                         (static_cast<long>(tw + 1) << 26) | (static_cast<long>(th + 1) << 30) | 0x400000000 |
-                         (static_cast<long>(cpsm) << 51);
-    if (depth < 9)
-        tex0 |= 0x2000000000000000;
-    *reinterpret_cast<unsigned long*>(&info->mTex0) = tex0;
+    *tex0 =
+        (static_cast<unsigned long>((width + 63) >> 6) << 14) | (static_cast<long>(psm) << 20) |
+        (static_cast<long>(tw + 1) << 26) | (static_cast<long>(th + 1) << 30) | 0x400000000 |
+        (static_cast<long>(cpsm) << 51) | (static_cast<long>(depth <= 8) << 61);
     *reinterpret_cast<unsigned long*>(&info->mTex1) = lcm | (static_cast<long>(lastLevel) << 2) | 0x20 | (mmin << 6) |
                                                       (static_cast<long>(l) << 19) | (static_cast<long>(k) << 32);
     if (lastLevel != 0) {
