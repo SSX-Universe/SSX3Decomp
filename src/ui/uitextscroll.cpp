@@ -9,6 +9,18 @@
 #include "util/menu.h"
 #include <string.h>
 
+#ifdef SKIP_ASM
+// Retail inlines the attribute byte's constructor into the constructor below (and calls its out-of-line copy from
+// the default constructor).
+inline cUITextScroll::tAttrTextScroll::tAttrTextScroll()
+{
+    mMode = kTextScroll;
+    mShadow = 0;
+    mUnicode = 0;
+    mStaticColour = 0;
+}
+#endif
+
 INCLUDE_ASM("ui/uitextscroll", __13cUITextScrollP9cUIScreenP8cUIThing);
 #ifdef SKIP_ASM
 cUITextScroll::cUITextScroll(cUIScreen* screen, cUIThing* parent) : cUIThing(screen, parent)
