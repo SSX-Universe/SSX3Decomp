@@ -10760,6 +10760,7 @@ func_0036AA60__15cPS2GraphicsManiiPPc = 0x0036AA60; //type:func
 func_0036ABA0__15cPS2GraphicsMani = 0x0036ABA0; //type:func
 func_0036AC00__15cPS2GraphicsManiPPUlPPc = 0x0036AC00; //type:func
 func_0036B9D8__15cPS2GraphicsManiiiiiiifiiiiPPc = 0x0036B9D8; //type:func
+func_0036C188__15cPS2GraphicsManiiiiiPPc = 0x0036C188; //type:func
 func_0036C740__15cPS2GraphicsMani = 0x0036C740; //type:func
 func_0036C790__15cPS2GraphicsManiPPUlPPc = 0x0036C790; //type:func
 init__16tParticleEmitteriiffRC8t4Vectorf = 0x0036CBF8; //type:func
