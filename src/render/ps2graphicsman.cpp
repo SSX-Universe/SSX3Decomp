@@ -3051,7 +3051,6 @@ void cPS2GridMesh::Update(t3Vector* verts, tARGB* colours)
 INCLUDE_ASM("render/ps2graphicsman", func_003856B8__12cPS2GridMeshP8t3VectorP5tARGBP8t2Vector);
 #ifdef SKIP_ASM
 // As Update(t3Vector*), for positions, colours and UVs. The first time, it fills both strip buffers.
-// 92.5% partial (docs/problematic_functions.md).
 void cPS2GridMesh::func_003856B8(t3Vector* verts, tARGB* colours, t2Vector* uvs)
 {
     int first = 0;
@@ -3060,36 +3059,42 @@ void cPS2GridMesh::func_003856B8(t3Vector* verts, tARGB* colours, t2Vector* uvs)
         first = 1;
     }
     int buffer = Unknown1A0 == 0;
-    for (int strip = 0; strip < m_iNumStrip; strip++) {
+    int strip;
+    for (strip = 0; strip < m_iNumStrip; strip++) {
         tUnknownGridStrip* dest = &Unknown1B4[buffer][strip];
         int row = strip * m_iWidth;
         int nextRow = row + m_iWidth;
         int k = 0;
         for (int i = 0; i < m_iWidth; i++) {
-            func_00385BA0(dest->Uvs, k, uvs[row + i]);
-            func_00385AA0(dest->Colours, k, colours[row + i]);
-            func_00385A38(dest->Verts, k, verts[row + i]);
-            func_00385BA0(dest->Uvs, k + 1, uvs[nextRow + i]);
-            func_00385AA0(dest->Colours, k + 1, colours[nextRow + i]);
-            func_00385A38(dest->Verts, k + 1, verts[nextRow + i]);
+            func_00385BA0(dest->Uvs, k, uvs[row]);
+            func_00385AA0(dest->Colours, k, colours[row]);
+            func_00385A38(dest->Verts, k, verts[row]);
+            func_00385BA0(dest->Uvs, k + 1, uvs[nextRow]);
+            func_00385AA0(dest->Colours, k + 1, colours[nextRow]);
+            func_00385A38(dest->Verts, k + 1, verts[nextRow]);
             k += 2;
+            row++;
+            nextRow++;
         }
     }
+    // The first time, the other buffer too: the same loop again, sharing the strip counter.
     if (first) {
         buffer = 0;
-        for (int strip = 0; strip < m_iNumStrip; strip++) {
+        for (strip = 0; strip < m_iNumStrip; strip++) {
             tUnknownGridStrip* dest = &Unknown1B4[buffer][strip];
             int row = strip * m_iWidth;
             int nextRow = row + m_iWidth;
             int k = 0;
             for (int i = 0; i < m_iWidth; i++) {
-                func_00385BA0(dest->Uvs, k, uvs[row + i]);
-                func_00385AA0(dest->Colours, k, colours[row + i]);
-                func_00385A38(dest->Verts, k, verts[row + i]);
-                func_00385BA0(dest->Uvs, k + 1, uvs[nextRow + i]);
-                func_00385AA0(dest->Colours, k + 1, colours[nextRow + i]);
-                func_00385A38(dest->Verts, k + 1, verts[nextRow + i]);
+                func_00385BA0(dest->Uvs, k, uvs[row]);
+                func_00385AA0(dest->Colours, k, colours[row]);
+                func_00385A38(dest->Verts, k, verts[row]);
+                func_00385BA0(dest->Uvs, k + 1, uvs[nextRow]);
+                func_00385AA0(dest->Colours, k + 1, colours[nextRow]);
+                func_00385A38(dest->Verts, k + 1, verts[nextRow]);
                 k += 2;
+                row++;
+                nextRow++;
             }
         }
     }
