@@ -1045,9 +1045,11 @@ Notes from the fMin version: its first float loads are ordered LastEvaluatedTime
 copy. Tried: a `delta` local and a `result` local (the frame then grows by 0x10: 93.7%), moving the Position copy before the
 Speed load, a local for the advanced time (that one helped: 86% to 94%).
 ## object/railmodifier: cRailModifier partials (0x0035B708 ctor, 0x0035C0E8 buildXform)
-- `__13cRailModifierRC12tAddRailDataP15tInstanceRecord` (97.52%): same instructions, bigger frame by 0x10. Retail keeps a 16-byte
-  temp (a copy of the box maximum) next to the `expand(100)` extent vector, so the extent sits at sp+0x20 and every spill slot
-  moves up; a named `tBoundBox box` local made it worse (96.11%). 2026-12-06 (97.61%): retail builds the box at sp+0, then stores each corner both to BoundBox and to a second copy at sp+0x20/0x30, whose first half `expand`'s delta then reuses. Tried: a chained `tBoundBox box = BoundBox = ...` and `BoundBox = box = ...` (97.39%, 4 bytes short), a copy of a named box (97.35%), a copy-initialised local and a const reference (96.21%).
+- `__13cRailModifierRC12tAddRailDataP15tInstanceRecord` (99.47%): the box comes from a file-local inline returning a
+  named tBoundBox (as DevvyDont), which gives retail's second copy. Left: the two box slots are the other way round
+  (retail builds at sp+0 and copies to sp+0x20; ours the reverse). 2026-12-10 tried: a copy constructor around it,
+  identity inlines by value and by reference (all 99.47%), a named box in the constructor or a set-box inline
+  (97.39-97.61%). Earlier: chained assignments, a const reference and a copy-initialised local (96.21-97.39%).
 - `buildXform__13cRailModifier` (95.83%): same instructions; the pointer temporaries of the parent-chain loop (matrix temps at
   sp+0x30/0x70/0xD0) are allocated to different registers (t4/a6 instead of a6/a5). Tried: local `xform` pointer, the scaled
   offset declared before/after the copy (the order in the file fixes the stack layout).
