@@ -105,7 +105,12 @@ bool cWorldSphere::IsTriInt(const t4Vector& p0, const t4Vector& p1, const t4Vect
     float dist;
     if (isIntersectingPlane(normal, p0, dist)) {
         point = cen - normal * dist;
-        if (gIsPointInsideTri(p0, p1, p2, point, 0.0001f) || edgeSphereCollision(p0, p1, p2)) {
+        if (gIsPointInsideTri(p0, p1, p2, point, 0.0001f)) {
+            hitNormal = normal;
+            t = rad - dist;
+            return true;
+        }
+        if (edgeSphereCollision(p0, p1, p2)) {
             hitNormal = normal;
             t = rad - dist;
             return true;
