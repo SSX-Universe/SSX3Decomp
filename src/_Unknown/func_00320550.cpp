@@ -9,7 +9,7 @@ INCLUDE_ASM("_Unknown/func_00320550", func_00320550__Fii);
 #include "vector.h"
 #include "argb.h"
 #include "bx/bxutil.h"
-#include "bx/dlmall.h"
+#include "bx/dynamicmem.h"
 #include "bx/ps2main.h"
 
 int* func_00316A00(int* record);

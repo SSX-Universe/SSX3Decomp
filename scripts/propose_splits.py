@@ -222,7 +222,7 @@ def load_psp():
 
 
 # July 17 file names that differ from existing unit names (same file, named differently in this repo)
-UNIT_ALIAS = {"bx/dlmalloc": "bx/dlmall"}
+UNIT_ALIAS = {"bx/dlmalloc": "bx/dynamicmem"}
 JULY17 = load_july17()
 PSPSEEDS = load_psp()
 PSP_NEWFILES = "--psp-newfiles" in sys.argv   # w2 split pass: a seed may start a new file inside the gap (reviewed by hand)

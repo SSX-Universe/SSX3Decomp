@@ -1,6 +1,6 @@
 #include "common.h"
 #include "bx/memman.h"
-#include "bx/dlmall.h"
+#include "bx/dynamicmem.h"
 #include "realmem.h"
 #include <string.h>
 

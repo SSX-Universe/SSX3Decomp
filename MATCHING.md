@@ -141,7 +141,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `camera/trigger/cameratriggerman` | 32 | 1 | 1 | 34 |
 | `inline/beintoption_15BD30` | 32 | 0 | 0 | 32 |
 | `inline/objnode_360700` | 32 | 0 | 0 | 32 |
-| `bx/dlmall` | 31 | 0 | 0 | 31 |
+| `bx/dynamicmem` | 31 | 0 | 0 | 31 |
 | `main/sectionman` | 31 | 0 | 0 | 31 |
 | `sound/bankmanager` | 31 | 0 | 0 | 31 |
 | `dirtysock/buddyapi` | 30 | 0 | 0 | 30 |
@@ -240,7 +240,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `main/crowdman2d` | 16 | 1 | 0 | 17 |
 | `main/ssxapp` | 17 | 0 | 0 | 17 |
 | `scripter/scriptobjcammgr` | 17 | 0 | 0 | 17 |
-| `sound/icepick/worldsound` | 16 | 1 | 0 | 17 |
 | `ui/uiengine` | 17 | 0 | 0 | 17 |
 | `ui/uistate` | 17 | 0 | 0 | 17 |
 | `ui/uitext` | 17 | 0 | 0 | 17 |
@@ -345,6 +344,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `render/ps2scratchpad` | 11 | 0 | 0 | 11 |
 | `replay/replaycache` | 11 | 0 | 0 | 11 |
 | `sharedfileio/llsharedfileio` | 11 | 0 | 0 | 11 |
+| `sound/icepick/worldsound` | 10 | 1 | 0 | 11 |
 | `ui/uipair` | 11 | 0 | 0 | 11 |
 | `util/bxustr` | 11 | 0 | 0 | 11 |
 | `util/consoleconfig` | 11 | 0 | 0 | 11 |
@@ -486,6 +486,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `render/tube` | 5 | 1 | 0 | 6 |
 | `shape/cmn/creates` | 6 | 0 | 0 | 6 |
 | `sound/controller` | 6 | 0 | 0 | 6 |
+| `sound/icepick/worldtrigger` | 6 | 0 | 0 | 6 |
 | `util/huffread` | 5 | 1 | 0 | 6 |
 | `visualfx/speedboostfx` | 6 | 0 | 0 | 6 |
 | `_Unknown/cSSXAudio_28BF78` | 4 | 1 | 0 | 5 |
@@ -13830,7 +13831,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cCSICubicSpline::evaluate(float)` | Partial | 93.00% | 64 |
 | `cCubicSplineInterpolant::initAsNatural(int)` | Matching | 92.86% | 56 |
 
-### `bx/dlmall`
+### `bx/dynamicmem`
 
 31 matching, 0 partial, 0 not started (31 total)
 
@@ -27307,27 +27308,34 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `sound/icepick/worldsound`
 
-16 matching, 1 partial, 0 not started (17 total)
+10 matching, 1 partial, 0 not started (11 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cWorldSound::PurgeWorldAudioFile(char *, tResourceID)` | Matching | 100.00% | 32 |
-| `cAudioOverlapList::update(t4Vector const &)` | Matching | 100.00% | 496 |
-| `cWorldSound::GetAudioVolumeTriggers(tInstanceRecord *, int &, int &, int &, int &)` | Matching | 100.00% | 296 |
 | `cWorldSound::ResolveAudioFile(char *, tResourceID)` | Matching | 99.98% | 208 |
-| `cWorldSound::TriggerGridAudioNode(t4Vector const &, int, tInstanceAudio *)` | Matching | 99.81% | 2184 |
 | `cWorldSound::CalcAudioVolumeBox(tAudioVolume *, t3Vector &, t3Vector &)` | Matching | 99.59% | 984 |
 | `cWorldSound::CalcInstAudioBoundingBox(tInstanceAudio *, t3Vector &, t3Vector &)` | Matching | 99.30% | 584 |
 | `cWorldSound::RemoveInstanceFromGrid(tInstanceAudio *)` | Matching | 99.11% | 448 |
-| `cWorldSound::CalculateVolume(float, float)` | Matching | 98.41% | 256 |
-| `cWorldSound::TriggerWorldAudio(t4Vector const &, int)` | Matching | 97.92% | 192 |
-| `cWorldSound::RemoveInstanceFromOverlapList(tInstanceAudio *)` | Matching | 97.06% | 136 |
 | `cWorldSound::DesolveAudioFile(char *)` | Matching | 96.43% | 112 |
 | `cWorldSound::CreateAudioGrid(char *, tInstanceAudio *, int)` | Matching | 96.15% | 104 |
 | `cWorldSound::cWorldSound(bool)` | Matching | 93.75% | 64 |
 | `cWorldSound::~cWorldSound(void)` | Matching | 90.00% | 40 |
 | `cWorldSound::InitWorldAudioFile(char *, tResourceID)` | Matching | 90.00% | 40 |
 | `cWorldSound::AddInstanceToGrid(tInstanceAudio *)` | Partial | 88.47% | 248 |
+
+### `sound/icepick/worldtrigger`
+
+6 matching, 0 partial, 0 not started (6 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cAudioOverlapList::update(t4Vector const &)` | Matching | 100.00% | 496 |
+| `cWorldSound::GetAudioVolumeTriggers(tInstanceRecord *, int &, int &, int &, int &)` | Matching | 100.00% | 296 |
+| `cWorldSound::TriggerGridAudioNode(t4Vector const &, int, tInstanceAudio *)` | Matching | 99.81% | 2184 |
+| `cWorldSound::CalculateVolume(float, float)` | Matching | 98.41% | 256 |
+| `cWorldSound::TriggerWorldAudio(t4Vector const &, int)` | Matching | 97.92% | 192 |
+| `cWorldSound::RemoveInstanceFromOverlapList(tInstanceAudio *)` | Matching | 97.06% | 136 |
 
 ### `sound/icepick/worldtriggermanager`
 
