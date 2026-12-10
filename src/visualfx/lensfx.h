@@ -110,7 +110,11 @@ public:
     cPS2LensFxMan();
     virtual ~cPS2LensFxMan();
 
-    /* 0x64A0 */ char Unknown64A0[0x380];
+    virtual bool sampleZBuffer(cLightHalo& halo, float& depth);
+
+    /* 0x64A0 */ unsigned long Unknown64A0[4]; // GIF packet: FINISH
+    /* 0x64C0 */ unsigned long Unknown64C0[10]; // GIF packet: the local-to-host transfer of the z rectangle
+    /* 0x6510 */ unsigned char Unknown6510[0x310]; // the z samples read back (24 bits each)
 };
 
 // Inline bodies (their out-of-line copies are in inline/lensfx_2F7BD0).
