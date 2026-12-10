@@ -1247,7 +1247,6 @@ void cFEStateNetQuickMessages::onWidgetEvent(cUIThing* widget, unsigned int even
 INCLUDE_ASM("fe/festatenetmainmenu", func_001C2A18__24cFEStateNetQuickMessages);
 #ifdef SKIP_ASM
 // Stores the quick message the keyboard popup returned (the empty string resets it to the default).
-// 98.16%: one delay slot differs. See docs/problematic_functions.md (fe/festatenetmainmenu func_001C2A18).
 void cFEStateNetQuickMessages::func_001C2A18()
 {
     cUIState* keyboard = Unknown69C;
@@ -1264,7 +1263,8 @@ void cFEStateNetQuickMessages::func_001C2A18()
             func_001A9BC0(popup);
             option->resetQuickKey(index);
         } else {
-            strcpy(cBEOptionInterface::mOption.QuickKeyMessage[index], static_cast<cKeyboardPopup*>(Unknown69C)->mszEditString);
+            const char* src = static_cast<cKeyboardPopup*>(Unknown69C)->mszEditString;
+            strcpy(cBEOptionInterface::mOption.QuickKeyMessage[index], src);
         }
         Unknown6D0 = 1;
         option->submit();
