@@ -147,7 +147,6 @@ char* cScreenKeyboard::func_001807D8()
 
 INCLUDE_ASM("_Unknown/cScreenKeyboard", func_00180840__15cScreenKeyboard);
 #ifdef SKIP_ASM
-// 95.98%, equivalent: see docs/problematic_functions.md (cScreenKeyboard::func_00180840).
 // Presses the selected key, then tells the state: event 0xD for "END", 0xC for the others.
 void cScreenKeyboard::func_00180840()
 {
@@ -156,11 +155,8 @@ void cScreenKeyboard::func_00180840()
         mHiScoreName[mCursorPos] = mCurrentKey + '0';
         cursorRight();
     } else if (key >= 10 && key <= 35) {
-        char base = 'A';
-        if (!mShiftOn) {
-            base = 'a';
-        }
-        mHiScoreName[mCursorPos] = base + (char)(mCurrentKey - 10);
+        int base = !mShiftOn ? 'a' : 'A';
+        mHiScoreName[mCursorPos] = base + (mCurrentKey - 10);
         cursorRight();
         mHiScoreName[mCursorPos] = '\0';
     } else if (key == 36) {
