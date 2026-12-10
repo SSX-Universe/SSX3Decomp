@@ -33,9 +33,12 @@ cFenceNode::cFenceNode(const int id, tInstanceRecord* instance, tMakeFenceData* 
     float force;
     if (GridMesh) {
         t4Vector axis = !(Instance->m_fmTransform * t4Vector::XAxis);
-        force = axis * collide->Direct * 0.001f * EA::Math::fAbs(collide->Vel);
+        force = axis * collide->Direct;
+        float speed = EA::Math::fAbs(collide->Vel);
+        force = speed * (force * 0.001f);
     } else {
-        force = collide->Reflect * collide->Direct * 0.001f * EA::Math::fAbs(collide->Vel);
+        force = collide->Reflect * collide->Direct;
+        force = force * 0.001f * EA::Math::fAbs(collide->Vel);
     }
     setForce(force);
     if (NextInstance) {
