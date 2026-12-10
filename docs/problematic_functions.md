@@ -1553,3 +1553,17 @@ written (user-reviewed 2026-12-10); the real current-buffer variable is unconfir
   right after cRandom::init and spills them (frame 0x120, ours 0xF0), and interleaves the stores differently.
 - Tried: the VU tables before the irradiance statics (58.28%); bitfields for the gp colour (59.54%, a reload).
 | _UnknownLib/func_003B0948 | `__23PS2_SONY_CODEC_INTERNAL` | 56.50% | equivalent | Retail keeps the poison (3) stores and links each list head to itself twice; our compiler deletes the dead stores. volatile links give the right size but a different order (50%), so they were not kept. |
+## animation/animmodel: getFrameRoot__10cAnimModelRC15tAnimBlendFramei (96.84%)
+
+- **What it is:** ported from the PS2 asm with the PSP's structure: find the part's chunk, read the position and
+  rotation channels with getFramePartData, mirror them for a flipped frame, and put a root part into the frame's
+  OrientationOffset (the PSP tPose::xform, added to vector.h). The rotation is unpacked by DecodeQuat, inline on
+  the PS2: one EA hand-written VU0/MMI asm block (file-local in animmodel.cpp; blend uses the same block).
+- **Differs:** retail hoists &pose.Q into s5 (and so saves s7) and reads the first mirrored component through it;
+  ours computes the address in the block. A few int registers differ at the top, the three rotation floats are
+  copied in y, z, x order, and the four quaternion products are stored in another order.
+- **Needed:** the tAnimID copied to a local (one lw, then andi/srl), the frame read through a tAnimSourceFrame
+  reference (otherwise ld), the flip index as a const reference with `int i = index - 4` (the unfolded -4).
+- **Tried:** the flip index by value (unsigned char, int, unsigned int), a ternary, `4u`; the quaternion
+  products in five orders and with an x*y local; the rotation vector built from a t3Vector or member by member;
+  decoding into a local and copying.

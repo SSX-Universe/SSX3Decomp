@@ -1,6 +1,8 @@
 #include "common.h"
 #include "animation/animmodel.h"
 #include "animation/mdfarchive.h"
+#include "animation/animdatabase.h"
+#include "animation/animsequencer.h"
 #include "ai/rideranim.h"
 #include "render/graphicsman.h"
 #include "bx/replayframe.h"
@@ -460,7 +462,155 @@ void cAnimModel::addAnimMinPart(int partID)
 }
 #endif
 
+// Unpacks a rotation stored as three floats (the PSP's DecodeQuat, out of line there). EA hand-written VU0 and MMI
+// code: each of x, y and z is rounded to an int whose low bit picks the component's sign and whose second bit picks
+// which component the remaining fraction belongs to; the block leaves a scale vector in a and the square-rooted
+// components in b, and the quaternion is built from them.
+static inline void DecodeQuat(tQuaternion* q, const float* data)
+{
+    t4Vector v(data[0], data[1], data[2], 0.0f);
+    t4Vector a;
+    t4Vector b;
+    asm(
+        "lqc2 $vf3, %2\n"
+        "vaddw.xyz $vf4, $vf0, $vf0w\n"
+        "vabs.xyz $vf6, $vf3\n"
+        "vftoi0.xyzw $vf8, $vf3\n"
+        "vadd.xyz $vf7, $vf3, $vf6\n"
+        "qmfc2.ni $4, $vf8\n"
+        "vftoi0.xyz $vf6, $vf4\n"
+        "qmfc2.ni $5, $vf7\n"
+        "pceqw $5, $5, $0\n"
+        "paddw $4, $4, $5\n"
+        "psraw $5, $4, 1\n"
+        "qmtc2.ni $5, $vf7\n"
+        "qmfc2.ni $2, $vf6\n"
+        "paddw $2, $2, $4\n"
+        "vitof0.xyzw $vf7, $vf7\n"
+        "psllw $4, $4, 15\n"
+        "psllw $4, $4, 15\n"
+        "pceqw $5, $4, $0\n"
+        "vsuba.xyz ACC, $vf3, $vf7\n"
+        "vmsubw.xyz $vf3, $vf7, $vf0w\n"
+        "pcgtw $4, $4, $0\n"
+        "por $4, $4, $5\n"
+        "vsubaw.xyz ACC, $vf3, $vf0w\n"
+        "vmsubw.xyz $vf5, $vf4, $vf0w\n"
+        "psllw $2, $2, 15\n"
+        "psllw $2, $2, 15\n"
+        "vmul.xyz $vf5, $vf5, $vf3\n"
+        "vsub.xyz $vf9, $vf0, $vf5\n"
+        "vmula.xyz ACC, $vf9, $vf5\n"
+        "vmaddw.xyz $vf10, $vf4, $vf0w\n"
+        "qmfc2.ni $5, $vf9\n"
+        "pand $5, $5, $4\n"
+        "qmfc2.ni $3, $vf5\n"
+        "pnor $4, $4, $0\n"
+        "pand $4, $4, $3\n"
+        "por $5, $5, $4\n"
+        "sq $5, %0\n"
+        "sqc2 $vf10, %1\n"
+        "lwc1 $f0, %1\n"
+        "sqrt.s $f0, $f0\n"
+        "swc1 $f0, %1\n"
+        "lwc1 $f0, 4+%1\n"
+        "sqrt.s $f0, $f0\n"
+        "swc1 $f0, 4+%1\n"
+        "lwc1 $f0, 8+%1\n"
+        "sqrt.s $f0, $f0\n"
+        "swc1 $f0, 8+%1\n"
+        "lqc2 $vf3, %1\n"
+        "pceqw $5, $2, $0\n"
+        "pcgtw $2, $2, $0\n"
+        "por $2, $2, $5\n"
+        "vsub.xyz $vf4, $vf0, $vf3\n"
+        "qmfc2.ni $5, $vf3\n"
+        "pand $5, $5, $2\n"
+        "pnor $2, $2, $0\n"
+        "qmfc2.ni $3, $vf4\n"
+        "pand $2, $2, $3\n"
+        "por $5, $5, $2\n"
+        "sq $5, %1"
+        : "=m"(a), "=m"(b)
+        : "m"(v)
+        : "$2", "$3", "$4", "$5", "$f0", "memory");
+    q->y = a.x * a.y * b.z;
+    q->w = a.x * a.y * a.z;
+    q->z = a.x * b.y;
+    q->x = b.x;
+}
+
+// One component of a rotation for the mirrored skeleton: index 0-3 picks x, y, z or w, 4-7 the same negated.
+static inline float FlipQuatComponent(const t4Vector& v, const unsigned char& index)
+{
+    const float* q = &v.x;
+    if (index < 4) {
+        return q[index];
+    }
+    int i = index - 4;
+    return -q[i];
+}
+
 INCLUDE_ASM("animation/animmodel", getFrameRoot__10cAnimModelRC15tAnimBlendFramei);
+#ifdef SKIP_ASM
+// 96.84%: same code; retail keeps &pose.Q in a saved register for the first mirrored component and the
+// int registers differ (see docs/problematic_functions.md).
+// Finds the part in the frame's animation, reads its root position and rotation channels, mirrors them for a
+// flipped frame and, for a part with no parent, places them in the frame's orientation offset.
+tPose cAnimModel::getFrameRoot(const tAnimBlendFrame& frame, int part)
+{
+    const tAnimSourceFrame& sf = frame.SourceFrame;
+    tAnimID id = sf.AnimID;
+    cAdfDataSource* source = cAnimDataBase::TheAnimDataBase->DataSources[id.SourceID];
+    int numParts = source->Anims[id.AnimID].mNumParts;
+    for (int i = 0; i < numParts; i++) {
+        id = sf.AnimID;
+        source = cAnimDataBase::TheAnimDataBase->DataSources[id.SourceID];
+        const tAdfAnimHeader* anim = &source->Anims[id.AnimID];
+        if (source->Chunks[anim->mAnimChunkIndex + i * anim->mNumChunksPerPart].mPartID != part) {
+            continue;
+        }
+        tModelPartRef* ref = &ModelRefs[PartModelOffset[part]];
+        tMdfBone* bone = ref->Bones;
+        int boneOffset = ref->PartBoneOffset;
+        int chan;
+        if (frame.IsFlipped) {
+            chan = BoneChannelOffset[bone->mFlipSourceChanID + boneOffset];
+        } else {
+            chan = BoneChannelOffset[boneOffset];
+        }
+        chan -= BoneChannelOffset[boneOffset];
+
+        tPose pose;
+        float pos[3];
+        cAnimDataBase::TheAnimDataBase->DataSources[sf.AnimID.SourceID]->getFramePartData(
+            pos, &sf, i, chan, 3);
+        pose.P = t4Vector(pos[0], pos[1], pos[2], 1.0f);
+        if (frame.IsFlipped) {
+            const float* scale = bone->mFlipOffsetScale;
+            pose.P = t4Vector(pose.P.x * scale[0], pose.P.y * scale[1], pose.P.z * scale[2], pose.P.w * scale[3]);
+        }
+        if (bone->mParentPartId == -1) {
+            pose.P = frame.OrientationOffset.xform(pose.P);
+        }
+
+        float rot[3];
+        cAnimDataBase::TheAnimDataBase->DataSources[sf.AnimID.SourceID]->getFramePartData(
+            rot, &sf, i, chan + 3, 3);
+        tQuaternion* rotation = static_cast<tQuaternion*>(&pose.Q);
+        DecodeQuat(rotation, rot);
+        if (frame.IsFlipped) {
+            pose.Q = tQuaternion(FlipQuatComponent(pose.Q, bone->mFlipQuat[3]), FlipQuatComponent(pose.Q, bone->mFlipQuat[0]),
+                                 FlipQuatComponent(pose.Q, bone->mFlipQuat[1]), FlipQuatComponent(pose.Q, bone->mFlipQuat[2]));
+        }
+        if (bone->mParentPartId == -1) {
+            pose.Q = static_cast<const tquat&>(frame.OrientationOffset.Q) * pose.Q;
+        }
+        return pose;
+    }
+    return tPose::Identity;
+}
+#endif
 
 INCLUDE_ASM("animation/animmodel", blend__10cAnimModeliPC15tAnimBlendFrameb);
 

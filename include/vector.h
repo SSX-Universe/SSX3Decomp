@@ -1340,6 +1340,14 @@ struct tPose {
         Q = q;
     }
 
+    // v turned by Q and, for a point (w not 0), moved by P (PSP tPose::xform).
+    t4Vector xform(const t4Vector& v) const
+    {
+        if (v.w == 0.0f) {
+            return static_cast<const tquat&>(Q).xform(v);
+        }
+        return static_cast<const tquat&>(Q).xform(v - t4Vector::Origin) + P;
+    }
     // Moves P by v turned by Q (PSP tPose::translate).
     void translate(const t4Vector& v) { P += static_cast<const tquat&>(Q).xform(v); }
     inline void rotate(const t4Vector& axis, float angle); // defined in animation/animmodel.h
