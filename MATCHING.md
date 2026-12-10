@@ -96,6 +96,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `inline/instancenode_3608E8` | 45 | 0 | 0 | 45 |
 | `input/inputparse` | 45 | 0 | 0 | 45 |
 | `network/gamecomm` | 45 | 0 | 0 | 45 |
+| `sound/ssxMusic` | 43 | 2 | 0 | 45 |
 | `fe/festatecharsetup` | 41 | 3 | 0 | 44 |
 | `online/sharedloginman` | 44 | 0 | 1 | 45 |
 | `sound/speechsys` | 42 | 1 | 0 | 43 |
@@ -113,7 +114,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `scripter/bxscriptengine` | 40 | 0 | 0 | 40 |
 | `sound/bankmonitor` | 40 | 0 | 0 | 40 |
 | `sound/icepick/worldtriggermanager` | 40 | 0 | 0 | 40 |
-| `sound/ssxMusic` | 39 | 1 | 0 | 40 |
 | `animation/animsequencer` | 38 | 0 | 0 | 38 |
 | `object/instancenode` | 36 | 2 | 0 | 38 |
 | `fe/ovstates` | 37 | 0 | 0 | 37 |
@@ -483,13 +483,13 @@ Only files with at least one Matching or Partial function are listed here; files
 | `object/uvscrollmodifier` | 6 | 0 | 0 | 6 |
 | `path/basepath` | 6 | 0 | 0 | 6 |
 | `render/bxshadow` | 5 | 1 | 0 | 6 |
+| `render/dmautil` | 6 | 0 | 0 | 6 |
 | `render/tube` | 5 | 1 | 0 | 6 |
 | `shape/cmn/creates` | 6 | 0 | 0 | 6 |
 | `sound/controller` | 6 | 0 | 0 | 6 |
 | `sound/icepick/worldtrigger` | 6 | 0 | 0 | 6 |
 | `util/huffread` | 5 | 1 | 0 | 6 |
 | `visualfx/speedboostfx` | 6 | 0 | 0 | 6 |
-| `_Unknown/cSSXAudio_28BF78` | 4 | 1 | 0 | 5 |
 | `_Unknown/cSSXAudio_29ED18` | 5 | 0 | 0 | 5 |
 | `ai/control/naturalaircontrol` | 5 | 0 | 0 | 5 |
 | `ai/control/prewindcontrol` | 5 | 0 | 0 | 5 |
@@ -522,7 +522,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `object/skybox` | 5 | 0 | 0 | 5 |
 | `path/aipath` | 5 | 0 | 0 | 5 |
 | `render/bxps2deferman` | 5 | 0 | 0 | 5 |
-| `render/dmautil` | 5 | 0 | 0 | 5 |
 | `render/playerlights` | 5 | 0 | 0 | 5 |
 | `shape/cmn/unpackf` | 3 | 2 | 0 | 5 |
 | `snd/cmn/smemman` | 5 | 0 | 0 | 5 |
@@ -1139,7 +1138,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_00371C28` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00371D10` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00371DD8` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_00372348` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00372B20` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00375A08` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0038AE28` | 1 | 0 | 0 | 1 |
@@ -2296,18 +2294,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cSSXAudio::func_00289D60(int)` | Matching | 100.00% | 96 |
 | `cSSXAudio::func_00289DC0` | Matching | 87.50% | 32 |
 | `cSSXAudio::func_00289DE0` | Matching | 75.00% | 16 |
-
-### `_Unknown/cSSXAudio_28BF78`
-
-4 matching, 1 partial, 0 not started (5 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cSSXAudio::func_0028BF78(int)` | Matching | 100.00% | 856 |
-| `cSSXAudio::func_0028C8C0(int)` | Matching | 100.00% | 8 |
-| `cSSXAudio::func_0028C430(cMonitorInstance *)` | Matching | 99.65% | 1168 |
-| `cSSXAudio::func_0028C2D0(unsigned long)` | Matching | 98.86% | 352 |
-| `cSSXAudio::func_0028C8C8` | Partial | 98.80% | 1152 |
 
 ### `_Unknown/cSSXAudio_29ED18`
 
@@ -5662,14 +5648,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `func_00371DD8(void *, void *, int, int)` | Matching | 98.00% | 200 |
-
-### `_Unknown/func_00372348`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_00372348(char*, int, int, int)` | Matching | 99.00% | 440 |
 
 ### `_Unknown/func_00372B20`
 
@@ -25062,11 +25040,12 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `render/dmautil`
 
-5 matching, 0 partial, 0 not started (5 total)
+6 matching, 0 partial, 0 not started (6 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `func_003720F0(unsigned long*)` | Matching | 99.76% | 168 |
+| `func_00372348(char*, int, int, int)` | Matching | 99.00% | 440 |
 | `func_00372198(char*, int, int, int)` | Matching | 98.98% | 432 |
 | `func_00371F98(void*, int)` | Matching | 98.44% | 256 |
 | `func_00371EA0(void*, int)` | Matching | 98.39% | 248 |
@@ -27698,10 +27677,12 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `sound/ssxMusic`
 
-39 matching, 1 partial, 0 not started (40 total)
+43 matching, 2 partial, 0 not started (45 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `cSSXAudio::func_0028BF78(int)` | Matching | 100.00% | 856 |
+| `cSSXAudio::func_0028C8C0(int)` | Matching | 100.00% | 8 |
 | `cSSXAudio::func_0028CD48` | Matching | 100.00% | 176 |
 | `cSSXAudio::func_0028D5A0(int)` | Matching | 100.00% | 144 |
 | `cSSXAudio::func_0028D740(int, cRider *)` | Matching | 100.00% | 152 |
@@ -27717,12 +27698,15 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cSSXAudio::func_0028F478(char const *, int, float *, int)` | Matching | 99.74% | 168 |
 | `cSSXAudio::func_0028F200` | Matching | 99.69% | 192 |
 | `cSSXAudio::func_0028CF98(int, int, int, int)` | Matching | 99.68% | 1264 |
+| `cSSXAudio::func_0028C430(cMonitorInstance *)` | Matching | 99.65% | 1168 |
 | `cSSXAudio::func_0028E100` | Matching | 99.62% | 1040 |
 | `cSSXAudio::func_0028DF18(int)` | Matching | 99.52% | 336 |
 | `cSSXAudio::func_0028F768` | Matching | 99.51% | 816 |
 | `cSSXAudio::func_0028E8C0(int, int)` | Matching | 99.42% | 1744 |
 | `cSSXAudio::func_0028FAE0` | Matching | 99.42% | 344 |
 | `cSSXAudio::func_0028CDF8` | Matching | 99.03% | 416 |
+| `cSSXAudio::func_0028C2D0(unsigned long)` | Matching | 98.86% | 352 |
+| `cSSXAudio::func_0028C8C8` | Partial | 98.80% | 1152 |
 | `cSSXAudio::func_0028D488` | Matching | 98.57% | 280 |
 | `cSSXAudio::func_0028D630(int, cRider *)` | Matching | 98.53% | 272 |
 | `cSSXAudio::func_0028F000` | Matching | 98.48% | 264 |

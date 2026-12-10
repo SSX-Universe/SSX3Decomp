@@ -616,8 +616,7 @@ segments:
       - [0x18c180, cpp, sound/audiointerface]
       - [0x18c240, cpp, _Unknown/func_0028B240]  # needs to be sorted
       - [0x18c248, cpp, sound/bankmanager]
-      - [0x18cf78, cpp, _Unknown/cSSXAudio_28BF78]
-      - [0x18dd48, cpp, sound/ssxMusic]
+      - [0x18cf78, cpp, sound/ssxMusic]
       - [0x190c38, cpp, _Unknown/func_0028FC38]  # needs to be sorted
       - [0x190c58, cpp, _Unknown/func_0028FC58]  # needs to be sorted
       - [0x190d00, cpp, sound/banksys]
@@ -1103,7 +1102,6 @@ segments:
       - [0x272d10, cpp, _Unknown/func_00371D10]  # needs to be sorted
       - [0x272dd8, cpp, _Unknown/func_00371DD8]  # needs to be sorted
       - [0x272ea0, cpp, render/dmautil]
-      - [0x273348, cpp, _Unknown/func_00372348]  # needs to be sorted
       - [0x273500, cpp, render/tube]
       - [0x273b20, cpp, _Unknown/func_00372B20]  # needs to be sorted
       - [0x273b30, cpp, render/beziercache]
