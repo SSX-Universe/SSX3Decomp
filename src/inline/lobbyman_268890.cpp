@@ -29,9 +29,28 @@ BuddyMan::~BuddyMan()
 }
 #endif
 
-INCLUDE_ASM("inline/lobbyman_268890", func_00268A80);
+// Two copies of a one-line getter that returns the word at offset 0 of its object. The classes are unknown
+// (nothing calls them directly; the online classes are not in the PSP build), so each gets a placeholder.
+#ifdef SKIP_ASM
+struct tUnknownLobbyWordA {
+    /* 0x0 */ int Unknown00;
+    int getUnknown00() const;
+};
+struct tUnknownLobbyWordB {
+    /* 0x0 */ int Unknown00;
+    int getUnknown00() const;
+};
+#endif
 
-INCLUDE_ASM("inline/lobbyman_268890", func_00268A88);
+INCLUDE_ASM("inline/lobbyman_268890", getUnknown00__C18tUnknownLobbyWordA);
+#ifdef SKIP_ASM
+int tUnknownLobbyWordA::getUnknown00() const { return Unknown00; }
+#endif
+
+INCLUDE_ASM("inline/lobbyman_268890", getUnknown00__C18tUnknownLobbyWordB);
+#ifdef SKIP_ASM
+int tUnknownLobbyWordB::getUnknown00() const { return Unknown00; }
+#endif
 
 INCLUDE_ASM("inline/lobbyman_268890", invoke__Q28LobbyMant12LobbyFunctor1PM8LobbyManFP8LobbyManP12LobbyApiMsgT_v0_m1_42onroomlistupdate__8LobbyManP12LobbyApiMsgTP12LobbyApiRefTP12LobbyApiMsgTPv);
 #ifdef SKIP_ASM
