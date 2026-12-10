@@ -37,6 +37,9 @@ public:
     /* 0x8 */ tWPHeader* m_pWPHeader;
 };
 
+class cQuadTree;
+union tQuadTreeNode;
+
 // Only the members used by decompiled code are declared.
 class cWorldPainterMan {
 public:
@@ -49,6 +52,9 @@ public:
     void load(unsigned int section, tWPHeader* header);
     // Unnamed: draws the world painter (cWorldPainterManRender calls it).
     void func_002BB6E0();
+    // Draws the outline of every leaf under node (PSP name; func_002BB6E0 calls it on each tree's root): branches
+    // split the square from lo to hi into four, leaves are drawn as a line strip at the first player's height.
+    void render(cQuadTree* tree, const tQuadTreeNode* node, struct tBxVertex* verts, t4Vector& lo, t4Vector& hi);
     static void reset();
     cWorldPainterQuery* getQuery(const tWorldPainterRegionType& regionType);
     bool hasLayerData(unsigned int section) const { return m_pCache[section].hasLayerData(); }
