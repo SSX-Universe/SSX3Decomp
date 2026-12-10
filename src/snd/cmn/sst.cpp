@@ -324,25 +324,25 @@ void SNDSTRMI_service()
             SNDPKTPLAY_stop(stream->Unknown08);
             SNDSTRMI_startstream(stream);
         }
-        if (SNDSTRMI_isheld(stream)) {
-            continue;
-        }
-        int more;
-        int space = 8;
-        if (stream->Unknown10 == 1) {
-            space = SNDPKTPLAY_submitspace(stream->Unknown08);
-            if (space <= 0) {
-                continue;
+        if (!SNDSTRMI_isheld(stream)) {
+            int space;
+            if (stream->Unknown10 == 1) {
+                space = SNDPKTPLAY_submitspace(stream->Unknown08);
+                if (space <= 0) {
+                    continue;
+                }
+            } else {
+                space = 8;
             }
+            int more = 0;
+            do {
+                space--;
+                void* chunk = STREAM_get(const_cast<int&>(stream->Unknown00));
+                if (chunk) {
+                    more = SNDSTRMI_parsechunk(i, chunk);
+                }
+            } while (more && space > 0);
         }
-        more = 0;
-        do {
-            void* chunk = STREAM_get(const_cast<int&>(stream->Unknown00));
-            space--;
-            if (chunk) {
-                more = SNDSTRMI_parsechunk(i, chunk);
-            }
-        } while (more && space > 0);
     }
     SNDSYS_leavecritical();
 }
