@@ -1549,3 +1549,4 @@ written (user-reviewed 2026-12-10); the real current-buffer variable is unconfir
 - Every object, value and call is there; the gap is scheduling. Retail computes all the VU program addresses
   right after cRandom::init and spills them (frame 0x120, ours 0xF0), and interleaves the stores differently.
 - Tried: the VU tables before the irradiance statics (58.28%); bitfields for the gp colour (59.54%, a reload).
+| _UnknownLib/func_003E3758 | `func_003E3758` | 85.19% | equivalent | Retail enters its record loop at the advance step (skipping both dot entries with one jump); ours advances twice up front. goto, for and do forms of that jump all scored lower. Starting from the worker 5 saved body. |
