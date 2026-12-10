@@ -113,6 +113,7 @@ public:
 class cGMDebugHandler : public cGameModeHandler {
 public:
     virtual ~cGMDebugHandler();
+    virtual void init();
 };
 
 // The mode that scores rides against a target score (PSP name). Only the members used by decompiled code
