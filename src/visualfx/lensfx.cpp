@@ -213,27 +213,27 @@ void cLensFxMan::_drawFrameCallBack(void* data)
 
 INCLUDE_ASM("visualfx/lensfx", SampleLens__10cLensFxMan);
 #ifdef SKIP_ASM
-// Samples the Z buffer for the halos that asked. A sample that fails takes the value from index 1 of the arrays,
-// past their one declared entry. Partial: retail has that entry's offset folded to a constant (0x6088), where
-// these locals multiply it out at run time.
+// Samples the Z buffer for the halos that asked. A sample that fails takes the value from the other buffer's entry
+// (!buffer), which is past the one declared entry of the arrays: an out-of-range read in the original.
 void cLensFxMan::SampleLens()
 {
     if (!mbLocked) {
-        int last = 1;
         int buffer = 0;
         if (cLensFxMan::mbDrawSun) {
             for (int i = 0; i < mNumViews; i++) {
-                if (mSunHalo[0][i].mbRequestZSample) {
+                int prev = !buffer;
+                if (mSunHalo[buffer][i].mbRequestZSample) {
                     float depth = 0.0f;
-                    if (sampleZBuffer(mSunHalo[0][i], depth)) {
-                        mSunHalo[0][i].mfOcclude = depth;
+                    if (sampleZBuffer(mSunHalo[buffer][i], depth)) {
+                        mSunHalo[buffer][i].mfOcclude = depth;
                     } else {
-                        mSunHalo[0][i].mfOcclude = mSunHalo[last][i].mfOcclude;
+                        mSunHalo[buffer][i].mfOcclude = mSunHalo[prev][i].mfOcclude;
                     }
                 }
             }
         }
         for (int view = 0; view < mNumViews; view++) {
+            int prev = !buffer;
             for (int j = 0; j < mNumHalo[buffer][view]; j++) {
                 if (mLightHalo[buffer][view][j].mbRequestZSample) {
                     float depth = 0.0f;
@@ -241,7 +241,7 @@ void cLensFxMan::SampleLens()
                         mLightHalo[buffer][view][j].mpHalo->m_fOcclude[view] = depth;
                     } else {
                         mLightHalo[buffer][view][j].mpHalo->m_fOcclude[view] =
-                            mLightHalo[last][view][j].mpHalo->m_fOcclude[view];
+                            mLightHalo[prev][view][j].mpHalo->m_fOcclude[view];
                     }
                 }
             }
