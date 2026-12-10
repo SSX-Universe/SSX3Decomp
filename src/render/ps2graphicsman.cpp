@@ -2512,14 +2512,23 @@ void cPS2GridMesh::Update(t2Vector* uvs)
 {
     int buffer = Unknown1A0 == 0;
     for (int strip = 0; strip < m_iNumStrip; strip++) {
+        int width = m_iWidth;
         tUnknownGridStrip* dest = &Unknown1B4[buffer][strip];
-        int row = strip * m_iWidth;
-        int nextRow = row + m_iWidth;
+        int row = strip * width;
+        int nextRow = row + width;
         int k = 0;
-        for (int i = 0; i < m_iWidth; i++) {
-            func_00385BA0(dest->Uvs, k, uvs[row + i]);
-            func_00385BA0(dest->Uvs, k + 1, uvs[nextRow + i]);
-            k += 2;
+        int i = 0;
+        if (i < m_iWidth) {
+            t2Vector* lower = reinterpret_cast<t2Vector*>((nextRow << 3) + reinterpret_cast<int>(uvs));
+            t2Vector* upper = reinterpret_cast<t2Vector*>((row << 3) + reinterpret_cast<int>(uvs));
+            do {
+                func_00385BA0(dest->Uvs, k, *upper);
+                func_00385BA0(dest->Uvs, k + 1, *lower);
+                k += 2;
+                upper++;
+                lower++;
+                i++;
+            } while (i < m_iWidth);
         }
     }
     m_bUpdate = 1;
