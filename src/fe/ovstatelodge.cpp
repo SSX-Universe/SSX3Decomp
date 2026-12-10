@@ -584,7 +584,7 @@ INCLUDE_ASM("fe/ovstatelodge", onPopupEvent__17cFEStateBuyAttribP8cUIStateUi);
 void cFEStateBuyAttrib::onPopupEvent(cUIState* popup, unsigned int event)
 {
     if (event == 0x16 && static_cast<cUIStateBuyPopup*>(popup)->mAccept) {
-        func_001F5300();
+        buyExperience();
     }
 }
 #endif
@@ -616,7 +616,7 @@ void cFEStateBuyAttrib::onWidgetEvent(cUIThing* widget, unsigned int event)
     case cUIState::kONNEXT:
         if (mBank >= mTotalCost && mTotalCost > 0) {
             cUIStateBuyPopup* popup = new ("UITRICKBUY", 0x100, 0) cUIStateBuyPopup(getEngine(), this, mUserNum);
-            popup->func_001CAFC0(0, mTotalCost, mBank);
+            popup->initBuyAttributes(0, mTotalCost, mBank);
             getEngine()->getStateStack()->pushPopup(popup);
         } else {
             playEngineSound(getEngine(), 4);
@@ -792,10 +792,10 @@ void cFEStateBuyAttrib::updateBank()
 }
 #endif
 
-INCLUDE_ASM("fe/ovstatelodge", func_001F5300__17cFEStateBuyAttrib);
+INCLUDE_ASM("fe/ovstatelodge", buyExperience__17cFEStateBuyAttrib);
 #ifdef SKIP_ASM
 // Pays for the chosen levels (PSP buyExperience, going by the PSP onPopupEvent that calls it).
-void cFEStateBuyAttrib::func_001F5300()
+void cFEStateBuyAttrib::buyExperience()
 {
     mBank -= mTotalCost;
     mTotalCost = 0;
@@ -857,8 +857,8 @@ void cFEStateCareerStats::onCreateScreen()
     mTotalOwnedFSEvent = 0;
     mbitOpenedFS = 0;
     mStatsState = 0;
-    func_001F6F30();
-    func_001F5A38();
+    initTotalEventMedal();
+    setupLayout();
     cAudioInterface::bxAudio()->func_0028F140(8);
 }
 #endif
@@ -952,7 +952,7 @@ bool cFEStateCareerStats::onInputBegin(cUIInput* input)
     }
     if (handled) {
         setupMenuFocus(mStatsState);
-        func_001F5A38();
+        setupLayout();
     }
     if (mStatsState == 0) {
         if (input->isUp()) {
@@ -986,7 +986,7 @@ bool cFEStateCareerStats::onInputBegin(cUIInput* input)
         if (input->isUp()) {
             if (mTopRaceEvent > 0) {
                 mTopRaceEvent--;
-                func_001F60E0();
+                setupRacePlatinumMedalsList();
                 handled = true;
                 unsigned short frame = mpScreen->getFrameByLabel(GetHashValue32("race up"));
                 if (frame != 0xFFFF) {
@@ -1000,7 +1000,7 @@ bool cFEStateCareerStats::onInputBegin(cUIInput* input)
             if (mTopRaceEvent + 5 < mTotalRaceEvent) {
                 mTopRaceEvent++;
                 handled = true;
-                func_001F60E0();
+                setupRacePlatinumMedalsList();
                 unsigned short frame = mpScreen->getFrameByLabel(GetHashValue32("race down"));
                 if (frame != 0xFFFF) {
                     mpScreen->playFrame(frame, cUIThread::kTHREAD_NORMAL);
@@ -1014,7 +1014,7 @@ bool cFEStateCareerStats::onInputBegin(cUIInput* input)
         if (input->isUp()) {
             if (mTopFreestyleEvent > 0) {
                 mTopFreestyleEvent--;
-                func_001F6490();
+                setupFSPlatinumMedalsList();
                 handled = true;
                 unsigned short frame = mpScreen->getFrameByLabel(GetHashValue32("free up"));
                 if (frame != 0xFFFF) {
@@ -1028,7 +1028,7 @@ bool cFEStateCareerStats::onInputBegin(cUIInput* input)
             if (mTopFreestyleEvent + 5 < mTotalFreestyleEvent) {
                 mTopFreestyleEvent++;
                 handled = true;
-                func_001F6490();
+                setupFSPlatinumMedalsList();
                 unsigned short frame = mpScreen->getFrameByLabel(GetHashValue32("free down"));
                 if (frame != 0xFFFF) {
                     mpScreen->playFrame(frame, cUIThread::kTHREAD_NORMAL);
@@ -1044,10 +1044,10 @@ bool cFEStateCareerStats::onInputBegin(cUIInput* input)
 }
 #endif
 
-INCLUDE_ASM("fe/ovstatelodge", func_001F5A38__19cFEStateCareerStats);
+INCLUDE_ASM("fe/ovstatelodge", setupLayout__19cFEStateCareerStats);
 #ifdef SKIP_ASM
 // Shows the title graphic of the current page (the two dashes only on the race and freestyle pages).
-void cFEStateCareerStats::func_001F5A38()
+void cFEStateCareerStats::setupLayout()
 {
     hideObjSafe("highlights");
     hideObjSafe("race_platinum");
@@ -1114,11 +1114,11 @@ void cFEStateCareerStats::setupMenuFocus(int statsState)
         break;
     case 1:
         racesMenu->setFocus(true);
-        func_001F60E0();
+        setupRacePlatinumMedalsList();
         break;
     case 2:
         freestyleMenu->setFocus(true);
-        func_001F6490();
+        setupFSPlatinumMedalsList();
         break;
     case 3:
         ridersBestMenu->setFocus(true);
@@ -1202,13 +1202,13 @@ void cFEStateCareerStats::setupHighlightsList()
 }
 #endif
 
-INCLUDE_ASM("fe/ovstatelodge", func_001F60E0__19cFEStateCareerStats);
+INCLUDE_ASM("fe/ovstatelodge", setupRacePlatinumMedalsList__19cFEStateCareerStats);
 #ifdef SKIP_ASM
 extern const int D_004780D0[8];
 extern const int D_004780F0[8];
 
 // Fills the five visible rows of the races platinum-medal list from the scroll position.
-void cFEStateCareerStats::func_001F60E0()
+void cFEStateCareerStats::setupRacePlatinumMedalsList()
 {
     cBENewRaceInterface* race = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
     if (mTopRaceEvent > 0) {
@@ -1275,12 +1275,12 @@ void cFEStateCareerStats::func_001F60E0()
 }
 #endif
 
-INCLUDE_ASM("fe/ovstatelodge", func_001F6490__19cFEStateCareerStats);
+INCLUDE_ASM("fe/ovstatelodge", setupFSPlatinumMedalsList__19cFEStateCareerStats);
 #ifdef SKIP_ASM
 extern const int D_00478110[12];
 
 // Fills the five visible rows of the freestyle platinum-medal list from the scroll position.
-void cFEStateCareerStats::func_001F6490()
+void cFEStateCareerStats::setupFSPlatinumMedalsList()
 {
     cBENewRaceInterface* race = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
     if (mTopFreestyleEvent > 0) {
@@ -1352,9 +1352,9 @@ void cFEStateCareerStats::func_001F6490()
 }
 #endif
 
-INCLUDE_ASM("fe/ovstatelodge", func_001F6840__19cFEStateCareerStatsPCcT1);
+INCLUDE_ASM("fe/ovstatelodge", setTextSafe__19cFEStateCareerStatsPCcT1);
 #ifdef SKIP_ASM
-void cFEStateCareerStats::func_001F6840(const char* name, const char* text)
+void cFEStateCareerStats::setTextSafe(const char* name, const char* text)
 {
     cUIText* widget = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32(name)));
     if (widget) {
@@ -1379,84 +1379,84 @@ void cFEStateCareerStats::setupRidersBest()
     location = best.Best[0].Location;
     if (value > 0) {
         sprintf(text, "%d", value);
-        func_001F6840("ko", text);
+        setTextSafe("ko", text);
         sprintf(text, "[%s]", race->getLocationName(location));
-        func_001F6840("ko_event", text);
+        setTextSafe("ko_event", text);
     } else {
-        func_001F6840("ko", "-");
-        func_001F6840("ko_event", "- - -");
+        setTextSafe("ko", "-");
+        setTextSafe("ko_event", "- - -");
     }
 
     value = best.Best[5].Value;
     location = best.Best[5].Location;
     if (value > 0) {
         sprintf(text, "%d sec.", value);
-        func_001F6840("handplants", text);
+        setTextSafe("handplants", text);
         sprintf(text, "[%s]", race->getLocationName(location));
-        func_001F6840("handplants_event", text);
+        setTextSafe("handplants_event", text);
     } else {
-        func_001F6840("handplants", "-");
-        func_001F6840("handplants_event", "- - -");
+        setTextSafe("handplants", "-");
+        setTextSafe("handplants_event", "- - -");
     }
 
     value = best.Best[1].Value;
     location = best.Best[1].Location;
     if (value > 0) {
         sprintf(text, "%d", value);
-        func_001F6840("ubers", text);
+        setTextSafe("ubers", text);
         sprintf(text, "[%s]", race->getLocationName(location));
-        func_001F6840("ubers_event", text);
+        setTextSafe("ubers_event", text);
     } else {
-        func_001F6840("ubers", "-");
-        func_001F6840("ubers_event", "- - -");
+        setTextSafe("ubers", "-");
+        setTextSafe("ubers_event", "- - -");
     }
 
     value = best.Best[2].Value;
     location = best.Best[2].Location;
     if (value > 0) {
         sprintf(text, "%d", value);
-        func_001F6840("superubers", text);
+        setTextSafe("superubers", text);
         sprintf(text, "[%s]", race->getLocationName(location));
-        func_001F6840("superubers_event", text);
+        setTextSafe("superubers_event", text);
     } else {
-        func_001F6840("superubers", "-");
-        func_001F6840("superubers_event", "- - -");
+        setTextSafe("superubers", "-");
+        setTextSafe("superubers_event", "- - -");
     }
 
     value = best.Best[3].Value;
     location = best.Best[3].Location;
     if (value > 0) {
         sprintf(text, "%d", value);
-        func_001F6840("ubergrinds", text);
+        setTextSafe("ubergrinds", text);
         sprintf(text, "[%s]", race->getLocationName(location));
-        func_001F6840("ubergrinds_event", text);
+        setTextSafe("ubergrinds_event", text);
     } else {
-        func_001F6840("ubergrinds", "-");
-        func_001F6840("ubergrinds_event", "- - -");
+        setTextSafe("ubergrinds", "-");
+        setTextSafe("ubergrinds_event", "- - -");
     }
 
     value = best.Best[6].Value;
     location = best.Best[6].Location;
     if (value > 0) {
         sprintf(text, "%0.1f m.", value * 0.01f);
-        func_001F6840("longrail", text);
+        setTextSafe("longrail", text);
         sprintf(text, "[%s]", race->getLocationName(location));
-        func_001F6840("longrail_event", text);
+        setTextSafe("longrail_event", text);
     } else {
-        func_001F6840("longrail", "-");
-        func_001F6840("longrail_event", "- - -");
+        setTextSafe("longrail", "-");
+        setTextSafe("longrail_event", "- - -");
     }
 
     value = best.Best[7].Value;
     location = best.Best[7].Location;
     if (value > 0) {
         sprintf(text, "%d sec.", value);
-        func_001F6840("airtime", text);
+        setTextSafe("airtime", text);
         sprintf(text, "[%s]", race->getLocationName(location));
-        func_001F6840("airtime_event", text);
+        setTextSafe("airtime_event", text);
     } else {
-        func_001F6840("airtime", "-");
-        func_001F6840("airtime_event", "- - -");
+        setTextSafe("airtime", "-");
+        setTextSafe("airtime_event", "- - -");
     }
 
     // The label's text widget is not null-checked.
@@ -1467,13 +1467,13 @@ void cFEStateCareerStats::setupRidersBest()
     } else {
         strcpy(text, "-");
     }
-    func_001F6840("favoriteEvent", text);
+    setTextSafe("favoriteEvent", text);
 }
 #endif
 
-INCLUDE_ASM("fe/ovstatelodge", func_001F6EE0__19cFEStateCareerStatsUiii);
+INCLUDE_ASM("fe/ovstatelodge", getOwnedMedalByith__19cFEStateCareerStatsUiii);
 #ifdef SKIP_ASM
-int cFEStateCareerStats::func_001F6EE0(unsigned int bits, int n, int count)
+int cFEStateCareerStats::getOwnedMedalByith(unsigned int bits, int n, int count)
 {
     int found = -1;
     for (int i = 0; i < count; i++) {
@@ -1488,12 +1488,12 @@ int cFEStateCareerStats::func_001F6EE0(unsigned int bits, int n, int count)
 }
 #endif
 
-INCLUDE_ASM("fe/ovstatelodge", func_001F6F30__19cFEStateCareerStats);
+INCLUDE_ASM("fe/ovstatelodge", initTotalEventMedal__19cFEStateCareerStats);
 #ifdef SKIP_ASM
 // Stat ids (as the rodata tables hold them) of the race and freestyle events whose medals the page counts.
 
 // Counts the races and freestyle events of the profile's rider and which of them already have a medal.
-void cFEStateCareerStats::func_001F6F30()
+void cFEStateCareerStats::initTotalEventMedal()
 {
     cBERewardInterface* reward = static_cast<cBERewardInterface*>(cBE::getBE()->getInterface(kInt_Reward));
     cBENewPlayerInterface* players = static_cast<cBENewPlayerInterface*>(cBE::getBE()->getInterface(kInt_Newplayer));

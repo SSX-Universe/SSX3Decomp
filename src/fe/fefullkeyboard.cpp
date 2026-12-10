@@ -904,9 +904,9 @@ void cKeyboardPopup::AddAsciiEdit(char ch)
 }
 #endif
 
-INCLUDE_ASM("fe/fefullkeyboard", func_001CC6E8__14cKeyboardPopupc);
+INCLUDE_ASM("fe/fefullkeyboard", updateToAscii__14cKeyboardPopupc);
 #ifdef SKIP_ASM
-bool cKeyboardPopup::func_001CC6E8(char ch)
+bool cKeyboardPopup::updateToAscii(char ch)
 {
     if (ch == '`') {
         miCurrentKey = eKeyboard_TILDA;
@@ -1703,7 +1703,7 @@ bool cKeyboardPopup::onInputBegin(cUIInput* input)
             default:
                 if (input->getAsciiKey() >= 0x20) {
                     char ch = input->getAsciiKey();
-                    failed = !func_001CC6E8(ch);
+                    failed = !updateToAscii(ch);
                     if (!failed) {
                         if (allowSelection(miCurrentKey, 0)) {
                             if (ch == 0x60) {

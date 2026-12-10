@@ -189,8 +189,8 @@ void cOVState_REWARDS::checkRewardList(unsigned short* rewards, int index)
                         if (target == line) {
                             int character = cBELibrary::getCharacterID(cBELibrary::getRiderIndex(0));
                             int boltID = awards->iCharBoltID;
-                            cUnknownBoltDB* bolts = cBEBoltInterface::func_0014BDB8();
-                            tUnknownCharBolt* bolt = bolts->getBoltAt(bolts->func_0014D448(character, boltID));
+                            cUnknownBoltDB* bolts = cBEBoltInterface::getBoltDB();
+                            tUnknownCharBolt* bolt = bolts->getBoltAt(bolts->getBoltIndex(character, boltID));
                             if (bolt->Unknown34 & 0x800) {
                                 strcpy(label, SSXApp->FELocale->getStringByHash(GetHashValue32("kT_REWBoardGraphic")));
                             } else {
@@ -333,7 +333,7 @@ bool cOVState_REWARDS::onGainTransition(bool gained)
         case 9:
         case 10:
         case 11:
-            strcpy(line, func_001FD190(event));
+            strcpy(line, getPeakEventName(event));
             break;
         case 5:
             strcpy(format, "%S - Jam");

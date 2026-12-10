@@ -435,7 +435,7 @@ void cUITemplate_MAP::setupMenus()
                             sprintf(string, stringformat, race->getLocationName(location.location));
                             text->setUnicodeString(string);
                         } else {
-                            text->setUnicodeString(func_001FD190(location.gameEvent));
+                            text->setUnicodeString(getPeakEventName(location.gameEvent));
                         }
                         text->setMiscData(index);
                     }
@@ -1909,7 +1909,7 @@ void cUITemplate_MAP::setupPeakGoals()
                 sprintf(event, format, race->getLocationName(location.location),
                         SSXApp->FELocale->getStringByHash(GetHashValue32("kT_cmnRaceCaps")));
             } else {
-                strcpy(event, func_001FD190(location.gameEvent));
+                strcpy(event, getPeakEventName(location.gameEvent));
             }
             sprintf(check, "SPG_Event%dcheck", i);
             char box[24];
@@ -1961,7 +1961,7 @@ void cUITemplate_MAP::setupPeakGoals()
                 strcpy(format, "%S Jam");
                 sprintf(event, format, race->getLocationName(location.location));
             } else {
-                strcpy(event, func_001FD190(location.gameEvent));
+                strcpy(event, getPeakEventName(location.gameEvent));
             }
             char check[24];
             sprintf(check, "SPG_Event%dcheck", i);

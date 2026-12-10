@@ -137,7 +137,7 @@ void cBEScoreInterface::processEventRiderStats(int iRider, const tRiderStats* ri
             processRiderBest(iRider, riderStat, uiScore, -1);
         }
         if (cBELibrary::raceDB.cGamePath == 0) {
-            bNewHighScore[profile] = career->func_00152460(static_cast<eBELocationID>(location),
+            bNewHighScore[profile] = career->updateScoreStats(static_cast<eBELocationID>(location),
                                                            static_cast<eBEGameEvent>(gameEvent), uiScore);
         }
     }
@@ -165,7 +165,7 @@ void cBEScoreInterface::processRiderRanking(int iRider, int iRank, unsigned int 
             medal = iRank == 0 ? 1 : -1;
         }
         if (cBELibrary::raceDB.cGamePath == 0) {
-            func_001E25D8(gameEvent, location, iRank);
+            postRankMessage(gameEvent, location, iRank);
         }
         if (medal != -1) {
             if (cBELibrary::raceDB.cGamePath == 0) {
@@ -513,11 +513,11 @@ int cBEScoreInterface::getBestMedalOnTrack(int player, eBELocationID location, e
 }
 #endif
 
-INCLUDE_ASM("be/beintscore", func_001559A8__17cBEScoreInterfacei13eBELocationID12eBEGameEventi);
+INCLUDE_ASM("be/beintscore", setBestMedalOnTrack__17cBEScoreInterfacei13eBELocationID12eBEGameEventi);
 #ifdef SKIP_ASM
 // Stores a medal in the rider's character's record for an event at a location; nothing when the race is on a game
 // path or the rider's profile is 3 or more (devvy: setBestMedalOnTrack).
-void cBEScoreInterface::func_001559A8(int rider, eBELocationID location, eBEGameEvent gameEvent, int medal)
+void cBEScoreInterface::setBestMedalOnTrack(int rider, eBELocationID location, eBEGameEvent gameEvent, int medal)
 {
     if (cBELibrary::raceDB.cGamePath != 0) {
         return;
@@ -527,6 +527,6 @@ void cBEScoreInterface::func_001559A8(int rider, eBELocationID location, eBEGame
         return;
     }
     int character = cBELibrary::getCharacterID(rider);
-    reinterpret_cast<cBECharProfileDB*>(&cBELibrary::getCareer(profile, character))->func_00152528(location, gameEvent, medal);
+    reinterpret_cast<cBECharProfileDB*>(&cBELibrary::getCareer(profile, character))->updateMedalStats(location, gameEvent, medal);
 }
 #endif

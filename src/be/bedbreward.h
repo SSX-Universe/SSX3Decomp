@@ -152,7 +152,7 @@ public:
     void purge();
     // Unnamed (see docs/unnamed_symbols.md): once the front end's file manager has loaded the rewards file
     // that init(true) queued, reads it and frees the slot.
-    void func_0015AEC0();
+    void update();
     tTrophyInfo* getTrophy(int index) const { return &mpTrophies[index]; }
     tMedalInfo* getMedal(int index) const { return &mpMedals[index]; }
     tPeakPassInfo* getPeakPass(int index) const { return &mpPeakPasses[index]; }

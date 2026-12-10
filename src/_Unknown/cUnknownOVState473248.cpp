@@ -115,7 +115,7 @@ void cUnknownOVState473248::func_00210BD8(const char* text, bool local)
             line += text;
             chat->addAsciiString(line);
         }
-        func_001A83D8(chat, 0x1E, 8, lineSize, selected, linesOffset, false, true);
+        keepScrollPosition(chat, 0x1E, 8, lineSize, selected, linesOffset, false, true);
     }
 }
 #endif

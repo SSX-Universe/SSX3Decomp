@@ -45,10 +45,10 @@ void cBEBAGTInterface::discard()
 }
 #endif
 
-INCLUDE_ASM("be/beintbagt", func_0014FC40__Fi);
+INCLUDE_ASM("be/beintbagt", restoreBAGTChoices__Fi);
 #ifdef SKIP_ASM
 // Restores one career profile's working copy.
-void func_0014FC40(int profile)
+void restoreBAGTChoices(int profile)
 {
     for (int character = 0; character < 10; character++) {
         gBAGTChoices[profile][character] = cBELibrary::profileLib[profile][character].UnknownBE6;

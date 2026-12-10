@@ -263,7 +263,7 @@ public:
     void onWidgetEvent(cUIThing* widget, unsigned int event);
     virtual int onWidgetMenu(cUIMenu* menu, unsigned int item, unsigned int event);
     void initBuyTrick(const char* name, int cost, int cash);
-    void func_001CAFC0(int unknown, int cost, int cash); // buying attribute levels (unnamed)
+    void initBuyAttributes(int unknown, int cost, int cash); // buying attribute levels (unnamed)
     void initBuySong(const char* name, int cost, int cash) { mInfo.initBuySong(name, cost, cash); }
     void initBuySongByCredit(const char* name, int credits) { mInfo.initBuySongByCredit(name, credits); }
     void initBuyReward(int kind, const char* name, int cost, int cash) { mInfo.initBuyReward(kind, name, cost, cash); }
@@ -283,8 +283,8 @@ public:
     };
 
     // PSP names and signatures.
-    void getTextBoxSize(cUIText* text, const unsigned short* string, t3Vector& size);
-    void getTextBoxSize(cUIText* text, const char* string, t3Vector& size);
+    void getTextBoxSize(cUIText* text, const unsigned short* string, t3Vector& size); // descriptive name
+    void getTextBoxSize(cUIText* text, const char* string, t3Vector& size); // descriptive name
     cScreenPopup() : cUIState(0, 0) {}
     cScreenPopup(cUIEngine* engine, cUIState* parentState);
     cPopupInfo* getPopupInfo() { return &info; }           // PSP name
@@ -311,8 +311,8 @@ public:
     void adjustMenuPosition();
     void SetTextObjectsVisibility(bool visible); // PSP name
     int getCurrentlySelected();       // PSP name
-    void func_001CA0F0(int index, bool isStatic); // see docs/unnamed_symbols.md
-    void func_001C8EF0(tPopupElement* element, t3Vector& size, float margin, bool flag); // see docs/unnamed_symbols.md
+    void setStatic(int index, bool isStatic); // see docs/unnamed_symbols.md
+    void getTextBoxSize(tPopupElement* element, t3Vector& size, float margin, bool flag); // see docs/unnamed_symbols.md
     void getStringSize(cUIText* text, const char* string, tRect* rect);
     void getStringSize(cUIText* text, const unsigned short* string, tRect* rect);
     void getTextBoxWrapSize(tPopupElement* element, t3Vector& size, float margin, bool flag);

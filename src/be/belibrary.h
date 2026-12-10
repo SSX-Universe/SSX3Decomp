@@ -458,14 +458,14 @@ public:
     // character to the backup).
     void backupCharProfile(int character);
     void restoreCharProfile();
-    // Unnamed (see docs/unnamed_symbols.md): calls func_00151600 on all ten characters of a profile row.
-    void func_001567B8(int unknown);
-    // Unnamed (be/bedbprofile; see docs/unnamed_symbols.md): called per character by func_001567B8.
-    void func_00151600(int character, int unknown);
+    // Unnamed (see docs/unnamed_symbols.md): calls init on all ten characters of a profile row.
+    void initAll(int unknown); // descriptive name
+    // Unnamed (be/bedbprofile; see docs/unnamed_symbols.md): called per character by initAll.
+    void init(int character, int unknown);
     bool hasVisitedLocation(eBELocationID location) { return (mVisitLocFlags & (1 << location)) != 0; }
     void setLocationVisited(eBELocationID location, bool visited);
     // Whether a location on the peak has been visited (0x1523E8; see docs/unnamed_symbols.md).
-    bool func_001523E8(eBEPeakID peak);
+    bool hasVisitedPeak(eBEPeakID peak); // descriptive name
 
     /* 0x000 */ bool bFirstTimeWorldCircuit; // PSP 0x19 (cBECharProfileDB)
     /* 0x004 */ tBEProfileCollectBits mCollectibles[23][1]; // by location; there is one kind
@@ -548,19 +548,19 @@ public:
     /* 0xF78 */ char UnknownF78[0x8]; // starts with a bit per song in the playlist (64 bits)
     /* 0xF80 */ int mRadioMode; // cBERewardInterface::getRadioMode
     /* 0xF84 */ char UnknownF84[0x4];
-    void func_001515B8();
+    void restoreEquipped(); // descriptive name
     void func_00151BD0();
-    int func_00151C20(int slot);
-    void func_00151C48(int id, bool value);
-    int func_00152340(int id);
-    int func_00152368(int id, int mask);
-    void func_00156810();
-    void func_001519E0(int character);
+    int getSlotBoltID(int slot); // descriptive name
+    void setBoltOwned(int id, bool value); // descriptive name
+    int isBoltEquipped(int id); // descriptive name
+    int hasSlotFlags(int id, int mask); // descriptive name
+    void initAllAggression(); // descriptive name
+    void initAggression(int character); // descriptive name
     // be/bedbprofile, unnamed (see docs/unnamed_symbols.md).
-    void func_001513B8(); // equips the character's default bolts
-    void func_00151A88(int character); // builds the slot table from the character's bolts
-    int func_00151C90(int boltID, bool equip); // equips or removes a bolt; 0 on failure
-    int func_00151EF0(int boltID, int equip); // applies the bolt's equip rules
+    void equipDefaultBolts(); // equips the character's default bolts
+    void initSlots(int character); // builds the slot table from the character's bolts
+    int setBoltEquipped(int boltID, bool equip); // equips or removes a bolt; 0 on failure
+    int checkBoltRules(int boltID, int equip); // applies the bolt's equip rules
     int func_001520E8(int* found);
     int func_001521F0();
 };

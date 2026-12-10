@@ -184,7 +184,7 @@ public:
     bool allowSelection(int iKey, bool* bOtherState);
     // Moves the selection to the key that types ch, when one of them can be selected (unnamed; onInputBegin
     // calls it, see docs/unnamed_symbols.md).
-    bool func_001CC6E8(char ch);
+    bool updateToAscii(char ch);
     // user is true for the player's own move, which remembers where it came from.
     void pressKey(bool fromScan);
     void kbMoveLeft(bool user);

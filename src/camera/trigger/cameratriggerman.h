@@ -95,8 +95,8 @@ public:
     ~cCameraTriggerMan();
     void unresolve(tResourceID resourceId); // PSP name
     // Takes the triggers out of the spatial tree and empties the list (unnamed; see docs/unnamed_symbols.md).
-    void unloadTriggers(); // descriptive name
-    void func_0016CEA8(); // calls unloadTriggers
+    void reset();
+    void streamOut(); // calls reset
     int loadTriggers(const char* fileName);
     void streamIn(char* fileBuffer);
     void setTriggers(int type);

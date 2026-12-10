@@ -253,7 +253,7 @@ INCLUDE_ASM("fe/ovstatepause", onUpdate__21cOVTemplate_PauseMenu);
 void cOVTemplate_PauseMenu::onUpdate()
 {
     if (mPauseMenuType == 1 || mPauseMenuType == 2 || mPauseMenuType == 4) {
-        if (func_001E3408() > 0) {
+        if (getNumUnreadMessages() > 0) {
             mNewMailAlpha += mNewMailAlphaDiff;
             if (mNewMailAlpha >= 1.0f) {
                 mNewMailAlpha = 1.0f;

@@ -21,65 +21,65 @@ void func_001E2828(int location, int rank)
     int character = players->getRiderCharID(players->getHumanRider(false));
     switch (location) {
     case 14:
-        if (func_001E3A30(0x19)) {
+        if (getMessageFlag(0x19)) {
             return;
         }
-        func_001E32C8(4);
-        func_001E32C8(0x19);
+        remCategoryMessages(4);
+        remCategoryMessages(0x19);
         if (rank == 0) {
-            func_001E3A78(0x19, true);
+            setMessageFlag(0x19, true);
             if (character != 3) {
-                func_001E2FE0(0x80, 0);
+                postMessage(0x80, 0);
             } else {
-                func_001E2FE0(0x82, 0);
+                postMessage(0x82, 0);
             }
         } else {
             if (character != 3) {
-                func_001E2FE0(0x7F, 0);
+                postMessage(0x7F, 0);
             } else {
-                func_001E2FE0(0x81, 0);
+                postMessage(0x81, 0);
             }
         }
         break;
     case 15:
-        if (func_001E3A30(0x1A)) {
+        if (getMessageFlag(0x1A)) {
             return;
         }
-        func_001E32C8(5);
-        func_001E32C8(0x1A);
+        remCategoryMessages(5);
+        remCategoryMessages(0x1A);
         if (rank == 0) {
-            func_001E3A78(0x1A, true);
+            setMessageFlag(0x1A, true);
             if (character != 7) {
-                func_001E2FE0(0x84, 0);
+                postMessage(0x84, 0);
             } else {
-                func_001E2FE0(0x86, 0);
+                postMessage(0x86, 0);
             }
         } else {
             if (character != 7) {
-                func_001E2FE0(0x83, 0);
+                postMessage(0x83, 0);
             } else {
-                func_001E2FE0(0x85, 0);
+                postMessage(0x85, 0);
             }
         }
         break;
     case 16:
-        if (func_001E3A30(0x1B)) {
+        if (getMessageFlag(0x1B)) {
             return;
         }
-        func_001E32C8(6);
-        func_001E32C8(0x1B);
+        remCategoryMessages(6);
+        remCategoryMessages(0x1B);
         if (rank == 0) {
-            func_001E3A78(0x1B, true);
+            setMessageFlag(0x1B, true);
             if (character != 8) {
-                func_001E2FE0(0x88, 0);
+                postMessage(0x88, 0);
             } else {
-                func_001E2FE0(0x8A, 0);
+                postMessage(0x8A, 0);
             }
         } else {
             if (character != 8) {
-                func_001E2FE0(0x87, 0);
+                postMessage(0x87, 0);
             } else {
-                func_001E2FE0(0x89, 0);
+                postMessage(0x89, 0);
             }
         }
         break;

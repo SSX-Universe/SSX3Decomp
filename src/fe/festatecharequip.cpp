@@ -120,9 +120,9 @@ const char* getDollarString(int amount)
 }
 #endif
 
-INCLUDE_ASM("fe/festatecharequip", func_00198DA0__17cFEStateCharEquipPCvT1);
+INCLUDE_ASM("fe/festatecharequip", compareItems__17cFEStateCharEquipPCvT1);
 #ifdef SKIP_ASM
-int cFEStateCharEquip::func_00198DA0(const void* first, const void* second)
+int cFEStateCharEquip::compareItems(const void* first, const void* second)
 {
     return (*static_cast<tUnknownEquipItem* const*>(first))->mSortKey -
            (*static_cast<tUnknownEquipItem* const*>(second))->mSortKey;
@@ -221,9 +221,9 @@ cFEStateCharEquip::cFEStateCharEquip(cUIEngine* engine, char userNum, bool equip
     } else {
         mStoreNum = -1;
     }
-    func_0019B180(D_004A11D0);
-    const char* iconFile = bolts->func_0014B700(mCategory);
-    mFileSlot = SSXApp->m_pAptFE->mBoltFiles.func_0019DA10(mCategory, iconFile, 9, 1, 0);
+    buildItemList(D_004A11D0);
+    const char* iconFile = bolts->getIconFile(mCategory);
+    mFileSlot = SSXApp->m_pAptFE->mBoltFiles.requestFile(mCategory, iconFile, 9, 1, 0);
 }
 #endif
 
@@ -232,13 +232,13 @@ INCLUDE_ASM("fe/festatecharequip", _$_17cFEStateCharEquip);
 cFEStateCharEquip::~cFEStateCharEquip()
 {
     if (mFileSlot >= 0) {
-        SSXApp->m_pAptFE->mBoltFiles.func_0019DC20(mCategory, mFileSlot);
+        SSXApp->m_pAptFE->mBoltFiles.releaseFile(mCategory, mFileSlot);
         mFileSlot = -1;
     }
     if (mIconTexture >= 0)
         cGraphicsMan::TheGraphicsMan->RemoveTexture(mIconTexture);
     mIconTexture = -1;
-    func_0019A498();
+    cancelLargePreviewLoad();
     if (mPreviewTexture >= 0)
         cGraphicsMan::TheGraphicsMan->RemoveTexture(mPreviewTexture);
     if (mOldPreviewTexture >= 0)
@@ -292,12 +292,12 @@ void cFEStateCharEquip::onGainFocus(cUIState* previous)
 {
     bool equipping = mMode == 1;
     if (equipping)
-        func_0019A308();
+        initStorePreview();
     else
-        func_0019A238();
-    func_0019BC90();
-    func_0019BD48(0);
-    func_0019B618(1, 1);
+        initInventoryPreview();
+    updatePolyBar();
+    updatePolyEquipPreviewBar(0);
+    refreshMenu(1, 1);
     cFEState::onGainFocus(previous);
 }
 #endif
@@ -354,7 +354,7 @@ void cFEStateCharEquip::onWidgetCreate(cUIThing* widget)
             widget->setVisible(false);
     } else if (hashName == GetHashValue32("1right")) {
         mpPriceText = static_cast<cUIText*>(widget);
-        func_0019BBA0();
+        updateBankWidget();
     } else if (hashName == GetHashValue32("2right")) {
         mpItemCostText = static_cast<cUIText*>(widget);
         mpItemCostText->setAsciiString("");
@@ -388,9 +388,9 @@ void cFEStateCharEquip::onWidgetCreate(cUIThing* widget)
                 if (i < mNumItems) {
                     bool equipping = mMode == 1;
                     if (equipping)
-                        func_0019BA60(i);
+                        drawBuyRow(i);
                     else
-                        func_0019B7E0(i);
+                        drawEquipRow(i);
                 } else {
                     mpRowText[i]->setVisible(false);
                 }
@@ -401,9 +401,9 @@ void cFEStateCharEquip::onWidgetCreate(cUIThing* widget)
                 if (i < mNumItems) {
                     bool equipping = mMode == 1;
                     if (equipping)
-                        func_0019BA60(i);
+                        drawBuyRow(i);
                     else
-                        func_0019B7E0(i);
+                        drawEquipRow(i);
                 } else {
                     widget->setVisible(false);
                 }
@@ -427,10 +427,10 @@ void cFEStateCharEquip::onPopupEvent(cUIState* popup, unsigned int event)
         if (!isVisible())
             setVisible(true);
         if (popup->getHashName() == 7 && static_cast<cUIStateBuyPopup*>(popup)->mAccept) {
-            func_0019BE80();
-            func_0019BBA0();
-            if (func_0019B458(static_cast<unsigned char>(mpMenu->getSelectedIndex())))
-                func_0019B618(0, 1);
+            updatePrice();
+            updateBankWidget();
+            if (removeItem(static_cast<unsigned char>(mpMenu->getSelectedIndex())))
+                refreshMenu(0, 1);
         }
         break;
     }
@@ -442,9 +442,9 @@ INCLUDE_ASM("fe/festatecharequip", onUpdate__17cFEStateCharEquip);
 void cFEStateCharEquip::onUpdate()
 {
     cUIState::onUpdate();
-    if (!mLoaded && SSXApp->m_pAptFE->mBoltFiles.func_0019E238(mCategory, mFileSlot)) {
+    if (!mLoaded && SSXApp->m_pAptFE->mBoltFiles.isLoaded(mCategory, mFileSlot)) {
         mLoaded = 1;
-        func_0019A9B8();
+        updateItemInfo();
     }
     cUIScreen* screen = static_cast<cUIScreen*>(mScreens.first());
     cUIThing* loadingText = screen->getObjectByHashName(GetHashValue32("loading text"));
@@ -461,7 +461,7 @@ void cFEStateCharEquip::onUpdate()
         }
         loadingText->setVisible(show);
     }
-    func_0019A638();
+    updatePreviewLoad();
     update3DPositions();
 }
 #endif
@@ -515,8 +515,8 @@ void cFEStateCharEquip::onWidgetEvent(cUIThing* widget, unsigned int event)
             mCurrentStackPos++;
             updateHeading(folder);
             mFolderStack[mCurrentStackPos] = folder;
-            func_0019B180(folder);
-            func_0019B618(1, 1);
+            buildItemList(folder);
+            refreshMenu(1, 1);
             if (folder == D_004A11E0)
                 mCameraState = 3;
             return;
@@ -530,7 +530,7 @@ void cFEStateCharEquip::onWidgetEvent(cUIThing* widget, unsigned int event)
                 cost *= 10;
             if (mPrice < cost)
                 return;
-            func_0019C7E8(item);
+            openBuyPopup(item);
             return;
         }
         cBEBoltInterface* bolts = static_cast<cBEBoltInterface*>(cBE::getBE()->getInterface(kInt_Unknown9));
@@ -539,10 +539,10 @@ void cFEStateCharEquip::onWidgetEvent(cUIThing* widget, unsigned int event)
         if (!func_0019BEE8())
             return;
         mScrollValue = bolts->func_0014B478(mUserNum, mCategory);
-        func_0019B618(0, 1);
-        func_0019BC90();
-        func_0019BD48(mRowWidth[widget->getMiscData()]);
-        func_0019ACA0();
+        refreshMenu(0, 1);
+        updatePolyBar();
+        updatePolyEquipPreviewBar(mRowWidth[widget->getMiscData()]);
+        updateCharacterModel();
         return;
     }
     case cUIState::kONPREV:
@@ -550,8 +550,8 @@ void cFEStateCharEquip::onWidgetEvent(cUIThing* widget, unsigned int event)
             if (mFolderStack[mCurrentStackPos] == D_004A11E0)
                 mCameraState = 4;
             updateHeading(mFolderStack[mCurrentStackPos - 1]);
-            func_0019B180(mFolderStack[mCurrentStackPos - 1]);
-            func_0019B618(1, 1);
+            buildItemList(mFolderStack[mCurrentStackPos - 1]);
+            refreshMenu(1, 1);
         } else {
             cFERider* rider = SSXApp->m_pAptFE->mRiders.getHuman(mUserNum);
             rider->mSelected = false;
@@ -564,8 +564,8 @@ void cFEStateCharEquip::onWidgetEvent(cUIThing* widget, unsigned int event)
     case cUIState::kONGAINFOCUS: {
         bool equipping = mMode == 1;
         if (equipping)
-            func_0019A4E8(true);
-        func_0019A9B8();
+            startLargePreviewLoad(true);
+        updateItemInfo();
         break;
     }
     }
@@ -604,7 +604,7 @@ int cFEStateCharEquip::onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned 
     switch (event) {
     case cUIMenu::kSCROLLUP:
     case cUIMenu::kSCROLLDOWN:
-        func_0019B618(0, 0);
+        refreshMenu(0, 0);
         return cUIThing::kDEFAULTSOUND;
     case cUIMenu::kISSELECTABLE:
         if (index < mNumItems)
@@ -648,7 +648,7 @@ int cFEStateCharEquip::onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned 
         break;
     case cUIMenu::kONOPTION:
         if (mCanSwitchMode) {
-            func_0019A3D0();
+            switchEquipMode();
             return cUIThing::kDODEFAULT;
         }
         return cUIThing::kDEFAULTFRAMEJUMP;
@@ -659,12 +659,12 @@ int cFEStateCharEquip::onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned 
 }
 #endif
 
-INCLUDE_ASM("fe/festatecharequip", func_0019A098__17cFEStateCharEquipPCc);
+INCLUDE_ASM("fe/festatecharequip", getIconID__17cFEStateCharEquipPCc);
 #ifdef SKIP_ASM
-int cFEStateCharEquip::func_0019A098(const char* name)
+int cFEStateCharEquip::getIconID(const char* name)
 {
     if (mLoaded) {
-        void* file = SSXApp->m_pAptFE->mBoltFiles.func_0019E2B0(mCategory, mFileSlot);
+        void* file = SSXApp->m_pAptFE->mBoltFiles.getData(mCategory, mFileSlot);
         if (file) {
             int count = INLINESHAPE_count(file);
             for (int i = 0; i < count; i++) {
@@ -687,20 +687,20 @@ int cFEStateCharEquip::func_0019A098(const char* name)
 }
 #endif
 
-INCLUDE_ASM("fe/festatecharequip", func_0019A1E0__17cFEStateCharEquip);
+INCLUDE_ASM("fe/festatecharequip", updateIconTexturesLoad__17cFEStateCharEquip);
 #ifdef SKIP_ASM
-void cFEStateCharEquip::func_0019A1E0()
+void cFEStateCharEquip::updateIconTexturesLoad()
 {
-    if (!mLoaded && SSXApp->m_pAptFE->mBoltFiles.func_0019E238(mCategory, mFileSlot)) {
+    if (!mLoaded && SSXApp->m_pAptFE->mBoltFiles.isLoaded(mCategory, mFileSlot)) {
         mLoaded = 1;
-        func_0019A9B8();
+        updateItemInfo();
     }
 }
 #endif
 
-INCLUDE_ASM("fe/festatecharequip", func_0019A238__17cFEStateCharEquip);
+INCLUDE_ASM("fe/festatecharequip", initInventoryPreview__17cFEStateCharEquip);
 #ifdef SKIP_ASM
-void cFEStateCharEquip::func_0019A238()
+void cFEStateCharEquip::initInventoryPreview()
 {
     if (mpTitleText)
         mpTitleText->setUnicodeStringByID(GetHashValue32("kT_CMNEquipGear"));
@@ -715,9 +715,9 @@ void cFEStateCharEquip::func_0019A238()
 }
 #endif
 
-INCLUDE_ASM("fe/festatecharequip", func_0019A308__17cFEStateCharEquip);
+INCLUDE_ASM("fe/festatecharequip", initStorePreview__17cFEStateCharEquip);
 #ifdef SKIP_ASM
-void cFEStateCharEquip::func_0019A308()
+void cFEStateCharEquip::initStorePreview()
 {
     if (mpTitleText)
         mpTitleText->setUnicodeStringByID(GetHashValue32("kT_CMNBuyGear"));
@@ -731,48 +731,48 @@ void cFEStateCharEquip::func_0019A308()
 }
 #endif
 
-INCLUDE_ASM("fe/festatecharequip", func_0019A3D0__17cFEStateCharEquip);
+INCLUDE_ASM("fe/festatecharequip", switchEquipMode__17cFEStateCharEquip);
 #ifdef SKIP_ASM
-void cFEStateCharEquip::func_0019A3D0()
+void cFEStateCharEquip::switchEquipMode()
 {
     bool equipping = mMode == 1;
     if (equipping) {
         mMode = 0;
-        func_0019A238();
+        initInventoryPreview();
         if (mpBuyText)
             mpBuyText->setUnicodeStringByID(GetHashValue32("kT_CMNBuyGear"));
     } else {
         mMode = 1;
-        func_0019A308();
+        initStorePreview();
         if (mpBuyText)
             mpBuyText->setUnicodeStringByID(GetHashValue32("kT_CMNEquipGear"));
     }
     mCurrentStackPos = 0;
     MEM_fill(mFolderStack, D_004A11D0, sizeof(mFolderStack));
     updateHeading(D_004A11D0);
-    func_0019B180(D_004A11D0);
-    func_0019B618(1, 1);
+    buildItemList(D_004A11D0);
+    refreshMenu(1, 1);
 }
 #endif
 
-INCLUDE_ASM("fe/festatecharequip", func_0019A498__17cFEStateCharEquip);
+INCLUDE_ASM("fe/festatecharequip", cancelLargePreviewLoad__17cFEStateCharEquip);
 #ifdef SKIP_ASM
-void cFEStateCharEquip::func_0019A498()
+void cFEStateCharEquip::cancelLargePreviewLoad()
 {
     if (mPreviewSlot >= 0)
-        SSXApp->m_pAptFE->mBoltFiles.func_0019DC20(mCategory, mPreviewSlot);
+        SSXApp->m_pAptFE->mBoltFiles.releaseFile(mCategory, mPreviewSlot);
     Unknown960[0] = 0;
     mPreviewSlot = -1;
     Unknown95C = -1;
 }
 #endif
 
-INCLUDE_ASM("fe/festatecharequip", func_0019A4E8__17cFEStateCharEquipb);
+INCLUDE_ASM("fe/festatecharequip", startLargePreviewLoad__17cFEStateCharEquipb);
 #ifdef SKIP_ASM
-void cFEStateCharEquip::func_0019A4E8(bool delay)
+void cFEStateCharEquip::startLargePreviewLoad(bool delay)
 {
     if (mpMenu) {
-        func_0019A498();
+        cancelLargePreviewLoad();
         if (mOldPreviewTexture >= 0)
             cGraphicsMan::TheGraphicsMan->RemoveTexture(mOldPreviewTexture);
         mOldPreviewTexture = mPreviewTexture;
@@ -786,7 +786,7 @@ void cFEStateCharEquip::func_0019A4E8(bool delay)
                 else
                     Unknown95C = 1;
                 const char* file = static_cast<cBEBoltInterface*>(cBE::getBE()->getInterface(kInt_Unknown9))
-                                       ->func_0014B700(mCategory);
+                                       ->getIconFile(mCategory);
                 char* extension = strrchr(file, '.');
                 int length = extension - file - 1;
                 strncpy(Unknown960, file, length);
@@ -803,48 +803,48 @@ void cFEStateCharEquip::func_0019A4E8(bool delay)
 }
 #endif
 
-INCLUDE_ASM("fe/festatecharequip", func_0019A638__17cFEStateCharEquip);
+INCLUDE_ASM("fe/festatecharequip", updatePreviewLoad__17cFEStateCharEquip);
 #ifdef SKIP_ASM
-void cFEStateCharEquip::func_0019A638()
+void cFEStateCharEquip::updatePreviewLoad()
 {
     bool equipping = mMode == 1;
     if (equipping) {
         if (Unknown95C > 0) {
             if (--Unknown95C == 0) {
-                mPreviewSlot = SSXApp->m_pAptFE->mBoltFiles.func_0019DA10(mCategory, Unknown960, 9, 1, 0);
+                mPreviewSlot = SSXApp->m_pAptFE->mBoltFiles.requestFile(mCategory, Unknown960, 9, 1, 0);
                 Unknown95C = -1;
             }
         } else if (mPreviewSlot >= 0) {
             tUnknownBoltFileManager* files = &SSXApp->m_pAptFE->mBoltFiles;
-            if (files->func_0019E238(mCategory, mPreviewSlot)) {
-                void* file = files->func_0019E2B0(mCategory, mPreviewSlot);
+            if (files->isLoaded(mCategory, mPreviewSlot)) {
+                void* file = files->getData(mCategory, mPreviewSlot);
                 if (file)
                     mPreviewTexture = cGraphicsMan::TheGraphicsMan->AddTexture(
                         static_cast<SHAPE*>(INLINESHAPE_pointer(file, 0)), "preview",
                         GM_TEXTYPE_DYNAMIC, true, -1);
                 else
                     mPreviewTexture = -1;
-                files->func_0019DC20(mCategory, mPreviewSlot);
+                files->releaseFile(mCategory, mPreviewSlot);
                 mPreviewSlot = -1;
-                func_0019A9B8();
+                updateItemInfo();
             }
         }
     }
 }
 #endif
 
-INCLUDE_ASM("fe/festatecharequip", func_0019A758__17cFEStateCharEquip);
+INCLUDE_ASM("fe/festatecharequip", cancelPreviewLoad__17cFEStateCharEquip);
 #ifdef SKIP_ASM
-void cFEStateCharEquip::func_0019A758()
+void cFEStateCharEquip::cancelPreviewLoad()
 {
     if (SSXApp->m_pAptFE)
-        SSXApp->m_pAptFE->mRiders.getHuman(mUserNum)->func_0019FA78(0);
+        SSXApp->m_pAptFE->mRiders.getHuman(mUserNum)->releaseTextures(0);
 }
 #endif
 
-INCLUDE_ASM("fe/festatecharequip", func_0019A798__17cFEStateCharEquip);
+INCLUDE_ASM("fe/festatecharequip", updateHelpText__17cFEStateCharEquip);
 #ifdef SKIP_ASM
-void cFEStateCharEquip::func_0019A798()
+void cFEStateCharEquip::updateHelpText()
 {
     if (mpHelpText) {
         mpHelpText->setVisible(false);
@@ -877,7 +877,7 @@ void cFEStateCharEquip::func_0019A798()
                 } else {
                     cBEProfileLib* career =
                         static_cast<cBEBoltInterface*>(cBE::getBE()->getInterface(kInt_Unknown9))
-                            ->func_0014AD28(mUserNum, mCategory);
+                            ->getCareer(mUserNum, mCategory);
                     int slot = career->Unknown288[item->mId];
                     tBEProfileSlot* entry = slot >= 0 ? &career->Unknown290[slot] : 0;
                     if (!(mScrollValue + mRowWidth[index - mpMenu->mScrollItemOffset] > D_004A18D8)) {
@@ -897,22 +897,22 @@ void cFEStateCharEquip::func_0019A798()
 }
 #endif
 
-INCLUDE_ASM("fe/festatecharequip", func_0019A9B8__17cFEStateCharEquip);
+INCLUDE_ASM("fe/festatecharequip", updateItemInfo__17cFEStateCharEquip);
 #ifdef SKIP_ASM
-void cFEStateCharEquip::func_0019A9B8()
+void cFEStateCharEquip::updateItemInfo()
 {
     bool equipping = mMode == 1;
     if (equipping)
-        func_0019AB78();
+        updateBuyInfo();
     else
-        func_0019AA08();
-    func_0019A798();
+        updateEquipInfo();
+    updateHelpText();
 }
 #endif
 
-INCLUDE_ASM("fe/festatecharequip", func_0019AA08__17cFEStateCharEquip);
+INCLUDE_ASM("fe/festatecharequip", updateEquipInfo__17cFEStateCharEquip);
 #ifdef SKIP_ASM
-void cFEStateCharEquip::func_0019AA08()
+void cFEStateCharEquip::updateEquipInfo()
 {
     if (mpMenu) {
         if (mpPointsGroup)
@@ -931,19 +931,19 @@ void cFEStateCharEquip::func_0019AA08()
                     width = mRowWidth[index - mpMenu->mScrollItemOffset];
                     if (mpIcon && item->mpPreviewName && mLoaded) {
                         mpIcon->setVisible(true);
-                        mpIcon->setTexture(func_0019A098(item->mpPreviewName));
+                        mpIcon->setTexture(getIconID(item->mpPreviewName));
                     }
                 }
             }
         }
-        func_0019BD48(width);
+        updatePolyEquipPreviewBar(width);
     }
 }
 #endif
 
-INCLUDE_ASM("fe/festatecharequip", func_0019AB78__17cFEStateCharEquip);
+INCLUDE_ASM("fe/festatecharequip", updateBuyInfo__17cFEStateCharEquip);
 #ifdef SKIP_ASM
-void cFEStateCharEquip::func_0019AB78()
+void cFEStateCharEquip::updateBuyInfo()
 {
     if (mpMenu) {
         tUnknownEquipItem* item = 0;
@@ -971,29 +971,29 @@ void cFEStateCharEquip::func_0019AB78()
 }
 #endif
 
-INCLUDE_ASM("fe/festatecharequip", func_0019ACA0__17cFEStateCharEquip);
+INCLUDE_ASM("fe/festatecharequip", updateCharacterModel__17cFEStateCharEquip);
 #ifdef SKIP_ASM
-void cFEStateCharEquip::func_0019ACA0()
+void cFEStateCharEquip::updateCharacterModel()
 {
     cFERider* rider = SSXApp->m_pAptFE->mRiders.getHuman(mUserNum);
     cBEProfileLib* career = static_cast<cBEBoltInterface*>(cBE::getBE()->getInterface(kInt_Unknown9))
-                                ->func_0014AD28(mUserNum, mCategory);
+                                ->getCareer(mUserNum, mCategory);
     rider->loadTextures(career, 0, 1);
 }
 #endif
 
-INCLUDE_ASM("fe/festatecharequip", func_0019AD18__17cFEStateCharEquipi);
+INCLUDE_ASM("fe/festatecharequip", scrollMenu__17cFEStateCharEquipi);
 #ifdef SKIP_ASM
-void cFEStateCharEquip::func_0019AD18(int delta)
+void cFEStateCharEquip::scrollMenu(int delta)
 {
     if (!mpMenu)
         return;
     if (delta < -6 || delta > 6) {
         bool equipping = mMode == 1;
         if (equipping)
-            func_0019B598();
+            drawBuyRows();
         else
-            func_0019B518();
+            drawEquipRows();
         return;
     }
     if (delta < 0) {
@@ -1005,10 +1005,10 @@ void cFEStateCharEquip::func_0019AD18(int delta)
         bool equipping = mMode == 1;
         if (equipping) {
             for (int i = 0; i < -delta; i++)
-                func_0019BA60(i);
+                drawBuyRow(i);
         } else {
             for (int i = 0; i < -delta; i++)
-                func_0019B7E0(i);
+                drawEquipRow(i);
         }
     } else if (delta > 0) {
         for (int i = delta; i < 6; i++) {
@@ -1019,18 +1019,18 @@ void cFEStateCharEquip::func_0019AD18(int delta)
         bool equipping = mMode == 1;
         if (equipping) {
             for (int i = 6 - delta; i < 6; i++)
-                func_0019BA60(i);
+                drawBuyRow(i);
         } else {
             for (int i = 6 - delta; i < 6; i++)
-                func_0019B7E0(i);
+                drawEquipRow(i);
         }
     }
 }
 #endif
 
-INCLUDE_ASM("fe/festatecharequip", func_0019AFD0__17cFEStateCharEquipP14cUnknownBoltDBP13cBEProfileLibi);
+INCLUDE_ASM("fe/festatecharequip", hasOwnedItems__17cFEStateCharEquipP14cUnknownBoltDBP13cBEProfileLibi);
 #ifdef SKIP_ASM
-int cFEStateCharEquip::func_0019AFD0(cUnknownBoltDB* db, cBEProfileLib* profile, int folder)
+int cFEStateCharEquip::hasOwnedItems(cUnknownBoltDB* db, cBEProfileLib* profile, int folder)
 {
     tUnknownCharBolt* list[525];
     int count = db->func_0014D7E8(mCategory, folder, list, -1, 1);
@@ -1047,9 +1047,9 @@ int cFEStateCharEquip::func_0019AFD0(cUnknownBoltDB* db, cBEProfileLib* profile,
 }
 #endif
 
-INCLUDE_ASM("fe/festatecharequip", func_0019B098__17cFEStateCharEquipP14cUnknownBoltDBP13cBEProfileLibi);
+INCLUDE_ASM("fe/festatecharequip", isFolderSoldOut__17cFEStateCharEquipP14cUnknownBoltDBP13cBEProfileLibi);
 #ifdef SKIP_ASM
-int cFEStateCharEquip::func_0019B098(cUnknownBoltDB* db, cBEProfileLib* profile, int folder)
+int cFEStateCharEquip::isFolderSoldOut(cUnknownBoltDB* db, cBEProfileLib* profile, int folder)
 {
     tUnknownCharBolt* list[525];
     int count = db->func_0014D7E8(mCategory, folder, list, -1, 1);
@@ -1066,14 +1066,14 @@ int cFEStateCharEquip::func_0019B098(cUnknownBoltDB* db, cBEProfileLib* profile,
 }
 #endif
 
-INCLUDE_ASM("fe/festatecharequip", func_0019B180__17cFEStateCharEquipi);
+INCLUDE_ASM("fe/festatecharequip", buildItemList__17cFEStateCharEquipi);
 #ifdef SKIP_ASM
-int cFEStateCharEquip::func_0019B180(int folder)
+int cFEStateCharEquip::buildItemList(int folder)
 {
     tUnknownCharBolt* list[525];
     cBEBoltInterface* bolts = static_cast<cBEBoltInterface*>(cBE::getBE()->getInterface(kInt_Unknown9));
-    cUnknownBoltDB* db = cBEBoltInterface::func_0014BDB8();
-    cBEProfileLib* profile = bolts->func_0014AD28(mUserNum, mCategory);
+    cUnknownBoltDB* db = cBEBoltInterface::getBoltDB();
+    cBEProfileLib* profile = bolts->getCareer(mUserNum, mCategory);
     int count = db->func_0014D7E8(mCategory, folder, list, -1, 0);
     mNumItems = 0;
     MEM_fill(mItems, 0, sizeof(mItems));
@@ -1089,7 +1089,7 @@ int cFEStateCharEquip::func_0019B180(int folder)
             }
             int slot = profile->Unknown288[bolt->BoltID];
             tBEProfileSlot* entry = slot >= 0 ? &profile->Unknown290[slot] : 0;
-            if ((bolt->Unknown34 & 0x20) && !func_0019B098(db, profile, bolt->BoltID)) {
+            if ((bolt->Unknown34 & 0x20) && !isFolderSoldOut(db, profile, bolt->BoltID)) {
                 mItems[mNumItems] = reinterpret_cast<tUnknownEquipItem*>(bolt);
                 mNumItems++;
             } else if (!(bolt->Unknown34 & 0x20) && !(entry->Unknown2 & 2)
@@ -1109,20 +1109,20 @@ int cFEStateCharEquip::func_0019B180(int folder)
             }
             int slot = profile->Unknown288[bolt->BoltID];
             tBEProfileSlot* entry = slot >= 0 ? &profile->Unknown290[slot] : 0;
-            if (!(bolt->Unknown34 & 0x20) ? (entry->Unknown2 & 2) : func_0019AFD0(db, profile, bolt->BoltID)) {
+            if (!(bolt->Unknown34 & 0x20) ? (entry->Unknown2 & 2) : hasOwnedItems(db, profile, bolt->BoltID)) {
                 mItems[mNumItems] = reinterpret_cast<tUnknownEquipItem*>(bolt);
                 mNumItems++;
             }
         }
     }
-    qsort(mItems, mNumItems, sizeof(mItems[0]), func_00198DA0);
+    qsort(mItems, mNumItems, sizeof(mItems[0]), compareItems);
     return mNumItems;
 }
 #endif
 
-INCLUDE_ASM("fe/festatecharequip", func_0019B458__17cFEStateCharEquipi);
+INCLUDE_ASM("fe/festatecharequip", removeItem__17cFEStateCharEquipi);
 #ifdef SKIP_ASM
-int cFEStateCharEquip::func_0019B458(int index)
+int cFEStateCharEquip::removeItem(int index)
 {
     if (index >= mNumItems)
         return 0;
@@ -1146,31 +1146,31 @@ int cFEStateCharEquip::func_0019B458(int index)
 }
 #endif
 
-INCLUDE_ASM("fe/festatecharequip", func_0019B518__17cFEStateCharEquip);
+INCLUDE_ASM("fe/festatecharequip", drawEquipRows__17cFEStateCharEquip);
 #ifdef SKIP_ASM
-int cFEStateCharEquip::func_0019B518()
+int cFEStateCharEquip::drawEquipRows()
 {
     int rows = 0;
     for (int i = mpMenu->mScrollItemOffset; rows < 6 && i < mNumItems; i++, rows++)
-        func_0019B7E0(rows);
+        drawEquipRow(rows);
     return rows;
 }
 #endif
 
-INCLUDE_ASM("fe/festatecharequip", func_0019B598__17cFEStateCharEquip);
+INCLUDE_ASM("fe/festatecharequip", drawBuyRows__17cFEStateCharEquip);
 #ifdef SKIP_ASM
-int cFEStateCharEquip::func_0019B598()
+int cFEStateCharEquip::drawBuyRows()
 {
     int rows = 0;
     for (int i = mpMenu->mScrollItemOffset; rows < 6 && i < mNumItems; i++, rows++)
-        func_0019BA60(rows);
+        drawBuyRow(rows);
     return rows;
 }
 #endif
 
-INCLUDE_ASM("fe/festatecharequip", func_0019B618__17cFEStateCharEquipii);
+INCLUDE_ASM("fe/festatecharequip", refreshMenu__17cFEStateCharEquipii);
 #ifdef SKIP_ASM
-void cFEStateCharEquip::func_0019B618(int reset, int select)
+void cFEStateCharEquip::refreshMenu(int reset, int select)
 {
     if (mpMenu) {
         for (int i = 0; i < 6; i++) {
@@ -1186,9 +1186,9 @@ void cFEStateCharEquip::func_0019B618(int reset, int select)
         bool equipping = mMode == 1;
         int rows;
         if (equipping)
-            rows = func_0019B598();
+            rows = drawBuyRows();
         else
-            rows = func_0019B518();
+            rows = drawEquipRows();
         int row;
         if (rows == 0) {
             mpRowText[0]->setVisible(true);
@@ -1213,7 +1213,7 @@ void cFEStateCharEquip::func_0019B618(int reset, int select)
 }
 #endif
 
-INCLUDE_ASM("fe/festatecharequip", func_0019B7E0__17cFEStateCharEquipi);
+INCLUDE_ASM("fe/festatecharequip", drawEquipRow__17cFEStateCharEquipi);
 #ifdef SKIP_ASM
 // A slot table copy that starts out empty (retail runs a per-element constructor loop here).
 struct tEmptySlot : tBEProfileSlot {
@@ -1224,7 +1224,7 @@ struct tEmptySlot : tBEProfileSlot {
     }
 };
 
-void cFEStateCharEquip::func_0019B7E0(int row)
+void cFEStateCharEquip::drawEquipRow(int row)
 {
     int offset = mpMenu ? mpMenu->mScrollItemOffset : 0;
     tUnknownEquipItem* item = mItems[offset + row];
@@ -1237,21 +1237,21 @@ void cFEStateCharEquip::func_0019B7E0(int row)
     } else {
         cBEBoltInterface* bolts =
             static_cast<cBEBoltInterface*>(cBE::getBE()->getInterface(kInt_Unknown9));
-        cBEProfileLib* career = bolts->func_0014AD28(mUserNum, mCategory);
+        cBEProfileLib* career = bolts->getCareer(mUserNum, mCategory);
         int slot = career->Unknown288[item->mId];
         tBEProfileSlot* entry = slot >= 0 ? &career->Unknown290[slot] : 0;
         tEmptySlot saved[525];
         MEM_copy(saved, career->Unknown290, sizeof(saved));
         int before = bolts->func_0014B478(mUserNum, mCategory);
         int owned = entry->Unknown2 & 4;
-        if (bolts->func_0014AFB0(mUserNum, mCategory, item->mId, owned == 0)) {
+        if (bolts->setEquipped(mUserNum, mCategory, item->mId, owned == 0)) {
             mRowWidth[row] = bolts->func_0014B478(mUserNum, mCategory) - before;
             if (entry->Unknown2 & 4)
                 element = UnknownA98;
             else
                 element = UnknownA9C;
         }
-        bolts->func_0014ACB0(mUserNum, mCategory, saved);
+        bolts->setSlots(mUserNum, mCategory, saved);
     }
     if (text) {
         if (item->mFlags & 0x20)
@@ -1271,9 +1271,9 @@ void cFEStateCharEquip::func_0019B7E0(int row)
 }
 #endif
 
-INCLUDE_ASM("fe/festatecharequip", func_0019BA60__17cFEStateCharEquipi);
+INCLUDE_ASM("fe/festatecharequip", drawBuyRow__17cFEStateCharEquipi);
 #ifdef SKIP_ASM
-void cFEStateCharEquip::func_0019BA60(int row)
+void cFEStateCharEquip::drawBuyRow(int row)
 {
     int offset = mpMenu ? mpMenu->mScrollItemOffset : 0;
     cUIText* text = mpRowText[row];
@@ -1309,9 +1309,9 @@ void cFEStateCharEquip::func_0019BA60(int row)
 }
 #endif
 
-INCLUDE_ASM("fe/festatecharequip", func_0019BBA0__17cFEStateCharEquip);
+INCLUDE_ASM("fe/festatecharequip", updateBankWidget__17cFEStateCharEquip);
 #ifdef SKIP_ASM
-void cFEStateCharEquip::func_0019BBA0()
+void cFEStateCharEquip::updateBankWidget()
 {
     if (mpPriceText)
         mpPriceText->setAsciiString(getDollarString(mPrice));
@@ -1326,16 +1326,16 @@ void cFEStateCharEquip::updateHeading(int folder)
         if (folder == D_004A11D0) {
             mpHeadingText->setUnicodeStringByID(GetHashValue32("kT_FECategories"));
         } else {
-            tUnknownCharBolt* bolt = cBEBoltInterface::func_0014BDB8()->getBolt(mCategory, folder);
+            tUnknownCharBolt* bolt = cBEBoltInterface::getBoltDB()->getBolt(mCategory, folder);
             mpHeadingText->setUnicodeStringByID(GetHashValue32(bolt->mName));
         }
     }
 }
 #endif
 
-INCLUDE_ASM("fe/festatecharequip", func_0019BC90__17cFEStateCharEquip);
+INCLUDE_ASM("fe/festatecharequip", updatePolyBar__17cFEStateCharEquip);
 #ifdef SKIP_ASM
-void cFEStateCharEquip::func_0019BC90()
+void cFEStateCharEquip::updatePolyBar()
 {
     if (mpScrollThumb) {
         float position = static_cast<float>(mScrollValue - 1500) / static_cast<float>(D_004A18D8 - 1500);
@@ -1347,9 +1347,9 @@ void cFEStateCharEquip::func_0019BC90()
 }
 #endif
 
-INCLUDE_ASM("fe/festatecharequip", func_0019BD48__17cFEStateCharEquipi);
+INCLUDE_ASM("fe/festatecharequip", updatePolyEquipPreviewBar__17cFEStateCharEquipi);
 #ifdef SKIP_ASM
-void cFEStateCharEquip::func_0019BD48(int width)
+void cFEStateCharEquip::updatePolyEquipPreviewBar(int width)
 {
     if (mpOutfitBar) {
         float fraction = static_cast<float>(mScrollValue + width - 1500) / static_cast<float>(D_004A18D8 - 1500);
@@ -1367,9 +1367,9 @@ void cFEStateCharEquip::func_0019BD48(int width)
 }
 #endif
 
-INCLUDE_ASM("fe/festatecharequip", func_0019BE80__17cFEStateCharEquip);
+INCLUDE_ASM("fe/festatecharequip", updatePrice__17cFEStateCharEquip);
 #ifdef SKIP_ASM
-void cFEStateCharEquip::func_0019BE80()
+void cFEStateCharEquip::updatePrice()
 {
     tUnknownEquipItem* item = mItems[mpMenu->mScrollItemCurrent];
     mPrice = static_cast<cBEBoltInterface*>(cBE::getBE()->getInterface(kInt_Unknown9))
@@ -1388,11 +1388,11 @@ bool cFEStateCharEquip::func_0019BEE8()
         return 0;
     cBEBoltInterface* bolts =
         static_cast<cBEBoltInterface*>(cBE::getBE()->getInterface(kInt_Unknown9));
-    cBEProfileLib* career = bolts->func_0014AD28(mUserNum, mCategory);
+    cBEProfileLib* career = bolts->getCareer(mUserNum, mCategory);
     int slot = career->Unknown288[item->mId];
     tBEProfileSlot* entry = slot >= 0 ? &career->Unknown290[slot] : 0;
     int flags = entry->Unknown2 & 4;
-    if (bolts->func_0014AFB0(mUserNum, mCategory, item->mId, flags == 0)) {
+    if (bolts->setEquipped(mUserNum, mCategory, item->mId, flags == 0)) {
         bolts->func_0014AEA8(mUserNum, mCategory);
         return 1;
     } else {
@@ -1482,9 +1482,9 @@ void cFEStateCharEquip::update3DPositions()
 }
 #endif
 
-INCLUDE_ASM("fe/festatecharequip", func_0019C7E8__17cFEStateCharEquipP17tUnknownEquipItem);
+INCLUDE_ASM("fe/festatecharequip", openBuyPopup__17cFEStateCharEquipP17tUnknownEquipItem);
 #ifdef SKIP_ASM
-void cFEStateCharEquip::func_0019C7E8(tUnknownEquipItem* item)
+void cFEStateCharEquip::openBuyPopup(tUnknownEquipItem* item)
 {
     cUIStateBuyPopup* popup = new ("cUIStateBuyPopup", 0, 0) cUIStateBuyPopup(mpEngine, this, mUserNum);
     const char* name = item->mName;

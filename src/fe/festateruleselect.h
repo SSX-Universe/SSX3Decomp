@@ -22,12 +22,12 @@ public:
     bool isItemEnable(int item);
     void setEnableFlag(int flag);
     // Recolours the list boxes: the selected row, rows switched on and rows switched off (unnamed).
-    void func_001927B0();
+    void setMenuItemColor();
     cUIListBox* getListBoxP(int row) { return mpListBox[row]; } // PSP name
     bool isConfirmed() const { return mbConfirmed; } // PSP name
     cUIMenu* getMenuP() { return mpPlayerMenu; }     // PSP name
     // Unnamed: hides the rows switched off, on the given screen.
-    void func_00192970(cUIScreen* screen);
+    void setEnableItem(cUIScreen* screen);
 
     /* 0x00 */ cUIMenu* mpPlayerMenu;
     /* 0x04 */ cUIGroup* mpGroup;
@@ -59,17 +59,17 @@ public:
 
     virtual void onWidgetCreate(cUIThing* widget);
     // The help popup's lines (the base's unnamed slot).
-    virtual void func_001DE868(cUIState* popup);
+    virtual void setupHelp(cUIState* popup); // descriptive name
     virtual void onCreateScreen();
     virtual void onUpdate();
     virtual void onWidgetEvent(cUIThing* widget, unsigned int event);
-    virtual int func_001A8E40(int event, void* data);
+    virtual int onNetEvent(int event, void* data); // descriptive name
 
     // Unnamed: set and read one of a player's options on the screen; rows 0-2 and 7 belong to the other player.
-    void func_00193DE0(int player, int option, int value);
-    int func_00193F38(int player, int option);
+    void updateBE(int player, int option, int value);
+    int getBEData(int player, int option);
     // Shows the prompt that fits who has confirmed (unnamed).
-    void func_00194080();
+    void updateConfirmedState();
 
     /* 0x6D0 */ cBraggingRightsMenu mMenuCtrl[2]; // PSP 0x48
     /* 0x738 */ signed char* mpGameEventMapping; // PSP name: the option each row shows, -1 for none

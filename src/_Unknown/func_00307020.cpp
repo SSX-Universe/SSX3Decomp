@@ -29,7 +29,7 @@ luno::cLunoVar func_00307020(int numArgs, luno::cLunoCArg* args)
     tShowMessageIconData* params = &data;
     GET_SCRIPT_ARGS(params, &sDefaults, sTypes, numArgs, args);
 
-    bool shown = func_001E3570(params->TitleId, params->MsgId) != 0;
+    bool shown = canPostMessage(params->TitleId, params->MsgId) != 0;
     return luno::cLunoVar(static_cast<int>(shown));
 }
 #endif

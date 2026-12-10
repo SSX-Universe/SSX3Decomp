@@ -52,8 +52,8 @@ cFEStateMemCard::cFEStateMemCard(cUIEngine* engine) : cFEMemCard(engine, 2)
     manager->callbackFileChecked = callbackFileChecked;
     manager->callbackSysRecheckFile = callbackSysRecheckFile;
     manager->callbackCardsChecked = callbackCardsChecked;
-    manager->callbackConfirmFormat = func_00186C98;
-    manager->callbackConfirmNoCards = func_00186D60;
+    manager->callbackConfirmFormat = showNotFormatted;
+    manager->callbackConfirmNoCards = showNoCardAtStart;
     manager->callbackAcknowledgeCardStatusChange = callbackAcknowledgeCardStatusChange;
     manager->callbackConfirmNoFreeBlocks = callbackConfirmNoFreeBlocks;
     manager->func_00244850(false);
@@ -106,10 +106,10 @@ void cFEStateMemCard::onUpdate()
 }
 #endif
 
-INCLUDE_ASM("fe/festatememcard", func_00186C98__15cFEStateMemCard);
+INCLUDE_ASM("fe/festatememcard", showNotFormatted__15cFEStateMemCard);
 #ifdef SKIP_ASM
 // Reports that the selected card is not formatted, naming the card.
-void cFEStateMemCard::func_00186C98()
+void cFEStateMemCard::showNotFormatted()
 {
     cMCOverlayManager* manager = SSXApp->getMCManager();
     unsigned short message[800];
@@ -121,11 +121,11 @@ void cFEStateMemCard::func_00186C98()
 }
 #endif
 
-INCLUDE_ASM("fe/festatememcard", func_00186D60__15cFEStateMemCard);
+INCLUDE_ASM("fe/festatememcard", showNoCardAtStart__15cFEStateMemCard);
 #ifdef SKIP_ASM
 // Reports that no memory card was found at start up, with the space a profile needs, and offers to continue or
 // retry.
-void cFEStateMemCard::func_00186D60()
+void cFEStateMemCard::showNoCardAtStart()
 {
     cMCOverlayManager* manager = SSXApp->getMCManager();
     unsigned short deviceName[16];

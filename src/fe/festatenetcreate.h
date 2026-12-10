@@ -27,9 +27,9 @@ public:
     virtual void onUpdate();
     virtual void onWidgetCreate(cUIThing* widget);
     virtual void onWidgetEvent(cUIThing* widget, unsigned int event);
-    virtual int func_001A8E40(int event, void* data);
+    virtual int onNetEvent(int event, void* data); // descriptive name
     virtual void onPopupEvent(cUIState* popup, unsigned int event);
-    virtual void func_001DE868(cUIState* popup);
+    virtual void setupHelp(cUIState* popup); // descriptive name
     // The class's one new slot (0x108).
     virtual void func_001BF378(cUIState* popup, unsigned int event);
 
@@ -56,32 +56,32 @@ public:
     virtual bool onGainTransition(bool first);
     virtual void onUpdate();
     virtual void onWidgetCreate(cUIThing* widget);
-    virtual void func_001DE868(cUIState* popup);
+    virtual void setupHelp(cUIState* popup); // descriptive name
     virtual void onPopupEvent(cUIState* popup, unsigned int event);
-    virtual int func_001A8E40(int event, void* data);
+    virtual int onNetEvent(int event, void* data); // descriptive name
 
     // Unnamed (see docs/unnamed_symbols.md).
     void func_001B91C8(cUIState* popup, unsigned int event);
     void func_001B92C8(cUIState* popup, unsigned int event);
     bool func_001B9558();
     void func_001B9820(); // takes the keyboard popup's text
-    void func_001B95C0();
-    void func_001B9610();
-    void func_001B9678();
-    void func_001B96E0();
-    void func_001B9740();
-    void func_001B97B0();
+    void updateAccountName(); // descriptive name
+    void updatePassword(); // descriptive name
+    void updateConfirmPassword(); // descriptive name
+    void updateEmail(); // descriptive name
+    void updateInformList(); // descriptive name
+    void updateShareInfoList(); // descriptive name
     void func_001B9950(cUIText* text, const char* string);
-    bool func_001B9B18();
-    bool func_001B9D68();
-    bool func_001B9FA0();
-    bool func_001BA110();
-    bool func_001B9CD8(const char* email); // true with both '@' and '.'
-    bool func_001B9F68(signed char value, signed char min, signed char max);
-    void func_001BA178(); // keeps the account's details to see later whether they changed
+    bool validateEmail(); // descriptive name
+    bool validateAccountName(); // descriptive name
+    bool validatePassword(); // descriptive name
+    bool validateFields(); // descriptive name
+    bool isEmailValid(const char* email); // true with both '@' and '.'
+    bool isInRange(signed char value, signed char min, signed char max); // descriptive name
+    void backupAccount(); // keeps the account's details to see later whether they changed
     void func_001BA218();
     void func_001BA280(); // submits the changes, if there are any
-    void func_001BA358(); // marks the account's changed details
+    void checkAccountChanges(); // marks the account's changed details
 
     /* 0x6D0 */ tUnknownNetAccount* mpAccount;
     /* 0x6D4 */ cBXString Unknown6D4;
@@ -105,30 +105,30 @@ public:
     virtual void onUpdate();
     virtual void onWidgetCreate(cUIThing* widget);
     virtual void onWidgetEvent(cUIThing* widget, unsigned int event);
-    virtual int func_001A8E40(int event, void* data);
-    virtual void func_001DE868(cUIState* popup);
+    virtual int onNetEvent(int event, void* data); // descriptive name
+    virtual void setupHelp(cUIState* popup); // descriptive name
     virtual void onPopupEvent(cUIState* popup, unsigned int event);
 
     // Unnamed (see docs/unnamed_symbols.md).
-    void func_001BA9F8(int unknown);
+    void submitAccount(int unknown); // descriptive name
     void func_001BB098(cUIState* popup, unsigned int event);
     void func_001BB0E8(cUIState* popup, unsigned int event);
-    void func_001BB2D0();
-    void func_001BAC90(void* data); // the lobby's replies
-    void func_001BB340();
-    void func_001BB3B0();
-    void func_001BB440();
-    void func_001BB4B0();
-    bool func_001BB968(int year);
-    int func_001BB9B0(int month, int year);
-    bool func_001BBAA8();
-    void func_001BB5D0(cUIListBox* list, int month); // fills the month list
-    void func_001BB840(cUIListBox* list, int month, int year, int day); // fills the day list
-    int func_001BBAC8(int age);
-    int func_001BBC40(); // 1 once the legal terms are accepted; else a popup and 0
-    bool func_001BBA18(const char* email); // true with both '@' and '.'
-    void func_001BB520(cUIListBox* list, int gender); // fills the gender list
-    void func_001BB798(cUIListBox* list, int year); // fills the year list
+    void updateMonth(); // descriptive name
+    void onSubmitError(void* data); // the lobby's replies
+    void updateDay(); // descriptive name
+    void updateYear(); // descriptive name
+    void updateGender(); // descriptive name
+    void updateLegalList(); // descriptive name
+    bool isLeapYear(int year); // descriptive name
+    int getDaysInMonth(int month, int year); // descriptive name
+    bool validateFields(); // descriptive name
+    void initMonthList(cUIListBox* list, int month); // fills the month list
+    void initDayList(cUIListBox* list, int month, int year, int day); // fills the day list
+    int checkAge(int age); // descriptive name
+    int checkLegalAccepted(); // 1 once the legal terms are accepted; else a popup and 0
+    bool isEmailValid(const char* email); // true with both '@' and '.'
+    void initGenderList(cUIListBox* list, int gender); // fills the gender list
+    void initYearList(cUIListBox* list, int year); // fills the year list
     void func_001BADE8(cUIState* popup, unsigned int event);
     void func_001BAED8(cUIState* popup, unsigned int event);
     void func_001BB158(cUIState* popup, unsigned int event);
@@ -150,14 +150,14 @@ public:
     virtual void onUpdate();
     virtual void onWidgetCreate(cUIThing* widget);
     virtual void onWidgetEvent(cUIThing* widget, unsigned int event);
-    virtual int func_001A8E40(int event, void* data);
-    virtual void func_001DE868(cUIState* popup);
+    virtual int onNetEvent(int event, void* data); // descriptive name
+    virtual void setupHelp(cUIState* popup); // descriptive name
     virtual void onPopupEvent(cUIState* popup, unsigned int event);
 
     // Unnamed (see docs/unnamed_symbols.md).
-    void func_001BC290();
-    void func_001BC300(const char* persona); // picks the persona name
-    void func_001BC400();
+    void showSubmitting(); // descriptive name
+    void submitPersona(const char* persona); // picks the persona name
+    void fillNameChoices(); // descriptive name
     void func_001BC728(cUIState* popup, unsigned int event);
     void func_001BC818(cUIState* popup, unsigned int event);
     void func_001BC990(cUIState* popup, unsigned int event);
@@ -187,10 +187,10 @@ public:
     virtual void onWidgetCreate(cUIThing* widget);
     virtual void onWidgetEvent(cUIThing* widget, unsigned int event);
     virtual int onWidgetPair(cUIPair* pair, unsigned int event);
-    virtual void func_001DE868(cUIState* popup);
-    virtual int func_001A8E40(int event, void* data);
+    virtual void setupHelp(cUIState* popup); // descriptive name
+    virtual int onNetEvent(int event, void* data); // descriptive name
 
-    bool func_001BEC78(); // false, with a popup, while the room has no name (unnamed)
+    bool validateRoomName(); // false, with a popup, while the room has no name (unnamed)
     const char* getRoomName() { return Unknown6DC; }    // descriptive name
     const char* getChannelName() { return Unknown6E0; } // descriptive name
     const char* getPassword() { return Unknown6E4; }    // descriptive name
@@ -212,8 +212,8 @@ public:
     virtual void onCreateScreen();
     virtual void onUpdate();
     virtual bool onGainTransition(bool first);
-    virtual int func_001A8E40(int event, void* data);
-    virtual void func_001DE868(cUIState* popup);
+    virtual int onNetEvent(int event, void* data); // descriptive name
+    virtual void setupHelp(cUIState* popup); // descriptive name
     virtual void onPopupEvent(cUIState* popup, unsigned int event);
     virtual int onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int item);
     virtual void onWidgetEvent(cUIThing* widget, unsigned int event);
@@ -222,22 +222,22 @@ public:
     virtual void updateSkip();
 
     // Unnamed (see docs/unnamed_symbols.md).
-    void func_001BD428(); // joins the room with the password typed in the keyboard popup
-    void func_001BD460(int room, const char* password); // joins the room at index
-    void func_001BD540(const char* room, const char* password); // joins a room, keeping the name as given
-    void func_001BD610(const char* name, const char* unknown, const char* password); // creates a room
-    void func_001BD848(int event, void* data);
+    void onKeyboardDone(); // joins the room with the password typed in the keyboard popup
+    void joinRoom(int room, const char* password); // joins the room at index
+    void joinRoom(const char* room, const char* password); // joins a room, keeping the name as given
+    void createRoom(const char* name, const char* unknown, const char* password); // creates a room
+    void onRoomReply(int event, void* data); // descriptive name
     void func_001BD8C8(void* data);
     void func_001BDA88(void* data);
     void func_001BDCF8(cUIState* popup, unsigned int event); // the create-room popup's events
     void func_001BDD60(cUIState* popup, unsigned int event); // the room password popup's events
-    void func_001BDF60(cUIThing* pair); // shows the arrow of the given channel's pair
-    void func_001BDFD8(); // hides every arrow
-    void func_001BE038(); // restores the channel lists' selections
-    void func_001BE0A8();
-    void func_001BE3A8(cUIThing* pair);
-    void func_001BE510(int room);
-    void func_001BE540(int room); // fills the player list
+    void showHighlight(cUIThing* pair); // shows the arrow of the given channel's pair
+    void hideHighlights(); // hides every arrow
+    void clampRoomSelection(); // restores the channel lists' selections
+    void fillRoomLists(); // descriptive name
+    void getSelectedRoom(cUIThing* pair); // descriptive name
+    void updateRoomInfo(int room); // descriptive name
+    void showRoomPlayers(int room); // fills the player list
     void func_001BE720(); // shows the player list's scroll arrows
 
     /* 0x6D0 */ cUIMenu* Unknown6D0; // "MenuPlayers"

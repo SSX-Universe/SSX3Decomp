@@ -23,17 +23,17 @@ public:
     virtual void onCreateScreen();
     virtual bool onInputBegin(cUIInput* input);
     // Unnamed; see docs/unnamed_symbols.md. onCreateScreen calls them after clearing the statistics.
-    void func_001F6F30();
-    void func_001F5A38();
+    void initTotalEventMedal();
+    void setupLayout();
     // Focuses the list for a statistics page (0 highlights, 1 races, 2 freestyle, 3 rider's best) and fills it.
     void setupMenuFocus(int statsState);
     void setupHighlightsList();
     void setupRidersBest();
     // Unnamed list setups for pages 1 and 2; see docs/unnamed_symbols.md.
-    void func_001F60E0();
-    void func_001F6490();
-    void func_001F6840(const char* name, const char* text); // sets a text widget (unnamed)
-    int func_001F6EE0(unsigned int bits, int n, int count); // index of the nth set bit (unnamed)
+    void setupRacePlatinumMedalsList();
+    void setupFSPlatinumMedalsList();
+    void setTextSafe(const char* name, const char* text); // sets a text widget (unnamed)
+    int getOwnedMedalByith(unsigned int bits, int n, int count); // index of the nth set bit (unnamed)
 
     /* 0x48 */ int mStatsState;
     /* 0x4C */ int mTopHighlightNumber;

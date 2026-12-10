@@ -15,7 +15,7 @@ INCLUDE_ASM("_Unknown/func_001E14C0", func_001E14C0__Fi);
 void func_001E14C0(int type)
 {
     for (int i = 0; i < 61; i++) {
-        if (!func_001E3A30(i)) {
+        if (!getMessageFlag(i)) {
             int categoryType = kCareerMessageCategories[i].Type;
             if (categoryType == type || categoryType == 5) {
                 func_001E1548(i);

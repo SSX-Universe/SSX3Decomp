@@ -88,9 +88,9 @@ int cBEEconInterface::addMoney(int profile, int character, int amount)
 }
 #endif
 
-INCLUDE_ASM("be/beintecon", func_00150AE0__16cBEEconInterfaceii);
+INCLUDE_ASM("be/beintecon", addMoney__16cBEEconInterfaceii);
 #ifdef SKIP_ASM
-int cBEEconInterface::func_00150AE0(int rider, int amount)
+int cBEEconInterface::addMoney(int rider, int amount)
 {
     int profile = cBELibrary::getProfileIndex(rider);
     int character = cBELibrary::getCharacterID(rider);
@@ -238,13 +238,13 @@ int cBEEconInterface::getCashReward(int medal, int location, int gameEvent)
         switch (medal) {
         case 0:
         case 1:
-            cash = newRace->func_00145630(gameEvent, 2);
+            cash = newRace->getPeakRewardAmount(gameEvent, 2);
             break;
         case 2:
-            cash = newRace->func_00145630(gameEvent, 1);
+            cash = newRace->getPeakRewardAmount(gameEvent, 1);
             break;
         case 3:
-            cash = newRace->func_00145630(gameEvent, 0);
+            cash = newRace->getPeakRewardAmount(gameEvent, 0);
             break;
         }
     } else {
@@ -304,11 +304,11 @@ int cBEEconInterface::getMissionCash(int level) const
 }
 #endif
 
-INCLUDE_ASM("be/beintecon", func_001511E8__16cBEEconInterfacei13eBECharactersUi);
+INCLUDE_ASM("be/beintecon", getCostForNextIncrement__16cBEEconInterfacei13eBECharactersUi);
 #ifdef SKIP_ASM
 // The price of the character's next level of the attribute: kAttributeCostTable[(level + 1) / 5] (devvy:
 // getCostForNextIncrement).
-int cBEEconInterface::func_001511E8(int profile, eBECharacters character, unsigned int attribute)
+int cBEEconInterface::getCostForNextIncrement(int profile, eBECharacters character, unsigned int attribute)
 {
     signed char* level;
     if (profile >= 2) {

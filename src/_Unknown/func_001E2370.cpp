@@ -19,16 +19,16 @@ void func_001E2370(int peak)
     }
     switch (peak) {
     case 0:
-        func_001E3A78(0x1C, true);
-        func_001E3A78(0x1D, true);
+        setMessageFlag(0x1C, true);
+        setMessageFlag(0x1D, true);
         break;
     case 1:
-        func_001E3A78(0x1E, true);
-        func_001E3A78(0x1F, true);
+        setMessageFlag(0x1E, true);
+        setMessageFlag(0x1F, true);
         break;
     case 2:
-        func_001E3A78(0x20, true);
-        func_001E3A78(0x21, true);
+        setMessageFlag(0x20, true);
+        setMessageFlag(0x21, true);
         break;
     }
 }

@@ -22,8 +22,8 @@ public:
     virtual void onPopupEvent(cUIState* popup, unsigned int event);
     virtual void onWidgetCreate(cUIThing* widget);
     virtual void onWidgetEvent(cUIThing* widget, unsigned int event);
-    virtual void func_001DE868(cUIState* popup);
-    virtual int func_001A8E40(int event, void* data);
+    virtual void setupHelp(cUIState* popup); // descriptive name
+    virtual int onNetEvent(int event, void* data); // descriptive name
 
     // Popup handlers (unnamed): 0x82D and 0x846.
     void func_001C0138(cUIState* popup, unsigned int event);
@@ -45,10 +45,10 @@ public:
     virtual void onWidgetCreate(cUIThing* widget);
     virtual void onWidgetEvent(cUIThing* widget, unsigned int event);
     virtual int onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int item);
-    virtual void func_001DE868(cUIState* popup);
-    virtual int func_001A8E40(int event, void* data);
+    virtual void setupHelp(cUIState* popup); // descriptive name
+    virtual int onNetEvent(int event, void* data); // descriptive name
 
-    void func_001C0540(); // loads the agreement text (unnamed)
+    void fillAgreementText(); // loads the agreement text (unnamed)
 
     /* 0x6D0 */ unsigned int* Unknown6D0; // the agreement's string IDs (new[]), freed by the destructor
     /* 0x6D4 */ unsigned int Unknown6D4; // how many
@@ -69,12 +69,12 @@ public:
     virtual void onWidgetEvent(cUIThing* widget, unsigned int event);
     virtual int onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int item);
     virtual int onWidgetPair(cUIPair* pair, unsigned int event);
-    virtual void func_001DE868(cUIState* popup);
-    virtual int func_001A8E40(int event, void* data);
+    virtual void setupHelp(cUIState* popup); // descriptive name
+    virtual int onNetEvent(int event, void* data); // descriptive name
 
     void func_001C1B88(cUIState* popup, unsigned int event); // handles popup 0x82F (unnamed)
-    void func_001C13E0(bool visible); // shows or hides the options text and its button icon (unnamed)
-    void func_001C17F8(bool isStatic); // sets the static flag of the 15 widgets (unnamed)
+    void showOptions(bool visible); // shows or hides the options text and its button icon (unnamed)
+    void lockOptions(bool isStatic); // sets the static flag of the 15 widgets (unnamed)
 
     /* 0x6D0 */ void* Unknown6D0[5]; // the entry data picked in each of the five list boxes, handed to the lobby manager
     /* 0x6E4 */ cUIThing* Unknown6E4; // hidden when popup 0x82F closes
@@ -96,7 +96,7 @@ public:
     virtual void onUpdate();
     virtual void onWidgetCreate(cUIThing* widget);
     virtual void onWidgetEvent(cUIThing* widget, unsigned int event);
-    virtual void func_001DE868(cUIState* popup);
+    virtual void setupHelp(cUIState* popup); // descriptive name
 };
 
 // The quick messages screen ("cFEStateNetQuickMessages", 0x6FC bytes; not in the July 17 prototype). Retail vtable
@@ -112,15 +112,15 @@ public:
     virtual void onPopupEvent(cUIState* popup, unsigned int event);
     virtual void onWidgetCreate(cUIThing* widget);
     virtual void onWidgetEvent(cUIThing* widget, unsigned int event);
-    virtual void func_001DE868(cUIState* popup);
+    virtual void setupHelp(cUIState* popup); // descriptive name
 
-    void func_001C2418(); // unnamed; calls func_001C2468 for the ten messages
+    void fillMessages(); // unnamed; calls fillMessage for the ten messages
     // Popup handlers (unnamed): 0x83A and 0x83B.
     void func_001C2C50(cUIState* popup, unsigned int event);
     void func_001C2BA8(cUIState* popup, unsigned int event);
-    void func_001C2468(int index); // unnamed; shows the index+1 label and the message text
-    void func_001C2A18(); // unnamed; stores the text the keyboard popup returned for message Unknown69C->miMiscData
-    void func_001C2578(cUIText* text, const char* string); // unnamed
+    void fillMessage(int index); // unnamed; shows the index+1 label and the message text
+    void onKeyboardDone(); // unnamed; stores the text the keyboard popup returned for message Unknown69C->miMiscData
+    void setClippedText(cUIText* text, const char* string); // unnamed
     int func_001DF778() { return Unknown6D0; }              // unnamed
 
     /* 0x6D0 */ int Unknown6D0;
@@ -152,23 +152,23 @@ public:
     virtual void onWidgetCreate(cUIThing* widget);
     virtual void onWidgetEvent(cUIThing* widget, unsigned int event);
     virtual int onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int item);
-    virtual void func_001DE868(cUIState* popup);
-    virtual int func_001A8E40(int event, void* data);
+    virtual void setupHelp(cUIState* popup); // descriptive name
+    virtual int onNetEvent(int event, void* data); // descriptive name
     virtual void updateSkip();
 
     void func_001C3310(); // unnamed; onWidgetMenu calls it on event 4
-    void func_001C3EE8(int mode); // switches the results screen to a mode: 0 overall, 1 race, 2 freestyle (unnamed)
-    void func_001C4B78(int unknown); // unnamed
-    void func_001C3D68(int index, int count); // places the slider along its box for entry index of count (unnamed)
-    void func_001C4538(bool visible); // shows or hides the event and course widgets (unnamed)
-    void func_001C47A8(); // refills the event list for the mode in Unknown6E0 (unnamed)
-    void func_001C49C8(); // refills the course list for the selected event (unnamed)
+    void setMode(int mode); // switches the results screen to a mode: 0 overall, 1 race, 2 freestyle (unnamed)
+    void requestStats(int unknown); // unnamed
+    void setSlider(int index, int count); // places the slider along its box for entry index of count (unnamed)
+    void showEventMenu(bool visible); // shows or hides the event and course widgets (unnamed)
+    void fillEventList(); // refills the event list for the mode in Unknown6E0 (unnamed)
+    void fillCourseList(); // refills the course list for the selected event (unnamed)
     void func_001C4D28(); // scrolls down (unnamed)
     // Writes a time given in frames as "mm:ss.xx", or "hh:mm:ss.xx" from an hour up (unnamed).
-    void func_001C4F58(char* buffer, int frames);
+    void formatTime(char* buffer, int frames); // descriptive name
     void func_001C4E40(); // scrolls up (unnamed)
 
-    /* 0x6D0 */ cUIMenu* Unknown6D0[4]; // [3] is the menu func_001A8E40 resets
+    /* 0x6D0 */ cUIMenu* Unknown6D0[4]; // [3] is the menu onNetEvent resets
     /* 0x6E0 */ int Unknown6E0;
     /* 0x6E4 */ unsigned int Unknown6E4; // below 3, up and down scroll the scores
     /* 0x6E8 */ int Unknown6E8; // the menu item onWidgetMenu was given
@@ -188,8 +188,8 @@ public:
     virtual void onWidgetCreate(cUIThing* widget);
     virtual void onWidgetEvent(cUIThing* widget, unsigned int event);
     virtual int onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int item);
-    virtual void func_001DE868(cUIState* popup);
-    virtual int func_001A8E40(int event, void* data);
+    virtual void setupHelp(cUIState* popup); // descriptive name
+    virtual int onNetEvent(int event, void* data); // descriptive name
     virtual void updateSkip();
 };
 

@@ -48,7 +48,7 @@ Add new entries at the bottom of the table, and put details in a section below i
 | object/flexbridgenode | `applyForce__15cFlexBridgeNodeRC14tIntersectInfoRC8t4Vector` | 95.87% | equivalent | Same instructions and frame; retail computes the node address twice (two `mult` by 0x50, the F one in a3 and the T one in a1) and hoists both, with the 0x50 constant, above the invMult/scale, where ours computes it once. Tried (10): nodes[index] twice through a Nodes local (two mults, but late: 92%), Mesh.Nodes[index] twice, node reference or pointer, separate F/T references or pointers, a ForceScale local, a torque local |
 | object/flexbridgenode | `setupGrid__15cFlexBridgeNode` | 99.74% | equivalent | Same code and frame; only the stack slots of four spilled values are rotated (retail: &BoundBox 0xF0, &colours 0xF4, numFaces-1 0xF8, &oldBox 0xFC; ours puts &BoundBox last). Tried (12): a BoundBox pointer taken early, oldBox declared first or assigned later, a lastFace local, the local arrays in other orders or declared later, the pad inline or BoundBox.expand, the node from the instance local, numVerts/numFaces/graphicsMan in other orders, the grid pointers declared apart |
 | fe/festatecharequip | `onWidgetMenu__17cFEStateCharEquipP7cUIMenuUiUi` | 97.65% | equivalent | Register choice only in event 6: retail keeps the selected index in a0 and the item in a1, ours the other way round. Tried: no item local, the item declared first, a menu local, a function-scope index, a default label before the case |
-| fe/festatecharequip | `func_0019B180__17cFEStateCharEquipi` | 98.98% | equivalent | Callee-saved register names only: retail has the profile in s3 and the mItems address in s4 (ours s4/s3), and the store-mode loop counter and mItems base in s5/s6 (ours s6/s5). Matching loop shape: both loops as index for loops, the store-mode add guarded by `!(flags & 0x20) ? (entry->Unknown2 & 2) : func_0019AFD0(...)`. Tried: MEM_fill(&mItems), split declarations of profile and count, no equipping local, loop 1 as one || condition (fixes the registers but hoists the -1 compare constant into s8: 95.19%), loop 1 as a ternary, nested ifs or goto; earlier: pointer and countdown loops in eight forms |
+| fe/festatecharequip | `func_0019B180__17cFEStateCharEquipi` | 98.98% | equivalent | Callee-saved register names only: retail has the profile in s3 and the mItems address in s4 (ours s4/s3), and the store-mode loop counter and mItems base in s5/s6 (ours s6/s5). Matching loop shape: both loops as index for loops, the store-mode add guarded by `!(flags & 0x20) ? (entry->Unknown2 & 2) : hasOwnedItems(...)`. Tried: MEM_fill(&mItems), split declarations of profile and count, no equipping local, loop 1 as one || condition (fixes the registers but hoists the -1 compare constant into s8: 95.19%), loop 1 as a ternary, nested ifs or goto; earlier: pointer and countdown loops in eight forms |
 | fe/festatecharequip | `__17cFEStateCharEquipP9cUIEnginecbT3` | 97.57% | equivalent | 2026-12-11 (h1): 97.57% (was 85.79%) with the texture lookups through cUIEngine::getElement (retail keeps the engine in s0 and adds 0x58 after the hash call), mStoreNum assigned in each switch case (a store local lets GCC merge the equal cases; retail keeps all five bodies), and mCharPos.w set before mBoardPos.w. Left: the zero stores to mNumItems/Unknown960/mLoaded and the run of -1 stores are scheduled in another order. Tried for those: mPreviewTexture = -1 at each position of the run, mNumItems and Unknown960 swapped, a store local initialised to 1 or without default (93.8%). Earlier: mpEngine/getEngine(), an engine local, a hash local, a file-static lookup helper, store-run reorderings, the vector stores in three orders, a path local before the file-manager call |
 | bx/math3d | `fATan__Q22EA4Mathf` | 96.84% | equivalent | Only the x < -1 branch differs, in scheduling: retail loads the first coefficient in the bc1f delay slot, the compiled code the last one. Tried: inline Horner forms, coefficient locals per branch and at the top, all 24 declaration orders, six forms of that return |
 | bx/math3d | `fASin__Q22EA4Mathf` | 96.31% | equivalent | The same delay-slot difference as fATan, in the x < -1/sqrt(2) branch: retail loads the first coefficient (D_004A3EE0) in the bc1f delay slot, ours the last. Tried: t first, an x*x local, no coefficient locals, a 1.0f local |
@@ -483,8 +483,8 @@ pointer (92.60%), two pointers (87.08%).
 
 
 ## fe/festatenetcreate: functions left in asm
-- Partials: `func_001B9558` (93.85%) and `func_001BA110` (chains of conditions; see their section below).
-- Partial: `func_001B9558` (a chain of conditions; see its section below). `func_001BA110` matches.
+- Partials: `func_001B9558` (93.85%) and `validateFields` (chains of conditions; see their section below).
+- Partial: `func_001B9558` (a chain of conditions; see its section below). `validateFields` matches.
 - Left in asm: `onWidgetPair__17cFEStateLobbyMenuP7cUIPairUi`. When the pair is found, retail loads that channel list's
   entry count and never uses it; the load disappears from every form tried here.
 - `func_001B8860` and `func_001B8890` are methods of the popup with vtable 0x004687D0 (fe/festatenetconfig.h).
@@ -555,7 +555,7 @@ identical. Likely fixed once the unit's rodata strings are split out as named sy
 ## movz/movn of a constant 1 (lead; the cFEStateCreateStep1 pair is still open)
 
 A `long` (64-bit) result gives retail's `addiu v1,1; movz v1,zero,v0`: it solved `BuddyMan::func_00261460` and
-`cFEUseExistingAccount::func_001AC408`. `cFEStateCreateStep1::func_001B9558` is still 93.85% with long locals.
+`cFEUseExistingAccount::validateFields`. `cFEStateCreateStep1::func_001B9558` is still 93.85% with long locals.
 
 ## render/ps2graphicsman: `func_00384FD0__12cLineBuilderRC18tUnknownLineVertexRC8t4Vector` (81.6%)
 
@@ -630,7 +630,7 @@ test only) a volatile read.
 
 ## fe/festatenetchallenge: `onWidgetCreate__22cFEStateChallengePopupP8cUIThing` (97.83%)
 
-The same last-call pattern as func_001AF098 above: before `setCurrentEntryByIndex(D_004A4E8C)` in the
+The same last-call pattern as setRankedSettings above: before `setCurrentEntryByIndex(D_004A4E8C)` in the
 ListBoxCPURiders branch retail loads the count (`lbu a1`) before the list argument and puts `daddu a0` in the delay
 slot; ours the reverse. Tried the call through `this->Unknown6E0`, an assignment expression, int and unsigned char
 locals, a cast, the store after the call and the widget cast in place of the local. Possibly D_004A4E8C is really an
@@ -820,25 +820,25 @@ intersect/worldsphtree and object/movenode, so it stays volatile. Statement orde
 
 - **Best:** 98.16% (`scripts/check_func.py fe/festatenetmainmenu <name>`).
 - **Differs:** only in a delay slot: retail loads the popup pointer for the strcpy source into the bnel's delay slot,
-  ours loads it inside the else block. (func_001C3D68, listed here before, matches since 2026-12-10: early returns,
+  ours loads it inside the else block. (setSlider, listed here before, matches since 2026-12-10: early returns,
   the row as a float before the divisor is picked, and the step in its own local, as in DevvyDont.)
 - **Tried:** reloading Unknown69C for the source (kept), a separate source variable (87.8%), the text pointer taken
   before or inside the if (98.2% best).
 ## fe/festatenetcreate: func_001B9558__19cFEStateCreateStep1, func_001BA110__19cFEStateCreateStep1
 
-- **Best:** 93.85% (func_001B9558, 2026-12-09) and 76.15% (func_001BA110).
+- **Best:** 93.85% (func_001B9558, 2026-12-09) and 76.15% (validateFields).
 - 2026-12-09, func_001B9558 at 93.85% (was 59.6%): `bool yes = true; bool ok = false; if (len0) { if (len1) ok = yes; }
   bool ok2 = ok; if (ok2) { ok2 = false; if (len2) ok2 = yes; } bool ok3 = false; if (ok2) { if (len3) ok3 = yes; }
   return ok3;`. That gives the shared `li a2,1`, every `movn` and both result copies. The only difference left is that
   stage 2 branches with `beqzl` where retail has `beqz` with `v0 = 0` in its delay slot. Tried for that: `ok2 = false`
   with a separate copy of ok (90.6%), an else branch, a negated test, a ternary (89.8%), stage 3 in the stage 2 form
   (86.9%), declaring ok before yes (60.0%), and `!isEmpty()` or `!= 0` tests (no change).
-- **Best:** 59.6% (func_001B9558). func_001BA110 matches (2026-12-09).
-- 2026-12-09, func_001BA110 MATCH: `bool ok = a(); bool yes = true; bool r = false; if (ok) { if (b()) r = yes; }
+- **Best:** 59.6% (func_001B9558). validateFields matches (2026-12-09).
+- 2026-12-09, validateFields MATCH: `bool ok = a(); bool yes = true; bool r = false; if (ok) { if (b()) r = yes; }
   bool t = r; r = false; if (t) { if (c()) r = yes; } return r;`. Retail keeps one result variable, loads the 1 once
   for every `movn`, and tests a copy of the result at each stage. The same form gives func_001B9558 82.9%.
 - **Differs:** both are `&&` chains of bool tests (four account strings non-empty; three member checks); retail
-  keeps a 0/1 result per step built with `movn` and branches on it, ours branches directly. func_001AC408
+  keeps a 0/1 result per step built with `movn` and branches on it, ours branches directly. validateFields
   (cFEUseExistingAccount, 90%) has the same shape. The callees return bool and match, so their types were not changed.
 - **Tried:** plain `&&` and stepwise `ok = ...; if (ok) ok = ...` for the chains; `bool ok = a && b; return ok && c;`
   (and `ok = ok && c`), an int `ok`, `?:` forms, `if (a && b) ok = true;` with separate result bools, a local inline
@@ -1029,7 +1029,7 @@ Same behaviour; only the illegal-bolt loop differs. Retail computes the profile 
 (`index >= 0 ? &Unknown290[index] : 0`) in v0 with a `b` over the null arm, and fills the two `continue` branches
 with branch-likely `s3--` from the loop bottom. Ours sets the first func_0030E9E0 call's a1/a2, and a3 = 0, before
 the test, so the null arm has no branch and the delay slots fill differently (8 bytes shorter). The same expression
-matches in func_0011BBE8. Tried: if/else for the pointer, the pointer inline in the condition, a bool local, the
+matches in getEquippedBolts. Tried: if/else for the pointer, the pointer inline in the condition, a bool local, the
 `continue` form, and a count-down loop (92.50%).
 2026-12-06: `career->findSlot(bolt->BoltID)` (as a local or in the condition) gives the same code. Retail keeps the
 index and the slot pointer in one register (v0), which stops the post-reload jump pass from hoisting the null
@@ -1328,8 +1328,8 @@ in lib/spch, but only when it reaches MATCH. Functions that already match withou
 | inline/setupman_268658 | `clone__C21tUnknownSetupRowEvent` | 94.9% | equivalent | Same allocation, loads and stores; the two copied fields are loaded into a1/a2 the other way round from retail. Tried: the constructor with the fields in order, the implicit copy constructor (worse, 72%). |
 | inline/setupman_268658 | `clone__C25tUnknownSetupSettingEvent` | 95.1% | equivalent | As the row event clone: the three copied fields land in other argument registers. Same tries. |
 | _Unknown/tUnknownSetupReadyEvent | `_$_23tUnknownSetupReadyEvent`, `_$_25tUnknownSetupUnreadyEvent` | partial | equivalent | 2026-12-11: written as the implicit destructors (no declaration in setupman.h; #pragma implementation in the unit). Same behaviour; | Retail just calls the out-of-line ~Event with the same arguments; our inline (or implicit) destructor expands ~Event (stores its vtable and deletes). Tried: explicit inline and implicit destructors. |
-| _Unknown/func_001E12F0 | `func_001E12F0__Fv` | 97.90% | equivalent | Same stores and the same first-item loop. 2026-12-09: one `int n` reassigned before each run of equal counts (`n = 6; D[1].Count = n; ...`) gives retail's reload of v1 per run (95.5%), and `D[0].FirstItem = 0` just before the loop puts that store last (97.9%). What still differs is the store order inside the runs: ours puts each run's last store first. Tried for that: a block-scoped variable per run (72.2%), chained assignments (72.1%), an unsigned variable, reversed and rotated store orders (97.8-98.1%), and Count[0] = 0 moved to the end (93.2%). Before: literal constants all went into separate registers at the top (72.06%). |
-| _Unknown/func_001E1AD0 | `func_001E1AD0__FP23tUnknownMessageCategoryi` | 90.20% | equivalent | Same allocation, loop, calls and pick. Only the category pointer and the write pointer swap saved registers (retail s3 and s2, ours s2 and s3), which also moves when the write pointer is set up. Tried: `Count + FirstItem` for the bound (took it from 90.03%), the allocation before count, count before the store, continue-style tests, i declared outside the loop. |
+| _Unknown/initMessageCategories | `func_001E12F0__Fv` | 97.90% | equivalent | Same stores and the same first-item loop. 2026-12-09: one `int n` reassigned before each run of equal counts (`n = 6; D[1].Count = n; ...`) gives retail's reload of v1 per run (95.5%), and `D[0].FirstItem = 0` just before the loop puts that store last (97.9%). What still differs is the store order inside the runs: ours puts each run's last store first. Tried for that: a block-scoped variable per run (72.2%), chained assignments (72.1%), an unsigned variable, reversed and rotated store orders (97.8-98.1%), and Count[0] = 0 moved to the end (93.2%). Before: literal constants all went into separate registers at the top (72.06%). |
+| _Unknown/pickRandomMessage | `func_001E1AD0__FP23tUnknownMessageCategoryi` | 90.20% | equivalent | Same allocation, loop, calls and pick. Only the category pointer and the write pointer swap saved registers (retail s3 and s2, ours s2 and s3), which also moves when the write pointer is set up. Tried: `Count + FirstItem` for the bound (took it from 90.03%), the allocation before count, count before the store, continue-style tests, i declared outside the loop. |
 | _Unknown/func_002204A0 | `func_002204A0__13cOVStateHUD1PPCQ213cOVStateHUD1P7tHUDDefb` | 99.67% | equivalent | The big radio box (no DevvyDont body; the PSP draws it inside onRender2D). Same size, calls, constants, frame and slots. Left: two addiu in the loop setup are swapped (retail sets the widths array base before &mpGenTexElem[20]), plus the trailing alignment nop. Tried: the widths array declared before or after the vertex array (88%), a texture pointer loop (99.40%), the texture fetched after the x1 sum (99.59%), forms of the (1 - frame)^2 factor. Its second .lit4 float (14.00235653, 0x49DDE8) sits in the luno/lunovar lit4 split, so that split starts 4 bytes too early. |
 | _Unknown/cOVStateHUD1P | `onUpdate__13cOVStateHUD1P` | 98.01% | equivalent | The 1P HUD per-frame update (no DevvyDont body; written from retail with the PSP members). Same size, calls, constants and frame. Left: register allocation in the big radio box setup (retail keeps the 0.0 start value in fs0, then height in fs1 and width in fs2; we get width fs1, height fs0, lineHeight fs2), which shifts the scheduling of that block. Tried: width/height/lineHeight declared in each order, at function scope, a named 0.0 local, zero.x/y before or after them, the music system kept or re-fetched. The heat check is written `(unsigned)(mode - 1) <= iHeatNum` (iHeatNum is 2 there): retail compares against the register holding 2, which a literal 2 does not give (sltiu 3). |
 | _Unknown/cOVStateHUD1P | `onRender2D__13cOVStateHUD1P` | 83.67% | partial | First written 2026-12-10 (rough port, to refine): from the retail logic with the PSP build's onRender2D for structure and names (no DevvyDont body). Every retail call is in place in retail order (19568 bytes against 19712). Left: register allocation and stack slot order through the HUD-fx switch, the uber gauge and the event-state blocks, and retail shares one func_0021D1A0 call between the PotentialPower and CurrentPower cases where ours has two. The place suffixes go through three externs (D_004A2280/88/90); retail may index a table at D_0046EB40. |

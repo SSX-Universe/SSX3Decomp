@@ -44,7 +44,7 @@ public:
     int getPlatinumGoal(eBELocationID location, eBEEventGoal goal) const;
     int getPeakTimeLimit(eBEGameEvent gameEvent, int difficulty) const;
     // The cash for a peak event's last split, times 100 (see docs/unnamed_symbols.md).
-    int func_00145630(int gameEvent, int difficulty);
+    int getPeakRewardAmount(int gameEvent, int difficulty);
     // The posted freestyle score of a heat (column 0/1/2 of the heat table), scaled by difficulty level and
     // jittered by +-5%, rounded down to a multiple of 20.
     int getSimThreshold(int heat, int column, int level);

@@ -539,10 +539,10 @@ bool cComputer::checkForBoardPress(bool& press)
 }
 #endif
 
-INCLUDE_ASM("ai/computer", func_0010BC98__9cComputer);
+INCLUDE_ASM("ai/computer", checkForRail__9cComputer);
 #ifdef SKIP_ASM
 // Whether a rail slide event lies on the path ahead.
-bool cComputer::func_0010BC98()
+bool cComputer::checkForRail()
 {
     tPathEventNode events[12];
     int count = getAIPath()->getEventsInRange(PrevPathParam, PathParam, events, 12);
@@ -912,9 +912,9 @@ void cComputer::updateRiderDifficulty()
 }
 #endif
 
-INCLUDE_ASM("ai/computer", initRiderStatLevel__9cComputer);
+INCLUDE_ASM("ai/computer", setAttributeLevels__9cComputer);
 #ifdef SKIP_ASM
-void cComputer::initRiderStatLevel()
+void cComputer::setAttributeLevels()
 {
     cBEStatInterface* stat = static_cast<cBEStatInterface*>(cBE::getBE()->getInterface(kInt_Stat));
     cBENewRaceInterface* race = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));

@@ -57,7 +57,7 @@ extern const tMapLocation kPeakFreerideLocations[3][8];
 tMapLocation getMapLocationInfo(int peak, int index, int event);
 
 // The localised name of peak event 6-11 (defined in fe/ovstatepreevent; see docs/unnamed_symbols.md).
-unsigned short* func_001FD190(int event);
+unsigned short* getPeakEventName(int event);
 
 // The overlay world map screen. Size 0x124 in the PSP build; only the members and methods used by
 // decompiled code are declared. PS2 bools are 4 bytes.

@@ -124,10 +124,10 @@ void cOVState_HEAT_PREEVENT::onCreateScreen()
         text = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32(name)));
         if (i < numRiders) {
             if (race->getGamePath() == 2 && i == human0) { // an eBEGamePath value
-                sprintf(buf, "%s (%s)", character->getShortNameByCharacter(chr, alt), player->func_00146F88(i));
+                sprintf(buf, "%s (%s)", character->getShortNameByCharacter(chr, alt), player->getUserName(i));
                 text->setAsciiString(buf);
             } else if (race->getGamePath() == 2 && i == human1) {
-                sprintf(buf, "%s (%s)", character->getShortNameByCharacter(chr, alt), player->func_00146F88(i));
+                sprintf(buf, "%s (%s)", character->getShortNameByCharacter(chr, alt), player->getUserName(i));
                 text->setAsciiString(buf);
             } else {
                 text->setAsciiString(character->getShortNameByCharacter(chr, alt));
@@ -474,7 +474,7 @@ void cUnknownOVState4726A0::onCreateScreen()
 
     text = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("name")));
     if (race->getGamePath() == 2) { // an eBEGamePath value
-        text->setAsciiString(player->func_00146F88(0));
+        text->setAsciiString(player->getUserName(0));
     } else {
         text->setAsciiString(character->getShortName(player->getHumanRider(false)));
     }
@@ -498,7 +498,7 @@ void cUnknownOVState4726A0::onCreateScreen()
     text->setUnicodeStringByID(GetHashValue32("kT_CMNStateMultiPlay"));
 
     if (race->getGamePath() == 2) { // an eBEGamePath value
-        strcpy(riderName, player->func_00146F88(1));
+        strcpy(riderName, player->getUserName(1));
     } else {
         strcpy(riderName, character->getShortName(player->getHumanRider(true)));
     }
@@ -692,10 +692,10 @@ INCLUDE_RODATA("fe/ovstatepreevent", D_0046FF18);
 
 INCLUDE_RODATA("fe/ovstatepreevent", D_0046FF28);
 
-INCLUDE_ASM("fe/ovstatepreevent", func_001FD190__Fi);
+INCLUDE_ASM("fe/ovstatepreevent", getPeakEventName__Fi);
 #ifdef SKIP_ASM
 // The localized name of a peak event (6-11; the enum isn't named yet). 0 for any other value.
-unsigned short* func_001FD190(int event)
+unsigned short* getPeakEventName(int event)
 {
     switch (event) {
     case 6:
@@ -808,7 +808,7 @@ bool cUnknownOVState4725C8::onGainTransition(bool gained)
         case kGAMEEVENT_POINTS_PEAK1:
         case kGAMEEVENT_POINTS_PEAK2:
         case kGAMEEVENT_POINTS_PEAK3:
-            thing->setUnicodeString(func_001FD190(event));
+            thing->setUnicodeString(getPeakEventName(event));
             break;
         }
         cUIText* objective1 = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("obj1")));

@@ -436,9 +436,9 @@ int cBENewRaceInterface::getPeakTimeLimit(eBEGameEvent gameEvent, int difficulty
 }
 #endif
 
-INCLUDE_ASM("be/beintnewrace", func_00145630__19cBENewRaceInterfaceii);
+INCLUDE_ASM("be/beintnewrace", getPeakRewardAmount__19cBENewRaceInterfaceii);
 #ifdef SKIP_ASM
-int cBENewRaceInterface::func_00145630(int gameEvent, int difficulty)
+int cBENewRaceInterface::getPeakRewardAmount(int gameEvent, int difficulty)
 {
     difficulty += (gameEvent - 6) * 3;
     return cBELibrary::peakDB[difficulty].prize * 100;

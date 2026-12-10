@@ -994,9 +994,9 @@ INCLUDE_RODATA("fe/festatecharsetup", D_0045D900);
 
 INCLUDE_RODATA("fe/festatecharsetup", D_0045D910);
 
-INCLUDE_ASM("fe/festatecharsetup", func_00183D08__FP8cUIThingPC15cTextureElementf);
+INCLUDE_ASM("fe/festatecharsetup", setSizeToTexture__FP8cUIThingPC15cTextureElementf);
 #ifdef SKIP_ASM
-void func_00183D08(cUIThing* thing, const cTextureElement* element, float scale)
+void setSizeToTexture(cUIThing* thing, const cTextureElement* element, float scale)
 {
     if (element) {
         t3Vector size;
@@ -1011,17 +1011,17 @@ void func_00183D08(cUIThing* thing, const cTextureElement* element, float scale)
 }
 #endif
 
-INCLUDE_ASM("fe/festatecharsetup", func_00183DE0__17cFEStateUberTrick);
+INCLUDE_ASM("fe/festatecharsetup", sizeButtonIcons__17cFEStateUberTrick);
 #ifdef SKIP_ASM
 // Sizes a button instruction icon to its texture. Retail reloads the 0.8 for each button, as an inline does.
 static inline void setInstButton(cUIIcon* button, const cTextureElement* element)
 {
-    func_00183D08(button, element, 0.8f);
+    setSizeToTexture(button, element, 0.8f);
     button->setElement(element);
 }
 
 // Fills the trick list with the selected grab's uber variants and lays out the button instructions.
-void cFEStateUberTrick::func_00183DE0()
+void cFEStateUberTrick::sizeButtonIcons()
 {
     cUIText* trickTexts[9];
     cUIIcon* checkIcons[9];
@@ -1172,10 +1172,10 @@ void cFEStateUberTrick::func_00183DE0()
 }
 #endif
 
-INCLUDE_ASM("fe/festatecharsetup", func_00184520__17cFEStateUberTrick);
+INCLUDE_ASM("fe/festatecharsetup", updateTrickMenu__17cFEStateUberTrick);
 #ifdef SKIP_ASM
 // Shows the selected uber trick's cost and the rider's money.
-void cFEStateUberTrick::func_00184520()
+void cFEStateUberTrick::updateTrickMenu()
 {
     char grab = mpMainMenu->getSelected()->getMiscData();
     char trick = mpTrickMenu->getSelected()->getMiscData();
@@ -1226,9 +1226,9 @@ void cFEStateUberTrick::costVisible(bool visible)
 }
 #endif
 
-INCLUDE_ASM("fe/festatecharsetup", func_00184780__17cFEStateUberTrickb);
+INCLUDE_ASM("fe/festatecharsetup", previewVisible__17cFEStateUberTrickb);
 #ifdef SKIP_ASM
-void cFEStateUberTrick::func_00184780(bool visible)
+void cFEStateUberTrick::previewVisible(bool visible)
 {
     cUIScreen* screen = static_cast<cUIScreen*>(mScreens.first());
     cUIThing* thing;
@@ -1308,7 +1308,7 @@ void cFEStateUberTrick::onCreateScreen()
     mpDollarElem = getEngine()->getElement(GetHashValue32("yell_dollar sign"));
     cAudioInterface::bxAudio()->func_0028F140(5);
     costVisible(false);
-    func_00184780(false);
+    previewVisible(false);
 }
 #endif
 
@@ -1328,7 +1328,7 @@ INCLUDE_ASM("fe/festatecharsetup", onGainTransition__17cFEStateUberTrickb);
 bool cFEStateUberTrick::onGainTransition(bool first)
 {
     if (first) {
-        func_00183DE0();
+        sizeButtonIcons();
     }
     return false;
 }
@@ -1408,9 +1408,9 @@ void cFEStateUberTrick::onPopupEvent(cUIState* popup, unsigned int event)
             if (help) {
                 help->setUnicodeStringByID(GetHashValue32("kT_66HELPCustomUber"));
             }
-            func_00184520();
+            updateTrickMenu();
         }
-        func_00183DE0();
+        sizeButtonIcons();
         break;
     }
 }
@@ -1483,7 +1483,7 @@ void cFEStateUberTrick::onWidgetEvent(cUIThing* widget, unsigned int event)
             mpTrickMenu->setFocus(true);
             func_00183C08();
             costVisible(true);
-            func_00184780(true);
+            previewVisible(true);
         } else if (widget->mpParent == mpTrickMenu) {
             cUIThing* grabItem = mpMainMenu->getSelected();
             cUIThing* trickItem = mpTrickMenu->getSelected();
@@ -1497,7 +1497,7 @@ void cFEStateUberTrick::onWidgetEvent(cUIThing* widget, unsigned int event)
             if (bagt->func_00150048(mUserNum, grab, trick) && !bagt->func_0014FFB8(mUserNum, grab, trick)) {
                 bagt->func_0014FD80(mUserNum, grab, trick);
                 bagt->submit();
-                func_00183DE0();
+                sizeButtonIcons();
             } else if (!race->newRace.cGamePath) {
                 if (bagt->func_0014FFB8(mUserNum, grab, trick)) {
                     cBENewPlayerInterface* players =
@@ -1548,7 +1548,7 @@ void cFEStateUberTrick::onWidgetEvent(cUIThing* widget, unsigned int event)
             mpTrickMenu->setSelectedByIndex(0xFF);
             func_00183B08();
             costVisible(false);
-            func_00184780(false);
+            previewVisible(false);
         } else {
             cUIState* previous = getEngine()->getCustomInterface()->getPrevState(this, 0);
             if (previous) {
@@ -1579,7 +1579,7 @@ void cFEStateUberTrick::onWidgetEvent(cUIThing* widget, unsigned int event)
         if (widget->mpParent == mpMainMenu) {
             if (mpTrickMenu && widget->getMiscData() != -1) {
                 trickVisible(true);
-                func_00183DE0();
+                sizeButtonIcons();
                 cUIText* help = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("helptext_choose")));
                 if (help) {
                     help->setUnicodeStringByID(GetHashValue32("kT_66HELPChooseCat"));
@@ -1623,7 +1623,7 @@ void cFEStateUberTrick::onWidgetEvent(cUIThing* widget, unsigned int event)
             } else {
                 help->setUnicodeStringByID(GetHashValue32("kT_FEHELPTrickBuyCTM"));
             }
-            func_00184520();
+            updateTrickMenu();
         }
         break;
     }

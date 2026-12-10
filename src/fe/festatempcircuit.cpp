@@ -56,7 +56,7 @@ void cFEStateMPCircuit::onGainFocus(cUIState* state)
             mpScreen->playFrame(frame, cUIThread::kTHREAD_NORMAL);
         }
     }
-    func_001A34A8();
+    updateWidget();
     cUIState::onGainFocus(state);
 }
 #endif
@@ -90,7 +90,7 @@ void cFEStateMPCircuit::onWidgetEvent(cUIThing* widget, unsigned int event)
         if (frame != 0xFFFF) {
             mpScreen->playFrame(frame, cUIThread::kTHREAD_NORMAL);
         }
-        func_001A34A8();
+        updateWidget();
         break;
     }
     }
@@ -102,9 +102,9 @@ INCLUDE_ASM("fe/festatempcircuit", func_001A34A0__17cFEStateMPCircuitP8cUIThing)
 void cFEStateMPCircuit::func_001A34A0(cUIThing*) {}
 #endif
 
-INCLUDE_ASM("fe/festatempcircuit", func_001A34A8__17cFEStateMPCircuit);
+INCLUDE_ASM("fe/festatempcircuit", updateWidget__17cFEStateMPCircuit);
 #ifdef SKIP_ASM
-void cFEStateMPCircuit::func_001A34A8()
+void cFEStateMPCircuit::updateWidget()
 {
 }
 #endif
@@ -118,9 +118,9 @@ extern "C" int func_001A34B0()
 #endif
 
 // The most locked peaks (of peaks 1 and 2) either human rider has (unnamed; no callers in code, no PSP counterpart).
-INCLUDE_ASM("fe/festatempcircuit", func_001A34B8__Fv);
+INCLUDE_ASM("fe/festatempcircuit", getTopUnlockedPeakNum__Fv);
 #ifdef SKIP_ASM
-unsigned char func_001A34B8()
+unsigned char getTopUnlockedPeakNum()
 {
     cBENewPlayerInterface* players = static_cast<cBENewPlayerInterface*>(cBE::getBE()->getInterface(kInt_Newplayer));
     unsigned char most = 0;

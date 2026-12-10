@@ -36,7 +36,7 @@ void cWipeoutControl::gainFocus(eControlState prev)
 
     // Knocked off the board, the board is thrown clear.
     if (RiderAnim->getCurrentAnimCategory(kSEQR_Body) == kANCAT_WHitNoBoard) {
-        RiderHandler->func_00136D40(Velocity, t4Vector::Zero, BoardPrevPose);
+        RiderHandler->throwItem(Velocity, t4Vector::Zero, BoardPrevPose);
         LegIK = 0.0f;
     }
 
@@ -134,7 +134,7 @@ void cWipeoutControl::updateLaunch()
             diff = boardPose->Q - BoardPrevPose.Q;
             spin = static_cast<const tquat&>(diff) * conjugate(boardPose->Q);
             angVel = t4Vector(spin.x, spin.y, spin.z, 0.0f) * (invDt * 2.0f);
-            RiderHandler->func_00136D40(vel, angVel, *boardPose);
+            RiderHandler->throwItem(vel, angVel, *boardPose);
         }
         if (RiderHandler->getWipeoutMotionState() == cWipeoutMotionState::kWMS_Air) {
             RiderState = kRS_Air;

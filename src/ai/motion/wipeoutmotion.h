@@ -40,10 +40,10 @@ public:
     void resolve();
     void throwRider(const t4Vector& velocity, const t4Vector& angVelocity);
     // Throws the board off (where the PSP has throwItem); see docs/unnamed_symbols.md.
-    void func_00136D40(const t4Vector& velocity, const t4Vector& angVelocity, const tPose& orientation);
+    void throwItem(const t4Vector& velocity, const t4Vector& angVelocity, const tPose& orientation);
     const t4Vector& getRiderAngVel() { return RiderAngVelocity; }
-    void func_00136F30(); // see docs/unnamed_symbols.md
-    void func_00137138();
+    void stepItemMotion(); // see docs/unnamed_symbols.md
+    void resolveItemMotion(); // descriptive name
     void updateBoardSphereTree(); // name by its PSP place (docs/unnamed_symbols.md has its callers)
     void stepAirMotion();
     void resolveAirMotion();

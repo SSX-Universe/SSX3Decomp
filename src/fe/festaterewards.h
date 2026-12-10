@@ -104,7 +104,7 @@ public:
     virtual void onWidgetCreate(cUIThing* widget);
     virtual int onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int arg);
     // Unnamed (see docs/unnamed_symbols.md).
-    void func_001D4F90(int rewardType, cUIThing* widget);
+    void setRewardsWidgetText(int rewardType, cUIThing* widget);
 
     /* 0x048 */ int mCharID;
     /* 0x04C */ int Unknown04C;
@@ -181,14 +181,14 @@ public:
     virtual ~cFEStateVideoPlayer();
     void setVideoSourceFiles(const char* videoFileName, const char* audioFileName);
     virtual void onCreateScreen();
-    void func_001D25E8(); // unnamed; see docs/unnamed_symbols.md
+    void Start(); // unnamed; see docs/unnamed_symbols.md
     virtual void onDestroyScreen();
     virtual bool onLoseTransition() { return true; }
     virtual void onRender2D();
     virtual bool onGainTransition(bool gained) { return true; }
     virtual void onUpdate();
     virtual bool onInputBegin(cUIInput* input);
-    void func_001D2638(); // unnamed; called once the movie is to be closed
+    void Stop(); // unnamed; called once the movie is to be closed
     // July 17 names.
     void setOptions(tMoviePlayOptions* options) { mOptions = *options; }
     void setSound(bool sound) { mOptions.bSoundOn = sound; }
@@ -429,7 +429,7 @@ void setChallengeName(cUIText* text, int peak, int trophy, int medal);
 // Formats one trophy medal's statistics into the text.
 void setChallengeStats(cUIText* text, int userNum, int character, int peak, int trophy, int medal);
 // The best medal level of one trophy event (see docs/unnamed_symbols.md).
-int func_001CED90(int userNum, int character, int peak, int trophy, int medal);
+int getTrophyMedal(int userNum, int character, int peak, int trophy, int medal);
 
 // Counts the entries of gMedalsInfo[a][b] before the first negative one (at most 5, at least 1); unnamed.
 int func_001CE6F0(int a, int b);

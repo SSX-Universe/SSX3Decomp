@@ -431,7 +431,7 @@ public:
 
 // Unnamed (see docs/unnamed_symbols.md): called at the end of every cGame::update; its file's globals include
 // D_004A20CC.
-void func_001E1458();
+void updateMessages();
 // The pad of the last front-end input (PSP name; also declared in fe/festateoptions.h).
 extern int gReplayPadNum;
 // Unnamed: set (not -1) when cGame::update must open the network error overlay.

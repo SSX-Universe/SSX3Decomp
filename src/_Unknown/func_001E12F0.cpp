@@ -9,11 +9,11 @@
 #include "main/game.h"
 #include "replay/replay.h"
 
-INCLUDE_ASM("_Unknown/func_001E12F0", func_001E12F0__Fv);
+INCLUDE_ASM("_Unknown/func_001E12F0", initMessageCategories__Fv);
 #ifdef SKIP_ASM
 // 97.90%: only the store order within the runs differs; see docs/problematic_functions.md.
 // Sets each message category's record count and, from those, its first record.
-void func_001E12F0()
+void initMessageCategories()
 {
     // One count variable, reassigned for each run (retail reloads it into v1 per run, 6 twice).
     int n;

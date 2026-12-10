@@ -31,8 +31,8 @@ public:
     /* 0x240 */ bool mCard1Full;
     /* 0x244 */ bool mCard1Error;
 
-    // The memory card manager callbacks the constructor installs (PSP names, statics). func_00186C98 and
-    // func_00186D60 go in the callbackConfirmFormat and callbackConfirmNoCards slots and use mInstance, but the PSP
+    // The memory card manager callbacks the constructor installs (PSP names, statics). showNotFormatted and
+    // showNoCardAtStart go in the callbackConfirmFormat and callbackConfirmNoCards slots and use mInstance, but the PSP
     // class has no static for them.
     static bool callbackAcknowledgeCardStatusChange();
     static void callbackConfirmNoFreeBlocks();
@@ -41,8 +41,8 @@ public:
     static void callbackFileChecked();
     static void callbackCardsChecked();
     static void callbackSysRecheckFile();
-    static void func_00186C98();
-    static void func_00186D60();
+    static void showNotFormatted(); // descriptive name
+    static void showNoCardAtStart(); // descriptive name
     // The screen's steps. The names are the PSP class's, matched by order and behaviour: the PSP map has no code for
     // this class. updateFreeSpaceCheckState steps the file reads through mStage (callbackFileChecked runs it on
     // mInstance); the two start...Read statics work on mInstance and mStage.

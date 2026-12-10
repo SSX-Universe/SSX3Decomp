@@ -16,7 +16,7 @@ cFEStateNet::cFEStateNet()
 
 INCLUDE_ASM("inline/festatenetbase_1DE7B0", onInputBegin__11cFEStateNetP8cUIInput);
 
-INCLUDE_ASM("inline/festatenetbase_1DE7B0", func_001DE868__11cFEStateNetP8cUIState);
+INCLUDE_ASM("inline/festatenetbase_1DE7B0", setupHelp__11cFEStateNetP8cUIState);
 
 INCLUDE_ASM("inline/festatenetbase_1DE7B0", func_001DE870__11cFEStateNet);
 

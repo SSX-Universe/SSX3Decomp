@@ -404,7 +404,7 @@ void cAI::render()
         }
     }
     for (i = 0; i < count; i++) {
-        riders[i]->func_00122638();
+        riders[i]->renderMiscFX();
     }
 }
 #endif
@@ -588,7 +588,7 @@ void cAI::initComputerRiders()
         players->submit();
         Riders[riderIndex]->setViewIndex(-1);
         computer->addRiderMetrix();
-        computer->initRiderStatLevel();
+        computer->setAttributeLevels();
         computer->updateRiderDifficulty();
         applyComputerRulesCustom(computer);
         race->assignPlayer(riderIndex, riderIndex);
@@ -646,10 +646,10 @@ bool cAI::isAILoadedAndReady()
 }
 #endif
 
-INCLUDE_ASM("ai/ai", func_0012A1F0__3cAIi);
+INCLUDE_ASM("ai/ai", isRiderStillNeeded__3cAIi);
 #ifdef SKIP_ASM
 // Whether a rider's character is one of the first six in iCharRank.
-bool cAI::func_0012A1F0(int aiIndex)
+bool cAI::isRiderStillNeeded(int aiIndex)
 {
     bool found = false;
     for (int i = 0; i < 6; i++) {
@@ -845,7 +845,7 @@ void cAI::prepareToPurgeExpiredRiders()
 {
     for (int i = 0; i < NumberOfComputersAllocated; i++) {
         if (Computers[i]->getRenderFlag()) {
-            if (func_0012A1F0(Computers[i]->getAIIndex())) {
+            if (isRiderStillNeeded(Computers[i]->getAIIndex())) {
                 Computers[i]->setRenderFlag(false);
                 Computers[i]->setSafeRenderTick(cGraphicsMan::TheGraphicsMan->getCurrentFrameCount() + 4);
             }
@@ -861,7 +861,7 @@ bool cAI::isReadyToPurgeExpiredRiders()
     bool safe = true;
     for (int i = 0; i < NumberOfComputersAllocated; i++) {
         if (!Computers[i]->isSafeToDelete()) {
-            if (func_0012A1F0(Computers[i]->getAIIndex())) {
+            if (isRiderStillNeeded(Computers[i]->getAIIndex())) {
                 safe = false;
             }
         }

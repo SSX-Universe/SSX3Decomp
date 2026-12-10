@@ -19,17 +19,17 @@ struct tUnknownBoltIndexNode {
 class cBoltFileIndexManager {
 public:
     cBoltFileIndexManager();
-    tUnknownBoltIndexNode* func_0019C880(); // takes the first free entry
-    tUnknownBoltIndexNode* func_0019C8D0(tUnknownBoltIndexNode* node); // the previous entry in the chain
-    tUnknownBoltIndexNode* func_0019C8F8(tUnknownBoltIndexNode* node); // the next one
-    int func_0019C920(tUnknownBoltIndexNode* node);                    // the entry's index, or -1
-    tUnknownBoltIndexNode* func_0019C938(int first, int second, bool create); // looks a key up
-    void func_0019CA70(tUnknownBoltIndexNode* node);                          // returns an entry to the free list
-    void func_0019CB60();                                                     // empties the table
-    int func_0019CBE0(int first, int second);             // value B for the key, or -1
-    void func_0019CC30(int first, int second, int value); // sets value B; -1 clears it
-    int func_0019CCE8(int first, int second);             // value A
-    void func_0019CD38(int first, int second, int value);
+    tUnknownBoltIndexNode* allocNode(); // takes the first free entry
+    tUnknownBoltIndexNode* getPrevNode(tUnknownBoltIndexNode* node); // the previous entry in the chain
+    tUnknownBoltIndexNode* getNextNode(tUnknownBoltIndexNode* node); // the next one
+    int getNodeIndex(tUnknownBoltIndexNode* node);                    // the entry's index, or -1
+    tUnknownBoltIndexNode* findNode(int first, int second, bool create); // looks a key up
+    void freeNode(tUnknownBoltIndexNode* node);                          // returns an entry to the free list
+    void reset();                                                     // empties the table
+    int getIndexB(int first, int second);             // value B for the key, or -1
+    void setIndexB(int first, int second, int value); // sets value B; -1 clears it
+    int getIndexA(int first, int second);             // value A
+    void setIndexA(int first, int second, int value); // descriptive name
 
     /* 0x0000 */ tUnknownBoltIndexNode mNodes[400];
     /* 0x1900 */ tUnknownBoltIndexNode* mBuckets[400];
@@ -56,31 +56,31 @@ class tUnknownBoltFileManager {
 public:
     tUnknownBoltFileManager();
     ~tUnknownBoltFileManager();
-    void func_0019CE68(); // empties the slots and the index
-    void func_0019CF40();
+    void init(); // empties the slots and the index
+    void purge(); // descriptive name
     void func_0019D000(int group, tUnknownBoltFileSlot* slot);
     void func_0019D140(int group);
-    void func_0019D250();
-    int func_0019D428(int group, const char* fileName);
-    void func_0019D4B8(int group, int slot);
+    void update(); // descriptive name
+    int findSlot(int group, const char* fileName); // descriptive name
+    void freeSlot(int group, int slot); // descriptive name
     void func_0019D578(int group, int size);
     void func_0019D738(int group, int size);
-    void func_0019D8B8(int group, int slot);
+    void loadSlot(int group, int slot); // descriptive name
     // Requests a file; returns its slot index.
-    int func_0019DA10(int group, const char* fileName, int arg3, int arg4, int arg5);
-    void func_0019DC20(int group, int slot);
+    int requestFile(int group, const char* fileName, int arg3, int arg4, int arg5); // descriptive name
+    void releaseFile(int group, int slot); // descriptive name
     void func_0019DF20(int group);
     void func_0019E070(int group);
-    int func_0019D3B0(int group); // a free slot, else the least recently used idle one, else -1
-    bool func_0019E1C0(int group); // no slot of the group is in state 2 or -1
+    int findFreeSlot(int group); // a free slot, else the least recently used idle one, else -1
+    bool isGroupIdle(int group); // no slot of the group is in state 2 or -1
     int func_0019E380(int group, int slot); // the slot's Unknown110
     int func_0019E3A8(int group, int slot); // the slot's Unknown114
-    bool func_0019E208(int group, int slot);
-    bool func_0019E238(int group, int slot);
-    char* func_0019E268(int group, int slot); // the slot's name
-    void* func_0019E2B0(int group, int slot); // the slot's data while in state 1
+    bool isLoading(int group, int slot); // descriptive name
+    bool isLoaded(int group, int slot); // descriptive name
+    char* getFileName(int group, int slot); // the slot's name
+    void* getData(int group, int slot); // the slot's data while in state 1
     void* func_0019E2F0(int group, int slot);
-    void* func_0019E330(int group, int slot); // takes the slot's data
+    void* takeData(int group, int slot); // takes the slot's data
 
     /* 0x00000 */ tUnknownBoltFileSlot mSlots[10][256];
     /* 0xB4000 */ int mTotalSize;

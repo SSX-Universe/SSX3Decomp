@@ -53,7 +53,7 @@
 #include "online/setupman.h"
 
 #ifdef SKIP_ASM
-// The room-name level prefixes func_001B25E0 looks for (small data).
+// The room-name level prefixes formatPlayerLevel looks for (small data).
 extern const char* D_004A1A60;
 extern const char* D_004A1A64;
 extern const char* D_004A1A68;
@@ -82,7 +82,7 @@ extern char kCharSelectOrder[];
 extern cMemCard* D_004A1B78;
 extern int D_004A1B80;
 
-// What func_001AFD88 reads (no source name).
+// What fillConnectionQuality reads (no source name).
 struct tUnknownNetPlayer {
     /* 0x00 */ char Unknown00[0xC];
     /* 0x0C */ int Unknown0C;
@@ -113,13 +113,13 @@ extern tUnknownEventOptions D_004412B8;
 extern int D_004A4E8C; // the number of AI riders to preselect
 
 // Free functions that have no names yet (see docs/unnamed_symbols.md).
-void func_001AAD50(cUIScreen* screen, int unknown, int quality);
+void showConnectionQuality(cUIScreen* screen, int unknown, int quality);
 // Scrolls the chat window after a line is added (declared with int arguments; the callers pass unsigned shorts).
-void func_001A83D8(cUITextScroll* scroll, int width, int numLines, int oldLineSize, int oldSelected, int oldOffset,
+void keepScrollPosition(cUITextScroll* scroll, int width, int numLines, int oldLineSize, int oldSelected, int oldOffset,
                    int first, int step);
 int func_00265CB0(cSharedLoginMan* login);
-void func_001AFA60(cUIScreen* screen, void* data);
-void func_001AF930(cUIScreen* screen); // blanks the other player's details
+void fillPlayerInfo(cUIScreen* screen, void* data);
+void clearPlayerInfo(cUIScreen* screen); // blanks the other player's details
 void func_00256088();
 #endif
 
@@ -194,10 +194,10 @@ void cFEStateChallengePopup::onCreateScreen()
             static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
         newRace->setNumberAI(D_004A4E8C);
         newRace->submit();
-        func_001AF728(newRace, mpScreen);
+        fillSettingsText(newRace, mpScreen);
         func_001AF688();
         LobbyMan::mLobbyMan->func_0025E6D0(LobbyMan::mLobbyMan->Unknown98);
-        func_001AF930(mpScreen);
+        clearPlayerInfo(mpScreen);
         if (!Unknown6D4) {
             static_cast<cUIMenu*>(mpScreen->getObjectByHashName(GetHashValue32("MenuChallenge")))->setSelectedByIndex(6);
         } else {
@@ -205,7 +205,7 @@ void cFEStateChallengePopup::onCreateScreen()
         }
     }
     if (!LobbyMan::mLobbyMan->Unknown00) {
-        func_001A9930();
+        showConnectionLost();
     }
 }
 #endif
@@ -253,8 +253,8 @@ void cFEStateChallengePopup::onGainFocus(cUIState* state)
         Unknown6D8 = &D_00441268;
         break;
     }
-    func_001AF098(cBENetworkInterface::networkOpt.bIsRankedGame);
-    func_001AEC60(Unknown6D0);
+    setRankedSettings(cBENetworkInterface::networkOpt.bIsRankedGame);
+    lockSettings(Unknown6D0);
 }
 #endif
 
@@ -362,9 +362,9 @@ void cFEStateChallengePopup::onWidgetCreate(cUIThing* widget)
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetchallenge", func_001AE680__22cFEStateChallengePopup);
+INCLUDE_ASM("fe/festatenetchallenge", applySettings__22cFEStateChallengePopup);
 #ifdef SKIP_ASM
-void cFEStateChallengePopup::func_001AE680()
+void cFEStateChallengePopup::applySettings()
 {
     if (mpScreen) {
         cBENetworkInterface* network =
@@ -431,7 +431,7 @@ void cFEStateChallengePopup::onWidgetEvent(cUIThing* widget, unsigned int event)
         case 5:
             switch (widget->getMiscData()) {
             case 7: {
-                func_001AE680();
+                applySettings();
                 cUITemplate_MAP::mPeak = 1;
                 cUITemplate_MAP::mMapStyle = kMAPSTYLE_FE_SELECTPEAKEVENT;
                 cUITemplate_MAP::mMapFEStart = kMAPFESTARTPOINT_PEAK;
@@ -442,7 +442,7 @@ void cFEStateChallengePopup::onWidgetEvent(cUIThing* widget, unsigned int event)
             }
             case 9:
                 if (!Unknown6D0) {
-                    func_001AE680();
+                    applySettings();
                     func_001AF568();
                     cBENetworkInterface* network =
                         static_cast<cBENetworkInterface*>(SSXApp->getBE()->getInterface(kInt_Network));
@@ -486,8 +486,8 @@ void cFEStateChallengePopup::onWidgetEvent(cUIThing* widget, unsigned int event)
                     static_cast<cBENetworkInterface*>(SSXApp->getBE()->getInterface(kInt_Network));
                 cBENetworkInterface::networkOpt.bIsRankedGame = Unknown6DC->getCurrentEntryData() != 0;
                 network->submit();
-                func_001AF098(Unknown6DC->getCurrentEntryData() != 0);
-                func_001AEC60(Unknown6D0);
+                setRankedSettings(Unknown6DC->getCurrentEntryData() != 0);
+                lockSettings(Unknown6D0);
             } else if (widget == Unknown6E8) {
                 cBERules::mRules.MyRules.UnknownBit6 = reinterpret_cast<int>(Unknown6E8->getCurrentEntryData());
             } else if (widget == Unknown6E4) {
@@ -503,10 +503,10 @@ void cFEStateChallengePopup::onWidgetEvent(cUIThing* widget, unsigned int event)
             }
             break;
         case 1:
-            func_001AF208(widget, true);
+            showArrows(widget, true);
             break;
         case 2:
-            func_001AF208(widget, false);
+            showArrows(widget, false);
             break;
         case 7:
             break;
@@ -535,11 +535,11 @@ void cFEStateChallengePopup::updateSkip()
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetchallenge", func_001AEC60__22cFEStateChallengePopupb);
+INCLUDE_ASM("fe/festatenetchallenge", lockSettings__22cFEStateChallengePopupb);
 #ifdef SKIP_ASM
 // Locks or unlocks the settings: each pair and its list box follow `locked`; when unlocked, an option stays locked
 // if the event turns it off or the game is ranked.
-void cFEStateChallengePopup::func_001AEC60(bool locked)
+void cFEStateChallengePopup::lockSettings(bool locked)
 {
     if (mpScreen == 0) {
         return;
@@ -593,9 +593,9 @@ void cFEStateChallengePopup::func_001AEC60(bool locked)
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetchallenge", func_001AF098__22cFEStateChallengePopupb);
+INCLUDE_ASM("fe/festatenetchallenge", setRankedSettings__22cFEStateChallengePopupb);
 #ifdef SKIP_ASM
-void cFEStateChallengePopup::func_001AF098(bool ranked)
+void cFEStateChallengePopup::setRankedSettings(bool ranked)
 {
     cBENewRaceInterface* newRace =
         static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
@@ -631,10 +631,10 @@ void cFEStateChallengePopup::func_001AF098(bool ranked)
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetchallenge", func_001AF208__22cFEStateChallengePopupP8cUIThingb);
+INCLUDE_ASM("fe/festatenetchallenge", showArrows__22cFEStateChallengePopupP8cUIThingb);
 #ifdef SKIP_ASM
 // Shows or hides the two arrows beside one of the settings list boxes.
-void cFEStateChallengePopup::func_001AF208(cUIThing* widget, bool visible)
+void cFEStateChallengePopup::showArrows(cUIThing* widget, bool visible)
 {
     if (widget) {
         cUIThing* right = 0;
@@ -719,13 +719,13 @@ INCLUDE_RODATA("fe/festatenetchallenge", D_00463380);
 
 INCLUDE_RODATA("fe/festatenetchallenge", D_00463390);
 
-INCLUDE_ASM("fe/festatenetchallenge", func_001A8E40__22cFEStateChallengePopupiPv);
+INCLUDE_ASM("fe/festatenetchallenge", onNetEvent__22cFEStateChallengePopupiPv);
 #ifdef SKIP_ASM
-int cFEStateChallengePopup::func_001A8E40(int event, void* data)
+int cFEStateChallengePopup::onNetEvent(int event, void* data)
 {
     switch (event) {
     case 0xF3:
-        func_001A8A40(new ("cFEStateOnlineCharacterSelect", 0x100, 0) cFEStateOnlineCharacterSelect(mpEngine));
+        gotoState(new ("cFEStateOnlineCharacterSelect", 0x100, 0) cFEStateOnlineCharacterSelect(mpEngine));
         break;
     case 0xED:
     case 0xEE:
@@ -739,16 +739,16 @@ int cFEStateChallengePopup::func_001A8E40(int event, void* data)
         func_001AB178(event);
         break;
     case 0x110:
-        func_001AB108();
+        showWaitPlayerPopup();
         break;
     case 0xE3:
-        func_001AFA60(mpScreen, data);
+        fillPlayerInfo(mpScreen, data);
         break;
     case 0xE5:
-        func_001AFD88(mpScreen, static_cast<tUnknownNetPlayer*>(data));
+        fillConnectionQuality(mpScreen, static_cast<tUnknownNetPlayer*>(data));
         break;
     default:
-        return cFEStateNet::func_001A8E40(event, data);
+        return cFEStateNet::onNetEvent(event, data);
     case 0xEF:
         break;
     }
@@ -771,7 +771,7 @@ void cFEStateChallengePopup::func_001AF568()
         mpScreen->getObjectByHashName(GetHashValue32("TextSubmit"))->setStatic(true);
         static_cast<cUIMenu*>(mpScreen->getObjectByHashName(GetHashValue32("MenuChallenge")))
             ->setSelectedByIndex(7);
-        func_001AEC60(1);
+        lockSettings(1);
     }
 }
 #endif
@@ -786,14 +786,14 @@ void cFEStateChallengePopup::func_001AF688()
     if (title) {
         title->setUnicodeStringByID(GetHashValue32("kT_241SetChallengeOptions"));
         mpScreen->getObjectByHashName(GetHashValue32("TextSubmit"))->setStatic(false);
-        func_001AEC60(0);
+        lockSettings(0);
     }
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetchallenge", func_001AF728__22cFEStateChallengePopupP19cBENewRaceInterfaceP9cUIScreen);
+INCLUDE_ASM("fe/festatenetchallenge", fillSettingsText__22cFEStateChallengePopupP19cBENewRaceInterfaceP9cUIScreen);
 #ifdef SKIP_ASM
-void cFEStateChallengePopup::func_001AF728(cBENewRaceInterface* newRace, cUIScreen* screen)
+void cFEStateChallengePopup::fillSettingsText(cBENewRaceInterface* newRace, cUIScreen* screen)
 {
     if (screen) {
         cUIText* text = static_cast<cUIText*>(screen->getObjectByHashName(GetHashValue32("TextPeak")));
@@ -836,10 +836,10 @@ void cFEStateChallengePopup::func_001AF728(cBENewRaceInterface* newRace, cUIScre
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetchallenge", func_001AF930__FP9cUIScreen);
+INCLUDE_ASM("fe/festatenetchallenge", clearPlayerInfo__FP9cUIScreen);
 #ifdef SKIP_ASM
 // Blanks the other player's details.
-void func_001AF930(cUIScreen* screen)
+void clearPlayerInfo(cUIScreen* screen)
 {
     if (screen) {
         cUIText* text = static_cast<cUIText*>(screen->getObjectByHashName(GetHashValue32("TextPlayerName")));
@@ -870,9 +870,9 @@ void func_001AF930(cUIScreen* screen)
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetchallenge", func_001AFA60__FP9cUIScreenPv);
+INCLUDE_ASM("fe/festatenetchallenge", fillPlayerInfo__FP9cUIScreenPv);
 #ifdef SKIP_ASM
-void func_001AFA60(cUIScreen* screen, void* data)
+void fillPlayerInfo(cUIScreen* screen, void* data)
 {
     cBXString player(LobbyMan::mLobbyMan->Unknown98);
     tUnknownPlayerReply* reply = static_cast<tUnknownPlayerReply*>(data);
@@ -920,14 +920,14 @@ void func_001AFA60(cUIScreen* screen, void* data)
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetchallenge", func_001AFD88__FP9cUIScreenP17tUnknownNetPlayer);
+INCLUDE_ASM("fe/festatenetchallenge", fillConnectionQuality__FP9cUIScreenP17tUnknownNetPlayer);
 #ifdef SKIP_ASM
-void func_001AFD88(cUIScreen* screen, tUnknownNetPlayer* player)
+void fillConnectionQuality(cUIScreen* screen, tUnknownNetPlayer* player)
 {
     cUIText* text = static_cast<cUIText*>(screen->getObjectByHashName(GetHashValue32("TextPlayerConQuality")));
     if (text) {
         text->setUnicodeStringByID(GetHashValue32("kT_CMNConnection"));
-        func_001AAD50(screen, 0, player->Unknown0C);
+        showConnectionQuality(screen, 0, player->Unknown0C);
     }
 }
 #endif
@@ -973,9 +973,9 @@ void cFEStateChallengeReceivedPopup::onCreateScreen()
                 static_cast<cBENetworkInterface*>(SSXApp->getBE()->getInterface(kInt_Network));
             network->networkOpt.bIsRankedGame = challenge->Ranked;
             network->submit();
-            func_001B0850(newRace, mpScreen);
+            fillSettingsText(newRace, mpScreen);
             LobbyMan::mLobbyMan->func_0025E6D0(LobbyMan::mLobbyMan->Unknown98);
-            func_001AF930(mpScreen);
+            clearPlayerInfo(mpScreen);
         }
     }
 }
@@ -1097,7 +1097,7 @@ void cFEStateChallengeReceivedPopup::onWidgetEvent(cUIThing* widget, unsigned in
                 }
                 break;
             case 0xC:
-                func_001B0E10();
+                declineChallenge();
                 break;
             }
             break;
@@ -1141,7 +1141,7 @@ bool cFEStateChallengeReceivedPopup::onGainTransition(bool gain)
 {
     updateSkip();
     if (gain) {
-        func_001B0850(cBE::getBE()->getInterface(kInt_Newrace), mpScreen);
+        fillSettingsText(cBE::getBE()->getInterface(kInt_Newrace), mpScreen);
     }
     return true;
 }
@@ -1216,9 +1216,9 @@ INCLUDE_RODATA("fe/festatenetchallenge", D_004636A0);
 
 INCLUDE_RODATA("fe/festatenetchallenge", D_004636B0);
 
-INCLUDE_ASM("fe/festatenetchallenge", func_001A8E40__30cFEStateChallengeReceivedPopupiPv);
+INCLUDE_ASM("fe/festatenetchallenge", onNetEvent__30cFEStateChallengeReceivedPopupiPv);
 #ifdef SKIP_ASM
-int cFEStateChallengeReceivedPopup::func_001A8E40(int event, void* data)
+int cFEStateChallengeReceivedPopup::onNetEvent(int event, void* data)
 {
     switch (event) {
     case 0xEF:
@@ -1234,7 +1234,7 @@ int cFEStateChallengeReceivedPopup::func_001A8E40(int event, void* data)
         BuddyMan::mBuddyMan->func_00263018(mName);
         break;
     case 0x110:
-        func_001AB108();
+        showWaitPlayerPopup();
         break;
     case 0xED:
     case 0xEE:
@@ -1248,25 +1248,25 @@ int cFEStateChallengeReceivedPopup::func_001A8E40(int event, void* data)
         func_001AB178(event);
         break;
     case 0xF3:
-        func_001A8A40(new ("cFEStateOnlineCharacterSelect", 0x100, 0) cFEStateOnlineCharacterSelect(mpEngine));
+        gotoState(new ("cFEStateOnlineCharacterSelect", 0x100, 0) cFEStateOnlineCharacterSelect(mpEngine));
         break;
     case 0xE3:
-        func_001AFA60(mpScreen, data);
+        fillPlayerInfo(mpScreen, data);
         break;
     case 0xE5:
-        func_001AFD88(mpScreen, static_cast<tUnknownNetPlayer*>(data));
+        fillConnectionQuality(mpScreen, static_cast<tUnknownNetPlayer*>(data));
         break;
     default:
-        return cFEStateNet::func_001A8E40(event, data);
+        return cFEStateNet::onNetEvent(event, data);
     }
     return 0;
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetchallenge", func_001B0850__30cFEStateChallengeReceivedPopupP12cBEInterfaceP9cUIScreen);
+INCLUDE_ASM("fe/festatenetchallenge", fillSettingsText__30cFEStateChallengeReceivedPopupP12cBEInterfaceP9cUIScreen);
 #ifdef SKIP_ASM
 // Fills the received challenge's settings texts (blank without newRace).
-void cFEStateChallengeReceivedPopup::func_001B0850(cBEInterface* playerInterface, cUIScreen* screen)
+void cFEStateChallengeReceivedPopup::fillSettingsText(cBEInterface* playerInterface, cUIScreen* screen)
 {
     cBENewRaceInterface* newRace = static_cast<cBENewRaceInterface*>(playerInterface);
     if (screen) {
@@ -1400,9 +1400,9 @@ void cFEStateChallengeReceivedPopup::func_001B0D30()
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetchallenge", func_001B0E10__30cFEStateChallengeReceivedPopup);
+INCLUDE_ASM("fe/festatenetchallenge", declineChallenge__30cFEStateChallengeReceivedPopup);
 #ifdef SKIP_ASM
-void cFEStateChallengeReceivedPopup::func_001B0E10()
+void cFEStateChallengeReceivedPopup::declineChallenge()
 {
     func_001B0C08();
     if (Unknown6D4) {
@@ -1434,9 +1434,9 @@ void cFEStateChallengeReceivedPopup::func_001B0E10()
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetchallenge", func_001B0F28__Fi);
+INCLUDE_ASM("fe/festatenetchallenge", getCharSelectIndex__Fi);
 #ifdef SKIP_ASM
-int func_001B0F28(int c)
+int getCharSelectIndex(int c)
 {
     for (int i = 0; i < 10; i++) {
         if (c == kCharSelectOrder[i]) {
@@ -1469,7 +1469,7 @@ void cFEStateOnlineCharacterSelect::onCreateScreen()
         mpScreen->playFrame(0, cUIThread::kTHREAD_PRIMARY);
     }
     for (int i = 0; i < 0x1E; i++) {
-        func_001B1B98(i, 1, false);
+        showRiderFrame(i, 1, false);
     }
 }
 #endif
@@ -1487,13 +1487,13 @@ INCLUDE_ASM("fe/festatenetchallenge", onGainTransition__29cFEStateOnlineCharacte
 bool cFEStateOnlineCharacterSelect::onGainTransition(bool gain)
 {
     if (gain) {
-        func_001B1B10(reinterpret_cast<int>(Unknown6D0->getCurrentEntryData()), 0);
+        updateRiderFrames(reinterpret_cast<int>(Unknown6D0->getCurrentEntryData()), 0);
         SSXApp->getBE()->getInterface(kInt_Network);
         if (cBENetworkInterface::networkOpt.Unknown32C >= 0) {
-            func_001B1760(cBENetworkInterface::networkOpt.Unknown32C);
-            func_001B1B10(cBENetworkInterface::networkOpt.Unknown32C, 1);
+            showOpponentChar(cBENetworkInterface::networkOpt.Unknown32C);
+            updateRiderFrames(cBENetworkInterface::networkOpt.Unknown32C, 1);
         }
-        func_001B1808();
+        showPlayerName();
         Unknown6DC = 0;
     }
     return false;
@@ -1519,7 +1519,7 @@ void cFEStateOnlineCharacterSelect::onWidgetCreate(cUIThing* widget)
             static_cast<cBENewPlayerInterface*>(SSXApp->getBE()->getInterface(kInt_Newplayer));
         int character = player->getPlayerCharID(0);
         Unknown6E0 = character;
-        list->setCurrentEntryByIndex(func_001B0F28(character));
+        list->setCurrentEntryByIndex(getCharSelectIndex(character));
         Unknown6D0 = list;
         list->setUseStaticColour(true);
     } else if (widget->getHashName() == GetHashValue32("TextOpponentSelect")) {
@@ -1561,7 +1561,7 @@ void cFEStateOnlineCharacterSelect::onWidgetEvent(cUIThing* widget, unsigned int
                 popup->info.setPopupOptionNames(1, GetHashValue32("kT_CMNNo"));
                 popup->info.miMiscData = 0x838;
                 popup->info.setDefaultOption(1);
-                func_001A9BC0(popup);
+                showPopup(popup);
             } else {
                 cSetupMan::mSetupMan->func_00265140();
                 widget->setStatic(false);
@@ -1573,7 +1573,7 @@ void cFEStateOnlineCharacterSelect::onWidgetEvent(cUIThing* widget, unsigned int
             if (widget->getHashName() == GetHashValue32("LBChallengerSelect")) {
                 cSetupMan* setup = cSetupMan::mSetupMan;
                 setup->func_00264F88(Unknown6D0->getCurrentEntryData());
-                func_001B1B10(reinterpret_cast<int>(Unknown6D0->getCurrentEntryData()), 0);
+                updateRiderFrames(reinterpret_cast<int>(Unknown6D0->getCurrentEntryData()), 0);
             }
         default:
             cFEStateNet::onWidgetEvent(widget, event);
@@ -1583,9 +1583,9 @@ void cFEStateOnlineCharacterSelect::onWidgetEvent(cUIThing* widget, unsigned int
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetchallenge", func_001DE868__29cFEStateOnlineCharacterSelectP8cUIState);
+INCLUDE_ASM("fe/festatenetchallenge", setupHelp__29cFEStateOnlineCharacterSelectP8cUIState);
 #ifdef SKIP_ASM
-void cFEStateOnlineCharacterSelect::func_001DE868(cUIState* popup)
+void cFEStateOnlineCharacterSelect::setupHelp(cUIState* popup)
 {
     cFEStateNetHelpPopup* help = static_cast<cFEStateNetHelpPopup*>(popup);
     help->setNumHelpOptions(3);
@@ -1634,17 +1634,17 @@ INCLUDE_RODATA("fe/festatenetchallenge", D_00463890);
 
 INCLUDE_RODATA("fe/festatenetchallenge", D_004638B0);
 
-INCLUDE_ASM("fe/festatenetchallenge", func_001A8E40__29cFEStateOnlineCharacterSelectiPv);
+INCLUDE_ASM("fe/festatenetchallenge", onNetEvent__29cFEStateOnlineCharacterSelectiPv);
 #ifdef SKIP_ASM
-int cFEStateOnlineCharacterSelect::func_001A8E40(int event, void* data)
+int cFEStateOnlineCharacterSelect::onNetEvent(int event, void* data)
 {
     switch (event) {
     case 0xF3: {
         cBENetworkInterface* network =
             static_cast<cBENetworkInterface*>(SSXApp->getBE()->getInterface(kInt_Network));
         if (network->networkOpt.Unknown32C >= 0) {
-            func_001B1760(network->networkOpt.Unknown32C);
-            func_001B1B10(network->networkOpt.Unknown32C, 1);
+            showOpponentChar(network->networkOpt.Unknown32C);
+            updateRiderFrames(network->networkOpt.Unknown32C, 1);
         }
         break;
     }
@@ -1663,17 +1663,17 @@ int cFEStateOnlineCharacterSelect::func_001A8E40(int event, void* data)
         func_001AB288(event);
         break;
     case 0xF6:
-        func_001A8A40(new ("cFEStateBraggingRights", 0, 0) cFEStateBraggingRights(mpEngine));
+        gotoState(new ("cFEStateBraggingRights", 0, 0) cFEStateBraggingRights(mpEngine));
         break;
     case 0x10C:
         if (LobbyMan::mLobbyMan->func_0025DA90() && D_004A4E88 == 0) {
-            func_001A8A40(new ("cFEStateChatRoom", 0, 0) cFEStateChatRoom(mpEngine));
+            gotoState(new ("cFEStateChatRoom", 0, 0) cFEStateChatRoom(mpEngine));
         } else {
-            func_001A8A40(new ("cFEStateOnlineMainMenu", 0, 0) cFEStateOnlineMainMenu(mpEngine));
+            gotoState(new ("cFEStateOnlineMainMenu", 0, 0) cFEStateOnlineMainMenu(mpEngine));
         }
         break;
     default:
-        return cFEStateNet::func_001A8E40(event, data);
+        return cFEStateNet::onNetEvent(event, data);
     case 0xE0:
         break;
     }
@@ -1681,9 +1681,9 @@ int cFEStateOnlineCharacterSelect::func_001A8E40(int event, void* data)
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetchallenge", func_001B1760__29cFEStateOnlineCharacterSelecti);
+INCLUDE_ASM("fe/festatenetchallenge", showOpponentChar__29cFEStateOnlineCharacterSelecti);
 #ifdef SKIP_ASM
-void cFEStateOnlineCharacterSelect::func_001B1760(int index)
+void cFEStateOnlineCharacterSelect::showOpponentChar(int index)
 {
     if (mpScreen) {
         cBECharacterInterface* characters =
@@ -1697,9 +1697,9 @@ void cFEStateOnlineCharacterSelect::func_001B1760(int index)
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetchallenge", func_001B1808__29cFEStateOnlineCharacterSelect);
+INCLUDE_ASM("fe/festatenetchallenge", showPlayerName__29cFEStateOnlineCharacterSelect);
 #ifdef SKIP_ASM
-void cFEStateOnlineCharacterSelect::func_001B1808()
+void cFEStateOnlineCharacterSelect::showPlayerName()
 {
     if (mpScreen) {
         cUIText* text = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("TextPlayerName")));
@@ -1760,23 +1760,23 @@ void cFEStateOnlineCharacterSelect::func_001B1A08(bool selected, bool opponent)
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetchallenge", func_001B1B10__29cFEStateOnlineCharacterSelectii);
+INCLUDE_ASM("fe/festatenetchallenge", updateRiderFrames__29cFEStateOnlineCharacterSelectii);
 #ifdef SKIP_ASM
-void cFEStateOnlineCharacterSelect::func_001B1B10(int selected, int unknown)
+void cFEStateOnlineCharacterSelect::updateRiderFrames(int selected, int unknown)
 {
     for (int i = 0; i < 0x1E; i++) {
         if (i == selected && unknown) {
-            func_001B1760(i);
+            showOpponentChar(i);
         }
-        func_001B1B98(i, unknown, i == selected);
+        showRiderFrame(i, unknown, i == selected);
     }
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetchallenge", func_001B1B98__29cFEStateOnlineCharacterSelectiib);
+INCLUDE_ASM("fe/festatenetchallenge", showRiderFrame__29cFEStateOnlineCharacterSelectiib);
 #ifdef SKIP_ASM
 // Shows or hides a rider's frame ("<rider>R" or "<rider>L") and fills the stat bars for the selected one.
-void cFEStateOnlineCharacterSelect::func_001B1B98(int index, int opponent, bool selected)
+void cFEStateOnlineCharacterSelect::showRiderFrame(int index, int opponent, bool selected)
 {
     if (static_cast<unsigned int>(index) <= 0x1E) {
         char name[0x30];
@@ -1909,8 +1909,8 @@ void cFEStateChatRoom::onCreateScreen()
     mpScreen = engine->addScreenByHashName(this, GetHashValue32("235chat_room"), 0);
     if (mpScreen) {
         mpScreen->playFrame(0, cUIThread::kTHREAD_PRIMARY);
-        func_001B2378(1);
-        func_001B3978(LobbyMan::mLobbyMan->Unknown80);
+        fillPlayerList(1);
+        selectPlayer(LobbyMan::mLobbyMan->Unknown80);
         Unknown6F0->mAttrTextScroll.mMode = 1;
         Unknown6F0->setInputMap(1);
         Unknown6F0->mSelectedColour = Unknown72C;
@@ -1958,16 +1958,16 @@ INCLUDE_ASM("fe/festatenetchallenge", onUpdate__16cFEStateChatRoom);
 void cFEStateChatRoom::onUpdate()
 {
     if (cAppMan::TheAppMan->TimerTick % 10000 == 0) {
-        func_001B3BF0();
+        updatePlayerList();
     }
     cFEStateNet::onUpdate();
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetchallenge", func_001B2378__16cFEStateChatRoomi);
+INCLUDE_ASM("fe/festatenetchallenge", fillPlayerList__16cFEStateChatRoomi);
 #ifdef SKIP_ASM
 // Fills the six player list entries from the room's list; arg also selects the room's own entry.
-void cFEStateChatRoom::func_001B2378(int arg)
+void cFEStateChatRoom::fillPlayerList(int arg)
 {
     if (mpScreen) {
         int count = LobbyMan::mLobbyMan->func_0025F1B0();
@@ -1992,9 +1992,9 @@ void cFEStateChatRoom::func_001B2378(int arg)
                 player = LobbyMan::mLobbyMan->func_0025F1E0(index, &flag);
                 if (flag) {
                     unsigned short title[0x80];
-                    func_001B25E0(LobbyMan::mLobbyMan->func_0025DA90(), title);
+                    formatPlayerLevel(LobbyMan::mLobbyMan->func_0025DA90(), title);
                     if (!LobbyMan::mLobbyMan->func_0025DA90()) {
-                        func_001A8A40(new ("cFEStateLobbyMenu", 0, 0) cFEStateLobbyMenu(mpEngine));
+                        gotoState(new ("cFEStateLobbyMenu", 0, 0) cFEStateLobbyMenu(mpEngine));
                     }
                     static_cast<cUIText*>(Unknown6E8)->setUnicodeString(title);
                 }
@@ -2005,17 +2005,17 @@ void cFEStateChatRoom::func_001B2378(int arg)
             item->setMiscData(index);
         }
         if (arg) {
-            func_001B3978(Unknown70C);
+            selectPlayer(Unknown70C);
         }
-        func_001B3BF0();
+        updatePlayerList();
     }
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetchallenge", func_001B25E0__FPCcPUs);
+INCLUDE_ASM("fe/festatenetchallenge", formatPlayerLevel__FPCcPUs);
 #ifdef SKIP_ASM
 // Splits "<level>.<name>" and writes the localised level, a space and the name.
-void func_001B25E0(const char* source, unsigned short* dest)
+void formatPlayerLevel(const char* source, unsigned short* dest)
 {
     if (source) {
         char level[0x80];
@@ -2050,10 +2050,10 @@ void func_001B25E0(const char* source, unsigned short* dest)
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetchallenge", func_001B27B0__16cFEStateChatRoomi);
+INCLUDE_ASM("fe/festatenetchallenge", showPlayerInfo__16cFEStateChatRoomi);
 #ifdef SKIP_ASM
 // Shows the listed player's name and record; the texts are blank when there is no such player.
-void cFEStateChatRoom::func_001B27B0(int player)
+void cFEStateChatRoom::showPlayerInfo(int player)
 {
     int flag = 0;
     cBXString name(LobbyMan::mLobbyMan->func_0025F1E0(player, &flag));
@@ -2145,9 +2145,9 @@ void cFEStateChatRoom::func_001B27B0(int player)
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetchallenge", func_001B2CD0__16cFEStateChatRoomP19tUnknownChatMessage);
+INCLUDE_ASM("fe/festatenetchallenge", addChatMessage__16cFEStateChatRoomP19tUnknownChatMessage);
 #ifdef SKIP_ASM
-void cFEStateChatRoom::func_001B2CD0(tUnknownChatMessage* message)
+void cFEStateChatRoom::addChatMessage(tUnknownChatMessage* message)
 {
     if (mpScreen && Unknown6F0) {
         unsigned short lineSize = Unknown6F0->mLineSize;
@@ -2158,14 +2158,14 @@ void cFEStateChatRoom::func_001B2CD0(tUnknownChatMessage* message)
         line += ": ";
         line += message->Unknown0C;
         Unknown6F0->addAsciiString(line);
-        func_001A83D8(Unknown6F0, 0x40, 6, lineSize, selected, linesOffset, empty, true);
+        keepScrollPosition(Unknown6F0, 0x40, 6, lineSize, selected, linesOffset, empty, true);
     }
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetchallenge", func_001DE868__16cFEStateChatRoomP8cUIState);
+INCLUDE_ASM("fe/festatenetchallenge", setupHelp__16cFEStateChatRoomP8cUIState);
 #ifdef SKIP_ASM
-void cFEStateChatRoom::func_001DE868(cUIState* popup)
+void cFEStateChatRoom::setupHelp(cUIState* popup)
 {
     cFEStateNetHelpPopup* help = static_cast<cFEStateNetHelpPopup*>(popup);
     help->setNumHelpOptions(6);
@@ -2371,18 +2371,18 @@ void cFEStateChatRoom::onWidgetEvent(cUIThing* widget, unsigned int event)
         popup->info.mtMessage.eType = 3;
         popup->info.miMiscData = 0x802;
         popup->info.setReceivePrevCommand(false);
-        func_001A9BC0(popup);
+        showPopup(popup);
         int room = -1;
         LobbyMan::mLobbyMan->func_0025D800(room, 0);
         break;
     }
     case cUIState::kONMISC:
         if (mAttrState.mHasPopup == 0) {
-            func_001A9B58();
+            openMessenger();
         }
         break;
     case cUIState::kONKEYBOARDEND:
-        func_001B33D8();
+        onKeyboardDone();
         break;
     default:
         cFEStateNet::onWidgetEvent(widget, event);
@@ -2391,9 +2391,9 @@ void cFEStateChatRoom::onWidgetEvent(cUIThing* widget, unsigned int event)
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetchallenge", func_001B33D8__16cFEStateChatRoom);
+INCLUDE_ASM("fe/festatenetchallenge", onKeyboardDone__16cFEStateChatRoom);
 #ifdef SKIP_ASM
-void cFEStateChatRoom::func_001B33D8()
+void cFEStateChatRoom::onKeyboardDone()
 {
     switch (Unknown69C->miMiscData) {
     case 4:
@@ -2430,7 +2430,7 @@ bool cFEStateChatRoom::onGainTransition(bool gain)
                 menus[i]->setFocus(true);
             }
         }
-        func_001B3978(LobbyMan::mLobbyMan->Unknown80);
+        selectPlayer(LobbyMan::mLobbyMan->Unknown80);
     }
     return false;
 }
@@ -2440,7 +2440,7 @@ INCLUDE_ASM("fe/festatenetchallenge", onGainFocus__16cFEStateChatRoomP8cUIState)
 #ifdef SKIP_ASM
 void cFEStateChatRoom::onGainFocus(cUIState* state)
 {
-    func_001B3BF0();
+    updatePlayerList();
     cFEStateNet::onGainFocus(state);
 }
 #endif
@@ -2452,7 +2452,7 @@ int cFEStateChatRoom::onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned i
     if (event == cUIMenu::kSCROLLUPDATE) {
         if (menu == Unknown6FC[0]) {
             Unknown704[0] = data;
-            func_001B2378(0);
+            fillPlayerList(0);
             return defaultWidgetMenuResult();
         } else if (menu == Unknown6FC[1]) {
             Unknown704[1] = data;
@@ -2480,7 +2480,7 @@ void cFEStateChatRoom::func_001B35B0(cUIState* state, unsigned int event)
         int result[2];
         func_001ABE58(func_001A98B0(), &result[0]);
         if (result[0] == 1) {
-            func_001ABED8();
+            showMaxBuddiesPopup();
         } else {
             cFEStateNet::onPopupEvent(state, event);
         }
@@ -2490,7 +2490,7 @@ void cFEStateChatRoom::func_001B35B0(cUIState* state, unsigned int event)
         int result[2];
         func_001ABC50(func_001A98B0(), &result[1]);
         if (result[1] == 1) {
-            func_001ABED8();
+            showMaxBuddiesPopup();
         } else {
             cFEStateNet::onPopupEvent(state, event);
         }
@@ -2506,7 +2506,7 @@ void cFEStateChatRoom::func_001B35B0(cUIState* state, unsigned int event)
         popup->info.mtMessage.eType = 3;
         popup->info.setReceivePrevCommand(false);
         popup->info.miMiscData = 0x805;
-        func_001A9BC0(popup);
+        showPopup(popup);
     }
     default:
         cFEStateNet::onPopupEvent(state, event);
@@ -2521,7 +2521,7 @@ void cFEStateChatRoom::func_001B3760(cUIState* state, unsigned int event)
 {
     if (event == 0xF) {
         mpEngine->getStateStack()->popToFloor();
-        func_001A8A40(new ("cFEStateOnlineCharacterSelect", 0x100, 0) cFEStateOnlineCharacterSelect(mpEngine));
+        gotoState(new ("cFEStateOnlineCharacterSelect", 0x100, 0) cFEStateOnlineCharacterSelect(mpEngine));
     } else {
         cFEStateNet::onPopupEvent(state, event);
     }
@@ -2534,7 +2534,7 @@ void cFEStateChatRoom::func_001B37D8(cUIState* state, unsigned int event)
 {
     if (event == 0xF) {
         mpEngine->getStateStack()->popToFloor();
-        func_001A8A40(new ("cFEStateOnlineCharacterSelect", 0x100, 0) cFEStateOnlineCharacterSelect(mpEngine));
+        gotoState(new ("cFEStateOnlineCharacterSelect", 0x100, 0) cFEStateOnlineCharacterSelect(mpEngine));
     } else {
         cFEStateNet::onPopupEvent(state, event);
     }
@@ -2567,7 +2567,7 @@ INCLUDE_ASM("fe/festatenetchallenge", onInputBegin__16cFEStateChatRoomP8cUIInput
 bool cFEStateChatRoom::onInputBegin(cUIInput* input)
 {
     if (input->isLShift1()) {
-        func_001A9150(0, GetHashValue32("kT_POPUP235Chat"), "", false, 4, 0x3F);
+        openKeyboard(0, GetHashValue32("kT_POPUP235Chat"), "", false, 4, 0x3F);
         static_cast<cKeyboardPopup*>(Unknown69C)->meType = 0;
         static_cast<cKeyboardPopup*>(Unknown69C)->setIncludeQuickKeyRow(true);
         static_cast<cKeyboardPopup*>(Unknown69C)->setIncludeKey(eKeyboard_SPACE, true,
@@ -2579,9 +2579,9 @@ bool cFEStateChatRoom::onInputBegin(cUIInput* input)
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetchallenge", func_001B3978__16cFEStateChatRoomPCc);
+INCLUDE_ASM("fe/festatenetchallenge", selectPlayer__16cFEStateChatRoomPCc);
 #ifdef SKIP_ASM
-void cFEStateChatRoom::func_001B3978(const char* name)
+void cFEStateChatRoom::selectPlayer(const char* name)
 {
     if (mpScreen) {
         int selected = -1;
@@ -2604,23 +2604,23 @@ INCLUDE_RODATA("fe/festatenetchallenge", D_00463DB8);
 
 INCLUDE_RODATA("fe/festatenetchallenge", D_00463DC8);
 
-INCLUDE_ASM("fe/festatenetchallenge", func_001A8E40__16cFEStateChatRoomiPv);
+INCLUDE_ASM("fe/festatenetchallenge", onNetEvent__16cFEStateChatRoomiPv);
 #ifdef SKIP_ASM
-int cFEStateChatRoom::func_001A8E40(int event, void* data)
+int cFEStateChatRoom::onNetEvent(int event, void* data)
 {
     switch (event) {
     case 0xE0: {
         char name[0x20];
         strcpy(name, Unknown70C);
-        func_001B2378(1);
-        func_001B3978(name);
+        fillPlayerList(1);
+        selectPlayer(name);
         break;
     }
     case 0xDC:
         if (!LobbyMan::mLobbyMan->func_0025DA90()) {
-            func_001A8A40(new ("cFEStateLobbyMenu", 0, 0) cFEStateLobbyMenu(mpEngine));
+            gotoState(new ("cFEStateLobbyMenu", 0, 0) cFEStateLobbyMenu(mpEngine));
         } else {
-            func_001B2378(1);
+            fillPlayerList(1);
         }
         break;
     case 0xE8: {
@@ -2629,16 +2629,16 @@ int cFEStateChatRoom::func_001A8E40(int event, void* data)
         popup->info.setPopupMessage(GetHashValue32("kT_POPUP235Abuse"));
         popup->info.setPopupOptionNames(0, GetHashValue32("kT_BTNOK"));
         popup->info.miMiscData = 0x804;
-        func_001A9BC0(popup);
+        showPopup(popup);
         break;
     }
     case 0xDE:
         if (!Unknown6F8) {
-            func_001B2CD0(static_cast<tUnknownChatMessage*>(data));
+            addChatMessage(static_cast<tUnknownChatMessage*>(data));
         }
         break;
     case 0xE1:
-        func_001B2378(1);
+        fillPlayerList(1);
         break;
     case 0xEA:
     case 0xEB:
@@ -2654,15 +2654,15 @@ int cFEStateChatRoom::func_001A8E40(int event, void* data)
         break;
     default:
         func_001AB3D0(func_001A98B0(), 1);
-        return cFEStateNet::func_001A8E40(event, data);
+        return cFEStateNet::onNetEvent(event, data);
     }
     return 0;
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetchallenge", func_001B3BF0__16cFEStateChatRoom);
+INCLUDE_ASM("fe/festatenetchallenge", updatePlayerList__16cFEStateChatRoom);
 #ifdef SKIP_ASM
-void cFEStateChatRoom::func_001B3BF0()
+void cFEStateChatRoom::updatePlayerList()
 {
     int numPlayers = LobbyMan::mLobbyMan->func_0025F1B0();
     for (int i = 0; i < 6; i++) {
@@ -2677,7 +2677,7 @@ void cFEStateChatRoom::func_001B3BF0()
             } else {
                 tUnknownRoomPlayer info;
                 LobbyMan::mLobbyMan->func_0025F288(player, &info);
-                func_001AAD50(mpScreen, i, info.Unknown10);
+                showConnectionQuality(mpScreen, i, info.Unknown10);
             }
         } else {
             Unknown6D0[i]->setVisible(false);
@@ -2728,7 +2728,7 @@ void cFEStateChatRoom::func_001B3D20(int item, bool unknown)
     pos.y += 3.0f;
     highlight->setPosition(pos);
     highlight->setVisible(true);
-    func_001B27B0(entry->getMiscData());
+    showPlayerInfo(entry->getMiscData());
     entry->setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
 }
 #endif

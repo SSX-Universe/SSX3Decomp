@@ -48,39 +48,39 @@ public:
     virtual void onWidgetEvent(cUIThing* widget, unsigned int event);
     virtual int onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int item);
 
-    static int func_00198DA0(const void* first, const void* second); // qsort order of two items
-    void func_0019A1E0(); // shows the item once its file has loaded
-    int func_0019A098(const char* name); // the texture of the named shape in the icon file, or -1
-    void func_0019A238();
-    void func_0019A4E8(bool delay); // requests the selected item's preview
+    static int compareItems(const void* first, const void* second); // qsort order of two items
+    void updateIconTexturesLoad(); // shows the item once its file has loaded
+    int getIconID(const char* name); // the texture of the named shape in the icon file, or -1
+    void initInventoryPreview();
+    void startLargePreviewLoad(bool delay); // requests the selected item's preview
     // Whether a folder holds a listed item (for the two lists).
-    int func_0019AFD0(cUnknownBoltDB* db, cBEProfileLib* profile, int folder);
-    int func_0019B098(cUnknownBoltDB* db, cBEProfileLib* profile, int folder);
+    int hasOwnedItems(cUnknownBoltDB* db, cBEProfileLib* profile, int folder); // descriptive name
+    int isFolderSoldOut(cUnknownBoltDB* db, cBEProfileLib* profile, int folder); // descriptive name
     bool func_0019BEE8(); // equips the selected item
-    void func_0019A308();
-    void func_0019A3D0(); // switches between buying and equipping
-    void func_0019A498(); // releases the preview file
-    void func_0019A638();
-    void func_0019A758();
-    void func_0019A798();
-    void func_0019A9B8();
-    void func_0019AA08();
-    void func_0019AB78();
-    void func_0019ACA0();
-    void func_0019AD18(int delta); // scrolls the visible rows
-    int func_0019B180(int folder); // lists the folder's items; returns how many
-    int func_0019B458(int index); // removes an item from the list
-    int func_0019B518();          // fills the visible rows
-    int func_0019B598();
-    void func_0019B618(int unknown1, int unknown2);
-    void func_0019B7E0(int row);
-    void func_0019BA60(int row);
-    void func_0019BBA0(); // shows the price
-    void func_0019BC90(); // places the scroll thumb
-    void func_0019BD48(int unknown);
-    void func_0019BE80(); // looks the selected item's price up
+    void initStorePreview();
+    void switchEquipMode(); // switches between buying and equipping
+    void cancelLargePreviewLoad(); // releases the preview file
+    void updatePreviewLoad();
+    void cancelPreviewLoad();
+    void updateHelpText();
+    void updateItemInfo(); // descriptive name
+    void updateEquipInfo(); // descriptive name
+    void updateBuyInfo(); // descriptive name
+    void updateCharacterModel();
+    void scrollMenu(int delta); // scrolls the visible rows
+    int buildItemList(int folder); // lists the folder's items; returns how many
+    int removeItem(int index); // removes an item from the list
+    int drawEquipRows();          // fills the visible rows
+    int drawBuyRows(); // descriptive name
+    void refreshMenu(int unknown1, int unknown2); // descriptive name
+    void drawEquipRow(int row); // descriptive name
+    void drawBuyRow(int row); // descriptive name
+    void updateBankWidget(); // shows the price
+    void updatePolyBar(); // places the scroll thumb
+    void updatePolyEquipPreviewBar(int unknown);
+    void updatePrice(); // looks the selected item's price up
     void update3DPositions(); // PSP name
-    void func_0019C7E8(tUnknownEquipItem* item); // opens the buy popup
+    void openBuyPopup(tUnknownEquipItem* item); // opens the buy popup
     void updateHeading(int unknown);
     bool isEquipMode(); // descriptive name (mMode == 1), after switchEquipMode
     // PSP names; the PSP's return bool, the PS2 copies pass the int members straight through.

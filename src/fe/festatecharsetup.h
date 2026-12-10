@@ -13,7 +13,7 @@ class cTextureElement;
 
 // Sizes a bar picture to scale times its texture's part of a 256 pixel page, or hides it without a
 // texture (unnamed).
-void func_00183D08(cUIThing* thing, const cTextureElement* element, float scale);
+void setSizeToTexture(cUIThing* thing, const cTextureElement* element, float scale);
 
 // The cheat character select screen. PSP member names; the PS2 has room for 30 characters (82 in the PSP
 // build). Only the members used by decompiled code are declared.
@@ -95,9 +95,9 @@ public:
     // Unnamed (see docs/unnamed_symbols.md).
     void func_00183B08(); // shows the "choose" help and its arrow
     void func_00183C08(); // shows the "custom" help and its arrow
-    void func_00183DE0(); // fills the trick list for the selected grab and lays out the button instructions
-    void func_00184780(bool visible); // shows or hides the sixth button instruction
-    void func_00184520();
+    void sizeButtonIcons(); // fills the trick list for the selected grab and lays out the button instructions
+    void previewVisible(bool visible); // shows or hides the sixth button instruction
+    void updateTrickMenu();
     virtual void onUpdate();
     virtual void onPopupEvent(cUIState* popup, unsigned int event);
     virtual void onWidgetEvent(cUIThing* widget, unsigned int event);

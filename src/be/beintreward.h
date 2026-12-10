@@ -108,7 +108,7 @@ public:
     // Picks a random bolt-on of one category (0-2), or one flagged 0x800, among those the career doesn't
     // have yet; -1 when there is none. See docs/unnamed_symbols.md.
     int func_00156C70(int profile, int character, int category) const;
-    int func_00156EE0(int profile, int character) const;
+    int getNumUnownedBolts(int profile, int character) const; // descriptive name
     // A random reward of one kind that isn't owned yet, or -1.
     int getRandomLockedRewardIndex(int profile, int character, int kind) const;
     // Unlocks peak 2 or 3 (3 unlocks both), noting it under the award.

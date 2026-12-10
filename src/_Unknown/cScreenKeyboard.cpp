@@ -36,20 +36,20 @@ cScreenKeyboard::cScreenKeyboard(cUIState* state) : cUIScreen(state)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/cScreenKeyboard", func_001805D8__15cScreenKeyboardPCc);
+INCLUDE_ASM("_Unknown/cScreenKeyboard", setInputText__15cScreenKeyboardPCc);
 #ifdef SKIP_ASM
 // Sets the text and puts the cursor at its end.
-void cScreenKeyboard::func_001805D8(const char* text)
+void cScreenKeyboard::setInputText(const char* text)
 {
     strcpy(mHiScoreName, text);
     mCursorPos = strlen(mHiScoreName);
 }
 #endif
 
-INCLUDE_ASM("_Unknown/cScreenKeyboard", func_00180618__15cScreenKeyboard);
+INCLUDE_ASM("_Unknown/cScreenKeyboard", kbMoveLeft__15cScreenKeyboard);
 #ifdef SKIP_ASM
 // Moves the selected key left, wrapping within its row; without the space key, "END" steps over it.
-void cScreenKeyboard::func_00180618()
+void cScreenKeyboard::kbMoveLeft()
 {
     int key = mCurrentKey;
     if (key == 0 || key == 10 || key == 20 || key == 30) {
@@ -62,10 +62,10 @@ void cScreenKeyboard::func_00180618()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/cScreenKeyboard", func_00180678__15cScreenKeyboard);
+INCLUDE_ASM("_Unknown/cScreenKeyboard", kbMoveRight__15cScreenKeyboard);
 #ifdef SKIP_ASM
 // Moves the selected key right, wrapping within its row; without the space key, "->" steps over it.
-void cScreenKeyboard::func_00180678()
+void cScreenKeyboard::kbMoveRight()
 {
     int key = mCurrentKey;
     if (key == 9 || key == 19 || key == 29 || key == 39) {
@@ -78,10 +78,10 @@ void cScreenKeyboard::func_00180678()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/cScreenKeyboard", func_001806D8__15cScreenKeyboard);
+INCLUDE_ASM("_Unknown/cScreenKeyboard", kbMoveUp__15cScreenKeyboard);
 #ifdef SKIP_ASM
 // Moves the selected key up a row, wrapping to the bottom; the digit row is skipped when numbers are off.
-void cScreenKeyboard::func_001806D8()
+void cScreenKeyboard::kbMoveUp()
 {
     int key = mCurrentKey;
     if (key >= 0 && key <= 9) {
@@ -102,10 +102,10 @@ void cScreenKeyboard::func_001806D8()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/cScreenKeyboard", func_00180768__15cScreenKeyboard);
+INCLUDE_ASM("_Unknown/cScreenKeyboard", kbMoveDown__15cScreenKeyboard);
 #ifdef SKIP_ASM
 // Moves the selected key down a row, wrapping to the top (the digits, or the first letters when numbers are off).
-void cScreenKeyboard::func_00180768()
+void cScreenKeyboard::kbMoveDown()
 {
     int key = mCurrentKey;
     if (key >= 30 && key <= 39) {
@@ -122,19 +122,19 @@ void cScreenKeyboard::func_00180768()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/cScreenKeyboard", func_001807C8__15cScreenKeyboard);
+INCLUDE_ASM("_Unknown/cScreenKeyboard", toggleShift__15cScreenKeyboard);
 #ifdef SKIP_ASM
 // Toggles shift.
-void cScreenKeyboard::func_001807C8()
+void cScreenKeyboard::toggleShift()
 {
     mShiftOn ^= 1;
 }
 #endif
 
-INCLUDE_ASM("_Unknown/cScreenKeyboard", func_001807D8__15cScreenKeyboard);
+INCLUDE_ASM("_Unknown/cScreenKeyboard", getPasswordText__15cScreenKeyboard);
 #ifdef SKIP_ASM
 // The text masked with '*' (for passwords).
-char* cScreenKeyboard::func_001807D8()
+char* cScreenKeyboard::getPasswordText()
 {
     int length = strlen(mHiScoreName);
     for (int i = 0; i < length; i++) {
@@ -145,10 +145,10 @@ char* cScreenKeyboard::func_001807D8()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/cScreenKeyboard", func_00180840__15cScreenKeyboard);
+INCLUDE_ASM("_Unknown/cScreenKeyboard", pressKey__15cScreenKeyboard);
 #ifdef SKIP_ASM
 // Presses the selected key, then tells the state: event 0xD for "END", 0xC for the others.
-void cScreenKeyboard::func_00180840()
+void cScreenKeyboard::pressKey()
 {
     int key = mCurrentKey;
     if (key >= 0 && key <= 9) {
@@ -177,10 +177,10 @@ void cScreenKeyboard::func_00180840()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/cScreenKeyboard", func_001809B0__15cScreenKeyboardiPc);
+INCLUDE_ASM("_Unknown/cScreenKeyboard", getKeyObjName__15cScreenKeyboardiPc);
 #ifdef SKIP_ASM
 // A key's text widget name: "keyboard_" and the key's character, or arrLeft, arrRight, spc or end.
-void cScreenKeyboard::func_001809B0(int key, char* name)
+void cScreenKeyboard::getKeyObjName(int key, char* name)
 {
     char letter[2];
     strcpy(name, "keyboard_");
@@ -204,10 +204,10 @@ void cScreenKeyboard::func_001809B0(int key, char* name)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/cScreenKeyboard", func_00180A90__15cScreenKeyboardiPc);
+INCLUDE_ASM("_Unknown/cScreenKeyboard", getCursorObjName__15cScreenKeyboardiPc);
 #ifdef SKIP_ASM
-// A key's cursor widget name: "cursor_" and the same suffix as func_001809B0.
-void cScreenKeyboard::func_00180A90(int key, char* name)
+// A key's cursor widget name: "cursor_" and the same suffix as getKeyObjName.
+void cScreenKeyboard::getCursorObjName(int key, char* name)
 {
     char letter[2];
     strcpy(name, "cursor_");
@@ -273,12 +273,12 @@ void cScreenKeyboard::initScreenKeyboard(cUIScreen* screen)
     label[0] = 'A';
     label[1] = '\0';
     for (int i = 0; i < 26; i++) {
-        func_001809B0(i + 10, name);
+        getKeyObjName(i + 10, name);
         thing = screen->getObjectByHashName(GetHashValue32(name));
         if (thing) {
             static_cast<cUIText*>(thing)->setAsciiString(label);
         }
-        func_00180A90(i + 10, name);
+        getCursorObjName(i + 10, name);
         thing = screen->getObjectByHashName(GetHashValue32(name));
         if (thing) {
             thing->setVisible(false);
@@ -287,12 +287,12 @@ void cScreenKeyboard::initScreenKeyboard(cUIScreen* screen)
     }
     label[0] = '0';
     for (int i = 0; i < 10; i++) {
-        func_001809B0(i, name);
+        getKeyObjName(i, name);
         thing = screen->getObjectByHashName(GetHashValue32(name));
         if (thing) {
             static_cast<cUIText*>(thing)->setAsciiString(label);
         }
-        func_00180A90(i, name);
+        getCursorObjName(i, name);
         thing = screen->getObjectByHashName(GetHashValue32(name));
         if (thing) {
             thing->setVisible(false);
@@ -303,7 +303,7 @@ void cScreenKeyboard::initScreenKeyboard(cUIScreen* screen)
     if (thing) {
         thing->setVisible(true);
     }
-    func_001805D8("mypro1");
+    setInputText("mypro1");
     thing = screen->getObjectByHashName(GetHashValue32("profilename"));
     if (thing) {
         static_cast<cUIText*>(thing)->setAsciiString(mHiScoreName);
@@ -317,25 +317,25 @@ INCLUDE_ASM("_Unknown/cScreenKeyboard", onInput__15cScreenKeyboardPC8cUIInput);
 bool cScreenKeyboard::onInput(const cUIInput* input)
 {
     char name[32];
-    func_00180A90(mCurrentKey, name);
+    getCursorObjName(mCurrentKey, name);
     cUIThing* thing = getObjectByHashName(GetHashValue32(name));
     if (thing) {
         thing->setVisible(false);
     }
     if (input->isLeft()) {
-        func_00180618();
+        kbMoveLeft();
     } else if (input->isRight()) {
-        func_00180678();
+        kbMoveRight();
     } else if (input->isUp()) {
-        func_001806D8();
+        kbMoveUp();
     } else if (input->isDown()) {
-        func_00180768();
+        kbMoveDown();
     } else if (input->isNext()) {
-        func_00180840();
+        pressKey();
     } else if (input->isRShift2()) {
-        func_001807C8();
+        toggleShift();
     }
-    func_00180A90(mCurrentKey, name);
+    getCursorObjName(mCurrentKey, name);
     thing = getObjectByHashName(GetHashValue32(name));
     if (thing) {
         thing->setVisible(true);

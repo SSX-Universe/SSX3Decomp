@@ -16,18 +16,18 @@ cBEProfileLib::~cBEProfileLib()
 }
 #endif
 
-INCLUDE_ASM("be/bedbprofile", func_001513B8__13cBEProfileLib);
+INCLUDE_ASM("be/bedbprofile", equipDefaultBolts__13cBEProfileLib);
 #ifdef SKIP_ASM
 extern tBERelationDB D_004A1218[];
 extern const char D_0045A7A8[];
 
-void cBEProfileLib::func_001513B8()
+void cBEProfileLib::equipDefaultBolts()
 {
     cUnknownBoltDB* db = &gBoltDB;
     int numDefaults = db->func_0014DC40(UnknownBC0);
     tUnknownBoltRecord0C* defaults = db->func_0014DC50(UnknownBC0);
     for (int i = 0; i < numDefaults; i++, defaults++) {
-        func_00151C90(defaults->Unknown06, 1);
+        setBoltEquipped(defaults->Unknown06, 1);
     }
     for (int i = 0; i < Unknown28C; i++) {
         tBEProfileSlot* slot = &Unknown290[i];
@@ -35,15 +35,15 @@ void cBEProfileLib::func_001513B8()
             slot->Unknown2 |= 0x26;
         }
     }
-    int numBolts = db->func_0014D988(UnknownBC0);
-    tUnknownCharBolt* bolt = db->func_0014D998(UnknownBC0);
+    int numBolts = db->getNumCharBolts(UnknownBC0);
+    tUnknownCharBolt* bolt = db->getCharBolts(UnknownBC0);
     bool changed = false;
     for (int j = 0; j < numBolts; j++, bolt++) {
         if (bolt->getUnknown0E() == 0) {
             findSlot(bolt->BoltID)->Unknown2 |= 2;
         } else if (bolt->getUnknown0E() == -1) {
             findSlot(bolt->BoltID)->Unknown2 |= 2;
-            func_00151C90(bolt->BoltID, 1);
+            setBoltEquipped(bolt->BoltID, 1);
             changed = true;
         }
     }
@@ -60,9 +60,9 @@ void cBEProfileLib::func_001513B8()
 }
 #endif
 
-INCLUDE_ASM("be/bedbprofile", func_001515B8__13cBEProfileLib);
+INCLUDE_ASM("be/bedbprofile", restoreEquipped__13cBEProfileLib);
 #ifdef SKIP_ASM
-void cBEProfileLib::func_001515B8()
+void cBEProfileLib::restoreEquipped()
 {
     int count = Unknown28C;
     for (int i = 0; i < count; i++) {
@@ -76,13 +76,13 @@ void cBEProfileLib::func_001515B8()
 }
 #endif
 
-INCLUDE_ASM("be/bedbprofile", func_00151600__13cBEProfileLibii);
+INCLUDE_ASM("be/bedbprofile", init__13cBEProfileLibii);
 #ifdef SKIP_ASM
 // Resets one character's career record; with resetSlots, the bolt slot table too.
-void cBEProfileLib::func_00151600(int character, int resetSlots)
+void cBEProfileLib::init(int character, int resetSlots)
 {
     if (resetSlots) {
-        func_00151A88(character);
+        initSlots(character);
     }
     bPeak1RivalPtsChallengePlayed = 0;
     bPeak2RivalPtsChallengePlayed = 0;
@@ -139,7 +139,7 @@ void cBEProfileLib::func_00151600(int character, int resetSlots)
     statDB = cBELibrary::statDefault[character].start;
     mMoney = 0;
     mTotalMoneyEarned = 0;
-    func_001519E0(UnknownBC0);
+    initAggression(UnknownBC0);
     func_00150558(UnknownBC0, &UnknownBE6);
     memset(mCareerHighlights, 0, sizeof(mCareerHighlights));
     memset(&mCareerBests, 0, sizeof(mCareerBests));
@@ -159,9 +159,9 @@ void cBEProfileLib::func_00151600(int character, int resetSlots)
 }
 #endif
 
-INCLUDE_ASM("be/bedbprofile", func_001519E0__13cBEProfileLibi);
+INCLUDE_ASM("be/bedbprofile", initAggression__13cBEProfileLibi);
 #ifdef SKIP_ASM
-void cBEProfileLib::func_001519E0(int character)
+void cBEProfileLib::initAggression(int character)
 {
     tBERelationDB relation = D_004A1218[0];
     for (int i = 0; i < 10; i++) {
@@ -177,12 +177,12 @@ void cBEProfileLib::func_001519E0(int character)
 }
 #endif
 
-INCLUDE_ASM("be/bedbprofile", func_00151A88__13cBEProfileLibi);
+INCLUDE_ASM("be/bedbprofile", initSlots__13cBEProfileLibi);
 #ifdef SKIP_ASM
-void cBEProfileLib::func_00151A88(int character)
+void cBEProfileLib::initSlots(int character)
 {
-    tUnknownCharBolt* bolt = gBoltDB.func_0014D998(character);
-    int numBolts = gBoltDB.func_0014D988(character);
+    tUnknownCharBolt* bolt = gBoltDB.getCharBolts(character);
+    int numBolts = gBoltDB.getNumCharBolts(character);
     UnknownBC0 = character;
     Unknown28C = numBolts;
     if (Unknown288 == 0) {
@@ -202,7 +202,7 @@ void cBEProfileLib::func_00151A88(int character)
         slot->Unknown0 = -1;
         slot->Unknown2 = 0;
     }
-    func_001513B8();
+    equipDefaultBolts();
 }
 #endif
 
@@ -222,9 +222,9 @@ void cBEProfileLib::func_00151BD0()
 }
 #endif
 
-INCLUDE_ASM("be/bedbprofile", func_00151C20__13cBEProfileLibi);
+INCLUDE_ASM("be/bedbprofile", getSlotBoltID__13cBEProfileLibi);
 #ifdef SKIP_ASM
-int cBEProfileLib::func_00151C20(int slot)
+int cBEProfileLib::getSlotBoltID(int slot)
 {
     if (slot >= Unknown28C) {
         return -1;
@@ -234,9 +234,9 @@ int cBEProfileLib::func_00151C20(int slot)
 }
 #endif
 
-INCLUDE_ASM("be/bedbprofile", func_00151C48__13cBEProfileLibib);
+INCLUDE_ASM("be/bedbprofile", setBoltOwned__13cBEProfileLibib);
 #ifdef SKIP_ASM
-void cBEProfileLib::func_00151C48(int id, bool value)
+void cBEProfileLib::setBoltOwned(int id, bool value)
 {
     int slot = Unknown288[id];
     tBEProfileSlot* entry = slot >= 0 ? &Unknown290[slot] : 0;
@@ -248,11 +248,11 @@ void cBEProfileLib::func_00151C48(int id, bool value)
 }
 #endif
 
-INCLUDE_ASM("be/bedbprofile", func_00151C90__13cBEProfileLibib);
+INCLUDE_ASM("be/bedbprofile", setBoltEquipped__13cBEProfileLibib);
 #ifdef SKIP_ASM
-int cBEProfileLib::func_00151C90(int boltID, bool equip)
+int cBEProfileLib::setBoltEquipped(int boltID, bool equip)
 {
-    cUnknownBoltDB* db = cBEBoltInterface::func_0014BDB8();
+    cUnknownBoltDB* db = cBEBoltInterface::getBoltDB();
     tUnknownCharBolt* bolt = db->getBolt(UnknownBC0, boltID);
     tBEProfileSlot* slot = findSlot(boltID);
     int exclusive = bolt->Unknown34 & 1;
@@ -271,15 +271,15 @@ int cBEProfileLib::func_00151C90(int boltID, bool equip)
         }
         if (exclusive) {
             int parent = bolt->ParentBoltID;
-            tUnknownCharBolt* other = db->func_0014D558(UnknownBC0, parent);
-            int count = db->func_0014D4C8(UnknownBC0, parent);
+            tUnknownCharBolt* other = db->getChildBolts(UnknownBC0, parent);
+            int count = db->getNumChildBolts(UnknownBC0, parent);
             for (int i = 0; i < count; i++, other++) {
                 if (other->BoltID != boltID) {
                     int index = Unknown288[other->BoltID];
                     if (index >= 0) {
                         tBEProfileSlot* entry = &Unknown290[index];
                         if ((entry->Unknown2 & 0x10) || (other->Unknown34 & 8)) {
-                            if (!func_00151C90(other->BoltID, 0)) {
+                            if (!setBoltEquipped(other->BoltID, 0)) {
                                 return 0;
                             }
                         }
@@ -288,16 +288,16 @@ int cBEProfileLib::func_00151C90(int boltID, bool equip)
             }
         }
     } else if (wasEquipped || always) {
-        tUnknownCharBolt* child = db->func_0014D558(UnknownBC0, boltID);
-        int count = db->func_0014D4C8(UnknownBC0, boltID);
+        tUnknownCharBolt* child = db->getChildBolts(UnknownBC0, boltID);
+        int count = db->getNumChildBolts(UnknownBC0, boltID);
         for (int i = 0; i < count; i++, child++) {
-            if (!func_00151C90(child->BoltID, 0)) {
+            if (!setBoltEquipped(child->BoltID, 0)) {
                 return 0;
             }
         }
     }
     if ((equip && !wasEquipped) || (!equip && wasEquipped)) {
-        if (!func_00151EF0(boltID, equip)) {
+        if (!checkBoltRules(boltID, equip)) {
             return 0;
         }
     }
@@ -305,11 +305,11 @@ int cBEProfileLib::func_00151C90(int boltID, bool equip)
 }
 #endif
 
-INCLUDE_ASM("be/bedbprofile", func_00151EF0__13cBEProfileLibii);
+INCLUDE_ASM("be/bedbprofile", checkBoltRules__13cBEProfileLibii);
 #ifdef SKIP_ASM
-int cBEProfileLib::func_00151EF0(int boltID, int equip)
+int cBEProfileLib::checkBoltRules(int boltID, int equip)
 {
-    cUnknownBoltDB* db = cBEBoltInterface::func_0014BDB8();
+    cUnknownBoltDB* db = cBEBoltInterface::getBoltDB();
     int count = 0;
     tUnknownBoltRecord08* rule = db->func_0014DB40(UnknownBC0, boltID, equip, &count);
     tBEProfileSlot* slot = findSlot(boltID);
@@ -333,7 +333,7 @@ int cBEProfileLib::func_00151EF0(int boltID, int equip)
                 } else {
                     slot->Unknown2 &= ~0x10;
                 }
-            } else if (!func_00151C90(other->Unknown0, rule->Unknown09 != 0)) {
+            } else if (!setBoltEquipped(other->Unknown0, rule->Unknown09 != 0)) {
                 return 0;
             }
         }
@@ -346,15 +346,15 @@ INCLUDE_ASM("be/bedbprofile", func_001520E8__13cBEProfileLibPi);
 #ifdef SKIP_ASM
 int cBEProfileLib::func_001520E8(int* found)
 {
-    cUnknownBoltDB* db = cBEBoltInterface::func_0014BDB8();
-    int numBolts = db->func_0014D988(UnknownBC0);
-    tUnknownCharBolt* bolt = db->func_0014D998(UnknownBC0);
+    cUnknownBoltDB* db = cBEBoltInterface::getBoltDB();
+    int numBolts = db->getNumCharBolts(UnknownBC0);
+    tUnknownCharBolt* bolt = db->getCharBolts(UnknownBC0);
     *found = 0;
     for (int i = 0; i < numBolts; i++, bolt++) {
         if (bolt->Unknown34 & 0x1000) {
             if (findSlot(bolt->BoltID)->Unknown2 & 0x10) {
                 *found = 1;
-                if (!func_00151EF0(bolt->BoltID, 1)) {
+                if (!checkBoltRules(bolt->BoltID, 1)) {
                     return 0;
                 }
             }
@@ -369,7 +369,7 @@ INCLUDE_ASM("be/bedbprofile", func_001521F0__13cBEProfileLib);
 int cBEProfileLib::func_001521F0()
 {
     int result = 1;
-    cUnknownBoltDB* db = cBEBoltInterface::func_0014BDB8();
+    cUnknownBoltDB* db = cBEBoltInterface::getBoltDB();
     tUnknownBoltRecord0C* defaults = db->func_0014DC50(UnknownBC0);
     int numDefaults = db->func_0014DC40(UnknownBC0);
     for (int i = 0; i < numDefaults; i++, defaults++) {
@@ -382,7 +382,7 @@ int cBEProfileLib::func_001521F0()
             }
         }
         if (j == count) {
-            if (!func_00151C90(defaults->Unknown06, 1)) {
+            if (!setBoltEquipped(defaults->Unknown06, 1)) {
                 result = 0;
                 break;
             }
@@ -392,17 +392,17 @@ int cBEProfileLib::func_001521F0()
 }
 #endif
 
-INCLUDE_ASM("be/bedbprofile", func_00152340__13cBEProfileLibi);
+INCLUDE_ASM("be/bedbprofile", isBoltEquipped__13cBEProfileLibi);
 #ifdef SKIP_ASM
-int cBEProfileLib::func_00152340(int id)
+int cBEProfileLib::isBoltEquipped(int id)
 {
     return (getSlot(id)->Unknown2 & 0x10) > 0;
 }
 #endif
 
-INCLUDE_ASM("be/bedbprofile", func_00152368__13cBEProfileLibii);
+INCLUDE_ASM("be/bedbprofile", hasSlotFlags__13cBEProfileLibii);
 #ifdef SKIP_ASM
-int cBEProfileLib::func_00152368(int id, int mask)
+int cBEProfileLib::hasSlotFlags(int id, int mask)
 {
     return (~static_cast<unsigned short>(getSlot(id)->Unknown2) & mask) == 0;
 }
@@ -417,11 +417,11 @@ tBETrackScore* cBECharProfileDB::getScoreStats(eBELocationID location, eBEGameEv
 }
 #endif
 
-INCLUDE_ASM("be/bedbprofile", func_001523E8__13cBEProfileLib9eBEPeakID);
+INCLUDE_ASM("be/bedbprofile", hasVisitedPeak__13cBEProfileLib9eBEPeakID);
 #ifdef SKIP_ASM
 #include "be/belibrary.h"
 
-bool cBEProfileLib::func_001523E8(eBEPeakID peak)
+bool cBEProfileLib::hasVisitedPeak(eBEPeakID peak)
 {
     unsigned int masks[3] = { 0x64923, 0x18924C, 0x21A490 };
     return (mVisitLocFlags & masks[peak]) != 0;
@@ -441,9 +441,9 @@ void cBEProfileLib::setLocationVisited(eBELocationID location, bool visited)
 }
 #endif
 
-INCLUDE_ASM("be/bedbprofile", func_00152460__16cBECharProfileDB13eBELocationID12eBEGameEventUi);
+INCLUDE_ASM("be/bedbprofile", updateScoreStats__16cBECharProfileDB13eBELocationID12eBEGameEventUi);
 #ifdef SKIP_ASM
-bool cBECharProfileDB::func_00152460(eBELocationID location, eBEGameEvent event, unsigned int score)
+bool cBECharProfileDB::updateScoreStats(eBELocationID location, eBEGameEvent event, unsigned int score)
 {
     int type = cBELibrary::getScoreType(location, event);
     if (type == 26)
@@ -477,9 +477,9 @@ bool cBECharProfileDB::func_00152460(eBELocationID location, eBEGameEvent event,
 }
 #endif
 
-INCLUDE_ASM("be/bedbprofile", func_00152528__16cBECharProfileDB13eBELocationID12eBEGameEventi);
+INCLUDE_ASM("be/bedbprofile", updateMedalStats__16cBECharProfileDB13eBELocationID12eBEGameEventi);
 #ifdef SKIP_ASM
-bool cBECharProfileDB::func_00152528(eBELocationID location, eBEGameEvent event, int medal)
+bool cBECharProfileDB::updateMedalStats(eBELocationID location, eBEGameEvent event, int medal)
 {
     if (medal != -1) {
         int type = cBELibrary::getScoreType(location, event);

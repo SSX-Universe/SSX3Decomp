@@ -69,11 +69,11 @@ const char* D_00440FD8[4] = {D_004A1568, D_004A1570, D_004A1578, 0};
 const char* D_00440FE8[4] = {D_0045DE60, D_0045DE70, D_0045DE88, 0};
 const char* D_00440FF8[4] = {D_0045DEA0, D_0045DEB0, D_0045DEC0, 0};
 
-INCLUDE_ASM("fe/festateoptions", func_00187D38__FPCc);
+INCLUDE_ASM("fe/festateoptions", applyCheatCode__FPCc);
 #ifdef SKIP_ASM
 // Applies the typed cheat code (case-insensitive, matched by hash); returns 1 when it is one.
 // 99.94%: two saved registers are swapped, see docs/problematic_functions.md.
-int func_00187D38(const char* code)
+int applyCheatCode(const char* code)
 {
     cBEEconInterface* econ = static_cast<cBEEconInterface*>(cBE::getBE()->getInterface(kInt_Economy));
     cBERewardInterface* reward =
@@ -252,10 +252,10 @@ int func_00187D38(const char* code)
     if (GetHashValue32(buffer) == 0xBCF3974) {
         for (int profile = 0; profile < 3; profile++) {
             for (int character = 0; character < 10; character++) {
-                cUnknownBoltDB* db = cBEBoltInterface::func_0014BDB8();
-                tUnknownCharBolt* item = db->func_0014D998(character);
-                int count = db->func_0014D988(character);
-                cBEProfileLib* career = bolt->func_0014AD28(profile, character);
+                cUnknownBoltDB* db = cBEBoltInterface::getBoltDB();
+                tUnknownCharBolt* item = db->getCharBolts(character);
+                int count = db->getNumCharBolts(character);
+                cBEProfileLib* career = bolt->getCareer(profile, character);
                 for (int i = 0; i < count; i++, item++) {
                     // The three identical branches are what retail's compare chain needs.
                     int parent;
@@ -268,8 +268,8 @@ int func_00187D38(const char* code)
                     } else {
                         continue;
                     }
-                    if (db->func_0014D908(item, parent)) {
-                        career->func_00151C48(item->BoltID, true);
+                    if (db->hasParentBolt(item, parent)) {
+                        career->setBoltOwned(item->BoltID, true);
                     }
                 }
             }
@@ -279,12 +279,12 @@ int func_00187D38(const char* code)
     if (GetHashValue32(buffer) == 0x70694D5) {
         for (int profile = 0; profile < 3; profile++) {
             for (int character = 0; character < 10; character++) {
-                tUnknownCharBolt* item = cBEBoltInterface::func_0014BDB8()->func_0014D998(character);
-                int count = cBEBoltInterface::func_0014BDB8()->func_0014D988(character);
-                cBEProfileLib* career = bolt->func_0014AD28(profile, character);
+                tUnknownCharBolt* item = cBEBoltInterface::getBoltDB()->getCharBolts(character);
+                int count = cBEBoltInterface::getBoltDB()->getNumCharBolts(character);
+                cBEProfileLib* career = bolt->getCareer(profile, character);
                 for (int i = 0; i < count; i++, item++) {
                     if (item->Unknown02[0] == 1) {
-                        career->func_00151C48(item->BoltID, true);
+                        career->setBoltOwned(item->BoltID, true);
                     }
                 }
             }
@@ -397,7 +397,7 @@ void cFEStateOptions::onWidgetEvent(cUIThing* widget, unsigned int event)
         }
         break;
     case cUIState::kONKEYBOARDEND: {
-        int result = func_00187D38(mpKeyboard->mszEditString);
+        int result = applyCheatCode(mpKeyboard->mszEditString);
         cUIEngine* engine = getEngine();
         cUISoundInterface* sound = &D_004A5A58;
         if (engine->mpSound) {

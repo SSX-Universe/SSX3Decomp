@@ -2,22 +2,22 @@
 #include "be/belibrary.h"
 #include "realmem.h"
 
-INCLUDE_ASM("be/beprofilelib", func_001567B8__13cBEProfileLibi);
+INCLUDE_ASM("be/beprofilelib", initAll__13cBEProfileLibi);
 #ifdef SKIP_ASM
-void cBEProfileLib::func_001567B8(int unknown)
+void cBEProfileLib::initAll(int unknown)
 {
     for (int i = 0; i < 10; i++) {
-        this[i].func_00151600(i, unknown);
+        this[i].init(i, unknown);
     }
 }
 #endif
 
-INCLUDE_ASM("be/beprofilelib", func_00156810__13cBEProfileLib);
+INCLUDE_ASM("be/beprofilelib", initAllAggression__13cBEProfileLib);
 #ifdef SKIP_ASM
-void cBEProfileLib::func_00156810()
+void cBEProfileLib::initAllAggression()
 {
     for (int i = 0; i < 10; i++) {
-        this[i].func_001519E0(i);
+        this[i].initAggression(i);
     }
 }
 #endif

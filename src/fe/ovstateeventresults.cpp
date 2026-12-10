@@ -549,10 +549,10 @@ bool cOVState_FINAL_STANDINGS::onGainTransition(bool)
                 }
                 if (cBENewRaceInterface::newRace.cGamePath == kGAMEPATH_MULTIPLAYER
                     && i == cGameModeMan::iRanking[human]) {
-                    text->setAsciiString(players->func_00146F88(human));
+                    text->setAsciiString(players->getUserName(human));
                 } else if (cBENewRaceInterface::newRace.cGamePath == kGAMEPATH_MULTIPLAYER
                            && i == cGameModeMan::iRanking[human2]) {
-                    text->setAsciiString(players->func_00146F88(human2));
+                    text->setAsciiString(players->getUserName(human2));
                 } else {
                     text->setAsciiString(characters->getShortNameByCharacter(modes->iCharacters[rider],
                                                                              modes->iCheatCharacters[rider]));
@@ -626,9 +626,9 @@ bool cOVState_FINAL_STANDINGS::onGainTransition(bool)
                 text->setVisible(false);
             } else {
                 if (cGameModeMan::iRanking[human] < cGameModeMan::iRanking[human2]) {
-                    strcpy(text2.wide, players->func_00146F88(human));
+                    strcpy(text2.wide, players->getUserName(human));
                 } else {
-                    strcpy(text2.wide, players->func_00146F88(human2));
+                    strcpy(text2.wide, players->getUserName(human2));
                 }
                 unsigned short message[200];
                 unsigned short* format = SSXApp->FELocale->getStringByHash(GetHashValue32("kT_OVRCMNCongratP1"));
@@ -1245,7 +1245,7 @@ void cUnknownOVState473ED8::onCreateScreen()
     cUIText* title2 = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("title2")));
     if (event < 12) {
         if (event >= 6) {
-            title2->setUnicodeString(func_001FD190(event));
+            title2->setUnicodeString(getPeakEventName(event));
         }
     }
     cUIText* targetLabel =

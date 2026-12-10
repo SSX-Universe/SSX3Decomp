@@ -19,41 +19,41 @@ void func_001E2220(int peak, int second)
     }
     switch (peak) {
     case 0: {
-        if (func_001E3A30(0x22)) {
+        if (getMessageFlag(0x22)) {
             return;
         }
         tUnknownMessageCategory* categories = kCareerMessageCategories;
         if (second) {
-            func_001E3A78(0x22, true);
-            func_001E2FE0(categories[0x22].FirstItem + 1, 0);
+            setMessageFlag(0x22, true);
+            postMessage(categories[0x22].FirstItem + 1, 0);
         } else {
-            func_001E2FE0(categories[0x22].FirstItem, 0);
+            postMessage(categories[0x22].FirstItem, 0);
         }
         break;
     }
     case 1: {
-        if (func_001E3A30(0x24)) {
+        if (getMessageFlag(0x24)) {
             return;
         }
         tUnknownMessageCategory* categories = kCareerMessageCategories;
         if (second) {
-            func_001E3A78(0x24, true);
-            func_001E2FE0(categories[0x24].FirstItem + 1, 0);
+            setMessageFlag(0x24, true);
+            postMessage(categories[0x24].FirstItem + 1, 0);
         } else {
-            func_001E2FE0(categories[0x24].FirstItem, 0);
+            postMessage(categories[0x24].FirstItem, 0);
         }
         break;
     }
     case 2: {
-        if (func_001E3A30(0x26)) {
+        if (getMessageFlag(0x26)) {
             return;
         }
         tUnknownMessageCategory* categories = kCareerMessageCategories;
         if (second) {
-            func_001E3A78(0x26, true);
-            func_001E2FE0(categories[0x26].FirstItem + 1, 0);
+            setMessageFlag(0x26, true);
+            postMessage(categories[0x26].FirstItem + 1, 0);
         } else {
-            func_001E2FE0(categories[0x26].FirstItem, 0);
+            postMessage(categories[0x26].FirstItem, 0);
         }
         break;
     }

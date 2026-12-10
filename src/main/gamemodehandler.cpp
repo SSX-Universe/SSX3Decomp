@@ -238,13 +238,13 @@ void cGMFreestyleHandler::raceFinish(int aiIndex)
                 cGameModeHandler::pManager->iNextHeat = 3;
                 SSXApp->Game->getAI()->getRider(aiIndex)->Unknown100 = 1;
                 if (gamePath == kGAMEPATH_WORLDCIRCUIT && cGameModeMan::iRanking[aiIndex] == 0) {
-                    players->func_00147D20(0);
+                    players->raiseDifficulty(0);
                 }
             } else {
                 cGameModeHandler::pManager->iNextHeat = 1;
                 SSXApp->Game->getAI()->getRider(aiIndex)->Unknown100 = 0;
                 if (gamePath == kGAMEPATH_WORLDCIRCUIT) {
-                    players->func_00147E18(0);
+                    players->lowerDifficulty(0);
                 }
             }
             break;
@@ -274,12 +274,12 @@ void cGMFreestyleHandler::raceFinish(int aiIndex)
             if (failed) {
                 SSXApp->Game->getAI()->getRider(aiIndex)->Unknown100 = 0;
                 if (gamePath == kGAMEPATH_WORLDCIRCUIT) {
-                    players->func_00147E18(0);
+                    players->lowerDifficulty(0);
                 }
             } else {
                 SSXApp->Game->getAI()->getRider(aiIndex)->Unknown100 = 1;
                 if (gamePath == kGAMEPATH_WORLDCIRCUIT) {
-                    players->func_00147D20(0);
+                    players->raiseDifficulty(0);
                 }
             }
             break;
@@ -726,7 +726,7 @@ void cGMRaceHandler::raceFinish(int aiIndex)
                          cGameModeMan::uiFinalScores[1] - cGameModeMan::uiFinalScores[0] > 300) ||
                         (cGameModeHandler::pManager->iHeatNum == 3 &&
                          cGameModeMan::uiFinalScores[1] - cGameModeMan::uiFinalScores[0] > 180)) {
-                        players->func_00147D20(1);
+                        players->raiseDifficulty(1);
                     }
                 }
                 if (cGameModeHandler::pManager->iHeatNum == 3) {
@@ -741,7 +741,7 @@ void cGMRaceHandler::raceFinish(int aiIndex)
                 if (cGameModeHandler::pManager->iHeatNum < 2 ||
                     (cGameModeHandler::pManager->iHeatNum == 2 && cGameModeMan::iRanking[human] >= 4) ||
                     (cGameModeHandler::pManager->iHeatNum == 3 && cGameModeMan::iRanking[human] == 5)) {
-                    players->func_00147E18(1);
+                    players->lowerDifficulty(1);
                 }
             }
         }

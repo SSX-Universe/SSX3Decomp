@@ -99,8 +99,8 @@ void cBENetworkInterface::setSyncData(int player, void* data)
         cBERules::mRules.MyRules = sync->rules.MyRules;
     }
     cBERules::mRules.Bragging[player] = sync->rules.Bragging[player];
-    cBELibrary::profileLib[player][character].func_00151600(character, 1);
-    cBELibrary::profileLib[player][0].func_00156810();
+    cBELibrary::profileLib[player][character].init(character, 1);
+    cBELibrary::profileLib[player][0].initAllAggression();
     for (int i = 0; i < 525; i++) {
         cBELibrary::profileLib[player][character].Unknown290[i] = sync->slots[i];
     }
@@ -129,7 +129,7 @@ INCLUDE_ASM("be/beintnetwork", preInitBE__19cBENetworkInterface);
 #ifdef SKIP_ASM
 void cBENetworkInterface::preInitBE()
 {
-    cBELibrary::profileLib[2][0].func_001567B8(0);
+    cBELibrary::profileLib[2][0].initAll(0);
     if (!networkOpt.bIsHost) {
         cBELibrary::playerDB[1] = cBELibrary::playerDB[0];
         copyProfile(0, 1);

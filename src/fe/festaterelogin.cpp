@@ -43,10 +43,10 @@ void cFEStateRelogin::onWidgetCreate(cUIThing* widget)
 }
 #endif
 
-INCLUDE_ASM("fe/festaterelogin", func_001A8E40__15cFEStateReloginiPv);
+INCLUDE_ASM("fe/festaterelogin", onNetEvent__15cFEStateReloginiPv);
 #ifdef SKIP_ASM
 // The online screens' events: the ones the reconnection handles itself.
-int cFEStateRelogin::func_001A8E40(int event, void* data)
+int cFEStateRelogin::onNetEvent(int event, void* data)
 {
     switch (event) {
     case 0xC9:
@@ -56,7 +56,7 @@ int cFEStateRelogin::func_001A8E40(int event, void* data)
         LobbyMan::mLobbyMan->func_0025CD50(LobbyMan::mLobbyMan->Unknown80);
         break;
     case 0x101:
-        func_001A8A40(new ("cFEStateOnlineMainMenu", 0, 0) cFEStateOnlineMainMenu(mpEngine));
+        gotoState(new ("cFEStateOnlineMainMenu", 0, 0) cFEStateOnlineMainMenu(mpEngine));
         break;
     case 0x111: {
         cBENetworkInterface* network = static_cast<cBENetworkInterface*>(SSXApp->BE->getInterface(kInt_Network));
@@ -66,7 +66,7 @@ int cFEStateRelogin::func_001A8E40(int event, void* data)
         break;
     }
     default:
-        return cFEStateLogin::func_001A8E40(event, data);
+        return cFEStateLogin::onNetEvent(event, data);
     }
     return 0;
 }
@@ -95,7 +95,7 @@ void cFEStateRelogin::func_001BF378(cUIState* popup, unsigned int event)
         mpEngine->getStateStack()->func_0039F698();
         mpEngine->getStateStack()->getCurrentState()->setPendingDelete(true);
         func_002591B8()->func_002636F0(0);
-        func_001A8A40(new ("cFEStateNetConfig", 0, 0) cFEStateNetConfig(mpEngine));
+        gotoState(new ("cFEStateNetConfig", 0, 0) cFEStateNetConfig(mpEngine));
     } else {
         cFEStateNet::onPopupEvent(popup, event);
     }

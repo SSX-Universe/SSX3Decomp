@@ -50,19 +50,19 @@ public:
     virtual int handleEvent(int event, void* data);
     // The base's own slots after cUIState's (0xCC-0x104). updateSkip comes from the derived screens' sibling
     // vtables (reward galleries); treat that name as unconfirmed.
-    virtual void func_001DE868(cUIState* popup); // onWidgetEvent passes its help popup
-    // Screens pushed through func_001A8A40 pass here first; returns null when the state was thrown away.
-    virtual cUIState* func_001A89B0(cUIState* state);
-    virtual void func_001AAB68(); // screen set-up (named getTextureElement from reward-gallery vtables before; the body disagrees)
-    virtual void func_001AA9B0(); // screen set-up (likewise named allocRewards before)
+    virtual void setupHelp(cUIState* popup); // onWidgetEvent passes its help popup
+    // Screens pushed through gotoState pass here first; returns null when the state was thrown away.
+    virtual cUIState* checkConnection(cUIState* state); // descriptive name
+    virtual void updateNotifyHints(); // screen set-up (named getTextureElement from reward-gallery vtables before; the body disagrees)
+    virtual void blinkNotifyHints(); // screen set-up (likewise named allocRewards before)
     // True here, false on the Blank screen and the DNAS error screen; updateSkip picks the buddy presence from it.
     virtual bool func_001DE870();
     virtual int func_001DE8A8(); // nonzero while events can be processed
-    virtual int func_001A8E40(int event, void* data); // the events common to the online screens (0xDC-0x116)
+    virtual int onNetEvent(int event, void* data); // the events common to the online screens (0xDC-0x116)
     virtual void updateSkip();
-    void func_001A8AE8(online::Event* event);
+    void queueEvent(online::Event* event); // descriptive name
     // Pushes popup onto the state stack from the bottom state of this one's parent chain.
-    bool func_001A8A40(cUIState* popup);
+    bool gotoState(cUIState* popup); // descriptive name
     // The state's popup (allocation tag "createPopup"): made on first use, otherwise its info is cleared.
     cScreenPopup* createPopup();
     // onPopupEvent's handlers (unnamed): func_001A94E0 for the popup in Unknown69C, the others by popup id
@@ -77,19 +77,19 @@ public:
     void func_001A9710(cUIState* state, unsigned int event);
     void func_001A93D0(cUIState* state, unsigned int event);
     // Writes one '*' per character of text (at least one space) into Unknown05C (unnamed).
-    void func_001A98B8(const char* text);
-    void func_001A9930(); // unnamed
+    void maskPassword(const char* text); // descriptive name
+    void showConnectionLost(); // unnamed
     void func_001A94D8(); // empty in retail (in the festatenetaccount unit)
     // Unnamed (see docs/unnamed_symbols.md).
-    void func_001A8F98();
-    const unsigned short* func_001AAF90(const struct tUnknownNetErrorReply* reply); // an error's message
+    void showNetInterrupted(); // descriptive name
+    const unsigned short* getErrorMessage(const struct tUnknownNetErrorReply* reply); // an error's message
     void func_001A9CC0(cScreenPopup*& popup, cUIState* state, void* data); // fills the popup for an event
     void func_001A9890(const char* text);
     const char* func_001A98B0();
-    void func_001A9A18(cUIListBox* list, int no);
-    void func_001A9AB8(cUIListBox* list, int off); // fills an on/off list box
-    void func_001A9B58();                          // opens the messenger
-    void func_001AB108();
+    void fillYesNoList(cUIListBox* list, int no); // descriptive name
+    void fillOnOffList(cUIListBox* list, int off); // fills an on/off list box
+    void openMessenger();                          // opens the messenger
+    void showWaitPlayerPopup(); // descriptive name
     void func_001AB178(int event);
     void func_001AB288(int event);
     void func_001AB370(const char* name, int unknown);
@@ -99,25 +99,25 @@ public:
     void func_001ABCD0(const char* name, cUIState* popup, unsigned int event, int unknown);
     void func_001ABC50(const char* name, int* result);
     void func_001ABE58(const char* name, int* result);
-    void func_001ABED8();
+    void showMaxBuddiesPopup(); // descriptive name
     // Open a keyboard popup (stored in Unknown69C) that edits input for target, under the given title (unnamed).
-    void func_001A9090(cUIText* target, const char* title, const char* input, bool password, int miscData,
+    void openKeyboard(cUIText* target, const char* title, const char* input, bool password, int miscData,
                        int maxChars);
-    void func_001A90F0(cUIText* target, const unsigned short* title, const char* input, bool password, int miscData,
+    void openKeyboard(cUIText* target, const unsigned short* title, const char* input, bool password, int miscData,
                        int maxChars);
-    void func_001A9150(cUIText* target, unsigned int titleID, const char* input, bool password, int miscData,
+    void openKeyboard(cUIText* target, unsigned int titleID, const char* input, bool password, int miscData,
                        int maxChars);
-    void func_001A91B0(cUIText* target, bool password, int miscData, int maxChars);
+    void openKeyboard(cUIText* target, bool password, int miscData, int maxChars); // descriptive name
     // Pushes popup on the UI stack, or redraws it if it is already showing (unnamed).
-    void func_001A9BC0(cScreenPopup* popup);
-    // The message text of an error reply, or null (data as func_001A8E40's).
+    void showPopup(cScreenPopup* popup); // descriptive name
+    // The message text of an error reply, or null (data as onNetEvent's).
 
     /* 0x048 */ int Unknown48; // set to 1 by onGainFocus
     /* 0x04C */ int Unknown4C;
     /* 0x050 */ int Unknown50;
     /* 0x054 */ int Unknown54;
     /* 0x058 */ bool Unknown58; // set when the connection popups drop back to an earlier screen
-    /* 0x05C */ char Unknown05C[0x40]; // the last string func_001A98B8 masked
+    /* 0x05C */ char Unknown05C[0x40]; // the last string maskPassword masked
     /* 0x09C */ char Unknown09C[0x600];
     /* 0x69C */ cUIState* Unknown69C; // a popup whose events go to func_001A94E0
     /* 0x6A0 */ cScreenPopup* mPopup; // made on first use by createPopup
@@ -162,7 +162,7 @@ inline bool cFEStateNet::onInputBegin(cUIInput* input)
     return Unknown58;
 }
 
-inline void cFEStateNet::func_001DE868(cUIState* popup)
+inline void cFEStateNet::setupHelp(cUIState* popup)
 {
 }
 

@@ -166,9 +166,9 @@ INCLUDE_ASM("be/beintreward", func_00156C70__C18cBERewardInterfaceiii);
 int cBERewardInterface::func_00156C70(int profile, int character, int category) const
 {
     cBEProfileLib& career = cBELibrary::getCareer(profile, character);
-    cUnknownBoltDB* db = cBEBoltInterface::func_0014BDB8();
-    int total = db->func_0014D988(character);
-    tUnknownCharBolt* bolts = db->func_0014D998(character);
+    cUnknownBoltDB* db = cBEBoltInterface::getBoltDB();
+    int total = db->getNumCharBolts(character);
+    tUnknownCharBolt* bolts = db->getCharBolts(character);
     int count = 0;
     tUnknownCharBolt* bolt = bolts;
     for (int i = 0; i < total; i++, bolt++) {
@@ -188,7 +188,7 @@ int cBERewardInterface::func_00156C70(int profile, int character, int category) 
     }
     if (count > 0) {
         int pick = BXrand() % count;
-        bolt = db->func_0014D998(character);
+        bolt = db->getCharBolts(character);
         for (int j = 0; j < total; j++, bolt++) {
             if (category == 0 && (reinterpret_cast<unsigned char*>(&bolt->Unknown34)[1] & 1)) {
                 int id = bolt->BoltID;
@@ -218,14 +218,14 @@ int cBERewardInterface::func_00156C70(int profile, int character, int category) 
 }
 #endif
 
-INCLUDE_ASM("be/beintreward", func_00156EE0__C18cBERewardInterfaceii);
+INCLUDE_ASM("be/beintreward", getNumUnownedBolts__C18cBERewardInterfaceii);
 #ifdef SKIP_ASM
-int cBERewardInterface::func_00156EE0(int profile, int character) const
+int cBERewardInterface::getNumUnownedBolts(int profile, int character) const
 {
     cBEProfileLib& career = cBELibrary::getCareer(profile, character);
-    cUnknownBoltDB* db = cBEBoltInterface::func_0014BDB8();
-    int total = db->func_0014D988(character);
-    tUnknownCharBolt* bolts = db->func_0014D998(character);
+    cUnknownBoltDB* db = cBEBoltInterface::getBoltDB();
+    int total = db->getNumCharBolts(character);
+    tUnknownCharBolt* bolts = db->getCharBolts(character);
     int count = 0;
     tUnknownCharBolt* bolt = bolts;
     for (int i = 0; i < total; i++, bolt++) {
@@ -237,7 +237,7 @@ int cBERewardInterface::func_00156EE0(int profile, int character) const
     }
     if (count > 0) {
         int pick = BXrand() % count;
-        bolt = db->func_0014D998(character);
+        bolt = db->getCharBolts(character);
         for (int j = 0; j < total; j++, bolt++) {
             if (bolt->Unknown34 & 0x800) {
                 int id = bolt->BoltID;
@@ -1319,12 +1319,12 @@ void cBERewardInterface::calculateUserTrackMedalRewards(int profile, int charact
     if (isBetterMedal(best, medal)) {
         bool owned = isTrophyOwned(profile, character, peak, trophy);
         awardUserCash(profile, character, cash);
-        record->func_00152528(location, gameEvent, medal);
+        record->updateMedalStats(location, gameEvent, medal);
         if (isTrophyOwned(profile, character, peak, trophy) && !owned) {
             awardUserTrophy(profile, character, static_cast<eBEPeakID>(peak), trophy);
         }
     } else {
-        record->func_00152528(location, gameEvent, medal);
+        record->updateMedalStats(location, gameEvent, medal);
         cash >>= 1;
         awardUserCash(profile, character, cash);
     }
@@ -1610,7 +1610,7 @@ void cBERewardInterface::awardUser(int profile, int character, int award) const
     case 29:
     case 30:
     case 31:
-        bolt[0] = func_00156EE0(profile, character);
+        bolt[0] = getNumUnownedBolts(profile, character);
         break;
     }
     setBit(award, career.UnknownF28);

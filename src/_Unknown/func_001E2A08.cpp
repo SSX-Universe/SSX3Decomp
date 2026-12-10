@@ -22,17 +22,17 @@ void func_001E2A08(int character, int tick)
     if (players->getRiderCharID(players->getHumanRider(false)) == character) {
         return;
     }
-    int index = func_001E2B38(character);
+    int index = getCharMessageCategory(character);
     tUnknownMessageCategory* category = &kCareerMessageCategories[index];
-    if (func_001E3A30(index)) {
+    if (getMessageFlag(index)) {
         if (tick < 5) {
-            func_001E3A78(index, false);
+            setMessageFlag(index, false);
         }
         return;
     }
     if ((int)(BXrand() & 7) + 15 < tick) {
-        func_001E2FE0(category->FirstItem + BXrand() % category->Count, 0);
-        func_001E3A78(index, true);
+        postMessage(category->FirstItem + BXrand() % category->Count, 0);
+        setMessageFlag(index, true);
     }
 }
 #endif

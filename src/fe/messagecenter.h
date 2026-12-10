@@ -14,36 +14,36 @@ class cTextureElement;
 #include "fe/messagerecord.h" // tUnknownMessageCategory, tUnknownMessageRecord and their tables
 
 // Unnamed (see docs/unnamed_symbols.md).
-int func_001E2BB8(int type, bool flag);
-int func_001E2C60(int category);
-int func_001E2C80(int type, int index, bool flag);
-bool func_001E2D58(int kind, int item);
-bool func_001E2D98(int kind, int category);
-int func_001E2DC0(int item);
-int func_001E2E80(int category, int n);
-unsigned int func_001E2EA0(int sender);
-void func_001E2FE0(int item, unsigned char variant);
-unsigned char func_001E3100(int item);
-void func_001E31B8(int index);
-void func_001E3268(int item);
-void func_001E32C8(int category);
-int func_001E3388(int item);
-int func_001E33E8();
-int func_001E3460(int* index);
-int func_001E34D8(int item);
-tUnknownMessageEntry* func_001E35F0(int index);
-int func_001E3620(int index);
-unsigned char func_001E3650(int index);
-tUnknownMessageList* func_001E39F8();
+int getNumMessageSlots(int type, bool flag);
+int getNumCategoryRecords(int category);
+int getSlotRecord(int type, int index, bool flag);
+bool isRecordOfKind(int kind, int item);
+bool isCategoryOfKind(int kind, int category);
+int getRecordPosition(int item);
+int getCategoryRecord(int category, int n);
+unsigned int getSenderNameKey(int sender);
+void postMessage(int item, unsigned char variant);
+unsigned char getRandomVariant(int item);
+void remMessage(int index);
+void remMessageByRecord(int item);
+void remCategoryMessages(int category);
+int findMessage(int item);
+int getNumMessages();
+int getFirstUnreadMessage(int* index);
+int getNextCategoryRecord(int item);
+tUnknownMessageEntry* getMessage(int index);
+int getMessageRecord(int index);
+unsigned char getMessageVariant(int index);
+tUnknownMessageList* getMessageList();
 // The message list's per-message flags of the first rider (see docs/unnamed_symbols.md).
-bool func_001E3A30(int flag);
-void func_001E3A78(int flag, bool value);
+bool getMessageFlag(int flag);
+void setMessageFlag(int flag, bool value);
 // Adds a message by its title and text string IDs.
 void func_001E3510(unsigned int titleId, unsigned int msgId);
 // The number of unread messages.
-int func_001E3408();
+int getNumUnreadMessages();
 // Whether the first rider's message list can take a new message.
-bool func_001E3570(int titleId, int messageId); // both ignored
+bool canPostMessage(int titleId, int messageId); // both ignored
 // Posts the peak earnings-target messages for the first rider (see docs/unnamed_symbols.md).
 void func_001E3760(int rider, int amount);
 // Posts the peak trophy messages for the first rider (see docs/unnamed_symbols.md).
@@ -54,17 +54,17 @@ unsigned char func_001E3680(int item);
 extern int D_004A20C4;
 // Unnamed global (see docs/unnamed_symbols.md): set while the message center is shown.
 extern int D_004A20C0;
-extern int D_004A20C8; // set once func_001E12F0 has run
+extern int D_004A20C8; // set once initMessageCategories has run
 extern int D_004A20BC; // the tick of the last func_001E14C0(1)
-void func_001E12F0();
+void initMessageCategories();
 void func_001E14C0(int unknown);
 void func_001E2648(int location, int rank);
 void func_001E2828(int location, int rank);
 void func_001E1548(int category); // empty
-bool func_001E1A30(int sender, int character);
-int func_001E1AD0(tUnknownMessageCategory* category, int character);
+bool isMessageFromChar(int sender, int character);
+int pickRandomMessage(tUnknownMessageCategory* category, int character);
 void func_001E20D0(int peak, int second);
-int func_001E2B38(int index);
+int getCharMessageCategory(int index);
 void func_001E2220(int peak, int second);
 void func_001E1EB8();
 void func_001E2A08(int character, int tick);
@@ -83,17 +83,17 @@ public:
     virtual int onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int value);
 
     // Unnamed (see docs/unnamed_symbols.md).
-    void func_001E4458();
-    void func_001E4658();
-    void func_001E4758();
-    void func_001E4840(cUIThing* thing);
-    void func_001E4878(cUIThing* thing);
+    void updateButtons(); // descriptive name
+    void updateArrows(); // descriptive name
+    void updateMessageCounts(); // descriptive name
+    void hideWidgetSafe(cUIThing* thing); // descriptive name
+    void showWidgetSafe(cUIThing* thing); // descriptive name
     void func_001E48B0();
-    unsigned char func_001E4B80(int record);
+    unsigned char getSeriesPosition(int record); // descriptive name
     void func_001E4C78(int item, int row, int record, unsigned char variant);
     void func_001E4F70(int row, int record, unsigned char variant);
-    void func_001E50C8(int item, int row);
-    void func_001E5148(int item);
+    void openViewPopup(int item, int row); // descriptive name
+    void deleteMessage(int item); // descriptive name
 
     /* 0x09C */ cUIThing* mUnreadMail[8];   // UnreadMail%d
     /* 0x0BC */ cUIIcon* mFAQIcon[8];       // FAQIcon%d
@@ -135,12 +135,12 @@ public:
     virtual int onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int value);
 
     // Unnamed (see docs/unnamed_symbols.md).
-    void func_001E5428();
-    void func_001E55D0(int item);
-    void func_001E5638(int item);
-    void func_001E5780(int item);
-    void func_001E58E0();
-    unsigned char func_001E5AA0(int item);
+    void updateMessage(); // descriptive name
+    void setSubject(int item); // descriptive name
+    void setNumberedSubject(int item); // descriptive name
+    void setBody(int item); // descriptive name
+    void showNextMessage(); // descriptive name
+    unsigned char getSeriesPosition(int item); // descriptive name
 
     /* 0x48 */ cUIThing* mNumberLabel; // NumberLabel
     /* 0x4C */ cUIText* mNumber;       // Number

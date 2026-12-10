@@ -62,7 +62,7 @@ void cOVState_TOPTIMES::onCreateScreen()
     case 9:
     case 10:
     case 11:
-        strcpy(title, func_001FD190(event));
+        strcpy(title, getPeakEventName(event));
         break;
     case 5:
         strcpy(format, "%S - Jam");

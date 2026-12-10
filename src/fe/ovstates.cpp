@@ -156,7 +156,7 @@ bool cOVState::func_0020A4E0()
             line += ": ";
             line += mszChatBuff;
             chat->addAsciiString(line);
-            func_001A83D8(chat, 0x28, 4, lineSize, selected, linesOffset, empty, true);
+            keepScrollPosition(chat, 0x28, 4, lineSize, selected, linesOffset, empty, true);
             chat->setVisible(true);
         }
     }

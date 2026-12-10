@@ -57,10 +57,10 @@ char D_004A1BF0[] = "3inroom";
 char D_004A1BF8[] = "%s %S";
 #endif
 
-INCLUDE_ASM("fe/festatenetcreate", func_001B7E40__21cFEStateNetAccountMemi);
+INCLUDE_ASM("fe/festatenetcreate", showCardError__21cFEStateNetAccountMemi);
 #ifdef SKIP_ASM
 // The card error popup of the account memory-card step: the message and Retry/Continue options for each error.
-void cFEStateNetAccountMem::func_001B7E40(int result)
+void cFEStateNetAccountMem::showCardError(int result)
 {
     unsigned short slot[0x10];
     unsigned short* message = 0;
@@ -148,7 +148,7 @@ void cFEStateNetAccountMem::func_001B7E40(int result)
         option1 = 0;
         option0 = GetHashValue32("kT_CMNContinue");
     }
-    func_001B7650(defaultOption, 0, option0, option1, 0, message);
+    showCardPopup(defaultOption, 0, option0, option1, 0, message);
 }
 #endif
 
@@ -246,12 +246,12 @@ void cFEStateNetAccountMem::onPopupEvent(cUIState* popup, unsigned int event)
             cFEStateNet::onPopupEvent(popup, 0xF);
             if (func_00265D68(SharedLoginMan)) {
                 Unknown6D4 = 2;
-                func_001B70D0(func_001B8890(Unknown6DC));
+                setStep(func_001B8890(Unknown6DC));
             } else if (Unknown6D8) {
                 Unknown6D4 = 6;
-                func_001B70D0(func_001B8890(Unknown6DC));
+                setStep(func_001B8890(Unknown6DC));
             } else if (popup->getMiscData()) {
-                func_001B70D0(popup->getMiscData());
+                setStep(popup->getMiscData());
             }
             break;
         case 0x10:
@@ -280,7 +280,7 @@ void cFEStateNetAccountMem::onPopupEvent(cUIState* popup, unsigned int event)
                 Unknown6D0 = 0;
                 Unknown6D4 = 0;
                 Unknown6D8 = 0;
-                func_001B70D0(UnknownB0C);
+                setStep(UnknownB0C);
             } else {
                 Unknown6D0 = 0x10;
             }
@@ -338,7 +338,7 @@ void cFEStateNetAccountMem::onPopupEvent(cUIState* popup, unsigned int event)
                 Unknown6D8 = 0;
                 UnknownB08 = 0;
                 UnknownB0C = 0;
-                func_001B70D0(0);
+                setStep(0);
             }
             break;
         case 0x16:
@@ -442,13 +442,13 @@ INCLUDE_ASM("fe/festatenetcreate", onGainTransition__19cFEStateCreateStep1b);
 bool cFEStateCreateStep1::onGainTransition(bool first)
 {
     if (first) {
-        func_001B95C0();
-        func_001B9610();
-        func_001B9678();
-        func_001B96E0();
-        func_001B97B0();
-        func_001B9740();
-        func_001BA178();
+        updateAccountName();
+        updatePassword();
+        updateConfirmPassword();
+        updateEmail();
+        updateShareInfoList();
+        updateInformList();
+        backupAccount();
         if (Unknown6F0) {
             Unknown6F0->setStatic(!func_001B9558());
         }
@@ -473,7 +473,7 @@ void cFEStateCreateStep1::onWidgetCreate(cUIThing* widget)
         }
     } else if (widget->getHashName() == GetHashValue32("LBInformYesNo")
                || widget->getHashName() == GetHashValue32("LBShareInfoYesNo")) {
-        func_001A9A18(static_cast<cUIListBox*>(widget), 1);
+        fillYesNoList(static_cast<cUIListBox*>(widget), 1);
     } else if (widget->getHashName() == GetHashValue32("StaticContinue")) {
         if (Unknown6EC) {
             static_cast<cUIText*>(widget)->setUseStaticColour(true);
@@ -533,7 +533,7 @@ void cFEStateCreateStep1::onWidgetEvent(cUIThing* widget, unsigned int event)
         if (widget->getHashName() == GetHashValue32("StaticAccountName")) {
             cUIText* text = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("EnterAccountName")));
             if (text) {
-                func_001A9150(text, GetHashValue32("kT_210AccountName"), mpAccount->Unknown00, false, 10, 0x10);
+                openKeyboard(text, GetHashValue32("kT_210AccountName"), mpAccount->Unknown00, false, 10, 0x10);
                 static_cast<cKeyboardPopup*>(Unknown69C)->mbDisableForFirst = true;
                 static_cast<cKeyboardPopup*>(Unknown69C)->setIncludeKey(eKeyboard_SPACE, true, eKeyStateType_Both);
                 static_cast<cKeyboardPopup*>(Unknown69C)->setIncludeKey(eKeyboard_APOS, false, eKeyStateType_Both);
@@ -541,26 +541,26 @@ void cFEStateCreateStep1::onWidgetEvent(cUIThing* widget, unsigned int event)
         } else if (widget->getHashName() == GetHashValue32("StaticPassword")) {
             cUIText* text = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("EnterPassword")));
             if (text) {
-                func_001A9150(text, GetHashValue32("kT_210Password"), mpAccount->Unknown04, true, 11, 0x10);
+                openKeyboard(text, GetHashValue32("kT_210Password"), mpAccount->Unknown04, true, 11, 0x10);
                 static_cast<cKeyboardPopup*>(Unknown69C)->setIncludeKey(eKeyboard_APOS, false, eKeyStateType_Both);
             }
         } else if (widget->getHashName() == GetHashValue32("StaticConfirmPassword")) {
             cUIText* text
                 = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("EnterConfirmPassword")));
             if (text) {
-                func_001A9150(text, GetHashValue32("kT_210ConfirmPassword"), mpAccount->Unknown08, true, 12, 0x10);
+                openKeyboard(text, GetHashValue32("kT_210ConfirmPassword"), mpAccount->Unknown08, true, 12, 0x10);
                 static_cast<cKeyboardPopup*>(Unknown69C)->setIncludeKey(eKeyboard_APOS, false, eKeyStateType_Both);
             }
         } else if (widget->getHashName() == GetHashValue32("StaticEmail")) {
             cUIText* text = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("EnterEmail")));
             if (text) {
-                func_001A9150(text, GetHashValue32("kT_210EmailAddress"), mpAccount->Unknown0C, false, 13, 0x32);
+                openKeyboard(text, GetHashValue32("kT_210EmailAddress"), mpAccount->Unknown0C, false, 13, 0x32);
                 static_cast<cKeyboardPopup*>(Unknown69C)->setIncludeKey(eKeyboard_APOS, false, eKeyStateType_Both);
             }
         } else if (widget->getHashName() == GetHashValue32("StaticContinue")) {
-            if (func_001BA110()) {
+            if (validateFields()) {
                 if (Unknown6EC) {
-                    func_001A8A40(new ("cFEStateCreateStep2", 0, 0) cFEStateCreateStep2(mpEngine));
+                    gotoState(new ("cFEStateCreateStep2", 0, 0) cFEStateCreateStep2(mpEngine));
                 } else {
                     func_001BA280();
                 }
@@ -575,7 +575,7 @@ void cFEStateCreateStep1::onWidgetEvent(cUIThing* widget, unsigned int event)
             mpScreen->getEngine()->getStateStack()->pushPopup(account);
         } else {
             func_001BA218();
-            func_001A8A40(new ("cFEStateSelectPersona", 0, 0) cFEStateSelectPersona(mpEngine));
+            gotoState(new ("cFEStateSelectPersona", 0, 0) cFEStateSelectPersona(mpEngine));
         }
         break;
     case cUIState::kONKEYBOARDEND:
@@ -591,7 +591,7 @@ void cFEStateCreateStep1::onWidgetEvent(cUIThing* widget, unsigned int event)
         } else {
             agreement->miMiscData = 0x15;
         }
-        func_001A8A40(agreement);
+        gotoState(agreement);
         break;
     }
     case cUIState::kONKEYBOARDCANCEL:
@@ -603,9 +603,9 @@ void cFEStateCreateStep1::onWidgetEvent(cUIThing* widget, unsigned int event)
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetcreate", func_001DE868__19cFEStateCreateStep1P8cUIState);
+INCLUDE_ASM("fe/festatenetcreate", setupHelp__19cFEStateCreateStep1P8cUIState);
 #ifdef SKIP_ASM
-void cFEStateCreateStep1::func_001DE868(cUIState* popup)
+void cFEStateCreateStep1::setupHelp(cUIState* popup)
 {
     cFEStateNetHelpPopup* help = static_cast<cFEStateNetHelpPopup*>(popup);
     help->setNumHelpOptions(5);
@@ -637,7 +637,7 @@ void cFEStateCreateStep1::func_001B91C8(cUIState* popup, unsigned int event)
     }
     case 0x10:
     case 0x14:
-        func_001A8A40(new ("cFEStateSelectPersona", 0, 0) cFEStateSelectPersona(mpEngine));
+        gotoState(new ("cFEStateSelectPersona", 0, 0) cFEStateSelectPersona(mpEngine));
         break;
     default:
         cFEStateNet::onPopupEvent(popup, event);
@@ -684,9 +684,9 @@ void cFEStateCreateStep1::func_001B92C8(cUIState* popup, unsigned int event)
             popup->info.miMiscData = 0x81E;
             popup->info.setDefaultOption(0);
             popup->info.setReceivePrevCommand(false);
-            func_001A9BC0(popup);
+            showPopup(popup);
         } else {
-            func_001A8A40(new ("cFEStateSelectPersona", 0, 0) cFEStateSelectPersona(mpEngine));
+            gotoState(new ("cFEStateSelectPersona", 0, 0) cFEStateSelectPersona(mpEngine));
         }
         Unknown6E8 = 0;
         break;
@@ -715,10 +715,10 @@ void cFEStateCreateStep1::onPopupEvent(cUIState* popup, unsigned int event)
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetcreate", func_001A8E40__19cFEStateCreateStep1iPv);
+INCLUDE_ASM("fe/festatenetcreate", onNetEvent__19cFEStateCreateStep1iPv);
 #ifdef SKIP_ASM
 // Event 0xCE asks whether to save the account.
-int cFEStateCreateStep1::func_001A8E40(int event, void* data)
+int cFEStateCreateStep1::onNetEvent(int event, void* data)
 {
     if (event == 0xCE) {
         cScreenPopup* popup = createPopup();
@@ -729,10 +729,10 @@ int cFEStateCreateStep1::func_001A8E40(int event, void* data)
         popup->info.miMiscData = 0x81E;
         popup->info.setDefaultOption(0);
         popup->info.setReceivePrevCommand(false);
-        func_001A9BC0(popup);
+        showPopup(popup);
         return -1;
     }
-    return cFEStateNet::func_001A8E40(event, data);
+    return cFEStateNet::onNetEvent(event, data);
 }
 #endif
 
@@ -757,9 +757,9 @@ bool cFEStateCreateStep1::func_001B9558()
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetcreate", func_001B95C0__19cFEStateCreateStep1);
+INCLUDE_ASM("fe/festatenetcreate", updateAccountName__19cFEStateCreateStep1);
 #ifdef SKIP_ASM
-void cFEStateCreateStep1::func_001B95C0()
+void cFEStateCreateStep1::updateAccountName()
 {
     cUIText* text = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("EnterAccountName")));
     if (text) {
@@ -768,33 +768,33 @@ void cFEStateCreateStep1::func_001B95C0()
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetcreate", func_001B9610__19cFEStateCreateStep1);
+INCLUDE_ASM("fe/festatenetcreate", updatePassword__19cFEStateCreateStep1);
 #ifdef SKIP_ASM
-void cFEStateCreateStep1::func_001B9610()
+void cFEStateCreateStep1::updatePassword()
 {
     cUIText* text = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("EnterPassword")));
     if (text) {
-        func_001A98B8(mpAccount->Unknown04);
+        maskPassword(mpAccount->Unknown04);
         text->setAsciiString(Unknown05C);
     }
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetcreate", func_001B9678__19cFEStateCreateStep1);
+INCLUDE_ASM("fe/festatenetcreate", updateConfirmPassword__19cFEStateCreateStep1);
 #ifdef SKIP_ASM
-void cFEStateCreateStep1::func_001B9678()
+void cFEStateCreateStep1::updateConfirmPassword()
 {
     cUIText* text = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("EnterConfirmPassword")));
     if (text) {
-        func_001A98B8(mpAccount->Unknown08);
+        maskPassword(mpAccount->Unknown08);
         text->setAsciiString(Unknown05C);
     }
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetcreate", func_001B96E0__19cFEStateCreateStep1);
+INCLUDE_ASM("fe/festatenetcreate", updateEmail__19cFEStateCreateStep1);
 #ifdef SKIP_ASM
-void cFEStateCreateStep1::func_001B96E0()
+void cFEStateCreateStep1::updateEmail()
 {
     cUIText* text = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("EnterEmail")));
     if (text && mpAccount->Unknown0C.length()) {
@@ -803,9 +803,9 @@ void cFEStateCreateStep1::func_001B96E0()
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetcreate", func_001B9740__19cFEStateCreateStep1);
+INCLUDE_ASM("fe/festatenetcreate", updateInformList__19cFEStateCreateStep1);
 #ifdef SKIP_ASM
-void cFEStateCreateStep1::func_001B9740()
+void cFEStateCreateStep1::updateInformList()
 {
     cUIListBox* list = static_cast<cUIListBox*>(mpScreen->getObjectByHashName(GetHashValue32("LBInformYesNo")));
     if (list) {
@@ -816,9 +816,9 @@ void cFEStateCreateStep1::func_001B9740()
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetcreate", func_001B97B0__19cFEStateCreateStep1);
+INCLUDE_ASM("fe/festatenetcreate", updateShareInfoList__19cFEStateCreateStep1);
 #ifdef SKIP_ASM
-void cFEStateCreateStep1::func_001B97B0()
+void cFEStateCreateStep1::updateShareInfoList()
 {
     cUIListBox* list = static_cast<cUIListBox*>(mpScreen->getObjectByHashName(GetHashValue32("LBShareInfoYesNo")));
     if (list) {
@@ -837,14 +837,14 @@ void cFEStateCreateStep1::func_001B9820()
     switch (Unknown69C->miMiscData) {
     case 0xB: // password
         if (Unknown6A4) {
-            func_001A98B8(static_cast<cKeyboardPopup*>(Unknown69C)->mszEditString);
+            maskPassword(static_cast<cKeyboardPopup*>(Unknown69C)->mszEditString);
             Unknown6A4->setAsciiString(Unknown05C);
         }
         mpAccount->Unknown04 = static_cast<cKeyboardPopup*>(Unknown69C)->mszEditString;
         break;
     case 0xC: // password, again
         if (Unknown6A4) {
-            func_001A98B8(static_cast<cKeyboardPopup*>(Unknown69C)->mszEditString);
+            maskPassword(static_cast<cKeyboardPopup*>(Unknown69C)->mszEditString);
             Unknown6A4->setAsciiString(Unknown05C);
         }
         mpAccount->Unknown08 = static_cast<cKeyboardPopup*>(Unknown69C)->mszEditString;
@@ -907,9 +907,9 @@ void cFEStateCreateStep1::func_001B9950(cUIText* text, const char* string)
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetcreate", func_001B9B18__19cFEStateCreateStep1);
+INCLUDE_ASM("fe/festatenetcreate", validateEmail__19cFEStateCreateStep1);
 #ifdef SKIP_ASM
-bool cFEStateCreateStep1::func_001B9B18()
+bool cFEStateCreateStep1::validateEmail()
 {
     cPopupInfo info;
     bool valid = true;
@@ -920,7 +920,7 @@ bool cFEStateCreateStep1::func_001B9B18()
         popup->info.setPopupMessage(GetHashValue32("kT_POPUP210EmailMissing"));
         popup->info.setPopupOptionNames(0, GetHashValue32("kT_BTNOK"));
         popup->info.miMiscData = 0x80D;
-        func_001A9BC0(popup);
+        showPopup(popup);
         valid = false;
     }
     if (length < 7) {
@@ -929,24 +929,24 @@ bool cFEStateCreateStep1::func_001B9B18()
         popup->info.setPopupMessage(GetHashValue32("kT_POPUP210EmailLength"));
         popup->info.setPopupOptionNames(0, GetHashValue32("kT_BTNOK"));
         popup->info.miMiscData = 0x80D;
-        func_001A9BC0(popup);
+        showPopup(popup);
         valid = false;
-    } else if (!func_001B9CD8(mpAccount->Unknown0C)) {
+    } else if (!isEmailValid(mpAccount->Unknown0C)) {
         cScreenPopup* popup = createPopup();
         popup->info.setPopupType(1);
         popup->info.setPopupMessage(GetHashValue32("kT_POPUP210EmailInvalid"));
         popup->info.setPopupOptionNames(0, GetHashValue32("kT_BTNOK"));
         popup->info.miMiscData = 0x80D;
-        func_001A9BC0(popup);
+        showPopup(popup);
         valid = false;
     }
     return valid;
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetcreate", func_001B9CD8__19cFEStateCreateStep1PCc);
+INCLUDE_ASM("fe/festatenetcreate", isEmailValid__19cFEStateCreateStep1PCc);
 #ifdef SKIP_ASM
-bool cFEStateCreateStep1::func_001B9CD8(const char* email)
+bool cFEStateCreateStep1::isEmailValid(const char* email)
 {
     int hasAt = 0;
     int hasDot = 0;
@@ -962,9 +962,9 @@ bool cFEStateCreateStep1::func_001B9CD8(const char* email)
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetcreate", func_001B9D68__19cFEStateCreateStep1);
+INCLUDE_ASM("fe/festatenetcreate", validateAccountName__19cFEStateCreateStep1);
 #ifdef SKIP_ASM
-bool cFEStateCreateStep1::func_001B9D68()
+bool cFEStateCreateStep1::validateAccountName()
 {
     cPopupInfo info;
     bool valid = true;
@@ -975,7 +975,7 @@ bool cFEStateCreateStep1::func_001B9D68()
         popup->info.setPopupMessage(GetHashValue32("kT_POPUP210AccountNameMissing"));
         popup->info.setPopupOptionNames(0, GetHashValue32("kT_BTNOK"));
         popup->info.miMiscData = 0x80D;
-        func_001A9BC0(popup);
+        showPopup(popup);
         valid = false;
     } else if (length < 4 || length > 16) {
         cScreenPopup* popup = createPopup();
@@ -983,7 +983,7 @@ bool cFEStateCreateStep1::func_001B9D68()
         popup->info.setPopupMessage(GetHashValue32("kT_POPUP210AccountNameLength"));
         popup->info.setPopupOptionNames(0, GetHashValue32("kT_BTNOK"));
         popup->info.miMiscData = 0x80D;
-        func_001A9BC0(popup);
+        showPopup(popup);
         valid = false;
     } else if (mpAccount->Unknown00[0] >= '1' && mpAccount->Unknown00[0] <= '8') {
         cScreenPopup* popup = createPopup();
@@ -991,18 +991,18 @@ bool cFEStateCreateStep1::func_001B9D68()
         popup->info.setPopupMessage(GetHashValue32("kT_POPUP210AccountNameInvalid"));
         popup->info.setPopupOptionNames(0, GetHashValue32("kT_BTNOK"));
         popup->info.miMiscData = 0x80D;
-        func_001A9BC0(popup);
+        showPopup(popup);
         valid = false;
     } else {
         for (int i = 0; i < length; i++) {
             char c = mpAccount->Unknown00[i];
-            if (c != ' ' && !func_001B9F68(c, '0', '9') && !func_001B9F68(c, 'a', 'z') && !func_001B9F68(c, 'A', 'Z')) {
+            if (c != ' ' && !isInRange(c, '0', '9') && !isInRange(c, 'a', 'z') && !isInRange(c, 'A', 'Z')) {
                 cScreenPopup* popup = createPopup();
                 popup->info.setPopupType(1);
                 popup->info.setPopupMessage(GetHashValue32("kT_POPUP210AccountNameInvalid"));
                 popup->info.setPopupOptionNames(0, GetHashValue32("kT_BTNOK"));
                 popup->info.miMiscData = 0x80D;
-                func_001A9BC0(popup);
+                showPopup(popup);
                 valid = false;
                 break;
             }
@@ -1012,9 +1012,9 @@ bool cFEStateCreateStep1::func_001B9D68()
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetcreate", func_001B9F68__19cFEStateCreateStep1ScScSc);
+INCLUDE_ASM("fe/festatenetcreate", isInRange__19cFEStateCreateStep1ScScSc);
 #ifdef SKIP_ASM
-bool cFEStateCreateStep1::func_001B9F68(signed char value, signed char min, signed char max)
+bool cFEStateCreateStep1::isInRange(signed char value, signed char min, signed char max)
 {
     if (value <= max && value >= min) {
         return true;
@@ -1023,9 +1023,9 @@ bool cFEStateCreateStep1::func_001B9F68(signed char value, signed char min, sign
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetcreate", func_001B9FA0__19cFEStateCreateStep1);
+INCLUDE_ASM("fe/festatenetcreate", validatePassword__19cFEStateCreateStep1);
 #ifdef SKIP_ASM
-bool cFEStateCreateStep1::func_001B9FA0()
+bool cFEStateCreateStep1::validatePassword()
 {
     cPopupInfo info;
     bool valid = true;
@@ -1036,7 +1036,7 @@ bool cFEStateCreateStep1::func_001B9FA0()
         popup->info.setPopupMessage(GetHashValue32("kT_POPUP210PasswordMissing"));
         popup->info.setPopupOptionNames(0, GetHashValue32("kT_BTNOK"));
         popup->info.miMiscData = 0x80D;
-        func_001A9BC0(popup);
+        showPopup(popup);
         valid = false;
     } else if (length < 4 || length > 16) {
         cScreenPopup* popup = createPopup();
@@ -1044,7 +1044,7 @@ bool cFEStateCreateStep1::func_001B9FA0()
         popup->info.setPopupMessage(GetHashValue32("kT_POPUP210PasswordLength"));
         popup->info.setPopupOptionNames(0, GetHashValue32("kT_BTNOK"));
         popup->info.miMiscData = 0x80D;
-        func_001A9BC0(popup);
+        showPopup(popup);
         valid = false;
     } else if (strcmp(mpAccount->Unknown04, mpAccount->Unknown08) != 0) {
         cScreenPopup* popup = createPopup();
@@ -1052,30 +1052,30 @@ bool cFEStateCreateStep1::func_001B9FA0()
         popup->info.setPopupMessage(GetHashValue32("kT_POPUP210PasswordMatch"));
         popup->info.setPopupOptionNames(0, GetHashValue32("kT_BTNOK"));
         popup->info.miMiscData = 0x80D;
-        func_001A9BC0(popup);
+        showPopup(popup);
         valid = false;
     }
     return valid;
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetcreate", func_001BA110__19cFEStateCreateStep1);
+INCLUDE_ASM("fe/festatenetcreate", validateFields__19cFEStateCreateStep1);
 #ifdef SKIP_ASM
-bool cFEStateCreateStep1::func_001BA110()
+bool cFEStateCreateStep1::validateFields()
 {
-    bool ok = func_001B9D68();
+    bool ok = validateAccountName();
     // Each stage sets one result from a shared true value and the next stage tests a copy of it.
     bool yes = true;
     bool r = false;
     if (ok) {
-        if (func_001B9FA0()) {
+        if (validatePassword()) {
             r = yes;
         }
     }
     bool t = r;
     r = false;
     if (t) {
-        if (func_001B9B18()) {
+        if (validateEmail()) {
             r = yes;
         }
     }
@@ -1083,9 +1083,9 @@ bool cFEStateCreateStep1::func_001BA110()
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetcreate", func_001BA178__19cFEStateCreateStep1);
+INCLUDE_ASM("fe/festatenetcreate", backupAccount__19cFEStateCreateStep1);
 #ifdef SKIP_ASM
-void cFEStateCreateStep1::func_001BA178()
+void cFEStateCreateStep1::backupAccount()
 {
     if (!Unknown6EC) {
         Unknown6D4 = mpAccount->Unknown04;
@@ -1121,9 +1121,9 @@ INCLUDE_ASM("fe/festatenetcreate", func_001BA280__19cFEStateCreateStep1);
 #ifdef SKIP_ASM
 void cFEStateCreateStep1::func_001BA280()
 {
-    func_001BA358();
+    checkAccountChanges();
     if (!mpAccount->Unknown4C && !mpAccount->Unknown44 && !mpAccount->Unknown48) {
-        func_001A8A40(new ("cFEStateSelectPersona", 0, 0) cFEStateSelectPersona(getEngine()));
+        gotoState(new ("cFEStateSelectPersona", 0, 0) cFEStateSelectPersona(getEngine()));
     } else {
         cScreenPopup* popup = createPopup();
         popup->info.setPopupType(0);
@@ -1131,15 +1131,15 @@ void cFEStateCreateStep1::func_001BA280()
         popup->info.mtMessage.eType = 3;
         popup->info.miMiscData = 0x81D;
         popup->info.setReceivePrevCommand(false);
-        func_001A9BC0(popup);
+        showPopup(popup);
         LobbyMan::mLobbyMan->func_0025BF18(mpAccount);
     }
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetcreate", func_001BA358__19cFEStateCreateStep1);
+INCLUDE_ASM("fe/festatenetcreate", checkAccountChanges__19cFEStateCreateStep1);
 #ifdef SKIP_ASM
-void cFEStateCreateStep1::func_001BA358()
+void cFEStateCreateStep1::checkAccountChanges()
 {
     if (strcmp(mpAccount->Unknown04, Unknown6D4)) {
         mpAccount->Unknown44 = 1;
@@ -1174,11 +1174,11 @@ void cFEStateCreateStep2::onCreateScreen()
     }
     mpAccount->Unknown40 = 0;
     Unknown6DC = 0;
-    func_001BB2D0();
-    func_001BB340();
-    func_001BB3B0();
-    func_001BB440();
-    func_001BB4B0();
+    updateMonth();
+    updateDay();
+    updateYear();
+    updateGender();
+    updateLegalList();
     cFEStateNet::onCreateScreen();
     Unknown6D4 = 1;
 }
@@ -1197,15 +1197,15 @@ INCLUDE_ASM("fe/festatenetcreate", onWidgetCreate__19cFEStateCreateStep2P8cUIThi
 void cFEStateCreateStep2::onWidgetCreate(cUIThing* widget)
 {
     if (widget->getHashName() == GetHashValue32("LBLegalYesNo")) {
-        func_001A9A18(static_cast<cUIListBox*>(widget), 0);
+        fillYesNoList(static_cast<cUIListBox*>(widget), 0);
     } else if (widget->getHashName() == GetHashValue32("LBMonth")) {
-        func_001BB5D0(static_cast<cUIListBox*>(widget), 1);
+        initMonthList(static_cast<cUIListBox*>(widget), 1);
     } else if (widget->getHashName() == GetHashValue32("LBDay")) {
-        func_001BB840(static_cast<cUIListBox*>(widget), 1, 0x7C1, 1);
+        initDayList(static_cast<cUIListBox*>(widget), 1, 0x7C1, 1);
     } else if (widget->getHashName() == GetHashValue32("LBYear")) {
-        func_001BB798(static_cast<cUIListBox*>(widget), 0x7C1);
+        initYearList(static_cast<cUIListBox*>(widget), 0x7C1);
     } else if (widget->getHashName() == GetHashValue32("LBGender")) {
-        func_001BB520(static_cast<cUIListBox*>(widget), 1);
+        initGenderList(static_cast<cUIListBox*>(widget), 1);
     }
 }
 #endif
@@ -1221,7 +1221,7 @@ void cFEStateCreateStep2::onWidgetEvent(cUIThing* widget, unsigned int event)
                 mpAccount->Unknown28 = reinterpret_cast<int>(static_cast<cUIListBox*>(widget)->getCurrentEntryData());
                 cUIListBox* days = static_cast<cUIListBox*>(mpScreen->getObjectByHashName(GetHashValue32("LBDay")));
                 if (days) {
-                    func_001BB840(days, mpAccount->Unknown28, mpAccount->Unknown30, mpAccount->Unknown2C);
+                    initDayList(days, mpAccount->Unknown28, mpAccount->Unknown30, mpAccount->Unknown2C);
                 }
             }
             if (widget->getHashName() == GetHashValue32("LBYear")) {
@@ -1232,7 +1232,7 @@ void cFEStateCreateStep2::onWidgetEvent(cUIThing* widget, unsigned int event)
                 mpAccount->Unknown10.release();
                 cUIListBox* days = static_cast<cUIListBox*>(mpScreen->getObjectByHashName(GetHashValue32("LBDay")));
                 if (days) {
-                    func_001BB840(days, mpAccount->Unknown28, mpAccount->Unknown30, mpAccount->Unknown2C);
+                    initDayList(days, mpAccount->Unknown28, mpAccount->Unknown30, mpAccount->Unknown2C);
                 }
             }
             if (widget->getHashName() == GetHashValue32("LBDay")) {
@@ -1247,17 +1247,17 @@ void cFEStateCreateStep2::onWidgetEvent(cUIThing* widget, unsigned int event)
         }
         break;
     case cUIState::kONNEXT:
-        if (widget->getHashName() == GetHashValue32("StaticSubmit") && func_001BBAA8()) {
-            func_001BA9F8(1);
+        if (widget->getHashName() == GetHashValue32("StaticSubmit") && validateFields()) {
+            submitAccount(1);
         }
         break;
     case cUIState::kONPREV:
-        func_001A8A40(new ("cFEStateCreateStep1", 0, 0) cFEStateCreateStep1(mpEngine, reinterpret_cast<void*>(1)));
+        gotoState(new ("cFEStateCreateStep1", 0, 0) cFEStateCreateStep1(mpEngine, reinterpret_cast<void*>(1)));
         break;
     case cUIState::kONMISC: {
         cFEStateOnlineAgreement* agreement = new ("cFEStateOnlineAgreement", 0x100, 0) cFEStateOnlineAgreement(mpEngine);
         agreement->miMiscData = 0x16;
-        func_001A8A40(agreement);
+        gotoState(agreement);
         break;
     }
     default:
@@ -1267,9 +1267,9 @@ void cFEStateCreateStep2::onWidgetEvent(cUIThing* widget, unsigned int event)
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetcreate", func_001DE868__19cFEStateCreateStep2P8cUIState);
+INCLUDE_ASM("fe/festatenetcreate", setupHelp__19cFEStateCreateStep2P8cUIState);
 #ifdef SKIP_ASM
-void cFEStateCreateStep2::func_001DE868(cUIState* popup)
+void cFEStateCreateStep2::setupHelp(cUIState* popup)
 {
     cFEStateNetHelpPopup* help = static_cast<cFEStateNetHelpPopup*>(popup);
     help->setNumHelpOptions(5);
@@ -1286,9 +1286,9 @@ void cFEStateCreateStep2::func_001DE868(cUIState* popup)
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetcreate", func_001BA9F8__19cFEStateCreateStep2i);
+INCLUDE_ASM("fe/festatenetcreate", submitAccount__19cFEStateCreateStep2i);
 #ifdef SKIP_ASM
-void cFEStateCreateStep2::func_001BA9F8(int unknown)
+void cFEStateCreateStep2::submitAccount(int unknown)
 {
     cScreenPopup* popup = createPopup();
     popup->info.setPopupType(0);
@@ -1296,7 +1296,7 @@ void cFEStateCreateStep2::func_001BA9F8(int unknown)
     popup->info.mtMessage.eType = 3;
     popup->info.setReceivePrevCommand(false);
     popup->info.miMiscData = 0x820;
-    func_001A9BC0(popup);
+    showPopup(popup);
     if (unknown) {
         LobbyMan::mLobbyMan->func_0025B6D8(0);
     } else {
@@ -1352,9 +1352,9 @@ void cFEStateCreateStep2::onPopupEvent(cUIState* popup, unsigned int event)
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetcreate", func_001A8E40__19cFEStateCreateStep2iPv);
+INCLUDE_ASM("fe/festatenetcreate", onNetEvent__19cFEStateCreateStep2iPv);
 #ifdef SKIP_ASM
-int cFEStateCreateStep2::func_001A8E40(int event, void* data)
+int cFEStateCreateStep2::onNetEvent(int event, void* data)
 {
     switch (event) {
     case 0xC9:
@@ -1368,35 +1368,35 @@ int cFEStateCreateStep2::func_001A8E40(int event, void* data)
         popup->info.setPopupOptionNames(1, GetHashValue32("kT_CMNNo"));
         popup->info.miMiscData = 0x81F;
         popup->info.setReceivePrevCommand(false);
-        func_001A9BC0(popup);
+        showPopup(popup);
         break;
     }
     case 0xD4:
         LobbyMan::mLobbyMan->func_00260F10();
-        func_001A8A40(new ("cFEStateSelectPersona", 0, 0) cFEStateSelectPersona(mpEngine));
+        gotoState(new ("cFEStateSelectPersona", 0, 0) cFEStateSelectPersona(mpEngine));
         break;
     case 0x102:
-        func_001BAC90(data);
+        onSubmitError(data);
         break;
     default:
-        return cFEStateNet::func_001A8E40(event, data);
+        return cFEStateNet::onNetEvent(event, data);
     }
     return -1;
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetcreate", func_001BAC90__19cFEStateCreateStep2Pv);
+INCLUDE_ASM("fe/festatenetcreate", onSubmitError__19cFEStateCreateStep2Pv);
 #ifdef SKIP_ASM
-void cFEStateCreateStep2::func_001BAC90(void* data)
+void cFEStateCreateStep2::onSubmitError(void* data)
 {
     tUnknownPersonaReply* reply = static_cast<tUnknownPersonaReply*>(data);
     switch (reply->Unknown08) {
     case 0x6475706C: // 'dupl'
-        func_001A8A40(new ("cFEStateCreateDuplicate", 0, 0)
+        gotoState(new ("cFEStateCreateDuplicate", 0, 0)
                           cFEStateCreateDuplicate(mpEngine, reinterpret_cast<tUnknownNetAccount*>(1)));
         break;
     case 0x746F6F79: // 'tooy'
-        func_001BBAC8(reply->Unknown0C);
+        checkAge(reply->Unknown0C);
         break;
     case 0x706D616C: // 'pmal'
         if (mpAccount->Unknown10.length()) {
@@ -1405,13 +1405,13 @@ void cFEStateCreateStep2::func_001BAC90(void* data)
             popup->info.setPopupMessage(GetHashValue32("kT_POPUP211InvalidParentalEmail"));
             popup->info.setPopupOptionNames(0, GetHashValue32("kT_BTNOK"));
             popup->info.miMiscData = 0x822;
-            func_001A9BC0(popup);
+            showPopup(popup);
         } else {
-            func_001BBAC8(0x11);
+            checkAge(0x11);
         }
         break;
     default:
-        cFEStateNet::func_001A8E40(reply->Unknown00, data);
+        cFEStateNet::onNetEvent(reply->Unknown00, data);
         break;
     }
 }
@@ -1476,14 +1476,14 @@ void cFEStateCreateStep2::func_001BAED8(cUIState* popup, unsigned int event)
             popup->info.setPopupOptionNames(1, GetHashValue32("kT_CMNNo"));
             popup->info.miMiscData = 0x81F;
             popup->info.setReceivePrevCommand(false);
-            func_001A9BC0(popup);
+            showPopup(popup);
         } else {
             cScreenPopup* popup = createPopup();
             popup->info.setPopupType(1);
             popup->info.setPopupMessage(GetHashValue32("kT_POPUP201Verify"));
             popup->info.setPopupOptionNames(0, GetHashValue32("kT_BTNCancel"));
             popup->info.miMiscData = 0x80E;
-            func_001A9BC0(popup);
+            showPopup(popup);
             LobbyMan::mLobbyMan->Unknown48 = static_cast<const char*>(mpAccount->Unknown00);
             LobbyMan::mLobbyMan->Unknown4C = static_cast<const char*>(mpAccount->Unknown04);
             LobbyMan::mLobbyMan->func_0025C610();
@@ -1503,7 +1503,7 @@ void cFEStateCreateStep2::func_001BB098(cUIState* popup, unsigned int event)
 {
     if (event == 0x16) {
         cFEStateNet::onPopupEvent(popup, 0x16);
-        func_001BBAC8(0x11);
+        checkAge(0x11);
     } else {
         cFEStateNet::onPopupEvent(popup, event);
     }
@@ -1517,7 +1517,7 @@ void cFEStateCreateStep2::func_001BB0E8(cUIState* popup, unsigned int event)
     if (event == 0xF) {
         cFEStateNet::onPopupEvent(popup, 0xF);
         mpAccount->Unknown10 = static_cast<const char*>(static_cast<cScreenPopup*>(popup)->mszInputText);
-        func_001BA9F8(0);
+        submitAccount(0);
     } else {
         cFEStateNet::onPopupEvent(popup, event);
     }
@@ -1545,7 +1545,7 @@ void cFEStateCreateStep2::func_001BB158(cUIState* popup, unsigned int event)
         popup->info.setPopupMessage(GetHashValue32("kT_POPUP201Verify"));
         popup->info.setPopupOptionNames(0, GetHashValue32("kT_BTNCancel"));
         popup->info.miMiscData = 0x80E;
-        func_001A9BC0(popup);
+        showPopup(popup);
         LobbyMan::mLobbyMan->Unknown48 = static_cast<const char*>(mpAccount->Unknown00);
         LobbyMan::mLobbyMan->Unknown4C = static_cast<const char*>(mpAccount->Unknown04);
         LobbyMan::mLobbyMan->func_0025C610();
@@ -1558,9 +1558,9 @@ void cFEStateCreateStep2::func_001BB158(cUIState* popup, unsigned int event)
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetcreate", func_001BB2D0__19cFEStateCreateStep2);
+INCLUDE_ASM("fe/festatenetcreate", updateMonth__19cFEStateCreateStep2);
 #ifdef SKIP_ASM
-void cFEStateCreateStep2::func_001BB2D0()
+void cFEStateCreateStep2::updateMonth()
 {
     cUIListBox* list = static_cast<cUIListBox*>(mpScreen->getObjectByHashName(GetHashValue32("LBMonth")));
     if (list) {
@@ -1571,9 +1571,9 @@ void cFEStateCreateStep2::func_001BB2D0()
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetcreate", func_001BB340__19cFEStateCreateStep2);
+INCLUDE_ASM("fe/festatenetcreate", updateDay__19cFEStateCreateStep2);
 #ifdef SKIP_ASM
-void cFEStateCreateStep2::func_001BB340()
+void cFEStateCreateStep2::updateDay()
 {
     cUIListBox* list = static_cast<cUIListBox*>(mpScreen->getObjectByHashName(GetHashValue32("LBDay")));
     if (list) {
@@ -1584,9 +1584,9 @@ void cFEStateCreateStep2::func_001BB340()
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetcreate", func_001BB3B0__19cFEStateCreateStep2);
+INCLUDE_ASM("fe/festatenetcreate", updateYear__19cFEStateCreateStep2);
 #ifdef SKIP_ASM
-void cFEStateCreateStep2::func_001BB3B0()
+void cFEStateCreateStep2::updateYear()
 {
     cUIListBox* list = static_cast<cUIListBox*>(mpScreen->getObjectByHashName(GetHashValue32("LBYear")));
     if (list) {
@@ -1598,9 +1598,9 @@ void cFEStateCreateStep2::func_001BB3B0()
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetcreate", func_001BB440__19cFEStateCreateStep2);
+INCLUDE_ASM("fe/festatenetcreate", updateGender__19cFEStateCreateStep2);
 #ifdef SKIP_ASM
-void cFEStateCreateStep2::func_001BB440()
+void cFEStateCreateStep2::updateGender()
 {
     cUIListBox* list = static_cast<cUIListBox*>(mpScreen->getObjectByHashName(GetHashValue32("LBGender")));
     if (list) {
@@ -1611,9 +1611,9 @@ void cFEStateCreateStep2::func_001BB440()
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetcreate", func_001BB4B0__19cFEStateCreateStep2);
+INCLUDE_ASM("fe/festatenetcreate", updateLegalList__19cFEStateCreateStep2);
 #ifdef SKIP_ASM
-void cFEStateCreateStep2::func_001BB4B0()
+void cFEStateCreateStep2::updateLegalList()
 {
     cUIListBox* list = static_cast<cUIListBox*>(mpScreen->getObjectByHashName(GetHashValue32("LBLegalYesNo")));
     if (list) {
@@ -1624,9 +1624,9 @@ void cFEStateCreateStep2::func_001BB4B0()
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetcreate", func_001BB520__19cFEStateCreateStep2P10cUIListBoxi);
+INCLUDE_ASM("fe/festatenetcreate", initGenderList__19cFEStateCreateStep2P10cUIListBoxi);
 #ifdef SKIP_ASM
-void cFEStateCreateStep2::func_001BB520(cUIListBox* list, int gender)
+void cFEStateCreateStep2::initGenderList(cUIListBox* list, int gender)
 {
     list->setOrientation(cUIThing::kORIENTATION_HORIZONTAL);
     list->setWrap(true);
@@ -1639,10 +1639,10 @@ void cFEStateCreateStep2::func_001BB520(cUIListBox* list, int gender)
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetcreate", func_001BB5D0__19cFEStateCreateStep2P10cUIListBoxi);
+INCLUDE_ASM("fe/festatenetcreate", initMonthList__19cFEStateCreateStep2P10cUIListBoxi);
 #ifdef SKIP_ASM
 // Retail never reads month; January is always selected first.
-void cFEStateCreateStep2::func_001BB5D0(cUIListBox* list, int month)
+void cFEStateCreateStep2::initMonthList(cUIListBox* list, int month)
 {
     list->setOrientation(cUIThing::kORIENTATION_HORIZONTAL);
     list->setWrap(true);
@@ -1666,9 +1666,9 @@ void cFEStateCreateStep2::func_001BB5D0(cUIListBox* list, int month)
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetcreate", func_001BB798__19cFEStateCreateStep2P10cUIListBoxi);
+INCLUDE_ASM("fe/festatenetcreate", initYearList__19cFEStateCreateStep2P10cUIListBoxi);
 #ifdef SKIP_ASM
-void cFEStateCreateStep2::func_001BB798(cUIListBox* list, int year)
+void cFEStateCreateStep2::initYearList(cUIListBox* list, int year)
 {
     list->deleteAllEntries();
     list->setOrientation(cUIThing::kORIENTATION_HORIZONTAL);
@@ -1682,11 +1682,11 @@ void cFEStateCreateStep2::func_001BB798(cUIListBox* list, int year)
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetcreate", func_001BB840__19cFEStateCreateStep2P10cUIListBoxiii);
+INCLUDE_ASM("fe/festatenetcreate", initDayList__19cFEStateCreateStep2P10cUIListBoxiii);
 #ifdef SKIP_ASM
-void cFEStateCreateStep2::func_001BB840(cUIListBox* list, int month, int year, int day)
+void cFEStateCreateStep2::initDayList(cUIListBox* list, int month, int year, int day)
 {
-    int days = func_001BB9B0(month, year);
+    int days = getDaysInMonth(month, year);
     list->deleteAllEntries();
     list->setOrientation(cUIThing::kORIENTATION_HORIZONTAL);
     list->setWrap(true);
@@ -1706,10 +1706,10 @@ void cFEStateCreateStep2::func_001BB840(cUIListBox* list, int month, int year, i
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetcreate", func_001BB968__19cFEStateCreateStep2i);
+INCLUDE_ASM("fe/festatenetcreate", isLeapYear__19cFEStateCreateStep2i);
 #ifdef SKIP_ASM
 // Leap year.
-bool cFEStateCreateStep2::func_001BB968(int year)
+bool cFEStateCreateStep2::isLeapYear(int year)
 {
     bool leap = false;
     if (year % 4 == 0) {
@@ -1722,13 +1722,13 @@ bool cFEStateCreateStep2::func_001BB968(int year)
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetcreate", func_001BB9B0__19cFEStateCreateStep2ii);
+INCLUDE_ASM("fe/festatenetcreate", getDaysInMonth__19cFEStateCreateStep2ii);
 #ifdef SKIP_ASM
 // The number of days in the month.
-int cFEStateCreateStep2::func_001BB9B0(int month, int year)
+int cFEStateCreateStep2::getDaysInMonth(int month, int year)
 {
     if (month == 2) {
-        if (func_001BB968(year)) {
+        if (isLeapYear(year)) {
             return 29;
         }
         return 28;
@@ -1743,9 +1743,9 @@ int cFEStateCreateStep2::func_001BB9B0(int month, int year)
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetcreate", func_001BBA18__19cFEStateCreateStep2PCc);
+INCLUDE_ASM("fe/festatenetcreate", isEmailValid__19cFEStateCreateStep2PCc);
 #ifdef SKIP_ASM
-bool cFEStateCreateStep2::func_001BBA18(const char* email)
+bool cFEStateCreateStep2::isEmailValid(const char* email)
 {
     int hasAt = 0;
     int hasDot = 0;
@@ -1761,18 +1761,18 @@ bool cFEStateCreateStep2::func_001BBA18(const char* email)
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetcreate", func_001BBAA8__19cFEStateCreateStep2);
+INCLUDE_ASM("fe/festatenetcreate", validateFields__19cFEStateCreateStep2);
 #ifdef SKIP_ASM
-bool cFEStateCreateStep2::func_001BBAA8()
+bool cFEStateCreateStep2::validateFields()
 {
-    return func_001BBC40() != 0;
+    return checkLegalAccepted() != 0;
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetcreate", func_001BBAC8__19cFEStateCreateStep2i);
+INCLUDE_ASM("fe/festatenetcreate", checkAge__19cFEStateCreateStep2i);
 #ifdef SKIP_ASM
 // Under-age players are turned away; 13 to 17 year olds are asked for a parent's e-mail. Returns 1 for adults.
-int cFEStateCreateStep2::func_001BBAC8(int age)
+int cFEStateCreateStep2::checkAge(int age)
 {
     cPopupInfo info;
     if (age < 13) {
@@ -1781,7 +1781,7 @@ int cFEStateCreateStep2::func_001BBAC8(int age)
         popup->info.setPopupMessage(GetHashValue32("kT_POPUP211UnderAge"));
         popup->info.setPopupOptionNames(0, GetHashValue32("kT_BTNOK"));
         popup->info.miMiscData = 0x80D;
-        func_001A9BC0(popup);
+        showPopup(popup);
         return 0;
     }
     if (age < 18) {
@@ -1794,16 +1794,16 @@ int cFEStateCreateStep2::func_001BBAC8(int age)
         popup->info.setPopupMessage(GetHashValue32("kT_POPUP211Age13to17"));
         popup->info.setPopupOptionNames(0, GetHashValue32("kT_BTNOK"));
         popup->info.miMiscData = 0x821;
-        func_001A9BC0(popup);
+        showPopup(popup);
         return 0;
     }
     return 1;
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetcreate", func_001BBC40__19cFEStateCreateStep2);
+INCLUDE_ASM("fe/festatenetcreate", checkLegalAccepted__19cFEStateCreateStep2);
 #ifdef SKIP_ASM
-int cFEStateCreateStep2::func_001BBC40()
+int cFEStateCreateStep2::checkLegalAccepted()
 {
     cPopupInfo info;
     if (!mpAccount->Unknown40) {
@@ -1812,7 +1812,7 @@ int cFEStateCreateStep2::func_001BBC40()
         popup->info.setPopupMessage(GetHashValue32("kT_POPUP211AcceptLegal"));
         popup->info.setPopupOptionNames(0, GetHashValue32("kT_BTNOK"));
         popup->info.miMiscData = 0x80D;
-        func_001A9BC0(popup);
+        showPopup(popup);
         return 0;
     }
     return 1;
@@ -1839,7 +1839,7 @@ void cFEStateCreateDuplicate::onCreateScreen()
     if (mpScreen) {
         mpScreen->playFrame(0, cUIThread::kTHREAD_PRIMARY);
     }
-    func_001BC400();
+    fillNameChoices();
     cFEStateNet::onCreateScreen();
 }
 #endif
@@ -1885,21 +1885,21 @@ void cFEStateCreateDuplicate::onWidgetEvent(cUIThing* widget, unsigned int event
         if (widget->getMiscData() == 4) {
             // The keyboard setup is written in both branches: retail merges the two calls.
             if (mpAccount) {
-                func_001A9150(0, GetHashValue32("kT_TITLEDuplicateAccount"), "", false, -1, 0x10);
+                openKeyboard(0, GetHashValue32("kT_TITLEDuplicateAccount"), "", false, -1, 0x10);
                 static_cast<cKeyboardPopup*>(Unknown69C)->mbDisableForFirst = true;
                 static_cast<cKeyboardPopup*>(Unknown69C)->setIncludeKey(eKeyboard_SPACE, true, eKeyStateType_Both);
                 static_cast<cKeyboardPopup*>(Unknown69C)->setIncludeKey(eKeyboard_APOS, false, eKeyStateType_Both);
             } else {
-                func_001A9150(0, GetHashValue32("kT_TITLEDuplicateUser"), "", false, -1, 0xC);
+                openKeyboard(0, GetHashValue32("kT_TITLEDuplicateUser"), "", false, -1, 0xC);
                 static_cast<cKeyboardPopup*>(Unknown69C)->mbDisableForFirst = true;
                 static_cast<cKeyboardPopup*>(Unknown69C)->setIncludeKey(eKeyboard_SPACE, true, eKeyStateType_Both);
                 static_cast<cKeyboardPopup*>(Unknown69C)->setIncludeKey(eKeyboard_APOS, false, eKeyStateType_Both);
             }
         } else if (mpAccount) {
             Unknown6D8->Unknown00 = Unknown6D8->Unknown14[widget->getMiscData()];
-            func_001BC290();
+            showSubmitting();
         } else {
-            func_001BC300(Unknown6D8->Unknown14[widget->getMiscData()]);
+            submitPersona(Unknown6D8->Unknown14[widget->getMiscData()]);
         }
         break;
     case cUIState::kONPREV:
@@ -1911,15 +1911,15 @@ void cFEStateCreateDuplicate::onWidgetEvent(cUIThing* widget, unsigned int event
             popup->miMiscData = 0x832;
             mpScreen->getEngine()->getStateStack()->pushPopup(popup);
         } else {
-            func_001A8A40(new ("cFEStateSelectPersona", 0, 0) cFEStateSelectPersona(mpEngine));
+            gotoState(new ("cFEStateSelectPersona", 0, 0) cFEStateSelectPersona(mpEngine));
         }
         break;
     case cUIState::kONKEYBOARDEND:
         if (mpAccount) {
             Unknown6D8->Unknown00 = static_cast<cKeyboardPopup*>(Unknown69C)->mszEditString;
-            func_001BC290();
+            showSubmitting();
         } else {
-            func_001BC300(static_cast<cKeyboardPopup*>(Unknown69C)->mszEditString);
+            submitPersona(static_cast<cKeyboardPopup*>(Unknown69C)->mszEditString);
         }
         break;
     default:
@@ -1929,9 +1929,9 @@ void cFEStateCreateDuplicate::onWidgetEvent(cUIThing* widget, unsigned int event
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetcreate", func_001DE868__23cFEStateCreateDuplicateP8cUIState);
+INCLUDE_ASM("fe/festatenetcreate", setupHelp__23cFEStateCreateDuplicateP8cUIState);
 #ifdef SKIP_ASM
-void cFEStateCreateDuplicate::func_001DE868(cUIState* popup)
+void cFEStateCreateDuplicate::setupHelp(cUIState* popup)
 {
     cFEStateNetHelpPopup* help = static_cast<cFEStateNetHelpPopup*>(popup);
     help->setNumHelpOptions(3);
@@ -1948,9 +1948,9 @@ void cFEStateCreateDuplicate::func_001DE868(cUIState* popup)
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetcreate", func_001BC290__23cFEStateCreateDuplicate);
+INCLUDE_ASM("fe/festatenetcreate", showSubmitting__23cFEStateCreateDuplicate);
 #ifdef SKIP_ASM
-void cFEStateCreateDuplicate::func_001BC290()
+void cFEStateCreateDuplicate::showSubmitting()
 {
     cScreenPopup* popup = createPopup();
     popup->info.setPopupType(0);
@@ -1958,14 +1958,14 @@ void cFEStateCreateDuplicate::func_001BC290()
     popup->info.mtMessage.eType = 3;
     popup->info.miMiscData = 0x820;
     popup->info.setReceivePrevCommand(false);
-    func_001A9BC0(popup);
+    showPopup(popup);
     LobbyMan::mLobbyMan->func_0025B9C8(&LobbyMan::mLobbyMan->Unknown260);
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetcreate", func_001BC300__23cFEStateCreateDuplicatePCc);
+INCLUDE_ASM("fe/festatenetcreate", submitPersona__23cFEStateCreateDuplicatePCc);
 #ifdef SKIP_ASM
-void cFEStateCreateDuplicate::func_001BC300(const char* persona)
+void cFEStateCreateDuplicate::submitPersona(const char* persona)
 {
     if (static_cast<int>(strlen(persona)) < 3) {
         cScreenPopup* popup = createPopup();
@@ -1973,7 +1973,7 @@ void cFEStateCreateDuplicate::func_001BC300(const char* persona)
         popup->info.setPopupMessage(GetHashValue32("kT_POPUP220PersonaNameLength"));
         popup->info.setPopupOptionNames(0, GetHashValue32("kT_BTNOK"));
         popup->info.miMiscData = 0x814;
-        func_001A9BC0(popup);
+        showPopup(popup);
     } else {
         cScreenPopup* popup = createPopup();
         popup->info.setPopupType(0);
@@ -1981,15 +1981,15 @@ void cFEStateCreateDuplicate::func_001BC300(const char* persona)
         popup->info.mtMessage.eType = 3;
         popup->info.miMiscData = 0x815;
         popup->info.setReceivePrevCommand(false);
-        func_001A9BC0(popup);
+        showPopup(popup);
         LobbyMan::mLobbyMan->func_0025D1B8(persona);
     }
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetcreate", func_001BC400__23cFEStateCreateDuplicate);
+INCLUDE_ASM("fe/festatenetcreate", fillNameChoices__23cFEStateCreateDuplicate);
 #ifdef SKIP_ASM
-void cFEStateCreateDuplicate::func_001BC400()
+void cFEStateCreateDuplicate::fillNameChoices()
 {
     for (int i = 0; i < 4; i++) {
         char name[64];
@@ -2008,9 +2008,9 @@ void cFEStateCreateDuplicate::func_001BC400()
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetcreate", func_001A8E40__23cFEStateCreateDuplicateiPv);
+INCLUDE_ASM("fe/festatenetcreate", onNetEvent__23cFEStateCreateDuplicateiPv);
 #ifdef SKIP_ASM
-int cFEStateCreateDuplicate::func_001A8E40(int event, void* data)
+int cFEStateCreateDuplicate::onNetEvent(int event, void* data)
 {
     switch (event) {
     case 0xCB: {
@@ -2021,26 +2021,26 @@ int cFEStateCreateDuplicate::func_001A8E40(int event, void* data)
         popup->info.setPopupOptionNames(1, GetHashValue32("kT_CMNNo"));
         popup->info.miMiscData = 0x81F;
         popup->info.setReceivePrevCommand(false);
-        func_001A9BC0(popup);
+        showPopup(popup);
         break;
     }
     case 0xD4:
         LobbyMan::mLobbyMan->func_00260F10();
     case 0xD6:
-        func_001A8A40(new ("cFEStateSelectPersona", 0, 0) cFEStateSelectPersona(mpEngine));
+        gotoState(new ("cFEStateSelectPersona", 0, 0) cFEStateSelectPersona(mpEngine));
         break;
     case 0x102:
         if (static_cast<tUnknownPersonaReply*>(data)->Unknown08 == 0x6475706C) { // 'dupl'
             if (mPopup && (mPopup->miMiscData == 0x820 || mPopup->miMiscData == 0x815)) {
                 mpEngine->getStateStack()->pop(1);
             }
-            func_001BC400();
+            fillNameChoices();
         } else {
-            cFEStateNet::func_001A8E40(0x102, data);
+            cFEStateNet::onNetEvent(0x102, data);
         }
         break;
     default:
-        return cFEStateNet::func_001A8E40(event, data);
+        return cFEStateNet::onNetEvent(event, data);
     }
     return -1;
 }
@@ -2120,7 +2120,7 @@ void cFEStateCreateDuplicate::func_001BC818(cUIState* popup, unsigned int event)
         popup->info.setPopupMessage(GetHashValue32("kT_POPUP201Verify"));
         popup->info.setPopupOptionNames(0, GetHashValue32("kT_BTNCancel"));
         popup->info.miMiscData = 0x80E;
-        func_001A9BC0(popup);
+        showPopup(popup);
         LobbyMan::mLobbyMan->Unknown48 = static_cast<const char*>(Unknown6D8->Unknown00);
         LobbyMan::mLobbyMan->Unknown4C = static_cast<const char*>(Unknown6D8->Unknown04);
         LobbyMan::mLobbyMan->func_0025C610();
@@ -2217,14 +2217,14 @@ void cFEStateCreateDuplicate::func_001BC990(cUIState* popup, unsigned int event)
             popup->info.miMiscData = 0x81F;
             popup->info.setDefaultOption(0);
             popup->info.setReceivePrevCommand(false);
-            func_001A9BC0(popup);
+            showPopup(popup);
         } else {
             cScreenPopup* popup = createPopup();
             popup->info.setPopupType(1);
             popup->info.setPopupMessage(GetHashValue32("kT_POPUP201Verify"));
             popup->info.setPopupOptionNames(0, GetHashValue32("kT_BTNCancel"));
             popup->info.miMiscData = 0x80E;
-            func_001A9BC0(popup);
+            showPopup(popup);
             LobbyMan::mLobbyMan->Unknown48 = static_cast<const char*>(Unknown6D8->Unknown00);
             LobbyMan::mLobbyMan->Unknown4C = static_cast<const char*>(Unknown6D8->Unknown04);
             LobbyMan::mLobbyMan->func_0025C610();
@@ -2270,7 +2270,7 @@ void cFEStateLobbyMenu::onCreateScreen()
     mpScreen = getEngine()->addScreenByHashName(this, GetHashValue32("231lobby_menu"), 0);
     if (mpScreen) {
         mpScreen->playFrame(0, cUIThread::kTHREAD_PRIMARY);
-        func_001AA9B0();
+        blinkNotifyHints();
     }
 }
 #endif
@@ -2299,11 +2299,11 @@ bool cFEStateLobbyMenu::onGainTransition(bool first)
     if (first) {
         updateSkip();
         Unknown760 = 0;
-        func_001BE0A8();
+        fillRoomLists();
         func_001BE720();
-        func_001BE3A8(Unknown718[0]);
+        getSelectedRoom(Unknown718[0]);
     } else if (Unknown760) {
-        func_001BE0A8();
+        fillRoomLists();
         if (Unknown764 < 4) {
             cUIListBox* list = Unknown708[Unknown764];
             if (Unknown768 >= list->mNumEntries) {
@@ -2312,9 +2312,9 @@ bool cFEStateLobbyMenu::onGainTransition(bool first)
             list->setCurrentEntryByIndex(Unknown768);
         }
         Unknown6D4->setSelectedByIndex(Unknown764);
-        func_001BE3A8(Unknown718[Unknown764]);
+        getSelectedRoom(Unknown718[Unknown764]);
         func_001BE720();
-        func_001BDF60(Unknown718[Unknown764]);
+        showHighlight(Unknown718[Unknown764]);
     }
     return false;
 }
@@ -2505,12 +2505,12 @@ void cFEStateLobbyMenu::onWidgetEvent(cUIThing* widget, unsigned int event)
             }
         }
         if (list && reinterpret_cast<int>(list->getCurrentEntryData()) != -1) {
-            func_001BD460(reinterpret_cast<int>(list->getCurrentEntryData()), 0);
+            joinRoom(reinterpret_cast<int>(list->getCurrentEntryData()), 0);
         }
         break;
     }
     case cUIState::kONPREV:
-        func_001A8A40(new ("cFEStateOnlineMainMenu", 0, 0) cFEStateOnlineMainMenu(mpEngine));
+        gotoState(new ("cFEStateOnlineMainMenu", 0, 0) cFEStateOnlineMainMenu(mpEngine));
         break;
     case cUIState::kONOPTION: {
         Unknown760 = 1;
@@ -2524,11 +2524,11 @@ void cFEStateLobbyMenu::onWidgetEvent(cUIThing* widget, unsigned int event)
     }
     case cUIState::kONMISC:
         if (mAttrState.mHasPopup == 0) {
-            func_001A9B58();
+            openMessenger();
         }
         break;
     case cUIState::kONKEYBOARDEND:
-        func_001BD428();
+        onKeyboardDone();
         break;
     default:
         cFEStateNet::onWidgetEvent(widget, event);
@@ -2537,19 +2537,19 @@ void cFEStateLobbyMenu::onWidgetEvent(cUIThing* widget, unsigned int event)
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetcreate", func_001BD428__17cFEStateLobbyMenu);
+INCLUDE_ASM("fe/festatenetcreate", onKeyboardDone__17cFEStateLobbyMenu);
 #ifdef SKIP_ASM
-void cFEStateLobbyMenu::func_001BD428()
+void cFEStateLobbyMenu::onKeyboardDone()
 {
     if (Unknown69C->miMiscData == 8) {
-        func_001BD540(Unknown0B80, static_cast<cKeyboardPopup*>(Unknown69C)->mszEditString);
+        joinRoom(Unknown0B80, static_cast<cKeyboardPopup*>(Unknown69C)->mszEditString);
     }
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetcreate", func_001BD460__17cFEStateLobbyMenuiPCc);
+INCLUDE_ASM("fe/festatenetcreate", joinRoom__17cFEStateLobbyMenuiPCc);
 #ifdef SKIP_ASM
-void cFEStateLobbyMenu::func_001BD460(int room, const char* password)
+void cFEStateLobbyMenu::joinRoom(int room, const char* password)
 {
     cScreenPopup* popup = createPopup();
     popup->info.setPopupType(0);
@@ -2557,7 +2557,7 @@ void cFEStateLobbyMenu::func_001BD460(int room, const char* password)
     popup->info.mtMessage.eType = 3;
     popup->info.setReceivePrevCommand(false);
     popup->info.miMiscData = 0x829;
-    func_001A9BC0(popup);
+    showPopup(popup);
     if (!password || !strlen(password)) {
         Unknown770 = 0;
         LobbyMan::mLobbyMan->func_0025D800(room, 0);
@@ -2569,9 +2569,9 @@ void cFEStateLobbyMenu::func_001BD460(int room, const char* password)
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetcreate", func_001BD540__17cFEStateLobbyMenuPCcT1);
+INCLUDE_ASM("fe/festatenetcreate", joinRoom__17cFEStateLobbyMenuPCcT1);
 #ifdef SKIP_ASM
-void cFEStateLobbyMenu::func_001BD540(const char* room, const char* password)
+void cFEStateLobbyMenu::joinRoom(const char* room, const char* password)
 {
     cScreenPopup* popup = createPopup();
     popup->info.setPopupType(0);
@@ -2579,7 +2579,7 @@ void cFEStateLobbyMenu::func_001BD540(const char* room, const char* password)
     popup->info.mtMessage.eType = 3;
     popup->info.miMiscData = 0x829;
     popup->info.setReceivePrevCommand(false);
-    func_001A9BC0(popup);
+    showPopup(popup);
     if (!password || !strlen(password)) {
         Unknown770 = 0;
         LobbyMan::mLobbyMan->func_0025D860(room, 0);
@@ -2591,9 +2591,9 @@ void cFEStateLobbyMenu::func_001BD540(const char* room, const char* password)
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetcreate", func_001BD610__17cFEStateLobbyMenuPCcN21);
+INCLUDE_ASM("fe/festatenetcreate", createRoom__17cFEStateLobbyMenuPCcN21);
 #ifdef SKIP_ASM
-void cFEStateLobbyMenu::func_001BD610(const char* name, const char* unknown, const char* password)
+void cFEStateLobbyMenu::createRoom(const char* name, const char* unknown, const char* password)
 {
     if (!strlen(name)) {
         cScreenPopup* popup = createPopup();
@@ -2601,7 +2601,7 @@ void cFEStateLobbyMenu::func_001BD610(const char* name, const char* unknown, con
         popup->info.setPopupMessage(GetHashValue32("kT_POPUP231UniqueRoom"));
         popup->info.setPopupOptionNames(0, GetHashValue32("kT_BTNOK"));
         popup->info.miMiscData = 0x824;
-        func_001A9BC0(popup);
+        showPopup(popup);
     } else {
         cScreenPopup* popup = createPopup();
         popup->info.setPopupType(0);
@@ -2609,7 +2609,7 @@ void cFEStateLobbyMenu::func_001BD610(const char* name, const char* unknown, con
         popup->info.mtMessage.eType = 3;
         popup->info.miMiscData = 0x828;
         popup->info.setReceivePrevCommand(false);
-        func_001A9BC0(popup);
+        showPopup(popup);
         LobbyMan* lobby = LobbyMan::mLobbyMan;
         lobby->func_0025DAC0(unknown, name, strlen(password) ? password : 0);
     }
@@ -2622,40 +2622,40 @@ INCLUDE_RODATA("fe/festatenetcreate", D_00464FC0);
 
 INCLUDE_RODATA("fe/festatenetcreate", D_00464FD8);
 
-INCLUDE_ASM("fe/festatenetcreate", func_001A8E40__17cFEStateLobbyMenuiPv);
+INCLUDE_ASM("fe/festatenetcreate", onNetEvent__17cFEStateLobbyMenuiPv);
 #ifdef SKIP_ASM
-int cFEStateLobbyMenu::func_001A8E40(int event, void* data)
+int cFEStateLobbyMenu::onNetEvent(int event, void* data)
 {
     switch (event) {
     case 0xE0:
-        func_001BE510(Unknown774);
+        updateRoomInfo(Unknown774);
         break;
     case 0xDF: {
         Unknown764 = Unknown6D4->getSelected()->mMiscData;
         if (Unknown764 < 4) {
             Unknown76C = Unknown708[Unknown764]->getCurrentAsciiText();
         }
-        func_001BE0A8();
-        func_001BE038();
+        fillRoomLists();
+        clampRoomSelection();
         break;
     }
     case 0xDC:
     case 0xE4:
-        func_001A8A40(new ("cFEStateChatRoom", 0, 0) cFEStateChatRoom(mpEngine));
+        gotoState(new ("cFEStateChatRoom", 0, 0) cFEStateChatRoom(mpEngine));
         break;
     case 0x102:
-        func_001BD848(event, data);
+        onRoomReply(event, data);
         break;
     default:
-        return cFEStateNet::func_001A8E40(event, data);
+        return cFEStateNet::onNetEvent(event, data);
     }
     return 0;
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetcreate", func_001BD848__17cFEStateLobbyMenuiPv);
+INCLUDE_ASM("fe/festatenetcreate", onRoomReply__17cFEStateLobbyMenuiPv);
 #ifdef SKIP_ASM
-void cFEStateLobbyMenu::func_001BD848(int event, void* data)
+void cFEStateLobbyMenu::onRoomReply(int event, void* data)
 {
     if (mAttrState.mHasPopup) {
         switch (mPopup->miMiscData) {
@@ -2666,11 +2666,11 @@ void cFEStateLobbyMenu::func_001BD848(int event, void* data)
             func_001BD8C8(data);
             break;
         default:
-            cFEStateNet::func_001A8E40(event, data);
+            cFEStateNet::onNetEvent(event, data);
             break;
         }
     } else {
-        cFEStateNet::func_001A8E40(event, data);
+        cFEStateNet::onNetEvent(event, data);
     }
 }
 #endif
@@ -2688,7 +2688,7 @@ void cFEStateLobbyMenu::func_001BD8C8(void* data)
         popup->info.setPopupMessage(GetHashValue32("kT_POPUP231InvalidRoom"));
         popup->info.setPopupOptionNames(0, GetHashValue32("kT_BTNOK"));
         popup->info.miMiscData = 0x82B;
-        func_001A9BC0(popup);
+        showPopup(popup);
         break;
     }
     case 0x70617373: // 'pass'
@@ -2702,13 +2702,13 @@ void cFEStateLobbyMenu::func_001BD8C8(void* data)
             popup->info.setPopupOptionNames(0, GetHashValue32("kT_POPUP231EnterPassword"));
             popup->info.setPopupOptionNames(1, GetHashValue32("kT_BTNCancel"));
             popup->info.miMiscData = 0x82A;
-            func_001A9BC0(popup);
+            showPopup(popup);
         } else {
-            cFEStateNet::func_001A8E40(reply->Unknown00, data);
+            cFEStateNet::onNetEvent(reply->Unknown00, data);
         }
         break;
     default:
-        cFEStateNet::func_001A8E40(reply->Unknown00, data);
+        cFEStateNet::onNetEvent(reply->Unknown00, data);
         break;
     }
 }
@@ -2726,7 +2726,7 @@ void cFEStateLobbyMenu::func_001BDA88(void* data)
         popup->info.setPopupMessage(GetHashValue32("kT_POPUP231MaxRooms"));
         popup->info.setPopupOptionNames(0, GetHashValue32("kT_BTNOK"));
         popup->info.miMiscData = 0x825;
-        func_001A9BC0(popup);
+        showPopup(popup);
         break;
     }
     case 0x6475706C: { // 'dupl'
@@ -2735,7 +2735,7 @@ void cFEStateLobbyMenu::func_001BDA88(void* data)
         popup->info.setPopupMessage(GetHashValue32("kT_POPUP231AlreadyExists"));
         popup->info.setPopupOptionNames(0, GetHashValue32("kT_BTNOK"));
         popup->info.miMiscData = 0x826;
-        func_001A9BC0(popup);
+        showPopup(popup);
         break;
     }
     case 0x66696C74: { // 'filt'
@@ -2744,11 +2744,11 @@ void cFEStateLobbyMenu::func_001BDA88(void* data)
         popup->info.setPopupMessage(GetHashValue32("kT_POPUPCMNProfanityRoom"));
         popup->info.setPopupOptionNames(0, GetHashValue32("kT_BTNOK"));
         popup->info.miMiscData = 0x827;
-        func_001A9BC0(popup);
+        showPopup(popup);
         break;
     }
     default:
-        cFEStateNet::func_001A8E40(reply->Unknown00, data);
+        cFEStateNet::onNetEvent(reply->Unknown00, data);
         break;
     }
 }
@@ -2760,15 +2760,15 @@ int cFEStateLobbyMenu::onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned 
 {
     if (menu == Unknown6D4) {
         if (event == cUIMenu::kSCROLLCHANGE) {
-            func_001BDF60(menu->getSelected());
-            func_001BE3A8(menu->getSelected());
+            showHighlight(menu->getSelected());
+            getSelectedRoom(menu->getSelected());
         }
         return cUIThing::kDODEFAULT;
     }
     if (menu == Unknown6D0) {
         if (event == cUIMenu::kSCROLLUPDATE) {
             Unknown778 = item;
-            func_001BE510(Unknown774);
+            updateRoomInfo(Unknown774);
         }
     }
     return cUIThing::kDODEFAULT;
@@ -2803,7 +2803,7 @@ void cFEStateLobbyMenu::func_001BDCF8(cUIState* popup, unsigned int event)
     if (event == 0xF) {
         cFEStateNet::onPopupEvent(popup, 0xF);
         cFEStateNetCreateRoomPopup* room = static_cast<cFEStateNetCreateRoomPopup*>(popup);
-        func_001BD610(room->Unknown6DC, room->Unknown6E0, room->Unknown6E4);
+        createRoom(room->Unknown6DC, room->Unknown6E0, room->Unknown6E4);
     } else {
         cFEStateNet::onPopupEvent(popup, event);
     }
@@ -2816,7 +2816,7 @@ void cFEStateLobbyMenu::func_001BDD60(cUIState* popup, unsigned int event)
 {
     if (event == 0xF) {
         cFEStateNet::onPopupEvent(popup, 0xF);
-        func_001A9150(0, GetHashValue32("kT_POPUP231EnterPassword"), "", 0, 8, 0x3F);
+        openKeyboard(0, GetHashValue32("kT_POPUP231EnterPassword"), "", 0, 8, 0x3F);
         static_cast<cKeyboardPopup*>(Unknown69C)->setIncludeKey(eKeyboard_APOS, false, eKeyStateType_Both);
     } else {
         cFEStateNet::onPopupEvent(popup, event);
@@ -2842,9 +2842,9 @@ void cFEStateLobbyMenu::onPopupEvent(cUIState* popup, unsigned int event)
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetcreate", func_001DE868__17cFEStateLobbyMenuP8cUIState);
+INCLUDE_ASM("fe/festatenetcreate", setupHelp__17cFEStateLobbyMenuP8cUIState);
 #ifdef SKIP_ASM
-void cFEStateLobbyMenu::func_001DE868(cUIState* popup)
+void cFEStateLobbyMenu::setupHelp(cUIState* popup)
 {
     cFEStateNetHelpPopup* help = static_cast<cFEStateNetHelpPopup*>(popup);
     help->setNumHelpOptions(6);
@@ -2859,11 +2859,11 @@ void cFEStateLobbyMenu::func_001DE868(cUIState* popup)
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetcreate", func_001BDF60__17cFEStateLobbyMenuP8cUIThing);
+INCLUDE_ASM("fe/festatenetcreate", showHighlight__17cFEStateLobbyMenuP8cUIThing);
 #ifdef SKIP_ASM
-void cFEStateLobbyMenu::func_001BDF60(cUIThing* pair)
+void cFEStateLobbyMenu::showHighlight(cUIThing* pair)
 {
-    func_001BDFD8();
+    hideHighlights();
     for (int i = 0; i < 4; i++) {
         if (pair == Unknown718[i]) {
             Unknown730[i]->setVisible(true);
@@ -2873,9 +2873,9 @@ void cFEStateLobbyMenu::func_001BDF60(cUIThing* pair)
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetcreate", func_001BDFD8__17cFEStateLobbyMenu);
+INCLUDE_ASM("fe/festatenetcreate", hideHighlights__17cFEStateLobbyMenu);
 #ifdef SKIP_ASM
-void cFEStateLobbyMenu::func_001BDFD8()
+void cFEStateLobbyMenu::hideHighlights()
 {
     for (int i = 0; i < 4; i++) {
         Unknown730[i]->setVisible(false);
@@ -2883,9 +2883,9 @@ void cFEStateLobbyMenu::func_001BDFD8()
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetcreate", func_001BE038__17cFEStateLobbyMenu);
+INCLUDE_ASM("fe/festatenetcreate", clampRoomSelection__17cFEStateLobbyMenu);
 #ifdef SKIP_ASM
-void cFEStateLobbyMenu::func_001BE038()
+void cFEStateLobbyMenu::clampRoomSelection()
 {
     for (unsigned int i = 0; i < 4; i++) {
         if (!(Unknown750[i] < Unknown708[i]->mNumEntries)) {
@@ -2898,9 +2898,9 @@ void cFEStateLobbyMenu::func_001BE038()
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetcreate", func_001BE0A8__17cFEStateLobbyMenu);
+INCLUDE_ASM("fe/festatenetcreate", fillRoomLists__17cFEStateLobbyMenu);
 #ifdef SKIP_ASM
-void cFEStateLobbyMenu::func_001BE0A8()
+void cFEStateLobbyMenu::fillRoomLists()
 {
     LobbyMan* lobby = LobbyMan::mLobbyMan;
     int numRooms = lobby->func_0025F120();
@@ -2952,13 +2952,13 @@ void cFEStateLobbyMenu::func_001BE0A8()
             Unknown708[i]->setStatic(true);
         }
     }
-    func_001BE038();
+    clampRoomSelection();
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetcreate", func_001BE3A8__17cFEStateLobbyMenuP8cUIThing);
+INCLUDE_ASM("fe/festatenetcreate", getSelectedRoom__17cFEStateLobbyMenuP8cUIThing);
 #ifdef SKIP_ASM
-void cFEStateLobbyMenu::func_001BE3A8(cUIThing* pair)
+void cFEStateLobbyMenu::getSelectedRoom(cUIThing* pair)
 {
     int room = -1;
     for (int i = 0; i < 4; i++) {
@@ -2975,30 +2975,30 @@ void cFEStateLobbyMenu::func_001BE3A8(cUIThing* pair)
     if (room != -1) {
         Unknown774 = room;
         Unknown778 = 0;
-        func_001BE510(room);
+        updateRoomInfo(room);
         LobbyMan::mLobbyMan->func_0025D770(room);
     } else {
         unsigned short text[40];
         sprintf(text, SSXApp->getFELocale()->getStringByHash(GetHashValue32("kT_231PlayersInRoom")), 0);
         Unknown704->setUnicodeString(text);
-        func_001BE510(-1);
+        updateRoomInfo(-1);
         LobbyMan::mLobbyMan->func_0025D770(-1);
     }
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetcreate", func_001BE510__17cFEStateLobbyMenui);
+INCLUDE_ASM("fe/festatenetcreate", updateRoomInfo__17cFEStateLobbyMenui);
 #ifdef SKIP_ASM
-void cFEStateLobbyMenu::func_001BE510(int room)
+void cFEStateLobbyMenu::updateRoomInfo(int room)
 {
-    func_001BE540(room);
+    showRoomPlayers(room);
     func_001BE720();
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetcreate", func_001BE540__17cFEStateLobbyMenui);
+INCLUDE_ASM("fe/festatenetcreate", showRoomPlayers__17cFEStateLobbyMenui);
 #ifdef SKIP_ASM
-void cFEStateLobbyMenu::func_001BE540(int room)
+void cFEStateLobbyMenu::showRoomPlayers(int room)
 {
     if (room != -1) {
         LobbyMan* lobby = LobbyMan::mLobbyMan;
@@ -3122,15 +3122,15 @@ void cFEStateNetCreateRoomPopup::onWidgetEvent(cUIThing* widget, unsigned int ev
     case 5:
         switch (widget->getMiscData()) {
         case 1:
-            func_001A9150(static_cast<cUIText*>(Unknown6D0), GetHashValue32("kT_POPUP231NewRoom"), Unknown6DC, false, 1, 8);
+            openKeyboard(static_cast<cUIText*>(Unknown6D0), GetHashValue32("kT_POPUP231NewRoom"), Unknown6DC, false, 1, 8);
             static_cast<cKeyboardPopup*>(Unknown69C)->setIncludeKey(eKeyboard_APOS, false, eKeyStateType_Both);
             break;
         case 2:
-            func_001A9150(static_cast<cUIText*>(Unknown6D4), GetHashValue32("kT_POPUP231AddPassword"), Unknown6E4, false, 2, 8);
+            openKeyboard(static_cast<cUIText*>(Unknown6D4), GetHashValue32("kT_POPUP231AddPassword"), Unknown6E4, false, 2, 8);
             static_cast<cKeyboardPopup*>(Unknown69C)->setIncludeKey(eKeyboard_APOS, false, eKeyStateType_Both);
             break;
         case 3:
-            if (func_001BEC78()) {
+            if (validateRoomName()) {
                 mpParentState->onPopupEvent(this, 0xF);
             }
             break;
@@ -3176,9 +3176,9 @@ void cFEStateNetCreateRoomPopup::onWidgetEvent(cUIThing* widget, unsigned int ev
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetcreate", func_001BEC78__26cFEStateNetCreateRoomPopup);
+INCLUDE_ASM("fe/festatenetcreate", validateRoomName__26cFEStateNetCreateRoomPopup);
 #ifdef SKIP_ASM
-bool cFEStateNetCreateRoomPopup::func_001BEC78()
+bool cFEStateNetCreateRoomPopup::validateRoomName()
 {
     if (!strlen(Unknown6DC)) {
         cScreenPopup* popup = createPopup();
@@ -3187,24 +3187,24 @@ bool cFEStateNetCreateRoomPopup::func_001BEC78()
         popup->info.setPopupOptionNames(0, GetHashValue32("kT_BTNOK"));
         popup->info.setLayerOffset(3);
         popup->info.miMiscData = 0x847;
-        func_001A9BC0(popup);
+        showPopup(popup);
         return false;
     }
     return true;
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetcreate", func_001A8E40__26cFEStateNetCreateRoomPopupiPv);
+INCLUDE_ASM("fe/festatenetcreate", onNetEvent__26cFEStateNetCreateRoomPopupiPv);
 #ifdef SKIP_ASM
-int cFEStateNetCreateRoomPopup::func_001A8E40(int event, void* data)
+int cFEStateNetCreateRoomPopup::onNetEvent(int event, void* data)
 {
     return mpParentState->handleEvent(event, data);
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetcreate", func_001DE868__26cFEStateNetCreateRoomPopupP8cUIState);
+INCLUDE_ASM("fe/festatenetcreate", setupHelp__26cFEStateNetCreateRoomPopupP8cUIState);
 #ifdef SKIP_ASM
-void cFEStateNetCreateRoomPopup::func_001DE868(cUIState* popup)
+void cFEStateNetCreateRoomPopup::setupHelp(cUIState* popup)
 {
     cFEStateNetHelpPopup* help = static_cast<cFEStateNetHelpPopup*>(popup);
     help->setNumHelpOptions(4);
@@ -3308,9 +3308,9 @@ void cFEStateLogin::onWidgetCreate(cUIThing* widget)
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetcreate", func_001A8E40__13cFEStateLoginiPv);
+INCLUDE_ASM("fe/festatenetcreate", onNetEvent__13cFEStateLoginiPv);
 #ifdef SKIP_ASM
-int cFEStateLogin::func_001A8E40(int event, void* data)
+int cFEStateLogin::onNetEvent(int event, void* data)
 {
     switch (event) {
     case 0xC8: {
@@ -3319,7 +3319,7 @@ int cFEStateLogin::func_001A8E40(int event, void* data)
         popup->info.setPopupMessage(GetHashValue32("kT_POPUP201Verify"));
         popup->info.setPopupOptionNames(0, GetHashValue32("kT_BTNCancel"));
         popup->info.miMiscData = 0x80E;
-        func_001A9BC0(popup);
+        showPopup(popup);
         break;
     }
     case 0xC9:
@@ -3328,10 +3328,10 @@ int cFEStateLogin::func_001A8E40(int event, void* data)
         LobbyMan::mLobbyMan->func_0025C610();
         break;
     case 0xD4:
-        func_001A8A40(new ("cFEStateSelectPersona", 0, 0) cFEStateSelectPersona(mpEngine));
+        gotoState(new ("cFEStateSelectPersona", 0, 0) cFEStateSelectPersona(mpEngine));
         break;
     default:
-        return cFEStateNet::func_001A8E40(event, data);
+        return cFEStateNet::onNetEvent(event, data);
     }
     return 0;
 }
@@ -3399,7 +3399,7 @@ void cFEStateLogin::func_001BF5A8(cUIState* popup, unsigned int event)
     switch (event) {
     case 0xF:
         Unknown6B0 = 1;
-        if (func_001A8A40(new ("cFEStateNetConfig", 0, 0) cFEStateNetConfig(mpEngine))) {
+        if (gotoState(new ("cFEStateNetConfig", 0, 0) cFEStateNetConfig(mpEngine))) {
             if (!BuddyMan::mBuddyMan) {
                 BuddyMan::func_00260F80();
             }
@@ -3462,10 +3462,10 @@ void cFEStateLogin::onWidgetEvent(cUIThing* widget, unsigned int event)
             LobbyMan::mLobbyMan->func_0025B6D8(0);
             break;
         case 2:
-            func_001A8A40(new ("cFEStateCreateStep1", 0, 0) cFEStateCreateStep1(mpEngine, reinterpret_cast<void*>(1)));
+            gotoState(new ("cFEStateCreateStep1", 0, 0) cFEStateCreateStep1(mpEngine, reinterpret_cast<void*>(1)));
             break;
         case 1:
-            func_001A8A40(new ("cFEUseExistingAccount", 0, 0) cFEUseExistingAccount(mpEngine));
+            gotoState(new ("cFEUseExistingAccount", 0, 0) cFEUseExistingAccount(mpEngine));
             break;
         case 3: {
             cFEStateNetAccountMem* popup =
@@ -3501,13 +3501,13 @@ void cFEStateLogin::onWidgetEvent(cUIThing* widget, unsigned int event)
         info.setPopupOptionNames(1, GetHashValue32("kT_CMNNo"));
         info.setDefaultOption(1);
         info.miMiscData = 0x848;
-        func_001A9BC0(popup);
+        showPopup(popup);
         break;
     }
     case 8: {
         cFEStateOnlineAgreement* agreement = new ("cFEStateOnlineAgreement", 0x100, 0) cFEStateOnlineAgreement(mpEngine);
         agreement->miMiscData = 0x12;
-        func_001A8A40(agreement);
+        gotoState(agreement);
         break;
     }
     default:
@@ -3517,9 +3517,9 @@ void cFEStateLogin::onWidgetEvent(cUIThing* widget, unsigned int event)
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetcreate", func_001DE868__13cFEStateLoginP8cUIState);
+INCLUDE_ASM("fe/festatenetcreate", setupHelp__13cFEStateLoginP8cUIState);
 #ifdef SKIP_ASM
-void cFEStateLogin::func_001DE868(cUIState* popup)
+void cFEStateLogin::setupHelp(cUIState* popup)
 {
     cFEStateNetHelpPopup* help = static_cast<cFEStateNetHelpPopup*>(popup);
     help->setNumHelpOptions(4);
@@ -3549,7 +3549,7 @@ void cFEStateOnlineMainMenu::onCreateScreen()
         mpScreen->playFrame(0, cUIThread::kTHREAD_PRIMARY);
     }
     if (!LobbyMan::mLobbyMan->Unknown00) {
-        func_001A9930();
+        showConnectionLost();
     }
     if (cGameComm::mGameComm) {
         cGameComm::destroy();
@@ -3586,9 +3586,9 @@ void cFEStateOnlineMainMenu::onWidgetCreate(cUIThing* widget)
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetcreate", func_001DE868__22cFEStateOnlineMainMenuP8cUIState);
+INCLUDE_ASM("fe/festatenetcreate", setupHelp__22cFEStateOnlineMainMenuP8cUIState);
 #ifdef SKIP_ASM
-void cFEStateOnlineMainMenu::func_001DE868(cUIState* popup)
+void cFEStateOnlineMainMenu::setupHelp(cUIState* popup)
 {
     cFEStateNetHelpPopup* help = static_cast<cFEStateNetHelpPopup*>(popup);
     help->setNumHelpOptions(4);

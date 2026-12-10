@@ -15,8 +15,8 @@ class cBECharProfileDB {
 public:
     tBETrackScore* getScoreStats(eBELocationID location, eBEGameEvent event);
     // Keeps the event's score if it beats the saved one. Returns whether it did.
-    bool func_00152460(eBELocationID location, eBEGameEvent event, unsigned int score);
-    bool func_00152528(eBELocationID location, eBEGameEvent event, int medal); // records a result's medal, by its use
+    bool updateScoreStats(eBELocationID location, eBEGameEvent event, unsigned int score);
+    bool updateMedalStats(eBELocationID location, eBEGameEvent event, int medal); // records a result's medal, by its use
 
     /* 0x000 */ char Unknown000[0xAD0];
     /* 0xAD0 */ tBETrackScore mScoreStats[26];

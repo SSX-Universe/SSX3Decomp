@@ -9,10 +9,10 @@
 #include "main/game.h"
 #include "replay/replay.h"
 
-INCLUDE_ASM("_Unknown/func_001E2B38", func_001E2B38__Fi);
+INCLUDE_ASM("_Unknown/func_001E2B38", getCharMessageCategory__Fi);
 #ifdef SKIP_ASM
 // The message category for an index 0-9 (categories 12-21); 61 (none) otherwise.
-int func_001E2B38(int index)
+int getCharMessageCategory(int index)
 {
     switch (index) {
     case 0:

@@ -111,9 +111,9 @@ void cUnknownBoltDB::func_0014C068()
 }
 #endif
 
-INCLUDE_ASM("be/bedbbolt", func_0014C2B0__14cUnknownBoltDB);
+INCLUDE_ASM("be/bedbbolt", countCharBolts__14cUnknownBoltDB);
 #ifdef SKIP_ASM
-void cUnknownBoltDB::func_0014C2B0()
+void cUnknownBoltDB::countCharBolts()
 {
     int last = -1;
     for (int i = 0; i < mTotalNumCharBolts; i++) {
@@ -187,7 +187,7 @@ INCLUDE_ASM("be/bedbbolt", func_0014C548__14cUnknownBoltDBiii);
 #ifdef SKIP_ASM
 void cUnknownBoltDB::func_0014C548(int charID, int boltID, int value)
 {
-    mpCharBolts[func_0014D448(charID, boltID)].Unknown10 = value;
+    mpCharBolts[getBoltIndex(charID, boltID)].Unknown10 = value;
 }
 #endif
 
@@ -195,7 +195,7 @@ INCLUDE_ASM("be/bedbbolt", func_0014C590__14cUnknownBoltDBiii);
 #ifdef SKIP_ASM
 void cUnknownBoltDB::func_0014C590(int charID, int boltID, int value)
 {
-    mpCharBolts[func_0014D448(charID, boltID)].Unknown01 = value;
+    mpCharBolts[getBoltIndex(charID, boltID)].Unknown01 = value;
 }
 #endif
 
@@ -203,7 +203,7 @@ INCLUDE_ASM("be/bedbbolt", func_0014C5D8__14cUnknownBoltDBiii);
 #ifdef SKIP_ASM
 void cUnknownBoltDB::func_0014C5D8(int charID, int boltID, int value)
 {
-    mpCharBolts[func_0014D448(charID, boltID)].Unknown0C = value;
+    mpCharBolts[getBoltIndex(charID, boltID)].Unknown0C = value;
 }
 #endif
 
@@ -229,22 +229,22 @@ INCLUDE_ASM("be/bedbbolt", _$_14cUnknownBoltDB);
 #ifdef SKIP_ASM
 cUnknownBoltDB::~cUnknownBoltDB()
 {
-    func_0014D240();
+    purge();
 }
 #endif
 
-INCLUDE_ASM("be/bedbbolt", func_0014C6A0__14cUnknownBoltDB);
+INCLUDE_ASM("be/bedbbolt", load__14cUnknownBoltDB);
 #ifdef SKIP_ASM
 // Loads the tables; after a reload, marks each career's profile slots again.
-void cUnknownBoltDB::func_0014C6A0()
+void cUnknownBoltDB::load()
 {
     if (Unknown010) {
         return;
     }
     bool firstLoad = mpCharBolts == 0;
-    func_0014D240();
+    purge();
     func_0014BE70();
-    func_0014C2B0();
+    countCharBolts();
     func_0014C320();
     func_0014C3C8();
     func_0014C488();
@@ -328,7 +328,7 @@ void cUnknownBoltDB::func_0014C7A0()
         }
         if (id >= 0 && id < 10) {
             tUnknownCharBolt* bolt = func_0014D9D0(id);
-            int n = func_0014D988(id);
+            int n = getNumCharBolts(id);
             cBEProfileLib& career = cBELibrary::getCareer(player, id);
             int j;
             for (j = 0; j < n; j++, bolt++) {
@@ -357,7 +357,7 @@ void cUnknownBoltDB::func_0014C7A0()
             }
         } else if (id >= 10 && id < 30) {
             tUnknownCharBolt* bolt = func_0014D9D0(id);
-            int n = func_0014D988(id);
+            int n = getNumCharBolts(id);
             int j;
             for (j = 0; j < n; j++, bolt++) {
                 if (isKept(bolt)) {
@@ -372,7 +372,7 @@ void cUnknownBoltDB::func_0014C7A0()
     for (charID = 0; charID < 10; charID++) {
         cBEProfileLib& career = cBELibrary::profileLib[2][charID];
         tUnknownCharBolt* bolt = func_0014D9D0(charID);
-        int n = func_0014D988(charID);
+        int n = getNumCharBolts(charID);
         int j;
         for (j = 0; j < n; j++, bolt++) {
             if (isKept(bolt)) {
@@ -388,7 +388,7 @@ void cUnknownBoltDB::func_0014C7A0()
     }
     for (charID2 = 10; charID2 < 30; charID2++) {
         tUnknownCharBolt* bolt = func_0014D9D0(charID2);
-        int n = func_0014D988(charID2);
+        int n = getNumCharBolts(charID2);
         int j;
         for (j = 0; j < n; j++, bolt++) {
             if (isKept(bolt)) {
@@ -446,7 +446,7 @@ void cUnknownBoltDB::func_0014C7A0()
     if (numRecords > 0) {
         MEM_copy(records, Unknown00C, Unknown024 * 8);
     }
-    func_0014D240();
+    purge();
     Unknown000 = reinterpret_cast<char*>(out);
     mpCharBolts = out;
     mTotalNumCharBolts = keep;
@@ -489,17 +489,17 @@ void cUnknownBoltDB::func_0014D068()
         }
     }
     func_0014C7A0();
-    func_0014C2B0();
+    countCharBolts();
     func_0014C320();
     func_0014C3C8();
     func_0014C488();
 }
 #endif
 
-INCLUDE_ASM("be/bedbbolt", func_0014D240__14cUnknownBoltDB);
+INCLUDE_ASM("be/bedbbolt", purge__14cUnknownBoltDB);
 #ifdef SKIP_ASM
 // Frees the tables.
-void cUnknownBoltDB::func_0014D240()
+void cUnknownBoltDB::purge()
 {
     if (Unknown000) {
         delete[] Unknown000;
@@ -532,10 +532,10 @@ void cUnknownBoltDB::func_0014D240()
 }
 #endif
 
-INCLUDE_ASM("be/bedbbolt", func_0014D368__14cUnknownBoltDBP16tUnknownCharBolt);
+INCLUDE_ASM("be/bedbbolt", getBoltIndex__14cUnknownBoltDBP16tUnknownCharBolt);
 #ifdef SKIP_ASM
 // The index of a bolt, which may be a copy of a table entry.
-int cUnknownBoltDB::func_0014D368(tUnknownCharBolt* bolt)
+int cUnknownBoltDB::getBoltIndex(tUnknownCharBolt* bolt)
 {
     tUnknownCharBolt* bolts = mpCharBolts;
     int index = bolt - bolts;
@@ -563,9 +563,9 @@ done:
 }
 #endif
 
-INCLUDE_ASM("be/bedbbolt", func_0014D448__14cUnknownBoltDBii);
+INCLUDE_ASM("be/bedbbolt", getBoltIndex__14cUnknownBoltDBii);
 #ifdef SKIP_ASM
-int cUnknownBoltDB::func_0014D448(int charID, int boltID)
+int cUnknownBoltDB::getBoltIndex(int charID, int boltID)
 {
     if (PathEventsCur[charID] == 0) {
         int i = Unknown0A4[charID];
@@ -582,9 +582,9 @@ int cUnknownBoltDB::func_0014D448(int charID, int boltID)
 }
 #endif
 
-INCLUDE_ASM("be/bedbbolt", func_0014D4C8__14cUnknownBoltDBii);
+INCLUDE_ASM("be/bedbbolt", getNumChildBolts__14cUnknownBoltDBii);
 #ifdef SKIP_ASM
-int cUnknownBoltDB::func_0014D4C8(int charID, int parentBoltID)
+int cUnknownBoltDB::getNumChildBolts(int charID, int parentBoltID)
 {
     if (Unknown11C[charID] == 0) {
         int count = 0;
@@ -604,10 +604,10 @@ int cUnknownBoltDB::func_0014D4C8(int charID, int parentBoltID)
 }
 #endif
 
-INCLUDE_ASM("be/bedbbolt", func_0014D558__14cUnknownBoltDBii);
+INCLUDE_ASM("be/bedbbolt", getChildBolts__14cUnknownBoltDBii);
 #ifdef SKIP_ASM
 // The first bolt under a parent, or 0.
-tUnknownCharBolt* cUnknownBoltDB::func_0014D558(int charID, int parentBoltID)
+tUnknownCharBolt* cUnknownBoltDB::getChildBolts(int charID, int parentBoltID)
 {
     if (parentBoltID == -1 || Unknown194[charID] == 0) {
         int i = Unknown0A4[charID];
@@ -651,7 +651,7 @@ int cUnknownBoltDB::func_0014D608(int charID, int key, tUnknownCharBolt** list, 
             }
         }
     } else {
-        tUnknownCharBolt* bolt = func_0014D558(charID, key);
+        tUnknownCharBolt* bolt = getChildBolts(charID, key);
         int num = Unknown11C[charID][key];
         for (int j = 0; j < num; j++, bolt++) {
             *list++ = bolt;
@@ -691,9 +691,9 @@ int cUnknownBoltDB::func_0014D7E8(int charID, int key, tUnknownCharBolt** list, 
 }
 #endif
 
-INCLUDE_ASM("be/bedbbolt", func_0014D908__14cUnknownBoltDBP16tUnknownCharBolti);
+INCLUDE_ASM("be/bedbbolt", hasParentBolt__14cUnknownBoltDBP16tUnknownCharBolti);
 #ifdef SKIP_ASM
-bool cUnknownBoltDB::func_0014D908(tUnknownCharBolt* bolt, int parentBoltID)
+bool cUnknownBoltDB::hasParentBolt(tUnknownCharBolt* bolt, int parentBoltID)
 {
     if (bolt == 0) {
         return false;
@@ -704,28 +704,28 @@ bool cUnknownBoltDB::func_0014D908(tUnknownCharBolt* bolt, int parentBoltID)
     if (bolt->ParentBoltID == -1) {
         return false;
     }
-    int index = func_0014D448(bolt->CharID, bolt->ParentBoltID);
+    int index = getBoltIndex(bolt->CharID, bolt->ParentBoltID);
     tUnknownCharBolt* parent;
     if (index < 0) {
         parent = 0;
     } else {
         parent = &mpCharBolts[index];
     }
-    return func_0014D908(parent, parentBoltID);
+    return hasParentBolt(parent, parentBoltID);
 }
 #endif
 
-INCLUDE_ASM("be/bedbbolt", func_0014D988__14cUnknownBoltDBi);
+INCLUDE_ASM("be/bedbbolt", getNumCharBolts__14cUnknownBoltDBi);
 #ifdef SKIP_ASM
-int cUnknownBoltDB::func_0014D988(int charID)
+int cUnknownBoltDB::getNumCharBolts(int charID)
 {
     return mNumCharBolts[charID];
 }
 #endif
 
-INCLUDE_ASM("be/bedbbolt", func_0014D998__14cUnknownBoltDBi);
+INCLUDE_ASM("be/bedbbolt", getCharBolts__14cUnknownBoltDBi);
 #ifdef SKIP_ASM
-tUnknownCharBolt* cUnknownBoltDB::func_0014D998(int charID)
+tUnknownCharBolt* cUnknownBoltDB::getCharBolts(int charID)
 {
     return mNumCharBolts[charID] > 0 ? &mpCharBolts[Unknown0A4[charID]] : 0;
 }

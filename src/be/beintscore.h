@@ -14,7 +14,7 @@ class cBECharProfileDB;
 struct tUnknownCareerBests;
 
 // The career message checks run after an event (unnamed; see docs/unnamed_symbols.md).
-void func_001E25D8(int gameEvent, int location, int rank);
+void postRankMessage(int gameEvent, int location, int rank);
 void func_001E1EB8();
 void func_001E1550();
 
@@ -83,7 +83,7 @@ public:
     const char* getCurrentHighScoreCharName(int index); // descriptive name
     const char* getCurrentHighScoreUserName(int index); // descriptive name
     // Stores a medal in the rider's character's record for an event at a location (devvy: setBestMedalOnTrack).
-    void func_001559A8(int rider, eBELocationID location, eBEGameEvent gameEvent, int medal);
+    void setBestMedalOnTrack(int rider, eBELocationID location, eBEGameEvent gameEvent, int medal);
 };
 
 

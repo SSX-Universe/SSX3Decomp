@@ -22,7 +22,7 @@ void func_001E1C10(int peak)
     int character = players->getRiderCharID(players->getHumanRider(false));
     switch (peak) {
     case 0: {
-        if (func_001E3A30(0x1C) || func_001E3A30(0x1D)) {
+        if (getMessageFlag(0x1C) || getMessageFlag(0x1D)) {
             return;
         }
         tUnknownMessageCategory* category;
@@ -31,14 +31,14 @@ void func_001E1C10(int peak)
         } else {
             { tUnknownMessageCategory* tbl = kCareerMessageCategories; category = &tbl[0x1D]; }
         }
-        int item = func_001E1AD0(category, character);
+        int item = pickRandomMessage(category, character);
         if (item != 0x100) {
-            func_001E2FE0(item, 0);
+            postMessage(item, 0);
         }
         break;
     }
     case 1: {
-        if (func_001E3A30(0x1E) || func_001E3A30(0x1F)) {
+        if (getMessageFlag(0x1E) || getMessageFlag(0x1F)) {
             return;
         }
         tUnknownMessageCategory* category;
@@ -47,14 +47,14 @@ void func_001E1C10(int peak)
         } else {
             { tUnknownMessageCategory* tbl = kCareerMessageCategories; category = &tbl[0x1F]; }
         }
-        int item = func_001E1AD0(category, character);
+        int item = pickRandomMessage(category, character);
         if (item != 0x100) {
-            func_001E2FE0(item, 0);
+            postMessage(item, 0);
         }
         break;
     }
     case 2: {
-        if (func_001E3A30(0x20) || func_001E3A30(0x21)) {
+        if (getMessageFlag(0x20) || getMessageFlag(0x21)) {
             return;
         }
         tUnknownMessageCategory* category;
@@ -63,9 +63,9 @@ void func_001E1C10(int peak)
         } else {
             { tUnknownMessageCategory* tbl = kCareerMessageCategories; category = &tbl[0x21]; }
         }
-        int item = func_001E1AD0(category, character);
+        int item = pickRandomMessage(category, character);
         if (item != 0x100) {
-            func_001E2FE0(item, 0);
+            postMessage(item, 0);
         }
         break;
     }
