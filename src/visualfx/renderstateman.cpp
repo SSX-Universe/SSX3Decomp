@@ -120,11 +120,12 @@ void cRenderStateMan::update(eRenderStateQueryId id, float x, float y, float z)
     cRider* rider = SSXApp->getGame()->getAI()->getRider(id);
     m_state[id].m_inTunnel = rider->InTunnel ? m_state[id].m_inTunnel * 0.9f + 0.1f : m_state[id].m_inTunnel * 0.9f;
     tPatchRecord* patch;
-    if (rider->PatchRID != tResourceID::Invalid()) {
-        patch = cWorld::getTheWorld()->getPatchResource(rider->PatchRID);
+    tResourceID rid = rider->PatchRID;
+    if (rid != tResourceID::Invalid()) {
+        patch = cWorld::getTheWorld()->getPatchResource(rid);
         if (id == eRSPlayer0) {
-            cWorldPainterMan::m_iCurrSection = rider->PatchRID.m_Section;
-            m_sectionId = rider->PatchRID.m_Section;
+            cWorldPainterMan::m_iCurrSection = rid.m_Section;
+            m_sectionId = rid.m_Section;
         }
     } else {
         patch = 0;
@@ -141,7 +142,7 @@ void cRenderStateMan::update(eRenderStateQueryId id, float x, float y, float z)
             float total = air->TotalAirTime;
             float left = air->getAirTimeLeft();
             if (air->GuessLandPatchRID != tResourceID::Invalid()) {
-                float fadeTime = bracket(2.0f, total * 0.5f, total);
+                float fadeTime = (total * 0.5f >? 2.0f) <? total;
                 if (fadeTime < left) {
                     float flight = total - fadeTime;
                     blend = bracket(0.0f, (flight - (left - fadeTime)) / flight, 0.1f);
