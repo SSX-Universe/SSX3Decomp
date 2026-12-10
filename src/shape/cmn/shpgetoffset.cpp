@@ -10,12 +10,12 @@ int func_003B3E40(const SHAPE* shape, int x, int y, int level)
     int width = shape->width;
     int height = shape->height;
     int depth = SHAPE_depth(shape);
-    unsigned char type = static_cast<unsigned char>(shape->Unknown00);
+    int type = *reinterpret_cast<const unsigned char*>(shape);
     int bpp = depth == 0xF ? 0x10 : depth;
-    bpp = type == 0x60 ? 0x40 : bpp;
+    bpp = static_cast<unsigned char>(type) == 0x60 ? 0x40 : bpp;
     int levelOffset = 0;
     int i;
-    if (type == 0x60) {
+    if (static_cast<unsigned char>(type) == 0x60) {
         width = (width + 3) >> 2;
         height = (height + 3) >> 2;
     }
@@ -29,7 +29,7 @@ int func_003B3E40(const SHAPE* shape, int x, int y, int level)
             height >>= 1;
         }
     }
-    if (type == 0x60) {
+    if (static_cast<unsigned char>(type) == 0x60) {
         px = x / 4;
         py = y / 4;
     }
@@ -39,9 +39,9 @@ int func_003B3E40(const SHAPE* shape, int x, int y, int level)
             if ((px & 0x1F) - 8u < 0x10) {
                 px ^= 0x18;
             }
-            if (type == 0x21) {
+            if (static_cast<unsigned char>(type) == 0x21) {
                 px <<= 5;
-            } else if (type == 0x20) {
+            } else if (static_cast<unsigned char>(type) == 0x20) {
                 px <<= 4;
             }
             return px;
