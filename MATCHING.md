@@ -11,12 +11,12 @@ Snapshot as of 2026-12-10.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 13,633 | 96.95% |
+| Matching | 13,637 | 96.98% |
 | Partial | 248 | 1.76% |
-| Not started | 181 | 1.29% |
+| Not started | 177 | 1.26% |
 | **Total** | **14,062** | |
 
-Code matched: 2,634,188 of 3,135,828 bytes (84.00%).
+Code matched: 2,634,412 of 3,135,828 bytes (84.01%).
 
 Not counted above: 1,044 functions (197,664 bytes) in asm segments with no source file. They are the Sony SDK libraries, the toolchain's libc and libgcc, and hand-written assembly, which stay asm (see the roadmap in AGENTS.md).
 
@@ -114,6 +114,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `sound/ssxMusic` | 39 | 1 | 0 | 40 |
 | `inline/loadscreens_245228` | 39 | 0 | 3 | 42 |
 | `animation/animsequencer` | 38 | 0 | 0 | 38 |
+| `inline/lobbyman_268890` | 38 | 0 | 3 | 41 |
 | `object/instancenode` | 36 | 2 | 0 | 38 |
 | `fe/ovstates` | 37 | 0 | 0 | 37 |
 | `main/game` | 37 | 0 | 0 | 37 |
@@ -134,7 +135,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/festatebigradio` | 33 | 1 | 0 | 34 |
 | `fe/ovstateeventresults` | 32 | 2 | 0 | 34 |
 | `fe/ovstatepause` | 34 | 0 | 0 | 34 |
-| `inline/lobbyman_268890` | 34 | 0 | 7 | 41 |
 | `replay/frame` | 34 | 0 | 0 | 34 |
 | `sound/crowdsys` | 33 | 1 | 0 | 34 |
 | `animation/rideranimbase` | 33 | 0 | 0 | 33 |
@@ -19953,11 +19953,12 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `inline/lobbyman_268890`
 
-34 matching, 0 partial, 7 not started (41 total)
+38 matching, 0 partial, 3 not started (41 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `BuddyMan::~BuddyMan(void)` | Matching | 98.00% | 200 |
+| `cChallenger::~cChallenger(void)` | Matching | 95.77% | 104 |
 | `tUnknownNetAccount::tUnknownNetAccount(void)` | Matching | 94.95% | 80 |
 | `invoke__Q28LobbyMant12LobbyFunctor1PM8LobbyManFP8LobbyManP12LobbyApiMsgT_v0_m1_42onroomlistupdate__8LobbyManP12LobbyApiMsgTP12LobbyApiRefTP12LobbyApiMsgTPv` | Matching | 0.00% | 40 |
 | `invoke__Q28LobbyMant12LobbyFunctor1PM8LobbyManFP8LobbyManP12LobbyApiMsgT_v0_m1_42onuserlistupdate__8LobbyManP12LobbyApiMsgTP12LobbyApiRefTP12LobbyApiMsgTPv` | Matching | 0.00% | 40 |
@@ -19985,6 +19986,9 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `invoke__Q28LobbyMant12LobbyFunctor1PM8LobbyManFP8LobbyManP12LobbyApiMsgT_v0_m1_46onQuickMatchResponse__8LobbyManP12LobbyApiMsgTP12LobbyApiRefTP12LobbyApiMsgTPv` | Matching | 0.00% | 40 |
 | `invoke__Q28LobbyMant12LobbyFunctor1PM8LobbyManFP8LobbyManP12LobbyApiMsgT_v0_m1_45onchallengeresponse__8LobbyManP12LobbyApiMsgTP12LobbyApiRefTP12LobbyApiMsgTPv` | Matching | 0.00% | 40 |
 | `invoke__Q28LobbyMant12LobbyFunctor1PM8LobbyManFP8LobbyManP12LobbyApiMsgT_v0_m1_49onresultsreportresponse__8LobbyManP12LobbyApiMsgTP12LobbyApiRefTP12LobbyApiMsgTPv` | Matching | 0.00% | 40 |
+| `invoke__Q28LobbyMant12LobbyFunctor1PM8LobbyManFP8LobbyManP12LobbyApiMsgT_v0_m1_39func_0025F8A0__8LobbyManP12LobbyApiMsgTP12LobbyApiRefTP12LobbyApiMsgTPv` | Matching | 0.00% | 40 |
+| `invoke__Q28LobbyMant12LobbyFunctor1PM8LobbyManFP8LobbyManP12LobbyApiMsgT_v0_m1_39func_0025FC20__8LobbyManP12LobbyApiMsgTP12LobbyApiRefTP12LobbyApiMsgTPv` | Matching | 0.00% | 40 |
+| `invoke__Q28LobbyMant12LobbyFunctor1PM8LobbyManFP8LobbyManP12LobbyApiMsgT_v0_m1_39func_00260C68__8LobbyManP12LobbyApiMsgTP12LobbyApiRefTP12LobbyApiMsgTPv` | Matching | 0.00% | 40 |
 | `invoke__Q28BuddyMant12BuddyFunctor1PM8BuddyManFP8BuddyManP12BuddyApiMsgT_v0_m1_35onconnect__8BuddyManP12BuddyApiMsgTP12BuddyApiRefTP12BuddyApiMsgTPv` | Matching | 0.00% | 40 |
 | `invoke__Q28BuddyMant12BuddyFunctor1PM8BuddyManFP8BuddyManP12BuddyApiMsgT_v0_m1_42onReceiveMessage__8BuddyManP12BuddyApiMsgTP12BuddyApiRefTP12BuddyApiMsgTPv` | Matching | 0.00% | 40 |
 | `invoke__Q28BuddyMant12BuddyFunctor1PM8BuddyManFP8BuddyManP12BuddyApiMsgT_v0_m1_40onrosterupdate__8BuddyManP12BuddyApiMsgTP12BuddyApiRefTP12BuddyApiMsgTPv` | Matching | 0.00% | 40 |
@@ -24472,7 +24476,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `LobbyMan::func_0025F248(int)` | Matching | 100.00% | 64 |
 | `LobbyMan::func_0025F430` | Matching | 100.00% | 72 |
 | `LobbyMan::func_0025FB58(char const *, int)` | Matching | 100.00% | 40 |
-| `func_0025FC20()` | Matching | 100.00% | 8 |
+| `LobbyMan::func_0025FC20(LobbyApiMsgT *)` | Matching | 100.00% | 8 |
 | `BuddyMan::func_00261058` | Matching | 100.00% | 24 |
 | `BuddyMan::func_002613C8` | Matching | 100.00% | 64 |
 | `BuddyMan::func_00261460` | Matching | 100.00% | 48 |
