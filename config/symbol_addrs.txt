@@ -11565,6 +11565,7 @@ OldGammaFillR__11cScreenTint = 0x003970C8; //type:func
 OldGammaFillG__11cScreenTint = 0x003970D8; //type:func
 OldGammaFillB__11cScreenTint = 0x003970E8; //type:func
 func_003970F8__Fv = 0x003970F8; //type:func
+func_00397118__Fv = 0x00397118; //type:func
 setData__16cUIAnimationBankPc = 0x00397138; //type:func
 getAnimationByHashName__16cUIAnimationBankUi = 0x00397140; //type:func
 evalAtFrameFloat__C19cUIAnimationChanneli = 0x003971C8; //type:func
