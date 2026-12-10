@@ -569,6 +569,123 @@ int TagFieldSetBinary(char* record, int reclen, char* name, const void* value, i
 #endif
 
 INCLUDE_ASM("dirtysock/tags", TagFieldSetStructure);
+#ifdef SKIP_ASM
+extern const unsigned char D_004964C0[256]; // nonzero for the characters a string value keeps unescaped
+
+// DirtySock's TagFieldSetStructure: writes the structure that pattern describes as comma separated values (see
+// TagFieldGetStructure).
+int TagFieldSetStructure(char* record, int reclen, const char* name, const void* data, int length, const char* pattern)
+{
+    char field[2560];
+    const char* buf = (const char*)data;
+    const char* limit;
+    char* out;
+    int count;
+    unsigned int val;
+    int c;
+    const unsigned char* str;
+
+    val = 0;
+    if (length < 0) {
+        limit = buf + 65536;
+    } else {
+        limit = buf + length;
+    }
+    out = _TagFieldNametag(record, field, (char*)name);
+    while (*pattern != 0) {
+        char type;
+        if (*pattern == '#') {
+            for (++pattern; *pattern != 0 && *pattern++ != '=';) {
+            }
+        }
+        c = (unsigned char)*pattern;
+        for (count = 0; (unsigned int)(c - '0') < 10; c = (unsigned char)*pattern) {
+            pattern++;
+            count = count * 10 + (c & 15);
+        }
+        c = 0;
+        str = 0;
+        if (*pattern == 'a') {
+            if (count != 0) {
+                buf += count;
+            } else {
+                buf += 1;
+            }
+        }
+        type = (char)*(unsigned char*)pattern;
+        if (type == 'b') {
+            val = *(const unsigned char*)buf;
+            c = 2;
+            buf += 1;
+        }
+        if (type == 'w') {
+            val = *(const unsigned short*)buf;
+            c = 4;
+            buf += 2;
+        }
+        if (type == 'l') {
+            val = *(const unsigned int*)buf;
+            c = 8;
+            buf += 4;
+        }
+        if (type == 's') {
+            str = (const unsigned char*)buf;
+            buf += count;
+        }
+        if (limit < buf) {
+            break;
+        }
+        if (c > 0) {
+            char* end;
+            char* digit;
+            if (val > 0xFFFF0000U) {
+                val = -val;
+                *out++ = '-';
+            }
+            end = out + c;
+            digit = end;
+            *end = 0;
+            for (; val != 0; val >>= 4) {
+                *--digit = D_004960C0[val & 15];
+            }
+            if (out == digit) {
+                out = end;
+            } else {
+                while (*digit != 0) {
+                    *out++ = *digit++;
+                }
+                *out++ = ',';
+            }
+        }
+        if (str != 0) {
+            while (*str != 0) {
+                val = *str++;
+                if (D_004964C0[val] != 0) {
+                    *out++ = val;
+                } else {
+                    *out++ = '%';
+                    *out++ = D_00495FC0[val];
+                    *out++ = D_004960C0[val];
+                }
+            }
+            *out++ = ',';
+        }
+        ++pattern;
+        if (*pattern == '*') {
+            --pattern;
+        }
+    }
+    if (out[-1] == ',') {
+        do {
+            out--;
+        } while (out[-1] == ',');
+        *out = 0;
+    } else {
+        *out = 0;
+    }
+    return _TagFieldInsert(record, reclen, field);
+}
+#endif
 
 INCLUDE_ASM("dirtysock/tags", TagFieldSetCrypt);
 #ifdef SKIP_ASM
