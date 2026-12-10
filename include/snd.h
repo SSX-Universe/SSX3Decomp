@@ -158,6 +158,10 @@ extern "C" {
 // Bank helpers (names unknown on the PS2; the PSP build's names and signatures differ, see SNDbankremove).
 int SNDBANKI_valid(int bank);                   // 0 for a usable bank, -8 when it is not loaded, -18 while it is locked
 void func_003C4D78(int type, void* mem);       // frees sound memory
+// Refreshes one music slot of the sound server and gives its elapsed and remaining time; -1 for an empty slot, -2
+// for one with no stream, else 0 (devvy: pathxSND_refreshPlayer; _Unknown/func_002AEC58, called by the path
+// library func_003D32B8).
+int func_002AEC58(int index, int* elapsed, int* remaining);
 
 // The library's 64-bit helpers (names unknown): a 32x32-bit product as two words, and that divided by a 32-bit value.
 struct tUnknownSndU64 {
