@@ -1060,36 +1060,22 @@ struct __attribute__((aligned(16))) t4Matrix {
     inline void preRotate(const t4Vector& axis, float angle);
 
     // Moves the offset row to this * v, on VU0 (t4mat::translate in the PSP build; v.w is 1).
-    // The offset row is passed as an input, not an output: cse then leaves the operand addresses alone, so a
-    // v whose address is already in a register is read through it (cLookAtChaseAlgorithm::calcPose).
+    // The rows are read and written through one base register, as retail does (cSimpleCamera::updateCamMat).
     void translate(const t4Vector& v)
     {
-        asm volatile("lqc2 $vf4, %1
-"
-            "lqc2 $vf5, %2
-"
-            "lqc2 $vf6, %3
-"
-            "lqc2 $vf7, %4
-"
-            "lqc2 $vf8, %5
-"
-            "vmulax.xyzw ACC, $vf4, $vf8x
-"
-            "vmadday.xyzw ACC, $vf5, $vf8y
-"
-            "vmaddaz.xyzw ACC, $vf6, $vf8z
-"
-            "vmaddw.xyzw $vf12, $vf7, $vf8w
-"
-            "sqc2 $vf12, %0"
-            :
-            : "m"(*reinterpret_cast<t4Vector*>(Unknown00[3])),
-              "m"(*reinterpret_cast<const t4Vector*>(Unknown00[0])),
-              "m"(*reinterpret_cast<const t4Vector*>(Unknown00[1])),
-              "m"(*reinterpret_cast<const t4Vector*>(Unknown00[2])),
-              "m"(*reinterpret_cast<const t4Vector*>(Unknown00[3])), "m"(v)
-            : "memory");
+        asm volatile("lqc2 $vf4, 0x0(%0)\n"
+                     "lqc2 $vf5, 0x10(%0)\n"
+                     "lqc2 $vf6, 0x20(%0)\n"
+                     "lqc2 $vf7, 0x30(%0)\n"
+                     "lqc2 $vf8, %1\n"
+                     "vmulax.xyzw ACC, $vf4, $vf8x\n"
+                     "vmadday.xyzw ACC, $vf5, $vf8y\n"
+                     "vmaddaz.xyzw ACC, $vf6, $vf8z\n"
+                     "vmaddw.xyzw $vf12, $vf7, $vf8w\n"
+                     "sqc2 $vf12, 0x30(%0)"
+                     :
+                     : "r"(this), "m"(v)
+                     : "memory");
     }
     // Rotates by angle about axis (t4mat::rotate in the PSP build). Defined in eamath.h.
     inline void rotate(const t4Vector& axis, float angle);

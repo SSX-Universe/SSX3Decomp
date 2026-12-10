@@ -4,7 +4,6 @@
 
 INCLUDE_ASM("_Unknown/func_0016E560", limitPoint__18cCTBoundObjEllipseR8t4Vector);
 #ifdef SKIP_ASM
-// 99.37% (same behaviour): see docs/problematic_functions.md.
 // Pulls a point outside the ellipsoid onto its surface along the line to the centre (PSP
 // cCTBoundObjEllipse::limitPoint): takes it into the unit sphere, normalises it there and takes it back.
 void cCTBoundObjEllipse::limitPoint(t4Vector& point)
