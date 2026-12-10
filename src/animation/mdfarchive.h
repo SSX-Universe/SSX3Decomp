@@ -6,6 +6,45 @@
 // "Mdf" in these names may really be "Mpf"; being checked (docs/notes/unconfirmed_file_names.md). The July 17
 // assert path (animation/mdfarchive.cpp) and retail's "MdfModel %s" tag both say Mdf.
 
+struct tMdfBlendedMatrix;
+
+// One key of a tUnknownMdfMaterial track: an offset into the model data, made a pointer by ResolveCharModel,
+// and a second offset relative to it. Size 0x8.
+struct tUnknownMdfKey {
+    /* 0x0 */ int Unknown0;
+    /* 0x4 */ int Unknown4;
+};
+
+// Size 0x8.
+struct tUnknownMdfTrack {
+    /* 0x0 */ tUnknownMdfKey* Keys;
+    /* 0x4 */ int NumKeys;
+};
+
+// A textured record of the model data (ResolveCharModel looks its name up as a texture). Size 0x14.
+struct tUnknownMdfMaterial {
+    /* 0x00 */ int Flags;       // 0x8000 for alpha names ("alph..." or "ea...")
+    /* 0x04 */ int TextureId;   // an index into the name records until resolved
+    /* 0x08 */ short EnvMap;    // N of an "envN" second name
+    /* 0x0A */ short Alpha;     // the name record's alpha scaled by 128
+    /* 0x0C */ int NumTracks;
+    /* 0x10 */ tUnknownMdfTrack* Tracks;
+};
+
+// The 32-byte name record a tUnknownMdfMaterial's TextureId indexes before it is resolved.
+struct tUnknownMdfTextureName {
+    /* 0x00 */ char Name[16];
+    /* 0x10 */ char SecondName[4];
+    /* 0x14 */ float Alpha;
+    /* 0x18 */ char Unknown18[8];
+};
+
+// A list of indices into the model's blended matrices, remapped to the shared ids. Size 0x8.
+struct tUnknownMdfMatrixRefs {
+    /* 0x0 */ int Count;
+    /* 0x4 */ int* Ids;
+};
+
 // One model's header in an MDF archive, followed in memory by its unpacked data. Size 0x60 on the PS2 (the
 // PSP's tMsfModelHeader is 0x50). Only the members used by decompiled code are declared.
 struct tMdfModelHeader {
@@ -16,9 +55,18 @@ struct tMdfModelHeader {
     // matching places.
     /* 0x18 */ int mOffsetBones;
     /* 0x1C */ int mOffsetHotSpots;
-    /* 0x20 */ char Unknown20[0xC];
+    /* 0x20 */ int Unknown20;   // the tUnknownMdfMaterial records
+    /* 0x24 */ char Unknown24[8];
     /* 0x2C */ int mOffsetVerts;
-    /* 0x30 */ char Unknown30[0x1A];
+    /* 0x30 */ int Unknown30;   // the tUnknownMdfMatrixRefs records
+    /* 0x34 */ int Unknown34;   // the tMdfBlendedMatrix records
+    // Set by cPS2GraphicsMan::ResolveCharModel from the offsets above.
+    /* 0x38 */ tMdfBlendedMatrix* Unknown38;
+    /* 0x3C */ tUnknownMdfMatrixRefs* Unknown3C;
+    /* 0x40 */ float* Unknown40; // ResolveCharModel's morphWeights (PSP parameter name)
+    /* 0x44 */ short Unknown44; // number of blended matrices
+    /* 0x46 */ short Unknown46; // number of tUnknownMdfMatrixRefs
+    /* 0x48 */ short Unknown48; // number of tUnknownMdfMaterial
     /* 0x4A */ short mNumBones;
     /* 0x4C */ short Unknown4C;
     /* 0x4E */ short Unknown4E;

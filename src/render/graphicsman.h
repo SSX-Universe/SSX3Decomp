@@ -516,7 +516,7 @@ public:
     // slots 85 and 86 (PSP names, cPSPGraphicsMan; PSP method order): cSnowBox::render's two box types
     virtual void RenderSnowBoxFlakes(const tSnowBoxData& data);
     virtual void RenderSnowBoxFluffs(const tSnowBoxData& data);
-    virtual void DrawSphere(const t4Vector& center, float radius, const tARGB& colour, int detail); // PSP name and signature (the PS2 symbol DrawSphere__15cPS2GraphicsManRC8t4VectorCfRC5tARGBi)
+    virtual void DrawSphere(const t4Vector& center, float radius, const tARGB& colour, int detail); // PSP name and signature (the PS2 symbol DrawSphere__15cPS2GraphicsManRC8t4VectorfRC5tARGBi)
     // slots 88 and 89 (PSP names and signatures; empty in the base class on the PS2)
     virtual void RenderBoardTrail(const t3Vector& offset, tColourUVVertex* verts, unsigned short* strip1, int count1,
                                   unsigned short* strip2, int count2, unsigned short* strip3, int count3) {}

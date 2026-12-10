@@ -5,6 +5,9 @@
 #include "render/ps2gridmesh.h"
 #include "render/irradiance.h"
 #include "render/mdfblendedmatrix.h"
+#include "animation/mdfarchive.h"
+#include "animation/animmodel.h"
+#include <string.h>
 #include "world/chunkresolve.h"
 #include "eamath.h"
 #include "math.h"
@@ -2106,6 +2109,101 @@ void cPS2GraphicsMan::RenderSnowBoxFluffs(const tSnowBoxData& data)
 #endif
 
 INCLUDE_ASM("render/ps2graphicsman", RenderLineStrip__15cPS2GraphicsManiPC18tUnknownMenuVertexi);
+#ifdef SKIP_ASM
+// Draws a line strip through the vertices' positions, clipped to the bounds Unknown6B70/Unknown6B80 after the clip
+// transform: a segment inside continues the open strip, one entering or leaving is clipped and the inside part
+// drawn, and one crossing the bounds with both ends outside is drawn as a strip of its own. The last argument is
+// unused on the PS2. Ported from DevvyDont's matching body (statement order kept).
+void cPS2GraphicsMan::RenderLineStrip(int numVertices, const tUnknownMenuVertex* vertex, int unknown)
+{
+    t4Vector prev;
+    int i;
+    int prevCode;
+
+    if (Unknown6B90 == 0) {
+        func_0037D968();
+    }
+    prevCode = -1;
+    cLineBuilder builder(VifPtr);
+    for (i = 0; i < numVertices; i++, vertex++) {
+        t4Vector cur = Unknown6B30 * vertex->Position;
+        int code = 0;
+        cur.w = 1.0f / cur.w;
+        cur.x *= cur.w;
+        cur.y *= cur.w;
+        if (cur.x < Unknown6B70.x) {
+            code |= 2;
+        }
+        if (Unknown6B80.x < cur.x) {
+            code |= 1;
+        }
+        if (cur.y < Unknown6B70.y) {
+            code |= 8;
+        }
+        if (Unknown6B80.y < cur.y) {
+            code |= 4;
+        }
+        if (cur.w < 0.0f) {
+            code ^= 0x2F;
+        } else {
+            if (cur.z > Unknown6B70.z) {
+                code |= 0x20;
+            }
+            if (cur.z < Unknown6B80.z) {
+                code |= 0x10;
+            }
+        }
+        if (code == 0) {
+            if (prevCode == 0) {
+                builder.func_00384FD0(*reinterpret_cast<const tUnknownLineVertex*>(vertex), cur);
+            } else if (i != 0) {
+                int codes[2];
+                tUnknownMenuVertex vertices[2];
+                t4Vector points[2];
+                points[0] = prev;
+                vertices[0] = vertex[-1];
+                codes[0] = prevCode;
+                points[1] = cur;
+                vertices[1] = *vertex;
+                codes[1] = code;
+                func_00383A10(vertices, points, codes);
+                builder.func_003850A8(*reinterpret_cast<const tUnknownLineVertex*>(&vertices[0]), points[0]);
+                builder.func_00384FD0(*reinterpret_cast<const tUnknownLineVertex*>(vertex), cur);
+            } else {
+                builder.func_003850A8(*reinterpret_cast<const tUnknownLineVertex*>(vertex), cur);
+            }
+        } else if (prevCode == 0) {
+            tUnknownMenuVertex vertices[2];
+            t4Vector points[2];
+            int codes[2];
+            points[0] = prev;
+            vertices[0] = vertex[-1];
+            codes[0] = prevCode;
+            points[1] = cur;
+            vertices[1] = *vertex;
+            codes[1] = code;
+            func_00383A10(vertices, points, codes);
+            builder.func_00384FD0(*reinterpret_cast<const tUnknownLineVertex*>(&vertices[1]), points[1]);
+        } else if ((prevCode & code) == 0) {
+            tUnknownMenuVertex vertices[2];
+            t4Vector points[2];
+            int codes[2];
+            points[0] = prev;
+            vertices[0] = vertex[-1];
+            codes[0] = prevCode;
+            points[1] = cur;
+            vertices[1] = *vertex;
+            codes[1] = code;
+            if (func_00383A10(vertices, points, codes)) {
+                builder.func_003850A8(*reinterpret_cast<const tUnknownLineVertex*>(&vertices[0]), points[0]);
+                builder.func_00384FD0(*reinterpret_cast<const tUnknownLineVertex*>(&vertices[1]), points[1]);
+            }
+        }
+        prev = cur;
+        prevCode = code;
+    }
+}
+#endif
 
 INCLUDE_ASM("render/ps2graphicsman", RenderSplineFast__15cPS2GraphicsManRC8t4MatrixRC5tARGBi);
 #ifdef SKIP_ASM
@@ -2145,7 +2243,64 @@ void cPS2GraphicsMan::RenderSplineFast(const t4Matrix& matrix, const tARGB& colo
 }
 #endif
 
-INCLUDE_ASM("render/ps2graphicsman", DrawSphere__15cPS2GraphicsManRC8t4VectorCfRC5tARGBi);
+INCLUDE_ASM("render/ps2graphicsman", DrawSphere__15cPS2GraphicsManRC8t4VectorfRC5tARGBi);
+#ifdef SKIP_ASM
+// Draws a debug sphere as a circle facing the camera, 16 points round (fewer with distance, or every detail-th),
+// as an untextured line strip in view space. Nothing beyond 3000 units. Ported from DevvyDont's matching body.
+void cPS2GraphicsMan::DrawSphere(const t4Vector& center, float radius, const tARGB& colour, int detail)
+{
+    t4Matrix view = GetView();
+    t4Vector viewCentre = view * center;
+    if (3000.0f < viewCentre.z) {
+        return;
+    }
+    int step;
+    if (detail > 0) {
+        step = detail;
+    } else if (2000.0f < viewCentre.z) {
+        step = 4;
+    } else if (750.0f < viewCentre.z) {
+        step = 2;
+    } else {
+        step = 1;
+    }
+    static t4Vector circle[16] = {
+        t4Vector(0.0f, 1.0f, 0.0f, 0.0f),     t4Vector(0.38f, 0.92f, 0.0f, 0.0f),
+        t4Vector(0.71f, 0.71f, 0.0f, 0.0f),   t4Vector(0.92f, 0.38f, 0.0f, 0.0f),
+        t4Vector(1.0f, 0.0f, 0.0f, 0.0f),     t4Vector(0.92f, -0.38f, 0.0f, 0.0f),
+        t4Vector(0.71f, -0.71f, 0.0f, 0.0f),  t4Vector(0.38f, -0.92f, 0.0f, 0.0f),
+        t4Vector(0.0f, -1.0f, 0.0f, 0.0f),    t4Vector(-0.38f, -0.92f, 0.0f, 0.0f),
+        t4Vector(-0.71f, -0.71f, 0.0f, 0.0f), t4Vector(-0.92f, -0.38f, 0.0f, 0.0f),
+        t4Vector(-1.0f, 0.0f, 0.0f, 0.0f),    t4Vector(-0.92f, 0.38f, 0.0f, 0.0f),
+        t4Vector(-0.71f, 0.71f, 0.0f, 0.0f),  t4Vector(-0.38f, 0.92f, 0.0f, 0.0f),
+    };
+    m_pCurrentDrawState->m_textureState.m_texid[0] = -1;
+    m_pCurrentDrawState->blendMode(1);
+    PushView();
+    IdentityView();
+    tUnknownMenuVertex vertices[17];
+    int i = 0;
+    for (int k = 0; k < 16; k += step) {
+        vertices[i].R = (int)(colour.R * 128.0f);
+        vertices[i].G = (int)(colour.G * 128.0f);
+        vertices[i].B = (int)(colour.B * 128.0f);
+        vertices[i].A = (int)(colour.A * 128.0f);
+        t4Vector point = viewCentre + circle[k] * radius;
+        vertices[i].Position = point;
+        i++;
+    }
+    vertices[i].R = (int)(colour.R * 128.0f);
+    vertices[i].G = (int)(colour.G * 128.0f);
+    vertices[i].B = (int)(colour.B * 128.0f);
+    vertices[i].A = (int)(colour.A * 128.0f);
+    t4Vector point = viewCentre + circle[0] * radius;
+    vertices[i].Position = point;
+    i++;
+    RenderLineStrip(i, vertices, 0);
+    m_pCurrentDrawState->blendMode(1);
+    PopView();
+}
+#endif
 
 INCLUDE_ASM("render/ps2graphicsman", func_003825C0__FiPvT1);
 #ifdef SKIP_ASM
@@ -2329,7 +2484,7 @@ void cPS2GraphicsMan::func_00383808(int unknown5, int unknown6, int unknown3, in
 }
 #endif
 
-INCLUDE_ASM("render/ps2graphicsman", func_00383A10);
+INCLUDE_ASM("render/ps2graphicsman", func_00383A10__15cPS2GraphicsManP18tUnknownMenuVertexP8t4VectorPi);
 
 INCLUDE_ASM("render/ps2graphicsman", __12cLineBuilderRPUl);
 #ifdef SKIP_ASM
@@ -2804,6 +2959,94 @@ void cPS2GraphicsMan::SetLensFXCallBack(void (*callback)(void* data), void* data
 #endif
 
 INCLUDE_ASM("render/ps2graphicsman", ResolveCharModel__15cPS2GraphicsManP15tMdfModelHeaderPcPiRiP17tMdfBlendedMatrixPf);
+#ifdef SKIP_ASM
+// Fixes up a loaded character model: turns the header's offsets into pointers into data, resolves the materials'
+// texture names (and their alpha and environment map flags), rebases the bones' parents and the blended matrices'
+// bones by parts' bone offsets, and shares the blended matrices through the list blendedMats (numBlendedMats
+// entries, extended as needed). Ported from DevvyDont's matching body.
+void cPS2GraphicsMan::ResolveCharModel(tMdfModelHeader* header, char* data, int* parts, int& numParts,
+                                       tMdfBlendedMatrix* blendedMats, float* morphWeights)
+{
+    header->Unknown38 = reinterpret_cast<tMdfBlendedMatrix*>(data + header->Unknown34);
+    header->Unknown3C = reinterpret_cast<tUnknownMdfMatrixRefs*>(data + header->Unknown30);
+    tMdfBone* bones = reinterpret_cast<tMdfBone*>(data + header->mOffsetBones);
+    tUnknownMdfMaterial* materials = reinterpret_cast<tUnknownMdfMaterial*>(data + header->Unknown20);
+    header->Unknown40 = morphWeights;
+    for (int i = 0; i < header->Unknown46; i++) {
+        header->Unknown3C[i].Ids = reinterpret_cast<int*>(data + reinterpret_cast<int>(header->Unknown3C[i].Ids));
+    }
+    for (int i = 0; i < header->Unknown48; i++) {
+        materials[i].Tracks =
+            reinterpret_cast<tUnknownMdfTrack*>(data + reinterpret_cast<int>(materials[i].Tracks));
+        for (int j = 0; j < materials[i].NumTracks; j++) {
+            materials[i].Tracks[j].Keys = reinterpret_cast<tUnknownMdfKey*>(
+                data + reinterpret_cast<int>(materials[i].Tracks[j].Keys));
+            for (int k = 0; k < materials[i].Tracks[j].NumKeys; k++) {
+                materials[i].Tracks[j].Keys[k].Unknown0 =
+                    reinterpret_cast<int>(data) + materials[i].Tracks[j].Keys[k].Unknown0;
+                materials[i].Tracks[j].Keys[k].Unknown4 += materials[i].Tracks[j].Keys[k].Unknown0;
+            }
+        }
+        tUnknownMdfTextureName* name = reinterpret_cast<tUnknownMdfTextureName*>(data + materials[i].TextureId * 32);
+        char* nameText = name->Name;
+        char* secondName = name->SecondName;
+        if (secondName[0]) {
+            materials[i].Alpha = (int)(name->Alpha * 128.0f);
+        } else {
+            materials[i].Alpha = 0;
+        }
+        if (strncmp(nameText, "alph", 4) == 0 || (nameText[0] == 'e' && nameText[1] == 'a')) {
+            materials[i].Flags |= 0x8000;
+        }
+        int envMap = 0;
+        if (secondName[0] != 0) {
+            if (secondName[0] == 'e' && secondName[1] == 'n' && secondName[2] == 'v') {
+                unsigned char digit = secondName[3];
+                if ((unsigned)(digit - '0') < 10) {
+                    envMap = (char)digit - '0';
+                }
+            }
+        }
+        materials[i].TextureId = GetTextureID(nameText);
+        materials[i].EnvMap = envMap;
+    }
+    for (int i = 0; i < header->mNumBones; i++) {
+        if (bones[i].mParentId >= 0) {
+            bones[i].mParentId = parts[bones[i].mParentPartId] + bones[i].mParentId;
+        }
+    }
+    for (int i = 0; i < header->Unknown44; i++) {
+        tMdfBlendedMatrix* matrix = &header->Unknown38[i];
+        matrix->m_matrixList = reinterpret_cast<tMdfBlendedMatrixComponent*>(
+            data + reinterpret_cast<int>(matrix->m_matrixList));
+        for (int j = 0; j < matrix->m_iNumMatrices; j++) {
+            matrix->m_matrixList[j].m_iMatrixId += parts[matrix->m_matrixList[j].m_iPartId];
+        }
+        AddBlendedMatrix(*matrix);
+        for (int k = 0;; k++) {
+            if (k == numParts) {
+                blendedMats[numParts].m_iNumMatrices = matrix->m_iNumMatrices;
+                blendedMats[numParts].m_matrixList = matrix->m_matrixList;
+                blendedMats[numParts].m_iMatrixId = numParts;
+                matrix->m_iMatrixId = numParts;
+                numParts++;
+                goto next;
+            }
+            if (func_00369A78(matrix, &blendedMats[k], 0, 0, 0)) {
+                matrix->m_iMatrixId = k;
+                goto next;
+            }
+        }
+    next:;
+    }
+    for (int i = 0; i < header->Unknown46; i++) {
+        tUnknownMdfMatrixRefs* refs = &header->Unknown3C[i];
+        for (int j = 0; j < refs->Count; j++) {
+            refs->Ids[j] = header->Unknown38[refs->Ids[j]].m_iMatrixId;
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("render/ps2graphicsman", GenerateBlendedMatrices__15cPS2GraphicsManPC8t4MatrixPiPC17tMdfBlendedMatrixiP8t4Matrix);
 #ifdef SKIP_ASM

@@ -157,6 +157,10 @@ public:
     virtual void SetViewportPerspective(float fov, float nearZ, float farZ);
     virtual void SetViewportOrthographic(float left, float top, float right, float bottom, float nearZ, float farZ,
                                          bool unknown1, bool unknown2);
+    virtual void DrawSphere(const t4Vector& center, float radius, const tARGB& colour, int detail); // PSP name
+    virtual void RenderLineStrip(int numVertices, const struct tUnknownMenuVertex* vertices, int unknown); // slot 73
+    virtual void ResolveCharModel(tMdfModelHeader* header, char* data, int* parts, int& numParts,
+                                  tMdfBlendedMatrix* blendedMats, float* morphWeights); // slot 109
     virtual t4Matrix GetNetMatrix();
     // Rebuilds the screen transforms when the view changed (PSP name).
     void ComputeNetMatrix();
@@ -168,6 +172,9 @@ public:
     // Draws numVertices menu vertices (0x30 bytes each) as a triangle strip, at most 0x48 to a packet; the packets
     // overlap by two vertices. Unnamed.
     void func_00379860(int numVertices, const struct tUnknownMenuVertex* vertices);
+    // Clips the segment between vertices[0] and vertices[1] (clip-space points and outcodes alongside) to the
+    // bounds, moving the outside ends onto them; false when nothing is left (unnamed).
+    bool func_00383A10(struct tUnknownMenuVertex* vertices, t4Vector* points, int* codes);
     // Sets the sixteen fields of Unknown59E0 from the low three bits of each of 16 ints. Unnamed.
     void func_0037C198(const int* fields);
     void func_0037A430();
