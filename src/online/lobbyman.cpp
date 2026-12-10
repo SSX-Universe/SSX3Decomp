@@ -40,6 +40,28 @@ inline void LobbyMan::postEvent(int type)
 #endif
 
 INCLUDE_ASM("online/lobbyman", func_00259098__FPvii);
+#ifdef SKIP_ASM
+void func_002639E0(void* connMan, int address, int isHost, int controllerId, int cancelFlag); // starts the race connection
+
+// Starts the peer-to-peer race connection for the lobby's game: the opponent's address when hosting, else the host's;
+// gives the network interface the character and the two names, submits it and connects.
+void func_00259098(void* connMan, int controllerId, int cancelFlag)
+{
+    LobbyMan* lobbyMan = LobbyMan::mLobbyMan;
+    int address;
+    if (lobbyMan->UnknownB4)
+        address = lobbyMan->UnknownAC;
+    else
+        address = lobbyMan->UnknownA8;
+    cBENewPlayerInterface* player = static_cast<cBENewPlayerInterface*>(cBE::getBE()->getInterface(kInt_Newplayer));
+    cBENetworkInterface* network = static_cast<cBENetworkInterface*>(SSXApp->BE->getInterface(kInt_Network));
+    network->setMyCharacterID(player->getPlayerCharID(0));
+    network->func_0014EBB8(LobbyMan::mLobbyMan->Unknown98.Str);
+    network->func_0014EBD8(LobbyMan::mLobbyMan->Unknown80.Str);
+    network->submit();
+    func_002639E0(connMan, address, lobbyMan->UnknownB4, controllerId, cancelFlag);
+}
+#endif
 
 INCLUDE_ASM("online/lobbyman", func_00259198__Fv);
 #ifdef SKIP_ASM
@@ -3102,7 +3124,7 @@ INCLUDE_ASM("online/lobbyman", _$_12cGameConnMan);
 cGameConnMan::~cGameConnMan() {}
 #endif
 
-INCLUDE_ASM("online/lobbyman", func_002639E0);
+INCLUDE_ASM("online/lobbyman", func_002639E0__FPviiii);
 
 INCLUDE_ASM("online/lobbyman", func_00263BA8__FPvi);
 

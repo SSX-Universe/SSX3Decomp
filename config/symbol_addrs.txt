@@ -5744,6 +5744,7 @@ func_002636F0__15tUnknownConnMani = 0x002636F0; //type:func
 func_00263828__15tUnknownConnMan = 0x00263828; //type:func
 __12cGameConnMan = 0x00263998; //type:func
 _$_12cGameConnMan = 0x002639B0; //type:func
+func_002639E0__FPviiii = 0x002639E0; //type:func
 func_00263BA8__FPvi = 0x00263BA8; //type:func
 func_00263CF0__12cGameConnMan = 0x00263CF0; //type:func
 func_00264030__9cSetupManibT2 = 0x00264030; //type:func
