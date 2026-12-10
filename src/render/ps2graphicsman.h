@@ -124,6 +124,9 @@ public:
     // Unnamed (devvy: InitCharMatrices): starts a character model batch by sending the irradiance (0x6BB0) to VU1.
     void func_00396B40(float scale);
     int GetCurrentField(); // the field being displayed (the GS status register's FIELD bit)
+    // Unnamed (devvy: SetBlendMatrices): appends a VIF packet that uploads the listed matrices of an array to the
+    // packet at *cursor (and advances it).
+    void func_00396C30(struct tUnknownMatrixList* list, t4Matrix* matrices, unsigned long** cursor);
     // Names from the PSP build, placed by the retail vtable (0x00493260); see the .cpp.
     const char* GetDisplayModeName(int mode);
     void SetTVDisplayFormat(const tTVDisplayFormat& format);
