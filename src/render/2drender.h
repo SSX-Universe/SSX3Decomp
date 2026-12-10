@@ -14,6 +14,12 @@ public:
     // vertices' colours, at rect with the texture range uv; drawRotRect turns the texture 90 degrees.
     void drawRect(struct tBxVertex* verts, const struct tRect& rect, const struct tRect& uv);
     void drawRotRect(struct tBxVertex* verts, const struct tRect& rect, const struct tRect& uv);
+    // The same with every corner transformed by transform (PSP overloads; _Unknown/func_0038E880 and
+    // _Unknown/func_0038EA60).
+    void drawRect(struct tBxVertex* verts, const struct tRect& rect, const struct tRect& uv,
+                  const struct t3Matrix& transform);
+    void drawRotRect(struct tBxVertex* verts, const struct tRect& rect, const struct tRect& uv,
+                     const struct t3Matrix& transform);
 };
 
 // The 2D renderer (small data; its name isn't known).
