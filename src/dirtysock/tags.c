@@ -883,6 +883,113 @@ int TagFieldGetBinary(const char* data, void* buffer, int buflen)
 #endif
 
 INCLUDE_ASM("dirtysock/tags", TagFieldGetStructure);
+#ifdef SKIP_ASM
+extern char D_004A4A90[]; // the empty string
+extern const unsigned char D_004961C0[256]; // the high and low half of a byte for each hex digit character
+extern const unsigned char D_004962C0[256];
+
+// DirtySock's TagFieldGetStructure: reads comma separated values into the structure that pattern describes ('a' skips,
+// 'b', 'w', 'l' are hex numbers, 's' a string; a count before a letter, '*' repeats). Returns the bytes covered.
+int TagFieldGetStructure(const char* data, void* buf, int length, const char* pattern)
+{
+    int count;
+    int size;
+    int sign;
+    unsigned int value;
+    char* out = (char*)buf;
+    char* limit;
+    char scratch[1024];
+
+    if (length < 0) {
+        limit = out + 65535;
+    } else {
+        limit = out + length;
+    }
+    if (data == 0) {
+        data = D_004A4A90;
+    }
+    if (out == 0) {
+        out = (char*)(buf = scratch);
+    }
+    while (*pattern != 0) {
+        if (*pattern == '#') {
+            for (++pattern; *pattern != 0 && *pattern++ != '=';) {
+            }
+        }
+        for (count = 0; *pattern >= '0' && *pattern <= '9'; ++pattern) {
+            count = count * 10 + (*pattern & 15);
+        }
+        if (*pattern == 'a') {
+            if (count != 0) {
+                out += count;
+            } else {
+                out += 1;
+            }
+        }
+        size = 0;
+        if (*pattern == 'b') {
+            size = 2;
+        }
+        if (*pattern == 'w') {
+            size = 4;
+        }
+        if (*pattern == 'l') {
+            size = 8;
+        }
+        if (size > 0) {
+            sign = *data;
+            if (sign == '-') {
+                ++data;
+            }
+            for (value = 0; size > 0 && *data >= '0'; --size) {
+                value = (value << 4) | D_004962C0[*data++];
+            }
+            if (size > 0 && *data == ',') {
+                ++data;
+            }
+            if (sign == '-') {
+                value = -value;
+            }
+            if (*pattern == 'b') {
+                *out++ = value;
+            }
+            if (*pattern == 'w') {
+                *(short*)out = value;
+                out += 2;
+            }
+            if (*pattern == 'l') {
+                *(int*)out = value;
+                out += 4;
+            }
+        }
+        if (*pattern == 's' && count > 0) {
+            for (size = 0; (*data >= '0' || *data == '%') && size + 1 < count; ++size) {
+                if (*data == '%') {
+                    out[size] = D_004961C0[data[1]] | D_004962C0[data[2]];
+                    data += 3;
+                } else {
+                    out[size] = *data++;
+                }
+            }
+            for (; size < count; ++size) {
+                out[size] = 0;
+            }
+            if (*data == ',') {
+                ++data;
+            }
+            out += size;
+        }
+        if (out >= limit) {
+            break;
+        }
+        ++pattern;
+        if (*pattern == '*') {
+            --pattern;
+        }
+    }
+    return out - (char*)buf;
+}
+#endif
 
 INCLUDE_ASM("dirtysock/tags", TagFieldGetCrypt);
 
