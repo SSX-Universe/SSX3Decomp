@@ -1694,3 +1694,13 @@ in lib/spch, but only when it reaches MATCH. Functions that already match withou
   s7, s6, s5 before the first call but loads `%hi(D_005175F8)` late into v0; ours hoists D_005175F8 too.
 - Tried: all 24 orders of the four clearing stores (best 95.38%, kept), array vs scalar declarations of
   D_005175F8/D_005175FC, `count != 0 && count > 0` (worse: the loop guard folds into blez).
+
+## `_UnknownLib/func_003AEAD0` — `func_003AEAD0__FPvPQ24RCMP7DECODERPPQ24RCMP5CHUNK`
+
+- DevvyDont's RCMP_AV_PLAYER_getVideoChunk: fetches the next video chunk from the player's video stream and wraps it
+  in a CHUNK (the Sony codec is created and chosen on the first one).
+- Left (92.5%): only the little-endian size read at +4. Retail keeps `block + 4` in a register for bytes 1 to 3 and
+  loads byte 0 from the block pointer, in the order 0, 3, 2, 1, in both the kind-2 and the plain branch; ours folds
+  every byte to an offset from the block and loads 3, 2, 1, 0 (so the function is a few instructions shorter).
+- Tried: the size computed before the chunk stores, a shared `block + 4` local, byte 0 read from the block base, the
+  little-endian order of the shifts, a const and a non-const byte pointer, all no better.

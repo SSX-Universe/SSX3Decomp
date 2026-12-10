@@ -274,4 +274,10 @@ public:
 // Unnamed (src/_UnknownLib/func_003B05C0): the decoder's codec's frame rate, 0 without a codec.
 float func_003B05C0(RCMP::DECODER* decoder);
 
+// A function of the movie library's C code (unnamed; _UnknownLib/func_003B11F0): whether a stream block's tag starts an
+// MPEG chunk.
+extern "C" {
+int func_003B11F0(int tag);
+}
+
 #endif /* MOVIE_MOVIEPLAYER_H */
