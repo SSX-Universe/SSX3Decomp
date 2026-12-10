@@ -71,13 +71,13 @@ int SFIOGetNextDevice(unsigned short devices, int direction)
 
 INCLUDE_ASM("sharedfileio/sharedfileio", SFIOGetNumDevices);
 #ifdef SKIP_ASM
-// 77.9%: scheduling only, see docs/problematic_functions.md
+// Counts the devices set in the mask.
 int SFIOGetNumDevices(unsigned short devices)
 {
-    int count;
-    int device;
+    int count = 0;
+    int device = 0;
 
-    for (device = count = 0; device < 8; device++) {
+    for (device = 0; device < 8; device++) {
         if (devices & (unsigned short)(1 << device)) {
             count++;
         }
