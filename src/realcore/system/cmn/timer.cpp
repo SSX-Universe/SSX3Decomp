@@ -28,6 +28,16 @@ int TIMER_elapsedticks(void)
 #endif
 
 INCLUDE_ASM("realcore/system/cmn/timer", func_003E4EE8);
+#ifdef SKIP_ASM
+// Clears the last-call tick, the tick count and the timeout.
+void func_003E4EE8(void)
+{
+    int* deadline = &D_00450DE8;
+    D_00450DEC = 0;
+    ticks[0] = 0;
+    *deadline = 0;
+}
+#endif
 
 INCLUDE_ASM("realcore/system/cmn/timer", func_003E4F08);
 #ifdef SKIP_ASM
