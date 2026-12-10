@@ -844,23 +844,14 @@ through the turn and spin blocks, and the knee block's constants (20, 10, 1, -20
 knee block (91.44% vs 90.22% at the time) but breaks a matched function in each of fe/festateoptions,
 intersect/worldsphtree and object/movenode, so it stays volatile. Statement order follows the PSP debug build
 (the flare is read before the kick curve; kick *= the speed curve).
-## fe/festatenetmainmenu: func_001C3D68__13cFEStateStatsii, func_001C2A18__24cFEStateNetQuickMessages
+## fe/festatenetmainmenu: func_001C2A18__24cFEStateNetQuickMessages
 
-- **Best:** 84.58% and 98.16% (`scripts/check_func.py fe/festatenetmainmenu <name>`).
-- **Differs:** func_001C3D68 (places the stats slider along its box) only in the float schedule: retail copies the
-  slider's position to the stack after the slti/movz that picks the divisor and does all the float arithmetic after
-  that copy; ours loads the box y and computes earlier. func_001C2A18 differs only in a delay slot: retail loads the
-  popup pointer for the strcpy source into the bnel's delay slot, ours loads it inside the else block.
-- **Tried:** func_001C3D68: the sum in a local before or after the position copy, getPosition/setPosition, the
-  divisor as a local, the quotient stored in pos.y first (80.6 to 84.6%). func_001C2A18: reloading Unknown69C for the
-  source (kept), a separate source variable (87.8%), the text pointer taken before or inside the if (98.2% best).
-## fe/festatenetmainmenu: func_001C2578__24cFEStateNetQuickMessagesP7cUITextPCc
-
-- **Best:** 93.11% (`scripts/check_func.py fe/festatenetmainmenu func_001C2578__24cFEStateNetQuickMessagesP7cUITextPCc`).
-- **Differs:** register allocation only. Retail copies the buffer pointer into s4 for the final strcat and
-  setAsciiString and passes the rect addresses as plain addiu; ours keeps one &rect register in s4 and uses s0.
-- **Tried:** a local copy of the buffer pointer, taking strcpy's return value (88.4%), a pointer to the "..."
-  literal, rect declaration order (fixed the 0x70/0x80 slots), the last-index decrement form.
+- **Best:** 98.16% (`scripts/check_func.py fe/festatenetmainmenu <name>`).
+- **Differs:** only in a delay slot: retail loads the popup pointer for the strcpy source into the bnel's delay slot,
+  ours loads it inside the else block. (func_001C3D68, listed here before, matches since 2026-12-10: early returns,
+  the row as a float before the divisor is picked, and the step in its own local, as in DevvyDont.)
+- **Tried:** reloading Unknown69C for the source (kept), a separate source variable (87.8%), the text pointer taken
+  before or inside the if (98.2% best).
 ## fe/festatenetcreate: func_001B9558__19cFEStateCreateStep1, func_001BA110__19cFEStateCreateStep1
 
 - **Best:** 93.85% (func_001B9558, 2026-12-09) and 76.15% (func_001BA110).
@@ -1083,10 +1074,6 @@ config-file object declared before `mNumAudioMixes = 0` (94.82%), a per-branch c
 2026-12-06: eight while/for forms with `cur != 0 && !(key < cur->mKey)` as the loop condition and the step through
 `(*link)->mHashLink` or `cur->mHashLink`: 72.97-78.91%, none better.
 
-## fe/festatenetmainmenu: func_001C3310__13cFEStateStats (99.55%)
-Logic and frame match (0x110). Only the order of two argument-address spills differs: retail stores &value (sp+0x60)
-to 0x6C(sp) first and &rank (sp+0x64) to 0x68(sp) second; ours stores them the other way round. Tried: explicit
-pointer locals for both or for one (hoists the addiu out of the loop, 89-96%), a struct holding both (frame grows to 0x120).
 ## fe/festatenetmainmenu: onWidgetEvent__13cFEStateStatsP8cUIThingUi (92.24%)
 
 - **Best:** 92.24% (`scripts/check_func.py fe/festatenetmainmenu onWidgetEvent__13cFEStateStatsP8cUIThingUi`). The default case jumps to its own copy of the cFEStateNet::onWidgetEvent tail (`goto other`, as retail lays it out: +1.9%), and a null mpScreen returns.
