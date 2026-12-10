@@ -934,23 +934,26 @@ tUnknownMenuVertex* cPS2GraphicsMan::func_0037A260(int numVertices)
         gsReg0 = 0x4C;
         tag = 0x41F;
     }
-    Unknown5A28 = VifPtr;
-    Unknown5A2C = D_004A4474->func_0038F460(reinterpret_cast<char*>(VifPtr), -1, 0);
-#define PACKET_QUAD(offset) (*reinterpret_cast<unsigned long*>(Unknown5A2C + (offset)))
-    PACKET_QUAD(0) = (numVertices * 3 + 4) | 0x10000000;
-    PACKET_QUAD(8) = 0;
-    PACKET_QUAD(0x10) = 0;
-    PACKET_QUAD(0x18) = static_cast<unsigned long>(((numVertices * 3 + 2) << 16) | 0x6C008000) << 32;
-    PACKET_QUAD(0x20) = (static_cast<unsigned long>(gsReg0) << 47) | (0x8000UL << 31) | (numVertices | 0x8000) | (0xC000UL << 46);
-    PACKET_QUAD(0x28) = tag;
-    PACKET_QUAD(0x30) = static_cast<long>(numVertices) * 3;
-    PACKET_QUAD(0x38) = 0;
-    tUnknownMenuVertex* vertices = reinterpret_cast<tUnknownMenuVertex*>(Unknown5A2C + 0x40);
-    Unknown5A2C = reinterpret_cast<char*>(vertices) + numVertices * 0x30;
-    PACKET_QUAD(0) = 0;
-    PACKET_QUAD(8) = static_cast<unsigned long>(microAddr | 0x14000000) << 32;
-#undef PACKET_QUAD
+    unsigned long* start = VifPtr;
+    Unknown5A28 = start;
+    Unknown5A2C = D_004A4474->func_0038F460(reinterpret_cast<char*>(start), -1, 0);
+    reinterpret_cast<unsigned long*>(Unknown5A2C)[0] = (numVertices * 3 + 4) | 0x10000000;
+    reinterpret_cast<unsigned long*>(Unknown5A2C)[1] = 0;
+    reinterpret_cast<unsigned long*>(Unknown5A2C)[2] = 0;
+    reinterpret_cast<unsigned long*>(Unknown5A2C)[3] =
+        static_cast<unsigned long>((numVertices * 3 + 2) << 16 | 0x6C008000U) << 32;
+    unsigned long prim = (static_cast<unsigned long>(gsReg0) << 47) | (0x8000UL << 31);
+    reinterpret_cast<unsigned long*>(Unknown5A2C)[4] =
+        static_cast<unsigned long>(numVertices | 0x8000) | prim | (0xC000UL << 46);
+    reinterpret_cast<unsigned long*>(Unknown5A2C)[5] = tag;
+    reinterpret_cast<unsigned long*>(Unknown5A2C)[6] = static_cast<long>(numVertices) * 3;
+    reinterpret_cast<unsigned long*>(Unknown5A2C)[7] = 0;
+    unsigned long* words = reinterpret_cast<unsigned long*>(Unknown5A2C) + 8;
+    Unknown5A2C = reinterpret_cast<char*>(words + numVertices * 6);
+    reinterpret_cast<unsigned long*>(Unknown5A2C)[0] = 0;
+    reinterpret_cast<unsigned long*>(Unknown5A2C)[1] = static_cast<unsigned long>(microAddr | 0x14000000) << 32;
     Unknown5A2C += 0x10;
+    tUnknownMenuVertex* vertices = reinterpret_cast<tUnknownMenuVertex*>(words);
     return vertices;
 }
 #endif
