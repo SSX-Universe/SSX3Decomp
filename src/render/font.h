@@ -39,6 +39,7 @@ struct tUnknownFontFile {
 // A bitmap font. Size 0x90; layout from the PSP debug info, matching the PS2 code.
 class cFont {
 public:
+    cFont();
     cFont(const char* fileName, int memFlags);
     ~cFont();
     void purge();

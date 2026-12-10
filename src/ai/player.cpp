@@ -340,3 +340,18 @@ void cPlayer::getControlCmd(tControlCmd& cmd)
 }
 #endif
 
+INCLUDE_ASM("ai/player", writeToReplayFrame__7cPlayerP15cReplayFramePtr);
+#ifdef SKIP_ASM
+void cPlayer::writeToReplayFrame(cReplayFramePtr* frame)
+{
+    cRiderHandler::writeToReplayFrame(frame);
+}
+#endif
+
+INCLUDE_ASM("ai/player", readFromReplayFrame__7cPlayerP15cReplayFramePtr);
+#ifdef SKIP_ASM
+void cPlayer::readFromReplayFrame(cReplayFramePtr* frame)
+{
+    cRiderHandler::readFromReplayFrame(frame);
+}
+#endif

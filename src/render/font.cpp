@@ -1,4 +1,6 @@
 #include "common.h"
+#include "argb.h"
+#include "vector.h"
 #include "render/font.h"
 #include "filesys.h"
 #include "bx/bxstring.h"
@@ -14,6 +16,35 @@
 #ifndef SKIP_ASM
 // This unit's .sdata string literals, for its functions linked from asm.
 char D_004A46F8[] = "Glyphs";
+#endif
+
+INCLUDE_ASM("render/font", __5cFont);
+#ifdef SKIP_ASM
+// Sets the font to its defaults without loading anything: no glyphs, no shadow offset, a scale of 1, white text,
+// a black shadow and no texture. Offset and UVScale stay as they are. Nothing in retail calls it out of line.
+cFont::cFont()
+{
+    ShadowOffset = t2Vector(0.0f, 0.0f);
+    BaseScale = t2Vector(1.0f, 1.0f);
+    Scale = BaseScale;
+    {
+        tARGB allOnes;
+        allOnes.A = 1.0f;
+        allOnes.R = 1.0f;
+        allOnes.G = 1.0f;
+        allOnes.B = 1.0f;
+        Color = allOnes;
+    }
+    ShadowColor = tARGB(1.0f, 0.0f, 0.0f, 0.0f);
+    TextureID = -1;
+    NumGlyphs = 0;
+    Glyphs = 0;
+    MissingGlyph = 0;
+    MaxCharHeight = 0;
+    FirstCode = 0;
+    LastLinearCode = 0;
+    FontName[0] = 0;
+}
 #endif
 
 INCLUDE_ASM("render/font", __5cFontPCci);

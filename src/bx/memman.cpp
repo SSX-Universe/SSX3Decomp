@@ -12,6 +12,18 @@ int cMemMan::m_initialized = 0;
 void* cMemMan::m_heap = 0;
 unsigned int cMemMan::m_heapSize = 0;
 
+INCLUDE_ASM("bx/memman", totalUnused__7cMemMan);
+#ifdef SKIP_ASM
+unsigned int cMemMan::totalUnused()
+{
+    MUTEX_lock(&m_mutex);
+    struct mallinfo info = TheDynamicMemMan.dlmallinfo();
+    unsigned int unused = m_heapSize - info.uordblks;
+    MUTEX_unlock(&m_mutex);
+    return unused;
+}
+#endif
+
 INCLUDE_ASM("bx/memman", initialize__7cMemManPvUi);
 #ifdef SKIP_ASM
 void cMemMan::initialize(void* heap, unsigned int size)

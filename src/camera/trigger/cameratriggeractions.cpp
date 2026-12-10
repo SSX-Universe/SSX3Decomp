@@ -1,8 +1,102 @@
 #include "common.h"
+#include "eamath.h"
 #include "camera/trigger/cameratriggerlist.h"
 #include "bx/memman.h"
 #include "camera/trigger/cameratriggeractions.h"
 #include "util/comm/commendian.h"
+
+INCLUDE_ASM("camera/trigger/cameratriggeractions", limitPoint__18cCTBoundObjEllipseR8t4Vector);
+#ifdef SKIP_ASM
+// Pulls a point outside the ellipsoid onto its surface along the line to the centre (PSP
+// cCTBoundObjEllipse::limitPoint): takes it into the unit sphere, normalises it there and takes it back.
+void cCTBoundObjEllipse::limitPoint(t4Vector& point)
+{
+    t4Matrix m;
+    m.setIdentity();
+    m = m.scale(t4Vector(1.0f / Scale.x, 1.0f / Scale.y, 1.0f / Scale.z, 1.0f));
+    m.rotate(t4Vector::ZAxis, -Heading);
+    m.rotate(t4Vector::YAxis, -Roll);
+    m.rotate(t4Vector::XAxis, -Pitch);
+    m.translate(t4Vector(-Pos, 1.0f));
+    t4Vector local = m * point;
+    local.w = 0.0f;
+    if (local.x * local.x + local.y * local.y + local.z * local.z < 1.0f) {
+        return;
+    }
+    local = !local;
+    local.w = 1.0f;
+    m.setIdentity();
+    m.translate(t4Vector(Pos, 1.0f));
+    m.rotate(t4Vector::XAxis, Pitch);
+    m.rotate(t4Vector::YAxis, Roll);
+    m.rotate(t4Vector::ZAxis, Heading);
+    m = m.scale(t4Vector(Scale, 1.0f));
+    point = m * local;
+    point.w = 1.0f;
+}
+#endif
+
+INCLUDE_ASM("camera/trigger/cameratriggeractions", limitPoint__14cCTBoundObjBoxR8t4Vector);
+#ifdef SKIP_ASM
+// 96.62% (same behaviour): see docs/problematic_functions.md.
+// Moves a point outside the box to the nearest point of the box (PSP cCTBoundObjBox::limitPoint): takes it into
+// the box frame, clamps it to the faces at +-Scale and takes it back.
+void cCTBoundObjBox::limitPoint(t4Vector& point)
+{
+    t4Matrix m;
+    m.setIdentity();
+    m.rotate(t4Vector::ZAxis, -Heading);
+    m.rotate(t4Vector::YAxis, -Roll);
+    m.rotate(t4Vector::XAxis, -Pitch);
+    m.translate(t4Vector(t3Vector(-Pos.x, -Pos.y, -Pos.z), 1.0f));
+    t4Vector local = m * point;
+    local.w = 1.0f;
+    t4Vector low = local - t4Vector(t3Vector(-Scale.x, -Scale.y, -Scale.z), 1.0f);
+    t4Vector high = local - t4Vector(Scale, 1.0f);
+    static t4Vector axes[3] = { t4Vector::XAxis, t4Vector::YAxis, t4Vector::ZAxis };
+    for (int i = 0; i < 3; i++) {
+        t4Vector n = -axes[i];
+        float d = n * low;
+        if (d > 0.0f) {
+            local -= d * n;
+        }
+        d = axes[i] * high;
+        if (d > 0.0f) {
+            local -= d * axes[i];
+        }
+    }
+    t4Matrix back;
+    back.setIdentity();
+    back.translate(t4Vector(Pos, 1.0f));
+    back.rotate(t4Vector::XAxis, Pitch);
+    back.rotate(t4Vector::YAxis, Roll);
+    back.rotate(t4Vector::ZAxis, Heading);
+    point = back * local;
+    point.w = 1.0f;
+}
+#endif
+
+INCLUDE_ASM("camera/trigger/cameratriggeractions", limitPoint__15cCTBoundObjLineR8t4Vector);
+#ifdef SKIP_ASM
+// Moves the point onto the line through the two end points, placed, turned and scaled like the object (PSP
+// cCTBoundObjLine::limitPoint).
+void cCTBoundObjLine::limitPoint(t4Vector& point)
+{
+    t4Matrix m;
+    m.setIdentity();
+    m.translate(t4Vector(Pos, 1.0f));
+    m.rotate(t4Vector::XAxis, Pitch);
+    m.rotate(t4Vector::YAxis, Roll);
+    m.rotate(t4Vector::ZAxis, Heading);
+    m = m.scale(t4Vector(Scale, 1.0f));
+    t4Vector ends[2];
+    ends[0] = m * t4Vector(Point[0], 1.0f);
+    ends[1] = m * t4Vector(Point[1], 1.0f);
+    t4Vector dir = ends[1] - ends[0];
+    float t = ((point - ends[0]) * dir) / (dir * dir);
+    point = ends[0] + dir * t;
+}
+#endif
 
 INCLUDE_ASM("camera/trigger/cameratriggeractions", worldPoint1__15cCTBoundObjLine);
 #ifdef SKIP_ASM

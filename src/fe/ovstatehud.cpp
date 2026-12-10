@@ -1,4 +1,14 @@
 #include "common.h"
+#include "be/beintmission.h"
+#include "main/sectionman.h"
+#include "eamath.h"
+#include "be/beintoption.h"
+#include "path/pathsys.h"
+#include <string.h>
+#include "fe/textpictline.h"
+#include "scripter/ssxscriptengine.h"
+#include "wscript/wscriptman.h"
+#include "argb.h"
 #ifdef SKIP_ASM
 #pragma implementation "ovstateeventresults.h"
 #endif
@@ -24,6 +34,13 @@
 #ifndef SKIP_ASM
 // This unit's .sdata string literals, for its functions linked from asm.
 char D_004A22E8[] = "*";
+// The next two are cOVStateHUD1P::renderTime's (_Unknown/cOVStateHUD1P_renderTime, 0x1F1840): retail puts them between
+// this unit's own .sdata strings, so they are defined here.
+char D_004A22F0[] = "%02d";
+char D_004A22F8[] = ".%02d";
+char D_004A2300[] = "%d/%d";
+char D_004A2308[] = "KM/H";
+char D_004A2310[] = "MPH";
 #endif
 
 INCLUDE_ASM("fe/ovstatehud", __13cOVStateHUD1P);
@@ -907,3 +924,297 @@ INCLUDE_RODATA("fe/ovstatehud", D_00478008);
 
 INCLUDE_RODATA("fe/ovstatehud", D_0047802C);
 
+extern const tARGB D_004C8648;
+
+INCLUDE_ASM("fe/ovstatehud", func_0021F9B0__13cOVStateHUD1PfPCQ213cOVStateHUD1P7tHUDDefP6cRideri);
+#ifdef SKIP_ASM
+void cOVStateHUD1P::func_0021F9B0(float alpha, const tHUDDef* defs, cRider* rider, int flags)
+{
+    cSectionMan* sectionMan = SSXApp->getGame()->getSectionMan();
+    eBELocationID location = sectionMan->mBELocationID;
+    if (!sectionMan->func_0022D390(location)) {
+        return;
+    }
+    t2Vector one(1.0f, 1.0f);
+    float grow = 1.0f;
+    cBEMissionInterface* mission = static_cast<cBEMissionInterface*>(cBE::getBE()->getInterface(kInt_Mission));
+    if (alpha < 0.4399542809f) {
+        grow = getConfirmScaleMult(alpha * 2.272963524f, 0.1999619901f);
+    }
+    t2Vector at;
+    t2Vector pos;
+    t2Vector size;
+    t2Vector scale;
+    defs[57].getPos(pos);
+    defs[57].getSize(size, mpGenTexElem[5]);
+    defs[57].getScale(scale);
+    size.x *= grow;
+    size.y *= grow;
+    scale.x *= grow;
+    scale.y *= grow;
+    calcElemPos(at, pos, size, one, defs[57].pivotX, defs[57].pivotY, flags);
+    cGraphicsMan::TheGraphicsMan->CurrentDrawState()->setDrawLayer(defs[57].layer);
+    tARGB colour(1.0f, 1.0f, 1.0f, 1.0f);
+    renderBitmap(mpGenTexElem[5], at, size, one, colour);
+    at.x += size.x;
+    at.y += (size.y - mpHUDFont->getMaxCharHeight() * scale.y) * 0.5f;
+    if (alpha > 0.4399542809f) {
+        defs[57].getColour(colour);
+    } else {
+        colour = D_004C8648;
+    }
+    mpHUDFont->setScale(scale);
+    mpHUDFont->setColor(colour);
+    char text[64];
+    sprintf(text, "%d/%d", mission->getCurrentCollectForSection(rider->getAIIndex(), location),
+            mission->getTotalCollectForSection(location));
+    mpHUDFont->text(at.x, at.y, text);
+    mpHUDFont->setScale(one);
+}
+#endif
+
+extern const char D_004A2138[]; // "%d"
+extern const tARGB D_004C8828;
+extern const tARGB D_004C8848;
+extern const tARGB D_004C8868;
+
+INCLUDE_ASM("fe/ovstatehud", renderMissionIndicator__13cOVStateHUD1PPCQ213cOVStateHUD1P7tHUDDef);
+#ifdef SKIP_ASM
+void cOVStateHUD1P::renderMissionIndicator(const tHUDDef* defs)
+{
+    static t2Vector one(1.0f, 1.0f);
+    static t2Vector border(6.0f, 6.0f);
+    static t2Vector iconSize(34.0f, 34.0f);
+    t2Vector centre = border + iconSize * 0.5f;
+    t2Vector at;
+    tARGB colour;
+    t2Vector pos;
+    t2Vector size;
+    const tHUDDef& def = defs[kHUD_MissionIndicator];
+    int layer = def.layer;
+    def.getPos(pos);
+    def.getSize(size, mpGenTexElem[14]);
+    calcElemPos(at, pos, size, one, def.pivotX, def.pivotY, 0);
+    def.getColour(colour);
+    cGraphicsMan::TheGraphicsMan->CurrentDrawState()->setDrawLayer(layer);
+    renderBitmap(mpGenTexElem[14], at, size, one, colour);
+    cBEMissionInterface* mission = static_cast<cBEMissionInterface*>(cBE::getBE()->getInterface(kInt_Mission));
+    if (!mission->isMissionCompleted(mLastMissionID)) {
+        colour = D_004C8848;
+    } else {
+        colour = D_004C8828;
+    }
+    // The PSP build has the same y from at.x.
+    t2Vector iconAt(at.x + border.x, at.x + border.y);
+    layer++;
+    cGraphicsMan::TheGraphicsMan->CurrentDrawState()->setDrawLayer(layer);
+    renderBitmap(mpGenTexElem[15], iconAt, iconSize, one, colour);
+    float textHeight = mpHUDFont->getMaxCharHeight() * 0.3880567849f;
+    int idx = mission->getMissionIdx(mLastMissionID);
+    colour = D_004C8868;
+    mpHUDFont->setColor(colour);
+    mpHUDFont->setScale(0.7761135697f, 0.7761135697f);
+    layer += 2;
+    cGraphicsMan::TheGraphicsMan->CurrentDrawState()->setDrawLayer(layer);
+    mpHUDFont->centertextf(at.x + centre.x, at.y + centre.y - textHeight, D_004A2138, idx + 1);
+    mpHUDFont->setScale(1.0f, 1.0f);
+}
+#endif
+
+extern const char D_004A2138[]; // "%d"
+
+INCLUDE_ASM("fe/ovstatehud", renderSpeed__13cOVStateHUD1PPCQ213cOVStateHUD1P7tHUDDefP6cRideri);
+#ifdef SKIP_ASM
+void cOVStateHUD1P::renderSpeed(const tHUDDef* defs, cRider* rider, int flags)
+{
+    cBEOptionInterface* option = static_cast<cBEOptionInterface*>(cBE::getBE()->getInterface(kInt_Option));
+    tBEOptionDB options = option->getOptions();
+    const char* kph = "KM/H";
+    const char* mph = "MPH";
+    const char* units = kph;
+    float speed = cps2kph(~rider->getVelocity());
+    if (!options.iUseMetricUnits) {
+        speed *= 0.621f;
+        units = mph;
+    }
+    t2Vector pos;
+    t2Vector scale;
+    tARGB colour;
+    defs[kHUD_Speed].getPos(pos);
+    defs[kHUD_Speed].getScale(scale);
+    defs[kHUD_Speed].getColour(colour);
+    mpHUDFont->setColor(colour);
+    mpHUDFont->setScale(scale);
+    tRect rect;
+    mpHUDFont->textExtent(units, &rect, false);
+    t2Vector at;
+    t2Vector size;
+    size.x = rect.W;
+    size.y = rect.H;
+    calcElemPos(at, pos, size, t2Vector(1.0f, 1.0f), defs[kHUD_Speed].pivotX, defs[kHUD_Speed].pivotY, flags);
+    mpHUDFont->text(at.x, at.y, units);
+    char text[8];
+    sprintf(text, D_004A2138, static_cast<int>(speed + 0.5f));
+    // A wider number gets a smaller grow.
+    if (strlen(text) >= 3) {
+        float grow = 1.121412039f;
+        scale.x *= grow;
+        scale.y *= grow;
+    } else {
+        float grow = 1.362367511f;
+        scale.x *= grow;
+        scale.y *= grow;
+    }
+    mpHUDFont->setScale(scale);
+    at.x += size.x * 0.5f;
+    at.y -= mpHUDFont->getMaxCharHeight() * scale.y * 0.5f + 14.00328732f;
+    mpHUDFont->centertext(at.x, at.y, text);
+    mpHUDFont->setScale(t2Vector(1.0f, 1.0f));
+}
+#endif
+
+INCLUDE_ASM("fe/ovstatehud", func_002204A0__13cOVStateHUD1PPCQ213cOVStateHUD1P7tHUDDefb);
+#ifdef SKIP_ASM
+// The big radio text colours: lines past the song lines, the first line and the other song lines (runtime-initialised
+// tARGB globals in .bss, not yet named).
+extern const tARGB D_004C86E8;
+extern const tARGB D_004C86A8;
+extern const tARGB D_004C86C8;
+
+// Draws the big radio box at HUD element 60: the background (the left, middle and right pieces of mpGenTexElem[20]
+// to [22]), sliding in while mBigRadioBkgdAnimFrame is under 1, then the text lines, the first one in the HUD
+// font, aligned by the element's pivotX.
+void cOVStateHUD1P::func_002204A0(const tHUDDef* defs, bool sideways)
+{
+    t2Vector one;
+    tARGB colour;
+    t2Vector pos;
+    t2Vector scale;
+    t2Vector size;
+    t2Vector box;
+    float invScale = 1.0f / cGraphicsMan::TheGraphicsMan->GetTVDisplayFormat().mfTVYScale;
+    const tHUDDef* def = &defs[60];
+    one.x = 1.0f;
+    one.y = 1.0f;
+    def->getPos(pos);
+    def->getScale(scale);
+    scale.y *= invScale;
+    int alignX = def->pivotX;
+    int layer = def->layer;
+    size = mBigRadioBkgdSize;
+    size.y *= invScale;
+    calcElemPos(box, pos, size, one, alignX, def->pivotY, 0);
+    if (mBigRadioBkgdAnimFrame < 1.0f) {
+        float k = 1.0f - mBigRadioBkgdAnimFrame;
+        k = k * k;
+        if (sideways) {
+            box.x -= k * (box.x + 30.0f + size.x);
+        } else {
+            box.y += k * (510.0f - box.y);
+        }
+    }
+    defs[60].getColour(colour);
+
+    {
+    tUnknownMenuVertex verts[4];
+    for (int i = 0; i < 4; i++) {
+        verts[i].A = 0x80;
+        verts[i].R = 0x80;
+        verts[i].G = 0x80;
+        verts[i].B = 0x80;
+        verts[i].Uv.z = 1.0f;
+    }
+    float widths[3] = {42.0f, size.x - 56.0f, 14.0f};
+    float bottom = box.y + size.y;
+    t2Vector corner = box;
+    cGraphicsMan::TheGraphicsMan->SetDrawLayer(layer);
+    for (int i = 0; i < 3; i++) {
+        cTextureElement* texture = mpGenTexElem[20 + i];
+        float x1 = corner.x + widths[i];
+        verts[0].Position = t4Vector(corner.x, corner.y, 0.0f, 1.0f);
+        verts[1].Position = t4Vector(x1, corner.y, 0.0f, 1.0f);
+        verts[2].Position = t4Vector(corner.x, bottom, 0.0f, 1.0f);
+        verts[3].Position = t4Vector(x1, bottom, 0.0f, 1.0f);
+        verts[0].Uv.x = texture->mLeft;
+        verts[0].Uv.y = texture->mTop;
+        verts[1].Uv.x = texture->mRight;
+        verts[1].Uv.y = texture->mTop;
+        verts[2].Uv.x = texture->mLeft;
+        verts[2].Uv.y = texture->mBottom;
+        verts[3].Uv.x = texture->mRight;
+        verts[3].Uv.y = texture->mBottom;
+        cGraphicsMan::TheGraphicsMan->SetTexture(texture->mSourceShape, 0);
+        cGraphicsMan::TheGraphicsMan->UnknownVirtual71(4, verts, 0);
+        corner.x = x1;
+    }
+    }
+
+    t2Vector noShadow(0.0f, 0.0f);
+    mpHUDFont->setScale(scale);
+    Unknown428->setScale(scale * 0.7500171661f);
+    mpHUDFont->setShadowOffset(noShadow);
+    Unknown428->setShadowOffset(noShadow);
+    cGraphicsMan::TheGraphicsMan->SetDrawLayer(layer + 2);
+    box.y += 14.00235653f;
+    for (int i = 0; i < mBigRadioTextLinesNum; i++) {
+        cFont* font = Unknown428;
+        if (i > mBigRadioTextLineSongIndexMax) {
+            colour = D_004C86E8;
+        } else if (i == 0) {
+            font = mpHUDFont;
+            colour = D_004C86A8;
+        } else {
+            colour = D_004C86C8;
+        }
+        colour.A *= mBigRadioTextAnimFrame;
+        font->setColor(colour);
+        if (alignX < 0) {
+            font->text(box.x + 20.0f, box.y, mBigRadioText[i].text);
+        } else if (alignX > 0) {
+            font->text(box.x - 20.0f - mBigRadioText[i].width, box.y, mBigRadioText[i].text);
+        } else {
+            font->text(box.x + (size.x - mBigRadioText[i].width) * 0.5f, box.y, mBigRadioText[i].text);
+        }
+        box.y += mBigRadioText[i].height * invScale;
+    }
+    t2Vector shadow(2.0f, 2.0f);
+    mpHUDFont->setShadowOffset(shadow);
+    Unknown428->setShadowOffset(shadow);
+}
+#endif
+
+INCLUDE_ASM("fe/ovstatehud", renderNISSkipMessage__13cOVStateHUD1PPCQ213cOVStateHUD1P7tHUDDeff);
+#ifdef SKIP_ASM
+// Draws the NIS skip prompt line (mSkipMessage) at element kHUD_NISSkipMessage, fading in up to frame 0.5 and out
+// after it. While a video plays on a non-widescreen display, the line is squashed to 0.75 high and moved up 60.
+// PSP name and signature.
+void cOVStateHUD1P::renderNISSkipMessage(const tHUDDef* defs, float frame)
+{
+    t2Vector pos;
+    t2Vector scale;
+    tBEOptionDB options;
+    tARGB colour;
+    t2Vector shadow;
+    const tHUDDef* def = &defs[kHUD_NISSkipMessage];
+    def->getPos(pos);
+    def->getScale(scale);
+    cBE::getBE()->getInterface(kInt_Option); // looked up but unused: the options are read from the static copy
+    options = cBEOptionInterface::mOption;
+    if (ScriptEngine->mIsPlaying && options.iUseWidescreen != 2) {
+        scale.y *= 0.75f;
+        pos.y -= 60.0f;
+    }
+    defs[kHUD_NISSkipMessage].getColour(colour);
+    if (frame <= 0.5f) {
+        colour.A *= frame * 2.0f;
+    } else {
+        colour.A *= (1.0f - frame) * 2.0f;
+    }
+    shadow.x = 2.0f;
+    shadow.y = 2.0f;
+    mSkipMessage.pFont->setShadowOffset(shadow);
+    cGraphicsMan::TheGraphicsMan->CurrentDrawState()->setDrawLayer(defs[kHUD_NISSkipMessage].layer);
+    drawTextPictLine(&mSkipMessage, pos, scale, colour, defs[kHUD_NISSkipMessage].pivotX,
+                     defs[kHUD_NISSkipMessage].pivotY);
+}
+#endif

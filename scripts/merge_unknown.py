@@ -102,6 +102,23 @@ def main():
         text = old[:k] + "\n\n".join(bodies) + "\n\n" + old[k:]
     else:
         text = "\n".join(['#include "common.h"'] + includes) + "\n\n" + "\n\n".join(bodies) + "\n"
+    # A unit's data defined for the asm build (`#ifndef SKIP_ASM` blocks with definitions) must come before the
+    # first INCLUDE_ASM: the included asm leaves the assembler in .text, so data after it lands in the code.
+    first_asm = text.find("INCLUDE_ASM(")
+    hoisted = []
+
+    def _hoist(m):
+        if m.start() > first_asm and re.search(r'^\w[^(;]*=', m.group(1), re.M):
+            hoisted.append(m.group(0).rstrip("\n"))
+            return ""
+        return m.group(0)
+    text = re.sub(r'#ifndef SKIP_ASM\n(.*?)#endif\n\n?', _hoist, text, flags=re.S)
+    if hoisted:
+        k = text.find("INCLUDE_ASM(")
+        k = text.rfind("\n\n", 0, k) + 2 if text.rfind("\n\n", 0, k) >= 0 else k
+        text = text[:k] + "\n\n".join(hoisted) + "\n\n" + text[k:]
+        print(f"  moved {len(hoisted)} data block(s) above the first INCLUDE_ASM; check their order against the "
+              f"retail section (one object's .sdata/.data is contiguous, in definition order)")
     print(f"{len(picked)} units 0x{start:08X}-0x{end:08X} -> {unit}" + (" (appended)" if append else " (prepended)" if prepend else ""))
     if not apply:
         return

@@ -3,11 +3,6 @@
 #include "render/font.h"
 #include <stdio.h>
 
-#ifndef SKIP_ASM
-// This unit's .sdata string literals, for its functions linked from asm.
-char D_004A22F0[] = "%02d";
-char D_004A22F8[] = ".%02d";
-#endif
 
 INCLUDE_ASM("_Unknown/cOVStateHUD1P_renderTime", renderTime__13cOVStateHUD1PiiiiiRC8t2VectorT6RC5tARGBiii);
 #ifdef SKIP_ASM
