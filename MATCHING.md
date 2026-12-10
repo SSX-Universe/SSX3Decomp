@@ -12,8 +12,8 @@ Snapshot as of 2026-12-10.
 | | Count | % of total |
 |---|---|---|
 | Matching | 13,780 | 97.99% |
-| Partial | 250 | 1.78% |
-| Not started | 32 | 0.23% |
+| Partial | 254 | 1.81% |
+| Not started | 28 | 0.20% |
 | **Total** | **14,062** | |
 
 Code matched: 2,714,908 of 3,135,828 bytes (86.58%).
@@ -31,8 +31,8 @@ Only files with at least one Matching or Partial function are listed here; files
 | `util/menu` | 172 | 1 | 0 | 173 |
 | `scripter/ssxscriptengine` | 170 | 2 | 0 | 172 |
 | `fe/festatenetcreate` | 134 | 1 | 0 | 135 |
+| `render/ps2graphicsman` | 121 | 12 | 0 | 133 |
 | `inseq/inseq` | 132 | 0 | 0 | 132 |
-| `render/ps2graphicsman` | 121 | 10 | 2 | 133 |
 | `main/memcard` | 118 | 2 | 0 | 120 |
 | `sound/ssxSFX` | 116 | 4 | 0 | 120 |
 | `fe/festaterewards` | 117 | 2 | 0 | 119 |
@@ -154,6 +154,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `object/splinemodifier` | 29 | 0 | 0 | 29 |
 | `inline/memblockman_3200E8` | 28 | 0 | 0 | 28 |
 | `object/modifierblock` | 28 | 0 | 0 | 28 |
+| `animation/animmodel` | 24 | 3 | 0 | 27 |
 | `inline/ai_144070` | 27 | 0 | 0 | 27 |
 | `inline/fefullkeyboard_1DE288` | 27 | 0 | 0 | 27 |
 | `inline/transformmodifier_360B00` | 27 | 0 | 0 | 27 |
@@ -161,7 +162,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `object/flagnode` | 26 | 1 | 0 | 27 |
 | `ui/uiscreen` | 27 | 0 | 0 | 27 |
 | `world/worldview` | 27 | 0 | 0 | 27 |
-| `animation/animmodel` | 24 | 2 | 1 | 27 |
 | `online/setupman` | 26 | 0 | 0 | 26 |
 | `util/objectinterface` | 26 | 0 | 0 | 26 |
 | `movie/ps2/ps2videodriver` | 25 | 0 | 0 | 25 |
@@ -1124,6 +1124,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_0031E0E0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0031E190` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003200E0` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00320550` | 0 | 1 | 0 | 1 |
 | `_Unknown/func_00320B28` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00320B48` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00320C70` | 1 | 0 | 0 | 1 |
@@ -5763,7 +5764,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_00320550`
 
-0 matching, 0 partial, 1 not started (1 total)
+0 matching, 1 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `func_00320550(int, int)` | Partial | 65.39% | 976 |
 
 ### `_Unknown/func_00320B28`
 
@@ -6663,7 +6668,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_003912A8()` | Matching | 100.00% | 184 |
+| `tUnknownVu0Patch::func_003912A8` | Matching | 100.00% | 184 |
 
 ### `_Unknown/func_00391360`
 
@@ -6671,7 +6676,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_00391360()` | Matching | 100.00% | 184 |
+| `tUnknownVu0Patch::func_00391360` | Matching | 100.00% | 184 |
 
 ### `_Unknown/func_00391418`
 
@@ -13682,7 +13687,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `animation/animmodel`
 
-24 matching, 2 partial, 1 not started (27 total)
+24 matching, 3 partial, 0 not started (27 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -13711,6 +13716,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cAnimModel::isPartEnabled(int, int) const` | Matching | 95.45% | 88 |
 | `cAnimModel::addAnimMinPart(int)` | Matching | 92.86% | 56 |
 | `cAnimModel::setScale(float, float)` | Matching | 91.67% | 48 |
+| `cAnimModel::blend(int, tAnimBlendFrame const *, bool)` | Partial | 88.70% | 3696 |
 | `cAnimModel::addTextureFile(void const *)` | Matching | 87.50% | 32 |
 
 ### `animation/animsequencer`
@@ -26068,7 +26074,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `render/ps2graphicsman`
 
-121 matching, 10 partial, 2 not started (133 total)
+121 matching, 12 partial, 0 not started (133 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -26151,6 +26157,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cPS2GraphicsMan::RestoreFrameLock` | Matching | 99.22% | 536 |
 | `cPS2GraphicsMan::PopViewport` | Matching | 99.14% | 464 |
 | `cPS2GridMesh::Update(t3Vector *, tARGB *)` | Matching | 98.98% | 392 |
+| `cPS2GraphicsMan::Init` | Partial | 98.81% | 2088 |
 | `cPS2GraphicsMan::GetOutCode(t4Vector const &)` | Matching | 98.72% | 312 |
 | `cPS2GraphicsMan::GenerateBlendedMatrices(t4Matrix const *, int *, tMdfBlendedMatrix const *, int, t4Matrix *)` | Matching | 98.61% | 288 |
 | `cPS2GridMesh::cPS2GridMesh(int, int, cPS2GraphicsMan *, int)` | Matching | 98.49% | 296 |
@@ -26196,8 +26203,9 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cPS2GraphicsMan::func_0037CBC8(int, int)` | Matching | 87.50% | 32 |
 | `cPS2GraphicsMan::func_0037D090(int, int, int, int, int)` | Matching | 87.50% | 32 |
 | `cPS2GraphicsMan::AddLockedFrameTexture(int, int, int)` | Matching | 87.50% | 32 |
-| `cPS2GraphicsMan::func_00382740` | Matching | 87.50% | 32 |
+| `cPS2GraphicsMan::func_00382740(void *)` | Matching | 87.50% | 32 |
 | `cPS2GraphicsMan::update` | Matching | 87.50% | 32 |
+| `cPS2GridMesh::func_00386128(int, int, tUnknownGridStrip *, char *)` | Partial | 85.38% | 1200 |
 | `cPS2GraphicsMan::EnumerateDisplayModes` | Partial | 83.87% | 304 |
 | `cPS2GraphicsMan::GetDisplayModeName(int)` | Matching | 83.33% | 24 |
 | `cPS2GraphicsMan::RenderModel(tInstanceRecord const *, tMaterialBlockRecord const *, t4Matrix const &, float, t4Matrix const *, t4Matrix const *, int)` | Partial | 81.83% | 8520 |
