@@ -10826,6 +10826,7 @@ func_003718E8__Fv = 0x003718E8; //type:func
 func_00371940__FPvii = 0x00371940; //type:func
 func_00371A58__FUiii = 0x00371A58; //type:func
 func_00371B40__FUiii = 0x00371B40; //type:func
+func_00371C28__FUiii = 0x00371C28; //type:func
 func_00371D10__FPvT0ii = 0x00371D10; //type:func
 func_00371DD8__FPvT0ii = 0x00371DD8; //type:func
 func_00371EA0__FPvi = 0x00371EA0; //type:func
