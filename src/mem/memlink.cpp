@@ -17,9 +17,9 @@ inline void FREE_add(MEMCLASS* mem, MEMBLOCK* block)
     FREEBLOCK* next = &mem->freehead;
     FREEBLOCK* prev = next;
     int size = reinterpret_cast<char*>(block->next) - reinterpret_cast<char*>(block);
-    char* first = reinterpret_cast<char*>(mem->freehead.nextfree);
-    char* last = reinterpret_cast<char*>(mem->freehead.prevfree);
-    if (first + (last - first) / 2 < reinterpret_cast<char*>(block)) {
+    if (reinterpret_cast<char*>(mem->freehead.nextfree) +
+            (reinterpret_cast<char*>(mem->freehead.prevfree) - reinterpret_cast<char*>(mem->freehead.nextfree)) / 2 <
+        reinterpret_cast<char*>(block)) {
         do {
             prev = prev->prevfree;
         } while (free < prev);
@@ -41,14 +41,17 @@ inline void FREE_add(MEMCLASS* mem, MEMBLOCK* block)
 
 // Adds a block of memory (size bytes at mem) to a memory class: the old high end block becomes a link block
 // pointing at it, it holds a free block and a new high end block.
-void MEMCLASS_link(int classID, char* mem, int size)
+int MEMCLASS_link(int classID, char* mem, int size)
 {
     char buf[256];
     MEMCLASS* cls = memclass[classID & 0x3F];
     int infosize = cls->infosize;
+    int align = cls->align;
     char* end = mem + size;
-    char* block = reinterpret_cast<char*>(
-        (reinterpret_cast<int>(mem + infosize + sizeof(MEMBLOCK)) + (cls->align + 0x2F)) & -cls->align);
+    char* block = mem;
+    block += infosize + sizeof(MEMBLOCK);
+    block += align + 0x2F;
+    block = reinterpret_cast<char*>(reinterpret_cast<int>(block) & -align);
     end -= infosize + 0x30;
     int flags = cls->flags;
     MEMBLOCK* freeBlock = reinterpret_cast<MEMBLOCK*>(block - sizeof(MEMBLOCK));
@@ -63,5 +66,6 @@ void MEMCLASS_link(int classID, char* mem, int size)
     MEM_initblock(reinterpret_cast<MEMBLOCK*>(end), buf, 0, infosize, flags | 0x8100, freeBlock, 0);
     cls->topblock = reinterpret_cast<MEMBLOCK*>(end);
     FREE_add(cls, freeBlock);
+    return 1;
 }
 #endif
