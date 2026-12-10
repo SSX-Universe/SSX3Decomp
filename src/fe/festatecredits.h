@@ -1,6 +1,10 @@
 #ifndef FE_FESTATECREDITS_H
 #define FE_FESTATECREDITS_H
 
+// The inline default constructor has an out-of-line copy in src/inline/festatecredits_1DE4B0.cpp (#pragma
+// implementation).
+#pragma interface
+
 #include "common.h"
 #include "fe/festate.h"
 
@@ -25,6 +29,8 @@ public:
 // decompiled code uses is declared.
 class cFEOptionsCredits : public cFEState {
 public:
+    // No engine; retail has an out-of-line copy (inline/festatecredits_1DE4B0) and no known caller.
+    cFEOptionsCredits() {}
     cFEOptionsCredits(cUIEngine* engine);
     virtual ~cFEOptionsCredits();
     virtual bool onInputBegin(cUIInput* input);
