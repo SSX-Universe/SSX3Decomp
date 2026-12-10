@@ -28,12 +28,17 @@ public:
         mBank[mInst] = bank;
         mPatch[mInst] = patch;
     }
+    // PSP name (same calls in the same order): Play2DCallback that also sets the pitch multiplier.
+    int Play2DCallbackWithPitchMult(class cMonitorInstance* instance);
 
     // virtual base pointer (cBankManager) at 0x0
     /* 0x4 */ int* mBank;
     /* 0x8 */ int* mPatch;
     // vtable pointer at 0xC
 };
+
+// The one cBankSys, set by its constructor (see docs/unnamed_symbols.md).
+extern cBankSys* gBankSys;
 
 // Inline bodies (their out-of-line copies are in inline/banksys_2B9FB8).
 // Sets the bank for the current play-options level.
