@@ -446,13 +446,16 @@ INCLUDE_ASM("lib/spch/spchevnt", iSPCH_ClearOldEvents);
 #ifdef SKIP_ASM
 
 void iSPCH_ClearOldEvents(int index) {
-    unsigned int slot = D_0044FFF8.voices[index].slot;
-    unsigned int age = D_0044FFF8.voices[index].age;
-    unsigned int sub = D_0044FFF8.voices[index].sub;
+    unsigned int age;
+    unsigned int slot;
+    unsigned int sub;
     unsigned int vage;
     unsigned int vsub;
     int i;
 
+    age = D_0044FFF8.voices[index].age;
+    slot = D_0044FFF8.voices[index].slot;
+    sub = D_0044FFF8.voices[index].sub;
     D_0044FFF8.stolen = 0;
     for (i = 0; i < 16; i++) {
         if (i == index) {
