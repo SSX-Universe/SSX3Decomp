@@ -16,7 +16,8 @@ API (JSON):
     GET  /api/next?agent=NAME[&task=ID][&prefer=partials]   claim the next open task (fresh ones first; partials
          first for &prefer=partials or agents in DECOMP_PARTIAL_AGENTS), or task ID (open or stuck), or re-get your current one
     GET  /api/task/ID                         task details
-    GET  /api/tasks?state=open&limit=N        tasks in queue order (read-only); add &agent=NAME, e.g. state=claimed
+    GET  /api/tasks?state=open&limit=N        tasks in queue order (read-only); add &agent=NAME, e.g. state=claimed;
+                                              state=all, &symbol=, &symbol_like=, &unit=, &address=, &offset= to page
     POST /api/task/ID/submit                  {agent, branch, commit, matched, percent, notes,
                                                base_commit, bundle_b64, patch}   body at most 5 MB
     POST /api/task/ID/release                 {agent, notes, stuck}   give a task back
@@ -457,18 +458,27 @@ class Handler(BaseHTTPRequestHandler):
         return self.reply(200, {"task": task_dict(row), "lease_seconds": LEASE_SECONDS})
 
     def list_tasks(self, conn, q):
-        """Read-only task listing: ?state=open&limit=N in queue order, or ?state=claimed&agent=NAME."""
+        """Read-only task listing in queue order. Filters: state (default open; "all" for every state), agent,
+        symbol (exact) or symbol_like (substring), unit, address; limit (max 5000) and offset to page."""
         state = q.get("state", "open")
         try:
             limit = max(1, min(int(q.get("limit", "100")), 5000))
+            offset = max(0, int(q.get("offset", "0")))
         except ValueError:
-            return self.reply(400, {"error": "limit must be a number"})
-        sql, args = "SELECT * FROM tasks WHERE state=?", [state]
-        if q.get("agent"):
-            sql += " AND agent=?"
-            args.append(q["agent"])
-        sql += " ORDER BY priority, id LIMIT ?"
-        args.append(limit)
+            return self.reply(400, {"error": "limit and offset must be numbers"})
+        sql, args = "SELECT * FROM tasks WHERE 1=1", []
+        if state != "all":
+            sql += " AND state=?"
+            args.append(state)
+        for key, col in (("agent", "agent"), ("symbol", "symbol"), ("unit", "unit"), ("address", "address")):
+            if q.get(key):
+                sql += f" AND {col}=?"
+                args.append(q[key])
+        if q.get("symbol_like"):
+            sql += " AND symbol LIKE ?"
+            args.append(f"%{q['symbol_like']}%")
+        sql += " ORDER BY priority, id LIMIT ? OFFSET ?"
+        args += [limit, offset]
         return self.reply(200, [task_dict(r) for r in conn.execute(sql, args).fetchall()])
 
     def owned(self, conn, task_id, agent):
