@@ -3321,6 +3321,230 @@ void cPS2GraphicsMan::func_00383808(int src, int dbp, int w, int height, int dbw
 #endif
 
 INCLUDE_ASM("render/ps2graphicsman", func_00383A10__15cPS2GraphicsManP18tUnknownMenuVertexP8t4VectorPi);
+#ifdef SKIP_ASM
+// Clips the segment from vertices[0] to vertices[1] against the near and far planes (w), then y and x, moving each
+// outside end onto the plane and interpolating its texture coordinates and colour; codes are the two ends'
+// outcodes. False when both ends end up outside the same plane (DevvyDont: clipLineSegment).
+bool cPS2GraphicsMan::func_00383A10(struct tUnknownMenuVertex* vertices, t4Vector* points, int* codes)
+{
+    int outside = codes[0] | codes[1];
+    if (outside & 0x20) {
+        float w0 = points[0].w;
+        float plane = Unknown6B70.w;
+        float t = (w0 - plane) / (w0 - points[1].w);
+        int k = (codes[0] & 0x20) == 0;
+        float dx = t * (points[0].x - points[1].x);
+        float dy = t * (points[0].y - points[1].y);
+        float tv = t * points[1].w / plane;
+        points[k].x = points[0].x - dx;
+        points[k].y = points[0].y - dy;
+        points[k].z = Unknown6B70.z;
+        points[k].w = Unknown6B70.w;
+        vertices[k].Uv.x = vertices[0].Uv.x + tv * (vertices[1].Uv.x - vertices[0].Uv.x);
+        vertices[k].Uv.y = vertices[0].Uv.y + tv * (vertices[1].Uv.y - vertices[0].Uv.y);
+        vertices[k].R = static_cast<int>(static_cast<float>(static_cast<unsigned int>(vertices[0].R)) +
+                                         tv * static_cast<float>(static_cast<unsigned int>(vertices[1].R) -
+                                                                   static_cast<unsigned int>(vertices[0].R)));
+        vertices[k].G = static_cast<int>(static_cast<float>(static_cast<unsigned int>(vertices[0].G)) +
+                                         tv * static_cast<float>(static_cast<unsigned int>(vertices[1].G) -
+                                                                   static_cast<unsigned int>(vertices[0].G)));
+        vertices[k].B = static_cast<int>(static_cast<float>(static_cast<unsigned int>(vertices[0].B)) +
+                                         tv * static_cast<float>(static_cast<unsigned int>(vertices[1].B) -
+                                                                   static_cast<unsigned int>(vertices[0].B)));
+        vertices[k].A = static_cast<int>(static_cast<float>(static_cast<unsigned int>(vertices[0].A)) +
+                                         tv * static_cast<float>(static_cast<unsigned int>(vertices[1].A) -
+                                                                   static_cast<unsigned int>(vertices[0].A)));
+        codes[k] = 0;
+        if (points[k].x < Unknown6B70.x) {
+            codes[k] |= 2;
+        }
+        if (points[k].x > Unknown6B80.x) {
+            codes[k] |= 1;
+        }
+        if (points[k].y < Unknown6B70.y) {
+            codes[k] |= 8;
+        }
+        if (points[k].y > Unknown6B80.y) {
+            codes[k] |= 4;
+        }
+        if (codes[0] & codes[1]) {
+            return false;
+        }
+        outside = codes[0] | codes[1];
+    }
+    if (outside & 0x10) {
+        float w0 = points[0].w;
+        float plane = Unknown6B80.w;
+        float t = (w0 - plane) / (w0 - points[1].w);
+        int k = (codes[0] & 0x10) == 0;
+        float dx = t * (points[0].x - points[1].x);
+        float dy = t * (points[0].y - points[1].y);
+        float tv = t * points[1].w / plane;
+        points[k].x = points[0].x - dx;
+        points[k].y = points[0].y - dy;
+        points[k].z = Unknown6B80.z;
+        points[k].w = Unknown6B80.w;
+        vertices[k].Uv.x = vertices[0].Uv.x + tv * (vertices[1].Uv.x - vertices[0].Uv.x);
+        vertices[k].Uv.y = vertices[0].Uv.y + tv * (vertices[1].Uv.y - vertices[0].Uv.y);
+        vertices[k].R = static_cast<int>(static_cast<float>(static_cast<unsigned int>(vertices[0].R)) +
+                                         tv * static_cast<float>(static_cast<unsigned int>(vertices[1].R) -
+                                                                   static_cast<unsigned int>(vertices[0].R)));
+        vertices[k].G = static_cast<int>(static_cast<float>(static_cast<unsigned int>(vertices[0].G)) +
+                                         tv * static_cast<float>(static_cast<unsigned int>(vertices[1].G) -
+                                                                   static_cast<unsigned int>(vertices[0].G)));
+        vertices[k].B = static_cast<int>(static_cast<float>(static_cast<unsigned int>(vertices[0].B)) +
+                                         tv * static_cast<float>(static_cast<unsigned int>(vertices[1].B) -
+                                                                   static_cast<unsigned int>(vertices[0].B)));
+        vertices[k].A = static_cast<int>(static_cast<float>(static_cast<unsigned int>(vertices[0].A)) +
+                                         tv * static_cast<float>(static_cast<unsigned int>(vertices[1].A) -
+                                                                   static_cast<unsigned int>(vertices[0].A)));
+        codes[k] = 0;
+        if (points[k].x < Unknown6B70.x) {
+            codes[k] |= 2;
+        }
+        if (points[k].x > Unknown6B80.x) {
+            codes[k] |= 1;
+        }
+        if (points[k].y < Unknown6B70.y) {
+            codes[k] |= 8;
+        }
+        if (points[k].y > Unknown6B80.y) {
+            codes[k] |= 4;
+        }
+        if (codes[0] & codes[1]) {
+            return false;
+        }
+        outside = codes[0] | codes[1];
+    }
+    if (outside & 8) {
+        float t = (points[0].y - Unknown6B70.y) / (points[0].y - points[1].y);
+        int k = (codes[0] & 8) == 0;
+        float dx = t * (points[0].x - points[1].x);
+        float dz = t * (points[0].z - points[1].z);
+        float dw = t * (points[0].w - points[1].w);
+        points[k].x = points[0].x - dx;
+        points[k].y = Unknown6B70.y;
+        points[k].z = points[0].z - dz;
+        points[k].w = points[0].w - dw;
+        vertices[k].Uv.x = vertices[0].Uv.x + t * (vertices[1].Uv.x - vertices[0].Uv.x);
+        vertices[k].Uv.y = vertices[0].Uv.y + t * (vertices[1].Uv.y - vertices[0].Uv.y);
+        vertices[k].R = static_cast<int>(static_cast<float>(static_cast<unsigned int>(vertices[0].R)) +
+                                         t * static_cast<float>(static_cast<unsigned int>(vertices[1].R) -
+                                                                   static_cast<unsigned int>(vertices[0].R)));
+        vertices[k].G = static_cast<int>(static_cast<float>(static_cast<unsigned int>(vertices[0].G)) +
+                                         t * static_cast<float>(static_cast<unsigned int>(vertices[1].G) -
+                                                                   static_cast<unsigned int>(vertices[0].G)));
+        vertices[k].B = static_cast<int>(static_cast<float>(static_cast<unsigned int>(vertices[0].B)) +
+                                         t * static_cast<float>(static_cast<unsigned int>(vertices[1].B) -
+                                                                   static_cast<unsigned int>(vertices[0].B)));
+        vertices[k].A = static_cast<int>(static_cast<float>(static_cast<unsigned int>(vertices[0].A)) +
+                                         t * static_cast<float>(static_cast<unsigned int>(vertices[1].A) -
+                                                                   static_cast<unsigned int>(vertices[0].A)));
+        codes[k] = 0;
+        if (points[k].x < Unknown6B70.x) {
+            codes[k] |= 2;
+        }
+        if (points[k].x > Unknown6B80.x) {
+            codes[k] |= 1;
+        }
+        if (codes[0] & codes[1]) {
+            return false;
+        }
+        outside = codes[0] | codes[1];
+    }
+    if (outside & 4) {
+        float t = (points[0].y - Unknown6B80.y) / (points[0].y - points[1].y);
+        int k = (codes[0] & 4) == 0;
+        float dx = t * (points[0].x - points[1].x);
+        float dz = t * (points[0].z - points[1].z);
+        float dw = t * (points[0].w - points[1].w);
+        points[k].x = points[0].x - dx;
+        points[k].y = Unknown6B80.y;
+        points[k].z = points[0].z - dz;
+        points[k].w = points[0].w - dw;
+        vertices[k].Uv.x = vertices[0].Uv.x + t * (vertices[1].Uv.x - vertices[0].Uv.x);
+        vertices[k].Uv.y = vertices[0].Uv.y + t * (vertices[1].Uv.y - vertices[0].Uv.y);
+        vertices[k].R = static_cast<int>(static_cast<float>(static_cast<unsigned int>(vertices[0].R)) +
+                                         t * static_cast<float>(static_cast<unsigned int>(vertices[1].R) -
+                                                                   static_cast<unsigned int>(vertices[0].R)));
+        vertices[k].G = static_cast<int>(static_cast<float>(static_cast<unsigned int>(vertices[0].G)) +
+                                         t * static_cast<float>(static_cast<unsigned int>(vertices[1].G) -
+                                                                   static_cast<unsigned int>(vertices[0].G)));
+        vertices[k].B = static_cast<int>(static_cast<float>(static_cast<unsigned int>(vertices[0].B)) +
+                                         t * static_cast<float>(static_cast<unsigned int>(vertices[1].B) -
+                                                                   static_cast<unsigned int>(vertices[0].B)));
+        vertices[k].A = static_cast<int>(static_cast<float>(static_cast<unsigned int>(vertices[0].A)) +
+                                         t * static_cast<float>(static_cast<unsigned int>(vertices[1].A) -
+                                                                   static_cast<unsigned int>(vertices[0].A)));
+        codes[k] = 0;
+        if (points[k].x < Unknown6B70.x) {
+            codes[k] |= 2;
+        }
+        if (points[k].x > Unknown6B80.x) {
+            codes[k] |= 1;
+        }
+        if (codes[0] & codes[1]) {
+            return false;
+        }
+        outside = codes[0] | codes[1];
+    }
+    if (outside & 2) {
+        float plane = Unknown6B70.x;
+        float t = (points[0].x - plane) / (points[0].x - points[1].x);
+        int k = (codes[0] & 2) == 0;
+        float dy = t * (points[0].y - points[1].y);
+        float dz = t * (points[0].z - points[1].z);
+        float dw = t * (points[0].w - points[1].w);
+        points[k].x = plane;
+        points[k].y = points[0].y - dy;
+        points[k].z = points[0].z - dz;
+        points[k].w = points[0].w - dw;
+        vertices[k].Uv.x = vertices[0].Uv.x + t * (vertices[1].Uv.x - vertices[0].Uv.x);
+        vertices[k].Uv.y = vertices[0].Uv.y + t * (vertices[1].Uv.y - vertices[0].Uv.y);
+        vertices[k].R = static_cast<int>(static_cast<float>(static_cast<unsigned int>(vertices[0].R)) +
+                                         t * static_cast<float>(static_cast<unsigned int>(vertices[1].R) -
+                                                                   static_cast<unsigned int>(vertices[0].R)));
+        vertices[k].G = static_cast<int>(static_cast<float>(static_cast<unsigned int>(vertices[0].G)) +
+                                         t * static_cast<float>(static_cast<unsigned int>(vertices[1].G) -
+                                                                   static_cast<unsigned int>(vertices[0].G)));
+        vertices[k].B = static_cast<int>(static_cast<float>(static_cast<unsigned int>(vertices[0].B)) +
+                                         t * static_cast<float>(static_cast<unsigned int>(vertices[1].B) -
+                                                                   static_cast<unsigned int>(vertices[0].B)));
+        vertices[k].A = static_cast<int>(static_cast<float>(static_cast<unsigned int>(vertices[0].A)) +
+                                         t * static_cast<float>(static_cast<unsigned int>(vertices[1].A) -
+                                                                   static_cast<unsigned int>(vertices[0].A)));
+        codes[k] = 0;
+    }
+    if (outside & 1) {
+        float plane = Unknown6B80.x;
+        float t = (points[0].x - plane) / (points[0].x - points[1].x);
+        int k = (codes[0] & 1) == 0;
+        float dy = t * (points[0].y - points[1].y);
+        float dz = t * (points[0].z - points[1].z);
+        float dw = t * (points[0].w - points[1].w);
+        points[k].x = plane;
+        points[k].y = points[0].y - dy;
+        points[k].z = points[0].z - dz;
+        points[k].w = points[0].w - dw;
+        vertices[k].Uv.x = vertices[0].Uv.x + t * (vertices[1].Uv.x - vertices[0].Uv.x);
+        vertices[k].Uv.y = vertices[0].Uv.y + t * (vertices[1].Uv.y - vertices[0].Uv.y);
+        vertices[k].R = static_cast<int>(static_cast<float>(static_cast<unsigned int>(vertices[0].R)) +
+                                         t * static_cast<float>(static_cast<unsigned int>(vertices[1].R) -
+                                                                   static_cast<unsigned int>(vertices[0].R)));
+        vertices[k].G = static_cast<int>(static_cast<float>(static_cast<unsigned int>(vertices[0].G)) +
+                                         t * static_cast<float>(static_cast<unsigned int>(vertices[1].G) -
+                                                                   static_cast<unsigned int>(vertices[0].G)));
+        vertices[k].B = static_cast<int>(static_cast<float>(static_cast<unsigned int>(vertices[0].B)) +
+                                         t * static_cast<float>(static_cast<unsigned int>(vertices[1].B) -
+                                                                   static_cast<unsigned int>(vertices[0].B)));
+        vertices[k].A = static_cast<int>(static_cast<float>(static_cast<unsigned int>(vertices[0].A)) +
+                                         t * static_cast<float>(static_cast<unsigned int>(vertices[1].A) -
+                                                                   static_cast<unsigned int>(vertices[0].A)));
+        codes[k] = 0;
+    }
+    return true;
+}
+#endif
 
 INCLUDE_ASM("render/ps2graphicsman", __12cLineBuilderRPUl);
 #ifdef SKIP_ASM
