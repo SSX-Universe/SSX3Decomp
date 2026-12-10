@@ -462,7 +462,7 @@ public:
     void ResetNISList(eNISList list);
     void AddToNISListByScriptCategory(eNISList list, eSSXScriptCategory category, int viewIndex, bool flag, int arg0, int arg1, int arg2);
     void AddToNISListByScriptIndex(eNISList list, int scriptIndex, int arg0, int arg1, int arg2, int arg3);
-    void ReadyNISList(eNISList list);
+    int ReadyNISList(eNISList list); // eNISListState (the PSP return type)
     void PauseNISList(eNISList list, bool pauseList);
     void SkipNISListScripts(eNISList list, int count, bool skip);
     int GetNISListScriptCategory(eNISList list, int index);
