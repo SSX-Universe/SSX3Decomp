@@ -1270,7 +1270,6 @@ INCLUDE_ASM("network/gamecomm", func_00258F20__9cGameCommiUi);
 #ifdef SKIP_ASM
 // Called once a second by cAI::onlineAICheck: records and sends the local checksum, and compares it with
 // the one received for the same second (PSP name: updateSyncPacket).
-// 95.89%: same logic; see docs/problematic_functions.md (network/gamecomm func_00258F20).
 void cGameComm::func_00258F20(int tick, unsigned int checkSum)
 {
     tAIState aiState = SSXApp->getGame()->getAI()->getAIState();
@@ -1294,8 +1293,7 @@ void cGameComm::func_00258F20(int tick, unsigned int checkSum)
             if (Unknown408 >= 0) {
                 if (Unknown40C >= 0) {
                     int compareTick = Unknown40C < Unknown408 ? Unknown40C : Unknown408;
-                    int index = (compareTick / 60) % 60;
-                    if (Unknown410[index] != Unknown500[index]) {
+                    if (Unknown410[(compareTick / 60) % 60] != Unknown500[(compareTick / 60) % 60]) {
                         mDesync = true;
                     }
                 }
