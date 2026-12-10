@@ -31,7 +31,7 @@ INCLUDE_ASM("inline/splinemodifier_361B18", getBoundBox__C20cMultiSplineModifier
 
 INCLUDE_ASM("inline/splinemodifier_361B18", setBoundBox__20cMultiSplineModifierRC9tBoundBox);
 
-INCLUDE_ASM("inline/splinemodifier_361B18", func_00361C08);
+INCLUDE_ASM("inline/splinemodifier_361B18", getFocusCount__C20cMultiSplineModifier);
 
 INCLUDE_ASM("inline/splinemodifier_361B18", getRadius__C20cMultiSplineModifier);
 

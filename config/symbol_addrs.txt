@@ -10671,6 +10671,7 @@ getRootTransform__15cSplineModifier = 0x00361B90; //type:func
 getTransformType__C15cSplineModifier = 0x00361BD8; //type:func
 getBoundBox__C20cMultiSplineModifier = 0x00361BE0; //type:func
 setBoundBox__20cMultiSplineModifierRC9tBoundBox = 0x00361BF0; //type:func
+getFocusCount__C20cMultiSplineModifier = 0x00361C08; //type:func
 getRadius__C20cMultiSplineModifier = 0x00361C10; //type:func
 setRadius__20cMultiSplineModifierf = 0x00361C18; //type:func
 getRootTransform__20cMultiSplineModifier = 0x00361C20; //type:func
