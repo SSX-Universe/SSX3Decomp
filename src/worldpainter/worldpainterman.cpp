@@ -208,17 +208,17 @@ INCLUDE_ASM("worldpainter/worldpainterman", cWorldPainterManRender__Fv);
 #ifdef SKIP_ASM
 void cWorldPainterManRender()
 {
-    SSXApp->getGame()->getWorld()->m_pWorldPainterMan->func_002BB6E0();
+    SSXApp->getGame()->getWorld()->m_pWorldPainterMan->render();
 }
 #endif
 
-INCLUDE_ASM("worldpainter/worldpainterman", func_002BB6E0__16cWorldPainterMan);
+INCLUDE_ASM("worldpainter/worldpainterman", render__16cWorldPainterMan);
 #ifdef SKIP_ASM
 #define WP_MIN(a, b) ((a) < (b) ? (a) : (b))
 #define WP_MAX(a, b) ((a) > (b) ? (a) : (b))
 
 // The debug view (cVisualEffectsTest): draws the quad tree of the current section's selected layer in green.
-void cWorldPainterMan::func_002BB6E0()
+void cWorldPainterMan::render()
 {
     if (cVisualEffectsTest::Enable()) {
         cWorldPainterSection* section = &m_pCache[m_iCurrSection];

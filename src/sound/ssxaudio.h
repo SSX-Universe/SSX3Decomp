@@ -401,9 +401,8 @@ public:
     void HandleStreamChunk(SNDUSERDATACBINFO* info);
     void CancelRMSData();
     void Update(float elapsed, bool unused); // PSP name
-    // The per-frame steps Update runs (unnamed).
-    void func_002AB958(float elapsed);
-    void func_00291438(float value);
+    // PSP name: Update's thunder step (an empty stub in the PSP build).
+    void PlayThunder(float value);
     void func_0028C8C8();
     void PlayHistoryUpdate(); // PSP names (by order)
     void PlayHistoryTimeout(int instance); // PSP name (by order)
@@ -527,7 +526,7 @@ public:
     /* 0x5FC0 */ tResourceID mLastPatchRID; // PSP name (PSP 0x7A0); InGameInit sets its section to 50
     /* 0x5FC4 */ int mPlayingTone; // PSP name: the tone UpdateTone and StopTone look after
     /* 0x5FC8 */ int mToneHandle;  // its bank handle, or -1
-    /* 0x5FCC */ int Unknown5FCC; // the bank handle of the sound func_00291438 plays
+    /* 0x5FCC */ int Unknown5FCC; // the bank handle of the sound PlayThunder plays
     /* 0x5FD0 */ int mCurBigChallengeType; // eBEAudioType of the mission (PSP name)
     /* 0x5FD4 */ int mInBigChallenge; // PSP name; while this or the next is set, func_0028D630 ignores music codes
     /* 0x5FD8 */ int mBigChallengeStarting; // PSP name

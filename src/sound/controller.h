@@ -21,6 +21,9 @@ public:
     // (0x2AB8E8) and BANKMONITOR_Update (0x2AB7A0), PSP names.
     void MONITOR_Update();
     void BANKMONITOR_Update(float dt);
+    // PSP name (cSSXAudio::Update's fourth call on both builds): updates the async loader, the crowd, the bank
+    // monitors, the music, the speech and the streams.
+    void Update(float elapsed);
 };
 
 #endif /* SOUND_CONTROLLER_H */

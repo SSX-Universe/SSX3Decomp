@@ -451,6 +451,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `scripter/scriptobjrider` | 6 | 1 | 0 | 7 |
 | `shape/cmn/shpgetoffset` | 3 | 4 | 0 | 7 |
 | `snd/cmn/sserver` | 7 | 0 | 0 | 7 |
+| `sound/controller` | 7 | 0 | 0 | 7 |
 | `visualfx/boardtrailfx` | 7 | 0 | 0 | 7 |
 | `visualfx/boltonfx` | 7 | 0 | 0 | 7 |
 | `ai/cmpturn` | 5 | 1 | 0 | 6 |
@@ -486,7 +487,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `render/dmautil` | 6 | 0 | 0 | 6 |
 | `render/tube` | 5 | 1 | 0 | 6 |
 | `shape/cmn/creates` | 6 | 0 | 0 | 6 |
-| `sound/controller` | 6 | 0 | 0 | 6 |
 | `sound/icepick/worldtrigger` | 6 | 0 | 0 | 6 |
 | `util/huffread` | 5 | 1 | 0 | 6 |
 | `visualfx/speedboostfx` | 6 | 0 | 0 | 6 |
@@ -912,7 +912,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_002A77A8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002A77C8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002A8B28` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_002AB958` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002ADFB0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002ADFC8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002AE000` | 1 | 0 | 0 | 1 |
@@ -3823,14 +3822,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cCrowdSys::func_002A8B28(tUnknownEchoMonitor *)` | Matching | 99.94% | 248 |
-
-### `_Unknown/func_002AB958`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cSSXAudio::func_002AB958(float)` | Matching | 100.00% | 136 |
 
 ### `_Unknown/func_002ADFB0`
 
@@ -22412,7 +22403,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cGameModeHandler::cleanRiderRanksTime` | Matching | 100.00% | 120 |
 | `cGMRaceHandler::func_0023A4F0` | Matching | 100.00% | 376 |
 | `cGMRaceHandler::riderGateHit(int, int)` | Matching | 100.00% | 8 |
-| `cGMFreestyleHandler::func_00239AA0` | Matching | 99.99% | 576 |
+| `cGMFreestyleHandler::fillScoreTable` | Matching | 99.99% | 576 |
 | `cGMMPRaceHandler::generateAIRiders` | Matching | 99.98% | 200 |
 | `cGMRaceHandler::func_0023A668` | Matching | 99.97% | 248 |
 | `cGMMPSlopeHandler::raceFinish(int)` | Matching | 99.95% | 424 |
@@ -27207,13 +27198,14 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `sound/controller`
 
-6 matching, 0 partial, 0 not started (6 total)
+7 matching, 0 partial, 0 not started (7 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cController::cController(int, int, int, eSOUNDDEF_MODE)` | Matching | 100.00% | 632 |
 | `cMonitorInstance::Update(cController *)` | Matching | 100.00% | 192 |
 | `cController::MONITOR_Update` | Matching | 100.00% | 112 |
+| `cController::Update(float)` | Matching | 100.00% | 136 |
 | `cBankMonitorInstance::Update(cController *, float)` | Matching | 98.33% | 240 |
 | `cController::BANKMONITOR_Update(float)` | Matching | 97.06% | 136 |
 | `cController::~cController(void)` | Matching | 0.00% | 568 |
@@ -27801,7 +27793,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cSSXAudio::PointsEvent(cRider *, int)` | Matching | 99.51% | 816 |
 | `cSSXAudio::LandedUberTrick(cRider *, int, int)` | Matching | 99.48% | 776 |
 | `cSSXAudio::StartUberSpin(cRider *)` | Matching | 99.46% | 736 |
-| `cSSXAudio::func_00291438(float)` | Matching | 99.45% | 728 |
+| `cSSXAudio::PlayThunder(float)` | Matching | 99.45% | 728 |
 | `cSSXAudio::UberRailDeny(cRider *)` | Matching | 99.43% | 696 |
 | `cSSXAudio::Tweak(cRider *)` | Matching | 99.41% | 680 |
 | `cSSXAudio::HandPlantSound(cRider *)` | Matching | 99.41% | 680 |
@@ -29714,7 +29706,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cWorldPainterSection::update` | Matching | 100.00% | 232 |
 | `cWorldPainterSection::unload` | Matching | 100.00% | 72 |
 | `cWorldPainterSection::resolve` | Matching | 100.00% | 200 |
-| `cWorldPainterMan::func_002BB6E0` | Matching | 99.97% | 584 |
+| `cWorldPainterMan::render` | Matching | 99.97% | 584 |
 | `cWorldPainterManRender()` | Matching | 99.90% | 40 |
 | `cWorldPainterMan::render(cQuadTree *, tQuadTreeNode const *, tBxVertex *, t4Vector &, t4Vector &)` | Matching | 99.43% | 720 |
 | `cWorldPainterSection::func_002BB4D8(cBXString const &)` | Matching | 97.37% | 152 |

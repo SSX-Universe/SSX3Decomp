@@ -50,9 +50,10 @@ public:
     // Unnamed (see docs/unnamed_symbols.md): loads a section's data from the file called name.
     void func_002BB318(unsigned int section, const cBXString& name);
     void load(unsigned int section, tWPHeader* header);
-    // Unnamed: draws the world painter (cWorldPainterManRender calls it).
-    void func_002BB6E0();
-    // Draws the outline of every leaf under node (PSP name; func_002BB6E0 calls it on each tree's root): branches
+    // PSP name (the same calls as the PSP render(void)): draws the world painter debug view (cWorldPainterManRender
+    // calls it).
+    void render();
+    // Draws the outline of every leaf under node (PSP name; render calls it on each tree's root): branches
     // split the square from lo to hi into four, leaves are drawn as a line strip at the first player's height.
     void render(cQuadTree* tree, const tQuadTreeNode* node, struct tBxVertex* verts, t4Vector& lo, t4Vector& hi);
     static void reset();

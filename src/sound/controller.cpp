@@ -2,6 +2,7 @@
 #include "sound/bankmanager.h"
 #include "sound/controller.h"
 #include "sound/monitor.h"
+#include "sound/ssxaudio.h"
 
 INCLUDE_ASM("sound/controller", __11cControlleriii14eSOUNDDEF_MODE);
 #ifdef SKIP_ASM
@@ -85,5 +86,21 @@ void cController::MONITOR_Update()
             mMonitorInstance[i].Update(this);
         }
     }
+}
+#endif
+
+INCLUDE_ASM("sound/controller", Update__11cControllerf);
+#ifdef SKIP_ASM
+// The audio update (unnamed): the async loader, the crowd, the bank monitors, the music, the speech and the
+// streams.
+void cController::Update(float elapsed)
+{
+    cBankManager* banks = cMusicSys::GetBankManager();
+    banks->ASYNCSYS_Update();
+    cCrowdSys::func_002A6D18();
+    cMusicSys::GetBankManager()->BANKMONITOR_Update(elapsed);
+    cMusicSys::func_002B4388();
+    cSpeechSys::func_002B0C78();
+    cMusicSys::STREAM_Update();
 }
 #endif

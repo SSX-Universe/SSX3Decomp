@@ -635,7 +635,6 @@ segments:
       - [0x1aa350, cpp, sound/sndplayopts]
       - [0x1aa9d8, cpp, sound/streamsys]
       - [0x1ac200, cpp, sound/controller]
-      - [0x1ac958, cpp, _Unknown/func_002AB958]  # needs to be sorted
       - [0x1ac9e0, cpp, sound/bankmonitor]
       - [0x1ae848, cpp, sound/monitor]
       - [0x1aee88, cpp, sound/soundsys]

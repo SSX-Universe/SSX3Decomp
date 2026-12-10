@@ -159,10 +159,10 @@ void cSSXAudio::HandleWind(cBankMonitorInstance* instance, float value)
 }
 #endif
 
-INCLUDE_ASM("sound/ssxSFX", func_00291438__9cSSXAudiof);
+INCLUDE_ASM("sound/ssxSFX", PlayThunder__9cSSXAudiof);
 #ifdef SKIP_ASM
 // Plays patch 16 of bank 8 again, stopping the last one first if its record is still there.
-void cSSXAudio::func_00291438(float value)
+void cSSXAudio::PlayThunder(float value)
 {
     SNDSYS_entercritical();
     bool over = SNDover(Unknown5FCC) != 0;

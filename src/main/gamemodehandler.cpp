@@ -102,7 +102,7 @@ void cGMFreestyleHandler::init()
         }
         cGameModeHandler::pManager->iNextHeat = 3;
         cGameModeHandler::pManager->iRestoreHeat = 3;
-        func_00239AA0();
+        fillScoreTable();
     }
     cGameModeHandler::pManager->uiTimeLimit = race->getTimeLimit(cGameModeHandler::pManager->iHeatNum) * 60;
     if (cGameModeHandler::pManager->iCurrentGameEvent == 2) {
@@ -137,7 +137,7 @@ void cGMFreestyleHandler::init()
             memset(uiScore, 0, sizeof(uiScore));
             cleanRiderRanksPoints();
             func_00239938();
-            func_00239AA0();
+            fillScoreTable();
         }
         cGameModeMan::uiFinalScores[0] = 0;
         for (i = 1; i < cGameModeHandler::pManager->iNumberAI + 1; i++) {
@@ -348,11 +348,11 @@ void cGMFreestyleHandler::func_00239938()
 }
 #endif
 
-INCLUDE_ASM("main/gamemodehandler", func_00239AA0__19cGMFreestyleHandler);
+INCLUDE_ASM("main/gamemodehandler", fillScoreTable__19cGMFreestyleHandler);
 #ifdef SKIP_ASM
 // Starts the heats' scores: the humans' are cleared, the computer riders get posted scores for each heat
 // (outside the world circuit, the first heat's score for all three).
-void cGMFreestyleHandler::func_00239AA0()
+void cGMFreestyleHandler::fillScoreTable()
 {
     cBENewRaceInterface* race = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
     cBENewPlayerInterface* players = static_cast<cBENewPlayerInterface*>(cBE::getBE()->getInterface(kInt_Newplayer));

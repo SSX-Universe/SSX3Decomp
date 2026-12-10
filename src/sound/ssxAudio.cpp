@@ -340,9 +340,9 @@ void cSSXAudio::Update(float elapsed, bool unused)
 {
     // Retail's name for this one is doubtful: it reads two small data flags and answers once.
     if (cScreenTint::PlayThunder()) {
-        cAudioInterface::bxAudio()->func_00291438(0.0f);
+        cAudioInterface::bxAudio()->PlayThunder(0.0f);
     }
-    func_002AB958(elapsed);
+    cController::Update(elapsed);
     if (mDuckStream != 3) {
         if (!mDuckedStreamHasStarted) {
             if (GetStreamSys()->STREAM_Playing(mDuckStream)) {
