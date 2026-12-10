@@ -3014,15 +3014,32 @@ void cPS2GridMesh::Update(t3Vector* verts, tARGB* colours)
     int buffer = Unknown1A0 == 0;
     for (int strip = 0; strip < m_iNumStrip; strip++) {
         tUnknownGridStrip* dest = &Unknown1B4[buffer][strip];
-        int row = strip * m_iWidth;
-        int nextRow = row + m_iWidth;
+        int width = m_iWidth;
+        int row = strip * width;
+        int nextRow = row + width;
         int k = 0;
-        for (int i = 0; i < m_iWidth; i++) {
-            func_00385AA0(dest->Colours, k, colours[row + i]);
-            func_00385A38(dest->Verts, k, verts[row + i]);
-            func_00385AA0(dest->Colours, k + 1, colours[nextRow + i]);
-            func_00385A38(dest->Verts, k + 1, verts[nextRow + i]);
-            k += 2;
+        int i = 0;
+        if (i < m_iWidth) {
+            t3Vector* nextVert = &verts[nextRow];
+            t3Vector* vert = &verts[row];
+            // The colour rows as byte offsets added to the base (DevvyDont form); &colours[row] adds the base
+            // first (98.78%).
+            tARGB* nextColour =
+                reinterpret_cast<tARGB*>(nextRow * static_cast<int>(sizeof(tARGB)) + reinterpret_cast<int>(colours));
+            tARGB* colour =
+                reinterpret_cast<tARGB*>(row * static_cast<int>(sizeof(tARGB)) + reinterpret_cast<int>(colours));
+            do {
+                func_00385AA0(dest->Colours, k, *colour);
+                func_00385A38(dest->Verts, k, *vert);
+                func_00385AA0(dest->Colours, k + 1, *nextColour);
+                func_00385A38(dest->Verts, k + 1, *nextVert);
+                k += 2;
+                vert++;
+                colour++;
+                nextVert++;
+                nextColour++;
+                i++;
+            } while (i < m_iWidth);
         }
     }
     m_bUpdate = 1;
