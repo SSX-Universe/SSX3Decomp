@@ -1792,7 +1792,6 @@ const char* func_00274D90(const char* data, int index)
 
 INCLUDE_ASM("inseq/inseq", DoUpdateFrame__17cScriptPlayerMain);
 #ifdef SKIP_ASM
-// 99.90%: only two registers differ in the restart loop. See docs/problematic_functions.md.
 // Runs one frame: starts a new script, advances a playing one, and loops or stops it at its end.
 void cScriptPlayerMain::DoUpdateFrame()
 {
@@ -1809,8 +1808,8 @@ void cScriptPlayerMain::DoUpdateFrame()
     if (IsPaused() || !IsPlaying()) {
         return;
     }
+    int changed = 0; // the tracks' changed results, collected but never read (as in DoUpdate)
     float length = GetScriptLength();
-    bool hasKeysLeft = false;
     bool reachedEnd = false;
     float leftover = 0.0f;
     if (mPlayState == 4 && mCurrFrame >= length) {
@@ -1832,7 +1831,7 @@ void cScriptPlayerMain::DoUpdateFrame()
             leftover = speed - delta;
         }
         mEntityUpdateInProgress = true;
-        DoUpdate(nextFrame, prevFrame, delta);
+        changed = DoUpdate(nextFrame, prevFrame, delta);
         mEntityUpdateInProgress = false;
     } else {
         if (length == 0.0f) {
@@ -1843,7 +1842,11 @@ void cScriptPlayerMain::DoUpdateFrame()
             mpEntityPlayers[i].SetupPlay();
         }
         for (int j = 0; j < GetNumEntities(); j++) {
-            hasKeysLeft = mpEntityPlayers[j].ExecutePlay() || hasKeysLeft;
+            int anyChanged = 0;
+            if (mpEntityPlayers[j].ExecutePlay() || changed) {
+                anyChanged = 1;
+            }
+            changed = anyChanged;
         }
         mEntityUpdateInProgress = false;
         mPlayState = 3;
@@ -1856,9 +1859,13 @@ void cScriptPlayerMain::DoUpdateFrame()
         return;
     }
     if (reachedEnd && IsLoopingScript()) {
-        bool restarted = false;
+        int restarted = 0;
         for (int i = 0; i < GetNumEntities(); i++) {
-            restarted = mpEntityPlayers[i].Restart() || restarted;
+            int anyChanged = 0;
+            if (mpEntityPlayers[i].Restart() || restarted) {
+                anyChanged = 1;
+            }
+            restarted = anyChanged;
         }
         mCurrFrame = 0.0f;
         while (leftover > length) {
@@ -1866,7 +1873,7 @@ void cScriptPlayerMain::DoUpdateFrame()
         }
         if (leftover != 0.0f) {
             mEntityUpdateInProgress = true;
-            DoUpdate(mCurrFrame + leftover, mCurrFrame, leftover);
+            restarted = DoUpdate(mCurrFrame + leftover, mCurrFrame, leftover);
             mEntityUpdateInProgress = false;
         }
         if (mDoStopInEntityUpdate) {
