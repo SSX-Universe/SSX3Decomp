@@ -36,6 +36,17 @@
 #include "visualfx/avalanche.h"
 
 INCLUDE_ASM("wscript/wscriptman", __11cWScriptMan);
+#ifdef SKIP_ASM
+// The base and member constructors run first (MissionHeightInstId -1, the menu queue, the three process lists and
+// the collect pool); then the one manager is noted, the section tables cleared and init run.
+cWScriptMan::cWScriptMan()
+{
+    TheWScriptMan = this;
+    World = cWorld::getTheWorld();
+    MEM_fill(GlobalTables, 0, sizeof(GlobalTables));
+    init();
+}
+#endif
 
 INCLUDE_ASM("wscript/wscriptman", _$_11cWScriptMan);
 #ifdef SKIP_ASM
@@ -648,7 +659,6 @@ void cWScriptMan::runGlobalScripts()
 
 INCLUDE_ASM("wscript/wscriptman", doOnCollideScript__11cWScriptManPC12tCollideInfoPC14tIntersectInfoP6cBeing);
 #ifdef SKIP_ASM
-// 99.89%: the script ID's stack slot. See docs/problematic_functions.md.
 // Runs the collision script of the instance a being hit, unless it is a rider who didn't finish.
 void cWScriptMan::doOnCollideScript(const tCollideInfo* collide, const tIntersectInfo* intersect, cBeing* being)
 {

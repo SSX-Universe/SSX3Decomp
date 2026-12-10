@@ -13,6 +13,7 @@ class cLunoVar;
 class cLunoVM {
 public:
     cLunoVM();
+    ~cLunoVM() {} // inline and empty (its place in callers' frames)
     void run(const cLunoFunc& func, const cLunoTable& table, cLunoVar& result);
     void run(const cLunoFunc& func, const cLunoTable& table, const cLunoVar& arg, cLunoVar& result);
     void execute(const cLunoFunc& func, cLunoVar& result);
