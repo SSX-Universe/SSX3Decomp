@@ -26,31 +26,29 @@ void func_003C7AA8__Fv(float value);
 void func_003C8018(void)
 {
     int i;
-    unsigned int* handle;
+    unsigned int buffer;
     SNDSYS_entercritical();
     if (D_00515B40.Unknown1DC != 0) {
         SNDMEMI_free__FPv(D_00515B40.Unknown1DC);
         D_00515B40.Unknown1DC = 0;
     }
-    handle = D_00515B40.UnknownA8;
-    for (i = 1; i >= 0; i--) {
-        if ((*handle & 0x70000000) == 0x70000000) {
-            *handle = 0;
-        } else if (*handle != 0) {
-            SNDMEMI_free__FPv((void*)*handle);
-            *handle = 0;
+    for (i = 0; i < 2; i++) {
+        buffer = D_00515B40.UnknownA8[i];
+        if ((buffer & 0x70000000) == 0x70000000) {
+            D_00515B40.UnknownA8[i] = 0;
+        } else if (buffer != 0) {
+            SNDMEMI_free__FPv((void*)buffer);
+            D_00515B40.UnknownA8[i] = 0;
         }
-        handle++;
     }
-    handle = D_00515B40.UnknownB8;
     for (i = 0; i < D_00515B40.Unknown005; i++) {
-        if ((*handle & 0x70000000) == 0x70000000) {
-            *handle = 0;
-        } else if (*handle != 0) {
-            SNDMEMI_free__FPv((void*)*handle);
-            *handle = 0;
+        buffer = D_00515B40.UnknownB8[i];
+        if ((buffer & 0x70000000) == 0x70000000) {
+            D_00515B40.UnknownB8[i] = 0;
+        } else if (buffer != 0) {
+            SNDMEMI_free__FPv((void*)buffer);
+            D_00515B40.UnknownB8[i] = 0;
         }
-        handle++;
     }
     func_003C7AA8__Fv(2.0f);
     SNDSYS_leavecritical();
