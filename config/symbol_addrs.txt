@@ -12199,6 +12199,7 @@ func_003AEEF8__FPv = 0x003AEEF8; //type:func
 func_003AEF48__FPvi = 0x003AEF48; //type:func
 func_003AEFA8__FP16tUnknownMovieSnd = 0x003AEFA8; //type:func
 func_003AF010__FPi = 0x003AF010; //type:func
+_$_Q24RCMP17AV_SUBTITLE_ARRAY = 0x003AF020; //type:func
 func_003AF0C8__21tUnknownSubtitleArrayUiiiii = 0x003AF0C8; //type:func
 func_003AF230__FP13tUnknownArrayUi = 0x003AF230; //type:func
 func_003AF258__FP16tUnknownKeyTableUi = 0x003AF258; //type:func
