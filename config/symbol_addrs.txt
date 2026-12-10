@@ -11072,6 +11072,7 @@ drawRotRect__9c2DRenderP9tBxVertexRC5tRectT2 = 0x0038E738; //type:func
 drawRect__9c2DRenderP9tBxVertexRC5tRectT2RC8t3Matrix = 0x0038E880; //type:func
 drawRotRect__9c2DRenderP9tBxVertexRC5tRectT2RC8t3Matrix = 0x0038EA60; //type:func
 drawRect__9c2DRenderRC8t2VectorT1RC5tARGBf = 0x0038EC40; //type:func
+update__7cPlants = 0x0038EE78; //type:func
 getDeformationMatrix__7cPlantsRC8t4Vector = 0x0038F2A8; //type:func
 func_0038F300__22tUnknownScratchpadRingi = 0x0038F300; //type:func
 func_0038F460__22tUnknownScratchpadRingPcii = 0x0038F460; //type:func

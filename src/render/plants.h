@@ -23,6 +23,9 @@ public:
     static float& BranchFrequency2() { return m_BranchFrequency2; }
     static float& SwayDirection() { return m_SwayDirection; }
     static float& BranchDirection() { return m_BranchDirection; }
+    // Slot 2 of the plants' vtable (D_00493178), a cVisualEffect: rebuilds the sway matrices. Declared plain until
+    // the inheritance is modelled.
+    void update();
     // One of eight sway matrices, picked by the distance of pos from the origin in the xy plane (PSP name).
     static const t4Matrix& getDeformationMatrix(const t4Vector& pos);
     static int m_Enable;
