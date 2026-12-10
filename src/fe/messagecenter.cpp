@@ -1089,38 +1089,38 @@ INCLUDE_ASM("fe/messagecenter", func_001E4C78__22cOVState_MESSAGECENTERiiiUc);
 #ifdef SKIP_ASM
 void cOVState_MESSAGECENTER::func_001E4C78(int item, int row, int record, unsigned char variant)
 {
+    char text[16];
     tUnknownMessageRecord* entry = &gCareerMessageRecords[record];
     tUnknownMessageCategory* info = &kCareerMessageCategories[entry->Category];
     tUnknownMessageList* list = func_001E39F8();
-    cUIIcon** icons = mFAQIcon;
     if (item == -1) {
         if (info->Folder != 0) {
-            const cTextureElement* texture;
             if (record == info->FirstItem) {
-                if (func_001E3A30(entry->Category)) {
-                    texture = mMinusFolderTexture;
+                if (func_001E3A30(entry->Category) == 0) {
+                    mFAQIcon[row]->setElement(mFolderTexture);
                 } else {
-                    texture = mFolderTexture;
+                    mFAQIcon[row]->setElement(mMinusFolderTexture);
                 }
             } else {
-                texture = mQuestmarkTexture;
+                mFAQIcon[row]->setElement(mQuestmarkTexture);
             }
-            icons[row]->setElement(texture);
         }
         func_001E4840(mUnreadMail[row]);
-        func_001E4878(icons[row]);
-    } else if (list->ReadFlags & (1 << item)) {
-        func_001E4840(mUnreadMail[row]);
-        func_001E4840(mFAQIcon[row]);
+        func_001E4878(mFAQIcon[row]);
     } else {
-        func_001E4878(mUnreadMail[row]);
-        func_001E4840(mFAQIcon[row]);
+        int mask = 1 << item;
+        if (list->ReadFlags & mask) {
+            func_001E4840(mUnreadMail[row]);
+            func_001E4840(mFAQIcon[row]);
+        } else {
+            func_001E4878(mUnreadMail[row]);
+            func_001E4840(mFAQIcon[row]);
+        }
     }
-    if (mNumber[row]) {
-        char text[16];
+    if (mNumber[row] != 0) {
         if (info->Folder != 0) {
             if (record == info->FirstItem) {
-                if (!func_001E3A30(entry->Category)) {
+                if (func_001E3A30(entry->Category) == 0) {
                     sprintf(text, "+");
                 } else {
                     sprintf(text, "-");
@@ -1134,14 +1134,14 @@ void cOVState_MESSAGECENTER::func_001E4C78(int item, int row, int record, unsign
         mNumber[row]->setAsciiString(text);
         mNumber[row]->setVisible(true);
     }
-    if (mFrom[row]) {
+    if (mFrom[row] != 0) {
         mFrom[row]->setUnicodeStringByID(func_001E2EA0(entry->Sender));
         mFrom[row]->setVisible(true);
         mFrom[row]->setMiscData(record);
     }
     if (entry->Flag == 1) {
         func_001E4F70(row, record, variant);
-    } else if (mSubject[row]) {
+    } else if (mSubject[row] != 0) {
         mSubject[row]->setUnicodeStringByID(entry->SubjectKey);
         mSubject[row]->setVisible(true);
     }
