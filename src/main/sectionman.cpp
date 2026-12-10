@@ -141,10 +141,16 @@ void cSectionMan::init()
 
 INCLUDE_ASM("main/sectionman", load__11cSectionMan13eBELocationID15eSectionManMode);
 #ifdef SKIP_ASM
+// An inline equality test with one side by reference: it gives retail's xori compare, where a plain != loads
+// the constant and branches with beq/bne.
+static inline bool func_unknownIsSame(int value, const int& other)
+{
+    return value == other;
+}
+
 // Unloads every section the location does not use (the transport section 43 and the skies 44-48 stay),
 // then queues the location's sections, its sky (49, the first section past the loop, means none) and its
 // transport section, and loads the mode. The PS2 section IDs end before the PSP's, so they are numbers here.
-// 98.17%: only the sky test differs (see docs/problematic_functions.md).
 void cSectionMan::load(eBELocationID location, eSectionManMode mode)
 {
     eSectionManMode newMode = mode == kSMMode_Default ? mLocationModeMap[location].Mode : mode;
@@ -175,7 +181,7 @@ void cSectionMan::load(eBELocationID location, eSectionManMode mode)
     for (int i = 0; i < mLocationMap[location].iNumSection; i++) {
         loadSection(static_cast<eBESectionID>(mLocationMap[location].iBESectionID[i]));
     }
-    if (sky != 49) {
+    if (!func_unknownIsSame(sky, 49)) {
         m_bTriggerSkySwap = false;
         loadSection(static_cast<eBESectionID>(sky));
     }
@@ -219,7 +225,7 @@ void cSectionMan::activate(eBELocationID location, eSectionManMode mode)
         activateSection(static_cast<eBESectionID>(mLocationMap[location].iBESectionID[i]));
     }
     setSky(location);
-    if (sky != 49) {
+    if (!func_unknownIsSame(sky, 49)) {
         activateSection(static_cast<eBESectionID>(sky));
     }
     if (mLocationMap[location].iBETransportSectionID >= 0) {
@@ -418,11 +424,10 @@ void cSectionMan::activateMode(eSectionManMode mode)
 INCLUDE_ASM("main/sectionman", eventbegin__11cSectionMan15eSectionManMode);
 #ifdef SKIP_ASM
 // Sets up the back end's game mode and event for the section mode and starts the game.
-// 96.11%: only the game mode test in the first condition. See docs/problematic_functions.md.
 void cSectionMan::eventbegin(eSectionManMode mode)
 {
     cBENewRaceInterface* race = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
-    bool skip = race->getGamePath() != 0 || race->getGameMode() != kGAMEMODE_FREERIDE || isBackCountry()
+    bool skip = race->getGamePath() != 0 || !func_unknownIsSame(race->getGameMode(), kGAMEMODE_FREERIDE) || isBackCountry()
         || mode == kSMMode_Freeride;
     if (skip) {
         return;
