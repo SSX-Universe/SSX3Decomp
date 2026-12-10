@@ -68,7 +68,7 @@ typedef struct DirtyElfHi16T {
     unsigned int insn;
 } DirtyElfHi16T;
 
-// 90.5%: register allocation differs, see docs/problematic_functions.md
+// 99.01%: register allocation differs, see docs/problematic_functions.md
 void _DirtyElfRelocateSection(DirtyElfT* elf, const char* name, const char* relName, const DirtyElfImportsT* imports)
 {
     char symbolName[256];
@@ -93,8 +93,8 @@ void _DirtyElfRelocateSection(DirtyElfT* elf, const char* name, const char* relN
         return;
     }
     numHi16 = 0;
-    rel = (DirtyElfRelT*)(elf->image + relSection->offset);
     numRels = relSection->size / sizeof(DirtyElfRelT);
+    rel = (DirtyElfRelT*)(elf->image + relSection->offset);
     data = (unsigned int*)(elf->image + section->offset);
     for (i = 0; i < numRels; i++, rel++) {
         index = rel->offset / 4;
@@ -106,10 +106,12 @@ void _DirtyElfRelocateSection(DirtyElfT* elf, const char* name, const char* relN
         }
         switch (type) {
         case 2: // R_MIPS_32
-            data[index] = insn + address;
+            insn += address;
+            data[index] = insn;
             break;
         case 4: // R_MIPS_26
-            data[index] = insn + ((unsigned int)address >> 2);
+            insn += (unsigned int)address >> 2;
+            data[index] = insn;
             break;
         case 5: // R_MIPS_HI16
             if (numHi16 < 31) {
@@ -121,7 +123,7 @@ void _DirtyElfRelocateSection(DirtyElfT* elf, const char* name, const char* relN
         case 6: // R_MIPS_LO16
             address += ((unsigned short)hi16[0].insn << 16) + (short)insn;
             data[index] = (insn & 0xFFFF0000) | (address & 0xFFFF);
-            carry = (address >> 15) & 1;
+            carry = (address & 0x8000) != 0;
             for (j = 0; j < numHi16; j++) {
                 data[hi16[j].index] = (hi16[j].insn & 0xFFFF0000) | (((unsigned int)address >> 16) + carry);
             }
