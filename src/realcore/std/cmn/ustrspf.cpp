@@ -89,36 +89,37 @@ INCLUDE_RODATA("realcore/std/cmn/ustrspf", D_00495BD8);
 
 INCLUDE_ASM("realcore/std/cmn/ustrspf", USTR_vsprintf);
 #ifdef SKIP_ASM
-// 93.09%, see docs/problematic_functions.md.
 // The wide-character vsprintf: copies the format to dest, formatting each % conversion with output_number.
-// Returns the number of characters written.
-int USTR_vsprintf(unsigned short* dest, const unsigned short* format, va_list args)
+// It counts the characters it writes but returns nothing (the PSP copy has no return value either).
+void USTR_vsprintf(unsigned short* dest, const unsigned short* format, va_list args)
 {
     unsigned short lower[24];
     unsigned short upper[24];
-    int count = 0;
-    int c;
+    unsigned short c;
+    int count;
+    int flags;
+    int width;
+    int precision;
+    int more;
 
+    count = 0;
     USTR_copycstr(lower, "0123456789abcdef");
     USTR_copycstr(upper, "0123456789ABCDEF");
     c = *format++;
-    while (c != 0) {
-        int flags;
-        int width;
-        int precision;
-        int more;
-
-        if (c != '%') {
-            *dest++ = c;
+    for (;;) {
+        while (c != 0 && c != '%') {
             count++;
+            *dest++ = c;
             c = *format++;
-            continue;
         }
+        if (c == 0) {
+            break;
+        }
+        more = 1;
         c = *format++;
         flags = 0;
         width = 0;
         precision = 6;
-        more = 1;
         while (more) {
             switch (c) {
             case '-':
@@ -161,7 +162,7 @@ int USTR_vsprintf(unsigned short* dest, const unsigned short* format, va_list ar
         case '8':
         case '9':
             width = 0;
-            while (c >= '0' && c <= '9') {
+            while ((unsigned int)(c - '0') < 10) {
                 width = width * 10 + (c - '0');
                 c = *format++;
             }
@@ -184,7 +185,7 @@ int USTR_vsprintf(unsigned short* dest, const unsigned short* format, va_list ar
             case '8':
             case '9':
                 precision = 0;
-                while (c >= '0' && c <= '9') {
+                while ((unsigned int)(c - '0') < 10) {
                     precision = precision * 10 + (c - '0');
                     c = *format++;
                 }
@@ -193,15 +194,15 @@ int USTR_vsprintf(unsigned short* dest, const unsigned short* format, va_list ar
         }
         switch (c) {
         case 'c':
-            *dest++ = (unsigned short)va_arg(args, int);
             count++;
+            *dest++ = va_arg(args, int);
             break;
         case 'C':
+            count++;
             {
-                signed char ch = va_arg(args, int);
+                char ch = va_arg(args, int);
                 *dest++ = ch;
             }
-            count++;
             break;
         case 'd':
         case 'i':
@@ -213,14 +214,13 @@ int USTR_vsprintf(unsigned short* dest, const unsigned short* format, va_list ar
             break;
         case 'u':
             flags |= 0x20;
-            count += output_number(&dest, (double)va_arg(args, int), 10, flags, width, precision,
-                                   lower);
+            count += output_number(&dest, (double)va_arg(args, int), 10, flags, width, precision, lower);
             break;
         case 'x':
         case 'X':
             flags |= 0x20;
             count += output_number(&dest, (double)va_arg(args, int), 16, flags, width, precision,
-                                   (c != 'x') ? upper : lower);
+                                   c == 'x' ? lower : upper);
             break;
         case 'e':
         case 'E':
@@ -240,14 +240,15 @@ int USTR_vsprintf(unsigned short* dest, const unsigned short* format, va_list ar
         case 'P':
             flags |= 0x28;
             count += output_number(&dest, (double)va_arg(args, int), 16, flags, 8, precision,
-                                   (c != 'p') ? upper : lower);
+                                   c == 'p' ? lower : upper);
             break;
         case 's': {
             const unsigned short* s = va_arg(args, const unsigned short*);
             if (s != 0) {
-                while (*s != 0) {
-                    *dest++ = *s++;
+                unsigned short ch;
+                while ((ch = *s++) != 0) {
                     count++;
+                    *dest++ = ch;
                 }
             } else {
                 *dest++ = '(';
@@ -261,11 +262,12 @@ int USTR_vsprintf(unsigned short* dest, const unsigned short* format, va_list ar
             break;
         }
         case 'S': {
-            const signed char* s = va_arg(args, const signed char*);
+            const char* s = va_arg(args, const char*);
             if (s != 0) {
-                while (*s != 0) {
-                    *dest++ = *s++;
+                char ch;
+                while ((ch = *s++) != 0) {
                     count++;
+                    *dest++ = ch;
                 }
             } else {
                 *dest++ = '(';
@@ -279,14 +281,13 @@ int USTR_vsprintf(unsigned short* dest, const unsigned short* format, va_list ar
             break;
         }
         default:
-            *dest++ = c;
             count++;
+            *dest++ = c;
             break;
         }
         c = *format++;
     }
     *dest++ = 0;
-    return count;
 }
 #endif
 

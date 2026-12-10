@@ -26,7 +26,7 @@ void USTR_ncopy(unsigned short* dest, const unsigned short* src, int count);
 void USTR_strcpyA(unsigned short* dest, const char* src);
 // Copies a wide string into a byte string.
 void USTR_strcpyW(char* dest, const unsigned short* src);
-int USTR_vsprintf(unsigned short* dest, const unsigned short* format, va_list args);
+void USTR_vsprintf(unsigned short* dest, const unsigned short* format, va_list args);
 int USTR_sprintf(unsigned short* dest, const unsigned short* format, ...);
 // USTR_vsprintf's number writers (unnamed): each writes backwards from end and returns the first
 // character. Unsigned, signed (magnitude only) and floating point.
