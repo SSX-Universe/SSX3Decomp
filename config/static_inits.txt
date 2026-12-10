@@ -30,7 +30,7 @@ _Unknown/func_003AD290 func_003AD290 - -
 _Unknown/func_0015B028 func_0015B028 - -
 _Unknown/func_00315A20 func_00315A20 - -
 _Unknown/func_003A3F48 func_003A3F48 - -
-_Unknown/func_0035FE10 func_0035FE10 - -
+_Unknown/func_0035FE10 func_0035FE10__Fii - -
 _Unknown/func_0013FB20 func_0013FB20 - -
 _Unknown/func_00283E60 func_00283E60 - -
 _Unknown/func_00393048 func_00393048__Fii - -

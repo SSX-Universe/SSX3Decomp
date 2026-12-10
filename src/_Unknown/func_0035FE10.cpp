@@ -15,7 +15,7 @@ static tARGB D_004FFB10 = cfm_sav::Render_Sky_kSkyColor;
 cBucketMan TheBucketMan;
 #endif
 
-INCLUDE_ASM("_Unknown/func_0035FE10", func_0035FE10);
+INCLUDE_ASM("_Unknown/func_0035FE10", func_0035FE10__Fii);
 #ifdef SKIP_ASM
 // The static initialiser, which GCC builds from the colours and the globals above. Its symbol gets this name
 // through config/static_inits.txt (scripts/rename_static_init.py); its stub func_00361E10 is another _Unknown file.
