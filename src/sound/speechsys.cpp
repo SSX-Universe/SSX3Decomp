@@ -151,16 +151,12 @@ void cSpeechInstance::func_002AFD10(int value)
 
 INCLUDE_ASM("sound/speechsys", func_002AFD40__15cSpeechInstanceiPcii);
 #ifdef SKIP_ASM
-// 98.33%: two argument set-up orders differ (docs/problematic_functions.md).
 int cSpeechInstance::func_002AFD40(int unknown1, char* path, int index, int unknown2)
 {
-    void* archive = FILE_loadz(path, 0);
-    int slot;
-    if (unknown1)
-        slot = 0;
-    else
-        slot = 1;
-    mSlotData[mNumSlots][slot] = archive;
+    int slot = 0;
+    if (!unknown1)
+        slot++;
+    mSlotData[mNumSlots][slot] = FILE_loadz(path, 0);
     if (mSlotData[mNumSlots][slot]) {
         char directory[0x60];
         directory[0] = 0;
@@ -170,10 +166,10 @@ int cSpeechInstance::func_002AFD40(int unknown1, char* path, int index, int unkn
             int length = strlen(path);
             for (int i = 0; i < length; i++) {
                 if (path[i] == '|') {
-                    i++;
-                    strncpy(directory, path, i);
-                    file = path + i;
-                    directory[i] = 0;
+                    int n = i + 1;
+                    file = path + n;
+                    strncpy(directory, path, n);
+                    directory[n] = 0;
                     break;
                 }
             }
@@ -197,16 +193,11 @@ int cSpeechInstance::func_002AFD40(int unknown1, char* path, int index, int unkn
             char* data = static_cast<char*>(mSlotData[mNumSlots][slot]) + offset;
             if (data != mSlots[mNumSlots].mData) {
                 sprintf(bank, "%s%s", directory, name);
-                int length = strlen(bank) - 4;
-                bank[length] = 0;
-                int end;
-                end = length;
-                if (end >= 0) {
-                    do {
-                        if (bank[--end] == '\\')
-                            break;
-                    } while (end >= 0);
-                }
+                int length = strlen(bank);
+                bank[length - 4] = 0;
+                int end = length - 4;
+                while (bank[end] != '\\' && end >= 0)
+                    end--;
                 func_002B0348(bank, reinterpret_cast<int>(bank + end + 1), data);
             }
         }
