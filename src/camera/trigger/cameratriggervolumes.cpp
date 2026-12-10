@@ -120,7 +120,7 @@ tBoundBox cCTVolumeBox::boundBox() return box
 
 INCLUDE_ASM("camera/trigger/cameratriggervolumes", containsPoint__12cCTVolumeBoxRC8t4Vector);
 #ifdef SKIP_ASM
-// 98.76% (same behaviour): see docs/problematic_functions.md.
+// 99.5% (same behaviour): see docs/problematic_functions.md.
 // Takes the point into the box's frame (undoing the pitch, heading and position) and tests it against the six
 // faces at +-Scale.
 bool cCTVolumeBox::containsPoint(const t4Vector& point)
