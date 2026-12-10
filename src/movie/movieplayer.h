@@ -278,6 +278,9 @@ float func_003B05C0(RCMP::DECODER* decoder);
 // MPEG chunk.
 extern "C" {
 int func_003B11F0(int tag);
+// The MPEG header reader (unnamed): points the bit buffer at data, and reads the headers up to the first picture.
+void func_003B1228(int data);
+int func_003B13D8(void);
 }
 
 #endif /* MOVIE_MOVIEPLAYER_H */
