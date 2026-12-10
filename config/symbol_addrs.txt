@@ -11449,6 +11449,7 @@ LayerOffset__18cVisualEffectsTest = 0x00396B10; //type:func
 Enable__18cVisualEffectsTest = 0x00396B20; //type:func
 LayerId__18cVisualEffectsTest = 0x00396B30; //type:func
 func_00396B40__15cPS2GraphicsManf = 0x00396B40; //type:func
+func_00396C30__15cPS2GraphicsManP18tUnknownMatrixListP8t4MatrixPPUl = 0x00396C30; //type:func
 Enable__11cScreenTint = 0x00396D60; //type:func
 OverrideWP__11cScreenTint = 0x00396D70; //type:func
 DisplayValues__11cScreenTint = 0x00396D80; //type:func
