@@ -226,7 +226,6 @@ extern unsigned long D_00505A80[];
 
 INCLUDE_ASM("render/bxps2ds", func_003627A8__16tUnknownGSPacketRPUli);
 #ifdef SKIP_ASM
-// 95.22%: registers only (see docs/problematic_functions.md).
 void tUnknownGSPacket::func_003627A8(unsigned long*& chain, int type)
 {
     if (Unknown0 == 0) {
@@ -235,11 +234,11 @@ void tUnknownGSPacket::func_003627A8(unsigned long*& chain, int type)
     switch (type) {
     case 0:
         Unknown4 = D_00505A80;
-        D_00505A80[0] = (Unknown0 + 2) | 0x60000000; // DMA ret
+        Unknown4[0] = (Unknown0 + 2) | 0x60000000; // DMA ret
         Unknown4[1] = 0;
         Unknown4[2] = 0;
-        Unknown4[3] = static_cast<unsigned long>((Unknown0 + 1) | 0x50000000) << 32; // VIF DIRECT
-        Unknown4[4] = Unknown0 | 0x8000 | static_cast<unsigned long>(0x8000) << 45; // GIF tag
+        Unknown4[3] = static_cast<unsigned long>(static_cast<unsigned int>((Unknown0 + 1) | 0x50000000)) << 32; // VIF DIRECT
+        Unknown4[4] = static_cast<unsigned long>(Unknown0 | 0x8000) | static_cast<unsigned long>(1) << 60; // GIF tag
         Unknown4[5] = 0xE;
         Unknown4 += 6;
         chain[0] = static_cast<unsigned long>(reinterpret_cast<unsigned int>(D_00505A80)) << 32 | 0x50000000; // DMA call
@@ -252,8 +251,8 @@ void tUnknownGSPacket::func_003627A8(unsigned long*& chain, int type)
         Unknown4[0] = (Unknown0 + 2) | 0x10000000; // DMA cnt
         Unknown4[1] = 0;
         Unknown4[2] = 0;
-        Unknown4[3] = static_cast<unsigned long>((Unknown0 + 1) | 0x50000000) << 32; // VIF DIRECT
-        Unknown4[4] = Unknown0 | 0x8000 | static_cast<unsigned long>(0x8000) << 45;
+        Unknown4[3] = static_cast<unsigned long>(static_cast<unsigned int>((Unknown0 + 1) | 0x50000000)) << 32; // VIF DIRECT
+        Unknown4[4] = static_cast<unsigned long>(Unknown0 | 0x8000) | static_cast<unsigned long>(1) << 60; // GIF tag
         Unknown4[5] = 0xE;
         Unknown4 += 6;
         break;
@@ -263,8 +262,8 @@ void tUnknownGSPacket::func_003627A8(unsigned long*& chain, int type)
         Unknown4[0] = (Unknown0 + 2) | 0x10000000; // DMA cnt
         Unknown4[1] = 0;
         Unknown4[2] = 0;
-        Unknown4[3] = static_cast<unsigned long>(((Unknown0 + 1) << 16) | 0x6C0003F2) << 32; // VIF UNPACK
-        Unknown4[4] = Unknown0 | 0x8000 | static_cast<unsigned long>(0x8000) << 45;
+        Unknown4[3] = static_cast<unsigned long>(static_cast<unsigned int>(((Unknown0 + 1) << 16) | 0x6C0003F2)) << 32; // VIF UNPACK
+        Unknown4[4] = static_cast<unsigned long>(Unknown0 | 0x8000) | static_cast<unsigned long>(1) << 60; // GIF tag
         Unknown4[5] = 0xE;
         Unknown4 += 6;
         break;
@@ -354,16 +353,47 @@ void cPS2DeferManager::func_00362CC8()
 INCLUDE_ASM("render/bxps2ds", func_00362DE8__16cPS2DeferManager);
 #ifdef SKIP_ASM
 // The byte hash of a key that the defer manager's tables use.
-static inline unsigned char deferHash(int key)
+static inline int deferHashPart(int key, int shift)
 {
-    return ((key << 5) + key) ^ ((((key >> 8) << 5) + key) >> 8) ^ ((((key >> 16) << 5) + key) >> 16) ^
-           ((((key >> 24) << 5) + key) >> 24);
+    return (((key >> shift) << 5) + key) >> shift;
 }
 
-static inline unsigned char deferTexHash(const cDrawStateList* list, cTexKey key)
+static inline int deferHash(int key)
+{
+    return (deferHashPart(key, 0) ^ deferHashPart(key, 8) ^ deferHashPart(key, 16) ^ deferHashPart(key, 24)) & 0xFF;
+}
+
+static inline int deferTexHash(const cDrawStateList* list, cTexKey key)
 {
     int texHash = static_cast<short>(key.Value) | (((static_cast<int>(key.Value) >> 16) + 2) << 16);
     return deferHash(reinterpret_cast<int>(list) ^ texHash);
+}
+
+// The two texture ids packed as the key (no source name).
+union tUnknownTexKeyPair {
+    unsigned int Value;
+    struct {
+        short U;
+        short V;
+    } Ids;
+    void set(short u, short v)
+    {
+        Ids.U = u;
+        Ids.V = v;
+    }
+};
+
+// Takes the next entry of the pool and clears it (no source name).
+static inline tUnknownDeferEntry* newEntry(cPS2DeferManager* self, const cDrawStateList* list, cTexKey key, int unknown)
+{
+    tUnknownDeferEntry* created = &self->Unknown57498[self->Unknown57494++];
+    created->DrawStateList = list;
+    created->TexKey = key;
+    created->Unknown08 = unknown;
+    created->Unknown0C = 0;
+    created->Unknown14 = 0;
+    created->SortNext = 0;
+    return created;
 }
 
 // Adds one queued packet: finds or makes its draw state list and entry, sorts a new entry in, and chains the
@@ -373,30 +403,28 @@ static inline void addPacket(cPS2DeferManager* self, const tUnknownDeferPacket* 
     const sDrawState* state = &packet->DrawState;
     const cDrawStateList* list = self->func_00394ED0(
         state, deferHash(state->Unknown0[0] ^ state->Unknown0[1] ^ state->Unknown8 ^ state->UnknownC));
-    short ids[2];
-    ids[1] = state->m_textureState.m_texid[1];
-    ids[0] = state->m_textureState.m_texid[0];
-    cTexKey key = *reinterpret_cast<cTexKey*>(ids);
-    tUnknownDeferEntry* entry = 0;
-    if (packet->Flag == 0) {
+    tUnknownTexKeyPair pair;
+    pair.set(state->m_textureState.m_texid[0], state->m_textureState.m_texid[1]);
+    cTexKey key;
+    key.Value = pair.Value;
+    tUnknownDeferEntry* entry;
+    if (packet->Flag != 0) {
+        entry = 0;
+    } else {
         entry = self->Find(list, key, deferTexHash(list, key), packet->Unknown1C);
     }
     if (entry == 0) {
-        entry = &self->Unknown57498[self->Unknown57494++];
-        entry->Unknown08 = packet->Unknown1C;
-        entry->DrawStateList = list;
-        entry->TexKey = key;
-        entry->Unknown0C = 0;
-        entry->Unknown14 = 0;
-        entry->SortNext = 0;
+        tUnknownDeferEntry* created = newEntry(self, list, key, packet->Unknown1C);
+        entry = created;
         if (packet->Flag != 0 && self->Unknown67CA0 != 0) {
             entry->Unknown14 = 1;
         } else {
             int sortKey = func_00364240(list, key);
-            entry->Next = self->Buckets[deferTexHash(list, key)];
-            self->Buckets[deferTexHash(list, key)] = entry;
+            int hash = deferTexHash(list, key);
+            created->Next = self->Buckets[hash];
+            self->Buckets[hash] = created;
             self->SortSlots[self->NumSortSlots].Unknown0 = sortKey;
-            self->SortSlots[self->NumSortSlots++].Head = entry;
+            self->SortSlots[self->NumSortSlots++].Head = created;
         }
     }
     reinterpret_cast<tUnknownDMAChainer*>(entry)->func_00362978(reinterpret_cast<unsigned int>(packet->Start),
@@ -414,39 +442,27 @@ static inline void addPacket(cPS2DeferManager* self, const tUnknownDeferPacket* 
 void cPS2DeferManager::func_00362DE8()
 {
     Unknown67CA0 = 0;
-    SyncDCache(Packets, reinterpret_cast<char*>(Packets) + mNumSubmitDMA * sizeof(tUnknownDeferPacket) - 1);
+    SyncDCache(Packets, reinterpret_cast<char*>(&Packets[mNumSubmitDMA]) - 1);
     tUnknownScratchpadRing* ring = D_004A4474;
-    unsigned int perBuffer = static_cast<unsigned int>(ring->DefaultSize << 4) >> 7;
-    int bytes = perBuffer << 7;
-    int chunks = mNumSubmitDMA / static_cast<int>(perBuffer);
+    int bytes = ring->DefaultSize << 4;
+    int chunk = bytes / sizeof(tUnknownDeferPacket);
+    int chunks = mNumSubmitDMA / chunk;
+    int chunkBytes = chunk * sizeof(tUnknownDeferPacket);
     tUnknownDeferPacket* buffer = reinterpret_cast<tUnknownDeferPacket*>(
-        ring->func_0038F4F8(reinterpret_cast<char*>(Packets), bytes, 4));
-    int i = 0;
-    int total = chunks;
-    if (chunks > 0) {
-        do {
-            i++;
-            tUnknownDeferPacket* next = reinterpret_cast<tUnknownDeferPacket*>(
-                ring->func_0038F4F8(reinterpret_cast<char*>(&Packets[i * perBuffer]), bytes, 4));
-            if (perBuffer != 0) {
-                tUnknownDeferPacket* packet = buffer;
-                for (unsigned int count = perBuffer; count != 0; count--) {
-                    addPacket(this, packet);
-                    packet++;
-                }
-            }
-            ring->func_0038F6A8();
-            buffer = next;
-            func_0038F7B0();
-        } while (i < total);
+        ring->func_0038F4F8(reinterpret_cast<char*>(Packets), chunkBytes, 4));
+    for (int i = 0; i < chunks; i++) {
+        tUnknownDeferPacket* next = reinterpret_cast<tUnknownDeferPacket*>(
+            ring->func_0038F4F8(reinterpret_cast<char*>(&Packets[(i + 1) * chunk]), chunkBytes, 4));
+        for (int j = 0; j < chunk; j++) {
+            addPacket(this, &buffer[j]);
+        }
+        buffer = next;
+        ring->func_0038F6A8();
+        func_0038F7B0();
     }
     func_0038F7B0();
-    if (mNumSubmitDMA - chunks * static_cast<int>(perBuffer) > 0) {
-        tUnknownDeferPacket* packet = buffer;
-        for (int count = 0; count < mNumSubmitDMA - chunks * static_cast<int>(perBuffer); count++) {
-            addPacket(this, packet);
-            packet++;
-        }
+    for (int j = 0; j < mNumSubmitDMA - chunk * chunks; j++) {
+        addPacket(this, &buffer[j]);
     }
     ring->func_0038F6A8();
 }
@@ -623,7 +639,18 @@ static inline int blendRank(const sDrawState* state)
     return static_cast<unsigned int>(state->Unknown0[0] & 0x3C0) >> 6;
 }
 
-// 95.04%, see docs/problematic_functions.md. Unnamed: sets up the draw state of a list for the entries that follow in the chain. A short block opens it, then
+// A word masked, with the mask given first (retail loads the word before it forms the other operands).
+static inline unsigned int maskBits(unsigned int mask, unsigned int word)
+{
+    return word & mask;
+}
+
+static inline sDrawState* currentState(cPS2DeferManager* self)
+{
+    return &self->Unknown69CA8;
+}
+
+// Unnamed: sets up the draw state of a list for the entries that follow in the chain. A short block opens it, then
 // the blend mode's setup is called when the mode, its parameter (unknown) or its address changes, and the
 // registers that differ from the last state (scissor, depth mask, tests, clamp, alpha) are written as a packet.
 void cPS2DeferManager::func_00363C20(const cDrawStateList* drawStateList, int unknown, unsigned long** chain)
@@ -635,8 +662,8 @@ void cPS2DeferManager::func_00363C20(const cDrawStateList* drawStateList, int un
     (*chain)[3] = 0x1000000000000000UL;
     *chain += 4;
     if (blendRank(asState(drawStateList)) != 0) {
-        unsigned int address = asState(drawStateList)->UnknownC & 0x3FFFFFFF;
-        if (blendRank(&Unknown69CA8) != blendRank(asState(drawStateList))) {
+        unsigned int address = maskBits(0x3FFFFFFF, asState(drawStateList)->UnknownC);
+        if (blendRank(currentState(this)) != blendRank(asState(drawStateList))) {
             Unknown69CC0 = unknown;
             Unknown69CBC = address;
             func_00364CD0(blendRank(asState(drawStateList)), 0, address, chain);
@@ -662,44 +689,32 @@ void cPS2DeferManager::func_00363C20(const cDrawStateList* drawStateList, int un
                                  Unknown6AED4[port].Height);
         }
     }
-    {
-        sDrawState* cur = &Unknown69CA8;
-    unsigned int depthMask = asState(drawStateList)->Unknown0[1] & 0x400000;
-    if ((cur->Unknown0[1] & 0x400000) != depthMask) {
+    if (((currentState(this)->Unknown0[1] & 0x400000) >> 22) != ((asState(drawStateList)->Unknown0[1] & 0x400000) >> 22)) {
         cPS2GraphicsMan* gfx = static_cast<cPS2GraphicsMan*>(D_004A5B80);
-        packet.func_00362660(gfx->Unknown5A80, gfx->Unknown5A40, depthMask >> 22, 0);
+        packet.func_00362660(gfx->Unknown5A80, gfx->Unknown5A40, (asState(drawStateList)->Unknown0[1] & 0x400000) >> 22, 0);
         packet.func_00362660(gfx->Unknown5A80, gfx->Unknown5A40, (asState(drawStateList)->Unknown0[1] & 0x400000) >> 22, 1);
     }
-    if ((cur->Unknown0[1] & 0x1800000) != (asState(drawStateList)->Unknown0[1] & 0x1800000) ||
-        (cur->Unknown0[1] & 0x300000) != (asState(drawStateList)->Unknown0[1] & 0x300000) ||
-        (cur->Unknown0[1] & 0xFF000) != (asState(drawStateList)->Unknown0[1] & 0xFF000)) {
+    if ((currentState(this)->Unknown0[1] & 0x1800000) != (asState(drawStateList)->Unknown0[1] & 0x1800000) ||
+        (currentState(this)->Unknown0[1] & 0x300000) != (asState(drawStateList)->Unknown0[1] & 0x300000) ||
+        (currentState(this)->Unknown0[1] & 0xFF000) != (asState(drawStateList)->Unknown0[1] & 0xFF000)) {
         packet.func_003626D8((asState(drawStateList)->Unknown0[1] & 0x1800000) >> 23, (asState(drawStateList)->Unknown0[1] & 0x300000) >> 20,
                              (asState(drawStateList)->Unknown0[1] & 0xFF000) >> 12, 0);
         packet.func_003626D8((asState(drawStateList)->Unknown0[1] & 0x1800000) >> 23, (asState(drawStateList)->Unknown0[1] & 0x300000) >> 20,
                              (asState(drawStateList)->Unknown0[1] & 0xFF000) >> 12, 1);
     }
+    if ((currentState(this)->Unknown0[0] & 0xC) != (asState(drawStateList)->Unknown0[0] & 0xC)) {
+        packet.func_003625C0((asState(drawStateList)->Unknown0[0] & 0xC) >> 2, 0);
     }
-    {
-        sDrawState* cur = &Unknown69CA8;
-    int clamp = asState(drawStateList)->Unknown0[0] & 0xC;
-    if ((cur->Unknown0[0] & 0xC) != clamp) {
-        packet.func_003625C0(clamp >> 2, 0);
-    }
-    if ((cur->Unknown0[1] & 0x7C) != (asState(drawStateList)->Unknown0[1] & 0x7C) ||
-        (static_cast<unsigned int>(cur->Unknown0[0]) >> 12 & 0xFF) != (static_cast<unsigned int>(asState(drawStateList)->Unknown0[0]) >> 12 & 0xFF)) {
+    if (((currentState(this)->Unknown0[1] & 0x7C) >> 2) != ((asState(drawStateList)->Unknown0[1] & 0x7C) >> 2) ||
+        (static_cast<unsigned int>(currentState(this)->Unknown0[0]) >> 12 & 0xFF) != (static_cast<unsigned int>(asState(drawStateList)->Unknown0[0]) >> 12 & 0xFF)) {
         packet.func_00362478((asState(drawStateList)->Unknown0[1] & 0x7C) >> 2, static_cast<unsigned int>(asState(drawStateList)->Unknown0[0]) >> 12 & 0xFF, 0);
     }
+    if ((currentState(this)->Unknown0[0] & 0x30) != (asState(drawStateList)->Unknown0[0] & 0x30)) {
+        packet.func_003625C0((asState(drawStateList)->Unknown0[0] & 0x30) >> 4, 1);
     }
-    {
-        sDrawState* cur = &Unknown69CA8;
-    int clamp2 = asState(drawStateList)->Unknown0[0] & 0x30;
-    if ((cur->Unknown0[0] & 0x30) != clamp2) {
-        packet.func_003625C0(clamp2 >> 4, 1);
-    }
-    if ((cur->Unknown0[1] & 0xF80) != (asState(drawStateList)->Unknown0[1] & 0xF80) ||
-        (static_cast<unsigned int>(cur->Unknown0[0]) >> 20 & 0xFF) != (static_cast<unsigned int>(asState(drawStateList)->Unknown0[0]) >> 20 & 0xFF)) {
+    if (((currentState(this)->Unknown0[1] & 0xF80) >> 7) != ((asState(drawStateList)->Unknown0[1] & 0xF80) >> 7) ||
+        (static_cast<unsigned int>(currentState(this)->Unknown0[0]) >> 20 & 0xFF) != (static_cast<unsigned int>(asState(drawStateList)->Unknown0[0]) >> 20 & 0xFF)) {
         packet.func_00362478((asState(drawStateList)->Unknown0[1] & 0xF80) >> 7, static_cast<unsigned int>(asState(drawStateList)->Unknown0[0]) >> 20 & 0xFF, 1);
-    }
     }
     Unknown69CA8 = *asState(drawStateList);
     packet.func_003627A8(*chain, 1);
