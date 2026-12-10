@@ -253,7 +253,8 @@ void cPS2GraphicsMan::func_0036B158(int index, int texBase, char** packet)
     int width = Unknown59B0[index].W;
     int bottom = y + Unknown59B0[index].H;
     int offsetX = (((full - GetScreenWidth()) >> 1) + x) << 4;
-    int offsetY = (((full - GetScreenHeight()) >> 1) + y) << 4;
+    full = (((full - GetScreenHeight()) >> 1) + y) << 4;
+    int offsetY = full;
     int columns = width / 32;
     unsigned long* p = reinterpret_cast<unsigned long*>(*packet);
     int framePage = Unknown5A84;

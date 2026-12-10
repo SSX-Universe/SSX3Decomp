@@ -62,7 +62,7 @@ void func_003C3780(int angle, float* x, float* y, int dx, int dy);
 void SNDI_aztospkrvol__FiPf(int azimuth, float* gain);
 void SNDPLATFORM_setvol__Fi(int key);
 
-// 20.82%: same behaviour, see docs/problematic_functions.md. EA sound library (C; the name is the retail symbol).
+// 21.48%: same behaviour, see docs/problematic_functions.md. EA sound library (C; the name is the retail symbol).
 // Works out the speaker gains of a channel's voices from its direction, then applies the volume.
 void SNDPLATFORM_set3dpos__Fi(int key)
 {
@@ -74,8 +74,9 @@ void SNDPLATFORM_set3dpos__Fi(int key)
 
     if (sndgs.outputchannels == 1) {
         for (i = 0; i < ch->numchan; i++) {
-            D_0050BB98[ch->voices[i]].gain[1] = 0.7071068f;
-            D_0050BB98[ch->voices[i]].gain[0] = 0.7071068f;
+            int voice = ch->voices[i];
+            D_0050BB98[voice].gain[1] = 0.7071068f;
+            D_0050BB98[voice].gain[0] = 0.7071068f;
         }
         if (ch->numchan == 6) {
             D_0050AD00.voice[ch->voices[5]].UnknownC = 0;
