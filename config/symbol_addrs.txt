@@ -8502,6 +8502,7 @@ __15cFogParticleMan = 0x002DBF80; //type:func
 render__15cFogParticleMan = 0x002DBF98; //type:func
 _FogSortFuc__15cFogParticleManPCvT1 = 0x002DC168; //type:func
 addFogInstance__18cPS2FogParticleManPPC23tParticleInstanceRecordi11GMClipCodes = 0x002DC190; //type:func
+platformrender__18cPS2FogParticleMan = 0x002DC7B0; //type:func
 __12cBoardWakeFXi = 0x002DCB88; //type:func
 _$_12cBoardWakeFX = 0x002DCDA0; //type:func
 reset__12cBoardWakeFX = 0x002DCF28; //type:func
