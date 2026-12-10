@@ -14,27 +14,23 @@ void decodeAlpha(unsigned int* dst, int stride, const unsigned char* src, int fo
     unsigned int row;
     unsigned int col;
     if (format == 3) {
-        row = 0;
-        do {
-            row++;
-            col = 0;
-            do {
+        for (row = 0; row < 4; row++) {
+            for (col = 0; col < 2; col++) {
                 unsigned char pair = *src++;
                 unsigned int low = pair & 0xF;
-                col++;
+                unsigned int high = pair & 0xF0;
                 *reinterpret_cast<long*>(dst) = static_cast<int>((low | low << 4) << 24) | (*reinterpret_cast<long*>(dst) & 0xFFFFFF);
                 dst += 2;
-                *reinterpret_cast<long*>(dst) = static_cast<int>(((pair & 0xF0) | pair >> 4) << 24) | (*reinterpret_cast<long*>(dst) & 0xFFFFFF);
+                *reinterpret_cast<long*>(dst) = static_cast<int>((high | high >> 4) << 24) | (*reinterpret_cast<long*>(dst) & 0xFFFFFF);
                 dst += 2;
-            } while (col < 2);
+            }
             dst = reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(dst) + stride - 0x20);
-        } while (row < 4);
+        }
     } else {
-        const unsigned char* in = src;
         unsigned char* out = reinterpret_cast<unsigned char*>(dst) + 3;
+        const unsigned char* in = src;
         unsigned char alpha0 = *in++;
         unsigned char alpha1 = *in++;
-        const unsigned long* indices = reinterpret_cast<const unsigned long*>(in);
         unsigned char alpha2;
         unsigned char alpha3;
         unsigned char alpha4;
@@ -60,16 +56,12 @@ void decodeAlpha(unsigned int* dst, int stride, const unsigned char* src, int fo
             alpha6 = 0;
             alpha7 = 0xFF;
         }
-        half = 0;
-        bits = *indices;
-        do {
-            half++;
-            indices = reinterpret_cast<const unsigned long*>(reinterpret_cast<const char*>(indices) + 3);
-            line = 0;
-            do {
-                line++;
+        for (half = 0; half < 2; half++) {
+            bits = *reinterpret_cast<const unsigned long*>(in);
+            in += 3;
+            for (line = 0; line < 2; line++) {
                 for (pixel = 0; pixel < 4; pixel++) {
-                    unsigned int index = static_cast<unsigned int>(bits) & 7;
+                    unsigned char index = bits & 7;
                     bits >>= 3;
                     switch (index) {
                     case 0:
@@ -100,12 +92,8 @@ void decodeAlpha(unsigned int* dst, int stride, const unsigned char* src, int fo
                     out += 4;
                 }
                 out += stride - 0x10;
-            } while (line < 2);
-            if (half > 1) {
-                break;
             }
-            bits = *indices;
-        } while (true);
+        }
     }
 }
 #endif

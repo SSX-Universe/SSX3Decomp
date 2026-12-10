@@ -1017,7 +1017,6 @@ store; ours uses a1 and hoists the address. Tried: a `count` local (helped: 96.6
 
 - `set__Q24luno10cLunoTableRCQ24luno8cLunoVarT1` (94.18%): one more saved register than retail. Retail reuses the register holding `index` for the `&entry->Value` pointer once `index` is dead and fills the head-match delay slot with the hoisted constant 4. Tried: early returns vs a single exit, a prev/entry for-loop vs while, setIndex/setValue inlines, reference locals for the assigned slot, `prev` declared first.
 ## shape/cmn/unpackf: DXT decoders (partial)
-- decodeAlpha__FPUiiPCUci (83.1%): logic checked against the asm (DXT3 nibble expand into the top byte with 64-bit `long` read-modify-writes, DXT5 8-value or 6-value alpha table, 3-bit indices through the jump table). Retail keeps the six interpolated alphas in t-registers and the stride/row counters in a different set than ours (frame 0x20 against our 0x30, one more saved register), and retail schedules the DXT3 second `ld` after the first `sd` with a single 0xFFFFFF mask register. Tried: `*src++` reads, a copied input pointer, `dst += 2` steps in place of an offset.
 - decodeRGB__FPUiiPCUc (89.13%): logic checked against the asm (565 endpoints widened in 64-bit lanes, `| 0x40204` rounding bits, 4-colour 5:3/3:5 or 3-colour average palette, alpha 0xFF000000, then each entry swapped to 1555 through an `unsigned short` read of its low half, rows unrolled with dst stepped by stride). Retail keeps the second endpoint in $a1 where ours puts it in $s0, which shifts the channel registers in both palette branches; the 1555 conversion schedules the `& 0x1F` before the shift. Tried: endpoint and palette store orders, declaring the endpoints first, six channel extraction orders, inline casts in the 3-colour sum, three forms of the 0x8000 OR (the `(short)` form gives the retail `addiu -0x8000`).
 
 | visualfx/avalanche | `renderLines__20tActiveAvalancheNode` | 99.88% | equivalent | Same instructions, registers and stack offsets up to 0xD0; retail's frame is 0x40 bigger (0x1D0 vs 0x190), so fSinCos's s/c slots sit at 0x110/0x114 instead of 0xD0/0xD4: one unused t4Matrix-sized slot after preRotate's saved offset. Tried: the copy-constructed rotation (PSP form), position declared first, the axis as a named local or a temporary, a named angle local. Unused locals are dropped, so a dummy can't fill it. 2026-12-09 (agent-1): an unused `t4Matrix` local in eamath.h's preRotate, between the saved offset and setRotation, makes renderLines match (the extra slot sits exactly there), but it breaks calcPose and calcLookVectorFromPitchAndHeading in camera/race/racealgorithms and the PSP t4mat::preRotate has no such local, so the slot is specific to renderLines. `*this = *this * old` in preRotate 89.55%; a separate rotation matrix copied into *this 90.89%. |
@@ -1545,10 +1544,10 @@ written (user-reviewed 2026-12-10); the real current-buffer variable is unconfir
 - **Tried:** worldpainterquery.h before the curves (43%), the curves and menu colours before cfm_sav.h (33%),
   file-static curves (no change).
 
-| _UnknownLib/func_003CFC30 | `func_003CFC30` | 77.89% | equivalent | EA path library event item runner. First pass: ours is 276 bytes longer because retail shares the tails of the comparison switches and the done-flag stores more than our build does. |
+| _UnknownLib/func_003CFC30 | `func_003CFC30` | 95.78% | equivalent | EA path library event item runner. Found in round 3: an unknown command sets the done flag (`default:`, also the shared tail the other commands jump to); the comparison switches list `case 0` last; the next-part compares are unsigned; the per-op null-check orders differ (op 1/5/6 node first, op 2/3/4 next first); `part` is `(int)(data << 8) >> 24`; `current` is read after the node search; the mode is unsigned. Left: the data==6 test's flag word (retail ors 0x20000, 0x400000 and 0x4000000 separately, ours folds them into 0x442 and reads the node with lhu instead of lh), and register choice in the loop head, the track copy and the setter cases 6/11/16 (retail's 7/8 share case 12's tail). |
 | _Unknown/func_0038F820 | `func_0038F820__10cPS2TexManPUcT1` | 94.88% | equivalent | The 4-bit block swizzle (first C++ for it). Same code; only registers differ: retail keeps dst in s0 and the outer counter in t9, ours the other way round, and one srl lands in v1 instead of v0. The `& 0xF0` on the high nibble is what gives retail's `and -16`. Tried: int/unsigned loop counters, n declared before or after the loop variables, k declared at the top, `*dst++`, a dst copy, `dst[n] =` then `n++`, separate locals for the second index/shift (68%), the high nibble inline in the store, the or operands swapped, a mask local, `index / 2`. |
 
-## render/ps2graphicsman: cPS2GraphicsMan::RenderModel (81.80%)
+## render/ps2graphicsman: cPS2GraphicsMan::RenderModel (90.48%)
 
 - **Source:** none. The PSP build has no cPS2GraphicsMan::RenderModel and DevvyDont has no body, so this is written
   from the asm:
@@ -1564,7 +1563,12 @@ written (user-reviewed 2026-12-10); the real current-buffer variable is unconfir
 - **Differs:** register allocation and stack layout. Retail's frame is 0x290 and ours 0x270, and retail saves a
   t-register quadword around the func_0037D968 calls, so most of the gap is spills. Calls and branches line up.
 - **Header changes:** the override is declared in ps2graphicsman.h, and tModelRecord::Unknown10 is now an int (flags).
-- **Not tried yet:** the order of the scratch copies (retail stores World and Rows through stack temporaries).
+- **Round 3 (81.80% to 90.48%):** the scratch struct had Bones at 0x50; retail has 0x30 bytes after Scale, so
+  Bones is at 0x80 and Rows..ReflectTex at 0x680..0x7C0 (behaviour fix). Also: the clip boxes are temporaries
+  built for each ClipBoundBox call; the scratch matrices go through local pointers declared in retail's order
+  (rows after the packet data choice); Scale is built from four floats; the hierarchy loop tests the non-root case
+  first and the identity shortcut is the else branch; the tex key is written to memory as two halfwords.
+- **Left:** register allocation and spill slots (frame 0x290 against ours), the deferred-slot path's stack layout.
 
 ## animation/animmodel: blend__10cAnimModeliPC15tAnimBlendFrameb (88.70%)
 
