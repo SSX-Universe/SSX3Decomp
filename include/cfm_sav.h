@@ -3,30 +3,17 @@
 
 #include "common.h"
 #include "argb.h"
+#include "cfm_sav_render.h"
 
 // The tunable colours that every unit including this header gets its own copy of (file statics, set up by
 // the unit's static initialiser). Names and order from the PSP debug build (cfm_sav::*); the original
 // header's name isn't known. kNullNameField and the kWPR_* region types are worldpainter/worldpainterquery.h's. Retail has three colours more than the
 // PSP between PtChallenge and SlopeStyle (Unknown0-2; no PSP names).
 //
-// Only the -DSKIP_ASM objects define them: the normal build takes each unit's initialiser from its asm.
+// The Render_* colours come first, from cfm_sav_render.h (a unit that defines objects between the two groups
+// includes that first). Only the -DSKIP_ASM objects define them: the normal build takes each unit's initialiser from its asm.
 #ifdef SKIP_ASM
 namespace cfm_sav {
-    static tARGB Render_Halo_SUN_kSunColour = tARGB(1.0f, 1.0f, 1.0f, 0.5f);
-    static tARGB Render_Halo_SUN_LENS0_kLens0Colour = tARGB(0.499868f, 1.0f, 1.0f, 0.0f);
-    static tARGB Render_Halo_SUN_LENS1_kLens1Colour = tARGB(0.129517f, 1.0f, 1.0f, 0.0f);
-    static tARGB Render_Halo_SUN_LENS2_kLens2Colour = tARGB(0.224269f, 0.940231f, 0.542506f, 0.000403f);
-    static tARGB Render_Halo_SUN_LENS3_kLens3Colour = tARGB(0.465208f, 0.321705f, 0.994344f, 0.0f);
-    static tARGB Render_Halo_SUN_LENS4_kLens4Colour = tARGB(0.177926f, 1.0f, 1.0f, 0.0f);
-    static tARGB Render_Halo_SUN_LENS5_kLens5Colour = tARGB(0.441174f, 0.413886f, 0.321126f, 0.439824f);
-    static tARGB Render_Halo_SUN_LENS6_kLens6Colour = tARGB(0.500997f, 0.248496f, 1.0f, 1.0f);
-    static tARGB Render_Halo_SUN_LENS7_kLens7Colour = tARGB(0.276873f, 0.639562f, 0.134239f, 0.0f);
-    static tARGB Render_Halo_SUN_LENS8_kLens8Colour = tARGB(0.893644f, 0.526347f, 0.505145f, 0.86873f);
-    static tARGB Render_Irradiance_kAmbientModulate = tARGB(1.0f, 1.0f, 1.0f, 1.0f);
-    static tARGB Render_Sky_kSkyColor = tARGB(1.0f, 0.0f, 0.0f, 0.0f);
-    static tARGB Render_VisualFX_RenderState_ColourScale = tARGB(1.0f, 0.55f, 0.535f, 0.55f);
-    static tARGB Render_VisualFX_RenderState_kDefaultGroundColour = tARGB(1.0f, 1.0f, 1.0f, 1.0f);
-    static tARGB Render_VisualFX_RenderState_kDefaultLightMapColour = tARGB(1.0f, 1.0f, 1.0f, 1.0f);
     static tARGB FE_HUD_BigRadio_kBigRadioTextGeneralColour = tARGB(1.0f, 0.0f, 0.0f, 0.0f);
     static tARGB FE_HUD_BigRadio_kBigRadioTextHeaderColour = tARGB(1.0f, 0.0f, 0.0f, 0.0f);
     static tARGB FE_HUD_BigRadio_kBigRadioTextSongColour = tARGB(1.0f, 1.0f, 1.0f, 1.0f);
