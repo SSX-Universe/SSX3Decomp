@@ -187,8 +187,9 @@ INCLUDE_ASM("fe/festatenetaccount", func_001A89B0__11cFEStateNetP8cUIState);
 // While online, a screen pushed after the connection dropped is deleted and the popup shown instead.
 cUIState* cFEStateNet::func_001A89B0(cUIState* state)
 {
-    if (Unknown6A8 && state->getHashName() != 0x31 && state->getHashName() != 0x33 && state->getHashName() != 0x4D
-        && state->getHashName() != 0x4E && LobbyMan::mLobbyMan->Unknown00 == 0) {
+    int name = state->getHashName();
+    if (Unknown6A8 && name != 0x31 && name != 0x33 && name != 0x4D && name != 0x4E
+        && LobbyMan::mLobbyMan->Unknown00 == 0) {
         delete state;
         func_001A9930();
         return 0;

@@ -675,10 +675,6 @@ registers. The point branch matches. Tried: five orders of the locals, the inten
 (99.10%), the drop-off test inverted (89%), the products folded into one expression (95.8%), the spot falloff as an
 inline helper (92.9%), and the clamp result in a new local or passed directly (97.6-98.2%).
 
-## fe/festatenetaccount: `func_001A89B0__11cFEStateNetP8cUIState` (94.42%) 2026-12-06: a `result` local copied from state at the top and returned (83.44%, 94.42% with an early `return 0`), and `state = 0; return state` (83.44%) don't move retail's early copy of state into a2.
-
-Same instructions; retail copies the state argument into a2 in the second instruction, ours after the saves. Tried: a result local, nested ifs, a local hash name and returning 0 or clearing the argument.
-
 ## wscript/wscriptfunc: script functions (partials)
 
 - `UpdateDisplayHeightFunc__FiPQ24luno9cLunoCArg` (96.64%): retail reads the script's being through the register that first holds TheWScriptMan and builds the instance lookup in a2; ours uses the saved copy and v0. Tried: locals in both orders, a reference, a const being, inline helpers and the lookup written out. 2026-12-09 (agent-1): the PSP reads getTheWScriptMan() twice with no man local (95.93%); the lookup before the Being read (94.96%); man->Being in the call (95.06%); the Being read before the man local (96.64%). The rest of the diff is inside the shared inline getInstanceResource (retail bnez where ours is bnezl). 2026-12-10 (agent-1): DevvyDont's only other difference is a `found` temporary inside the shared instance lookup (GetScriptInstance), not changed for one caller.
@@ -1384,9 +1380,6 @@ chained assignment in both directions.
 - `activate__11cSectionMan13eBELocationID15eSectionManMode` (98.23%): retail tests the sky section with
   `xori v0, s6, 0x31; beqz`. Tried `!(sky == 49)`, bool locals (these spill, 92.93%), `sky ^ 49`, `sky - 49`, enum
   and unsigned casts.
-- `func_001A89B0__11cFEStateNetP8cUIState` (94.42%): only where the copy of `state` to a2 is scheduled. Tried a
-  result local, clearing the parameter instead of returning 0, nested ifs, an early return, one hash local and a
-  switch.
 - `isBoxValid__10cWorldViewRC9tBoundBox` (93.21%): retail reloads the global hull index and loads the cache
   pointer in the call's delay slot. Dropping the `cache` local, nesting the two tests or indexing `mp_Section[0]`
   gives 90.06%.
