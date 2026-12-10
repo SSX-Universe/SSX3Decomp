@@ -6,6 +6,13 @@
 #include "fe/festatenetbase.h"
 
 INCLUDE_ASM("inline/festatenetbase_1DE7B0", __11cFEStateNet);
+#ifdef SKIP_ASM
+cFEStateNet::cFEStateNet()
+    : cUIState(0, 0), Unknown48(0), Unknown58(0), Unknown69C(0), Unknown6A4(0), Unknown6AC(0), Unknown6B0(0),
+      Unknown6B8(0), Unknown6BC(2), Unknown6C0(" ")
+{
+}
+#endif
 
 INCLUDE_ASM("inline/festatenetbase_1DE7B0", onInputBegin__11cFEStateNetP8cUIInput);
 

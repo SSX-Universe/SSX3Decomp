@@ -25,8 +25,11 @@ class cUIListBox;
 // Size 0x6D0; only what decompiled code uses is declared.
 class cFEStateNet : public cUIState {
 protected:
-    // For the derived classes whose constructors aren't declared yet.
-    cFEStateNet() {}
+    // The default constructor (retail has an out-of-line copy at 0x001DE7B0 that nothing calls), also used by the
+    // derived classes whose constructors aren't declared yet. Defined in src/inline/festatenetbase_1DE7B0.cpp, not
+    // here: its " " literal, parsed in every unit that includes this header, moves those units' .sdata globals into
+    // .text in the asm build.
+    cFEStateNet();
 
 public:
     // True on the online path (D_004A1A70 == 1).
