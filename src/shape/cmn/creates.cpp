@@ -70,7 +70,6 @@ INCLUDE_ASM("shape/cmn/creates", SHAPE_createsize__Fiiiiiii);
 #ifdef SKIP_ASM
 // The size of a shape file image: the header and pixels, then (for formats of 8 bits or fewer with a palette) the
 // palette image, then two optional blocks of extra data with 8 and 0x10 byte headers.
-// 94.37%: see docs/problematic_functions.md (shape/cmn/creates SHAPE_createsize).
 int SHAPE_createsize(int width, int height, int bpc, int clutBpc, int levels, int extraSize1, int extraSize2)
 {
     int bpp = SHAPE_bpctobpp(bpc);
@@ -83,9 +82,8 @@ int SHAPE_createsize(int width, int height, int bpc, int clutBpc, int levels, in
         if (size != 0) {
             size = (size + 0xF) & -16;
         }
-        int palette = (GetNumberOfColours(bpp) * clutBpc + 7) / 8;
-        palette += 0x10;
-        size = palette + ((size + 0xF) & -16); // retail aligns twice
+        int palette = GetNumberOfColours(bpp) * clutBpc / 8 + 0x10;
+        size = ((size + 0xF) & -16) + palette; // retail aligns twice
     }
     if (extraSize1 != 0) {
         size += 8 + extraSize1;
