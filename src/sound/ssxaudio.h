@@ -259,6 +259,8 @@ public:
     bool func_002A4238(int location); // true for locations 11 to 13; see docs/unnamed_symbols.md
     void BigChallengeComplete(); // PSP name
     void CountdownGateDrop(); // PSP name (by order); cGFGateState::update calls it when the start gate opens
+    // The body of cMusicSys slot 1 for cSSXAudio: plays one beat of a loop (_Unknown/cSSXAudio_28BF78).
+    int func_0028C430(class cMonitorInstance* cue);
     void func_0028C8C0(int value); // sets the member at 0x6250
     void func_0028BF78(int mode); // sets the radio mode (the value at 0x608C); see docs/unnamed_symbols.md
     void func_0028C2D0(unsigned long playlist); // takes the request line playlist (one bit per song)
@@ -545,13 +547,16 @@ public:
     /* 0x6090 */ int Unknown6090;
     /* 0x6094 */ char Unknown6094[0x4];
     /* 0x6098 */ unsigned long Unknown6098;
-    /* 0x60A0 */ char Unknown60A0[0x4];
+    /* 0x60A0 */ float Unknown60A0; // the overlay level: the music volume, lowered during long jumps (func_0028C8C8);
+                                   // the volume control of the loop beats (func_0028C430)
     /* 0x60A4 */ char Unknown60A4[20][20]; // the names func_00289470 reads from its file
     /* 0x6234 */ int Unknown6234;          // how many were read
     /* 0x6238 */ int Unknown6238;          // the index of the one func_00289520 was given, or 20
     /* 0x623C */ int Unknown623C;
     /* 0x6240 */ int Unknown6240;
-    /* 0x6244 */ char Unknown6244[0xC];
+    /* 0x6244 */ float Unknown6244; // the current jump's predicted air time (func_0028C8C8)
+    /* 0x6248 */ float Unknown6248; // the longest air time seen in the jump
+    /* 0x624C */ float Unknown624C; // the air time the volume ramp ends at
     /* 0x6250 */ int Unknown6250;
     /* 0x6254 */ int Unknown6254; // while set, func_0028E888 sends music code 19
     /* 0x6258 */ int Unknown6258;

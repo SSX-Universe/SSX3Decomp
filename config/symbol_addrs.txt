@@ -6861,6 +6861,7 @@ ASYNCSYS_OnAsyncMainMemSize__12cBankManageri = 0x0028BF10; //type:func
 ASYNCSYS_OnEndAsyncLoad__12cBankManagerii17eAsyncSysEndStatePcPvi = 0x0028BF38; //type:func
 func_0028BF78__9cSSXAudioi = 0x0028BF78; //type:func
 func_0028C2D0__9cSSXAudioUl = 0x0028C2D0; //type:func
+func_0028C430__9cSSXAudioP16cMonitorInstance = 0x0028C430; //type:func
 func_0028C8C0__9cSSXAudioi = 0x0028C8C0; //type:func
 func_0028C8C8__9cSSXAudio = 0x0028C8C8; //type:func
 func_0028CD48__9cSSXAudio = 0x0028CD48; //type:func
