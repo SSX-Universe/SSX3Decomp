@@ -139,6 +139,9 @@ public:
     int func_002A77C8(int instance);
     void func_002A8450(int bank, char* data); // in _Unknown/func_002A8450
     int func_002A86B8();                      // plays it with the current options (_Unknown/func_002A86B8)
+    // The MIDI echo monitor callback (_Unknown/func_002A8B28): plays the monitor sequence again at its volume through
+    // gpCrowdSys; this is unused.
+    int func_002A8B28(struct tUnknownEchoMonitor* monitor);
 
     // cMidiSys up to 0x14: cBankSys::mBank and mPatch (per play-options level: the bank and sound id of the
     // sound being started) at 0x4 and 0x8.
