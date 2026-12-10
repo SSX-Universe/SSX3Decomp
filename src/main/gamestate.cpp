@@ -683,9 +683,15 @@ INCLUDE_RODATA("main/gamestate", D_0047C048);
 
 INCLUDE_ASM("main/gamestate", preloadUpdate__18cGFTrackStartState);
 #ifdef SKIP_ASM
+// True while a NIS list is still loading (state 1).
+static inline int isListLoading(int state)
+{
+    return state == 1;
+}
+
 // Preloads a track in steps: queues the arrival sequences once the track has loaded, waits for the NIS lists,
 // swaps the computer riders for the next event's, loads them and resolves the race.
-// 98.07%: same behaviour; see docs/problematic_functions.md.
+// 98.96%: same behaviour; see docs/problematic_functions.md.
 void cGFTrackStartState::preloadUpdate()
 {
     mPreLoadTicks++;
@@ -725,10 +731,11 @@ void cGFTrackStartState::preloadUpdate()
         break;
     }
     case 1: {
-        bool listsLoaded = false;
-        bool mainLoaded = ScriptEngine->GetNISListState(keNISList_Main) != 1;
-        if (mainLoaded && ScriptEngine->GetNISListState(keNISList_AuxTransition) != 1) {
-            listsLoaded = true;
+        long listsLoaded = 0;
+        if (!isListLoading(ScriptEngine->GetNISListState(keNISList_Main))) {
+            if (!isListLoading(ScriptEngine->GetNISListState(keNISList_AuxTransition))) {
+                listsLoaded = 1;
+            }
         }
         if (listsLoaded) {
             mPreLoadState = 2;
