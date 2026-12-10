@@ -103,6 +103,11 @@ public:
     /* 0x18 */ float mBottom;
     /* 0x1C */ unsigned int mHashID;
 
+    // PSP names: draws the texture once over rect (flags as for renderTiled); render2 only the bottom fillFraction of
+    // it, like a fill gauge; renderRot with the corners transformed by transform.
+    void render(struct tRect rect, struct tARGB colour, int flags);
+    void render2(struct tRect rect, struct tARGB colour, int flags, float fillFraction);
+    void renderRot(struct tRect rect, struct t3Matrix transform, struct tARGB colour, int flags);
     // PSP name: draws the texture tx times across and ty times down rect, cropping the last row and column. Flag bit
     // 0 mirrors it horizontally, bit 1 vertically, bit 2 turns it 90 degrees.
     void renderTiled(struct tRect rect, struct tARGB colour, int flags, float tx, float ty);

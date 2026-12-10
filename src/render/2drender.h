@@ -24,6 +24,10 @@ public:
                      const struct t3Matrix& transform);
     // Unnamed (devvy: drawRect(verts, rect)): sets the four vertex positions from {x, y, w, h} and draws the quad.
     void func_0038E118(struct tUnknownMenuVertex* verts, const float* rect);
+    // Unnamed (devvy: drawRotRect(verts, rect)): func_0038E118 with the quad turned 90 degrees.
+    void func_0038E200(struct tUnknownMenuVertex* verts, const float* rect);
+    // Unnamed (devvy: drawRotRect1): func_0038E200 with every corner transformed by the 3x3 matrix.
+    void func_0038E468(struct tUnknownMenuVertex* verts, const float* rect, const struct t3Matrix* mat);
 };
 
 // The 2D renderer (small data; its name isn't known).
