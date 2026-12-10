@@ -11,12 +11,12 @@ Snapshot as of 2026-12-10.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 13,495 | 95.97% |
+| Matching | 13,503 | 96.02% |
 | Partial | 298 | 2.12% |
-| Not started | 269 | 1.91% |
+| Not started | 261 | 1.86% |
 | **Total** | **14,062** | |
 
-Code matched: 2,511,300 of 3,135,828 bytes (80.08%).
+Code matched: 2,519,868 of 3,135,828 bytes (80.36%).
 
 Not counted above: 1,044 functions (197,664 bytes) in asm segments with no source file. They are the Sony SDK libraries, the toolchain's libc and libgcc, and hand-written assembly, which stay asm (see the roadmap in AGENTS.md).
 
@@ -35,8 +35,8 @@ Only files with at least one Matching or Partial function are listed here; files
 | `main/memcard` | 117 | 3 | 0 | 120 |
 | `sound/ssxSFX` | 115 | 5 | 0 | 120 |
 | `fe/festaterewards` | 116 | 3 | 0 | 119 |
+| `render/ps2graphicsman` | 101 | 16 | 16 | 133 |
 | `render/graphicsman` | 115 | 0 | 0 | 115 |
-| `render/ps2graphicsman` | 98 | 17 | 18 | 133 |
 | `wscript/wscriptfunc` | 110 | 5 | 0 | 115 |
 | `camera/race/racealgorithms` | 110 | 3 | 0 | 113 |
 | `wscript/wscriptman` | 109 | 1 | 1 | 111 |
@@ -339,6 +339,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `util/consoleconfig` | 11 | 0 | 0 | 11 |
 | `visualfx/snowfall` | 11 | 0 | 0 | 11 |
 | `world/streamman` | 11 | 0 | 0 | 11 |
+| `_Unknown/cPS2GraphicsMan_36ABA0` | 9 | 1 | 0 | 10 |
 | `ai/control/gatecontrol` | 10 | 0 | 0 | 10 |
 | `ai/motion/airmotion` | 9 | 1 | 0 | 10 |
 | `ai/player` | 9 | 1 | 0 | 10 |
@@ -530,7 +531,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/cDSockChannel` | 4 | 0 | 0 | 4 |
 | `_Unknown/cFEFlowState` | 4 | 0 | 0 | 4 |
 | `_Unknown/cGame_244A40` | 4 | 0 | 0 | 4 |
-| `_Unknown/cPS2GraphicsMan_36ABA0` | 4 | 0 | 6 | 10 |
 | `_Unknown/tUnknownHUDRiderPart` | 4 | 0 | 0 | 4 |
 | `ai/cmpturn` | 4 | 0 | 0 | 4 |
 | `ai/control/cruisecontrol` | 4 | 0 | 0 | 4 |
@@ -2249,14 +2249,20 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/cPS2GraphicsMan_36ABA0`
 
-4 matching, 0 partial, 6 not started (10 total)
+9 matching, 1 partial, 0 not started (10 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `cPS2GraphicsMan::func_0036B5E8(int, char **)` | Matching | 100.00% | 1008 |
 | `cPS2GraphicsMan::func_0036C188(int, int, int, int, int, char **)` | Matching | 99.99% | 528 |
+| `cPS2GraphicsMan::func_0036AC00(int, unsigned long **, char **)` | Matching | 99.98% | 544 |
+| `cPS2GraphicsMan::func_0036C790(int, unsigned long **, char **)` | Matching | 99.96% | 1128 |
 | `cPS2GraphicsMan::func_0036B9D8(int, int, int, int, int, int, int, float, int, int, int, int, char **)` | Matching | 99.79% | 1968 |
+| `cPS2GraphicsMan::func_0036C398(int, int, int, int, int, int, int, int, int, int, char **)` | Matching | 99.57% | 936 |
+| `cPS2GraphicsMan::func_0036AE20(int, int, int, int, char **)` | Matching | 99.51% | 824 |
 | `cPS2GraphicsMan::func_0036ABA0(int)` | Matching | 95.67% | 96 |
 | `cPS2GraphicsMan::func_0036C740(int)` | Matching | 94.65% | 80 |
+| `cPS2GraphicsMan::func_0036B158(int, int, char **)` | Partial | 71.39% | 1168 |
 
 ### `_Unknown/cPS2GraphicsMan_395288`
 
@@ -25314,7 +25320,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `render/ps2graphicsman`
 
-98 matching, 17 partial, 18 not started (133 total)
+101 matching, 16 partial, 16 not started (133 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -25355,6 +25361,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cPS2GraphicsMan::loadexecpurge` | Matching | 100.00% | 72 |
 | `tUnknownTenVec3::tUnknownTenVec3(float, float, float, float, float, float, float, float, float, float, float, float, float, float, float, float, float, float, float, float, float, float, float, float, float, float, float, float, float, float)` | Matching | 100.00% | 256 |
 | `cPS2GraphicsMan::TakeScreenGrab(tScreenGrabHandle const &)` | Matching | 99.99% | 1016 |
+| `cPS2GraphicsMan::RenderDynamicParticleEmitter(cDynamicEmitter const *)` | Matching | 99.99% | 1344 |
 | `cPS2GraphicsMan::func_0037A430` | Matching | 99.99% | 272 |
 | `cPS2GraphicsMan::SetViewportZBias(float, t4Vector const &)` | Matching | 99.98% | 480 |
 | `cPS2GraphicsMan::GetMeshQuad(tInstanceRecord const *, int, t3Vector *, t2Vector *, tARGB *)` | Matching | 99.98% | 408 |
@@ -25364,12 +25371,13 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cPS2GraphicsMan::DrawSphere(t4Vector const &, float, tARGB const &, int)` | Matching | 99.86% | 1104 |
 | `cPS2GraphicsMan::RenderSnowBoxFlakes(tSnowBoxData const &)` | Partial | 99.85% | 992 |
 | `cPS2GraphicsMan::func_00383808(int, int, int, int, int, int, int, int)` | Matching | 99.85% | 520 |
+| `cPS2GraphicsMan::RenderDynamicParticleEmitter(cDynamicColourEmitter const *)` | Matching | 99.74% | 1584 |
 | `cPS2GraphicsMan::DrawCharShadowModel(tMdfModelHeader const *, char const *, tARGB const &)` | Matching | 99.69% | 1288 |
 | `cPS2GraphicsMan::SetViewportOrthographic(float, float, float, float, float, float, bool, bool)` | Matching | 99.65% | 1272 |
+| `cPS2GraphicsMan::DrawSprite(t4Vector const &, t2Vector const &, t2Vector const &, t2Vector const &, tARGB const &)` | Matching | 99.65% | 1200 |
 | `cPS2GraphicsMan::RenderLineStrip(int, tUnknownMenuVertex const *, int)` | Matching | 99.63% | 1088 |
 | `cPS2GraphicsMan::DrawFrame` | Matching | 99.46% | 736 |
 | `cPS2GraphicsMan::RenderParticleEmitter(tParticleEmitter const &)` | Partial | 99.35% | 648 |
-| `cPS2GraphicsMan::DrawSprite(t4Vector const &, t2Vector const &, t2Vector const &, t2Vector const &, tARGB const &)` | Partial | 99.34% | 1200 |
 | `cPS2GraphicsMan::SetNewTextureData(int, SHAPE const *, bool)` | Matching | 99.29% | 616 |
 | `cPS2GraphicsMan::RenderSplineFast(t4Matrix const &, tARGB const &, int)` | Matching | 99.28% | 608 |
 | `cPS2GraphicsMan::RenderBoardWake(tBoardWakeVertex **, int, int, int, int, float, float)` | Matching | 99.27% | 552 |
