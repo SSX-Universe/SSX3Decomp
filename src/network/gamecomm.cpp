@@ -57,8 +57,6 @@ cGameComm::cGameComm(int playerID, int numPlayers)
     setState(kGameComm_Init);
     mSyncDataSize = static_cast<cBENetworkInterface*>(SSXApp->BE->getInterface(kInt_Network))->getSyncDataSize();
     mWaitingTimer = 30;
-    mPauseTimeout = -1;
-    mLoading = true;
     mConnected = true;
     mBEBuffer = 0;
     m_bInGame = true;
@@ -78,6 +76,8 @@ cGameComm::cGameComm(int playerID, int numPlayers)
     mRemoteEndGame = false;
     Unknown090 = 0;
     Unknown09C = 1;
+    mPauseTimeout = -1;
+    mLoading = true;
     mLocalFinishedRace = false;
     mRemoteFinishedRace = false;
     Unknown0B0 = 0;
@@ -92,8 +92,8 @@ cGameComm::cGameComm(int playerID, int numPlayers)
     mAsyncReadSize = 0;
     mNetLatency[0] = SSXApp->TimerPeriod;
     mNetLatency[1] = SSXApp->TimerPeriod;
-    mNumSamples = 3;
     mLatency = SSXApp->TimerPeriod;
+    mNumSamples = 3;
     mError = false;
     mDisplayError = 0;
     mLocalDisconnected = false;
@@ -118,22 +118,19 @@ cGameComm::cGameComm(int playerID, int numPlayers)
     mPingTimer = 0;
     mPing = 0;
     Unknown13C = 0;
-    tGameCommQueue* queue = mReadQueue;
-    tGameCommPacket** packets = mReadQueue[0].mQueue;
-    for (int i = 3; i >= 0; i--) {
+    for (int i = 0; i < 4; i++) {
+        tGameCommQueue* queue = &mReadQueue[i];
         queue->mHead = 0;
         queue->mTail = 0;
-        MEM_fill(packets, 0, 0x80);
-        packets += 34;
-        queue++;
+        MEM_fill(queue->mQueue, 0, sizeof(queue->mQueue));
     }
     mWriteQueue.mHead = 0;
     mWriteQueue.mTail = 0;
     MEM_fill(mWriteQueue.mQueue, 0, sizeof(mWriteQueue.mQueue));
     Unknown400 = 0;
     Unknown404 = 0;
-    Unknown40C = -1;
     Unknown408 = -1;
+    Unknown40C = -1;
     MEM_fill(Unknown410, 0, sizeof(Unknown410));
     MEM_fill(Unknown500, 0, sizeof(Unknown500));
     mPing = ProtoPingCreate();
