@@ -878,10 +878,6 @@ is what makes retail's reloads of the random state.
 What differs: `this` and the loop's byte offset swap s0/s1, the 0.036f load comes after the 59.999996f one at a
 different point, and the AddDrop argument set-up is ordered differently (4 bytes shorter). `randomBelow` is
 frand(count) with the count read after BXrand(), as retail does.
-## ai/motion/airmotion: `checkTerrainCollisions__10cAirMotionR8t4Vector` (90.48%)
-Retail's frame is 0x10 bigger and keeps a second pointer to the cWorldRider for the early-return destructor call
-(s2 and s3). Tried: local order, the push inline, named or scoped, a named negated normal or up axis.
-
 ## fe/festateruleselect: `func_00193DE0__22cFEStateBraggingRightsiii` (95.23%, assembler layout)
 
 The function's source did not change and it matched before the rest of the unit was decompiled. cc1plus emits no nops

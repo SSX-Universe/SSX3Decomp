@@ -323,7 +323,6 @@ void cAirMotion::chooseLandAnim(float spinSpeed)
 
 INCLUDE_ASM("ai/motion/airmotion", checkTerrainCollisions__10cAirMotionR8t4Vector);
 #ifdef SKIP_ASM
-// 90.48%, see docs/problematic_functions.md.
 // Like cGroundMotion::checkWallCollisions for an airborne rider: pushes the rider out of terrain it flies into
 // and bounces its velocity off it. Gives the surface normal in normal.
 bool cAirMotion::checkTerrainCollisions(t4Vector& normal)
@@ -333,8 +332,8 @@ bool cAirMotion::checkTerrainCollisions(t4Vector& normal)
     }
     tIntersectInfo info;
     cWorldRider test(SphereTree, !isHuman());
-    test.useRejectNormal = true;
     test.rejectNormal = zAxis(RiderRoot);
+    test.useRejectNormal = true;
     float depth = OverlapList->terrainIntersect(test, info, WallHint);
     if (depth < 0.0f) {
         return false;
@@ -346,10 +345,7 @@ bool cAirMotion::checkTerrainCollisions(t4Vector& normal)
         return false;
     }
     t4Vector direct = !Velocity;
-    float bounce = speed * 0.05f;
-    if (bounce < 27.777779f) { // kph2cps(1) in the PSP build
-        bounce = 27.777779f;
-    }
+    float bounce = speed * 0.05f < 27.777779f ? 27.777779f : speed * 0.05f; // kph2cps(1) in the PSP build
     Velocity += info.Inorm * (speed + bounce);
     updateOrientationImplicit();
     tCollideInfo collide;
