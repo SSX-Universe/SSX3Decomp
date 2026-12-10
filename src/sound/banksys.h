@@ -17,6 +17,8 @@ public:
     void SFX_Bank(int bank);
     void SFX_Patch(int patch);
     int Play2DCallback(class cMonitorInstance* instance); // PSP name: plays a delayed 2D sound
+    // Unnamed (devvy: SFX_Begin): opens a level of play options for a sound (no bank or patch yet).
+    void func_002B9FF8();
     // Opens a level of play options for a sound of the bank (PSP name; out of line there).
     void SFX_Begin(int bank, int patch)
     {

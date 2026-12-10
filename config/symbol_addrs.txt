@@ -7591,6 +7591,7 @@ BANK_InUse__12cBankManageri = 0x002B9F08; //type:func
 BANK_Handle__12cBankManageri = 0x002B9F88; //type:func
 SFX_Bank__8cBankSysi = 0x002B9FB8; //type:func
 SFX_Patch__8cBankSysi = 0x002B9FD8; //type:func
+func_002B9FF8__8cBankSys = 0x002B9FF8; //type:func
 MUSIC_Current__9cMusicSys = 0x002BAC30; //type:func
 MUSIC_GetStreamHandle__9cMusicSys = 0x002BAC38; //type:func
 MUSIC_GetNumSongs__9cMusicSys = 0x002BAC60; //type:func
