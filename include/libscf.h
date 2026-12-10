@@ -15,12 +15,17 @@ struct sceCdCLOCK {
     unsigned char year;
 };
 
+#ifndef __cplusplus
+typedef struct sceCdCLOCK sceCdCLOCK;
+#endif
+
 #ifdef __cplusplus
 extern "C" {
 #endif
 
 int sceCdReadClock(sceCdCLOCK* clock);
 void sceScfGetLocalTimefromRTC(sceCdCLOCK* clock);
+void sceScfGetGMTfromRTC(sceCdCLOCK* clock);
 int sceScfGetSpdif(void);
 int sceScfGetLanguage(void);
 int sceScfGetDateNotation(void);
