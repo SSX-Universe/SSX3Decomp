@@ -252,6 +252,10 @@ public:
     // bit 1 ('-') or bit 2 ('+'), placed by calcElemPos with the last three arguments (PSP name and signature).
     void renderTime(int hour, int min, int sec, int frac, int flags, const t2Vector& pos, const t2Vector& scale,
                     const tARGB& colour, int alignX, int alignY, int alignFlags);
+    // Unnamed (devvy: renderTime1): renderTime placed, scaled and coloured by element idx of defs (the position
+    // plus posOff and the scale times scaleMul when given; color overrides the element's).
+    void func_001F16C0(int hour, int min, int sec, int frac, int flags, const tHUDDef* defs, int idx, int reflect,
+                       const t2Vector* scaleMul, const t2Vector* posOff, const tARGB* color);
     // The wipeout recovery meter (PSP name): the square button icon, the capped bar and its fill, and with help the
     // RECOVER line. idx is the panel (its rider's controller mapping picks the icon) and the reflect flags.
     void renderWipeoutMeter(const tHUDDef* defs, const tBarConfig* bar, float fill, int idx, bool help, t2Vector& scale,
