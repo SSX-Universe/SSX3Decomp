@@ -48,6 +48,7 @@ public:
     virtual ~cPS2FogParticleMan() {} // out-of-line copy in _Unknown/func_002F7F60
     // Slot 2 (PSP name, from cPSPFogParticleMan's override): adds a sprite for each fog sphere of the volumes.
     virtual void addFogInstance(const tParticleInstanceRecord** volumes, int count, GMClipCodes clipCodes);
+    virtual void platformrender(); // slot 3 (PSP name): draws the sorted sprites
     /* 0x008 */ char Unknown008[0x8];
     /* 0x010 */ tUnknownFogParticle Unknown010[256];
 };
