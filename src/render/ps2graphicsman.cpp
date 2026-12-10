@@ -5427,6 +5427,149 @@ void cPS2GraphicsMan::func_003885E0(tBoardWakeVertex** verts, int currentLine, i
 #endif
 
 INCLUDE_ASM("render/ps2graphicsman", GetTexel__15cPS2GraphicsManUiff13eGMFilterMode);
+#ifdef SKIP_ASM
+// Samples a texture at (u, v), wrapped into the texture: the four texels around the point are read from the
+// texture's own copy of the data (32-bit, or 8-bit/4-bit indices into the clut, in GS-swizzled order) and blended
+// bilinearly. filter is ignored. A missing texture gives opaque magenta.
+tARGB cPS2GraphicsMan::GetTexel(unsigned int texture, float u, float v, eGMFilterMode filter)
+{
+    tPS2TexInfo* info = mpTexMan->TexSlots[texture].Info;
+    if (info == 0) {
+        return tARGB(1.0f, 1.0f, 0.0f, 1.0f);
+    }
+
+    u -= static_cast<int>(u);
+    v -= static_cast<int>(v);
+    u *= (1 << info->mTex0.TW);
+    v *= (1 << info->mTex0.TH);
+    void* data = info->mData;
+    float u0 = u - 0.5f;
+    float u1 = u + 0.5f;
+    float v0 = v - 0.5f;
+    float v1 = v + 0.5f;
+    if (u0 < 0.0f) {
+        u0 = 0.0f;
+    } else if (u0 > (1 << info->mTex0.TW)) {
+        u0 = (1 << info->mTex0.TW);
+    }
+    if (u1 < 0.0f) {
+        u1 = 0.0f;
+    } else if (u1 > (1 << info->mTex0.TW)) {
+        u1 = (1 << info->mTex0.TW);
+    }
+    if (v0 < 0.0f) {
+        v0 = 0.0f;
+    } else if (v0 > (1 << info->mTex0.TH)) {
+        v0 = (1 << info->mTex0.TH);
+    }
+    if (v1 < 0.0f) {
+        v1 = 0.0f;
+    } else if (v1 > (1 << info->mTex0.TH)) {
+        v1 = (1 << info->mTex0.TH);
+    }
+
+    int coords[4];
+    {
+        int c = static_cast<int>(u0);
+        int max = 1 << info->mTex0.TW;
+        if (c >= 0) {
+            if (max < c) {
+                c = max;
+            }
+        } else {
+            c = 0;
+        }
+        coords[0] = c;
+    }
+    {
+        int c = static_cast<int>(u1);
+        int max = 1 << info->mTex0.TW;
+        if (c >= 0) {
+            if (max < c) {
+                c = max;
+            }
+        } else {
+            c = 0;
+        }
+        coords[1] = c;
+    }
+    {
+        int c = static_cast<int>(v0);
+        int max = 1 << info->mTex0.TH;
+        if (c >= 0) {
+            if (max < c) {
+                c = max;
+            }
+        } else {
+            c = 0;
+        }
+        coords[2] = c;
+    }
+    {
+        int c = static_cast<int>(v1);
+        int max = 1 << info->mTex0.TH;
+        if (c >= 0) {
+            if (max < c) {
+                c = max;
+            }
+        } else {
+            c = 0;
+        }
+        coords[3] = c;
+    }
+
+    int colour = 0x7FFFFFFF;
+    t4Vector samples[4];
+    t4Vector* sample = samples;
+    for (int i = 0; i < 4; i++, sample++) {
+        int x = coords[i >> 1];
+        int y = coords[(i & 1) + 2];
+        if (info->Unknown0C == 0) {
+            int width = 1 << info->mTex0.TW;
+            colour = static_cast<int*>(data)[y * width + x];
+        } else if (info->Unknown0C == 10) {
+            int width = 1 << info->mTex0.TW;
+            int y2 = y & 2;
+            int y4 = y & 4;
+            y = ((y >> 6) << 5) + (((y & 0x3C) >> 1) + (y & 1));
+            int x8 = x & 8;
+            x = ((x >> 7) << 6) + (((x & 0x70) >> 1) + (((x & 7) ^ (y2 << 1)) ^ y4));
+            int bit = (((y * width) / 2 + x) << 5) + ((x8 << 1) + (y2 << 2));
+            unsigned int index = static_cast<unsigned char*>(data)[bit >> 3];
+            index = (index & 7) | ((index & 8) << 1) | ((index & 0x10) >> 1) | (index & 0xE0);
+            colour = static_cast<int*>(info->mClut)[index];
+        } else if (info->Unknown0C == 12) {
+            int width = 1 << info->mTex0.TW;
+            int y2 = y & 2;
+            int y4 = y & 4;
+            int y70 = y & 0x70;
+            y = ((y >> 7) << 5) + ((((x & 0x60) >> 2) + ((y & 0xC) >> 1)) + (y & 1));
+            int x18 = x & 0x18;
+            x = ((x >> 7) << 6) + ((y70 >> 1) + (((x & 7) ^ (y2 << 1)) ^ y4));
+            int bit = (((y * width) / 2 + x) << 5) + (x18 + (y2 << 1));
+            unsigned int index = static_cast<unsigned char*>(data)[bit >> 3];
+            if (bit & 4) {
+                index >>= 4;
+            } else {
+                index &= 0xF;
+            }
+            colour = static_cast<int*>(info->mClut)[index];
+        }
+        sample->w = static_cast<int>(static_cast<unsigned int>(colour) >> 24);
+        sample->x = (colour >> 16) & 0xFF;
+        sample->y = (colour >> 8) & 0xFF;
+        sample->z = colour & 0xFF;
+    }
+
+    float fracU = u0 - static_cast<int>(u0);
+    float fracV = v0 - static_cast<int>(v0);
+    samples[0] = samples[0] * ((1.0f - fracU) * (1.0f - fracV)) + samples[1] * ((1.0f - fracU) * fracV) +
+                   samples[2] * (fracU * (1.0f - fracV)) + samples[3] * (fracU * fracV);
+    tARGB result(samples[0].w * (1.0f / 255.0f), samples[0].z * (1.0f / 255.0f), samples[0].y * (1.0f / 255.0f),
+                 samples[0].x * (1.0f / 255.0f));
+    return result;
+}
+#endif
 
 INCLUDE_ASM("render/ps2graphicsman", SetScreenClearColour__15cPS2GraphicsManRC4tRGB);
 #ifdef SKIP_ASM
