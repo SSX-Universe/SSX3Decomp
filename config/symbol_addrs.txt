@@ -9765,6 +9765,7 @@ IsTriCollision__16cRiderSphereTreeRC8t4VectorN31R8t4VectorT5 = 0x0032A1C0; //typ
 Is2SidedTriCollision__16cRiderSphereTreeRC8t4VectorN31R8t4VectorT5 = 0x0032AA28; //type:func
 IsBoxCollision__16cRiderSphereTreeRC8t3VectorT1R8t4VectorT3 = 0x0032B2B8; //type:func
 func_0032B460__Fv = 0x0032B460; //type:func
+func_0032B468__FPUcT0ii = 0x0032B468; //type:func
 sphTreeUnRLE__FPUcT0 = 0x0032B620; //type:func
 gIsPointInsideTri__FRC8t4VectorN30f = 0x0032B6A8; //type:func
 IsPatchInt__19cWorldIntersectTypePC12tPatchRecordP10tAIFwdDiffR8t4VectorT3RfR8t2VectorP8tIntHint = 0x0032B6E0; //type:func
