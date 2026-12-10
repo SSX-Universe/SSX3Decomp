@@ -1668,3 +1668,10 @@ in lib/spch, but only when it reaches MATCH. Functions that already match withou
   every byte to an offset from the block and loads 3, 2, 1, 0 (so the function is a few instructions shorter).
 - Tried: the size computed before the chunk stores, a shared `block + 4` local, byte 0 read from the block base, the
   little-endian order of the shifts, a const and a non-const byte pointer, all no better.
+## `_UnknownLib/func_003C4B70` (93.88%)
+
+- Sound memory allocator (devvy SNDPLATFORM_memalloc). Plain form; the only differing instruction is the copy of the
+  hoisted `%hi(D_0050AD00)` into the loop's register (retail `daddu s5, v0, zero` and s6 in the loop, ours s6 and s5).
+  The devvy body reaches 100% only with fakematch pins (an empty `do {} while (0)` barrier, a `do {...} while (0)` around
+  the insert block and two register pins); not used here.
+- Tried: `Count = Count + 1`, direct `Segments[i].Start` stores, a driver pointer local in the insert block.
