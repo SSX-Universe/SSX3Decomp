@@ -888,12 +888,6 @@ handler and the main thread share them, so this is probably what the original di
 `init` fill a delay slot that retail leaves empty (91.67% and 97.99%), and the load thread `func_0031AC60`
 uses `beqzl` (88.97%).
 
-## inseq/inseq: `DoUpdateFrame__17cScriptPlayerMain` (99.90%)
-
-Only the two registers of the restart loop are swapped (retail keeps the index in $s4 and the "still playing"
-flag in $s1). Reordering the declarations, moving the loop into an inline helper, `do`/`while` forms and
-function-scope variables all give the same allocation.
-
 ## visualfx/splashfx: `update__5tDropf` (99.46%) and `update__8tCrystalf` (99.45%)
 One instruction each: in the length-zero path of the second `t2Vector::operator!` (the velocity clamp), retail
 reloads y through the vector's address; ours still has it in a register. Tried: other else-branch forms (index
