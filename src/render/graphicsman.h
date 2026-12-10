@@ -248,6 +248,9 @@ public:
     void AddBlendedMatrix(tMdfBlendedMatrix& matrix);
     void UploadTextures();
     void PurgeTextures();
+    // Unnamed (devvy: RenderSpline): draws the cubic with the matrix as a strip of up to 20 points of the colour
+    // (retail has no overrun check).
+    void func_0036A048(const t4Matrix& matrix, const tARGB& colour, int count);
     void SetNumViews(int numViews);
     int GetNumViews() const;
     void SetViewIndex(int viewIndex);
