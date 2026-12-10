@@ -1119,42 +1119,40 @@ void cFEStateNetQuickMessages::func_001C2468(int index)
 }
 #endif
 
+// The extent of str in the text's font at its current scale.
+static inline void measureText(cUIText* text, const char* str, tRect* rect)
+{
+    cFont* font = text->getFont();
+    font->textExtent(font->Scale.x, font->Scale.y, str, rect, false);
+}
+
 INCLUDE_ASM("fe/festatenetmainmenu", func_001C2578__24cFEStateNetQuickMessagesP7cUITextPCc);
 #ifdef SKIP_ASM
 // Sets the text, cut short with an ellipsis if it is wider than the widget.
-// 93.11%: register allocation differs. See docs/problematic_functions.md (fe/festatenetmainmenu func_001C2578).
 void cFEStateNetQuickMessages::func_001C2578(cUIText* text, const char* string)
 {
-    bool truncated = false;
+    int truncated = 0;
     t3Vector scale;
     text->getScale(scale);
     t3Vector size;
     text->getSize(size);
     text->getFont()->setScale(scale.x, scale.y);
     int last = strlen(string) - 1;
-    char storage[0x50];
-    char* buffer = storage;
+    char buffer[0x50];
     strcpy(buffer, string);
-    char* result = buffer;
     const char* dots = "...";
     tRect rect;
     tRect ellipsis;
-    cFont* font = text->getFont();
-    font->textExtent(font->Scale.x, font->Scale.y, dots, &ellipsis, false);
-    font = text->getFont();
-    font->textExtent(font->Scale.x, font->Scale.y, buffer, &rect, false);
-    if (size.x - ellipsis.W < rect.W) {
-        truncated = true;
-        do {
-            buffer[last] = 0;
-            last--;
-            font = text->getFont();
-            font->textExtent(font->Scale.x, font->Scale.y, buffer, &rect, false);
-        } while (size.x - ellipsis.W < rect.W);
+    measureText(text, dots, &ellipsis);
+    measureText(text, buffer, &rect);
+    while (size.x - ellipsis.W < rect.W) {
+        truncated = 1;
+        buffer[last--] = 0;
+        measureText(text, buffer, &rect);
     }
     if (truncated) {
-        strcat(result, dots);
-        text->setAsciiString(result);
+        strcat(buffer, dots);
+        text->setAsciiString(buffer);
     } else {
         text->setAsciiString(string);
     }
@@ -1492,14 +1490,19 @@ void cFEStateStats::func_001C3310()
                 first = count - 10;
             }
         }
-        for (int row = 0; row < 10; row++) {
+        int row;
+        int* pb;
+        int* pa;
+        pa = &value;
+        pb = &rank;
+        for (row = 0; row < 10; row++, first++) {
             sprintf(name, "personaItem0%i", row);
             cUIText* persona = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32(name)));
             sprintf(name, "resultsItem0%i", row);
             cUIText* results = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32(name)));
             sprintf(name, "pointsItem0%i", row);
             cUIText* points = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32(name)));
-            tUnknownListEntry* entry = LobbyMan::mLobbyMan->func_0025F388(first, &value, &rank);
+            tUnknownListEntry* entry = LobbyMan::mLobbyMan->func_0025F388(first, pa, pb);
             if (entry && count > 0) {
                 if (points) {
                     if (Unknown6EC) {
@@ -1521,7 +1524,6 @@ void cFEStateStats::func_001C3310()
                 points->setAsciiString(D_004A1390);
                 persona->setAsciiString(D_004A1390);
             }
-            first++;
         }
     }
 }
@@ -1718,27 +1720,42 @@ other:
 
 INCLUDE_ASM("fe/festatenetmainmenu", func_001C3D68__13cFEStateStatsii);
 #ifdef SKIP_ASM
-// 84.58%: the float schedule differs. See docs/problematic_functions.md (fe/festatenetmainmenu func_001C3D68).
+// Places the slider for row index of count rows on its track ("sliderbox") and shows both.
 void cFEStateStats::func_001C3D68(int index, int count)
 {
-    if (mpScreen && index >= 0 && count >= index && count > 0) {
-        cUIThing* box = mpScreen->getObjectByHashName(GetHashValue32("sliderbox"));
-        cUIThing* slider = mpScreen->getObjectByHashName(GetHashValue32("slider"));
-        if (slider && box) {
-            t3Vector size;
-            box->getSize(size);
-            t3Vector boxPos = box->mPosition;
-            if (count > 1) {
-                count--;
-            }
-            float y = boxPos.y + index * ((size.y + -17.0f) / count) + 20.0f;
-            t3Vector pos = slider->mPosition;
-            pos.y = y;
-            slider->mPosition = pos;
-            slider->setVisible(true);
-            box->setVisible(true);
-        }
+    if (!mpScreen) {
+        return;
     }
+    if (index < 0) {
+        return;
+    }
+    if (count < index) {
+        return;
+    }
+    if (count <= 0) {
+        return;
+    }
+    cUIThing* box = mpScreen->getObjectByHashName(GetHashValue32("sliderbox"));
+    cUIThing* slider = mpScreen->getObjectByHashName(GetHashValue32("slider"));
+    if (!slider) {
+        return;
+    }
+    if (!box) {
+        return;
+    }
+    t3Vector size;
+    box->getSize(size);
+    t3Vector boxPos = box->mPosition;
+    float row = index;
+    if (count >= 2) {
+        count--;
+    }
+    float step = (size.y + -17.0f) / count;
+    t3Vector pos = slider->mPosition;
+    pos.y = boxPos.y + row * step + 20.0f;
+    slider->mPosition = pos;
+    slider->setVisible(true);
+    box->setVisible(true);
 }
 #endif
 
