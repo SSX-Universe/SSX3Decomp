@@ -18,18 +18,27 @@ INCLUDE_ASM("_UnknownLib/func_003E66F0", NetGameLinkCreate);
 // argument isn't used.
 NetGameLinkRefT* NetGameLinkCreate(void* comm, int owner, int bufLen)
 {
-    NetGameLinkRefT* link;
-    int size = bufLen + 0x394;
     char call[0x10];
+    int size;
+    int buf;
+    NetGameLinkRefT* link;
 
+    size = bufLen + 0x394;
     link = (NetGameLinkRefT*)RpcAlloc(size);
     memset(link, 0, size);
-    link->recvBuf = (char*)(((int)link + 0x1BF) & -0x40);
+    // buf is advanced in place through the three 64-byte aligned buffers.
+    buf = ((int)link + 0x1BF) & ~0x3F;
+    link->recvBuf = (char*)buf;
     link->statusBusy = -1;
     link->unk168 = bufLen;
+    buf += bufLen;
+    buf += 0x3F;
+    buf &= ~0x3F;
     link->sendSize = bufLen;
-    link->statusBuf = (NetGameLinkStatusT*)(((int)link->recvBuf + bufLen + 0x3F) & -0x40);
-    link->sendAck = (int*)(((int)link->statusBuf + 0x18F) & -0x40);
+    link->statusBuf = (NetGameLinkStatusT*)buf;
+    buf += 399;
+    buf &= ~0x3F;
+    link->sendAck = (int*)buf;
     RpcBuffer(link->statusBuf, 0x150);
     RpcBuffer(link->recvBuf, link->unk168);
     RpcBuffer(link->sendAck, 4);
