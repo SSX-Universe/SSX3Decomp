@@ -31,6 +31,7 @@ int TIMER_gettick();
 // Ticks since the last call (FIFA 2005's name).
 int TIMER_elapsedticks(void);
 // Unnamed (in no symbol table): a timeout. Start it, wait for it, test it.
+void func_003E4EE8(void); // clears the tick bookkeeping
 void func_003E4F08(int ticks);
 void func_003E4F40(void);
 int func_003E4F80(void);
