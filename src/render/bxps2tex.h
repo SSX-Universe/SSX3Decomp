@@ -144,7 +144,14 @@ public:
                            eGMTexelFormat texelFormat, eGMClutFormat clutFormat, const char* clut, bool copy);
     void func_00366E90(tPS2TexInfo* info);
     void func_00366FE0(int value);
-    void func_00390198(int width, int height, char* buffer, char* data); // in its own _Unknown unit
+    // Texture swizzling for upload, each in its own _Unknown unit (unnamed): whole textures (func_0038FED0 4-bit,
+    // func_00390198 8-bit), their tiles (func_0038F9C0, func_0038FC48) and one block (func_0038F820, func_0038F930).
+    int func_0038F820(unsigned char* src, unsigned char* dst);
+    int func_0038F930(unsigned char* src, unsigned char* dst);
+    int func_0038F9C0(int width, int height, unsigned char* src, unsigned char* dst);
+    int func_0038FC48(int width, int height, unsigned char* src, unsigned char* dst);
+    int func_0038FED0(int width, int height, unsigned char* src, unsigned char* dst);
+    int func_00390198(int width, int height, char* buffer, char* data);
     // In its own _Unknown unit: sets two bits (35-36) of a texture's 64-bit register word at Info+0x38.
     void func_003691B0(int id, int value);
     // Negative IDs count as valid. The PSP keeps this table in cPSPGraphicsMan, whose IsValidTexture this is;
