@@ -642,10 +642,6 @@ Same three packet words. Retail moves the S float to an int through the stack (`
 `mfc1`. Ours uses `mfc1` and zero-extends S. A signed S (`*(int*)&s` or a signed union) crashes cc1plus ("insn does not
 satisfy its constraints", a sign_extend from an FPU register). A {float, float}/unsigned long union is worse (64%).
 
-## render/ps2graphicsman: `func_00385A38__12cPS2GridMeshPsiRC8t3Vector` (97.7%)
-
-The register choice for the three halfword stores differs. `index + index * 2` gets retail's shift-add address (`index * 3` gives `mult`). 2026-12-06: `pos * PackScale`, the vertex pointer taken first, `index * 3` in two spellings (79.42%, a mult) and member-by-member assignment in z, x, y order (97.35%) don't change it.
-
 ## camera/trigger/cameratriggervolumes: getBoundaryPointClosestTo__9cCTVolumeRC8t4Vectorf (99.10%)
 
 `cCTVolume::getBoundaryPointClosestTo`. Same size; the only differences are two swapped stack temporaries inside the

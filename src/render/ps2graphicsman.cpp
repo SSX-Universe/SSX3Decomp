@@ -2827,14 +2827,17 @@ void cPS2GridMesh::func_003856B8(t3Vector* verts, tARGB* colours, t2Vector* uvs)
 
 INCLUDE_ASM("render/ps2graphicsman", func_00385A38__12cPS2GridMeshPsiRC8t3Vector);
 #ifdef SKIP_ASM
-// 97.7%: register choice only (see docs/problematic_functions.md).
 void cPS2GridMesh::func_00385A38(short* verts, int index, const t3Vector& pos)
 {
-    t3Vector p(pos.x * PackScale, pos.y * PackScale, pos.z * PackScale);
-    short* v = &verts[index + index * 2];
-    v[2] = (int)p.z;
-    v[0] = (int)p.x;
-    v[1] = (int)p.y;
+    float scale = PackScale;
+    t3Vector p;
+    p.x = pos.x * scale;
+    p.y = pos.y * scale;
+    p.z = pos.z * scale;
+    int i = index * 3;
+    verts[i] = (short)p.x;
+    verts[i + 1] = (short)p.y;
+    verts[i + 2] = (short)p.z;
 }
 #endif
 
