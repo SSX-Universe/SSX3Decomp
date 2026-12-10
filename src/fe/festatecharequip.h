@@ -150,7 +150,7 @@ extern int D_004A11E0;
 extern tARGB kInvalidColour;
 extern tARGB kOriginalColour;
 // The colour of the "empty" row.
-extern tARGB D_004C6708;
+extern tARGB kColourEnabled;
 // The widget names of the six rows' texts and icons.
 extern const char* D_00441218[6];
 extern const char* D_00441230[6];
