@@ -117,6 +117,7 @@ public:
     /* 0x69CD0 */ tUnknownDeferViewState ViewStates[12];
     /* 0x6AED0 */ int Unknown6AED0;
     /* 0x6AED4 */ tUnknownPortRect Unknown6AED4[32]; // the scissor table (func_00364B88's)
+    /* 0x6AFD4 */ char Unknown6AFD4[0x12C]; // size 0x6B100 (cPS2GraphicsMan::Init's new)
 
     cPS2DeferManager(); // _Unknown/func_00394D50
     tUnknownDeferEntry* Find(const cDrawStateList* drawStateList, cTexKey texKey, unsigned char hash,

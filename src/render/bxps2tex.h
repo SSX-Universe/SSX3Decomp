@@ -89,6 +89,7 @@ extern tUnknownTexUsage gTexUsage[2000];
 // A texture memory manager (no source name). Size 0x23F0; only what decompiled code uses is declared. The
 // block table is used through mBlocks, which can point at its uncached address.
 struct tUnknownTexMemMan {
+    tUnknownTexMemMan() { mBlocks = mBlockData; } // inlined in cPS2GraphicsMan::Init's new
     tUnknownTexBlock* GetBlock(int block) { return &mBlocks[block]; }
     void func_00365E40(int base, int size, tPS2TexSlot* slots); // sets the memory range up
     void func_00365F68();                                       // switches to the uncached block table

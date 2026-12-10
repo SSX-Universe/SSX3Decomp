@@ -7,6 +7,7 @@
 extern "C" {
 #endif
 int sceGsSyncPath(int mode, unsigned short timeout);
+int sceGsResetPath(void);
 int sceGsResetGraph(short mode, short inter, short omode, short ffmode);
 
 // The GS set-up sceGsResetGraph chose (the SDK's sceGsGParam); only the first fields are declared.

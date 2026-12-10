@@ -10,6 +10,7 @@
 #include <string.h>
 #include "world/chunkresolve.h"
 #include "eamath.h"
+#include "_Unknown/tUnknownVu0Patch.h"
 #include "render/font.h"
 #include "ui/uivector.h"
 #include "visualfx/boardwakefx.h"
@@ -22,6 +23,8 @@
 #include "bx/memman.h"
 #include "eekernel.h"
 #include "libgraph.h"
+#include "libdev.h"
+#include "libdma.h"
 #include "realtimer.h"
 #include "render/bxps2tex.h"
 #include "render/bxps2intc.h"
@@ -51,6 +54,171 @@ int D_0044B960[24] = {0}; // unreferenced zeros after the modes
 unsigned int D_0044B9C0[4] = {0x6008000, 0, 0, 0};
 
 INCLUDE_ASM("render/ps2graphicsman", Init__15cPS2GraphicsMan);
+#ifdef SKIP_ASM
+extern t4Vector D_00504730[3]; // light set-up values Init fills (no source name; _Unknown/func_00393048)
+extern t4Vector D_00508380[4];
+extern t4Vector D_005083C0;
+
+// Sets the renderer up: the VU0 programs, the DMA/VIF/GIF/GS reset, the packet and upload buffers, the render
+// thread with its semaphores and the GS and DMA channel 0 interrupt handlers, the display modes, the defer and
+// texture managers, then the default draw state, dither, clear colour, brightness, display format and viewport.
+void cPS2GraphicsMan::Init()
+{
+    D_004A5A20.Unknown0 = sceDmaGetChan(0);
+    D_004A5A20.func_003912A8();
+    D_004A5A20.func_00391360();
+    mViewStackIdx = 0;
+    mViewportStackIdx = 0;
+    ViewportStack[0].Unknown01C = 0.0f;
+    CurrentView = ViewStack;
+    Unknown13E8 = reinterpret_cast<t4Matrix*>(0x70000000);
+    CurrentDisplayMode = -1;
+    sceDevVif0Reset();
+    func_003FE690();
+    func_003FEBC0();
+    sceGsResetPath();
+    sceDmaReset(1);
+    Unknown6B90 = 0;
+
+    char* vif = new ("VifBuff", 0, 0) char[0x199940];
+    Unknown5A10 = 0;
+    char* vifAligned = reinterpret_cast<char*>((reinterpret_cast<unsigned int>(vif) + 0x7F) & ~0x7F);
+    VifPtr = reinterpret_cast<unsigned long*>(vifAligned);
+    Unknown5A0C = vifAligned;
+    VifBuff = reinterpret_cast<unsigned long*>(vifAligned);
+    Unknown5A08 = vif;
+    char* gif = new ("GifBuff", 0, 0) char[0x4CC40];
+    Unknown5A24 = 0;
+    Unknown5A1C = gif;
+    char* gifAligned = reinterpret_cast<char*>((reinterpret_cast<unsigned int>(gif) + 0x7F) & ~0x7F);
+    Unknown5A20 = gifAligned;
+    GifBuff = gifAligned;
+    GifPtr = gifAligned;
+    SetLensFXCallBack(0, 0);
+
+    *reinterpret_cast<volatile int*>(0x1000E010) = 0xA006;
+    *reinterpret_cast<volatile int*>(0x10009000) = 0x81;
+    *reinterpret_cast<volatile int*>(0x1000A000) = 0x81;
+    *reinterpret_cast<volatile int*>(0x10003000) = 1;
+    *reinterpret_cast<volatile int*>(0x10003C10) = 9;
+    *reinterpret_cast<volatile int*>(0x10003C20) = 0;
+    for (int i = 0; i < 10000; i++) {
+    }
+    reinterpret_cast<unsigned long*>(0x70000000)[1] = 0;
+    reinterpret_cast<unsigned long*>(0x70000000)[0] = 0;
+    while (*reinterpret_cast<volatile int*>(0x10009000) & 0x100) {
+    }
+    *reinterpret_cast<volatile int*>(0x10009010) = 0x80000000;
+    *reinterpret_cast<volatile int*>(0x10009020) = 1;
+    *reinterpret_cast<volatile int*>(0x10009000) = 0x101;
+    while (*reinterpret_cast<volatile int*>(0x10009000) & 0x100) {
+    }
+    while (*reinterpret_cast<volatile int*>(0x1000A000) & 0x100) {
+    }
+    while (*reinterpret_cast<volatile int*>(0x10003C00) & 0x1F000003) {
+    }
+    while ((*reinterpret_cast<volatile unsigned long*>(0x12001000) & 0xC000) != 0x4000) {
+    }
+
+    Unknown5A8C = 0;
+    Unknown5A90[0] = 0;
+    Unknown5A90[1] = 0;
+    Unknown5A98 = -1;
+    Unknown5AA4 = 1;
+    Unknown5AB8 = 1;
+    Unknown5ABC = 0;
+    struct SemaParam sema;
+    memset(&sema, 0, sizeof(sema));
+    sema.maxCount = 0x10;
+    sema.initCount = 0;
+    SemaId = CreateSema(&sema);
+    sema.maxCount = 1;
+    sema.initCount = 1;
+    Unknown5ACC = CreateSema(&sema);
+    struct ThreadParam thread;
+    memset(&thread, 0, 0x30);
+    thread.stackSize = 0x1000;
+    thread.status = 0x10;
+    thread.entry = func_00382740;
+    thread.stack = Unknown5AE0;
+    thread.gpReg = &_gp;
+    thread.initPriority = 5;
+    thread.currentPriority = 5;
+    thread.attr = 0;
+    thread.option = 0;
+    ThreadId = CreateThread(&thread);
+    DisableIntc(2);
+    IntcHandlerId = AddIntcHandler2(2, func_003825C0, 0, this);
+    EnableIntc(2);
+    DisableDmac(1);
+    DmacHandlerId = AddDmacHandler2(1, func_00382650, 0, this);
+    EnableDmac(1);
+    StartThread(ThreadId, this);
+
+    EnumerateDisplayModes();
+    mpDeferMan = new ("DEFER MAN", 0, 0) cPS2DeferManager;
+    mpDeferMan->func_003629B8();
+    mpTexMan = new ("TEX MAN", 0, 0) cPS2TexMan;
+    mpTexMan->func_00366FE8();
+    gPS2IntC.func_00361EB8();
+    SetDefaultDrawState();
+    Unknown59D0 = 1;
+    int dither[16] = {0, 4, 1, 5, 6, 2, 7, 3, 1, 5, 0, 4, 7, 3, 6, 2};
+    func_0037C198(dither);
+    SetScreenClearColour(tRGB(0.0f, 0.0f, 0.0f));
+    Unknown59E8 = 1;
+    Unknown59FC = 1.0f;
+    func_0037C570(tRGB(1.0f, 1.0f, 1.0f));
+    SetScreenBrightness(0.0f);
+    SetTVDisplayFormat(static_cast<GMDisplayFormat>(0));
+    SetDTV(false);
+    SetViewportWindow(tRect(0.0f, 0.0f, static_cast<float>(GetScreenWidth()), static_cast<float>(GetScreenHeight())),
+                      true);
+    IdentityView();
+    Unknown6D14 = 0;
+
+    D_00504730[0].x = 1.73f;
+    D_00504730[0].y = 0.5f;
+    D_00504730[0].z = 6.0f;
+    D_00504730[0].w = 0.0f;
+    D_00504730[1].x = -0.948683f;
+    D_00504730[1].y = 0.316228f;
+    D_00504730[1].z = -1.73f;
+    D_00504730[1].w = 0.5f;
+    D_00504730[2].x = -6.0f;
+    D_00508380[0].x = 1.0f;
+    D_00508380[0].y = 1.0f;
+    D_00508380[0].z = 0.85f;
+    D_00508380[0].w = 1.0f;
+    D_00508380[1].x = 0.6f;
+    D_00508380[1].y = 0.6f;
+    D_00508380[1].z = 0.7f;
+    D_00508380[1].w = 1.0f;
+    D_00508380[2].x = 0.3f;
+    D_00508380[2].y = 0.5f;
+    D_00508380[2].z = 0.3f;
+    D_00508380[2].w = 1.0f;
+    D_00508380[3].x = 0.15f;
+    D_00508380[3].y = 0.15f;
+    D_00508380[3].z = 0.15f;
+    D_00508380[3].w = 128.0f;
+    D_005083C0.x = 1.0f;
+    D_005083C0.y = 1.0f;
+    D_005083C0.z = 1.0f;
+    D_005083C0.w = 1.0f;
+
+    Unknown6C50 = 0;
+    for (int i = 0; i < 4; i++) {
+        Unknown6C54[i] = 0;
+    }
+    Unknown5A28 = 0;
+    Unknown5A2C = 0;
+    for (int i = 0; i < 2; i++) {
+        RenderFullScreenEffects(i);
+    }
+    RenderFullScreenEffects(-1);
+}
+#endif
 
 INCLUDE_ASM("render/ps2graphicsman", Purge__15cPS2GraphicsMan);
 #ifdef SKIP_ASM
@@ -3892,11 +4060,11 @@ bool cPS2GraphicsMan::func_00382730()
 }
 #endif
 
-INCLUDE_ASM("render/ps2graphicsman", func_00382740__15cPS2GraphicsMan);
+INCLUDE_ASM("render/ps2graphicsman", func_00382740__15cPS2GraphicsManPv);
 #ifdef SKIP_ASM
-void cPS2GraphicsMan::func_00382740()
+void cPS2GraphicsMan::func_00382740(void* arg)
 {
-    func_00382760();
+    static_cast<cPS2GraphicsMan*>(arg)->func_00382760();
 }
 #endif
 

@@ -334,6 +334,7 @@ public:
     float GetScreenBrightness();
     virtual bool SetDisplayMode(int mode); // slot 4
     virtual cGridMesh* CreateGridMesh(int width, int height, int flags);
+    virtual void Init();
     virtual void SetDTV(bool dtv);
     virtual void SetScreenClearColour(const tRGB& colour);
     virtual tRect GetViewportWindow();
@@ -417,7 +418,7 @@ public:
     int func_0037BC40(int width, int height, int psm1, int psm2, int zpsm); // GS memory for the buffers, in blocks
     bool func_003826E0();
     bool func_00382730();
-    void func_00382740();
+    static void func_00382740(void* arg); // the render thread's entry (arg is the manager)
     void func_00382760();
     void SetLensFXCallBack(void (*callback)(void* data), void* data);
     void update();
@@ -466,12 +467,12 @@ public:
     /* 0x59FC */ float Unknown59FC; // clamped to 0..2 (func_00395580; the July 17 SetScreenBrightness)
     /* 0x5A00 */ unsigned long* VifPtr; // where the next DMA packet is written (VifPtr, VifBuff, GifPtr, GifBuff: July 17 asserts "VifPtr - VifBuff <= kVifBuffSize")
     /* 0x5A04 */ unsigned long* VifBuff; // the start of this frame's packet buffer
-    /* 0x5A08 */ char Unknown5A08[0x4];
+    /* 0x5A08 */ char* Unknown5A08; // the packet buffers' allocation (Init; VifPtr and VifBuff are it aligned to 0x80)
     /* 0x5A0C */ char* Unknown5A0C; // two 0xCCC80-byte packet buffers, one per frame (DrawFrame swaps them)
     /* 0x5A10 */ int Unknown5A10;   // which packet buffer this frame writes
     /* 0x5A14 */ char* GifPtr; // where the next texture upload is written (cPS2DeferManager::func_00363490)
     /* 0x5A18 */ char* GifBuff; // the start of this frame's upload buffer
-    /* 0x5A1C */ char Unknown5A1C[0x4];
+    /* 0x5A1C */ char* Unknown5A1C; // the upload buffers' allocation (Init)
     /* 0x5A20 */ char* Unknown5A20; // two 0x26600-byte texture upload buffers
     /* 0x5A24 */ int Unknown5A24;   // which upload buffer this frame writes
     /* 0x5A28 */ unsigned long* Unknown5A28; // the menu vertex packet func_0037A260 started (func_0037A430 sends it)
@@ -519,7 +520,8 @@ public:
     /* 0x5AC8 */ int SemaId; // signalled from the interrupt handlers
     /* 0x5ACC */ int Unknown5ACC; // a semaphore guarding the frame hand-over (DrawFrame)
     /* 0x5AD0 */ int ThreadId; // the render thread
-    /* 0x5AD4 */ char Unknown5AD4[0x100C];
+    /* 0x5AD4 */ char Unknown5AD4[0xC];
+    /* 0x5AE0 */ char Unknown5AE0[0x1000]; // the render thread's stack (Init)
     /* 0x6AE0 */ unsigned int ScreenClearColour; // 0xBBGGRR
     /* 0x6AE4 */ char Unknown6AE4[0xC];
     /* 0x6AF0 */ t4Matrix Unknown6AF0;
@@ -529,7 +531,9 @@ public:
     /* 0x6B90 */ int Unknown6B90; // PopViewport clears it
     /* 0x6B94 */ tTVDisplayFormat mTVDisplayFormat;
     /* 0x6BA8 */ char Unknown6BA8[0x8];
-    /* 0x6BB0 */ char mIrradiance[0xB4]; // the cIrradiance GetIrradiance returns (size not checked)
+    /* 0x6BB0 */ char mIrradiance[0xA0]; // the cIrradiance GetIrradiance returns (cIrradiance is 0xA0)
+    /* 0x6C50 */ int Unknown6C50;    // Init clears it
+    /* 0x6C54 */ int Unknown6C54[4]; // Init clears them
     // Per-view copies of the effect statics (func_0036ABA0, func_00390458, func_0036C740).
     /* 0x6C64 */ struct tUnknownDepthFogState {
         float NearPlane;

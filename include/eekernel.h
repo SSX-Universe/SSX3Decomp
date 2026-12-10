@@ -69,6 +69,7 @@ int AddDmacHandler(int channel, int (*handler)(int channel), int next);
 int EnableDmac(int channel);
 int RemoveIntcHandler(int cause, int id);
 int DisableDmac(int channel);
+int AddDmacHandler2(int channel, int (*handler)(int channel, void* arg, void* addr), int next, void* arg);
 int RemoveDmacHandler(int channel, int id);
 #ifdef __cplusplus
 }
