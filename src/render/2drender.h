@@ -22,6 +22,8 @@ public:
                   const struct t3Matrix& transform);
     void drawRotRect(struct tBxVertex* verts, const struct tRect& rect, const struct tRect& uv,
                      const struct t3Matrix& transform);
+    // Unnamed (devvy: drawRect(verts, rect)): sets the four vertex positions from {x, y, w, h} and draws the quad.
+    void func_0038E118(struct tUnknownMenuVertex* verts, const float* rect);
 };
 
 // The 2D renderer (small data; its name isn't known).
