@@ -725,6 +725,7 @@ void cOVStateHUD1P::renderGlowStrip(const tARGB& colour, t2Vector& pos, float wi
 }
 #endif
 
+// 93.39%, see docs/problematic_functions.md.
 INCLUDE_ASM("fe/ovstatehud", renderUberChar__13cOVStateHUD1PPCQ213cOVStateHUD1P7tHUDDefPQ213cOVStateHUD1P13tHUDRiderInfoiiR8t2VectorRC8t2Vectorii);
 #ifdef SKIP_ASM
 // "UBERSUPER" (unnamed .sdata pointer; see docs/unnamed_symbols.md).
@@ -753,8 +754,9 @@ void cOVStateHUD1P::renderUberChar(const tHUDDef* defs, tHUDRiderInfo* info, int
     colour.R = 1.0f;
     colour.G = 1.0f;
     colour.B = 1.0f;
+    tARGB* c = &colour;
     if (kind == 2) {
-        defs[element].getColour(colour);
+        defs[element].getColour(*c);
     }
     text[0] = D_004A21C8[idx];
     defs[element].getPos(pos);
@@ -775,10 +777,10 @@ void cOVStateHUD1P::renderUberChar(const tHUDDef* defs, tHUDRiderInfo* info, int
         size.x *= bkgdScale.x;
         size.y *= bkgdScale.y;
         calcElemPos(at, pos, size, one, defs[element].pivotX, defs[element].pivotY, mode);
-        bkgd->getColour(colour);
+        bkgd->getColour(*c);
         mpHUDFont->Color = colour;
         cGraphicsMan::TheGraphicsMan->CurrentDrawState()->setDrawLayer(bkgd->layer + layer);
-        renderBitmap(mpGenTexElem[0], at, size, one, colour);
+        renderBitmap(mpGenTexElem[0], at, size, one, *c);
         if (kind == 2 && info->uberGlowFrame >= 0.0f) {
             int under = layer - 1;
             cGraphicsMan::TheGraphicsMan->CurrentDrawState()->setDrawLayer(bkgd->layer + under);
