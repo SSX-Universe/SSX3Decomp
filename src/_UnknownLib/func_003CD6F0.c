@@ -2,53 +2,51 @@
 
 INCLUDE_ASM("_UnknownLib/func_003CD6F0", func_003CD6F0);
 #ifdef SKIP_ASM
-// Only what this function uses is declared (no source names); the bit reader is func_003CD1F8.
+// The MicroTalk decoder's state; only what this function uses is declared.
 typedef struct {
-    const unsigned char* Unknown000; // the next byte
-    unsigned int Unknown004;         // the bit buffer
-    int Unknown008;                  // the number of bits in it
-    int Unknown00C;
-    int Unknown010;
-    float Unknown014[64];            // a geometric ramp
-    int Unknown114[12];
-    int Unknown144[12];
-    char Unknown174[0x680 - 0x174];
-    int Unknown680;
-} tUnknownDecoder;
+    const unsigned char* Unknown00; // the next byte
+    unsigned int Unknown04;         // the bit buffer
+    int Unknown08;                  // the number of bits in it
+    int Unknown0C;                  // the reduced-bandwidth flag
+    int Unknown10;                  // the voiced threshold
+    float Unknown14[64];            // the fixed-gain table
+    float Unknown114[12];           // the reflection coefficients
+    float Unknown144[12];           // the filter history
+    float Unknown174[324];          // the adaptive codebook
+} tUnknownUtkState;
 
-unsigned int func_003CD1F8(tUnknownDecoder* decoder, int count);
+unsigned int func_003CD1F8(tUnknownUtkState* stream, int count); // reads count bits
 
-// Starts decoding a block at data into decoder; with `parse` set, reads the header (a flag, two sizes and a
-// table ramp) and clears the work buffers (name unknown).
-void func_003CD6F0(int unused, const unsigned char* data, tUnknownDecoder* decoder, int parse)
+// Starts a MicroTalk decoder on new data (CMTBLKDecf_initmut in DevvyDont's decomp; name kept func_): points the bit
+// reader at the data with its first byte loaded. A whole init also reads the stream header (the reduced-bandwidth flag,
+// the voiced threshold and the 64-entry fixed-gain table) and clears the reflection coefficients, filter history and
+// adaptive codebook.
+void func_003CD6F0(char* decoder, unsigned char* data, char* stateMem, int wholeInit)
 {
-    float base;
-    float* ramp;
+    tUnknownUtkState* utkState = (tUnknownUtkState*)stateMem;
+    int n;
+    float gainStep;
     int i;
-    int* clear;
-    int* clear2;
-    decoder->Unknown008 = 8;
-    decoder->Unknown000 = data + 1;
-    decoder->Unknown004 = *data;
-    if (parse) {
-        decoder->Unknown00C = func_003CD1F8(decoder, 1);
-        decoder->Unknown010 = 0x20 - func_003CD1F8(decoder, 4);
-        decoder->Unknown014[0] = (float)(func_003CD1F8(decoder, 4) + 1) * 8.0f;
-        base = (float)func_003CD1F8(decoder, 6) * 0.00100000005f + 1.04f;
-        ramp = decoder->Unknown014;
-        for (i = 62; i >= 0; i--) {
-            ramp[1] = ramp[0] * base;
-            ramp++;
+
+    utkState->Unknown08 = 8;
+    utkState->Unknown00 = data + 1;
+    utkState->Unknown04 = *data;
+    if (wholeInit != 0) {
+        utkState->Unknown0C = func_003CD1F8(utkState, 1);
+        utkState->Unknown10 = 0x20 - func_003CD1F8(utkState, 4);
+        n = func_003CD1F8(utkState, 4);
+        utkState->Unknown14[0] = (float)(unsigned)(n + 1) * 8.0f;
+        i = func_003CD1F8(utkState, 6);
+        gainStep = (float)(unsigned)i * 0.001f + 1.04f;
+        for (i = 1; i < 64; i++) {
+            utkState->Unknown14[i] = utkState->Unknown14[i - 1] * gainStep;
         }
-        clear = decoder->Unknown114;
-        clear2 = decoder->Unknown144;
-        for (i = 11; i >= 0; i--) {
-            *clear++ = 0;
-            *clear2++ = 0;
+        for (i = 0; i < 12; i++) {
+            utkState->Unknown114[i] = 0;
+            utkState->Unknown144[i] = 0;
         }
-        clear = &decoder->Unknown680;
-        for (i = 0x143; i >= 0; i--) {
-            *clear-- = 0;
+        for (i = 323; i >= 0; i--) {
+            utkState->Unknown174[i] = 0;
         }
     }
 }
