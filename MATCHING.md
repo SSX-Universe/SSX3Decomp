@@ -11,14 +11,14 @@ Snapshot as of 2026-12-10.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 13,449 | 95.65% |
+| Matching | 13,449 | 95.64% |
 | Partial | 316 | 2.25% |
-| Not started | 296 | 2.11% |
-| **Total** | **14,061** | |
+| Not started | 297 | 2.11% |
+| **Total** | **14,062** | |
 
-Code matched: 2,470,660 of 3,135,468 bytes (78.80%).
+Code matched: 2,470,660 of 3,135,828 bytes (78.79%).
 
-Not counted above: 1,045 functions (198,020 bytes) in asm segments with no source file. They are the Sony SDK libraries, the toolchain's libc and libgcc, and hand-written assembly, which stay asm (see the roadmap in AGENTS.md).
+Not counted above: 1,044 functions (197,664 bytes) in asm segments with no source file. They are the Sony SDK libraries, the toolchain's libc and libgcc, and hand-written assembly, which stay asm (see the roadmap in AGENTS.md).
 
 ## Per-file summary
 
@@ -2842,6 +2842,10 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `DeletePersonaMenu<cDebugLobbyScreen::OnDeletePersona>::DeletePersonaMenu(cDebugLobbyScreen::OnDeletePersona const &)` | Matching | 0.00% | 232 |
 
+### `_Unknown/func_001DACB8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
 ### `_Unknown/func_001DAE20`
 
 1 matching, 0 partial, 0 not started (1 total)
@@ -4334,10 +4338,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 0 matching, 0 partial, 1 not started (1 total)
 
-### `_Unknown/func_002BA448`
-
-0 matching, 0 partial, 1 not started (1 total)
-
 ### `_Unknown/func_002BA6B0`
 
 0 matching, 0 partial, 1 not started (1 total)
@@ -5669,10 +5669,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `func_00360D90()` | Matching | 100.00% | 8 |
-
-### `_Unknown/func_003615D8`
-
-0 matching, 0 partial, 1 not started (1 total)
 
 ### `_Unknown/func_00361D48`
 
@@ -17569,6 +17565,10 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cBankSys::SFX_Bank(int)` | Matching | 0.00% | 32 |
 | `cBankSys::SFX_Patch(int)` | Matching | 0.00% | 32 |
 
+### `inline/banksys_2BA448`
+
+0 matching, 0 partial, 1 not started (1 total)
+
 ### `inline/being_140680`
 
 15 matching, 0 partial, 0 not started (15 total)
@@ -19048,6 +19048,10 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFlexRailNode::updateIntersectInfo(tIntersectInfo &)` | Matching | 0.00% | 8 |
 | `cFlexRailNode::getMesh(int)` | Matching | 0.00% | 8 |
 | `cFlexRailNode::isFlexRail(void) const` | Matching | 0.00% | 8 |
+
+### `inline/flexrailnode_3615D8`
+
+0 matching, 0 partial, 1 not started (1 total)
 
 ### `inline/floatingnode_361768`
 
