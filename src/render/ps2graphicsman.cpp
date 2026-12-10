@@ -843,11 +843,15 @@ extern char D_12B0[];
 extern char D_12B8[];
 extern int D_004A4380;
 
-// 84.94%: register allocation; see docs/problematic_functions.md.
 // Draws a strip of menu vertices in packets of at most 0x48, each overlapping the last by two.
 void cPS2GraphicsMan::func_00379860(int numVertices, const tUnknownMenuVertex* vertices)
 {
-    unsigned int microAddr = (D_004A4380 != 0 ? reinterpret_cast<unsigned int>(D_12B0) : reinterpret_cast<unsigned int>(D_12B8)) >> 3;
+    unsigned int microAddr;
+    if (D_004A4380) {
+        microAddr = reinterpret_cast<unsigned int>(D_12B0) >> 3;
+    } else {
+        microAddr = reinterpret_cast<unsigned int>(D_12B8) >> 3;
+    }
     D_004A4380 = 0;
     m_pCurrentDrawState->Unknown0[0] = (m_pCurrentDrawState->Unknown0[0] & ~0x3C0) | 0xC0;
     m_pCurrentDrawState->UnknownC &= 0xC0000000;
@@ -855,7 +859,7 @@ void cPS2GraphicsMan::func_00379860(int numVertices, const tUnknownMenuVertex* v
         func_0037D968();
     }
     int gsReg0;
-    int tag;
+    unsigned long tag;
     if (m_pCurrentDrawState->m_textureState.m_texid[0] >= 0) {
         gsReg0 = 0x5C;
         tag = 0x412;
@@ -865,24 +869,25 @@ void cPS2GraphicsMan::func_00379860(int numVertices, const tUnknownMenuVertex* v
     }
     tUnknownScratchpadRing* ring = D_004A4474;
     unsigned long* start = VifPtr;
-    char* out = ring->func_0038F460(reinterpret_cast<char*>(VifPtr), -1, 0);
-    int size = ring->DefaultSize * 16;
-    char* limit = out + size;
+    unsigned long* q = reinterpret_cast<unsigned long*>(ring->func_0038F460(reinterpret_cast<char*>(start), -1, 0));
+    int blockSize = ring->DefaultSize;
+    unsigned long* limit = reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(q) + blockSize * 16);
     while (numVertices >= 3) {
         int n = numVertices < 0x49 ? numVertices : 0x48;
         int quads = n * 3;
         numVertices -= n;
-        if (!(out + (quads + 5) * 16 < limit)) {
-            VifPtr = reinterpret_cast<unsigned long*>(ring->func_0038F668(out, 4));
-            out = ring->func_0038F460(reinterpret_cast<char*>(VifPtr), -1, 0);
-            limit = out + size;
+        if (q + (quads + 5) * 2 >= limit) {
+            int size = blockSize * 16;
+            VifPtr = reinterpret_cast<unsigned long*>(ring->func_0038F668(reinterpret_cast<char*>(q), 4));
+            q = reinterpret_cast<unsigned long*>(ring->func_0038F460(reinterpret_cast<char*>(VifPtr), -1, 0));
+            limit = reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(q) + size);
         }
-        unsigned long* q = reinterpret_cast<unsigned long*>(out);
         q[0] = (quads + 4) | 0x10000000;
         q[1] = 0;
         q[2] = 0;
-        q[3] = static_cast<unsigned long>(((quads + 2) << 16) | 0x6C008000) << 32;
-        q[4] = (n | 0x8000) | (static_cast<unsigned long>(gsReg0) << 47) | (0x8000UL << 31) | (0xC000UL << 46);
+        q[3] = static_cast<unsigned long>(static_cast<unsigned int>(((quads + 2) << 16) | 0x6C008000)) << 32;
+        q[4] = static_cast<unsigned long>(n) | (1UL << 15) | (1UL << 46) | (static_cast<unsigned long>(gsReg0) << 47) |
+               (3UL << 60);
         q[5] = tag;
         q[6] = static_cast<long>(n) * 3;
         q[7] = 0;
@@ -892,14 +897,14 @@ void cPS2GraphicsMan::func_00379860(int numVertices, const tUnknownMenuVertex* v
         while (count--) {
             *dst++ = *vertices++;
         }
-        q = reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(q) + n * 0x30);
-        vertices -= 2;
         numVertices += 2;
+        vertices -= 2;
+        q = reinterpret_cast<unsigned long*>(reinterpret_cast<tUnknownMenuVertex*>(q) + n);
         q[0] = 0;
         q[1] = static_cast<unsigned long>(microAddr | 0x14000000) << 32;
-        out = reinterpret_cast<char*>(q + 2);
+        q += 2;
     }
-    VifPtr = reinterpret_cast<unsigned long*>(ring->func_0038F668(out, 4));
+    VifPtr = reinterpret_cast<unsigned long*>(ring->func_0038F668(reinterpret_cast<char*>(q), 4));
     AddDMAToWorld(start, VifPtr, false);
     m_pCurrentDrawState->Unknown0[0] &= ~0x3C0;
     m_pCurrentDrawState->UnknownC &= 0xC0000000;
