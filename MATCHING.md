@@ -29,7 +29,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `worldpainter/worldpainterquery` | 238 | 0 | 0 | 238 |
 | `online/lobbyman` | 186 | 0 | 0 | 186 |
 | `util/menu` | 172 | 1 | 0 | 173 |
-| `scripter/ssxscriptengine` | 170 | 2 | 0 | 172 |
+| `scripter/ssxscriptengine` | 138 | 2 | 0 | 140 |
 | `fe/festatenetcreate` | 134 | 1 | 0 | 135 |
 | `render/ps2graphicsman` | 122 | 11 | 0 | 133 |
 | `inseq/inseq` | 132 | 0 | 0 | 132 |
@@ -153,6 +153,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `object/splinemodifier` | 29 | 0 | 0 | 29 |
 | `inline/memblockman_3200E8` | 28 | 0 | 0 | 28 |
 | `object/modifierblock` | 28 | 0 | 0 | 28 |
+| `scripter/ssxinseq` | 28 | 0 | 0 | 28 |
 | `animation/animmodel` | 24 | 3 | 0 | 27 |
 | `inline/ai_144070` | 27 | 0 | 0 | 27 |
 | `inline/fefullkeyboard_1DE288` | 27 | 0 | 0 | 27 |
@@ -575,6 +576,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `realcore/system/cmn/systask` | 4 | 0 | 0 | 4 |
 | `render/screentint` | 4 | 0 | 0 | 4 |
 | `scripter/scriptentitycam` | 4 | 0 | 0 | 4 |
+| `scripter/scriptobjgs` | 4 | 0 | 0 | 4 |
 | `snd/cmn/salloc` | 4 | 0 | 0 | 4 |
 | `snd/cmn/satospkr` | 3 | 1 | 0 | 4 |
 | `sound/banksys` | 4 | 0 | 0 | 4 |
@@ -612,6 +614,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `inline/scriptentity_284888` | 3 | 0 | 0 | 3 |
 | `inline/scriptobj_2847C8` | 3 | 0 | 0 | 3 |
 | `inline/scriptobjevent_284950` | 3 | 0 | 0 | 3 |
+| `inline/scriptobjgs_2848D8` | 3 | 0 | 0 | 3 |
 | `inline/uianimation_3A4778` | 3 | 0 | 0 | 3 |
 | `intersect/worldinttypes` | 2 | 1 | 0 | 3 |
 | `lib/spch/spchrand` | 3 | 0 | 0 | 3 |
@@ -621,7 +624,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `realcore/codec/cmn/unpack` | 3 | 0 | 0 | 3 |
 | `realcore/std/cmn/ustrspf` | 3 | 0 | 0 | 3 |
 | `realcore/system/ps2/inittmr` | 3 | 0 | 0 | 3 |
-| `scripter/scriptobjgs` | 3 | 0 | 0 | 3 |
 | `shape/cmn/shpclone` | 3 | 0 | 0 | 3 |
 | `shape/cmn/shpsize` | 3 | 0 | 0 | 3 |
 | `shape/cmn/shpsubs` | 1 | 2 | 0 | 3 |
@@ -636,8 +638,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/tUnknownSetupReadyEvent` | 2 | 0 | 2 | 4 |
 | `ai/motion/staticmotion` | 2 | 0 | 0 | 2 |
 | `animation/dcmpmain` | 2 | 0 | 0 | 2 |
-| `be/bestatepost` | 2 | 0 | 0 | 2 |
-| `be/bestatepre` | 2 | 0 | 0 | 2 |
 | `be/bestaterace` | 2 | 0 | 0 | 2 |
 | `dirtysock/dirtylibps2` | 2 | 0 | 0 | 2 |
 | `fe/fe` | 2 | 0 | 0 | 2 |
@@ -653,6 +653,8 @@ Only files with at least one Matching or Partial function are listed here; files
 | `inline/beintplayer_15BC88` | 2 | 0 | 0 | 2 |
 | `inline/beintreward_15BB00` | 2 | 0 | 0 | 2 |
 | `inline/beintsavefile_15C6D8` | 2 | 0 | 0 | 2 |
+| `inline/bestatepost_15C8B0` | 2 | 0 | 0 | 2 |
+| `inline/bestatepre_15C830` | 2 | 0 | 0 | 2 |
 | `inline/bestaterace_15C870` | 2 | 0 | 0 | 2 |
 | `inline/boardsparkfx_2F7AD8` | 2 | 0 | 0 | 2 |
 | `inline/boardtrailfx_2F7B00` | 2 | 0 | 0 | 2 |
@@ -709,6 +711,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `realcore/system/cmn/validadr` | 2 | 0 | 0 | 2 |
 | `render/bezierman` | 2 | 0 | 0 | 2 |
 | `render/detailSystem` | 2 | 0 | 0 | 2 |
+| `render/plants` | 2 | 0 | 0 | 2 |
 | `render/visualeffectstest` | 2 | 0 | 0 | 2 |
 | `shape/cmn/locatshp` | 2 | 0 | 0 | 2 |
 | `shape/cmn/shpdepth` | 2 | 0 | 0 | 2 |
@@ -1143,8 +1146,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_0038DC20` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0038DC28` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0038DC48` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_0038EE78` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_0038F2A8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0038F7B0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0038F930` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0038F9C0` | 1 | 0 | 0 | 1 |
@@ -5737,22 +5738,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `func_0038DC48()` | Matching | 100.00% | 8 |
-
-### `_Unknown/func_0038EE78`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cPlants::update` | Matching | 99.57% | 1072 |
-
-### `_Unknown/func_0038F2A8`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cPlants::getDeformationMatrix(t4Vector const &)` | Matching | 99.95% | 88 |
 
 ### `_Unknown/func_0038F7B0`
 
@@ -13693,24 +13678,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cBEPreRaceState::onExit` | Matching | 95.69% | 104 |
 | `cBEPostRaceState::onExit` | Matching | 95.38% | 96 |
 
-### `be/bestatepost`
-
-2 matching, 0 partial, 0 not started (2 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cBEPostRaceState::purgeState` | Matching | 0.00% | 40 |
-| `cBEPostRaceState::cBEPostRaceState(void)` | Matching | 0.00% | 24 |
-
-### `be/bestatepre`
-
-2 matching, 0 partial, 0 not started (2 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cBEPreRaceState::purgeState` | Matching | 0.00% | 40 |
-| `cBEPreRaceState::cBEPreRaceState(void)` | Matching | 0.00% | 24 |
-
 ### `be/bestaterace`
 
 2 matching, 0 partial, 0 not started (2 total)
@@ -17755,6 +17722,24 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `cBERules::reset` | Matching | 0.00% | 40 |
 
+### `inline/bestatepost_15C8B0`
+
+2 matching, 0 partial, 0 not started (2 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cBEPostRaceState::purgeState` | Matching | 0.00% | 40 |
+| `cBEPostRaceState::cBEPostRaceState(void)` | Matching | 0.00% | 24 |
+
+### `inline/bestatepre_15C830`
+
+2 matching, 0 partial, 0 not started (2 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cBEPreRaceState::purgeState` | Matching | 0.00% | 40 |
+| `cBEPreRaceState::cBEPreRaceState(void)` | Matching | 0.00% | 24 |
+
 ### `inline/bestaterace_15C870`
 
 2 matching, 0 partial, 0 not started (2 total)
@@ -20592,6 +20577,16 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cScriptObjEvent::~cScriptObjEvent(void)` | Matching | 0.00% | 104 |
 | `cScriptObjEvent::GetNumScriptEntities` | Matching | 0.00% | 8 |
 | `cScriptObjEvent::GetScriptEntity(int)` | Matching | 0.00% | 8 |
+
+### `inline/scriptobjgs_2848D8`
+
+3 matching, 0 partial, 0 not started (3 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cScriptObjGS::~cScriptObjGS(void)` | Matching | 0.00% | 104 |
+| `cScriptObjGS::GetNumScriptEntities` | Matching | 0.00% | 8 |
+| `cScriptObjGS::GetScriptEntity(int)` | Matching | 0.00% | 8 |
 
 ### `inline/scriptobjrider_284878`
 
@@ -25227,6 +25222,15 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `tParticleEmitter::nextRand(float &)` | Matching | 90.00% | 40 |
 | `tParticleEmitter::stopMotion` | Matching | 83.33% | 24 |
 
+### `render/plants`
+
+2 matching, 0 partial, 0 not started (2 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cPlants::getDeformationMatrix(t4Vector const &)` | Matching | 99.95% | 88 |
+| `cPlants::update` | Matching | 99.57% | 1072 |
+
 ### `render/playerlights`
 
 5 matching, 0 partial, 0 not started (5 total)
@@ -25913,13 +25917,14 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `scripter/scriptobjgs`
 
-3 matching, 0 partial, 0 not started (3 total)
+4 matching, 0 partial, 0 not started (4 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `cScriptObjGS::~cScriptObjGS(void)` | Matching | 0.00% | 104 |
-| `cScriptObjGS::GetNumScriptEntities` | Matching | 0.00% | 8 |
-| `cScriptObjGS::GetScriptEntity(int)` | Matching | 0.00% | 8 |
+| `cScriptObjGS::OnInSeqKeyEvent(cScriptPlayerEntity *, int, float, int)` | Matching | 100.00% | 32 |
+| `cScriptObjGS::cScriptObjGS(void)` | Matching | 94.00% | 80 |
+| `cScriptObjGS::OnEndObjectUse(int)` | Matching | 87.50% | 32 |
+| `cScriptObjGS::IsMatchingEntity(cScriptPlayerEntity *, int)` | Matching | 75.00% | 16 |
 
 ### `scripter/scriptobjrider`
 
@@ -25965,9 +25970,44 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cScriptSoundBankManager::UnlinkBank(int)` | Matching | 94.44% | 72 |
 | `cScriptSoundBankManager::GetBankInfo(int)` | Matching | 94.44% | 72 |
 
+### `scripter/ssxinseq`
+
+28 matching, 0 partial, 0 not started (28 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `GetSSXScriptHeader(cScriptPlayerMain*)` | Matching | 100.00% | 8 |
+| `GetSSXCameraManualHeader(cScriptPlayerEntity*)` | Matching | 100.00% | 8 |
+| `func_0027C0C0(const char*, int, int)` | Matching | 100.00% | 48 |
+| `GetSSXCameraManualFrame(cScriptPlayerEntity*, tSSXFrameCameraManual*)` | Matching | 100.00% | 440 |
+| `GetSSXCameraTargetHeader(cScriptPlayerEntity*)` | Matching | 100.00% | 8 |
+| `func_0027C2D0(const char*, int, int)` | Matching | 100.00% | 48 |
+| `GetSSXCameraTargetFrame(cScriptPlayerEntity*, tSSXFrameCameraTarget*)` | Matching | 100.00% | 440 |
+| `GetSSXCameraSubjectHeader(cScriptPlayerEntity*)` | Matching | 100.00% | 8 |
+| `func_0027C4E0(const char*, int, int)` | Matching | 100.00% | 48 |
+| `GetSSXCameraSubjectFrame(cScriptPlayerEntity*, tSSXFrameCameraSubject*)` | Matching | 100.00% | 400 |
+| `GetSSXCameraAlgorithmicHeader(cScriptPlayerEntity*)` | Matching | 100.00% | 8 |
+| `func_0027C6C8(const char*, int, int)` | Matching | 100.00% | 48 |
+| `GetSSXCameraAlgorithmicFrame(cScriptPlayerEntity*, tSSXFrameCameraAlgorithmic*)` | Matching | 100.00% | 400 |
+| `GetSSXCameraManagerHeader(cScriptPlayerEntity*)` | Matching | 100.00% | 8 |
+| `func_0027C8B0(const char*, int, int)` | Matching | 100.00% | 48 |
+| `GetSSXActorHeader(cScriptPlayerEntity*)` | Matching | 100.00% | 8 |
+| `func_0027C980(const char*, int, int)` | Matching | 100.00% | 48 |
+| `GetSSXActorFrame(cScriptPlayerEntity*, tSSXFrameActor*)` | Matching | 99.22% | 512 |
+| `GetSSXGameEventFrame(cScriptPlayerEntity*, tSSXFrameGameEvent*)` | Matching | 99.06% | 424 |
+| `GetSSXCameraManagerFrame(cScriptPlayerEntity*, tSSXFrameCameraManager*)` | Matching | 96.67% | 120 |
+| `GetSSXGameStateManagerFrame(cScriptPlayerEntity*, tSSXFrameGameStateManager*)` | Matching | 96.67% | 120 |
+| `GetSSXScriptHeader(const char*)` | Matching | 87.50% | 32 |
+| `func_0027C0A0(cScriptPlayerEntity*, int)` | Matching | 87.50% | 32 |
+| `func_0027C2B0(cScriptPlayerEntity*, int)` | Matching | 87.50% | 32 |
+| `func_0027C4C0(cScriptPlayerEntity*, int)` | Matching | 87.50% | 32 |
+| `func_0027C6A8(cScriptPlayerEntity*, int)` | Matching | 87.50% | 32 |
+| `func_0027C890(cScriptPlayerEntity*, int)` | Matching | 87.50% | 32 |
+| `GetSSXActorHeader(cScriptPlayerEntity*, int)` | Matching | 87.50% | 32 |
+
 ### `scripter/ssxscriptengine`
 
-170 matching, 2 partial, 0 not started (172 total)
+138 matching, 2 partial, 0 not started (140 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -26017,24 +26057,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cSSXScriptEngine::AllocScriptSetupInfo` | Matching | 100.00% | 24 |
 | `cSSXScriptEngine::IsBankLoading(int)` | Matching | 100.00% | 64 |
 | `cSSXScriptEngine::ClearNISPlayListState` | Matching | 100.00% | 64 |
-| `cScriptObjGS::OnInSeqKeyEvent(cScriptPlayerEntity *, int, float, int)` | Matching | 100.00% | 32 |
-| `GetSSXScriptHeader(cScriptPlayerMain*)` | Matching | 100.00% | 8 |
-| `GetSSXCameraManualHeader(cScriptPlayerEntity*)` | Matching | 100.00% | 8 |
-| `func_0027C0C0(const char*, int, int)` | Matching | 100.00% | 48 |
-| `GetSSXCameraManualFrame(cScriptPlayerEntity*, tSSXFrameCameraManual*)` | Matching | 100.00% | 440 |
-| `GetSSXCameraTargetHeader(cScriptPlayerEntity*)` | Matching | 100.00% | 8 |
-| `func_0027C2D0(const char*, int, int)` | Matching | 100.00% | 48 |
-| `GetSSXCameraTargetFrame(cScriptPlayerEntity*, tSSXFrameCameraTarget*)` | Matching | 100.00% | 440 |
-| `GetSSXCameraSubjectHeader(cScriptPlayerEntity*)` | Matching | 100.00% | 8 |
-| `func_0027C4E0(const char*, int, int)` | Matching | 100.00% | 48 |
-| `GetSSXCameraSubjectFrame(cScriptPlayerEntity*, tSSXFrameCameraSubject*)` | Matching | 100.00% | 400 |
-| `GetSSXCameraAlgorithmicHeader(cScriptPlayerEntity*)` | Matching | 100.00% | 8 |
-| `func_0027C6C8(const char*, int, int)` | Matching | 100.00% | 48 |
-| `GetSSXCameraAlgorithmicFrame(cScriptPlayerEntity*, tSSXFrameCameraAlgorithmic*)` | Matching | 100.00% | 400 |
-| `GetSSXCameraManagerHeader(cScriptPlayerEntity*)` | Matching | 100.00% | 8 |
-| `func_0027C8B0(const char*, int, int)` | Matching | 100.00% | 48 |
-| `GetSSXActorHeader(cScriptPlayerEntity*)` | Matching | 100.00% | 8 |
-| `func_0027C980(const char*, int, int)` | Matching | 100.00% | 48 |
 | `tNISList::Update` | Matching | 99.99% | 640 |
 | `cSSXScriptEngine::RequestScriptByIndex(int, int, int, int)` | Matching | 99.98% | 232 |
 | `cSSXScriptEngine::PlayTransportSequence(bool, bool)` | Matching | 99.97% | 400 |
@@ -26055,11 +26077,9 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cSSXScriptEngine::AppendEndEventSequence` | Matching | 99.59% | 1120 |
 | `tNISList::OnScriptPlay(int, cScriptPlayerMain *)` | Matching | 99.50% | 80 |
 | `cSSXScriptEngine::AsyncLoadTrack` | Matching | 99.50% | 320 |
-| `GetSSXActorFrame(cScriptPlayerEntity*, tSSXFrameActor*)` | Matching | 99.22% | 512 |
 | `cSSXScriptEngine::FillOrientationFromStartPointInfo(cRider *, t4Vector &, float &, float &, float &)` | Matching | 99.14% | 504 |
 | `cSSXScriptEngine::Update` | Matching | 99.10% | 504 |
 | `cSSXScriptEngine::~cSSXScriptEngine(void)` | Matching | 99.06% | 344 |
-| `GetSSXGameEventFrame(cScriptPlayerEntity*, tSSXFrameGameEvent*)` | Matching | 99.06% | 424 |
 | `cSSXScriptEngine::FillOrientationFromRiderOrientationInfo(cRider *, t4Vector &, float &, float &, float &)` | Matching | 99.04% | 448 |
 | `cSSXScriptEngine::GetSubjectRider(int, cScriptPlayerMain *)` | Matching | 98.96% | 448 |
 | `cSSXScriptEngine::GetScriptFromCategory(eSSXScriptCategory, int, int, int)` | Matching | 98.96% | 424 |
@@ -26091,8 +26111,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cSSXScriptEngine::PurgeTrack` | Matching | 96.88% | 128 |
 | `cSSXScriptEngine::PlayRequestScript(int, int, bool, bool)` | Matching | 96.88% | 128 |
 | `cSSXScriptEngine::IsInTransportSequence` | Matching | 96.67% | 120 |
-| `GetSSXCameraManagerFrame(cScriptPlayerEntity*, tSSXFrameCameraManager*)` | Matching | 96.67% | 120 |
-| `GetSSXGameStateManagerFrame(cScriptPlayerEntity*, tSSXFrameGameStateManager*)` | Matching | 96.67% | 120 |
 | `tNISList::GetScriptCategory(int)` | Matching | 96.43% | 112 |
 | `cSSXScriptEngine::CancelAsyncLoadScriptBank(int, int)` | Matching | 96.43% | 112 |
 | `cSSXScriptEngine::AddToNISListByScriptHashID(eNISList, unsigned int, int, int, int, int)` | Matching | 96.15% | 104 |
@@ -26110,7 +26128,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cSSXScriptEngine::IsPlayingNISListPlayer(cScriptPlayerMain *)` | Matching | 94.44% | 72 |
 | `cSSXScriptEngine::func_002794E0(eNISList)` | Matching | 94.44% | 72 |
 | `cSSXScriptEngine::OnPendingDataCancelled(int)` | Matching | 94.44% | 72 |
-| `cScriptObjGS::cScriptObjGS(void)` | Matching | 94.00% | 80 |
 | `tNISList::GetState` | Matching | 93.75% | 64 |
 | `tNISList::IsPauseMenuAllowed` | Matching | 93.75% | 64 |
 | `cSSXScriptEngine::AddToNISListByScriptIndex(eNISList, int, int, int, int, int)` | Matching | 93.75% | 64 |
@@ -26134,15 +26151,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cSSXScriptEngine::GetAnimationBankInfo(int)` | Matching | 87.50% | 32 |
 | `cSSXScriptEngine::GetSoundBankInfo(int)` | Matching | 87.50% | 32 |
 | `cSSXScriptEngine::GetScriptSetupInfo(cScriptPlayerMain *)` | Matching | 87.50% | 32 |
-| `cScriptObjGS::OnEndObjectUse(int)` | Matching | 87.50% | 32 |
-| `GetSSXScriptHeader(const char*)` | Matching | 87.50% | 32 |
-| `func_0027C0A0(cScriptPlayerEntity*, int)` | Matching | 87.50% | 32 |
-| `func_0027C2B0(cScriptPlayerEntity*, int)` | Matching | 87.50% | 32 |
-| `func_0027C4C0(cScriptPlayerEntity*, int)` | Matching | 87.50% | 32 |
-| `func_0027C6A8(cScriptPlayerEntity*, int)` | Matching | 87.50% | 32 |
-| `func_0027C890(cScriptPlayerEntity*, int)` | Matching | 87.50% | 32 |
-| `GetSSXActorHeader(cScriptPlayerEntity*, int)` | Matching | 87.50% | 32 |
-| `cScriptObjGS::IsMatchingEntity(cScriptPlayerEntity *, int)` | Matching | 75.00% | 16 |
 
 ### `scripter/videngine`
 
