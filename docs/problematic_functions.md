@@ -110,7 +110,7 @@ Add new entries at the bottom of the table, and put details in a section below i
 
 <!--
 Template for the details section of an entry:
-| render/bxps2ds | `func_00363490__16cPS2DeferManagerPPUlPUiPPcT3` | 95.38% | equivalent | Builds the frame's DMA chain layer by layer. Same logic; retail keeps this in fp, spills texMan to sp+0x3C, keeps current in t2 with sq/lq saves (frame 0x110), forms &Unknown69CA8 separately, and has an extra nop in the reset loop. The {6, 9} layer table and the lit4 differences are relocations only. |
+| render/bxps2ds | `func_00363490__16cPS2DeferManagerPPUlPUiPPcT3` | 99.73% | equivalent | Builds the frame's DMA chain layer by layer. Same logic and order; 1932 bytes against 1936. 2026-12-10, from the DevvyDont body: the draw state reset through a resetDrawState(&Unknown69CA8) helper (retail forms the address separately), and the upload end tags written [0] then [1] (GCC emits them in the reverse order, as retail does). Remaining: three spill slots in another order (&ends at 0x50 where retail has 0x58) and one alignment nop. Tried: the reset loops counting up (no change), ends declared before the layer table or at the top (93.96%), the tex key copied as an int. |
 
 ## <unit>: <mangled symbol>
 

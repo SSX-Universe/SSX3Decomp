@@ -454,14 +454,20 @@ void cPS2DeferManager::func_00362DE8()
 
 INCLUDE_ASM("render/bxps2ds", func_00363490__16cPS2DeferManagerPPUlPUiPPcT3);
 #ifdef SKIP_ASM
-// 95.38%, equivalent: register allocation only; see docs/problematic_functions.md.
+// Puts the manager's current draw state back to the default.
+static inline void resetDrawState(sDrawState* state)
+{
+    *state = sDrawState::s_defaultDrawState;
+}
+
+// 99.73%, equivalent: spill slots only; see docs/problematic_functions.md.
 void cPS2DeferManager::func_00363490(unsigned long** chain, unsigned int* head, char** upload, char** uploadHead)
 {
     func_00362DE8();
     *head = 0;
     *uploadHead = 0;
     unsigned long* p = reinterpret_cast<unsigned long*>(reinterpret_cast<unsigned int>(*chain) | 0x30000000);
-    Unknown69CA8 = sDrawState::s_defaultDrawState;
+    resetDrawState(&Unknown69CA8);
     func_00364360(&p);
     func_00364050();
     func_003666F8();
@@ -541,7 +547,7 @@ void cPS2DeferManager::func_00363490(unsigned long** chain, unsigned int* head, 
                     gfx->func_0036AC00(i, &p, upload);
                 }
                 mActivePortIndex = -1;
-                Unknown69CA8 = sDrawState::s_defaultDrawState;
+                resetDrawState(&Unknown69CA8);
                 current = 0;
                 func_00364360(&p);
                 for (int i = 1; i >= 0; i--) {
@@ -554,8 +560,8 @@ void cPS2DeferManager::func_00363490(unsigned long** chain, unsigned int* head, 
                 p[1] = 0;
                 p += 2;
                 unsigned long* end = reinterpret_cast<unsigned long*>(reinterpret_cast<unsigned int>(*upload) | 0x20000000);
-                end[1] = 0;
                 end[0] = 0x70000000;
+                end[1] = 0;
                 *upload += 0x10;
                 *head = reinterpret_cast<unsigned int>(p) & 0x0FFFFFFF;
                 *uploadHead = *upload;
@@ -566,7 +572,7 @@ void cPS2DeferManager::func_00363490(unsigned long** chain, unsigned int* head, 
                     gfx->func_003904A0(i, &p, upload);
                 }
                 mActivePortIndex = -1;
-                Unknown69CA8 = sDrawState::s_defaultDrawState;
+                resetDrawState(&Unknown69CA8);
                 current = 0;
                 func_00364360(&p);
                 for (int i = 1; i >= 0; i--) {
@@ -592,8 +598,8 @@ void cPS2DeferManager::func_00363490(unsigned long** chain, unsigned int* head, 
         *uploadHead = *upload;
     }
     unsigned long* end = reinterpret_cast<unsigned long*>(reinterpret_cast<unsigned int>(*upload) | 0x20000000);
-    end[1] = 0;
     end[0] = 0x70000000;
+    end[1] = 0;
     *upload += 0x10;
     p[0] = 0x70000000;
     p[1] = 0;
