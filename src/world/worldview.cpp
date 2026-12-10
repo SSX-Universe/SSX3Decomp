@@ -436,12 +436,17 @@ INCLUDE_ASM("world/worldview", isBoxValid__10cWorldViewRC9tBoundBox);
 // pages of each active section's tree.
 bool cWorldView::isBoxValid(const tBoundBox& box)
 {
-    cWorldCache* cache = mp_WorldCache;
-    if (mp_Hulls[mp_Section->m_iGlobalHull].m_uiNumChunk != 0
-        && !cache->isPageLoaded(mp_Section->m_iGlobalHull)) {
-        return false;
+    tBxSection* section = mp_Section;
+    bool valid;
+    // The hull as a byte offset scaled in its own statement (DevvyDont's form): mp_Hulls[index] gives 93.21%.
+    int offset = section->m_iGlobalHull;
+    offset *= sizeof(*mp_Hulls);
+    if (reinterpret_cast<tBxBSPHull*>(offset + reinterpret_cast<int>(mp_Hulls))->m_uiNumChunk != 0) {
+        if (!mp_WorldCache->isPageLoaded(section->m_iGlobalHull)) {
+            return false;
+        }
     }
-    bool valid = true;
+    valid = true;
     for (unsigned int i = 0; i < mp_Hdr->m_uiNumSections; i++) {
         if (mp_SectionState[i].state == kSection_Active) {
             recursiveIsValid(mp_Section[i].m_pRootNode, box, valid);
