@@ -41,7 +41,13 @@ public:
 #include "bx/hashname.h"
 #include "bx/appman.h"
 #include "util/bxustr.h"
+#include "be/beintnetwork.h"
+#include "main/gamemodeman.h"
+#include "main/loadscreens.h"
+#include "ui/uiicon.h"
 #include <stdio.h>
+
+char* func_0020A1A8(int time); // fe/ovstates.h: a time in seconds as "m:ss" (unnamed); not included for its .sdata literal
 
 inline cFELoadState::~cFELoadState() {}
 
@@ -136,6 +142,140 @@ inline void cFELoadState::widgetCreateQP(cUIThing* thing)
         strcpy(format, "%d");
         sprintf(text, format, stats->ridingStats.LongestCombo);
         static_cast<cUIText*>(thing)->setUnicodeString(text);
+    }
+}
+
+// A multiplayer match's results: one side's rank, level, time or score and riding stats, and its picture. The
+// widget names start with the side ("1 rank", "2 rank", ...). On the client of a network game the players are
+// swapped, so each side shows the same rider on both machines.
+inline void cFELoadState::InitwidgetMultiP(char player)
+{
+    char rankNumName[] = "1 Player rank numb";
+    char rankName[] = "1 rank";
+    char timeName[] = "1 time";
+    char knockdownsName[] = "1knockdowns";
+    char wipeoutsName[] = "1wipeouts";
+    char tricksName[] = "1tricks";
+    char handplantsName[] = "1handplants";
+    char ubertricksName[] = "1ubertricks";
+    char ubergrindsName[] = "1ubergrinds";
+    char text[0x20];
+    char format[0x20];
+    char side = player;
+
+    cBENetworkInterface* network = static_cast<cBENetworkInterface*>(SSXApp->getBE()->getInterface(kInt_Network));
+    if (!network->getIsHost() && network->getIsNetworkGame()) {
+        player = !player;
+    }
+    if (side == 1) {
+        rankNumName[0] = '2';
+        rankName[0] = '2';
+        timeName[0] = '2';
+        knockdownsName[0] = '2';
+        wipeoutsName[0] = '2';
+        tricksName[0] = '2';
+        handplantsName[0] = '2';
+        ubertricksName[0] = '2';
+        ubergrindsName[0] = '2';
+    }
+
+    cBENewPlayerInterface* newPlayer = static_cast<cBENewPlayerInterface*>(cBE::getBE()->getInterface(kInt_Newplayer));
+    cBENewRaceInterface* newRace = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
+    cBEStatInterface* stat = static_cast<cBEStatInterface*>(cBE::getBE()->getInterface(kInt_Stat));
+    cGameModeMan::getGM();
+    cBEScoreInterface* score = static_cast<cBEScoreInterface*>(cBE::getBE()->getInterface(kInt_Score));
+    tLastEventRiderStats* stats = score->getPlayerLastCompletedEventStats(newPlayer->getHumanRider(player != 0));
+
+    cUIText* item = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32(rankNumName)));
+    if (item) {
+        __builtin_strcpy(format, "%d");
+        sprintf(text, format, cGameModeMan::iRanking[player] + 1);
+        item->setAsciiString(text);
+    }
+
+    item = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32(rankName)));
+    if (item) {
+        cBENetworkInterface* network = static_cast<cBENetworkInterface*>(SSXApp->getBE()->getInterface(kInt_Network));
+        int level;
+        if (network->getIsNetworkGame() && network->getIsRankedGame()) {
+            level = network->getRankedGameCharacterLevel();
+        } else {
+            level = stat->getStatLevel(newPlayer->getHumanRider(player != 0));
+        }
+        unsigned short levelFormat[50];
+        unsigned short levelText[100];
+        strcpy(levelFormat, SSXApp->getFELocale()->getString("kT_OVRCMNLevelNum"));
+        sprintf(levelText, levelFormat, level);
+        item->setUnicodeString(levelText);
+    }
+
+    item = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32(timeName)));
+    if (item) {
+        if (newRace->getGameMode() == 0 || newRace->getGameMode() == 5) {
+            unsigned int seconds = cGameModeMan::uiFinalScores[newPlayer->getHumanRider(player != 0)] * (1.0f / 60.0f);
+            cUIThing* label = mpScreen->getObjectByHashName(GetHashValue32("Time"));
+            if (label) {
+                label->setVisible(true);
+            }
+            strcpy(text, func_0020A1A8(seconds));
+        } else {
+            unsigned int points = cGameModeMan::uiFinalScores[newPlayer->getHumanRider(player != 0)];
+            cUIThing* label = mpScreen->getObjectByHashName(GetHashValue32("Score"));
+            if (label) {
+                label->setVisible(true);
+            }
+            sprintf(text, "%d", points);
+        }
+        item->setAsciiString(text);
+    }
+
+    item = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32(knockdownsName)));
+    if (item) {
+        __builtin_strcpy(format, "%d");
+        sprintf(text, format, stats->ridingStats.NumFrags);
+        item->setAsciiString(text);
+    }
+    item = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32(wipeoutsName)));
+    if (item) {
+        __builtin_strcpy(format, "%d");
+        sprintf(text, format, stats->ridingStats.NumWipeouts);
+        item->setAsciiString(text);
+    }
+    item = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32(tricksName)));
+    if (item) {
+        __builtin_strcpy(format, "%d");
+        sprintf(text, format, stats->ridingStats.NumTricksLanded);
+        item->setAsciiString(text);
+    }
+    item = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32(handplantsName)));
+    if (item) {
+        __builtin_strcpy(format, "%d");
+        sprintf(text, format, stats->ridingStats.NumHandplants);
+        item->setAsciiString(text);
+    }
+    item = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32(ubertricksName)));
+    if (item) {
+        __builtin_strcpy(format, "%d");
+        sprintf(text, format, stats->ridingStats.NumUberTricks);
+        item->setAsciiString(text);
+    }
+    item = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32(ubergrindsName)));
+    if (item) {
+        __builtin_strcpy(format, "%d");
+        sprintf(text, format, stats->ridingStats.NumUberGrindTricks);
+        item->setAsciiString(text);
+    }
+
+    {
+        char pictureName[] = "0";
+        pictureName[0] = side + '0';
+        cUIIcon* picture = static_cast<cUIIcon*>(mpScreen->getObjectByHashName(GetHashValue32(pictureName)));
+        if (mpParentModule && picture) {
+            int texture = mpParentModule->mTexID[player];
+            if (texture) {
+                picture->setTexture(texture);
+            }
+        }
     }
 }
 #endif
