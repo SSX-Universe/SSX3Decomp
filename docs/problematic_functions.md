@@ -1573,3 +1573,4 @@ written (user-reviewed 2026-12-10); the real current-buffer variable is unconfir
 - **Tried:** the flip index by value (unsigned char, int, unsigned int), a ternary, `4u`; the quaternion
   products in five orders and with an x*y local; the rotation vector built from a t3Vector or member by member;
   decoding into a local and copying.
+| _UnknownLib/func_003D25F0 | `func_003D25F0` | 55.40% | equivalent | EA path library. First pass: retail keeps the track pointer and the player mask in different registers and spills, and the two bit searches compile differently, so most lines shift. |
