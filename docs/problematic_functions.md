@@ -520,9 +520,6 @@ pointer (92.60%), two pointers (87.08%).
 
 - Tasks 967 (`func_00374180`, 70 instructions) and 970 (`func_00374518`, 162 instructions): hand-written VU0 asm loops that keep their vector registers (vf1-vf23 are used) live across the loop, so they stay as INCLUDE_ASM (manager decision, 2026-12-03). No C++ attempted; the tasks were handed back as stuck so the queue stops offering them.
 
-## main/gamerender: `func_00229F30` and `func_00229F88` (hand-written VU0 asm, left as asm)
-
-- Tasks 9955 (`func_00229F30__FRC8t4MatrixT0`) and 11397 (`func_00229F88__FiRC8t4VectorRC8t4Matrix`): each copies quadwords to VU0 data memory, and a C++ body would be one `asm volatile` block and nothing else, so the originals were hand-written asm (bulletin 398). They stay as INCLUDE_ASM and the tasks are stuck.
 ## render/bxps2intc: `func_00362120` and `func_00362230` (hand-written asm, left as asm)
 
 - Tasks 9514 (`func_00362120`) and 12062 (`func_00362230`), 68 instructions each: the save and restore of all 32 FPU
