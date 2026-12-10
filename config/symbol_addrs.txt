@@ -11156,6 +11156,7 @@ AddAmbient__13cPlayerLightsRC4tRGB = 0x00392D58; //type:func
 AddDirectional__13cPlayerLightsRC8t4VectorRC4tRGB = 0x00392D90; //type:func
 PlayerIsAdditive__13cPlayerLightsb = 0x00392DE0; //type:func
 BoardIsAdditive__13cPlayerLightsb = 0x00392DE8; //type:func
+func_00392DF0__FPf = 0x00392DF0; //type:func
 openUnpack__17tUnknownVifPacketiiii = 0x00392E60; //type:func
 closeUnpack__17tUnknownVifPacketi = 0x00392E98; //type:func
 func_00393008__FPCce = 0x00393008; //type:func

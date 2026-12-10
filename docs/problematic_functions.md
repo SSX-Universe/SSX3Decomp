@@ -1560,3 +1560,15 @@ written (user-reviewed 2026-12-10); the real current-buffer variable is unconfir
 - Tried (all 73.13%): bool flag, flag declared after the locals, SetDefaultDrawState, a const graphics pointer, a
   flash pointer walk, a count-down loop. Earlier attempt (2026-12-04, 69.5-71.8%): reference/index/pointer loops,
   continue form, the setup as an inline helper.
+## `_Unknown/func_00393048` — `func_00393048__Fii` (59.95%)
+
+- The render statics' initialiser (PSP `__sti__all_in_one_render_cpp`), written as global definitions in retail
+  order: cfm_sav.h's colours, the 25 DS_x_MASKf draw state masks (PSP names; the PS2 has no fog mask),
+  sTextureState/sDrawState defaults, D_00504560[8], a 32-bit colour at gp 0x2928, cSplashToggles' tints,
+  cDepthFog::m_Colour, D_00504730[3], two projection matrices and an axis swap, a cRandom, the irradiance database,
+  cIrradiance::kv4White, the four bezier VU program tables (D_00504840..D_00504960), the [5][5] and [8][8] arrays,
+  cPlants' sway matrices, the scratchpad ring D_00504F80, the sine table and cSnowfallToggles' colours. Values
+  checked by emulating the retail function.
+- Every object, value and call is there; the gap is scheduling. Retail computes all the VU program addresses
+  right after cRandom::init and spills them (frame 0x120, ours 0xF0), and interleaves the stores differently.
+- Tried: the VU tables before the irradiance statics (58.28%); bitfields for the gp colour (59.54%, a reload).
