@@ -145,7 +145,8 @@ def asm_code_addresses(path):
 
 
 def scan_candidates():
-    """Every INCLUDE_ASM stub in src/ with no C++ yet, with its size and address."""
+    """Every INCLUDE_ASM stub in src/ with no C++ yet, with its size and address. Stubs in src/inline/ count too:
+    their bodies go in the header (src/inline/README.md), and matched_symbols() filters the ones that match."""
     out = []
     insn = re.compile(r"\s*/\* [0-9A-F]+ ([0-9A-F]+) [0-9A-F]{8} \*/")
     for dirpath, _, files in os.walk(os.path.join(ROOT, "src")):
@@ -154,8 +155,6 @@ def scan_candidates():
                 continue
             path = os.path.join(dirpath, fn)
             unit = os.path.splitext(os.path.relpath(path, os.path.join(ROOT, "src")))[0].replace(os.sep, "/")
-            if unit.startswith("inline/"):
-                continue        # out-of-line copies of header inlines: asm-only by design (src/inline/README.md)
             text = open(path, encoding="utf-8", errors="replace").read()
             for m in re.finditer(r'INCLUDE_ASM(?:_FILE)?\("([^"]+)",\s*(?:([\w$]+),\s*)?([^)\s]+)\);[ \t]*\n?(#ifdef SKIP_ASM)?', text):
                 folder, file, name, done = m.groups()
@@ -250,10 +249,6 @@ def init_queue():
                 add_note(conn, row["id"], "manager", "partial on main: open for an improved version "
                          "(see docs/problematic_functions.md)")
                 noted += 1
-        elif row["state"] in ("open", "stuck") and row["unit"].startswith("inline/"):
-            conn.execute("UPDATE tasks SET state='skipped' WHERE id=?", (row["id"],))
-            add_note(conn, row["id"], "manager", "inline copy: the body lives in the header, the unit stays asm-only "
-                     "(src/inline/README.md)")
         elif row["state"] in ("open", "claimed", "stuck") and row["symbol"] not in present:
             conn.execute("UPDATE tasks SET state='done' WHERE id=?", (row["id"],))
     # A partial that never had a task (decompiled by hand, or placed after the queue was built) gets one.
