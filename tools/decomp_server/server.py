@@ -205,6 +205,11 @@ def init_queue():
         else:
             conn.execute("UPDATE tasks SET unit=?, address=?, instructions=?, named=?, priority=? WHERE id=?",
                          (unit, address, count, named, priority, row["id"]))
+            if row["state"] == "done" and matched:      # (no matched list yet: can't tell header-inline matches)
+                # still a bare stub and not matching (a rename moved the task onto it, or it was closed by
+                # mistake): not started, so it goes back in the queue
+                conn.execute("UPDATE tasks SET state='open', agent=NULL WHERE id=?", (row["id"],))
+                add_note(conn, row["id"], "manager", "reopened: still a bare INCLUDE_ASM stub on main, not matching")
             updated += 1
     # Functions that now have C++ (merged, or done by hand) are finished, unless they are still partial
     # (scripts/matching_report.py writes partial_symbols.txt): those stay open, and done ones are reopened,
