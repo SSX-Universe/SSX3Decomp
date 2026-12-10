@@ -51,6 +51,21 @@ void SSX_VD_PS2_SINGLE_BUFFERD::SetScale(float x, float y)
 
 INCLUDE_ASM("movie/ps2/ps2videodriver", __25SSX_VD_PS2_SINGLE_BUFFERDPQ24RCMP7DECODERPQ24RCMP5FRAMEP12cGraphicsMan12eGMDrawLayer);
 #ifdef SKIP_ASM
+inline void* tUnknownVDTexture::operator new(unsigned int size)
+{
+    return RCMP::rcmp_sys.Alloc("", size, 0, 0, RCMP::rcmp_sys.Unknown8);
+}
+
+// A 16 pixel wide tile of the frame as a dynamic texture.
+inline tUnknownVDTexture::tUnknownVDTexture(const char* pixels, int height)
+{
+    Unknown8 = height;
+    Unknown4 = 16;
+    cPS2GraphicsMan* gm = static_cast<cPS2GraphicsMan*>(D_004A5B80);
+    m_iTexID = gm->AddTexture(pixels, "VIDTEX", Unknown4, Unknown8, 0, 0, 0, 0, GM_TEXTYPE_DYNAMIC, false, -1);
+    gm->func_0037D090(m_iTexID, 0, 0, 0, 0);
+}
+
 // Cuts the frame into textures (16 pixels wide, down the image in power-of-two heights) and centres the picture
 // on the screen.
 SSX_VD_PS2_SINGLE_BUFFERD::SSX_VD_PS2_SINGLE_BUFFERD(RCMP::DECODER* decoder, RCMP::FRAME* frame,
@@ -65,12 +80,16 @@ SSX_VD_PS2_SINGLE_BUFFERD::SSX_VD_PS2_SINGLE_BUFFERD(RCMP::DECODER* decoder, RCM
     Unknown20 = 0;
     Unknown1C = width / 16;
     int remaining = height;
-    int size;
-    while (remaining != (size = 1 << func_00254350(remaining))) {
+    for (;;) {
+        int size = 1 << func_00254350(remaining);
+        if (remaining == size) {
+            Unknown24[Unknown20] = remaining;
+            Unknown20++;
+            break;
+        }
         Unknown24[Unknown20] = size;
         remaining -= Unknown24[Unknown20++];
     }
-    Unknown24[Unknown20++] = remaining;
     mNumTextures = Unknown1C * Unknown20;
     float imageHeight = height;
     float imageWidth = width;
@@ -80,17 +99,7 @@ SSX_VD_PS2_SINGLE_BUFFERD::SSX_VD_PS2_SINGLE_BUFFERD(RCMP::DECODER* decoder, RCM
     for (int row = 0; row < Unknown1C; row++) {
         int x = 0;
         for (int col = 0; col < Unknown20; col++) {
-            tUnknownVDTexture*& entry = m_ppTex[index++];
-            tUnknownVDTexture* texture = static_cast<tUnknownVDTexture*>(
-                RCMP::rcmp_sys.Alloc("", sizeof(tUnknownVDTexture), 0, 0, RCMP::rcmp_sys.Unknown8));
-            texture->Unknown8 = Unknown24[col];
-            texture->Unknown4 = 16;
-            cPS2GraphicsMan* gm = static_cast<cPS2GraphicsMan*>(D_004A5B80);
-            texture->m_iTexID = gm->AddTexture(data + ((x << 6) + height * (row << 6)), "VIDTEX", texture->Unknown4,
-                                                 texture->Unknown8, 0, 0, 0, 0, GM_TEXTYPE_DYNAMIC, false,
-                                                 -1);
-            gm->func_0037D090(texture->m_iTexID, 0, 0, 0, 0);
-            entry = texture;
+            m_ppTex[index++] = new tUnknownVDTexture(data + ((x << 6) + height * (row << 6)), Unknown24[col]);
             x += Unknown24[col];
         }
     }
