@@ -4,9 +4,9 @@
 INCLUDE_ASM("_UnknownLib/func_003D25F0", func_003D25F0);
 #ifdef SKIP_ASM
 typedef struct {
-    signed char Unknown0;
-    unsigned char Unknown1;
-    unsigned short Unknown2;
+    int Unknown0 : 8;
+    unsigned int Unknown1 : 8;
+    unsigned int Unknown2 : 16;
 } tUnknownPathLevel;
 
 typedef struct {
@@ -78,52 +78,41 @@ void func_002AE048(void (*first)(void), void (*second)(void));
 int func_002AE4C0__FPcP11SNDPLAYOPTSiiT0i(char* name, void* opts, int chunks, int maxChunks, char* mem, int size);
 int sprintf(char* out, const char* format, ...);
 
-// The number of the lowest set bit, or count when none of the first count bits is set.
-static inline int FirstBit(long value, unsigned int count)
-{
-    unsigned int i = 0;
-    while (((value >> i) & 1) != 1) {
-        i++;
-        if (i >= count) {
-            break;
-        }
-    }
-    return i;
-}
-
-// 55.40%: same behaviour, see docs/problematic_functions.md. EA path library (C).
+// 87.85%: same behaviour, see docs/problematic_functions.md. EA path library (C).
 // Makes a track for the voice named by id (bits 0-23: the track; bits 24-31: the player) that streams the file at
 // path. Returns 0, -13 when the track is taken, -18 when the library is not ready, or the stream's error.
 int func_003D25F0(int id, char* path, int priority, void* opts, int chunks, int maxChunks, char* mem, int size)
 {
-    int track;
-    unsigned long player;
+    unsigned int track = 0;
+    unsigned int player;
     int result;
     int i;
+    unsigned char* c = (unsigned char*)mem; // the start of mem, then the walk through the path and the name
 
     if (!D_0044F42C || D_0044F430 || !func_003D5450(-1)) {
         return -0x12;
     }
-    track = FirstBit(id, 24);
-    player = (unsigned int)(id & 0xFF000000);
+    // The lowest set bit of the track mask.
+    while (track < 24 && (((int)((long)id >> track) ^ 1) & 1)) {
+        track++;
+    }
+    player = id & 0xFF000000;
     func_003D4BB0(id & (int)player);
 
     result = -0xD;
     if (D_0044F420->tracks[track] == 0) {
         tUnknownPathTrack* self = (tUnknownPathTrack*)mem;
-        char* stream;
-        const char* file;
-        char* c;
         int ch;
         int used;
         tUnknownPathLevel level;
 
         memset(self, 0, sizeof(tUnknownPathTrack));
-        self->chunkList = (tUnknownPathChunk*)(mem + sizeof(tUnknownPathTrack));
-        stream = (char*)(self->chunkList + chunks);
-        used = stream - mem;
-        stream = stream + 0x10 - used % 0x10;
-        size -= stream - mem;
+        mem += sizeof(tUnknownPathTrack);
+        self->chunkList = (tUnknownPathChunk*)mem;
+        mem += chunks * sizeof(tUnknownPathChunk);
+        used = mem - (char*)c;
+        mem += 0x10 - used % 0x10;
+        size -= mem - (char*)c;
         memset(self->chunkList, 0, chunks * sizeof(tUnknownPathChunk));
         for (i = 0; i < chunks; i++) {
             self->chunkList[i].Unknown0C = -1;
@@ -132,7 +121,6 @@ int func_003D25F0(int id, char* path, int priority, void* opts, int chunks, int 
         self->Unknown00 = track;
         self->Unknown02 = 0;
         self->Unknown01 = D_0044F420->Unknown2C;
-        self->chunks = chunks;
         self->Unknown04 = D_0044F42E;
         self->Unknown24 = (unsigned short)priority;
         level.Unknown0 = -1;
@@ -153,6 +141,7 @@ int func_003D25F0(int id, char* path, int priority, void* opts, int chunks, int 
         self->Unknown15 = -1;
         self->Unknown1C = -1;
         self->Unknown1D = -1;
+        self->chunks = (unsigned char)chunks;
         if (priority < 0x32) {
             self->Unknown2F = 1;
         } else {
@@ -160,21 +149,26 @@ int func_003D25F0(int id, char* path, int priority, void* opts, int chunks, int 
         }
 
         strcpy(self->path, path);
-        for (file = path + strlen(path); file >= path; file--) {
-            if (*file == '\\' || *file == '/' || *file == ':') {
+        for (c = (unsigned char*)path + strlen(path); c >= (unsigned char*)path; c--) {
+            if (*c == '\\' || *c == '/' || *c == ':') {
                 break;
             }
         }
-        sprintf(self->name, D_00495B90, FirstBit(player >> 28, 4) + 1, file + 1);
+        // The lowest set bit of the player mask.
+        i = 0;
+        while (i < 4 && ((int)(((long)player >> (i + 28)) & 1)) == 0) {
+            i++;
+        }
+        sprintf(self->name, D_00495B90, i + 1, c + 1);
         // Keep the leading letters and digits; pad with spaces to 11 characters.
         ch = 'a';
-        for (c = self->name + 1; c < self->name + sizeof(self->name); c++) {
+        for (c = (unsigned char*)self->name + 1; c < (unsigned char*)self->name + sizeof(self->name); c++) {
             ch = (ch != 0 && *c != 0) ? (*c | 0x20) : 0;
             if ((unsigned int)(ch - 'a') < 26 || (unsigned int)(ch - '0') < 10) {
                 continue;
             }
             ch = 0;
-            if (c >= self->name + 0xC) {
+            if (c >= (unsigned char*)self->name + 0xC) {
                 *c = 0;
                 break;
             }
@@ -186,7 +180,7 @@ int func_003D25F0(int id, char* path, int priority, void* opts, int chunks, int 
             func_002AE048(func_003D54C8, func_003D54E8);
         }
         self->name[0xB] = 0;
-        self->sound = func_002AE4C0__FPcP11SNDPLAYOPTSiiT0i(self->name, opts, chunks, maxChunks, stream, size);
+        self->sound = func_002AE4C0__FPcP11SNDPLAYOPTSiiT0i(self->name, opts, chunks, maxChunks, mem, size);
         if (self->sound < 0) {
             D_0044F420->tracks[track] = 0;
             result = self->sound;

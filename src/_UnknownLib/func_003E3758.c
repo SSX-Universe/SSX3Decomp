@@ -39,7 +39,7 @@ extern char D_00519C80[];          // the sector buffer
 void* func_003E3618(void); // reads the current sector into the buffer
 void MEM_copy(void* dest, void* source, int count);
 
-// 85.19%: same behaviour, see docs/problematic_functions.md. EA realcore CD file code (C).
+// 86.36%: same behaviour, see docs/problematic_functions.md. EA realcore CD file code (C).
 // Walks a CD directory (sector and number of sectors), recursing into subdirectories, and appends every file to the
 // raw file list with its full path, sector and size.
 void func_003E3758(int sector, int sectors)
@@ -60,7 +60,7 @@ void func_003E3758(int sector, int sectors)
     record = (tUnknownCdRecord*)((char*)record + record->Length);
     record = (tUnknownCdRecord*)((char*)record + record->Length);
     for (;;) {
-        while (record->Length != 0) {
+        for (; record->Length != 0; record = (tUnknownCdRecord*)((char*)record + record->Length)) {
             if (record->Flags & 2) {
                 memcpy(name, record->Name, record->NameLength);
                 name[record->NameLength] = '/';
@@ -71,9 +71,7 @@ void func_003E3758(int sector, int sectors)
                 func_003E3758(record->Sector, (record->Size + 0x7FF) >> 11);
                 MEM_copy(D_00519C80, copy, 0x800);
                 strcpy(D_0051EC80, saved);
-                record = (tUnknownCdRecord*)((char*)record + record->Length);
-                continue;
-            }
+            } else {
                 MEM_copy(name, record->Name, record->NameLength - 2);
                 name[record->NameLength - 2] = 0;
                 if (name[record->NameLength - 3] == '.') {
@@ -85,7 +83,7 @@ void func_003E3758(int sector, int sectors)
                 file->Sector = record->Sector;
                 file->Size = record->Size;
                 D_00450C6C++;
-            record = (tUnknownCdRecord*)((char*)record + record->Length);
+            }
         }
         if (sectors == 0) {
             break;
