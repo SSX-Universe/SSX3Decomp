@@ -5092,6 +5092,7 @@ addVisCurtain__13cOcclusionManP17tVisCurtainRecord = 0x00242540; //type:func
 removeVisCurtain__13cOcclusionManP17tVisCurtainRecord = 0x00242570; //type:func
 updateView__13cOcclusionManRC9tBoundBox = 0x002425C0; //type:func
 _VisSortFunc__13cOcclusionManPCvT1 = 0x00242978; //type:func
+updateVisPlane__13cOcclusionManRC8t4VectorP17tVisCurtainRecord = 0x002429B0; //type:func
 construct__12cStreamPause = 0x00242D10; //type:func
 func_00242D50__FPCce = 0x00242D50; //type:func
 func_00242E58__FP12tUnknownList = 0x00242E58; //type:func

@@ -6,7 +6,8 @@
 
 // A vis curtain in the occlusion manager's list. The PSP record holds geometry in front of these.
 struct tVisCurtainRecord {
-    /* 0x00 */ char Unknown00[0x50];
+    /* 0x00 */ char Unknown00[0x10];
+    /* 0x10 */ t4Vector Unknown10[4]; // the curtain's corners
     /* 0x50 */ t4Vector Unknown50[5]; // the planes the VU0 sphere test (micro subroutine 0x828) reads
     /* 0xA0 */ char UnknownA0[0x1C];
     /* 0xBC */ tVisCurtainRecord* m_pNext;
@@ -32,6 +33,7 @@ public:
     unsigned int getVisMask() { return m_uiVisMask; }
     void updateView(const tBoundBox& box); // PSP name: sets up the curtains in view of the camera box
     static int _VisSortFunc(const void* a, const void* b); // PSP name: qsort order of m_InView, nearest first
+    void updateVisPlane(const t4Vector& eye, tVisCurtainRecord* pVis); // PSP name: the planes from the eye
     // Whether the vis curtain hides the sphere (VU0 micro subroutine 0x828).
     bool isSphereOccluded(const t4Vector& sphere, tVisCurtainRecord* pVis)
     {
