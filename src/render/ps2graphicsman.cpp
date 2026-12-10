@@ -10,6 +10,7 @@
 #include <string.h>
 #include "world/chunkresolve.h"
 #include "eamath.h"
+#include "render/font.h"
 #include "math.h"
 #include "shape.h"
 #include "refpack.h"
@@ -928,9 +929,262 @@ void cPS2GraphicsMan::DrawRotatedSprite(const t4Vector& position, const t2Vector
 }
 #endif
 
+#ifdef SKIP_ASM
+// f's bit pattern, from its register (no stack round trip). No PSP counterpart; retail packs the GS ST words this
+// way (bulletin 388).
+static inline int DrawString3D_bits(float f)
+{
+    union {
+        float f;
+        int i;
+    } u;
+    u.f = f;
+    return u.i;
+}
+
+// Stores a pair with both values computed before either store. No PSP counterpart; retail's order (bulletin 388).
+static inline void DrawString3D_setPair(float* pair, float a, float b)
+{
+    pair[0] = a;
+    pair[1] = b;
+}
+#endif
+
 INCLUDE_ASM("render/ps2graphicsman", DrawString3D__15cPS2GraphicsManR5cFontffPCcffffRC5tARGBf);
+#ifdef SKIP_ASM
+// Draws text at (x, y) on the plane at depth z as one GS sprite per glyph, scaled by (scaleX, scaleY), with texture
+// coordinates scaled by (scaleU, scaleV), and queues the packet. An orthographic view maps the corners through the
+// screen matrix directly; a perspective one projects each glyph's centre and sizes it by 1/w (DevvyDont:
+// DrawString3D).
+void cPS2GraphicsMan::DrawString3D(cFont& font, float x, float y, const char* text, float scaleX, float scaleY,
+                                   float scaleU, float scaleV, const tARGB& colour, float z)
+{
+    if (Unknown6B90 == 0) {
+        func_0037D968();
+    }
+    unsigned long* start = VifPtr;
+    unsigned long* packet = reinterpret_cast<unsigned long*>(reinterpret_cast<unsigned int>(start) | 0x30000000);
+    unsigned long* out = packet + 10;
+    int count = 0;
+    if (ViewportStack[mViewportStackIdx].Unknown020 != 0) {
+        float depth = Unknown6AF0.Unknown00[2][2] * z + Unknown6AF0.Unknown00[3][2];
+        t4Vector topLeft;
+        t4Vector bottomRight;
+        topLeft.z = depth;
+        topLeft.w = 1.0f;
+        bottomRight.z = depth;
+        bottomRight.w = 1.0f;
+        for (; *text; text++) {
+            const tGlyph* glyph = font.findChar(static_cast<unsigned char>(*text));
+            if (glyph) {
+                count++;
+                float uv0[2];
+                float uv1[2];
+                DrawString3D_setPair(uv0, glyph->u * scaleU, glyph->v * scaleV);
+                DrawString3D_setPair(uv1, (glyph->u + glyph->width) * scaleU, (glyph->v + glyph->height) * scaleV);
+                topLeft.x = (x + glyph->xoffset * scaleX) * Unknown6AF0.Unknown00[0][0] + Unknown6AF0.Unknown00[3][0];
+                topLeft.y = (y + glyph->yoffset * scaleY) * Unknown6AF0.Unknown00[1][1] + Unknown6AF0.Unknown00[3][1];
+                bottomRight.x = topLeft.x + glyph->width * scaleX * Unknown6AF0.Unknown00[0][0];
+                bottomRight.y = topLeft.y + glyph->height * scaleY * Unknown6AF0.Unknown00[1][1];
+                out[0] = DrawString3D_bits(uv0[0]) |
+                         (static_cast<long>(DrawString3D_bits(uv0[1])) << 32);
+                out[1] = static_cast<int>(topLeft.x) | (static_cast<long>(static_cast<int>(topLeft.y)) << 16) |
+                         (static_cast<long>(static_cast<int>(topLeft.z)) << 32);
+                out[2] = DrawString3D_bits(uv1[0]) |
+                         (static_cast<long>(DrawString3D_bits(uv1[1])) << 32);
+                out[3] = static_cast<int>(bottomRight.x) |
+                         (static_cast<long>(static_cast<int>(bottomRight.y)) << 16) |
+                         (static_cast<long>(static_cast<int>(bottomRight.z)) << 32);
+                out += 4;
+                x += glyph->advance * scaleX;
+            }
+        }
+    } else {
+        for (; *text; text++) {
+            const tGlyph* glyph = font.findChar(static_cast<unsigned char>(*text));
+            if (glyph) {
+                count++;
+                float uv0[2];
+                float uv1[2];
+                float half[2];
+                DrawString3D_setPair(uv0, glyph->u * scaleU, glyph->v * scaleV);
+                DrawString3D_setPair(uv1, (glyph->u + glyph->width) * scaleU, (glyph->v + glyph->height) * scaleV);
+                DrawString3D_setPair(half, glyph->width * scaleX * 0.5f, glyph->height * scaleY * 0.5f);
+                t4Vector centre(x + glyph->xoffset * scaleX + half[0], y + glyph->yoffset * scaleY + half[1], z, 1.0f);
+                t4Vector projected = Unknown6B30 * centre;
+                float inverseW = 1.0f / projected.w;
+                projected.x *= inverseW;
+                projected.y *= inverseW;
+                float dx = Unknown6AF0.Unknown00[0][0] * half[0] * inverseW;
+                projected.w = inverseW;
+                float dy = Unknown6AF0.Unknown00[1][1] * half[1] * inverseW;
+                t4Vector extent(dx, dy, 0.0f, 0.0f);
+                t4Vector topLeft = projected - extent;
+                t4Vector bottomRight = projected + extent;
+                out[0] = DrawString3D_bits(uv0[0]) |
+                         (static_cast<long>(DrawString3D_bits(uv0[1])) << 32);
+                out[1] = static_cast<int>(topLeft.x) | (static_cast<long>(static_cast<int>(topLeft.y)) << 16) |
+                         (static_cast<long>(static_cast<int>(topLeft.z * topLeft.w)) << 32);
+                out[2] = DrawString3D_bits(uv1[0]) |
+                         (static_cast<long>(DrawString3D_bits(uv1[1])) << 32);
+                out[3] = static_cast<int>(bottomRight.x) |
+                         (static_cast<long>(static_cast<int>(bottomRight.y)) << 16) |
+                         (static_cast<long>(static_cast<int>(bottomRight.z * bottomRight.w)) << 32);
+                out += 4;
+                x += glyph->advance * scaleX;
+            }
+        }
+    }
+    packet[0] = (count * 2 + 4) | 0x10000000; // DMA cnt
+    packet[1] = 0;
+    packet[2] = 0;
+    packet[3] = static_cast<unsigned long>((count * 2 + 3) | 0x50000000U) << 32; // VIF DIRECT
+    packet[4] = 0x2400000000000001UL; // GIF tag: PRIM, RGBAQ
+    packet[5] = 0x10;
+    packet[6] = 0x56; // PRIM: textured sprite
+    packet[7] = static_cast<long>(static_cast<int>(colour.R * 204.0f)) |
+                (static_cast<long>(static_cast<int>(colour.G * 204.0f)) << 8) |
+                (static_cast<long>(static_cast<int>(colour.B * 204.0f)) << 16) |
+                (static_cast<long>(static_cast<int>(colour.A * 128.0f)) << 24) |
+                (static_cast<long>(DrawString3D_bits(1.0f)) << 32);
+    packet[8] = static_cast<unsigned long>(count | 0x8000) | (0x8800UL << 47); // GIF tag: count loops, UV, XYZ2 x2
+    packet[9] = 0x5252;
+    unsigned long* end = reinterpret_cast<unsigned long*>(reinterpret_cast<unsigned int>(out) & 0x0FFFFFFF);
+    cPS2DeferManager* deferMan = mpDeferMan;
+    sDrawState* drawState = m_pCurrentDrawState;
+    VifPtr = end + 2;
+    if (deferMan->mNumSubmitDMA < 0xA28) {
+        drawState->Unknown8 = (drawState->Unknown8 & ~0x1F) | (deferMan->mActivePortIndex & 0x1F);
+        int unknown = deferMan->Unknown69CC0;
+        tUnknownDeferPacket* entry = reinterpret_cast<tUnknownDeferPacket*>(
+            (deferMan->mNumSubmitDMA++ << 7) + (reinterpret_cast<unsigned int>(deferMan->Packets) | 0x30000000));
+        entry->DrawState = *drawState;
+        entry->Start = start;
+        entry->End = end;
+        entry->Unknown1C = unknown;
+        entry->Flag = false;
+    }
+}
+#endif
+
 
 INCLUDE_ASM("render/ps2graphicsman", DrawString3D__15cPS2GraphicsManR5cFontffPCUsffffRC5tARGBf);
+#ifdef SKIP_ASM
+// Draws text at (x, y) on the plane at depth z as one GS sprite per glyph, scaled by (scaleX, scaleY), with texture
+// coordinates scaled by (scaleU, scaleV), and queues the packet. An orthographic view maps the corners through the
+// screen matrix directly; a perspective one projects each glyph's centre and sizes it by 1/w (DevvyDont:
+// DrawString3D). This UTF-16 overload builds the packet in a scratchpad ring buffer and flushes it back.
+void cPS2GraphicsMan::DrawString3D(cFont& font, float x, float y, const unsigned short* text, float scaleX, float scaleY,
+                                   float scaleU, float scaleV, const tARGB& colour, float z)
+{
+    if (Unknown6B90 == 0) {
+        func_0037D968();
+    }
+    unsigned long* start = VifPtr;
+    unsigned long* packet = reinterpret_cast<unsigned long*>(D_004A4474->func_0038F460(reinterpret_cast<char*>(start), -1, 0));
+    unsigned long* out = packet + 10;
+    int count = 0;
+    if (ViewportStack[mViewportStackIdx].Unknown020 != 0) {
+        float depth = Unknown6AF0.Unknown00[2][2] * z + Unknown6AF0.Unknown00[3][2];
+        t4Vector topLeft;
+        t4Vector bottomRight;
+        topLeft.z = depth;
+        topLeft.w = 1.0f;
+        bottomRight.z = depth;
+        bottomRight.w = 1.0f;
+        for (; *text; text++) {
+            const tGlyph* glyph = font.findChar(*text);
+            if (glyph) {
+                count++;
+                float uv0[2];
+                float uv1[2];
+                DrawString3D_setPair(uv0, glyph->u * scaleU, glyph->v * scaleV);
+                DrawString3D_setPair(uv1, (glyph->u + glyph->width) * scaleU, (glyph->v + glyph->height) * scaleV);
+                topLeft.x = (x + glyph->xoffset * scaleX) * Unknown6AF0.Unknown00[0][0] + Unknown6AF0.Unknown00[3][0];
+                topLeft.y = (y + glyph->yoffset * scaleY) * Unknown6AF0.Unknown00[1][1] + Unknown6AF0.Unknown00[3][1];
+                bottomRight.x = topLeft.x + glyph->width * scaleX * Unknown6AF0.Unknown00[0][0];
+                bottomRight.y = topLeft.y + glyph->height * scaleY * Unknown6AF0.Unknown00[1][1];
+                out[0] = DrawString3D_bits(uv0[0]) |
+                         (static_cast<long>(DrawString3D_bits(uv0[1])) << 32);
+                out[1] = static_cast<int>(topLeft.x) | (static_cast<long>(static_cast<int>(topLeft.y)) << 16) |
+                         (static_cast<long>(static_cast<int>(topLeft.z)) << 32);
+                out[2] = DrawString3D_bits(uv1[0]) |
+                         (static_cast<long>(DrawString3D_bits(uv1[1])) << 32);
+                out[3] = static_cast<int>(bottomRight.x) |
+                         (static_cast<long>(static_cast<int>(bottomRight.y)) << 16) |
+                         (static_cast<long>(static_cast<int>(bottomRight.z)) << 32);
+                out += 4;
+                x += glyph->advance * scaleX;
+            }
+        }
+    } else {
+        for (; *text; text++) {
+            const tGlyph* glyph = font.findChar(*text);
+            if (glyph) {
+                count++;
+                float uv0[2];
+                float uv1[2];
+                float half[2];
+                DrawString3D_setPair(uv0, glyph->u * scaleU, glyph->v * scaleV);
+                DrawString3D_setPair(uv1, (glyph->u + glyph->width) * scaleU, (glyph->v + glyph->height) * scaleV);
+                DrawString3D_setPair(half, glyph->width * scaleX * 0.5f, glyph->height * scaleY * 0.5f);
+                t4Vector centre(x + glyph->xoffset * scaleX + half[0], y + glyph->yoffset * scaleY + half[1], z, 1.0f);
+                t4Vector projected = Unknown6B30 * centre;
+                float inverseW = 1.0f / projected.w;
+                projected.x *= inverseW;
+                projected.y *= inverseW;
+                float dx = Unknown6AF0.Unknown00[0][0] * half[0] * inverseW;
+                projected.w = inverseW;
+                float dy = Unknown6AF0.Unknown00[1][1] * half[1] * inverseW;
+                t4Vector extent(dx, dy, 0.0f, 0.0f);
+                t4Vector topLeft = projected - extent;
+                t4Vector bottomRight = projected + extent;
+                out[0] = DrawString3D_bits(uv0[0]) |
+                         (static_cast<long>(DrawString3D_bits(uv0[1])) << 32);
+                out[1] = static_cast<int>(topLeft.x) | (static_cast<long>(static_cast<int>(topLeft.y)) << 16) |
+                         (static_cast<long>(static_cast<int>(topLeft.z * topLeft.w)) << 32);
+                out[2] = DrawString3D_bits(uv1[0]) |
+                         (static_cast<long>(DrawString3D_bits(uv1[1])) << 32);
+                out[3] = static_cast<int>(bottomRight.x) |
+                         (static_cast<long>(static_cast<int>(bottomRight.y)) << 16) |
+                         (static_cast<long>(static_cast<int>(bottomRight.z * bottomRight.w)) << 32);
+                out += 4;
+                x += glyph->advance * scaleX;
+            }
+        }
+    }
+    packet[0] = (count * 2 + 4) | 0x10000000; // DMA cnt
+    packet[1] = 0;
+    packet[2] = 0;
+    packet[3] = static_cast<unsigned long>((count * 2 + 3) | 0x50000000U) << 32; // VIF DIRECT
+    packet[4] = 0x2400000000000001UL; // GIF tag: PRIM, RGBAQ
+    packet[5] = 0x10;
+    packet[6] = 0x56; // PRIM: textured sprite
+    packet[7] = static_cast<long>(static_cast<int>(colour.R * 204.0f)) |
+                (static_cast<long>(static_cast<int>(colour.G * 204.0f)) << 8) |
+                (static_cast<long>(static_cast<int>(colour.B * 204.0f)) << 16) |
+                (static_cast<long>(static_cast<int>(colour.A * 128.0f)) << 24) |
+                (static_cast<long>(DrawString3D_bits(1.0f)) << 32);
+    packet[8] = static_cast<unsigned long>(count | 0x8000) | (0x8800UL << 47); // GIF tag: count loops, UV, XYZ2 x2
+    packet[9] = 0x5252;
+    unsigned long* end = reinterpret_cast<unsigned long*>(D_004A4474->func_0038F668(reinterpret_cast<char*>(out), 4));
+    cPS2DeferManager* deferMan = mpDeferMan;
+    sDrawState* drawState = m_pCurrentDrawState;
+    VifPtr = end + 2;
+    if (deferMan->mNumSubmitDMA < 0xA28) {
+        drawState->Unknown8 = (drawState->Unknown8 & ~0x1F) | (deferMan->mActivePortIndex & 0x1F);
+        int unknown = deferMan->Unknown69CC0;
+        tUnknownDeferPacket* entry = reinterpret_cast<tUnknownDeferPacket*>(
+            (deferMan->mNumSubmitDMA++ << 7) + (reinterpret_cast<unsigned int>(deferMan->Packets) | 0x30000000));
+        entry->DrawState = *drawState;
+        entry->Start = start;
+        entry->End = end;
+        entry->Unknown1C = unknown;
+        entry->Flag = false;
+    }
+}
+#endif
+
 
 INCLUDE_ASM("render/ps2graphicsman", func_00379860__15cPS2GraphicsManiPC18tUnknownMenuVertex);
 #ifdef SKIP_ASM

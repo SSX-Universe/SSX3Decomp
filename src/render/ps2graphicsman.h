@@ -250,6 +250,10 @@ public:
     virtual void ShadowClearLockTexture(int textureId, const tARGB& colour);
     virtual void DrawSprite(const t4Vector& position, const t2Vector& size, const t2Vector& uv0, const t2Vector& uv1,
                             const tARGB& colour);
+    virtual void DrawString3D(cFont& font, float x, float y, const char* str, float scaleX, float scaleY,
+                              float scaleU, float scaleV, const tARGB& colour, float z);
+    virtual void DrawString3D(cFont& font, float x, float y, const unsigned short* str, float scaleX, float scaleY,
+                              float scaleU, float scaleV, const tARGB& colour, float z);
     virtual void DrawRotatedSprite(const t4Vector& position, const t2Vector& size, const t2Vector& uv0,
                                    const t2Vector& uv1, const tARGB& colour, float rotation, int count);
     virtual void GenerateBlendedMatrices(const t4Matrix* matrices, int* unknown, const tMdfBlendedMatrix* table,
