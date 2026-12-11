@@ -5,110 +5,123 @@ INCLUDE_ASM("shape/cmn/shpgetoffset", SHAPE_getpixeloffset);
 #ifdef SKIP_ASM
 int SHAPE_getpixeloffset(const SHAPE* shape, int x, int y, int level)
 {
-    int px = x;
-    int py = y;
-    int width = shape->width;
-    int height = shape->height;
-    int depth = SHAPE_depth(shape);
-    int type = *reinterpret_cast<const unsigned char*>(shape);
-    int bpp = depth == 0xF ? 0x10 : depth;
-    bpp = static_cast<unsigned char>(type) == 0x60 ? 0x40 : bpp;
-    int levelOffset = 0;
-    int i;
-    if (static_cast<unsigned char>(type) == 0x60) {
+    int width, height, bpp, offset, i, bitOffset, px, py;
+    px = x;
+    py = y;
+    offset = 0;
+    width = shape->width;
+    height = shape->height;
+    bpp = SHAPE_depth(shape);
+    if (bpp == 15) {
+        bpp = 16;
+    }
+    if (static_cast<unsigned char>(shape->Unknown00) == 0x60) {
+        bpp = 64;
+    }
+    if (static_cast<unsigned char>(shape->Unknown00) == 0x60) {
         width = (width + 3) >> 2;
         height = (height + 3) >> 2;
     }
     for (i = 0; i < level; i++) {
-        levelOffset = (levelOffset + 0xF) & ~0xF;
-        levelOffset += width * height * bpp;
-        if (width > 1) {
+        offset = (offset + 15) & ~15;
+        offset += width * height * bpp;
+        if (width >= 2) {
             width >>= 1;
         }
-        if (height > 1) {
+        if (height >= 2) {
             height >>= 1;
         }
     }
-    if (static_cast<unsigned char>(type) == 0x60) {
+    if (static_cast<unsigned char>(shape->Unknown00) == 0x60) {
         px = x / 4;
         py = y / 4;
     }
-    int offset;
-    if (type - 0x20u < 2) {
-        if (shape->Unknown0C & 0x2000) {
-            if ((px & 0x1F) - 8u < 0x10) {
-                px ^= 0x18;
-            }
-            if (static_cast<unsigned char>(type) == 0x21) {
-                px <<= 5;
-            } else if (static_cast<unsigned char>(type) == 0x20) {
-                px <<= 4;
-            }
-            return px;
+    if ((static_cast<unsigned char>(shape->Unknown00) == 0x20 || static_cast<unsigned char>(shape->Unknown00) == 0x21) &&
+        (shape->Unknown0C & 0x2000)) {
+        bitOffset = px;
+        if (static_cast<unsigned int>((px & 0x1F) - 8) <= 15) {
+            bitOffset = px ^ 0x18;
         }
-        offset = py * ((width * bpp + 0xF) & ~0xF) + px * bpp;
+        if (static_cast<unsigned char>(shape->Unknown00) == 0x21) {
+            bitOffset <<= 5;
+        } else if (static_cast<unsigned char>(shape->Unknown00) == 0x20) {
+            bitOffset <<= 4;
+        }
+        return bitOffset;
     } else if (shape->Unknown0C & 0x2000) {
-        offset = SHAPEI_pixeloffset(px, py, width, height, bpp);
+        bitOffset = SHAPEI_pixeloffset(px, py, width, height, bpp);
     } else {
-        offset = py * ((width * bpp + 0xF) & ~0xF) + px * bpp;
+        bitOffset = py * ((width * bpp + 15) & ~15) + px * bpp;
     }
-    return offset + levelOffset;
+    return bitOffset + offset;
 }
 #endif
 INCLUDE_ASM("shape/cmn/shpgetoffset", SHAPE_getpixeladr);
 #ifdef SKIP_ASM
 void* SHAPE_getpixeladr(const SHAPE* shape, int x, int y, int level)
 {
-    const char* data = static_cast<const char*>(INLINESHAPE_data(shape));
-    int px = x;
-    int py = y;
-    int width = shape->width;
-    int height = shape->height;
-    int depth = SHAPE_depth(shape);
-    unsigned char type = static_cast<unsigned char>(shape->Unknown00);
-    int bpp = depth == 0xF ? 0x10 : depth;
-    bpp = type == 0x60 ? 0x40 : bpp;
-    int levelOffset = 0;
+    char* data;
+    int width;
+    int height;
+    int bpp;
+    int offset;
     int i;
-    if (type == 0x60) {
+    int px;
+    int py;
+    int pos;
+    int bitOffset;
+
+    data = static_cast<char*>(const_cast<void*>(INLINESHAPE_data(shape)));
+    width = shape->width;
+    height = shape->height;
+    px = x;
+    py = y;
+    bpp = SHAPE_depth(shape);
+    if (bpp == 15) {
+        bpp = 16;
+    }
+    offset = 0;
+    if (static_cast<unsigned char>(shape->Unknown00) == 0x60) {
+        bpp = 64;
+    }
+    if (static_cast<unsigned char>(shape->Unknown00) == 0x60) {
         width = (width + 3) >> 2;
         height = (height + 3) >> 2;
     }
     for (i = 0; i < level; i++) {
-        levelOffset = (levelOffset + 0xF) & ~0xF;
-        levelOffset += width * height * bpp;
-        if (width > 1) {
+        offset = (offset + 15) & ~15;
+        offset += width * height * bpp;
+        if (width >= 2) {
             width >>= 1;
         }
-        if (height > 1) {
+        if (height >= 2) {
             height >>= 1;
         }
     }
-    if (type == 0x60) {
+    if (static_cast<unsigned char>(shape->Unknown00) == 0x60) {
         px = x / 4;
         py = y / 4;
     }
-    int offset;
-    if (type - 0x20u < 2) {
-        if (shape->Unknown0C & 0x2000) {
-            if ((px & 0x1F) - 8u < 0x10) {
-                px ^= 0x18;
-            }
-            if (type == 0x21) {
-                px <<= 5;
-            } else if (type == 0x20) {
-                px <<= 4;
-            }
-            offset = px;
-        } else {
-            offset = py * ((width * bpp + 0xF) & ~0xF) + px * bpp + levelOffset;
+    if ((static_cast<unsigned char>(shape->Unknown00) == 0x20 || static_cast<unsigned char>(shape->Unknown00) == 0x21) && (shape->Unknown0C & 0x2000)) {
+        pos = px;
+        if (static_cast<unsigned int>((pos & 0x1F) - 8) < 16) {
+            pos ^= 0x18;
         }
-    } else if (shape->Unknown0C & 0x2000) {
-        offset = SHAPEI_pixeloffset(px, py, width, height, bpp) + levelOffset;
+        if (static_cast<unsigned char>(shape->Unknown00) == 0x21) {
+            pos <<= 5;
+        } else if (static_cast<unsigned char>(shape->Unknown00) == 0x20) {
+            pos <<= 4;
+        }
+        bitOffset = pos;
     } else {
-        offset = py * ((width * bpp + 0xF) & ~0xF) + px * bpp + levelOffset;
+        if (shape->Unknown0C & 0x2000) {
+            pos = SHAPEI_pixeloffset(px, py, width, height, bpp);
+        } else {
+            pos = py * ((width * bpp + 15) & ~15) + px * bpp;
+        }
+        bitOffset = pos + offset;
     }
-    return const_cast<char*>(data) + (offset >> 3);
+    return data + (bitOffset >> 3);
 }
 #endif
 INCLUDE_ASM("shape/cmn/shpgetoffset", SHAPEI_pixeloffset);
