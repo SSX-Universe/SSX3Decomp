@@ -160,8 +160,8 @@ void drawTextPictLine(tTextPictLine* line, t2Vector pos, const t2Vector& scale, 
         } else if (alignY > 0) {
             pos.y -= scale.y * line->height;
         }
-        float midY = pos.y + line->height * scale.y * 0.5f;
         float fontY = line->fontOffsetY * scale.y;
+        float midY = pos.y + line->height * scale.y * 0.5f;
         tBxVertex verts[4];
         for (int i = 0; i < 4; i++) {
             verts[i].a = static_cast<int>(colour.A * 128.0f);
