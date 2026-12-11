@@ -1,7 +1,7 @@
 #include "common.h"
 #include "snd.h"
 
-INCLUDE_ASM("_UnknownLib/func_003BC6B8", SNDpitchbend__Fii);
+INCLUDE_ASM("snd/cmn/sbend", SNDpitchbend__Fii);
 #ifdef SKIP_ASM
 int SNDpitchbend(int handle, int bend)
 {

@@ -1,7 +1,7 @@
 #include "common.h"
 #include "snd.h"
 
-INCLUDE_ASM("_UnknownLib/func_003B5B20", SNDmemlimits);
+INCLUDE_ASM("snd/cmn/smemlmt", SNDmemlimits);
 #ifdef SKIP_ASM
 int SNDmemlimits(int low, int high)
 {

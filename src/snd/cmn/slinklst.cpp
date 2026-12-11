@@ -1,6 +1,16 @@
 #include "common.h"
 #include "snd.h"
 
+INCLUDE_ASM("snd/cmn/slinklst", SNDLINKI_init__FP11SNDLINKLIST);
+#ifdef SKIP_ASM
+// Empties a list (FIFA 2005 slinklst.o SNDLINKI_init(SNDLINKLIST *)).
+void SNDLINKI_init(SNDLINKLIST* plist)
+{
+    plist->phead = 0;
+    plist->ptail = 0;
+    plist->items = 0;
+}
+#endif
 
 INCLUDE_ASM("snd/cmn/slinklst", SNDLINKI_push__FP11SNDLINKLISTP11SNDLINKNODE);
 #ifdef SKIP_ASM
@@ -52,5 +62,26 @@ SNDLINKNODE* SNDLINKI_pop(SNDLINKLIST* plist)
         plist->items--;
     }
     return pnode;
+}
+#endif
+
+INCLUDE_ASM("snd/cmn/slinklst", SNDLINKI_remove__FP11SNDLINKLISTP11SNDLINKNODE);
+#ifdef SKIP_ASM
+// Takes a node off a list (FIFA 2005 slinklst.o SNDLINKI_remove(SNDLINKLIST *, SNDLINKNODE *)).
+void SNDLINKI_remove(SNDLINKLIST* plist, SNDLINKNODE* pnode)
+{
+    if (pnode == plist->phead) {
+        plist->phead = pnode->pnext;
+    }
+    if (pnode == plist->ptail) {
+        plist->ptail = pnode->pprev;
+    }
+    if (pnode->pprev) {
+        pnode->pprev->pnext = pnode->pnext;
+    }
+    if (pnode->pnext) {
+        pnode->pnext->pprev = pnode->pprev;
+    }
+    plist->items--;
 }
 #endif

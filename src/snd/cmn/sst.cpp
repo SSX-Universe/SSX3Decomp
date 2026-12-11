@@ -80,7 +80,7 @@ void SNDSTRMI_removerequest(int request)
     SNDSTREAMCHANNEL* stream = sndss[request & 0xFF];
     SNDSTREAMREQUEST* pRequest = SNDSTRMI_getrequestptr(request);
 
-    SNDLINKI_remove(&stream->Unknown11C, pRequest);
+    SNDLINKI_remove((SNDLINKLIST*)&stream->Unknown11C, (SNDLINKNODE*)pRequest);
     SNDLINKI_push((SNDLINKLIST*)stream->Unknown128, (SNDLINKNODE*)pRequest);
     if (stream->Unknown134 == pRequest) {
         stream->Unknown134 = 0;
@@ -399,8 +399,8 @@ found:
     packetMemory = mem;
     mem += packetSize;
     size -= packetSize;
-    SNDLINKI_init(&stream->Unknown11C);
-    SNDLINKI_init(stream->Unknown128);
+    SNDLINKI_init((SNDLINKLIST*)&stream->Unknown11C);
+    SNDLINKI_init((SNDLINKLIST*)stream->Unknown128);
     for (i = 0; i < requests; i++) {
         SNDLINKI_push((SNDLINKLIST*)stream->Unknown128, (SNDLINKNODE*)&node[i]);
     }

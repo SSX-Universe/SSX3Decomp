@@ -6,7 +6,7 @@ INCLUDE_ASM("snd/cmn/scalcfx", SNDI_calcfxlevel);
 void SNDI_calcfxlevel(int bus, int voice)
 {
     CHANPUB* chan = &sndgs.chan[voice];
-    SNDRENDERFXBUS* fx = SNDI_fxlevelentry(bus, chan->rendermode);
+    SNDFXBUS* fx = SNDI_fxlevelentry(bus, chan->rendermode);
 
     chan->Unknown62[bus] = chan->Unknown60[bus] * chan->progfxlevel[bus] * fx->Unknown02 >> 6;
 }

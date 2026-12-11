@@ -33,6 +33,6 @@ extern "C" void SNDDRV_reverbmode(unsigned int setting)
     SndDrvPs2.Unknown1A9E = (0x200000 - sndreverbmemsize[setting]) >> 6;
     SndDrvPs2.Unknown0CB0->Unknown010 = setting;
     SndDrvPs2.Unknown0CB0->Unknown011 = sndgs.fxbus2[0].Unknown04.Byte;
-    SndDrvPs2.Unknown0CB0->Unknown012 = sndgs.fxbus2[0].Unknown08;
+    SndDrvPs2.Unknown0CB0->Unknown012 = sndgs.fxbus2[0].Unknown08.Byte;
 }
 #endif

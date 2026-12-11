@@ -1,7 +1,10 @@
+// descriptive file name: MicroTalk's LPC synthesis filter (Snd::lpcsynthesis; called from snd/extern/coda/cmn/mtdecf). It is not
+// next to mtdecf on the PS2 (snddrv_tail and spktctoh sit between) and no FIFA/MOH/NASCAR/GoldenEye/PSP entry names its file;
+// the hand-written EE FPU code (madda.s) makes it a PS2 unit.
 #include "common.h"
 #include "sndblkdecf.h"
 
-INCLUDE_ASM("_UnknownLib/func_003CE410", lpcsynthesis__3SndiPCfPfT3);
+INCLUDE_ASM("snd/extern/coda/ps2/lpcsynthesis", lpcsynthesis__3SndiPCfPfT3);
 #ifdef SKIP_ASM
 // MicroTalk 12-tap all-pole synthesis filter, in place over blocks of 12 samples (lpcSynthesisFilter in the
 // DevvyDont decomp; descriptive name). Hand-written FPU accumulator code, so the body is one asm block; the history

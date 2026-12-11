@@ -1,7 +1,7 @@
 #include "common.h"
 #include "snd.h"
 
-INCLUDE_ASM("_UnknownLib/func_003B8010", SNDSTRM_drylevel);
+INCLUDE_ASM("snd/cmn/sstrmdry", SNDSTRM_drylevel);
 #ifdef SKIP_ASM
 // Keeps a per-stream byte and passes it to the stream's voice (SNDCTRL_drylevel).
 int SNDSTRM_drylevel(int handle, int value)

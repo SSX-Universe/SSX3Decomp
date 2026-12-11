@@ -176,6 +176,7 @@ int SNDmidiinit();
 int SNDmidirestore();
 int SNDmidistopall(); // SNDseqstop on every sequence slot; returns 0
 int SNDrelease(int handle); // starts a bank sound's release envelope (MIDI note off); returns its voice
+int SND_attrsetdef(SNDSAMPLEATTR* attr); // fills in the attribute defaults (PSP library/cmn/sattrdef.c); returns 0
 
 // Memory (the heap the library loads sound banks into; names unknown)
 void SNDSYS_linkdtsencoder();
@@ -214,11 +215,13 @@ int SNDbankadd(int* pHandle, void* pData);
 // SNDbankadd's helpers (unnamed; the PSP's SNDbankadd differs). SNDBANKI_alloc returns the first free banklist
 // entry, or -9 (the PSP's SNDBANKI_alloc does the same). SNDPLATFORM_memalloc allocates size bytes of IOP memory
 // (type 0x100) or SPU memory (type 8). SNDPLATFORM_download starts a transfer of size bytes from src to dst and returns
-// its id; SNDPLATFORM_downloadcomplete returns nonzero once it is done. SNDBANKI_resolvepatch sets up one of the bank's patches.
+// its id; SNDPLATFORM_downloadcomplete returns nonzero once it is done. SNDBANKI_asyncresolvepatch (C++, below) sets
+// up one of the bank's patches.
 char* SNDPLATFORM_memalloc(int type, int size);
 int SNDPLATFORM_download(int type, void* src, void* dst, int size);
 int SNDPLATFORM_downloadcomplete(int id);
-int SNDBANKI_resolvepatch(int type, void* patch, char* mem, int* state);
+struct SNDIPATCHHEADER;
+void SNDPLATFORM_asyncresolvetimbre(struct SNDIPATCHHEADER* timbre, char* mem, int* state); // resolves a timbre's samples
 // For a bank SNDbankadd returns 7 for: the size of the part to keep (PSP name; the PSP adds a second field of
 // the bank record to it), and copying that part to dest.
 int SNDbankheadersize(int bankHandle);
@@ -293,13 +296,16 @@ void SNDSTRMI_startstream(SNDSTREAMCHANNEL* stream); // starts the stream's pack
 int SNDSTRMI_parsechunk(int handle, void* chunk);
 void SNDSTRMI_parsedata(SNDSTREAMCHANNEL* stream, void* chunk);
 int SNDSTRMI_parseheader(int handle, void* chunk); // 0
-void SNDCTRL_filteradd(int voice, SNDSTREAMENTRY* entry);
+int SNDCTRL_filteradd(int handle, SNDSTREAMENTRY* entry); // adds a filter to each of the voice's keys; returns the voice
+int SNDCTRL_filterremove(int handle, int id); // removes a filter from each of the voice's keys; returns the voice
+// The driver calls behind them (src/_UnknownLib, plain names until the snddrv split).
+void SNDPLATFORM_filteradd(int key, SNDSTREAMENTRY* entry);
+void func_003C51E8(void* dest, const void* source, int size); // copies (hand-written asm at 0x3C51E8, plain label)
+void SNDPLATFORM_filterremove(int key, int id);
+void SNDPLATFORM_setdrylevel(int key);
 int SNDPKTPLAY_destroy(int channel);
 // Starts a packet player and returns its voice handle (the argument types aren't confirmed).
 int SNDPKTPLAY_start(int channel, void* format, void* attributes, void* opts);
-// Doubly linked list helpers (see SNDLINKI_push below).
-void SNDLINKI_init(void* list); // empties a list
-void SNDLINKI_remove(void* list, void* node);
 int SNDSTRMI_queue(int handle, int priority, const char* name, int offset, int flags); // queues a file (SNDSTRM_queuefile passes flags 0)
 int SNDSTRM_queuefile(int handle, int priority, const char* name, int offset); // queues a file
 int SNDSTRM_queuemem(int handle, int priority, const char* mem, int offset); // queues from memory
@@ -319,8 +325,9 @@ int SNDCTRL_timemult(int handle, int value);
 int SNDfxlevel(int handle, int index, int value);
 // Sets the level of the effect buses the flags select (all if none) and reapplies every channel's send; returns 0.
 int SNDI_fxbuslevel(int flags, int level);
-// Sets a bus's pan pair (unnamed).
-void SNDI_fxpairlevel(int index, int a, int b, float* values);
+int SNDDRV_resetfx(int index, int rendermode);
+void SNDDRV_setcliplevel(int key, int value);  // plain on main until the snddrv split (opus-hard-2)
+void SNDPLATFORM_highpass(int key, int value); // likewise // the driver calls behind seffect (plain until the snddrv split)
 int SNDtimeremaining(int handle);
 int SNDCTRL_lowpass(int handle, int value);
 int SNDbankinuse(int handle); // 1 while a bank sound is playing
@@ -379,7 +386,6 @@ void SNDMIX_setdrygain(int voice, int channel, float gain);
 void SFILTER_add(SFILTERNODE** phead, SFILTERNODE* psfn);
 void SFILTER_remove(SFILTERNODE** phead, SFILTERNODE* psfn);
 // Converts 16-bit samples to floats (VU0 code; no PSP counterpart, and its unit is still C).
-void MIXI_convert16tofloat(int frames, short* psrc, float* pdst);
 // Copies size bytes (hand-written assembly, so C linkage; unnamed).
 void func_003C51E8(void* dest, const void* source, int size);
 // The C filter files (snd/mix/sfir, sfir8, sfhpffir8, sfilter); the software effect (snd/mix/sfxrevc) and its
@@ -400,6 +406,13 @@ void MIX_initreverb(int outputRate, unsigned char* data);
 void MIX_restorereverb(void);
 void SNDMIXI_modlapifxadd(int frames);
 void SNDMIXI_sendfxtoiop(int n); // PS2-only; func_003C3450.c installs it
+void MIX_setclip(int voice, int level); // PS2-only (snd/mix/smixclip)
+struct SNDFILTERDEF;
+void MIX_filteradd(int voice, int channel, struct SNDFILTERDEF* desc); // MOH: plain
+void MIX_filterremove(int voice, int order); // func_003C5128.c calls it
+int SFILTER_release(SFILTERNODE* node); // snd/mix/sfilter.c
+void SFILTER_releasegraph(SFILTERNODE* node);
+int SFILTER_disconnect(SFILTERNODE* source, SFILTERNODE* target, int output, int input);
 void SNDDRV_iopcall(int function, void* data, int size); // an RPC call to snddrv
 void SNDDRV_freegroupvoice(void* voice);
 void SNDDRV_sifcmdhandler(void* packet, void* data); // the SIF command handler
@@ -496,6 +509,11 @@ struct SNDMEMSTATE {
 // One effect bus record (size 0x14). Bus 0's Unknown00 is compared with 1 by SNDDRV_initfx and its Unknown04 is the
 // output rate argument of MIX_initreverb; bus 2's Unknown04 and Unknown08 are copied into the reverb settings by
 // SNDDRV_reverbmode. Unknown02 is the level SNDI_fxbuslevel stores.
+struct SNDFXPAIR {
+    /* 0x0 */ float Unknown00;
+    /* 0x4 */ float Unknown04;
+};
+
 struct SNDFXBUS {
     /* 0x00 */ short Unknown00;
     /* 0x02 */ signed char Unknown02;
@@ -504,8 +522,11 @@ struct SNDFXBUS {
         int Word;
         unsigned char Byte;
     } Unknown04;
-    /* 0x08 */ unsigned char Unknown08;
-    /* 0x09 */ char Unknown09[0xB];
+    /* 0x08 */ union {
+        int Word;
+        unsigned char Byte;
+    } Unknown08;
+    /* 0x0C */ SNDFXPAIR Pair; // a pair of levels (SNDI_fxpairlevel)
 };
 
 struct SNDGLOBALSTATE {
@@ -780,9 +801,11 @@ struct SNDLINKLIST {
     /* 0x4 */ SNDLINKNODE* ptail;
     /* 0x8 */ int items;
 };
+void SNDLINKI_init(SNDLINKLIST* plist);                          // empties a list
 void SNDLINKI_push(SNDLINKLIST* plist, SNDLINKNODE* pnode);     // onto the front
 void SNDLINKI_pushtail(SNDLINKLIST* plist, SNDLINKNODE* pnode); // onto the back
 SNDLINKNODE* SNDLINKI_pop(SNDLINKLIST* plist);                 // the first node, or 0
+void SNDLINKI_remove(SNDLINKLIST* plist, SNDLINKNODE* pnode);
 
 // SNDvol calls it for channels with CHANPUB::Unknown62 above 0 (PSP: SNDPLATFORM_setfxlevel(int, int)).
 int SNDPLATFORM_setfxlevel(int voice, int bus); // 0
@@ -792,6 +815,8 @@ int SNDDRV_getmastervoice(int voice);
 int SNDDRV_getsamplechan(int voice);
 int SNDPKTPLAYI_voicetopackethandle(int voice);
 void MIXI_mixscaled(int frames, float* psrc, float* pdst, float gain);
+void MIXI_convert16tofloatunaligned(int n, short* src, float* dst);
+void MIXI_convert16tofloat(int n, short* src, float* dst);
 // The filter nodes (FIFA 2005 libsndgcz signatures; MOH mangles SFILTER_amplf__FPviT0T0i and the rest the same way).
 int SFILTER_clip(void* pstate, int n, void* psrc, void* pdst, int requester);
 int SFILTER_lpfFIR8(void* pstate, int count, void* psrc, void* pdst, int requester);
@@ -914,6 +939,11 @@ struct TAGGEDPATCH {
     /* 0x3 */ unsigned char flags;
 };
 // Reads a tagged patch's header.
+// Sets up one of a bank's patches for the given memory type (FIFA 2005 sresopat.o); returns 0.
+int SNDBANKI_asyncresolvepatch(int type, TAGGEDPATCH* patch, char* mem, int* state);
+// Reads a generic ("GSTR") patch's format, attributes and description (sgparse).
+void SNDI_patchtohdrgen(void* unused, unsigned char* src, SNDSAMPLEFORMAT* hdr, SNDSAMPLEATTR* out,
+                        SNDSAMPLEDESC* extra);
 void SNDI_patchtohdr(void* bank, TAGGEDPATCH* patch, SNDSAMPLEFORMAT* format, SNDSAMPLEATTR* attributes,
                      SNDSAMPLEDESC* description, unsigned char* flags);
 int SNDBANKI_findfreekey(void);
@@ -921,13 +951,10 @@ int SNDBANKI_playtimbre(int a, int b, void* bank, SNDPLAYOPTS* options, SNDIPATC
                         int velocity, int detune);
 int SNDBANKI_playpatch(void* bank, TAGGEDPATCH* patch, int a, int b, SNDPLAYOPTS* options);
 extern "C" void SNDI_calcfxlevel(int bus, int voice);
-// One fx bus of one render mode (name unknown).
-struct SNDRENDERFXBUS {
-    /* 0x00 */ char Unknown00[0x2];
-    /* 0x02 */ signed char Unknown02; // a level SNDI_calcfxlevel scales by
-    /* 0x03 */ char Unknown03[0x11];
-};
-extern "C" SNDRENDERFXBUS* SNDI_fxlevelentry(int bus, int rendermode);
+// The effect bus helpers of seffect (FIFA 2005 seffect.o: SNDCTRLI_getfxbus, SNDCTRLI_fxbustoplayloc, C++ there).
+SNDFXBUS* SNDI_fxlevelentry(int bus, int rendermode); // the bus record of a render mode (4, 0x100 or 8)
+int SNDI_fxbusflags(unsigned long flags);              // the render modes that bus flags 0x10/0x20/0x40 select
+int SNDI_fxpairlevel(int index, int flags, int unused, float* values); // sets a bus's level pair (flags & 8)
 int randrange(int range);
 int SNDPLATFORM_getcurframe(int voice);
 int SNDVOICEI_alloc(int numchan, int priority, int* handle, int first, int end);
@@ -959,7 +986,7 @@ void SNDPKTPLAYI_flushcallbackdata(void);
 int SNDPKTPLAYI_gethighchannel(int key, int numchan);
 void* SNDPKTPLAYI_get(int chan, int platchan, int* numframes, int* continuation);
 void SNDPKTPLAYI_freeframes(int chan, int platchan, int frames);
-void SNDPLATFORM_packetplaydestroy(int chan);
+int SNDPLATFORM_packetplaydestroy(int chan); // returns 0
 // Starts the voice on a packet channel; negative on failure.
 int SNDPLATFORM_packetplay(int chan, int voice, int timemult, int pad2, int lowpasscutoff, int highpasscutoff,
                            SNDSAMPLEFORMAT* format, SNDSAMPLEATTR* attributes);

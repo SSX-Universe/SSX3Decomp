@@ -56,7 +56,7 @@ int SNDbankadd(int* pHandle, void* pData)
         state = 0;
         for (i = 0; i < hdr->numpatches; i++) {
             if (hdr->patch[i] != 0) {
-                SNDBANKI_resolvepatch(0x100, (char*)&hdr->patch[i] + hdr->patch[i], bank->Unknown04, &state);
+                SNDBANKI_asyncresolvepatch(0x100, (TAGGEDPATCH*)((char*)&hdr->patch[i] + hdr->patch[i]), bank->Unknown04, &state);
             }
         }
     }
@@ -82,7 +82,7 @@ int SNDbankadd(int* pHandle, void* pData)
         state = 0;
         for (i = 0; i < hdr->numpatches; i++) {
             if (hdr->patch[i] != 0) {
-                SNDBANKI_resolvepatch(8, (char*)&hdr->patch[i] + hdr->patch[i], bank->Unknown08, &state);
+                SNDBANKI_asyncresolvepatch(8, (TAGGEDPATCH*)((char*)&hdr->patch[i] + hdr->patch[i]), bank->Unknown08, &state);
             }
         }
     }

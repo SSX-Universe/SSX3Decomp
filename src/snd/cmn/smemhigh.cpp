@@ -1,6 +1,8 @@
+// The sound heap's high-water mark (nflstreet2 src/engine/smemhigh.cpp SNDMEM_gethighwater, same body).
 #include "common.h"
+#include "snd.h"
 
-INCLUDE_ASM("_UnknownLib/func_003C6240", SNDMEMI_percentused);
+INCLUDE_ASM("snd/cmn/smemhigh", SNDMEMI_percentused);
 #ifdef SKIP_ASM
 typedef struct {
     char Unknown00[0x8];
