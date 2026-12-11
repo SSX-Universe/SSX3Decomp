@@ -72,7 +72,7 @@ INCLUDE_ASM("online/setupman", update__9cSetupMan);
 inline void cSetupMan::func_unknownCancel()
 {
     mState = 11;
-    if (BuddyMan::func_unknownInstance()->hasChallenged(LobbyMan::mLobbyMan->Unknown98)) {
+    if (BuddyMan::func_unknownInstance()->hasChallenged(static_cast<const char*>(LobbyMan::mLobbyMan->Unknown98))) {
         BuddyMan::func_unknownInstance()->removeChallenger(LobbyMan::mLobbyMan->Unknown98);
     }
 }
