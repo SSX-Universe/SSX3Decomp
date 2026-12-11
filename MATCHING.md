@@ -11,12 +11,12 @@ Snapshot as of 2026-12-12.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 13,835 | 98.41% |
-| Partial | 222 | 1.58% |
+| Matching | 13,839 | 98.44% |
+| Partial | 218 | 1.55% |
 | Not started | 2 | 0.01% |
 | **Total** | **14,059** | |
 
-Code matched: 2,755,692 of 3,135,756 bytes (87.88%).
+Code matched: 2,758,284 of 3,135,756 bytes (87.96%).
 
 Not counted above: 1,047 functions (197,736 bytes) in asm segments with no source file. They are the Sony SDK libraries, the toolchain's libc and libgcc, and hand-written assembly, which stay asm (see the roadmap in AGENTS.md).
 
@@ -112,7 +112,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `world/worldcache` | 41 | 0 | 0 | 41 |
 | `ai/rideranim` | 40 | 0 | 0 | 40 |
 | `fe/feboltfilemanager` | 40 | 0 | 0 | 40 |
-| `lib/spch/spchpick` | 35 | 5 | 0 | 40 |
+| `lib/spch/spchpick` | 36 | 4 | 0 | 40 |
 | `scripter/bxscriptengine` | 40 | 0 | 0 | 40 |
 | `sound/bankmonitor` | 40 | 0 | 0 | 40 |
 | `sound/icepick/worldtriggermanager` | 40 | 0 | 0 | 40 |
@@ -501,7 +501,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `scripter/scriptentity` | 7 | 0 | 0 | 7 |
 | `scripter/scriptobjevent` | 7 | 0 | 0 | 7 |
 | `scripter/scriptobjrider` | 6 | 1 | 0 | 7 |
-| `shape/cmn/shpgetoffset` | 3 | 4 | 0 | 7 |
+| `shape/cmn/shpgetoffset` | 5 | 2 | 0 | 7 |
 | `snd/cmn/sserver` | 7 | 0 | 0 | 7 |
 | `sound/controller` | 7 | 0 | 0 | 7 |
 | `av/ps2/ps2audioplayer` | 6 | 0 | 0 | 6 |
@@ -578,7 +578,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `render/playerlights` | 5 | 0 | 0 | 5 |
 | `render/vifpacket` | 4 | 1 | 0 | 5 |
 | `render/vu0patch` | 5 | 0 | 0 | 5 |
-| `shape/cmn/unpackf` | 4 | 1 | 0 | 5 |
+| `shape/cmn/unpackf` | 5 | 0 | 0 | 5 |
 | `snd/cmn/seffect` | 5 | 0 | 0 | 5 |
 | `snd/cmn/slinklst` | 5 | 0 | 0 | 5 |
 | `snd/cmn/smemman` | 5 | 0 | 0 | 5 |
@@ -12467,10 +12467,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `lib/spch/spchpick`
 
-35 matching, 5 partial, 0 not started (40 total)
+36 matching, 4 partial, 0 not started (40 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `iSPCH_MatchSample` | Matching | 100.00% | 440 |
 | `iSPCH_SampleExists` | Matching | 100.00% | 328 |
 | `iSPCH_SentenceGetChoices` | Matching | 100.00% | 824 |
 | `iSPCH_SaveChosenSentence` | Matching | 100.00% | 272 |
@@ -12491,6 +12492,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `iSPCH_TestMatchParms` | Matching | 99.28% | 560 |
 | `iSPCH_PlayChosen` | Matching | 99.10% | 760 |
 | `iSPCH_OrderSentences` | Matching | 99.06% | 424 |
+| `iSPCH_MakeSampleRequests` | Partial | 98.75% | 528 |
 | `iSPCH_ChooseSentenceIteratively` | Partial | 98.25% | 504 |
 | `iSPCH_ChooseSingleSentence` | Matching | 98.00% | 200 |
 | `iSPCH_RandomizeSentencePicks` | Matching | 98.00% | 200 |
@@ -12498,7 +12500,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `iSPCH_PostMatchParmValue` | Matching | 97.37% | 152 |
 | `iSPCH_InitSentenceChoice` | Matching | 97.06% | 136 |
 | `iSPCH_InitMatchParmIO` | Matching | 95.83% | 96 |
-| `iSPCH_MakeSampleRequests` | Partial | 95.00% | 528 |
 | `iSPCH_ChooseSamples` | Partial | 94.89% | 1000 |
 | `iSPCH_RepeatEvent` | Matching | 94.44% | 72 |
 | `iSPCH_ShortRuleStatus` | Matching | 93.75% | 64 |
@@ -12508,7 +12509,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `iSPCH_CheckFrequency` | Matching | 92.86% | 56 |
 | `iSPCH_ConvertTime` | Matching | 91.58% | 48 |
 | `iSPCH_OneChosen` | Matching | 90.00% | 40 |
-| `iSPCH_MatchSample` | Partial | 84.66% | 440 |
 | `SPCH_GetEventDatInfo` | Matching | 83.33% | 24 |
 | `iSPCH_ChooseSentence` | Partial | 74.30% | 1016 |
 
@@ -16871,16 +16871,16 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `shape/cmn/shpgetoffset`
 
-3 matching, 4 partial, 0 not started (7 total)
+5 matching, 2 partial, 0 not started (7 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `SHAPE_getpixeloffset` | Matching | 100.00% | 464 |
 | `SHAPEI_pixeloffset4` | Matching | 100.00% | 136 |
 | `SHAPEI_pixeloffset32` | Matching | 100.00% | 16 |
+| `SHAPE_getpixeladr` | Matching | 99.23% | 520 |
 | `SHAPEI_pixeloffset` | Matching | 97.37% | 152 |
 | `SHAPEI_pixeloffset8` | Partial | 88.38% | 136 |
-| `SHAPE_getpixeladr` | Partial | 83.95% | 520 |
-| `SHAPE_getpixeloffset` | Partial | 81.89% | 464 |
 | `SHAPEI_pixeloffset16` | Partial | 73.18% | 136 |
 
 ### `shape/cmn/shpisclut`
@@ -16937,15 +16937,15 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `shape/cmn/unpackf`
 
-4 matching, 1 partial, 0 not started (5 total)
+5 matching, 0 partial, 0 not started (5 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `decodeRGB(unsigned int*, int, const unsigned char*)` | Matching | 100.00% | 1168 |
 | `SHAPE_unpack` | Matching | 100.00% | 832 |
 | `decodeAlpha(unsigned int*, int, const unsigned char*, int)` | Matching | 99.46% | 744 |
 | `undxtpack(const void*, void*, int, int, int)` | Matching | 99.12% | 456 |
 | `hasAlpha(const void*, int, int)` | Matching | 97.62% | 168 |
-| `decodeRGB(unsigned int*, int, const unsigned char*)` | Partial | 89.13% | 1168 |
 
 ### `sharedfileio/llsharedfileio`
 
