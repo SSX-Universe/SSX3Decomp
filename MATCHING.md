@@ -11,12 +11,12 @@ Snapshot as of 2026-12-12.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 13,857 | 98.56% |
-| Partial | 200 | 1.42% |
+| Matching | 13,858 | 98.57% |
+| Partial | 199 | 1.42% |
 | Not started | 2 | 0.01% |
 | **Total** | **14,059** | |
 
-Code matched: 2,771,092 of 3,135,756 bytes (88.37%).
+Code matched: 2,772,108 of 3,135,756 bytes (88.40%).
 
 Not counted above: 1,047 functions (197,736 bytes) in asm segments with no source file. They are the Sony SDK libraries, the toolchain's libc and libgcc, and hand-written assembly, which stay asm (see the roadmap in AGENTS.md).
 
@@ -473,7 +473,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `visualfx/cutscenetransitionman` | 8 | 0 | 0 | 8 |
 | `wscript/wscriptmission` | 8 | 0 | 0 | 8 |
 | `ai/aigroup` | 7 | 0 | 0 | 7 |
-| `ai/cmpturn` | 6 | 1 | 0 | 7 |
+| `ai/cmpturn` | 7 | 0 | 0 | 7 |
 | `ai/control/handplantcontrol` | 6 | 1 | 0 | 7 |
 | `bx/blockman` | 6 | 1 | 0 | 7 |
 | `decoder/ps2/getbits` | 7 | 0 | 0 | 7 |
@@ -1180,15 +1180,15 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ai/cmpturn`
 
-6 matching, 1 partial, 0 not started (7 total)
+7 matching, 0 partial, 0 not started (7 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cComputer::followPathCruise(tCruiseCmd &)` | Matching | 99.99% | 864 |
 | `cComputer::calcTilt(t4Vector const *)` | Matching | 99.98% | 248 |
 | `cComputer::jumpSetupCruise(tCruiseCmd &)` | Matching | 99.98% | 432 |
+| `cComputer::attackTargetCruise(tCruiseCmd &)` | Matching | 99.98% | 1016 |
 | `cComputer::avoidTargetCruise(tCruiseCmd &)` | Matching | 99.97% | 904 |
-| `cComputer::attackTargetCruise(tCruiseCmd &)` | Partial | 99.86% | 1016 |
 | `cComputer::calcTurn(t4Vector const &)` | Matching | 99.40% | 712 |
 | `cComputer::calculateTargetPos` | Matching | 96.39% | 112 |
 
