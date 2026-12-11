@@ -99,3 +99,90 @@ INCLUDE_ASM("main/all_in_one_main", func_00242EB8);
 cSSXApp ssxApp;
 cRandom GMrandom;
 #endif
+
+INCLUDE_RODATA("main/all_in_one_main", _vt$19cFELoadStateInLodge);
+
+INCLUDE_RODATA("main/all_in_one_main", _vt$12cFELoadState);
+
+INCLUDE_RODATA("main/all_in_one_main", _vt$16cFELoadHintState);
+
+INCLUDE_RODATA("main/all_in_one_main", _vt$21cGameLoadStateConquer);
+
+INCLUDE_RODATA("main/all_in_one_main", _vt$22cGameLoadStateOutLodge);
+
+INCLUDE_RODATA("main/all_in_one_main", _vt$14cGameLoadState);
+
+INCLUDE_RODATA("main/all_in_one_main", _vt$19cFEStateProgressive);
+
+INCLUDE_RODATA("main/all_in_one_main", _vt$16cSSXStatsObjNode);
+
+INCLUDE_RODATA("main/all_in_one_main", _vt$23cAIVisualEffectsObjNode);
+
+INCLUDE_RODATA("main/all_in_one_main", _vt$17cMCOverlayManager);
+
+INCLUDE_RODATA("main/all_in_one_main", _vt$15cGMPointHandler);
+
+INCLUDE_RODATA("main/all_in_one_main", _vt$20cGMRivalPointHandler);
+
+INCLUDE_RODATA("main/all_in_one_main", _vt$19cGMRivalTimeHandler);
+
+INCLUDE_RODATA("main/all_in_one_main", _vt$14cGMTimeHandler);
+
+INCLUDE_RODATA("main/all_in_one_main", _vt$18cGMFreerideHandler);
+
+INCLUDE_RODATA("main/all_in_one_main", D_0047CE68);
+
+INCLUDE_RODATA("main/all_in_one_main", D_0047CED0);
+
+INCLUDE_RODATA("main/all_in_one_main", _vt$14cGMRaceHandler);
+
+INCLUDE_RODATA("main/all_in_one_main", _vt$19cGMFreestyleHandler);
+
+INCLUDE_RODATA("main/all_in_one_main", D_0047D008);
+
+INCLUDE_RODATA("main/all_in_one_main", _vt$21cVisualEffectsObjNode);
+
+INCLUDE_RODATA("main/all_in_one_main", D_0047D0E8);
+
+INCLUDE_RODATA("main/all_in_one_main", _vt$5cGame);
+
+INCLUDE_RODATA("main/all_in_one_main", _vt$19cGFReplayStartState);
+
+INCLUDE_RODATA("main/all_in_one_main", _vt$14cGFPodiumState);
+
+INCLUDE_RODATA("main/all_in_one_main", _vt$17cGFPostEventState);
+
+INCLUDE_RODATA("main/all_in_one_main", _vt$16cGFPreEventState);
+
+INCLUDE_RODATA("main/all_in_one_main", _vt$19cGFSectionLoadState);
+
+INCLUDE_RODATA("main/all_in_one_main", _vt$18cGFUserSelectState);
+
+INCLUDE_RODATA("main/all_in_one_main", _vt$23cGFSessionTeleportState);
+
+INCLUDE_RODATA("main/all_in_one_main", _vt$16cGFNextHeatState);
+
+INCLUDE_RODATA("main/all_in_one_main", _vt$18cGFTrackStartState);
+
+INCLUDE_RODATA("main/all_in_one_main", _vt$14cGFRidingState);
+
+INCLUDE_RODATA("main/all_in_one_main", _vt$12cGFGateState);
+
+INCLUDE_RODATA("main/all_in_one_main", _vt$18cGFEventStartState);
+
+INCLUDE_RODATA("main/all_in_one_main", _vt$21cGFTransportWaitState);
+
+INCLUDE_RODATA("main/all_in_one_main", _vt$18cGFFinishlineState);
+
+INCLUDE_RODATA("main/all_in_one_main", _vt$15cGFEndWaitState);
+
+INCLUDE_RODATA("main/all_in_one_main", _vt$11cGFEndState);
+
+INCLUDE_RODATA("main/all_in_one_main", _vt$10cGameState);
+
+INCLUDE_RODATA("main/all_in_one_main", _vt$13cFELoadScreen);
+
+INCLUDE_RODATA("main/all_in_one_main", _vt$15cGameLoadScreen);
+
+INCLUDE_RODATA("main/all_in_one_main", _vt$12cStartScreen);
+

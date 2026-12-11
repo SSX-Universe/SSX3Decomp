@@ -859,3 +859,181 @@ void cFELoadScreen::update()
 }
 #endif
 
+INCLUDE_RODATA("main/loadscreens", D_0047B8C8);
+
+INCLUDE_RODATA("main/loadscreens", D_0047B8D8);
+
+INCLUDE_RODATA("main/loadscreens", D_0047B8E8);
+
+INCLUDE_RODATA("main/loadscreens", D_0047B8F8);
+
+INCLUDE_RODATA("main/loadscreens", D_0047B930);
+
+INCLUDE_RODATA("main/loadscreens", D_0047B968);
+
+INCLUDE_RODATA("main/loadscreens", D_0047B978);
+
+INCLUDE_RODATA("main/loadscreens", D_0047B988);
+
+INCLUDE_RODATA("main/loadscreens", D_0047B9C0);
+
+INCLUDE_RODATA("main/loadscreens", D_0047B9E0);
+
+INCLUDE_RODATA("main/loadscreens", D_0047B9F0);
+
+INCLUDE_RODATA("main/loadscreens", D_0047BA00);
+
+INCLUDE_RODATA("main/loadscreens", D_0047BA28);
+
+INCLUDE_RODATA("main/loadscreens", D_0047BA38);
+
+INCLUDE_RODATA("main/loadscreens", D_0047BA48);
+
+INCLUDE_RODATA("main/loadscreens", D_0047BA58);
+
+INCLUDE_RODATA("main/loadscreens", D_0047BA68);
+
+INCLUDE_RODATA("main/loadscreens", D_0047BA78);
+
+INCLUDE_RODATA("main/loadscreens", D_0047BA88);
+
+INCLUDE_RODATA("main/loadscreens", D_0047BAA0);
+
+INCLUDE_RODATA("main/loadscreens", D_0047BAB0);
+
+INCLUDE_RODATA("main/loadscreens", D_0047BAC0);
+
+INCLUDE_RODATA("main/loadscreens", D_0047BAD0);
+
+INCLUDE_RODATA("main/loadscreens", D_0047BAE0);
+
+INCLUDE_RODATA("main/loadscreens", D_0047BB28);
+
+INCLUDE_RODATA("main/loadscreens", D_0047BB70);
+
+INCLUDE_RODATA("main/loadscreens", D_0047BB80);
+
+INCLUDE_RODATA("main/loadscreens", D_0047BB98);
+
+INCLUDE_RODATA("main/loadscreens", D_0047BBA8);
+
+INCLUDE_RODATA("main/loadscreens", D_0047BBB8);
+
+INCLUDE_RODATA("main/loadscreens", D_0047BBC8);
+
+INCLUDE_RODATA("main/loadscreens", D_0047BBD8);
+
+INCLUDE_RODATA("main/loadscreens", D_0047BBE8);
+
+INCLUDE_RODATA("main/loadscreens", D_0047BBF8);
+
+INCLUDE_RODATA("main/loadscreens", D_0047BC08);
+
+INCLUDE_RODATA("main/loadscreens", D_0047BC18);
+
+INCLUDE_RODATA("main/loadscreens", D_0047BC30);
+
+INCLUDE_RODATA("main/loadscreens", D_0047BC48);
+
+INCLUDE_RODATA("main/loadscreens", D_0047BC60);
+
+INCLUDE_RODATA("main/loadscreens", D_0047BC70);
+
+INCLUDE_RODATA("main/loadscreens", D_0047BC80);
+
+INCLUDE_RODATA("main/loadscreens", D_0047BC98);
+
+INCLUDE_RODATA("main/loadscreens", D_0047BCA8);
+
+INCLUDE_RODATA("main/loadscreens", D_0047BCB8);
+
+INCLUDE_RODATA("main/loadscreens", D_0047BCC8);
+
+INCLUDE_RODATA("main/loadscreens", D_0047BCD8);
+
+INCLUDE_RODATA("main/loadscreens", D_0047BCE8);
+
+INCLUDE_RODATA("main/loadscreens", D_0047BCF8);
+
+INCLUDE_RODATA("main/loadscreens", D_0047BD08);
+
+INCLUDE_RODATA("main/loadscreens", D_0047BD18);
+
+INCLUDE_RODATA("main/loadscreens", D_0047BD28);
+
+INCLUDE_RODATA("main/loadscreens", D_0047BD38);
+
+INCLUDE_RODATA("main/loadscreens", D_0047BD50);
+
+INCLUDE_RODATA("main/loadscreens", D_0047BD68);
+
+INCLUDE_RODATA("main/loadscreens", D_0047BD78);
+
+INCLUDE_RODATA("main/loadscreens", D_0047BD90);
+
+INCLUDE_RODATA("main/loadscreens", D_0047BDA0);
+
+INCLUDE_RODATA("main/loadscreens", D_0047BDB0);
+
+INCLUDE_RODATA("main/loadscreens", D_0047BDC8);
+
+INCLUDE_RODATA("main/loadscreens", D_0047BDD8);
+
+INCLUDE_RODATA("main/loadscreens", D_0047BDE8);
+
+INCLUDE_RODATA("main/loadscreens", D_0047BE00);
+
+INCLUDE_RODATA("main/loadscreens", D_0047BE10);
+
+INCLUDE_RODATA("main/loadscreens", D_0047BE20);
+
+INCLUDE_RODATA("main/loadscreens", D_0047BE30);
+
+INCLUDE_RODATA("main/loadscreens", D_0047BE40);
+
+INCLUDE_RODATA("main/loadscreens", D_0047BE50);
+
+INCLUDE_RODATA("main/loadscreens", D_0047BE60);
+
+INCLUDE_RODATA("main/loadscreens", D_0047BE78);
+
+INCLUDE_RODATA("main/loadscreens", D_0047BE88);
+
+INCLUDE_RODATA("main/loadscreens", D_0047BE98);
+
+INCLUDE_RODATA("main/loadscreens", D_0047BEA8);
+
+INCLUDE_RODATA("main/loadscreens", D_0047BEB8);
+
+INCLUDE_RODATA("main/loadscreens", D_0047BEC8);
+
+INCLUDE_RODATA("main/loadscreens", D_0047BED8);
+
+INCLUDE_RODATA("main/loadscreens", D_0047BEE8);
+
+INCLUDE_RODATA("main/loadscreens", D_0047BF00);
+
+INCLUDE_RODATA("main/loadscreens", D_0047BF18);
+
+INCLUDE_RODATA("main/loadscreens", D_0047BF30);
+
+INCLUDE_RODATA("main/loadscreens", D_0047BF48);
+
+INCLUDE_RODATA("main/loadscreens", D_0047BF60);
+
+INCLUDE_RODATA("main/loadscreens", D_0047BF78);
+
+INCLUDE_RODATA("main/loadscreens", D_0047BF88);
+
+INCLUDE_RODATA("main/loadscreens", D_0047BFA0);
+
+INCLUDE_RODATA("main/loadscreens", D_0047BFB0);
+
+INCLUDE_RODATA("main/loadscreens", D_0047BFC0);
+
+INCLUDE_RODATA("main/loadscreens", D_0047BFD0);
+
+INCLUDE_RODATA("main/loadscreens", D_0047BFE8);
+
+INCLUDE_RODATA("main/loadscreens", D_0047C000);
+

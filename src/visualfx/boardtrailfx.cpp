@@ -491,3 +491,28 @@ void renderBoardTrails(cBoardTrailFX** trails, int count)
     cGraphicsMan::getGraphicsMan()->PopDrawState();
 }
 #endif
+
+INCLUDE_RODATA("visualfx/boardtrailfx", D_00488CB0);
+
+INCLUDE_RODATA("visualfx/boardtrailfx", D_00488CF8);
+
+INCLUDE_RODATA("visualfx/boardtrailfx", D_00488DA8);
+
+INCLUDE_RODATA("visualfx/boardtrailfx", D_00488DF0);
+
+INCLUDE_RODATA("visualfx/boardtrailfx", D_00488EA0);
+
+INCLUDE_RODATA("visualfx/boardtrailfx", D_00488F48);
+
+INCLUDE_RODATA("visualfx/boardtrailfx", D_00488FF0);
+
+INCLUDE_RODATA("visualfx/boardtrailfx", D_00489070);
+
+INCLUDE_RODATA("visualfx/boardtrailfx", D_004890F0);
+
+INCLUDE_RODATA("visualfx/boardtrailfx", D_00489150);
+
+INCLUDE_RODATA("visualfx/boardtrailfx", gFXShape);
+
+INCLUDE_RODATA("visualfx/boardtrailfx", _vt$9cFXLoader);
+

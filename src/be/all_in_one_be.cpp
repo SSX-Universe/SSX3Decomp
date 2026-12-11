@@ -51,3 +51,56 @@ INCLUDE_ASM("be/all_in_one_be", func_0015B028);
 // world painter statics of the headers. Its symbol gets this name through config/static_inits.txt
 // (scripts/rename_static_init.py).
 #endif
+
+INCLUDE_RODATA("be/all_in_one_be", _vt$16cBEPostRaceState);
+
+INCLUDE_RODATA("be/all_in_one_be", _vt$12cBERaceState);
+
+INCLUDE_RODATA("be/all_in_one_be", _vt$15cBEPreRaceState);
+
+INCLUDE_RODATA("be/all_in_one_be", _vt$22cBEAggressionInterface);
+
+INCLUDE_RODATA("be/all_in_one_be", _vt$16cBEEconInterface);
+
+INCLUDE_RODATA("be/all_in_one_be", _vt$17cBEScoreInterface);
+
+INCLUDE_RODATA("be/all_in_one_be", _vt$16cBEBAGTInterface);
+
+INCLUDE_RODATA("be/all_in_one_be", _vt$16cBESaveInterface);
+
+INCLUDE_RODATA("be/all_in_one_be", _vt$21cBECharacterInterface);
+
+INCLUDE_RODATA("be/all_in_one_be", _vt$16cBEStatInterface);
+
+INCLUDE_RODATA("be/all_in_one_be", _vt$19cBENetworkInterface);
+
+INCLUDE_RODATA("be/all_in_one_be", _vt$18cBEOptionInterface);
+
+INCLUDE_RODATA("be/all_in_one_be", _vt$19cBEMissionInterface);
+
+INCLUDE_RODATA("be/all_in_one_be", _vt$21cBENewPlayerInterface);
+
+INCLUDE_RODATA("be/all_in_one_be", _vt$19cBENewRaceInterface);
+
+INCLUDE_RODATA("be/all_in_one_be", _vt$12cBEInterface);
+
+INCLUDE_RODATA("be/all_in_one_be", kGrabDB);
+
+INCLUDE_RODATA("be/all_in_one_be", gCollectiblesMedalLevel);
+
+INCLUDE_RODATA("be/all_in_one_be", gBigChallengesMedalLevel);
+
+INCLUDE_RODATA("be/all_in_one_be", gEarningsMedalLevel);
+
+INCLUDE_RODATA("be/all_in_one_be", D_0045B058);
+
+INCLUDE_RODATA("be/all_in_one_be", D_0045B088);
+
+INCLUDE_RODATA("be/all_in_one_be", D_0045B0B8);
+
+INCLUDE_RODATA("be/all_in_one_be", D_0045B0E8);
+
+INCLUDE_RODATA("be/all_in_one_be", D_0045B118);
+
+INCLUDE_RODATA("be/all_in_one_be", D_0045B170);
+

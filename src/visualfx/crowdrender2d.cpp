@@ -220,3 +220,5 @@ void updateCrowdAnim(void* object)
 }
 #endif
 
+INCLUDE_RODATA("visualfx/crowdrender2d", D_00487608);
+

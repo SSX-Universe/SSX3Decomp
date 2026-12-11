@@ -900,6 +900,38 @@ luno::cLunoVar AddParticleFunc(int numArgs, luno::cLunoCArg* args)
 }
 #endif
 
+INCLUDE_RODATA("wscript/wscriptfunc", D_00489618);
+
+INCLUDE_RODATA("wscript/wscriptfunc", D_00489628);
+
+INCLUDE_RODATA("wscript/wscriptfunc", D_00489638);
+
+INCLUDE_RODATA("wscript/wscriptfunc", D_00489648);
+
+INCLUDE_RODATA("wscript/wscriptfunc", D_00489658);
+
+INCLUDE_RODATA("wscript/wscriptfunc", D_00489668);
+
+INCLUDE_RODATA("wscript/wscriptfunc", D_00489678);
+
+INCLUDE_RODATA("wscript/wscriptfunc", D_00489688);
+
+INCLUDE_RODATA("wscript/wscriptfunc", D_00489698);
+
+INCLUDE_RODATA("wscript/wscriptfunc", D_004896A8);
+
+INCLUDE_RODATA("wscript/wscriptfunc", D_004896B8);
+
+INCLUDE_RODATA("wscript/wscriptfunc", D_004896C8);
+
+INCLUDE_RODATA("wscript/wscriptfunc", D_004896D8);
+
+INCLUDE_RODATA("wscript/wscriptfunc", D_004896E8);
+
+INCLUDE_RODATA("wscript/wscriptfunc", D_004896F8);
+
+INCLUDE_RODATA("wscript/wscriptfunc", D_00489708);
+
 INCLUDE_RODATA("wscript/wscriptfunc", D_00489718);
 
 INCLUDE_RODATA("wscript/wscriptfunc", D_00489730);

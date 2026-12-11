@@ -357,3 +357,55 @@ cTransitionObj::cTransitionObj()
 }
 #endif
 
+INCLUDE_RODATA("visualfx/transitionman", _vt$18cAttachedEmitterFX);
+
+INCLUDE_RODATA("visualfx/transitionman", _vt$23cAttachedDynamicEmitter);
+
+INCLUDE_RODATA("visualfx/transitionman", _vt$14cSplashManager);
+
+INCLUDE_RODATA("visualfx/transitionman", _vt$14cSplashToggles);
+
+INCLUDE_RODATA("visualfx/transitionman", _vt$18cPS2FogParticleMan);
+
+INCLUDE_RODATA("visualfx/transitionman", _vt$15cFogParticleMan);
+
+INCLUDE_RODATA("visualfx/transitionman", _vt$17cPowerUpFXToggles);
+
+INCLUDE_RODATA("visualfx/transitionman", D_00488360);
+
+INCLUDE_RODATA("visualfx/transitionman", D_004883A8);
+
+INCLUDE_RODATA("visualfx/transitionman", D_00488458);
+
+INCLUDE_RODATA("visualfx/transitionman", D_004884A0);
+
+INCLUDE_RODATA("visualfx/transitionman", D_00488550);
+
+INCLUDE_RODATA("visualfx/transitionman", D_00488598);
+
+INCLUDE_RODATA("visualfx/transitionman", _vt$10cAvalanche);
+
+INCLUDE_RODATA("visualfx/transitionman", _vt$13cVisualEffect);
+
+INCLUDE_RODATA("visualfx/transitionman", _vt$10cLensFxMan);
+
+INCLUDE_RODATA("visualfx/transitionman", D_004886E0);
+
+INCLUDE_RODATA("visualfx/transitionman", D_00488728);
+
+INCLUDE_RODATA("visualfx/transitionman", D_004887D8);
+
+INCLUDE_RODATA("visualfx/transitionman", D_00488820);
+
+INCLUDE_RODATA("visualfx/transitionman", D_004888D0);
+
+INCLUDE_RODATA("visualfx/transitionman", D_00488918);
+
+INCLUDE_RODATA("visualfx/transitionman", D_004889C8);
+
+INCLUDE_RODATA("visualfx/transitionman", D_00488A10);
+
+INCLUDE_RODATA("visualfx/transitionman", D_00488AC0);
+
+INCLUDE_RODATA("visualfx/transitionman", D_00488B08);
+
