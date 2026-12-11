@@ -21,6 +21,7 @@ void sceSifInitIopHeap(void);
 // Resets the IOP file system.
 int sceFsReset(void);
 void* sceSifAllocIopHeap(int size);
+int sceSifFreeIopHeap(void* addr);
 
 // Device control call (sceDevctl("dev9x:", 0x4402, ...) shuts DEV9 down).
 int sceDevctl(const char* devname, int cmd, const void* arg, unsigned int arglen, void* bufp, unsigned int buflen);

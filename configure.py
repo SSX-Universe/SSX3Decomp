@@ -204,6 +204,9 @@ UNIT_CFLAGS = {
                # registers, as without -fforce-addr.
                "src/snd/extern/coda/cmn/eaxadecf.cpp": " -fno-force-addr",
                "src/snd/extern/coda/cmn/mtdecf.cpp": " -fno-force-addr",
+               # the PS2 sound driver: built without -fforce-addr, as SNDDRV_setupiopfx, startnexttransfer, queuetransfer,
+               # playtimbre and SNDPLATFORM_init only match that way (address bases kept apart). Says nothing about C or C++.
+               "src/snd/ps2/snddrv.cpp": " -fno-force-addr",
                # AV_SUBTITLE_ARRAY (RCMP movie library): -G0 like the library's _UnknownLib units (G0_UNKNOWNLIB_RANGE).
                "src/av/cmn/avsubtitle.cpp": " -G0",
                # the RCMP Ps2AvPlayer (0x3ADDC0-0x3AEACF): its globals and float constants are absolute, as in the -G0

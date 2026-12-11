@@ -151,7 +151,7 @@ extern "C" {
 
 // Bank helpers (names unknown on the PS2; the PSP build's names and signatures differ, see SNDbankremove).
 int SNDBANKI_valid(int bank);                   // 0 for a usable bank, -8 when it is not loaded, -18 while it is locked
-void SNDPLATFORM_memfree(int type, void* mem);       // frees sound memory
+int SNDPLATFORM_memfree(int type, void* mem);       // frees sound memory; 0, or -8 for an unknown SPU address
 // Refreshes one music slot of the sound server and gives its elapsed and remaining time; -1 for an empty slot, -2
 // for one with no stream, else 0 (devvy: pathxSND_refreshPlayer; _Unknown/pathxSND_getposition, called by the path
 // library PATHI_beatinfo).
@@ -221,7 +221,7 @@ char* SNDPLATFORM_memalloc(int type, int size);
 int SNDPLATFORM_download(int type, void* src, void* dst, int size);
 int SNDPLATFORM_downloadcomplete(int id);
 struct SNDIPATCHHEADER;
-void SNDPLATFORM_asyncresolvetimbre(struct SNDIPATCHHEADER* timbre, char* mem, int* state); // resolves a timbre's samples
+int SNDPLATFORM_asyncresolvetimbre(struct SNDIPATCHHEADER* timbre, char* mem, int* state); // resolves a timbre's samples
 // For a bank SNDbankadd returns 7 for: the size of the part to keep (PSP name; the PSP adds a second field of
 // the bank record to it), and copying that part to dest.
 int SNDbankheadersize(int bankHandle);
@@ -299,9 +299,9 @@ int SNDSTRMI_parseheader(int handle, void* chunk); // 0
 int SNDCTRL_filteradd(int handle, SNDSTREAMENTRY* entry); // adds a filter to each of the voice's keys; returns the voice
 int SNDCTRL_filterremove(int handle, int id); // removes a filter from each of the voice's keys; returns the voice
 // The driver calls behind them (src/_UnknownLib, plain names until the snddrv split).
-void SNDPLATFORM_filteradd(int key, SNDSTREAMENTRY* entry);
+int SNDPLATFORM_filteradd(int key, SNDSTREAMENTRY* entry);
 void func_003C51E8(void* dest, const void* source, int size); // copies (hand-written asm at 0x3C51E8, plain label)
-void SNDPLATFORM_filterremove(int key, int id);
+int SNDPLATFORM_filterremove(int key, int id);
 void SNDPLATFORM_setdrylevel(int key);
 int SNDPKTPLAY_destroy(int channel);
 // Starts a packet player and returns its voice handle (the argument types aren't confirmed).
@@ -414,10 +414,39 @@ int SFILTER_release(SFILTERNODE* node); // snd/mix/sfilter.c
 void SFILTER_releasegraph(SFILTERNODE* node);
 int SFILTER_disconnect(SFILTERNODE* source, SFILTERNODE* target, int output, int input);
 void SNDDRV_iopcall(int function, void* data, int size); // an RPC call to snddrv
-void SNDDRV_freegroupvoice(void* voice);
+void SNDDRV_freegroupvoice(void* voice); // frees a mixer voice, given as its index (the mixer's voice-done callback)
 void SNDDRV_sifcmdhandler(void* packet, void* data); // the SIF command handler
 void SNDDRV_thread(void* arg);                // the sound thread
 int SNDDRV_enableinterrupts(int cause);                 // the VBlank handler
+// The rest of the PS2 driver's C functions (names from the PS2 build or descriptive; see snd/ps2/snddrv.cpp).
+void SNDDRV_vu0setmacflags(int flags);
+void SNDDRV_vu0save(void* buf);
+void SNDDRV_vu0restore(void* buf);
+void SNDDRV_sprsave(void);
+void SNDDRV_sprrestore(void);
+void SNDDRV_freeendedvoices(void);
+void SNDDRV_setcliplevel(int key, int level);
+void SNDPLATFORM_highpass(int key, int cutoff);
+void SNDDRV_setupiopfx(int type);
+void SNDDRV_reverbmode(unsigned int setting);
+int SNDDRV_resetfx(int unused, int rendermode);
+void SNDDRV_azimuthgains(unsigned int angle, float* out);
+void SNDDRV_mirrorgains(int angle, float* x, float* y, int dx, int dy);
+void SNDDRV_sendblock(void* data, void* addr, int size, int fromInterrupt);
+void SNDDRV_startnexttransfer(int fromInterrupt);
+void SNDDRV_kicktransfers(int fromInterrupt);
+int SNDDRV_queuetransfer(int type, int src, int dst, int size, int priority);
+int SNDDRV_queuedownload(int type, int src, int dst, int size, int priority);
+int SNDDRV_waittransfer(int id);
+void SNDDRV_transferdone(int id);
+void SNDDRV_dmatospr(int src, int spr, int count, int flags);
+void SNDDRV_dmafromspr(int dst, int spr, int count, int flags);
+void SNDDRV_clipsegment(int* start, int* count);
+int SNDDRV_memlargest(int* out);
+int SNDPLATFORM_outputlatency(void);
+// Software mixer functions the driver calls.
+void MIX_sethighpass(int voice, int cutoff);
+int MIX_getframe(int voice);
 // The snddrv init command SNDPLATFORM_init sends (names unknown). Size 0x14.
 struct SNDDRVINITCMD {
     /* 0x00 */ int Unknown00; // 0x80303
@@ -562,7 +591,8 @@ struct SNDGLOBALSTATE {
     /* 0x234 */ struct SNDMEMSTATE* mm; // PSP name; the sound heap
     /* 0x238 */ char Unknown238[0xA8];
     /* 0x2E0 */ unsigned short srcchancfg3d[6][6]; // PSP name; speaker azimuths by channel count (SNDSYSI_init)
-    /* 0x328 */ char Unknown328[0x8];
+    /* 0x328 */ void (*Unknown328)(void); // run by the PS2 sound thread before each frame, when set
+    /* 0x32C */ void (*Unknown32C)(void); // and after it
     /* 0x330 */ volatile unsigned int servertick;  // PSP name; counts SNDSYSI_timerservice calls
     /* 0x334 */ volatile short currenttimerhz;     // PSP name; the rate servertick counts at
 };
@@ -586,39 +616,89 @@ struct SNDVOICETABLE {
     /* 0x020 */ struct {
         int Unknown0;
         unsigned short Unknown4; // the voice pitch SNDPLATFORM_setpitch writes
-        short Unknown6;
+        signed char Unknown6; // the left and right volumes SNDPLATFORM_setvol writes
+        signed char Unknown7;
     } Unknown020[48]; // per hardware voice; the second core's voices start at 24
     /* 0x1A0 */ struct {
         int Unknown0;
         unsigned short Unknown4; // the voice pitch SNDPLATFORM_setpitch writes
-        char Unknown6[0xA];
+        signed char Unknown6[0xA]; // a volume per output channel (SNDPLATFORM_setvol), then the fx send levels
     } Unknown1A0[1]; // indexed by voice - sndgs.Unknown030; the count is unknown
+};
+// One voice's speaker gains and sample address in SndDrvPs2 (0x20 bytes, from 0xE98; names unknown).
+struct SNDDRVVOICE {
+    /* 0x00 */ float Unknown00[6]; // a gain per output channel (SNDPLATFORM_set3dpos)
+    /* 0x18 */ int Unknown18;      // the sample's sound memory address (SNDPLATFORM_playtimbre)
+    /* 0x1C */ short Unknown1C;    // the last direction of a 2-speaker panned channel
+    /* 0x1E */ short Unknown1E;
+};
+// A voice's key and play position as the IOP last reported them (names unknown).
+struct SNDDRVKEY {
+    /* 0x0 */ int Unknown0;
+    /* 0x4 */ int Unknown4; // the sample address, then what is left of it (SNDDRV_freeendedvoices)
+};
+// One queued sound memory transfer (0x10 bytes; names unknown).
+struct SNDDRVTRANSFER {
+    /* 0x0 */ unsigned int Unknown0; // the transfer id, 0 for a free slot
+    /* 0x4 */ int Unknown4;          // the source
+    /* 0x8 */ int Unknown8;          // the destination
+    /* 0xC */ unsigned short UnknownC; // the size
+    /* 0xE */ unsigned char UnknownE;  // the priority
+    /* 0xF */ char UnknownF;
+};
+// One allocated block of SPU memory, in 64-byte units (names unknown).
+struct SNDDRVSEGMENT {
+    /* 0x0 */ unsigned short Unknown0; // the start
+    /* 0x2 */ unsigned short Unknown2; // the size
 };
 // Sound platform state at 0x0050AD00 (name unknown); only the members decompiled code uses are declared.
 struct SNDPLATFORMSTATE {
-    /* 0x000 */ char Unknown000[0xC80];
+    /* 0x000 */ char Unknown000[0x800]; // the data SNDDRV_iopcall sends
+    /* 0x800 */ char Unknown800[0x3C];  // the IOP's reply, copied here from UnknownA40 each frame by the sound thread
+    /* 0x83C */ SNDDRVKEY Unknown83C[48]; // per SPU voice
+    /* 0x9BC */ SNDDRVKEY Unknown9BC[16]; // per IOP CPU voice
+    /* 0xA3C */ char UnknownA3C[0x4];
+    /* 0xA40 */ char UnknownA40[0x240]; // the reply the IOP sends
     /* 0xC80 */ struct sceSifClientData UnknownC80; // the snddrv RPC client (id 0x534E44, "SND")
     /* 0xCA8 */ char UnknownCA8[0x8];
     /* 0xCB0 */ SNDVOICETABLE* Unknown0CB0;
-    /* 0xCB4 */ char Unknown0CB4[0x1D8];
-    /* 0xE8C */ struct {
-        void* Unknown0; // 0x1000 bytes of IOP heap
-        int Unknown4;
-        int Unknown8;
-        int UnknownC;
-    } Unknown0E8C[1];
-    /* 0xE9C */ char Unknown0E9C[0xBFE];
+    /* 0xCB4 */ int* Unknown0CB4; // the packet buffer header (SNDDRV_initpacketbuffer); [0] gets servertick
+    /* 0xCB8 */ int* Unknown0CB8; // another packet buffer block that gets servertick
+    /* 0xCBC */ volatile int Unknown0CBC; // the last transfer id
+    /* 0xCC0 */ volatile unsigned char Unknown0CC0; // the number of queued transfers
+    /* 0xCC1 */ volatile unsigned char Unknown0CC1; // the transfer SNDDRV_startnexttransfer picked
+    /* 0xCC2 */ unsigned char Unknown0CC2; // set while a transfer runs
+    /* 0xCC3 */ char Unknown0CC3;
+    /* 0xCC4 */ unsigned int Unknown0CC4; // audiotick when that transfer started
+    /* 0xCC8 */ SNDDRVTRANSFER Unknown0CC8[28];
+    /* 0xE88 */ char Unknown0E88[0x4];
+    /* 0xE8C */ union {
+        struct {
+            void* Unknown0; // 0x1000 bytes of IOP heap, where transfers are staged
+            int Unknown4;
+            int Unknown8;
+            int UnknownC;
+        } Unknown0E8C[1];
+        struct {
+            char Unknown00[0xC];
+            SNDDRVVOICE Unknown0C[0x60]; // per voice, from 0xE98 (D_0050BB98)
+        } UnknownE8C;
+    };
+    /* 0x1A98 */ unsigned short Unknown1A98; // the number of SPU memory segments
     /* 0x1A9A */ unsigned short Unknown1A9A; // the lowest SPU memory limit (SNDPLATFORM_memlimits)
     /* 0x1A9C */ unsigned short Unknown1A9C; // an upper SPU memory limit
     /* 0x1A9E */ unsigned short Unknown1A9E; // another upper limit, in 64-byte units
-    /* 0x1AA0 */ void* Unknown1AA0;     // a word per bank (sndgs.sso.set.maxbanks)
+    /* 0x1AA0 */ SNDDRVSEGMENT* Unknown1AA0; // the SPU memory segments, in address order (one per bank)
     /* 0x1AA4 */ int Unknown1AA4;       // the sound thread's semaphore
     /* 0x1AA8 */ int Unknown1AA8;       // the VBlank handler, -1 when the timer runs every 10.67 ms
     /* 0x1AAC */ char Unknown1AAC;
-    /* 0x1AAD */ unsigned char Unknown1AAD; // set once SNDPLATFORM_init has finished
+    /* 0x1AAD */ signed char Unknown1AAD; // set once SNDPLATFORM_init has finished
     /* 0x1AAE */ unsigned short Unknown1AAE; // the fast RAM work area size
     /* 0x1AB0 */ short Unknown1AB0;      // samples per frame: 0x100, 0x180 or 0x200 for 24, 36 or 48 kHz
-    /* 0x1AB2 */ char Unknown1AB2[0x22];
+    /* 0x1AB2 */ unsigned short Unknown1AB2; // bytes of the packet buffer in use
+    /* 0x1AB4 */ char* Unknown1AB4;      // the packet buffer, uncached
+    /* 0x1AB8 */ int Unknown1AB8;        // added to each sample address SNDPLATFORM_playtimbre writes
+    /* 0x1ABC */ char* Unknown1ABC[6];   // the mix output of each output channel, in the packet buffer
     // The DTS input buffers (sso.set.outputspdifmode bit 2): the allocation, its 64-byte aligned start, then a
     // 0x400-byte buffer per output channel.
     /* 0x1AD4 */ char* Unknown1AD4;
@@ -629,16 +709,28 @@ struct SNDPLATFORMSTATE {
     /* 0x1AE8 */ unsigned int Unknown1AE8;
     /* 0x1AEC */ unsigned int Unknown1AEC;
     /* 0x1AF0 */ unsigned int Unknown1AF0;
-    /* 0x1AF4 */ char Unknown1AF4[0x4];
+    /* 0x1AF4 */ char* Unknown1AF4; // the DTS output, in the packet buffer
     /* 0x1AF8 */ char* Unknown1AF8; // the DTS encoder's state (snddtsinit sets it up)
     /* 0x1AFC */ char* Unknown1AFC; // its work area (fast RAM when it fits)
-    /* 0x1B00 */ char Unknown1B00[0x10];
+    /* 0x1B00 */ char* Unknown1B00; // the packet buffer, cached
+    /* 0x1B04 */ int Unknown1B04;   // the word the IOP's SIF command 0 brings
+    /* 0x1B08 */ int Unknown1B08;   // the packet buffer's length
+    /* 0x1B0C */ int Unknown1B0C;
     /* 0x1B10 */ int Unknown1B10; // the sound library's mutex semaphore (SNDI_mutexfree deletes it)
     /* 0x1B14 */ int Unknown1B14; // the thread holding the mutex, -1 when free
     /* 0x1B18 */ int Unknown1B18; // how many times that thread has locked it
-    /* 0x1B1C */ char Unknown1B1C[0x1C];
-    /* 0x1B38 */ void* Unknown1B38; // Unknown1AAE + 0x10 bytes of sound heap
+    // The DMA registers 0x1000D010, D080, D020, D410, D430, D480 and D420, saved by SNDDRV_sprsave.
+    /* 0x1B1C */ int Unknown1B1C;
+    /* 0x1B20 */ int Unknown1B20;
+    /* 0x1B24 */ int Unknown1B24;
+    /* 0x1B28 */ int Unknown1B28;
+    /* 0x1B2C */ int Unknown1B2C;
+    /* 0x1B30 */ int Unknown1B30;
+    /* 0x1B34 */ int Unknown1B34;
+    /* 0x1B38 */ void* Unknown1B38; // Unknown1AAE + 0x10 bytes of sound heap, where the scratchpad is saved
 };
+// SndDrvPs2.UnknownE8C.Unknown0C, as some code addresses it directly.
+extern SNDDRVVOICE D_0050BB98[];
 extern SNDPLATFORMSTATE SndDrvPs2;
 extern struct SemaParam snddrvmutexparam; // the parameters the mutex semaphore is created with (unnamed)
 
@@ -1003,7 +1095,7 @@ unsigned int iSNDrandom(void);
 int randrange(int range); // a random number from -range to range
 void SNDI_mutexalloc(void);
 int SNDPLATFORM_init(void); // negative on failure
-void SNDPLATFORM_restore(void);
+int SNDPLATFORM_restore(void);
 void SNDI_mutexfree(void);
 void iSNDserve(void);
 void SNDSYSI_100hzserver(void);

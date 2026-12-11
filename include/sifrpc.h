@@ -32,6 +32,20 @@ int sceSifCheckStatRpc(struct sceSifClientData* client); // nonzero while a call
 int sceSifRebootIop(const char* image);
 int sceSifSyncIop(void);
 
+// A SIF DMA transfer to the IOP (the SDK's sceSifDmaData, from sif.h). Size 0x10.
+struct sceSifDmaData {
+    unsigned int data;
+    unsigned int addr;
+    unsigned int size;
+    unsigned int mode;
+};
+// Starts len transfers and returns their id; the status is negative once the id is done (the i-variants are for
+// interrupt handlers).
+unsigned int sceSifSetDma(struct sceSifDmaData* sdd, int len);
+unsigned int isceSifSetDma(struct sceSifDmaData* sdd, int len);
+int sceSifDmaStat(unsigned int id);
+int isceSifDmaStat(unsigned int id);
+
 #ifdef __cplusplus
 }
 #endif

@@ -1426,22 +1426,13 @@ in lib/spch, but only when it reaches MATCH. Functions that already match withou
   every byte to an offset from the block and loads 3, 2, 1, 0 (so the function is a few instructions shorter).
 - Tried: the size computed before the chunk stores, a shared `block + 4` local, byte 0 read from the block base, the
   little-endian order of the shifts, a const and a non-const byte pointer, all no better.
-## `_UnknownLib/SNDPLATFORM_memalloc` (93.88%)
+## `snd/ps2/snddrv` `SNDPLATFORM_memalloc` (93.88%)
 
 - Sound memory allocator (devvy SNDPLATFORM_memalloc). Plain form; the only differing instruction is the copy of the
   hoisted `%hi(D_0050AD00)` into the loop's register (retail `daddu s5, v0, zero` and s6 in the loop, ours s6 and s5).
   The devvy body reaches 100% only with fakematch pins (an empty `do {} while (0)` barrier, a `do {...} while (0)` around
   the insert block and two register pins); not used here.
 - Tried: `Count = Count + 1`, direct `Segments[i].Start` stores, a driver pointer local in the insert block.
-## `_UnknownLib/func_003C1B80` — `SNDPLATFORM_init__Fv` (99.29%)
-
-- Ported from DevvyDont SNDPLATFORM_init in our names (sndgs.sso.set fields, the platform state D_0050AD00, func_
-  callees). The only gap is the snddrv RPC bind loop: retail hoists the state's base as `client - 0xC80` and reads
-  `serve` as `0xCA4(s1)` (one more instruction, then a loop-alignment nop); ours reads it as `0x24(s0)` from the
-  client pointer. Same behaviour.
-- Tried: the client as a sceSifClientData member (kept) or a char[0x24] with a separate int at 0xCA4, a volatile
-  `serve`, a `for (;;)` with break, and a state pointer local (99.27%: base and client the other way round).
-
 ## visualfx/lensfx: `cLensFxMan::DrawLens`, `ProcessLens`, `SampleLens` (MATCH)
 
 All three match. They index the one-entry halo arrays through a local `int buffer = 0;`, a double-buffer index
@@ -1486,11 +1477,10 @@ written (user-reviewed 2026-12-10); the real current-buffer variable is unconfir
 | _UnknownLib/CDVD_scandir | `CDVD_scandir` | 86.36% | equivalent | Retail enters its record loop at the advance step (after one explicit advance: GCC cross-jumped the second advance into the loop's) and jumps back from a new sector straight to the length test, so its inner loop has no copied exit test at the top; ours copies the test. 2026-12-11 (h2, 85.19% to 86.36%): the record loop as a `for` with the advance as its step and the two kinds of record as if/else. Tried: goto into the advance (69%: right flow, but the loop invariants are no longer hoisted), one loop with the sector read as the else arm (83.68%: same prologue and entry as retail, but the read block is placed at the loop top), the read as the first arm with continue (63%), if + do/while (86.36%), while(1) with a break (86.36%). |
 | _UnknownLib/CDVD_readstep | `CDVD_readstep` | 88.80% | equivalent | Retail keeps a -1 in a fourth saved register across both signed divisions by 0x800 and orders the head and destination stores differently. |
 | lib/path/pathinit | `PATH_addmapfile__FPc` | 96.51% | equivalent | EA path library. Register choice only (the slot search counters, the table pointer chain and the clear loop) and one add folded into the 0x48 pointer. |
-| _UnknownLib/SNDDRV_initpacketbuffer | `SNDDRV_initpacketbuffer` | 98.76% | equivalent | Only the registers of the SPDIF block differ. A pointer assigned there and never read would match (DevvyDont marks that FAKEMATCH); it was left out. |
+| snd/ps2/snddrv | `SNDDRV_initpacketbuffer` | 98.76% | equivalent | Only the registers of the SPDIF block differ. A pointer assigned there and never read would match (DevvyDont marks that FAKEMATCH); it was left out. |
 | _UnknownLib/LobbyMSort | `LobbyMSort` | 80.08% | equivalent | DirtySock merge sort. Retail keeps the run-length array pointer on the stack where ours gives it a saved register, which shifts the frame and registers throughout. First pass. |
 | _UnknownLib/func_003D3658 | `func_003D3658` | 96.65% | equivalent | EA path library. Only register choice differs around the length-entry copy and the 0x200 compare. Tried a mode local, a bit-field mode (adds shifts), load order and index forms. |
 | _UnknownLib/func_003D2350 | `func_003D2350` | 96.51% | equivalent | EA path library. Register choice only (the slot search counters, the table pointer chain and the clear loop) and one add folded into the 0x48 pointer. |
-| _UnknownLib/func_003C1638 | `func_003C1638` | 98.76% | equivalent | Only the registers of the SPDIF block differ. A pointer assigned there and never read would match (DevvyDont marks that FAKEMATCH); it was left out. |
 | dirtysock/lobbysort | `LobbyMSort` | 80.08% | equivalent | DirtySock merge sort. Retail keeps the run-length array pointer on the stack where ours gives it a saved register, which shifts the frame and registers throughout. First pass. Burnout 3 names it LobbyMSort (lobbysort.o, 0x3EC bytes). 2026-12-11 (h2): freeing on `count >= 0x200` / `size > 0x400` instead of the pointer compares (77-78%), runs and element declared first or last (80.08%, no change). |
 ## animation/animmodel: getFrameRoot__10cAnimModelRC15tAnimBlendFramei (96.84%)
 
@@ -1507,7 +1497,7 @@ written (user-reviewed 2026-12-10); the real current-buffer variable is unconfir
   products in five orders and with an x*y local; the rotation vector built from a t3Vector or member by member;
   decoding into a local and copying.
 | lib/path/pathinit | `PATH_createstream__FiPciPviiT1i` | 92.91% | equivalent | EA path library. Same code and length (1144 bytes); what is left is register allocation: retail spills the level record (built in a register from its uninitialised stack slot, 0x8(sp)) and keeps size in s8, ours keeps the level in a register and spills size, so the self/base/priority registers shift and the track setup stores are scheduled differently. 2026-12-11 (h2, 55.40% to 87.85%): the two bit searches written inline (the track one tests `((int)(id >> n) ^ 1) & 1` with an unsigned counter set at the top, the player one `(long)player >> (n + 28)` with a signed counter), the level as an int bit-field record (word stores), the chunk count stored as an unsigned char after the -1 fields, `mem` walked forward with a pointer to its start that is reused as the path and name walker, unsigned char reads of the path and name. Tried: the level declared at the top, the size update after the memset, the levels as a chained assignment. 2026-12-11 (opus-hard-2 split into lib/path/pathinit, C++ with -fno-force-addr): 92.91%. |
-| _UnknownLib/func_003C38E0 | `SNDPLATFORM_set3dpos__Fi` | 21.48% | equivalent | EA sound library. The blocks line up with retail by eye, but retail rebuilds the sndgs address in the loops where ours keeps it in a saved register, which shifts the registers and offsets of most later lines. First pass. 2026-12-11 (h2, 20.82% to 21.48%): the mono loop reads the voice once into a local, as retail does. Ours still keeps %hi(sndgs) in s1 from the prologue (retail rebuilds it after each call), which shifts everything after the first branch; the code itself lines up. |
+| snd/ps2/snddrv | `SNDPLATFORM_set3dpos__Fi` | 21.48% | equivalent | EA sound library. The blocks line up with retail by eye, but retail rebuilds the sndgs address in the loops where ours keeps it in a saved register, which shifts the registers and offsets of most later lines. First pass. 2026-12-11 (h2, 20.82% to 21.48%): the mono loop reads the voice once into a local, as retail does. Ours still keeps %hi(sndgs) in s1 from the prologue (retail rebuilds it after each call), which shifts everything after the first branch; the code itself lines up. |
 | _UnknownLib/SFILTER_rsf | `SFILTER_rsf` | 77.16% | equivalent | EA sound library resampler with a hand-written MMI/VU0 loop. Retail keeps every argument on the stack (frame 0xE0, two copies of the object pointer) where ours keeps the object in fp, so the code around the loop differs. 2026-12-11 (h2): retail passes the asm operands in t9, fp, v0 and v1 and spills every value that lives across the asm, so its clobbers likely leave no saved register free. Adding $2, $3 or $25 to the clobbers fails to compile (no register for the operands); "$30"/"$fp" and "$31" are accepted but change nothing. |
 | lib/path/pathnode | `PATHI_queuenode__FP9PATHTRACK` | 92.99% | equivalent | EA path library. Remaining: a few saved-register swaps (the branch value and the node offset), two stack slots swapped, and the two lead-timing arms laid out slightly differently. |
 | _UnknownLib/func_003AF7F0 | `Init__Q24RCMP17AV_SUBTITLE_ARRAYPvUi` | 86.10% | equivalent | RCMP subtitle text parser. Ours has a 0x10 larger frame and a different stack layout: retail places the column map (13 ints) at 0x118, after every block's at/left/value slots (0x80 on), ours places it right after the lengths at 0x80 with the block locals after it, so every stack offset and the induction registers differ. 2026-12-11 (h2, 82.33% to 84.76%): the column map set with 13 plain stores as retail does (a loop stays a loop; an initialiser list copies from .rodata, 79%). |

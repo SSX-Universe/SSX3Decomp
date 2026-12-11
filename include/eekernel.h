@@ -12,6 +12,7 @@ extern "C" {
 void* EndOfHeap(void);
 void SyncDCache(void* start, void* end);
 void FlushCache(int operation);
+void iFlushCache(int operation);
 void InvalidDCache(void* start, void* end);
 int iSignalSema(int semaId);
 int iWakeupThread(int threadId);
