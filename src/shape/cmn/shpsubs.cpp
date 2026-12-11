@@ -1,68 +1,67 @@
 #include "common.h"
 #include "shape.h"
 
-// A 4-character image name stored at any alignment (retail copies it with swl/swr).
-struct tShapeName {
-    int Value;
-} __attribute__((packed));
-
 INCLUDE_ASM("shape/cmn/shpsubs", SHAPE_pointer);
 #ifdef SKIP_ASM
-// 80.00%: the whole body is inline assembly, so GCC still adds its own return after it (8 extra bytes);
-// see docs/problematic_functions.md.
 // Returns the shape (image) that directory entry index of a shape file points to (the file plus its offset), or 0
-// when index is not below the entry count (an unsigned compare). Hand-written in the original: the bounds check uses
-// $9/$11/$1 and the work sits in the branch delay slots, so the body is inline assembly.
-void* SHAPE_pointer(void* file, unsigned int index)
-{
-    __asm__ volatile(".set push
-"
-                     ".set noreorder
-"
-                     ".set noat
-"
-                     "lw $9, 0x8($4)
-"
-                     "sll $11, $5, 3
-"
-                     "sltu $1, $5, $9
-"
-                     "beqz $1, 1f
-"
-                     "addu $11, $4, $11
-"
-                     "lw $2, 0x14($11)
-"
-                     "jr $31
-"
-                     "addu $2, $4, $2
-"
-                     "1:
-"
-                     "jr $31
-"
-                     "addiu $2, $0, 0
-"
-                     ".set pop
-"
-                     :
-                     :
-                     : "$1", "$2", "$9", "$11", "memory");
-    return 0;
-}
+// when index is not below the entry count (an unsigned compare). Hand-written in the original: the bounds check is
+// the assembler's bgeu macro (sltu into $at) with the work in the branch delay slots and a return on each path, so no
+// C body can match (a function with an inline-asm body still gets GCC's own jr/nop, 8 bytes too many). It is
+// defined here as top-level assembly; the C declaration is in shape.h.
+__asm__(".text\n"
+        ".align 3\n"
+        ".globl SHAPE_pointer\n"
+        ".ent SHAPE_pointer\n"
+        "SHAPE_pointer:\n"
+        ".set push\n"
+        ".set noreorder\n"
+        ".set noat\n"
+        "lw $9, 0x8($4)\n"
+        "sll $11, $5, 3\n"
+        "sltu $1, $5, $9\n"
+        "beqz $1, 1f\n"
+        "addu $11, $4, $11\n"
+        "lw $2, 0x14($11)\n"
+        "jr $31\n"
+        "addu $2, $4, $2\n"
+        "1:\n"
+        "jr $31\n"
+        "addiu $2, $0, 0\n"
+        ".set pop\n"
+        ".end SHAPE_pointer\n");
 #endif
 INCLUDE_ASM("shape/cmn/shpsubs", SHAPE_name);
 #ifdef SKIP_ASM
-char* SHAPE_name(const void* file, int index, char* name)
-{
-    const tShapeFile* shapeFile = static_cast<const tShapeFile*>(file);
-    int word = 0;
-    if (static_cast<unsigned int>(index) < static_cast<unsigned int>(shapeFile->ImageCount)) {
-        word = *reinterpret_cast<const int*>(shapeFile->ShapeImages[index].Shortname);
-    }
-    reinterpret_cast<tShapeName*>(name)->Value = word;
-    return name;
-}
+// Copies the 4-character name of image index into name (4 zero bytes when index is not below the entry count) and
+// returns name. Hand-written like SHAPE_pointer: the bgeu macro, a nop after the load and the usw macro (swr before
+// swl) for the unaligned store, which GCC orders the other way; top-level assembly, C declaration in shape.h.
+__asm__(".text\n"
+        ".align 3\n"
+        ".globl SHAPE_name\n"
+        ".ent SHAPE_name\n"
+        "SHAPE_name:\n"
+        ".set push\n"
+        ".set noreorder\n"
+        ".set noat\n"
+        "lw $9, 0x8($4)\n"
+        "sll $11, $5, 3\n"
+        "sltu $1, $5, $9\n"
+        "beqz $1, 1f\n"
+        "addu $11, $4, $11\n"
+        "lw $2, 0x10($11)\n"
+        "nop\n"
+        "swr $2, 0x0($6)\n"
+        "swl $2, 0x3($6)\n"
+        "jr $31\n"
+        "daddu $2, $6, $0\n"
+        "1:\n"
+        "addiu $2, $0, 0\n"
+        "swr $2, 0x0($6)\n"
+        "swl $2, 0x3($6)\n"
+        "jr $31\n"
+        "daddu $2, $6, $0\n"
+        ".set pop\n"
+        ".end SHAPE_name\n");
 #endif
 INCLUDE_ASM("shape/cmn/shpsubs", SHAPE_findblock69);
 #ifdef SKIP_ASM
