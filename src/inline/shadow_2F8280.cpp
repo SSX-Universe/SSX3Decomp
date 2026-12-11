@@ -4,7 +4,7 @@
 #endif
 #include "render/shadow.h"
 
-INCLUDE_ASM("_Unknown/func_002F8280", _$_7cShadow);
+INCLUDE_ASM("inline/shadow_2F8280", _$_7cShadow);
 #ifdef SKIP_ASM
 // Emitted by #pragma implementation "shadow.h".
 #endif

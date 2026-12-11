@@ -1,5 +1,5 @@
 // Out-of-line copies of the inlines in aifwddiff.h (see docs/decomp_workflow.md, "Inline copies"). In retail they
-// follow _Unknown/func_003400D8.
+// follow intersect/intersect_init.
 #include "common.h"
 #include "intersect/aifwddiff.h"
 

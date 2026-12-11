@@ -1,7 +1,7 @@
 #include "common.h"
 #include "cfm_def.h"
 
-INCLUDE_ASM("_Unknown/func_002F6B88", func_002F6B88__Fii);
+INCLUDE_ASM("visualfx/cheatfx_init", func_002F6B88__Fii);
 #ifdef SKIP_ASM
 // The visual effects' static initialiser and destroyer (DevvyDont: visualfx/worldlightman.cpp), written as the
 // unit's objects in retail order. Its symbol gets this name through config/static_inits.txt.
@@ -63,4 +63,29 @@ tARGB cfm_def::Render_Halo_SUN_LENS7_kLens7Colour = tARGB(1.0f, 1.0f, 1.0f, 0.0f
 tARGB kLens7Colour = cfm_sav::Render_Halo_SUN_LENS7_kLens7Colour;
 tARGB cfm_def::Render_Halo_SUN_LENS8_kLens8Colour = tARGB(1.0f, 1.0f, 1.0f, 0.0f);
 tARGB kLens8Colour = cfm_sav::Render_Halo_SUN_LENS8_kLens8Colour;
+#endif
+
+INCLUDE_ASM("visualfx/cheatfx_init", getIdentityMatrix__Fv);
+#ifdef SKIP_ASM
+#include "vector.h"
+
+// Returns the identity matrix (no caller in retail).
+const t4Matrix* getIdentityMatrix()
+{
+    return &t4Matrix::Identity;
+}
+#endif
+
+INCLUDE_ASM("visualfx/cheatfx_init", func_002F7A60__Fv);
+#ifdef SKIP_ASM
+void func_002F7A60() {}
+#endif
+
+#include "render/particle.h"
+
+INCLUDE_ASM("visualfx/cheatfx_init", __16tParticleEmitter);
+#ifdef SKIP_ASM
+tParticleEmitter::tParticleEmitter()
+{
+}
 #endif

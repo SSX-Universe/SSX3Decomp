@@ -1,5 +1,5 @@
 // Out-of-line copies of the inlines in boardwakefx.h (see docs/decomp_workflow.md, "Inline copies"). In retail they
-// follow _Unknown/tParticleEmitter_ctor.
+// follow visualfx/cheatfx_init.
 #ifdef SKIP_ASM
 #pragma implementation "boardwakefx.h"
 #endif

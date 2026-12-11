@@ -9,7 +9,7 @@
 // The rider shadows. Only the settings used by decompiled code are declared (PSP names).
 class cShadow : public cVisualEffect {
 public:
-    virtual ~cShadow() {} // PSP name; out-of-line copy in _Unknown/func_002F8280
+    virtual ~cShadow() {} // PSP name; out-of-line copy in inline/shadow_2F8280
     static int m_Enable;
     static int m_ShowShadowPolys;
     static float m_ShadowDirX;

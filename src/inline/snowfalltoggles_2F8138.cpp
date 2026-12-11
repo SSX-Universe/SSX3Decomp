@@ -4,7 +4,7 @@
 #endif
 #include "render/snowfalltoggles.h"
 
-INCLUDE_ASM("_Unknown/func_002F8138", _$_16cSnowfallToggles);
+INCLUDE_ASM("inline/snowfalltoggles_2F8138", _$_16cSnowfallToggles);
 #ifdef SKIP_ASM
 // Emitted by #pragma implementation "snowfalltoggles.h".
 #endif

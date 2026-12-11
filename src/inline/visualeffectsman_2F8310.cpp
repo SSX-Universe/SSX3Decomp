@@ -1,5 +1,5 @@
 // Out-of-line copies of the inlines in visualeffectsman.h (see docs/decomp_workflow.md, "Inline copies"). In retail they
-// follow _Unknown/func_002F82E0.
+// follow inline/flags_2F82E0.
 #include "common.h"
 #ifdef SKIP_ASM
 #pragma implementation "visualeffectsman.h"

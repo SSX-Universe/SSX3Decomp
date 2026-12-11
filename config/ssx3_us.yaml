@@ -626,10 +626,7 @@ segments:
       - [0x1f5380, cpp, visualfx/sunfx]
       - [0x1f6148, cpp, visualfx/worldlightman]
       - [0x1f7238, cpp, visualfx/cheatfx]
-      - [0x1f7b88, cpp, _Unknown/func_002F6B88]  # needs to be sorted
-      - [0x1f8a50, cpp, _Unknown/func_002F7A50]  # needs to be sorted
-      - [0x1f8a60, cpp, _Unknown/func_002F7A60]  # needs to be sorted
-      - [0x1f8a68, cpp, _Unknown/tParticleEmitter_ctor]  # needs to be sorted
+      - [0x1f7b88, cpp, visualfx/cheatfx_init]
       - [0x1f8a70, cpp, inline/boardwakefx_2F7A70]
       - [0x1f8ad8, cpp, inline/boardsparkfx_2F7AD8]
       - [0x1f8b00, cpp, inline/boardtrailfx_2F7B00]
@@ -637,40 +634,28 @@ segments:
       - [0x1f8b50, cpp, inline/playerindicatorfx_2F7B50]
       - [0x1f8b78, cpp, inline/airstreamer_2F7B78]
       - [0x1f8ba0, cpp, inline/punchfx_2F7BA0]
-      - [0x1f8bc8, cpp, _Unknown/func_002F7BC8]  # needs to be sorted
       - [0x1f8bd0, cpp, inline/lensfx_2F7BD0]
       - [0x1f8be0, cpp, inline/replay_2F7BE0]
       - [0x1f8bf0, cpp, inline/cVisualEffect_2F7BF0]
       - [0x1f8c38, cpp, inline/avalanche_2F7C38]
       - [0x1f8ea0, cpp, inline/speedboostfx_2F7EA0]
       - [0x1f8ec8, cpp, inline/trickboostfx_2F7EC8]
-      - [0x1f8ef0, cpp, _Unknown/func_002F7EF0]  # needs to be sorted
-      - [0x1f8ef8, cpp, _Unknown/func_002F7EF8]  # needs to be sorted
-      - [0x1f8f00, cpp, _Unknown/func_002F7F00]  # needs to be sorted
+      - [0x1f8f00, cpp, inline/powerupfxtoggles_2F7F00]
       - [0x1f8f30, cpp, inline/fogparticleman_2F7F30]
-      - [0x1f8f90, cpp, _Unknown/func_002F7F90]  # needs to be sorted
-      - [0x1f8fc0, cpp, _Unknown/func_002F7FC0]  # needs to be sorted
-      - [0x1f8fc8, cpp, _Unknown/func_002F7FC8]  # needs to be sorted
-      - [0x1f8fd0, cpp, _Unknown/func_002F7FD0]  # needs to be sorted
-      - [0x1f8fd8, cpp, _Unknown/func_002F7FD8]  # needs to be sorted
-      - [0x1f8fe0, cpp, _Unknown/func_002F7FE0]  # needs to be sorted
-      - [0x1f8fe8, cpp, _Unknown/func_002F7FE8]  # needs to be sorted
-      - [0x1f8ff0, cpp, _Unknown/func_002F7FF0]  # needs to be sorted
-      - [0x1f8ff8, cpp, _Unknown/func_002F7FF8]  # needs to be sorted
+      - [0x1f8f90, cpp, inline/splashfx_2F7F90]
       - [0x1f9000, cpp, inline/transitionman_2F8000]
       - [0x1f9030, cpp, inline/transitions_2F8030]
-      - [0x1f9138, cpp, _Unknown/func_002F8138]  # needs to be sorted
+      - [0x1f9138, cpp, inline/snowfalltoggles_2F8138]
       - [0x1f9168, cpp, inline/snowfall_2F8168]
-      - [0x1f9170, cpp, _Unknown/func_002F8170]  # needs to be sorted
-      - [0x1f9188, cpp, _Unknown/func_002F8188]  # needs to be sorted
+      - [0x1f9188, cpp, inline/boardtrailfx_2F8188]
       - [0x1f91b8, cpp, inline/cutscenetransitionman_2F81B8]
       - [0x1f91e0, cpp, inline/boltonfxinterface_2F81E0]
-      - [0x1f91f0, cpp, _Unknown/func_002F81F0]  # needs to be sorted
-      - [0x1f9220, cpp, _Unknown/func_002F8220]  # needs to be sorted
-      - [0x1f9250, cpp, _Unknown/func_002F8250]  # needs to be sorted
-      - [0x1f9280, cpp, _Unknown/func_002F8280]  # needs to be sorted
-      - [0x1f92b0, cpp, _Unknown/func_002F82B0]  # needs to be sorted
-      - [0x1f92e0, cpp, _Unknown/func_002F82E0]  # needs to be sorted
+      - [0x1f91f0, cpp, inline/lightglow_2F81F0]
+      - [0x1f9220, cpp, inline/depthfog_2F8220]
+      - [0x1f9250, cpp, inline/heightfog_2F8250]
+      - [0x1f9280, cpp, inline/shadow_2F8280]
+      - [0x1f92b0, cpp, inline/snowsurface_2F82B0]
+      - [0x1f92e0, cpp, inline/flags_2F82E0]
       - [0x1f9310, cpp, inline/visualeffectsman_2F8310]
       - [0x1f9340, cpp, inline/aivisualeffectsman_2F8340]
       - [0x1f9370, cpp, visualfx/cheatfx_tail]
@@ -681,11 +666,7 @@ segments:
       - [0x208598, cpp, wscript/wscriptprocess]
       - [0x209228, cpp, wscript/wscripttask]
       - [0x2097d0, cpp, wscript/wscriptman]
-      - [0x20d898, cpp, _Unknown/func_0030C898]  # needs to be sorted
-      - [0x20d8d8, cpp, _Unknown/func_0030C8D8]  # needs to be sorted
-      - [0x20e238, cpp, _Unknown/func_0030D238]  # needs to be sorted
-      - [0x20e248, cpp, _Unknown/func_0030D248]  # needs to be sorted
-      - [0x20e250, cpp, _Unknown/func_0030D250]  # needs to be sorted
+      - [0x20d898, cpp, wscript/wscriptman_init]
       - [0x20e258, cpp, inline/wscriptman_30D258]
       - [0x20e390, cpp, inline/wscriptprocess_30D390]
       - [0x20e420, cpp, inline/wscripttask_30D420]
@@ -727,11 +708,10 @@ segments:
       - [0x222428, cpp, input/inputparse]
       - [0x227a28, cpp, input/padcache]
       - [0x227df0, cpp, input/ps2pad]
-      - [0x228800, cpp, _Unknown/func_00327800]  # needs to be sorted
-      - [0x228808, cpp, _Unknown/func_00327808]  # needs to be sorted
+      - [0x228800, cpp, inline/padcache_327800]
       - [0x228810, cpp, intersect/aifwddiff]
       - [0x228cc8, cpp, intersect/bxtree]
-      - [0x229360, cpp, _Unknown/func_00328360]  # needs to be sorted
+      - [0x229360, cpp, inline/nash_328360]
       - [0x2294b8, cpp, intersect/nash]
       - [0x22a590, cpp, intersect/treedef]
       - [0x22a910, cpp, intersect/riderspheretree]
@@ -744,28 +724,10 @@ segments:
       - [0x2313f0, cpp, intersect/worldsphtree]
       - [0x2319d8, cpp, intersect/overlaplist]
       - [0x235800, cpp, intersect/intersect]
-      - [0x2398e0, cpp, _Unknown/func_003388E0]  # needs to be sorted
-      - [0x239920, cpp, _Unknown/func_00338920]
-      - [0x23a598, cpp, _Unknown/func_00339598]
-      - [0x23b3d8, cpp, _Unknown/func_0033A3D8]
-      - [0x23c748, cpp, _Unknown/func_0033B748]
-      - [0x23dcf8, cpp, _Unknown/func_0033CCF8]
-      - [0x23ebe8, cpp, _Unknown/func_0033DBE8]
-      - [0x23efd8, cpp, _Unknown/func_0033DFD8]
-      - [0x23fd60, cpp, _Unknown/func_0033ED60]  # needs to be sorted
-      - [0x2410d8, cpp, _Unknown/func_003400D8]  # needs to be sorted
+      - [0x2398e0, cpp, intersect/intersect_init]
       - [0x241970, cpp, inline/aifwddiff_340970]
-      - [0x241a08, cpp, _Unknown/func_00340A08]  # needs to be sorted
-      - [0x241a10, cpp, inline/worldinttypes_340A10]
-      - [0x241a18, cpp, _Unknown/func_00340A18]  # needs to be sorted
-      - [0x241a40, cpp, _Unknown/descend]  # needs to be sorted
-      - [0x241b18, cpp, _Unknown/func_00340B18]  # needs to be sorted
-      - [0x241c20, cpp, _Unknown/func_00340C20]  # needs to be sorted
-      - [0x241dc0, cpp, _Unknown/func_00340DC0]  # needs to be sorted
-      - [0x241fa0, cpp, _Unknown/descend_00340FA0]  # needs to be sorted
-      - [0x2420c0, cpp, _Unknown/descend_003410C0]  # needs to be sorted
-      - [0x2421b8, cpp, _Unknown/func_003411B8]  # needs to be sorted
-      - [0x242368, cpp, _Unknown/func_00341368]  # needs to be sorted
+      - [0x241a08, cpp, inline/worldinttypes_340A10]
+      - [0x241a18, cpp, intersect/intersect_tail]
       - [0x242388, cpp, object/boostnode]
       - [0x242aa0, cpp, object/animobject]
       - [0x2431a0, cpp, object/animteeter]
@@ -2148,7 +2110,7 @@ segments:
       - [0x3a0830, lit4, visualfx/sunfx]
       - [0x3a0840, lit4]
       - [0x3a0858, lit4, visualfx/cheatfx]
-      - [0x3a0860, lit4, _Unknown/func_002F6B88]
+      - [0x3a0860, lit4, visualfx/cheatfx_init]
       - [0x3a0980, lit4, _Unknown/func_002F83B0]
       - [0x3a09f0, lit4]
       - [0x3a0b00, lit4, _Unknown/func_002F9838]
@@ -2158,7 +2120,7 @@ segments:
       - [0x3a0d68, lit4, _Unknown/func_002FD250]
       - [0x3a0d70, lit4]
       - [0x3a0d80, lit4, wscript/wscriptfunc]
-      - [0x3a0d90, lit4, _Unknown/func_0030C8D8]
+      - [0x3a0d90, lit4, wscript/wscriptman_init]
       - [0x3a0eb8, lit4, animation/rideranimbase]
       - [0x3a0ec8, lit4, _Unknown/func_00312C20]
       - [0x3a0ed0, lit4, animation/gameanimmap]
@@ -2170,7 +2132,7 @@ segments:
       - [0x3a12a8, lit4, bx/cubicspline]
       - [0x3a12b8, lit4]
       - [0x3a12e0, lit4, input/ps2pad]
-      - [0x3a12f0, lit4, _Unknown/func_00328360]
+      - [0x3a12f0, lit4, inline/nash_328360]
       - [0x3a12f8, lit4, _Unknown/findkey]
       - [0x3a1300, lit4, _Unknown/func_00329590]
       - [0x3a1308, lit4, _Unknown/func_00329DC8]
@@ -2183,7 +2145,7 @@ segments:
       - [0x3a1388, lit4, intersect/intersect]
       - [0x3a1398, lit4, intersect/nash]
       - [0x3a1430, lit4]
-      - [0x3a1440, lit4, _Unknown/func_003400D8]
+      - [0x3a1440, lit4, intersect/intersect_init]
       - [0x3a1558, lit4, object/boostnode]
       - [0x3a1560, lit4]
       - [0x3a1580, lit4, _Unknown/func_003421A0]

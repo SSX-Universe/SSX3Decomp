@@ -4,7 +4,7 @@
 #endif
 #include "visualfx/lightglow.h"
 
-INCLUDE_ASM("_Unknown/func_002F81F0", _$_10cLightGlow);
+INCLUDE_ASM("inline/lightglow_2F81F0", _$_10cLightGlow);
 #ifdef SKIP_ASM
 // Emitted by #pragma implementation "lightglow.h".
 #endif

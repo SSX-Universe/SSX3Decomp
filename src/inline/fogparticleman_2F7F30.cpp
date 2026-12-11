@@ -1,5 +1,5 @@
 // Out-of-line copies of the inlines in fogparticleman.h (see docs/decomp_workflow.md, "Inline copies"). In retail they
-// follow _Unknown/func_002F7F00.
+// follow inline/powerupfxtoggles_2F7F00.
 #include "common.h"
 #ifdef SKIP_ASM
 #pragma implementation "fogparticleman.h"

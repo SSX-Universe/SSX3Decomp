@@ -9,3 +9,13 @@
 INCLUDE_ASM("inline/trickboostfx_2F7EC8", writeToReplayFrame__13cTrickBoostFXP15cReplayFramePtr);
 
 INCLUDE_ASM("inline/trickboostfx_2F7EC8", readFromReplayFrame__13cTrickBoostFXP15cReplayFramePtr);
+
+INCLUDE_ASM("inline/trickboostfx_2F7EC8", func_002F7EF0__Fv);
+#ifdef SKIP_ASM
+void func_002F7EF0() {}
+#endif
+
+INCLUDE_ASM("inline/trickboostfx_2F7EC8", func_002F7EF8__Fv);
+#ifdef SKIP_ASM
+void func_002F7EF8() {}
+#endif

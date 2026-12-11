@@ -9,7 +9,7 @@
 // Fog that thickens towards the ground. Only the settings used by decompiled code are declared (PSP names).
 class cHeightFog : public cVisualEffect {
 public:
-    virtual ~cHeightFog() {} // PSP name; out-of-line copy in _Unknown/func_002F8250
+    virtual ~cHeightFog() {} // PSP name; out-of-line copy in inline/heightfog_2F8250
     static int m_Enable;
     static float m_StartHeight;
     static float m_Thickness;

@@ -1,7 +1,7 @@
 #include "common.h"
 #include "intersect/nash.h"
 
-INCLUDE_ASM("_Unknown/func_00328360", iscrossingbox__CQ24nash7CellKeyRC9tBoundBox);
+INCLUDE_ASM("inline/nash_328360", iscrossingbox__CQ24nash7CellKeyRC9tBoundBox);
 #ifdef SKIP_ASM
 // The cell's bounds are widened by 0.2 cells on each side. The last tests compare the box's minimum with the
 // cell's upper bounds, as retail does.

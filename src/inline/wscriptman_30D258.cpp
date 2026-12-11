@@ -1,5 +1,5 @@
 // Out-of-line copies of the inlines in wscriptman.h (see docs/decomp_workflow.md, "Inline copies"). In retail they
-// follow _Unknown/func_0030D250.
+// follow wscript/wscriptman_init.
 #ifdef SKIP_ASM
 #pragma implementation "wscriptman.h"
 #endif
