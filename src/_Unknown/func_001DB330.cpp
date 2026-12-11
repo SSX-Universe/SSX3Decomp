@@ -2,7 +2,7 @@
 #include "fe/debugfe.h"
 #include "online/lobbyman.h"
 
-INCLUDE_ASM("_Unknown/func_001DB330", fillPersonaItems__t17DeletePersonaMenu1ZQ217cDebugLobbyScreen15OnDeletePersonaP8LobbyMan);
+INCLUDE_ASM("_Unknown/func_001DB330", setpersonas__t17DeletePersonaMenu1ZQ217cDebugLobbyScreen15OnDeletePersonaP8LobbyMan);
 #ifdef SKIP_ASM
 // A separate inline for the caption keeps its own item address (the original did not share it with the call).
 static inline void SetCaption(cCommandMenuItem* item, const char* caption)
@@ -13,7 +13,7 @@ static inline void SetCaption(cCommandMenuItem* item, const char* caption)
 // Fills the delete menu from the lobby personas: every persona but the first (which is never offered) gets an item
 // with its name as caption and its index as ID; the remaining items are switched off.
 template <class TCallback>
-void DeletePersonaMenu<TCallback>::fillPersonaItems(LobbyMan* lobby)
+void DeletePersonaMenu<TCallback>::setpersonas(LobbyMan* lobby)
 {
     int i = 0;
     while (i < lobby->Unknown6C - 1) {
@@ -29,5 +29,5 @@ void DeletePersonaMenu<TCallback>::fillPersonaItems(LobbyMan* lobby)
     }
 }
 
-template void DeletePersonaMenu<cDebugLobbyScreen::OnDeletePersona>::fillPersonaItems(LobbyMan* lobby);
+template void DeletePersonaMenu<cDebugLobbyScreen::OnDeletePersona>::setpersonas(LobbyMan* lobby);
 #endif

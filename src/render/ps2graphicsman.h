@@ -221,7 +221,7 @@ public:
     void EndMenuVertices();
     void ComputeNetMatrix();
     // The depth-sort key of the point (a t4Vector): its w through the net matrix, scaled and clamped (unnamed).
-    int CalcSortZ(void* point);
+    int CalcSortZ(const t4Vector& point); // July 17 name
     // Unnamed: draws one wake segment, between lines seg and nextSeg (RenderBoardWake calls it per segment).
     void SendWakeRibbon(tBoardWakeVertex** verts, int currentLine, int maxLines, int numLines, int seg, int nextSeg,
                        float taperStart, float taperStep);

@@ -1300,7 +1300,7 @@ void cDebugLobbyScreen::onLobbyEvent(online::Event* event)
             Unknown0004 = 7;
             LobbyMan::mLobbyMan->selectPersona(0);
         } else {
-            mPersonaMenu.activate(LobbyMan::mLobbyMan);
+            mPersonaMenu.setpersonas(LobbyMan::mLobbyMan);
             MenuSys.pushMenu(&mPersonaMenu);
             Unknown0004 = 6;
         }
@@ -1320,7 +1320,7 @@ void cDebugLobbyScreen::onLobbyEvent(online::Event* event)
         break;
     case 0xD6:
     case 0xD8:
-        mPersonaMenu.activate(LobbyMan::mLobbyMan);
+        mPersonaMenu.setpersonas(LobbyMan::mLobbyMan);
         MenuSys.pushMenu(&mPersonaMenu);
         Unknown0004 = 6;
         break;
@@ -1470,7 +1470,7 @@ void cDebugLobbyScreen::updateConnect()
             break;
         case 22:
             if (!MenuSys.isActive()) {
-                mPersonaMenu.activate(LobbyMan::mLobbyMan);
+                mPersonaMenu.setpersonas(LobbyMan::mLobbyMan);
                 MenuSys.pushMenu(&mPersonaMenu);
                 Unknown0004 = 6;
             }

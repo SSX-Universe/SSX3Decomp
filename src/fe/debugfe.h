@@ -146,7 +146,7 @@ template <class TCallback>
 class DeletePersonaMenu : public cMenu {
 public:
     virtual tMIR onCommand(cMenuItem* item, int command);
-    void fillPersonaItems(LobbyMan* lobby); // unnamed; refreshes the items from the lobby personas
+    void setpersonas(LobbyMan* lobby); // July 17 name; refreshes the items from the lobby personas
 
     // Item types from the constructor; plain descriptive names.
     /* 0x130 */ TCallback Callback;
@@ -176,7 +176,7 @@ class PersonaMenu : public cMenu {
 public:
     PersonaMenu(const TSelect& select, const TCreate& create, const TDelete& remove);
     virtual tMIR onCommand(cMenuItem* item, int command);
-    void activate(LobbyMan* lobby); // unnamed; rebuilds the items from the lobby's personas
+    void setpersonas(LobbyMan* lobby); // July 17 name; rebuilds the items from the lobby's personas
 
     // Item types from the constructor; plain descriptive names.
     /* 0x130 */ CreatePersonaMenu<TCreate> CreateMenu;

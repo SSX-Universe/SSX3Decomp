@@ -42,7 +42,7 @@ INCLUDE_ASM("inline/menu_2D39F8", setEnum__13cEnumMenuItemPi);
 
 INCLUDE_ASM("inline/menu_2D39F8", setCaption__13cEnumMenuItemPCc);
 
-INCLUDE_ASM("inline/menu_2D39F8", getCaption__13cEnumMenuItem);
+INCLUDE_ASM("inline/menu_2D39F8", getCaption__C13cEnumMenuItem);
 
 INCLUDE_ASM("inline/menu_2D39F8", _$_12cSubMenuItem);
 

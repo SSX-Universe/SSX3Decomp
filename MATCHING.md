@@ -2284,7 +2284,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cPS2GraphicsMan::PopView` | Matching | 100.00% | 32 |
 | `cPS2GraphicsMan::GetView` | Matching | 100.00% | 8 |
 | `cPS2GraphicsMan::RotateView(float, t4Vector const &)` | Matching | 100.00% | 376 |
-| `cPS2GraphicsMan::CalcSortZ(void *)` | Matching | 100.00% | 136 |
+| `cPS2GraphicsMan::CalcSortZ(t4Vector const &)` | Matching | 100.00% | 136 |
 | `cPS2GraphicsMan::SetLightMats(tLightMats const &)` | Matching | 100.00% | 8 |
 | `cPS2GraphicsMan::WaitVSync` | Matching | 100.00% | 104 |
 | `cPS2GraphicsMan::SetView(float, float, float, t4Vector const &)` | Matching | 99.68% | 1256 |
@@ -2801,7 +2801,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `DeletePersonaMenu<cDebugLobbyScreen::OnDeletePersona>::fillPersonaItems(LobbyMan *)` | Matching | 0.00% | 232 |
+| `DeletePersonaMenu<cDebugLobbyScreen::OnDeletePersona>::setpersonas(LobbyMan *)` | Matching | 0.00% | 232 |
 
 ### `_Unknown/func_001DB418`
 
@@ -2809,7 +2809,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `PersonaMenu<cDebugLobbyScreen::OnSelectPersona, cDebugLobbyScreen::OnCreatePersona, cDebugLobbyScreen::OnDeletePersona>::activate(LobbyMan *)` | Matching | 0.00% | 272 |
+| `PersonaMenu<cDebugLobbyScreen::OnSelectPersona, cDebugLobbyScreen::OnCreatePersona, cDebugLobbyScreen::OnDeletePersona>::setpersonas(LobbyMan *)` | Matching | 0.00% | 272 |
 
 ### `_Unknown/func_001DBC98`
 
@@ -19673,7 +19673,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cEnumMenuItem::setEnumTags(int, tCFMEnumTag const *)` | Matching | 0.00% | 16 |
 | `cEnumMenuItem::setEnum(int *)` | Matching | 0.00% | 8 |
 | `cEnumMenuItem::setCaption(char const *)` | Matching | 0.00% | 8 |
-| `cEnumMenuItem::getCaption` | Matching | 0.00% | 8 |
+| `cEnumMenuItem::getCaption(void) const` | Matching | 0.00% | 8 |
 | `cSubMenuItem::~cSubMenuItem(void)` | Matching | 0.00% | 32 |
 | `cSubMenuItem::setMenu(cMenu *)` | Matching | 0.00% | 8 |
 | `cSubMenuItem::getSubMenu` | Matching | 0.00% | 8 |
@@ -21136,7 +21136,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cUIProgress::getType` | Matching | 0.00% | 8 |
 | `cUIProgress::setBackgroundObject(cUIThing *)` | Matching | 0.00% | 8 |
 | `cUIProgress::setKnobObject(cUIThing *)` | Matching | 0.00% | 8 |
-| `cUIProgress::getValue` | Matching | 0.00% | 8 |
+| `cUIProgress::getValue(void) const` | Matching | 0.00% | 8 |
 | `cUIProgress::setNumValues(int)` | Matching | 0.00% | 8 |
 
 ### `inline/uiscreen_3A5B98`
