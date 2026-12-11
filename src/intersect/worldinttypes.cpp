@@ -83,8 +83,6 @@ static inline t4Vector& CellTriNormal(t4Vector& n, const t4Vector* a, const t4Ve
     return n;
 }
 
-// Intersects the test with a patch's cached triangles, trying the hint's triangle first; fills in the hit point,
-// normal, distance and the patch's (u, v) at the hit.
 // 97.51%: see docs/problematic_functions.md.
 // Intersects the test with a patch's cached triangles, trying the hint's cell first; fills in the hit point,
 // normal, distance and the patch's (u, v) at the hit.
