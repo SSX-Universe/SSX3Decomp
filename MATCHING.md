@@ -11,12 +11,12 @@ Snapshot as of 2026-12-11.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 13,823 | 98.31% |
-| Partial | 236 | 1.68% |
+| Matching | 13,825 | 98.32% |
+| Partial | 234 | 1.66% |
 | Not started | 2 | 0.01% |
 | **Total** | **14,061** | |
 
-Code matched: 2,743,700 of 3,135,772 bytes (87.50%).
+Code matched: 2,744,212 of 3,135,772 bytes (87.51%).
 
 Not counted above: 1,045 functions (197,720 bytes) in asm segments with no source file. They are the Sony SDK libraries, the toolchain's libc and libgcc, and hand-written assembly, which stay asm (see the roadmap in AGENTS.md).
 
@@ -239,6 +239,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `inline/visualeffectstest_396A00` | 18 | 0 | 0 | 18 |
 | `intersect/riderspheretree` | 17 | 1 | 0 | 18 |
 | `object/rollermodifier` | 18 | 0 | 0 | 18 |
+| `realcore/file/ps2/cdvd` | 15 | 3 | 0 | 18 |
 | `snd/mix/smixer` | 18 | 0 | 0 | 18 |
 | `sound/monitor` | 17 | 1 | 0 | 18 |
 | `ui/uilistbox` | 17 | 1 | 0 | 18 |
@@ -401,6 +402,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `object/animcombo` | 9 | 1 | 0 | 10 |
 | `object/animobject` | 10 | 0 | 0 | 10 |
 | `realcore/file/cmn/syncfile` | 10 | 0 | 0 | 10 |
+| `realcore/std/cmn/ustrcore` | 10 | 0 | 0 | 10 |
 | `scripter/datamanager` | 10 | 0 | 0 | 10 |
 | `scripter/scriptobjcam` | 9 | 1 | 0 | 10 |
 | `scripter/videngine` | 10 | 0 | 0 | 10 |
@@ -427,6 +429,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `intersect/worldline` | 9 | 0 | 0 | 9 |
 | `object/meshanimnode` | 9 | 0 | 0 | 9 |
 | `object/spline3d` | 9 | 0 | 0 | 9 |
+| `realcore/file/ps2/filedev` | 9 | 0 | 0 | 9 |
 | `render/ps2screentint` | 7 | 2 | 0 | 9 |
 | `snd/extern/coda/cmn/eaxadecf` | 9 | 0 | 0 | 9 |
 | `snd/mix/stretch` | 8 | 1 | 0 | 9 |
@@ -453,7 +456,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `object/uvscrollmodifier` | 8 | 0 | 0 | 8 |
 | `online/usbkeyboard` | 8 | 0 | 0 | 8 |
 | `path/basepath` | 8 | 0 | 0 | 8 |
-| `realcore/std/cmn/ustrcore` | 8 | 0 | 0 | 8 |
 | `realcore/system/cmn/timer` | 8 | 0 | 0 | 8 |
 | `scripter/scanimmgr` | 8 | 0 | 0 | 8 |
 | `scripter/scriptobj` | 8 | 0 | 0 | 8 |
@@ -523,6 +525,8 @@ Only files with at least one Matching or Partial function are listed here; files
 | `luno/lunovm` | 3 | 3 | 0 | 6 |
 | `object/animteeter` | 6 | 0 | 0 | 6 |
 | `object/conveyornode` | 6 | 0 | 0 | 6 |
+| `realcore/std/cmn/locale` | 6 | 0 | 0 | 6 |
+| `realcore/std/cmn/ustrspf` | 6 | 0 | 0 | 6 |
 | `render/bxshadow` | 5 | 1 | 0 | 6 |
 | `render/tube` | 5 | 1 | 0 | 6 |
 | `shape/cmn/creates` | 6 | 0 | 0 | 6 |
@@ -563,7 +567,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `object/counternode` | 5 | 0 | 0 | 5 |
 | `object/skybox` | 5 | 0 | 0 | 5 |
 | `path/trackpath` | 5 | 0 | 0 | 5 |
-| `realcore/std/cmn/ustrspf` | 5 | 0 | 0 | 5 |
 | `realcore/system/cmn/systask` | 5 | 0 | 0 | 5 |
 | `render/bxps2deferman` | 5 | 0 | 0 | 5 |
 | `render/playerlights` | 5 | 0 | 0 | 5 |
@@ -627,6 +630,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `network/commchannel` | 4 | 0 | 0 | 4 |
 | `path/aipath` | 4 | 0 | 0 | 4 |
 | `realcore/codec/cmn/unpack` | 4 | 0 | 0 | 4 |
+| `realcore/file/cmn/loadpack` | 4 | 0 | 0 | 4 |
 | `realcore/file/cmn/streamplus` | 3 | 1 | 0 | 4 |
 | `realcore/system/cmn/mutex2` | 4 | 0 | 0 | 4 |
 | `realcore/system/cmn/realexit` | 4 | 0 | 0 | 4 |
@@ -685,7 +689,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `lib/spch/spchsamp` | 3 | 0 | 0 | 3 |
 | `mem/memvalid` | 3 | 0 | 0 | 3 |
 | `path/patheditmenu` | 3 | 0 | 0 | 3 |
-| `realcore/file/ps2/cdvd` | 2 | 1 | 0 | 3 |
+| `realcore/file/cmn/filesysopts` | 3 | 0 | 0 | 3 |
 | `realcore/system/ps2/inittmr` | 3 | 0 | 0 | 3 |
 | `shape/cmn/shpclone` | 3 | 0 | 0 | 3 |
 | `shape/cmn/shpsize` | 3 | 0 | 0 | 3 |
@@ -781,9 +785,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `mem/memprint` | 2 | 0 | 0 | 2 |
 | `mem/resize` | 2 | 0 | 0 | 2 |
 | `object/physicsmodifier` | 2 | 0 | 0 | 2 |
-| `realcore/file/cmn/filesysopts` | 2 | 0 | 0 | 2 |
-| `realcore/file/cmn/loadpack` | 2 | 0 | 0 | 2 |
-| `realcore/std/cmn/locale` | 2 | 0 | 0 | 2 |
 | `realcore/std/cmn/strconv` | 2 | 0 | 0 | 2 |
 | `realcore/system/cmn/abortmsg` | 2 | 0 | 0 | 2 |
 | `realcore/system/cmn/memmove` | 2 | 0 | 0 | 2 |
@@ -860,8 +861,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_003FD908` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00410408` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00410C10` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/FILE_loadpackat` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/FILE_loadpackatz` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/SNDPLATFORM_packetoverhead` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/SNDPLATFORM_packetplaycreate` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003B11F0` | 1 | 0 | 0 | 1 |
@@ -1044,40 +1043,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_UnknownLib/func_003CFB38` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003CFB68` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003CFB98` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003DB9D8` | 0 | 1 | 0 | 1 |
-| `_UnknownLib/func_003DBAA8` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003DBB68` | 0 | 1 | 0 | 1 |
-| `_UnknownLib/func_003DBC98` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003DBED0` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003DBEF0` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003DBFD8` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003DE910` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003E3020` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003E3098` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003E3208` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003E32F8` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003E3350` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003E33B0` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003E3478` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003E34E8` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003E3538` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003E3588` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003E35B0` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003E3618` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003E39A8` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003E3AD8` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003E3B00` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003E3BE0` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003E3D78` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003E4000` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003E4040` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003E44B0` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003E4508` | 0 | 1 | 0 | 1 |
-| `_UnknownLib/func_003E4648` | 0 | 1 | 0 | 1 |
-| `_UnknownLib/func_003E48D8` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003E4968` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003E6428` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003E6690` | 1 | 0 | 0 | 1 |
 | `ai/all_in_one_ai_stubs` | 1 | 0 | 0 | 1 |
 | `ai/control/bumpcontrol` | 1 | 0 | 0 | 1 |
 | `bx/dynamicmem_tail` | 0 | 1 | 0 | 1 |
@@ -1162,6 +1128,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `realcore/system/cmn/memclear` | 1 | 0 | 0 | 1 |
 | `realcore/system/cmn/memfill` | 1 | 0 | 0 | 1 |
 | `realcore/system/cmn/ssort` | 1 | 0 | 0 | 1 |
+| `realcore/system/ps2/timermode` | 1 | 0 | 0 | 1 |
 | `render/renderToggles` | 1 | 0 | 0 | 1 |
 | `render/texref` | 1 | 0 | 0 | 1 |
 | `scripter/all_in_one_scripter` | 1 | 0 | 0 | 1 |
@@ -1601,22 +1568,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `func_00410C10()` | Matching | 100.00% | 8 |
-
-### `_UnknownLib/FILE_loadpackat`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `FILE_loadpackat` | Matching | 87.50% | 32 |
-
-### `_UnknownLib/FILE_loadpackatz`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `FILE_loadpackatz` | Matching | 98.86% | 352 |
 
 ### `_UnknownLib/SNDPLATFORM_packetoverhead`
 
@@ -3074,262 +3025,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `SNDI_primelength` | Matching | 100.00% | 152 |
 
-### `_UnknownLib/func_003DB9D8`
-
-0 matching, 1 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `LOC_getinfo(const char*, int)` | Partial | 93.50% | 208 |
-
-### `_UnknownLib/func_003DBAA8`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `LOCALE_setstate` | Matching | 87.50% | 32 |
-
-### `_UnknownLib/func_003DBB68`
-
-0 matching, 1 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `LOC_getstring(const char*, unsigned int)` | Partial | 90.71% | 304 |
-
-### `_UnknownLib/func_003DBC98`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `LOCALE_create` | Matching | 100.00% | 8 |
-
-### `_UnknownLib/func_003DBED0`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `USTR_format1` | Matching | 87.50% | 32 |
-
-### `_UnknownLib/func_003DBEF0`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `USTR_format2` | Matching | 98.28% | 232 |
-
-### `_UnknownLib/func_003DBFD8`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `output_unsigned` | Matching | 100.00% | 96 |
-
-### `_UnknownLib/func_003DE910`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `FILESYS_setmemcallbacks` | Matching | 83.33% | 24 |
-
-### `_UnknownLib/func_003E3020`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `FILEDEV_init(int, int)` | Matching | 100.00% | 120 |
-
-### `_UnknownLib/func_003E3098`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `FILEDEV_resolvename` | Matching | 100.00% | 368 |
-
-### `_UnknownLib/func_003E3208`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `FILEDEV_open(const char*, unsigned int, int*)` | Matching | 98.33% | 240 |
-
-### `_UnknownLib/func_003E32F8`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `FILEDEV_close(int)` | Matching | 100.00% | 88 |
-
-### `_UnknownLib/func_003E3350`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `FILEDEV_readreq(int, void*, int, int)` | Matching | 95.83% | 96 |
-
-### `_UnknownLib/func_003E33B0`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `FILEDEV_readexec` | Matching | 100.00% | 200 |
-
-### `_UnknownLib/func_003E3478`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `FILEDEV_write(int, void*, int, int)` | Matching | 96.43% | 112 |
-
-### `_UnknownLib/func_003E34E8`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `FILEDEV_getsize(int)` | Matching | 100.00% | 80 |
-
-### `_UnknownLib/func_003E3538`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `FILEDEV_getstartsector` | Matching | 95.00% | 80 |
-
-### `_UnknownLib/func_003E3588`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `CDVD_alarmsignal` | Matching | 90.00% | 40 |
-
-### `_UnknownLib/func_003E35B0`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `CDVD_sleep` | Matching | 100.00% | 104 |
-
-### `_UnknownLib/func_003E3618`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `CDVD_readsector` | Matching | 100.00% | 224 |
-
-### `_UnknownLib/func_003E39A8`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `CDVD_buildfiletable` | Matching | 98.68% | 304 |
-
-### `_UnknownLib/func_003E3AD8`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `CDVD_readcallback` | Matching | 90.00% | 40 |
-
-### `_UnknownLib/func_003E3B00`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `CDVD_issueread` | Matching | 97.86% | 224 |
-
-### `_UnknownLib/func_003E3BE0`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `CDVD_readerthread` | Matching | 98.92% | 408 |
-
-### `_UnknownLib/func_003E3D78`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `CDVD_recoverread` | Matching | 99.88% | 648 |
-
-### `_UnknownLib/func_003E4000`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `CDVD_checkread` | Matching | 93.75% | 64 |
-
-### `_UnknownLib/func_003E4040`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `CDVD_init` | Matching | 99.96% | 1136 |
-
-### `_UnknownLib/func_003E44B0`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `CDVD_restore` | Matching | 100.00% | 88 |
-
-### `_UnknownLib/func_003E4508`
-
-0 matching, 1 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `CDVD_findfile` | Partial | 99.56% | 320 |
-
-### `_UnknownLib/func_003E4648`
-
-0 matching, 1 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `CDVD_readstep` | Partial | 88.80% | 656 |
-
-### `_UnknownLib/func_003E48D8`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `CDVD_getentry` | Matching | 97.22% | 144 |
-
-### `_UnknownLib/func_003E4968`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `CDVD_findentry` | Matching | 100.00% | 80 |
-
 ### `_UnknownLib/func_003E6428`
 
 1 matching, 0 partial, 0 not started (1 total)
@@ -3337,14 +3032,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `func_003E6428` | Matching | 87.50% | 32 |
-
-### `_UnknownLib/func_003E6690`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `TIMER_setvideomode` | Matching | 100.00% | 96 |
 
 ### `ai/ai`
 
@@ -17252,12 +16939,13 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `realcore/file/cmn/filesysopts`
 
-2 matching, 0 partial, 0 not started (2 total)
+3 matching, 0 partial, 0 not started (3 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `FILESYS_setopts` | Matching | 100.00% | 144 |
 | `FILESYS_getopts` | Matching | 97.22% | 144 |
+| `FILESYS_setmemcallbacks` | Matching | 83.33% | 24 |
 
 ### `realcore/file/cmn/hlafile`
 
@@ -17318,12 +17006,14 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `realcore/file/cmn/loadpack`
 
-2 matching, 0 partial, 0 not started (2 total)
+4 matching, 0 partial, 0 not started (4 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `FILE_loadpackz` | Matching | 98.86% | 352 |
+| `FILE_loadpackatz` | Matching | 98.86% | 352 |
 | `FILE_loadpack` | Matching | 87.50% | 32 |
+| `FILE_loadpackat` | Matching | 87.50% | 32 |
 
 ### `realcore/file/cmn/locatbig`
 
@@ -17422,13 +17112,44 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `realcore/file/ps2/cdvd`
 
-2 matching, 1 partial, 0 not started (3 total)
+15 matching, 3 partial, 0 not started (18 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `CDVD_sleep` | Matching | 100.00% | 104 |
+| `CDVD_readsector` | Matching | 100.00% | 224 |
 | `fi_cmp` | Matching | 100.00% | 64 |
+| `CDVD_restore` | Matching | 100.00% | 88 |
+| `CDVD_init` | Matching | 99.96% | 1136 |
+| `CDVD_recoverread` | Matching | 99.88% | 648 |
+| `CDVD_findfile` | Partial | 99.62% | 320 |
+| `CDVD_findentry` | Matching | 99.00% | 80 |
+| `CDVD_readerthread` | Matching | 98.92% | 408 |
+| `CDVD_buildfiletable` | Matching | 98.68% | 304 |
+| `CDVD_issueread` | Matching | 97.86% | 224 |
+| `CDVD_getentry` | Matching | 96.67% | 144 |
 | `CDVD_hashname` | Matching | 95.83% | 96 |
-| `CDVD_scandir` | Partial | 86.36% | 528 |
+| `CDVD_checkread` | Matching | 93.75% | 64 |
+| `CDVD_alarmsignal` | Matching | 90.00% | 40 |
+| `CDVD_readcallback` | Matching | 89.00% | 40 |
+| `CDVD_readstep` | Partial | 88.80% | 656 |
+| `CDVD_scandir` | Partial | 86.29% | 528 |
+
+### `realcore/file/ps2/filedev`
+
+9 matching, 0 partial, 0 not started (9 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `FILEDEV_init(int, int)` | Matching | 100.00% | 120 |
+| `FILEDEV_resolvename(const char*, char*, int*)` | Matching | 100.00% | 368 |
+| `FILEDEV_close(int)` | Matching | 100.00% | 88 |
+| `FILEDEV_readexec()` | Matching | 100.00% | 200 |
+| `FILEDEV_getsize(int)` | Matching | 100.00% | 80 |
+| `FILEDEV_open(const char*, unsigned int, int*)` | Matching | 98.33% | 240 |
+| `FILEDEV_write(int, void*, int, int)` | Matching | 96.43% | 112 |
+| `FILEDEV_readreq(int, void*, int, int)` | Matching | 95.83% | 96 |
+| `FILEDEV_getstartsector(int)` | Matching | 95.00% | 80 |
 
 ### `realcore/file/ps2/filesys`
 
@@ -17476,11 +17197,15 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `realcore/std/cmn/locale`
 
-2 matching, 0 partial, 0 not started (2 total)
+6 matching, 0 partial, 0 not started (6 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `LOCALE_getstate` | Matching | 100.00% | 208 |
 | `getstringidbyindex` | Matching | 100.00% | 128 |
+| `LOCALE_getstr` | Matching | 100.00% | 304 |
+| `LOCALE_create` | Matching | 100.00% | 8 |
+| `LOCALE_setstate` | Matching | 87.50% | 32 |
 | `compare` | Matching | 87.50% | 32 |
 
 ### `realcore/std/cmn/strconv`
@@ -17494,25 +17219,28 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `realcore/std/cmn/ustrcore`
 
-8 matching, 0 partial, 0 not started (8 total)
+10 matching, 0 partial, 0 not started (10 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `USTR_compare` | Matching | 100.00% | 32 |
 | `USTR_copy` | Matching | 100.00% | 32 |
+| `USTR_format2` | Matching | 98.28% | 232 |
 | `USTR_find` | Matching | 97.37% | 152 |
 | `USTR_ncompare` | Matching | 95.00% | 80 |
 | `USTR_ncopy` | Matching | 95.00% | 80 |
 | `USTR_findchar` | Matching | 93.75% | 64 |
 | `USTR_copycstr` | Matching | 93.75% | 64 |
 | `USTR_length` | Matching | 92.86% | 56 |
+| `USTR_format1` | Matching | 87.50% | 32 |
 
 ### `realcore/std/cmn/ustrspf`
 
-5 matching, 0 partial, 0 not started (5 total)
+6 matching, 0 partial, 0 not started (6 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `output_unsigned` | Matching | 100.00% | 96 |
 | `output_float` | Matching | 100.00% | 224 |
 | `output_number(unsigned short**, double, int, int, int, int, const unsigned short*)` | Matching | 100.00% | 776 |
 | `USTR_vsprintf` | Matching | 100.00% | 1448 |
@@ -17680,6 +17408,14 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `THREAD_release` | Matching | 87.50% | 32 |
 | `alarmwakeup` | Matching | 87.50% | 32 |
 | `THREAD_exit` | Matching | 87.50% | 32 |
+
+### `realcore/system/ps2/timermode`
+
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `TIMER_setvideomode` | Matching | 100.00% | 96 |
 
 ### `render/2drender`
 
