@@ -173,7 +173,6 @@ void cComputer::jumpSetupCruise(tCruiseCmd& cmd)
 
 INCLUDE_ASM("ai/cmpturn", attackTargetCruise__9cComputerR10tCruiseCmd);
 #ifdef SKIP_ASM
-// 99.86% (see docs/problematic_functions.md): only the register for the 300.0f in the lead-point multiply differs.
 // Cruise logic 3 (PSP name): chases the target rider. More than 90 degrees off, it follows the path and brakes when
 // the target is over 200 away and slower; otherwise it steers at a point 300 ahead of the target along its velocity,
 // crouching recklessly within 15 degrees, crouching within 50, and beyond that crouching when slower and braking when
@@ -185,6 +184,8 @@ void cComputer::attackTargetCruise(tCruiseCmd& cmd)
     cRider* target = ai->getRider(mTargetID);
     float angle = minradian(Opponents[mTargetID].Theta - PathHeading);
     float behindAngle = deg2rad(90.0f);
+    float wideAngle = deg2rad(50.0f);
+    float narrowAngle = deg2rad(15.0f);
     float speed = ~Velocity;
     float targetSpeed = ~target->getVelocity();
     float turn;
@@ -196,8 +197,8 @@ void cComputer::attackTargetCruise(tCruiseCmd& cmd)
     } else {
         t4Vector dir = !target->getVelocity();
         t4Vector aim = target->getPosition() + 300.0f * dir;
-        if (EA::Math::fAbs(angle) < deg2rad(50.0f)) {
-            if (EA::Math::fAbs(angle) < deg2rad(15.0f)) {
+        if (EA::Math::fAbs(angle) < wideAngle) {
+            if (EA::Math::fAbs(angle) < narrowAngle) {
                 setupRecklessCrouch(cmd);
             } else {
                 setupCrouch(cmd);
