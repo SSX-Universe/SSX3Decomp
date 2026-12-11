@@ -11,12 +11,12 @@ Snapshot as of 2026-12-12.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 13,830 | 98.37% |
-| Partial | 227 | 1.61% |
+| Matching | 13,831 | 98.38% |
+| Partial | 226 | 1.61% |
 | Not started | 2 | 0.01% |
 | **Total** | **14,059** | |
 
-Code matched: 2,748,932 of 3,135,756 bytes (87.66%).
+Code matched: 2,749,740 of 3,135,756 bytes (87.69%).
 
 Not counted above: 1,047 functions (197,736 bytes) in asm segments with no source file. They are the Sony SDK libraries, the toolchain's libc and libgcc, and hand-written assembly, which stay asm (see the roadmap in AGENTS.md).
 
@@ -54,7 +54,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/messagecenter` | 83 | 1 | 0 | 84 |
 | `main/gamestate` | 82 | 1 | 0 | 83 |
 | `main/visualeffectsmenu` | 80 | 0 | 0 | 80 |
-| `fe/festatenetchallenge` | 75 | 4 | 0 | 79 |
+| `fe/festatenetchallenge` | 76 | 3 | 0 | 79 |
 | `ai/ridermetrix` | 77 | 0 | 0 | 77 |
 | `visualfx/renderstateman` | 74 | 1 | 0 | 75 |
 | `inline/festaterewards_1DF9D8` | 73 | 0 | 0 | 73 |
@@ -5489,7 +5489,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/festatenetchallenge`
 
-75 matching, 4 partial, 0 not started (79 total)
+76 matching, 3 partial, 0 not started (79 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -5519,6 +5519,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFEStateChatRoom::onNetEvent(int, void *)` | Matching | 99.63% | 448 |
 | `formatPlayerLevel(const char*, unsigned short*)` | Matching | 99.59% | 464 |
 | `cFEStateChatRoom::onInputBegin(cUIInput *)` | Matching | 99.52% | 168 |
+| `cFEStateOnlineCharacterSelect::showRiderFrame(int, int, bool)` | Matching | 99.50% | 808 |
 | `cFEStateChallengeReceivedPopup::showWaitingForPlayer` | Matching | 99.26% | 296 |
 | `cFEStateChallengePopup::showChallengeOptions` | Matching | 99.25% | 160 |
 | `cFEStateChatRoom::showPlayerInfo(int)` | Matching | 99.22% | 1312 |
@@ -5555,7 +5556,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFEStateOnlineCharacterSelect::onAbortPopupEvent(cUIState *, unsigned int)` | Matching | 96.39% | 112 |
 | `cFEStateChatRoom::onChallengeSentPopupEvent(cUIState *, unsigned int)` | Matching | 96.33% | 120 |
 | `cFEStateChatRoom::onChallengeReceivedPopupEvent(cUIState *, unsigned int)` | Matching | 96.33% | 120 |
-| `cFEStateOnlineCharacterSelect::showRiderFrame(int, int, bool)` | Partial | 96.27% | 808 |
 | `fillConnectionQuality(cUIScreen*, tNetPlayer*)` | Matching | 96.25% | 128 |
 | `cFEStateChallengeReceivedPopup::cFEStateChallengeReceivedPopup(cUIEngine *, cUIState *, char const *)` | Matching | 95.79% | 96 |
 | `cFEStateOnlineCharacterSelect::onPopupEvent(cUIState *, unsigned int)` | Matching | 95.45% | 88 |
