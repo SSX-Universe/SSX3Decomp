@@ -273,7 +273,11 @@ Left in asm from that block, and why:
 - **dirtysock/rpc-e**: its two packets are 64-byte aligned, and usbkbd's `_CharMap0` label (used as
   `&_CharMap0[code]`) falls in the padding between them; usbkbd's own tables (`_CharMap1` at 8, `_CharMap2` at a
   4-byte step) aren't separate arrays as labelled.
-- **lib/spch** (0x0044FF90-0x00450C08): 4-byte variables (gEventSearch, gVoxInGame...) sit in `.data` while the
+- **realcore filesys/filesysopts** (0x00450C08-0x00450C34): moved (manager, 2026-12-12 evening). filesys owns hostroot
+  ("cd:", its first .rodata, which starts at 0x00495D20, not 0x00495D28) and the operation counter D_00450C0C;
+  filesysopts owns gFileSysOpts.
+- **lib/spch** (0x0044FF90-0x00450C08): Their order doesn't follow the text order (spchsamp's D_0044FFB0 comes before spchevnt's gEventDats),
+  so they may all be one globals unit's. 4-byte variables (gEventSearch, gVoxInGame...) sit in `.data` while the
   same files reach other small variables through `$gp`, so the library was -G8 and those variables were bigger
   than their labels say, or defined some other way; not known yet.
 

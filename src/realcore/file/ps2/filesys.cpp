@@ -6,6 +6,11 @@
 #include "synctask.h"
 #include "thread.h"
 
+// This unit's .data: the disc path prefix FILESYS_setcurrentpath recognises, and the next operation number (1 to
+// 0xFFFFF, unnamed).
+const char* hostroot[1] = { "cd:" };
+int D_00450C0C = 1;
+
 // The per-name size FILESYS_overhead adds 12 bytes to (unnamed global; 0x00450C5C).
 
 // Take a free operation and a free open-file slot (PSP names and signatures; realcore/file/ps2/filesys and
@@ -237,6 +242,9 @@ int FILESYS_waitop(int op)
 }
 #endif
 
+// GCC puts string constants on 8-byte boundaries; the included asm string isn't, so it follows hostroot's "cd:"
+// 8-aligned here. Goes away when the strings are written in C.
+__asm__(".section .rodata\n.align 3\n.section .text");
 INCLUDE_RODATA("realcore/file/ps2/filesys", D_00495D28);
 
 INCLUDE_ASM("realcore/file/ps2/filesys", FILESYS_completeop);
@@ -912,7 +920,6 @@ void iFILE_perror(FILEOPERATION_def*)
 
 // The next operation's use count, 1 to 0xFFFFF (the PSP build's static opcount in reserveop). An unknown-size
 // array so this -G8 unit addresses it with lui/%lo, as the retail code does.
-extern int D_00450C0C[];
 
 INCLUDE_ASM("realcore/file/ps2/filesys", reserveop__Fv);
 #ifdef SKIP_ASM
@@ -926,9 +933,9 @@ FILEOPERATION_def* reserveop()
         if ((FILEOPTYPE)gFileDevice.Unknown28[i].op.sep.type == FOPTYPE_unused) {
             gFileDevice.Unknown28[i].op.sep.type = FOPTYPE_used;
             gFileDevice.Unknown28[i].op.sep.index = i;
-            gFileDevice.Unknown28[i].op.sep.count = D_00450C0C[0]++;
-            if (D_00450C0C[0] > 0xFFFFF) {
-                D_00450C0C[0] = 1;
+            gFileDevice.Unknown28[i].op.sep.count = D_00450C0C++;
+            if (D_00450C0C > 0xFFFFF) {
+                D_00450C0C = 1;
             }
             break;
         }

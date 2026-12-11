@@ -1,6 +1,9 @@
 #include "common.h"
 #include "filesys.h"
 
+// The file system's options: this unit's .data. Only the size is set until FILESYS_setopts.
+FILESYSOPTS gFileSysOpts = { sizeof(FILESYSOPTS) };
+
 void MEM_clear(void* dest, int count);
 void MEM_copy(void* dest, const void* source, int count);
 
