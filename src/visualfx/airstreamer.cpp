@@ -165,9 +165,9 @@ void cAirStreamerFX::render()
         index--;
         age += 1.0f;
     }
-    // tBxVertex has the layout of tUnknownMenuVertex.
-    cGraphicsMan::TheGraphicsMan->UnknownVirtual71(count, reinterpret_cast<const tUnknownMenuVertex*>(left), 0);
-    cGraphicsMan::TheGraphicsMan->UnknownVirtual71(count, reinterpret_cast<const tUnknownMenuVertex*>(right), 0);
+    // tBxVertex has the layout of tBxVertex.
+    cGraphicsMan::TheGraphicsMan->UnknownVirtual71(count, reinterpret_cast<const tBxVertex*>(left), 0);
+    cGraphicsMan::TheGraphicsMan->UnknownVirtual71(count, reinterpret_cast<const tBxVertex*>(right), 0);
     cGraphicsMan::TheGraphicsMan->PopDrawState();
 }
 #endif

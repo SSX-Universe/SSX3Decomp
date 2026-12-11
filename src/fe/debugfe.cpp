@@ -461,27 +461,27 @@ void cBackgroundMan::renderImage()
         cGraphicsMan::TheGraphicsMan->SetDrawLayer(9);
         cGraphicsMan::TheGraphicsMan->SetPixelTest(1, 3, 13);
         cGraphicsMan::TheGraphicsMan->SetBlendMode(5);
-        // PSP tBxVertex; tUnknownMenuVertex has its layout.
-        tUnknownMenuVertex verts[4];
+        // PSP tBxVertex; tBxVertex has its layout.
+        tBxVertex verts[4];
         for (int i = 0; i < 4; i++) {
-            verts[i].A = 0x80;
-            verts[i].R = 0x80;
-            verts[i].G = 0x80;
-            verts[i].B = 0x80;
-            verts[i].Uv.z = 1.0f;
+            verts[i].a = 0x80;
+            verts[i].r = 0x80;
+            verts[i].g = 0x80;
+            verts[i].b = 0x80;
+            verts[i].one = 1.0f;
         }
-        verts[0].Position = t4Vector(0.0f, 0.0f, 0.0f, 1.0f);
-        verts[0].Uv.x = 0.0f;
-        verts[0].Uv.y = 0.0f;
-        verts[1].Position = t4Vector(640.0f, 0.0f, 0.0f, 1.0f);
-        verts[1].Uv.x = 1.0f;
-        verts[1].Uv.y = 0.0f;
-        verts[2].Position = t4Vector(0.0f, 480.0f, 0.0f, 1.0f);
-        verts[2].Uv.x = 0.0f;
-        verts[2].Uv.y = 1.0f;
-        verts[3].Position = t4Vector(640.0f, 480.0f, 0.0f, 1.0f);
-        verts[3].Uv.x = 1.0f;
-        verts[3].Uv.y = 1.0f;
+        verts[0].p = t4Vector(0.0f, 0.0f, 0.0f, 1.0f);
+        verts[0].u = 0.0f;
+        verts[0].v = 0.0f;
+        verts[1].p = t4Vector(640.0f, 0.0f, 0.0f, 1.0f);
+        verts[1].u = 1.0f;
+        verts[1].v = 0.0f;
+        verts[2].p = t4Vector(0.0f, 480.0f, 0.0f, 1.0f);
+        verts[2].u = 0.0f;
+        verts[2].v = 1.0f;
+        verts[3].p = t4Vector(640.0f, 480.0f, 0.0f, 1.0f);
+        verts[3].u = 1.0f;
+        verts[3].v = 1.0f;
         cGraphicsMan::TheGraphicsMan->SetDrawLayer(24);
         cGraphicsMan::TheGraphicsMan->SetTexture(mpiImageTID[miActiveImage], 0);
         cGraphicsMan::TheGraphicsMan->UnknownVirtual71(4, verts, 0);

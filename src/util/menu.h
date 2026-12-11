@@ -7,6 +7,7 @@
 #include "common.h"
 #include "bx/bxstring.h"
 #include "vector.h"
+#include "bx/bxvertex.h"
 #include <string.h>
 
 // Debug menu system (the in-game developer menus).
@@ -43,20 +44,8 @@ struct tRect {
     float H;
 };
 
-// A vertex of the menu's boxes and arrows: texture coordinates, an 8-bit colour and a screen position.
-// (The real name isn't known.) Size 0x30.
-struct tUnknownMenuVertex {
-    /* 0x00 */ t3Vector Uv;
-    /* 0x0C */ int Unknown0C;
-    /* 0x10 */ int R;
-    /* 0x14 */ int G;
-    /* 0x18 */ int B;
-    /* 0x1C */ int A;
-    /* 0x20 */ t4Vector Position;
-};
-
 // Draws a textured quad covering rect, with the texture coordinates of uv.
-void drawRect(tUnknownMenuVertex* vertices, const tRect& rect, const tRect& uv);
+void drawRect(tBxVertex* vertices, const tRect& rect, const tRect& uv);
 
 // Result of cMenuItem::input / cMenu::input.
 enum tMIR {

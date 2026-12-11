@@ -903,7 +903,7 @@ void tActiveAvalancheNode::renderLines()
             vertlist[i].p = position;
         }
         cGraphicsMan::TheGraphicsMan->RenderLineStrip(static_cast<int>(m_node->m_life),
-                                                      reinterpret_cast<const tUnknownMenuVertex*>(vertlist), 0);
+                                                      reinterpret_cast<const tBxVertex*>(vertlist), 0);
     }
     cGraphicsMan::TheGraphicsMan->PopDrawState();
 }
@@ -945,7 +945,7 @@ void tActiveAvalanche::render()
     int depthTest = graphics->CurrentDrawState()->depthTestMode();
     graphics->CurrentDrawState()->depthTestMode(2);
     graphics->RenderLineStrip(m_avalanche->m_numCollisions,
-                              reinterpret_cast<const tUnknownMenuVertex*>(collisionvertlist), 0);
+                              reinterpret_cast<const tBxVertex*>(collisionvertlist), 0);
     graphics->CurrentDrawState()->depthTestMode(depthTest);
 }
 #endif

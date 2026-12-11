@@ -284,7 +284,7 @@ void cWorldPainterMan::render(cQuadTree* tree, const tQuadTreeNode* node, tBxVer
         verts[2].p = t4Vector(hi.x, hi.y, pos.z, 1.0f);
         verts[3].p = t4Vector(lo.x, hi.y, pos.z, 1.0f);
         verts[4].p = t4Vector(lo.x, lo.y, pos.z, 1.0f);
-        graphics->RenderLineStrip(5, reinterpret_cast<const tUnknownMenuVertex*>(verts), 0);
+        graphics->RenderLineStrip(5, reinterpret_cast<const tBxVertex*>(verts), 0);
     }
 }
 #endif

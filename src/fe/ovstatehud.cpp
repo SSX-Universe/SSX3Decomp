@@ -178,16 +178,16 @@ static inline void setZW(t4Vector& v, float z, float w)
 }
 
 // Places a quad's four vertices (top left, top right, bottom left, bottom right).
-static inline void setQuadPos(tUnknownMenuVertex* vertices, float x0, float y0, float x1, float y1)
+static inline void setQuadPos(tBxVertex* vertices, float x0, float y0, float x1, float y1)
 {
-    vertices[0].Position.x = x0;
-    vertices[0].Position.y = y0;
-    vertices[1].Position.x = x1;
-    vertices[1].Position.y = y0;
-    vertices[2].Position.x = x0;
-    vertices[2].Position.y = y1;
-    vertices[3].Position.x = x1;
-    vertices[3].Position.y = y1;
+    vertices[0].p.x = x0;
+    vertices[0].p.y = y0;
+    vertices[1].p.x = x1;
+    vertices[1].p.y = y0;
+    vertices[2].p.x = x0;
+    vertices[2].p.y = y1;
+    vertices[3].p.x = x1;
+    vertices[3].p.y = y1;
 }
 
 INCLUDE_ASM("fe/ovstatehud", renderBar__13cOVStateHUD1PfffPCQ213cOVStateHUD1P7tHUDDefciPCQ213cOVStateHUD1P10tBarConfigRC5tARGBiP5tRect);
@@ -214,14 +214,14 @@ void cOVStateHUD1P::renderBar(float fill, float sx, float sy, const tHUDDef* def
     one.y = 1.0f;
     calcElemPos(at, hudPos, size, one, def->pivotX, def->pivotY, flags);
     cGraphicsMan::TheGraphicsMan->CurrentDrawState()->setDrawLayer(def->layer);
-    tUnknownMenuVertex vertices[4];
+    tBxVertex vertices[4];
     for (int i = 0; i < 4; i++) {
-        vertices[i].A = static_cast<int>(colour.A * 128.0f);
-        vertices[i].R = static_cast<int>(colour.R * 128.0f);
-        vertices[i].G = static_cast<int>(colour.G * 128.0f);
-        vertices[i].B = static_cast<int>(colour.B * 128.0f);
-        vertices[i].Uv.z = 1.0f;
-        setZW(vertices[i].Position, 0.0f, 1.0f);
+        vertices[i].a = static_cast<int>(colour.A * 128.0f);
+        vertices[i].r = static_cast<int>(colour.R * 128.0f);
+        vertices[i].g = static_cast<int>(colour.G * 128.0f);
+        vertices[i].b = static_cast<int>(colour.B * 128.0f);
+        vertices[i].one = 1.0f;
+        setZW(vertices[i].p, 0.0f, 1.0f);
     }
     if (fill == 1.0f) {
         if (rect != 0) {
@@ -235,14 +235,14 @@ void cOVStateHUD1P::renderBar(float fill, float sx, float sy, const tHUDDef* def
             cTextureElement* texture = textures[2];
             cGraphicsMan::TheGraphicsMan->SetTexture(texture->mSourceShape, 0);
             float height = scale.y * 23.0f;
-    vertices[0].Uv.x = texture->mLeft;
-    vertices[0].Uv.y = texture->mTop;
-    vertices[1].Uv.x = texture->mRight;
-    vertices[1].Uv.y = texture->mTop;
-    vertices[2].Uv.x = texture->mLeft;
-    vertices[2].Uv.y = texture->mBottom;
-    vertices[3].Uv.x = texture->mRight;
-    vertices[3].Uv.y = texture->mBottom;
+    vertices[0].u = texture->mLeft;
+    vertices[0].v = texture->mTop;
+    vertices[1].u = texture->mRight;
+    vertices[1].v = texture->mTop;
+    vertices[2].u = texture->mLeft;
+    vertices[2].v = texture->mBottom;
+    vertices[3].u = texture->mRight;
+    vertices[3].v = texture->mBottom;
             setQuadPos(vertices, at.x, at.y - height, at.x + size.x, at.y);
             cGraphicsMan::TheGraphicsMan->UnknownVirtual71(4, vertices, 0);
             at.y -= height;
@@ -251,14 +251,14 @@ void cOVStateHUD1P::renderBar(float fill, float sx, float sy, const tHUDDef* def
             cTextureElement* texture = textures[1];
             cGraphicsMan::TheGraphicsMan->SetTexture(texture->mSourceShape, 0);
             float height = scale.y * 23.0f;
-    vertices[0].Uv.x = texture->mLeft;
-    vertices[0].Uv.y = texture->mTop;
-    vertices[1].Uv.x = texture->mRight;
-    vertices[1].Uv.y = texture->mTop;
-    vertices[2].Uv.x = texture->mLeft;
-    vertices[2].Uv.y = texture->mBottom;
-    vertices[3].Uv.x = texture->mRight;
-    vertices[3].Uv.y = texture->mBottom;
+    vertices[0].u = texture->mLeft;
+    vertices[0].v = texture->mTop;
+    vertices[1].u = texture->mRight;
+    vertices[1].v = texture->mTop;
+    vertices[2].u = texture->mLeft;
+    vertices[2].v = texture->mBottom;
+    vertices[3].u = texture->mRight;
+    vertices[3].v = texture->mBottom;
             for (int i = 0; i < bar->numMidSegments; i++) {
                 setQuadPos(vertices, at.x, at.y - height, at.x + size.x, at.y);
                 cGraphicsMan::TheGraphicsMan->UnknownVirtual71(4, vertices, 0);
@@ -268,14 +268,14 @@ void cOVStateHUD1P::renderBar(float fill, float sx, float sy, const tHUDDef* def
         {
             cTextureElement* texture = textures[0];
             cGraphicsMan::TheGraphicsMan->SetTexture(texture->mSourceShape, 0);
-    vertices[0].Uv.x = texture->mLeft;
-    vertices[0].Uv.y = texture->mTop;
-    vertices[1].Uv.x = texture->mRight;
-    vertices[1].Uv.y = texture->mTop;
-    vertices[2].Uv.x = texture->mLeft;
-    vertices[2].Uv.y = texture->mBottom;
-    vertices[3].Uv.x = texture->mRight;
-    vertices[3].Uv.y = texture->mBottom;
+    vertices[0].u = texture->mLeft;
+    vertices[0].v = texture->mTop;
+    vertices[1].u = texture->mRight;
+    vertices[1].v = texture->mTop;
+    vertices[2].u = texture->mLeft;
+    vertices[2].v = texture->mBottom;
+    vertices[3].u = texture->mRight;
+    vertices[3].v = texture->mBottom;
             setQuadPos(vertices, at.x, at.y - scale.y * 31.0f, at.x + size.x, at.y);
             cGraphicsMan::TheGraphicsMan->UnknownVirtual71(4, vertices, 0);
         }
@@ -299,14 +299,14 @@ void cOVStateHUD1P::renderBar(float fill, float sx, float sy, const tHUDDef* def
                 y = top;
             }
             cGraphicsMan::TheGraphicsMan->SetTexture(texture->mSourceShape, 0);
-    vertices[0].Uv.x = texture->mLeft;
-    vertices[0].Uv.y = v;
-    vertices[1].Uv.x = texture->mRight;
-    vertices[1].Uv.y = v;
-    vertices[2].Uv.x = texture->mLeft;
-    vertices[2].Uv.y = texture->mBottom;
-    vertices[3].Uv.x = texture->mRight;
-    vertices[3].Uv.y = texture->mBottom;
+    vertices[0].u = texture->mLeft;
+    vertices[0].v = v;
+    vertices[1].u = texture->mRight;
+    vertices[1].v = v;
+    vertices[2].u = texture->mLeft;
+    vertices[2].v = texture->mBottom;
+    vertices[3].u = texture->mRight;
+    vertices[3].v = texture->mBottom;
             setQuadPos(vertices, at.x, y, at.x + size.x, bottom);
             cGraphicsMan::TheGraphicsMan->UnknownVirtual71(4, vertices, 0);
             bottom = y;
@@ -318,21 +318,21 @@ void cOVStateHUD1P::renderBar(float fill, float sx, float sy, const tHUDDef* def
             cTextureElement* texture = textures[1];
             float height = scale.y * 23.0f;
             cGraphicsMan::TheGraphicsMan->SetTexture(texture->mSourceShape, 0);
-    vertices[0].Uv.x = texture->mLeft;
-    vertices[0].Uv.y = texture->mTop;
-    vertices[1].Uv.x = texture->mRight;
-    vertices[1].Uv.y = texture->mTop;
-    vertices[2].Uv.x = texture->mLeft;
-    vertices[2].Uv.y = texture->mBottom;
-    vertices[3].Uv.x = texture->mRight;
-    vertices[3].Uv.y = texture->mBottom;
+    vertices[0].u = texture->mLeft;
+    vertices[0].v = texture->mTop;
+    vertices[1].u = texture->mRight;
+    vertices[1].v = texture->mTop;
+    vertices[2].u = texture->mLeft;
+    vertices[2].v = texture->mBottom;
+    vertices[3].u = texture->mRight;
+    vertices[3].v = texture->mBottom;
             for (int i = 0; i < bar->numMidSegments; i++) {
                 float y = bottom - height;
                 bool last = y <= top;
                 if (last) {
                     float v = texture->mTop + (texture->mBottom - texture->mTop) * (top - y) / height;
-                    vertices[0].Uv.y = v;
-                    vertices[1].Uv.y = v;
+                    vertices[0].v = v;
+                    vertices[1].v = v;
                     y = top;
                 }
                 setQuadPos(vertices, at.x, y, at.x + size.x, bottom);
@@ -354,14 +354,14 @@ void cOVStateHUD1P::renderBar(float fill, float sx, float sy, const tHUDDef* def
                 y = top;
             }
             cGraphicsMan::TheGraphicsMan->SetTexture(texture->mSourceShape, 0);
-    vertices[0].Uv.x = texture->mLeft;
-    vertices[0].Uv.y = v;
-    vertices[1].Uv.x = texture->mRight;
-    vertices[1].Uv.y = v;
-    vertices[2].Uv.x = texture->mLeft;
-    vertices[2].Uv.y = texture->mBottom;
-    vertices[3].Uv.x = texture->mRight;
-    vertices[3].Uv.y = texture->mBottom;
+    vertices[0].u = texture->mLeft;
+    vertices[0].v = v;
+    vertices[1].u = texture->mRight;
+    vertices[1].v = v;
+    vertices[2].u = texture->mLeft;
+    vertices[2].v = texture->mBottom;
+    vertices[3].u = texture->mRight;
+    vertices[3].v = texture->mBottom;
             setQuadPos(vertices, at.x, y, at.x + size.x, bottom);
             cGraphicsMan::TheGraphicsMan->UnknownVirtual71(4, vertices, 0);
         }
@@ -409,13 +409,13 @@ void cOVStateHUD1P::renderWipeoutMeter(const tHUDDef* defs, const tBarConfig* ba
     calcElemPos(at, hudPos, size, tmp, defs[kHUD_WipeOutRecoverMeter].pivotX, defs[kHUD_WipeOutRecoverMeter].pivotY,
                 idx);
     cGraphicsMan::TheGraphicsMan->CurrentDrawState()->setDrawLayer(defs[kHUD_WipeOutRecoverMeter].layer);
-    tUnknownMenuVertex vertices[4];
+    tBxVertex vertices[4];
     for (int i = 0; i < 4; i++) {
-        vertices[i].A = static_cast<int>(alpha * 128.0f);
-        vertices[i].R = 0x80;
-        vertices[i].G = 0x80;
-        vertices[i].B = 0x80;
-        vertices[i].Uv.z = 1.0f;
+        vertices[i].a = static_cast<int>(alpha * 128.0f);
+        vertices[i].r = 0x80;
+        vertices[i].g = 0x80;
+        vertices[i].b = 0x80;
+        vertices[i].one = 1.0f;
     }
     {
         cTextureElement* texture = mpGenTexElem[mapping == 0 ? 18 : 19];
@@ -425,18 +425,18 @@ void cOVStateHUD1P::renderWipeoutMeter(const tHUDDef* defs, const tBarConfig* ba
         iconPos.x = at.x;
         iconPos.y = at.y + (size.y - tmp.y) * 0.5f;
         cGraphicsMan::TheGraphicsMan->SetTexture(texture->mSourceShape, 0);
-        vertices[0].Uv.x = texture->mLeft;
-        vertices[0].Uv.y = texture->mTop;
-        vertices[1].Uv.x = texture->mRight;
-        vertices[1].Uv.y = texture->mTop;
-        vertices[2].Uv.x = texture->mLeft;
-        vertices[2].Uv.y = texture->mBottom;
-        vertices[3].Uv.x = texture->mRight;
-        vertices[3].Uv.y = texture->mBottom;
-        vertices[0].Position = t4Vector(iconPos.x, iconPos.y, 0.0f, 1.0f);
-        vertices[1].Position = t4Vector(iconPos.x + tmp.x, iconPos.y, 0.0f, 1.0f);
-        vertices[2].Position = t4Vector(iconPos.x, iconPos.y + tmp.y, 0.0f, 1.0f);
-        vertices[3].Position = t4Vector(iconPos.x + tmp.x, iconPos.y + tmp.y, 0.0f, 1.0f);
+        vertices[0].u = texture->mLeft;
+        vertices[0].v = texture->mTop;
+        vertices[1].u = texture->mRight;
+        vertices[1].v = texture->mTop;
+        vertices[2].u = texture->mLeft;
+        vertices[2].v = texture->mBottom;
+        vertices[3].u = texture->mRight;
+        vertices[3].v = texture->mBottom;
+        vertices[0].p = t4Vector(iconPos.x, iconPos.y, 0.0f, 1.0f);
+        vertices[1].p = t4Vector(iconPos.x + tmp.x, iconPos.y, 0.0f, 1.0f);
+        vertices[2].p = t4Vector(iconPos.x, iconPos.y + tmp.y, 0.0f, 1.0f);
+        vertices[3].p = t4Vector(iconPos.x + tmp.x, iconPos.y + tmp.y, 0.0f, 1.0f);
         cGraphicsMan::TheGraphicsMan->UnknownVirtual71(4, vertices, 0);
     }
     float gap = tmp.x + scale.x * 3.0f;
@@ -447,18 +447,18 @@ void cOVStateHUD1P::renderWipeoutMeter(const tHUDDef* defs, const tBarConfig* ba
     {
         cTextureElement* texture = mpGenTexElem[16];
         cGraphicsMan::TheGraphicsMan->SetTexture(texture->mSourceShape, 0);
-        vertices[0].Uv.x = texture->mLeft;
-        vertices[0].Uv.y = texture->mTop;
-        vertices[1].Uv.x = texture->mRight;
-        vertices[1].Uv.y = texture->mTop;
-        vertices[2].Uv.x = texture->mLeft;
-        vertices[2].Uv.y = texture->mBottom;
-        vertices[3].Uv.x = texture->mRight;
-        vertices[3].Uv.y = texture->mBottom;
-        vertices[0].Position = t4Vector(at.x, at.y, 0.0f, 1.0f);
-        vertices[1].Position = t4Vector(at.x + capWidth, at.y, 0.0f, 1.0f);
-        vertices[2].Position = t4Vector(at.x, at.y + size.y, 0.0f, 1.0f);
-        vertices[3].Position = t4Vector(at.x + capWidth, at.y + size.y, 0.0f, 1.0f);
+        vertices[0].u = texture->mLeft;
+        vertices[0].v = texture->mTop;
+        vertices[1].u = texture->mRight;
+        vertices[1].v = texture->mTop;
+        vertices[2].u = texture->mLeft;
+        vertices[2].v = texture->mBottom;
+        vertices[3].u = texture->mRight;
+        vertices[3].v = texture->mBottom;
+        vertices[0].p = t4Vector(at.x, at.y, 0.0f, 1.0f);
+        vertices[1].p = t4Vector(at.x + capWidth, at.y, 0.0f, 1.0f);
+        vertices[2].p = t4Vector(at.x, at.y + size.y, 0.0f, 1.0f);
+        vertices[3].p = t4Vector(at.x + capWidth, at.y + size.y, 0.0f, 1.0f);
         cGraphicsMan::TheGraphicsMan->UnknownVirtual71(4, vertices, 0);
         at.x += capWidth;
     }
@@ -466,36 +466,36 @@ void cOVStateHUD1P::renderWipeoutMeter(const tHUDDef* defs, const tBarConfig* ba
         cTextureElement* texture = mpGenTexElem[17];
         cGraphicsMan::TheGraphicsMan->SetTexture(texture->mSourceShape, 0);
         float midWidth = size.x - (capWidth + capWidth);
-        vertices[0].Uv.x = texture->mLeft;
-        vertices[0].Uv.y = texture->mTop;
-        vertices[1].Uv.x = texture->mRight;
-        vertices[1].Uv.y = texture->mTop;
-        vertices[2].Uv.x = texture->mLeft;
-        vertices[2].Uv.y = texture->mBottom;
-        vertices[3].Uv.x = texture->mRight;
-        vertices[3].Uv.y = texture->mBottom;
-        vertices[0].Position = t4Vector(at.x, at.y, 0.0f, 1.0f);
-        vertices[1].Position = t4Vector(at.x + midWidth, at.y, 0.0f, 1.0f);
-        vertices[2].Position = t4Vector(at.x, at.y + size.y, 0.0f, 1.0f);
-        vertices[3].Position = t4Vector(at.x + midWidth, at.y + size.y, 0.0f, 1.0f);
+        vertices[0].u = texture->mLeft;
+        vertices[0].v = texture->mTop;
+        vertices[1].u = texture->mRight;
+        vertices[1].v = texture->mTop;
+        vertices[2].u = texture->mLeft;
+        vertices[2].v = texture->mBottom;
+        vertices[3].u = texture->mRight;
+        vertices[3].v = texture->mBottom;
+        vertices[0].p = t4Vector(at.x, at.y, 0.0f, 1.0f);
+        vertices[1].p = t4Vector(at.x + midWidth, at.y, 0.0f, 1.0f);
+        vertices[2].p = t4Vector(at.x, at.y + size.y, 0.0f, 1.0f);
+        vertices[3].p = t4Vector(at.x + midWidth, at.y + size.y, 0.0f, 1.0f);
         cGraphicsMan::TheGraphicsMan->UnknownVirtual71(4, vertices, 0);
         at.x += midWidth;
     }
     {
         cTextureElement* texture = mpGenTexElem[16];
         cGraphicsMan::TheGraphicsMan->SetTexture(texture->mSourceShape, 0);
-        vertices[0].Uv.x = texture->mRight;
-        vertices[0].Uv.y = texture->mTop;
-        vertices[1].Uv.x = texture->mLeft;
-        vertices[1].Uv.y = texture->mTop;
-        vertices[2].Uv.x = texture->mRight;
-        vertices[2].Uv.y = texture->mBottom;
-        vertices[3].Uv.x = texture->mLeft;
-        vertices[3].Uv.y = texture->mBottom;
-        vertices[0].Position = t4Vector(at.x, at.y, 0.0f, 1.0f);
-        vertices[1].Position = t4Vector(at.x + capWidth, at.y, 0.0f, 1.0f);
-        vertices[2].Position = t4Vector(at.x, at.y + size.y, 0.0f, 1.0f);
-        vertices[3].Position = t4Vector(at.x + capWidth, at.y + size.y, 0.0f, 1.0f);
+        vertices[0].u = texture->mRight;
+        vertices[0].v = texture->mTop;
+        vertices[1].u = texture->mLeft;
+        vertices[1].v = texture->mTop;
+        vertices[2].u = texture->mRight;
+        vertices[2].v = texture->mBottom;
+        vertices[3].u = texture->mLeft;
+        vertices[3].v = texture->mBottom;
+        vertices[0].p = t4Vector(at.x, at.y, 0.0f, 1.0f);
+        vertices[1].p = t4Vector(at.x + capWidth, at.y, 0.0f, 1.0f);
+        vertices[2].p = t4Vector(at.x, at.y + size.y, 0.0f, 1.0f);
+        vertices[3].p = t4Vector(at.x + capWidth, at.y + size.y, 0.0f, 1.0f);
         cGraphicsMan::TheGraphicsMan->UnknownVirtual71(4, vertices, 0);
         at.x += capWidth;
     }
@@ -684,59 +684,59 @@ void cOVStateHUD1P::renderGlowStrip(const tARGB& colour, t2Vector& pos, float wi
                                   float u1, float v1)
 {
     if (height > 72.0f) {
-        tUnknownMenuVertex verts[8];
+        tBxVertex verts[8];
         for (int i = 0; i < 8; i++) {
-            verts[i].A = static_cast<int>(colour.A * 128.0f);
-            verts[i].R = static_cast<int>(colour.R * 128.0f);
-            verts[i].G = static_cast<int>(colour.G * 128.0f);
-            verts[i].B = static_cast<int>(colour.B * 128.0f);
-            verts[i].Uv.z = 1.0f;
+            verts[i].a = static_cast<int>(colour.A * 128.0f);
+            verts[i].r = static_cast<int>(colour.R * 128.0f);
+            verts[i].g = static_cast<int>(colour.G * 128.0f);
+            verts[i].b = static_cast<int>(colour.B * 128.0f);
+            verts[i].one = 1.0f;
             if (i & 1) {
-                verts[i].Uv.x = u1;
+                verts[i].u = u1;
             } else {
-                verts[i].Uv.x = u0;
+                verts[i].u = u0;
             }
         }
         float mid = (v0 + v1) * 0.5f;
-        verts[0].Uv.y = v0;
-        verts[1].Uv.y = v0;
-        verts[2].Uv.y = mid;
-        verts[3].Uv.y = mid;
-        verts[4].Uv.y = mid;
-        verts[5].Uv.y = mid;
-        verts[6].Uv.y = v1;
-        verts[7].Uv.y = v1;
-        verts[0].Position = t4Vector(pos.x, pos.y, 0.0f, 1.0f);
-        verts[1].Position = t4Vector(pos.x + width, pos.y, 0.0f, 1.0f);
-        verts[2].Position = t4Vector(pos.x, pos.y + 36.0f, 0.0f, 1.0f);
-        verts[3].Position = t4Vector(pos.x + width, pos.y + 36.0f, 0.0f, 1.0f);
-        verts[4].Position = t4Vector(pos.x, pos.y + height - 36.0f, 0.0f, 1.0f);
-        verts[5].Position = t4Vector(pos.x + width, pos.y + height - 36.0f, 0.0f, 1.0f);
-        verts[6].Position = t4Vector(pos.x, pos.y + height, 0.0f, 1.0f);
-        verts[7].Position = t4Vector(pos.x + width, pos.y + height, 0.0f, 1.0f);
+        verts[0].v = v0;
+        verts[1].v = v0;
+        verts[2].v = mid;
+        verts[3].v = mid;
+        verts[4].v = mid;
+        verts[5].v = mid;
+        verts[6].v = v1;
+        verts[7].v = v1;
+        verts[0].p = t4Vector(pos.x, pos.y, 0.0f, 1.0f);
+        verts[1].p = t4Vector(pos.x + width, pos.y, 0.0f, 1.0f);
+        verts[2].p = t4Vector(pos.x, pos.y + 36.0f, 0.0f, 1.0f);
+        verts[3].p = t4Vector(pos.x + width, pos.y + 36.0f, 0.0f, 1.0f);
+        verts[4].p = t4Vector(pos.x, pos.y + height - 36.0f, 0.0f, 1.0f);
+        verts[5].p = t4Vector(pos.x + width, pos.y + height - 36.0f, 0.0f, 1.0f);
+        verts[6].p = t4Vector(pos.x, pos.y + height, 0.0f, 1.0f);
+        verts[7].p = t4Vector(pos.x + width, pos.y + height, 0.0f, 1.0f);
         cGraphicsMan::TheGraphicsMan->UnknownVirtual71(8, verts, 0);
     } else {
-        tUnknownMenuVertex verts[4];
+        tBxVertex verts[4];
         for (int i = 0; i < 4; i++) {
-            verts[i].A = static_cast<int>(colour.A * 128.0f);
-            verts[i].R = static_cast<int>(colour.R * 128.0f);
-            verts[i].G = static_cast<int>(colour.G * 128.0f);
-            verts[i].B = static_cast<int>(colour.B * 128.0f);
-            verts[i].Uv.z = 1.0f;
+            verts[i].a = static_cast<int>(colour.A * 128.0f);
+            verts[i].r = static_cast<int>(colour.R * 128.0f);
+            verts[i].g = static_cast<int>(colour.G * 128.0f);
+            verts[i].b = static_cast<int>(colour.B * 128.0f);
+            verts[i].one = 1.0f;
             if (i & 1) {
-                verts[i].Uv.x = u1;
+                verts[i].u = u1;
             } else {
-                verts[i].Uv.x = u0;
+                verts[i].u = u0;
             }
         }
-        verts[0].Uv.y = v0;
-        verts[1].Uv.y = v0;
-        verts[2].Uv.y = v1;
-        verts[3].Uv.y = v1;
-        verts[0].Position = t4Vector(pos.x, pos.y, 0.0f, 1.0f);
-        verts[1].Position = t4Vector(pos.x + width, pos.y, 0.0f, 1.0f);
-        verts[2].Position = t4Vector(pos.x, pos.y + height, 0.0f, 1.0f);
-        verts[3].Position = t4Vector(pos.x + width, pos.y + height, 0.0f, 1.0f);
+        verts[0].v = v0;
+        verts[1].v = v0;
+        verts[2].v = v1;
+        verts[3].v = v1;
+        verts[0].p = t4Vector(pos.x, pos.y, 0.0f, 1.0f);
+        verts[1].p = t4Vector(pos.x + width, pos.y, 0.0f, 1.0f);
+        verts[2].p = t4Vector(pos.x, pos.y + height, 0.0f, 1.0f);
+        verts[3].p = t4Vector(pos.x + width, pos.y + height, 0.0f, 1.0f);
         cGraphicsMan::TheGraphicsMan->UnknownVirtual71(4, verts, 0);
     }
 }
@@ -1116,13 +1116,13 @@ void cOVStateHUD1P::renderBigRadio(const tHUDDef* defs, bool sideways)
     defs[60].getColour(colour);
 
     {
-    tUnknownMenuVertex verts[4];
+    tBxVertex verts[4];
     for (int i = 0; i < 4; i++) {
-        verts[i].A = 0x80;
-        verts[i].R = 0x80;
-        verts[i].G = 0x80;
-        verts[i].B = 0x80;
-        verts[i].Uv.z = 1.0f;
+        verts[i].a = 0x80;
+        verts[i].r = 0x80;
+        verts[i].g = 0x80;
+        verts[i].b = 0x80;
+        verts[i].one = 1.0f;
     }
     float widths[3] = {42.0f, size.x - 56.0f, 14.0f};
     float bottom = box.y + size.y;
@@ -1131,18 +1131,18 @@ void cOVStateHUD1P::renderBigRadio(const tHUDDef* defs, bool sideways)
     for (int i = 0; i < 3; i++) {
         cTextureElement* texture = mpGenTexElem[20 + i];
         float x1 = corner.x + widths[i];
-        verts[0].Position = t4Vector(corner.x, corner.y, 0.0f, 1.0f);
-        verts[1].Position = t4Vector(x1, corner.y, 0.0f, 1.0f);
-        verts[2].Position = t4Vector(corner.x, bottom, 0.0f, 1.0f);
-        verts[3].Position = t4Vector(x1, bottom, 0.0f, 1.0f);
-        verts[0].Uv.x = texture->mLeft;
-        verts[0].Uv.y = texture->mTop;
-        verts[1].Uv.x = texture->mRight;
-        verts[1].Uv.y = texture->mTop;
-        verts[2].Uv.x = texture->mLeft;
-        verts[2].Uv.y = texture->mBottom;
-        verts[3].Uv.x = texture->mRight;
-        verts[3].Uv.y = texture->mBottom;
+        verts[0].p = t4Vector(corner.x, corner.y, 0.0f, 1.0f);
+        verts[1].p = t4Vector(x1, corner.y, 0.0f, 1.0f);
+        verts[2].p = t4Vector(corner.x, bottom, 0.0f, 1.0f);
+        verts[3].p = t4Vector(x1, bottom, 0.0f, 1.0f);
+        verts[0].u = texture->mLeft;
+        verts[0].v = texture->mTop;
+        verts[1].u = texture->mRight;
+        verts[1].v = texture->mTop;
+        verts[2].u = texture->mLeft;
+        verts[2].v = texture->mBottom;
+        verts[3].u = texture->mRight;
+        verts[3].v = texture->mBottom;
         cGraphicsMan::TheGraphicsMan->SetTexture(texture->mSourceShape, 0);
         cGraphicsMan::TheGraphicsMan->UnknownVirtual71(4, verts, 0);
         corner.x = x1;
