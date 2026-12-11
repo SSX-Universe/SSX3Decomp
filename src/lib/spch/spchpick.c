@@ -703,58 +703,69 @@ int iSPCH_GetDatID(EventSpec* key, int* out);
 int iSPCH_FindEventChannel(EventSpec* key, int* value);
 void iSPCHBank_AddToQueue(VOXBANKHDR* slot, int value);
 
+// 98.75%: same code; registers and two store orders differ; see docs/problematic_functions.md.
 int iSPCH_MakeSampleRequests(VoxSentence* r, EventSpec* key, int first) {
-    int total = 0;
+    UnkSpan span;
+    UnkPlayInfo info;
     int keyVal;
-    int value = 0;
+    int value;
+    int total;
+    int cnt;
     int n;
-    int i;
+    int result;
+    int pos;
+    int t;
+    int id;
+    int sub;
+    UnkStateEntry* e;
+    VOXBANKHDR* slot;
 
-    if (gCallbacks[0] == 0) {
-        return 0;
-    }
-    iSPCH_GetDatID(key, &keyVal);
-    iSPCH_FindEventChannel(key, &value);
-    n = r->b4 >> 2;
-    for (i = 0; i < n; i++) {
-        {
-            UnkStateEntry* e = &STATE.entries[i + first];
-            int id = e->a;
-            VOXBANKHDR* slot = (VOXBANKHDR*)gVoxBanks[id];
-            int sub = (unsigned short)e->c;
-            UnkSpan span;
-
-            if ((slot->flags & 0x80) && gClearCycle != 0) {
-                int byte = sub / 8 + 1;
-                SLOT_DATA(slot)[byte] &= ~(1 << (sub - (sub / 8) * 8));
-            }
-            if (iSPCH_GetSampleSizeData(slot, sub, &span)) {
-                UnkPlayInfo info;
-                int pos = span.start;
-                int t = slot->end * ((slot->scale + 1) << 8);
-                if (e->b != -1) {
-                    pos = e->b * t + pos;
+    total = 0;
+    result = 0;
+    value = 0;
+    if (gCallbacks[0] != 0) {
+        iSPCH_GetDatID(key, &keyVal);
+        iSPCH_FindEventChannel(key, &value);
+        n = r->b4 >> 2;
+        if (n != 0) {
+            cnt = n;
+            e = &STATE.entries[first];
+            do {
+                id = e->a;
+                slot = (VOXBANKHDR*)gVoxBanks[id];
+                sub = (unsigned short)e->c;
+                if ((slot->flags & 0x80) && gClearCycle != 0) {
+                    int q = sub / 8;
+                    unsigned char* p = SLOT_DATA(slot) + (q + 1);
+                    *p &= ~(1 << (sub - q * 8));
                 }
-                info.pos = pos;
-                info.id = id;
-                total += span.length;
-                info.length = span.length;
-                info.key = *key;
-                info.keyVal = keyVal;
-                info.value = value;
-                info.subId = slot->subId;
-                ((void (*)(UnkPlayInfo*))gCallbacks[0])(&info);
-                iSPCHBank_AddToQueue(slot, sub);
-            }
+                if (iSPCH_GetSampleSizeData(slot, sub, &span)) {
+                    t = slot->end * ((slot->scale + 1) << 8);
+                    pos = span.start;
+                    if (e->b != -1) {
+                        pos = e->b * t + pos;
+                    }
+                    info.pos = pos;
+                    info.id = id;
+                    total += span.length;
+                    info.length = span.length;
+                    info.key = *key;
+                    info.keyVal = keyVal;
+                    info.value = value;
+                    info.subId = slot->subId;
+                    ((void (*)(UnkPlayInfo*))gCallbacks[0])(&info);
+                    iSPCHBank_AddToQueue(slot, sub);
+                }
+                cnt--;
+                e++;
+            } while (cnt != 0);
         }
-    }
-    {
-        int result = 0;
+        result = 0;
         if (gDataRate != 0) {
             result = total * 100 / gDataRate;
         }
-        return result;
     }
+    return result;
 }
 #endif
 
