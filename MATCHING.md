@@ -11,12 +11,12 @@ Snapshot as of 2026-12-12.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 13,858 | 98.57% |
-| Partial | 199 | 1.42% |
+| Matching | 13,859 | 98.58% |
+| Partial | 198 | 1.41% |
 | Not started | 2 | 0.01% |
 | **Total** | **14,059** | |
 
-Code matched: 2,772,108 of 3,135,756 bytes (88.40%).
+Code matched: 2,773,420 of 3,135,756 bytes (88.45%).
 
 Not counted above: 1,047 functions (197,736 bytes) in asm segments with no source file. They are the Sony SDK libraries, the toolchain's libc and libgcc, and hand-written assembly, which stay asm (see the roadmap in AGENTS.md).
 
@@ -391,7 +391,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `animation/animdatabase` | 10 | 0 | 0 | 10 |
 | `bx/memman` | 10 | 0 | 0 | 10 |
 | `camera/race/directionchasealgo` | 10 | 0 | 0 | 10 |
-| `camera/trigger/cameratriggervolumes` | 9 | 1 | 0 | 10 |
+| `camera/trigger/cameratriggervolumes` | 10 | 0 | 0 | 10 |
 | `checksum/checksumcrc32` | 10 | 0 | 0 | 10 |
 | `inline/commchannel_267D88` | 10 | 0 | 0 | 10 |
 | `inline/debugfe_1DBAB8` | 10 | 0 | 0 | 10 |
@@ -3934,7 +3934,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `camera/trigger/cameratriggervolumes`
 
-9 matching, 1 partial, 0 not started (10 total)
+10 matching, 0 partial, 0 not started (10 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -3945,7 +3945,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `get_camspline(char**, cCTSpline*&)` | Matching | 99.93% | 592 |
 | `get_camvolume(char**, cCTVolume*&)` | Matching | 99.82% | 456 |
 | `cCTVolumeEllipse::containsPoint(t4Vector const &)` | Matching | 99.73% | 1480 |
-| `cCTVolumeBox::containsPoint(t4Vector const &)` | Partial | 99.54% | 1312 |
+| `cCTVolumeBox::containsPoint(t4Vector const &)` | Matching | 99.63% | 1312 |
 | `get_cCTVolumeEllipse(char**, cCTVolumeEllipse&)` | Matching | 98.33% | 240 |
 | `GetMaxElement(const t3Vector&)` | Matching | 94.44% | 72 |
 
