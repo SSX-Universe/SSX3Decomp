@@ -286,10 +286,10 @@ void tUnknownBezierCache::Reset()
 }
 #endif
 
-INCLUDE_ASM("render/beziercache", func_00373C28__19tUnknownBezierCacheRC8t3VectorPA3_A3_CfT1R8t3Vector);
+INCLUDE_ASM("render/beziercache", evalPatchPoint__19tUnknownBezierCacheRC8t3VectorPA3_A3_CfT1R8t3Vector);
 #ifdef SKIP_ASM
 // A bicubic patch point from (u^3, u^2, u) and (v^3, v^2, v); the constant terms are 1.
-void tUnknownBezierCache::func_00373C28(const t3Vector& u, const float (*m)[4][4], const t3Vector& v, t3Vector& out)
+void tUnknownBezierCache::evalPatchPoint(const t3Vector& u, const float (*m)[4][4], const t3Vector& v, t3Vector& out)
 {
     out.x = (m[0][0][0] * u.x + m[0][1][0] * u.y + m[0][2][0] * u.z + m[0][3][0]) * v.x
         + (m[1][0][0] * u.x + m[1][1][0] * u.y + m[1][2][0] * u.z + m[1][3][0]) * v.y
@@ -306,10 +306,10 @@ void tUnknownBezierCache::func_00373C28(const t3Vector& u, const float (*m)[4][4
 }
 #endif
 
-INCLUDE_ASM("render/beziercache", func_00373EA8__19tUnknownBezierCacheRC8t4VectorPA3_A3_CfT1R8t3Vector);
+INCLUDE_ASM("render/beziercache", evalPatchPoint__19tUnknownBezierCacheRC8t4VectorPA3_A3_CfT1R8t3Vector);
 #ifdef SKIP_ASM
 // A bicubic patch point from two four-term parameter vectors.
-void tUnknownBezierCache::func_00373EA8(const t4Vector& u, const float (*m)[4][4], const t4Vector& v, t3Vector& out)
+void tUnknownBezierCache::evalPatchPoint(const t4Vector& u, const float (*m)[4][4], const t4Vector& v, t3Vector& out)
 {
     out.x = (m[0][0][0] * u.x + m[0][1][0] * u.y + m[0][2][0] * u.z + m[0][3][0] * u.w) * v.x
         + (m[1][0][0] * u.x + m[1][1][0] * u.y + m[1][2][0] * u.z + m[1][3][0] * u.w) * v.y
@@ -670,9 +670,9 @@ int tUnknownBezierCache::CachePatch(const tPatchRecord* patch, int level, int vi
 }
 #endif
 
-INCLUDE_ASM("render/beziercache", func_00374A88__19tUnknownBezierCacheiPC18tUnknownPatchEntryii);
+INCLUDE_ASM("render/beziercache", markUsed__19tUnknownBezierCacheiPC18tUnknownPatchEntryii);
 #ifdef SKIP_ASM
-void tUnknownBezierCache::func_00374A88(int count, const tUnknownPatchEntry* entries, int level, int view)
+void tUnknownBezierCache::markUsed(int count, const tUnknownPatchEntry* entries, int level, int view)
 {
     unsigned int mask = (1 << view) | 0xC;
     for (int i = 0; i < count; i++) {
@@ -685,9 +685,9 @@ void tUnknownBezierCache::func_00374A88(int count, const tUnknownPatchEntry* ent
 }
 #endif
 
-INCLUDE_ASM("render/beziercache", func_00374AE0__19tUnknownBezierCacheiPC23tUnknownMixedPatchEntryii);
+INCLUDE_ASM("render/beziercache", markUsed__19tUnknownBezierCacheiPC23tUnknownMixedPatchEntryii);
 #ifdef SKIP_ASM
-void tUnknownBezierCache::func_00374AE0(int count, const tUnknownMixedPatchEntry* entries, int level, int view)
+void tUnknownBezierCache::markUsed(int count, const tUnknownMixedPatchEntry* entries, int level, int view)
 {
     unsigned int mask = (1 << view) | 0xC;
     for (int i = 0; i < count; i++) {

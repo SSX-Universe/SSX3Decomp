@@ -15,8 +15,8 @@ struct tUnknownVu0Patch {
         Unknown0 = 0;
         buildSinTable(cSinCosTable::gSinCosTable);
     }
-    void func_003912A8(); // uploads the VU0 microprogram chain D_0043BD00 (devvy: vu0_uploadProgramChainA)
-    void func_00391360(); // uploads the VU0 microprogram chain D_0043CCA0 (devvy: vu0_uploadProgramChainB)
+    void UploadProgramChainA(); // uploads the VU0 microprogram chain D_0043BD00 (devvy: vu0_uploadProgramChainA)
+    void UploadProgramChainB(); // uploads the VU0 microprogram chain D_0043CCA0 (devvy: vu0_uploadProgramChainB)
     // Loads the patch's four basis matrices into VU0 vf1-vf16 and starts the microprogram at VU0 address 0.
     void LoadBasis(const t4Matrix* basis); // descriptive name
     // Copies the 10 x 10 evaluated points from VU0 data memory to dest.

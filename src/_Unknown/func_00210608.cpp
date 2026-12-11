@@ -6,7 +6,7 @@ extern int gpRadarCourse;
 extern int gpRadarSegments;
 extern int gpRadarMarkers;
 
-// Clears three small-data words next to the one func_0021CB90 sets; the argument is unused.
+// Clears three small-data words next to the one setHUDTrackerShown sets; the argument is unused.
 void unloadRadarCourse(char*)
 {
     gpRadarCourse = 0;

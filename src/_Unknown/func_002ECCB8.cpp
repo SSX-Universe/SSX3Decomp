@@ -1,6 +1,6 @@
 #include "common.h"
 
-INCLUDE_ASM("_Unknown/func_002ECCB8", func_002ECCB8__18cBoltOnFXInterface);
+INCLUDE_ASM("_Unknown/func_002ECCB8", assignCharBolts__18cBoltOnFXInterface);
 #ifdef SKIP_ASM
 #include "visualfx/boltonfxinterface.h"
 #include "visualfx/attachedemitterfx.h"
@@ -16,7 +16,7 @@ INCLUDE_ASM("_Unknown/func_002ECCB8", func_002ECCB8__18cBoltOnFXInterface);
 #include "ui/uistate.h"
 
 
-void cBoltOnFXInterface::func_002ECCB8()
+void cBoltOnFXInterface::assignCharBolts()
 {
     int used[15];
     for (int z = 14; z >= 0; z--) {

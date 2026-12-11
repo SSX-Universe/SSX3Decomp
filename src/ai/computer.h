@@ -85,7 +85,7 @@ public:
         cruiseLogic = mCruiseLogic[id];
         mCruiseLogicID = id;
     }
-    void func_00108F88();      // see docs/unnamed_symbols.md
+    void reInit();      // see docs/unnamed_symbols.md
     // Unnamed (devvy: calcTilt): how steeply a direction runs along the rider's slope, scaled by the accuracy.
     float calcTilt(const t4Vector* direction);
     bool checkForRail();      // see docs/unnamed_symbols.md

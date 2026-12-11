@@ -371,7 +371,7 @@ bool cFEMemCard::readDone()
             cAudioInterface::bxAudio()->SetMusicVolume(options->getOptions().iRadioBigVolume);
             cAudioInterface::bxAudio()->SetSFXVolume(options->getOptions().iSFXVolume);
             cAudioInterface::bxAudio()->SetCharacterVolume(options->getOptions().iCharVolume);
-            cAudioInterface::bxAudio()->func_00287558(options->getOptions().iUseDJSpeech);
+            cAudioInterface::bxAudio()->SetUseDJSpeech(options->getOptions().iUseDJSpeech);
             cAudioInterface::bxAudio()->SetArcadeSFX(options->getOptions().iUseArcadeSFX);
         }
         break;
@@ -428,7 +428,7 @@ void cFEMemCard::setSoundMode(unsigned int mode)
         cAudioInterface::bxAudio()->SetMusicVolume(static_cast<int>(music));
         cAudioInterface::bxAudio()->SetSFXVolume(static_cast<int>(sfx));
         cAudioInterface::bxAudio()->SetCharacterVolume(static_cast<int>(character));
-        cAudioInterface::bxAudio()->func_00287558(useDJSpeech);
+        cAudioInterface::bxAudio()->SetUseDJSpeech(useDJSpeech);
         cAudioInterface::bxAudio()->SetArcadeSFX(arcade);
         cAudioInterface::bxAudio()->FrontEndLoad();
         cAudioInterface::bxAudio()->GetMusicSys()->unknownSlot4(unknown);

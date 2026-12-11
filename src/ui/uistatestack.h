@@ -17,7 +17,7 @@ public:
     cUIState* pop(int count);
     cUIState* popToStateInclusive();
     cUIState* popToFloor(); // PSP name
-    void func_0039F200(cUIState* state); // unnamed
+    void suspendState(cUIState* state); // unnamed
     cUIState* getCurrentState();
     // True when a non-explicit state on the stack is in the mode.
     bool checkForState(char mode);

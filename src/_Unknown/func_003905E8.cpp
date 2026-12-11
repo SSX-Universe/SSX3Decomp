@@ -1,13 +1,13 @@
 #include "common.h"
 #include "render/ps2graphicsman.h"
 
-INCLUDE_ASM("_Unknown/func_003905E8", func_003905E8__15cPS2GraphicsManiPPc);
+INCLUDE_ASM("_Unknown/func_003905E8", DrawScreenTintPass__15cPS2GraphicsManiPPc);
 #ifdef SKIP_ASM
-// The screen tint pass's draw (queued by func_003904A0): a GIF packet that multiplies view index's saved scissor
+// The screen tint pass's draw (queued by QueueScreenTintPass): a GIF packet that multiplies view index's saved scissor
 // rectangle by its tint colour (the frame buffer redrawn through itself in 32-pixel strips, modulated by the colour)
 // and, when any fill channel is above zero, adds the fill colour over it in a second set of strips. Then it restores
 // FRAME, XYOFFSET and the current scissor; the DMA tag goes in front. Advances *packet.
-void cPS2GraphicsMan::func_003905E8(int index, char** packet)
+void cPS2GraphicsMan::DrawScreenTintPass(int index, char** packet)
 {
     tUnknownScreenTintState* tint = &Unknown6CA4[index];
     int framePage = Unknown5A84;

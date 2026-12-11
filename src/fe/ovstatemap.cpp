@@ -242,7 +242,7 @@ INCLUDE_ASM("fe/ovstatemap", onGainFocus__15cUITemplate_MAP);
 void cUITemplate_MAP::onGainFocus()
 {
     setupMenuFocus(mMapState);
-    cAudioInterface::bxAudio()->func_0028F5B8();
+    cAudioInterface::bxAudio()->EnterMap();
 }
 #endif
 
@@ -255,7 +255,7 @@ void cUITemplate_MAP::onDestroyScreen()
     if (mMapStyle == kMAPSTYLE_BE_SELECTPEAKEVENT || mMapStyle == kMAPSTYLE_TRANSPORT || mMapStyle == kMAPSTYLE_EOE_TRANSPORT) {
         cOVStateManager::removePDATemplate();
     }
-    cAudioInterface::bxAudio()->func_0028F678(false);
+    cAudioInterface::bxAudio()->ExitMap(false);
 }
 #endif
 
@@ -675,8 +675,8 @@ int cUITemplate_MAP::onWidgetEvent(cUIThing* widget, unsigned int event)
                     if (mMapStyle == kMAPSTYLE_PAUSE_MAP) {
                         cPauseState::pop();
                     }
-                    cAudioInterface::bxAudio()->func_0028F520();
-                    cAudioInterface::bxAudio()->func_0028F558(mSelectedLocation.location);
+                    cAudioInterface::bxAudio()->StopMapMusic();
+                    cAudioInterface::bxAudio()->SetMapLocation(mSelectedLocation.location);
                 } else {
                     mTransportPopupActive = false;
                     setupMenuFocus(mMapState);
@@ -757,8 +757,8 @@ int cUITemplate_MAP::onWidgetEvent(cUIThing* widget, unsigned int event)
                         SSXApp->getGameManager()->initGameMode(mSelectedLocation.gameEvent);
                     }
                     setupScreenExit();
-                    cAudioInterface::bxAudio()->func_0028F520();
-                    cAudioInterface::bxAudio()->func_0028F558(mSelectedLocation.location);
+                    cAudioInterface::bxAudio()->StopMapMusic();
+                    cAudioInterface::bxAudio()->SetMapLocation(mSelectedLocation.location);
                 } else {
                     mTransportPopupActive = false;
                     setupMenuFocus(mMapState);
@@ -792,7 +792,7 @@ int cUITemplate_MAP::onWidgetEvent(cUIThing* widget, unsigned int event)
             cGFUserSelectState* select = static_cast<cGFUserSelectState*>(SSXApp->getGame()->getCurrentStateInstance());
             select->overlayDone();
             select->mNextLocation = newRace->getLocation()->locationID;
-            cAudioInterface::bxAudio()->func_0028F678(true);
+            cAudioInterface::bxAudio()->ExitMap(true);
         } else if (mMapState == kMAPSTATE_SELECTGOAL) {
             setupMenuFocus(kMAPSTATE_SELECTPEAK);
             setupLayout();
@@ -2926,7 +2926,7 @@ void cUITemplate_MAP::setupLocationInfo()
             }
         }
         if (gameEvent == 12) {
-            gameEvent = race->func_00145870(location.location);
+            gameEvent = race->getLocationPeakSlot(location.location);
         }
     }
 
@@ -3319,7 +3319,7 @@ void cOVState_MAP::onWidgetEvent(cUIThing* widget, unsigned int event)
             if (widget->getMiscData() == 0) {
                 static_cast<cBEMissionInterface*>(cBE::getBE()->getInterface(kInt_Mission))->nextSessionID =
                     mSelectedSessionPoint;
-                cAudioInterface::bxAudio()->func_0028FAE0();
+                cAudioInterface::bxAudio()->NextMapSong();
                 cPauseState::pop();
                 cOVStateManager::setStatus(kOVSTATUS_PURGENORMAL);
                 SSXApp->getGame()->setState(0xF, 0, false);

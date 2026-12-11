@@ -3,12 +3,12 @@
 #include "eeasm.h"
 #include "render/ps2scratchpad.h"
 
-INCLUDE_ASM("render/ps2scratchpad", func_0038F300__22tUnknownScratchpadRingi);
+INCLUDE_ASM("render/ps2scratchpad", SetMode__22tUnknownScratchpadRingi);
 #ifdef SKIP_ASM
 void waitToScratchpad(); // unnamed (_Unknown): waits for the toSPR DMA channel
 
 // Unnamed: switches the ring to a mode (its buffer count and size) and lays the buffers out in the scratchpad.
-void tUnknownScratchpadRing::func_0038F300(int mode)
+void tUnknownScratchpadRing::SetMode(int mode)
 {
     if (Unknown00 == mode) {
         return;

@@ -296,7 +296,7 @@ void cGame::load()
     if (cGameComm::mGameComm) {
         cGameComm::mGameComm->syncGame();
     }
-    static_cast<cBEBoltInterface*>(cBE::getBE()->getInterface(kInt_Unknown9))->func_0014BD98();
+    static_cast<cBEBoltInterface*>(cBE::getBE()->getInterface(kInt_Unknown9))->equipFlaggedBolts();
     TheBucketMan.init(9);
     TheBucketMan.setsortflag(1);
     gCamTriggerMan.init();
@@ -824,7 +824,7 @@ inline bool cGame::updateUI()
         cOVStateManager::triggerOverlay(kOVSTATE_MESSAGECENTER);
         cPauseState::push(kPauseState_NetworkError);
         gNetworkErrorMessage = 0xFFFFFFFF;
-        cAudioInterface::bxAudio()->func_0029ED18();
+        cAudioInterface::bxAudio()->StopRiderSounds();
         return false;
     }
     if (MenuSys->isActive()) {
@@ -835,7 +835,7 @@ inline bool cGame::updateUI()
     if (activatePauseMenu(false) && !Replay->isPlayback() && !PlaybackMan->isPreview()
         && cOVStateManager::allowPauseMenu()) {
         PadCache->clearAllVibrations();
-        cOVStateManager::func_0020CA10();
+        cOVStateManager::openPauseMenu();
         cPauseState::push(kPauseState_Menu);
         UI->mpInput->setPadNum(PauseOwner);
         cAudioInterface::bxAudio()->PauseAudio();

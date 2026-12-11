@@ -74,19 +74,19 @@ tSSXHeaderCameraManual* GetSSXCameraManualHeader(cScriptPlayerEntity* entity)
 }
 #endif
 
-INCLUDE_ASM("scripter/ssxinseq", func_0027C0A0__FP19cScriptPlayerEntityi);
+INCLUDE_ASM("scripter/ssxinseq", GetSSXCameraManualHeader__FP19cScriptPlayerEntityi);
 #ifdef SKIP_ASM
 // The header of one variation, for one of the typed header getters (unnamed).
-const char* func_0027C0A0(cScriptPlayerEntity* entity, int variation)
+const char* GetSSXCameraManualHeader(cScriptPlayerEntity* entity, int variation)
 {
     return entity->GetHeader(variation);
 }
 #endif
 
-INCLUDE_ASM("scripter/ssxinseq", func_0027C0C0__FPCcii);
+INCLUDE_ASM("scripter/ssxinseq", GetSSXCameraManualHeader__FPCcii);
 #ifdef SKIP_ASM
 // The header of an entity's variation in raw script data, for one of the typed header getters (unnamed).
-const char* func_0027C0C0(const char* data, int entity, int variation)
+const char* GetSSXCameraManualHeader(const char* data, int entity, int variation)
 {
     return getEntityHeader(getEntity(data, entity), variation);
 }
@@ -117,18 +117,18 @@ tSSXHeaderCameraTarget* GetSSXCameraTargetHeader(cScriptPlayerEntity* entity)
 }
 #endif
 
-INCLUDE_ASM("scripter/ssxinseq", func_0027C2B0__FP19cScriptPlayerEntityi);
+INCLUDE_ASM("scripter/ssxinseq", GetSSXCameraTargetHeader__FP19cScriptPlayerEntityi);
 #ifdef SKIP_ASM
-const char* func_0027C2B0(cScriptPlayerEntity* entity, int variation)
+const char* GetSSXCameraTargetHeader(cScriptPlayerEntity* entity, int variation)
 {
     return entity->GetHeader(variation);
 }
 #endif
 
-INCLUDE_ASM("scripter/ssxinseq", func_0027C2D0__FPCcii);
+INCLUDE_ASM("scripter/ssxinseq", GetSSXCameraTargetHeader__FPCcii);
 #ifdef SKIP_ASM
 // The header of an entity's variation in raw script data, for one of the typed header getters (unnamed).
-const char* func_0027C2D0(const char* data, int entity, int variation)
+const char* GetSSXCameraTargetHeader(const char* data, int entity, int variation)
 {
     return getEntityHeader(getEntity(data, entity), variation);
 }
@@ -159,18 +159,18 @@ tSSXHeaderCameraSubject* GetSSXCameraSubjectHeader(cScriptPlayerEntity* entity)
 }
 #endif
 
-INCLUDE_ASM("scripter/ssxinseq", func_0027C4C0__FP19cScriptPlayerEntityi);
+INCLUDE_ASM("scripter/ssxinseq", GetSSXCameraSubjectHeader__FP19cScriptPlayerEntityi);
 #ifdef SKIP_ASM
-const char* func_0027C4C0(cScriptPlayerEntity* entity, int variation)
+const char* GetSSXCameraSubjectHeader(cScriptPlayerEntity* entity, int variation)
 {
     return entity->GetHeader(variation);
 }
 #endif
 
-INCLUDE_ASM("scripter/ssxinseq", func_0027C4E0__FPCcii);
+INCLUDE_ASM("scripter/ssxinseq", GetSSXCameraSubjectHeader__FPCcii);
 #ifdef SKIP_ASM
 // The header of an entity's variation in raw script data, for one of the typed header getters (unnamed).
-const char* func_0027C4E0(const char* data, int entity, int variation)
+const char* GetSSXCameraSubjectHeader(const char* data, int entity, int variation)
 {
     return getEntityHeader(getEntity(data, entity), variation);
 }
@@ -201,18 +201,18 @@ tSSXHeaderCameraAlgorithmic* GetSSXCameraAlgorithmicHeader(cScriptPlayerEntity* 
 }
 #endif
 
-INCLUDE_ASM("scripter/ssxinseq", func_0027C6A8__FP19cScriptPlayerEntityi);
+INCLUDE_ASM("scripter/ssxinseq", GetSSXCameraAlgorithmicHeader__FP19cScriptPlayerEntityi);
 #ifdef SKIP_ASM
-const char* func_0027C6A8(cScriptPlayerEntity* entity, int variation)
+const char* GetSSXCameraAlgorithmicHeader(cScriptPlayerEntity* entity, int variation)
 {
     return entity->GetHeader(variation);
 }
 #endif
 
-INCLUDE_ASM("scripter/ssxinseq", func_0027C6C8__FPCcii);
+INCLUDE_ASM("scripter/ssxinseq", GetSSXCameraAlgorithmicHeader__FPCcii);
 #ifdef SKIP_ASM
 // The header of an entity's variation in raw script data, for one of the typed header getters (unnamed).
-const char* func_0027C6C8(const char* data, int entity, int variation)
+const char* GetSSXCameraAlgorithmicHeader(const char* data, int entity, int variation)
 {
     return getEntityHeader(getEntity(data, entity), variation);
 }
@@ -242,18 +242,18 @@ tSSXHeaderCameraManager* GetSSXCameraManagerHeader(cScriptPlayerEntity* entity)
 }
 #endif
 
-INCLUDE_ASM("scripter/ssxinseq", func_0027C890__FP19cScriptPlayerEntityi);
+INCLUDE_ASM("scripter/ssxinseq", GetSSXCameraManagerHeader__FP19cScriptPlayerEntityi);
 #ifdef SKIP_ASM
-const char* func_0027C890(cScriptPlayerEntity* entity, int variation)
+const char* GetSSXCameraManagerHeader(cScriptPlayerEntity* entity, int variation)
 {
     return entity->GetHeader(variation);
 }
 #endif
 
-INCLUDE_ASM("scripter/ssxinseq", func_0027C8B0__FPCcii);
+INCLUDE_ASM("scripter/ssxinseq", GetSSXCameraManagerHeader__FPCcii);
 #ifdef SKIP_ASM
 // The header of an entity's variation in raw script data, for one of the typed header getters (unnamed).
-const char* func_0027C8B0(const char* data, int entity, int variation)
+const char* GetSSXCameraManagerHeader(const char* data, int entity, int variation)
 {
     return getEntityHeader(getEntity(data, entity), variation);
 }
@@ -285,10 +285,10 @@ tSSXHeaderActor* GetSSXActorHeader(cScriptPlayerEntity* entity, int variation)
 }
 #endif
 
-INCLUDE_ASM("scripter/ssxinseq", func_0027C980__FPCcii);
+INCLUDE_ASM("scripter/ssxinseq", GetSSXActorHeader__FPCcii);
 #ifdef SKIP_ASM
 // The header of an entity's variation in raw script data, for one of the typed header getters (unnamed).
-const char* func_0027C980(const char* data, int entity, int variation)
+const char* GetSSXActorHeader(const char* data, int entity, int variation)
 {
     return getEntityHeader(getEntity(data, entity), variation);
 }

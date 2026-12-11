@@ -14,7 +14,7 @@ INCLUDE_ASM("_Unknown/tUnknownHUDRiderPart", __20tUnknownHUDRiderPart);
 tUnknownHUDRiderPart::tUnknownHUDRiderPart()
 {
     tRect screen(0.0f, 0.0f, 640.0f, 480.0f);
-    func_0020EC18(screen, screen);
+    setRect(screen, screen);
     gHUDRiderPartCount++;
 }
 #endif
@@ -30,7 +30,7 @@ tUnknownHUDRiderPart::~tUnknownHUDRiderPart()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tUnknownHUDRiderPart", func_0020EB50__20tUnknownHUDRiderPartRC5tRectT1);
+INCLUDE_ASM("_Unknown/tUnknownHUDRiderPart", layout__20tUnknownHUDRiderPartRC5tRectT1);
 #ifdef SKIP_ASM
 // One of the 11 icons the parts share: the texture name hash, two words and the texture element it is looked up as.
 struct tUnknownHUDIcon {
@@ -42,7 +42,7 @@ struct tUnknownHUDIcon {
 extern tUnknownHUDIcon D_004C8C58[11];
 
 // The first part to be laid out loads the shared icons and the "fefont" font; every call then lays the part out.
-void tUnknownHUDRiderPart::func_0020EB50(const tRect& rect, const tRect& area)
+void tUnknownHUDRiderPart::layout(const tRect& rect, const tRect& area)
 {
     if (gHUDRiderPartLoaded == 0) {
         cUIEngine* engine = SSXApp->getGame()->getUI();
@@ -52,15 +52,15 @@ void tUnknownHUDRiderPart::func_0020EB50(const tRect& rect, const tRect& area)
         gpHUDPartFont = engine->getFontInterface()->getFontByHashName(GetHashValue32("fefont"));
         gHUDRiderPartLoaded = 1;
     }
-    func_0020EC18(rect, area);
+    setRect(rect, area);
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tUnknownHUDRiderPart", func_0020EC18__20tUnknownHUDRiderPartRC5tRectT1);
+INCLUDE_ASM("_Unknown/tUnknownHUDRiderPart", setRect__20tUnknownHUDRiderPartRC5tRectT1);
 #ifdef SKIP_ASM
 // Lays the part out in a rectangle: the percentage text at the bottom centre, the bar between the arrow rows, and the
 // rectangle itself at 0x20.
-void tUnknownHUDRiderPart::func_0020EC18(const tRect& rect, const tRect& area)
+void tUnknownHUDRiderPart::setRect(const tRect& rect, const tRect& area)
 {
     float textHeight;
     if (gHUDRiderPartLoaded != 0) {

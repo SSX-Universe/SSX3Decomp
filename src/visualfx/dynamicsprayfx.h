@@ -27,22 +27,22 @@ public:
     void update();
     void render();
     // Unnamed: takes a landing (see docs/unnamed_symbols.md).
-    void func_002E23E0(const t4Vector& pos, const t4Vector& normal, int surface, float speed, int unknown);
+    void addLanding(const t4Vector& pos, const t4Vector& normal, int surface, float speed, int unknown);
     // Unnamed: sets up each emitter from its particle data (see docs/unnamed_symbols.md).
     void setupEmitters(); // descriptive name
     // Unnamed: set from the rider's view index (see docs/unnamed_symbols.md).
-    void func_002E26B8();
+    void resizeForView();
     // Unnamed: sets 0x18 to 1, clears 0x20 and picks 0x24 at random (see docs/unnamed_symbols.md).
-    void func_002E10B8();
+    void resetBlink();
     // Unnamed: nudges pos by two random offsets along 0x50 and 0x40 (see docs/unnamed_symbols.md).
     void jitterPosition(t4Vector& pos); // descriptive name
     void updateLOD(); // descriptive name
     void func_002E2260(); // updates emitter 9 from the hip skeleton position
     void updateSnowTrail(); // descriptive name
     void updateSnowBuildup(); // updates emitter 8
-    void func_002E1120(); // updates emitter 4
+    void updateBreathPuffs(); // updates emitter 4
     void updateImpact(); // updates emitters 5 and 6 (landing impacts)
-    void func_002E1A80(); // updates emitter 7 (cloudy spray)
+    void updateCloudySpray(); // updates emitter 7 (cloudy spray)
     void findBones(); // looks up the skeleton indices
     void updateRockSpray(); // updates emitter 3
     void updateChunkySpray(); // updates emitters 2 and 1 (chunky spray)
@@ -50,11 +50,11 @@ public:
     /* 0x08 */ float Unknown08;
     /* 0x0C */ int Unknown0C;
     /* 0x10 */ float Unknown10;
-    /* 0x14 */ float Unknown14; // emitter 4's emission count (func_002E1120)
+    /* 0x14 */ float Unknown14; // emitter 4's emission count (updateBreathPuffs)
     /* 0x18 */ int Unknown18; // emitter 4 blinks on while set
     /* 0x1C */ float Unknown1C; // emitter 4's glow, 0..1
     /* 0x20 */ float Unknown20; // emitter 4's blink timer
-    /* 0x24 */ float Unknown24; // emitter 4's blink period; a random value in [0.4, 0.5) after func_002E10B8
+    /* 0x24 */ float Unknown24; // emitter 4's blink period; a random value in [0.4, 0.5) after resetBlink
     /* 0x28 */ cDynamicColourEmitter* Emitters; // ten emitters
     /* 0x2C */ tUnknownSprayProfile* Profiles; // ten, one per emitter
     /* 0x30 */ t4Vector Unknown30;
@@ -79,7 +79,7 @@ public:
     /* 0xD8 */ char UnknownD8[8];
     /* 0xE0 */ float UnknownE0;
     /* 0xE4 */ char UnknownE4[0xC];
-    /* 0xF0 */ t4Vector UnknownF0; // the last landing position (func_002E23E0)
+    /* 0xF0 */ t4Vector UnknownF0; // the last landing position (addLanding)
     /* 0x100 */ t4Vector Unknown100; // the last landing normal
     /* 0x110 */ int Unknown110;
     /* 0x114 */ int Unknown114;

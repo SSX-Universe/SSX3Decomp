@@ -30,7 +30,7 @@ public:
     int addSlot(int type, int unknown);   // starts the effect in a free slot; returns the slot, or 0
     // Starts the effects of the rider's fitted bolt-ons and stops the rest (unnamed; func_002ECF78 calls it
     // while Unknown00 is set).
-    void func_002ECCB8();
+    void assignCharBolts();
 
     /* 0x00 */ int Unknown00; // set to 1
     /* 0x04 */ cRider* mRider;

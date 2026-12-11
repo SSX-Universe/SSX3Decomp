@@ -1,10 +1,10 @@
 #include "common.h"
 #include "movie/movieplayer.h"
 
-INCLUDE_ASM("_UnknownLib/func_003B05C0", func_003B05C0__FPQ24RCMP7DECODER);
+INCLUDE_ASM("_UnknownLib/func_003B05C0", GetFrameRate__FPQ24RCMP7DECODER);
 #ifdef SKIP_ASM
 // Asks the decoder's codec for its frame rate (CODEC::GetFrameRate), 0 when there is none.
-float func_003B05C0(RCMP::DECODER* decoder)
+float GetFrameRate(RCMP::DECODER* decoder)
 {
     float result;
     if (decoder->m_codec != 0) {

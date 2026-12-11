@@ -117,7 +117,7 @@ INCLUDE_ASM("main/crowdman2d", updateLevel__11cCrowdMan2d);
 #ifdef SKIP_ASM
 void cCrowdMan2d::updateLevel()
 {
-    int level = gSSXAudio->func_002A77C8(0);
+    int level = gSSXAudio->GetInstanceIntensity(0);
     if (level < 0) {
         level = -level;
     }
@@ -178,9 +178,9 @@ void cCrowdMan2d::remove(tResourceID id)
 }
 #endif
 
-INCLUDE_ASM("main/crowdman2d", func_00229820__11cCrowdMan2dG11tResourceIDii);
+INCLUDE_ASM("main/crowdman2d", setCrowdMaterial__11cCrowdMan2dG11tResourceIDii);
 #ifdef SKIP_ASM
-void cCrowdMan2d::func_00229820(tResourceID id, int mesh, int context)
+void cCrowdMan2d::setCrowdMaterial(tResourceID id, int mesh, int context)
 {
     tInstanceRecord* instance = cObjectInterface::getWorld()->getInstanceResource(id);
     if (instance != 0) {

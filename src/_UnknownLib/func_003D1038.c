@@ -1,6 +1,6 @@
 #include "common.h"
 
-INCLUDE_ASM("_UnknownLib/func_003D1038", func_003D1038);
+INCLUDE_ASM("_UnknownLib/func_003D1038", PATH_pause);
 #ifdef SKIP_ASM
 typedef struct {
     char Unknown00[0x30];
@@ -27,7 +27,7 @@ extern unsigned char D_0044F42D[];
 extern int D_0044F430[];
 extern tUnknown0044F420* D_0044F420[];
 
-int func_003D5450(int value);
+int PATHI_switchproject(int value);
 void func_002AF7A0(int sound, int paused);
 
 static inline unsigned int has(unsigned int a, unsigned int b)
@@ -39,14 +39,14 @@ static inline unsigned int has(unsigned int a, unsigned int b)
 // func_). Does nothing unless the path system is up and idle. A mask of -1 also stores the value as the global paused
 // state. For each player in use whose class and group bits overlap the mask, every voice whose bit is set in the low
 // 24 bits of the mask is paused or resumed. Clears the selection at the end.
-void func_003D1038(unsigned int mask, unsigned char val)
+void PATH_pause(unsigned int mask, unsigned char val)
 {
     int i, j;
     if (D_0044F42C[0] == 0)
         return;
     if (D_0044F430[0] != 0)
         return;
-    if (func_003D5450(-1) == 0)
+    if (PATHI_switchproject(-1) == 0)
         return;
     if (mask == 0xFFFFFFFF)
         D_0044F42D[0] = val;
@@ -59,7 +59,7 @@ void func_003D1038(unsigned int mask, unsigned char val)
             continue;
         if (has(playerMask & 0x0F000000, mask) == 0)
             continue;
-        if (func_003D5450(i & 0xFF) == 0)
+        if (PATHI_switchproject(i & 0xFF) == 0)
             continue;
         for (j = 0; j < 24; j++) {
             tUnknownPathVoice* pathVoice = D_0044F420[0]->Unknown58[j];

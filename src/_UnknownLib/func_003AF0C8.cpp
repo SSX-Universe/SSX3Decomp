@@ -24,7 +24,7 @@ void tUnknownSubtitleArray::func_003AF0C8(unsigned int count, int posX, int posY
     if (count != 0) {
         do {
             i--;
-            func_003B0340(subtitle);
+            InitSubtitle(subtitle);
             subtitle++;
         } while (i != -1);
     }

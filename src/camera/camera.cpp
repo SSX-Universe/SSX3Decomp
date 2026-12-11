@@ -286,9 +286,9 @@ void cCamera::snapResultAlgorithm()
 }
 #endif
 
-INCLUDE_ASM("camera/camera", func_0015E050__16tUnknownFECameraRC8t4VectorT1);
+INCLUDE_ASM("camera/camera", lookAt__16tUnknownFECameraRC8t4VectorT1);
 #ifdef SKIP_ASM
-void tUnknownFECamera::func_0015E050(const t4Vector& eye, const t4Vector& target)
+void tUnknownFECamera::lookAt(const t4Vector& eye, const t4Vector& target)
 {
     cDEFAULT_3ChaseAlgorithm algorithm;
     algorithm.CamTargetPos = target;
@@ -312,9 +312,9 @@ void tUnknownFECamera::func_0015E050(const t4Vector& eye, const t4Vector& target
 }
 #endif
 
-INCLUDE_ASM("camera/camera", func_0015E2A8__Fv);
+INCLUDE_ASM("camera/camera", initCamShakeValues__Fv);
 #ifdef SKIP_ASM
-void func_0015E2A8()
+void initCamShakeValues()
 {
     kCamShakeValues[eCST_Avalanche][0] = 0.05f;
     kCamShakeValues[eCST_Avalanche][1] = 0.01f;

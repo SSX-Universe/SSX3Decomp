@@ -578,10 +578,10 @@ void cWScriptMan::runScript(const tResourceID& scriptId)
 }
 #endif
 
-INCLUDE_ASM("wscript/wscriptman", func_00309D20__11cWScriptManRC11tResourceIDP15tInstanceRecord);
+INCLUDE_ASM("wscript/wscriptman", runScriptAs__11cWScriptManRC11tResourceIDP15tInstanceRecord);
 #ifdef SKIP_ASM
 // runScript with the given instance as the current one.
-void cWScriptMan::func_00309D20(const tResourceID& scriptId, tInstanceRecord* instance)
+void cWScriptMan::runScriptAs(const tResourceID& scriptId, tInstanceRecord* instance)
 {
     tInstanceRecord* previous = Inst;
     Inst = instance;

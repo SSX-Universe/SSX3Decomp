@@ -37,7 +37,7 @@ public:
     // Unnamed, with no callers (see docs/unnamed_symbols.md).
     static int getFEPath(); // July 17 name; returns the front end's path (gFEPath)
     void func_001DE890();       // sets Unknown6B0
-    void func_001DE8A0(int value); // sets Unknown6C4
+    void setPlayerOptionsShown(int value); // sets Unknown6C4
     cFEStateNet(cUIEngine* engine, cUIState* parentState);
     virtual ~cFEStateNet();
     virtual void onCreateScreen();
@@ -57,7 +57,7 @@ public:
     virtual void blinkNotifyHints(); // screen set-up (likewise named allocRewards before)
     // True here, false on the Blank screen and the DNAS error screen; updateSkip picks the buddy presence from it.
     virtual bool func_001DE870();
-    virtual int func_001DE8A8(); // nonzero while events can be processed
+    virtual int canProcessEvents(); // nonzero while events can be processed
     virtual int onNetEvent(int event, void* data); // the events common to the online screens (0xDC-0x116)
     virtual void updateSkip();
     void queueEvent(online::Event* event); // descriptive name
@@ -65,17 +65,17 @@ public:
     bool gotoState(cUIState* popup); // descriptive name
     // The state's popup (allocation tag "createPopup"): made on first use, otherwise its info is cleared.
     cScreenPopup* createPopup();
-    // onPopupEvent's handlers (unnamed): func_001A94E0 for the popup in Unknown69C, the others by popup id
-    // (miMiscData 0x832-0x83E), func_001A93D0 for any other.
-    void func_001A94E0(cUIState* state, unsigned int event);
-    void func_001A9438(cUIState* state, unsigned int event);
-    void func_001A9268(cUIState* state, unsigned int event);
+    // onPopupEvent's handlers (unnamed): onStoredPopupEvent for the popup in Unknown69C, the others by popup id
+    // (miMiscData 0x832-0x83E), onDefaultPopupEvent for any other.
+    void onStoredPopupEvent(cUIState* state, unsigned int event);
+    void onLoginPopupEvent(cUIState* state, unsigned int event);
+    void onOnlineCharSelectPopupEvent(cUIState* state, unsigned int event);
     void func_001A92D8(cUIState* state, unsigned int event);
-    void func_001A9578(cUIState* state, unsigned int event);
+    void onReturnPopupEvent(cUIState* state, unsigned int event);
     void func_001A9638(cUIState* state, unsigned int event);
-    void func_001A9668(cUIState* state, unsigned int event);
-    void func_001A9710(cUIState* state, unsigned int event);
-    void func_001A93D0(cUIState* state, unsigned int event);
+    void onReloginPopupEvent(cUIState* state, unsigned int event);
+    void onNetConfigPopupEvent(cUIState* state, unsigned int event);
+    void onDefaultPopupEvent(cUIState* state, unsigned int event);
     // Writes one '*' per character of text (at least one space) into Unknown05C (unnamed).
     void maskPassword(const char* text); // descriptive name
     void showConnectionLost(); // unnamed
@@ -83,22 +83,22 @@ public:
     // Unnamed (see docs/unnamed_symbols.md).
     void showNetInterrupted(); // descriptive name
     const unsigned short* getErrorMessage(const struct tUnknownNetErrorReply* reply); // an error's message
-    void func_001A9CC0(cScreenPopup*& popup, cUIState* state, void* data); // fills the popup for an event
-    void func_001A9890(const char* text);
-    const char* func_001A98B0();
+    void fillLobbyErrorPopup(cScreenPopup*& popup, cUIState* state, void* data); // fills the popup for an event
+    void setSelectedPlayer(const char* text);
+    const char* getSelectedPlayer();
     void fillYesNoList(cUIListBox* list, int no); // descriptive name
     void fillOnOffList(cUIListBox* list, int off); // fills an on/off list box
     void openMessenger();                          // opens the messenger
     void showWaitPlayerPopup(); // descriptive name
-    void func_001AB178(int event);
-    void func_001AB288(int event);
-    void func_001AB370(const char* name, int unknown);
-    void func_001AB3D0(const char* name, int unknown);
-    void func_001AB478(cScreenPopup* popup, const char* name, int unknown, int selected);
-    void func_001ABB30(const char* name, cUIState* popup, unsigned int event); // popup and event are unused
-    void func_001ABCD0(const char* name, cUIState* popup, unsigned int event, int unknown);
-    void func_001ABC50(const char* name, int* result);
-    void func_001ABE58(const char* name, int* result);
+    void showChallengeErrorPopup(int event);
+    void showChallengeEndedPopup(int event);
+    void showPlayerOptions(const char* name, int unknown);
+    void refreshPlayerOptions(const char* name, int unknown);
+    void fillPlayerOptions(cScreenPopup* popup, const char* name, int unknown, int selected);
+    void readOrSendMessage(const char* name, cUIState* popup, unsigned int event); // popup and event are unused
+    void challengePlayer(const char* name, cUIState* popup, unsigned int event, int unknown);
+    void toggleBlocked(const char* name, int* result);
+    void toggleBuddy(const char* name, int* result);
     void showMaxBuddiesPopup(); // descriptive name
     // Open a keyboard popup (stored in Unknown69C) that edits input for target, under the given title (unnamed).
     void openKeyboard(cUIText* target, const char* title, const char* input, bool password, int miscData,
@@ -119,7 +119,7 @@ public:
     /* 0x058 */ bool Unknown58; // set when the connection popups drop back to an earlier screen
     /* 0x05C */ char Unknown05C[0x40]; // the last string maskPassword masked
     /* 0x09C */ char Unknown09C[0x600];
-    /* 0x69C */ cUIState* Unknown69C; // a popup whose events go to func_001A94E0
+    /* 0x69C */ cUIState* Unknown69C; // a popup whose events go to onStoredPopupEvent
     /* 0x6A0 */ cScreenPopup* mPopup; // made on first use by createPopup
     /* 0x6A4 */ cUIText* Unknown6A4; // the text the account screens type into
     /* 0x6A8 */ int Unknown6A8; // cleared by the derived screens' constructors
@@ -151,7 +151,7 @@ public:
     virtual void updateSkip();
 };
 
-// Cleared by the challenge popup's constructor; nonzero keeps func_001A9578 out of the chat room (unnamed global).
+// Cleared by the challenge popup's constructor; nonzero keeps onReturnPopupEvent out of the chat room (unnamed global).
 extern int gNetChallengePending;
 
 
@@ -188,12 +188,12 @@ inline void cFEStateNet::func_001DE890()
     Unknown6B0 = 1;
 }
 
-inline void cFEStateNet::func_001DE8A0(int value)
+inline void cFEStateNet::setPlayerOptionsShown(int value)
 {
     Unknown6C4 = value;
 }
 
-inline int cFEStateNet::func_001DE8A8()
+inline int cFEStateNet::canProcessEvents()
 {
     int result = 0;
     if (mpScreen != 0) {

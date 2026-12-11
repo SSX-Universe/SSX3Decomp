@@ -166,8 +166,8 @@ public:
     bool IsAudioFinished();
     // The playback time in ms, kept in step with the audio stream (PSP name).
     unsigned int SyncedAudioTime();
-    // Unnamed (func_003AE978): sets the audio stream's volume; 0 when the movie has no audio.
-    int func_003AE978(int volume);
+    // Unnamed (SetVolume): sets the audio stream's volume; 0 when the movie has no audio.
+    int SetVolume(int volume);
     float GetGoalFrame() const { return mGoalFrame; }
     FRAME* GetFrame(float frame);
     // Unnamed (func_003ADEC8): the PSP's Init(video, size, preload, noSound) with extra arguments the constructors
@@ -292,8 +292,8 @@ public:
     static int m_isPlaying; // movies started
 };
 
-// Unnamed (src/_UnknownLib/func_003B05C0): the decoder's codec's frame rate, 0 without a codec.
-float func_003B05C0(RCMP::DECODER* decoder);
+// Unnamed (src/_UnknownLib/GetFrameRate): the decoder's codec's frame rate, 0 without a codec.
+float GetFrameRate(RCMP::DECODER* decoder);
 
 // A function of the movie library's C code (unnamed; _UnknownLib/func_003B11F0): whether a stream block's tag starts an
 // MPEG chunk.

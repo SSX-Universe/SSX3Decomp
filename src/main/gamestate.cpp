@@ -707,7 +707,7 @@ void cGFTrackStartState::preloadUpdate()
         if (mPlayFirstTimeBCVideo) {
             if (location == 14) {
                 ScriptEngine->AddToNISListByVideoCategory(keNISList_AuxTransition, 29, 3);
-                cAudioInterface::bxAudio()->func_0028CD48();
+                cAudioInterface::bxAudio()->PlayPeakTransition();
                 cAudioInterface::bxAudio()->GetMusicSys()->MUSIC_Pause();
                 ScriptEngine->AddToNISListByScriptCategory(keNISList_AuxTransition, keSSXScriptCategory_wcentryfirsttimearrive,
                                                           3, false, -1, -1, -1);
@@ -886,7 +886,7 @@ void cGFTrackStartState::gainFocus(int startupFlag)
         ScriptEngine->PlayNISList(keNISList_AuxTransition, true, false);
     }
     MUSIC_Resume(cAudioInterface::bxAudio()->GetMusicSys());
-    cAudioInterface::bxAudio()->func_002A4B68();
+    cAudioInterface::bxAudio()->StopTrackStartSpeech();
 }
 #endif
 
@@ -1573,7 +1573,7 @@ INCLUDE_ASM("main/gamestate", gainFocus__14cGFPodiumStatei);
 #ifdef SKIP_ASM
 void cGFPodiumState::gainFocus(int startupFlag)
 {
-    cAudioInterface::bxAudio()->func_0028CDF8();
+    cAudioInterface::bxAudio()->PlayPodiumTheme();
     SSXApp->getGame()->getAI()->ComputerActorsActive = true;
 }
 #endif

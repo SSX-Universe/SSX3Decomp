@@ -21,11 +21,11 @@ void voipStart(void* voip, unsigned int address)
         words[0] = 1;
         func_003F6C10(level, 85);
         if (gVoipLevel < 10) {
-            func_00266E88(voip);
+            voipStopSession(voip);
         } else {
             cBE::getBE()->getInterface(kInt_Option);
             if ((*reinterpret_cast<int*>(&cBEOptionInterface::mOption) >> 18) & 1) {
-                func_00266E30(voip);
+                voipStartSession(voip);
             }
         }
     }

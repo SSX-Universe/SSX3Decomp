@@ -2,7 +2,7 @@
 
 INCLUDE_ASM("_UnknownLib/func_003DBAE8", func_003DBAE8);
 #ifdef SKIP_ASM
-// A C library function between atoi and _mbtowc_r (bsearch, see _Unknown/func_002C2BD8).
+// A C library function between atoi and _mbtowc_r (bsearch, see _Unknown/GameLinkSetFuncs).
 unsigned char* func_004187E8(const void* key, const void* base, unsigned int count, unsigned int size,
                              int (*compare)(const void*, const void*));
 int func_003DBAC8(const unsigned short* value, const unsigned char* bytes);

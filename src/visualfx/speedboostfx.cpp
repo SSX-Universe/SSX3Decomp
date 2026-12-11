@@ -355,7 +355,7 @@ void cSpeedBoostFX::render()
 
     if (mSpeedBoostTrailNumSegs >= 2) {
         cPS2GraphicsMan* graphics = static_cast<cPS2GraphicsMan*>(GrMan);
-        tUnknownMenuVertex* tv = graphics->func_0037A260(mSpeedBoostTrailNumSegs * 2);
+        tUnknownMenuVertex* tv = graphics->BeginMenuVertices(mSpeedBoostTrailNumSegs * 2);
         float length = mTrailLength <? mSpeedBoostTrailCurrentLength;
         float dist = 0.0f;
         int k;
@@ -369,7 +369,7 @@ void cSpeedBoostFX::render()
             makebxvert(tv[vert++], t4Vector(mSpeedBoostTrail[idx].mLeft, 1.0f), c, 0.0f, v);
             makebxvert(tv[vert++], t4Vector(mSpeedBoostTrail[idx].mRight, 1.0f), c, 1.0f, v);
         }
-        graphics->func_0037A430();
+        graphics->EndMenuVertices();
     }
     cGraphicsMan::TheGraphicsMan->PopDrawState();
 }

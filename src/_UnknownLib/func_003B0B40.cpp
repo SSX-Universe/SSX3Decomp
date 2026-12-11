@@ -15,12 +15,12 @@ struct tUnknownSonyCodecFeed {
     /* 0x7C */ char* mChunkBufferUncached; // the same buffer, uncached
 };
 
-INCLUDE_ASM("_UnknownLib/func_003B0B40", func_003B0B40__FPvN20);
+INCLUDE_ASM("_UnknownLib/func_003B0B40", FeedMpegData__FPvN20);
 #ifdef SKIP_ASM
 // The MPEG library's input callback (PS2_SONY_CODEC_INTERNAL::feedChunk in DevvyDont's decomp; name kept func_):
 // copies the next input chunk into the codec's uncached chunk buffer, zero-padded to the next 16 bytes plus 16, or
 // writes four MPEG sequence end codes when there is none, hands the chunk back and passes the buffer on.
-void func_003B0B40(void* codec, void* mpeg, void*)
+void FeedMpegData(void* codec, void* mpeg, void*)
 {
     tUnknownSonyCodecFeed* self = static_cast<tUnknownSonyCodecFeed*>(codec);
     void* data = 0;

@@ -146,7 +146,7 @@ template <class TCallback>
 class DeletePersonaMenu : public cMenu {
 public:
     virtual tMIR onCommand(cMenuItem* item, int command);
-    void func_001DB330(LobbyMan* lobby); // unnamed; refreshes the items from the lobby personas
+    void fillPersonaItems(LobbyMan* lobby); // unnamed; refreshes the items from the lobby personas
 
     // Item types from the constructor; plain descriptive names.
     /* 0x130 */ TCallback Callback;
@@ -176,7 +176,7 @@ class PersonaMenu : public cMenu {
 public:
     PersonaMenu(const TSelect& select, const TCreate& create, const TDelete& remove);
     virtual tMIR onCommand(cMenuItem* item, int command);
-    void func_001DB418(LobbyMan* lobby); // unnamed; rebuilds the items from the lobby's personas
+    void activate(LobbyMan* lobby); // unnamed; rebuilds the items from the lobby's personas
 
     // Item types from the constructor; plain descriptive names.
     /* 0x130 */ CreatePersonaMenu<TCreate> CreateMenu;
@@ -295,21 +295,21 @@ public:
     virtual ~cDebugLobbyScreen();
     virtual void update();
     virtual void draw();
-    void func_0017DB18(); // unnamed; the last step of update
-    void func_0017D6F0(online::Event* event); // unnamed; the page's response to a lobby event
+    void updateConnect(); // unnamed; the last step of update
+    void onLobbyEvent(online::Event* event); // unnamed; the page's response to a lobby event
     // Unnamed: run for lobby event 0xEF. Sets up a two-player network race and opens the channel to the
     // other player.
-    void func_0017DE70();
+    void startNetworkRace();
     // Unnamed: keeps a lobby result and moves the page on from the one that was waiting for it (most pages then
     // show the continue menu; page 5 logs in straight away under -autolobby).
-    void func_0017DA30(int result);
+    void onLobbyResult(int result);
     // Closes every menu, keeps both texts as the lobby's account name and second account text, then connects.
-    void func_0017E118(const char* first, const char* second);
-    void func_0017E2F8(const char* room); // closes every menu, then joins the room without a password
-    void func_0017E418(const char* message); // closes every menu, opens the one at 0x1044, then sends the text
-    void func_0017E030(const char* first, const char* second); // closes every menu, then passes both texts on
+    void login(const char* first, const char* second);
+    void joinRoom(const char* room); // closes every menu, then joins the room without a password
+    void sendChat(const char* message); // closes every menu, opens the one at 0x1044, then sends the text
+    void createAccount(const char* first, const char* second); // closes every menu, then passes both texts on
     void func_0017E3B8(); // closes every menu and opens the one at 0x1534
-    void func_0017E368(); // closes every menu
+    void closeLobbyMenus(); // closes every menu
 
     // What RoomMenu runs when a user or the chat item is chosen (names from the mangled template arguments).
     struct OnSelectUser {
@@ -320,8 +320,8 @@ public:
         OnChat(cDebugLobbyScreen* screen) : Screen(screen) {}
         /* 0x0 */ cDebugLobbyScreen* Screen;
     };
-    void func_0017E490(); // run when a challenge is accepted
-    void func_0017E4F0(); // run when a challenge is declined
+    void acceptChallenge(); // run when a challenge is accepted
+    void declineChallenge(); // run when a challenge is declined
 
     // What ChallengeResponseMenu runs for its two items (names from the mangled template arguments).
     struct OnAcceptChallenge {
@@ -332,17 +332,17 @@ public:
         OnDeclineChallenge(cDebugLobbyScreen* screen) : Screen(screen) {}
         /* 0x0 */ cDebugLobbyScreen* Screen;
     };
-    void func_0017E558(); // closes every menu and opens the one at 0x1044
-    void func_0017E228(int id); // closes every menu, then passes the chosen item's ID on
-    void func_0017E1C0(const char* name); // closes every menu, then passes the new persona's name on
-    void func_0017E290(int id); // like func_0017E228 and func_0017E1C0, for the chosen persona
+    void cancelChallenge(); // closes every menu and opens the one at 0x1044
+    void deletePersona(int id); // closes every menu, then passes the chosen item's ID on
+    void createPersona(const char* name); // closes every menu, then passes the new persona's name on
+    void selectPersona(int id); // like deletePersona and createPersona, for the chosen persona
 
     // The callbacks the lobby's menus run (names from the mangled template arguments).
     // The callbacks of the account, lobby and chat menus (names from the mangled template arguments).
     struct OnLogin {
         OnLogin(cDebugLobbyScreen* screen) : Screen(screen) {}
         // What AccountDetailsMenu<OnLogin>::onCommand runs with the two texts.
-        void operator()(const char* first, const char* second) const { Screen->func_0017E118(first, second); }
+        void operator()(const char* first, const char* second) const { Screen->login(first, second); }
         /* 0x0 */ cDebugLobbyScreen* Screen;
     };
     struct OnSelectRoom {
@@ -356,7 +356,7 @@ public:
     struct OnCreate { // AccountDetailsMenu
         OnCreate(cDebugLobbyScreen* screen) : Screen(screen) {}
         // What AccountDetailsMenu<OnCreate>::onCommand runs with the two texts.
-        void operator()(const char* first, const char* second) const { Screen->func_0017E030(first, second); }
+        void operator()(const char* first, const char* second) const { Screen->createAccount(first, second); }
         /* 0x0 */ cDebugLobbyScreen* Screen;
     };
     struct OnAbortChallenge { // AbortMenu
@@ -386,11 +386,11 @@ public:
     /* 0x1534 */ ChatMenu<OnMessage> mChatMenu; // the menu func_0017E3B8 opens
     /* 0x18C0 */ ChallengeResponseMenu<OnAcceptChallenge, OnDeclineChallenge> mChallengeMenu;
     /* 0x1AAC */ AbortMenu<OnAbortChallenge> mAbortMenu;
-    /* 0x1C04 */ cBXString Unknown1C04; // the two texts func_0017E118 keeps
+    /* 0x1C04 */ cBXString Unknown1C04; // the two texts login keeps
     /* 0x1C08 */ cBXString Unknown1C08;
     /* 0x1C0C */ cBXString Unknown1C0C; // the other player of a challenge
-    /* 0x1C10 */ int Unknown1C10; // the race's DirtySock channel (func_0017DE70)
-    /* 0x1C14 */ int Unknown1C14; // the last result func_0017DA30 was given
+    /* 0x1C10 */ int Unknown1C10; // the race's DirtySock channel (startNetworkRace)
+    /* 0x1C14 */ int Unknown1C14; // the last result onLobbyResult was given
 };
 
 // The debug front end. Only the members used by decompiled code are declared.
@@ -483,7 +483,7 @@ void RoomMenu<TSelect, TChat>::updateusers(LobbyMan* lobby)
 template <class TCallback>
 tMIR AbortMenu<TCallback>::onCommand(cMenuItem* item, int command)
 {
-    Callback.Screen->func_0017E558();
+    Callback.Screen->cancelChallenge();
     return MIR_Null;
 }
 
@@ -492,9 +492,9 @@ tMIR ChallengeResponseMenu<TAccept, TDecline>::onCommand(cMenuItem* item, int co
 {
     int id = item->getID();
     if (id == 0) {
-        AcceptCallback.Screen->func_0017E490();
+        AcceptCallback.Screen->acceptChallenge();
     } else if (id == 1) {
-        DeclineCallback.Screen->func_0017E4F0();
+        DeclineCallback.Screen->declineChallenge();
     }
     return MIR_Null;
 }
@@ -503,7 +503,7 @@ tMIR ChallengeResponseMenu<TAccept, TDecline>::onCommand(cMenuItem* item, int co
 template <class TCallback>
 tMIR ChatMenu<TCallback>::onCommand(cMenuItem* item, int command)
 {
-    Callback.Screen->func_0017E418(static_cast<cCommandMenuItem*>(item)->getCaption());
+    Callback.Screen->sendChat(static_cast<cCommandMenuItem*>(item)->getCaption());
     return MIR_Null;
 }
 
@@ -514,19 +514,19 @@ tMIR RoomMenu<TSelect, TChat>::onCommand(cMenuItem* item, int command)
     if (id == -2) {
         ChatCallback.Screen->func_0017E3B8();
     } else if (id != -1) {
-        SelectCallback.Screen->func_0017E368();
+        SelectCallback.Screen->closeLobbyMenus();
     }
     return MIR_Null;
 }
 
-// A room item's ID is the room's index; func_0017E2F8 still takes it as a const char* (see the LobbyMan room-index
+// A room item's ID is the room's index; joinRoom still takes it as a const char* (see the LobbyMan room-index
 // follow-up).
 template <class TCallback>
 tMIR LobbyMenu<TCallback>::onCommand(cMenuItem* item, int command)
 {
     int id = item->getID();
     if (id >= 0) {
-        Callback.Screen->func_0017E2F8(reinterpret_cast<const char*>(id));
+        Callback.Screen->joinRoom(reinterpret_cast<const char*>(id));
     }
     return MIR_Null;
 }
@@ -534,21 +534,21 @@ tMIR LobbyMenu<TCallback>::onCommand(cMenuItem* item, int command)
 template <class TSelect, class TCreate, class TDelete>
 tMIR PersonaMenu<TSelect, TCreate, TDelete>::onCommand(cMenuItem* item, int command)
 {
-    SelectCallback.Screen->func_0017E290(item->getID());
+    SelectCallback.Screen->selectPersona(item->getID());
     return MIR_Null;
 }
 
 template <class TCallback>
 tMIR CreatePersonaMenu<TCallback>::onCommand(cMenuItem* item, int command)
 {
-    Callback.Screen->func_0017E1C0(NameItem.Text);
+    Callback.Screen->createPersona(NameItem.Text);
     return MIR_Null;
 }
 
 template <class TCallback>
 tMIR DeletePersonaMenu<TCallback>::onCommand(cMenuItem* item, int command)
 {
-    Callback.Screen->func_0017E228(item->getID());
+    Callback.Screen->deletePersona(item->getID());
     return MIR_Null;
 }
 

@@ -96,7 +96,7 @@ void tUnknownTexMemMan::init(int base, int size, tPS2TexSlot* slots)
     mListHead.mPrev = -1;
     mListHead.mPrevFree = -1;
     mListHead.mNextFree = -1;
-    func_003660A8(0);
+    addFreeBlock(0);
     mUnusedHead.mPrev = -1;
     mUnusedHead.mNext = 1;
     mUnusedHead.mPrevFree = -1;
@@ -157,11 +157,11 @@ void tUnknownTexMemMan::unlinkBlock(int block)
 }
 #endif
 
-INCLUDE_ASM("render/bxps2tex", func_003660A8__17tUnknownTexMemMani);
+INCLUDE_ASM("render/bxps2tex", addFreeBlock__17tUnknownTexMemMani);
 #ifdef SKIP_ASM
 // Used blocks are kept in address order, free ones in size order. A head's link holds its bucket with a tag in the
 // top bits (0x9 used, 0xA free).
-void tUnknownTexMemMan::func_003660A8(int block)
+void tUnknownTexMemMan::addFreeBlock(int block)
 {
     tUnknownTexBlock* entry = &mBlocks[block];
     tUnknownTexBlock* heads;
@@ -252,11 +252,11 @@ void tUnknownTexMemMan::splitBlock(int block, int size)
         if (split->mNext >= 0)
             mBlocks[split->mNext].mPrev = rest;
         entry->mNext = rest;
-        func_003660A8(rest);
+        addFreeBlock(rest);
         entry->mSize = size;
         entry->mFlags |= 1;
     }
-    func_003660A8(block);
+    addFreeBlock(block);
 }
 #endif
 
@@ -278,7 +278,7 @@ void tUnknownTexMemMan::freeBlock(int block)
     }
     entry->mFlags &= ~0x3F;
     unlinkFree(block);
-    func_003660A8(block);
+    addFreeBlock(block);
     // Merge with the free neighbours.
     while (true) {
         int prev = entry->mPrev;
@@ -293,7 +293,7 @@ void tUnknownTexMemMan::freeBlock(int block)
         int next = entry->mNext;
         entry->mSize += mBlocks[next].mSize;
         unlinkBlock(next);
-        func_003660A8(block);
+        addFreeBlock(block);
     }
 }
 #endif
@@ -341,7 +341,7 @@ void tUnknownTexMemMan::freeAll()
 }
 #endif
 
-INCLUDE_ASM("render/bxps2tex", func_003666F8__Fv);
+INCLUDE_ASM("render/bxps2tex", resetTextureUsage__Fv);
 #ifdef SKIP_ASM
 // The bytes of scratchpad from gpScratchpadWork to its end (retail has this twice).
 static inline unsigned int scratchpadBytesLeft()
@@ -350,7 +350,7 @@ static inline unsigned int scratchpadBytesLeft()
 }
 
 // Resets every texture usage entry to never used: fills the scratchpad with empty entries and DMAs them out.
-void func_003666F8()
+void resetTextureUsage()
 {
     union {
         unsigned long entries[2];
@@ -405,9 +405,9 @@ int tUnknownTexMemMan::findLargestFree()
 }
 #endif
 
-INCLUDE_ASM("render/bxps2tex", func_003668F8__17tUnknownTexMemManiiii);
+INCLUDE_ASM("render/bxps2tex", evictCheapestBlock__17tUnknownTexMemManiiii);
 #ifdef SKIP_ASM
-bool tUnknownTexMemMan::func_003668F8(int size, int id, int id2, int frame)
+bool tUnknownTexMemMan::evictCheapestBlock(int size, int id, int id2, int frame)
 {
     int bucket = INLINE_intlog2(size) - 6;
     int best = -1;
@@ -432,9 +432,9 @@ bool tUnknownTexMemMan::func_003668F8(int size, int id, int id2, int frame)
 }
 #endif
 
-INCLUDE_ASM("render/bxps2tex", func_003669F0__17tUnknownTexMemManiiii);
+INCLUDE_ASM("render/bxps2tex", evictCheapestRun__17tUnknownTexMemManiiii);
 #ifdef SKIP_ASM
-void tUnknownTexMemMan::func_003669F0(int size, int id, int id2, int frame)
+void tUnknownTexMemMan::evictCheapestRun(int size, int id, int id2, int frame)
 {
     int best = -1;
     int bestCost = 0x7FFFFFFF;
@@ -508,9 +508,9 @@ void tUnknownTexMemMan::func_003669F0(int size, int id, int id2, int frame)
 }
 #endif
 
-INCLUDE_ASM("render/bxps2tex", func_00366CE0__17tUnknownTexMemManiiiib);
+INCLUDE_ASM("render/bxps2tex", allocBlock__17tUnknownTexMemManiiiib);
 #ifdef SKIP_ASM
-int tUnknownTexMemMan::func_00366CE0(int size, int id, int unknown1, int unknown2, bool align)
+int tUnknownTexMemMan::allocBlock(int size, int id, int unknown1, int unknown2, bool align)
 {
     if (align)
         size += -size & 0x1FFF;
@@ -523,8 +523,8 @@ int tUnknownTexMemMan::func_00366CE0(int size, int id, int unknown1, int unknown
             mBlocks[block].mId = id;
             return block;
         }
-        if (!func_003668F8(size, id, unknown1, unknown2))
-            func_003669F0(size, id, unknown1, unknown2);
+        if (!evictCheapestBlock(size, id, unknown1, unknown2))
+            evictCheapestRun(size, id, unknown1, unknown2);
     }
 }
 #endif
@@ -553,10 +553,10 @@ void tUnknownTexMemMan::freeTexture(int id)
 }
 #endif
 
-INCLUDE_ASM("render/bxps2tex", func_00366E90__10cPS2TexManP11tPS2TexInfo);
+INCLUDE_ASM("render/bxps2tex", UploadMipLevels__10cPS2TexManP11tPS2TexInfo);
 #ifdef SKIP_ASM
 // Uploads each mip level through a temporary buffer.
-void cPS2TexMan::func_00366E90(tPS2TexInfo* info)
+void cPS2TexMan::UploadMipLevels(tPS2TexInfo* info)
 {
     char* buffer = new ("TempTex", Unknown1F58 ^ 0x100, 0) char[info->mDataSize];
     int width = 1 << info->mTex0.TW;
@@ -568,7 +568,7 @@ void cPS2TexMan::func_00366E90(tPS2TexInfo* info)
         if (size <= 0xFF)
             size = 0x100;
         MEM_copy(buffer, data, size);
-        func_00390198(width, height, buffer, data);
+        Swizzle8(width, height, buffer, data);
         data += size;
         width >>= 1;
         height >>= 1;
@@ -720,7 +720,7 @@ INCLUDE_ASM("render/bxps2tex", AllocFrameBlock__10cPS2TexMani);
 #ifdef SKIP_ASM
 int cPS2TexMan::AllocFrameBlock(int size)
 {
-    int block = mTexMem.func_00366CE0(size, -1, -1, -1, true);
+    int block = mTexMem.allocBlock(size, -1, -1, -1, true);
     tUnknownTexBlock* entry = &mTexMem.mBlocks[block];
     entry->mFlags |= 0x22;
     entry->mId = 0x7FFFFFFF;
@@ -907,13 +907,13 @@ int cPS2TexMan::AddTexture(const char* data, const char* name, unsigned int widt
     }
 
     if (lock == GM_TEXTYPE_LOCKED) {
-        int block = mTexMem.func_00366CE0(info->Unknown14, id, -1, -1, true);
+        int block = mTexMem.allocBlock(info->Unknown14, id, -1, -1, true);
         tUnknownTexBlock* entry = &mTexMem.mBlocks[block];
         entry->mFlags |= 2;
         info->Unknown28[0] = entry->mFlags >> 8;
         info->mBlock[0] = block;
     } else if (lock == GM_TEXTYPE_WINDOW) {
-        int block = mTexMem.func_00366CE0(info->Unknown14 + 0x2000, id, -1, -1, true);
+        int block = mTexMem.allocBlock(info->Unknown14 + 0x2000, id, -1, -1, true);
         tUnknownTexBlock* entry = &mTexMem.mBlocks[block];
         entry->mFlags |= 0x22;
         int tbp = entry->mFlags >> 8;
@@ -925,7 +925,7 @@ int cPS2TexMan::AddTexture(const char* data, const char* name, unsigned int widt
     if (info->Unknown00) {
         if (info->Unknown0C == 9) {
             if (mTexMem2.mSize < info->Unknown14 && lock == GM_TEXTYPE_DYNAMIC)
-                func_00366E90(info);
+                UploadMipLevels(info);
             else
                 info->mTex0.PSM = 0x1B; // PSMT8H
         }
@@ -1002,9 +1002,9 @@ void cPS2TexMan::SetNewTextureData(int id, const char* data, unsigned int width,
 }
 #endif
 
-INCLUDE_ASM("render/bxps2tex", func_00367DB8__10cPS2TexManiRPUl);
+INCLUDE_ASM("render/bxps2tex", AddFrameTargetPacket__10cPS2TexManiRPUl);
 #ifdef SKIP_ASM
-void cPS2TexMan::func_00367DB8(int id, unsigned long*& packet)
+void cPS2TexMan::AddFrameTargetPacket(int id, unsigned long*& packet)
 {
     tPS2TexInfo* info = TexSlots[id].Info;
     unsigned long* p = packet;
@@ -1032,9 +1032,9 @@ void cPS2TexMan::func_00367DB8(int id, unsigned long*& packet)
 }
 #endif
 
-INCLUDE_ASM("render/bxps2tex", func_00367F18__10cPS2TexManiRC5tARGBRPUl);
+INCLUDE_ASM("render/bxps2tex", AddClearPacket__10cPS2TexManiRC5tARGBRPUl);
 #ifdef SKIP_ASM
-void cPS2TexMan::func_00367F18(int id, const tARGB& colour, unsigned long*& packet)
+void cPS2TexMan::AddClearPacket(int id, const tARGB& colour, unsigned long*& packet)
 {
     tPS2TexInfo* info = TexSlots[id].Info;
     unsigned long* p = packet;
@@ -1073,9 +1073,9 @@ void cPS2TexMan::func_00367F18(int id, const tARGB& colour, unsigned long*& pack
 }
 #endif
 
-INCLUDE_ASM("render/bxps2tex", func_00368138__10cPS2TexManRPUl);
+INCLUDE_ASM("render/bxps2tex", appendUploadPacket__10cPS2TexManRPUl);
 #ifdef SKIP_ASM
-void cPS2TexMan::func_00368138(unsigned long*& packet)
+void cPS2TexMan::appendUploadPacket(unsigned long*& packet)
 {
     packet[0] = (reinterpret_cast<unsigned long>(gTexUploadPacket) << 32) | 0x30000022;
     packet[1] = 0;
@@ -1083,7 +1083,7 @@ void cPS2TexMan::func_00368138(unsigned long*& packet)
 }
 #endif
 
-INCLUDE_ASM("render/bxps2tex", func_00368170__10cPS2TexManiRPUlT2);
+INCLUDE_ASM("render/bxps2tex", AddUploadPacket__10cPS2TexManiRPUlT2);
 #ifdef SKIP_ASM
 // The larger of two ints (no source name; retail needs the level size as one inlined call).
 static inline int maxInt(int a, int b)
@@ -1091,7 +1091,7 @@ static inline int maxInt(int a, int b)
     return a >= b ? a : b;
 }
 
-void cPS2TexMan::func_00368170(int id, unsigned long*& chain, unsigned long*& packet)
+void cPS2TexMan::AddUploadPacket(int id, unsigned long*& chain, unsigned long*& packet)
 {
     tPS2TexInfo* info = TexSlots[id].Info;
     int format = info->Unknown0C;
@@ -1165,15 +1165,15 @@ void cPS2TexMan::func_00368170(int id, unsigned long*& chain, unsigned long*& pa
         height >>= 1;
         p += 22;
     }
-    func_00368138(c);
+    appendUploadPacket(c);
     chain = c;
     packet = p;
 }
 #endif
 
-INCLUDE_ASM("render/bxps2tex", func_003684F0__10cPS2TexManiRPUlT2);
+INCLUDE_ASM("render/bxps2tex", AddClutUploadPacket__10cPS2TexManiRPUlT2);
 #ifdef SKIP_ASM
-void cPS2TexMan::func_003684F0(int id, unsigned long*& chain, unsigned long*& packet)
+void cPS2TexMan::AddClutUploadPacket(int id, unsigned long*& chain, unsigned long*& packet)
 {
     tPS2TexInfo* info = TexSlots[id].Info;
     unsigned long* c = chain;
@@ -1212,19 +1212,19 @@ void cPS2TexMan::func_003684F0(int id, unsigned long*& chain, unsigned long*& pa
     p[19] = 0xE;
     p[20] = 0; // TEXFLUSH
     p[21] = 0x3F;
-    func_00368138(c);
+    appendUploadPacket(c);
     chain = c;
     p += 22;
     packet = p;
 }
 #endif
 
-INCLUDE_ASM("render/bxps2tex", func_00368660__10cPS2TexManiiiRPUlRPc);
+INCLUDE_ASM("render/bxps2tex", EnsureResident__10cPS2TexManiiiRPUlRPc);
 #ifdef SKIP_ASM
 // For each of the two textures (GS contexts 1 and 2) not in GS memory, takes a block (protecting the other
 // texture) and queues the pixel upload, and likewise for a palette not in GS memory. When nothing was uploaded
 // a no-op DMA tag goes into the chain instead. Then adds each texture's register settings.
-void cPS2TexMan::func_00368660(int id, int otherId, int level, unsigned long*& chain, char*& upload)
+void cPS2TexMan::EnsureResident(int id, int otherId, int level, unsigned long*& chain, char*& upload)
 {
     unsigned long* cur = chain;
     tPS2TexInfo* infos[2];
@@ -1259,7 +1259,7 @@ void cPS2TexMan::func_00368660(int id, int otherId, int level, unsigned long*& c
         }
         if (info->Unknown28[0] < 0) {
             Unknown1F4C[k] = -1;
-            int block = mem->func_00366CE0(info->Unknown14, slot, other, level, true);
+            int block = mem->allocBlock(info->Unknown14, slot, other, level, true);
             tUnknownTexBlock* node = &mem->mBlocks[block];
             int flags = node->mFlags;
             info->mBlock[0] = block;
@@ -1267,12 +1267,12 @@ void cPS2TexMan::func_00368660(int id, int otherId, int level, unsigned long*& c
             if (packet == 0) {
                 packet = reinterpret_cast<unsigned long*>(SPRMan->GetBuffer(upload, -1, 0));
             }
-            func_00368170(slot, cur, packet);
+            AddUploadPacket(slot, cur, packet);
             sent = 1;
         }
         if (info->mClut != 0 && info->Unknown28[1] < 0) {
             Unknown1F54 = -1;
-            int block = mTexMem.func_00366CE0(static_cast<unsigned int>(info->Unknown0C - 11) < 2 ? 0x100 : 0x400,
+            int block = mTexMem.allocBlock(static_cast<unsigned int>(info->Unknown0C - 11) < 2 ? 0x100 : 0x400,
                                               slot, other, level, false);
             int* nodeFlags = &mTexMem.mBlocks[block].mFlags;
             int flags = *nodeFlags | 4;
@@ -1282,7 +1282,7 @@ void cPS2TexMan::func_00368660(int id, int otherId, int level, unsigned long*& c
             if (packet == 0) {
                 packet = reinterpret_cast<unsigned long*>(SPRMan->GetBuffer(upload, -1, 0));
             }
-            func_003684F0(slot, cur, packet);
+            AddClutUploadPacket(slot, cur, packet);
             sent = 1;
         }
     }
@@ -1297,18 +1297,18 @@ void cPS2TexMan::func_00368660(int id, int otherId, int level, unsigned long*& c
         cur += 4;
     }
     if (id >= 0) {
-        func_00368970(id, 0, cur);
+        AddBindPacket(id, 0, cur);
     }
     if (otherId >= 0) {
-        func_00368970(otherId, 1, cur);
+        AddBindPacket(otherId, 1, cur);
     }
     chain = cur;
 }
 #endif
 
-INCLUDE_ASM("render/bxps2tex", func_00368970__10cPS2TexManiiRPUl);
+INCLUDE_ASM("render/bxps2tex", AddBindPacket__10cPS2TexManiiRPUl);
 #ifdef SKIP_ASM
-void cPS2TexMan::func_00368970(int id, int context, unsigned long*& packet)
+void cPS2TexMan::AddBindPacket(int id, int context, unsigned long*& packet)
 {
     // The cached id of this context. Retail computes the offset before it loads the packet cursor.
     int offset = context * 4;

@@ -1,6 +1,6 @@
 #include "common.h"
 
-INCLUDE_ASM("_UnknownLib/func_003D2138", func_003D2138);
+INCLUDE_ASM("_UnknownLib/func_003D2138", PATHI_eventqueuedaction);
 #ifdef SKIP_ASM
 typedef struct {
     char Unknown0[8];
@@ -23,7 +23,7 @@ typedef struct {
 
 extern tUnknown0044F420* D_0044F420[];
 
-int func_003D2138(const tUnknown003D2138Group* match, int key)
+int PATHI_eventqueuedaction(const tUnknown003D2138Group* match, int key)
 {
     tUnknown0044F420* state = D_0044F420[0];
     int i;

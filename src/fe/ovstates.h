@@ -92,9 +92,9 @@ public:
     static void gotoOverlay(eGFState state); // PSP name
     static void triggerOverlay(tOVStateEnum state);
     // Unnamed (see docs/unnamed_symbols.md): builds an overlay like triggerOverlay and pushes it as a popup.
-    static void func_0020BAB8(tOVStateEnum state);
+    static void pushOverlay(tOVStateEnum state);
     // Unnamed (see docs/unnamed_symbols.md): opens the pause menu (tells the other console in a network game).
-    static void func_0020CA10();
+    static void openPauseMenu();
     static void setStatus(tOVManagerStatus status) { mStatus = status; }
 
     static cPDATemplate* mpPDATemplate;
@@ -238,12 +238,12 @@ public:
     // Adds a chat line with this player's name (local) or the other player's (unnamed).
     void addChatLine(const char* text, bool local); // descriptive name
     // Opens the keyboard with a title and starting text (unnamed).
-    void func_00210F40(int unknown, const char* title, const char* input, bool password, int miscData, int maxChars);
+    void openKeyboard(int unknown, const char* title, const char* input, bool password, int miscData, int maxChars);
     // Pushes the on-screen keyboard (unnamed).
-    void func_00210FA0(int unknown, bool password, int miscData, int maxChars);
+    void pushKeyboard(int unknown, bool password, int miscData, int maxChars);
 
     /* 0x9C */ char mszChatText[0x40]; // a chat line from the other console
-    /* 0xDC */ int Unknown0DC; // func_00210FA0's first argument
+    /* 0xDC */ int Unknown0DC; // pushKeyboard's first argument
     /* 0xE0 */ cKeyboardPopup* mpKeyboard;
 };
 

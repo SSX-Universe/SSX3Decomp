@@ -1,6 +1,6 @@
 #include "common.h"
 
-INCLUDE_ASM("_UnknownLib/func_003D3C90", func_003D3C90);
+INCLUDE_ASM("_UnknownLib/func_003D3C90", PATHI_routenode);
 #ifdef SKIP_ASM
 typedef struct {
     char Unknown00[0x34];
@@ -13,7 +13,7 @@ typedef struct {
 extern tUnknown0044F420* D_0044F420[];
 
 // Maps a value through the entry's list of (from, to) pairs.
-int func_003D3C90(int index, int value)
+int PATHI_routenode(int index, int value)
 {
     tUnknown0044F420* state;
     int list;

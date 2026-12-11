@@ -45,8 +45,8 @@ extern cUISoundInterface gUISoundNull; // the silent default sound interface
 #include "fe/festatecharequip.h"
 #include <string.h>
 
-// Lower-cases a string in place (src/_Unknown/func_002C2868).
-void func_002C2868(char* string);
+// Lower-cases a string in place (src/_Unknown/strToLower).
+void strToLower(char* string);
 
 extern const char D_0045DE00[];
 extern const char D_0045DE10[];
@@ -72,6 +72,8 @@ const char* kGameOptionHelpWidgetNames[4] = {D_0045DEA0, D_0045DEB0, D_0045DEC0,
 INCLUDE_ASM("fe/festateoptions", CheatToggle__FPCc);
 #ifdef SKIP_ASM
 // Applies the typed cheat code (case-insensitive, matched by hash); returns 1 when it is one.
+// The codes are only in the source as their hashes; the text in each comment was recovered by hashing the published
+// SSX 3 cheat codes. No published code matches 0x82DE683.
 // 99.94%: two saved registers are swapped, see docs/problematic_functions.md.
 int CheatToggle(const char* code)
 {
@@ -81,118 +83,118 @@ int CheatToggle(const char* code)
     cBEBoltInterface* bolt = static_cast<cBEBoltInterface*>(cBE::getBE()->getInterface(kInt_Unknown9));
     char buffer[0x80];
     strcpy(buffer, code);
-    func_002C2868(buffer);
+    strToLower(buffer);
 
-    if (GetHashValue32(buffer) == 0x7E68D) {
+    if (GetHashValue32(buffer) == 0x7E68D) { // "worm"
         for (int i = 0; i < 10; i++) {
             reward->buyCheatChar(0, i, 11, false);
         }
         return 1;
     }
-    if (GetHashValue32(buffer) == 0x699649F) {
+    if (GetHashValue32(buffer) == 0x699649F) { // "bronco"
         for (int i = 0; i < 10; i++) {
             reward->buyCheatChar(0, i, 13, false);
         }
         return 1;
     }
-    if (GetHashValue32(buffer) == 0x80C4F45) {
+    if (GetHashValue32(buffer) == 0x80C4F45) { // "back2future"
         for (int i = 0; i < 10; i++) {
             reward->buyCheatChar(0, i, 15, false);
         }
         return 1;
     }
-    if (GetHashValue32(buffer) == 0xFA26044) {
+    if (GetHashValue32(buffer) == 0xFA26044) { // "slicksuit"
         for (int i = 0; i < 10; i++) {
             reward->buyCheatChar(0, i, 17, false);
         }
         return 1;
     }
-    if (GetHashValue32(buffer) == 0x539AB42) {
+    if (GetHashValue32(buffer) == 0x539AB42) { // "zenmaster"
         for (int i = 0; i < 10; i++) {
             reward->buyCheatChar(0, i, 10, false);
         }
         return 1;
     }
-    if (GetHashValue32(buffer) == 0x61C8197) {
+    if (GetHashValue32(buffer) == 0x61C8197) { // "brokenleg"
         for (int i = 0; i < 10; i++) {
             reward->buyCheatChar(0, i, 18, false);
         }
         return 1;
     }
-    if (GetHashValue32(buffer) == 0x64694E5) {
+    if (GetHashValue32(buffer) == 0x64694E5) { // "notsosvelte"
         for (int i = 0; i < 10; i++) {
             reward->buyCheatChar(0, i, 19, false);
         }
         return 1;
     }
-    if (GetHashValue32(buffer) == 0x3F22E2B) {
+    if (GetHashValue32(buffer) == 0x3F22E2B) { // "windmilldunk"
         for (int i = 0; i < 10; i++) {
             reward->buyCheatChar(0, i, 20, false);
         }
         return 1;
     }
-    if (GetHashValue32(buffer) == 0xCD28689) {
+    if (GetHashValue32(buffer) == 0xCD28689) { // "milkemdaisy"
         for (int i = 0; i < 10; i++) {
             reward->buyCheatChar(0, i, 21, false);
         }
         return 1;
     }
-    if (GetHashValue32(buffer) == 0xB582D1C) {
+    if (GetHashValue32(buffer) == 0xB582D1C) { // "wheresyourtail"
         for (int i = 0; i < 10; i++) {
             reward->buyCheatChar(0, i, 22, false);
         }
         return 1;
     }
-    if (GetHashValue32(buffer) == 0x1CB90E5) {
+    if (GetHashValue32(buffer) == 0x1CB90E5) { // "tankengine"
         for (int i = 0; i < 10; i++) {
             reward->buyCheatChar(0, i, 23, false);
         }
         return 1;
     }
-    if (GetHashValue32(buffer) == 0x715E0E4) {
+    if (GetHashValue32(buffer) == 0x715E0E4) { // "boneyardreject"
         for (int i = 0; i < 10; i++) {
             reward->buyCheatChar(0, i, 24, false);
         }
         return 1;
     }
-    if (GetHashValue32(buffer) == 0xF3223E) {
+    if (GetHashValue32(buffer) == 0xF3223E) { // "betyouveneverseen"
         for (int i = 0; i < 10; i++) {
             reward->buyCheatChar(0, i, 25, false);
         }
         return 1;
     }
-    if (GetHashValue32(buffer) == 0xEAFC69E) {
+    if (GetHashValue32(buffer) == 0xEAFC69E) { // "finallymadeitin"
         for (int i = 0; i < 10; i++) {
             reward->buyCheatChar(0, i, 27, false);
         }
         return 1;
     }
-    if (GetHashValue32(buffer) == 0xDD36D88) {
+    if (GetHashValue32(buffer) == 0xDD36D88) { // "greatwhitenorth"
         for (int i = 0; i < 10; i++) {
             reward->buyCheatChar(0, i, 28, false);
         }
         return 1;
     }
-    if (GetHashValue32(buffer) == 0xDE3475) {
+    if (GetHashValue32(buffer) == 0xDE3475) { // "callhimgeorge"
         for (int i = 0; i < 10; i++) {
             reward->buyCheatChar(0, i, 26, false);
         }
         return 1;
     }
-    if (GetHashValue32(buffer) == 0x82DE683) {
+    if (GetHashValue32(buffer) == 0x82DE683) { // text not found (peak 2 pass only)
         for (int i = 0; i < 10; i++) {
             econ->getPeakPass(0, static_cast<eBECharacters>(i), kPEAK_2, true);
         }
         return 1;
     }
-    if (GetHashValue32(buffer) == 0x4B1FF67) {
+    if (GetHashValue32(buffer) == 0x4B1FF67) { // "biggerthank7"
         for (int i = 0; i < 10; i++) {
             econ->getPeakPass(0, static_cast<eBECharacters>(i), kPEAK_2, true);
             econ->getPeakPass(0, static_cast<eBECharacters>(i), kPEAK_3, true);
         }
         return 1;
     }
-    if (GetHashValue32(buffer) == 0x61F9F02) {
+    if (GetHashValue32(buffer) == 0x61F9F02) { // "djsuperstar"
         int songs = reward->getTotalNumSongs();
         for (int i = 0; i < 10; i++) {
             unsigned long playList = 0;
@@ -204,7 +206,7 @@ int CheatToggle(const char* code)
         }
         return 1;
     }
-    if (GetHashValue32(buffer) == 0x5B65653) {
+    if (GetHashValue32(buffer) == 0x5B65653) { // "postnobills"
         int count = reward->getTotalNumPosters();
         for (int poster = 0; poster < count; poster++) {
             for (int i = 0; i < 10; i++) {
@@ -213,7 +215,7 @@ int CheatToggle(const char* code)
         }
         return 1;
     }
-    if (GetHashValue32(buffer) == 0xA0CF7C4) {
+    if (GetHashValue32(buffer) == 0xA0CF7C4) { // "gotitgotitneedit"
         int count = reward->getTotalNumTradingCards();
         for (int card = 0; card < count; card++) {
             for (int i = 0; i < 10; i++) {
@@ -222,7 +224,7 @@ int CheatToggle(const char* code)
         }
         return 1;
     }
-    if (GetHashValue32(buffer) == 0xB5D8914) {
+    if (GetHashValue32(buffer) == 0xB5D8914) { // "naturalconcept"
         int count = reward->getTotalNumConceptArts();
         for (int art = 0; art < count; art++) {
             for (int i = 0; i < 10; i++) {
@@ -231,7 +233,7 @@ int CheatToggle(const char* code)
         }
         return 1;
     }
-    if (GetHashValue32(buffer) == 0x717257D) {
+    if (GetHashValue32(buffer) == 0x717257D) { // "myeyesaredim"
         int count = reward->getTotalNumVideos();
         for (int video = 0; video < count; video++) {
             for (int i = 0; i < 10; i++) {
@@ -240,7 +242,7 @@ int CheatToggle(const char* code)
         }
         return 1;
     }
-    if (GetHashValue32(buffer) == 0x74F6CF4) {
+    if (GetHashValue32(buffer) == 0x74F6CF4) { // "nogluerequired"
         int count = reward->getTotalNumToys();
         for (int toy = 0; toy < count; toy++) {
             for (int i = 0; i < 10; i++) {
@@ -249,7 +251,7 @@ int CheatToggle(const char* code)
         }
         return 1;
     }
-    if (GetHashValue32(buffer) == 0xBCF3974) {
+    if (GetHashValue32(buffer) == 0xBCF3974) { // "graphicdelight"
         for (int profile = 0; profile < 3; profile++) {
             for (int character = 0; character < 10; character++) {
                 cUnknownBoltDB* db = cBEBoltInterface::getBoltDB();
@@ -276,7 +278,7 @@ int CheatToggle(const char* code)
         }
         return 1;
     }
-    if (GetHashValue32(buffer) == 0x70694D5) {
+    if (GetHashValue32(buffer) == 0x70694D5) { // "shoppingspree"
         for (int profile = 0; profile < 3; profile++) {
             for (int character = 0; character < 10; character++) {
                 tUnknownCharBolt* item = cBEBoltInterface::getBoltDB()->getCharBolts(character);
@@ -611,7 +613,7 @@ void cFEStateOptionsGame::onPopupEvent(cUIState* popup, unsigned int event)
                 options->defaultGame();
                 gGameOptionsChanged = 1;
                 updateWidget();
-                cAudioInterface::bxAudio()->func_0029ED90(1);
+                cAudioInterface::bxAudio()->OpenSpeechLanguage(1);
             }
         } else if (popup->getHashName() == GetHashValue32("24screen_position")) {
             if (popup->getData(2)) {
@@ -701,7 +703,7 @@ void cFEStateOptionsGame::onWidgetEvent(cUIThing* widget, unsigned int event)
             SSXApp->getFELocale()->setLanguage(reinterpret_cast<int>(list->getCurrentEntryData()));
             cUIGroup* root = &mpScreen->mRootGroup;
             root->updateLocale();
-            cAudioInterface::bxAudio()->func_0029ED90(1);
+            cAudioInterface::bxAudio()->OpenSpeechLanguage(1);
         }
         if (mSpeedSlot >= 0 && widget->getHashName() == GetHashValue32(kGameOptionListWidgetNames[mSpeedSlot])) {
             bool metric = static_cast<cUIListBox*>(widget)->mCurrentEntry != 0;
@@ -804,7 +806,7 @@ void cFEStateOptionsSound::onPopupEvent(cUIState* popup, unsigned int event)
                 cAudioInterface::bxAudio()->SetMusicVolume(options->getOptions().iRadioBigVolume);
                 cAudioInterface::bxAudio()->SetSFXVolume(options->getOptions().iSFXVolume);
                 cAudioInterface::bxAudio()->SetCharacterVolume(options->getOptions().iCharVolume);
-                cAudioInterface::bxAudio()->func_00287558(options->getOptions().iUseDJSpeech);
+                cAudioInterface::bxAudio()->SetUseDJSpeech(options->getOptions().iUseDJSpeech);
                 cAudioInterface::bxAudio()->SetArcadeSFX(options->getOptions().iUseArcadeSFX);
                 updateWidget();
             }
@@ -867,7 +869,7 @@ void cFEStateOptionsSound::onWidgetEvent(cUIThing* widget, unsigned int event)
         cAudioInterface::bxAudio()->SetMusicVolume(options->getOptions().iRadioBigVolume);
         cAudioInterface::bxAudio()->SetSFXVolume(options->getOptions().iSFXVolume);
         cAudioInterface::bxAudio()->SetCharacterVolume(options->getOptions().iCharVolume);
-        cAudioInterface::bxAudio()->func_00287558(options->getOptions().iUseDJSpeech);
+        cAudioInterface::bxAudio()->SetUseDJSpeech(options->getOptions().iUseDJSpeech);
         cAudioInterface::bxAudio()->SetArcadeSFX(options->getOptions().iUseArcadeSFX);
         cUIState* prev = getEngine()->getCustomInterface()->getPrevState(this, widget->getMiscData());
         if (prev != 0) {
@@ -895,7 +897,7 @@ void cFEStateOptionsSound::onWidgetEvent(cUIThing* widget, unsigned int event)
         } else if (widget->getHashName() == GetHashValue32("5lb")) {
             cBEOptionInterface::mOption.iUseDJSpeech
                 = static_cast<cUIListBox*>(widget)->getCurrentEntryData() != 0;
-            cAudioInterface::bxAudio()->func_00287558(options->getOptions().iUseDJSpeech);
+            cAudioInterface::bxAudio()->SetUseDJSpeech(options->getOptions().iUseDJSpeech);
         } else if (widget->getHashName() == GetHashValue32("6lb")) {
             cBEOptionInterface::mOption.iUseArcadeSFX
                 = static_cast<cUIListBox*>(widget)->getCurrentEntryData() != 0;
@@ -955,7 +957,7 @@ void cFEStateOptionsSound::updateWidget()
         if (djSpeech->getEntryByData(reinterpret_cast<void*>(options->getOptions().iUseDJSpeech), &index)) {
             djSpeech->setCurrentEntryByIndex(index);
         }
-        cAudioInterface::bxAudio()->func_00287558(options->getOptions().iUseDJSpeech);
+        cAudioInterface::bxAudio()->SetUseDJSpeech(options->getOptions().iUseDJSpeech);
     }
     cUIListBox* arcade = static_cast<cUIListBox*>(mpScreen->getObjectByHashName(GetHashValue32("6lb")));
     if (arcade) {
@@ -1020,7 +1022,7 @@ void cFEStateOptionsSound::setSoundMode(unsigned int mode)
         cAudioInterface::bxAudio()->SetMusicVolume(static_cast<int>(music));
         cAudioInterface::bxAudio()->SetSFXVolume(static_cast<int>(sfx));
         cAudioInterface::bxAudio()->SetCharacterVolume(static_cast<int>(character));
-        cAudioInterface::bxAudio()->func_00287558(useDJSpeech);
+        cAudioInterface::bxAudio()->SetUseDJSpeech(useDJSpeech);
         cAudioInterface::bxAudio()->SetArcadeSFX(arcade);
         cAudioInterface::bxAudio()->FrontEndLoad();
         cAudioInterface::bxAudio()->GetMusicSys()->unknownSlot4(unknown);

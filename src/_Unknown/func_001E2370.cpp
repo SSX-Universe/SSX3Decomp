@@ -9,10 +9,10 @@
 #include "main/game.h"
 #include "replay/replay.h"
 
-INCLUDE_ASM("_Unknown/func_001E2370", func_001E2370__Fi);
+INCLUDE_ASM("_Unknown/func_001E2370", setPeakForeshadowFlags__Fi);
 #ifdef SKIP_ASM
-// Sets a peak's two foreshadowing flags (those func_001E1C10 checks).
-void func_001E2370(int peak)
+// Sets a peak's two foreshadowing flags (those postPeakForeshadowMessage checks).
+void setPeakForeshadowFlags(int peak)
 {
     if (SSXApp->getGame()->getReplay()->isPlayback()) {
         return;

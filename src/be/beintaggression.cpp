@@ -6,7 +6,7 @@
 #include "replay/frameptr.h"
 
 // Called when player one's rider gets angrier at a character (see docs/unnamed_symbols.md).
-void func_001E2A08(int character, int tick);
+void postAggressionMessage(int character, int tick);
 
 INCLUDE_ASM("be/beintaggression", getThis__22cBEAggressionInterface);
 #ifdef SKIP_ASM
@@ -92,7 +92,7 @@ void cBEAggressionInterface::applyAggression(int attacker, int victim, eBEAggBeh
     int result = newLevel;
     if (level < result) {
         if (attacker == 0 && cBELibrary::raceDB.cGamePath == 0) {
-            func_001E2A08(other, tick);
+            postAggressionMessage(other, tick);
         }
         switch (state) {
         case kAGG_FRIEND:
@@ -151,7 +151,7 @@ void cBEAggressionInterface::regressAggression()
             }
             int level = tick / 5;
             if (cBELibrary::raceDB.cGamePath == 0) {
-                func_001E2A08(other, tick);
+                postAggressionMessage(other, tick);
             }
             switch (state) {
             case kAGG_FRIEND:

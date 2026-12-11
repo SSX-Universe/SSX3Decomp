@@ -501,13 +501,13 @@ void cRider::checkForReaction()
             RiderAnim->GraftingMask = ReactionGraftingMask;
             RiderAnim->play(kAID_ReactPositive, false, -1.0f);
             RiderAnim->clearGraftingMask();
-            cAudioInterface::bxAudio()->func_0029FF80(this, 0);
+            cAudioInterface::bxAudio()->PlayReactionSpeech(this, 0);
             break;
         case kREACT_UberPos:
             RiderAnim->GraftingMask = ReactionGraftingMask;
             RiderAnim->play(kAID_ReactPositive, false, -1.0f);
             RiderAnim->clearGraftingMask();
-            cAudioInterface::bxAudio()->func_0029FF80(this, 1);
+            cAudioInterface::bxAudio()->PlayReactionSpeech(this, 1);
             break;
         case kREACT_EarnComboPos:
             RiderAnim->GraftingMask = ReactionGraftingMask;

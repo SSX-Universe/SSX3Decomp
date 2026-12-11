@@ -36,7 +36,7 @@ void finishrequest(REQUESTSTRUCTtag* req);
 void loadfileclosecallback(int op, int result, void* data);
 void loadfilereadcallback(int op, int result, void* data);
 void loadfilesizecallback(int op, int result, void* data);
-void func_003DF3C0(int op, int result, void* data);
+void readfilecallback(int op, int result, void* data);
 REQUESTSTRUCTtag* queuefetch(REQUESTQUEUE* queue);
 void newrequestid(REQUESTSTRUCTtag* req);
 REQUESTSTRUCTtag* locaterequest(int id);
@@ -244,10 +244,10 @@ void loadfileopencallback(int op, int result, void* data)
 }
 #endif
 
-INCLUDE_ASM("realcore/file/cmn/hlafile", func_003DF3C0__FiiPv);
+INCLUDE_ASM("realcore/file/cmn/hlafile", readfilecallback__FiiPv);
 #ifdef SKIP_ASM
 // loadfilereadcallback for a read from a file that stays open (ASYNCFILE_read): finishes instead of closing.
-void func_003DF3C0(int op, int result, void* data)
+void readfilecallback(int op, int result, void* data)
 {
     REQUESTSTRUCTtag* req = (REQUESTSTRUCTtag*)data;
     int size = FILESYS_completeop(req->fop);
@@ -261,7 +261,7 @@ void func_003DF3C0(int op, int result, void* data)
         req->fop = FILESYS_read(req->fhandle, req->foffset, req->destaddr,
                                 req->readsize > 0x8000 ? 0x8000 : req->readsize, 99, req);
         if (req->fop != 0) {
-            FILESYS_callbackop(req->fop, func_003DF3C0);
+            FILESYS_callbackop(req->fop, readfilecallback);
         }
     }
 }
@@ -396,7 +396,7 @@ int ASYNCFILE_read(int handle, int offset, void* data, int size)
     if (req->fop == 0) {
         return 0;
     }
-    FILESYS_callbackop(req->fop, func_003DF3C0);
+    FILESYS_callbackop(req->fop, readfilecallback);
     return req->id;
 }
 #endif

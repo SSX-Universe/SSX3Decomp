@@ -33,7 +33,7 @@ extern tUnknownMusicSlot* D_004D3E98[];
 
 INCLUDE_ASM("_Unknown/func_002AEC58", func_002AEC58);
 #ifdef SKIP_ASM
-// func_002AEFA8 for one music slot, returning its elapsed and remaining time through the pointers: -1 for an empty
+// PATHI_serviceplayers for one music slot, returning its elapsed and remaining time through the pointers: -1 for an empty
 // slot, -2 for one with no stream, else 0 (devvy: pathxSND_refreshPlayer). As in retail, a playing request's zero
 // check tests the pointers rather than the times, and the slot keeps the pointers, not the times.
 int func_002AEC58(int index, int* elapsed, int* remaining)

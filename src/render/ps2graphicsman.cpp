@@ -65,8 +65,8 @@ extern t4Vector gLightAmbient;
 void cPS2GraphicsMan::Init()
 {
     gVu0Patch.Unknown0 = sceDmaGetChan(0);
-    gVu0Patch.func_003912A8();
-    gVu0Patch.func_00391360();
+    gVu0Patch.UploadProgramChainA();
+    gVu0Patch.UploadProgramChainB();
     mViewStackIdx = 0;
     mViewportStackIdx = 0;
     ViewportStack[0].Unknown01C = 0.0f;
@@ -139,7 +139,7 @@ void cPS2GraphicsMan::Init()
     memset(&thread, 0, 0x30);
     thread.stackSize = 0x1000;
     thread.status = 0x10;
-    thread.entry = func_00382740;
+    thread.entry = RenderThreadEntry;
     thread.stack = Unknown5AE0;
     thread.gpReg = &_gp;
     thread.initPriority = 5;
@@ -148,10 +148,10 @@ void cPS2GraphicsMan::Init()
     thread.option = 0;
     ThreadId = CreateThread(&thread);
     DisableIntc(2);
-    IntcHandlerId = AddIntcHandler2(2, func_003825C0, 0, this);
+    IntcHandlerId = AddIntcHandler2(2, GSInterruptHandler, 0, this);
     EnableIntc(2);
     DisableDmac(1);
-    DmacHandlerId = AddDmacHandler2(1, func_00382650, 0, this);
+    DmacHandlerId = AddDmacHandler2(1, DMAInterruptHandler, 0, this);
     EnableDmac(1);
     StartThread(ThreadId, this);
 
@@ -164,11 +164,11 @@ void cPS2GraphicsMan::Init()
     SetDefaultDrawState();
     Unknown59D0 = 1;
     int dither[16] = {0, 4, 1, 5, 6, 2, 7, 3, 1, 5, 0, 4, 7, 3, 6, 2};
-    func_0037C198(dither);
+    SetDitherMatrix(dither);
     SetScreenClearColour(tRGB(0.0f, 0.0f, 0.0f));
     Unknown59E8 = 1;
     Unknown59FC = 1.0f;
-    func_0037C570(tRGB(1.0f, 1.0f, 1.0f));
+    SetRGBScale(tRGB(1.0f, 1.0f, 1.0f));
     SetScreenBrightness(0.0f);
     SetTVDisplayFormat(static_cast<GMDisplayFormat>(0));
     SetDTV(false);
@@ -331,7 +331,7 @@ bool cPS2GraphicsMan::SetDisplayMode(int mode)
     if (CurrentDisplayMode == mode) {
         return true;
     }
-    func_0037BD98(DisplayModes[mode].Unknown80, DisplayModes[mode].Unknown84, DisplayModes[mode].Unknown88,
+    ApplyDisplayMode(DisplayModes[mode].Unknown80, DisplayModes[mode].Unknown84, DisplayModes[mode].Unknown88,
                   DisplayModes[mode].Unknown8C, DisplayModes[mode].Unknown90, DisplayModes[mode].Unknown94,
                   DisplayModes[mode].Unknown98, 0, DisplayModes[mode].Unknown9C ? 1 : 0,
                   DisplayModes[mode].Unknown9C ? 0 : 1, DisplayModes[mode].UnknownA0);
@@ -419,10 +419,10 @@ void cPS2GraphicsMan::PopViewport()
 }
 #endif
 
-INCLUDE_ASM("render/ps2graphicsman", func_00376938__15cPS2GraphicsManffff);
+INCLUDE_ASM("render/ps2graphicsman", SetScissorFromWindow__15cPS2GraphicsManffff);
 #ifdef SKIP_ASM
 // Clips the window to the screen and keeps it, in whole pixels, as the scissor.
-void cPS2GraphicsMan::func_00376938(float x, float y, float w, float h)
+void cPS2GraphicsMan::SetScissorFromWindow(float x, float y, float w, float h)
 {
     int width = GetScreenWidth();
     int height = GetScreenHeight();
@@ -484,7 +484,7 @@ void cPS2GraphicsMan::SetViewportWindow(float x, float y, float w, float h, bool
     ViewportStack[mViewportStackIdx].Window.Y = y;
     ViewportStack[mViewportStackIdx].Window.W = w;
     ViewportStack[mViewportStackIdx].Window.H = h;
-    func_00376938(x, y, w, h);
+    SetScissorFromWindow(x, y, w, h);
     mpDeferMan->SetScissor(Scissor);
 }
 #endif
@@ -659,7 +659,7 @@ void cPS2GraphicsMan::SetViewportPerspective(float fov, float nearZ, float farZ)
     Unknown5850.y = cy + 2047.5f;
     Unknown5850.z = zCentre + viewport->Unknown01C;
     Unknown5850.w = 0.0f;
-    func_00376938(x, y, w, h);
+    SetScissorFromWindow(x, y, w, h);
     Unknown5910 = 40000.0f;
     Unknown5920.x = 1023.0f;
     Unknown5920.y = 0.0f;
@@ -836,7 +836,7 @@ void cPS2GraphicsMan::SetViewportOrthographic(float left, float top, float right
     Unknown5850.y = ty;
     Unknown5850.z = zCentre;
     Unknown5850.w = 0.0f;
-    func_00376938(x, y, w, h);
+    SetScissorFromWindow(x, y, w, h);
     Unknown5910 = 40000.0f;
     Unknown5920.x = 1023.0f;
     Unknown5920.y = 0.0f;
@@ -1358,14 +1358,14 @@ void cPS2GraphicsMan::DrawString3D(cFont& font, float x, float y, const unsigned
 #endif
 
 
-INCLUDE_ASM("render/ps2graphicsman", func_00379860__15cPS2GraphicsManiPC18tUnknownMenuVertex);
+INCLUDE_ASM("render/ps2graphicsman", DrawMenuStrip__15cPS2GraphicsManiPC18tUnknownMenuVertex);
 #ifdef SKIP_ASM
 extern char D_12B0[];
 extern char D_12B8[];
 extern int gMenuMicroProgram;
 
 // Draws a strip of menu vertices in packets of at most 0x48, each overlapping the last by two.
-void cPS2GraphicsMan::func_00379860(int numVertices, const tUnknownMenuVertex* vertices)
+void cPS2GraphicsMan::DrawMenuStrip(int numVertices, const tUnknownMenuVertex* vertices)
 {
     unsigned int microAddr;
     if (gMenuMicroProgram) {
@@ -1521,15 +1521,15 @@ void cPS2GraphicsMan::RenderIndexedTriList(int numTriangles, int numVertices, co
 }
 #endif
 
-INCLUDE_ASM("render/ps2graphicsman", func_0037A260__15cPS2GraphicsMani);
+INCLUDE_ASM("render/ps2graphicsman", BeginMenuVertices__15cPS2GraphicsMani);
 #ifdef SKIP_ASM
 extern char D_12B0[]; // VU1 micro addresses (absolute, no relocation)
 extern char D_12B8[];
 extern int gMenuMicroProgram; // chooses between the two microprograms; cleared when a packet starts
 
 // Starts a menu vertex packet of numVertices vertices (tUnknownMenuVertex, 0x30 bytes each) and returns where
-// the caller writes them; func_0037A430 closes it.
-tUnknownMenuVertex* cPS2GraphicsMan::func_0037A260(int numVertices)
+// the caller writes them; EndMenuVertices closes it.
+tUnknownMenuVertex* cPS2GraphicsMan::BeginMenuVertices(int numVertices)
 {
     unsigned int microAddr = (gMenuMicroProgram != 0 ? reinterpret_cast<unsigned int>(D_12B0) : reinterpret_cast<unsigned int>(D_12B8)) >> 3;
     gMenuMicroProgram = 0;
@@ -1571,10 +1571,10 @@ tUnknownMenuVertex* cPS2GraphicsMan::func_0037A260(int numVertices)
 }
 #endif
 
-INCLUDE_ASM("render/ps2graphicsman", func_0037A430__15cPS2GraphicsMan);
+INCLUDE_ASM("render/ps2graphicsman", EndMenuVertices__15cPS2GraphicsMan);
 #ifdef SKIP_ASM
-// Closes the packet func_0037A260 started: pads it to a quadword, queues it and clears the pending menu packet.
-void cPS2GraphicsMan::func_0037A430()
+// Closes the packet BeginMenuVertices started: pads it to a quadword, queues it and clears the pending menu packet.
+void cPS2GraphicsMan::EndMenuVertices()
 {
     unsigned long* end = reinterpret_cast<unsigned long*>(SPRMan->FlushTo(Unknown5A2C, 4));
     VifPtr = end;
@@ -1646,7 +1646,7 @@ static inline void DrawCharShadowModel_matrices(unsigned long*& p, const t4Matri
     p = q;
 }
 
-// The depth-sort key of v, inline: func_00395ED8's VU0 sequence on a copy. No PSP counterpart (DevvyDont's inline);
+// The depth-sort key of v, inline: CalcSortZ's VU0 sequence on a copy. No PSP counterpart (DevvyDont's inline);
 // retail inlines it in DrawCharModel.
 static inline int DrawCharModel_sortKey(cPS2GraphicsMan* gm, t4Vector v)
 {
@@ -1699,7 +1699,7 @@ void cPS2GraphicsMan::DrawCharModel(const tMdfModelHeader* header, const char* d
 {
     if (cRenderToggles::m_DisablePlayerStrips == 0) {
         PushDrawState();
-        func_00396B40(1.0f);
+        InitCharMatrices(1.0f);
         if (Unknown6B90 == 0) {
             ComputeNetMatrix();
         }
@@ -1722,7 +1722,7 @@ void cPS2GraphicsMan::DrawCharModel(const tMdfModelHeader* header, const char* d
             m_pCurrentDrawState->alphaTestRef(20);
         }
         for (int i = 0; i < header->Unknown48; i++) {
-            func_0037CBC8(material->TextureId, 3);
+            SetTextureFunction(material->TextureId, 3);
             SetTexture(material->TextureId, 0);
             if (!flag) {
                 if (material->Flags & 0x8000) {
@@ -2004,18 +2004,18 @@ void cPS2GraphicsMan::EnumerateDisplayModes()
         } else {
             bpp = 32;
         }
-        float size = (func_0037BC40(gDisplayModes[i].Unknown88, gDisplayModes[i].Unknown8C, gDisplayModes[i].Unknown90,
+        float size = (GetBufferBlocks(gDisplayModes[i].Unknown88, gDisplayModes[i].Unknown8C, gDisplayModes[i].Unknown90,
                                     gDisplayModes[i].Unknown94, gDisplayModes[i].Unknown98) << 8) / 1024.0f;
         sprintf(gDisplayModes[i].Name, "%dx%dx%d (%.2fk)", gDisplayModes[i].Unknown88, gDisplayModes[i].Unknown8C, bpp, size);
     }
 }
 #endif
 
-INCLUDE_ASM("render/ps2graphicsman", func_0037BC40__15cPS2GraphicsManiiiii);
+INCLUDE_ASM("render/ps2graphicsman", GetBufferBlocks__15cPS2GraphicsManiiiii);
 #ifdef SKIP_ASM
 // The GS memory two frame buffers and a z buffer of this size take, in 256-byte blocks (2048-pixel pages
 // times 32): 32- and 24-bit formats fit 64x32 pixels in a page, 16-bit ones 64x64.
-int cPS2GraphicsMan::func_0037BC40(int width, int height, int psm1, int psm2, int zpsm)
+int cPS2GraphicsMan::GetBufferBlocks(int width, int height, int psm1, int psm2, int zpsm)
 {
     int pagesWide = (width + 63) >> 6;
     int pages1;
@@ -2072,10 +2072,10 @@ int cPS2GraphicsMan::func_0037BC40(int width, int height, int psm1, int psm2, in
 }
 #endif
 
-INCLUDE_ASM("render/ps2graphicsman", func_0037BD38__15cPS2GraphicsManii);
+INCLUDE_ASM("render/ps2graphicsman", IsZFormatCompatible__15cPS2GraphicsManii);
 #ifdef SKIP_ASM
 // GS formats: 32-, 24-bit and 16S colour go with a 32-, 24-bit or 16S z buffer, 16-bit colour with a 16-bit one.
-bool cPS2GraphicsMan::func_0037BD38(int frameFormat, int zFormat)
+bool cPS2GraphicsMan::IsZFormatCompatible(int frameFormat, int zFormat)
 {
     switch (frameFormat) {
     case 0x00:
@@ -2099,14 +2099,14 @@ bool cPS2GraphicsMan::func_0037BD38(int frameFormat, int zFormat)
 }
 #endif
 
-INCLUDE_ASM("render/ps2graphicsman", func_0037BD98__15cPS2GraphicsManUiUiUiUiUiUiUisssb);
+INCLUDE_ASM("render/ps2graphicsman", ApplyDisplayMode__15cPS2GraphicsManUiUiUiUiUiUiUisssb);
 #ifdef SKIP_ASM
 // Ported from DevvyDont's applyDisplayMode.
-bool cPS2GraphicsMan::func_0037BD98(unsigned int displayWidth, unsigned int displayHeight, unsigned int frameWidth,
+bool cPS2GraphicsMan::ApplyDisplayMode(unsigned int displayWidth, unsigned int displayHeight, unsigned int frameWidth,
                                     unsigned int frameHeight, unsigned int displayFormat, unsigned int frameFormat,
                                     unsigned int zFormat, short resetMode, short interlace, short fieldMode, bool dtv)
 {
-    if (!func_0037BD38(frameFormat, zFormat)) {
+    if (!IsZFormatCompatible(frameFormat, zFormat)) {
         return false;
     }
     Unknown5A58 = displayHeight;
@@ -2203,15 +2203,15 @@ bool cPS2GraphicsMan::func_0037BD98(unsigned int displayWidth, unsigned int disp
     *reinterpret_cast<volatile unsigned long*>(0x12001000);
     sceGsResetGraph(resetMode, Unknown5A44, dtv ? 0x50 : Unknown5A48, Unknown5A46);
     func_003E6690(dtv ? 3 : 1);
-    func_00382AF0(false, true);
+    FlipDisplayBuffers(false, true);
     return true;
 }
 #endif
 
-INCLUDE_ASM("render/ps2graphicsman", func_0037C198__15cPS2GraphicsManPCi);
+INCLUDE_ASM("render/ps2graphicsman", SetDitherMatrix__15cPS2GraphicsManPCi);
 #ifdef SKIP_ASM
 // Sets each dither matrix entry from fields, then clears each entry's reserved bit.
-void cPS2GraphicsMan::func_0037C198(const int* fields)
+void cPS2GraphicsMan::SetDitherMatrix(const int* fields)
 {
     Unknown59E0.DM00 = fields[0];
     Unknown59E0.DM01 = fields[1];
@@ -2248,10 +2248,10 @@ void cPS2GraphicsMan::func_0037C198(const int* fields)
 }
 #endif
 
-INCLUDE_ASM("render/ps2graphicsman", func_0037C570__15cPS2GraphicsManRC4tRGB);
+INCLUDE_ASM("render/ps2graphicsman", SetRGBScale__15cPS2GraphicsManRC4tRGB);
 #ifdef SKIP_ASM
 // Each channel clamped to 0..1, 128 being 1.0.
-void cPS2GraphicsMan::func_0037C570(const tRGB& colour)
+void cPS2GraphicsMan::SetRGBScale(const tRGB& colour)
 {
     Unknown59EC[0] = (unsigned int)(bracket(0.0f, colour.R, 1.0f) * 128.0f);
     Unknown59EC[1] = (unsigned int)(bracket(0.0f, colour.G, 1.0f) * 128.0f);
@@ -2259,9 +2259,9 @@ void cPS2GraphicsMan::func_0037C570(const tRGB& colour)
 }
 #endif
 
-INCLUDE_ASM("render/ps2graphicsman", func_0037C638__15cPS2GraphicsMan);
+INCLUDE_ASM("render/ps2graphicsman", GetRGBScale__15cPS2GraphicsMan);
 #ifdef SKIP_ASM
-tRGB cPS2GraphicsMan::func_0037C638()
+tRGB cPS2GraphicsMan::GetRGBScale()
 {
     float colour[3];
     colour[0] = Unknown59EC[0] * (1.0f / 128.0f);
@@ -2379,7 +2379,7 @@ int cPS2GraphicsMan::AddTexture(const SHAPE* shape, const char* name, eGMTexLock
         float distance = *reinterpret_cast<const short*>(shape->Unknown08) * (1.0f / 16384.0f);
         int k = static_cast<int>(-(log(240.0f / distance) * 1.4426950408889634) * 16.0);
         k = bracket(-0x7FF, k, -0x87);
-        func_0037D090(id, 5, 1, 0, k);
+        SetTextureFilter(id, 5, 1, 0, k);
     }
     return id;
 }
@@ -2415,9 +2415,9 @@ bool cPS2GraphicsMan::IsValidTexture(int textureId)
 }
 #endif
 
-INCLUDE_ASM("render/ps2graphicsman", func_0037CBC8__15cPS2GraphicsManii);
+INCLUDE_ASM("render/ps2graphicsman", SetTextureFunction__15cPS2GraphicsManii);
 #ifdef SKIP_ASM
-void cPS2GraphicsMan::func_0037CBC8(int textureId, int value)
+void cPS2GraphicsMan::SetTextureFunction(int textureId, int value)
 {
     mpTexMan->SetTextureFunction(textureId, value);
 }
@@ -2531,9 +2531,9 @@ void cPS2GraphicsMan::TakeScreenGrab(const tScreenGrabHandle& handle)
 }
 #endif
 
-INCLUDE_ASM("render/ps2graphicsman", func_0037D090__15cPS2GraphicsManiiiii);
+INCLUDE_ASM("render/ps2graphicsman", SetTextureFilter__15cPS2GraphicsManiiiii);
 #ifdef SKIP_ASM
-void cPS2GraphicsMan::func_0037D090(int textureId, int mmin, int mmag, int l, int k)
+void cPS2GraphicsMan::SetTextureFilter(int textureId, int mmin, int mmag, int l, int k)
 {
     mpTexMan->SetTextureFilter(textureId, mmin, mmag, l, k);
 }
@@ -2625,7 +2625,7 @@ bool cPS2GraphicsMan::LockFrameToTexture(int textureId, bool flag)
 {
     unsigned long* start = VifPtr;
     unsigned long* packet = reinterpret_cast<unsigned long*>(reinterpret_cast<unsigned int>(start) | 0x30000000);
-    mpTexMan->func_00367DB8(textureId, packet);
+    mpTexMan->AddFrameTargetPacket(textureId, packet);
     unsigned long* end = reinterpret_cast<unsigned long*>(reinterpret_cast<unsigned int>(packet) & 0x0FFFFFFF);
     VifPtr = end;
     // AddDMAToWorld written out, with the cursor stepped past the packet's end afterwards (as RestoreFrameLock does).
@@ -2682,11 +2682,11 @@ bool cPS2GraphicsMan::RestoreFrameLock()
 }
 #endif
 
-INCLUDE_ASM("render/ps2graphicsman", func_0037D668__15cPS2GraphicsManRPUlii);
+INCLUDE_ASM("render/ps2graphicsman", WriteFramePacket__15cPS2GraphicsManRPUlii);
 #ifdef SKIP_ASM
 // Nothing calls it. Writes a GIF A+D packet that sets FRAME_1 (which 0) or FRAME_2 (which 1) from the frame
 // buffer's base, width and PSM, with fbMask as FBMSK.
-void cPS2GraphicsMan::func_0037D668(unsigned long*& packet, int fbMask, int which)
+void cPS2GraphicsMan::WriteFramePacket(unsigned long*& packet, int fbMask, int which)
 {
     unsigned long* p = packet;
     switch (which) {
@@ -2744,7 +2744,7 @@ void cPS2GraphicsMan::ShadowClearLockTexture(int textureId, const tARGB& colour)
 {
     unsigned long* start = VifPtr;
     unsigned long* packet = reinterpret_cast<unsigned long*>(reinterpret_cast<unsigned int>(start) | 0x30000000);
-    mpTexMan->func_00367F18(textureId, colour, packet);
+    mpTexMan->AddClearPacket(textureId, colour, packet);
     unsigned long* end = reinterpret_cast<unsigned long*>(reinterpret_cast<unsigned int>(packet) & 0x0FFFFFFF);
     VifPtr = end;
     // AddDMAToWorld written out (flag true), as in LockFrameToTexture.
@@ -2795,7 +2795,7 @@ void cPS2GraphicsMan::ComputeNetMatrix()
     Unknown5780 = *CurrentView;
     Unknown5800 = Unknown5780 * Unknown57C0;
     Unknown58A0 = Unknown5780 * Unknown5860;
-    mpDeferMan->func_003645B8(&Unknown5780);
+    mpDeferMan->SelectViewState(&Unknown5780);
 }
 #endif
 
@@ -2850,7 +2850,7 @@ t4Vector cPS2GraphicsMan::GetScreenCoord(const t4Vector& pos)
     if (Unknown6B90 == 0) {
         ComputeNetMatrix();
     }
-    t4Vector p = func_0037DEE0(pos);
+    t4Vector p = ProjectToScreen(pos);
     // The references stand in for the PSP build's t4vect::x()/y()/z() accessors (float&), which retail
     // reads and writes through.
     float& rx = p.x;
@@ -2893,10 +2893,10 @@ int cPS2GraphicsMan::ClipBoundBox(const t4Vector& min, const t4Vector& max, cons
 }
 #endif
 
-INCLUDE_ASM("render/ps2graphicsman", func_0037DEE0__15cPS2GraphicsManRC8t4Vector);
+INCLUDE_ASM("render/ps2graphicsman", ProjectToScreen__15cPS2GraphicsManRC8t4Vector);
 #ifdef SKIP_ASM
 // Projects v by Unknown58A0, divides by w, then scales and offsets it to the screen.
-t4Vector cPS2GraphicsMan::func_0037DEE0(const t4Vector& v)
+t4Vector cPS2GraphicsMan::ProjectToScreen(const t4Vector& v)
 {
     t4Vector result;
     asm volatile("lqc2 $vf10, %1\n"
@@ -2922,10 +2922,10 @@ t4Vector cPS2GraphicsMan::func_0037DEE0(const t4Vector& v)
 }
 #endif
 
-INCLUDE_ASM("render/ps2graphicsman", func_0037DF40__15cPS2GraphicsManRC8t4Vector);
+INCLUDE_ASM("render/ps2graphicsman", ProjectToClip__15cPS2GraphicsManRC8t4Vector);
 #ifdef SKIP_ASM
 // v transformed by Unknown58A0, before the divide.
-t4Vector cPS2GraphicsMan::func_0037DF40(const t4Vector& v)
+t4Vector cPS2GraphicsMan::ProjectToClip(const t4Vector& v)
 {
     t4Vector result;
     asm volatile("lqc2 $vf10, %1\n"
@@ -3848,7 +3848,7 @@ void cPS2GraphicsMan::RenderLineStrip(int numVertices, const tUnknownMenuVertex*
                 points[1] = cur;
                 vertices[1] = *vertex;
                 codes[1] = code;
-                func_00383A10(vertices, points, codes);
+                ClipLineSegment(vertices, points, codes);
                 builder.BeginStrip(*reinterpret_cast<const tUnknownLineVertex*>(&vertices[0]), points[0]);
                 builder.AddVertex(*reinterpret_cast<const tUnknownLineVertex*>(vertex), cur);
             } else {
@@ -3864,7 +3864,7 @@ void cPS2GraphicsMan::RenderLineStrip(int numVertices, const tUnknownMenuVertex*
             points[1] = cur;
             vertices[1] = *vertex;
             codes[1] = code;
-            func_00383A10(vertices, points, codes);
+            ClipLineSegment(vertices, points, codes);
             builder.AddVertex(*reinterpret_cast<const tUnknownLineVertex*>(&vertices[1]), points[1]);
         } else if ((prevCode & code) == 0) {
             tUnknownMenuVertex vertices[2];
@@ -3876,7 +3876,7 @@ void cPS2GraphicsMan::RenderLineStrip(int numVertices, const tUnknownMenuVertex*
             points[1] = cur;
             vertices[1] = *vertex;
             codes[1] = code;
-            if (func_00383A10(vertices, points, codes)) {
+            if (ClipLineSegment(vertices, points, codes)) {
                 builder.BeginStrip(*reinterpret_cast<const tUnknownLineVertex*>(&vertices[0]), points[0]);
                 builder.AddVertex(*reinterpret_cast<const tUnknownLineVertex*>(&vertices[1]), points[1]);
             }
@@ -3983,24 +3983,24 @@ void cPS2GraphicsMan::DrawSphere(const t4Vector& center, float radius, const tAR
 }
 #endif
 
-INCLUDE_ASM("render/ps2graphicsman", func_003825C0__FiPvT1);
+INCLUDE_ASM("render/ps2graphicsman", GSInterruptHandler__FiPvT1);
 #ifdef SKIP_ASM
-int func_003825C0(int cause, void* arg, void* addr)
+int GSInterruptHandler(int cause, void* arg, void* addr)
 {
     if (cause != 2) {
         asm volatile("break 0");
     }
-    static_cast<cPS2GraphicsMan*>(arg)->func_003825F8();
+    static_cast<cPS2GraphicsMan*>(arg)->OnGSInterrupt();
     asm volatile("sync\n"
                  "ei");
     return 1;
 }
 #endif
 
-INCLUDE_ASM("render/ps2graphicsman", func_003825F8__15cPS2GraphicsMan);
+INCLUDE_ASM("render/ps2graphicsman", OnGSInterrupt__15cPS2GraphicsMan);
 #ifdef SKIP_ASM
 // Counts GS interrupts; in state 4, once Unknown5AB8 have passed, moves to state 5 and signals the semaphore.
-void cPS2GraphicsMan::func_003825F8()
+void cPS2GraphicsMan::OnGSInterrupt()
 {
     Unknown5ABC++;
     if (Unknown5A8C == 4 && Unknown5ABC >= Unknown5AB8) {
@@ -4011,24 +4011,24 @@ void cPS2GraphicsMan::func_003825F8()
 }
 #endif
 
-INCLUDE_ASM("render/ps2graphicsman", func_00382650__FiPvT1);
+INCLUDE_ASM("render/ps2graphicsman", DMAInterruptHandler__FiPvT1);
 #ifdef SKIP_ASM
-int func_00382650(int channel, void* arg, void* addr)
+int DMAInterruptHandler(int channel, void* arg, void* addr)
 {
     if (channel != 1) {
         asm volatile("break 0");
     }
-    static_cast<cPS2GraphicsMan*>(arg)->func_00382688();
+    static_cast<cPS2GraphicsMan*>(arg)->OnDMAInterrupt();
     asm volatile("sync\n"
                  "ei");
     return 1;
 }
 #endif
 
-INCLUDE_ASM("render/ps2graphicsman", func_00382688__15cPS2GraphicsMan);
+INCLUDE_ASM("render/ps2graphicsman", OnDMAInterrupt__15cPS2GraphicsMan);
 #ifdef SKIP_ASM
 // State 1 moves to 2 and signals the semaphore; state 3 moves to 4.
-void cPS2GraphicsMan::func_00382688()
+void cPS2GraphicsMan::OnDMAInterrupt()
 {
     if (Unknown5A8C == 1) {
         Unknown5A8C = 2;
@@ -4039,9 +4039,9 @@ void cPS2GraphicsMan::func_00382688()
 }
 #endif
 
-INCLUDE_ASM("render/ps2graphicsman", func_003826E0__15cPS2GraphicsMan);
+INCLUDE_ASM("render/ps2graphicsman", IsFrameReady__15cPS2GraphicsMan);
 #ifdef SKIP_ASM
-bool cPS2GraphicsMan::func_003826E0()
+bool cPS2GraphicsMan::IsFrameReady()
 {
     // volatile is a matching device (retail reads the entry again for each test); interrupt handlers change it.
     volatile int* state = Unknown5A90;
@@ -4056,30 +4056,30 @@ bool cPS2GraphicsMan::func_003826E0()
 }
 #endif
 
-INCLUDE_ASM("render/ps2graphicsman", func_00382730__15cPS2GraphicsMan);
+INCLUDE_ASM("render/ps2graphicsman", IsFlipIdle__15cPS2GraphicsMan);
 #ifdef SKIP_ASM
-bool cPS2GraphicsMan::func_00382730()
+bool cPS2GraphicsMan::IsFlipIdle()
 {
     return Unknown5A8C == 0;
 }
 #endif
 
-INCLUDE_ASM("render/ps2graphicsman", func_00382740__15cPS2GraphicsManPv);
+INCLUDE_ASM("render/ps2graphicsman", RenderThreadEntry__15cPS2GraphicsManPv);
 #ifdef SKIP_ASM
-void cPS2GraphicsMan::func_00382740(void* arg)
+void cPS2GraphicsMan::RenderThreadEntry(void* arg)
 {
-    static_cast<cPS2GraphicsMan*>(arg)->func_00382760();
+    static_cast<cPS2GraphicsMan*>(arg)->RunDmaKickThread();
 }
 #endif
 
-INCLUDE_ASM("render/ps2graphicsman", func_00382760__15cPS2GraphicsMan);
+INCLUDE_ASM("render/ps2graphicsman", RunDmaKickThread__15cPS2GraphicsMan);
 #ifdef SKIP_ASM
 // The DMA kick thread (DevvyDont: runDmaKickThread). Forever: waits on SemaId, takes Unknown5ACC, and when the flip is
 // due frees the sent buffer and flips. When idle with a queued buffer (state 2) it waits for VIF1, GIF and the GS FIFO
 // to drain, makes that buffer the one being sent, masks PATH3 through the VIF1 FIFO and starts the first GIF and VIF1
 // chains. After the first phase (state 2) it calls the lens FX callback and starts the second chains. The interrupt
 // handlers move the state on and signal SemaId.
-void cPS2GraphicsMan::func_00382760()
+void cPS2GraphicsMan::RunDmaKickThread()
 {
     for (;;) {
         WaitSema(SemaId);
@@ -4087,7 +4087,7 @@ void cPS2GraphicsMan::func_00382760()
         if (Unknown5A8C == 5) {
             Unknown5A90[Unknown5A98] = 0;
             Unknown5A8C = 0;
-            func_00382AF0(true, false);
+            FlipDisplayBuffers(true, false);
         }
         if (Unknown5A8C == 0 && Unknown5A90[Unknown5AA4] == 2) {
             while (*reinterpret_cast<volatile int*>(0x10009000) & 0x100) { // D1_CHCR busy
@@ -4137,7 +4137,7 @@ void cPS2GraphicsMan::func_00382760()
 }
 #endif
 
-INCLUDE_ASM("render/ps2graphicsman", func_00382AF0__15cPS2GraphicsManbT1);
+INCLUDE_ASM("render/ps2graphicsman", FlipDisplayBuffers__15cPS2GraphicsManbT1);
 #ifdef SKIP_ASM
 extern unsigned long gFlipPacket[]; // the flip's GS packet buffer
 
@@ -4146,7 +4146,7 @@ extern unsigned long gFlipPacket[]; // the flip's GS packet buffer
 // enable1, SMODE2, DISPFB1, DISPLAY1, BGCOLOR), then sends the GS the frame's set-up: with the filter on, a copy of
 // the drawn frame into the display buffer through the brightness colour; then the draw context, a clear of the frame
 // buffer in 32-pixel strips, and the scissor.
-void cPS2GraphicsMan::func_00382AF0(bool enable1, bool waitVsync)
+void cPS2GraphicsMan::FlipDisplayBuffers(bool enable1, bool waitVsync)
 {
     unsigned long* p;
     int count = ++Unknown5A74;
@@ -4402,23 +4402,23 @@ void cPS2GraphicsMan::func_00382AF0(bool enable1, bool waitVsync)
 }
 #endif
 
-INCLUDE_ASM("render/ps2graphicsman", func_00383770__15cPS2GraphicsManiiiii);
+INCLUDE_ASM("render/ps2graphicsman", UploadImage__15cPS2GraphicsManiiiii);
 #ifdef SKIP_ASM
-bool cPS2GraphicsMan::func_00383770(int unknown1, int unknown2, int unknown3, int unknown4, int unknown5)
+bool cPS2GraphicsMan::UploadImage(int unknown1, int unknown2, int unknown3, int unknown4, int unknown5)
 {
     FlushCache(0);
-    func_00383808(unknown5, Unknown5A84 << 5, unknown3, unknown4, Unknown5A30, Unknown5A3C, unknown1, unknown2);
+    UploadImageRows(unknown5, Unknown5A84 << 5, unknown3, unknown4, Unknown5A30, Unknown5A3C, unknown1, unknown2);
     return true;
 }
 #endif
 
-INCLUDE_ASM("render/ps2graphicsman", func_00383808__15cPS2GraphicsManiiiiiiii);
+INCLUDE_ASM("render/ps2graphicsman", UploadImageRows__15cPS2GraphicsManiiiiiiii);
 #ifdef SKIP_ASM
 // Uploads rows of an image from main memory to the GS through the scratchpad (gs_uploadImage in the DevvyDont
 // decomp): the bytes per row come from the pixel format, then each chunk of at most 0x7FFF0 bytes gets a 0x90-byte
 // packet (DMA cnt tag, an A+D GIF tag with BITBLTBUF, TRXPOS, TRXREG, TEXFLUSH and TRXDIR, an IMAGE GIF tag and a DMA ref,
-// refe on the last chunk) and the chain is kicked with sendGifChain. dbp is Unknown5A84 << 5 from func_00383770.
-void cPS2GraphicsMan::func_00383808(int src, int dbp, int w, int height, int dbw, int psm, int dsax, int dsay)
+// refe on the last chunk) and the chain is kicked with sendGifChain. dbp is Unknown5A84 << 5 from UploadImage.
+void cPS2GraphicsMan::UploadImageRows(int src, int dbp, int w, int height, int dbw, int psm, int dsax, int dsay)
 {
     int bpr = 0;
     unsigned long* packet = reinterpret_cast<unsigned long*>(0x70000000);
@@ -4487,12 +4487,12 @@ void cPS2GraphicsMan::func_00383808(int src, int dbp, int w, int height, int dbw
 }
 #endif
 
-INCLUDE_ASM("render/ps2graphicsman", func_00383A10__15cPS2GraphicsManP18tUnknownMenuVertexP8t4VectorPi);
+INCLUDE_ASM("render/ps2graphicsman", ClipLineSegment__15cPS2GraphicsManP18tUnknownMenuVertexP8t4VectorPi);
 #ifdef SKIP_ASM
 // Clips the segment from vertices[0] to vertices[1] against the near and far planes (w), then y and x, moving each
 // outside end onto the plane and interpolating its texture coordinates and colour; codes are the two ends'
 // outcodes. False when both ends end up outside the same plane (DevvyDont: clipLineSegment).
-bool cPS2GraphicsMan::func_00383A10(struct tUnknownMenuVertex* vertices, t4Vector* points, int* codes)
+bool cPS2GraphicsMan::ClipLineSegment(struct tUnknownMenuVertex* vertices, t4Vector* points, int* codes)
 {
     int outside = codes[0] | codes[1];
     if (outside & 0x20) {
@@ -5303,7 +5303,7 @@ INCLUDE_ASM("render/ps2graphicsman", UpdateFullScreenEffects__15cPS2GraphicsMani
 void cPS2GraphicsMan::UpdateFullScreenEffects(int index)
 {
     func_0036ABA0(index);
-    func_00390458(index);
+    SaveScreenTint(index);
     func_0036C740(index);
 }
 #endif
@@ -5495,7 +5495,7 @@ void cPS2GraphicsMan::func_00386D10(const BoardTrailInfoT* strips, int numStrips
 {
     for (; numStrips > 0; numStrips--, strips++) {
         if (strips->stripLength >= 2) {
-            func_00387EC0(strips->verts, strips->startIndex, strips->stripLength, unknown1, unknown2, unknown3, unknown4,
+            SendTrailRibbon(strips->verts, strips->startIndex, strips->stripLength, unknown1, unknown2, unknown3, unknown4,
                           unknown5);
         }
     }
@@ -5510,7 +5510,7 @@ void cPS2GraphicsMan::func_00386DD0(const BoardTrailInfoT* strips, int numStrips
 {
     for (; numStrips > 0; numStrips--, strips++) {
         if (strips->stripLength >= 2) {
-            func_00387EC0(strips->verts, strips->startIndex, strips->stripLength, unknown1, unknown2, unknown3,
+            SendTrailRibbon(strips->verts, strips->startIndex, strips->stripLength, unknown1, unknown2, unknown3,
                           strips->alphaMultiplier, strips->alphaDelta);
         }
     }
@@ -5763,7 +5763,7 @@ void cPS2GraphicsMan::RenderMultipleBoardTrails(BoardTrailInfoT* trails, int cou
 }
 #endif
 
-INCLUDE_ASM("render/ps2graphicsman", func_00387EC0__15cPS2GraphicsManPP9tBxVertexiiiibff);
+INCLUDE_ASM("render/ps2graphicsman", SendTrailRibbon__15cPS2GraphicsManPP9tBxVertexiiiibff);
 #ifdef SKIP_ASM
 extern int gTrailUseAltProgram;  // set: the next trail uses the micro program at 0x3A00 (else 0x3A08); cleared on use
 extern char D_3A00[];   // VU1 micro addresses 0x3A00 and 0x3A08 (absolute, no relocation)
@@ -5783,7 +5783,7 @@ static inline unsigned int DrawTrail_unpack(int addr, int num, int flg, unsigned
 // Sends one board trail to VU1 (DevvyDont: sendTrailRibbon): the trail is a ring of 54 vertices per side in
 // verts[unknown1] and verts[unknown2]; each batch of up to 36 is unpacked from the ring (wrapping), the last batch
 // re-sending its closing pair, with the alpha stepped by alphaDelta per vertex.
-void cPS2GraphicsMan::func_00387EC0(tBxVertex** verts, int startIndex, int stripLength, int unknown1, int unknown2,
+void cPS2GraphicsMan::SendTrailRibbon(tBxVertex** verts, int startIndex, int stripLength, int unknown1, int unknown2,
                                     bool unknown3, float alphaMultiplier, float alphaDelta)
 {
     unsigned int program = reinterpret_cast<unsigned int>(gTrailUseAltProgram ? D_3A00 : D_3A08) >> 3;
@@ -5940,7 +5940,7 @@ void cPS2GraphicsMan::RenderBoardWake(tBoardWakeVertex** verts, int numSegs, int
     unsigned long* start = VifPtr;
     MEM_fill(gpScratchpadWork, 0, 0x30);
     for (int i = 0; i < numSegs - 1; i++) {
-        func_003885E0(verts, currentLine, maxLines, numLines, i, i + 1, taperStart, taperStep);
+        SendWakeRibbon(verts, currentLine, maxLines, numLines, i, i + 1, taperStart, taperStep);
     }
     AddDMAToWorld(start, VifPtr, false);
     CurrentDrawState()->Unknown0[0] &= ~0x3C0;
@@ -5949,14 +5949,14 @@ void cPS2GraphicsMan::RenderBoardWake(tBoardWakeVertex** verts, int numSegs, int
 }
 #endif
 
-INCLUDE_ASM("render/ps2graphicsman", func_003885E0__15cPS2GraphicsManPP16tBoardWakeVertexiiiiiff);
+INCLUDE_ASM("render/ps2graphicsman", SendWakeRibbon__15cPS2GraphicsManPP16tBoardWakeVertexiiiiiff);
 #ifdef SKIP_ASM
 extern int gWakeUseAltProgram; // set: the next wake uses the micro program at 0x3A00 (else 0x3A08); cleared on use
 
 // Sends one wake segment to VU1 (DevvyDont: sendWakeRibbon): lines seg and nextSeg of the ring of maxLines,
 // numLines from currentLine, in batches of up to 36 (wrapping); the first batch starts with the line before
 // currentLine. The alpha starts at taperStart and steps by taperStep per line.
-void cPS2GraphicsMan::func_003885E0(tBoardWakeVertex** verts, int currentLine, int maxLines, int numLines, int seg,
+void cPS2GraphicsMan::SendWakeRibbon(tBoardWakeVertex** verts, int currentLine, int maxLines, int numLines, int seg,
                                     int nextSeg, float taperStart, float taperStep)
 {
     unsigned int program = reinterpret_cast<unsigned int>(gWakeUseAltProgram ? D_3A00 : D_3A08) >> 3;

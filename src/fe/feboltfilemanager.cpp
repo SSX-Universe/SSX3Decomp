@@ -259,20 +259,20 @@ void tUnknownBoltFileManager::purge()
 }
 #endif
 
-INCLUDE_ASM("fe/feboltfilemanager", func_0019D000__23tUnknownBoltFileManageriP20tUnknownBoltFileSlot);
+INCLUDE_ASM("fe/feboltfilemanager", unpackSlot__23tUnknownBoltFileManageriP20tUnknownBoltFileSlot);
 #ifdef SKIP_ASM
 // Unpacks the slot's data into a new buffer.
-void tUnknownBoltFileManager::func_0019D000(int group, tUnknownBoltFileSlot* slot)
+void tUnknownBoltFileManager::unpackSlot(int group, tUnknownBoltFileSlot* slot)
 {
     if (slot && slot->mData) {
         int size = unpacksizez(slot->mData);
         if (size > 0) {
-            func_0019D578(group, size);
+            makeRoom(group, size);
             char* buffer = new ("UncompressedData", 0x60000000, 0) char[size];
             while (!buffer) {
                 MUTEX_lock(&cMemMan::m_mutex);
                 MUTEX_unlock(&cMemMan::m_mutex);
-                func_0019D738(group, size);
+                freeBytes(group, size);
                 buffer = new ("UncompressedData", 0x60000000, 0) char[size];
             }
             unpack(slot->mData, buffer);
@@ -286,10 +286,10 @@ void tUnknownBoltFileManager::func_0019D000(int group, tUnknownBoltFileSlot* slo
 }
 #endif
 
-INCLUDE_ASM("fe/feboltfilemanager", func_0019D140__23tUnknownBoltFileManageri);
+INCLUDE_ASM("fe/feboltfilemanager", loadNextSlot__23tUnknownBoltFileManageri);
 #ifdef SKIP_ASM
 // Loads the least recently used waiting slot, from this group first.
-void tUnknownBoltFileManager::func_0019D140(int group)
+void tUnknownBoltFileManager::loadNextSlot(int group)
 {
     unsigned int bestUsed = 0;
     int best = -1;
@@ -341,14 +341,14 @@ void tUnknownBoltFileManager::update()
                 if (status == 1) {
                     int size;
                     ASYNCFILE_release(slot->Unknown108, 0, &size);
-                    func_0019D000(group, slot);
+                    unpackSlot(group, slot);
                     if (!slot->Unknown114)
                         slot->mState = 0;
                     else
                         slot->mState = status;
                     slot->Unknown10C = 0;
                     if (--UnknownB4004 <= 0)
-                        func_0019D140(group);
+                        loadNextSlot(group);
                 }
             } else if (UnknownB4004 <= 0 && slot->mState == 3) {
                 loadSlot(group, i);
@@ -417,10 +417,10 @@ void tUnknownBoltFileManager::freeSlot(int group, int slot)
 }
 #endif
 
-INCLUDE_ASM("fe/feboltfilemanager", func_0019D578__23tUnknownBoltFileManagerii);
+INCLUDE_ASM("fe/feboltfilemanager", makeRoom__23tUnknownBoltFileManagerii);
 #ifdef SKIP_ASM
 // Frees idle slots until size more bytes fit, from the other groups first.
-void tUnknownBoltFileManager::func_0019D578(int group, int size)
+void tUnknownBoltFileManager::makeRoom(int group, int size)
 {
     if (mTotalSize + size > 9999999) {
         for (int other = 0; other < 10; other++) {
@@ -455,10 +455,10 @@ void tUnknownBoltFileManager::func_0019D578(int group, int size)
 }
 #endif
 
-INCLUDE_ASM("fe/feboltfilemanager", func_0019D738__23tUnknownBoltFileManagerii);
+INCLUDE_ASM("fe/feboltfilemanager", freeBytes__23tUnknownBoltFileManagerii);
 #ifdef SKIP_ASM
 // Frees idle slots until size bytes have been released, from the other groups first.
-void tUnknownBoltFileManager::func_0019D738(int group, int size)
+void tUnknownBoltFileManager::freeBytes(int group, int size)
 {
     for (int other = 0; other < 10; other++) {
         if (other != group) {
@@ -500,12 +500,12 @@ void tUnknownBoltFileManager::loadSlot(int group, int slot)
 {
     tUnknownBoltFileSlot* file = &mSlots[group][slot];
     int size = BXFILE_sizez(file->mName);
-    func_0019D578(group, size);
+    makeRoom(group, size);
     file->mData = new ("Bolt FileData", 0x60000000, 0) char[size];
     while (!file->mData) {
         MUTEX_lock(&cMemMan::m_mutex);
         MUTEX_unlock(&cMemMan::m_mutex);
-        func_0019D738(group, size);
+        freeBytes(group, size);
         file->mData = new ("Bolt FileData", 0x60000000, 0) char[size];
     }
     mTotalSize += size;
@@ -582,7 +582,7 @@ void tUnknownBoltFileManager::releaseFile(int group, int slot)
                 return;
             int size;
             ASYNCFILE_release(file->Unknown108, 0, &size);
-            func_0019D000(group, file);
+            unpackSlot(group, file);
             file->Unknown10C = 0;
             file->mState = 0;
             UnknownB4004--;
@@ -595,10 +595,10 @@ void tUnknownBoltFileManager::releaseFile(int group, int slot)
 }
 #endif
 
-INCLUDE_ASM("fe/feboltfilemanager", func_0019DD10__FPCvT0);
+INCLUDE_ASM("fe/feboltfilemanager", compareModelFiles__FPCvT0);
 #ifdef SKIP_ASM
 // qsort order over (group << 16) | slot keys: waiting type 8 files not yet stamped come first, by name.
-int func_0019DD10(const void* a, const void* b)
+int compareModelFiles(const void* a, const void* b)
 {
     int key = *static_cast<const int*>(a);
     tUnknownBoltFileSlot* bank = gpBoltFileManager->mSlots[key >> 16];
@@ -618,10 +618,10 @@ int func_0019DD10(const void* a, const void* b)
 }
 #endif
 
-INCLUDE_ASM("fe/feboltfilemanager", func_0019DE18__FPCvT0);
+INCLUDE_ASM("fe/feboltfilemanager", compareTextureFiles__FPCvT0);
 #ifdef SKIP_ASM
 // qsort order over (group << 16) | slot keys: waiting type 0xB files not yet stamped come first, by name.
-int func_0019DE18(const void* a, const void* b)
+int compareTextureFiles(const void* a, const void* b)
 {
     int key = *static_cast<const int*>(a);
     tUnknownBoltFileSlot* bank = gpBoltFileManager->mSlots[key >> 16];
@@ -641,15 +641,15 @@ int func_0019DE18(const void* a, const void* b)
 }
 #endif
 
-INCLUDE_ASM("fe/feboltfilemanager", func_0019DF20__23tUnknownBoltFileManageri);
+INCLUDE_ASM("fe/feboltfilemanager", queueModelFiles__23tUnknownBoltFileManageri);
 #ifdef SKIP_ASM
 // Stamps the group's waiting type 8 files in name order, starting a load if none is running.
-void tUnknownBoltFileManager::func_0019DF20(int group)
+void tUnknownBoltFileManager::queueModelFiles(int group)
 {
     int keys[256];
     for (int i = 0; i < 256; i++)
         keys[i] = (group << 16) | i;
-    qsort(keys, 256, sizeof(int), func_0019DD10);
+    qsort(keys, 256, sizeof(int), compareModelFiles);
     for (int n = 0; n < 256; n++) {
         unsigned short index = keys[n] & 0xFFFF;
         tUnknownBoltFileSlot* slot = &mSlots[group][index];
@@ -662,15 +662,15 @@ void tUnknownBoltFileManager::func_0019DF20(int group)
 }
 #endif
 
-INCLUDE_ASM("fe/feboltfilemanager", func_0019E070__23tUnknownBoltFileManageri);
+INCLUDE_ASM("fe/feboltfilemanager", queueTextureFiles__23tUnknownBoltFileManageri);
 #ifdef SKIP_ASM
 // Stamps the group's waiting type 0xB files in name order, starting a load if none is running.
-void tUnknownBoltFileManager::func_0019E070(int group)
+void tUnknownBoltFileManager::queueTextureFiles(int group)
 {
     int keys[256];
     for (int i = 0; i < 256; i++)
         keys[i] = (group << 16) | i;
-    qsort(keys, 256, sizeof(int), func_0019DE18);
+    qsort(keys, 256, sizeof(int), compareTextureFiles);
     for (int n = 0; n < 256; n++) {
         unsigned short index = keys[n] & 0xFFFF;
         tUnknownBoltFileSlot* slot = &mSlots[group][index];
@@ -731,9 +731,9 @@ void* tUnknownBoltFileManager::getData(int group, int slot)
 }
 #endif
 
-INCLUDE_ASM("fe/feboltfilemanager", func_0019E2F0__23tUnknownBoltFileManagerii);
+INCLUDE_ASM("fe/feboltfilemanager", getSlotData__23tUnknownBoltFileManagerii);
 #ifdef SKIP_ASM
-void* tUnknownBoltFileManager::func_0019E2F0(int group, int slot)
+void* tUnknownBoltFileManager::getSlotData(int group, int slot)
 {
     if (mSlots[group][slot].mState != 1)
         return 0;

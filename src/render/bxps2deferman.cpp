@@ -4,11 +4,11 @@
 #include "render/ps2graphicsman.h"
 #include "render/bxps2ds.h"
 
-INCLUDE_ASM("render/bxps2deferman", func_00364360__16cPS2DeferManagerPPUl);
+INCLUDE_ASM("render/bxps2deferman", WriteDrawState__16cPS2DeferManagerPPUl);
 #ifdef SKIP_ASM
 // Writes the packet that sets up a draw state for the chain: a VIF/GIF header, the blend mode, the register
 // writes for the draw state's two contexts (clamp, alpha, z buffer, test) and the closing tags.
-void cPS2DeferManager::func_00364360(unsigned long** chain)
+void cPS2DeferManager::WriteDrawState(unsigned long** chain)
 {
     cPS2GraphicsMan* graphics = static_cast<cPS2GraphicsMan*>(GrMan);
     sDrawState state;
@@ -19,25 +19,25 @@ void cPS2DeferManager::func_00364360(unsigned long** chain)
     (*chain)[2] = 0;
     (*chain)[3] = 0x8000UL << 45;
     *chain += 4;
-    func_00364CD0((state.Unknown0[0] & 0x3C0) >> 6, 0, state.UnknownC & 0x3FFFFFFF, chain);
+    WriteVu1ProgramSetup((state.Unknown0[0] & 0x3C0) >> 6, 0, state.UnknownC & 0x3FFFFFFF, chain);
     packet.Unknown0 = 0;
     packet.Unknown8 = *chain;
     packet.Unknown4 = reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(*chain) + 0x30);
-    packet.func_003625C0((state.Unknown0[0] & 0xC) >> 2, 0);
-    packet.func_00362478((state.Unknown0[1] & 0x7C) >> 2, (static_cast<unsigned int>(state.Unknown0[0]) >> 12) & 0xFF, 0);
+    packet.setClamp((state.Unknown0[0] & 0xC) >> 2, 0);
+    packet.setAlpha((state.Unknown0[1] & 0x7C) >> 2, (static_cast<unsigned int>(state.Unknown0[0]) >> 12) & 0xFF, 0);
     packet.setZBuffer(graphics->Unknown5A80, graphics->Unknown5A40, (static_cast<unsigned int>(state.Unknown0[1]) >> 22) & 1, 0);
     packet.setTest((static_cast<unsigned int>(state.Unknown0[1]) >> 23) & 3, (static_cast<unsigned int>(state.Unknown0[1]) >> 20) & 3,
                          (state.Unknown0[1] & 0xFF000) >> 12, 0);
-    packet.func_003625C0((state.Unknown0[0] & 0x30) >> 4, 1);
-    packet.func_00362478((state.Unknown0[1] & 0xF80) >> 7, (static_cast<unsigned int>(state.Unknown0[0]) >> 20) & 0xFF, 1);
+    packet.setClamp((state.Unknown0[0] & 0x30) >> 4, 1);
+    packet.setAlpha((state.Unknown0[1] & 0xF80) >> 7, (static_cast<unsigned int>(state.Unknown0[0]) >> 20) & 0xFF, 1);
     packet.setZBuffer(graphics->Unknown5A80, graphics->Unknown5A40, (static_cast<unsigned int>(state.Unknown0[1]) >> 23) & 1, 1);
     packet.setTest((static_cast<unsigned int>(state.Unknown0[1]) >> 25) & 3, (static_cast<unsigned int>(state.Unknown0[1]) >> 22) & 3,
                          (state.Unknown0[1] & 0xFF000) >> 12, 1);
-    packet.func_003627A8(*chain, 1);
+    packet.closeList(*chain, 1);
 }
 #endif
 
-INCLUDE_ASM("render/bxps2deferman", func_003645B8__16cPS2DeferManagerPC8t4Matrix);
+INCLUDE_ASM("render/bxps2deferman", SelectViewState__16cPS2DeferManagerPC8t4Matrix);
 #ifdef SKIP_ASM
 static inline bool isSameMatrix(const t4Matrix& a, const t4Matrix& b)
 {
@@ -59,7 +59,7 @@ static inline bool isSameVector(const t4Vector& a, const t4Vector& b)
 // Finds the cached view state with the same projection, clip matrix and screen scale and offset as the one given
 // (the graphics manager's, read as a tUnknownDeferViewState) and makes it current, or adds a copy (unnamed). There
 // is no capacity check.
-void cPS2DeferManager::func_003645B8(const t4Matrix* matrices)
+void cPS2DeferManager::SelectViewState(const t4Matrix* matrices)
 {
     const tUnknownDeferViewState* in = reinterpret_cast<const tUnknownDeferViewState*>(matrices);
     Unknown69CC0 = -1;
@@ -124,7 +124,7 @@ void cPS2DeferManager::SetDrawState(const sDrawState& state)
 unsigned int gDeferGSPacketA[48] = {0x0, 0x0, 0x0, 0x6C0B0006, 0x80, 0x80, 0x80, 0x80, 0x8000, 0x302E4000, 0x412, 0x0, 0x8000, 0x312E4000, 0x412, 0x0, 0x8000, 0x302EC000, 0x412, 0x0, 0x8000, 0x312EC000, 0x412, 0x0, 0x2, 0x1, 0x8, 0x8, 0x10, 0x8, 0x30, 0x18, 0x3, 0x2, 0xC, 0x12, 0x24, 0x18, 0x6C, 0x48, 0x4, 0x3, 0x10, 0x20, 0x40, 0x30, 0xC0, 0x90};
 unsigned int gDeferGSPacketB[48] = {0x0, 0x0, 0x0, 0x6C02001F, 0x8000, 0x312E4000, 0x412, 0x0, 0x8000, 0x312EC000, 0x412, 0x0, 0x0, 0x0, 0x0, 0x6C0103C8, 0x8000, 0x302EC000, 0x412, 0x0, 0x0, 0x0, 0x0, 0x6C0103E4, 0x8000, 0x302EC000, 0x412, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0};
 
-INCLUDE_ASM("render/bxps2deferman", func_00364CD0__16cPS2DeferManageriiUiPPUl);
+INCLUDE_ASM("render/bxps2deferman", WriteVu1ProgramSetup__16cPS2DeferManageriiUiPPUl);
 #ifdef SKIP_ASM
 // Static DMA chains that upload and start the VU1 programs of the defer manager's draw types (no source names).
 extern char D_0042E590[]; // type 1
@@ -155,7 +155,7 @@ static inline void DeferPutQuads(unsigned long*& packet, const void* source, int
 // Writes the VU1 program set-up of a draw type (DevvyDont: writeVu1ProgramSetup). Mode 0 calls the type's
 // program chain and sends its constants, mode 1 only the per-view constants, mode 2 only the per-draw call of
 // types 6 and 7. The constants come from the current entry of ViewStates.
-void cPS2DeferManager::func_00364CD0(int type, int mode, unsigned int call, unsigned long** chain)
+void cPS2DeferManager::WriteVu1ProgramSetup(int type, int mode, unsigned int call, unsigned long** chain)
 {
     unsigned long* packet = *chain;
     tUnknownDeferViewState* view = &ViewStates[Unknown69CC0];

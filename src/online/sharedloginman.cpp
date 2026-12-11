@@ -8,10 +8,10 @@
 #include <stdio.h>
 
 tUnknownLoginCallbacks gSharedLoginCallbacks = {
-    func_00265FB8, func_00266010, func_00266038, func_00266060, func_002660A0, func_002660C8,
-    func_00266148, func_00266170, func_002661D8, func_00266240,
-    func_00266298, func_002662C0, func_002662E8,
-    func_00266320, func_00266348, func_00266358, func_00266550, 0
+    SFIOFindCallback, SFIOFreeSpaceCallback, SFIOFreeEntryCallback, SFIOMountCallback, SFIOUnMountCallback, SFIOOpenCallback,
+    SFIOCloseCallback, SFIOCreateCallback, SFIODeleteCallback, SFIODestroyCallback,
+    SFIOReadCallback, SFIOWriteCallback, SFIOSeekCallback,
+    SFIOFlushCallback, SFIOSetAttrCallback, SFIOProcessCallback, SFIOGetFileCallback, 0
 };
 
 unsigned char kSaveIconData[] = {
@@ -149,7 +149,7 @@ void sharedLoginUpdate(cSharedLoginMan* login)
         break;
     case 18:
         if (!gpLoginMemCard->IsBusy()) {
-            login->func_00265F00();
+            login->resetLogin();
         }
         break;
     case 3:
@@ -241,41 +241,41 @@ void cSharedLoginMan::startLoad()
 }
 #endif
 
-INCLUDE_ASM("online/sharedloginman", func_00265DF0__15cSharedLoginMan);
+INCLUDE_ASM("online/sharedloginman", requestLoad__15cSharedLoginMan);
 #ifdef SKIP_ASM
-void cSharedLoginMan::func_00265DF0()
+void cSharedLoginMan::requestLoad()
 {
     State = 2;
 }
 #endif
 
-INCLUDE_ASM("online/sharedloginman", func_00265E00__15cSharedLoginMan);
+INCLUDE_ASM("online/sharedloginman", requestSave__15cSharedLoginMan);
 #ifdef SKIP_ASM
-void cSharedLoginMan::func_00265E00()
+void cSharedLoginMan::requestSave()
 {
     State = 6;
 }
 #endif
 
-INCLUDE_ASM("online/sharedloginman", func_00265E10__15cSharedLoginMan);
+INCLUDE_ASM("online/sharedloginman", requestCreate__15cSharedLoginMan);
 #ifdef SKIP_ASM
-void cSharedLoginMan::func_00265E10()
+void cSharedLoginMan::requestCreate()
 {
     State = 0xA;
 }
 #endif
 
-INCLUDE_ASM("online/sharedloginman", func_00265E20__15cSharedLoginMan);
+INCLUDE_ASM("online/sharedloginman", requestDelete__15cSharedLoginMan);
 #ifdef SKIP_ASM
-void cSharedLoginMan::func_00265E20()
+void cSharedLoginMan::requestDelete()
 {
     State = 0xE;
 }
 #endif
 
-INCLUDE_ASM("online/sharedloginman", func_00265E30__15cSharedLoginMan);
+INCLUDE_ASM("online/sharedloginman", requestFormat__15cSharedLoginMan);
 #ifdef SKIP_ASM
-void cSharedLoginMan::func_00265E30()
+void cSharedLoginMan::requestFormat()
 {
     State = 0x12;
 }
@@ -317,9 +317,9 @@ int cSharedLoginMan::startDelete()
 }
 #endif
 
-INCLUDE_ASM("online/sharedloginman", func_00265F00__15cSharedLoginMan);
+INCLUDE_ASM("online/sharedloginman", resetLogin__15cSharedLoginMan);
 #ifdef SKIP_ASM
-void cSharedLoginMan::func_00265F00()
+void cSharedLoginMan::resetLogin()
 {
     Unknown4 = 0;
     D_004A33E0 = 0;
@@ -327,27 +327,27 @@ void cSharedLoginMan::func_00265F00()
 }
 #endif
 
-INCLUDE_ASM("online/sharedloginman", func_00265F18__FPCc);
+INCLUDE_ASM("online/sharedloginman", setLoginName__FPCc);
 #ifdef SKIP_ASM
-void func_00265F18(const char* string)
+void setLoginName(const char* string)
 {
     MEM_fill(gLoginWorkBuffer, 0, 0x11);
     strcpy(gLoginWorkBuffer, string);
 }
 #endif
 
-INCLUDE_ASM("online/sharedloginman", func_00265F68__FPCc);
+INCLUDE_ASM("online/sharedloginman", setLoginPassword__FPCc);
 #ifdef SKIP_ASM
-void func_00265F68(const char* string)
+void setLoginPassword(const char* string)
 {
     MEM_fill(gLoginWorkString2, 0, 0x11);
     strcpy(gLoginWorkString2, string);
 }
 #endif
 
-INCLUDE_ASM("online/sharedloginman", func_00265FB8__FPCcPCv);
+INCLUDE_ASM("online/sharedloginman", SFIOFindCallback__FPCcPCv);
 #ifdef SKIP_ASM
-void func_00265FB8(const char* dir, const void* source)
+void SFIOFindCallback(const char* dir, const void* source)
 {
     char converted[0x10];
     SFIOGetDeviceInformation(source, converted);
@@ -357,9 +357,9 @@ void func_00265FB8(const char* dir, const void* source)
 }
 #endif
 
-INCLUDE_ASM("online/sharedloginman", func_00266010__FPCv);
+INCLUDE_ASM("online/sharedloginman", SFIOFreeSpaceCallback__FPCv);
 #ifdef SKIP_ASM
-int func_00266010(const void* source)
+int SFIOFreeSpaceCallback(const void* source)
 {
     char text[16];
     int result = SFIOGetDeviceInformation(source, text);
@@ -368,9 +368,9 @@ int func_00266010(const void* source)
 }
 #endif
 
-INCLUDE_ASM("online/sharedloginman", func_00266038__FPCv);
+INCLUDE_ASM("online/sharedloginman", SFIOFreeEntryCallback__FPCv);
 #ifdef SKIP_ASM
-int func_00266038(const void* source)
+int SFIOFreeEntryCallback(const void* source)
 {
     char text[16];
     int result = SFIOGetDeviceInformation(source, text);
@@ -379,9 +379,9 @@ int func_00266038(const void* source)
 }
 #endif
 
-INCLUDE_ASM("online/sharedloginman", func_00266060__FPCv);
+INCLUDE_ASM("online/sharedloginman", SFIOMountCallback__FPCv);
 #ifdef SKIP_ASM
-void func_00266060(const void* source)
+void SFIOMountCallback(const void* source)
 {
     unsigned char converted[0x10];
     SFIOGetDeviceInformation(source, reinterpret_cast<char*>(converted));
@@ -393,9 +393,9 @@ void func_00266060(const void* source)
 }
 #endif
 
-INCLUDE_ASM("online/sharedloginman", func_002660A0__FPCv);
+INCLUDE_ASM("online/sharedloginman", SFIOUnMountCallback__FPCv);
 #ifdef SKIP_ASM
-int func_002660A0(const void* source)
+int SFIOUnMountCallback(const void* source)
 {
     char text[16];
     int result = SFIOGetDeviceInformation(source, text);
@@ -404,9 +404,9 @@ int func_002660A0(const void* source)
 }
 #endif
 
-INCLUDE_ASM("online/sharedloginman", func_002660C8__FPCcT0PCvi);
+INCLUDE_ASM("online/sharedloginman", SFIOOpenCallback__FPCcT0PCvi);
 #ifdef SKIP_ASM
-void func_002660C8(const char* first, const char* second, const void* source, int size)
+void SFIOOpenCallback(const char* first, const char* second, const void* source, int size)
 {
     char converted[0x10];
     char name[0x50];
@@ -417,18 +417,18 @@ void func_002660C8(const char* first, const char* second, const void* source, in
 }
 #endif
 
-INCLUDE_ASM("online/sharedloginman", func_00266148__Fv);
+INCLUDE_ASM("online/sharedloginman", SFIOCloseCallback__Fv);
 #ifdef SKIP_ASM
-void func_00266148()
+void SFIOCloseCallback()
 {
     gpLoginMemCard->CloseFile();
     gLoginMemCardRequest = 8;
 }
 #endif
 
-INCLUDE_ASM("online/sharedloginman", func_00266170__FPCciPCv);
+INCLUDE_ASM("online/sharedloginman", SFIOCreateCallback__FPCciPCv);
 #ifdef SKIP_ASM
-void func_00266170(const char* first, int size, const void* source)
+void SFIOCreateCallback(const char* first, int size, const void* source)
 {
     char converted[0x10];
     char name[0x50];
@@ -439,9 +439,9 @@ void func_00266170(const char* first, int size, const void* source)
 }
 #endif
 
-INCLUDE_ASM("online/sharedloginman", func_002661D8__FPCcT0PCv);
+INCLUDE_ASM("online/sharedloginman", SFIODeleteCallback__FPCcT0PCv);
 #ifdef SKIP_ASM
-void func_002661D8(const char* first, const char* second, const void* source)
+void SFIODeleteCallback(const char* first, const char* second, const void* source)
 {
     char converted[0x10];
     char name[0x50];
@@ -452,9 +452,9 @@ void func_002661D8(const char* first, const char* second, const void* source)
 }
 #endif
 
-INCLUDE_ASM("online/sharedloginman", func_00266240__FPCcPCv);
+INCLUDE_ASM("online/sharedloginman", SFIODestroyCallback__FPCcPCv);
 #ifdef SKIP_ASM
-void func_00266240(const char* first, const void* source)
+void SFIODestroyCallback(const char* first, const void* source)
 {
     char converted[0x10];
     char name[0x50];
@@ -465,27 +465,27 @@ void func_00266240(const char* first, const void* source)
 }
 #endif
 
-INCLUDE_ASM("online/sharedloginman", func_00266298__FPvPci);
+INCLUDE_ASM("online/sharedloginman", SFIOReadCallback__FPvPci);
 #ifdef SKIP_ASM
-void func_00266298(void* unused, char* data, int size)
+void SFIOReadCallback(void* unused, char* data, int size)
 {
     gpLoginMemCard->ReadFile(data, size);
     gLoginMemCardRequest = 6;
 }
 #endif
 
-INCLUDE_ASM("online/sharedloginman", func_002662C0__FPvPci);
+INCLUDE_ASM("online/sharedloginman", SFIOWriteCallback__FPvPci);
 #ifdef SKIP_ASM
-void func_002662C0(void* unused, char* data, int size)
+void SFIOWriteCallback(void* unused, char* data, int size)
 {
     gpLoginMemCard->WriteFile(data, size);
     gLoginMemCardRequest = 0xE;
 }
 #endif
 
-INCLUDE_ASM("online/sharedloginman", func_002662E8__FPvii);
+INCLUDE_ASM("online/sharedloginman", SFIOSeekCallback__FPvii);
 #ifdef SKIP_ASM
-void func_002662E8(void* unused, int slot, int mode)
+void SFIOSeekCallback(void* unused, int slot, int mode)
 {
     int value = 0;
     if (mode != 0) {
@@ -496,29 +496,29 @@ void func_002662E8(void* unused, int slot, int mode)
 }
 #endif
 
-INCLUDE_ASM("online/sharedloginman", func_00266320__Fv);
+INCLUDE_ASM("online/sharedloginman", SFIOFlushCallback__Fv);
 #ifdef SKIP_ASM
-void func_00266320()
+void SFIOFlushCallback()
 {
     gpLoginMemCard->FlushFile();
     gLoginMemCardRequest = 7;
 }
 #endif
 
-INCLUDE_ASM("online/sharedloginman", func_00266348__Fv);
+INCLUDE_ASM("online/sharedloginman", SFIOSetAttrCallback__Fv);
 #ifdef SKIP_ASM
-void func_00266348()
+void SFIOSetAttrCallback()
 {
     gLoginMemCardRequest = 0xF;
 }
 #endif
 
-INCLUDE_ASM("online/sharedloginman", func_00266358__FPiT0);
+INCLUDE_ASM("online/sharedloginman", SFIOProcessCallback__FPiT0);
 #ifdef SKIP_ASM
 // Polls the request in gLoginMemCardRequest: status 1 while the card is busy, 2 when done. Writes the
 // request's result to value (a size in bytes, a flag or the last libmc result) and returns
-// func_00266578's code when the card reported an error, else 0.
-int func_00266358(int* status, int* value)
+// SFIOTranslateError's code when the card reported an error, else 0.
+int SFIOProcessCallback(int* status, int* value)
 {
     *value = 0;
     switch (gLoginMemCardRequest) {
@@ -538,7 +538,7 @@ int func_00266358(int* status, int* value)
     }
     *status = 2;
     if (gpLoginMemCard->GetResult(gpLoginMemCard->Device)) {
-        return func_00266578(gpLoginMemCard->GetResult(gpLoginMemCard->Device));
+        return SFIOTranslateError(gpLoginMemCard->GetResult(gpLoginMemCard->Device));
     }
     switch (gLoginMemCardRequest) {
     case 1:
@@ -591,19 +591,19 @@ int func_00266358(int* status, int* value)
 }
 #endif
 
-INCLUDE_ASM("online/sharedloginman", func_00266550__FPc);
+INCLUDE_ASM("online/sharedloginman", SFIOGetFileCallback__FPc);
 #ifdef SKIP_ASM
-void func_00266550(char* dest)
+void SFIOGetFileCallback(char* dest)
 {
     strcpy(dest, D_00537190);
     gLoginMemCardRequest = 0x10;
 }
 #endif
 
-INCLUDE_ASM("online/sharedloginman", func_00266578__Fi);
+INCLUDE_ASM("online/sharedloginman", SFIOTranslateError__Fi);
 #ifdef SKIP_ASM
 // Maps a memory card error code to a result code, depending on the request in gLoginMemCardRequest. 3 when unknown.
-int func_00266578(int error)
+int SFIOTranslateError(int error)
 {
     switch (gLoginMemCardRequest) {
     case 1:

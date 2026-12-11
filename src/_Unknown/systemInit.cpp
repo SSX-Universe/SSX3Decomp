@@ -18,7 +18,7 @@ char D_004A3ED8[] = "cd:";
 #endif
 
 // The synchronous task that watches the disc tray (asm only, unnamed).
-void func_0031AD20();
+void discTraySyncTask();
 
 INCLUDE_ASM("_Unknown/systemInit", systemInit__Fv);
 #ifdef SKIP_ASM
@@ -62,7 +62,7 @@ void systemInit()
     FILESYS_init(0x30, 0x1F4, 0x20);
     ASYNCFILE_init(0x10, 0);
     SYNCTASK_del((void*)func_003E4000);
-    SYNCTASK_add((void*)func_0031AD20, 0, 0);
+    SYNCTASK_add((void*)discTraySyncTask, 0, 0);
     func_003DDE78("cd:");
 }
 #endif

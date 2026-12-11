@@ -319,7 +319,7 @@ public:
     cCrowdMan2d* getCrowdMan2d() const { return Unknown38; } // July 17 names
     cCrowdMan3d* getCrowdMan3d() const { return Unknown3C; }
     // Unnamed: updates the stream focus, and flags the stream as paused when it isn't ready.
-    bool func_00244888()
+    bool updateStreamFocus()
     {
         ViewMan->updateStreamFocus();
         if (IsStreamPaused) {

@@ -1,9 +1,9 @@
 #include "common.h"
 #include "network/gamecomm.h"
 
-INCLUDE_ASM("_Unknown/func_0031AD18", func_0031AD18__Fv);
+INCLUDE_ASM("_Unknown/func_0031AD18", clearDiscTrayOpened__Fv);
 #ifdef SKIP_ASM
-void func_0031AD18()
+void clearDiscTrayOpened()
 {
     gDiscTrayOpened = 0;
 }

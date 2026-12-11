@@ -42,7 +42,7 @@ public:
     virtual void init();
     virtual void raceFinish(int aiIndex);
     // Unnamed: called by init for a new event (see docs/unnamed_symbols.md).
-    void func_00239938();
+    void pickEventRiders();
     void fillScoreTable();
 
     // [heat][rider] (PSP name, there [3][62]). The replay block saved is 0xA0 bytes from here, past the object.
@@ -60,9 +60,9 @@ public:
 
     // Builds the computer riders' heat rosters: the player's character, two of the characters 10 to 16 and the
     // others from 0 to 9, shuffled.
-    void func_0023A4F0();
+    void buildHeatRosters();
     // Puts the current heat's roster into the game mode manager's character slots.
-    void func_0023A668();
+    void setHeatRoster();
 
     virtual void init();
 

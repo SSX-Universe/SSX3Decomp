@@ -22,10 +22,10 @@ public:
     void Tint(const t4Vector& colour); // descriptive name
     void Scale(const t4Vector& colour, float scale);
     void AddLight(const t4Vector& position, const tLightRecord* light); // adds one light (not decompiled yet)
-    void func_00389C38(const t4Vector* pos);
-    // Unnamed: rotates the spherical harmonics of channels first to last by rotation (func_00389CB8: 3, 3).
+    void SetDefaultLights(const t4Vector* pos);
+    // Unnamed: rotates the spherical harmonics of channels first to last by rotation (AddSunTerm: 3, 3).
     void Rotate(const t3Matrix& rotation, int first, int last);
-    void func_00389CB8(const t4Vector* pos, float scale); // adds a sun term towards pos
+    void AddSunTerm(const t4Vector* pos, float scale); // adds a sun term towards pos
     cIrradiance& operator*(float scale); // PSP name: scales every row in place
 
     static const t4Vector kv4White; // PSP name

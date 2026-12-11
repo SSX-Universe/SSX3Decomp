@@ -5,9 +5,9 @@
 #include "main/game.h"
 #include "replay/replay.h"
 
-INCLUDE_ASM("_Unknown/func_001E2578", func_001E2578__Fv);
+INCLUDE_ASM("_Unknown/func_001E2578", postAwardMessage38__Fv);
 #ifdef SKIP_ASM
-void func_001E2578()
+void postAwardMessage38()
 {
     if (SSXApp->getGame()->getReplay()->isPlayback()) {
         return;

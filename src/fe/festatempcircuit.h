@@ -16,7 +16,7 @@ public:
     virtual void onCreateScreen();
     virtual void onWidgetCreate(cUIThing* widget); // empty in retail
     virtual void onGainFocus(cUIState* state);
-    void func_001A34A0(cUIThing* list); // fills the list box (see docs/unnamed_symbols.md)
+    void fillListBox(cUIThing* list); // fills the list box (see docs/unnamed_symbols.md)
     virtual void onWidgetEvent(cUIThing* widget, unsigned int event);
     void updateWidget(); // empty; called after a circuit is picked (see docs/unnamed_symbols.md)
 };

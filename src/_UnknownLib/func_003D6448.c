@@ -1,6 +1,6 @@
 #include "common.h"
 
-INCLUDE_ASM("_UnknownLib/func_003D6448", func_003D6448);
+INCLUDE_ASM("_UnknownLib/func_003D6448", PATHI_customdrylevelfade);
 #ifdef SKIP_ASM
 typedef struct {
     char Unknown00[0x18];
@@ -15,7 +15,7 @@ typedef struct {
 extern int D_0044F438[];
 int func_002AF480(int id);
 
-void func_003D6448(tUnknown003D6448* object, int value1, int value2)
+void PATHI_customdrylevelfade(tUnknown003D6448* object, int value1, int value2)
 {
     int result;
     object->Unknown18 = D_0044F438[0];

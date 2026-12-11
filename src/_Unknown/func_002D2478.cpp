@@ -10,7 +10,7 @@ int put_char(char** stream, char value);
 // Writes a counted byte array to a comm stream (the writer of get_data; unnamed). Returns the bytes written.
 extern "C" int func_002D2478(char** stream, tUnknownCommDataArray*& data)
 {
-    int size = func_002D2210((unsigned char**)stream, data->Count);
+    int size = writeUInt((unsigned char**)stream, data->Count);
     for (unsigned int i = 0; i < data->Count; i++) {
         size += put_char(stream, data->Data[i]);
     }

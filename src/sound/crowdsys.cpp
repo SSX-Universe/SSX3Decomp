@@ -187,7 +187,7 @@ void tUnknownCrowdInstance::Update()
                 gpCrowdSys->OPTS_Vol(best);
                 gpCrowdSys->OPTS_VolControl(mVolControl);
                 gpCrowdSys->OPTS_ExternalVol(true);
-                gpCrowdSys->OPTS_Callback(&cCrowdSys::func_002A77A8);
+                gpCrowdSys->OPTS_Callback(&cCrowdSys::UpdateSwellCallback);
                 gpCrowdSys->OPTS_Ptr(this);
                 gpCrowdSys->OPTS_CloseOnEnd(false);
                 gpCrowdSys->OPTS_Viewport(Unknown000);
@@ -209,7 +209,7 @@ void tUnknownCrowdInstance::Update()
                     gpCrowdSys->OPTS_VolControl(mVolControl);
                     gpCrowdSys->OPTS_ExternalVol(true);
                     gpCrowdSys->OPTS_Viewport(Unknown000);
-                    gpCrowdSys->OPTS_Callback(&cCrowdSys::func_002A77A8);
+                    gpCrowdSys->OPTS_Callback(&cCrowdSys::UpdateSwellCallback);
                     gpCrowdSys->OPTS_Ptr(this);
                     gpCrowdSys->OPTS_CloseOnEnd(false);
                     entry->mHandle = reinterpret_cast<cSSXAudio*>(gpCrowdSys)->SFX_End();
@@ -222,7 +222,7 @@ void tUnknownCrowdInstance::Update()
     int pitch = 0x1000;
     int volume = 0x1000;
     if (mState != 0) {
-        int level = gpCrowdSys->func_00290FD0(Unknown000, &pitch, &volume);
+        int level = gpCrowdSys->GetCrowdTrickLevel(Unknown000, &pitch, &volume);
         if (level == 1 || level == 2) {
             Unknown18C = level;
         }
@@ -325,7 +325,7 @@ int tUnknownCrowdInstance::AddSound(cSndPlayOpts& opts, int sound)
         gpCrowdSys->OPTS_VolControl(mVolControl);
         gpCrowdSys->OPTS_ExternalVol(true);
         gpCrowdSys->OPTS_Viewport(Unknown000);
-        gpCrowdSys->OPTS_Callback(&cCrowdSys::func_002A77A8);
+        gpCrowdSys->OPTS_Callback(&cCrowdSys::UpdateSwellCallback);
         gpCrowdSys->OPTS_Ptr(this);
         gpCrowdSys->OPTS_CloseOnEnd(false);
         slot->mSound->mHandle = reinterpret_cast<cSSXAudio*>(gpCrowdSys)->SFX_End();
@@ -692,7 +692,7 @@ void cCrowdSys::CROWD_StopAll()
 {
     for (int i = 0; i < mNumInstances; i++)
         mpCrowdInstances[i].StopAll(0.0f);
-    BANKMONITOR_DestroyAll(&cCrowdSys::func_002A77A8);
+    BANKMONITOR_DestroyAll(&cCrowdSys::UpdateSwellCallback);
 }
 #endif
 

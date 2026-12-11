@@ -98,7 +98,7 @@ void cGMFreestyleHandler::init()
         memset(uiScore, 0, sizeof(uiScore));
         cleanRiderRanksPoints();
         if (cGameModeHandler::pManager->Unknown84 == 1) {
-            func_00239938();
+            pickEventRiders();
         }
         cGameModeHandler::pManager->iNextHeat = 3;
         cGameModeHandler::pManager->iRestoreHeat = 3;
@@ -136,7 +136,7 @@ void cGMFreestyleHandler::init()
         if (cGameModeHandler::pManager->Unknown84 == 1) {
             memset(uiScore, 0, sizeof(uiScore));
             cleanRiderRanksPoints();
-            func_00239938();
+            pickEventRiders();
             fillScoreTable();
         }
         cGameModeMan::uiFinalScores[0] = 0;
@@ -315,10 +315,10 @@ bool cGMFreestyleHandler::riderCheckpointHit(int aiIndex, int checkpoint)
 }
 #endif
 
-INCLUDE_ASM("main/gamemodehandler", func_00239938__19cGMFreestyleHandler);
+INCLUDE_ASM("main/gamemodehandler", pickEventRiders__19cGMFreestyleHandler);
 #ifdef SKIP_ASM
 // A new freestyle event's riders: the player, the rival and then the other characters in a random order.
-void cGMFreestyleHandler::func_00239938()
+void cGMFreestyleHandler::pickEventRiders()
 {
     cBENewPlayerInterface* players = static_cast<cBENewPlayerInterface*>(cBE::getBE()->getInterface(kInt_Newplayer));
     cBENewRaceInterface* race = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
@@ -534,8 +534,8 @@ void cGMRaceHandler::init()
         cGameModeHandler::pManager->iSimAI = 0;
         cGameModeHandler::pManager->iNumberAI = 5;
         if (cGameModeHandler::pManager->Unknown84 == 1) {
-            func_0023A4F0();
-            func_0023A668();
+            buildHeatRosters();
+            setHeatRoster();
         }
         memset(uiTime, 9, sizeof(uiTime));
         cleanRiderRanksTime();
@@ -559,7 +559,7 @@ void cGMRaceHandler::init()
             int human = players->getHumanRider(false);
             iHeatRoster[1][0] = players->getRiderCharID(human);
             addQualifiers(&iHeatRoster[1][1], human);
-            func_0023A668();
+            setHeatRoster();
         }
         cGameModeHandler::pManager->iNextLocation = -1;
         cGameModeHandler::pManager->iNextHeat = 2;
@@ -582,9 +582,9 @@ void cGMRaceHandler::init()
         cGameModeHandler::pManager->bIsLastHeat = true;
         if (bHeat3Ready == 0) {
             if (singleEvent != 0) {
-                func_0023A4F0();
+                buildHeatRosters();
                 cGameModeHandler::pManager->iHeatNum = 1;
-                func_0023A668();
+                setHeatRoster();
                 cGameModeHandler::pManager->iHeatNum = 3;
                 memset(uiTime, 9, sizeof(uiTime));
                 cleanRiderRanksTime();
@@ -593,7 +593,7 @@ void cGMRaceHandler::init()
                 iHeatRoster[2][0] = players->getRiderCharID(human);
                 iHeatRoster[2][1] = race->getRival();
                 addQualifiers(&iHeatRoster[2][2], human);
-                func_0023A668();
+                setHeatRoster();
             }
         }
         cGameModeHandler::pManager->iNextLocation = -1;
@@ -615,9 +615,9 @@ void cGMRaceHandler::init()
 }
 #endif
 
-INCLUDE_ASM("main/gamemodehandler", func_0023A4F0__14cGMRaceHandler);
+INCLUDE_ASM("main/gamemodehandler", buildHeatRosters__14cGMRaceHandler);
 #ifdef SKIP_ASM
-void cGMRaceHandler::func_0023A4F0()
+void cGMRaceHandler::buildHeatRosters()
 {
     cBENewPlayerInterface* players = static_cast<cBENewPlayerInterface*>(cBE::getBE()->getInterface(kInt_Newplayer));
     cBENewRaceInterface* race = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
@@ -655,9 +655,9 @@ void cGMRaceHandler::func_0023A4F0()
 }
 #endif
 
-INCLUDE_ASM("main/gamemodehandler", func_0023A668__14cGMRaceHandler);
+INCLUDE_ASM("main/gamemodehandler", setHeatRoster__14cGMRaceHandler);
 #ifdef SKIP_ASM
-void cGMRaceHandler::func_0023A668()
+void cGMRaceHandler::setHeatRoster()
 {
     cBENewPlayerInterface* players = static_cast<cBENewPlayerInterface*>(cBE::getBE()->getInterface(kInt_Newplayer));
     int human = players->getHumanRider(false);

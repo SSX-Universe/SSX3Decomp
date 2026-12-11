@@ -238,10 +238,10 @@ cUIState* cUIStateStack::pop(int count)
 }
 #endif
 
-INCLUDE_ASM("ui/uistatestack", func_0039F200__13cUIStateStackP8cUIState);
+INCLUDE_ASM("ui/uistatestack", suspendState__13cUIStateStackP8cUIState);
 #ifdef SKIP_ASM
 // Suspends (mode 6, marked for deletion) an enabled state that is in mode 5.
-void cUIStateStack::func_0039F200(cUIState* state)
+void cUIStateStack::suspendState(cUIState* state)
 {
     if (state->isEnabled() && state->getMode() == cUIState::kUPDATE) {
         state->setMode(cUIState::kLOSETRANSITION);

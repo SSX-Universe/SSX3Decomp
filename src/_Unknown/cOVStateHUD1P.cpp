@@ -173,8 +173,8 @@ void cOVStateHUD1P::onCreateScreen()
         scale = out;
         calcElemPos(out, pos, size, scale, D_00477000.pivotX, D_00477000.pivotY, 0);
         tRect rect(out.x, out.y, size.x, size.y);
-        mRiderInfo[0].Unknown08.func_0020EB50(screen, rect);
-        mRiderInfo[1].Unknown08.func_0020EB50(screen, rect);
+        mRiderInfo[0].Unknown08.layout(screen, rect);
+        mRiderInfo[1].Unknown08.layout(screen, rect);
     } else {
         t2Vector pos;
         t2Vector size;
@@ -190,10 +190,10 @@ void cOVStateHUD1P::onCreateScreen()
         scale = out;
         calcElemPos(out, pos, size, scale, D_00477B40.pivotX, D_00477B40.pivotY, 0);
         tRect rect0(out.x, out.y, size.x, size.y);
-        mRiderInfo[0].Unknown08.func_0020EB50(screen, rect0);
+        mRiderInfo[0].Unknown08.layout(screen, rect0);
         calcElemPos(out, pos, size, scale, D_00477B40.pivotX, D_00477B40.pivotY, 1);
         tRect rect1(out.x, out.y, size.x, size.y);
-        mRiderInfo[1].Unknown08.func_0020EB50(screen, rect1);
+        mRiderInfo[1].Unknown08.layout(screen, rect1);
     }
     cBEOptionInterface* option = static_cast<cBEOptionInterface*>(cBE::getBE()->getInterface(kInt_Option));
     Unknown428 = mpEngine->getFontInterface()->getFontByHashName(GetHashValue32(D_004A21F0));
@@ -321,8 +321,8 @@ extern const tARGB kUberGlowColourLevel1;
 extern const tARGB kUberGlowColourLevel2;
 extern const tARGB kUberGlowColourLevel3;
 extern const tARGB kUberGlowColourLevel4;
-void func_0020ED20(); // clears the unnamed rider table (func_0020ED20.cpp)
-extern int gHUDTrackerShown; // set to whether the HUD shows its 0x40 part (read back by func_0021CB98)
+void updateRadarRiders(); // clears the unnamed rider table (updateRadarRiders.cpp)
+extern int gHUDTrackerShown; // set to whether the HUD shows its 0x40 part (read back by isHUDTrackerShown)
 
 // Per frame (PSP name): picks the HUD parts the game mode, mission and options show, runs the big radio box,
 // slopestyle places, timer and message animations, then each local rider's place, uber, trick level and point
@@ -409,7 +409,7 @@ void cOVStateHUD1P::onUpdate()
             height = 20.99884033f;
             mBigRadioText[mBigRadioTextLinesNum].height = height;
             mBigRadioTextLinesNum++;
-            const char* title = audio->GetMusicSys()->func_002B40F0(-1);
+            const char* title = audio->GetMusicSys()->GetSongName(-1);
             do {
                 title = Unknown428->textSmartLimit(Unknown428->Scale.x, title, 300.0f,
                                                    mBigRadioText[mBigRadioTextLinesNum].text, 0x60);
@@ -424,7 +424,7 @@ void cOVStateHUD1P::onUpdate()
             } while (title);
             height += 2.999871016f;
             mBigRadioText[mBigRadioTextLineSongIndexMax].height += 2.999871016f;
-            strcpy(mBigRadioText[mBigRadioTextLinesNum].text, audio->GetMusicSys()->func_002B4120(-1));
+            strcpy(mBigRadioText[mBigRadioTextLinesNum].text, audio->GetMusicSys()->GetSongArtist(-1));
             mBigRadioText[mBigRadioTextLinesNum].width =
                 Unknown428->textExtent(mBigRadioText[mBigRadioTextLinesNum].text, 0, false);
             if (width < mBigRadioText[mBigRadioTextLinesNum].width) {
@@ -432,7 +432,7 @@ void cOVStateHUD1P::onUpdate()
             }
             mBigRadioText[mBigRadioTextLinesNum].height = lineHeight;
             height += mBigRadioText[mBigRadioTextLinesNum++].height;
-            strcpy(mBigRadioText[mBigRadioTextLinesNum].text, audio->GetMusicSys()->func_002B4150(-1));
+            strcpy(mBigRadioText[mBigRadioTextLinesNum].text, audio->GetMusicSys()->GetSongAlbum(-1));
             mBigRadioText[mBigRadioTextLinesNum].width =
                 Unknown428->textExtent(mBigRadioText[mBigRadioTextLinesNum].text, 0, false);
             if (width < mBigRadioText[mBigRadioTextLinesNum].width) {
@@ -801,7 +801,7 @@ void cOVStateHUD1P::onUpdate()
         mRenderFlags &= ~0x100000;
     }
     gHUDTrackerShown = (static_cast<int>(mRenderFlags) >> 6) & 1;
-    func_0020ED20();
+    updateRadarRiders();
 }
 #endif
 
@@ -849,7 +849,7 @@ int cOVStateHUD1P::handleEvent(int event, void* data)
         break;
     case 5: {
         mRenderFlags &= ~0x10000;
-        const char* title = cAudioInterface::bxAudio()->GetMusicSys()->func_002B40F0(-1);
+        const char* title = cAudioInterface::bxAudio()->GetMusicSys()->GetSongName(-1);
         unsigned int hash = 0xF0000000;
         if (title && title[0]) {
             mRenderFlags |= 0x10000;
@@ -1025,7 +1025,7 @@ void cOVStateHUD1P::onRender2D()
         renderMultiText(Unknown428, defs, kHUD_NetStatus, mNetStatusMessage, 0, 0);
     }
     if (!mHideHUDOV && (mRenderFlags & 0x10000) && mBigRadioAnimFrame > 0.0f) {
-        func_002204A0(defs, numViews == 1);
+        renderBigRadio(defs, numViews == 1);
     }
     if (mNISSkipMessageFrame >= 0.0f) {
         renderNISSkipMessage(defs, mNISSkipMessageFrame);
@@ -1970,13 +1970,13 @@ void cOVStateHUD1P::onRender2D()
         }
         if (showTracker) {
             if (numViews < 2) {
-                info->Unknown08.func_0020EDA0(rider);
+                info->Unknown08.renderProgress(rider);
             } else {
-                info->Unknown08.func_0020FB40(rider, i != 0);
+                info->Unknown08.renderTracker(rider, i != 0);
             }
         }
         if (flags & 0x80) {
-            func_0021F9B0(collectT, defs, rider, i);
+            renderSectionStatus(collectT, defs, rider, i);
         }
         if (flags & 0x403C00) {
             if (flags & 0x400000) {

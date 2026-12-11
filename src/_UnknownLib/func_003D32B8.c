@@ -1,6 +1,6 @@
 #include "common.h"
 
-INCLUDE_ASM("_UnknownLib/func_003D32B8", func_003D32B8);
+INCLUDE_ASM("_UnknownLib/func_003D32B8", PATHI_beatinfo);
 #ifdef SKIP_ASM
 // A node's length entry.
 typedef struct {
@@ -58,7 +58,7 @@ int func_002AEC58(int sound, unsigned int* end, unsigned int* start); // the sou
 
 // Works out which segment of its node a path voice is in and optionally fills the timing (PATHI_getVoiceSegment in the
 // DevvyDont decomp; name kept func_).
-int func_003D32B8(tUnknownPathVoice* pathVoice, tUnknownPathTiming* timing)
+int PATHI_beatinfo(tUnknownPathVoice* pathVoice, tUnknownPathTiming* timing)
 {
     tUnknownPathNode* nodeRec;
     tUnknownPathLength lenEntry;

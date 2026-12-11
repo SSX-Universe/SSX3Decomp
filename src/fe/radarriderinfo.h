@@ -22,7 +22,7 @@ struct tRadarRiderInfo {
 
 class cTextureElement;
 
-// A tracker icon (unnamed; the table D_004C8C58[11] is built by func_002127E8): func_0020EB50 looks the elements
+// A tracker icon (unnamed; the table D_004C8C58[11] is built by func_002127E8): layout looks the elements
 // up from the hash names.
 struct tUnknownRadarIcon {
     /* 0x0 */ unsigned int Unknown00; // hash name

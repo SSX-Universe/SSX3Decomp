@@ -9,10 +9,10 @@
 #include "main/game.h"
 #include "replay/replay.h"
 
-INCLUDE_ASM("_Unknown/func_001E20D0", func_001E20D0__Fii);
+INCLUDE_ASM("_Unknown/func_001E20D0", postPeakMessage__Fii);
 #ifdef SKIP_ASM
 // Posts a peak's message: the category's second record (setting its flag) when second is set, else the first.
-void func_001E20D0(int peak, int second)
+void postPeakMessage(int peak, int second)
 {
     if (SSXApp->getGame()->getReplay()->isPlayback()) {
         return;

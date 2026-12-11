@@ -1117,7 +1117,7 @@ struct tAnimProbVariant {
 class cAIAnimEventMap {
 public:
     static tAIAnimPlayAttr* getAnimPlayAttr(tAIAnimID anim);
-    static const char* func_00311860(tAIAnimID anim); // the animation's name; "--error--" in retail
+    static const char* getAnimName(tAIAnimID anim); // the animation's name; "--error--" in retail
     static tAIAnimCategoryID getCategory(tAIAnimID anim) { return getAnimPlayAttr(anim)->AnimCategory; }
     static tAIAnimSequencerID getSequencerID(tAIAnimID anim) { return getAnimPlayAttr(anim)->SequencerID; }
     static float getBlendInTime(tAIAnimID anim) { return getAnimPlayAttr(anim)->BlendInTime; }

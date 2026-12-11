@@ -1,11 +1,11 @@
 #include "common.h"
 
-// Unnamed (see docs/unnamed_symbols.md): only this getter and the setter before it (func_0021CB90) use it.
+// Unnamed (see docs/unnamed_symbols.md): only this getter and the setter before it (setHUDTrackerShown) use it.
 extern int gHUDTrackerShown;
 
-INCLUDE_ASM("_Unknown/func_0021CB98", func_0021CB98__Fv);
+INCLUDE_ASM("_Unknown/func_0021CB98", isHUDTrackerShown__Fv);
 #ifdef SKIP_ASM
-int func_0021CB98()
+int isHUDTrackerShown()
 {
     return gHUDTrackerShown;
 }

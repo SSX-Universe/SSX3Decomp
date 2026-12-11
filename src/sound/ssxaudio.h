@@ -94,14 +94,14 @@ void MUSIC_Resume(void* music); // descriptive name
 void MUSIC_PlayPreview(void* music, int song); // descriptive name
 void SPEECH_Purge(void* speech, int index); // descriptive name
 // A rider's speech identity bit (sound/ssxSpeech).
-int func_0029F330(cRider* rider);
-// Passed to cSSXAudio::func_002A4660 after each race (unnamed).
+int GetRiderSpeakerBit(cRider* rider);
+// Passed to cSSXAudio::SetResultsSpeech after each race (unnamed).
 void SSXAUDIO_DeInit();
 // Brings the sound system up in a speaker mode (eSOUNDDEF_MODE).
 void SSXAUDIO_Init(int mode);
 // Called before every sound is destroyed (unnamed).
 // A bit for a rider identity, or 0 (sound/ssxSpeech); see docs/unnamed_symbols.md.
-int func_0029F2B0(int identity, int flag);
+int GetSpeakerBit(int identity, int flag);
 
 // The in-game reward icons (PSP names).
 enum eIconType {
@@ -164,8 +164,8 @@ public:
     // the given position, radius and two-player pan; returns the stream handle (negative when it fails).
     int PlayPositional(int stream, const char* name, int offset, t4Vector* position, int priority, void* ptr, float radius, int pan, int side);
     virtual void unknownSlot4();
-    // cMusicSys's four slots, all overridden (_vt$9cSSXAudio$9cMusicSys, 0x483688: the bodies are func_0028C430,
-    // func_0028F478, func_0028F328 and func_0028F3C8). With -fno-rtti these give cSSXAudio its own cMusicSys vtable.
+    // cMusicSys's four slots, all overridden (_vt$9cSSXAudio$9cMusicSys, 0x483688: the bodies are MusicBeatCallback,
+    // MUSIC_Play, MUSIC_Event and func_0028F3C8). With -fno-rtti these give cSSXAudio its own cMusicSys vtable.
     virtual int unknownSlot1(cController& controller);
     virtual void unknownSlot2(const char* name, int unknown1, float* volume, int unknown2);
     virtual void unknownSlot3(int value);
@@ -184,13 +184,13 @@ public:
     void UpdateAudioWorldPainter(cRider* rider); // PSP name
     void BoostBar(cRider* rider, float bar, float amount);
     // A rider reaction sound (sound/ssxSpeech; see docs/unnamed_symbols.md). cRider::checkForReaction calls it.
-    void func_0028FC38(); // unnamed
-    void func_0028FC58(); // unnamed
-    void func_0029FCC8(cRider* rider);             // long-air speech (unnamed)
-    void func_0029FF80(cRider* rider, int unknown);
+    void StopMusic(); // unnamed
+    void RestartFrontEndMusic(); // unnamed
+    void BigAirSpeech(cRider* rider);             // long-air speech (unnamed)
+    void PlayReactionSpeech(cRider* rider, int unknown);
     int GetGruntVol(cRider* rider); // PSP name (by order); the volume of a rider's grunts
     // A rider finish sound (sound/ssxSpeech; see docs/unnamed_symbols.md). cRider::updateFinishTest calls it with 2.
-    void func_002A3C00(cRider* rider, int unknown);
+    void PlayFinishSpeech(cRider* rider, int unknown);
     void BigChallengeBegin(unsigned int missionId); // PSP name
     void BigChallengeFailed(bool cancelled);        // PSP name
     // Empty on the PS2.
@@ -250,21 +250,21 @@ public:
     void WipeoutSlideEnd(cRider* rider);
     void WipeoutTumbleEnd(cRider* rider);
     // Unnamed; see docs/unnamed_symbols.md.
-    int func_002A4040();
-    int func_002A4168(); // game mode tests used by PartialRestart; see docs/unnamed_symbols.md
-    bool func_002A41C8(int location); // true for locations 8 to 10; see docs/unnamed_symbols.md
-    int func_002A41D8();
-    bool func_002A4238(int location); // true for locations 11 to 13; see docs/unnamed_symbols.md
+    int IsFreeride();
+    int IsBigAirEvent(); // game mode tests used by PartialRestart; see docs/unnamed_symbols.md
+    bool IsBigAirLocation(int location); // true for locations 8 to 10; see docs/unnamed_symbols.md
+    int IsSuperpipeEvent();
+    bool IsSuperpipeLocation(int location); // true for locations 11 to 13; see docs/unnamed_symbols.md
     void BigChallengeComplete(); // PSP name
     void CountdownGateDrop(); // PSP name (by order); cGFGateState::update calls it when the start gate opens
     // The body of cMusicSys slot 1 for cSSXAudio: plays one beat of a loop (_Unknown/cSSXAudio_28BF78).
-    int func_0028C430(class cMonitorInstance* cue);
+    int MusicBeatCallback(class cMonitorInstance* cue);
     void func_0028C8C0(int value); // sets the member at 0x6250
-    void func_0028BF78(int mode); // sets the radio mode (the value at 0x608C); see docs/unnamed_symbols.md
-    void func_0028C2D0(unsigned long playlist); // takes the request line playlist (one bit per song)
-    void func_0028F200(); // see docs/unnamed_symbols.md
-    void func_0028F2C0();
-    void func_002A02D8(cRider* rider); // called by cWipeoutControl::loseFocus
+    void SetMusicMode(int mode); // sets the radio mode (the value at 0x608C); see docs/unnamed_symbols.md
+    void SetPlaylist(unsigned long playlist); // takes the request line playlist (one bit per song)
+    void ReplayMusicStart(); // see docs/unnamed_symbols.md
+    void ReplayMusicStop();
+    void PlayWipeoutEndSpeech(cRider* rider); // called by cWipeoutControl::loseFocus
     void ResetWipeoutRecoverHit(cRider* rider);
     void WipeoutHit(cRider* rider);
     void WipeoutSlideStart(cWipeoutControl* control);
@@ -278,13 +278,13 @@ public:
     void Punch(cRider* puncher, cRider* victim);
     void KnockdownSFX(cRider* rider);
     // A bump reaction in sound/ssxSpeech (no PSP counterpart; see docs/unnamed_symbols.md).
-    void func_002A0A30(cRider* attacker, cRider* victim, int arg3, int knockdown);
+    void PlayBumpSpeech(cRider* attacker, cRider* victim, int arg3, int knockdown);
     int PlayHistoryExists(int unknown1, int unknown2);
     void PlayHistoryAdd(int unknown1, int unknown2, int unknown3, int unknown4, int unknown5);
     void ResumeSFX();
     void PauseAudio();
     void ResumeAudio();
-    void func_002A4550(); // clears the speech state at 0x5740-0x5788; see docs/unnamed_symbols.md
+    void ResetSpeechFlags(); // clears the speech state at 0x5740-0x5788; see docs/unnamed_symbols.md
     void PauseSFX();
     void SetBigChallengeStarting(); // PSP name
     void SetRailSurface(int surface) { Unknown598C = surface; } // PSP name
@@ -311,32 +311,32 @@ public:
     int GetPlayListIndex() { return Unknown6238; }
     int PathfinderCanChangeVolume() { return Unknown6280; }
     void LandedMonsterCombo(class cRider* rider); // PSP name (same call in the PSP's cRiderMetrix::earnName)
-    void func_002A3DE0(class cRider* rider, int unknown); // see docs/unnamed_symbols.md
-    void func_002A3CE8(class cRider* rider, int unknown); // plays checkpoint speech; see docs/unnamed_symbols.md
+    void ArcadeUberSpeech(class cRider* rider, int unknown); // see docs/unnamed_symbols.md
+    void PlayCheckpointSpeech(class cRider* rider, int unknown); // plays checkpoint speech; see docs/unnamed_symbols.md
     void func_0028F140(int state); // changes the music state (value at 0x6290); see docs/unnamed_symbols.md
     // The music (0x118) and speech (0x5560) bases, as pointers for calls that take them (no source names).
     cMusicSys* GetMusicSys() { return this; }
     cSpeechSys* GetSpeechSys() { return this; }
     // Music helpers (sound/ssxMusic, unnamed).
-    int func_0028D898();
-    bool func_0028D960();
-    bool func_0028DEF0(int value);
-    void func_0028DF08();
-    int func_0028DF18(int unknown);
-    bool func_0028E068();
-    void func_0028EF90();
-    void func_0028D5A0(int index);
-    void func_0028D740(int code, cRider* rider);
-    bool func_0028D7D8(cRider* rider);
-    void func_0028F328(int value);
+    int GetMusicZone();
+    bool IsMusicModeOn();
+    bool SetMusicState(int value);
+    void ResetMusicState();
+    int StartRandomSong(int unknown);
+    bool TryStartRandomSong();
+    void RestartMusic();
+    void PlayPeakSong(int index);
+    void ExitMusicZone(int code, cRider* rider);
+    bool ReleaseMusicZone(cRider* rider);
+    void MUSIC_Event(int value);
     int func_0028F3C8(int value);
-    void func_0028F520();
-    void func_0028F558(int location);
-    void func_0028F5B8();
-    void func_0028F678(bool restart);
-    void func_0028F700();
-    void func_0028F730();
-    void func_0028FA98(float fadeTime);
+    void StopMapMusic();
+    void SetMapLocation(int location);
+    void EnterMap();
+    void ExitMap(bool restart);
+    void LoadTransitionBank();
+    void MusicDeInit();
+    void StopLoadScreenLoop(float fadeTime);
     float Calc3DPos(const cBankMonitorInstance* instance, SNDPLAYOPTS* opts); // PSP name
     void LoadMixes(); // PSP name
     void InitAttachedSounds(); // PSP name
@@ -345,12 +345,12 @@ public:
     void CountdownBeep(int count);
     void InGameInit();
     void func_0028E888(); // see docs/unnamed_symbols.md
-    void func_0028E8C0(int code, int unknown); // music code handler; see docs/unnamed_symbols.md
-    void func_0028CF98(int unknown1, int unknown2, int unknown3, int unknown4); // see docs/unnamed_symbols.md
+    void OnScriptMusicEvent(int code, int unknown); // music code handler; see docs/unnamed_symbols.md
+    void StartEventMusic(int unknown1, int unknown2, int unknown3, int unknown4); // see docs/unnamed_symbols.md
     // Unnamed; see docs/unnamed_symbols.md.
-    bool func_002A34D0(cRider* rider, bool flag, int viewPort);
-    void func_0028FAE0(); // called when a session point on the map is confirmed
-    void func_0028F768(); // starts the load screen's looping sound
+    bool FinishPASpeech(cRider* rider, bool flag, int viewPort);
+    void NextMapSong(); // called when a session point on the map is confirmed
+    void StartLoadScreenLoop(); // starts the load screen's looping sound
     void MenuSound(eMenuSoundType type); // PSP name
     void TurboOn(cRider* rider, bool on); // PSP name
     void TurboDeny(cRider* rider); // PSP name
@@ -378,12 +378,12 @@ public:
     // Unnamed volume setters; see docs/unnamed_symbols.md.
     void SetMusicVolume(int volume); // descriptive name
     void SetCharacterVolume(int volume); // descriptive name
-    void func_00287558(bool useDJSpeech);
+    void SetUseDJSpeech(bool useDJSpeech);
     int GetMusicVolume(); // the music volume as a slider step
     int GetCharacterVolume(); // the character volume as a slider step
     int GetCurrentSoundMode(); // the speaker list entry of the current mode (unnamed)
     int AudioModeToBEAudioMode(int mode); // the speaker list entry of a mode (unnamed; doesn't use this)
-    void func_0029ED90(int unknown); // called when the language changes (unnamed)
+    void OpenSpeechLanguage(int unknown); // called when the language changes (unnamed)
     // PSP names.
     void BANKMONITOR_DestroyAll();
     void BANKMONITOR_DestroyAll(tSndPlayCallback callback);
@@ -403,7 +403,7 @@ public:
     void Update(float elapsed, bool unused); // PSP name
     // PSP name: Update's thunder step (an empty stub in the PSP build).
     void PlayThunder(float value);
-    void func_0028C8C8();
+    void UpdateMusic();
     void PlayHistoryUpdate(); // PSP names (by order)
     void PlayHistoryTimeout(int instance); // PSP name (by order)
     // Unnamed: CountdownGateDrop calls it with (0, counter + 50, 0).
@@ -413,7 +413,7 @@ public:
     void HandleAvalanche(cBankMonitorInstance* Inst, float Time);
     int GetAvalancheVolume(tAvalanchePositionalData* avalancheData);
     void UpdateAttachedSounds();
-    void func_0028E100();
+    void UpdateMusicRequest();
     void UpdateTrackBanks(); // PSP name (by order)
     void UpdateBoostBar();
     void UpdateLandedUber();
@@ -425,8 +425,8 @@ public:
     void UnAttachAudioBank(tResourceID rid, char* data); // PSP name
     // Attaches the named swap bank; sets bank to the bank slot it uses (3) and returns 1 once it is loaded.
     // PS2 only (formerly named AttachAudioBank, the PSP's (tResourceID, char*) one, which this is not).
-    int func_0029B818(char* name, int& bank);
-    int func_0029F088(int unknown); // sound/ssxSpeech (unnamed)
+    int LoadTriggerBank(char* name, int& bank);
+    int GetSpeechInstanceBank(int unknown); // sound/ssxSpeech (unnamed)
     int GetCharacterLevel(cRider* rider); // eCharacterLevel in the PSP build
     void ReactToWPMixEvent(cRider* rider, tWPInGameData* data);
     eSOUNDMANAGER_SETMODE SetMode(eSOUNDDEF_MODE mode);
@@ -435,7 +435,7 @@ public:
     // and BANK_SyncLoads it, the PS2 attaches the given one.
     void AttachAudioBank(tResourceID rid, char* data);
     void FrontEndPurge();
-    int func_00289DE0(); // unnamed; picks the front end's last movie (cRealFE::update)
+    int TakeFEMovieRequest(); // unnamed; picks the front end's last movie (cRealFE::update)
     void FrontEndLoad();
     void InGameLoad(); // PSP name (cGame::load; it sits between FrontEndPurge and InGameInit)
     void ReactToWPAmbienceEvent(cRider* rider, const tWPInGameData* data);
@@ -457,9 +457,9 @@ public:
     /* 0x572C */ int Unknown572C;
     /* 0x5730 */ float Unknown5730;
     /* 0x5734 */ int Unknown5734; // the next patch of the in-turn grunts (PlayGrunt)
-    /* 0x5738 */ int Unknown5738; // func_0029F088(0) returns it
-    /* 0x573C */ int Unknown573C; // a bit per announcement already played in this rotation (func_002A2E50)
-    // The speech state, which func_002A4550 clears. Only cSSXAudio's own code uses it, not cSpeechSys's.
+    /* 0x5738 */ int Unknown5738; // GetSpeechInstanceBank(0) returns it
+    /* 0x573C */ int Unknown573C; // a bit per announcement already played in this rotation (PlayDJBanter)
+    // The speech state, which ResetSpeechFlags clears. Only cSSXAudio's own code uses it, not cSpeechSys's.
     /* 0x5740 */ int Unknown5740;
     /* 0x5744 */ int Unknown5744;
     /* 0x5748 */ int Unknown5748; // an AI index
@@ -528,7 +528,7 @@ public:
     /* 0x5FC8 */ int mToneHandle;  // its bank handle, or -1
     /* 0x5FCC */ int Unknown5FCC; // the bank handle of the sound PlayThunder plays
     /* 0x5FD0 */ int mCurBigChallengeType; // eBEAudioType of the mission (PSP name)
-    /* 0x5FD4 */ int mInBigChallenge; // PSP name; while this or the next is set, func_0028D630 ignores music codes
+    /* 0x5FD4 */ int mInBigChallenge; // PSP name; while this or the next is set, EnterMusicZone ignores music codes
     /* 0x5FD8 */ int mBigChallengeStarting; // PSP name
     /* 0x5FDC */ int mUberSpinHandle; // PSP 0x7B8
     /* 0x5FE0 */ int mBoostBarPreviousValue[2]; // PSP 0x7BC; per rider, the boost bar in tenths
@@ -547,42 +547,42 @@ public:
                                           // with view 0's as the fade time
     /* 0x607C */ int mLastTimeLeft; // the seconds left UpdateTimedEvent saw last (descriptive name)
     /* 0x6080 */ float mLastWipeoutRecoverPercent[2]; // PSP 0x860
-    /* 0x6088 */ int Unknown6088; // set while func_0028F5B8 has paused the sound effects
+    /* 0x6088 */ int Unknown6088; // set while EnterMap has paused the sound effects
     /* 0x608C */ int Unknown608C; // world painter ambience is needed when this is 2 (the PSP build never needs it)
     /* 0x6090 */ int Unknown6090;
     /* 0x6094 */ char Unknown6094[0x4];
     /* 0x6098 */ unsigned long Unknown6098;
-    /* 0x60A0 */ float Unknown60A0; // the overlay level: the music volume, lowered during long jumps (func_0028C8C8);
-                                   // the volume control of the loop beats (func_0028C430)
-    /* 0x60A4 */ char Unknown60A4[20][20]; // the names func_00289470 reads from its file
+    /* 0x60A0 */ float Unknown60A0; // the overlay level: the music volume, lowered during long jumps (UpdateMusic);
+                                   // the volume control of the loop beats (MusicBeatCallback)
+    /* 0x60A4 */ char Unknown60A4[20][20]; // the names LoadSongNames reads from its file
     /* 0x6234 */ int Unknown6234;          // how many were read
     /* 0x6238 */ int Unknown6238;          // the index of the one func_00289520 was given, or 20
     /* 0x623C */ int Unknown623C;
     /* 0x6240 */ int Unknown6240;
-    /* 0x6244 */ float Unknown6244; // the current jump's predicted air time (func_0028C8C8)
+    /* 0x6244 */ float Unknown6244; // the current jump's predicted air time (UpdateMusic)
     /* 0x6248 */ float Unknown6248; // the longest air time seen in the jump
     /* 0x624C */ float Unknown624C; // the air time the volume ramp ends at
     /* 0x6250 */ int Unknown6250;
     /* 0x6254 */ int Unknown6254; // while set, func_0028E888 sends music code 19
     /* 0x6258 */ int Unknown6258;
-    /* 0x625C */ cWorldPainterQuery* Unknown625C[2]; // per view; its data goes to func_0028D988
+    /* 0x625C */ cWorldPainterQuery* Unknown625C[2]; // per view; its data goes to ReactToWPMusicEvent
     /* 0x6264 */ int Unknown6264; // InGameInit sets -1, -1, 0 and 1 here
     /* 0x6268 */ int Unknown6268;
     /* 0x626C */ int Unknown626C;
     /* 0x6270 */ int Unknown6270;
-    /* 0x6274 */ int Unknown6274; // set by the func_0028E088 monitor callback,
+    /* 0x6274 */ int Unknown6274; // set by the MusicRequestCallback monitor callback,
     /* 0x6278 */ int Unknown6278; // with its monitor's first data word
     /* 0x627C */ int Unknown627C; // cleared when the finish music starts
-    /* 0x6280 */ int Unknown6280; // set while a world painter ambience song plays (func_0028CF98)
+    /* 0x6280 */ int Unknown6280; // set while a world painter ambience song plays (StartEventMusic)
     /* 0x6284 */ int Unknown6284; // the location whose music is set up
     /* 0x6288 */ int Unknown6288;
-    /* 0x628C */ int Unknown628C; // counts up to the length of func_0028F000's volume ramp
+    /* 0x628C */ int Unknown628C; // counts up to the length of UpdateMusicFadeIn's volume ramp
     /* 0x6290 */ int Unknown6290; // the music state (func_0028F140)
     /* 0x6294 */ int Unknown6294;
     /* 0x6298 */ int Unknown6298;
     /* 0x629C */ int Unknown629C;
     /* 0x62A0 */ int Unknown62A0; // an AI index, or -1
-    /* 0x62A4 */ int Unknown62A4; // the song func_0028D488 tries not to pick again
+    /* 0x62A4 */ int Unknown62A4; // the song PickRandomSong tries not to pick again
     /* 0x62A8 */ int Unknown62A8; // a bank sound's handle, or -1
     /* 0x62AC */ int Unknown62AC; // a song number
     /* 0x62B0 */ int mAudioMode; // PSP name
@@ -634,100 +634,100 @@ public:
     void PlayPauseSound(); // PSP name (after PauseAudio in cGame::updateUI)
     // Unnamed (see docs/unnamed_symbols.md): ends the riders' wipeout, uber and monitor sounds; played when the
     // network error overlay opens.
-    void func_0029ED18();
+    void StopRiderSounds();
     void InGamePurge();
     void UpdateMix();
-    void func_002872A8();
-    void func_00289470(); // reads the list of names at 0x60A4
+    void StartChallengeMusic();
+    void LoadSongNames(); // reads the list of names at 0x60A4
     void func_00289520(const char* name);
     int DelayMonitorTriggers();
     int HandleDelayMonitorTriggers(); // the monitor callback DelayMonitorTriggers posts
     void StopTone(float fadeTime); // _Unknown/StopTone
     void ResetAttachedSounds();
     void TurboOff(class cRider* rider); // PSP name
-    void func_0028D988(cRider* rider, tWPInGameData* data); // sound/ssxMusic
+    void ReactToWPMusicEvent(cRider* rider, tWPInGameData* data); // sound/ssxMusic
     // Unnamed speech tests and state (sound/ssxSpeech); see docs/unnamed_symbols.md.
-    int func_0029F0A0();
-    int func_0029F0D8();
-    int func_0029F128();
-    int func_0029F160();
-    int func_002A1B58(int event, cRider* rider);
-    int func_002A1B88(int event, int arg1, int arg2);
-    int func_002A1BD0();
-    int func_002A1DA0(int identity, int flag);
-    int func_002A1E20(int index);
-    int func_002A3F90();
-    bool func_002A3FD8(int location);
-    int func_002A3FE8();
-    bool func_002A4030(int location);
-    int func_002A4078();
-    bool func_002A40E0(int location);
-    int func_002A40E8();
-    bool func_002A4158(int location);
-    int func_002A4248();
-    int func_002A4290();
-    int func_002A42C8();
-    int func_002A4318();
-    int func_002A4368();
-    void func_002A4590(int resetAll);
-    int func_002A4718();
-    int func_002A4A38();
-    int func_002A4A68();
+    int IsCharacterSpeechOn();
+    int IsDJSpeechOn();
+    int IsPASpeechOn();
+    int IsArcadeSpeechOn();
+    int OnInSeqKeyEvent(int event, cRider* rider);
+    int OnInSeqKeyEvent(int event, int arg1, int arg2);
+    int OnEndObjectUse();
+    int GetSubjectBit(int identity, int flag);
+    int GetLocationPeak(int index);
+    int IsInHub();
+    bool IsHubLocation(int location);
+    int IsInBackcountry();
+    bool IsBackcountryLocation(int location);
+    int IsRaceEvent();
+    bool IsRaceLocation(int location);
+    int IsSlopestyleEvent();
+    bool IsSlopestyleLocation(int location);
+    int IsRivalEvent();
+    int IsRivalTimeEvent();
+    int IsPeakChallengeEvent();
+    int IsTimeChallengeEvent();
+    int IsPointsChallengeEvent();
+    void ResetResultsSpeech(int resetAll);
+    int IsNewLocation();
+    int IsSpeechCooldownActive();
+    int SpeechCooldownCallback();
     void func_002A1400(cRider* rider);
     void func_002A1138(cRider* rider, cRider* other); // null riders default to AI riders 1 and 0
     void func_002A1280(cRider* rider, cRider* other);
-    int func_0029F620(cRider* rider);
-    int func_002A1388(class cMonitorInstance* instance); // monitor callback
-    void func_002A1560(cRider* rider);
-    void func_002A3170();
-    int func_002A3AA0(class cMonitorInstance* instance); // monitor callback
-    void func_002A49E8();
-    void func_002A4A78();
-    void func_002A4B68(); // unnamed: stops speech slot 0 when the music is in state 0x191
-    int func_002A1E68(cRider* rider); // a bit for the rider's race placing
+    int GetGruntBank(cRider* rider);
+    int RiderSpeechCallback(class cMonitorInstance* instance); // monitor callback
+    void PlayBoardPressWipeoutSpeech(cRider* rider);
+    void StartGateDropSpeech();
+    int CrowdTrickCallback(class cMonitorInstance* instance); // monitor callback
+    void StartSpeechCooldown();
+    void StartDJIntro();
+    void StopTrackStartSpeech(); // unnamed: stops speech slot 0 when the music is in state 0x191
+    int GetRiderPlaceBit(cRider* rider); // a bit for the rider's race placing
     void func_002A3708(cRider* rider);
     void func_002A3860();
-    int func_002A1820(cRider* rider, cRider* other);
-    int func_002A19D8(int event);
-    void func_002A43B8(); // runs one queued speech event
-    void func_0029F3F8(int unused); // loads the two grunt banks (InGameLoad passes 0; the body ignores it)
-    void func_002A0E70(cRider* rider, int local);
+    int GetRiderRelationship(cRider* rider, cRider* other);
+    int OnInSeqKeyEvent(int event);
+    void UpdateQueuedSpeech(); // runs one queued speech event
+    void LoadGruntBank(int unused); // loads the two grunt banks (InGameLoad passes 0; the body ignores it)
+    void PlayBumpGrunt(cRider* rider, int local);
     void PlayGrunt(cRider* rider, int unknown1, int unknown2);
-    int func_002A4770();
-    void func_002A2E50(int unknown);
-    void func_0028D488(); // sound/ssxMusic
-    void func_0028CD48(); // sound/ssxMusic, as are the next seven
-    void func_0028CDF8();
-    void func_0028D630(int code, class cRider* rider);
-    int func_0028D8A0();
-    int func_0028E510(class cMonitorInstance* instance);
-    void func_0028F000();
-    int func_0028F108(class cRider* rider);
-    void func_0028F478(const char* name, int bank, float* volControl, int load); // overrides cMusicSys slot 2
-    int func_0028E088(class cMonitorInstance* instance); // sound/ssxMusic
-    int func_0028E548(class cMonitorInstance* instance); // sound/ssxMusic
-    int func_002A10C0(int arg);
+    int PlayResultsSpeech();
+    void PlayDJBanter(int unknown);
+    void PickRandomSong(); // sound/ssxMusic
+    void PlayPeakTransition(); // sound/ssxMusic, as are the next seven
+    void PlayPodiumTheme();
+    void EnterMusicZone(int code, class cRider* rider);
+    int GetSongGroup();
+    int MusicTransitionCallback(class cMonitorInstance* instance);
+    void UpdateMusicFadeIn();
+    int ResetMusicLevel(class cRider* rider);
+    void MUSIC_Play(const char* name, int bank, float* volControl, int load); // overrides cMusicSys slot 2
+    int MusicRequestCallback(class cMonitorInstance* instance); // sound/ssxMusic
+    int DJIntroCallback(class cMonitorInstance* instance); // sound/ssxMusic
+    int IsSpeechPlaying(int arg);
     // Unnamed (sound/crowdsys, sound/ssxSpeech); see docs/unnamed_symbols.md.
-    void func_0029F5E0();
+    void UnloadGruntBanks();
     void LoseMaxPowerEvent(class cRider* rider); // PSP name: the uber state ran out
     // Speech events (sound/ssxSpeech, unnamed: neither the PSP build nor July 17 names them). Each queues a request
     // in the speech system and, if it is taken, sends the event to the speech library.
-    int func_0029F198(); // the speaker bit for the announcer option
-    int func_0029F378(cRider* rider);
+    int GetSpeechLanguageMask(); // the speaker bit for the announcer option
+    int GetGruntIdentity(cRider* rider);
     cRider* GetFocusRider(int unknown); // PSP name
-    int func_00290FD0(int view, int* pitch, int* volume); // unnamed: how far a trick is charged, for the air sounds
-    int func_002A1028(int value); // ends the current speech stream if its monitor holds value
+    int GetCrowdTrickLevel(int view, int* pitch, int* volume); // unnamed: how far a trick is charged, for the air sounds
+    int PurgeSpeechIfPlaying(int value); // ends the current speech stream if its monitor holds value
     void func_002A16B0(int identity);
     void func_002A1778(int identity);
-    void func_002A31C0();
+    void PlayPreEventSpeech();
     void func_002A3400();
-    void func_002A3B18(cRider* rider, int value);
-    void func_002A45C0();
-    void func_002A4660(int value, int frags, int ubers, bool unknown);
-    int func_002A1BD8(int value, int unknown);
-    void func_002A0560(cRider* rider, cRider* other); // a close pass (unnamed)
-    int func_002A1D48(cRider* rider); // the rider's identity bit
-    int func_002A1FA0(cRider* rider);
+    void PlayBoostSpeech(cRider* rider, int value);
+    void OnFinishResultsSpeech();
+    void SetResultsSpeech(int value, int frags, int ubers, bool unknown);
+    int GetLocationBit(int value, int unknown);
+    void PositionChangeSpeech(cRider* rider, cRider* other); // a close pass (unnamed)
+    int GetRiderSubjectBit(cRider* rider); // the rider's identity bit
+    int GetRiderGender(cRider* rider);
     void func_002A2018();
     void func_002A20D0();
     void func_002A2188();
@@ -749,7 +749,7 @@ public:
     void func_002A2DA0(int value);
     void func_002A32B0();
     void func_002A3358();
-    void func_002A3EB8(cRider* rider, int value);
+    void ArcadeIconSpeech(cRider* rider, int value);
 };
 
 extern cSSXAudio* gSSXAudio;

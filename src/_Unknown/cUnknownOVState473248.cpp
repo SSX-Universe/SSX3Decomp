@@ -85,7 +85,7 @@ bool cUnknownOVState473248::onGainTransition(bool firstTime)
         if (cGameComm::mGameComm->getQueuedChat(mszChatText, 0x41)) {
             addChatLine(mszChatText, false);
         } else {
-            func_00210F40(0, "", "", false, 0, 0x3D);
+            openKeyboard(0, "", "", false, 0, 0x3D);
         }
     }
     return true;
@@ -170,7 +170,7 @@ void cUnknownOVState473248::onWidgetEvent(cUIThing* widget, unsigned int event)
         break;
     case cUIState::kONNEXT:
         if (!mpKeyboard) {
-            func_00210F40(0, "", "", false, 0, 0x3D);
+            openKeyboard(0, "", "", false, 0, 0x3D);
             mpKeyboard->setIncludeKey(eKeyboard_SPACE, true,
                                                                    eKeyStateType_Both);
         }
@@ -193,22 +193,22 @@ void cUnknownOVState473248::onWidgetEvent(cUIThing* widget, unsigned int event)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/cUnknownOVState473248", func_00210F40__21cUnknownOVState473248iPCcT2bii);
+INCLUDE_ASM("_Unknown/cUnknownOVState473248", openKeyboard__21cUnknownOVState473248iPCcT2bii);
 #ifdef SKIP_ASM
 // Opens the keyboard with a title and starting text.
-void cUnknownOVState473248::func_00210F40(int unknown, const char* title, const char* input, bool password,
+void cUnknownOVState473248::openKeyboard(int unknown, const char* title, const char* input, bool password,
                                           int miscData, int maxChars)
 {
-    func_00210FA0(unknown, password, miscData, maxChars);
+    pushKeyboard(unknown, password, miscData, maxChars);
     mpKeyboard->setStatic(title);
     mpKeyboard->setInputText(input);
 }
 #endif
 
-INCLUDE_ASM("_Unknown/cUnknownOVState473248", func_00210FA0__21cUnknownOVState473248ibii);
+INCLUDE_ASM("_Unknown/cUnknownOVState473248", pushKeyboard__21cUnknownOVState473248ibii);
 #ifdef SKIP_ASM
 // Pushes the on-screen keyboard.
-void cUnknownOVState473248::func_00210FA0(int unknown, bool password, int miscData, int maxChars)
+void cUnknownOVState473248::pushKeyboard(int unknown, bool password, int miscData, int maxChars)
 {
     mpKeyboard = new ("cKeyboardPopup", 0x100, 0) cKeyboardPopup(mpEngine, this, password, 0xF);
     mpScreen->getEngine()->getStateStack()->pushPopup(mpKeyboard);

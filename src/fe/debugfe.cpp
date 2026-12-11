@@ -1119,7 +1119,7 @@ void cDebugMenuScreen::connectNetworkGame()
         }
         cGameComm::construct(channel, cBENetworkInterface::networkOpt.bIsHost);
         voipStart(VoipMan, address);
-        func_00266E30(VoipMan);
+        voipStartSession(VoipMan);
     }
 }
 #endif
@@ -1199,13 +1199,13 @@ ContinueMenu::ContinueMenu() : ContinueItem("Continue")
 }
 #endif
 
-INCLUDE_ASM("fe/debugfe", func_0017D260__FP8LobbyManPQ26online5Event);
+INCLUDE_ASM("fe/debugfe", dispatchLobbyEvent__FP8LobbyManPQ26online5Event);
 #ifdef SKIP_ASM
 // Unnamed: what LobbyMan runs for each event it queues; the debug lobby page sees it first, if it exists.
-void func_0017D260(LobbyMan* lobby, online::Event* event)
+void dispatchLobbyEvent(LobbyMan* lobby, online::Event* event)
 {
     if (gpDebugLobbyScreen) {
-        gpDebugLobbyScreen->func_0017D6F0(event);
+        gpDebugLobbyScreen->onLobbyEvent(event);
     }
     postFEEvent(event);
 }
@@ -1247,13 +1247,13 @@ void cDebugLobbyScreen::update()
     if (menu) {
         MenuSys.input();
     }
-    func_0017DB18();
+    updateConnect();
 }
 #endif
 
 INCLUDE_RODATA("fe/debugfe", D_0045D060);
 
-INCLUDE_ASM("fe/debugfe", func_0017D6F0__17cDebugLobbyScreenPQ26online5Event);
+INCLUDE_ASM("fe/debugfe", onLobbyEvent__17cDebugLobbyScreenPQ26online5Event);
 #ifdef SKIP_ASM
 // Pops every open menu (the lobby handlers inline this before opening the next one).
 static inline void closeMenus(cMenuSys* menus)
@@ -1263,7 +1263,7 @@ static inline void closeMenus(cMenuSys* menus)
     }
 }
 
-void cDebugLobbyScreen::func_0017D6F0(online::Event* event)
+void cDebugLobbyScreen::onLobbyEvent(online::Event* event)
 {
     switch (event->Type) {
     case 0x115:
@@ -1276,7 +1276,7 @@ void cDebugLobbyScreen::func_0017D6F0(online::Event* event)
         MenuSys.pushMenu(&mContinueMenu);
         break;
     case 0x102:
-        func_0017DA30(static_cast<online::ErrorEvent*>(event)->Error);
+        onLobbyResult(static_cast<online::ErrorEvent*>(event)->Error);
         break;
     case 0xC9:
         if (SSXApp->Unknown74) {
@@ -1300,7 +1300,7 @@ void cDebugLobbyScreen::func_0017D6F0(online::Event* event)
             Unknown0004 = 7;
             LobbyMan::mLobbyMan->selectPersona(0);
         } else {
-            mPersonaMenu.func_001DB418(LobbyMan::mLobbyMan);
+            mPersonaMenu.activate(LobbyMan::mLobbyMan);
             MenuSys.pushMenu(&mPersonaMenu);
             Unknown0004 = 6;
         }
@@ -1320,7 +1320,7 @@ void cDebugLobbyScreen::func_0017D6F0(online::Event* event)
         break;
     case 0xD6:
     case 0xD8:
-        mPersonaMenu.func_001DB418(LobbyMan::mLobbyMan);
+        mPersonaMenu.activate(LobbyMan::mLobbyMan);
         MenuSys.pushMenu(&mPersonaMenu);
         Unknown0004 = 6;
         break;
@@ -1341,7 +1341,7 @@ void cDebugLobbyScreen::func_0017D6F0(online::Event* event)
         MenuSys.pushMenu(&mContinueMenu);
         break;
     case 0xEF:
-        func_0017DE70();
+        startNetworkRace();
         Unknown0004 = 0x10;
         break;
     case 0xEC:
@@ -1359,9 +1359,9 @@ void cDebugLobbyScreen::func_0017D6F0(online::Event* event)
 }
 #endif
 
-INCLUDE_ASM("fe/debugfe", func_0017DA30__17cDebugLobbyScreeni);
+INCLUDE_ASM("fe/debugfe", onLobbyResult__17cDebugLobbyScreeni);
 #ifdef SKIP_ASM
-void cDebugLobbyScreen::func_0017DA30(int result)
+void cDebugLobbyScreen::onLobbyResult(int result)
 {
     Unknown1C14 = result;
     switch (Unknown0004) {
@@ -1407,7 +1407,7 @@ void cDebugLobbyScreen::func_0017DA30(int result)
 }
 #endif
 
-INCLUDE_ASM("fe/debugfe", func_0017DB18__17cDebugLobbyScreen);
+INCLUDE_ASM("fe/debugfe", updateConnect__17cDebugLobbyScreen);
 #ifdef SKIP_ASM
 // True while the network connection is idle (state 1).
 static inline bool netConnIdle(cCommSystem* comm)
@@ -1415,7 +1415,7 @@ static inline bool netConnIdle(cCommSystem* comm)
     return comm->mNetConnState == 1;
 }
 
-void cDebugLobbyScreen::func_0017DB18()
+void cDebugLobbyScreen::updateConnect()
 {
     int page;
     do {
@@ -1470,7 +1470,7 @@ void cDebugLobbyScreen::func_0017DB18()
             break;
         case 22:
             if (!MenuSys.isActive()) {
-                mPersonaMenu.func_001DB418(LobbyMan::mLobbyMan);
+                mPersonaMenu.activate(LobbyMan::mLobbyMan);
                 MenuSys.pushMenu(&mPersonaMenu);
                 Unknown0004 = 6;
             }
@@ -1524,7 +1524,7 @@ void cDebugLobbyScreen::func_0017DB18()
                 unsigned int address;
                 cCommSystem::mCommSystem->netConnLocalAddr(&address);
                 voipStart(VoipMan, address);
-                func_00266E30(VoipMan);
+                voipStartSession(VoipMan);
             }
             break;
         }
@@ -1532,9 +1532,9 @@ void cDebugLobbyScreen::func_0017DB18()
 }
 #endif
 
-INCLUDE_ASM("fe/debugfe", func_0017DE70__17cDebugLobbyScreen);
+INCLUDE_ASM("fe/debugfe", startNetworkRace__17cDebugLobbyScreen);
 #ifdef SKIP_ASM
-void cDebugLobbyScreen::func_0017DE70()
+void cDebugLobbyScreen::startNetworkRace()
 {
     cBENewRaceInterface* race = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
     race->setGamePath(kGAMEPATH_SINGLEEVENT);
@@ -1571,9 +1571,9 @@ void cDebugLobbyScreen::func_0017DE70()
 }
 #endif
 
-INCLUDE_ASM("fe/debugfe", func_0017E030__17cDebugLobbyScreenPCcT1);
+INCLUDE_ASM("fe/debugfe", createAccount__17cDebugLobbyScreenPCcT1);
 #ifdef SKIP_ASM
-void cDebugLobbyScreen::func_0017E030(const char* first, const char* second)
+void cDebugLobbyScreen::createAccount(const char* first, const char* second)
 {
     cMenuSys* menus = &MenuSys;
     while (menus->MenuDepth) {
@@ -1597,9 +1597,9 @@ void cDebugLobbyScreen::func_0017E030(const char* first, const char* second)
 }
 #endif
 
-INCLUDE_ASM("fe/debugfe", func_0017E118__17cDebugLobbyScreenPCcT1);
+INCLUDE_ASM("fe/debugfe", login__17cDebugLobbyScreenPCcT1);
 #ifdef SKIP_ASM
-void cDebugLobbyScreen::func_0017E118(const char* first, const char* second)
+void cDebugLobbyScreen::login(const char* first, const char* second)
 {
     cMenuSys* menus = &MenuSys;
     while (menus->MenuDepth) {
@@ -1614,9 +1614,9 @@ void cDebugLobbyScreen::func_0017E118(const char* first, const char* second)
 }
 #endif
 
-INCLUDE_ASM("fe/debugfe", func_0017E1C0__17cDebugLobbyScreenPCc);
+INCLUDE_ASM("fe/debugfe", createPersona__17cDebugLobbyScreenPCc);
 #ifdef SKIP_ASM
-void cDebugLobbyScreen::func_0017E1C0(const char* name)
+void cDebugLobbyScreen::createPersona(const char* name)
 {
     cMenuSys* menus = &MenuSys;
     while (menus->MenuDepth) {
@@ -1627,9 +1627,9 @@ void cDebugLobbyScreen::func_0017E1C0(const char* name)
 }
 #endif
 
-INCLUDE_ASM("fe/debugfe", func_0017E228__17cDebugLobbyScreeni);
+INCLUDE_ASM("fe/debugfe", deletePersona__17cDebugLobbyScreeni);
 #ifdef SKIP_ASM
-void cDebugLobbyScreen::func_0017E228(int id)
+void cDebugLobbyScreen::deletePersona(int id)
 {
     cMenuSys* menus = &MenuSys;
     while (menus->MenuDepth) {
@@ -1640,9 +1640,9 @@ void cDebugLobbyScreen::func_0017E228(int id)
 }
 #endif
 
-INCLUDE_ASM("fe/debugfe", func_0017E290__17cDebugLobbyScreeni);
+INCLUDE_ASM("fe/debugfe", selectPersona__17cDebugLobbyScreeni);
 #ifdef SKIP_ASM
-void cDebugLobbyScreen::func_0017E290(int id)
+void cDebugLobbyScreen::selectPersona(int id)
 {
     cMenuSys* menus = &MenuSys;
     while (menus->MenuDepth) {
@@ -1653,9 +1653,9 @@ void cDebugLobbyScreen::func_0017E290(int id)
 }
 #endif
 
-INCLUDE_ASM("fe/debugfe", func_0017E2F8__17cDebugLobbyScreenPCc);
+INCLUDE_ASM("fe/debugfe", joinRoom__17cDebugLobbyScreenPCc);
 #ifdef SKIP_ASM
-void cDebugLobbyScreen::func_0017E2F8(const char* room)
+void cDebugLobbyScreen::joinRoom(const char* room)
 {
     cMenuSys* menus = &MenuSys;
     while (menus->MenuDepth) {
@@ -1666,9 +1666,9 @@ void cDebugLobbyScreen::func_0017E2F8(const char* room)
 }
 #endif
 
-INCLUDE_ASM("fe/debugfe", func_0017E368__17cDebugLobbyScreen);
+INCLUDE_ASM("fe/debugfe", closeLobbyMenus__17cDebugLobbyScreen);
 #ifdef SKIP_ASM
-void cDebugLobbyScreen::func_0017E368()
+void cDebugLobbyScreen::closeLobbyMenus()
 {
     cMenuSys* menus = &MenuSys;
     while (menus->MenuDepth) {
@@ -1691,9 +1691,9 @@ void cDebugLobbyScreen::func_0017E3B8()
 }
 #endif
 
-INCLUDE_ASM("fe/debugfe", func_0017E418__17cDebugLobbyScreenPCc);
+INCLUDE_ASM("fe/debugfe", sendChat__17cDebugLobbyScreenPCc);
 #ifdef SKIP_ASM
-void cDebugLobbyScreen::func_0017E418(const char* message)
+void cDebugLobbyScreen::sendChat(const char* message)
 {
     cMenuSys* menus = &MenuSys;
     while (menus->MenuDepth) {
@@ -1705,9 +1705,9 @@ void cDebugLobbyScreen::func_0017E418(const char* message)
 }
 #endif
 
-INCLUDE_ASM("fe/debugfe", func_0017E490__17cDebugLobbyScreen);
+INCLUDE_ASM("fe/debugfe", acceptChallenge__17cDebugLobbyScreen);
 #ifdef SKIP_ASM
-void cDebugLobbyScreen::func_0017E490()
+void cDebugLobbyScreen::acceptChallenge()
 {
     cMenuSys* menus = &MenuSys;
     while (menus->MenuDepth) {
@@ -1718,9 +1718,9 @@ void cDebugLobbyScreen::func_0017E490()
 }
 #endif
 
-INCLUDE_ASM("fe/debugfe", func_0017E4F0__17cDebugLobbyScreen);
+INCLUDE_ASM("fe/debugfe", declineChallenge__17cDebugLobbyScreen);
 #ifdef SKIP_ASM
-void cDebugLobbyScreen::func_0017E4F0()
+void cDebugLobbyScreen::declineChallenge()
 {
     cMenuSys* menus = &MenuSys;
     while (menus->MenuDepth) {
@@ -1732,9 +1732,9 @@ void cDebugLobbyScreen::func_0017E4F0()
 }
 #endif
 
-INCLUDE_ASM("fe/debugfe", func_0017E558__17cDebugLobbyScreen);
+INCLUDE_ASM("fe/debugfe", cancelChallenge__17cDebugLobbyScreen);
 #ifdef SKIP_ASM
-void cDebugLobbyScreen::func_0017E558()
+void cDebugLobbyScreen::cancelChallenge()
 {
     cMenuSys* menus = &MenuSys;
     while (menus->MenuDepth) {

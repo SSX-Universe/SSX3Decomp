@@ -2513,7 +2513,7 @@ void cSSXScriptEngine::PlayTransportSequence(bool isGondolaSequence, bool doLeav
     }
     ReadyNISList(keNISList_AuxTransition);
     PlayNISList(keNISList_AuxTransition, false, true);
-    cAudioInterface::bxAudio()->func_0028E8C0(0x14, 1);
+    cAudioInterface::bxAudio()->OnScriptMusicEvent(0x14, 1);
 }
 #endif
 

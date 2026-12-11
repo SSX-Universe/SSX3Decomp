@@ -33,8 +33,8 @@ struct tUnknownBezierCache {
     void Init(int a, int b, int c, int d, int e, int f); // descriptive name
     void Purge(); // descriptive name
     void Reset(); // descriptive name
-    void func_00373C28(const t3Vector& u, const float (*m)[4][4], const t3Vector& v, t3Vector& out);
-    void func_00373EA8(const t4Vector& u, const float (*m)[4][4], const t4Vector& v, t3Vector& out);
+    void evalPatchPoint(const t3Vector& u, const float (*m)[4][4], const t3Vector& v, t3Vector& out);
+    void evalPatchPoint(const t4Vector& u, const float (*m)[4][4], const t4Vector& v, t3Vector& out);
     // Unnamed (not decompiled yet): fills the positions of an entry's grid (CachePatch).
     void BuildPositions(const tPatchRecord* patch, t3Vector* out, int level); // descriptive name
     void BuildUVs(const tPatchRecord* patch, t2Vector* out, int level); // descriptive name
@@ -45,8 +45,8 @@ struct tUnknownBezierCache {
     // none is free).
     int CachePatch(const tPatchRecord* patch, int level, int view, bool flag);
     // Unnamed: marks the cache entries of count list entries as used in this view (bit view, and 0xC).
-    void func_00374A88(int count, const tUnknownPatchEntry* entries, int level, int view);
-    void func_00374AE0(int count, const tUnknownMixedPatchEntry* entries, int level, int view);
+    void markUsed(int count, const tUnknownPatchEntry* entries, int level, int view);
+    void markUsed(int count, const tUnknownMixedPatchEntry* entries, int level, int view);
     void Age(); // unnamed; DrawPatches calls it in view 0
 
     /* 0x000 */ int mCacheSize[3];                     // entries per level

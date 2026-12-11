@@ -1,9 +1,9 @@
 #include "common.h"
 
-INCLUDE_ASM("_UnknownLib/func_003D1690", func_003D1690);
+INCLUDE_ASM("_UnknownLib/func_003D1690", PATHI_debugprintf);
 #ifdef SKIP_ASM
 // An empty varargs hook.
-void func_003D1690(const char* format, ...)
+void PATHI_debugprintf(const char* format, ...)
 {
 }
 #endif

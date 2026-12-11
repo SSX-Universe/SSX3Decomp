@@ -1,6 +1,6 @@
 #include "common.h"
 
-INCLUDE_ASM("_UnknownLib/func_003D2068", func_003D2068);
+INCLUDE_ASM("_UnknownLib/func_003D2068", PATHI_copyevent);
 #ifdef SKIP_ASM
 typedef struct {
     char Unknown00[0xE];
@@ -19,9 +19,9 @@ extern int D_0044F43C[];
 extern char D_00495B48[];
 
 void* memcpy(void* dest, const void* source, unsigned int size);
-void func_003D1658(char* format, int size, int left);
+void PATHI_printf(char* format, int size, int left);
 
-void* func_003D2068(tUnknown003D2068Entry* entry)
+void* PATHI_copyevent(tUnknown003D2068Entry* entry)
 {
     tUnknown0044F420* state = D_0044F420[0];
     char* end = (char*)&state->Unknown91C;
@@ -39,7 +39,7 @@ void* func_003D2068(tUnknown003D2068Entry* entry)
         return top;
     }
     if (D_0044F43C[0] & 0x120) {
-        func_003D1658(D_00495B48, size, end - top);
+        PATHI_printf(D_00495B48, size, end - top);
     }
     return 0;
 }

@@ -189,14 +189,14 @@ INCLUDE_ASM("inline/lobbyman_268890", invoke__Q28LobbyMant12LobbyFunctor1PM8Lobb
 template void LobbyMan::LobbyFunctor<&LobbyMan::onchallengestatus>::invoke(LobbyApiRefT*, LobbyApiMsgT*, void*);
 #endif
 
-INCLUDE_ASM("inline/lobbyman_268890", invoke__Q28LobbyMant12LobbyFunctor1PM8LobbyManFP8LobbyManP12LobbyApiMsgT_v0_m1_39func_0025FC20__8LobbyManP12LobbyApiMsgTP12LobbyApiRefTP12LobbyApiMsgTPv);
+INCLUDE_ASM("inline/lobbyman_268890", invoke__Q28LobbyMant12LobbyFunctor1PM8LobbyManFP8LobbyManP12LobbyApiMsgT_v0_m1_47onPrivateMessageReply__8LobbyManP12LobbyApiMsgTP12LobbyApiRefTP12LobbyApiMsgTPv);
 #ifdef SKIP_ASM
-template void LobbyMan::LobbyFunctor<&LobbyMan::func_0025FC20>::invoke(LobbyApiRefT*, LobbyApiMsgT*, void*);
+template void LobbyMan::LobbyFunctor<&LobbyMan::onPrivateMessageReply>::invoke(LobbyApiRefT*, LobbyApiMsgT*, void*);
 #endif
 
-INCLUDE_ASM("inline/lobbyman_268890", invoke__Q28LobbyMant12LobbyFunctor1PM8LobbyManFP8LobbyManP12LobbyApiMsgT_v0_m1_39func_00260C68__8LobbyManP12LobbyApiMsgTP12LobbyApiRefTP12LobbyApiMsgTPv);
+INCLUDE_ASM("inline/lobbyman_268890", invoke__Q28LobbyMant12LobbyFunctor1PM8LobbyManFP8LobbyManP12LobbyApiMsgT_v0_m1_38onRoomJoined__8LobbyManP12LobbyApiMsgTP12LobbyApiRefTP12LobbyApiMsgTPv);
 #ifdef SKIP_ASM
-template void LobbyMan::LobbyFunctor<&LobbyMan::func_00260C68>::invoke(LobbyApiRefT*, LobbyApiMsgT*, void*);
+template void LobbyMan::LobbyFunctor<&LobbyMan::onRoomJoined>::invoke(LobbyApiRefT*, LobbyApiMsgT*, void*);
 #endif
 
 INCLUDE_ASM("inline/lobbyman_268890", invoke__Q28BuddyMant12BuddyFunctor1PM8BuddyManFP8BuddyManP12BuddyApiMsgT_v0_m1_35onconnect__8BuddyManP12BuddyApiMsgTP12BuddyApiRefTP12BuddyApiMsgTPv);

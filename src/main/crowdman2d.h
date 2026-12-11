@@ -47,7 +47,7 @@ public:
     void addFlash(const t4Vector& position, int life); // adds a flash
     void add(tResourceID id);                    // adds an instance
     void remove(tResourceID id);                    // removes an instance
-    void func_00229820(tResourceID id, int mesh, int context); // gives a mesh context the crowd material
+    void setCrowdMaterial(tResourceID id, int mesh, int context); // gives a mesh context the crowd material
     void setSlot(int slot, tResourceID id);          // puts an instance in a slot
     void clearSlot(int slot);                          // frees a slot
     void renderFlashes();                                  // draws the crowd (cGame::render)

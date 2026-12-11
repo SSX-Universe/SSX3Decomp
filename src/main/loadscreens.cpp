@@ -639,7 +639,7 @@ void cGameLoadScreen::gainFocus()
     int& fogEnable = cDepthFog::m_Enable;
     fogEnable = false;
     cGraphicsMan::TheGraphicsMan->SetScreenClearColour(tRGB(0.0f, 0.0f, 0.0f));
-    cAudioInterface::bxAudio()->func_0028F768();
+    cAudioInterface::bxAudio()->StartLoadScreenLoop();
 }
 #endif
 
@@ -662,7 +662,7 @@ void cGameLoadScreen::purge()
             cGraphicsMan::TheGraphicsMan->RemoveTexture(mTexID[i]);
     }
     cGraphicsMan::TheGraphicsMan->PurgeTextures();
-    cAudioInterface::bxAudio()->func_0028FA98(1.0f);
+    cAudioInterface::bxAudio()->StopLoadScreenLoop(1.0f);
 }
 #endif
 
@@ -773,7 +773,7 @@ void cFELoadScreen::gainFocus()
     int& fogEnable = cDepthFog::m_Enable;
     fogEnable = false;
     cGraphicsMan::TheGraphicsMan->SetScreenClearColour(tRGB(0.0f, 0.0f, 0.0f));
-    cAudioInterface::bxAudio()->func_0028F768();
+    cAudioInterface::bxAudio()->StartLoadScreenLoop();
 }
 #endif
 
@@ -790,7 +790,7 @@ void cFELoadScreen::purge()
             cGraphicsMan::TheGraphicsMan->RemoveTexture(mTexID[i]);
     }
     cGraphicsMan::TheGraphicsMan->PurgeTextures();
-    cAudioInterface::bxAudio()->func_0028FA98(1.0f);
+    cAudioInterface::bxAudio()->StopLoadScreenLoop(1.0f);
 }
 #endif
 

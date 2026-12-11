@@ -12,10 +12,10 @@ struct tUnknownKeyTable {
     /* 0x4 */ int count;
 };
 
-INCLUDE_ASM("_UnknownLib/func_003AF258", func_003AF258__FP16tUnknownKeyTableUi);
+INCLUDE_ASM("_UnknownLib/func_003AF258", FindKey__FP16tUnknownKeyTableUi);
 #ifdef SKIP_ASM
 // 89.50%, see docs/problematic_functions.md. Binary search: the last record whose key is below the given one (the first when none is), 0 for an empty table.
-tUnknownKeyRecord* func_003AF258(tUnknownKeyTable* table, unsigned int key)
+tUnknownKeyRecord* FindKey(tUnknownKeyTable* table, unsigned int key)
 {
     if (table->count == 0) {
         return 0;

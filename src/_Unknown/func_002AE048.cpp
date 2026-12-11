@@ -28,9 +28,9 @@ extern int gpSndUpdateHook;
 extern SNDSERVERCLIENT gSndServerClient;
 
 extern "C" void func_004175C8();
-void func_002526B8(void* block, unsigned int size);
-extern "C" void func_002AE000();
-extern "C" void func_002AE020();
+void MEM_resize(void* block, unsigned int size);
+extern "C" void SND_free();
+extern "C" void SND_update();
 
 // Clears the music slots and bank records, installs the 100 Hz client and the update task and fills in the
 // hooks (unnamed).
@@ -46,11 +46,11 @@ extern "C" void func_002AE048(int arg, SNDSERVERCLIENT client)
     gpSndUpdateHook = arg;
     gSndServerClient = client;
     SNDSYS_add100hzclient(client);
-    SYNCTASK_add((void*)func_002AE020, 5, 100);
+    SYNCTASK_add((void*)SND_update, 5, 100);
     gpSndAbortHook = (void*)REAL_abortmessage;
     gpSndHook1 = (void*)func_004175C8;
     gpSndAllocHook = (void*)MEM_alloc;
-    gpSndHook2 = (void*)func_002526B8;
-    gpSndFreeHook = (void*)func_002AE000;
+    gpSndHook2 = (void*)MEM_resize;
+    gpSndFreeHook = (void*)SND_free;
 }
 #endif

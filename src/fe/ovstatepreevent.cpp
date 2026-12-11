@@ -140,7 +140,7 @@ void cOVState_HEAT_PREEVENT::onCreateScreen()
     text = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("topTime")));
     text->setAsciiString(formatTime(score->getCurrentHighScore(0)));
     cAudioInterface::bxAudio()->MenuSound(keMenuSoundType_IGOverlayPopup);
-    cAudioInterface::bxAudio()->func_002A31C0();
+    cAudioInterface::bxAudio()->PlayPreEventSpeech();
 }
 #endif
 
@@ -407,7 +407,7 @@ void cUnknownOVState472778::onGainFocus(cUIState* previous)
     }
 
     cAudioInterface::bxAudio()->MenuSound(keMenuSoundType_IGOverlayPopup);
-    cAudioInterface::bxAudio()->func_002A31C0();
+    cAudioInterface::bxAudio()->PlayPreEventSpeech();
 }
 #endif
 
@@ -586,7 +586,7 @@ void cUnknownOVState4726A0::onLoseFocus(cUIState* next)
     if (cGameComm::mGameComm) {
         cGameComm::mGameComm->mOverlayTimeout = -1;
     }
-    cAudioInterface::bxAudio()->func_002872A8();
+    cAudioInterface::bxAudio()->StartChallengeMusic();
 }
 #endif
 
@@ -925,7 +925,7 @@ void cUnknownOVState4725C8::onWidgetEvent(cUIThing* thing, unsigned int event)
     if (thing && event == cUIState::kONNEXT) {
         cOVStateManager::mStatus = kOVSTATUS_PURGENORMAL;
         SSXApp->getGame()->getCurrentStateInstance()->overlayDone();
-        cAudioInterface::bxAudio()->func_002872A8();
+        cAudioInterface::bxAudio()->StartChallengeMusic();
         getEngine()->getStateStack()->pop(1);
     }
 }

@@ -37,15 +37,15 @@ struct cSharedLoginMan {
     void init(); // descriptive name
     void shutdown(); // descriptive name
     void startLoad(); // starts the first request
-    void func_00265DF0();
-    void func_00265E00();
-    void func_00265E10();
-    void func_00265E20();
-    void func_00265E30();
+    void requestLoad();
+    void requestSave();
+    void requestCreate();
+    void requestDelete();
+    void requestFormat();
     int startSave(); // descriptive name
     int startCreate(); // descriptive name
     int startDelete(); // descriptive name
-    void func_00265F00();
+    void resetLogin();
 
     /* 0x0 */ int State;
     /* 0x4 */ int Unknown4;
@@ -60,29 +60,29 @@ bool sharedLoginCardChanged(cSharedLoginMan* login); // unnamed; ignores its arg
 void destroySharedLoginMan(); // unnamed
 int sharedLoginIsUnformatted(cSharedLoginMan* login); // unnamed
 bool sharedLoginIsAvailable(cSharedLoginMan* login); // unnamed; ignores its argument
-void func_00265F18(const char* string);
-void func_00265F68(const char* string);
-int func_00266010(const void* source);
-int func_00266038(const void* source);
-int func_002660A0(const void* source);
-void func_00266348();
-int func_00266358(int* status, int* value);
-int func_00266578(int error);
+void setLoginName(const char* string);
+void setLoginPassword(const char* string);
+int SFIOFreeSpaceCallback(const void* source);
+int SFIOFreeEntryCallback(const void* source);
+int SFIOUnMountCallback(const void* source);
+void SFIOSetAttrCallback();
+int SFIOProcessCallback(int* status, int* value);
+int SFIOTranslateError(int error);
 
 // The memory card callbacks the shared login library is given (SLoginInit); no source names. Size 0x48.
-void func_00265FB8(const char* dir, const void* source);
-void func_00266060(const void* source);
-void func_002660C8(const char* first, const char* second, const void* source, int size);
-void func_00266148();
-void func_00266170(const char* first, int size, const void* source);
-void func_002661D8(const char* first, const char* second, const void* source);
-void func_00266240(const char* first, const void* source);
-void func_00266320();
-void func_00266550(char* dest);
+void SFIOFindCallback(const char* dir, const void* source);
+void SFIOMountCallback(const void* source);
+void SFIOOpenCallback(const char* first, const char* second, const void* source, int size);
+void SFIOCloseCallback();
+void SFIOCreateCallback(const char* first, int size, const void* source);
+void SFIODeleteCallback(const char* first, const char* second, const void* source);
+void SFIODestroyCallback(const char* first, const void* source);
+void SFIOFlushCallback();
+void SFIOGetFileCallback(char* dest);
 // These three don't read their first argument; its type isn't known.
-void func_00266298(void* unused, char* data, int size);
-void func_002662C0(void* unused, char* data, int size);
-void func_002662E8(void* unused, int slot, int mode);
+void SFIOReadCallback(void* unused, char* data, int size);
+void SFIOWriteCallback(void* unused, char* data, int size);
+void SFIOSeekCallback(void* unused, int slot, int mode);
 struct tUnknownLoginCallbacks {
     /* 0x00 */ void (*Unknown00)(const char* dir, const void* source);
     /* 0x04 */ int (*Unknown04)(const void* source);

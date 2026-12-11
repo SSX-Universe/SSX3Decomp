@@ -1322,7 +1322,7 @@ void cFEStateCareerStats::setupFSPlatinumMedalsList()
             } else {
                 widget->setAsciiString(race->getLocationName(D_00478110[event]));
                 goal = race->getPlatinumGoal(static_cast<eBELocationID>(D_00478110[event]),
-                    static_cast<eBEEventGoal>(race->func_00145870(D_00478110[event])));
+                    static_cast<eBEEventGoal>(race->getLocationPeakSlot(D_00478110[event])));
             }
             sprintf(text, "%d", goal);
             sprintf(pointsName, "fs_points%d", i);
@@ -1526,7 +1526,7 @@ void cFEStateCareerStats::initTotalEventMedal()
         if ((i & 3) == 0) {
             event = 5;
         } else {
-            event = newRace->func_00145870(D_00478110[i]);
+            event = newRace->getLocationPeakSlot(D_00478110[i]);
         }
         if (static_cast<char>(reward->getTrackMedal(0, character, event, D_00478110[i])) == 0) {
             mbitOwnedFSMedal |= 1 << i;

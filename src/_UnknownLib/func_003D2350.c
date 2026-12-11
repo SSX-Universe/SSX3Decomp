@@ -1,7 +1,7 @@
 #include "common.h"
 #include "string.h"
 
-INCLUDE_ASM("_UnknownLib/func_003D2350", func_003D2350);
+INCLUDE_ASM("_UnknownLib/func_003D2350", PATH_addmapfile);
 #ifdef SKIP_ASM
 // A path data file's header ('PFDx', version 4); the node offsets follow it.
 typedef struct {
@@ -46,13 +46,13 @@ extern int D_0044F430;                   // the selected id
 extern unsigned char D_0044F42C;         // set once the library is initialised
 extern tUnknownPathPlayer* D_0044F420;   // the selected slot
 
-int func_003D2290(void);
-int func_003D4BB0(int id);
+int PATHI_init(void);
+int PATHI_switchvoice(int id);
 
 // 96.51%: same behaviour, see docs/problematic_functions.md. EA path library (C).
 // Gives a path data file a free player slot and finds its tables. Returns the file's project number, -1 when there
 // is no free slot or the file is not a path file, or -18 while another slot is selected.
-int func_003D2350(tUnknownPathHeader* file)
+int PATH_addmapfile(tUnknownPathHeader* file)
 {
     int result = -1;
     int slot = 4;
@@ -61,7 +61,7 @@ int func_003D2350(tUnknownPathHeader* file)
     int i;
 
     if (!D_0044F42C) {
-        func_003D2290();
+        PATHI_init();
     }
     if (D_0044F430) {
         return -0x12;
@@ -86,7 +86,7 @@ int func_003D2350(tUnknownPathHeader* file)
         memset(&D_00517610[slot], 0, sizeof(tUnknownPathPlayer));
         D_00517610[slot].file = file;
         D_00517610[slot].id = (0x10000000 << same) | (0x1000000 << project);
-        func_003D4BB0(D_00517610[slot].id);
+        PATHI_switchvoice(D_00517610[slot].id);
         player = D_0044F420;
         data = player->file;
         offsets = (short*)(data + 1);

@@ -29,12 +29,12 @@ struct tUnknownPatchEntry {
 };
 
 // An entry of the list for patches whose four lod bytes do not agree on one of those three levels. Type is 2 if
-// any lod byte is 8, else 0. DrawPatches passes it to func_0038CE20 as a tUnknownPatchEntry.
+// any lod byte is 8, else 0. DrawPatches passes it to QueueMixedPatch as a tUnknownPatchEntry.
 struct tUnknownMixedPatchEntry : public tUnknownPatchEntry {
     /* 0x10 */ unsigned char Lod[4];
 };
 
-// A patch func_0038CA70 queued without a pass (no source name).
+// A patch QueuePatches queued without a pass (no source name).
 struct tUnknownQueuedPatch {
     /* 0x0 */ short Textures[2]; // the patch's m_sTextures[0] and [1]
     /* 0x4 */ int Level;
@@ -71,7 +71,7 @@ public:
     t4Vector* GetBezST() { return mCache.Unknown190[0]; }
     t4Vector* GetBezdST() { return mCache.Unknown310[0]; }
     // Unnamed; Init calls it. It only clears the patch lists.
-    void func_0038D638();
+    void ClearPatchLists();
     // Unnamed: CheckProjectiveTexturesHits for the bounding box of the patch.
     unsigned int GetProjTexMask(tPatchRecord* patch); // descriptive name
     tUnknownVifCacheEntry* GetVifCache(int entry, int buffer);
@@ -79,13 +79,13 @@ public:
     void DrawSparkles(const tPatchRecord* patch, const tUnknownPatchEntry* entry, unsigned long*& packet); // descriptive name
     // Unnamed: sets up the sparkle draw state and queues the sparkles of patch list 3 and of the mixed list's
     // entries with a type above 0 (DrawPatches).
-    void func_0038D968(unsigned long*& packet);
+    void QueueSparkles(unsigned long*& packet);
     // Unnamed: queues a patch whose cache entry is ready: a call of its cached VIF data and the passes the patch
     // asks for, or, with none, records it in Unknown5368 (DrawPatches).
-    void func_0038CA70(int level, int index, const tUnknownPatchEntry* entry, unsigned long*& packet);
-    // Unnamed: func_0038CA70 for a level 2 patch, with an optional upload of the patch's four lod bytes and
+    void QueuePatches(int level, int index, const tUnknownPatchEntry* entry, unsigned long*& packet);
+    // Unnamed: QueuePatches for a level 2 patch, with an optional upload of the patch's four lod bytes and
     // control points first (DrawPatches passes the mixed list's).
-    void func_0038CE20(int index, const tUnknownPatchEntry* entry, const unsigned char* lod, unsigned long*& packet);
+    void QueueMixedPatch(int index, const tUnknownPatchEntry* entry, const unsigned char* lod, unsigned long*& packet);
     // Unnamed: writes a cache entry's VIF packet (DrawPatches).
     void BuildVifCache(int level, int index); // descriptive name
     // Unnamed: queues the reflection pass, which uploads the cache entry's normals and Unknown360, then starts a
@@ -130,7 +130,7 @@ public:
     /* 0x4D84 */ int Unknown4D84;
     /* 0x4D88 */ tUnknownMixedPatchEntry Unknown4D88[75];
     /* 0x5364 */ int Unknown5364;
-    // Patches func_0038CA70 queued without a pass (the count isn't known; the array is sized to fill the class).
+    // Patches QueuePatches queued without a pass (the count isn't known; the array is sized to fill the class).
     /* 0x5368 */ tUnknownQueuedPatch Unknown5368[1170];
     char Unknown9C88[0x8];
 };
@@ -138,7 +138,7 @@ public:
 // Per level, the VU1 program addresses the patch passes start (filled by func_00393048; pairs of words, of which
 // the passes read the first).
 extern int* kBezierVUProgramsByLevel[4];
-// The fourth of those tables (kBezierVUProgramsByLevel[3]), which func_0038CE20 uses directly.
+// The fourth of those tables (kBezierVUProgramsByLevel[3]), which QueueMixedPatch uses directly.
 extern int kBezierVUProgramsLevel3[24];
 // The matrix DrawPatches multiplies its camera-driven rotation by for Unknown360 (bss).
 extern t4Matrix gPatchBaseMatrix;

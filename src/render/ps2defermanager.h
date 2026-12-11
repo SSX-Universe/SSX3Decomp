@@ -68,7 +68,7 @@ struct tUnknownDeferSortSlot {
 };
 
 // One cached set of view matrices (no source name; DevvyDont uses the PSP tDeferViewState member names). Size 0x180.
-// func_003645B8 matches a set by its last four members.
+// SelectViewState matches a set by its last four members.
 struct tUnknownDeferViewState {
     /* 0x000 */ t4Matrix World;
     /* 0x040 */ t4Matrix View;
@@ -103,14 +103,14 @@ public:
     /* 0x57494 */ int Unknown57494; // used entries of Unknown57498
     /* 0x57498 */ tUnknownDeferEntry Unknown57498[0x800]; // the hash chain entries (DrawPatches adds them)
     char Unknown67498[0x674A0 - 0x67498];
-    /* 0x674A0 */ cDrawStateList* Unknown674A0[256]; // func_00394ED0's hash chains of draw state lists
+    /* 0x674A0 */ cDrawStateList* Unknown674A0[256]; // Find's hash chains of draw state lists
     /* 0x678A0 */ tUnknownDeferEntry* Buckets[256];
-    /* 0x67CA0 */ tUnknownDeferEntry* Unknown67CA0; // the last entry func_00362DE8 added
+    /* 0x67CA0 */ tUnknownDeferEntry* Unknown67CA0; // the last entry SortPackets added
     /* 0x67CA4 */ int NumSortSlots;                     // used slots of SortSlots, in draw layer order
     /* 0x67CA8 */ tUnknownDeferSortSlot SortSlots[0x400];
     /* 0x69CA8 */ sDrawState Unknown69CA8;              // the draw state the chain was last set to
     /* 0x69CBC */ unsigned int Unknown69CBC; // the address the chain was last set to (SetupDrawState)
-    /* 0x69CC0 */ int Unknown69CC0; // the current entry of ViewStates (func_003645B8)
+    /* 0x69CC0 */ int Unknown69CC0; // the current entry of ViewStates (SelectViewState)
     /* 0x69CC4 */ int mActivePortIndex; // the current scissor's index in a table; -1 for none (SetScissor)
     /* 0x69CC8 */ int Unknown69CC8;     // used entries of ViewStates
     char Unknown69CCC[0x4];
@@ -126,7 +126,7 @@ public:
     void SetScissor(const tUnknownScissor& scissor); // descriptive name
     void SetDrawState(const sDrawState& state); // unnamed: sets Unknown69CA8
     // Takes the graphics manager's view matrices (from cPS2GraphicsMan::Unknown5780; it compares 0xE0 bytes in).
-    void func_003645B8(const t4Matrix* matrices);
+    void SelectViewState(const t4Matrix* matrices);
     // Unnamed: builds the frame's DMA chain from the sorted entries, layer by layer (cPS2GraphicsMan::DrawFrame).
     void BuildChain(unsigned long** chain, unsigned int* head, char** upload, char** uploadHead); // descriptive name
     // Unnamed: resets the queue (Clear), then saves three draw states in StateSlots, each built from the
@@ -135,21 +135,21 @@ public:
     void Clear(); // unnamed: clears the packet queue and invalidates the hash tables (start of a frame)
     // Unnamed: goes through the queued packets (copied in through the scratchpad ring) and adds each one to
     // the hash tables and the sorted slots.
-    void func_00362DE8();
+    void SortPackets();
     void SetupDrawState(const cDrawStateList* drawStateList, int unknown, unsigned long** chain); // unnamed
     void RadixSortSlots();                                                     // descriptive name
-    void func_00364360(unsigned long** chain);                                     // unnamed
+    void WriteDrawState(unsigned long** chain);                                     // unnamed
     // Unnamed: writes the blend mode's part of the packet (a VU program call) at the chain for a context.
-    void func_00364CD0(int type, int mode, unsigned int call, unsigned long** chain); // writes the VU1 program set-up of a draw type
+    void WriteVu1ProgramSetup(int type, int mode, unsigned int call, unsigned long** chain); // writes the VU1 program set-up of a draw type
     // Unnamed: finds the draw state list for the state in Unknown674A0[hash], or adds it.
-    const cDrawStateList* func_00394ED0(const sDrawState* state, unsigned char hash);
+    const cDrawStateList* Find(const sDrawState* state, unsigned char hash);
 };
 
 // Unnamed (render/bxps2ds): the key an entry is sorted by, from its draw state list's layer and settings.
 int getSortKey(const cDrawStateList* drawStateList, cTexKey texKey);
 
 // Find's body (walk the bucket, move the match to the front) is out of line in retail: DrawPatches, RenderModel
-// and func_00362DE8 all call it. Its copy sits with the header's inline copies (inline/ps2defermanager_395000),
+// and SortPackets all call it. Its copy sits with the header's inline copies (inline/ps2defermanager_395000),
 // so EA likely wrote it inline in this header and GCC chose not to inline it; the body is kept in that unit
 // until the final inline pass decides how to write it.
 

@@ -4,7 +4,7 @@
 
 INCLUDE_ASM("_UnknownLib/func_003AEE30", func_003AEE30);
 #ifdef SKIP_ASM
-// The audio stream object func_003AED40 builds (name unknown).
+// The audio stream object CreateAudio builds (name unknown).
 struct tUnknown003AEE30 {
     char Unknown00[4];
     void* Unknown04; // freed through rcmp_sys

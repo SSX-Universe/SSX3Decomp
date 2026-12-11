@@ -46,7 +46,7 @@ struct tUnknownPatchInfo {
     int Unknown04[7];
 };
 
-// What func_003D11B8 fills in for the stream with the given ID (no known name).
+// What PATH_status fills in for the stream with the given ID (no known name).
 struct tUnknownStreamInfo {
     /* 0x00 */ char Unknown00[0x24];
     /* 0x24 */ int Unknown24;
@@ -160,10 +160,10 @@ int SNDBANKI_valid(int bank);                   // 0 for a usable bank, -8 when 
 void func_003C4D78(int type, void* mem);       // frees sound memory
 // Refreshes one music slot of the sound server and gives its elapsed and remaining time; -1 for an empty slot, -2
 // for one with no stream, else 0 (devvy: pathxSND_refreshPlayer; _Unknown/func_002AEC58, called by the path
-// library func_003D32B8).
+// library PATHI_beatinfo).
 int func_002AEC58(int index, int* elapsed, int* remaining);
 // Plays a bank patch or queues a file section on a sound server slot (devvy: pathxSND_play; _Unknown/func_002AE7A8,
-// called by the path library func_003D41A8).
+// called by the path library PATHI_queuenode).
 int func_002AE7A8(int index, int priority, const char* fileName, unsigned int key, int length, signed char volume,
                   int patchOffset, int purge);
 // Sets a sound server slot's volume (devvy: pathxSND_setVolume; _Unknown/func_002AF6C0).
@@ -338,22 +338,22 @@ int SNDSTRM_lowpass(int handle, int value);
 int SNDSTRM_timemult(int handle, int value);
 
 // Unnamed (0x003D0000-0x003D7FFF)
-void func_003D0D70(int id);
+void PATH_control(int id);
 // What SNDSYSI_init calls (the PSP SNDSYSI_init calls SNDMEMI_init, SNDI_randomseed, SNDI_mutexalloc,
 // SNDMEMI_allocd, SNDPLATFORM_init, SNDPLATFORM_restore, SNDI_mutexfree and SNDI_spkrconfig in the same places).
 extern signed char sndlibauthor[]; // SNDSYSI_init sets its first byte to 0x53 (not gp-addressed)
 void func_003C8468(int voice);
-unsigned int func_003D2350(int slot); // sets a slot up
-int func_003D25F0(int id, const char* path, int latency, void* stream, int requests, int unknown, char* buffer, int size);
-void func_003D1038(int id, int on);
-void func_003D11B8(int id, tUnknownStreamInfo* info);
-void func_003D15C8(int id);
-void func_003D16F0(int a, short value);
-int func_003D2A68(int id);
-void func_003D2DF8(int id, int a, int handle);
-int func_003D3030(int id);
-int func_003D3058(int count, int unknown); // a buffer size: func_002AE478() + 0x110 + count * 16, 16-aligned, plus 16
-void func_003D5508(int id, int value);
+unsigned int PATH_addmapfile(int slot); // sets a slot up
+int PATH_createstream(int id, const char* path, int latency, void* stream, int requests, int unknown, char* buffer, int size);
+void PATH_pause(int id, int on);
+void PATH_status(int id, tUnknownStreamInfo* info);
+void PATH_latency(int id);
+void PATH_event(int a, short value);
+int PATH_destroy(int id);
+void PATH_loadsubbank(int id, int a, int handle);
+int PATH_getplayer(int id);
+int PATH_streammemsize(int count, int unknown); // a buffer size: PATHI_memsize() + 0x110 + count * 16, 16-aligned, plus 16
+void PATH_volume(int id, int value);
 // EA speech library (SPCH). Names from other EA games' symbols: see docs/notes/speech_hdr.md.
 void SPCH_FreeBank(int bankHandle);
 int SPCH_Choose(int inChannel);

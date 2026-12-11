@@ -9,10 +9,10 @@
 #include "main/game.h"
 #include "replay/replay.h"
 
-INCLUDE_ASM("_Unknown/func_001E2220", func_001E2220__Fii);
+INCLUDE_ASM("_Unknown/func_001E2220", postPeakMessage2__Fii);
 #ifdef SKIP_ASM
-// func_001E20D0 for the other three categories (flags 0x22, 0x24 and 0x26).
-void func_001E2220(int peak, int second)
+// postPeakMessage for the other three categories (flags 0x22, 0x24 and 0x26).
+void postPeakMessage2(int peak, int second)
 {
     if (SSXApp->getGame()->getReplay()->isPlayback()) {
         return;

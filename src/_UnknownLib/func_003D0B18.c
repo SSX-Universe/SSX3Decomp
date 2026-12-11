@@ -1,6 +1,6 @@
 #include "common.h"
 
-INCLUDE_ASM("_UnknownLib/func_003D0B18", func_003D0B18);
+INCLUDE_ASM("_UnknownLib/func_003D0B18", PATHI_addaction);
 #ifdef SKIP_ASM
 typedef struct {
     int Unknown0;
@@ -16,7 +16,7 @@ typedef struct {
 } tUnknownQueue;
 
 // Appends an entry to the queue's ring of 64 and moves the write index on (name unknown).
-void func_003D0B18(tUnknownQueue* queue, const tUnknownEntry* entry)
+void PATHI_addaction(tUnknownQueue* queue, const tUnknownEntry* entry)
 {
     tUnknownEntry* ring = queue->Unknown10;
     unsigned int index = (queue->Unknown0C >> 16) & 0x3F;

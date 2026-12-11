@@ -1,7 +1,7 @@
 #include "common.h"
 #include "render/ps2graphicsman.h"
 
-INCLUDE_ASM("_Unknown/func_00396B40", func_00396B40__15cPS2GraphicsManf);
+INCLUDE_ASM("_Unknown/func_00396B40", InitCharMatrices__15cPS2GraphicsManf);
 #ifdef SKIP_ASM
 typedef int tUnknownQuadword __attribute__((mode(TI)));
 extern char D_1150[]; // the VU1 microprogram address the packet calls (an absolute symbol)
@@ -9,7 +9,7 @@ extern char D_1150[]; // the VU1 microprogram address the packet calls (an absol
 // Starts a character model batch: sets the top draw state's mode bits to 6, points it at the packet cursor and
 // writes a 12 quadword packet (a GIF/VIF header, the ten quadwords of irradiance at 0x6BB0 and a call of the
 // microprogram D_1150); the scale is ignored (devvy: cPS2GraphicsMan::InitCharMatrices).
-void cPS2GraphicsMan::func_00396B40(float scale)
+void cPS2GraphicsMan::InitCharMatrices(float scale)
 {
     sDrawState* state = m_pCurrentDrawState;
     unsigned int addressMask = 0x3FFFFFFF;

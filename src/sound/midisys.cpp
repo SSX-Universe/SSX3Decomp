@@ -52,7 +52,7 @@ static inline char*& midiData(cCrowdSys* sys, int inst)
 
 // Plays the MIDI sequence of the current play-options level (cMidiSys_PlayMidi in the DevvyDont decomp; name kept
 // func_): scales its volume, starts it when its bank is loaded and it has no radius, gives it a MIDI monitor, posts
-// its echoes (func_002A8B28) and closes the level. Returns the sound handle, or -1.
+// its echoes (EchoCallback) and closes the level. Returns the sound handle, or -1.
 // 96.53%, see docs/problematic_functions.md.
 int cCrowdSys::MIDI_Play()
 {
@@ -94,7 +94,7 @@ int cCrowdSys::MIDI_Play()
             }
             MONITOR_Create(delayTime,
                            reinterpret_cast<int (cController::*)(cController&, cMonitorInstance*)>(
-                               &cCrowdSys::func_002A8B28),
+                               &cCrowdSys::EchoCallback),
                            OPTS_GetVolControl(), midiBank(this, inst), reinterpret_cast<int>(midiData(this, inst)),
                            vol, 0);
         }

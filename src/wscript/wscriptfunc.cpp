@@ -1705,7 +1705,7 @@ static inline void sectionCommand(int location, int cmd, int modeNum)
         break;
     case 3:
         SSXApp->getGame()->setState(0xE, 2, false);
-        cAudioInterface::bxAudio()->func_002A49E8();
+        cAudioInterface::bxAudio()->StartSpeechCooldown();
         break;
     case 4:
         SSXApp->getGame()->setState(0xE, 0, false);
@@ -2199,7 +2199,7 @@ luno::cLunoVar Crowd2dFunc(int numArgs, luno::cLunoCArg* args)
         int context = params->Context;
         tResourceID id = inst->m_RID;
         if (cmd == 0) {
-            TheCrowdMan2d->func_00229820(id, mesh, context);
+            TheCrowdMan2d->setCrowdMaterial(id, mesh, context);
         } else if (cmd == 1) {
         } else if (cmd == 2) {
             TheCrowdMan2d->add(id);
@@ -2793,7 +2793,7 @@ luno::cLunoVar MessageCenterFunc(int numArgs, luno::cLunoCArg* args)
     cBENetworkInterface* network =
         static_cast<cBENetworkInterface*>(SSXApp->getBE()->getInterface(kInt_Network));
     if (!network->getIsNetworkGame()) {
-        func_001E3510(titleId, msgId);
+        addMessage(titleId, msgId);
     }
     return D_004C9098;
 }

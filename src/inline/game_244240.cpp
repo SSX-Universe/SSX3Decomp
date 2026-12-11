@@ -197,7 +197,7 @@ INCLUDE_ASM("inline/game_244240", Callbackpdate__17cMCOverlayManageri);
 
 INCLUDE_ASM("inline/game_244240", stopSyncInput__9cGameComm);
 
-INCLUDE_ASM("inline/game_244240", func_00244888__5cGame);
+INCLUDE_ASM("inline/game_244240", updateStreamFocus__5cGame);
 
 INCLUDE_ASM("inline/game_244240", _$_23cAIVisualEffectsObjNode);
 

@@ -4,18 +4,18 @@
 #include "render/bxps2tex.h"
 #include "render/screentint.h"
 
-INCLUDE_ASM("_Unknown/func_003904A0", func_003904A0__15cPS2GraphicsManiPPUlPPc);
+INCLUDE_ASM("_Unknown/func_003904A0", QueueScreenTintPass__15cPS2GraphicsManiPPUlPPc);
 #ifdef SKIP_ASM
 // Queues the screen tint pass of the view on the scratchpad ring (devvy: queueScreenTintPass): nothing when the tint
 // is off or still at its neutral setting (colour 1, 1, 1 and fill 0, 0, 0), refreshing the view's setting from the
 // statics first when OverrideWP is set.
-void cPS2GraphicsMan::func_003904A0(int index, unsigned long** chain, char** upload)
+void cPS2GraphicsMan::QueueScreenTintPass(int index, unsigned long** chain, char** upload)
 {
     if (cScreenTint::Enable() == 0) {
         return;
     }
     if (cScreenTint::OverrideWP() != 0) {
-        func_00390458(index);
+        SaveScreenTint(index);
     }
     tUnknownScreenTintState* state = &Unknown6CA4[index];
     if (state->ColourR == 1.0f && state->ColourG == 1.0f && state->ColourB == 1.0f && state->FillR == 0.0f &&
@@ -24,8 +24,8 @@ void cPS2GraphicsMan::func_003904A0(int index, unsigned long** chain, char** upl
     }
     tUnknownScratchpadRing* ring = SPRMan;
     char* packet = ring->GetBuffer(*upload, -1, 0);
-    func_003905E8(index, &packet);
+    DrawScreenTintPass(index, &packet);
     *upload = ring->FlushTo(packet, 4);
-    mpTexMan->func_00368138(*chain);
+    mpTexMan->appendUploadPacket(*chain);
 }
 #endif

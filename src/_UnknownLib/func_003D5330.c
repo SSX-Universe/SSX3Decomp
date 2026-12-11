@@ -1,6 +1,6 @@
 #include "common.h"
 
-INCLUDE_ASM("_UnknownLib/func_003D5330", func_003D5330);
+INCLUDE_ASM("_UnknownLib/func_003D5330", PATH_numtracks);
 #ifdef SKIP_ASM
 // Only what this function uses is declared (no source names).
 typedef struct {
@@ -15,7 +15,7 @@ typedef struct {
 extern tUnknownPathSlot D_00517610[4];
 
 // Counts the entries in use across the slots whose bit (0x1000000 << slot) is set in the mask.
-int func_003D5330(unsigned int mask)
+int PATH_numtracks(unsigned int mask)
 {
     int count = 0;
     int i;

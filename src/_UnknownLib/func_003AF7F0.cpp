@@ -16,9 +16,9 @@ void func_003B03F0(char* settings, char value);
 void func_003B03F8(char* settings, char value);
 void func_003B0400(char* settings, char value);
 void func_003B0408(char* settings, char value);
-unsigned int func_003AF428(char* text, unsigned int length);
-bool func_003AF560(char** text, unsigned int* length, int* result);
-void func_003AF670(char** text, unsigned int* length, char** words, unsigned int* lengths, unsigned int count,
+unsigned int ParseJustify(char* text, unsigned int length);
+bool ParseInt(char** text, unsigned int* length, int* result);
+void ParseKeyword(char** text, unsigned int* length, char** words, unsigned int* lengths, unsigned int count,
                    unsigned int* index);
 
 INCLUDE_ASM("_UnknownLib/func_003AF7F0", func_003AF7F0__21tUnknownSubtitleArrayPcUi);
@@ -79,7 +79,7 @@ void tUnknownSubtitleArray::func_003AF7F0(char* text, unsigned int length)
                 char* at = c;
                 unsigned int left = length - pos;
                 unsigned int index;
-                func_003AF670(&at, &left, words.word, lengths, 13, &index);
+                ParseKeyword(&at, &left, words.word, lengths, 13, &index);
                 if (index != 0xFFFFFFFF) {
                     headerRow = rows;
                 }
@@ -106,7 +106,7 @@ void tUnknownSubtitleArray::func_003AF7F0(char* text, unsigned int length)
         tUnknownSubtitle* subtitle = subtitles;
         raw[0] = count;
         while (n != -1) {
-            func_003B0340(subtitle);
+            InitSubtitle(subtitle);
             n--;
             subtitle++;
         }
@@ -133,7 +133,7 @@ void tUnknownSubtitleArray::func_003AF7F0(char* text, unsigned int length)
             unsigned int left = length - pos;
             unsigned int index;
             lineStart = 0;
-            func_003AF670(&at, &left, words.word, lengths, 13, &index);
+            ParseKeyword(&at, &left, words.word, lengths, 13, &index);
             switch (index) {
                 case 0:
                     columns[0] = column;
@@ -208,35 +208,35 @@ void tUnknownSubtitleArray::func_003AF7F0(char* text, unsigned int length)
                 char* at = text + pos;
                 unsigned int left = length - pos;
                 int value = Subtitles[PreviousRow(row)].Unknown14;
-                func_003AF560(&at, &left, &value);
+                ParseInt(&at, &left, &value);
                 func_003B03D0(reinterpret_cast<int*>(&Subtitles[row]), value);
             } else if (column == columns[1]) {
                 char* at = text + pos;
                 unsigned int left = length - pos;
                 int value = Subtitles[PreviousRow(row)].Unknown10;
-                func_003AF560(&at, &left, &value);
+                ParseInt(&at, &left, &value);
                 func_003B03C8(reinterpret_cast<int*>(&Subtitles[row]), value);
             } else if (column == columns[2]) {
                 char* at = text + pos;
                 unsigned int left = length - pos;
                 int value = Subtitles[PreviousRow(row)].Unknown08;
-                func_003AF560(&at, &left, &value);
+                ParseInt(&at, &left, &value);
                 func_003B03B8(reinterpret_cast<int*>(&Subtitles[row]), value);
             } else if (column == columns[3]) {
                 char* at = text + pos;
                 unsigned int left = length - pos;
                 int value = Subtitles[PreviousRow(row)].Unknown0C;
-                func_003AF560(&at, &left, &value);
+                ParseInt(&at, &left, &value);
                 func_003B03C0(reinterpret_cast<int*>(&Subtitles[row]), value);
             } else if (column == columns[4]) {
-                int value = func_003AF428(text + pos, length - pos);
+                int value = ParseJustify(text + pos, length - pos);
                 if (value != -1) {
                     func_003B03D8(reinterpret_cast<int*>(&Subtitles[row]), value);
                 } else {
                     func_003B03D8(reinterpret_cast<int*>(&Subtitles[row]), Subtitles[PreviousRow(row)].Unknown18);
                 }
             } else if (column == columns[5]) {
-                int value = func_003AF428(text + pos, length - pos);
+                int value = ParseJustify(text + pos, length - pos);
                 if (value != -1) {
                     func_003B03E0(reinterpret_cast<int*>(&Subtitles[row]), value);
                 } else {
@@ -246,43 +246,43 @@ void tUnknownSubtitleArray::func_003AF7F0(char* text, unsigned int length)
                 char* at = text + pos;
                 unsigned int left = length - pos;
                 int value = Subtitles[PreviousRow(row)].Unknown20;
-                func_003AF560(&at, &left, &value);
+                ParseInt(&at, &left, &value);
                 func_003B03E8(reinterpret_cast<int*>(&Subtitles[row]), value);
             } else if (column == columns[7]) {
                 char* at = text + pos;
                 unsigned int left = length - pos;
                 int value = Subtitles[PreviousRow(row)].Unknown00;
-                func_003AF560(&at, &left, &value);
+                ParseInt(&at, &left, &value);
                 func_003B03A8(reinterpret_cast<int*>(&Subtitles[row]), value);
             } else if (column == columns[8]) {
                 char* at = text + pos;
                 unsigned int left = length - pos;
                 int value = Subtitles[PreviousRow(row)].Unknown04;
-                func_003AF560(&at, &left, &value);
+                ParseInt(&at, &left, &value);
                 func_003B03B0(reinterpret_cast<int*>(&Subtitles[row]), value);
             } else if (column == columns[9]) {
                 char* at = text + pos;
                 unsigned int left = length - pos;
                 int value = Subtitles[PreviousRow(row)].Unknown24;
-                func_003AF560(&at, &left, &value);
+                ParseInt(&at, &left, &value);
                 func_003B03F0(reinterpret_cast<char*>(&Subtitles[row]), value);
             } else if (column == columns[10]) {
                 char* at = text + pos;
                 unsigned int left = length - pos;
                 int value = Subtitles[PreviousRow(row)].Unknown25;
-                func_003AF560(&at, &left, &value);
+                ParseInt(&at, &left, &value);
                 func_003B03F8(reinterpret_cast<char*>(&Subtitles[row]), value);
             } else if (column == columns[11]) {
                 char* at = text + pos;
                 unsigned int left = length - pos;
                 int value = Subtitles[PreviousRow(row)].Unknown26;
-                func_003AF560(&at, &left, &value);
+                ParseInt(&at, &left, &value);
                 func_003B0400(reinterpret_cast<char*>(&Subtitles[row]), value);
             } else if (column == columns[12]) {
                 char* at = text + pos;
                 unsigned int left = length - pos;
                 int value = Subtitles[PreviousRow(row)].Unknown27;
-                func_003AF560(&at, &left, &value);
+                ParseInt(&at, &left, &value);
                 func_003B0408(reinterpret_cast<char*>(&Subtitles[row]), value);
             }
             column = next;

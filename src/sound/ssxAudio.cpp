@@ -189,7 +189,7 @@ cSSXAudio::cSSXAudio(int maxBanks, int numStreams, eSOUNDDEF_MODE mode)
     SetCurrVolume(keVolumeControl_Master, 10.0f / 11.0f);
     mPreset = 0;
     SetPreset(0);
-    func_00289470();
+    LoadSongNames();
     func_00289520(Unknown60A4[0]);
     LoadMixes();
     InitAttachedSounds();
@@ -212,11 +212,11 @@ cSSXAudio::cSSXAudio(int maxBanks, int numStreams, eSOUNDDEF_MODE mode)
     for (int l = 22; l >= 0; l--) {
         Unknown579C[l] = 0;
     }
-    func_002A4590(1);
-    func_0029ED90(0);
+    ResetResultsSpeech(1);
+    OpenSpeechLanguage(0);
     SPEECH_Init();
     SPEECH_CreateChannel(0, 0, (int)D_004A3568, (int)GetCurrAppliedVolumePtr(keVolumeControl_Character, 0), 1, -1);
-    func_0028F700();
+    LoadTransitionBank();
 }
 #endif
 
@@ -226,7 +226,7 @@ INCLUDE_ASM("sound/ssxAudio", _$_9cSSXAudio);
 // destructor also stops EATrax; mPlayHistory's destructor is inlined here.
 cSSXAudio::~cSSXAudio()
 {
-    func_0028F730();
+    MusicDeInit();
     SNDSYS_removeuserdataclient(HandleUserChunk);
     GetSpeechSys()->SPEECH_Deinit();
     if (Unknown5728) {
@@ -355,10 +355,10 @@ void cSSXAudio::Update(float elapsed, bool unused)
     UpdateDuck();
     UpdateMix();
     if (cAudioInterface::getApp()->getGame()) {
-        func_0028C8C8();
+        UpdateMusic();
         if (mUpdateState == 6) {
             if (!mAudioPaused) {
-                func_0028F000();
+                UpdateMusicFadeIn();
             }
             PlayHistoryUpdate();
             if (cAudioInterface::getGame()->mCurrentStateID == 4) {
@@ -367,7 +367,7 @@ void cSSXAudio::Update(float elapsed, bool unused)
                 ResetLift();
             }
             UpdateAttachedSounds();
-            func_0028E100();
+            UpdateMusicRequest();
             UpdateTrackBanks();
             UpdateBoostBar();
             UpdateLandedUber();
@@ -474,7 +474,7 @@ void cSSXAudio::FrontEndLoad()
     }
     DuckToStream(3, 0.5f, 1.0f);
     GetMusicSys()->unknownSlot2(D_004A3598, 12, GetCurrAppliedVolumePtr(keVolumeControl_Music, 0), 1);
-    GetMusicSys()->func_002B49C0(301);
+    GetMusicSys()->SetStreamVolume(301);
     Unknown6290 = 10;
     Unknown6090 = Unknown608C;
     ResumeAudio();
@@ -589,7 +589,7 @@ void cSSXAudio::InGameLoad()
     } else {
         reinterpret_cast<cCrowdSys*>(this)->CROWD_Init(kpCrowdConfigFilename, world, 1, 5);
     }
-    func_0029F3F8(0);
+    LoadGruntBank(0);
     Unknown627C = 1;
 }
 #endif
@@ -603,15 +603,15 @@ void cSSXAudio::InGameInit()
     int identity = cAudioInterface::getAI()->getRider(0)->getIdentity();
     unsigned long playList = reward->getPlayList(0, identity);
     int radioMode = reward->getRadioMode(0, identity);
-    func_0028BF78(radioMode);
-    func_0028C2D0(playList);
-    if (!Unknown418 || GetMusicSys()->func_002B49E0() != 401) {
-        func_0028D488();
+    SetMusicMode(radioMode);
+    SetPlaylist(playList);
+    if (!Unknown418 || GetMusicSys()->MUSIC_GetState() != 401) {
+        PickRandomSong();
         cBENewRaceInterface* race = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
         if (race->getGamePath() == 0) {
-            func_0028CF98(0, 0, -1, 0);
+            StartEventMusic(0, 0, -1, 0);
         } else {
-            func_0028CF98(0x24, 0, -1, 0);
+            StartEventMusic(0x24, 0, -1, 0);
         }
     }
     ResetLift();
@@ -640,9 +640,9 @@ void cSSXAudio::InGameInit()
                                                                static_cast<eBELocationID>(location));
         }
     }
-    func_0028DF08();
+    ResetMusicState();
     StartEvent();
-    func_002A4A78();
+    StartDJIntro();
 }
 #endif
 
@@ -654,7 +654,7 @@ void cSSXAudio::InGameDeInit()
     SetAudioUpdateState(DEFAULT_UPDATE);
     GetMusicSys()->MUSIC_Stop();
     StopTone(0.0f);
-    func_002A4550();
+    ResetSpeechFlags();
     StopAllRiderSounds();
     delete Unknown625C[0];
     Unknown625C[0] = 0;
@@ -691,7 +691,7 @@ void cSSXAudio::InGamePurge()
     GetStreamSys()->BANK_DeallocMem(3);
     GetStreamSys()->BANK_DeallocMem(12);
     GetStreamSys()->ASYNCSYS_DeInit();
-    func_0029F5E0();
+    UnloadGruntBanks();
 }
 #endif
 
@@ -766,35 +766,35 @@ void cSSXAudio::OnFinishEvent(cRider* rider)
         int heat = SSXApp->getGameManager()->iHeatNum;
         cBENewRaceInterface* race = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
         if (static_cast<unsigned int>(race->getGameMode() - 2) < 2 && heat < nextHeat) {
-            if (func_0028D960()) {
+            if (IsMusicModeOn()) {
                 GetMusicSys()->unknownSlot4(0x24);
                 plainFinish = false;
                 Unknown627C = 0;
             }
         }
         if (plainFinish) {
-            if (func_0028D960()) {
+            if (IsMusicModeOn()) {
                 GetMusicSys()->unknownSlot4(10);
             }
         }
         race = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
         if (!rider->DidNotFinish) {
-            if (func_002A4078()) {
+            if (IsRaceEvent()) {
                 func_002A3708(rider);
             } else if (race->getGamePath() == 2) {
                 if (cAudioInterface::getAI()->isRaceFinished()) {
                     func_002A3708(rider);
                 } else {
-                    func_002A34D0(rider, false, -1);
+                    FinishPASpeech(rider, false, -1);
                 }
             } else if (heat < 3) {
-                func_002A34D0(rider, false, -1);
+                FinishPASpeech(rider, false, -1);
             } else {
                 func_002A3708(rider);
             }
         }
         if (race->getGamePath() == 0) {
-            func_002A45C0();
+            OnFinishResultsSpeech();
         }
     }
 }
@@ -805,7 +805,7 @@ INCLUDE_ASM("sound/ssxAudio", RestartEvent__9cSSXAudio);
 void cSSXAudio::RestartEvent()
 {
     ResetAudioVariables();
-    if (!func_002A4040()) {
+    if (!IsFreeride()) {
         if (!PlayHistoryExists(0, 0)) {
             PlayHistoryAdd(0, 0, -1, 0, 0);
         }
@@ -818,8 +818,8 @@ INCLUDE_ASM("sound/ssxAudio", PartialRestart__9cSSXAudio);
 void cSSXAudio::PartialRestart()
 {
     ResetAudioVariables();
-    if (func_002A4168() || func_002A41D8()) {
-        if (!func_002A4040() && Unknown5824 >= SSXApp->getGameManager()->iNextHeat) {
+    if (IsBigAirEvent() || IsSuperpipeEvent()) {
+        if (!IsFreeride() && Unknown5824 >= SSXApp->getGameManager()->iNextHeat) {
             if (!PlayHistoryExists(0, 0)) {
                 PlayHistoryAdd(0, 0, -1, 0, 0);
             }
@@ -851,10 +851,10 @@ void cSSXAudio::ResetAudioVariables()
 }
 #endif
 
-INCLUDE_ASM("sound/ssxAudio", func_002872A8__9cSSXAudio);
+INCLUDE_ASM("sound/ssxAudio", StartChallengeMusic__9cSSXAudio);
 #ifdef SKIP_ASM
 // Called as an event starts: queues the free ride music and speech.
-void cSSXAudio::func_002872A8()
+void cSSXAudio::StartChallengeMusic()
 {
     Unknown582C = cAudioInterface::getGame()->getAI()->getAITick();
     cBENewRaceInterface* race = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
@@ -864,8 +864,8 @@ void cSSXAudio::func_002872A8()
         if (Unknown418) {
             music->unknownSlot4(0);
         } else {
-            func_0028D488();
-            func_0028CF98(0, 0, -1, 0);
+            PickRandomSong();
+            StartEventMusic(0, 0, -1, 0);
         }
         if (!PlayHistoryExists(0, 0)) {
             int event = race->getGameEvent();
@@ -932,9 +932,9 @@ void cSSXAudio::SetCharacterVolume(int volume)
 }
 #endif
 
-INCLUDE_ASM("sound/ssxAudio", func_00287558__9cSSXAudiob);
+INCLUDE_ASM("sound/ssxAudio", SetUseDJSpeech__9cSSXAudiob);
 #ifdef SKIP_ASM
-void cSSXAudio::func_00287558(bool useDJSpeech)
+void cSSXAudio::SetUseDJSpeech(bool useDJSpeech)
 {
     if (useDJSpeech && Unknown608C != 2 && Unknown608C != 3) {
         SetCurrVolume(keVolumeControl_DJ, GetCurrSetVolume(keVolumeControl_Music));
@@ -1012,7 +1012,7 @@ void cSSXAudio::SetCurrVolume(eVolumeControl control, float volume)
     case keVolumeControl_Music:
         info.mSetVolume = volume;
         info.mCurVolume = volume * gMusicScaling;
-        GetMusicSys()->func_002B4388();
+        GetMusicSys()->MUSIC_Update();
         break;
     case keVolumeControl_DJ:
         info.mSetVolume = volume;
@@ -1058,7 +1058,7 @@ void cSSXAudio::SetCurrVolume(eVolumeControl control, float volume)
         SNDmastervol(static_cast<char>(info.mAppliedVolume * 127.0f));
         break;
     case keVolumeControl_Music:
-        GetMusicSys()->func_002B4388();
+        GetMusicSys()->MUSIC_Update();
         break;
     case keVolumeControl_Character:
         mCharacterAppliedVolume[0] = info.mAppliedVolume * gMobyScaling;
@@ -1770,9 +1770,9 @@ int cSSXAudio::HandleDelayMonitorTriggers()
 }
 #endif
 
-INCLUDE_ASM("sound/ssxAudio", func_00289470__9cSSXAudio);
+INCLUDE_ASM("sound/ssxAudio", LoadSongNames__9cSSXAudio);
 #ifdef SKIP_ASM
-void cSSXAudio::func_00289470()
+void cSSXAudio::LoadSongNames()
 {
     if (BXFILE_exists(kpPlaylistConfigFilename)) {
         FileParser file(kpPlaylistConfigFilename, 0x100);
@@ -1853,7 +1853,7 @@ void cSSXAudio::ApplyRMSData()
                     float highDuck;
                     // Cases 3 and the default are the same code: retail still has the dead `li v0, 3` of the
                     // case 3 compare, which only goes away when the two arms are merged late.
-                    switch (func_0029F088(0)) {
+                    switch (GetSpeechInstanceBank(0)) {
                     case 2:
                         low = 0;
                         middle = 0;
@@ -1939,9 +1939,9 @@ void cSSXAudio::UpdateAudioWorldPainter(cRider* rider)
     unsigned int view = rider->getViewIndex();
     if (view < 2) {
         t4Vector position = rider->getPosition();
-        if (func_0028D960()) {
+        if (IsMusicModeOn()) {
             float travel = -99999.0f;
-            func_0028D988(rider, Unknown625C[view]->queryPosition(position.x, position.y, travel));
+            ReactToWPMusicEvent(rider, Unknown625C[view]->queryPosition(position.x, position.y, travel));
             ReactToWPMixEvent(rider, mpMixQuery[view]->queryPosition(position.x, position.y, travel));
         }
         if (NeedWPAmbience()) {
@@ -1967,12 +1967,12 @@ void cSSXAudio::ReactToWPAmbienceEvent(cRider* rider, const tWPInGameData* data)
         int event = const_cast<tWPInGameData*>(data)->BankID();
         if (event != -1) {
             if (event == 31) {
-                if (GetMusicSys()->func_002B49E0() != 101) {
-                    func_0028CF98(0, 0, 1, 0);
+                if (GetMusicSys()->MUSIC_GetState() != 101) {
+                    StartEventMusic(0, 0, 1, 0);
                 }
             } else if (event == 32) {
-                if (GetMusicSys()->func_002B49E0() != 102) {
-                    func_0028CF98(0, 0, 2, 0);
+                if (GetMusicSys()->MUSIC_GetState() != 102) {
+                    StartEventMusic(0, 0, 2, 0);
                 }
             } else if (event != 33) {
                 GetMusicSys()->unknownSlot4(event);
@@ -2034,7 +2034,7 @@ void cSSXAudio::ResumeAudio()
         mAudioPaused = false;
         if (Unknown5828) {
             SPEECH_Purge(GetSpeechSys(), 0);
-            func_002A4550();
+            ResetSpeechFlags();
             Unknown5828 = 0;
         }
     }

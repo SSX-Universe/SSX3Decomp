@@ -100,14 +100,14 @@ class cCrowdSys : public cMidiSys {
 public:
     cCrowdSys(int maxBanks, int unknown, eSOUNDDEF_MODE mode);
     ~cCrowdSys();
-    // Slot 2 of the primary vtable (0x4837F8), pure here: cSSXAudio::func_00290FD0 is the only override, and
+    // Slot 2 of the primary vtable (0x4837F8), pure here: cSSXAudio::GetCrowdTrickLevel is the only override, and
     // cController, between them, shares this vtable. With -fno-rtti this slot is what gives cCrowdSys its own vtable.
-    virtual int func_00290FD0(int view, int* pitch, int* volume) = 0;
+    virtual int GetCrowdTrickLevel(int view, int* pitch, int* volume) = 0;
     void CROWD_Free(); // frees the instances and the loaded files (unnamed)
     void CROWD_StopAll(); // stops every instance, then the crowd swell callbacks (unnamed)
     // The crowd loops' monitor callback (pointer to member D_004A3700): forwards to the instance in the
     // monitor's mPtr. Unnamed.
-    void func_002A77A8(cBankMonitorInstance* monitor, float delta);
+    void UpdateSwellCallback(cBankMonitorInstance* monitor, float delta);
     tUnknownCrowdData* CROWD_GetData(eCrowdIntensity intensity);
     void CROWD_Update(); // updates every instance
     // Creates the instances and reads the "GLOBAL" and level sections of the config file.
@@ -136,12 +136,12 @@ public:
     void CROWD_StopAnticipate(int instance); // descriptive name
     // An instance's crowd intensity (its Unknown18C), or 0 past the last one; the 2D crowd manager uses it as its
     // level (unnamed).
-    int func_002A77C8(int instance);
+    int GetInstanceIntensity(int instance);
     void MIDI_Open(int bank, char* data); // in _Unknown/MIDI_Open
     int MIDI_Play();                      // plays it with the current options (_Unknown/MIDI_Play)
-    // The MIDI echo monitor callback (_Unknown/func_002A8B28): plays the monitor sequence again at its volume through
+    // The MIDI echo monitor callback (_Unknown/EchoCallback): plays the monitor sequence again at its volume through
     // gpCrowdSys; this is unused.
-    int func_002A8B28(struct tUnknownEchoMonitor* monitor);
+    int EchoCallback(struct tUnknownEchoMonitor* monitor);
 
     // cMidiSys up to 0x14: cBankSys::mBank and mPatch (per play-options level: the bank and sound id of the
     // sound being started) at 0x4 and 0x8.

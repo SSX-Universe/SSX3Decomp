@@ -1,6 +1,6 @@
 #include "common.h"
 
-INCLUDE_ASM("_UnknownLib/func_003D1A88", func_003D1A88);
+INCLUDE_ASM("_UnknownLib/func_003D1A88", PATH_numevents);
 #ifdef SKIP_ASM
 typedef struct {
     char Unknown00[0x30];
@@ -19,20 +19,20 @@ extern unsigned char D_0044F42C[];
 extern int D_0044F430[];
 extern tUnknown0044F420* D_0044F420[];
 
-int func_003D5450(int value);
+int PATHI_switchproject(int value);
 
-int func_003D1A88(unsigned int handle)
+int PATH_numevents(unsigned int handle)
 {
     int count = 0;
     int i;
     int j;
-    if (!D_0044F42C[0] || D_0044F430[0] || !func_003D5450(-1)) {
+    if (!D_0044F42C[0] || D_0044F430[0] || !PATHI_switchproject(-1)) {
         return -0x12;
     }
     handle &= 0x0F000000;
     for (i = 0; i < 4; i++) {
         if (D_00517610[i].Unknown34 && (D_00517610[i].Unknown30 & handle)) {
-            if (func_003D5450((unsigned char)i)) {
+            if (PATHI_switchproject((unsigned char)i)) {
                 for (j = 0; j < 0x10; j++) {
                     if (D_0044F420[0]->UnknownDC[j]) {
                         count++;

@@ -23,7 +23,7 @@ void updateMessages()
         }
         int tick = cAppMan::TheAppMan->Tick;
         if (tick - gLastMessageUpdateTick > 600) {
-            func_001E14C0(1);
+            postDueCategoryMessages(1);
             gLastMessageUpdateTick = tick;
         }
     }

@@ -12,11 +12,11 @@ INCLUDE_ASM("_Unknown/func_00320550", func_00320550__Fii);
 #include "bx/dynamicmem.h"
 #include "bx/ps2main.h"
 
-int* func_00316A00(int* record);
+int* initBlockManRecord(int* record);
 
-// The block manager's record (gBlockMan in DevvyDont), set up by func_00316A00 (no source name).
+// The block manager's record (gBlockMan in DevvyDont), set up by initBlockManRecord (no source name).
 struct tUnknownBlockManRecord {
-    tUnknownBlockManRecord() { func_00316A00(Unknown00); }
+    tUnknownBlockManRecord() { initBlockManRecord(Unknown00); }
     int Unknown00[6];
 };
 tUnknownBlockManRecord gBlockManRecord;

@@ -450,7 +450,7 @@ void cSpeechSys::SPEECH_Init()
     int sampleDataRate = SPCH_GetSampleDataRate(0x5622, 0x10, 1);
     int random = SndRand();
     bxLogPrint("SPCH_Init: rNum=%d\n", random);
-    SPCH_Init(func_002AF8A8, random, sampleDataRate);
+    SPCH_Init(findSpeechBank, random, sampleDataRate);
     int size = SPCH_GetBankPtrMemSize(500);
     mBankMem = MEM_alloc("bank mem", size, 0);
     SPCH_InitBankMem(500, mBankMem);

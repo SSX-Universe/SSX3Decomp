@@ -53,12 +53,12 @@ public:
     virtual void func_001AF3E0(cUIState* state, unsigned int event);
     // Unnamed (see docs/unnamed_symbols.md).
     void lockSettings(bool locked); // descriptive name
-    void func_001AF688();
+    void showChallengeOptions();
     void applySettings(); // writes the chosen settings to the back end
     void setRankedSettings(bool ranked); // descriptive name
     void showArrows(cUIThing* widget, bool visible); // descriptive name
     void fillSettingsText(class cBENewRaceInterface* newRace, cUIScreen* screen); // fills the settings
-    void func_001AF568(); // shows that the challenge was sent
+    void showChallengeSent(); // shows that the challenge was sent
 
     /* 0x6D0 */ bool Unknown6D0; // set while the challenge is sent (a 4-byte PS2 bool)
     /* 0x6D4 */ int Unknown6D4;
@@ -114,10 +114,10 @@ public:
     virtual void onWidgetEvent(cUIThing* widget, unsigned int event);
     virtual int onNetEvent(int event, void* data); // descriptive name
     // Unnamed (see docs/unnamed_symbols.md).
-    void func_001B1F18(cUIState* state, unsigned int event);
+    void onAbortPopupEvent(cUIState* state, unsigned int event);
     void showOpponentChar(int index); // descriptive name
     // Moves the player's or the opponent's frame two draw layers up (selected) or down.
-    void func_001B1A08(bool selected, bool opponent);
+    void raiseFrame(bool selected, bool opponent);
     void showPlayerName(); // descriptive name
     void updateRiderFrames(int selected, int unknown); // descriptive name
     void showRiderFrame(int index, int unknown, bool selected); // descriptive name
@@ -151,11 +151,11 @@ public:
     // Unnamed (see docs/unnamed_symbols.md).
     void addChatMessage(tUnknownChatMessage* message); // adds "name: text" to the chat window
     void onKeyboardDone(); // descriptive name
-    void func_001B3D20(int item, bool unknown); // for the entry of "PlayerListItem00" to "05"
+    void fillPlayerRow(int item, bool unknown); // for the entry of "PlayerListItem00" to "05"
     // Selects the named player in PlayerListMenu.
     void selectPlayer(const char* name); // descriptive name
     void fillPlayerList(int arg); // descriptive name
-    void func_001B35B0(cUIState* state, unsigned int event);
+    void onPlayerOptionsPopupEvent(cUIState* state, unsigned int event);
     void func_001B3760(cUIState* state, unsigned int event);
     void func_001B37D8(cUIState* state, unsigned int event);
     void updatePlayerList(); // descriptive name
@@ -249,25 +249,25 @@ public:
 
     // Unnamed (see docs/unnamed_symbols.md).
     void func_001B4198();
-    void func_001B43A8();
+    void checkCard();
     // Shows the popup of the given id (miMiscData) and kind; arg is -1 when unused.
     void showCardPopup(int id, int kind, int arg); // descriptive name
     void readNetSettings(); // descriptive name
-    void func_001B4FA0(int result);
-    void func_001B5068(int arg);
+    void showCardResult(int result);
+    void showConfigLists(int arg);
     // onPopupEvent's handlers by popup id.
-    void func_001B55B0(cUIState* state, unsigned int event);
-    void func_001B5740(cUIState* state, unsigned int event);
-    void func_001B5830(cUIState* state, unsigned int event);
-    void func_001B5A58(cUIState* state, unsigned int event);
-    void func_001B5BD8(cUIState* state, unsigned int event);
+    void onVerifyPopupEvent(cUIState* state, unsigned int event);
+    void onDisconnectPopupEvent(cUIState* state, unsigned int event);
+    void onAuthPopupEvent(cUIState* state, unsigned int event);
+    void onLoginPopupEvent(cUIState* state, unsigned int event);
+    void onNetGuiPopupEvent(cUIState* state, unsigned int event);
     void showCheckingCard(int arg); // descriptive name
     void func_001B4C00(cUIState* state, unsigned int event);
-    void func_001B4C40(cUIState* state, unsigned int event);
-    void func_001B5268(int arg);
-    void func_001B5CF8(cUIState* state, unsigned int event);
+    void onRetryCardPopupEvent(cUIState* state, unsigned int event);
+    void recheckCard(int arg);
+    void onClosePopupEvent(cUIState* state, unsigned int event);
     void onCardChecked(); // descriptive name
-    void func_001B45E8();
+    void startConnecting();
 
     /* 0x6D0 */ int Unknown6D0;
     /* 0x6D4 */ int Unknown6D4;
@@ -305,31 +305,31 @@ public:
     virtual void onPopupEvent(cUIState* popup, unsigned int event);
     virtual void onUpdate();
     // Maps a popup option code to the step that follows it (unnamed).
-    int func_001B8890(int code);
+    int getStepForOption(int code);
     // Builds the memory card message for the current step into Unknown702 (both unnamed).
-    void func_001B8238();
-    void func_001B83C0();
+    void buildNoCardMessage();
+    void buildCardFailedMessage();
     // Shows the popup for a memory card result (unnamed).
     void showCardError(int result); // descriptive name
     // Shows a popup with up to two options (0 for none), and an optional title and message.
     void showCardPopup(int id, int defaultOption, unsigned int option0, unsigned int option1,
                        const unsigned short* title, const unsigned short* message);
     // Unnamed (see docs/unnamed_symbols.md).
-    void func_001B70A8();
+    void clearLoginDetails();
     void setStep(int arg); // descriptive name
-    void func_001B7778();
+    void storeLoginDetails();
     // Steps that move on according to the memory card request's state (SharedLoginMan->State).
-    void func_001B77A8();
-    void func_001B77C8();
-    void func_001B7820();
-    void func_001B78F0();
-    void func_001B7938();
-    void func_001B7A08();
-    void func_001B7A50();
-    void func_001B7A98();
-    void func_001B7BC0();
-    void func_001B7C28();
-    void func_001B7C70();
+    void updateStart();
+    void updateLoad();
+    void updateLoadForSave();
+    void updateSave();
+    void updateLoadForCreate();
+    void updateFormat();
+    void updateCreate();
+    void updateLoadForDelete();
+    void updateDelete();
+    void updateDeleteForReplace();
+    void updateReplaceCreate();
 
     /* 0x6D0 */ int Unknown6D0; // the event passed to the opening screen when its popup closes
     /* 0x6D4 */ int Unknown6D4;

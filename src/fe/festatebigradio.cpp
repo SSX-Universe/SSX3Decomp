@@ -312,7 +312,7 @@ void cFEStateAudioOptions::onWidgetEvent(cUIThing* widget, unsigned int event)
             static_cast<cUIIcon*>(mpChecks[mRadioMode])->setElement(mpCheckBox);
             static_cast<cBERewardInterface*>(cBE::getBE()->getInterface(kInt_Reward))
                 ->setRadioMode(mUserNum, mCharID, mRadioMode);
-            cAudioInterface::bxAudio()->func_0028BF78(mRadioMode);
+            cAudioInterface::bxAudio()->SetMusicMode(mRadioMode);
         } else if (widget->getMiscData() == 1 || widget->getMiscData() == 3) {
             if (mCreatedRequestList) {
             static_cast<cUIIcon*>(mpChecks[mRadioMode])->setElement(mpEmptyBox);
@@ -320,7 +320,7 @@ void cFEStateAudioOptions::onWidgetEvent(cUIThing* widget, unsigned int event)
                 static_cast<cUIIcon*>(mpChecks[mRadioMode])->setElement(mpCheckBox);
                 static_cast<cBERewardInterface*>(cBE::getBE()->getInterface(kInt_Reward))
                     ->setRadioMode(mUserNum, mCharID, mRadioMode);
-                cAudioInterface::bxAudio()->func_0028BF78(mRadioMode);
+                cAudioInterface::bxAudio()->SetMusicMode(mRadioMode);
             }
         } else if (widget->getMiscData() == 4) {
             if (mInStore || mCreatedRequestList) {
@@ -339,7 +339,7 @@ void cFEStateAudioOptions::onWidgetEvent(cUIThing* widget, unsigned int event)
     case 6: {
         static_cast<cBERewardInterface*>(cBE::getBE()->getInterface(kInt_Reward))
             ->setRadioMode(mUserNum, mCharID, mRadioMode);
-        cAudioInterface::bxAudio()->func_0028BF78(mRadioMode);
+        cAudioInterface::bxAudio()->SetMusicMode(mRadioMode);
         if (SSXApp->InGame()) {
             getEngine()->getStateStack()->pop(1);
         } else {
@@ -703,7 +703,7 @@ void cFEStateRequestLine::onWidgetEvent(cUIThing* widget, unsigned int event)
         cBERewardInterface* reward = static_cast<cBERewardInterface*>(cBE::getBE()->getInterface(kInt_Reward));
         reward->setPlayList(mUserNum, mCharID, mPlaylist);
         reward->setOwnedSongList(mUserNum, mCharID, mOwnedSong);
-        cAudioInterface::bxAudio()->func_0028C2D0(mPlaylist);
+        cAudioInterface::bxAudio()->SetPlaylist(mPlaylist);
         if (mInStore) {
             cAudioInterface::bxAudio()->GetMusicSys()->unknownSlot3(10);
         }
@@ -759,7 +759,7 @@ int cFEStateRequestLine::onWidgetMenu(cUIMenu* menu, unsigned int event, unsigne
                     return cUIThing::kERRORSOUND;
                 }
                 cAudioInterface::bxAudio()->CurrentSong = song;
-                cAudioInterface::bxAudio()->func_0028CF98(0, 0, -1, 1);
+                cAudioInterface::bxAudio()->StartEventMusic(0, 0, -1, 1);
                 updateCurrentlyPlaying();
             } else {
                 MUSIC_PlayPreview(cAudioInterface::bxAudio()->GetMusicSys(), song);
@@ -907,8 +907,8 @@ void cFEStateRequestLine::updateCurrentlyPlaying()
     }
     int song = cAudioInterface::bxAudio()->GetMusicSys()->CurrentSong;
     if (song < cAudioInterface::bxAudio()->GetMusicSys()->mNumFESongs) {
-        const char* title = cAudioInterface::bxAudio()->GetMusicSys()->func_002B40F0(song);
-        const char* artist = cAudioInterface::bxAudio()->GetMusicSys()->func_002B4120(song);
+        const char* title = cAudioInterface::bxAudio()->GetMusicSys()->GetSongName(song);
+        const char* artist = cAudioInterface::bxAudio()->GetMusicSys()->GetSongArtist(song);
         if (strlen(title) != 0) {
             mpCurSongTitle->setVisible(true);
             const unsigned short* format =
@@ -1134,7 +1134,7 @@ INCLUDE_ASM("fe/festatebigradio", getSongTitle__19cFEStateRequestLinei);
 #ifdef SKIP_ASM
 const char* cFEStateRequestLine::getSongTitle(int song)
 {
-    return cAudioInterface::bxAudio()->GetMusicSys()->func_002B40F0(song);
+    return cAudioInterface::bxAudio()->GetMusicSys()->GetSongName(song);
 }
 #endif
 
@@ -1142,7 +1142,7 @@ INCLUDE_ASM("fe/festatebigradio", getSongArtist__19cFEStateRequestLinei);
 #ifdef SKIP_ASM
 const char* cFEStateRequestLine::getSongArtist(int song)
 {
-    return cAudioInterface::bxAudio()->GetMusicSys()->func_002B4120(song);
+    return cAudioInterface::bxAudio()->GetMusicSys()->GetSongArtist(song);
 }
 #endif
 

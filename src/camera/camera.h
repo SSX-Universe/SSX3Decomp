@@ -27,7 +27,7 @@ extern float kCamShakeValues[eCST_Num][4];
 extern bool kCamShakeDependsOnDistance[eCST_Num];
 // Sets kCamShakeValues and kCamShakeDependsOnDistance for every shake type (unnamed; the race chase algorithm
 // calls it).
-void func_0015E2A8();
+void initCamShakeValues();
 class cManualCameraController;
 class cChaseCameraController;
 class cScriptCameraController;

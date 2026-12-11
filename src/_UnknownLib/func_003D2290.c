@@ -1,6 +1,6 @@
 #include "common.h"
 
-INCLUDE_ASM("_UnknownLib/func_003D2290", func_003D2290);
+INCLUDE_ASM("_UnknownLib/func_003D2290", PATHI_init);
 #ifdef SKIP_ASM
 typedef struct {
     char Unknown00[0x34];
@@ -18,7 +18,7 @@ extern unsigned char D_0044F42D[];
 extern int D_0044F43C[];
 extern int D_0044F420[];
 
-int func_003D2290(void)
+int PATHI_init(void)
 {
     int i;
     int j;

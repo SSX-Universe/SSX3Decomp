@@ -15,13 +15,13 @@ struct tUnknownCharBolt {
     /* 0x02 */ char Unknown02[2];
     /* 0x04 */ short BoltID;
     /* 0x06 */ short ParentBoltID; // -1 at the top of a chain, by its use
-    /* 0x08 */ short Unknown08; // func_0014D7E8 matches it against a BoltID
+    /* 0x08 */ short Unknown08; // listGroupBolts matches it against a BoltID
     /* 0x0A */ char Unknown0A[2];
     /* 0x0C */ short Unknown0C;
     /* 0x0E */ short Unknown0E; // read through getUnknown0E
     /* 0x10 */ signed char Unknown10;
     /* 0x11 */ signed char Unknown11; // a bolt-on effect kind, or -1 (50 and up: kinds k - 50 and k - 49)
-    /* 0x12 */ signed char Unknown12[2]; // its two effect items, or -1 (cBoltOnFXInterface::func_002ECCB8)
+    /* 0x12 */ signed char Unknown12[2]; // its two effect items, or -1 (cBoltOnFXInterface::assignCharBolts)
     /* 0x14 */ const char* mName; // a string ID or a name
     /* 0x18 */ const char* Unknown18[4]; // strings, by the loader
     /* 0x28 */ const char* Unknown28; // the model file name (cRider::populateMdlLoadList adds it to the model list)
@@ -59,24 +59,24 @@ class cUnknownBoltDB {
 public:
     cUnknownBoltDB();
     ~cUnknownBoltDB();
-    void func_0014C068(); // builds the lookup tables by bolt ID
+    void buildLookupTables(); // builds the lookup tables by bolt ID
     // Counts each character's bolts and notes where they start.
     void countCharBolts(); // descriptive name
-    void func_0014BE70(); // reads the tables from the file
-    void func_0014C320();
-    void func_0014C3C8();
-    void func_0014C488();
+    void readTables(); // reads the tables from the file
+    void countTableBRecords();
+    void countTableCRecords();
+    void countTableDRecords();
     void func_0014C548(int charID, int boltID, int value);
     void func_0014C590(int charID, int boltID, int value);
     void func_0014C5D8(int charID, int boltID, int value);
     void load(); // loads the tables
-    void func_0014C7A0(); // compacts the tables to the bolts in use
-    void func_0014D068();
+    void compactTables(); // compacts the tables to the bolts in use
+    void equipFlaggedBolts();
     void purge(); // frees the tables
     int getBoltIndex(tUnknownCharBolt* bolt); // descriptive name
     tUnknownCharBolt* getChildBolts(int charID, int parentBoltID); // descriptive name
-    int func_0014D7E8(int charID, int key, tUnknownCharBolt** list, int depth, int all);
-    tUnknownBoltRecord08* func_0014DB40(int charID, int group, int set, int* count);
+    int listGroupBolts(int charID, int key, tUnknownCharBolt** list, int depth, int all);
+    tUnknownBoltRecord08* findGroupRecords(int charID, int group, int set, int* count);
     int getBoltIndex(int charID, int boltID); // the bolt's index, or -1
     // The bolt at an index, or 0 (no source names).
     tUnknownCharBolt* getBoltAt(int index)
@@ -90,17 +90,17 @@ public:
     bool hasParentBolt(tUnknownCharBolt* bolt, int parentBoltID); // descriptive name
     int getNumCharBolts(int charID); // descriptive name
     tUnknownCharBolt* getCharBolts(int charID); // descriptive name
-    tUnknownCharBolt* func_0014D9D0(int charID);
-    int func_0014DA08(int charID);
-    int func_0014DA18(int charID);
-    int func_0014DA28(int charID, int group);
-    tUnknownBoltRecord08* func_0014DAA0(int charID, int group);
-    tUnknownBoltRecord08* func_0014DAC0(int charID, int group, int* count);
-    int func_0014DC00(int charID);
-    tUnknownBoltRecord0C* func_0014DC10(int charID);
-    int func_0014DC40(int charID);                   // records in Unknown010
-    tUnknownBoltRecord0C* func_0014DC50(int charID); // the character's records in Unknown010, or 0
-    int func_0014D608(int charID, int key, tUnknownCharBolt** list, int depth, int all);
+    tUnknownCharBolt* getFirstCharBolt(int charID);
+    int getFirstBoltIndex(int charID);
+    int getNumTableBRecords(int charID);
+    int getNumGroupRecords(int charID, int group);
+    tUnknownBoltRecord08* getGroupRecords(int charID, int group);
+    tUnknownBoltRecord08* getGroupRecords(int charID, int group, int* count);
+    int getNumTableCRecords(int charID);
+    tUnknownBoltRecord0C* getTableCRecords(int charID);
+    int getNumTableDRecords(int charID);                   // records in Unknown010
+    tUnknownBoltRecord0C* getTableDRecords(int charID); // the character's records in Unknown010, or 0
+    int listChildBolts(int charID, int key, tUnknownCharBolt** list, int depth, int all);
 
     /* 0x000 */ char* Unknown000; // delete[]d with the tables
     /* 0x004 */ tUnknownCharBolt* mpCharBolts;

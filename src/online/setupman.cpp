@@ -73,7 +73,7 @@ inline void cSetupMan::func_unknownCancel()
 {
     mState = 11;
     if (BuddyMan::func_unknownInstance()->hasChallenged(LobbyMan::mLobbyMan->Unknown98)) {
-        BuddyMan::func_unknownInstance()->func_00263018(LobbyMan::mLobbyMan->Unknown98);
+        BuddyMan::func_unknownInstance()->removeChallenger(LobbyMan::mLobbyMan->Unknown98);
     }
 }
 
@@ -129,7 +129,7 @@ void cSetupMan::update()
             case 0xF8:
             case 0xFA:
                 func_unknownCancel();
-                LobbyMan::mLobbyMan->func_0025F740(msg.Type);
+                LobbyMan::mLobbyMan->withdrawChallenge(msg.Type);
                 break;
             }
         } else {
@@ -149,7 +149,7 @@ void cSetupMan::update()
             case 0xF8:
             case 0xFA:
                 func_unknownCancel();
-                LobbyMan::mLobbyMan->func_0025F740(msg.Type);
+                LobbyMan::mLobbyMan->withdrawChallenge(msg.Type);
                 break;
             }
         }
@@ -177,7 +177,7 @@ void cSetupMan::update()
             case 0xF8:
             case 0xFA:
                 func_unknownCancel();
-                LobbyMan::mLobbyMan->func_0025F740(msg.Type);
+                LobbyMan::mLobbyMan->withdrawChallenge(msg.Type);
                 break;
             }
         } else {
@@ -209,7 +209,7 @@ void cSetupMan::update()
             case 0xF8:
             case 0xFA:
                 func_unknownCancel();
-                LobbyMan::mLobbyMan->func_0025F740(msg.Type);
+                LobbyMan::mLobbyMan->withdrawChallenge(msg.Type);
                 break;
             }
         }
@@ -593,7 +593,7 @@ void cSetupMan::abort(int event)
         }
         tUnknownSetupMsg msg(type, 0xFFFFFFFF, 0);
         sendMessage(&msg, sizeof(msg));
-        LobbyMan::mLobbyMan->func_0025F740(event);
+        LobbyMan::mLobbyMan->withdrawChallenge(event);
         mState = 11;
     }
 }

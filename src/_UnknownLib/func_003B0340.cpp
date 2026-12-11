@@ -1,9 +1,9 @@
 #include "common.h"
 #include "_UnknownLib/tUnknownSubtitle.h"
 
-INCLUDE_ASM("_UnknownLib/func_003B0340", func_003B0340__FP16tUnknownSubtitle);
+INCLUDE_ASM("_UnknownLib/func_003B0340", InitSubtitle__FP16tUnknownSubtitle);
 #ifdef SKIP_ASM
-tUnknownSubtitle* func_003B0340(tUnknownSubtitle* self)
+tUnknownSubtitle* InitSubtitle(tUnknownSubtitle* self)
 {
     self->Unknown00 = 0x20;
     self->Unknown04 = 0x15E;

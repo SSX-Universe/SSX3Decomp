@@ -240,8 +240,8 @@ void cFEStateNetMessenger::onWidgetEvent(cUIThing* widget, unsigned int event)
         if (index >= 0) {
             const char* name = BuddyMan::func_unknownInstance()->getRosterEntry(index)->Name;
             if (name) {
-                func_001A9890(name);
-                func_001AB370(func_001A98B0(), 0);
+                setSelectedPlayer(name);
+                showPlayerOptions(getSelectedPlayer(), 0);
             }
         }
         break;
@@ -257,7 +257,7 @@ void cFEStateNetMessenger::onWidgetEvent(cUIThing* widget, unsigned int event)
                 showBuddyInfo(i + Unknown6F4);
                 showXButton(i);
                 setScrollButton(i + Unknown6F4, Unknown6E4.size());
-                func_001A66A8(i, true);
+                colourRow(i, true);
                 break;
             }
         }
@@ -274,7 +274,7 @@ void cFEStateNetMessenger::onWidgetEvent(cUIThing* widget, unsigned int event)
                     cross->setVisible(false);
                 }
                 widget->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
-                func_001A66A8(j, false);
+                colourRow(j, false);
                 break;
             }
         }
@@ -318,7 +318,7 @@ void cFEStateNetMessenger::onKeyboardDone()
         break;
     case 2: {
         BuddyMan* buddy = BuddyMan::func_unknownInstance();
-        buddy->sendMessage(func_001A98B0(), static_cast<cKeyboardPopup*>(Unknown69C)->mszEditString);
+        buddy->sendMessage(getSelectedPlayer(), static_cast<cKeyboardPopup*>(Unknown69C)->mszEditString);
         break;
     }
     }
@@ -358,8 +358,8 @@ void cFEStateNetMessenger::func_001A4928(cUIState* popup, unsigned int event)
 {
     if (event == 0xF) {
         if (strcasecmp(LobbyMan::mLobbyMan->Unknown80, Unknown6D0) != 0) {
-            func_001A9890(Unknown6D0);
-            func_001AB370(func_001A98B0(), 0);
+            setSelectedPlayer(Unknown6D0);
+            showPlayerOptions(getSelectedPlayer(), 0);
         }
     } else {
         cFEStateNet::onPopupEvent(popup, event);
@@ -367,21 +367,21 @@ void cFEStateNetMessenger::func_001A4928(cUIState* popup, unsigned int event)
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetmessenger", func_001A49A0__20cFEStateNetMessengerP8cUIStateUi);
+INCLUDE_ASM("fe/festatenetmessenger", onBuddyOptionsPopupEvent__20cFEStateNetMessengerP8cUIStateUi);
 #ifdef SKIP_ASM
-void cFEStateNetMessenger::func_001A49A0(cUIState* popup, unsigned int event)
+void cFEStateNetMessenger::onBuddyOptionsPopupEvent(cUIState* popup, unsigned int event)
 {
     switch (event) {
     case 0xF:
-        func_001ABCD0(func_001A98B0(), popup, 0xF, 1);
+        challengePlayer(getSelectedPlayer(), popup, 0xF, 1);
         break;
     case 0x10:
         cFEStateNet::onPopupEvent(popup, 0x10);
-        func_001ABB30(func_001A98B0(), popup, 0x10);
+        readOrSendMessage(getSelectedPlayer(), popup, 0x10);
         break;
     case 0x11: {
         int result;
-        func_001ABE58(func_001A98B0(), &result);
+        toggleBuddy(getSelectedPlayer(), &result);
         if (result == 1) {
             showMaxBuddiesPopup();
         } else {
@@ -393,7 +393,7 @@ void cFEStateNetMessenger::func_001A49A0(cUIState* popup, unsigned int event)
     }
     case 0x12: {
         int result;
-        func_001ABC50(func_001A98B0(), &result);
+        toggleBlocked(getSelectedPlayer(), &result);
         if (result == 1) {
             showMaxBuddiesPopup();
         } else {
@@ -409,18 +409,18 @@ void cFEStateNetMessenger::func_001A49A0(cUIState* popup, unsigned int event)
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetmessenger", func_001A4B20__20cFEStateNetMessengerP8cUIStateUi);
+INCLUDE_ASM("fe/festatenetmessenger", onPlayerOptionsPopupEvent__20cFEStateNetMessengerP8cUIStateUi);
 #ifdef SKIP_ASM
-void cFEStateNetMessenger::func_001A4B20(cUIState* popup, unsigned int event)
+void cFEStateNetMessenger::onPlayerOptionsPopupEvent(cUIState* popup, unsigned int event)
 {
     switch (event) {
     case 0xF:
         cFEStateNet::onPopupEvent(popup, 0xF);
-        func_001ABB30(func_001A98B0(), popup, 0xF);
+        readOrSendMessage(getSelectedPlayer(), popup, 0xF);
         break;
     case 0x10: {
         int result;
-        func_001ABE58(func_001A98B0(), &result);
+        toggleBuddy(getSelectedPlayer(), &result);
         if (result == 1) {
             showMaxBuddiesPopup();
         } else {
@@ -432,7 +432,7 @@ void cFEStateNetMessenger::func_001A4B20(cUIState* popup, unsigned int event)
     }
     case 0x11: {
         int result;
-        func_001ABC50(func_001A98B0(), &result);
+        toggleBlocked(getSelectedPlayer(), &result);
         if (result == 1) {
             showMaxBuddiesPopup();
         } else {
@@ -458,10 +458,10 @@ void cFEStateNetMessenger::onPopupEvent(cUIState* popup, unsigned int event)
         func_001A4928(popup, event);
         break;
     case 0x80B:
-        func_001A49A0(popup, event);
+        onBuddyOptionsPopupEvent(popup, event);
         break;
     case 0x80C:
-        func_001A4B20(popup, event);
+        onPlayerOptionsPopupEvent(popup, event);
         break;
     default:
         cFEStateNet::onPopupEvent(popup, event);
@@ -590,7 +590,7 @@ int cFEStateNetMessenger::onNetEvent(int event, void* data)
             addNewBuddies();
             getNextBuddy();
             redrawList();
-            func_001AB3D0(func_001A98B0(), 0);
+            refreshPlayerOptions(getSelectedPlayer(), 0);
         }
         break;
     case 0x10E:
@@ -603,7 +603,7 @@ int cFEStateNetMessenger::onNetEvent(int event, void* data)
         onUserReply(event, static_cast<tUnknownUserReply*>(data));
         break;
     default:
-        func_001AB3D0(func_001A98B0(), 0);
+        refreshPlayerOptions(getSelectedPlayer(), 0);
         return cFEStateNet::onNetEvent(event, data);
     }
     return 0;
@@ -794,7 +794,7 @@ void cFEStateNetMessenger::showXButton(int selected)
         if (icon) {
             icon->setVisible(i == selected);
         }
-        func_001A66A8(selected, i == selected);
+        colourRow(selected, i == selected);
     }
 }
 #endif
@@ -924,7 +924,7 @@ void cFEStateNetMessenger::setRowText(int index, const char* text, int miscData)
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetmessenger", func_001A66A8__20cFEStateNetMessengerib);
+INCLUDE_ASM("fe/festatenetmessenger", colourRow__20cFEStateNetMessengerib);
 #ifdef SKIP_ASM
 // Sets a colour and passes it on (a matching device: retail reads the target's vtable before the stores).
 static inline const tARGB& unknownSetColour(tARGB& colour, float a, float r, float g, float b)
@@ -934,7 +934,7 @@ static inline const tARGB& unknownSetColour(tARGB& colour, float a, float r, flo
 }
 
 // Colours a row: the selected one, or by the buddy's state.
-void cFEStateNetMessenger::func_001A66A8(int row, bool selected)
+void cFEStateNetMessenger::colourRow(int row, bool selected)
 {
     if (mpScreen && static_cast<unsigned int>(row) < 15) {
         char name[32];
@@ -995,7 +995,7 @@ void cFEStateNetMessenger::redrawList()
             } else {
                 shown++;
                 setRow(row, BuddyMan::func_unknownInstance()->getRosterEntry(index)->Name, index);
-                func_001A66A8(row, false);
+                colourRow(row, false);
             }
         }
         cUIMenu* menu = static_cast<cUIMenu*>(mpScreen->getObjectByHashName(GetHashValue32("playerMenu")));
@@ -1008,14 +1008,14 @@ void cFEStateNetMessenger::redrawList()
             }
             if (showBuddyInfo(menu->mScrollItemCurrent) && Unknown6E4.size() != 0) {
                 showXButton(menu->mScrollItemCurrent - menu->mScrollItemOffset);
-                func_001A66A8(menu->mScrollItemCurrent - menu->mScrollItemOffset, true);
+                colourRow(menu->mScrollItemCurrent - menu->mScrollItemOffset, true);
             } else {
                 showXButton(-1);
             }
         }
         for (row = shown; row < 15; row++) {
             setRow(row, 0, -1);
-            func_001A66A8(row, false);
+            colourRow(row, false);
         }
     }
 }
@@ -1082,10 +1082,10 @@ void cFEStateNetMessenger::remOldBuddies()
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetmessenger", func_001A6F70__20cFEStateNetMessenger);
+INCLUDE_ASM("fe/festatenetmessenger", addMessageSenders__20cFEStateNetMessenger);
 #ifdef SKIP_ASM
-// Calls func_00261EF8 for each flagged buddy that is in neither of the two name lists.
-void cFEStateNetMessenger::func_001A6F70()
+// Calls addToRoster for each flagged buddy that is in neither of the two name lists.
+void cFEStateNetMessenger::addMessageSenders()
 {
     int count = BuddyMan::func_unknownInstance()->getRosterCount();
     for (int i = 0; i < count; i++) {
@@ -1095,7 +1095,7 @@ void cFEStateNetMessenger::func_001A6F70()
             bool other = BuddyMan::func_unknownInstance()->hasMessageFrom(name);
             if (!listed && !other) {
                 int result;
-                BuddyMan::func_unknownInstance()->func_00261EF8(name, 2, &result);
+                BuddyMan::func_unknownInstance()->addToRoster(name, 2, &result);
             }
         }
     }
@@ -1111,7 +1111,7 @@ void cFEStateNetMessenger::setRow(int row, const char* name, int index)
         if (!name) {
             showRowIcon(row, 3);
             setRowText(row, " ", index);
-            func_001A66A8(row, true);
+            colourRow(row, true);
         } else {
             if (BuddyMan::func_unknownInstance()->hasChallenged(name)) {
                 showRowIcon(row, 2);

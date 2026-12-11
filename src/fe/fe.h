@@ -36,7 +36,7 @@ public:
 // _vt$16tUnknownFECamera). Only what decompiled code uses is declared.
 struct tUnknownFECamera : public cSimpleCamera {
     // Unnamed (see docs/unnamed_symbols.md): points the camera from eye to target.
-    void func_0015E050(const t4Vector& eye, const t4Vector& target);
+    void lookAt(const t4Vector& eye, const t4Vector& target);
 };
 
 // The front end base module (PSP name and members; vtable _vt$3cFE). The PS2 adds the bolt files. Size 0xB5AB0.

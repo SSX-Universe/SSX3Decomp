@@ -1,12 +1,12 @@
 #include "common.h"
 #include "stdlib.h"
 
-INCLUDE_ASM("_UnknownLib/func_003AF560", func_003AF560__FPPcPUiPi);
+INCLUDE_ASM("_UnknownLib/func_003AF560", ParseInt__FPPcPUiPi);
 #ifdef SKIP_ASM
 // Parses a decimal number from a text span: the text is temporarily ended at the first tab or newline, converted with
 // strtol and the length shortened by the characters read (devvy ReadNumber; name kept func_). Returns true when a
 // number was read.
-bool func_003AF560(char** text, unsigned int* length, int* result)
+bool ParseInt(char** text, unsigned int* length, int* result)
 {
     unsigned int i;
     int saved = 9;

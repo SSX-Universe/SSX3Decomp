@@ -1,6 +1,6 @@
 #include "common.h"
 
-INCLUDE_ASM("_UnknownLib/func_003D62C8", func_003D62C8);
+INCLUDE_ASM("_UnknownLib/func_003D62C8", PATHI_volume);
 #ifdef SKIP_ASM
 typedef struct {
     char Unknown00[4];
@@ -15,7 +15,7 @@ typedef struct {
 
 void func_002AF6C0(int id, int value);
 
-void func_003D62C8(tUnknown003D62C8* object, signed char percent)
+void PATHI_volume(tUnknown003D62C8* object, signed char percent)
 {
     object->Unknown04 = percent;
     if (object->Unknown0E < 0) {

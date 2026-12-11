@@ -63,7 +63,7 @@ void startLobbyRace(void* connMan, int controllerId, int cancelFlag)
     cBENewPlayerInterface* player = static_cast<cBENewPlayerInterface*>(cBE::getBE()->getInterface(kInt_Newplayer));
     cBENetworkInterface* network = static_cast<cBENetworkInterface*>(SSXApp->BE->getInterface(kInt_Network));
     network->setMyCharacterID(player->getPlayerCharID(0));
-    network->func_0014EBB8(LobbyMan::mLobbyMan->Unknown98.Str);
+    network->setRaceName(LobbyMan::mLobbyMan->Unknown98.Str);
     network->func_0014EBD8(LobbyMan::mLobbyMan->Unknown80.Str);
     network->submit();
     openRaceConnection(connMan, address, lobbyMan->UnknownB4, controllerId, cancelFlag);
@@ -182,10 +182,10 @@ int compareUserNames(void* ref, void* arg, void* reca, void* recb)
 }
 #endif
 
-INCLUDE_ASM("online/lobbyman", func_002593D8__FPvN20);
+INCLUDE_ASM("online/lobbyman", isUserNotInGame__FPvN20);
 #ifdef SKIP_ASM
 // A list filter: shows the players whose flag bit 21 is clear.
-int func_002593D8(void* ref, void* arg, void* rec)
+int isUserNotInGame(void* ref, void* arg, void* rec)
 {
     return ((static_cast<tUnknownLobbyUser*>(rec)->Flags >> 21) ^ 1) & 1;
 }
@@ -348,7 +348,7 @@ void LobbyMan::onchatmsg(LobbyApiMsgT* msg)
                 mEvents.push_back(new ("NetEvent", 0x20000000, 0) online::Event(0xED));
             } else if (strcmp(command, "abortChal") == 0) {
                 if (BuddyMan::func_unknownInstance()->hasChallenged(name)) {
-                    BuddyMan::func_unknownInstance()->func_00263018(name);
+                    BuddyMan::func_unknownInstance()->removeChallenger(name);
                 }
                 bool same = strcasecmp(Unknown98, name) == 0;
                 bool post = false;
@@ -634,7 +634,7 @@ INCLUDE_ASM("online/lobbyman", update__8LobbyMan);
 // challenge or back out of it), 0x14 times the quick match out (event 0xE6); any other busy state but 0x16 and 0x19
 // times out with time. Outside a game (0x19) it shuts the race connection or channel 0, re-sorts the room lists when
 // in a room and counts the two timers down. Always runs the buddy manager and hands every queued event to
-// func_0017D260, deleting it after.
+// dispatchLobbyEvent, deleting it after.
 void LobbyMan::update()
 {
     if (LobbyApi) {
@@ -680,7 +680,7 @@ void LobbyMan::update()
                 if (BuddyMan::mBuddyMan->UnknownD0) {
                     BuddyMan::mBuddyMan->disconnect();
                     mEvents.push_back(new ("NetEvent", 0x20000000, 0) online::BuddyErrorEvent(BuddyMan::mBuddyMan->UnknownD0));
-                } else if (BuddyMan::mBuddyMan->func_00261460()) {
+                } else if (BuddyMan::mBuddyMan->isConnected()) {
                     Unknown00 = 1;
                     mEvents.push_back(new ("NetEvent", 0x20000000, 0) online::Event(0xDA));
                 }
@@ -693,7 +693,7 @@ void LobbyMan::update()
                 int expired = timeout < 0.0f;
                 if (expired) {
                     if (BuddyMan::func_unknownInstance()->hasChallenged(Unknown98.Str)) {
-                        BuddyMan::func_unknownInstance()->func_00263018(Unknown98.Str);
+                        BuddyMan::func_unknownInstance()->removeChallenger(Unknown98.Str);
                     }
                     postEvent(0x112);
                     Unknown00 = 1;
@@ -712,7 +712,7 @@ void LobbyMan::update()
                 int expired = mRequestTimeout < 0.0f;
                 if (expired) {
                     mEvents.push_back(new ("NetEvent", 0x20000000, 0) online::Event(0xE6));
-                    func_0025EED8();
+                    leaveRoom();
                 }
             } else if (state != 0x19) {
                 int notIdle = state != 1;
@@ -747,7 +747,7 @@ void LobbyMan::update()
     while (!mEvents.empty()) {
         const online::Event* event = mEvents.front();
         mEvents.pop_front();
-        func_0017D260(this, const_cast<online::Event*>(event));
+        dispatchLobbyEvent(this, const_cast<online::Event*>(event));
         delete event;
     }
 }
@@ -1494,7 +1494,7 @@ void LobbyMan::onRanklistRetrieved(LobbyApiMsgT* msg)
         mEvents.push_back(new ("NetEvent", 0x20000000, 0) online::NewsEvent(msg->Data));
     } else if (msg->Error == 'new0') {
         Unknown0C = 1;
-        if (!BuddyMan::mBuddyMan->func_00261460()) {
+        if (!BuddyMan::mBuddyMan->isConnected()) {
             char server[256];
             char resource[256];
             TagFieldGetString(TagFieldFind(msg->Data, "BUDDYSERVERNAME"), server, 256, "");
@@ -1696,11 +1696,11 @@ void LobbyMan::requestQuickMatch(void** options, int controller)
 }
 #endif
 
-INCLUDE_ASM("online/lobbyman", func_0025EED8__8LobbyMan);
+INCLUDE_ASM("online/lobbyman", leaveRoom__8LobbyMan);
 #ifdef SKIP_ASM
 // Asks for a quick match ('quik' with KIND=*), or in state 0x19 leaves the game connection; then state 1 and
 // event 0xE7.
-void LobbyMan::func_0025EED8()
+void LobbyMan::leaveRoom()
 {
     if (Unknown00 == 0) {
         return;
@@ -1762,9 +1762,9 @@ const char* LobbyMan::getRoomName(int room)
 }
 #endif
 
-INCLUDE_ASM("online/lobbyman", func_0025F180__8LobbyMani);
+INCLUDE_ASM("online/lobbyman", isRoomLocked__8LobbyMani);
 #ifdef SKIP_ASM
-bool LobbyMan::func_0025F180(int room)
+bool LobbyMan::isRoomLocked(int room)
 {
     if (Unknown00 == 0) {
         return false;
@@ -1803,9 +1803,9 @@ const char* LobbyMan::getUserName(int index, int* flag)
 }
 #endif
 
-INCLUDE_ASM("online/lobbyman", func_0025F248__8LobbyMani);
+INCLUDE_ASM("online/lobbyman", isPlayerInGame__8LobbyMani);
 #ifdef SKIP_ASM
-int LobbyMan::func_0025F248(int player)
+int LobbyMan::isPlayerInGame(int player)
 {
     if (Unknown00 == 0) {
         return 0;
@@ -1948,7 +1948,7 @@ void LobbyMan::cancelChallenge(int post, int notify)
         LobbyApiCancelCB(LobbyApi, mRequestId);
         clearChallenge();
     } else if (Unknown00 == 0x19) {
-        func_0025F740(0);
+        withdrawChallenge(0);
     }
     if (post) {
         int type = 0xEE;
@@ -1957,9 +1957,9 @@ void LobbyMan::cancelChallenge(int post, int notify)
 }
 #endif
 
-INCLUDE_ASM("online/lobbyman", func_0025F740__8LobbyMani);
+INCLUDE_ASM("online/lobbyman", withdrawChallenge__8LobbyMani);
 #ifdef SKIP_ASM
-void LobbyMan::func_0025F740(int event)
+void LobbyMan::withdrawChallenge(int event)
 {
     if (Unknown00 == 0) {
         return;
@@ -2059,13 +2059,13 @@ void LobbyMan::sendPrivateMessage(const char* player, const char* reply)
     TagFieldSetString(request, sizeof(request), "PRIV", player);
     TagFieldSetString(request, sizeof(request), "TEXT", reply);
     TagFieldSetFlags(request, sizeof(request), "ATTR", 0x40004000);
-    LobbyApiRequestCB(LobbyApi, 'mesg', request, LobbyFunctor<&LobbyMan::func_0025FC20>::invoke, this);
+    LobbyApiRequestCB(LobbyApi, 'mesg', request, LobbyFunctor<&LobbyMan::onPrivateMessageReply>::invoke, this);
 }
 #endif
 
-INCLUDE_ASM("online/lobbyman", func_0025FC20__8LobbyManP12LobbyApiMsgT);
+INCLUDE_ASM("online/lobbyman", onPrivateMessageReply__8LobbyManP12LobbyApiMsgT);
 #ifdef SKIP_ASM
-void LobbyMan::func_0025FC20(LobbyApiMsgT* msg) {}
+void LobbyMan::onPrivateMessageReply(LobbyApiMsgT* msg) {}
 #endif
 
 INCLUDE_ASM("online/lobbyman", declineChallenge__8LobbyManPCc);
@@ -2344,14 +2344,14 @@ void LobbyMan::reportResults(int sendAuth, int myIndex, int otherIndex, const tR
     TagFieldSetNumber(record, sizeof(record), "POINTS1", guestStats->TotalPoints);
     TagFieldSetNumber(record, sizeof(record), "PLOSTWI1", guestStats->TotalPointsLostToWipeouts);
     TagFieldSetNumber(record, sizeof(record), "PLOSTRE1", guestStats->TotalPointsLostToResets);
-    sendRequest(Unknown00, 'rank', record, LobbyFunctor<&LobbyMan::func_00260C68>::invoke, 20.0f);
+    sendRequest(Unknown00, 'rank', record, LobbyFunctor<&LobbyMan::onRoomJoined>::invoke, 20.0f);
     postEvent(0x100);
 }
 #endif
 
-INCLUDE_ASM("online/lobbyman", func_00260C68__8LobbyManP12LobbyApiMsgT);
+INCLUDE_ASM("online/lobbyman", onRoomJoined__8LobbyManP12LobbyApiMsgT);
 #ifdef SKIP_ASM
-void LobbyMan::func_00260C68(LobbyApiMsgT* msg)
+void LobbyMan::onRoomJoined(LobbyApiMsgT* msg)
 {
     cBENetworkInterface* network = static_cast<cBENetworkInterface*>(SSXApp->getBE()->getInterface(kInt_Network));
     if (msg->Error == 0 || (msg->Error == 'rank' && !network->getIsRankedGame())) {
@@ -2459,7 +2459,7 @@ void BuddyMan::addMessageSenders()
         cPrivateMessage* message = func_unknownInstance()->getMessage(i);
         if (func_unknownInstance()->findBuddy(message->Unknown00) < 0) {
             int result;
-            func_unknownInstance()->func_00261EF8(message->Unknown00, 2, &result);
+            func_unknownInstance()->addToRoster(message->Unknown00, 2, &result);
         }
     }
 }
@@ -2520,10 +2520,10 @@ void BuddyMan::disconnect()
 }
 #endif
 
-INCLUDE_ASM("online/lobbyman", func_00261460__8BuddyMan);
+INCLUDE_ASM("online/lobbyman", isConnected__8BuddyMan);
 #ifdef SKIP_ASM
 // Retail builds the result in a 64-bit register (movz of a constant), so it is a long; it tests UnknownD8 with xori/beqz.
-long BuddyMan::func_00261460()
+long BuddyMan::isConnected()
 {
     long result = 0;
     if (UnknownC8 != 0) {
@@ -2737,7 +2737,7 @@ void BuddyMan::addMessage(const char* sender, const char* text, const char* time
 {
     int result;
     if (!isBuddy(sender) && !isBlocked(sender) && !isTemporary(sender)) {
-        func_002620D8(sender, 2, &result, 0);
+        addRosterEntry(sender, 2, &result, 0);
         if (result == 2) {
             for (int i = 0; i < getRosterCount(); i++) {
                 if (isTemporary(i)) {
@@ -2745,7 +2745,7 @@ void BuddyMan::addMessage(const char* sender, const char* text, const char* time
                     break;
                 }
             }
-            func_002620D8(sender, 2, &result, 0);
+            addRosterEntry(sender, 2, &result, 0);
             int event = 0x108;
             LobbyMan* lobby = LobbyMan::mLobbyMan;
             lobby->mEvents.push_back(new ("NetEvent", 0x20000000, 0) online::Event(event));
@@ -2756,13 +2756,13 @@ void BuddyMan::addMessage(const char* sender, const char* text, const char* time
 }
 #endif
 
-INCLUDE_ASM("online/lobbyman", func_00261EF8__8BuddyManPCciPi);
+INCLUDE_ASM("online/lobbyman", addToRoster__8BuddyManPCciPi);
 #ifdef SKIP_ASM
-void BuddyMan::func_00261EF8(const char* name, int kind, int* result)
+void BuddyMan::addToRoster(const char* name, int kind, int* result)
 {
     tUnknownBuddy* buddy = static_cast<tUnknownBuddy*>(BuddyApiFind(UnknownC8, name));
     if (buddy == 0) {
-        func_002620D8(name, kind, result, 0);
+        addRosterEntry(name, kind, result, 0);
         if (*result != 0) {
             return;
         }
@@ -2773,11 +2773,11 @@ void BuddyMan::func_00261EF8(const char* name, int kind, int* result)
         switch (kind) {
         case 0:
             if (!(flags & 4)) {
-                func_002620D8(name, 0, result, buddy);
+                addRosterEntry(name, 0, result, buddy);
                 if (*result != 0) {
                     if (flags & 0x100000) {
                         int unused;
-                        func_002620D8(name, 2, &unused, buddy);
+                        addRosterEntry(name, 2, &unused, buddy);
                     }
                     return;
                 }
@@ -2788,15 +2788,15 @@ void BuddyMan::func_00261EF8(const char* name, int kind, int* result)
             break;
         case 1:
             if (flags & 0x200) {
-                func_002620D8(name, 2, result, buddy);
+                addRosterEntry(name, 2, result, buddy);
                 if (*result != 0) {
                     return;
                 }
             } else {
-                func_002620D8(name, 1, result, buddy);
+                addRosterEntry(name, 1, result, buddy);
                 if (*result != 0) {
                     if (challenged) {
-                        func_00263018(name);
+                        removeChallenger(name);
                     }
                     return;
                 }
@@ -2804,7 +2804,7 @@ void BuddyMan::func_00261EF8(const char* name, int kind, int* result)
             break;
         case 2:
             if (!(flags & 0x100000)) {
-                func_002620D8(name, 2, result, buddy);
+                addRosterEntry(name, 2, result, buddy);
                 if (*result != 0) {
                     return;
                 }
@@ -2812,16 +2812,16 @@ void BuddyMan::func_00261EF8(const char* name, int kind, int* result)
             break;
         }
         if (challenged) {
-            func_00263018(name);
+            removeChallenger(name);
         }
     }
     *result = 0;
 }
 #endif
 
-INCLUDE_ASM("online/lobbyman", func_002620D8__8BuddyManPCciPiP13tUnknownBuddy);
+INCLUDE_ASM("online/lobbyman", addRosterEntry__8BuddyManPCciPiP13tUnknownBuddy);
 #ifdef SKIP_ASM
-int BuddyMan::func_002620D8(const char* name, int kind, int* result, tUnknownBuddy* existing)
+int BuddyMan::addRosterEntry(const char* name, int kind, int* result, tUnknownBuddy* existing)
 {
     tUnknownBuddy record;
     if (strcasecmp(LobbyMan::mLobbyMan->Unknown80, name) == 0) {
@@ -3146,11 +3146,11 @@ bool BuddyMan::hasMessageFrom(const char* name)
 }
 #endif
 
-INCLUDE_ASM("online/lobbyman", func_00262AB0__8BuddyManRC9cBXString);
+INCLUDE_ASM("online/lobbyman", hasMessageFrom__8BuddyManRC9cBXString);
 #ifdef SKIP_ASM
 // Unnamed and uncalled: true when there is a message. It compares the first sender with name but ignores the
 // result.
-bool BuddyMan::func_00262AB0(const cBXString& name)
+bool BuddyMan::hasMessageFrom(const cBXString& name)
 {
     for (const cPrivateMessage** it = mMessages.begin(); it != mMessages.end(); it++) {
         strcmp((*it)->Unknown00, name);
@@ -3174,12 +3174,12 @@ void BuddyMan::addChallenger(const char* player, int value0, int value1, int val
         return;
     }
     while (hasChallenged(player)) {
-        func_00263018(player);
+        removeChallenger(player);
     }
     int result;
     int index = findBuddy(player);
     if (index < 0) {
-        func_002620D8(player, 2, &result, 0);
+        addRosterEntry(player, 2, &result, 0);
         if (result == 2) {
             for (int i = 0; i < getRosterCount(); i++) {
                 if (isTemporary(i)) {
@@ -3187,7 +3187,7 @@ void BuddyMan::addChallenger(const char* player, int value0, int value1, int val
                     break;
                 }
             }
-            func_002620D8(player, 2, &result, 0);
+            addRosterEntry(player, 2, &result, 0);
             int event = 0x108;
             LobbyMan* lobby = LobbyMan::mLobbyMan;
             lobby->mEvents.push_back(new ("NetEvent", 0x20000000, 0) online::Event(event));
@@ -3239,7 +3239,7 @@ void BuddyMan::removeTemporary(int index)
         if (buddy) {
             cBXString name(buddy->Name);
             BuddyApiDel(UnknownC8, buddy, BuddyFunctor<&BuddyMan::onBuddyDelete>::invoke, this, 600);
-            if (hasMessageFrom(name)) {
+            if (hasMessageFrom((const char*)name)) {
                 for (int i = getMessageCount() - 1; i >= 0; i--) {
                     cPrivateMessage* message = getMessage(i);
                     if (message && strcasecmp(message->Unknown00, name) == 0) {
@@ -3257,9 +3257,9 @@ void BuddyMan::removeTemporary(int index)
 }
 #endif
 
-INCLUDE_ASM("online/lobbyman", func_00263018__8BuddyManPCc);
+INCLUDE_ASM("online/lobbyman", removeChallenger__8BuddyManPCc);
 #ifdef SKIP_ASM
-void BuddyMan::func_00263018(const char* player)
+void BuddyMan::removeChallenger(const char* player)
 {
     int index = findChallenger(player);
     if (index >= 0) {
@@ -3575,7 +3575,7 @@ void openRaceConnection(void* object, int address, bool isHost, int controllerId
     self->Unknown04 = cCommSystem::mCommSystem->openDSockChannel(host, cBENetworkInterface::networkOpt.iPort, isHost);
     if (static_cast<cBEOptionInterface*>(cBE::getBE()->getInterface(kInt_Option))->getUseVOIP()) {
         voipStart(VoipMan, ip);
-        func_00266E30(VoipMan);
+        voipStartSession(VoipMan);
     }
     self->Unknown10 = kRaceConnectTimeout;
     self->Unknown0 = 1;
@@ -3591,13 +3591,13 @@ void closeRaceConnection(void* object, int reason)
     cGameConnMan* self = static_cast<cGameConnMan*>(object);
     if (self->Unknown0 != 0 && cCommSystem::mCommSystem->isChannelOpen(self->Unknown04) != 0) {
         cCommSystem::mCommSystem->closeChannel(self->Unknown04);
-        func_00266E88(VoipMan);
+        voipStopSession(VoipMan);
         voipStop(VoipMan);
     }
     if (cSetupMan::mSetupMan != 0) {
         cSetupMan::destroy();
     }
-    LobbyMan::mLobbyMan->func_0025F740(0);
+    LobbyMan::mLobbyMan->withdrawChallenge(0);
     self->Unknown0 = 0;
     if (reason == 1) {
         LobbyMan* lobbyMan = LobbyMan::mLobbyMan;

@@ -6,7 +6,7 @@ INCLUDE_ASM("_Unknown/func_002ADFC8", func_002ADFC8);
 extern "C" void* (*gpSndAllocHook)(const char* name, int size, int flags);
 
 // Allocates through the hook, or returns 0 when none is set. C: part of the sound server's C code, like
-// func_002AE000 (the matching free).
+// SND_free (the matching free).
 extern "C" void* func_002ADFC8(int size)
 {
     void* block = 0;

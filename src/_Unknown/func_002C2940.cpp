@@ -9,10 +9,10 @@ INCLUDE_ASM("_Unknown/func_002C2940", func_002C2940);
 extern "C" void* func_002C2940(void* block, const char* name, int size, int temporary)
 {
     if (!block) {
-        return func_002C28C0(name, size, temporary);
+        return gameLinkAlloc(name, size, temporary);
     }
     if (!size) {
-        func_002C28F8(block);
+        gameLinkFree(block);
         return 0;
     }
     MUTEX_lock(&cMemMan::m_mutex);

@@ -402,16 +402,16 @@ public:
     virtual char* unresolve(eBxStreamDataType type, tResourceID id, char* data);
     virtual bool resolveMeshContext(tMeshContextRecord* context, tModelRecord* model);
     virtual bool resolveModel(tModelRecord* model);
-    bool func_003ABF20(tModelRecord* model); // relocates the model's offset at +0x24
+    bool relocateModel(tModelRecord* model); // relocates the model's offset at +0x24
     void purge();
     virtual bool resolveInstance(tInstanceRecord* instance);
     // Unnamed (docs/unnamed_symbols.md): they patch the VU1 DMA chains of a model or an instance.
-    bool func_003ABF50(tModelRecord* model);
-    bool func_003ABFC0(tMeshRecord* mesh, tModelRecord* model);
-    bool func_003AC048(tMeshContextRecord* context, tModelRecord* model, int index);
-    bool func_003AC358(tInstanceRecord* instance);
-    tUnknownDmaTag* func_003AC438(tInstanceRecord* instance, tModelRecord* model, tUnknownDmaTag* chain);
-    tUnknownDmaTag* func_003AC508(tInstanceRecord* instance, tModelRecord* model, tUnknownDmaTag* chain);
+    bool resolveModelChains(tModelRecord* model);
+    bool resolveMeshChains(tMeshRecord* mesh, tModelRecord* model);
+    bool resolveContextChain(tMeshContextRecord* context, tModelRecord* model, int index);
+    bool resolveInstanceChains(tInstanceRecord* instance);
+    tUnknownDmaTag* resolveChain(tInstanceRecord* instance, tModelRecord* model, tUnknownDmaTag* chain);
+    tUnknownDmaTag* resolveInstanceChain(tInstanceRecord* instance, tModelRecord* model, tUnknownDmaTag* chain);
 
     /* 0xC */ nash::Nash* UnknownC; // set by init
     /* 0x10 */ int Unknown10; // set by init: the world's resource count of stream data type 9

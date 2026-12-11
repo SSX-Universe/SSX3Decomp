@@ -12,7 +12,7 @@ public:
     void clearKeys(int port); // descriptive name: empties one keyboard's key ring
     // Polls the reader: marks the connected keyboards and adds each one's new keys to its ring (unnamed; the
     // app's preUpdate calls it).
-    void func_002668E8();
+    void poll();
 
     // One of the eight keyboards the library can report. Size 0x8C.
     struct tUnknownKeyboard {
@@ -46,6 +46,6 @@ void destroyUsbKeyboard();
 // Windows virtual key and ASCII code.
 bool func_00266BA8(void* keyboard, int port, int* vkey, int* asciiKey);
 // The library's per-keyboard callback (unnamed; see docs/unnamed_symbols.md).
-void func_002668A8(int keyboard, int unknown);
+void initKeyboard(int keyboard, int unknown);
 
 #endif /* ONLINE_USBKEYBOARD_H */

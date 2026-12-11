@@ -8,7 +8,7 @@ class PS2_SONY_CODEC_INTERNAL : public RCMP::CODEC {
 public:
     RCMP::FRAME* GetFrame(unsigned int goalFrame);
     void ReleaseFrame(RCMP::FRAME* frame);
-    RCMP::FRAME* func_003B0FB8(); // decodes the next picture (PSP DecodeFrame)
+    RCMP::FRAME* DecodeFrame(); // decodes the next picture (PSP DecodeFrame)
 
     /* 0x04 */ char Unknown04[0xC];
     /* 0x10 */ unsigned int mCurrentFrameNumber;
@@ -30,7 +30,7 @@ RCMP::FRAME* PS2_SONY_CODEC_INTERNAL::GetFrame(unsigned int goalFrame)
         if (sceMpegIsEnd(mMpeg) != 0) {
             return 0;
         }
-        item = func_003B0FB8();
+        item = DecodeFrame();
     } while (mCurrentFrameNumber < goalFrame);
     return item;
 }

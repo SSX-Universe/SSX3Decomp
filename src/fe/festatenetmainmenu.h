@@ -26,9 +26,9 @@ public:
     virtual int onNetEvent(int event, void* data); // descriptive name
 
     // Popup handlers (unnamed): 0x82D and 0x846.
-    void func_001C0138(cUIState* popup, unsigned int event);
+    void onQuitOnlinePopupEvent(cUIState* popup, unsigned int event);
     void func_001C0218(cUIState* popup, unsigned int event); // only forwards other events; nothing calls it
-    void func_001C0240(cUIState* popup, unsigned int event);
+    void onLogoutPopupEvent(cUIState* popup, unsigned int event);
 };
 
 // The user agreement ("cFEStateOnlineAgreement", 0x6DC bytes). Retail vtable 0x0046AC38.
@@ -72,7 +72,7 @@ public:
     virtual void setupHelp(cUIState* popup); // descriptive name
     virtual int onNetEvent(int event, void* data); // descriptive name
 
-    void func_001C1B88(cUIState* popup, unsigned int event); // handles popup 0x82F (unnamed)
+    void onOptionsPopupEvent(cUIState* popup, unsigned int event); // handles popup 0x82F (unnamed)
     void showOptions(bool visible); // shows or hides the options text and its button icon (unnamed)
     void lockOptions(bool isStatic); // sets the static flag of the 15 widgets (unnamed)
 
@@ -117,7 +117,7 @@ public:
     void fillMessages(); // unnamed; calls fillMessage for the ten messages
     // Popup handlers (unnamed): 0x83A and 0x83B.
     void func_001C2C50(cUIState* popup, unsigned int event);
-    void func_001C2BA8(cUIState* popup, unsigned int event);
+    void onResetKeysPopupEvent(cUIState* popup, unsigned int event);
     void fillMessage(int index); // unnamed; shows the index+1 label and the message text
     void onKeyboardDone(); // unnamed; stores the text the keyboard popup returned for message Unknown69C->miMiscData
     void setClippedText(cUIText* text, const char* string); // unnamed
@@ -156,17 +156,17 @@ public:
     virtual int onNetEvent(int event, void* data); // descriptive name
     virtual void updateSkip();
 
-    void func_001C3310(); // unnamed; onWidgetMenu calls it on event 4
+    void fillResultsRows(); // unnamed; onWidgetMenu calls it on event 4
     void setMode(int mode); // switches the results screen to a mode: 0 overall, 1 race, 2 freestyle (unnamed)
     void requestStats(int unknown); // unnamed
     void setSlider(int index, int count); // places the slider along its box for entry index of count (unnamed)
     void showEventMenu(bool visible); // shows or hides the event and course widgets (unnamed)
     void fillEventList(); // refills the event list for the mode in Unknown6E0 (unnamed)
     void fillCourseList(); // refills the course list for the selected event (unnamed)
-    void func_001C4D28(); // scrolls down (unnamed)
+    void scrollDown(); // scrolls down (unnamed)
     // Writes a time given in frames as "mm:ss.xx", or "hh:mm:ss.xx" from an hour up (unnamed).
     void formatTime(char* buffer, int frames); // descriptive name
-    void func_001C4E40(); // scrolls up (unnamed)
+    void scrollUp(); // scrolls up (unnamed)
 
     /* 0x6D0 */ cUIMenu* Unknown6D0[4]; // [3] is the menu onNetEvent resets
     /* 0x6E0 */ int Unknown6E0;

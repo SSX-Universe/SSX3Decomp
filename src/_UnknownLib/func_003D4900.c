@@ -1,6 +1,6 @@
 #include "common.h"
 
-INCLUDE_ASM("_UnknownLib/func_003D4900", func_003D4900);
+INCLUDE_ASM("_UnknownLib/func_003D4900", PATHI_timeremaining);
 #ifdef SKIP_ASM
 typedef struct {
     int Unknown0;
@@ -9,14 +9,14 @@ typedef struct {
     unsigned int Unknown10;
 } tUnknownInfo;
 
-int func_003D32B8(int handle, tUnknownInfo* info);
+int PATHI_beatinfo(int handle, tUnknownInfo* info);
 
 // Looks a handle up; an invalid one gives an empty result (Unknown4 0, Unknown10 -1). Returns Unknown10 and stores
 // Unknown4 through out when it is not null.
-int func_003D4900(int handle, int* out)
+int PATHI_timeremaining(int handle, int* out)
 {
     tUnknownInfo info;
-    if (func_003D32B8(handle, &info) < 0) {
+    if (PATHI_beatinfo(handle, &info) < 0) {
         info.Unknown4 = 0;
         info.Unknown10 = 0xFFFFFFFF;
     }

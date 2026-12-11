@@ -1,6 +1,6 @@
 #include "common.h"
 
-INCLUDE_ASM("_UnknownLib/func_003D5EE8", func_003D5EE8);
+INCLUDE_ASM("_UnknownLib/func_003D5EE8", PATHI_setdrylevelfadevolume);
 #ifdef SKIP_ASM
 // A path voice (only what the send ramp uses is named).
 typedef struct {
@@ -32,7 +32,7 @@ int func_002AF580(int sound, int level); // sets a monitor's dry level
 
 // Steps a path voice's dry-level ramp (PATHI_stepDryRamp in DevvyDont's decomp; name kept func_): the volume
 // ramp's curve on From -> To from tick Start with the player's third ramp setting, applied as the dry level.
-void func_003D5EE8(tUnknownPathVoice* voice)
+void PATHI_setdrylevelfadevolume(tUnknownPathVoice* voice)
 {
     struct {
         unsigned mode : 7;

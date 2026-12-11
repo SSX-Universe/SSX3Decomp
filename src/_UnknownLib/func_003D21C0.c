@@ -1,6 +1,6 @@
 #include "common.h"
 
-INCLUDE_ASM("_UnknownLib/func_003D21C0", func_003D21C0);
+INCLUDE_ASM("_UnknownLib/func_003D21C0", PATHI_seteventfilter);
 #ifdef SKIP_ASM
 typedef struct {
     char Unknown00[0xC];
@@ -22,7 +22,7 @@ typedef struct {
 extern tUnknownTable* D_0044F420;
 
 // Sets or clears bit 29 of the object's entry in the table (name unknown).
-void func_003D21C0(tUnknownObject* object, int on)
+void PATHI_seteventfilter(tUnknownObject* object, int on)
 {
     tUnknownTable* table = D_0044F420;
     tUnknownEntry* entry = (tUnknownEntry*)(table->Unknown34 + table->Unknown40[object->Unknown0C] * 4);

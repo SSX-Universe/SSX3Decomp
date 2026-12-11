@@ -34,7 +34,7 @@ void cFEStateMPCircuit::onCreateScreen()
     if (list != 0) {
         list->setOrientation(cUIThing::kORIENTATION_HORIZONTAL);
         list->setWrap(true);
-        func_001A34A0(list);
+        fillListBox(list);
     }
 }
 #endif
@@ -97,9 +97,9 @@ void cFEStateMPCircuit::onWidgetEvent(cUIThing* widget, unsigned int event)
 }
 #endif
 
-INCLUDE_ASM("fe/festatempcircuit", func_001A34A0__17cFEStateMPCircuitP8cUIThing);
+INCLUDE_ASM("fe/festatempcircuit", fillListBox__17cFEStateMPCircuitP8cUIThing);
 #ifdef SKIP_ASM
-void cFEStateMPCircuit::func_001A34A0(cUIThing*) {}
+void cFEStateMPCircuit::fillListBox(cUIThing*) {}
 #endif
 
 INCLUDE_ASM("fe/festatempcircuit", updateWidget__17cFEStateMPCircuit);

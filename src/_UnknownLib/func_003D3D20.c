@@ -1,6 +1,6 @@
 #include "common.h"
 
-INCLUDE_ASM("_UnknownLib/func_003D3D20", func_003D3D20);
+INCLUDE_ASM("_UnknownLib/func_003D3D20", PATHI_seeknextnode);
 #ifdef SKIP_ASM
 // A path voice (0x110 bytes).
 typedef struct {
@@ -37,14 +37,14 @@ typedef struct {
 
 extern tUnknownPathPlayer* D_0044F420; // the selected slot
 
-int func_003D37A0(int node, int selector);          // picks a branch
-int func_003D3900(int id, int start, int selector); // follows the control nodes
-void func_003D4050(int node);                       // posts the hand-over
-int func_003D41A8(tUnknownPathVoice* voice);        // queues the voice's node
+int PATHI_nextnode(int node, int selector);          // picks a branch
+int PATHI_enternode(int id, int start, int selector); // follows the control nodes
+void PATHI_nodeevent(int node);                       // posts the hand-over
+int PATHI_queuenode(tUnknownPathVoice* voice);        // queues the voice's node
 
 // Moves a path voice on to its next node and queues it, or hands the path to another voice (PATHI_advanceVoice in the
 // DevvyDont decomp; name kept func_). The voice and the event count are restored when queueing fails.
-void func_003D3D20(int idx)
+void PATHI_seeknextnode(int idx)
 {
     tUnknownPathVoice save;
     tUnknownPathVoice* pathVoice;
@@ -72,22 +72,22 @@ void func_003D3D20(int idx)
         sel = k;
         ch = n;
     } else if (pathVoice->Unknown36 >= 0) {
-        sel = func_003D37A0(pathVoice->Unknown36, pathVoice->Unknown01);
+        sel = PATHI_nextnode(pathVoice->Unknown36, pathVoice->Unknown01);
     }
     if (sel >= 0) {
-        sel = func_003D3900(pathVoice->Unknown36, sel, pathVoice->Unknown01);
+        sel = PATHI_enternode(pathVoice->Unknown36, sel, pathVoice->Unknown01);
     }
     nodeRec = (tUnknownPathNode*)(D_0044F420->Unknown34 + D_0044F420->Unknown38[sel] * 4);
     w = D_0044F420->Unknown58[nodeRec->Unknown2 & 0x1F];
     if (w != 0 && w != pathVoice) {
         pathVoice->Unknown36 = -1;
         pathVoice->Unknown20_4 = ch;
-        func_003D4050(sel);
+        PATHI_nodeevent(sel);
         return;
     }
     pathVoice->Unknown36 = sel;
     pathVoice->Unknown20_4 = ch;
-    queueResult = func_003D41A8(pathVoice);
+    queueResult = PATHI_queuenode(pathVoice);
     if (queueResult >= 0 || queueResult == -9999) {
         return;
     }

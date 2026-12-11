@@ -2,10 +2,10 @@
 
 INCLUDE_ASM("_UnknownLib/func_003AE718", func_003AE718);
 #ifdef SKIP_ASM
-// From func_003AF258.cpp: a table of records sorted by their key word.
+// From FindKey.cpp: a table of records sorted by their key word.
 struct tUnknownKeyRecord;
 struct tUnknownKeyTable;
-tUnknownKeyRecord* func_003AF258(tUnknownKeyTable* table, unsigned int key);
+tUnknownKeyRecord* FindKey(tUnknownKeyTable* table, unsigned int key);
 
 // An RCMP object that looks a record up in its key table (name unknown).
 struct tUnknownKeyHolder {
@@ -22,9 +22,9 @@ extern "C" tUnknownKeyRecord* func_003AE718(tUnknownKeyHolder* self)
 {
     if (self->Unknown70 != 0) {
         if (self->Unknown74 != 0) {
-            return func_003AF258(self->Unknown70, self->Unknown44);
+            return FindKey(self->Unknown70, self->Unknown44);
         } else {
-            return func_003AF258(self->Unknown70, (unsigned int)self->Unknown48);
+            return FindKey(self->Unknown70, (unsigned int)self->Unknown48);
         }
     }
     return 0;

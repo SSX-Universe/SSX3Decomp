@@ -24,7 +24,7 @@ INCLUDE_ASM("inline/musicsys_2BAC30", MUSIC_SetDelay__9cMusicSys);
 
 INCLUDE_ASM("inline/musicsys_2BAC30", IsSongPlaying__9cMusicSys);
 
-INCLUDE_ASM("inline/musicsys_2BAC30", func_002BACC0__9cMusicSys);
+INCLUDE_ASM("inline/musicsys_2BAC30", ClearSongPlaying__9cMusicSys);
 
 INCLUDE_ASM("inline/musicsys_2BAC30", MUSIC_StoreDefaultActiveMap__9cMusicSys);
 

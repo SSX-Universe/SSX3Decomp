@@ -501,10 +501,10 @@ int cBENewRaceInterface::getRival() const
 }
 #endif
 
-INCLUDE_ASM("be/beintnewrace", func_00145818__19cBENewRaceInterfacei);
+INCLUDE_ASM("be/beintnewrace", getLocationPeak__19cBENewRaceInterfacei);
 #ifdef SKIP_ASM
 // Maps the value to one of 0-4 in blocks (0-4 -> 0, 5-7 -> 1, 8-10 -> 2, 11-13 -> 3, 14-16 -> 4), else 4.
-int cBENewRaceInterface::func_00145818(int gameEvent)
+int cBENewRaceInterface::getLocationPeak(int gameEvent)
 {
     switch (gameEvent) {
     case 14:
@@ -534,10 +534,10 @@ int cBENewRaceInterface::func_00145818(int gameEvent)
 }
 #endif
 
-INCLUDE_ASM("be/beintnewrace", func_00145870__19cBENewRaceInterfacei);
+INCLUDE_ASM("be/beintnewrace", getLocationPeakSlot__19cBENewRaceInterfacei);
 #ifdef SKIP_ASM
 // Maps the value to one of 0-3 in blocks of three (0-4 -> 0, 5-7 -> 1, 8-10 -> 3, 11-13 -> 2), else 12.
-int cBENewRaceInterface::func_00145870(int gameEvent)
+int cBENewRaceInterface::getLocationPeakSlot(int gameEvent)
 {
     switch (gameEvent) {
     case 14:

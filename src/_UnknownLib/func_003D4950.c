@@ -1,6 +1,6 @@
 #include "common.h"
 
-INCLUDE_ASM("_UnknownLib/func_003D4950", func_003D4950);
+INCLUDE_ASM("_UnknownLib/func_003D4950", PATHI_queuedrequests);
 #ifdef SKIP_ASM
 typedef struct {
     char Unknown00[0x20];
@@ -14,7 +14,7 @@ typedef struct {
 int func_002AEAA8(int handle, int index);
 
 // The sum of the parts' sizes.
-int func_003D4950(const tUnknown003D4950* object)
+int PATHI_queuedrequests(const tUnknown003D4950* object)
 {
     int total = 0;
     unsigned int i;

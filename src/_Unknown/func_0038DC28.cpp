@@ -1,9 +1,9 @@
 #include "common.h"
 
-INCLUDE_ASM("_Unknown/func_0038DC28", func_0038DC28__FPUi);
+INCLUDE_ASM("_Unknown/func_0038DC28", resetHandles__FPUi);
 #ifdef SKIP_ASM
 // Sets four words to -1 (an unnamed 16-byte record's reset).
-void func_0038DC28(unsigned int* words)
+void resetHandles(unsigned int* words)
 {
     words[0] = 0xFFFFFFFF;
     words[1] = 0xFFFFFFFF;

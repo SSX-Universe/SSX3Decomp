@@ -1,9 +1,9 @@
 #include "common.h"
 #include "sound/speechsys.h"
 
-INCLUDE_ASM("_Unknown/func_002AF8A8", func_002AF8A8__Fi);
+INCLUDE_ASM("_Unknown/func_002AF8A8", findSpeechBank__Fi);
 #ifdef SKIP_ASM
-int func_002AF8A8(int request)
+int findSpeechBank(int request)
 {
     int result;
     if (!gSpeechEnabled)

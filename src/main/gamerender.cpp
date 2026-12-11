@@ -74,10 +74,10 @@ INCLUDE_ASM("main/gamerender", func_00229F80__FRC9tBoundBox);
 void func_00229F80(const tBoundBox& box) {}
 #endif
 
-INCLUDE_ASM("main/gamerender", func_00229F88__FiRC8t4VectorRC8t4Matrix);
+INCLUDE_ASM("main/gamerender", loadOcclusionSlot__FiRC8t4VectorRC8t4Matrix);
 #ifdef SKIP_ASM
 // EA hand-written VU0 code: copies a vector and a matrix to VU0 data memory, five quadwords per slot from 0x50 on.
-void func_00229F88(int slot, const t4Vector& vector, const t4Matrix& matrix)
+void loadOcclusionSlot(int slot, const t4Vector& vector, const t4Matrix& matrix)
 {
     asm volatile(".set push\n"
                  ".set noreorder\n"
@@ -536,7 +536,7 @@ bool cGame::render()
         return false;
     }
     cGraphicsMan::TheGraphicsMan->RenderFullScreenEffects(-1);
-    if (!StreamPause->StreamFocusRender(func_00244888())) {
+    if (!StreamPause->StreamFocusRender(updateStreamFocus())) {
         return true;
     }
     if (drawFade()) {
@@ -652,7 +652,7 @@ class cUnknownPatchPass {
 public:
     cUnknownPatchPass();
     ~cUnknownPatchPass();
-    void func_0022C410(tPatchRecord* patch, bool crossing);
+    void addPatch(tPatchRecord* patch, bool crossing);
 
     /* 0x00 */ cBezierMan* Unknown00;  // the Bezier manager
     /* 0x10 */ t4Vector Unknown10;     // the camera position
@@ -703,10 +703,10 @@ cUnknownPatchPass::~cUnknownPatchPass()
 }
 #endif
 
-INCLUDE_ASM("main/gamerender", func_0022C410__17cUnknownPatchPassP12tPatchRecordb);
+INCLUDE_ASM("main/gamerender", addPatch__17cUnknownPatchPassP12tPatchRecordb);
 #ifdef SKIP_ASM
 // Adds a patch with a level of detail for each edge, from the distances of the edge's two corners.
-void cUnknownPatchPass::func_0022C410(tPatchRecord* patch, bool crossing)
+void cUnknownPatchPass::addPatch(tPatchRecord* patch, bool crossing)
 {
     const t3Vector* corners = reinterpret_cast<const t3Vector*>(patch->Unknown170);
     float x;
@@ -756,11 +756,11 @@ void cGame::renderPatches(const FrustumIntersector& frustum)
     int count;
     tPatchRecord* const* patches = frustum.getpatchesinside(count);
     for (int i = 0; i < count; i++) {
-        pass.func_0022C410(patches[i], false);
+        pass.addPatch(patches[i], false);
     }
     patches = frustum.getpatchescrossing(count);
     for (int j = 0; j < count; j++) {
-        pass.func_0022C410(patches[j], true);
+        pass.addPatch(patches[j], true);
     }
     if (ViewMan->m_uiCurrentView == 0) {
         cBezierMan::TheBezierMan->UpdatePatchesCache();

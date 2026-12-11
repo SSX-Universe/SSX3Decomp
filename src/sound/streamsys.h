@@ -8,7 +8,7 @@
 
 class cMonitorInstance;
 
-int func_0028B240(); // see docs/unnamed_symbols.md
+int getStreamUpdateRate(); // see docs/unnamed_symbols.md
 
 // One playing audio stream. Names from the PSP build. Size 0x84; only the members used by decompiled
 // code are declared.
@@ -52,7 +52,7 @@ public:
     /* 0x74 */ void* mFileHeader; // freed with MEM_free
     /* 0x78 */ int mBigHandle;
     /* 0x7C */ int mMemAllocType;
-    /* 0x80 */ int mQueuedTimeout; // the stream is purged once this passes twice func_0028B240()
+    /* 0x80 */ int mQueuedTimeout; // the stream is purged once this passes twice getStreamUpdateRate()
 };
 
 // The audio streams (PSP names). Its pointer to the virtual cBankManager base is at 0x0; the cSoundSys base

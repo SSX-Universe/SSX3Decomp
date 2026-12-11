@@ -35,8 +35,8 @@ void initAttachedEmitterTypes()
 {
     gpAttachedEmitterTypes = reinterpret_cast<tUnknownAttachedEmitterType*>(
         new ("AttachedEmitterTypeData", 0, 0) char[20 * sizeof(tUnknownAttachedEmitterType)]);
-    func_002F83B0();
-    func_002F9838();
+    fillEmitterTypes0To9();
+    fillEmitterTypes10To19();
 }
 #endif
 
@@ -116,12 +116,12 @@ void cAttachedEmitterFX::func_002F1A00()
 }
 #endif
 
-INCLUDE_ASM("visualfx/attachedemitterfx", func_002F1A08__FPv);
+INCLUDE_ASM("visualfx/attachedemitterfx", updateAttachedEmitters__FPv);
 #ifdef SKIP_ASM
 // Updates the emitters of a cAttachedEmitterFX (fx): each moves to its bone (plus its type's offset, turned by the
 // bone) and emits when it isn't stopped, the rider's speed is in its type's range (km/h) and its chance and noise
 // pulse allow. Bones 23 and 24 sit 75 to either side; bone 25 is spread at random and sets UnknownA0.
-void func_002F1A08(void* data)
+void updateAttachedEmitters(void* data)
 {
     cAttachedEmitterFX* fx = static_cast<cAttachedEmitterFX*>(data);
     if (!fx->mBonesFound) {
@@ -270,17 +270,17 @@ void cAttachedEmitterFX::removeEmitter(int slot)
 }
 #endif
 
-INCLUDE_ASM("visualfx/attachedemitterfx", func_002F2268__18cAttachedEmitterFXi);
+INCLUDE_ASM("visualfx/attachedemitterfx", stopEmitter__18cAttachedEmitterFXi);
 #ifdef SKIP_ASM
-void cAttachedEmitterFX::func_002F2268(int slot)
+void cAttachedEmitterFX::stopEmitter(int slot)
 {
     mEmitters[slot]->Unknown204 = 1;
 }
 #endif
 
-INCLUDE_ASM("visualfx/attachedemitterfx", func_002F2280__18cAttachedEmitterFXi);
+INCLUDE_ASM("visualfx/attachedemitterfx", startEmitter__18cAttachedEmitterFXi);
 #ifdef SKIP_ASM
-void cAttachedEmitterFX::func_002F2280(int slot)
+void cAttachedEmitterFX::startEmitter(int slot)
 {
     mEmitters[slot]->Unknown204 = 0;
 }

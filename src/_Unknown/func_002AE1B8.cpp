@@ -1,10 +1,10 @@
 #include "common.h"
 #include "sound/musicsys.h"
 
-INCLUDE_ASM("_Unknown/func_002AE1B8", func_002AE1B8__Fv);
+INCLUDE_ASM("_Unknown/func_002AE1B8", findFreeMusicStreamSlot__Fv);
 #ifdef SKIP_ASM
 // The index of the first empty slot of D_004D3E98 (24 slots), or -1 when all are used.
-int func_002AE1B8(void)
+int findFreeMusicStreamSlot(void)
 {
     for (int i = 0; i < 24; i++) {
         if (D_004D3E98[i] == 0)

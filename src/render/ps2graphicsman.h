@@ -52,11 +52,11 @@ struct tDisplayMode {
     /* 0x90 */ int Unknown90; // a GS frame buffer PSM
     /* 0x94 */ int Unknown94; // a GS frame buffer PSM: 0, 1 and 2 name the mode 32, 24 and 16 bpp
     /* 0x98 */ int Unknown98; // the GS z buffer PSM
-    /* 0x9C */ bool Unknown9C; // interlaced (SetDisplayMode passes it and its inverse to func_0037BD98)
-    /* 0xA0 */ bool UnknownA0; // func_0037BD98's dtv flag
+    /* 0x9C */ bool Unknown9C; // interlaced (SetDisplayMode passes it and its inverse to ApplyDisplayMode)
+    /* 0xA0 */ bool UnknownA0; // ApplyDisplayMode's dtv flag
 };
 
-// Four halfwords set from the viewport window (no source name): func_00376938 fits the window to the screen,
+// Four halfwords set from the viewport window (no source name): SetScissorFromWindow fits the window to the screen,
 // and cPS2DeferManager::SetScissor finds or adds them in its table.
 struct tUnknownScissor {
     /* 0x0 */ unsigned short X;
@@ -159,14 +159,14 @@ public:
     int WaitVSync();
     // Unnamed (devvy: writeImageUpload16x16): writes the DMA packet that uploads a 16x16 32-bit image at main memory
     // address x to the GS base pointer y, then flushes the texture cache; advances *packet by 0xB0.
-    void func_0036AA60(int x, int y, char** packet);
+    void WriteImageUpload16x16(int x, int y, char** packet);
     // Unnamed: does the actual page flip; PageFlip passes true as the second argument.
-    void func_00382AF0(bool flag, bool unknownFlag);
+    void FlipDisplayBuffers(bool flag, bool unknownFlag);
     // Unnamed (devvy: InitCharMatrices): starts a character model batch by sending the irradiance (0x6BB0) to VU1.
     int GetCurrentField(); // the field being displayed (the GS status register's FIELD bit)
     // Unnamed (devvy: SetBlendMatrices): appends a VIF packet that uploads the listed matrices of an array to the
     // packet at *cursor (and advances it).
-    void func_00396C30(struct tUnknownMatrixList* list, t4Matrix* matrices, unsigned long** cursor);
+    void SetBlendMatrices(struct tUnknownMatrixList* list, t4Matrix* matrices, unsigned long** cursor);
     // Names from the PSP build, placed by the retail vtable (0x00493260); see the .cpp.
     const char* GetDisplayModeName(int mode);
     void SetTVDisplayFormat(const tTVDisplayFormat& format);
@@ -217,37 +217,37 @@ public:
     virtual void SetViewportZBias(float bias, const t4Vector& pos); // slot 27 (PSP name and signature)
     virtual int ClipBoundBox(const t4Vector& min, const t4Vector& max, const t4Matrix& transform); // slot 93
     // Unnamed: the cSpeedBoostFX render fills numVertices strip vertices in the returned buffer, then calls
-    // func_0037A430 to send them (the PSP allocates a deferred vertex buffer and calls AddFormattedTriStrip).
-    struct tUnknownMenuVertex* func_0037A260(int numVertices);
+    // EndMenuVertices to send them (the PSP allocates a deferred vertex buffer and calls AddFormattedTriStrip).
+    struct tUnknownMenuVertex* BeginMenuVertices(int numVertices);
     // Draws numVertices menu vertices (0x30 bytes each) as a triangle strip, at most 0x48 to a packet; the packets
     // overlap by two vertices. Unnamed.
-    void func_00379860(int numVertices, const struct tUnknownMenuVertex* vertices);
+    void DrawMenuStrip(int numVertices, const struct tUnknownMenuVertex* vertices);
     // Clips the segment between vertices[0] and vertices[1] (clip-space points and outcodes alongside) to the
     // bounds, moving the outside ends onto them; false when nothing is left (unnamed).
-    bool func_00383A10(struct tUnknownMenuVertex* vertices, t4Vector* points, int* codes);
+    bool ClipLineSegment(struct tUnknownMenuVertex* vertices, t4Vector* points, int* codes);
     // Sets the dither matrix Unknown59E0 from 16 ints, clearing each entry's reserved bit. Unnamed.
-    void func_0037C198(const int* fields);
-    void func_0037A430();
+    void SetDitherMatrix(const int* fields);
+    void EndMenuVertices();
     void ComputeNetMatrix();
     // The depth-sort key of the point (a t4Vector): its w through the net matrix, scaled and clamped (unnamed).
-    int func_00395ED8(void* point);
+    int CalcSortZ(void* point);
     // Unnamed: draws one wake segment, between lines seg and nextSeg (RenderBoardWake calls it per segment).
-    void func_003885E0(tBoardWakeVertex** verts, int currentLine, int maxLines, int numLines, int seg, int nextSeg,
+    void SendWakeRibbon(tBoardWakeVertex** verts, int currentLine, int maxLines, int numLines, int seg, int nextSeg,
                        float taperStart, float taperStep);
     // Unnamed: called for each saved entry while the defer manager chains layers 6 and 9.
-    void func_0036AC00(int index, unsigned long** chain, char** upload);
+    void QueueDepthFogPass(int index, unsigned long** chain, char** upload);
     // Unnamed (DevvyDont: queueOffsetBlur): draws the texel rectangle (u, v, uWidth, vHeight) of the texture at
     // texBase into the frame buffer at frameAddr (width by height), passes times (1 to 4), each pass offset
     // diagonally by offset sixteenths of a texel and added to the last, with the colour intensity / passes.
-    void func_0036B9D8(int texBase, int texWidth, int u, int v, int uWidth, int vHeight, int frameAddr, float intensity,
+    void QueueOffsetBlur(int texBase, int texWidth, int u, int v, int uWidth, int vHeight, int frameAddr, float intensity,
                        int width, int height, int offset, int passes, char** upload);
     // Unnamed (DevvyDont: queueGreySubtract): subtracts a grey level from the frame-buffer area at frameAddr
     // (width by height) and scales the rest by alpha / 128.
-    void func_0036C188(int frameAddr, int width, int height, int grey, int alpha, char** upload);
-    void func_0036C790(int index, unsigned long** chain, char** upload);
-    void func_003904A0(int index, unsigned long** chain, char** upload);
+    void QueueGreySubtract(int frameAddr, int width, int height, int grey, int alpha, char** upload);
+    void QueueGlowPass(int index, unsigned long** chain, char** upload);
+    void QueueScreenTintPass(int index, unsigned long** chain, char** upload);
     // Unnamed (devvy: queueScreenTintPass helper): writes the screen tint pass for the view at *upload.
-    void func_003905E8(int index, char** upload);
+    void DrawScreenTintPass(int index, char** upload);
     // Slots 53-55 (PSP names and order).
     virtual bool LockFrameToTexture(int textureId, bool flag);
     virtual bool RestoreFrameLock();
@@ -301,7 +301,7 @@ public:
         VifPtr += 2;
     }
     // Unnamed: fits the window to the screen and stores it in Scissor.
-    void func_00376938(float x, float y, float w, float h);
+    void SetScissorFromWindow(float x, float y, float w, float h);
     void GetViewportPerspective(float& fov, float& nearZ, float& farZ);
     // Out-of-line copies of inlines (July 17 prototype .gnu.linkonce names, in retail order; func_ where
     // there is none or the name is already taken).
@@ -318,17 +318,17 @@ public:
     cPS2TexMan* GetTextureMan();
     void SetMinFlipWait(int wait);
     int GetDisplayBufferAddress();
-    int func_00395550();
+    int GetFrameBufferHeight();
     int GetFrameBufferWidth();
     int GetPSMFormat();
     void EnableFilter();
     void DisableFilter();
-    void func_00395580(float brightness);
-    float func_003955A8();
+    void SetFilterBrightness(float brightness);
+    float GetFilterBrightness();
     // Out-of-line copy of AddDMAToWorld without the VifPtr step (unnamed).
-    void func_003955B0(unsigned long* start, unsigned long* end, bool flag);
+    void AddDMAToWorldNoVif(unsigned long* start, unsigned long* end, bool flag);
     cPS2DeferManager* GetDeferMan() const;
-    int func_003956D8();
+    int GetNumPathEvents();
     void SetLightMats(const tLightMats& mats);
     int projOutCode(const t4Vector& pos);
     // Inline names from the July 17 prototype.
@@ -368,60 +368,60 @@ public:
     virtual int GetDisplayMode(int unknown1, int unknown2, int unknown3, int unknown4, int unknown5, int unknown6);
     // Slot 124, the last (retail vtable): starts a character model batch (devvy: InitCharMatrices) by sending the
     // irradiance (0x6BB0) to VU1.
-    virtual void func_00396B40(float scale);
+    virtual void InitCharMatrices(float scale);
     // Unnamed; see docs/unnamed_symbols.md.
-    void func_003825F8(); // the GS interrupt's work
-    void func_00382688(); // the DMA channel 0 interrupt's work
-    bool func_00383770(int unknown1, int unknown2, int unknown3, int unknown4, int unknown5); // flushes, then func_00383808
-    void func_00383808(int unknown5, int unknown6, int unknown3, int unknown4, int unknown7, int unknown8, int unknown1,
+    void OnGSInterrupt(); // the GS interrupt's work
+    void OnDMAInterrupt(); // the DMA channel 0 interrupt's work
+    bool UploadImage(int unknown1, int unknown2, int unknown3, int unknown4, int unknown5); // flushes, then UploadImageRows
+    void UploadImageRows(int unknown5, int unknown6, int unknown3, int unknown4, int unknown7, int unknown8, int unknown1,
                        int unknown2);
     void func_00386D10(const BoardTrailInfoT* strips, int numStrips, int unknown1, int unknown2, bool unknown3,
                        float unknown4, float unknown5);
     void func_00386DD0(const BoardTrailInfoT* strips, int numStrips, int unknown1, int unknown2, bool unknown3);
-    void func_00387EC0(tBxVertex** verts, int startIndex, int stripLength, int unknown1, int unknown2,
+    void SendTrailRibbon(tBxVertex** verts, int startIndex, int stripLength, int unknown1, int unknown2,
                        bool unknown3, float alphaMultiplier, float alphaDelta); // draws one trail
     // Sets the display up from one mode's values (DevvyDont: applyDisplayMode): the display and frame buffer
     // sizes and formats, the GS reset arguments, the VRAM pages; false if zFormat does not suit frameFormat.
-    bool func_0037BD98(unsigned int displayWidth, unsigned int displayHeight, unsigned int frameWidth,
+    bool ApplyDisplayMode(unsigned int displayWidth, unsigned int displayHeight, unsigned int frameWidth,
                        unsigned int frameHeight, unsigned int displayFormat, unsigned int frameFormat,
                        unsigned int zFormat, short resetMode, short interlace, short fieldMode, bool dtv);
     void loadexecpurge(); // removes the GS and DMA interrupt handlers (slot 119)
     void InitCharModelPart(tMdfModelHeader* header, int part, tMdfBlendedMatrix* table, const t4Matrix* matrices);
-    void func_0037CBC8(int textureId, int value); // passes both on to the texture manager's SetTextureFunction
+    void SetTextureFunction(int textureId, int value); // passes both on to the texture manager's SetTextureFunction
     void UpdateFullScreenEffects(int index); // slot 115: resets entry index of three tables (each in its own _Unknown unit)
     void RenderFullScreenEffects(int index); // slot 116: saves Unknown6AF0 and the scissor as entry index
     void func_0036ABA0(int index); // Unknown6C64[index]: defaults and cDepthFog::m_Colour
-    void func_0036A428(char* table, int index); // builds view index's 1KB depth fog table
+    void BuildDepthFogTable(char* table, int index); // builds view index's 1KB depth fog table
     // Copies z to the frame buffer for the fog pass (DevvyDont: writeZToFrameCopy); advances *packet.
-    void func_0036AE20(int index, int zPage, int framePage, int height, char** packet);
-    void func_0036B158(int index, int texBase, char** packet); // the fog pass's draw; advances *packet
+    void WriteZToFrameCopy(int index, int zPage, int framePage, int height, char** packet);
+    void WriteFogDraw(int index, int texBase, char** packet); // the fog pass's draw; advances *packet
     // Blends the fog colour over view index's scissor rectangle (DevvyDont: writeFogBlend); advances *packet.
-    void func_0036B5E8(int index, char** packet);
+    void WriteFogBlend(int index, char** packet);
     // Adds the texture at texBase (texWidth by texHeight) over the rectangle (x, y, width, height) of the frame
     // buffer at frameAddr, in 32-pixel strips, with the given grey and alpha (DevvyDont: queueTextureAdd).
-    void func_0036C398(int texBase, int texWidth, int texHeight, int frameAddr, int x, int y, int width, int height,
+    void QueueTextureAdd(int texBase, int texWidth, int texHeight, int frameAddr, int x, int y, int width, int height,
                        int grey, int alpha, char** upload);
-    void func_00390458(int index); // Unknown6CA4[index]: six float defaults
+    void SaveScreenTint(int index); // Unknown6CA4[index]: six float defaults
     void func_0036C740(int index); // Unknown6CD4[index]: seven float defaults
     // Writes a VU packet: the matrix, flags, then matrix2 and data if given (unknown isn't read).
     void func_0037E120(const t4Matrix& matrix, const t4Vector* rows, int unknown, const t4Matrix* matrix2,
                        const t4Vector* data, int flags, unsigned long*& packet);
-    bool func_0037BD38(int frameFormat, int zFormat); // whether a z buffer format suits a frame buffer format
-    void func_0037C570(const tRGB& colour);
-    tRGB func_0037C638();
-    t4Vector func_0037DEE0(const t4Vector& v); // to screen coordinates
-    t4Vector func_0037DF40(const t4Vector& v);
+    bool IsZFormatCompatible(int frameFormat, int zFormat); // whether a z buffer format suits a frame buffer format
+    void SetRGBScale(const tRGB& colour);
+    tRGB GetRGBScale();
+    t4Vector ProjectToScreen(const t4Vector& v); // to screen coordinates
+    t4Vector ProjectToClip(const t4Vector& v);
     unsigned int CheckProjectiveTexturesHits(const t4Vector& min, const t4Vector& max); // the projected textures the box is in
-    void func_0037D090(int textureId, int mmin, int mmag, int l, int k); // sets a texture's TEX1 filtering
+    void SetTextureFilter(int textureId, int mmin, int mmag, int l, int k); // sets a texture's TEX1 filtering
     void PlatformUploadTextures();
     void EnumerateDisplayModes(); // PSP name
     void SetShadowCharMatrices(const t4Matrix& matrix, const t4Vector& v1, const t4Vector& v2); // slot 101
-    void func_0037D668(unsigned long*& packet, int fbMask, int which); // a FRAME_1/FRAME_2 packet
-    int func_0037BC40(int width, int height, int psm1, int psm2, int zpsm); // GS memory for the buffers, in blocks
-    bool func_003826E0();
-    bool func_00382730();
-    static void func_00382740(void* arg); // the render thread's entry (arg is the manager)
-    void func_00382760();
+    void WriteFramePacket(unsigned long*& packet, int fbMask, int which); // a FRAME_1/FRAME_2 packet
+    int GetBufferBlocks(int width, int height, int psm1, int psm2, int zpsm); // GS memory for the buffers, in blocks
+    bool IsFrameReady();
+    bool IsFlipIdle();
+    static void RenderThreadEntry(void* arg); // the render thread's entry (arg is the manager)
+    void RunDmaKickThread();
     void SetLensFXCallBack(void (*callback)(void* data), void* data);
     void update();
 
@@ -445,7 +445,7 @@ public:
     /* 0x5840 */ t4Vector Unknown5840;
     /* 0x5850 */ t4Vector Unknown5850;
     /* 0x5860 */ t4Matrix Unknown5860;
-    /* 0x58A0 */ t4Matrix Unknown58A0; // projects to the screen (func_0037DEE0, func_0037DF40)
+    /* 0x58A0 */ t4Matrix Unknown58A0; // projects to the screen (ProjectToScreen, ProjectToClip)
     /* 0x58E0 */ t4Vector Unknown58E0; // screen scale
     /* 0x58F0 */ t4Vector Unknown58F0; // screen offset
     /* 0x5900 */ tUnknownScissor Scissor;
@@ -460,13 +460,13 @@ public:
     /* 0x59C4 */ int NumDisplayModes;
     /* 0x59C8 */ int CurrentDisplayMode;
     /* 0x59CC */ tDisplayMode* DisplayModes;
-    /* 0x59D0 */ int Unknown59D0; // 1 when the display buffer is 16-bit (func_0037BD98)
+    /* 0x59D0 */ int Unknown59D0; // 1 when the display buffer is 16-bit (ApplyDisplayMode)
     /* 0x59D4 */ char Unknown59D4[0xC];
-    /* 0x59E0 */ tGS_DIMX Unknown59E0; // the GS dither matrix (func_0037C198 sets it)
+    /* 0x59E0 */ tGS_DIMX Unknown59E0; // the GS dither matrix (SetDitherMatrix sets it)
     /* 0x59E8 */ int Unknown59E8; // EnableFilter and DisableFilter set it
-    /* 0x59EC */ unsigned int Unknown59EC[3]; // an RGB scale, 128 is 1.0 (func_0037C570/func_0037C638)
+    /* 0x59EC */ unsigned int Unknown59EC[3]; // an RGB scale, 128 is 1.0 (SetRGBScale/GetRGBScale)
     /* 0x59F8 */ unsigned int ScreenFade; // 128 is black, 0 full brightness
-    /* 0x59FC */ float Unknown59FC; // clamped to 0..2 (func_00395580; the July 17 SetScreenBrightness)
+    /* 0x59FC */ float Unknown59FC; // clamped to 0..2 (SetFilterBrightness; the July 17 SetScreenBrightness)
     /* 0x5A00 */ unsigned long* VifPtr; // where the next DMA packet is written (VifPtr, VifBuff, GifPtr, GifBuff: July 17 asserts "VifPtr - VifBuff <= kVifBuffSize")
     /* 0x5A04 */ unsigned long* VifBuff; // the start of this frame's packet buffer
     /* 0x5A08 */ char* Unknown5A08; // the packet buffers' allocation (Init; VifPtr and VifBuff are it aligned to 0x80)
@@ -477,7 +477,7 @@ public:
     /* 0x5A1C */ char* Unknown5A1C; // the upload buffers' allocation (Init)
     /* 0x5A20 */ char* Unknown5A20; // two 0x26600-byte texture upload buffers
     /* 0x5A24 */ int Unknown5A24;   // which upload buffer this frame writes
-    /* 0x5A28 */ unsigned long* Unknown5A28; // the menu vertex packet func_0037A260 started (func_0037A430 sends it)
+    /* 0x5A28 */ unsigned long* Unknown5A28; // the menu vertex packet BeginMenuVertices started (EndMenuVertices sends it)
     /* 0x5A2C */ char* Unknown5A2C;          // where it ends
     /* 0x5A30 */ unsigned int Unknown5A30; // the frame buffer's width in pixels (XYOFFSET centres on it)
     /* 0x5A34 */ unsigned int Unknown5A34; // its height
@@ -506,7 +506,7 @@ public:
     /* 0x5A88 */ unsigned int Unknown5A88; // GetDisplayBufferAddress returns it
     /* 0x5A8C */ volatile int Unknown5A8C; // a state the interrupt handlers move on
     /* 0x5A90 */ volatile int Unknown5A90[2];
-    /* 0x5A98 */ volatile int Unknown5A98; // the packet buffer index being sent (func_00382760)
+    /* 0x5A98 */ volatile int Unknown5A98; // the packet buffer index being sent (RunDmaKickThread)
     /* 0x5A9C */ unsigned int Unknown5A9C; // its second VIF1 chain (copied from Unknown5AAC)
     /* 0x5AA0 */ char* Unknown5AA0;        // its second GIF chain (copied from Unknown5AB4)
     // The frame handed to the interrupt handlers by DrawFrame.
@@ -536,7 +536,7 @@ public:
     /* 0x6BB0 */ char mIrradiance[0xA0]; // the cIrradiance GetIrradiance returns (cIrradiance is 0xA0)
     /* 0x6C50 */ int Unknown6C50;    // Init clears it
     /* 0x6C54 */ int Unknown6C54[4]; // Init clears them
-    // Per-view copies of the effect statics (func_0036ABA0, func_00390458, func_0036C740).
+    // Per-view copies of the effect statics (func_0036ABA0, SaveScreenTint, func_0036C740).
     /* 0x6C64 */ struct tUnknownDepthFogState {
         float NearPlane;
         float FarPlane;
@@ -561,7 +561,7 @@ public:
         float IntensityTex2;
         float IntensityTex3;
     } Unknown6CD4[2];
-    /* 0x6D0C */ void (*Unknown6D0C)(void* data); // SetLensFXCallBack; func_00382760 calls it between DMA phases
+    /* 0x6D0C */ void (*Unknown6D0C)(void* data); // SetLensFXCallBack; RunDmaKickThread calls it between DMA phases
     /* 0x6D10 */ void* Unknown6D10;               // its argument
     /* 0x6D14 */ int Unknown6D14; // SetShinyBoarder sets it
     /* 0x6D18 */ char Unknown6D18[0x8];
@@ -598,8 +598,8 @@ public:
 };
 
 // The GS (cause 2) and DMA channel 0 interrupt handlers; arg is the graphics manager (no source names).
-int func_003825C0(int cause, void* arg, void* addr);
-int func_00382650(int channel, void* arg, void* addr);
+int GSInterruptHandler(int cause, void* arg, void* addr);
+int DMAInterruptHandler(int channel, void* arg, void* addr);
 // The direction and distance from pos to a light, if pos is within the light's range (no source names).
 bool getSpotLightDir(const t3Vector& pos, t4Vector& dir, const tLightRecord* light, float* dist, float* invDist,
                    float* facing);

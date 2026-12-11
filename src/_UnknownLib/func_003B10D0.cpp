@@ -53,10 +53,10 @@ public:
     /* 0x20 */ tUnknownDLList mFreeFrames;
 };
 
-INCLUDE_ASM("_UnknownLib/func_003B10D0", func_003B10D0__FP23PS2_SONY_CODEC_INTERNAL);
+INCLUDE_ASM("_UnknownLib/func_003B10D0", AllocFrame__FP23PS2_SONY_CODEC_INTERNAL);
 #ifdef SKIP_ASM
 // Moves the first frame of the free list to the used list and returns it with one reference, or 0 if none is free.
-tUnknownSonyFrame* func_003B10D0(PS2_SONY_CODEC_INTERNAL* self)
+tUnknownSonyFrame* AllocFrame(PS2_SONY_CODEC_INTERNAL* self)
 {
     tUnknownDLNode* n = self->mFreeFrames.head.next;
     if (n != &self->mFreeFrames.head) {

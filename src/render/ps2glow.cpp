@@ -6,7 +6,7 @@
 #include "render/depthfog.h"
 #include "visualfx/lightglow.h"
 
-// The inputs func_0036A428 last built each view's table from; it returns early when none has changed.
+// The inputs BuildDepthFogTable last built each view's table from; it returns early when none has changed.
 extern int gGlowFogTableBuilt[2];   // 1 once the view's table has been built
 extern int gGlowNearIndex[2];   // near index
 extern int gGlowFarIndex[2];   // far index
@@ -23,12 +23,12 @@ static inline float func_0036A428_exp(float x)
     return ((((r * x + 0.041666668f) * x + 0.16666667f) * x + 0.5f) * x + 1.0f) * x + 1.0f;
 }
 
-INCLUDE_ASM("render/ps2glow", func_0036A428__15cPS2GraphicsManPci);
+INCLUDE_ASM("render/ps2glow", BuildDepthFogTable__15cPS2GraphicsManPci);
 #ifdef SKIP_ASM
 // Fills table with view index's 256-entry depth fog CLUT (swizzled CSM1 order): the fog colour, with an alpha that
 // ramps from 0 at the far plane's depth to 0x80 at the near plane's (linearly, or by exp(-d) or exp(-d^2) when the
 // exponent is 1 or 2). Skipped when the inputs match the last build for this view.
-void cPS2GraphicsMan::func_0036A428(char* table, int index)
+void cPS2GraphicsMan::BuildDepthFogTable(char* table, int index)
 {
     tUnknownDepthFogState* state = &Unknown6C64[index];
     t4Vector nearPoint = Unknown5930[index] * t4Vector(0.0f, 0.0f, state->NearPlane, 1.0f);
@@ -89,7 +89,7 @@ void cPS2GraphicsMan::func_0036A428(char* table, int index)
 }
 #endif
 
-INCLUDE_ASM("render/ps2glow", func_0036AA60__15cPS2GraphicsManiiPPc);
+INCLUDE_ASM("render/ps2glow", WriteImageUpload16x16__15cPS2GraphicsManiiPPc);
 #ifdef SKIP_ASM
 typedef int tUnknownQuadword __attribute__((mode(TI)));
 
@@ -97,7 +97,7 @@ typedef int tUnknownQuadword __attribute__((mode(TI)));
 // base pointer y: a GIF A+D list (BITBLTBUF, TRXPOS, TRXREG 16x16, TRXDIR host to local) and the IMAGE tag of 64
 // quadwords, a ref tag at x, then an A+D write of TEXFLUSH; advances *packet (devvy:
 // cPS2GraphicsMan::writeImageUpload16x16).
-void cPS2GraphicsMan::func_0036AA60(int x, int y, char** packet)
+void cPS2GraphicsMan::WriteImageUpload16x16(int x, int y, char** packet)
 {
     *(tUnknownQuadword*)(*packet + 0x00) = 0x10000006;
     *(unsigned long*)(*packet + 0x10) = ((unsigned long)0x10000000 << 32) | 4;
@@ -135,12 +135,12 @@ void cPS2GraphicsMan::func_0036ABA0(int index)
 }
 #endif
 
-INCLUDE_ASM("render/ps2glow", func_0036AC00__15cPS2GraphicsManiPPUlPPc);
+INCLUDE_ASM("render/ps2glow", QueueDepthFogPass__15cPS2GraphicsManiPPUlPPc);
 #ifdef SKIP_ASM
 extern char gDepthFogTables[]; // the depth fog tables, 1KB per view
 
 // Ported from DevvyDont's queueDepthFogPass.
-void cPS2GraphicsMan::func_0036AC00(int index, unsigned long** chain, char** upload)
+void cPS2GraphicsMan::QueueDepthFogPass(int index, unsigned long** chain, char** upload)
 {
     if (cDepthFog::m_Enable == 0) {
         return;
@@ -153,33 +153,33 @@ void cPS2GraphicsMan::func_0036AC00(int index, unsigned long** chain, char** upl
         return;
     }
     char* table = gDepthFogTables + (index << 10);
-    func_0036A428(table, index);
+    BuildDepthFogTable(table, index);
     tUnknownScratchpadRing* ring = SPRMan;
     char* packet = ring->GetBuffer(*upload, -1, 0);
-    int block = mpTexMan->mTexMem.func_00366CE0(0x400, 0x7FFFFFFF, 0, 0, true);
+    int block = mpTexMan->mTexMem.allocBlock(0x400, 0x7FFFFFFF, 0, 0, true);
     tUnknownTexBlock* record = &mpTexMan->mTexMem.mBlocks[block];
-    func_0036AA60(reinterpret_cast<int>(table), record->mFlags >> 8, &packet);
+    WriteImageUpload16x16(reinterpret_cast<int>(table), record->mFlags >> 8, &packet);
     *upload = ring->FlushTo(packet, 4);
     packet = ring->GetBuffer(*upload, -1, 0);
     int zPage = Unknown5A80;
     int framePage = Unknown5A84;
     int height = GetScreenHeight();
-    func_0036AE20(index, zPage, framePage, height * 2, &packet);
+    WriteZToFrameCopy(index, zPage, framePage, height * 2, &packet);
     *upload = ring->FlushTo(packet, 4);
     packet = ring->GetBuffer(*upload, -1, 0);
-    func_0036B158(index, record->mFlags >> 8, &packet);
+    WriteFogDraw(index, record->mFlags >> 8, &packet);
     *upload = ring->FlushTo(packet, 4);
     mpTexMan->mTexMem.freeBlock(block);
-    mpTexMan->func_00368138(*chain);
+    mpTexMan->appendUploadPacket(*chain);
 }
 #endif
 
-INCLUDE_ASM("render/ps2glow", func_0036AE20__15cPS2GraphicsManiiiiPPc);
+INCLUDE_ASM("render/ps2glow", WriteZToFrameCopy__15cPS2GraphicsManiiiiPPc);
 #ifdef SKIP_ASM
 // A GIF packet that draws the z buffer (read as a texture at zPage) into the frame buffer at framePage, in strips
 // 16 pixels wide and height lines tall, centred in the 4096-unit XYOFFSET space; the DMA tag goes in front.
 // Ported from DevvyDont's writeZToFrameCopy.
-void cPS2GraphicsMan::func_0036AE20(int index, int zPage, int framePage, int height, char** packet)
+void cPS2GraphicsMan::WriteZToFrameCopy(int index, int zPage, int framePage, int height, char** packet)
 {
     unsigned int full = 0x1000;
     int width = Unknown5A30;
@@ -240,12 +240,12 @@ void cPS2GraphicsMan::func_0036AE20(int index, int zPage, int framePage, int hei
 }
 #endif
 
-INCLUDE_ASM("render/ps2glow", func_0036B158__15cPS2GraphicsManiiPPc);
+INCLUDE_ASM("render/ps2glow", WriteFogDraw__15cPS2GraphicsManiiPPc);
 #ifdef SKIP_ASM
 // The depth fog pass's draw: a GIF packet that redraws the saved scissor rectangle of view index in 32-pixel
 // strips, textured from the frame buffer with the fog table at texBase as its clut, then restores FRAME,
 // XYOFFSET and the current scissor. The DMA tag goes in front; advances *packet.
-void cPS2GraphicsMan::func_0036B158(int index, int texBase, char** packet)
+void cPS2GraphicsMan::WriteFogDraw(int index, int texBase, char** packet)
 {
     unsigned int full = 0x1000;
     int y = Unknown59B0[index].Y;
@@ -325,12 +325,12 @@ void cPS2GraphicsMan::func_0036B158(int index, int texBase, char** packet)
 }
 #endif
 
-INCLUDE_ASM("render/ps2glow", func_0036B5E8__15cPS2GraphicsManiPPc);
+INCLUDE_ASM("render/ps2glow", WriteFogBlend__15cPS2GraphicsManiPPc);
 #ifdef SKIP_ASM
 // A GIF packet that blends view index's depth fog colour over its saved scissor rectangle in 32-pixel strips,
 // then restores FRAME, XYOFFSET and the current scissor; the DMA tag goes in front. Ported from DevvyDont's
 // writeFogBlend.
-void cPS2GraphicsMan::func_0036B5E8(int index, char** packet)
+void cPS2GraphicsMan::WriteFogBlend(int index, char** packet)
 {
     tUnknownDepthFogState* fog = &Unknown6C64[index];
     int x = Unknown59B0[index].X;
@@ -399,14 +399,14 @@ void cPS2GraphicsMan::func_0036B5E8(int index, char** packet)
 }
 #endif
 
-INCLUDE_ASM("render/ps2glow", func_0036B9D8__15cPS2GraphicsManiiiiiiifiiiiPPc);
+INCLUDE_ASM("render/ps2glow", QueueOffsetBlur__15cPS2GraphicsManiiiiiiifiiiiPPc);
 #ifdef SKIP_ASM
 // Ported from DevvyDont's cPS2GraphicsMan_queueOffsetBlur. The GS setup packet: FRAME_1 (24-bit, alpha masked),
 // ZBUF without writes, TEST always, ALPHA Cs + Cd with FIX 0x80, SCISSOR, TEX1 bilinear, TEX0 (24-bit, modulate),
 // CLAMP region clamped to the source rectangle, then PRIM and the grey RGBAQ. Pass 1 overwrites (PRIM 0x116) and
 // passes 2 to 4 blend (0x156), offset by (-, -), (+, +), (+, -) and (-, +). Each pass draws 32-pixel column sprites.
 // The GIF tag counts cols * 4 * passes + 13 registers although only four offsets exist.
-void cPS2GraphicsMan::func_0036B9D8(int texBase, int texWidth, int u, int v, int uWidth, int vHeight, int frameAddr,
+void cPS2GraphicsMan::QueueOffsetBlur(int texBase, int texWidth, int u, int v, int uWidth, int vHeight, int frameAddr,
                                     float intensity, int width, int height, int offset, int passes, char** upload)
 {
     int uStart = (u << 4) + 8 + offset;
@@ -557,13 +557,13 @@ void cPS2GraphicsMan::func_0036B9D8(int texBase, int texWidth, int u, int v, int
 }
 #endif
 
-INCLUDE_ASM("render/ps2glow", func_0036C188__15cPS2GraphicsManiiiiiPPc);
+INCLUDE_ASM("render/ps2glow", QueueGreySubtract__15cPS2GraphicsManiiiiiPPc);
 #ifdef SKIP_ASM
 // Ported from DevvyDont's cPS2GraphicsMan_queueGreySubtract. Queues a GS pass that subtracts a grey level from a
 // frame-buffer area and scales what is left: (Cd - grey) * alpha / 128 (FRAME_1 24-bit with alpha masked, ALPHA
 // (Cd - Cs) * FIX with FIX = alpha, PRIM 0x146 in the grey colour). It draws width / 32 sprites covering width by
 // height. A width below 32 makes the strip count 0 (and the step a division by zero).
-void cPS2GraphicsMan::func_0036C188(int frameAddr, int width, int height, int grey, int alpha, char** upload)
+void cPS2GraphicsMan::QueueGreySubtract(int frameAddr, int width, int height, int grey, int alpha, char** upload)
 {
     int cols = width / 32;
     int step = (width / cols) << 4;
@@ -607,10 +607,10 @@ void cPS2GraphicsMan::func_0036C188(int frameAddr, int width, int height, int gr
 }
 #endif
 
-INCLUDE_ASM("render/ps2glow", func_0036C398__15cPS2GraphicsManiiiiiiiiiiPPc);
+INCLUDE_ASM("render/ps2glow", QueueTextureAdd__15cPS2GraphicsManiiiiiiiiiiPPc);
 #ifdef SKIP_ASM
 // Ported from DevvyDont's queueTextureAdd.
-void cPS2GraphicsMan::func_0036C398(int texBase, int texWidth, int texHeight, int frameAddr, int x, int y, int width,
+void cPS2GraphicsMan::QueueTextureAdd(int texBase, int texWidth, int texHeight, int frameAddr, int x, int y, int width,
                                     int height, int grey, int alpha, char** upload)
 {
     int cols = width / 32;
@@ -697,12 +697,12 @@ void cPS2GraphicsMan::func_0036C740(int index)
 }
 #endif
 
-INCLUDE_ASM("render/ps2glow", func_0036C790__15cPS2GraphicsManiPPUlPPc);
+INCLUDE_ASM("render/ps2glow", QueueGlowPass__15cPS2GraphicsManiPPUlPPc);
 #ifdef SKIP_ASM
 // The light glow (bloom) pass for view index: captures the view into a small texture, subtracts the threshold,
 // then blurs it down three times, adding each level back over the view, and restores FRAME and XYOFFSET.
 // Ported from DevvyDont's queueLightGlowPass.
-void cPS2GraphicsMan::func_0036C790(int index, unsigned long** chain, char** upload)
+void cPS2GraphicsMan::QueueGlowPass(int index, unsigned long** chain, char** upload)
 {
     if (cLightGlow::m_Enable == 0) {
         return;
@@ -735,13 +735,13 @@ void cPS2GraphicsMan::func_0036C790(int index, unsigned long** chain, char** upl
     int height = Unknown59B0[index].H;
     int screenWidth = GetScreenWidth();
     int frameAddr = framePage << 5;
-    func_0036B9D8(frameAddr, screenWidth, x, y, width, height, source, glow->FrameSrcScale * 127.5f, texWidth,
+    QueueOffsetBlur(frameAddr, screenWidth, x, y, width, height, source, glow->FrameSrcScale * 127.5f, texWidth,
                   texHeight, 0, 1, upload);
-    func_0036C188(source, texWidth, texHeight, static_cast<int>(glow->MinIntensity * 127.5f),
+    QueueGreySubtract(source, texWidth, texHeight, static_cast<int>(glow->MinIntensity * 127.5f),
                   static_cast<int>(cLightGlow::m_PS2ModIntensity * 127.5f), upload);
     for (int i = 0; i < 3; i++) {
         if (alpha[i] != 0) {
-            func_0036C398(source, texWidth, texHeight, frameAddr, x, y, width, height, alpha[i],
+            QueueTextureAdd(source, texWidth, texHeight, frameAddr, x, y, width, height, alpha[i],
                           static_cast<int>(glow->FrameDstScale * 127.5f), upload);
         }
         int previous = source;
@@ -750,11 +750,11 @@ void cPS2GraphicsMan::func_0036C790(int index, unsigned long** chain, char** upl
         source = buffers[(i + 1) & 1];
         texWidth >>= 1;
         texHeight >>= 1;
-        func_0036B9D8(previous, previousWidth, 0, 0, previousWidth, previousHeight, source,
+        QueueOffsetBlur(previous, previousWidth, 0, 0, previousWidth, previousHeight, source,
                       glow->CopyIntensity * 127.5f, texWidth, texHeight, offset, 4, upload);
     }
     if (alpha[3] != 0) {
-        func_0036C398(source, texWidth, texHeight, frameAddr, x, y, width, height, alpha[3],
+        QueueTextureAdd(source, texWidth, texHeight, frameAddr, x, y, width, height, alpha[3],
                       static_cast<int>(glow->FrameDstScale * 127.5f), upload);
     }
     unsigned long* packet = reinterpret_cast<unsigned long*>(reinterpret_cast<unsigned int>(*upload) | 0x30000000);
@@ -771,6 +771,6 @@ void cPS2GraphicsMan::func_0036C790(int index, unsigned long** chain, char** upl
     packet[7] = 0x18; // XYOFFSET_1
     packet += 8;
     *upload = reinterpret_cast<char*>(reinterpret_cast<unsigned int>(packet) & 0x0FFFFFFF);
-    mpTexMan->func_00368138(*chain);
+    mpTexMan->appendUploadPacket(*chain);
 }
 #endif

@@ -31,13 +31,13 @@ struct tUnknownSoundBank {
     char Unknown00[4];
     /* 0x04 */ int Handle;
     char Unknown08[0x1C];
-    /* 0x24 */ int LastPlayTime; // ms (func_002AF370) when it was last played from
+    /* 0x24 */ int LastPlayTime; // ms (PATH_milliseconds) when it was last played from
 };
 
 extern tUnknownSoundSlot* D_004D3E98[];
 extern tUnknownSoundBank D_004D3EF8[];
-int func_002AE230(int owner, int id);
-unsigned int func_002AF370();
+int findMusicBank(int owner, int id);
+unsigned int PATH_milliseconds();
 
 // Plays on a sound server slot (devvy: pathxSND_play): a bank slot plays patch (key & 0xFFFF) + patchOffset - 1 of
 // bank key >> 16, a stream slot queues the file section at key * 128 (from the preloaded data when it lies inside
@@ -58,7 +58,7 @@ int func_002AE7A8(int index, int priority, const char* fileName, unsigned int ke
         if (patchOffset <= bankHandle) {
             patchOffset = 0;
         }
-        int bank = func_002AE230(index, key >> 16);
+        int bank = findMusicBank(index, key >> 16);
         if (bank >= 0) {
             bankHandle = D_004D3EF8[bank].Handle;
         }
@@ -69,7 +69,7 @@ int func_002AE7A8(int index, int priority, const char* fileName, unsigned int ke
         SNDSYS_entercritical();
         handle = SNDBANK_play(bankHandle, slot->Patch, &slot->Options);
         SNDSYS_leavecritical();
-        D_004D3EF8[bank].LastPlayTime = func_002AF370();
+        D_004D3EF8[bank].LastPlayTime = PATH_milliseconds();
         slot->Handle = bankHandle;
         slot->Requests[0].Handle = handle;
         slot->Requests[0].Length = length;

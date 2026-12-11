@@ -80,7 +80,7 @@ extern int D_00509584 __attribute__((section(".data"))); // picture structure
 extern int D_0050958C __attribute__((section(".data")));
 extern int D_005095A0 __attribute__((section(".data")));
 
-int func_003B0B10(void* mpeg, void* unused, void* player); // the decoder's no-data callback
+int MpegCallback(void* mpeg, void* unused, void* player); // the decoder's no-data callback
 
 INCLUDE_ASM("_UnknownLib/func_003B0C58", Init__23PS2_SONY_CODEC_INTERNALPQ24RCMP7DECODERPQ24RCMP5CHUNK);
 #ifdef SKIP_ASM
@@ -132,7 +132,7 @@ int PS2_SONY_CODEC_INTERNAL::Init(RCMP::DECODER* decoder, RCMP::CHUNK* chunk)
     Unknown7C = (void*)(((unsigned int)Unknown78 & 0x0FFFFFFF) | 0x30000000);
     sceMpegInit();
     sceMpegCreate(mMpeg, Unknown2C, mWidth * mHeight * 9 / 2 + 5996);
-    func_00402C08(mMpeg, 1, func_003B0B10, this);
+    func_00402C08(mMpeg, 1, MpegCallback, this);
     return 2;
 }
 #endif

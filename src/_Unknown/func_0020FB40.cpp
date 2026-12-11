@@ -10,9 +10,9 @@
 #include "ai/rider.h"
 #include "be/berules.h"
 
-INCLUDE_ASM("_Unknown/func_0020FB40", func_0020FB40__20tUnknownHUDRiderPartP6cRideri);
+INCLUDE_ASM("_Unknown/func_0020FB40", renderTracker__20tUnknownHUDRiderPartP6cRideri);
 #ifdef SKIP_ASM
-// The radar data shared with func_0020EDA0 (same unnamed layouts as there; devvy: sRadarHeader and friends).
+// The radar data shared with renderProgress (same unnamed layouts as there; devvy: sRadarHeader and friends).
 struct tUnknownRadarHeader {
     /* 0x00 */ char Unknown00[0x8];
     /* 0x08 */ int Unknown08;    // the number of course markers
@@ -59,7 +59,7 @@ static inline float limitStep(float value, float previous, float limit)
 // The split-screen tracker: a thin line down one side of the panel's rect (the left edge when right is set,
 // icons to its right; else the right edge, icons to its left) covering 10000 units of course centred on the
 // viewer, with the riders and the course markers beside it. Icons fade out over the 60 pixels nearest the ends.
-void tUnknownHUDRiderPart::func_0020FB40(cRider* rider, int right)
+void tUnknownHUDRiderPart::renderTracker(cRider* rider, int right)
 {
     if (gRadarRidersReset != 0) {
         return;

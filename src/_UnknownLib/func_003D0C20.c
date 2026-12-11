@@ -1,6 +1,6 @@
 #include "common.h"
 
-INCLUDE_ASM("_UnknownLib/func_003D0C20", func_003D0C20);
+INCLUDE_ASM("_UnknownLib/func_003D0C20", PATHI_skiptoendwhile);
 #ifdef SKIP_ASM
 typedef struct {
     char Unknown00[8];
@@ -10,7 +10,7 @@ typedef struct {
 
 // Sets the 0x4000000 flag on the entries after `first` up to `last` (inclusive), stopping at the one whose byte at
 // +9 is 1 (name unknown).
-void func_003D0C20(tUnknownEntry* first, tUnknownEntry* last)
+void PATHI_skiptoendwhile(tUnknownEntry* first, tUnknownEntry* last)
 {
     tUnknownEntry* entry = first + 1;
     while (entry <= last && *((unsigned char*)&entry->Unknown08 + 1) != 1) {

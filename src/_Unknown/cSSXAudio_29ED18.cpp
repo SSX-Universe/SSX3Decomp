@@ -4,9 +4,9 @@
 #include "ai/ai.h"
 #include "filesys.h"
 
-INCLUDE_ASM("_Unknown/cSSXAudio_29ED18", func_0029ED18__9cSSXAudio);
+INCLUDE_ASM("_Unknown/cSSXAudio_29ED18", StopRiderSounds__9cSSXAudio);
 #ifdef SKIP_ASM
-void cSSXAudio::func_0029ED18()
+void cSSXAudio::StopRiderSounds()
 {
     WipeoutSlideEnd(cAudioInterface::getAI()->getRider(0));
     WipeoutTumbleEnd(cAudioInterface::getAI()->getRider(0));
@@ -18,7 +18,7 @@ void cSSXAudio::func_0029ED18()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/cSSXAudio_29ED18", func_0029ED90__9cSSXAudioi);
+INCLUDE_ASM("_Unknown/cSSXAudio_29ED18", OpenSpeechLanguage__9cSSXAudioi);
 #ifdef SKIP_ASM
 extern char D_00482DF8[]; // the French speech .big
 extern char D_00482E10[]; // the German
@@ -35,9 +35,9 @@ static inline void loadSpeechBig(const char* name, int* handle)
 
 // Opens the speech .big file of the language chosen in the options (OpenSpeechLanguage in the DevvyDont decomp; name
 // kept func_), and optionally restarts the speech system on it. Does nothing when that language is already open.
-void cSSXAudio::func_0029ED90(int restart)
+void cSSXAudio::OpenSpeechLanguage(int restart)
 {
-    int mode = func_0029F198();
+    int mode = GetSpeechLanguageMask();
     if (mode == Unknown572C) {
         return;
     }
@@ -65,12 +65,12 @@ void cSSXAudio::func_0029ED90(int restart)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/cSSXAudio_29ED18", func_0029EEE0__FP9cSSXAudioiPc);
+INCLUDE_ASM("_Unknown/cSSXAudio_29ED18", GetSpeechVolumeIdentifier__FP9cSSXAudioiPc);
 #ifdef SKIP_ASM
 // cSSXAudio's slot of the speech system GetSpeechVolumeIdentifier (unnamed): speech instance 0 is classed by its
 // file name: "DJ_" is the DJ control in game (2) and 11 in the front end, "PA_" the PA (3), "Arcade" 10, anything else
 // the character (4). Other instances give -1.
-int func_0029EEE0(cSSXAudio* audio, int channel, char* name)
+int GetSpeechVolumeIdentifier(cSSXAudio* audio, int channel, char* name)
 {
     if (channel == 0) {
         if (name[0] == 'D' && name[1] == 'J' && name[2] == '_') {
@@ -112,9 +112,9 @@ extern "C" float* func_0029F000(cSSXAudio* audio, int skip, eVolumeControl contr
 }
 #endif
 
-INCLUDE_ASM("_Unknown/cSSXAudio_29ED18", func_0029F088__9cSSXAudioi);
+INCLUDE_ASM("_Unknown/cSSXAudio_29ED18", GetSpeechInstanceBank__9cSSXAudioi);
 #ifdef SKIP_ASM
-int cSSXAudio::func_0029F088(int unknown)
+int cSSXAudio::GetSpeechInstanceBank(int unknown)
 {
     if (unknown == 0) {
         return Unknown5738;

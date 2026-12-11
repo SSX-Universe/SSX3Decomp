@@ -1,6 +1,6 @@
 #include "common.h"
 
-INCLUDE_ASM("_UnknownLib/func_003D5800", func_003D5800);
+INCLUDE_ASM("_UnknownLib/func_003D5800", PATH_sfxfade);
 #ifdef SKIP_ASM
 typedef struct {
     char Unknown00[0x30];
@@ -21,8 +21,8 @@ extern unsigned char D_0044F42C[];
 extern int D_0044F430[];
 extern tUnknown0044F420* D_0044F420[];
 
-int func_003D5450(int value);
-void func_003D6360(void* voice, int sendTarget, int unused, int level);
+int PATHI_switchproject(int value);
+void PATHI_setsfxfade(void* voice, int sendTarget, int unused, int level);
 
 static inline unsigned int has(unsigned int a, unsigned int b)
 {
@@ -32,14 +32,14 @@ static inline unsigned int has(unsigned int a, unsigned int b)
 // Sets the effect-send target of the voices a path id mask selects (PATH_setSendTarget in DevvyDont's decomp; name
 // kept func_). Does nothing unless the path system is up and idle; each selected voice gets the send target, with the
 // player's send level. Clears the selection at the end.
-void func_003D5800(unsigned int mask, int sendTarget, int b)
+void PATH_sfxfade(unsigned int mask, int sendTarget, int b)
 {
     int i, j;
     if (D_0044F42C[0] == 0)
         return;
     if (D_0044F430[0] != 0)
         return;
-    if (func_003D5450(-1) == 0)
+    if (PATHI_switchproject(-1) == 0)
         return;
     for (i = 0; i < 4; i++) {
         unsigned int playerMask;
@@ -50,12 +50,12 @@ void func_003D5800(unsigned int mask, int sendTarget, int b)
             continue;
         if (has(playerMask & 0x0F000000, mask) == 0)
             continue;
-        if (func_003D5450(i) == 0)
+        if (PATHI_switchproject(i) == 0)
             continue;
         for (j = 0; j < 24; j++) {
             void* pathVoice = D_0044F420[0]->Unknown58[j];
             if (pathVoice != 0 && (((mask >> j) ^ 1) & 1) == 0) {
-                func_003D6360(pathVoice, sendTarget, b, D_0044F420[0]->Unknown18);
+                PATHI_setsfxfade(pathVoice, sendTarget, b, D_0044F420[0]->Unknown18);
             }
         }
     }

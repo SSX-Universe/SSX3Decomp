@@ -1,10 +1,10 @@
 #include "common.h"
 
-INCLUDE_ASM("_UnknownLib/func_003D2218", func_003D2218);
+INCLUDE_ASM("_UnknownLib/func_003D2218", PATHI_clearalleventfilters);
 #ifdef SKIP_ASM
 typedef struct {
     char Unknown00[0xC];
-    unsigned int Unknown0C; // bit 29 is the flag (see func_003D21C0)
+    unsigned int Unknown0C; // bit 29 is the flag (see PATHI_seteventfilter)
 } tUnknownEntry;
 
 typedef struct {
@@ -22,7 +22,7 @@ typedef struct {
 extern tUnknownTable* D_0044F420;
 
 // Clears bit 29 of every entry in the table (name unknown).
-void func_003D2218(void)
+void PATHI_clearalleventfilters(void)
 {
     int i;
     for (i = 0; i < ((tUnknownHeader*)D_0044F420->Unknown34)->Unknown0F; i++) {

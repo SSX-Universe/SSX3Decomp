@@ -10,11 +10,11 @@ struct tUnknownSonyFrame {
     /* 0xC */ int mPrev;
 };
 
-INCLUDE_ASM("_UnknownLib/func_003B08E0", func_003B08E0__FPvi);
+INCLUDE_ASM("_UnknownLib/func_003B08E0", DestroyFrame__FPvi);
 #ifdef SKIP_ASM
 // The frame's destructor (the PSP's PspSonyFrame): destroys the image, unlinks the node (both ends 7) and frees the
 // frame itself when the delete flag is set.
-void func_003B08E0(void* frame, int flags)
+void DestroyFrame(void* frame, int flags)
 {
     tUnknownSonyFrame* self = static_cast<tUnknownSonyFrame*>(frame);
     if (self->mShape) {

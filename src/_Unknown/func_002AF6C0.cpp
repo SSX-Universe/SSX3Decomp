@@ -23,7 +23,7 @@ struct tUnknownStreamSlot {
     char Unknown66[6];
     /* 0x6C */ tUnknownStreamSound* Sound;
 };
-void func_002AEFA8(int arg);
+void PATHI_serviceplayers(int arg);
 
 // Sets the volume of the music slot with the index, unless the audio system doesn't allow it (unnamed). -8 while
 // another volume is still pending, else 0.
@@ -35,7 +35,7 @@ extern "C" int func_002AF6C0(int index, int volume)
         return 0;
     }
     if (slot->Stopped) {
-        func_002AEFA8(0);
+        PATHI_serviceplayers(0);
     }
     int current = slot->Volume;
     if (slot->PendingVolume < 0 || slot->PendingVolume == current) {

@@ -1,8 +1,8 @@
 #include "common.h"
 
-INCLUDE_ASM("_UnknownLib/func_003D5128", func_003D5128);
+INCLUDE_ASM("_UnknownLib/func_003D5128", PATHI_service);
 #ifdef SKIP_ASM
-// Only what this function uses is declared (no source names); see func_003D5450 for the same bank table.
+// Only what this function uses is declared (no source names); see PATHI_switchproject for the same bank table.
 typedef struct {
     char Unknown00[0x30];
     unsigned int Unknown30; // the id
@@ -18,12 +18,12 @@ extern unsigned char D_0044F42D; // paused
 extern unsigned char D_0044F434; // the pass kind
 extern int D_0044F438;           // the tick time
 
-int func_002AF370__Fv(void);
-void func_002AEFA8__Fi(int on);
-void func_003D4B00(void);
-void func_003D4F10(void);
+int PATH_milliseconds__Fv(void);
+void PATHI_serviceplayers__Fi(int on);
+void PATHI_getmastertrack(void);
+void PATHI_serviceproject(void);
 
-// Selects bank i the way func_003D5450 does (retail inlines it here).
+// Selects bank i the way PATHI_switchproject does (retail inlines it here).
 static inline unsigned int selectBank(int i)
 {
     if ((unsigned int)i < 4) {
@@ -37,9 +37,9 @@ static inline unsigned int selectBank(int i)
 
 // Runs one service tick of the path system over every bank in use (PATHI_serviceTick in DevvyDont's decomp; name kept
 // func_), unless it is paused, down or busy: records the pass kind, marks the system busy, reads the tick time and
-// brackets the work with func_002AEFA8 (0) and (1); each bank in use is selected and has its leading voice found and
+// brackets the work with PATHI_serviceplayers (0) and (1); each bank in use is selected and has its leading voice found and
 // its voices serviced. Clears the selection at the end.
-void func_003D5128(unsigned char k)
+void PATHI_service(unsigned char k)
 {
     unsigned char i;
     if (D_0044F42D != 0)
@@ -50,19 +50,19 @@ void func_003D5128(unsigned char k)
         return;
     D_0044F434 = k;
     D_0044F430 = 0xFFFFFFFF;
-    D_0044F438 = func_002AF370__Fv();
-    func_002AEFA8__Fi(0);
+    D_0044F438 = PATH_milliseconds__Fv();
+    PATHI_serviceplayers__Fi(0);
     for (i = 0; i < 4; i++) {
         if (D_00517610[i].Unknown34 == 0)
             continue;
         if (D_0044F430 == 0)
             D_0044F430 = 0xFFFFFFFF;
         if (selectBank(i) != 0) {
-            func_003D4B00();
-            func_003D4F10();
+            PATHI_getmastertrack();
+            PATHI_serviceproject();
         }
     }
-    func_002AEFA8__Fi(1);
+    PATHI_serviceplayers__Fi(1);
     D_0044F430 = 0;
     D_0044F420 = 0;
 }

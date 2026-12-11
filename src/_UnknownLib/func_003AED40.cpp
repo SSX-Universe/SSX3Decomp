@@ -14,11 +14,11 @@ struct tUnknownMovieAudioObject {
     /* 0x10 */ int Request;
 };
 
-INCLUDE_ASM("_UnknownLib/func_003AED40", func_003AED40__FP24tUnknownMovieAudioObjectii);
+INCLUDE_ASM("_UnknownLib/func_003AED40", CreateAudio__FP24tUnknownMovieAudioObjectii);
 #ifdef SKIP_ASM
 // Builds the movie audio stream in mem: a tap stream on the given source with a buffer sized by SNDSTRM_overheadtap,
 // with a request queued by the given id and the volume set to 1.0. Without the sound system only the debug break runs.
-tUnknownMovieAudioObject* func_003AED40(tUnknownMovieAudioObject* self, int tap, int requestId)
+tUnknownMovieAudioObject* CreateAudio(tUnknownMovieAudioObject* self, int tap, int requestId)
 {
     SNDPLAYOPTS options;
     if (SNDSYS_inited() != 0) {

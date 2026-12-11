@@ -18,13 +18,13 @@ struct tUnknownQuadVertex {
     /* 0x20 */ t4Vector p;
 };
 
-void func_00231B50(void* unused, int texture);
+void drawSplash(void* unused, int texture);
 
-INCLUDE_ASM("_Unknown/func_00231B50", func_00231B50__FPvi);
+INCLUDE_ASM("_Unknown/func_00231B50", drawSplash__FPvi);
 #ifdef SKIP_ASM
 // Draws the unit square with texture texture (cLoadScreen::drawSplash in DevvyDont's decomp; name kept func_): four
 // neutral-coloured vertices from (0, 0) to (1, 1) through the triangle-strip slot. The first argument is unused.
-void func_00231B50(void*, int texture)
+void drawSplash(void*, int texture)
 {
     tUnknownQuadVertex verts[4];
     t4Vector corner;

@@ -41,7 +41,7 @@ public:
     void freeAnim();                       // frees the animation frames and matrices
     void removeSection(unsigned int section);   // removes the instances of a world section
     void update();                       // advances the animation
-    void func_00344AA0();                       // builds the mesh matrices
+    void buildMeshMatrices();                       // builds the mesh matrices
     void render();                       // draws the instances
     void writeToReplayFrame(cReplayFramePtr* data);  // saves to a replay frame
     void readFromReplayFrame(cReplayFramePtr* data);  // restores from a replay frame

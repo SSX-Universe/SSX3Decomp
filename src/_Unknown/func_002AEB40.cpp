@@ -18,14 +18,14 @@ struct tUnknownStreamSlot {
     /* 0x6C */ tUnknownStreamSound* Sounds;
 };
 extern tUnknownStreamSlot* D_004D3E98[];
-void func_002AEFA8(int arg);
+void PATHI_serviceplayers(int arg);
 
 // The value of the sound with the handle in the music slot with the index (unnamed); -8 when it has none.
 extern "C" int func_002AEB40(int index, int handle)
 {
     tUnknownStreamSlot* slot = D_004D3E98[index];
     if (slot && slot->Stopped) {
-        func_002AEFA8(0);
+        PATHI_serviceplayers(0);
     }
     for (int i = 0; i < slot->NumSounds; i++) {
         if (slot->Sounds[i].Handle == handle) {

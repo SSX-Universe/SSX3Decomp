@@ -19,18 +19,18 @@ extern unsigned char D_0044F42C[];
 extern int D_0044F430[];
 extern tUnknown0044F420* D_0044F420[];
 
-int func_003D5450(int value);
+int PATHI_switchproject(int value);
 
 void func_003D6108(unsigned int handle, int value)
 {
     int i;
-    if (!D_0044F42C[0] || D_0044F430[0] || !func_003D5450(-1)) {
+    if (!D_0044F42C[0] || D_0044F430[0] || !PATHI_switchproject(-1)) {
         return;
     }
     handle &= 0x0F000000;
     for (i = 0; i < 4; i++) {
         if (D_00517610[i].Unknown34 && (D_00517610[i].Unknown30 & handle)) {
-            if (func_003D5450((unsigned char)i)) {
+            if (PATHI_switchproject((unsigned char)i)) {
                 D_0044F420[0]->Unknown14 = value;
             }
         }

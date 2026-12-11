@@ -1,13 +1,13 @@
 #include "common.h"
 
-INCLUDE_ASM("_Unknown/func_0032B468", func_0032B468__FPUcT0ii);
+INCLUDE_ASM("_Unknown/func_0032B468", sphTreeRLE__FPUcT0ii);
 #ifdef SKIP_ASM
 #include "realmem.h"
 
 // Run-length encodes len bytes of in into out (no source name; DevvyDont: sphTreeRLE, the encoder for the sphere
 // tree data, which nothing calls). Literal blocks are a count byte -n and n bytes, runs of at least max(2, minRun)
 // bytes are n - 1 and the byte, both at most 0x7F long; a 0 ends the data. Returns the bytes written.
-int func_0032B468(unsigned char* start, unsigned char* in, int len, int minRun)
+int sphTreeRLE(unsigned char* start, unsigned char* in, int len, int minRun)
 {
     unsigned char* out = start;
     unsigned char* end = in + len;

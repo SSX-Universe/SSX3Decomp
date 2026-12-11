@@ -47,12 +47,12 @@ public:
     eTrickNameGrab getUberName(int aiIndex, int grab, bool secondUber) const;
     // The variant the rider's career picked for the grab's first or second uber, or -1 if it has none.
     int chooseUberVar(int rider, int grab, bool secondUber) const;
-    int func_0014FD80(int rider, int grab, int variant); // sets the second uber's variant; returns 1
-    int func_0014FE08(int rider, int grab, int variant);  // clears the variant's Unknown2 bit; returns 1
-    int func_0014FFB8(int rider, int grab, int variant) const; // the variant's Unknown2 bit
-    int func_00150048(int rider, int grab, int variant) const; // the variant's Unknown4 bit
+    int setSecondUber(int rider, int grab, int variant); // sets the second uber's variant; returns 1
+    int clearUberVariantNew(int rider, int grab, int variant);  // clears the variant's Unknown2 bit; returns 1
+    int isUberVariantNew(int rider, int grab, int variant) const; // the variant's Unknown2 bit
+    int isUberVariantAvailable(int rider, int grab, int variant) const; // the variant's Unknown4 bit
     // The grab's uber variant table; *count gets its length.
-    tUnknownUberVar* func_0014FF90(int rider, int grab, int* count) const;
+    tUnknownUberVar* getUberVariants(int rider, int grab, int* count) const;
     int getGrabPoints(eTrickNameGrab grab) const;
     int getGrabPointsPerSec(eTrickNameGrab grab) const;
 
@@ -66,7 +66,7 @@ public:
 };
 
 // Sets up a character's default uber variant choices (unnamed).
-void func_00150558(int character, tUnknownBAGTData* data);
+void initDefaultUberVariants(int character, tUnknownBAGTData* data);
 
 
 // Out-of-line copies in inline/beintbagt_15C6E8 (#pragma implementation).

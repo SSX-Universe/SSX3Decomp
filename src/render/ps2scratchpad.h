@@ -3,8 +3,8 @@
 
 // A ring of scratchpad output buffers, each copied back to main memory by fromSPR DMA. No source name is known.
 struct tUnknownScratchpadRing {
-    tUnknownScratchpadRing() : Unknown00(0) { func_0038F300(3); } // the render statics build one (gScratchpadRing)
-    /* 0x00 */ int Unknown00; // a mode func_0038F300 switches (cPS2DeferManager::BuildChain sets 5, then restores it)
+    tUnknownScratchpadRing() : Unknown00(0) { SetMode(3); } // the render statics build one (gScratchpadRing)
+    /* 0x00 */ int Unknown00; // a mode SetMode switches (cPS2DeferManager::BuildChain sets 5, then restores it)
     /* 0x04 */ int BufferCount;
     /* 0x08 */ int Unknown08; // next slot handed out by GetBuffer
     /* 0x0C */ int CurBuffer; // the oldest slot still to be copied out
@@ -28,7 +28,7 @@ struct tUnknownScratchpadRing {
     // The main-memory address that end (a pointer into the current buffer) copies out to, rounded up to a
     // quadword (unnamed; see docs/unnamed_symbols.md).
     char* GetDestEnd(char* end); // descriptive name
-    void func_0038F300(int mode); // unnamed: switches Unknown00 to mode
+    void SetMode(int mode); // unnamed: switches Unknown00 to mode
 };
 
 // The ring texture uploads are built in (unnamed gp data at 0x004A4474).

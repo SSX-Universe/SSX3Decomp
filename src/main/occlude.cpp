@@ -3,7 +3,7 @@
 #include "render/graphicsman.h"
 
 extern "C" void qsort(void* base, unsigned int count, unsigned int size, int (*cmp)(const void*, const void*));
-void func_00229F88(int index, const t4Vector& plane, const t4Matrix& matrix);
+void loadOcclusionSlot(int index, const t4Vector& plane, const t4Matrix& matrix);
 
 INCLUDE_ASM("main/occlude", __13cOcclusionMan);
 #ifdef SKIP_ASM
@@ -101,7 +101,7 @@ void cOcclusionMan::updateView(const tBoundBox& box)
             for (int i = 0; i < m_iNumActive; i++) {
                 m_uiVisMask |= 1 << i;
                 updateVisPlane(eye, m_InView[i].pVis);
-                func_00229F88(i, m_InView[i].pVis->Unknown50[0],
+                loadOcclusionSlot(i, m_InView[i].pVis->Unknown50[0],
                               *reinterpret_cast<const t4Matrix*>(&m_InView[i].pVis->Unknown50[1]));
             }
         }

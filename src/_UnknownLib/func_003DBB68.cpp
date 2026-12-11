@@ -1,7 +1,7 @@
 #include "common.h"
 #include "localelib.h"
 
-// A locale (.loc) file's header (little-endian fields); only what func_003DBB68 reads is named. The fields are read
+// A locale (.loc) file's header (little-endian fields); only what LOC_getstring reads is named. The fields are read
 // byte by byte through their addresses.
 struct tUnknownLocaleHeader {
     /* 0x00 */ char Unknown00[4];
@@ -28,13 +28,13 @@ static inline unsigned int readHalf(const void* field)
     return (bytes[1] << 8) | bytes[0];
 }
 
-INCLUDE_ASM("_UnknownLib/func_003DBB68", func_003DBB68__FPCcUi);
+INCLUDE_ASM("_UnknownLib/func_003DBB68", LOC_getstring__FPCcUi);
 #ifdef SKIP_ASM
 // 90.71%: same behaviour (see docs/problematic_functions.md).
 // The string for a string table ID, 0 when it is out of range (LOCALE_getstr in DevvyDont's decomp; name kept func_).
 // A file with an index (flags bit 0) maps the id through it first. The language chunk is entry [language id] of the
 // offset table after the header; its string offsets follow it.
-unsigned short* func_003DBB68(const char* data, unsigned int id)
+unsigned short* LOC_getstring(const char* data, unsigned int id)
 {
     const tUnknownLocaleHeader* header = reinterpret_cast<const tUnknownLocaleHeader*>(data);
     const tUnknownLocaleLanguage* language;

@@ -18,14 +18,14 @@ static tAnimID kAnimIDInvalid(-1, -1);
 
 #include "worldpainter/worldpainterquery.h"
 
-void func_0011B2C0(); // builds gTerminalVelocityTable (ai/rider.cpp)
+void initTerminalVelocityTable(); // builds gTerminalVelocityTable (ai/rider.cpp)
 
 // 80 km/h in cm/s.
 float kHighSpeedCollideThresh = kph2cps(80.0f);
 
 // PSP cTerminalVelocityTableStaticInitializer: a file-static object whose constructor builds the table.
 struct cTerminalVelocityTableStaticInitializer {
-    cTerminalVelocityTableStaticInitializer() { func_0011B2C0(); }
+    cTerminalVelocityTableStaticInitializer() { initTerminalVelocityTable(); }
 };
 static cTerminalVelocityTableStaticInitializer sTerminalVelocityTableStaticInitializer;
 

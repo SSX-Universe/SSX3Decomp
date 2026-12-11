@@ -247,7 +247,7 @@ void tUnknownCrowd3DSection::setupAnim()
     for (i = 0; i < NumAnimFrames; i++) {
         AnimFrames[i].update(Time);
     }
-    func_00344AA0();
+    buildMeshMatrices();
 
     NumTextures = 0;
     tMaterialBlockRecord* block = reinterpret_cast<tMaterialBlockRecord*>(instance->m_MaterialBlock);
@@ -332,15 +332,15 @@ void tUnknownCrowd3DSection::update()
     for (int i = 0; i < NumAnimFrames; i++) {
         AnimFrames[i].update(Time);
     }
-    func_00344AA0();
+    buildMeshMatrices();
 }
 #endif
 
-INCLUDE_ASM("object/crowdman3d", func_00344AA0__22tUnknownCrowd3DSection);
+INCLUDE_ASM("object/crowdman3d", buildMeshMatrices__22tUnknownCrowd3DSection);
 #ifdef SKIP_ASM
 // Builds every mesh's matrix, as cAnimNode::makeAnimMats does but with no root: an animated mesh takes its next
 // animation frame's matrix, and every translation is scaled by the scale of the block's own instance (InstanceId).
-void tUnknownCrowd3DSection::func_00344AA0()
+void tUnknownCrowd3DSection::buildMeshMatrices()
 {
     tMeshHeirarchyRecord* mesh = reinterpret_cast<tMeshHeirarchyRecord*>(Model->m_MeshHeirarchy);
     float s = cObjectInterface::getWorld()->getInstanceResource(InstanceId)->m_fScale;

@@ -31,10 +31,10 @@ public:
     virtual void onPopupEvent(cUIState* popup, unsigned int event);
     virtual void setupHelp(cUIState* popup); // descriptive name
     // The class's one new slot (0x108).
-    virtual void func_001BF378(cUIState* popup, unsigned int event);
+    virtual void onNetConfigPopupEvent(cUIState* popup, unsigned int event);
 
     // Unnamed (see docs/unnamed_symbols.md).
-    void func_001BF438(cUIState* popup, unsigned int event);
+    void onAccountMemPopupEvent(cUIState* popup, unsigned int event);
     void func_001BF5A8(cUIState* popup, unsigned int event);
 
     /* 0x6D0 */ char* Unknown6D0;
@@ -61,17 +61,17 @@ public:
     virtual int onNetEvent(int event, void* data); // descriptive name
 
     // Unnamed (see docs/unnamed_symbols.md).
-    void func_001B91C8(cUIState* popup, unsigned int event);
-    void func_001B92C8(cUIState* popup, unsigned int event);
-    bool func_001B9558();
-    void func_001B9820(); // takes the keyboard popup's text
+    void onSaveAccountPopupEvent(cUIState* popup, unsigned int event);
+    void onAccountMemPopupEvent(cUIState* popup, unsigned int event);
+    bool isFormComplete();
+    void takeKeyboardText(); // takes the keyboard popup's text
     void updateAccountName(); // descriptive name
     void updatePassword(); // descriptive name
     void updateConfirmPassword(); // descriptive name
     void updateEmail(); // descriptive name
     void updateInformList(); // descriptive name
     void updateShareInfoList(); // descriptive name
-    void func_001B9950(cUIText* text, const char* string);
+    void setClippedText(cUIText* text, const char* string);
     bool validateEmail(); // descriptive name
     bool validateAccountName(); // descriptive name
     bool validatePassword(); // descriptive name
@@ -79,8 +79,8 @@ public:
     bool isEmailValid(const char* email); // true with both '@' and '.'
     bool isInRange(signed char value, signed char min, signed char max); // descriptive name
     void backupAccount(); // keeps the account's details to see later whether they changed
-    void func_001BA218();
-    void func_001BA280(); // submits the changes, if there are any
+    void copyFieldsToAccount();
+    void submitChanges(); // submits the changes, if there are any
     void checkAccountChanges(); // marks the account's changed details
 
     /* 0x6D0 */ tUnknownNetAccount* mpAccount;
@@ -111,8 +111,8 @@ public:
 
     // Unnamed (see docs/unnamed_symbols.md).
     void submitAccount(int unknown); // descriptive name
-    void func_001BB098(cUIState* popup, unsigned int event);
-    void func_001BB0E8(cUIState* popup, unsigned int event);
+    void onAgePopupEvent(cUIState* popup, unsigned int event);
+    void onSubmitPopupEvent(cUIState* popup, unsigned int event);
     void updateMonth(); // descriptive name
     void onSubmitError(void* data); // the lobby's replies
     void updateDay(); // descriptive name
@@ -129,9 +129,9 @@ public:
     bool isEmailValid(const char* email); // true with both '@' and '.'
     void initGenderList(cUIListBox* list, int gender); // fills the gender list
     void initYearList(cUIListBox* list, int year); // fills the year list
-    void func_001BADE8(cUIState* popup, unsigned int event);
-    void func_001BAED8(cUIState* popup, unsigned int event);
-    void func_001BB158(cUIState* popup, unsigned int event);
+    void onVerifyPopupEvent(cUIState* popup, unsigned int event);
+    void onAccountMemPopupEvent(cUIState* popup, unsigned int event);
+    void onSaveAccountPopupEvent(cUIState* popup, unsigned int event);
 
     /* 0x6D0 */ tUnknownNetAccount* mpAccount;
     /* 0x6D4 */ int Unknown6D4; // set once the screen is built
@@ -158,9 +158,9 @@ public:
     void showSubmitting(); // descriptive name
     void submitPersona(const char* persona); // picks the persona name
     void fillNameChoices(); // descriptive name
-    void func_001BC728(cUIState* popup, unsigned int event);
-    void func_001BC818(cUIState* popup, unsigned int event);
-    void func_001BC990(cUIState* popup, unsigned int event);
+    void onVerifyPopupEvent(cUIState* popup, unsigned int event);
+    void onSaveAccountPopupEvent(cUIState* popup, unsigned int event);
+    void onAccountMemPopupEvent(cUIState* popup, unsigned int event);
 
     /* 0x6D0 */ tUnknownNetAccount* mpAccount;
     /* 0x6D4 */ int Unknown6D4;
@@ -227,10 +227,10 @@ public:
     void joinRoom(const char* room, const char* password); // joins a room, keeping the name as given
     void createRoom(const char* name, const char* unknown, const char* password); // creates a room
     void onRoomReply(int event, void* data); // descriptive name
-    void func_001BD8C8(void* data);
-    void func_001BDA88(void* data);
-    void func_001BDCF8(cUIState* popup, unsigned int event); // the create-room popup's events
-    void func_001BDD60(cUIState* popup, unsigned int event); // the room password popup's events
+    void onJoinRoomError(void* data);
+    void onCreateRoomError(void* data);
+    void onCreateRoomPopupEvent(cUIState* popup, unsigned int event); // the create-room popup's events
+    void onRoomPasswordPopupEvent(cUIState* popup, unsigned int event); // the room password popup's events
     void showHighlight(cUIThing* pair); // shows the arrow of the given channel's pair
     void hideHighlights(); // hides every arrow
     void clampRoomSelection(); // restores the channel lists' selections
@@ -238,7 +238,7 @@ public:
     void getSelectedRoom(cUIThing* pair); // descriptive name
     void updateRoomInfo(int room); // descriptive name
     void showRoomPlayers(int room); // fills the player list
-    void func_001BE720(); // shows the player list's scroll arrows
+    void showPlayerListArrows(); // shows the player list's scroll arrows
 
     /* 0x6D0 */ cUIMenu* Unknown6D0; // "MenuPlayers"
     /* 0x6D4 */ cUIMenu* Unknown6D4; // "MenuRoomMenus"

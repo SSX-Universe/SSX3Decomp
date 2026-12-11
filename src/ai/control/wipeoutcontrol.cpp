@@ -745,7 +745,7 @@ void cWipeoutControl::loseFocus(eControlState next)
         if (isHuman()) {
             flagEventReaction(kREACT_Neg, 0.0f);
         }
-        cAudioInterface::bxAudio()->func_002A02D8(this);
+        cAudioInterface::bxAudio()->PlayWipeoutEndSpeech(this);
     }
 }
 #endif

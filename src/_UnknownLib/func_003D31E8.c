@@ -17,12 +17,12 @@ extern unsigned char D_0044F42C[];
 extern int D_0044F430[];
 extern int D_0044F420[];
 
-int func_003D5450(int value);
+int PATHI_switchproject(int value);
 
 void func_003D31E8(unsigned int handle, int first, int second)
 {
     int i;
-    if (!D_0044F42C[0] || D_0044F430[0] || !func_003D5450(-1)) {
+    if (!D_0044F42C[0] || D_0044F430[0] || !PATHI_switchproject(-1)) {
         return;
     }
     handle &= 0x0F000000;

@@ -6,12 +6,12 @@
 #define D1_MADR EE_REG(0x10009010)
 #define D1_QWC EE_REG(0x10009020)
 
-INCLUDE_ASM("_Unknown/func_00371C28", func_00371C28__FUiii);
+INCLUDE_ASM("_Unknown/func_00371C28", dmaRecvVif1Normal__FUiii);
 #ifdef SKIP_ASM
 // Starts a normal-mode VIF1 DMA of qwc quadwords to madr (CHCR 0x100: direction to memory). An address above
 // 0x6FFFFFFF (the scratchpad) becomes its DMA form, (address & 0x3FF0) | 0x80000000. Flag 4 waits for the channel to
 // be idle first, flag 2 waits for the transfer to finish. No caller.
-void func_00371C28(unsigned int madr, int qwc, int flags)
+void dmaRecvVif1Normal(unsigned int madr, int qwc, int flags)
 {
     if (flags & 4) {
         while (*D1_CHCR & 0x100) {

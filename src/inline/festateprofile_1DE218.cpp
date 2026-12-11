@@ -11,4 +11,4 @@ INCLUDE_ASM("inline/festateprofile_1DE218", _$_19cFEStateProfileLoad);
 // The default constructor (never called).
 INCLUDE_ASM("inline/festateprofile_1DE218", __19cFEStateProfileLoad);
 
-INCLUDE_ASM("inline/festateprofile_1DE218", func_001DE280__19cFEStateProfileLoadi);
+INCLUDE_ASM("inline/festateprofile_1DE218", setTypeOfQuit__19cFEStateProfileLoadi);

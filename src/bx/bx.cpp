@@ -47,20 +47,20 @@ void operator delete[](void* ptr)
 }
 #endif
 
-INCLUDE_ASM("bx/bx", func_00317EE0__Fv);
+INCLUDE_ASM("bx/bx", syncMemMan__Fv);
 #ifdef SKIP_ASM
 // Unnamed: takes and releases the memory manager's mutex (waits for any allocation in progress).
-void func_00317EE0()
+void syncMemMan()
 {
     MUTEX_lock(&cMemMan::m_mutex);
     MUTEX_unlock(&cMemMan::m_mutex);
 }
 #endif
 
-INCLUDE_ASM("bx/bx", func_00317F18__Fv);
+INCLUDE_ASM("bx/bx", checkHeap__Fv);
 #ifdef SKIP_ASM
 // Unnamed: checks the memory manager's heap (no caller found; see docs/unnamed_symbols.md).
-void func_00317F18()
+void checkHeap()
 {
     cMemMan::validate();
 }

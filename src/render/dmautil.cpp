@@ -79,11 +79,11 @@ void setDmaEnable(int enable)
 }
 #endif
 
-INCLUDE_ASM("render/dmautil", func_003720F0__FPUl);
+INCLUDE_ASM("render/dmautil", RebaseChainRefs__FPUl);
 #ifdef SKIP_ASM
 // Walks a DMA chain and rebases every REF tag's address onto the chain start, returning the address after the RET
 // tag's data (devvy: dma_rebaseChainRefs). Tag ids 0, 2, 4, 5 and 7 don't advance, so a chain with one never ends.
-ulong* func_003720F0(ulong* chain)
+ulong* RebaseChainRefs(ulong* chain)
 {
     ulong* tagPtr = chain;
     int done = 0;
@@ -120,14 +120,14 @@ ulong* func_003720F0(ulong* chain)
 }
 #endif
 
-INCLUDE_ASM("render/dmautil", func_00372198__FPciii);
+INCLUDE_ASM("render/dmautil", FlattenChain__FPciii);
 #ifdef SKIP_ASM
 // Flattens a DMA chain in place into one block (devvy: dma_flattenChain): copies the cnt payloads after the first
 // quadword, blanks the ref tags that point at addrA or addrB, turns the one at addrC into the fixed quadword
 // 0x3000000005000001, copies the ret tag and its data last and writes the quadword count into the first tag. A tag
 // id outside cnt, ref and ret does not advance the walk (so such a chain never ends), nor does a ref tag matching
 // none of the addresses. Nothing calls it.
-void func_00372198(char* buf, int addrA, int addrB, int addrC)
+void FlattenChain(char* buf, int addrA, int addrB, int addrC)
 {
     char* dst = buf + 0x10;
     char* src = buf;
@@ -197,13 +197,13 @@ void func_00372198(char* buf, int addrA, int addrB, int addrC)
 }
 #endif
 
-INCLUDE_ASM("render/dmautil", func_00372348__FPciii);
+INCLUDE_ASM("render/dmautil", PackChainCntBlocks__FPciii);
 #ifdef SKIP_ASM
 // Rewrites a DMA chain in place as cnt blocks (devvy: dma_packChainCntBlocks): copies the cnt payloads, blanks the
 // ref tags that point at addrA or addrB, and closes the block at the ref to addrC (rebased onto buf) to open a new
-// one; at the ret tag it closes the open block and copies the ret tag with its data. Like func_00372198, a tag id
+// one; at the ret tag it closes the open block and copies the ret tag with its data. Like FlattenChain, a tag id
 // outside cnt, ref and ret, or an unmatched ref, does not advance the walk. Nothing calls it.
-void func_00372348(char* buf, int addrA, int addrB, int addrC)
+void PackChainCntBlocks(char* buf, int addrA, int addrB, int addrC)
 {
     char* src = buf;
     char* dst = buf + 0x10;

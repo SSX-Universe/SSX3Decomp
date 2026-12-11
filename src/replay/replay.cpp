@@ -421,7 +421,7 @@ void cReplay::startReplay(cReplayFrame* frame, bool instant, bool silent)
         setupReplayCameras();
     }
     if (!instant && !silent) {
-        cAudioInterface::bxAudio()->func_0028F200();
+        cAudioInterface::bxAudio()->ReplayMusicStart();
     }
 }
 #endif
@@ -436,7 +436,7 @@ void cReplay::stopReplay()
     }
     cancelMarkInstantReplay();
     if (!AutoReplay && !InstantReplay) {
-        cAudioInterface::bxAudio()->func_0028F2C0();
+        cAudioInterface::bxAudio()->ReplayMusicStop();
     }
     AutoReplay = false;
     InstantReplay = false;

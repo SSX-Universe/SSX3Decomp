@@ -13,7 +13,7 @@
 #include "ai/rider.h"
 #include "be/berules.h"
 
-INCLUDE_ASM("_Unknown/func_0020EDA0", func_0020EDA0__20tUnknownHUDRiderPartP6cRider);
+INCLUDE_ASM("_Unknown/func_0020EDA0", renderProgress__20tUnknownHUDRiderPartP6cRider);
 #ifdef SKIP_ASM
 // The course data block loadRadarCourse sets up (unnamed; devvy: sRadarHeader).
 struct tUnknownRadarHeader {
@@ -28,7 +28,7 @@ struct tUnknownRadarMarker {
     /* 0x0 */ int Unknown00;
     /* 0x4 */ float Unknown04;
 };
-// One rider's progress (unnamed; func_002108F8 resets the table).
+// One rider's progress (unnamed; resetRadarRiders resets the table).
 struct tUnknownRadarRider {
     /* 0x00 */ int Unknown00;
     /* 0x04 */ char Unknown04[0x4];
@@ -60,7 +60,7 @@ static inline float limitStep(float value, float previous, float limit)
 }
 
 // The window shows 10000 units of course centred on the viewer.
-void tUnknownHUDRiderPart::func_0020EDA0(cRider* rider)
+void tUnknownHUDRiderPart::renderProgress(cRider* rider)
 {
     if (gRadarRidersReset != 0) {
         return;

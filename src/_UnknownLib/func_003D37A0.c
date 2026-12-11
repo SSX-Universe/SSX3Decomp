@@ -1,6 +1,6 @@
 #include "common.h"
 
-INCLUDE_ASM("_UnknownLib/func_003D37A0", func_003D37A0);
+INCLUDE_ASM("_UnknownLib/func_003D37A0", PATHI_nextnode);
 #ifdef SKIP_ASM
 // A voice of the selected path player; only what this function uses is declared.
 typedef struct {
@@ -31,7 +31,7 @@ extern tUnknown0044F420* D_0044F420[];
 // in DevvyDont's decomp; name kept func_): the first branch whose range holds the selector wins, else the branch with
 // the nearest range edge; -1 when the node has no branches. A voice repeating this node uses its remaining repeat count
 // as the selector and counts it down.
-int func_003D37A0(int node, int selector)
+int PATHI_nextnode(int node, int selector)
 {
     tUnknown0044F420* pathPlayer = D_0044F420[0];
     int nextNode = -1;

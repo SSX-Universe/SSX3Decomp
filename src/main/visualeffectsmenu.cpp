@@ -988,10 +988,10 @@ void cVisualEffectsMainMenu::onLoseFocus()
 }
 #endif
 
-INCLUDE_ASM("main/visualeffectsmenu", func_0024D6D0__Fie);
+INCLUDE_ASM("main/visualeffectsmenu", debugPrintf__Fie);
 #ifdef SKIP_ASM
 // A variadic function with an empty body that returns its first argument.
-int func_0024D6D0(int value, ...)
+int debugPrintf(int value, ...)
 {
     return value;
 }

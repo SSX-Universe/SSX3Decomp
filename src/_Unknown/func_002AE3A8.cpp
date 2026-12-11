@@ -9,7 +9,7 @@ struct tUnknownMusicBank {
     /* 0x24 */ int Unknown24; // compared as an age: the smallest non-negative one goes first
 };
 extern tUnknownMusicBank D_004D3EF8[];
-int func_002AE230(int owner, int id);
+int findMusicBank(int owner, int id);
 
 // Removes the owner's bank with the smallest Unknown24 among ids 0-23 (unnamed). 0 when it has none. C: part of
 // the sound server's C code.
@@ -18,7 +18,7 @@ extern "C" int func_002AE3A8(int owner)
     int oldest = 0x7FFFFFF;
     int found = -1;
     for (int id = 0; id < 24; id++) {
-        int index = func_002AE230(owner, id);
+        int index = findMusicBank(owner, id);
         if (index < 0) {
             break;
         }

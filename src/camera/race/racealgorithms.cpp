@@ -37,7 +37,7 @@ t4Matrix CamAxisFlip(0.0f, -1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 1.0f, 0.0f
 
 // Sets up camera.cpp's shake table before main (PSP name and type).
 struct cCamShakeValuesTableStaticInitializer {
-    cCamShakeValuesTableStaticInitializer() { func_0015E2A8(); }
+    cCamShakeValuesTableStaticInitializer() { initCamShakeValues(); }
 };
 static cCamShakeValuesTableStaticInitializer camShakeValuesTableStaticInitializer;
 
@@ -532,22 +532,22 @@ int func_001635E0()
 }
 #endif
 
-INCLUDE_ASM("camera/race/racealgorithms", func_001635E8__Fv);
+INCLUDE_ASM("camera/race/racealgorithms", getLastPositionCSI__Fv);
 #ifdef SKIP_ASM
 // The splines the air and half pipe cameras evaluated last, null when they didn't (debug getters).
 extern cCubicSplineInterpolant* positionCSI;
 extern cCubicSplineInterpolant* targetCSI;
 extern cCubicSplineInterpolant* halfpipeAngleCSI;
 
-cCubicSplineInterpolant* func_001635E8()
+cCubicSplineInterpolant* getLastPositionCSI()
 {
     return positionCSI;
 }
 #endif
 
-INCLUDE_ASM("camera/race/racealgorithms", func_001635F0__Fv);
+INCLUDE_ASM("camera/race/racealgorithms", getLastTargetCSI__Fv);
 #ifdef SKIP_ASM
-cCubicSplineInterpolant* func_001635F0()
+cCubicSplineInterpolant* getLastTargetCSI()
 {
     return targetCSI;
 }
@@ -556,7 +556,7 @@ cCubicSplineInterpolant* func_001635F0()
 INCLUDE_ASM("camera/race/racealgorithms", updateAirCam__21cLookAtChaseAlgorithmRC11cChaseSetupffff);
 #ifdef SKIP_ASM
 // Set while the air camera's curves run, with the two curves they read (unnamed debug globals; see
-// func_001635E8/func_001635F0 above).
+// getLastPositionCSI/getLastTargetCSI above).
 extern int D_004A1288;
 
 // Adds the jump camera's vertical swoop: at take-off builds height curves for the look-at point and the eye (13 keys
@@ -841,9 +841,9 @@ int func_00164868()
 }
 #endif
 
-INCLUDE_ASM("camera/race/racealgorithms", func_00164870__Fv);
+INCLUDE_ASM("camera/race/racealgorithms", getLastHalfpipeAngleCSI__Fv);
 #ifdef SKIP_ASM
-cCubicSplineInterpolant* func_00164870()
+cCubicSplineInterpolant* getLastHalfpipeAngleCSI()
 {
     return halfpipeAngleCSI;
 }

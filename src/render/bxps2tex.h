@@ -83,7 +83,7 @@ struct tUnknownTexUsage {
 };
 
 // Indexed by texture ID (2000 entries, as cPS2TexMan::TexSlots).
-void func_003666F8(); // unnamed (bxps2tex)
+void resetTextureUsage(); // unnamed (bxps2tex)
 extern tUnknownTexUsage gTexUsage[2000];
 
 // A texture memory manager (no source name). Size 0x23F0; only what decompiled code uses is declared. The
@@ -96,19 +96,19 @@ struct tUnknownTexMemMan {
     void copyFromScratchpad();                                       // switches back
     int newBlock();                                        // takes an unused block record
     void unlinkBlock(int block);                              // moves a block to the unused list
-    void func_003660A8(int block);                              // puts a block on its free list
+    void addFreeBlock(int block);                              // puts a block on its free list
     void splitBlock(int block, int size);                    // takes a free block, splitting off the rest
     int findFree(int size);                                // finds a free block of at least size, or -1
     // Frees the cheapest used block of at least size (not locked, not id or id2), weighing the blocks used since
     // frame; false if there is none.
-    bool func_003668F8(int size, int id, int id2, int frame);
-    void func_003669F0(int size, int id, int id2, int frame); // frees the cheapest run of neighbouring blocks
+    bool evictCheapestBlock(int size, int id, int id2, int frame);
+    void evictCheapestRun(int size, int id, int id2, int frame); // frees the cheapest run of neighbouring blocks
     void unlinkFree(int block);                              // takes a block off its free list
     void freeUnlocked(); // descriptive name
     void freeAll(); // descriptive name
     int findLargestFree(); // the largest block that isn't in use, or -1
     void freeBlock(int block); // frees a block
-    int func_00366CE0(int size, int id, int unknown1, int unknown2, bool align); // allocates a block
+    int allocBlock(int size, int id, int unknown1, int unknown2, bool align); // allocates a block
     int findBlock(int id);     // the used block holding id, or -1
     void freeTexture(int id);    // frees a texture's blocks
 
@@ -143,16 +143,16 @@ public:
     int AddLockedFrameTexture(int width, int height, eGMTexelFormat texelFormat);
     void SetNewTextureData(int id, const char* data, unsigned int width, unsigned int height, unsigned int depth,
                            eGMTexelFormat texelFormat, eGMClutFormat clutFormat, const char* clut, bool copy);
-    void func_00366E90(tPS2TexInfo* info);
+    void UploadMipLevels(tPS2TexInfo* info);
     void SetTextureMemType(int value);
-    // Texture swizzling for upload, each in its own _Unknown unit (unnamed): whole textures (func_0038FED0 4-bit,
-    // func_00390198 8-bit), their tiles (func_0038F9C0, func_0038FC48) and one block (func_0038F820, func_0038F930).
-    int func_0038F820(unsigned char* src, unsigned char* dst);
-    int func_0038F930(unsigned char* src, unsigned char* dst);
-    int func_0038F9C0(int width, int height, unsigned char* src, unsigned char* dst);
-    int func_0038FC48(int width, int height, unsigned char* src, unsigned char* dst);
-    int func_0038FED0(int width, int height, unsigned char* src, unsigned char* dst);
-    int func_00390198(int width, int height, char* buffer, char* data);
+    // Texture swizzling for upload, each in its own _Unknown unit (unnamed): whole textures (Swizzle4 4-bit,
+    // Swizzle8 8-bit), their tiles (Swizzle4Tile, Swizzle8Tile) and one block (Swizzle4Block, Swizzle8Block).
+    int Swizzle4Block(unsigned char* src, unsigned char* dst);
+    int Swizzle8Block(unsigned char* src, unsigned char* dst);
+    int Swizzle4Tile(int width, int height, unsigned char* src, unsigned char* dst);
+    int Swizzle8Tile(int width, int height, unsigned char* src, unsigned char* dst);
+    int Swizzle4(int width, int height, unsigned char* src, unsigned char* dst);
+    int Swizzle8(int width, int height, char* buffer, char* data);
     // In its own _Unknown unit: sets two bits (35-36) of a texture's 64-bit register word at Info+0x38.
     void SetTextureFunction(int id, int value); // descriptive name
     // Negative IDs count as valid. The PSP keeps this table in cPSPGraphicsMan, whose IsValidTexture this is;
@@ -177,20 +177,20 @@ public:
     void UnlockTexture(int id); // descriptive name
     void RemoveTexture(int id); // frees a texture's slot and memory
     // Adds a DMA packet that makes the texture the render target (FRAME_1, SCISSOR_1, XYOFFSET_1).
-    void func_00367DB8(int id, unsigned long*& packet);
+    void AddFrameTargetPacket(int id, unsigned long*& packet);
     // Adds a DMA packet that fills the texture with colour, leaving a one-pixel border (a sprite, then SCISSOR_1).
-    void func_00367F18(int id, const tARGB& colour, unsigned long*& packet);
-    void func_00368138(unsigned long*& packet);
+    void AddClearPacket(int id, const tARGB& colour, unsigned long*& packet);
+    void appendUploadPacket(unsigned long*& packet);
     // Adds DMA packets that upload each mip level of the texture, then a call into chain.
-    void func_00368170(int id, unsigned long*& chain, unsigned long*& packet);
+    void AddUploadPacket(int id, unsigned long*& chain, unsigned long*& packet);
     // Adds a DMA packet that uploads the texture's clut to its second block, then a call into chain.
-    void func_003684F0(int id, unsigned long*& chain, unsigned long*& packet);
+    void AddClutUploadPacket(int id, unsigned long*& chain, unsigned long*& packet);
     // Adds a DMA packet that binds the texture to context 1 or 2 (TEX0, TEX1 and the MIPTBP registers), unless it
     // is already bound there.
-    void func_00368970(int id, int context, unsigned long*& packet);
+    void AddBindPacket(int id, int context, unsigned long*& packet);
     // Makes sure the textures of both GS contexts are in GS memory, queueing their uploads in the scratchpad
     // ring, then adds their register settings to the chain (unnamed).
-    void func_00368660(int id, int otherId, int level, unsigned long*& chain, char*& upload);
+    void EnsureResident(int id, int otherId, int level, unsigned long*& chain, char*& upload);
     void ClearActiveTextures(); // unnamed: sets Unknown1F4C and Unknown1F54 to -1
     void EvictTexture(int id); // descriptive name
     void SetTextureFilter(int id, int mmin, int mmag, int l, int k); // sets the texture's TEX1 filtering

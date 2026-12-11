@@ -169,10 +169,10 @@ void cBEScoreInterface::processRiderRanking(int iRider, int iRank, unsigned int 
         }
         if (medal != -1) {
             if (cBELibrary::raceDB.cGamePath == 0) {
-                func_001E1EB8();
+                postFlaggedPeakMessages();
             }
             if (cBELibrary::raceDB.cGamePath == 0 && gameEvent != 4 && gameEvent != 5) {
-                func_001E1550();
+                postRivalMessages();
             }
             cBERewardInterface* reward =
                 static_cast<cBERewardInterface*>(cBE::getBE()->getInterface(kInt_Reward));

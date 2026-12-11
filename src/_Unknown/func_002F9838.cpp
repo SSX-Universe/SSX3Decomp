@@ -2,11 +2,11 @@
 #include "visualfx/attachedemitterfx.h"
 #include "object/particlenode.h"
 
-INCLUDE_ASM("_Unknown/func_002F9838", func_002F9838__Fv);
+INCLUDE_ASM("_Unknown/func_002F9838", fillEmitterTypes10To19__Fv);
 #ifdef SKIP_ASM
 // Fills emitter types 10 to 19 of the table (ported from DevvyDont's
 // cAttachedEmitterFX_fillEmitterTypes10To19).
-void func_002F9838()
+void fillEmitterTypes10To19()
 {
     tUnknownAttachedEmitterType* types = gpAttachedEmitterTypes;
     types[10].Particle.NumParticles = 5;

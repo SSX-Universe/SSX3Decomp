@@ -1,6 +1,6 @@
 #include "common.h"
 
-INCLUDE_ASM("_UnknownLib/func_003D5CC0", func_003D5CC0);
+INCLUDE_ASM("_UnknownLib/func_003D5CC0", PATHI_setsfxfadevolume);
 #ifdef SKIP_ASM
 // A path voice (only what the send ramp uses is named).
 typedef struct {
@@ -33,7 +33,7 @@ int func_002AF4E0(int sound, int bus, int level); // sets a monitor's effect lev
 // Steps a path voice's effect-send ramp (PATHI_stepSendRamp in DevvyDont's decomp; name kept func_): the volume
 // ramp's curve on From -> To from tick Start with the player's second ramp setting, applied as the effect level of
 // bus 0.
-void func_003D5CC0(tUnknownPathVoice* voice)
+void PATHI_setsfxfadevolume(tUnknownPathVoice* voice)
 {
     struct {
         unsigned mode : 7;

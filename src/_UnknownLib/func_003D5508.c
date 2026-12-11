@@ -1,6 +1,6 @@
 #include "common.h"
 
-INCLUDE_ASM("_UnknownLib/func_003D5508", func_003D5508);
+INCLUDE_ASM("_UnknownLib/func_003D5508", PATH_volume);
 #ifdef SKIP_ASM
 typedef struct {
     char Unknown00[0x58];
@@ -20,8 +20,8 @@ extern signed char D_0044F42E;   // the global level
 extern unsigned int D_0044F430;  // the selected id
 extern tUnknownPathPlayer* D_0044F420;
 extern tUnknownPathSlot D_00517610[];
-int func_003D5450(int index); // selects a player
-void func_003D62C8(void* voice, int level);
+int PATHI_switchproject(int index); // selects a player
+void PATHI_volume(void* voice, int level);
 static inline unsigned int hasBits(unsigned int a, unsigned int b)
 {
     return a & b;
@@ -29,7 +29,7 @@ static inline unsigned int hasBits(unsigned int a, unsigned int b)
 
 // Sets a level (0..100) on the voices a path id mask selects (PATH_setLevel in DevvyDont's decomp; name kept func_).
 // Does nothing unless the path system is up and idle; a mask of -1 also stores the level as the global one.
-void func_003D5508(unsigned int mask, signed char level)
+void PATH_volume(unsigned int mask, signed char level)
 {
     int i;
     int j;
@@ -40,7 +40,7 @@ void func_003D5508(unsigned int mask, signed char level)
     if (D_0044F430 != 0) {
         return;
     }
-    if (func_003D5450(-1) == 0) {
+    if (PATHI_switchproject(-1) == 0) {
         return;
     }
     if (level > 100) {
@@ -63,13 +63,13 @@ void func_003D5508(unsigned int mask, signed char level)
         if (hasBits(id & 0x0F000000, mask) == 0) {
             continue;
         }
-        if (func_003D5450(i) == 0) {
+        if (PATHI_switchproject(i) == 0) {
             continue;
         }
         for (j = 0; j < 24; j++) {
             void* voice = D_0044F420->Voices[j];
             if (voice != 0 && (((mask >> j) ^ 1) & 1) == 0) {
-                func_003D62C8(voice, level);
+                PATHI_volume(voice, level);
             }
         }
     }

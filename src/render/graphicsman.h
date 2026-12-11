@@ -303,7 +303,7 @@ public:
     void InitTextureFiles(int numFiles, const char** files);
     void ResetBlendedMatrixHistory();
     // Unnamed (see docs/unnamed_symbols.md): copies count texture references into mTexRefs.
-    void func_00369690(int count, const tTextureRef* refs);
+    void SetTexRefs(int count, const tTextureRef* refs);
     // PSP name: the texture id of a 4 character name from the texture refs, loading it from the shape files when new.
     int GetTextureID(char* name);
     void PushDrawState()
@@ -680,7 +680,7 @@ public:
     /* 0x274 */ int mViewIndex;
     /* 0x278 */ int mNumTextureFiles; // PSP names from here to m_drawStateStack (0x20 later there)
     /* 0x27C */ const char** mTextureFiles;
-    /* 0x280 */ tTextureRef mTexRefs[256]; // copied in by func_00369690
+    /* 0x280 */ tTextureRef mTexRefs[256]; // copied in by SetTexRefs
     /* 0xE80 */ int mNumTexRefs;
     /* 0xE84 */ sDrawState* m_pCurrentDrawState; // the top of the draw state stack
     /* 0xE88 */ sDrawState m_drawStateStack[4];

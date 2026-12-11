@@ -1,11 +1,11 @@
 #include "common.h"
 
-int func_003D5128(); // signature not known yet
+int PATHI_service(); // signature not known yet
 
-INCLUDE_ASM("_UnknownLib/func_003D54E8", func_003D54E8);
+INCLUDE_ASM("_UnknownLib/func_003D54E8", PATHI_servicetimer);
 #ifdef SKIP_ASM
-int func_003D54E8(void)
+int PATHI_servicetimer(void)
 {
-    return func_003D5128(0x42);
+    return PATHI_service(0x42);
 }
 #endif

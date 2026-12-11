@@ -10,8 +10,8 @@ struct tHashEntry {
 };
 
 // Unnamed routines of the string table library (see docs/unnamed_symbols.md).
-int func_003DB9D8(const char* data, int arg);
-unsigned short* func_003DBB68(const char* data, unsigned int id); // the string for a string table ID
+int LOC_getinfo(const char* data, int arg);
+unsigned short* LOC_getstring(const char* data, unsigned int id); // the string for a string table ID
 
 // One loaded string table. Only the members used by decompiled code are declared.
 class cLocaleFile {

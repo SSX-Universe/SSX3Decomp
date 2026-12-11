@@ -1,11 +1,11 @@
 #include "common.h"
 #include "snd.h"
 
-INCLUDE_ASM("_UnknownLib/func_003C5A28", func_003C5A28__FiPf);
+INCLUDE_ASM("_UnknownLib/func_003C5A28", SNDPLATFORM_getresamplequality__FiPf);
 #ifdef SKIP_ASM
 // Gets one of the two resample qualities from the system options as a fraction: which = 0 the main CPU's, 1 the
 // IOP's; anything else is an error (-5).
-int func_003C5A28(int which, float* out)
+int SNDPLATFORM_getresamplequality(int which, float* out)
 {
     SNDSYSOPTS options;
     SNDSYS_getopts(&options);

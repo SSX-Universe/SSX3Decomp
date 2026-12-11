@@ -461,10 +461,10 @@ void cOVStateManager::triggerOverlay(tOVStateEnum state)
 }
 #endif
 
-INCLUDE_ASM("fe/ovstates", func_0020BAB8__15cOVStateManager12tOVStateEnum);
+INCLUDE_ASM("fe/ovstates", pushOverlay__15cOVStateManager12tOVStateEnum);
 #ifdef SKIP_ASM
 // Builds the overlay for the given id, as triggerOverlay does, and pushes it as a popup of the current state.
-void cOVStateManager::func_0020BAB8(tOVStateEnum state)
+void cOVStateManager::pushOverlay(tOVStateEnum state)
 {
     cUIState* overlay = 0;
     cUIEngine* ui = SSXApp->getGame()->getUI();
@@ -594,9 +594,9 @@ void cOVStateManager::func_0020BAB8(tOVStateEnum state)
 }
 #endif
 
-INCLUDE_ASM("fe/ovstates", func_0020CA10__15cOVStateManager);
+INCLUDE_ASM("fe/ovstates", openPauseMenu__15cOVStateManager);
 #ifdef SKIP_ASM
-void cOVStateManager::func_0020CA10()
+void cOVStateManager::openPauseMenu()
 {
     cBENewRaceInterface* race = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
     cBENetworkInterface* network =

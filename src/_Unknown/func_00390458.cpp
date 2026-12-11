@@ -2,9 +2,9 @@
 #include "render/ps2graphicsman.h"
 #include "render/screentint.h"
 
-INCLUDE_ASM("_Unknown/func_00390458", func_00390458__15cPS2GraphicsMani);
+INCLUDE_ASM("_Unknown/func_00390458", SaveScreenTint__15cPS2GraphicsMani);
 #ifdef SKIP_ASM
-void cPS2GraphicsMan::func_00390458(int index)
+void cPS2GraphicsMan::SaveScreenTint(int index)
 {
     tUnknownScreenTintState* state = &Unknown6CA4[index];
     state->ColourR = cScreenTint::ColourR();

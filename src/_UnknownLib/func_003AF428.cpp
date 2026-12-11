@@ -12,12 +12,12 @@ extern const tUnknownJustifyValues D_004952A8;
 
 int func_003AF378(const char* a, const char* b); // case-insensitive compare
 
-INCLUDE_ASM("_UnknownLib/func_003AF428", func_003AF428__FPcUi);
+INCLUDE_ASM("_UnknownLib/func_003AF428", ParseJustify__FPcUi);
 #ifdef SKIP_ASM
 // Parses a justification keyword (RIGHT, TOP, CENTER, LEFT, BOTTOM) into its value (FindJust in DevvyDont's decomp;
 // name kept func_): ends the word at the first tab or carriage return, compares it case-insensitively with the names
 // and returns the matching value (0xFFFFFFFF for an unknown word), then restores the character.
-unsigned int func_003AF428(char* text, unsigned int length)
+unsigned int ParseJustify(char* text, unsigned int length)
 {
     unsigned int i;
     char ch = '\t';

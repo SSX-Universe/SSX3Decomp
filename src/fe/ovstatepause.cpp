@@ -661,7 +661,7 @@ void cOVState_PAUSE_OPTIONS::onCreateScreen()
         if (listBox->getEntryByData(reinterpret_cast<void*>(options->getOptions().iUseDJSpeech), &entry)) {
             listBox->setCurrentEntryByIndex(entry);
         }
-        cAudioInterface::bxAudio()->func_00287558(options->getOptions().iUseDJSpeech);
+        cAudioInterface::bxAudio()->SetUseDJSpeech(options->getOptions().iUseDJSpeech);
     }
     listBox = static_cast<cUIListBox*>(mpScreen->getObjectByHashName(GetHashValue32("8lb")));
     if (listBox) {
@@ -696,9 +696,9 @@ void cOVState_PAUSE_OPTIONS::onCreateScreen()
             voipGetLevel(VoipMan, &level, &unknown);
             talkSlider->setValue(level / 10);
             if (level < 10) {
-                func_00266E88(VoipMan);
+                voipStopSession(VoipMan);
             } else {
-                func_00266E30(VoipMan);
+                voipStartSession(VoipMan);
             }
         }
     } else {
@@ -798,7 +798,7 @@ void cOVState_PAUSE_OPTIONS::onWidgetEvent(cUIThing* widget, unsigned int event)
             cAudioInterface::bxAudio()->SetCharacterVolume(options->getOptions().iCharVolume);
         } else if (widget->getHashName() == GetHashValue32("7lb")) {
             cBEOptionInterface::mOption.iUseDJSpeech = static_cast<cUIListBox*>(widget)->getCurrentEntryData() != 0;
-            cAudioInterface::bxAudio()->func_00287558(options->getOptions().iUseDJSpeech);
+            cAudioInterface::bxAudio()->SetUseDJSpeech(options->getOptions().iUseDJSpeech);
         } else if (widget->getHashName() == GetHashValue32("8lb")) {
             cBEOptionInterface::mOption.iUseArcadeSFX = static_cast<cUIListBox*>(widget)->getCurrentEntryData() != 0;
             cAudioInterface::bxAudio()->SetArcadeSFX(options->getOptions().iUseArcadeSFX);
@@ -811,9 +811,9 @@ void cOVState_PAUSE_OPTIONS::onWidgetEvent(cUIThing* widget, unsigned int event)
             level = static_cast<cUISlider*>(widget)->getValue() * 10;
             voipSetLevel(VoipMan, level, unknown);
             if (level < 10) {
-                func_00266E88(VoipMan);
+                voipStopSession(VoipMan);
             } else {
-                func_00266E30(VoipMan);
+                voipStartSession(VoipMan);
             }
         }
         options->submit();

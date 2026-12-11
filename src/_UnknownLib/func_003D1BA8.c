@@ -1,6 +1,6 @@
 #include "common.h"
 
-INCLUDE_ASM("_UnknownLib/func_003D1BA8", func_003D1BA8);
+INCLUDE_ASM("_UnknownLib/func_003D1BA8", PATHI_releaseevent);
 #ifdef SKIP_ASM
 // A pending path event (the header is 16 bytes; the low 6 bits of Unknown0E count the 16-byte records after it).
 typedef struct {
@@ -30,7 +30,7 @@ void* memcpy(void* dest, const void* source, unsigned int size);
 // freeing its storage: an event stored in the player's own buffer is removed by moving the rest of the buffer down over
 // it and adjusting the slots above it; any other event goes to the release hook (if set) with the mode (1 timed out, 2
 // cancelled, 3 finished). The slot list is then shifted down and the count decremented.
-void func_003D1BA8(int idx, int mode)
+void PATHI_releaseevent(int idx, int mode)
 {
     tUnknownPathEventHeader* event = D_0044F420[0]->Unknown00DC[idx];
     int size = (event->Unknown0E & 0x3F) * 16 + 16;

@@ -138,9 +138,9 @@ int cBEMissionInterface::getCurrentCollectForPeak(int aiIndex, eBEPeakID peak) c
 }
 #endif
 
-INCLUDE_ASM("be/beintmission", func_00153688__C19cBEMissionInterfacei13eBECharacters9eBEPeakID);
+INCLUDE_ASM("be/beintmission", getCollectiblesForPeak__C19cBEMissionInterfacei13eBECharacters9eBEPeakID);
 #ifdef SKIP_ASM
-int cBEMissionInterface::func_00153688(int profile, eBECharacters character, eBEPeakID peak) const
+int cBEMissionInterface::getCollectiblesForPeak(int profile, eBECharacters character, eBEPeakID peak) const
 {
     int total = 0;
     for (int kind = 0; kind < 1; kind++) {

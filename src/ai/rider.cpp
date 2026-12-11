@@ -80,13 +80,13 @@ char D_004A10F0[] = "Grass";
 char D_004A10F8[] = "%d:%d%d";
 #endif
 
-INCLUDE_ASM("ai/rider", func_0011B2C0__Fv);
+INCLUDE_ASM("ai/rider", initTerminalVelocityTable__Fv);
 #ifdef SKIP_ASM
 // The terminal velocity table in km/h, indexed [attribute 0 or 1][surface step][boost warp step][crouch]:
 // updateTerminalVelocity interpolates it. No PSP name.
 extern float gTerminalVelocityTable[2][3][4][2];
 
-void func_0011B2C0()
+void initTerminalVelocityTable()
 {
     for (int attrib = 0; attrib < 2; attrib++) {
         for (int surface = 0; surface < 3; surface++) {
@@ -352,7 +352,7 @@ void cRider::populateTexLoadList(tUnknownCharBolt** bolts, int count)
         int profile = cBEBoltInterface::getProfileIndex(AIIndex);
         for (int i = 0; i < count; i++) {
             char path[256];
-            if (equipment->func_0014B988(profile, character, bolts[i], path)) {
+            if (equipment->getBoltModelName(profile, character, bolts[i], path)) {
                 MdlTexLoader->addTexFile(path);
             }
         }
@@ -1622,7 +1622,7 @@ INCLUDE_ASM("ai/rider", updateSplitMiscFX__6cRider);
 // PS2 only: empty in the PSP build.
 void cRider::updateSplitMiscFX()
 {
-    func_002F1A08(Unknown88C);
+    updateAttachedEmitters(Unknown88C);
     func_002ECF78(Unknown890);
 }
 #endif
@@ -1914,7 +1914,7 @@ INCLUDE_ASM("ai/rider", func_00122048__Fv);
 void func_00122048()
 {
     cIrradiance irradiance;
-    irradiance.func_00389C38(0);
+    irradiance.SetDefaultLights(0);
     cGraphicsMan::TheGraphicsMan->SetIrradiance(irradiance, 0);
 }
 #endif
@@ -1939,7 +1939,7 @@ void cRider::SetRiderLights()
     PlayerIrradiance = cRenderStateMan::getIrradiance(static_cast<eRenderStateQueryId>(getAIIndex()));
 
     t4Vector position = getHipPosition();
-    PlayerIrradiance.func_00389CB8(
+    PlayerIrradiance.AddSunTerm(
         &position, cRenderStateMan::RimLightIntensityOffset(static_cast<eRenderStateQueryId>(getAIIndex())));
 
     for (int i = 0; i < 8; i++) {
@@ -2560,7 +2560,7 @@ void cRider::OnEndObjectUse(int playerId)
     cScriptObjRider::OnEndObjectUse(playerId);
     initAlways();
     if (mHasTriggeredSpeechEvents) {
-        cAudioInterface::bxAudio()->func_002A1BD0();
+        cAudioInterface::bxAudio()->OnEndObjectUse();
     }
     mNISShowBoardVisualFX = false;
     mLastSpeed = 0.0f;
@@ -2635,11 +2635,11 @@ void cRider::OnInSeqKeyEvent(cScriptPlayerEntity* pEntity, int type, float time,
             int id = event->eventID;
             if (id != 0x66) {
                 if (id < 0x64) {
-                    cAudioInterface::bxAudio()->func_002A1B58(id, this);
+                    cAudioInterface::bxAudio()->OnInSeqKeyEvent(id, this);
                 } else {
-                    // func_002A1B88 placeholder signature takes the two riders as ints.
+                    // OnInSeqKeyEvent placeholder signature takes the two riders as ints.
                     id -= 0x64;
-                    cAudioInterface::bxAudio()->func_002A1B88(
+                    cAudioInterface::bxAudio()->OnInSeqKeyEvent(
                         id, reinterpret_cast<int>(this),
                         reinterpret_cast<int>(ScriptEngine->GetSubjectRider(event->pCustom->subject, pEntity->mpOwner)));
                 }
@@ -2767,7 +2767,7 @@ void cRider::SetNISGroundVectors(t4Vector* pRiderPos)
         mLastSpeed = speed;
     } else {
         if (mNISShowBoardVisualFX && !mOnGroundNIS) {
-            RiderHandler->func_00111AA0(ti.Ipos, ti.Inorm, ti.Stype, ~ti.Ivel);
+            RiderHandler->addLandingSpray(ti.Ipos, ti.Inorm, ti.Stype, ~ti.Ivel);
         }
         mOnGroundNIS = true;
         SurfaceType = static_cast<eSurfaceType>(ti.Stype);
@@ -2974,7 +2974,7 @@ bool cRider::updateFinishTest()
             if (SSXApp->getGameManager()->getTimeLimitSec() * 60 < tick) {
                 setDidNotFinish(true);
                 doFinishEvent();
-                cAudioInterface::bxAudio()->func_002A3C00(this, 2);
+                cAudioInterface::bxAudio()->PlayFinishSpeech(this, 2);
                 return isPastFinishLine();
             }
         }

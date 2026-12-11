@@ -396,11 +396,11 @@ void cRiderHandler::renderRiderFX()
 }
 #endif
 
-INCLUDE_ASM("ai/riderhandler", func_00111AA0__13cRiderHandlerRC8t4VectorT1if);
+INCLUDE_ASM("ai/riderhandler", addLandingSpray__13cRiderHandlerRC8t4VectorT1if);
 #ifdef SKIP_ASM
-void cRiderHandler::func_00111AA0(const t4Vector& pos, const t4Vector& normal, int surface, float speed)
+void cRiderHandler::addLandingSpray(const t4Vector& pos, const t4Vector& normal, int surface, float speed)
 {
-    cDynamicSprayFX::func_002E23E0(pos, normal, surface, speed, 0);
+    cDynamicSprayFX::addLanding(pos, normal, surface, speed, 0);
 }
 #endif
 

@@ -25,7 +25,7 @@ struct tUnknownSubtitle {
 };
 
 // Fills in the default settings (name unknown) and returns the object.
-tUnknownSubtitle* func_003B0340(tUnknownSubtitle* self);
+tUnknownSubtitle* InitSubtitle(tUnknownSubtitle* self);
 
 // An array of subtitles (descriptive name): the pointer and the count.
 struct tUnknownSubtitleArray {

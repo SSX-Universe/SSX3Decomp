@@ -1,6 +1,6 @@
 #include "common.h"
 
-INCLUDE_ASM("_UnknownLib/func_003D3900", func_003D3900);
+INCLUDE_ASM("_UnknownLib/func_003D3900", PATHI_enternode);
 #ifdef SKIP_ASM
 // A node record.
 typedef struct {
@@ -65,16 +65,16 @@ extern int D_0044F430;                       // the selected id
 extern unsigned int D_0044F438;              // the tick
 extern tUnknownPathPlayer D_00517610[];
 
-int func_003D3C90(int index, int value);  // remaps a node
-int func_003D37A0(int node, int selector); // picks a branch
+int PATHI_routenode(int index, int value);  // remaps a node
+int PATHI_nextnode(int node, int selector); // picks a branch
 void* memset(void* dest, int value, int size);
-void func_003D0B18(tUnknownQueue* queue, const tUnknownItem* item);
-void* func_003D2068(tUnknownQueue* event); // copies an event
-int func_003D1F80(unsigned int handle, void* event); // queues it
+void PATHI_addaction(tUnknownQueue* queue, const tUnknownItem* item);
+void* PATHI_copyevent(tUnknownQueue* event); // copies an event
+int PATHI_addevent(unsigned int handle, void* event); // queues it
 
 // Follows a path from a node through its control nodes until a playable node and returns it (PATHI_followPath in the
 // DevvyDont decomp; name kept func_).
-int func_003D3900(int id, int start, int vel)
+int PATHI_enternode(int id, int start, int vel)
 {
     tUnknownItem ev;
     tUnknownQueue eventHeader;
@@ -87,7 +87,7 @@ int func_003D3900(int id, int start, int vel)
     int save;
 
     save = vel;
-    k = func_003D3C90(id, start);
+    k = PATHI_routenode(id, start);
     nodeRec = (tUnknownPathNode*)(D_0044F420->Unknown34 + D_0044F420->Unknown38[k] * 4);
     pathVoice = D_0044F420->Unknown58[nodeRec->Unknown2 & 0x1F];
     while (nodeRec->Unknown0 <= 0) {
@@ -112,8 +112,8 @@ int func_003D3900(int id, int start, int vel)
                 ev.Unknown04 = D_0044F438 + ev.Unknown0E;
                 ev.Unknown00 = 0x1F000001;
                 eventHeader.Unknown0C_12 = 0;
-                func_003D0B18(&eventHeader, &ev);
-                func_003D1F80(D_00517610[0].Unknown30, func_003D2068(&eventHeader));
+                PATHI_addaction(&eventHeader, &ev);
+                PATHI_addevent(D_00517610[0].Unknown30, PATHI_copyevent(&eventHeader));
             }
             if ((nodeRec->Unknown4 & 0xE0000) == 0x20000) {
                 vel = (D_0044F438 / 23) & 0x7F;
@@ -132,13 +132,13 @@ int func_003D3900(int id, int start, int vel)
         } else if (type == -2) {
             vel = (D_0044F438 / 23) & 0x7F;
         } else if (type == -3) {
-            func_003D1F80(D_0044F420->Unknown30, (D_0044F420->Unknown34 + D_0044F420->Unknown40[(nodeRec->UnknownC >> 2) & 0xFFF] * 4));
+            PATHI_addevent(D_0044F420->Unknown30, (D_0044F420->Unknown34 + D_0044F420->Unknown40[(nodeRec->UnknownC >> 2) & 0xFFF] * 4));
         }
-        t = func_003D37A0(k, vel);
+        t = PATHI_nextnode(k, vel);
         vel = save;
-        k = func_003D3C90(id, t);
+        k = PATHI_routenode(id, t);
         nodeRec = (tUnknownPathNode*)(D_0044F420->Unknown34 + D_0044F420->Unknown38[k] * 4);
     }
-    return (short)func_003D3C90(id, k);
+    return (short)PATHI_routenode(id, k);
 }
 #endif

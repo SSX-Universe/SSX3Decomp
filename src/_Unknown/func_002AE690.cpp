@@ -18,9 +18,9 @@ struct tUnknownMusicBank {
     char Unknown18[0x10];
 };
 extern tUnknownMusicBank D_004D3EF8[];
-extern void (*gpSndFreeHook)(void* block); // the music system's free hook (func_002AE000)
+extern void (*gpSndFreeHook)(void* block); // the music system's free hook (SND_free)
 
-int func_002AE230(int owner, int id);
+int findMusicBank(int owner, int id);
 extern "C" void func_002AE1F0(tUnknownMusicBank* record);
 extern "C" void func_002AE188(tUnknownStreamSlot* slot);
 
@@ -30,14 +30,14 @@ extern "C" void func_002AE690(int index)
 {
     tUnknownStreamSlot* slot = D_004D3E98[index];
     if (slot->IsSound) {
-        int record = func_002AE230(index, -1);
+        int record = findMusicBank(index, -1);
         while (record >= 0) {
             tUnknownMusicBank* bank = &D_004D3EF8[record];
             if (gpSndFreeHook && bank->Unknown14) {
                 gpSndFreeHook(bank->Unknown14);
             }
             func_002AE1F0(bank);
-            record = func_002AE230(index, -1);
+            record = findMusicBank(index, -1);
         }
     } else {
         SNDSTRM_destroy(slot->Handle);

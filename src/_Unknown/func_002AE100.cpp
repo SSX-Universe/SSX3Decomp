@@ -7,7 +7,7 @@ INCLUDE_ASM("_Unknown/func_002AE100", func_002AE100);
 extern int gpSndUpdateHook;
 extern SNDSERVERCLIENT gSndServerClient;
 
-extern "C" void func_002AE020();
+extern "C" void SND_update();
 
 // Undoes func_002AE048: removes the 100 Hz sound-server client and the sync task, and clears both. C: part of
 // the sound server's C code.
@@ -15,7 +15,7 @@ extern "C" void func_002AE100()
 {
     if (gpSndUpdateHook) {
         SNDSYS_remove100hzclient(gSndServerClient);
-        SYNCTASK_del((void*)func_002AE020);
+        SYNCTASK_del((void*)SND_update);
         gpSndUpdateHook = 0;
         gSndServerClient = 0;
     }

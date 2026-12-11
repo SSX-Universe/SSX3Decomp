@@ -267,7 +267,7 @@ public:
     cWScriptMission* findMission(unsigned int processId);
     bool previewLocalMission();
     void cancelPreviewLocalMission();
-    void func_00309D20(const tResourceID& scriptId, tInstanceRecord* instance);
+    void runScriptAs(const tResourceID& scriptId, tInstanceRecord* instance);
     void processLocalMissionCmd();
     void update();
     int checkGate(tResourceID from, tResourceID gate, tResourceID to);

@@ -6,10 +6,10 @@ extern char* gpRadarCourse;
 extern char* gpRadarSegments;
 extern char* gpRadarMarkers;
 
-void func_002108F8();
+void resetRadarRiders();
 
 // Sets up three pointers into a loaded data block (the header's words 1 and 3 are offsets) and calls
-// func_002108F8; unloadRadarCourse clears them.
+// resetRadarRiders; unloadRadarCourse clears them.
 void loadRadarCourse(char* data)
 {
     char* second = data + ((int*)data)[1];
@@ -17,6 +17,6 @@ void loadRadarCourse(char* data)
     gpRadarCourse = data;
     gpRadarSegments = second;
     gpRadarMarkers = third;
-    func_002108F8();
+    resetRadarRiders();
 }
 #endif

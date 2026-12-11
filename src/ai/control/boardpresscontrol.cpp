@@ -483,7 +483,7 @@ bool cBoardPressControl::checkForWipeout(const tBoardPressCmd& cmd)
         float t = BalanceSec * 0.2000089586f <? 1.0f;
         rate = low * (1.0f - t) + high * t;
         if (BoardPressBal.Value > 0.8f) {
-            cAudioInterface::bxAudio()->func_002A1560(this);
+            cAudioInterface::bxAudio()->PlayBoardPressWipeoutSpeech(this);
         }
     }
     BoardPressBal.RateSlide(press, rate * dt);

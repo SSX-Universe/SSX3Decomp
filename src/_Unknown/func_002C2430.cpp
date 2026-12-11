@@ -3,7 +3,7 @@
 extern unsigned char D_00445998[]; // the full-width punctuation, from trail byte 0x40 (so index = trail - 0x40)
 extern unsigned char kSjisTrailRanges[6]; // {first trail byte, ASCII of it} per range: digits, upper case, lower case
 
-INCLUDE_ASM("_Unknown/func_002C2430", func_002C2430__Fi);
+INCLUDE_ASM("_Unknown/func_002C2430", shiftJISToAscii__Fi);
 #ifdef SKIP_ASM
 // Converts a Shift-JIS double-byte character (lead byte in the low byte, trail byte high) to ASCII, 0 when it has
 // none (DevvyDont's convertShiftJisCharToAscii, structure only). Lead 0x81 looks the trail byte up in the
@@ -11,7 +11,7 @@ INCLUDE_ASM("_Unknown/func_002C2430", func_002C2430__Fi);
 // through the range table (a trail byte outside all three is mapped with the digits' entry).
 // The parameter is an int: retail uses the register as passed, with no 16-bit extension (a short or unsigned short
 // parameter gets one); the caller passes a sign-extended halfword.
-unsigned char func_002C2430(int character)
+unsigned char shiftJISToAscii(int character)
 {
     unsigned int code = character;
     unsigned int trail = (code >> 8) & 0xFF;

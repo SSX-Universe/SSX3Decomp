@@ -7,10 +7,10 @@
 #undef TIMERhz
 extern int TIMERhz[];
 
-INCLUDE_ASM("_Unknown/func_002AF370", func_002AF370__Fv);
+INCLUDE_ASM("_Unknown/func_002AF370", PATH_milliseconds__Fv);
 #ifdef SKIP_ASM
 // Unnamed: the current time in milliseconds (the timer tick over TIMERhz, times 1000).
-unsigned int func_002AF370()
+unsigned int PATH_milliseconds()
 {
     return (unsigned int)((float)TIMER_gettick() / (float)TIMERhz[0] * 1000.0f);
 }

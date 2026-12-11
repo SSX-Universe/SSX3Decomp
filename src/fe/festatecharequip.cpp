@@ -194,8 +194,8 @@ cFEStateCharEquip::cFEStateCharEquip(cUIEngine* engine, char userNum, bool equip
     mPrice = static_cast<cBEEconInterface*>(cBE::getBE()->getInterface(kInt_Economy))
                  ->getMoney(mUserNum, static_cast<eBECharacters>(mCategory));
     cBEBoltInterface* bolts = static_cast<cBEBoltInterface*>(cBE::getBE()->getInterface(kInt_Unknown9));
-    bolts->func_0014AEA8(mUserNum, mCategory);
-    mScrollValue = bolts->func_0014B478(mUserNum, mCategory);
+    bolts->markEquippedSlots(mUserNum, mCategory);
+    mScrollValue = bolts->getEquippedBoltTotal(mUserNum, mCategory);
     mCanSwitchMode = canSwitch;
     if (equip || canSwitch) {
         switch (players->getLastHub(cBELibrary::getRiderIndex(mUserNum))) {
@@ -536,9 +536,9 @@ void cFEStateCharEquip::onWidgetEvent(cUIThing* widget, unsigned int event)
         cBEBoltInterface* bolts = static_cast<cBEBoltInterface*>(cBE::getBE()->getInterface(kInt_Unknown9));
         if (gMaxRowWidth < mRowWidth[widget->getMiscData()] + mScrollValue)
             return;
-        if (!func_0019BEE8())
+        if (!equipSelectedItem())
             return;
-        mScrollValue = bolts->func_0014B478(mUserNum, mCategory);
+        mScrollValue = bolts->getEquippedBoltTotal(mUserNum, mCategory);
         refreshMenu(0, 1);
         updatePolyBar();
         updatePolyEquipPreviewBar(mRowWidth[widget->getMiscData()]);
@@ -1033,7 +1033,7 @@ INCLUDE_ASM("fe/festatecharequip", hasOwnedItems__17cFEStateCharEquipP14cUnknown
 int cFEStateCharEquip::hasOwnedItems(cUnknownBoltDB* db, cBEProfileLib* profile, int folder)
 {
     tUnknownCharBolt* list[525];
-    int count = db->func_0014D7E8(mCategory, folder, list, -1, 1);
+    int count = db->listGroupBolts(mCategory, folder, list, -1, 1);
     for (int i = 0; i < count; i++) {
         tUnknownCharBolt* bolt = list[i];
         if (bolt->Unknown34 & 4) {
@@ -1052,7 +1052,7 @@ INCLUDE_ASM("fe/festatecharequip", isFolderSoldOut__17cFEStateCharEquipP14cUnkno
 int cFEStateCharEquip::isFolderSoldOut(cUnknownBoltDB* db, cBEProfileLib* profile, int folder)
 {
     tUnknownCharBolt* list[525];
-    int count = db->func_0014D7E8(mCategory, folder, list, -1, 1);
+    int count = db->listGroupBolts(mCategory, folder, list, -1, 1);
     for (int i = 0; i < count; i++) {
         tUnknownCharBolt* bolt = list[i];
         if (bolt->Unknown34 & 4) {
@@ -1074,7 +1074,7 @@ int cFEStateCharEquip::buildItemList(int folder)
     cBEBoltInterface* bolts = static_cast<cBEBoltInterface*>(cBE::getBE()->getInterface(kInt_Unknown9));
     cUnknownBoltDB* db = cBEBoltInterface::getBoltDB();
     cBEProfileLib* profile = bolts->getCareer(mUserNum, mCategory);
-    int count = db->func_0014D7E8(mCategory, folder, list, -1, 0);
+    int count = db->listGroupBolts(mCategory, folder, list, -1, 0);
     mNumItems = 0;
     MEM_fill(mItems, 0, sizeof(mItems));
     bool equipping = mMode == 1;
@@ -1242,10 +1242,10 @@ void cFEStateCharEquip::drawEquipRow(int row)
         tBEProfileSlot* entry = slot >= 0 ? &career->Unknown290[slot] : 0;
         tEmptySlot saved[525];
         MEM_copy(saved, career->Unknown290, sizeof(saved));
-        int before = bolts->func_0014B478(mUserNum, mCategory);
+        int before = bolts->getEquippedBoltTotal(mUserNum, mCategory);
         int owned = entry->Unknown2 & 4;
         if (bolts->setEquipped(mUserNum, mCategory, item->mId, owned == 0)) {
-            mRowWidth[row] = bolts->func_0014B478(mUserNum, mCategory) - before;
+            mRowWidth[row] = bolts->getEquippedBoltTotal(mUserNum, mCategory) - before;
             if (entry->Unknown2 & 4)
                 element = UnknownA98;
             else
@@ -1373,13 +1373,13 @@ void cFEStateCharEquip::updatePrice()
 {
     tUnknownEquipItem* item = mItems[mpMenu->mScrollItemCurrent];
     mPrice = static_cast<cBEBoltInterface*>(cBE::getBE()->getInterface(kInt_Unknown9))
-                 ->func_0014B560(mUserNum, mCategory, item->mId, 1);
+                 ->buyBolt(mUserNum, mCategory, item->mId, 1);
 }
 #endif
 
-INCLUDE_ASM("fe/festatecharequip", func_0019BEE8__17cFEStateCharEquip);
+INCLUDE_ASM("fe/festatecharequip", equipSelectedItem__17cFEStateCharEquip);
 #ifdef SKIP_ASM
-bool cFEStateCharEquip::func_0019BEE8()
+bool cFEStateCharEquip::equipSelectedItem()
 {
     if (mNumItems <= 0)
         return 0;
@@ -1393,7 +1393,7 @@ bool cFEStateCharEquip::func_0019BEE8()
     tBEProfileSlot* entry = slot >= 0 ? &career->Unknown290[slot] : 0;
     int flags = entry->Unknown2 & 4;
     if (bolts->setEquipped(mUserNum, mCategory, item->mId, flags == 0)) {
-        bolts->func_0014AEA8(mUserNum, mCategory);
+        bolts->markEquippedSlots(mUserNum, mCategory);
         return 1;
     } else {
         return 0;
@@ -1477,7 +1477,7 @@ void cFEStateCharEquip::update3DPositions()
         rider->setBoardPose(pose);
     }
     tUnknownFECamera* camera = SSXApp->m_pAptFE->getCamera();
-    camera->func_0015E050(t4Vector(-110.0f, 394.0f, 0.0f, 1.0f), t4Vector(-35.0f, 0.0f, 0.0f, 1.0f));
+    camera->lookAt(t4Vector(-110.0f, 394.0f, 0.0f, 1.0f), t4Vector(-35.0f, 0.0f, 0.0f, 1.0f));
     camera->View = deg2rad(25.0f);
 }
 #endif

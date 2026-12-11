@@ -1,6 +1,6 @@
 #include "common.h"
 
-INCLUDE_ASM("_UnknownLib/func_003D4B00", func_003D4B00);
+INCLUDE_ASM("_UnknownLib/func_003D4B00", PATHI_getmastertrack);
 #ifdef SKIP_ASM
 // A path voice (devvy: sPathVoice); only the fields used here, by offset.
 typedef struct {
@@ -32,7 +32,7 @@ static inline int IsValidVoice(tUnknownPathVoice* voice)
 
 // Records the selected player's leading voice (devvy: PATHI_findLeadingVoice): the active voice (not paused, with a
 // node and a record) with the largest position; index (-1 for none), position and bits 21-26 of its record's first word.
-void func_003D4B00(void)
+void PATHI_getmastertrack(void)
 {
     int i;
     D_0044F420->LeadingVoice = -1;

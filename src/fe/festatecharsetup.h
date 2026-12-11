@@ -93,8 +93,8 @@ public:
     void trickVisible(bool visible);
     void costVisible(bool visible); // shows or hides the cost and money texts
     // Unnamed (see docs/unnamed_symbols.md).
-    void func_00183B08(); // shows the "choose" help and its arrow
-    void func_00183C08(); // shows the "custom" help and its arrow
+    void showChooseHelp(); // shows the "choose" help and its arrow
+    void showCustomHelp(); // shows the "custom" help and its arrow
     void sizeButtonIcons(); // fills the trick list for the selected grab and lays out the button instructions
     void previewVisible(bool visible); // shows or hides the sixth button instruction
     void updateTrickMenu();

@@ -390,11 +390,11 @@ int getNextCategoryRecord(int item)
 }
 #endif
 
-INCLUDE_ASM("fe/messagecenter", func_001E3510__FUiUi);
+INCLUDE_ASM("fe/messagecenter", addMessage__FUiUi);
 #ifdef SKIP_ASM
 // The message itself isn't stored here: on the world circuit, the first rider's new-message flag is raised and the
 // pending network error code is cleared.
-void func_001E3510(unsigned int titleId, unsigned int msgId)
+void addMessage(unsigned int titleId, unsigned int msgId)
 {
     if (static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace))->getGamePath() == kGAMEPATH_WORLDCIRCUIT) {
         gNetworkErrorMessage = 0;
@@ -447,11 +447,11 @@ unsigned char getMessageVariant(int index)
 }
 #endif
 
-INCLUDE_ASM("fe/messagecenter", func_001E3680__Fi);
+INCLUDE_ASM("fe/messagecenter", getMessagePosition__Fi);
 #ifdef SKIP_ASM
 // The position of a record in the message center's list of type-4 messages (the list's messages count backwards
 // from the end, then the category slots), or 0xFF.
-unsigned char func_001E3680(int item)
+unsigned char getMessagePosition(int item)
 {
     if (gMessageCenterSeriesMode) {
         return item;
@@ -474,11 +474,11 @@ unsigned char func_001E3680(int item)
 }
 #endif
 
-INCLUDE_ASM("fe/messagecenter", func_001E3760__Fii);
+INCLUDE_ASM("fe/messagecenter", postEarningsTargetMessages__Fii);
 #ifdef SKIP_ASM
 // Posts the message for a peak's earnings target (items 0xF7 and 0xF8, flags 0x34 and 0x35) once the first rider's
 // total money plus `amount` reaches it. Does nothing for riders other than the first.
-void func_001E3760(int rider, int amount)
+void postEarningsTargetMessages(int rider, int amount)
 {
     if (rider == 0) {
         cBEEconInterface* econ = static_cast<cBEEconInterface*>(cBE::getBE()->getInterface(kInt_Economy));
@@ -504,11 +504,11 @@ void func_001E3760(int rider, int amount)
 }
 #endif
 
-INCLUDE_ASM("fe/messagecenter", func_001E38B8__Fi);
+INCLUDE_ASM("fe/messagecenter", postPeakTrophyMessages__Fi);
 #ifdef SKIP_ASM
 // Posts the message for owning a peak's trophy 2 (items 0xF9 and 0xFA, flags 0x36 and 0x37) for the first rider.
 // Does nothing for riders other than the first.
-void func_001E38B8(int rider)
+void postPeakTrophyMessages(int rider)
 {
     if (rider == 0) {
         cBERewardInterface* rewards = static_cast<cBERewardInterface*>(cBE::getBE()->getInterface(kInt_Reward));
@@ -558,10 +558,10 @@ void setMessageFlag(int flag, bool value)
 }
 #endif
 
-INCLUDE_ASM("fe/messagecenter", func_001E3AC8__Fffc);
+INCLUDE_ASM("fe/messagecenter", setPadVibration__Fffc);
 #ifdef SKIP_ASM
 // Sets the two actuators (vibration motors) of a pad that has two from two scaled inputs; no source name.
-void func_001E3AC8(float a, float b, char pad)
+void setPadVibration(float a, float b, char pad)
 {
     float zero = 0.0f;
     float scaled = a * 0.91333336f - 18.518518f;
@@ -648,7 +648,7 @@ void cOVState_MESSAGECENTER::onCreateScreen()
     mFirstRow = 0;
     int unread = getNumMessages();
     mMenuFroms->setScrollableMenu(unread + getNumMessageSlots(4, true));
-    func_001E48B0();
+    updateMessageCount();
     updateMessageCounts();
     updateButtons();
     updateArrows();
@@ -741,7 +741,7 @@ INCLUDE_ASM("fe/messagecenter", onGainFocus__22cOVState_MESSAGECENTERP8cUIState)
 void cOVState_MESSAGECENTER::onGainFocus(cUIState*)
 {
     if (getMiscData() == 0 || getMiscData() == 1) {
-        mMenuFroms->setSelectedByIndex(func_001E3680(0x25));
+        mMenuFroms->setSelectedByIndex(getMessagePosition(0x25));
         mMenuFroms->setFocus(true);
         openViewPopup(0x25, -1);
     } else {
@@ -777,7 +777,7 @@ void cOVState_MESSAGECENTER::onWidgetEvent(cUIThing* widget, unsigned int event)
             tUnknownMessageCategory* info = &kCareerMessageCategories[entry->Category];
             if (info->Folder != 0 && item == info->FirstItem) {
                 setMessageFlag(entry->Category, !getMessageFlag(entry->Category));
-                func_001E48B0();
+                updateMessageCount();
                 updateArrows();
                 updateButtons();
             } else {
@@ -894,7 +894,7 @@ int cOVState_MESSAGECENTER::onWidgetMenu(cUIMenu*, unsigned int event, unsigned 
     case cUIMenu::kSCROLLUPDATE:
         mFirstRow = value;
         updateArrows();
-        func_001E48B0();
+        updateMessageCount();
         break;
     case cUIMenu::kSCROLLCHANGE:
         updateButtons();
@@ -916,7 +916,7 @@ INCLUDE_ASM("fe/messagecenter", onPopupEvent__22cOVState_MESSAGECENTERP8cUIState
 void cOVState_MESSAGECENTER::onPopupEvent(cUIState*, unsigned int event)
 {
     if (event == 0x14) {
-        func_001E48B0();
+        updateMessageCount();
         updateMessageCounts();
         mpEngine->mStateStack.pop(1);
     }
@@ -982,9 +982,9 @@ void cOVState_MESSAGECENTER::showWidgetSafe(cUIThing* thing)
 }
 #endif
 
-INCLUDE_ASM("fe/messagecenter", func_001E48B0__22cOVState_MESSAGECENTER);
+INCLUDE_ASM("fe/messagecenter", updateMessageCount__22cOVState_MESSAGECENTER);
 #ifdef SKIP_ASM
-void cOVState_MESSAGECENTER::func_001E48B0()
+void cOVState_MESSAGECENTER::updateMessageCount()
 {
     int extra;
     if (gMessageCenterSeriesMode) {
@@ -1244,7 +1244,7 @@ void cOVState_MESSAGECENTER::deleteMessage(int item)
         selected--;
     }
     mMenuFroms->mScrollItemCurrent = selected;
-    func_001E48B0();
+    updateMessageCount();
     updateMessageCounts();
     updateArrows();
 }

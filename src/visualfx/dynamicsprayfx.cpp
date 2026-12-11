@@ -645,7 +645,7 @@ cDynamicSprayFX::cDynamicSprayFX()
     Profiles[9].Unknown[2] = 0.0f;
     Profiles[9].Unknown[3] = 0.0f;
     Unknown7C = new ("BoneIndicies", 0, 0) int[30];
-    func_002E26B8();
+    resizeForView();
     setupEmitters();
     reset();
 }
@@ -676,7 +676,7 @@ void cDynamicSprayFX::reset()
     UnknownE0 = 0;
     Unknown12C = 0;
     if (Unknown124 != (ViewIndex >= 0)) {
-        func_002E26B8();
+        resizeForView();
     }
     updateLOD();
 }
@@ -811,7 +811,7 @@ void cDynamicSprayFX::update()
         strength = slowing;
     }
     if (UnknownB0 && landing) {
-        func_002E23E0(UnknownA0 + GroundNormal * 10.0f, GroundNormal, SurfaceType, strength, 1);
+        addLanding(UnknownA0 + GroundNormal * 10.0f, GroundNormal, SurfaceType, strength, 1);
     }
     Unknown74 = UnknownB8;
     if (Unknown128 != mRiderLOD) {
@@ -831,13 +831,13 @@ void cDynamicSprayFX::update()
         updateSnowTrail();
     }
     if (Emitters[4].m_enabled) {
-        func_002E1120();
+        updateBreathPuffs();
     }
     if (Emitters[5].m_enabled) {
         updateImpact();
     }
     if (Emitters[7].m_enabled) {
-        func_002E1A80();
+        updateCloudySpray();
     }
     if (Emitters[9].m_enabled) {
         func_002E2260();
@@ -993,9 +993,9 @@ void cDynamicSprayFX::updateSnowTrail()
 }
 #endif
 
-INCLUDE_ASM("visualfx/dynamicsprayfx", func_002E10B8__15cDynamicSprayFX);
+INCLUDE_ASM("visualfx/dynamicsprayfx", resetBlink__15cDynamicSprayFX);
 #ifdef SKIP_ASM
-void cDynamicSprayFX::func_002E10B8()
+void cDynamicSprayFX::resetBlink()
 {
     Unknown18 = 1;
     Unknown20 = 0;
@@ -1003,11 +1003,11 @@ void cDynamicSprayFX::func_002E10B8()
 }
 #endif
 
-INCLUDE_ASM("visualfx/dynamicsprayfx", func_002E1120__15cDynamicSprayFX);
+INCLUDE_ASM("visualfx/dynamicsprayfx", updateBreathPuffs__15cDynamicSprayFX);
 #ifdef SKIP_ASM
 // Updates emitter 4: puffs from in front of the rider's head that blink on and off, brighter in animation category
 // 30 and fainter the higher the temperature at the rider.
-void cDynamicSprayFX::func_002E1120()
+void cDynamicSprayFX::updateBreathPuffs()
 {
     cDynamicColourEmitter* emitter = &Emitters[4];
     t4Matrix head = AnimModel->SkelMatrices[HeadSkelIndex];
@@ -1149,11 +1149,11 @@ void cDynamicSprayFX::updateImpact()
 }
 #endif
 
-INCLUDE_ASM("visualfx/dynamicsprayfx", func_002E1A80__15cDynamicSprayFX);
+INCLUDE_ASM("visualfx/dynamicsprayfx", updateCloudySpray__15cDynamicSprayFX);
 #ifdef SKIP_ASM
 // Updates emitter 7: cloudy spray off the board on surfaces that have it, more likely the more the rider leans,
 // digs across 0xC0 and the faster they go.
-void cDynamicSprayFX::func_002E1A80()
+void cDynamicSprayFX::updateCloudySpray()
 {
     float facing = EA::Math::fAbs(DigDir * UnknownC0);
     facing = facing + facing;
@@ -1257,9 +1257,9 @@ void cDynamicSprayFX::func_002E2260()
 }
 #endif
 
-INCLUDE_ASM("visualfx/dynamicsprayfx", func_002E23E0__15cDynamicSprayFXRC8t4VectorT1ifi);
+INCLUDE_ASM("visualfx/dynamicsprayfx", addLanding__15cDynamicSprayFXRC8t4VectorT1ifi);
 #ifdef SKIP_ASM
-void cDynamicSprayFX::func_002E23E0(const t4Vector& pos, const t4Vector& normal, int surface, float speed, int unknown)
+void cDynamicSprayFX::addLanding(const t4Vector& pos, const t4Vector& normal, int surface, float speed, int unknown)
 {
     t4Vector delta = UnknownF0 - pos;
     float speedAbs = EA::Math::fAbs(speed);
@@ -1348,10 +1348,10 @@ void cDynamicSprayFX::updateLOD()
 }
 #endif
 
-INCLUDE_ASM("visualfx/dynamicsprayfx", func_002E26B8__15cDynamicSprayFX);
+INCLUDE_ASM("visualfx/dynamicsprayfx", resizeForView__15cDynamicSprayFX);
 #ifdef SKIP_ASM
 // Resizes the particle profiles of emitters 5 and 6 for the rider's view (set at 0x124), then restarts them.
-void cDynamicSprayFX::func_002E26B8()
+void cDynamicSprayFX::resizeForView()
 {
     Unknown124 = ViewIndex >= 0;
     if (Unknown124) {

@@ -1,6 +1,6 @@
 #include "common.h"
 
-INCLUDE_ASM("_Unknown/func_0031A490", func_0031A490__FiPvT1);
+INCLUDE_ASM("_Unknown/func_0031A490", callWithFpuSaved__FiPvT1);
 #ifdef SKIP_ASM
 #include "bx/ps2main.h"
 
@@ -26,7 +26,7 @@ INCLUDE_ASM("_Unknown/func_0031A490", func_0031A490__FiPvT1);
 
 // The INTC 3 handler (installed by the execution manager's init): calls arg, the timer signal function, with the
 // cause, keeping all 32 FPU registers, then syncs and enables interrupts again (DevvyDont: intc_callWithFpuSaved).
-int func_0031A490(int cause, void* arg, void* addr)
+int callWithFpuSaved(int cause, void* arg, void* addr)
 {
     int save[32];
     FPR_SAVE8(0, 0, 1, 2, 3, 4, 5, 6, 7);

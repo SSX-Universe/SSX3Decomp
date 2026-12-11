@@ -9,10 +9,10 @@
 #include "main/game.h"
 #include "replay/replay.h"
 
-INCLUDE_ASM("_Unknown/func_001E2648", func_001E2648__Fii);
+INCLUDE_ASM("_Unknown/func_001E2648", postRaceRankMessage__Fii);
 #ifdef SKIP_ASM
 // Posts a location's first-place (rank 0) or other message once, for game event 4 (postRankMessage).
-void func_001E2648(int location, int rank)
+void postRaceRankMessage(int location, int rank)
 {
     if (SSXApp->getGame()->getReplay()->isPlayback()) {
         return;

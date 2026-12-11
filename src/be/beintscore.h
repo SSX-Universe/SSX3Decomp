@@ -15,8 +15,8 @@ struct tUnknownCareerBests;
 
 // The career message checks run after an event (unnamed; see docs/unnamed_symbols.md).
 void postRankMessage(int gameEvent, int location, int rank);
-void func_001E1EB8();
-void func_001E1550();
+void postFlaggedPeakMessages();
+void postRivalMessages();
 
 // The categories of career highlight (PSP values).
 enum eBEChallengeType {

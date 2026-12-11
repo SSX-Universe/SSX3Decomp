@@ -902,7 +902,7 @@ void cRider::doBump(const tCollideInfo& collide, bool playSound)
     }
 
     if (playSound) {
-        cAudioInterface::bxAudio()->func_002A0E70(this, spun);
+        cAudioInterface::bxAudio()->PlayBumpGrunt(this, spun);
     }
     setControlState(CS_Bump);
 }

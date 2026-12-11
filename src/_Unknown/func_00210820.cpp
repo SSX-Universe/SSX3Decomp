@@ -4,7 +4,7 @@
 #include "main/game.h"
 #include "main/ssxapp.h"
 
-INCLUDE_ASM("_Unknown/func_00210820", func_00210820__Fi);
+INCLUDE_ASM("_Unknown/func_00210820", getRadarRiderLateralPos__Fi);
 #ifdef SKIP_ASM
 // One node of the radar's course path (unnamed): the axis and the origin in the plane. Size 0x14.
 struct tUnknownRadarPathNode {
@@ -15,7 +15,7 @@ struct tUnknownRadarPathNode {
     int Unknown10;
 };
 
-// One rider's radar slot (unnamed, see func_002108F8). Size 0x18.
+// One rider's radar slot (unnamed, see resetRadarRiders). Size 0x18.
 struct tUnknownRadarSlot {
     /* 0x00 */ int Reset;
     /* 0x04 */ int PathNode;
@@ -49,7 +49,7 @@ static inline float AxisYOf(tUnknownRadarPathNode* node)
 
 // The rider's lateral position in its course segment: its position relative to the path node's origin projected on
 // the node's axis; clears the slot's flag when the slot's first word is set (devvy: getRadarRiderLateralPos).
-float func_00210820(int index)
+float getRadarRiderLateralPos(int index)
 {
     tUnknownRadarPathNode* nodes = gpRadarSegments;
     cRider* rider = SSXApp->Game->AI->Riders[index];

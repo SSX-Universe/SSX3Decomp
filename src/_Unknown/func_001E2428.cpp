@@ -9,11 +9,11 @@
 #include "main/game.h"
 #include "replay/replay.h"
 
-INCLUDE_ASM("_Unknown/func_001E2428", func_001E2428__Fi);
+INCLUDE_ASM("_Unknown/func_001E2428", postPeakCompleteMessage__Fi);
 #ifdef SKIP_ASM
 // Posts a peak's message 0xFC-0xFE once, flagged by 0x39-0x3B. Peak 1 tests flag 0x3A but sets 0x39 (as
 // retail does).
-void func_001E2428(int peak)
+void postPeakCompleteMessage(int peak)
 {
     if (SSXApp->getGame()->getReplay()->isPlayback()) {
         return;

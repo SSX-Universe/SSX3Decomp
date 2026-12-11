@@ -9,7 +9,7 @@ struct tUnknownDLNode { // the PSP's RCON::DLNode (next, prev)
 };
 
 // A frame's destructor (the PS2 PspSonyFrame's; unnamed), run with the delete flags 3 for each frame left in a list.
-void func_003B08E0(void* frame, int flags);
+void DestroyFrame(void* frame, int flags);
 
 // The PSP's RCON::TDLList: a circular list around a head node.
 struct tUnknownDLList {
@@ -65,14 +65,14 @@ PS2_SONY_CODEC_INTERNAL::~PS2_SONY_CODEC_INTERNAL()
         tUnknownDLNode* node = Remove(mFrames.head.next);
         char* frame = node ? reinterpret_cast<char*>(node) - 8 : 0;
         if (frame) {
-            func_003B08E0(frame, 3);
+            DestroyFrame(frame, 3);
         }
     }
     while (!mFreeFrames.IsEmpty()) {
         tUnknownDLNode* node = Remove(mFreeFrames.head.next);
         char* frame = node ? reinterpret_cast<char*>(node) - 8 : 0;
         if (frame) {
-            func_003B08E0(frame, 3);
+            DestroyFrame(frame, 3);
         }
     }
 }

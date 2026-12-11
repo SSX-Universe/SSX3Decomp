@@ -644,7 +644,7 @@ void cRealFE::load()
     cAppMan::TheAppMan->LoadTimer.setnextpercent(20.0f);
     cBEBoltInterface* bolts = static_cast<cBEBoltInterface*>(cBE::getBE()->getInterface(static_cast<eBE_Interface>(9)));
     bolts->loadBoltDB();
-    bolts->func_0014AF10();
+    bolts->restoreEquippedSlots();
     SSXApp->FELocale->loadFE();
     cAppMan::TheAppMan->LoadTimer.setnextpercent(50.0f);
     cGraphicsMan::TheGraphicsMan->InitTextures(0);
@@ -824,7 +824,7 @@ void cRealFE::update()
         } else if (mMovieList & 4) {
             cBE::getBE()->getInterface(kInt_Option);
             int language = cBEOptionInterface::mOption.iLanguage;
-            if (language == 0 && cAudioInterface::bxAudio()->func_00289DE0()) {
+            if (language == 0 && cAudioInterface::bxAudio()->TakeFEMovieRequest()) {
                 options.sVideoFileName = kIntroMovieFilenames[2];
                 options.sAudioFileName = kpMovieSoundTrack1;
             } else {
@@ -949,7 +949,7 @@ void cRealFE::loadStartState()
         cFEStateRelogin* relogin = new ("cFEStateRelogin", 0, 0) cFEStateRelogin(mpUIEngine);
         mpUIEngine->getStateStack()->push(relogin);
         cCommSystem::mCommSystem->closeChannel(cGameComm::mGameComm->mChannel);
-        func_00266E88(VoipMan);
+        voipStopSession(VoipMan);
         voipStop(VoipMan);
         LobbyMan::mLobbyMan->connect(1);
         static_cast<cBENetworkInterface*>(SSXApp->BE->getInterface(kInt_Network))->restoreCharProfile(0);

@@ -1,9 +1,9 @@
 #include "common.h"
 #include "bx/memman.h"
 
-INCLUDE_ASM("_Unknown/func_002526B8", func_002526B8__FPvUi);
+INCLUDE_ASM("_Unknown/func_002526B8", MEM_resize__FPvUi);
 #ifdef SKIP_ASM
-void* func_002526B8(void* ptr, unsigned int size)
+void* MEM_resize(void* ptr, unsigned int size)
 {
     MUTEX_lock(&cMemMan::m_mutex);
     void* result = resizeBlock(ptr, size);

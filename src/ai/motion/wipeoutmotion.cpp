@@ -272,7 +272,7 @@ void cWipeoutMotion::resolveAirMotion()
         }
         if (height >= 0.4f && speed <= 0.0f && dist <= 10.0f) {
             AirPredictor->land(Orientation.P, Velocity);
-            RiderHandler->func_00111AA0(ground.Ipos, ground.Inorm, ground.Stype, speed);
+            RiderHandler->addLandingSpray(ground.Ipos, ground.Inorm, ground.Stype, speed);
             RiderHandler->impact(Velocity);
             GroundVelocity = ground.Ivel;
             GroundNormal = ground.Inorm;
@@ -373,12 +373,12 @@ void cWipeoutMotion::stepGroundMotion()
                 Velocity -= info.Inorm * into;
             }
             Orientation.P -= info.Inorm * (dist + depth);
-            RiderHandler->func_00111AA0(info.Ipos, info.Inorm, info.Stype, groundSpeed);
+            RiderHandler->addLandingSpray(info.Ipos, info.Inorm, info.Stype, groundSpeed);
         } else if (dist < 0.0f) {
             // In the powder: push back out in proportion to the depth.
             float speed = ~Velocity;
             Velocity += GroundNormal * (timeStep * (dist * -2700.0f / depth - Velocity * GroundNormal));
-            RiderHandler->func_00111AA0(info.Ipos, info.Inorm, info.Stype, speed);
+            RiderHandler->addLandingSpray(info.Ipos, info.Inorm, info.Stype, speed);
         } else if (dist > 10.0f) {
             float into = Velocity * GroundNormal;
             if (into < 0.0f) {

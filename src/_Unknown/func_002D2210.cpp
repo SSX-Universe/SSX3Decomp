@@ -1,9 +1,9 @@
 #include "common.h"
 #include "serialwrite.h"
 
-INCLUDE_ASM("_Unknown/func_002D2210", func_002D2210__FPPUcUi);
+INCLUDE_ASM("_Unknown/func_002D2210", writeUInt__FPPUcUi);
 #ifdef SKIP_ASM
-int func_002D2210(unsigned char** pp, unsigned int value)
+int writeUInt(unsigned char** pp, unsigned int value)
 {
     unsigned char* p = *pp;
     p[0] = value;

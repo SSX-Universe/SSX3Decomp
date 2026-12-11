@@ -294,7 +294,7 @@ void cPS2MemCard::SetReadClose()
 
 INCLUDE_ASM("util/bxps2memcard", SetState__11cPS2MemCardi);
 #ifdef SKIP_ASM
-void func_002C2210(void*, unsigned short* dest, const char* src); // ASCII to Shift-JIS
+void AsciiToShiftJIS(void*, unsigned short* dest, const char* src); // ASCII to Shift-JIS
 
 // The icon.sys file image (0x3C4 bytes).
 struct tUnknownIconSys {
@@ -373,7 +373,7 @@ void cPS2MemCard::SetState(int state)
         char* title = TitleString;
         MEM_fill(&D_005376F8, 0, 0x3C4);
         memcpy(&D_005376F8, "PS2D", 5);
-        func_002C2210(this, D_005376F8.Title, title);
+        AsciiToShiftJIS(this, D_005376F8.Title, title);
         if (Unknown0008 > 0) {
             D_005376F8.LineFeed = Unknown0008;
         } else {
@@ -923,8 +923,8 @@ INCLUDE_ASM("util/bxps2memcard", Update__11cPS2MemCard);
 #ifdef SKIP_ASM
 extern const int D_00487450[]; // the expected sizes of the save's three files, by state 12, 13 and 14
 extern short gMcIconTitle[];     // the title in the icon.sys just read (Shift-JIS)
-// Converts a Shift-JIS string to ASCII (in _Unknown/func_002C2268; the first argument is unused).
-void func_002C2268(void* self, char* dst, const short* src);
+// Converts a Shift-JIS string to ASCII (in _Unknown/ShiftJISToAscii; the first argument is unused).
+void ShiftJISToAscii(void* self, char* dst, const short* src);
 
 // Runs the card state machine once a frame. A finished sceMcGetInfo stores the card's type, free space, format and
 // result in its device record. A state that waits on a libmc call polls sceMcSync, then moves on (or to the error
@@ -1076,7 +1076,7 @@ void cPS2MemCard::Update()
         SetState(10);
         return;
     case 10:
-        func_002C2268(this, Files[Unknown0028].Title, gMcIconTitle);
+        ShiftJISToAscii(this, Files[Unknown0028].Title, gMcIconTitle);
         SetState(9);
         return;
     case 9:

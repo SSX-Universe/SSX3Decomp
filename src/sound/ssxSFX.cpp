@@ -97,10 +97,10 @@ void cSSXAudio::SetCurTrickPower(cRider* rider, float power)
 }
 #endif
 
-INCLUDE_ASM("sound/ssxSFX", func_00290FD0__9cSSXAudioiPiT2);
+INCLUDE_ASM("sound/ssxSFX", GetCrowdTrickLevel__9cSSXAudioiPiT2);
 #ifdef SKIP_ASM
 // 3 normally; in the air with at most 3 seconds left, 0 to 2 by how much trick power the view's rider has.
-int cSSXAudio::func_00290FD0(int view, int*, int*)
+int cSSXAudio::GetCrowdTrickLevel(int view, int*, int*)
 {
     int result = 3;
     cRider* rider = GetFocusRider(view);
@@ -924,7 +924,7 @@ void cSSXAudio::LiftWithAirTime(cRider* rider)
     int view = -1;
     SetNeedLift(rider->getAIIndex(), false);
     float airTime = rider->getAirPredictor()->TotalAirTime;
-    func_0029FCC8(rider);
+    BigAirSpeech(rider);
     if (ReplayMode()) {
         view = 0;
     } else if (rider->isLocalHuman()) {
@@ -1334,7 +1334,7 @@ void cSSXAudio::Wipeout(cRider* rider, float boost)
         } else {
             reinterpret_cast<cCrowdSys*>(this)->CROWD_PlayFall(2, view);
         }
-        func_0028F108(rider);
+        ResetMusicLevel(rider);
     }
 }
 #endif
@@ -1922,11 +1922,11 @@ void cSSXAudio::MaxPowerEvent(cRider* rider)
     GetStreamSys()->MONITOR_Create(400, D_004A3678[0], GetCurrAppliedVolumePtr(keVolumeControl_ArcadeSFX, 0), 0,
                                   0x6B, 0x7F, 0);
     if (rider->UberState == 10) {
-        func_002A3C00(rider, 16);
+        PlayFinishSpeech(rider, 16);
     } else if (rider->UberState >= 5) {
-        func_002A3C00(rider, 8);
+        PlayFinishSpeech(rider, 8);
     } else {
-        func_002A3C00(rider, 4);
+        PlayFinishSpeech(rider, 4);
     }
     GetStreamSys()->MONITOR_DestroyAll(
         reinterpret_cast<int (cController::*)(cController&, cMonitorInstance*)>(&cSSXAudio::TurboUseCheck));
@@ -1991,7 +1991,7 @@ void cSSXAudio::ChangePosition(cRider* rider1, cRider* rider2, cRider* rider3, i
 {
     cBE::getBE()->getInterface(kInt_Newrace);
     if (cBENewRaceInterface::newRace.cGameMode != 0) {
-        if (!func_002A4290()) {
+        if (!IsRivalTimeEvent()) {
             return;
         }
     }
@@ -2017,11 +2017,11 @@ void cSSXAudio::ChangePosition(cRider* rider1, cRider* rider2, cRider* rider3, i
     }
     if (unknown2 < unknown1) {
         if (rider2) {
-            func_002A0560(rider1, rider2);
+            PositionChangeSpeech(rider1, rider2);
         }
     } else {
         if (rider3) {
-            func_002A0560(rider3, rider1);
+            PositionChangeSpeech(rider3, rider1);
         }
     }
 }
@@ -2046,7 +2046,7 @@ void cSSXAudio::PlayerResetEvent(cRider* rider)
         TurboOff(rider);
     }
     if (rider == GetFocusRider(-1)) {
-        func_0028F108(rider);
+        ResetMusicLevel(rider);
     }
 }
 #endif
@@ -2203,7 +2203,7 @@ void cSSXAudio::LandedUberTrick(cRider* rider, int numUbers, int totalUbers)
         int total = totalUbers + numUbers;
         if (totalUbers < 4 && total >= 4) {
             if (total < 9) {
-                func_002A3DE0(rider, 1);
+                ArcadeUberSpeech(rider, 1);
             }
         }
     }
@@ -2223,7 +2223,7 @@ void cSSXAudio::UpdateLandedUber()
     if (rider->ViewIndex == mLastUberView) {
         if (rider->UberState == eUS_SuperUberMax && mLastUberState != eUS_SuperUberMax
             && cAudioInterface::getGame()->getCurrentState() == kGFSM_Riding) {
-            func_002A3DE0(rider, 2);
+            ArcadeUberSpeech(rider, 2);
         }
     } else {
         mLastUberView = rider->ViewIndex;
@@ -2234,16 +2234,16 @@ void cSSXAudio::UpdateLandedUber()
 
 INCLUDE_ASM("sound/ssxSFX", LandedMonsterCombo__9cSSXAudioP6cRider);
 #ifdef SKIP_ASM
-// Passes a local human rider on to func_002A3DE0 with 8.
+// Passes a local human rider on to ArcadeUberSpeech with 8.
 void cSSXAudio::LandedMonsterCombo(cRider* rider)
 {
     if (rider->isLocalHuman()) {
-        func_002A3DE0(rider, 8);
+        ArcadeUberSpeech(rider, 8);
     }
 }
 #endif
 
-INCLUDE_ASM("sound/ssxSFX", func_0029B818__9cSSXAudioPcRi);
+INCLUDE_ASM("sound/ssxSFX", LoadTriggerBank__9cSSXAudioPcRi);
 #ifdef SKIP_ASM
 extern const char D_004A36C8[]; // ".bnk"
 extern const char D_004A3590[]; // "data/"
@@ -2252,7 +2252,7 @@ extern const char D_00482DC8[]; // "%s%s%s%s"
 
 // 93.22%: same code; the sprintf arguments are set up in a different order (docs/problematic_functions.md).
 // Loads the named bank from the world bank folder into bank 3; returns 1 once it is loaded, else -1.
-int cSSXAudio::func_0029B818(char* name, int& bank)
+int cSSXAudio::LoadTriggerBank(char* name, int& bank)
 {
     bank = 3;
     if (strcmp(name, Unknown5838)) {
@@ -2354,7 +2354,7 @@ void cSSXAudio::CountdownBeep(int count)
     GetStreamSys()->OPTS_VolControl(GetCurrAppliedVolumePtr(keVolumeControl_SFX, 0));
     SFX_End();
     if (count == 3) {
-        int state = GetMusicSys()->func_002B49E0();
+        int state = GetMusicSys()->MUSIC_GetState();
         if (state == 0xC9 || state == 1 || state == 2 || state == 3) {
             if (Unknown627C) {
                 GetMusicSys()->MUSIC_FadeOut(2.0f);
@@ -2362,11 +2362,11 @@ void cSSXAudio::CountdownBeep(int count)
         }
     }
     if (count == 1) {
-        int state = GetMusicSys()->func_002B49E0();
+        int state = GetMusicSys()->MUSIC_GetState();
         if (!GetMusicSys()->Unknown418 || state == 0xC9 || state == 1 || state == 2 || state == 3) {
             if (Unknown627C) {
-                func_0028D488();
-                func_0028CF98(0, 0, -1, 0);
+                PickRandomSong();
+                StartEventMusic(0, 0, -1, 0);
                 GetMusicSys()->MUSIC_Pause();
             }
         }
@@ -2380,7 +2380,7 @@ INCLUDE_ASM("sound/ssxSFX", CountdownGateDrop__9cSSXAudio);
 void cSSXAudio::CountdownGateDrop()
 {
     MUSIC_Resume(GetMusicSys());
-    func_0028DF08();
+    ResetMusicState();
     Unknown582C = cAudioInterface::getGame()->getAI()->getAITick();
     SFX_Play2D(0, 98);
     if (!ReplayMode()) {
@@ -2395,11 +2395,11 @@ void cSSXAudio::CountdownGateDrop()
     cBENewRaceInterface* race = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
     if (!PlayHistoryExists(0, 0)) {
         if (race->getGamePath() == 1 || race->getGamePath() == 2) {
-            func_002A3170();
+            StartGateDropSpeech();
         } else if (SSXApp->GameModeMan->bIsLastHeat) {
             func_002A3400();
             GetSpeechSys()->SPEECH_Choose(0);
-            if (func_002A4078() || func_002A40E8()) {
+            if (IsRaceEvent() || IsSlopestyleEvent()) {
                 Unknown5774 = 1;
                 Unknown5778 = GetMusicSys()->MUSIC_GetSongSEDValue();
             }
@@ -2407,7 +2407,7 @@ void cSSXAudio::CountdownGateDrop()
             Unknown5774 = 1;
             Unknown5778 = GetMusicSys()->MUSIC_GetSongSEDValue();
         } else if (SSXApp->GameModeMan->iHeatNum == 2) {
-            if (func_002A4078() || func_002A40E8()) {
+            if (IsRaceEvent() || IsSlopestyleEvent()) {
                 Unknown5774 = 1;
                 Unknown5778 = GetMusicSys()->MUSIC_GetSongSEDValue();
             }
@@ -2509,13 +2509,13 @@ void cSSXAudio::PlayIconSound(eIconType type, cRider* rider, float multiplier)
     SFX_End();
     if (type == keIcon_TrickMultiplier) {
         if (multiplier == 2.0f) {
-            func_002A3EB8(rider, 1);
+            ArcadeIconSpeech(rider, 1);
         } else if (multiplier == 3.0f) {
-            func_002A3EB8(rider, 2);
+            ArcadeIconSpeech(rider, 2);
         } else if (multiplier == 5.0f) {
-            func_002A3EB8(rider, 4);
+            ArcadeIconSpeech(rider, 4);
         } else if (multiplier == 10.0f) {
-            func_002A3EB8(rider, 8);
+            ArcadeIconSpeech(rider, 8);
         }
     }
 }
@@ -2621,25 +2621,25 @@ void cSSXAudio::BigChallengeBegin(unsigned int missionId)
     WipeoutTumbleEnd(cAudioInterface::getAI()->getRider(0));
     EndUberSpin(0);
     if (GetMusicSys()->MUSIC_IsTransitioning()) {
-        if (func_0028D960()) {
+        if (IsMusicModeOn()) {
             GetMusicSys()->unknownSlot3(8);
         }
-        GetMusicSys()->func_002B4708();
+        GetMusicSys()->MUSIC_ClearBeatMonitor();
     }
     if (Unknown608C == 2) {
         return;
     }
-    int state = GetMusicSys()->func_002B49E0();
+    int state = GetMusicSys()->MUSIC_GetState();
     if (state >= 1 && state <= 3) {
         GetStreamSys()->MONITOR_DestroyAll(
-            reinterpret_cast<int (cController::*)(cController&, cMonitorInstance*)>(&cSSXAudio::func_0028E088));
+            reinterpret_cast<int (cController::*)(cController&, cMonitorInstance*)>(&cSSXAudio::MusicRequestCallback));
         GetStreamSys()->MONITOR_DestroyAll(
-            reinterpret_cast<int (cController::*)(cController&, cMonitorInstance*)>(&cSSXAudio::func_0028E548));
+            reinterpret_cast<int (cController::*)(cController&, cMonitorInstance*)>(&cSSXAudio::DJIntroCallback));
         GetStreamSys()->MONITOR_DestroyAll(
-            reinterpret_cast<int (cController::*)(cController&, cMonitorInstance*)>(&cSSXAudio::func_0028E068));
-        func_0028DEF0(0x12);
-        func_0028D488();
-        func_0028CF98(0, 0, -1, 0);
+            reinterpret_cast<int (cController::*)(cController&, cMonitorInstance*)>(&cSSXAudio::TryStartRandomSong));
+        SetMusicState(0x12);
+        PickRandomSong();
+        StartEventMusic(0, 0, -1, 0);
         return;
     }
     int event = -1;
@@ -2660,11 +2660,11 @@ void cSSXAudio::BigChallengeBegin(unsigned int missionId)
         event = -1;
         break;
     }
-    if (GetMusicSys()->func_002B4620()) {
+    if (GetMusicSys()->MUSIC_StartLoopBank()) {
         GetMusicSys()->unknownSlot4(event);
         mInBigChallenge = 1;
     }
-    GetMusicSys()->func_002B4708();
+    GetMusicSys()->MUSIC_ClearBeatMonitor();
 }
 #endif
 
@@ -2681,7 +2681,7 @@ void cSSXAudio::BigChallengeComplete()
     static_cast<cBankSys*>(this)->SFX_Begin(0, 109);
     GetStreamSys()->OPTS_VolControl(GetCurrAppliedVolumePtr(keVolumeControl_ArcadeSFX, 0));
     SFX_End();
-    func_002A3C00(cAudioInterface::getAI()->getRider(0), 1);
+    PlayFinishSpeech(cAudioInterface::getAI()->getRider(0), 1);
 }
 #endif
 

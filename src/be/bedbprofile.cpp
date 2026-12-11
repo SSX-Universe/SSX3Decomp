@@ -24,8 +24,8 @@ extern const char D_0045A7A8[];
 void cBEProfileLib::equipDefaultBolts()
 {
     cUnknownBoltDB* db = &gBoltDB;
-    int numDefaults = db->func_0014DC40(UnknownBC0);
-    tUnknownBoltRecord0C* defaults = db->func_0014DC50(UnknownBC0);
+    int numDefaults = db->getNumTableDRecords(UnknownBC0);
+    tUnknownBoltRecord0C* defaults = db->getTableDRecords(UnknownBC0);
     for (int i = 0; i < numDefaults; i++, defaults++) {
         setBoltEquipped(defaults->Unknown06, 1);
     }
@@ -140,7 +140,7 @@ void cBEProfileLib::init(int character, int resetSlots)
     mMoney = 0;
     mTotalMoneyEarned = 0;
     initAggression(UnknownBC0);
-    func_00150558(UnknownBC0, &UnknownBE6);
+    initDefaultUberVariants(UnknownBC0, &UnknownBE6);
     memset(mCareerHighlights, 0, sizeof(mCareerHighlights));
     memset(&mCareerBests, 0, sizeof(mCareerBests));
     Messages.Count = 0;
@@ -206,9 +206,9 @@ void cBEProfileLib::initSlots(int character)
 }
 #endif
 
-INCLUDE_ASM("be/bedbprofile", func_00151BD0__13cBEProfileLib);
+INCLUDE_ASM("be/bedbprofile", resetSlotFlags__13cBEProfileLib);
 #ifdef SKIP_ASM
-void cBEProfileLib::func_00151BD0()
+void cBEProfileLib::resetSlotFlags()
 {
     for (int i = 0; i < Unknown28C; i++) {
         tBEProfileSlot* slot = &Unknown290[i];
@@ -311,7 +311,7 @@ int cBEProfileLib::checkBoltRules(int boltID, int equip)
 {
     cUnknownBoltDB* db = cBEBoltInterface::getBoltDB();
     int count = 0;
-    tUnknownBoltRecord08* rule = db->func_0014DB40(UnknownBC0, boltID, equip, &count);
+    tUnknownBoltRecord08* rule = db->findGroupRecords(UnknownBC0, boltID, equip, &count);
     tBEProfileSlot* slot = findSlot(boltID);
     for (int i = 0; i < count; i++, rule++) {
         if (rule->Unknown0A == -1) {
@@ -370,11 +370,11 @@ int cBEProfileLib::func_001521F0()
 {
     int result = 1;
     cUnknownBoltDB* db = cBEBoltInterface::getBoltDB();
-    tUnknownBoltRecord0C* defaults = db->func_0014DC50(UnknownBC0);
-    int numDefaults = db->func_0014DC40(UnknownBC0);
+    tUnknownBoltRecord0C* defaults = db->getTableDRecords(UnknownBC0);
+    int numDefaults = db->getNumTableDRecords(UnknownBC0);
     for (int i = 0; i < numDefaults; i++, defaults++) {
         tUnknownCharBolt* list[525];
-        int count = db->func_0014D608(UnknownBC0, defaults->Unknown04, list, -1, 1);
+        int count = db->listChildBolts(UnknownBC0, defaults->Unknown04, list, -1, 1);
         int j;
         for (j = 0; j < count; j++) {
             if ((findSlot(list[j]->BoltID)->Unknown2 & 0x10) && (list[j]->Unknown34 & 0x10)) {

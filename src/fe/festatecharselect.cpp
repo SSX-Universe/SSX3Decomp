@@ -49,7 +49,7 @@ void cFEStateCharSelect::onCreateScreen()
     cRealFE* apt = SSXApp->m_pAptFE;
     t4Vector eye(0.0f, 200.0f, 0.0f, 1.0f);
     t4Vector target(0.0f, 0.0f, 0.0f, 1.0f);
-    apt->mCamera.func_0015E050(eye, target);
+    apt->mCamera.lookAt(eye, target);
     apt->mCamera.View = deg2rad(25.0f);
     SSXApp->m_pAptFE->mRiders.getHuman(mUserNum)->setVisible(false);
     mbDraw3D = true;

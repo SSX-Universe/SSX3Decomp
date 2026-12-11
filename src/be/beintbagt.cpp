@@ -56,9 +56,9 @@ void restoreBAGTChoices(int profile)
 }
 #endif
 
-INCLUDE_ASM("be/beintbagt", func_0014FD80__16cBEBAGTInterfaceiii);
+INCLUDE_ASM("be/beintbagt", setSecondUber__16cBEBAGTInterfaceiii);
 #ifdef SKIP_ASM
-int cBEBAGTInterface::func_0014FD80(int rider, int grab, int variant)
+int cBEBAGTInterface::setSecondUber(int rider, int grab, int variant)
 {
     int profile = cBELibrary::getProfileIndex(rider);
     int character = cBELibrary::getCharacterID(rider);
@@ -67,9 +67,9 @@ int cBEBAGTInterface::func_0014FD80(int rider, int grab, int variant)
 }
 #endif
 
-INCLUDE_ASM("be/beintbagt", func_0014FE08__16cBEBAGTInterfaceiii);
+INCLUDE_ASM("be/beintbagt", clearUberVariantNew__16cBEBAGTInterfaceiii);
 #ifdef SKIP_ASM
-int cBEBAGTInterface::func_0014FE08(int rider, int grab, int variant)
+int cBEBAGTInterface::clearUberVariantNew(int rider, int grab, int variant)
 {
     int profile = cBELibrary::getProfileIndex(rider);
     int character = cBELibrary::getCharacterID(rider);
@@ -95,9 +95,9 @@ int cBEBAGTInterface::chooseUberVar(int rider, int grab, bool secondUber) const
 }
 #endif
 
-INCLUDE_ASM("be/beintbagt", func_0014FF90__C16cBEBAGTInterfaceiiPi);
+INCLUDE_ASM("be/beintbagt", getUberVariants__C16cBEBAGTInterfaceiiPi);
 #ifdef SKIP_ASM
-tUnknownUberVar* cBEBAGTInterface::func_0014FF90(int rider, int grab, int* count) const
+tUnknownUberVar* cBEBAGTInterface::getUberVariants(int rider, int grab, int* count) const
 {
     tUnknownUberVar* vars = kGrabDB[grab].UberVars;
     unsigned short num;
@@ -110,9 +110,9 @@ tUnknownUberVar* cBEBAGTInterface::func_0014FF90(int rider, int grab, int* count
 }
 #endif
 
-INCLUDE_ASM("be/beintbagt", func_0014FFB8__C16cBEBAGTInterfaceiii);
+INCLUDE_ASM("be/beintbagt", isUberVariantNew__C16cBEBAGTInterfaceiii);
 #ifdef SKIP_ASM
-int cBEBAGTInterface::func_0014FFB8(int rider, int grab, int variant) const
+int cBEBAGTInterface::isUberVariantNew(int rider, int grab, int variant) const
 {
     int profile = cBELibrary::getProfileIndex(rider);
     int character = cBELibrary::getCharacterID(rider);
@@ -120,9 +120,9 @@ int cBEBAGTInterface::func_0014FFB8(int rider, int grab, int variant) const
 }
 #endif
 
-INCLUDE_ASM("be/beintbagt", func_00150048__C16cBEBAGTInterfaceiii);
+INCLUDE_ASM("be/beintbagt", isUberVariantAvailable__C16cBEBAGTInterfaceiii);
 #ifdef SKIP_ASM
-int cBEBAGTInterface::func_00150048(int rider, int grab, int variant) const
+int cBEBAGTInterface::isUberVariantAvailable(int rider, int grab, int variant) const
 {
     int profile = cBELibrary::getProfileIndex(rider);
     int character = cBELibrary::getCharacterID(rider);
@@ -287,12 +287,12 @@ int cBEBAGTInterface::getGrabPointsPerSec(eTrickNameGrab grab) const
 }
 #endif
 
-INCLUDE_ASM("be/beintbagt", func_00150558__FiP16tUnknownBAGTData);
+INCLUDE_ASM("be/beintbagt", initDefaultUberVariants__FiP16tUnknownBAGTData);
 #ifdef SKIP_ASM
 // 89.93%: the switch matches; the slot loop differs (docs/problematic_functions.md).
 // Sets up a character's default uber variant choices for the first 15 grab slots, then marks every variant
 // of each slot available except the first two and the chosen second uber's.
-void func_00150558(int character, tUnknownBAGTData* data)
+void initDefaultUberVariants(int character, tUnknownBAGTData* data)
 {
     int i;
     MEM_fill(data, 0, sizeof(tUnknownBAGTData::tSlot) * 15);

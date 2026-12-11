@@ -14,10 +14,10 @@ void postRankMessage(int gameEvent, int location, int rank)
     }
     switch (gameEvent) {
     case 4:
-        func_001E2648(location, rank);
+        postRaceRankMessage(location, rank);
         break;
     case 5:
-        func_001E2828(location, rank);
+        postFreestyleRankMessage(location, rank);
         break;
     }
 }

@@ -1,7 +1,7 @@
 #include "common.h"
 #include "sound/crowdsys.h"
 
-INCLUDE_ASM("_Unknown/func_002A8B28", func_002A8B28__9cCrowdSysP19tUnknownEchoMonitor);
+INCLUDE_ASM("_Unknown/func_002A8B28", EchoCallback__9cCrowdSysP19tUnknownEchoMonitor);
 #ifdef SKIP_ASM
 // The monitor instance a crowd echo callback receives; only what this function uses is declared.
 struct tUnknownEchoMonitor {
@@ -14,7 +14,7 @@ struct tUnknownEchoMonitor {
 
 // Monitor callback for a MIDI echo (cMidiSys_EchoCallback in the DevvyDont decomp; name kept func_): plays the
 // monitor sequence again at its volume through the crowd system.
-int cCrowdSys::func_002A8B28(tUnknownEchoMonitor* obj)
+int cCrowdSys::EchoCallback(tUnknownEchoMonitor* obj)
 {
     gpCrowdSys->MIDI_Open(obj->Unknown1C, obj->Unknown20);
     gpCrowdSys->OPTS_VolControl(obj->Unknown18);

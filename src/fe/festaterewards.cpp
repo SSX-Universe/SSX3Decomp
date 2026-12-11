@@ -220,7 +220,7 @@ const char* kPeakRoomTrophyNames[4] = {D_004675E8, D_004675F8, D_00467608, D_004
 const char* kTrophyRoomTrophyNames[6] = {D_004A1FB8, D_004A1FC0, D_004A1FC8, D_004A1FD0, D_004A1FD8, D_004A1FE0};
 const char* kTrophyRoomTextBlockNames[6] = {D_004674F8, D_00467508, D_00467518, D_00467528, D_00467538, D_004676B8};
 
-INCLUDE_ASM("fe/festaterewards", func_001CE6F0__Fii);
+INCLUDE_ASM("fe/festaterewards", getNumMedals__Fii);
 #ifdef SKIP_ASM
 // The table's size and element meaning are unknown; only the sign of each pair's first byte is read here.
 struct tUnknownTrophyTrack {
@@ -235,7 +235,7 @@ extern tARGB gUnselectedColour;
 // A format string retail loads by absolute address (it is the single conversion for the dollar string).
 extern char D_004A1EE0[];
 
-int func_001CE6F0(int a, int b)
+int getNumMedals(int a, int b)
 {
     int count = 0;
     for (int i = 0; i < 5; i++) {
@@ -326,7 +326,7 @@ void setChallengeStats(cUIText* text, int userNum, int character, int peak, int 
         cBEMissionInterface* mission = static_cast<cBEMissionInterface*>(cBE::getBE()->getInterface(kInt_Mission));
         if (medal == 0) {
             int total = mission->getTotalCollectForPeak(static_cast<eBEPeakID>(peak));
-            int count = mission->func_00153688(userNum, static_cast<eBECharacters>(character),
+            int count = mission->getCollectiblesForPeak(userNum, static_cast<eBECharacters>(character),
                                                static_cast<eBEPeakID>(peak));
             unsigned short* format = SSXApp->FELocale->getStringByHash(GetHashValue32("kT_CMNColllectNum"));
             if (format) {
@@ -2714,7 +2714,7 @@ INCLUDE_ASM("fe/festaterewards", updateMedalsList__16cFEStatePeakRoomi);
 // Shows one row for each of the trophy event's medals: a cross, or the medal won and a check mark.
 void cFEStatePeakRoom::updateMedalsList(int trophy)
 {
-    int numMedals = func_001CE6F0(mPeakNum, trophy);
+    int numMedals = getNumMedals(mPeakNum, trophy);
     for (int i = 0; i < 5; i++) {
         mpMedals[i]->setVisible(false);
         mpMedalsBackground[i]->setVisible(false);
@@ -2821,7 +2821,7 @@ void cFEStateTrophyRoom::onWidgetCreate(cUIThing* widget)
     } else {
         for (int i = 0; i < 6; i++) {
             if (name == GetHashValue32(kTrophyRoomTrophyNames[i])) {
-                int count = func_001CE6F0(mPeakNum, mTrophyType);
+                int count = getNumMedals(mPeakNum, mTrophyType);
                 widget->setMiscData(i);
                 if (count < i) {
                     widget->setVisible(false);
@@ -2835,7 +2835,7 @@ void cFEStateTrophyRoom::onWidgetCreate(cUIThing* widget)
                     setChallengeName(static_cast<cUIText*>(widget), mPeakNum, mTrophyType, i - 1);
                 }
             } else if (name == GetHashValue32(kTrophyRoomTextBlockNames[i])) {
-                if (func_001CE6F0(mPeakNum, mTrophyType) < i) {
+                if (getNumMedals(mPeakNum, mTrophyType) < i) {
                     widget->setVisible(false);
                     widget->setStatic(true);
                 }

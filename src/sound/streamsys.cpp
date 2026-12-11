@@ -118,7 +118,7 @@ INCLUDE_ASM("sound/streamsys", Update__15cStreamInstance);
 #ifdef SKIP_ASM
 void cStreamInstance::Update()
 {
-    if (func_0028B240() * 2 < mQueuedTimeout) {
+    if (getStreamUpdateRate() * 2 < mQueuedTimeout) {
         Purge();
         mQueuedTimeout = 0;
     } else if (mVolumeScale) {

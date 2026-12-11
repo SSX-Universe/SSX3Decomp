@@ -1273,7 +1273,7 @@ void cFEStateBraggingRights::onPopupEvent(cUIState* state, unsigned int event)
     bool online = gFEPath == 1;
     if (online) {
         if (state->miMiscData == 0x838) {
-            func_00194440(state, event);
+            onOnlineAbortPopupEvent(state, event);
         } else {
             cFEStateNet::onPopupEvent(state, event);
         }
@@ -1318,7 +1318,7 @@ int cFEStateBraggingRights::onNetEvent(int event, void* data)
     case 0xFA:
     case 0x112:
     case 0x113:
-        func_001AB288(event);
+        showChallengeEndedPopup(event);
         break;
     case 0x10C:
         if (LobbyMan::mLobbyMan->func_0025DA90()) {
@@ -1350,9 +1350,9 @@ int cFEStateBraggingRights::onNetEvent(int event, void* data)
 }
 #endif
 
-INCLUDE_ASM("fe/festateruleselect", func_00194440__22cFEStateBraggingRightsP8cUIStateUi);
+INCLUDE_ASM("fe/festateruleselect", onOnlineAbortPopupEvent__22cFEStateBraggingRightsP8cUIStateUi);
 #ifdef SKIP_ASM
-void cFEStateBraggingRights::func_00194440(cUIState* state, unsigned int event)
+void cFEStateBraggingRights::onOnlineAbortPopupEvent(cUIState* state, unsigned int event)
 {
     if (event == 0xF) {
         if (cSetupMan::mSetupMan != 0) {

@@ -58,19 +58,19 @@ public:
     ~tUnknownBoltFileManager();
     void init(); // empties the slots and the index
     void purge(); // descriptive name
-    void func_0019D000(int group, tUnknownBoltFileSlot* slot);
-    void func_0019D140(int group);
+    void unpackSlot(int group, tUnknownBoltFileSlot* slot);
+    void loadNextSlot(int group);
     void update(); // descriptive name
     int findSlot(int group, const char* fileName); // descriptive name
     void freeSlot(int group, int slot); // descriptive name
-    void func_0019D578(int group, int size);
-    void func_0019D738(int group, int size);
+    void makeRoom(int group, int size);
+    void freeBytes(int group, int size);
     void loadSlot(int group, int slot); // descriptive name
     // Requests a file; returns its slot index.
     int requestFile(int group, const char* fileName, int arg3, int arg4, int arg5); // descriptive name
     void releaseFile(int group, int slot); // descriptive name
-    void func_0019DF20(int group);
-    void func_0019E070(int group);
+    void queueModelFiles(int group);
+    void queueTextureFiles(int group);
     int findFreeSlot(int group); // a free slot, else the least recently used idle one, else -1
     bool isGroupIdle(int group); // no slot of the group is in state 2 or -1
     int func_0019E380(int group, int slot); // the slot's Unknown110
@@ -79,7 +79,7 @@ public:
     bool isLoaded(int group, int slot); // descriptive name
     char* getFileName(int group, int slot); // the slot's name
     void* getData(int group, int slot); // the slot's data while in state 1
-    void* func_0019E2F0(int group, int slot);
+    void* getSlotData(int group, int slot);
     void* takeData(int group, int slot); // takes the slot's data
 
     /* 0x00000 */ tUnknownBoltFileSlot mSlots[10][256];
@@ -88,9 +88,9 @@ public:
     /* 0xB4008 */ int UnknownB4008[10];
 };
 
-// qsort comparators for func_0019DF20 and func_0019E070.
-int func_0019DD10(const void* a, const void* b);
-int func_0019DE18(const void* a, const void* b);
+// qsort comparators for queueModelFiles and queueTextureFiles.
+int compareModelFiles(const void* a, const void* b);
+int compareTextureFiles(const void* a, const void* b);
 
 // The index (small data), and the manager (set while it exists).
 extern cBoltFileIndexManager* gpBoltFileIndexManager;

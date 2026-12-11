@@ -75,7 +75,7 @@ struct tGameCmdPacket {
 };
 
 // Unnamed (see docs/unnamed_symbols.md).
-void func_0031AD18();
+void clearDiscTrayOpened();
 extern int gDiscTrayOpened;
 void voipStop(void* object);
 extern class cVoipMan* VoipMan;
@@ -121,7 +121,7 @@ public:
     bool writePacket(int type, const void* pData, int size);
     void calcLatency();
     void setState(tGameComm state);
-    void func_00258870(int ticks, int flags); // see docs/unnamed_symbols.md
+    void setCountdown(int ticks, int flags); // see docs/unnamed_symbols.md
     // Pauses the race or starts the unpause, and tells the other machine.
     void sendPauseCmd(bool pause);
     void update();

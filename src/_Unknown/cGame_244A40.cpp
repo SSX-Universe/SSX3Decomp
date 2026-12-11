@@ -164,7 +164,7 @@ bool cGame::updateUI()
         cOVStateManager::triggerOverlay(kOVSTATE_MESSAGECENTER);
         cPauseState::push(kPauseState_NetworkError);
         gNetworkErrorMessage = 0xFFFFFFFF;
-        cAudioInterface::bxAudio()->func_0029ED18();
+        cAudioInterface::bxAudio()->StopRiderSounds();
         return false;
     }
     if (MenuSys->isActive()) {
@@ -175,7 +175,7 @@ bool cGame::updateUI()
     if (activatePauseMenu(false) && !Replay->isPlayback() && !PlaybackMan->isPreview()
         && cOVStateManager::allowPauseMenu()) {
         PadCache->clearAllVibrations();
-        cOVStateManager::func_0020CA10();
+        cOVStateManager::openPauseMenu();
         cPauseState::push(kPauseState_Menu);
         UI->mpInput->setPadNum(PauseOwner);
         cAudioInterface::bxAudio()->PauseAudio();

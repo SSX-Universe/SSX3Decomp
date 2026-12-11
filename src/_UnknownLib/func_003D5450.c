@@ -1,8 +1,8 @@
 #include "common.h"
 
-INCLUDE_ASM("_UnknownLib/func_003D5450", func_003D5450);
+INCLUDE_ASM("_UnknownLib/func_003D5450", PATHI_switchproject);
 #ifdef SKIP_ASM
-// Only what this function uses is declared (no source names); see func_003D21C0 for the table D_0044F420.
+// Only what this function uses is declared (no source names); see PATHI_seteventfilter for the table D_0044F420.
 typedef struct {
     char Unknown00[0x30];
     int Unknown30; // the id
@@ -16,7 +16,7 @@ extern unsigned int D_0044F430;           // its id, or -1
 
 // Makes bank `index` the current one when it is loaded, otherwise clears the id unless -1 was asked for; returns the
 // id (name unknown).
-unsigned int func_003D5450(int index)
+unsigned int PATHI_switchproject(int index)
 {
     if (D_0044F430 == 0) {
         D_0044F430 = 0xFFFFFFFF;

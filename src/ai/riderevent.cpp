@@ -94,7 +94,7 @@ INCLUDE_ASM("ai/riderevent", flagEventBump__6cRiderP6cRider);
 void cRider::flagEventBump(cRider* other)
 {
     cAudioInterface::bxAudio()->RiderCollision(this, other);
-    cAudioInterface::bxAudio()->func_002A0A30(other, this, 1, 0);
+    cAudioInterface::bxAudio()->PlayBumpSpeech(other, this, 1, 0);
     cBEAggressionInterface::getThis()->applyAggression(other->getAIIndex(), getAIIndex(), kAGG_MILDCONTACT);
 }
 #endif
@@ -104,7 +104,7 @@ INCLUDE_ASM("ai/riderevent", flagEventBumpKnockdown__6cRiderP6cRider);
 void cRider::flagEventBumpKnockdown(cRider* other)
 {
     cAudioInterface::bxAudio()->RiderCollision(this, other);
-    cAudioInterface::bxAudio()->func_002A0A30(other, this, 1, 1);
+    cAudioInterface::bxAudio()->PlayBumpSpeech(other, this, 1, 1);
     cBEAggressionInterface::getThis()->applyAggression(other->getAIIndex(), getAIIndex(), kAGG_MODCONTACT);
 }
 #endif
@@ -115,7 +115,7 @@ INCLUDE_ASM("ai/riderevent", flagEventPunch__6cRiderP6cRider);
 void cRider::flagEventPunch(cRider* puncher)
 {
     cAudioInterface::bxAudio()->Punch(puncher, this);
-    cAudioInterface::bxAudio()->func_002A0A30(puncher, this, 0, 0);
+    cAudioInterface::bxAudio()->PlayBumpSpeech(puncher, this, 0, 0);
     cBEAggressionInterface::getThis()->applyAggression(puncher->getAIIndex(), getAIIndex(), kAGG_HARDCONTACT);
 }
 #endif
@@ -126,7 +126,7 @@ INCLUDE_ASM("ai/riderevent", flagEventPunchKnockdown__6cRiderP6cRider);
 void cRider::flagEventPunchKnockdown(cRider* puncher)
 {
     cAudioInterface::bxAudio()->Punch(puncher, this);
-    cAudioInterface::bxAudio()->func_002A0A30(puncher, this, 0, 1);
+    cAudioInterface::bxAudio()->PlayBumpSpeech(puncher, this, 0, 1);
     cAudioInterface::bxAudio()->KnockdownSFX(puncher);
     cBEAggressionInterface::getThis()->applyAggression(puncher->getAIIndex(), getAIIndex(), kAGG_BERTUZZI);
     puncher->flagEventBoostPowerUp(puncher->RiderMetrix->evFrag(), 2);
@@ -183,7 +183,7 @@ void cRider::flagEventSpeedBoost(float seconds)
 {
     SpeedBoostSec += seconds;
     cAudioInterface::bxAudio()->PlayIconSound(keIcon_SpeedBoost, this, 1.0f);
-    cAudioInterface::bxAudio()->func_002A3B18(this, 1);
+    cAudioInterface::bxAudio()->PlayBoostSpeech(this, 1);
 }
 #endif
 
@@ -193,7 +193,7 @@ void cRider::flagEventTrickBoost(float seconds)
 {
     TrickBoostSec += seconds;
     cAudioInterface::bxAudio()->PlayIconSound(keIcon_TrickBoost, this, 1.0f);
-    cAudioInterface::bxAudio()->func_002A3B18(this, 2);
+    cAudioInterface::bxAudio()->PlayBoostSpeech(this, 2);
 }
 #endif
 
@@ -240,7 +240,7 @@ void cRider::flagEventLand(bool isPipe, eRailslideMode railMode, ePressMode pres
             UberStateSec = 60.0f;
         }
     }
-    RiderHandler->func_00111AA0(info.Ipos, info.Inorm, info.Stype, speed);
+    RiderHandler->addLandingSpray(info.Ipos, info.Inorm, info.Stype, speed);
     if (isHuman()) {
         if (prevComboLinks < comboLinks) {
             flagEventReaction(kREACT_EarnComboPos, 0.0f);
@@ -275,7 +275,7 @@ void cRider::flagEventWipeout(tAIAnimID anim, bool death, eSurfaceType surface, 
     cAudioInterface::bxAudio()->WipeoutHit(this);
     cAudioInterface::bxAudio()->PlayGrunt(this, 0, 0);
     cAudioInterface::bxAudio()->Wipeout(this, boost);
-    RiderHandler->func_00111AA0(collide.Pos, collide.Reflect, surface, collide.Vel);
+    RiderHandler->addLandingSpray(collide.Pos, collide.Reflect, surface, collide.Vel);
     setControlState(CS_Void);
     if (RailslideMode == kRSM_FS) {
         float turn = EA::Math::kPi * 0.5f;

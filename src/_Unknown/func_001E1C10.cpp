@@ -9,11 +9,11 @@
 #include "main/game.h"
 #include "replay/replay.h"
 
-INCLUDE_ASM("_Unknown/func_001E1C10", func_001E1C10__Fi);
+INCLUDE_ASM("_Unknown/func_001E1C10", postPeakForeshadowMessage__Fi);
 #ifdef SKIP_ASM
 // Posts a random message of a peak's category once neither of its two flags is set; on each peak one character
 // (3, 7 and 8) gets the other category.
-void func_001E1C10(int peak)
+void postPeakForeshadowMessage(int peak)
 {
     if (SSXApp->getGame()->getReplay()->isPlayback()) {
         return;

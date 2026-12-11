@@ -240,26 +240,26 @@ void cIrradiance::Rotate(const t3Matrix& rotation, int first, int last)
 }
 #endif
 
-INCLUDE_ASM("render/irradiance", func_00389C38__11cIrradiancePC8t4Vector);
+INCLUDE_ASM("render/irradiance", SetDefaultLights__11cIrradiancePC8t4Vector);
 #ifdef SKIP_ASM
 // The default lighting set, plus the light at pos if there is one.
-void cIrradiance::func_00389C38(const t4Vector* pos)
+void cIrradiance::SetDefaultLights(const t4Vector* pos)
 {
     Clear();
     if (cIrradianceDataBase::TheDataBase.mNumItem > 0) {
         AddScaled(cIrradianceDataBase::TheDataBase.Get(cIrradianceDataBase::mDefaultId), kv4White, 1.0f);
     }
     if (pos) {
-        func_00389CB8(pos, 1.0f);
+        AddSunTerm(pos, 1.0f);
     }
 }
 #endif
 
-INCLUDE_ASM("render/irradiance", func_00389CB8__11cIrradiancePC8t4Vectorf);
+INCLUDE_ASM("render/irradiance", AddSunTerm__11cIrradiancePC8t4Vectorf);
 #ifdef SKIP_ASM
 // Adds a sun term to the fourth components: a fixed lobe turned towards pos as seen from the camera, scaled by
 // scale (DevvyDont: addSunTerm).
-void cIrradiance::func_00389CB8(const t4Vector* pos, float scale)
+void cIrradiance::AddSunTerm(const t4Vector* pos, float scale)
 {
     cIrradiance lobe;
     lobe.Data[0][3] = 0.495416f;

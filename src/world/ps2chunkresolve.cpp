@@ -17,50 +17,50 @@ bool cPS2ChunkResolve::resolveModel(tModelRecord* model)
         material->m_pMaterial = mp_World->getMaterialResource(id);
     }
     resolveModelHeirarchy(model);
-    func_003ABF20(model);
+    relocateModel(model);
     return true;
 }
 #endif
 
-INCLUDE_ASM("world/ps2chunkresolve", func_003ABF20__16cPS2ChunkResolveP12tModelRecord);
+INCLUDE_ASM("world/ps2chunkresolve", relocateModel__16cPS2ChunkResolveP12tModelRecord);
 #ifdef SKIP_ASM
-bool cPS2ChunkResolve::func_003ABF20(tModelRecord* model)
+bool cPS2ChunkResolve::relocateModel(tModelRecord* model)
 {
     model->m_iPacketData += reinterpret_cast<int>(model);
-    func_003ABF50(model);
+    resolveModelChains(model);
     return true;
 }
 #endif
 
-INCLUDE_ASM("world/ps2chunkresolve", func_003ABF50__16cPS2ChunkResolveP12tModelRecord);
+INCLUDE_ASM("world/ps2chunkresolve", resolveModelChains__16cPS2ChunkResolveP12tModelRecord);
 #ifdef SKIP_ASM
-bool cPS2ChunkResolve::func_003ABF50(tModelRecord* model)
+bool cPS2ChunkResolve::resolveModelChains(tModelRecord* model)
 {
     int numMeshes = model->m_iNumMeshes;
     tMeshHeirarchyRecord* node = reinterpret_cast<tMeshHeirarchyRecord*>(model->m_MeshHeirarchy);
     for (int i = 0; i < numMeshes; i++, node++) {
         if (node->m_Mesh.m_iMesh != 0) {
-            func_003ABFC0(node->m_Mesh.m_pMesh, model);
+            resolveMeshChains(node->m_Mesh.m_pMesh, model);
         }
     }
     return true;
 }
 #endif
 
-INCLUDE_ASM("world/ps2chunkresolve", func_003ABFC0__16cPS2ChunkResolveP11tMeshRecordP12tModelRecord);
+INCLUDE_ASM("world/ps2chunkresolve", resolveMeshChains__16cPS2ChunkResolveP11tMeshRecordP12tModelRecord);
 #ifdef SKIP_ASM
-bool cPS2ChunkResolve::func_003ABFC0(tMeshRecord* mesh, tModelRecord* model)
+bool cPS2ChunkResolve::resolveMeshChains(tMeshRecord* mesh, tModelRecord* model)
 {
     tMeshContextID* context = mesh->m_pContexts;
     for (int i = 0; i < mesh->m_iNumContexts; i++) {
-        func_003AC048(context->m_pContext, model, i);
+        resolveContextChain(context->m_pContext, model, i);
         context++;
     }
     return true;
 }
 #endif
 
-INCLUDE_ASM("world/ps2chunkresolve", func_003AC048__16cPS2ChunkResolveP18tMeshContextRecordP12tModelRecordi);
+INCLUDE_ASM("world/ps2chunkresolve", resolveContextChain__16cPS2ChunkResolveP18tMeshContextRecordP12tModelRecordi);
 #ifdef SKIP_ASM
 // VU1 microprogram entry points (VU memory addresses) and the shared packets func_003AD290 builds.
 extern char D_2270[];
@@ -72,9 +72,9 @@ extern char gChunkResolveTagC[];
 // A ref tag for one quadword of a shared packet.
 #define DMA_REF_PACKET(packet) ((static_cast<unsigned long>(reinterpret_cast<unsigned int>(packet)) << 32) | 0x30000001)
 
-// Resolves a mesh context's chain like func_003AC438. A context with the flags, or a tag with bit 31 set,
+// Resolves a mesh context's chain like resolveChain. A context with the flags, or a tag with bit 31 set,
 // also gets ref tags to the shared packets written in before the end of the chain.
-bool cPS2ChunkResolve::func_003AC048(tMeshContextRecord* context, tModelRecord* model, int index)
+bool cPS2ChunkResolve::resolveContextChain(tMeshContextRecord* context, tModelRecord* model, int index)
 {
     bool done = false;
     bool first = true;
@@ -173,15 +173,15 @@ bool cPS2ChunkResolve::resolveInstance(tInstanceRecord* instance)
     instance->m_iFlags &= 0xFFFF0000;
     instance->m_iFlags |= instance->m_iFlags >> 16;
     instance->m_iFlags |= 2;
-    func_003AC358(instance);
+    resolveInstanceChains(instance);
     return true;
 }
 #endif
 
-INCLUDE_ASM("world/ps2chunkresolve", func_003AC358__16cPS2ChunkResolveP15tInstanceRecord);
+INCLUDE_ASM("world/ps2chunkresolve", resolveInstanceChains__16cPS2ChunkResolveP15tInstanceRecord);
 #ifdef SKIP_ASM
 // Resolves the instance's own packet data, one chain for each mesh context of its model.
-bool cPS2ChunkResolve::func_003AC358(tInstanceRecord* instance)
+bool cPS2ChunkResolve::resolveInstanceChains(tInstanceRecord* instance)
 {
     instance->m_iPacketData += reinterpret_cast<int>(instance);
     tModelRecord* model = instance->m_pModel;
@@ -192,7 +192,7 @@ bool cPS2ChunkResolve::func_003AC358(tInstanceRecord* instance)
         tMeshRecord* mesh = node->m_Mesh.m_pMesh;
         if (mesh != 0) {
             for (int j = 0; j < mesh->m_iNumContexts; j++) {
-                chain = func_003AC508(instance, model, chain);
+                chain = resolveInstanceChain(instance, model, chain);
             }
         }
     }
@@ -200,7 +200,7 @@ bool cPS2ChunkResolve::func_003AC358(tInstanceRecord* instance)
 }
 #endif
 
-INCLUDE_ASM("world/ps2chunkresolve", func_003AC438__16cPS2ChunkResolveP15tInstanceRecordP12tModelRecordP14tUnknownDmaTag);
+INCLUDE_ASM("world/ps2chunkresolve", resolveChain__16cPS2ChunkResolveP15tInstanceRecordP12tModelRecordP14tUnknownDmaTag);
 #ifdef SKIP_ASM
 // VU1 microprogram entry points (VU memory addresses).
 extern char D_2320[];
@@ -208,7 +208,7 @@ extern char D_2358[];
 
 // Resolves one chain: each pair of ref tags gets real addresses, and the second block's last quadword gets
 // the MSCAL that starts its microprogram. Returns the end of the chain.
-tUnknownDmaTag* cPS2ChunkResolve::func_003AC438(tInstanceRecord* instance, tModelRecord* model,
+tUnknownDmaTag* cPS2ChunkResolve::resolveChain(tInstanceRecord* instance, tModelRecord* model,
                                                 tUnknownDmaTag* chain)
 {
     bool done = false;
@@ -246,10 +246,10 @@ tUnknownDmaTag* cPS2ChunkResolve::func_003AC438(tInstanceRecord* instance, tMode
 }
 #endif
 
-INCLUDE_ASM("world/ps2chunkresolve", func_003AC508__16cPS2ChunkResolveP15tInstanceRecordP12tModelRecordP14tUnknownDmaTag);
+INCLUDE_ASM("world/ps2chunkresolve", resolveInstanceChain__16cPS2ChunkResolveP15tInstanceRecordP12tModelRecordP14tUnknownDmaTag);
 #ifdef SKIP_ASM
 // The instance's version of the chain: the second block of each pair is in the packet data of the instance.
-tUnknownDmaTag* cPS2ChunkResolve::func_003AC508(tInstanceRecord* instance, tModelRecord* model,
+tUnknownDmaTag* cPS2ChunkResolve::resolveInstanceChain(tInstanceRecord* instance, tModelRecord* model,
                                                 tUnknownDmaTag* chain)
 {
     bool done = false;

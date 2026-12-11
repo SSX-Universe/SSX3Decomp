@@ -9,10 +9,10 @@
 #include "main/game.h"
 #include "replay/replay.h"
 
-INCLUDE_ASM("_Unknown/func_001E1548", func_001E1548__Fi);
+INCLUDE_ASM("_Unknown/func_001E1548", postCategoryMessage__Fi);
 #ifdef SKIP_ASM
-// Empty in retail; func_001E14C0 passes it a category.
-void func_001E1548(int category)
+// Empty in retail; postDueCategoryMessages passes it a category.
+void postCategoryMessage(int category)
 {
 }
 #endif

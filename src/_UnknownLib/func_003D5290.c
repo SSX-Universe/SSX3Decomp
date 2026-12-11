@@ -1,6 +1,6 @@
 #include "common.h"
 
-INCLUDE_ASM("_UnknownLib/func_003D5290", func_003D5290);
+INCLUDE_ASM("_UnknownLib/func_003D5290", PATHI_gettrackptr);
 #ifdef SKIP_ASM
 typedef struct {
     char Unknown00[0x30];
@@ -14,7 +14,7 @@ typedef struct {
 
 extern tUnknown00517610 D_00517610[];
 
-int func_003D5290(unsigned int handle)
+int PATHI_gettrackptr(unsigned int handle)
 {
     unsigned int type = handle & 0xF0000000;
     unsigned int group = handle & 0x0F000000;

@@ -34,8 +34,8 @@ extern tUnknownAttachedEmitterType* gpAttachedEmitterTypes;
 extern int gNumAttachedEmitters;
 
 // Load the emitter type data; each is defined in its own _Unknown unit.
-void func_002F83B0();
-void func_002F9838();
+void fillEmitterTypes0To9();
+void fillEmitterTypes10To19();
 // Empty on the PS2; each is defined in its own _Unknown unit.
 void func_002F8FF8();
 void func_002FA5F8();
@@ -47,8 +47,8 @@ public:
     virtual ~cAttachedDynamicEmitter();
 
     /* 0x200 */ int Unknown200; // set from the second argument of addEmitter
-    /* 0x204 */ int Unknown204; // 1 while func_002F2268 has set it
-    /* 0x208 */ float Unknown208; // the pulse phase (0 to 4), advanced by func_002F1A08
+    /* 0x204 */ int Unknown204; // 1 while stopEmitter has set it
+    /* 0x208 */ float Unknown208; // the pulse phase (0 to 4), advanced by updateAttachedEmitters
     /* 0x20C */ tUnknownAttachedEmitterType* mType;
 };
 
@@ -64,8 +64,8 @@ public:
     void render(); // renders the emitters
     int addEmitter(int type, int unknown); // starts an emitter of the type; returns its slot or -1
     void removeEmitter(int slot);             // deletes the emitter in the slot
-    void func_002F2268(int slot);
-    void func_002F2280(int slot);
+    void stopEmitter(int slot);
+    void startEmitter(int slot);
     void disableEmitter(int slot); // descriptive name
     void enableEmitter(int slot); // descriptive name
     void findBones(); // looks up the bone indices

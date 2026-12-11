@@ -101,7 +101,7 @@ void cController::Update(float elapsed)
     banks->ASYNCSYS_Update();
     cCrowdSys::CROWD_Update();
     cMusicSys::GetBankManager()->BANKMONITOR_Update(elapsed);
-    cMusicSys::func_002B4388();
+    cMusicSys::MUSIC_Update();
     cSpeechSys::SPEECH_Update();
     cMusicSys::STREAM_Update();
 }

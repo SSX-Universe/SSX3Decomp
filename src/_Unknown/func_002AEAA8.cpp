@@ -20,7 +20,7 @@ struct tUnknownStreamSlot {
     /* 0x6C */ tUnknownStreamSound* Sounds;
 };
 extern tUnknownStreamSlot* D_004D3E98[];
-void func_002AEFA8(int arg);
+void PATHI_serviceplayers(int arg);
 
 // The value of the music slot with the index (sound -1) or of one of its sounds (unnamed); -8 for a sound out of
 // range or not playing.
@@ -28,7 +28,7 @@ extern "C" int func_002AEAA8(int index, int sound)
 {
     tUnknownStreamSlot* slot = D_004D3E98[index];
     if (slot && slot->Stopped) {
-        func_002AEFA8(0);
+        PATHI_serviceplayers(0);
     }
     if (sound < 0) {
         return slot->Value;

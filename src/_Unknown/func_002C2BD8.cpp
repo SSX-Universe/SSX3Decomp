@@ -4,17 +4,17 @@
 #include "mutex.h"
 #include "util/gamelinkalloc.h"
 
-INCLUDE_ASM("_Unknown/func_002C2BD8", func_002C2BD8__FP21tUnknownGameLinkFuncs);
+INCLUDE_ASM("_Unknown/func_002C2BD8", GameLinkSetFuncs__FP21tUnknownGameLinkFuncs);
 #ifdef SKIP_ASM
-int func_002C28A0();
+int gameLinkGetTick();
 extern "C" void* func_002C2940(void* block, const char* name, int size, int temporary);
-void* func_002C29D0(void (*entry)(void* arg), void* arg, int stackSize);
-void func_002C2AA8(void** handle);
-void func_002C2B08(int unknown);
-MUTEX* func_002C2B28();
-void func_002C2B68(MUTEX* mutex);
-void func_002C2B98(MUTEX* mutex);
-void func_002C2BB8(MUTEX* mutex);
+void* gameLinkCreateThread(void (*entry)(void* arg), void* arg, int stackSize);
+void gameLinkDestroyThread(void** handle);
+void gameLinkYield(int unknown);
+MUTEX* gameLinkCreateMutex();
+void gameLinkDestroyMutex(MUTEX* mutex);
+void gameLinkLockMutex(MUTEX* mutex);
+void gameLinkUnlockMutex(MUTEX* mutex);
 // A C library function between atoi and _mbtowc_r (bsearch?).
 extern "C" void* func_004187E8(const void* key, const void* base, size_t count, size_t size,
                                int (*compare)(const void* a, const void* b));
@@ -48,17 +48,17 @@ struct tUnknownGameLinkFuncs {
     /* 0x58 */ int (*GetTick)();
 };
 
-// Fills in the GAMELINK function table (unnamed; the "ISTR" table's filler is func_002C2E78).
-void func_002C2BD8(tUnknownGameLinkFuncs* funcs)
+// Fills in the GAMELINK function table (unnamed; the "ISTR" table's filler is istrFillFuncs).
+void GameLinkSetFuncs(tUnknownGameLinkFuncs* funcs)
 {
-    funcs->Alloc = func_002C28C0;
+    funcs->Alloc = gameLinkAlloc;
     funcs->Realloc = func_002C2940;
-    funcs->Free = func_002C28F8;
+    funcs->Free = gameLinkFree;
     funcs->Memset = memset;
     funcs->Memmove = memmove;
     funcs->Memcmp = memcmp;
     funcs->Memcpy = memcpy;
-    funcs->GetTick = func_002C28A0;
+    funcs->GetTick = gameLinkGetTick;
     funcs->Atof = atof;
     funcs->Atoi = atoi;
     funcs->Bsearch = func_004187E8;
@@ -66,12 +66,12 @@ void func_002C2BD8(tUnknownGameLinkFuncs* funcs)
     funcs->Strcmp = strcmp;
     funcs->Strcpy = strcpy;
     funcs->Strlen = strlen;
-    funcs->CreateThread = func_002C29D0;
-    funcs->DestroyThread = func_002C2AA8;
-    funcs->Yield = func_002C2B08;
-    funcs->CreateMutex = func_002C2B28;
-    funcs->DestroyMutex = func_002C2B68;
-    funcs->LockMutex = func_002C2B98;
-    funcs->UnlockMutex = func_002C2BB8;
+    funcs->CreateThread = gameLinkCreateThread;
+    funcs->DestroyThread = gameLinkDestroyThread;
+    funcs->Yield = gameLinkYield;
+    funcs->CreateMutex = gameLinkCreateMutex;
+    funcs->DestroyMutex = gameLinkDestroyMutex;
+    funcs->LockMutex = gameLinkLockMutex;
+    funcs->UnlockMutex = gameLinkUnlockMutex;
 }
 #endif

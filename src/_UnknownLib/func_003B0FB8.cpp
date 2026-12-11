@@ -12,7 +12,7 @@ struct tUnknownShapeHeader {
 // The PS2 Sony movie codec; only what DecodeFrame touches is known (see the constructor and destructor units).
 class PS2_SONY_CODEC_INTERNAL : public RCMP::CODEC {
 public:
-    RCMP::FRAME* func_003B0FB8(); // decodes the next picture (PSP DecodeFrame)
+    RCMP::FRAME* DecodeFrame(); // decodes the next picture (PSP DecodeFrame)
 
     /* 0x04 */ char Unknown04[4];
     /* 0x08 */ int mWidth;
@@ -23,15 +23,15 @@ public:
 };
 
 // Takes the first frame off the free list (unnamed; the codec's free list head is at 0x20).
-RCMP::FRAME* func_003B10D0(PS2_SONY_CODEC_INTERNAL* codec);
+RCMP::FRAME* AllocFrame(PS2_SONY_CODEC_INTERNAL* codec);
 
-INCLUDE_ASM("_UnknownLib/func_003B0FB8", func_003B0FB8__23PS2_SONY_CODEC_INTERNAL);
+INCLUDE_ASM("_UnknownLib/func_003B0FB8", DecodeFrame__23PS2_SONY_CODEC_INTERNAL);
 #ifdef SKIP_ASM
 // Decodes the next picture into a free frame and returns it (DevvyDont's PS2_SONY_CODEC_INTERNAL::DecodeFrame).
 // Does not check for an empty free list.
-RCMP::FRAME* PS2_SONY_CODEC_INTERNAL::func_003B0FB8()
+RCMP::FRAME* PS2_SONY_CODEC_INTERNAL::DecodeFrame()
 {
-    RCMP::FRAME* frame = func_003B10D0(this);
+    RCMP::FRAME* frame = AllocFrame(this);
     tUnknownShapeHeader* shp = reinterpret_cast<tUnknownShapeHeader*>(frame->m_Shp);
     char* data;
     if (shp->flags & 0x1000) {

@@ -165,8 +165,8 @@ void cGameComm::setState(tGameComm state)
     switch (state) {
     case kGameComm_GameActive:
         calcLatency();
-        func_00258870(3600, 0);
-        func_0031AD18();
+        setCountdown(3600, 0);
+        clearDiscTrayOpened();
         break;
     case kGameComm_GameOver:
         mWaitingMessage = false;
@@ -179,7 +179,7 @@ void cGameComm::setState(tGameComm state)
     case kGameComm_SendLatency:
     case kGameComm_RecvLatency:
     case kGameComm_InitGameActive:
-        func_00258870(1800, 0);
+        setCountdown(1800, 0);
         break;
     case kGameComm_SendSettingsWait:
     case kGameComm_RecvSettingsWait:
@@ -639,7 +639,7 @@ int cGameComm::readPacket(int type, void* pData, int size)
             mWaitingMessage = false;
         }
         if (Unknown094 > 0) {
-            func_00258870(0x708, 0);
+            setCountdown(0x708, 0);
         }
         return dataSize;
     }
@@ -726,7 +726,7 @@ void cGameComm::updateCmdQueue()
         switch (packet.Cmd) {
         case 0: // pause
             if (!mGameStartGate) {
-                func_00258870(0xE4C, 1);
+                setCountdown(0xE4C, 1);
             } else {
                 mUnPauseFlag = 1;
             }
@@ -745,7 +745,7 @@ void cGameComm::updateCmdQueue()
             mWaitingTimer = 0;
             mWaitingMessage = false;
             if (!mGameStartGate) {
-                func_00258870(0x708, 0);
+                setCountdown(0x708, 0);
             } else {
                 setUnPauseTimer();
             }
@@ -937,7 +937,7 @@ void cGameComm::syncGame()
         network->getSyncData(0, mBEBuffer);
         network->setSyncData(0, mBEBuffer);
     } else {
-        cBERules::func_0014F898();
+        cBERules::swapBraggingRights();
         MEM_fill(mSync[1].Version, 0, sizeof(mSync[1].Version));
         strncpy(mSync[1].Version, "NA_R_F004", 15);
         mSync[1].Broadband = cCommSystem::mCommSystem->mBroadBand;
@@ -985,7 +985,7 @@ void cGameComm::syncWait()
         packet[0] = 3;
         writePacket(3, packet, sizeof(packet));
     }
-    func_00258870(3600, 0);
+    setCountdown(3600, 0);
     while (!mSyncWaitComplete && !mError) {
         update();
         THREAD_yieldticks(1);
@@ -1008,7 +1008,7 @@ void cGameComm::sendPauseCmd(bool pause)
         tUnknownPauseCmd cmd;
         if (pause) {
             if (!mGameStartGate) {
-                func_00258870(0xE4C, 1);
+                setCountdown(0xE4C, 1);
             } else {
                 mUnPauseFlag = 1;
             }
@@ -1025,7 +1025,7 @@ void cGameComm::sendPauseCmd(bool pause)
             mWaitingMessage = false;
             mSyncInputDelay = 0;
             if (!mGameStartGate) {
-                func_00258870(0x708, 0);
+                setCountdown(0x708, 0);
             } else {
                 setUnPauseTimer();
             }
@@ -1035,10 +1035,10 @@ void cGameComm::sendPauseCmd(bool pause)
 }
 #endif
 
-INCLUDE_ASM("network/gamecomm", func_00258870__9cGameCommii);
+INCLUDE_ASM("network/gamecomm", setCountdown__9cGameCommii);
 #ifdef SKIP_ASM
 // Sets the countdown. Without flags, it is left alone while a pause menu is up before the start gate.
-void cGameComm::func_00258870(int ticks, int flags)
+void cGameComm::setCountdown(int ticks, int flags)
 {
     if (flags || (!mPauseMenu[1] && !mPauseMenu[0]) || mGameStartGate) {
         Unknown094 = ticks;
@@ -1094,7 +1094,7 @@ void cGameComm::gameStartRace()
         if (!BuddyMan::mBuddyMan) {
             BuddyMan::construct();
         }
-        if (!BuddyMan::mBuddyMan->func_00261460()) {
+        if (!BuddyMan::mBuddyMan->isConnected()) {
             BuddyMan::mBuddyMan->reconnect();
         }
         if (!BuddyMan::mBuddyMan) {
@@ -1136,7 +1136,7 @@ void cGameComm::gameExit()
     if (!BuddyMan::mBuddyMan) {
         BuddyMan::construct();
     }
-    if (!BuddyMan::mBuddyMan->func_00261460()) {
+    if (!BuddyMan::mBuddyMan->isConnected()) {
         BuddyMan::mBuddyMan->reconnect();
     }
     if (!BuddyMan::mBuddyMan) {

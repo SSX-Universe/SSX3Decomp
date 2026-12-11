@@ -195,7 +195,7 @@ void cFEStateChallengePopup::onCreateScreen()
         newRace->setNumberAI(gNumAIRidersToPreselect);
         newRace->submit();
         fillSettingsText(newRace, mpScreen);
-        func_001AF688();
+        showChallengeOptions();
         LobbyMan::mLobbyMan->findPlayer(LobbyMan::mLobbyMan->Unknown98);
         clearPlayerInfo(mpScreen);
         if (!Unknown6D4) {
@@ -443,7 +443,7 @@ void cFEStateChallengePopup::onWidgetEvent(cUIThing* widget, unsigned int event)
             case 9:
                 if (!Unknown6D0) {
                     applySettings();
-                    func_001AF568();
+                    showChallengeSent();
                     cBENetworkInterface* network =
                         static_cast<cBENetworkInterface*>(SSXApp->getBE()->getInterface(kInt_Network));
                     cBENetworkInterface::networkOpt.bIsRankedGame = Unknown6DC->getCurrentEntryData() != 0;
@@ -525,7 +525,7 @@ void cFEStateChallengePopup::updateSkip()
     if (!BuddyMan::mBuddyMan) {
         BuddyMan::construct();
     }
-    if (!BuddyMan::mBuddyMan->func_00261460()) {
+    if (!BuddyMan::mBuddyMan->isConnected()) {
         BuddyMan::mBuddyMan->reconnect();
     }
     if (!BuddyMan::mBuddyMan) {
@@ -735,8 +735,8 @@ int cFEStateChallengePopup::onNetEvent(int event, void* data)
     case 0x10C:
     case 0x112:
     case 0x113:
-        func_001AF688();
-        func_001AB178(event);
+        showChallengeOptions();
+        showChallengeErrorPopup(event);
         break;
     case 0x110:
         showWaitPlayerPopup();
@@ -756,9 +756,9 @@ int cFEStateChallengePopup::onNetEvent(int event, void* data)
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetchallenge", func_001AF568__22cFEStateChallengePopup);
+INCLUDE_ASM("fe/festatenetchallenge", showChallengeSent__22cFEStateChallengePopup);
 #ifdef SKIP_ASM
-void cFEStateChallengePopup::func_001AF568()
+void cFEStateChallengePopup::showChallengeSent()
 {
     Unknown6D0 = true;
     cUIText* title = static_cast<cUIText*>(
@@ -776,9 +776,9 @@ void cFEStateChallengePopup::func_001AF568()
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetchallenge", func_001AF688__22cFEStateChallengePopup);
+INCLUDE_ASM("fe/festatenetchallenge", showChallengeOptions__22cFEStateChallengePopup);
 #ifdef SKIP_ASM
-void cFEStateChallengePopup::func_001AF688()
+void cFEStateChallengePopup::showChallengeOptions()
 {
     Unknown6D0 = false;
     cUIText* title = static_cast<cUIText*>(
@@ -988,7 +988,7 @@ void cFEStateChallengeReceivedPopup::updateSkip()
     if (!BuddyMan::mBuddyMan) {
         BuddyMan::construct();
     }
-    if (!BuddyMan::mBuddyMan->func_00261460()) {
+    if (!BuddyMan::mBuddyMan->isConnected()) {
         BuddyMan::mBuddyMan->reconnect();
     }
     if (!BuddyMan::mBuddyMan) {
@@ -1225,13 +1225,13 @@ int cFEStateChallengeReceivedPopup::onNetEvent(int event, void* data)
         if (!BuddyMan::mBuddyMan) {
             BuddyMan::construct();
         }
-        if (!BuddyMan::mBuddyMan->func_00261460()) {
+        if (!BuddyMan::mBuddyMan->isConnected()) {
             BuddyMan::mBuddyMan->reconnect();
         }
         if (!BuddyMan::mBuddyMan) {
             LobbyMan::mLobbyMan->disconnect();
         }
-        BuddyMan::mBuddyMan->func_00263018(mName);
+        BuddyMan::mBuddyMan->removeChallenger(mName);
         break;
     case 0x110:
         showWaitPlayerPopup();
@@ -1245,7 +1245,7 @@ int cFEStateChallengeReceivedPopup::onNetEvent(int event, void* data)
     case 0x112:
     case 0x113:
         func_001B0C08();
-        func_001AB178(event);
+        showChallengeErrorPopup(event);
         break;
     case 0xF3:
         gotoState(new ("cFEStateOnlineCharacterSelect", 0x100, 0) cFEStateOnlineCharacterSelect(mpEngine));
@@ -1406,29 +1406,29 @@ void cFEStateChallengeReceivedPopup::declineChallenge()
 {
     func_001B0C08();
     if (Unknown6D4) {
-        LobbyMan::mLobbyMan->func_0025F740(0);
+        LobbyMan::mLobbyMan->withdrawChallenge(0);
         if (!BuddyMan::mBuddyMan) {
             BuddyMan::construct();
         }
-        if (!BuddyMan::mBuddyMan->func_00261460()) {
+        if (!BuddyMan::mBuddyMan->isConnected()) {
             BuddyMan::mBuddyMan->reconnect();
         }
         if (!BuddyMan::mBuddyMan) {
             LobbyMan::mLobbyMan->disconnect();
         }
-        BuddyMan::mBuddyMan->func_00263018(LobbyMan::mLobbyMan->Unknown98);
+        BuddyMan::mBuddyMan->removeChallenger(LobbyMan::mLobbyMan->Unknown98);
         closeRaceConnection(getGameConnMan(), 2);
     } else {
         if (!BuddyMan::mBuddyMan) {
             BuddyMan::construct();
         }
-        if (!BuddyMan::mBuddyMan->func_00261460()) {
+        if (!BuddyMan::mBuddyMan->isConnected()) {
             BuddyMan::mBuddyMan->reconnect();
         }
         if (!BuddyMan::mBuddyMan) {
             LobbyMan::mLobbyMan->disconnect();
         }
-        BuddyMan::mBuddyMan->func_00263018(LobbyMan::mLobbyMan->Unknown98);
+        BuddyMan::mBuddyMan->removeChallenger(LobbyMan::mLobbyMan->Unknown98);
     }
     mpParentState->onPopupEvent(this, 0x14);
 }
@@ -1548,7 +1548,7 @@ void cFEStateOnlineCharacterSelect::onWidgetEvent(cUIThing* widget, unsigned int
                 setup->confirmCharacter(Unknown6D0->getCurrentEntryData());
                 Unknown6D8 = mCurrentCtrl;
                 widget->setStatic(true);
-                func_001B1A08(true, false);
+                raiseFrame(true, false);
                 Unknown6DC = 1;
             }
             break;
@@ -1565,7 +1565,7 @@ void cFEStateOnlineCharacterSelect::onWidgetEvent(cUIThing* widget, unsigned int
             } else {
                 cSetupMan::mSetupMan->cancelCharacter();
                 widget->setStatic(false);
-                func_001B1A08(false, false);
+                raiseFrame(false, false);
                 Unknown6DC = 0;
             }
             break;
@@ -1649,10 +1649,10 @@ int cFEStateOnlineCharacterSelect::onNetEvent(int event, void* data)
         break;
     }
     case 0xF5:
-        func_001B1A08(true, true);
+        raiseFrame(true, true);
         break;
     case 0xF7:
-        func_001B1A08(false, true);
+        raiseFrame(false, true);
         break;
     case 0xEE:
     case 0xF1:
@@ -1660,7 +1660,7 @@ int cFEStateOnlineCharacterSelect::onNetEvent(int event, void* data)
     case 0xFA:
     case 0x112:
     case 0x113:
-        func_001AB288(event);
+        showChallengeEndedPopup(event);
         break;
     case 0xF6:
         gotoState(new ("cFEStateBraggingRights", 0, 0) cFEStateBraggingRights(mpEngine));
@@ -1733,10 +1733,10 @@ void cFEStateOnlineCharacterSelect::showPlayerName()
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetchallenge", func_001B1A08__29cFEStateOnlineCharacterSelectbT1);
+INCLUDE_ASM("fe/festatenetchallenge", raiseFrame__29cFEStateOnlineCharacterSelectbT1);
 #ifdef SKIP_ASM
 // Moves the player's (or, with opponent, the challenger's) frame two draw layers up when selected, down when not.
-void cFEStateOnlineCharacterSelect::func_001B1A08(bool selected, bool opponent)
+void cFEStateOnlineCharacterSelect::raiseFrame(bool selected, bool opponent)
 {
     if (mpScreen) {
         cUIThing* frame;
@@ -1846,7 +1846,7 @@ void cFEStateOnlineCharacterSelect::onPopupEvent(cUIState* state, unsigned int e
 {
     switch (state->miMiscData) {
     case 0x838:
-        func_001B1F18(state, event);
+        onAbortPopupEvent(state, event);
         break;
     case 0x835:
         func_001A94D8();
@@ -1858,9 +1858,9 @@ void cFEStateOnlineCharacterSelect::onPopupEvent(cUIState* state, unsigned int e
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetchallenge", func_001B1F18__29cFEStateOnlineCharacterSelectP8cUIStateUi);
+INCLUDE_ASM("fe/festatenetchallenge", onAbortPopupEvent__29cFEStateOnlineCharacterSelectP8cUIStateUi);
 #ifdef SKIP_ASM
-void cFEStateOnlineCharacterSelect::func_001B1F18(cUIState* state, unsigned int event)
+void cFEStateOnlineCharacterSelect::onAbortPopupEvent(cUIState* state, unsigned int event)
 {
     if (event == 0xF) {
         if (cSetupMan::mSetupMan) {
@@ -1942,7 +1942,7 @@ void cFEStateChatRoom::updateSkip()
     if (!BuddyMan::mBuddyMan) {
         BuddyMan::construct();
     }
-    if (!BuddyMan::mBuddyMan->func_00261460()) {
+    if (!BuddyMan::mBuddyMan->isConnected()) {
         BuddyMan::mBuddyMan->reconnect();
     }
     if (!BuddyMan::mBuddyMan) {
@@ -1971,7 +1971,7 @@ void cFEStateChatRoom::fillPlayerList(int arg)
 {
     if (mpScreen) {
         int count = LobbyMan::mLobbyMan->getUserCount();
-        func_001B3D20(-1, false);
+        fillPlayerRow(-1, false);
         cUIMenu* menu = static_cast<cUIMenu*>(mpScreen->getObjectByHashName(GetHashValue32("PlayerListMenu")));
         if (menu->mScrollItemNum != count) {
             menu->setScrollableMenu(count);
@@ -2333,9 +2333,9 @@ void cFEStateChatRoom::onWidgetEvent(cUIThing* widget, unsigned int event)
     switch (event) {
     case cUIState::kONNEXT: {
         int index = widget->getMiscData();
-        if (!LobbyMan::mLobbyMan->func_0025F248(index)) {
-            func_001A9890(LobbyMan::mLobbyMan->getUserName(index, 0));
-            func_001AB370(func_001A98B0(), 1);
+        if (!LobbyMan::mLobbyMan->isPlayerInGame(index)) {
+            setSelectedPlayer(LobbyMan::mLobbyMan->getUserName(index, 0));
+            showPlayerOptions(getSelectedPlayer(), 1);
         }
         break;
     }
@@ -2344,7 +2344,7 @@ void cFEStateChatRoom::onWidgetEvent(cUIThing* widget, unsigned int event)
             char name[0x20];
             sprintf(name, "PlayerListItem%02d", i);
             if (widget->getHashName() == GetHashValue32(name)) {
-                func_001B3D20(i, true);
+                fillPlayerRow(i, true);
                 return;
             }
         }
@@ -2356,7 +2356,7 @@ void cFEStateChatRoom::onWidgetEvent(cUIThing* widget, unsigned int event)
             char name[0x20];
             sprintf(name, "PlayerListItem%02d", i);
             if (widget->getHashName() == GetHashValue32(name)) {
-                func_001B3D20(i, false);
+                fillPlayerRow(i, false);
                 return;
             }
         }
@@ -2403,14 +2403,14 @@ void cFEStateChatRoom::onKeyboardDone()
         if (!BuddyMan::mBuddyMan) {
             BuddyMan::construct();
         }
-        if (!BuddyMan::mBuddyMan->func_00261460()) {
+        if (!BuddyMan::mBuddyMan->isConnected()) {
             BuddyMan::mBuddyMan->reconnect();
         }
         if (!BuddyMan::mBuddyMan) {
             LobbyMan::mLobbyMan->disconnect();
         }
         BuddyMan* buddy = BuddyMan::mBuddyMan;
-        buddy->sendMessage(func_001A98B0(), static_cast<cKeyboardPopup*>(Unknown69C)->mszEditString);
+        buddy->sendMessage(getSelectedPlayer(), static_cast<cKeyboardPopup*>(Unknown69C)->mszEditString);
         break;
     }
     }
@@ -2464,21 +2464,21 @@ int cFEStateChatRoom::onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned i
 
 INCLUDE_RODATA("fe/festatenetchallenge", D_00463D78);
 
-INCLUDE_ASM("fe/festatenetchallenge", func_001B35B0__16cFEStateChatRoomP8cUIStateUi);
+INCLUDE_ASM("fe/festatenetchallenge", onPlayerOptionsPopupEvent__16cFEStateChatRoomP8cUIStateUi);
 #ifdef SKIP_ASM
-void cFEStateChatRoom::func_001B35B0(cUIState* state, unsigned int event)
+void cFEStateChatRoom::onPlayerOptionsPopupEvent(cUIState* state, unsigned int event)
 {
     switch (event) {
     case 0xF:
-        func_001ABCD0(func_001A98B0(), state, event, 0);
+        challengePlayer(getSelectedPlayer(), state, event, 0);
         break;
     case 0x10:
         cFEStateNet::onPopupEvent(state, event);
-        func_001ABB30(func_001A98B0(), state, event);
+        readOrSendMessage(getSelectedPlayer(), state, event);
         break;
     case 0x11: {
         int result[2];
-        func_001ABE58(func_001A98B0(), &result[0]);
+        toggleBuddy(getSelectedPlayer(), &result[0]);
         if (result[0] == 1) {
             showMaxBuddiesPopup();
         } else {
@@ -2488,7 +2488,7 @@ void cFEStateChatRoom::func_001B35B0(cUIState* state, unsigned int event)
     }
     case 0x12: {
         int result[2];
-        func_001ABC50(func_001A98B0(), &result[1]);
+        toggleBlocked(getSelectedPlayer(), &result[1]);
         if (result[1] == 1) {
             showMaxBuddiesPopup();
         } else {
@@ -2499,7 +2499,7 @@ void cFEStateChatRoom::func_001B35B0(cUIState* state, unsigned int event)
     case 0x13: {
         Unknown6C4 = 0;
         LobbyMan* lobby = LobbyMan::mLobbyMan;
-        lobby->reportAbuse(func_001A98B0());
+        lobby->reportAbuse(getSelectedPlayer());
         cScreenPopup* popup = createPopup();
         popup->info.setPopupType(0);
         popup->info.mtMessage.Data = GetHashValue32("kT_POPUP235SubmittingAbuse");
@@ -2547,7 +2547,7 @@ void cFEStateChatRoom::onPopupEvent(cUIState* state, unsigned int event)
 {
     switch (state->miMiscData) {
     case 0x80B:
-        func_001B35B0(state, event);
+        onPlayerOptionsPopupEvent(state, event);
         break;
     case 0x800:
         func_001B3760(state, event);
@@ -2650,10 +2650,10 @@ int cFEStateChatRoom::onNetEvent(int event, void* data)
     case 0x106:
     case 0x10A:
     case 0x10B:
-        func_001AB3D0(func_001A98B0(), 1);
+        refreshPlayerOptions(getSelectedPlayer(), 1);
         break;
     default:
-        func_001AB3D0(func_001A98B0(), 1);
+        refreshPlayerOptions(getSelectedPlayer(), 1);
         return cFEStateNet::onNetEvent(event, data);
     }
     return 0;
@@ -2670,7 +2670,7 @@ void cFEStateChatRoom::updatePlayerList()
         int player = Unknown704[0] + i;
         sprintf(name, "PlayerListItem%02d", i);
         if (player < numPlayers) {
-            int hidden = LobbyMan::mLobbyMan->func_0025F248(player);
+            int hidden = LobbyMan::mLobbyMan->isPlayerInGame(player);
             Unknown6D0[i]->setVisible(true);
             if (hidden) {
                 Unknown6D0[i]->setVisible(false);
@@ -2686,9 +2686,9 @@ void cFEStateChatRoom::updatePlayerList()
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetchallenge", func_001B3D20__16cFEStateChatRoomib);
+INCLUDE_ASM("fe/festatenetchallenge", fillPlayerRow__16cFEStateChatRoomib);
 #ifdef SKIP_ASM
-void cFEStateChatRoom::func_001B3D20(int item, bool unknown)
+void cFEStateChatRoom::fillPlayerRow(int item, bool unknown)
 {
     char name[0x20];
     if (mpScreen == 0) {

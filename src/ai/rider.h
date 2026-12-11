@@ -233,7 +233,7 @@ enum ePressMode {
 };
 
 // The rider's state, cRider's first base. Size 0x6C0 (up to the cBeing base).
-void func_002F1A08(void* fx); // see docs/unnamed_symbols.md
+void updateAttachedEmitters(void* fx); // see docs/unnamed_symbols.md
 void func_002ECF78(void* fx); // see docs/unnamed_symbols.md
 
 class cRiderState {

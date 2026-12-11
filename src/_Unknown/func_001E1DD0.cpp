@@ -9,11 +9,11 @@
 #include "main/game.h"
 #include "replay/replay.h"
 
-INCLUDE_ASM("_Unknown/func_001E1DD0", func_001E1DD0__Fiii);
+INCLUDE_ASM("_Unknown/func_001E1DD0", flagPeakEventMessage__Fiii);
 #ifdef SKIP_ASM
 // For game events 6-11, sets the event's flag (or the one after it when unknown is set) unless the event's
 // category flag is already set.
-void func_001E1DD0(int peak, int gameEvent, int unknown)
+void flagPeakEventMessage(int peak, int gameEvent, int unknown)
 {
     if (SSXApp->getGame()->getReplay()->isPlayback()) {
         return;

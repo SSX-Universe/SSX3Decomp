@@ -464,7 +464,7 @@ bool cSSXApp::preUpdate()
             cCommSystem::mCommSystem->update();
         }
         if (gpUsbKeyboard) {
-            gpUsbKeyboard->func_002668E8();
+            gpUsbKeyboard->poll();
         }
         for (int i = 0; i < 2; i++) {
             InputPads[i]->update(PadCache->numButtons(i), PadCache->buttonValues(i));
@@ -644,7 +644,7 @@ void cSSXApp::initload()
     cAudioInterface::bxAudio()->SetMusicVolume(option->getOptions().iRadioBigVolume);
     cAudioInterface::bxAudio()->SetSFXVolume(option->getOptions().iSFXVolume);
     cAudioInterface::bxAudio()->SetCharacterVolume(option->getOptions().iCharVolume);
-    cAudioInterface::bxAudio()->func_00287558(option->getOptions().iUseDJSpeech);
+    cAudioInterface::bxAudio()->SetUseDJSpeech(option->getOptions().iUseDJSpeech);
     cAudioInterface::bxAudio()->SetArcadeSFX(option->getOptions().iUseArcadeSFX);
     WORLDTRIGGERMANAGER_Init();
 
@@ -714,7 +714,7 @@ void initOnline()
     int smap = 0;
     gpIopLoader->loadModule("USBKB.IRX", 0, 0x10, "keybd=2\0debug=0");
     gpIopLoader->loadModule("DEV9.IRX", 0, 0, 0);
-    gpIopLoader->func_00319930();
+    gpIopLoader->startPowerOffThread();
     gpIopLoader->loadModule("INET.IRX", 1, 0x12, "mem=96KB\0debug=00");
     int length = sprintf(args, "icon=%sCNF\\SYS_NET.ICO%s%ciconsys=%sCNF\\ICON.SYS%s", "cdrom0:\\", ";1", 0,
                          "cdrom0:\\", ";1");

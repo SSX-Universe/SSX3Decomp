@@ -549,7 +549,7 @@ public:
     /* 0xF80 */ int mRadioMode; // cBERewardInterface::getRadioMode
     /* 0xF84 */ char UnknownF84[0x4];
     void restoreEquipped(); // descriptive name
-    void func_00151BD0();
+    void resetSlotFlags();
     int getSlotBoltID(int slot); // descriptive name
     void setBoltOwned(int id, bool value); // descriptive name
     int isBoltEquipped(int id); // descriptive name

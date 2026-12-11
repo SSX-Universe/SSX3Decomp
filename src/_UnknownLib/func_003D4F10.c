@@ -1,6 +1,6 @@
 #include "common.h"
 
-INCLUDE_ASM("_UnknownLib/func_003D4F10", func_003D4F10);
+INCLUDE_ASM("_UnknownLib/func_003D4F10", PATHI_serviceproject);
 #ifdef SKIP_ASM
 // A path voice (only what the service loop uses is named).
 typedef struct {
@@ -39,20 +39,20 @@ extern unsigned char D_0044F434; // the pass kind
 extern tUnknownPathPlayer* D_0044F420; // the selected path player
 extern unsigned int D_0044F438; // the path tick
 
-int func_003D1E80(void);                       // services the pending events
-void func_003D5A98(tUnknownPathVoice* voice);  // steps the volume ramp
-void func_003D5CC0(tUnknownPathVoice* voice);  // steps the send ramp
-void func_003D5EE8(tUnknownPathVoice* voice);  // steps the dry ramp
+int PATHI_serviceeventqueue(void);                       // services the pending events
+void PATHI_setfadevolume(tUnknownPathVoice* voice);  // steps the volume ramp
+void PATHI_setsfxfadevolume(tUnknownPathVoice* voice);  // steps the send ramp
+void PATHI_setdrylevelfadevolume(tUnknownPathVoice* voice);  // steps the dry ramp
 void func_002AE9F8(int sound, int value);      // releases the hold
-int func_002AEBD0__Fi(int sound);              // is the monitor streaming
-int func_003D4950(tUnknownPathVoice* voice);   // the amount queued
-int func_002AF428__Fi(int sound);              // the monitor's volume
-void func_003D3D20(int index);                 // advances a voice
+int PATHI_getplayerstatus__Fi(int sound);              // is the monitor streaming
+int PATHI_queuedrequests(tUnknownPathVoice* voice);   // the amount queued
+int PATHI_getplayervolume__Fi(int sound);              // the monitor's volume
+void PATHI_seeknextnode(int index);                 // advances a voice
 
 // Services the selected player's voices: ramps their volumes, releases holds and advances the voices that have run
 // out (PATHI_serviceVoices in DevvyDont's decomp; name kept func_). The 'B' pass takes the second step size and
 // skips the events.
-void func_003D4F10(void)
+void PATHI_serviceproject(void)
 {
     int isB = D_0044F434 == 'B';
     unsigned int step;
@@ -69,7 +69,7 @@ void func_003D4F10(void)
         step = D_0044F420->StepA;
     }
     if (!isB) {
-        func_003D1E80();
+        PATHI_serviceeventqueue();
     }
     for (i = 0; i < 24; i++) {
         voice = D_0044F420->Voices[i];
@@ -83,13 +83,13 @@ void func_003D4F10(void)
         }
         if (ok) {
             if (voice->VolumeRamp >= 0) {
-                func_003D5A98(voice);
+                PATHI_setfadevolume(voice);
             }
             if (voice->SendRamp >= 0) {
-                func_003D5CC0(voice);
+                PATHI_setsfxfadevolume(voice);
             }
             if (voice->DryRamp >= 0) {
-                func_003D5EE8(voice);
+                PATHI_setdrylevelfadevolume(voice);
             }
         }
         if ((voice->Stream != 0) != isB || !ok) {
@@ -100,8 +100,8 @@ void func_003D4F10(void)
                 func_002AE9F8(voice->Sound, 0);
                 voice->HoldTime = 0;
             }
-        } else if (func_002AEBD0__Fi(voice->Sound) != 0) {
-            queued = func_003D4950(voice);
+        } else if (PATHI_getplayerstatus__Fi(voice->Sound) != 0) {
+            queued = PATHI_queuedrequests(voice);
             if (voice->EndTime != 0) {
                 end += step;
                 skip = end < voice->EndTime;
@@ -109,14 +109,14 @@ void func_003D4F10(void)
                 skip = voice->LookAhead < queued;
             }
             if (!skip) {
-                if (voice->Unknown0E == 0 && func_002AF428__Fi(voice->Sound) == 0) {
+                if (voice->Unknown0E == 0 && PATHI_getplayervolume__Fi(voice->Sound) == 0) {
                     voice->Unknown0E = -1;
                 }
-                func_003D3D20(i);
+                PATHI_seeknextnode(i);
             }
         }
     }
-    while (!isB && func_003D1E80() != 0) {
+    while (!isB && PATHI_serviceeventqueue() != 0) {
     }
 }
 #endif

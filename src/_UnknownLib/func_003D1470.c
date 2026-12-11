@@ -1,6 +1,6 @@
 #include "common.h"
 
-INCLUDE_ASM("_UnknownLib/func_003D1470", func_003D1470);
+INCLUDE_ASM("_UnknownLib/func_003D1470", PATH_stop);
 #ifdef SKIP_ASM
 typedef struct {
     char Unknown00[0x30];
@@ -26,7 +26,7 @@ extern unsigned char D_0044F42C[];
 extern int D_0044F430[];
 extern tUnknown0044F420* D_0044F420[];
 
-int func_003D5450(int value);
+int PATHI_switchproject(int value);
 
 static inline unsigned int has(unsigned int a, unsigned int b)
 {
@@ -37,14 +37,14 @@ void func_002AF838(int sound);
 // Stops every voice of the path players a mask selects (PATH_stopVoices in DevvyDont's decomp; name kept func_):
 // stops each voice's sound and marks the voice's node -1. Does nothing unless the path system is up and idle. Players
 // are matched by class and group bits only; clears the selection at the end.
-void func_003D1470(unsigned int mask)
+void PATH_stop(unsigned int mask)
 {
     int i, j;
     if (D_0044F42C[0] == 0)
         return;
     if (D_0044F430[0] != 0)
         return;
-    if (func_003D5450(-1) == 0)
+    if (PATHI_switchproject(-1) == 0)
         return;
     for (i = 0; i < 4; i++) {
         unsigned int playerMask;
@@ -55,7 +55,7 @@ void func_003D1470(unsigned int mask)
             continue;
         if (has(playerMask & 0x0F000000, mask) == 0)
             continue;
-        if (func_003D5450(i) == 0)
+        if (PATHI_switchproject(i) == 0)
             continue;
         for (j = 0; j < 24; j++) {
             tUnknownPathVoice* pathVoice = D_0044F420[0]->Unknown58[j];

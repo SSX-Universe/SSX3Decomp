@@ -1,6 +1,6 @@
 #include "common.h"
 
-INCLUDE_ASM("_UnknownLib/func_003D4898", func_003D4898);
+INCLUDE_ASM("_UnknownLib/func_003D4898", PATHI_sampleoffset);
 #ifdef SKIP_ASM
 typedef struct {
     short Unknown0;
@@ -27,7 +27,7 @@ typedef struct {
 
 extern tUnknown0044F420* D_0044F420[];
 
-int func_003D4898(int index)
+int PATHI_sampleoffset(int index)
 {
     int result = 0;
     if (index < 0 || index >= D_0044F420[0]->Unknown34->Unknown12) {

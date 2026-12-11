@@ -61,7 +61,7 @@ INCLUDE_ASM("util/objectinterface", runScript__16cObjectInterfaceRC11tResourceID
 #ifdef SKIP_ASM
 void cObjectInterface::runScript(const tResourceID& scriptId, tInstanceRecord* instance)
 {
-    cWScriptMan::TheWScriptMan->func_00309D20(scriptId, instance);
+    cWScriptMan::TheWScriptMan->runScriptAs(scriptId, instance);
 }
 #endif
 

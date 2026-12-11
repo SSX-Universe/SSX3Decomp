@@ -1,6 +1,6 @@
 #include "common.h"
 
-INCLUDE_ASM("_UnknownLib/func_003D1F80", func_003D1F80);
+INCLUDE_ASM("_UnknownLib/func_003D1F80", PATHI_addevent);
 #ifdef SKIP_ASM
 typedef struct {
     int Unknown00;
@@ -21,9 +21,9 @@ typedef struct {
 
 extern tUnknown00517610 D_00517610[];
 
-int func_002AF370__Fv(void);
+int PATH_milliseconds__Fv(void);
 
-int func_003D1F80(unsigned int handle, tUnknown003D1F80Entry* entry)
+int PATHI_addevent(unsigned int handle, tUnknown003D1F80Entry* entry)
 {
     unsigned int group = handle & 0xFF000000;
     int result = -8;
@@ -36,7 +36,7 @@ int func_003D1F80(unsigned int handle, tUnknown003D1F80Entry* entry)
                 return -0xD;
             }
             result = 0;
-            time = func_002AF370__Fv();
+            time = PATH_milliseconds__Fv();
             entry->Unknown08 = time;
             entry->Unknown00 = time;
             D_00517610[i].UnknownDC[count++] = entry;

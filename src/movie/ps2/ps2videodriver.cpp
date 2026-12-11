@@ -10,9 +10,9 @@
 #include "render/ps2graphicsman.h"
 
 
-INCLUDE_ASM("movie/ps2/ps2videodriver", func_00254350__Fi);
+INCLUDE_ASM("movie/ps2/ps2videodriver", log2__Fi);
 #ifdef SKIP_ASM
-int func_00254350(int value)
+int log2(int value)
 {
     union {
         float f;
@@ -64,7 +64,7 @@ inline tUnknownVDTexture::tUnknownVDTexture(const char* pixels, int height)
     Unknown4 = 16;
     cPS2GraphicsMan* gm = static_cast<cPS2GraphicsMan*>(GrMan);
     m_iTexID = gm->AddTexture(pixels, "VIDTEX", Unknown4, Unknown8, 0, 0, 0, 0, GM_TEXTYPE_DYNAMIC, false, -1);
-    gm->func_0037D090(m_iTexID, 0, 0, 0, 0);
+    gm->SetTextureFilter(m_iTexID, 0, 0, 0, 0);
 }
 
 // Cuts the frame into textures (16 pixels wide, down the image in power-of-two heights) and centres the picture
@@ -82,7 +82,7 @@ SSX_VD_PS2_SINGLE_BUFFERD::SSX_VD_PS2_SINGLE_BUFFERD(RCMP::DECODER* decoder, RCM
     Unknown1C = width / 16;
     int remaining = height;
     for (;;) {
-        int size = 1 << func_00254350(remaining);
+        int size = 1 << log2(remaining);
         if (remaining == size) {
             Unknown24[Unknown20] = remaining;
             Unknown20++;
@@ -138,10 +138,10 @@ SSX_VD_PS2_SINGLE_BUFFERD::~SSX_VD_PS2_SINGLE_BUFFERD()
 }
 #endif
 
-INCLUDE_ASM("movie/ps2/ps2videodriver", func_002548D0__25SSX_VD_PS2_SINGLE_BUFFERD);
+INCLUDE_ASM("movie/ps2/ps2videodriver", DrawFrame__25SSX_VD_PS2_SINGLE_BUFFERD);
 #ifdef SKIP_ASM
 // Draws the frame's tiles as textured quads, column by column, over an orthographic screen-sized viewport.
-void SSX_VD_PS2_SINGLE_BUFFERD::func_002548D0()
+void SSX_VD_PS2_SINGLE_BUFFERD::DrawFrame()
 {
     while (!m_pGrMan->IsRenderReady()) {
     }
@@ -220,7 +220,7 @@ void SSX_VD_PS2_SINGLE_BUFFERD::Draw(RCMP::FRAME* frame)
             x += Unknown24[col];
         }
     }
-    func_002548D0();
+    DrawFrame();
 }
 #endif
 
@@ -228,7 +228,7 @@ INCLUDE_ASM("movie/ps2/ps2videodriver", ReDraw__25SSX_VD_PS2_SINGLE_BUFFERD);
 #ifdef SKIP_ASM
 void SSX_VD_PS2_SINGLE_BUFFERD::ReDraw()
 {
-    func_002548D0();
+    DrawFrame();
 }
 #endif
 

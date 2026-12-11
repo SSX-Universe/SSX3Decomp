@@ -29,14 +29,14 @@ struct tUnknownRadarRider {
 extern tUnknownRadarCourse* gpRadarCourse;
 extern tUnknownRadarSegment* gpRadarSegments;
 extern tUnknownRadarRider D_004C8BC8[];
-float func_00210820(int index);
+float getRadarRiderLateralPos(int index);
 
-INCLUDE_ASM("_Unknown/func_00210618", func_00210618__Fi);
+INCLUDE_ASM("_Unknown/func_00210618", updateRadarRider__Fi);
 #ifdef SKIP_ASM
 // Updates the rider's progress along the radar course: its distance (the course length less the distance left, moving
 // by at most 138.89 a call unless the slot is reset), its path node and its lateral position; nothing without course
 // data or past the race's rider count (devvy: updateRadarRider).
-void func_00210618(int index)
+void updateRadarRider(int index)
 {
     tUnknownRadarCourse* course = gpRadarCourse;
     tUnknownRadarSegment* segments = gpRadarSegments;
@@ -61,13 +61,13 @@ void func_00210618(int index)
     if (travelled <= 0.0f) {
         D_004C8BC8[index].PathNode = 0;
         D_004C8BC8[index].Distance = 0.0f;
-        D_004C8BC8[index].LateralPos = func_00210820(index);
+        D_004C8BC8[index].LateralPos = getRadarRiderLateralPos(index);
     } else {
         int last = course->NumPathNodes - 1;
         if (segments[last].Distance <= travelled) {
             D_004C8BC8[index].PathNode = last;
             D_004C8BC8[index].Distance = course->CourseLength;
-            D_004C8BC8[index].LateralPos = func_00210820(index);
+            D_004C8BC8[index].LateralPos = getRadarRiderLateralPos(index);
         } else {
             int node = D_004C8BC8[index].PathNode;
             while (segments[node].Distance <= travelled) {
@@ -78,7 +78,7 @@ void func_00210618(int index)
             }
             D_004C8BC8[index].PathNode = node;
             D_004C8BC8[index].Distance = travelled;
-            D_004C8BC8[index].LateralPos = func_00210820(index);
+            D_004C8BC8[index].LateralPos = getRadarRiderLateralPos(index);
         }
     }
 }

@@ -90,7 +90,7 @@ void func_00272530(void* memory);
 void func_00272550(void* memory);
 
 // Raw script data helpers (unnamed; see docs/unnamed_symbols.md).
-int func_002743C0(const char* record);
+int getRecordSize(const char* record);
 const char* getEntityHeader(const char* entity, int variation); // descriptive name
 const char* getEntity(const char* data, int index); // descriptive name
 

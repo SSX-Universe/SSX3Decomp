@@ -134,7 +134,7 @@ void cBENetworkInterface::preInitBE()
         cBELibrary::playerDB[1] = cBELibrary::playerDB[0];
         copyProfile(0, 1);
     }
-    func_0014EB08();
+    swapBraggingRights();
 }
 #endif
 
@@ -144,14 +144,14 @@ void cBENetworkInterface::postInitBE()
 {
     cBE::getBE()->getInterface(kInt_Stat)->discard();
     cBE::getBE()->getInterface(kInt_Aggression)->discard();
-    func_0014EB08();
+    swapBraggingRights();
 }
 #endif
 
-INCLUDE_ASM("be/beintnetwork", func_0014EB08__19cBENetworkInterface);
+INCLUDE_ASM("be/beintnetwork", swapBraggingRights__19cBENetworkInterface);
 #ifdef SKIP_ASM
 // Swaps the two players' bragging rights (fast recovery, full boost at the start, starting points and head start).
-void cBENetworkInterface::func_0014EB08()
+void cBENetworkInterface::swapBraggingRights()
 {
     tBEBraggingRights saved = cBERules::mRules.Bragging[0];
     cBERules::mRules.Bragging[0].StartFullBoost = cBERules::mRules.Bragging[1].StartFullBoost;
@@ -165,9 +165,9 @@ void cBENetworkInterface::func_0014EB08()
 }
 #endif
 
-INCLUDE_ASM("be/beintnetwork", func_0014EBB8__19cBENetworkInterfacePCc);
+INCLUDE_ASM("be/beintnetwork", setRaceName__19cBENetworkInterfacePCc);
 #ifdef SKIP_ASM
-void cBENetworkInterface::func_0014EBB8(const char* str)
+void cBENetworkInterface::setRaceName(const char* str)
 {
     strcpy(networkOpt.Unknown498, str);
 }

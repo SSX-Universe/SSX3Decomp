@@ -1,6 +1,6 @@
 #include "common.h"
 
-INCLUDE_ASM("_UnknownLib/func_003D16F0", func_003D16F0);
+INCLUDE_ASM("_UnknownLib/func_003D16F0", PATH_event);
 #ifdef SKIP_ASM
 // A posted event copy: its times at 0 and 8.
 typedef struct {
@@ -35,21 +35,21 @@ extern unsigned char D_0044F42C;        // the path system is up
 extern int D_0044F430;                  // the selected id
 extern tUnknownPlayer* D_0044F420;      // the selected slot
 
-int func_003D5450(int index);                       // selects a slot
-tUnknownEvent* func_003D2068(tUnknownEvent* event); // copies an event into the selected slot's buffer
-int func_002AF370__Fv(void);                        // the time in milliseconds
+int PATHI_switchproject(int index);                       // selects a slot
+tUnknownEvent* PATHI_copyevent(tUnknownEvent* event); // copies an event into the selected slot's buffer
+int PATH_milliseconds__Fv(void);                        // the time in milliseconds
 
 static __inline__ unsigned int UnkHas(unsigned int a, unsigned int b) { return a & b; }
 
 // Posts a path event (PATH_postEvent in the DevvyDont decomp; name kept func_): bits 8-11 of the event number pick
 // the group, the low byte the event; the copy is queued on every slot of the same class and group. Returns 0, -8 when
 // nothing was queued, -13 for a bad event or a full list, -18 when the system is not ready.
-int func_003D16F0(unsigned int mask, short prog)
+int PATH_event(unsigned int mask, short prog)
 {
     int result = 0;
     unsigned int bit;
     unsigned int i;
-    if (D_0044F42C == 0 || D_0044F430 != 0 || func_003D5450(-1) == 0) {
+    if (D_0044F42C == 0 || D_0044F430 != 0 || PATHI_switchproject(-1) == 0) {
         return -18;
     }
     bit = 0x1000000 << ((prog & 0xF00) >> 8);
@@ -69,7 +69,7 @@ int func_003D16F0(unsigned int mask, short prog)
             continue;
         if (UnkHas(playerMask & 0xF0000000, mask) == 0)
             continue;
-        if (func_003D5450(i & 0xFF) == 0)
+        if (PATHI_switchproject(i & 0xFF) == 0)
             continue;
         header = D_0044F420->Unknown34;
         if (prog >= header->Unknown0F) {
@@ -80,7 +80,7 @@ int func_003D16F0(unsigned int mask, short prog)
         if (event->UnknownC & 0x20000000)
             continue;
         err = -8;
-        event = func_003D2068(event);
+        event = PATHI_copyevent(event);
         top = D_00517610[i].Unknown30;
         top &= 0xFF000000;
         for (k = 0; k < 4; k++) {
@@ -95,7 +95,7 @@ int func_003D16F0(unsigned int mask, short prog)
                 goto next;
             }
             err = 0;
-            event->Unknown0 = event->Unknown8 = func_002AF370__Fv();
+            event->Unknown0 = event->Unknown8 = PATH_milliseconds__Fv();
             D_00517610[k].UnknownDC[n] = event;
             n++;
             D_00517610[k].Unknown91C = n;

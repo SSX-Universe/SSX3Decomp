@@ -1,6 +1,6 @@
 #include "common.h"
 
-INCLUDE_ASM("_UnknownLib/func_003D2DF8", func_003D2DF8);
+INCLUDE_ASM("_UnknownLib/func_003D2DF8", PATH_loadsubbank);
 #ifdef SKIP_ASM
 // One part of a path's request table (12 bytes).
 typedef struct {
@@ -30,17 +30,17 @@ extern unsigned char D_0044F42C; // the path system is up
 extern int D_0044F430;           // the selected path id
 extern int D_0044F420;           // the selected path player
 
-int func_003D5450(int id);                          // selects the player
-tUnknownPathVoice* func_003D5290(int id);           // finds a path's voice
-tUnknownPathRequests* func_003D4A50(int id);        // gets a path's request table
-int func_003D3140(int id, int index);               // releases a request
+int PATHI_switchproject(int id);                          // selects the player
+tUnknownPathVoice* PATHI_gettrackptr(int id);           // finds a path's voice
+tUnknownPathRequests* PATHI_gettrackdata(int id);        // gets a path's request table
+int PATH_unloadsubbank(int id, int index);               // releases a request
 int func_002AE3A8(int id);                          // frees the oldest bank
 int func_002AE298(int sound, char* request, int index, int handle);
 
 // Requests part idx on a path voice, first evicting a buffered part when the voice's limits would be exceeded
 // (PATH_requestPart in DevvyDont's decomp; name kept func_). Returns -18 unless the path system is up and idle, 0 when
 // nothing was requested.
-int func_003D2DF8(int pathId, int idx, int userHandle)
+int PATH_loadsubbank(int pathId, int idx, int userHandle)
 {
     int ret = 0;
     tUnknownPathVoice* voice;
@@ -51,15 +51,15 @@ int func_003D2DF8(int pathId, int idx, int userHandle)
         if (D_0044F430 != 0) {
             return -18;
         }
-        if (func_003D5450(-1) != 0) {
+        if (PATHI_switchproject(-1) != 0) {
             goto ok;
         }
     }
     return -18;
 ok:
-    voice = func_003D5290(pathId);
+    voice = PATHI_gettrackptr(pathId);
     if (voice != 0) {
-        table = func_003D4A50(pathId);
+        table = PATHI_gettrackdata(pathId);
         entry = (tUnknownPathRequest*)(table + 1);
         entry += idx;
         if (table != 0 && table->Policy != 2) {
@@ -78,7 +78,7 @@ ok:
                     if (sel == idx) {
                         return 0;
                     }
-                    func_003D3140(pathId, sel);
+                    PATH_unloadsubbank(pathId, sel);
                 } else if (table->Policy == 0) {
                     func_002AE3A8(pathId);
                 }

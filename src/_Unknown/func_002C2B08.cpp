@@ -1,9 +1,9 @@
 #include "common.h"
 #include "thread.h"
 
-INCLUDE_ASM("_Unknown/func_002C2B08", func_002C2B08__Fi);
+INCLUDE_ASM("_Unknown/func_002C2B08", gameLinkYield__Fi);
 #ifdef SKIP_ASM
-void func_002C2B08(int unknown)
+void gameLinkYield(int unknown)
 {
     THREAD_yield(unknown);
 }

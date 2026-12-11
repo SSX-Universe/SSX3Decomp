@@ -85,7 +85,7 @@ void cScriptObjEvent::OnEndObjectUse(int playerId)
         cWScriptMan::TheWScriptMan->runFunc(mAbortWorldScripts[i].worldSectionID, mAbortWorldScripts[i].hashID);
     }
     if (mHasTriggeredSpeechEvents) {
-        cAudioInterface::bxAudio()->func_002A1BD0();
+        cAudioInterface::bxAudio()->OnEndObjectUse();
     }
     for (int i = 0; i < 4; i++) {
         int handle = mSounds[i].soundHandle;
@@ -170,7 +170,7 @@ void cScriptObjEvent::OnInSeqKeyEvent(cScriptPlayerEntity* pEntity, int type, fl
     for (i = 0; i < frame.numMusicEvent; i++) {
         tMusicEvent* music = &frame.pMusicEventArray[i];
         if (music->eventID != 0xFF) {
-            audio->func_0028E8C0(music->eventID, 0);
+            audio->OnScriptMusicEvent(music->eventID, 0);
         }
     }
     for (i = 0; i < frame.numSpeechEvent; i++) {
@@ -179,7 +179,7 @@ void cScriptObjEvent::OnInSeqKeyEvent(cScriptPlayerEntity* pEntity, int type, fl
             if (speech->eventID == 0x10) {
                 mCheckForStopOnSpeechEnd = true;
             } else {
-                audio->func_002A19D8(speech->eventID);
+                audio->OnInSeqKeyEvent(speech->eventID);
                 mHasTriggeredSpeechEvents = true;
             }
         }

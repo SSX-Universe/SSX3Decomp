@@ -24,29 +24,29 @@ struct tUnknownHUDRiderPart {
     virtual ~tUnknownHUDRiderPart();
     // Unnamed (see docs/unnamed_symbols.md): sets the positions at 0x00-0x1C and the rect at 0x20 from the
     // two rects.
-    void func_0020EC18(const tRect& rect, const tRect& area);
+    void setRect(const tRect& rect, const tRect& area);
     // Unnamed: on first use looks up the parts' icons (the D_004C8C58 table) and the "fefont" font, sets the
-    // shared "loaded" flag, then lays the part out with func_0020EC18. onCreateScreen calls it with the screen
+    // shared "loaded" flag, then lays the part out with setRect. onCreateScreen calls it with the screen
     // and the HUD element's rect.
-    void func_0020EB50(const tRect& rect, const tRect& area);
+    void layout(const tRect& rect, const tRect& area);
     // Unnamed (devvy: cHUDRadar::renderTracker): draws the course progress tracker for the rider: the percentage
     // done, arrows for the riders outside the window, the bar with its filled part, the riders and the course
     // markers.
-    void func_0020EDA0(cRider* rider);
+    void renderProgress(cRider* rider);
     // Unnamed (devvy: cHUDRadar::renderSplitTracker): the split-screen tracker, a line down one side of the rect at
     // 0x20 with the riders and course markers beside it. right: the line at the rect's left edge, icons to its right.
-    void func_0020FB40(cRider* rider, int right);
+    void renderTracker(cRider* rider, int right);
 
-    // Laid out by func_0020EC18. The bar runs from Unknown18 (the viewer's end of the window) up to Unknown14.
-    /* 0x00 */ t2Vector Unknown00; // the percentage text's centre (func_0020EC18 stores it as one t2Vector)
+    // Laid out by setRect. The bar runs from Unknown18 (the viewer's end of the window) up to Unknown14.
+    /* 0x00 */ t2Vector Unknown00; // the percentage text's centre (setRect stores it as one t2Vector)
     /* 0x08 */ float Unknown08; // the y of the arrows for riders ahead of the window
     /* 0x0C */ float Unknown0C; // the y of the arrows for riders behind it
     /* 0x10 */ float Unknown10; // the bar's centre x
     /* 0x14 */ float Unknown14; // the bar's far end (the top)
     /* 0x18 */ float Unknown18; // the bar's near end (the bottom)
-    /* 0x1C */ float Unknown1C; // pixels per unit of course distance (func_0020EDA0)
-    /* 0x20 */ tRect Unknown20; // the split-screen panel's rect (func_0020EC18 copies the area into it)
-    /* 0x30 */ float Unknown30; // pixels per unit of course distance (func_0020FB40)
+    /* 0x1C */ float Unknown1C; // pixels per unit of course distance (renderProgress)
+    /* 0x20 */ tRect Unknown20; // the split-screen panel's rect (setRect copies the area into it)
+    /* 0x30 */ float Unknown30; // pixels per unit of course distance (renderTracker)
     /* 0x34 */ int Unknown34; // the AI index the trackers last drew for
     // 0x38: vtable pointer
 };
@@ -231,7 +231,7 @@ public:
     // Both have PSP names (calcElemPos calls calcElemPosX and calcElemPosY; renderBitmap has the PSP signature).
     // Unnamed (no PSP equivalent; the PSP draws it inside onRender2D): the big radio box, HUD element 60's
     // background in three pieces and then its text lines. sideways: it slides in from the left, else from below.
-    void func_002204A0(const tHUDDef* defs, bool sideways);
+    void renderBigRadio(const tHUDDef* defs, bool sideways);
     void calcElemPos(t2Vector& out, const t2Vector& pos, const t2Vector& size, const t2Vector& scale, int alignX,
                      int alignY, int flags);
     void renderBitmap(cTextureElement* texture, const t2Vector& pos, const t2Vector& size, const t2Vector& scale,
@@ -284,7 +284,7 @@ public:
     void renderSpeed(const tHUDDef* defs, cRider* rider, int flags);
     // Unnamed (PS2 only): the collectible count of the current section (element 57 and its icon), grown while
     // alpha is under 0.44.
-    void func_0021F9B0(float alpha, const tHUDDef* defs, cRider* rider, int flags);
+    void renderSectionStatus(float alpha, const tHUDDef* defs, cRider* rider, int flags);
     // The current mission's icon and number (PSP name; inlined in the PSP build).
     void renderMissionIndicator(const tHUDDef* defs);
     // Draws text whose characters fly apart from its middle as t grows (PSP name and signature).

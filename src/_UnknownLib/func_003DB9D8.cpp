@@ -1,6 +1,6 @@
 #include "common.h"
 
-// A locale (.loc) file's header (little-endian fields); only what func_003DB9D8 reads is named.
+// A locale (.loc) file's header (little-endian fields); only what LOC_getinfo reads is named.
 struct tUnknownLocaleHeader {
     /* 0x00 */ char Unknown00[8];
     /* 0x08 */ unsigned char Flags[4]; // bit 0: has an index
@@ -25,13 +25,13 @@ static inline int get16(const void* field)
     return (q[1] << 8) | q[0];
 }
 
-INCLUDE_ASM("_UnknownLib/func_003DB9D8", func_003DB9D8__FPCci);
+INCLUDE_ASM("_UnknownLib/func_003DB9D8", LOC_getinfo__FPCci);
 #ifdef SKIP_ASM
 // A value of a locale file's header, read little-endian (LOCALE_getstate in DevvyDont's decomp; name kept func_):
 // state 0 the current language id, 1 the language count, 2 the current language's string count (its chunk's offset is
 // entry [language id] of the table after the header), 3 whether the file has an index (bit 0 of the flags); 0 for any
 // other state. cLocaleFile reads state 2. 93.5%: retail keeps the string count field pointer in its own register.
-int func_003DB9D8(const char* table, int state)
+int LOC_getinfo(const char* table, int state)
 {
     const tUnknownLocaleHeader* header = (const tUnknownLocaleHeader*)table;
     const tUnknownLocaleLanguage* language;

@@ -985,9 +985,9 @@ tGameAnimDataID cAIAnimEventMap::mapAIDToGAD(tAIAnimID anim, unsigned int filter
 }
 #endif
 
-INCLUDE_ASM("animation/rideranimbase", func_00311860__15cAIAnimEventMap9tAIAnimID);
+INCLUDE_ASM("animation/rideranimbase", getAnimName__15cAIAnimEventMap9tAIAnimID);
 #ifdef SKIP_ASM
-const char* cAIAnimEventMap::func_00311860(tAIAnimID anim)
+const char* cAIAnimEventMap::getAnimName(tAIAnimID anim)
 {
     return "--error--";
 }
@@ -1058,7 +1058,7 @@ INCLUDE_ASM("animation/rideranimbase", getAIAnimName__C14cRiderAnimBase9tAIAnimI
 #ifdef SKIP_ASM
 const char* cRiderAnimBase::getAIAnimName(tAIAnimID anim) const
 {
-    return cAIAnimEventMap::func_00311860(anim);
+    return cAIAnimEventMap::getAnimName(anim);
 }
 #endif
 

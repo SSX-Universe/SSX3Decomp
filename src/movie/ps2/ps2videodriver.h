@@ -48,7 +48,7 @@ public:
     virtual void ReDraw();
     virtual void CompleteDraw();
 
-    void func_002548D0(); // draws the frame
+    void DrawFrame(); // draws the frame
 
     /* 0x08 */ cGraphicsMan* m_pGrMan;
     /* 0x0C */ RCMP::FRAME* mFrame; // released by CompleteDraw
@@ -67,6 +67,6 @@ public:
 };
 
 // The exponent of value as a float: the base-2 log, rounded down.
-int func_00254350(int value);
+int log2(int value);
 
 #endif /* MOVIE_PS2_PS2VIDEODRIVER_H */

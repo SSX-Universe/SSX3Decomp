@@ -9,11 +9,11 @@ struct tUnknownSjisRange {
 extern tUnknownSjisRange kSjisAsciiRanges[]; // digits, upper case, lower case
 extern unsigned short kSjisPunctuation[];    // the punctuation, in ASCII order from the space
 
-INCLUDE_ASM("_Unknown/func_002C2338", func_002C2338__FUc);
+INCLUDE_ASM("_Unknown/func_002C2338", asciiToShiftJIS__FUc);
 #ifdef SKIP_ASM
 // The Shift-JIS full-width form of a printable ASCII character, with its bytes swapped (the lead byte first in
 // memory), or 0 for any other character. cMemCard_AsciiToShiftJIS calls it for each character.
-short func_002C2338(unsigned char ascii)
+short asciiToShiftJIS(unsigned char ascii)
 {
     int offset = 0;
     int range = 0;

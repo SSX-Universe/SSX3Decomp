@@ -1,6 +1,6 @@
 #include "common.h"
 
-INCLUDE_ASM("_UnknownLib/func_003D11B8", func_003D11B8);
+INCLUDE_ASM("_UnknownLib/func_003D11B8", PATH_status);
 #ifdef SKIP_ASM
 // The status block.
 typedef struct {
@@ -55,16 +55,16 @@ extern int D_0044F43C;                  // debug flags
 extern tUnknownPathPlayer* D_0044F420;  // the selected slot
 extern char D_00495B10[];               // "( %.8s ) PATH_status - currentrequest %d not found"
 
-int func_003D5450(int index);
-tUnknownPathVoice* func_003D5290(unsigned int id);
-int func_003D4BB0(unsigned int id);
+int PATHI_switchproject(int index);
+tUnknownPathVoice* PATHI_gettrackptr(unsigned int id);
+int PATHI_switchvoice(unsigned int id);
 int func_002AF2F0(int sound, int* offset, int* length, int unknown);
-void func_003D1658(const char* format, ...);
+void PATHI_printf(const char* format, ...);
 
 // Fills a status block for the path voice an id names: the node, part and position (PATH_status in the DevvyDont
 // decomp; name kept func_). Returns the current request, -8 without a voice or request, a sound error, or -18 when the
 // system is not ready.
-int func_003D11B8(unsigned int id, tUnknownPathStatus* info)
+int PATH_status(unsigned int id, tUnknownPathStatus* info)
 {
     int ret;
     tUnknownPathVoice* pathVoice;
@@ -77,7 +77,7 @@ int func_003D11B8(unsigned int id, tUnknownPathStatus* info)
     int len;
 
     ret = -8;
-    if (D_0044F42C == 0 || D_0044F430 != 0 || func_003D5450(-1) == 0) {
+    if (D_0044F42C == 0 || D_0044F430 != 0 || PATHI_switchproject(-1) == 0) {
         return -18;
     }
     info->Unknown00 = -1;
@@ -91,11 +91,11 @@ int func_003D11B8(unsigned int id, tUnknownPathStatus* info)
     info->Unknown1C = 0;
     info->Unknown24 = -1;
     info->Unknown28 = -1;
-    pathVoice = func_003D5290(id);
+    pathVoice = PATHI_gettrackptr(id);
     if (pathVoice == 0) {
         goto done;
     }
-    if (func_003D4BB0(id & 0xFF000000) != 0) {
+    if (PATHI_switchvoice(id & 0xFF000000) != 0) {
         ret = func_002AF2F0(pathVoice->Unknown54, &off, &len, 0);
         if (ret >= 0) {
             info->Unknown18 = len;
@@ -131,7 +131,7 @@ int func_003D11B8(unsigned int id, tUnknownPathStatus* info)
                 }
             }
             if (D_0044F43C & 0x100) {
-                func_003D1658(D_00495B10, pathVoice->UnknownDC, ret);
+                PATHI_printf(D_00495B10, pathVoice->UnknownDC, ret);
             }
         }
     }

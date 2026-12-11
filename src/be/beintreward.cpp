@@ -160,10 +160,10 @@ const tVideoInfo* cBERewardInterface::getVideos() const
 }
 #endif
 
-INCLUDE_ASM("be/beintreward", func_00156C70__C18cBERewardInterfaceiii);
+INCLUDE_ASM("be/beintreward", pickUnownedBolt__C18cBERewardInterfaceiii);
 #ifdef SKIP_ASM
 // Category 0 tests bit 0x100 as the second byte of the flags: probably a bit-field in the real record.
-int cBERewardInterface::func_00156C70(int profile, int character, int category) const
+int cBERewardInterface::pickUnownedBolt(int profile, int character, int category) const
 {
     cBEProfileLib& career = cBELibrary::getCareer(profile, character);
     cUnknownBoltDB* db = cBEBoltInterface::getBoltDB();
@@ -705,11 +705,11 @@ bool cBERewardInterface::isVideoOwned(int profile, int character, int index) con
 }
 #endif
 
-INCLUDE_ASM("be/beintreward", func_00157EA0__C18cBERewardInterfaceiii);
+INCLUDE_ASM("be/beintreward", isSongInPlayList__C18cBERewardInterfaceiii);
 #ifdef SKIP_ASM
 // Sits between isVideoOwned and isCheatCharOwned, where isSongOwned would go, but it tests the bits at 0xF78
 // (what getPlayList returns), not the owned bits that buySong sets, so it keeps a placeholder name.
-bool cBERewardInterface::func_00157EA0(int profile, int character, int song) const
+bool cBERewardInterface::isSongInPlayList(int profile, int character, int song) const
 {
     cBEProfileLib& record = cBELibrary::getCareer(profile, character);
     return (*reinterpret_cast<unsigned long*>(record.UnknownF78) >> song) & 1;
@@ -1309,9 +1309,9 @@ void cBERewardInterface::calculateUserTrackMedalRewards(int profile, int charact
     } else if (gameEvent >= 6 && gameEvent <= 11) {
         if (!cBELibrary::raceDB.cGamePath) {
             if (medal == 3) {
-                func_001E1DD0(peak, gameEvent, 0);
+                flagPeakEventMessage(peak, gameEvent, 0);
             } else if (medal == 2) {
-                func_001E1DD0(peak, gameEvent, 1);
+                flagPeakEventMessage(peak, gameEvent, 1);
             }
         }
     }
@@ -1345,7 +1345,7 @@ void cBERewardInterface::calculateUserTrackMedalRewards(int profile, int charact
             int event = gMedalsInfo[peak][trophy][i].Track;
             if (event == -1) {
                 if (!cBELibrary::raceDB.cGamePath) {
-                    func_001E1C10(peak);
+                    postPeakForeshadowMessage(peak);
                 }
                 break;
             }
@@ -1360,7 +1360,7 @@ void cBERewardInterface::calculateUserTrackMedalRewards(int profile, int charact
                                       static_cast<eBEMedalID>(getTrackMedal(profile, character, event, track)))) {
                 if (!hasRivalEvent) {
                     if (!cBELibrary::raceDB.cGamePath) {
-                        func_001E1C10(peak);
+                        postPeakForeshadowMessage(peak);
                     }
                     unlockPlayed = false;
                     unlockCompleted = false;
@@ -1389,7 +1389,7 @@ void cBERewardInterface::calculateUserTrackMedalRewards(int profile, int charact
                 }
             }
             if (!cBELibrary::raceDB.cGamePath) {
-                func_001E2370(peak);
+                setPeakForeshadowFlags(peak);
             }
         }
         if (unlockCompleted) {
@@ -1520,23 +1520,23 @@ void cBERewardInterface::awardUser(int profile, int character, int award) const
 
     switch (award) {
     case 0:
-        func_001E2578();
+        postAwardMessage38();
         cheatChar = 29;
         break;
     case 1:
-        func_001E2518();
+        postAwardMessage3C();
         cheatChar = 24;
         break;
     case 2:
-        func_001E2428(0);
+        postPeakCompleteMessage(0);
         cheatChar = 18;
         break;
     case 3:
-        func_001E2428(1);
+        postPeakCompleteMessage(1);
         cheatChar = 25;
         break;
     case 4:
-        func_001E2428(2);
+        postPeakCompleteMessage(2);
         cheatChar = 26;
         break;
     case 5:
@@ -1553,7 +1553,7 @@ void cBERewardInterface::awardUser(int profile, int character, int award) const
             awards.setAward(award, 3, poster);
         }
         if (award == 11) {
-            func_001E38B8(profile);
+            postPeakTrophyMessages(profile);
         }
         awardUserPeakPass(profile, character, award, kPEAK_2);
         break;
@@ -1572,7 +1572,7 @@ void cBERewardInterface::awardUser(int profile, int character, int award) const
             awards.setAward(award, 5, arts[i]);
         }
         if (award == 12) {
-            func_001E38B8(profile);
+            postPeakTrophyMessages(profile);
         }
         awardUserPeakPass(profile, character, award, kPEAK_3);
         break;
@@ -1590,13 +1590,13 @@ void cBERewardInterface::awardUser(int profile, int character, int award) const
         cheatChar = 21;
         break;
     case 17:
-        bolt[0] = func_00156C70(profile, character, 0);
+        bolt[0] = pickUnownedBolt(profile, character, 0);
         break;
     case 18:
-        bolt[0] = func_00156C70(profile, character, 1);
+        bolt[0] = pickUnownedBolt(profile, character, 1);
         break;
     case 19:
-        bolt[0] = func_00156C70(profile, character, 2);
+        bolt[0] = pickUnownedBolt(profile, character, 2);
         break;
     case 20:
     case 21:
@@ -1622,7 +1622,7 @@ void cBERewardInterface::awardUser(int profile, int character, int award) const
         cBEBoltInterface* items = static_cast<cBEBoltInterface*>(
             cBE::getBE()->getInterface(static_cast<eBE_Interface>(9)));
         awards.setAward(award, 9, bolt[0]);
-        items->func_0014B560(profile, character, bolt[0], 0);
+        items->buyBolt(profile, character, bolt[0], 0);
     }
     if (isMountainConquered(profile, character) && !isAwardReceived(profile, character, 0)) {
         awardUser(profile, character, 0);

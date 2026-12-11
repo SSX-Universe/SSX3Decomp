@@ -8,11 +8,11 @@
 #include "main/game.h"
 #include "replay/replay.h"
 
-INCLUDE_ASM("_Unknown/func_001E1550", func_001E1550__Fv);
+INCLUDE_ASM("_Unknown/func_001E1550", postRivalMessages__Fv);
 #ifdef SKIP_ASM
 // Posts the next rival message that is due: one of three for the first unopened peak whose rival event is open
 // and not yet played, first for the time events and then for the points events.
-void func_001E1550()
+void postRivalMessages()
 {
     if (SSXApp->getGame()->getReplay()->isPlayback()) {
         return;

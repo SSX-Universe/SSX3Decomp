@@ -1,6 +1,6 @@
 #include "common.h"
 
-INCLUDE_ASM("_UnknownLib/func_003D5968", func_003D5968);
+INCLUDE_ASM("_UnknownLib/func_003D5968", PATHI_finishfades);
 #ifdef SKIP_ASM
 typedef struct {
     char Unknown00[4];
@@ -21,13 +21,13 @@ typedef struct {
 } tUnknownPathPlayer;
 
 extern tUnknownPathPlayer* D_0044F420; // the selected path player
-int func_002AF428__Fi(int voice); // a voice's volume
+int PATHI_getplayervolume__Fi(int voice); // a voice's volume
 void func_002AF838(int voice);    // stops a voice
 void func_002AF6C0(int voice, int volume);
 
 // Settles the volume fades of the selected path player's voices in a mask, stopping voices that faded to silence
 // (devvy PATHI_settleFades; name kept func_).
-void func_003D5968(unsigned int mask)
+void PATHI_finishfades(unsigned int mask)
 {
     int i;
     tUnknownPathVoice* voice;
@@ -38,7 +38,7 @@ void func_003D5968(unsigned int mask)
         if (voice != 0 && !(((mask >> i) ^ 1) & 1) && voice->Unknown36 >= 0) {
             nodeVolume = voice->Unknown34 * voice->Unknown04 / 100;
             target = voice->Unknown0E;
-            if (target >= 0 && target * voice->Unknown04 / 100 != func_002AF428__Fi(voice->Unknown54)) {
+            if (target >= 0 && target * voice->Unknown04 / 100 != PATHI_getplayervolume__Fi(voice->Unknown54)) {
                 continue;
             }
             if (target >= 0 && voice->Unknown0E == 0) {

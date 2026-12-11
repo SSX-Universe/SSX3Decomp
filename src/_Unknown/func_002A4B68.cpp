@@ -1,11 +1,11 @@
 #include "common.h"
 #include "sound/ssxaudio.h"
 
-INCLUDE_ASM("_Unknown/func_002A4B68", func_002A4B68__9cSSXAudio);
+INCLUDE_ASM("_Unknown/func_002A4B68", StopTrackStartSpeech__9cSSXAudio);
 #ifdef SKIP_ASM
-void cSSXAudio::func_002A4B68()
+void cSSXAudio::StopTrackStartSpeech()
 {
-    if (GetMusicSys()->func_002B49E0() == 0x191) {
+    if (GetMusicSys()->MUSIC_GetState() == 0x191) {
         SPEECH_Purge(GetSpeechSys(), 0);
     }
 }

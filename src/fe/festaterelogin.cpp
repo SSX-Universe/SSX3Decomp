@@ -74,21 +74,21 @@ int cFEStateRelogin::onNetEvent(int event, void* data)
 
 INCLUDE_ASM("fe/festaterelogin", onPopupEvent__15cFEStateReloginP8cUIStateUi);
 #ifdef SKIP_ASM
-// Popup 0x102 is cFEStateNet's (func_001A9668); the rest go to the login screen.
+// Popup 0x102 is cFEStateNet's (onReloginPopupEvent); the rest go to the login screen.
 void cFEStateRelogin::onPopupEvent(cUIState* popup, unsigned int event)
 {
     if (popup->miMiscData == 0x102) {
-        func_001A9668(popup, event);
+        onReloginPopupEvent(popup, event);
     } else {
         cFEStateLogin::onPopupEvent(popup, event);
     }
 }
 #endif
 
-INCLUDE_ASM("fe/festaterelogin", func_001BF378__15cFEStateReloginP8cUIStateUi);
+INCLUDE_ASM("fe/festaterelogin", onNetConfigPopupEvent__15cFEStateReloginP8cUIStateUi);
 #ifdef SKIP_ASM
 // Accepting the popup drops back and opens the network configuration.
-void cFEStateRelogin::func_001BF378(cUIState* popup, unsigned int event)
+void cFEStateRelogin::onNetConfigPopupEvent(cUIState* popup, unsigned int event)
 {
     if (event == 0xF || event == 0x14) {
         cFEStateNet::onPopupEvent(popup, event);

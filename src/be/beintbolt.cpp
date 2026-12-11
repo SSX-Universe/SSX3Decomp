@@ -65,9 +65,9 @@ void cBEBoltInterface::setSlots(int profile, int character, const tBEProfileSlot
 }
 #endif
 
-INCLUDE_ASM("be/beintbolt", func_0014ACF8__16cBEBoltInterfaceii);
+INCLUDE_ASM("be/beintbolt", initSlots__16cBEBoltInterfaceii);
 #ifdef SKIP_ASM
-void cBEBoltInterface::func_0014ACF8(int profile, int character)
+void cBEBoltInterface::initSlots(int profile, int character)
 {
     getCareer(profile, character)->initSlots(character);
 }
@@ -126,10 +126,10 @@ tBEProfileSlot* cBEBoltInterface::getSlots(int rider, int* count)
 }
 #endif
 
-INCLUDE_ASM("be/beintbolt", func_0014AEA8__16cBEBoltInterfaceii);
+INCLUDE_ASM("be/beintbolt", markEquippedSlots__16cBEBoltInterfaceii);
 #ifdef SKIP_ASM
 // Remembers which slots are equipped (flag 4).
-void cBEBoltInterface::func_0014AEA8(int profile, int character)
+void cBEBoltInterface::markEquippedSlots(int profile, int character)
 {
     cBEProfileLib& career = cBELibrary::getCareer(profile, character);
     tBEProfileSlot* slot = career.Unknown290;
@@ -144,10 +144,10 @@ void cBEBoltInterface::func_0014AEA8(int profile, int character)
 }
 #endif
 
-INCLUDE_ASM("be/beintbolt", func_0014AF10__16cBEBoltInterface);
+INCLUDE_ASM("be/beintbolt", restoreEquippedSlots__16cBEBoltInterface);
 #ifdef SKIP_ASM
 // Equips again, in every career, what flag 4 remembers.
-void cBEBoltInterface::func_0014AF10()
+void cBEBoltInterface::restoreEquippedSlots()
 {
     for (int profile = 0; profile < 3; profile++) {
         for (int character = 0; character < 10; character++) {
@@ -205,17 +205,17 @@ bool cBEBoltInterface::toggleEquipped(int profile, int character, int boltID)
 }
 #endif
 
-INCLUDE_ASM("be/beintbolt", func_0014B170__16cBEBoltInterfaceiiii);
+INCLUDE_ASM("be/beintbolt", hasSlotFlags__16cBEBoltInterfaceiiii);
 #ifdef SKIP_ASM
-int cBEBoltInterface::func_0014B170(int profile, int character, int id, int mask)
+int cBEBoltInterface::hasSlotFlags(int profile, int character, int id, int mask)
 {
     return cBELibrary::getCareer(profile, character).hasSlotFlags(id, mask);
 }
 #endif
 
-INCLUDE_ASM("be/beintbolt", func_0014B1B0__16cBEBoltInterfaceiii);
+INCLUDE_ASM("be/beintbolt", hasSlotFlags__16cBEBoltInterfaceiii);
 #ifdef SKIP_ASM
-int cBEBoltInterface::func_0014B1B0(int rider, int id, int mask)
+int cBEBoltInterface::hasSlotFlags(int rider, int id, int mask)
 {
     int character = 0;
     int profile = getProfileIndex(rider, &character);
@@ -223,10 +223,10 @@ int cBEBoltInterface::func_0014B1B0(int rider, int id, int mask)
 }
 #endif
 
-INCLUDE_ASM("be/beintbolt", func_0014B218__16cBEBoltInterfaceiiiP14tBEProfileSlot);
+INCLUDE_ASM("be/beintbolt", getSlotsWithFlags__16cBEBoltInterfaceiiiP14tBEProfileSlot);
 #ifdef SKIP_ASM
 // Copies the slots with all of mask's flags into list and returns how many.
-int cBEBoltInterface::func_0014B218(int profile, int character, int mask, tBEProfileSlot* list)
+int cBEBoltInterface::getSlotsWithFlags(int profile, int character, int mask, tBEProfileSlot* list)
 {
     int num = cBELibrary::profileLib[profile][character].getNumSlots();
     tBEProfileSlot* slot = cBELibrary::profileLib[profile][character].getSlots();
@@ -241,9 +241,9 @@ int cBEBoltInterface::func_0014B218(int profile, int character, int mask, tBEPro
 }
 #endif
 
-INCLUDE_ASM("be/beintbolt", func_0014B290__16cBEBoltInterfaceiii);
+INCLUDE_ASM("be/beintbolt", getNumSlotsWithFlags__16cBEBoltInterfaceiii);
 #ifdef SKIP_ASM
-int cBEBoltInterface::func_0014B290(int profile, int character, int mask)
+int cBEBoltInterface::getNumSlotsWithFlags(int profile, int character, int mask)
 {
     int num = cBELibrary::profileLib[profile][character].getNumSlots();
     tBEProfileSlot* slot = cBELibrary::profileLib[profile][character].getSlots();
@@ -257,9 +257,9 @@ int cBEBoltInterface::func_0014B290(int profile, int character, int mask)
 }
 #endif
 
-INCLUDE_ASM("be/beintbolt", func_0014B2F8__16cBEBoltInterfacei);
+INCLUDE_ASM("be/beintbolt", getNumSelectableBolts__16cBEBoltInterfacei);
 #ifdef SKIP_ASM
-int cBEBoltInterface::func_0014B2F8(int charID)
+int cBEBoltInterface::getNumSelectableBolts(int charID)
 {
     int num = gBoltDB.getNumCharBolts(charID);
     tUnknownCharBolt* bolt = gBoltDB.getCharBolts(charID);
@@ -273,10 +273,10 @@ int cBEBoltInterface::func_0014B2F8(int charID)
 }
 #endif
 
-INCLUDE_ASM("be/beintbolt", func_0014B378__16cBEBoltInterfaceiP16tUnknownCharBolt);
+INCLUDE_ASM("be/beintbolt", getSelectableBolts__16cBEBoltInterfaceiP16tUnknownCharBolt);
 #ifdef SKIP_ASM
 // Copies the character's bolts with Unknown01 clear into list and returns how many.
-int cBEBoltInterface::func_0014B378(int charID, tUnknownCharBolt* list)
+int cBEBoltInterface::getSelectableBolts(int charID, tUnknownCharBolt* list)
 {
     int num = gBoltDB.getNumCharBolts(charID);
     tUnknownCharBolt* bolt = gBoltDB.getCharBolts(charID);
@@ -291,10 +291,10 @@ int cBEBoltInterface::func_0014B378(int charID, tUnknownCharBolt* list)
 }
 #endif
 
-INCLUDE_ASM("be/beintbolt", func_0014B478__16cBEBoltInterfaceii);
+INCLUDE_ASM("be/beintbolt", getEquippedBoltTotal__16cBEBoltInterfaceii);
 #ifdef SKIP_ASM
 // The sum of Unknown0C over the character's equipped bolt-ons.
-int cBEBoltInterface::func_0014B478(int profile, int character)
+int cBEBoltInterface::getEquippedBoltTotal(int profile, int character)
 {
     cBEProfileLib& career = cBELibrary::getCareer(profile, character);
     int num = gBoltDB.getNumCharBolts(character);
@@ -309,11 +309,11 @@ int cBEBoltInterface::func_0014B478(int profile, int character)
 }
 #endif
 
-INCLUDE_ASM("be/beintbolt", func_0014B560__16cBEBoltInterfaceiiii);
+INCLUDE_ASM("be/beintbolt", buyBolt__16cBEBoltInterfaceiiii);
 #ifdef SKIP_ASM
 // 98.8%, see docs/problematic_functions.md.
 // Marks a bolt-on (and those it comes with) owned; takes its price when pay is set. Returns the money left.
-int cBEBoltInterface::func_0014B560(int profile, int character, int boltID, int pay)
+int cBEBoltInterface::buyBolt(int profile, int character, int boltID, int pay)
 {
     cBEEconInterface* econ =
         static_cast<cBEEconInterface*>(cBE::getBE()->getInterface(kInt_Economy));
@@ -386,10 +386,10 @@ const char* cBEBoltInterface::getIconFile(int charID)
 }
 #endif
 
-INCLUDE_ASM("be/beintbolt", func_0014B7A8__16cBEBoltInterfaceiiPc);
+INCLUDE_ASM("be/beintbolt", getEquippedModelNames__16cBEBoltInterfaceiiPc);
 #ifdef SKIP_ASM
 // Writes the model file names of the equipped bolt-ons, without repeats.
-int cBEBoltInterface::func_0014B7A8(int profile, int character, char* paths)
+int cBEBoltInterface::getEquippedModelNames(int profile, int character, char* paths)
 {
     int count = 0;
     cUnknownBoltDB* db = cBEBoltInterface::getBoltDB();
@@ -399,7 +399,7 @@ int cBEBoltInterface::func_0014B7A8(int profile, int character, char* paths)
     for (int i = 0; i < num; i++, bolt++) {
         if (bolt->Unknown2C && (career->findSlot(bolt->BoltID)->Unknown2 & 0x10)) {
             char* path = &paths[count * 256];
-            if (func_0014B988(profile, character, bolt, path)) {
+            if (getBoltModelName(profile, character, bolt, path)) {
                 int j;
                 for (j = count - 1; j >= 0; j--) {
                     if (strcmp(path, &paths[j * 256]) == 0) {
@@ -415,18 +415,18 @@ int cBEBoltInterface::func_0014B7A8(int profile, int character, char* paths)
 }
 #endif
 
-INCLUDE_ASM("be/beintbolt", func_0014B920__16cBEBoltInterfaceiPc);
+INCLUDE_ASM("be/beintbolt", getEquippedModelNames__16cBEBoltInterfaceiPc);
 #ifdef SKIP_ASM
-int cBEBoltInterface::func_0014B920(int rider, char* paths)
+int cBEBoltInterface::getEquippedModelNames(int rider, char* paths)
 {
-    return func_0014B7A8(getProfileIndex(rider), getCharacterID(rider), paths);
+    return getEquippedModelNames(getProfileIndex(rider), getCharacterID(rider), paths);
 }
 #endif
 
-INCLUDE_ASM("be/beintbolt", func_0014B988__16cBEBoltInterfaceiiP16tUnknownCharBoltPc);
+INCLUDE_ASM("be/beintbolt", getBoltModelName__16cBEBoltInterfaceiiP16tUnknownCharBoltPc);
 #ifdef SKIP_ASM
 // A '$' in a model file name is a character that another equipped bolt-on of the same type fills in.
-bool cBEBoltInterface::func_0014B988(int profile, int character, tUnknownCharBolt* bolt, char* path)
+bool cBEBoltInterface::getBoltModelName(int profile, int character, tUnknownCharBolt* bolt, char* path)
 {
     signed char type = bolt->Unknown02[1];
     if (type == -1 || !bolt->Unknown2C) {
@@ -467,18 +467,18 @@ bool cBEBoltInterface::func_0014B988(int profile, int character, tUnknownCharBol
 }
 #endif
 
-INCLUDE_ASM("be/beintbolt", func_0014BBA0__16cBEBoltInterfaceiP16tUnknownCharBoltPc);
+INCLUDE_ASM("be/beintbolt", getBoltModelName__16cBEBoltInterfaceiP16tUnknownCharBoltPc);
 #ifdef SKIP_ASM
-bool cBEBoltInterface::func_0014BBA0(int rider, tUnknownCharBolt* bolt, char* path)
+bool cBEBoltInterface::getBoltModelName(int rider, tUnknownCharBolt* bolt, char* path)
 {
-    return func_0014B988(getProfileIndex(rider), getCharacterID(rider), bolt, path);
+    return getBoltModelName(getProfileIndex(rider), getCharacterID(rider), bolt, path);
 }
 #endif
 
-INCLUDE_ASM("be/beintbolt", func_0014BC18__16cBEBoltInterfaceiiPc);
+INCLUDE_ASM("be/beintbolt", getEquippedTextureNames__16cBEBoltInterfaceiiPc);
 #ifdef SKIP_ASM
 // Writes the Unknown28 file names of the equipped bolt-ons, without repeats.
-int cBEBoltInterface::func_0014BC18(int profile, int character, char* paths)
+int cBEBoltInterface::getEquippedTextureNames(int profile, int character, char* paths)
 {
     int count = 0;
     cUnknownBoltDB* db = cBEBoltInterface::getBoltDB();
@@ -512,11 +512,11 @@ void cBEBoltInterface::loadBoltDB()
 }
 #endif
 
-INCLUDE_ASM("be/beintbolt", func_0014BD98__16cBEBoltInterface);
+INCLUDE_ASM("be/beintbolt", equipFlaggedBolts__16cBEBoltInterface);
 #ifdef SKIP_ASM
-void cBEBoltInterface::func_0014BD98()
+void cBEBoltInterface::equipFlaggedBolts()
 {
-    gBoltDB.func_0014D068();
+    gBoltDB.equipFlaggedBolts();
 }
 #endif
 

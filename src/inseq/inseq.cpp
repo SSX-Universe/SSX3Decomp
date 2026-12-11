@@ -1344,10 +1344,10 @@ unsigned int cScriptPlayerEntity::GetDataSize()
 }
 #endif
 
-INCLUDE_ASM("inseq/inseq", func_002743C0__FPCc);
+INCLUDE_ASM("inseq/inseq", getRecordSize__FPCc);
 #ifdef SKIP_ASM
 // A record's size: its first word (unnamed).
-int func_002743C0(const char* record)
+int getRecordSize(const char* record)
 {
     return *reinterpret_cast<const int*>(record);
 }
@@ -1784,7 +1784,7 @@ const char* getEntity(const char* data, int index)
     const char* entity = data + *reinterpret_cast<const unsigned short*>(data + 2);
     while (index != 0) {
         index--;
-        entity += func_002743C0(entity);
+        entity += getRecordSize(entity);
     }
     return entity;
 }

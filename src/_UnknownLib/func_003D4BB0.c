@@ -1,6 +1,6 @@
 #include "common.h"
 
-INCLUDE_ASM("_UnknownLib/func_003D4BB0", func_003D4BB0);
+INCLUDE_ASM("_UnknownLib/func_003D4BB0", PATHI_switchvoice);
 #ifdef SKIP_ASM
 // Only what this function uses is declared (no source names).
 typedef struct {
@@ -32,7 +32,7 @@ static inline int selectSlot(int i)
 }
 
 // Selects the slot in use whose id equals the argument and returns the selected id, 0 when none matches.
-int func_003D4BB0(int id)
+int PATHI_switchvoice(int id)
 {
     int i;
     for (i = 0; i < 4; i++) {

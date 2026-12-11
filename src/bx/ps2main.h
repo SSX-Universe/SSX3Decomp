@@ -27,7 +27,7 @@ struct tUnknownIopLoader {
     // Shuts down the multi-thread SIF RPC (the counterpart of loadMsifRpc's MSIFRPC.IRX; no caller found).
     void exitMsifRpc(); // descriptive name
     // Starts a module looked up by name, behind a semaphore (doesn't use this).
-    void func_00319930();
+    void startPowerOffThread();
 };
 // The loader systemInit and initOnline use (unnamed gp data).
 extern tUnknownIopLoader* gpIopLoader;
@@ -52,7 +52,7 @@ void func_0031A268(int flags);
 #endif
 
 // Interrupt handler: saves the FPU registers and calls the function passed as its argument.
-int func_0031A490(int cause, void* arg, void* addr);
+int callWithFpuSaved(int cause, void* arg, void* addr);
 
 // The PS2 execution manager; the name is its allocation tag, "PS2ExecutionMan" (PSP: cPSPExecutionMan;
 // the July 17 prototype has cPS2ExecutionMan). It runs a timer thread, signalled from an interrupt

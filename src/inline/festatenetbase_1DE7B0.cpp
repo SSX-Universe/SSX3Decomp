@@ -26,9 +26,9 @@ INCLUDE_ASM("inline/festatenetbase_1DE7B0", fePathIsOnline__11cFEStateNet);
 
 INCLUDE_ASM("inline/festatenetbase_1DE7B0", func_001DE890__11cFEStateNet);
 
-INCLUDE_ASM("inline/festatenetbase_1DE7B0", func_001DE8A0__11cFEStateNeti);
+INCLUDE_ASM("inline/festatenetbase_1DE7B0", setPlayerOptionsShown__11cFEStateNeti);
 
-INCLUDE_ASM("inline/festatenetbase_1DE7B0", func_001DE8A8__11cFEStateNet);
+INCLUDE_ASM("inline/festatenetbase_1DE7B0", canProcessEvents__11cFEStateNet);
 
 // The default constructor (never called).
 INCLUDE_ASM("inline/festatenetbase_1DE7B0", __24cUnknownFEStateNet46B6F8);

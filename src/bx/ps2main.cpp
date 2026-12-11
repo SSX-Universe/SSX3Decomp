@@ -76,7 +76,7 @@ void cPS2ExecutionMan::init(int)
     StartThread(TimerThreadId, this);
 
     DisableIntc(3);
-    IntcHandlerId = AddIntcHandler2(3, func_0031A490, 0, reinterpret_cast<void*>(reinterpret_cast<unsigned int>(timerTick)));
+    IntcHandlerId = AddIntcHandler2(3, callWithFpuSaved, 0, reinterpret_cast<void*>(reinterpret_cast<unsigned int>(timerTick)));
     EnableIntc(3);
 }
 #endif

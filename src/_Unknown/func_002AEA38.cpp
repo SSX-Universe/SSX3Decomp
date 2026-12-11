@@ -10,13 +10,13 @@ struct tUnknownStreamSlot {
     /* 0x65 */ char Stopped;
 };
 extern tUnknownStreamSlot* D_004D3E98[];
-void func_002AEFA8(int arg);
+void PATHI_serviceplayers(int arg);
 
-// Reads field 0x50 of the music slot with the index, first running func_002AEFA8 when the slot is stopped (unnamed).
+// Reads field 0x50 of the music slot with the index, first running PATHI_serviceplayers when the slot is stopped (unnamed).
 extern "C" int func_002AEA38(int index)
 {
     if (D_004D3E98[index] && D_004D3E98[index]->Stopped) {
-        func_002AEFA8(0);
+        PATHI_serviceplayers(0);
     }
     return D_004D3E98[index]->Unknown50;
 }

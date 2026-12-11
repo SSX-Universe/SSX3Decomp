@@ -1,7 +1,7 @@
 #include "common.h"
 #include "string.h"
 
-INCLUDE_ASM("_Unknown/func_002AE138", func_002AE138__FP18tUnknownPathPlayer);
+INCLUDE_ASM("_Unknown/func_002AE138", resetPathPlayer__FP18tUnknownPathPlayer);
 #ifdef SKIP_ASM
 // A sound player slot of the sound server's player table (0x70 bytes; no source name, devvy: tPathPlayer). Only the
 // members this function sets are declared.
@@ -18,7 +18,7 @@ struct tUnknownPathPlayer {
 };
 
 // Unnamed: clears a player slot, then sets its handles to -1 and its dirty flag (+0x65).
-void func_002AE138(tUnknownPathPlayer* player)
+void resetPathPlayer(tUnknownPathPlayer* player)
 {
     memset(player, 0, sizeof(tUnknownPathPlayer));
     player->Unknown00 = -1;

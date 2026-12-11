@@ -119,7 +119,7 @@ void cWorldTriggerInstance::Update()
                 Reset();
                 return;
             }
-            attached = cAudioInterface::bxAudio()->func_0029B818(m_iSwapString, bank);
+            attached = cAudioInterface::bxAudio()->LoadTriggerBank(m_iSwapString, bank);
         }
         if (!gWorldTriggerManager->AfterCollisionTrigger(m_eAudioTrigger) ||
             gWorldTriggerManager->ObjectHit(m_iObjectRef)) {
@@ -536,7 +536,7 @@ bool cWorldTriggerManager::AdvancedTriggerToPatch(int trigger, int& patch, int& 
     flag = false;
     if (trigger == kAUDIO_TRIGGER_PA_Trigger) {
         flag = true;
-        result = cAudioInterface::bxAudio()->func_002A34D0(0, true, viewPort);
+        result = cAudioInterface::bxAudio()->FinishPASpeech(0, true, viewPort);
     }
     return result;
 }

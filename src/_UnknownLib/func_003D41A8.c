@@ -1,6 +1,6 @@
 #include "common.h"
 
-INCLUDE_ASM("_UnknownLib/func_003D41A8", func_003D41A8);
+INCLUDE_ASM("_UnknownLib/func_003D41A8", PATHI_queuenode);
 #ifdef SKIP_ASM
 typedef struct {
     int Unknown0;          // the offset
@@ -80,10 +80,10 @@ extern unsigned int D_0044F438; // the time now
 extern unsigned int D_0044F79C; // when the last follow-on was queued
 
 int func_002AEAA8(int sound, int index);
-int func_002AF428__Fi(int sound);
+int PATHI_getplayervolume__Fi(int sound);
 int func_002AE7A8(int sound, int hold, char* path, int offset, int length, int volume, int part, int flags);
-int func_003D3658(tUnknownPathNode* node, tUnknownPathTrack* track, tUnknownPathTiming* timing);
-int func_003D32B8(tUnknownPathTrack* track, tUnknownPathTiming* timing);
+int PATHI_calcwaitbeat(tUnknownPathNode* node, tUnknownPathTrack* track, tUnknownPathTiming* timing);
+int PATHI_beatinfo(tUnknownPathTrack* track, tUnknownPathTiming* timing);
 
 static inline tUnknownPathNode* PathNode(int index)
 {
@@ -92,7 +92,7 @@ static inline tUnknownPathNode* PathNode(int index)
 
 static inline void LeadTiming(tUnknownPathTrack* track, tUnknownPathTiming* timing)
 {
-    if (func_003D32B8(track, timing) < 0) {
+    if (PATHI_beatinfo(track, timing) < 0) {
         timing->Unknown04 = 0;
         timing->Unknown10 = 0xFFFFFFFF;
     }
@@ -115,7 +115,7 @@ static inline int PathOffset(int index)
 // 92.86%: same behaviour, see docs/problematic_functions.md. EA path library (C).
 // Queues the next piece of a track's current node on its stream, timed against the leading track when it follows
 // one. Returns the stream request, 0 when there is no node, or -9999 when it is too early.
-int func_003D41A8(tUnknownPathTrack* self)
+int PATHI_queuenode(tUnknownPathTrack* self)
 {
     tUnknownPathTrack* lead = 0;
     int offset;
@@ -156,7 +156,7 @@ int func_003D41A8(tUnknownPathTrack* self)
         } else if (self->part <= 0) {
             int value;
             picked = 1;
-            value = func_003D3658(node, lead, &timing);
+            value = PATHI_calcwaitbeat(node, lead, &timing);
             self->part = value;
             how = value << 27 >> 27;
             if (self->part <= 0) {
@@ -167,7 +167,7 @@ int func_003D41A8(tUnknownPathTrack* self)
 
         total = (int)(self->Unknown04 * 0.01 * self->Unknown34);
         if (total < 0) {
-            total = func_002AF428__Fi(self->sound);
+            total = PATHI_getplayervolume__Fi(self->sound);
         }
         self->next = PathNode(node->Unknown8 >> 20);
         self->length = self->Unknown44 = D_0044F420->lengths[node->Unknown0 - 1].Unknown4;

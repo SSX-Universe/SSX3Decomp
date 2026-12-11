@@ -56,7 +56,7 @@ public:
     // Whether a folder holds a listed item (for the two lists).
     int hasOwnedItems(cUnknownBoltDB* db, cBEProfileLib* profile, int folder); // descriptive name
     int isFolderSoldOut(cUnknownBoltDB* db, cBEProfileLib* profile, int folder); // descriptive name
-    bool func_0019BEE8(); // equips the selected item
+    bool equipSelectedItem(); // equips the selected item
     void initStorePreview();
     void switchEquipMode(); // switches between buying and equipping
     void cancelLargePreviewLoad(); // releases the preview file

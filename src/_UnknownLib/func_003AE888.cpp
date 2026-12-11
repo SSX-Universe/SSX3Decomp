@@ -2,8 +2,8 @@
 #include "movie/movieplayer.h"
 #include "realtimer.h"
 
-// Unnamed (src/_UnknownLib/func_003AEE98): sets the audio stream's speed (PSP PspAudioPlayer::SetSpeed).
-void func_003AEE98(void* audio, unsigned int speed);
+// Unnamed (src/_UnknownLib/SetAudioPitch): sets the audio stream's speed (PSP PspAudioPlayer::SetSpeed).
+void SetAudioPitch(void* audio, unsigned int speed);
 
 INCLUDE_ASM("_UnknownLib/func_003AE888", SetSpeed__Q24RCMP11PspAvPlayerUi);
 #ifdef SKIP_ASM
@@ -19,7 +19,7 @@ int RCMP::PspAvPlayer::SetSpeed(unsigned int speed)
         capped = speed;
     }
     if (Unknown00 != 0) {
-        func_003AEE98(Unknown00, capped);
+        SetAudioPitch(Unknown00, capped);
     }
     AV_MS_TIMER* timer = Unknown5C;
     unsigned int now = TIMER_gettick();

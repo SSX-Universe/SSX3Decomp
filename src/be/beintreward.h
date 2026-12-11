@@ -42,13 +42,13 @@ public:
 };
 
 // Popups for new awards, in files not identified yet (see docs/unnamed_symbols.md).
-void func_001E1C10(int peak);
-void func_001E1DD0(int peak, int gameEvent, int unknown);
-void func_001E2370(int peak);
-void func_001E2428(int peak);
-void func_001E2518();
-void func_001E2578();
-void func_001E38B8(int profile);
+void postPeakForeshadowMessage(int peak);
+void flagPeakEventMessage(int peak, int gameEvent, int unknown);
+void setPeakForeshadowFlags(int peak);
+void postPeakCompleteMessage(int peak);
+void postAwardMessage3C();
+void postAwardMessage38();
+void postPeakTrophyMessages(int profile);
 
 // The user awards, and the next medal levels worked out from them (see docs/unnamed_symbols.md).
 extern int gNextEarningsLimit;
@@ -89,7 +89,7 @@ public:
     bool isConceptArtOwned(int profile, int character, int index) const;
     bool isToyOwned(int profile, int character, int index) const;
     bool isVideoOwned(int profile, int character, int index) const;
-    bool func_00157EA0(int profile, int character, int song) const; // tests the 0xF78 play-list bits
+    bool isSongInPlayList(int profile, int character, int song) const; // tests the 0xF78 play-list bits
     bool isCheatCharOwned(int profile, int character, int cheatChar) const;
     int buyReward(int profile, int character, int kind, int index, bool charge) const;
     int buyVideo(int profile, int character, int video, bool charge) const;
@@ -107,7 +107,7 @@ public:
     /* 0x14 */ eBEMedalID mLastEventMedal; // size 0x18 (getThis allocates that much)
     // Picks a random bolt-on of one category (0-2), or one flagged 0x800, among those the career doesn't
     // have yet; -1 when there is none. See docs/unnamed_symbols.md.
-    int func_00156C70(int profile, int character, int category) const;
+    int pickUnownedBolt(int profile, int character, int category) const;
     int getNumUnownedBolts(int profile, int character) const; // descriptive name
     // A random reward of one kind that isn't owned yet, or -1.
     int getRandomLockedRewardIndex(int profile, int character, int kind) const;

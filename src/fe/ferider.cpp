@@ -167,7 +167,7 @@ void cFERider::queueLoadExtraTextures()
             tBEProfileSlot* item = index >= 0 ? &career->Unknown290[index] : 0;
             if (gpBoltFileIndexManager->getIndexA(mProfileIndex, item->Unknown0) < 0) {
                 char path[256];
-                if (equipment->func_0014B988(mProfileIndex, mCharID, bolt, path)) {
+                if (equipment->getBoltModelName(mProfileIndex, mCharID, bolt, path)) {
                     int file = files->requestFile(mCharID, path, 11, 1, 1);
                     gpBoltFileIndexManager->setIndexA(mProfileIndex, item->Unknown0, file);
                 }
@@ -338,7 +338,7 @@ void cFERider::compileModel()
 {
     mCompiledModel = true;
     cGraphicsMan::TheGraphicsMan->InitTextureFiles(0, 0);
-    cGraphicsMan::TheGraphicsMan->func_00369690(mNumTextureRefs, mTextureRefs);
+    cGraphicsMan::TheGraphicsMan->SetTexRefs(mNumTextureRefs, mTextureRefs);
     mpAnimModel->compile(true);
     mpRiderAnim = new ("RiderAnim", 0, 0) cRiderAnim;
     mpRiderAnim->linkToFERider(this);
@@ -415,7 +415,7 @@ void cFERider::render()
         }
         int hips = mpAnimModel->getBoneSkelIndex(0, "hips");
         t4Vector position = mpAnimModel->getSkelPose()[hips].P;
-        irradiance.func_00389CB8(&position, 1.0f);
+        irradiance.AddSunTerm(&position, 1.0f);
         cGraphicsMan::TheGraphicsMan->SetIrradiance(irradiance, 1);
         int layer = cGraphicsMan::TheGraphicsMan->CurrentDrawState()->getDrawLayer();
         if (static_cast<int>(mDrawLayer) >= 0) {
@@ -464,7 +464,7 @@ void cFERider::update()
             mpRiderAnim->expireAnimation();
         }
         updateModelPose();
-        func_002F1A08(mpAttachedEmitterFX);
+        updateAttachedEmitters(mpAttachedEmitterFX);
         func_002ECF78(mpBoltOnFX);
     }
 }
@@ -726,13 +726,13 @@ void cFERider::loadTextures(cBEProfileLib* career, int unknown1, int unknown2)
         tBEProfileSlot* item = index >= 0 ? &career->Unknown290[index] : 0;
         if (gpBoltFileIndexManager->getIndexA(mProfileIndex, item->Unknown0) < 0 && item->isEquipped()) {
             char path[256];
-            if (equipment->func_0014B988(mProfileIndex, mCharID, bolt, path)) {
+            if (equipment->getBoltModelName(mProfileIndex, mCharID, bolt, path)) {
                 int file = files->requestFile(mCharID, path, 11, unknown2, 1);
                 gpBoltFileIndexManager->setIndexA(mProfileIndex, item->Unknown0, file);
             }
         }
     }
-    files->func_0019E070(mCharID);
+    files->queueTextureFiles(mCharID);
 }
 #endif
 
@@ -817,7 +817,7 @@ void cFERider::loadModels(cBEProfileLib* career, tBEProfileSlot* previous, bool 
             }
         }
     }
-    files->func_0019DF20(mCharID);
+    files->queueModelFiles(mCharID);
 }
 #endif
 

@@ -31,11 +31,11 @@ struct tUnknownMusicSlot {
 
 extern tUnknownMusicSlot* D_004D3E98[];
 
-INCLUDE_ASM("_Unknown/func_002AEFA8", func_002AEFA8__Fi);
+INCLUDE_ASM("_Unknown/func_002AEFA8", PATHI_serviceplayers__Fi);
 #ifdef SKIP_ASM
 // Refreshes the status of the 24 music slots (or, with reset, only marks them dirty): elapsed and remaining time,
 // buffered amount, volume and the current request (devvy: pathxSND_refreshAll).
-void func_002AEFA8(int reset)
+void PATHI_serviceplayers(int reset)
 {
     SNDSYS_entercritical();
     for (int i = 0; i < 24; i++) {

@@ -1,7 +1,7 @@
 #include "common.h"
 
-void func_00266E30(void*);
-void func_00266E88(void*);
+void voipStartSession(void*);
+void voipStopSession(void*);
 
 INCLUDE_ASM("_Unknown/func_00266ED0", func_00266ED0);
 #ifdef SKIP_ASM
@@ -9,8 +9,8 @@ INCLUDE_ASM("_Unknown/func_00266ED0", func_00266ED0);
 extern "C" void func_00266ED0(void* obj)
 {
     if (static_cast<int*>(obj)[1] != 0)
-        func_00266E88(obj);
+        voipStopSession(obj);
     else
-        func_00266E30(obj);
+        voipStartSession(obj);
 }
 #endif

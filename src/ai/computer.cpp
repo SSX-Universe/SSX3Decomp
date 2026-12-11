@@ -82,9 +82,9 @@ void cComputer::Init()
 }
 #endif
 
-INCLUDE_ASM("ai/computer", func_00108F88__9cComputer);
+INCLUDE_ASM("ai/computer", reInit__9cComputer);
 #ifdef SKIP_ASM
-void cComputer::func_00108F88()
+void cComputer::reInit()
 {
     Init();
 }

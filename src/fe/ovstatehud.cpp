@@ -926,9 +926,9 @@ INCLUDE_RODATA("fe/ovstatehud", D_0047802C);
 
 extern const tARGB kGetCollectibleCountChangeColour;
 
-INCLUDE_ASM("fe/ovstatehud", func_0021F9B0__13cOVStateHUD1PfPCQ213cOVStateHUD1P7tHUDDefP6cRideri);
+INCLUDE_ASM("fe/ovstatehud", renderSectionStatus__13cOVStateHUD1PfPCQ213cOVStateHUD1P7tHUDDefP6cRideri);
 #ifdef SKIP_ASM
-void cOVStateHUD1P::func_0021F9B0(float alpha, const tHUDDef* defs, cRider* rider, int flags)
+void cOVStateHUD1P::renderSectionStatus(float alpha, const tHUDDef* defs, cRider* rider, int flags)
 {
     cSectionMan* sectionMan = SSXApp->getGame()->getSectionMan();
     eBELocationID location = sectionMan->mBELocationID;
@@ -1073,7 +1073,7 @@ void cOVStateHUD1P::renderSpeed(const tHUDDef* defs, cRider* rider, int flags)
 }
 #endif
 
-INCLUDE_ASM("fe/ovstatehud", func_002204A0__13cOVStateHUD1PPCQ213cOVStateHUD1P7tHUDDefb);
+INCLUDE_ASM("fe/ovstatehud", renderBigRadio__13cOVStateHUD1PPCQ213cOVStateHUD1P7tHUDDefb);
 #ifdef SKIP_ASM
 // The big radio text colours: lines past the song lines, the first line and the other song lines (runtime-initialised
 // tARGB globals in .bss, not yet named).
@@ -1084,7 +1084,7 @@ extern const tARGB kBigRadioTextSongColour;
 // Draws the big radio box at HUD element 60: the background (the left, middle and right pieces of mpGenTexElem[20]
 // to [22]), sliding in while mBigRadioBkgdAnimFrame is under 1, then the text lines, the first one in the HUD
 // font, aligned by the element's pivotX.
-void cOVStateHUD1P::func_002204A0(const tHUDDef* defs, bool sideways)
+void cOVStateHUD1P::renderBigRadio(const tHUDDef* defs, bool sideways)
 {
     t2Vector one;
     tARGB colour;

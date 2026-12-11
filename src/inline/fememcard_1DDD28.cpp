@@ -25,7 +25,7 @@ INCLUDE_ASM("inline/fememcard_1DDD28", isFormatPressed__10cFEMemCard);
 
 INCLUDE_ASM("inline/fememcard_1DDD28", callbackIsRetryPressed__10cFEMemCard);
 
-INCLUDE_ASM("inline/fememcard_1DDD28", func_001DDDC8__10cFEMemCard);
+INCLUDE_ASM("inline/fememcard_1DDD28", isActive__10cFEMemCard);
 
 INCLUDE_ASM("inline/fememcard_1DDD28", onCreateScreen__10cFEMemCard);
 

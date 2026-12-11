@@ -229,9 +229,9 @@ int cPS2GraphicsMan::GetDisplayBufferAddress()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/cPS2GraphicsMan_395288", func_00395550__15cPS2GraphicsMan);
+INCLUDE_ASM("_Unknown/cPS2GraphicsMan_395288", GetFrameBufferHeight__15cPS2GraphicsMan);
 #ifdef SKIP_ASM
-int cPS2GraphicsMan::func_00395550()
+int cPS2GraphicsMan::GetFrameBufferHeight()
 {
     return Unknown5A5C;
 }
@@ -269,9 +269,9 @@ void cPS2GraphicsMan::DisableFilter()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/cPS2GraphicsMan_395288", func_00395580__15cPS2GraphicsManf);
+INCLUDE_ASM("_Unknown/cPS2GraphicsMan_395288", SetFilterBrightness__15cPS2GraphicsManf);
 #ifdef SKIP_ASM
-void cPS2GraphicsMan::func_00395580(float brightness)
+void cPS2GraphicsMan::SetFilterBrightness(float brightness)
 {
     float level = 0.0f;
     float max = 2.0f;
@@ -282,19 +282,19 @@ void cPS2GraphicsMan::func_00395580(float brightness)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/cPS2GraphicsMan_395288", func_003955A8__15cPS2GraphicsMan);
+INCLUDE_ASM("_Unknown/cPS2GraphicsMan_395288", GetFilterBrightness__15cPS2GraphicsMan);
 #ifdef SKIP_ASM
-float cPS2GraphicsMan::func_003955A8()
+float cPS2GraphicsMan::GetFilterBrightness()
 {
     return Unknown59FC;
 }
 #endif
 
-INCLUDE_ASM("_Unknown/cPS2GraphicsMan_395288", func_003955B0__15cPS2GraphicsManPUlT1b);
+INCLUDE_ASM("_Unknown/cPS2GraphicsMan_395288", AddDMAToWorldNoVif__15cPS2GraphicsManPUlT1b);
 #ifdef SKIP_ASM
 // The body of AddDMAToWorld without the VifPtr step (DevvyDont's cPS2GraphicsMan_AddDMAToWorld, structure only):
 // queues the packet from start to end with the current draw state, unless the defer manager already holds 0xA28.
-void cPS2GraphicsMan::func_003955B0(unsigned long* start, unsigned long* end, bool flag)
+void cPS2GraphicsMan::AddDMAToWorldNoVif(unsigned long* start, unsigned long* end, bool flag)
 {
     sDrawState* drawState = m_pCurrentDrawState;
     cPS2DeferManager* deferMan = mpDeferMan;
@@ -350,9 +350,9 @@ void cPS2GraphicsMan::updateNetMat()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/cPS2GraphicsMan_395288", func_003956D8__15cPS2GraphicsMan);
+INCLUDE_ASM("_Unknown/cPS2GraphicsMan_395288", GetNumPathEvents__15cPS2GraphicsMan);
 #ifdef SKIP_ASM
-int cPS2GraphicsMan::func_003956D8()
+int cPS2GraphicsMan::GetNumPathEvents()
 {
     return NumPathEventsCur0;
 }
@@ -484,12 +484,12 @@ void cPS2GraphicsMan::RotateView(float angle, const t4Vector& axis)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/cPS2GraphicsMan_395288", func_00395ED8__15cPS2GraphicsManPv);
+INCLUDE_ASM("_Unknown/cPS2GraphicsMan_395288", CalcSortZ__15cPS2GraphicsManPv);
 #ifdef SKIP_ASM
 // The integer depth-sort key of a point: rebuilds the matrices first when they are stale, then on VU0 transforms the
 // point by the 0x58A0 matrix, scales its w by the vector at 0x5920 (w), clamps it to 0..its x and converts it
 // (DevvyDont's cPS2GraphicsMan_CalcSortZ, structure only; one hand-written block).
-int cPS2GraphicsMan::func_00395ED8(void* point)
+int cPS2GraphicsMan::CalcSortZ(void* point)
 {
     long sortZ;
     if (Unknown6B90 == 0) {
@@ -538,7 +538,7 @@ INCLUDE_ASM("_Unknown/cPS2GraphicsMan_395288", IsRenderReady__15cPS2GraphicsMan)
 #ifdef SKIP_ASM
 bool cPS2GraphicsMan::IsRenderReady()
 {
-    return func_003826E0();
+    return IsFrameReady();
 }
 #endif
 
@@ -546,7 +546,7 @@ INCLUDE_ASM("_Unknown/cPS2GraphicsMan_395288", IsRenderIdle__15cPS2GraphicsMan);
 #ifdef SKIP_ASM
 bool cPS2GraphicsMan::IsRenderIdle()
 {
-    return func_00382730();
+    return IsFlipIdle();
 }
 #endif
 
@@ -620,6 +620,6 @@ INCLUDE_ASM("_Unknown/cPS2GraphicsMan_395288", PageFlip__15cPS2GraphicsManb);
 #ifdef SKIP_ASM
 void cPS2GraphicsMan::PageFlip(bool flag)
 {
-    func_00382AF0(flag, true);
+    FlipDisplayBuffers(flag, true);
 }
 #endif

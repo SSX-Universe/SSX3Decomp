@@ -9,11 +9,11 @@
 #include "main/game.h"
 #include "replay/replay.h"
 
-INCLUDE_ASM("_Unknown/func_001E2A08", func_001E2A08__Fii);
+INCLUDE_ASM("_Unknown/func_001E2A08", postAggressionMessage__Fii);
 #ifdef SKIP_ASM
 // For another rider's character: once tick passes a random 15-22, posts a random message of the character's
 // category and sets its flag; if the flag is set already, clears it again while tick is below 5.
-void func_001E2A08(int character, int tick)
+void postAggressionMessage(int character, int tick)
 {
     if (SSXApp->getGame()->getReplay()->isPlayback()) {
         return;

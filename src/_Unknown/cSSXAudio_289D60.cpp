@@ -32,9 +32,9 @@ int cSSXAudio::GetCurrentSoundMode()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/cSSXAudio_289D60", func_00289DE0__9cSSXAudio);
+INCLUDE_ASM("_Unknown/cSSXAudio_289D60", TakeFEMovieRequest__9cSSXAudio);
 #ifdef SKIP_ASM
-int cSSXAudio::func_00289DE0()
+int cSSXAudio::TakeFEMovieRequest()
 {
     int value = Unknown6C88;
     Unknown6C88 = 0;

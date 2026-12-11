@@ -1,6 +1,6 @@
 #include "common.h"
 
-INCLUDE_ASM("_UnknownLib/func_003D1D28", func_003D1D28);
+INCLUDE_ASM("_UnknownLib/func_003D1D28", PATHI_serviceevent);
 #ifdef SKIP_ASM
 // One item of a path event (16 bytes).
 typedef struct {
@@ -29,13 +29,13 @@ typedef struct {
 
 extern tUnknownPathPlayer* D_0044F420; // the selected path player
 extern unsigned int D_0044F438;        // the path tick
-int func_003CFC30(tUnknownPathEvent* event, tUnknownPathItem* item); // runs an item, 0 when it isn't ready yet
+int PATHI_serviceaction(tUnknownPathEvent* event, tUnknownPathItem* item); // runs an item, 0 when it isn't ready yet
 
 // Runs the due items of a pending event of the selected path player and returns how many it got through
 // (PATHI_runEventItems in DevvyDont's decomp; name kept func_). An item time earlier than the event start is made
 // absolute by adding the tick, and an item whose time has passed is flagged skipped; the others are run by
-// func_003CFC30, and the first that isn't ready stops the walk.
-int func_003D1D28(int slot)
+// PATHI_serviceaction, and the first that isn't ready stops the walk.
+int PATHI_serviceevent(int slot)
 {
     tUnknownPathEvent* event = D_0044F420->Events[slot];
     unsigned int i = event->Index;
@@ -53,7 +53,7 @@ int func_003D1D28(int slot)
                 }
             }
             if (!(item->Flags & 0x4000000)) {
-                if (!func_003CFC30(event, item)) {
+                if (!PATHI_serviceaction(event, item)) {
                     break;
                 }
             }

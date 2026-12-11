@@ -48,8 +48,8 @@ public:
     virtual void updateSkip();
     // The handlers of popups 0x809, 0x80B and 0x80C (unnamed).
     virtual void func_001A4928(cUIState* popup, unsigned int event);
-    virtual void func_001A49A0(cUIState* popup, unsigned int event);
-    virtual void func_001A4B20(cUIState* popup, unsigned int event);
+    virtual void onBuddyOptionsPopupEvent(cUIState* popup, unsigned int event);
+    virtual void onPlayerOptionsPopupEvent(cUIState* popup, unsigned int event);
 
     // Unnamed (see docs/unnamed_symbols.md).
     int getRowIconType(int index); // descriptive name
@@ -72,12 +72,12 @@ public:
     int showBuddyInfo(int index); // descriptive name
     void showRowIcon(int index, int state); // descriptive name
     void setRowText(int index, const char* text, int miscData); // descriptive name
-    void func_001A66A8(int index, bool selected);
+    void colourRow(int index, bool selected);
     void redrawList(); // descriptive name
     void setSelectedRow(int index); // descriptive name
     void updateNextHint(); // descriptive name
     void remOldBuddies(); // descriptive name
-    void func_001A6F70();
+    void addMessageSenders();
     void showPresence(const char* record, bool unknown); // shows a buddy's presence
     void setRow(int row, const char* name, int index); // descriptive name
 
@@ -146,10 +146,10 @@ public:
     bool validateAccountName(); // descriptive name
     long validateFields(); // descriptive name
     bool validateEmail(); // descriptive name
-    void func_001AC9C0(cUIState* popup, unsigned int event);
-    void func_001ACA88(cUIState* popup, unsigned int event);
-    void func_001ACB48(cUIState* popup, unsigned int event);
-    void func_001ACCD0(cUIState* popup, unsigned int event);
+    void onEmailPopupEvent(cUIState* popup, unsigned int event);
+    void onVerifyPopupEvent(cUIState* popup, unsigned int event);
+    void onAccountMemPopupEvent(cUIState* popup, unsigned int event);
+    void onSaveAccountPopupEvent(cUIState* popup, unsigned int event);
     void onKeyboardDone(); // descriptive name
 
     /* 0x6D0 */ int Unknown6D0;
@@ -174,7 +174,7 @@ public:
     virtual void onWidgetEvent(cUIThing* widget, unsigned int event);
     virtual void setupHelp(cUIState* popup); // descriptive name
     virtual int onNetEvent(int event, void* data); // descriptive name
-    virtual void func_001AD9C8(cUIState* popup, unsigned int event); // slot 33
+    virtual void onDeletePersonaPopupEvent(cUIState* popup, unsigned int event); // slot 33
 
     // Unnamed (see docs/unnamed_symbols.md).
     void submitPersona(const char* name); // descriptive name

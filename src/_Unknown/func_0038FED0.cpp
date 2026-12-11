@@ -2,11 +2,11 @@
 #include "render/bxps2tex.h"
 #include <string.h>
 
-INCLUDE_ASM("_Unknown/func_0038FED0", func_0038FED0__10cPS2TexManiiPUcT3);
+INCLUDE_ASM("_Unknown/func_0038FED0", Swizzle4__10cPS2TexManiiPUcT3);
 #ifdef SKIP_ASM
-// Rearranges a whole 4-bit texture in 128x128 tiles through func_0038F9C0 (unnamed; no caller). Returns -1 when a
+// Rearranges a whole 4-bit texture in 128x128 tiles through Swizzle4Tile (unnamed; no caller). Returns -1 when a
 // side is not a power of two up to 1024.
-int cPS2TexMan::func_0038FED0(int width, int height, unsigned char* src, unsigned char* dst)
+int cPS2TexMan::Swizzle4(int width, int height, unsigned char* src, unsigned char* dst)
 {
     unsigned char tile[0x2000];
     unsigned char out[0x2000];
@@ -63,7 +63,7 @@ int cPS2TexMan::func_0038FED0(int width, int height, unsigned char* src, unsigne
                 srcRow += srcRowBytes * tilesX;
                 tileRow += 0x40;
             }
-            func_0038F9C0(0x80, 0x80, tile, out);
+            Swizzle4Tile(0x80, 0x80, tile, out);
             unsigned char* outRow = out;
             unsigned char* dstRow = dst + dstRowBytes * (tilesX << 5) * i + dstRowBytes * j;
             for (k = 0; k < dstRows; k++) {

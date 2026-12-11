@@ -66,7 +66,7 @@ public:
     static bool hasModifiedRules(int player);
     static void reset();
     // Unnamed (see docs/unnamed_symbols.md): swaps the two players' bragging rights.
-    static void func_0014F898();
+    static void swapBraggingRights();
 
     static tBERuleOptionDB mRules;
 };

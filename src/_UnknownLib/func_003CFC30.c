@@ -1,6 +1,6 @@
 #include "common.h"
 
-INCLUDE_ASM("_UnknownLib/func_003CFC30", func_003CFC30);
+INCLUDE_ASM("_UnknownLib/func_003CFC30", PATHI_serviceaction);
 #ifdef SKIP_ASM
 // One item of a path event (16 bytes).
 typedef struct {
@@ -83,14 +83,14 @@ extern unsigned int D_0044F438; // the path tick
 extern int D_0044F43C;          // the log flags
 extern char D_004959D0[];       // the bad node message
 
-tUnknownPathTrack* func_003D5290(int id);
-int func_003D32B8(tUnknownPathTrack* track, tUnknownPathTiming* timing);
-int func_003D41A8(tUnknownPathTrack* track);
-int func_003D3900(int id, int start, int vel);
-int func_003D0CC8(tUnknownPathTrack* track);
-void func_003D0C20(tUnknownPathItem* first, tUnknownPathItem* last);
-void func_003D0B78(tUnknownPathItem* first, int count, tUnknownPathItem* last);
-void func_003D1658(const char* format, ...);
+tUnknownPathTrack* PATHI_gettrackptr(int id);
+int PATHI_beatinfo(tUnknownPathTrack* track, tUnknownPathTiming* timing);
+int PATHI_queuenode(tUnknownPathTrack* track);
+int PATHI_enternode(int id, int start, int vel);
+int PATHI_trackstatus(tUnknownPathTrack* track);
+void PATHI_skiptoendwhile(tUnknownPathItem* first, tUnknownPathItem* last);
+void PATHI_conditiondone(tUnknownPathItem* first, int count, tUnknownPathItem* last);
+void PATHI_printf(const char* format, ...);
 void func_002AEC28(int sound);
 void func_002AF838(int sound);
 void func_002AF7A0(int sound, int pause);
@@ -98,18 +98,18 @@ void func_002AF4E0(int sound, int fx, int level);
 void func_002AF580(int sound, int value);
 int func_002AF480(int sound);
 int func_002AF4B0(int sound);
-void func_003D6378(tUnknownPathTrack* track, int target, int time);
-void func_003D63F8(tUnknownPathTrack* track, int target, int time);
-void func_003D6448(tUnknownPathTrack* track, int target, int time);
-void func_003D62C8(tUnknownPathTrack* track, int level);
-void* func_003D2068(void* event);
-int func_003D1F80(unsigned int id, void* event);
-void func_003D2218(void);
-void func_003D21C0(void* event, int on);
+void PATHI_customvolumefade(tUnknownPathTrack* track, int target, int time);
+void PATHI_customsfxfade(tUnknownPathTrack* track, int target, int time);
+void PATHI_customdrylevelfade(tUnknownPathTrack* track, int target, int time);
+void PATHI_volume(tUnknownPathTrack* track, int level);
+void* PATHI_copyevent(void* event);
+int PATHI_addevent(unsigned int id, void* event);
+void PATHI_clearalleventfilters(void);
+void PATHI_seteventfilter(void* event, int on);
 
 // 95.78%: same behaviour, see docs/problematic_functions.md. EA path library (C).
 // Runs one item of a path event on each track it names. Returns nonzero once the item is done.
-int func_003CFC30(tUnknownPathEvent* event, tUnknownPathItem* item)
+int PATHI_serviceaction(tUnknownPathEvent* event, tUnknownPathItem* item)
 {
     unsigned int data = item->data;
     int saved = D_0044F420->Unknown91C;
@@ -124,7 +124,7 @@ int func_003CFC30(tUnknownPathEvent* event, tUnknownPathItem* item)
         if (!(item->Unknown00 & (1 << i))) {
             continue;
         }
-        track = func_003D5290((item->Unknown00 & 0xFF000000 & D_0044F420->Unknown30) | (1 << i));
+        track = PATHI_gettrackptr((item->Unknown00 & 0xFF000000 & D_0044F420->Unknown30) | (1 << i));
         if (!track) {
             continue;
         }
@@ -137,7 +137,7 @@ int func_003CFC30(tUnknownPathEvent* event, tUnknownPathItem* item)
         case 3: { // wait for a point in the track
             unsigned int mode;
             func_002AEC28(track->sound);
-            if (func_003D32B8(track, &timing) < 0) {
+            if (PATHI_beatinfo(track, &timing) < 0) {
                 break;
             }
             ((unsigned char*)&item->Flags)[1] = 2;
@@ -187,7 +187,7 @@ int func_003CFC30(tUnknownPathEvent* event, tUnknownPathItem* item)
             }
             if (target < 0 || *(unsigned short*)(D_0044F420->data + 0x12) < target) {
                 if (D_0044F43C & 0x20) {
-                    func_003D1658(D_004959D0, target);
+                    PATHI_printf(D_004959D0, target);
                 }
                 target = -1;
             } else if (target == -0x21) {
@@ -212,14 +212,14 @@ int func_003CFC30(tUnknownPathEvent* event, tUnknownPathItem* item)
             if (data & 0x1000000) {
                 func_002AF838(track->sound);
             } else if (track->Unknown4C && !track->Unknown2F) {
-                func_003D0CC8(track);
+                PATHI_trackstatus(track);
                 if (track->state != 2 && track->state != 5) {
                     result = -9999;
                 }
             }
             if (result != -9999) {
-                track->node = func_003D3900(current, target, track->Unknown01);
-                result = func_003D41A8(track);
+                track->node = PATHI_enternode(current, target, track->Unknown01);
+                result = PATHI_queuenode(track);
             }
             if (result >= 0) {
                 item->Flags |= 0x4000000;
@@ -237,19 +237,19 @@ int func_003CFC30(tUnknownPathEvent* event, tUnknownPathItem* item)
         case 6:
             D_0044F420->Unknown14 = data >> 16;
             D_0044F420->Unknown18 = (int)(data << 17) >> 25;
-            func_003D6378(track, (signed char)data, (int)(data << 17) >> 25);
+            PATHI_customvolumefade(track, (signed char)data, (int)(data << 17) >> 25);
             item->Flags |= 0x4000000;
             break;
         case 11:
             D_0044F420->Unknown1C = data >> 16;
             D_0044F420->Unknown20 = (int)(data << 17) >> 25;
-            func_003D63F8(track, (signed char)data, (int)(data << 17) >> 25);
+            PATHI_customsfxfade(track, (signed char)data, (int)(data << 17) >> 25);
             item->Flags |= 0x4000000;
             break;
         case 16:
             D_0044F420->Unknown24 = data >> 16;
             D_0044F420->Unknown28 = (int)(data << 17) >> 25;
-            func_003D6448(track, (signed char)data, (int)(data << 17) >> 25);
+            PATHI_customdrylevelfade(track, (signed char)data, (int)(data << 17) >> 25);
             item->Flags |= 0x4000000;
             break;
         case 7:
@@ -261,8 +261,8 @@ int func_003CFC30(tUnknownPathEvent* event, tUnknownPathItem* item)
             item->Flags |= 0x4000000;
             break;
         case 12: {
-            void* next = func_003D2068(D_0044F420->data + D_0044F420->eventOffsets[(signed char)data] * 4);
-            func_003D1F80(D_0044F420->Unknown30, next);
+            void* next = PATHI_copyevent(D_0044F420->data + D_0044F420->eventOffsets[(signed char)data] * 4);
+            PATHI_addevent(D_0044F420->Unknown30, next);
             item->Flags |= 0x4000000;
             break;
         }
@@ -270,16 +270,16 @@ int func_003CFC30(tUnknownPathEvent* event, tUnknownPathItem* item)
         case 14:
         case 15:
             if ((signed char)data == -1) {
-                func_003D2218();
+                PATHI_clearalleventfilters();
             } else {
-                func_003D21C0(D_0044F420->data + D_0044F420->eventOffsets[(signed char)data] * 4,
+                PATHI_seteventfilter(D_0044F420->data + D_0044F420->eventOffsets[(signed char)data] * 4,
                               (signed char)(data >> 8));
             }
             item->Flags |= 0x4000000;
             break;
         case 9:
             track->Unknown34 = data;
-            func_003D62C8(track, track->Unknown04);
+            PATHI_volume(track, track->Unknown04);
             item->Flags |= 0x4000000;
             break;
         case 10: // set a variable
@@ -301,7 +301,7 @@ int func_003CFC30(tUnknownPathEvent* event, tUnknownPathItem* item)
                 item->Flags |= 0x4000000;
                 break;
             case 1: {
-                int state = func_003D0CC8(track);
+                int state = PATHI_trackstatus(track);
                 if (data == 5) {
                     if (state == 2) {
                         item->Flags |= 0x4000000;
@@ -566,14 +566,14 @@ int func_003CFC30(tUnknownPathEvent* event, tUnknownPathItem* item)
             }
             }
             if (!(item->Flags & 0x4000000)) {
-                func_003D0C20(item, (tUnknownPathItem*)((char*)event + (event->Unknown0E & 0x3F) * 0x10));
+                PATHI_skiptoendwhile(item, (tUnknownPathItem*)((char*)event + (event->Unknown0E & 0x3F) * 0x10));
             }
             if (item->Flags & 0x400000) {
                 item->Flags = (item->Flags & ~0x4000000) | (((((int)item->Flags >> 26) ^ 1) & 1) << 26);
             }
             if ((item->Flags & 0x300000) == 0x100000 || (item->Flags & 0x300000) == 0x200000) {
                 if (item->Flags & 0x4000000) {
-                    func_003D0B78(item, (item->Flags >> 26) & 1,
+                    PATHI_conditiondone(item, (item->Flags >> 26) & 1,
                                   (tUnknownPathItem*)((char*)event + (event->Unknown0E & 0x3F) * 0x10));
                 }
                 item->Flags |= 0x4000000;

@@ -39,35 +39,35 @@ tUnknownMessageList* getMessageList();
 bool getMessageFlag(int flag);
 void setMessageFlag(int flag, bool value);
 // Adds a message by its title and text string IDs.
-void func_001E3510(unsigned int titleId, unsigned int msgId);
+void addMessage(unsigned int titleId, unsigned int msgId);
 // The number of unread messages.
 int getNumUnreadMessages();
 // Whether the first rider's message list can take a new message.
 bool canPostMessage(int titleId, int messageId); // both ignored
 // Posts the peak earnings-target messages for the first rider (see docs/unnamed_symbols.md).
-void func_001E3760(int rider, int amount);
+void postEarningsTargetMessages(int rider, int amount);
 // Posts the peak trophy messages for the first rider (see docs/unnamed_symbols.md).
-void func_001E38B8(int rider);
+void postPeakTrophyMessages(int rider);
 // The position of a record among the message center's type-4 messages, or 0xFF.
-unsigned char func_001E3680(int item);
-// Unnamed global (see docs/unnamed_symbols.md): when set, func_001E3680 returns its argument unchanged.
+unsigned char getMessagePosition(int item);
+// Unnamed global (see docs/unnamed_symbols.md): when set, getMessagePosition returns its argument unchanged.
 extern int gMessageCenterSeriesMode;
 // Unnamed global (see docs/unnamed_symbols.md): set while the message center is shown.
 extern int gMessageCenterOpen;
 extern int gMessageCategoriesInit; // set once initMessageCategories has run
-extern int gLastMessageUpdateTick; // the tick of the last func_001E14C0(1)
+extern int gLastMessageUpdateTick; // the tick of the last postDueCategoryMessages(1)
 void initMessageCategories();
-void func_001E14C0(int unknown);
-void func_001E2648(int location, int rank);
-void func_001E2828(int location, int rank);
-void func_001E1548(int category); // empty
+void postDueCategoryMessages(int unknown);
+void postRaceRankMessage(int location, int rank);
+void postFreestyleRankMessage(int location, int rank);
+void postCategoryMessage(int category); // empty
 bool isMessageFromChar(int sender, int character);
 int pickRandomMessage(tUnknownMessageCategory* category, int character);
-void func_001E20D0(int peak, int second);
+void postPeakMessage(int peak, int second);
 int getCharMessageCategory(int index);
-void func_001E2220(int peak, int second);
-void func_001E1EB8();
-void func_001E2A08(int character, int tick);
+void postPeakMessage2(int peak, int second);
+void postFlaggedPeakMessages();
+void postAggressionMessage(int character, int tick);
 
 // The career message center overlay (screen 112messagecenter). No PSP class: unnamed methods keep placeholders.
 class cOVState_MESSAGECENTER : public cOVState {
@@ -88,7 +88,7 @@ public:
     void updateMessageCounts(); // descriptive name
     void hideWidgetSafe(cUIThing* thing); // descriptive name
     void showWidgetSafe(cUIThing* thing); // descriptive name
-    void func_001E48B0();
+    void updateMessageCount();
     unsigned char getSeriesPosition(int record); // descriptive name
     void func_001E4C78(int item, int row, int record, unsigned char variant);
     void func_001E4F70(int row, int record, unsigned char variant);

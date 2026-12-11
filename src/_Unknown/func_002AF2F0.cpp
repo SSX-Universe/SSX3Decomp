@@ -14,9 +14,9 @@ struct tUnknownStreamSlot {
     /* 0x65 */ char Stopped;
 };
 extern tUnknownStreamSlot* D_004D3E98[];
-void func_002AEFA8(int arg);
+void PATHI_serviceplayers(int arg);
 
-// Reads two fields of the music slot with the index (running func_002AEFA8(0) first when it is stopped) and
+// Reads two fields of the music slot with the index (running PATHI_serviceplayers(0) first when it is stopped) and
 // returns the field at 0x60, or the one at 0x5C when that is 0; -8 for an empty slot (unnamed).
 extern "C" int func_002AF2F0(int index, int* out48, int* out4C)
 {
@@ -25,7 +25,7 @@ extern "C" int func_002AF2F0(int index, int* out48, int* out4C)
         return -8;
     }
     if (slot->Stopped) {
-        func_002AEFA8(0);
+        PATHI_serviceplayers(0);
     }
     *out48 = slot->Unknown48;
     *out4C = slot->Unknown4C;

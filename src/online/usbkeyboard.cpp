@@ -32,7 +32,7 @@ INCLUDE_ASM("online/usbkeyboard", __12cUsbKeyboard);
 cUsbKeyboard::cUsbKeyboard()
 {
     mbInitialised = 0;
-    if (func_003F61D0(0, 0, D_005371D0, func_002668A8, 0) >= 0) {
+    if (func_003F61D0(0, 0, D_005371D0, initKeyboard, 0) >= 0) {
         mbInitialised = 1;
     }
     MEM_fill(this, 0, 0x460);
@@ -50,9 +50,9 @@ cUsbKeyboard::~cUsbKeyboard()
 }
 #endif
 
-INCLUDE_ASM("online/usbkeyboard", func_002668A8__Fii);
+INCLUDE_ASM("online/usbkeyboard", initKeyboard__Fii);
 #ifdef SKIP_ASM
-void func_002668A8(int keyboard, int unknown)
+void initKeyboard(int keyboard, int unknown)
 {
     func_003F6358(keyboard, unknown);
     func_0040C7C0(keyboard, 0);
@@ -62,7 +62,7 @@ void func_002668A8(int keyboard, int unknown)
 
 INCLUDE_RODATA("online/usbkeyboard", D_00481090);
 
-INCLUDE_ASM("online/usbkeyboard", func_002668E8__12cUsbKeyboard);
+INCLUDE_ASM("online/usbkeyboard", poll__12cUsbKeyboard);
 #ifdef SKIP_ASM
 
 static inline int ringIndex(int count)
@@ -70,7 +70,7 @@ static inline int ringIndex(int count)
     return count % 64;
 }
 
-void cUsbKeyboard::func_002668E8()
+void cUsbKeyboard::poll()
 {
     if (!mbInitialised) {
         return;

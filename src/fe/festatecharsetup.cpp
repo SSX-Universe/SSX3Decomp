@@ -38,7 +38,7 @@
 #include "animation/animmodel.h"
 
 // A trick name's display string (a lookup in the gStrTrickNameGrab table; see docs/unnamed_symbols.md).
-const char* func_00116938(int name);
+const char* getGrabTrickName(int name);
 extern cUISoundInterface gUISoundNull; // the silent default sound interface
 
 // The character at each place in the names menu (see docs/unnamed_symbols.md).
@@ -596,7 +596,7 @@ void cFEStateCharSetup::updateWidget()
     cRealFE* apt = SSXApp->m_pAptFE;
     t4Vector eye(0.0f, 200.0f, 0.0f, 1.0f);
     t4Vector target(0.0f, 0.0f, 0.0f, 1.0f);
-    apt->mCamera.func_0015E050(eye, target);
+    apt->mCamera.lookAt(eye, target);
     apt->mCamera.View = deg2rad(25.0f);
     show3DCharacter(1);
     Unknown048 = 1;
@@ -872,9 +872,9 @@ cFEStateUberTrick::cFEStateUberTrick(cUIEngine* engine, char userNum) : cFEState
 }
 #endif
 
-INCLUDE_ASM("fe/festatecharsetup", func_00183B08__17cFEStateUberTrick);
+INCLUDE_ASM("fe/festatecharsetup", showChooseHelp__17cFEStateUberTrick);
 #ifdef SKIP_ASM
-void cFEStateUberTrick::func_00183B08()
+void cFEStateUberTrick::showChooseHelp()
 {
     cUIThing* thing;
 
@@ -900,9 +900,9 @@ void cFEStateUberTrick::func_00183B08()
 }
 #endif
 
-INCLUDE_ASM("fe/festatecharsetup", func_00183C08__17cFEStateUberTrick);
+INCLUDE_ASM("fe/festatecharsetup", showCustomHelp__17cFEStateUberTrick);
 #ifdef SKIP_ASM
-void cFEStateUberTrick::func_00183C08()
+void cFEStateUberTrick::showCustomHelp()
 {
     cUIThing* thing;
 
@@ -1058,14 +1058,14 @@ void cFEStateUberTrick::sizeButtonIcons()
 
     cBEBAGTInterface* bagt = static_cast<cBEBAGTInterface*>(cBE::getBE()->getInterface(kInt_BAGT));
     int count;
-    tUnknownUberVar* vars = bagt->func_0014FF90(mUserNum, grab, &count);
+    tUnknownUberVar* vars = bagt->getUberVariants(mUserNum, grab, &count);
     int chosen = bagt->chooseUberVar(mUserNum, grab, true);
     int shown = 0;
     for (int i = 0; i < count; i++) {
-        if (bagt->func_00150048(mUserNum, grab, i)) {
+        if (bagt->isUberVariantAvailable(mUserNum, grab, i)) {
             cUIText* text = trickTexts[shown];
             if (text) {
-                text->setAsciiString(func_00116938(vars[i].Name));
+                text->setAsciiString(getGrabTrickName(vars[i].Name));
                 text->setVisible(true);
                 text->setStatic(false);
                 text->setMiscData(i);
@@ -1073,7 +1073,7 @@ void cFEStateUberTrick::sizeButtonIcons()
             cUIIcon* icon = checkIcons[shown];
             if (icon) {
                 icon->setVisible(true);
-                if (bagt->func_0014FFB8(mUserNum, grab, i)) {
+                if (bagt->isUberVariantNew(mUserNum, grab, i)) {
                     icon->setElement(mpDollarElem);
                 } else if (chosen == i) {
                     icon->setElement(mpCheckboxElem);
@@ -1181,7 +1181,7 @@ void cFEStateUberTrick::updateTrickMenu()
     char trick = mpTrickMenu->getSelected()->getMiscData();
     int count;
     tUnknownUberVar* vars =
-        static_cast<cBEBAGTInterface*>(cBE::getBE()->getInterface(kInt_BAGT))->func_0014FF90(mUserNum, grab, &count);
+        static_cast<cBEBAGTInterface*>(cBE::getBE()->getInterface(kInt_BAGT))->getUberVariants(mUserNum, grab, &count);
     cUIScreen* screen = static_cast<cUIScreen*>(mScreens.first());
     cUIText* cost = static_cast<cUIText*>(screen->getObjectByHashName(GetHashValue32("cost_num")));
     if (cost) {
@@ -1301,7 +1301,7 @@ void cFEStateUberTrick::onCreateScreen()
     cRealFE* apt = SSXApp->m_pAptFE;
     t4Vector eye(0.0f, 660.0f, 80.0f, 1.0f);
     t4Vector target(0.0f, 0.0f, 80.0f, 1.0f);
-    apt->mCamera.func_0015E050(eye, target);
+    apt->mCamera.lookAt(eye, target);
     apt->mCamera.View = deg2rad(25.0f);
     mpEmptyBoxElem = getEngine()->getElement(GetHashValue32("empty box"));
     mpCheckboxElem = getEngine()->getElement(GetHashValue32("checkbox"));
@@ -1338,7 +1338,7 @@ INCLUDE_ASM("fe/festatecharsetup", onGainFocus__17cFEStateUberTrickP8cUIState);
 #ifdef SKIP_ASM
 void cFEStateUberTrick::onGainFocus(cUIState* state)
 {
-    func_00183B08();
+    showChooseHelp();
     if (mpMainMenu) {
         mpMainMenu->setFocus(true);
     }
@@ -1402,7 +1402,7 @@ void cFEStateUberTrick::onPopupEvent(cUIState* popup, unsigned int event)
             char grab = mpMainMenu->getSelected()->getMiscData();
             char trick = mpTrickMenu->getSelected()->getMiscData();
             cBEBAGTInterface* bagt = static_cast<cBEBAGTInterface*>(cBE::getBE()->getInterface(kInt_BAGT));
-            bagt->func_0014FE08(mUserNum, grab, trick);
+            bagt->clearUberVariantNew(mUserNum, grab, trick);
             bagt->submit();
             cUIText* help = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("helptext_custom")));
             if (help) {
@@ -1481,7 +1481,7 @@ void cFEStateUberTrick::onWidgetEvent(cUIThing* widget, unsigned int event)
             mpMainMenu->setFocus(false);
             mpTrickMenu->setSelectedByIndex(0);
             mpTrickMenu->setFocus(true);
-            func_00183C08();
+            showCustomHelp();
             costVisible(true);
             previewVisible(true);
         } else if (widget->mpParent == mpTrickMenu) {
@@ -1494,12 +1494,12 @@ void cFEStateUberTrick::onWidgetEvent(cUIThing* widget, unsigned int event)
             char trick = trickItem->getMiscData();
             cBEBAGTInterface* bagt = static_cast<cBEBAGTInterface*>(cBE::getBE()->getInterface(kInt_BAGT));
             cBENewRaceInterface* race = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
-            if (bagt->func_00150048(mUserNum, grab, trick) && !bagt->func_0014FFB8(mUserNum, grab, trick)) {
-                bagt->func_0014FD80(mUserNum, grab, trick);
+            if (bagt->isUberVariantAvailable(mUserNum, grab, trick) && !bagt->isUberVariantNew(mUserNum, grab, trick)) {
+                bagt->setSecondUber(mUserNum, grab, trick);
                 bagt->submit();
                 sizeButtonIcons();
             } else if (!race->newRace.cGamePath) {
-                if (bagt->func_0014FFB8(mUserNum, grab, trick)) {
+                if (bagt->isUberVariantNew(mUserNum, grab, trick)) {
                     cBENewPlayerInterface* players =
                         static_cast<cBENewPlayerInterface*>(cBE::getBE()->getInterface(kInt_Newplayer));
                     char charID = players->getPlayerCharID(mUserNum);
@@ -1507,8 +1507,8 @@ void cFEStateUberTrick::onWidgetEvent(cUIThing* widget, unsigned int event)
                     cBEEconInterface* economy = static_cast<cBEEconInterface*>(cBE::getBE()->getInterface(kInt_Economy));
                     int cash = economy->getMoney(mUserNum, static_cast<eBECharacters>(charID));
                     int count;
-                    tUnknownUberVar* vars = bagt->func_0014FF90(mUserNum, grab, &count);
-                    const char* name = func_00116938(vars[trick].Name);
+                    tUnknownUberVar* vars = bagt->getUberVariants(mUserNum, grab, &count);
+                    const char* name = getGrabTrickName(vars[trick].Name);
                     if (cash >= vars[trick].Cost) {
                         cUIStateBuyPopup* popup =
                             new ("UITRICKBUY", 0x100, 0) cUIStateBuyPopup(getEngine(), this, mUserNum);
@@ -1546,7 +1546,7 @@ void cFEStateUberTrick::onWidgetEvent(cUIThing* widget, unsigned int event)
                 selected->setColour(tARGB(1.0f, 0, 0, 0));
             }
             mpTrickMenu->setSelectedByIndex(0xFF);
-            func_00183B08();
+            showChooseHelp();
             costVisible(false);
             previewVisible(false);
         } else {
@@ -1567,7 +1567,7 @@ void cFEStateUberTrick::onWidgetEvent(cUIThing* widget, unsigned int event)
             char trick = trickItem->getMiscData();
             char grab = grabItem->getMiscData();
             int count = 0;
-            tUnknownUberVar* vars = bagt->func_0014FF90(mUserNum, grab, &count);
+            tUnknownUberVar* vars = bagt->getUberVariants(mUserNum, grab, &count);
             if (mbModelVisible) {
                 SSXApp->m_pAptFE->mRiders.getHuman(mUserNum)->mpRiderAnim->play(
                     static_cast<tAIAnimID>(vars[trick].Anim), false, -1.0f);
@@ -1602,10 +1602,10 @@ void cFEStateUberTrick::onWidgetEvent(cUIThing* widget, unsigned int event)
             char trick = trickItem->getMiscData();
             cBEBAGTInterface* bagt = static_cast<cBEBAGTInterface*>(cBE::getBE()->getInterface(kInt_BAGT));
             cBENewRaceInterface* race = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
-            if (bagt->func_00150048(mUserNum, grab, trick) && !bagt->func_0014FFB8(mUserNum, grab, trick)) {
+            if (bagt->isUberVariantAvailable(mUserNum, grab, trick) && !bagt->isUberVariantNew(mUserNum, grab, trick)) {
                 help->setUnicodeStringByID(GetHashValue32("kT_66HELPCustomUber"));
             } else if (!race->newRace.cGamePath) {
-                if (bagt->func_0014FFB8(mUserNum, grab, trick)) {
+                if (bagt->isUberVariantNew(mUserNum, grab, trick)) {
                     cBENewPlayerInterface* players =
                         static_cast<cBENewPlayerInterface*>(cBE::getBE()->getInterface(kInt_Newplayer));
                     char charID = players->getPlayerCharID(mUserNum);
@@ -1613,7 +1613,7 @@ void cFEStateUberTrick::onWidgetEvent(cUIThing* widget, unsigned int event)
                     cBEEconInterface* economy = static_cast<cBEEconInterface*>(cBE::getBE()->getInterface(kInt_Economy));
                     int cash = economy->getMoney(mUserNum, static_cast<eBECharacters>(charID));
                     int count;
-                    tUnknownUberVar* vars = bagt->func_0014FF90(mUserNum, grab, &count);
+                    tUnknownUberVar* vars = bagt->getUberVariants(mUserNum, grab, &count);
                     if (cash >= vars[trick].Cost) {
                         help->setUnicodeStringByID(GetHashValue32("kT_FEHELPTrickAvailBuy"));
                     } else {

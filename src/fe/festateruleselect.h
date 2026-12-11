@@ -55,7 +55,7 @@ public:
     virtual void onPopupEvent(cUIState* state, unsigned int event);
     virtual int handleEvent(int event, void* data);
     // Unnamed (see docs/unnamed_symbols.md): handles the events of popup 0x838 on the online path.
-    void func_00194440(cUIState* state, unsigned int event);
+    void onOnlineAbortPopupEvent(cUIState* state, unsigned int event);
 
     virtual void onWidgetCreate(cUIThing* widget);
     // The help popup's lines (the base's unnamed slot).

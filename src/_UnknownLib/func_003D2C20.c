@@ -1,6 +1,6 @@
 #include "common.h"
 
-INCLUDE_ASM("_UnknownLib/func_003D2C20", func_003D2C20);
+INCLUDE_ASM("_UnknownLib/func_003D2C20", PATH_bytesperms);
 #ifdef SKIP_ASM
 // A player's path data: byte 0xD is the voice count.
 typedef struct {
@@ -19,8 +19,8 @@ extern unsigned char D_0044F42C; // the path system is up
 extern int D_0044F430;           // the selected path id
 extern tUnknownPathPlayer* D_0044F420; // the selected path player
 
-int func_003D5450(int index); // selects a player
-int func_003D4BB0(int id);    // selects the player with that id
+int PATHI_switchproject(int index); // selects a player
+int PATHI_switchvoice(int id);    // selects the player with that id
 
 static inline int bitClear(int value)
 {
@@ -31,7 +31,7 @@ static inline int bitClear(int value)
 // (PATH_getScaledSegmentRatio in DevvyDont's decomp; name kept func_). -18 unless the path system is up and idle, 0
 // when the player or voice is missing. As in the retail code the largest ratio is tracked but the last one is scaled,
 // and both early returns of 0 leave the busy id set.
-int func_003D2C20(int pathId, int multiplier)
+int PATH_bytesperms(int pathId, int multiplier)
 {
     float ratio, max;
     unsigned int i;
@@ -42,10 +42,10 @@ int func_003D2C20(int pathId, int multiplier)
 
     ratio = 0.0f;
     max = 0.0f;
-    if (D_0044F42C == 0 || D_0044F430 != 0 || func_003D5450(-1) == 0) {
+    if (D_0044F42C == 0 || D_0044F430 != 0 || PATHI_switchproject(-1) == 0) {
         return -18;
     }
-    if (func_003D4BB0(pathId & 0xFF000000) == 0) {
+    if (PATHI_switchvoice(pathId & 0xFF000000) == 0) {
         return 0;
     }
     i = 0;

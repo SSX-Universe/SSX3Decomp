@@ -1,6 +1,6 @@
 #include "common.h"
 
-INCLUDE_ASM("_UnknownLib/func_003D49D0", func_003D49D0);
+INCLUDE_ASM("_UnknownLib/func_003D49D0", PATHI_pickclosestbranch);
 #ifdef SKIP_ASM
 typedef struct {
     signed char Unknown00;
@@ -8,7 +8,7 @@ typedef struct {
     unsigned short Unknown02;
 } tUnknown003D49D0;
 
-int func_003D49D0(int count, int key, tUnknown003D49D0* list)
+int PATHI_pickclosestbranch(int count, int key, tUnknown003D49D0* list)
 {
     tUnknown003D49D0* found;
     int best;

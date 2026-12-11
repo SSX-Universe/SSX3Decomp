@@ -1,7 +1,7 @@
 #include "common.h"
 #include "string.h"
 
-INCLUDE_ASM("_UnknownLib/func_003D25F0", func_003D25F0);
+INCLUDE_ASM("_UnknownLib/func_003D25F0", PATH_createstream);
 #ifdef SKIP_ASM
 typedef struct {
     int Unknown0 : 8;
@@ -69,19 +69,19 @@ extern int D_0044F430;                   // the selected id
 extern tUnknownPathPlayer* D_0044F420;   // the selected player
 extern char D_00495B90[];                // the stream name format (a number and a file name)
 
-int func_003D4BB0(int id);
-int func_003D5450(int index);
-int func_003D5330(int mask);
-void func_003D54C8(void);
-void func_003D54E8(void);
+int PATHI_switchvoice(int id);
+int PATHI_switchproject(int index);
+int PATH_numtracks(int mask);
+void PATHI_servicetask(void);
+void PATHI_servicetimer(void);
 void func_002AE048(void (*first)(void), void (*second)(void));
-int func_002AE4C0__FPcP11SNDPLAYOPTSiiT0i(char* name, void* opts, int chunks, int maxChunks, char* mem, int size);
+int PATHI_createplayer__FPcP11SNDPLAYOPTSiiT0i(char* name, void* opts, int chunks, int maxChunks, char* mem, int size);
 int sprintf(char* out, const char* format, ...);
 
 // 87.85%: same behaviour, see docs/problematic_functions.md. EA path library (C).
 // Makes a track for the voice named by id (bits 0-23: the track; bits 24-31: the player) that streams the file at
 // path. Returns 0, -13 when the track is taken, -18 when the library is not ready, or the stream's error.
-int func_003D25F0(int id, char* path, int priority, void* opts, int chunks, int maxChunks, char* mem, int size)
+int PATH_createstream(int id, char* path, int priority, void* opts, int chunks, int maxChunks, char* mem, int size)
 {
     unsigned int track = 0;
     unsigned int player;
@@ -89,7 +89,7 @@ int func_003D25F0(int id, char* path, int priority, void* opts, int chunks, int 
     int i;
     unsigned char* c = (unsigned char*)mem; // the start of mem, then the walk through the path and the name
 
-    if (!D_0044F42C || D_0044F430 || !func_003D5450(-1)) {
+    if (!D_0044F42C || D_0044F430 || !PATHI_switchproject(-1)) {
         return -0x12;
     }
     // The lowest set bit of the track mask.
@@ -97,7 +97,7 @@ int func_003D25F0(int id, char* path, int priority, void* opts, int chunks, int 
         track++;
     }
     player = id & 0xFF000000;
-    func_003D4BB0(id & (int)player);
+    PATHI_switchvoice(id & (int)player);
 
     result = -0xD;
     if (D_0044F420->tracks[track] == 0) {
@@ -176,11 +176,11 @@ int func_003D25F0(int id, char* path, int priority, void* opts, int chunks, int 
         }
 
         D_0044F420->tracks[track] = self;
-        if (func_003D5330(0x0F000000) == 1) {
-            func_002AE048(func_003D54C8, func_003D54E8);
+        if (PATH_numtracks(0x0F000000) == 1) {
+            func_002AE048(PATHI_servicetask, PATHI_servicetimer);
         }
         self->name[0xB] = 0;
-        self->sound = func_002AE4C0__FPcP11SNDPLAYOPTSiiT0i(self->name, opts, chunks, maxChunks, mem, size);
+        self->sound = PATHI_createplayer__FPcP11SNDPLAYOPTSiiT0i(self->name, opts, chunks, maxChunks, mem, size);
         if (self->sound < 0) {
             D_0044F420->tracks[track] = 0;
             result = self->sound;

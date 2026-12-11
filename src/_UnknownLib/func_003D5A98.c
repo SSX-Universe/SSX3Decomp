@@ -1,6 +1,6 @@
 #include "common.h"
 
-INCLUDE_ASM("_UnknownLib/func_003D5A98", func_003D5A98);
+INCLUDE_ASM("_UnknownLib/func_003D5A98", PATHI_setfadevolume);
 #ifdef SKIP_ASM
 // A path voice (only what the volume ramp uses is named).
 typedef struct {
@@ -34,7 +34,7 @@ int func_002AF6C0(int sound, int volume); // sets a monitor's volume
 
 // Steps a path voice's volume ramp (PATHI_stepVolumeRamp in DevvyDont's decomp; name kept func_): sets the volume
 // along the curve, or the node volume once the ramp has run out.
-void func_003D5A98(tUnknownPathVoice* voice)
+void PATHI_setfadevolume(tUnknownPathVoice* voice)
 {
     struct {
         unsigned mode : 7;

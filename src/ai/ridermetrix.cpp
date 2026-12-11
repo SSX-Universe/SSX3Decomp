@@ -1377,7 +1377,7 @@ float cRiderMetrix::evCheckpoint(int checkpoint)
             bool speak = Rider->Human && Rider->Local;
             if (speak)
             {
-                cAudioInterface::bxAudio()->func_002A3CE8(Rider, 1);
+                cAudioInterface::bxAudio()->PlayCheckpointSpeech(Rider, 1);
             }
         }
     }
@@ -1749,7 +1749,7 @@ INCLUDE_RODATA("ai/ridermetrix", D_00457860);
 
 INCLUDE_ASM("ai/ridermetrix", evAddCash__12cRiderMetrix22eRiderMetrixCashSourcei);
 #ifdef SKIP_ASM
-void func_001E3760(int aiIndex, int cash); // see docs/unnamed_symbols.md
+void postEarningsTargetMessages(int aiIndex, int cash); // see docs/unnamed_symbols.md
 
 float cRiderMetrix::evAddCash(eRiderMetrixCashSource source, int amount)
 {
@@ -1762,7 +1762,7 @@ float cRiderMetrix::evAddCash(eRiderMetrixCashSource source, int amount)
         return 0.0f;
     }
     cBERewardInterface* reward = static_cast<cBERewardInterface*>(cBE::getBE()->getInterface(kInt_Reward));
-    func_001E3760(Rider->getAIIndex(), amount);
+    postEarningsTargetMessages(Rider->getAIIndex(), amount);
     reward->awardUserCash(Rider->getAIIndex(), amount);
     addHUDfx(kHFX_CashOrPointsAdded, amount, 0.7f, 0);
     switch (source)

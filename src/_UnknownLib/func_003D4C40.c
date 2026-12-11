@@ -1,6 +1,6 @@
 #include "common.h"
 
-INCLUDE_ASM("_UnknownLib/func_003D4C40", func_003D4C40);
+INCLUDE_ASM("_UnknownLib/func_003D4C40", PATHI_sortprojects);
 #ifdef SKIP_ASM
 // A path player slot (0x928 bytes).
 typedef struct {
@@ -14,7 +14,7 @@ extern tUnknownPathPlayer D_00517610[4];
 
 // Sorts the path slots that have data by id, lowest first, by swapping whole records (PATHI_sortPlayers in the
 // DevvyDont decomp; name kept func_).
-void func_003D4C40(void)
+void PATHI_sortprojects(void)
 {
     tUnknownPathPlayer swap;
     int i;
