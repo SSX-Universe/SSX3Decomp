@@ -19,7 +19,7 @@ extern tUnknown00515B40 sndmix;
 void SNDSYS_entercritical(void);
 void SNDSYS_leavecritical(void);
 void SNDMEMI_free__FPv(void* memory);
-void func_003C7AA8__Fv(float value);
+void SNDMIX_setmasterlowpass(float frequency);
 
 // Frees the buffers of the mixer (a handle with all of 0x70000000 set is not owned, so it is only cleared)
 // and starts it over.
@@ -50,7 +50,7 @@ void MIX_destroy(void)
             sndmix.UnknownB8[i] = 0;
         }
     }
-    func_003C7AA8__Fv(2.0f);
+    SNDMIX_setmasterlowpass(2.0f);
     SNDSYS_leavecritical();
 }
 #endif
