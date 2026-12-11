@@ -9,7 +9,6 @@ INCLUDE_ASM("inline/focusbox_144368", __cl__C13FocusCallbackRCQ24nash4CellRCQ24n
 // Adds the cell to the query if it is near any of the boxes: within 0.2 of a cell size of the box on every axis
 // (the PSP asks key.iscrossingbox here). Cells below level 14 take their whole subtree, the others descend.
 // The do/while on a near flag keeps retail's test-at-the-top shape (a for or while loop gets rotated: 86-94%).
-// 99.64%, see docs/problematic_functions.md.
 void FocusCallback::operator()(const nash::Cell& cell, const nash::CellKey& key) const
 {
     int n = numboxes;
@@ -20,7 +19,9 @@ void FocusCallback::operator()(const nash::Cell& cell, const nash::CellKey& key)
             return;
         }
         float size = ipow2f(key.level);
-        const tBoundBox& box = boxes[i];
+        // The box's address as an integer sum, so the offset comes first (retail's addu order; a pointer add is
+        // reordered).
+        const tBoundBox& box = *reinterpret_cast<const tBoundBox*>(i * sizeof(tBoundBox) + reinterpret_cast<unsigned int>(boxes));
         near = false;
         if ((key.x - 0.2f) * size <= box.MaxPoint.x && (key.y - 0.2f) * size <= box.MaxPoint.y
             && (key.z - 0.2f) * size <= box.MaxPoint.z && box.MinPoint.x <= (key.x + 1 + 0.2f) * size

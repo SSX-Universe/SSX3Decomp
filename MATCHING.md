@@ -11,12 +11,12 @@ Snapshot as of 2026-12-12.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 13,859 | 98.58% |
-| Partial | 198 | 1.41% |
+| Matching | 13,860 | 98.58% |
+| Partial | 197 | 1.40% |
 | Not started | 2 | 0.01% |
 | **Total** | **14,059** | |
 
-Code matched: 2,773,420 of 3,135,756 bytes (88.45%).
+Code matched: 2,774,100 of 3,135,756 bytes (88.47%).
 
 Not counted above: 1,047 functions (197,736 bytes) in asm segments with no source file. They are the Sony SDK libraries, the toolchain's libc and libgcc, and hand-written assembly, which stay asm (see the roadmap in AGENTS.md).
 
@@ -866,7 +866,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `inline/flags_2F82E0` | 1 | 0 | 0 | 1 |
 | `inline/flexrailnode_3615D8` | 1 | 0 | 0 | 1 |
 | `inline/floatrailnode_3615A8` | 1 | 0 | 0 | 1 |
-| `inline/focusbox_144368` | 0 | 1 | 0 | 1 |
+| `inline/focusbox_144368` | 1 | 0 | 0 | 1 |
 | `inline/frame_360D98` | 1 | 0 | 0 | 1 |
 | `inline/gamestate_243A70` | 1 | 0 | 0 | 1 |
 | `inline/garbageman_394B38` | 1 | 0 | 0 | 1 |
@@ -8748,11 +8748,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `inline/focusbox_144368`
 
-0 matching, 1 partial, 0 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `FocusCallback::operator()(nash::Cell const &, nash::CellKey const &) const` | Partial | 99.64% | 680 |
+| `FocusCallback::operator()(nash::Cell const &, nash::CellKey const &) const` | Matching | 99.99% | 680 |
 
 ### `inline/fogparticleman_2F7F30`
 
