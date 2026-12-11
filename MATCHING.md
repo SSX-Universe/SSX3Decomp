@@ -94,6 +94,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/festatecharequip` | 44 | 3 | 0 | 47 |
 | `render/particle` | 45 | 2 | 0 | 47 |
 | `sound/ssxMusic` | 45 | 2 | 0 | 47 |
+| `sound/soundsys` | 46 | 0 | 0 | 46 |
 | `dirtysock/tags` | 44 | 1 | 0 | 45 |
 | `inline/instancenode_3608E8` | 45 | 0 | 0 | 45 |
 | `input/inputparse` | 45 | 0 | 0 | 45 |
@@ -579,7 +580,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `snd/cmn/ssysinit` | 5 | 0 | 0 | 5 |
 | `sound/banksys` | 4 | 1 | 0 | 5 |
 | `sound/midisys` | 4 | 1 | 0 | 5 |
-| `sound/soundsys` | 5 | 0 | 0 | 5 |
 | `ui/textureelement` | 5 | 0 | 0 | 5 |
 | `ui/uiprogress` | 5 | 0 | 0 | 5 |
 | `ui/uiscrollbar` | 5 | 0 | 0 | 5 |
@@ -829,47 +829,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `visualfx/cheatfx_tail` | 2 | 0 | 0 | 2 |
 | `visualfx/fxloader` | 2 | 0 | 0 | 2 |
 | `visualfx/visualeffectsman` | 2 | 0 | 0 | 2 |
-| `_Unknown/func_002ADFB0` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_002ADFC8` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_002AE000` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_002AE020` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_002AE048` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_002AE100` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_002AE138` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_002AE188` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_002AE1B8` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_002AE1F0` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_002AE230` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_002AE290` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_002AE298` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_002AE328` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_002AE3A8` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_002AE478` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_002AE4C0` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_002AE690` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_002AE768` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_002AE7A8` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_002AE9F8` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_002AEA38` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_002AEAA8` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_002AEB40` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_002AEBD0` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_002AEC28` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_002AEC58` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_002AEFA8` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_002AF2F0` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_002AF370` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_002AF3B8` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_002AF3F0` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_002AF428` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_002AF480` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_002AF4B0` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_002AF4E0` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_002AF580` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_002AF608` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_002AF6C0` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_002AF7A0` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_002AF838` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003FD908` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00410408` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00410C10` | 1 | 0 | 0 | 1 |
@@ -1152,334 +1111,6 @@ Only files with at least one Matching or Partial function are listed here; files
 ## Full per-file breakdown
 
 Every unit, including ones with no progress yet. Matching and Partial functions are listed individually with their match percentage; Not Started functions are only counted (there's nothing to report per-function until an implementation is attempted).
-
-### `_Unknown/func_002ADFB0`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `getMusicStreamSlot(int)` | Matching | 100.00% | 24 |
-
-### `_Unknown/func_002ADFC8`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `pathxSND_alloc` | Matching | 92.07% | 56 |
-
-### `_Unknown/func_002AE000`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `SND_free` | Matching | 87.50% | 32 |
-
-### `_Unknown/func_002AE020`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `SND_update` | Matching | 99.90% | 40 |
-
-### `_Unknown/func_002AE048`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `pathxSND_create` | Matching | 99.85% | 184 |
-
-### `_Unknown/func_002AE100`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `pathxSND_destroy` | Matching | 99.71% | 56 |
-
-### `_Unknown/func_002AE138`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `resetPathPlayer(tPathPlayer*)` | Matching | 95.00% | 80 |
-
-### `_Unknown/func_002AE188`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `pathxSND_clearentry` | Matching | 100.00% | 48 |
-
-### `_Unknown/func_002AE1B8`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `findFreeMusicStreamSlot()` | Matching | 100.00% | 56 |
-
-### `_Unknown/func_002AE1F0`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `pathxSND_clearbank` | Matching | 93.75% | 64 |
-
-### `_Unknown/func_002AE230`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `findMusicBank(int, int)` | Matching | 95.83% | 96 |
-
-### `_Unknown/func_002AE290`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_002AE290` | Matching | 100.00% | 8 |
-
-### `_Unknown/func_002AE298`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `pathxSND_loadbank` | Matching | 97.22% | 144 |
-
-### `_Unknown/func_002AE328`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `pathxSND_unloadbank` | Matching | 100.00% | 128 |
-
-### `_Unknown/func_002AE3A8`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `pathxSND_freeoldestbank` | Matching | 98.08% | 208 |
-
-### `_Unknown/func_002AE478`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `PATHI_memsize(int, int)` | Matching | 94.44% | 72 |
-
-### `_Unknown/func_002AE4C0`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `PATHI_createplayer(char *, SNDPLAYOPTS *, int, int, char *, int)` | Matching | 99.91% | 464 |
-
-### `_Unknown/func_002AE690`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `pathxSND_close` | Matching | 99.98% | 216 |
-
-### `_Unknown/func_002AE768`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `pathxSND_setstreammem` | Matching | 100.00% | 64 |
-
-### `_Unknown/func_002AE7A8`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `pathxSND_play` | Matching | 100.00% | 592 |
-
-### `_Unknown/func_002AE9F8`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `pathxSND_releasehold` | Matching | 100.00% | 64 |
-
-### `_Unknown/func_002AEA38`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_002AEA38` | Matching | 100.00% | 112 |
-
-### `_Unknown/func_002AEAA8`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_002AEAA8` | Matching | 97.37% | 152 |
-
-### `_Unknown/func_002AEB40`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_002AEB40` | Matching | 100.00% | 144 |
-
-### `_Unknown/func_002AEBD0`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `PATHI_getplayerstatus(int)` | Matching | 95.45% | 88 |
-
-### `_Unknown/func_002AEC28`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_002AEC28` | Matching | 100.00% | 48 |
-
-### `_Unknown/func_002AEC58`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `pathxSND_getposition` | Matching | 99.53% | 848 |
-
-### `_Unknown/func_002AEFA8`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `PATHI_serviceplayers(int)` | Matching | 100.00% | 840 |
-
-### `_Unknown/func_002AF2F0`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `pathxSND_status` | Matching | 100.00% | 128 |
-
-### `_Unknown/func_002AF370`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `PATH_milliseconds()` | Matching | 94.44% | 72 |
-
-### `_Unknown/func_002AF3B8`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_002AF3B8` | Matching | 100.00% | 56 |
-
-### `_Unknown/func_002AF3F0`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_002AF3F0` | Matching | 100.00% | 56 |
-
-### `_Unknown/func_002AF428`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `PATHI_getplayervolume(int)` | Matching | 95.45% | 88 |
-
-### `_Unknown/func_002AF480`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `pathxSND_getdrylevel` | Matching | 91.67% | 48 |
-
-### `_Unknown/func_002AF4B0`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `pathxSND_getfxlevel` | Matching | 91.67% | 48 |
-
-### `_Unknown/func_002AF4E0`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `pathxSND_setfxlevel` | Matching | 97.50% | 160 |
-
-### `_Unknown/func_002AF580`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `pathxSND_setdrylevel` | Matching | 100.00% | 136 |
-
-### `_Unknown/func_002AF608`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `pathxSND_fade` | Matching | 100.00% | 184 |
-
-### `_Unknown/func_002AF6C0`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `pathxSND_setvolume` | Matching | 100.00% | 224 |
-
-### `_Unknown/func_002AF7A0`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `pathxSND_pause` | Matching | 100.00% | 152 |
-
-### `_Unknown/func_002AF838`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `pathxSND_stop` | Matching | 100.00% | 112 |
 
 ### `_Unknown/func_003FD908`
 
@@ -20082,15 +19713,56 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `sound/soundsys`
 
-5 matching, 0 partial, 0 not started (5 total)
+46 matching, 0 partial, 0 not started (46 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `func_002ADF58()` | Matching | 100.00% | 8 |
+| `getMusicStreamSlot(int)` | Matching | 100.00% | 24 |
+| `pathxSND_clearentry(tPathPlayer*)` | Matching | 100.00% | 48 |
+| `findFreeMusicStreamSlot()` | Matching | 100.00% | 56 |
+| `func_002AE290()` | Matching | 100.00% | 8 |
+| `pathxSND_unloadbank` | Matching | 100.00% | 128 |
+| `pathxSND_setstreammem` | Matching | 100.00% | 64 |
+| `pathxSND_play` | Matching | 100.00% | 592 |
+| `pathxSND_releasehold` | Matching | 100.00% | 64 |
+| `func_002AEA38(int)` | Matching | 100.00% | 112 |
+| `func_002AEB40(int, int)` | Matching | 100.00% | 144 |
+| `func_002AEC28` | Matching | 100.00% | 48 |
+| `PATHI_serviceplayers(int)` | Matching | 100.00% | 840 |
+| `pathxSND_status` | Matching | 100.00% | 128 |
+| `func_002AF3B8(int)` | Matching | 100.00% | 56 |
+| `func_002AF3F0(int)` | Matching | 100.00% | 56 |
+| `pathxSND_setdrylevel` | Matching | 100.00% | 136 |
+| `pathxSND_fade` | Matching | 100.00% | 184 |
+| `pathxSND_setvolume` | Matching | 100.00% | 224 |
+| `pathxSND_pause` | Matching | 100.00% | 152 |
+| `pathxSND_stop` | Matching | 100.00% | 112 |
+| `pathxSND_close` | Matching | 99.98% | 216 |
 | `cSoundSys::cSoundSys(eSOUNDDEF_MODE)` | Matching | 99.96% | 96 |
+| `PATHI_createplayer(char *, SNDPLAYOPTS *, int, int, char *, int)` | Matching | 99.91% | 464 |
+| `SND_update()` | Matching | 99.90% | 40 |
+| `pathxSND_create` | Matching | 99.85% | 184 |
+| `pathxSND_destroy` | Matching | 99.71% | 56 |
+| `pathxSND_getposition` | Matching | 99.53% | 848 |
+| `pathxSND_freeoldestbank` | Matching | 98.08% | 208 |
+| `pathxSND_setfxlevel` | Matching | 97.50% | 160 |
+| `func_002AEAA8` | Matching | 97.37% | 152 |
+| `pathxSND_loadbank` | Matching | 97.22% | 144 |
 | `cSoundSys::~cSoundSys(void)` | Matching | 96.39% | 112 |
+| `findMusicBank(int, int)` | Matching | 95.83% | 96 |
+| `PATHI_getplayerstatus(int)` | Matching | 95.45% | 88 |
+| `PATHI_getplayervolume(int)` | Matching | 95.45% | 88 |
+| `resetPathPlayer(tPathPlayer*)` | Matching | 95.00% | 80 |
+| `PATHI_memsize(int, int)` | Matching | 94.44% | 72 |
+| `PATH_milliseconds()` | Matching | 94.44% | 72 |
+| `pathxSND_clearbank(tPathBank*)` | Matching | 93.75% | 64 |
+| `pathxSND_alloc(int)` | Matching | 92.07% | 56 |
 | `cSoundSys::SetMode(eSOUNDDEF_MODE)` | Matching | 91.67% | 48 |
+| `pathxSND_getdrylevel` | Matching | 91.67% | 48 |
+| `pathxSND_getfxlevel` | Matching | 91.67% | 48 |
 | `cSoundSys::SndRand` | Matching | 87.50% | 32 |
+| `SND_free(void*)` | Matching | 87.50% | 32 |
 
 ### `sound/speechsys`
 
