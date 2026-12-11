@@ -2938,3 +2938,60 @@ luno::cLunoVar MultiParticleInstFunc(int numArgs, luno::cLunoCArg* args)
     return D_004C9098;
 }
 #endif
+
+INCLUDE_ASM("wscript/wscriptfunc", CheckGateFunc__FiPQ24luno9cLunoCArg);
+#ifdef SKIP_ASM
+// Script function: checks the rider's progress through the gates (cWScriptMan::checkGate of the previous, the
+// checked and the next gate; 1 passed, 0 near, -1 missed) and plays world sound 92 at the checked gate when it
+// passed. Returns the result (devvy: CheckGateFunc; no source name).
+luno::cLunoVar CheckGateFunc(int numArgs, luno::cLunoCArg* args)
+{
+    static tCheckGateData init = tCheckGateData(WScriptNullType());
+    static const luno::eLunoVarType types[] = {luno::kLunoVarInt, luno::kLunoVarInt, luno::kLunoVarInt,
+                                                luno::kLunoVarNil};
+    tCheckGateData data;
+    tCheckGateData* params = &data;
+    GET_SCRIPT_ARGS(params, &init, types, numArgs, args);
+
+    int result = cWScriptMan::TheWScriptMan->checkGate(params->InstId1, params->InstId2, params->InstId3);
+    if (result == 1) {
+        tInstanceRecord* inst = cWorld::getTheWorld()->getInstanceResource(params->InstId2);
+        if (inst != 0) {
+            cAudioInterface::bxAudio()->WorldSound(inst, 0x5C);
+        }
+    }
+    return luno::cLunoVar(result);
+}
+#endif
+
+// ShowMessageIconFunc's arguments (PSP layout, DevvyDont's tShowMessageIconData). Size 0xC.
+struct tShowMessageIconData {
+    tShowMessageIconData() {}
+    tShowMessageIconData(const WScriptNullType& null)
+    {
+        TitleId = 0;
+        MsgId = 0;
+        Null = null;
+    }
+
+    /* 0x0 */ unsigned int TitleId;
+    /* 0x4 */ unsigned int MsgId;
+    /* 0x8 */ WScriptNullType Null;
+};
+
+INCLUDE_ASM("wscript/wscriptfunc", ShowMessageIconFunc__FiPQ24luno9cLunoCArg);
+#ifdef SKIP_ASM
+// Script function (no source name; ShowMessageIconFunc in DevvyDont's decomp): shows a message icon, returning whether
+// the message center could take one.
+luno::cLunoVar ShowMessageIconFunc(int numArgs, luno::cLunoCArg* args)
+{
+    static tShowMessageIconData init = tShowMessageIconData(WScriptNullType());
+    static const luno::eLunoVarType types[] = {luno::kLunoVarInt, luno::kLunoVarInt};
+    tShowMessageIconData data;
+    tShowMessageIconData* params = &data;
+    GET_SCRIPT_ARGS(params, &init, types, numArgs, args);
+
+    bool shown = canPostMessage(params->TitleId, params->MsgId) != 0;
+    return luno::cLunoVar(static_cast<int>(shown));
+}
+#endif

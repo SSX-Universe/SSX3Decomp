@@ -1,7 +1,7 @@
 #ifndef BX_APPMAN_H
 #define BX_APPMAN_H
 
-// Inline methods have out-of-line copies in inline/appman_320960 (#pragma implementation).
+// Inline methods have out-of-line copies in inline/appman_320920 (#pragma implementation).
 #pragma interface
 
 #include "common.h"
@@ -25,8 +25,8 @@ public:
     virtual int getTimerHz();
     virtual void load(cAppModule* module);
     virtual bool isLoadDone();
-    virtual void prepause();
-    virtual void postpause();
+    virtual void prepause() {} // inline in appman.h (PSP)
+    virtual void postpause() {}
     virtual void halt(); // PSP name (cPSPExecutionMan::halt overrides it, ssxa map)
     virtual void signalHalt();
     void checkHalt(bool signal);
@@ -129,7 +129,7 @@ public:
 
 inline cAppMan* cAppMan::getAppMan() { return TheAppMan; }
 
-// Inline bodies (their out-of-line copies are in inline/appman_320960).
+// Inline bodies (their out-of-line copies are in inline/appman_320920).
 inline void cAppMan::wakeup()
 {
     ExecutionMan->wakeup();

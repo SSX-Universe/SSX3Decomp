@@ -1,6 +1,7 @@
 #include "common.h"
-#include "_Unknown/cVisualEffect.h"
 #include "visualfx/visualeffectsman.h"
+#include "bx/memman.h"
+#include "_Unknown/cVisualEffect.h"
 #include "main/ssxapp.h"
 #include "main/game.h"
 #include "render/graphicsman.h"
@@ -21,7 +22,6 @@
 #include "visualfx/splashfx.h"
 #include "render/tube.h"
 #include "visualfx/avalanche.h"
-#include "bx/memman.h"
 
 #ifndef SKIP_ASM
 // This unit's .sdata string literals, for its functions linked from asm.
@@ -33,7 +33,15 @@ char D_004A3BA0[] = "Tube";
 int kVisualEffectsViewStates[2] = {6, 7};
 #endif
 
-INCLUDE_ASM("_Unknown/cPS2VisualEffectsMan", __20cPS2VisualEffectsMan);
+INCLUDE_ASM("visualfx/ps2visualeffectsman", construct__17cVisualEffectsMan);
+#ifdef SKIP_ASM
+cVisualEffectsMan* cVisualEffectsMan::construct()
+{
+    return new ("PS2VisualEffectsMan", 0, 0) cPS2VisualEffectsMan;
+}
+#endif
+
+INCLUDE_ASM("visualfx/ps2visualeffectsman", __20cPS2VisualEffectsMan);
 #ifdef SKIP_ASM
 // Makes every effect, tagged with its member name.
 cPS2VisualEffectsMan::cPS2VisualEffectsMan()
@@ -58,7 +66,7 @@ cPS2VisualEffectsMan::cPS2VisualEffectsMan()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/cPS2VisualEffectsMan", _$_20cPS2VisualEffectsMan);
+INCLUDE_ASM("visualfx/ps2visualeffectsman", _$_20cPS2VisualEffectsMan);
 #ifdef SKIP_ASM
 // Deletes every effect through cVisualEffect's virtual destructor, in member order.
 cPS2VisualEffectsMan::~cPS2VisualEffectsMan()
@@ -83,7 +91,7 @@ cPS2VisualEffectsMan::~cPS2VisualEffectsMan()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/cPS2VisualEffectsMan", update__20cPS2VisualEffectsMan);
+INCLUDE_ASM("visualfx/ps2visualeffectsman", update__20cPS2VisualEffectsMan);
 #ifdef SKIP_ASM
 // Updates every effect, then each view's render state and full-screen effects.
 void cPS2VisualEffectsMan::update()
@@ -113,7 +121,7 @@ void cPS2VisualEffectsMan::update()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/cPS2VisualEffectsMan", render__20cPS2VisualEffectsMan);
+INCLUDE_ASM("visualfx/ps2visualeffectsman", render__20cPS2VisualEffectsMan);
 #ifdef SKIP_ASM
 // Renders every effect, in member order (they all share cVisualEffect's virtual interface).
 void cPS2VisualEffectsMan::render()

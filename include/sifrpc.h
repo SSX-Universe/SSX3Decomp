@@ -25,6 +25,10 @@ struct sceSifClientData {
 void func_00426408(int mode);
 int func_00426B48(struct sceSifClientData* client, unsigned int id, unsigned int mode);
 
+// Reboots the IOP with an image, and waits until it is back.
+int sceSifRebootIop(const char* image);
+int sceSifSyncIop(void);
+
 #ifdef __cplusplus
 }
 #endif

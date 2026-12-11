@@ -19,3 +19,12 @@ INCLUDE_ASM("inline/wscripttask_30D420", getLocalTable__12cWScriptTask);
 INCLUDE_ASM("inline/wscripttask_30D420", getTaskId__C12cWScriptTask);
 
 INCLUDE_ASM("inline/wscripttask_30D420", abortTask__12cWScriptTask);
+
+INCLUDE_ASM("inline/wscripttask_30D420", func_0030D478);
+#ifdef SKIP_ASM
+// Returns the word at +0x64 of its argument (a member getter; the class is not known).
+extern "C" int func_0030D478(char* self)
+{
+    return *reinterpret_cast<int*>(self + 0x64);
+}
+#endif

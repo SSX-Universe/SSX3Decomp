@@ -93,7 +93,6 @@ int cBoltOnFXInterface::addSlot(int type, int unknown)
 INCLUDE_ASM("visualfx/boltonfx", assignCharBolts__18cBoltOnFXInterface);
 #ifdef SKIP_ASM
 
-
 void cBoltOnFXInterface::assignCharBolts()
 {
     int used[15];
@@ -148,5 +147,17 @@ void cBoltOnFXInterface::assignCharBolts()
         }
     }
     Unknown00 = 0;
+}
+#endif
+
+INCLUDE_ASM("visualfx/boltonfx", func_002ECF78__FPv);
+#ifdef SKIP_ASM
+
+// Calls assignCharBolts on the object when its first word is set.
+void func_002ECF78(void* object)
+{
+    if (*(int*)object) {
+        static_cast<cBoltOnFXInterface*>(object)->assignCharBolts();
+    }
 }
 #endif

@@ -12,6 +12,13 @@ int sceCdInit(int mode);
 // Sets the media type (2: DVD).
 int sceCdMmode(int media);
 
+// Powers the drive off (result: nonzero while busy).
+int sceCdPowerOff(int* result);
+// Registers the callback run when the console's power button is pressed.
+void sceCdPOffCallback(void (*callback)(int), int arg);
+// Tray request (mode 2: check); traycnt gets the number of tray openings.
+int sceCdTrayReq(int mode, unsigned int* traycnt);
+
 #ifdef __cplusplus
 }
 #endif

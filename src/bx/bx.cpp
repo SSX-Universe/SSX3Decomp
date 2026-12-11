@@ -2,6 +2,24 @@
 #include "bx/memman.h"
 #include "bx/bx.h"
 #include "filesys.h"
+#include "bx/bxutil.h"
+
+INCLUDE_ASM("bx/bx", bxSetOutputChannels__FUi);
+#ifdef SKIP_ASM
+
+void bxSetOutputChannels(unsigned int mask)
+{
+    OutputChannelMask = mask;
+}
+#endif
+
+INCLUDE_ASM("bx/bx", bxGetOutputChannels__Fv);
+#ifdef SKIP_ASM
+unsigned int bxGetOutputChannels()
+{
+    return OutputChannelMask;
+}
+#endif
 
 INCLUDE_ASM("bx/bx", __builtin_new);
 #ifdef SKIP_ASM
@@ -113,5 +131,20 @@ int BXFILE_size(const char* name)
     info.Size = 0;
     FILESYS_bypassqueuefileinfo(name, 1, &info);
     return info.Size;
+}
+#endif
+
+INCLUDE_ASM("bx/bx", func_00317FC0__Fv);
+#ifdef SKIP_ASM
+void func_00317FC0() {}
+#endif
+
+INCLUDE_ASM("bx/bx", func_00317FC8__Fv);
+#ifdef SKIP_ASM
+void func_00317FC0();
+
+void func_00317FC8()
+{
+    func_00317FC0();
 }
 #endif

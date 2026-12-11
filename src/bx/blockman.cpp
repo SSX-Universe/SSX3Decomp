@@ -2,6 +2,20 @@
 #include "bx/blockman.h"
 #include "bx/memman.h"
 
+INCLUDE_ASM("bx/blockman", initBlockManRecord__FPi);
+#ifdef SKIP_ASM
+// Clears four words and sets the fifth to 0x10; returns the record.
+int* initBlockManRecord(int* record)
+{
+    record[0] = 0;
+    record[4] = 0x10;
+    record[1] = 0;
+    record[2] = 0;
+    record[3] = 0;
+    return record;
+}
+#endif
+
 INCLUDE_ASM("bx/blockman", allignSize__9cBlockMani);
 #ifdef SKIP_ASM
 // Rounds size up to a multiple of the alignment.

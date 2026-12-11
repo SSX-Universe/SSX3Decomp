@@ -13,6 +13,9 @@ void* sceSifSetCmdBuffer(void* buffer, int count);
 // Installs the handler for a command number; data is passed to it.
 void sceSifAddCmdHandler(unsigned int command, sceSifCmdHandler handler, void* data);
 
+// Shuts the SIF command layer down.
+void sceSifExitCmd(void);
+
 #ifdef __cplusplus
 }
 #endif
