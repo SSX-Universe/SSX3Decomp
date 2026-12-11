@@ -3,10 +3,31 @@
 #include "ai/control/prewindcontrol.h"
 #include "sound/ssxaudio.h"
 
-// kAnimPrewindTable: the prewind animation table setupPrewind picks from.
-extern const tAIAnimID kAnimPrewindTable[];
-// kAnimIntoAirTable: the table for the jump off the prewind (the PSP build plays it from playFromTable too).
-extern const tAIAnimID kAnimIntoAirTable[];
+// The prewind clips setupPrewind picks from (PSP names and shape, tAIAnimID[9][5]): a row for the centred stick
+// and one for each of eight directions, a clip per rail slide mode in each row.
+tAIAnimID kAnimPrewindTable[9][kRSM_Num] = {
+    { kAID_PrewindJump, kAID_PrewindJump, kAID_PrewindJump, kAID_RSFSPrewindJump, kAID_RSBSPrewindJump },
+    { kAID_PrewindSpinFS, kAID_RSPrewindSpinFS, kAID_RSPrewindSpinFS, kAID_RSFSPrewindSpinFS, kAID_RSBSPrewindSpinFS },
+    { kAID_PrewindRodeoFS, kAID_PrewindRodeoFS, kAID_PrewindRodeoFS, kAID_RSFSPrewindSpinFS, kAID_RSBSPrewindSpinFS },
+    { kAID_PrewindFlipBwd, kAID_RSPrewindFlipBwd, kAID_RSPrewindFlipBwd, kAID_RSFSPrewindFlipBwd, kAID_RSBSPrewindFlipFwd },
+    { kAID_PrewindRodeoBS, kAID_PrewindRodeoBS, kAID_PrewindRodeoBS, kAID_RSFSPrewindSpinBS, kAID_RSBSPrewindSpinBS },
+    { kAID_PrewindMistyFS, kAID_PrewindMistyFS, kAID_PrewindMistyFS, kAID_RSFSPrewindSpinFS, kAID_RSBSPrewindSpinFS },
+    { kAID_PrewindFlipFwd, kAID_RSPrewindFlipFwd, kAID_RSPrewindFlipFwd, kAID_RSFSPrewindFlipFwd, kAID_RSBSPrewindFlipBwd },
+    { kAID_PrewindMistyBS, kAID_PrewindMistyBS, kAID_PrewindMistyBS, kAID_RSFSPrewindSpinBS, kAID_RSBSPrewindSpinBS },
+    { kAID_PrewindSpinBS, kAID_RSPrewindSpinBS, kAID_RSPrewindSpinBS, kAID_RSFSPrewindSpinBS, kAID_RSBSPrewindSpinBS },
+};
+// The clips for the jump off the prewind, in the same layout.
+tAIAnimID kAnimIntoAirTable[9][kRSM_Num] = {
+    { kAID_IntoAir, kAID_IntoAir, kAID_IntoAir, kAID_RSFSIntoAir, kAID_RSBSIntoAir },
+    { kAID_IntoSpinFS, kAID_IntoSpinFS, kAID_IntoSpinFS, kAID_RSFSIntoSpinFS, kAID_RSBSIntoSpinFS },
+    { kAID_IntoRodeoFS, kAID_IntoRodeoFS, kAID_IntoRodeoFS, kAID_RSFSIntoSpinFS, kAID_RSBSIntoSpinFS },
+    { kAID_IntoFlipBwd, kAID_IntoFlipBwd, kAID_IntoFlipBwd, kAID_RSFSIntoFlipBwd, kAID_RSBSIntoFlipFwd },
+    { kAID_IntoRodeoBS, kAID_IntoRodeoBS, kAID_IntoRodeoBS, kAID_RSFSIntoSpinBS, kAID_RSBSIntoSpinBS },
+    { kAID_IntoMistyFS, kAID_IntoMistyFS, kAID_IntoMistyFS, kAID_RSFSIntoSpinFS, kAID_RSBSIntoSpinFS },
+    { kAID_IntoFlipFwd, kAID_IntoFlipFwd, kAID_IntoFlipFwd, kAID_RSFSIntoFlipFwd, kAID_RSBSIntoFlipBwd },
+    { kAID_IntoMistyBS, kAID_IntoMistyBS, kAID_IntoMistyBS, kAID_RSFSIntoSpinBS, kAID_RSBSIntoSpinBS },
+    { kAID_IntoSpinBS, kAID_IntoSpinBS, kAID_IntoSpinBS, kAID_RSFSIntoSpinBS, kAID_RSBSIntoSpinBS },
+};
 
 INCLUDE_ASM("ai/control/prewindcontrol", gainFocus__15cPrewindControl13eControlState);
 #ifdef SKIP_ASM
@@ -16,7 +37,7 @@ void cPrewindControl::gainFocus(eControlState prev)
     cRider* rider = this;
     rider->AnimLean.Terminus = 0.0f;
     rider->AnimLean.Rate = 1.0f / 30.0f;
-    setupPrewind(kAnimPrewindTable);
+    setupPrewind(kAnimPrewindTable[0]);
 }
 #endif
 
@@ -46,7 +67,7 @@ void cPrewindControl::update(const tPrewindCmd& cmd)
         if (RailslideMode == kRSM_FS || RailslideMode == kRSM_BS) {
             RiderAnim->setHeadingOffset(0.0f);
         }
-        setupPrewind(kAnimIntoAirTable);
+        setupPrewind(kAnimIntoAirTable[0]);
         RailslideMode = kRSM_None;
         verifyRailslideModeDEBUG();
         if (getMotionState() != MS_Air) {
@@ -107,7 +128,7 @@ void cPrewindControl::update(const tPrewindCmd& cmd)
     } else {
         setupRailBalance(balance);
     }
-    setupPrewind(kAnimPrewindTable);
+    setupPrewind(kAnimPrewindTable[0]);
 }
 #endif
 

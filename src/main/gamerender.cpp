@@ -38,6 +38,13 @@ void loadClipMatrices(const t4Matrix& clipmatrix, const t4Matrix& guardbandmat);
 // Empty on the PS2; called with the camera box (unnamed).
 void func_00229F80(const tBoundBox& box);
 
+// The corners of a nash cell's box in cell units, grown by 0.2 of a cell on each side: two vectors for
+// vu0Micro570Cell, kept as plain floats so the table can be initialised (t4Vector has constructors).
+float kFrustumCellBounds[2][4] = {
+    { -0.2f, -0.2f, -0.2f, -0.2f },
+    { 1.2f, 1.2f, 1.2f, 1.2f },
+};
+
 INCLUDE_ASM("main/gamerender", loadClipMatrices__FRC8t4MatrixT0);
 #ifdef SKIP_ASM
 // EA hand-written VU0 code: copies the two matrices to VU0 data memory from quadword 0x40 on.
@@ -355,10 +362,6 @@ void FrustumIntersector::AddAllTypedInside(CellClipT* cells, int count)
 
 INCLUDE_ASM("main/gamerender", __cl__C15FrustumCallbackRCQ24nash4CellRCQ24nash7CellKey);
 #ifdef SKIP_ASM
-// The corners of a nash cell's box in cell units, grown by 0.2 of a cell on each side (data split
-// main/gamerender).
-extern t4Vector kFrustumCellBounds[2];
-
 // A cell's bounding sphere: its middle, with a radius of 0.7 * sqrt(3) cell sizes.
 static inline void cellSphere(t4Vector& sphere, const nash::CellKey& key)
 {
@@ -428,7 +431,7 @@ void FrustumCallback::operator()(const nash::Cell& cell, const nash::CellKey& ke
         box[1] = key.y;
         box[2] = key.z;
         box[3] = (key.level + 127) << 23;
-        vu0Micro570Cell(box, kFrustumCellBounds, frustumintersector.clipmatrix);
+        vu0Micro570Cell(box, reinterpret_cast<const t4Vector*>(kFrustumCellBounds), frustumintersector.clipmatrix);
         if (mask != 0) {
             cellSphere(sphere, key);
         }

@@ -44,6 +44,27 @@
 #include "fe/ovstates.h"
 #include "be/beintscore.h"
 
+// Which lodge options are open (PSP name; bool[18] there, words here). onCreateScreen closes option 7.
+int gLodgeOptionUnlocked[18] = {
+    1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0,
+};
+// The monster trick of each career highlight.
+unsigned int kHighlightMonsterTricks[24] = {
+    1, 3, 4, 5, 6, 7, 2, 8, 10, 12, 11, 19, 18, 22, 23, 9, 24, 20, 13, 15, 14, 17, 21, 16,
+};
+// The name prefix of each of the eight highlight categories (strings in this unit's .rodata).
+extern char D_0046F0B0[];
+extern char D_0046F0C8[];
+extern char D_0046F0E0[];
+extern char D_0046F0F8[];
+extern char D_0046F110[];
+extern char D_0046F128[];
+extern char D_0046F140[];
+extern char D_0046F158[];
+char* kHighlightCategoryPrefixes[8] = {
+    D_0046F0B0, D_0046F0C8, D_0046F0E0, D_0046F0F8, D_0046F110, D_0046F128, D_0046F140, D_0046F158,
+};
+
 #ifndef SKIP_ASM
 // This unit's .sdata string literals, for its functions linked from asm.
 char D_004A2318[] = "28lodge";
@@ -95,9 +116,6 @@ cFEStateLodge::cFEStateLodge(cUIEngine* engine)
 
 INCLUDE_ASM("fe/ovstatelodge", onCreateScreen__13cFEStateLodge);
 #ifdef SKIP_ASM
-// Cleared when the lodge opens (unnamed; see docs/unnamed_symbols.md).
-extern int gLodgeState[]; // unsized: it is not in small data
-
 void cFEStateLodge::onCreateScreen()
 {
     mpScreen = getEngine()->addScreenByHashName(this, GetHashValue32("28lodge"), 0);
@@ -108,7 +126,7 @@ void cFEStateLodge::onCreateScreen()
     cBENewPlayerInterface* players =
         static_cast<cBENewPlayerInterface*>(cBE::getBE()->getInterface(kInt_Newplayer));
     mCheatCharID = players->getPlayerCheatCharID(mUserNum);
-    gLodgeState[0] = 0;
+    gLodgeOptionUnlocked[7] = 0;
     cAudioInterface::bxAudio()->SetFrontEndMusicState(1);
 
     bToNextState = false;
@@ -167,7 +185,6 @@ void cFEStateLodge::onWidgetCreate(cUIThing* widget)
 INCLUDE_ASM("fe/ovstatelodge", onWidgetEvent__13cFEStateLodgeP8cUIThingUi);
 #ifdef SKIP_ASM
 // Non-zero for the lodge menu entries that do something, by the widget's data.
-extern int gLodgeOptionUnlocked[];
 
 // Saving and quitting ask for confirmation, the profile entry loads one, and the rest move to the state the
 // front end gives.
@@ -1130,11 +1147,6 @@ void cFEStateCareerStats::setupMenuFocus(int statsState)
 
 INCLUDE_ASM("fe/ovstatelodge", setupHighlightsList__19cFEStateCareerStats);
 #ifdef SKIP_ASM
-// Retail data owned by fe/ovstatelodge: the monster trick of each highlight, and
-// the name prefix of each of the eight highlight categories.
-extern unsigned int kHighlightMonsterTricks[24];
-extern char* kHighlightCategoryPrefixes[8];
-
 // Fills the three visible rows of the highlights list from the scroll position (3 tiers in each of 8 categories).
 void cFEStateCareerStats::setupHighlightsList()
 {

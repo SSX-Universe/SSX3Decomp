@@ -209,11 +209,38 @@ On 2026-12-12, after the placement pass (every function in a real file), the Dat
   (sound/ssxSFX), the Shift-JIS tables (util/bxmemcard) and kCharSelectOrder (fe/festatecharselect). The 8 zero
   bytes after gAudioTables (AudioTable[4] on the PSP) stay a small asm piece: no 8-byte variable can be in `.data`.
 
-Still blocked: fe/ovstatelodge's `.data` (gLodgeState at 0x00441B14 is `gLodgeOptionUnlocked + 28`: the array is
-int[18], but a decompiled body writes `gLodgeState[0]`, so the label can't go until that body changes),
-main/gamerender's kFrustumCellBounds (declared `t4Vector[2]`, which has constructors: the definition needs a POD
-type), the 52 zero bytes after cTypeObjNode::ObjNodeCount, the wscript function-local statics, the unreferenced
+Still blocked (2026-12-12 morning; see the afternoon pass below for what moved since): the 52 zero bytes after cTypeObjNode::ObjNodeCount, the wscript function-local statics, the unreferenced
 `ic_X_Y` strings in `.sdata` before fe/festaterewards, `.lit4` and the library data blocks.
+
+On 2026-12-12 (helper pass, afternoon) the Data figure went from 332,560 to 341,868 bytes:
+
+- **Unblocked game pieces.** fe/ovstatelodge's `.data` (gLodgeState was `gLodgeOptionUnlocked + 28`: the PSP
+  onCreateScreen clears `gLodgeOptionUnlocked[7]`, so the body now does that and the label is gone; the highlight
+  prefix table points at its `INCLUDE_RODATA` strings by their `D_` names), main/gamerender's kFrustumCellBounds (a
+  plain `float[2][4]`, cast to `const t4Vector*` for vu0Micro570Cell) and ai/control/prewindcontrol's two
+  `tAIAnimID[9][kRSM_Num]` tables (every value has a name now; PSP shape `tAIAnimID (*)[5]`).
+- **Library `.data` and `-G0`.** `configure.py` now passes `-G0` (only that flag of `UNIT_CFLAGS`) to the linked
+  objects of the -G0 libraries too, so their small variables are defined in `.data` as retail has them. With that,
+  snd/ps2/dtsencoder (its 5.7 KB of encoder tables), snd/cmn/ssys (sndlibauthor, sndheap, sndoutputmode),
+  snd/cmn/sdefaultspeakers (the seven default layouts), snd/mix/sfxrevc, snd/extern/coda/cmn/eaxadecf (sndxafilter)
+  and snd/extern/coda/cmn/mtdecf (the MicroTalk tables) moved.
+- **Unpadded library objects.** dtsencoder's `.data` ends at 0x0044DD3C, where snddrv's starts: those objects weren't
+  padded to 8. `pad_owned_data` now pads a unit only when the next yaml entry starts on an 8-byte boundary.
+- **sfxrevc's output cover table** (1,296 bytes at 0x0044E260, `signed char[6][6][6][6]`, named `D_0044E260` for now)
+  is indexed `[layout - 1][outputs - 1]`, and retail folds the -1s into the address: its users load `sndoutputcover`,
+  a label 252 bytes earlier inside snddrv's sndanglegains. The label stays (SNDMIXI_modlapifxadd matches against it);
+  the table is defined in sfxrevc by position (between sdefaultspeakers' layouts and sndchannelmap).
+
+Left in asm from that block, and why:
+
+- **snd/ps2/snddrv** (0x0044DD3C-0x0044E180): sndanglegains is `short[512]` (SNDDRV_azimuthgains reads up to
+  0x400 bytes) and holds the `sndoutputcover` label that sfxrevc's matched code refers to; a C definition can't
+  keep a label inside an array.
+- **lib/path** (0x0044ED48-0x0044FF90): most of it is `.eh_frame` records (CIE/FDE: `0x10, 0, 0x78010001...`, listed
+  by the crtstuff table at 0x0043CE00): EA PathFinder was built with exceptions, and we build with `-fno-exceptions`.
+- **lib/spch** (0x0044FF90-0x00450C08): 4-byte variables (gEventSearch, gVoxInGame...) sit in `.data` while the
+  same files reach other small variables through `$gp`, so the library was -G8 and those variables were bigger
+  than their labels say, or defined some other way; not known yet.
 
 ## The front end was built as unity translation units
 
