@@ -213,43 +213,47 @@ void _RpcThread(void* pParam)
 
 INCLUDE_ASM("dirtysock/rpc-e", _RpcCall);
 #ifdef SKIP_ASM
-// 84.99%, see docs/problematic_functions.md.
 // Queues a call: copies its data into the shared area, sends the queue entry to the IOP and, for a synchronous
 // call, sleeps until the reply. Returns the call's tag, or -1.
 int _RpcCall(RpcCallT* pCall, int iFlags, int iArg0, int iArg1, int iArg2, int iArg3, int iArg4, int iArg5, int iArg6,
              int* pResult, int iArg1Copy)
 {
     RpcStateT* pState = &_Rpc_State;
-    RpcListT* pList;
     RpcDmaT aDma[2];
+    RpcListT* pList;
+    int i;
     int iDataHead;
     int iOffset;
     int iRoom;
     int iTag;
 
-    if ((pCall == 0) || (pCall->iSerial == 0) || ((iArg4 & 15) != 0)) {
+    if ((pCall == 0) || (pCall->iSerial == 0)) {
         return -1;
     }
     iArg5 &= 0xFFFFFFF0;
+    if (iArg4 & 15) {
+        return -1;
+    }
     if (iArg3 < 0) {
         iArg3 = strlen((const char*)iArg2) + 1;
     }
     pList = (iFlags & 2) ? (RpcListT*)iArg2 : 0;
     if (pList != 0) {
-        RpcListT* pPiece;
         iArg3 = 0;
-        for (pPiece = pList; pPiece->iLength > 0; pPiece++) {
-            iArg3 += pPiece->iLength;
+        for (i = 0; pList[i].iLength > 0; i++) {
+            iArg3 += pList[i].iLength;
         }
     }
 
     _Rpc_bDoneWait = 2;
     WaitSema(pState->iSemaId);
     _Rpc_bDoneWait = 0;
-    while ((pState->iHead + 1) % pState->iSize == pState->iTail) {
-        SignalSema(pState->iSemaId);
-        RpcDone();
-        WaitSema(pState->iSemaId);
+    if ((pState->iHead + 1) % pState->iSize == pState->iTail) {
+        while ((pState->iHead + 1) % pState->iSize == pState->iTail) {
+            SignalSema(pState->iSemaId);
+            RpcDone();
+            WaitSema(pState->iSemaId);
+        }
     }
 
     iDataHead = pState->iDataHead;
@@ -276,9 +280,9 @@ int _RpcCall(RpcCallT* pCall, int iFlags, int iArg0, int iArg1, int iArg2, int i
     if (iArg3 > 0) {
         if (pList != 0) {
             char* pData = pState->pEEData + iOffset;
-            for (; pList->iLength > 0; pList++) {
-                memcpy(pData, pList->pData, pList->iLength);
-                pData += pList->iLength;
+            for (i = 0; pList[i].iLength > 0; i++) {
+                memcpy(pData, pList[i].pData, pList[i].iLength);
+                pData += pList[i].iLength;
             }
         } else {
             memcpy(pState->pEEData + iOffset, (const void*)iArg2, iArg3);
@@ -307,19 +311,12 @@ int _RpcCall(RpcCallT* pCall, int iFlags, int iArg0, int iArg1, int iArg2, int i
     aDma[1].iSize = sizeof(RpcQueueT);
     aDma[1].iAttr = 0;
 
-    for (;;) {
-        int iTime;
-        if (aDma[0].iSize != 0) {
-            pState->pTag[pState->iHead] = sceSifSetDma(&aDma[0], 2);
-        } else {
-            pState->pTag[pState->iHead] = sceSifSetDma(&aDma[1], 1);
-        }
-        if (pState->pTag[pState->iHead] != 0) {
-            break;
-        }
-        iTime = RpcElapsed();
+    pState->pTag[pState->iHead] = aDma[0].iSize != 0 ? sceSifSetDma(&aDma[0], 2) : sceSifSetDma(&aDma[1], 1);
+    while (pState->pTag[pState->iHead] == 0) {
+        int iTime = RpcElapsed();
         while (iTime == RpcElapsed()) {
         }
+        pState->pTag[pState->iHead] = aDma[0].iSize != 0 ? sceSifSetDma(&aDma[0], 2) : sceSifSetDma(&aDma[1], 1);
     }
     if (iFlags & 1) {
         sceSifSendCmd(1, &_Rpc_QueuedPacket, _Rpc_QueuedPacket.uSize, 0, 0, 0);
