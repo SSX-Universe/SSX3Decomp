@@ -12575,14 +12575,14 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `UsbKbdLoadModule` | Matching | 98.28% | 232 |
 | `UsbKbdModifierState` | Matching | 98.21% | 224 |
 | `UsbKbdSyncRead` | Matching | 97.22% | 144 |
-| `UsbKbdConvertRaw` | Matching | 97.22% | 144 |
+| `UsbKbdConvertRaw` | Matching | 97.08% | 144 |
 | `UsbKbdConfigure` | Matching | 97.06% | 136 |
 | `UsbKbdUnloadModule` | Matching | 96.67% | 120 |
 | `UsbKbdNextSlot` | Matching | 96.67% | 120 |
 | `UsbKbdUpdateInfo` | Matching | 96.56% | 128 |
 | `UsbKbdGetKeyText` | Matching | 96.32% | 112 |
-| `UsbKbdShiftEntry` | Matching | 95.45% | 88 |
 | `UsbKbdLockState` | Matching | 95.45% | 88 |
+| `UsbKbdShiftEntry` | Matching | 95.00% | 88 |
 | `UsbKbdFetch` | Matching | 93.75% | 64 |
 | `UsbKbdGetState` | Matching | 75.00% | 16 |
 | `UsbKbdSetUserData` | Matching | 75.00% | 16 |

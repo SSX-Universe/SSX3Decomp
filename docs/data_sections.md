@@ -270,9 +270,10 @@ Left in asm from that block, and why:
   tmrsub to bInTimerSubroutine (REALabortflag and REALabortmessage included; `ticks` is a single int) and timer the two
   words after timerlastelapsed. The 0x00450D78 piece (ten unread words, timerlinerate, DEBUG_break's flag) is the rest
   of realexit's .data.
-- **dirtysock/rpc-e**: its two packets are 64-byte aligned, and usbkbd's `_CharMap0` label (used as
-  `&_CharMap0[code]`) falls in the padding between them; usbkbd's own tables (`_CharMap1` at 8, `_CharMap2` at a
-  4-byte step) aren't separate arrays as labelled.
+- **dirtysock/rpc-e and lib/usbkbd**: moved (manager, 2026-12-12 evening). rpc-e's packets are `aligned(64)`
+  RpcPacketT definitions. usbkbd's `_CharMap0` and `_CharMap2` labels were the shift tables' addresses biased by the
+  first key code (`&_CharMapShiftIntl[code - 0x87]`, `&_CharMapShiftPunct[code - 0x2E]`, GCC folds the constant into
+  the address); the real tables (_CharMap1[104], _CharMap3[11], the two shift tables, _CharKeys[16]) are all 8-aligned.
 - **realcore filesys/filesysopts** (0x00450C08-0x00450C34): moved (manager, 2026-12-12 evening). filesys owns hostroot
   ("cd:", its first .rodata, which starts at 0x00495D20, not 0x00495D28) and the operation counter D_00450C0C;
   filesysopts owns gFileSysOpts.

@@ -132,7 +132,10 @@ typedef struct RpcListT {
 } RpcListT;
 
 extern RpcStateT _Rpc_State;
-extern RpcPacketT _Rpc_QueuedPacket;            // the command that tells the module a call is queued
+// The command that tells the module a call is queued, and the one that loads it: this unit's .data, each packet on
+// its own 64-byte boundary (the cache line the SIF DMA reads).
+RpcPacketT _Rpc_QueuedPacket __attribute__((aligned(64))) = { 0x10, { 0 }, 0, 0, 0xFFFFFFFF };
+RpcPacketT _Rpc_LoadPacket __attribute__((aligned(64))) = { 0x10, { 0 }, 0, 0, 0 };
 extern volatile int _Rpc_bCallSleep;          // gp+0x2A18: set while a synchronous call sleeps
 unsigned int strlen(const char* pString);
 void* memcpy(void* pDest, const void* pSrc, unsigned int uSize);
@@ -145,7 +148,6 @@ void* memset(void* pDest, int iValue, unsigned int uSize);
 int _RpcVertical(int iCause, void* pArg, void* pAddr);
 void _RpcThread(void* pParam);
 int RpcLoaded(void);
-extern RpcPacketT _Rpc_LoadPacket;
 unsigned int sceSifSendCmd(unsigned int uCommand, void* pPacket, int iSize, void* pSrc, void* pDest, int iLength);
 extern int _Rpc_bStarted; // gp+0x1AC0: set once RpcStartEE has run
 extern volatile int _Rpc_bThreadSleep; // gp+0x2A14: set while the rpc thread sleeps
