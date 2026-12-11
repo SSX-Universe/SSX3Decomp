@@ -100,6 +100,7 @@ fact.** Review these when more evidence turns up (another EA game's source or he
 - eamath.h: fAbs (`abs.s`), fSqrt (`sqrt.s`), the float truncation in fFloor/fCeil (`cvt.w.s`+`cvt.s.w`),
   fMin (`min.s`), fMax (`max.s`).
 - vector.h: operator-= now has a "memory" clobber (2026-12-12; cSimpleTube::render and tParticleEmitter::setupEmitter match with it, none lost), like operator*(float). Retail's VU0 operators look like they invalidate memory.
+- vector.h: a "memory" clobber on the dot product operator*(t4Vector, t4Vector) was tested 2026-12-12: it loses 60 matches and gains none, so the dot product stays without it.
 - vector.h: tquat::operator* (the quaternion product, `vopmula`/`vmaddaw` sequence from cHandplantControl::playHandplantAnim).
 - vector.h: the existing VU0 t4Vector operators, and #1544's t4Matrix operator=, operator*=(float) (its
   float goes through a temp register to match retail's registers) and setOffset, and #1563's t4Vector
